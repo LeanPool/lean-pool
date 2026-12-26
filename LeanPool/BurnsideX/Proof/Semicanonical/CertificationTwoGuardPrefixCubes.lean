@@ -103,7 +103,7 @@ theorem rank_certification_guard_and_bounds_at_every_mask_of_two_markers_from_ba
   by_cases hEmpty : S = ∅
   · intro j hj
     exact hLater j hj (by simp only [hEmpty, Finset.notMem_empty, false_implies, implies_true])
-  have hNonempty : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr hEmpty
+  have hNonempty : S.Nonempty := Finset.ne_empty_iff_nonempty.mp hEmpty
   let i := S.max' hNonempty
   let V := S.erase i
   let T := base ∪ V

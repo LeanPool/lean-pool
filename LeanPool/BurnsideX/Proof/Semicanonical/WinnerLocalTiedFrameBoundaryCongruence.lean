@@ -105,8 +105,9 @@ theorem minimum_profiles_and_left_differences_eq_of_matching_rows
     ⟨(minimum own).1, (hOldAllowed own).1, by simp only [hRows]⟩
     ⟨(minimum own).2, (hOldAllowed own).2, by simp only [hRows]⟩).1
 
-/-- Actual cap and circle transport uses only the attained left minimum contributions. -/
-theorem exists_rank_winner_local_tied_frame_boundary_congruence_of_left_minimum_differences
+section LocalTiedFrame
+
+variable
     (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
     (hbound : 491 ≤ n) (s : ℕ) (hs : 2 ≤ s)
     (triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
@@ -173,6 +174,61 @@ theorem exists_rank_winner_local_tied_frame_boundary_congruence_of_left_minimum_
     (hDirectional : ∀ own,
       otherCost newJ (otherMinimum newJ own).1 own false - otherCost newJ false own false =
         cost oldJ (minimum oldJ own).1 own false - cost oldJ false own false)
+
+include hRun hOtherRun hPeriod hDirectional in
+private theorem equal_left_cap_sums_of_minimum_differences
+    (hOldSub : ∀ own, corners oldJ own ⊆ Finset.univ.erase oldJ)
+    (hNewSub : ∀ own, otherCorners newJ own ⊆ Finset.univ.erase newJ)
+    (hOldLeft : ∀ own i, i ⋖ oldJ → (i ∈ corners oldJ own ↔ (minimum oldJ own).1 = true))
+    (hNewLeft : ∀ own i, i ⋖ newJ → (i ∈ otherCorners newJ own ↔ (otherMinimum newJ own).1 = true))
+    (own : Bool) :
+    (signedLeft (if own then insert oldJ (corners oldJ own) else corners oldJ own) oldJ).length +
+      (otherSignedLeft (if own then {newJ} else ∅) newJ).length =
+    (otherSignedLeft (if own then insert newJ (otherCorners newJ own) else otherCorners newJ
+        own) newJ).length +
+      (signedLeft (if own then {oldJ} else ∅) oldJ).length := by
+  have hold := rank_signed_left_cap_cost_difference hRun.signed hRun.family.graph hRun.tables own
+    oldJ (corners oldJ own) ∅ (hOldSub own) (Finset.empty_subset _)
+    (minimum oldJ own).1 false false (hOldLeft own)
+    (fun _ _ => by simp only [Finset.notMem_empty, Bool.false_eq_true])
+    (fun _ _ => by simp only [Finset.notMem_empty, Bool.false_eq_true])
+  have hnew := rank_signed_left_cap_cost_difference hOtherRun.signed hOtherRun.family.graph
+      hOtherRun.tables own
+    newJ (otherCorners newJ own) ∅ (hNewSub own) (Finset.empty_subset _)
+    (otherMinimum newJ own).1 false false (hNewLeft own)
+    (fun _ _ => by simp only [Finset.notMem_empty, Bool.false_eq_true])
+    (fun _ _ => by simp only [Finset.notMem_empty, Bool.false_eq_true])
+  have hratio := hold.trans ((hDirectional own).symm.trans hnew.symm)
+  rw [← hPeriod] at hratio
+  have hden : (lengths oldJ : ℚ) ≠ 0 := by
+    exact_mod_cast (Nat.ne_of_gt (hRun.tables.period_pos oldJ))
+  have hnum := (div_left_inj₀ hden).mp hratio
+  have hsum :
+      ((signedLeft (if own then insert oldJ (corners oldJ own) else corners oldJ own)
+          oldJ).length : ℚ) +
+        (otherSignedLeft (if own then {newJ} else ∅) newJ).length =
+      ((otherSignedLeft (if own then insert newJ (otherCorners newJ own) else otherCorners newJ
+          own) newJ).length : ℚ) +
+        (signedLeft (if own then {oldJ} else ∅) oldJ).length := by
+    simpa only [Finset.insert_empty] using (show
+      ((signedLeft (if own then insert oldJ (corners oldJ own) else corners oldJ own)
+          oldJ).length : ℚ) +
+        (otherSignedLeft (if own then insert newJ ∅ else ∅) newJ).length =
+      ((otherSignedLeft (if own then insert newJ (otherCorners newJ own) else otherCorners newJ
+          own) newJ).length : ℚ) +
+        (signedLeft (if own then insert oldJ ∅ else ∅) oldJ).length from by linarith only [hnum])
+  exact_mod_cast hsum
+
+include m n hm hn hbound s hs triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners hRun hOtherRun oldJ newJ
+    hPeriod hBaseRoot hDirectional in
+/-- Actual cap and circle transport uses only the attained left minimum contributions. -/
+theorem exists_rank_winner_local_tied_frame_boundary_congruence_of_left_minimum_differences
     (oldremovedLeft oldremovedRight oldcapLeft oldcapRight oldmiddle : List (Fin m × Bool))
     (oldcycles oldIu oldIv oldFu oldFv : ℕ) (oldshifted : FreeGroup (Fin m))
     (oldu₀ oldv₀ oldc oldd : List (Fin m × Bool))
@@ -251,43 +307,14 @@ theorem exists_rank_winner_local_tied_frame_boundary_congruence_of_left_minimum_
       · exact h.2
       · exact False.elim (lt_asymm hi.lt h.1.lt)
     · exact fun h => Or.inl ⟨hi, h⟩
-  have hMin (own : Bool) :
-      (signedLeft (if own then insert oldJ (corners oldJ own) else corners oldJ own) oldJ).length +
-        (otherSignedLeft (if own then {newJ} else ∅) newJ).length =
-      (otherSignedLeft (if own then insert newJ (otherCorners newJ own) else otherCorners newJ
-          own) newJ).length +
-        (signedLeft (if own then {oldJ} else ∅) oldJ).length := by
-    have hold := rank_signed_left_cap_cost_difference hRun.signed hRun.family.graph hRun.tables own
-      oldJ (corners oldJ own) ∅ (hOldSub own) (Finset.empty_subset _)
-      (minimum oldJ own).1 false false (hOldLeft own)
-      (fun _ _ => by simp only [Finset.notMem_empty, Bool.false_eq_true])
-      (fun _ _ => by simp only [Finset.notMem_empty, Bool.false_eq_true])
-    have hnew := rank_signed_left_cap_cost_difference hOtherRun.signed hOtherRun.family.graph
-        hOtherRun.tables own
-      newJ (otherCorners newJ own) ∅ (hNewSub own) (Finset.empty_subset _)
-      (otherMinimum newJ own).1 false false (hNewLeft own)
-      (fun _ _ => by simp only [Finset.notMem_empty, Bool.false_eq_true])
-      (fun _ _ => by simp only [Finset.notMem_empty, Bool.false_eq_true])
-    have hratio := hold.trans ((hDirectional own).symm.trans hnew.symm)
-    rw [← hPeriod] at hratio
-    have hden : (lengths oldJ : ℚ) ≠ 0 := by
-      exact_mod_cast (Nat.ne_of_gt (hRun.tables.period_pos oldJ))
-    have hnum := (div_left_inj₀ hden).mp hratio
-    have hsum :
-        ((signedLeft (if own then insert oldJ (corners oldJ own) else corners oldJ own)
-            oldJ).length : ℚ) +
-          (otherSignedLeft (if own then {newJ} else ∅) newJ).length =
-        ((otherSignedLeft (if own then insert newJ (otherCorners newJ own) else otherCorners newJ
-            own) newJ).length : ℚ) +
-          (signedLeft (if own then {oldJ} else ∅) oldJ).length := by
-      simpa only [Finset.insert_empty] using (show
-        ((signedLeft (if own then insert oldJ (corners oldJ own) else corners oldJ own)
-            oldJ).length : ℚ) +
-          (otherSignedLeft (if own then insert newJ ∅ else ∅) newJ).length =
-        ((otherSignedLeft (if own then insert newJ (otherCorners newJ own) else otherCorners newJ
-            own) newJ).length : ℚ) +
-          (signedLeft (if own then insert oldJ ∅ else ∅) oldJ).length from by linarith only [hnum])
-    exact_mod_cast hsum
+  have hMin := equal_left_cap_sums_of_minimum_differences
+    m n s A B N M lengths cores coreRoots words familyOcc familyRoots familyLeft familyRight
+    sideOcc sideRoots signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots
+    cost interacts allowedLeft allowedRight minimum corners otherLengths otherCores otherCoreRoots
+    otherWords otherFamilyOcc otherFamilyRoots otherFamilyLeft otherFamilyRight otherSideOcc
+    otherSideRoots otherSignedOcc otherSignedRoots otherSignedLeft otherSignedRight otherSideCores
+    otherSideCoreRoots otherCost otherInteracts otherAllowedLeft otherAllowedRight otherMinimum
+    otherCorners hRun hOtherRun oldJ newJ hPeriod hDirectional hOldSub hNewSub hOldLeft hNewLeft
   obtain ⟨hOD, hOR, _hORR, hOC, _hORaw, hOB, hOLong, _hORS, _hORRS, _hOCS, _hOCRS,
     _hOIu, _hOIv, _hOP⟩ := hOldFrame.geometry
   obtain ⟨hND, hNR, _hNRR, hNC, _hNRaw, hNB, hNLong, _hNRS, _hNRRS, _hNCS, _hNCRS,
@@ -364,6 +391,8 @@ theorem exists_rank_winner_local_tied_frame_boundary_congruence_of_left_minimum_
     ((otherSignedLeft (otherCorners newJ true) newJ).length + newcapLeft.length)
     hPhase
   omega
+
+end LocalTiedFrame
 
 /-- The positioned tied-frame pieces agree from their left minimum contributions. -/
 theorem rank_winner_local_tied_frame_segments_eq_of_left_minimum_differences (m n : ℕ) (hm : 2 ≤

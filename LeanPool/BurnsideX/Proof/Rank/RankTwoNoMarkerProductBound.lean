@@ -220,7 +220,7 @@ private theorem no_marker_product_card_le_three_of_no_far_indices
   by_cases hEmpty : F = ∅
   · simp only [hEmpty, Finset.card_empty]; omega
   obtain ⟨i, hi, hmin⟩ := F.exists_min_image (fun k : ℕ => k)
-    (Finset.nonempty_iff_ne_empty.mpr hEmpty)
+    (Finset.ne_empty_iff_nonempty.mp hEmpty)
   have hSub : F ⊆ (Finset.range 3).image (fun k => i + k) := by
     intro j hj
     have hLower := hmin j hj
@@ -1191,7 +1191,9 @@ private theorem no_marker_product_power_after_last_processed_boundary
 
 end
 
-theorem rank_two_product_power_impossible_of_literal_earlier_marker
+section
+
+variable
     {m n : ℕ} (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -1210,7 +1212,11 @@ theorem rank_two_product_power_impossible_of_literal_earlier_marker
     (hNoMarker : ∀ b : FreeGroup (Fin m), b ^ n ∈ relators n 2 → ¬IsCyclicPowerSubword b a)
     (H : List (Fin m × Bool)) (c : Fin m × Bool)
     (hblock : a.toWord = List.replicate 15 c ++ H)
-    (hPower : (List.replicate 14 a.toWord).flatten <:+: M₃.toWord) : False := by
+    (hPower : (List.replicate 14 a.toWord).flatten <:+: M₃.toWord)
+
+include hm hn hbound hprev A B p₀ q₀ X C L Q R U V W p q M₁ M₂ M₃ hA hB hprepared hframe D₀ z E₀
+    hQ a ha hcan hnot hNoMarker H c hblock hPower in
+theorem rank_two_product_power_impossible_of_literal_earlier_marker : False := by
   classical
   have hCore : ∀ k, k ≤ 1 → RankCoreHypotheses m n k triangles :=
     fun k hk => (hprev k hk).toRankCoreHypotheses
@@ -1402,6 +1408,8 @@ theorem rank_two_product_power_impossible_of_literal_earlier_marker
           · exact Or.inl h.le
           · exact Or.inr h.le)
         outsideLeft outsideRight hWord hStart (by simpa only [hPowerLength] using hEnd)
+
+end
 
 /-- The actual exceptional product bound when the tested primitive period
 contains no current cyclic relator marker. The earlier nesting marker is

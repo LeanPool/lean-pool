@@ -60,7 +60,9 @@ variable {m n s Ns : ℕ} {C : FreeGroup (Fin m)}
 
 include hFamily hSigned hm hn hbound hs hprev hPolicy
 
-private theorem actual_source_chain_marker_slots_le_four
+section
+
+variable
     (base : Finset (Fin Ns))
     (hBase : ∀ j, ((signedOcc base j).2.1.length : ℚ) ≤
       ((n : ℚ) / 2 + 46) * (lengths j : ℚ))
@@ -79,7 +81,11 @@ private theorem actual_source_chain_marker_slots_le_four
       IsMaximalRankOccurrence n s (FreeGroup.mk (List.replicate N a.toWord).flatten) L u R ∧
       ∃ b : FreeGroup (Fin m), ∃ J : ℕ, b ^ n ∈ relators n s ∧
         u <+: (List.replicate J b.toWord).flatten ∧ 78 * b.toWord.length ≤ u.length))
-    (hOrigin : (signedOcc base first).1.length ≤ P.length) :
+    (hOrigin : (signedOcc base first).1.length ≤ P.length)
+
+include base hBase first last hFirstLast hChain hProper a c ha hcan hnot hc H P Q hBlock N hN
+    hWord hSmall hOrigin in
+private theorem actual_source_chain_marker_slots_le_four :
     ((Finset.range N).filter (fun q =>
       (signedOcc base first).1.length + (signedOcc base first).2.1.length ≤
           P.length + q * a.toWord.length ∧
@@ -276,6 +282,8 @@ private theorem actual_source_chain_marker_slots_le_four
       k l hCover actualGap hGap.symm c c c hc hc hc H H hGuards
       (hChain k l hCover hkInterval.1 hlLast)
 
+end
+
 private theorem actual_proper_source_scan_stop_starts_before_tested_power
     (base : Finset (Fin Ns))
     (hBase : ∀ j, ((signedOcc base j).2.1.length : ℚ) ≤
@@ -401,15 +409,20 @@ variable {m n r Ns : ℕ} {C : FreeGroup (Fin m)}
       signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots
       cost interacts allowedLeft allowedRight minimum corners choice)
 
-include hRun in
-theorem exists_rank_left_prepared_last_whole_owner_with_eligible_folded_start
+section
+
+variable
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 1 ≤ r)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
         FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m)}
     (hprev : ∀ q, q ≤ r → RankConstructionHypotheses m n q triangles)
     (Hinput : FreeGroup (Fin m)) (hCanonical : Hinput ∈ canonicalWords n (r + 1))
-    (T : Finset (Fin Ns)) (i j : Fin Ns) (_hiT : i ∈ T) (hChoice : choice i.val = true)
+    (T : Finset (Fin Ns)) (i j : Fin Ns)
+
+include hRun hm hn hbound hr hprev Hinput hCanonical T i j in
+theorem exists_rank_left_prepared_last_whole_owner_with_eligible_folded_start
+    (_hiT : i ∈ T) (hChoice : choice i.val = true)
     (hNoInterior : ∀ k ∈ T, k ≤ i ∨ j ≤ k)
     (hILong : 78 * (signedRoots T i).toWord.length ≤ (signedOcc T i).2.1.length)
     (hActualBound : ∀ k, ((signedOcc T k).2.1.length : ℚ) ≤
@@ -607,6 +620,8 @@ theorem exists_rank_left_prepared_last_whole_owner_with_eligible_folded_start
         omega
       simpa only [hIndex] using hProper q hq hqt T
   exact ⟨p, hip.le, hpj, hWhole, hLast, hLong, hStart⟩
+
+end
 
 end ActualPrefixStop
 end BurnsideX.Proof

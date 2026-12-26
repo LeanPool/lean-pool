@@ -148,7 +148,7 @@ theorem rank_certification_long_gap_false
       · exact h
     by_cases hempty : U₁ = ∅
     · exact finish U₁ hempty _ _ _ a I hMaxMid ha hMid hMiddleLong.le hLeftMid hRightMid
-    obtain ⟨j, hj⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
+    obtain ⟨j, hj⟩ := Finset.ne_empty_iff_nonempty.mp hempty
     have hjRight := hOnlyRight j hj
     have hDone : U₁.erase j = ∅ := by
       apply Finset.eq_empty_iff_forall_notMem.mpr
@@ -187,7 +187,7 @@ theorem rank_certification_long_gap_false
       · exact h
     by_cases hempty : U₀ = ∅
     · exact finish U₀ hempty _ _ _ c J hstate.1 hc hperiod h78Start hstate.2.1 hstate.2.2
-    obtain ⟨j, hj⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
+    obtain ⟨j, hj⟩ := Finset.ne_empty_iff_nonempty.mp hempty
     have hjRight := hOnlyRight j hj
     have hDone : U₀.erase j = ∅ := by
       apply Finset.eq_empty_iff_forall_notMem.mpr

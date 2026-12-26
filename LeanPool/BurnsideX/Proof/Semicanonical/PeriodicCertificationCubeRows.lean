@@ -20,10 +20,9 @@ namespace BurnsideX.Proof
 
 open ART -- Pinned upstream proof declarations
 
-/-- Actual guarded source cuts construct the six base signed-body corners.
-The proved rectangle law then gives all eight measure corners. Right endpoint
-bodies may vary along their common aligned root; no minimizing frame is assumed. -/
-theorem rank_certification_periodic_eight_measure_corners_eq
+section
+
+variable
     {m n r J : ℕ} (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 0 < r)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -63,7 +62,131 @@ theorem rank_certification_periodic_eight_measure_corners_eq
     (hRightNonempty : ∀ t, (familyOcc ∅ (j t)).2.2 ≠ [])
     (hRightLetter : ((familyOcc ∅ (j false)).2.2).head? = ((familyOcc ∅ (j true)).2.2).head?)
     (hLeftLetter : ((familyOcc ∅ (j false)).1).getLast? =
-      ((familyOcc ∅ (j true)).1).getLast?) :
+      ((familyOcc ∅ (j true)).1).getLast?)
+
+namespace rank_certification_periodic_eight_measure_corners_eq
+
+include hm hn hbound hr hprev hFamily hNarrow hSigned hTables i j k hcoverLeft hcoverRight a b c
+    u z reserve bridgeLeft bridgeRight hRootI hRootJ hRootK hBodyI hBodyJ hzGuard hReserve
+    hBridgeLeft hBridgeRight hRightNonempty hRightLetter hLeftLetter in
+private theorem measure_corners_of_own_complement
+    (hij : ∀ (t : Bool), i t < j t) (hjk : ∀ (t : Bool), j t < k t) :
+    let v : Bool → List (Fin m × Bool) := fun t => (familyOcc ∅ (k t)).2.1
+    ∀ (_ : ∀ (t : Bool), (familyOcc ∅ (k t)).2.1 = v t),
+    ∀ (_ : b ^ n ∈ relators n r),
+    ∀ (_ : ∀ (t : Bool), a.toWord.length = lengths (i t)),
+    ∀ (_ : ∀ (t : Bool), b.toWord.length = lengths (j t)),
+    ∀ (_ : ∀ (t : Bool), (familyOcc ∅ (j t)).1 ≠ []),
+    ∀ (_ : ∀ (t : Bool), c.toWord.length = lengths (k t)),
+    ∀ (_ : (signedOcc {j false} (j false)).2.1 = (signedOcc {j true} (j true)).2.1),
+    ∀ (l own q : Bool), cost (j false) l own q = cost (j true) l own q := by
+  classical
+  intro v hBodyK hb haLen hbLen hLeftNonempty hcLen hOwnZero
+  have hLeftOwn :=
+    rank_certification_left_neighbour_own_complement_eq_of_variable_right_endpoint
+      hm hn hbound hr hprev hFamily hNarrow hSigned i j k hij hjk a b c u z reserve bridgeLeft
+          bridgeRight
+      v hRootI hRootJ hRootK hBodyI hBodyJ hBodyK hzGuard hBridgeLeft hBridgeRight
+      hRightNonempty hRightLetter
+  have hRightOwn :=
+    rank_certification_right_neighbour_own_complement_eq
+      hm hn hbound hr hprev hFamily hNarrow hSigned i j k hij hjk a b c u z reserve bridgeLeft
+          bridgeRight
+      hRootI hRootJ hRootK hBodyI hBodyJ hzGuard hReserve hBridgeLeft hBridgeRight hLeftLetter
+  have hUpperI : u.length ≤ (n - 123) * a.toWord.length := by
+    simpa only [hBodyI false, ← haLen false] using hNarrow (i false)
+  obtain ⟨hLeftFalse, _hLeftGuard⟩ :=
+    rank_certification_right_neighbour_guarded_eq_at_masks hm hn hbound hr hprev hFamily hSigned
+      (fun _ => ∅) i j (by simp) (by simp) hij a b u z bridgeLeft reserve
+      hRootI hRootJ hBodyI hBodyJ hUpperI hzGuard hBridgeLeft hRightNonempty hRightLetter
+  simp only [Finset.insert_empty] at hLeftFalse
+  have hUpperK (t : Bool) : (familyOcc ∅ (k t)).2.1.length ≤ (n - 123) * c.toWord.length := by
+    simpa only [← hcLen t] using hNarrow (k t)
+  have hRightFalse :=
+    rank_certification_left_neighbour_body_and_right_letter_eq_of_common_source_cut
+      hm hn hbound hr hprev hFamily hSigned (fun _ => ∅) k j (by simp) (by simp) hjk c b hb
+      (List.replicate 31 b.toWord).flatten bridgeRight (fun _ => reserve)
+      hRootK hUpperK hbLen (by intro t; simpa only [hBodyJ t] using hzGuard)
+      (by intro t; simpa only [← hbLen t] using hReserve) hBridgeRight hLeftNonempty hLeftLetter
+  simp only [Finset.insert_empty] at hRightFalse
+  let mask : Bool → Bool → Bool → Finset (Fin J) := fun t l q =>
+    (if l then {i t} else ∅) ∪ (if q then {k t} else ∅)
+  let corner := fun t l own q : Bool => if own then insert (j t) (mask t l q) else mask t l q
+  have hRep (t l own q : Bool) :
+      ((signedOcc (corner t l own q) (j t)).2.1.length : ℚ) / lengths (j t) =
+        cost (j t) l own q := by
+    apply hTables.represents
+    · intro p hp
+      refine Finset.mem_erase.mpr ⟨?_, Finset.mem_univ p⟩
+      intro hpj
+      subst p
+      cases l <;> cases q <;> simp [mask, ne_of_gt (hij t), ne_of_lt (hjk t)] at hp
+    · intro p hp
+      have heq : p = i t := hp.unique_left (hcoverLeft t)
+      subst p
+      cases l <;> cases q <;> simp [mask, ne_of_lt ((hij t).trans (hjk t))]
+    · intro p hp
+      have heq : p = k t := hp.unique_right (hcoverRight t)
+      subst p
+      cases l <;> cases q <;> simp [mask, ne_of_gt ((hij t).trans (hjk t))]
+  have hLength : lengths (j false) = lengths (j true) := (hbLen false).symm.trans (hbLen true)
+  have hZeroBody (own : Bool) :
+      (signedOcc (corner false false own false) (j false)).2.1 =
+        (signedOcc (corner true false own false) (j true)).2.1 := by
+    cases own with
+    | false =>
+      simp only [corner, mask, Bool.false_eq_true, ite_false, Finset.union_empty]
+      rw [((hSigned.side ∅ (j false)).unprocessed (by simp)).1,
+        ((hSigned.side ∅ (j true)).unprocessed (by simp)).1, hBodyJ false, hBodyJ true]
+    | true => simpa only [corner, mask, Bool.false_eq_true, ite_false, ite_true,
+        Finset.union_empty, Finset.insert_empty] using hOwnZero
+  have hLeftBody (own : Bool) :
+      (signedOcc (corner false true own false) (j false)).2.1 =
+        (signedOcc (corner true true own false) (j true)).2.1 := by
+    cases own with
+    | false => simpa only [corner, mask, Bool.false_eq_true, ite_false, ite_true,
+        Finset.union_empty] using hLeftFalse.1
+    | true => simpa only [corner, mask, Bool.false_eq_true, ite_false, ite_true,
+        Finset.union_empty] using hLeftOwn.1
+  have hRightBody (own : Bool) :
+      (signedOcc (corner false false own true) (j false)).2.1 =
+        (signedOcc (corner true false own true) (j true)).2.1 := by
+    cases own with
+    | false => simpa only [corner, mask, Bool.false_eq_true, ite_false, ite_true,
+        Finset.empty_union] using hRightFalse.1
+    | true => simpa only [corner, mask, Bool.false_eq_true, ite_false, ite_true,
+        Finset.empty_union] using hRightOwn.1
+  have hZero (own : Bool) : cost (j false) false own false = cost (j true) false own false := by
+    rw [← hRep false false own false, ← hRep true false own false, hZeroBody own, hLength]
+  have hLeft (own : Bool) : cost (j false) true own false = cost (j true) true own false := by
+    rw [← hRep false true own false, ← hRep true true own false, hLeftBody own, hLength]
+  have hRight (own : Bool) : cost (j false) false own true = cost (j true) false own true := by
+    rw [← hRep false false own true, ← hRep true false own true, hRightBody own, hLength]
+  intro l own q
+  cases l with
+  | false =>
+    cases q with
+    | false => exact hZero own
+    | true => exact hRight own
+  | true =>
+    cases q with
+    | false => exact hLeft own
+    | true =>
+      have hrect := hTables.rectangle (j false) own
+      have hrect' := hTables.rectangle (j true) own
+      linarith only [hrect, hrect', hZero own, hLeft own, hRight own]
+
+end rank_certification_periodic_eight_measure_corners_eq
+
+open rank_certification_periodic_eight_measure_corners_eq
+
+include hm hn hbound hr hprev hFamily hNarrow hSigned hTables i j k hcoverLeft hcoverRight a b c
+    u z reserve bridgeLeft bridgeRight hRootI hRootJ hRootK hBodyI hBodyJ hzGuard hReserve
+    hBridgeLeft hBridgeRight hRightNonempty hRightLetter hLeftLetter in
+/-- Actual guarded source cuts construct the six base signed-body corners.
+The proved rectangle law then gives all eight measure corners. Right endpoint
+bodies may vary along their common aligned root; no minimizing frame is assumed. -/
+theorem rank_certification_periodic_eight_measure_corners_eq :
     ∀ l own q, cost (j false) l own q = cost (j true) l own q := by
   have hactive (p : Fin J) : p ∈ Finset.univ \ (∅ : Finset (Fin J)) := by simp
   have hij (t : Bool) : i t < j t := (hcoverLeft t).lt
@@ -220,115 +343,13 @@ theorem rank_certification_periodic_eight_measure_corners_eq
       (by intro t; simpa only [hIEmpty t, List.append_assoc] using hBefore t)
       (by intro t; simpa only [hKEmpty t, List.append_assoc] using hAfter t)
     simpa only [Finset.insert_empty] using hout.1
-  exact measure_corners_of_own_complement hij hjk hBodyK hb haLen hbLen hLeftNonempty hcLen
-    hOwnZero
-where
-  measure_corners_of_own_complement
-      (hij : ∀ (t : Bool), i t < j t) (hjk : ∀ (t : Bool), j t < k t) :
-      let v : Bool → List (Fin m × Bool) := fun t => (familyOcc ∅ (k t)).2.1
-      ∀ (_ : ∀ (t : Bool), (familyOcc ∅ (k t)).2.1 = v t),
-      ∀ (_ : b ^ n ∈ relators n r),
-      ∀ (_ : ∀ (t : Bool), a.toWord.length = lengths (i t)),
-      ∀ (_ : ∀ (t : Bool), b.toWord.length = lengths (j t)),
-      ∀ (_ : ∀ (t : Bool), (familyOcc ∅ (j t)).1 ≠ []),
-      ∀ (_ : ∀ (t : Bool), c.toWord.length = lengths (k t)),
-      ∀ (_ : (signedOcc {j false} (j false)).2.1 = (signedOcc {j true} (j true)).2.1),
-      ∀ (l own q : Bool), cost (j false) l own q = cost (j true) l own q := by
-    classical
-    intro v hBodyK hb haLen hbLen hLeftNonempty hcLen hOwnZero
-    have hLeftOwn :=
-      rank_certification_left_neighbour_own_complement_eq_of_variable_right_endpoint
-        hm hn hbound hr hprev hFamily hNarrow hSigned i j k hij hjk a b c u z reserve bridgeLeft
-            bridgeRight
-        v hRootI hRootJ hRootK hBodyI hBodyJ hBodyK hzGuard hBridgeLeft hBridgeRight
-        hRightNonempty hRightLetter
-    have hRightOwn :=
-      rank_certification_right_neighbour_own_complement_eq
-        hm hn hbound hr hprev hFamily hNarrow hSigned i j k hij hjk a b c u z reserve bridgeLeft
-            bridgeRight
-        hRootI hRootJ hRootK hBodyI hBodyJ hzGuard hReserve hBridgeLeft hBridgeRight hLeftLetter
-    have hUpperI : u.length ≤ (n - 123) * a.toWord.length := by
-      simpa only [hBodyI false, ← haLen false] using hNarrow (i false)
-    obtain ⟨hLeftFalse, _hLeftGuard⟩ :=
-      rank_certification_right_neighbour_guarded_eq_at_masks hm hn hbound hr hprev hFamily hSigned
-        (fun _ => ∅) i j (by simp) (by simp) hij a b u z bridgeLeft reserve
-        hRootI hRootJ hBodyI hBodyJ hUpperI hzGuard hBridgeLeft hRightNonempty hRightLetter
-    simp only [Finset.insert_empty] at hLeftFalse
-    have hUpperK (t : Bool) : (familyOcc ∅ (k t)).2.1.length ≤ (n - 123) * c.toWord.length := by
-      simpa only [← hcLen t] using hNarrow (k t)
-    have hRightFalse :=
-      rank_certification_left_neighbour_body_and_right_letter_eq_of_common_source_cut
-        hm hn hbound hr hprev hFamily hSigned (fun _ => ∅) k j (by simp) (by simp) hjk c b hb
-        (List.replicate 31 b.toWord).flatten bridgeRight (fun _ => reserve)
-        hRootK hUpperK hbLen (by intro t; simpa only [hBodyJ t] using hzGuard)
-        (by intro t; simpa only [← hbLen t] using hReserve) hBridgeRight hLeftNonempty hLeftLetter
-    simp only [Finset.insert_empty] at hRightFalse
-    let mask : Bool → Bool → Bool → Finset (Fin J) := fun t l q =>
-      (if l then {i t} else ∅) ∪ (if q then {k t} else ∅)
-    let corner := fun t l own q : Bool => if own then insert (j t) (mask t l q) else mask t l q
-    have hRep (t l own q : Bool) :
-        ((signedOcc (corner t l own q) (j t)).2.1.length : ℚ) / lengths (j t) =
-          cost (j t) l own q := by
-      apply hTables.represents
-      · intro p hp
-        refine Finset.mem_erase.mpr ⟨?_, Finset.mem_univ p⟩
-        intro hpj
-        subst p
-        cases l <;> cases q <;> simp [mask, ne_of_gt (hij t), ne_of_lt (hjk t)] at hp
-      · intro p hp
-        have heq : p = i t := hp.unique_left (hcoverLeft t)
-        subst p
-        cases l <;> cases q <;> simp [mask, ne_of_lt ((hij t).trans (hjk t))]
-      · intro p hp
-        have heq : p = k t := hp.unique_right (hcoverRight t)
-        subst p
-        cases l <;> cases q <;> simp [mask, ne_of_gt ((hij t).trans (hjk t))]
-    have hLength : lengths (j false) = lengths (j true) := (hbLen false).symm.trans (hbLen true)
-    have hZeroBody (own : Bool) :
-        (signedOcc (corner false false own false) (j false)).2.1 =
-          (signedOcc (corner true false own false) (j true)).2.1 := by
-      cases own with
-      | false =>
-        simp only [corner, mask, Bool.false_eq_true, ite_false, Finset.union_empty]
-        rw [((hSigned.side ∅ (j false)).unprocessed (by simp)).1,
-          ((hSigned.side ∅ (j true)).unprocessed (by simp)).1, hBodyJ false, hBodyJ true]
-      | true => simpa only [corner, mask, Bool.false_eq_true, ite_false, ite_true,
-          Finset.union_empty, Finset.insert_empty] using hOwnZero
-    have hLeftBody (own : Bool) :
-        (signedOcc (corner false true own false) (j false)).2.1 =
-          (signedOcc (corner true true own false) (j true)).2.1 := by
-      cases own with
-      | false => simpa only [corner, mask, Bool.false_eq_true, ite_false, ite_true,
-          Finset.union_empty] using hLeftFalse.1
-      | true => simpa only [corner, mask, Bool.false_eq_true, ite_false, ite_true,
-          Finset.union_empty] using hLeftOwn.1
-    have hRightBody (own : Bool) :
-        (signedOcc (corner false false own true) (j false)).2.1 =
-          (signedOcc (corner true false own true) (j true)).2.1 := by
-      cases own with
-      | false => simpa only [corner, mask, Bool.false_eq_true, ite_false, ite_true,
-          Finset.empty_union] using hRightFalse.1
-      | true => simpa only [corner, mask, Bool.false_eq_true, ite_false, ite_true,
-          Finset.empty_union] using hRightOwn.1
-    have hZero (own : Bool) : cost (j false) false own false = cost (j true) false own false := by
-      rw [← hRep false false own false, ← hRep true false own false, hZeroBody own, hLength]
-    have hLeft (own : Bool) : cost (j false) true own false = cost (j true) true own false := by
-      rw [← hRep false true own false, ← hRep true true own false, hLeftBody own, hLength]
-    have hRight (own : Bool) : cost (j false) false own true = cost (j true) false own true := by
-      rw [← hRep false false own true, ← hRep true false own true, hRightBody own, hLength]
-    intro l own q
-    cases l with
-    | false =>
-      cases q with
-      | false => exact hZero own
-      | true => exact hRight own
-    | true =>
-      cases q with
-      | false => exact hLeft own
-      | true =>
-        have hrect := hTables.rectangle (j false) own
-        have hrect' := hTables.rectangle (j true) own
-        linarith only [hrect, hrect', hZero own, hLeft own, hRight own]
+  exact measure_corners_of_own_complement
+    hm hn hbound hr hprev hFamily hNarrow hSigned hTables i j k hcoverLeft hcoverRight a b c
+    u z reserve bridgeLeft bridgeRight hRootI hRootJ hRootK hBodyI hBodyJ hzGuard hReserve
+    hBridgeLeft hBridgeRight hRightNonempty hRightLetter hLeftLetter hij hjk hBodyK hb haLen hbLen
+    hLeftNonempty hcLen hOwnZero
+
+end
 
 /-- A label period at least two in the actual original baselines and
 actual local rows is incompatible with continuation of the supplied scan.

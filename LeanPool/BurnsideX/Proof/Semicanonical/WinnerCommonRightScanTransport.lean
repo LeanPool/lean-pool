@@ -25,7 +25,9 @@ open ART -- Pinned upstream proof declarations
 
 open scoped symmDiff
 
-private theorem right_scan_of_matching_rows
+section MatchingRows
+
+variable
     (m n r N M K : ℕ) (words : Finset (Fin N) → FreeGroup (Fin m))
     (otherWords : Finset (Fin M) → FreeGroup (Fin m))
     (signedOcc : Finset (Fin N) → Fin N → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m ×
@@ -72,7 +74,57 @@ private theorem right_scan_of_matching_rows
       (fun q => (↑(n / 2) : ℚ) + 46 + if sequence q = true then 31 else 0) g mask W)
     (hterminalLow : ((signedOcc mask ⟨(oldIndex j).val + t, hScan.end_bound⟩).2.1.length : ℚ) /
           (lengths ⟨(oldIndex j).val + t, hScan.end_bound⟩ : ℚ) ≤
-          ((n / 2 : ℕ) : ℚ) + 46 + if sequence t then 31 else 0) :
+          ((n / 2 : ℕ) : ℚ) + 46 + if sequence t then 31 else 0)
+
+include hComparison hlocal j i t hScan hterminalLow in
+private theorem original_right_scan_endpoint_bounds
+    (hOldStep : (oldIndex j).val + 1 = (oldIndex i).val)
+    (T : Finset (Fin K)) (first : Fin K)
+    (hmask : T.image oldIndex = mask) (hfirst : (oldIndex first).val = (oldIndex j).val + 1) :
+    let a := (oldIndex j).val
+    let θ := fun q => ((n / 2 : ℕ) : ℚ) + 46 + if sequence q then 31 else 0
+    let terminalPresent := ∃ k, (oldIndex k).val = a + t
+    let L := open scoped Classical in if terminalPresent then t else t - 1
+    ∀ (_ : 1 ≤ L) (_ : L = t ∧ terminalPresent ∨ L + 1 = t ∧ ¬terminalPresent)
+      (index : ℕ → Fin K) (_ : ∀ q ≤ L, (oldIndex (index q)).val = a + q),
+    (((signedOcc (T.image oldIndex) (oldIndex (index L))).2.1.length : ℚ) /
+      (lengths (oldIndex (index L)) : ℚ) ≤ θ L) ∧
+    ∀ k, index L < k →
+      ((signedOcc (if oldIndex k ∈ T.image oldIndex then (T.image oldIndex).erase (oldIndex k)
+        else insert (oldIndex k) (T.image oldIndex)) (oldIndex (index L))).2.1.length : ℚ) /
+          (lengths (oldIndex (index L)) : ℚ) ≤ θ L := by
+  classical
+  intro a θ terminalPresent L hLpos hLcases index hindex
+  rcases hLcases with ⟨hLtEq, _⟩ | ⟨hLstep, hmissing⟩
+  · have hEndIndex : oldIndex (index L) = ⟨a + t, hScan.end_bound⟩ :=
+      Fin.ext (by
+        change (oldIndex (index L)).val = a + t
+        have := hindex L le_rfl
+        omega)
+    have hlow : ((signedOcc mask (oldIndex (index L))).2.1.length : ℚ) /
+        (lengths (oldIndex (index L)) : ℚ) ≤ θ t := by
+      rw [hEndIndex]
+      exact hterminalLow
+    refine ⟨?_, ?_⟩
+    · rw [hmask]
+      simpa only [hLtEq] using hlow
+    · intro k hlt
+      rw [hmask]
+      have h := rank_certification_low_terminal_right_toggle_le hScan hlocal
+        (oldIndex (index L)) (by have := hindex L le_rfl; omega) hlow
+        (oldIndex k) (hComparison.old_order hlt)
+      simpa only [hLtEq] using h
+  · apply rank_certification_continuing_common_gap_right_toggle_le hScan hlocal
+      oldIndex hComparison.old_order T hmask L hLpos (by omega) (index L) (hindex L le_rfl)
+    intro k hk
+    exact hmissing ⟨k, by omega⟩
+
+include m n r N M K words otherWords signedOcc otherFamilyOcc otherSignedOcc signedRoots
+    otherFamilyRoots otherSignedRoots otherSignedLeft otherSignedRight otherSideCores
+    otherSideCoreRoots lengths otherLengths cost otherCost oldIndex newIndex baseNew sequence
+    interacts allowedLeft allowedRight hComparison hOtherTables hlocal hSigned hPolicy hrows j i
+    hNewCover hessential t ha b g mask W hScan hterminalLow in
+private theorem right_scan_of_matching_rows :
     let a := (↑(oldIndex j) : ℕ)
     let c := (↑(newIndex j) : ℕ)
     let θ := fun q => (↑(n / 2) : ℚ) + 46 + if sequence q = true then 31 else 0
@@ -151,36 +203,11 @@ private theorem right_scan_of_matching_rows
       baseNew T (index q) (choice q) (hOldBit q hqL)
     rw [← hselectedPhysical q hq hqL] at h
     exact h
-  have hOldEndpoint :
-      (((signedOcc (T.image oldIndex) (oldIndex (index L))).2.1.length : ℚ) /
-        (lengths (oldIndex (index L)) : ℚ) ≤ θ L) ∧
-      ∀ k, index L < k →
-        ((signedOcc (if oldIndex k ∈ T.image oldIndex then (T.image oldIndex).erase (oldIndex k)
-          else insert (oldIndex k) (T.image oldIndex)) (oldIndex (index L))).2.1.length : ℚ) /
-            (lengths (oldIndex (index L)) : ℚ) ≤ θ L := by
-    rcases hLcases with ⟨hLtEq, _⟩ | ⟨hLstep, hmissing⟩
-    · have hEndIndex : oldIndex (index L) = ⟨a + t, hScan.end_bound⟩ :=
-        Fin.ext (by
-          change (oldIndex (index L)).val = a + t
-          have := hindex L le_rfl
-          omega)
-      have hlow : ((signedOcc mask (oldIndex (index L))).2.1.length : ℚ) /
-          (lengths (oldIndex (index L)) : ℚ) ≤ θ t := by
-        rw [hEndIndex]
-        exact hterminalLow
-      refine ⟨?_, ?_⟩
-      · rw [hmask]
-        simpa only [hLtEq] using hlow
-      · intro k hlt
-        rw [hmask]
-        have h := rank_certification_low_terminal_right_toggle_le hScan hlocal
-          (oldIndex (index L)) (by have := hindex L le_rfl; omega) hlow
-          (oldIndex k) (hComparison.old_order hlt)
-        simpa only [hLtEq] using h
-    · apply rank_certification_continuing_common_gap_right_toggle_le hScan hlocal
-        oldIndex hComparison.old_order T hmask L hLpos (by omega) (index L) (hindex L le_rfl)
-      intro k hk
-      exact hmissing ⟨k, by omega⟩
+  have hOldEndpoint := original_right_scan_endpoint_bounds m n r N M K words otherWords signedOcc
+    otherSignedOcc signedRoots otherSignedRoots lengths otherLengths cost otherCost oldIndex
+    newIndex baseNew sequence hComparison hlocal j i t ha b g mask W hScan hterminalLow hOldStep
+    T first
+    hmask hfirst hLpos hLcases index hindex
   obtain ⟨left, hleft, hEndpointLow, hEndpointNext⟩ :=
     exists_rank_common_endpoint_low_rows hComparison hOtherTables T (index L) (θ L) (other L)
       (hNewBit L hLpos le_rfl) hOldEndpoint.1 hOldEndpoint.2
@@ -272,11 +299,12 @@ private theorem right_scan_of_matching_rows
   right
   exact ⟨hnewHa, t', g', _, _, hNewScan, hedges, hNewLow⟩
 
-/-- A successful actual scan starting across an adjacent common pair gives
-the same physical certified side in the other cube. Interior marked rows are
-reindexed exactly; a missing or displaced terminal is handled at its actual
-common mask, including the one-label initial-minimum case. -/
-theorem rank_winner_common_adjacent_right_scan_allowed {m n r N M K : ℕ}
+end MatchingRows
+
+section CommonRightScan
+
+variable
+    {m n r N M K : ℕ}
     {words : Finset (Fin N) → FreeGroup (Fin m)}
     {otherWords : Finset (Fin M) → FreeGroup (Fin m)}
     {signedOcc : Finset (Fin N) → Fin N →
@@ -323,7 +351,28 @@ theorem rank_winner_common_adjacent_right_scan_allowed {m n r N M K : ℕ}
       g mask W)
     (hterminalLow : ((signedOcc mask ⟨(oldIndex j).val + t, hScan.end_bound⟩).2.1.length : ℚ) /
       (lengths ⟨(oldIndex j).val + t, hScan.end_bound⟩ : ℚ) ≤
-        ((n / 2 : ℕ) : ℚ) + 46 + if sequence t then 31 else 0) :
+        ((n / 2 : ℕ) : ℚ) + 46 + if sequence t then 31 else 0)
+
+include hSigned in
+private theorem right_scan_unchanged_nonadjacent (S : Finset (Fin M)) (x y : Fin M) (hne : x ≠ y)
+      (hnot : ¬(x.val + 1 = y.val ∨ y.val + 1 = x.val)) :
+      (otherSignedOcc (if x ∈ S then S.erase x else insert x S) y).2.1.length =
+        (otherSignedOcc S y).2.1.length := by
+  classical
+  by_cases hx : x ∈ S
+  · have h := congrArg List.length
+      (((hSigned.face (S.erase x) x (Finset.notMem_erase x S) y hne.symm).noninteracting hnot).1)
+    simpa only [Finset.insert_erase hx, ite_eq_left hx] using h.symm
+  · simpa only [ite_eq_right hx] using congrArg List.length
+      (((hSigned.face S x hx y hne.symm).noninteracting hnot).1)
+
+include hComparison hTables hOtherTables hlocal hSigned hPolicy hrows hbound j i hOldCover hNewCover
+    hessential hScan hterminalLow in
+/-- A successful actual scan starting across an adjacent common pair gives
+the same physical certified side in the other cube. Interior marked rows are
+reindexed exactly; a missing or displaced terminal is handled at its actual
+common mask, including the one-label initial-minimum case. -/
+theorem rank_winner_common_adjacent_right_scan_allowed :
     allowedRight (newIndex j) (if newIndex i ∈ baseNew then !b else b) := by
   classical
   let a := (oldIndex j).val
@@ -337,22 +386,13 @@ theorem rank_winner_common_adjacent_right_scan_allowed {m n r N M K : ℕ}
     Nat.covBy_iff_add_one_eq.mp (Fin.covBy_iff.mp hOldCover)
   have hNewStep : c + 1 = (newIndex i).val :=
     Nat.covBy_iff_add_one_eq.mp (Fin.covBy_iff.mp hNewCover)
-  have hnewlocal (S : Finset (Fin M)) (x y : Fin M) (hne : x ≠ y)
-      (hnot : ¬(x.val + 1 = y.val ∨ y.val + 1 = x.val)) :
-      (otherSignedOcc (if x ∈ S then S.erase x else insert x S) y).2.1.length =
-        (otherSignedOcc S y).2.1.length := by
-    by_cases hx : x ∈ S
-    · have h := congrArg List.length
-        (((hSigned.face (S.erase x) x (Finset.notMem_erase x S) y hne.symm).noninteracting hnot).1)
-      simpa only [Finset.insert_erase hx, ite_eq_left hx] using h.symm
-    · simpa only [ite_eq_right hx] using congrArg List.length
-        (((hSigned.face S x hx y hne.symm).noninteracting hnot).1)
   obtain ⟨T, first, hmask, hfirst, hinterior, hposition⟩ :=
     exists_rank_low_scan_common_interior_window hTables hScan
       (fun S k => (otherSignedOcc S k).2.1.length) oldIndex newIndex
       hComparison.old_order hComparison.new_order baseNew
       (fun U k => congrArg (fun o => o.2.1.length) (hComparison.marks U k))
-      hnewlocal hComparison.old_marginal ⟨j, Fin.ext rfl⟩ ⟨i, hOldStep.symm⟩
+      (right_scan_unchanged_nonadjacent hSigned) hComparison.old_marginal
+      ⟨j, Fin.ext rfl⟩ ⟨i, hOldStep.symm⟩
       hθlow hθhigh hterminalLow
   have hfirstEq : first = i := hComparison.old_order.injective
     (Fin.ext (hfirst.trans hOldStep))
@@ -519,5 +559,7 @@ theorem rank_winner_common_adjacent_right_scan_allowed {m n r N M K : ℕ}
     hrows j i hNewCover hessential t ha b g mask W hScan hterminalLow hθlow hθhigh hOldStep
     hNewStep T first hmask hfirst hLpos hLcases index hindex hindexOne hnewPosition hNewNext
     hnewBound hnewHa hnewCost hnewCostIndex hrectangle hotherRectangle hreindex hinitial hOldRows
+
+end CommonRightScan
 
 end BurnsideX.Proof

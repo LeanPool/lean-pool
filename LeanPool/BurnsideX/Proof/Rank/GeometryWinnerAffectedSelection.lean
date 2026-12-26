@@ -68,7 +68,7 @@ theorem exists_rank_product_winner_affected_ends
       omega
     · intro hL hR
       exact hWC.trans (hprepared.aligned hL hR)
-  · have hnonempty : mask.Nonempty := Finset.nonempty_iff_ne_empty.mpr hempty
+  · have hnonempty : mask.Nonempty := Finset.ne_empty_iff_nonempty.mp hempty
     let i := mask.min' hnonempty
     let j := mask.max' hnonempty
     have hi : i ∈ mask := Finset.min'_mem mask hnonempty

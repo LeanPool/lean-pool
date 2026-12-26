@@ -23,7 +23,10 @@ namespace BurnsideX.Proof
 
 open ART -- Pinned upstream proof declarations
 
-theorem rank_winner_final_prefix_before_periodic_common_cut_eq (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
+section
+
+variable
+    (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
     (hbound : 491 ≤ n) (r : ℕ) (hr : 1 ≤ r)
     (triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -99,7 +102,19 @@ theorem rank_winner_final_prefix_before_periodic_common_cut_eq (m n : ℕ) (hm :
     (hReferenceShort : (familyOcc ∅ reference).2.1.length < 2 * a.toWord.length)
     (T : Finset (Fin N)) (U : Finset (Fin M))
     (hSelected : ∀ i : Fin N, i ∈ T ↔ choice i.val = true)
-    (hOtherSelected : ∀ i : Fin M, i ∈ U ↔ otherChoice i.val = true) :
+    (hOtherSelected : ∀ i : Fin M, i ∈ U ↔ otherChoice i.val = true)
+
+include m n hm hn hbound r hr triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners choice otherChoice hRun
+    hOtherRun a ha hacyc hnot P Q common oldTail newTail D hD hPower hA hB owner reference
+    hOwnerFits hOwnerLate hReferenceLeft hReferenceRight hReferenceShort T U hSelected
+    hOtherSelected in
+theorem rank_winner_final_prefix_before_periodic_common_cut_eq :
     ∃ hKM : owner.val + 1 ≤ M, ∀ j : Fin owner.val,
       (familyOcc ∅ (Fin.castLE (show owner.val + 1 ≤ N by have := owner.isLt; omega)
           j.castSucc)).1.length ≤
@@ -255,5 +270,7 @@ theorem rank_winner_final_prefix_before_periodic_common_cut_eq (m n : ℕ) (hm :
   obtain ⟨_commonPrefix, _hOldWord, _hNewWord, _hInside, hMarks⟩ := hAtMask S
   rw [hOldPrefixLocal, hNewPrefixLocal, ← hOldImage, ← hNewImage]
   exact (hMarks j).1
+
+end
 
 end BurnsideX.Proof

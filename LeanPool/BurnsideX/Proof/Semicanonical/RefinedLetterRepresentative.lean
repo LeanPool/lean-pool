@@ -30,6 +30,21 @@ private theorem half_add_nat_add (n a b : ℕ) :
     (n : ℚ) / 2 + (a : ℚ) + (b : ℚ) = (n : ℚ) / 2 + ((a + b : ℕ) : ℚ) := by
   rw [Nat.cast_add, add_assoc]
 
+private theorem half_add_fortysix_le_sub (n : ℕ) (hbound : 491 ≤ n) :
+    (n : ℚ) / 2 + 46 ≤ (n : ℚ) - 108 := by
+  have hn308 : (308 : ℕ) ≤ n := (show 308 ≤ 491 from Nat.le_add_right 308 183).trans hbound
+  have hhalf : (154 : ℚ) ≤ (n : ℚ) / 2 := by
+    apply (le_div_iff₀ (show (0 : ℚ) < 2 from zero_lt_two)).mpr
+    have hcast : ((154 * 2 : ℕ) : ℚ) ≤ n := Nat.cast_le.mpr hn308
+    simpa only [Nat.cast_mul, Nat.cast_ofNat] using hcast
+  apply (le_sub_iff_add_le).mpr
+  have hsum : (n : ℚ) / 2 + 46 + 108 = (n : ℚ) / 2 + 154 := by
+    have h : (n : ℚ) / 2 + (46 : ℕ) + (108 : ℕ) = (n : ℚ) / 2 + (154 : ℕ) :=
+      half_add_nat_add n 46 108
+    simpa only [Nat.cast_ofNat] using h
+  rw [hsum]
+  exact (add_le_add_right hhalf ((n : ℚ) / 2)).trans_eq (add_halves _)
+
 /-- An offending occurrence crosses the cut between the retained input and
 the free cap followed by at most one letter. Scanning from the cap end makes
 the already passed flank bounded by fifteen. The refinement stays within the
@@ -74,19 +89,7 @@ theorem exists_refined_representative_of_correction_cap (m n : ℕ)
     have h : (n : ℚ) / 2 + (46 : ℕ) + (31 : ℕ) = (n : ℚ) / 2 + (77 : ℕ) :=
       half_add_nat_add n 46 31
     simpa only [κ, μ, Nat.cast_ofNat] using h
-  have hκmax : κ ≤ (n : ℚ) - 108 := by
-    have hn308 : (308 : ℕ) ≤ n := (show 308 ≤ 491 from Nat.le_add_right 308 183).trans hbound
-    have hhalf : (154 : ℚ) ≤ (n : ℚ) / 2 := by
-      apply (le_div_iff₀ (show (0 : ℚ) < 2 from zero_lt_two)).mpr
-      have hcast : ((154 * 2 : ℕ) : ℚ) ≤ n := Nat.cast_le.mpr hn308
-      simpa only [Nat.cast_mul, Nat.cast_ofNat] using hcast
-    apply (le_sub_iff_add_le).mpr
-    have hsum : κ + 108 = (n : ℚ) / 2 + 154 := by
-      have h : (n : ℚ) / 2 + (46 : ℕ) + (108 : ℕ) = (n : ℚ) / 2 + (154 : ℕ) :=
-        half_add_nat_add n 46 108
-      simpa only [κ, Nat.cast_ofNat] using h
-    rw [hsum]
-    exact (add_le_add_right hhalf ((n : ℚ) / 2)).trans_eq (add_halves _)
+  have hκmax : κ ≤ (n : ℚ) - 108 := half_add_fortysix_le_sub n hbound
   have hκhi : κ + 31 ≤ ((n - 46 : ℕ) : ℚ) := by
     rw [hκsum]
     exact auxiliary_turn_band_bound n hbound

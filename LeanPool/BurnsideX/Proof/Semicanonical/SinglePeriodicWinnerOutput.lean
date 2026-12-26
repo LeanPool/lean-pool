@@ -60,7 +60,7 @@ theorem rank_winner_output_eq_source_or_phased_complement (m n : ℕ)
     change B = words mask at hBword
     rw [hBword, hempty, hRun.family.source]
   right
-  obtain ⟨j, hj⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
+  obtain ⟨j, hj⟩ := Finset.ne_empty_iff_nonempty.mp hempty
   have hmask : mask = {j} := by
     ext k
     simp only [Finset.mem_singleton]

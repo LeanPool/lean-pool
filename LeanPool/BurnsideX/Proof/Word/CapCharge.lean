@@ -43,13 +43,13 @@ theorem outside_cap_pair_charge {a b c d x y p q : ℕ} {u v : ℚ}
     unfold intersection
     rw [min_eq_right (hxb.trans hbd), Nat.max_zero]
   rw [hright] at hsplit
-  have hp' : (0 : ℚ) < p := Nat.cast_pos.mpr hp
-  have hq' : (0 : ℚ) < q := Nat.cast_pos.mpr hq
+  have hp' : (0 : ℚ) < p := Nat.cast_pos'.mpr hp
+  have hq' : (0 : ℚ) < q := Nat.cast_pos'.mpr hq
   have hrat (k : ℕ) (h : intersection a b x y + (x - c) ≤ 16 * k) :
       (↑(intersection a b x y) : ℚ) + ↑(x - c) ≤ 16 * ↑k := by
     rw [← Nat.cast_add, ← (show ((16 : ℕ) : ℚ) = 16 from rfl), ← Nat.cast_mul]
     exact Nat.cast_le.mpr h
-  have hs := split_overlap (Nat.cast_nonneg (α := ℚ) _) (Nat.cast_nonneg (α := ℚ) _)
+  have hs := split_overlap (Nat.cast_nonneg' (α := ℚ) _) (Nat.cast_nonneg' (α := ℚ) _)
     hp' hq' (hrat p (hsplit.trans hOvP.le)) (hrat q (hsplit.trans hOvQ.le))
   have hsum : (↑(intersection a b x y) : ℚ) / p + v ≤ 16 :=
     (add_le_add_right hv _).trans hs
@@ -106,13 +106,13 @@ theorem outside_cap_family_charge {ι : Type*}
         _ = (U.card : ℚ) * 47 := by rw [Finset.sum_const, nsmul_eq_mul]
         _ ≤ _ := by
           nth_rw 2 [← one_mul (47 : ℚ)]
-          exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hFew) ((Nat.cast_nonneg (α := ℚ) 47))
+          exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hFew) ((Nat.cast_nonneg' (α := ℚ) 47))
     have hV : V.sum g ≤ 30 := by
       calc
         _ ≤ ∑ _i ∈ V, (15 : ℚ) := Finset.sum_le_sum (fun i hi => hCap i (hVS hi))
         _ = (V.card : ℚ) * 15 := by rw [Finset.sum_const, nsmul_eq_mul]
         _ ≤ (2 : ℚ) * 15 := mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hCapCard)
-            ((Nat.cast_nonneg (α := ℚ) 15))
+            ((Nat.cast_nonneg' (α := ℚ) 15))
         _ = 30 := by change ((2 : ℕ) : ℚ) * ↑(15 : ℕ) = ↑(30 : ℕ); rw [← Nat.cast_mul]
     exact (add_le_add hU hV).trans (show (47 : ℚ) + 30 ≤ 78 from
       (show (47 : ℚ) + 30 = ↑(77 : ℕ) by

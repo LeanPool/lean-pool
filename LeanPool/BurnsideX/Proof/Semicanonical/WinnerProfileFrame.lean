@@ -22,6 +22,76 @@ namespace BurnsideX.Proof
 
 open ART -- Pinned upstream proof declarations
 
+private theorem profile_cycle_offsets {periodLength : ℕ} (hpos : 0 < periodLength)
+    (firstStart secondStart firstCap secondCap : ℕ) :
+    let base := periodLength * (firstStart + secondStart + 1)
+    base + firstCap - firstStart + firstStart = base + firstCap ∧
+      base + secondCap - secondStart + secondStart = base + secondCap := by
+  intro base
+  have hcycles : firstStart + secondStart + 1 ≤ base := by
+    simpa only [base, one_mul] using
+      Nat.mul_le_mul_right (firstStart + secondStart + 1) (show 1 ≤ periodLength from hpos)
+  constructor <;> omega
+
+private theorem profile_prefix_in_full_power {α : Type*} {root phase word : List α} {n : ℕ}
+    (hphase : root = phase) (hprefix : ∃ K : ℕ, word <+: (List.replicate K root).flatten)
+    (hlen : word.length ≤ n * phase.length) : word <+: (List.replicate n phase).flatten := by
+  obtain ⟨K, hK⟩ := hprefix
+  exact prefix_replicate_of_prefix_length_le phase word K n (hphase ▸ hK) hlen
+
+private theorem rotated_profile_relator (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n)
+    (r : ℕ) (hr : 0 < r)
+    {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
+      FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
+        FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m)}
+    (hprev : ∀ i, i ≤ r - 1 → RankCoreHypotheses m n i triangles)
+    (a : FreeGroup (Fin m)) (ha : a ^ n ∈ relators n r)
+    (hacyc : FreeGroup.IsCyclicallyReduced a.toWord) (cut : ℕ) :
+    ∃ shifted : FreeGroup (Fin m), shifted.toWord = a.toWord.rotate cut ∧
+      shifted ^ n ∈ relators n r ∧ (shifted ^ n).toWord = (a ^ n).toWord.rotate cut := by
+  let shifted := FreeGroup.mk (a.toWord.rotate cut)
+  have hshiftWord : shifted.toWord = a.toWord.rotate cut := by
+    rw [show shifted = FreeGroup.mk (a.toWord.rotate cut) from rfl, FreeGroup.toWord_mk,
+      (cyclicallyReduced_rotate _ hacyc _).isReduced.reduce_eq]
+  have hshiftRel : shifted ^ n ∈ relators n r := by
+    have h := relators_rotate_of_core m n hm hn hbound r hr hprev (a ^ n) ha cut
+    rwa [← pow_mk_rotate_of_cyclicallyReduced a hacyc n cut] at h
+  have hshiftCyc : FreeGroup.IsCyclicallyReduced shifted.toWord := by
+    rw [hshiftWord]
+    exact cyclicallyReduced_rotate _ hacyc _
+  refine ⟨shifted, hshiftWord, hshiftRel, ?_⟩
+  rw [word_pow_of_cyclicallyReduced shifted hshiftCyc n, hshiftWord,
+    word_pow_of_cyclicallyReduced a hacyc n, rotate_flatten_replicate]
+
+private theorem negative_profile_core_phase (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
+    (hbound : 491 ≤ n) (r : ℕ) (hr : 0 < r)
+    {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
+      FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
+        FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m)}
+    (hprev : ∀ i, i ≤ r - 1 → RankCoreHypotheses m n i triangles)
+    (a : FreeGroup (Fin m)) (hacyc : FreeGroup.IsCyclicallyReduced a.toWord)
+    (ha : a ^ n ∈ relators n r) (root : FreeGroup (Fin m)) (hroot : root ^ n ∈ relators n r)
+    (source body : List (Fin m × Bool)) (K J : ℕ)
+    (hu : source <+: (List.replicate K a.toWord).flatten)
+    (hsource : source.length ≤ (n - 46) * a.toWord.length)
+    (removedLeft removedRight capLeft capRight middle : List (Fin m × Bool))
+    (hraw : ((a ^ n)⁻¹ * FreeGroup.mk source).toWord = removedLeft ++ middle ++ removedRight)
+    (hnegative : body = capLeft ++ middle ++ capRight)
+    (hperiod : body <+: (List.replicate J root.toWord).flatten)
+    (hmiddle : 16 * a.toWord.length ≤ middle.length) :
+    root.toWord.rotate capLeft.length = (FreeGroup.invRev a.toWord).rotate removedLeft.length := by
+  have hainv : a⁻¹ ^ n ∈ relators n r := by
+    simpa only [inv_pow] using relators_inv_of_core n r (by omega) hr hprev (a ^ n) ha
+  have hsourceLength := hsource.trans (Nat.mul_le_mul_right _ (Nat.sub_le n 46))
+  have hrawPeriod := (complement_prefix_and_length a hacyc n source K hu
+    hsourceLength ((a ^ n)⁻¹ * FreeGroup.mk source) rfl).1
+  have h := rank_period_rotations_eq_of_shared_profile_core m n hm hn hbound r hr hprev
+    a⁻¹ root hainv hroot removedLeft removedRight capLeft capRight middle n J
+    (by simpa only [← hraw] using hrawPeriod)
+    (by simpa only [← hnegative] using hperiod)
+    (by simpa only [FreeGroup.toWord_inv, FreeGroup.invRev_length] using hmiddle)
+  simpa only [FreeGroup.toWord_inv] using h.symm
+
 /-- Actual equal-length profile minima determine the paper's midpoint
 frame. Minimality is used only to compare the positive minimum with the
 positive counterpart at the negative minimum's corner. The two exact cut
@@ -115,29 +185,17 @@ theorem exists_winner_profile_midpoint_frame (m n : ℕ)
   have hnegativeLength : (signedOcc (insert j V) j).2.1.length ≤ n * a.toWord.length := by
     rw [← htie]
     exact hpositiveLength
-  obtain ⟨JU, hperiodU⟩ := (hSigned.side U j).fractional
   obtain ⟨JV, hperiodV⟩ := (hSigned.side (insert j V) j).fractional
   have hpositivePhase : (signedRoots U j).toWord.rotate (signedLeft U j).length =
       a.toWord.rotate (signedLeft V j).length := by
     have h := rank_signed_profile_core_period_rotation m n hm hn hbound r hr hprev hSigned V U j
       (by simp only [hjV, hjU])
     simpa only [hpositive.2] using h.symm
-  have hainv : a⁻¹ ^ n ∈ relators n r := by
-    simpa only [inv_pow] using relators_inv_of_core n r (by omega) hr hprev (a ^ n) ha
-  have hsourceLength : (familyOcc V j).2.1.length ≤ n * a.toWord.length :=
-    (hstage.upper_le_n_sub_fortysix hjActive).trans
-      (Nat.mul_le_mul_right _ (Nat.sub_le n 46))
-  have hrawPeriod := (complement_prefix_and_length a hacyc n (familyOcc V j).2.1 K hu
-    hsourceLength ((a ^ n)⁻¹ * FreeGroup.mk (familyOcc V j).2.1) rfl).1
-  have hnegativePhase : (signedRoots (insert j V) j).toWord.rotate capLeft.length =
-      (FreeGroup.invRev a.toWord).rotate removedLeft.length := by
-    have h := rank_period_rotations_eq_of_shared_profile_core m n hm hn hbound r hr hprev
-      a⁻¹ (signedRoots (insert j V) j) hainv (hSigned.side (insert j V) j).relator
-      removedLeft removedRight capLeft capRight middle n JV
-      (by simpa only [← hraw] using hrawPeriod)
-      (by simpa only [← hnegative] using hperiodV)
-      (by simpa only [FreeGroup.toWord_inv, FreeGroup.invRev_length] using hmiddleLong)
-    simpa only [FreeGroup.toWord_inv] using h.symm
+  have hnegativePhase := negative_profile_core_phase m n hm hn hbound r hr hprev a hacyc ha
+    (signedRoots (insert j V) j) (hSigned.side (insert j V) j).relator
+    (familyOcc V j).2.1 (signedOcc (insert j V) j).2.1 K JV hu
+    (hstage.upper_le_n_sub_fortysix hjActive) removedLeft removedRight capLeft capRight middle
+    hraw hnegative hperiodV hmiddleLong
   let W := (a ^ n).toWord
   have hWpow : W = (List.replicate n a.toWord).flatten := word_pow_of_cyclicallyReduced a hacyc n
   have hWlen : W.length = n * a.toWord.length := by
@@ -145,16 +203,13 @@ theorem exists_winner_profile_midpoint_frame (m n : ℕ)
   have hWpos : 0 < W.length := by rw [hWlen]; exact Nat.mul_pos (by omega) hapos
   let cycles := (signedLeft U j).length + removedLeft.length + 1
   let base := W.length * cycles
-  have hcycles : cycles ≤ base := by
-    simpa only [base, one_mul] using Nat.mul_le_mul_right cycles (by omega : 1 ≤ W.length)
-  have hbaseU : (signedLeft U j).length ≤ base := by dsimp only [cycles] at hcycles; omega
-  have hbaseV : removedLeft.length ≤ base := by dsimp only [cycles] at hcycles; omega
   let Iu := base + (signedLeft V j).length - (signedLeft U j).length
   let Iv := base + capLeft.length - removedLeft.length
-  have hcutU : Iu + (signedLeft U j).length = base + (signedLeft V j).length := by
-    dsimp only [Iu]
-    omega
-  have hcutV : Iv + removedLeft.length = base + capLeft.length := by dsimp only [Iv]; omega
+  obtain ⟨hcutU, hcutV⟩ :
+      Iu + (signedLeft U j).length = base + (signedLeft V j).length ∧
+        Iv + removedLeft.length = base + capLeft.length :=
+    profile_cycle_offsets hWpos (signedLeft U j).length
+    removedLeft.length (signedLeft V j).length capLeft.length
   have hcapBounds := rank_signed_profile_cap_diameter hSigned hCert.graph (by omega) hr j U V hjU
       hjV
   rw [← halength] at hcapBounds
@@ -172,22 +227,19 @@ theorem exists_winner_profile_midpoint_frame (m n : ℕ)
       (by simpa only [hbasePeriod] using hcutV)
   have hUembed : (signedOcc U j).2.1 <+: W.rotate Iu := by
     rw [hWpow, rotate_flatten_replicate]
-    apply prefix_replicate_of_prefix_length_le (a.toWord.rotate Iu) (signedOcc U j).2.1 JU n
-    · simpa only [hrootU] using hperiodU
-    · simpa only [List.length_rotate] using hpositiveLength
+    exact profile_prefix_in_full_power hrootU (hSigned.side U j).fractional
+      (by simpa only [List.length_rotate] using hpositiveLength)
   have hVembed : (signedOcc (insert j V) j).2.1 <+: FreeGroup.invRev (W.rotate Iv) := by
     rw [hWpow, rotate_flatten_replicate, invRev_flatten_replicate]
-    apply prefix_replicate_of_prefix_length_le (FreeGroup.invRev (a.toWord.rotate Iv))
-      (signedOcc (insert j V) j).2.1 JV n
-    · simpa only [hrootV] using hperiodV
-    · simpa only [FreeGroup.invRev_length, List.length_rotate] using hnegativeLength
+    exact profile_prefix_in_full_power hrootV ⟨JV, hperiodV⟩
+      (by simpa only [FreeGroup.invRev_length, List.length_rotate] using hnegativeLength)
   let Fu := Iu + (signedOcc U j).2.1.length
   let Fv := Iv + (W.length - (signedOcc (insert j V) j).2.1.length)
   have hnegativeEnd : Fv + (signedOcc (insert j V) j).2.1.length = Iv + W.length := by
-    have hlen : (signedOcc (insert j V) j).2.1.length ≤ W.length := by
-      simpa only [hWlen] using hnegativeLength
     dsimp only [Fv]
-    omega
+    have hlen : (signedOcc (insert j V) j).2.1.length ≤ W.length :=
+      hnegativeLength.trans_eq hWlen.symm
+    rw [Nat.add_assoc, Nat.sub_add_cancel hlen]
   have hends : Fu + Fv = Iu + Iv + W.length := by dsimp only [Fu]; omega
   have hpositiveCoreU := congrArg List.length (hSigned.core_decomposition U j)
   have hpositiveCoreV := congrArg List.length (hSigned.core_decomposition V j)
@@ -209,21 +261,8 @@ theorem exists_winner_profile_midpoint_frame (m n : ℕ)
     exact Nat.mul_le_mul_right _ (by omega : 4 ≤ n)
   obtain ⟨u₀, v₀, c, d, hframe, hc, hd, hcshort, hdshort, hmid, hequal, hperiodLong⟩ :=
     exists_word_midpoint_profile_frame W (Iu + Iv) a.toWord.length hapos hfour
-  let cut := (Iu + Iv + 1) / 2
-  let shifted := FreeGroup.mk (a.toWord.rotate cut)
-  have hshiftWord : shifted.toWord = a.toWord.rotate cut := by
-    rw [show shifted = FreeGroup.mk (a.toWord.rotate cut) from rfl, FreeGroup.toWord_mk,
-      (cyclicallyReduced_rotate _ hacyc _).isReduced.reduce_eq]
-  have hshiftRel : shifted ^ n ∈ relators n r := by
-    have h := relators_rotate_of_core m n hm hn hbound r hr hprev (a ^ n) ha cut
-    rw [← pow_mk_rotate_of_cyclicallyReduced a hacyc n cut] at h
-    exact h
-  have hshiftCyc : FreeGroup.IsCyclicallyReduced shifted.toWord := by
-    rw [hshiftWord]
-    exact cyclicallyReduced_rotate _ hacyc _
-  have hshiftPower : (shifted ^ n).toWord = W.rotate cut := by
-    rw [word_pow_of_cyclicallyReduced shifted hshiftCyc n, hshiftWord, hWpow,
-        rotate_flatten_replicate]
+  obtain ⟨shifted, hshiftWord, hshiftRel, hshiftPower⟩ :=
+    rotated_profile_relator m n hm hn hbound r hr hprev a ha hacyc ((Iu + Iv + 1) / 2)
   refine ⟨removedLeft, removedRight, capLeft, capRight, middle, cycles, Iu, Iv, Fu, Fv,
     shifted, u₀, v₀, c, d, P, D₁, D₂, D₃, E, tail,
     ?_, hremovedLeft, hremovedRight, hprefix, hraw, hnegative,

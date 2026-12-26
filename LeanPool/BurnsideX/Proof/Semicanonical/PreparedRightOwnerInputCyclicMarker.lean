@@ -76,10 +76,9 @@ variable {m n r Ns : ℕ} {C : FreeGroup (Fin m)}
       signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots
       cost interacts allowedLeft allowedRight minimum corners choice)
 
-include hRun in
-/-- The right-hand actual source-owner/input case, using the same run reflected
-at its actual suffix cut. Partial input periods retain their aligned inverse root. -/
-theorem rank_right_actual_prepared_owner_has_cyclic_thirty_marker
+section
+
+variable
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 1 ≤ r)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -159,7 +158,320 @@ theorem rank_right_actual_prepared_owner_has_cyclic_thirty_marker
     (hInputLong : 78 * inputRoot.toWord.length ≤ inputBody.length)
     (inputCap : FreeGroup (Fin m)) (hOriginalRight : originalRight = inputCap.toWord ++ oldCutRight)
     (hInputCap : ∀ b : FreeGroup (Fin m), b ^ n ∈ relators n (r + 1) →
-      ¬(List.replicate 15 b.toWord).flatten <:+: inputCap.toWord) :
+      ¬(List.replicate 15 b.toWord).flatten <:+: inputCap.toWord)
+
+namespace rank_right_actual_prepared_owner_has_cyclic_thirty_marker
+
+private abbrev ReflectedInputMarkerConstraints : Prop :=
+    let newSuffix : List (Fin m × Bool) := rightHead ++ retainedOutputTail
+    let cutPrefix : List (Fin m × Bool) := retainedOutputHead ++ F
+    let marker : List (Fin m × Bool) := (List.replicate 15 phaseRoot.toWord).flatten
+    let inverseMarker : List (Fin m × Bool) := (List.replicate 15 phaseRoot⁻¹.toWord).flatten
+    let inverseBlock : List (Fin m × Bool) := inverseMarker ++ FreeGroup.invRev phaseH
+    ∀ (_ : phaseRoot⁻¹ ^ n ∈ relators n (r + 1)),
+    ∀ (_ : a⁻¹ ^ n ∉ ⋃ q, ⋃ (_ : q ≤ r + 1), relators n q),
+    ∀ (_ : FreeGroup.invRev marker = inverseMarker),
+    ∀ (_ : inverseBlock ~r a⁻¹.toWord),
+    ∀ (_ : (words mask).toWord = cutPrefix ++ newSuffix),
+    ∀ (_ : C⁻¹.toWord = FreeGroup.invRev oldCutRight ++ FreeGroup.invRev sourceBeforeRight),
+    ∀ (_ : (words (Finset.image Fin.rev ({k ∈ Finset.image Fin.rev mask | k ≤
+      j.rev})))⁻¹.toWord =
+      FreeGroup.invRev newSuffix ++ FreeGroup.invRev sourceBeforeRight),
+    ∀ (_ : (words (Finset.image Fin.rev (Finset.image Fin.rev mask)))⁻¹.toWord =
+      FreeGroup.invRev newSuffix ++ FreeGroup.invRev cutPrefix),
+    ∀ (_ : FreeGroup.invRev oldCutRight =
+      FreeGroup.invRev (familyOcc ∅ j).2.2 ++ FreeGroup.invRev (familyOcc ∅ j).2.1 ++
+      FreeGroup.invRev lostRight ++
+        FreeGroup.invRev rightHead),
+    ∀ (_ : FreeGroup.invRev newSuffix =
+      FreeGroup.invRev (signedOcc mask j).2.2 ++ FreeGroup.invRev (signedOcc mask j).2.1 ++
+      FreeGroup.invRev capRight ++
+        FreeGroup.invRev rightHead),
+    ∀ (_ : FreeGroup.invRev (signedOcc mask i).2.2 = FreeGroup.invRev newSuffix ++
+      FreeGroup.invRev (capLeft ++ F)),
+    ∀ (_ : ∀ (k : Fin Ns),
+      (FreeGroup.invRev (familyOcc (Finset.image Fin.rev ∅) k.rev).2.2).length +
+            (FreeGroup.invRev (familyOcc (Finset.image Fin.rev ∅) k.rev).2.1).length ≤
+          (FreeGroup.invRev oldCutRight).length →
+        k ≤ owner.rev),
+    ∀ (_ : (words mask).toWord.length =
+      (signedOcc mask owner).1.length + (signedOcc mask owner).2.1.length + (signedOcc mask
+      owner).2.2.length),
+    ∀ (_ : (words mask).toWord.length = outsideOriginalLeft.length + N * a.toWord.length +
+      outsideOriginalRight.length),
+    ∀ (_ : (words mask).toWord.length = phasePre.length + phaseCount * phaseBlock.length +
+      phasePost.length),
+    ∀ (_ : (FreeGroup.invRev (signedOcc mask owner).2.2).length ≤ (FreeGroup.invRev
+      outsideOriginalRight).length),
+    ∀ (_ : (words mask)⁻¹.toWord =
+      FreeGroup.invRev outsideOriginalRight ++ (List.replicate N a⁻¹.toWord).flatten ++
+      FreeGroup.invRev outsideOriginalLeft),
+    ∃ b, b ^ n ∈ relators n (r + 1) ∧ ∃ phase, (List.replicate 30 b.toWord).flatten <:+:
+      a.toWord.rotate phase
+
+section
+
+variable
+    (hRunRight : RankWinnerRunHypotheses m n (r + 1) Ns C⁻¹ (fun j => lengths j.rev) (fun j =>
+      FreeGroup.invRev (cores j.rev))
+      (fun j => (FreeGroup.mk (cores j.rev))⁻¹ * (coreRoots j.rev)⁻¹ * FreeGroup.mk (cores
+      j.rev))
+      (fun T => (words (Finset.image Fin.rev T))⁻¹)
+      (fun T j =>
+        (FreeGroup.invRev (familyOcc (Finset.image Fin.rev T) j.rev).2.2,
+          FreeGroup.invRev (familyOcc (Finset.image Fin.rev T) j.rev).2.1,
+          FreeGroup.invRev (familyOcc (Finset.image Fin.rev T) j.rev).1))
+      (fun T j =>
+        (FreeGroup.mk (familyOcc (Finset.image Fin.rev T) j.rev).2.1)⁻¹ * (familyRoots
+      (Finset.image Fin.rev T) j.rev)⁻¹ *
+          FreeGroup.mk (familyOcc (Finset.image Fin.rev T) j.rev).2.1)
+      (fun T j => FreeGroup.invRev (familyRight (Finset.image Fin.rev T) j.rev))
+      (fun T j => FreeGroup.invRev (familyLeft (Finset.image Fin.rev T) j.rev))
+      (fun T j =>
+        (FreeGroup.invRev (sideOcc (Finset.image Fin.rev T) j.rev).2.2,
+          FreeGroup.invRev (sideOcc (Finset.image Fin.rev T) j.rev).2.1,
+          FreeGroup.invRev (sideOcc (Finset.image Fin.rev T) j.rev).1))
+      (fun T j =>
+        (FreeGroup.mk (sideOcc (Finset.image Fin.rev T) j.rev).2.1)⁻¹ * (sideRoots
+      (Finset.image Fin.rev T) j.rev)⁻¹ *
+          FreeGroup.mk (sideOcc (Finset.image Fin.rev T) j.rev).2.1)
+      (fun T j =>
+        (FreeGroup.invRev (signedOcc (Finset.image Fin.rev T) j.rev).2.2,
+          FreeGroup.invRev (signedOcc (Finset.image Fin.rev T) j.rev).2.1,
+          FreeGroup.invRev (signedOcc (Finset.image Fin.rev T) j.rev).1))
+      (fun T j =>
+        (FreeGroup.mk (signedOcc (Finset.image Fin.rev T) j.rev).2.1)⁻¹ * (signedRoots
+      (Finset.image Fin.rev T) j.rev)⁻¹ *
+          FreeGroup.mk (signedOcc (Finset.image Fin.rev T) j.rev).2.1)
+      (fun T j => FreeGroup.invRev (signedRight (Finset.image Fin.rev T) j.rev))
+      (fun T j => FreeGroup.invRev (signedLeft (Finset.image Fin.rev T) j.rev))
+      (fun j b => FreeGroup.invRev (sideCores j.rev b))
+      (fun j b => (FreeGroup.mk (sideCores j.rev b))⁻¹ * (sideCoreRoots j.rev b)⁻¹ *
+      FreeGroup.mk (sideCores j.rev b))
+      (fun j l own q => cost j.rev q own l) (fun i j => interacts i.rev j.rev) (fun j own =>
+      allowedRight j.rev own)
+      (fun j own => allowedLeft j.rev own) (fun j own => ((minimum j.rev own).2, (minimum
+      j.rev own).1))
+      (fun j own => Finset.image Fin.rev (corners j.rev own)) fun k => if k < Ns then choice
+      (Ns - (k + 1)) else false)
+    (hCanonicalRight : B⁻¹ ∈ canonicalWords n (r + 1))
+    (hMirrorRight : ∀ (T : Finset (Fin Ns)), Finset.image Fin.rev (Finset.image Fin.rev T) =
+      T)
+    (hNoInteriorRight : ∀ k ∈ Finset.image Fin.rev mask, k ≤ j.rev ∨ i.rev ≤ k)
+    (hFinalBoundRight : ∀ (k : Fin Ns),
+      (↑(FreeGroup.invRev (signedOcc (Finset.image Fin.rev (Finset.image Fin.rev mask))
+      k.rev).2.1).length : ℚ) ≤
+        ((↑n : ℚ) / 2 + 46) * (↑(lengths k.rev) : ℚ))
+    (hChoiceRight : (if (↑j.rev : ℕ) < Ns then choice (Ns - ((↑j.rev : ℕ) + 1)) else false) =
+      true)
+    (hLeftLongRight : 78 *
+        ((FreeGroup.mk (signedOcc (Finset.image Fin.rev (Finset.image Fin.rev mask))
+      i.rev.rev).2.1)⁻¹ *
+                (signedRoots (Finset.image Fin.rev (Finset.image Fin.rev mask)) i.rev.rev)⁻¹ *
+              FreeGroup.mk (signedOcc (Finset.image Fin.rev (Finset.image Fin.rev mask))
+      i.rev.rev).2.1).toWord.length ≤
+      (FreeGroup.invRev (signedOcc (Finset.image Fin.rev (Finset.image Fin.rev mask))
+      i.rev.rev).2.1).length)
+    (hCore : ∀ q ≤ r + 1 - 1, RankCoreHypotheses m n q triangles)
+    (hInputRight : B⁻¹.toWord = FreeGroup.invRev oldCutRight ++ FreeGroup.invRev
+      inputBeforeRight)
+    (hPhaseBlockLength : phaseBlock.length = a.toWord.length)
+
+include hm hn hbound hr hprev B mask i owner j hIOwner hOwnerJ oldCutRight sourceBeforeRight
+    inputBeforeRight retainedOutputHead retainedOutputTail lostRight capRight capLeft rightHead
+    F hCapRight hWhole a phaseRoot ha hcyclic hPhaseRoot outsideOriginalLeft
+    outsideOriginalRight phaseBlock phaseH phasePre phasePost N phaseCount hN hinterior
+    hPhaseBlock hPhaseCount hPhaseWord hPhaseStart hPhaseEnd centralLow hGlobal hSideFew
+    hSideMany inputHead inputBody originalRight inputRoot inputCopies hInputMax hInputRoot
+    hInputPeriod hInputLong inputCap hOriginalRight hInputCap hRunRight hCanonicalRight
+    hMirrorRight hNoInteriorRight hFinalBoundRight hChoiceRight hLeftLongRight hCore hInputRight
+    hPhaseBlockLength in
+private theorem cyclic_marker_of_reflected_input :
+    ReflectedInputMarkerConstraints (m := m) (n := n) (r := r) (Ns := Ns) (C := C) (words :=
+      words) (familyOcc := familyOcc) (signedOcc := signedOcc) mask i owner j oldCutRight
+      sourceBeforeRight retainedOutputHead retainedOutputTail lostRight capRight capLeft rightHead
+      F a phaseRoot outsideOriginalLeft outsideOriginalRight phaseBlock phaseH phasePre phasePost
+      N phaseCount := by
+  unfold ReflectedInputMarkerConstraints
+  classical
+  intro newSuffix cutPrefix marker inverseMarker inverseBlock hRootInverse hNotInverse
+    hInverseMarker hRotateInverse hFinal hSourceInverse hLeftOnlyInverse hFinalInverse
+    hOldHeldCut hNewHeldCut hInverseRightCut hFirstInverse hOwnerWordLength hOriginalLength
+    hSelectedLength hOwnerOriginInverse hPowerInverse
+  let inversePre : List (Fin m × Bool) := FreeGroup.invRev phasePost ++ FreeGroup.invRev
+    phaseH
+  let inversePost : List (Fin m × Bool) := inverseMarker ++ FreeGroup.invRev phasePre
+  have hSmallInverse : ¬(∃ L' u R' : List (Fin m × Bool), L' ≠ [] ∧ R' ≠ [] ∧
+      IsMaximalRankOccurrence n (r + 1) (FreeGroup.mk (List.replicate N a⁻¹.toWord).flatten) L' u
+          R' ∧
+      ∃ b J, b ^ n ∈ relators n (r + 1) ∧ u <+: (List.replicate J b.toWord).flatten ∧
+        78 * b.toWord.length ≤ u.length) := by
+    rintro ⟨L', u, R', hL, hR, hMax, b, K, hb, hPeriod, hLong⟩
+    obtain ⟨hbInv, hbLength, ⟨J, hPeriodInv⟩, _⟩ := inverse_rank_fractional_period_properties
+      m n hm hn hbound (r + 1) (by omega) hCore b hb u K hPeriod
+    have hMaxBack := hMax.inv m n hm hn hbound (r + 1) hCore
+    have hPowerGroup : (FreeGroup.mk (List.replicate N a⁻¹.toWord).flatten)⁻¹ = a ^ N := by
+      rw [FreeGroup.inv_mk, invRev_flatten_replicate, FreeGroup.toWord_inv,
+          FreeGroup.invRev_invRev]
+      rw [← word_pow_of_cyclicallyReduced a hcyclic.cyclicallyReduced N]
+      exact FreeGroup.mk_toWord
+    rw [hPowerGroup] at hMaxBack
+    apply hinterior
+    refine ⟨FreeGroup.invRev R', FreeGroup.invRev u, FreeGroup.invRev L', ?_, ?_, hMaxBack,
+      (FreeGroup.mk u)⁻¹ * b⁻¹ * FreeGroup.mk u, J, hbInv, hPeriodInv,
+      by simpa only [hbLength, FreeGroup.invRev_length] using hLong⟩
+    · intro hEmpty
+      have hLength := congrArg List.length hEmpty
+      simp only [FreeGroup.invRev_length, List.length_nil] at hLength
+      exact hR (List.length_eq_zero_iff.mp hLength)
+    · intro hEmpty
+      have hLength := congrArg List.length hEmpty
+      simp only [FreeGroup.invRev_length, List.length_nil] at hLength
+      exact hL (List.length_eq_zero_iff.mp hLength)
+  have hM : 1 ≤ phaseCount := by rw [hPhaseCount]; omega
+  have hInverseWord : (words mask)⁻¹.toWord = inversePre ++
+      (List.replicate (phaseCount - 1) inverseBlock).flatten ++ inversePost := by
+    rw [FreeGroup.toWord_inv, hPhaseWord]
+    simpa only [inversePre, inversePost, inverseBlock, hInverseMarker, hPhaseBlock] using
+      invRev_marked_power_prefix_window phasePre phasePost marker phaseH phaseCount hM
+  have hCountMultiply : N * a.toWord.length = phaseCount * phaseBlock.length + a.toWord.length :=
+      by
+    rw [hPhaseBlockLength, hPhaseCount]
+    conv_lhs => rw [show N = (N - 1) + 1 by omega]
+    rw [Nat.add_mul, Nat.one_mul]
+  have hGapLength : phaseH.length ≤ a.toWord.length := by
+    have hLength := congrArg List.length hPhaseBlock
+    simp only [List.length_append] at hLength
+    omega
+  have hPhaseStartInverse : (FreeGroup.invRev outsideOriginalRight).length ≤ inversePre.length :=
+      by
+    simp only [inversePre, List.length_append, FreeGroup.invRev_length]
+    omega
+  have hPhaseUpperInverse : inversePre.length ≤
+      (FreeGroup.invRev outsideOriginalRight).length + 2 * a⁻¹.toWord.length := by
+    simp only [inversePre, List.length_append, FreeGroup.invRev_length, FreeGroup.toWord_inv]
+    omega
+  have hSuffixLength : newSuffix.length ≤ (words mask).toWord.length := by
+    have hLength := congrArg List.length hFinal
+    simp only [newSuffix, cutPrefix, List.length_append] at hLength ⊢
+    omega
+  have hCutLength : (words mask).toWord.length - newSuffix.length = cutPrefix.length := by
+    have hLength := congrArg List.length hFinal
+    simp only [newSuffix, cutPrefix, List.length_append] at hLength ⊢
+    omega
+  have hBlockCut : (List.replicate 15 phaseRoot.toWord).flatten.length + phaseH.length =
+      phaseBlock.length := by
+    simpa only [List.length_append] using congrArg List.length hPhaseBlock.symm
+  obtain ⟨hManyInverse, hFewInverse⟩ := reflected_three_to_four_marker_counts
+    (words mask).toWord.length phasePre.length phasePost.length phaseBlock.length
+    (List.replicate 15 phaseRoot.toWord).flatten.length phaseH.length phaseCount
+    ((words mask).toWord.length - newSuffix.length) (signedOcc mask owner).1.length centralLow
+    (by simpa only [Nat.add_assoc] using hSelectedLength) hBlockCut (Nat.sub_le _ _) (by omega)
+        hGlobal
+    (by rw [hCutLength]; exact hSideFew) (by rw [hCutLength]; exact hSideMany)
+  have hOwnerSuffix : (words mask).toWord.length - (signedOcc mask owner).1.length =
+      (signedOcc mask owner).2.2.length + (signedOcc mask owner).2.1.length := by omega
+  have hCancel : (words mask).toWord.length - ((words mask).toWord.length - newSuffix.length) =
+      newSuffix.length := by omega
+  rw [hOwnerSuffix, hCancel] at hManyInverse hFewInverse
+  obtain ⟨hInputInverseRoot, hInputRootLength, ⟨alignedCopies, hInputInversePeriod⟩, _⟩ :=
+    inverse_rank_fractional_period_properties m n hm hn hbound (r + 1) (by omega) hCore
+      inputRoot hInputRoot inputBody inputCopies hInputPeriod
+  let alignedRoot := (FreeGroup.mk inputBody)⁻¹ * inputRoot⁻¹ * FreeGroup.mk inputBody
+  have hInputInverseMax : IsMaximalRankOccurrence n (r + 1) B⁻¹
+      (FreeGroup.invRev oldCutRight ++ inputCap⁻¹.toWord) (FreeGroup.invRev inputBody)
+          (FreeGroup.invRev inputHead) := by
+    simpa only [hOriginalRight, FreeGroup.invRev_append, ← FreeGroup.toWord_inv] using
+      hInputMax.inv m n hm hn hbound (r + 1) hCore
+  have hInputInverseWord : B⁻¹.toWord = FreeGroup.invRev oldCutRight ++ inputCap⁻¹.toWord ++
+      FreeGroup.invRev inputBody ++ FreeGroup.invRev inputHead := by
+    simpa only [List.append_assoc] using
+      ((isMaximalRankOccurrence_iff n (r + 1) _ _ _ _).mp hInputInverseMax).2.1
+  have hInputInverseLong : 78 * alignedRoot.toWord.length ≤ (FreeGroup.invRev inputBody).length
+      := by
+    simpa only [alignedRoot, hInputRootLength, FreeGroup.invRev_length] using hInputLong
+  have hInputInverseCap : ∀ b : FreeGroup (Fin m), b ^ n ∈ relators n (r + 1) →
+      ¬(List.replicate 15 b.toWord).flatten <:+: inputCap⁻¹.toWord := by
+    intro b hb hSub
+    have hbInv : b⁻¹ ^ n ∈ relators n (r + 1) := by
+      simpa only [inv_pow] using relators_inv_of_core n (r + 1) (by omega) (by omega) hCore (b ^
+          n) hb
+    apply hInputCap b⁻¹ hbInv
+    simpa only [FreeGroup.toWord_inv, invRev_flatten_replicate, FreeGroup.invRev_invRev] using
+        invRev_isInfix hSub
+  have hInverseMarkerLength : (List.replicate 15 phaseRoot⁻¹.toWord).flatten.length =
+      (List.replicate 15 phaseRoot.toWord).flatten.length := by
+    simp only [PowerRemainder.length_flatten_replicate, FreeGroup.toWord_inv,
+        FreeGroup.invRev_length]
+  have hInverseBlockLength : inverseBlock.length = phaseBlock.length := by
+    simpa only [inverseBlock, inverseMarker, List.length_append, hInverseMarkerLength,
+        FreeGroup.invRev_length] using
+      congrArg List.length hPhaseBlock.symm
+  have hInversePreLength : inversePre.length = phasePost.length + phaseH.length := by
+    simp only [inversePre, List.length_append, FreeGroup.invRev_length]
+  obtain ⟨traceRoot, hTraceRoot, phase, hCyclicMarker⟩ :=
+    rank_actual_prepared_owner_has_cyclic_thirty_marker (hRun := hRunRight)
+      hm hn hbound hr hprev B⁻¹ hCanonicalRight (mask.image Fin.rev) j.rev owner.rev i.rev
+      hChoiceRight (Fin.rev_le_rev.mpr hOwnerJ) (Fin.rev_lt_rev.mpr hIOwner) hNoInteriorRight
+      (FreeGroup.invRev oldCutRight) (FreeGroup.invRev newSuffix) (FreeGroup.invRev
+          sourceBeforeRight)
+      (FreeGroup.invRev inputBeforeRight) (FreeGroup.invRev cutPrefix)
+      (FreeGroup.invRev lostRight) (FreeGroup.invRev capRight) (FreeGroup.invRev rightHead)
+      (FreeGroup.invRev (capLeft ++ F))
+      (by simpa only [Finset.image_empty, Fin.rev_rev, FreeGroup.invRev_length, Nat.add_comm]
+          using hWhole)
+      hSourceInverse hInputRight hLeftOnlyInverse hFinalInverse
+      (by simpa only [Finset.image_empty, Fin.rev_rev] using hOldHeldCut)
+      (by simpa only [hMirrorRight, Fin.rev_rev] using hNewHeldCut)
+      (by simpa only [hMirrorRight, Fin.rev_rev] using hInverseRightCut)
+      hFirstInverse hFinalBoundRight hLeftLongRight a⁻¹ phaseRoot⁻¹ ha.inv
+      (hcyclic.inv_of_core hCore) hNotInverse hRootInverse
+      (by intro hSub
+          apply hCapRight phaseRoot hPhaseRoot
+          simpa only [FreeGroup.toWord_inv, invRev_flatten_replicate, FreeGroup.invRev_invRev]
+              using invRev_isInfix hSub)
+      (FreeGroup.invRev outsideOriginalRight) (FreeGroup.invRev outsideOriginalLeft) N hN
+      (by simpa only [hMirrorRight] using hPowerInverse) hSmallInverse
+      (by simpa only [hMirrorRight, Fin.rev_rev] using hOwnerOriginInverse)
+      inverseBlock (FreeGroup.invRev phaseH) inversePre inversePost (phaseCount -
+          1) hRotateInverse rfl
+      (by simpa only [hMirrorRight] using hInverseWord) (by rw [hPhaseCount]; omega)
+      hPhaseStartInverse hPhaseUpperInverse
+      (by simpa only [hMirrorRight, Fin.rev_rev, inverseBlock, inverseMarker, inversePre,
+          List.length_append, FreeGroup.invRev_length, PowerRemainder.length_flatten_replicate,
+          FreeGroup.toWord_inv, hPhaseBlock, hPhaseBlockLength, Nat.add_assoc] using hFewInverse)
+      (by simpa only [hMirrorRight, Fin.rev_rev, inverseBlock, inverseMarker, inversePre,
+          List.length_append, FreeGroup.invRev_length, PowerRemainder.length_flatten_replicate,
+          FreeGroup.toWord_inv, hPhaseBlock, hPhaseBlockLength, Nat.add_assoc] using hManyInverse)
+      inputCap⁻¹.toWord (FreeGroup.invRev inputBody) (FreeGroup.invRev inputHead)
+      alignedRoot alignedCopies (by simpa only [FreeGroup.toWord_inv] using hInputInverseWord)
+      hInputInverseCap (by simpa only [FreeGroup.toWord_inv] using hInputInverseMax)
+          hInputInverseRoot
+      hInputInversePeriod hInputInverseLong
+  obtain ⟨hRootBack, phaseBack, hMarkerBack⟩ := cyclic_thirty_current_marker_of_inverse
+    (by omega) (by omega) hCore a traceRoot hTraceRoot phase hCyclicMarker
+  exact ⟨traceRoot⁻¹, hRootBack, phaseBack, hMarkerBack⟩
+
+end
+
+end rank_right_actual_prepared_owner_has_cyclic_thirty_marker
+
+open rank_right_actual_prepared_owner_has_cyclic_thirty_marker
+
+include hRun hm hn hbound hr hprev B hB hSourceSmall mask i owner j hIOwner hOwnerJ hNoInterior
+    hJChoice hFinalBound hLeftLong oldCutRight sourceBeforeRight inputBeforeRight
+    retainedSourceHead retainedSourceTail retainedOutputHead retainedOutputTail retained
+    lostRight capRight capLeft rightHead F hSourceWord hInputWord hCoherentSource
+    hCoherentRightOutput hCoherentOutput hSourceTail hOutputTail hOutputHead hSourceCutRight
+    hRetainedCut hCapRight hWhole hFirstWhole a phaseRoot ha hcyclic hnot hPhaseRoot
+    outsideOriginalLeft outsideOriginalRight phaseBlock phaseH phasePre phasePost N phaseCount
+    hN hOriginalWord hinterior hOwnerEnd hPhaseRotation hPhaseBlock hPhaseCount hPhaseWord
+    hPhaseStart hPhaseEnd centralLow hGlobal hSideFew hSideMany inputHead inputBody
+    originalRight inputRoot inputCopies hInputMax hInputRoot hInputPeriod hInputLong inputCap
+    hOriginalRight hInputCap in
+/-- The right-hand actual source-owner/input case, using the same run reflected
+at its actual suffix cut. Partial input periods retain their aligned inverse root. -/
+theorem rank_right_actual_prepared_owner_has_cyclic_thirty_marker :
     ∃ b : FreeGroup (Fin m), b ^ n ∈ relators n (r + 1) ∧
       ∃ phase : ℕ, (List.replicate 30 b.toWord).flatten <:+: a.toWord.rotate phase := by
   classical
@@ -318,281 +630,20 @@ theorem rank_right_actual_prepared_owner_has_cyclic_thirty_marker
       (List.replicate N a⁻¹.toWord).flatten ++ FreeGroup.invRev outsideOriginalLeft := by
     simp only [FreeGroup.toWord_inv, hOriginalWord, FreeGroup.invRev_append,
       invRev_flatten_replicate, List.append_assoc]
-  exact cyclic_marker_of_reflected_input hRunRight hCanonicalRight hMirrorRight
+  exact cyclic_marker_of_reflected_input
+    hm hn hbound hr hprev B mask i owner j hIOwner hOwnerJ oldCutRight sourceBeforeRight
+    inputBeforeRight retainedOutputHead retainedOutputTail lostRight capRight capLeft
+    rightHead F hCapRight hWhole a phaseRoot ha hcyclic hPhaseRoot outsideOriginalLeft
+    outsideOriginalRight phaseBlock phaseH phasePre phasePost N phaseCount hN hinterior
+    hPhaseBlock hPhaseCount hPhaseWord hPhaseStart hPhaseEnd centralLow hGlobal hSideFew
+    hSideMany inputHead inputBody originalRight inputRoot inputCopies hInputMax hInputRoot
+    hInputPeriod hInputLong inputCap hOriginalRight hInputCap hRunRight hCanonicalRight hMirrorRight
     hNoInteriorRight hFinalBoundRight hChoiceRight hLeftLongRight hCore hInputRight
     hPhaseBlockLength hRootInverse hNotInverse hInverseMarker hRotateInverse hFinal
     hSourceInverse hLeftOnlyInverse hFinalInverse hOldHeldCut hNewHeldCut hInverseRightCut
     hFirstInverse hOwnerWordLength hOriginalLength hSelectedLength hOwnerOriginInverse
     hPowerInverse
-where
-  cyclic_marker_of_reflected_input
-      (hRunRight : RankWinnerRunHypotheses m n (r + 1) Ns C⁻¹ (fun j => lengths j.rev) (fun j =>
-        FreeGroup.invRev (cores j.rev))
-        (fun j => (FreeGroup.mk (cores j.rev))⁻¹ * (coreRoots j.rev)⁻¹ * FreeGroup.mk (cores
-        j.rev))
-        (fun T => (words (Finset.image Fin.rev T))⁻¹)
-        (fun T j =>
-          (FreeGroup.invRev (familyOcc (Finset.image Fin.rev T) j.rev).2.2,
-            FreeGroup.invRev (familyOcc (Finset.image Fin.rev T) j.rev).2.1,
-            FreeGroup.invRev (familyOcc (Finset.image Fin.rev T) j.rev).1))
-        (fun T j =>
-          (FreeGroup.mk (familyOcc (Finset.image Fin.rev T) j.rev).2.1)⁻¹ * (familyRoots
-        (Finset.image Fin.rev T) j.rev)⁻¹ *
-            FreeGroup.mk (familyOcc (Finset.image Fin.rev T) j.rev).2.1)
-        (fun T j => FreeGroup.invRev (familyRight (Finset.image Fin.rev T) j.rev))
-        (fun T j => FreeGroup.invRev (familyLeft (Finset.image Fin.rev T) j.rev))
-        (fun T j =>
-          (FreeGroup.invRev (sideOcc (Finset.image Fin.rev T) j.rev).2.2,
-            FreeGroup.invRev (sideOcc (Finset.image Fin.rev T) j.rev).2.1,
-            FreeGroup.invRev (sideOcc (Finset.image Fin.rev T) j.rev).1))
-        (fun T j =>
-          (FreeGroup.mk (sideOcc (Finset.image Fin.rev T) j.rev).2.1)⁻¹ * (sideRoots
-        (Finset.image Fin.rev T) j.rev)⁻¹ *
-            FreeGroup.mk (sideOcc (Finset.image Fin.rev T) j.rev).2.1)
-        (fun T j =>
-          (FreeGroup.invRev (signedOcc (Finset.image Fin.rev T) j.rev).2.2,
-            FreeGroup.invRev (signedOcc (Finset.image Fin.rev T) j.rev).2.1,
-            FreeGroup.invRev (signedOcc (Finset.image Fin.rev T) j.rev).1))
-        (fun T j =>
-          (FreeGroup.mk (signedOcc (Finset.image Fin.rev T) j.rev).2.1)⁻¹ * (signedRoots
-        (Finset.image Fin.rev T) j.rev)⁻¹ *
-            FreeGroup.mk (signedOcc (Finset.image Fin.rev T) j.rev).2.1)
-        (fun T j => FreeGroup.invRev (signedRight (Finset.image Fin.rev T) j.rev))
-        (fun T j => FreeGroup.invRev (signedLeft (Finset.image Fin.rev T) j.rev))
-        (fun j b => FreeGroup.invRev (sideCores j.rev b))
-        (fun j b => (FreeGroup.mk (sideCores j.rev b))⁻¹ * (sideCoreRoots j.rev b)⁻¹ *
-        FreeGroup.mk (sideCores j.rev b))
-        (fun j l own q => cost j.rev q own l) (fun i j => interacts i.rev j.rev) (fun j own =>
-        allowedRight j.rev own)
-        (fun j own => allowedLeft j.rev own) (fun j own => ((minimum j.rev own).2, (minimum
-        j.rev own).1))
-        (fun j own => Finset.image Fin.rev (corners j.rev own)) fun k => if k < Ns then choice
-        (Ns - (k + 1)) else false)
-      (hCanonicalRight : B⁻¹ ∈ canonicalWords n (r + 1))
-      (hMirrorRight : ∀ (T : Finset (Fin Ns)), Finset.image Fin.rev (Finset.image Fin.rev T) =
-        T)
-      (hNoInteriorRight : ∀ k ∈ Finset.image Fin.rev mask, k ≤ j.rev ∨ i.rev ≤ k)
-      (hFinalBoundRight : ∀ (k : Fin Ns),
-        (↑(FreeGroup.invRev (signedOcc (Finset.image Fin.rev (Finset.image Fin.rev mask))
-        k.rev).2.1).length : ℚ) ≤
-          ((↑n : ℚ) / 2 + 46) * (↑(lengths k.rev) : ℚ))
-      (hChoiceRight : (if (↑j.rev : ℕ) < Ns then choice (Ns - ((↑j.rev : ℕ) + 1)) else false) =
-        true)
-      (hLeftLongRight : 78 *
-          ((FreeGroup.mk (signedOcc (Finset.image Fin.rev (Finset.image Fin.rev mask))
-        i.rev.rev).2.1)⁻¹ *
-                  (signedRoots (Finset.image Fin.rev (Finset.image Fin.rev mask)) i.rev.rev)⁻¹ *
-                FreeGroup.mk (signedOcc (Finset.image Fin.rev (Finset.image Fin.rev mask))
-        i.rev.rev).2.1).toWord.length ≤
-        (FreeGroup.invRev (signedOcc (Finset.image Fin.rev (Finset.image Fin.rev mask))
-        i.rev.rev).2.1).length)
-      (hCore : ∀ q ≤ r + 1 - 1, RankCoreHypotheses m n q triangles)
-      (hInputRight : B⁻¹.toWord = FreeGroup.invRev oldCutRight ++ FreeGroup.invRev
-        inputBeforeRight)
-      (hPhaseBlockLength : phaseBlock.length = a.toWord.length) :
-      let newSuffix : List (Fin m × Bool) := rightHead ++ retainedOutputTail
-      let cutPrefix : List (Fin m × Bool) := retainedOutputHead ++ F
-      let marker : List (Fin m × Bool) := (List.replicate 15 phaseRoot.toWord).flatten
-      let inverseMarker : List (Fin m × Bool) := (List.replicate 15 phaseRoot⁻¹.toWord).flatten
-      let inverseBlock : List (Fin m × Bool) := inverseMarker ++ FreeGroup.invRev phaseH
-      ∀ (_ : phaseRoot⁻¹ ^ n ∈ relators n (r + 1)),
-      ∀ (_ : a⁻¹ ^ n ∉ ⋃ q, ⋃ (_ : q ≤ r + 1), relators n q),
-      ∀ (_ : FreeGroup.invRev marker = inverseMarker),
-      ∀ (_ : inverseBlock ~r a⁻¹.toWord),
-      ∀ (_ : (words mask).toWord = cutPrefix ++ newSuffix),
-      ∀ (_ : C⁻¹.toWord = FreeGroup.invRev oldCutRight ++ FreeGroup.invRev sourceBeforeRight),
-      ∀ (_ : (words (Finset.image Fin.rev ({k ∈ Finset.image Fin.rev mask | k ≤
-        j.rev})))⁻¹.toWord =
-        FreeGroup.invRev newSuffix ++ FreeGroup.invRev sourceBeforeRight),
-      ∀ (_ : (words (Finset.image Fin.rev (Finset.image Fin.rev mask)))⁻¹.toWord =
-        FreeGroup.invRev newSuffix ++ FreeGroup.invRev cutPrefix),
-      ∀ (_ : FreeGroup.invRev oldCutRight =
-        FreeGroup.invRev (familyOcc ∅ j).2.2 ++ FreeGroup.invRev (familyOcc ∅ j).2.1 ++
-        FreeGroup.invRev lostRight ++
-          FreeGroup.invRev rightHead),
-      ∀ (_ : FreeGroup.invRev newSuffix =
-        FreeGroup.invRev (signedOcc mask j).2.2 ++ FreeGroup.invRev (signedOcc mask j).2.1 ++
-        FreeGroup.invRev capRight ++
-          FreeGroup.invRev rightHead),
-      ∀ (_ : FreeGroup.invRev (signedOcc mask i).2.2 = FreeGroup.invRev newSuffix ++
-        FreeGroup.invRev (capLeft ++ F)),
-      ∀ (_ : ∀ (k : Fin Ns),
-        (FreeGroup.invRev (familyOcc (Finset.image Fin.rev ∅) k.rev).2.2).length +
-              (FreeGroup.invRev (familyOcc (Finset.image Fin.rev ∅) k.rev).2.1).length ≤
-            (FreeGroup.invRev oldCutRight).length →
-          k ≤ owner.rev),
-      ∀ (_ : (words mask).toWord.length =
-        (signedOcc mask owner).1.length + (signedOcc mask owner).2.1.length + (signedOcc mask
-        owner).2.2.length),
-      ∀ (_ : (words mask).toWord.length = outsideOriginalLeft.length + N * a.toWord.length +
-        outsideOriginalRight.length),
-      ∀ (_ : (words mask).toWord.length = phasePre.length + phaseCount * phaseBlock.length +
-        phasePost.length),
-      ∀ (_ : (FreeGroup.invRev (signedOcc mask owner).2.2).length ≤ (FreeGroup.invRev
-        outsideOriginalRight).length),
-      ∀ (_ : (words mask)⁻¹.toWord =
-        FreeGroup.invRev outsideOriginalRight ++ (List.replicate N a⁻¹.toWord).flatten ++
-        FreeGroup.invRev outsideOriginalLeft),
-      ∃ b, b ^ n ∈ relators n (r + 1) ∧ ∃ phase, (List.replicate 30 b.toWord).flatten <:+:
-        a.toWord.rotate phase := by
-    classical
-    intro newSuffix cutPrefix marker inverseMarker inverseBlock hRootInverse hNotInverse
-      hInverseMarker hRotateInverse hFinal hSourceInverse hLeftOnlyInverse hFinalInverse
-      hOldHeldCut hNewHeldCut hInverseRightCut hFirstInverse hOwnerWordLength hOriginalLength
-      hSelectedLength hOwnerOriginInverse hPowerInverse
-    let inversePre : List (Fin m × Bool) := FreeGroup.invRev phasePost ++ FreeGroup.invRev
-      phaseH
-    let inversePost : List (Fin m × Bool) := inverseMarker ++ FreeGroup.invRev phasePre
-    have hSmallInverse : ¬(∃ L' u R' : List (Fin m × Bool), L' ≠ [] ∧ R' ≠ [] ∧
-        IsMaximalRankOccurrence n (r + 1) (FreeGroup.mk (List.replicate N a⁻¹.toWord).flatten) L' u
-            R' ∧
-        ∃ b J, b ^ n ∈ relators n (r + 1) ∧ u <+: (List.replicate J b.toWord).flatten ∧
-          78 * b.toWord.length ≤ u.length) := by
-      rintro ⟨L', u, R', hL, hR, hMax, b, K, hb, hPeriod, hLong⟩
-      obtain ⟨hbInv, hbLength, ⟨J, hPeriodInv⟩, _⟩ := inverse_rank_fractional_period_properties
-        m n hm hn hbound (r + 1) (by omega) hCore b hb u K hPeriod
-      have hMaxBack := hMax.inv m n hm hn hbound (r + 1) hCore
-      have hPowerGroup : (FreeGroup.mk (List.replicate N a⁻¹.toWord).flatten)⁻¹ = a ^ N := by
-        rw [FreeGroup.inv_mk, invRev_flatten_replicate, FreeGroup.toWord_inv,
-            FreeGroup.invRev_invRev]
-        rw [← word_pow_of_cyclicallyReduced a hcyclic.cyclicallyReduced N]
-        exact FreeGroup.mk_toWord
-      rw [hPowerGroup] at hMaxBack
-      apply hinterior
-      refine ⟨FreeGroup.invRev R', FreeGroup.invRev u, FreeGroup.invRev L', ?_, ?_, hMaxBack,
-        (FreeGroup.mk u)⁻¹ * b⁻¹ * FreeGroup.mk u, J, hbInv, hPeriodInv,
-        by simpa only [hbLength, FreeGroup.invRev_length] using hLong⟩
-      · intro hEmpty
-        have hLength := congrArg List.length hEmpty
-        simp only [FreeGroup.invRev_length, List.length_nil] at hLength
-        exact hR (List.length_eq_zero_iff.mp hLength)
-      · intro hEmpty
-        have hLength := congrArg List.length hEmpty
-        simp only [FreeGroup.invRev_length, List.length_nil] at hLength
-        exact hL (List.length_eq_zero_iff.mp hLength)
-    have hM : 1 ≤ phaseCount := by rw [hPhaseCount]; omega
-    have hInverseWord : (words mask)⁻¹.toWord = inversePre ++
-        (List.replicate (phaseCount - 1) inverseBlock).flatten ++ inversePost := by
-      rw [FreeGroup.toWord_inv, hPhaseWord]
-      simpa only [inversePre, inversePost, inverseBlock, hInverseMarker, hPhaseBlock] using
-        invRev_marked_power_prefix_window phasePre phasePost marker phaseH phaseCount hM
-    have hCountMultiply : N * a.toWord.length = phaseCount * phaseBlock.length + a.toWord.length :=
-        by
-      rw [hPhaseBlockLength, hPhaseCount]
-      conv_lhs => rw [show N = (N - 1) + 1 by omega]
-      rw [Nat.add_mul, Nat.one_mul]
-    have hGapLength : phaseH.length ≤ a.toWord.length := by
-      have hLength := congrArg List.length hPhaseBlock
-      simp only [List.length_append] at hLength
-      omega
-    have hPhaseStartInverse : (FreeGroup.invRev outsideOriginalRight).length ≤ inversePre.length :=
-        by
-      simp only [inversePre, List.length_append, FreeGroup.invRev_length]
-      omega
-    have hPhaseUpperInverse : inversePre.length ≤
-        (FreeGroup.invRev outsideOriginalRight).length + 2 * a⁻¹.toWord.length := by
-      simp only [inversePre, List.length_append, FreeGroup.invRev_length, FreeGroup.toWord_inv]
-      omega
-    have hSuffixLength : newSuffix.length ≤ (words mask).toWord.length := by
-      have hLength := congrArg List.length hFinal
-      simp only [newSuffix, cutPrefix, List.length_append] at hLength ⊢
-      omega
-    have hCutLength : (words mask).toWord.length - newSuffix.length = cutPrefix.length := by
-      have hLength := congrArg List.length hFinal
-      simp only [newSuffix, cutPrefix, List.length_append] at hLength ⊢
-      omega
-    have hBlockCut : (List.replicate 15 phaseRoot.toWord).flatten.length + phaseH.length =
-        phaseBlock.length := by
-      simpa only [List.length_append] using congrArg List.length hPhaseBlock.symm
-    obtain ⟨hManyInverse, hFewInverse⟩ := reflected_three_to_four_marker_counts
-      (words mask).toWord.length phasePre.length phasePost.length phaseBlock.length
-      (List.replicate 15 phaseRoot.toWord).flatten.length phaseH.length phaseCount
-      ((words mask).toWord.length - newSuffix.length) (signedOcc mask owner).1.length centralLow
-      (by simpa only [Nat.add_assoc] using hSelectedLength) hBlockCut (Nat.sub_le _ _) (by omega)
-          hGlobal
-      (by rw [hCutLength]; exact hSideFew) (by rw [hCutLength]; exact hSideMany)
-    have hOwnerSuffix : (words mask).toWord.length - (signedOcc mask owner).1.length =
-        (signedOcc mask owner).2.2.length + (signedOcc mask owner).2.1.length := by omega
-    have hCancel : (words mask).toWord.length - ((words mask).toWord.length - newSuffix.length) =
-        newSuffix.length := by omega
-    rw [hOwnerSuffix, hCancel] at hManyInverse hFewInverse
-    obtain ⟨hInputInverseRoot, hInputRootLength, ⟨alignedCopies, hInputInversePeriod⟩, _⟩ :=
-      inverse_rank_fractional_period_properties m n hm hn hbound (r + 1) (by omega) hCore
-        inputRoot hInputRoot inputBody inputCopies hInputPeriod
-    let alignedRoot := (FreeGroup.mk inputBody)⁻¹ * inputRoot⁻¹ * FreeGroup.mk inputBody
-    have hInputInverseMax : IsMaximalRankOccurrence n (r + 1) B⁻¹
-        (FreeGroup.invRev oldCutRight ++ inputCap⁻¹.toWord) (FreeGroup.invRev inputBody)
-            (FreeGroup.invRev inputHead) := by
-      simpa only [hOriginalRight, FreeGroup.invRev_append, ← FreeGroup.toWord_inv] using
-        hInputMax.inv m n hm hn hbound (r + 1) hCore
-    have hInputInverseWord : B⁻¹.toWord = FreeGroup.invRev oldCutRight ++ inputCap⁻¹.toWord ++
-        FreeGroup.invRev inputBody ++ FreeGroup.invRev inputHead := by
-      simpa only [List.append_assoc] using
-        ((isMaximalRankOccurrence_iff n (r + 1) _ _ _ _).mp hInputInverseMax).2.1
-    have hInputInverseLong : 78 * alignedRoot.toWord.length ≤ (FreeGroup.invRev inputBody).length
-        := by
-      simpa only [alignedRoot, hInputRootLength, FreeGroup.invRev_length] using hInputLong
-    have hInputInverseCap : ∀ b : FreeGroup (Fin m), b ^ n ∈ relators n (r + 1) →
-        ¬(List.replicate 15 b.toWord).flatten <:+: inputCap⁻¹.toWord := by
-      intro b hb hSub
-      have hbInv : b⁻¹ ^ n ∈ relators n (r + 1) := by
-        simpa only [inv_pow] using relators_inv_of_core n (r + 1) (by omega) (by omega) hCore (b ^
-            n) hb
-      apply hInputCap b⁻¹ hbInv
-      simpa only [FreeGroup.toWord_inv, invRev_flatten_replicate, FreeGroup.invRev_invRev] using
-          invRev_isInfix hSub
-    have hInverseMarkerLength : (List.replicate 15 phaseRoot⁻¹.toWord).flatten.length =
-        (List.replicate 15 phaseRoot.toWord).flatten.length := by
-      simp only [PowerRemainder.length_flatten_replicate, FreeGroup.toWord_inv,
-          FreeGroup.invRev_length]
-    have hInverseBlockLength : inverseBlock.length = phaseBlock.length := by
-      simpa only [inverseBlock, inverseMarker, List.length_append, hInverseMarkerLength,
-          FreeGroup.invRev_length] using
-        congrArg List.length hPhaseBlock.symm
-    have hInversePreLength : inversePre.length = phasePost.length + phaseH.length := by
-      simp only [inversePre, List.length_append, FreeGroup.invRev_length]
-    obtain ⟨traceRoot, hTraceRoot, phase, hCyclicMarker⟩ :=
-      rank_actual_prepared_owner_has_cyclic_thirty_marker (hRun := hRunRight)
-        hm hn hbound hr hprev B⁻¹ hCanonicalRight (mask.image Fin.rev) j.rev owner.rev i.rev
-        hChoiceRight (Fin.rev_le_rev.mpr hOwnerJ) (Fin.rev_lt_rev.mpr hIOwner) hNoInteriorRight
-        (FreeGroup.invRev oldCutRight) (FreeGroup.invRev newSuffix) (FreeGroup.invRev
-            sourceBeforeRight)
-        (FreeGroup.invRev inputBeforeRight) (FreeGroup.invRev cutPrefix)
-        (FreeGroup.invRev lostRight) (FreeGroup.invRev capRight) (FreeGroup.invRev rightHead)
-        (FreeGroup.invRev (capLeft ++ F))
-        (by simpa only [Finset.image_empty, Fin.rev_rev, FreeGroup.invRev_length, Nat.add_comm]
-            using hWhole)
-        hSourceInverse hInputRight hLeftOnlyInverse hFinalInverse
-        (by simpa only [Finset.image_empty, Fin.rev_rev] using hOldHeldCut)
-        (by simpa only [hMirrorRight, Fin.rev_rev] using hNewHeldCut)
-        (by simpa only [hMirrorRight, Fin.rev_rev] using hInverseRightCut)
-        hFirstInverse hFinalBoundRight hLeftLongRight a⁻¹ phaseRoot⁻¹ ha.inv
-        (hcyclic.inv_of_core hCore) hNotInverse hRootInverse
-        (by intro hSub
-            apply hCapRight phaseRoot hPhaseRoot
-            simpa only [FreeGroup.toWord_inv, invRev_flatten_replicate, FreeGroup.invRev_invRev]
-                using invRev_isInfix hSub)
-        (FreeGroup.invRev outsideOriginalRight) (FreeGroup.invRev outsideOriginalLeft) N hN
-        (by simpa only [hMirrorRight] using hPowerInverse) hSmallInverse
-        (by simpa only [hMirrorRight, Fin.rev_rev] using hOwnerOriginInverse)
-        inverseBlock (FreeGroup.invRev phaseH) inversePre inversePost (phaseCount -
-            1) hRotateInverse rfl
-        (by simpa only [hMirrorRight] using hInverseWord) (by rw [hPhaseCount]; omega)
-        hPhaseStartInverse hPhaseUpperInverse
-        (by simpa only [hMirrorRight, Fin.rev_rev, inverseBlock, inverseMarker, inversePre,
-            List.length_append, FreeGroup.invRev_length, PowerRemainder.length_flatten_replicate,
-            FreeGroup.toWord_inv, hPhaseBlock, hPhaseBlockLength, Nat.add_assoc] using hFewInverse)
-        (by simpa only [hMirrorRight, Fin.rev_rev, inverseBlock, inverseMarker, inversePre,
-            List.length_append, FreeGroup.invRev_length, PowerRemainder.length_flatten_replicate,
-            FreeGroup.toWord_inv, hPhaseBlock, hPhaseBlockLength, Nat.add_assoc] using hManyInverse)
-        inputCap⁻¹.toWord (FreeGroup.invRev inputBody) (FreeGroup.invRev inputHead)
-        alignedRoot alignedCopies (by simpa only [FreeGroup.toWord_inv] using hInputInverseWord)
-        hInputInverseCap (by simpa only [FreeGroup.toWord_inv] using hInputInverseMax)
-            hInputInverseRoot
-        hInputInversePeriod hInputInverseLong
-    obtain ⟨hRootBack, phaseBack, hMarkerBack⟩ := cyclic_thirty_current_marker_of_inverse
-      (by omega) (by omega) hCore a traceRoot hTraceRoot phase hCyclicMarker
-    exact ⟨traceRoot⁻¹, hRootBack, phaseBack, hMarkerBack⟩
 
+end
 end
 end BurnsideX.Proof

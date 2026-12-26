@@ -23,7 +23,10 @@ namespace BurnsideX.Proof
 
 open ART -- Pinned upstream proof declarations
 
-theorem rank_no_interior_winner_old_quotient_eq (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
+section
+
+variable
+    (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
     (hbound : 491 ≤ n) (r : ℕ) (hr : 2 ≤ r)
     (triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -96,7 +99,18 @@ theorem rank_no_interior_winner_old_quotient_eq (m n : ℕ) (hm : 2 ≤ m) (hn :
       (familyOcc ∅ i).1.length + (familyOcc ∅ i).2.1.length < P.length + Npow * a.toWord.length))
     (hOtherNoInterior : ∀ i : Fin M, ¬(P.length < (otherFamilyOcc ∅ i).1.length ∧
       (otherFamilyOcc ∅ i).1.length + (otherFamilyOcc ∅ i).2.1.length < P.length + Mpow *
-          a.toWord.length)) :
+          a.toWord.length))
+
+include m n hm hn hbound r hr triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners choice otherChoice hRun
+    hOtherRun hA hB hMuA hMuB a ha hnot P Q Npow Mpow hNpow hMpow hAword hBword hNoInterior
+    hOtherNoInterior in
+theorem rank_no_interior_winner_old_quotient_eq :
     let f := QuotientGroup.mk' (Subgroup.normalClosure (⋃ q ≤ r - 1, relators (m := m) n q))
     f (otherWords (Finset.univ.filter (fun i : Fin M => otherChoice i.val = true))) =
       f (words (Finset.univ.filter (fun i : Fin N => choice i.val = true ∧
@@ -224,5 +238,7 @@ theorem rank_no_interior_winner_old_quotient_eq (m n : ℕ) (hm : 2 ≤ m) (hn :
       _ = _ := by rw [← hRightAction]
   rw [hFull, hRightValue]
   simp only [mul_assoc]
+
+end
 
 end BurnsideX.Proof

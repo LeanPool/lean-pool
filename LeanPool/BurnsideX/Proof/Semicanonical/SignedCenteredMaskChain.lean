@@ -91,7 +91,7 @@ theorem rank_signed_unprocessed_measure_lt_of_one_side_empty
   · rw [hempty, hEmpty]
     exact lt_add_of_pos_right _ (Nat.cast_pos.mpr (Nat.succ_pos 30))
   · have hpos : 0 < adjacent.card :=
-      Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hempty)
+      Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hempty)
     obtain ⟨k, hk⟩ := Finset.card_eq_one.mp
       (le_antisymm hCard (Nat.succ_le_of_lt hpos))
     have hkM : k ∈ M := (Finset.mem_filter.mp
@@ -154,7 +154,7 @@ theorem rank_signed_mask_mu_chain_of_unique_large
       by_cases hex : ∃ e : Fin N, (n : ℚ) - 169 < cost e false false false
       · obtain ⟨e, he⟩ := hex
         exact ⟨e, fun j hne => le_of_not_gt (fun hj => hne (hUniqueLarge j e hj he))⟩
-      · obtain ⟨e, _⟩ := Finset.nonempty_iff_ne_empty.mpr hTempty
+      · obtain ⟨e, _⟩ := Finset.ne_empty_iff_nonempty.mp hTempty
         exact ⟨e, fun j _ => le_of_not_gt (fun hj => hex ⟨j, hj⟩)⟩
     obtain ⟨e, hSmallOther⟩ := hexception
     obtain ⟨mix, hzero, hlast, hsub, hPending, hsteps⟩ :=
