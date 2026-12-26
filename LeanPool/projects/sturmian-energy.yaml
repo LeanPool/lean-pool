@@ -1,0 +1,61 @@
+slug: sturmian-energy
+title: Sturmian minimizers and the sharp threshold for geometric pairwise energy
+summary: >-
+  For integers 2 ≤ r ≤ s and real p ≥ 2, classifies the minimizers of geometric
+  pairwise energy over r-element subsets of {0, …, s − 1} as the canonical
+  Sturmian configuration and its reflection. Explicit two-hole configurations
+  establish sharpness for 1 < p < 2. For real p ≥ 2 and 3 ≤ r < s, the gap
+  reduction of an admissible minimizer proves the framing conclusion of Sander
+  and Sander and a stronger termination property.
+  The library also proves identities and extremal results for binary digit-sum
+  variance, Béjian–Faure discrepancy, and circulant Fourier energy.
+branch: combinatorics
+entry_module: LeanPool.SturmianEnergy
+authors:
+  - Christian Rolando
+source:
+  title: Sturmian minimizers of geometric pairwise energy, sharp threshold at p = 2, and proof of a conjecture of Sander and Sander
+  url: https://github.com/LegatronX/sturmian-energy/tree/f18f2a91c61e24c1ccfcec87dd684143e2a1ab20
+  github_repo: LegatronX/sturmian-energy
+  commit: f18f2a91c61e24c1ccfcec87dd684143e2a1ab20
+  announcement_url: https://doi.org/10.5281/zenodo.25202768
+  announcement_date: '2026-12-15'
+license: MIT
+status: verified
+provenance: mix
+provenance_evidence: >-
+  The classification is provisional pending confirmation of Lean proof authorship.
+  Christian Rolando directed the research and verified the statements. The preprint credits
+  the Gemini-family Antigravity assistant with Lean formalization assistance, including
+  singular-word classification and Euclidean reduction. The division of Lean proof writing
+  remains unconfirmed.
+main_declarations:
+  - SturmianEnergy.theorem_T1
+  - SturmianEnergy.theorem_T3
+  - SturmianEnergy.sander_sander_conjecture_6_1
+main_results:
+  - declaration: SturmianEnergy.theorem_T1
+    informal: >-
+      For integers 2 ≤ r ≤ s and real p ≥ 2, the canonical Sturmian configuration and its
+      reflection are exactly the minimizers of geometric pairwise energy among admissible
+      r-element subsets of {0, …, s − 1}.
+    source_ref: Rolando, Theorem 1.1(1).
+  - declaration: SturmianEnergy.theorem_T3
+    informal: For every real p strictly between one and two, a two-hole competitor beats the canonical configuration at arbitrarily large sizes.
+    source_ref: Rolando, Theorem 1.2 and its universal-threshold conclusion.
+  - declaration: SturmianEnergy.sander_sander_conjecture_6_1
+    informal: >-
+      For real p ≥ 2 and integers 3 ≤ r < s, take an admissible minimizer of geometric
+      pairwise energy. When a defined gap-reduction iterate is unframed, every preceding
+      iterate is defined and framed.
+    source_ref: Rolando, Theorem 1.3(1), and Sander and Sander, Conjecture 6.1.
+msc:
+  - '05C50'
+  - '11A63'
+  - '11K38'
+  - '68R15'
+tags:
+  - Sturmian words
+  - graph energy
+  - digit-sum variance
+  - discrepancy
