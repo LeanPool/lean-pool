@@ -1,12 +1,12 @@
 slug: c19-radiation-recoil
-title: First recoil of a material slab under a light pulse
-summary: A finite pulse mask takes two prepared samples of an existing Maxwell carrier.
-  Under the full reciprocal cubic-lattice update, a freely evolving material slab
-  acquires a positive first displacement of its conserved phase-charge center.
-  Mirroring the incident preparation reverses the displacement exactly.
-  Reversing only the temporal phase advance flips the sign with the spatial mask fixed.
-  The matched no-pulse launch gives zero, and the original plane retains over
-  99 percent of the material phase charge. The result concerns the first recoil interval.
+title: Two recoil displacements of a material slab under a light pulse
+summary: Two prepared samples of a masked Maxwell carrier and a live material slab evolve
+  under a reciprocal cubic-lattice update. On the same nine-plane preparation the conserved
+  material phase-charge center moves forward during two consecutive intervals. A mirrored
+  launch reverses the displacement, and a matched no-pulse launch stays centered. During the
+  second interval the incoming transverse optical spring reading at the original slab plane
+  exceeds one percent of the preceding two intervals combined. The result leaves post-clearance
+  recoil and mechanical momentum transfer open.
 branch: mathematical physics
 entry_module: LeanPool.C19RadiationRecoil
 authors:
@@ -15,23 +15,36 @@ source:
   title: LeanRadiationPressureDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanRadiationPressureDerivation/tree/d03a7408e13b3ad992e5b757a2aa9fb1e375633e
+  url: https://github.com/gpartin/LeanRadiationPressureDerivation/tree/b873e63f69c92bf80e6c5880820b53bd0ac0ee67
   github_repo: gpartin/LeanRadiationPressureDerivation
-  commit: d03a7408e13b3ad992e5b757a2aa9fb1e375633e
+  commit: b873e63f69c92bf80e6c5880820b53bd0ac0ee67
 license: MIT
 status: verified
 provenance: AI
-provenance_evidence: G. D. Partin directed the research. AI assistance produced the Lean
-  formalization, verification, and downstream port.
+provenance_evidence: G. D. Partin directed the research. AI assistance produced the Lean formalization,
+  verification, and downstream port.
 main_declarations:
 - RadiationPressure.recoil_experiment
+- RadiationPressure.Wide.first_interval_on_nine
+- RadiationPressure.Wide.next_interval_controls
+- RadiationPressure.Wide.followup_not_cleared_at_one_percent
 main_results:
 - declaration: RadiationPressure.recoil_experiment
-  informal: On the prepared planar slab, the incoming pulse gives a strictly positive
-    normalized first charge-moment displacement. The mirrored pulse gives its negative,
-    the matched no-pulse experiment gives zero, and the same-mask opposite phase
-    advance gives a negative displacement. Over 99 percent of the conserved
-    material phase charge remains on the original plane.
+  informal: On the prepared planar slab, the incoming pulse gives a strictly positive normalized
+    first charge-moment displacement. The mirrored pulse gives its negative, the matched no-pulse
+    experiment gives zero, and the same-mask opposite phase advance gives a negative displacement.
+    Over 99 percent of the conserved material phase charge remains on the original plane.
+- declaration: RadiationPressure.Wide.first_interval_on_nine
+  informal: The first displacement on the nine-plane history equals the proved first recoil
+    on the original planar preparation.
+- declaration: RadiationPressure.Wide.next_interval_controls
+  informal: The same nine-plane history has a strictly forward displacement in the next interval.
+    The mirrored preparation gives the negative displacement, and the matched no-pulse preparation
+    gives zero.
+- declaration: RadiationPressure.Wide.followup_not_cleared_at_one_percent
+  informal: During the second forward interval, incoming transverse optical spring flow at
+    the original slab plane exceeds one percent of the previous two intervals combined. The
+    interval does not meet this clearance criterion.
 tags:
 - mathematical-physics
 - maxwell-equations

@@ -9,7 +9,15 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.C19RadiationRecoil
 public import LeanPool.C19RadiationRecoil.Balance
 public import LeanPool.C19RadiationRecoil.Carrier
+public import LeanPool.C19RadiationRecoil.ClearanceCheck
+public import LeanPool.C19RadiationRecoil.Followup
 public import LeanPool.C19RadiationRecoil.Launch
+public import LeanPool.C19RadiationRecoil.OpticalError
+public import LeanPool.C19RadiationRecoil.OpticalFlow
 public import LeanPool.C19RadiationRecoil.Planar
 public import LeanPool.C19RadiationRecoil.Recoil
 public import LeanPool.C19RadiationRecoil.Submission
+public import LeanPool.C19RadiationRecoil.Support
+public import LeanPool.C19RadiationRecoil.Transport
+public import LeanPool.C19RadiationRecoil.Wide
+public import LeanPool.C19RadiationRecoil.Window

@@ -1,14 +1,15 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: First recoil of a material slab under a light pulse
-  description: A finite pulse mask takes two prepared samples of an existing Maxwell
-    carrier. Under the full reciprocal cubic-lattice update, a freely evolving material
-    slab acquires a positive first displacement of its conserved phase-charge center.
-    Mirroring the incident preparation reverses the displacement exactly. Reversing
-    only the temporal phase advance flips the sign with the spatial mask fixed. The
-    matched no-pulse launch gives zero, and the original plane retains over 99 percent
-    of the material phase charge. The result concerns the first recoil interval.
+  name: Two recoil displacements of a material slab under a light pulse
+  description: Two prepared samples of a masked Maxwell carrier and a live material
+    slab evolve under a reciprocal cubic-lattice update. On the same nine-plane preparation
+    the conserved material phase-charge center moves forward during two consecutive
+    intervals. A mirrored launch reverses the displacement, and a matched no-pulse
+    launch stays centered. During the second interval the incoming transverse optical
+    spring reading at the original slab plane exceeds one percent of the preceding
+    two intervals combined. The result leaves post-clearance recoil and mechanical
+    momentum transfer open.
   authors:
   - G. D. Partin
   license: MIT
@@ -18,19 +19,22 @@ classification:
   - 81T25
 sources:
 - title: LeanRadiationPressureDerivation
-  id: https://github.com/gpartin/LeanRadiationPressureDerivation/tree/d03a7408e13b3ad992e5b757a2aa9fb1e375633e
+  id: https://github.com/gpartin/LeanRadiationPressureDerivation/tree/b873e63f69c92bf80e6c5880820b53bd0ac0ee67
   relationship: other
   note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: gpartin/LeanRadiationPressureDerivation
-  id: https://github.com/gpartin/LeanRadiationPressureDerivation/tree/d03a7408e13b3ad992e5b757a2aa9fb1e375633e
+  id: https://github.com/gpartin/LeanRadiationPressureDerivation/tree/b873e63f69c92bf80e6c5880820b53bd0ac0ee67
   relationship: adapts
-  note: 'Source revision recorded on import: d03a7408e13b3ad992e5b757a2aa9fb1e375633e.'
+  note: 'Source revision recorded on import: b873e63f69c92bf80e6c5880820b53bd0ac0ee67.'
 status:
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
   - declaration: RadiationPressure.recoil_experiment
+  - declaration: RadiationPressure.Wide.first_interval_on_nine
+  - declaration: RadiationPressure.Wide.next_interval_controls
+  - declaration: RadiationPressure.Wide.followup_not_cleared_at_one_percent
 automation:
   methods:
   - method: other

@@ -225,5 +225,68 @@ theorem recoil_experiment :
   exact ⟨forward_recoil, mirrored_recoil, no_pulse_recoil, phase_direction_control,
     central_charge_retained⟩
 
+/-- On a plane where the material vector has only its first component, the
+first regulator component has zero direct exterior-area force. The full
+local well and the native spring remain in the update. -/
+private theorem first_chi_component_step (p q : State Plane) (z : Plane)
+    (hp : q.psi z 1 = 0) (hq : q.psi z 2 = 0) :
+    (next p q).chi z 0 =
+      2 * q.chi z 0 - p.chi z 0 +
+      (tau : ℂ) * (-((density (q.psi z) + 3 * (density (q.chi z) - 19 ^ 2) ^ 5 /
+        19 ^ 8 : ℝ) : ℂ) * q.chi z 0 +
+        12 * (q.chi (z + 1) 0 - q.chi z 0) + 12 * (q.chi (z - 1) 0 - q.chi z 0)) := by
+  have hh := congrFun (native_vector_step geometry dt p q) z
+  change atSite (next p q) z = _ at hh
+  have hc := congrArg (fun x : SiteVector => x.2 0) hh
+  change (next p q).chi z 0 = _ at hc
+  rw [hc]
+  simp [vectorForce, vectorLayer, atSite, localForce, onsiteGradient, stateOfLayer, dt_sq,
+    planarStencil, transportResponse, wedgeAdjoint, channels, c3ScaleReal, hp, hq,
+    Complex.real_smul, Pi.smul_apply]
+  ring
+
+/-- The first regulator component strengthens at the slab on the same
+measured interval in which the leading front has already reached plane one.
+A front crossing is therefore insufficient as a clearance test. -/
+theorem first_wake_and_front :
+    ((second true 1).chi 0 0).re < ((third true 1).chi 0 0).re ∧
+      0 < ((third true 1).chi 1 0).re := by
+  have h0 : atSite (second true 1) 0 = (psiMid, chiMid) :=
+    (second_sample true 1 0).trans (mid_sample 1)
+  have hl : atSite (second true 1) (-1) = (psiLeft, chiLeft 1) :=
+    (second_sample true 1 (-1)).trans (left_sample 1)
+  have hr : atSite (second true 1) 1 = (psiRight, chiRight) :=
+    (second_sample true 1 1).trans (right_sample 1)
+  have far : ((second true 1).chi 2 0).re = 0 := by
+    have e := congrArg (fun x : SiteVector => (x.2 0).re) (second_sample true 1 2)
+    change ((second true 1).chi 2 0).re = _ at e
+    rw [e]
+    norm_num [sample, atSite, launch, matter, chiSample, maskSample, vec, channels, wedge,
+      wedgeAdjoint, localForce, onsiteGradient, stateOfLayer, transportResponse, c3ScaleReal,
+      c3Zero, Prod.fst_smul, Prod.snd_smul, Pi.smul_apply,
+      show (2 : Plane) + 1 = 3 by decide, show (3 : Plane) ≠ 0 by decide,
+      show (3 : Plane) ≠ -1 by decide, show (3 : Plane) ≠ -2 by decide]
+  have m0 : (second true 1).psi 0 = psiMid := congrArg Prod.fst h0
+  have m1 : (second true 1).psi 1 = psiRight := congrArg Prod.fst hr
+  have c0 : (second true 1).chi 0 = chiMid := congrArg Prod.snd h0
+  have cl : (second true 1).chi (-1) = chiLeft 1 := congrArg Prod.snd hl
+  have cr : (second true 1).chi 1 = chiRight := congrArg Prod.snd hr
+  have ht (z : Plane) (a : (second true 1).psi z 1 = 0) (b : (second true 1).psi z 2 = 0) :=
+    congrArg Complex.re (first_chi_component_step (launch true 1 false) (second true 1) z a b)
+  have core := ht 0 (by simp [m0, psiMid, vec]) (by simp [m0, psiMid, vec])
+  have tip := ht 1 (by simp [m1, psiRight, vec]) (by simp [m1, psiRight, vec])
+  change ((third true 1).chi 0 0).re = _ at core
+  change ((third true 1).chi 1 0).re = _ at tip
+  constructor
+  · rw [core, c0]
+    norm_num [c0, cl, m0, cr, launch, chiSample, maskSample, chiMid, chiLeft, chiRight,
+      psiMid, vec, density, Fin.sum_univ_three, Complex.normSq_apply, Complex.add_re,
+      Complex.add_im, Complex.sub_re, Complex.mul_re, Complex.mul_im,
+      show (0 : Plane) + 1 = 1 by decide]
+  · rw [tip]
+    norm_num [far, c0, cr, launch, chiSample, maskSample, chiMid, chiRight, vec,
+      Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.mul_im,
+      show (1 : Plane) + 1 = 2 by decide]
+
 end
 end RadiationPressure

@@ -8,15 +8,17 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19RadiationRecoil.Carrier
-public import LeanPool.C19RadiationRecoil.Recoil
+public import LeanPool.C19RadiationRecoil.ClearanceCheck
 
 /-!
-# First recoil of a material slab under a light pulse
+# Two recoil displacements of a material slab under a light pulse
 
-Source: url:https://github.com/gpartin/LeanRadiationPressureDerivation/tree/d03a7408e13b3ad992e5b757a2aa9fb1e375633e
+Source: url:https://github.com/gpartin/LeanRadiationPressureDerivation/tree/b873e63f69c92bf80e6c5880820b53bd0ac0ee67
 Authors: G. D. Partin
 Status: verified
-Main declarations: `RadiationPressure.recoil_experiment`
+Main declarations: `RadiationPressure.recoil_experiment`,
+  `RadiationPressure.Wide.first_interval_on_nine`, `RadiationPressure.Wide.next_interval_controls`,
+  `RadiationPressure.Wide.followup_not_cleared_at_one_percent`
 Tags: mathematical-physics, maxwell-equations, waves, lattice-field-theory
 MSC: 78A25, 81T25
 -/
