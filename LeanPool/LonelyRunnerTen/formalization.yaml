@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The lonely runner conjecture up to ten runners
+  description: Proves the lonely runner bound for at most ten runners, including the
+    stationary runner. The development formalizes both the positive-integer speed
+    formulation and the signed-speed formulation on the unit circle. It uses lattice
+    covolume bounds, tight-orbit arguments, and kernel-checked finite certificates.
+  authors:
+  - David H. Silver
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11J13
+  - 05D10
+sources:
+- title: Nine and ten lonely runners
+  relationship: adapts
+  id: https://doi.org/10.37236/14972
+  authors:
+  - Tanupat Trakulthongchai
+  note: Sections 4.1 and 4.2 prove the nine- and ten-runner cases by sieving
+    modular covers. The nine-runner proof lifts through levels 1, 3, and 9,
+    and the ten-runner proof combines lifts through 2 and 5 at level 10.
+    Silver's Lean development adapts the prime sieve using a certificate
+    verifier with successive dyadic lifts, composite tight-orbit refutations,
+    and projected-lattice covolume bounds.
+- title: 'The lonely runner conjecture holds for up to twenty runners: manuscript,
+    Lean 4 verification, and unified archive (v3.0.0)'
+  id: https://doi.org/10.5281/zenodo.25305946
+  authors:
+  - David H. Silver
+  relationship: background
+  note: The imported Lean kernel proof covers through ten runners. The unified archive
+    uses external computations for larger cases.
+- title: Eleven, twelve, and thirteen lonely runners
+  id: https://arxiv.org/abs/2604.23906v3
+  authors:
+  - Touch Sungkawichai
+  - Tanupat Trakulthongchai
+  relationship: adapts
+  note: Proposition 4.1 supplies the finite-field statement used in PrimePolynomial and Lemma11.
+- title: Fourteen and fifteen lonely runners
+  id: https://arxiv.org/abs/2609.02604v2
+  authors:
+  - Jaan Allikvere
+  relationship: adapts
+  note: The Lean development proves a strict version of the projected-lattice
+    covolume inequality in Theorem 3.8 for its checked dimensions.
+- title: The structure of Lonely Runner spectra
+  id: https://doi.org/10.1017/S0305004125101497
+  authors:
+  - Vikram Giri
+  - Noah Kravitz
+  relationship: adapts
+  note: The rational collision argument in KZBasis uses the reduction in Lemma 3.3,
+    in the form given in Allikvere's Section 3.2.
+- title: View-obstruction problems, III
+  id: https://doi.org/10.1016/0022-314X(84)90097-0
+  authors:
+  - T. W. Cusick
+  - Carl Pomerance
+  relationship: independently-proves
+  note: The first proof for four moving runners.
+- title: Flows, View Obstructions, and the Lonely Runner
+  id: https://doi.org/10.1006/jctb.1997.1770
+  authors:
+  - Wojciech Bienia
+  - Luis Goddyn
+  - Pavol Gvozdjak
+  - András Sebő
+  - Michael Tarsi
+  relationship: independently-proves
+  note: Gives an elementary proof for four moving runners.
+- title: The lonely runner with seven runners
+  id: https://doi.org/10.37236/772
+  authors:
+  - Javier Barajas
+  - Oriol Serra
+  relationship: independently-proves
+- title: The lonely runner conjecture holds for eight runners
+  id: https://doi.org/10.1090/mcom/4243
+  authors:
+  - Matthieu Rosenfeld
+  relationship: independently-proves
+- title: The lonely runner conjecture holds for nine runners
+  id: https://arxiv.org/abs/2512.01912v2
+  authors:
+  - Matthieu Rosenfeld
+  relationship: independently-proves
+related_formalizations:
+- name: silverdavi/lonely-runner-ten-palomar
+  id: https://github.com/silverdavi/lonely-runner-ten-palomar/tree/13c844837c432cf6f706e4e501d9ff5ccc16113f
+  relationship: adapts
+  note: 'Source revision recorded on import: 13c844837c432cf6f706e4e501d9ff5ccc16113f.'
+- name: The lonely runner conjecture for eight and nine runners
+  id: https://github.com/ElVec1o/lonely-runner-eight-and-nine-runners/tree/6d3b16cdfe03c554fb2780d3b07d41483d2986d3
+  relationship: independent
+  note: Vico Bonfioli independently proved the eight- and nine-runner cases in Lean.
+- name: lean4-lonely-runner
+  id: https://github.com/chlciallo/lean4-lonely-runner/tree/e790d70d2fac2fa2a92d5624091f01fdbd231a0a
+  relationship: independent
+  note: Honglu Chen previously formalized the cases through seven runners.
+- name: Formal Conjectures
+  id: https://github.com/google-deepmind/formal-conjectures/blob/db25529edfa9c43165484aa76252d0aaf2cfeadd/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean
+  relationship: builds-on
+  note: Source of the signed-speed formulation on the unit circle.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LonelyRunner.lrc_five
+  - declaration: LonelyRunner.lrc_six
+  - declaration: LonelyRunner.lrc_seven
+  - declaration: LonelyRunner.lrc_eight
+  - declaration: LonelyRunner.lrc_nine
+  - declaration: LonelyRunner.hypH_ten
+  - declaration: LonelyRunnerConjecture.lonely_runner_conjecture.variants.up_to_five_runners
+  - declaration: LonelyRunnerConjecture.lonely_runner_conjecture.variants.up_to_ten_runners
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed CLI agents
+  notes: Lean Pool records the proofs as predominantly AI-generated. David H. Silver
+    supervised the AI agents that generated the Lean and C++ code. The Lean certificate
+    checker and proof modules are attributed to Silver. The signed-speed statement
+    also credits the Formal Conjectures authors.
+review:
+  status: unreviewed
+  notes: The stand-alone upstream package reports Comparator checks. Lean Pool review
+    is pending.

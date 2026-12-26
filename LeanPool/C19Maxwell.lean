@@ -4,8 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-
-
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
@@ -15,20 +13,23 @@ public import LeanPool.C19Maxwell.Medium
 public import LeanPool.C19Maxwell.Radiation
 public import LeanPool.C19Maxwell.Selection
 public import LeanPool.C19Maxwell.ScalarPacket
+public import LeanPool.C19Maxwell.BalancePackage
 
 /-!
 # C19 Maxwell waves, summable packets and local balance laws
 
-Source: url:https://github.com/gpartin/LeanMaxwellDerivation/tree/880d86a25bf6af6e7746e4ba72f451f371d12b4a
+Source: url:https://github.com/gpartin/LeanMaxwellDerivation/tree/09666f7158464a48744995223f975a528ea52dc8
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell`,
   `LeanEinstein.Stage2.CorkscrewMaxwell.measured_fields`, `LeanEinstein.Wave.every_wavevector`,
   `LeanEinstein.Wave.directed_transport`, `LeanEinstein.Wave.energy_limit`,
-  `MaxwellPackets.Series.compatible`, `MaxwellPackets.Balance.gap`
+  `MaxwellPackets.Series.compatible`, `MaxwellPackets.Balance.gap`,
+  `LeanEinstein.Wave.prepared_balance_polarization`
 Tags: mathematical-physics, maxwell-equations, waves, continuum-limit
 MSC: 78A25, 35L05
 -/
+
 
 /-! ## Extension
 

@@ -104,6 +104,10 @@ theorem tendsto_gaussianPDFReal_zero_one_cocompact :
   simp only [gaussianPDFReal_zero_one, rpow_zero, one_mul]
   ring_nf
 
+/-- The standard Gaussian density tends to `0` at `+∞`. -/
+theorem tendsto_gaussianPDFReal_zero_one_atTop : Tendsto (gaussianPDFReal 0 1) atTop (𝓝 0) :=
+  tendsto_gaussianPDFReal_zero_one_cocompact.mono_left atTop_le_cocompact
+
 /-- The derivative of `-φ` is `z φ z`. -/
 theorem hasDerivAt_neg_gaussianPDFReal_zero_one (z : ℝ) :
     HasDerivAt (fun z => -gaussianPDFReal 0 1 z) (z * gaussianPDFReal 0 1 z) z := by
@@ -260,12 +264,10 @@ private theorem mul_gaussianPDFReal_le_one_sub_stdCDF (w : ℝ) :
   rw [← integral_Ioi_eq_one_sub_stdCDF]
   exact mul_gaussianPDFReal_le_integral_Ioi w
 
-private theorem tendsto_gaussianPDFReal_atTop : Tendsto (gaussianPDFReal 0 1) atTop (𝓝 0) :=
-  tendsto_gaussianPDFReal_zero_one_cocompact.mono_left atTop_le_cocompact
-
 private theorem tendsto_mul_one_sub_stdCDF :
     Tendsto (fun w => w * (1 - stdCDF w)) atTop (𝓝 0) :=
-  tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds tendsto_gaussianPDFReal_atTop
+  tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
+    tendsto_gaussianPDFReal_zero_one_atTop
     ((eventually_ge_atTop 0).mono fun w hw => mul_nonneg hw (one_sub_stdCDF_nonneg w))
     (Eventually.of_forall mul_one_sub_stdCDF_le)
 
@@ -293,8 +295,8 @@ private theorem sq_gaussianPDFReal_le (w : ℝ) :
       (sub_nonpos.2 (mul_gaussianPDFReal_le_one_sub_stdCDF x))
   have hlim : Tendsto B atTop (𝓝 0) := by
     have h := ((tendsto_one_sub_stdCDF.pow 2).add
-      (tendsto_mul_one_sub_stdCDF.mul tendsto_gaussianPDFReal_atTop)).sub
-      (tendsto_gaussianPDFReal_atTop.pow 2)
+      (tendsto_mul_one_sub_stdCDF.mul tendsto_gaussianPDFReal_zero_one_atTop)).sub
+      (tendsto_gaussianPDFReal_zero_one_atTop.pow 2)
     convert h using 2
     norm_num
   have := le_of_tendsto hlim (eventually_atTop.2 ⟨w, fun x hx => hanti hx⟩)
@@ -351,7 +353,7 @@ private theorem three_mul_sq_add_le {w : ℝ} (hw : 0 ≤ w) :
     have := sq_gaussianPDFReal_le x
     exact mul_nonpos_of_nonpos_of_nonneg (by linarith [mem_Ioi.1 hx]) (by linarith)
   have hlim : Tendsto V atTop (𝓝 0) := by
-    have hb := tendsto_gaussianPDFReal_atTop.sub tendsto_mul_one_sub_stdCDF
+    have hb := tendsto_gaussianPDFReal_zero_one_atTop.sub tendsto_mul_one_sub_stdCDF
     have h := (((tendsto_one_sub_stdCDF.pow 2).const_mul 2).sub
       ((tendsto_mul_one_sub_stdCDF.const_mul 2).mul hb)).sub ((hb.pow 2).const_mul 3)
     convert h using 2

@@ -1,0 +1,320 @@
+authors:
+- Ranbaixin
+branch: coding theory
+entry_module: LeanPool.ShortBinaryCodes
+license: MIT
+main_declarations:
+- LeanPool.ShortBinaryCodes.General.square_bound
+- LeanPool.ShortBinaryCodes.General.length32_pair_criterion
+- LeanPool.ShortBinaryCodes.General.Sharp32.optimal
+- LeanPool.ShortBinaryCodes.General.Sharp32.spectrum
+- LeanPool.ShortBinaryCodes.General.Sharp32.extension_spec
+- LeanPool.ShortBinaryCodes.General.Sharp32.selfComplementary
+- LeanPool.ShortBinaryCodes.General.Sharp32.extended_spectrum
+- LeanPool.ShortBinaryCodes.General.Sharp32.complement_iff
+- LeanPool.ShortBinaryCodes.General.Sharp32.two_parents
+- LeanPool.ShortBinaryCodes.General.Sharp32.equivalence_criterion
+- LeanPool.ShortBinaryCodes.General.Sharp32.four_classes
+- LeanPool.ShortBinaryCodes.General.Sharp32.class_size
+- LeanPool.ShortBinaryCodes.General.Parent32.short_optimal
+- LeanPool.ShortBinaryCodes.General.Parent32.forced
+- LeanPool.ShortBinaryCodes.General.Parent32.optimal_parents
+- LeanPool.ShortBinaryCodes.General.Group32.parent_automorphisms
+- LeanPool.ShortBinaryCodes.General.Group32.complement_automorphisms
+- LeanPool.ShortBinaryCodes.General.Group32.parent_count
+- LeanPool.ShortBinaryCodes.General.Group32.complement_count
+- LeanPool.ShortBinaryCodes.General.Group32.same_group
+- LeanPool.ShortBinaryCodes.General.Base31.forced
+- LeanPool.ShortBinaryCodes.General.Distance31.optimal
+- LeanPool.ShortBinaryCodes.General.Distance31.profile
+- LeanPool.ShortBinaryCodes.General.Distance31.parent_iff
+- LeanPool.ShortBinaryCodes.General.Distance31.unique_extension
+- LeanPool.ShortBinaryCodes.General.Distance31.labelled_bijection
+- LeanPool.ShortBinaryCodes.General.Distance31.symmetry
+- LeanPool.ShortBinaryCodes.General.Distance31.cyclic_classes
+- LeanPool.ShortBinaryCodes.General.Distance31.labelled_per_class
+- LeanPool.ShortBinaryCodes.General.Distance31.labelled_count
+- LeanPool.ShortBinaryCodes.General.CyclicMass.per_class
+- LeanPool.ShortBinaryCodes.General.CyclicMass.all_cyclic
+- LeanPool.ShortBinaryCodes.General.Distance31.radius
+- LeanPool.ShortBinaryCodes.General.Distance31.deepest_iff
+- LeanPool.ShortBinaryCodes.General.Distance31.outer_distances
+- LeanPool.ShortBinaryCodes.General.Distance31.farthest_count
+- LeanPool.ShortBinaryCodes.General.BinaryDual.macWilliams
+- LeanPool.ShortBinaryCodes.General.BinaryDual.spectrum31
+- LeanPool.ShortBinaryCodes.General.BinaryDual.spectrum32
+- LeanPool.ShortBinaryCodes.General.BinaryDual.dual31
+- LeanPool.ShortBinaryCodes.General.BinaryDual.dual32
+- LeanPool.ShortBinaryCodes.General.BinaryDual.design31
+- LeanPool.ShortBinaryCodes.General.BinaryDual.design32
+- LeanPool.ShortBinaryCodes.General.BinaryDual.hamming
+- LeanPool.ShortBinaryCodes.General.BinaryDual.packing31
+- LeanPool.ShortBinaryCodes.General.BinaryDual.packing32
+- LeanPool.ShortBinaryCodes.General.BinaryDual.radius31
+- LeanPool.ShortBinaryCodes.General.BinaryDual.radius32
+main_results:
+- declaration: LeanPool.ShortBinaryCodes.General.square_bound
+  informal: For n > 2, suppose that for each nonzero word x, n − 2 wt(x) is zero or has
+    square 2n. The code has size at most n². Equality holds exactly when the sums of the
+    coordinate functionals are distinct for all unordered pairs of distinct positions.
+  source_ref: results/all32/PairRigidity.lean, line 24 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.square_bound
+- declaration: LeanPool.ShortBinaryCodes.General.length32_pair_criterion
+  informal: With nonzero weights restricted to 12, 16 and 20 at length 32, dimension ten
+    is equivalent to the sums of coordinate functionals being distinct across all unordered
+    pairs of distinct positions.
+  source_ref: results/all32/PairRigidity.lean, line 147 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.length32_pair_criterion
+- declaration: LeanPool.ShortBinaryCodes.General.Sharp32.optimal
+  informal: At length 32 with nonzero weights restricted to 12, 16 and 20 the dimension is at
+    most ten. A projective code of dimension ten realizes all three weights.
+  source_ref: results/all32/Sharp32.lean, line 185 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Sharp32.optimal
+- declaration: LeanPool.ShortBinaryCodes.General.Sharp32.spectrum
+  informal: For these ten-dimensional codes, the zero-coordinate count and the multiplicities
+    at 12, 16 and 20 form either (0,246,527,250) or (1,310,527,186).
+  source_ref: results/all32/Distribution32.lean, line 43 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Sharp32.spectrum
+- declaration: LeanPool.ShortBinaryCodes.General.Sharp32.extension_spec
+  informal: Adjoining the all-ones word to any such optimum gives an eleven-dimensional parent
+    with nonzero weights in {12,16,20,32}.
+  source_ref: results/all32/Complement32Basic.lean, line 83 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Sharp32.extension_spec
+- declaration: LeanPool.ShortBinaryCodes.General.Sharp32.selfComplementary
+  informal: Each such parent has 1024 ten-dimensional complements to the all-ones line. Exactly
+    992 have no zero position and 32 have one. All have the three-weight restriction.
+  source_ref: results/all32/Complement32Count.lean, line 115 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Sharp32.selfComplementary
+- declaration: LeanPool.ShortBinaryCodes.General.Sharp32.extended_spectrum
+  informal: The parent multiplicities at weights 0, 12, 16, 20 and 32 are 1, 496, 1054, 496
+    and 1.
+  source_ref: results/all32/Complement32.lean, line 86 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Sharp32.extended_spectrum
+- declaration: LeanPool.ShortBinaryCodes.General.Sharp32.complement_iff
+  informal: Inside a parent, complements to the all-ones line are exactly the ten-dimensional
+    subcodes with nonzero weights in {12,16,20}.
+  source_ref: results/all32/Complement32.lean, line 95 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Sharp32.complement_iff
+- declaration: LeanPool.ShortBinaryCodes.General.Sharp32.two_parents
+  informal: The eleven-dimensional length-32 codes containing the all-ones word and restricted
+    to nonzero weights 12, 16, 20 and 32 form exactly two permutation classes.
+  source_ref: results/all32/Four32.lean, line 34 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Sharp32.two_parents
+- declaration: LeanPool.ShortBinaryCodes.General.Sharp32.equivalence_criterion
+  informal: For the ten-dimensional optima, equivalence holds exactly when the all-ones extensions
+    are equivalent and the numbers of zero coordinates agree.
+  source_ref: results/all32/Four32.lean, line 55 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Sharp32.equivalence_criterion
+- declaration: LeanPool.ShortBinaryCodes.General.Sharp32.four_classes
+  informal: Exactly four permutation classes attain the dimension bound ten in the length-32
+    three-weight family. Two classes have one zero position and two have none.
+  source_ref: results/all32/Four32.lean, line 114 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Sharp32.four_classes
+- declaration: LeanPool.ShortBinaryCodes.General.Sharp32.class_size
+  informal: In a fixed parent, the number of complements equivalent to a given complement is
+    992 with no zero position and 32 otherwise.
+  source_ref: results/all32/ClassSize32.lean, line 12 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Sharp32.class_size
+- declaration: LeanPool.ShortBinaryCodes.General.Parent32.short_optimal
+  informal: At length 19 and minimum distance at least six, the maximum dimension is nine and
+    an example has minimum distance exactly six.
+  source_ref: results/all32/All32.lean, line 16 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Parent32.short_optimal
+- declaration: LeanPool.ShortBinaryCodes.General.Parent32.forced
+  informal: At length 32 and dimension eleven, minimum distance at least twelve forces the all-ones
+    word and restricts the remaining nonzero weights to 12, 16 and 20.
+  source_ref: results/all32/All32.lean, line 31 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Parent32.forced
+- declaration: LeanPool.ShortBinaryCodes.General.Parent32.optimal_parents
+  informal: At length 32 and minimum distance at least twelve, dimension is at most eleven.
+    Exactly two permutation classes attain eleven, each with minimum distance twelve.
+  source_ref: results/all32/All32.lean, line 37 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Parent32.optimal_parents
+- declaration: LeanPool.ShortBinaryCodes.General.Group32.parent_automorphisms
+  informal: Every optimal length-32 parent has 4960 coordinate automorphisms.
+  source_ref: results/all32/Complete32.lean, line 20 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Group32.parent_automorphisms
+- declaration: LeanPool.ShortBinaryCodes.General.Group32.complement_automorphisms
+  informal: A ten-dimensional optimum with nonzero weights in {12,16,20} has five coordinate
+    automorphisms with no zero position and 155 otherwise.
+  source_ref: results/all32/Complete32.lean, line 25 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Group32.complement_automorphisms
+- declaration: LeanPool.ShortBinaryCodes.General.Group32.parent_count
+  informal: The number of labelled optimal length-32 parents multiplied by 4960 equals twice
+    32 factorial.
+  source_ref: results/all32/Complete32.lean, line 30 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Group32.parent_count
+- declaration: LeanPool.ShortBinaryCodes.General.Group32.complement_count
+  informal: For each prescribed zero-coordinate count zero or one, the number of labelled ten-dimensional
+    optima times the corresponding group order (5 or 155) equals twice 32 factorial.
+  source_ref: results/all32/Complete32.lean, line 35 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Group32.complement_count
+- declaration: LeanPool.ShortBinaryCodes.General.Group32.same_group
+  informal: There are two inequivalent optimal length-32 parents with exactly the same group
+    of coordinate permutations.
+  source_ref: results/all32/Complete32.lean, line 42 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
+    ThreeWeight.General.Group32.same_group
+- declaration: LeanPool.ShortBinaryCodes.General.Base31.forced
+  informal: At length 31 and dimension ten, minimum distance at least twelve forces every nonzero
+    weight to be 12, 16 or 20.
+  source_ref: results/short31/Force31.lean, line 13 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.Base31.forced
+- declaration: LeanPool.ShortBinaryCodes.General.Distance31.optimal
+  informal: At length 31 with minimum distance at least twelve, dimension is at most ten. Exactly
+    two classes attain ten and both have multiplicities 310, 527 and 186 at 12, 16 and 20.
+  source_ref: results/short31/Distance31.lean, line 40 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.Distance31.optimal
+- declaration: LeanPool.ShortBinaryCodes.General.Distance31.profile
+  informal: Every optimal length-31 code has these three multiplicities and its coordinate functionals
+    are nonzero and pairwise distinct.
+  source_ref: results/short31/Structure31.lean, line 14 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.Distance31.profile
+- declaration: LeanPool.ShortBinaryCodes.General.Distance31.parent_iff
+  informal: Two optimal length-31 codes are equivalent exactly when their zero-padded extensions
+    by the all-ones word are equivalent.
+  source_ref: results/short31/Structure31.lean, line 22 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.Distance31.parent_iff
+- declaration: LeanPool.ShortBinaryCodes.General.Distance31.unique_extension
+  informal: Appending a specified zero position to an optimal length-31 code gives a subspace
+    contained in exactly one optimal length-32 parent on those coordinates.
+  source_ref: results/short31/Distance31.lean, line 115 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.Distance31.unique_extension
+- declaration: LeanPool.ShortBinaryCodes.General.Distance31.labelled_bijection
+  informal: Padding and adjoining the all-ones word biject labelled length-31 and length-32
+    optima. Shortening at the last position is the inverse.
+  source_ref: results/short31/Distance31.lean, line 134 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.Distance31.labelled_bijection
+- declaration: LeanPool.ShortBinaryCodes.General.Distance31.symmetry
+  informal: Every length-31 optimum has 155 coordinate automorphisms, including a transitive
+    cycle of order 31.
+  source_ref: results/short31/Structure31.lean, line 28 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.Distance31.symmetry
+- declaration: LeanPool.ShortBinaryCodes.General.Distance31.cyclic_classes
+  informal: The two permutation classes of optimal length-31 codes both have cyclic representatives.
+  source_ref: results/short31/Structure31.lean, line 37 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.Distance31.cyclic_classes
+- declaration: LeanPool.ShortBinaryCodes.General.Distance31.labelled_per_class
+  informal: For each class of length-31 optima, the labelled count multiplied by 155 equals
+    31 factorial.
+  source_ref: results/short31/Structure31.lean, line 47 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.Distance31.labelled_per_class
+- declaration: LeanPool.ShortBinaryCodes.General.Distance31.labelled_count
+  informal: The total labelled count of length-31 optima multiplied by 155 equals twice 31 factorial.
+  source_ref: results/short31/Structure31.lean, line 52 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.Distance31.labelled_count
+- declaration: LeanPool.ShortBinaryCodes.General.CyclicMass.per_class
+  informal: Each length-31 optimal class contains exactly six labelled codes invariant under
+    the standard cyclic shift.
+  source_ref: results/short31/CyclicCount.lean, line 28 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.CyclicMass.per_class
+- declaration: LeanPool.ShortBinaryCodes.General.CyclicMass.all_cyclic
+  informal: There are twelve labelled cyclic codes among the length-31 optima.
+  source_ref: results/short31/CyclicCount.lean, line 63 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.CyclicMass.all_cyclic
+- declaration: LeanPool.ShortBinaryCodes.General.Distance31.radius
+  informal: Every optimal length-31 code has covering radius eleven.
+  source_ref: results/short31/Radius31.lean, line 150 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.Distance31.radius
+- declaration: LeanPool.ShortBinaryCodes.General.Distance31.deepest_iff
+  informal: A length-31 word has distance at least eleven from every word of the optimum exactly
+    when its bitwise complement belongs to the code.
+  source_ref: results/short31/Radius31.lean, line 84 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.Distance31.deepest_iff
+- declaration: LeanPool.ShortBinaryCodes.General.Distance31.outer_distances
+  informal: From any deepest word of a length-31 optimum, the codeword counts at distances 11,
+    15, 19 and 31 are 186, 527, 310 and 1.
+  source_ref: results/short31/Structure31.lean, line 63 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.Distance31.outer_distances
+- declaration: LeanPool.ShortBinaryCodes.General.Distance31.farthest_count
+  informal: Every optimal length-31 code has precisely 1024 deepest words in the ambient space.
+  source_ref: results/short31/Radius31.lean, line 172 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.Distance31.farthest_count
+- declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.macWilliams
+  informal: For a binary linear code, the sum of the degree-k Krawtchouk coefficients over the
+    code equals two to the dimension times the dual weight-k multiplicity.
+  source_ref: results/short31/DualMacWilliams.lean, line 171 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.BinaryDual.macWilliams
+- declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.spectrum31
+  informal: The full weight distribution of the dual of every length-31 optimum equals the explicit
+    profile31 list, with zero outside its range.
+  source_ref: results/short31/DualDistance.lean, line 57 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.BinaryDual.spectrum31
+- declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.spectrum32
+  informal: The full weight distribution of the dual of every length-32 optimal parent equals
+    the explicit profile32 list, with zero outside its range.
+  source_ref: results/short31/DualDistance.lean, line 80 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.BinaryDual.spectrum32
+- declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.dual31
+  informal: The dual of a length-31 optimum has minimum distance five and 186 words of weight
+    five.
+  source_ref: results/short31/DualDistance.lean, line 121 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.BinaryDual.dual31
+- declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.dual32
+  informal: The dual of an optimal length-32 parent has minimum distance six and 992 words of
+    weight six.
+  source_ref: results/short31/DualDistance.lean, line 127 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.BinaryDual.dual32
+- declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.design31
+  informal: For the dual of any length-31 optimum, each pair of coordinates lies in four supports
+    of weight five.
+  source_ref: results/short31/DualDesign.lean, line 57 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.BinaryDual.design31
+- declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.design32
+  informal: For the dual of any optimal length-32 parent, each triple of coordinates lies in
+    four supports of weight six.
+  source_ref: results/short31/DualDesign.lean, line 76 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.BinaryDual.design32
+- declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.hamming
+  informal: For two binary words of equal length, the weight of their sum counts the positions
+    where they differ.
+  source_ref: results/short31/DualRadius.lean, line 22 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.BinaryDual.hamming
+- declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.packing31
+  informal: For the dual of a length-31 optimum, the distance counts N from any centre satisfy
+    N(3) + N(2) + 5N(1) + 5N(0) = 5.
+  source_ref: results/short31/DualRadius.lean, line 85 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.BinaryDual.packing31
+- declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.packing32
+  informal: For the dual of an optimal length-32 parent, the distance counts N from any centre
+    satisfy N(4) + 8N(3) + 10N(2) + 40N(1) + 40N(0) = 40.
+  source_ref: results/short31/DualRadius.lean, line 121 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.BinaryDual.packing32
+- declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.radius31
+  informal: The dual of every length-31 optimum has covering radius three and exactly five nearest
+    codewords at each deepest word.
+  source_ref: results/short31/DualRadius.lean, line 167 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.BinaryDual.radius31
+- declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.radius32
+  informal: The dual of every optimal length-32 parent has covering radius four and exactly
+    forty nearest codewords at each deepest word.
+  source_ref: results/short31/DualRadius.lean, line 196 at 70b018a91c5991613918af09e6b358010a866490,
+    ThreeWeight.General.BinaryDual.radius32
+msc:
+- 94B05
+- 05B25
+- 05B05
+provenance: AI
+provenance_evidence: OpenAI Codex contributed the mathematical arguments, Lean proofs, checks,
+  documentation and port. DeepSeek Flash suggested an index-swap parity argument in the shared
+  library. MiMo V2.6 Flash and Pro assisted earlier checks. No human peer review is claimed.
+slug: short-binary
+source:
+  commit: 70b018a91c5991613918af09e6b358010a866490
+  github_repo: Ranbaixin/three-weight-code-involutions
+  title: Optimal binary linear codes of length 31, their extensions and duals
+  url: https://github.com/Ranbaixin/three-weight-code-involutions/tree/70b018a91c5991613918af09e6b358010a866490/results/short31
+  authors:
+  - Ranbaixin
+status: verified
+summary: At minimum distance at least twelve, the maximum dimensions at lengths 31 and 32 are
+  ten and eleven, with two permutation classes each. Append a zero to every word of a length-31
+  optimum. The resulting subspace lies in a unique length-32 optimum, obtained by adjoining
+  the all-ones word. With nonzero weights restricted to {12,16,20}, the ten-dimensional codes
+  of length 32 form four classes. We also give labelled counts, group orders, dual weight
+  distributions and covering radii.
+tags:
+- coding-theory
+- binary-codes
+- weight-distributions
+- block-designs
+title: Optimal binary linear codes of lengths 31 and 32, their extensions and duals

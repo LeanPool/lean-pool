@@ -1,0 +1,131 @@
+authors:
+- Ranbaixin
+branch: coding theory
+entry_module: LeanPool.Distance42
+license: MIT
+main_declarations:
+- FlatPlane.gap
+- FlatPlane.both
+- FlatGap.doubles
+- FlatGap.fano
+- FlatGap.all_matched
+- FlatPlane.spectrum
+- FlatGap.high_weight_four
+- FlatGap.four_attained
+- FlatGap.four_attained_six
+- FlatGap.rigidity
+- FlatGap.distance_spectrum
+- HeavySpectrum.spectrum
+- HeavySpectrum.projected
+- HeavySpectrum.unique
+main_results:
+- declaration: FlatPlane.gap
+  informal: For 48 binary columns on eight bits, suppose every nonzero message has weight
+    20, 24 or 28. For a linear surjection onto six bits, if one fibre contains six column
+    positions, at most five or exactly seven fibres contain two positions each. Repetitions
+    and zero columns are allowed.
+  source_ref: results/flat-extensions/PlaneReduction.lean, line 148 at bf874f1c308772527960d20506abfce3b35f74b4,
+    FlatPlane.gap
+- declaration: FlatPlane.both
+  informal: A single full-support example in that eight-bit model admits two linear
+    projections with a mass-six fibre. One projection has seven mass-two fibres and the
+    other has five.
+  source_ref: results/flat-extensions/PlaneSharp.lean, line 142 at bf874f1c308772527960d20506abfce3b35f74b4,
+    FlatPlane.both
+- declaration: FlatGap.doubles
+  informal: For 42 nonzero binary coordinate forms on 64 messages, suppose each nonzero
+    message has weight 20, 24 or 28. Each form has multiplicity at most two. The number
+    of double forms equals the weight-28 frequency, which is at most five or exactly seven.
+  source_ref: results/flat-extensions/FlatGap.lean, line 42 at bf874f1c308772527960d20506abfce3b35f74b4,
+    FlatGap.doubles
+- declaration: FlatGap.fano
+  informal: Under the same full-support length-42 hypotheses, a weight-28 frequency of seven
+    makes the weight-24 messages exactly the nonzero vectors of a three-dimensional subspace.
+  source_ref: results/flat-extensions/PlaneSeven.lean, line 73 at bf874f1c308772527960d20506abfce3b35f74b4,
+    FlatGap.fano
+- declaration: FlatGap.all_matched
+  informal: At frequency seven in that full-support family, the kernel of each double form contains
+    three weight-24 messages and one weight-28 message.
+  source_ref: results/flat-extensions/PlaneSeven.lean, line 86 at bf874f1c308772527960d20506abfce3b35f74b4,
+    FlatGap.all_matched
+- declaration: FlatPlane.spectrum
+  informal: For the length-48 full-support three-weight model, the numbers of mass-two fibres
+    accompanying a mass-six fibre are exactly 0, 1, 2, 3, 4, 5 and 7.
+  source_ref: results/flat-extensions/PlaneSpectrum.lean, line 264 at bf874f1c308772527960d20506abfce3b35f74b4,
+    FlatPlane.spectrum
+- declaration: FlatGap.high_weight_four
+  informal: At length 42 with minimum distance at least 20, a word of weight at least 32 forces
+    at most four words of weight 28 in any dimension.
+  source_ref: results/distance42/FourBound.lean, line 163 at 9751004c469015f77bfb67bb945adad39dc65884,
+    FlatGap.high_weight_four
+- declaration: FlatGap.four_attained
+  informal: A five-dimensional length-42 example with minimum distance at least 20 has a word
+    of weight 32 and exactly four words of weight 28.
+  source_ref: results/distance42/FourSharp.lean, line 51 at 9751004c469015f77bfb67bb945adad39dc65884,
+    FlatGap.four_attained
+- declaration: FlatGap.four_attained_six
+  informal: A six-dimensional length-42 example with minimum distance at least 20 has a word
+    of weight 32 and exactly four words of weight 28.
+  source_ref: results/distance42/SixSharp.lean, line 54 at 9751004c469015f77bfb67bb945adad39dc65884,
+    FlatGap.four_attained_six
+- declaration: FlatGap.rigidity
+  informal: With 64 messages, length 42 and minimum distance at least 20, at least six words
+    of weight 28 force full support and exactly 49, 7 and 7 words at weights 20, 24 and 28.
+    These exhaust the nonzero words.
+  source_ref: results/distance42/Distance42.lean, line 134 at 9751004c469015f77bfb67bb945adad39dc65884,
+    FlatGap.rigidity
+- declaration: FlatGap.distance_spectrum
+  informal: At length 42, dimension six and minimum distance at least 20 the possible weight-28
+    frequencies are exactly 0, 1, 2, 3, 4, 5 and 7. No heavy word is required.
+  source_ref: results/distance42/Distance42.lean, line 156 at 9751004c469015f77bfb67bb945adad39dc65884,
+    FlatGap.distance_spectrum
+- declaration: HeavySpectrum.spectrum
+  informal: For length 42 and minimum distance at least 20, let t > 0 count words of weight
+    28 and require a word of weight h ≥ 32. For h = 32 one has 1 ≤ t ≤ 4 and t+1 ≤ k ≤ 6. Otherwise
+    t = 1 and dimension k ranges from two to five for h = 33 or 34, from two to four for h =
+    35, and from two to six for h = 36. Exactly these cases occur.
+  source_ref: results/heavy42/HeavySpectrum.lean, line 50 at 251a294fe87b3eaf2bb4e3abfbe304702c2e404d,
+    HeavySpectrum.spectrum
+- declaration: HeavySpectrum.projected
+  informal: Fix t > 0. A binary linear code of length 42, dimension k and minimum distance
+    at least 20 with a word of weight at least 32 and exactly t words of weight 28 exists
+    if and only if t ≤ 4 and t+1 ≤ k ≤ 6.
+  source_ref: results/heavy42/HeavySpectrum.lean, line 60 at 251a294fe87b3eaf2bb4e3abfbe304702c2e404d,
+    HeavySpectrum.projected
+- declaration: HeavySpectrum.unique
+  informal: For a binary linear encoder of length 42, suppose every nonzero message has
+    weight at least 20 and some message has weight 28. Then at most one message has
+    weight at least 32.
+  source_ref: results/heavy42/HeavySpectrum.lean, line 73 at 251a294fe87b3eaf2bb4e3abfbe304702c2e404d,
+    HeavySpectrum.unique
+msc:
+- 94B05
+- 05B25
+provenance: AI
+provenance_evidence: OpenAI Codex developed the arguments, Lean proofs, finite certificates,
+  checks, documentation and this port. DeepSeek Flash, MiMo V2.6 Flash and MiMo V2.6 Pro assisted
+  earlier exploration and checks. No human peer review is claimed.
+slug: distance42
+source:
+  commit: 9751004c469015f77bfb67bb945adad39dc65884
+  github_repo: Ranbaixin/three-weight-code-involutions
+  title: Weight 28 in binary codes of length 42 and minimum distance at least 20
+  url: https://github.com/Ranbaixin/three-weight-code-involutions/tree/9751004c469015f77bfb67bb945adad39dc65884/results/distance42
+  authors:
+  - Ranbaixin
+status: verified
+summary: All codes here are binary linear. Take 48 columns of eight bits for which every nonzero
+  message gives weight 20, 24 or 28. Under a surjective linear map onto six bits, a fibre
+  containing six columns can coexist with exactly 0 through 5 or 7 fibres containing two
+  columns each, counted with multiplicity. At length 42 and minimum distance at least 20,
+  the weight-28 frequency has this same spectrum in dimension six. A word of weight
+  at least 32 bounds the frequency by four in any dimension. The joint spectrum gives
+  the possible dimensions and heavy weights at positive frequency. The plane results
+  come from flat-extensions, the distance bounds from distance42 and the joint spectrum
+  from heavy42.
+tags:
+- coding-theory
+- binary-codes
+- weight-distributions
+- finite-geometry
+title: Plane extensions at length 48 and weight-28 frequencies at length 42

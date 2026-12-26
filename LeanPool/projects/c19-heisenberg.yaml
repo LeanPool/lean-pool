@@ -14,9 +14,9 @@ source:
   title: LeanHeisenbergDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/leanheisenbergderivation/tree/2a47943df4a08d96b7f576be3936fb00bf2bd116
+  url: https://github.com/gpartin/leanheisenbergderivation/tree/9bdcee18bf3d11e533caaf3e474da397fd340e1f
   github_repo: gpartin/leanheisenbergderivation
-  commit: 2a47943df4a08d96b7f576be3936fb00bf2bd116
+  commit: 9bdcee18bf3d11e533caaf3e474da397fd340e1f
 license: MIT
 status: verified
 provenance: AI

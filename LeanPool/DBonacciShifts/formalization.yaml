@@ -1,0 +1,142 @@
+version: v0.4
+project:
+  name: State bounds and single-suffix tests for shifted d-bonacci words
+  description: A partial machine reads a binary numeral most significant digit first and outputs
+    the d-bonacci letter at its value plus a shift s. Legal words avoid d consecutive ones. For
+    d ≥ 2 let c(k) sum the first k weights. If s > c(k), the machine needs at least d + (d − 1)(k
+    + 1) states. Correctness only on legal inputs starting with one gives the same feasible sizes
+    as correctness on all padded legal words with rejection of all illegal words. For either input
+    domain, a single common legal suffix can reveal the number of trailing ones in a prefix. There
+    is one such suffix for s < 2^(d − 1) and exactly two otherwise. The classification also gives
+    the minimum length.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - cs.FL
+  - math.CO
+  msc2020:
+  - 68Q45
+  - 68R15
+sources:
+- title: Positive canonical inputs preserve the state complexity of shifted d-bonacci words
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/655e9385823f5ac940350f0828510bb4e4028d7c/results/positive-canonical
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: Reuses definitions, prefix lemmas and positive access from the earlier existence proof.
+    The new classification proves necessity, multiplicities and minimum length.
+- title: State lower bounds for positive shifts of d-bonacci words
+  type: other
+  relationship: adapts
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/799bb94c8b328742e587af421b0512d4c7c12bcc
+  authors:
+  - Ranbaixin
+  note: Earlier all-input lower bound and finite d-bonacci substitution lemmas inherited through
+    the canonical-input project.
+- title: Exact minimal automata for shifted Tribonacci words
+  type: other
+  authors:
+  - Zixuan He
+  relationship: background
+  id: https://worldresearchstate.com/research/papers/WRS-P006010/v/1/
+  note: Section 3 treats strict illegal-input rejection in a window algorithm. We study a single
+    suffix legal from all phases.
+- title: Some algorithms to compute the conjugates of episturmian morphisms
+  type: article
+  id: https://www.numdam.org/item/ITA_2003__37_1_85_0.pdf
+  authors:
+  - Gwénaël Richomme
+  relationship: background
+  note: Lemma 2.2(4) gives the general composition rule. Here the finite identity is proved directly.
+- title: Thermodynamic formalism and k-bonacci substitutions
+  type: other
+  id: https://arxiv.org/abs/1602.08340
+  authors:
+  - Jordan Emme
+  relationship: background
+  note: Proposition 5.1 identifies the nonempty bispecial prefixes. The proof here needs only their
+    finite recursion.
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family
+    framework: OpenAI Codex
+    prompting_notes: OpenAI Codex developed the arguments, implemented the Lean proofs and prepared
+      and checked the package. Earlier project assistance is recorded separately. No model output
+      is a premise.
+  - method: agent
+    models:
+    - DeepSeek Flash
+    - MiMo V2.6 Flash
+    - MiMo V2.6 Pro
+    prompting_notes: Earlier project-level mathematical investigations and checks. No model output
+      is an axiom.
+  notes: OpenAI Codex produced most of the Lean proofs and contributed to mathematical arguments,
+    checks, documentation and this Lean Pool adaptation. DeepSeek Flash and MiMo assisted earlier
+    work in the wider project. No model output is a proof premise.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: The source records separate Codex reviews of the mathematics and statements. No external
+    peer review is claimed.
+fidelity:
+  divergences: Numerals are read most significant digit first. The full specification includes padding
+    and the empty word and requires undefined output on illegal words. A positive canonical input
+    is legal and starts with one. The state count excludes a rejecting sink. Tests use a single
+    common suffix, possibly empty, legal after every prefix in the chosen domain. No claim concerns
+    multiple observations.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Multinacci.logarithmic
+    sorry_count: 0
+  - declaration: Multinacci.lower
+    sorry_count: 0
+  - declaration: Multinacci.fibonacci
+    sorry_count: 0
+  - declaration: Multinacci.CanonicalPoint.complete
+    sorry_count: 0
+  - declaration: Multinacci.CanonicalPoint.same_budget
+    sorry_count: 0
+  - declaration: Multinacci.CanonicalPoint.full_bound
+    sorry_count: 0
+  - declaration: Multinacci.CanonicalPoint.inclusive
+    sorry_count: 0
+  - declaration: Multinacci.Probes.one_probe
+    sorry_count: 0
+  - declaration: Multinacci.Probes.unique_small
+    sorry_count: 0
+  - declaration: Multinacci.Probes.exactly_two
+    sorry_count: 0
+  - declaration: Multinacci.Probes.width
+    sorry_count: 0
+  notes: Eleven source results. The proof library excludes the exercise file.
+related_formalizations:
+- name: State lower bounds for positive shifts of d-bonacci words
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci
+  relationship: adapts
+  note: The original MIT-licensed component supplies 3 statements.
+- name: Positive canonical inputs preserve the state complexity of shifted d-bonacci words
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/655e9385823f5ac940350f0828510bb4e4028d7c/results/positive-canonical
+  relationship: adapts
+  note: The original MIT-licensed component supplies 4 statements.
+- name: Classifying all single-suffix phase tests for shifted d-bonacci words
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes
+  relationship: adapts
+  note: The original MIT-licensed component supplies 4 statements.
+- name: Palomar registration of multinacci
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000066&version=1
+  relationship: other
+  note: The record covers the original source component.
+- name: Palomar registration of positive-canonical
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000045&version=1
+  relationship: other
+  note: The record covers the original source component.

@@ -1,0 +1,38 @@
+slug: ordered-path-ramsey
+title: Nearly quadratic ordered Ramsey bounds for powers of paths
+entry_module: LeanPool.OrderedPathRamsey
+authors:
+- Linh V. H. Le
+source:
+  title: Ordered Ramsey numbers of powers of paths are nearly quadratic
+  url: https://github.com/linh-math-proofs/girao-janzer-janzer-2401-02360-p41
+  github_repo: linh-math-proofs/girao-janzer-janzer-2401-02360-p41
+  commit: 352bc8d0b287115ae28a23ad63a25e0ec53c2bef
+  announcement_url: https://github.com/linh-math-proofs/girao-janzer-janzer-2401-02360-p41/commit/46d68e8469a80232085611c9da4b9e0e41a5aad7
+  announcement_date: '2026-12-08T03:53:28Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream README and metadata describe AI-assisted proof search and
+  Lean formalization with Claude and Gemini, directed by Linh V. H. Le.
+summary: For each positive integer t and ε > 0, there is a constant C such that the
+  two-colour ordered Ramsey number of the t-th power of a monotone n-vertex path is at
+  most C n^(2 + ε) for every positive n. The proof answers Problem 4.1 of Girão, Janzer
+  and Janzer and develops clique chains and their ordered path-power embeddings.
+branch: combinatorics
+main_declarations:
+- GJJ2401.pathPowerQuadratic
+main_results:
+- declaration: GJJ2401.pathPowerQuadratic
+  informal: For each positive integer t and real ε > 0, there exists C > 0 such that
+    the diagonal ordered Ramsey number of the t-th power of a monotone path on n
+    vertices is at most C n^(2 + ε) for every positive integer n.
+  source_ref: 'Linh V. H. Le, NOTE.pdf at 352bc8d0b287115ae28a23ad63a25e0ec53c2bef, Theorem 1;
+    answers Problem 4.1 of arXiv:2401.02360v2.'
+tags:
+- ordered-ramsey-theory
+- graph-powers
+- combinatorics
+msc:
+- 05C55
+- 05D10

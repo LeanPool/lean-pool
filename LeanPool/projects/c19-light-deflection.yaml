@@ -9,7 +9,9 @@ summary: A finite patch of a Maxwell carrier traveling along (0, 1, 1) meets a w
   penalty is bounded at each fixed cutoff. Persistence on a six-site detector assumes uniform
   reference and response bounds and a strict inequality involving the limit of the early inward
   magnitude divided by source strength as the strength tends to zero from above. The outgoing angle
-  remains open.
+  remains open. A growing-aperture scan captures the weighted, time-integrated crossing current summed
+  over all components after subtraction of the matching empty-launch control, and a balance for
+  nonnegative carrier energy separates native exchange from directed bond transport.
 branch: mathematical physics
 entry_module: LeanPool.C19LightDeflection
 authors:
@@ -18,20 +20,22 @@ source:
   title: LeanLensingDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanLensingDerivation/tree/81c0e1e4f1a1fe92a24b5b2f91aacdd0207a7d90
+  url: https://github.com/gpartin/LeanLensingDerivation/tree/e4d6feb1cb68f54ecab7dcf7facc51c7c1fc4ae3
   github_repo: gpartin/LeanLensingDerivation
-  commit: 81c0e1e4f1a1fe92a24b5b2f91aacdd0207a7d90
+  commit: e4d6feb1cb68f54ecab7dcf7facc51c7c1fc4ae3
 license: MIT
 status: verified
 provenance: AI
 provenance_evidence: G. D. Partin directed the research. AI assistants wrote the Lean proofs and this
-  port. The eight implementation files group 81 source modules. The separate optical model is excluded.
+  port. The original eight implementation files group 81 source modules; seven extension modules add finite-flight and carrier-energy identities. The separate optical model is excluded.
 main_declarations:
 - LightDeflection.Dynamic.behindTip
 - LightDeflection.Dynamic.allSitesTest
 - LightDeflection.Dynamic.noUniversalLimit
 - LightDeflection.Dynamic.cannotReverseAlone
 - LightDeflection.Dynamic.weakPassage
+- LightDeflection.Dynamic.Flyby.complete
+- LightDeflection.Dynamic.Flyby.Carrier.balance
 main_results:
 - declaration: LightDeflection.Dynamic.behindTip
   informal: Splice the finite launch through its tip at lateral offset at least two, with every other
@@ -59,6 +63,12 @@ main_results:
     as s tends to zero from above. If twice the square root of C R is strictly below this margin,
     the six-site cumulative reading stays negative from update two and converges to a negative limit
     for sufficiently small positive s.
+- declaration: LightDeflection.Dynamic.Flyby.complete
+  informal: At cutoff N, every aperture containing the reachable patch at N + 1 gives the same
+    weighted detector-plane sum of the time-integrated current over all components after subtraction
+    of the matching empty-launch control.
+- declaration: LightDeflection.Dynamic.Flyby.Carrier.balance
+  informal: Under the native freely evolving update, the change in the nonnegative two-layer carrier energy equals local exchange plus the signed sum of bond flows.
 tags:
 - mathematical-physics
 - lattice-dynamics
