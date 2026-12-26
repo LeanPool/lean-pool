@@ -24,12 +24,12 @@ This file proves the strict exponent inequality in Question 12.28 of Lixi Ye,
 - `Preliminaries`: binary entropy `h(u, v)`, `λ_s(r)`, binomial-entropy bounds,
   probabilistic covering (Stein–Lovász union bound), calculus of `ψ`, `λ_s(r)`, `h(u, v)`,
   and the weighted discrete Hölder inequality.
-- `BaseCircuits`: `PM1` circuits, colored `τ`-volume `Υ`, **Lemma 1** (Fredman–Volper
-  1-color `PAR` circuit), and **Proposition 1** (mirror-triangle `(A + 1)`-color `PM1`
+- `BaseCircuits`: `PM1` circuits, colored `τ`-volume `Υ`, **Lemma 2** (Fredman–Volper
+  1-color `PAR` circuit), and **Proposition 3** (mirror-triangle `(A + 1)`-color `PM1`
   circuit with deterministic rarer-symbol routing and Hölder weights `(1/12, 8)`).
-- `Rebalancing`: **Lemma 2** (uniform mixed-slice rebalancing via the finite-sum Gaussian
-  potential `Φ(λ)`) and **Lemma 3** (random-permutation block balancing).
-- `RationalCert`: **Lemma 4** (kernel-verified rational certificate for all ten strict
+- `Rebalancing`: **Lemma 4** (uniform mixed-slice rebalancing via the finite-sum Gaussian
+  potential `Φ(λ)`) and **Lemma 5** (random-permutation block balancing).
+- `RationalCert`: **Lemma 6** (kernel-verified rational certificate for all ten strict
   transcendental inequalities).
 - `Main` (this module): assembly of all query slices at block length `k = 2_000_000`
   for `N = k · d`, asymptotic `N`-th root bound `Γ_δ(P₁; EXACT_ℤ) ≤ 47/160 < γ_FV`, and
@@ -298,7 +298,7 @@ theorem exists_pm1_circuits_below_r0 :
   have hB_fam : ∀ S : DangerBand, ∀ τ ∈ Set.Icc (0 : ℝ) 1, ∃ i : Fin 3, (B_fam S i).tauVolume τ <
     M :=
     fun S => Classical.choose_spec (h3 S)
-  -- Apply Lemma 2 (uniform mixed-slice rebalancing) on `DangerBand`
+  -- Apply Lemma 4 (uniform mixed-slice rebalancing) on `DangerBand`
   obtain ⟨C₀, hC₀_pos, hRebal⟩ := uniform_mixed_slice_rebalancing
     (fun S : DangerBand => sliceMat kBlock S.1) (by norm_num : 1 ≤ 3) B_fam hM_pos hB_fam
   refine ⟨C₀, hC₀_pos, fun d hd => ?_⟩
@@ -332,7 +332,7 @@ theorem exists_pm1_circuits_below_r0 :
       · have hK1 : 1 ≤ K.val := by omega
         have hKN1 : K.val ≤ N - 1 := by omega
         by_cases hband : certSMinus ≤ (K.val : ℝ) / (N : ℝ) ∧ (K.val : ℝ) / (N : ℝ) ≤ certSPlus
-        · -- Danger band: Lemma 2 + Lemma 3
+        · -- Danger band: Lemma 4 + Lemma 5
           have hK_lo : 690000 * d ≤ K.val := by
             have h1 : certSMinus * (N : ℝ) ≤ (K.val : ℝ) := (le_div_iff₀ hN_posR).mp hband.1
             have h2 : certSMinus * (N : ℝ) = ((690000 * d : ℕ) : ℝ) := by
@@ -430,7 +430,7 @@ theorem exists_pm1_circuits_below_r0 :
           unfold PM1Circuit.maxDeg PM1Subcircuit.maxDeg
           rw [Nat.cast_max]
           exact max_le hCL_R hCR_R
-        · -- Outside the danger band: Lemma 1 with `r = certR0` + Lemma 4(2)
+        · -- Outside the danger band: Lemma 2 with `r = certR0` + Lemma 6(2)
           obtain ⟨C, hCR, _, hCL_lam, hCL_full⟩ :=
             exists_fv_circuit hK1 hKN1 (r := certR0) (by norm_num) (by norm_num)
           refine ⟨C, ?_⟩

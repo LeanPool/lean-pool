@@ -116,7 +116,7 @@ noncomputable def gammaDeltaExactZ : ℝ :=
   Real.logb 2 deltaExactZ
 
 /-- Auxiliary strictly increasing function `ψ(t) = (1 + t) log₂ (1 + t) - t log₂ t` defining the
-Fredman–Volper exponent (`arXiv:2612.05835v1`, Corollary 12.5, p. 99 & Appendix A.12, p. 196). -/
+Fredman–Volper exponent (`arXiv:2612.05835v1`, Corollary 12.5, p. 99 & Appendix A.12, p. 195). -/
 noncomputable def fvPsi (t : ℝ) : ℝ :=
   (1 + t) * Real.logb 2 (1 + t) - t * Real.logb 2 t
 

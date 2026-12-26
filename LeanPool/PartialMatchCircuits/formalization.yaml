@@ -87,8 +87,8 @@ automation:
 fidelity:
   divergences: PM1Subcircuit expresses the symmetric bound on integer entries of both
     factors. The formal statements give exact factorizations and degree bounds. The
-    accompanying note discusses the stronger binary left-factor refinement and algorithmic
-    interpretation.
+    accompanying note discusses the stronger binary left-factor refinement. Ye discusses
+    the general algorithmic interpretation in arXiv:2612.05835v1, Section 3.5.
 review:
   status: self-assessed
   reviewers:

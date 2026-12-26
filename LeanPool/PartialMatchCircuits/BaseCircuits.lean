@@ -15,17 +15,17 @@ public import Mathlib.Data.Fintype.Powerset
 /-!
 # Base `PM1` Circuits on Query Slices
 
-This module formalizes Section 2 of the proof of Theorem 1 (affirmative resolution of
-Question 12.28 of Ye, `arXiv:2612.05835v1`):
+This module formalizes Section 2 of Le’s research note, supporting the strict exponent
+comparison in Ye’s Question 12.28 (`arXiv:2612.05835v1`):
 
 1. **Circuit structures & colored `τ`-volume**: `PM1Subcircuit`, `PM1Circuit`,
    `ColoredPM1Circuit`, and `tauVolume` (`Υ_{C, χ}(τ)`), together with conversion to
    `ExactZCircuit`.
 2. **Query slices**: `QuerySlice N K` (`𝒴_{N, K}`), `sliceMat N K` (`P_{N, K}`), and
    trivial degree-1 circuits for `K = 0` and `K = N`.
-3. **Lemma 1 (`exists_fv_circuit`)**: the Fredman–Volper 1-color `PAR` (hence `PM1`) circuit
+3. **Lemma 2 (`exists_fv_circuit`)**: the Fredman–Volper 1-color `PAR` (hence `PM1`) circuit
    for `P_{N, K}` with explicit left/right degrees and `τ`-volume bound.
-4. **Proposition 1 (`exists_mirror_triangle_circuit`)**: the `(A + 1)`-color mirror-triangle
+4. **Proposition 3 (`exists_mirror_triangle_circuit`)**: the `(A + 1)`-color mirror-triangle
    `PM1` circuit `C_tri` built from `E_look`, `T_+`, `T_-`, deterministic rarer-symbol routing,
    balanced-pair covering, and Hölder's inequality with weights `(1/12, 8)`.
 -/
@@ -381,7 +381,7 @@ lemma sliceCircuitFull_maxDeg (N : ℕ) : (sliceCircuitFull N).maxDeg ≤ 1 := b
       exact hall i
     exact le_trans (Finset.card_le_card hsub) (by simp)
 
-/-! ## Lemma 1: Fredman–Volper `PAR` Circuit -/
+/-! ## Lemma 2: Fredman–Volper `PAR` Circuit -/
 
 /-- Number of `β`-subsets of `Fin N` containing a fixed `K`-subset `U` equals `C(N - K, β - K)`. -/
 private lemma card_powersetCard_superset {N K β : ℕ} (U : Finset (Fin N)) (hU : U.card = K)
@@ -589,7 +589,7 @@ private lemma exists_fv_covering_family {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤
     exact ⟨M, B_fam, hB_fam, fun hle => absurd hle (not_le.mpr hfull), fun _ => hM_le_lam,
       hM_le_peak⟩
 
-/-- **Lemma 1 (Fredman–Volper `PAR` circuit).** For `1 ≤ K ≤ N - 1` and `r ∈ (0, 1)`, there is
+/-- **Lemma 2 (Fredman–Volper `PAR` circuit).** For `1 ≤ K ≤ N - 1` and `r ∈ (0, 1)`, there is
 a `PAR` (hence `PM1`) circuit `C_FV` computing `P_{N, K}` with `deg_R ≤ 2 · 2^{r N}`,
 `deg_L ≤ 1` if `K + ⌈r N⌉ ≥ N`, `deg_L ≤ (N + 1)² · 2^{λ_s(r) N}` if `K + ⌈r N⌉ < N`, and
 `deg_L ≤ (N + 1)² · 2^{(1 + r - ψ(r)) N}` unconditionally. -/
@@ -759,7 +759,7 @@ theorem exists_fv_circuit {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤ N - 1)
   · exact le_trans (Nat.cast_le.mpr hdegL) hM_peak
   · intro hlt; exact le_trans (Nat.cast_le.mpr hdegL) (hM_lam hlt)
 
-/-- `τ`-volume corollary of Lemma 1 for the 1-color Fredman–Volper circuit. -/
+/-- `τ`-volume corollary of Lemma 2 for the 1-color Fredman–Volper circuit. -/
 theorem exists_fv_colored_circuit {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤ N - 1)
     {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
     ∃ C : ColoredPM1Circuit (sliceMat N K),
@@ -813,13 +813,13 @@ theorem exists_fv_colored_circuit {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤ N - 1
     _ = 2 * ((N : ℝ) + 1) ^ 2 *
           (2 : ℝ) ^ ((τ * (1 + r - fvPsi r) + (1 - τ) * r) * (N : ℝ)) := by ring
 
-/-! ## Proposition 1: Mirror-Triangle `PM1` Circuit -/
+/-! ## Proposition 3: Mirror-Triangle `PM1` Circuit -/
 
 /-- Covering exponent `κ(s) = h(c) - h(s, 2a) - h(1 - s, c - 2a)`. -/
 noncomputable def kappa (a c s : ℝ) : ℝ :=
   binEnt c - h2 s (2 * a) - h2 (1 - s) (c - 2 * a)
 
-/-- Mirror-triangle `τ`-volume exponent `H(s, τ)` from Proposition 1. -/
+/-- Mirror-triangle `τ`-volume exponent `H(s, τ)` from Proposition 3. -/
 noncomputable def triExp (a b s τ : ℝ) : ℝ :=
   τ * (kappa a (1 - b) s + ((1 - b) / 2) * Real.logb 2 (13 / 12) + 2 * a * Real.logb 2 12) +
     (1 - τ) * (b - s + 2 * a + a * Real.logb 2 (9 / 8))
@@ -2116,7 +2116,7 @@ private lemma mirrorTriangle_volume {a b τ : ℝ} {k S A B_sz C_half M : ℕ}
         rw [hlog_holder, mul_assoc, ← Real.rpow_add (by norm_num)]
         congr 2; unfold triExp; dsimp [c]; ring
 
-/-- **Proposition 1 (Mirror-triangle `PM1` circuit).** For parameters `(a, b, c = 1 - b)` with
+/-- **Proposition 3 (Mirror-triangle `PM1` circuit).** For parameters `(a, b, c = 1 - b)` with
 `4a ≤ c`, block length `k` with positive integer `A = ak`, `B_sz = bk`, `C_half = (c/2)k`,
 and `s = S/k` satisfying `2a < s` and `c - 2a < 1 - s`, there is an `(A + 1)`-color `PM1`
 circuit `C_tri` computing `P_{k, S}` whose `τ`-volume satisfies

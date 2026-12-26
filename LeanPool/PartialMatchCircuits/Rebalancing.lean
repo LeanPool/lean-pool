@@ -17,16 +17,16 @@ public import Mathlib.Topology.Order.Compact
 /-!
 # Mixed-Slice Rebalancing and Random-Permutation Block Balancing
 
-This module formalizes Section 3 of the proof of Theorem 1 (affirmative resolution of
-Question 12.28 of Ye, `arXiv:2612.05835v1`):
+This module formalizes Section 3 of Le’s research note, supporting the strict exponent
+comparison in Ye’s Question 12.28 (`arXiv:2612.05835v1`):
 
 1. **Indexed Kronecker products (`kronFamily`)** and circuit combinators (empty Kronecker
    base circuit and colored concatenation-product step).
-2. **Lemma 2 (`uniform_mixed_slice_rebalancing`)**: elementary finite-sum Gaussian potential
+2. **Lemma 4 (`uniform_mixed_slice_rebalancing`)**: elementary finite-sum Gaussian potential
    `Φ(λ) = ∑_{r=0}^T λ^{1 - r/T} exp(-(K₀/2)(r/T)²)` with exact quadratic decay, producing
    balanced `PM1` circuits for arbitrary mixed Kronecker products `⨂_{t=1}^d N^{(S_t)}` of
    degree `≤ C₀ M^d`.
-3. **Lemma 3 (`exists_block_balanced_circuit`)**: binomial-product smoothing, uniform
+3. **Lemma 5 (`exists_block_balanced_circuit`)**: binomial-product smoothing, uniform
    permutation fibers, and probabilistic covering yielding `PM1` circuits for `P_{kd, K}`
    from circuits for `⨂_{t=1}^d P_{k, sched(t)}` with `deg_L` overhead `kd (k + 1)^d` and
    no `deg_R` overhead.
@@ -210,7 +210,7 @@ private lemma kronStepCircuit_deg {ι : Type*} {X Y : ι → Type*}
     rw [hprod]
     exact Nat.mul_le_mul ((B0.parts ζ.1).degR_le_maxDegR _) ((E' ζ).sub.degR_le_maxDegR _)
 
-/-! ## Lemma 2: Uniform Mixed-Slice Rebalancing -/
+/-! ## Lemma 4: Uniform Mixed-Slice Rebalancing -/
 
 private lemma continuous_finset_inf' {α : Type*} (s : Finset α) (hs : s.Nonempty)
     (f : α → ℝ → ℝ) (hf : ∀ a ∈ s, Continuous (f a)) :
@@ -305,7 +305,7 @@ private lemma rpow_term_lipschitz {a b A_max τ₁ τ₂ : ℝ}
   simpa only [Real.norm_eq_abs, g] using hmv
 
 /-- Finite-sum Gaussian potential `Φ(λ) = ∑_{r=0}^T λ^{1 - r/T} exp(-(K₀/2)(r/T)²)` used in
-Lemma 2 (uniform mixed-slice rebalancing). -/
+Lemma 4 (uniform mixed-slice rebalancing). -/
 private noncomputable def gaussianPot (T : ℕ) (K₀ lam : ℝ) : ℝ :=
   ∑ r : Fin (T + 1), lam ^ (1 - (r.val : ℝ) / (T : ℝ)) *
     Real.exp (-(K₀ / 2) * ((r.val : ℝ) / (T : ℝ)) ^ 2)
@@ -661,7 +661,7 @@ private lemma gaussianPot_rebalance_of_contract
         mul_le_mul_of_nonneg_left hΦ1 (by positivity)
     _ = ((T : ℝ) + 1) * Real.exp (K₀ / 2) * M ^ d := by ring
 
-/-- **Lemma 2 (Uniform mixed-slice rebalancing).** Given a finite family of matrices `N^{(S)}`
+/-- **Lemma 4 (Uniform mixed-slice rebalancing).** Given a finite family of matrices `N^{(S)}`
 (`S ∈ ι`) and `h ≥ 1` colored `PM1` circuits `B_{S, 1}, …, B_{S, h}` for each `N^{(S)}` whose
 pointwise minimum `τ`-volume is strictly less than `M` on `[0, 1]`, there exists a constant
 `C₀ > 0` (independent of `d`) such that for every `d ≥ 0` and every tuple `(S₁, …, S_d) ∈ ι^d`,
@@ -861,7 +861,7 @@ theorem uniform_mixed_slice_rebalancing
     gaussianPot_contract B hA1 hL1 hε_pos hε_le_M hδ_pos hδ_lip hT_pos hδT_ge2 hK₀_pos
       htail_bound hmin_le hvol_ub hvol_lip s hlam
 
-/-! ## Lemma 3: Random-Permutation Block Balancing -/
+/-! ## Lemma 5: Random-Permutation Block Balancing -/
 
 /-- Balanced block-size schedule for splitting `K` specified coordinates across `d` blocks:
 the first `d - (K % d)` blocks have size `K / d`, and the last `K % d` blocks have size `K / d +
@@ -1313,7 +1313,7 @@ private lemma blockBalancedPermutation_density {k d K : ℕ}
       _ = (k + 1) ^ d * (BalSet.card * c0) := by ring
   exact_mod_cast hnat
 
-/-- **Lemma 3 (Random-permutation block balancing).** For integers `k, d ≥ 1` and `0 ≤ K ≤ k d`,
+/-- **Lemma 5 (Random-permutation block balancing).** For integers `k, d ≥ 1` and `0 ≤ K ≤ k d`,
 given any `PM1` circuit `E` computing `⨂_{t : Fin d} P_{k, balSched d K t}`, there exists a
 `PM1` circuit `C` computing `P_{k d, K}` with `deg_L(C) ≤ k d (k + 1)^d deg_L(E)` and
 `deg_R(C) ≤ deg_R(E)`. -/

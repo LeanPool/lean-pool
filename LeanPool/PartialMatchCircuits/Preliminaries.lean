@@ -27,7 +27,7 @@ This module formalizes the foundational tools used throughout the proof of Theor
 3. **Probabilistic covering**: finite counting form of the Stein–Lovász union bound.
 4. **Calculus of `fvPsi`, `lamS`, and `h2`**: strict monotonicity of `ψ`, unimodality and peak
    of `s ↦ λ_s(r)`, monotonicity and concavity of `u ↦ h(u, v)`, and the weighted discrete
-   Hölder inequality used in Proposition 1.
+   Hölder inequality used in Proposition 3.
 -/
 
 @[expose] public section

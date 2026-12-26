@@ -11,12 +11,12 @@ public import LeanPool.PartialMatchCircuits.Preliminaries
 public import LeanPool.PartialMatchCircuits.BaseCircuits
 
 /-!
-# Rational Certificate (Lemma 4)
+# Rational Certificate (Lemma 6)
 
-This module formalizes Section 4, Lemma 4 of the proof of Theorem 1 (affirmative resolution of
-Question 12.28 of Ye, `arXiv:2612.05835v1`).
+This module formalizes Section 4, Lemma 6 of Le’s research note, supporting the strict exponent
+comparison in Ye’s Question 12.28 (`arXiv:2612.05835v1`).
 
-All ten strict transcendental inequalities in Lemma 4 are certified completely inside Lean's
+All ten strict transcendental inequalities in Lemma 6 are certified completely inside Lean's
 kernel via:
 1. A calculus-verified degree-7 Padé/Taylor bound on `Real.log ((1 + u) / (1 - u))` for
    `0 ≤ u < 1`.
@@ -442,9 +442,9 @@ private lemma log_6469_bounds : (8774776810 : ℝ) / 10 ^ 9 ≤ Real.log 6469 �
     push_cast at h; linarith
   norm_num at hr; rw [hid]; constructor <;> linarith
 
-/-! ## Lemma 4(1): Lower Bound on `γ_FV` -/
+/-! ## Lemma 6(1): Lower Bound on `γ_FV` -/
 
-/-- **Lemma 4(1a):** `ψ(1469/5000) < 1`. -/
+/-- **Lemma 6(1a):** `ψ(1469/5000) < 1`. -/
 theorem cert_psi_gammaLo_lt_one : fvPsi certGammaLo < 1 := by
   unfold fvPsi Real.logb
   have hL2 := log_2_bounds; have hL5 := log_5_bounds
@@ -475,11 +475,11 @@ theorem cert_psi_gammaLo_lt_one : fvPsi certGammaLo < 1 := by
         Real.log 2 := by ring
   linarith
 
-/-- **Lemma 4(1b):** `1469/5000 < γ_FV`. -/
+/-- **Lemma 6(1b):** `1469/5000 < γ_FV`. -/
 theorem cert_gammaLo_lt_gammaFV : certGammaLo < gammaFV :=
   lt_gammaFV_of_fvPsi_lt_one (by norm_num) cert_psi_gammaLo_lt_one
 
-/-! ## Lemma 4(2): Outside the Danger Band `[s_-, s_+]` -/
+/-! ## Lemma 6(2): Outside the Danger Band `[s_-, s_+]` -/
 
 private lemma cert_lamS_sMinus : lamS certSMinus certR0 < certR0 := by
   rw [lamS_eq]; unfold Real.logb
@@ -555,7 +555,7 @@ private lemma cert_lamS_sPlus : lamS certSPlus certR0 < certR0 := by
           Real.log 2 := by ring
   linarith
 
-/-- **Lemma 4(2):** For every `s ∈ (0, 1 - r₀) \ [s_-, s_+]`, `λ_s(r₀) < r₀ = 47/160`. -/
+/-- **Lemma 6(2):** For every `s ∈ (0, 1 - r₀) \ [s_-, s_+]`, `λ_s(r₀) < r₀ = 47/160`. -/
 theorem cert_lamS_outside_band {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1 - certR0)
     (hout : s < certSMinus ∨ certSPlus < s) : lamS s certR0 < certR0 := by
   rcases hout with hlt | hgt
@@ -566,9 +566,9 @@ theorem cert_lamS_outside_band {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1 - certR0)
       lamS_anti_right (by norm_num) (by norm_num) hgt.le hs1
     exact lt_of_le_of_lt hle cert_lamS_sPlus
 
-/-! ## Lemma 4(3–4): Fredman–Volper Tilt Regimes `[0, t₂]` and `[t₃, 1]` -/
+/-! ## Lemma 6(3–4): Fredman–Volper Tilt Regimes `[0, t₂]` and `[t₃, 1]` -/
 
-/-- **Lemma 4(3):** For `τ ∈ [0, t₂]`, `τ (1 + r₁ - ψ(r₁)) + (1 - τ) r₁ < γ₀`. -/
+/-- **Lemma 6(3):** For `τ ∈ [0, t₂]`, `τ (1 + r₁ - ψ(r₁)) + (1 - τ) r₁ < γ₀`. -/
 theorem cert_fv_r1_lt_gamma0 {τ : ℝ} (hτ : τ ∈ Set.Icc (0 : ℝ) certT2) :
     τ * (1 + certR1 - fvPsi certR1) + (1 - τ) * certR1 < certGamma0 := by
   have hL2 := log_2_bounds; have hL5 := log_5_bounds; have hL7 := log_7_bounds
@@ -615,7 +615,7 @@ theorem cert_fv_r1_lt_gamma0 {τ : ℝ} (hτ : τ ∈ Set.Icc (0 : ℝ) certT2) 
       mul_lt_mul_of_pos_left hend hθ_pos
     linarith
 
-/-- **Lemma 4(4):** For `τ ∈ [t₃, 1]`, `τ (1 + r₂ - ψ(r₂)) + (1 - τ) r₂ < γ₀`. -/
+/-- **Lemma 6(4):** For `τ ∈ [t₃, 1]`, `τ (1 + r₂ - ψ(r₂)) + (1 - τ) r₂ < γ₀`. -/
 theorem cert_fv_r2_lt_gamma0 {τ : ℝ} (hτ : τ ∈ Set.Icc certT3 1) :
     τ * (1 + certR2 - fvPsi certR2) + (1 - τ) * certR2 < certGamma0 := by
   have hL2 := log_2_bounds; have hL3 := log_3_bounds; have hL5 := log_5_bounds
@@ -675,7 +675,7 @@ theorem cert_fv_r2_lt_gamma0 {τ : ℝ} (hτ : τ ∈ Set.Icc certT3 1) :
       mul_lt_mul_of_pos_left hend2 hθ_pos
     linarith
 
-/-! ## Lemma 4(5): Four Corners of the Mirror-Triangle Rectangle `[s_-, s_+] × [t₂, t₃]` -/
+/-! ## Lemma 6(5): Four Corners of the Mirror-Triangle Rectangle `[s_-, s_+] × [t₂, t₃]` -/
 
 /-- Exact natural-log expansion of `triExp certA certB s τ * Real.log 2` for `s = s_-`. -/
 private lemma cert_triExp_sMinus_lt {τ : ℝ} (hτ_val : τ = certT2 ∨ τ = certT3) :
@@ -827,7 +827,7 @@ private lemma cert_triExp_sPlus_lt {τ : ℝ} (hτ_val : τ = certT2 ∨ τ = ce
     dsimp only [certA, certB, certSMinus, certSPlus, certT2, certT3, certGamma0]
     field_simp [hlog2.ne']; linarith
 
-/-- **Lemma 4(5):** For all `(s, τ) ∈ [s_-, s_+] × [t₂, t₃]`, `H(s, τ) < γ₀`. -/
+/-- **Lemma 6(5):** For all `(s, τ) ∈ [s_-, s_+] × [t₂, t₃]`, `H(s, τ) < γ₀`. -/
 theorem cert_triExp_lt_gamma0 {s τ : ℝ} (hs : s ∈ Set.Icc certSMinus certSPlus)
     (hτ : τ ∈ Set.Icc certT2 certT3) :
     triExp certA certB s τ < certGamma0 := by
