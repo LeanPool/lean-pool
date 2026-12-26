@@ -19,9 +19,11 @@ Develops the action on the projective line and its formulas for unipotent matric
 
 namespace Razafimahatratra2612
 
+/-- The special linear group of two by two matrices over the coefficient ring. -/
 abbrev SL2 (F : Type*) [CommRing F] : Type _ :=
   Matrix.SpecialLinearGroup (Fin 2) F
 
+/-- The projective line, with `none` representing its point at infinity. -/
 abbrev PG1 (F : Type*) : Type _ := Option F
 
 section SL2Basics
@@ -35,6 +37,7 @@ lemma det_sl2 (M : SL2 F) : M.1 0 0 * M.1 1 1 - M.1 0 1 * M.1 1 0 = 1 := by
   rw [← Matrix.det_fin_two]
   exact M.2
 
+/-- Negate a determinant-one matrix of size two. -/
 def negSL (M : SL2 F) : SL2 F :=
   ⟨-M.1, by simp [Matrix.det_fin_two, det_sl2 M]⟩
 
@@ -155,6 +158,7 @@ section MobiusAction
 
 variable {F : Type*} [Field F] [DecidableEq F]
 
+/-- The fractional linear action of a determinant-one matrix on the projective line. -/
 def slAct (M : SL2 F) (P : PG1 F) : PG1 F :=
   let a := M.1 0 0
   let b := M.1 0 1
@@ -244,6 +248,7 @@ lemma slAct_mul (M N : SL2 F) (P : PG1 F) : slAct (M * N) P = slAct M (slAct N P
           rw [mul_div_assoc', div_add' _ _ _ hgx]
         rw [hnum, div_div_div_cancel_right₀ hgx]
 
+/-- The projective-line action of the special linear group as a permutation representation. -/
 def slPerm (F : Type*) [Field F] [DecidableEq F] : SL2 F →* Equiv.Perm (PG1 F) where
   toFun M :=
     { toFun := slAct M
@@ -253,6 +258,7 @@ def slPerm (F : Type*) [Field F] [DecidableEq F] : SL2 F →* Equiv.Perm (PG1 F)
   map_one' := Equiv.ext fun P => slAct_one P
   map_mul' M N := Equiv.ext fun P => slAct_mul M N P
 
+/-- The permutation representation of the projective special linear group. -/
 def pslPerm (F : Type*) [Field F] [DecidableEq F] : PSL2 F →* Equiv.Perm (PG1 F) :=
   QuotientGroup.lift (Subgroup.center (SL2 F)) (slPerm F) (by
     intro M hM
@@ -269,9 +275,11 @@ section StandardElements
 
 variable {F : Type*} [Field F]
 
+/-- The upper triangular unipotent matrix with the given off-diagonal entry. -/
 def hPowSL (r : F) : SL2 F :=
   ⟨!![1, r; 0, 1], by simp [Matrix.det_fin_two]⟩
 
+/-- The projective special linear class of the upper triangular unipotent matrix. -/
 def hPow (r : F) : PSL2 F :=
   QuotientGroup.mk (hPowSL r)
 
@@ -336,9 +344,11 @@ lemma pslPerm_hPow_fix_iff [DecidableEq F] {r : F} (hr : r ≠ 0) (P : PG1 F) :
     intro h
     exact hr (by linear_combination h)
 
+/-- The determinant-one upper triangular matrix specified by a unit and a field element. -/
 def bMat (a : Fˣ) (b : F) : SL2 F :=
   ⟨!![(a : F), b; 0, (a⁻¹ : Fˣ)], by simp [Matrix.det_fin_two]⟩
 
+/-- The projective special linear class of the specified upper triangular matrix. -/
 def bElem (a : Fˣ) (b : F) : PSL2 F :=
   QuotientGroup.mk (bMat a b)
 

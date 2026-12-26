@@ -61,7 +61,7 @@ private noncomputable def pullback {F : Type*} [Field F] [DecidableEq F]
   fun g => (φ (pslPerm F g.1 none, pslPerm F g.2 none) : ℂ)
 
 private lemma gammaAdjMatrix_mulVec_pullback {F : Type*} [Field F] [DecidableEq F]
-    [Fintype (PSL2 F)] [DecidableEq (PSL2 F)] (φ : WSpace F) :
+    [Fintype (PSL2 F)] (φ : WSpace F) :
     (gammaAdjMatrix F).mulVec (pullback φ) = pullback (TOp φ) := by
   open scoped Classical in
   funext ⟨g₁, g₂⟩
@@ -93,24 +93,25 @@ private lemma gammaAdjMatrix_mulVec_pullback {F : Type*} [Field F] [DecidableEq 
   rw [hfilt, Rat.cast_sum]
 
 private lemma TOp_linear {F : Type*} [Field F] [DecidableEq F]
-    [Fintype (PSL2 F)] [DecidableEq (PSL2 F)]
+    [Fintype (PSL2 F)]
     (c₁ c₂ : ℚ) (φ₁ φ₂ : WSpace F) (p : PG1 F × PG1 F) :
     TOp (fun r => c₁ * φ₁ r + c₂ * φ₂ r) p = c₁ * TOp φ₁ p + c₂ * TOp φ₂ p := by
   unfold TOp
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
 
 private lemma TOp_trace_U2_zero {F : Type*} [Field F] [Fintype F] [DecidableEq F]
-    [Fintype (PSL2 F)] [DecidableEq (PSL2 F)] (hq : Fintype.card F % 4 = 3) :
+    [Fintype (PSL2 F)] (hq : Fintype.card F % 4 = 3) :
     ip (TOp (ePlus F)) (ePlus F) / ((Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1)) +
       ip (TOp (eMinus F)) (eMinus F) / ((Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1)) = 0 := by
   set q : ℚ := (Fintype.card F : ℚ)
   have hbranch : ∀ (ab : ℤ × ℤ), ab ∈ branches F →
-      (ip (T_ab ab.1 ab.2 (ePlus F)) (ePlus F) + ip (T_ab ab.1 ab.2 (eMinus F)) (eMinus F)) /
+      (ip (branchOperator ab.1 ab.2 (ePlus F)) (ePlus F) +
+        ip (branchOperator ab.1 ab.2 (eMinus F)) (eMinus F)) /
         (q * (q - 1)) = 0 := by
     intro ⟨α, β⟩ hab
     rw [trace_T_ab_U2 hq α β, lemma5_triple_sum_zero hq hab, mul_zero]
   have hip_sum : ∀ φ ψ : WSpace F,
-      ip (TOp φ) ψ = ((branches F).map (fun ab => ip (T_ab ab.1 ab.2 φ) ψ)).sum := by
+      ip (TOp φ) ψ = ((branches F).map (fun ab => ip (branchOperator ab.1 ab.2 φ) ψ)).sum := by
     intro φ ψ
     unfold ip
     simp_rw [TOp_eq_sum_branches hq]
@@ -120,14 +121,15 @@ private lemma TOp_trace_U2_zero {F : Type*} [Field F] [Fintype F] [DecidableEq F
       simp only [List.map_cons, List.sum_cons, add_mul, Finset.sum_add_distrib, ih]
   rw [← add_div, hip_sum, hip_sum]
   have hsum_zero :
-      ((branches F).map (fun ab => ip (T_ab ab.1 ab.2 (ePlus F)) (ePlus F))).sum +
-      ((branches F).map (fun ab => ip (T_ab ab.1 ab.2 (eMinus F)) (eMinus F))).sum = 0 := by
+      ((branches F).map (fun ab => ip (branchOperator ab.1 ab.2 (ePlus F)) (ePlus F))).sum +
+      ((branches F).map (fun ab => ip (branchOperator ab.1 ab.2 (eMinus F)) (eMinus F))).sum =
+        0 := by
     have hq0 : q * (q - 1) ≠ 0 := mul_ne_zero (card_pos_rat hq).ne' (card_sub_one_ne_zero_rat hq)
     have hlist : ∀ l : List (ℤ × ℤ),
-        (∀ ab ∈ l, ip (T_ab ab.1 ab.2 (ePlus F)) (ePlus F) +
-          ip (T_ab ab.1 ab.2 (eMinus F)) (eMinus F) = 0) →
-        (l.map (fun ab => ip (T_ab ab.1 ab.2 (ePlus F)) (ePlus F))).sum +
-        (l.map (fun ab => ip (T_ab ab.1 ab.2 (eMinus F)) (eMinus F))).sum = 0 := by
+        (∀ ab ∈ l, ip (branchOperator ab.1 ab.2 (ePlus F)) (ePlus F) +
+          ip (branchOperator ab.1 ab.2 (eMinus F)) (eMinus F) = 0) →
+        (l.map (fun ab => ip (branchOperator ab.1 ab.2 (ePlus F)) (ePlus F))).sum +
+        (l.map (fun ab => ip (branchOperator ab.1 ab.2 (eMinus F)) (eMinus F))).sum = 0 := by
       intro l hl
       induction l with
       | nil => simp

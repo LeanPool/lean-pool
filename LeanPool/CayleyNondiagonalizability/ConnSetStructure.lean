@@ -22,15 +22,18 @@ section UnipotentParam
 
 variable {F : Type*} [Field F]
 
+/-- The unipotent determinant-one matrix with exponent-scaled parameters. -/
 def uMatPow (r a c : F) : SL2 F :=
   ⟨!![1 - r * a * c, r * a ^ 2; -(r * c ^ 2), 1 + r * a * c], by
     simp only [Matrix.det_fin_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one]
     ring⟩
 
+/-- The projective special linear class of the exponent-scaled unipotent matrix. -/
 def uElemPow (r a c : F) : PSL2 F :=
   QuotientGroup.mk (uMatPow r a c)
 
+/-- The unipotent class representative determined by the two field parameters. -/
 def uElem (a c : F) : PSL2 F :=
   uElemPow 1 a c
 
@@ -280,6 +283,7 @@ lemma connSet_conj (g u v : PSL2 F) :
 def branches (F : Type*) [Field F] [DecidableEq F] : List (ℤ × ℤ) :=
   if (3 : F) = 0 then [(1, -1)] else [(1, -1), (1, 2), (-2, -1)]
 
+/-- Number of distinct branches of the connection set in the given characteristic. -/
 def branchCount (F : Type*) [Field F] [DecidableEq F] : ℕ :=
   (branches F).length
 
@@ -292,9 +296,11 @@ omit [Fintype F] in
 lemma branchCount_ne_zero_rat : (branchCount F : ℚ) ≠ 0 := by
   exact_mod_cast branchCount_pos (F := F) |>.ne'
 
+/-- The unipotent conjugacy class of the distinguished element as a finite set. -/
 noncomputable def unipFinset (F : Type*) [Field F] [Fintype (PSL2 F)] : Finset (PSL2 F) :=
   open scoped Classical in Finset.univ.filter (fun x : PSL2 F => x ∈ unipClass F)
 
+/-- The Cayley connection set as a finite set. -/
 noncomputable def connFinset (F : Type*) [Field F] [Fintype (PSL2 F)] :
     Finset (PSL2 F × PSL2 F) :=
   open scoped Classical in Finset.univ.filter (fun p : PSL2 F × PSL2 F => p ∈ connSet F)

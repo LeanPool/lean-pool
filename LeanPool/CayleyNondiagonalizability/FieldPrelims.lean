@@ -235,6 +235,7 @@ lemma two_mul_card_sq_eq {α : Type*} (s : Finset α) (r : α → F) :
     · simp [hr, hs]; ring
     · simp [hr, hs]
 
+/-- The quadratic character at two. -/
 noncomputable def eps (F : Type*) [Field F] [Fintype F] [DecidableEq F] : ℚ :=
   eta F 2
 

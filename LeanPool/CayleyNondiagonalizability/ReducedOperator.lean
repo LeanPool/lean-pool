@@ -18,6 +18,7 @@ Reduces group convolution to an operator on pairs of projective-line points.
 
 namespace Razafimahatratra2612
 
+/-- Rational-valued functions on ordered pairs of projective-line points. -/
 abbrev WSpace (F : Type*) : Type _ := PG1 F × PG1 F → ℚ
 
 section OperatorsAndOrbits
@@ -37,13 +38,13 @@ noncomputable def diagAct (g : PSL2 F) (φ : WSpace F) : WSpace F :=
   fun p => φ (pslPerm F g⁻¹ p.1, pslPerm F g⁻¹ p.2)
 
 /-- Branch operator `T_{(α, β)}`. -/
-noncomputable def T_ab [Fintype (PSL2 F)] [DecidableEq (PSL2 F)]
+noncomputable def branchOperator [Fintype (PSL2 F)]
     (α β : ℤ) (φ : WSpace F) : WSpace F :=
   fun p => ∑ x ∈ unipFinset F,
     φ (pslPerm F (x ^ α) p.1, pslPerm F (x ^ β) p.2)
 
 /-- Full reduced operator `T`. -/
-noncomputable def TOp [Fintype (PSL2 F)] [DecidableEq (PSL2 F)]
+noncomputable def TOp [Fintype (PSL2 F)]
     (φ : WSpace F) : WSpace F :=
   fun p => ∑ uv ∈ connFinset F,
     φ (pslPerm F uv.1 p.1, pslPerm F uv.2 p.2)
@@ -106,13 +107,13 @@ lemma diagAct_tauOp (g : PSL2 F) (φ : WSpace F) :
   funext ⟨P, Q⟩; rfl
 
 lemma TOp_eq_sum_branches (hq : Fintype.card F % 4 = 3)
-    [Fintype (PSL2 F)] [DecidableEq (PSL2 F)] (φ : WSpace F) (p : PG1 F × PG1 F) :
-    TOp φ p = ((branches F).map (fun ab => T_ab ab.1 ab.2 φ p)).sum := by
-  unfold TOp T_ab
+    [Fintype (PSL2 F)] (φ : WSpace F) (p : PG1 F × PG1 F) :
+    TOp φ p = ((branches F).map (fun ab => branchOperator ab.1 ab.2 φ p)).sum := by
+  unfold TOp branchOperator
   exact sum_connSet_eq hq (fun uv => φ (pslPerm F uv.1 p.1, pslPerm F uv.2 p.2))
 
 /-- Lemma 2(2): `T^* = τ T τ`. -/
-lemma ip_TOp_eq [Fintype (PSL2 F)] [DecidableEq (PSL2 F)] (φ₁ φ₂ : WSpace F) :
+lemma ip_TOp_eq [Fintype (PSL2 F)] (φ₁ φ₂ : WSpace F) :
     ip (TOp φ₁) φ₂ = ip φ₁ (tauOp (TOp (tauOp φ₂))) := by
   unfold ip TOp tauOp
   simp_rw [Finset.sum_mul, Finset.mul_sum]
@@ -150,11 +151,11 @@ lemma ip_TOp_eq [Fintype (PSL2 F)] [DecidableEq (PSL2 F)] (φ₁ φ₂ : WSpace 
     simp
 
 omit [Fintype F] in
-lemma diagAct_T_ab_comm [Fintype (PSL2 F)] [DecidableEq (PSL2 F)]
+lemma diagAct_T_ab_comm [Fintype (PSL2 F)]
     (g : PSL2 F) (α β : ℤ) (φ : WSpace F) :
-    diagAct g (T_ab α β φ) = T_ab α β (diagAct g φ) := by
+    diagAct g (branchOperator α β φ) = branchOperator α β (diagAct g φ) := by
   funext ⟨P, Q⟩
-  unfold diagAct T_ab
+  unfold diagAct branchOperator
   refine Finset.sum_bij (fun x _ => g * x * g⁻¹) ?_ ?_ ?_ ?_
   · intro x hx
     simp only [mem_unipFinset, unipClass, Set.mem_ofPred_eq] at hx ⊢
@@ -181,7 +182,7 @@ lemma diagAct_T_ab_comm [Fintype (PSL2 F)] [DecidableEq (PSL2 F)]
     rw [hact α P, hact β Q]
 
 omit [Fintype F] in
-lemma diagAct_TOp_comm [Fintype (PSL2 F)] [DecidableEq (PSL2 F)]
+lemma diagAct_TOp_comm [Fintype (PSL2 F)]
     (g : PSL2 F) (φ : WSpace F) :
     diagAct g (TOp φ) = TOp (diagAct g φ) := by
   funext ⟨P, Q⟩
@@ -223,7 +224,7 @@ lemma InM_diagAct (g : PSL2 F) {φ : WSpace F} (h : InM φ) : InM (diagAct g φ)
   · intro P
     exact (Equiv.sum_comp (pslPerm F g⁻¹) (fun Q => φ (pslPerm F g⁻¹ P, Q))).trans (h.2 _)
 
-lemma InM_TOp [Fintype (PSL2 F)] [DecidableEq (PSL2 F)] {φ : WSpace F} (h : InM φ) :
+lemma InM_TOp [Fintype (PSL2 F)] {φ : WSpace F} (h : InM φ) :
     InM (TOp φ) := by
   constructor
   · intro Q
@@ -245,6 +246,7 @@ noncomputable def orbIdx (p : PG1 F × PG1 F) : Fin 6 :=
   | some _, none => 2
   | some x, some y => if x = y then 3 else if IsSquare (y - x) then 4 else 5
 
+/-- The involution on orbit labels induced by exchanging the two points. -/
 def swapIdx : Fin 6 → Fin 6
   | 0 => 0
   | 1 => 2
@@ -434,6 +436,7 @@ section ExplicitBasis
 
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
+/-- The values of the diagonal test vector on the six ordered-pair orbit classes. -/
 noncomputable def uDiagVal (F : Type*) [Fintype F] : Fin 6 → ℚ
   | 0 => (Fintype.card F : ℚ)
   | 1 => -1
@@ -442,6 +445,7 @@ noncomputable def uDiagVal (F : Type*) [Fintype F] : Fin 6 → ℚ
   | 4 => -1
   | 5 => -1
 
+/-- The values of the symmetric test vector on the six ordered-pair orbit classes. -/
 noncomputable def ePlusVal (F : Type*) [Fintype F] : Fin 6 → ℚ
   | 0 => (Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1) / ((Fintype.card F : ℚ) + 1)
   | 1 => (1 - (Fintype.card F : ℚ)) / ((Fintype.card F : ℚ) + 1)
@@ -450,6 +454,7 @@ noncomputable def ePlusVal (F : Type*) [Fintype F] : Fin 6 → ℚ
   | 4 => 2 / ((Fintype.card F : ℚ) + 1)
   | 5 => 2 / ((Fintype.card F : ℚ) + 1)
 
+/-- The values of the antisymmetric test vector on the six ordered-pair orbit classes. -/
 def eMinusVal : Fin 6 → ℚ
   | 0 => 0
   | 1 => 0
@@ -458,12 +463,15 @@ def eMinusVal : Fin 6 → ℚ
   | 4 => 1
   | 5 => -1
 
+/-- The zero-marginal test vector supported by the diagonal contrast. -/
 noncomputable def uDiag (F : Type*) [Field F] [Fintype F] [DecidableEq F] : WSpace F :=
   fun p => uDiagVal F (orbIdx p)
 
+/-- The symmetric invariant vector obtained from its orbit-class values. -/
 noncomputable def ePlus (F : Type*) [Field F] [Fintype F] [DecidableEq F] : WSpace F :=
   fun p => ePlusVal F (orbIdx p)
 
+/-- The antisymmetric invariant vector obtained from its orbit-class values. -/
 noncomputable def eMinus (F : Type*) [Field F] [Fintype F] [DecidableEq F] : WSpace F :=
   fun p => eMinusVal (orbIdx p)
 
@@ -777,6 +785,7 @@ section InvarianceAndLemma4
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 variable [Fintype (PSL2 F)] [DecidableEq (PSL2 F)]
 
+omit [DecidableEq (PSL2 F)] in
 /-- `TOp` preserves the 2-dimensional subspace `U₂ = span(ePlus, eMinus)`. -/
 lemma TOp_on_ePlus_eMinus (hq : Fintype.card F % 4 = 3) :
     let q : ℚ := (Fintype.card F : ℚ)
@@ -815,12 +824,13 @@ lemma TOp_on_ePlus_eMinus (hq : Fintype.card F % 4 = 3) :
     rw [horth (eMinus F) (ip_eMinus_uDiag hq), zero_div, zero_mul, zero_add] at hd
     exact hd
 
+omit [DecidableEq (PSL2 F)] in
 /-- Evaluating each branch operator `T_{(α, β)}` on `ePlus` and `eMinus` at `(∞, ∞)`. -/
 lemma T_ab_eval_inf (hq : Fintype.card F % 4 = 3) {α β : ℤ}
     (hab : (α, β) ∈ branches F) :
     let q : ℚ := (Fintype.card F : ℚ)
-    T_ab α β (ePlus F) (none, none) = ((q + 1) / 2) * ePlus F (none, none) ∧
-    T_ab α β (eMinus F) (none, none) = eps F * ((q + 1) / 2) * ePlus F (none, none) := by
+    branchOperator α β (ePlus F) (none, none) = ((q + 1) / 2) * ePlus F (none, none) ∧
+    branchOperator α β (eMinus F) (none, none) = eps F * ((q + 1) / 2) * ePlus F (none, none) := by
   have h2 : (2 : F) ≠ 0 := two_ne_zero_of_mod4 hq
   have hα0 : (α : F) ≠ 0 ∧ (β : F) ≠ 0 ∧ IsSquare (((β : F) - (α : F)) / ((α : F) * (β : F)) / 2)
     := by
@@ -924,11 +934,11 @@ lemma T_ab_eval_inf (hq : Fintype.card F % 4 = 3) {α β : ℤ}
       ∀ (v : ℚ),
       (∀ (a c : F), c ≠ 0 → φ (pslPerm F ((uElem a c) ^ α) none, pslPerm F ((uElem a c) ^ β) none)
         = v) →
-      2 * T_ab α β φ (none, none) =
+      2 * branchOperator α β φ (none, none) =
         ((Fintype.card F : ℚ) - 1) * φ (none, none) +
         (Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1) * v := by
     intro φ h0 v hv
-    unfold T_ab
+    unfold branchOperator
     rw [two_mul_sum_unip hq]
     set D := Finset.univ.erase ((0 : F), (0 : F))
     rw [← Finset.sum_filter_add_sum_filter_not D (fun p : F × F => p.2 = 0)]
@@ -986,7 +996,7 @@ lemma T_ab_eval_inf (hq : Fintype.card F % 4 = 3) {α β : ℤ}
       (fun a c hc => ((heval_pair a c).2 hc).1)
     have heP : ePlus F (none, none) =
         (Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1) / ((Fintype.card F : ℚ) + 1) := rfl
-    have hT : T_ab α β (ePlus F) (none, none) =
+    have hT : branchOperator α β (ePlus F) (none, none) =
         (((Fintype.card F : ℚ) - 1) * ePlus F (none, none) +
           (Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1) *
             (2 / ((Fintype.card F : ℚ) + 1))) / 2 := by linarith
@@ -1000,12 +1010,13 @@ lemma T_ab_eval_inf (hq : Fintype.card F % 4 = 3) {α β : ℤ}
     have heM : eMinus F (none, none) = 0 := rfl
     have heP : ePlus F (none, none) =
         (Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1) / ((Fintype.card F : ℚ) + 1) := rfl
-    have hT : T_ab α β (eMinus F) (none, none) =
+    have hT : branchOperator α β (eMinus F) (none, none) =
         ((Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1) * eps F) / 2 := by
       rw [heM, mul_zero, zero_add] at h; linarith
     rw [hT, heP]
     field_simp
 
+omit [DecidableEq (PSL2 F)] in
 /-- Lemma 4: exact entries `a`, `b`, and `c' = -b` of the `2 × 2` matrix `J = [T|_{U₂}]`. -/
 lemma lemma4_entries (hq : Fintype.card F % 4 = 3) :
     let q : ℚ := (Fintype.card F : ℚ)
@@ -1025,7 +1036,7 @@ lemma lemma4_entries (hq : Fintype.card F % 4 = 3) :
   rcases TOp_on_ePlus_eMinus hq with ⟨hTp, hTm⟩
   have hTp_inf : TOp (ePlus F) (none, none) = m * ((q + 1) / 2) * ePlus F (none, none) := by
     rw [TOp_eq_sum_branches hq]
-    have hmap : (branches F).map (fun ab => T_ab ab.1 ab.2 (ePlus F) (none, none)) =
+    have hmap : (branches F).map (fun ab => branchOperator ab.1 ab.2 (ePlus F) (none, none)) =
         (branches F).map (fun _ => ((q + 1) / 2) * ePlus F (none, none)) :=
       List.map_congr_left fun ab hab => (T_ab_eval_inf hq hab).1
     rw [hmap, List.map_const', List.sum_replicate, nsmul_eq_mul]
@@ -1033,7 +1044,7 @@ lemma lemma4_entries (hq : Fintype.card F % 4 = 3) :
   have hTm_inf : TOp (eMinus F) (none, none) =
       eps F * m * ((q + 1) / 2) * ePlus F (none, none) := by
     rw [TOp_eq_sum_branches hq]
-    have hmap : (branches F).map (fun ab => T_ab ab.1 ab.2 (eMinus F) (none, none)) =
+    have hmap : (branches F).map (fun ab => branchOperator ab.1 ab.2 (eMinus F) (none, none)) =
         (branches F).map (fun _ => eps F * ((q + 1) / 2) * ePlus F (none, none)) :=
       List.map_congr_left fun ab hab => (T_ab_eval_inf hq hab).2
     rw [hmap, List.map_const', List.sum_replicate, nsmul_eq_mul]
@@ -1091,9 +1102,11 @@ noncomputable def projG (φ : WSpace F) : WSpace F :=
   fun p =>
     (1 / (Fintype.card (PSL2 F) : ℚ)) * ∑ k : PSL2 F, diagAct k φ p
 
+/-- The coordinate basis vector of the indicated ordered pair. -/
 def deltaW (p₀ : PG1 F × PG1 F) : WSpace F :=
   fun p => if p = p₀ then 1 else 0
 
+/-- The trace computed by summing diagonal coefficients in the coordinate basis. -/
 def opTrace (L : WSpace F → WSpace F) : ℚ :=
   ∑ p : PG1 F × PG1 F, L (deltaW p) p
 
@@ -1439,25 +1452,27 @@ lemma opTrace_shift_projM (hq : Fintype.card F % 4 = 3) (u v : PSL2 F) :
   rw [← Finset.mul_sum, hfix]
   ring
 
+omit [DecidableEq (PSL2 F)] in
 private lemma opTrace_T_ab_projB_projM (α β : ℤ)
     (hGne : (Fintype.card (PSL2 F) : ℚ) ≠ 0)
     (hBne : (((Finset.univ.filter (fun g : PSL2 F => pslPerm F g none = none)).card) : ℚ) ≠ 0) :
-    opTrace (fun φ : WSpace F => T_ab α β (projB (projM φ))) =
+    opTrace (fun φ : WSpace F => branchOperator α β (projB (projM φ))) =
     (1 / (Fintype.card (PSL2 F) : ℚ)) *
-      ∑ k : PSL2 F, (fixCount k : ℚ) * opTrace (fun φ : WSpace F => T_ab α β (diagAct k
+      ∑ k : PSL2 F, (fixCount k : ℚ) * opTrace (fun φ : WSpace F => branchOperator α β (diagAct k
         (projM φ))) := by
   let B := Finset.univ.filter (fun g : PSL2 F => pslPerm F g none = none)
   change (B.card : ℚ) ≠ 0 at hBne
   have hconj : ∀ g : PSL2 F,
-      opTrace (fun φ : WSpace F => T_ab α β (projB (projM φ))) =
+      opTrace (fun φ : WSpace F => branchOperator α β (projB (projM φ))) =
         (1 / (B.card : ℚ)) *
-          ∑ b ∈ B, opTrace (fun φ : WSpace F => T_ab α β (diagAct (g * b * g⁻¹) (projM φ))) := by
+          ∑ b ∈ B, opTrace (fun φ : WSpace F =>
+            branchOperator α β (diagAct (g * b * g⁻¹) (projM φ))) := by
     intro g
-    rw [← opTrace_conj_diagAct g (fun φ : WSpace F => T_ab α β (projB (projM φ)))]
+    rw [← opTrace_conj_diagAct g (fun φ : WSpace F => branchOperator α β (projB (projM φ)))]
     have hcomm : ∀ φ : WSpace F,
-        diagAct g (T_ab α β (projB (projM (diagAct g⁻¹ φ)))) =
+        diagAct g (branchOperator α β (projB (projM (diagAct g⁻¹ φ)))) =
           fun p => (1 / (B.card : ℚ)) *
-            ∑ b ∈ B, T_ab α β (diagAct (g * b * g⁻¹) (projM φ)) p := by
+            ∑ b ∈ B, branchOperator α β (diagAct (g * b * g⁻¹) (projM φ)) p := by
       intro φ
       rw [diagAct_T_ab_comm, ← diagAct_projM_comm]
       have hproj : diagAct g (projB (diagAct g⁻¹ (projM φ))) =
@@ -1472,29 +1487,30 @@ private lemma opTrace_T_ab_projB_projM (α β : ℤ)
         exact (h1.trans (by simp [diagAct])).symm
       rw [hproj]
       funext p
-      unfold T_ab
+      unfold branchOperator
       simp only [Finset.mul_sum]
       rw [Finset.sum_comm]
     unfold opTrace
     simp_rw [hcomm, ← Finset.mul_sum]
     rw [Finset.sum_comm]
   -- Average hconj over all g : PSL2 F
-  have havg : (Fintype.card (PSL2 F) : ℚ) * opTrace (fun φ : WSpace F => T_ab α β (projB
+  have havg : (Fintype.card (PSL2 F) : ℚ) * opTrace (fun φ : WSpace F => branchOperator α β (projB
     (projM φ))) =
       (1 / (B.card : ℚ)) *
         ∑ g : PSL2 F, ∑ b ∈ B,
-          opTrace (fun φ : WSpace F => T_ab α β (diagAct (g * b * g⁻¹) (projM φ))) := by
+          opTrace (fun φ : WSpace F => branchOperator α β (diagAct (g * b * g⁻¹) (projM φ))) := by
     have hsum := Finset.sum_congr rfl fun g (_ : g ∈ Finset.univ) => hconj g
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Finset.mul_sum] at hsum
     exact hsum
   -- Group pairs (g, b) by k = g * b * g⁻¹: fiber size is B.card * fixCount k
   have hgroup :
       ∑ g : PSL2 F, ∑ b ∈ B,
-          opTrace (fun φ : WSpace F => T_ab α β (diagAct (g * b * g⁻¹) (projM φ))) =
+          opTrace (fun φ : WSpace F => branchOperator α β (diagAct (g * b * g⁻¹) (projM φ))) =
         ∑ k : PSL2 F,
           ((B.card : ℚ) * (fixCount k : ℚ)) *
-            opTrace (fun φ : WSpace F => T_ab α β (diagAct k (projM φ))) := by
-    set f : PSL2 F → ℚ := fun k => opTrace (fun φ : WSpace F => T_ab α β (diagAct k (projM φ)))
+            opTrace (fun φ : WSpace F => branchOperator α β (diagAct k (projM φ))) := by
+    set f : PSL2 F → ℚ := fun k =>
+      opTrace (fun φ : WSpace F => branchOperator α β (diagAct k (projM φ)))
     have hprod : ∑ g : PSL2 F, ∑ b ∈ B, f (g * b * g⁻¹) =
         ∑ gb ∈ Finset.univ ×ˢ B, f (gb.1 * gb.2 * gb.1⁻¹) :=
       (Finset.sum_product (Finset.univ : Finset (PSL2 F)) B (fun gb => f (gb.1 * gb.2 *
@@ -1567,9 +1583,9 @@ private lemma opTrace_T_ab_projB_projM (α β : ℤ)
   rw [hgroup] at havg
   have hsimp : (1 / (B.card : ℚ)) *
       ∑ k : PSL2 F, ((B.card : ℚ) * (fixCount k : ℚ)) *
-        opTrace (fun φ : WSpace F => T_ab α β (diagAct k (projM φ))) =
+        opTrace (fun φ : WSpace F => branchOperator α β (diagAct k (projM φ))) =
       ∑ k : PSL2 F, (fixCount k : ℚ) *
-        opTrace (fun φ : WSpace F => T_ab α β (diagAct k (projM φ))) := by
+        opTrace (fun φ : WSpace F => branchOperator α β (diagAct k (projM φ))) := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
     field_simp
@@ -1578,10 +1594,12 @@ private lemma opTrace_T_ab_projB_projM (α β : ℤ)
   field_simp at hdiv ⊢
   linarith
 
+omit [DecidableEq (PSL2 F)] in
 /-- Elementary trace formula (replacing Lemma 3(3) with zero representation theory). -/
 lemma trace_T_ab_U2 (hq : Fintype.card F % 4 = 3) (α β : ℤ) :
     let q : ℚ := (Fintype.card F : ℚ)
-    (ip (T_ab α β (ePlus F)) (ePlus F) + ip (T_ab α β (eMinus F)) (eMinus F)) / (q * (q - 1)) =
+    (ip (branchOperator α β (ePlus F)) (ePlus F) +
+      ip (branchOperator α β (eMinus F)) (eMinus F)) / (q * (q - 1)) =
       (((unipFinset F).card : ℚ) /
         (Fintype.card (PSL2 F) : ℚ)) *
       ∑ k : PSL2 F,
@@ -1601,17 +1619,18 @@ lemma trace_T_ab_U2 (hq : Fintype.card F % 4 = 3) (α β : ℤ) :
   have hBne : (B.card : ℚ) ≠ 0 := by
     rw [card_BInf_rat hq]
     exact div_ne_zero (mul_ne_zero (card_pos_rat hq).ne' (card_sub_one_ne_zero_rat hq)) two_ne_zero
-  -- Step 1: LHS = opTrace (T_ab ∘ projB ∘ projM) - opTrace (T_ab ∘ projG ∘ projM)
+  -- Express the two inner products as a difference of traces.
   have hLHS :
-      (ip (T_ab α β (ePlus F)) (ePlus F) + ip (T_ab α β (eMinus F)) (eMinus F)) / (q * (q - 1)) =
-        opTrace (fun φ : WSpace F => T_ab α β (projB (projM φ))) -
-        opTrace (fun φ : WSpace F => T_ab α β (projG (projM φ))) := by
+      (ip (branchOperator α β (ePlus F)) (ePlus F) +
+      ip (branchOperator α β (eMinus F)) (eMinus F)) / (q * (q - 1)) =
+        opTrace (fun φ : WSpace F => branchOperator α β (projB (projM φ))) -
+        opTrace (fun φ : WSpace F => branchOperator α β (projG (projM φ))) := by
     have hTlin : ∀ (φ : WSpace F) (p : PG1 F × PG1 F),
-        T_ab α β (projB (projM φ)) p - T_ab α β (projG (projM φ)) p =
-          (ip φ (ePlus F) / (q * (q - 1))) * T_ab α β (ePlus F) p +
-          (ip φ (eMinus F) / (q * (q - 1))) * T_ab α β (eMinus F) p := by
+        branchOperator α β (projB (projM φ)) p - branchOperator α β (projG (projM φ)) p =
+          (ip φ (ePlus F) / (q * (q - 1))) * branchOperator α β (ePlus F) p +
+          (ip φ (eMinus F) / (q * (q - 1))) * branchOperator α β (eMinus F) p := by
       intro φ p
-      unfold T_ab
+      unfold branchOperator
       rw [← Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun x _ => ?_
       exact projB_sub_projG_projM hq φ (pslPerm F (x ^ α) p.1, pslPerm F (x ^ β) p.2)
@@ -1624,13 +1643,13 @@ lemma trace_T_ab_U2 (hq : Fintype.card F % 4 = 3) (α β : ℤ) :
     simp_rw [div_eq_mul_inv, mul_right_comm _ (q * (q - 1))⁻¹, ← Finset.sum_mul,
       mul_comm (ePlus F _), mul_comm (eMinus F _)]
     ring
-  -- Step 2: Express opTrace (T_ab ∘ projB ∘ projM) via averaging over G_q
+  -- Step 2: Express opTrace (branchOperator ∘ projB ∘ projM) via averaging over G_q
   have htrB := opTrace_T_ab_projB_projM α β hGne hBne
-  -- Step 3: Express opTrace (T_ab ∘ projG ∘ projM)
-  have htrG : opTrace (fun φ : WSpace F => T_ab α β (projG (projM φ))) =
+  -- Step 3: Express opTrace (branchOperator ∘ projG ∘ projM)
+  have htrG : opTrace (fun φ : WSpace F => branchOperator α β (projG (projM φ))) =
       (1 / (Fintype.card (PSL2 F) : ℚ)) *
-        ∑ k : PSL2 F, opTrace (fun φ : WSpace F => T_ab α β (diagAct k (projM φ))) := by
-    unfold opTrace T_ab projG
+        ∑ k : PSL2 F, opTrace (fun φ : WSpace F => branchOperator α β (diagAct k (projM φ))) := by
+    unfold opTrace branchOperator projG
     simp_rw [← Finset.mul_sum]
     congr 1
     calc ∑ p : PG1 F × PG1 F, ∑ x ∈ U, ∑ k : PSL2 F,
@@ -1641,16 +1660,16 @@ lemma trace_T_ab_U2 (hq : Fintype.card F % 4 = 3) (α β : ℤ) :
       _ = ∑ k : PSL2 F, ∑ p : PG1 F × PG1 F, ∑ x ∈ U,
             diagAct k (projM (deltaW p)) (pslPerm F (x ^ α) p.1, pslPerm F (x ^ β) p.2) :=
           Finset.sum_comm
-  -- Step 4: Evaluate opTrace (T_ab ∘ diagAct k ∘ projM)
+  -- Step 4: Evaluate opTrace (branchOperator ∘ diagAct k ∘ projM)
   have htrK : ∀ k : PSL2 F,
-      opTrace (fun φ : WSpace F => T_ab α β (diagAct k (projM φ))) =
+      opTrace (fun φ : WSpace F => branchOperator α β (diagAct k (projM φ))) =
         ∑ x ∈ U,
           ((fixCount (k⁻¹ * x ^ α) : ℚ) - 1) * ((fixCount (k⁻¹ * x ^ β) : ℚ) - 1) := by
     intro k
-    have hstep : opTrace (fun φ : WSpace F => T_ab α β (diagAct k (projM φ))) =
+    have hstep : opTrace (fun φ : WSpace F => branchOperator α β (diagAct k (projM φ))) =
         ∑ x ∈ U, opTrace (fun φ : WSpace F => fun p =>
           projM φ (pslPerm F (k⁻¹ * x ^ α) p.1, pslPerm F (k⁻¹ * x ^ β) p.2)) := by
-      unfold opTrace T_ab diagAct
+      unfold opTrace branchOperator diagAct
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun x _ => ?_
       refine Finset.sum_congr rfl fun ⟨P, Q⟩ _ => ?_
@@ -1661,8 +1680,8 @@ lemma trace_T_ab_U2 (hq : Fintype.card F % 4 = 3) (α β : ℤ) :
   dsimp only
   rw [hLHS, htrB, htrG, ← mul_sub, ← Finset.sum_sub_distrib]
   have hsub : ∀ k : PSL2 F,
-      (fixCount k : ℚ) * opTrace (fun φ : WSpace F => T_ab α β (diagAct k (projM φ))) -
-        opTrace (fun φ : WSpace F => T_ab α β (diagAct k (projM φ))) =
+      (fixCount k : ℚ) * opTrace (fun φ : WSpace F => branchOperator α β (diagAct k (projM φ))) -
+        opTrace (fun φ : WSpace F => branchOperator α β (diagAct k (projM φ))) =
       ∑ x ∈ U,
         ((fixCount k : ℚ) - 1) *
         ((fixCount (k⁻¹ * x ^ α) : ℚ) - 1) *
@@ -1731,4 +1750,3 @@ end TraceFormula
 end Razafimahatratra2612
 
 end
-

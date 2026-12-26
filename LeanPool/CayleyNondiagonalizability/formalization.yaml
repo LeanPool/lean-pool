@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Non-diagonalizability of Razafimahatratra's Cayley digraphs on PSL₂(q) × PSL₂(q)
+  description: Proves that Razafimahatratra’s Cayley digraph on PSL₂(F) × PSL₂(F)
+    has a non-diagonalizable complex adjacency matrix when the finite field F has
+    cardinality 3 modulo 4. The proof reduces group convolution to a projective-line
+    action and constructs a vector annihilated by the square of the adjacency operator
+    whose image under the operator is nonzero.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+  responsible_maintainers:
+  - Linh V. H. Le
+classification:
+  arxiv:
+  - math.CO
+  - math.GR
+  msc2020:
+  - 05C50
+  - 05C25
+  - 05C20
+  - 20B25
+sources:
+- title: Non-diagonalizability of Razafimahatratra's Cayley digraphs on PSL₂(q) ×
+    PSL₂(q)
+  authors:
+  - Linh V. H. Le
+  id: url:https://github.com/linh-math-proofs/razafimahatratra-2612-10138-c64ac47de
+  type: original-proof
+  location: https://github.com/linh-math-proofs/razafimahatratra-2612-10138-c64ac47de/blob/09122dcb23caf05f156cb34c156321cfef426602/RESEARCH_NOTE.pdf
+  relationship: other
+  note: Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository
+    root.
+  license: Apache-2.0
+- title: An infinite family of non-diagonalizable vertex-primitive arc-transitive
+    digraphs
+  authors:
+  - Andriaherimanana Sarobidy Razafimahatratra
+  id: arxiv:2612.10138
+  type: paper
+  location: https://arxiv.org/abs/2612.10138
+  relationship: background
+  note: Poses Conjecture 4.1 (non-diagonalizability of Γ_q for every odd prime power
+    q ≡ 3 (mod 4), formally established by the compared Lean theorem Razafimahatratra2612.main_target)
+    and Question 4.2 (whether 0 is an eigenvalue with rank(B_q) - rank(B_q²) ≥ q,
+    whose rank-drop bound is proved in prose in the companion Research Note and is
+    not formalized in Lean).
+  license: unknown
+related_formalizations: []
+status:
+  scope: Proves that Razafimahatratra’s Cayley digraph on PSL₂(F) × PSL₂(F) has a
+    non-diagonalizable complex adjacency matrix when the finite field F has cardinality
+    3 modulo 4. The proof reduces group convolution to a projective-line action and
+    constructs a vector annihilated by the square of the adjacency operator whose
+    image under the operator is nonzero.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: Razafimahatratra2612.not_isGammaDiagonalizable_of_mod4
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 4 Neon (Google DeepMind)
+    - Gemini 4 Carbon (Google DeepMind)
+    framework: AI-assisted mathematical proof discovery, simplification, Lean 4 formalization,
+      and exposition
+    tool_setup: Gemini 4 Neon (Google DeepMind) produced the initial mathematical
+      proof, conducted adversarial proof auditing, authored the Lean 4 specification
+      and proof modules, and drafted and reviewed the companion Research Note and
+      Overview; Gemini 4 Carbon (Google DeepMind) developed the simplified elementary
+      three-point lift proof presented in the companion Research Note (with Gemini
+      4 Neon assisting on literature and verification probes). Claude (Anthropic)
+      was not used. Independently verified via lake build, leanchecker, and lake comparator
+      --paranoid.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Linux workstation
+    prompting_notes: n/a
+  spend_usd: not tracked
+  notes: Gemini 4 Neon (Google DeepMind) did the substantive work on the initial mathematical
+    proof, adversarial proof audit, Lean 4 specification and full proof formalization
+    (Challenge.lean, Defs.lean, Solution.lean, and helper modules), and drafting and
+    reviewing the companion Research Note (RESEARCH_NOTE.tex) and Overview (OVERVIEW.tex).
+    Gemini 4 Carbon (Google DeepMind) developed the simplified elementary three-point
+    lift proof presented in the companion Research Note (with Gemini 4 Neon assisting
+    on literature and verification probes). Claude (Anthropic) was not used at any
+    stage of the proof, formalization, or exposition; an earlier boilerplate template
+    listing of Claude in formalization.yaml has been removed. All Lean results were
+    independently verified via lake build, leanchecker, and lake comparator --paranoid
+    using only standard axioms. These credits and verification statements describe
+    the pinned upstream release. The Lean Pool port targets Lean 4.36.0.
+fidelity:
+  divergences: The imported theorem is Conjecture 4.1. The companion research note
+    separately proves the three-point lift and rank-drop bound for Question 4.2. Arc-transitivity
+    and vertex-primitivity are supplied by the source paper.
+review:
+  status: self-assessed
+  reviewers:
+  - Linh V. H. Le
+  notes: Audited against the source problem statement and checked by Comparator.
+alignment:
+  namespace: Razafimahatratra2612
+  statements:
+  - source: Linh V. H. Le, RESEARCH_NOTE.pdf at the pinned source revision, Theorem
+      1, proving Conjecture 4.1 of Razafimahatratra, arXiv:2612.10138v1.
+    lean: Razafimahatratra2612.not_isGammaDiagonalizable_of_mod4
+    module: LeanPool.CayleyNondiagonalizability.Main
+    status: proved
+    note: For every finite field F of cardinality 3 modulo 4, the complex adjacency
+      matrix of the specified Cayley digraph on PSL₂(F) × PSL₂(F) is non-diagonalizable.
+acknowledgements: Built on Lean 4 and Mathlib.
