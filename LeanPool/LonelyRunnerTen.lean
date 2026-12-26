@@ -11,7 +11,7 @@ public import LeanPool.LonelyRunnerTen.LRC89.FormalConjecturesBridge
 /-!
 # The lonely runner conjecture up to ten runners
 
-Source: doi:10.37236/14972, url:https://github.com/silverdavi/lonely-runner-ten-palomar/tree/13c844837c432cf6f706e4e501d9ff5ccc16113f
+Source: doi:10.37236/14972, url:https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i2p46
 Authors: David H. Silver
 Status: verified
 Main declarations: `LonelyRunner.lrc_five`, `LonelyRunner.lrc_six`, `LonelyRunner.lrc_seven`,

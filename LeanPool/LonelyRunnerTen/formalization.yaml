@@ -15,12 +15,14 @@ classification:
   - 05D10
 sources:
 - title: Nine and ten lonely runners
-  relationship: formalizes
+  relationship: adapts
   id: https://doi.org/10.37236/14972
   authors:
   - Tanupat Trakulthongchai
-  note: The article proves the nine- and ten-runner cases. The Lean development
-    supplies kernel-checked proofs of these and the smaller cases.
+  note: The article proves the nine- and ten-runner cases using modular covers and
+    dyadic lifting. Silver adapts the prime-gate sieve and lifting argument with
+    composite tight-orbit refutations, projected-lattice covolume bounds, and
+    kernel-checked certificates.
 - title: 'The lonely runner conjecture holds for up to twenty runners: manuscript,
     Lean 4 verification, and unified archive (v3.0.0)'
   id: https://doi.org/10.5281/zenodo.25305946

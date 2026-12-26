@@ -10,12 +10,12 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Tactic.Linarith
 
 /-!
-# T6  Rounding lemma — abstract core only
+# Orthogonal projection bounds for rounding
 
-STATUS: only the inner-product core of T6 is formalised here; the instantiation with the weighted
-inner product `⟨x,y⟩ = Σ x_k y_k / q_k` on `ℝⁿ`, the trace identity `Σ h_k = dim L` and the rank
-bound `Σ_{k∈F} h_k ≤ rank(V|_F)` are NOT formalised (see the README for the paper proof and the
-numerical sanity check `audit/t6_sanity.py`).
+This file proves inner-product estimates used in rounding. In `ProductBound.lean`,
+`coord_rounding_bound_projOff` proves the weighted coordinate bound.
+`sum_leverageScore` proves the trace identity, and
+`sum_leverageScore_subset_le_of_le` proves the restricted rank bound.
 
 Setting: `E` a real inner product space, `L` a subspace, `e : E`, and `p ∈ L` with `e - p ⊥ L`
 (so `p = Π e`).  Then for every `y ∈ L`:

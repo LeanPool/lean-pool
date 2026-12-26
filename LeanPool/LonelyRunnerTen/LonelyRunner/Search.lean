@@ -33,7 +33,7 @@ run of the procedure at the node `(S, R)` with output list `out`).  Its rules:
              `(S, R \ {x})`                                                           [rule (iii),
              branch]
 
-**Ordering convention.**  The brief's n-ary branching on an uncovered `u` with candidates
+**Ordering convention.** Branching on an uncovered `u` with candidates
 `x₁, …, x_m` (the classes of `R` containing `u`, in the fixed order) is the composite
 `split x₁ (child₁) (split x₂ (child₂) (… (split x_m (child_m) prune)))`: the child for `x_j` gets
 `R \ {x₁, …, x_j}`, i.e. `R` minus the *candidates* up to and including `x_j`; after the last
@@ -42,8 +42,7 @@ candidate the remainder `(S, R \ {x₁..x_m})` has no class covering `u`, so its
 `inE_erase_iff`), and `Run.sound_complete` says the output lists every member of `E(root)` exactly
 once.
 
-Three points where the brief's wording had to be tightened (tiny counterexamples in
-`audit/t3_counterexamples.py` and the README):
+The search rules use three conditions:
 1. the leaf must check `|S| ≤ K` (or pruning on "no slots left" must be mandatory);
 2. "the classes before `x`" must mean the *candidates* before `x`, not all earlier classes of `R`;
 3. rule (ii)/(E) is only correct for classes outside `S`; here this is automatic because `delete`

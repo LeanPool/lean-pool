@@ -33,7 +33,7 @@ working in `(ℤ/N)^K`.  Levels are `l = 2^e`, moduli `N = 2^e * q`.
 * `Alt.lift`           : the alternatives are inherited by lifts to level `2^(e+1)`.
 * `criterion`          : the theorem.
 
-## Two corrections to the statement in the brief (see README, "Findings")
+## Parity and coprimality conditions
 
 1. Alternative (i) "all coordinates of `w` are even" is stated **with `e ≥ 1`** (level `l ≥ 2`).
    At level 1 the modulus `q` is odd and parity is not defined mod `q`.
@@ -43,7 +43,7 @@ working in `(ℤ/N)^K`.  Levels are `l = 2^e`, moduli `N = 2^e * q`.
 
 Two generalisations that cost nothing:
 * the classes of a vector are abstracted to any map `cls` that only depends on `w` mod `q`
-  (`foldClasses` is the brief's folding `c ~ -c` to `1..(q-1)/2`);
+  (`foldClasses` identifies `c ~ -c` using the range `1..(q-1)/2`);
 * "R meets every orbit under units mod q" is only used in the form: every level-one cover `c`
   has *some* integer multiple `a·c` with classes in `R`.
 -/
