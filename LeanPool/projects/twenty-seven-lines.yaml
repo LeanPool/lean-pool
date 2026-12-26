@@ -75,7 +75,8 @@ main_results:
     lines.
 - declaration: LeanPool.TwentySevenLines.orbit_ordered
   informal: For skew lines l and m, two lines lie in one orbit of the automorphisms fixing l and m
-    if and only if they are both l, both m, or meet the same lines among l and m.
+    if and only if they are both l, both m, or are both distinct from l and m and
+    meet the same lines among l and m.
 - declaration: LeanPool.TwentySevenLines.card_levelSet
   informal: For a skew triple τ, the numbers of lines outside τ meeting exactly 0, 1, 2 and 3 lines
     of τ are 6, 9, 6 and 3.
