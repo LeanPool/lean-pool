@@ -65,13 +65,17 @@ instance (priority := low) algebra' {K' : Type*} [CommSemiring K'] [SMul K' R] [
     [IsScalarTower K' R A] (S : SubField R A) : Algebra K' S := S.toSubalgebra.algebra'
 
 open scoped Classical in
-noncomputable instance _root_.SubField.carrier.instSemifield [Nontrivial A] : Semifield L.toSubalgebra where
+noncomputable instance _root_.SubField.carrier.instSemifield [Nontrivial A] :
+    Semifield L.toSubalgebra where
   __ := L
   mul_comm := fun ⟨a, ha⟩ ⟨b, hb⟩ ↦ Subtype.ext_iff.2 <| L.mul_comm ha hb
   inv := fun ⟨x, hx⟩ ↦ if h0 : x = 0 then 0 else ⟨L.exists_inverse hx h0|>.choose,
     L.exists_inverse hx h0|>.choose_spec.1⟩
-  exists_pair_ne := ⟨⟨0, Subalgebra.zero_mem L.toSubalgebra⟩, ⟨1, Subalgebra.one_mem L.toSubalgebra⟩, by simp⟩
-  mul_inv_cancel a ha := by ext; simpa [ha] using (L.exists_inverse a.property <| mod_cast ha).choose_spec.2
+  exists_pair_ne :=
+    ⟨⟨0, Subalgebra.zero_mem L.toSubalgebra⟩, ⟨1, Subalgebra.one_mem L.toSubalgebra⟩, by simp⟩
+  mul_inv_cancel a ha := by
+    ext
+    simpa [ha] using (L.exists_inverse a.property <| mod_cast ha).choose_spec.2
   inv_zero := by simp only [↓reduceDIte]
   nnqsmul := _
 

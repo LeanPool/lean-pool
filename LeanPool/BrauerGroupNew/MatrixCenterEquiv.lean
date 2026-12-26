@@ -84,11 +84,10 @@ variable (R A : Type u) [CommSemiring R] [Ring A] [Algebra R A]
 
 /-- The center of a nonempty matrix algebra is algebra-equivalent to the center of the algebra. -/
 def Matrix.centerAlgEquiv (n : ℕ) (hn : 0 < n) :
-    Subalgebra.center R M[Fin n, A] ≃ₐ[R] Subalgebra.center R A := {
-  __ := Matrix.centerEquivBase n hn A
-  commutes' := by
-    intro r
+    Subalgebra.center R M[Fin n, A] ≃ₐ[R] Subalgebra.center R A :=
+  AlgEquiv.ofCommutes (Matrix.centerEquivBase n hn A) fun r ↦ by
     apply Subtype.ext
-    simp [Matrix.centerEquivBase, Matrix.algebraMap_matrix_apply] }
+    change (algebraMap R (Matrix (Fin n) (Fin n) A) r) ⟨0, hn⟩ ⟨0, hn⟩ = algebraMap R A r
+    simp [Matrix.algebraMap_matrix_apply]
 
 end AlgEquiv

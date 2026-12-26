@@ -166,14 +166,21 @@ lemma mulLinearMap_single_left_apply (c : K) (σ : Gal(K, F)) (x : Gal(K, F) →
     mulLinearMap f (.single σ c) x τ = c * σ (x (σ⁻¹ * τ)) * f (σ, σ⁻¹ * τ) := by
   classical
   rw [mulLinearMap, Finsupp.lsum_single]
-  simp +contextual [Finsupp.single_apply, ← eq_inv_mul_iff_mul_eq]
+  simp only [LinearMap.coe_mk, AddHom.coe_mk, Finsupp.coe_lsum, Finsupp.sum_apply,
+    Finsupp.single_apply]
+  simp_rw [eq_comm (a := τ), ← eq_inv_mul_iff_mul_eq]
+  simp +contextual
 
 variable (f) in
 @[simp]
 lemma mulLinearMap_single_right_apply (c : K) (σ : Gal(K, F)) (x : Gal(K, F) →₀ K)
     (τ : Gal(K, F)) :
     mulLinearMap f x (.single σ c) τ = x (τ * σ⁻¹) * τ (σ⁻¹ c) * f (τ * σ⁻¹, σ) := by
-  classical simp +contextual [mulLinearMap, Finsupp.single_apply, ← eq_mul_inv_iff_mul_eq]
+  classical
+  simp only [mulLinearMap, Finsupp.lsum_apply, LinearMap.finsupp_sum_apply, LinearMap.coe_mk,
+    AddHom.coe_mk, Finsupp.sum_apply, Finsupp.single_apply]
+  simp_rw [eq_comm (a := τ), ← eq_mul_inv_iff_mul_eq]
+  simp +contextual [AlgEquiv.mul_apply]
 
 instance : One (CrossProductAlgebra f) where
   one := ⟨.single 1 (f (1, 1))⁻¹⟩

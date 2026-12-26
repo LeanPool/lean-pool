@@ -46,8 +46,10 @@ def orderIsoOfRingEquiv {F : Type*} [EquivLike F R S] [RingEquivClass F R S] (f 
     rw [le_iff, le_iff]
     constructor
     · rintro h x hx
-      specialize @h (RingEquiv.ofClass f x) (by simpa [TwoSidedIdeal.mem_comap])
-      simpa [TwoSidedIdeal.mem_comap] using h
+      have hx' : RingEquiv.ofClass f x ∈ comap (RingEquiv.ofClass f).symm I := by
+        rwa [mem_comap, RingEquiv.symm_apply_apply]
+      have hJ : RingEquiv.ofClass f x ∈ comap (RingEquiv.ofClass f).symm J := h hx'
+      rwa [mem_comap, RingEquiv.symm_apply_apply] at hJ
     · intro h x hx
       simp only [Equiv.coe_fn_mk, SetLike.mem_coe, mem_comap] at hx ⊢
       exact h hx

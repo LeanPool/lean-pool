@@ -75,10 +75,9 @@ def SubField.adjoin (L : SubField K D) (a : D) (ha : a ∈ Subalgebra.centralize
     let := SubField.adjoinCommRing K D L a ha
     have := isField_of_isIntegral_of_isField' (R := K) (S := Algebra.adjoin K (L ∪ {a}))
       (Semifield.toIsField K)
-    exact ⟨(this.3 (Subtype.coe_ne_coe.mp hx0 : (⟨x, hx⟩ : Algebra.adjoin K _) ≠ 0)).choose.1,
-    ⟨(this.3 (Subtype.coe_ne_coe.mp hx0 : (⟨x, hx⟩ : Algebra.adjoin _ _) ≠ 0)).choose.2,
-      haveI := (this.3 (Subtype.coe_ne_coe.mp hx0 : (⟨x, hx⟩ : Algebra.adjoin _ _) ≠ 0)).choose_spec
-      (Submonoid.mk_eq_one (Algebra.adjoin _ _).toSubring.toSubmonoid).mp this⟩⟩
+    obtain ⟨y, hy⟩ := this.mul_inv_cancel
+      (Subtype.coe_ne_coe.mp hx0 : (⟨x, hx⟩ : Algebra.adjoin K _) ≠ 0)
+    exact ⟨y.val, y.property, congrArg Subtype.val hy⟩
 
 /-- The natural algebra structure over a subfield after adjoining a centralizing element. -/
 noncomputable local instance IsLAlg (L : SubField K D) (a : D)
@@ -86,7 +85,7 @@ noncomputable local instance IsLAlg (L : SubField K D) (a : D)
   Algebra L (SubField.adjoin K D L a ha) := RingHom.toAlgebra' (Subalgebra.inclusion <|
     Set.subset_union_left |>.trans Algebra.subset_adjoin).toRingHom fun ⟨x, hx⟩ ⟨y, hy⟩ ↦
     Subtype.ext_iff|>.2 <| SubField.adjoin_centralizer_mul_comm K D L a ha _ y
-      (Subalgebra.inclusion _ (⟨x, hx⟩ : L)).2 hy
+      (Subalgebra.inclusion _ (⟨x, hx⟩ : L)).property hy
 
 local instance SubField.adjoin_scalarTower (L : SubField K D) (a : D)
     (ha : a ∈ Subalgebra.centralizer K L) :
@@ -102,7 +101,7 @@ lemma SubField.le_centralizer (L : SubField K D) : L.toSubalgebra ≤ Subalgebra
 omit [Algebra.IsCentral K D] in
 lemma SubField.adjoin_le_centralizer (L : SubField K D) (a : D)
     (ha : a ∈ Subalgebra.centralizer K L) :
-    (SubField.adjoin K D L a ha).1 ≤ Subalgebra.centralizer K (A := D) L := by
+    (SubField.adjoin K D L a ha).toSubalgebra ≤ Subalgebra.centralizer K (A := D) L := by
   change Algebra.adjoin _ _ ≤ _
   rw [Algebra.adjoin_le_iff, Set.union_subset_iff, Set.singleton_subset_iff]
   exact ⟨SubField.le_centralizer _ _ _, ha⟩
@@ -118,7 +117,7 @@ instance : Nonempty (AllSepSubfield K D) :=
 noncomputable abbrev iSupChainSepsubfield (c : Set (AllSepSubfield K D)) [Nonempty c]
     (hc1 : IsChain (· ≤ ·) c) : AllSepSubfield K D where
   val := {
-    __ := (⨆ (L : c), L.1.1.1 : Subalgebra K D)
+    __ := (⨆ (L : c), L.val.val.toSubalgebra : Subalgebra K D)
     mul_comm x hx y hy := by
       simp only [Subsemiring.coe_carrier_toSubmonoid, Subalgebra.coe_toSubsemiring,
         SetLike.mem_coe] at hx hy
@@ -131,7 +130,7 @@ noncomputable abbrev iSupChainSepsubfield (c : Set (AllSepSubfield K D)) [Nonemp
       obtain ⟨L1, hx⟩ := hx
       obtain ⟨L2, hy⟩ := hy
       obtain ⟨L3, hL31, hL32⟩ := hc1.directed L1 L2
-      exact L3.1.1.mul_comm (hL31 hx) (hL32 hy)
+      exact L3.val.val.mul_comm (hL31 hx) (hL32 hy)
     exists_inverse x hx hx0 := by
       simp only [Subalgebra.coe_toSubsemiring,
         Subsemiring.coe_carrier_toSubmonoid, SetLike.mem_coe] at *
@@ -142,11 +141,12 @@ noncomputable abbrev iSupChainSepsubfield (c : Set (AllSepSubfield K D)) [Nonemp
       erw [this] at hx
       simp only [Set.mem_iUnion, SetLike.mem_coe] at hx
       obtain ⟨L1, hx⟩ := hx
-      use L1.1.1.3 hx hx0|>.choose
+      use L1.val.val.exists_inverse hx hx0|>.choose
       constructor
-      · have : L1.1.1.1 ≤ ⨆ (L : c), (L.1.1).toSubalgebra := le_iSup_of_le L1 (by rfl)
-        exact this (L1.1.1.3 hx hx0).choose_spec.1
-      · exact L1.1.1.3 hx hx0|>.choose_spec.2
+      · have : L1.val.val.toSubalgebra ≤ ⨆ (L : c), (L.val.val).toSubalgebra :=
+          le_iSup_of_le L1 (by rfl)
+        exact this (L1.val.val.exists_inverse hx hx0).choose_spec.1
+      · exact L1.val.val.exists_inverse hx hx0|>.choose_spec.2
   }
   property := by
     simp only [Set.mem_ofPred_eq]
@@ -159,7 +159,7 @@ noncomputable abbrev iSupChainSepsubfield (c : Set (AllSepSubfield K D)) [Nonemp
     erw [this] at ha
     simp only [Set.mem_iUnion, SetLike.mem_coe, Subtype.exists] at ha
     obtain ⟨L, ha', h, hL2⟩ := ha
-    exact IsSeparable.map (F := K) (L := ((⨆ (L : c), L.1.1.1) : Subalgebra K D))
+    exact IsSeparable.map (F := K) (L := ((⨆ (L : c), L.val.val.toSubalgebra) : Subalgebra K D))
       (x := (⟨a, hL2⟩ : L))
       (Subalgebra.inclusion (le_iSup_of_le ⟨⟨L, ha'⟩, h⟩ le_rfl))
       (Subalgebra.inclusion_injective _) <| Algebra.isSeparable_def _ _|>.1 ha' ⟨a, hL2⟩
@@ -172,7 +172,7 @@ lemma exists_max_sepSub : ∃ L : AllSepSubfield K D, IsMax L :=
     change _ ∈ {L | _}
     simp only [Set.mem_ofPred_eq]
     intro L hL
-    change L.1.1 ≤ (⨆ (L : c), L.1.1.1 : Subalgebra K D)
+    change L.val.toSubalgebra ≤ (⨆ (L : c), L.val.val.toSubalgebra : Subalgebra K D)
     exact le_iSup_of_le ⟨L, hL⟩ (by rfl)
 
 theorem Set.centralizer.qsmul_mem (D : Type u) [DivisionRing D]
@@ -186,8 +186,8 @@ theorem Set.centralizer.qsmul_mem (D : Type u) [DivisionRing D]
 
 instance (L : SubField K D) : DivInvMonoid (Subalgebra.centralizer K (A := D) L) where
   __ := (inferInstance : Monoid (Subalgebra.centralizer K (A := D) L))
-  inv a := ⟨a⁻¹, Set.inv_mem_centralizer₀ a.2⟩
-  div x y := ⟨(x / y : D), Set.div_mem_centralizer₀ x.2 y.2⟩
+  inv a := ⟨a⁻¹, Set.inv_mem_centralizer₀ a.property⟩
+  div x y := ⟨(x / y : D), Set.div_mem_centralizer₀ x.property y.property⟩
   div_eq_mul_inv x y := by ext; simp [← div_eq_mul_inv]; rfl
 
 instance (L : SubField K D) : RatCast (Subalgebra.centralizer K (A := D) L) where
@@ -225,17 +225,20 @@ instance centralizerSubfieldDiv (L : SubField K D) :
     ext
     change (q : D) = (q.num : D) / (q.den : D)
     rw [NNRat.cast_def]
-  qsmul q a := ⟨q • a.1, Set.centralizer.qsmul_mem D (L.1.1) q a.1 a.2⟩
-  qsmul_def q x := by ext; simp [Rat.smul_def q x.1]
-  nnqsmul q a := ⟨q.1 • a.1, Set.centralizer.qsmul_mem D L.1.1 q a.1 a.2⟩
+  qsmul q a :=
+    ⟨q • a.val, Set.centralizer.qsmul_mem D L.toSubalgebra.toSubsemiring q a.val a.property⟩
+  qsmul_def q x := by ext; simp [Rat.smul_def q x.val]
+  nnqsmul q a :=
+    ⟨q.val • a.val, Set.centralizer.qsmul_mem D L.toSubalgebra.toSubsemiring q a.val a.property⟩
   nnqsmul_def q a := by ext; simp [Rat.smul_def]
 
 noncomputable instance (L : SubField K D) : Algebra L (Subalgebra.centralizer K (A := D) L) where
   smul l1 x := ⟨l1 * x, Set.mul_mem_centralizer
-    (Subalgebra.mem_centralizer_iff K|>.2 fun _ hy ↦ L.2 l1.2 hy |>.symm) x.2⟩
+    (Subalgebra.mem_centralizer_iff K|>.2 fun _ hy ↦ L.mul_comm l1.property hy |>.symm) x.property⟩
   algebraMap := Subalgebra.inclusion (fun _ hx ↦ Subalgebra.mem_centralizer_iff K|>.2
-    fun _ hy ↦ L.2 hx hy|>.symm : L.1 ≤ Subalgebra.centralizer K (A := D) L)
-  commutes' l x := Subtype.ext_iff.2 <| Subalgebra.mem_centralizer_iff K|>.1 x.2 l.1 l.2
+    fun _ hy ↦ L.mul_comm hx hy|>.symm : L.toSubalgebra ≤ Subalgebra.centralizer K (A := D) L)
+  commutes' l x := Subtype.ext_iff.2 <|
+    (Subalgebra.mem_centralizer_iff K).1 x.property l.val l.property
   smul_def' _ _ := rfl
 
 instance (L : SubField K D) : IsScalarTower K L (Subalgebra.centralizer K (A := D) L) where
@@ -253,7 +256,7 @@ noncomputable abbrev ZCLEquivZCLMap (L : SubField K D) :
       (Subalgebra.centralizer K (A := D) L).val
       (Subalgebra.center K (Subalgebra.centralizer K (A := D) L)) :=
   AlgEquiv.ofBijective {
-    toFun x := ⟨x.1, ⟨x.1, x.2, rfl⟩⟩
+    toFun x := ⟨x.val, ⟨x.val, x.property, rfl⟩⟩
     map_one' := by ext; rfl
     map_mul' _ _ := by ext; simp
     map_zero' := by ext; rfl
@@ -286,7 +289,7 @@ lemma SubField.self_mem_botAdjoin (a : D) :
 
 omit [Algebra.IsCentral K D] in
 lemma SubField.botAdjoin_coe (a : D) :
-    (SubField.botAdjoin K D a).1 = Algebra.adjoin K {a} := by
+    (SubField.botAdjoin K D a).toSubalgebra = Algebra.adjoin K {a} := by
   apply le_antisymm
   · change Algebra.adjoin _ _ ≤ _
     rw [Algebra.adjoin_le_iff, Set.union_subset_iff]
@@ -310,31 +313,31 @@ theorem exists_sep_masSubfield' : ∃ (a : D), IsMax (SubField.botAdjoin K D a) 
     Algebra.IsSeparable K (SubField.botAdjoin K D a) := by
   obtain ⟨L, hL⟩ := exists_max_sepSub K D
   let CL := Subalgebra.centralizer K (A := D) L
-  suffices h : CL = L.1.1 by
-    have Lmax := maxsubfield_of_div_iff K D L.1 |>.1 <|
-      cor_two_2to3 K D L.1 (cor_two_1to2 K D L.1 |>.1 h)
-    have : Algebra.IsSeparable _ _  := L.2
-    obtain ⟨a, ha⟩ := Field.exists_primitive_element K L.1
+  suffices h : CL = L.val.toSubalgebra by
+    have Lmax := maxsubfield_of_div_iff K D L.val |>.1 <|
+      cor_two_2to3 K D L.val (cor_two_1to2 K D L.val |>.1 h)
+    have : Algebra.IsSeparable _ _  := L.property
+    obtain ⟨a, ha⟩ := Field.exists_primitive_element K L.val
     use a
     constructor
     · convert Lmax
       apply SubField.toSubalgebra_injective
       simp [SubField.botAdjoin_coe]
       have hmap := congrArg
-        (fun E : IntermediateField K L.1 ↦ E.toSubalgebra.map L.1.toSubalgebra.val) ha
+        (fun E : IntermediateField K L.val ↦ E.toSubalgebra.map L.val.toSubalgebra.val) ha
       simpa [IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic, AlgHom.map_adjoin,
         Set.image_singleton, Subalgebra.range_val] using hmap
-    · exact Algebra.IsSeparable.of_algHom K (E := (SubField.botAdjoin K D a.1)) L.1 <|
+    · exact Algebra.IsSeparable.of_algHom K (E := (SubField.botAdjoin K D a.val)) L.val <|
         Subalgebra.inclusion (by
-          rw [SubField.botAdjoin_coe K D a.1, Algebra.adjoin_le_iff]
+          rw [SubField.botAdjoin_coe K D a.val, Algebra.adjoin_le_iff]
           simp)
   by_contra! h
   let ZCL := Subalgebra.center K CL
   let CCL := Subalgebra.centralizer K (A := D) CL
-  let : Field L.1 := inferInstance
-  have sim : IsSimpleRing L.1.1 := inferInstance
-  have eq1 := double_centralizer (F := K) (A := D) L.1.1
-  change CCL = L.1.1 at eq1
+  let : Field L.val := inferInstance
+  have sim : IsSimpleRing L.val.toSubalgebra := inferInstance
+  have eq1 := double_centralizer (F := K) (A := D) L.val.toSubalgebra
+  change CCL = L.val.toSubalgebra at eq1
   have eq2 : CCL = ZCL.map (Subalgebra.val _) := by
     dsimp [CCL, ZCL, CL] at *
     refine le_antisymm ?_ ?_
@@ -345,13 +348,14 @@ theorem exists_sep_masSubfield' : ∃ (a : D), IsMax (SubField.botAdjoin K D a) 
       · rw [Subalgebra.mem_center_iff]
         intro y
         ext
-        have hy := y.2
+        have hy := y.property
         rw [Subalgebra.mem_centralizer_iff] at hy
         exact hy x hx |>.symm
       · rw [Subalgebra.mem_centralizer_iff]
-        exact fun y hy ↦ L.1.2 hy hx
+        exact fun y hy ↦ L.val.mul_comm hy hx
     · convert le_trans ?_
-        (Subalgebra.map_centralizer_le_centralizer_image ⊤ (centralizer K (L.1.1 : Set D)).val)
+        (Subalgebra.map_centralizer_le_centralizer_image ⊤
+          (centralizer K (L.val.toSubalgebra : Set D)).val)
       · simp
       simp_all
     -- rw [eq1]
@@ -374,28 +378,28 @@ theorem exists_sep_masSubfield' : ∃ (a : D), IsMax (SubField.botAdjoin K D a) 
   obtain ⟨a, ha1, ha2⟩ := @JacobsonNoether.exists_separable_and_not_isCentral
     (Subalgebra.centralizer K (A := D) L) _ inst3 ass
   obtain ⟨L, hLsep⟩ := L
-  have ha1_aux : a.1 ∉ L := by
+  have ha1_aux : a.val ∉ L := by
     by_contra haa
     have : a ∈ Subring.center (centralizer K L) := by
       rw [Subring.mem_center_iff]
       intro ⟨b, hb⟩
       rw [Subalgebra.mem_centralizer_iff] at hb
       ext
-      simp [hb a.1 haa]
+      simp [hb a.val haa]
     tauto
-  have cond3 : L ≠ SubField.adjoin K D L a.1 a.2 := by
+  have cond3 : L ≠ SubField.adjoin K D L a.val a.property := by
     by_contra eq
-    obtain eq' := (SetLike.ext_iff.1 eq) a.1 |>.2 (Algebra.subset_adjoin <| by simp)
+    obtain eq' := (SetLike.ext_iff.1 eq) a.val |>.2 (Algebra.subset_adjoin <| by simp)
     tauto
   simp_all only
-  let e1 := Subalgebra.equivOfEq L.1 _ eq2
+  let e1 := Subalgebra.equivOfEq L.toSubalgebra _ eq2
   let e2 := ZCLEquivZCLMap K D L
   have asep := IsSeparable.of_equiv_equiv
     (A₁ := Subalgebra.center K (Subalgebra.centralizer K (A := D) L))
     (A₂ := L) (e2.trans e1.symm).toRingEquiv (RingEquiv.refl _) (by
     ext x
     rfl) ha2
-  have cond1 : Algebra.IsSeparable K (SubField.adjoin K D L a.1 a.2) := by
+  have cond1 : Algebra.IsSeparable K (SubField.adjoin K D L a.val a.property) := by
     rw [Algebra.isSeparable_def]
     rintro ⟨x, hx⟩
     change x ∈ Algebra.adjoin _ _  at hx
@@ -404,33 +408,35 @@ theorem exists_sep_masSubfield' : ∃ (a : D), IsMax (SubField.botAdjoin K D a) 
       simp only [Set.mem_union, SetLike.mem_coe, Set.mem_singleton_iff] at hx1
       obtain hxL | hxa := hx1
       · exact IsSeparable.map (F := K) (K := L)
-          (L := SubField.adjoin K D L a.1 a.2) (x := (⟨x1, hxL⟩ : L))
+          (L := SubField.adjoin K D L a.val a.property) (x := (⟨x1, hxL⟩ : L))
           (Subalgebra.inclusion (Set.subset_union_left |>.trans Algebra.subset_adjoin))
           (Subalgebra.inclusion_injective _) <|
           (Algebra.isSeparable_def K L).1 hLsep ⟨x1, hxL⟩
       · subst hxa
         let : Algebra.IsSeparable K L := hLsep
-        let := IsLAlg K D L a.1 a.2
-        let := SubField.adjoin_scalarTower K D L a.1 a.2
+        let := IsLAlg K D L a.val a.property
+        let := SubField.adjoin_scalarTower K D L a.val a.property
         exact IsSeparable.of_algebra_isSeparable_of_isSeparable K (E := L)
-          (K := SubField.adjoin K D L a.1 a.2)
-          (x := ⟨a.1, Algebra.subset_adjoin (by simp)⟩) <| by
-            let f : SubField.adjoin K D L a.1 a.2 →ₐ[L] centralizer K (L : Set D) :=
-              ⟨(Subalgebra.inclusion
-                (SubField.adjoin_le_centralizer K D L a.1 a.2)).toRingHom, fun r ↦ rfl⟩
+          (K := SubField.adjoin K D L a.val a.property)
+          (x := ⟨a.val, Algebra.subset_adjoin (by simp)⟩) <| by
+            let f : SubField.adjoin K D L a.val a.property →ₐ[L] centralizer K (L : Set D) :=
+              { __ := (Subalgebra.inclusion
+                  (SubField.adjoin_le_centralizer K D L a.val a.property)).toRingHom
+                commutes' _ := rfl }
             refine IsSeparable.of_algHom_of_map f asep
       )
       (fun k ↦ IsSeparable.map (Algebra.ofId K _) (FaithfulSMul.algebraMap_injective _ _)
         (Algebra.IsSeparable.isSeparable' k))
       (fun _ _ _ _ ↦ Field.isSeparable_add) (fun _ _ _ _ ↦ Field.isSeparable_mul)  hx
-  have : (SubField.adjoin K D L a.1 a.2) ∈ AllSepSubfield K D := by
+  have : (SubField.adjoin K D L a.val a.property) ∈ AllSepSubfield K D := by
     simp [cond1]
-  have cond2 : L ≤ SubField.adjoin K D L a.1 a.2 :=
-    Set.subset_union_left (s := L.1) (t := {a.1}) |>.trans <| Algebra.subset_adjoin (R := K)
+  have cond2 : L ≤ SubField.adjoin K D L a.val a.property :=
+    Set.subset_union_left (s := L.toSubalgebra) (t := {a.val}) |>.trans <|
+      Algebra.subset_adjoin (R := K)
   change ∀ M : AllSepSubfield K D, (⟨L, hLsep⟩ : AllSepSubfield K D) ≤ M →
     M ≤ ⟨L, hLsep⟩ at hL
-  specialize hL ⟨SubField.adjoin K D L a.1 a.2, cond1⟩ cond2
-  have : L = SubField.adjoin K D L a.1 a.2 := le_antisymm cond2 hL
+  specialize hL ⟨SubField.adjoin K D L a.val a.property, cond1⟩ cond2
+  have : L = SubField.adjoin K D L a.val a.property := le_antisymm cond2 hL
   tauto
 
 theorem exists_sep_masSubfield : ∃ L : SubField K D, IsMax L ∧ Algebra.IsSeparable K L := by

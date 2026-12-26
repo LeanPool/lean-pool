@@ -444,7 +444,7 @@ lemma division_ring_exists_unique_isSimpleModule
     have := b.index_nonempty
     simp only [nonempty_subtype, Set.mem_empty_iff_false, exists_const] at this
   else
-    obtain ⟨i, hi⟩ := Set.ne_empty_iff_nonempty.mpr hs1
+    obtain ⟨i, hi⟩ := Set.ne_empty_iff_nonempty.mp hs1
     have eq0 := IsSimpleOrder.eq_bot_or_eq_top (Submodule.span S {b ⟨i, hi⟩}) |>.resolve_left (by
       intro h
       simp only [Submodule.span_singleton_eq_bot] at h
@@ -467,9 +467,10 @@ lemma division_ring_exists_unique_isSimpleModule
       simp only [zero_smul] at hr
       exact b.ne_zero _ hr.symm |>.elim
     subst eq
-    refine ⟨b.repr ≪≫ₗ LinearEquiv.ofBijective (FunLike.evalLinearMap ⟨i, by simp⟩) ⟨?_, ?_⟩⟩
-    · intro x y hxy; ext; simpa using hxy
-    · intro x; exact ⟨Finsupp.single ⟨i, by simp⟩ x, by simp⟩
+    let evaluate := FunLike.evalLinearMap S (↥({i} : Set N) →₀ S) ⟨i, by simp⟩
+    refine ⟨b.repr ≪≫ₗ LinearEquiv.ofBijective evaluate ⟨?_, ?_⟩⟩
+    · intro x y hxy; ext; simpa [evaluate] using hxy
+    · intro x; exact ⟨Finsupp.single ⟨i, by simp⟩ x, by simp [evaluate]⟩
 
 instance : e.functor.Additive :=
   Functor.additive_of_preserves_binary_products _

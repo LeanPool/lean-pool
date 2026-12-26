@@ -102,14 +102,14 @@ variable (A : Type u) [Ring A] [Algebra K A]
 lemma Algebra.IsCentral_ofAlgEquiv (A B : Type*) [Ring A] [Ring B] [Algebra K A] [Algebra K B]
     (e : A ≃ₐ[K] B) (hA : Algebra.IsCentral K A) :  Algebra.IsCentral K B where
   out x hx := by
-    obtain ⟨k, hk⟩ := hA.1 (show e.symm x ∈ _ by
+    obtain ⟨k, hk⟩ := hA.out (show e.symm x ∈ _ by
       simp only [Subalgebra.mem_center_iff] at hx ⊢
       exact fun x ↦ by simpa using congr(e.symm $(hx (e x))))
     exact ⟨k, by apply_fun e.symm; rw [← hk]; simp⟩
 
 lemma IsSimpleRing.ofAlgEquiv (A B : Type*) [Ring A] [Ring B] [Algebra K A] [Algebra K B]
     (e : A ≃ₐ[K] B) (hA : IsSimpleRing A) : IsSimpleRing B :=
-  ⟨OrderIso.isSimpleOrder_iff (TwoSidedIdeal.orderIsoOfRingEquiv e.toRingEquiv)|>.1 hA.1⟩
+  ⟨OrderIso.isSimpleOrder_iff (TwoSidedIdeal.orderIsoOfRingEquiv e.toRingEquiv)|>.1 hA.simple⟩
 
 theorem IsAzumaya_iff_CentralSimple [Nontrivial A] : IsAzumaya K A ↔ FiniteDimensional K A ∧
     Algebra.IsCentral K A ∧ IsSimpleRing A :=
@@ -130,15 +130,15 @@ theorem IsAzumaya_iff_CentralSimple [Nontrivial A] : IsAzumaya K A ↔ FiniteDim
         specialize ha (1 : A)
         rw [← Algebra.algebraMap_eq_smul_one, ← Algebra.algebraMap_eq_smul_one] at ha
         exact FaithfulSMul.algebraMap_injective _ _ ha
-      fg_top := fin.1
+      fg_top := fin.fg_top
       bij := bijective_of_dim_eq_of_isCentralSimple K _ _
         (AlgHom.mulLeftRight K A) <| tensorSelfOp.dim_eq _ _
     }⟩
 
 /-- The canonical equivalence `Fin (n * m) ≃ Fin (m * n)` induced by commutativity. -/
 def finswap {n m : ℕ} : Fin (n * m) ≃ Fin (m * n) where
-  toFun i := ⟨i.1, by rw [mul_comm m n]; exact i.2⟩
-  invFun i := ⟨i.1, by rw [mul_comm n m]; exact i.2⟩
+  toFun i := ⟨i.val, by rw [mul_comm m n]; exact i.isLt⟩
+  invFun i := ⟨i.val, by rw [mul_comm n m]; exact i.isLt⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -201,8 +201,7 @@ open MulOpposite in
 /-- The matrix algebra is equivalent to its opposite algebra over the base ring. -/
 abbrev matrixAlgEquivMatrixMop (n : ℕ) :
   Matrix (Fin n) (Fin n) R ≃ₐ[R] (Matrix (Fin n) (Fin n) R)ᵐᵒᵖ :=
-  (AlgEquiv.toOpposite R R).mapMatrix.trans <| AlgEquiv.ofRingEquiv
-  (f := matrixEquivMatrixMop n R) <|
+  (AlgEquiv.toOpposite R R).mapMatrix.trans <| AlgEquiv.ofCommutes (matrixEquivMatrixMop n R) <|
   fun r ↦ by
     simp only [matrixEquivMatrixMop_apply, MulOpposite.algebraMap_apply, op_inj]
     ext i j
@@ -211,7 +210,7 @@ abbrev matrixAlgEquivMatrixMop (n : ℕ) :
 
 /-- The opposite algebra of `R` identifies with the endomorphism algebra of `R` as a module. -/
 noncomputable abbrev mopAlgEquivEnd : Rᵐᵒᵖ ≃ₐ[R] Module.End R R :=
-  AlgEquiv.ofRingEquiv (f := mopEquivEnd R) fun r ↦ by
+  AlgEquiv.ofCommutes (mopEquivEnd R) fun r ↦ by
     ext
     simp only [mopEquivEnd, Module.algebraMap_end_apply, smul_eq_mul, mul_one]
     exact one_mul r
@@ -224,7 +223,7 @@ lemma equal_mulLeftRight : tensorEquivEnd R = AlgHom.mulLeftRight R R := by
   ext r
   simp only [AlgHom.coe_comp, AlgHom.coe_restrictScalars', AlgEquiv.coe_toAlgHom,
     AlgEquiv.coe_trans, Function.comp_apply, Algebra.TensorProduct.includeRight_apply,
-    Algebra.TensorProduct.lid_tmul, one_smul, AlgEquiv.ofRingEquiv_apply, mopEquivEnd,
+    Algebra.TensorProduct.lid_tmul, one_smul, AlgEquiv.ofCommutes_apply, mopEquivEnd,
     AlgHom.mulLeftRight_apply, mul_one, one_mul]
   exact one_mul _
 
