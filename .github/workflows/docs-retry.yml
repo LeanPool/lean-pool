@@ -40,9 +40,9 @@ jobs:
             echo "::notice::Run ${RUN_ID} is now at '${state}'; not re-running it."
             exit 0
           fi
-          # A newer run publishes instead: the deploy job refuses a superseded
-          # run, and its re-run would wait in the publisher's concurrency group,
-          # where a waiting run replaces another waiting run.
+          # A newer run publishes instead: this run's re-run would wait in the
+          # publisher's concurrency group, where a waiting run replaces another
+          # waiting run.
           latest=$(gh api --method GET \
             "repos/${GITHUB_REPOSITORY}/actions/workflows/docs-publish.yml/runs" \
             -f branch=main -F exclude_pull_requests=true -F per_page=1 \
