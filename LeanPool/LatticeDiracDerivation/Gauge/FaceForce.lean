@@ -31,11 +31,6 @@ def A (s : State S) (i : Fin 3) (x : S) := (s.chi x i).re
 def lap19 (G : C19Lattice S) (f : S → ℝ) (x : S) :=
   2 * ∑ n, c19Weight n * (f (G.neighbor x n) - f x)
 
-private def reverse (G : C19Lattice S) : C19Edge S ≃ C19Edge S :=
-  Function.Involutive.toPerm (reverseC19Edge G) (by
-    rintro ⟨x,n⟩
-    simp [reverseC19Edge, G.neighbor_reverse, c19_reverse_involutive])
-
 variable [Fintype S]
 
 /-- Site and wedge variation alone. The radial well is included here. -/
@@ -55,7 +50,7 @@ theorem spring_gradient (G : C19Lattice S) (s : State S) (i : Fin 3) (x : S) :
     by_cases h : y = x <;> simp [probe, c3RealPair, h, mul_ite, apply_ite Complex.re]
   have split (e : C19Edge S) :
       substrateChiSpringBondFirstVariation s ⟨0, probe x i 1⟩ (c19Bond G e) =
-        term e + term (reverse G e) := by
+        term e + term (c19EdgeReverseEquiv G e) := by
     have sub (d u v : C3) : c3RealPair d (difference u v) = c3RealPair d v - c3RealPair d u := by
       simp [difference, c3RealPair, mul_sub, Finset.sum_sub_distrib]
     unfold substrateChiSpringBondFirstVariation chiBondFirstVariation
@@ -65,7 +60,7 @@ theorem spring_gradient (G : C19Lattice S) (s : State S) (i : Fin 3) (x : S) :
       chiBondDifference, c19Bond, difference, A, Complex.sub_re]
     by_cases k : G.neighbor e.1 e.2 = x <;> simp only [k, ↓reduceIte] <;>
       (by_cases h : e.1 = x <;> simp [h])
-  simp only [split, Finset.sum_add_distrib, Equiv.sum_comp (reverse G) term]
+  simp only [split, Finset.sum_add_distrib, Equiv.sum_comp (c19EdgeReverseEquiv G) term]
   have total : ∑ e, term e = ∑ n, c19Weight n * (A s i x - A s i (G.neighbor x n)) := by
     rw [Fintype.sum_prod_type]
     simp [term]

@@ -1,0 +1,94 @@
+slug: d-bonacci
+title: State bounds and single-suffix tests for shifted d-bonacci words
+summary: A partial machine reads a binary numeral most significant digit first and outputs the d-bonacci
+  letter at its value plus a shift s. Legal words avoid d consecutive ones. For d ≥ 2 let c(k) sum
+  the first k weights. If s > c(k), the machine needs at least d + (d − 1)(k + 1) states. Correctness
+  only on legal inputs starting with one gives the same feasible sizes as correctness on all padded
+  legal words with rejection of all illegal words. For either input domain, a single common legal
+  suffix can reveal the number of trailing ones in a prefix. There is one such suffix for s < 2^(d
+  − 1) and exactly two otherwise. The classification also gives the minimum length.
+branch: automata theory
+entry_module: LeanPool.DBonacciShifts
+authors:
+- Ranbaixin
+source:
+  title: Classifying all single-suffix phase tests for shifted d-bonacci words
+  authors:
+  - Ranbaixin
+  url: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes
+  github_repo: Ranbaixin/tribonacci-shift-complexity
+  commit: 9ea6455fc12758402cbd674c97f15051b246ad48
+license: MIT
+status: verified
+provenance: AI
+provenance_note: OpenAI Codex produced most of the Lean proofs and contributed to mathematical arguments,
+  checks, documentation and this Lean Pool adaptation. DeepSeek Flash and MiMo assisted earlier
+  work in the wider project. No model output is a proof premise.
+main_declarations:
+- Multinacci.logarithmic
+- Multinacci.lower
+- Multinacci.fibonacci
+- Multinacci.CanonicalPoint.complete
+- Multinacci.CanonicalPoint.same_budget
+- Multinacci.CanonicalPoint.full_bound
+- Multinacci.CanonicalPoint.inclusive
+- Multinacci.Probes.one_probe
+- Multinacci.Probes.unique_small
+- Multinacci.Probes.exactly_two
+- Multinacci.Probes.width
+main_results:
+- declaration: Multinacci.logarithmic
+  informal: For d ≥ 2 and 2^k ≤ s, a partial machine correct on all legal words and undefined on
+    all illegal words has at least d + (d − 1)(k + 1) states.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci/MultiGrowth.lean#L101
+- declaration: Multinacci.lower
+  informal: For d ≥ 2 and c(k) < s, a partial machine correct on all legal words and undefined on
+    all illegal words has at least d + (d − 1)(k + 1) states.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci/MultiGrowth.lean#L90
+- declaration: Multinacci.fibonacci
+  informal: For d = 2 and 2^k ≤ s, a partial machine satisfying the full input specification has
+    at least k + 3 states.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci/MultiGrowth.lean#L105
+- declaration: Multinacci.CanonicalPoint.complete
+  informal: For d ≥ 2 and any shift, a machine correct on positive canonical inputs can meet the
+    full specification with the same state set, outputs and zero transitions. Its start may change.
+    Each one transition is kept or deleted.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/655e9385823f5ac940350f0828510bb4e4028d7c/results/positive-canonical/Phase.lean#L221
+- declaration: Multinacci.CanonicalPoint.same_budget
+  informal: For every d ≥ 2, shift s and size n, there is an n-state machine correct on positive
+    canonical inputs if and only if there is one meeting the full specification.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/655e9385823f5ac940350f0828510bb4e4028d7c/results/positive-canonical/Phase.lean#L243
+- declaration: Multinacci.CanonicalPoint.full_bound
+  informal: For d ≥ 2 and c(k) < s, correctness on positive canonical inputs alone requires at least
+    d + (d − 1)(k + 1) states.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/655e9385823f5ac940350f0828510bb4e4028d7c/results/positive-canonical/Phase.lean#L254
+- declaration: Multinacci.CanonicalPoint.inclusive
+  informal: For d ≥ 2 and c(k) ≤ s, correctness on positive canonical inputs alone requires at least
+    d + (d − 1)k states, including the case s = 0.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/655e9385823f5ac940350f0828510bb4e4028d7c/results/positive-canonical/Phase.lean#L262
+- declaration: Multinacci.Probes.one_probe
+  informal: For d ≥ 2, put H = 2^(d − 2). On either domain a suffix w of length r is a test exactly
+    when both conditions hold. It must be legal from every incoming run length. Its value plus s
+    must equal c(r), with c(r) + H also allowed for r ≥ d − 1.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes/OneProbe.lean#L91
+- declaration: Multinacci.Probes.unique_small
+  informal: For d ≥ 2 and s < 2^(d − 1), each domain admits exactly one suffix recovering the phase
+    from the shifted output.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes/ProbeCount.lean#L47
+- declaration: Multinacci.Probes.exactly_two
+  informal: For d ≥ 2 and s ≥ 2^(d − 1), the tests on either domain are exactly two distinct words
+    u and v. Their values plus s are c(|u|) and c(|v|) + 2^(d − 2), respectively. The difference
+    |u| − |v| is zero or one and is one precisely when c(|v|) < s.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes/ProbeCount.lean#L56
+- declaration: Multinacci.Probes.width
+  informal: For d ≥ 2, either domain admits a test of length at most l exactly when c(l) ≥ s for
+    s < 2^(d − 1), or c(l) ≥ s − 2^(d − 2) for larger s including equality at the threshold.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes/ProbeCount.lean#L89
+tags:
+- automata-theory
+- state-complexity
+- d-bonacci
+- numeration-systems
+msc:
+- 68Q45
+- 68R15

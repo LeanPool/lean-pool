@@ -1,0 +1,97 @@
+slug: factor-comparisons
+title: State bounds for comparing factors of automatic sequences
+summary: A comparator reads two starting positions and their common length on synchronized tracks,
+  most significant digit first. For an m-state generator in base k ≥ 2, a total comparator with
+  m^4 (2m)^(8m) states suffices. The lower bounds allow partial deterministic comparators. For fixed
+  k and m ≥ 2, one generator with at most m states forces at least m² comparator states and more
+  than the order of every permutation of m letters. With a growing base, distinct transversal partitions
+  give a lower bound that reaches (t!)^l for l permuted rows of width t and one fixed row.
+branch: automata theory
+entry_module: LeanPool.FactorComparisons
+authors:
+- Ranbaixin
+source:
+  commit: 54d9b85026a03c31fe3311bbf34faae5fda00fd1
+  github_repo: Ranbaixin/tribonacci-shift-complexity
+  title: Fixed-base factor comparison beyond the maximum order of a permutation
+  url: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/54d9b85026a03c31fe3311bbf34faae5fda00fd1/results/factor-order
+  authors:
+  - Ranbaixin
+license: MIT
+status: verified
+provenance: AI
+provenance_note: OpenAI Codex produced most of the Lean proofs and helped develop the arguments,
+  check the source formalizations and adapt their modules to Lean Pool. DeepSeek Flash and MiMo
+  assisted earlier work on the wider project. No model output serves as a proof premise.
+main_declarations:
+- FactorBound.factor_upper
+- FactorBound.factorial_lower
+- FactorBound.binary_lower
+- FactorBound.Unanimity.lcm_lower
+- FactorBound.Unanimity.phase_lower
+- FactorBound.above_landau
+- FactorBound.Many.partitions
+- FactorBound.Many.rows
+- FactorBound.many_factorials
+- FactorBound.Many.palette
+main_results:
+- declaration: FactorBound.factor_upper
+  informal: For a sequence generated from every padded base-k word by an m-state machine, k ≥ 2,
+    a total comparator with m^4 (2m)^(8m) states recognizes factor equality. The output alphabet
+    is arbitrary.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/d2c9dfe7c0ddcf791a863e443396fc201974911c/results/factor-profile/Solution.lean#L10
+- declaration: FactorBound.factorial_lower
+  informal: For each t ≥ 2, a binary-output generator with 2t+2 states in base 1+t+t·t! forces at
+    least t! states in every correct partial deterministic comparator.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/a1b3b43518e3854410e6395f62e6b143078d0b93/results/factor-lower/FactorialSolution.lean#L32
+- declaration: FactorBound.binary_lower
+  informal: In base two, take t pairwise coprime lengths p(i) ≥ 2 with sum S. A binary-output
+    generator with S+t+3 states forces every correct partial deterministic comparator to use at
+    least ∏ᵢ p(i) states. The empty family is allowed.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/a1b3b43518e3854410e6395f62e6b143078d0b93/results/factor-lower/BinarySolution.lean#L48
+- declaration: FactorBound.Unanimity.lcm_lower
+  informal: In any base k ≥ 2, take u lengths p(i) ≥ 2 with sum S and at least two distinct
+    values. A binary-output generator with S+u states forces every correct partial deterministic
+    comparator to use at least lcmᵢ p(i) states. Lengths may repeat.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/54d9b85026a03c31fe3311bbf34faae5fda00fd1/results/factor-order/WheelBound.lean#L83
+- declaration: FactorBound.Unanimity.phase_lower
+  informal: In any base k ≥ 2, take u pairwise coprime lengths p(i) ≥ 2 with sum S and at least
+    two distinct values. A binary-output generator with S+u states forces every correct partial
+    deterministic comparator to use at least (1 + Σᵢ ⌊(p(i) − 1)/2⌋) · ∏ᵢ p(i) states.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/54d9b85026a03c31fe3311bbf34faae5fda00fd1/results/factor-order/PhaseBound.lean#L99
+- declaration: FactorBound.above_landau
+  informal: For k ≥ 2 and m ≥ 1 there is one binary-output generator on at most m states forcing
+    at least m² comparator states. For m ≥ 2 the same witness forces more states than the least
+    common multiple of any list of positive lengths of sum at most m. These least common multiples
+    are the orders of permutations on m letters.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/54d9b85026a03c31fe3311bbf34faae5fda00fd1/results/factor-order/FactorOrder.lean#L11
+- declaration: FactorBound.Many.partitions
+  informal: Take n > 0 entries in rows of pairwise coprime positive periods p(i). Within each row
+    use distinct positions j with j+1 < p(i). For c different partitions meeting each row at most
+    once per class, a binary-output generator on 1 + ∑ᵢ p(i) states in base 1+n+n·c forces at least
+    c states in every correct partial comparator.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/834818f726cb638a1648ba3bae0c3016ae3e0ad4/results/factor-palette/Partitions.lean#L36
+- declaration: FactorBound.Many.rows
+  informal: For l+1 rows of width t > 0 with pairwise coprime periods p(i) > t, put n = (l+1)t and
+    c = (t!)^l. A binary-output generator on 1 + ∑ᵢ p(i) states in base 1+n+n·c forces at least
+    c comparator states.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/834818f726cb638a1648ba3bae0c3016ae3e0ad4/results/factor-palette/PermRows.lean#L10
+- declaration: FactorBound.many_factorials
+  informal: For l ≥ 0 and a > 0, put t = l!·a, n = (l+1)t and c = (t!)^l. With periods 1+l!·(a+i)
+    for i from 0 to l, the generator uses one state plus their sum. In base 1+n+n·c every correct
+    partial comparator needs at least c states for this generator.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/834818f726cb638a1648ba3bae0c3016ae3e0ad4/results/factor-palette/RowsBound.lean#L9
+- declaration: FactorBound.Many.palette
+  informal: For pairwise coprime periods p(i) and row widths t(i) < p(i) of positive sum n, take
+    b ≥ maxᵢ t(i). There is a positive c with c·b! at least the product of the falling factorials
+    (b)_{t(i)}. In base 1+n+n·c a binary-output generator on 1 + ∑ᵢ p(i) states forces at least
+    c comparator states.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/834818f726cb638a1648ba3bae0c3016ae3e0ad4/results/factor-palette/Palette.lean#L9
+tags:
+- automata-theory
+- automatic-sequences
+- state-complexity
+- factor-equality
+msc:
+- 68Q45
+- 68R15

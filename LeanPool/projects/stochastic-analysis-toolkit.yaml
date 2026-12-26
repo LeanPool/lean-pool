@@ -106,6 +106,59 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   increasing and there are almost surely finitely many events by the horizon. Rio's inequality
   bounds the square of the L^p norm of a real martingale, p ≥ 2, by that of its initial value plus
   p - 1 times the sum of the squares of the L^p norms of its increments.
+  Files on the general theory of processes follow Chapter I of Jacod's Calcul stochastique et
+  problèmes de martingales (1979). They define predictable times in Jacod's sense, accessible and
+  totally inaccessible times, the σ-algebra strictly before a random time, processes of finite and
+  integrable variation, Jacod's localisation and uniformly integrable martingales with càdlàg
+  paths. They prove the σ-algebra identity at an announced time, the predictability of the début
+  of a predictable set, stopping times that exhaust the jumps of an adapted càdlàg process, the
+  almost sure convergence of right-continuous supermartingales, optional sampling at unbounded
+  stopping times, the class (D) and stopping-time characterisations of uniformly integrable
+  martingales, the decomposition of a process of finite variation, the conditional expectation of
+  the jump at an announced time and the martingale criterion for a single jump. They also define
+  the Doléans measure of an increasing process and the optional and predictable projections of a
+  process, and prove that the Doléans measure charges no evanescent set and determines the
+  increasing process, that it sees a process only through its expectations at stopping times (at
+  predictable times when the increasing process is predictable), that it does not distinguish a
+  process from an optional projection, the identity E(M_T A_T) = E ∫_[0,T] M_s dA_s for a
+  nonnegative uniformly integrable martingale M, the predictability of the left limits of an
+  adapted càdlàg process, and that the left limits of a uniformly integrable càdlàg martingale are a
+  predictable projection of it. Under the usual conditions they prove that bounded measurable
+  processes have optional and predictable projections, and that two integrable increasing
+  processes whose Doléans measures agree on the optional σ-algebra are indistinguishable. Results
+  that need the predictable section theorem are not included.
+  Files on point processes with time-dependent random compensators define the compensator of an
+  increasing process in Jacod's dual form and prove its martingale characterisation (Theorem 1.38 of
+  Jacod 1979, without the section theorem), and connect it with random measures whose compensator
+  has a predictable, unbounded intensity ψ(t, ω, z) dt ν(dz). For σ-finite ν, the L¹ compensated
+  integral allows infinite activity. The L² construction and Itô isometry assume that almost
+  surely the sampled measure is s-finite and its restriction to the time slice of almost every
+  sampled point is the unit Dirac mass at that point. Watanabe's characterization applies to
+  almost surely integer-valued random measures with total mass at most one on every time slice.
+  The Girsanov formulas use an L¹ or Hellinger bound for a predictable factor. The whole-axis
+  result assumes a predictable reference density relative to the same time and mark measure,
+  equal to one through the horizon. The Hellinger density is the L¹ limit over boxes along an
+  increasing measurable exhaustion of the mark space by finite-measure sets. Other results give
+  independent and stationary increments of the Lévy–Itô jump part of a Poisson random measure and
+  construct self-exciting random measures, including linear Hawkes processes, by strong Poisson
+  thinning.
+  In finite activity, the initial law and the predictable intensity in the natural filtration
+  determine the law under a locally integrable history factor whose tilted hazard has infinite
+  mass whenever the reference hazard does, with a fixed mark at infinity. The files also prove a
+  non-explosion criterion. The Hellinger criterion for an unbounded history factor assumes local
+  integrability after every finite history and a common initial law, and integrates strictly
+  after the initial time. The files also give the relative entropy of a
+  Girsanov–Poisson law with an unbounded predictable factor equal to one after a fixed horizon.
+  A nontrivial subcritical linear Hawkes law is singular to the Poisson law on the half-line
+  although its density has mean one on each finite horizon. Excitation sums over positive event
+  indices, with time zero a non-exciting seed. The relative entropy tends to infinity, with
+  positive linear lower bounds when the mean baseline exceeds one on a positive-measure set of
+  marks or the subcritical upper-rate bound is below one.
+  The files also prove a nested-filtration entropy identity for two intensities of the same
+  process. Kabanov's Poisson channel formula gives a mutual-information interpretation in the
+  channel setting. The clock fixes the horizon. The clock and mark transport formulas use
+  supplied predictable pushforward densities. The toolkit identifies the natural filtration after one
+  adapted clock and inverts one clock and a change of marks path by path.
   Two analytic tools complete the toolkit. Carlson's inequality ‖𝓕K‖₁² ≤ ‖K‖₂ ‖K'‖₂ is proved for
   the Fourier transform of a differentiable function K on the line with K and K' in L¹ ∩ L²,
   together with Plancherel's theorem for the integral formula on L¹ ∩ L². On a finite measure space
@@ -123,6 +176,7 @@ branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
 - Michel Hua
+- C. Vuong
 source:
   doi: 10.1016/j.spa.2018.07.019
   title: Malliavin and Dirichlet structures for independent random variables
@@ -213,6 +267,23 @@ main_declarations:
 - ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_ae_finite
 - MeasureTheory.apply_eq_add_sum_jump_add_integral
 - ProbabilityTheory.eLpNorm_martingale_sq_le
+- TauCeti.IsAnnouncingSequence.strictPast_eq_iSup
+- MeasurableSet.isPredictableTime_debut
+- MeasureTheory.Supermartingale.exists_ae_tendsto_of_isRightContinuous
+- MeasureTheory.Supermartingale.condExp_stoppedValueTerminal_ae_le_restrict_le
+- MeasureTheory.isUniformlyIntegrableMartingale_iff_uniformIntegrable_stoppedValue
+- MeasureTheory.isUniformlyIntegrableMartingale_iff_integral_stoppedValueTerminal
+- MeasureTheory.IsFiniteVariationProcess.existsUnique_isIncreasingProcess_sub
+- MeasureTheory.IsStronglyPredictable.variationProcess
+- MeasureTheory.IsStoppingTime.isUniformlyIntegrableMartingale_indicator_le_iff
+- MeasureTheory.Adapted.isStronglyPredictable_leftLim
+- MeasureTheory.isCompensator_iff
+- ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.eLpNorm_compensatedL2Integral
+- ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.isPoissonRandomMeasure
+- ProbabilityTheory.MarkedPointProcess.trim_iSup_mppLaw_hawkesFactor_mutuallySingular
+- ProbabilityTheory.MarkedPointProcess.iSup_mppIntensityEnergy_sub_eq_zero_iff
+- ProbabilityTheory.MarkedPointProcess.IsPoissonRandomMeasure.hasIndepIncrements_levyJumpProcess
+- ProbabilityTheory.MarkedPointProcess.clockMarkInverse_clockMarkPath_of_mem
 - MeasureTheory.sq_integral_norm_fourier_le
 - MeasureTheory.exists_symm_step_kernel_of_bounds
 - ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.marking
@@ -841,6 +912,322 @@ main_results:
     For the underlying curvature bound, see I. Pinelis, Optimum bounds for the distributions of
     martingales in Banach spaces, Proposition 2.1 and inequality (2.3), Ann. Probab. 22 (1994),
     1679–1706, doi:10.1214/aop/1176988477.'
+- declaration: TauCeti.IsAnnouncingSequence.strictPast_eq_iSup
+  informal: If stopping times σ_n increase to a random time τ and σ_n < τ on {τ > 0}, so that they
+    announce τ, then the σ-algebra F_{τ-} of the events strictly before τ is generated by the
+    σ-algebras F_{σ_n}, the events up to the stopping times σ_n.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Proposition 1.9(a), p. 9, with F_{τ-} as in (0.30).
+    The Lean statement holds for every filtration indexed by [0, ∞), with no usual conditions.'
+- declaration: MeasurableSet.isPredictableTime_debut
+  informal: For a right-continuous filtration complete for an s-finite measure P, let A ⊆ [0, ∞) × Ω
+    be predictable, and suppose the graph of its début D (the first time in the section of A, ∞ if
+    there is none) lies in A outside a P-null set of outcomes. Then D is a predictable time, that is
+    the stochastic interval [[0, D[[ is predictable.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Theorem 1.14, second assertion, p. 11, after C.
+    Dellacherie, Capacités et processus stochastiques, Springer (1972), IV T 10. Predictable times
+    are those of definition (0.27); the proof does not use the section theorem.'
+- declaration: MeasureTheory.Supermartingale.exists_ae_tendsto_of_isRightContinuous
+  informal: Let X be a real supermartingale indexed by [0, ∞) for a finite measure, with almost
+    surely right-continuous paths and sup_t E(X_t⁻) < ∞. Then X_t converges almost surely as t → ∞
+    to an integrable variable measurable for F_∞ = ⨆_t F_t.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Theorem 1.17, p. 12, after P.-A. Meyer, Probabilités et
+    potentiel, VI T 6. Jacod''s supermartingales have càdlàg paths for a filtration satisfying the
+    usual conditions; the Lean statement asks for almost surely right-continuous paths and any
+    filtration, and also gives the integrability of the limit.'
+- declaration: MeasureTheory.Supermartingale.condExp_stoppedValueTerminal_ae_le_restrict_le
+  informal: Let X be a progressive real supermartingale indexed by [0, ∞) for a finite measure, with
+    almost surely right-continuous paths and X_t ≥ E(Y | F_t) for every t. For all stopping times
+    σ and τ, possibly infinite, with the almost sure limit X_∞ as value at infinite times,
+    E(X_τ | F_σ) ≤ X_σ almost surely on {σ ≤ τ}.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Theorem 1.18, p. 12, after P.-A. Meyer, Probabilités et
+    potentiel, VI T 13. The Lean statement holds for any filtration and almost surely
+    right-continuous paths; the integrability of X_σ and X_τ is a separate theorem.'
+- declaration: MeasureTheory.isUniformlyIntegrableMartingale_iff_uniformIntegrable_stoppedValue
+  informal: Let X be an adapted real process indexed by [0, ∞) with càdlàg paths, for a finite
+    measure, such that along stopping times T_n increasing almost surely to ∞ every stopped process
+    X^{T_n} is a uniformly integrable martingale. Then X is a uniformly integrable martingale iff
+    it is of class (D), that is the values X_T at the stopping times T finite at every outcome are
+    uniformly integrable.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Lemma 1.19(b), p. 12, with the localisation (0.39).
+    The Lean statement holds for any filtration.'
+- declaration: MeasureTheory.isUniformlyIntegrableMartingale_iff_integral_stoppedValueTerminal
+  informal: Let X be an adapted real process indexed by [0, ∞) with càdlàg paths, for a finite
+    measure, converging almost surely to ξ. Then X is a uniformly integrable martingale iff for
+    every stopping time T, possibly infinite, with X_T = ξ on {T = ∞}, X_T is integrable and
+    E(X_T) = E(X_0).
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Lemma 1.20, p. 13. The Lean statement holds for any
+    filtration.'
+- declaration: MeasureTheory.IsFiniteVariationProcess.existsUnique_isIncreasingProcess_sub
+  informal: An adapted real process A indexed by [0, ∞), whose paths are càdlàg and of finite
+    variation on compact intervals, is B - C for exactly one pair of adapted processes B and C
+    with càdlàg, nondecreasing, nonnegative paths and B + C equal to the variation process
+    |A_0| + ∫_0^t |dA_s|.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Lemma 1.35, p. 17. The classes are predicates on one
+    process with every path regular rather than classes up to indistinguishability, and the
+    uniqueness holds among all pairs of processes.'
+- declaration: MeasureTheory.IsStronglyPredictable.variationProcess
+  informal: Let A be a predictable real process indexed by [0, ∞) with right-continuous paths, and
+    no assumption on the variation of its paths. Then the process (t, ω) ↦ |A_0(ω)| + V_t(ω) is
+    predictable, where V_t(ω) is the variation of the path of ω on [0, t] converted to a real number
+    by ENNReal.toReal, so V_t(ω) = 0 where that variation is infinite. For paths of finite
+    variation on compact intervals this process is Jacod's ∫_0^t |dA_s| with A_{0-} = 0.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Lemma 1.35, p. 17, the step of the predictable case that
+    makes the parts B and C predictable when A is. Jacod takes A of finite variation; the Lean
+    statement assumes only right-continuous paths.'
+- declaration: MeasureTheory.IsStoppingTime.isUniformlyIntegrableMartingale_indicator_le_iff
+  informal: For a finite measure, a stopping time T and an integrable F_T-measurable variable Z,
+    the process X_t = Z 1_{T ≤ t} is a uniformly integrable martingale iff E(Z | F_{T-}) = 0 almost
+    surely on {0 < T < ∞}.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Corollary 1.45, p. 20. Jacod states it for the completed
+    filtration; the Lean statement holds for any filtration, and its proof is a direct Dynkin
+    argument rather than one through Doléans measures.'
+- declaration: MeasureTheory.Adapted.isStronglyPredictable_leftLim
+  informal: The left-limit process t ↦ X_{t-} of an adapted real process X indexed by [0, ∞) with
+    càdlàg paths, with X_{0-} = X_0, is predictable.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, p. 10, the remark after Proposition 1.10, from 1.8(i).
+    Jacod sets X_{0-} = 0; the two left-limit processes differ by X_0 at time 0, which is
+    predictable as well. The Lean statement holds for any filtration.'
+- declaration: MeasureTheory.IsIncreasingProcess.lintegral_doleansMeasure
+  informal: For an adapted process A indexed by [0, ∞) with càdlàg, nondecreasing, nonnegative
+    paths, the Doléans measure of A, the mixture over P of the Stieltjes measures dA(ω) with the
+    atom A_0 at 0, integrates every nonnegative measurable process X on [0, ∞) × Ω to
+    E ∫_[0,∞) X_s dA_s.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, (1.30) and (1.32), p. 15. The measure is defined on
+    the product of the Borel σ-algebra of [0, ∞) and the σ-algebra of Ω, which is Jacod''s
+    σ-algebra when the latter is complete for P; P is any measure. Only the Stieltjes measure of an
+    increasing path is defined, not the signed one of 1.30.'
+- declaration: MeasureTheory.IsIncreasingProcess.doleansMeasure_eq_zero_of_ae_forall_notMem
+  informal: The Doléans measure of an adapted process with càdlàg, nondecreasing, nonnegative paths
+    charges no evanescent set, that is no set of [0, ∞) × Ω whose sections are empty for almost
+    every outcome; the set need not be measurable.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Theorem 1.33, condition (ii), necessity, p. 15. Jacod
+    states it for integrable increasing processes; the Lean statement needs no integrability.'
+- declaration: MeasureTheory.IsIncreasingProcess.doleansMeasure_eq_iff_indist
+  informal: For a finite measure P, two adapted processes with càdlàg, nondecreasing, nonnegative
+    paths have the same Doléans measure iff they are indistinguishable.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Theorem 1.33, uniqueness, p. 16, by part (c) of the
+    proof: agreement on the rectangles [0, t] × F with F ∈ F_t suffices. Jacod states it for
+    integrable increasing processes; the Lean statement needs no integrability.'
+- declaration: MeasureTheory.IsIncreasingProcess.lintegral_doleansMeasure_eq_lintegral_hittingAfter
+  informal: For an adapted process A with càdlàg, nondecreasing, nonnegative paths, an s-finite P
+    and a nonnegative process X measurable for the Doléans measure of A, the Doléans integral of X
+    is ∫_0^∞ E(X_{τ_s}; τ_s < ∞) ds, where τ_s is the first time A reaches the level s.
+  source_ref: 'The change of time behind J. Jacod, Calcul stochastique et problèmes de martingales,
+    Lecture Notes in Math. 714, Springer (1979), doi:10.1007/BFb0064907, Theorem 1.33(iii), p. 16,
+    and Proposition 1.46, p. 21: it gives both without the section theorem, where Jacod refers to
+    C. Dellacherie, Capacités et processus stochastiques, Springer (1972), IV T 41.'
+- declaration: MeasureTheory.IsOptionalProjection.integral_doleansMeasure_eq
+  informal: For a finite measure P, an adapted process A with càdlàg, nondecreasing, nonnegative
+    paths, a measurable process X integrable for the Doléans measure of A, and an optional process
+    Y with Y_T = E(X_T | F_T) almost surely for every stopping time T (both 0 where T is
+    infinite), the Doléans measure of A gives X and Y the same integral.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Theorem 1.33, condition (iii), necessity, optional
+    case, p. 16, with the optional projection of Theorem 1.23, p. 14, taken as a hypothesis; for
+    bounded X its existence is MeasureTheory.exists_isOptionalProjection, under the usual
+    conditions. The conditional expectation is Mathlib''s, 0 for a
+    non-integrable variable, so Y is Jacod''s optional projection when every X_T on {T < ∞} is
+    integrable, for instance for bounded X. No usual conditions are needed.'
+- declaration: MeasureTheory.IsIncreasingProcess.lintegral_doleansMeasure_eq_of_forall_isPredictableTime
+  informal: For an s-finite P and a predictable adapted process A with càdlàg, nondecreasing,
+    nonnegative paths, two nonnegative processes X and Y measurable for the Doléans measure of A
+    with E(X_T; T < ∞) = E(Y_T; T < ∞) for every predictable time T have the same Doléans
+    integral.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Theorem 1.33, condition (iii), necessity, predictable
+    case, p. 16, in a form without projections: predictable times are those of (0.27), and the
+    first times A reaches a level are predictable. No usual conditions or section theorem are
+    needed; passing to a given predictable projection, defined with announced times, would need the
+    predictable section theorem.'
+- declaration: MeasureTheory.IsUniformlyIntegrableMartingale.lintegral_stoppedValueTerminal_mul_eq
+  informal: For a finite measure P, a uniformly integrable martingale M with càdlàg paths that is
+    almost surely nonnegative, an adapted process A with càdlàg, nondecreasing, nonnegative paths
+    and a stopping time T, E(M_T A_T) = E ∫_[0,T] M_s dA_s in [0, ∞], with A_{0-} = 0 and, where T
+    is infinite, M_∞ the almost sure limit of M and A_∞ = sup_t A_t.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Proposition 1.46, p. 21. Jacod assumes A locally
+    integrable; the Lean statement needs no integrability of A and holds for any filtration. The
+    proof goes through the change of time and optional sampling rather than Theorems 1.23 and
+    1.33.'
+- declaration: MeasureTheory.IsUniformlyIntegrableMartingale.isPredictableProjection_leftLim
+  informal: For a finite measure and a uniformly integrable martingale X with càdlàg paths, the
+    left-limit process t ↦ X_{t-}, with X_{0-} = X_0, is predictable and satisfies
+    X_{T-} = E(X_T | F_{T-}) almost surely for every time T announced by stopping times (both 0
+    where T is infinite).
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Corollary 1.29, p. 15, for X in the class M rather than
+    M_loc (the localised identities are separate theorems), at times announced at every outcome,
+    and without the uniqueness of the projection, which needs the predictable section theorem.
+    Jacod''s X_- + X_0 1_[[0]] is the left-limit process with X_{0-} = X_0.'
+- declaration: MeasureTheory.exists_isOptionalProjection
+  informal: For a finite measure P and a filtration indexed by [0, ∞) that is right-continuous and
+    complete for P, every bounded real process X measurable for the product σ-algebra has an
+    optional projection, an optional process Y with Y_T = E(X_T | F_T) almost surely for every
+    stopping time T (both 0 where T is infinite).
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Theorem 1.23, p. 14, existence of the optional
+    projection, for bounded X only; the nonnegative unbounded case is not treated. Optional means
+    measurable for the σ-algebra generated by the adapted càdlàg processes. Jacod states the
+    theorem without proof; the Lean proof uses the càdlàg version of a martingale from Lean Pool''s
+    KLS project, optional sampling and a monotone class argument, and no section theorem.
+    Uniqueness, which needs the optional section theorem 1.16, is not included.'
+- declaration: MeasureTheory.exists_isPredictableProjection
+  informal: For a finite measure P and a filtration indexed by [0, ∞) that is right-continuous and
+    complete for P, every bounded real process X measurable for the product σ-algebra has a
+    predictable projection, a predictable process Y with Y_T = E(X_T | F_{T-}) almost surely for
+    every time T announced by stopping times (both 0 where T is infinite).
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Theorem 1.23, p. 14, existence of the predictable
+    projection, for bounded X only and at times announced at every outcome; these are Jacod''s
+    predictable times under the usual conditions and the predictable section theorem 1.16. The
+    Lean proof uses the left limits of the càdlàg version of a martingale (Lean Pool''s KLS
+    project), Lemma 1.21 and a monotone class argument, and no section theorem. Uniqueness, which
+    needs the predictable section theorem, is not included.'
+- declaration: MeasureTheory.IsIntegrableIncreasingProcess.indist_of_doleansMeasure_optional_eq
+  informal: For a finite measure P and a filtration indexed by [0, ∞) that is right-continuous and
+    complete for P, two adapted processes with càdlàg, nondecreasing, nonnegative paths and
+    integrable suprema whose Doléans measures agree on the optional σ-algebra are
+    indistinguishable.
+  source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Theorem 1.33, p. 15, uniqueness of A in the optional
+    case, in a stronger form: the Doléans measures need only agree on the optional σ-algebra. By
+    condition (iii) for the optional projections of the indicators of the rectangles [0, t] × F,
+    whose existence (Theorem 1.23, p. 14) uses the usual conditions, the measures agree on these
+    rectangles, which determine A. No section theorem is used.'
+- declaration: MeasureTheory.isCompensator_iff
+  informal: For a finite measure and two adapted processes A and B with càdlàg, nondecreasing,
+    nonnegative paths that are locally of integrable variation in Jacod's sense, B is a compensator
+    of A (B is predictable and the Doléans measures of A and B agree on the predictable σ-algebra)
+    if and only if B is predictable, A_0 = B_0 almost surely and A - B is locally a uniformly
+    integrable martingale.
+  source_ref: J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Theorem 1.38, p. 18, the equivalence of (i) and (ii)
+    for increasing A. The existence and the uniqueness of the compensator are not included; the
+    uniqueness needs the predictable section theorem.
+- declaration: ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.eLpNorm_compensatedL2Integral
+  informal: Let ξ be an adapted random measure on [0, ∞) × E whose compensator is ψ(s, ω, z) ds
+    ν(dz) for a predictable ψ with values in [0, ∞] and a σ-finite ν. Assume ξ is almost surely
+    finite on bounded time intervals on a countable mark cover and time-simple, meaning that its
+    measure is s-finite and for ξ(ω)-almost every point (t, z) its restriction to {t} × E is the
+    unit Dirac mass at (t, z). For every predictable H square integrable against
+    P(dω) ψ ds ν(dz), the L² compensated integral of H against ξ - ψ ds ν(dz) has the same L²
+    norm under P as H against that measure.
+  source_ref: J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, (3.63)–(3.66) and Proposition 3.71(a), for an
+    absolutely continuous compensator and with no integrability of ξ itself; the atoms need not be
+    enumerable in time.
+- declaration: ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.isPoissonRandomMeasure
+  informal: A random measure on [0, ∞) × E that has the compensator ds ν(dz) in some filtration,
+    with ν σ-finite, and is almost surely integer-valued with total mass at most one on every
+    time slice {t} × E, is a Poisson random measure of intensity ds ⊗ ν.
+  source_ref: S. Watanabe, On discontinuous additive functionals and Lévy measures of a Markov
+    process, Japan. J. Math. 34 (1964), 53–70, doi:10.4099/jjm1924.34.0_53, for Poisson processes;
+    J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714, Springer
+    (1979), doi:10.1007/BFb0064907, Theorem 3.34(b), for integer-valued random measures, here with
+    the deterministic compensator ds ⊗ ν and almost-sure total mass at most one on every
+    time slice, allowing infinite activity.
+- declaration: ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.withDensity_girsanovHellingerDensity
+  informal: Let ξ be an adapted random measure on [0, ∞) × E with compensator ψ₀ ds ν(dz)
+    on the whole time axis, with σ-finite ν and predictable ψ₀ equal to one through T. Assume ξ is
+    almost surely finite on bounded time intervals on a countable mark cover, integer-valued
+    and time-simple, with total mass at most one on each time slice. Let φ be a predictable
+    factor with values in [0, ∞] such that ∫_[0,T]×E (√φ - 1)² ds ν(dz) ≤ K almost surely for
+    a finite K. Along any increasing measurable exhaustion Bₙ of E with ν(Bₙ) < ∞, the
+    densities on [0, T] × Bₙ converge in L¹ to a density of mean one. Under the law with this
+    density ξ has compensator φ ds ν(dz) through T and ψ₀ ds ν(dz) after T.
+  source_ref: J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Theorem 7.31 and 8.25–8.30, for compensators without
+    time atoms; L. Leskelä, Information divergences and likelihood ratios of Poisson processes and
+    point patterns, IEEE Trans. Inf. Theory 70 (2024), doi:10.1109/TIT.2024.3472448, Theorem 4
+    (arXiv:2404.00294, Theorem 4.4), for deterministic Poisson intensities. The Lean construction
+    extends the compensated likelihood ratio to random predictable factors in infinite activity.
+- declaration: ProbabilityTheory.MarkedPointProcess.IsMPPLocallyFinite.girsanovKernel_poissonMPPKernel_absolutelyContinuous_iff
+  informal: Let P be the Poisson marked point process with finite mark intensity ν on a nonempty
+    standard Borel space, and P^y the law given by Jacod's Markov Girsanov kernels with the
+    same initial law (T₀, Z₀). The predictable factor φ takes values in [0, ∞] and is integrable
+    on bounded time intervals after every finite history. Assume P^y does not explode. Then
+    P^y is absolutely continuous with respect to P on the σ-algebra generated by all times
+    exactly when the Hellinger integral of (√φ - 1)² over times strictly after T₀ and all marks
+    is finite P^y-almost surely.
+  source_ref: Yu. M. Kabanov, R. Sh. Liptser and A. N. Shiryaev, Absolute continuity and singularity
+    of locally absolutely continuous probability distributions. II, Math. USSR-Sb. 36 (1980), 31–58,
+    doi:10.1070/SM1980v036n01ABEH001760; J. Jacod, Calcul stochastique et problèmes de martingales,
+    Lecture Notes in Math. 714, Springer (1979), doi:10.1007/BFb0064907, Theorem 8.35(b) and
+    Corollary 8.37, without time atoms. Lean Pool's girsanovKernel_poissonMPPKernel_equivalent_iff
+    assumes ε ≤ φ ≤ C; here φ is unbounded.
+- declaration: ProbabilityTheory.MarkedPointProcess.trim_iSup_mppLaw_hawkesFactor_mutuallySingular
+  informal: Let P be the Poisson marked point process with finite mark intensity ν on a nonempty
+    standard Borel space, started at (0, z₀), and P^H the law with the linear Hawkes intensity μ(z)
+    + Σ_{i ≥ 1, T_i < t} h(t - T_i, z, Z_i), where time zero is a non-exciting seed. Assume μ and h
+    are measurable and finite, 0 < ∫ μ dν < ∞, ∫∫ h(s, z, z') ds ν(dz) ≤ c < 1 for every parent
+    mark z', and the Girsanov kernels are Markov. Unless μ = 1
+    ν-almost everywhere and ∫∫ h(s, z, z') ds ν(dz) = 0 for ν-almost every z', P^H and P are
+    mutually singular on the σ-algebra generated by all times.
+  source_ref: J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
+    Springer (1979), doi:10.1007/BFb0064907, Theorem 8.35 and Corollary 8.37 (Hellinger criteria),
+    applied to the Hawkes intensity of A. G. Hawkes and D. Oakes, A cluster process representation
+    of a self-exciting process, J. Appl. Probab. 11 (1974), 493–503, doi:10.2307/3212693. On every
+    finite horizon the density of P^H has mean one
+    (lintegral_mppGirsanovDensityAt_hawkesFactor_eq_one).
+- declaration: ProbabilityTheory.MarkedPointProcess.iSup_mppIntensityEnergy_sub_eq_zero_iff
+  informal: Let marked points on a finite measure space have, on every horizon, the predictable
+    intensity a in a filtration G and b in a smaller filtration F, with respect to dt ν(dz) for a
+    finite ν, and let the energy E ∫_(0,S]×E 𝔥(a) ds ν(dz), 𝔥(x) = x log x - x + 1, be finite for
+    every S. Then the supremum over S of the defect E ∫_(0,S]×E 𝔥(a) - E ∫_(0,S]×E 𝔥(b) is zero if
+    and only if a = b almost everywhere for P ⊗ ds ⊗ ν on (0, S] × E for every S.
+  source_ref: 'Yu. M. Kabanov, The capacity of a channel of the Poisson type, Theory Probab. Appl.
+    23 (1978), 143–147, doi:10.1137/1123013, equation (2), gives the mutual information of a Poisson
+    channel input and its counting-process output. The Lean identity
+    HasPredictableIntensity.mppIntensityEnergy_eq_add gives E ∫ b 𝔥(a / b) as the entropy defect for
+    generic nested filtrations. See P. Brémaud, Point Processes and Queues: Martingale Dynamics,
+    Springer (1981), doi:10.1007/978-1-4684-9477-8, Chapter II, for smaller-filtration intensities.'
+- declaration: ProbabilityTheory.MarkedPointProcess.IsPoissonRandomMeasure.hasIndepIncrements_levyJumpProcess
+  informal: Let N be a Poisson random measure on [0, ∞) × ℝ^d with intensity dt ⊗ ν for a Lévy
+    measure ν (no mass at 0 and ∫ min(1, |x|²) dν < ∞). The jump process X_t = ∫_[0,t]×{|x| ≥ 1} x
+    N(ds, dx) + ∫_[0,t]×{|x| < 1} x (N - dt ⊗ ν)(ds, dx), the second integral taken coordinatewise
+    in L², has independent increments.
+  source_ref: D. Applebaum, Lévy Processes and Stochastic Calculus, 2nd ed., Cambridge University
+    Press (2009), doi:10.1017/CBO9780511809781, §2.4, the jump part of the Lévy–Itô decomposition;
+    J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714, Springer
+    (1979), doi:10.1007/BFb0064907, Chapter III, §3b. The drift and the Brownian part are not
+    included, and no càdlàg version of X is built.
+- declaration: ProbabilityTheory.MarkedPointProcess.IsPoissonRandomMeasure.hasRandomMeasureIntensity_thinningSolution_hawkes
+  informal: Let M be a Poisson random measure on [0, ∞) × E × [0, ∞) with intensity dt ⊗ ν ⊗ du, ν
+    σ-finite, finite on [0, t] × A_n at every outcome for a countable measurable cover (A_n) of E ×
+    [0, ∞). For a measurable baseline μ₀ ≥ 0 and kernel h ≥ 0, let ξ be the solution of ξ(dt, dz) =
+    ∫ 1{u < μ₀(z) + ∫_[0,t)×E h(t - s, z, z') ξ(ds, dz')} M(dt, dz, du) obtained outcome by outcome
+    by monotone Picard iteration. In the natural filtration of M, ξ has the intensity μ₀(z) +
+    ∫_[0,t)×E h(t - s, z, z') ξ(ds, dz') with respect to dt ν(dz).
+  source_ref: P. Brémaud and L. Massoulié, Stability of nonlinear Hawkes processes, Ann. Probab. 24
+    (1996), 1563–1588, doi:10.1214/aop/1065725193, the Poisson embedding; P. A. W. Lewis and G. S.
+    Shedler, Simulation of nonhomogeneous Poisson processes by thinning, Naval Res. Logist. Quart.
+    26 (1979), 403–413, doi:10.1002/nav.3800260304. No bound on μ₀, h or the branching ratio is
+    assumed; the uniqueness of the solution is not included.
+- declaration: ProbabilityTheory.MarkedPointProcess.clockMarkInverse_clockMarkPath_of_mem
+  informal: On the canonical space of sequences (T_n, Z_n) in [0, ∞] × E, let θ give for each path
+    an order isomorphism of [0, ∞], with θ(t) adapted to the natural filtration of the points, and
+    let g_n be a change of marks read on the past with a left inverse g*_n in the mark variable. For
+    every path that starts at time 0 and has strictly increasing finite event times, with ∞
+    allowed to repeat at the end, the explicit recursion clockMarkInverse recovers the path
+    from its image under the clock θ and the change of marks g.
+  source_ref: L. Coutin and L. Decreusefond, Invertibility of functionals of the Poisson process and
+    applications, arXiv:2307.02887v2, §3, gives related law-based inversion results for unmarked
+    Poisson processes. The Lean theorem gives a pathwise inverse of one adapted clock and a mark
+    change on increasing paths. See also J. Jacod, Calcul stochastique et problèmes de martingales,
+    Lecture Notes in Math. 714, Springer (1979), doi:10.1007/BFb0064907, §X.1, for time changes.
 - declaration: MeasureTheory.sq_integral_norm_fourier_le
   informal: 'Let K : ℝ → ℂ be differentiable with derivative K'', both in L¹ ∩ L². Then the Fourier
     transform 𝓕K(ξ) = ∫ K(x) exp(-2πi x ξ) dx is integrable and
@@ -913,3 +1300,6 @@ msc:
 - 60E15
 - 60G44
 - 60G57
+- 60G07
+- 60G40
+- 60G51

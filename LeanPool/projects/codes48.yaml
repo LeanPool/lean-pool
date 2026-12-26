@@ -1,0 +1,46 @@
+authors:
+- Ranbaixin
+branch: coding theory
+entry_module: LeanPool.BinaryThreeWeight
+license: MIT
+main_declarations:
+- LeanPool.BinaryThreeWeight.maximum_arbitrary_columns
+- LeanPool.BinaryThreeWeight.arbitrary_dimension_bound
+- LeanPool.BinaryThreeWeight.maximum_arbitrary_three
+main_results:
+- declaration: LeanPool.BinaryThreeWeight.maximum_arbitrary_columns
+  informal: Maximum dimension eight for binary length 48 with nonzero weights in {20,24,28},
+    allowing zero and repeated columns.
+  source_ref: Arbitrary.lean, ThreeWeight.maximum_arbitrary_columns
+- declaration: LeanPool.BinaryThreeWeight.arbitrary_dimension_bound
+  informal: Every such code has dimension at most eight.
+  source_ref: Arbitrary.lean, ThreeWeight.arbitrary_dimension_bound
+- declaration: LeanPool.BinaryThreeWeight.maximum_arbitrary_three
+  informal: The maximum is eight even when all three listed weights must occur.
+  source_ref: Arbitrary.lean, ThreeWeight.maximum_arbitrary_three
+msc:
+- 94B05
+- 05B25
+provenance: AI
+provenance_evidence: OpenAI Codex contributed to mathematical arguments, Lean proofs,
+  verification, documentation and this port. DeepSeek Flash and MiMo assisted earlier
+  reviews. No human peer review is claimed.
+slug: codes48
+source:
+  commit: 07725e890628d3189b0e930a7cffec02674656d8
+  github_repo: Ranbaixin/three-weight-code-involutions
+  title: A sharp dimension bound for binary codes of length 48 with weights 20, 24
+    and 28
+  url: https://github.com/Ranbaixin/three-weight-code-involutions/tree/07725e890628d3189b0e930a7cffec02674656d8
+  authors:
+  - Ranbaixin
+status: verified
+summary: For binary linear codes of length 48 with nonzero weights in {20,24,28},
+  the largest dimension is eight. An example realizes all three weights. Zero and
+  repeated columns are allowed. No symmetry is required.
+tags:
+- coding-theory
+- binary-codes
+- weight-distributions
+title: A sharp dimension bound for binary codes of length 48 with weights 20, 24 and
+  28

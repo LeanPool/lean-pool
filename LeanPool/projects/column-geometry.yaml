@@ -1,0 +1,49 @@
+slug: column-geometry
+title: Column collisions and affine planes in binary codes of length 48
+summary: Consider an eight-dimensional binary linear code of length 48 with all nonzero weights in
+  {20, 24, 28}. At most four unordered pairs of distinct positions induce equal coordinate functionals,
+  and at least 67 words have weight 24. One full-support code attains both bounds. A second result
+  gives a sharp bound of six positions in the affine span described by agreement at three positions.
+  Repeated columns count with multiplicity. Both upper bounds allow zero columns.
+branch: coding theory
+entry_module: LeanPool.ColumnGeometry
+authors:
+- Ranbaixin
+source:
+  github_repo: Ranbaixin/three-weight-code-involutions
+  commit: 3934af210549baf2634fa865643a2f10c584e88f
+  title: Sharp column collision and central weight bounds at length 48
+  url: https://github.com/Ranbaixin/three-weight-code-involutions/tree/3934af210549baf2634fa865643a2f10c584e88f/results/p4
+  authors:
+  - Ranbaixin
+license: MIT
+status: verified
+provenance: AI
+provenance_note: OpenAI Codex wrote most of the Lean proofs and assisted with mathematical arguments,
+  finite certificates, verification, editing and the Lean Pool adaptation. Earlier DeepSeek Flash and
+  MiMo V2.6 Flash and Pro work concerned the wider project. No model output serves as an axiom.
+main_declarations:
+- LeanPool.ColumnGeometry.collisionExtrema
+- LeanPool.ColumnGeometry.planeMaximum
+main_results:
+- declaration: LeanPool.ColumnGeometry.collisionExtrema
+  informal: For every binary linear code of length 48 and dimension eight with nonzero weights restricted
+    to 20, 24 and 28, at most four pairs i < j satisfy x(i) = x(j) for every word x. At least 67 words
+    have weight 24. The universal assertion allows repeated and zero columns. A single full-support
+    code of that dimension and with those weight restrictions attains both equalities.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/3934af210549baf2634fa865643a2f10c584e88f/results/p4/ExactSolution.lean#L8
+- declaration: LeanPool.ColumnGeometry.planeMaximum
+  informal: Among binary linear codes of length 48 and dimension eight with nonzero weights in {20,
+    24, 28}, the greatest possible size of a set S of positions is six under the following condition.
+    There are positions a, b and d such that every codeword x with x(a) = x(b) = x(d) satisfies
+    x(j) = x(a) for every j in S. The three positions need not be distinct. Repeated columns at
+    different positions of S count separately. The statement includes attainment.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/bebc54f8fbc8b26e5ab3e537dbdce712a244a63e/results/plane-six/PlaneSolution.lean#L9
+tags:
+- coding-theory
+- binary-linear-codes
+- weight-distribution
+- affine-geometry
+msc:
+- 94B05
+- 05B25
