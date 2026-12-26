@@ -1,0 +1,42 @@
+slug: vertex-guards
+title: Vertex guards in polygons with holes
+summary: >-
+  Every compact planar region that is the closure of its interior and whose boundary is
+  the union of h + 1 pairwise disjoint simple polygons can be guarded by at most
+  floor((n + h) / 3) corners, where n counts the corners of all boundary polygons.
+  Visibility means the entire closed segment from the guard to the point lies in the
+  region. The development proves triangulation without new corners, triangulation flips,
+  and the combinatorial guard bound for triangles glued along sides. It also identifies
+  the region bounded by disjoint polygons using the odd number of interiors rule.
+branch: discrete geometry
+entry_module: LeanPool.VertexGuards
+authors:
+- Nicholas Amirsoleimani
+source:
+  title: A proof of the vertex guard conjecture for polygons with holes
+  authors:
+  - Nicholas Amirsoleimani
+  url: https://github.com/Nicholas-Amirsoleimani/vertex-guards-polygons-holes/tree/f9619577534250efdbdac4a1595fa37d89769589
+  github_repo: Nicholas-Amirsoleimani/vertex-guards-polygons-holes
+  commit: f9619577534250efdbdac4a1595fa37d89769589
+  announcement_url: https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000270&version=1
+  announcement_date: '2026-12-24'
+  scope_url: https://github.com/Nicholas-Amirsoleimani/vertex-guards-polygons-holes/tree/f9619577534250efdbdac4a1595fa37d89769589/lean
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream formalization metadata credits Claude Code agents with writing the Lean proofs under Nicholas Amirsoleimani's direction.
+main_declarations:
+- VertexGuards.art_gallery_corner_guards
+main_results:
+- declaration: VertexGuards.art_gallery_corner_guards
+  informal: At most floor((n + h) / 3) corners see every point of a planar region bounded by h + 1 disjoint simple polygons with n corners in total.
+  source_ref: Theorem 1.2 of the upstream preprint and Conjecture 5.1 in O'Rourke, Art Gallery Theorems and Algorithms (1987).
+tags:
+- art-gallery
+- triangulation
+- planar-geometry
+msc:
+- 68U05
+- 05C10
+- 52C99

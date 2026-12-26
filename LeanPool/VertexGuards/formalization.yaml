@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Vertex guards in polygons with holes
+  description: Every compact planar region that is the closure of its interior and whose boundary is
+    the union of h + 1 pairwise disjoint simple polygons can be guarded by at most floor((n + h) / 3)
+    corners, where n counts the corners of all boundary polygons. Visibility means the entire closed
+    segment from the guard to the point lies in the region. The development proves triangulation without
+    new corners, triangulation flips, and the combinatorial guard bound for triangles glued along sides.
+    It also identifies the region bounded by disjoint polygons using the odd number of interiors rule.
+  authors:
+  - Nicholas Amirsoleimani
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68U05
+  - 05C10
+  - 52C99
+sources:
+- title: A proof of the vertex guard conjecture for polygons with holes
+  id: https://github.com/Nicholas-Amirsoleimani/vertex-guards-polygons-holes/blob/f9619577534250efdbdac4a1595fa37d89769589/paper/main.pdf
+  relationship: formalizes
+  note: Theorem 1.2, the vertex-guard bound for disjoint polygonal boundaries.
+  type: paper
+- title: Art Gallery Theorems and Algorithms
+  authors:
+  - Joseph O'Rourke
+  type: book
+  location: Oxford University Press (1987), Conjecture 5.1
+  relationship: background
+related_formalizations:
+- name: Nicholas-Amirsoleimani/vertex-guards-polygons-holes
+  id: https://github.com/Nicholas-Amirsoleimani/vertex-guards-polygons-holes/tree/f9619577534250efdbdac4a1595fa37d89769589
+  relationship: adapts
+  note: 'Source revision recorded on import: f9619577534250efdbdac4a1595fa37d89769589.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: VertexGuards.art_gallery_corner_guards
+automation:
+  methods:
+  - method: agent
+    framework: Claude Code
+    models:
+    - Claude Opus 5.6
+    - Claude Fable 5.2
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: machine-checked
+  notes: The upstream verification is recorded in the source repository.
+prover:
+  name: Lean
+  version: v4.36.0
+dependencies:
+- name: mathlib
+  version: v4.36.0
