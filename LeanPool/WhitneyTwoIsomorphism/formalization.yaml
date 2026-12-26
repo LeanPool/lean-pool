@@ -6,7 +6,8 @@ project:
     matroid under a prescribed edge correspondence exactly when they are Whitney two-isomorphic.
     The development builds graphic matroids in Mathlib's matroid API and studies graph
     blocks, circuits and cocircuits, separations, and Whitney transformations. It
-    also reconstructs a loopless three-connected source from its graphic matroid.
+    also reconstructs a loopless three-connected source from its graphic matroid when
+    the target has no isolated vertices and both networks have finite vertex and edge types.
   authors:
   - Sébastien Sergenton
   license: Apache-2.0

@@ -8,7 +8,7 @@ module
 
 public import LeanPool.WhitneyTwoIsomorphism.Graphes.EuclideanIncidenceLattices
 public import LeanPool.WhitneyTwoIsomorphism.Graphes.GraphicTreeBases
-public import LeanPool.WhitneyTwoIsomorphism.Reseaux.TwoComponentForestSeparation
+public import LeanPool.WhitneyTwoIsomorphism.Graphes.ForestSeparation
 public import LeanPool.WhitneyTwoIsomorphism.Graphes.TreeDuality
 public import LeanPool.WhitneyTwoIsomorphism.Reseaux.RootedSelections
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse

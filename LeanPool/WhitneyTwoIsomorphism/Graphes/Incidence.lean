@@ -102,4 +102,29 @@ theorem Network.incidence_current_divergence [Fintype E]
   funext v
   exact G.incidence_mulVec (G.current u) v
 
+/- The two adjoint-flow identities below are from the upstream ThomsonPrinciple.lean. -/
+
+/-- The incidence and its transpose are adjoint for the finite dot products. -/
+theorem Network.sum_current_mul_flow [Fintype V] [Fintype E]
+    (G : Network V E) (u : V → ℝ) (j : E → ℝ) :
+    (∑ e : E, G.current u e * j e) =
+      ∑ v : V, u v * (G.incidence ℝ *ᵥ j) v := by
+  rw [← G.transpose_incidence_current u]
+  simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro v _
+  apply Finset.sum_congr rfl
+  intro e _
+  ring
+
+/-- Orthogonality to every divergence-free flow. -/
+theorem Network.current_orthogonal_of_flow_divergence_zero [Finite V] [Fintype E]
+    (G : Network V E) (u : V → ℝ) (k : E → ℝ)
+    (hk : G.incidence ℝ *ᵥ k = 0) :
+    (∑ e : E, G.current u e * k e) = 0 := by
+  let := Fintype.ofFinite V
+  rw [G.sum_current_mul_flow, hk]
+  simp
+
 end Theorie.Reseaux

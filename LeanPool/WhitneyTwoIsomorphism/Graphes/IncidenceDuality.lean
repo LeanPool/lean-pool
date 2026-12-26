@@ -7,7 +7,7 @@ Authors: Sébastien Sergenton
 module
 
 public import LeanPool.WhitneyTwoIsomorphism.Graphes.IncidenceSpaces
-public import LeanPool.WhitneyTwoIsomorphism.Reseaux.ThomsonPrinciple
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-! # Incidence duality
 
@@ -61,8 +61,9 @@ theorem Network.cycleSpace_disjoint_cutSpace [Fintype V] [Fintype E]
   intro j hj
   change j ∈ G.cycleSpace ℝ ∧ j ∈ G.cutSpace ℝ at hj
   have hs := G.cutSpace_orthogonal_cycleSpace j j hj.2 hj.1
-  have he : flowEnergy j = 0 := by simpa only [flowEnergy, pow_two] using hs
-  exact (Submodule.mem_bot ℝ).mpr ((flowEnergy_eq_zero_iff j).mp he)
+  apply (Submodule.mem_bot ℝ).mpr
+  funext e
+  exact (Finset.sum_mul_self_eq_zero_iff Finset.univ j).mp hs e (Finset.mem_univ e)
 
 /-- Over the reals the cycle and cut spaces are complementary. -/
 theorem Network.cycleSpace_isCompl_cutSpace [Fintype V] [Fintype E]

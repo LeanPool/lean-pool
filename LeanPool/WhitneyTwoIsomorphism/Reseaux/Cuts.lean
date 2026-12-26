@@ -6,7 +6,8 @@ Authors: Sébastien Sergenton
 
 module
 
-public import LeanPool.WhitneyTwoIsomorphism.Reseaux.ThomsonPrinciple
+public import LeanPool.WhitneyTwoIsomorphism.Graphes.Incidence
+public import LeanPool.WhitneyTwoIsomorphism.Reseaux.Dirichlet
 
 /-! # Edge cuts for signed flows on finite networks
 

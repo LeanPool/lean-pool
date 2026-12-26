@@ -7,7 +7,6 @@ Authors: Sébastien Sergenton
 module
 
 public import LeanPool.WhitneyTwoIsomorphism.Graphes.RootedForests
-public import LeanPool.WhitneyTwoIsomorphism.Reseaux.EffectiveDeterminants
 
 /-! # Rooted spanning forest enumeration
 
@@ -106,24 +105,5 @@ theorem Network.reducedLaplacian_singleton_det_eq_card_spanningTrees
     (G : Network V E) (b : V) :
     (G.reducedLaplacian {b} ℤ).det = (G.spanningTrees b).card :=
   G.reducedLaplacian_det_eq_card_rootedSpanningForests {b}
-
-/-- Effective conductance as a ratio of counts (real division). -/
-theorem Network.effectiveConductance_eq_tree_forest_ratio (G : Network V E)
-    (a b : V) (hne : a ≠ b) (hr : ∀ v : V, G.Reaches v a ∨ G.Reaches v b) :
-    G.effectiveConductance a b hne hr =
-      ((G.spanningTrees b).card : ℝ) / ((G.rootedSpanningForests {a, b}).card : ℝ) := by
-  simp only [G.effectiveConductance_eq_int_det_div a b hne hr,
-    G.reducedLaplacian_singleton_det_eq_card_spanningTrees,
-    G.reducedLaplacian_det_eq_card_rootedSpanningForests, Int.cast_natCast]
-
-/-- Effective resistance as a ratio of counts (real division). -/
-theorem Network.effectiveResistance_eq_forest_tree_ratio (G : Network V E)
-    (a b : V) (hne : a ≠ b) (hr : ∀ v : V, G.Reaches v a ∨ G.Reaches v b)
-    (hab : G.Reaches a b) :
-    G.effectiveResistance a b hne hr hab =
-      ((G.rootedSpanningForests {a, b}).card : ℝ) / ((G.spanningTrees b).card : ℝ) := by
-  simp only [G.effectiveResistance_eq_int_det_div a b hne hr hab,
-    G.reducedLaplacian_singleton_det_eq_card_spanningTrees b,
-    G.reducedLaplacian_det_eq_card_rootedSpanningForests {a, b}, Int.cast_natCast]
 
 end Theorie.Reseaux

@@ -5,8 +5,9 @@ summary: >-
   matroid under a prescribed edge correspondence exactly when they are
   Whitney two-isomorphic. The development builds graphic matroids in Mathlib's
   matroid API and studies graph blocks, circuits and cocircuits, separations,
-  and Whitney transformations. It also reconstructs a loopless three-connected
-  source from its graphic matroid.
+  and Whitney transformations. For two networks with finite vertex and edge
+  types, it also reconstructs a loopless three-connected source from its
+  graphic matroid when the target has no isolated vertices.
 branch: graph theory
 entry_module: LeanPool.WhitneyTwoIsomorphism
 authors:
@@ -32,7 +33,7 @@ main_results:
   informal: An edge bijection between finite networks without isolated vertices identifies their graphic matroids exactly when it is realized by Whitney two-isomorphism.
   source_ref: James Oxley, Matroid Theory, second edition (2011), Theorem 5.3.1, p. 146, with the edge correspondence fixed as in the proof on p. 149.
 - declaration: Theorie.Reseaux.whitney_threeConnected_unilateral_specialization
-  informal: For a loopless source with three-connected simple support and a target without isolated vertices, graphic matroid equivalence is equivalent to unoriented graphical isomorphism inducing the prescribed edge bijection.
+  informal: For two indexed networks with finite vertex and edge types, if the source is loopless with three-connected simple support and the target has no isolated vertices, graphic matroid equivalence is equivalent to unoriented graphical isomorphism inducing the prescribed edge bijection.
   source_ref: The upstream graphic-matroid reconstruction theorem, a unilateral form of Oxley, Lemma 5.3.2, p. 146.
 tags:
 - matroids
