@@ -30,9 +30,9 @@ sources:
   id: arXiv:2505.00944
   location: https://arxiv.org/abs/2505.00944v2
   type: paper
-  relationship: independently-proves
-  note: Section 3.2 suggests extremality of the symmetric uniform laws for positive
-    exponents.
+  relationship: background
+  note: Section 3.2 poses forward Hölder comparison and conjectures the centered uniform
+    extremizer for positive exponents. This development proves that case and classifies equality.
 related_formalizations:
 - name: YK-math/log-concave-moments
   id: https://github.com/YK-math/log-concave-moments/tree/bc9436889b1ed426db43155a9f9b91dbd92532ab
@@ -65,3 +65,5 @@ prover:
 dependencies:
 - name: mathlib
   version: v4.36.0
+- name: TauCeti
+  version: aa3cfad1274c06cff25f2b58848498b3c3f68d0f

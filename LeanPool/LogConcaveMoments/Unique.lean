@@ -6,9 +6,7 @@ Authors: Yoshitsugu Kojima
 
 module
 
-public import Mathlib.Analysis.Analytic.IsolatedZeros
-public import Mathlib.Probability.Moments.ComplexMGF
-public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+public import TauCeti.Probability.Moments.Determinacy
 public import Mathlib.MeasureTheory.Measure.WithDensityFinite
 public import Mathlib.Tactic.FunProp
 public import LeanPool.LogConcaveMoments.Defs
@@ -23,40 +21,19 @@ public import LeanPool.LogConcaveMoments.Defs
 namespace LogConcaveMoments
 open Real MeasureTheory Set ProbabilityTheory Filter Topology
 
-theorem law_unique {m1 m2 : Measure ℝ} [IsFiniteMeasure m1] [IsFiniteMeasure m2] {δ : ℝ}
+/-- Local equality of exponential moments determines the measure.
+This interval formulation uses Tau Ceti's moment-generating function theorem. -/
+theorem law_unique {m1 m2 : Measure ℝ} [IsFiniteMeasure m2] {δ : ℝ}
     (hδ : 0 < δ) (h1 : ∀ s ∈ Ioo (-δ) δ, Integrable (fun x => exp (s * x)) m1)
-    (h2 : ∀ s ∈ Ioo (-δ) δ, Integrable (fun x => exp (s * x)) m2)
     (h : ∀ s ∈ Ioo (-δ) δ, ∫ x, exp (s * x) ∂m1 = ∫ x, exp (s * x) ∂m2) : m1 = m2 := by
-  have sub1 : Ioo (-δ) δ ⊆ interior (integrableExpSet id m1) :=
-    interior_maximal (fun s hs => h1 s hs) isOpen_Ioo
-  have sub2 : Ioo (-δ) δ ⊆ interior (integrableExpSet id m2) :=
-    interior_maximal (fun s hs => h2 s hs) isOpen_Ioo
-  set U : Set ℂ := {z | z.re ∈ Ioo (-δ) δ} with hU
-  have a1 : AnalyticOnNhd ℂ (complexMGF id m1) U := fun z hz => analyticAt_complexMGF (sub1 hz)
-  have a2 : AnalyticOnNhd ℂ (complexMGF id m2) U := fun z hz => analyticAt_complexMGF (sub2 hz)
-  have pc : IsPreconnected U :=
-    ((convex_Ioo (-δ) δ).linear_preimage Complex.reLm).isPreconnected
-  have h0 : (0 : ℂ) ∈ U := by simp [hU, hδ]
-  have key : EqOn (complexMGF id m1) (complexMGF id m2) U := by
-    refine a1.eqOn_of_preconnected_of_frequently_eq a2 pc h0 ?_
-    have t : Tendsto (fun x : ℝ => (x : ℂ)) (𝓝[≠] 0) (𝓝[≠] (0 : ℂ)) := by
-      refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
-      · have := Complex.continuous_ofReal.tendsto 0
-        rw [Complex.ofReal_zero] at this
-        exact this.mono_left nhdsWithin_le_nhds
-      · filter_upwards [self_mem_nhdsWithin] with x hx
-        simpa using hx
-    refine t.frequently (Eventually.frequently ?_)
-    have : ∀ᶠ x : ℝ in 𝓝[≠] 0, x ∈ Ioo (-δ) δ :=
-      nhdsWithin_le_nhds (Ioo_mem_nhds (by linarith) hδ)
-    filter_upwards [this] with x hx
-    rw [complexMGF_ofReal, complexMGF_ofReal]
-    exact congrArg _ (h x hx)
-  refine Measure.ext_of_charFun (funext fun t => ?_)
-  rw [charFun_apply_real, charFun_apply_real]
-  have := key (show ((t : ℂ) * Complex.I) ∈ U by simp [hU, hδ])
-  simp only [complexMGF, id] at this
-  simpa only [mul_right_comm] using this
+  have neighborhood : Ioo (-δ) δ ∈ 𝓝 (0 : ℝ) :=
+    Ioo_mem_nhds (neg_lt_zero.mpr hδ) hδ
+  apply TauCeti.Measure.ext_of_mgf
+  · have subset : Ioo (-δ) δ ⊆ interior (integrableExpSet id m1) :=
+      interior_maximal (fun s hs => h1 s hs) isOpen_Ioo
+    exact subset ⟨neg_lt_zero.mpr hδ, hδ⟩
+  · filter_upwards [neighborhood] with s hs
+    exact h s hs
 
 theorem mellin_unique {g1 g2 : ℝ → ℝ} (p1 : ∀ x > 0, 0 ≤ g1 x) (p2 : ∀ x > 0, 0 ≤ g2 x)
     {δ : ℝ} (hδ : 0 < δ) (h1 : ∀ s ∈ Ioo (-δ) δ, IntegrableOn (fun x => x ^ s * g1 x) (Ioi 0))
@@ -94,10 +71,9 @@ theorem mellin_unique {g1 g2 : ℝ → ℝ} (p1 : ∀ x > 0, 0 ≤ g1 x) (p2 : �
       integral_withDensity_eq_integral_toReal_smul₀ (base g hg hi).1.aemeasurable.ennreal_ofReal
         (by simp)]
     exact setIntegral_congr_fun measurableSet_Ioi fun x hx => e g hg s x hx
-  have := fin g1 (base g1 p1 h1)
   have := fin g2 (base g2 p2 h2)
   have key : (ν g1).map log = (ν g2).map log :=
-    law_unique hδ (int g1 p1 h1) (int g2 p2 h2) fun s hs => by
+    law_unique hδ (int g1 p1 h1) fun s hs => by
       rw [val g1 p1 h1, val g2 p2 h2, h s hs]
   have back : ∀ g, ((ν g).map log).map exp = ν g := by
     intro g
