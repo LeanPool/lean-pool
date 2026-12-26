@@ -1192,7 +1192,7 @@ public theorem problem_super :
 
 public theorem problem_lintegral_pointCount_pow_ne_top :
     ∀ {Ω E : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {P : Measure Ω}
-      [IsProbabilityMeasure P] {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
+      [IsFiniteMeasure P] {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
       {ν : Measure E} [IsFiniteMeasure ν] {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ}
       (_H : MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν lam τ) {C : ℝ≥0}
       (_hC : ∀ x, lam x ≤ C) (p : ℕ),

@@ -159,19 +159,20 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   channel setting. The clock fixes the horizon. The clock and mark transport formulas use
   supplied predictable pushforward densities. The toolkit identifies the natural filtration after one
   adapted clock and inverts one clock and a change of marks path by path.
-  Two analytic tools complete the toolkit. Carlson's inequality ‖𝓕K‖₁² ≤ ‖K‖₂ ‖K'‖₂ is proved for
-  the Fourier transform of a differentiable function K on the line with K and K' in L¹ ∩ L²,
-  together with Plancherel's theorem for the integral formula on L¹ ∩ L². On a finite measure space
+  The Carlson–Beurling inequality ‖𝓕K‖₁² ≤ ‖K‖₂ ‖K'‖₂ is proved under Mathlib's Fourier
+  convention for differentiable functions K on the real line with K and K' in L¹ ∩ L². On a finite measure space
   with partitions into cells of small mass, a bounded symmetric kernel is approximated in L¹ by
   symmetric step kernels that vanish on the diagonal cells, have the same L² norm, and keep the
   bounds for the supremum, for the influences ∫ f(x, y)² dy and for the operator norm up to a
   factor as close to one as desired.
-  Operations on point processes with a predictable intensity λ come next. Independent marks add a
-  factor to the reference measure (the marking theorem). Keeping each point with probability
-  min(1, K / λ) gives a process of intensity min(λ, K). Neither result needs a bound on λ. The
-  superposition of two independent processes, the second restricted to a set D, has intensity
-  λ + 1_D λ'. If λ and ν are bounded, the number of points has finite moments of every order, and
-  Dynkin's formula holds for C¹ functions whose derivative has polynomial growth.
+  Independent marks add a factor to the reference measure. Keeping a point when its independent
+  uniform mark u satisfies u λ ≤ K gives a process of intensity min(λ, K). Both results allow
+  unbounded λ. Suppose two independent processes almost surely have finitely many points on the
+  horizon. Superposing the first with the second restricted to a measurable set D of times and
+  marks gives intensity λ + 1_D λ'. Bounded intensity and a finite reference measure give finite
+  count moments of every natural order under a finite outcome measure. With bounded predictable
+  jumps and drift on a probability space, Dynkin's formula holds for C¹ functions whose derivative
+  has polynomial growth.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -1232,9 +1233,12 @@ main_results:
   informal: 'Let K : ℝ → ℂ be differentiable with derivative K'', both in L¹ ∩ L². Then the Fourier
     transform 𝓕K(ξ) = ∫ K(x) exp(-2πi x ξ) dx is integrable and
     (∫ |𝓕K|)² ≤ (∫ |K|²)^{1/2} (∫ |K''|²)^{1/2}.'
-  source_ref: 'F. Carlson, Une inégalité, Ark. Mat. Astr. Fysik 25B (1934), no. 1, 1–5;
-    G. H. Hardy, A note on two inequalities, J. London Math. Soc. 11 (1936), 167–170,
-    doi:10.1112/jlms/s1-11.3.167. The Lean statement is the Fourier form on the whole line.'
+  source_ref: 'A. Beurling, Sur les intégrales de Fourier absolument convergentes et leur application
+    à une transformation fonctionnelle, Neuvième Congrès des Mathématiciens Scandinaves,
+    Helsinki (1938), published 1939, 199–210. The Lean estimate uses Mathlib''s Fourier convention.
+    For the underlying inequality, see F. Carlson, Une inégalité, Ark. Mat. Astr. Fysik 25B (1934),
+    no. 1, 1–5, and G. H. Hardy, A note on two inequalities, J. London Math. Soc. 11 (1936),
+    167–170, doi:10.1112/jlms/s1-11.3.167.'
 - declaration: MeasureTheory.exists_symm_step_kernel_of_bounds
   informal: 'Let ρ be a finite measure with partitions into finitely many cells of arbitrarily small
     mass, and f a symmetric measurable kernel with |f| ≤ M, ∬ f² = v > 0, ∫ f(x, y)² ρ(dy) ≤ r for
@@ -1259,10 +1263,11 @@ main_results:
     uniform variables u_n and keep the points with
     u_n λ(T_n, Z_n) ≤ K. The points that are kept, in increasing order, have the intensity min(λ, K).
     The intensity λ need not be bounded or integrable.'
-  source_ref: 'P. A. W. Lewis, G. S. Shedler, Simulation of nonhomogeneous Poisson processes by thinning, Naval
-    Res. Logist. Quart. 26 (1979), 403–413, doi:10.1002/nav.3800260304; Y. Ogata, On Lewis''
-    simulation method for point processes, IEEE Trans. Inform. Theory 27 (1981), 23–31,
-    doi:10.1109/TIT.1981.1056305.'
+  source_ref: 'Background on simulation by thinning: P. A. W. Lewis and G. S. Shedler,
+    Simulation of nonhomogeneous Poisson processes by thinning, Naval Res. Logist. Quart. 26
+    (1979), 403–413, doi:10.1002/nav.3800260304, and Y. Ogata, On Lewis'' simulation method for
+    point processes, IEEE Trans. Inform. Theory 27 (1981), 23–31, doi:10.1109/TIT.1981.1056305.
+    The Lean variant caps the intensity of an existing marked process.'
 - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.super
   informal: 'Let two independent processes have predictable intensities λ and λ'' on [0, τ] with respect
     to the same s-finite ν, and almost surely finitely many points on [0, τ]. The points of the first
@@ -1273,8 +1278,8 @@ main_results:
     Springer 1981, doi:10.1007/978-1-4684-9477-8, Chapter II. The restriction of the second process
     to D is an addition of the Lean statement.'
 - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.lintegral_pointCount_pow_ne_top
-  informal: 'On a probability space, if the predictable intensity satisfies λ ≤ C relative to a
-    finite reference measure ν, then the point count on [0, τ] has finite moments of every
+  informal: 'On a finite measure space, if the predictable intensity satisfies λ ≤ C relative
+    to a finite reference measure ν, then the point count on [0, τ] has finite moments of every
     natural order.'
   source_ref: 'The proof applies the identity that defines the intensity to powers of the number of earlier
     points. For this identity, see P. Brémaud, Point Processes and Queues, Springer 1981,

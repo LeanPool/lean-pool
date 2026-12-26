@@ -65,6 +65,19 @@ theorem measurable_predictableMark_map {φ : Ω → Ω'} (hφ : ∀ t, Measurabl
   exact (h1.comp measurable_fst).prodMk (hψ.comp
     (((measurable_fst_predictable 𝓕).comp measurable_fst).prodMk measurable_snd))
 
+/-- Predictability of a test function and intensity gives joint measurability of their
+product in the compensator's integration coordinates. -/
+theorem measurable_compensator_integrand {G : (ℝ≥0∞ × Ω) × E → ℝ≥0∞}
+    {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} (hG : Measurable[predictableMark 𝓕] G)
+    (hl : Measurable[predictableMark 𝓕] lam) :
+    Measurable fun r : Ω × (ℝ × E) => G ((ENNReal.ofReal r.2.1, r.1), r.2.2) *
+      lam ((ENNReal.ofReal r.2.1, r.1), r.2.2) := by
+  have mq : Measurable fun r : Ω × (ℝ × E) => ((ENNReal.ofReal r.2.1, r.1), r.2.2) :=
+    ((ENNReal.measurable_ofReal.comp measurable_snd.fst).prodMk measurable_fst).prodMk
+      measurable_snd.snd
+  exact ((hG.mono (predictableMark_le _) le_rfl).comp mq).mul
+    ((hl.mono (predictableMark_le _) le_rfl).comp mq).coe_nnreal_ennreal
+
 end Maps
 
 namespace HasPredictableIntensity
@@ -78,12 +91,8 @@ outcome. -/
 theorem measurable_lintegral_mul [SFinite ν] (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
     {G : (ℝ≥0∞ × Ω) × E → ℝ≥0∞} (hG : Measurable[predictableMark 𝓕] G) :
     Measurable fun ω => ∫⁻ q, G ((ENNReal.ofReal q.1, ω), q.2) *
-      lam ((ENNReal.ofReal q.1, ω), q.2) ∂((volume.restrict (Ioc 0 τ)).prod ν) := by
-  have mq : Measurable fun r : Ω × (ℝ × E) => ((ENNReal.ofReal r.2.1, r.1), r.2.2) :=
-    ((ENNReal.measurable_ofReal.comp measurable_snd.fst).prodMk measurable_fst).prodMk
-      measurable_snd.snd
-  exact Measurable.lintegral_prod_right' (((hG.mono (predictableMark_le _) le_rfl).comp mq).mul
-    ((H.measurable_intensity.mono (predictableMark_le _) le_rfl).comp mq).coe_nnreal_ennreal)
+      lam ((ENNReal.ofReal q.1, ω), q.2) ∂((volume.restrict (Ioc 0 τ)).prod ν) :=
+  (measurable_compensator_integrand hG H.measurable_intensity).lintegral_prod_right'
 
 /-- The sum of a predictable function over the points up to `τ` is measurable. -/
 theorem measurable_tsum (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
@@ -113,12 +122,8 @@ theorem of_resampling [SFinite P] [SFinite ν] (H : HasPredictableIntensity P �
       (fun w => H.pos n _) (fun t => hφ t (H.measurableSet_le n t))
       (fun t A ht hA => hφ t (H.measurableSet_mark n t A ht hA)) hG ENNReal.ofReal_ne_top
   have mR : Measurable fun w : Ω' => ∫⁻ q, G ((ENNReal.ofReal q.1, w), q.2) *
-      lam ((ENNReal.ofReal q.1, φ w), q.2) ∂((volume.restrict (Ioc 0 τ)).prod ν) := by
-    have mq : Measurable fun r : Ω' × (ℝ × E) => ((ENNReal.ofReal r.2.1, r.1), r.2.2) :=
-      ((ENNReal.measurable_ofReal.comp measurable_snd.fst).prodMk measurable_fst).prodMk
-        measurable_snd.snd
-    exact Measurable.lintegral_prod_right' (((hG.mono (predictableMark_le _) le_rfl).comp mq).mul
-      ((hl.mono (predictableMark_le _) le_rfl).comp mq).coe_nnreal_ennreal)
+      lam ((ENNReal.ofReal q.1, φ w), q.2) ∂((volume.restrict (Ioc 0 τ)).prod ν) :=
+    (measurable_compensator_integrand hG hl).lintegral_prod_right'
   have key : ∀ f : Ω' → ℝ≥0∞, Measurable f →
       ∫⁻ w, f w ∂Q = ∫⁻ w, ∫⁻ x, f (R w x) ∂P ∂Q := fun f hf =>
     (hQ.lintegral_comp hf).symm.trans (lintegral_prod _ (hf.comp hQ.measurable).aemeasurable)

@@ -6,7 +6,6 @@ Authors: Michel Hua
 module
 
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessDynkin
-import LeanPool.StochasticAnalysisToolkit.JumpPathCalculus
 import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
@@ -40,13 +39,6 @@ noncomputable def pointCount (T : ℕ → Ω → ℝ≥0∞) (τ : ℝ) (ω : Ω
 
 theorem one_le_pointCount (T : ℕ → Ω → ℝ≥0∞) (τ : ℝ) (ω : Ω) : 1 ≤ pointCount T τ ω :=
   le_self_add
-
-theorem tsum_ite_eq_sum_range {W : Type*} [AddCommMonoid W] [TopologicalSpace W] {T : ℕ → ℝ≥0∞}
-    {a : ℝ≥0∞} {N : ℕ} (hN : ∀ n, T n ≤ a ↔ n < N) (u : ℕ → W) :
-    ∑' n, (if T n ≤ a then u n else 0) = ∑ n ∈ Finset.range N, u n := by
-  rw [tsum_eq_sum (s := Finset.range N) fun n hn => ite_eq_right fun h =>
-    hn (Finset.mem_range.2 ((hN n).1 h))]
-  exact Finset.sum_congr rfl fun n hn => ite_eq_left ((hN n).2 (Finset.mem_range.1 hn))
 
 theorem pointCount_eq {T : ℕ → Ω → ℝ≥0∞} {τ : ℝ} {ω : Ω} {N : ℕ}
     (hN : ∀ n, T n ω ≤ ENNReal.ofReal τ ↔ n < N) : pointCount T τ ω = (N + 1 : ℕ) := by
@@ -86,19 +78,21 @@ theorem succ_pow_le_sum (p N : ℕ) :
 
 namespace HasPredictableIntensity
 
-variable {P : Measure Ω} [IsProbabilityMeasure P] {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞}
+section CountMoments
+
+variable {P : Measure Ω} [IsFiniteMeasure P] {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞}
   {Z : ℕ → Ω → E} {ν : Measure E} [IsFiniteMeasure ν] {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ}
   (H : HasPredictableIntensity P 𝓕 T Z ν lam τ) {C : ℝ≥0} (hC : ∀ x, lam x ≤ C)
 
 include H
 
-omit [IsProbabilityMeasure P] [IsFiniteMeasure ν] in
+omit [IsFiniteMeasure P] [IsFiniteMeasure ν] in
 theorem measurable_pointCount : Measurable (pointCount T τ) :=
   measurable_const.add <| Measurable.tsum fun n =>
     H.measurable_term (j := fun _ => (1 : ℝ≥0∞))
       (@measurable_const _ _ _ (predictableMark 𝓕) _) n ENNReal.ofReal_ne_top
 
-omit [IsProbabilityMeasure P] [IsFiniteMeasure ν] in
+omit [IsFiniteMeasure P] [IsFiniteMeasure ν] in
 /-- The number of points strictly before the current time is predictable. -/
 theorem measurable_countBefore : Measurable[𝓕.predictable] fun p : ℝ≥0∞ × Ω =>
     1 + ∑' n, (if T n p.2 < p.1 then (1 : ℝ≥0∞) else 0) := by
@@ -115,8 +109,9 @@ theorem lintegral_intensity_ne_top : ∫⁻ ω, ∫⁻ q, lam ((ENNReal.ofReal q
   refine ne_top_of_le_ne_top (b := ∫⁻ _ : Ω, ∫⁻ _ : ℝ × E, (C : ℝ≥0∞)
     ∂((volume.restrict (Ioc 0 τ)).prod ν) ∂P) ?_
     (lintegral_mono fun ω => lintegral_mono fun q => ENNReal.coe_le_coe.2 (hC _))
-  simp only [lintegral_const, measure_univ, mul_one]
-  exact ENNReal.mul_ne_top ENNReal.coe_ne_top (measure_ne_top _ _)
+  simp only [lintegral_const]
+  exact ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.coe_ne_top (measure_ne_top _ _))
+    (measure_ne_top _ _)
 
 theorem ae_count : ∀ᵐ ω ∂P, ∃ N : ℕ, ∀ n, T n ω ≤ ENNReal.ofReal τ ↔ n < N :=
   H.ae_exists_count (lintegral_intensity_ne_top hC)
@@ -185,44 +180,18 @@ theorem integrable_pointCount_pow (p : ℕ) :
     ((measurable_pointCount H).pow_const p).aemeasurable (lintegral_pointCount_pow_ne_top H hC p)
   simpa only [ENNReal.toReal_pow] using h
 
+end CountMoments
+
 section Growth
+
+variable {P : Measure Ω} [IsProbabilityMeasure P] {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞}
+  {Z : ℕ → Ω → E} {ν : Measure E} [IsFiniteMeasure ν] {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ}
+  (H : HasPredictableIntensity P 𝓕 T Z ν lam τ) {C : ℝ≥0} (hC : ∀ x, lam x ≤ C)
+
+include H hC
 
 variable [NormedAddCommGroup V] [NormedSpace ℝ V]
   {c : (ℝ≥0∞ × Ω) × E → V} {β : ℝ≥0∞ × Ω → V} {c₀ b₀ : ℝ}
-
-omit [MeasurableSpace E] H [IsProbabilityMeasure P] [IsFiniteMeasure ν] hC in
-/-- The state before the points, on a path with `N` points. -/
-theorem leftPath_eq {ω : Ω} {N : ℕ} (hN : ∀ n, T n ω ≤ ENNReal.ofReal τ ↔ n < N) (x₀ : V) {s : ℝ}
-    (h0 : 0 ≤ s) (hs : s ≤ τ) : leftPath T Z c β x₀ (ENNReal.ofReal s, ω) =
-      x₀ + ∑ i ∈ Finset.range N, (if (T i ω).toReal < s then c ((T i ω, ω), Z i ω) else 0) +
-      ∫ r in 0..s, β (ENNReal.ofReal r, ω) := by
-  have hcut : ∫ r in Ioi 0, (if ENNReal.ofReal r < ENNReal.ofReal s then β (ENNReal.ofReal r, ω)
-      else 0) = ∫ r in 0..s, β (ENNReal.ofReal r, ω) := by
-    have hD : MeasurableSet {r : ℝ | ENNReal.ofReal r < ENNReal.ofReal s} :=
-      measurableSet_lt ENNReal.measurable_ofReal measurable_const
-    have e : (fun r => if ENNReal.ofReal r < ENNReal.ofReal s then β (ENNReal.ofReal r, ω) else 0) =
-        {r : ℝ | ENNReal.ofReal r < ENNReal.ofReal s}.indicator
-          fun r => β (ENNReal.ofReal r, ω) := by
-      funext r
-      simp [indicator]
-    rw [e, integral_indicator hD, Measure.restrict_restrict hD,
-      intervalIntegral.integral_of_le h0, integral_Ioc_eq_integral_Ioo]
-    congr 2
-    ext r
-    simp only [mem_inter_iff, mem_ofPred_eq, mem_Ioi, mem_Ioo]
-    exact ⟨fun h => ⟨h.2, (ENNReal.ofReal_lt_ofReal_iff_of_nonneg h.2.le).1 h.1⟩,
-      fun h => ⟨(ENNReal.ofReal_lt_ofReal_iff_of_nonneg h.1.le).2 h.2, h.1⟩⟩
-  simp only [leftPath]
-  rw [hcut]
-  congr 2
-  rw [tsum_eq_sum (s := Finset.range N) fun n hn => ite_eq_right fun h =>
-    hn (Finset.mem_range.2 ((hN n).1 (h.le.trans (ENNReal.ofReal_le_ofReal hs))))]
-  refine Finset.sum_congr rfl fun n hn => ?_
-  have hn : T n ω ≠ ⊤ :=
-    ne_top_of_le_ne_top ENNReal.ofReal_ne_top ((hN n).2 (Finset.mem_range.1 hn))
-  have : T n ω < ENNReal.ofReal s ↔ (T n ω).toReal < s := by
-    rw [← ENNReal.ofReal_lt_ofReal_iff_of_nonneg ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hn]
-  simp only [this]
 
 omit [MeasurableSpace E] H [IsProbabilityMeasure P] [IsFiniteMeasure ν] hC in
 private theorem norm_path_le (hc₀ : ∀ x, ‖c x‖ ≤ c₀) (hb₀ : ∀ x, ‖β x‖ ≤ b₀) (hc0 : 0 ≤ c₀)
@@ -400,33 +369,7 @@ theorem integral_apply_path_of_growth (hτ : 0 ≤ τ) (x₀ : V) {f : V → ℝ
       rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hτ]
       exact (integrable_const b₀).mono' (mβ.comp measurable_prodMk_left).aestronglyMeasurable
         (.of_forall fun s => hb₀ _)
-    have hTN : ∀ n < N, T n ω ≤ ENNReal.ofReal τ := fun n hn => (hN n).2 hn
-    have hTtop : ∀ n < N, T n ω ≠ ⊤ := fun n hn =>
-      ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hTN n hn)
-    have hct : ∀ n < N, ENNReal.ofReal (T n ω).toReal = T n ω := fun n hn =>
-      ENNReal.ofReal_toReal (hTtop n hn)
-    have htτ : ∀ n < N, (T n ω).toReal ≤ τ := fun n hn =>
-      ENNReal.toReal_le_of_le_ofReal hτ (hTN n hn)
-    obtain ⟨-, hform⟩ := apply_eq_add_sum_jump_add_integral isOpen_univ (fun y _ => hf y)
-      hf'.continuousOn hb hτ x₀ (fun n => (T n ω).toReal) (fun n => c ((T n ω, ω), Z n ω)) N
-      (fun n _ => ENNReal.toReal_nonneg) htτ (fun i k hik hk =>
-        (ENNReal.toReal_lt_toReal (hTtop i (hik.trans hk)) (hTtop k hk)).2
-          (H.time_lt hik (hTtop k hk)))
-      (x := fun s => x₀ + ∑ i ∈ Finset.range N,
-        (if (T i ω).toReal < s then c ((T i ω, ω), Z i ω) else 0) +
-          ∫ r in 0..s, β (ENNReal.ofReal r, ω)) (fun _ _ => rfl)
-      (fun _ _ => mem_univ _) fun _ _ => mem_univ _
-    rw [pathAt, tsum_ite_eq_sum_range hN, tsum_ite_eq_sum_range hN, hform, add_right_comm]
-    congr 1
-    · congr 1
-      refine intervalIntegral.integral_congr fun s hs => ?_
-      rw [uIcc_of_le hτ] at hs
-      simp only [leftPath_eq hN x₀ hs.1 hs.2]
-    · refine Finset.sum_congr rfl fun n hn => ?_
-      have hn := Finset.mem_range.1 hn
-      have := leftPath_eq (c := c) (β := β) (Z := Z) hN x₀ ENNReal.toReal_nonneg (htτ n hn)
-      rw [hct n hn] at this
-      simp only [g, this]
+    simpa only [g] using H.apply_pathAt_eq_add_integral_add_tsum hτ hN hb x₀ hf hf'
   have i1 := (integrable_const (μ := P) (f x₀)).add iD'
   refine ⟨(i1.add g1).congr ?_, iD, g2, ?_⟩
   · filter_upwards [hpath] with ω hω
