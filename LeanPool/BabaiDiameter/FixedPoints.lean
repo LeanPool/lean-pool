@@ -1495,7 +1495,7 @@ lemma threshold {n r : ℝ} (hn : 1 < n) (h : beta r * log n ≤ 3 / 5) :
   have h₁ : 7 / 10 ≤ exp (log n * -beta r / 2) := le_trans
     (by linarith only [h]) (Real.add_one_le_exp _)
   have h₂ := pow_le_pow_left₀ (by norm_num) h₁ 2
-  rw [← exp_nat_mul] at h₂
+  rw [← exp_natCast_mul] at h₂
   push_cast at h₂
   rw [show 2 * (log n * -beta r / 2) = log n * -beta r by ring] at h₂
   linarith only [mul_le_mul_of_nonneg_left h₂ hn'.le]
@@ -1655,7 +1655,7 @@ lemma separated (hs : ∀ g ∈ S, g⁻¹ ∈ S) (hsmall : ¬Small S (30 * W))
     intro g hg hg'
     by_contra! h
     refine hsmall ⟨g, ball_mono (by omega) hg, hg',?_⟩
-    have he : g.support = univ.filter (fun v => g v ≠ v) := by ext; simp
+    have he : g.supportFinset = univ.filter (fun v => g v ≠ v) := by ext; simp
     rw [he]
     exact h
   refine le_trans (card_le_card (t := {x}) ?_) (card_singleton x).le
@@ -2630,10 +2630,10 @@ theorem model (h : Frame S) (ha : a ∈ ball S W) (hm : a ≠ 1)
     (hsm : ¬ Small S (30 * W)) (hk : mark (Fintype.card V) ≤ k)
     (hp : Precise p k) (hs : p.Supported S W) (P : Tuple V 0) :
     ∃ w : Witness S W P, w.κ = conjugates p a := by
-  have hf : 51 * Fintype.card V < 100 * a.support.card :=
+  have hf : 51 * Fintype.card V < 100 * a.supportFinset.card :=
     lt_of_not_ge fun ht => hsm ⟨a, ball_mono (by omega) ha, hm, ht⟩
   have h₁ (σ : Prob V) (g : Perm V) (hg : (conjugates σ a).w g ≠ 0) :
-      fixes P g ∧ g.support.card = a.support.card := by
+      fixes P g ∧ g.supportFinset.card = a.supportFinset.card := by
     obtain ⟨z, _, rfl⟩ := conj_support hg
     exact ⟨fun j => Fin.elim0 j, conjugate_size z a⟩
   have hs' : (conjugates p a).Supported S (4 * W) := by
@@ -2647,7 +2647,7 @@ theorem model (h : Frame S) (ha : a ∈ ball S W) (hm : a ≠ 1)
     obtain ⟨ht, hc⟩ := precision_price ((by decide : 0 < 9).trans_le h.nine_le)
       h.large hU hk
     exact (local_conjugates hp a U ht f hF hb).trans hc
-  exact ⟨⟨conjugates p a, conjugates (Prob.unif V) a, a.support.card, hf, hs',
+  exact ⟨⟨conjugates p a, conjugates (Prob.unif V) a, a.supportFinset.card, hf, hs',
     h₁ _, h₁ _, fun t _ g => conj_invariant a t g, h₂⟩, rfl⟩
 
 end
@@ -2751,9 +2751,9 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {W b q : ℕ}
   {S : Finset (Perm V)} {a : Perm V}
 
-lemma fixed_formula (a : Perm V) : fixed a = Fintype.card V - a.support.card := by
-  have he : univ.filter (fun x => a x = x) = a.supportᶜ := by
-    ext x; simp [Perm.mem_support]
+lemma fixed_formula (a : Perm V) : fixed a = Fintype.card V - a.supportFinset.card := by
+  have he : univ.filter (fun x => a x = x) = a.supportFinsetᶜ := by
+    ext x; simp [Perm.mem_supportFinset_iff]
   rw [fixed, he, card_compl]
 
 lemma fixed_conjugate (g a : Perm V) : fixed (g * a * g⁻¹) = fixed a := by

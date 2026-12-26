@@ -8,6 +8,8 @@ module
 public import LeanPool.BabaiDiameter.PrefixMixing
 public import Mathlib.Analysis.Complex.ExponentialBounds
 
+import Mathlib.Data.Fintype.CardEmbedding
+
 /-!
 # Restriction of the uniformly relabelled field to the complement
 
@@ -773,7 +775,7 @@ theorem rate_log_bound (n m s : ℕ) (T A : ℝ) (hlog : 1 ≤ Real.log (n : ℝ
     (n : ℝ) ^ ((m : ℝ) - T) + (4 / 5 : ℝ) ^ s + Real.exp (-100 * A) ≤
       Real.exp (-(s : ℝ) / 20) ^ 2 := by
   have hc : (4 / 5 : ℝ) ^ s ≤ Real.exp (-(s : ℝ) / 8) := by
-    rw [show -(s : ℝ) / 8 = (s : ℝ) * (-1 / 8) by ring, Real.exp_nat_mul]
+    rw [show -(s : ℝ) / 8 = (s : ℝ) * (-1 / 8) by ring, Real.exp_natCast_mul]
     apply pow_le_pow_left₀ (by norm_num)
     exact le_trans (by norm_num) (Real.add_one_le_exp (-1 / 8))
   rw [sq, ← Real.exp_add, show -(s : ℝ) / 20 + -(s : ℝ) / 20 = -(s : ℝ) / 10 by ring]
@@ -807,7 +809,7 @@ theorem beta_bound (m i d : ℕ) (A : ℝ) (hm : 0 < m) (hd : m ≤ 4 * (d + 1))
   apply (sq_le_sq₀ (beta_nonneg _ _ _) (Real.exp_pos _).le).mp
   rw [beta_sq]
   refine le_trans (pow_le_pow_left₀ (le_max_right _ _) hx (m-i)) ?_
-  rw [← Real.exp_nat_mul, sq, ← Real.exp_add, Real.exp_le_exp]
+  rw [← Real.exp_natCast_mul, sq, ← Real.exp_add, Real.exp_le_exp]
   linarith
 
 /-- The direct L² estimate before removing exceptional prefixes. -/
@@ -825,7 +827,7 @@ theorem error_sq (n m i D s : ℕ) (A : ℝ) (hn : 0 < n)
     _ ≤ _ := by rw [← Real.exp_add, Real.exp_le_exp]; linarith
   have hx := max_le hξ (beta_bound m i _ A hm hd hgap)
   have he : (n : ℝ) ^ s = Real.exp ((s : ℝ) * Real.log n) := by
-    rw [Real.exp_nat_mul, Real.exp_log (by positivity)]
+    rw [Real.exp_natCast_mul, Real.exp_log (by positivity)]
   refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀
     (le_trans (beta_nonneg _ _ _) (le_max_right _ _)) hx 2) (by positivity)).trans ?_
   rw [he, sq, sq, ← Real.exp_add, ← Real.exp_add, ← Real.exp_add, Real.exp_le_exp]
@@ -854,11 +856,11 @@ theorem walk_bound (n s q : ℕ) (A : ℝ) (hn : 0 < n)
       Real.exp (-(s : ℝ) / 20) ^ q * Real.sqrt ((n : ℝ) ^ s) ≤ Real.exp (-50 * A) := by
   have hroot : Real.sqrt ((n : ℝ) ^ s) = Real.exp ((s : ℝ) * Real.log n / 2) := by
     have he : (n : ℝ) ^ s = Real.exp ((s : ℝ) * Real.log n / 2) ^ 2 := by
-      rw [sq, ← Real.exp_add, add_halves, Real.exp_nat_mul, Real.exp_log (by positivity)]
+      rw [sq, ← Real.exp_add, add_halves, Real.exp_natCast_mul, Real.exp_log (by positivity)]
     rw [he, Real.sqrt_sq (Real.exp_pos _).le]
   have hw : Real.exp (-(s : ℝ) / 20) ^ q * Real.sqrt ((n : ℝ) ^ s) ≤
       Real.exp (-100 * A) := by
-    rw [hroot, ← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]
+    rw [hroot, ← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
     linarith [mul_le_mul_of_nonneg_left hq (show 0 ≤ (s : ℝ) by positivity)]
   have hq1 : (q : ℝ) + 1 ≤ Real.exp (50 * A) := calc
     _ ≤ (25 * A + 1) ^ 2 := by
@@ -2472,7 +2474,7 @@ theorem err_bound (t : ℕ) (A : ℝ) (D b : ℕ) (ht : 1 ≤ t) (hD : 5 * A ≤
         mul_le_mul (factor_le t) hsum
           (add_nonneg (err_nonneg _ _ _ _) (Real.exp_pos _).le) (by positivity)
       _ ≤ _ := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add, Real.exp_le_exp]
+        rw [← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add, Real.exp_le_exp]
         unfold X
         push_cast
         linarith
@@ -2487,7 +2489,7 @@ theorem amplify (t : ℕ) (A : ℝ) (D b l J : ℕ) (ht : 1 ≤ t) (hA : 1 ≤ A
     (hD : 5 * A ≤ D) (hb : (b : ℝ) * t ≤ 2 * A) (hl : (J : ℝ) ≤ 2 * (l * A)) :
     (err t A D b) ^ l ≤ Real.exp (-10 * J) := by
   refine (pow_le_pow_left₀ (err_nonneg _ _ _ _) (err_small t A D b ht hA hD hb) l).trans ?_
-  rw [← Real.exp_nat_mul, Real.exp_le_exp]
+  rw [← Real.exp_natCast_mul, Real.exp_le_exp]
   linarith
 
 /-- The least number of blocks needed to reach J. -/
@@ -4214,7 +4216,7 @@ lemma tiny_exp {x A : ℝ} (ha : 0 < A) (hx : x ≤ -A) :
 
 lemma pow_half (a : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1 / 2) (t : ℕ) :
     a ^ t ≤ exp ((t : ℝ) * (-1 / 2)) := by
-  rw [exp_nat_mul]
+  rw [exp_natCast_mul]
   exact pow_le_pow_left₀ ha (by linarith only [ha', add_one_le_exp (-1 / 2)]) _
 
 lemma fixed_le {n F : ℝ} (hn : 0 < n) (hL : 100000000 ≤ log n)

@@ -2447,7 +2447,7 @@ theorem card_inside (H : Finset V) (i : ℕ) : (inside H i).card = H.card.descFa
     · intro h
       exact ⟨⟨fun j => ⟨P j, h j⟩, fun _ _ hh => P.injective (congrArg Subtype.val hh)⟩, rfl⟩
     rintro ⟨Q, rfl⟩ j
-    exact (Q j).2
+    exact (Q j).property
   rw [he, card_image_of_injective _ hf, card_univ, WordBall.label_card, Fintype.card_coe]
 
 theorem gate_sum (H : Finset V) (hi : i ≤ Fintype.card V) :

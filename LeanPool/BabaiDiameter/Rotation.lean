@@ -692,7 +692,7 @@ lemma pow_rest (hu : a u = u) (hv : a v = v) (j : ℕ) {z : X}
     fun h => hz.2 ((a ^ j).injective (h.trans (pow_at hv j).symm))⟩
 
 lemma agreements (a : Perm X) (U : Finset X)
-    (hb : ∀ j : ℕ, 1 ≤ j → ((a ^ j).supportᶜ).card ≤ j * m)
+    (hb : ∀ j : ℕ, 1 ≤ j → ((a ^ j).supportFinsetᶜ).card ≤ j * m)
     (r s : Fin (k + 1)) (h : r ≠ s) :
     (U.filter fun x => (a ^ r.val) x = (a ^ s.val) x).card ≤ k * m := by
   have lower (i j : ℕ) (hi : i < j) (hj : j ≤ k) :
@@ -701,7 +701,7 @@ lemma agreements (a : Perm X) (U : Finset X)
       (Nat.mul_le_mul_right _ (by omega)))
     intro x hx
     obtain ⟨_, he⟩ := mem_filter.mp hx
-    refine mem_compl.mpr (Perm.notMem_support.mpr ((a ^ i).injective ?_))
+    refine mem_compl.mpr (Perm.notMem_supportFinset_iff.mpr ((a ^ i).injective ?_))
     rw [← Perm.mul_apply,← pow_add, Nat.add_sub_of_le hi.le, he]
   rcases lt_or_gt_of_ne h with hh|hh
   · exact lower _ _ hh (by omega)
@@ -716,7 +716,7 @@ lemma agreements (a : Perm X) (U : Finset X)
 theorem Sample.corr (s : Sample U Y ε w) (he : 0 ≤ ε) (he' : ε ≤ 1)
     (hn : 1 < (Y.card : ℝ)) (hcard : U.card = Y.card)
     (ha : ∀ j : ℕ, ∀ z ∈ U, (a ^ j) z ∈ U)
-    (hb : ∀ j : ℕ, 1 ≤ j → ((a ^ j).supportᶜ).card ≤ j * m)
+    (hb : ∀ j : ℕ, 1 ≤ j → ((a ^ j).supportFinsetᶜ).card ≤ j * m)
     (f : X → ℝ) (hf : ∑ z ∈ Y, f z = 0) (r t : Fin (k + 1)) :
     avg w (fun g => ∑ z ∈ U, f (g ((a ^ r.val) z)) * f (g ((a ^ t.val) z))) ≤
       ((if r = t then 1 else (k : ℝ) * m / Y.card) + 2 * ε) * energy Y f := by
@@ -763,7 +763,7 @@ def Escapes (A : Finset (Perm X)) (a : Perm X) (m : ℕ) (x : X)
     (C B : Finset X) (W : ℕ) : Prop :=
   ∀ Z : Finset X, Z.card ≤ 3 → Disjoint Z B → Disjoint Z C →
     ∃ v ∈ ball A W, v x = x ∧ v ((a ^ m) x) = (a ^ m) x ∧
-      (∀ z ∈ C, v z = z) ∧ ∀ z ∈ Z, v z ∉ (a ^ m).support
+      (∀ z ∈ C, v z = z) ∧ ∀ z ∈ Z, v z ∉ (a ^ m).supportFinset
 
 theorem adjust (hs : ∀ g ∈ A, g⁻¹ ∈ A) (ha : a ∈ ball A W)
     (hc : C.Nonempty) (hC : ∀ z ∈ C, a z = z)
@@ -774,12 +774,12 @@ theorem adjust (hs : ∀ g ∈ A, g⁻¹ ∈ A) (ha : a ∈ ball A W)
     he (T \ C) hu (ht.mono_left sdiff_subset) sdiff_disjoint
   have hp (z : X) (hz : z ∈ C) : orderOf (a.cycleOf z) = 1 := by
     rw [(a.cycleOf_eq_one_iff).mpr (hC z hz), orderOf_one]
-  have hdis : Disjoint (T.map v.toEmbedding) (a ^ m).support := by
+  have hdis : Disjoint (T.map v.toEmbedding) (a ^ m).supportFinset := by
     refine disjoint_left.mpr fun z hz => ?_
     obtain ⟨u, hu, rfl⟩ := mem_map.mp hz
-    change v u ∉ (a ^ m).support
+    change v u ∉ (a ^ m).supportFinset
     by_cases hc' : u ∈ C
-    · rw [vf u hc', Perm.notMem_support, power_fixes, hp u hc']
+    · rw [vf u hc', Perm.notMem_supportFinset_iff, power_fixes, hp u hc']
       exact one_dvd _
     exact ve u (mem_sdiff.mpr ⟨hu, hc'⟩)
   have ht' : (T.map v.toEmbedding \ C).card ≤ 3 := by
@@ -801,7 +801,7 @@ theorem adjust (hs : ∀ g ∈ A, g⁻¹ ∈ A) (ha : a ∈ ball A W)
 /-- The exact output of averaging needed for the tuple argument. The
 forbidden set B includes both endpoints and may omit all points of C. -/
 def Prepared (A : Finset (Perm X)) (a : Perm X) (K d W : ℕ) : Prop :=
-  ∀ m : ℕ, a ^ m ≠ 1 → 100 * (a ^ m).support.card < Fintype.card X →
+  ∀ m : ℕ, a ^ m ≠ 1 → 100 * (a ^ m).supportFinset.card < Fintype.card X →
     ∃ (x : X) (C B : Finset X), (a ^ m) x ≠ x ∧ K ≤ C.card ∧
       (∀ z ∈ C, a z = z) ∧ Disjoint C B ∧ x ∈ B ∧ (a ^ m) x ∈ B ∧
       (3 * B.card) ^ d * (Fintype.card X) ^ 3 < (Fintype.card X - K) ^ d ∧
@@ -890,25 +890,25 @@ theorem extreme_order {X : Type*} [Fintype X] [DecidableEq X]
     | zero => rw [pow_zero] at hr; exact (by omega : n ≤ 1 → False) hr
     | succ e => rw [hh, zero_pow (by omega : e + 1 ≠ 0)] at hr; exact (by omega : n ≤ 0 → False) hr
   obtain ⟨m, _, hm, hv⟩ := small_support_power g (6 * r) (show 2 ≤ n by omega) ho
-  have hsup : (g ^ m).support.card ≤ r * (g ^ m).support.card :=
+  have hsup : (g ^ m).supportFinset.card ≤ r * (g ^ m).supportFinset.card :=
     le_mul_of_one_le_left (Nat.zero_le _) (by omega)
-  have ht : K ^ 2 < n - (g ^ m).support.card := by
-    change 6 * r * (g ^ m).support.card < n at hv
+  have ht : K ^ 2 < n - (g ^ m).supportFinset.card := by
+    change 6 * r * (g ^ m).supportFinset.card < n at hv
     rw [Nat.mul_assoc] at hv
     omega
   obtain ⟨c, _, _, _, U, hk, hU⟩ := equal_periods g m K ht
   obtain ⟨x, hx⟩ : ∃ x, (g ^ m) x ≠ x := by
     by_contra! he
     exact hm (Equiv.ext he)
-  have hx' := Perm.mem_support.mpr hx
-  have hy : (g ^ m) x ∈ (g ^ m).support :=
-    Perm.mem_support.mpr (fun he => hx ((g ^ m).injective he))
-  have hd : Disjoint U (g ^ m).support :=
+  have hx' := Perm.mem_supportFinset_iff.mpr hx
+  have hy : (g ^ m) x ∈ (g ^ m).supportFinset :=
+    Perm.mem_supportFinset_iff.mpr (fun he => hx ((g ^ m).injective he))
+  have hd : Disjoint U (g ^ m).supportFinset :=
     disjoint_left.mpr fun z hz => (hU z hz).1
   have hsize := ratio_of_sparsity (show 2 ≤ n by omega) (show 2 * K ≤ n by omega) hr hv
   have hw : n ^ 3 ≤ R * n ^ 5 := (Nat.pow_le_pow_right (by omega)
     (by decide : 3 ≤ (5 : ℕ))).trans (le_mul_of_one_le_left (Nat.zero_le _) hR)
-  have hmove (T : Finset X) (_ : T.card < K) (hdis : Disjoint T (g ^ m).support)
+  have hmove (T : Finset X) (_ : T.card < K) (hdis : Disjoint T (g ^ m).supportFinset)
       (hT : (T \ U).card ≤ 3) :=
     short_move hg m x (card_pos.mp (by omega : 0 < U.card)) (c := c)
       (fun z hz => (hU z hz).2) hdis hT
@@ -940,32 +940,32 @@ structure Frame (a : Perm X) (K k : ℕ) (T : ℝ) : Prop where
   threshold : 10000 ≤ T
   enough : 10000 * (K : ℝ) * Fintype.card X ≤ T ^ 2
   upper : T ^ 4 ≤ (Fintype.card X : ℝ) ^ 3
-  lower : T ≤ ((a.supportᶜ).card : ℝ)
-  half : 2 * (a.supportᶜ).card ≤ Fintype.card X
-  multiples : ∀ j : ℕ, 1 ≤ j → ((a ^ j).supportᶜ).card ≤ j * (a.supportᶜ).card
+  lower : T ≤ ((a.supportFinsetᶜ).card : ℝ)
+  half : 2 * (a.supportFinsetᶜ).card ≤ Fintype.card X
+  multiples : ∀ j : ℕ, 1 ≤ j → ((a ^ j).supportFinsetᶜ).card ≤ j * (a.supportFinsetᶜ).card
   index : 1 ≤ k
-  window : k ^ 2 * (a.supportᶜ).card ≤ Fintype.card X
-  maximal : Fintype.card X < (k + 1) ^ 2 * (a.supportᶜ).card
+  window : k ^ 2 * (a.supportFinsetᶜ).card ≤ Fintype.card X
+  maximal : Fintype.card X < (k + 1) ^ 2 * (a.supportFinsetᶜ).card
 
 variable {a : Perm X} {K k : ℕ} {T : ℝ} {x y u v : X} {C : Finset X}
 
-/-- The pool given by `((a.supportᶜ).erase u).erase v`. -/
-def pool (a : Perm X) (u v : X) := ((a.supportᶜ).erase u).erase v
+/-- The pool given by `((a.supportFinsetᶜ).erase u).erase v`. -/
+def pool (a : Perm X) (u v : X) := ((a.supportFinsetᶜ).erase u).erase v
 
 lemma pool_sub (a : Perm X) (u v : X) : pool a u v ⊆ rest u v := by
   intro i hi
   obtain ⟨hv, ht⟩ := mem_erase.mp hi
   exact in_rest.mpr ⟨(mem_erase.mp ht).1, hv⟩
 
-lemma pool_fix (a : Perm X) (u v : X) : pool a u v ⊆ a.supportᶜ :=
+lemma pool_fix (a : Perm X) (u v : X) : pool a u v ⊆ a.supportFinsetᶜ :=
   (erase_subset _ _).trans (erase_subset _ _)
 
 namespace Frame
 variable (H : Frame a K k T)
 include H
 
-lemma fixed_pos : 2 ≤ (a.supportᶜ).card := by
-  have h : (2 : ℝ) ≤ (a.supportᶜ).card := by linarith only [H.threshold, H.lower]
+lemma fixed_pos : 2 ≤ (a.supportFinsetᶜ).card := by
+  have h : (2 : ℝ) ≤ (a.supportFinsetᶜ).card := by linarith only [H.threshold, H.lower]
   exact_mod_cast h
 
 lemma endpoints (hx : x ≠ y) :
@@ -975,13 +975,13 @@ lemma endpoints (hx : x ≠ y) :
   have hn' : (100000000 : ℝ) ≤ Fintype.card X := by exact_mod_cast hn
   exact ⟨rfl, by linarith only [hn']⟩
 
-lemma pool_lower (u v : X) : ((a.supportᶜ).card : ℝ) ≤ 2 * (pool a u v).card := by
-  have hc : 4 ≤ (a.supportᶜ).card := by
-    have h : (4 : ℝ) ≤ (a.supportᶜ).card := by linarith only [H.threshold, H.lower]
+lemma pool_lower (u v : X) : ((a.supportFinsetᶜ).card : ℝ) ≤ 2 * (pool a u v).card := by
+  have hc : 4 ≤ (a.supportFinsetᶜ).card := by
+    have h : (4 : ℝ) ≤ (a.supportFinsetᶜ).card := by linarith only [H.threshold, H.lower]
     exact_mod_cast h
-  have hh : (a.supportᶜ).card-1 ≤ ((a.supportᶜ).erase u).card := pred_card_le_card_erase
-  have hi : ((a.supportᶜ).erase u).card-1 ≤ (pool a u v).card := pred_card_le_card_erase
-  exact_mod_cast (show (a.supportᶜ).card ≤ 2 * (pool a u v).card by omega)
+  have hh : (a.supportFinsetᶜ).card-1 ≤ ((a.supportFinsetᶜ).erase u).card := pred_card_le_card_erase
+  have hi : ((a.supportFinsetᶜ).erase u).card-1 ≤ (pool a u v).card := pred_card_le_card_erase
+  exact_mod_cast (show (a.supportFinsetᶜ).card ≤ 2 * (pool a u v).card by omega)
 
 theorem choose (hx : x ≠ y) (s : Perm X → ℝ)
     (hs : Sample (rest u v) (rest x y) (1 / (Fintype.card X : ℝ)) s)
@@ -990,7 +990,7 @@ theorem choose (hx : x ≠ y) (s : Perm X → ℝ)
     (hG : avg s G ≤ 9 / 10 * B) :
     ∃ g : Perm X, s g ≠ 0 ∧ G g ≤ B ∧
       ∃ D ⊆ kept (pool a u v) C g, D.card < C.card ∧ K ≤ D.card ∧
-        ((a.supportᶜ).card : ℝ) * C.card ≤ 4 * Fintype.card X * D.card := by
+        ((a.supportFinsetᶜ).card : ℝ) * C.card ≤ 4 * Fintype.card X * D.card := by
   let U := pool a u v
   let Y := rest x y
   let n := Fintype.card X
@@ -1005,10 +1005,10 @@ theorem choose (hx : x ≠ y) (s : Perm X → ℝ)
   have he : 1 / (n : ℝ) ≤ 1 / 100000 := one_div_le_one_div_of_le (by norm_num)
     (by linarith only [hn])
   have ht : 0 < T := by linarith only [H.threshold]
-  have hm : ((a.supportᶜ).card : ℝ) * C.card ≤ 2 * n * μ := by
+  have hm : ((a.supportFinsetᶜ).card : ℝ) * C.card ≤ 2 * n * μ := by
     have h₁ := mul_le_mul_of_nonneg_right (H.pool_lower u v) (Nat.cast_nonneg (α:=ℝ) C.card)
     have h₂ := mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (card_le_univ Y)) hp
-    change ((a.supportᶜ).card : ℝ) * C.card ≤ 2 * (U.card : ℝ) * C.card at h₁
+    change ((a.supportFinsetᶜ).card : ℝ) * C.card ≤ 2 * (U.card : ℝ) * C.card at h₁
     change (Y.card : ℝ) * μ ≤ n * μ at h₂
     linarith only [h₁, hmu, h₂]
   have hk : 5000 * (K : ℝ) ≤ μ := by
@@ -1039,7 +1039,7 @@ theorem choose (hx : x ≠ y) (s : Perm X → ℝ)
   refine ⟨g, hw, hg'', D, hd,?_,?_,?_⟩
   · exact Nat.cast_lt (α:=ℝ) |>.mp (by linarith only [h₂, hle, hk, hk'])
   · exact Nat.cast_le (α:=ℝ) |>.mp (by linarith only [h₁, hk, hk'])
-  · change ((a.supportᶜ).card : ℝ) * C.card ≤ 4 * (n : ℝ) * D.card
+  · change ((a.supportFinsetᶜ).card : ℝ) * C.card ≤ 4 * (n : ℝ) * D.card
     linarith only [hm, mul_le_mul_of_nonneg_left h₁ hn₀.le]
 
 end Frame
@@ -1293,7 +1293,7 @@ lemma collapse (k : ℕ) (x e E : ℝ) :
 theorem Sample.smear_bound (s : Sample U Y (1 / (n : ℝ)) w) (hn : 100000000 ≤ n)
     (hN : (Y.card : ℝ) = (n : ℝ) - 2) (hcard : U.card = Y.card)
     (ha : ∀ j : ℕ, ∀ z ∈ U, (a ^ j) z ∈ U)
-    (hb : ∀ j : ℕ, 1 ≤ j → ((a ^ j).supportᶜ).card ≤ j * m)
+    (hb : ∀ j : ℕ, 1 ≤ j → ((a ^ j).supportFinsetᶜ).card ≤ j * m)
     (hk : 1 ≤ k) (hm : 1 ≤ m) (h₁ : k ^ 2 * m ≤ n) (h₂ : 2 * m ≤ n)
     (f : X → ℝ) (hf : ∑ z ∈ Y, f z = 0) :
     avg w (fun g => energy Y (smear k a f g)) ≤ 9 / 10 * (rate k * energy Y f) := by
@@ -1343,12 +1343,12 @@ theorem Frame.step (H : Frame a K k T) (s : Hexagon.Ready S) (ha : ShortTurns S 
     (hx : x ≠ y) (hc : C ⊆ rest x y) (ht : T ≤ (C.card : ℝ))
     (f : X → ℝ) (hf : ∑ z ∈ rest x y, f z = 0) :
     ∃ (g : Perm X) (D : Finset X), D ⊆ C ∧ D.card < C.card ∧ K ≤ D.card ∧
-      ((a.supportᶜ).card : ℝ) * C.card ≤ 4 * Fintype.card X * D.card ∧
+      ((a.supportFinsetᶜ).card : ℝ) * C.card ≤ 4 * Fintype.card X * D.card ∧
       g * a * g⁻¹ ∈ ball S W ∧ (∀ z ∈ insert x (insert y D), (g * a * g⁻¹) z = z) ∧
       energy (rest x y) (smear k a f g) ≤ rate k * energy (rest x y) f := by
   obtain ⟨u, hu, v, hv, huv⟩ := one_lt_card.mp H.fixed_pos
-  have hu' := Perm.notMem_support.mp (mem_compl.mp hu)
-  have hv' := Perm.notMem_support.mp (mem_compl.mp hv)
+  have hu' := Perm.notMem_supportFinset_iff.mp (mem_compl.mp hu)
+  have hv' := Perm.notMem_supportFinset_iff.mp (mem_compl.mp hv)
   obtain ⟨w, hs, hw⟩ := sample s huv hx
   have hcard : (rest u v).card = (rest x y).card := by rw [rest_card huv, rest_card hx]
   have h := hs.smear_bound H.degree (H.endpoints hx).1 hcard
@@ -1372,7 +1372,8 @@ theorem Frame.step (H : Frame a K k T) (s : Hexagon.Ready S) (ha : ShortTurns S 
     · rw [← hy']
       exact hfix _ hv'
     obtain ⟨t, ht, rfl⟩ := mem_image.mp (hd hz)
-    exact hfix _ (Perm.notMem_support.mp (mem_compl.mp (pool_fix a u v (mem_filter.mp ht).1)))
+    exact hfix _
+      (Perm.notMem_supportFinset_iff.mp (mem_compl.mp (pool_fix a u v (mem_filter.mp ht).1)))
 
 end HexOrder
 
@@ -1506,10 +1507,10 @@ theorem variance_escape {y : X} (hy : (a ^ m) x = y)
     (hw : ∀ i, 0 ≤ w i) (ht : ∑ i, w i = 1)
     (hg : ∀ i, g i ∈ Subgroup.closure (D : Set (Perm X)))
     (hp : p ≤ 1 / 50)
-    (hv : (∑ z ∈ ({x, y} : Finset X)ᶜ, (load w g (a ^ m).support z - p) ^ 2) ≤ (b : ℝ) / 32) :
+    (hv : (∑ z ∈ ({x, y} : Finset X)ᶜ, (load w g (a ^ m).supportFinset z - p) ^ 2) ≤ (b : ℝ) / 32) :
     ∃ B : Finset X, B.card ≤ b + 2 ∧ Disjoint C B ∧ x ∈ B ∧ y ∈ B ∧
       Escapes A a m x C B (W * (Fintype.card X) ^ 3) := by
-  let E := excess w g (a ^ m).support ({x, y} : Finset X)ᶜ
+  let E := excess w g (a ^ m).supportFinset ({x, y} : Finset X)ᶜ
   let B := insert x (insert y (E \ C))
   have he : E.card ≤ b := excess_bound hp hv
   have hb : B.card ≤ b + 2 := by
@@ -1527,7 +1528,7 @@ theorem variance_escape {y : X} (hy : (a ^ m) x = y)
     · exact h.2 hz
   refine ⟨B, hb, hd, by simp [B], by simp [B],?_⟩
   intro T hT hTB hTC
-  have hl (z : X) (hz : z ∈ T) : load w g (a ^ m).support z ≤ 1 / 5 := by
+  have hl (z : X) (hz : z ∈ T) : load w g (a ^ m).supportFinset z ≤ 1 / 5 := by
     have h := disjoint_left.mp hTB hz
     by_contra! hu
     refine h (mem_insert_of_mem (mem_insert_of_mem (mem_sdiff.mpr ⟨?_, disjoint_left.mp hTC hz⟩)))
@@ -2813,7 +2814,7 @@ theorem cap (H : Limited n R W D w) (hr : 2 ≤ r)
       _ ≤ ∏ _d ∈ T, exp (log n / (8 * r)) :=
         prod_le_prod₀ (fun _ _ => by positivity) fun d h => (he _ (ht h)).2
       _ = exp (log n / 4) := by
-        rw [prod_const, hcard,← exp_nat_mul, Nat.cast_mul, Nat.cast_ofNat]
+        rw [prod_const, hcard,← exp_natCast_mul, Nat.cast_mul, Nat.cast_ofNat]
         congr 1
         field_simp
         ring
@@ -2975,7 +2976,7 @@ theorem large_fixed {X : Type} [Fintype X] [DecidableEq X] (a : Perm X)
     (ht : exp (log (Fintype.card X) / 2) ≤ T)
     (he : T ^ 2 = A * Fintype.card X * log (Fintype.card X))
     (hu : 4 * R * T ≤ Fintype.card X) :
-    ∃ Q : ℕ, 1 ≤ Q ∧ Q ≤ (Fintype.card X) ^ R ∧ T ≤ (((a ^ Q).supportᶜ).card : ℝ) := by
+    ∃ Q : ℕ, 1 ≤ Q ∧ Q ≤ (Fintype.card X) ^ R ∧ T ≤ (((a ^ Q).supportFinsetᶜ).card : ℝ) := by
   let n := Fintype.card X
   have h₀ : 0 < T := (exp_pos _).trans_le ht
   have hn' : 0 < (n : ℝ) := Nat.cast_pos.mpr (by omega)
@@ -3054,14 +3055,14 @@ variable {X : Type} [Fintype X] [DecidableEq X] {S : Finset (Perm X)}
 def stage (a : Perm X) (x y : X) (K : ℕ) (C : Finset X) (f : X → ℝ) : Prop :=
   let n := Fintype.card X
   let E := energy (rest x y) f
-  (C = a.supportᶜ ∧ E ≤ n) ∨ (K ≤ C.card ∧ (E / n) ^ 260 * n ≤ C.card)
+  (C = a.supportFinsetᶜ ∧ E ≤ n) ∨ (K ≤ C.card ∧ (E / n) ^ 260 * n ≤ C.card)
 
 theorem Frame.run (H : Frame a K k T) (s : Hexagon.Ready S) (ha : ShortTurns S W a)
     (hx : x ≠ y) (V : Finset X) (p : ℝ) (C : Finset X) (f : X → ℝ)
-    (hc : C ⊆ rest x y) (hfix : C ⊆ a.supportᶜ)
+    (hc : C ⊆ rest x y) (hfix : C ⊆ a.supportFinsetᶜ)
     (hf : ∑ z ∈ rest x y, f z = 0) (hr : Realized S W x y C V p f)
     (hs : stage a x y K C f) :
-    ∃ D ⊆ a.supportᶜ, K ≤ D.card ∧ ∃ F : X → ℝ, Realized S W x y D V p F ∧
+    ∃ D ⊆ a.supportFinsetᶜ, K ≤ D.card ∧ ∃ F : X → ℝ, Realized S W x y D V p F ∧
       energy (rest x y) F ^ 1040 * Fintype.card X ≤ (Fintype.card X : ℝ) ^ 1040 := by
   have hn : 0 < (Fintype.card X : ℝ) :=
     Nat.cast_pos.mpr (lt_of_lt_of_le (by decide) H.degree)
@@ -3119,7 +3120,7 @@ variable {X : Type*} [Fintype X] [DecidableEq X]
 /-- A law on an arbitrary finite index type, supported on a subgroup
 generated by words in a short ball. Only one scalar second moment enters. -/
 def Averaged (A : Finset (Perm X)) (a : Perm X) (K e W : ℕ) : Prop :=
-  ∀ m : ℕ, a ^ m ≠ 1 → 100 * (a ^ m).support.card < Fintype.card X →
+  ∀ m : ℕ, a ^ m ≠ 1 → 100 * (a ^ m).supportFinset.card < Fintype.card X →
   ∃ (x : X) (C : Finset X) (D : Finset (Perm X)) (b : ℕ) (p : ℝ)
     (I : Type) (_i : Fintype I) (w : I → ℝ) (g : I → Perm X),
     let y := (a ^ m) x
@@ -3129,7 +3130,7 @@ def Averaged (A : Finset (Perm X)) (a : Perm X) (K e W : ℕ) : Prop :=
     (∀ i, 0 ≤ w i) ∧ (∑ i, w i = 1) ∧
     (∀ i, g i ∈ Subgroup.closure (D : Set (Perm X))) ∧
     p ≤ 1 / 50 ∧
-    (∑ z ∈ ({x, y} : Finset X)ᶜ, (load w g (a ^ m).support z - p) ^ 2) ≤ (b : ℝ) / 32 ∧
+    (∑ z ∈ ({x, y} : Finset X)ᶜ, (load w g (a ^ m).supportFinset z - p) ^ 2) ≤ (b : ℝ) / 32 ∧
     (6 * (b + 2)) ^ e * Fintype.card X ≤ (Fintype.card X) ^ e
 
 theorem Averaged.prepared (h : Averaged A a K e W)

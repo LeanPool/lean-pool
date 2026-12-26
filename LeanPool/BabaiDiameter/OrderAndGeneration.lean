@@ -1875,22 +1875,23 @@ theorem period_dvd (h : Perm V) (x : V) : orderOf (h.cycleOf x) ∣ orderOf h :=
 
 /-- All points on a cycle have the same period and the same fixed-point
 status under a given power. -/
-theorem period_class (h : Perm V) (m : ℕ) (x : V) (hx : x ∉ (h ^ m).support) :
+theorem period_class (h : Perm V) (m : ℕ) (x : V) (hx : x ∉ (h ^ m).supportFinset) :
     orderOf (h.cycleOf x) ≤
-      ((((h ^ m).support)ᶜ).filter fun y => orderOf (h.cycleOf y) = orderOf (h.cycleOf x)).card :=
+      ((((h ^ m).supportFinset)ᶜ).filter
+        fun y => orderOf (h.cycleOf y) = orderOf (h.cycleOf x)).card :=
         by
   by_cases he : h x = x
-  · have hmem : x ∈ (((h ^ m).support)ᶜ).filter
+  · have hmem : x ∈ (((h ^ m).supportFinset)ᶜ).filter
         (fun y => orderOf (h.cycleOf y) = orderOf (h.cycleOf x)) :=
       mem_filter.mpr ⟨mem_compl.mpr hx, rfl⟩
     exact le_trans (by rw [(h.cycleOf_eq_one_iff).mpr he, orderOf_one] : orderOf (h.cycleOf x) ≤ 1)
       (card_pos.mpr ⟨x, hmem⟩)
   · refine (h.isCycle_cycleOf he).orderOf.le.trans (card_le_card ?_)
     intro y hy
-    have hy' := (Perm.mem_support_cycleOf_iff.mp hy).1.cycleOf_eq
-    have hd := (power_fixes h x m).mp (Perm.notMem_support.mp hx)
+    have hy' := (Perm.mem_supportFinset_cycleOf_iff.mp hy).1.cycleOf_eq
+    have hd := (power_fixes h x m).mp (Perm.notMem_supportFinset_iff.mp hx)
     have hdy : orderOf (h.cycleOf y) ∣ m := by rw [← hy']; exact hd
-    exact mem_filter.mpr ⟨mem_compl.mpr (Perm.notMem_support.mpr
+    exact mem_filter.mpr ⟨mem_compl.mpr (Perm.notMem_supportFinset_iff.mpr
       ((power_fixes h y m).mpr hdy)), congrArg orderOf hy'.symm⟩
 
 end Seventeen
@@ -1936,7 +1937,7 @@ theorem order_prod_dvd {V : Type*} [Fintype V] {m s : ℕ} (d : V → ℕ)
   have hn : (∏ x, d x) ≠ 0 := prod_ne_zero_iff.mpr fun x _ => hd' x
   rw [← Nat.factorization_le_iff_dvd (pow_ne_zero s hm) hn]
   intro p
-  rw [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul,
+  rw [Nat.factorization_pow, smul_apply, smul_eq_mul,
     Nat.factorization_prod_apply (fun x _ => hd' x)]
   by_cases hz : m.factorization p = 0
   · rw [hz, mul_zero]
@@ -1974,14 +1975,14 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 theorem minimum_support (h : Perm V) (ho : 1 < orderOf h) :
     ∃ m ≤ orderOf h, h ^ m ≠ 1 ∧
-      (orderOf h) ^ (h ^ m).support.card ∣ ∏ x, orderOf (h.cycleOf x) := by
+      (orderOf h) ^ (h ^ m).supportFinset.card ∣ ∏ x, orderOf (h.cycleOf x) := by
   let B := (range (orderOf h + 1)).filter fun i => h ^ i ≠ 1
   have h₁ : h ≠ 1 := by
     intro he
     rw [he, orderOf_one] at ho
     exact lt_irrefl _ ho
   have hb : 1 ∈ B := mem_filter.mpr ⟨mem_range.mpr (by omega), by rwa [pow_one]⟩
-  obtain ⟨m, hm, hmin⟩ := exists_min_image B (fun i => (h ^ i).support.card) ⟨1, hb⟩
+  obtain ⟨m, hm, hmin⟩ := exists_min_image B (fun i => (h ^ i).supportFinset.card) ⟨1, hb⟩
   obtain ⟨hm₀, hm₁⟩ := mem_filter.mp hm
   refine ⟨m, Nat.le_of_lt_succ (mem_range.mp hm₀), hm₁,
     order_prod_dvd _ (by omega) (period_dvd h) ?_⟩
@@ -1992,32 +1993,32 @@ theorem minimum_support (h : Perm V) (ho : 1 < orderOf h) :
     intro hh
     exact hu.not_ge (Nat.le_of_dvd hq (orderOf_dvd_iff_pow_eq_one.mpr hh))
   have hmem : orderOf h / p ∈ B := mem_filter.mpr ⟨mem_range.mpr (by omega), hn⟩
-  have he : (h ^ (orderOf h / p)).support =
+  have he : (h ^ (orderOf h / p)).supportFinset =
       univ.filter (fun x => ¬ orderOf (h.cycleOf x) ∣ orderOf h / p) := by
     ext x
-    simp only [Perm.mem_support, ne_eq, power_fixes, mem_filter, mem_univ, true_and]
+    simp only [Perm.mem_supportFinset_iff, ne_eq, power_fixes, mem_filter, mem_univ, true_and]
   rw [← he]
   exact hmin _ hmem
 
 theorem small_support_power (h : Perm V) (r : ℕ) (hn : 2 ≤ Fintype.card V)
     (ho : (Fintype.card V) ^ r < orderOf h) :
-    ∃ m ≤ orderOf h, h ^ m ≠ 1 ∧ r * (h ^ m).support.card < Fintype.card V := by
+    ∃ m ≤ orderOf h, h ^ m ≠ 1 ∧ r * (h ^ m).supportFinset.card < Fintype.card V := by
   have hn₀ : 0 < Fintype.card V := by omega
   have h₁ : 1 < orderOf h := lt_of_le_of_lt (one_le_pow₀ (by omega : 1 ≤ Fintype.card V) (n :=
     r)) ho
   obtain ⟨m, hm, he, hdiv⟩ := minimum_support h h₁
   have hpos : 0 < ∏ x, orderOf (h.cycleOf x) :=
     prod_pos fun _ _ => orderOf_pos _
-  have hu : (orderOf h) ^ (h ^ m).support.card ≤ (Fintype.card V) ^ Fintype.card V := by
+  have hu : (orderOf h) ^ (h ^ m).supportFinset.card ≤ (Fintype.card V) ^ Fintype.card V := by
     refine le_trans (Nat.le_of_dvd hpos hdiv) ?_
     calc
       _ ≤ ∏ _ : V, Fintype.card V :=
         prod_le_prod (s := univ) (fun x _ => period_le h x)
       _ = _ := by rw [prod_const, card_univ]
   refine ⟨m, hm, he,?_⟩
-  have hs : (h ^ m).support.card ≠ 0 := by
+  have hs : (h ^ m).supportFinset.card ≠ 0 := by
     intro hz
-    exact he (Perm.support_eq_empty_iff.mp (card_eq_zero.mp hz))
+    exact he (Perm.supportFinset_eq_empty_iff.mp (card_eq_zero.mp hz))
   have hl := Nat.pow_lt_pow_left ho hs
   by_contra! hh
   rw [← pow_mul] at hl
@@ -2036,11 +2037,11 @@ open Finset Equiv
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 theorem equal_periods (h : Perm V) (m K : ℕ)
-    (hn : K ^ 2 < Fintype.card V - (h ^ m).support.card) :
+    (hn : K ^ 2 < Fintype.card V - (h ^ m).supportFinset.card) :
     ∃ d : ℕ, 0 < d ∧ d ≤ Fintype.card V ∧ d ∣ m ∧
       ∃ U : Finset V, K < U.card ∧
-        ∀ x ∈ U, x ∉ (h ^ m).support ∧ orderOf (h.cycleOf x) = d := by
-  let T := (h ^ m).supportᶜ
+        ∀ x ∈ U, x ∉ (h ^ m).supportFinset ∧ orderOf (h.cycleOf x) = d := by
+  let T := (h ^ m).supportFinsetᶜ
   let f (x : V) := orderOf (h.cycleOf x)
   let C (d : ℕ) := T.filter fun x => f x = d
   obtain ⟨d, hd⟩ : ∃ d, K < (C d).card := by
@@ -2057,7 +2058,7 @@ theorem equal_periods (h : Perm V) (m K : ℕ)
     exact hn.not_ge (by simpa only [T, card_compl] using hc)
   obtain ⟨x, hx⟩ := card_pos.mp (Nat.zero_le K |>.trans_lt hd)
   obtain ⟨hx', he⟩ := mem_filter.mp hx
-  have hfix := (power_fixes h x m).mp (Perm.notMem_support.mp (mem_compl.mp hx'))
+  have hfix := (power_fixes h x m).mp (Perm.notMem_supportFinset_iff.mp (mem_compl.mp hx'))
   change orderOf (h.cycleOf x) = d at he
   refine ⟨d, he ▸ orderOf_pos _, he ▸ period_le h x, he ▸ hfix, C d, hd,?_⟩
   intro y hy
@@ -2132,11 +2133,11 @@ theorem short_power (h : Perm V) (m : ℕ) (x : V)
 
 theorem short_move (hh : h ∈ ball S R) (m : ℕ) (x : V)
     (hu : U.Nonempty) (hc : ∀ z ∈ U, orderOf (h.cycleOf z) = c)
-    (hs : Disjoint T (h ^ m).support) (ht : (T \ U).card ≤ 3) :
+    (hs : Disjoint T (h ^ m).supportFinset) (ht : (T \ U).card ≤ 3) :
     ∃ b ∈ ball S (R * (Fintype.card V) ^ 5), b x = (h ^ m) x ∧ ∀ z ∈ T, b z = z := by
   obtain ⟨q, hq, hx, hf⟩ := short_power h m x hu hc ht
   exact ⟨h ^ q, ball_mono (Nat.mul_le_mul_left R hq) (word_power hh q), hx,
-    fun z hz => (hf z hz).trans (Perm.notMem_support.mp (disjoint_left.mp hs hz))⟩
+    fun z hz => (hf z hz).trans (Perm.notMem_supportFinset_iff.mp (disjoint_left.mp hs hz))⟩
 
 end Seventeen
 
@@ -3184,9 +3185,10 @@ structure Ready (S : Finset (Perm V)) : Prop where
   degree : 10 ^ 16 ≤ Fintype.card V
   large : 100000000 ≤ log (Fintype.card V)
 
-/-- The existence condition `∃ g ∈ ball S W, g ≠ 1 ∧ 100 * g.support.card ≤ 51 * Fintype.card V`. -/
+/-- The existence condition
+`∃ g ∈ ball S W, g ≠ 1 ∧ 100 * g.supportFinset.card ≤ 51 * Fintype.card V`. -/
 def Small (S : Finset (Perm V)) (W : ℕ) : Prop :=
-  ∃ g ∈ ball S W, g ≠ 1 ∧ 100 * g.support.card ≤ 51 * Fintype.card V
+  ∃ g ∈ ball S W, g ≠ 1 ∧ 100 * g.supportFinset.card ≤ 51 * Fintype.card V
 
 /-- The part of Proposition 6 needed in the final application. -/
 def Volume (H A : ℝ) (n₀ : ℕ) : Prop :=
@@ -3256,7 +3258,7 @@ theorem cap (hs : ∀ g ∈ S, g⁻¹ ∈ S) (hn : 2 ≤ Fintype.card V)
     by_contra! he
     apply h
     refine ⟨g, ball_mono (by omega : 2 * R ≤ 12 * R) hg, hne,?_⟩
-    rwa [show g.support = univ.filter (fun x => g x ≠ x) by ext; simp]
+    rwa [show g.supportFinset = univ.filter (fun x => g x ≠ x) by ext; simp]
   obtain ⟨P⟩ : Nonempty (Tuple V m) := Function.Embedding.nonempty_of_card_le
     (by rw [Fintype.card_fin]; exact hm)
   have hi : Function.Injective (fun a : ↥(ball S R) => onTuple m a.val P) := by
