@@ -19,6 +19,7 @@ public import LeanPool.StochasticAnalysisToolkit.DoleansPredictable
 public import LeanPool.StochasticAnalysisToolkit.DoleansProjection
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
 public import LeanPool.StochasticAnalysisToolkit.FiniteVariation
+public import LeanPool.StochasticAnalysisToolkit.FourierCarlson
 public import LeanPool.StochasticAnalysisToolkit.GaussianDeconvolution
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinCharacterization
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinKolmogorov
@@ -60,6 +61,7 @@ public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessEntropyUnboun
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessEntropyVariational
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessEntropyVariationalGeneral
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessEntropyVariationalUnbounded
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessEnumeration
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessExistence
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessGirsanov
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessGirsanovConstruction
@@ -92,11 +94,14 @@ public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessLevyItoJumps
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessLocalMartingale
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessMarkChange
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessMarkChangeLaw
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessMarking
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessMartingale
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessMoments
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessPiecewise
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessPoissonExponential
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessPoissonThinning
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessPredictable
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessProduct
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessQuasiInvariance
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessRepresentation
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessRepresentationIntegrable
@@ -105,6 +110,7 @@ public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessRepresentatio
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessRepresentationLocal
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessRepresentationOneJump
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessRepresentationSquare
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessSuperposition
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessTimeChangeFiltration
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessTrace
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessUniqueness
@@ -137,6 +143,8 @@ public import LeanPool.StochasticAnalysisToolkit.ProjectionExistence
 public import LeanPool.StochasticAnalysisToolkit.QuantileMarkTransport
 public import LeanPool.StochasticAnalysisToolkit.RioMartingaleMoments
 public import LeanPool.StochasticAnalysisToolkit.SlutskyL2
+public import LeanPool.StochasticAnalysisToolkit.StepKernel
+public import LeanPool.StochasticAnalysisToolkit.StepKernelAverage
 public import LeanPool.StochasticAnalysisToolkit.StoppingCharacterization
 public import LeanPool.StochasticAnalysisToolkit.StrictPast
 public import LeanPool.StochasticAnalysisToolkit.SubgaussianTransport
@@ -239,7 +247,13 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.MarkedPointProcess.trim_iSup_mppLaw_hawkesFactor_mutuallySingular`,
   `ProbabilityTheory.MarkedPointProcess.iSup_mppIntensityEnergy_sub_eq_zero_iff`,
   `ProbabilityTheory.MarkedPointProcess.IsPoissonRandomMeasure.hasIndepIncrements_levyJumpProcess`,
-  `ProbabilityTheory.MarkedPointProcess.clockMarkInverse_clockMarkPath_of_mem`
+  `ProbabilityTheory.MarkedPointProcess.clockMarkInverse_clockMarkPath_of_mem`,
+  `MeasureTheory.sq_integral_norm_fourier_le`, `MeasureTheory.exists_symm_step_kernel_of_bounds`,
+  `ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.marking`,
+  `ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.thin`,
+  `ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.super`,
+  `ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.lintegral_pointCount_pow_ne_top`,
+  `ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15, 60G44, 60G57, 60G07, 60G40, 60G51
 -/

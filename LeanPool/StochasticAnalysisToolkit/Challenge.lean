@@ -68,6 +68,10 @@ public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessHawkesHalfLin
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessEntropyRate
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessLevyItoJumps
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessClockInvertibility
+public import LeanPool.StochasticAnalysisToolkit.FourierCarlson
+public import LeanPool.StochasticAnalysisToolkit.StepKernelAverage
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessMoments
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessSuperposition
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -1115,4 +1119,115 @@ public theorem problem_clockMarkInverse_clockMarkPath_of_mem :
       {ω : ℕ → ℝ≥0∞ × E} (_h1 : ω ∈ MarkedPointProcess.mppIncreasing MarkedPointProcess.seqTime)
       (_h2 : MarkedPointProcess.seqTime 0 ω = 0),
       MarkedPointProcess.clockMarkInverse θ ginv z₀ (MarkedPointProcess.clockMarkPath θ g ω) = ω :=
+  sorry
+
+public theorem problem_sq_integral_norm_fourier_le :
+    ∀ {K K' : ℝ → ℂ} (_hd : ∀ x, HasDerivAt K (K' x) x) (_h1 : Integrable K) (_h2 : MemLp K 2)
+      (_h1' : Integrable K') (_h2' : MemLp K' 2),
+      Integrable (FourierTransform.fourier K) ∧
+        (∫ x, ‖FourierTransform.fourier K x‖) ^ 2 ≤ √(∫ x, ‖K x‖ ^ 2) * √(∫ x, ‖K' x‖ ^ 2) :=
+  sorry
+
+public theorem problem_exists_symm_step_kernel_of_bounds :
+    ∀ {X : Type*} [MeasurableSpace X] {ρ : Measure X} [IsFiniteMeasure ρ]
+      (_hsmall : ∀ η : ℝ, 0 < η → ∃ (m : ℕ) (κ : X → Fin m), Measurable κ ∧
+        ∀ i, ρ.real (κ ⁻¹' {i}) ≤ η)
+      {f : X × X → ℝ} (_mf : Measurable f) (_hs : ∀ x y, f (x, y) = f (y, x)) {M : ℝ}
+      (_hM0 : 0 ≤ M) (_hM : ∀ p, |f p| ≤ M) {v : ℝ} (_hv : 0 < v)
+      (_h2 : ∫ p, f p ^ 2 ∂(ρ.prod ρ) = v) {r η : ℝ} (_hr0 : 0 ≤ r)
+      (_hr : ∀ᵐ x ∂ρ, ∫ y, f (x, y) ^ 2 ∂ρ ≤ r) (_hη : 0 < η)
+      (_hop : ∀ u : X → ℝ, Measurable u → (∃ B, ∀ x, |u x| ≤ B) →
+        ∫ x, (∫ y, f (x, y) * u y ∂ρ) ^ 2 ∂ρ ≤ η ^ 2 * ∫ x, u x ^ 2 ∂ρ) {δ : ℝ} (_hδ : 0 < δ)
+      {q : ℝ} (_hq : 1 < q),
+      ∃ (n : ℕ) (π : X → Fin n) (A : Fin n → Fin n → ℝ), Measurable π ∧
+        (∀ a b, A a b = A b a) ∧ (∀ a, A a a = 0) ∧ (∀ a b, |A a b| ≤ q * M) ∧
+        (∀ a, ∑ b, A a b ^ 2 * MeasureTheory.cellWeight ρ π b ≤ q ^ 2 * r) ∧
+        (∀ ξ : Fin n → ℝ, ∑ a, MeasureTheory.cellWeight ρ π a *
+            (∑ b, A a b * (MeasureTheory.cellWeight ρ π b * ξ b)) ^ 2 ≤
+          q ^ 2 * η ^ 2 * ∑ a, MeasureTheory.cellWeight ρ π a * ξ a ^ 2) ∧
+        ∑ a, MeasureTheory.cellWeight ρ π a *
+          ∑ b, A a b ^ 2 * MeasureTheory.cellWeight ρ π b = v ∧
+        ∫ p, |f p - A (π p.1) (π p.2)| ∂(ρ.prod ρ) ≤ δ :=
+  sorry
+
+public theorem problem_marking :
+    ∀ {Ω E F : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] [MeasurableSpace F]
+      {P : Measure Ω} {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
+      {ν : Measure E} {τ : ℝ} [SFinite P] [SFinite ν] {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0}
+      (_H : MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν lam τ) (ρ : Measure F)
+      [IsProbabilityMeasure ρ],
+      MarkedPointProcess.HasPredictableIntensity (P.prod (Measure.infinitePi fun _ : ℕ => ρ))
+        (MarkedPointProcess.markFiltration 𝓕 T) (fun n p => T n p.1)
+        (fun n p => (Z n p.1, p.2 n)) (ν.prod ρ) (fun x => lam ((x.1.1, x.1.2.1), x.2.1)) τ :=
+  sorry
+
+public theorem problem_thin :
+    ∀ {Ω E : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {P : Measure Ω}
+      {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E} {ν : Measure E}
+      {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ} [SFinite P] [SFinite ν]
+      (_H : MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν lam τ) (K : ℝ≥0),
+      MarkedPointProcess.HasPredictableIntensity (P.prod MarkedPointProcess.thinLaw)
+        (MarkedPointProcess.markFiltration 𝓕 T) (MarkedPointProcess.thinTime T Z lam K)
+        (MarkedPointProcess.thinMark T Z lam K) ν
+        (fun x => min (lam ((x.1.1, x.1.2.1), x.2)) K) τ :=
+  sorry
+
+public theorem problem_super :
+    ∀ {Ω E : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {Ω' : Type*}
+      {mΩ' : MeasurableSpace Ω'} {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P]
+      [IsProbabilityMeasure P'] {𝓕 : Filtration ℝ≥0∞ mΩ} {𝓖 : Filtration ℝ≥0∞ mΩ'}
+      {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E} {T' : ℕ → Ω' → ℝ≥0∞} {Z' : ℕ → Ω' → E} {ν : Measure E}
+      [SFinite ν] {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {lam' : (ℝ≥0∞ × Ω') × E → ℝ≥0} {τ : ℝ}
+      {D : Set (ℝ≥0∞ × E)} (_H : MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν lam τ)
+      (_H' : MarkedPointProcess.HasPredictableIntensity P' 𝓖 T' Z' ν lam' τ)
+      (_hN : ∀ᵐ ω ∂P, ∃ N : ℕ, ∀ n, T n ω ≤ ENNReal.ofReal τ ↔ n < N)
+      (_hN' : ∀ᵐ ω' ∂P', ∃ N : ℕ, ∀ n, T' n ω' ≤ ENNReal.ofReal τ ↔ n < N)
+      (_hD : MeasurableSet D),
+      MarkedPointProcess.HasPredictableIntensity (P.prod P')
+        (MarkedPointProcess.prodFiltration 𝓕 𝓖) (MarkedPointProcess.superTime T Z T' Z' D)
+        (MarkedPointProcess.superMark T Z T' Z' D) ν
+        (fun x => lam ((x.1.1, x.1.2.1), x.2) +
+          D.indicator (fun _ => lam' ((x.1.1, x.1.2.2), x.2)) (x.1.1, x.2)) τ :=
+  sorry
+
+public theorem problem_lintegral_pointCount_pow_ne_top :
+    ∀ {Ω E : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {P : Measure Ω}
+      [IsProbabilityMeasure P] {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
+      {ν : Measure E} [IsFiniteMeasure ν] {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ}
+      (_H : MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν lam τ) {C : ℝ≥0}
+      (_hC : ∀ x, lam x ≤ C) (p : ℕ),
+      ∫⁻ ω, (1 + ∑' n, (if T n ω ≤ ENNReal.ofReal τ then 1 else 0)) ^ p ∂P ≠ ⊤ :=
+  sorry
+
+public theorem problem_integral_apply_path_of_growth :
+    ∀ {Ω E V : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {P : Measure Ω}
+      [IsProbabilityMeasure P] {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
+      {ν : Measure E} [IsFiniteMeasure ν] {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ}
+      (_H : MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν lam τ) {C : ℝ≥0}
+      (_hC : ∀ x, lam x ≤ C) [NormedAddCommGroup V] [NormedSpace ℝ V]
+      {c : (ℝ≥0∞ × Ω) × E → V} {β : ℝ≥0∞ × Ω → V} {c₀ b₀ : ℝ} [CompleteSpace V]
+      [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+      (_hc : Measurable[MarkedPointProcess.predictableMark 𝓕] c)
+      (_hβ : Measurable[𝓕.predictable] β) (_hc₀ : ∀ x, ‖c x‖ ≤ c₀) (_hb₀ : ∀ x, ‖β x‖ ≤ b₀)
+      (_hτ : 0 ≤ τ) (x₀ : V) {f : V → ℝ} {f' : V → V →L[ℝ] ℝ}
+      (_hf : ∀ x, HasFDerivAt f (f' x) x) (_hf' : Continuous f') {L : ℝ} {p : ℕ}
+      (_hL : ∀ x, ‖f' x‖ ≤ L * (1 + ‖x‖) ^ p),
+      Integrable (fun ω => f (MarkedPointProcess.pathAt T Z c β x₀ τ ω)) P ∧
+      Integrable (fun r : Ω × ℝ =>
+        f' (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal r.2, r.1))
+          (β (ENNReal.ofReal r.2, r.1))) (P.prod (volume.restrict (Set.Ioc 0 τ))) ∧
+      Integrable (fun r : Ω × (ℝ × E) =>
+        (f (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal r.2.1, r.1) +
+            c ((ENNReal.ofReal r.2.1, r.1), r.2.2)) -
+          f (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal r.2.1, r.1))) *
+          lam ((ENNReal.ofReal r.2.1, r.1), r.2.2))
+        (P.prod ((volume.restrict (Set.Ioc 0 τ)).prod ν)) ∧
+      ∫ ω, f (MarkedPointProcess.pathAt T Z c β x₀ τ ω) ∂P = f x₀ +
+        (∫ ω, (∫ s in 0..τ, f' (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal s, ω))
+          (β (ENNReal.ofReal s, ω))) ∂P) +
+        ∫ ω, ∫ q, (f (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal q.1, ω) +
+              c ((ENNReal.ofReal q.1, ω), q.2)) -
+            f (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal q.1, ω))) *
+              lam ((ENNReal.ofReal q.1, ω), q.2)
+          ∂((volume.restrict (Set.Ioc 0 τ)).prod ν) ∂P :=
   sorry

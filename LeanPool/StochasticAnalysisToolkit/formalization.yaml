@@ -174,6 +174,20 @@ project:
     channel setting. The clock fixes the horizon. The clock and mark transport formulas use
     supplied predictable pushforward densities. The toolkit identifies the natural filtration after one
     adapted clock and inverts one clock and a change of marks path by path.
+    Two analytic tools complete the toolkit. Carlson's inequality ‖𝓕K‖₁² ≤ ‖K‖₂ ‖K'‖₂ is proved for
+    the Fourier transform of a differentiable function K on the line with K and K' in L¹ ∩ L²,
+    together with Plancherel's theorem for the integral formula on L¹ ∩ L². On a finite measure space
+    with partitions into cells of small mass, a bounded symmetric kernel is approximated in L¹ by
+    symmetric step kernels that vanish on the diagonal cells, have the same L² norm, and keep the
+    bounds for the supremum, for the influences ∫ f(x, y)² dy and for the operator norm up to a
+    factor as close to one as desired.
+    Operations on point processes with a predictable intensity λ come next. Independent marks add a
+    factor to the reference measure (the marking theorem). Keeping a point when its independent
+    uniform mark u satisfies u λ ≤ K gives a process of intensity min(λ, K). Neither result
+    needs a bound on λ. The superposition of two independent processes, the second restricted
+    to a set D, has intensity λ + 1_D λ'. On a probability space with bounded λ and finite
+    reference measure ν, the point count has finite moments of every natural order, and
+    Dynkin's formula holds for C¹ functions whose derivative has polynomial growth.
   authors:
   - Michel Hua
   - C. Vuong
@@ -541,6 +555,37 @@ sources:
   authors:
   - Emmanuel Rio
   note: The martingale inequality with constant p - 1, for real p ≥ 2.
+- title: Une inégalité
+  id: https://zbmath.org/3014034
+  relationship: formalizes
+  authors:
+  - Fritz Carlson
+  note: Carlson's inequality, in the form for the Fourier transform on the whole line.
+- title: A note on two inequalities
+  id: https://doi.org/10.1112/jlms/s1-11.3.167
+  relationship: background
+  authors:
+  - G. H. Hardy
+  note: Proofs of Carlson's inequality with the sharp constant. Sharpness is not formalized.
+- title: Large Networks and Graph Limits
+  id: https://doi.org/10.1090/coll/060
+  relationship: background
+  authors:
+  - László Lovász
+  note: Approximation of symmetric bounded kernels by step functions.
+- title: Simulation of nonhomogeneous Poisson processes by thinning
+  id: https://doi.org/10.1002/nav.3800260304
+  relationship: background
+  authors:
+  - P. A. W. Lewis
+  - G. S. Shedler
+  note: Thinning with the probability intensity over bound, for Poisson processes.
+- title: On Lewis' simulation method for point processes
+  id: https://doi.org/10.1109/TIT.1981.1056305
+  relationship: background
+  authors:
+  - Yosihiko Ogata
+  note: Thinning for point processes with a stochastic intensity.
 - title: Optimum bounds for the distributions of martingales in Banach spaces
   id: https://doi.org/10.1214/aop/1176988477
   relationship: background
@@ -748,6 +793,13 @@ status:
   - declaration: ProbabilityTheory.MarkedPointProcess.IsPoissonRandomMeasure.hasIndepIncrements_levyJumpProcess
   - declaration: ProbabilityTheory.MarkedPointProcess.IsPoissonRandomMeasure.hasRandomMeasureIntensity_thinningSolution_hawkes
   - declaration: ProbabilityTheory.MarkedPointProcess.clockMarkInverse_clockMarkPath_of_mem
+  - declaration: MeasureTheory.sq_integral_norm_fourier_le
+  - declaration: MeasureTheory.exists_symm_step_kernel_of_bounds
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.marking
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.thin
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.super
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.lintegral_pointCount_pow_ne_top
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth
 automation:
   methods:
   - method: other

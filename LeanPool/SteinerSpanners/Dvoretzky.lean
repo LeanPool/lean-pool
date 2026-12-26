@@ -17,6 +17,7 @@ import Mathlib.Tactic.Convert
 
 import Mathlib.Tactic.NormNum.RealSqrt
 import Mathlib.Probability.Distributions.Gaussian.Fernique
+import TauCeti.Probability.Distributions.Gaussian.Moments
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -315,61 +316,10 @@ private lemma matMeasure_map_eval_unit {d d₂ : ℕ} (u : EuclideanSpace ℝ (F
 
 private lemma integral_abs_gaussianReal_ge :
     (1 : ℝ) / 48 ≤ ∫ x : ℝ, |x| ∂(gaussianReal 0 1) := by
-  have hint : Integrable (fun x : ℝ => |x|) (gaussianReal 0 1) :=
-    ((memLp_id_gaussianReal (μ := 0) (v := 1) 1).integrable le_rfl).norm
-  have h1 : ∫ x in Set.Icc (1 : ℝ) 2, |x| ∂(gaussianReal 0 1) ≤ ∫ x : ℝ, |x| ∂(gaussianReal 0 1) :=
-    setIntegral_le_integral hint (ae_of_all _ (fun x => abs_nonneg x))
-  have h2 : ∫ x in Set.Icc (1 : ℝ) 2, |x| ∂(gaussianReal 0 1) =
-      ∫ x in Set.Icc (1 : ℝ) 2, gaussianPDFReal 0 1 x * |x| := by
-    rw [← integral_indicator measurableSet_Icc,
-      integral_gaussianReal_eq_integral_smul one_ne_zero,
-      ← integral_indicator measurableSet_Icc]
-    congr with x
-    by_cases hx : x ∈ Set.Icc (1 : ℝ) 2 <;> simp [hx, smul_eq_mul]
-  have hexp_m2 : (1 : ℝ) / 16 ≤ Real.exp (-2) := by
-    have hhalf : (1 : ℝ) / 2 ≤ Real.exp (-1 / 2) := by
-      have := Real.add_one_le_exp (-1 / 2)
-      linarith
-    have hpow : ((1 : ℝ) / 2) ^ 4 ≤ (Real.exp (-1 / 2)) ^ 4 :=
-      pow_le_pow_left₀ (by norm_num) hhalf 4
-    rw [← Real.exp_nat_mul] at hpow
-    norm_num at hpow
-    exact hpow
-  have hsqrt_le : √(2 * π * (1 : ℝ)) ≤ 3 := by
-    have hpi : 2 * π * (1 : ℝ) ≤ 9 := by
-      have := Real.pi_lt_four
-      linarith
-    calc √(2 * π * (1 : ℝ)) ≤ √(9 : ℝ) := Real.sqrt_le_sqrt hpi
-      _ = 3 := by norm_num
-  have hpoint : ∀ x ∈ Set.Icc (1 : ℝ) 2, (1 : ℝ) / 48 ≤ gaussianPDFReal 0 1 x * |x| := by
-    intro x hx
-    rcases hx with ⟨hx1, hx2⟩
-    unfold gaussianPDFReal
-    simp only [NNReal.coe_one, sub_zero]
-    have hx_abs : (1 : ℝ) ≤ |x| := le_trans hx1 (le_abs_self x)
-    have hexp_ge : Real.exp (-2) ≤ Real.exp (-x ^ 2 / (2 * 1)) := by
-      apply Real.exp_le_exp.mpr
-      nlinarith
-    have hinv_ge : (1 : ℝ) / 3 ≤ (√(2 * π * 1))⁻¹ := by
-      rw [one_div]
-      exact inv_anti₀ (by positivity) hsqrt_le
-    calc (1 : ℝ) / 48 = (1 / 3) * ((1 / 16) * 1) := by norm_num
-      _ ≤ (√(2 * π * 1))⁻¹ * (Real.exp (-x ^ 2 / (2 * 1)) * |x|) :=
-          mul_le_mul hinv_ge
-            (mul_le_mul (le_trans hexp_m2 hexp_ge) hx_abs (by norm_num) (Real.exp_pos _).le)
-            (by norm_num) (by positivity)
-      _ = (√(2 * π * 1))⁻¹ * Real.exp (-x ^ 2 / (2 * 1)) * |x| := by ring
-  have h3 : ∫ _x in Set.Icc (1 : ℝ) 2, ((1 : ℝ) / 48) ≤
-      ∫ x in Set.Icc (1 : ℝ) 2, gaussianPDFReal 0 1 x * |x| := by
-    have hcont_pdf : Continuous (gaussianPDFReal 0 1) := by
-      unfold gaussianPDFReal
-      fun_prop
-    refine setIntegral_mono_on (integrableOn_const (by simp)) ?_ measurableSet_Icc hpoint
-    exact (hcont_pdf.mul continuous_abs).integrableOn_Icc
-  have hconst : ∫ _x in Set.Icc (1 : ℝ) 2, ((1 : ℝ) / 48) = (1 : ℝ) / 48 := by
-    simp
-    norm_num
-  linarith
+  rw [TauCeti.Probability.integral_abs_gaussianReal]
+  refine Real.le_sqrt_of_sq_le ?_
+  rw [NNReal.coe_one, mul_one, le_div_iff₀ Real.pi_pos]
+  linarith [Real.pi_lt_four]
 
 private lemma lpDist_ge_rpow_sum_abs {d : ℕ} (hd : 1 ≤ d) {p : ℝ} (hp : 1 ≤ p) (z : Fin d → ℝ) :
     (d : ℝ) ^ (1 / p - 1) * ∑ k : Fin d, |z k| ≤ lpDist p z 0 := by
