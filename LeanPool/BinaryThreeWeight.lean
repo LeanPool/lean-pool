@@ -50,3 +50,17 @@ Main declarations: `LeanPool.BinaryThreeWeight.maximum_arbitrary_columns`,
 Tags: coding-theory, binary-codes, weight-distributions, boolean-functions, affine-equivalence
 MSC: 94B05, 05B25
 -/
+
+/-!
+The source revision in the project card covers the first three dimension-eight declarations.
+The dimension-nine bound uses the [self-complementary code package].
+The four affine classes use the [classification package].
+The section and twist declarations use the [six-dimensional sections package].
+
+[self-complementary code package]:
+  https://github.com/Ranbaixin/three-weight-code-involutions/tree/1564bbd9686c0a7440ae3596ec4eedbd840dfe96/results/selfsharp48
+[classification package]:
+  https://github.com/Ranbaixin/three-weight-code-involutions/tree/20f65804df4f29a3df11abf5afcaf6beea2726ee/results/exact48
+[six-dimensional sections package]:
+  https://github.com/Ranbaixin/three-weight-code-involutions/tree/eb1a92e5d3e83e8ee8245fb05d8d3264d148740d/results/twist48
+-/
