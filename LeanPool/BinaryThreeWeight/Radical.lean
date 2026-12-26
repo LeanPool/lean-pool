@@ -38,7 +38,8 @@ nonzero bias is constant along each element of its polar radical. -/
 namespace LeanPool.BinaryThreeWeight.Unrestricted
 open Finset Bias
 
-private theorem double (v : V) : v + v = 0 := by
+/-- Each binary vector is its own additive inverse. -/
+theorem double (v : V) : v + v = 0 := by
   funext i
   exact (by decide : ∀ b : ZMod 2, b+b=0) (v i)
 

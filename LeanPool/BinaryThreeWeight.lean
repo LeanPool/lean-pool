@@ -29,16 +29,24 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 module
 
 public import LeanPool.BinaryThreeWeight.Arbitrary
+public import LeanPool.BinaryThreeWeight.SelfSharp
+public import LeanPool.BinaryThreeWeight.CubicClasses.ExactFour
 
 /-!
-# A sharp dimension bound for binary codes of length 48 with weights 20, 24 and 28
+# Length-48 binary codes, affine classes of nine-bit cubic signs and six-dimensional sections
 
 Source: url:https://github.com/Ranbaixin/three-weight-code-involutions/tree/07725e890628d3189b0e930a7cffec02674656d8
 Authors: Ranbaixin
 Status: verified
 Main declarations: `LeanPool.BinaryThreeWeight.maximum_arbitrary_columns`,
   `LeanPool.BinaryThreeWeight.arbitrary_dimension_bound`,
-  `LeanPool.BinaryThreeWeight.maximum_arbitrary_three`
-Tags: coding-theory, binary-codes, weight-distributions
+  `LeanPool.BinaryThreeWeight.maximum_arbitrary_three`,
+  `LeanPool.BinaryThreeWeight.maximum_self_complementary_arbitrary`,
+  `LeanPool.BinaryThreeWeight.Unrestricted.Four.exact_classification`,
+  `LeanPool.BinaryThreeWeight.Unrestricted.Twist.six_split`,
+  `LeanPool.BinaryThreeWeight.Unrestricted.Twist.profiles_at`,
+  `LeanPool.BinaryThreeWeight.Unrestricted.Twist.triples`,
+  `LeanPool.BinaryThreeWeight.Unrestricted.Twist.bias`
+Tags: coding-theory, binary-codes, weight-distributions, boolean-functions, affine-equivalence
 MSC: 94B05, 05B25
 -/
