@@ -386,34 +386,15 @@ theorem exists_equivariant_relative_analytic_comparison
   let A := Classical.choice (nonempty_quantizationPresentation
     (n := n) (r := E.rank) (q := F.rank) (E := E.Fiber) (F := F.Fiber))
   -- The compact source realization contains exactly the specified finite correction.
-  have hSource := exists_relative_compact_realization_of_pieces (n := n) E F μ
+  obtain ⟨P, hPe, hPact, hPclass⟩ := exists_relative_compact_realization_of_pieces (n := n) E F μ
     s hs c hc g₀ k₀ T hprincipal A
   let R := Classical.choice (nonempty_quantizationPresentation
     (n := n) (r := E'.rank) (q := F'.rank) (E := E'.Fiber) (F := F'.Fiber))
-  have hTarget := exists_relative_elliptic_openExtension_of_pieces E F E' F' U V e K L
+  obtain ⟨Q, t, ht, hQe, hQclass, hQsupport, hQact, hst, htext, B, hBcontrol, hBboundary, _⟩ :=
+    exists_relative_elliptic_openExtension_of_pieces E F E' F' U V e K L
     hK hL hKU hLV hKL a ha b hb ν s hs c hc
     (fun x hx ξ ↦ ContinuousLinearMap.ext (hsext x hx ξ))
     d hd hcd hdext g₀ k₀ T hpieces hprincipal R
-  let Q := hTarget.choose
-  let targetSymbol := hTarget.choose_spec
-  let t := targetSymbol.choose
-  let ellipticity := targetSymbol.choose_spec
-  let ht := ellipticity.choose
-  have target := ellipticity.choose_spec
-  have hQe := target.1
-  have hQclass := target.2.1
-  have hQsupport := target.2.2.1
-  have hQact := target.2.2.2.1
-  have hst := target.2.2.2.2.1
-  have htext := target.2.2.2.2.2.1
-  let targetTriple := target.2.2.2.2.2.2
-  let B := targetTriple.choose
-  have hBcontrol := targetTriple.choose_spec.1
-  have hBboundary := targetTriple.choose_spec.2.1
-  let P := hSource.choose
-  have hPe := hSource.choose_spec.1
-  have hPact := hSource.choose_spec.2.1
-  have hPclass := hSource.choose_spec.2.2
   have htg := relative_symbol_openTransport_covariant E F E' F' U V e L hLV a b d
     IG σE σF τE τF hU he hCot hdg hag hbg s.val t.val hsg hst htext
   have hPfixed (g : G) :=

@@ -267,6 +267,12 @@ theorem fderiv_in_chart_of_eventuallyEq (c : OpenPartialHomeomorph M H)
   rw [hchart.symm_comp_deriv hx]
   rfl
 
+private theorem sum_euclidean_basis_image {r : ℕ} {W : Type*} [AddCommMonoid W]
+    [Module ℂ W] (L : EuclideanSpace ℂ (Fin r) →ₗ[ℂ] W)
+    (a : EuclideanSpace ℂ (Fin r)) : (∑ j, a j • L (EuclideanSpace.single j 1)) = L a := by
+  simpa only [map_sum, map_smul, EuclideanSpace.basisFun_apply, EuclideanSpace.basisFun_repr]
+    using congrArg L ((EuclideanSpace.basisFun (Fin r) ℂ).sum_repr a)
+
 include hT in
 -- Human-verified.
 -- - Smooth complex connections. The review covers the theorem statement and its documented
@@ -342,17 +348,12 @@ theorem exists_atlasComplexConnection_native
       filter_upwards [(e i).open_baseSet.mem_nhds hx] with y hy
       change (e i ⟨y, (e i).symmL ℂ y a⟩).2 = a
       rw [(e i).symmL_apply hy, (e i).apply_mk_symm hy]
-    have hflatLocal (i : A.Index) (a : F) (x : M)
-        (hx : x ∈ (e i).baseSet) : flat i (localSection i a) x = 0 := by
-      dsimp only [flat]
-      have hd := (hlocalCoordinates i a x hx).mfderiv_eq («I» := I) (I' := 𝓘(ℝ, F))
-      simp only [mvfderiv, hd, mfderiv_const, ContinuousLinearMap.comp_zero]
-    have hdifferenceLocal (i : A.Index) (a : F) (x : M)
-        (hx : x ∈ (e i).baseSet) :
+    have hdifferenceLocal (i : A.Index) (a : F) (x : M) (hx : x ∈ (e i).baseSet) :
         difference i x (localSection i a x) = covE (localSection i a) x := by
       rw [hdifference i (localSection i a) x hx
-        ((hlocalSmooth i a x hx).mdifferentiableAt (by simp)), hflatLocal i a x hx,
-        sub_zero]
+        ((hlocalSmooth i a x hx).mdifferentiableAt (by simp))]
+      have hd := (hlocalCoordinates i a x hx).mfderiv_eq («I» := I) (I' := 𝓘(ℝ, F))
+      simp only [flat, mvfderiv, hd, mfderiv_const, ContinuousLinearMap.comp_zero, sub_zero]
     have hscalarMaps (i : A.Index) (x : M) (hx : x ∈ (e i).baseSet) (w : E x) :
         (e i).continuousLinearMapAt ℝ x w = (e i).continuousLinearMapAt ℂ x w :=
       ((e i).continuousLinearMapAt_apply_of_mem ℝ hx w).trans
@@ -388,7 +389,7 @@ theorem exists_atlasComplexConnection_native
     let Γ (c : OpenPartialHomeomorph M H) (i : A.Index) (z : H) :
         H →L[ℝ] (F →L[ℂ] F) :=
       ∑ a : Fin r,
-        ((ContinuousLinearMap.smulRightL ℂ F F (EuclideanSpace.proj a)).restrictScalars ℝ).comp
+        ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ F F (EuclideanSpace.proj a)).restrictScalars ℝ).comp
           (column c i a z)
     have hΓaction (c : OpenPartialHomeomorph M H) (hc : c ∈ atlas H M)
         (i : A.Index) (σ : ∀ x, E x) (x : M)
@@ -412,15 +413,11 @@ theorem exists_atlasComplexConnection_native
             (e i).continuousLinearMapAt ℂ x
               (difference i x (localSection i (EuclideanSpace.single a 1) x) v)
         rw [hdifferenceLocal i (EuclideanSpace.single a 1) x hx.2, hscalarMaps i x hx.2]
-      have hsum := congrArg L ((EuclideanSpace.basisFun (Fin r) ℂ).sum_repr
-        (coordinates i σ x))
-      simp only [map_sum, map_smul, EuclideanSpace.basisFun_apply,
-        EuclideanSpace.basisFun_repr] at hsum
       let v₀ : H := v
-      have heval := congrArg (fun f : H →L[ℝ] F ↦ f v₀) hsum
-      change (∑ a : Fin r, coordinates i σ x a • L (EuclideanSpace.single a 1)) v₀ =
-        (L (coordinates i σ x)) v₀ at heval
-      simp only [sum_apply, smul_apply] at heval
+      have heval : (∑ a, coordinates i σ x a • L (EuclideanSpace.single a 1) v₀) =
+          L (coordinates i σ x) v₀ := by
+        simpa only [sum_apply, smul_apply] using congrArg (fun f : H →L[ℝ] F ↦ f v₀)
+          (sum_euclidean_basis_image L (coordinates i σ x))
       dsimp only [Γ]
       simp only [sum_apply, ContinuousLinearMap.comp_apply]
       change (∑ a : Fin r, coordinates i σ x a •
@@ -479,21 +476,14 @@ theorem exists_atlasComplexConnection_native
         change _ - (e i).continuousLinearMapAt ℝ x
           ((e i).symmL ℝ x (mvfderiv I (coordinates i u.val) x v)) = _
         rw [(e i).continuousLinearMapAt_symmL hx.2]
-      let correction : F := Γ c i (c x) (mfderiv I I c x v)
-        (atlasSectionInChart A c i u.val (c x))
-      have hcorrection : correction =
-          (e i).continuousLinearMapAt ℝ x (difference i x (u.val x) v) := by
-        dsimp only [correction]
-        rw [hvalue]
-        exact hΓaction c hc i u.val x hx v
       apply (A.frameLinearEquiv i x hx.2).injective
       unfold atlasConnectionExpression
       rw [LinearEquiv.apply_symm_apply]
       change (EuclideanSpace.equiv (Fin r) ℂ)
         ((show F from fderiv ℝ (atlasSectionInChart A c i u.val) (c x) (mfderiv I I c x v)) +
-          correction) =
+          Γ c i (c x) (mfderiv I I c x v) (atlasSectionInChart A c i u.val (c x))) =
           (EuclideanSpace.equiv (Fin r) ℂ) (e i ⟨x, covE u.val x v⟩).2
-      rw [hchartDerivative c hc i u x hx v, hcorrection,
+      rw [hchartDerivative c hc i u x hx v, hvalue, hΓaction c hc i u.val x hx v,
         ← (e i).continuousLinearMapAt_apply_of_mem ℝ hx.2]
       apply congrArg (EuclideanSpace.equiv (Fin r) ℂ)
       rw [hd]

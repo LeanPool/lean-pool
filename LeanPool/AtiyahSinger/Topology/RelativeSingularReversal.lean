@@ -39,7 +39,7 @@ variable (R : Type) [CommRing R] {X : Type u} [TopologicalSpace X] (A : Set X)
 def relativeSingularReversal : relativeSingularChains R A ⟶ relativeSingularChains R A :=
   cokernel.map (singularSubspaceChains R A) (singularSubspaceChains R A)
     (singularReversal R A) (singularReversal R X)
-    (singularReversal_naturality R (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)))
+    (singularReversal_naturality R (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X))).symm
 
 /-- Projection to the relative quotient commutes with the same signed reversal. -/
 theorem relativeSingularChainsProjection_reversal :

@@ -132,7 +132,7 @@ theorem exists_continuous_isomorphism_margin
     have hv : Continuous (fun p : T ↦ (⟨p.1.val, v p⟩ : TotalSpace Unit E)) := by
       apply (continuous_modelTotal_iff (EuclideanSpace ℂ (Fin r)) E _).mpr
       have hc := (e x).continuousOn_symm.comp_continuous
-        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+        ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
         (fun p : T ↦ ⟨p.1.property, Set.mem_univ _⟩)
       apply hc.congr
       intro p
@@ -188,7 +188,7 @@ theorem exists_continuous_isomorphism_margin
           (fun u hu ↦ (hd.continuousAt (x := (x₀, u))).eventually
             (Ioi_mem_nhds (hpos u hu)))
     obtain ⟨V, hsub, hV, hxV⟩ := mem_nhds_iff.mp hevent
-    have hVo : IsOpen ((Subtype.val : O → M) '' V) := hW.isOpenMap_subtype_val _ hV
+    have hVo : IsOpen ((Subtype.val : O → M) '' V) := hW.isOpenMap_subtypeVal _ hV
     refine ⟨δ, hδ, Subtype.val '' V, hVo, ⟨x₀, hxV, rfl⟩, ?_⟩
     rintro y ⟨y', hy', rfl⟩ w
     by_cases hw : w = 0
@@ -385,7 +385,7 @@ theorem continuous_affine_total
   have hcb := ((f.continuousAt (f.mem_source.mpr hz)).comp hbc).snd
   have htime : Continuous (fun w : TotalSpace Unit (p *ᵖ E) ↦ ((w.proj.1 : ℝ) : ℂ)) :=
     Complex.continuous_ofReal.comp
-      (continuous_subtype_val.comp (Pullback.continuous_proj Unit E p).fst)
+      (continuous_subtypeVal.comp (Pullback.continuous_proj Unit E p).fst)
   have hcoord := hca.add (htime.continuousAt.smul (hcb.sub hca))
   apply (hbase.continuousAt.prodMk hcoord).congr_of_eventuallyEq
   filter_upwards [(f.open_baseSet.preimage hbase).mem_nhds hz] with w hw

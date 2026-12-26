@@ -45,9 +45,9 @@ def schwartzWeightedJetOn (K : Set E) [CompactSpace K] (k j : ℕ) :
     𝓢(E, ℂ) →L[ℂ] C(K, E [×j]→L[ℝ] ℂ) :=
   SchwartzMap.mkCLMtoNormedSpace
     (fun f ↦ ⟨fun x ↦ ‖(x : E)‖ ^ k • iteratedFDeriv ℝ j f x,
-      ((continuous_subtype_val.norm.pow k).smul
+      ((continuous_subtypeVal.norm.pow k).smul
         (((f.smooth ⊤).continuous_iteratedFDeriv (by simp)).comp
-          continuous_subtype_val))⟩)
+          continuous_subtypeVal))⟩)
     (by
       intro f g
       apply ContinuousMap.ext
@@ -154,8 +154,8 @@ theorem schwartz_integral_mem_closure_span
     apply ContinuousMap.continuous_of_continuous_uncurry
     change Continuous (fun p : Y × K ↦
       ‖(p.2 : E)‖ ^ i.val.1 • iteratedFDeriv ℝ i.val.2 (F p.1) p.2)
-    exact ((continuous_subtype_val.comp continuous_snd).norm.pow _).smul
-      ((hjets _).comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)))
+    exact ((continuous_subtypeVal.comp continuous_snd).norm.pow _).smul
+      ((hjets _).comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)))
   have hJFint : Integrable (fun y ↦ J (F y)) μ := hJF.integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
   have hJintegral : (∫ y, J (F y) ∂μ) = J f := by
@@ -246,7 +246,7 @@ theorem schwartz_pairing_mem_closure_span_modulation (n : ℕ)
     let : CompactSpace K := isCompact_iff_compactSpace.mp ha
     let μ : Measure K := Measure.comap Subtype.val (volume : Measure X)
     let : IsFiniteMeasureOnCompacts μ := IsFiniteMeasureOnCompacts.comap' volume
-      continuous_subtype_val (MeasurableEmbedding.subtype_coe ha.isClosed.measurableSet)
+      continuous_subtypeVal (MeasurableEmbedding.subtypeVal ha.isClosed.measurableSet)
     let F : K → 𝓢(X, ℂ) := fun ξ ↦ a ξ • M ξ
     have hF (ξ : K) : tsupport (F ξ) ⊆ tsupport u := by
       apply closure_minimal ?_ (isClosed_tsupport u)
@@ -281,7 +281,7 @@ theorem schwartz_pairing_mem_closure_span_modulation (n : ℕ)
       change Continuous (fun p : K × X ↦
         iteratedFDeriv ℝ j (fun x ↦ W ((p.1 : X), x)) p.2)
       exact (hjets j).continuous.comp
-        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+        ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
     have hintegral (x : X) :
         SchwartzMap.pairing (ContinuousLinearMap.mul ℂ ℂ) (𝓕⁻ a) u x =
           ∫ ξ, F ξ x ∂μ := by

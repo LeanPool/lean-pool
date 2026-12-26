@@ -78,7 +78,7 @@ def halfRayComplementHomeomorph :
     have hp : (p.val.2 : ℝ) ≠ 0 := NNReal.coe_ne_zero.mpr p.property
     apply Subtype.ext
     exact Prod.ext rfl (NNReal.eq
-      (Real.exp_log (lt_of_le_of_ne p.val.2.property hp.symm)))
+      (Real.exp_log (lt_of_le_of_ne p.val.2.val_nonneg hp.symm)))
   right_inv p := by
     -- The inverse keeps the base point and log after exp recovers the real parameter.
     exact Prod.ext rfl (Real.log_exp p.2)
@@ -90,7 +90,7 @@ def halfRayComplementHomeomorph :
   continuous_invFun := by
     apply Continuous.subtype_mk
     exact continuous_fst.prodMk
-      ((Real.continuous_exp.comp continuous_snd).subtype_mk _)
+      (NNReal.isEmbedding_coe.continuous_iff.mpr (Real.continuous_exp.comp continuous_snd))
 
 open scoped Classical in
 /-- The concrete contraction moves finite radial coordinates to infinity and fixes infinity. -/
@@ -99,7 +99,7 @@ def halfRayCompactificationContraction :
   fun p ↦ p.2.elim ∞ (fun xr ↦
     if (p.1 : ℝ) < 1 then
       (((xr.1, (⟨((xr.2 : ℝ) + (p.1 : ℝ)) / (1 - (p.1 : ℝ)),
-        div_nonneg (add_nonneg xr.2.property p.1.property.1)
+        div_nonneg (add_nonneg xr.2.val_nonneg p.1.property.1)
           (sub_nonneg.mpr p.1.property.2)⟩ : ℝ≥0)) : X × ℝ≥0) : OnePoint (X × ℝ≥0))
     else ∞)
 
@@ -118,7 +118,7 @@ theorem halfRayCompactificationContraction_properties [LocallyCompactSpace X] [T
   let H := halfRayCompactificationContraction X
   let F (u : I) (xr : X × ℝ≥0) : X × ℝ≥0 :=
     (xr.1, ⟨((xr.2 : ℝ) + (u : ℝ)) / (1 - (u : ℝ)),
-      div_nonneg (add_nonneg xr.2.property u.property.1)
+      div_nonneg (add_nonneg xr.2.val_nonneg u.property.1)
         (sub_nonneg.mpr u.property.2)⟩)
   have hfinite (u : I) (xr : X × ℝ≥0) (hu : (u : ℝ) < 1) :
       H (u, (xr : OnePoint (X × ℝ≥0))) = (F u xr : OnePoint (X × ℝ≥0)) := by
@@ -131,15 +131,15 @@ theorem halfRayCompactificationContraction_properties [LocallyCompactSpace X] [T
   let e : T × (X × ℝ≥0) → I × OnePoint (X × ℝ≥0) :=
     Prod.map Subtype.val OnePoint.some
   have he : IsOpenMap e :=
-    (isOpen_lt continuous_subtypeVal continuous_const).isOpenMap_subtype_val.prodMap
+    (isOpen_lt continuous_subtypeVal continuous_const).isOpenMap_subtypeVal.prodMap
       OnePoint.isOpenMap_coe
   have hF : Continuous (fun p : T × (X × ℝ≥0) ↦ F p.1.val p.2) := by
     apply Continuous.prodMk continuous_snd.fst
-    apply Continuous.subtype_mk
+    apply NNReal.isEmbedding_coe.continuous_iff.mpr
     exact ((NNReal.continuous_coe.comp continuous_snd.snd).add
-      (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst))).div
+      (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_fst))).div
       (continuous_const.sub
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst)))
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_fst)))
       (fun p ↦ sub_ne_zero.mpr (ne_of_gt p.1.property))
   -- Inverse radial parametrization gives compact preimages of finite compact sets.
   let rad (q : I × (X × ℝ≥0)) : ℝ :=
@@ -204,14 +204,14 @@ theorem halfRayCompactificationContraction_properties [LocallyCompactSpace X] [T
             refine ⟨(u, F u xr), ⟨⟨Set.mem_univ _, hxK⟩, ?_⟩, ?_⟩
             · change 0 ≤ rad (u, F u xr)
               rw [hr]
-              exact xr.2.property
+              exact xr.2.val_nonneg
             · refine Prod.ext (by rfl) ?_
               apply congrArg OnePoint.some
               refine Prod.ext (by rfl) ?_
               apply NNReal.eq
               change (Real.toNNReal (rad (u, F u xr)) : ℝ) = (xr.2 : ℝ)
               rw [hr]
-              exact Real.coe_toNNReal _ xr.2.property
+              exact Real.coe_toNNReal _ xr.2.val_nonneg
           · obtain ⟨xs, _, hx⟩ := hp
             rw [hlast u xr hu] at hx
             exact (OnePoint.coe_ne_infty xs hx).elim

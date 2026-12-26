@@ -90,7 +90,7 @@ private theorem exists_openExtension_piece_of_chart {m : ℝ}
   let D : Set U := (Subtype.val : U → M) ⁻¹'
     (P.chart.source ∩ P.input.frame.baseSet ∩ P.output.frame.baseSet)
   have hD : IsOpen D := ((P.chart.open_source.inter P.input.frame.open_baseSet).inter
-    P.output.frame.open_baseSet).preimage continuous_subtype_val
+    P.output.frame.open_baseSet).preimage continuous_subtypeVal
   let W : Set N := (Subtype.val : V → N) '' (e '' D)
   have hW : IsOpen W := V.isOpen.isOpenEmbedding_subtypeVal.isOpenMap _
     (e.toHomeomorph.isOpenMap _ hD)
@@ -296,7 +296,7 @@ theorem isPseudodifferentialOperator_openExtension_piece {m : ℝ}
   let W (x : U) : Set M := (Subtype.val : U → M) ''
     (e ⁻¹' ((Subtype.val : V → N) ⁻¹' O x))
   have hW (x : U) : IsOpen (W x) := U.isOpen.isOpenEmbedding_subtypeVal.isOpenMap _
-    ((hO x).preimage (continuous_subtype_val.comp e.continuous))
+    ((hO x).preimage (continuous_subtypeVal.comp e.continuous))
   have hcover : P.chart.symm '' (tsupport P.output.cutoff ∪ tsupport P.input.cutoff) ⊆
       ⋃ x : U, W x := by
     intro z hz
@@ -333,8 +333,8 @@ theorem isPseudodifferentialOperator_openExtension_piece {m : ℝ}
   let Lj (j : Fin d) : Set N := Set.range (fun x : Kj j ↦ (e ⟨x.val, hKjU j x.property⟩).val)
   have hLj (j : Fin d) : IsCompact (Lj j) := by
     let : CompactSpace (Kj j) := isCompact_iff_compactSpace.mp (hKj j)
-    exact isCompact_range (continuous_subtype_val.comp (e.continuous.comp
-      (continuous_subtype_val.subtype_mk (fun x : Kj j ↦ hKjU j x.property))))
+    exact isCompact_range (continuous_subtypeVal.comp (e.continuous.comp
+      (continuous_subtypeVal.subtype_mk (fun x : Kj j ↦ hKjU j x.property))))
   have hLjV (j : Fin d) : Lj j ⊆ V := by
     rintro y ⟨x, rfl⟩
     exact (e ⟨x.val, hKjU j x.property⟩).property
@@ -398,7 +398,7 @@ theorem isPseudodifferentialOperator_openExtension_piece {m : ℝ}
     apply eventually_nhdsSet_iff_forall.mpr
     intro x hx
     have hn := eventually_nhdsSet_iff_forall.mp hγone x.val (hD hx)
-    filter_upwards [(continuous_subtype_val.tendsto x).eventually hn] with y hy
+    filter_upwards [(continuous_subtypeVal.tendsto x).eventually hn] with y hy
     rw [hTin, hy, Complex.ofReal_one, one_smul]
     exact ((a y).apply_symm_apply (v.val (e y).val)).symm
   have hpoint (v : smoothSections (n := n) (r := G.rank) G.Fiber) (x : U)

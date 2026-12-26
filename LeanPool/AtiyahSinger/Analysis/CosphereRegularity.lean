@@ -236,7 +236,7 @@ theorem IsSmoothCosphereSymbol.continuous
   have hx₀ : z₀.val.proj ∈ c.source := mem_chart_source _ _
   have hsource := (continuousAt_hom_bundle (RingHom.id ℝ)
     (fun z : CosphereBundle g ↦ z.val) (x₀ := z₀)).mp
-      continuous_subtype_val.continuousAt
+      continuous_subtypeVal.continuousAt
   have hbase := hsource.1
   have hchart : ContinuousAt (fun z : CosphereBundle g ↦ c z.val.proj) z₀ :=
     (c.continuousAt hx₀).comp (f := fun z : CosphereBundle g ↦ z.val.proj) hbase

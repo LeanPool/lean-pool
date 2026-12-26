@@ -67,6 +67,38 @@ private theorem sum_middle_support {A : Type*} [AddCommMonoid A] (m j : ℕ)
   exact hmiddle ((Fin.natAdd m (Fin.castAdd m i)).cast hsize) i
     (by simp only [Fin.val_cast, Fin.val_natAdd, Fin.val_castAdd])
 
+@[reducible] private def degreeCast (A : ℕ → ModuleCat.{u} ℚ) {p q : ℕ} (h : p = q) :
+    A p →ₗ[ℚ] A q :=
+  (eqToIso (congrArg A h)).hom.hom
+
+private theorem degreeCast_trans (A : ℕ → ModuleCat.{u} ℚ) {p q r : ℕ}
+    (h : p = q) (h' : q = r) (b : A p) :
+    degreeCast A h' (degreeCast A h b) = degreeCast A (h.trans h') b := by
+  subst q
+  subst r
+  rfl
+
+private theorem degreeCast_naturality (A B : ℕ → ModuleCat.{u} ℚ)
+    (f : ∀ p, A p → B p) {p q : ℕ} (h : p = q) (b : A p) :
+    f q (degreeCast A h b) = degreeCast B h (f p b) := by
+  subst q
+  rfl
+
+private theorem degreeCast_shift_naturality (A B : ℕ → ModuleCat.{u} ℚ) (s : ℕ)
+    (f : ∀ p, A (p + s) → B p) {p q : ℕ} (h : p = q) (b : A (p + s)) :
+    f q (degreeCast A (congrArg (· + s) h) b) = degreeCast B h (f p b) := by
+  subst q
+  rfl
+
+private theorem degreeCast_add_naturality (A B C : ℕ → ModuleCat.{u} ℚ)
+    (f : ∀ p q, A p → B q → C (p + q)) {p p' q q' : ℕ}
+    (h : p = p') (h' : q = q') (b : A p) (c : B q) :
+    f p' q' (degreeCast A h b) (degreeCast B h' c) =
+      degreeCast C (congrArg₂ (· + ·) h h') (f p q b c) := by
+  subst p'
+  subst q'
+  rfl
+
 -- Preserve the same compact-support objects and all dependent degree transports.
 /-- The supported self-product integrates to the signed convolution of the real Thom defects. -/
 theorem complexificationCohomologyFiberIntegral_chern_square
@@ -141,26 +173,21 @@ theorem complexificationCohomologyFiberIntegral_chern_square
   let K := cohomologyZeroSectionSupport (2 * m) E
   let N := bundleNonzero (2 * m) E
   let d (n : ℕ) := bundleCompactSupportChernCharacterComponent (2 * m) E n a
-  let cT {Z : Type u} [TopologicalSpace Z] {p q : ℕ} (h : p = q) :
-      compactSupportCohomology ℚ Z p →ₗ[ℚ] compactSupportCohomology ℚ Z q :=
-    (eqToIso (congrArg (compactSupportCohomology ℚ Z) h)).hom.hom
-  let cH {p q : ℕ} (h : p = q) : singularCohomology ℚ X p →ₗ[ℚ]
-      singularCohomology ℚ X q := (eqToIso (congrArg (singularCohomology ℚ X) h)).hom.hom
-  let cR {p q : ℕ} (h : p = q) : relativeSingularCohomology ℚ N p →ₗ[ℚ]
-      relativeSingularCohomology ℚ N q :=
-    (eqToIso (congrArg (relativeSingularCohomology ℚ N) h)).hom.hom
+  let cT {Z : Type u} [TopologicalSpace Z] {p q : ℕ} (h : p = q) :=
+    degreeCast (compactSupportCohomology ℚ Z) h
+  let cH {p q : ℕ} (h : p = q) := degreeCast (singularCohomology ℚ X) h
+  let cR {p q : ℕ} (h : p = q) := degreeCast (relativeSingularCohomology ℚ N) h
   let δ (n : ℕ) := compactSupportCohomologyFiberIntegral ℚ (2 * m) E O (2 * n)
     (cT (by omega) (d (m + n)))
   let I (n : ℕ) := compactSupportCohomologyFiberIntegral ℚ (2 * (2 * m)) F
     (hV.complexCohomologyOrientation (2 * m) hr).rationalization n
   -- Every original supported character has a unique representative on this same zero section.
-  let α (n : ℕ) := (LinearEquiv.ofBijective
+  let representativeEquiv (n : ℕ) := LinearEquiv.ofBijective
     (compactSupportCohomologyClass ℚ TE K (2 * n)).hom
-    (compactSupportCohomologyClass_zeroSection_bijective ℚ (2 * m) E (2 * n))).symm (d n)
+    (compactSupportCohomologyClass_zeroSection_bijective ℚ (2 * m) E (2 * n))
+  let α (n : ℕ) := (representativeEquiv n).symm (d n)
   have hα (n : ℕ) : compactSupportCohomologyClass ℚ TE K (2 * n) (α n) = d n :=
-    (LinearEquiv.ofBijective (compactSupportCohomologyClass ℚ TE K (2 * n)).hom
-      (compactSupportCohomologyClass_zeroSection_bijective ℚ (2 * m) E (2 * n))).apply_symm_apply
-        (d n)
+    (representativeEquiv n).apply_symm_apply (d n)
   have hαzero (n : ℕ) (hn : n < m) : α n = 0 := by
     apply (compactSupportCohomologyClass_zeroSection_bijective ℚ (2 * m) E (2 * n)).injective
     rw [hα, map_zero]
@@ -170,33 +197,16 @@ theorem complexificationCohomologyFiberIntegral_chern_square
         reducedChernCharacterComponent (OnePoint.infty : OnePoint TE) n a := by
     rw [hα]
     exact bundleCompactSupportChernCharacterComponent_toOnePoint (2 * m) E n a
-  -- These local identities only reassociate degrees; none changes support or orientation.
-  have cT_trans {Z : Type u} [TopologicalSpace Z] {p q r : ℕ}
-      (h : p = q) (h' : q = r) (b : compactSupportCohomology ℚ Z p) :
-      cT h' (cT h b) = cT (h.trans h') b := by
-    subst q
-    subst r
-    rfl
-  have cH_trans {p q r : ℕ} (h : p = q) (h' : q = r)
-      (b : singularCohomology ℚ X p) : cH h' (cH h b) = cH (h.trans h') b := by
-    subst q
-    subst r
-    rfl
-  have cT_pull {p q : ℕ} (h : p = q) (b : compactSupportCohomology ℚ (TE × TE) p) :
-      compactSupportCohomologyProperPullback ℚ Q hp q (cT h b) =
-        cT h (compactSupportCohomologyProperPullback ℚ Q hp p b) := by
-    subst q
-    rfl
-  have cT_integral {p q : ℕ} (h : p = q)
-      (b : compactSupportCohomology ℚ TF (p + 2 * (2 * m))) :
-      I q (cT (congrArg (· + 2 * (2 * m)) h) b) = cH h (I p b) := by
-    subst q
-    rfl
-  have cT_leg {p q : ℕ} (h : p = q) (b : relativeSingularCohomology ℚ N p) :
-      cT h (compactSupportCohomologyClass ℚ TE K p b) =
-        compactSupportCohomologyClass ℚ TE K q (cR h b) := by
-    subst q
-    rfl
+  have cT_trans {Z : Type u} [TopologicalSpace Z] :=
+    @degreeCast_trans (compactSupportCohomology ℚ Z)
+  have cH_trans := @degreeCast_trans (singularCohomology ℚ X)
+  have cT_pull := @degreeCast_naturality (compactSupportCohomology ℚ (TE × TE))
+    (compactSupportCohomology ℚ TF) (fun k ↦ compactSupportCohomologyProperPullback ℚ Q hp k)
+  have cT_integral := @degreeCast_shift_naturality (compactSupportCohomology ℚ TF)
+    (singularCohomology ℚ X) (2 * (2 * m)) (fun k ↦ I k)
+  have cT_leg := fun {p q} (h : p = q) (b : relativeSingularCohomology ℚ N p) ↦
+    (degreeCast_naturality (relativeSingularCohomology ℚ N) (compactSupportCohomology ℚ TE)
+      (fun k ↦ compactSupportCohomologyClass ℚ TE K k) h b).symm
   have hαthom (n : ℕ) : α (m + n) = cR (by omega)
       (cohomologyThomMap ℚ (2 * m) E O (2 * n) (δ n)) := by
     apply (compactSupportCohomologyClass_zeroSection_bijective ℚ (2 * m) E
@@ -206,17 +216,13 @@ theorem complexificationCohomologyFiberIntegral_chern_square
       (cT (show 2 * (m + n) = 2 * n + 2 * m by omega) (d (m + n)))
     change compactSupportCohomologyClass ℚ TE K (2 * n + 2 * m)
       (cohomologyThomMap ℚ (2 * m) E O (2 * n) (δ n)) = _ at h
-    rw [h, cT_trans] <;> try omega
+    rw [h, cT_trans]
     rfl
   let ext (p q : ℕ) (b : relativeSingularCohomology ℚ N p)
       (c : relativeSingularCohomology ℚ N q) :=
     compactSupportCohomologyExternalRepresentative ℚ K K p q b c
-  have cT_ext {p p' q q' : ℕ} (h : p = p') (h' : q = q')
-      (b : relativeSingularCohomology ℚ N p) (c : relativeSingularCohomology ℚ N q) :
-      ext p' q' (cR h b) (cR h' c) = cT (congrArg₂ (· + ·) h h') (ext p q b c) := by
-    subst p'
-    subst q'
-    rfl
+  have cT_ext := @degreeCast_add_naturality (relativeSingularCohomology ℚ N)
+    (relativeSingularCohomology ℚ N) (compactSupportCohomology ℚ (TE × TE)) (fun p q ↦ ext p q)
   let G (i : Fin (2 * m + j + 1)) : singularCohomology ℚ X (2 * j) :=
     I (2 * j) (cT (by omega) (compactSupportCohomologyProperPullback ℚ Q hp
       (2 * i.val + 2 * (2 * m + j - i.val))
@@ -246,7 +252,7 @@ theorem complexificationCohomologyFiberIntegral_chern_square
     simp only [map_sum]
     apply Finset.sum_congr rfl
     intro i _
-    rw [cT_pull, cT_trans] <;> omega
+    rw [cT_pull, cT_trans]
   -- The middle block is the same signed Thom product; the two outside blocks vanish beforehand.
   have hterm (i : Fin (2 * m + j + 1)) (l k : ℕ)
       (hleft : i.val = m + l) (hright : 2 * m + j - i.val = m + k) (hj : l + k = j) :
@@ -259,7 +265,7 @@ theorem complexificationCohomologyFiberIntegral_chern_square
     dsimp only [G]
     rw [hαcast i.val l hleft,
       hαcast (2 * m + j - i.val) k hright,
-      cT_ext, cT_pull, cT_trans] <;> try omega
+      cT_ext, cT_pull, cT_trans]
     let p := 2 * l
     let q := 2 * k
     have hdegree : p + q = 2 * j := by dsimp [p, q]; omega
@@ -272,7 +278,7 @@ theorem complexificationCohomologyFiberIntegral_chern_square
       cT (congrArg (· + 2 * (2 * m)) hdegree)
         (cT (show (p + 2 * m) + (q + 2 * m) = (p + q) + 2 * (2 * m) by omega)
           (compactSupportCohomologyProperPullback ℚ Q hp _ b)) := by
-      rw [cT_trans] <;> omega
+      rw [cT_trans]
     rw [hnormalize, cT_integral hdegree]
     have ht := complexificationCohomologyFiberIntegral_externalThom E o ho hV hr
       e he q₁ q₂ hq₁ hq₂ hp p q (δ l) (δ k)
@@ -282,7 +288,7 @@ theorem complexificationCohomologyFiberIntegral_chern_square
     congr 1
     change cH hdegree (singularCohomologyCup ℚ X p q _ _) =
       cH (by omega) (cH (by omega) (singularCohomologyCup ℚ X p q _ _))
-    rw [cH_trans] <;> (try dsimp [p, q]) <;> omega
+    rw [cH_trans]
   have hzero (i : Fin (2 * m + j + 1)) (hi : i.val < m ∨ m + j < i.val) : G i = 0 := by
     dsimp only [G, ext]
     rcases hi with hi | hi

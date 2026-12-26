@@ -108,7 +108,7 @@ def sphereDeRhamWindowsMap (r : ℕ) :
     C(SphereDeRhamWindows r, TangentBundle (𝓡 r) (OrthogonalSphere r)) where
   toFun z := orthogonalSphereTangentChart r z.1 z.2.val
   continuous_toFun := continuous_sigma fun b ↦
-    (orthogonalSphereTangentChart r b).continuous.comp continuous_subtype_val
+    (orthogonalSphereTangentChart r b).continuous.comp continuous_subtypeVal
 
 /-- The disjoint-window map respects the same derivative action on the native tangent bundle. -/
 theorem sphereDeRhamWindowsMap_equivariant (r : ℕ)

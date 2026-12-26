@@ -66,7 +66,7 @@ theorem relativeSingularCapProduct_mayerVietoris_representative
       -(relativeSingularCochainEquiv R (A ∪ B) (p + 1) γ.val).val)
     (w : relativeSingularHomology R ((Subtype.val : ↥(U ∩ V) → X) ⁻¹' (A ∪ B)) ((p + 1) + q))
     (hw : relativeSingularHomologyMap R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(↥(U ∩ V), X))
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(↥(U ∩ V), X))
         (A := (Subtype.val : ↥(U ∩ V) → X) ⁻¹' (A ∪ B)) (B := A ∪ B)
         (fun _ hx ↦ hx) ((p + 1) + q) w = relativeSingularCycleClass R (A ∪ B) ((p + 1) + q) z') :
     singularHomologyMayerVietorisBoundary R U V hU hV hcover q
@@ -76,7 +76,7 @@ theorem relativeSingularCapProduct_mayerVietoris_representative
       (-1 : R) ^ (p + 1) • relativeSingularCapProduct R
         ((Subtype.val : ↥(U ∩ V) → X) ⁻¹' (A ∪ B)) (p + 1) q
         (relativeSingularCohomologyPullback R
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(↥(U ∩ V), X))
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C(↥(U ∩ V), X))
           (fun _ hx ↦ hx) (p + 1) (relativeSingularCocycleClass R (A ∪ B) (p + 1) γ)) w := by
   let C := singularChains R X
   let S := singularMayerVietorisShortComplex R U V
@@ -141,25 +141,9 @@ theorem relativeSingularCapProduct_mayerVietoris_representative
     rw [hoverlap]
     exact singularSubspaceChains_singularLocalizedCap R (U ∩ V) (A ∪ B) (p + 1) q c' hcW γ.val
   have hfst : fst.f (q + 1) middle = a := by
-    change fst.f (q + 1) (inl.f (q + 1) a + inr.f (q + 1) b) = a
-    rw [map_add]
-    have h₁ := congrArg (fun f ↦ f.f (q + 1) a) (biprod.inl_fst (X := singularChains R U)
-      (Y := singularChains R V))
-    have h₂ := congrArg (fun f ↦ f.f (q + 1) b) (biprod.inr_fst (X := singularChains R U)
-      (Y := singularChains R V))
-    change fst.f (q + 1) (inl.f (q + 1) a) = a at h₁
-    change fst.f (q + 1) (inr.f (q + 1) b) = 0 at h₂
-    rw [h₁, h₂, add_zero]
+    simp [middle, fst, inl, inr, ← ModuleCat.comp_apply, ← HomologicalComplex.comp_f]
   have hsnd : snd.f (q + 1) middle = b := by
-    change snd.f (q + 1) (inl.f (q + 1) a + inr.f (q + 1) b) = b
-    rw [map_add]
-    have h₁ := congrArg (fun f ↦ f.f (q + 1) a) (biprod.inl_snd (X := singularChains R U)
-      (Y := singularChains R V))
-    have h₂ := congrArg (fun f ↦ f.f (q + 1) b) (biprod.inr_snd (X := singularChains R U)
-      (Y := singularChains R V))
-    change snd.f (q + 1) (inl.f (q + 1) a) = 0 at h₁
-    change snd.f (q + 1) (inr.f (q + 1) b) = b at h₂
-    rw [h₁, h₂, zero_add]
+    simp [middle, snd, inl, inr, ← ModuleCat.comp_apply, ← HomologicalComplex.comp_f]
   -- The two cap lifts have exactly the signed overlap boundary in the original sequence.
   have hboundary : S.f.f q (sign • overlapCycle.val) = S.X₂.d (q + 1) q middle := by
     have hext {x y : S.X₂.X q} (hx : fst.f q x = fst.f q y)
@@ -171,7 +155,7 @@ theorem relativeSingularCapProduct_mayerVietoris_representative
     have hinj (E : Set X) : Function.Injective ((singularSubspaceChains R E).f q) := by
       let : IsSplitMono ((singularSubspaceChains R E).f q) :=
         isSplitMono_singularChainsMap_of_injective R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(E, X)) Subtype.val_injective q
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(E, X)) Subtype.val_injective q
       exact (ModuleCat.mono_iff_injective _).mp inferInstance
     apply hext
     · apply hinj U

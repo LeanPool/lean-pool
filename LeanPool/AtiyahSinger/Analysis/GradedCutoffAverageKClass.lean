@@ -98,33 +98,8 @@ private theorem product_cotangent_inverseOrbit_length
       𝓘(ℝ, VG × VH) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + m))) ∞ a).symm ⟨x, ξ⟩).snd
     ∀ (x : M × N) (ξ : CotangentFiber (n := n + m) x) (a : G × H),
       g.length (a⁻¹ • x).1 (l (η x ξ a)) = g.length x.1 (l ξ) ∧
-      k.length (a⁻¹ • x).2 (r (η x ξ a)) = k.length x.2 (r ξ) := by
-  intro _ _ _ _ _ _ _ _ _ c l r η x ξ a
-  let := smoothCotangentMulAction (n := n + m) (G := G × H) (M := M × N) 𝓘(ℝ, VG × VH)
-  let := smoothCotangentMulAction (n := n) (G := G) (M := M) 𝓘(ℝ, VG)
-  let := smoothCotangentMulAction (n := m) (G := H) (M := N) 𝓘(ℝ, VH)
-  let : MulAction (G × H) (CotangentTotalSpace (n := n) (M := M)) :=
-    MulAction.compHom _ (ContinuousMonoidHom.fst G H).toMonoidHom
-  let : MulAction (G × H) (CotangentTotalSpace (n := m) (M := N)) :=
-    MulAction.compHom _ (ContinuousMonoidHom.snd G H).toMonoidHom
-  have h := cotangentProductHomeomorph_equivariant (n := n) (m := m)
-    (VG := VG) (VH := VH) (G := G) (H := H) M N a⁻¹ ⟨x, ξ⟩
-  rw [cotangentProductHomeomorph_apply, cotangentProductHomeomorph_apply] at h
-  have h₁ := congrArg (fun z ↦ (z.1.snd : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ)) h
-  have h₂ := congrArg (fun z ↦ (z.2.snd : EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ)) h
-  dsimp only [η]
-  rw [Diffeomorph.smul_symm]
-  constructor
-  · rw [show l ((cotangentDiffeomorphMap (Diffeomorph.smul (M := M × N)
-      𝓘(ℝ, VG × VH) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + m))) ∞ a⁻¹) ⟨x, ξ⟩).snd) =
-        (cotangentDiffeomorphMap (Diffeomorph.smul (M := M)
-          𝓘(ℝ, VG) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ a.1⁻¹) ⟨x.1, l ξ⟩).snd from h₁]
-    exact gInv a.1⁻¹ x.1 (l ξ)
-  · rw [show r ((cotangentDiffeomorphMap (Diffeomorph.smul (M := M × N)
-      𝓘(ℝ, VG × VH) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + m))) ∞ a⁻¹) ⟨x, ξ⟩).snd) =
-        (cotangentDiffeomorphMap (Diffeomorph.smul (M := N)
-          𝓘(ℝ, VH) 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) ∞ a.2⁻¹) ⟨x.2, r ξ⟩).snd from h₂]
-    exact kInv a.2⁻¹ x.2 (r ξ)
+      k.length (a⁻¹ • x).2 (r (η x ξ a)) = k.length x.2 (r ξ) :=
+  product_cotangent_inverseOrbit_length_of_invariant_metrics g k gInv kInv
 
 variable [CompactSpace G] [CompactSpace H]
   [MeasurableSpace (G × H)] [BorelSpace (G × H)]
@@ -133,6 +108,71 @@ variable [T2Space M] [CompactSpace M] [T2Space N] [CompactSpace N]
 
 attribute [local instance] t2Space_cotangent locallyCompactSpace_cotangent
   isFiniteRank_pullback
+
+private theorem exists_invariant_control_of_length_bound
+    {A X : Type*} [TopologicalSpace X] [SMul A X] (D B : Set X)
+    (length factorLength : X → ℝ) (radius threshold : ℝ) (hradius : 0 < radius)
+    (hD : IsCompact D) (hDInv : ∀ (a : A) z, a • z ∈ D ↔ z ∈ D)
+    (hInv : ∀ (a : A) z, length (a • z) = length z)
+    (hB : ∀ z ∈ B, length z = 0) (hcompact : ∀ R, IsCompact {z | length z ≤ R})
+    (C : ℝ) (hC : 0 < C) (hbound : ∀ z, length z ≤ C * factorLength z) :
+    ∃ K : Set X, IsCompact K ∧ (∀ (a : A) z, a • z ∈ K ↔ z ∈ K) ∧ D ⊆ K ∧ B ⊆ K ∧
+      ∀ z ∉ K, radius ≤ length z ∧ threshold ≤ factorLength z := by
+  let R := max radius (C * threshold)
+  have hR : 0 < R := hradius.trans_le (le_max_left _ _)
+  refine ⟨D ∪ {z | length z ≤ R}, hD.union (hcompact R), ?_, Set.subset_union_left, ?_, ?_⟩
+  · exact fun a z ↦ (hDInv a z).or (congrArg (fun t ↦ t ≤ R) (hInv a z)).to_iff
+  · exact fun z hz ↦ Or.inr ((hB z hz).le.trans hR.le)
+  · intro z hz
+    have hlarge : R < length z := lt_of_not_ge fun h ↦ hz (Or.inr h)
+    refine ⟨(le_max_left _ _).trans hlarge.le, ?_⟩
+    exact (mul_le_mul_iff_right₀ hC).mp
+      ((le_max_right radius (C * threshold)).trans (hlarge.le.trans (hbound z)))
+
+private theorem exists_invariant_control_of_product_metric_bound
+    {A : Type*} (g : SmoothCotangentMetric (n := n) (M := M))
+    (k : SmoothCotangentMetric (n := m) (M := N)) :
+    letI := euclideanProductChartedSpace (n := n) (m := m) M N
+    letI := isManifold_euclideanProductChartedSpace (n := n) (m := m) M N
+    let X := CotangentTotalSpace (n := n + m) (M := M × N)
+    ∀ (h : SmoothCotangentMetric (n := n + m) (M := M × N)) [SMul A X]
+      (D : Set X) (radius threshold : ℝ), 0 < radius → IsCompact D →
+      (∀ (a : A) z, a • z ∈ D ↔ z ∈ D) →
+      (∀ (a : A) (z : X), h.length (a • z).proj (a • z).snd = h.length z.proj z.snd) →
+      ∃ K : Set X, IsCompact K ∧ (∀ (a : A) z, a • z ∈ K ↔ z ∈ K) ∧ D ⊆ K ∧
+        {z | z.snd = 0} ⊆ K ∧ ∀ z ∉ K,
+          let c := EuclideanSpace.finAddEquivProd (𝕜 := ℝ) (n := n) (m := m)
+          let ξ := z.snd.comp c.symm.toContinuousLinearMap
+          radius ≤ h.length z.proj z.snd ∧
+            threshold ≤ g.length z.proj.1 (ξ.comp (ContinuousLinearMap.inl ℝ _ _)) +
+              k.length z.proj.2 (ξ.comp (ContinuousLinearMap.inr ℝ _ _)) := by
+  let := euclideanProductChartedSpace (n := n) (m := m) M N
+  let := isManifold_euclideanProductChartedSpace (n := n) (m := m) M N
+  intro X h _ D radius threshold hp hD hDInv hInv
+  obtain ⟨C, hC, hbound⟩ := exists_product_cotangent_length_le g k h
+  refine exists_invariant_control_of_length_bound D {z | z.snd = 0}
+    (fun z ↦ h.length z.proj z.snd) _
+    radius threshold hp hD hDInv hInv (fun z hz ↦ (h.length_eq_zero_iff z.proj z.snd).mpr hz)
+    h.isCompact_sublevel C hC ?_
+  intro z
+  have hz := hbound z
+  rw [cotangentProductHomeomorph_apply] at hz
+  exact hz
+
+private theorem dominant_factor
+    {A : Type*} {P Q : Prop} (α β : A → ℝ) (l r R₁ R₂ : ℝ)
+    (hlarge : 2 * max R₁ R₂ ≤ l + r)
+    (hp : R₁ ≤ l → P) (hq : R₂ ≤ r → Q)
+    (hα : r ≤ l → ∀ a, α a = 1) (hβ : l ≤ r → ∀ a, β a = 1) :
+    (P ∧ ∀ a, α a = 1) ∨ (Q ∧ ∀ a, β a = 1) := by
+  rcases le_total r l with hdom | hdom
+  · exact Or.inl ⟨hp (by linarith [le_max_left R₁ R₂]), hα hdom⟩
+  · exact Or.inr ⟨hq (by linarith [le_max_right R₁ R₂]), hβ hdom⟩
+
+omit [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M] [T2Space M] [CompactSpace M] in
+private theorem finiteDimensional_smoothBundle (S : SmoothFiniteComplexBundle (n := n) M)
+    (x : M) : FiniteDimensional ℂ (S.Fiber x) :=
+  VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin S.rank)) S.Fiber x
 
 -- Normalize the averaged homogeneous graded symbol and the original uncut boundary class.
 /-- The actual averaged homogeneous graded symbol has the class of the uncut full boundary. -/
@@ -271,133 +311,69 @@ theorem exists_gradedCutoff_average_kClass_eq
               equivariantHomogeneousSymbolKClass 𝓘(ℝ, VG × VH) σ τ 1 b hb hbEq := by
   classical
   intro _ _ _ _ i₀ i₁ j₀ j₁ _ _ _ _ _ _ _ _ _ c l r S T σ τ e f he hf hσ hτ
-  let left := C.exists_productCutoffWeight_sum_eq_one D.inputEndomorphism g k
-  let right := D.exists_rightProductCutoffWeight_sum_eq_one C.inputEndomorphism k g
-  let δ₁ : ℝ := left.choose
-  let δ₂ : ℝ := right.choose
-  have hδ₁ : 0 < δ₁ := left.choose_spec.1
-  have hδ₂ : 0 < δ₂ := right.choose_spec.1
-  have hδ₁one : δ₁ ≤ 1 := left.choose_spec.2.1
-  have hα := left.choose_spec.2.2
-  have hβ := right.choose_spec.2.2
+  obtain ⟨δ₁, hδ₁, hδ₁one, hα⟩ := C.exists_productCutoffWeight_sum_eq_one D.inputEndomorphism g k
+  obtain ⟨δ₂, hδ₂, _, hβ⟩ := D.exists_rightProductCutoffWeight_sum_eq_one C.inputEndomorphism k g
   refine ⟨min δ₁ δ₂, lt_min hδ₁ hδ₂, (min_le_left _ _).trans hδ₁one, ?_⟩
   intro ε hε hεδ α β a ha h hInv Rb hRb b hb hbEq hbAve _ _ _ _ _ _ _ pr d hd hdFormula
   let B := ellipticSymbolTriple b.val b.property.1.continuous hb
   have hB := ellipticSymbolTriple_isEquivariant 𝓘(ℝ, VG × VH) σ τ
     b.val b.property.1.continuous hb hbEq
-  obtain ⟨c₁, hc₁, hmetric⟩ := exists_product_cotangent_length_le g k h
-  let R := max Rb (c₁ * (2 * max R₁ R₂))
-  have hR : 0 < R := hRb.trans_le (le_max_left _ _)
-  let K := d.control ∪ {z | h.length z.proj z.snd ≤ R}
-  have hK : IsCompact K := d.isCompact_control.union (h.isCompact_sublevel R)
-  have hKInv : ∀ (g : G × H) (z : CotangentTotalSpace (n := n + m) (M := M × N)),
-      g • z ∈ K ↔ z ∈ K := by
-    intro g z
-    exact (hd.invariant_control g z).or
-      (congrArg (fun t : ℝ ↦ t ≤ R) (hInv g z.proj z.snd)).to_iff
-  have hBK : B.control ⊆ K := by
-    intro z hz
-    apply Or.inr
-    change z.snd = 0 at hz
-    change h.length z.proj z.snd ≤ R
-    exact ((h.length_eq_zero_iff _ _).mpr hz).le.trans hR.le
-  have hlen (z : (Kᶜ : Set (CotangentTotalSpace (n := n + m) (M := M × N)))) :
-      R < h.length z.val.proj z.val.snd := lt_of_not_ge (fun hz ↦ z.property (Or.inr hz))
-  have hlarge (z : (Kᶜ : Set (CotangentTotalSpace (n := n + m) (M := M × N)))) :
-      2 * max R₁ R₂ ≤ g.length z.val.proj.1 (l z.val.snd) +
-        k.length z.val.proj.2 (r z.val.snd) := by
-    have hm := hmetric z.val
-    rw [cotangentProductHomeomorph_apply] at hm
-    change h.length z.val.proj z.val.snd ≤ c₁ *
-      (g.length z.val.proj.1 (l z.val.snd) + k.length z.val.proj.2 (r z.val.snd)) at hm
-    have hr := le_max_right Rb (c₁ * (2 * max R₁ R₂))
-    have hz := hlen z
-    dsimp only [R] at hz
-    nlinarith
+  obtain ⟨K, hK, hKInv, hdK, hBK, hlen⟩ :=
+    exists_invariant_control_of_product_metric_bound (A := G × H) g k h
+      d.control Rb (2 * max R₁ R₂) hRb d.isCompact_control hd.invariant_control
+      (fun t z ↦ hInv t z.proj z.snd)
   let η (x : M × N) (ξ : CotangentFiber (n := n + m) x) (a : G × H) :=
     (cotangentDiffeomorphMap (Diffeomorph.smul (M := M × N)
     𝓘(ℝ, VG × VH) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + m))) ∞ a).symm ⟨x, ξ⟩).snd
   have hlength := product_cotangent_inverseOrbit_length g k gInv kInv
   have horbit := equivariantGlobalSymbolLinearMap_product_weighted_reciprocalTensor
     E₀ E₁ F₀ F₁ σ₀ σ₁ τ₀ τ₁ p pi q qi hp hpi hq hqi S T σ τ e f he hf a.val α β ha
-  let (x : M × N) : FiniteDimensional ℂ (S.Fiber x) :=
-    VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin S.rank)) S.Fiber x
-  let (x : M × N) : FiniteDimensional ℂ (T.Fiber x) :=
-    VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin T.rank)) T.Fiber x
-  let (x : M) : FiniteDimensional ℂ (E₀.Fiber x) :=
-    VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin E₀.rank)) E₀.Fiber x
-  let (x : M) : FiniteDimensional ℂ (E₁.Fiber x) :=
-    VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin E₁.rank)) E₁.Fiber x
-  let (x : N) : FiniteDimensional ℂ (F₀.Fiber x) :=
-    VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin F₀.rank)) F₀.Fiber x
-  let (x : N) : FiniteDimensional ℂ (F₁.Fiber x) :=
-    VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin F₁.rank)) F₁.Fiber x
+  let := finiteDimensional_smoothBundle S
+  let := finiteDimensional_smoothBundle T
+  let := finiteDimensional_smoothBundle E₀
+  let := finiteDimensional_smoothBundle E₁
+  let := finiteDimensional_smoothBundle F₀
+  let := finiteDimensional_smoothBundle F₁
   let : ∀ z, FiniteDimensional ℂ ((pr *ᵖ S.Fiber) z) := fun z ↦
-    VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin S.rank)) S.Fiber z.proj
+    finiteDimensional_smoothBundle S z.proj
   let : ∀ z, FiniteDimensional ℂ ((pr *ᵖ T.Fiber) z) := fun z ↦
-    VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin T.rank)) T.Fiber z.proj
-  have H : d.EquivariantlyHomotopic B (σ.pullback pr (fun _ _ ↦ rfl))
-      (τ.pullback pr (fun _ _ ↦ rfl)) := by
-    refine d.equivariantlyHomotopic_of_averagedGradedTensor B
-      (σ.pullback pr (fun _ _ ↦ rfl)) (τ.pullback pr (fun _ _ ↦ rfl)) hd hB
-      K hK hKInv Set.subset_union_left hBK
-      (fun z ↦ e z.proj) (fun z ↦ f z.proj)
-      (fun z ↦ h₀.toCore z.proj.1) (fun z ↦ h₁.toCore z.proj.1)
-      (fun z ↦ k₀.toCore z.proj.2) (fun z ↦ k₁.toCore z.proj.2)
-      (fun z ↦ (p z.proj.1 (l z.snd)).toLinearMap)
-      (fun z ↦ (pi z.proj.1 (l z.snd)).toLinearMap)
-      (fun z ↦ (q z.proj.2 (r z.snd)).toLinearMap)
-      (fun z ↦ (qi z.proj.2 (r z.snd)).toLinearMap)
-      (fun z ↦ hpAdj z.proj.1 (l z.snd)) (fun z ↦ hqAdj z.proj.2 (r z.snd))
-      (fun z t ↦ equivariantGlobalSymbolLinearMap 𝓘(ℝ, VG × VH) σ τ t a.val
-        z.val.proj z.val.snd)
-      (fun z ↦ (continuous_equivariantGlobalSymbol_apply 𝓘(ℝ, VG × VH) σ τ hσ hτ
-        a z.val.proj z.val.snd).integrable_of_hasCompactSupport (μ := ν)
-          (HasCompactSupport.of_compactSpace _))
-      (fun z t ↦ α (t⁻¹ • z.val.proj) (η z.val.proj z.val.snd t))
-      (fun z t ↦ β (t⁻¹ • z.val.proj) (η z.val.proj z.val.snd t)) ?_ ?_ ?_ ?_
-    · intro z v
-      exact (d.enlarge_apply K hK Set.subset_union_left z (e z.val.proj v)).trans
-        (hdFormula ⟨z.val, fun hz ↦ z.property (Or.inl hz)⟩ v)
-    · intro z v
-      exact (B.enlarge_apply K hK hBK z v).trans
-        ((ellipticSymbolTriple_boundary_apply b.val b.property.1.continuous hb
-          ⟨z.val, fun hz ↦ z.property (hBK hz)⟩ v).trans
-            (congrArg (fun L : S.Fiber z.val.proj →L[ℂ] T.Fiber z.val.proj ↦ L v)
-              (hbAve _ _ ((le_max_left _ _).trans (hlen z).le))))
-    · intro z t v
-      exact horbit t z.val.proj z.val.snd v
-    · intro z
-      rcases le_total (k.length z.val.proj.2 (r z.val.snd))
-          (g.length z.val.proj.1 (l z.val.snd)) with hdom | hdom
-      · left
-        have hbig : R₁ ≤ g.length z.val.proj.1 (l z.val.snd) := by
-          have hm := le_max_left R₁ R₂
-          have hz := hlarge z
-          nlinarith
-        refine ⟨hpBij _ _ hbig, ?_⟩
-        intro t
-        apply hα ε hε (hεδ.trans (min_le_left _ _))
-          (t⁻¹ • z.val.proj).1 (t⁻¹ • z.val.proj).2 (η z.val.proj z.val.snd t)
-        change k.length (t⁻¹ • z.val.proj).2 (r (η z.val.proj z.val.snd t)) ≤
-          g.length (t⁻¹ • z.val.proj).1 (l (η z.val.proj z.val.snd t))
-        rw [(hlength _ _ t).1, (hlength _ _ t).2]
-        exact hdom
-      · right
-        have hbig : R₂ ≤ k.length z.val.proj.2 (r z.val.snd) := by
-          have hm := le_max_right R₁ R₂
-          have hz := hlarge z
-          nlinarith
-        refine ⟨hqBij _ _ hbig, ?_⟩
-        intro t
-        apply hβ ε hε (hεδ.trans (min_le_right _ _))
-          (t⁻¹ • z.val.proj).2 (t⁻¹ • z.val.proj).1 (η z.val.proj z.val.snd t)
-        change g.length (t⁻¹ • z.val.proj).1 (l (η z.val.proj z.val.snd t)) ≤
-          k.length (t⁻¹ • z.val.proj).2 (r (η z.val.proj z.val.snd t))
-        rw [(hlength _ _ t).1, (hlength _ _ t).2]
-        exact hdom
-  exact equivariantSupportBundleTriple_kZeroClass_eq_of_homotopic
+    finiteDimensional_smoothBundle T z.proj
+  refine equivariantSupportBundleTriple_kZeroClass_eq_of_homotopic
     (FiniteBundle.ofFamily (pr *ᵖ S.Fiber)) (FiniteBundle.ofFamily (pr *ᵖ T.Fiber))
-    (σ.pullback pr (fun _ _ ↦ rfl)) (τ.pullback pr (fun _ _ ↦ rfl)) d B hd hB H
+    (σ.pullback pr (fun _ _ ↦ rfl)) (τ.pullback pr (fun _ _ ↦ rfl)) d B hd hB ?_
+  refine d.equivariantlyHomotopic_of_averagedGradedTensor B
+    (σ.pullback pr (fun _ _ ↦ rfl)) (τ.pullback pr (fun _ _ ↦ rfl)) hd hB
+    K hK hKInv hdK hBK
+    (fun z ↦ e z.proj) (fun z ↦ f z.proj)
+    (fun z ↦ h₀.toCore z.proj.1) (fun z ↦ h₁.toCore z.proj.1)
+    (fun z ↦ k₀.toCore z.proj.2) (fun z ↦ k₁.toCore z.proj.2)
+    (fun z ↦ (p z.proj.1 (l z.snd)).toLinearMap)
+    (fun z ↦ (pi z.proj.1 (l z.snd)).toLinearMap)
+    (fun z ↦ (q z.proj.2 (r z.snd)).toLinearMap)
+    (fun z ↦ (qi z.proj.2 (r z.snd)).toLinearMap)
+    (fun z ↦ hpAdj z.proj.1 (l z.snd)) (fun z ↦ hqAdj z.proj.2 (r z.snd))
+    (fun z t ↦ equivariantGlobalSymbolLinearMap 𝓘(ℝ, VG × VH) σ τ t a.val
+      z.val.proj z.val.snd)
+    (fun z ↦ (continuous_equivariantGlobalSymbol_apply 𝓘(ℝ, VG × VH) σ τ hσ hτ
+      a z.val.proj z.val.snd).integrable_of_hasCompactSupport (μ := ν)
+        (HasCompactSupport.of_compactSpace _))
+    (fun z t ↦ α (t⁻¹ • z.val.proj) (η z.val.proj z.val.snd t))
+    (fun z t ↦ β (t⁻¹ • z.val.proj) (η z.val.proj z.val.snd t)) ?_ ?_ ?_ ?_
+  · intro z v
+    exact (d.enlarge_apply K hK hdK z (e z.val.proj v)).trans
+      (hdFormula ⟨z.val, fun hz ↦ z.property (hdK hz)⟩ v)
+  · intro z v
+    exact (B.enlarge_apply K hK hBK z v).trans
+      ((ellipticSymbolTriple_boundary_apply b.val b.property.1.continuous hb
+        ⟨z.val, fun hz ↦ z.property (hBK hz)⟩ v).trans
+          (congrArg (fun L : S.Fiber z.val.proj →L[ℂ] T.Fiber z.val.proj ↦ L v)
+            (hbAve _ _ (hlen _ z.property).1)))
+  · exact fun z t v ↦ horbit t z.val.proj z.val.snd v
+  · intro z
+    refine dominant_factor _ _ _ _ R₁ R₂ (hlen _ z.property).2 (hpBij _ _) (hqBij _ _) ?_ ?_
+    · exact fun hdom t ↦ hα ε hε (hεδ.trans (min_le_left _ _)) _ _ _
+        ((hlength _ _ t).2.trans_le (hdom.trans_eq (hlength _ _ t).1.symm))
+    · exact fun hdom t ↦ hβ ε hε (hεδ.trans (min_le_right _ _)) _ _ _
+        ((hlength _ _ t).1.trans_le (hdom.trans_eq (hlength _ _ t).2.symm))
 
 end AtiyahSinger

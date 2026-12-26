@@ -8,8 +8,8 @@ module
 
 public import LeanPool.AtiyahSinger.Analysis.CompatibleChartLocalizedSymbol
 
-import LeanPool.AtiyahSinger.Geometry.AtlasSectionMaps
-import LeanPool.AtiyahSinger.Geometry.ChartLocalization
+public import LeanPool.AtiyahSinger.Geometry.AtlasSectionMaps
+public import LeanPool.AtiyahSinger.Geometry.ChartLocalization
 
 /-!
 # Common full symbols for compatible chart operators
@@ -44,9 +44,23 @@ variable [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M] [T2Space M]
   [SecondCountableTopology M] [CompactSpace M]
 
 
+/-- Multiply the cutoff by a smooth function on the original manifold. -/
+abbrev AtlasChartCutoff.multiplyBaseCutoff
+    {d : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} (C : AtlasChartCutoff A d)
+    (χ : ContMDiffMap 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ) M ℝ ∞)
+    (hd : d ∈ maximalAtlas 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M) : AtlasChartCutoff A d :=
+  { C with
+    cutoff := fun z ↦ C.cutoff z * χ (d.symm z)
+    smooth_cutoff := contDiff_mul_chartCutoff χ d hd _ C.smooth_cutoff
+      (fun _ hy ↦ (C.support_subset hy).1)
+    compact_support := C.compact_support.of_isClosed_subset isClosed_closure
+      tsupport_mul_subset_left
+    support_subset := tsupport_mul_subset_left.trans C.support_subset }
+
 omit [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
   [T2Space M] [SecondCountableTopology M] [CompactSpace M] in
-private theorem localizedFunction_mul_cutoff
+/-- Applying the manifold cutoff before localization multiplies the chart cutoff. -/
+theorem localizedFunction_mul_cutoff
     (d : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (C : AtlasChartCutoff A d)
     (χ : ContMDiffMap 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ) M ℝ ∞)
     (hd : d ∈ maximalAtlas 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M)
@@ -76,6 +90,76 @@ private theorem localizedFunction_mul_cutoff
             (u.val (d.symm y)))
     rw [map_smul, map_smul, Complex.ofReal_mul, smul_smul]
   · simp [AtlasChartCutoff.localizedFunction, image_eq_zero_of_notMem_tsupport hy]
+
+omit [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
+  [T2Space M] [SecondCountableTopology M] [CompactSpace M] in
+private theorem chartCutoff_union_base_support
+    (d : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
+    (Din : AtlasChartCutoff A d) (Dout : AtlasChartCutoff B d)
+    (hio : tsupport Din.cutoff ⊆ d.symm ⁻¹' (B.chart Dout.frameIndex).baseSet)
+    (hoi : tsupport Dout.cutoff ⊆ d.symm ⁻¹' (A.chart Din.frameIndex).baseSet) :
+    let K := d.symm '' (tsupport Dout.cutoff ∪ tsupport Din.cutoff)
+    IsCompact K ∧ K ⊆ d.source ∩ (A.chart Din.frameIndex).baseSet ∩
+      (B.chart Dout.frameIndex).baseSet := by
+  refine ⟨(Dout.compact_support.union Din.compact_support).image_of_continuousOn
+    (d.continuousOn_symm.mono (union_subset (fun _ hy ↦ (Dout.support_subset hy).1)
+      (fun _ hy ↦ (Din.support_subset hy).1))), ?_⟩
+  rintro y ⟨w, hw, rfl⟩
+  rcases hw with hw | hw
+  · exact ⟨⟨d.map_target (Dout.support_subset hw).1, hoi hw⟩, (Dout.support_subset hw).2⟩
+  · exact ⟨⟨d.map_target (Din.support_subset hw).1, (Din.support_subset hw).2⟩, hio hw⟩
+
+open scoped Classical in
+omit [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
+  [SecondCountableTopology M] [CompactSpace M] in
+private theorem open_support_neighborhood {K D : Set M}
+    (hK : IsCompact K) (hD : IsOpen D) (hKD : K ⊆ D) (x : M) :
+    let V := if x ∈ K then D else Kᶜ
+    IsOpen V ∧ x ∈ V := by
+  by_cases hx : x ∈ K
+  · simpa only [ite_eq_left hx] using And.intro hD (hKD hx)
+  · simpa only [ite_eq_right hx, mem_compl_iff] using And.intro hK.isClosed.isOpen_compl hx
+
+private theorem mul_cutoff_eq_zero_of_disjoint {X Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] (d : X → Y) (a : X → ℝ) (χ : Y → ℝ)
+    (h : Disjoint (d '' tsupport a) (tsupport χ)) :
+    (fun y ↦ a y * χ (d y)) = 0 := by
+  funext y
+  by_cases hy : a y = 0
+  · simp [hy]
+  · have hd : d y ∉ tsupport χ := fun hz ↦ Set.disjoint_left.mp h
+      (Set.mem_image_of_mem d (subset_tsupport _ hy)) hz
+    simp [image_eq_zero_of_notMem_tsupport hd]
+
+open scoped Classical in
+private def cutoffAtlasSymbol
+    (d : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
+    (Din : AtlasChartCutoff A d) (Dout : AtlasChartCutoff B d)
+    (a : SymbolFunction n (A.rank Din.frameIndex) (B.rank Dout.frameIndex)) :
+    AtlasSymbolFunction (n := n) E F :=
+  fun y ξ ↦
+    if h : y ∈ d.source ∩ (A.chart Din.frameIndex).baseSet ∩
+        (B.chart Dout.frameIndex).baseSet then
+      ((Dout.cutoff (d y) * Din.cutoff (d y) : ℝ) : ℂ) •
+        ((B.frameLinearEquiv Dout.frameIndex y h.2).symm.toLinearMap.comp
+          (EuclideanSpace.equiv (Fin (B.rank Dout.frameIndex)) ℂ).toLinearMap).comp
+          ((a (d y) (covectorInChart d y ξ)).toLinearMap.comp
+            (((EuclideanSpace.equiv (Fin (A.rank Din.frameIndex)) ℂ).symm.toLinearMap).comp
+              (A.frameLinearEquiv Din.frameIndex y h.1.2).toLinearMap))
+    else 0
+
+omit [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
+  [T2Space M] [SecondCountableTopology M] [CompactSpace M] in
+private theorem extendedFunction_multiplyBaseCutoff
+    {d : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} (D : AtlasChartCutoff A d)
+    (χ : ContMDiffMap 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ) M ℝ ∞)
+    (hd : d ∈ maximalAtlas 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M)
+    (v : 𝓢(EuclideanSpace ℝ (Fin n), EuclideanSpace ℂ (Fin (A.rank D.frameIndex)))) (y : M) :
+    (χ y : ℂ) • D.extendedFunction v y = (D.multiplyBaseCutoff A χ hd).extendedFunction v y := by
+  by_cases hy : y ∈ d.source ∩ (A.chart D.frameIndex).baseSet
+  · simp only [AtlasChartCutoff.extendedFunction, dite_eq_left hy,
+      AtlasChartCutoff.multiplyBaseCutoff, d.left_inv hy.1, Complex.ofReal_mul, smul_smul, mul_comm]
+  · simp only [AtlasChartCutoff.extendedFunction, dite_eq_right hy, smul_zero]
 
 open scoped Classical in
 /-- A common cutoff plateau retains the local actions of every compatible chart member. -/
@@ -141,37 +225,17 @@ private theorem exists_common_local_symbols_with_plateau {m : ℝ} {ι : Type*} 
     (B.chart (Dout j).frameIndex).baseSet
   let K (j : ι) := (d j).symm ''
     (tsupport (Dout j).cutoff ∪ tsupport (Din j).cutoff)
-  have hK (j : ι) : IsCompact (K j) :=
-    ((Dout j).compact_support.union (Din j).compact_support).image_of_continuousOn
-      ((d j).continuousOn_symm.mono (by
-        intro y hy
-        rcases hy with hy | hy
-        · exact ((Dout j).support_subset hy).1
-        · exact ((Din j).support_subset hy).1))
-  have hKD (j : ι) : K j ⊆ D' j := by
-    rintro y ⟨w, hw, rfl⟩
-    rcases hw with hw | hw
-    · exact ⟨⟨(d j).map_target ((Dout j).support_subset hw).1,
-        (hoi j) hw⟩, ((Dout j).support_subset hw).2⟩
-    · exact ⟨⟨(d j).map_target ((Din j).support_subset hw).1,
-        ((Din j).support_subset hw).2⟩, (hio j) hw⟩
-  -- One finite intersection handles every active piece and removes every inactive piece.
   let W' (j : ι) := if x ∈ K j then D' j else (K j)ᶜ
-  have hW' (j : ι) : IsOpen (W' j) := by
-    by_cases hj : x ∈ K j
-    · simpa only [W', ite_eq_left hj] using
-        (((d j).open_source.inter (A.chart (Din j).frameIndex).open_baseSet).inter
-          (B.chart (Dout j).frameIndex).open_baseSet)
-    · simpa only [W', ite_eq_right hj] using (hK j).isClosed.isOpen_compl
-  have hxW' (j : ι) : x ∈ W' j := by
-    by_cases hj : x ∈ K j
-    · simpa only [W', ite_eq_left hj] using hKD j hj
-    · simpa only [W', ite_eq_right hj, mem_compl_iff] using hj
+  have hW' (j : ι) : IsOpen (W' j) ∧ x ∈ W' j := by
+    obtain ⟨hK, hKD⟩ := chartCutoff_union_base_support A B (d j) (Din j) (Dout j) (hio j) (hoi j)
+    exact open_support_neighborhood hK
+      (((d j).open_source.inter (A.chart (Din j).frameIndex).open_baseSet).inter
+        (B.chart (Dout j).frameIndex).open_baseSet) hKD x
   let W := D ∩ ⋂ j, W' j
   have hW : IsOpen W :=
     ((c.open_source.inter (A.chart e).open_baseSet).inter (B.chart f).open_baseSet).inter
-    (isOpen_iInter_of_finite hW')
-  have hxW : x ∈ W := ⟨⟨⟨c.map_target hz.1.1, hz.1.2⟩, hz.2⟩, mem_iInter.mpr hxW'⟩
+    (isOpen_iInter_of_finite (fun j ↦ (hW' j).1))
+  have hxW : x ∈ W := ⟨⟨⟨c.map_target hz.1.1, hz.1.2⟩, hz.2⟩, mem_iInter.mpr (fun j ↦ (hW' j).2)⟩
   obtain ⟨χ, ρ, hcχ, hχW, hxOne, hρ, hcρ, hρT, hρone⟩ :=
     exists_chart_plateau c W hW (fun _ hy ↦ hy.1.1.1) hxW
   have hχD : tsupport χ ⊆ D := hχW.trans inter_subset_left
@@ -196,22 +260,8 @@ private theorem exists_common_local_symbols_with_plateau {m : ℝ} {ι : Type*} 
     (Complex.ofRealCLM.contMDiff.comp χ.contMDiff)
   let Tout := atlasSectionMul B (fun y ↦ (χ y : ℂ))
     (Complex.ofRealCLM.contMDiff.comp χ.contMDiff)
-  let input (j : ι) : AtlasChartCutoff A (d j) :=
-    { (Din j) with
-      cutoff := fun y ↦ (Din j).cutoff y * χ ((d j).symm y)
-      smooth_cutoff := contDiff_mul_chartCutoff χ _ (hd j) _ (Din j).smooth_cutoff
-        (fun y hy ↦ ((Din j).support_subset hy).1)
-      compact_support := (Din j).compact_support.of_isClosed_subset isClosed_closure
-        tsupport_mul_subset_left
-      support_subset := tsupport_mul_subset_left.trans (Din j).support_subset }
-  let output (j : ι) : AtlasChartCutoff B (d j) :=
-    { (Dout j) with
-      cutoff := fun y ↦ (Dout j).cutoff y * χ ((d j).symm y)
-      smooth_cutoff := contDiff_mul_chartCutoff χ _ (hd j) _ (Dout j).smooth_cutoff
-        (fun y hy ↦ ((Dout j).support_subset hy).1)
-      compact_support := (Dout j).compact_support.of_isClosed_subset isClosed_closure
-        tsupport_mul_subset_left
-      support_subset := tsupport_mul_subset_left.trans (Dout j).support_subset }
+  let input (j : ι) := (Din j).multiplyBaseCutoff A χ (hd j)
+  let output (j : ι) := (Dout j).multiplyBaseCutoff B χ (hd j)
   let Rmap (j : ι) := Tout.comp ((Jmap j).comp Tin)
   have hinput (j : ι) (u : A.smoothSections) (y : X) :
       ((Lin j).comp Tin) u y = (input j).localizedFunction u y := by
@@ -222,20 +272,8 @@ private theorem exists_common_local_symbols_with_plateau {m : ℝ} {ι : Type*} 
       (Tout.comp (Lout j) v).val y = (output j).extendedFunction v y := by
     change (χ y : ℂ) • (Lout j v).val y = _
     rw [hLout]
-    by_cases hy : y ∈ (d j).source ∩ (B.chart (Dout j).frameIndex).baseSet
-    · simp only [AtlasChartCutoff.extendedFunction, output, dite_eq_left hy]
-      rw [(d j).left_inv hy.1, Complex.ofReal_mul, smul_smul, mul_comm]
-    · simp [AtlasChartCutoff.extendedFunction, output, hy]
-  let gR (j : ι) : AtlasSymbolFunction (n := n) E F := fun y ξ ↦
-    if h : y ∈ (d j).source ∩ (A.chart (input j).frameIndex).baseSet ∩
-        (B.chart (output j).frameIndex).baseSet then
-      (((output j).cutoff (d j y) * (input j).cutoff (d j y) : ℝ) : ℂ) •
-        ((B.frameLinearEquiv (output j).frameIndex y h.2).symm.toLinearMap.comp
-          (EuclideanSpace.equiv (Fin (B.rank (output j).frameIndex)) ℂ).toLinearMap).comp
-          ((a j (d j y) (covectorInChart (d j) y ξ)).toLinearMap.comp
-            (((EuclideanSpace.equiv (Fin (A.rank (input j).frameIndex)) ℂ).symm.toLinearMap).comp
-              (A.frameLinearEquiv (input j).frameIndex y h.1.2).toLinearMap))
-    else 0
+    exact extendedFunction_multiplyBaseCutoff B (Dout j) χ (hd j) v y
+  let gR (j : ι) := cutoffAtlasSymbol A B (d j) (input j) (output j) (a j)
   have hRsupp (j : ι) : (d j).symm ''
       (tsupport (output j).cutoff ∪ tsupport (input j).cutoff) ⊆ tsupport χ := by
     rw [image_union]
@@ -245,7 +283,7 @@ private theorem exists_common_local_symbols_with_plateau {m : ℝ} {ι : Type*} 
   have hglobal (j : ι) (y : M) (hy : χ y = 1) (ξ) :
       (gR j) y ξ = (g j) y ξ := by
     rw [hg]
-    dsimp only [gR, input, output]
+    dsimp only [gR, cutoffAtlasSymbol, input, output, AtlasChartCutoff.multiplyBaseCutoff]
     split_ifs with hdomain
     · rw [(d j).left_inv hdomain.1.1, hy]
       simp
@@ -270,27 +308,20 @@ private theorem exists_common_local_symbols_with_plateau {m : ℝ} {ι : Type*} 
       · apply IsSymbol.congr_on hV (hplower.restrict (fun y hy ↦ ⟨hVU hy, hactive hy.2.1⟩))
         intro y hy
         funext η
-        have hχy : χ (c.symm y) = 1 := by
-          have hmem : c.symm y ∈ {w | χ w = 1} := interior_subset hy.2.2
-          exact hmem
+        have hχy := interior_subset (s := {w | χ w = 1}) hy.2.2
         simp only [Pi.sub_apply, atlasGlobalSymbolInChart, hglobal j _ hχy]
         rfl
       · intro u y
         rw [hpaction]
         rfl
-    · have hzeroInput : (input j).cutoff = 0 := by
-        funext y
-        by_cases hy : (Din j).cutoff y = 0
-        · simp [input, hy]
-        · have hyK : (d j).symm y ∈ K j :=
-            ⟨y, Or.inr (subset_tsupport _ hy), rfl⟩
-          have hχy : χ ((d j).symm y) = 0 :=
-            image_eq_zero_of_notMem_tsupport (by
-              intro hyχ
-              have hnot := mem_iInter.mp (hχW hyχ).2 j
-              exact (show (d j).symm y ∉ K j by
-                simpa only [W', ite_eq_right hj, mem_compl_iff] using hnot) hyK)
-          simp [input, hχy]
+    · have hzeroInput : (input j).cutoff = 0 :=
+        mul_cutoff_eq_zero_of_disjoint (d j).symm (Din j).cutoff χ
+          (Set.disjoint_left.mpr (by
+            rintro y ⟨w, hw, rfl⟩ hsupp
+            have hn := mem_iInter.mp (hχW hsupp).2 j
+            have hout : (d j).symm w ∉ K j := by
+              simpa only [W', ite_eq_right hj, mem_compl_iff] using hn
+            exact hout ⟨w, Or.inr hw, rfl⟩))
       have hRzero : Rmap j = 0 := by
         apply LinearMap.ext
         intro u
@@ -328,10 +359,8 @@ private theorem exists_common_local_symbols_with_plateau {m : ℝ} {ι : Type*} 
   choose p hp hplower hpaction using hsymbols
   refine ⟨χ, χ.contMDiff, D₀, K₀, rfl, rfl, hcχ, hχD, rfl, ?_,
     V, p, hV, hzV, hVU, ?_, hp, hplower, hpaction⟩
-  · intro y hy
-    exact (interior_subset (s := {y | ρ y = 1})) (hρone hy)
-  · intro y hy
-    exact (interior_subset (s := {y | χ y = 1})) hy.2.2
+  · exact fun y hy ↦ interior_subset (s := {y | ρ y = 1}) (hρone hy)
+  · exact fun y hy ↦ interior_subset (s := {y | χ y = 1}) hy.2.2
 
 open scoped Classical in
 /-- One original chart and one pair of cutoffs localize a finite compatible-chart family. -/

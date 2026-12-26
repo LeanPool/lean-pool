@@ -339,325 +339,337 @@ section
 
 variable {n : ℕ} {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
 
+private def partialFourierDerivative {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
+    (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W)) :
+    𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n),
+      (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) →L[ℝ] W) := by
+  let X := EuclideanSpace ℝ (Fin n)
+  let D := X × X
+  let R : D →L[ℝ] D :=
+    (ContinuousLinearMap.inr ℝ X X).comp (ContinuousLinearMap.fst ℝ X X)
+  let C : (D →L[ℝ] W) →L[ℝ] (D →L[ℝ] W) :=
+    (ContinuousLinearMap.compL ℝ D D W).flip R
+  let L : D →L[ℝ] D →L[ℝ] ℝ :=
+    ((ContinuousLinearMap.compL ℝ D X ℝ).flip (ContinuousLinearMap.snd ℝ X X)).comp
+      ((innerSL ℝ).comp (ContinuousLinearMap.fst ℝ X X))
+  exact SchwartzMap.postcompCLM C (SchwartzMap.fderivCLM ℝ D W S) +
+    ((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) • SchwartzMap.smulRightCLM ℝ W L S
+
+private theorem partialFourierDerivative_apply {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
+    (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
+    (y ξ u v : EuclideanSpace ℝ (Fin n)) :
+    partialFourierDerivative S (y, ξ) (u, v) =
+      fderiv ℝ S (y, ξ) (0, u) +
+        ((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) • ((inner ℝ y v) • S (y, ξ)) := by
+  simp [partialFourierDerivative, SchwartzMap.postcompCLM_apply,
+    SchwartzMap.fderivCLM_apply, SchwartzMap.smulRightCLM_apply_apply]
+
+private theorem partialFourierDerivative_support {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
+    (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
+    (K : Set (EuclideanSpace ℝ (Fin n)))
+    (hS : tsupport S ⊆ Prod.fst ⁻¹' K) :
+    tsupport (partialFourierDerivative S) ⊆ Prod.fst ⁻¹' K := by
+  apply Set.Subset.trans (b := tsupport S) ?_ hS
+  apply closure_minimal ?_ (isClosed_tsupport S)
+  intro z hz
+  by_contra hout
+  have hzero : S z = 0 := image_eq_zero_of_notMem_tsupport hout
+  have hder : fderiv ℝ S z = 0 := by
+    exact image_eq_zero_of_notMem_tsupport
+      (fun h ↦ hout (tsupport_fderiv_subset ℝ h))
+  apply hz
+  apply ContinuousLinearMap.ext
+  intro v
+  rcases z with ⟨y, ξ⟩
+  rcases v with ⟨u, v⟩
+  simp only [partialFourierDerivative_apply, hzero, hder, zero_apply,
+    smul_zero, add_zero]
+
+/- Differentiating the partial Fourier integrand retains an actual Schwartz amplitude. -/
+
+private theorem hasFDerivAt_partialFourier_integrand
+    {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
+    (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
+    (y : EuclideanSpace ℝ (Fin n))
+    (z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) :
+    HasFDerivAt
+      (fun z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) ↦
+        Complex.exp (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (inner ℝ y z.2 : ℂ)) •
+          S (y, z.1))
+      (Complex.exp (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (inner ℝ y z.2 : ℂ)) •
+        partialFourierDerivative S (y, z.1)) z := by
+  let X := EuclideanSpace ℝ (Fin n)
+  let D := X × X
+  let a : ℂ := (-(2 * Real.pi : ℝ) : ℂ) * Complex.I
+  let L : D →L[ℝ] ℂ := a •
+    (Complex.ofRealCLM.comp ((innerSL ℝ y).comp (ContinuousLinearMap.snd ℝ X X)))
+  let R : D →L[ℝ] D :=
+    (ContinuousLinearMap.inr ℝ X X).comp (ContinuousLinearMap.fst ℝ X X)
+  have hp : HasFDerivAt (fun z ↦ Complex.exp (L z)) (Complex.exp (L z) • L) z :=
+    L.hasFDerivAt.cexp
+  have hf : HasFDerivAt (fun z : D ↦ S (y, z.1))
+      ((fderiv ℝ S (y, z.1)).comp R) z := by
+    apply (S.hasFDerivAt (y, z.1)).comp z
+    exact (hasFDerivAt_const y z).prodMk (ContinuousLinearMap.fst ℝ X X).hasFDerivAt
+  convert hp.smul hf using 1
+  · ext w
+    rfl
+  · apply ContinuousLinearMap.ext
+    intro w
+    rcases w with ⟨u, v⟩
+    simp only [partialFourierDerivative_apply, smul_apply,
+      add_apply, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.smulRight_apply, L, R, ContinuousLinearMap.inr_apply,
+      Complex.ofRealCLM_apply, innerSL_apply_apply, smul_add, smul_smul, a]
+    change Complex.exp (a * (inner ℝ y z.2 : ℂ)) •
+        fderiv ℝ S (y, z.1) (0, u) +
+          (Complex.exp (a * (inner ℝ y z.2 : ℂ)) * a) • (inner ℝ y v) • S (y, z.1) =
+      Complex.exp (a * (inner ℝ y z.2 : ℂ)) •
+        fderiv ℝ S (y, z.1) (0, u) +
+          ((Complex.exp (a * (inner ℝ y z.2 : ℂ)) * a) * (inner ℝ y v : ℂ)) • S (y, z.1)
+    rw [← Complex.coe_smul, smul_smul]
+/- Fixed compact support supplies the domination for every parameter derivative. -/
+
+private theorem contDiff_integral_of_fixed_compact_support
+    {P V : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+    (f : P → EuclideanSpace ℝ (Fin n) → V)
+    (hf : ContDiff ℝ ∞ (Function.uncurry f))
+    (K : Set (EuclideanSpace ℝ (Fin n))) (hK : IsCompact K)
+    (hz : ∀ x y, y ∉ K → f x y = 0) :
+    ContDiff ℝ ∞ (fun x ↦ ∫ y, f x y) ∧
+      ∀ k x, Integrable (fun y ↦ iteratedFDeriv ℝ k (fun x ↦ f x y) x) ∧
+        iteratedFDeriv ℝ k (fun x ↦ ∫ y, f x y) x =
+          ∫ y, iteratedFDeriv ℝ k (fun x ↦ f x y) x := by
+  apply contDiff_integral_of_compact_bounds f hf
+  intro L hL k
+  have hD := hf.continuous_iteratedFDeriv (by simp : (k : ℕ∞ω) ≤ ∞)
+  obtain ⟨R, hR⟩ := ((hL.prod hK).image hD).isBounded.exists_norm_le
+  refine ⟨K.indicator (fun _ ↦ max R 0),
+    (integrable_indicator_iff hK.measurableSet).mpr
+      (integrableOn_const (μ := volume) (C := max R 0) hK.measure_lt_top.ne), ?_⟩
+  intro x hx y
+  by_cases hy : y ∈ K
+  · rw [Set.indicator_of_mem hy]
+    have hnorm := norm_mixed_iteratedFDeriv_le f hf k 0 x y
+    have heq : (fun x ↦ iteratedFDeriv ℝ 0 (f x) y) =
+        (continuousMultilinearCurryFin0 ℝ (EuclideanSpace ℝ (Fin n)) V).symm ∘
+          (fun x ↦ f x y) := rfl
+    rw [heq, LinearIsometryEquiv.norm_iteratedFDeriv_comp_left, Nat.add_zero] at hnorm
+    exact hnorm.trans ((hR _ ⟨(x, y), ⟨hx, hy⟩, rfl⟩).trans (le_max_left _ _))
+  · rw [Set.indicator_of_notMem hy]
+    have hzero : (fun x ↦ f x y) = 0 := funext (fun x ↦ hz x y hy)
+    rw [hzero, iteratedFDeriv_zero, Pi.zero_apply, norm_zero]
+/- Partial spatial Fourier transform, with the frequency parameter retained unchanged. -/
+
+private def partialFourier {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
+    (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
+    (z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) : W :=
+  𝓕 (fun y ↦ S (y, z.1)) z.2
+
+private theorem partialFourier_eq_integral {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
+    (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
+    (z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) :
+    partialFourier S z = ∫ y, Complex.exp
+      (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (inner ℝ y z.2 : ℂ)) • S (y, z.1) := by
+  dsimp only [partialFourier]
+  rw [Real.fourier_eq']
+  apply integral_congr_ae
+  filter_upwards with y
+  congr 2
+  push_cast
+  ring
+/- Uniformly compact spatial support makes the partial Fourier transform jointly smooth. -/
+
+private theorem contDiff_partialFourier {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
+    [CompleteSpace W]
+    (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
+    (K : Set (EuclideanSpace ℝ (Fin n))) (hK : IsCompact K)
+    (hS : tsupport S ⊆ Prod.fst ⁻¹' K) :
+    ContDiff ℝ ∞ (partialFourier S) := by
+  let X := EuclideanSpace ℝ (Fin n)
+  let F : (X × X) → X → W := fun z y ↦ Complex.exp
+    (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (inner ℝ y z.2 : ℂ)) • S (y, z.1)
+  have hF : ContDiff ℝ ∞ (Function.uncurry F) := by
+    have hSf : ContDiff ℝ ∞ (fun z : (X × X) × X ↦ S (z.2, z.1.1)) :=
+      S.smooth'.comp (contDiff_snd.prodMk contDiff_fst.fst)
+    have hi : ContDiff ℝ ∞ (fun z : (X × X) × X ↦ (inner ℝ z.2 z.1.2 : ℂ)) :=
+      Complex.ofRealCLM.contDiff.comp (contDiff_snd.inner ℝ contDiff_fst.snd)
+    exact (contDiff_const.mul hi).cexp.smul hSf
+  have hzero (z : X × X) (y : X) (hy : y ∉ K) : F z y = 0 := by
+    have hSz : S (y, z.1) = 0 := image_eq_zero_of_notMem_tsupport (fun h ↦ hy (hS h))
+    simp only [F, hSz, smul_zero]
+  have heq : partialFourier S = fun z ↦ ∫ y, F z y := by
+    funext z
+    exact partialFourier_eq_integral S z
+  rw [heq]
+  exact (contDiff_integral_of_fixed_compact_support F hF K hK hzero).1
+/- The partial transform commutes with its explicit Schwartz-valued derivative amplitude. -/
+
+private theorem fderiv_partialFourier {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
+    [CompleteSpace W]
+    (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
+    (K : Set (EuclideanSpace ℝ (Fin n))) (hK : IsCompact K)
+    (hS : tsupport S ⊆ Prod.fst ⁻¹' K)
+    (z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) :
+    fderiv ℝ (partialFourier S) z = partialFourier (partialFourierDerivative S) z := by
+  let X := EuclideanSpace ℝ (Fin n)
+  let F : (X × X) → X → W := fun z y ↦ Complex.exp
+    (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (inner ℝ y z.2 : ℂ)) • S (y, z.1)
+  have hF : ContDiff ℝ ∞ (Function.uncurry F) := by
+    have hSf : ContDiff ℝ ∞ (fun z : (X × X) × X ↦ S (z.2, z.1.1)) :=
+      S.smooth'.comp (contDiff_snd.prodMk contDiff_fst.fst)
+    have hi : ContDiff ℝ ∞ (fun z : (X × X) × X ↦ (inner ℝ z.2 z.1.2 : ℂ)) :=
+      Complex.ofRealCLM.contDiff.comp (contDiff_snd.inner ℝ contDiff_fst.snd)
+    exact (contDiff_const.mul hi).cexp.smul hSf
+  have hzero (z : X × X) (y : X) (hy : y ∉ K) : F z y = 0 := by
+    have hSz : S (y, z.1) = 0 := image_eq_zero_of_notMem_tsupport (fun h ↦ hy (hS h))
+    simp only [F, hSz, smul_zero]
+  have heq : partialFourier S = fun z ↦ ∫ y, F z y := by
+    funext z
+    exact partialFourier_eq_integral S z
+  obtain ⟨hI, hD⟩ := contDiff_integral_of_fixed_compact_support F hF K hK hzero
+  have hTD : tsupport (partialFourierDerivative S) ⊆ Prod.fst ⁻¹' K :=
+    partialFourierDerivative_support S K hS
+  let G : X → (X × X) →L[ℝ] W := fun y ↦ Complex.exp
+    (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (inner ℝ y z.2 : ℂ)) •
+      partialFourierDerivative S (y, z.1)
+  have hGc : Continuous G := by
+    have hp : Continuous (fun y : X ↦ Complex.exp
+        (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (inner ℝ y z.2 : ℂ))) := by
+      fun_prop
+    exact hp.smul ((partialFourierDerivative S).continuous.comp
+      (continuous_id.prodMk continuous_const))
+  have hGs : HasCompactSupport G := by
+    apply hK.of_isClosed_subset isClosed_closure
+    apply closure_minimal ?_ hK.isClosed
+    intro y hy
+    by_contra hout
+    have ht : partialFourierDerivative S (y, z.1) = 0 :=
+      image_eq_zero_of_notMem_tsupport (fun h ↦ hout (hTD h))
+    exact hy (by simp [G, ht])
+  have hGi : Integrable G := hGc.integrable_of_hasCompactSupport hGs
+  apply ContinuousLinearMap.ext
+  intro v
+  have hOne := congrArg (fun A ↦ A (fun _ : Fin 1 ↦ v)) (hD 1 z).2
+  rw [ContinuousMultilinearMap.integral_apply (hD 1 z).1] at hOne
+  simp only [iteratedFDeriv_one_apply] at hOne
+  rw [heq, hOne, partialFourier_eq_integral]
+  change (∫ y, fderiv ℝ (fun x ↦ F x y) z v) = (∫ y, G y) v
+  rw [ContinuousLinearMap.integral_apply hGi]
+  apply integral_congr_ae
+  filter_upwards with y
+  exact congrArg (fun A ↦ A v) (hasFDerivAt_partialFourier_integrand S y z).fderiv
+/- The partial Fourier transform has rapid joint decay in the retained and dual frequencies. -/
+
+private theorem partialFourier_decay {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
+    (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
+    (K : Set (EuclideanSpace ℝ (Fin n))) (hK : IsCompact K)
+    (hS : tsupport S ⊆ Prod.fst ⁻¹' K) (k : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ z, ‖z‖ ^ k * ‖partialFourier S z‖ ≤ C := by
+  let X := EuclideanSpace ℝ (Fin n)
+  let f : X → X → X → W := fun ξ _ y ↦ (1 + ‖ξ‖) ^ k • S (y, ξ)
+  have hfs (ξ η : X) : ContDiff ℝ ∞ (f ξ η) :=
+    (S.smooth'.comp (contDiff_id.prodMk contDiff_const)).const_smul _
+  have hfc (ξ η : X) : tsupport (f ξ η) ⊆ K := by
+    apply closure_minimal ?_ hK.isClosed
+    intro y hy
+    by_contra hout
+    have hs : S (y, ξ) = 0 :=
+      image_eq_zero_of_notMem_tsupport (fun h ↦ hout (hS h))
+    exact hy (by simp [f, hs])
+  have hb (i : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ ξ η y, y ∈ K →
+      ‖iteratedFDeriv ℝ i (f ξ η) y‖ ≤ C * (1 + ‖η‖) ^ (0 : ℕ) := by
+    let C : ℝ := 2 ^ k * (Finset.Iic (k, i)).sup
+      (fun j ↦ SchwartzMap.seminorm ℝ j.1 j.2) S
+    have hC : 0 ≤ C := by positivity
+    refine ⟨C, hC, ?_⟩
+    intro ξ η y _
+    have hs : ContDiff ℝ ∞ (fun y : X ↦ S (y, ξ)) :=
+      S.smooth'.comp (contDiff_id.prodMk contDiff_const)
+    have hm := norm_mixed_iteratedFDeriv_le (fun y ξ : X ↦ S (y, ξ)) S.smooth' i 0 y ξ
+    have heq : (fun y : X ↦ iteratedFDeriv ℝ 0 (fun ξ : X ↦ S (y, ξ)) ξ) =
+        (continuousMultilinearCurryFin0 ℝ X W).symm ∘ (fun y : X ↦ S (y, ξ)) := rfl
+    rw [heq, LinearIsometryEquiv.norm_iteratedFDeriv_comp_left, Nat.add_zero] at hm
+    have hw := SchwartzMap.one_add_le_sup_seminorm_apply (𝕜 := ℝ)
+      (m := (k, i)) (le_refl k) (le_refl i) S (y, ξ)
+    have hnorm : ‖ξ‖ ≤ ‖(y, ξ)‖ := by
+      rw [Prod.norm_def]
+      exact le_max_right _ _
+    dsimp only [f]
+    rw [iteratedFDeriv_const_smul_apply' (hs.of_le (by simp)).contDiffAt,
+      norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+    simpa only [pow_zero, mul_one] using
+      (mul_le_mul (pow_le_pow_left₀ (by positivity) (by linarith : 1 + ‖ξ‖ ≤ 1 + ‖(y, ξ)‖) k)
+        hm (norm_nonneg _) (by positivity)).trans hw
+  obtain ⟨C, hC, hbound⟩ := fourier_diagonal_decay_of_compact_support f hfs K hK hfc
+    0 hb 1 one_ne_zero k
+  refine ⟨C, hC, ?_⟩
+  intro z
+  have hFourier : 𝓕 (f z.1 z.2) z.2 =
+      (1 + ‖z.1‖) ^ k • partialFourier S z := by
+    rw [Real.fourier_eq', partialFourier_eq_integral, ← integral_smul]
+    apply integral_congr_ae
+    filter_upwards with y
+    change Complex.exp ((-2 * Real.pi * inner ℝ y z.2 : ℝ) * Complex.I) •
+        ((1 + ‖z.1‖) ^ k • S (y, z.1)) =
+      (1 + ‖z.1‖) ^ k •
+        (Complex.exp (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) *
+          (inner ℝ y z.2 : ℂ)) • S (y, z.1))
+    rw [smul_comm]
+    congr 2
+    push_cast
+    ring_nf
+  have hvalue := hbound z.1 z.2
+  rw [one_smul, hFourier, norm_smul, Real.norm_eq_abs,
+    abs_of_nonneg (by positivity)] at hvalue
+  have hweight : ‖z‖ ≤ (1 + ‖z.1‖) * (1 + ‖z.2‖) := by
+    rw [Prod.norm_def]
+    apply max_le <;> nlinarith [norm_nonneg z.1, norm_nonneg z.2]
+  have hcancel : (1 + ‖z.2‖) ^ k * (1 + ‖z.2‖) ^ (-(k : ℝ)) = 1 := by
+    rw [← Real.rpow_natCast, ← Real.rpow_add (by positivity), add_neg_cancel,
+      Real.rpow_zero]
+  calc
+    _ ≤ ((1 + ‖z.1‖) * (1 + ‖z.2‖)) ^ k * ‖partialFourier S z‖ := by gcongr
+    _ = (1 + ‖z.2‖) ^ k * ((1 + ‖z.1‖) ^ k * ‖partialFourier S z‖) := by
+      rw [mul_pow]
+      ring
+    _ ≤ (1 + ‖z.2‖) ^ k * (C * (1 + ‖z.2‖) ^ (-(k : ℝ))) := by gcongr
+    _ = C := by rw [← mul_assoc, mul_comm _ C, mul_assoc, hcancel, mul_one]
+/- Iterating the explicit derivative amplitude proves decay at every derivative order. -/
+
+private theorem partialFourier_iteratedFDeriv_decay
+    {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
+    [CompleteSpace W] [SecondCountableTopology W]
+    (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
+    (K : Set (EuclideanSpace ℝ (Fin n))) (hK : IsCompact K)
+    (hS : tsupport S ⊆ Prod.fst ⁻¹' K) (k d : ℕ) :
+    ∃ C : ℝ, ∀ z, ‖z‖ ^ k * ‖iteratedFDeriv ℝ d (partialFourier S) z‖ ≤ C := by
+  induction d generalizing W with
+  | zero =>
+    obtain ⟨C, _, hC⟩ := partialFourier_decay S K hK hS k
+    refine ⟨C, ?_⟩
+    intro z
+    simpa only [iteratedFDeriv_zero_eq_comp, Function.comp_apply,
+      LinearIsometryEquiv.norm_map] using hC z
+  | succ d ih =>
+    obtain ⟨C, hC⟩ := ih (partialFourierDerivative S)
+      (partialFourierDerivative_support S K hS)
+    refine ⟨C, ?_⟩
+    intro z
+    rw [← norm_iteratedFDeriv_fderiv]
+    have hd : fderiv ℝ (partialFourier S) =
+        partialFourier (partialFourierDerivative S) :=
+      funext (fderiv_partialFourier S K hK hS)
+    rw [hd]
+    exact hC z
+
 /-- Partial Fourier transform preserves joint Schwartz decay under compact spatial support. -/
 private def partialFourierSchwartz [CompleteSpace W] [SecondCountableTopology W]
     (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
     (K : Set (EuclideanSpace ℝ (Fin n))) (hK : IsCompact K)
     (hS : tsupport S ⊆ Prod.fst ⁻¹' K) :
     𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W) := by
-  let partialFourierDerivative {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
-      (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W)) :
-      𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n),
-        (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) →L[ℝ] W) := by
-    let X := EuclideanSpace ℝ (Fin n)
-    let D := X × X
-    let R : D →L[ℝ] D :=
-      (ContinuousLinearMap.inr ℝ X X).comp (ContinuousLinearMap.fst ℝ X X)
-    let C : (D →L[ℝ] W) →L[ℝ] (D →L[ℝ] W) :=
-      (ContinuousLinearMap.compL ℝ D D W).flip R
-    let L : D →L[ℝ] D →L[ℝ] ℝ :=
-      ((ContinuousLinearMap.compL ℝ D X ℝ).flip (ContinuousLinearMap.snd ℝ X X)).comp
-        ((innerSL ℝ).comp (ContinuousLinearMap.fst ℝ X X))
-    exact SchwartzMap.postcompCLM C (SchwartzMap.fderivCLM ℝ D W S) +
-      ((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) • SchwartzMap.smulRightCLM ℝ W L S
-  have partialFourierDerivative_apply {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
-      (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
-      (y ξ u v : EuclideanSpace ℝ (Fin n)) :
-      partialFourierDerivative S (y, ξ) (u, v) =
-        fderiv ℝ S (y, ξ) (0, u) +
-          ((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) • ((inner ℝ y v) • S (y, ξ)) := by
-    simp [partialFourierDerivative, SchwartzMap.postcompCLM_apply,
-      SchwartzMap.fderivCLM_apply, SchwartzMap.smulRightCLM_apply_apply]
-  have partialFourierDerivative_support {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
-      (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
-      (K : Set (EuclideanSpace ℝ (Fin n)))
-      (hS : tsupport S ⊆ Prod.fst ⁻¹' K) :
-      tsupport (partialFourierDerivative S) ⊆ Prod.fst ⁻¹' K := by
-    apply Set.Subset.trans (b := tsupport S) ?_ hS
-    apply closure_minimal ?_ (isClosed_tsupport S)
-    intro z hz
-    by_contra hout
-    have hzero : S z = 0 := image_eq_zero_of_notMem_tsupport hout
-    have hder : fderiv ℝ S z = 0 := by
-      exact image_eq_zero_of_notMem_tsupport
-        (fun h ↦ hout (tsupport_fderiv_subset ℝ h))
-    apply hz
-    apply ContinuousLinearMap.ext
-    intro v
-    rcases z with ⟨y, ξ⟩
-    rcases v with ⟨u, v⟩
-    simp only [partialFourierDerivative_apply, hzero, hder, zero_apply,
-      smul_zero, add_zero]
-  /- Differentiating the partial Fourier integrand retains an actual Schwartz amplitude. -/
-  have hasFDerivAt_partialFourier_integrand {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
-      (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
-      (y : EuclideanSpace ℝ (Fin n))
-      (z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) :
-      HasFDerivAt
-        (fun z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) ↦
-          Complex.exp (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (inner ℝ y z.2 : ℂ)) •
-            S (y, z.1))
-        (Complex.exp (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (inner ℝ y z.2 : ℂ)) •
-          partialFourierDerivative S (y, z.1)) z := by
-    let X := EuclideanSpace ℝ (Fin n)
-    let D := X × X
-    let a : ℂ := (-(2 * Real.pi : ℝ) : ℂ) * Complex.I
-    let L : D →L[ℝ] ℂ := a •
-      (Complex.ofRealCLM.comp ((innerSL ℝ y).comp (ContinuousLinearMap.snd ℝ X X)))
-    let R : D →L[ℝ] D :=
-      (ContinuousLinearMap.inr ℝ X X).comp (ContinuousLinearMap.fst ℝ X X)
-    have hp : HasFDerivAt (fun z ↦ Complex.exp (L z)) (Complex.exp (L z) • L) z :=
-      L.hasFDerivAt.cexp
-    have hf : HasFDerivAt (fun z : D ↦ S (y, z.1))
-        ((fderiv ℝ S (y, z.1)).comp R) z := by
-      apply (S.hasFDerivAt (y, z.1)).comp z
-      exact (hasFDerivAt_const y z).prodMk (ContinuousLinearMap.fst ℝ X X).hasFDerivAt
-    convert hp.smul hf using 1
-    · ext w
-      rfl
-    · apply ContinuousLinearMap.ext
-      intro w
-      rcases w with ⟨u, v⟩
-      simp only [partialFourierDerivative_apply, smul_apply,
-        add_apply, ContinuousLinearMap.comp_apply,
-        ContinuousLinearMap.smulRight_apply, L, R, ContinuousLinearMap.inr_apply,
-        Complex.ofRealCLM_apply, innerSL_apply_apply, smul_add, smul_smul, a]
-      change Complex.exp (a * (inner ℝ y z.2 : ℂ)) •
-          fderiv ℝ S (y, z.1) (0, u) +
-            (Complex.exp (a * (inner ℝ y z.2 : ℂ)) * a) • (inner ℝ y v) • S (y, z.1) =
-        Complex.exp (a * (inner ℝ y z.2 : ℂ)) •
-          fderiv ℝ S (y, z.1) (0, u) +
-            ((Complex.exp (a * (inner ℝ y z.2 : ℂ)) * a) * (inner ℝ y v : ℂ)) • S (y, z.1)
-      rw [← Complex.coe_smul, smul_smul]
-  /- Fixed compact support supplies the domination for every parameter derivative. -/
-  have contDiff_integral_of_fixed_compact_support
-      {P V : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-      [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
-      [SecondCountableTopology V]
-      (f : P → EuclideanSpace ℝ (Fin n) → V)
-      (hf : ContDiff ℝ ∞ (Function.uncurry f))
-      (K : Set (EuclideanSpace ℝ (Fin n))) (hK : IsCompact K)
-      (hz : ∀ x y, y ∉ K → f x y = 0) :
-      ContDiff ℝ ∞ (fun x ↦ ∫ y, f x y) ∧
-        ∀ k x, Integrable (fun y ↦ iteratedFDeriv ℝ k (fun x ↦ f x y) x) ∧
-          iteratedFDeriv ℝ k (fun x ↦ ∫ y, f x y) x =
-            ∫ y, iteratedFDeriv ℝ k (fun x ↦ f x y) x := by
-    apply contDiff_integral_of_compact_bounds f hf
-    intro L hL k
-    have hD := hf.continuous_iteratedFDeriv (by simp : (k : ℕ∞ω) ≤ ∞)
-    obtain ⟨R, hR⟩ := ((hL.prod hK).image hD).isBounded.exists_norm_le
-    refine ⟨K.indicator (fun _ ↦ max R 0),
-      (integrable_indicator_iff hK.measurableSet).mpr
-        (integrableOn_const (μ := volume) (C := max R 0) hK.measure_lt_top.ne), ?_⟩
-    intro x hx y
-    by_cases hy : y ∈ K
-    · rw [Set.indicator_of_mem hy]
-      have hnorm := norm_mixed_iteratedFDeriv_le f hf k 0 x y
-      have heq : (fun x ↦ iteratedFDeriv ℝ 0 (f x) y) =
-          (continuousMultilinearCurryFin0 ℝ (EuclideanSpace ℝ (Fin n)) V).symm ∘
-            (fun x ↦ f x y) := rfl
-      rw [heq, LinearIsometryEquiv.norm_iteratedFDeriv_comp_left, Nat.add_zero] at hnorm
-      exact hnorm.trans ((hR _ ⟨(x, y), ⟨hx, hy⟩, rfl⟩).trans (le_max_left _ _))
-    · rw [Set.indicator_of_notMem hy]
-      have hzero : (fun x ↦ f x y) = 0 := funext (fun x ↦ hz x y hy)
-      rw [hzero, iteratedFDeriv_zero, Pi.zero_apply, norm_zero]
-  /- Partial spatial Fourier transform, with the frequency parameter retained unchanged. -/
-  let partialFourier {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
-      (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
-      (z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) : W :=
-    𝓕 (fun y ↦ S (y, z.1)) z.2
-  have partialFourier_eq_integral {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
-      (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
-      (z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) :
-      partialFourier S z = ∫ y, Complex.exp
-        (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (inner ℝ y z.2 : ℂ)) • S (y, z.1) := by
-    dsimp only [partialFourier]
-    rw [Real.fourier_eq']
-    apply integral_congr_ae
-    filter_upwards with y
-    congr 2
-    push_cast
-    ring
-  /- Uniformly compact spatial support makes the partial Fourier transform jointly smooth. -/
-  have contDiff_partialFourier {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
-      [CompleteSpace W] [SecondCountableTopology W]
-      (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
-      (K : Set (EuclideanSpace ℝ (Fin n))) (hK : IsCompact K)
-      (hS : tsupport S ⊆ Prod.fst ⁻¹' K) :
-      ContDiff ℝ ∞ (partialFourier S) := by
-    let X := EuclideanSpace ℝ (Fin n)
-    let F : (X × X) → X → W := fun z y ↦ Complex.exp
-      (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (inner ℝ y z.2 : ℂ)) • S (y, z.1)
-    have hF : ContDiff ℝ ∞ (Function.uncurry F) := by
-      have hSf : ContDiff ℝ ∞ (fun z : (X × X) × X ↦ S (z.2, z.1.1)) :=
-        S.smooth'.comp (contDiff_snd.prodMk contDiff_fst.fst)
-      have hi : ContDiff ℝ ∞ (fun z : (X × X) × X ↦ (inner ℝ z.2 z.1.2 : ℂ)) :=
-        Complex.ofRealCLM.contDiff.comp (contDiff_snd.inner ℝ contDiff_fst.snd)
-      exact (contDiff_const.mul hi).cexp.smul hSf
-    have hzero (z : X × X) (y : X) (hy : y ∉ K) : F z y = 0 := by
-      have hSz : S (y, z.1) = 0 := image_eq_zero_of_notMem_tsupport (fun h ↦ hy (hS h))
-      simp only [F, hSz, smul_zero]
-    have heq : partialFourier S = fun z ↦ ∫ y, F z y := by
-      funext z
-      exact partialFourier_eq_integral S z
-    rw [heq]
-    exact (contDiff_integral_of_fixed_compact_support F hF K hK hzero).1
-  /- The partial transform commutes with its explicit Schwartz-valued derivative amplitude. -/
-  have fderiv_partialFourier {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
-      [CompleteSpace W] [SecondCountableTopology W]
-      (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
-      (K : Set (EuclideanSpace ℝ (Fin n))) (hK : IsCompact K)
-      (hS : tsupport S ⊆ Prod.fst ⁻¹' K)
-      (z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) :
-      fderiv ℝ (partialFourier S) z = partialFourier (partialFourierDerivative S) z := by
-    let X := EuclideanSpace ℝ (Fin n)
-    let F : (X × X) → X → W := fun z y ↦ Complex.exp
-      (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (inner ℝ y z.2 : ℂ)) • S (y, z.1)
-    have hF : ContDiff ℝ ∞ (Function.uncurry F) := by
-      have hSf : ContDiff ℝ ∞ (fun z : (X × X) × X ↦ S (z.2, z.1.1)) :=
-        S.smooth'.comp (contDiff_snd.prodMk contDiff_fst.fst)
-      have hi : ContDiff ℝ ∞ (fun z : (X × X) × X ↦ (inner ℝ z.2 z.1.2 : ℂ)) :=
-        Complex.ofRealCLM.contDiff.comp (contDiff_snd.inner ℝ contDiff_fst.snd)
-      exact (contDiff_const.mul hi).cexp.smul hSf
-    have hzero (z : X × X) (y : X) (hy : y ∉ K) : F z y = 0 := by
-      have hSz : S (y, z.1) = 0 := image_eq_zero_of_notMem_tsupport (fun h ↦ hy (hS h))
-      simp only [F, hSz, smul_zero]
-    have heq : partialFourier S = fun z ↦ ∫ y, F z y := by
-      funext z
-      exact partialFourier_eq_integral S z
-    obtain ⟨hI, hD⟩ := contDiff_integral_of_fixed_compact_support F hF K hK hzero
-    have hTD : tsupport (partialFourierDerivative S) ⊆ Prod.fst ⁻¹' K :=
-      partialFourierDerivative_support S K hS
-    let G : X → (X × X) →L[ℝ] W := fun y ↦ Complex.exp
-      (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (inner ℝ y z.2 : ℂ)) •
-        partialFourierDerivative S (y, z.1)
-    have hGc : Continuous G := by
-      have hp : Continuous (fun y : X ↦ Complex.exp
-          (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (inner ℝ y z.2 : ℂ))) := by
-        fun_prop
-      exact hp.smul ((partialFourierDerivative S).continuous.comp
-        (continuous_id.prodMk continuous_const))
-    have hGs : HasCompactSupport G := by
-      apply hK.of_isClosed_subset isClosed_closure
-      apply closure_minimal ?_ hK.isClosed
-      intro y hy
-      by_contra hout
-      have ht : partialFourierDerivative S (y, z.1) = 0 :=
-        image_eq_zero_of_notMem_tsupport (fun h ↦ hout (hTD h))
-      exact hy (by simp [G, ht])
-    have hGi : Integrable G := hGc.integrable_of_hasCompactSupport hGs
-    apply ContinuousLinearMap.ext
-    intro v
-    have hOne := congrArg (fun A ↦ A (fun _ : Fin 1 ↦ v)) (hD 1 z).2
-    rw [ContinuousMultilinearMap.integral_apply (hD 1 z).1] at hOne
-    simp only [iteratedFDeriv_one_apply] at hOne
-    rw [heq, hOne, partialFourier_eq_integral]
-    change (∫ y, fderiv ℝ (fun x ↦ F x y) z v) = (∫ y, G y) v
-    rw [ContinuousLinearMap.integral_apply hGi]
-    apply integral_congr_ae
-    filter_upwards with y
-    exact congrArg (fun A ↦ A v) (hasFDerivAt_partialFourier_integrand S y z).fderiv
-  /- The partial Fourier transform has rapid joint decay in the retained and dual frequencies. -/
-  have partialFourier_decay {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
-      [CompleteSpace W] [SecondCountableTopology W]
-      (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
-      (K : Set (EuclideanSpace ℝ (Fin n))) (hK : IsCompact K)
-      (hS : tsupport S ⊆ Prod.fst ⁻¹' K) (k : ℕ) :
-      ∃ C : ℝ, 0 ≤ C ∧ ∀ z, ‖z‖ ^ k * ‖partialFourier S z‖ ≤ C := by
-    let X := EuclideanSpace ℝ (Fin n)
-    let f : X → X → X → W := fun ξ _ y ↦ (1 + ‖ξ‖) ^ k • S (y, ξ)
-    have hfs (ξ η : X) : ContDiff ℝ ∞ (f ξ η) :=
-      (S.smooth'.comp (contDiff_id.prodMk contDiff_const)).const_smul _
-    have hfc (ξ η : X) : tsupport (f ξ η) ⊆ K := by
-      apply closure_minimal ?_ hK.isClosed
-      intro y hy
-      by_contra hout
-      have hs : S (y, ξ) = 0 :=
-        image_eq_zero_of_notMem_tsupport (fun h ↦ hout (hS h))
-      exact hy (by simp [f, hs])
-    have hb (i : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ ξ η y, y ∈ K →
-        ‖iteratedFDeriv ℝ i (f ξ η) y‖ ≤ C * (1 + ‖η‖) ^ (0 : ℕ) := by
-      let C : ℝ := 2 ^ k * (Finset.Iic (k, i)).sup
-        (fun j ↦ SchwartzMap.seminorm ℝ j.1 j.2) S
-      have hC : 0 ≤ C := by positivity
-      refine ⟨C, hC, ?_⟩
-      intro ξ η y _
-      have hs : ContDiff ℝ ∞ (fun y : X ↦ S (y, ξ)) :=
-        S.smooth'.comp (contDiff_id.prodMk contDiff_const)
-      have hm := norm_mixed_iteratedFDeriv_le (fun y ξ : X ↦ S (y, ξ)) S.smooth' i 0 y ξ
-      have heq : (fun y : X ↦ iteratedFDeriv ℝ 0 (fun ξ : X ↦ S (y, ξ)) ξ) =
-          (continuousMultilinearCurryFin0 ℝ X W).symm ∘ (fun y : X ↦ S (y, ξ)) := rfl
-      rw [heq, LinearIsometryEquiv.norm_iteratedFDeriv_comp_left, Nat.add_zero] at hm
-      have hw := SchwartzMap.one_add_le_sup_seminorm_apply (𝕜 := ℝ)
-        (m := (k, i)) (le_refl k) (le_refl i) S (y, ξ)
-      have hnorm : ‖ξ‖ ≤ ‖(y, ξ)‖ := by
-        rw [Prod.norm_def]
-        exact le_max_right _ _
-      dsimp only [f]
-      rw [iteratedFDeriv_const_smul_apply' (hs.of_le (by simp)).contDiffAt,
-        norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
-      simpa only [pow_zero, mul_one] using
-        (mul_le_mul (pow_le_pow_left₀ (by positivity) (by linarith : 1 + ‖ξ‖ ≤ 1 + ‖(y, ξ)‖) k)
-          hm (norm_nonneg _) (by positivity)).trans hw
-    obtain ⟨C, hC, hbound⟩ := fourier_diagonal_decay_of_compact_support f hfs K hK hfc
-      0 hb 1 one_ne_zero k
-    refine ⟨C, hC, ?_⟩
-    intro z
-    have hFourier : 𝓕 (f z.1 z.2) z.2 =
-        (1 + ‖z.1‖) ^ k • partialFourier S z := by
-      rw [Real.fourier_eq', partialFourier_eq_integral, ← integral_smul]
-      apply integral_congr_ae
-      filter_upwards with y
-      change Complex.exp ((-2 * Real.pi * inner ℝ y z.2 : ℝ) * Complex.I) •
-          ((1 + ‖z.1‖) ^ k • S (y, z.1)) =
-        (1 + ‖z.1‖) ^ k •
-          (Complex.exp (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) *
-            (inner ℝ y z.2 : ℂ)) • S (y, z.1))
-      rw [smul_comm]
-      congr 2
-      push_cast
-      ring_nf
-    have hvalue := hbound z.1 z.2
-    rw [one_smul, hFourier, norm_smul, Real.norm_eq_abs,
-      abs_of_nonneg (by positivity)] at hvalue
-    have hweight : ‖z‖ ≤ (1 + ‖z.1‖) * (1 + ‖z.2‖) := by
-      rw [Prod.norm_def]
-      apply max_le <;> nlinarith [norm_nonneg z.1, norm_nonneg z.2]
-    have hcancel : (1 + ‖z.2‖) ^ k * (1 + ‖z.2‖) ^ (-(k : ℝ)) = 1 := by
-      rw [← Real.rpow_natCast, ← Real.rpow_add (by positivity), add_neg_cancel,
-        Real.rpow_zero]
-    calc
-      _ ≤ ((1 + ‖z.1‖) * (1 + ‖z.2‖)) ^ k * ‖partialFourier S z‖ := by gcongr
-      _ = (1 + ‖z.2‖) ^ k * ((1 + ‖z.1‖) ^ k * ‖partialFourier S z‖) := by
-        rw [mul_pow]
-        ring
-      _ ≤ (1 + ‖z.2‖) ^ k * (C * (1 + ‖z.2‖) ^ (-(k : ℝ))) := by gcongr
-      _ = C := by rw [← mul_assoc, mul_comm _ C, mul_assoc, hcancel, mul_one]
-  /- Iterating the explicit derivative amplitude proves decay at every derivative order. -/
-  have partialFourier_iteratedFDeriv_decay {W : Type} [NormedAddCommGroup W] [NormedSpace ℂ W]
-      [CompleteSpace W] [SecondCountableTopology W]
-      (S : 𝓢(EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n), W))
-      (K : Set (EuclideanSpace ℝ (Fin n))) (hK : IsCompact K)
-      (hS : tsupport S ⊆ Prod.fst ⁻¹' K) (k d : ℕ) :
-      ∃ C : ℝ, ∀ z, ‖z‖ ^ k * ‖iteratedFDeriv ℝ d (partialFourier S) z‖ ≤ C := by
-    induction d generalizing W with
-    | zero =>
-      obtain ⟨C, _, hC⟩ := partialFourier_decay S K hK hS k
-      refine ⟨C, ?_⟩
-      intro z
-      simpa only [iteratedFDeriv_zero_eq_comp, Function.comp_apply,
-        LinearIsometryEquiv.norm_map] using hC z
-    | succ d ih =>
-      obtain ⟨C, hC⟩ := ih (partialFourierDerivative S)
-        (partialFourierDerivative_support S K hS)
-      refine ⟨C, ?_⟩
-      intro z
-      rw [← norm_iteratedFDeriv_fderiv]
-      have hd : fderiv ℝ (partialFourier S) =
-          partialFourier (partialFourierDerivative S) :=
-        funext (fderiv_partialFourier S K hK hS)
-      rw [hd]
-      exact hC z
   exact {
     toFun := partialFourier S
     smooth' := contDiff_partialFourier S K hK hS

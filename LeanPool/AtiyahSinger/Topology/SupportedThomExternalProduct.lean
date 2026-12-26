@@ -205,7 +205,7 @@ theorem supportedThomHom_externalProduct
     exact Prod.ext (hpoint z).symm rfl
   have hproper : IsProperMap r :=
     isProperMap_of_comp_of_t2 r.continuous
-      (continuous_snd.comp continuous_subtype_val)
+      (continuous_snd.comp continuous_subtypeVal)
       (show IsProperMap ((fun z : N ↦ z.val.2) ∘ r) from
         isProperMap_snd_of_compactSpace)
   have hdetect : Function.Injective (compactSupportKZeroOpenPushforward j hj) :=

@@ -122,7 +122,7 @@ theorem contDiffOn_principalSymbol_in_chart {m : ℕ} (P : AtlasDifferentialOper
       (⟨y, (A.frameLinearEquiv i y hyi).symm v⟩ : TotalSpace Unit E) := by
     exact (TotalSpace.mk_cast (F := Unit) (E := E)
       ((A.chart i).proj_symm_apply' (x := v) hyi)
-      ((A.chart i).toOpenPartialHomeomorph.symm (y, v)).2).symm
+      ((A.chart i).toOpenPartialHomeomorph.symm (y, v)).snd).symm
   change (let u := (A.chart i).toPartialEquiv.symm (c.symm w.1, v)
     (B.chart j ⟨u.proj, P.principalSymbol u.proj
       ((innerSL ℝ w.2).comp (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n))

@@ -163,6 +163,46 @@ private theorem cutoffPullback_mul_on_plateau
     have hχx : χ x = 0 := image_eq_zero_of_notMem_tsupport (fun h ↦ hx (hχ h))
     rw [hδx, hχx, zero_smul, zero_smul]
 
+private theorem fold_coordinateAmplitude_scalar_cutoffs {n r q : ℕ}
+    (e : OpenPartialHomeomorph (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin n)))
+    (ρ σ : EuclideanSpace ℝ (Fin n) → ℝ)
+    (γ : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) → ℝ)
+    (b : SymbolFunction n r q) :
+    (fun x y ξ ↦ ((ρ x : ℂ) • ContinuousLinearMap.id ℂ _).comp
+      ((coordinateAmplitude e γ b x y ξ).comp ((σ y : ℂ) • ContinuousLinearMap.id ℂ _))) =
+        coordinateAmplitude e (fun z ↦ ρ z.1 * σ z.2 * γ z) b := by
+  funext x y ξ
+  apply ContinuousLinearMap.ext
+  intro v
+  simp only [coordinateAmplitude, ContinuousLinearMap.comp_apply, smul_apply,
+    ContinuousLinearMap.id_apply, map_smul, ← Complex.coe_smul, smul_smul, Complex.ofReal_mul]
+  congr 1
+  ring
+
+private theorem coordinateAmplitude_diag_of_cutoff {n r q : ℕ}
+    (e : OpenPartialHomeomorph (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin n)))
+    (he : ContDiffOn ℝ ∞ e e.source) (hψ : ContDiffOn ℝ ∞ e.symm e.target)
+    (ρ χ σ : EuclideanSpace ℝ (Fin n) → ℝ)
+    (γ : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) → ℝ)
+    (p : SymbolFunction n r q) (hρV : tsupport ρ ⊆ e.target)
+    (hγ : ∀ x ∈ tsupport ρ, γ (x, x) = 1)
+    (hσ : ∀ x ∈ e.target, σ x = χ (e.symm x))
+    (x ξ : EuclideanSpace ℝ (Fin n)) :
+    coordinateAmplitude e (fun z ↦ ρ z.1 * σ z.2 * γ z) p x x ξ =
+      zeroExtendedSymbol e.target ρ
+        (fun x ξ ↦ (χ (e.symm x) : ℂ) • cotangentSymbol e p x ξ) x ξ := by
+  classical
+  by_cases hx : x ∈ e.target
+  · have hηdiag : ρ x * σ x * γ (x, x) = ρ x * χ (e.symm x) := by
+      by_cases hρx : ρ x = 0
+      · simp only [hρx, zero_mul]
+      · rw [hγ x (subset_tsupport _ hρx), mul_one, hσ x hx]
+    rw [coordinateAmplitude_diag e he hψ _ p x ξ hx]
+    simp only [zeroExtendedSymbol, ite_eq_left hx, hηdiag, ← Complex.coe_smul,
+      smul_smul, Complex.ofReal_mul]
+  · have hρx : ρ x = 0 := image_eq_zero_of_notMem_tsupport (fun h ↦ hx (hρV h))
+    simp only [coordinateAmplitude, hρx, zero_mul, zero_smul, zeroExtendedSymbol, ite_eq_right hx]
+
 -- The two fixed amplitudes retain the exact raw operator and its complete transported tail.
 /-- Arbitrary original cutoffs admit one fixed near amplitude and one zero-diagonal source tail. -/
 private theorem exists_raw_coordinate_frequencyScale_amplitudes
@@ -282,10 +322,7 @@ private theorem exists_raw_coordinate_frequencyScale_amplitudes
   let η : X × X → ℝ := fun z ↦ ρ z.1 * σ z.2 * γ z
   have hη : ContDiff ℝ ∞ η :=
     ((hρ.comp contDiff_fst).mul (hσ.comp contDiff_snd)).mul hγ
-  have hηsupp : tsupport η ⊆ tsupport γ := by
-    apply closure_minimal ?_ (isClosed_tsupport γ)
-    intro z hz
-    exact subset_tsupport _ (right_ne_zero_of_mul hz)
+  have hηsupp : tsupport η ⊆ tsupport γ := tsupport_mul_subset_right
   have hcη : HasCompactSupport η :=
     hcγ.of_isClosed_subset (isClosed_tsupport _) hηsupp
   have hηW : tsupport η ⊆ W := hηsupp.trans hγW
@@ -294,34 +331,10 @@ private theorem exists_raw_coordinate_frequencyScale_amplitudes
     (hp.restrict (subset_univ _)) W hW hseg hinv η hη hcη hηW
   have hca : HasCompactSupport (Function.uncurry a) :=
     hasCompactSupport_coordinateAmplitude e η p hcη
-  have hadiag (x ξ : X) : a x x ξ = zeroExtendedSymbol e.target ρ
-      (fun x ξ ↦ (χ (e.symm x) : ℂ) • cotangentSymbol e p x ξ) x ξ := by
-    by_cases hx : x ∈ e.target
-    · have hηdiag : η (x, x) = ρ x * χ (e.symm x) := by
-        by_cases hρx : ρ x = 0
-        · simp only [η, hρx, zero_mul]
-        · have hxK : x ∈ e '' K :=
-            ⟨e.symm x, Or.inl ⟨x, subset_tsupport _ hρx, rfl⟩, e.right_inv hx⟩
-          have hγx : γ (x, x) = 1 := (hγnear x hxK).eq_of_nhds
-          simp only [η, hγx, mul_one, hσspec x hx]
-      change coordinateAmplitude e η p x x ξ = _
-      rw [coordinateAmplitude_diag e he hψ η p x ξ hx]
-      simp only [zeroExtendedSymbol, ite_eq_left hx, hηdiag, ← Complex.coe_smul,
-        smul_smul, Complex.ofReal_mul]
-    · have hρx : ρ x = 0 := image_eq_zero_of_notMem_tsupport (fun h ↦ hx (hρV h))
-      simp only [a, coordinateAmplitude, η, hρx, zero_mul, zero_smul,
-        zeroExtendedSymbol, ite_eq_right hx]
-  have hmatrix (b : SymbolFunction n r q) :
-      (fun x y ξ ↦ (Cout x).comp ((coordinateAmplitude e γ b x y ξ).comp (Cin y))) =
-        coordinateAmplitude e η b := by
-    funext x y ξ
-    apply ContinuousLinearMap.ext
-    intro v
-    simp only [Cout, Cin, coordinateAmplitude, ContinuousLinearMap.comp_apply,
-      smul_apply, ContinuousLinearMap.id_apply, map_smul, ← Complex.coe_smul,
-      smul_smul, η, Complex.ofReal_mul]
-    congr 1
-    ring
+  have hadiag (x ξ : X) := coordinateAmplitude_diag_of_cutoff e he hψ ρ χ σ γ p hρV
+    (fun x hx ↦ (hγnear x
+      ⟨e.symm x, Or.inl ⟨x, hx, rfl⟩, e.right_inv (hρV hx)⟩).eq_of_nhds) hσspec x ξ
+  have hmatrix := fold_coordinateAmplitude_scalar_cutoffs (r := r) (q := q) e ρ σ γ
   refine ⟨a, R, ha, hca, hR, hcR, hRdiag, hadiag, ?_⟩
   intro h hh hh₁ P hP u
   let ph := frequencyScaleSymbol h p

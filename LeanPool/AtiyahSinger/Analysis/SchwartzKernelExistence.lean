@@ -482,9 +482,9 @@ theorem continuous_schwartzMap_of_common_compact_support
     apply ContinuousMap.continuous_of_continuous_uncurry
     change Continuous (fun p : Y × K ↦
       ‖(p.2 : D)‖ ^ i.1 • iteratedFDeriv ℝ i.2 (F p.1) p.2)
-    exact ((continuous_subtype_val.comp continuous_snd).norm.pow _).smul
+    exact ((continuous_subtypeVal.comp continuous_snd).norm.pow _).smul
       ((hjets i.2).comp
-        (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)))
+        (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)))
   have hnear : {y | ‖J (F y) - J (F y₀)‖ < ε} ∈ 𝓝 y₀ :=
     (isOpen_lt ((hJ.sub continuous_const).norm) continuous_const).mem_nhds
       (by
@@ -622,7 +622,7 @@ theorem continuous_schwartz_modulation_translation (g : 𝓢(V, ℂ))
       (fun p : S ↦ F p.val) K (isCompact_closedBall _ _) hsupport
     intro j
     have hproj : Continuous (fun p : S × V ↦ ((p.1 : V × V), p.2)) :=
-      (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+      (continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd
     have hcomposed := (hjetF j).comp hproj
     exact hcomposed
   have hOn : ContinuousOn F S := continuousOn_iff_continuous_domRestrict.mpr hcontinuous

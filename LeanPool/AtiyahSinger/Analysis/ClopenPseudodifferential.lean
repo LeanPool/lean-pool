@@ -42,7 +42,7 @@ def SmoothFiniteComplexBundle.restrictOpen (E : SmoothFiniteComplexBundle (n := 
   rank := E.rank
   Fiber := (ContinuousMap.subtypeVal (U : Set M) : U → M) *ᵖ E.Fiber
   isSmooth := isSmoothComplexBundle_pullback (M := M) (N := U) E.Fiber
-    (ContinuousMap.subtypeVal (U : Set M)) contMDiff_subtype_val
+    (ContinuousMap.subtypeVal (U : Set M)) contMDiff_subtypeVal
 
 /-- The native open restriction carries the smoothness certificate of the original bundle. -/
 instance SmoothFiniteComplexBundle.restrictOpenIsSmooth
@@ -58,7 +58,7 @@ private def openTopDiffeomorph (U : Opens M) :
   left_inv _ := rfl
   right_inv _ := rfl
   contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff _ _).mp contMDiff_id
-  contMDiff_invFun := contMDiff_subtype_val
+  contMDiff_invFun := contMDiff_subtypeVal
 
 omit [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M] in
 private theorem isSmoothBundleMap_restrictOpen_identification
@@ -77,7 +77,7 @@ private theorem isSmoothBundleMap_restrictOpen_identification
   have h := ((ContinuousLinearMap.apply ℂ (EuclideanSpace ℂ (Fin E.rank))
     (EuclideanSpace.single j 1)).restrictScalars ℝ).contMDiff.comp_contMDiffOn
       (IsSmoothComplexBundle.contMDiffOn_coordChange (n := n) e f)
-  apply (h.comp (contMDiff_subtype_val (U := U)).contMDiffOn (fun _ hx ↦ hx)).congr
+  apply (h.comp (contMDiff_subtypeVal (U := U)).contMDiffOn (fun _ hx ↦ hx)).congr
   intro x hx
   rw [(e.pullback (ContinuousMap.subtypeVal (U : Set M))).symmL_apply hx.1,
     (e.pullback (ContinuousMap.subtypeVal (U : Set M))).symm_apply hx.1]
@@ -91,7 +91,7 @@ private theorem mfderiv_openTopDiffeomorph (U : Opens M) (x : U) :
         ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n)) := by
   let e := openTopDiffeomorph (n := n) U
   have h := mfderiv_comp x
-    ((contMDiff_subtype_val (U := (⊤ : Opens U)) (n := ∞)).mdifferentiable (by simp) (e x))
+    ((contMDiff_subtypeVal (U := (⊤ : Opens U)) (n := ∞)).mdifferentiable (by simp) (e x))
     (e.mdifferentiable (by simp) x)
   rw [show (Subtype.val : (⊤ : Opens U) → U) ∘ e = id from rfl,
     mfderiv_id, mfderiv_openSubtypeVal] at h

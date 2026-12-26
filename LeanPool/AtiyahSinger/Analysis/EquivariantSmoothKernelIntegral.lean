@@ -36,6 +36,14 @@ open Bundle ComplexBundle MeasureTheory TopologicalSpace
 open scoped Manifold ContDiff
 
 
+private theorem integral_inv_pushforward
+    {G V : Type*} [Group G] [MeasurableSpace G] [MeasurableInv G]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (μ : Measure G) (f : G → V) :
+    (∫ g, f g⁻¹ ∂(Measure.map (MeasurableEquiv.inv G) μ)) = ∫ g, f g ∂μ := by
+  rw [integral_map_equiv]
+  simp only [MeasurableEquiv.inv_apply, inv_inv]
+
 variable {n r q : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
   {E F : M → Type*}
@@ -157,18 +165,13 @@ theorem SmoothKernel.exists_weighted_conjugate_integral
     have hinv := hinversion.comp_contMDiffAt (hA.contMDiffAt (hU.mem_nhds hpU))
     have hK := (K.isSmooth d k).comp (hmoveX.prodMk hmoveY).contMDiffOn
       (s := U) (fun z hz ↦ ⟨hz.2.2.1, hz.2.2.2⟩)
-    have hcomp : ContDiff ℝ ∞ (fun z :
-        (EuclideanSpace ℂ (Fin q) →L[ℂ] EuclideanSpace ℂ (Fin q)) ×
-          (EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin q)) ↦ z.1.comp z.2) :=
-      (show ContDiff ℂ ∞ _ from contDiff_fst.clm_comp contDiff_snd).restrict_scalars ℝ
-    have hcomp' : ContDiff ℝ ∞ (fun z :
-        (EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin q)) ×
-          (EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin r)) ↦ z.1.comp z.2) :=
-      (show ContDiff ℂ ∞ _ from contDiff_fst.clm_comp contDiff_snd).restrict_scalars ℝ
-    have hright := hcomp'.comp_contMDiffAt
-      ((hK.contMDiffAt (hU.mem_nhds hpU)).prodMk_space
-        (hB.contMDiffAt (hU.mem_nhds hpU)))
-    have hlocal := hcomp.comp_contMDiffAt (hinv.prodMk_space hright)
+    let V := EuclideanSpace ℂ (Fin r)
+    let W := EuclideanSpace ℂ (Fin q)
+    let compRight := (ContinuousLinearMap.compL ℂ V V W).bilinearRestrictScalars ℝ ℝ
+    let compLeft := (ContinuousLinearMap.compL ℂ V W W).bilinearRestrictScalars ℝ ℝ
+    have hright := (compRight.contDiff.comp_contMDiffAt
+      (hK.contMDiffAt (hU.mem_nhds hpU))).clm_apply (hB.contMDiffAt (hU.mem_nhds hpU))
+    have hlocal := (compLeft.contDiff.comp_contMDiffAt hinv).clm_apply hright
     apply (hlocal.congr_of_eventuallyEq ?_).contMDiffWithinAt
     filter_upwards [hU.mem_nhds hpU] with z hz
     change kernelInFrames E F (L z.1) e f z.2 =
@@ -275,12 +278,8 @@ theorem SmoothKernel.exists_weighted_conjugate_integral
       apply integral_congr_ae
       filter_upwards with g
       rw [inv_inv, hoperator]
-    _ = _ := by
-      have hchange := integral_map_equiv (MeasurableEquiv.inv G)
-        (fun g ↦ w g⁻¹ • ((σF.smoothSectionRepresentation IG hσF g⁻¹)
-          (K.toLinearMap μ ((σE.smoothSectionRepresentation IG hσE (g⁻¹)⁻¹) u))).val x)
-        (μ := η)
-      have hinverse (g : G) : MeasurableEquiv.inv G g = g⁻¹ := rfl
-      simpa only [hinverse, inv_inv] using hchange
+    _ = _ := integral_inv_pushforward η (fun g ↦ w g •
+      ((σF.smoothSectionRepresentation IG hσF g)
+        (K.toLinearMap μ ((σE.smoothSectionRepresentation IG hσE g⁻¹) u))).val x)
 
 end AtiyahSinger

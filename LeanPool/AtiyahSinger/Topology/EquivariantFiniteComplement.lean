@@ -284,8 +284,8 @@ theorem Hom.exists_equivariant_complement
   have hA (i j : Fin κ.dimension) : Continuous (fun x ↦ A x i j) :=
     (continuous_apply i).comp (hP.clm_apply continuous_const)
   have hAA (x : X) : A x * A x = A x := by
-    apply Matrix.toLin'.injective
-    rw [Matrix.toLin'_mul, Matrix.toLin'_toMatrix']
+    apply Matrix.mulVecLin_injective
+    rw [Matrix.mulVecLin_mul, LinearMap.mulVecLin_toMatrix']
     exact LinearMap.ext (hPP x)
   let p : IdempotentMatrix C(X, ℂ) := {
     size := κ.dimension

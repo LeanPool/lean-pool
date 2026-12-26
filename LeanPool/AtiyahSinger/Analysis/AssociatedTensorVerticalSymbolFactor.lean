@@ -78,7 +78,7 @@ private theorem tensor_conj_right
         (eB.symm.toLinearMap.comp (a.toLinearMap.comp eA.toLinearMap)) := by
   apply TensorProduct.ext'
   intro v w
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     ContinuousLinearMap.coe_coe, TensorProduct.map_tmul, LinearMap.id_apply]
   apply eBT.injective
   rw [eBT.apply_symm_apply]

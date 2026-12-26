@@ -92,7 +92,7 @@ theorem continuous_atlasSymbolTotalMap (a : AtlasSymbolFunction (n := n) E F)
     have hx₀ : z₀.proj.val.proj ∈ c.source := mem_chart_source _ _
     have hsource := (continuousAt_hom_bundle (RingHom.id ℝ)
       (fun z : D ↦ z.proj.val) (x₀ := z₀)).mp
-        (continuous_subtype_val.comp hproj).continuousAt
+        (continuous_subtypeVal.comp hproj).continuousAt
     have hbase := hsource.1
     have hchart : ContinuousAt
         (fun z : D ↦ c z.proj.val.proj) z₀ :=
@@ -212,7 +212,7 @@ theorem continuous_atlasSymbolTotalMap (a : AtlasSymbolFunction (n := n) E F)
   rw [(inducing_pullbackTotalSpaceEmbedding Unit (p *ᵖ F) (Subtype.val : S → _)).continuous_iff]
   apply hproj.prodMk
   rw [(inducing_pullbackTotalSpaceEmbedding Unit F p).continuous_iff]
-  exact (continuous_subtype_val.comp hproj).prodMk houtput
+  exact (continuous_subtypeVal.comp hproj).prodMk houtput
 
 -- Human-verified.
 -- - Representatives of general classes and their smooth realization. The review covers the

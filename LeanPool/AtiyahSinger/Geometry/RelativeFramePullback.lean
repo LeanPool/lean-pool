@@ -51,7 +51,7 @@ theorem isSmoothBundleMap_exteriorFrame_pullback
   let j : V → U := fun x ↦ ⟨f x.val, hVU x⟩
   have hj : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin m))
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ j :=
-    (ContMDiff.subtypeVal_comp_iff U j).mp (hf.comp contMDiff_subtype_val)
+    (ContMDiff.subtypeVal_comp_iff U j).mp (hf.comp contMDiff_subtypeVal)
   let t := Bundle.Trivial.trivialization U (EuclideanSpace ℂ (Fin q))
   let : MemTrivializationAtlas t := ⟨rfl⟩
   intro d hd a ha k

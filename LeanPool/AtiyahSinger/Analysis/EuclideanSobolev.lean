@@ -439,7 +439,7 @@ private theorem kernel_local_l2_bounds {n : ℕ}
   · intro x hx
     have hbound : ‖(κ x).toLp 2 volume‖ ≤ C₀ * ‖Q‖ := by
       apply Lp.norm_le_mul_norm_of_ae_le_mul
-      filter_upwards [(κ x).coeFn_toLp 2 volume, hqm.coeFn_toLp] with y hy hQy
+      filter_upwards [(κ x).coeFn_toLp (p := 2) (by norm_num) volume, hqm.coeFn_toLp] with y hy hQy
       rw [hy, hQy, Real.norm_of_nonneg (by dsimp [q]; positivity), hκ, norm_mul]
       simpa only [norm_iteratedFDeriv_zero] using hb₀ x y hx
     exact hbound.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
@@ -447,8 +447,10 @@ private theorem kernel_local_l2_bounds {n : ℕ}
     have hbound : ‖(κ x).toLp 2 volume - (κ z).toLp 2 volume‖ ≤ (C₁ * ‖x - z‖) * ‖Q‖ := by
       apply Lp.norm_le_mul_norm_of_ae_le_mul
       filter_upwards [Lp.coeFn_sub ((κ x).toLp 2 volume) ((κ z).toLp 2 volume),
-        (κ x).coeFn_toLp 2 volume, (κ z).coeFn_toLp 2 volume,
-        hqm.coeFn_toLp] with y hsub hyx hyz hQy
+        (κ x).coeFn_toLp (p := 2) (by norm_num) volume,
+        (κ z).coeFn_toLp (p := 2) (by norm_num) volume,
+        hqm.coeFn_toLp]
+        with y hsub hyx hyz hQy
       rw [hsub, Pi.sub_apply, hyx, hyz, hQy, hκ, hκ, ← mul_sub,
         Real.norm_of_nonneg (by dsimp [q]; positivity)]
       exact hb₁ x z y hx hz
@@ -620,7 +622,8 @@ private theorem exists_cutoff_fourier_representative {n : ℕ} (r : ℕ)
             (f := ⇑(𝓕 χ : 𝓢(V, ℂ))) (g := ⇑(𝓕 v : 𝓢(V, H))) (μ := volume)) x).symm
         rw [hconv]
         apply integral_congr_ae
-        filter_upwards [(κ x).coeFn_toLp 2 volume, (𝓕 g).coeFn_toLp 2 volume] with y hyκ hyg
+        filter_upwards [(κ x).coeFn_toLp (p := 2) (by norm_num) volume,
+          (𝓕 g).coeFn_toLp (p := 2) (by norm_num) volume] with y hyκ hyg
         rw [hyκ, hyg, hκ]
         have hv : 𝓕 v = SchwartzMap.smulLeftCLM H a (𝓕 g) := by
           exact FourierTransform.fourier_fourierInv_eq _
@@ -1150,7 +1153,8 @@ theorem sobolev_embedding (n r k : ℕ) (s : ℝ) (hs : (n : ℝ) / 2 + k < s) :
       MemLp (weight a) 2 (volume : Measure X) := by
     have hmeas : AEStronglyMeasurable (weight a) := by
       exact (weight_cont a).aestronglyMeasurable
-    rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
+      eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
       (by simp) (by simp) hmeas]
     have h : ∫⁻ ξ : X, ENNReal.ofReal ‖(1 + ‖ξ‖ ^ 2) ^ (-a)‖ < ⊤ := by
       apply ((integrable_rpow_neg_one_add_norm_sq (by simpa [X] using ha)).congr _).lintegral_lt_top

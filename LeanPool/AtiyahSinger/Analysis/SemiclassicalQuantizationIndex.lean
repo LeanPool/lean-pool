@@ -151,7 +151,7 @@ theorem QuantizationPresentation.index_quantize_eq_zero_of_isElliptic_of_inverse
       · have hmul := mul_le_mul_of_nonneg_left τ.property.2 (sub_nonneg.mpr ht₁)
         linarith⟩
   have hf : Continuous f :=
-    (continuous_const.add (continuous_const.mul continuous_subtype_val)).subtype_mk _
+    (continuous_const.add (continuous_const.mul continuous_subtypeVal)).subtype_mk _
   let p : unitInterval → globalSymbolSpace (n := n) (r := r) (q := r) E E 0 :=
     fun τ ↦ frequencyScaleGlobalSymbolSpace a (f τ).val
       (ht.trans_le (f τ).property.1) (f τ).property.2

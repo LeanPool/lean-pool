@@ -95,9 +95,9 @@ private theorem eventually_uniformOn_compact
     ∀ᶠ z in 𝓝 z₀, ∀ x ∈ K, dist (f (z₀, x)) (f (z, x)) < ε := by
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let family : Z → C(K, V) := fun z ↦
-    ⟨fun x ↦ f (z, x.val), hf.comp (continuous_const.prodMk continuous_subtype_val)⟩
+    ⟨fun x ↦ f (z, x.val), hf.comp (continuous_const.prodMk continuous_subtypeVal)⟩
   have hfamily : Continuous family := ContinuousMap.continuous_of_continuous_uncurry family
-    (hf.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)))
+    (hf.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)))
   have hu := (ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp
     (hfamily.tendsto z₀)) Set.univ isCompact_univ
   filter_upwards [(Metric.tendstoUniformlyOn_iff.mp hu) ε hε] with z hz x hx

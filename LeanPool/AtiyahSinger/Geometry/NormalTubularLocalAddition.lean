@@ -163,7 +163,7 @@ theorem exists_smooth_localAddition :
         apply Subtype.ext
         exact Prod.ext rfl hxy
       right_inv := fun x ↦ rfl
-      continuous_toFun := continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)
+      continuous_toFun := continuous_fst.comp (continuous_subtypeVal.comp continuous_subtypeVal)
       continuous_invFun := by fun_prop }
   have hzemb : IsClosedEmbedding (zeroSection E (TangentSpace (𝓘(ℝ, E)) : M → Type _)) :=
     (show Function.LeftInverse (fun p : TM ↦ p.proj)
@@ -181,12 +181,12 @@ theorem exists_smooth_localAddition :
     rw [hfun]
     exact hzemb.comp e.isClosedEmbedding
   have hDV : Continuous (fun p : V ↦ D p.val) :=
-    hs.continuousOn.comp_continuous continuous_subtype_val fun p ↦ hVΩ p.property
+    hs.continuousOn.comp_continuous continuous_subtypeVal fun p ↦ hVΩ p.property
   have hloc : ∀ p ∈ s, ∃ u : Set V, IsOpen u ∧ p ∈ u ∧ InjOn (fun q : V ↦ D q.val) u := by
     intro p hp
     obtain ⟨x, hx⟩ := mem_iUnion.mp p.property
     refine ⟨Subtype.val ⁻¹' (Ψ x).source,
-      (Ψ x).open_source.preimage continuous_subtype_val, hx, ?_⟩
+      (Ψ x).open_source.preimage continuous_subtypeVal, hx, ?_⟩
     intro q hq r hr hqr
     apply Subtype.ext
     apply (Ψ x).toPartialEquiv.injOn hq hr
@@ -195,7 +195,7 @@ theorem exists_smooth_localAddition :
   obtain ⟨u, hu, hsu, hinu⟩ :=
     AtiyahSinger.exists_isOpen_superset_injOn_of_isClosedEmbedding hDV hrestricted hloc
   let U : Set (M × M) := Subtype.val '' u
-  have hU : IsOpen U := V.2.isOpenEmbedding_subtypeVal.isOpenMap _ hu
+  have hU : IsOpen U := V.isOpen.isOpenEmbedding_subtypeVal.isOpenMap _ hu
   have hUV : U ⊆ V := by rintro p ⟨q, hq, rfl⟩; exact q.property
   have hdiagU (x : M) : (x, x) ∈ U :=
     ⟨⟨(x, x), hdiagV x⟩, hsu rfl, rfl⟩

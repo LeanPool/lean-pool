@@ -281,7 +281,7 @@ private theorem spinIsSmoothSection_of_coordinates
     intro a _
     have hc := ((ec k).symm.toContinuousLinearMap.restrictScalars ℝ).contMDiff
       |>.comp_contMDiffOn (H.contMDiffOn_coordChange j k a)
-    let L := (ContinuousLinearMap.smulRightL ℂ (F j) (F k)
+    let L := (ContinuousLinearMap.smulRightL ℂ ℂ ℂ (F j) (F k)
       ((ContinuousLinearMap.proj a).comp (ec j).toContinuousLinearMap)).restrictScalars ℝ
     exact L.contMDiff.comp_contMDiffOn hc
   -- A principal chart through the point supplies a covering associated frame.

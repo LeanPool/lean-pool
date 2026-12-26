@@ -49,7 +49,7 @@ def orthogonalDeterminantRepresentation (r : ℕ) :
     change Continuous (fun p : Matrix.orthogonalGroup (Fin r) ℝ × (Fin 1 → ℂ) ↦
       (p.1.val.det : ℂ) * p.2 i)
     exact (Complex.continuous_ofReal.comp
-      (continuous_subtype_val.comp continuous_fst).matrix_det).mul
+      (continuous_subtypeVal.comp continuous_fst).matrix_det).mul
         ((continuous_apply i).comp continuous_snd)
 
 /-- Finite coordinates represent the actual positive de Rham kernel and smooth quotient-cokernel. -/

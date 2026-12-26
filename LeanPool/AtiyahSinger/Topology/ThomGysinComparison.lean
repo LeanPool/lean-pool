@@ -182,7 +182,7 @@ theorem compactSupportGysin_zeroSection (O : HomologicalOrientation n M)
     -- Cancel the very target duality used in the original Gysin definition.
     apply (compactPoincareDualityEquiv OT (p + r) q htotal).injective
     simp only [compactSupportGysin, dite_eq_left hp, LinearMap.comp_apply,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
     change compactPoincareDualityEquiv OT (p + r) q htotal
       ((compactPoincareDualityEquiv OT (p + r) q htotal).symm
         (singularHomologyMap ℚ (bundleZeroSection r E) q
@@ -225,7 +225,7 @@ theorem compactSupportGysin_projection (O : HomologicalOrientation n M)
           ((singularChainsFunctor ℚ).map (𝟙 (TopCat.of M))) (n - p) = 𝟙 _
         rw [CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id]
       simp only [compactSupportGysin, dite_eq_left hp, LinearMap.comp_apply,
-        LinearEquiv.coe_coe, hmap, ModuleCat.id_apply, LinearEquiv.symm_apply_apply]
+        LinearEquiv.coe_toLinearMap, hmap, ModuleCat.id_apply, LinearEquiv.symm_apply_apply]
     have hcomp := congrArg (fun f ↦ f b)
       (compactSupportGysin_comp O OT O (bundleProjection r E) (bundleZeroSection r E)
         p (p + r) p (by omega) (by omega))

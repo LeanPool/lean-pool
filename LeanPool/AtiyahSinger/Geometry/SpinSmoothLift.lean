@@ -177,7 +177,8 @@ theorem euclideanSpin_exists_scalar_of_involute_eq_of_commute (r : ℕ)
       · simp [hts]
     simp only [smul_zero, zero_apply] at h
     have h2 : (∑ t : Finset (Fin r),
-        if i ∈ t then if t = s then b.repr a' t else 0 else 0) = 0 := h
+        if i ∈ t then if t = s then b.repr a' t else 0 else 0) = 0 := by
+      simpa only [eq_comm (a := s)] using h
     simp_rw [hite] at h2
     simpa using h2
   have ha_scalar : a' = (b.repr a' ∅) • b ∅ := by
@@ -186,7 +187,7 @@ theorem euclideanSpin_exists_scalar_of_involute_eq_of_commute (r : ℕ)
     by_cases hs : s = ∅
     · subst s
       simp
-    · simp [hcoeff s (Finset.ne_empty_iff_nonempty.mpr hs), hs]
+    · simp [hcoeff s (Finset.ne_empty_iff_nonempty.mp hs), hs]
   have hbempty : b ∅ = 1 := by
     rw [hb]
     simp [mon, seq]
@@ -627,6 +628,43 @@ private theorem exists_continuous_spin_lift
     rw [he]
     exact e.right_inv (hWsub hx).2
 
+section
+omit [TopologicalSpace B] [TopologicalSpace (TotalSpace (EuclideanSpace ℝ (Fin r)) E)]
+  [FiberBundle (EuclideanSpace ℝ (Fin r)) E] [VectorBundle ℝ (EuclideanSpace ℝ (Fin r)) E]
+  [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin r)) E]
+
+private theorem orthogonalFrame_cast_apply {x y : B} (h : x = y)
+    (e : EuclideanSpace ℝ (Fin r) ≃ₗᵢ[ℝ] E x) (v : EuclideanSpace ℝ (Fin r)) :
+    (h ▸ e) v = cast (congrArg E h) (e v) := by
+  cases h
+  rfl
+
+private theorem orthogonalFrame_cast_positive {x y : B} (h : x = y)
+    (e : EuclideanSpace ℝ (Fin r) ≃ₗᵢ[ℝ] E x)
+    (he : Orientation.map (Fin r) e.toLinearEquiv
+      (EuclideanSpace.basisFun (Fin r) ℝ).toBasis.orientation = o x) :
+    Orientation.map (Fin r) (h ▸ e).toLinearEquiv
+      (EuclideanSpace.basisFun (Fin r) ℝ).toBasis.orientation = o y := by
+  cases h
+  exact he
+
+end
+
+omit [FiberBundle (EuclideanSpace ℝ (Fin r)) E] [VectorBundle ℝ (EuclideanSpace ℝ (Fin r)) E]
+  [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin r)) E] in
+private theorem continuous_orthogonalFrame_column (i : Fin r) :
+    letI := orthogonalFrameTopology r E
+    Continuous
+    (fun p : OrthogonalFrameBundle r E ↦
+      (⟨p.1, p.2 (EuclideanSpace.basisFun (Fin r) ℝ i)⟩ :
+        TotalSpace (EuclideanSpace ℝ (Fin r)) E)) := by
+  let := orthogonalFrameTopology r E
+  let embedding (p : OrthogonalFrameBundle r E) :=
+    (p.1, fun j : Fin r ↦ (⟨p.1, p.2 (EuclideanSpace.basisFun (Fin r) ℝ j)⟩ :
+      TotalSpace (EuclideanSpace ℝ (Fin r)) E))
+  have hinducing : Topology.IsInducing embedding := ⟨rfl⟩
+  exact (continuous_apply i).comp (continuous_snd.comp hinducing.continuous)
+
 omit [IsManifold I ∞ B] [ContMDiffVectorBundle ∞ (EuclideanSpace ℝ (Fin r)) E I]
   [IsContMDiffRiemannianBundle I ∞ (EuclideanSpace ℝ (Fin r)) E] in
 private theorem exists_euclideanSpin_smooth_local_charts
@@ -659,11 +697,6 @@ private theorem exists_euclideanSpin_smooth_local_charts
   let L (b x : B) : EuclideanSpace ℝ (Fin r) ≃ₗᵢ[ℝ] E x :=
     if hx : x ∈ (A.trivialization b).baseSet then hq b x hx ▸ (q b x).2
     else hq x x (A.mem_baseSet x) ▸ (q x x).2
-  have hcast {x y : B} (h : x = y)
-      (e : EuclideanSpace ℝ (Fin r) ≃ₗᵢ[ℝ] E x) (v : EuclideanSpace ℝ (Fin r)) :
-      (h ▸ e) v = cast (congrArg E h) (e v) := by
-    cases h
-    rfl
   have hL (b : B) (i : Fin r) :
       ContMDiffOn I (I.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin r))) ∞
         (fun x ↦ (⟨x, L b x (EuclideanSpace.basisFun (Fin r) ℝ i)⟩ :
@@ -671,7 +704,7 @@ private theorem exists_euclideanSpin_smooth_local_charts
     apply (hA b i).congr
     intro x hx
     dsimp only [L]
-    rw [dite_eq_left hx, hcast]
+    rw [dite_eq_left hx, orthogonalFrame_cast_apply]
     exact TotalSpace.mk_cast (F := EuclideanSpace ℝ (Fin r)) (hq b x hx) _
   -- Original principal sections supply a continuous positive frame for the specified orientation.
   choose eP heP hePeq using hP.exists_trivialization
@@ -688,18 +721,10 @@ private theorem exists_euclideanSpin_smooth_local_charts
     (S.frameMap_projection (p₀ b x)).trans (hp₀ b x)
   let T (b x : B) : EuclideanSpace ℝ (Fin r) ≃ₗᵢ[ℝ] E x :=
     hq₀ b x ▸ (q₀ b x).val.2
-  have hcast_positive {x y : B} (h : x = y)
-      (e : EuclideanSpace ℝ (Fin r) ≃ₗᵢ[ℝ] E x)
-      (he : Orientation.map (Fin r) e.toLinearEquiv
-        (EuclideanSpace.basisFun (Fin r) ℝ).toBasis.orientation = o x) :
-      Orientation.map (Fin r) (h ▸ e).toLinearEquiv
-        (EuclideanSpace.basisFun (Fin r) ℝ).toBasis.orientation = o y := by
-    cases h
-    exact he
   have hTpositive (b x : B) :
       Orientation.map (Fin r) (T b x).toLinearEquiv
         (EuclideanSpace.basisFun (Fin r) ℝ).toBasis.orientation = o x :=
-    hcast_positive (hq₀ b x) (q₀ b x).val.2 (q₀ b x).property
+    orthogonalFrame_cast_positive (hq₀ b x) (q₀ b x).val.2 (q₀ b x).property
   have hp₀cont (b : B) : ContinuousOn (p₀ b) (eP b).baseSet := by
     have h := (eP b).toOpenPartialHomeomorph.continuousOn_symm.comp
       (continuous_id.continuousOn.prodMk (continuous_const (y := (1 : G))).continuousOn)
@@ -707,28 +732,20 @@ private theorem exists_euclideanSpin_smooth_local_charts
     apply h.congr
     intro x hx
     simp only [p₀, dite_eq_left hx, Function.comp_def, id_eq]
-  have hcolumn (i : Fin r) : Continuous
-      (fun p : OrthogonalFrameBundle r E ↦
-        (⟨p.1, p.2 (EuclideanSpace.basisFun (Fin r) ℝ i)⟩ :
-          TotalSpace (EuclideanSpace ℝ (Fin r)) E)) := by
-    let embedding (p : OrthogonalFrameBundle r E) :=
-      (p.1, fun j : Fin r ↦ (⟨p.1, p.2 (EuclideanSpace.basisFun (Fin r) ℝ j)⟩ :
-        TotalSpace (EuclideanSpace ℝ (Fin r)) E))
-    have hinducing : Topology.IsInducing embedding := ⟨rfl⟩
-    exact (continuous_apply i).comp (continuous_snd.comp hinducing.continuous)
   have hTcont (b : B) (i : Fin r) : ContinuousOn
       (fun x ↦ (⟨x, T b x (EuclideanSpace.basisFun (Fin r) ℝ i)⟩ :
         TotalSpace (EuclideanSpace ℝ (Fin r)) E)) (eP b).baseSet := by
     have hsub : Continuous (fun q : EuclideanOrientedFrameBundle r E o ↦ q.val) :=
       continuous_induced_dom
-    have hraw := ((hcolumn i).comp hsub).comp S.frameMap.continuous
+    have hraw := ((continuous_orthogonalFrame_column (E := E) i).comp hsub).comp
+      S.frameMap.continuous
     have h := hraw.continuousOn.comp (hp₀cont b) (fun _ _ ↦ Set.mem_univ _)
     apply h.congr
     intro x hx
     change (⟨x, T b x (EuclideanSpace.basisFun (Fin r) ℝ i)⟩ :
       TotalSpace (EuclideanSpace ℝ (Fin r)) E) = _
     dsimp only [T]
-    rw [hcast]
+    rw [orthogonalFrame_cast_apply]
     exact TotalSpace.mk_cast (F := EuclideanSpace ℝ (Fin r)) (hq₀ b x) _
   -- A fixed orthogonal change of model coordinates makes the smooth frame match T at the base.
   let b₀ := EuclideanSpace.basisFun (Fin r) ℝ
@@ -897,13 +914,13 @@ theorem EuclideanSpinStructure.exists_compatible_smoothPrincipalCharts
     apply (htcol b i).congr
     intro x hx
     dsimp only [K]
-    rw [dite_eq_left hx, hcast]
+    rw [dite_eq_left hx, orthogonalFrame_cast_apply]
     exact TotalSpace.mk_cast (F := EuclideanSpace ℝ (Fin r)) (hq' b x hx) _
   have hKraw (b x : B) (hx : x ∈ (t b).baseSet) (v : EuclideanSpace ℝ (Fin r)) :
       (⟨x, K b x v⟩ : TotalSpace (EuclideanSpace ℝ (Fin r)) E) =
         ⟨(q' b x).val.1, (q' b x).val.2 v⟩ := by
     dsimp only [K]
-    rw [dite_eq_left hx, hcast]
+    rw [dite_eq_left hx, orthogonalFrame_cast_apply]
     exact TotalSpace.mk_cast (F := EuclideanSpace ℝ (Fin r)) (hq' b x hx) _
   refine ⟨t, htbase, hteq, ?_, htcol⟩
   intro c d

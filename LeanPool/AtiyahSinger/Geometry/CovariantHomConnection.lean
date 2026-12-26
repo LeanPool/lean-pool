@@ -304,7 +304,7 @@ theorem contMDiffAt_tangentHom_of_localFrame
           (A y (t.symmL ℝ y (EuclideanSpace.single a 1))))) x := by
     apply ContMDiffAt.sum
     intro a _
-    exact (ContinuousLinearMap.smulRightL ℝ TModel F
+    exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ TModel F
       (EuclideanSpace.proj a : TModel →L[ℝ] ℝ)).contMDiff
       |>.contMDiffAt.comp x (hcoord a)
   convert hsum using 1
@@ -416,7 +416,7 @@ theorem mdifferentiableAt_tangentHom_of_localFrame
         (fun y ↦ (EuclideanSpace.proj a : TModel →L[ℝ] ℝ).smulRight
           (e.continuousLinearMapAt ℝ y
             (A y (t.symmL ℝ y (EuclideanSpace.single a 1))))) x :=
-      (ContinuousLinearMap.smulRightL ℝ TModel F
+      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ TModel F
         (EuclideanSpace.proj a : TModel →L[ℝ] ℝ)).mdifferentiableAt.comp x (hcoord a)
     convert (MDifferentiableAt.sum (t := Finset.univ) (fun a _ ↦ hh a)) using 1
     funext y

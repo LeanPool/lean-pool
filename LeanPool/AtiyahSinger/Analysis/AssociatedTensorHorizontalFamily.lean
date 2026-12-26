@@ -259,7 +259,7 @@ theorem associatedSphereTensorHorizontalFamily_apply_eq_zero {m : ℝ}
     induction t using TensorProduct.inductionOn with
     | tmul u v =>
       simp only [l, TensorProduct.map_tmul, LinearMap.comp_apply, LinearMap.proj_apply,
-        LinearEquiv.coe_coe, LinearMap.id_apply, TensorProduct.lid_tmul,
+        LinearEquiv.coe_toLinearMap, LinearMap.id_apply, TensorProduct.lid_tmul,
         TensorProduct.tmul_smul, TensorProduct.smul_tmul']
       rw [← TensorProduct.sum_tmul, hsum]
     | add u v hu hv =>

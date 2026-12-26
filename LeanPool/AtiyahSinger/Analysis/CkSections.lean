@@ -477,7 +477,7 @@ theorem ckNorm_smul (k : ℕ) (c : ℂ) (u : A.CkSectionSpace k) :
     change sSup _ = ‖c‖ * sSup S
     rw [hset]
     exact ((isLUB_csSup hnonempty (A.bddAbove_ckNorm_values k u)).mul_left
-      (norm_nonneg c)).csSup_eq (hnonempty.image _)
+      (norm_nonneg c)).sSup_eq
 
 /-- The explicit supremum norm packaged as an additive group norm. -/
 def ckAddGroupNorm (k : ℕ) : AddGroupNorm (A.CkSectionSpace k) where
@@ -958,7 +958,7 @@ theorem localDistribution_sobolevToCk (k : ℕ) (s : ℝ) (hs : (n : ℝ) / 2 + 
     (PointwiseConvergenceCLM.evalCLM (RingHom.id ℂ) _ φ).comp
       ((besselRealization n r s).comp (PiLp.proj 2 _ j))
   have hleft : Continuous (fun w : A.SobolevSpace s ↦ A.localDistribution s j w φ) :=
-    T.continuous.comp continuous_subtype_val
+    T.continuous.comp continuous_subtypeVal
   have hright : Continuous (fun w : A.SobolevSpace s ↦ I (A.sobolevToCk k s hs w)) :=
     (I.mkContinuous (∫ x : X, ‖φ x‖) hI).continuous.comp
       (A.sobolevToCk k s hs).continuous

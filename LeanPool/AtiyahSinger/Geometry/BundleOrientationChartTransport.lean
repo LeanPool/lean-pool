@@ -46,6 +46,23 @@ local notation "TE" => TotalSpace F E
 
 attribute [local instance] t2Space_fiberBundleTotal
 
+private theorem mapsTo_compl_singleton_prod {A B C D : Type*}
+    {a : A} {b : B} {c : C} {d : D} {f : A → C} {g : A → B → D}
+    (hf : Set.MapsTo f ({a}ᶜ : Set A) ({c}ᶜ : Set C))
+    (hg : Set.MapsTo (g a) ({b}ᶜ : Set B) ({d}ᶜ : Set D)) :
+    Set.MapsTo (fun w : A × B ↦ (f w.1, g w.1 w.2))
+      ({(a, b)}ᶜ : Set (A × B)) ({(c, d)}ᶜ : Set (C × D)) := by
+  intro w hw heq
+  have ha : w.1 = a := by
+    by_contra h
+    exact hf h (congrArg Prod.fst heq)
+  have hb : w.2 = b := by
+    by_contra h
+    apply hg h
+    rw [← ha]
+    exact congrArg Prod.snd heq
+  exact hw (Prod.ext ha hb)
+
 private theorem relative_chart_homology_comp {X Y Z : Type}
     [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
     (k : ℕ) (f : C(X, Y)) (g : C(Y, Z)) {A : Set X} {B : Set Y} {C : Set Z}
@@ -221,26 +238,11 @@ theorem localHomologyChartEquiv_bundle_eq_sign_smul
   let fvar : C(U × F, V × F) := ⟨fun w ↦ (p w.1, A w.1 w.2), by fun_prop⟩
   let fref : C(U × F, V × F) := ⟨fun w ↦ (q w.1, τ w.2), by fun_prop⟩
   have hvar : Set.MapsTo fvar ({(a, v₀)}ᶜ : Set (U × F))
-      ({(d z.proj, A a v₀)}ᶜ : Set (V × F)) := by
-    intro w hw heq
-    have hwa : w.1 = a := by
-      by_contra hne
-      exact hp hne (congrArg Prod.fst heq)
-    have hwv : w.2 = v₀ := hA (by
-      have h := congrArg Prod.snd heq
-      change A w.1 w.2 = A a v₀ at h
-      rwa [hwa] at h)
-    exact hw (Prod.ext hwa hwv)
+      ({(d z.proj, A a v₀)}ᶜ : Set (V × F)) :=
+    mapsTo_compl_singleton_prod (g := fun x v ↦ A x v) hp (fun _ h heq ↦ h (hA heq))
   have href : Set.MapsTo fref ({(a, v₀)}ᶜ : Set (U × F))
-      ({(d z.proj, A a v₀)}ᶜ : Set (V × F)) := by
-    intro w hw heq
-    have hwa : w.1 = a := by
-      by_contra hne
-      exact hq hne (congrArg Prod.fst heq)
-    have hwv : w.2 = v₀ := by
-      by_contra hne
-      exact hτ hne (congrArg Prod.snd heq)
-    exact hw (Prod.ext hwa hwv)
+      ({(d z.proj, A a v₀)}ᶜ : Set (V × F)) :=
+    mapsTo_compl_singleton_prod (g := fun _ v ↦ τ v) hq hτ
   have hprod := relativeSingularHomologyMap_fiberLinear_eq_smul_prod ℤ n r a p q
     (d z.proj) hp hq A hA v₀ τ hτ s₁ s₂
     (by

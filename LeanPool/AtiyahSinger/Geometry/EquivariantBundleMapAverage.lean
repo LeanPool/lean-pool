@@ -166,7 +166,7 @@ theorem existsUnique_equivariantAverage :
           (a.linearMap (g⁻¹ • x) (σE.linearMap g⁻¹ x v))) ∂μ := by
     apply integral_congr_ae
     filter_upwards with g
-    simp only [L, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.cast_apply,
+    simp only [L, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.cast_apply,
       eqRec_eq_cast]
   refine ⟨b, hb, ?_⟩
   · intro c hc
@@ -374,13 +374,13 @@ theorem isSmoothBundleMap_equivariantAverage
       have hsum : ContMDiffOn (IG.prod I)
           𝓘(ℝ, EuclideanSpace ℂ (Fin q) →L[ℂ] EuclideanSpace ℂ (Fin q)) ∞
           (fun z : G × M ↦ ∑ i : Fin q,
-            ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin q))
+            ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin q))
               (EuclideanSpace ℂ (Fin q)) (PiLp.proj 2 (fun _ : Fin q ↦ ℂ) i)
               ((k ⟨z.1 • z.2, σF.linearMap z.1 z.2
                 (f.symmL ℂ z.2 (EuclideanSpace.single i 1))⟩).2)) U := by
         apply contMDiffOn_finsetSum
         intro i _
-        exact ((ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin q))
+        exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin q))
           (EuclideanSpace ℂ (Fin q)) (PiLp.proj 2 (fun _ : Fin q ↦ ℂ) i)).restrictScalars
             ℝ).contMDiff.comp_contMDiffOn
               ((hσF f k i).mono (fun z hz ↦ ⟨hz.1.2, hz.2.2⟩))

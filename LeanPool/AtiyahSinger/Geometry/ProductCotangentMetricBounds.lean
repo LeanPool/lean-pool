@@ -91,7 +91,7 @@ theorem exists_product_cotangent_length_le
   -- The reciprocal is bounded on the compact cosphere, even when that sphere is empty.
   let := h.compactSpace_cosphere
   have hcont : Continuous (fun z : CosphereBundle h ↦ (f z.val)⁻¹) :=
-    (hf.comp continuous_subtype_val).inv₀ (fun z ↦ (hfpos z).ne')
+    (hf.comp continuous_subtypeVal).inv₀ (fun z ↦ (hfpos z).ne')
   obtain ⟨B, hB⟩ := (isCompact_univ.image hcont).bddAbove
   let C := max B 1
   have hC : 0 < C := zero_lt_one.trans_le (le_max_right _ _)

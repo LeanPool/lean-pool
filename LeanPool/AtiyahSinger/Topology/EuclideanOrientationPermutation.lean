@@ -56,7 +56,7 @@ theorem realOrientationCycle_piLpCongrLeft (k : ℕ) (σ : Equiv.Perm (Fin k)) :
     rw [LinearMap.toMatrix_apply]
     change b.repr (e (b j)) i = _
     rw [he, Module.Basis.repr_self]
-    simp only [Finsupp.single_apply, Matrix.submatrix_apply, id_eq, Matrix.one_apply, eq_comm]
+    simp only [Finsupp.single_apply, Matrix.submatrix_apply, id_eq, Matrix.one_apply]
   have hd : LinearMap.det e.toLinearMap = (σ.sign : ℤ) := by
     rw [← LinearMap.det_toMatrix b, hm, Matrix.det_permute', Matrix.det_one, mul_one]
   -- Basis independence converts the determinant orientation into the original cycle sign.

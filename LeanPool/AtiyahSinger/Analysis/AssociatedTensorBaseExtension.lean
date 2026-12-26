@@ -83,6 +83,21 @@ def associatedSphereTensorBaseExtension (b : B) :
         ((TensorProduct.comm ℂ (F y) (E (q z))).toLinearMap.comp (evalX.comp evalY))
     else 0
 
+omit [IsManifold (𝓡 n) ∞ B] in
+/-- The returned tensor family vanishes outside the principal chart. -/
+theorem associatedSphereTensorBaseExtension_eq_zero
+    (b : B) (u : ∀ y : OrthogonalSphere r, ∀ x : B, F y ⊗[ℂ] E x)
+    (z : Z) (hz : q z ∉ (S.trivialization b).baseSet) :
+    associatedSphereTensorBaseExtension S E σ b u z = 0 := by
+  classical
+  have hbase : (associatedSphereTrivialization S b).baseSet = (S.trivialization b).baseSet :=
+    (exists_associatedBundleTrivialization S.toIsPrincipalBundle
+      (S.trivialization b) (S.equivariant b)).choose_spec.1
+  have hsource : z ∉ (associatedSphereTrivialization S b).source := by
+    simpa only [Trivialization.mem_source, hbase] using hz
+  simp only [associatedSphereTensorBaseExtension, LinearMap.pi_apply, dite_eq_right hsource,
+    LinearMap.zero_apply]
+
 /-- Returning through the same principal chart preserves every original tensor coordinate. -/
 theorem associatedSphereTensorBaseExtension_coordinate
     (hσ : σ.IsSmoothAtlas 𝓘(ℝ, OrthogonalGroupModel r) A) (b : B)

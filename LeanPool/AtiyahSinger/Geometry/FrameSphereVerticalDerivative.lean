@@ -50,6 +50,54 @@ local notation "G" => Matrix.orthogonalGroup (Fin r) ℝ
 local notation "P" => OrthogonalFrameBundle r V
 local notation "Z" => AssociatedBundle G P (OrthogonalSphere r)
 
+omit [FiniteDimensional ℝ EB] [IsManifold 𝓘(ℝ, EB) ∞ B]
+  [ContMDiffVectorBundle ∞ R V 𝓘(ℝ, EB)] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ R V] in
+private theorem contMDiff_pullbackFiberAffine :
+    let I := 𝓘(ℝ, EB)
+    let A := I.prod 𝓘(ℝ, R)
+    let pr : ContMDiffMap A I (TotalSpace R V) B ∞ :=
+      ⟨Bundle.TotalSpace.proj, Bundle.contMDiff_proj V⟩
+    let W := (pr : TotalSpace R V → B) *ᵖ V
+    ContMDiff ((A.prod 𝓘(ℝ, R)).prod 𝓘(ℝ, ℝ)) A ∞
+      (fun z : TotalSpace R W × ℝ ↦
+        (⟨z.1.proj.proj, z.1.proj.snd + z.2 • (show V z.1.proj.proj from z.1.snd)⟩ :
+          TotalSpace R V)) := by
+  intro I A pr W z
+  apply Bundle.contMDiffAt_totalSpace_iff.mpr
+  have hsource : ContMDiffAt ((A.prod 𝓘(ℝ, R)).prod 𝓘(ℝ, ℝ)) A ∞
+      (fun w : TotalSpace R W × ℝ ↦ w.1.proj) z :=
+    (Bundle.contMDiffAt_proj W).comp z contMDiffAt_fst
+  have hbase : ContMDiffAt ((A.prod 𝓘(ℝ, R)).prod 𝓘(ℝ, ℝ)) I ∞
+      (fun w : TotalSpace R W × ℝ ↦ w.1.proj.proj) z :=
+    (Bundle.contMDiffAt_proj V).comp z hsource
+  refine ⟨hbase, ?_⟩
+  let t := trivializationAt R V z.1.proj.proj
+  have hv := (Bundle.contMDiffAt_totalSpace_iff.mp hsource).2
+  have hw := (Bundle.contMDiffAt_totalSpace_iff.mp
+    (contMDiffAt_fst : ContMDiffAt ((A.prod 𝓘(ℝ, R)).prod 𝓘(ℝ, ℝ))
+      (A.prod 𝓘(ℝ, R)) ∞ (fun w : TotalSpace R W × ℝ ↦ w.1) z)).2
+  apply (hv.add (contMDiffAt_snd.smul hw)).congr_of_eventuallyEq
+  filter_upwards [hbase.continuousAt (t.open_baseSet.mem_nhds
+    (mem_baseSet_trivializationAt R V z.1.proj.proj))] with w hw
+  let x := w.1.proj.proj
+  let v : V x := w.1.proj.snd
+  let u : V x := w.1.snd
+  change (t ⟨x, v + w.2 • u⟩).2 = (t ⟨x, v⟩).2 + w.2 • (t ⟨x, u⟩).2
+  rw [← t.continuousLinearMapAt_apply_of_mem ℝ hw (v + w.2 • u),
+    ← t.continuousLinearMapAt_apply_of_mem ℝ hw v,
+    ← t.continuousLinearMapAt_apply_of_mem ℝ hw u, map_add, map_smul]
+
+private theorem two_smul_frame_affine {X W : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (e : X ≃ₗᵢ[ℝ] W) (v u : W) (t : ℝ) :
+    (2 : ℝ) • e ((1 / 2 : ℝ) • e.symm v + t • ((1 / 2 : ℝ) • e.symm u)) =
+      v + t • u := by
+  rw [map_add, map_smul, map_smul, map_smul, e.apply_symm_apply, e.apply_symm_apply,
+    smul_add, smul_smul, smul_smul, smul_smul]
+  norm_num
+  congr 1
+  ring
+
 -- Pulled tangent, vertical kernel and original frame atlases share the affine radial family.
 /-- The actual affine fiber derivative is a smooth vertical equivalence throughout the chart. -/
 theorem exists_frameSphere_verticalDerivativeEquiv :
@@ -169,32 +217,7 @@ theorem exists_frameSphere_verticalDerivativeEquiv :
   have hρ0 (z : TotalSpace R W) : ρ z 0 = a.symm z.proj :=
     congrArg a.symm (totalSpace_affine_zero z.proj (show V z.proj.proj from z.snd))
   have hρ : ContMDiff ((A.prod 𝓘(ℝ, R)).prod 𝓘(ℝ, ℝ)) J ∞
-      (Function.uncurry ρ) := by
-    apply ha.2.2.2.2.2.comp
-    intro z
-    apply Bundle.contMDiffAt_totalSpace_iff.mpr
-    have hsource : ContMDiffAt ((A.prod 𝓘(ℝ, R)).prod 𝓘(ℝ, ℝ)) A ∞
-        (fun w : TotalSpace R W × ℝ ↦ w.1.proj) z :=
-      (Bundle.contMDiffAt_proj W).comp z contMDiffAt_fst
-    have hbase : ContMDiffAt ((A.prod 𝓘(ℝ, R)).prod 𝓘(ℝ, ℝ)) I ∞
-        (fun w : TotalSpace R W × ℝ ↦ w.1.proj.proj) z :=
-      (Bundle.contMDiffAt_proj V).comp z hsource
-    refine ⟨hbase, ?_⟩
-    let t := trivializationAt R V z.1.proj.proj
-    have hv := (Bundle.contMDiffAt_totalSpace_iff.mp hsource).2
-    have hw := (Bundle.contMDiffAt_totalSpace_iff.mp
-      (contMDiffAt_fst : ContMDiffAt ((A.prod 𝓘(ℝ, R)).prod 𝓘(ℝ, ℝ))
-        (A.prod 𝓘(ℝ, R)) ∞ (fun w : TotalSpace R W × ℝ ↦ w.1) z)).2
-    apply (hv.add (contMDiffAt_snd.smul hw)).congr_of_eventuallyEq
-    filter_upwards [hbase.continuousAt (t.open_baseSet.mem_nhds
-      (mem_baseSet_trivializationAt R V z.1.proj.proj))] with w hw
-    let x := w.1.proj.proj
-    let v : V x := w.1.proj.snd
-    let u : V x := w.1.snd
-    change (t ⟨x, v + w.2 • u⟩).2 = (t ⟨x, v⟩).2 + w.2 • (t ⟨x, u⟩).2
-    rw [← t.continuousLinearMapAt_apply_of_mem ℝ hw (v + w.2 • u),
-      ← t.continuousLinearMapAt_apply_of_mem ℝ hw v,
-      ← t.continuousLinearMapAt_apply_of_mem ℝ hw u, map_add, map_smul]
+      (Function.uncurry ρ) := ha.2.2.2.2.2.comp (contMDiff_pullbackFiberAffine (EB := EB) r V)
   have hradial (z : TotalSpace R W) :
       (mfderiv 𝓘(ℝ, ℝ) J (ρ z) 0
         ((NormedSpace.fromTangentSpace (0 : ℝ)).symm 1) : EB × R) =
@@ -211,17 +234,8 @@ theorem exists_frameSphere_verticalDerivativeEquiv :
       have hc := frameSphereStereographic_symm_two_smul (EB := EB) r V
         (p z.proj.proj) (l t)
       have hvec : (2 : ℝ) • (frame z.proj.proj) (l t) =
-          z.proj.snd + t • (show V z.proj.proj from z.snd) := by
-        let v : V z.proj.proj := z.snd
-        change (2 : ℝ) • (frame z.proj.proj)
-          ((1 / 2 : ℝ) • (frame z.proj.proj).symm z.proj.snd +
-            t • ((1 / 2 : ℝ) • (frame z.proj.proj).symm v)) = z.proj.snd + t • v
-        rw [map_add, map_smul, map_smul, map_smul,
-          (frame z.proj.proj).apply_symm_apply, (frame z.proj.proj).apply_symm_apply,
-          smul_add, smul_smul, smul_smul, smul_smul]
-        norm_num
-        congr 1
-        ring
+          z.proj.snd + t • (show V z.proj.proj from z.snd) :=
+        two_smul_frame_affine (frame z.proj.proj) z.proj.snd z.snd t
       rw [hvec] at hc
       exact hc
     have hi := (smoothAssociatedSphereFiberInclusion S (p z.proj.proj)).contMDiff

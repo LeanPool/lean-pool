@@ -73,12 +73,12 @@ theorem exists_atlasDifferentialOperator_bundleMap
         (B.chart j ⟨x, a x ((A.frameLinearEquiv i x hx).symm (Pi.single k 1))⟩).2
       else 0
     let L (x : M) : V →L[ℂ] W := ∑ k : Fin (A.rank i),
-      ContinuousLinearMap.smulRightL ℂ V W (EuclideanSpace.proj k) (eB.symm (column k x))
+      ContinuousLinearMap.smulRightL ℂ ℂ ℂ V W (EuclideanSpace.proj k) (eB.symm (column k x))
     have hL : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, V →L[ℂ] W) ∞ L
         ((A.chart i).baseSet ∩ (B.chart j).baseSet) := by
       apply contMDiffOn_finsetSum
       intro k _
-      exact ((ContinuousLinearMap.smulRightL ℂ V W
+      exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ V W
         (EuclideanSpace.proj k)).restrictScalars ℝ).contMDiff.comp_contMDiffOn
           ((eB.symm.toContinuousLinearMap.restrictScalars ℝ).contMDiff.comp_contMDiffOn
             (ha.2 i j k))

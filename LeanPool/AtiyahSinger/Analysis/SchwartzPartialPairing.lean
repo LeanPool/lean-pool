@@ -94,7 +94,7 @@ theorem exists_continuous_schwartzPartialPairing
   have hg (a : List (Fin n)) : Continuous (fun p : P × X ↦ g a p.1 p.2) :=
     L.continuous.comp (hU a)
   let B (i : Fin n) : ℂ →L[ℝ] X →L[ℝ] ℂ :=
-    ContinuousLinearMap.smulRightL ℝ X ℂ (ContinuousLinearMap.proj i)
+    ContinuousLinearMap.smulRightL ℝ ℝ ℝ X ℂ (ContinuousLinearMap.proj i)
   let d (a : List (Fin n)) (p : P) (x : X) : X →L[ℝ] ℂ :=
     ∑ i : Fin n, B i (g (i :: a) p x)
   have hd (a : List (Fin n)) : Continuous (fun p : P × X ↦ d a p.1 p.2) := by

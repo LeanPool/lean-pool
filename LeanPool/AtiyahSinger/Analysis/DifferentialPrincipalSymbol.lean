@@ -10,6 +10,7 @@ public import LeanPool.AtiyahSinger.Analysis.DifferentialSymbol
 public import LeanPool.AtiyahSinger.Analysis.GlobalPrincipalSymbol
 public import Mathlib.Topology.VectorBundle.FiniteDimensional
 
+import LeanPool.AtiyahSinger.Analysis.CompactLocalSymbolCalculus
 import LeanPool.AtiyahSinger.Analysis.CompactQuantization
 import LeanPool.AtiyahSinger.Geometry.ChartLocalization
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
@@ -368,19 +369,10 @@ theorem exists_representation_principalSymbol [CompactSpace M] :
       ∃ ψ : EuclideanSpace ℝ (Fin n) → ℝ, ContDiff ℝ ∞ ψ ∧ HasCompactSupport ψ ∧
         tsupport ψ ⊆ D j ∧ ∃ W, IsOpen W ∧ tsupport (χ j) ⊆ W ∧
           ∀ z ∈ W, ψ z = 1 := by
-    obtain ⟨W, hW, hKW, hWD, hWcompact⟩ :=
-      exists_open_between_and_isCompact_closure (hK j) (hD j) (hKD j)
-    obtain ⟨O, hO, hWO, hOD, hOcompact⟩ :=
-      exists_open_between_and_isCompact_closure hWcompact (hD j) hWD
-    obtain ⟨ψ, hψ, _, hsupp, hone⟩ :=
-      exists_contDiff_support_eq_eq_one_iff (n := (⊤ : ℕ∞)) hO isClosed_closure hWO
-    have hts : tsupport ψ = closure O := congrArg closure hsupp
-    refine ⟨ψ, hψ, ?_, ?_, W, hW, (hχ j).trans hKW, ?_⟩
-    · change IsCompact (tsupport ψ)
-      rwa [hts]
-    · rwa [hts]
-    · intro z hz
-      exact (hone z).mp (subset_closure hz)
+    obtain ⟨ψ, hψ, hcψ, hsψ, hone⟩ :=
+      exists_compact_cutoff_one_near (K j) (D j) (hK j) (hD j) (hKD j)
+    exact ⟨ψ, hψ, hcψ, hsψ, interior {z | ψ z = 1}, isOpen_interior, (hχ j).trans hone,
+      fun z hz ↦ interior_subset (s := {z | ψ z = 1}) hz⟩
   choose ψ hψsmooth hψcompact hψsupport hψone using hinput
   let a (j : Fin s.card) := zeroExtendedSymbol (D j) (ψ j) (Q (index j)).totalSymbol
   have ha (j : Fin s.card) : IsSymbol Set.univ (m : ℝ) (a j) :=

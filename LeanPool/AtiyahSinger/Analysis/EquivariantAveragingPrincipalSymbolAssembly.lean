@@ -66,6 +66,56 @@ variable {n r q : ℕ} {M : Type*} [TopologicalSpace M]
   (hσF : σF.IsSmooth (n := n) (r := q) IG)
   {m : ℝ}
 
+private theorem principalSymbol_eq_sum_of_isSmoothingOperator
+    (T : PseudodifferentialOperator (n := n) (r := r) (q := q) E F μ m)
+    (N : ℕ) (R : Fin N → PseudodifferentialOperator (n := n) (r := r) (q := q) E F μ m)
+    (hrem : IsSmoothingOperator μ (T.toLinearMap - ∑ j, (R j).toLinearMap)) :
+    T.principalSymbol = ∑ j, (R j).principalSymbol := by
+  have hz : principalSymbolLinearMap E F μ m
+      (T.toSpace - ∑ j, (R j).toSpace) = 0 :=
+    (pseudodifferentialOperatorOfSpace (T.toSpace - ∑ j, (R j).toSpace))
+      |>.principalSymbol_eq_zero_of_isSmoothingOperator (by
+        simpa only [pseudodifferentialOperatorOfSpace, PseudodifferentialOperator.toSpace,
+          Submodule.coe_sub, Submodule.coe_sum] using hrem)
+  rw [map_sub, map_sum] at hz
+  exact sub_eq_zero.mp hz
+
+omit [T2Space G] in
+private theorem integrable_weighted_conjugate
+    (T : PseudodifferentialOperator (n := n) (r := r) (q := q) E F μ m)
+    (AE : SmoothBundlePresentation (n := n) (r := r) E)
+    (BF : SmoothBundlePresentation (n := n) (r := q) F)
+    (w : G → ℂ) (hw : Continuous w) (u : smoothSections (n := n) (r := r) E) (x : M) :
+    Integrable (fun g ↦ w g • ((σF.smoothSectionRepresentation IG hσF g)
+      (T.toLinearMap ((σE.smoothSectionRepresentation IG hσE g⁻¹) u))).val x)
+      (Measure.haarMeasure (⊤ : PositiveCompacts G)) := by
+  have hinput : Continuous (fun g : G ↦
+      AE.smoothSectionEquiv.symm (σE.smoothSectionRepresentation IG hσE g⁻¹ u)) :=
+    (AE.continuous_smoothSectionAction_of_isManifold IG σE hσE).comp
+      (continuous_inv.prodMk (continuous_const (y := AE.smoothSectionEquiv.symm u)))
+  have hop := (T.continuous_smoothSectionMap AE BF).comp hinput
+  have hout := (BF.continuous_smoothSectionAction_of_isManifold IG σF hσF).comp
+    (continuous_id.prodMk hop)
+  have heval := (BF.continuous_section_evaluation x).comp hout
+  exact (hw.smul heval).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+
+omit hE hF in
+private theorem isSmoothingOperator_zero :
+    IsSmoothingOperator μ (0 : smoothSections (n := n) (r := r) E →ₗ[ℂ]
+      smoothSections (n := n) (r := q) F) := by
+  let Z : SmoothKernel (n := n) (r := r) (q := q) E F := {
+    toFun := fun _ _ ↦ 0
+    isSmooth := by
+      intro e f _ _
+      change ContMDiffOn _ _ ∞
+        (fun z : M × M ↦ kernelInFrames E F (fun _ _ ↦ 0) e f z) _
+      simp only [kernelInFrames, ContinuousLinearMap.zero_comp, ContinuousLinearMap.comp_zero]
+      exact contMDiffOn_const }
+  refine ⟨Z, ?_⟩
+  ext u x
+  change Z.apply μ u x = _
+  simp [SmoothKernel.apply, Z]
+
 -- Two finite refinements and pointwise fiber integrals use the same linear maps throughout.
 /-- Compatible local principal-class certificates assemble with the exact global Haar average. -/
 theorem exists_pseudodifferential_average_with_principalSymbol_of_local
@@ -119,32 +169,13 @@ theorem exists_pseudodifferential_average_with_principalSymbol_of_local
     ∃ U : Set G, IsOpen U ∧ g₀ ∈ U ∧
       ∀ (w : G → ℂ) (hw : Continuous w), tsupport w ⊆ U → Weighted T w hw
   -- Linearity and the zero class of the actual smoothing defect control every finite refinement.
-  have hprincipalFinite (T : PDO) (N : ℕ) (R : Fin N → PDO)
-      (hrem : IsSmoothingOperator μ (T.toLinearMap - ∑ j, (R j).toLinearMap)) :
-      T.principalSymbol = ∑ j, (R j).principalSymbol := by
-    have hz : principalSymbolLinearMap E F μ m
-        (T.toSpace - ∑ j, (R j).toSpace) = 0 :=
-      (pseudodifferentialOperatorOfSpace (T.toSpace - ∑ j, (R j).toSpace))
-        |>.principalSymbol_eq_zero_of_isSmoothingOperator (by
-          simpa only [pseudodifferentialOperatorOfSpace, PseudodifferentialOperator.toSpace,
-            Submodule.coe_sub, Submodule.coe_sum] using hrem)
-    rw [map_sub, map_sum] at hz
-    exact sub_eq_zero.mp hz
   -- Actual smooth-section continuity gives every integrability assertion used in finite sums.
   obtain ⟨AE⟩ := nonempty_smoothBundlePresentation (n := n) (r := r) E
   obtain ⟨BF⟩ := nonempty_smoothBundlePresentation (n := n) (r := q) F
   have hint (T : PDO) (w : G → ℂ) (hw : Continuous w)
       (u : smoothSections (n := n) (r := r) E) (x : M) :
-      Integrable (fun g ↦ w g • (C g T.toLinearMap u).val x) ν := by
-    have hinput : Continuous (fun g : G ↦
-        AE.smoothSectionEquiv.symm (σE.smoothSectionRepresentation IG hσE g⁻¹ u)) :=
-      (AE.continuous_smoothSectionAction_of_isManifold IG σE hσE).comp
-        (continuous_inv.prodMk (continuous_const (y := AE.smoothSectionEquiv.symm u)))
-    have hop := (T.continuous_smoothSectionMap AE BF).comp hinput
-    have hout := (BF.continuous_smoothSectionAction_of_isManifold IG σF hσF).comp
-      (continuous_id.prodMk hop)
-    have heval := (BF.continuous_section_evaluation x).comp hout
-    exact (hw.smul heval).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+      Integrable (fun g ↦ w g • (C g T.toLinearMap u).val x) ν :=
+    integrable_weighted_conjugate IG σE σF hσE hσF T AE BF w hw u x
   -- Finite local realizations and their one original residual kernel share a group neighborhood.
   have hfinite (T : PDO) (g₀ : G) (N : ℕ) (R : Fin N → PDO)
       (hrem : IsSmoothingOperator μ (T.toLinearMap - ∑ j, (R j).toLinearMap))
@@ -152,8 +183,7 @@ theorem exists_pseudodifferential_average_with_principalSymbol_of_local
     choose U hU hgU hQ using hR
     let U₀ := ⋂ j, U j
     have hU₀ : IsOpen U₀ := isOpen_iInter_of_finite hU
-    have hg₀ : g₀ ∈ U₀ := mem_iInter.mpr hgU
-    refine ⟨U₀, hU₀, hg₀, ?_⟩
+    refine ⟨U₀, hU₀, mem_iInter.mpr hgU, ?_⟩
     intro w hw hwsupp
     have hj (j : Fin N) : Weighted (R j) w hw :=
       hQ j w hw (fun g hg ↦ mem_iInter.mp (hwsupp hg) j)
@@ -173,7 +203,8 @@ theorem exists_pseudodifferential_average_with_principalSymbol_of_local
         refine ⟨S, ?_⟩
         change S.toLinearMap μ = (S.toLinearMap μ + ∑ j, (Q j).toLinearMap) - _
         abel
-      rw [hprincipalFinite Qtotal N Q hremQ, hprincipalFinite T N R ⟨K, hK⟩, map_sum]
+      rw [principalSymbol_eq_sum_of_isSmoothingOperator Qtotal N Q hremQ,
+        principalSymbol_eq_sum_of_isSmoothingOperator T N R ⟨K, hK⟩, map_sum]
       exact Finset.sum_congr rfl (fun j _ ↦ hQprincipal j)
     refine ⟨Qtotal, ?_, htotal⟩
     intro u x
@@ -220,18 +251,8 @@ theorem exists_pseudodifferential_average_with_principalSymbol_of_local
       have h := (RP j).principalSymbol_eq_of_representation 1 (fun _ ↦ R j)
       have hsm : IsSmoothingOperator μ
           ((RP j).toLinearMap - ∑ _ : Fin 1, (R j).toLinearMap) := by
-        let Z : SmoothKernel (n := n) (r := r) (q := q) E F := {
-          toFun := fun _ _ ↦ 0
-          isSmooth := by
-            intro e f _ _
-            change ContMDiffOn _ _ ∞
-              (fun z : M × M ↦ kernelInFrames E F (fun _ _ ↦ 0) e f z) _
-            simp only [kernelInFrames, ContinuousLinearMap.zero_comp, ContinuousLinearMap.comp_zero]
-            exact contMDiffOn_const }
-        refine ⟨Z, ?_⟩
-        ext u x
-        change Z.apply μ u x = _
-        simp [SmoothKernel.apply, Z, RP]
+        simpa only [Fin.sum_univ_one, RP, sub_self] using
+          (isSmoothingOperator_zero (μ := μ) (E := E) (F := F))
       simpa using h hsm
     change ∃ U : Set G, IsOpen U ∧ g₀ ∈ U ∧
       ∀ (w : G → ℂ) (hw : Continuous w), tsupport w ⊆ U →

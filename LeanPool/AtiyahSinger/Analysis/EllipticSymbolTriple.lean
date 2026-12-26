@@ -64,7 +64,7 @@ def ellipticSymbolBoundary (a : GlobalSymbolFunction (n := n) E F)
   letI := modelTopology (EuclideanSpace ℂ (Fin q)) F
   let p := cotangentProjection (n := n) (M := M)
   let i : C(PuncturedCotangentBundle (n := n) (M := M),
-      CotangentTotalSpace (n := n) (M := M)) := ⟨Subtype.val, continuous_subtype_val⟩
+      CotangentTotalSpace (n := n) (M := M)) := ⟨Subtype.val, continuous_subtypeVal⟩
   let e := modelPullbackIso (EuclideanSpace ℂ (Fin r)) (EuclideanSpace ℂ (Fin q)) (p.comp i)
     (fun z ↦ a z.val.proj z.val.snd) ha
     (fun z ↦ hi z.val.proj z.val.snd z.property)
@@ -88,7 +88,7 @@ theorem ellipticSymbolBoundary_apply (a : GlobalSymbolFunction (n := n) E F)
   let := modelTopology (EuclideanSpace ℂ (Fin q)) F
   let p := cotangentProjection (n := n) (M := M)
   let i : C(PuncturedCotangentBundle (n := n) (M := M),
-      CotangentTotalSpace (n := n) (M := M)) := ⟨Subtype.val, continuous_subtype_val⟩
+      CotangentTotalSpace (n := n) (M := M)) := ⟨Subtype.val, continuous_subtypeVal⟩
   -- Cancel the target comparison, whose forward map fixes every original vector.
   apply ((pullbackCompIso (E := F) p i).linearEquiv z).injective
   change (pullbackCompIso (E := F) p i).linearEquiv z
@@ -202,7 +202,7 @@ theorem ellipticSymbolTriple_homotopic (a : GlobalSymbolFunction (n := n) E F)
   let := modelTopology (EuclideanSpace ℂ (Fin q)) F
   let p := cotangentProjection (n := n) (M := M)
   let i : C(PuncturedCotangentBundle (n := n) (M := M),
-      CotangentTotalSpace (n := n) (M := M)) := ⟨Subtype.val, continuous_subtype_val⟩
+      CotangentTotalSpace (n := n) (M := M)) := ⟨Subtype.val, continuous_subtypeVal⟩
   let s : C(unitInterval × PuncturedCotangentBundle (n := n) (M := M),
       PuncturedCotangentBundle (n := n) (M := M)) := ⟨Prod.snd, continuous_snd⟩
   -- Build one invertible Hom section over the actual product of time and exterior.

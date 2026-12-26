@@ -62,6 +62,74 @@ variable {VG VH G H : Type*}
 variable [CompactSpace G] [CompactSpace H]
   [MeasurableSpace (G × H)] [BorelSpace (G × H)]
 
+omit [IsTopologicalGroup G] [IsTopologicalGroup H] [CompactSpace G] [CompactSpace H]
+  [MeasurableSpace (G × H)] [BorelSpace (G × H)] in
+/-- Both factor lengths are preserved under inverse cotangent transport on the product. -/
+theorem product_cotangent_inverseOrbit_length_of_invariant_metrics
+    (g : SmoothCotangentMetric (n := n) (M := M))
+    (k : SmoothCotangentMetric (n := m) (M := N))
+    (gInv : ∀ (a : G) (x : M) (ξ : CotangentFiber (n := n) x),
+      g.length (a • x) (cotangentDiffeomorphMap (Diffeomorph.smul (M := M)
+        𝓘(ℝ, VG) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ a) ⟨x, ξ⟩).snd = g.length x ξ)
+    (kInv : ∀ (a : H) (y : N) (ξ : CotangentFiber (n := m) y),
+      k.length (a • y) (cotangentDiffeomorphMap (Diffeomorph.smul (M := N)
+        𝓘(ℝ, VH) 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) ∞ a) ⟨y, ξ⟩).snd = k.length y ξ) :
+    let : ChartedSpace (VG × VH) (G × H) := prodChartedSpace VG G VH H
+    let : MulAction (G × H) M :=
+      MulAction.compHom M (ContinuousMonoidHom.fst G H).toMonoidHom
+    let : ContinuousSMul (G × H) M :=
+      MulAction.continuousSMul_compHom (ContinuousMonoidHom.fst G H).continuous
+    let : MulAction (G × H) N :=
+      MulAction.compHom N (ContinuousMonoidHom.snd G H).toMonoidHom
+    let : ContinuousSMul (G × H) N :=
+      MulAction.continuousSMul_compHom (ContinuousMonoidHom.snd G H).continuous
+    let := euclideanProductChartedSpace (n := n) (m := m) M N
+    let := isManifold_euclideanProductChartedSpace (n := n) (m := m) M N
+    let := contMDiffSMul_euclideanProduct (n := n) (m := m)
+      (VG := VG) (VH := VH) (G := G) (H := H) M N
+    let : IsManifold 𝓘(ℝ, VG × VH) ∞ (G × H) := by
+      rw [modelWithCornersSelf_prod]
+      exact IsManifold.prod G H
+    let c := EuclideanSpace.finAddEquivProd (𝕜 := ℝ) (n := n) (m := m)
+    let l (ξ : EuclideanSpace ℝ (Fin (n + m)) →L[ℝ] ℝ) :=
+      (ξ.comp c.symm.toContinuousLinearMap).comp
+        (ContinuousLinearMap.inl ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin m)))
+    let r (ξ : EuclideanSpace ℝ (Fin (n + m)) →L[ℝ] ℝ) :=
+      (ξ.comp c.symm.toContinuousLinearMap).comp
+        (ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin m)))
+    let η (x : M × N) (ξ : CotangentFiber (n := n + m) x) (a : G × H) :=
+      (cotangentDiffeomorphMap (Diffeomorph.smul (M := M × N)
+      𝓘(ℝ, VG × VH) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + m))) ∞ a).symm ⟨x, ξ⟩).snd
+    ∀ (x : M × N) (ξ : CotangentFiber (n := n + m) x) (a : G × H),
+      g.length (a⁻¹ • x).1 (l (η x ξ a)) = g.length x.1 (l ξ) ∧
+      k.length (a⁻¹ • x).2 (r (η x ξ a)) = k.length x.2 (r ξ) := by
+  intro _ _ _ _ _ _ _ _ _ c l r η x ξ a
+  let := smoothCotangentMulAction (n := n + m) (G := G × H) (M := M × N) 𝓘(ℝ, VG × VH)
+  let := smoothCotangentMulAction (n := n) (G := G) (M := M) 𝓘(ℝ, VG)
+  let := smoothCotangentMulAction (n := m) (G := H) (M := N) 𝓘(ℝ, VH)
+  let : MulAction (G × H) (CotangentTotalSpace (n := n) (M := M)) :=
+    MulAction.compHom _ (ContinuousMonoidHom.fst G H).toMonoidHom
+  let : MulAction (G × H) (CotangentTotalSpace (n := m) (M := N)) :=
+    MulAction.compHom _ (ContinuousMonoidHom.snd G H).toMonoidHom
+  have h := cotangentProductHomeomorph_equivariant (n := n) (m := m)
+    (VG := VG) (VH := VH) (G := G) (H := H) M N a⁻¹ ⟨x, ξ⟩
+  rw [cotangentProductHomeomorph_apply, cotangentProductHomeomorph_apply] at h
+  have h₁ := congrArg (fun z ↦ (z.1.snd : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ)) h
+  have h₂ := congrArg (fun z ↦ (z.2.snd : EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ)) h
+  dsimp only [η]
+  rw [Diffeomorph.smul_symm]
+  constructor
+  · rw [show l ((cotangentDiffeomorphMap (Diffeomorph.smul (M := M × N)
+      𝓘(ℝ, VG × VH) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + m))) ∞ a⁻¹) ⟨x, ξ⟩).snd) =
+        (cotangentDiffeomorphMap (Diffeomorph.smul (M := M)
+          𝓘(ℝ, VG) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ a.1⁻¹) ⟨x.1, l ξ⟩).snd from h₁]
+    exact gInv a.1⁻¹ x.1 (l ξ)
+  · rw [show r ((cotangentDiffeomorphMap (Diffeomorph.smul (M := M × N)
+      𝓘(ℝ, VG × VH) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + m))) ∞ a⁻¹) ⟨x, ξ⟩).snd) =
+        (cotangentDiffeomorphMap (Diffeomorph.smul (M := N)
+          𝓘(ℝ, VH) 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) ∞ a.2⁻¹) ⟨x.2, r ξ⟩).snd from h₂]
+    exact kInv a.2⁻¹ x.2 (r ξ)
+
 -- A single invariant dominant branch survives the whole native Hom-valued average.
 /-- The original finite-atlas weighted product symbol remains elliptic after averaging. -/
 theorem exists_productCutoff_average_bijective_at_infinity
@@ -231,34 +299,7 @@ theorem exists_productCutoff_average_bijective_at_infinity
     VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin F₁.rank)) F₁.Fiber x.2
   let η (a : G × H) := (cotangentDiffeomorphMap (Diffeomorph.smul (M := M × N)
     𝓘(ℝ, VG × VH) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + m))) ∞ a).symm ⟨x, ξ⟩).snd
-  have hlength (a : G × H) :
-      g.length (a⁻¹ • x).1 (l (η a)) = g.length x.1 (l ξ) ∧
-      k.length (a⁻¹ • x).2 (r (η a)) = k.length x.2 (r ξ) := by
-    let := smoothCotangentMulAction (n := n + m) (G := G × H) (M := M × N) 𝓘(ℝ, VG × VH)
-    let := smoothCotangentMulAction (n := n) (G := G) (M := M) 𝓘(ℝ, VG)
-    let := smoothCotangentMulAction (n := m) (G := H) (M := N) 𝓘(ℝ, VH)
-    let : MulAction (G × H) (CotangentTotalSpace (n := n) (M := M)) :=
-      MulAction.compHom _ (ContinuousMonoidHom.fst G H).toMonoidHom
-    let : MulAction (G × H) (CotangentTotalSpace (n := m) (M := N)) :=
-      MulAction.compHom _ (ContinuousMonoidHom.snd G H).toMonoidHom
-    have h := cotangentProductHomeomorph_equivariant (n := n) (m := m)
-      (VG := VG) (VH := VH) (G := G) (H := H) M N a⁻¹ ⟨x, ξ⟩
-    rw [cotangentProductHomeomorph_apply, cotangentProductHomeomorph_apply] at h
-    have h₁ := congrArg (fun z ↦ (z.1.snd : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ)) h
-    have h₂ := congrArg (fun z ↦ (z.2.snd : EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ)) h
-    dsimp only [η]
-    rw [Diffeomorph.smul_symm]
-    constructor
-    · rw [show l ((cotangentDiffeomorphMap (Diffeomorph.smul (M := M × N)
-        𝓘(ℝ, VG × VH) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + m))) ∞ a⁻¹) ⟨x, ξ⟩).snd) =
-          (cotangentDiffeomorphMap (Diffeomorph.smul (M := M)
-            𝓘(ℝ, VG) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ a.1⁻¹) ⟨x.1, l ξ⟩).snd from h₁]
-      exact gInv a.1⁻¹ x.1 (l ξ)
-    · rw [show r ((cotangentDiffeomorphMap (Diffeomorph.smul (M := M × N)
-        𝓘(ℝ, VG × VH) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + m))) ∞ a⁻¹) ⟨x, ξ⟩).snd) =
-          (cotangentDiffeomorphMap (Diffeomorph.smul (M := N)
-            𝓘(ℝ, VH) 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) ∞ a.2⁻¹) ⟨x.2, r ξ⟩).snd from h₂]
-      exact kInv a.2⁻¹ x.2 (r ξ)
+  have hlength := product_cotangent_inverseOrbit_length_of_invariant_metrics g k gInv kInv x ξ
   have horbit := equivariantGlobalSymbolLinearMap_product_weighted_reciprocalTensor
     E₀ E₁ F₀ F₁ σ₀ σ₁ τ₀ τ₁ p pi q qi hp hpi hq hqi S T σ τ e f he hf a.val α β ha
   have hint := (continuous_equivariantGlobalSymbol_apply 𝓘(ℝ, VG × VH) σ τ hσ hτ a x ξ)
@@ -276,9 +317,7 @@ theorem exists_productCutoff_average_bijective_at_infinity
   rcases le_total (k.length x.2 (r ξ)) (g.length x.1 (l ξ)) with hdom | hdom
   · left
     have hlarge : R₁ ≤ g.length x.1 (l ξ) := by
-      have hmax := le_max_left R₁ R₂
-      change 2 * max R₁ R₂ ≤ _ at hξ
-      nlinarith
+      linarith [le_max_left R₁ R₂, show 2 * max R₁ R₂ ≤ _ from hξ]
     refine ⟨hpBij x.1 (l ξ) hlarge, ?_⟩
     intro z
     apply hα ε hε (hεδ.trans (min_le_left _ _)) (z⁻¹ • x).1 (z⁻¹ • x).2 (η z)
@@ -287,9 +326,7 @@ theorem exists_productCutoff_average_bijective_at_infinity
     exact hdom
   · right
     have hlarge : R₂ ≤ k.length x.2 (r ξ) := by
-      have hmax := le_max_right R₁ R₂
-      change 2 * max R₁ R₂ ≤ _ at hξ
-      nlinarith
+      linarith [le_max_right R₁ R₂, show 2 * max R₁ R₂ ≤ _ from hξ]
     refine ⟨hqBij x.2 (r ξ) hlarge, ?_⟩
     intro z
     apply hβ ε hε (hεδ.trans (min_le_right _ _)) (z⁻¹ • x).2 (z⁻¹ • x).1 (η z)

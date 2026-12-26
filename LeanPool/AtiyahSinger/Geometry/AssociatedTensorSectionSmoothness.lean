@@ -144,11 +144,8 @@ theorem isSmoothSection_associatedTensorEvaluation_iff
     funext y
     obtain ⟨j, hj⟩ := A.covers y
     apply (A.frameLinearEquiv j y hj).injective
-    change (A.frameLinearEquiv j y hj) ((s v).val y) =
-      (A.frameLinearEquiv j y hj) (0 : F y)
-    rw [map_zero]
-    funext k
-    exact hv ⟨y, ⟨j, hj⟩, k⟩
+    rw [show ((0 : A.smoothSections).val y) = 0 from rfl, map_zero]
+    exact funext (fun k ↦ hv ⟨y, ⟨j, hj⟩, k⟩)
   constructor
   · intro hu ij
     change AE.Index × B at ij

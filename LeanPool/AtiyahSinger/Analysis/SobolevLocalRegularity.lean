@@ -253,7 +253,7 @@ theorem memSobolevOn_univ_iff_exists_sobolev_lift
         (∑ j, S a j (w.val j)) = w := by
       have hcont : Continuous (fun w : A.SobolevSpace a ↦ ∑ j, S a j (w.val j)) :=
         continuous_finsetSum Finset.univ (fun j _ ↦ (S a j).continuous.comp
-          ((PiLp.proj (𝕜 := ℂ) 2 _ j).continuous.comp continuous_subtype_val))
+          ((PiLp.proj (𝕜 := ℂ) 2 _ j).continuous.comp continuous_subtypeVal))
       refine (A.denseRange_smoothToSobolev a).induction_on w
         (isClosed_eq hcont continuous_id) ?_
       intro v

@@ -344,7 +344,7 @@ private theorem exists_bundleKMinusOne_cylinder_sum
   let := TE.isFiniteRank
   let := TY.isFiniteRank
   let A (z : E) : (Fin n → ℂ) ≃ₗ[ℂ] (Fin n → ℂ) := α.linearEquiv z
-  let j : C(E, Y × I) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(E, Y × I) := ⟨Subtype.val, continuous_subtypeVal⟩
   let p₀ : C(Y × I, E) :=
     ⟨fun z ↦ ⟨(z.1, 0), Or.inl rfl⟩,
       (continuous_fst.prodMk continuous_const).subtype_mk _⟩
@@ -387,14 +387,14 @@ private theorem exists_bundleKMinusOne_cylinder_sum
   -- On the two clopen ends the reversed product is conjugate to the original product.
   let S : Set E := {z | z.val.2 = 1}
   have hS : IsClopen S := by
-    have hc : IsClosed S := isClosed_singleton.preimage continuous_subtype_val.snd
+    have hc : IsClosed S := isClosed_singleton.preimage continuous_subtypeVal.snd
     have hcompl : Sᶜ = {z : E | z.val.2 = 0} := by
       ext z
       change (¬z.val.2 = 1) ↔ z.val.2 = 0
       rcases z.property with hz | hz <;> simp [hz]
     refine ⟨hc, ?_⟩
     rw [← isClosed_compl_iff, hcompl]
-    exact isClosed_singleton.preimage continuous_subtype_val.snd
+    exact isClosed_singleton.preimage continuous_subtypeVal.snd
   let c : Iso TE.Fiber TE.Fiber :=
     { linearEquiv := fun z ↦ if z ∈ S then (tr (p₁.comp j)).linearEquiv z
         else LinearEquiv.refl ℂ _
@@ -480,7 +480,7 @@ private theorem compactSupportKZeroPullback_realReflection_compact
   let := hE.isOpen_compl.locallyCompactSpace
   let := PointedQuotient.t2Space.{_, 0} E hE
   let := PointedQuotient.compactSpace.{_, 0} E
-  let j : C(E, Y × I) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(E, Y × I) := ⟨Subtype.val, continuous_subtypeVal⟩
   let p₀ : C(Y × I, E) :=
     ⟨fun z ↦ ⟨(z.1, 0), Or.inl rfl⟩,
       (continuous_fst.prodMk continuous_const).subtype_mk _⟩
@@ -492,8 +492,8 @@ private theorem compactSupportKZeroPullback_realReflection_compact
   let H : (ContinuousMap.id (Y × I)).Homotopy (j.comp p₀) :=
     { toFun := fun p ↦ (p.2.1, ⟨(1 - (p.1 : ℝ)) * (p.2.2 : ℝ), htime p⟩)
       continuous_toFun := continuous_snd.fst.prodMk
-        (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
-          (continuous_subtype_val.comp continuous_snd.snd)).subtype_mk htime)
+        (((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
+          (continuous_subtypeVal.comp continuous_snd.snd)).subtype_mk htime)
       map_zero_left := by
         intro p
         change (p.1, _) = (p.1, p.2)
@@ -534,7 +534,7 @@ private theorem compactSupportKZeroPullback_realReflection_compact
     · exact Or.inr (by change σ z.2 = 1; rw [hz, unitInterval.symm_zero])
     · exact Or.inl (by change σ z.2 = 0; rw [hz, unitInterval.symm_one])
   let τ : C(E, E) :=
-    ⟨fun z ↦ ⟨f z, hf z.property⟩, (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    ⟨fun z ↦ ⟨f z, hf z.property⟩, (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let R : RelativeKZero.{_, 0} E →+ RelativeKZero.{_, 0} E :=
     relativeKZeroPullback E E f hf
   have hrelative (b : RelativeKZero.{_, 0} E) : R b = -b := by
@@ -642,7 +642,7 @@ theorem compactSupportKZeroPullback_realReflection (X : Type*) [TopologicalSpace
   let hU : IsOpen U := hA.isOpen_compl
   let := hA.locallyCompactSpace
   let := hU.locallyCompactSpace
-  let i : C(A, OnePoint X × ℝ) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(A, OnePoint X × ℝ) := ⟨Subtype.val, continuous_subtypeVal⟩
   let hi : IsProperMap i := hA.isClosedEmbedding_subtypeVal.isProperMap
   let er : ℝ ≃ₜ A :=
     { toFun := fun t ↦ ⟨(OnePoint.infty, t), rfl⟩
@@ -650,7 +650,7 @@ theorem compactSupportKZeroPullback_realReflection (X : Type*) [TopologicalSpace
       left_inv := fun _ ↦ rfl
       right_inv := fun p ↦ Subtype.ext (Prod.ext p.property.symm rfl)
       continuous_toFun := (continuous_const.prodMk continuous_id).subtype_mk _
-      continuous_invFun := continuous_subtype_val.snd }
+      continuous_invFun := continuous_subtypeVal.snd }
   let r : C(OnePoint X × ℝ, A) :=
     (⟨er, er.continuous⟩ : C(ℝ, A)).comp ⟨Prod.snd, continuous_snd⟩
   let hr : IsProperMap r := er.isProperMap.comp isProperMap_snd_of_compactSpace

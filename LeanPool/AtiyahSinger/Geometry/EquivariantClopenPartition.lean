@@ -116,7 +116,7 @@ theorem continuousSMul (i : Fin P.size) :
   let := P.mulAction i
   refine ⟨continuous_induced_rng.mpr ?_⟩
   have h : Continuous (fun p : G × P.piece i ↦ p.1 • p.2.val) :=
-    continuous_fst.smul (continuous_subtype_val.comp continuous_snd)
+    continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)
   exact h.congr (fun p ↦ (P.equivariant i p.1 p.2).symm)
 
 variable {VG : Type*} [NormedAddCommGroup VG] [NormedSpace ℝ VG]
@@ -138,7 +138,7 @@ theorem contMDiffSMul (i : Fin P.size) :
   simp only [P.equivariant]
   have hsub : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (Subtype.val : P.piece i → M) :=
-    contMDiff_subtype_val
+    contMDiff_subtypeVal
   exact contMDiff_fst.smul (hsub.comp contMDiff_snd)
 
 end EquivariantClopenPartition

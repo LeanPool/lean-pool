@@ -169,8 +169,8 @@ theorem exists_uniform_bound_linearMap_symbol_comp
         (fun η ↦ L t w (p (φ t w) (Θ t w η))) ξ) =ᶠ[𝓝 z] (fun _ ↦ 0) := by
       filter_upwards [(isClosed_tsupport (L t)).isOpen_compl.mem_nhds hz] with w hw
       have hzero : L t w = 0 := image_eq_zero_of_notMem_tsupport hw
-      simp only [hzero, zero_apply, iteratedFDeriv_fun_zero, Pi.zero_apply]
-    rw [(hevent.iteratedFDeriv ℝ i).eq_of_nhds, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
-    exact mul_nonneg hC (by positivity)
+      simp only [hzero, zero_apply, iteratedFDeriv_fun_zero]
+    rw [(hevent.iteratedFDeriv ℝ i).eq_of_nhds, iteratedFDeriv_fun_zero]
+    simpa only [norm_zero] using mul_nonneg hC (by positivity : 0 ≤ (1 + ‖ξ‖) ^ (m - (j : ℝ)))
 
 end AtiyahSinger

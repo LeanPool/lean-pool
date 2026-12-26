@@ -1168,6 +1168,29 @@ private theorem smoothKernel_patch_apply
   · change (∫ y, patch.toFun x y (u.val y) ∂μ) = _
     simp [hzero x _ hx, image_eq_zero_of_notMem_tsupport hx]
 
+private def kernelMatrixFromRows (r q : ℕ) :
+    (Fin q → EuclideanSpace ℂ (Fin r)) →ₗ[ℂ]
+      (EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin q)) := by
+  let V := EuclideanSpace ℂ (Fin r)
+  let W := EuclideanSpace ℂ (Fin q)
+  let pack (a : Fin q → V →L[ℂ] ℂ) : V →L[ℂ] W :=
+    (EuclideanSpace.equiv (Fin q) ℂ).symm.toContinuousLinearMap.comp
+      (ContinuousLinearMap.pi a)
+  exact {
+    toFun := fun a ↦ pack (fun i ↦ (dualModelEquiv r).symm (a i))
+    map_add' := by
+      intro a b
+      ext v i
+      change (dualModelEquiv r).symm (a i + b i) v =
+        (dualModelEquiv r).symm (a i) v + (dualModelEquiv r).symm (b i) v
+      rw [map_add, add_apply]
+    map_smul' := by
+      intro c a
+      ext v i
+      change (dualModelEquiv r).symm (c • a i) v = c * (dualModelEquiv r).symm (a i) v
+      rw [map_smul]
+      rfl }
+
 -- The reconstruction compares the same dependent fiber models across all real orders and frames.
 open SmoothBundlePresentation in
 /-- On a closed base the kernel characterization agrees with SG's all-order mapping property. -/
@@ -1198,23 +1221,7 @@ theorem isSmoothingOperator_iff_sobolevExtensions
     let frameA (l : Fin A.size) : MemTrivializationAtlas (A.frame l) := A.frame_mem_atlas l
     let frameB (j : Fin B.size) : MemTrivializationAtlas (B.frame j) := B.frame_mem_atlas j
     choose row hpair hdiff using exists_smoothLocalizedKernelRows μ P A B hP
-    let pack (a : Fin q → V →L[ℂ] ℂ) : V →L[ℂ] W :=
-      (EuclideanSpace.equiv (Fin q) ℂ).symm.toContinuousLinearMap.comp
-        (ContinuousLinearMap.pi a)
-    let matrixMap : (Fin q → V) →ₗ[ℂ] (V →L[ℂ] W) :=
-      { toFun := fun a ↦ pack (fun i ↦ (dualModelEquiv r).symm (a i))
-        map_add' := by
-          intro a b
-          ext v i
-          change (dualModelEquiv r).symm (a i + b i) v =
-            (dualModelEquiv r).symm (a i) v + (dualModelEquiv r).symm (b i) v
-          rw [map_add, add_apply]
-        map_smul' := by
-          intro c a
-          ext v i
-          change (dualModelEquiv r).symm (c • a i) v = c * (dualModelEquiv r).symm (a i) v
-          rw [map_smul]
-          rfl }
+    let matrixMap := kernelMatrixFromRows r q
     let C (j : Fin B.size) (l : Fin A.size) (p : X × X) : V →L[ℂ] W :=
       matrixMap (fun i ↦ A.dualPresentation.localizedFunction l
         (dualSectionsEquiv E (row j p.1 i)) p.2)
@@ -1295,8 +1302,8 @@ theorem isSmoothingOperator_iff_sobolevExtensions
         have houtput := (houtputOn.contMDiffAt
           (((B.frame j).open_baseSet.inter f.open_baseSet).mem_nhds
             ⟨hxframe, hp.1⟩)).comp p (contMDiffAt_fst (I := I) (J := I))
-        let comp₁ := (ContinuousLinearMap.compL ℂ V V W).bilinearRestrictScalars ℝ
-        let comp₂ := (ContinuousLinearMap.compL ℂ V W W).bilinearRestrictScalars ℝ
+        let comp₁ := (ContinuousLinearMap.compL ℂ V V W).bilinearRestrictScalars ℝ ℝ
+        let comp₂ := (ContinuousLinearMap.compL ℂ V W W).bilinearRestrictScalars ℝ ℝ
         have hinner := (comp₁.contDiff.comp_contMDiffAt hmatrix).clm_apply hinput
         have hfull := (comp₂.contDiff.comp_contMDiffAt houtput).clm_apply hinner
         have hcut := (A.smooth_cutoff l).contMDiffAt (x := p.2)

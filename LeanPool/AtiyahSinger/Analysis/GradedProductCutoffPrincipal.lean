@@ -48,6 +48,21 @@ variable {n m : ℕ} {M N : Type*}
   (E₀ E₁ : SmoothFiniteComplexBundle (n := n) M)
   (F₀ F₁ : SmoothFiniteComplexBundle (n := m) N)
 
+local macro "letExternalTensorBundle" n:term "," m:term "," E:term "," F:term : tactic =>
+  `(tactic|
+    (let := externalTensorFiberNormedAddCommGroup (r := ($E).rank) (s := ($F).rank)
+      ($E).Fiber ($F).Fiber
+     let := externalTensorFiberNormedSpace (r := ($E).rank) (s := ($F).rank)
+      ($E).Fiber ($F).Fiber
+     let := externalTensorTopology (r := ($E).rank) (s := ($F).rank)
+      ($E).Fiber ($F).Fiber
+     let := externalTensorFiberBundle (n := $n) (m := $m) (r := ($E).rank) (s := ($F).rank)
+      ($E).Fiber ($F).Fiber
+     let := externalTensorVectorBundle (n := $n) (m := $m) (r := ($E).rank) (s := ($F).rank)
+      ($E).Fiber ($F).Fiber
+     let := externalTensorIsSmoothComplexBundle (n := $n) (m := $m)
+      (r := ($E).rank) (s := ($F).rank) ($E).Fiber ($F).Fiber))
+
 -- Reindex the actual four patch products, then compare their native graded symbol.
 /-- The same graded cutoff PDO has the exact weighted full-factor principal symbol. -/
 theorem exists_gradedProductCutoff_globalSymbol
@@ -205,98 +220,18 @@ theorem exists_gradedProductCutoff_globalSymbol
   let := euclideanProductChartedSpace (n := n) (m := m) M N
   let := isManifold_euclideanProductChartedSpace (n := n) (m := m) M N
   let := isSmoothPositiveMeasure_prod (n := n) (m := m) μ ν
-  let := externalTensorFiberNormedAddCommGroup (r := E₀.rank) (s := F₀.rank)
-    E₀.Fiber F₀.Fiber
-  let := externalTensorFiberNormedSpace (r := E₀.rank) (s := F₀.rank)
-    E₀.Fiber F₀.Fiber
-  let := externalTensorTopology (r := E₀.rank) (s := F₀.rank)
-    E₀.Fiber F₀.Fiber
-  let := externalTensorFiberBundle (n := n) (m := m) (r := E₀.rank) (s := F₀.rank)
-    E₀.Fiber F₀.Fiber
-  let := externalTensorVectorBundle (n := n) (m := m) (r := E₀.rank) (s := F₀.rank)
-    E₀.Fiber F₀.Fiber
-  let := externalTensorIsSmoothComplexBundle (n := n) (m := m) (r := E₀.rank) (s := F₀.rank)
-    E₀.Fiber F₀.Fiber
-  let := externalTensorFiberNormedAddCommGroup (r := E₁.rank) (s := F₁.rank)
-    E₁.Fiber F₁.Fiber
-  let := externalTensorFiberNormedSpace (r := E₁.rank) (s := F₁.rank)
-    E₁.Fiber F₁.Fiber
-  let := externalTensorTopology (r := E₁.rank) (s := F₁.rank)
-    E₁.Fiber F₁.Fiber
-  let := externalTensorFiberBundle (n := n) (m := m) (r := E₁.rank) (s := F₁.rank)
-    E₁.Fiber F₁.Fiber
-  let := externalTensorVectorBundle (n := n) (m := m) (r := E₁.rank) (s := F₁.rank)
-    E₁.Fiber F₁.Fiber
-  let := externalTensorIsSmoothComplexBundle (n := n) (m := m) (r := E₁.rank) (s := F₁.rank)
-    E₁.Fiber F₁.Fiber
-  let := externalTensorFiberNormedAddCommGroup (r := E₁.rank) (s := F₀.rank)
-    E₁.Fiber F₀.Fiber
-  let := externalTensorFiberNormedSpace (r := E₁.rank) (s := F₀.rank)
-    E₁.Fiber F₀.Fiber
-  let := externalTensorTopology (r := E₁.rank) (s := F₀.rank)
-    E₁.Fiber F₀.Fiber
-  let := externalTensorFiberBundle (n := n) (m := m) (r := E₁.rank) (s := F₀.rank)
-    E₁.Fiber F₀.Fiber
-  let := externalTensorVectorBundle (n := n) (m := m) (r := E₁.rank) (s := F₀.rank)
-    E₁.Fiber F₀.Fiber
-  let := externalTensorIsSmoothComplexBundle (n := n) (m := m) (r := E₁.rank) (s := F₀.rank)
-    E₁.Fiber F₀.Fiber
-  let := externalTensorFiberNormedAddCommGroup (r := E₀.rank) (s := F₁.rank)
-    E₀.Fiber F₁.Fiber
-  let := externalTensorFiberNormedSpace (r := E₀.rank) (s := F₁.rank)
-    E₀.Fiber F₁.Fiber
-  let := externalTensorTopology (r := E₀.rank) (s := F₁.rank)
-    E₀.Fiber F₁.Fiber
-  let := externalTensorFiberBundle (n := n) (m := m) (r := E₀.rank) (s := F₁.rank)
-    E₀.Fiber F₁.Fiber
-  let := externalTensorVectorBundle (n := n) (m := m) (r := E₀.rank) (s := F₁.rank)
-    E₀.Fiber F₁.Fiber
-  let := externalTensorIsSmoothComplexBundle (n := n) (m := m) (r := E₀.rank) (s := F₁.rank)
-    E₀.Fiber F₁.Fiber
-  let pa := h₀.symbolSpaceAdjoint h₁ p
-  let qa := k₀.symbolSpaceAdjoint k₁ q
-  let L₀₀ (z : Fin C.size × Fin D.inputEndomorphism.size) :=
-    ((C.patch z.1).toPiece p).productCutoff ((C.patch z.1).hasCompactSupport_localSymbol p.val)
-      (D.inputEndomorphism.patch z.2).chart
-      (D.inputEndomorphism.patch z.2).chart_mem_atlas
-      (D.inputEndomorphism.patch z.2).input
-      (D.inputEndomorphism.patch z.2).sameFrameOutput rfl ε hε
-  let L₁₀ (z : Fin D.size × Fin C.inputEndomorphism.size) :=
-    ((D.patch z.1).toPiece q).rightProductCutoff ((D.patch z.1).hasCompactSupport_localSymbol q.val)
-      (C.inputEndomorphism.patch z.2).chart
-      (C.inputEndomorphism.patch z.2).chart_mem_atlas
-      (C.inputEndomorphism.patch z.2).input
-      (C.inputEndomorphism.patch z.2).sameFrameOutput rfl ε hε
-  let L₀₁ (z : Fin D.reverseFrames.size × Fin C.reverseFrames.inputEndomorphism.size) :=
-    ((D.reverseFrames.patch z.1).toPiece qa).rightProductCutoff
-      ((D.reverseFrames.patch z.1).hasCompactSupport_localSymbol qa.val)
-      (C.reverseFrames.inputEndomorphism.patch z.2).chart
-      (C.reverseFrames.inputEndomorphism.patch z.2).chart_mem_atlas
-      (C.reverseFrames.inputEndomorphism.patch z.2).input
-      (C.reverseFrames.inputEndomorphism.patch z.2).sameFrameOutput rfl ε hε
-  let L₁₁ (z : Fin C.reverseFrames.size × Fin D.reverseFrames.inputEndomorphism.size) :=
-    ((C.reverseFrames.patch z.1).toPiece pa).productCutoff
-      ((C.reverseFrames.patch z.1).hasCompactSupport_localSymbol pa.val)
-      (D.reverseFrames.inputEndomorphism.patch z.2).chart
-      (D.reverseFrames.inputEndomorphism.patch z.2).chart_mem_atlas
-      (D.reverseFrames.inputEndomorphism.patch z.2).input
-      (D.reverseFrames.inputEndomorphism.patch z.2).sameFrameOutput rfl ε hε
-  dsimp only
-  intro S T e f he₀ he₁ hf₀ hf₁ U V W Z K hK hU hV hW hZ
-  let A₀₀ : SmoothFiniteComplexBundle (n := n + m) (M × N) := {
-    rank := E₀.rank * F₀.rank
-    Fiber := externalTensorFiber E₀.Fiber F₀.Fiber }
-  let A₁₁ : SmoothFiniteComplexBundle (n := n + m) (M × N) := {
-    rank := E₁.rank * F₁.rank
-    Fiber := externalTensorFiber E₁.Fiber F₁.Fiber }
-  let B₁₀ : SmoothFiniteComplexBundle (n := n + m) (M × N) := {
-    rank := E₁.rank * F₀.rank
-    Fiber := externalTensorFiber E₁.Fiber F₀.Fiber }
-  let B₀₁ : SmoothFiniteComplexBundle (n := n + m) (M × N) := {
-    rank := E₀.rank * F₁.rank
-    Fiber := externalTensorFiber E₀.Fiber F₁.Fiber }
-  let A : Fin 2 → SmoothFiniteComplexBundle (n := n + m) (M × N) := ![A₀₀, A₁₁]
-  let B : Fin 2 → SmoothFiniteComplexBundle (n := n + m) (M × N) := ![B₁₀, B₀₁]
+  letExternalTensorBundle n, m, E₀, F₀
+  letExternalTensorBundle n, m, E₁, F₁
+  letExternalTensorBundle n, m, E₁, F₀
+  letExternalTensorBundle n, m, E₀, F₁
+  intro pa qa L₀₀ L₁₀ L₀₁ L₁₁
+    S T e f he₀ he₁ hf₀ hf₁ U V W Z K hK hU hV hW hZ
+  let A : Fin 2 → SmoothFiniteComplexBundle (n := n + m) (M × N) :=
+    ![{ rank := E₀.rank * F₀.rank, Fiber := externalTensorFiber E₀.Fiber F₀.Fiber },
+      { rank := E₁.rank * F₁.rank, Fiber := externalTensorFiber E₁.Fiber F₁.Fiber }]
+  let B : Fin 2 → SmoothFiniteComplexBundle (n := n + m) (M × N) :=
+    ![{ rank := E₁.rank * F₀.rank, Fiber := externalTensorFiber E₁.Fiber F₀.Fiber },
+      { rank := E₀.rank * F₁.rank, Fiber := externalTensorFiber E₀.Fiber F₁.Fiber }]
   let s₀₀ := ∑ z, (L₀₀ z).globalSymbol
   let s₁₀ := ∑ z, (L₁₀ z).globalSymbol
   let s₀₁ := ∑ z, (L₀₁ z).globalSymbol
@@ -308,94 +243,21 @@ theorem exists_gradedProductCutoff_globalSymbol
     (W.principalSymbol_eq_of_finite_representation L₀₁ hW)
     (Z.principalSymbol_eq_of_finite_representation L₁₁ hZ)
   refine ⟨a, hclass, ?_⟩
-  intro x ξ u v
-  let c := EuclideanSpace.finAddEquivProd (𝕜 := ℝ) (n := n) (m := m)
-  let ξ₁ := (ξ.comp c.symm.toContinuousLinearMap).comp
-    (ContinuousLinearMap.inl ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin m)))
-  let ξ₂ := (ξ.comp c.symm.toContinuousLinearMap).comp
-    (ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin m)))
-  let α := ∑ i, ∑ j, (C.patch i).productCutoffWeight
-    (D.inputEndomorphism.patch j) ε x.1 x.2 ξ
-  let β := ∑ i, ∑ j, (D.patch i).rightProductCutoffWeight
-    (C.inputEndomorphism.patch j) ε x.2 x.1 ξ
-  have hL₀₀ : s₀₀.val = ∑ i, ∑ j, (L₀₀ (i, j)).globalSymbolFunction := by
-    simp only [s₀₀, Submodule.coe_sum, Fintype.sum_prod_type]
-    rfl
-  have hs₀₀ : (s₀₀.val x ξ).toLinearMap = TensorProduct.map
-      ((α : ℂ) • (p.val x.1 ξ₁).toLinearMap)
-      (LinearMap.id : F₀.Fiber x.2 →ₗ[ℂ] F₀.Fiber x.2) := by
-    apply TensorProduct.ext
-    ext u v
-    change s₀₀.val x ξ (u ⊗ₜ[ℂ] v) =
-      TensorProduct.map ((α : ℂ) • (p.val x.1 ξ₁).toLinearMap)
-        (LinearMap.id : F₀.Fiber x.2 →ₗ[ℂ] F₀.Fiber x.2)
-        (u ⊗ₜ[ℂ] v)
-    rw [hL₀₀]
-    rw [C.globalSymbolFunction_sum_productCutoff D.inputEndomorphism p ε hε x.1 x.2 ξ u v]
-    simp only [TensorProduct.map_tmul, LinearMap.smul_apply, LinearMap.id_apply,
-      TensorProduct.smul_tmul']
-    rfl
-  have hL₁₀ : s₁₀.val = ∑ i, ∑ j, (L₁₀ (i, j)).globalSymbolFunction := by
-    simp only [s₁₀, Submodule.coe_sum, Fintype.sum_prod_type]
-    rfl
-  have hs₁₀ : (s₁₀.val x ξ).toLinearMap = TensorProduct.map
-      (LinearMap.id : E₀.Fiber x.1 →ₗ[ℂ] E₀.Fiber x.1)
-      ((β : ℂ) • (q.val x.2 ξ₂).toLinearMap) := by
-    apply TensorProduct.ext
-    ext u v
-    change s₁₀.val x ξ (u ⊗ₜ[ℂ] v) =
-      TensorProduct.map
-        (LinearMap.id : E₀.Fiber x.1 →ₗ[ℂ] E₀.Fiber x.1)
-        ((β : ℂ) • (q.val x.2 ξ₂).toLinearMap)
-        (u ⊗ₜ[ℂ] v)
-    rw [hL₁₀]
-    rw [D.globalSymbolFunction_sum_rightProductCutoff C.inputEndomorphism q ε hε x.2 x.1 ξ v u]
-    simp only [TensorProduct.map_tmul, LinearMap.smul_apply, LinearMap.id_apply,
-      TensorProduct.tmul_smul]
-    rfl
-  have hL₀₁ : s₀₁.val = ∑ i, ∑ j, (L₀₁ (i, j)).globalSymbolFunction := by
-    simp only [s₀₁, Submodule.coe_sum, Fintype.sum_prod_type]
-    rfl
-  have hs₀₁ : (s₀₁.val x ξ).toLinearMap = TensorProduct.map
-      (LinearMap.id : E₁.Fiber x.1 →ₗ[ℂ] E₁.Fiber x.1)
-      ((β : ℂ) • (qa.val x.2 ξ₂).toLinearMap) := by
-    apply TensorProduct.ext
-    ext u v
-    change s₀₁.val x ξ (u ⊗ₜ[ℂ] v) =
-      TensorProduct.map
-        (LinearMap.id : E₁.Fiber x.1 →ₗ[ℂ] E₁.Fiber x.1)
-        ((β : ℂ) • (qa.val x.2 ξ₂).toLinearMap)
-        (u ⊗ₜ[ℂ] v)
-    rw [hL₀₁]
-    rw [D.reverseFrames.globalSymbolFunction_sum_rightProductCutoff
-      C.reverseFrames.inputEndomorphism qa ε hε x.2 x.1 ξ v u]
-    simp only [TensorProduct.map_tmul, LinearMap.smul_apply, LinearMap.id_apply,
-      TensorProduct.tmul_smul]
-    rfl
-  have hL₁₁ : s₁₁.val = ∑ i, ∑ j, (L₁₁ (i, j)).globalSymbolFunction := by
-    simp only [s₁₁, Submodule.coe_sum, Fintype.sum_prod_type]
-    rfl
-  have hs₁₁ : (s₁₁.val x ξ).toLinearMap = TensorProduct.map
-      ((α : ℂ) • (pa.val x.1 ξ₁).toLinearMap)
-      (LinearMap.id : F₁.Fiber x.2 →ₗ[ℂ] F₁.Fiber x.2) := by
-    apply TensorProduct.ext
-    ext u v
-    change s₁₁.val x ξ (u ⊗ₜ[ℂ] v) =
-      TensorProduct.map ((α : ℂ) • (pa.val x.1 ξ₁).toLinearMap)
-        (LinearMap.id : F₁.Fiber x.2 →ₗ[ℂ] F₁.Fiber x.2)
-        (u ⊗ₜ[ℂ] v)
-    rw [hL₁₁]
-    rw [C.reverseFrames.globalSymbolFunction_sum_productCutoff
-      D.reverseFrames.inputEndomorphism pa ε hε x.1 x.2 ξ u v]
-    simp only [TensorProduct.map_tmul, LinearMap.smul_apply, LinearMap.id_apply,
-      TensorProduct.smul_tmul']
-    rfl
+  intro x ξ u v c ξ₁ ξ₂ α β
+  have hs₀₀ := C.globalSymbol_sum_productCutoff_toLinearMap D.inputEndomorphism p ε hε x.1 x.2 ξ
+  have hs₁₀ :=
+    D.globalSymbol_sum_rightProductCutoff_toLinearMap C.inputEndomorphism q ε hε x.2 x.1 ξ
+  have hs₀₁ := D.reverseFrames.globalSymbol_sum_rightProductCutoff_toLinearMap
+    C.reverseFrames.inputEndomorphism qa ε hε x.2 x.1 ξ
+  have hs₁₁ := C.reverseFrames.globalSymbol_sum_productCutoff_toLinearMap
+    D.reverseFrames.inputEndomorphism pa ε hε x.1 x.2 ξ
   -- The reverse frames have the same chart and scalar cutoffs, hence the paired coefficients.
   refine (ha x ξ u v).trans ?_
   apply congrArg (f x)
   change (s₀₀.val x ξ u - s₀₁.val x ξ v, s₁₀.val x ξ u + s₁₁.val x ξ v) = _
   change ((s₀₀.val x ξ).toLinearMap u - (s₀₁.val x ξ).toLinearMap v,
     (s₁₀.val x ξ).toLinearMap u + (s₁₁.val x ξ).toLinearMap v) = _
+  dsimp only [s₀₀, s₁₀, s₀₁, s₁₁]
   rw [hs₀₀, hs₁₀, hs₀₁, hs₁₁]
   rfl
 

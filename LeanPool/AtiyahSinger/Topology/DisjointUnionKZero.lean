@@ -121,7 +121,7 @@ private theorem finiteRank (A : ∀ i, FiniteBundle (X i)) : IsFiniteRank (fiber
   let c : X i × (Fin r → ℂ) → (Σ i, X i) × (Fin r → ℂ) :=
     Prod.map (Sigma.mk i) id
   have hc : IsOpenEmbedding c := IsOpenEmbedding.sigmaMk.prodMap IsOpenEmbedding.id
-  let h := e.toOpenPartialHomeomorph.lift_openEmbedding hj
+  let h := e.toOpenPartialHomeomorph.liftOpenEmbedding hj
   let k := hc.toOpenPartialHomeomorph c
   let t : Trivialization (Fin r → ℂ) (TotalSpace.proj (F := Unit) (E := fiber A)) :=
     { toOpenPartialHomeomorph := h.trans k

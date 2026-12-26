@@ -56,6 +56,18 @@ variable {m : ℕ} {B P : Type*} {E : B → Type*}
   {hP : IsPrincipalBundle (spinGroup (realSpinorQuadraticForm m)) projection}
 
 
+include hP in
+private theorem spinorFiberMkLinearEquiv_smul (b : B) (p : P) (hp : projection p = b)
+    (g : spinGroup (realSpinorQuadraticForm m)) (v : ComplexSpinor m) :
+    associatedVectorFiberMkLinearEquiv hP (complexSpinContRepresentation m)
+        (MulOpposite.op g • p)
+        ((hP.projection_smul g p).trans hp) v =
+      associatedVectorFiberMkLinearEquiv hP (complexSpinContRepresentation m) p hp
+        (complexSpinContRepresentation m g v) := by
+  let := associatedRepresentationAction (complexSpinContRepresentation m)
+  apply Subtype.ext
+  exact associatedBundleMk_smul p g v
+
 /-- The self-tensor exterior isomorphism retains every pair of original representatives. -/
 theorem TopologicalSpinStructure.exists_spinorTensor_exterior_iso
     (S : TopologicalSpinStructure m E o hm hP)
@@ -97,14 +109,6 @@ theorem TopologicalSpinStructure.exists_spinorTensor_exterior_iso
   have hmk : Continuous (fun z : P × V ↦
       (⟨projection z.1, associatedVectorFiberMk hP ρ z.1 rfl z.2⟩ : TotalSpace Unit A)) :=
     (associatedVectorTotalHomeomorph hP ρ).symm.continuous.comp continuous_quot_mk
-  have hrep (b : B) (p : P) (hp : projection p = b)
-      (g : spinGroup (realSpinorQuadraticForm m)) (v : V) :
-      associatedVectorFiberMkLinearEquiv hP ρ (MulOpposite.op g • p)
-          ((hP.projection_smul g p).trans hp) v =
-        associatedVectorFiberMkLinearEquiv hP ρ p hp (ρ g v) := by
-    let := associatedRepresentationAction ρ
-    apply Subtype.ext
-    exact associatedBundleMk_smul p g v
   have hQ (g : spinGroup (realSpinorQuadraticForm m)) (v : Fin (n * n) → ℂ) :
       Q (τ.representation g v) =
         TensorProduct.map (ρ g).toLinearMap (ρ g).toLinearMap (Q v) := by
@@ -153,7 +157,8 @@ theorem TopologicalSpinStructure.exists_spinorTensor_exterior_iso
     | add w z hw hz => simp only [map_add, hw, hz]
     | tmul s t =>
       simp only [TensorProduct.map_tmul, TensorProduct.congr_tmul]
-      rw [hrep b p hp g s, hrep b p hp g t]
+      rw [spinorFiberMkLinearEquiv_smul b p hp g s,
+        spinorFiberMkLinearEquiv_smul b p hp g t]
       rfl
   -- Finite tensor sums give continuity in the unchanged tensor total topology.
   let b := Module.finBasis ℂ V

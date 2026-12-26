@@ -107,7 +107,7 @@ theorem exists_orthogonal_sum
         c (0, (B.chart k ((B.chart i).toPartialEquiv.symm (x, Pi.single a 1))).2)
     have hpoint := TotalSpace.mk_cast (F := Unit) (E := F.Fiber)
       ((B.chart i).proj_symm_apply' (x := Pi.single a 1) hx.1)
-      ((B.chart i).toPartialEquiv.symm (x, Pi.single a 1)).2
+      ((B.chart i).toPartialEquiv.symm (x, Pi.single a 1)).snd
     have hzero : (A.chart j ⟨x, (0 : E.Fiber x)⟩).2 = 0 :=
       (A.frameLinearEquiv j x hx.2.1).map_zero
     exact congrArg c (Prod.ext hzero

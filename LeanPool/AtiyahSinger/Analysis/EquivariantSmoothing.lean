@@ -117,7 +117,7 @@ theorem IsSmoothingOperator.conjugate (hP : IsSmoothingOperator μ P) (g : G) :
       have hsum : ContMDiffOn (I.prod I)
           𝓘(ℝ, EuclideanSpace ℂ (Fin q) →L[ℂ] EuclideanSpace ℂ (Fin q)) ∞
           (fun z : M × M ↦ ∑ i : Fin q,
-            ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin q))
+            ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin q))
               (EuclideanSpace ℂ (Fin q)) (PiLp.proj 2 (fun _ : Fin q ↦ ℂ) i)
               ((k ⟨g⁻¹ • z.1, σF.linearMap g⁻¹ z.1
                 (f.symmL ℂ z.1 (EuclideanSpace.single i 1))⟩).2)) U := by
@@ -128,7 +128,7 @@ theorem IsSmoothingOperator.conjugate (hP : IsSmoothingOperator μ P) (g : G) :
             (fun z : M × M ↦ (g⁻¹, z.1)) U from
               contMDiffOn_const.prodMk contMDiffOn_fst)
           (s := U) (fun z hz ↦ ⟨hz.1, hz.2.2.1⟩)
-        exact ((ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin q))
+        exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin q))
           (EuclideanSpace ℂ (Fin q)) (PiLp.proj 2 (fun _ : Fin q ↦ ℂ) i)).restrictScalars
             ℝ).contMDiff.comp_contMDiffOn hc
       apply hsum.congr
@@ -143,7 +143,7 @@ theorem IsSmoothingOperator.conjugate (hP : IsSmoothingOperator μ P) (g : G) :
       have hsum : ContMDiffOn (I.prod I)
           𝓘(ℝ, EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin r)) ∞
           (fun z : M × M ↦ ∑ i : Fin r,
-            ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin r))
+            ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin r))
               (EuclideanSpace ℂ (Fin r)) (PiLp.proj 2 (fun _ : Fin r ↦ ℂ) i)
               ((d ⟨g⁻¹ • z.2, σE.linearMap g⁻¹ z.2
                 (e.symmL ℂ z.2 (EuclideanSpace.single i 1))⟩).2)) U := by
@@ -154,7 +154,7 @@ theorem IsSmoothingOperator.conjugate (hP : IsSmoothingOperator μ P) (g : G) :
             (fun z : M × M ↦ (g⁻¹, z.2)) U from
               contMDiffOn_const.prodMk contMDiffOn_snd)
           (s := U) (fun z hz ↦ ⟨hz.2.1, hz.2.2.2⟩)
-        exact ((ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin r))
+        exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin r))
           (EuclideanSpace ℂ (Fin r)) (PiLp.proj 2 (fun _ : Fin r ↦ ℂ) i)).restrictScalars
             ℝ).contMDiff.comp_contMDiffOn hc
       apply hsum.congr

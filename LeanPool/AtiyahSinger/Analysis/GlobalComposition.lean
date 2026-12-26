@@ -629,6 +629,20 @@ private def chartCutoff_of_support {c : OpenPartialHomeomorph M (EuclideanSpace 
   compact_support := hcρ
   support_subset := h
 
+omit [SecondCountableTopology M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
+  [IsSmoothComplexBundle (n := n) (r := r) E] in
+private theorem extend_localize_piece_output {m : ℝ}
+    (P : PseudodifferentialPiece (n := n) (r := r) (q := q) E F m)
+    {c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
+    (hc : c ∈ atlas (EuclideanSpace ℝ (Fin n)) M)
+    (B : BundleChartCutoff (r := q) F c)
+    (hB : ∀ x ∈ P.chart.symm '' tsupport P.output.cutoff,
+      x ∈ c.source ∧ x ∈ B.frame.baseSet ∧ B.cutoff (c x) = 1)
+    (u : smoothSections (n := n) (r := r) E) :
+    B.extend hc (B.localize hc (P.toLinearMap u)) = P.toLinearMap u :=
+  BundleChartCutoff.extend_localize_eq_of_vanishing B hc (P.toLinearMap u)
+    (P.chart.symm '' tsupport P.output.cutoff) (fun x hx ↦ P.toLinearMap_eq_zero u x hx) hB
+
 /-- Common-chart refinement composes two local pieces, retaining their actual principal class. -/
 theorem PseudodifferentialPiece.exists_representation_comp {l m : ℝ}
     (Q : PseudodifferentialPiece (n := n) (r := q) (q := k) F G l)
@@ -716,22 +730,12 @@ theorem PseudodifferentialPiece.exists_representation_comp {l m : ℝ}
     have hxβ := hP₁ ((Set.image_mono Set.subset_union_right) hx)
     exact BundleChartCutoff.extend_localize_apply_of_one A P.chart_mem_atlas u x
       (hsβ hxβ).1.1.1 (hsβ hxβ).1.1.2 (hρβ x hxβ)
-  have hmiddle (u : smoothSections (n := n) (r := r) E) :
-      B.extend P.chart_mem_atlas (B.localize P.chart_mem_atlas (P₁.toLinearMap u)) =
-        P₁.toLinearMap u := by
-    apply BundleChartCutoff.extend_localize_eq_of_vanishing B P.chart_mem_atlas (P₁.toLinearMap u)
-      (P₁.chart.symm '' tsupport P₁.output.cutoff) (fun x hx ↦ P₁.toLinearMap_eq_zero u x hx)
-    intro x hx
-    have hxβ := hP₁ ((Set.image_mono Set.subset_union_left) hx)
-    exact ⟨(hsβ hxβ).1.1.1, (hsβ hxβ).1.2, hρβ x hxβ⟩
-  have houtput (v : smoothSections (n := n) (r := q) F) :
-      C.extend P.chart_mem_atlas (C.localize P.chart_mem_atlas (Q₁.toLinearMap v)) =
-        Q₁.toLinearMap v := by
-    apply BundleChartCutoff.extend_localize_eq_of_vanishing C P.chart_mem_atlas (Q₁.toLinearMap v)
-      (Q₁.chart.symm '' tsupport Q₁.output.cutoff) (fun x hx ↦ Q₁.toLinearMap_eq_zero v x hx)
-    intro x hx
-    have hxβ := hQ₁ ((Set.image_mono Set.subset_union_left) hx)
-    exact ⟨(hsβ hxβ).1.1.1, (hsβ hxβ).2.2, hρβ x hxβ⟩
+  have hmiddle := extend_localize_piece_output P₁ P.chart_mem_atlas B (fun x hx ↦
+    let h := hP₁ (Set.image_mono Set.subset_union_left hx)
+    ⟨(hsβ h).1.1.1, (hsβ h).1.2, hρβ x h⟩)
+  have houtput := extend_localize_piece_output Q₁ P.chart_mem_atlas C (fun x hx ↦
+    let h := hQ₁ (Set.image_mono Set.subset_union_left hx)
+    ⟨(hsβ h).1.1.1, (hsβ h).2.2, hρβ x h⟩)
   have hL : L.toLinearMap = Q₁.toLinearMap.comp P₁.toLinearMap := by
     apply LinearMap.ext
     intro u

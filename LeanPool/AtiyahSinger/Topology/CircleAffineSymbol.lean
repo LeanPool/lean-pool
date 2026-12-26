@@ -47,7 +47,7 @@ def circleAffineScalar (a : Circle) : C(CT, ℂ) :=
 def circleAffineSymbol (a : Circle) : CompactSupportTriple L L := by
   let p := circleCotangentTrivialization.symm (a, 0)
   let c : C(({p}ᶜ : Set CT), ℂ) :=
-    (circleAffineScalar a).comp ⟨Subtype.val, continuous_subtype_val⟩
+    (circleAffineScalar a).comp ⟨Subtype.val, continuous_subtypeVal⟩
   have hc (z : ({p}ᶜ : Set CT)) : c z ≠ 0 := by
     intro hz
     let x := (circleCotangentTrivialization z.val).1

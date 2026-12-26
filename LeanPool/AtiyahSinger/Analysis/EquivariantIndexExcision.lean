@@ -109,7 +109,7 @@ theorem cotangentOpenEmbeddingMap_equivariant
   have hinclusion (y : U) : mfderiv I I (Subtype.val : U → M) y =
       ContinuousLinearMap.id ℝ E := by
     have hι : MDifferentiableAt (𝓡 n) (𝓡 n) (Subtype.val : U → M) y :=
-      (contMDiff_subtype_val (n := ∞)).mdifferentiableAt (by simp)
+      (contMDiff_subtypeVal (n := ∞)).mdifferentiableAt (by simp)
     have hrep : writtenInExtChartAt (𝓡 n) (𝓡 n) y (Subtype.val : U → M) =ᶠ[
         𝓝 ((extChartAt (𝓡 n) y) y)]
         writtenInExtChartAt (𝓡 n) (𝓡 n) (y : M) (id : M → M) := by
@@ -119,7 +119,7 @@ theorem cotangentOpenEmbeddingMap_equivariant
         (fun v ↦ (chartAt (EuclideanSpace ℝ (Fin n)) (y : M))
           ((chartAt (EuclideanSpace ℝ (Fin n)) (y : M)).symm v))
       exact
-        (U.chartAt_subtype_val_symm_eventuallyEq (x := y)).symm.fun_comp
+        (U.chartAt_subtypeVal_symm_eventuallyEq (x := y)).symm.fun_comp
           (chartAt (EuclideanSpace ℝ (Fin n)) (y : M))
     have hD := hrep.fderivWithin_eq_of_nhds (𝕜 := ℝ) (s := Set.range (𝓡 n))
     have hid := mfderiv_id (I := 𝓡 n) (x := (y : M))
@@ -132,10 +132,10 @@ theorem cotangentOpenEmbeddingMap_equivariant
       (id : M → M)) (Set.range (𝓡 n)) ((extChartAt (𝓡 n) (y : M)) y) = _ at hid
     exact hid
   let g : O → M := fun x ↦ (f x : M)
-  have hg : ContMDiff I I ∞ g := contMDiff_subtype_val.comp f.contMDiff
+  have hg : ContMDiff I I ∞ g := contMDiff_subtypeVal.comp f.contMDiff
   have hderiv (x : O) : mfderiv I I g x = mfderiv I I f x := by
     have h := mfderiv_comp x
-      ((contMDiff_subtype_val (n := ∞)).mdifferentiableAt (by simp))
+      ((contMDiff_subtypeVal (n := ∞)).mdifferentiableAt (by simp))
       (f.mdifferentiable (by simp) x)
     change mfderiv I I g x = _ at h
     erw [h, hinclusion (f x), ContinuousLinearMap.id_comp]

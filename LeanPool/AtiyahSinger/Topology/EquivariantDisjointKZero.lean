@@ -76,7 +76,7 @@ theorem equivariantSupportTripleKZero_sigma_eq_sum_openPushforward
   -- A summand is exactly its clopen image, through the original insertion map.
   let e : X i ≃ₜ U i := IsEmbedding.sigmaMk.toHomeomorph
   let f : C(X i, U i) := ⟨e, e.continuous⟩
-  let k : C(U i, S) := ⟨Subtype.val, continuous_subtype_val⟩
+  let k : C(U i, S) := ⟨Subtype.val, continuous_subtypeVal⟩
   have he (g : G) (x : X i) : f (g • x) = g • f x := by
     apply Subtype.ext
     exact heq i g x

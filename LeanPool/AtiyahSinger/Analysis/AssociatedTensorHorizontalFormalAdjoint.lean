@@ -104,7 +104,7 @@ private theorem associatedSphereTensorCutoffBaseFamily_at_normalized
     subst p'
     simp only [transport, LinearEquiv.refl_toLinearMap, TensorProduct.map_id, LinearMap.id_apply]
   simp only [associatedSphereTensorCutoffBaseFamily, LinearMap.pi_apply, dite_eq_left hpb,
-    LinearMap.smul_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.proj_apply,
+    LinearMap.smul_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.proj_apply,
     Submodule.subtype_apply]
   apply congrArg (fun t ↦ (β (projection p) : ℂ) •
     TensorProduct.comm ℂ (E (projection p)) (F y) t)
@@ -332,20 +332,8 @@ theorem associatedSphereTensorSupportedHorizontalLift_integral_adjoint {m : ℝ}
         (associatedSphereTensorFiberEquiv S E' σ p y (v ⊗ₜ[ℂ] u))
         (associatedSphereTensorFiberEquiv S E' σ p y (v' ⊗ₜ[ℂ] u')) = _
       rw [hpair', hpure', mul_comm])
-  have hres (p : P) (y : OrthogonalSphere r)
-      (hpb : projection p ∈ (S.trivialization b).baseSet)
-      (hg : (S.trivialization b p).2 = 1) (w : AT.smoothSections) :
-      (R y w).val (projection p) =
-        (β (projection p) : ℂ) • (e p y).symm
-          (w.val (associatedBundleMk G P (OrthogonalSphere r) p y)) :=
-    associatedSphereTensorCutoffBaseFamily_at_normalized S E A σ hσ b β p y hpb hg w
-  have hres' (p : P) (y : OrthogonalSphere r)
-      (hpb : projection p ∈ (S.trivialization b).baseSet)
-      (hg : (S.trivialization b p).2 = 1) (w : AT'.smoothSections) :
-      (R' y w).val (projection p) =
-        (β (projection p) : ℂ) • (e' p y).symm
-          (w.val (associatedBundleMk G P (OrthogonalSphere r) p y)) :=
-    associatedSphereTensorCutoffBaseFamily_at_normalized S E' A σ hσ b β p y hpb hg w
+  have hres := associatedSphereTensorCutoffBaseFamily_at_normalized (a := a) S E A σ hσ b β
+  have hres' := associatedSphereTensorCutoffBaseFamily_at_normalized (a := a') S E' A σ hσ b β
   have hzero (y : OrthogonalSphere r) (x : B) (hx : x ∉ K)
       (w : dualTensorSections (F y) (smoothSections E)) : (V y w).val x = 0 :=
     tensorSectionOperator_eq_zero_of_eval_eq_zero (smoothSections E) (smoothSections E')
@@ -358,25 +346,14 @@ theorem associatedSphereTensorSupportedHorizontalLift_integral_adjoint {m : ℝ}
     (AT'.contMDiff_pairing l' hl' (H s) t).continuous⟩
   let f' : C(Z, ℂ) := ⟨fun z ↦ (l.toCore z).inner (s.val z) ((H' t).val z),
     (AT.contMDiff_pairing l hl s (H' t)).continuous⟩
-  have hbase : (associatedSphereTrivialization S b).baseSet = (S.trivialization b).baseSet :=
-    (exists_associatedBundleTrivialization S.toIsPrincipalBundle
-      (S.trivialization b) (S.equivariant b)).choose_spec.1
   have hfs (z : Z) (hz : πS z ∉ (S.trivialization b).baseSet) : f z = 0 := by
-    have hzs : z ∉ (associatedSphereTrivialization S b).source := by
-      simpa only [Bundle.Trivialization.mem_source, hbase] using hz
     change (l'.toCore z).inner ((H s).val z) (t.val z) = 0
-    rw [hH]
-    simp only [associatedSphereTensorBaseExtension, LinearMap.pi_apply, dite_eq_right hzs,
-      LinearMap.zero_apply]
+    rw [hH, associatedSphereTensorBaseExtension_eq_zero S E' σ b _ z hz]
     let := l'.toCore z
     exact InnerProductSpace.Core.inner_zero_left _
   have hfs' (z : Z) (hz : πS z ∉ (S.trivialization b).baseSet) : f' z = 0 := by
-    have hzs : z ∉ (associatedSphereTrivialization S b).source := by
-      simpa only [Bundle.Trivialization.mem_source, hbase] using hz
     change (l.toCore z).inner (s.val z) ((H' t).val z) = 0
-    rw [hH']
-    simp only [associatedSphereTensorBaseExtension, LinearMap.pi_apply, dite_eq_right hzs,
-      LinearMap.zero_apply]
+    rw [hH', associatedSphereTensorBaseExtension_eq_zero S E σ b _ z hz]
     let := l.toCore z
     exact InnerProductSpace.Core.inner_zero_right _
   have hPairing (y : OrthogonalSphere r) :=

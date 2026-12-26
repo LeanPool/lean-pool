@@ -82,6 +82,41 @@ private theorem exists_sectionEquiv_fin (d : ℕ) (A E : SmoothFiniteComplexBund
       simp
   exact ⟨LinearEquiv.ofBijective L hL, fun _ _ _ ↦ rfl⟩
 
+omit [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M] [CompactSpace M] [T2Space M]
+  [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M]
+  [LieGroup 𝓘(ℝ, VG) ∞ G] [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G] in
+private theorem sectionEquiv_fin_equivariant
+    (ρ : FiniteContinuousRepresentation G) (A E : SmoothFiniteComplexBundle (n := n) M)
+    (e : ∀ x, A.Fiber x ≃ₗ[ℂ] (Fin ρ.dimension → E.Fiber x)) :
+    letI := modelTopology (EuclideanSpace ℂ (Fin A.rank)) A.Fiber
+    letI := modelTopology (EuclideanSpace ℂ (Fin E.rank)) E.Fiber
+    ∀ (σ : EquivariantStructure G A.Fiber) (τ : EquivariantStructure G E.Fiber)
+      (hσ : σ.IsSmooth (n := n) (r := A.rank) 𝓘(ℝ, VG))
+      (hτ : τ.IsSmooth (n := n) (r := E.rank) 𝓘(ℝ, VG)),
+      (∀ g x v i, e (g • x) (σ.linearMap g x v) i =
+        ∑ j, ρ.representation g (Pi.single j 1) i • τ.linearMap g x (e x v j)) →
+      ∀ (S : smoothSections (n := n) (r := A.rank) A.Fiber ≃ₗ[ℂ]
+        (Fin ρ.dimension → smoothSections (n := n) (r := E.rank) E.Fiber)),
+        (∀ u i x, (S u i).val x = e x (u.val x) i) →
+        ∀ g u i, S (σ.smoothSectionRepresentation 𝓘(ℝ, VG) hσ g u) i =
+          ∑ j, ρ.representation g (Pi.single j 1) i •
+            τ.smoothSectionRepresentation 𝓘(ℝ, VG) hτ g (S u j) := by
+  let := modelTopology (EuclideanSpace ℂ (Fin A.rank)) A.Fiber
+  let := modelTopology (EuclideanSpace ℂ (Fin E.rank)) E.Fiber
+  intro σ τ hσ hτ he S hS g u i
+  apply Subtype.ext
+  funext x
+  obtain ⟨y, rfl⟩ := MulAction.surjective g x
+  rw [hS]
+  change e (g • y) (σ.sectionLinearMap g u.val (g • y)) i = _
+  rw [σ.sectionLinearMap_smul, he]
+  simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower, Finset.sum_apply,
+    Pi.smul_apply]
+  apply Finset.sum_congr rfl
+  intro j _
+  change _ = _ • τ.sectionLinearMap g (S u j).val (g • y)
+  rw [τ.sectionLinearMap_smul, hS]
+
 -- One finite coordinate square retains four bundles and their actual PDO principal classes.
 /-- Actual smooth tensor coordinates multiply the full homogeneous-symbol index. -/
 theorem EquivariantEllipticSymbolData.index_eq_mul_of_fiberEquiv
@@ -118,40 +153,10 @@ theorem EquivariantEllipticSymbolData.index_eq_mul_of_fiberEquiv
   let := modelTopology (EuclideanSpace ℂ (Fin a.target.rank)) a.target.Fiber
   obtain ⟨S, hSval⟩ := exists_sectionEquiv_fin ρ.dimension b.source a.source e he heInv
   obtain ⟨T, hTval⟩ := exists_sectionEquiv_fin ρ.dimension b.target a.target f hf hfInv
-  have hS (g : G) (u : smoothSections (n := n) (r := b.source.rank) b.source.Fiber)
-      (i : Fin ρ.dimension) :
-      S (b.sourceAction.smoothSectionRepresentation IG b.source_smooth g u) i =
-        ∑ j, ρ.representation g (Pi.single j 1) i •
-          a.sourceAction.smoothSectionRepresentation IG a.source_smooth g (S u j) := by
-    apply Subtype.ext
-    funext x
-    obtain ⟨y, rfl⟩ := MulAction.surjective g x
-    rw [hSval]
-    change e (g • y) (b.sourceAction.sectionLinearMap g u.val (g • y)) i = _
-    rw [b.sourceAction.sectionLinearMap_smul, heg]
-    simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower, Finset.sum_apply,
-      Pi.smul_apply]
-    apply Finset.sum_congr rfl
-    intro j _
-    change _ = _ • a.sourceAction.sectionLinearMap g (S u j).val (g • y)
-    rw [a.sourceAction.sectionLinearMap_smul, hSval]
-  have hT (g : G) (u : smoothSections (n := n) (r := b.target.rank) b.target.Fiber)
-      (i : Fin ρ.dimension) :
-      T (b.targetAction.smoothSectionRepresentation IG b.target_smooth g u) i =
-        ∑ j, ρ.representation g (Pi.single j 1) i •
-          a.targetAction.smoothSectionRepresentation IG a.target_smooth g (T u j) := by
-    apply Subtype.ext
-    funext x
-    obtain ⟨y, rfl⟩ := MulAction.surjective g x
-    rw [hTval]
-    change f (g • y) (b.targetAction.sectionLinearMap g u.val (g • y)) i = _
-    rw [b.targetAction.sectionLinearMap_smul, hfg]
-    simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower, Finset.sum_apply,
-      Pi.smul_apply]
-    apply Finset.sum_congr rfl
-    intro j _
-    change _ = _ • a.targetAction.sectionLinearMap g (T u j).val (g • y)
-    rw [a.targetAction.sectionLinearMap_smul, hTval]
+  have hS := sectionEquiv_fin_equivariant ρ b.source a.source e b.sourceAction
+    a.sourceAction b.source_smooth a.source_smooth heg S hSval
+  have hT := sectionEquiv_fin_equivariant ρ b.target a.target f b.targetAction
+    a.targetAction b.target_smooth a.target_smooth hfg T hTval
   -- Choose one original equivariant realization. Each tensor coordinate uses this same PDO.
   obtain ⟨μ, hμ⟩ := exists_smoothPositiveMeasure (n := n) (M := M)
   let := hμ

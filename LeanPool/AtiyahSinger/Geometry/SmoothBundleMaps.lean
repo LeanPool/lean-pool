@@ -124,13 +124,13 @@ theorem IsSmoothBundleMap.symm (e : ∀ x, E x ≃ₗ[ℂ] F x)
     have hsum : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
         𝓘(ℝ, EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin q)) ∞
         (fun y ↦ ∑ k : Fin r,
-          ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin r))
+          ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin r))
             (EuclideanSpace ℂ (Fin q)) (PiLp.proj 2 (fun _ : Fin r ↦ ℂ) k)
             ((f ⟨y, e y (d.symmL ℂ y (EuclideanSpace.single k 1))⟩).2))
         (d.baseSet ∩ f.baseSet) := by
       apply contMDiffOn_finsetSum
       intro k _
-      exact ((ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin r))
+      exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin r))
         (EuclideanSpace ℂ (Fin q)) (PiLp.proj 2 (fun _ : Fin r ↦ ℂ) k)).restrictScalars
           ℝ).contMDiff.comp_contMDiffOn (he d f k)
     apply hsum.congr

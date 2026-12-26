@@ -153,7 +153,7 @@ private theorem exists_local_inverse_margin
   have hv : Continuous (fun p : T ↦ (⟨p.1.val, v p⟩ : TotalSpace Unit E)) := by
     apply (continuous_modelTotal_iff (EuclideanSpace ℂ (Fin r)) E _).mpr
     have hc := (e x).continuousOn_symm.comp_continuous
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
       (fun p : T ↦ ⟨p.1.property, Set.mem_univ _⟩)
     apply hc.congr
     intro p
@@ -208,7 +208,7 @@ private theorem exists_local_inverse_margin
         (fun u hu ↦ (hd.continuousAt (x := (x₀, u))).eventually
           (Ioi_mem_nhds (hpos u hu)))
   obtain ⟨V, hsub, hV, hxV⟩ := mem_nhds_iff.mp hevent
-  have hVo : IsOpen ((Subtype.val : W → M) '' V) := hW.isOpenMap_subtype_val _ hV
+  have hVo : IsOpen ((Subtype.val : W → M) '' V) := hW.isOpenMap_subtypeVal _ hV
   refine ⟨δ, hδ, Subtype.val '' V, hVo, ⟨x₀, hxV, rfl⟩, ?_⟩
   rintro y ⟨y', hy', rfl⟩ w
   by_cases hw : w = 0
@@ -282,7 +282,7 @@ theorem exists_locally_close_frame_matrix
   have hv : Continuous (fun p : T ↦ (⟨p.1.val, v p⟩ : TotalSpace Unit E)) := by
     apply (continuous_modelTotal_iff (EuclideanSpace ℂ (Fin r)) E _).mpr
     have hc := (e x).continuousOn_symm.comp_continuous
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd.snd)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd.snd)
       (fun p : T ↦ ⟨p.1.property.1, Set.mem_univ _⟩)
     apply hc.congr
     intro p
@@ -302,7 +302,7 @@ theorem exists_locally_close_frame_matrix
         TotalSpace Unit F)) := by
     apply (continuous_modelTotal_iff (EuclideanSpace ℂ (Fin q)) F _).mpr
     have hc := (f x).continuousOn_symm.comp_continuous
-      ((continuous_subtype_val.comp continuous_fst).prodMk
+      ((continuous_subtypeVal.comp continuous_fst).prodMk
         (((A x).continuous.comp continuous_snd.snd).sub hcoord))
       (fun p : T ↦ ⟨p.1.property.2, Set.mem_univ _⟩)
     apply hc.congr
@@ -329,7 +329,7 @@ theorem exists_locally_close_frame_matrix
         (σF.linearMap p.2.1 p.1.val ((S x p.1.val - a.linearMap p.1.val) (v p)))
   have hd : Continuous d :=
     ((ε.continuous.comp (continuous_snd.fst.smul
-      (continuous_subtype_val.comp continuous_fst))).mul
+      (continuous_subtypeVal.comp continuous_fst))).mul
       (hHc.comp (σE.continuous_action.comp (continuous_snd.fst.prodMk hv)))).sub
       (hKc.comp (σF.continuous_action.comp (continuous_snd.fst.prodMk hdiff)))
   have hpos (p : G × EuclideanSpace ℂ (Fin r))
@@ -358,7 +358,7 @@ theorem exists_locally_close_frame_matrix
       (fun p hp ↦ (hd.continuousAt (x := (x₀, p))).eventually (Ioi_mem_nhds (hpos p hp)))
   obtain ⟨V, hsub, hV, hxV⟩ := mem_nhds_iff.mp hevent
   have hVo : IsOpen ((Subtype.val : W → M) '' V) :=
-    hW.isOpenMap_subtype_val _ hV
+    hW.isOpenMap_subtypeVal _ hV
   refine ⟨Subtype.val '' V, hVo, ⟨x₀, hxV, rfl⟩, ?_, ?_⟩
   · rintro _ ⟨y, _, rfl⟩
     exact y.property
@@ -441,6 +441,23 @@ theorem frame_matrix_reconstruction
     (a (e.symmL ℂ x (e.continuousLinearMapAt ℂ x v)))) = _
   rw [e.symmL_continuousLinearMapAt (R := ℂ) he, f.symmL_continuousLinearMapAt (R := ℂ) hf]
 
+omit hM hT hSC hC hE hF hG hGC hGT hAction hσE hσF in
+/-- A seminorm bound on deviations is preserved by integration against a probability measure. -/
+theorem seminorm_integral_sub_le {G₀ V : Type*} [MeasurableSpace G₀]
+    [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedSpace ℝ V] [CompleteSpace V]
+    {μ : Measure G₀} [IsProbabilityMeasure μ] (p : Seminorm ℂ V) (hp : Continuous p)
+    (a : V) (d : ℝ) {Z : G₀ → V} (hZ : Integrable Z μ)
+    (hbound : ∀ g, p (Z g - a) ≤ d) :
+    p (∫ g, Z g - a ∂μ) ≤ d := by
+  have hclosed : IsClosed (p.closedBall 0 d) := by
+    simpa only [Seminorm.closedBall, sub_zero] using isClosed_le hp continuous_const
+  have hpointwise : ∀ g, Z g - a ∈ p.closedBall 0 d := by
+    intro g
+    simpa only [Seminorm.mem_closedBall, sub_zero] using hbound g
+  have hmem := (p.convex_closedBall 0 d).integral_mem hclosed
+    (Filter.Eventually.of_forall hpointwise) (hZ.sub (integrable_const _))
+  simpa only [Seminorm.mem_closedBall, sub_zero] using hmem
+
 omit hSC hGT in
 /-- Continuous equivariant bundle maps admit smooth equivariant approximations in given metrics. -/
 theorem Hom.exists_equivariant_smooth_approximation
@@ -494,16 +511,12 @@ theorem Hom.exists_equivariant_smooth_approximation
   let : MulAction G (TotalSpace Unit E) := σE.toMulAction
   let : MulAction G (TotalSpace Unit F) := σF.toMulAction
   -- The original smooth Gram matrices give continuity without replacing any fiber norm.
-  have hHquad := continuous_real_diagonal_pairing h
-  have hKquad := continuous_real_diagonal_pairing k
   let H := smoothMetricSeminorm h
   let K := smoothMetricSeminorm k
   have hH (x : M) (v : E x) : H x v = Real.sqrt (h.pairing x v v).re := rfl
   have hK (x : M) (v : F x) : K x v = Real.sqrt (k.pairing x v v).re := rfl
-  have hHc : Continuous (fun z : TotalSpace Unit E ↦ H z.proj z.snd) :=
-    hHquad.sqrt
-  have hKc : Continuous (fun z : TotalSpace Unit F ↦ K z.proj z.snd) :=
-    hKquad.sqrt
+  have hHc := (continuous_real_diagonal_pairing h).sqrt
+  have hKc := (continuous_real_diagonal_pairing k).sqrt
   -- Local constant matrices are arbitrarily close before every original group translate.
   let e (x : M) := trivializationAt (EuclideanSpace ℂ (Fin r)) E x
   let f (x : M) := trivializationAt (EuclideanSpace ℂ (Fin q)) F x
@@ -656,23 +669,15 @@ theorem Hom.exists_equivariant_smooth_approximation
       rfl
     rw [hZ, ha g y w, ← map_sub]
     exact hCerror y g w
-  let B : Set (F x) := (K x).closedBall 0 (ε * H x v)
-  have hBclosed : IsClosed B := by
-    have hKfiber : Continuous (K x) :=
-      (Complex.continuous_re.comp ((k.continuous_pairing x).comp
-        (continuous_id.prodMk continuous_id))).sqrt
-    simpa only [B, Seminorm.closedBall, sub_zero] using isClosed_le hKfiber continuous_const
-  have hBmem : (∫ g, Z g - a.linearMap x v ∂μ) ∈ B := by
-    apply ((K x).convex_closedBall 0 _).integral_mem hBclosed
-      (Filter.Eventually.of_forall ?_) (hZintegrable.sub (integrable_const _))
-    intro g
-    rw [Seminorm.mem_closedBall, sub_zero]
-    exact herror g
+  have hkFiber := hKc.comp ((continuous_unitTotalEquiv_symm (EuclideanSpace ℂ (Fin q)) F).comp
+    (FiberBundle.totalSpaceMk_isEmbedding (EuclideanSpace ℂ (Fin q)) F x).continuous)
+  have hBmem := seminorm_integral_sub_le (K x) hkFiber (a.linearMap x v) (ε * H x v)
+    hZintegrable herror
   have havg : (∫ g, Z g - a.linearMap x v ∂μ) = b.linearMap x v - a.linearMap x v := by
     rw [integral_sub hZintegrable (integrable_const _), integral_const, probReal_univ, one_smul]
     exact congrArg (fun w : F x ↦ w - a.linearMap x v)
       (c.equivariantAverage_apply σE σF x v).symm
-  rw [havg, Seminorm.mem_closedBall, sub_zero] at hBmem
+  rw [havg] at hBmem
   -- Squaring the nonnegative metric norm estimate includes every zero vector and zero rank.
   have hsquare := (sq_le_sq₀ (apply_nonneg (K x) _) (mul_nonneg hε.le
     (apply_nonneg (H x) v))).mpr hBmem
@@ -726,77 +731,8 @@ theorem Iso.exists_equivariant_smooth_homotopy
   let : IsFiniteRank F := isFiniteRank_model (EuclideanSpace ℂ (Fin q)) F
   obtain ⟨h⟩ := nonempty_smoothHermitianMetric (n := n) (r := r) E
   obtain ⟨k⟩ := nonempty_smoothHermitianMetric (n := n) (r := q) F
-  -- The original smooth Gram matrices give continuity without replacing any fiber norm.
-  have hHquad : Continuous (fun z : TotalSpace Unit E ↦
-      (h.pairing z.proj z.snd z.snd).re) := by
-    let := modelTopology (EuclideanSpace ℂ (Fin r)) E
-    have hb : Continuous (fun z : TotalSpace Unit E ↦ z.proj) :=
-      continuous_model_proj (EuclideanSpace ℂ (Fin r)) E
-    apply continuous_iff_continuousAt.mpr
-    intro z
-    let e := trivializationAt (EuclideanSpace ℂ (Fin r)) E z.proj
-    let U : Set (TotalSpace Unit E) := {w | w.proj ∈ e.baseSet}
-    have hU : IsOpen U := e.open_baseSet.preimage hb
-    have hz : z ∈ U := mem_baseSet_trivializationAt _ _ _
-    have hc : ContinuousOn
-        (fun w : TotalSpace Unit E ↦ (e ⟨w.proj, w.snd⟩).2) U := by
-      exact (e.continuousOn.comp
-        (continuous_unitTotalEquiv (EuclideanSpace ℂ (Fin r)) E).continuousOn
-        (fun w hw ↦ e.mem_source.mpr hw)).snd
-    have hg (i j : Fin r) : ContinuousOn
-        (fun w : TotalSpace Unit E ↦ h.gramMatrix e w.proj i j) U :=
-      (h.contMDiffOn_gram e i j).continuousOn.comp hb.continuousOn (fun _ hw ↦ hw)
-    have hsum : ContinuousOn (fun w : TotalSpace Unit E ↦
-        (∑ i : Fin r, ∑ j : Fin r,
-          starRingEnd ℂ ((e ⟨w.proj, w.snd⟩).2 i) * h.gramMatrix e w.proj i j *
-            (e ⟨w.proj, w.snd⟩).2 j).re) U := by
-      apply Complex.continuous_re.comp_continuousOn
-      apply continuousOn_finsetSum
-      intro i _
-      apply continuousOn_finsetSum
-      intro j _
-      exact (((Complex.continuous_conj.comp_continuousOn
-        ((PiLp.proj (𝕜 := ℂ) 2 (fun _ : Fin r ↦ ℂ) i).continuous.comp_continuousOn hc)).mul
-          (hg i j)).mul
-        ((PiLp.proj (𝕜 := ℂ) 2 (fun _ : Fin r ↦ ℂ) j).continuous.comp_continuousOn hc))
-    apply (hsum.congr ?_).continuousAt (hU.mem_nhds hz)
-    intro w hw
-    exact congrArg Complex.re (h.pairing_eq_gramMatrix e w.proj hw w.snd w.snd)
-  have hKquad : Continuous (fun z : TotalSpace Unit F ↦
-      (k.pairing z.proj z.snd z.snd).re) := by
-    let := modelTopology (EuclideanSpace ℂ (Fin q)) F
-    have hb : Continuous (fun z : TotalSpace Unit F ↦ z.proj) :=
-      continuous_model_proj (EuclideanSpace ℂ (Fin q)) F
-    apply continuous_iff_continuousAt.mpr
-    intro z
-    let e := trivializationAt (EuclideanSpace ℂ (Fin q)) F z.proj
-    let U : Set (TotalSpace Unit F) := {w | w.proj ∈ e.baseSet}
-    have hU : IsOpen U := e.open_baseSet.preimage hb
-    have hz : z ∈ U := mem_baseSet_trivializationAt _ _ _
-    have hc : ContinuousOn
-        (fun w : TotalSpace Unit F ↦ (e ⟨w.proj, w.snd⟩).2) U := by
-      exact (e.continuousOn.comp
-        (continuous_unitTotalEquiv (EuclideanSpace ℂ (Fin q)) F).continuousOn
-        (fun w hw ↦ e.mem_source.mpr hw)).snd
-    have hg (i j : Fin q) : ContinuousOn
-        (fun w : TotalSpace Unit F ↦ k.gramMatrix e w.proj i j) U :=
-      (k.contMDiffOn_gram e i j).continuousOn.comp hb.continuousOn (fun _ hw ↦ hw)
-    have hsum : ContinuousOn (fun w : TotalSpace Unit F ↦
-        (∑ i : Fin q, ∑ j : Fin q,
-          starRingEnd ℂ ((e ⟨w.proj, w.snd⟩).2 i) * k.gramMatrix e w.proj i j *
-            (e ⟨w.proj, w.snd⟩).2 j).re) U := by
-      apply Complex.continuous_re.comp_continuousOn
-      apply continuousOn_finsetSum
-      intro i _
-      apply continuousOn_finsetSum
-      intro j _
-      exact (((Complex.continuous_conj.comp_continuousOn
-        ((PiLp.proj (𝕜 := ℂ) 2 (fun _ : Fin q ↦ ℂ) i).continuous.comp_continuousOn hc)).mul
-          (hg i j)).mul
-        ((PiLp.proj (𝕜 := ℂ) 2 (fun _ : Fin q ↦ ℂ) j).continuous.comp_continuousOn hc))
-    apply (hsum.congr ?_).continuousAt (hU.mem_nhds hz)
-    intro w hw
-    exact congrArg Complex.re (k.pairing_eq_gramMatrix e w.proj hw w.snd w.snd)
+  have hHquad := continuous_real_diagonal_pairing h
+  have hKquad := continuous_real_diagonal_pairing k
   let H := smoothMetricSeminorm h
   let K := smoothMetricSeminorm k
   have hH (x : M) (v : E x) : H x v = Real.sqrt (h.pairing x v v).re := rfl
@@ -876,7 +812,7 @@ theorem Iso.exists_equivariant_smooth_homotopy
     have hcb := ((f.continuousAt (f.mem_source.mpr hz)).comp hbc).snd
     have htime : Continuous (fun w : TotalSpace Unit (p *ᵖ E) ↦ ((w.proj.1 : ℝ) : ℂ)) :=
       Complex.continuous_ofReal.comp
-        (continuous_subtype_val.comp (Pullback.continuous_proj Unit E p).fst)
+        (continuous_subtypeVal.comp (Pullback.continuous_proj Unit E p).fst)
     have hcoord := hca.add (htime.continuousAt.smul (hcb.sub hca))
     apply (hbase.continuousAt.prodMk hcoord).congr_of_eventuallyEq
     filter_upwards [(f.open_baseSet.preimage hbase).mem_nhds hz] with w hw

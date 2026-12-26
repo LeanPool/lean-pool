@@ -75,8 +75,8 @@ theorem contDiffOn_coordinateChange_factors {n : ℕ}
     convert h using 1
     funext z
     dsimp only [f, J, averagedFDeriv]
-    have he := unitInterval.measurePreserving_coe.integral_comp
-      (MeasurableEmbedding.subtype_coe measurableSet_Icc)
+    have he := unitInterval.measurePreserving_subtypeVal.integral_comp
+      (MeasurableEmbedding.subtypeVal measurableSet_Icc)
       (fun t ↦ fderiv ℝ e.symm (t • z.1 + (1 - t) • z.2))
     rw [integral_Icc_eq_integral_Ioc] at he
     rw [intervalIntegral.integral_of_le zero_le_one]
@@ -415,7 +415,7 @@ private theorem continuous_jet_of_closed_support
       filter_upwards [((continuous_const.prodMk continuous_id).continuousAt
         (x := p.2)).eventually (hC.isOpen_compl.mem_nhds hp)] with x hx
       exact hzero (p.1, x) hx
-    rw [(heq.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_fun_zero, Pi.zero_apply]
+    rw [(heq.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_fun_zero]
   rw [continuous_iff_continuousAt]
   intro p
   by_cases hp : p ∈ C

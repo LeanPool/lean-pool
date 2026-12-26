@@ -78,7 +78,8 @@ theorem associatedSphereTensorFiberEquiv_smul (p : P) (g : G) (y : OrthogonalSph
     rfl
   induction v using TensorProduct.inductionOn with
   | tmul v w =>
-    simp only [associatedSphereTensorFiberEquiv_tmul, TensorProduct.map_tmul, LinearEquiv.coe_coe]
+    simp only [associatedSphereTensorFiberEquiv_tmul, TensorProduct.map_tmul,
+      LinearEquiv.coe_toLinearMap]
     let z := associatedBundleMk G P (OrthogonalSphere r) (MulOpposite.op g • p) y
     let v₀ : E (q z) := v
     let w₀ : D z := associatedEquivariantFiberMk S.toIsPrincipalBundle σ

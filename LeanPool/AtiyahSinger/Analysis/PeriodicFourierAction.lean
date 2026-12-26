@@ -50,14 +50,12 @@ theorem periodicProjectionSymbol_integral (ψ φ u : 𝓢(ℝ, ℂ)) (x : ℝ) :
     ContinuousMap.summable_of_locally_summable_norm hnormal
   let H : C(ℝ, ℝ) := ∑' n : ℤ, f.comp (ContinuousMap.addRight (n : ℝ))
   have hH (t : ℝ) : H t = ∑' n : ℤ, ‖(𝓕 φ) (t + (n : ℝ))‖ := by
-    rw [show H t = (∑' n : ℤ, f.comp (ContinuousMap.addRight (n : ℝ))) t from rfl,
-      ← ContinuousMap.tsum_apply hCM]
-    rfl
+    exact (hasSum_apply hCM.hasSum t).tsum_eq.symm
   have hperiod : Function.Periodic (H : ℝ → ℝ) 1 := by
     simpa only [H, zsmul_eq_mul, mul_one] using f.periodic_tsum_comp_add_zsmul 1
   obtain ⟨C, hC⟩ := (hperiod.isBounded_of_continuous one_ne_zero H.continuous).exists_norm_le
   have hInt (ξ : ℝ) : Summable (fun n : ℤ ↦ ‖(𝓕 φ) ((n : ℝ) - ξ)‖) := by
-    have h := (ContinuousMap.hasSum_apply hCM.hasSum (-ξ)).summable
+    have h := (hasSum_apply hCM.hasSum (-ξ)).summable
     simpa only [ContinuousMap.comp_apply, ContinuousMap.coe_addRight, f,
       ContinuousMap.coe_mk, neg_add_eq_sub] using h
   have hNat (ξ : ℝ) : Summable (fun n : ℕ ↦ ‖(𝓕 φ) ((n : ℝ) - ξ)‖) := by
@@ -80,9 +78,7 @@ theorem periodicProjectionSymbol_integral (ψ φ u : 𝓢(ℝ, ℂ)) (x : ℝ) :
       (hnormal K).comp_injective (i := fun n : ℕ ↦ (n : ℤ)) Nat.cast_injective
   let Hnat : C(ℝ, ℝ) := ∑' n : ℕ, f.comp (ContinuousMap.addRight (n : ℝ))
   have hHnat (t : ℝ) : Hnat t = ∑' n : ℕ, ‖(𝓕 φ) (t + (n : ℝ))‖ := by
-    rw [show Hnat t = (∑' n : ℕ, f.comp (ContinuousMap.addRight (n : ℝ))) t from rfl,
-      ← ContinuousMap.tsum_apply hCMnat]
-    rfl
+    exact (hasSum_apply hCMnat.hasSum t).tsum_eq.symm
   -- Fourier inversion gives the actual convolution coefficient of the same product φu.
   have hconvolution (ν : ℝ) :
       (∫ ξ : ℝ, (𝓕 φ) (ν - ξ) * (𝓕 u) ξ) =

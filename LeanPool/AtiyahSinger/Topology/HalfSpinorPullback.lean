@@ -104,11 +104,11 @@ private theorem existsUnique_associatedVectorFiber_pullback_iso
       (⟨z.1.val.1, cP z.1.val.1 z.1 rfl z.2⟩ :
         TotalSpace Unit ((f : X → B) *ᵖ E))) := by
     rw [(inducing_pullbackTotalSpaceEmbedding Unit E f).continuous_iff]
-    apply continuous_fst.subtype_val.fst.prodMk
+    apply continuous_fst.subtypeVal.fst.prodMk
     have h : Continuous (fun z : Q × (Fin n → ℂ) ↦
         H.symm (associatedBundleMk G P V z.1.val.2 (c.symm z.2))) :=
       H.symm.continuous.comp (continuous_quot_mk.comp
-        (continuous_fst.subtype_val.snd.prodMk (c.symm.continuous.comp continuous_snd)))
+        (continuous_fst.subtypeVal.snd.prodMk (c.symm.continuous.comp continuous_snd)))
     apply h.congr
     intro z
     apply H.injective

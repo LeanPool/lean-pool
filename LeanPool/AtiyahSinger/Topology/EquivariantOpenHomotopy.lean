@@ -63,11 +63,11 @@ theorem CompactSupportTriple.EquivariantHomotopy.exists_openRestrict
   let b' := b.openRestrict f hf (H.right_control.trans hc)
   have haC : a'.control ⊆ C := fun _ hx ↦ H.left_control hx
   have hbC : b'.control ⊆ C := fun _ hx ↦ H.right_control hx
-  let iX : C((Cᶜ : Set X), X) := ⟨Subtype.val, continuous_subtype_val⟩
-  let iY : C((H.controlᶜ : Set Y), Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let iX : C((Cᶜ : Set X), X) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let iY : C((H.controlᶜ : Set Y), Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   let fD : C((Cᶜ : Set X), (H.controlᶜ : Set Y)) :=
     ⟨fun x ↦ ⟨f x.val, x.property⟩,
-      (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+      (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let cE : Iso ((iX : _ → X) *ᵖ ((f : X → Y) *ᵖ E))
       ((fD : _ → _) *ᵖ ((iY : _ → Y) *ᵖ E)) :=
     (pullbackCompIso (E := E) f iX).trans (pullbackCompIso (E := E) iY fD).symm

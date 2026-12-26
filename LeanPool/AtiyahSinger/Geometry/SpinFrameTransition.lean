@@ -148,7 +148,7 @@ theorem contMDiffOn_principal_vector_transition
         (∑ j : Fin (2 * m), c i j x • e j)) U := by
     apply contMDiffOn_finsetSum
     intro i _
-    exact (ContinuousLinearMap.smulRightL ℝ V V
+    exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ V V
       (EuclideanSpace.proj i : V →L[ℝ] ℝ)).contDiff.contMDiff
         |>.comp_contMDiffOn (hcolumnSmooth i)
   apply hsmooth.congr

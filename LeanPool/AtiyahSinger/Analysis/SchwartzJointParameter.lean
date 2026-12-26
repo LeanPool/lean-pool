@@ -65,13 +65,13 @@ theorem contDiff_schwartzOperator_of_coordinate_derivatives
       Continuous (d₁ a A) := by
     apply continuous_finsetSum
     intro i _
-    exact (ContinuousLinearMap.smulRightL ℝ (Fin n → ℝ) ℂ
+    exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Fin n → ℝ) ℂ
       (ContinuousLinearMap.proj i)).continuous.comp (hc (i :: a) A)
   have hc₂ (a : List (Fin n)) (A : 𝓢(E, ℂ) →L[ℂ] 𝓢((Fin m → ℝ), ℂ)) :
       Continuous (d₂ a A) := by
     apply continuous_finsetSum
     intro j _
-    exact (ContinuousLinearMap.smulRightL ℝ (Fin m → ℝ) ℂ
+    exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Fin m → ℝ) ℂ
       (ContinuousLinearMap.proj j)).continuous.comp (hc a (derivOp j A))
   -- The first partial derivative passes the actual coordinate sum through A and evaluation.
   have h₁ (a : List (Fin n)) (A : 𝓢(E, ℂ) →L[ℂ] 𝓢((Fin m → ℝ), ℂ))
@@ -141,12 +141,12 @@ theorem contDiff_schwartzOperator_of_coordinate_derivatives
       have hd₁ : ContDiff ℝ k (d₁ a A) := by
         apply ContDiff.sum
         intro i _
-        exact (ContinuousLinearMap.smulRightL ℝ (Fin n → ℝ) ℂ
+        exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Fin n → ℝ) ℂ
           (ContinuousLinearMap.proj i)).contDiff.comp (ih (i :: a) A)
       have hd₂ : ContDiff ℝ k (d₂ a A) := by
         apply ContDiff.sum
         intro j _
-        exact (ContinuousLinearMap.smulRightL ℝ (Fin m → ℝ) ℂ
+        exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Fin m → ℝ) ℂ
           (ContinuousLinearMap.proj j)).contDiff.comp (ih a (derivOp j A))
       change ContDiff ℝ k (fun p ↦
         (d₁ a A p).comp (ContinuousLinearMap.fst ℝ (Fin n → ℝ) (Fin m → ℝ)) +

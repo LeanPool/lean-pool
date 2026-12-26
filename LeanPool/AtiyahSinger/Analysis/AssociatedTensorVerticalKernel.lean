@@ -48,7 +48,7 @@ private theorem tensorSectionOperator_eq_zero_of_comp
   have ht : (L.lTensor U) ((s.lTensor U) t) = 0 := by
     change ((L.lTensor U).comp (s.lTensor U)) t = 0
     rw [← LinearMap.lTensor_comp, h, LinearMap.lTensor_zero, LinearMap.zero_apply]
-  simp only [tensorSectionOperator, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [tensorSectionOperator, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply, ht, map_zero]
 
 variable {n r a : ℕ} {P B : Type*} [TopologicalSpace P] [TopologicalSpace B]

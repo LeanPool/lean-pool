@@ -121,12 +121,12 @@ theorem isSmoothPositiveMeasure_associatedProductMeasure :
       apply (ContMDiff.subtypeVal_comp_iff V _).mp
       intro u
       exact ((ht u.val u.property).contMDiffAt (t.open_source.mem_nhds u.property)).comp u
-        (contMDiff_subtype_val (n := ∞) u)
+        (contMDiff_subtypeVal (n := ∞) u)
     contMDiff_invFun := by
       apply (ContMDiff.subtypeVal_comp_iff U _).mp
       intro v
       exact ((hts v.val v.property).contMDiffAt (t.open_target.mem_nhds v.property)).comp v
-        (contMDiff_subtype_val (n := ∞) v) }
+        (contMDiff_subtypeVal (n := ∞) v) }
   have hV : IsSmoothPositiveMeasure (n := n + r)
       ((μ.prod ν).comap (Subtype.val : V → B × Y)) :=
     isSmoothPositiveMeasure_comap_opens (μ.prod ν) V
@@ -159,11 +159,11 @@ theorem isSmoothPositiveMeasure_associatedProductMeasure :
       Measure.map (Subtype.val : U → Z)
           (Measure.map d.symm ((μ.prod ν).comap (Subtype.val : V → B × Y))) =
           Measure.map j ((μ.prod ν).comap (Subtype.val : V → B × Y)) :=
-        Measure.map_map measurable_subtype_coe hd
+        Measure.map_map measurable_subtypeVal hd
       _ = η.restrict U := by
         rw [← hchartV, hj.measurableEmbedding.map_comap, hrange]
       _ = Measure.map (Subtype.val : U → Z) (η.comap (Subtype.val : U → Z)) :=
-        (map_comap_subtype_coe U.isOpen.measurableSet η).symm
+        (map_comap_subtypeVal U.isOpen.measurableSet η).symm
   rw [heq] at hlocal
   exact hlocal
 

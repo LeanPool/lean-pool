@@ -156,7 +156,7 @@ theorem continuous_orthogonalSphere_smoothFormPullback_eval (r p : ℕ)
     (fun B ↦ mfderiv J J (F B) x) A₀⁻¹.val
   have hd := ContMDiffAt.mfderiv (fun B : Mat ↦ F B) (fun _ : Mat ↦ x)
     (hFsmooth A₀⁻¹ x) contMDiffAt_const (m := (∞ : WithTop ℕ∞)) (by simp)
-  have hparam : Continuous (fun A : G ↦ A⁻¹.val) := continuous_subtype_val.comp continuous_inv
+  have hparam : Continuous (fun A : G ↦ A⁻¹.val) := continuous_subtypeVal.comp continuous_inv
   have hder : ContinuousAt (fun A : G ↦ C A⁻¹.val) A₀ :=
     ContinuousAt.comp (f := fun A : G ↦ A⁻¹.val) (g := C)
       hd.continuousAt hparam.continuousAt

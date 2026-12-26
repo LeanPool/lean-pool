@@ -217,7 +217,7 @@ private theorem continuous_sphereDeRhamVector_family (r : ℕ) :
       (hp.continuous.comp continuous_snd).continuousAt.eventually
         (e.open_baseSet.mem_nhds (FiberBundle.mem_baseSet_trivializationAt V E z.2.proj))
     filter_upwards [hb] with w hw
-    exact (e.linear ℝ hw).2 w.1 w.2.snd
+    exact (e.linear ℝ hw).map_smul w.1 w.2.snd
   let ce := complexificationDoubleTotalHomeomorph V E
   apply ce.isInducing.continuous_iff.mpr
   apply (FiberBundle.Prod.isInducing_diag V E V E).continuous_iff.mpr
@@ -362,7 +362,7 @@ private theorem sphereDeRhamSymbol_boundary_forward_continuous (r : ℕ) (s : �
   let D₀ := TotalSpace Unit E₀
   have hbase : Continuous (fun z : D₀ ↦ z.proj) := continuous_proj (E := E₀)
   have htan : Continuous (fun z : D₀ ↦ z.proj.val) :=
-    continuous_subtype_val.comp hbase
+    continuous_subtypeVal.comp hbase
   have hrestriction : Continuous (fun z : D₀ ↦
       (⟨z.proj.val, z.snd⟩ : TotalSpace Unit (sphereDeRhamParityBundle r 0).Fiber)) :=
     Pullback.continuous_lift Unit (sphereDeRhamParityBundle r 0).Fiber
@@ -535,9 +535,9 @@ private theorem sphereDeRhamSymbol_cylinder_continuous (r : ℕ)
       (⟨z.proj.2, z.snd⟩ : TotalSpace Unit E₀)) :=
     Pullback.continuous_lift Unit E₀ Prod.snd
   have htan : Continuous (fun z : D₀ ↦ z.proj.2.val) :=
-    continuous_subtype_val.comp hbase.snd
+    continuous_subtypeVal.comp hbase.snd
   have htime : Continuous (fun z : D₀ ↦ (z.proj.1 : ℝ)) :=
-    continuous_subtype_val.comp hbase.fst
+    continuous_subtypeVal.comp hbase.fst
   have hpull : Continuous (fun z : D₀ ↦
       (⟨z.proj.2.val, z.snd⟩ : TotalSpace Unit (sphereDeRhamParityBundle r 0).Fiber)) :=
     (Pullback.continuous_lift Unit (sphereDeRhamParityBundle r 0).Fiber

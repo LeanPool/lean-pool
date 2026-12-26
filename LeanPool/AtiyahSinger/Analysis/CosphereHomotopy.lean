@@ -156,13 +156,13 @@ theorem EllipticCosphereHomotopic.trans
   · -- Closed-set pasting is applied to the actual total-space maps, with the same base.
     have hleft : Continuous leftTime :=
       continuous_projIcc.comp
-        (continuous_const.mul continuous_subtype_val)
+        (continuous_const.mul continuous_subtypeVal)
     have hright : Continuous rightTime :=
       continuous_projIcc.comp
-        ((continuous_const.mul continuous_subtype_val).sub continuous_const)
+        ((continuous_const.mul continuous_subtypeVal).sub continuous_const)
     have h₁ := Continuous.comp hH ((hleft.comp continuous_fst).prodMk continuous_snd)
     have h₂ := Continuous.comp hK ((hright.comp continuous_fst).prodMk continuous_snd)
-    have hpaste := h₁.if_le h₂ (continuous_subtype_val.comp continuous_fst)
+    have hpaste := h₁.if_le h₂ (continuous_subtypeVal.comp continuous_fst)
       continuous_const (fun p hp ↦ by
         have ht : (p.1 : ℝ) = 1 / 2 := hp
         have hl : leftTime p.1 = 1 := by
@@ -264,8 +264,8 @@ theorem exists_continuous_smoothCosphere_path
             (((1 - (t : ℝ) : ℝ) : ℂ) • smoothCosphereExtension g 0 u) +
             (((t : ℝ) : ℂ) • smoothCosphereExtension g 0 v) from ?_]
       · exact ((Complex.continuous_ofReal.comp
-          (continuous_const.sub continuous_subtype_val)).smul continuous_const).add
-            ((Complex.continuous_ofReal.comp continuous_subtype_val).smul continuous_const)
+          (continuous_const.sub continuous_subtypeVal)).smul continuous_const).add
+            ((Complex.continuous_ofReal.comp continuous_subtypeVal).smul continuous_const)
       · funext t
         apply Subtype.ext
         change cosphereExtension g 0

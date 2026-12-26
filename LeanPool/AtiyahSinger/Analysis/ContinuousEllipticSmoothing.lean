@@ -80,7 +80,7 @@ theorem exists_smooth_homogeneousSymbol_of_continuousTriple
   let πM := cotangentProjection (n := n) (M := M)
   let U := PuncturedCotangentBundle (n := n) (M := M)
   let incl : C(U, CotangentTotalSpace (n := n) (M := M)) :=
-    ⟨Subtype.val, continuous_subtype_val⟩
+    ⟨Subtype.val, continuous_subtypeVal⟩
   let f : C(U, M) := πM.comp incl
   let eE := pullbackCompIso (E := E.Fiber) πM incl
   let eF := pullbackCompIso (E := F.Fiber) πM incl

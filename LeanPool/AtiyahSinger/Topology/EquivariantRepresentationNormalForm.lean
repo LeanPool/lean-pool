@@ -67,7 +67,7 @@ private theorem exists_equivariant_trivialization_at_origin (J : FiniteBundle V)
     toFun p := ((p.1 : ℝ) : ℂ) • p.2
     continuous_toFun :=
       (Complex.continuous_ofReal.comp
-        (continuous_subtype_val.comp continuous_fst)).smul continuous_snd
+        (continuous_subtypeVal.comp continuous_fst)).smul continuous_snd
     map_zero_left x := by simp [zeroMap, pointMap]
     map_one_left x := by simp }
   have hH (t : unitInterval) (g : G) (x : V) : H (t, g • x) = g • H (t, x) :=
@@ -122,7 +122,7 @@ private theorem exists_trivial_boundary_evaluation {X : Type} [TopologicalSpace 
       (Bundle.Trivial V (Fin n → ℂ))) (q : C(X, (a.controlᶜ : Set V))) :
     ∃ j : Iso (Bundle.Trivial X (Fin m → ℂ)) (Bundle.Trivial X (Fin n → ℂ)),
       ∀ x v, j.linearEquiv x v = a.boundary.linearEquiv (q x) v := by
-  let inc : C((a.controlᶜ : Set V), V) := ⟨Subtype.val, continuous_subtype_val⟩
+  let inc : C((a.controlᶜ : Set V), V) := ⟨Subtype.val, continuous_subtypeVal⟩
   let flatten (n : ℕ) :=
     (pullbackCompIso (E := Bundle.Trivial V (Fin n → ℂ)) inc q).trans
       (pullbackTrivialIso (inc.comp q) n)
@@ -141,6 +141,16 @@ private theorem exists_trivial_boundary_evaluation {X : Type} [TopologicalSpace 
   change (flatten n).linearEquiv x
     (a.boundary.linearEquiv (q x) (((flatten m).linearEquiv x).symm v)) = _
   erw [hflat, hinv]
+
+omit [TopologicalSpace G] [FiniteDimensional ℂ V] in
+private theorem normalize_pos_smul (R t : ℝ) (ht : 0 < t) (x : V) (hx : 0 < ‖x‖) :
+    ((R / ‖(t : ℂ) • x‖ : ℝ) : ℂ) • ((t : ℂ) • x) =
+      ((R / ‖x‖ : ℝ) : ℂ) • x := by
+  rw [norm_smul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht, smul_smul,
+    ← Complex.ofReal_mul]
+  have hc : R / (t * ‖x‖) * t = R / ‖x‖ := by
+    field_simp [ht.ne', hx.ne']
+  rw [hc]
 
 -- Transport the original equivariant support class to its two finite zero-fiber representations.
 /-- Every original equivariant class has a zero-controlled radial boundary on two
@@ -189,7 +199,6 @@ theorem exists_equivariant_representation_radial_representative
     dsimp only [R]
     linarith [le_max_left B 0]
   let K₀ : Set V := {0}
-  have hK₀ : IsCompact K₀ := isCompact_singleton
   have hpos (x : (K₀ᶜ : Set V)) : 0 < ‖x.val‖ := by
     apply norm_pos_iff.mpr
     simpa only [K₀, Set.mem_compl_iff, Set.mem_singleton_iff] using x.property
@@ -207,10 +216,10 @@ theorem exists_equivariant_representation_radial_representative
   let q : C((K₀ᶜ : Set V), (a.controlᶜ : Set V)) :=
     ⟨fun x ↦ ⟨r x, hrout x⟩,
       ((Complex.continuous_ofReal.comp
-        (continuous_const.div (continuous_norm.comp continuous_subtype_val)
-          (fun x ↦ ne_of_gt (hpos x)))).smul continuous_subtype_val).subtype_mk _⟩
+        (continuous_const.div (continuous_norm.comp continuous_subtypeVal)
+          (fun x ↦ ne_of_gt (hpos x)))).smul continuous_subtypeVal).subtype_mk _⟩
   obtain ⟨d₀, hd₀⟩ := exists_trivial_boundary_evaluation a q
-  let inc₀ : C((K₀ᶜ : Set V), V) := ⟨Subtype.val, continuous_subtype_val⟩
+  let inc₀ : C((K₀ᶜ : Set V), V) := ⟨Subtype.val, continuous_subtypeVal⟩
   let d : RelativeTriple E.Fiber F.Fiber K₀ᶜ :=
     (pullbackTrivialIso inc₀ ρ.dimension).trans
       (d₀.trans (pullbackTrivialIso inc₀ τ.dimension).symm)
@@ -222,7 +231,7 @@ theorem exists_equivariant_representation_radial_representative
         (d₀.linearEquiv x ((pullbackTrivialIso inc₀ ρ.dimension).linearEquiv x v))) = _
     erw [LinearEquiv.apply_symm_apply, pullbackTrivialIso_apply, hd₀,
       pullbackTrivialIso_apply]
-  let b : CompactSupportTriple E.Fiber F.Fiber := ⟨K₀, hK₀, d⟩
+  let b : CompactSupportTriple E.Fiber F.Fiber := ⟨K₀, isCompact_singleton, d⟩
   have hb : b.IsEquivariant ρE ρF := by
     refine ⟨hKInv, ?_⟩
     intro g x v
@@ -242,17 +251,8 @@ theorem exists_equivariant_representation_radial_representative
       (hx : x ∈ b.controlᶜ) (htx : (t : ℂ) • x ∈ b.controlᶜ) :
       b.boundary.linearEquiv ⟨(t : ℂ) • x, htx⟩ =
         b.boundary.linearEquiv ⟨x, hx⟩ := by
-    have hnt : ‖(t : ℂ) • x‖ = t * ‖x‖ := by
-      rw [norm_smul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht]
-    have hq : q ⟨(t : ℂ) • x, htx⟩ = q ⟨x, hx⟩ := by
-      apply Subtype.ext
-      change ((R / ‖(t : ℂ) • x‖ : ℝ) : ℂ) • ((t : ℂ) • x) =
-        ((R / ‖x‖ : ℝ) : ℂ) • x
-      rw [hnt, smul_smul, ← Complex.ofReal_mul]
-      have hc : R / (t * ‖x‖) * t = R / ‖x‖ := by
-        have hxpos := hpos ⟨x, hx⟩
-        field_simp [ne_of_gt ht, ne_of_gt hxpos]
-      rw [hc]
+    have hq : q ⟨(t : ℂ) • x, htx⟩ = q ⟨x, hx⟩ :=
+      Subtype.ext (normalize_pos_smul R t ht x (hpos ⟨x, hx⟩))
     apply LinearEquiv.ext
     intro v
     change d.linearEquiv ⟨(t : ℂ) • x, htx⟩ v = d.linearEquiv ⟨x, hx⟩ v
@@ -275,18 +275,16 @@ theorem exists_equivariant_representation_radial_representative
   let c (p : unitInterval × (Dᶜ : Set V)) : ℝ :=
     (1 - (p.1 : ℝ)) + (p.1 : ℝ) * R / ‖p.2.val‖
   have hc : Continuous c :=
-    (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).add
-      (((continuous_subtype_val.comp continuous_fst).mul continuous_const).div
-        ((continuous_norm.comp continuous_subtype_val).comp continuous_snd)
+    (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).add
+      (((continuous_subtypeVal.comp continuous_fst).mul continuous_const).div
+        ((continuous_norm.comp continuous_subtypeVal).comp continuous_snd)
         (fun p ↦ ne_of_gt (hR.trans (hlarge p.2))))
   have hcpos (p : unitInterval × (Dᶜ : Set V)) : 0 < c p := by
     dsimp only [c]
     have hp := hR.trans (hlarge p.2)
-    by_cases ht : (p.1 : ℝ) = 1
-    · simp only [ht, sub_self, one_mul, zero_add]
-      exact div_pos hR hp
-    · have hlt : (p.1 : ℝ) < 1 := lt_of_le_of_ne p.1.property.2 ht
-      exact add_pos_of_pos_of_nonneg (sub_pos.mpr hlt)
+    rcases eq_or_lt_of_le p.1.property.2 with ht | ht
+    · simpa only [ht, sub_self, one_mul, zero_add] using div_pos hR hp
+    · exact add_pos_of_pos_of_nonneg (sub_pos.mpr ht)
         (div_nonneg (mul_nonneg p.1.property.1 hR.le) hp.le)
   have hcout (p : unitInterval × (Dᶜ : Set V)) : (c p : ℂ) • p.2.val ∈ a.controlᶜ := by
     intro hp
@@ -299,9 +297,9 @@ theorem exists_equivariant_representation_radial_representative
   let Q : C(unitInterval × (Dᶜ : Set V), (a.controlᶜ : Set V)) :=
     ⟨fun p ↦ ⟨(c p : ℂ) • p.2.val, hcout p⟩,
       ((Complex.continuous_ofReal.comp hc).smul
-        (continuous_subtype_val.comp continuous_snd)).subtype_mk _⟩
+        (continuous_subtypeVal.comp continuous_snd)).subtype_mk _⟩
   obtain ⟨j₀, hj₀⟩ := exists_trivial_boundary_evaluation a Q
-  let incD : C((Dᶜ : Set V), V) := ⟨Subtype.val, continuous_subtype_val⟩
+  let incD : C((Dᶜ : Set V), V) := ⟨Subtype.val, continuous_subtypeVal⟩
   let pr : C(unitInterval × (Dᶜ : Set V), (Dᶜ : Set V)) := ⟨Prod.snd, continuous_snd⟩
   let flatten (n : ℕ) :=
     (pullbackCompIso (E := Bundle.Trivial V (Fin n → ℂ)) incD pr).trans

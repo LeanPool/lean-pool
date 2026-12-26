@@ -49,6 +49,17 @@ variable {E F W : Type*}
 local notation "V" => NormalModel E F
 local notation "ν" => NormalBundle 𝓘(ℝ, E) 𝓘(ℝ, F) f
 
+private theorem fderiv_on_vertical_slice
+    {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    {g : X × Y → Z} {A : X × Y →L[ℝ] Z} {D : Y →L[ℝ] Z} {x : X} {y : Y}
+    (hA : HasFDerivAt g A (x, y)) (hD : HasFDerivAt (fun w ↦ g (x, w)) D y) (v : Y) :
+    A (0, v) = D v := by
+  have hd : HasFDerivAt (fun w ↦ g (x, w)) (A.comp (ContinuousLinearMap.inr ℝ X Y)) y := by
+    simpa only [Function.comp_def] using!
+      HasFDerivAt.comp y hA (hasFDerivAt_prodMk_right (𝕜 := ℝ) x y)
+  exact congrArg (fun J : Y →L[ℝ] Z ↦ J v) (hd.unique hD)
+
 -- The fixed native bundle and ambient charts remain visible throughout the chain rule.
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
 /-- An exact overlap with the same quotient derivative has identity vertical derivative. -/
@@ -116,7 +127,7 @@ theorem fderiv_snd_eq_id_of_normalized_bundleReference
     rw [t.symm_apply_eq_mk_continuousLinearEquivAt_symm (R := ℝ) _ hu, map_zero]
   let τ : TotalSpace W R → N := T.totalMap f hf ∘ Q
   have hτs : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, W)) 𝓘(ℝ, F) ∞ τ :=
-    (contMDiff_subtype_val.comp T.diffeomorph.contMDiff).comp Q.contMDiff
+    (contMDiff_subtypeVal.comp T.diffeomorph.contMDiff).comp Q.contMDiff
   have hτzero (y : M) : τ ⟨y, 0⟩ = f y := by
     change T.totalMap f hf (Q ⟨y, 0⟩) = f y
     rw [hQ, map_zero]
@@ -157,7 +168,7 @@ theorem fderiv_snd_eq_id_of_normalized_bundleReference
   let eN := tN.continuousLinearEquivAt ℝ x hxN
   let b : V → N := fun w ↦ T.totalMap f hf ⟨x, eN.symm w⟩
   have hb : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, F) ∞ b := by
-    apply (contMDiff_subtype_val.comp T.diffeomorph.contMDiff).comp
+    apply (contMDiff_subtypeVal.comp T.diffeomorph.contMDiff).comp
     intro w
     rw [tN.contMDiffAt_iff (tN.mem_source.mpr hxN)]
     refine ⟨contMDiffAt_const, ?_⟩
@@ -183,16 +194,11 @@ theorem fderiv_snd_eq_id_of_normalized_bundleReference
       change ψ (T.totalMap f hf ⟨x, L x (e.symm u)⟩) =
         ψ (T.totalMap f hf ⟨x, eN.symm (eN (L x (e.symm u)))⟩)
       rw [eN.symm_apply_apply]
-    have hd : HasFDerivAt (fun u : W ↦ τc (a, u))
-        (A.comp (ContinuousLinearMap.inr ℝ E W)) 0 := by
-      simpa only [Function.comp_def] using!
-        HasFDerivAt.comp 0 hA (hasFDerivAt_prodMk_right (𝕜 := ℝ) a (0 : W))
     have hdK : HasFDerivAt ((ψ ∘ b) ∘ K) (D.comp K) 0 := by
       apply HasFDerivAt.comp 0
       · simpa only [map_zero] using hD
       · exact K.hasFDerivAt
-    rw [heq] at hd
-    exact congrArg (fun J : W →L[ℝ] F ↦ J w) (hd.unique hdK)
+    exact fderiv_on_vertical_slice hA (heq ▸ hdK) w
   have hquotient (v : E × W) : q (A v) = L x (e.symm v.2) := by
     have hsplit : A v = A (v.1, 0) + A (0, v.2) := by
       rw [← map_add]
@@ -241,10 +247,7 @@ theorem fderiv_snd_eq_id_of_normalized_bundleReference
     change Ψv 0 = f x at hΨ₀
     simpa only [writtenInExtChartAt, hΨ₀, mfld_simps, hasFDerivWithinAt_univ] using! h
   have hDΨv (w : W) : DΨ (0, w) = Dv w := by
-    have hd : HasFDerivAt (ψ ∘ Ψv) (DΨ.comp (ContinuousLinearMap.inr ℝ E W)) 0 := by
-      simpa only [Ψv, Function.comp_def] using!
-        HasFDerivAt.comp 0 hDΨ (hasFDerivAt_prodMk_right (𝕜 := ℝ) a (0 : W))
-    exact congrArg (fun J : W →L[ℝ] F ↦ J w) (hd.unique hDv)
+    exact fderiv_on_vertical_slice hDΨ hDv w
   have hDCnormal (w : W) : (DC (0, w)).2 = w := by
     apply e.symm.injective
     apply (L x).injective

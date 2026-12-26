@@ -81,12 +81,12 @@ private theorem contMDiffOn_exterior_frame_matrix
   -- The finite standard basis reconstructs the very same continuous linear operator.
   have hsum : ContMDiffOn I 𝓘(ℝ, F →L[ℂ] F) ∞
       (fun y : V ↦ ∑ j : Fin E.rank,
-        ContinuousLinearMap.smulRightL ℂ F F (PiLp.proj 2 (fun _ : Fin E.rank ↦ ℂ) j)
+        ContinuousLinearMap.smulRightL ℂ ℂ ℂ F F (PiLp.proj 2 (fun _ : Fin E.rank ↦ ℂ) j)
           (τ y (d₀.symmL ℂ y.val (EuclideanSpace.single j 1))))
       ((Subtype.val : V → U) ⁻¹' d₀.baseSet) := by
     apply contMDiffOn_finsetSum
     intro j _
-    let C := (ContinuousLinearMap.smulRightL ℂ F F
+    let C := (ContinuousLinearMap.smulRightL ℂ ℂ ℂ F F
       (PiLp.proj 2 (fun _ : Fin E.rank ↦ ℂ) j)).restrictScalars ℝ
     exact C.contMDiff.comp_contMDiffOn (hcolumn j)
   apply hsum.congr
@@ -107,7 +107,7 @@ private theorem contMDiffOn_of_open_subtype {Y : Type*} [NormedAddCommGroup Y]
   intro x hx
   let x' : U := ⟨x, hSU hx⟩
   have hx' : x' ∈ (Subtype.val : U → M) ⁻¹' S := hx
-  have hsmooth := hf.contMDiffAt ((hS.preimage continuous_subtype_val).mem_nhds hx')
+  have hsmooth := hf.contMDiffAt ((hS.preimage continuous_subtypeVal).mem_nhds hx')
   exact ((contMDiffAt_subtype_iff (U := U) (x := x')).mp hsmooth).contMDiffWithinAt
 
 omit hM hT in
@@ -157,7 +157,7 @@ private theorem isSmoothBundleMap_of_core_frame {r : ℕ} {ι : Type*}
   have hm : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       𝓘(ℝ, Model →L[ℂ] Model) ∞ (fun x : W ↦ Z.coordChange j j₀ x.val)
       ((Subtype.val : W → M) ⁻¹' Z.baseSet j) :=
-    (hsmooth j j₀).comp contMDiff_subtype_val.contMDiffOn
+    (hsmooth j j₀).comp contMDiff_subtypeVal.contMDiffOn
       (fun x hx ↦ ⟨hx, hW x.property⟩)
   have hcol := ((ContinuousLinearMap.apply ℂ Model
     (EuclideanSpace.single col (1 : ℂ))).restrictScalars ℝ).contMDiff.comp_contMDiffOn hm
@@ -176,6 +176,39 @@ private theorem isSmoothBundleMap_of_core_frame {r : ℕ} {ι : Type*}
     rfl
   rw [hpull]
   exact hcoordinate j x hx (EuclideanSpace.single col 1)
+
+section
+
+variable {ι F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    (O : ι → Set M) (φ : ∀ i x, x ∈ O i → F ≃ₗ[ℂ] F)
+
+open scoped Classical in
+private def exteriorTransition (i j : ι) (x : M) : F →L[ℂ] F :=
+  if hx : x ∈ O i ∩ O j then
+    ((φ i x hx.1).symm.trans (φ j x hx.2)).toLinearMap.toContinuousLinearMap
+  else 0
+
+omit hM hT [TopologicalSpace M] in
+private theorem exteriorTransition_apply (i j : ι) (x : M) (hx : x ∈ O i ∩ O j) (v : F) :
+    exteriorTransition O φ i j x v = φ j x hx.2 ((φ i x hx.1).symm v) := by
+  unfold exteriorTransition
+  rw [dite_eq_left hx]
+  rfl
+
+omit hM hT [TopologicalSpace M] in
+private theorem exteriorTransition_self (i : ι) (x : M) (hx : x ∈ O i) (v : F) :
+    exteriorTransition O φ i i x v = v := by
+  rw [exteriorTransition_apply O φ i i x ⟨hx, hx⟩, LinearEquiv.apply_symm_apply]
+
+omit hM hT [TopologicalSpace M] in
+private theorem exteriorTransition_comp (i j k : ι) (x : M) (hx : x ∈ O i ∩ O j ∩ O k)
+    (v : F) : exteriorTransition O φ j k x (exteriorTransition O φ i j x v) =
+      exteriorTransition O φ i k x v := by
+  rw [exteriorTransition_apply O φ j k x ⟨hx.1.2, hx.2⟩,
+    exteriorTransition_apply O φ i j x hx.1,
+    exteriorTransition_apply O φ i k x ⟨hx.1.1, hx.2⟩, LinearEquiv.symm_apply_apply]
+
+end
 
 omit hM hT [TopologicalSpace M] in
 private theorem exterior_transition_reverse {ι F : Type*}
@@ -249,7 +282,7 @@ private theorem contMDiffOn_exterior_frame_extension
   let x' : V := ⟨x, hx.2⟩
   have hxd : x' ∈ (Subtype.val : V → U) ⁻¹' d₀.baseSet := hx.1
   have hm := (contMDiffOn_exterior_frame_matrix E τ hτ d₀).contMDiffAt
-    ((d₀.open_baseSet.preimage continuous_subtype_val).mem_nhds hxd)
+    ((d₀.open_baseSet.preimage continuous_subtypeVal).mem_nhds hxd)
   have hlocal := hm.congr_of_eventuallyEq (Filter.Eventually.of_forall hT)
   exact ((contMDiffAt_subtype_iff (U := V) (x := x')).mp hlocal).contMDiffWithinAt
 
@@ -258,7 +291,7 @@ theorem exists_smoothBundle_extension_of_exterior_trivialization
     (U : Opens M) (K : Set M) (hK : IsCompact K) (hKU : K ⊆ (U : Set M))
     (E : SmoothFiniteComplexBundle (n := n) U) :
     let V : Opens U := ⟨(Subtype.val : U → M) ⁻¹' Kᶜ,
-      hK.isClosed.isOpen_compl.preimage continuous_subtype_val⟩
+      hK.isClosed.isOpen_compl.preimage continuous_subtypeVal⟩
     let W : Opens M := ⟨Kᶜ, hK.isClosed.isOpen_compl⟩
     ∀ τ : ∀ x : V, E.Fiber x.val ≃ₗ[ℂ] EuclideanSpace ℂ (Fin E.rank),
       IsSmoothBundleMap (n := n) (r := E.rank) (q := E.rank) (M := V)
@@ -293,7 +326,7 @@ theorem exists_smoothBundle_extension_of_exterior_trivialization
   this fixed-rank bundle and exterior frame are given. -/
   classical
   let V : Opens U := ⟨(Subtype.val : U → M) ⁻¹' Kᶜ,
-    hK.isClosed.isOpen_compl.preimage continuous_subtype_val⟩
+    hK.isClosed.isOpen_compl.preimage continuous_subtypeVal⟩
   let W : Opens M := ⟨Kᶜ, hK.isClosed.isOpen_compl⟩
   dsimp only
   intro τ hτ
@@ -306,7 +339,7 @@ theorem exists_smoothBundle_extension_of_exterior_trivialization
   have hOopen (i : Option U) : IsOpen (O i) := by
     cases i with
     | none => exact hK.isClosed.isOpen_compl
-    | some u => exact U.isOpen.isOpenMap_subtype_val _ (d u).open_baseSet
+    | some u => exact U.isOpen.isOpenMap_subtypeVal _ (d u).open_baseSet
   have hOinside (u : U) (x : M) : x ∈ O (some u) ↔
       ∃ hx : x ∈ U, (⟨x, hx⟩ : U) ∈ (d u).baseSet := by
     constructor
@@ -330,28 +363,15 @@ theorem exists_smoothBundle_extension_of_exterior_trivialization
     · cases i with
       | none => exact LinearEquiv.refl ℂ Model
       | some u => exact False.elim (hxU ((hOinside u x).mp hx).choose)
-  let a (i j : Option U) (x : M) : Model →L[ℂ] Model :=
-    if hx : x ∈ O i ∩ O j then
-      ((φ i x hx.1).symm.trans (φ j x hx.2)).toLinearMap.toContinuousLinearMap
-    else 0
-  have ha (i j : Option U) (x : M) (hx : x ∈ O i ∩ O j) (v : Model) :
-      a i j x v = φ j x hx.2 ((φ i x hx.1).symm v) := by
-    dsimp only [a]
-    rw [dite_eq_left hx]
-    rfl
-  have haSelf (i : Option U) (x : M) (hx : x ∈ O i) (v : Model) :
-      a i i x v = v := by
-    rw [ha i i x ⟨hx, hx⟩, LinearEquiv.apply_symm_apply]
-  have haComp (i j k : Option U) (x : M) (hx : x ∈ O i ∩ O j ∩ O k)
-      (v : Model) : a j k x (a i j x v) = a i k x v := by
-    rw [ha j k x ⟨hx.1.2, hx.2⟩, ha i j x hx.1, ha i k x ⟨hx.1.1, hx.2⟩]
-    rw [LinearEquiv.symm_apply_apply]
+  let a := exteriorTransition O φ
+  have ha := exteriorTransition_apply O φ
+  have haSelf := exteriorTransition_self O φ
+  have haComp := exteriorTransition_comp O φ
   have hφSome (u x : U) (hx : x.val ∈ O (some u)) :
       φ (some u) x.val hx = (R x).symm.trans
         ((d u).linearEquivAt ℂ x ((hOinside u x.val).mp hx).choose_spec) := by
     simp only [φ, dite_eq_left x.property]
-  have hφNone (x : V) :
-      φ none x.val.val x.property = (R x.val).symm.trans (τ x) := by
+  have hφNone (x : V) : φ none x.val.val x.property = (R x.val).symm.trans (τ x) := by
     simp only [φ, dite_eq_left x.val.property]
     rfl
   let T (d₀ : Trivialization Model (π Model E.Fiber)) [MemTrivializationAtlas d₀]
@@ -435,21 +455,14 @@ theorem exists_smoothBundle_extension_of_exterior_trivialization
       coordChange_self := haSelf
       continuousOn_coordChange := fun i j ↦ (contMDiffOn_iff.mp (hAsmooth i j)).1
       coordChange_comp := haComp }
-  let : ∀ x, NormedAddCommGroup (Z.Fiber x) := fun _ ↦
-    inferInstanceAs (NormedAddCommGroup Model)
-  let : ∀ x, NormedSpace ℂ (Z.Fiber x) := fun _ ↦
-    inferInstanceAs (NormedSpace ℂ Model)
+  let : ∀ x, NormedAddCommGroup (Z.Fiber x) := fun _ ↦ inferInstanceAs (NormedAddCommGroup Model)
+  let : ∀ x, NormedSpace ℂ (Z.Fiber x) := fun _ ↦ inferInstanceAs (NormedSpace ℂ Model)
   let : IsSmoothComplexBundle (n := n) (r := E.rank) Z.Fiber := by
     constructor
     rintro _ _ ⟨i, rfl⟩ ⟨j, rfl⟩
-    apply (hAsmooth i j).congr
-    intro x hx
-    apply ContinuousLinearMap.ext
-    intro v
-    exact Z.localTriv_coordChange_eq i j hx v
-  let G : SmoothFiniteComplexBundle (n := n) M :=
-    { rank := E.rank
-      Fiber := Z.Fiber }
+    exact (hAsmooth i j).congr
+      (fun x hx ↦ ContinuousLinearMap.ext (Z.localTriv_coordChange_eq i j hx))
+  let G : SmoothFiniteComplexBundle (n := n) M := { rank := E.rank, Fiber := Z.Fiber }
   -- Each native core chart and inverse are the specified frame, after cancellation of R.
   have htriv (j : Option U) (x : M) (hx : x ∈ O j) (v : Model) :
       ((Z.localTriv j) ⟨x, v⟩).2 = φ j x hx v := by

@@ -64,8 +64,8 @@ private theorem exists_associatedBundlePullback_totalHomeomorph
         ((he z.val.2).trans z.property.symm) (e z.val.2).snd
   have hcontinuous : Continuous m := by
     rw [hj.isEmbedding.isInducing.continuous_iff]
-    exact (continuous_subtype_val.fst.prodMk
-      (e.continuous.comp continuous_subtype_val.snd)).congr (fun z ↦ (hm z).symm)
+    exact (continuous_subtypeVal.fst.prodMk
+      (e.continuous.comp continuous_subtypeVal.snd)).congr (fun z ↦ (hm z).symm)
   have hcomp : IsEmbedding (j ∘ m) := by
     have h := ((Homeomorph.refl X).prodCongr e).isEmbedding.comp
       (IsEmbedding.subtypeVal (p := fun z : X × AssociatedBundle G P Y ↦

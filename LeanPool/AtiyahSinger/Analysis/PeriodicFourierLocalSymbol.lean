@@ -66,8 +66,8 @@ theorem fourierPeriodization_eq (φ : 𝓢(ℝ, ℂ)) (x ξ : ℝ) :
     simpa only [Fourier.fourierIntegral_def, Function.comp_apply,
       Circle.smul_def, smul_eq_mul] using hs
   have hP := h.tsum_eq_tsum_fourier 0
-  have hzero (n : ℤ) : _root_.fourier n ((0 : ℝ) : UnitAddCircle) = 1 :=
-    fourier_eval_zero n
+  have hzero (n : ℤ) : AddCircle.fourier n ((0 : ℝ) : UnitAddCircle) = 1 :=
+    AddCircle.fourier_eval_zero n
   simpa only [zero_add, hval, htransform, hzero,
     mul_one, add_comm x] using hP.symm
 

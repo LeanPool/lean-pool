@@ -319,42 +319,32 @@ theorem exists_cotangentSplitHomeomorph
   let Y := TotalSpace ((F →L[ℝ] ℝ) × (V →L[ℝ] ℝ)) (B ×ᵇ W)
   let K := VerticalTangentFiber 𝓘(ℝ, E) 𝓘(ℝ, F) f
   let T := ((f : M → N) *ᵖ (TangentSpace 𝓘(ℝ, F)))
-  let (x : M) : AddCommGroup (B x) := by
-    change AddCommGroup (TangentSpace 𝓘(ℝ, F) (f x) →L[ℝ] ℝ)
-    infer_instance
-  let pullbackModule : ∀ x : M, Module ℝ (B x) := fun x ↦ by
-    change Module ℝ (TangentSpace 𝓘(ℝ, F) (f x) →L[ℝ] ℝ)
-    infer_instance
-  let (x : M) : IsTopologicalAddGroup (B x) := by
-    change IsTopologicalAddGroup (TangentSpace 𝓘(ℝ, F) (f x) →L[ℝ] ℝ)
-    infer_instance
-  let (x : M) : ContinuousSMul ℝ (B x) := by
-    change ContinuousSMul ℝ (TangentSpace 𝓘(ℝ, F) (f x) →L[ℝ] ℝ)
-    infer_instance
-  let (x : M) : T2Space (B x) := by
-    change T2Space (TangentSpace 𝓘(ℝ, F) (f x) →L[ℝ] ℝ)
-    infer_instance
-  let (x : M) : @FiniteDimensional ℝ (B x) _ _ (pullbackModule x) := by
-    change FiniteDimensional ℝ (TangentSpace 𝓘(ℝ, F) (f x) →L[ℝ] ℝ)
-    infer_instance
+  let (x : M) : AddCommGroup (B x) :=
+    inferInstanceAs (AddCommGroup (TangentSpace 𝓘(ℝ, F) (f x) →L[ℝ] ℝ))
+  let pullbackModule : ∀ x : M, Module ℝ (B x) :=
+    fun x ↦ inferInstanceAs (Module ℝ (TangentSpace 𝓘(ℝ, F) (f x) →L[ℝ] ℝ))
+  let (x : M) : IsTopologicalAddGroup (B x) :=
+    inferInstanceAs (IsTopologicalAddGroup (TangentSpace 𝓘(ℝ, F) (f x) →L[ℝ] ℝ))
+  let (x : M) : ContinuousSMul ℝ (B x) :=
+    inferInstanceAs (ContinuousSMul ℝ (TangentSpace 𝓘(ℝ, F) (f x) →L[ℝ] ℝ))
+  let (x : M) : T2Space (B x) :=
+    inferInstanceAs (T2Space (TangentSpace 𝓘(ℝ, F) (f x) →L[ℝ] ℝ))
+  let (x : M) : @FiniteDimensional ℝ (B x) _ _ (pullbackModule x) :=
+    inferInstanceAs (FiniteDimensional ℝ (TangentSpace 𝓘(ℝ, F) (f x) →L[ℝ] ℝ))
   let := pullbackModule
   let productModule (x : M) : Module ℝ ((B ×ᵇ W) x) :=
     @Prod.instModule ℝ (B x) (W x) _ _ _ (pullbackModule x) inferInstance
-  let vectorB : VectorBundle ℝ (F →L[ℝ] ℝ) B :=
-    VectorBundle.pullback ℝ (F := F →L[ℝ] ℝ) f
-  let := vectorB
+  let : VectorBundle ℝ (F →L[ℝ] ℝ) B := VectorBundle.pullback ℝ (F := F →L[ℝ] ℝ) f
   let vectorProduct : VectorBundle ℝ ((F →L[ℝ] ℝ) × (V →L[ℝ] ℝ)) (B ×ᵇ W) :=
     VectorBundle.prod ℝ (F →L[ℝ] ℝ) B (V →L[ℝ] ℝ) W
-  let smoothB : ContMDiffVectorBundle ∞ (F →L[ℝ] ℝ) B 𝓘(ℝ, E) :=
+  let : ContMDiffVectorBundle ∞ (F →L[ℝ] ℝ) B 𝓘(ℝ, E) :=
     ContMDiffVectorBundle.pullback (F →L[ℝ] ℝ)
       (fun y ↦ TangentSpace 𝓘(ℝ, F) y →L[ℝ] ℝ) 𝓘(ℝ, E) f
-  let := smoothB
   let smoothProduct : ContMDiffVectorBundle ∞ ((F →L[ℝ] ℝ) × (V →L[ℝ] ℝ))
       (B ×ᵇ W) 𝓘(ℝ, E) :=
     Bundle.Prod.contMDiffVectorBundle (F →L[ℝ] ℝ) B (V →L[ℝ] ℝ) W
-  let productContinuousSMul (x : M) : ContinuousSMul ℝ ((B ×ᵇ W) x) := by
-    change ContinuousSMul ℝ ((TangentSpace 𝓘(ℝ, F) (f x) →L[ℝ] ℝ) × W x)
-    infer_instance
+  let productContinuousSMul (x : M) : ContinuousSMul ℝ ((B ×ᵇ W) x) :=
+    inferInstanceAs (ContinuousSMul ℝ ((TangentSpace 𝓘(ℝ, F) (f x) →L[ℝ] ℝ) × W x))
   let IX := 𝓘(ℝ, E).prod 𝓘(ℝ, E →L[ℝ] ℝ)
   let IY := 𝓘(ℝ, E).prod 𝓘(ℝ, (F →L[ℝ] ℝ) × (V →L[ℝ] ℝ))
   let : ChartedSpace (E × (E →L[ℝ] ℝ)) X :=
@@ -471,8 +461,7 @@ theorem exists_cotangentSplitHomeomorph
     intro ξ
     ext w
     change ξ (S.lift x (D x w)) + ξ (w - S.lift x (D x w)) = ξ w
-    rw [map_sub]
-    ring
+    rw [map_sub, add_sub_cancel]
   have hright (x : M) : Function.RightInverse (b x) (a x) := by
     intro v
     apply Prod.ext
@@ -480,18 +469,17 @@ theorem exists_cotangentSplitHomeomorph
       intro w
       change (show F →L[ℝ] ℝ from v.1) (D x (S.lift x w)) +
         v.2 (P x (S.lift x w)) = (show F →L[ℝ] ℝ from v.1) w
-      have hp : P x (S.lift x w) = 0 := by
-        apply Subtype.ext
-        change S.lift x w - S.lift x (D x (S.lift x w)) = 0
-        rw [S.right_inv x, sub_self]
+      have hp : P x (S.lift x w) = 0 :=
+        Subtype.ext (by change S.lift x w - S.lift x (D x (S.lift x w)) = 0
+                        rw [S.right_inv x, sub_self])
       rw [S.right_inv x, hp, map_zero, add_zero]
     · ext w
       change (show F →L[ℝ] ℝ from v.1) (D x w.val) + v.2 (P x w.val) = v.2 w
-      have hp : P x w.val = w := by
-        apply Subtype.ext
-        change w.val - S.lift x (D x w.val) = w.val
-        rw [show D x w.val = 0 from w.property, map_zero, sub_zero]
-      erw [show D x w.val = 0 from w.property, map_zero, zero_add, hp]
+      have hker : D x w.val = 0 := w.property
+      have hp : P x w.val = w :=
+        Subtype.ext (by change w.val - S.lift x (D x w.val) = w.val
+                        rw [hker, map_zero, sub_zero])
+      erw [hker, map_zero, zero_add, hp]
   -- A smooth bijective bundle map has a smooth inverse in these same finite-rank frames.
   have hbackward : ContMDiff IY IX ∞
       (fun z : Y ↦ (⟨z.proj, b z.proj z.snd⟩ : X)) := by
@@ -583,9 +571,7 @@ theorem exists_cotangentSplit_cylinder
   let := pullbackModule
   let productModule (x : M) : Module ℝ ((B ×ᵇ W) x) :=
     @Prod.instModule ℝ (B x) (W x) _ _ _ (pullbackModule x) inferInstance
-  let vectorB : VectorBundle ℝ (F →L[ℝ] ℝ) B :=
-    VectorBundle.pullback ℝ (F := F →L[ℝ] ℝ) f
-  let := vectorB
+  let : VectorBundle ℝ (F →L[ℝ] ℝ) B := VectorBundle.pullback ℝ (F := F →L[ℝ] ℝ) f
   let vectorProduct : VectorBundle ℝ ((F →L[ℝ] ℝ) × (V →L[ℝ] ℝ)) (B ×ᵇ W) :=
     VectorBundle.prod ℝ (F →L[ℝ] ℝ) B (V →L[ℝ] ℝ) W
   -- Stage 1: the inverse formula is determined by the original differential and lift.

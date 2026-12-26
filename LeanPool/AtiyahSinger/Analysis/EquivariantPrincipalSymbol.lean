@@ -14,6 +14,8 @@ public import LeanPool.AtiyahSinger.Analysis.PseudodifferentialRefinement
 public import LeanPool.AtiyahSinger.Geometry.EquivariantCotangentAction
 public import Mathlib.Topology.VectorBundle.FiniteDimensional
 
+import LeanPool.AtiyahSinger.Analysis.CompactLocalSymbolCalculus
+
 /-!
 # The geometric action on the original principal-symbol quotient
 
@@ -148,12 +150,12 @@ private theorem contDiffOn_equivariantFrameMap
       simp only [L, ContinuousLinearMap.comp_apply, LinearMap.coe_toContinuousLinearMap']
       exact f.continuousLinearMapAt_apply_of_mem ℂ (hf y hy) _)
   have hsum : ContDiffOn ℝ ∞ (fun y ↦ ∑ j : Fin r,
-      ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin r))
+      ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin r))
         (EuclideanSpace ℂ (Fin r)) (PiLp.proj (𝕜 := ℂ) 2 (fun _ : Fin r ↦ ℂ) j)
         (L y (EuclideanSpace.single j 1))) U := by
     apply ContDiffOn.sum
     intro j _
-    let R := ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin r))
+    let R := ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin r))
       (EuclideanSpace ℂ (Fin r)) (PiLp.proj (𝕜 := ℂ) 2 (fun _ : Fin r ↦ ℂ) j)
     exact (R.restrictScalars ℝ).contDiff.comp_contDiffOn (hcol j)
   apply hsum.congr
@@ -164,6 +166,30 @@ private theorem contDiffOn_equivariantFrameMap
   have h := congrArg (L y) ((EuclideanSpace.basisFun (Fin r) ℂ).sum_repr v)
   simpa [map_sum, map_smul, EuclideanSpace.basisFun_apply,
     EuclideanSpace.basisFun_repr] using h.symm
+
+private theorem contDiffOn_chart_diffeomorph_chart
+    {dimension : ℕ} {Base : Type*} [TopologicalSpace Base]
+    [ChartedSpace (EuclideanSpace ℝ (Fin dimension)) Base]
+    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin dimension)) ∞ Base]
+    (D : Base ≃ₘ⟮𝓘(ℝ, EuclideanSpace ℝ (Fin dimension)),
+      𝓘(ℝ, EuclideanSpace ℝ (Fin dimension))⟯ Base)
+    {c d : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin dimension))}
+    (hc : c ∈ atlas (EuclideanSpace ℝ (Fin dimension)) Base)
+    (hd : d ∈ atlas (EuclideanSpace ℝ (Fin dimension)) Base) :
+    let t := c.symm.trans (D.toHomeomorph.toOpenPartialHomeomorph.trans d)
+    ContDiffOn ℝ ∞ t t.source ∧ ContDiffOn ℝ ∞ t.symm t.target := by
+  intro t
+  have hcM := subset_maximalAtlas (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin dimension))) (n := ∞) hc
+  have hdM := subset_maximalAtlas (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin dimension))) (n := ∞) hd
+  constructor
+  · intro y hy
+    have hchart := contMDiffAt_symm_of_mem_maximalAtlas hcM hy.1
+    have hmove := D.contMDiffAt.comp y hchart
+    exact ((contMDiffAt_of_mem_maximalAtlas hdM hy.2.2).comp y hmove).contDiffAt.contDiffWithinAt
+  · intro y hy
+    have hchart := contMDiffAt_symm_of_mem_maximalAtlas hdM hy.1.1
+    have hmove := D.symm.contMDiffAt.comp y hchart
+    exact ((contMDiffAt_of_mem_maximalAtlas hcM hy.2).comp y hmove).contDiffAt.contDiffWithinAt
 
 omit hG hE hF in
 include hM hσ hτ in
@@ -235,24 +261,7 @@ theorem exists_local_equivariantGlobalSymbolInChart (g : G)
   let t₀ : OpenPartialHomeomorph X X :=
     c.symm.trans (D.toHomeomorph.toOpenPartialHomeomorph.trans d)
   let t := t₀.restrOpen S hS
-  have ht₀ : ContDiffOn ℝ ∞ t₀ t₀.source := by
-    intro y hy
-    have hchart : ContMDiffAt I I ∞ c.symm y :=
-      contMDiffAt_symm_of_mem_maximalAtlas hcM hy.1
-    have hmove : ContMDiffAt I I ∞ (fun w : X ↦ D (c.symm w)) y :=
-      D.contMDiffAt.comp y hchart
-    have hcomp : ContMDiffAt I I ∞ (fun w : X ↦ d (D (c.symm w))) y :=
-      (contMDiffAt_of_mem_maximalAtlas hdM hy.2.2).comp y hmove
-    exact hcomp.contDiffAt.contDiffWithinAt
-  have hts₀ : ContDiffOn ℝ ∞ t₀.symm t₀.target := by
-    intro y hy
-    have hchart : ContMDiffAt I I ∞ d.symm y :=
-      contMDiffAt_symm_of_mem_maximalAtlas hdM hy.1.1
-    have hmove : ContMDiffAt I I ∞ (fun w : X ↦ D.symm (d.symm w)) y :=
-      D.symm.contMDiffAt.comp y hchart
-    have hcomp : ContMDiffAt I I ∞ (fun w : X ↦ c (D.symm (d.symm w))) y :=
-      (contMDiffAt_of_mem_maximalAtlas hcM hy.2).comp y hmove
-    exact hcomp.contDiffAt.contDiffWithinAt
+  obtain ⟨ht₀, hts₀⟩ := contDiffOn_chart_diffeomorph_chart D hc hd
   have ht : ContDiffOn ℝ ∞ t t.source := ht₀.mono Set.inter_subset_left
   have hts : ContDiffOn ℝ ∞ t.symm t.target := hts₀.mono Set.inter_subset_left
   have hOldS (y : X) (hy : y ∈ Z) : c (oldBase y) ∈ S := by
@@ -783,6 +792,24 @@ private theorem PseudodifferentialPiece.frame_cotangentSymbol_eq_transport {m : 
         (hactual (A.frame.symmL ℂ (c.symm y) v))
 
 omit hG [SecondCountableTopology M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
+private theorem BundleChartCutoff.frame_extend_apply
+    {c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
+    (A : BundleChartCutoff (r := r) E c) (hc : c ∈ atlas (EuclideanSpace ℝ (Fin n)) M)
+    (u : 𝓢(EuclideanSpace ℝ (Fin n), EuclideanSpace ℂ (Fin r)))
+    (z : EuclideanSpace ℝ (Fin n)) (hz : z ∈ c.target) (hf : c.symm z ∈ A.frame.baseSet) :
+    (A.frame ⟨c.symm z, (A.extend hc u).val (c.symm z)⟩).2 = (A.cutoff z : ℂ) • u z := by
+  let := A.frame_mem_atlas
+  change (A.frame ⟨c.symm z, A.extendedFunction u (c.symm z)⟩).2 = _
+  rw [BundleChartCutoff.extendedFunction,
+    ite_eq_left (c.map_target hz), c.right_inv hz]
+  change (A.frame.linearEquivAt ℂ _ hf)
+    ((A.cutoff z : ℂ) • A.frame.symmL ℂ (c.symm z) (u z)) = _
+  rw [map_smul, A.frame.symmL_apply hf]
+  change (A.cutoff z : ℂ) • (A.frame.linearEquivAt ℂ _ hf)
+    ((A.frame.linearEquivAt ℂ _ hf).symm (u z)) = _
+  rw [LinearEquiv.apply_symm_apply]
+
+omit hG [SecondCountableTopology M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
 private theorem PseudodifferentialPiece.coordinatePushforward_frameChange_apply {m : ℝ}
     (L : PseudodifferentialPiece (n := n) (r := r) (q := q) E F m) (g : G)
     (c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
@@ -852,48 +879,8 @@ private theorem PseudodifferentialPiece.coordinatePushforward_frameChange_apply 
     VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin r)) E x
   let (x : M) : FiniteDimensional ℂ (F x) :=
     VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin q)) F x
-  let X := EuclideanSpace ℝ (Fin n)
-  let I := 𝓘(ℝ, X)
-  let eG := Diffeomorph.smul (M := M) IG I ∞ g
-  let D := L.chart.source ∩ L.input.frame.baseSet ∩ L.output.frame.baseSet
-  let V := symbolChartDomain E F c A.frame B.frame ∩ (fun z ↦ g⁻¹ • c.symm z) ⁻¹' D
-  let K := tsupport L.output.cutoff ∪ tsupport L.input.cutoff
-  let t : OpenPartialHomeomorph X X :=
-    L.chart.symm.trans (eG.toHomeomorph.toOpenPartialHomeomorph.trans c)
-  let CE (x : M) : E x ≃ₗ[ℂ] E (g⁻¹ • x) :=
-    LinearEquiv.ofBijective (σ.linearMap g⁻¹ x) (σ.linearMap_bijective g⁻¹ x)
-  let CF (x : M) : F x ≃ₗ[ℂ] F (g⁻¹ • x) :=
-    LinearEquiv.ofBijective (τ.linearMap g⁻¹ x) (τ.linearMap_bijective g⁻¹ x)
-  let FE (z : X) (hz : z ∈ V) :
-      EuclideanSpace ℂ (Fin r) ≃ₗ[ℂ] EuclideanSpace ℂ (Fin r) :=
-    (((A.frame.linearEquivAt ℂ (c.symm z) hz.1.1.2).symm.trans (CE (c.symm z))).trans
-      (L.input.frame.linearEquivAt ℂ (g⁻¹ • c.symm z) hz.2.1.2))
-  let FF (z : X) (hz : z ∈ V) :
-      EuclideanSpace ℂ (Fin q) ≃ₗ[ℂ] EuclideanSpace ℂ (Fin q) :=
-    (((B.frame.linearEquivAt ℂ (c.symm z) hz.1.2).symm.trans (CF (c.symm z))).trans
-      (L.output.frame.linearEquivAt ℂ (g⁻¹ • c.symm z) hz.2.2))
-  change
-    ∀ (χ : X → ℝ) (hχ : ContDiff ℝ ∞ χ) (hcχ : HasCompactSupport χ)
-      (hχt : tsupport χ ⊆ t.source) (ht : ContDiffOn ℝ ∞ t t.source)
-      (hts : ContDiffOn ℝ ∞ t.symm t.target) (hV : IsOpen V)
-      (hAV : tsupport A.cutoff ⊆ V) (_hKt : K ⊆ t.source) (hVt : V ⊆ t.target)
-      (_hKD : L.chart.symm '' K ⊆ D) (_hχone : K ⊆ interior {z | χ z = 1})
-      (_htargetOne : t '' K ⊆ interior {z | A.cutoff z = 1})
-      (Fout : X → EuclideanSpace ℂ (Fin q) ≃L[ℂ] EuclideanSpace ℂ (Fin q))
-      (Finp : X → EuclideanSpace ℂ (Fin r) ≃L[ℂ] EuclideanSpace ℂ (Fin r))
-      (hFout : ContDiffOn ℝ ∞ (fun z ↦ (Fout z).toContinuousLinearMap) V)
-      (hFinp : ContDiffOn ℝ ∞ (fun z ↦ (Finp z).symm.toContinuousLinearMap) V),
-      (∀ y (hy : y ∈ V), (Fout y).toLinearEquiv = (FF y hy).symm) →
-      (∀ y (hy : y ∈ V), (Finp y).toLinearEquiv.symm = FE y hy) →
-      let P := coordinatePushforward t ht hts χ A.cutoff hχ hcχ hχt
-        A.smooth_cutoff A.compact_support (hAV.trans hVt) L.coordinateOperator
-      let T := frameChangeOperator V hV Fout Finp hFout hFinp
-        A.cutoff A.smooth_cutoff A.compact_support hAV P
-      ∀ (u : 𝓢(X, EuclideanSpace ℂ (Fin r))) z,
-        T u z = B.localize hc (τ.smoothSectionRepresentation IG hτ g
-          (L.toLinearMap (σ.smoothSectionRepresentation IG hσ g⁻¹ (A.extend hc u)))) z
-  intro χ hχ hcχ hχt ht hts hV hAV hKt hVt hKD hχone htargetOne Fout Finp hFout hFinp
-    hFout_eq hFinp_eq P T
+  intro X I eG D V K t CE CF FE FF χ hχ hcχ hχt ht hts hV hAV hKt hVt hKD hχone
+    htargetOne Fout Finp hFout hFinp hFout_eq hFinp_eq P T
   let Tin := matrixMultiplierCLM (cutoffMatrix A.cutoff
     (fun z ↦ (Finp z).symm.toContinuousLinearMap))
     (contDiff_cutoffMatrix V hV _ hFinp A.cutoff A.smooth_cutoff hAV)
@@ -970,17 +957,7 @@ private theorem PseudodifferentialPiece.coordinatePushforward_frameChange_apply 
           rw [hOld]
           exact hKD ⟨w, hwK, rfl⟩
       have hframes := hinputFrame (A.extend hc u) (t w) hwV
-      have hframeExt : (A.frame ⟨c.symm (t w), (A.extend hc u).val (c.symm (t w))⟩).2 =
-          (A.cutoff (t w) : ℂ) • u (t w) := by
-        change (A.frame ⟨c.symm (t w), A.extendedFunction u (c.symm (t w))⟩).2 = _
-        rw [BundleChartCutoff.extendedFunction,
-          ite_eq_left (c.map_target hwV.1.1.1), c.right_inv hwV.1.1.1]
-        change (A.frame.linearEquivAt ℂ _ hwV.1.1.2)
-          ((A.cutoff (t w) : ℂ) • A.frame.symmL ℂ (c.symm (t w)) (u (t w))) = _
-        rw [map_smul, A.frame.symmL_apply hwV.1.1.2]
-        change (A.cutoff (t w) : ℂ) • (A.frame.linearEquivAt ℂ _ hwV.1.1.2)
-          ((A.frame.linearEquivAt ℂ _ hwV.1.1.2).symm (u (t w))) = _
-        rw [LinearEquiv.apply_symm_apply]
+      have hframeExt := A.frame_extend_apply hc u (t w) hwV.1.1.1 hwV.1.1.2
       rw [hframeExt, map_smul, hOld] at hframes
       change (L.input.cutoff w : ℂ) •
           (χ w • (A.cutoff (t w) • (Finp (t w)).symm (u (t w)))) =
@@ -1060,6 +1037,24 @@ private theorem PseudodifferentialPiece.isSymbol_cutoffSymbol_sub_diagonal {m : 
   simpa only [Nat.cast_one, Finset.sum_range_one, amplitudeExpansionTerm_zero,
     cutoffAmplitude, p₀, pdiag, Complex.coe_smul] using h
 
+private theorem contDiffOn_linearEquiv_symm_of_eq
+    {Domain Space : Type*} [NormedAddCommGroup Domain] [NormedSpace ℝ Domain]
+    [NormedAddCommGroup Space] [NormedSpace ℝ Space] [NormedSpace ℂ Space]
+    [IsScalarTower ℝ ℂ Space] [CompleteSpace Space]
+    {V : Set Domain} (hV : IsOpen V) (R : Domain → Space →L[ℂ] Space) (hR : ContDiffOn ℝ ∞ R V)
+    (F : Domain → Space ≃L[ℂ] Space)
+    (hF : ∀ z ∈ V, (F z).symm.toContinuousLinearMap = R z) :
+    ContDiffOn ℝ ∞ (fun z ↦ (F z).toContinuousLinearMap) V := by
+  intro z hz
+  have hi := (contDiffAt_map_inverse (n := ∞) (F z).symm).restrict_scalars ℝ
+  rw [hF z hz] at hi
+  have hsmooth := hi.comp z (hR.contDiffAt (hV.mem_nhds hz))
+  apply (hsmooth.congr_of_eventuallyEq ?_).contDiffWithinAt
+  filter_upwards [hV.mem_nhds hz] with y hy
+  change (F y).toContinuousLinearMap = (R y).inverse
+  rw [← hF y hy, ContinuousLinearMap.inverse_equiv]
+  rfl
+
 omit hG [SecondCountableTopology M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
 -- The coordinate, frame, and cotangent comparisons use one shared exact local witness.
 /-- The same local covariance witnesses the exact conjugated action and its leading class. -/
@@ -1111,7 +1106,6 @@ private theorem PseudodifferentialPiece.exists_localized_conjugate_symbol {m : �
   let D := L.chart.source ∩ L.input.frame.baseSet ∩ L.output.frame.baseSet
   let V := symbolChartDomain E F c A.frame B.frame ∩ (fun z ↦ g⁻¹ • c.symm z) ⁻¹' D
   have hcM := subset_maximalAtlas (I := I) (n := ∞) hc
-  have hdM := subset_maximalAtlas (I := I) (n := ∞) L.chart_mem_atlas
   have hcD : ContMDiffOn I I ∞ c.symm (symbolChartDomain E F c A.frame B.frame) := by
     intro z hz
     exact (contMDiffAt_symm_of_mem_maximalAtlas hcM hz.1.1).contMDiffWithinAt
@@ -1133,16 +1127,7 @@ private theorem PseudodifferentialPiece.exists_localized_conjugate_symbol {m : �
         (L.input.support_subset hz).2⟩, L.input_support_in_output_frame hz⟩
   let t : OpenPartialHomeomorph X X :=
     L.chart.symm.trans (eG.toHomeomorph.toOpenPartialHomeomorph.trans c)
-  have ht : ContDiffOn ℝ ∞ t t.source := by
-    intro y hy
-    have hchart := contMDiffAt_symm_of_mem_maximalAtlas hdM hy.1
-    have hmove := eG.contMDiffAt.comp y hchart
-    exact ((contMDiffAt_of_mem_maximalAtlas hcM hy.2.2).comp y hmove).contDiffAt.contDiffWithinAt
-  have hts : ContDiffOn ℝ ∞ t.symm t.target := by
-    intro y hy
-    have hchart := contMDiffAt_symm_of_mem_maximalAtlas hcM hy.1.1
-    have hmove := eG.symm.contMDiffAt.comp y hchart
-    exact ((contMDiffAt_of_mem_maximalAtlas hdM hy.2).comp y hmove).contDiffAt.contDiffWithinAt
+  obtain ⟨ht, hts⟩ := contDiffOn_chart_diffeomorph_chart eG L.chart_mem_atlas hc
   have hKt : K ⊆ t.source := by
     intro z hz
     have hb := hbase ⟨L.chart.symm z, ⟨z, hz, rfl⟩, rfl⟩
@@ -1157,21 +1142,7 @@ private theorem PseudodifferentialPiece.exists_localized_conjugate_symbol {m : �
     rintro _ ⟨z, hz, rfl⟩
     exact hone ⟨g • L.chart.symm z, ⟨L.chart.symm z, ⟨z, hz, rfl⟩, rfl⟩, rfl⟩
   -- Choose the auxiliary source cutoff to be one on a whole neighborhood of the support.
-  obtain ⟨O, hOo, hKO, hOt, hOc⟩ :=
-    exists_open_between_and_isCompact_closure hK t.open_source hKt
-  obtain ⟨O', hO'o, hOO', hO't, hO'c⟩ :=
-    exists_open_between_and_isCompact_closure hOc t.open_source hOt
-  obtain ⟨χ, hχ, _, hsχ, honeχ⟩ := exists_contDiff_support_eq_eq_one_iff
-    (n := (⊤ : ℕ∞)) hO'o hOc.isClosed hOO'
-  have hχsupport : tsupport χ = closure O' := congrArg closure hsχ
-  have hcχ : HasCompactSupport χ := by simpa [HasCompactSupport, hχsupport] using hO'c
-  have hχt : tsupport χ ⊆ t.source := by rwa [hχsupport]
-  have hχone : K ⊆ interior {z | χ z = 1} := by
-    intro z hz
-    apply mem_interior.mpr
-    refine ⟨O, ?_, hOo, hKO hz⟩
-    intro w hw
-    exact (honeχ w).mp (subset_closure hw)
+  obtain ⟨χ, hχ, hcχ, hχt, hχone⟩ := exists_compact_cutoff_one_near K t.source hK t.open_source hKt
   let p₀ := cutoffSymbol L.output.cutoff L.input.cutoff L.symbol
   have hp₀ : IsSymbol univ m p₀ := isSymbol_cutoffSymbol m L.symbol L.isSymbol _ _
     L.output.smooth_cutoff L.input.smooth_cutoff L.output.compact_support L.input.compact_support
@@ -1221,18 +1192,9 @@ private theorem PseudodifferentialPiece.exists_localized_conjugate_symbol {m : �
       Bundle.Trivialization.linearEquivAt_symm_apply,
       Bundle.Trivialization.linearEquivAt_apply,
       L.output.frame.continuousLinearMapAt_apply_of_mem ℂ hz.2.2]
-  have hFout : ContDiffOn ℝ ∞ (fun z ↦ (Fout z).toContinuousLinearMap) V := by
-    intro z hz
-    have hi := (contDiffAt_map_inverse (n := ∞)
-      (FF z hz).toContinuousLinearEquiv).restrict_scalars ℝ
-    rw [hFF z hz] at hi
-    have hsmooth := hi.comp z (hRA.contDiffAt (hV.mem_nhds hz))
-    apply (hsmooth.congr_of_eventuallyEq ?_).contDiffWithinAt
-    filter_upwards [hV.mem_nhds hz] with y hy
-    change (Fout y).toContinuousLinearMap = (RA y).inverse
-    rw [← hFF y hy, ContinuousLinearMap.inverse_equiv]
-    simp only [Fout, dite_eq_left hy]
-    rfl
+  have hFout := contDiffOn_linearEquiv_symm_of_eq hV RA hRA Fout (fun z hz ↦ by
+    simp only [Fout, dite_eq_left hz]
+    exact hFF z hz)
   have hFinp : ContDiffOn ℝ ∞ (fun z ↦ (Finp z).symm.toContinuousLinearMap) V := by
     apply hRB.congr
     intro z hz
@@ -1296,6 +1258,24 @@ private theorem PseudodifferentialPiece.exists_localized_conjugate_symbol {m : �
   exact isSymbol_sub_congr_right_on_open V hV htotal hsame
 
 
+omit hG hE [SecondCountableTopology M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
+private theorem PseudodifferentialPiece.closure_toLinearMap_support_subset {m : ℝ}
+    (L : PseudodifferentialPiece (n := n) (r := r) (q := q) E F m)
+    (u : smoothSections (n := n) (r := r) E) :
+    closure {x | (L.toLinearMap u).val x ≠ 0} ⊆
+      L.chart.symm '' (tsupport L.output.cutoff ∪ tsupport L.input.cutoff) := by
+  have hcompact : IsCompact
+      (L.chart.symm '' (tsupport L.output.cutoff ∪ tsupport L.input.cutoff)) :=
+    (L.output.compact_support.union L.input.compact_support).image_of_continuousOn
+      (L.chart.continuousOn_symm.mono (fun z hz ↦ by
+        rcases hz with hz | hz
+        · exact (L.output.support_subset hz).1
+        · exact (L.input.support_subset hz).1))
+  apply closure_minimal _ hcompact.isClosed
+  intro x hx
+  by_contra h
+  exact hx (L.toLinearMap_eq_zero _ x (fun hx ↦ h ((Set.image_mono Set.subset_union_left) hx)))
+
 omit [SecondCountableTopology M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
 -- The exact cutoff round trips and the global principal comparison share one local operator.
 omit hG in
@@ -1344,9 +1324,6 @@ private theorem PseudodifferentialPiece.exists_conjugate_piece {m : ℝ}
     (L.chart.symm '' (tsupport L.output.cutoff ∪ tsupport L.input.cutoff))
   have hχone (x : M) (hx : x ∈ K) : A.cutoff (c x) = 1 :=
     interior_subset (s := {z | A.cutoff z = 1}) (hone ⟨x, hx, rfl⟩)
-  have hinputRoundtrip (u : smoothSections (n := n) (r := r) E)
-      (x : M) (hx : x ∈ K) : (A.extend hc (A.localize hc u)).val x = u.val x := by
-    exact A.extend_localize_apply_of_one hc u x (hbase hx).1.1 (hbase hx).1.2 (hχone x hx)
   -- Only the original input cutoff support is used to remove the added input round trip.
   have hinput (u : smoothSections (n := n) (r := r) E) :
       L.toLinearMap (σ.smoothSectionRepresentation IG hσ g⁻¹
@@ -1359,8 +1336,8 @@ private theorem PseudodifferentialPiece.exists_conjugate_piece {m : ℝ}
         TotalSpace Unit E) = ⟨x, σ.sectionLinearMap g⁻¹ u.val x⟩
     rw [σ.mk_sectionLinearMap, σ.mk_sectionLinearMap]
     rw [inv_inv]
-    rw [hinputRoundtrip u (g • x) ⟨x,
-      (Set.image_mono Set.subset_union_right) hx, rfl⟩]
+    have hxK : g • x ∈ K := ⟨x, (Set.image_mono Set.subset_union_right) hx, rfl⟩
+    rw [A.extend_localize_apply_of_one hc u _ (hbase hxK).1.1 (hbase hxK).1.2 (hχone _ hxK)]
   have houtputSupport (u : smoothSections (n := n) (r := r) E) :
       closure {x | (τ.smoothSectionRepresentation IG hτ g
         (L.toLinearMap (σ.smoothSectionRepresentation IG hσ g⁻¹ u))).val x ≠ 0} ⊆ K := by
@@ -1368,17 +1345,7 @@ private theorem PseudodifferentialPiece.exists_conjugate_piece {m : ℝ}
       (L.toLinearMap (σ.smoothSectionRepresentation IG hσ g⁻¹ u)).val x ≠ 0} ⊆ _
     rw [τ.closure_support_sectionLinearMap]
     apply Set.image_mono
-    have hcompact : IsCompact
-        (L.chart.symm '' (tsupport L.output.cutoff ∪ tsupport L.input.cutoff)) :=
-      (L.output.compact_support.union L.input.compact_support).image_of_continuousOn
-        (L.chart.continuousOn_symm.mono (fun z hz ↦ by
-          rcases hz with hz | hz
-          · exact (L.output.support_subset hz).1
-          · exact (L.input.support_subset hz).1))
-    apply closure_minimal _ hcompact.isClosed
-    intro x hx
-    by_contra h
-    exact hx (L.toLinearMap_eq_zero _ x (fun hx ↦ h ((Set.image_mono Set.subset_union_left) hx)))
+    exact L.closure_toLinearMap_support_subset _
   have houtput (u : smoothSections (n := n) (r := r) E) :
       B.extend hc (B.localize hc (τ.smoothSectionRepresentation IG hτ g
         (L.toLinearMap (σ.smoothSectionRepresentation IG hσ g⁻¹ u)))) =
@@ -1387,9 +1354,7 @@ private theorem PseudodifferentialPiece.exists_conjugate_piece {m : ℝ}
     let v := τ.smoothSectionRepresentation IG hτ g
       (L.toLinearMap (σ.smoothSectionRepresentation IG hσ g⁻¹ u))
     apply B.extend_localize_eq_of_vanishing hc v K
-    · intro x hx
-      by_contra hne
-      exact hx (houtputSupport u (subset_closure hne))
+    · exact fun x hx ↦ not_ne_iff.mp (fun h ↦ hx (houtputSupport u (subset_closure h)))
     · intro x hx
       refine ⟨(hbase hx).1.1, (hbase hx).2, ?_⟩
       rw [← hAB]
@@ -1419,16 +1384,8 @@ private theorem PseudodifferentialPiece.exists_conjugate_piece {m : ℝ}
   have hAV : tsupport A.cutoff ⊆ V := fun z hz ↦
     ⟨⟨A.support_subset hz, (B.support_subset (by rwa [← hAB])).2⟩, hoverlap hz⟩
   -- Realize the local one-order error as a lower-order native piece with the same cutoffs.
-  obtain ⟨O, hO, hAO, hOV, hOc⟩ :=
-    exists_open_between_and_isCompact_closure A.compact_support hV hAV
-  obtain ⟨γ, hγ, _, hsγ, honeγ⟩ := exists_contDiff_support_eq_eq_one_iff
-    (n := (⊤ : ℕ∞)) hO (isClosed_tsupport A.cutoff) hAO
-  have hcγ : HasCompactSupport γ := by
-    change IsCompact (tsupport γ)
-    rw [show tsupport γ = closure O from congrArg closure hsγ]
-    exact hOc
-  have hγV : tsupport γ ⊆ V := by
-    rwa [show tsupport γ = closure O from congrArg closure hsγ]
+  obtain ⟨γ, hγ, hcγ, hγV, honeγ⟩ :=
+    exists_compact_cutoff_one_near (tsupport A.cutoff) V A.compact_support hV hAV
   let b := zeroExtendedSymbol V γ (p - globalSymbolInChart E F a c A.frame B.frame)
   have hb : IsSymbol Set.univ (m - 1) b :=
     isSymbol_zeroExtendedSymbol V hV (m - 1) γ hγ hcγ hγV _ hlower
@@ -1485,7 +1442,8 @@ private theorem PseudodifferentialPiece.exists_conjugate_piece {m : ℝ}
         change ((B.cutoff z * A.cutoff z : ℝ) : ℂ) • p z _ -
           globalSymbolInChart E F a c A.frame B.frame z _ =
           ((B.cutoff z * A.cutoff z : ℝ) : ℂ) • b z _
-        simp only [b, zeroExtendedSymbol, ite_eq_left (hAV hz), (honeγ z).mp hz,
+        have hγz : γ z = 1 := interior_subset (honeγ hz)
+        simp only [b, zeroExtendedSymbol, ite_eq_left (hAV hz), hγz,
           Complex.ofReal_one, one_smul, Pi.sub_apply, smul_sub]
         rw [mul_comm (B.cutoff z) (A.cutoff z), hscale]
       have hxc : c.symm z ∈ c.source := c.map_target hzc

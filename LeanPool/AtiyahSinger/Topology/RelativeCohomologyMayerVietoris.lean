@@ -314,9 +314,9 @@ def relativeSingularMayerVietorisMap {Y : Type u} [TopologicalSpace Y]
     (singularSubspaceSumChains R A' B') (biprod.map FA FB) F (by
       apply biprod.hom_ext'
       · simpa only [singularSubspaceSumChains, biprod.inl_desc_assoc,
-          biprod.inl_map_assoc, biprod.inl_desc, Category.assoc] using hA
+          biprod.inl_map_assoc, biprod.inl_desc, Category.assoc] using hA.symm
       · simpa only [singularSubspaceSumChains, biprod.inr_desc_assoc,
-          biprod.inr_map_assoc, biprod.inr_desc, Category.assoc] using hB)
+          biprod.inr_map_assoc, biprod.inr_desc, Category.assoc] using hB.symm)
   let a := relativeSingularChainsMap R f hfA
   let b := relativeSingularChainsMap R f hfB
   let c := relativeSingularChainsMap R f

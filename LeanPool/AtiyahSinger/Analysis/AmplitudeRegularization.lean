@@ -117,7 +117,7 @@ private theorem exists_uniform_bound_iteratedFDeriv_frequency_cutoff
       exact image_eq_zero_of_notMem_tsupport hη
     have hzero := hzτ.comp_tendsto (hinner.continuousOn.continuousAt (hW.mem_nhds (hKW hz)))
     have hd := (hzero.iteratedFDeriv ℝ k).eq_of_nhds
-    simp only [Function.comp_def, iteratedFDeriv_fun_zero, Pi.zero_apply] at hd
+    simp only [Function.comp_def, iteratedFDeriv_fun_zero] at hd
     rw [hd, norm_zero]
     exact hC
 

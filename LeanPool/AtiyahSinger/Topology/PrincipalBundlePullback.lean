@@ -75,8 +75,8 @@ instance principalBundlePullbackMulAction (f : C(X, Y)) :
 instance principalBundlePullbackContinuousSMul (f : C(X, Y)) :
     ContinuousSMul Gᵐᵒᵖ (PrincipalBundlePullback f projection) where
   continuous_smul :=
-    (continuous_snd.subtype_val.fst.prodMk
-      (continuous_fst.smul continuous_snd.subtype_val.snd)).subtype_mk _
+    (continuous_snd.subtypeVal.fst.prodMk
+      (continuous_fst.smul continuous_snd.subtypeVal.snd)).subtype_mk _
 
 /-- Pulling back the actual principal projection gives a locally trivial principal bundle. -/
 theorem isPrincipalBundle_pullback (f : C(X, Y)) :
@@ -190,9 +190,9 @@ def associatedBundlePullbackMap (f : C(X, Y)) :
         · rfl
         · exact Quotient.sound ⟨g, rfl⟩)
   continuous_toFun := continuous_quot_lift _
-    ((continuous_fst.subtype_val.fst.prodMk
+    ((continuous_fst.subtypeVal.fst.prodMk
       (continuous_quot_mk.comp
-        (continuous_fst.subtype_val.snd.prodMk continuous_snd))).subtype_mk _)
+        (continuous_fst.subtypeVal.snd.prodMk continuous_snd))).subtype_mk _)
 
 /-- The fixed associated quotient comparison is a homeomorphism and preserves the original base. -/
 theorem associatedBundlePullbackMap_properties (f : C(X, Y)) :
@@ -272,14 +272,14 @@ theorem associatedBundlePullbackMap_properties (f : C(X, Y)) :
       have hp : Continuous (fun z : W ↦
           (⟨(z.val.val.1, e.toOpenPartialHomeomorph.symm (f z.val.val.1, 1)),
             (e.proj_symm_apply' z.property).symm⟩ : PrincipalBundlePullback f projection)) :=
-        (continuous_subtypeVal.subtype_val.fst.prodMk
+        (continuous_subtypeVal.subtypeVal.fst.prodMk
           (e.toOpenPartialHomeomorph.continuousOn_symm.comp_continuous
-            ((f.continuous.comp continuous_subtypeVal.subtype_val.fst).prodMk
+            ((f.continuous.comp continuous_subtypeVal.subtypeVal.fst).prodMk
               (continuous_const (y := (1 : G))))
             (fun z : W ↦ e.mem_target.mpr z.property))).subtype_mk _
       have hv : Continuous (fun z : W ↦ (eA z.val.val.2).2) :=
         continuous_snd.comp (eA.toOpenPartialHomeomorph.continuousOn.comp_continuous
-          continuous_subtypeVal.subtype_val.snd hsource)
+          continuous_subtypeVal.subtypeVal.snd hsource)
       exact continuous_quot_mk.comp (hp.prodMk hv)
     have hlocalInverse (z : W) : m (localInv z) = z.val := by
       apply Subtype.ext

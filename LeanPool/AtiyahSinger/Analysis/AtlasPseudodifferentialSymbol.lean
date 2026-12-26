@@ -13,6 +13,7 @@ import LeanPool.AtiyahSinger.Analysis.AtlasGlobalSymbolTopology
 import LeanPool.AtiyahSinger.Analysis.AtlasSmoothingKernel
 import LeanPool.AtiyahSinger.Analysis.CompactKernelSymbol
 import LeanPool.AtiyahSinger.Analysis.CompactQuantization
+import LeanPool.AtiyahSinger.Analysis.CompatibleChartCommonSymbols
 import LeanPool.AtiyahSinger.Analysis.CompatibleChartLocalizedSymbol
 import LeanPool.AtiyahSinger.Analysis.SymbolLocality
 import LeanPool.AtiyahSinger.Analysis.CoordinateChange
@@ -458,26 +459,10 @@ private theorem exists_common_local_symbols_with_cutoffs {m : ℝ} {ι : Type*} 
     (Complex.ofRealCLM.contMDiff.comp χ.contMDiff)
   let Tout := atlasSectionMul B (fun y ↦ (χ y : ℂ))
     (Complex.ofRealCLM.contMDiff.comp χ.contMDiff)
-  let input (j : ι) : AtlasChartCutoff A (J j).chart :=
-    { (J j).input with
-      cutoff := fun y ↦ (J j).input.cutoff y * χ ((J j).chart.symm y)
-      smooth_cutoff := contDiff_mul_chartCutoff χ _
-        (subset_maximalAtlas (n := ∞) (J j).chart_mem_atlas)
-        _ (J j).input.smooth_cutoff
-        (fun y hy ↦ ((J j).input.support_subset hy).1)
-      compact_support := (J j).input.compact_support.of_isClosed_subset isClosed_closure
-        tsupport_mul_subset_left
-      support_subset := tsupport_mul_subset_left.trans (J j).input.support_subset }
-  let output (j : ι) : AtlasChartCutoff B (J j).chart :=
-    { (J j).output with
-      cutoff := fun y ↦ (J j).output.cutoff y * χ ((J j).chart.symm y)
-      smooth_cutoff := contDiff_mul_chartCutoff χ _
-        (subset_maximalAtlas (n := ∞) (J j).chart_mem_atlas)
-        _ (J j).output.smooth_cutoff
-        (fun y hy ↦ ((J j).output.support_subset hy).1)
-      compact_support := (J j).output.compact_support.of_isClosed_subset isClosed_closure
-        tsupport_mul_subset_left
-      support_subset := tsupport_mul_subset_left.trans (J j).output.support_subset }
+  let input (j : ι) := (J j).input.multiplyBaseCutoff A χ
+    (subset_maximalAtlas (n := ∞) (J j).chart_mem_atlas)
+  let output (j : ι) := (J j).output.multiplyBaseCutoff B χ
+    (subset_maximalAtlas (n := ∞) (J j).chart_mem_atlas)
   let R (j : ι) : AtlasPseudodifferentialPiece A B m :=
     { J j with
       input := input j
@@ -488,23 +473,9 @@ private theorem exists_common_local_symbols_with_cutoffs {m : ℝ} {ι : Type*} 
         tsupport_mul_subset_left.trans (J j).output_support_in_input_frame }
   have hinput (j : ι) (u : A.smoothSections) :
       (input j).localize (J j).chart_mem_atlas u =
-        (J j).input.localize (J j).chart_mem_atlas (Tin u) := by
-    apply DFunLike.ext
-    intro y
-    by_cases hy : y ∈ tsupport (J j).input.cutoff
-    · have hyc := ((J j).input.support_subset hy).1
-      have hyf := ((J j).input.support_subset hy).2
-      change (input j).localizedFunction u y = (J j).input.localizedFunction (Tin u) y
-      simp only [AtlasChartCutoff.localizedFunction, hyc, ↓reduceIte]
-      dsimp only [input]
-      change _ = ((J j).input.cutoff y : ℂ) •
-        (EuclideanSpace.equiv (Fin (A.rank (J j).input.frameIndex)) ℂ).symm
-          ((A.frameLinearEquiv (J j).input.frameIndex ((J j).chart.symm y) hyf)
-            ((χ ((J j).chart.symm y) : ℂ) • u.val ((J j).chart.symm y)))
-      rw [map_smul, map_smul, Complex.ofReal_mul, smul_smul]
-      rfl
-    · simp [AtlasChartCutoff.localize, AtlasChartCutoff.localizedFunction,
-        input, image_eq_zero_of_notMem_tsupport hy]
+        (J j).input.localize (J j).chart_mem_atlas (Tin u) :=
+    SchwartzMap.ext fun y ↦ (localizedFunction_mul_cutoff A _ (J j).input χ
+      (subset_maximalAtlas (n := ∞) (J j).chart_mem_atlas) u y).symm
   have houtput (j : ι)
       (v : 𝓢(X, EuclideanSpace ℂ (Fin (B.rank (J j).output.frameIndex)))) :
       (output j).extend (J j).chart_mem_atlas v =
@@ -513,7 +484,8 @@ private theorem exists_common_local_symbols_with_cutoffs {m : ℝ} {ι : Type*} 
     funext y
     change (output j).extendedFunction v y = (χ y : ℂ) • (J j).output.extendedFunction v y
     by_cases hy : y ∈ (J j).chart.source ∩ (B.chart (J j).output.frameIndex).baseSet
-    · simp only [AtlasChartCutoff.extendedFunction, output, dite_eq_left hy]
+    · simp only [AtlasChartCutoff.extendedFunction, output, AtlasChartCutoff.multiplyBaseCutoff,
+        dite_eq_left hy]
       rw [(J j).chart.left_inv hy.1, Complex.ofReal_mul, smul_smul, mul_comm]
     · simp [AtlasChartCutoff.extendedFunction, output, hy]
   have hpiece (j : ι) : (R j).toLinearMap = Tout.comp ((J j).toLinearMap.comp Tin) := by
@@ -532,7 +504,7 @@ private theorem exists_common_local_symbols_with_cutoffs {m : ℝ} {ι : Type*} 
   have hglobal (j : ι) (y : M) (hy : χ y = 1) (ξ) :
       (R j).globalSymbolFunction y ξ = (J j).globalSymbolFunction y ξ := by
     unfold AtlasPseudodifferentialPiece.globalSymbolFunction
-    dsimp only [R, input, output]
+    dsimp only [R, input, output, AtlasChartCutoff.multiplyBaseCutoff]
     split_ifs with hdomain
     · rw [(J j).chart.left_inv hdomain.1.1, hy]
       simp

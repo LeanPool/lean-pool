@@ -152,7 +152,7 @@ private theorem exists_native_product_chart_ball (x : M) :
   let Y := U × F
   let y₀ : Y := (xU, 0)
   let base : C(U, M) := ⟨fun u ↦ c.symm u.val,
-    c.symm.continuousOn.comp_continuous continuous_subtype_val
+    c.symm.continuousOn.comp_continuous continuous_subtypeVal
       (fun u ↦ (hball u.property).1)⟩
   have hbase (u : U) : base u ∈ c.source ∧ base u ∈ e.baseSet :=
     ⟨c.map_target (hball u.property).1, (hball u.property).2⟩
@@ -167,7 +167,7 @@ private theorem exists_native_product_chart_ball (x : M) :
       (fun y ↦ htarget y.1 y.2)⟩
   let q : C(Y, W) := ⟨fun y ↦ split.symm (y.1.val, y.2),
     split.symm.continuous.comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)⟩
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)⟩
   have hform (y : Y) : f y =
       ⟨base y.1, (e.continuousLinearEquivAt ℝ (base y.1) (hbase y.1).2).symm y.2⟩ :=
     e.symm_apply_eq_mk_continuousLinearEquivAt_symm (base y.1) (hbase y.1).2 y.2
@@ -252,6 +252,34 @@ private theorem prod_compl_singleton_eq_of_injective {X Y Z : Type*}
       exact ⟨rfl, rfl⟩
     · exact fun h ↦ Prod.ext (hf h.1) h.2
   simpa only [not_and_or] using (not_congr hpoint).symm
+
+private theorem relativePullback_localChart_value
+    {Y A B : Type u} [TopologicalSpace Y] [TopologicalSpace A] [TopologicalSpace B]
+    [T2Space A] [T2Space B]
+    (R : Type) [CommRing R] (c : OpenPartialHomeomorph A B) (x : A) (hx : x ∈ c.source)
+    (f : C(Y, A)) (q : C(Y, B)) (hsource : ∀ y, f y ∈ c.source)
+    {S : Set Y} (hf : Set.MapsTo f S ({x}ᶜ : Set A))
+    (hq : Set.MapsTo q S ({c x}ᶜ : Set B)) (hchart : ∀ y, c (f y) = q y)
+    (k : ℕ) (a : relativeSingularCohomology R ({x}ᶜ : Set A) k) :
+    relativeSingularCohomologyPullback R q hq k ((localCohomologyChartIso R c x hx k).hom a) =
+      relativeSingularCohomologyPullback R f hf k a := by
+  have hq' : (⟨fun y ↦ c (f y), c.continuousOn.comp_continuous f.continuous hsource⟩ :
+      C(Y, B)) = q := ContinuousMap.ext hchart
+  subst q
+  exact congrArg (fun (g : relativeSingularCohomology R ({x}ᶜ : Set A) k ⟶
+    relativeSingularCohomology R S k) ↦ g a)
+    (localCohomologyChartIso_naturality R c x hx f hsource hf k)
+
+private theorem isIso_relativePullback_openEmbedding_point
+    {Y Target : Type u} [TopologicalSpace Y] [TopologicalSpace Target] [T2Space Target]
+    (R : Type) [CommRing R] (q : C(Y, Target)) (hq : IsOpenEmbedding q) (y : Y) (k : ℕ)
+    {D : Set Y} {S : Set Target} (hD : D = ({y}ᶜ : Set Y)) (hS : S = ({q y}ᶜ : Set Target))
+    (hmap : Set.MapsTo q D S) : IsIso (relativeSingularCohomologyPullback R q hmap k) := by
+  subst D
+  subst S
+  change IsIso ((localCohomologyOpenEmbeddingIso R q hq y k).hom)
+  infer_instance
+
 
 /-- The singleton-supported Thom product has the same base and fiber factors in the native chart. -/
 theorem supportedCohomologyThomMap_localChart (o : CohomologyOrientation R r E)
@@ -357,23 +385,12 @@ theorem supportedCohomologyThomMap_localChart (o : CohomologyOrientation R r E)
     exact h
   -- The same base chart comparison pulls back to the original class on the small ball.
   let aChart := (localCohomologyChartIso R c x hx p).hom a
-  let prV : C(Y, V) := ⟨fun y ↦ y.1.val, continuous_subtype_val.comp continuous_fst⟩
+  let prV : C(Y, V) := ⟨fun y ↦ y.1.val, continuous_subtypeVal.comp continuous_fst⟩
   let pBase : C(Y, M) := base.comp ContinuousMap.fst
   have hpBase : Set.MapsTo pBase A₀ ({x}ᶜ : Set M) := hbasePair
   have hprV : Set.MapsTo prV A₀ ({c x}ᶜ : Set V) := fun _ hy ↦ hy
-  have hBase : relativeSingularCohomologyPullback R prV hprV p aChart =
-      relativeSingularCohomologyPullback R pBase hpBase p a := by
-    have h := congrArg (fun g ↦ g a) (localCohomologyChartIso_naturality R c x hx pBase
-      (fun y ↦ hbase y.1) hpBase p)
-    change relativeSingularCohomologyPullback R
-      (⟨fun y ↦ c (pBase y), c.continuousOn.comp_continuous pBase.continuous
-        (fun y ↦ hbase y.1)⟩ : C(Y, V)) _ p aChart = _ at h
-    have hcmap : (⟨fun y ↦ c (pBase y), c.continuousOn.comp_continuous pBase.continuous
-        (fun y ↦ hbase y.1)⟩ : C(Y, V)) = prV := by
-      apply ContinuousMap.ext
-      intro y
-      exact hbaseChart y.1
-    exact (congrArg (fun f ↦ f aChart) (relativePullback_congr R _ prV hcmap _ hprV p)).symm.trans h
+  have hBase := relativePullback_localChart_value R c x hx pBase prV
+    (fun y ↦ hbase y.1) hpBase hprV (fun y ↦ hbaseChart y.1) p a
   -- All products now use the same two relative subspaces on the small product chart.
   let A : Set W := {y | (split y).1 ≠ c x}
   let B : Set W := {y | (split y).2 ≠ 0}
@@ -411,21 +428,8 @@ theorem supportedCohomologyThomMap_localChart (o : CohomologyOrientation R r E)
   let rhs := (eqToIso (congrArg (fun S ↦ relativeSingularCohomology R S (p + r)) hS)).hom
     (relativeSingularCohomologyUnionCup R A B hA hB p r aW bW)
   change (localCohomologyChartIso R t z (mem_chart_source W z) (p + r)).hom uThom = rhs
-  have hTotal : relativeSingularCohomologyPullback R q hqPoint (p + r)
-      ((localCohomologyChartIso R t z (mem_chart_source W z) (p + r)).hom uThom) =
-      relativeSingularCohomologyPullback R f hfPoint (p + r) uThom := by
-    have h := congrArg (fun g ↦ g uThom)
-      (localCohomologyChartIso_naturality R t z (mem_chart_source W z) f hsource hfPoint (p + r))
-    have hqmap : (⟨fun y ↦ t (f y), t.continuousOn.comp_continuous f.continuous hsource⟩ :
-        C(Y, W)) = q := by
-      apply ContinuousMap.ext
-      exact hchart
-    change relativeSingularCohomologyPullback R
-      (⟨fun y ↦ t (f y), t.continuousOn.comp_continuous f.continuous hsource⟩ : C(Y, W)) _
-      (p + r) ((localCohomologyChartIso R t z (mem_chart_source W z) (p + r)).hom uThom) = _ at h
-    let v := (localCohomologyChartIso R t z (mem_chart_source W z) (p + r)).hom uThom
-    exact (congrArg (fun f ↦ f v)
-      (relativePullback_congr R _ q hqmap _ hqPoint (p + r))).symm.trans h
+  have hTotal := relativePullback_localChart_value R t z (mem_chart_source W z) f q
+    hsource hfPoint hqPoint hchart (p + r) uThom
   have hLeft : relativeSingularCohomologyPullback R f hfPoint (p + r) uThom =
       relativeSingularCohomologyUnionCup R A₀ B₀ hA₀ hB₀ p r
         (relativeSingularCohomologyPullback R pBase hpBase p a) uLocal := by
@@ -476,14 +480,8 @@ theorem supportedCohomologyThomMap_localChart (o : CohomologyOrientation R r E)
       (ContinuousMap.ext fun y ↦ congrArg Prod.fst (hqcoords y))
       (ContinuousMap.ext fun y ↦ congrArg Prod.snd (hqcoords y)) p r aChart bFiber
   -- Excision on this exact small-chart inclusion detects equality at the native total point.
-  have hexc {D : Set Y} {S : Set W} (hD : D = ({y₀}ᶜ : Set Y))
-      (hS : S = ({q y₀}ᶜ : Set W)) (hqS : Set.MapsTo q D S) :
-      IsIso (relativeSingularCohomologyPullback R q hqS (p + r)) := by
-    subst D
-    subst S
-    change IsIso ((localCohomologyOpenEmbeddingIso R q hq y₀ (p + r)).hom)
-    infer_instance
-  have := hexc hD (by rw [hqx]) hqPoint
+  have := isIso_relativePullback_openEmbedding_point R q hq y₀ (p + r)
+    hD (by rw [hqx]) hqPoint
   apply (ConcreteCategory.bijective_of_isIso
     (relativeSingularCohomologyPullback R q hqPoint (p + r))).injective
   rw [hTotal, hLeft, hRight, hBase, hThom]

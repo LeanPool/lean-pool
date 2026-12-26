@@ -599,7 +599,73 @@ private theorem localized_chart_three_errors (s h : ℝ) (hh : 0 ≤ h)
     _ = _ := by ring
 
 
--- Three actual positive-scale errors retain the same chart and both native frames.
+omit [SecondCountableTopology M] [T2Space M] [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
+  [∀ x, NormedSpace ℂ (E x)] [VectorBundle ℂ (EuclideanSpace ℂ (Fin r)) E]
+  [∀ x, NormedSpace ℂ (F x)] [VectorBundle ℂ (EuclideanSpace ℂ (Fin q)) F]
+  [IsSmoothComplexBundle (n := n) (r := r) E] [IsSmoothComplexBundle (n := n) (r := q) F] in
+private theorem PseudodifferentialPiece.cutoff_diagonal_symbol_properties
+    (L : PseudodifferentialPiece (n := n) (r := r) (q := q) E F 0) :
+    let d₀ : SymbolFunction n r q := fun x ξ ↦
+      ((L.output.cutoff x * L.input.cutoff x : ℝ) : ℂ) • L.symbol x ξ
+    IsSymbol univ 0 d₀ ∧ HasCompactSupport d₀ := by
+  intro d₀
+  let X := EuclideanSpace ℝ (Fin n)
+  have hd₀ : IsSymbol univ 0 d₀ := by
+    let A₀ : X → (EuclideanSpace ℂ (Fin q) →L[ℂ] EuclideanSpace ℂ (Fin q)) :=
+      fun x ↦ ((L.output.cutoff x * L.input.cutoff x : ℝ) : ℂ) •
+        ContinuousLinearMap.id ℂ (EuclideanSpace ℂ (Fin q))
+    let B₀ : X → (EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin r)) :=
+      fun _ ↦ ContinuousLinearMap.id ℂ (EuclideanSpace ℂ (Fin r))
+    have hA₀ : ContDiffOn ℝ ∞ A₀ univ :=
+      ((Complex.ofRealCLM.contDiff.comp
+        (L.output.smooth_cutoff.mul L.input.smooth_cutoff)).smul contDiff_const).contDiffOn
+    have hB₀ : ContDiffOn ℝ ∞ B₀ univ := contDiffOn_const
+    convert isSymbol_matrixSymbol univ isOpen_univ 0 L.symbol L.isSymbol
+      A₀ B₀ hA₀ hB₀ using 1
+    funext x ξ
+    simp [d₀, A₀, B₀, matrixSymbol]
+  have hcd₀ : HasCompactSupport d₀ := by
+    apply L.output.compact_support.of_isClosed_subset (isClosed_tsupport _)
+    apply closure_minimal ?_ (isClosed_tsupport L.output.cutoff)
+    intro x hx
+    by_contra hn
+    apply hx
+    funext ξ
+    simp [d₀, image_eq_zero_of_notMem_tsupport hn]
+  exact ⟨hd₀, hcd₀⟩
+
+private theorem amplitudeOperator_congr {m : ℝ} {a b : AmplitudeFunction n r q}
+    {ha : IsAmplitude m a} {hb : IsAmplitude m b}
+    {hca : HasCompactSupport (Function.uncurry a)} {hcb : HasCompactSupport (Function.uncurry b)}
+    (h : a = b) : amplitudeOperator m a ha hca = amplitudeOperator m b hb hcb := by
+  subst b
+  rfl
+
+omit [SecondCountableTopology M] [T2Space M] in
+private theorem contDiffOn_native_chart_transition
+    (c d : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
+    (hc : c ∈ atlas (EuclideanSpace ℝ (Fin n)) M)
+    (hd : d ∈ atlas (EuclideanSpace ℝ (Fin n)) M) :
+    ContDiffOn ℝ ∞ (c.symm.trans d) (c.symm.trans d).source := by
+  intro z hz
+  exact (((contMDiffAt_of_mem_maximalAtlas (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
+    (subset_maximalAtlas hd) hz.2).comp z
+      (contMDiffAt_symm_of_mem_maximalAtlas (subset_maximalAtlas hc) hz.1)).contDiffAt
+    ).contDiffWithinAt
+
+private theorem tsupport_matrixSymbol_cutoffMatrix
+    (ρ : EuclideanSpace ℝ (Fin n) → ℝ)
+    (A : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℂ (Fin q) →L[ℂ] EuclideanSpace ℂ (Fin q))
+    (B : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin r))
+    (p : SymbolFunction n r q) :
+    tsupport (matrixSymbol (cutoffMatrix ρ A) B p) ⊆ tsupport ρ := by
+  apply closure_minimal ?_ (isClosed_tsupport ρ)
+  intro z hz
+  by_contra hn
+  apply hz
+  funext ξ
+  simp [matrixSymbol, cutoffMatrix, image_eq_zero_of_notMem_tsupport hn]
+
 omit [SecondCountableTopology M] in
 /-- The same native cutoff patch has a fixed common-chart leading symbol and a small error. -/
 private theorem QuantizationPatch.exists_frequencyScale_localized_leading_symbol
@@ -667,15 +733,10 @@ private theorem QuantizationPatch.exists_frequencyScale_localized_leading_symbol
   have hK : IsCompact K := L.output.compact_support.union L.input.compact_support
   let e : OpenPartialHomeomorph X X := L.chart.symm.trans c
   have hcM := subset_maximalAtlas (I := I) (n := ∞) hc
-  have hqM := subset_maximalAtlas (I := I) (n := ∞) L.chart_mem_atlas
-  have he : ContDiffOn ℝ ∞ e e.source := by
-    intro z hz
-    exact (((contMDiffAt_of_mem_maximalAtlas hcM hz.2).comp z
-      (contMDiffAt_symm_of_mem_maximalAtlas hqM hz.1)).contDiffAt).contDiffWithinAt
-  have hψ : ContDiffOn ℝ ∞ e.symm e.target := by
-    intro z hz
-    exact (((contMDiffAt_of_mem_maximalAtlas hqM hz.2).comp z
-      (contMDiffAt_symm_of_mem_maximalAtlas hcM hz.1)).contDiffAt).contDiffWithinAt
+  have he : ContDiffOn ℝ ∞ e e.source :=
+    contDiffOn_native_chart_transition L.chart c L.chart_mem_atlas hc
+  have hψ : ContDiffOn ℝ ∞ e.symm e.target :=
+    contDiffOn_native_chart_transition c L.chart hc L.chart_mem_atlas
   have hKe : K ⊆ e.source := by
     intro z hz
     have hb := hbase ⟨z, hz, rfl⟩
@@ -697,30 +758,8 @@ private theorem QuantizationPatch.exists_frequencyScale_localized_leading_symbol
     hasCompactSupport_cutoffAmplitude _ _ _ L.output.compact_support L.input.compact_support
   let d₀ : SymbolFunction n r q := fun x ξ ↦
     ((L.output.cutoff x * L.input.cutoff x : ℝ) : ℂ) • L.symbol x ξ
-  have hd₀ : IsSymbol univ 0 d₀ := by
-    let A₀ : X → (EuclideanSpace ℂ (Fin q) →L[ℂ] EuclideanSpace ℂ (Fin q)) :=
-      fun x ↦ ((L.output.cutoff x * L.input.cutoff x : ℝ) : ℂ) •
-        ContinuousLinearMap.id ℂ (EuclideanSpace ℂ (Fin q))
-    let B₀ : X → (EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin r)) :=
-      fun _ ↦ ContinuousLinearMap.id ℂ (EuclideanSpace ℂ (Fin r))
-    have hA₀ : ContDiffOn ℝ ∞ A₀ univ :=
-      ((Complex.ofRealCLM.contDiff.comp
-        (L.output.smooth_cutoff.mul L.input.smooth_cutoff)).smul contDiff_const).contDiffOn
-    have hB₀ : ContDiffOn ℝ ∞ B₀ univ := contDiffOn_const
-    convert isSymbol_matrixSymbol univ isOpen_univ 0 L.symbol L.isSymbol
-      A₀ B₀ hA₀ hB₀ using 1
-    funext x ξ
-    simp [d₀, A₀, B₀, matrixSymbol]
-  have hcd₀ : HasCompactSupport d₀ := by
-    apply L.output.compact_support.of_isClosed_subset (isClosed_tsupport _)
-    apply closure_minimal ?_ (isClosed_tsupport L.output.cutoff)
-    intro x hx
-    by_contra hn
-    apply hx
-    funext ξ
-    simp [d₀, image_eq_zero_of_notMem_tsupport hn]
-  have hdiag (x ξ : X) : amp x x ξ = d₀ x ξ := by
-    exact (Complex.coe_smul _ _).symm
+  obtain ⟨hd₀, hcd₀⟩ := L.cutoff_diagonal_symbol_properties
+  have hdiag (x ξ : X) : amp x x ξ = d₀ x ξ := (Complex.coe_smul _ _).symm
   obtain ⟨C₀, hC₀, hcut⟩ := hamp.exists_frequencyScale_diagonal_error_sobolev_bound
     hcamp d₀ hd₀ hcd₀ hdiag s
   -- The actual common-chart leading symbol is obtained before applying the fixed frame maps.
@@ -770,13 +809,7 @@ private theorem QuantizationPatch.exists_frequencyScale_localized_leading_symbol
     A.cutoff A.smooth_cutoff A.compact_support (hAV.trans hVe) s
   obtain ⟨CmA, hCmA, hMA⟩ := exists_norm_matrixMultiplier_sobolev_le Cout hCout hcCout s
   obtain ⟨CmB, hCmB, hMB⟩ := exists_norm_matrixMultiplier_sobolev_le Cin hCin hcCin s
-  have hsupp : tsupport d ⊆ tsupport A.cutoff := by
-    apply closure_minimal ?_ (isClosed_tsupport A.cutoff)
-    intro z hz
-    by_contra hn
-    apply hz
-    funext ξ
-    simp [d, matrixSymbol, Cout, cutoffMatrix, image_eq_zero_of_notMem_tsupport hn]
+  have hsupp : tsupport d ⊆ tsupport A.cutoff := tsupport_matrixSymbol_cutoffMatrix _ _ _ _
   -- Identify the transformed covector and both frame maps for this very original native symbol.
   have hlead (x : X) (hx : x ∈ V) (ξ : X) :
       d x ξ = globalSymbolInChart E F L.globalSymbolFunction c A.frame B.frame x ξ :=
@@ -797,16 +830,10 @@ private theorem QuantizationPatch.exists_frequencyScale_localized_leading_symbol
   let Aop := amplitudeOperator 0 ah (hamp.frequencyScale h hh hh₁)
     (hasCompactSupport_frequencyScaleAmplitude h hcamp)
   have hAop : Aop = Lt.coordinateOperator := by
-    apply ContinuousLinearMap.ext
-    intro v
-    apply SchwartzMap.ext
-    intro x
-    rw [amplitudeOperator_apply, PseudodifferentialPiece.coordinateOperator,
-      amplitudeOperator_apply]
-    congr 1
-    change frequencyScaleAmplitude h amp =
-      cutoffAmplitude L.output.cutoff L.input.cutoff
-        (Q.localSymbol (frequencyScaleGlobalSymbol h a.val))
+    rw [PseudodifferentialPiece.coordinateOperator]
+    apply amplitudeOperator_congr
+    change frequencyScaleAmplitude h amp = cutoffAmplitude L.output.cutoff L.input.cutoff
+      (Q.localSymbol (frequencyScaleGlobalSymbol h a.val))
     rw [Q.localSymbol_frequencyScale]
     rfl
   let d₀h := frequencyScaleSymbol h d₀
@@ -1518,6 +1545,17 @@ private theorem localized_pair_round_trip
       (fun h ↦ hx (hQ ((Set.image_mono Set.subset_union_left) h)))
   rw [hTp, hTq, hinput, hmiddle, houtput]
 
+private theorem quantize_frequencyScaleSymbol_of_independent (p : SymbolFunction n r r)
+    (hp : p = fun y _ ↦ p y 0) (h : ℝ)
+    (v : 𝓢(EuclideanSpace ℝ (Fin n), EuclideanSpace ℂ (Fin r)))
+    (z : EuclideanSpace ℝ (Fin n)) :
+    quantize (frequencyScaleSymbol h p) v z = p z 0 (v z) := by
+  have heq : frequencyScaleSymbol h p = fun y _ ↦ p y 0 := by
+    funext y ξ
+    exact congrFun (congrFun hp y) (h • ξ)
+  rw [heq]
+  exact quantize_frequency_independent (fun y ↦ p y 0) v z
+
 -- Keep the actual native pair and its entire common-chart error before summing patches.
 /-- Pointwise inverse symbols give the same original native pair a small identity-pair error. -/
 private theorem QuantizationPatch.exists_frequencyScale_inverse_pair_sobolev_bound
@@ -1559,12 +1597,8 @@ private theorem QuantizationPatch.exists_frequencyScale_inverse_pair_sobolev_bou
     interior_subset (s := {x | χ x = 1}) (honeχ hx)
   have hβχ (x : M) (hx : x ∈ tsupport χ) : β x = 1 :=
     interior_subset (s := {x | β x = 1}) (honeβ hx)
-  have hχβ : tsupport χ ⊆ tsupport β := by
-    intro x hx
-    exact subset_tsupport β (by
-      change β x ≠ 0
-      rw [hβχ x hx]
-      exact one_ne_zero)
+  have hχβ : tsupport χ ⊆ tsupport β := fun x hx ↦
+    subset_tsupport β (show β x ≠ 0 by rw [hβχ x hx]; exact one_ne_zero)
   let P₁ := (P.toPiece a).cutoff χ β hχ hβ
   let Q₁ := (Q.toPiece b).cutoff β χ hβ hχ
   have hP₁ : P₁.chart.symm ''
@@ -1595,14 +1629,12 @@ private theorem QuantizationPatch.exists_frequencyScale_inverse_pair_sobolev_bou
   let := C.frame_mem_atlas
   have hbaseP : P.chart.symm ''
       (tsupport P₁.output.cutoff ∪ tsupport P₁.input.cutoff) ⊆
-        c.source ∩ A.frame.baseSet ∩ B.frame.baseSet := by
-    intro x hx
-    exact ⟨⟨(hsβ (hP₁ hx)).1.1.1, (hsβ (hP₁ hx)).1.1.2⟩, (hsβ (hP₁ hx)).1.2⟩
+        c.source ∩ A.frame.baseSet ∩ B.frame.baseSet :=
+    hP₁.trans (fun _ hx ↦ ⟨⟨(hsβ hx).1.1.1, (hsβ hx).1.1.2⟩, (hsβ hx).1.2⟩)
   have hbaseQ : Q.chart.symm ''
       (tsupport Q₁.output.cutoff ∪ tsupport Q₁.input.cutoff) ⊆
-        c.source ∩ B.frame.baseSet ∩ C.frame.baseSet := by
-    intro x hx
-    exact ⟨⟨(hsβ (hQ₁ hx)).1.1.1, (hsβ (hQ₁ hx)).1.2⟩, (hsβ (hQ₁ hx)).2.2⟩
+        c.source ∩ B.frame.baseSet ∩ C.frame.baseSet :=
+    hQ₁.trans (fun _ hx ↦ ⟨⟨(hsβ hx).1.1.1, (hsβ hx).1.2⟩, (hsβ hx).2.2⟩)
   obtain ⟨p, hp, hcp, hsuppp, hplead, Cp, hCp, hPerror⟩ :=
     P.exists_frequencyScale_localized_leading_symbol χ β hχ hβ c P.chart_mem_atlas A B rfl
       a hbaseP ((Set.image_mono hP₁).trans honeρ) (fun z hz ↦ (hsρ hz).2.1) s
@@ -1679,30 +1711,16 @@ private theorem QuantizationPatch.exists_frequencyScale_inverse_pair_sobolev_bou
   have hDq (v : 𝓢(X, EuclideanSpace ℂ (Fin r))) (z : X) : Dq v z = quantize qh v z :=
     quantizeSchwartz_apply _ _ _ _ v z
   have hRop (v : 𝓢(X, EuclideanSpace ℂ (Fin r))) (z : X) :
-      Rop v z = quantize (symbolComp qh ph) v z := by
-    calc
-      _ = quantize rh v z := quantizeSchwartz_apply _ _ _ _ v z
-      _ = _ := rfl
-  have hRp (v : 𝓢(X, EuclideanSpace ℂ (Fin r))) (z : X) : Rop v z = r₀ z 0 (v z) := by
-    have hfreq : rh = fun y _ ↦ r₀ y 0 := by
-      funext y ξ
-      exact congrFun (congrFun hr₀freq y) (h • ξ)
-    calc
-      _ = quantize rh v z := quantizeSchwartz_apply _ _ _ _ v z
-      _ = _ := by
-        rw [hfreq]
-        exact quantize_frequency_independent (fun y ↦ r₀ y 0) v z
+      Rop v z = quantize (symbolComp qh ph) v z :=
+    quantizeSchwartz_apply _ _ _ _ v z
+  have hRp (v : 𝓢(X, EuclideanSpace ℂ (Fin r))) (z : X) : Rop v z = r₀ z 0 (v z) :=
+    (quantizeSchwartz_apply _ _ _ _ v z).trans
+      (quantize_frequencyScaleSymbol_of_independent r₀ hr₀freq h v z)
   have hTqUniform (v : 𝓢(X, EuclideanSpace ℂ (Fin r))) :
       ‖schwartzSobolevCoordinate s (Tq v)‖ ≤ (Cl * Cu * Cm) * ‖schwartzSobolevCoordinate s v‖ := by
     rw [hTq]
-    calc
-      _ ≤ Cl * ‖R.smoothToSobolev s
-          (Qₜ.toLinearMap (B.extend P.chart_mem_atlas v))‖ := hClocalize _
-      _ ≤ Cl * (Cu * ‖R.smoothToSobolev s (B.extend P.chart_mem_atlas v)‖) :=
-        mul_le_mul_of_nonneg_left (hQuniform h hh hh₁ _) hCl
-      _ ≤ Cl * (Cu * (Cm * ‖schwartzSobolevCoordinate s v‖)) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hBextend v) hCu) hCl
-      _ = _ := by ring
+    have hv := (hQuniform h hh hh₁ _).trans (mul_le_mul_of_nonneg_left (hBextend v) hCu)
+    exact (hClocalize _).trans ((mul_le_mul_of_nonneg_left hv hCl).trans_eq (by ring))
   have hTpError (v : 𝓢(X, EuclideanSpace ℂ (Fin r))) :
       ‖schwartzSobolevCoordinate s (Tp v - Dp v)‖ ≤
         Cp * h * ‖schwartzSobolevCoordinate s v‖ := by

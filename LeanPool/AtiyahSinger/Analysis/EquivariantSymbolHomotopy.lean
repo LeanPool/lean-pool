@@ -94,7 +94,7 @@ theorem equivariantHomogeneousSymbolKClass_eq_of_family (m l : ℝ)
   have haEq := ellipticSymbolTriple_isEquivariant IG σ τ a.val ha hi heqa
   have hbEq := ellipticSymbolTriple_isEquivariant IG σ τ b.val hb hj heqb
   let i : C(PuncturedCotangentBundle (n := n) (M := M),
-      CotangentTotalSpace (n := n) (M := M)) := ⟨Subtype.val, continuous_subtype_val⟩
+      CotangentTotalSpace (n := n) (M := M)) := ⟨Subtype.val, continuous_subtypeVal⟩
   let s : C(unitInterval × PuncturedCotangentBundle (n := n) (M := M),
       PuncturedCotangentBundle (n := n) (M := M)) := ⟨Prod.snd, continuous_snd⟩
   -- Build one invertible Hom section over the actual product of time and exterior.

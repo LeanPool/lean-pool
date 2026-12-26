@@ -104,16 +104,16 @@ theorem tangentAnalyticIndex_embedding_eq_of_commonOpen
       (EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin m)) _
   intro u
   let j : ContMDiffMap (𝓡 m) (𝓡 m) O N ∞ :=
-    ⟨fun x ↦ (e x : N), contMDiff_subtype_val.comp e.contMDiff⟩
+    ⟨fun x ↦ (e x : N), contMDiff_subtypeVal.comp e.contMDiff⟩
   let k : ContMDiffMap (𝓡 m) (𝓡 m) O P ∞ :=
-    ⟨fun x ↦ (d x : P), contMDiff_subtype_val.comp d.contMDiff⟩
+    ⟨fun x ↦ (d x : P), contMDiff_subtypeVal.comp d.contMDiff⟩
   -- The inherited open inclusions have identity derivative in the same native charts.
   have hj : IsLocalDiffeomorph (𝓡 m) (𝓡 m) ∞ j := by
     apply isLocalDiffeomorph_of_isInvertible_mfderiv j
     intro x
     have hD : mfderiv (𝓡 m) (𝓡 m) j x = mfderiv (𝓡 m) (𝓡 m) e x := by
       change mfderiv (𝓡 m) (𝓡 m) ((Subtype.val : U → N) ∘ e) x = _
-      rw [mfderiv_comp x ((contMDiff_subtype_val (n := ∞)).mdifferentiable (by simp) (e x))
+      rw [mfderiv_comp x ((contMDiff_subtypeVal (n := ∞)).mdifferentiable (by simp) (e x))
         (e.contMDiff.mdifferentiable (by simp) x), mfderiv_openSubtype_val]
       exact ContinuousLinearMap.id_comp _
     rw [hD]
@@ -123,7 +123,7 @@ theorem tangentAnalyticIndex_embedding_eq_of_commonOpen
     intro x
     have hD : mfderiv (𝓡 m) (𝓡 m) k x = mfderiv (𝓡 m) (𝓡 m) d x := by
       change mfderiv (𝓡 m) (𝓡 m) ((Subtype.val : V → P) ∘ d) x = _
-      rw [mfderiv_comp x ((contMDiff_subtype_val (n := ∞)).mdifferentiable (by simp) (d x))
+      rw [mfderiv_comp x ((contMDiff_subtypeVal (n := ∞)).mdifferentiable (by simp) (d x))
         (d.contMDiff.mdifferentiable (by simp) x), mfderiv_openSubtype_val]
       exact ContinuousLinearMap.id_comp _
     rw [hD]

@@ -419,6 +419,12 @@ private theorem exists_sobolevOneToMetricL2
   exact (congrArg e (P.sobolevRealization_smoothToSobolev A B 1 0 (by norm_num) u)).trans
     (h.sobolevZeroEquivL2_smooth B (P.toLinearMap u))
 
+private theorem denseRange_of_dense_span_subset_range
+    {X Y : Type*} [AddCommGroup X] [Module ℂ X] [AddCommGroup Y] [Module ℂ Y]
+    [TopologicalSpace Y] (L : X →ₗ[ℂ] Y) {s : Set Y}
+    (hdense : Dense (Submodule.span ℂ s : Set Y)) (hspan : s ⊆ L.range) : DenseRange L :=
+  hdense.mono (Submodule.span_le.mpr hspan)
+
 variable {n m r₀ r₁ s₀ s₁ : ℕ} {M N : Type*}
   [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
   [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin m)) N]
@@ -911,18 +917,14 @@ theorem gradedProductH1Extension_graph_norm (hP : P.IsElliptic) (hQ : Q.IsEllipt
   let SE₁ := smoothSections (n := n) (r := r₁) E₁
   let SF₀ := smoothSections (n := m) (r := s₀) F₀
   let SF₁ := smoothSections (n := m) (r := s₁) F₁
-  let B₀ : SE₀ →ₗ[ℂ] SF₀ →ₗ[ℂ]
-      smoothSections (n := n + m) (r := r₀ * s₀) (externalTensorFiber E₀ F₀) :=
-    externalTensorSectionBilinear (E := E₀) (F := F₀)
   let U₀ : SE₀ ⊗[ℂ] SF₀ →ₗ[ℂ] A.SobolevSpace 1 :=
-    (A.smoothToSobolev 1).comp (TensorProduct.lift B₀)
+    (A.smoothToSobolev 1).comp
+      (TensorProduct.lift (externalTensorSectionBilinear (E := E₀) (F := F₀)))
   have hU₀ (u : SE₀) (v : SF₀) :
       U₀ (u ⊗ₜ[ℂ] v) = A.smoothToSobolev 1 (externalTensorSection E₀ F₀ u v) := rfl
-  let B₁ : SE₁ →ₗ[ℂ] SF₁ →ₗ[ℂ]
-      smoothSections (n := n + m) (r := r₁ * s₁) (externalTensorFiber E₁ F₁) :=
-    externalTensorSectionBilinear (E := E₁) (F := F₁)
   let U₁ : SE₁ ⊗[ℂ] SF₁ →ₗ[ℂ] B.SobolevSpace 1 :=
-    (B.smoothToSobolev 1).comp (TensorProduct.lift B₁)
+    (B.smoothToSobolev 1).comp
+      (TensorProduct.lift (externalTensorSectionBilinear (E := E₁) (F := F₁)))
   have hU₁ (u : SE₁) (v : SF₁) :
       U₁ (u ⊗ₜ[ℂ] v) = B.smoothToSobolev 1 (externalTensorSection E₁ F₁ u v) := rfl
   -- Each parity component has its own actual two-factor elliptic estimate.
@@ -930,12 +932,10 @@ theorem gradedProductH1Extension_graph_norm (hP : P.IsElliptic) (hQ : Q.IsEllipt
   let Qa := Q.metricFormalAdjoint k₀ k₁
   have hPa : Pa.IsElliptic := (P.isElliptic_metricFormalAdjoint_iff h₀ h₁).mpr hP
   have hQa : Qa.IsElliptic := (Q.isElliptic_metricFormalAdjoint_iff k₀ k₁).mpr hQ
-  have hEstimate₀ := exists_externalTensorH1_elliptic_estimate h₀ h₁ k₀ k₁ P Q hP hQ A U₀ hU₀
-  have hEstimate₁ := exists_externalTensorH1_elliptic_estimate h₁ h₀ k₁ k₀ Pa Qa hPa hQa B U₁ hU₁
-  let C₀ := hEstimate₀.choose
-  let C₁ := hEstimate₁.choose
-  have hC₀ := hEstimate₀.choose_spec.1
-  have hC₁ := hEstimate₁.choose_spec.1
+  obtain ⟨C₀, hC₀, hEstimate₀⟩ :=
+    exists_externalTensorH1_elliptic_estimate h₀ h₁ k₀ k₁ P Q hP hQ A U₀ hU₀
+  obtain ⟨C₁, hC₁, hEstimate₁⟩ :=
+    exists_externalTensorH1_elliptic_estimate h₁ h₀ k₁ k₀ Pa Qa hPa hQa B U₁ hU₁
   let j₀ := TensorProduct.map (h₀.smoothToL2 μ) (k₀.smoothToL2 ν)
   let j₁ := TensorProduct.map (h₁.smoothToL2 μ) (k₁.smoothToL2 ν)
   let a := TensorProduct.map ((h₁.smoothToL2 μ).comp P.toLinearMap) (k₀.smoothToL2 ν)
@@ -1047,21 +1047,17 @@ theorem gradedProductH1Extension_graph_norm (hP : P.IsElliptic) (hQ : Q.IsEllipt
       (j₀ := ‖j₀ x‖) (j₁ := ‖j₁ y‖) (a := ‖a x‖) (b := ‖b x‖) (c := ‖c y‖)
       (d := ‖d y‖) (u₀ := ‖U₀ x‖) (u₁ := ‖U₁ y‖) hC₀.le hC₁.le
       (norm_nonneg (J (V x y))) (norm_nonneg (T (V x y))) (hJnorm x y) (hTnorm x y)
-      (hEstimate₀.choose_spec.2 x) (hEstimate₁.choose_spec.2 y)
+      (hEstimate₀ x) (hEstimate₁ y)
     exact hsum.trans hbound
   -- Density in the original geometric H1 topology extends the estimate to every input.
-  have hU₀dense : DenseRange U₀ := by
-    apply (dense_span_externalTensorH1 (E := E₀) (F := F₀) A).mono
-    change _ ≤ U₀.range
-    apply Submodule.span_le.mpr
-    rintro _ ⟨⟨u, v⟩, rfl⟩
-    exact ⟨u ⊗ₜ[ℂ] v, hU₀ u v⟩
-  have hU₁dense : DenseRange U₁ := by
-    apply (dense_span_externalTensorH1 (E := E₁) (F := F₁) B).mono
-    change _ ≤ U₁.range
-    apply Submodule.span_le.mpr
-    rintro _ ⟨⟨u, v⟩, rfl⟩
-    exact ⟨u ⊗ₜ[ℂ] v, hU₁ u v⟩
+  have hU₀dense := denseRange_of_dense_span_subset_range U₀
+    (dense_span_externalTensorH1 (E := E₀) (F := F₀) A) (by
+      rintro _ ⟨⟨u, v⟩, rfl⟩
+      exact ⟨_, hU₀ u v⟩)
+  have hU₁dense := denseRange_of_dense_span_subset_range U₁
+    (dense_span_externalTensorH1 (E := E₁) (F := F₁) B) (by
+      rintro _ ⟨⟨u, v⟩, rfl⟩
+      exact ⟨_, hU₁ u v⟩)
   exact ⟨C, hC, graph_norm_bound_of_dense_withLp_columns U₀ U₁ hU₀dense hU₁dense J T C hfinite⟩
 
 
