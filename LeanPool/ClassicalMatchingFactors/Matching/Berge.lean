@@ -268,7 +268,7 @@ private lemma edgeSet_deleteVerts_pair {M : G.Subgraph} (hM : M.IsMatching) {a b
     (hab : M.Adj a b) : (M.deleteVerts {a, b}).edgeSet = M.edgeSet \ {s(a, b)} := by
   ext e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
   simp only [Subgraph.mem_edgeSet, Subgraph.deleteVerts_adj, Set.mem_insert_iff,
     Set.mem_singleton_iff, not_or, Set.mem_sdiff]
   constructor

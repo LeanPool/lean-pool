@@ -354,11 +354,13 @@ theorem reach_inner_of_reachable (hmin : ∀ x ∈ U, ¬ TwoComp (gadget G f) U 
     ∀ (i : Fin (G.degree u.val - f u.val)) (i' : Fin (G.degree w.val - f w.val)),
     (del (gadget G f) U).Reachable
       ⟨.inr ⟨u.val, i⟩, (mem_del_verts _).mpr (F1 hmin (notMem_T_of_notMem_union u.property) i)⟩
-      ⟨.inr ⟨w.val, i'⟩, (mem_del_verts _).mpr (F1 hmin (notMem_T_of_notMem_union w.property) i')⟩ := by
+      ⟨.inr ⟨w.val, i'⟩,
+        (mem_del_verts _).mpr (F1 hmin (notMem_T_of_notMem_union w.property) i')⟩ := by
   induction p with
   | @nil x =>
     intro i i'
-    exact reach_inner hmin x.property (.inr ⟨_, i⟩) (F1 hmin (notMem_T_of_notMem_union x.property) i) rfl i'
+    exact reach_inner hmin x.property (.inr ⟨_, i⟩)
+      (F1 hmin (notMem_T_of_notMem_union x.property) i) rfl i'
   | @cons a b c hadj p ih =>
     intro i i'
     obtain ⟨i'', -⟩ := exists_inner_of_notMem_Tset (notMem_T_of_notMem_union b.property)
