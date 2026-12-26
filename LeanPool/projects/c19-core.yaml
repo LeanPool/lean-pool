@@ -40,13 +40,23 @@ main_results:
 - declaration: C19Core.CoarseGraining.native_vector_step
   informal: The vector-channel centered update is the synchronous native update with the same action-derived force.
 - declaration: C19Core.CoarseGraining.full_spatial_consistency
-  informal: Smooth spatial profiles have a bounded C19 vector truncation error.
+  informal: >-
+    For a vector layer of norm at most M and a quantitative channel Taylor remainder with constant
+    Mx against the supplied Hessian data, the C19 vector-force error is bounded by
+    (1 + 2 M / 19^2) 24 Mx ε^4. Both constants are nonnegative.
 - declaration: C19Core.CoarseGraining.full_vector_convergence
-  informal: For a finite horizon, initially matching native and reference layers, bounded reference amplitudes, channel-Taylor residual bounds, and a centered stability slack, the vector coarse-graining error has the stated explicit refinement-rate bound.
+  informal: >-
+    Bounds the vector-layer and backward-velocity error over a finite horizon of the native update.
+    It assumes matching initial layers, reference-layer amplitude at most M - 1 for M ≥ 1, supplied
+    Hessians with a channel Taylor bound, an independent centered-time reference defect bounded by
+    Mt h^2 at each step, a centered stability margin, and 0 < h ≤ 1. The companion full_vector_rate
+    bound is fourth order in ε when h ≤ ε^2 and the elapsed time n h is at most T.
 - declaration: C19Core.CoarseGraining.polarized_native_step_derivative
   informal: The polarized sector's native centered step admits the proved amplitude tangent.
 - declaration: C19Core.CoarseGraining.twoChi_vector_force
-  informal: The two-chi carrier force is reduced to native spectral rates without adding a field or an external projector.
+  informal: >-
+    The two-chi carrier force reduces to native spectral rates for a unit-modulus carrier whose
+    profile and pointwise square are both eigenfunctions of the native stencil.
 tags:
 - lattice-field-theory
 - reciprocal-action

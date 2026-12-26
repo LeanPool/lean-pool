@@ -31,7 +31,10 @@ classification:
   - 65M06
   - 81R20
 sources:
-- title: LeanDiracDerivation (extension)
+- title: LeanDiracDerivation (real-cube and spectral-packet extension)
+  id: https://github.com/gpartin/LeanDiracDerivation/tree/50fb939b16d7092fdbeb38a9e9671ecf05ca2ff2
+  relationship: other
+- title: LeanDiracDerivation (core derivation snapshot)
   id: https://github.com/gpartin/LeanDiracDerivation/tree/b9a928a71746a23a154c91f3211110e12fe18a22
   relationship: other
 - title: LeanMetricDerivation (extension)
@@ -138,12 +141,34 @@ status:
   - declaration: LeanDirac.positive_packet_convergence
   - declaration: LeanMetric.Timing.c19_radar
   - declaration: LeanMetric.operational_metric_tensor_eq
+    informal: >-
+      With positive clock and outer-cone coefficients, identifies a supplied symmetric tensor already
+      fitted to those coefficients with the existing optical metric formula.
   - declaration: LeanMetric.operational_metric_signature
+    informal: >-
+      The fitted tensor with positive clock and outer-cone coefficients has Lorentzian signature,
+      with a negative time diagonal and positive spatial diagonals. The optical dual is a two-sided inverse.
   - declaration: LeanMetric.Echo.clock_return
+    informal: >-
+      In the prepared rotating history with both loads admissible and nonzero p and h, the material
+      clock reads |r| / 19 at every site on the launch-to-front interval and at the launch site on the
+      front-to-return interval. This readout also holds at zero launch amplitude z.
   - declaration: LeanMetric.Echo.twoLegs
+    informal: >-
+      Two native updates in the prepared history with both loads admissible, a distinct neighbor, and
+      nonzero r, p, h, and launch amplitude z give a nonzero arrival at the neighbor and a nonzero
+      return contribution at the launch site after removing the known two-layer memory. The material
+      clock reads |r| / 19 on the arrival interval at the neighbor and the return interval at launch.
   - declaration: LeanGauge.Matter.regional_balance
+    informal: >-
+      On a native centered update with nonzero time step h, the phase-charge increment in a finite
+      region equals -h times the sum of its outward boundary flux.
   - declaration: LeanGauge.Matter.closed_detector_balance
+    informal: >-
+      Exposes the existing whole-site phase-charge conservation law. On a native update with nonzero
+      time step, the sum over the entire finite site type is preserved.
   - declaration: LeanGauge.Matter.zero_readout_has_zero_boundary
+    informal: Uses the finite-sum identity to show the regional outward flux is zero when every summand is zero.
 automation:
   methods:
   - method: other

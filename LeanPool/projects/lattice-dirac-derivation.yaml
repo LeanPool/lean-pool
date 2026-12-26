@@ -213,11 +213,15 @@ main_results:
   informal: Matching the face and phase currents at the same nonzero scale on a state and its conjugate
     forces zero response.
 - declaration: LeanGauge.Matter.regional_balance
-  informal: The native phase charge of a finite region changes exactly by its directed boundary flux.
+  informal: >-
+    On a native centered update with nonzero time step h, the phase-charge increment in a finite
+    region equals -h times the sum of its outward boundary flux.
 - declaration: LeanGauge.Matter.closed_detector_balance
-  informal: A closed finite detector conserves the phase charge measured by the native centered update.
+  informal: >-
+    Exposes the existing whole-site phase-charge conservation law. On a native update with nonzero
+    time step, the sum over the entire finite site type is preserved.
 - declaration: LeanGauge.Matter.zero_readout_has_zero_boundary
-  informal: If the native outward flux is pointwise zero at every site in the declared finite region, the regional boundary-flux sum is zero; a zero charge readout alone is not the premise.
+  informal: Uses the finite-sum identity to show the regional outward flux is zero when every summand is zero.
 - declaration: LeanMetric.LocalTensor.opticalMetric
   informal: For aligned nonzero amplitudes r and p, the transverse action polynomial has roots 0 <
     l < 1 < f. With x = r²/361, the prescribed radius clock and isotropic outer cone determine the
@@ -251,13 +255,24 @@ main_results:
     spatial coefficient; the unsquared nonnegative ratio tends to its square root.
     Source: [pinned optical Metric radar theorem](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/LeanMetric/Synchronization.lean#L96).
 - declaration: LeanMetric.operational_metric_tensor_eq
-  informal: A measured positive clock and cone calibration selects the unique tensor already proved by the optical metric construction.
+  informal: >-
+    With positive clock and outer-cone coefficients, identifies a supplied symmetric tensor already
+    fitted to those coefficients with the existing optical metric formula.
 - declaration: LeanMetric.operational_metric_signature
-  informal: The same operational calibration carries the proved Lorentzian sign and inverse properties to the observer-facing tensor readout.
+  informal: >-
+    The fitted tensor with positive clock and outer-cone coefficients has Lorentzian signature,
+    with a negative time diagonal and positive spatial diagonals. The optical dual is a two-sided inverse.
 - declaration: LeanMetric.Echo.clock_return
-  informal: The finite C19 return construction produces a local return clock on the same trajectory as the material clock.
+  informal: >-
+    In the prepared rotating history with both loads admissible and nonzero p and h, the material
+    clock reads |r| / 19 at every site on the launch-to-front interval and at the launch site on the
+    front-to-return interval. This readout also holds at zero launch amplitude z.
 - declaration: LeanMetric.Echo.twoLegs
-  informal: The return path decomposes into two directed C19 legs with the declared neighbor geometry.
+  informal: >-
+    Two native updates in the prepared history with both loads admissible, a distinct neighbor, and
+    nonzero r, p, h, and launch amplitude z give a nonzero arrival at the neighbor and a nonzero
+    return contribution at the launch site after removing the known two-layer memory. The material
+    clock reads |r| / 19 on the arrival interval at the neighbor and the return interval at launch.
 tags:
 - mathematical-physics
 - dirac-operator
