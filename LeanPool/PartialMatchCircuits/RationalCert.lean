@@ -9,6 +9,7 @@ module
 public import LeanPool.PartialMatchCircuits.Defs
 public import LeanPool.PartialMatchCircuits.Preliminaries
 public import LeanPool.PartialMatchCircuits.BaseCircuits
+import Mathlib.Analysis.Convex.Jensen
 
 /-!
 # Rational Certificate (Lemma 6)
@@ -38,8 +39,6 @@ namespace Ye2612
 noncomputable abbrev certA : ℝ := 3 / 400
 /-- Normalized size of the free block in the mirror-triangle certificate. -/
 noncomputable abbrev certB : ℝ := 5 / 8
-/-- Normalized size of the complementary block in the certificate. -/
-noncomputable abbrev certC : ℝ := 3 / 8
 /-- Lower endpoint of the query-density interval using the mirror-triangle circuit. -/
 noncomputable abbrev certSMinus : ℝ := 69 / 200
 /-- Upper endpoint of the query-density interval using the mirror-triangle circuit. -/
@@ -87,36 +86,9 @@ private lemma log_ratio_bounds7 {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u < 1) :
     Real.log ((1 + u) / (1 - u)) ≤
       2 * (u + u ^ 3 / 3 + u ^ 5 / 5 + u ^ 7 / (7 * (1 - u ^ 2))) := by
   constructor
-  · let f : ℝ → ℝ := fun x => Real.log ((1 + x) / (1 - x)) - 2 * (x + x ^ 3 / 3 + x ^ 5 / 5)
-    have hf_deriv : ∀ x ∈ Set.Ico (0 : ℝ) 1,
-        HasDerivAt f (2 * x ^ 6 / (1 - x ^ 2)) x := by
-      intro x hx
-      have hd_log := hasDerivAt_log_ratio (by linarith [hx.1]) hx.2
-      have hd_poly : HasDerivAt (fun t : ℝ => 2 * (t + t ^ 3 / 3 + t ^ 5 / 5))
-          (2 * (1 + x ^ 2 + x ^ 4)) x := by
-        have h1 : HasDerivAt (fun t : ℝ => t) 1 x := hasDerivAt_id x
-        have h3 : HasDerivAt (fun t : ℝ => t ^ 3 / 3) (x ^ 2) x := by
-          simpa using ((hasDerivAt_pow 3 x).div_const 3)
-        have h5 : HasDerivAt (fun t : ℝ => t ^ 5 / 5) (x ^ 4) x := by
-          simpa using ((hasDerivAt_pow 5 x).div_const 5)
-        exact ((h1.add h3).add h5).const_mul 2
-      refine (hd_log.sub hd_poly).congr_deriv ?_
-      have hne : 1 - x ^ 2 ≠ 0 := by nlinarith [hx.1, hx.2]
-      field_simp [hne]; ring
-    have hmono : MonotoneOn f (Set.Ico 0 1) := by
-      apply monotoneOn_of_deriv_nonneg (convex_Ico 0 1)
-      · intro x hx; exact (hf_deriv x hx).continuousAt.continuousWithinAt
-      · intro x hx
-        rw [interior_Ico] at hx
-        exact (hf_deriv x ⟨hx.1.le, hx.2⟩).differentiableAt.differentiableWithinAt
-      · intro x hx
-        rw [interior_Ico] at hx
-        rw [(hf_deriv x ⟨hx.1.le, hx.2⟩).deriv]
-        have hden : 0 < 1 - x ^ 2 := by nlinarith [hx.1, hx.2]
-        positivity
-    have h0 : f 0 ≤ f u := hmono ⟨le_rfl, by norm_num⟩ ⟨hu0, hu1⟩ hu0
-    have hf0 : f 0 = 0 := by simp [f]
-    rw [hf0] at h0; dsimp [f] at h0; linarith
+  · have h := Real.sum_range_le_log_div hu0 hu1 3
+    norm_num [Finset.sum_range_succ] at h
+    linarith
   · let g : ℝ → ℝ := fun x =>
       2 * (x + x ^ 3 / 3 + x ^ 5 / 5 + x ^ 7 / (7 * (1 - x ^ 2))) - Real.log ((1 + x) / (1 - x))
     have hg_deriv : ∀ x ∈ Set.Ico (0 : ℝ) 1,
@@ -239,208 +211,163 @@ private lemma log_5_bounds : (1609437912 : ℝ) / 10 ^ 9 ≤ Real.log 5 ∧ Real
     norm_num
   rw [h5]; constructor <;> linarith
 
+private lemma log_smooth_factorization {n p q : ℝ} (a b c sign : ℤ) (hq : 0 < q)
+    (hqp : q ≤ p) (h : n = 2 ^ a * 3 ^ b * 5 ^ c * (p / q) ^ sign) :
+    Real.log n =
+        (a : ℝ) * Real.log 2 + (b : ℝ) * Real.log 3 + (c : ℝ) * Real.log 5 +
+          (sign : ℝ) * Real.log (p / q) ∧
+      (let u := (p - q) / (p + q);
+        2 * (u + u ^ 3 / 3 + u ^ 5 / 5) ≤ Real.log (p / q) ∧
+          Real.log (p / q) ≤ 2 * (u + u ^ 3 / 3 + u ^ 5 / 5 + u ^ 7 / (7 * (1 - u ^ 2)))) := by
+  have hp : 0 < p := hq.trans_le hqp
+  refine ⟨?_, log_div_bounds7 hq hqp⟩
+  rw [h, Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
+    Real.log_mul (by positivity) (by positivity), Real.log_zpow, Real.log_zpow, Real.log_zpow,
+    Real.log_zpow]
+
 private lemma log_7_bounds : (1945910141 : ℝ) / 10 ^ 9 ≤ Real.log 7 ∧ Real.log 7 ≤ 1945910154 / 10
   ^ 9 := by
-  have h2 := log_2_bounds; have h3 := log_3_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 4375) (q := 4374) (by norm_num) (by norm_num)
-  have hid : Real.log 7 = Real.log 2 + 7 * Real.log 3 - 4 * Real.log 5 + Real.log (4375 / 4374)
-    := by
-    have heq : (7 : ℝ) * 5 ^ 4 = 2 * 3 ^ 7 * (4375 / 4374) := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
-      Real.log_mul (by norm_num) (by positivity), Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 7)
+    (p := 4375) (q := 4374) 1 7 (-4) 1
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_11_bounds : (2397895264 : ℝ) / 10 ^ 9 ≤ Real.log 11 ∧ Real.log 11 ≤ 2397895280 /
   10 ^ 9 := by
-  have h2 := log_2_bounds; have h3 := log_3_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 6912) (q := 6875) (by norm_num) (by norm_num)
-  have hid : Real.log 11 = 8 * Real.log 2 + 3 * Real.log 3 - 4 * Real.log 5 - Real.log
-    (6912 / 6875) := by
-    have heq : (11 : ℝ) * 5 ^ 4 * (6912 / 6875) = 2 ^ 8 * 3 ^ 3 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by positivity),
-      Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 11)
+    (p := 6912) (q := 6875) 8 3 (-4) (-1)
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_13_bounds : (2564949353 : ℝ) / 10 ^ 9 ≤ Real.log 13 ∧ Real.log 13 ≤ 2564949363 /
   10 ^ 9 := by
-  have h2 := log_2_bounds; have h3 := log_3_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 625) (q := 624) (by norm_num) (by norm_num)
-  have hid : Real.log 13 = -4 * Real.log 2 - Real.log 3 + 4 * Real.log 5 - Real.log (625 / 624)
-    := by
-    have heq : (13 : ℝ) * 2 ^ 4 * 3 * (625 / 624) = 5 ^ 4 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by norm_num),
-      Real.log_mul (by norm_num) (by positivity), Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 13)
+    (p := 625) (q := 624) (-4) (-1) 4 (-1)
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_23_bounds : (3135494210 : ℝ) / 10 ^ 9 ≤ Real.log 23 ∧ Real.log 23 ≤ 3135494221 /
   10 ^ 9 := by
-  have h2 := log_2_bounds; have h3 := log_3_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 576) (q := 575) (by norm_num) (by norm_num)
-  have hid : Real.log 23 = 6 * Real.log 2 + 2 * Real.log 3 - 2 * Real.log 5 - Real.log (576 / 575)
-    := by
-    have heq : (23 : ℝ) * 5 ^ 2 * (576 / 575) = 2 ^ 6 * 3 ^ 2 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by positivity),
-      Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 23)
+    (p := 576) (q := 575) 6 2 (-2) (-1)
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_29_bounds : (3367295825 : ℝ) / 10 ^ 9 ≤ Real.log 29 ∧ Real.log 29 ≤ 3367295836 /
   10 ^ 9 := by
-  have h2 := log_2_bounds; have h3 := log_3_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 3132) (q := 3125) (by norm_num) (by norm_num)
-  have hid : Real.log 29 = -2 * Real.log 2 - 3 * Real.log 3 + 5 * Real.log 5 + Real.log
-    (3132 / 3125) := by
-    have heq : (29 : ℝ) * 2 ^ 2 * 3 ^ 3 = 5 ^ 5 * (3132 / 3125) := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by positivity),
-      Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 29)
+    (p := 3132) (q := 3125) (-2) (-3) 5 1
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_43_bounds : (3761200111 : ℝ) / 10 ^ 9 ≤ Real.log 43 ∧ Real.log 43 ≤ 3761200119 /
   10 ^ 9 := by
-  have h2 := log_2_bounds; have h3 := log_3_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 216) (q := 215) (by norm_num) (by norm_num)
-  have hid : Real.log 43 = 3 * Real.log 2 + 3 * Real.log 3 - Real.log 5 - Real.log (216 / 215) := by
-    have heq : (43 : ℝ) * 5 * (216 / 215) = 2 ^ 3 * 3 ^ 3 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by norm_num),
-      Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 43)
+    (p := 216) (q := 215) 3 3 (-1) (-1)
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_47_bounds : (3850147598 : ℝ) / 10 ^ 9 ≤ Real.log 47 ∧ Real.log 47 ≤ 3850147606 /
   10 ^ 9 := by
-  have h2 := log_2_bounds; have h3 := log_3_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 376) (q := 375) (by norm_num) (by norm_num)
-  have hid : Real.log 47 = -3 * Real.log 2 + Real.log 3 + 3 * Real.log 5 + Real.log (376 / 375)
-    := by
-    have heq : (47 : ℝ) * 2 ^ 3 = 3 * 5 ^ 3 * (376 / 375) := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
-      Real.log_mul (by norm_num) (by positivity), Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 47)
+    (p := 376) (q := 375) (-3) 1 3 1
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_59_bounds : (4077537433 : ℝ) / 10 ^ 9 ≤ Real.log 59 ∧ Real.log 59 ≤ 4077537452 /
   10 ^ 9 := by
-  have h2 := log_2_bounds; have h3 := log_3_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 36875) (q := 36864) (by norm_num) (by norm_num)
-  have hid : Real.log 59 = 12 * Real.log 2 + 2 * Real.log 3 - 4 * Real.log 5 + Real.log
-    (36875 / 36864) := by
-    have heq : (59 : ℝ) * 5 ^ 4 = 2 ^ 12 * 3 ^ 2 * (36875 / 36864) := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
-      Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 59)
+    (p := 36875) (q := 36864) 12 2 (-4) 1
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_61_bounds : (4110873859 : ℝ) / 10 ^ 9 ≤ Real.log 61 ∧ Real.log 61 ≤ 4110873867 /
   10 ^ 9 := by
-  have h2 := log_2_bounds; have h3 := log_3_bounds
-  have hr := log_div_bounds7 (p := 244) (q := 243) (by norm_num) (by norm_num)
-  have hid : Real.log 61 = -2 * Real.log 2 + 5 * Real.log 3 + Real.log (244 / 243) := by
-    have heq : (61 : ℝ) * 2 ^ 2 = 3 ^ 5 * (244 / 243) := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
-      Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 61)
+    (p := 244) (q := 243) (-2) 5 0 1
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_73_bounds : (4290459436 : ℝ) / 10 ^ 9 ≤ Real.log 73 ∧ Real.log 73 ≤ 4290459445 /
   10 ^ 9 := by
-  have h2 := log_2_bounds; have h3 := log_3_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 730) (q := 729) (by norm_num) (by norm_num)
-  have hid : Real.log 73 = -Real.log 2 + 6 * Real.log 3 - Real.log 5 + Real.log (730 / 729) := by
-    have heq : (73 : ℝ) * 2 * 5 = 3 ^ 6 * (730 / 729) := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by norm_num), Real.log_mul (by norm_num) (by norm_num),
-      Real.log_mul (by positivity) (by positivity), Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 73)
+    (p := 730) (q := 729) (-1) 6 (-1) 1
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_113_bounds : (4727387816 : ℝ) / 10 ^ 9 ≤ Real.log 113 ∧ Real.log 113 ≤
   4727387822 / 10 ^ 9 := by
-  have h2 := log_2_bounds; have h3 := log_3_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 226) (q := 225) (by norm_num) (by norm_num)
-  have hid : Real.log 113 = -Real.log 2 + 2 * Real.log 3 + 2 * Real.log 5 + Real.log (226 / 225)
-    := by
-    have heq : (113 : ℝ) * 2 = 3 ^ 2 * 5 ^ 2 * (226 / 225) := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by norm_num), Real.log_mul (by positivity) (by positivity),
-      Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 113)
+    (p := 226) (q := 225) (-1) 2 2 1
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_131_bounds : (4875197313 : ℝ) / 10 ^ 9 ≤ Real.log 131 ∧ Real.log 131 ≤
   4875197331 / 10 ^ 9 := by
-  have h2 := log_2_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 16384) (q := 16375) (by norm_num) (by norm_num)
-  have hid : Real.log 131 = 14 * Real.log 2 - 3 * Real.log 5 - Real.log (16384 / 16375) := by
-    have heq : (131 : ℝ) * 5 ^ 3 * (16384 / 16375) = 2 ^ 14 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by positivity),
-      Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 131)
+    (p := 16384) (q := 16375) 14 0 (-3) (-1)
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_139_bounds : (4934473930 : ℝ) / 10 ^ 9 ≤ Real.log 139 ∧ Real.log 139 ≤
   4934473938 / 10 ^ 9 := by
-  have h2 := log_2_bounds; have h3 := log_3_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 1251) (q := 1250) (by norm_num) (by norm_num)
-  have hid : Real.log 139 = Real.log 2 - 2 * Real.log 3 + 4 * Real.log 5 + Real.log (1251 / 1250)
-    := by
-    have heq : (139 : ℝ) * 3 ^ 2 = 2 * 5 ^ 4 * (1251 / 1250) := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
-      Real.log_mul (by norm_num) (by positivity), Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 139)
+    (p := 1251) (q := 1250) 1 (-2) 4 1
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_181_bounds : (5198497028 : ℝ) / 10 ^ 9 ≤ Real.log 181 ∧ Real.log 181 ≤
   5198497034 / 10 ^ 9 := by
-  have h2 := log_2_bounds; have h3 := log_3_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 181) (q := 180) (by norm_num) (by norm_num)
-  have hid : Real.log 181 = 2 * Real.log 2 + 2 * Real.log 3 + Real.log 5 + Real.log (181 / 180)
-    := by
-    have heq : (181 : ℝ) = 2 ^ 2 * 3 ^ 2 * 5 * (181 / 180) := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by norm_num),
-      Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 181)
+    (p := 181) (q := 180) 2 2 1 1
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_347_bounds : (5849324777 : ℝ) / 10 ^ 9 ≤ Real.log 347 ∧ Real.log 347 ≤
   5849324785 / 10 ^ 9 := by
-  have h3 := log_3_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 3125) (q := 3123) (by norm_num) (by norm_num)
-  have hid : Real.log 347 = -2 * Real.log 3 + 5 * Real.log 5 - Real.log (3125 / 3123) := by
-    have heq : (347 : ℝ) * 3 ^ 2 * (3125 / 3123) = 5 ^ 5 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by positivity),
-      Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 347)
+    (p := 3125) (q := 3123) 0 (-2) 5 (-1)
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 private lemma log_6469_bounds : (8774776810 : ℝ) / 10 ^ 9 ≤ Real.log 6469 ∧ Real.log 6469 ≤
   8774776820 / 10 ^ 9 := by
-  have h2 := log_2_bounds; have h3 := log_3_bounds; have h5 := log_5_bounds
-  have hr := log_div_bounds7 (p := 6480) (q := 6469) (by norm_num) (by norm_num)
-  have hid : Real.log 6469 = 4 * Real.log 2 + 4 * Real.log 3 + Real.log 5 - Real.log (6480 / 6469)
-    := by
-    have heq : (6469 : ℝ) * (6480 / 6469) = 2 ^ 4 * 3 ^ 4 * 5 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by norm_num),
-      Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
-  norm_num at hr; rw [hid]; constructor <;> linarith
+  obtain ⟨h, hlo, hhi⟩ := log_smooth_factorization (n := 6469)
+    (p := 6480) (q := 6469) 4 4 1 (-1)
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [h]
+  norm_num at hlo hhi ⊢
+  constructor <;> linarith [log_2_bounds, log_3_bounds, log_5_bounds]
 
 /-! ## Lemma 6(1): Lower Bound on `γ_FV` -/
 
@@ -481,16 +408,78 @@ theorem cert_gammaLo_lt_gammaFV : certGammaLo < gammaFV :=
 
 /-! ## Lemma 6(2): Outside the Danger Band `[s_-, s_+]` -/
 
+private lemma log_one_sub_certB : Real.log (1 - certB) = Real.log 3 - 3 * Real.log 2 := by
+  have heq : (1 - certB) * 2 ^ 3 = 3 := by norm_num
+  have h := congr_arg Real.log heq
+  rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow] at h; push_cast at h; linarith
+
+private lemma log_one_sub_one_sub_certB :
+    Real.log (1 - (1 - certB)) = Real.log 5 - 3 * Real.log 2 := by
+  have heq : (1 - (1 - certB)) * 2 ^ 3 = 5 := by norm_num
+  have h := congr_arg Real.log heq
+  rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow] at h; push_cast at h; linarith
+
+private lemma log_two_mul_certA :
+    Real.log (2 * certA) = Real.log 3 - 3 * Real.log 2 - 2 * Real.log 5 := by
+  have heq : (2 * certA) * (2 ^ 3 * 5 ^ 2) = 3 := by norm_num
+  have h := congr_arg Real.log heq
+  rw [Real.log_mul (by norm_num : (2 * certA : ℝ) ≠ 0) (by positivity),
+    Real.log_mul (by positivity : (2 : ℝ) ^ 3 ≠ 0) (by positivity : (5 : ℝ) ^ 2 ≠ 0),
+    Real.log_pow, Real.log_pow] at h; push_cast at h; linarith
+
+private lemma log_one_sub_certB_sub_two_mul_certA :
+    Real.log ((1 - certB) - 2 * certA) = 2 * Real.log 3 - 2 * Real.log 5 := by
+  have heq : ((1 - certB) - 2 * certA) * 5 ^ 2 = 3 ^ 2 := by norm_num
+  have h := congr_arg Real.log heq
+  rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow, Real.log_pow] at h; push_cast
+    at h; linarith
+
+private lemma log_thirteen_div_twelve :
+    Real.log ((13 : ℝ) / 12) = Real.log 13 - 2 * Real.log 2 - Real.log 3 := by
+  have heq : ((13 : ℝ) / 12) * (2 ^ 2 * 3) = 13 := by norm_num
+  have h := congr_arg Real.log heq
+  rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by norm_num),
+    Real.log_pow] at h; push_cast at h; linarith
+
+private lemma log_twelve : Real.log 12 = 2 * Real.log 2 + Real.log 3 := by
+  have heq : (12 : ℝ) = 2 ^ 2 * 3 := by norm_num
+  have h := congr_arg Real.log heq
+  rw [Real.log_mul (by positivity) (by norm_num), Real.log_pow] at h; push_cast at h; linarith
+
+private lemma log_nine_div_eight : Real.log ((9 : ℝ) / 8) = 2 * Real.log 3 - 3 * Real.log 2 := by
+  have heq : ((9 : ℝ) / 8) * 2 ^ 3 = 3 ^ 2 := by norm_num
+  have h := congr_arg Real.log heq
+  rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow, Real.log_pow] at h; push_cast
+    at h; linarith
+
+private lemma log_one_sub_certSMinus :
+    Real.log (1 - certSMinus) = Real.log 131 - 3 * Real.log 2 - 2 * Real.log 5 := by
+  have heq : (1 - certSMinus) * (2 ^ 3 * 5 ^ 2) = 131 := by norm_num
+  have h := congr_arg Real.log heq
+  rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
+    Real.log_pow, Real.log_pow] at h
+  push_cast at h; linarith
+
+private lemma log_one_sub_certSPlus :
+    Real.log (1 - certSPlus) = Real.log 11 + Real.log 29 - 2 * Real.log 2 - 3 * Real.log 5 := by
+  have heq : (1 - certSPlus) * (2 ^ 2 * 5 ^ 3) = 11 * 29 := by norm_num
+  have h := congr_arg Real.log heq
+  rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
+    Real.log_mul (by norm_num) (by norm_num), Real.log_pow, Real.log_pow] at h
+  push_cast at h; linarith
+
+private lemma log_certR0 : Real.log certR0 = Real.log 47 - 5 * Real.log 2 - Real.log 5 := by
+  have heq : certR0 * (2 ^ 5 * 5) = 47 := by norm_num
+  have h := congr_arg Real.log heq
+  rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by norm_num),
+    Real.log_pow] at h
+  push_cast at h; linarith
+
 private lemma cert_lamS_sMinus : lamS certSMinus certR0 < certR0 := by
   rw [lamS_eq]; unfold Real.logb
   have hL2 := log_2_bounds; have hL5 := log_5_bounds; have hL7 := log_7_bounds
   have hL47 := log_47_bounds; have hL73 := log_73_bounds; have hL131 := log_131_bounds
-  have h1 : Real.log (1 - certSMinus) = Real.log 131 - 3 * Real.log 2 - 2 * Real.log 5 := by
-    have heq : (1 - certSMinus) * (2 ^ 3 * 5 ^ 2) = 131 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
-      Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
+  have h1 := log_one_sub_certSMinus
   have h2 : Real.log (certSMinus + certR0) = Real.log 7 + Real.log 73 - 5 * Real.log 2 - 2 *
     Real.log 5 := by
     have heq : (certSMinus + certR0) * (2 ^ 5 * 5 ^ 2) = 7 * 73 := by norm_num
@@ -498,12 +487,7 @@ private lemma cert_lamS_sMinus : lamS certSMinus certR0 < certR0 := by
     rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
       Real.log_mul (by norm_num) (by norm_num), Real.log_pow, Real.log_pow] at h
     push_cast at h; linarith
-  have h3 : Real.log certR0 = Real.log 47 - 5 * Real.log 2 - Real.log 5 := by
-    have heq : certR0 * (2 ^ 5 * 5) = 47 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by norm_num),
-      Real.log_pow] at h
-    push_cast at h; linarith
+  have h3 := log_certR0
   have hnum : -(1 - certSMinus) * Real.log (1 - certSMinus) -
       (certSMinus + certR0) * Real.log (certSMinus + certR0) + certR0 * Real.log certR0 <
       certR0 * Real.log 2 := by
@@ -522,13 +506,7 @@ private lemma cert_lamS_sPlus : lamS certSPlus certR0 < certR0 := by
   have hL2 := log_2_bounds; have hL5 := log_5_bounds; have hL11 := log_11_bounds
   have hL29 := log_29_bounds; have hL43 := log_43_bounds; have hL47 := log_47_bounds
   have hL61 := log_61_bounds
-  have h1 : Real.log (1 - certSPlus) = Real.log 11 + Real.log 29 - 2 * Real.log 2 - 3 * Real.log 5
-    := by
-    have heq : (1 - certSPlus) * (2 ^ 2 * 5 ^ 3) = 11 * 29 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
-      Real.log_mul (by norm_num) (by norm_num), Real.log_pow, Real.log_pow] at h
-    push_cast at h; linarith
+  have h1 := log_one_sub_certSPlus
   have h2 : Real.log (certSPlus + certR0) = Real.log 43 + Real.log 61 - 5 * Real.log 2 - 3 *
     Real.log 5 := by
     have heq : (certSPlus + certR0) * (2 ^ 5 * 5 ^ 3) = 43 * 61 := by norm_num
@@ -536,12 +514,7 @@ private lemma cert_lamS_sPlus : lamS certSPlus certR0 < certR0 := by
     rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
       Real.log_mul (by norm_num) (by norm_num), Real.log_pow, Real.log_pow] at h
     push_cast at h; linarith
-  have h3 : Real.log certR0 = Real.log 47 - 5 * Real.log 2 - Real.log 5 := by
-    have heq : certR0 * (2 ^ 5 * 5) = 47 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by norm_num),
-      Real.log_pow] at h
-    push_cast at h; linarith
+  have h3 := log_certR0
   have hnum : -(1 - certSPlus) * Real.log (1 - certSPlus) -
       (certSPlus + certR0) * Real.log (certSPlus + certR0) + certR0 * Real.log certR0 <
       certR0 * Real.log 2 := by
@@ -683,26 +656,15 @@ private lemma cert_triExp_sMinus_lt {τ : ℝ} (hτ_val : τ = certT2 ∨ τ = c
   have hL2 := log_2_bounds; have hL3 := log_3_bounds; have hL5 := log_5_bounds
   have hL11 := log_11_bounds; have hL13 := log_13_bounds; have hL23 := log_23_bounds
   have hL59 := log_59_bounds; have hL131 := log_131_bounds
-  have hl_c : Real.log (1 - certB) = Real.log 3 - 3 * Real.log 2 := by
-    have heq : (1 - certB) * 2 ^ 3 = 3 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow] at h; push_cast at h; linarith
-  have hl_1c : Real.log (1 - (1 - certB)) = Real.log 5 - 3 * Real.log 2 := by
-    have heq : (1 - (1 - certB)) * 2 ^ 3 = 5 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow] at h; push_cast at h; linarith
+  have hl_c := log_one_sub_certB
+  have hl_1c := log_one_sub_one_sub_certB
   have hl_s : Real.log certSMinus = Real.log 3 + Real.log 23 - 3 * Real.log 2 - 2 * Real.log 5 := by
     have heq : certSMinus * (2 ^ 3 * 5 ^ 2) = 3 * 23 := by norm_num
     have h := congr_arg Real.log heq
     rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
       Real.log_mul (by norm_num) (by norm_num), Real.log_pow, Real.log_pow] at h; push_cast at h;
         linarith
-  have hl_2a : Real.log (2 * certA) = Real.log 3 - 3 * Real.log 2 - 2 * Real.log 5 := by
-    have heq : (2 * certA) * (2 ^ 3 * 5 ^ 2) = 3 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num : (2 * certA : ℝ) ≠ 0) (by positivity),
-      Real.log_mul (by positivity : (2 : ℝ) ^ 3 ≠ 0) (by positivity : (5 : ℝ) ^ 2 ≠ 0),
-      Real.log_pow, Real.log_pow] at h; push_cast at h; linarith
+  have hl_2a := log_two_mul_certA
   have hl_s2a : Real.log (certSMinus - 2 * certA) = Real.log 3 + Real.log 11 - 2 * Real.log 2 - 2
     * Real.log 5 := by
     have heq : (certSMinus - 2 * certA) * (2 ^ 2 * 5 ^ 2) = 3 * 11 := by norm_num
@@ -710,39 +672,19 @@ private lemma cert_triExp_sMinus_lt {τ : ℝ} (hτ_val : τ = certT2 ∨ τ = c
     rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
       Real.log_mul (by norm_num) (by norm_num), Real.log_pow, Real.log_pow] at h; push_cast at h;
         linarith
-  have hl_1s : Real.log (1 - certSMinus) = Real.log 131 - 3 * Real.log 2 - 2 * Real.log 5 := by
-    have heq : (1 - certSMinus) * (2 ^ 3 * 5 ^ 2) = 131 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
-      Real.log_pow, Real.log_pow] at h; push_cast at h; linarith
-  have hl_c2a : Real.log ((1 - certB) - 2 * certA) = 2 * Real.log 3 - 2 * Real.log 5 := by
-    have heq : ((1 - certB) - 2 * certA) * 5 ^ 2 = 3 ^ 2 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow, Real.log_pow] at h; push_cast
-      at h; linarith
+  have hl_1s := log_one_sub_certSMinus
+  have hl_c2a := log_one_sub_certB_sub_two_mul_certA
   have hl_rem : Real.log ((1 - certSMinus) - ((1 - certB) - 2 * certA)) = Real.log 59 - 3 *
     Real.log 2 - 2 * Real.log 5 := by
     have heq : ((1 - certSMinus) - ((1 - certB) - 2 * certA)) * (2 ^ 3 * 5 ^ 2) = 59 := by norm_num
     have h := congr_arg Real.log heq
     rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
       Real.log_pow, Real.log_pow] at h; push_cast at h; linarith
-  have hl_1312 : Real.log ((13 : ℝ) / 12) = Real.log 13 - 2 * Real.log 2 - Real.log 3 := by
-    have heq : ((13 : ℝ) / 12) * (2 ^ 2 * 3) = 13 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by norm_num),
-      Real.log_pow] at h; push_cast at h; linarith
-  have hl_12 : Real.log 12 = 2 * Real.log 2 + Real.log 3 := by
-    have heq : (12 : ℝ) = 2 ^ 2 * 3 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by positivity) (by norm_num), Real.log_pow] at h; push_cast at h; linarith
-  have hl_98 : Real.log ((9 : ℝ) / 8) = 2 * Real.log 3 - 3 * Real.log 2 := by
-    have heq : ((9 : ℝ) / 8) * 2 ^ 3 = 3 ^ 2 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow, Real.log_pow] at h; push_cast
-      at h; linarith
+  have hl_1312 := log_thirteen_div_twelve
+  have hl_12 := log_twelve
+  have hl_98 := log_nine_div_eight
   unfold triExp kappa binEnt h2 Real.logb
-  have hlog1 : Real.log 1 = 0 := Real.log_one
-  rw [hlog1, hl_c, hl_1c, hl_s, hl_2a, hl_s2a, hl_1s, hl_c2a, hl_rem, hl_1312, hl_12, hl_98]
+  rw [Real.log_one, hl_c, hl_1c, hl_s, hl_2a, hl_s2a, hl_1s, hl_c2a, hl_rem, hl_1312, hl_12, hl_98]
   have hlog2 : 0 < Real.log 2 := log2_pos
   rcases hτ_val with rfl | rfl
   · refine lt_of_mul_lt_mul_right ?_ hlog2.le
@@ -758,66 +700,33 @@ private lemma cert_triExp_sPlus_lt {τ : ℝ} (hτ_val : τ = certT2 ∨ τ = ce
   have hL2 := log_2_bounds; have hL3 := log_3_bounds; have hL5 := log_5_bounds
   have hL11 := log_11_bounds; have hL13 := log_13_bounds; have hL29 := log_29_bounds
   have hL139 := log_139_bounds; have hL181 := log_181_bounds; have hL347 := log_347_bounds
-  have hl_c : Real.log (1 - certB) = Real.log 3 - 3 * Real.log 2 := by
-    have heq : (1 - certB) * 2 ^ 3 = 3 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow] at h; push_cast at h; linarith
-  have hl_1c : Real.log (1 - (1 - certB)) = Real.log 5 - 3 * Real.log 2 := by
-    have heq : (1 - (1 - certB)) * 2 ^ 3 = 5 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow] at h; push_cast at h; linarith
+  have hl_c := log_one_sub_certB
+  have hl_1c := log_one_sub_one_sub_certB
   have hl_s : Real.log certSPlus = Real.log 181 - 2 * Real.log 2 - 3 * Real.log 5 := by
     have heq : certSPlus * (2 ^ 2 * 5 ^ 3) = 181 := by norm_num
     have h := congr_arg Real.log heq
     rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
       Real.log_pow, Real.log_pow] at h; push_cast at h; linarith
-  have hl_2a : Real.log (2 * certA) = Real.log 3 - 3 * Real.log 2 - 2 * Real.log 5 := by
-    have heq : (2 * certA) * (2 ^ 3 * 5 ^ 2) = 3 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num : (2 * certA : ℝ) ≠ 0) (by positivity),
-      Real.log_mul (by positivity : (2 : ℝ) ^ 3 ≠ 0) (by positivity : (5 : ℝ) ^ 2 ≠ 0),
-      Real.log_pow, Real.log_pow] at h; push_cast at h; linarith
+  have hl_2a := log_two_mul_certA
   have hl_s2a : Real.log (certSPlus - 2 * certA) = Real.log 347 - 3 * Real.log 2 - 3 * Real.log 5
     := by
     have heq : (certSPlus - 2 * certA) * (2 ^ 3 * 5 ^ 3) = 347 := by norm_num
     have h := congr_arg Real.log heq
     rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
       Real.log_pow, Real.log_pow] at h; push_cast at h; linarith
-  have hl_1s : Real.log (1 - certSPlus) = Real.log 11 + Real.log 29 - 2 * Real.log 2 - 3 *
-    Real.log 5 := by
-    have heq : (1 - certSPlus) * (2 ^ 2 * 5 ^ 3) = 11 * 29 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
-      Real.log_mul (by norm_num) (by norm_num), Real.log_pow, Real.log_pow] at h; push_cast at h;
-        linarith
-  have hl_c2a : Real.log ((1 - certB) - 2 * certA) = 2 * Real.log 3 - 2 * Real.log 5 := by
-    have heq : ((1 - certB) - 2 * certA) * 5 ^ 2 = 3 ^ 2 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow, Real.log_pow] at h; push_cast
-      at h; linarith
+  have hl_1s := log_one_sub_certSPlus
+  have hl_c2a := log_one_sub_certB_sub_two_mul_certA
   have hl_rem : Real.log ((1 - certSPlus) - ((1 - certB) - 2 * certA)) = Real.log 139 - 2 *
     Real.log 2 - 3 * Real.log 5 := by
     have heq : ((1 - certSPlus) - ((1 - certB) - 2 * certA)) * (2 ^ 2 * 5 ^ 3) = 139 := by norm_num
     have h := congr_arg Real.log heq
     rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
       Real.log_pow, Real.log_pow] at h; push_cast at h; linarith
-  have hl_1312 : Real.log ((13 : ℝ) / 12) = Real.log 13 - 2 * Real.log 2 - Real.log 3 := by
-    have heq : ((13 : ℝ) / 12) * (2 ^ 2 * 3) = 13 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by norm_num),
-      Real.log_pow] at h; push_cast at h; linarith
-  have hl_12 : Real.log 12 = 2 * Real.log 2 + Real.log 3 := by
-    have heq : (12 : ℝ) = 2 ^ 2 * 3 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by positivity) (by norm_num), Real.log_pow] at h; push_cast at h; linarith
-  have hl_98 : Real.log ((9 : ℝ) / 8) = 2 * Real.log 3 - 3 * Real.log 2 := by
-    have heq : ((9 : ℝ) / 8) * 2 ^ 3 = 3 ^ 2 := by norm_num
-    have h := congr_arg Real.log heq
-    rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow, Real.log_pow] at h; push_cast
-      at h; linarith
+  have hl_1312 := log_thirteen_div_twelve
+  have hl_12 := log_twelve
+  have hl_98 := log_nine_div_eight
   unfold triExp kappa binEnt h2 Real.logb
-  have hlog1 : Real.log 1 = 0 := Real.log_one
-  rw [hlog1, hl_c, hl_1c, hl_s, hl_2a, hl_s2a, hl_1s, hl_c2a, hl_rem, hl_1312, hl_12, hl_98]
+  rw [Real.log_one, hl_c, hl_1c, hl_s, hl_2a, hl_s2a, hl_1s, hl_c2a, hl_rem, hl_1312, hl_12, hl_98]
   have hlog2 : 0 < Real.log 2 := log2_pos
   rcases hτ_val with rfl | rfl
   · refine lt_of_mul_lt_mul_right ?_ hlog2.le
@@ -886,11 +795,13 @@ theorem cert_triExp_lt_gamma0 {s τ : ℝ} (hs : s ∈ Set.Icc certSMinus certSP
     rw [heq]
     exact (hκ.smul ht0).add hlin
   have ht2_bound : triExp certA certB s certT2 < certGamma0 := by
-    have hmax := convexOn_le_max_endpoints (hconv_fixed certT2 (by norm_num) (by norm_num)) hs
+    have hmax := (hconv_fixed certT2 (by norm_num) (by norm_num)).le_max_of_mem_Icc
+      (by norm_num) (by norm_num) hs
     exact lt_of_le_of_lt hmax (max_lt (cert_triExp_sMinus_lt (Or.inl rfl)) (cert_triExp_sPlus_lt
       (Or.inl rfl)))
   have ht3_bound : triExp certA certB s certT3 < certGamma0 := by
-    have hmax := convexOn_le_max_endpoints (hconv_fixed certT3 (by norm_num) (by norm_num)) hs
+    have hmax := (hconv_fixed certT3 (by norm_num) (by norm_num)).le_max_of_mem_Icc
+      (by norm_num) (by norm_num) hs
     exact lt_of_le_of_lt hmax (max_lt (cert_triExp_sMinus_lt (Or.inr rfl)) (cert_triExp_sPlus_lt
       (Or.inr rfl)))
   rw [haff]

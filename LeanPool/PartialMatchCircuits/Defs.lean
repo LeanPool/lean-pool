@@ -74,30 +74,47 @@ abbrev ExactZCircuit.R {n : ℕ} (C : ExactZCircuit n) :
 theorem ExactZCircuit.mul_eq {n : ℕ} (C : ExactZCircuit n) :
     C.1.2.1 * C.1.2.2 = partialMatchKron n := C.2
 
+namespace CircuitDegree
+
+/-- Number of nonzero entries in a row or column of a circuit factor. -/
+abbrev nonzeroCount {m : ℕ} (entries : Fin m → ℤ) : ℕ :=
+  (Finset.univ.filter fun j => entries j ≠ 0).card
+
+/-- Largest number of nonzero entries among a finite family of rows or columns. -/
+abbrev maximumSide {ι : Type*} {m : ℕ} [Fintype ι] (entries : ι → Fin m → ℤ) : ℕ :=
+  Finset.univ.sup fun i => nonzeroCount (entries i)
+
+/-- Largest row degree of the left factor or column degree of the right factor. -/
+abbrev maximum {X Y : Type*} {m : ℕ} [Fintype X] [Fintype Y]
+    (left : Matrix X (Fin m) ℤ) (right : Matrix (Fin m) Y ℤ) : ℕ :=
+  max (maximumSide left) (maximumSide fun y j => right j y)
+
+end CircuitDegree
+
 /-- Degree `deg_L(C, x) = nnz(L_{x, *})` of input gate `x` in `C` (`arXiv:2612.05835v1`,
 Definition 3.2, p. 13). -/
 def ExactZCircuit.degL {n : ℕ} (C : ExactZCircuit n) (x : BinStr n) : ℕ :=
-  (Finset.univ.filter (fun (j : Fin C.1.1) ↦ C.1.2.1 x j ≠ 0)).card
+  CircuitDegree.nonzeroCount (C.L x)
 
 /-- Degree `deg_R(C, y) = nnz(R_{*, y})` of output gate `y` in `C` (`arXiv:2612.05835v1`,
 Definition 3.2, p. 13). -/
 def ExactZCircuit.degR {n : ℕ} (C : ExactZCircuit n) (y : Query n) : ℕ :=
-  (Finset.univ.filter (fun (j : Fin C.1.1) ↦ C.1.2.2 j y ≠ 0)).card
+  CircuitDegree.nonzeroCount fun j => C.R j y
 
 /-- Maximum input-gate degree `deg_L(C) = max_{x ∈ {0, 1}^n} deg_L(C, x)` (`arXiv:2612.05835v1`,
 Definition 3.2, p. 13). -/
 def ExactZCircuit.maxDegL {n : ℕ} (C : ExactZCircuit n) : ℕ :=
-  Finset.univ.sup (ExactZCircuit.degL C)
+  CircuitDegree.maximumSide C.L
 
 /-- Maximum output-gate degree `deg_R(C) = max_{y ∈ {0, 1, *}^n} deg_R(C, y)`
 (`arXiv:2612.05835v1`, Definition 3.2, p. 13). -/
 def ExactZCircuit.maxDegR {n : ℕ} (C : ExactZCircuit n) : ℕ :=
-  Finset.univ.sup (ExactZCircuit.degR C)
+  CircuitDegree.maximumSide fun y j => C.R j y
 
 /-- Maximum degree `D(C) = max{deg_L(C), deg_R(C)}` of `C` (`arXiv:2612.05835v1`, Definition 3.2,
 p. 13). -/
 def ExactZCircuit.maxDeg {n : ℕ} (C : ExactZCircuit n) : ℕ :=
-  max (ExactZCircuit.maxDegL C) (ExactZCircuit.maxDegR C)
+  CircuitDegree.maximum C.L C.R
 
 /-- Minimum maximum degree `D_{EXACT_ℤ}(P₁^{\otimes n})` over all `EXACT_ℤ` depth-2 linear circuits
 computing `P₁^{\otimes n}` (`arXiv:2612.05835v1`, Definition 3.3, p. 14). -/

@@ -167,102 +167,64 @@ theorem choose_le_two_rpow_h2 {u v : ℕ} (hvu : v ≤ u) :
     mul_one, one_mul] at hmul
   exact hmul
 
+private lemma binom_term_step_scale {u v j : ℕ} (hvu : v ≤ u) (hju : j < u) :
+    let p : ℝ := (v : ℝ) / u
+    ∃ c : ℝ, 0 ≤ c ∧
+      ((j : ℝ) + 1) * ((u.choose j : ℝ) * p ^ j * (1 - p) ^ (u - j)) =
+        c * (((u : ℝ) - v) * ((j : ℝ) + 1)) ∧
+      ((j : ℝ) + 1) * ((u.choose (j + 1) : ℝ) * p ^ (j + 1) * (1 - p) ^ (u - (j + 1))) =
+        c * (((u : ℝ) - j) * (v : ℝ)) := by
+  intro p
+  have hu : (0 : ℝ) < u := Nat.cast_pos.mpr (Nat.zero_lt_of_lt hju)
+  have hq : 1 - p = ((u : ℝ) - v) / u := by dsimp [p]; field_simp
+  have hq_nonneg : 0 ≤ 1 - p := by
+    rw [hq]
+    exact div_nonneg (sub_nonneg.mpr (Nat.cast_le.mpr hvu)) hu.le
+  have hidx : u - j = (u - (j + 1)) + 1 := by omega
+  have hpow : (1 - p) ^ (u - j) = (1 - p) ^ (u - (j + 1)) * (1 - p) := by
+    rw [hidx, pow_succ]
+  have hchoose_nat : (j + 1) * u.choose (j + 1) = (u - j) * u.choose j := by
+    linarith [Nat.choose_succ_right_eq u j]
+  have hchoose : ((j : ℝ) + 1) * (u.choose (j + 1) : ℝ) = ((u : ℝ) - j) * (u.choose j : ℝ) := by
+    have h := congr_arg (Nat.cast (R := ℝ)) hchoose_nat
+    push_cast [Nat.cast_sub hju.le] at h
+    exact h
+  let w : ℝ := p ^ j * (1 - p) ^ (u - (j + 1))
+  refine ⟨(u.choose j : ℝ) / u * w, by dsimp [w, p]; positivity, ?_, ?_⟩
+  · rw [hpow]
+    calc
+      _ = (u.choose j : ℝ) * w * (((j : ℝ) + 1) * (1 - p)) := by dsimp [w]; ring
+      _ = _ := by rw [hq]; ring
+  · rw [pow_succ]
+    calc
+      _ = (((j : ℝ) + 1) * (u.choose (j + 1) : ℝ)) * (w * p) := by dsimp [w]; ring
+      _ = _ := by rw [hchoose]; dsimp [p]; ring
+
 private lemma binom_term_step_le {u v j : ℕ} (hvu : v < u) (hj : j < v) :
     let p : ℝ := (v : ℝ) / u
     (u.choose j : ℝ) * p ^ j * (1 - p) ^ (u - j) ≤
       (u.choose (j + 1) : ℝ) * p ^ (j + 1) * (1 - p) ^ (u - (j + 1)) := by
   intro p
-  have hu_pos : (0 : ℝ) < u := Nat.cast_pos.mpr (lt_of_le_of_lt (Nat.zero_le _) (lt_trans hj hvu))
-  have hju : j < u := lt_trans hj hvu
-  have h1sub : 1 - p = ((u : ℝ) - v) / u := by dsimp [p]; field_simp
-  have hpow_p : p ^ (j + 1) = p ^ j * p := pow_succ p j
-  have hpow_q : (1 - p) ^ (u - j) = (1 - p) ^ (u - (j + 1)) * (1 - p) := by
-    have hidx : u - j = (u - (j + 1)) + 1 := by omega
-    rw [hidx, pow_succ]
-  have hchoose_nat : (j + 1) * u.choose (j + 1) = (u - j) * u.choose j := by
-    have h := Nat.choose_succ_right_eq u j
-    linarith
-  have hchoose : ((j : ℝ) + 1) * (u.choose (j + 1) : ℝ) = ((u : ℝ) - j) * (u.choose j : ℝ) := by
-    have h := congr_arg (Nat.cast (R := ℝ)) hchoose_nat
-    push_cast [Nat.cast_sub (le_of_lt hju)] at h
-    exact h
-  have hjp : (0 : ℝ) < (j : ℝ) + 1 := by positivity
-  have hnonneg : (0 : ℝ) ≤ p ^ j * (1 - p) ^ (u - (j + 1)) := by
-    have hp0 : 0 ≤ p := by positivity
-    have hq0 : 0 ≤ 1 - p := by
-      rw [h1sub]
-      exact div_nonneg (sub_nonneg.mpr (Nat.cast_le.mpr hvu.le)) hu_pos.le
-    positivity
-  rw [hpow_p, hpow_q]
-  have hlhs : (u.choose j : ℝ) * p ^ j * ((1 - p) ^ (u - (j + 1)) * (1 - p)) =
-      ((u.choose j : ℝ) * (1 - p)) * (p ^ j * (1 - p) ^ (u - (j + 1))) := by ring
-  have hrhs : (u.choose (j + 1) : ℝ) * (p ^ j * p) * (1 - p) ^ (u - (j + 1)) =
-      ((u.choose (j + 1) : ℝ) * p) * (p ^ j * (1 - p) ^ (u - (j + 1))) := by ring
-  rw [hlhs, hrhs]
-  apply mul_le_mul_of_nonneg_right _ hnonneg
-  rw [← mul_le_mul_iff_right₀ hjp]
-  have h1 : ((j : ℝ) + 1) * ((u.choose (j + 1) : ℝ) * p) =
-      (((j : ℝ) + 1) * (u.choose (j + 1) : ℝ)) * p := by ring
-  rw [h1, hchoose, h1sub]
-  dsimp [p]
-  have hkey : ((u : ℝ) - v) * ((j : ℝ) + 1) ≤ ((u : ℝ) - j) * (v : ℝ) := by
-    have hle1 : (j : ℝ) + 1 ≤ (v : ℝ) := by exact_mod_cast hj
-    have hv_le : (v : ℝ) ≤ (u : ℝ) := Nat.cast_le.mpr (le_of_lt hvu)
-    nlinarith
-  have h2 : ((j : ℝ) + 1) * ((u.choose j : ℝ) * (((u : ℝ) - v) / u)) =
-      ((u.choose j : ℝ) / u) * (((u : ℝ) - v) * ((j : ℝ) + 1)) := by ring
-  have h3 : ((u : ℝ) - j) * (u.choose j : ℝ) * ((v : ℝ) / u) =
-      ((u.choose j : ℝ) / u) * (((u : ℝ) - j) * (v : ℝ)) := by ring
-  rw [h2, h3]
-  exact mul_le_mul_of_nonneg_left hkey (by positivity)
+  obtain ⟨c, hc, hj_scale, hj_succ_scale⟩ := binom_term_step_scale hvu.le (hj.trans hvu)
+  rw [← mul_le_mul_iff_right₀ (show (0 : ℝ) < (j : ℝ) + 1 by positivity)]
+  change _ * ((u.choose j : ℝ) * p ^ j * (1 - p) ^ (u - j)) ≤ _
+  rw [hj_scale, hj_succ_scale]
+  have hjv : (j : ℝ) + 1 ≤ (v : ℝ) := by exact_mod_cast hj
+  have hvu' : (v : ℝ) ≤ (u : ℝ) := Nat.cast_le.mpr hvu.le
+  exact mul_le_mul_of_nonneg_left (by nlinarith) hc
 
-private lemma binom_term_step_ge {u v j : ℕ} (hv : 0 < v) (hvu : v < u) (hj : v ≤ j) (hju : j < u) :
+private lemma binom_term_step_ge {u v j : ℕ} (hj : v ≤ j) (hju : j < u) :
     let p : ℝ := (v : ℝ) / u
     (u.choose (j + 1) : ℝ) * p ^ (j + 1) * (1 - p) ^ (u - (j + 1)) ≤
       (u.choose j : ℝ) * p ^ j * (1 - p) ^ (u - j) := by
   intro p
-  have hu_pos : (0 : ℝ) < u := Nat.cast_pos.mpr (lt_trans hv hvu)
-  have h1sub : 1 - p = ((u : ℝ) - v) / u := by dsimp [p]; field_simp
-  have hpow_p : p ^ (j + 1) = p ^ j * p := pow_succ p j
-  have hpow_q : (1 - p) ^ (u - j) = (1 - p) ^ (u - (j + 1)) * (1 - p) := by
-    have hidx : u - j = (u - (j + 1)) + 1 := by omega
-    rw [hidx, pow_succ]
-  have hchoose_nat : (j + 1) * u.choose (j + 1) = (u - j) * u.choose j := by
-    have h := Nat.choose_succ_right_eq u j
-    linarith
-  have hchoose : ((j : ℝ) + 1) * (u.choose (j + 1) : ℝ) = ((u : ℝ) - j) * (u.choose j : ℝ) := by
-    have h := congr_arg (Nat.cast (R := ℝ)) hchoose_nat
-    push_cast [Nat.cast_sub (le_of_lt hju)] at h
-    exact h
-  have hjp : (0 : ℝ) < (j : ℝ) + 1 := by positivity
-  have hnonneg : (0 : ℝ) ≤ p ^ j * (1 - p) ^ (u - (j + 1)) := by
-    have hp0 : 0 ≤ p := by positivity
-    have hq0 : 0 ≤ 1 - p := by
-      rw [h1sub]
-      exact div_nonneg (sub_nonneg.mpr (Nat.cast_le.mpr hvu.le)) hu_pos.le
-    positivity
-  rw [hpow_p, hpow_q]
-  have hlhs : (u.choose (j + 1) : ℝ) * (p ^ j * p) * (1 - p) ^ (u - (j + 1)) =
-      ((u.choose (j + 1) : ℝ) * p) * (p ^ j * (1 - p) ^ (u - (j + 1))) := by ring
-  have hrhs : (u.choose j : ℝ) * p ^ j * ((1 - p) ^ (u - (j + 1)) * (1 - p)) =
-      ((u.choose j : ℝ) * (1 - p)) * (p ^ j * (1 - p) ^ (u - (j + 1))) := by ring
-  rw [hlhs, hrhs]
-  apply mul_le_mul_of_nonneg_right _ hnonneg
-  rw [← mul_le_mul_iff_right₀ hjp]
-  have h1 : ((j : ℝ) + 1) * ((u.choose (j + 1) : ℝ) * p) =
-      (((j : ℝ) + 1) * (u.choose (j + 1) : ℝ)) * p := by ring
-  rw [h1, hchoose, h1sub]
-  dsimp [p]
-  have hkey : ((u : ℝ) - j) * (v : ℝ) ≤ ((u : ℝ) - v) * ((j : ℝ) + 1) := by
-    have hle1 : (v : ℝ) ≤ (j : ℝ) := Nat.cast_le.mpr hj
-    have hv_le : (v : ℝ) ≤ (u : ℝ) := Nat.cast_le.mpr (le_of_lt hvu)
-    nlinarith
-  have h2 : ((u : ℝ) - j) * (u.choose j : ℝ) * ((v : ℝ) / u) =
-      ((u.choose j : ℝ) / u) * (((u : ℝ) - j) * (v : ℝ)) := by ring
-  have h3 : ((j : ℝ) + 1) * ((u.choose j : ℝ) * (((u : ℝ) - v) / u)) =
-      ((u.choose j : ℝ) / u) * (((u : ℝ) - v) * ((j : ℝ) + 1)) := by ring
-  rw [h2, h3]
-  exact mul_le_mul_of_nonneg_left hkey (by positivity)
+  obtain ⟨c, hc, hj_scale, hj_succ_scale⟩ := binom_term_step_scale (hj.trans hju.le) hju
+  rw [← mul_le_mul_iff_right₀ (show (0 : ℝ) < (j : ℝ) + 1 by positivity)]
+  change _ * ((u.choose (j + 1) : ℝ) * p ^ (j + 1) * (1 - p) ^ (u - (j + 1))) ≤ _
+  rw [hj_scale, hj_succ_scale]
+  have hvj : (v : ℝ) ≤ (j : ℝ) := Nat.cast_le.mpr hj
+  have hvu : (v : ℝ) ≤ (u : ℝ) := Nat.cast_le.mpr (hj.trans hju.le)
+  exact mul_le_mul_of_nonneg_left (by nlinarith) hc
 
 /-- Lower binomial-entropy bound: `2^(h(u, v)) / (u + 1) ≤ C(u, v)` for all `0 ≤ v ≤ u`. -/
 theorem two_rpow_h2_div_le_choose {u v : ℕ} (hvu : v ≤ u) :
@@ -296,7 +258,7 @@ theorem two_rpow_h2_div_le_choose {u v : ℕ} (hvu : v ≤ u) :
         | succ d ih =>
           intro hle
           have hlt : v + d < u := by omega
-          exact le_trans (binom_term_step_ge (j := v + d) hv_pos hvu_lt (Nat.le_add_right v d) hlt)
+          exact le_trans (binom_term_step_ge (Nat.le_add_right v d) hlt)
             (ih (by omega))
       have h := hstep_dn (j - v) (by omega)
       rwa [Nat.add_sub_of_le hvj] at h
@@ -409,10 +371,6 @@ theorem exists_cover_of_pow_lt_one
       _ < 1 * (Fintype.card β : ℝ) ^ M := mul_lt_mul_of_pos_right hM hB_pos
       _ = (Fintype.card (Fin M → β) : ℝ) := by
           simp [Fintype.card_fin]
-  have hbad_ne : bad ≠ Finset.univ := by
-    intro heq
-    rw [heq, Finset.card_univ] at hbad_lt
-    exact lt_irrefl _ hbad_lt
   obtain ⟨f, _, hf_not⟩ := Finset.exists_mem_notMem_of_card_lt_card (s := bad) (t := Finset.univ)
     (by exact_mod_cast hbad_lt)
   refine ⟨f, fun u => ?_⟩
@@ -421,12 +379,12 @@ theorem exists_cover_of_pow_lt_one
   exact hf_not (Finset.mem_filter.mpr ⟨Finset.mem_univ f, u, h⟩)
 
 /-- Exponential-form probabilistic covering lemma: if each `u : α` is covered by at least a
-`q`-fraction of `β` (`q > 0`), `|α| > 0`, and `ln |α| < q * M`, then some `M`-tuple in `β`
+`q`-fraction of `β`, `|α| > 0`, and `ln |α| < q * M`, then some `M`-tuple in `β`
 covers all of `α`. -/
 theorem exists_cover_of_log_lt
     {α β : Type*} [Fintype α] [Fintype β] [Nonempty β]
     (cov : β → α → Prop) [DecidableRel cov]
-    {q : ℝ} (_hq0 : 0 < q)
+    {q : ℝ}
     (hcov : ∀ u : α, q * (Fintype.card β : ℝ) ≤ ((Finset.univ.filter (fun v => cov v u)).card : ℝ))
     {M : ℕ} (hα : 0 < Fintype.card α) (hM : Real.log (Fintype.card α : ℝ) < q * (M : ℝ)) :
     ∃ f : Fin M → β, ∀ u : α, ∃ i : Fin M, cov (f i) u := by
@@ -672,6 +630,31 @@ theorem monotoneOn_h2_left {v : ℝ} (hv : 0 < v) :
       rw [one_le_div (sub_pos.mpr hu)]; linarith
     exact Real.logb_nonneg (by norm_num) hge
 
+private lemma hasDerivAt_deriv_neg_h2_left {u v : ℝ} (hv : 0 < v) (hu : v < u) :
+    HasDerivAt (deriv fun x => -h2 x v) (v / (u * (u - v) * Real.log 2)) u := by
+  have hderiv_eq : deriv (fun x => -h2 x v) =ᶠ[nhds u] fun x => -Real.logb 2 (x / (x - v)) := by
+    filter_upwards [Ioi_mem_nhds hu] with x hx
+    exact (hasDerivAt_h2_left hv hx).neg.deriv
+  have hu_pos : 0 < u := lt_trans hv hu
+  have huv_pos : 0 < u - v := sub_pos.mpr hu
+  have hd_log : HasDerivAt (fun x => -Real.logb 2 (x / (x - v)))
+      (v / (u * (u - v) * Real.log 2)) u := by
+    have heq : (fun x => -Real.logb 2 (x / (x - v))) =ᶠ[nhds u]
+        fun x => (Real.log (x - v) - Real.log x) / Real.log 2 := by
+      filter_upwards [Ioi_mem_nhds hu] with x hx
+      unfold Real.logb
+      rw [Real.log_div (lt_trans hv hx).ne' (sub_pos.mpr hx).ne']
+      ring
+    have hd1 : HasDerivAt (fun x => Real.log (x - v)) ((u - v)⁻¹) u := by
+      simpa [Function.comp_def] using (Real.hasDerivAt_log huv_pos.ne').comp u
+        ((hasDerivAt_id u).sub_const v)
+    have hd2 : HasDerivAt Real.log u⁻¹ u := Real.hasDerivAt_log hu_pos.ne'
+    have hd3 := (hd1.sub hd2).div_const (Real.log 2)
+    refine (hd3.congr_of_eventuallyEq heq).congr_deriv ?_
+    field_simp [hu_pos.ne', huv_pos.ne', log2_pos.ne']
+    ring
+  exact hd_log.congr_of_eventuallyEq hderiv_eq
+
 /-- `u ↦ -h(u, v)` is convex on `(v, ∞)` for `v > 0`. -/
 theorem convexOn_neg_h2_left {v : ℝ} (hv : 0 < v) :
     ConvexOn ℝ (Set.Ioi v) (fun u => -h2 u v) := by
@@ -683,80 +666,15 @@ theorem convexOn_neg_h2_left {v : ℝ} (hv : 0 < v) :
     exact (hasDerivAt_h2_left hv hu).neg.differentiableAt.differentiableWithinAt
   · intro u hu
     rw [interior_Ioi] at hu
-    have hderiv_eq : deriv (fun x => -h2 x v) =ᶠ[nhds u] fun x => -Real.logb 2 (x / (x - v)) := by
-      filter_upwards [Ioi_mem_nhds hu] with x hx
-      exact (hasDerivAt_h2_left hv hx).neg.deriv
-    have hu_pos : 0 < u := lt_trans hv hu
-    have huv_pos : 0 < u - v := sub_pos.mpr hu
-    have hd_log : HasDerivAt (fun x => -Real.logb 2 (x / (x - v)))
-        (v / (u * (u - v) * Real.log 2)) u := by
-      have heq : (fun x => -Real.logb 2 (x / (x - v))) =ᶠ[nhds u]
-          fun x => (Real.log (x - v) - Real.log x) / Real.log 2 := by
-        filter_upwards [Ioi_mem_nhds hu] with x hx
-        unfold Real.logb
-        rw [Real.log_div (lt_trans hv hx).ne' (sub_pos.mpr hx).ne']
-        ring
-      have hd1 : HasDerivAt (fun x => Real.log (x - v)) ((u - v)⁻¹) u := by
-        simpa [Function.comp_def] using (Real.hasDerivAt_log huv_pos.ne').comp u
-          ((hasDerivAt_id u).sub_const v)
-      have hd2 : HasDerivAt Real.log u⁻¹ u := Real.hasDerivAt_log hu_pos.ne'
-      have hd3 := (hd1.sub hd2).div_const (Real.log 2)
-      refine (hd3.congr_of_eventuallyEq heq).congr_deriv ?_
-      field_simp [hu_pos.ne', huv_pos.ne', log2_pos.ne']
-      ring
-    exact (hd_log.congr_of_eventuallyEq hderiv_eq).differentiableAt.differentiableWithinAt
+    exact (hasDerivAt_deriv_neg_h2_left hv hu).differentiableAt.differentiableWithinAt
   · intro u hu
     rw [interior_Ioi] at hu
-    have hderiv_eq : deriv (fun x => -h2 x v) =ᶠ[nhds u] fun x => -Real.logb 2 (x / (x - v)) := by
-      filter_upwards [Ioi_mem_nhds hu] with x hx
-      exact (hasDerivAt_h2_left hv hx).neg.deriv
-    have hu_pos : 0 < u := lt_trans hv hu
-    have huv_pos : 0 < u - v := sub_pos.mpr hu
-    have hd_log : HasDerivAt (fun x => -Real.logb 2 (x / (x - v)))
-        (v / (u * (u - v) * Real.log 2)) u := by
-      have heq : (fun x => -Real.logb 2 (x / (x - v))) =ᶠ[nhds u]
-          fun x => (Real.log (x - v) - Real.log x) / Real.log 2 := by
-        filter_upwards [Ioi_mem_nhds hu] with x hx
-        unfold Real.logb
-        rw [Real.log_div (lt_trans hv hx).ne' (sub_pos.mpr hx).ne']
-        ring
-      have hd1 : HasDerivAt (fun x => Real.log (x - v)) ((u - v)⁻¹) u := by
-        simpa [Function.comp_def] using (Real.hasDerivAt_log huv_pos.ne').comp u
-          ((hasDerivAt_id u).sub_const v)
-      have hd2 : HasDerivAt Real.log u⁻¹ u := Real.hasDerivAt_log hu_pos.ne'
-      have hd3 := (hd1.sub hd2).div_const (Real.log 2)
-      refine (hd3.congr_of_eventuallyEq heq).congr_deriv ?_
-      field_simp [hu_pos.ne', huv_pos.ne', log2_pos.ne']
-      ring
     rw [Function.iterate_succ_apply', Function.iterate_one,
-      (hd_log.congr_of_eventuallyEq hderiv_eq).deriv]
+      (hasDerivAt_deriv_neg_h2_left hv hu).deriv]
+    have hu_pos := hv.trans hu
+    have huv_pos := sub_pos.mpr hu
     have hlog2 := log2_pos
     positivity
-
-/-- A convex function on `[a, b]` attains its maximum at one of the endpoints. -/
-theorem convexOn_le_max_endpoints {f : ℝ → ℝ} {a b x : ℝ}
-    (hf : ConvexOn ℝ (Set.Icc a b) f) (hx : x ∈ Set.Icc a b) :
-    f x ≤ max (f a) (f b) := by
-  rcases eq_or_lt_of_le (le_trans hx.1 hx.2) with hab | hab
-  · have hxa : x = a := le_antisymm (by linarith [hx.2]) hx.1
-    rw [hxa]; exact le_max_left _ _
-  set θ : ℝ := (x - a) / (b - a)
-  have hba : 0 < b - a := sub_pos.mpr hab
-  have hθ0 : 0 ≤ θ := div_nonneg (sub_nonneg.mpr hx.1) hba.le
-  have hθ1 : 0 ≤ 1 - θ := by
-    rw [sub_nonneg, div_le_one hba]; linarith [hx.2]
-  have hx_eq : (1 - θ) • a + θ • b = x := by
-    simp only [smul_eq_mul, θ]
-    field_simp [hba.ne']
-    ring
-  have hconv := hf.2 ⟨le_rfl, hab.le⟩ ⟨hab.le, le_rfl⟩ hθ1 hθ0 (by ring : (1 - θ) + θ = 1)
-  rw [hx_eq] at hconv
-  simp only [smul_eq_mul] at hconv
-  calc f x ≤ (1 - θ) * f a + θ * f b := hconv
-    _ ≤ (1 - θ) * max (f a) (f b) + θ * max (f a) (f b) :=
-      add_le_add (mul_le_mul_of_nonneg_left (le_max_left _ _) hθ1)
-        (mul_le_mul_of_nonneg_left (le_max_right _ _) hθ0)
-    _ = max (f a) (f b) := by ring
 
 /-! ## Weighted Discrete Hölder Inequality -/
 

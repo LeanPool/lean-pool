@@ -13,6 +13,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Data.Fintype.Perm
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Topology.Order.Compact
+import Mathlib.Topology.Order.Lattice
 
 /-!
 # Mixed-Slice Rebalancing and Random-Permutation Block Balancing
@@ -46,7 +47,6 @@ def kronFamily {ι : Type*} {X Y : ι → Type*}
 
 /-- Base `d = 0` identity `PM1` circuit for the empty Kronecker product (`[1]`). -/
 private def kronEmptyCircuit {ι : Type*} {X Y : ι → Type*}
-    [∀ s, Fintype (X s)] [∀ s, Fintype (Y s)]
     (N : ∀ s : ι, Matrix (X s) (Y s) ℤ) (S : Fin 0 → ι) :
     PM1Circuit (kronFamily N S) :=
   { sub :=
@@ -168,7 +168,7 @@ private lemma kronStepCircuit_deg {ι : Type*} {X Y : ι → Type*}
         (∑ u : Fin (B0.parts ζ.1).m, ∑ v : Fin (E' ζ).sub.m,
           if (B0.parts ζ.1).L (x 0) u * (E' ζ).sub.L (Fin.tail x) v ≠ 0 then 1 else 0) =
         (B0.parts ζ.1).degL (x 0) * (E' ζ).sub.degL (Fin.tail x) := by
-      unfold PM1Subcircuit.degL
+      unfold PM1Subcircuit.degL CircuitDegree.nonzeroCount
       rw [Finset.card_filter, Finset.card_filter, Finset.sum_mul]
       refine Finset.sum_congr rfl fun u _ => ?_
       rw [Finset.mul_sum]
@@ -199,7 +199,7 @@ private lemma kronStepCircuit_deg {ι : Type*} {X Y : ι → Type*}
         (∑ u : Fin (B0.parts ζ.1).m, ∑ v : Fin (E' ζ).sub.m,
           if (B0.parts ζ.1).R u (y 0) * (E' ζ).sub.R v (Fin.tail y) ≠ 0 then 1 else 0) =
         (B0.parts ζ.1).degR (y 0) * (E' ζ).sub.degR (Fin.tail y) := by
-      unfold PM1Subcircuit.degR
+      unfold PM1Subcircuit.degR CircuitDegree.nonzeroCount
       rw [Finset.card_filter, Finset.card_filter, Finset.sum_mul]
       refine Finset.sum_congr rfl fun u _ => ?_
       rw [Finset.mul_sum]
@@ -211,38 +211,6 @@ private lemma kronStepCircuit_deg {ι : Type*} {X Y : ι → Type*}
     exact Nat.mul_le_mul ((B0.parts ζ.1).degR_le_maxDegR _) ((E' ζ).sub.degR_le_maxDegR _)
 
 /-! ## Lemma 4: Uniform Mixed-Slice Rebalancing -/
-
-private lemma continuous_finset_inf' {α : Type*} (s : Finset α) (hs : s.Nonempty)
-    (f : α → ℝ → ℝ) (hf : ∀ a ∈ s, Continuous (f a)) :
-    Continuous (fun x => s.inf' hs (fun a => f a x)) := by
-  classical
-  induction hs using Finset.Nonempty.cons_induction with
-  | singleton a =>
-    simpa using hf a (Finset.mem_singleton_self a)
-  | cons a t ha ht ih =>
-    have h1 : Continuous (f a) := hf a (Finset.mem_cons_self a t)
-    have h2 : Continuous (fun x => t.inf' ht (fun b => f b x)) :=
-      ih (fun b hb => hf b (Finset.mem_cons_of_mem hb))
-    have heq : (fun x => (Finset.cons a t ha).inf' (Finset.cons_nonempty ha) (fun b => f b x)) =
-        fun x => min (f a x) (t.inf' ht (fun b => f b x)) := by
-      ext x; exact Finset.inf'_cons (f := fun b => f b x) ht
-    rw [heq]; exact h1.min h2
-
-private lemma continuous_finset_sup' {α : Type*} (s : Finset α) (hs : s.Nonempty)
-    (f : α → ℝ → ℝ) (hf : ∀ a ∈ s, Continuous (f a)) :
-    Continuous (fun x => s.sup' hs (fun a => f a x)) := by
-  classical
-  induction hs using Finset.Nonempty.cons_induction with
-  | singleton a =>
-    simpa using hf a (Finset.mem_singleton_self a)
-  | cons a t ha ht ih =>
-    have h1 : Continuous (f a) := hf a (Finset.mem_cons_self a t)
-    have h2 : Continuous (fun x => t.sup' ht (fun b => f b x)) :=
-      ih (fun b hb => hf b (Finset.mem_cons_of_mem hb))
-    have heq : (fun x => (Finset.cons a t ha).sup' (Finset.cons_nonempty ha) (fun b => f b x)) =
-        fun x => max (f a x) (t.sup' ht (fun b => f b x)) := by
-      ext x; exact Finset.sup'_cons (f := fun b => f b x) ht
-    rw [heq]; exact h1.max h2
 
 private lemma rpow_term_lipschitz {a b A_max τ₁ τ₂ : ℝ}
     (ha1 : 1 ≤ a) (hb1 : 1 ≤ b) (haA : a ≤ A_max) (hbA : b ≤ A_max)
@@ -652,7 +620,7 @@ private lemma gaussianPot_rebalance_of_contract
             rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one,
               Nat.cast_add, Nat.cast_one]
   have hmax : (E.maxDeg : ℝ) ≤ (E.maxDegL : ℝ) + 1 * (E.maxDegR : ℝ) := by
-    unfold PM1Circuit.maxDeg PM1Subcircuit.maxDeg
+    change ((max E.maxDegL E.maxDegR : ℕ) : ℝ) ≤ _
     rw [Nat.cast_max, one_mul]
     exact max_le (by linarith [Nat.cast_nonneg (α := ℝ) E.maxDegR])
       (by linarith [Nat.cast_nonneg (α := ℝ) E.maxDegL])
@@ -731,8 +699,8 @@ theorem uniform_mixed_slice_rebalancing
     Finset.univ.sup' Finset.univ_nonempty fun s : ι =>
       Finset.univ.inf' Finset.univ_nonempty fun i : Fin h => (B s i).tauVolume τ
   have hfmax_cont : Continuous fmax :=
-    continuous_finset_sup' Finset.univ Finset.univ_nonempty _ fun s _ =>
-      continuous_finset_inf' Finset.univ Finset.univ_nonempty _ fun i _ => hcont_vol s i
+    Continuous.finset_sup'_apply Finset.univ_nonempty fun s _ =>
+      Continuous.finset_inf'_apply Finset.univ_nonempty fun i _ => hcont_vol s i
   obtain ⟨τ₀, hτ₀_mem, hτ₀_max⟩ := isCompact_Icc.exists_isMaxOn
     (Set.nonempty_Icc.mpr (by norm_num : (0 : ℝ) ≤ 1)) hfmax_cont.continuousOn
   have hfmax_lt : fmax τ₀ < M := by
@@ -902,7 +870,7 @@ lemma balSched_sum {d K : ℕ} (hd : 1 ≤ d) : ∑ t : Fin d, balSched d K t = 
     ring
   omega
 
-lemma balSched_le {k d K : ℕ} (_hd : 1 ≤ d) (hK : K ≤ k * d) (t : Fin d) :
+lemma balSched_le {k d K : ℕ} (hK : K ≤ k * d) (t : Fin d) :
     balSched d K t ≤ k := by
   unfold balSched
   split_ifs with h
@@ -927,8 +895,6 @@ private lemma choose_mul_choose_smooth {k a b : ℕ} (hab : a + 2 ≤ b) (hbk : 
     have : 1 ≤ k - (b - 1) := by omega
     positivity
   apply Nat.le_of_mul_le_mul_left _ hpos
-  have hlhs : (a + 1) * (k - (b - 1)) * (k.choose a * k.choose b) =
-      ((a + 1) * (k - (b - 1))) * (k.choose a * k.choose b) := rfl
   have hrhs : (a + 1) * (k - (b - 1)) * (k.choose (a + 1) * k.choose (b - 1)) =
       ((a + 1) * k.choose (a + 1)) * ((k - (b - 1)) * k.choose (b - 1)) := by ring
   rw [hrhs, ha1, ← hb1]
@@ -941,7 +907,7 @@ private lemma choose_mul_choose_smooth {k a b : ℕ} (hab : a + 2 ≤ b) (hbk : 
 
 /-- Any tuple `c : Fin d → ℕ` with `c t ≤ k` and `∑ c = K` has `∏ C(k, c t) ≤ ∏ C(k,
 balSched d K t)`. -/
-private lemma prod_choose_le_balSched {k d K : ℕ} (hd : 1 ≤ d) (_hK : K ≤ k * d) :
+private lemma prod_choose_le_balSched {k d K : ℕ} (hd : 1 ≤ d) :
     ∀ c : Fin d → ℕ, (∀ t, c t ≤ k) → (∑ t : Fin d, c t = K) →
       ∏ t : Fin d, k.choose (c t) ≤ ∏ t : Fin d, k.choose (balSched d K t) := by
   intro c
@@ -1143,6 +1109,19 @@ private lemma prod_choose_le_balSched {k d K : ℕ} (hd : 1 ≤ d) (_hK : K ≤ 
 private def blockEquiv (k d : ℕ) : Fin d × Fin k ≃ Fin (k * d) :=
   finProdFinEquiv.trans (finCongr (mul_comm d k))
 
+private lemma blockEquiv_sum_card {k d : ℕ} (W : Finset (Fin (k * d))) :
+    W.card = ∑ t : Fin d,
+      (Finset.univ.filter fun j : Fin k => blockEquiv k d (t, j) ∈ W).card := by
+  have hmap : W.card = (Finset.univ.filter fun p : Fin d × Fin k => blockEquiv k d p ∈ W).card
+    := by
+    refine Finset.card_bij (fun x _ => (blockEquiv k d).symm x) ?_ ?_ ?_
+    · intro x hx; exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa using hx⟩
+    · intro x₁ _ x₂ _ h; exact (blockEquiv k d).symm.injective h
+    · intro p hp
+      exact ⟨blockEquiv k d p, (Finset.mem_filter.mp hp).2, by simp⟩
+  rw [hmap, Finset.card_filter, Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun t _ => by rw [Finset.card_filter]
+
 /-- Count of subsets `W ⊆ Fin (k * d)` having exact block-intersection sizes `c : Fin d → ℕ`. -/
 private lemma card_subsets_with_profile {k d : ℕ} (c : Fin d → ℕ) :
     (Finset.univ.filter fun W : Finset (Fin (k * d)) =>
@@ -1331,18 +1310,7 @@ theorem exists_block_balanced_circuit {k d K : ℕ} (hk : 1 ≤ k) (hd : 1 ≤ d
   -- Step 1: Total `K`-subsets is at most `(k + 1)^d` times the number of balanced `K`-subsets
   have hbal_sub_K : ∀ W : Finset (Fin N), isBal W → W.card = K := by
     intro W hW
-    have hcard_W : W.card = ∑ t : Fin d, (Finset.univ.filter fun j : Fin k => blockEquiv k d (t,
-      j) ∈ W).card := by
-      have hmap : W.card = (Finset.univ.filter fun p : Fin d × Fin k => blockEquiv k d p ∈ W).card
-        := by
-        refine Finset.card_bij (fun x _ => (blockEquiv k d).symm x) ?_ ?_ ?_
-        · intro x hx; exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa using hx⟩
-        · intro x₁ _ x₂ _ h; exact (blockEquiv k d).symm.injective h
-        · intro p hp
-          exact ⟨blockEquiv k d p, (Finset.mem_filter.mp hp).2, by simp⟩
-      rw [hmap, Finset.card_filter, Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun t _ => by rw [Finset.card_filter]
-    rw [hcard_W]
+    rw [blockEquiv_sum_card W]
     calc ∑ t : Fin d, (Finset.univ.filter fun j : Fin k => blockEquiv k d (t, j) ∈ W).card
         = ∑ t : Fin d, sched t := Finset.sum_congr rfl fun t _ => hW t
       _ = K := balSched_sum hd
@@ -1351,7 +1319,7 @@ theorem exists_block_balanced_circuit {k d K : ℕ} (hk : 1 ≤ k) (hd : 1 ≤ d
     card_subsets_with_profile sched
   have hBal_pos : 0 < BalSet.card := by
     rw [hBal_card]
-    exact Finset.prod_pos fun t _ => Nat.choose_pos (balSched_le hd hK t)
+    exact Finset.prod_pos fun t _ => Nat.choose_pos (balSched_le hK t)
   have hNchoose_le : N.choose K ≤ (k + 1) ^ d * BalSet.card := by
     let prof : Finset (Fin N) → (Fin d → Fin (k + 1)) := fun W t =>
       ⟨(Finset.univ.filter fun j : Fin k => blockEquiv k d (t, j) ∈ W).card,
@@ -1378,7 +1346,7 @@ theorem exists_block_balanced_circuit {k d K : ℕ} (hk : 1 ≤ k) (hd : 1 ≤ d
                   Finset.card_le_card hsub
               _ = ∏ t : Fin d, k.choose (c t).val := card_subsets_with_profile (fun t => (c t).val)
               _ ≤ ∏ t : Fin d, k.choose (sched t) :=
-                  prod_choose_le_balSched hd hK (fun t => (c t).val)
+                  prod_choose_le_balSched hd (fun t => (c t).val)
                     (fun t => Nat.lt_succ_iff.mp (c t).isLt) hsum
               _ = BalSet.card := hBal_card.symm
           · have hempty : ((Finset.univ.powersetCard K).filter fun W => prof W = c) = ∅ := by
@@ -1386,21 +1354,14 @@ theorem exists_block_balanced_circuit {k d K : ℕ} (hk : 1 ≤ k) (hd : 1 ≤ d
               intro W hW hprof
               apply hsum
               rw [Finset.mem_powersetCard] at hW
-              have hcard_W : W.card = ∑ t : Fin d, (Finset.univ.filter fun j : Fin k =>
-                blockEquiv k d (t, j) ∈ W).card := by
-                have hmap : W.card = (Finset.univ.filter fun p : Fin d × Fin k =>
-                  blockEquiv k d p ∈ W).card := by
-                  refine Finset.card_bij (fun x _ => (blockEquiv k d).symm x) ?_ ?_ ?_
-                  · intro x hx; exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa using hx⟩
-                  · intro x₁ _ x₂ _ h; exact (blockEquiv k d).symm.injective h
-                  · intro p hp; exact ⟨blockEquiv k d p, (Finset.mem_filter.mp hp).2, by simp⟩
-                rw [hmap, Finset.card_filter, Fintype.sum_prod_type]
-                refine Finset.sum_congr rfl fun t _ => by rw [Finset.card_filter]
               have hprof_val : ∀ t : Fin d,
                   (c t).val = (Finset.univ.filter fun j : Fin k => blockEquiv k d (t, j) ∈ W).card
                     :=
                 fun t => (congr_arg Fin.val (congr_fun hprof t)).symm
-              calc ∑ t : Fin d, (c t).val = W.card := by simp_rw [hprof_val]; exact hcard_W.symm
+              calc
+                ∑ t : Fin d, (c t).val = W.card := by
+                  simp_rw [hprof_val]
+                  exact (blockEquiv_sum_card W).symm
                 _ = K := hW.2
             rw [hempty, Finset.card_empty]; exact Nat.zero_le _
       _ = (k + 1) ^ d * BalSet.card := by
@@ -1411,7 +1372,6 @@ theorem exists_block_balanced_circuit {k d K : ℕ} (hk : 1 ≤ k) (hd : 1 ≤ d
     simpa only [KSub, Fintype.card_fin] using
       (Fintype.card_finset_len (α := Fin N) K)
   set q : ℝ := (((k + 1) ^ d : ℕ) : ℝ)⁻¹
-  have hq_pos : 0 < q := by positivity
   have hcov := blockBalancedPermutation_density isBal hbal_sub_K hNchoose_le
   -- Step 3: Probabilistic covering with `M = k * d * (k + 1)^d` permutations
   set M : ℕ := N * (k + 1) ^ d
@@ -1434,7 +1394,7 @@ theorem exists_block_balanced_circuit {k d K : ℕ} (hk : 1 ≤ k) (hd : 1 ≤ d
   have hKSub_pos : 0 < Fintype.card KSub := by rw [hcard_KSub]; exact Nat.choose_pos hK
   obtain ⟨perms, hperms⟩ := exists_cover_of_log_lt
     (fun (ι : Equiv.Perm (Fin N)) (U : KSub) => isBal (U.1.map ι.toEmbedding))
-    hq_pos hcov hKSub_pos hlog_lt
+    hcov hKSub_pos hlog_lt
   -- Step 4: Build circuit `C` on gates `Fin E.sub.m × Fin M`
   let owner : QuerySlice N K → Fin M := fun y => Classical.choose (hperms ⟨specSet y.1, y.2⟩)
   have howner : ∀ y : QuerySlice N K, isBal ((specSet y.1).map (perms (owner y)).toEmbedding) :=

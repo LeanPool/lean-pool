@@ -130,7 +130,7 @@ private lemma concatSlices_maxDeg_le {N : ℕ}
               (if (C_slice K).sub.L x j ≠ 0 then (1 : ℝ) else 0)
           = ∑ K : Fin (N + 1), ((C_slice K).sub.degL x : ℝ) := by
               refine Finset.sum_congr rfl fun K _ => ?_
-              unfold PM1Subcircuit.degL
+              unfold PM1Subcircuit.degL CircuitDegree.nonzeroCount
               rw [Finset.card_filter]; push_cast; rfl
         _ ≤ ∑ _K : Fin (N + 1), D := by
               refine Finset.sum_le_sum fun K _ => ?_
@@ -185,7 +185,7 @@ private lemma concatSlices_maxDeg_le {N : ℕ}
     rw [hsup, hy]
     calc ((concatSlices N C_slice).sub.degR y : ℝ) ≤ D := hnat y
       _ ≤ ((N : ℝ) + 1) * D := by nlinarith [Nat.cast_nonneg (α := ℝ) N]
-  unfold PM1Circuit.maxDeg PM1Subcircuit.maxDeg
+  change ((max (concatSlices N C_slice).maxDegL (concatSlices N C_slice).maxDegR : ℕ) : ℝ) ≤ _
   rw [Nat.cast_max]
   exact max_le hL hR
 
@@ -216,7 +216,7 @@ private lemma dangerBand_base_circuits :
   obtain ⟨B0, hB0⟩ := exists_fv_colored_circuit hS1 hSk (r := certR1) (by norm_num) (by norm_num)
   obtain ⟨B1, hB1⟩ := exists_fv_colored_circuit hS1 hSk (r := certR2) (by norm_num) (by norm_num)
   obtain ⟨B2, hB2⟩ := exists_mirror_triangle_circuit
-    (a := certA) (b := certB) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (a := certA) (b := certB) (by norm_num) (by norm_num)
     (k := kBlock) (S := S.1) (A := 15000) (B_sz := 1250000) (C_half := 375000)
     (by norm_num) (le_trans hSk (Nat.sub_le _ _)) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num)
@@ -427,7 +427,7 @@ theorem exists_pm1_circuits_below_r0 :
               _ ≤ (C₀ * (N : ℝ)) * (2 : ℝ) ^ (certR0 * (N : ℝ)) :=
                   mul_le_mul_of_nonneg_left hM_comb (by positivity)
               _ ≤ D := mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
-          unfold PM1Circuit.maxDeg PM1Subcircuit.maxDeg
+          change ((max C.maxDegL C.maxDegR : ℕ) : ℝ) ≤ _
           rw [Nat.cast_max]
           exact max_le hCL_R hCR_R
         · -- Outside the danger band, use the signed bound from Lemma 2 and Lemma 6(2).
@@ -472,7 +472,7 @@ theorem exists_pm1_circuits_below_r0 :
                         (mul_le_mul_of_nonneg_right hlam_lt.le hN_posR.le))
                       (by positivity)
                 _ ≤ D := mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
-          unfold PM1Circuit.maxDeg PM1Subcircuit.maxDeg
+          change ((max C.maxDegL C.maxDegR : ℕ) : ℝ) ≤ _
           rw [Nat.cast_max]
           exact max_le hCL_D hCR_D
   let C_slice : ∀ K : Fin (N + 1), PM1Circuit (sliceMat N K.val) :=

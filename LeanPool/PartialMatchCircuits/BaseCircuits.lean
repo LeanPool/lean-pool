@@ -37,7 +37,7 @@ namespace Ye2612
 /-! ## `PM1` Circuits and Colored `τ`-Volume -/
 
 /-- A depth-2 linear subcircuit over `{-1, 0, +1}` with `m` middle gates. -/
-structure PM1Subcircuit (X Y : Type*) [Fintype X] [Fintype Y] where
+structure PM1Subcircuit (X Y : Type*) where
   /-- Number of intermediate gates in the factorization. -/
   m : ℕ
   /-- The matrix from input rows to intermediate gates. -/
@@ -48,48 +48,48 @@ structure PM1Subcircuit (X Y : Type*) [Fintype X] [Fintype Y] where
   R_pm1 : ∀ j y, |R j y| ≤ 1
 
 /-- Left degree `deg_L(C, x) = nnz(L_{x, *})` of a `PM1` subcircuit. -/
-def PM1Subcircuit.degL {X Y : Type*} [Fintype X] [Fintype Y]
+def PM1Subcircuit.degL {X Y : Type*}
     (C : PM1Subcircuit X Y) (x : X) : ℕ :=
-  (Finset.univ.filter (fun j : Fin C.m => C.L x j ≠ 0)).card
+  CircuitDegree.nonzeroCount (C.L x)
 
 /-- Right degree `deg_R(C, y) = nnz(R_{*, y})` of a `PM1` subcircuit. -/
-def PM1Subcircuit.degR {X Y : Type*} [Fintype X] [Fintype Y]
+def PM1Subcircuit.degR {X Y : Type*}
     (C : PM1Subcircuit X Y) (y : Y) : ℕ :=
-  (Finset.univ.filter (fun j : Fin C.m => C.R j y ≠ 0)).card
+  CircuitDegree.nonzeroCount fun j => C.R j y
 
 /-- Maximum left degree `deg_L(C)` of a `PM1` subcircuit. -/
-def PM1Subcircuit.maxDegL {X Y : Type*} [Fintype X] [Fintype Y]
+def PM1Subcircuit.maxDegL {X Y : Type*} [Fintype X]
     (C : PM1Subcircuit X Y) : ℕ :=
-  Finset.univ.sup C.degL
+  CircuitDegree.maximumSide C.L
 
 /-- Maximum right degree `deg_R(C)` of a `PM1` subcircuit. -/
-def PM1Subcircuit.maxDegR {X Y : Type*} [Fintype X] [Fintype Y]
+def PM1Subcircuit.maxDegR {X Y : Type*} [Fintype Y]
     (C : PM1Subcircuit X Y) : ℕ :=
-  Finset.univ.sup C.degR
+  CircuitDegree.maximumSide fun y j => C.R j y
 
 /-- Maximum degree `D(C) = max{deg_L(C), deg_R(C)}` of a `PM1` subcircuit. -/
 def PM1Subcircuit.maxDeg {X Y : Type*} [Fintype X] [Fintype Y]
     (C : PM1Subcircuit X Y) : ℕ :=
-  max C.maxDegL C.maxDegR
+  CircuitDegree.maximum C.L C.R
 
-lemma PM1Subcircuit.degL_le_maxDegL {X Y : Type*} [Fintype X] [Fintype Y]
+lemma PM1Subcircuit.degL_le_maxDegL {X Y : Type*} [Fintype X]
     (C : PM1Subcircuit X Y) (x : X) : C.degL x ≤ C.maxDegL :=
   Finset.le_sup (f := C.degL) (Finset.mem_univ x)
 
-lemma PM1Subcircuit.degR_le_maxDegR {X Y : Type*} [Fintype X] [Fintype Y]
+lemma PM1Subcircuit.degR_le_maxDegR {X Y : Type*} [Fintype Y]
     (C : PM1Subcircuit X Y) (y : Y) : C.degR y ≤ C.maxDegR :=
   Finset.le_sup (f := C.degR) (Finset.mem_univ y)
 
-lemma PM1Subcircuit.maxDegL_le {X Y : Type*} [Fintype X] [Fintype Y]
+lemma PM1Subcircuit.maxDegL_le {X Y : Type*} [Fintype X]
     (C : PM1Subcircuit X Y) {d : ℕ} (h : ∀ x, C.degL x ≤ d) : C.maxDegL ≤ d :=
   Finset.sup_le fun x _ => h x
 
-lemma PM1Subcircuit.maxDegR_le {X Y : Type*} [Fintype X] [Fintype Y]
+lemma PM1Subcircuit.maxDegR_le {X Y : Type*} [Fintype Y]
     (C : PM1Subcircuit X Y) {d : ℕ} (h : ∀ y, C.degR y ≤ d) : C.maxDegR ≤ d :=
   Finset.sup_le fun y _ => h y
 
 /-- Construct a `PM1Subcircuit` from any finite middle-gate type `G` via `Fintype.equivFin`. -/
-noncomputable def PM1Subcircuit.ofFintype {X Y G : Type*} [Fintype X] [Fintype Y] [Fintype G]
+noncomputable def PM1Subcircuit.ofFintype {X Y G : Type*} [Fintype G]
     (L : Matrix X G ℤ) (R : Matrix G Y ℤ)
     (hL : ∀ x g, |L x g| ≤ 1) (hR : ∀ g y, |R g y| ≤ 1) : PM1Subcircuit X Y where
   m := Fintype.card G
@@ -98,7 +98,7 @@ noncomputable def PM1Subcircuit.ofFintype {X Y G : Type*} [Fintype X] [Fintype Y
   L_pm1 := fun x j => hL x ((Fintype.equivFin G).symm j)
   R_pm1 := fun j y => hR ((Fintype.equivFin G).symm j) y
 
-lemma PM1Subcircuit.ofFintype_mul {X Y G : Type*} [Fintype X] [Fintype Y] [Fintype G]
+lemma PM1Subcircuit.ofFintype_mul {X Y G : Type*} [Fintype G]
     (L : Matrix X G ℤ) (R : Matrix G Y ℤ)
     (hL : ∀ x g, |L x g| ≤ 1) (hR : ∀ g y, |R g y| ≤ 1) :
     (PM1Subcircuit.ofFintype L R hL hR).L * (PM1Subcircuit.ofFintype L R hL hR).R = L * R := by
@@ -106,7 +106,7 @@ lemma PM1Subcircuit.ofFintype_mul {X Y G : Type*} [Fintype X] [Fintype Y] [Finty
   simp only [Matrix.mul_apply, PM1Subcircuit.ofFintype]
   exact Fintype.sum_equiv (Fintype.equivFin G).symm _ _ fun _ => rfl
 
-lemma PM1Subcircuit.ofFintype_degL {X Y G : Type*} [Fintype X] [Fintype Y] [Fintype G]
+lemma PM1Subcircuit.ofFintype_degL {X Y G : Type*} [Fintype G]
     (L : Matrix X G ℤ) (R : Matrix G Y ℤ)
     (hL : ∀ x g, |L x g| ≤ 1) (hR : ∀ g y, |R g y| ≤ 1) (x : X) :
     (PM1Subcircuit.ofFintype L R hL hR).degL x =
@@ -123,7 +123,7 @@ lemma PM1Subcircuit.ofFintype_degL {X Y G : Type*} [Fintype X] [Fintype Y] [Fint
       Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa using (Finset.mem_filter.mp hg).2⟩,
         by simp⟩
 
-lemma PM1Subcircuit.ofFintype_degR {X Y G : Type*} [Fintype X] [Fintype Y] [Fintype G]
+lemma PM1Subcircuit.ofFintype_degR {X Y G : Type*} [Fintype G]
     (L : Matrix X G ℤ) (R : Matrix G Y ℤ)
     (hL : ∀ x g, |L x g| ≤ 1) (hR : ∀ g y, |R g y| ≤ 1) (y : Y) :
     (PM1Subcircuit.ofFintype L R hL hR).degR y =
@@ -141,17 +141,17 @@ lemma PM1Subcircuit.ofFintype_degR {X Y G : Type*} [Fintype X] [Fintype Y] [Fint
         by simp⟩
 
 /-- A `PM1` depth-2 linear circuit computing an integer matrix `M`. -/
-structure PM1Circuit {X Y : Type*} [Fintype X] [Fintype Y] (M : Matrix X Y ℤ) where
+structure PM1Circuit {X Y : Type*} (M : Matrix X Y ℤ) where
   /-- The signed matrix factors of the circuit. -/
   sub : PM1Subcircuit X Y
   mul_eq : sub.L * sub.R = M
 
 /-- Maximum number of nonzero entries in an input row of the left factor. -/
-abbrev PM1Circuit.maxDegL {X Y : Type*} [Fintype X] [Fintype Y] {M : Matrix X Y ℤ}
+abbrev PM1Circuit.maxDegL {X Y : Type*} [Fintype X] {M : Matrix X Y ℤ}
     (C : PM1Circuit M) : ℕ := C.sub.maxDegL
 
 /-- Maximum number of nonzero entries in a query column of the right factor. -/
-abbrev PM1Circuit.maxDegR {X Y : Type*} [Fintype X] [Fintype Y] {M : Matrix X Y ℤ}
+abbrev PM1Circuit.maxDegR {X Y : Type*} [Fintype Y] {M : Matrix X Y ℤ}
     (C : PM1Circuit M) : ℕ := C.sub.maxDegR
 
 /-- The maximum of the largest input and query degrees. -/
@@ -167,7 +167,7 @@ lemma PM1Circuit.toExactZCircuit_maxDeg {n : ℕ} (C : PM1Circuit (partialMatchK
     C.toExactZCircuit.maxDeg = C.maxDeg := rfl
 
 /-- A colored `PM1` circuit computing `M`, presented directly by its color-class subcircuits. -/
-structure ColoredPM1Circuit {X Y : Type*} [Fintype X] [Fintype Y] (M : Matrix X Y ℤ) where
+structure ColoredPM1Circuit {X Y : Type*} (M : Matrix X Y ℤ) where
   /-- Number of parts in the colored circuit. -/
   numColors : ℕ
   /-- The signed factors corresponding to each color. -/
@@ -223,7 +223,7 @@ lemma ColoredPM1Circuit.sum_used_mul_eq {X Y : Type*} [Fintype X] [Fintype Y] {M
     _ = M := C.sum_mul_eq
 
 /-- View a single `PM1` circuit as a 1-color `ColoredPM1Circuit`. -/
-def ColoredPM1Circuit.ofSingle {X Y : Type*} [Fintype X] [Fintype Y] {M : Matrix X Y ℤ}
+def ColoredPM1Circuit.ofSingle {X Y : Type*} {M : Matrix X Y ℤ}
     (C : PM1Circuit M) : ColoredPM1Circuit M where
   numColors := 1
   parts := fun _ => C.sub
@@ -383,40 +383,6 @@ lemma sliceCircuitFull_maxDeg (N : ℕ) : (sliceCircuitFull N).maxDeg ≤ 1 := b
 
 /-! ## Signed Fredman–Volper Circuits from Lemma 2 -/
 
-/-- Number of `β`-subsets of `Fin N` containing a fixed `K`-subset `U` equals `C(N - K, β - K)`. -/
-private lemma card_powersetCard_superset {N K β : ℕ} (U : Finset (Fin N)) (hU : U.card = K)
-    (hKβ : K ≤ β) (_hβN : β ≤ N) :
-    ((Finset.univ.powersetCard β).filter (fun B => U ⊆ B)).card = (N - K).choose (β - K) := by
-  classical
-  let comp : Finset (Fin N) := Finset.univ \ U
-  have hcomp_card : comp.card = N - K := by
-    rw [Finset.card_sdiff, Finset.inter_univ, Finset.card_univ, Fintype.card_fin, hU]
-  rw [← hcomp_card, ← Finset.card_powersetCard]
-  refine Finset.card_bij (fun B _ => B \ U) ?_ ?_ ?_
-  · intro B hB
-    rw [Finset.mem_filter, Finset.mem_powersetCard] at hB
-    rw [Finset.mem_powersetCard]
-    refine ⟨?_, ?_⟩
-    · intro x hx
-      rw [Finset.mem_sdiff] at hx ⊢
-      exact ⟨Finset.mem_univ x, hx.2⟩
-    · rw [Finset.card_sdiff, Finset.inter_eq_left.mpr hB.2, hB.1.2, hU]
-  · intro B₁ hB₁ B₂ hB₂ heq
-    rw [Finset.mem_filter] at hB₁ hB₂
-    have h1 : B₁ = (B₁ \ U) ∪ U := (Finset.sdiff_union_of_subset hB₁.2).symm
-    have h2 : B₂ = (B₂ \ U) ∪ U := (Finset.sdiff_union_of_subset hB₂.2).symm
-    rw [h1, h2, heq]
-  · intro T hT
-    rw [Finset.mem_powersetCard] at hT
-    have hdisj : Disjoint T U := by
-      rw [Finset.disjoint_left]
-      intro x hxT hxU
-      exact (Finset.mem_sdiff.mp (hT.1 hxT)).2 hxU
-    refine ⟨T ∪ U, Finset.mem_filter.mpr ⟨Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, ?_⟩,
-      Finset.subset_union_right⟩, ?_⟩
-    · rw [Finset.card_union_of_disjoint hdisj, hT.2, hU]; omega
-    · exact Finset.union_sdiff_cancel_right hdisj
-
 private lemma exists_fv_covering_family {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤ N - 1)
     {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
     let β := min N (K + Nat.ceil (r * (N : ℝ)))
@@ -470,7 +436,10 @@ private lemma exists_fv_covering_family {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤
       intro U
       have hfilt_card : (Finset.univ.filter (fun B : βT => U.1 ⊆ B.1)).card =
           (N - K).choose (β - K) := by
-        rw [← card_powersetCard_superset U.1 U.2 hKβ hβN]
+        have hsupersets := Finset.card_filter_powersetCard_subset U.1 Finset.univ β
+          (Finset.subset_univ _) (U.2.symm ▸ hKβ)
+        rw [Finset.card_univ, Fintype.card_fin, U.2] at hsupersets
+        rw [← hsupersets]
         refine Finset.card_bij (fun B _ => B.1) ?_ ?_ ?_
         · intro B hB
           rw [Finset.mem_filter] at hB ⊢
@@ -509,7 +478,7 @@ private lemma exists_fv_covering_family {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤
         rwa [mul_comm (N : ℝ) q⁻¹, ← mul_assoc, mul_inv_cancel₀ hq_pos.ne', one_mul] at this
       linarith
     obtain ⟨B_fam, hB_fam⟩ := exists_cover_of_log_lt (fun (B : βT) (U : α) => U.1 ⊆ B.1)
-      hq_pos hcov (hcard_α ▸ hchoose_K_pos) hlog_lt
+      hcov (hcard_α ▸ hchoose_K_pos) hlog_lt
     -- Bound M using Fact 1 (binomial-entropy bounds) and monotonicity of h2
     have hM_le_lam : (M : ℝ) ≤ ((N : ℝ) + 1) ^ 2 * (2 : ℝ) ^ (lamS ((K : ℝ) / N) r * (N : ℝ))
       := by
@@ -1716,31 +1685,67 @@ private lemma holder_binom_bound {A C_half : ℕ} (h2A_Ch : 2 * A ≤ C_half)
         have hneg : -(1 - τ) * (A : ℝ) = -((1 - τ) * (A : ℝ)) := by ring
         rw [hneg]; ring
 
+private abbrev MirrorTriangleGate (M k : ℕ) := Fin M × Bool × BinStr k
+
+private def mirrorTriangleLeft {k B_sz M : ℕ}
+    (fam : Fin M → {B : Finset (Fin k) // B.card = B_sz} × BinStr k)
+    (sgn : Fin M → BinStr k → Bool) (color : ℕ) : Matrix (BinStr k) (MirrorTriangleGate M k) ℤ :=
+  Matrix.of fun x g =>
+    if gateColor (fam g.1).1.1 g.2.2 = color ∧ g.2.1 = sgn g.1 x then
+      dLeft (fam g.1).1.1 g.2.1 (flipX (fam g.1).2 x) g.2.2
+    else 0
+
+private def mirrorTriangleRight {k S B_sz M : ℕ}
+    (fam : Fin M → {B : Finset (Fin k) // B.card = B_sz} × BinStr k)
+    (owner : QuerySlice k S → Fin M) (color : ℕ) :
+    Matrix (MirrorTriangleGate M k) (QuerySlice k S) ℤ :=
+  Matrix.of fun g y =>
+    if gateColor (fam g.1).1.1 g.2.2 = color ∧ g.1 = owner y then
+      dRight (fam g.1).1.1 g.2.1 g.2.2 (flipY (fam g.1).2 y.1)
+    else 0
+
+private lemma mirrorTriangleLeft_pm1 {k B_sz M : ℕ}
+    (fam : Fin M → {B : Finset (Fin k) // B.card = B_sz} × BinStr k)
+    (sgn : Fin M → BinStr k → Bool) (color : ℕ) (x : BinStr k) (g : MirrorTriangleGate M k) :
+    |mirrorTriangleLeft fam sgn color x g| ≤ 1 := by
+  simp only [mirrorTriangleLeft, Matrix.of_apply]
+  split_ifs
+  · exact dLeft_pm1 _ _ _ _
+  · norm_num
+
+private lemma mirrorTriangleRight_pm1 {k S B_sz M : ℕ}
+    (fam : Fin M → {B : Finset (Fin k) // B.card = B_sz} × BinStr k)
+    (owner : QuerySlice k S → Fin M) (color : ℕ) (g : MirrorTriangleGate M k) (y : QuerySlice k S) :
+    |mirrorTriangleRight fam owner color g y| ≤ 1 := by
+  simp only [mirrorTriangleRight, Matrix.of_apply]
+  split_ifs
+  · exact dRight_pm1 _ _ _ _
+  · norm_num
+
+private lemma mirrorTriangleLeft_ne_zero_iff {k B_sz M : ℕ}
+    (fam : Fin M → {B : Finset (Fin k) // B.card = B_sz} × BinStr k)
+    (sgn : Fin M → BinStr k → Bool) (color : ℕ) (x : BinStr k) (g : MirrorTriangleGate M k) :
+    mirrorTriangleLeft fam sgn color x g ≠ 0 ↔
+      (gateColor (fam g.1).1.1 g.2.2 = color ∧ g.2.1 = sgn g.1 x) ∧
+        dLeft (fam g.1).1.1 g.2.1 (flipX (fam g.1).2 x) g.2.2 ≠ 0 := by
+  simp only [mirrorTriangleLeft, Matrix.of_apply, ite_ne_right_iff]
+
+private lemma mirrorTriangleRight_ne_zero_iff {k S B_sz M : ℕ}
+    (fam : Fin M → {B : Finset (Fin k) // B.card = B_sz} × BinStr k)
+    (owner : QuerySlice k S → Fin M) (color : ℕ) (g : MirrorTriangleGate M k) (y : QuerySlice k S) :
+    mirrorTriangleRight fam owner color g y ≠ 0 ↔
+      (gateColor (fam g.1).1.1 g.2.2 = color ∧ g.1 = owner y) ∧
+        dRight (fam g.1).1.1 g.2.1 g.2.2 (flipY (fam g.1).2 y.1) ≠ 0 := by
+  simp only [mirrorTriangleRight, Matrix.of_apply, ite_ne_right_iff]
+
 private noncomputable def mirrorTrianglePart {k S A B_sz M : ℕ}
     (fam : Fin M → {B : Finset (Fin k) // B.card = B_sz} × BinStr k)
     (owner : QuerySlice k S → Fin M)
     (sgn : Fin M → BinStr k → Bool) (u : Fin (A + 1)) :
     PM1Subcircuit (BinStr k) (QuerySlice k S) :=
-  let G := Fin M × Bool × BinStr k
-  PM1Subcircuit.ofFintype
-    (Matrix.of fun x (g : G) =>
-      if gateColor (fam g.1).1.1 g.2.2 = A + u.val ∧ g.2.1 = sgn g.1 x then
-        dLeft (fam g.1).1.1 g.2.1 (flipX (fam g.1).2 x) g.2.2
-      else 0)
-    (Matrix.of fun (g : G) y =>
-      if gateColor (fam g.1).1.1 g.2.2 = A + u.val ∧ g.1 = owner y then
-        dRight (fam g.1).1.1 g.2.1 g.2.2 (flipY (fam g.1).2 y.1)
-      else 0)
-    (fun x g => by
-      dsimp only [Matrix.of_apply]
-      split_ifs
-      · exact dLeft_pm1 _ _ _ _
-      · norm_num)
-    (fun g y => by
-      dsimp only [Matrix.of_apply]
-      split_ifs
-      · exact dRight_pm1 _ _ _ _
-      · norm_num)
+  PM1Subcircuit.ofFintype (mirrorTriangleLeft fam sgn (A + u.val))
+    (mirrorTriangleRight fam owner (A + u.val)) (mirrorTriangleLeft_pm1 fam sgn (A + u.val))
+    (mirrorTriangleRight_pm1 fam owner (A + u.val))
 
 private lemma mirrorTrianglePart_sum {k S A B_sz M : ℕ}
     (fam : Fin M → {B : Finset (Fin k) // B.card = B_sz} × BinStr k)
@@ -1761,29 +1766,11 @@ private lemma mirrorTrianglePart_sum {k S A B_sz M : ℕ}
           dLeft (fam (owner y)).1.1 (sgn (owner y) x) (flipX (fam (owner y)).2 x) σ *
             dRight (fam (owner y)).1.1 (sgn (owner y) x) σ (flipY (fam (owner y)).2 y.1) := by
     intro u
-    let G := Fin M × Bool × BinStr k
-    let L : Matrix (BinStr k) G ℤ := Matrix.of fun x g =>
-      if gateColor (fam g.1).1.1 g.2.2 = A + u.val ∧ g.2.1 = sgn g.1 x then
-        dLeft (fam g.1).1.1 g.2.1 (flipX (fam g.1).2 x) g.2.2 else 0
-    let R : Matrix G (QuerySlice k S) ℤ := Matrix.of fun g y =>
-      if gateColor (fam g.1).1.1 g.2.2 = A + u.val ∧ g.1 = owner y then
-        dRight (fam g.1).1.1 g.2.1 g.2.2 (flipY (fam g.1).2 y.1) else 0
-    have hL : ∀ x g, |L x g| ≤ 1 := by
-      intro x g
-      dsimp [L]
-      split_ifs
-      · exact dLeft_pm1 _ _ _ _
-      · norm_num
-    have hR : ∀ g y, |R g y| ≤ 1 := by
-      intro g y
-      dsimp [R]
-      split_ifs
-      · exact dRight_pm1 _ _ _ _
-      · norm_num
-    change ((PM1Subcircuit.ofFintype L R hL hR).L *
-      (PM1Subcircuit.ofFintype L R hL hR).R) x y = _
-    rw [PM1Subcircuit.ofFintype_mul L R hL hR]
-    simp only [Matrix.mul_apply, L, R, Matrix.of_apply]
+    have hmul : (part u).L * (part u).R =
+        mirrorTriangleLeft fam sgn (A + u.val) * mirrorTriangleRight fam owner (A + u.val) :=
+      PM1Subcircuit.ofFintype_mul _ _ _ _
+    rw [hmul]
+    simp only [Matrix.mul_apply, mirrorTriangleLeft, mirrorTriangleRight, Matrix.of_apply]
     rw [Fintype.sum_prod_type, Finset.sum_eq_single (owner y)]
     · rw [Fintype.sum_prod_type, Finset.sum_eq_single (sgn (owner y) x)]
       · rw [Finset.sum_filter]
@@ -1841,7 +1828,6 @@ private lemma mirrorTrianglePart_maxDegL {k S A B_sz M C_half : ℕ}
   let sgn : Fin M → BinStr k → Bool := fun i x =>
     decide ((Finset.univ.filter fun t : Fin k => t ∉ (fam i).1.1 ∧ flipX (fam i).2 x t = 0).card ≤
       C_half)
-  let G := Fin M × Bool × BinStr k
   let part := mirrorTrianglePart (A := A) fam owner sgn
   change ∀ u, (part u).maxDegL ≤ _
   intro u
@@ -1849,25 +1835,13 @@ private lemma mirrorTrianglePart_maxDegL {k S A B_sz M C_half : ℕ}
   intro x
   dsimp only [part, mirrorTrianglePart]
   rw [PM1Subcircuit.ofFintype_degL, Finset.card_filter]
-  have hsplit : (∑ g : G,
-      if (Matrix.of fun x (g : G) =>
-        if gateColor (fam g.1).1.1 g.2.2 = A + u.val ∧ g.2.1 = sgn g.1 x then
-          dLeft (fam g.1).1.1 g.2.1 (flipX (fam g.1).2 x) g.2.2
-        else 0) x g ≠ 0 then 1 else 0) =
+  have hsplit : (∑ g : MirrorTriangleGate M k,
+      if mirrorTriangleLeft fam sgn (A + u.val) x g ≠ 0 then 1 else 0) =
       ∑ i : Fin M, (Finset.univ.filter fun σ : BinStr k =>
         gateColor (fam i).1.1 σ = A + u.val ∧
           dLeft (fam i).1.1 (sgn i x) (flipX (fam i).2 x) σ ≠ 0).card := by
-    have hcongr : (∑ g : G,
-        if (Matrix.of fun x (g : G) =>
-          if gateColor (fam g.1).1.1 g.2.2 = A + u.val ∧ g.2.1 = sgn g.1 x then
-            dLeft (fam g.1).1.1 g.2.1 (flipX (fam g.1).2 x) g.2.2
-          else 0) x g ≠ 0 then 1 else 0) =
-        ∑ g : G,
-        if (if gateColor (fam g.1).1.1 g.2.2 = A + u.val ∧ g.2.1 = sgn g.1 x then
-          dLeft (fam g.1).1.1 g.2.1 (flipX (fam g.1).2 x) g.2.2
-        else 0) ≠ 0 then 1 else 0 := by
-      refine Finset.sum_congr rfl fun g _ => by simp only [Matrix.of_apply]; split_ifs <;> rfl
-    rw [hcongr, Fintype.sum_prod_type]
+    simp only [mirrorTriangleLeft_ne_zero_iff]
+    rw [Fintype.sum_prod_type]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Fintype.sum_prod_type, Finset.sum_eq_single (sgn i x)]
     · rw [Finset.card_filter]
@@ -1923,42 +1897,28 @@ private lemma mirrorTrianglePart_maxDegR {k S A B_sz M : ℕ}
     ∀ u : Fin (A + 1), (mirrorTrianglePart (A := A) fam owner sgn u).maxDegR ≤
       2 * 2 ^ (B_sz - (S - 2 * A)) * A.choose u.val := by
   classical
-  let G := Fin M × Bool × BinStr k
   let part := mirrorTrianglePart (A := A) fam owner sgn
   intro u
   apply PM1Subcircuit.maxDegR_le
   intro y
   dsimp only [part, mirrorTrianglePart]
   rw [PM1Subcircuit.ofFintype_degR, Finset.card_filter]
-  have hsplit : (∑ g : G,
-      if (Matrix.of fun (g : G) y =>
-        if gateColor (fam g.1).1.1 g.2.2 = A + u.val ∧ g.1 = owner y then
-          dRight (fam g.1).1.1 g.2.1 g.2.2 (flipY (fam g.1).2 y.1)
-        else 0) g y ≠ 0 then 1 else 0) =
+  have hsplit : (∑ g : MirrorTriangleGate M k,
+      if mirrorTriangleRight fam owner (A + u.val) g y ≠ 0 then 1 else 0) =
       ∑ ε : Bool, (Finset.univ.filter fun σ : BinStr k =>
         gateColor (fam (owner y)).1.1 σ = A + u.val ∧
           dRight (fam (owner y)).1.1 ε σ (flipY (fam (owner y)).2 y.1) ≠ 0).card := by
-    have hcongr : (∑ g : G,
-        if (Matrix.of fun (g : G) y =>
-          if gateColor (fam g.1).1.1 g.2.2 = A + u.val ∧ g.1 = owner y then
-            dRight (fam g.1).1.1 g.2.1 g.2.2 (flipY (fam g.1).2 y.1)
-          else 0) g y ≠ 0 then 1 else 0) =
-        ∑ g : G,
-        if (if gateColor (fam g.1).1.1 g.2.2 = A + u.val ∧ g.1 = owner y then
-          dRight (fam g.1).1.1 g.2.1 g.2.2 (flipY (fam g.1).2 y.1)
-        else 0) ≠ 0 then 1 else 0 := by
-      refine Finset.sum_congr rfl fun g _ => by simp only [Matrix.of_apply]; split_ifs <;> rfl
-    rw [hcongr, Fintype.sum_prod_type, Finset.sum_eq_single (owner y)]
+    rw [Fintype.sum_prod_type, Finset.sum_eq_single (owner y)]
     · rw [Fintype.sum_prod_type]
       refine Finset.sum_congr rfl fun ε _ => ?_
       rw [Finset.card_filter]
       refine Finset.sum_congr rfl fun σ _ => ?_
-      by_cases h1 : gateColor (fam (owner y)).1.1 σ = A + u.val <;> simp [h1]
+      simp [mirrorTriangleRight_ne_zero_iff]
     · intro i _ hne
       rw [Fintype.sum_prod_type]
       apply Finset.sum_eq_zero; intro ε _
       apply Finset.sum_eq_zero; intro σ _
-      simp [hne]
+      simp [mirrorTriangleRight_ne_zero_iff, hne]
     · intro h; exact absurd (Finset.mem_univ _) h
   rw [hsplit]
   have hyflipS : (specSet (flipY (fam (owner y)).2 y.1)).card = S := by
@@ -2122,7 +2082,7 @@ and `s = S/k` satisfying `2a < s` and `c - 2a < 1 - s`, there is an `(A + 1)`-co
 circuit `C_tri` computing `P_{k, S}` whose `τ`-volume satisfies
 `Υ_{C_tri}(τ) ≤ 2 (k + 1)⁴ · 2^{H(s, τ) k}` for every `τ ∈ [57/125, 1]`. -/
 theorem exists_mirror_triangle_circuit
-    {a b : ℝ} (ha0 : 0 < a) (_hb0 : 0 < b) (_hb1 : b < 1) (h4ac : 4 * a ≤ 1 - b)
+    {a b : ℝ} (ha0 : 0 < a) (h4ac : 4 * a ≤ 1 - b)
     {k S A B_sz C_half : ℕ} (hk : 1 ≤ k) (hSk : S ≤ k)
     (hA_pos : 1 ≤ A) (hB_pos : 1 ≤ B_sz) (hCh_pos : 1 ≤ C_half)
     (hA : (A : ℝ) = a * (k : ℝ)) (hB : (B_sz : ℝ) = b * (k : ℝ))
@@ -2261,7 +2221,7 @@ theorem exists_mirror_triangle_circuit
     linarith
   obtain ⟨fam, hfam⟩ := exists_cover_of_log_lt
     (fun (p : Pair) (y : QuerySlice k S) => isBalanced A p.1.1 (flipY p.2 y.1))
-    hp_bal_pos hcov hSlice_pos hlog_lt
+    hcov hSlice_pos hlog_lt
   have hp_bal_le1 : p_bal ≤ 1 := by
     obtain ⟨y0⟩ := Fintype.card_pos_iff.mp hSlice_pos
     have h1 := hcov y0
