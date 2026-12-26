@@ -7,29 +7,16 @@ Authors: Joseph Bolle
 module
 
 public import LeanPool.BounceInterface.Interface
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Order.Field.Rat
 
 /-!
 # Finite lattice chain: bond currents and flux balance
 
-This is the bridge file toward a lattice derivation, stated
-honestly. It does NOT derive the bounce from Greg Partin's C19
-action. What it proves is the finite-chain bookkeeping any such
-derivation must satisfy:
-
-- bond current between neighbouring sites is pressure drop over
-  bond impedance,
-- on a chain with no sources, total flux change telescopes to the
-  two ends: interior bonds cancel exactly,
-- a single impedance step in an otherwise uniform chain has its
-  interface bond current given by the same matching law as
-  `Interface.lean`, so the continuum coefficient is the exact
-  one-bond lattice coefficient in this declared model,
-- energy dissipated / stored bookkeeping on a finite segment is
-  an endpoint identity, not an approximation.
-
-The remaining LeanPool gap is replacing this declared bond model
-with C19 bond-current dynamics and proving the coefficient with
-finite-lattice error bounds. That gap is named, not hidden.
+A bond current is the pressure drop divided by the bond impedance. On a
+finite segment, the sum of successive flux differences gives the difference
+of its endpoints. Separately, amplitudes satisfying the declared pressure
+and flow matching equations equal the sharp-interface coefficients.
 -/
 
 namespace LeanPool.BounceInterface
@@ -66,20 +53,16 @@ theorem bondCurrent_mono (p q q' z : Rat) (hz : 0 < z) (h : q' < q) :
 
 /-! ## Telescoping flux balance on a finite chain -/
 
-/-- Sum of successive differences over a chain segment,
-    defined recursively on segment length. -/
-@[expose] def sumDiff (f : Nat → Rat) : Nat → Rat
-  | 0 => 0
-  | n + 1 => sumDiff f n + (f (n + 1) - f n)
+open scoped BigOperators
 
-/-- Telescoping: the sum of successive differences is exactly
-    the endpoint difference. Interior sites cancel. -/
+/-- Sum of successive differences over a finite chain segment. -/
+@[expose] def sumDiff (f : Nat → Rat) (n : Nat) : Rat :=
+  ∑ i ∈ Finset.range n, (f (i + 1) - f i)
+
+/-- Telescoping gives the endpoint difference. -/
 theorem telescoping (f : Nat → Rat) : ∀ n : Nat,
-    sumDiff f n = f n - f 0 := by
-  intro n
-  induction n with
-  | zero => simp only [sumDiff]; grind
-  | succ n ih => simp [sumDiff, ih]; grind
+    sumDiff f n = f n - f 0 :=
+  Finset.sum_range_sub f
 
 /-- Interior cancellation in words: if every interior site passes
     on exactly the flux it receives, net flux out of a segment is
@@ -130,26 +113,20 @@ theorem stepProfile_pos (zLight zDense : Rat)
   · exact hl
   · exact hd
 
-/-- Headline bridge theorem: at the step bond, matching incident,
-    reflected and transmitted amplitudes in the declared bond
-    model forces exactly `reflect zLight zDense`, the board bounce
-    amplitude. The lattice step and the continuum interface agree
-    in this model; deriving the bond model itself from C19
-    dynamics is the named remaining gap. -/
+/-- Amplitudes satisfying the declared pressure and flow matching conditions
+are the sharp-interface amplitudes. -/
 theorem step_bounce_eq_reflect (zLight zDense r t : Rat)
     (hl : zLight ≠ 0) (hd : zDense ≠ 0) (hsum : zDense + zLight ≠ 0)
     (hm : Matching zLight zDense r t) :
     r = bounce zDense zLight ∧ t = transmit zLight zDense := by
-  have h := eq_reflect_of_matching zLight zDense r t hl hd hsum hm
-  rw [reflect_eq_bounce] at h
-  exact h
+  simpa only [reflect_eq_bounce] using
+    eq_reflect_of_matching zLight zDense r t hl hd hsum hm
 
-/-- Energy at the step: reflected plus transmitted fractions sum
-    to one, with the step profile values substituted. -/
+/-- The declared reflected and transmitted energy fractions sum to one. -/
 theorem step_energy_conservation (zLight zDense : Rat)
     (hl : 0 < zLight) (hd : 0 < zDense) :
     reflectedEnergy zLight zDense + transmittedEnergy zLight zDense = 1 :=
-  energy_conservation zLight zDense (by grind) (by grind)
+  energy_conservation_of_sum_ne_zero zLight zDense (by grind)
 
 /-- No invisible step in the chain either: zero reflected energy
     at the step forces the two profile impedances equal, so the

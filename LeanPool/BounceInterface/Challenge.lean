@@ -6,10 +6,7 @@ Authors: Joseph Bolle
 
 module
 
-public import LeanPool.BounceInterface.C19
-public import LeanPool.BounceInterface.ColdFront
-public import LeanPool.BounceInterface.Lattice
-public import LeanPool.BounceInterface.Predictions
+public import LeanPool.BounceInterface
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -42,17 +39,6 @@ public theorem series_energy_conservation_challenge :
       seriesReflectedEnergy e1 e2 + seriesTransmittedEnergy e1 e2 = 1 :=
   sorry
 
-public theorem rFromZRatio_lipschitz_challenge :
-    ∀ (a b m : Rat), 0 < m → m ≤ a → m ≤ b →
-      -(2 * (b - a) / (m + 1) ^ 2) ≤ rFromZRatio b - rFromZRatio a ∧
-        rFromZRatio b - rFromZRatio a ≤ 2 * (b - a) / (m + 1) ^ 2 ∨
-      -(2 * (a - b) / (m + 1) ^ 2) ≤ rFromZRatio b - rFromZRatio a ∧
-        rFromZRatio b - rFromZRatio a ≤ 2 * (a - b) / (m + 1) ^ 2 :=
-  sorry
-
-public theorem telescoping_challenge : ∀ (f : Nat → Rat) (n : Nat), sumDiff f n = f n - f 0 :=
-  sorry
-
 public theorem step_bounce_eq_reflect_challenge :
     ∀ (zLight zDense r t : Rat), zLight ≠ 0 → zDense ≠ 0 → zDense + zLight ≠ 0 →
       Matching zLight zDense r t → r = bounce zDense zLight ∧ t = transmit zLight zDense :=
@@ -68,11 +54,6 @@ public theorem prediction_a3667_challenge :
       realRFromZRatio ((39 / 10) * Real.sqrt (41 / 77)) < 481 / 1000 :=
   sorry
 
-public theorem preparedStep_board_challenge :
-    ∀ (P : PreparedStep) (s : Rat), s ≠ 0 → s + 1 ≠ 0 → s ^ 2 = P.rho2 / P.rho1 →
-      ((1 + rFromZRatio s) / (1 - rFromZRatio s)) ^ 2 = P.rho2 / P.rho1 :=
-  sorry
-
 public theorem a3667_sign_stable_challenge :
     0 < rFromZRatio (351 / 100 * (69 / 100)) :=
   sorry
@@ -80,4 +61,36 @@ public theorem a3667_sign_stable_challenge :
 public theorem rxcj0352_sign_not_determined_challenge :
     rFromZRatio (1233 / 1000 * (724 / 1000)) < 0 ∧
       0 < rFromZRatio (1507 / 1000 * (801 / 1000)) :=
+  sorry
+
+public theorem stack_append_challenge :
+    ∀ (left middle right : Coherent.Medium) (before after : List Coherent.Layer),
+      Coherent.stack left (before ++ after) right =
+        (Coherent.stack left before middle).compose (Coherent.stack middle after right) :=
+  sorry
+
+public theorem stack_scattering_challenge :
+    ∀ (left right : Coherent.Medium) (layers : List Coherent.Layer),
+      ∃! amplitudes : ℂ × ℂ,
+        (Coherent.stack left layers right).act (amplitudes.2, 0) = (1, amplitudes.1) ∧
+          Complex.normSq amplitudes.1 + Complex.normSq amplitudes.2 = 1 :=
+  sorry
+
+public theorem single_layer_reflection_zero_iff_challenge :
+    ∀ (lead : Coherent.Medium) (layer : Coherent.Layer), lead.impedance ≠ layer.medium.impedance →
+      ((Coherent.stack lead [layer] lead).reflected = 0 ↔
+        Real.sin (layer.wavenumber * layer.thickness) = 0) :=
+  sorry
+
+public theorem lattice_step_scattering_challenge :
+    ∀ (temporal left right : LatticeMode) (r t : ℂ),
+      SolvesStepEvolution (stepInertia temporal left right)
+        (harmonicField temporal (stepTravelingField left right r t)) ↔
+        r = latticeReflection left right ∧ t = latticeTransmission left right :=
+  sorry
+
+public theorem lattice_reflection_finite_wavelength_challenge :
+    ∀ (left right : LatticeMode), 1 / 2 ≤ left.cosine → 1 / 2 ≤ right.cosine →
+      |latticeCenteredReflection left right - latticeLongWaveReflection left right| ≤
+        |left.sine ^ 2 - right.sine ^ 2| :=
   sorry

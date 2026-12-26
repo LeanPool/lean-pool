@@ -2,16 +2,18 @@
 version: v0.4
 project:
   name: Sharp-interface bounce coefficient, energy, bounds, and lattice flux balance
-  description: The declared pressure and flow matching law has a unique rational solution with reflection
-    coefficient (z2 - z1) / (z2 + z1). The project proves energy-flux conservation, the sign on swapping
-    the impedances, zero-thickness slab cancellation, and sensitivity and interval bounds. A separate
-    finite-chain model proves telescoping flux balance and applies the same declared matching law at
-    a single bond. The C19 calculations use an explicitly stated stiffness and background preparation.
-    The interval predictions use the real positive square roots of the declared density or temperature
-    ratios and the sharp-interface law. The A3667 intervals use central estimates for those inputs and
-    describe model amplitudes. For a compensated prepared step, board inversion recovers its density
-    ratio under the stated square-root hypothesis. The A3667 and RXCJ0352 scenario endpoints give the
-    recorded sign results.
+  description: For a coherent stack with positive impedances and positive layer thicknesses, transfer
+    matrices compose across consecutive stacks. Unit incidence from the left determines unique
+    outgoing amplitudes whose flux fractions sum to one. A mismatched layer in identical leads
+    is reflectionless exactly when the sine of its wavenumber times thickness vanishes. For
+    harmonic modes with positive half-angle sines and cosines, the evolution equation of a
+    nearest-neighbor lattice with an inertia step determines the reflection and transmission
+    amplitudes. With both half-angle cosines at least one half, the centered reflection differs
+    from its long-wave coefficient by at most the absolute difference of the squared half-angle
+    sines. The declared rational matching equations and incoherent composition formulas also
+    give the sharp-interface amplitudes and their energy identities under the stated
+    nonvanishing conditions. The cold-front interval and sign results extend the cited point
+    predictions.
   authors:
   - Joseph Bolle
   license: Apache-2.0
@@ -29,7 +31,8 @@ sources:
   id: https://doi.org/10.5281/zenodo.25661461
   type: paper
   relationship: formalizes
-  note: Candidate-model support record for the interface and cold-front scenarios.
+  note: Documents the declared interface model and cold-front point predictions. The scenario intervals
+    and endpoint sign results extend those predictions.
 - title: Bounce, formalized
   id: https://github.com/malahydeal/superfluid-bubble-python-tests/blob/54472908ea1ccf9c5faa7fa5bf71116caa650c51/Bounce.lean
   authors:
@@ -59,6 +62,16 @@ status:
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
+  - declaration: LeanPool.BounceInterface.Coherent.stack_append
+    file: LeanPool/BounceInterface/CoherentStack.lean
+  - declaration: LeanPool.BounceInterface.Coherent.stack_scattering
+    file: LeanPool/BounceInterface/CoherentStack.lean
+  - declaration: LeanPool.BounceInterface.Coherent.single_layer_reflection_zero_iff
+    file: LeanPool/BounceInterface/CoherentStack.lean
+  - declaration: LeanPool.BounceInterface.lattice_step_scattering
+    file: LeanPool/BounceInterface/LatticeScattering.lean
+  - declaration: LeanPool.BounceInterface.lattice_reflection_finite_wavelength
+    file: LeanPool/BounceInterface/LatticeScattering.lean
   - declaration: LeanPool.BounceInterface.matching_unique
     file: LeanPool/BounceInterface/Interface.lean
   - declaration: LeanPool.BounceInterface.energy_conservation
@@ -69,24 +82,18 @@ status:
     file: LeanPool/BounceInterface/Slab.lean
   - declaration: LeanPool.BounceInterface.series_energy_conservation
     file: LeanPool/BounceInterface/Slab.lean
-  - declaration: LeanPool.BounceInterface.rFromZRatio_lipschitz
-    file: LeanPool/BounceInterface/Bounds.lean
-  - declaration: LeanPool.BounceInterface.telescoping
-    file: LeanPool/BounceInterface/Lattice.lean
   - declaration: LeanPool.BounceInterface.step_bounce_eq_reflect
     file: LeanPool/BounceInterface/Lattice.lean
   - declaration: LeanPool.BounceInterface.prediction_contrast_390
     file: LeanPool/BounceInterface/Predictions.lean
   - declaration: LeanPool.BounceInterface.prediction_a3667
     file: LeanPool/BounceInterface/Predictions.lean
-  - declaration: LeanPool.BounceInterface.PreparedStep.board
-    file: LeanPool/BounceInterface/C19.lean
   - declaration: LeanPool.BounceInterface.a3667_sign_stable
     file: LeanPool/BounceInterface/ColdFront.lean
   - declaration: LeanPool.BounceInterface.rxcj0352_sign_not_determined
     file: LeanPool/BounceInterface/ColdFront.lean
-  scope: Sharp-interface matching, finite-chain flux identities, conditional C19 preparation, and amplitudes
-    for declared contrasts and temperature ratios. The scenario intervals evaluate model inputs.
+  scope: Sharp-interface matching, coherent finite stacks and scattering on a nearest-neighbor chain with
+    an inertia step. The C19 preparation is conditional, and the interval bounds evaluate declared model inputs.
 automation:
   methods:
   - method: manual
@@ -95,8 +102,10 @@ automation:
     tool_setup: AI assisted with the Lean formalization, audit, and LeanPool port.
   notes: Joseph Bolle credits himself with the original bounce algebra and reports AI assistance with
     the Lean formalization, audit, and port. AI assistance also produced the revised comparison statements
-    and real-root proofs.
+    and real-root proofs and assisted with the coherent stack and nearest-neighbor lattice extensions.
 review:
   status: agent-reviewed
   notes: The card declarations have byte-matched Challenge and Submission statements, with proof holes
     replaced by the identifiers of the existing theorems.
+  links:
+  - https://github.com/LeanPool/lean-pool/pull/1586#issuecomment-8104429668

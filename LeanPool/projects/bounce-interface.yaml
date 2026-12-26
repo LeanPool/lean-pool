@@ -1,15 +1,17 @@
 slug: bounce-interface
 title: Sharp-interface bounce coefficient, energy, bounds, and lattice flux balance
-summary: The declared pressure and flow matching law has a unique rational solution with reflection
-  coefficient (z2 - z1) / (z2 + z1). The project proves energy-flux conservation, the sign on swapping
-  the impedances, zero-thickness slab cancellation, and sensitivity and interval bounds. A separate
-  finite-chain model proves telescoping flux balance and applies the same declared matching law at a
-  single bond. The C19 calculations use an explicitly stated stiffness and background preparation. The
-  interval predictions use the real positive square roots of the declared density or temperature ratios
-  and the sharp-interface law. The A3667 intervals use central estimates for those inputs and describe
-  model amplitudes. For a compensated prepared step, board inversion recovers its density ratio under
-  the stated square-root hypothesis. The A3667 and RXCJ0352 scenario endpoints give the recorded sign
-  results.
+summary: For a coherent stack with positive impedances and positive layer thicknesses, transfer
+  matrices compose across consecutive stacks. Unit incidence from the left determines unique
+  outgoing amplitudes whose flux fractions sum to one. A mismatched layer in identical leads
+  is reflectionless exactly when the sine of its wavenumber times thickness vanishes. For
+  harmonic modes with positive half-angle sines and cosines, the evolution equation of a
+  nearest-neighbor lattice with an inertia step determines the reflection and transmission
+  amplitudes. With both half-angle cosines at least one half, the centered reflection differs
+  from its long-wave coefficient by at most the absolute difference of the squared half-angle
+  sines. The declared rational matching equations and incoherent composition formulas also
+  give the sharp-interface amplitudes and their energy identities under the stated
+  nonvanishing conditions. The cold-front interval and sign results extend the cited point
+  predictions.
 branch: mathematical physics
 entry_module: LeanPool.BounceInterface
 authors:
@@ -22,8 +24,9 @@ source:
   url: https://github.com/malahydeal/superfluid-bubble-python-tests/blob/54472908ea1ccf9c5faa7fa5bf71116caa650c51/Bounce.lean
   github_repo: malahydeal/superfluid-bubble-python-tests
   commit: 54472908ea1ccf9c5faa7fa5bf71116caa650c51
-  mathematical_source: Joseph Bolle’s support record describes the declared interface model and cold-front
-    scenarios. Joseph Bolle's original bounce algebra. The declared C19 geometry and action are from
+  mathematical_source: Joseph Bolle’s support record describes the declared interface model and gives
+    cold-front point predictions. The scenario intervals and endpoint sign results extend those predictions.
+    The declared C19 geometry and action are from
     G. D. Partin's C19Core V3.7 reference. Vikhlinin, Markevitch, and Murray, doi:10.1086/320078, report
     the central density contrast and temperatures used as the A3667 inputs.
   upstream_url: https://github.com/gpartin/C19Core/blob/14711c3904b3a9873006500998722fcddb1aa59a/C19Core/Compatibility/V37.lean#L21-L120
@@ -34,22 +37,39 @@ status: verified
 provenance: mix
 provenance_note: Joseph Bolle credits himself with the original bounce algebra and reports AI assistance
   with the Lean formalization, audit, and port. AI assistance also produced the revised comparison statements
-  and real-root proofs.
+  and real-root proofs and assisted with the coherent stack and nearest-neighbor lattice extensions.
 main_declarations:
+- LeanPool.BounceInterface.Coherent.stack_append
+- LeanPool.BounceInterface.Coherent.stack_scattering
+- LeanPool.BounceInterface.Coherent.single_layer_reflection_zero_iff
+- LeanPool.BounceInterface.lattice_step_scattering
+- LeanPool.BounceInterface.lattice_reflection_finite_wavelength
 - LeanPool.BounceInterface.matching_unique
 - LeanPool.BounceInterface.energy_conservation
 - LeanPool.BounceInterface.reflect_swap
 - LeanPool.BounceInterface.slab_zero_thickness
 - LeanPool.BounceInterface.series_energy_conservation
-- LeanPool.BounceInterface.rFromZRatio_lipschitz
-- LeanPool.BounceInterface.telescoping
 - LeanPool.BounceInterface.step_bounce_eq_reflect
 - LeanPool.BounceInterface.prediction_contrast_390
 - LeanPool.BounceInterface.prediction_a3667
-- LeanPool.BounceInterface.PreparedStep.board
 - LeanPool.BounceInterface.a3667_sign_stable
 - LeanPool.BounceInterface.rxcj0352_sign_not_determined
 main_results:
+- declaration: LeanPool.BounceInterface.Coherent.stack_append
+  informal: The transfer of a concatenated list of layers equals the composition of the individual
+    transfers at any shared intermediate impedance.
+- declaration: LeanPool.BounceInterface.Coherent.stack_scattering
+  informal: At unit incidence from the left, a finite coherent stack has unique outgoing flux-normalized
+    amplitudes whose squared magnitudes sum to one.
+- declaration: LeanPool.BounceInterface.Coherent.single_layer_reflection_zero_iff
+  informal: A mismatched layer in identical leads is reflectionless exactly when the sine of its
+    wavenumber times thickness vanishes.
+- declaration: LeanPool.BounceInterface.lattice_step_scattering
+  informal: For harmonic modes with positive half-angle sines and cosines, the inertia-step lattice
+    evolution equation holds exactly for the derived reflection and transmission amplitudes.
+- declaration: LeanPool.BounceInterface.lattice_reflection_finite_wavelength
+  informal: When both half-angle cosines are at least one half, centered reflection differs from its
+    long-wave coefficient by at most the absolute difference of squared half-angle sines.
 - declaration: LeanPool.BounceInterface.matching_unique
   informal: The declared pressure and flow constraints uniquely determine the two amplitudes when both
     impedances and their sum are nonzero.
@@ -62,26 +82,17 @@ main_results:
   informal: In the zero-thickness matching model, the two exterior impedances determine the reflection
     and transmission amplitudes, under the stated nonvanishing conditions.
 - declaration: LeanPool.BounceInterface.series_energy_conservation
-  informal: The series reflected and transmitted energy fractions sum to one when their common denominator
-    is nonzero.
-- declaration: LeanPool.BounceInterface.rFromZRatio_lipschitz
-  informal: For two impedance ratios at least a positive value m, the absolute change in reflection
-    amplitude is at most twice the absolute change in ratio divided by (m + 1) squared.
-- declaration: LeanPool.BounceInterface.telescoping
-  informal: The sum of successive rational flux differences on a finite chain is the difference between
-    its two endpoint values.
+  informal: The declared incoherent two-interface reflected and transmitted energy fractions sum to one
+    when their common denominator is nonzero.
 - declaration: LeanPool.BounceInterface.step_bounce_eq_reflect
-  informal: A single impedance step satisfying the declared matching equations gives the sharp-interface
-    reflection and transmission amplitudes, under the stated nonvanishing conditions.
+  informal: Any amplitudes satisfying the declared pressure and flow equations for two impedances
+    equal the sharp-interface amplitudes under the stated nonvanishing conditions.
 - declaration: LeanPool.BounceInterface.prediction_contrast_390
   informal: In the pressure-balanced law, the positive real square root of the declared density contrast
     3.90 gives a reflection amplitude in (0.327, 0.329).
 - declaration: LeanPool.BounceInterface.prediction_a3667
   informal: The temperature-corrected law with density contrast 3.90 and temperature ratio 4.1/7.7 gives
     a reflection amplitude in (0.479, 0.481).
-- declaration: LeanPool.BounceInterface.PreparedStep.board
-  informal: For a compensated prepared step and a rational s with square equal to the density ratio,
-    s ≠ 0, and s + 1 ≠ 0, board inversion recovers that ratio. The theorem assumes preparation.
 - declaration: LeanPool.BounceInterface.a3667_sign_stable
   informal: The declared A3667 scenario lower endpoint has positive coefficient.
 - declaration: LeanPool.BounceInterface.rxcj0352_sign_not_determined

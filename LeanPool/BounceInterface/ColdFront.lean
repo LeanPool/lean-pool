@@ -6,27 +6,15 @@ Authors: Joseph Bolle
 
 module
 
-public import LeanPool.BounceInterface.Predictions
-public import LeanPool.BounceInterface.C19
+public import LeanPool.BounceInterface.Basic
 
 /-!
 # Cold-front intervals under declared uncertainty
 
-Joe approved derive-all 2026-12-26. Gate first:
-derive-all-2026-12-26/gate.py. Candidate only, predicted
-not measured.
-
-Extension beyond point predictions: contrast and temperature
-ratio carry intervals, bounce, reflected energy and transmitted
-energy intervals follow by monotonicity, sign stability is
-proved or refuted per front. The 10 percent scenario below is
-a DECLARED illustrative uncertainty, not observational error
-bars (none are claimed here). Result: A3667 sign stable
-positive under scenario, RXCJ0352 sign NOT determined under
-scenario, its interval straddles zero. That asymmetry is a
-falsifiable statement about which front can carry a sign test.
-Bounce sign, energy conservation and bounds themselves are in
-Interface/Bounds and are used, not reproved.
+The declared 10 percent input scenarios extend the model's point
+predictions. Their intervals are illustrative inputs. Monotonicity
+gives a positive amplitude for A3667 throughout its scenario, while
+the endpoint amplitudes for RXCJ0352 have opposite signs.
 -/
 
 namespace LeanPool.BounceInterface
@@ -58,7 +46,8 @@ theorem reflected_reciprocal {z : Rat} (hz : z ≠ 0)
     (hz1 : z + 1 ≠ 0) :
     reflected (rFromZRatio (1 / z)) = reflected (rFromZRatio z) := by
   rw [r_reciprocal hz hz1]
-  simp [reflected]
+  unfold reflected
+  grind
 
 /-- Energy interval from positive bounce interval. -/
 theorem energy_interval_of_r_interval {r lo hi : Rat}
@@ -105,6 +94,7 @@ theorem coldfront_interval {c q clo chi qlo qhi : Rat}
     intro a b ha hab
     by_cases he : a = b
     · rw [he]
+      exact Rat.le_refl
     · have hlt : a < b := by grind
       have := rFromZRatio_mono a b ha hlt
       grind
@@ -114,8 +104,7 @@ theorem coldfront_interval {c q clo chi qlo qhi : Rat}
 
 /-- A3667 under declared 10 percent scenario: contrast in
 [351/100, 429/100], q bracket [69/100, 77/100] (from
-q^2 in 9/10..11/10 of 41/77, bracket checked by squares in
-gate). Bounce in (41/100, 54/100), sign stable positive,
+an illustrative range for q² around 41/77). Bounce in (41/100, 54/100), sign stable positive,
 reflected energy in (168/1000, 292/1000). -/
 theorem a3667_scenario {c q : Rat}
     (hc1 : 351 / 100 ≤ c) (hc2 : c ≤ 429 / 100)
@@ -163,7 +152,10 @@ theorem rxcj0352_scenario {c q : Rat}
     intro r hr1' hr2'
     by_cases hsign : 0 ≤ r
     · by_cases hz : r = 0
-      · simp [reflected, hz]
+      · rw [hz]
+        unfold reflected
+        rw [Rat.zero_mul]
+        grind
       · have he := energy_interval_of_r_interval (r := r) (lo := 0)
           (hi := 10/100) (by grind) (by grind) hr2'
         simp [reflected] at he ⊢; grind

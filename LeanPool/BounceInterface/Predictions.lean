@@ -6,8 +6,7 @@ Authors: Joseph Bolle
 
 module
 
-public import LeanPool.BounceInterface.Bounds
-public import LeanPool.BounceInterface.Slab
+public import LeanPool.BounceInterface.Basic
 public import Mathlib.Analysis.Real.Sqrt
 
 import Mathlib.Tactic.Linarith

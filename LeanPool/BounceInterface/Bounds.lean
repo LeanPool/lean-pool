@@ -26,13 +26,24 @@ namespace LeanPool.BounceInterface
 
 public section
 
-/-- Exact difference of bounce amplitudes at two impedance ratios.
-    The numerator is twice the ratio difference; the denominator
-    is the product of the two `(ratio + 1)` factors. -/
-theorem rFromZRatio_sub (a b : Rat) (ha : a + 1 ≠ 0) (hb : b + 1 ≠ 0) :
-    rFromZRatio b - rFromZRatio a
-      = 2 * (b - a) / ((a + 1) * (b + 1)) := by
-  unfold rFromZRatio; grind
+private theorem ordered_ratio_bound (a b m : Rat)
+    (hm : 0 < m) (ha : m ≤ a) (hb : m ≤ b) (hab : a ≤ b) :
+    0 ≤ rFromZRatio b - rFromZRatio a ∧
+      rFromZRatio b - rFromZRatio a ≤ 2 * (b - a) / (m + 1) ^ 2 := by
+  rw [rFromZRatio_sub a b (by grind) (by grind)]
+  have den_pos : (0 : Rat) < (a + 1) * (b + 1) :=
+    Rat.mul_pos (by grind) (by grind)
+  have den_ge : (m + 1) ^ 2 ≤ (a + 1) * (b + 1) := by
+    have h1 : (m + 1) * (m + 1) ≤ (a + 1) * (m + 1) :=
+      Rat.mul_le_mul_of_nonneg_right (by grind) (by grind)
+    have h2 : (a + 1) * (m + 1) ≤ (a + 1) * (b + 1) :=
+      Rat.mul_le_mul_of_nonneg_left (by grind) (by grind)
+    grind
+  have num_nonneg : (0 : Rat) ≤ 2 * (b - a) := by grind
+  exact ⟨div_nonneg_of_nonneg _ _ num_nonneg den_pos,
+    div_le_div_of_den_le _ _ _ num_nonneg
+      (by rw [show (m + 1) ^ 2 = (m + 1) * (m + 1) by grind]
+          exact Rat.mul_pos (by grind) (by grind)) den_ge⟩
 
 /-- Sensitivity bound: on ratios at least `m > 0`, changing the
     ratio by `d` changes the bounce by at most `2|d|/(m+1)^2`,
@@ -44,56 +55,10 @@ theorem rFromZRatio_lipschitz (a b m : Rat)
       ∨ - (2 * (a - b) / (m + 1) ^ 2) ≤ rFromZRatio b - rFromZRatio a
       ∧ rFromZRatio b - rFromZRatio a ≤ 2 * (a - b) / (m + 1) ^ 2 := by
   by_cases hab : a ≤ b
-  · left
-    have hdiff := rFromZRatio_sub a b (by grind) (by grind)
-    have hden_pos : (0 : Rat) < (a + 1) * (b + 1) :=
-      Rat.mul_pos (by grind) (by grind)
-    have hden_ge : (m + 1) ^ 2 ≤ (a + 1) * (b + 1) := by
-      have h1 : (m + 1) * (m + 1) ≤ (a + 1) * (m + 1) :=
-        Rat.mul_le_mul_of_nonneg_right (by grind) (by grind)
-      have h2 : (a + 1) * (m + 1) ≤ (a + 1) * (b + 1) :=
-        Rat.mul_le_mul_of_nonneg_left (by grind) (by grind)
-      have he : (m + 1) ^ 2 = (m + 1) * (m + 1) := by grind
-      rw [he]; grind
-    have hnum : (0 : Rat) ≤ 2 * (b - a) := by grind
-    have hle : 2 * (b - a) / ((a + 1) * (b + 1))
-        ≤ 2 * (b - a) / (m + 1) ^ 2 :=
-      div_le_div_of_den_le _ _ _ hnum (by
-        have he : (m + 1) ^ 2 = (m + 1) * (m + 1) := by grind
-        rw [he]; exact Rat.mul_pos (by grind) (by grind)) hden_ge
-    have hnonneg : (0 : Rat) ≤ rFromZRatio b - rFromZRatio a := by
-      rw [hdiff]
-      exact div_nonneg_of_nonneg _ _ hnum hden_pos
-    constructor <;> grind
-  · right
-    have hba : b ≤ a := by grind
-    have hdiff := rFromZRatio_sub a b (by grind) (by grind)
-    have hden_pos : (0 : Rat) < (a + 1) * (b + 1) :=
-      Rat.mul_pos (by grind) (by grind)
-    have hden_ge : (m + 1) ^ 2 ≤ (a + 1) * (b + 1) := by
-      have h1 : (m + 1) * (m + 1) ≤ (a + 1) * (m + 1) :=
-        Rat.mul_le_mul_of_nonneg_right (by grind) (by grind)
-      have h2 : (a + 1) * (m + 1) ≤ (a + 1) * (b + 1) :=
-        Rat.mul_le_mul_of_nonneg_left (by grind) (by grind)
-      have he : (m + 1) ^ 2 = (m + 1) * (m + 1) := by grind
-      rw [he]; grind
-    have hnum : (0 : Rat) ≤ 2 * (a - b) := by grind
-    have hle : 2 * (a - b) / ((a + 1) * (b + 1))
-        ≤ 2 * (a - b) / (m + 1) ^ 2 :=
-      div_le_div_of_den_le _ _ _ hnum (by
-        have he : (m + 1) ^ 2 = (m + 1) * (m + 1) := by grind
-        rw [he]; exact Rat.mul_pos (by grind) (by grind)) hden_ge
-    have hnonpos : rFromZRatio b - rFromZRatio a ≤ 0 := by
-      rw [hdiff]
-      apply div_le_zero_of_nonpos _ _ _ hden_pos
-      grind
-    have hge : - (2 * (a - b) / (m + 1) ^ 2)
-        ≤ rFromZRatio b - rFromZRatio a := by
-      rw [hdiff]
-      have he : 2 * (b - a) / ((a + 1) * (b + 1))
-          = - (2 * (a - b) / ((a + 1) * (b + 1))) := by grind
-      rw [he]; grind
-    constructor <;> grind
+  · obtain ⟨hnonneg, hle⟩ := ordered_ratio_bound a b m hm ha hb hab
+    exact Or.inl ⟨by grind, hle⟩
+  · obtain ⟨hnonneg, hle⟩ := ordered_ratio_bound b a m hm hb ha (by grind)
+    exact Or.inr ⟨by grind, by grind⟩
 
 /-- Interval propagation, forward: a ratio known to lie in
     `(lo, hi)` gives a bounce strictly inside the endpoint bounces.
@@ -122,23 +87,23 @@ theorem r_interval_width_lt (lo hi : Rat)
   have := Rat.mul_lt_mul_of_pos_right h1 hpos
   grind
 
-/-- Inversion is monotone on (-1, 1): a bigger measured bounce
+/-- Inversion is monotone below 1: a bigger measured bounce
     always means a bigger impedance ratio. No ambiguity in reading
     a measurement backwards. -/
 @[expose] def zFromR (r : Rat) : Rat := (1 + r) / (1 - r)
 
-theorem zFromR_mono (a b : Rat) (_ha : -1 < a) (hb : b < 1) (hab : a < b) :
+theorem zFromR_mono (a b : Rat) (hb : b < 1) (hab : a < b) :
     zFromR a < zFromR b := by
   unfold zFromR
   apply div_lt_div_of_cross _ _ _ _ (by grind) (by grind)
   grind
 
 /-- Inversion round trip, both directions. -/
-theorem zFromR_rFromZRatio (z : Rat) (hz : z + 1 ≠ 0) (hz2 : z ≠ 0) :
+theorem zFromR_rFromZRatio (z : Rat) (hz : z + 1 ≠ 0) :
     zFromR (rFromZRatio z) = z := by
-  unfold zFromR; exact inversion z hz hz2
+  unfold zFromR; exact inversion z hz
 
-theorem rFromZRatio_zFromR (r : Rat) (hr : r ≠ 1) (_hr2 : 1 + r ≠ 0) :
+theorem rFromZRatio_zFromR (r : Rat) (hr : r ≠ 1) :
     rFromZRatio (zFromR r) = r := by
   unfold rFromZRatio zFromR; grind
 
@@ -146,16 +111,14 @@ theorem rFromZRatio_zFromR (r : Rat) (hr : r ≠ 1) (_hr2 : 1 + r ≠ 0) :
     `(lo, hi)` forces the impedance ratio inside the inverted
     endpoint interval. Falsifiability in both directions. -/
 theorem ratio_mem_of_r_mem (z lo hi : Rat)
-    (hz : 0 < z) (hlo : -1 < lo) (hhi : hi < 1)
+    (hz : 0 < z) (hhi : hi < 1)
     (h1 : lo < rFromZRatio z) (h2 : rFromZRatio z < hi) :
     zFromR lo < z ∧ z < zFromR hi := by
   have e1 : zFromR lo < zFromR (rFromZRatio z) :=
-    zFromR_mono lo (rFromZRatio z) hlo
-      (rFromZRatio_lt_one z hz) h1
+    zFromR_mono lo (rFromZRatio z) (rFromZRatio_lt_one z hz) h1
   have e2 : zFromR (rFromZRatio z) < zFromR hi :=
-    zFromR_mono (rFromZRatio z) hi
-      (neg_one_lt_rFromZRatio z hz) hhi h2
-  rw [zFromR_rFromZRatio z (by grind) (by grind)] at e1 e2
+    zFromR_mono (rFromZRatio z) hi hhi h2
+  rw [zFromR_rFromZRatio z (by grind)] at e1 e2
   exact ⟨e1, e2⟩
 
 /-- Saturation: at ratio at least 9, bounce is at least 4/5;

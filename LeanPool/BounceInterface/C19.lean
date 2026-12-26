@@ -6,7 +6,12 @@ Authors: Joseph Bolle
 
 module
 
-public import LeanPool.BounceInterface.Bounds
+public import LeanPool.BounceInterface.Basic
+
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # C19 stiffness derivation for the bounce coefficient
@@ -29,8 +34,7 @@ What this file proves:
    (face bonds contribute weight 4, edge bonds with a normal
    component contribute weight 8, in the eigenvalue
    `sum w (u_i - u_{i+n}) = 12 (1 - cos k) u` for an x-mode;
-   that eigenvalue count is stated as arithmetic, the trig is not
-   formalized in Lean core).
+   the coefficient is an arithmetic bond-weight count).
 2. The local `S` term does NOT cancel in the `Psi = 0` sector:
    its linearization is exactly `rho`, and `S / K = 361 / 12`.
    The naive massless sector is therefore obstructed, not assumed.
@@ -41,12 +45,11 @@ What this file proves:
    they are the named open obligation for Greg's loop.
 4. Finite-lattice correction: with correction factors
    `a^2 = 1 - t1^2`, `b^2 = 1 - t2^2` (these are `cos(k/2)` on the
-   two sides, carried as hypotheses since Lean core has no trig),
+   two sides, carried as hypotheses),
    `t_i^2 <= k^2 / 4`, the impedance-ratio correction is
    `O(k^2)` with explicit constant, and the bounce differs from
    the board value by at most `k^2 / 2` under stated bounds.
-   Empirical constant from the paper gate is about 0.024; the
-   proved constant is deliberately larger and honest.
+   The impedance-ratio error is a hypothesis of the bounce bound.
 
 Not proved: full C19 stationarity or stability of the prepared
 step, interface-bond choice from C19 dynamics, measured bounce,
@@ -60,13 +63,7 @@ public section
 
 /-! ## Rational helpers for this file -/
 
-theorem sq_nonneg_c19 (k : Rat) : 0 ≤ k ^ 2 := by
-  by_cases h : 0 ≤ k
-  · have e : k ^ 2 = k * k := by grind
-    rw [e]; exact Rat.mul_nonneg h h
-  · have h' : 0 ≤ -k := by grind
-    have e : k ^ 2 = (-k) * (-k) := by grind
-    rw [e]; exact Rat.mul_nonneg h' h'
+theorem sq_nonneg_c19 (k : Rat) : 0 ≤ k ^ 2 := sq_nonneg k
 
 theorem div_le_div_cross_c19 (x y a b : Rat)
     (ha : 0 < a) (hb : 0 < b) (h : x * b ≤ y * a) :
@@ -175,9 +172,13 @@ theorem c19K_pos (rho : Rat) (h : 0 < rho) : 0 < c19K rho := by
 /-- The ratio of the defined stiffnesses equals the density ratio. The reduced
     board model takes impedance proportional to `sqrt K` at fixed common `S`,
     which gives the exponent `1/2`. -/
-theorem c19K_ratio (rho1 rho2 : Rat) (h : rho1 ≠ 0) :
+theorem c19K_ratio (rho1 rho2 : Rat) :
     c19K rho2 / c19K rho1 = rho2 / rho1 := by
-  unfold c19K; grind
+  have scale (rho : Rat) : c19K rho = (12 / 361) * rho := by
+    unfold c19K
+    ring
+  simp only [scale]
+  exact mul_div_mul_left _ _ (by norm_num)
 
 theorem c19K_scaling (c rho : Rat) :
     c19K (c * rho) = c * c19K rho := by
@@ -259,22 +260,22 @@ theorem PreparedStep.common_s_stepped_k (P : PreparedStep) :
       ∧ c19K P.rho2 / c19K P.rho1 = P.rho2 / P.rho1 := by
   constructor
   · have h1 := P.h1; have h2 := P.h2; grind
-  · exact c19K_ratio P.rho1 P.rho2 (by have := P.hr1; grind)
+  · exact c19K_ratio P.rho1 P.rho2
 
 /-- On a prepared step, take a supplied impedance ratio `s` with `s ≠ 0`,
     `s + 1 ≠ 0`, and `s² = P.rho2 / P.rho1`. Inverting `rFromZRatio s`
     and squaring recovers the density ratio. -/
 theorem PreparedStep.board (P : PreparedStep) (s : Rat)
-    (hs : s ≠ 0) (hs1 : s + 1 ≠ 0)
+    (_hs : s ≠ 0) (hs1 : s + 1 ≠ 0)
     (h : s ^ 2 = P.rho2 / P.rho1) :
     ((1 + rFromZRatio s) / (1 - rFromZRatio s)) ^ 2
-      = P.rho2 / P.rho1 := by
-  rw [inversion s hs1 hs]; exact h
+      = P.rho2 / P.rho1 :=
+  sqrt_inversion_sq s _ hs1 h
 
 /-! ## Finite-lattice k^2 correction, explicit constants -/
 
 /-- Correction-factor bound: if `a^2 = 1 - t1^2`,
-    `b^2 = 1 - t2^2`, `1/2 <= a`, `1/2 <= b`, `a <= 1`, `b <= 1`,
+    `b^2 = 1 - t2^2`, `1/2 <= a`, `1/2 <= b`,
     and `t1^2, t2^2 <= k^2 / 4`, then the ratio correction
     `b / a - 1` is at most `k^2 / 2` in absolute value, stated
     two-sided. Here `a, b` are `cos(k1/2), cos(k2/2)` carried
@@ -282,12 +283,13 @@ theorem PreparedStep.board (P : PreparedStep) (s : Rat)
 theorem correction_ratio_bound (a b t1 t2 k : Rat)
     (ha2 : a ^ 2 = 1 - t1 ^ 2) (hb2 : b ^ 2 = 1 - t2 ^ 2)
     (ha : 1 / 2 ≤ a) (hb : 1 / 2 ≤ b)
-    (_ha1 : a ≤ 1) (_hb1 : b ≤ 1)
-    (ht1 : t1 ^ 2 ≤ k ^ 2 / 4) (ht2 : t2 ^ 2 ≤ k ^ 2 / 4)
-    (ht1n : 0 ≤ t1 ^ 2) (ht2n : 0 ≤ t2 ^ 2) :
+    (ht1 : t1 ^ 2 ≤ k ^ 2 / 4) (ht2 : t2 ^ 2 ≤ k ^ 2 / 4) :
     - (k ^ 2 / 2) ≤ b / a - 1 ∧ b / a - 1 ≤ k ^ 2 / 2 := by
+  have ht1n := sq_nonneg_c19 t1
+  have ht2n := sq_nonneg_c19 t2
+  have hk := sq_nonneg_c19 k
   have hdiff : (b - a) * (b + a) = t1 ^ 2 - t2 ^ 2 := by
-    have e1 : b ^ 2 - a ^ 2 = t1 ^ 2 - t2 ^ 2 := by grind
+    have e : b ^ 2 - a ^ 2 = t1 ^ 2 - t2 ^ 2 := by grind
     grind
   have hsum : 1 ≤ b + a := by grind
   have hba_up : b - a ≤ k ^ 2 / 4 := by
@@ -295,90 +297,27 @@ theorem correction_ratio_bound (a b t1 t2 k : Rat)
     · have hle : (b - a) * 1 ≤ (b - a) * (b + a) :=
         Rat.mul_le_mul_of_nonneg_left hsum hsign
       grind
-    · have hk : 0 ≤ k ^ 2 := by
-        exact sq_nonneg_c19 k
-      grind
+    · grind
   have hba_lo : - (k ^ 2 / 4) ≤ b - a := by
     by_cases hsign : b - a ≤ 0
     · have hle : (a - b) * 1 ≤ (a - b) * (b + a) :=
         Rat.mul_le_mul_of_nonneg_left hsum (by grind)
       grind
-    · have hk : 0 ≤ k ^ 2 := by
-        exact sq_nonneg_c19 k
-      grind
+    · grind
+  have a_pos : 0 < a := by grind
+  have ratio : b / a - 1 = (b - a) / a := by grind
+  have hle : (k ^ 2 / 4) / a ≤ k ^ 2 / 2 := by
+    apply div_le_of_le_mul _ _ _ a_pos
+    have hmul := Rat.mul_le_mul_of_nonneg_left ha
+      (by grind : (0 : Rat) ≤ k ^ 2 / 2)
+    grind
+  rw [ratio]
   constructor
-  · have h : b / a - 1 = (b - a) / a := by grind
-    rw [h]
-    have hk : 0 ≤ k ^ 2 := by
-      exact sq_nonneg_c19 k
-    have hle : (k ^ 2 / 4) / a ≤ k ^ 2 / 2 := by
-      apply div_le_of_le_mul _ _ _ (by grind)
-      have hmul := Rat.mul_le_mul_of_nonneg_left ha
-        (by grind : (0 : Rat) ≤ k ^ 2 / 2)
-      grind
-    have hge : - (k ^ 2 / 2) ≤ - ((k ^ 2 / 4) / a) := by grind
-    have hdiv : - ((k ^ 2 / 4) / a) ≤ (b - a) / a := by
-      have e : - ((k ^ 2 / 4) / a) = (- (k ^ 2 / 4)) / a := by grind
-      rw [e]
-      exact div_le_div_of_nonneg_right _ _ _ hba_lo (by grind)
-    grind
-  · have h : b / a - 1 = (b - a) / a := by grind
-    rw [h]
-    have hk : 0 ≤ k ^ 2 := by
-      exact sq_nonneg_c19 k
-    have hle : (k ^ 2 / 4) / a ≤ k ^ 2 / 2 := by
-      apply div_le_of_le_mul _ _ _ (by grind)
-      have hmul := Rat.mul_le_mul_of_nonneg_left ha
-        (by grind : (0 : Rat) ≤ k ^ 2 / 2)
-      grind
-    have hdiv : (b - a) / a ≤ (k ^ 2 / 4) / a :=
-      div_le_div_of_nonneg_right _ _ _ hba_up (by grind)
-    grind
-
-/-- Bounce error bound: if the finite-lattice impedance ratio
-    `z` differs from board ratio `s` by at most `s * k^2 / 2`
-    (the correction bound above, scaled), with `1 <= s` and
-    `1 <= z`, then bounce differs from board by at most
-    `k^2 / 2`, two-sided. Explicit constant, no limit taken. -/
-theorem bounce_k2_bound (s z k : Rat)
-    (hs : 1 ≤ s) (hz : 1 ≤ z)
-    (hlo : - (s * k ^ 2 / 2) ≤ z - s)
-    (hhi : z - s ≤ s * k ^ 2 / 2) :
-    - (k ^ 2 / 2) ≤ rFromZRatio z - rFromZRatio s
-      ∧ rFromZRatio z - rFromZRatio s ≤ k ^ 2 / 2 := by
-  have hdiff := rFromZRatio_sub s z (by grind) (by grind)
-  have hk : 0 ≤ k ^ 2 := by
-    exact sq_nonneg_c19 k
-  have hden : 2 * (s + 1) ≤ (s + 1) * (z + 1) := by
-    have h1 : (s + 1) * 2 ≤ (s + 1) * (z + 1) :=
-      Rat.mul_le_mul_of_nonneg_left (by grind) (by grind)
-    grind
-  constructor
-  · rw [hdiff]
-    have hnum : - (s * k ^ 2) ≤ 2 * (z - s) := by grind
-    have hle : (s * k ^ 2) / (2 * (s + 1)) ≤ k ^ 2 / 2 := by
-      apply div_le_of_le_mul _ _ _ (by grind)
-      have hmul := Rat.mul_le_mul_of_nonneg_left
-        (by grind : s ≤ s + 1) hk
-      grind
-    have hdiv : - ((s * k ^ 2) / (2 * (s + 1)))
-        ≤ 2 * (z - s) / ((s + 1) * (z + 1)) := by
-      have e1 : - ((s * k ^ 2) / (2 * (s + 1)))
-          = (- (s * k ^ 2)) / (2 * (s + 1)) := by grind
-      rw [e1]
-      apply div_le_div_of_nonpos_num _ _ _ _ (by grind) hnum (by grind) hden
-    grind
-  · rw [hdiff]
-    have hnum : 2 * (z - s) ≤ s * k ^ 2 := by grind
-    have hle : (s * k ^ 2) / (2 * (s + 1)) ≤ k ^ 2 / 2 := by
-      apply div_le_of_le_mul _ _ _ (by grind)
-      have hmul := Rat.mul_le_mul_of_nonneg_left
-        (by grind : s ≤ s + 1) hk
-      grind
-    have hdiv : 2 * (z - s) / ((s + 1) * (z + 1))
-        ≤ (s * k ^ 2) / (2 * (s + 1)) := by
-      apply div_le_div_of_nonneg_num _ _ _ _ (by grind) hnum (by grind) hden
-    grind
+  · calc
+      - (k ^ 2 / 2) ≤ - ((k ^ 2 / 4) / a) := neg_le_neg hle
+      _ = (- (k ^ 2 / 4)) / a := by rw [neg_div]
+      _ ≤ (b - a) / a := div_le_div_of_nonneg_right _ _ _ hba_lo a_pos
+  · exact (div_le_div_of_nonneg_right _ _ _ hba_up a_pos).trans hle
 
 /-- S-mismatch budget: if preparation is imperfect and the
     ratio error budget grows by `s * d` (relative `S` mismatch
@@ -386,7 +325,7 @@ theorem bounce_k2_bound (s z k : Rat)
     Preparation quality enters linearly, named. -/
 theorem bounce_k2_s_bound (s z k d : Rat)
     (hs : 1 ≤ s) (hz : 1 ≤ z) (hd : 0 ≤ d)
-    (hlo : - (s * (k ^ 2 / 2 + d)) ≤ z - s)
+    (hlo : -(s * (k ^ 2 / 2 + d)) ≤ z - s)
     (hhi : z - s ≤ s * (k ^ 2 / 2 + d)) :
     - (k ^ 2 / 2 + d) ≤ rFromZRatio z - rFromZRatio s
       ∧ rFromZRatio z - rFromZRatio s ≤ k ^ 2 / 2 + d := by
@@ -417,6 +356,24 @@ theorem bounce_k2_s_bound (s z k d : Rat)
         ≤ (s * (k ^ 2 + 2 * d)) / (2 * (s + 1)) := by
       apply div_le_div_of_nonneg_num _ _ _ _ (by grind) hnum (by grind) hden
     grind
+
+/-- Bounce error bound: if the finite-lattice impedance ratio
+    `z` differs from board ratio `s` by at most `s * k^2 / 2`
+    (the correction bound above, scaled), with `1 <= s` and
+    `1 <= z`, then bounce differs from board by at most
+    `k^2 / 2`, two-sided. Explicit constant, no limit taken. -/
+theorem bounce_k2_bound (s z k : Rat)
+    (hs : 1 ≤ s) (hz : 1 ≤ z)
+    (hlo : -(s * k ^ 2 / 2) ≤ z - s)
+    (hhi : z - s ≤ s * k ^ 2 / 2) :
+    - (k ^ 2 / 2) ≤ rFromZRatio z - rFromZRatio s
+      ∧ rFromZRatio z - rFromZRatio s ≤ k ^ 2 / 2 := by
+  have hlo' : -(s * (k ^ 2 / 2 + 0)) ≤ z - s := by
+    simpa only [add_zero, mul_div_assoc] using hlo
+  have hhi' : z - s ≤ s * (k ^ 2 / 2 + 0) := by
+    simpa only [add_zero, mul_div_assoc] using hhi
+  simpa only [add_zero] using bounce_k2_s_bound s z k 0 hs hz (by norm_num) hlo' hhi'
+
 
 end
 
