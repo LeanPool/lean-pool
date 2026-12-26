@@ -1,91 +1,121 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-
-version: "v0.4"
-
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
 project:
-  name: "Density-gradient sector masses, C19 stiffness gradient, and stability boundary"
-  description: >-
-    Exact rational formalization of a declared density-coupled model, C19 stiffness gradient, compensation boundary, and splitting stability.
-  authors: ["Joseph Bolle"]
-  responsible_maintainers: ["Joseph Bolle"]
-  license: "Apache-2.0"
-
-sources:
-  - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
-    authors: ["Joseph Bolle"]
-    id: "https://doi.org/10.5281/zenodo.25661461"
-    type: "paper"
-    relationship: "formalizes"
-    note: >-
-      Candidate-model gate record. Declared inputs and scope fences in
-      the project card are part of the formalization claim.
-
+  name: Density-gradient sector masses and compensated C19 splitting
+  description: In a rational lattice model with declared density-to-mass coupling and 0.511 calibration,
+    proves exact first and second variation identities, identifies the density-gradient term in the squared
+    operator, and shows that a varying mass profile cannot agree with one constant at two sites of different
+    mass. The declared C19 stiffness 12 ρ / 361 has gradient (12 / 361) Dρ. At fixed total density S₀,
+    nonnegative compensation is equivalent to ρ ≤ S₀. The compensated curvature polynomial is positive
+    for ρ ≤ 177 or ρ ≥ 545 and negative for 178 ≤ ρ ≤ 544, with opposite signs at 177 and 178. Nonnegative
+    curvature prevents a symmetric split from lowering this model's site energy. A chosen split lowers
+    it if its nonnegative remainder is strictly smaller than −compFpp(ρ) d². The separate quartic Landau
+    model attains its global lower bound at a supplied rational m satisfying m² = ρ − r_c.
+  authors:
+  - Joseph Bolle
+  license: Apache-2.0
+  responsible_maintainers:
+  - Joseph Bolle
 classification:
-  msc2020: ["81Q05", "35P25"]
-
+  msc2020:
+  - 81Q05
+  - 35P25
+sources:
+- title: 'Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests: Support Record
+    2026-12-26'
+  authors:
+  - Joseph Bolle
+  id: https://doi.org/10.5281/zenodo.25661461
+  type: publication
+  relationship: background
+  location: 01-density-gradient-gate.md
+  license: CC-BY-4.0
+  note: Documents the candidate density-gradient model, declared calibrations and numerical gate tests.
+- title: DensityGradient submitted formalization
+  id: https://github.com/malahydeal/lean-pool/tree/5cf9621b9fbc994c2c14eaead206e00bdbb7da78/LeanPool/DensityGradient
+  relationship: other
+  authors:
+  - Joseph Bolle
+  note: Exact revision of the author's submitted Lean development.
+- title: C19Core on-site substrate potential and radial well
+  authors:
+  - G. D. Partin
+  id: https://github.com/gpartin/C19Core/blob/08d4e14fc0b26857a08f631224cb58794a5abeae/C19Core/Action.lean#L35-L45
+  relationship: background
+  note: Specializing this potential to χ₀ = 19 gives the on-site terms used in the compensated model.
+- title: C19Core exterior-area energy and stencil geometry
+  authors:
+  - G. D. Partin
+  id: https://github.com/gpartin/C19Core/blob/08d4e14fc0b26857a08f631224cb58794a5abeae/C19Core/Area.lean#L24-L36
+  relationship: background
+  note: Supplies the wedge form and area coefficient used in the declared stiffness model.
+- title: C19Core C19 neighbor coordinates and weights
+  authors:
+  - G. D. Partin
+  id: https://github.com/gpartin/C19Core/blob/08d4e14fc0b26857a08f631224cb58794a5abeae/C19Core/Geometry.lean#L23-L50
+  relationship: background
+  note: Supplies the face and edge weights used in the declared normal-mode stiffness.
+related_formalizations:
+- name: Density-dependent sector masses on Greg Partin's lattice
+  id: https://github.com/malahydeal/density-sectors-lean/blob/9d249ce40c7a9dff9522faa4c55b55b9d861e113/DensitySectors.lean#L86-L131
+  relationship: other
+  note: Joseph Bolle's earlier real-valued development gives the same two declared mass laws and the unit-density
+    calibration for sector A.
+- name: C19Core
+  id: https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae
+  relationship: other
+  note: Formalization of the reciprocal lattice action supplying the C19 inputs.
 status:
-  scope: >-
-    Main results are exactly the card main_declarations. Kappa and 0.511 calibration are declared, gradient term is known Dirac physics, full C19 stability and measured tie are not claimed.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
-    - declaration: "LeanPool.DensityGradient.sectorA_lab"
-      file: "LeanPool/DensityGradient/Action.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DensityGradient.no_constant_mass"
-      file: "LeanPool/DensityGradient/Bounds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DensityGradient.gradTerm_const"
-      file: "LeanPool/DensityGradient/Gradient.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DensityGradient.D_stiffness"
-      file: "LeanPool/DensityGradient/C19Density.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DensityGradient.compensation_nonneg_iff"
-      file: "LeanPool/DensityGradient/Critical.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DensityGradient.compFpp_pos_low"
-      file: "LeanPool/DensityGradient/Stability.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DensityGradient.splitting_stable"
-      file: "LeanPool/DensityGradient/Stability.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DensityGradient.no_common_freq_step"
-      file: "LeanPool/DensityGradient/Stability.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DensityGradient.two_boundaries"
-      file: "LeanPool/DensityGradient/Stability.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-
+  - declaration: LeanPool.DensityGradient.sectorA_lab
+    file: LeanPool/DensityGradient/Action.lean
+    sorry_count: 0
+  - declaration: LeanPool.DensityGradient.no_constant_mass
+    file: LeanPool/DensityGradient/Bounds.lean
+    sorry_count: 0
+  - declaration: LeanPool.DensityGradient.gradTerm_const
+    file: LeanPool/DensityGradient/Gradient.lean
+    sorry_count: 0
+  - declaration: LeanPool.DensityGradient.D_stiffness
+    file: LeanPool/DensityGradient/C19Density.lean
+    sorry_count: 0
+  - declaration: LeanPool.DensityGradient.compensation_nonneg_iff
+    file: LeanPool/DensityGradient/Critical.lean
+    sorry_count: 0
+  - declaration: LeanPool.DensityGradient.compFpp_pos_low
+    file: LeanPool/DensityGradient/Stability.lean
+    sorry_count: 0
+  - declaration: LeanPool.DensityGradient.splitting_stable
+    file: LeanPool/DensityGradient/Stability.lean
+    sorry_count: 0
+  - declaration: LeanPool.DensityGradient.no_common_freq_step
+    file: LeanPool/DensityGradient/Stability.lean
+    sorry_count: 0
+  - declaration: LeanPool.DensityGradient.two_boundaries
+    file: LeanPool/DensityGradient/Stability.lean
+    sorry_count: 0
+  scope: Exact rational statements for the declared density-gradient and compensated site-energy models.
+    The split comparison uses its explicit curvature or remainder hypothesis.
 automation:
   methods:
-    - method: "manual"
-      tool_setup: >-
-        Joseph Bolle directed the research and selected the model.
-    - method: "agent"
-      tool_setup: >-
-        AI assisted with the Lean formalization, audit, and LeanPool port.
-  notes: >-
-    Mixed provenance. Joseph Bolle is responsible for the submission.
-
-fidelity:
-  divergences: >-
-    The proved integer stability bound is rho <= 177; the approximate root 177.56 is not a formal main result. Compensation and stability boundaries are not identified.
-
+  - method: manual
+    tool_setup: Joseph Bolle directed the research and selected the model.
+  - method: agent
+    tool_setup: AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: The submitted project card records mixed provenance. It credits Joseph Bolle with model selection
+    and research direction and AI with assistance in the Lean formalization, audit, and port. The original
+    card is preserved at the submitted revision.
+  links:
+  - https://github.com/malahydeal/lean-pool/blob/5cf9621b9fbc994c2c14eaead206e00bdbb7da78/LeanPool/projects/density-gradient.yaml
 review:
-  status: "agent-reviewed"
-  notes: >-
-    Challenge statements restate the main declarations with their exact
-    binders and hypotheses. Submission differs from Challenge only in
-    proof terms. Pool-toolchain and linter checks remain for the pool
-    checkout if not run locally.
+  status: agent-reviewed
+  notes: The nine challenge statements match the listed Lean theorems. Lean Pool review requests and validation
+    are recorded on the import pull request.
+  links:
+  - https://github.com/LeanPool/lean-pool/pull/1587#pullrequestreview-6516940168
+fidelity:
+  divergences: The model uses declared rational mass laws and compensation at fixed total density. The
+    proved bounds give sufficient curvature sign regions and opposite signs at 177 and 178. The quartic
+    Landau bound is attained by a supplied rational square root.

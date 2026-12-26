@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
@@ -10,20 +11,11 @@ public import LeanPool.DensityGradient.Predictions
 /-!
 # Critical density, sector readout, gradient link
 
-Joe approved derive-all 2026-12-26. Gate first:
-derive-all-2026-12-26/gate.py. Candidate only.
-
-Critical density: two exact statements, kept separate.
-1. Compensation boundary. Prepared C19 background needs
-   p = S0 - rho >= 0, so rho <= S0 is necessary and sufficient
-   for a nonnegative compensating population. Above S0 the
-   prepared sector cannot exist in this form; S must step.
-2. Landau stability boundary in declared quartic model
-   E(m) = (rc-rho) m^2/2 + m^4/4. Hessian at zero is rc-rho:
-   stable below rc, unstable above, minimizer m^2 = rho-rc
-   above, energy -(rho-rc)^2/4. Identifying rc with S0 is a
-   declared candidate identification, NOT derived from C19.
-   Full C19 stability remains open (Greg question).
+Compensation at fixed total density `S₀` is nonnegative exactly when
+`ρ ≤ S₀`. Separately, the declared rational quartic
+`E(m) = (r_c - ρ) m² / 2 + m⁴ / 4` has global minimum at zero when
+`ρ ≤ r_c`. A supplied rational `m` with `m² = ρ - r_c` attains the
+global lower bound `-(ρ - r_c)² / 4`. Its energy is negative when `m ≠ 0`.
 
 Sector readout: stiffness inverts to density exactly,
 mass readout from stiffness, sum/product readout of the two
@@ -127,8 +119,8 @@ theorem landau_stable {rc rho m : Rat} (h : rho ≤ rc) :
     have := sq_nonneg' (m * m); grind
   simp [landauE] <;> grind
 
-/-- Unstable side: rho > rc, explicit m with m^2 = rho-rc
-has negative energy -(rho-rc)^2/4, zero not minimum. -/
+/-- A supplied nonzero rational `m` with `m * m = rho - rc` attains
+the global lower bound and has negative energy. -/
 theorem landau_unstable {rc rho m : Rat} (h : rho - rc = m * m)
     (hm : m ≠ 0) :
     landauE rc rho m = -((rho - rc) * (rho - rc) / 4)
@@ -155,6 +147,8 @@ theorem landau_lower_bound (rc rho m : Rat) :
   have hsq := sq_nonneg' (m * m - (rho - rc))
   grind
 
+/-- A rational point attains the global lower bound exactly when its square is
+`rho - rc`. -/
 theorem landau_minimizer_iff {rc rho m : Rat} :
     landauE rc rho m = -((rho - rc) * (rho - rc) / 4)
     ↔ m * m = rho - rc := by

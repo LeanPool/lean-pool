@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
@@ -10,17 +11,17 @@ public import LeanPool.DensityGradient.Bounds
 /-!
 # C19 background density coupling
 
-C19 input (Greg Partin published action): wedge `W = chi x Psi`,
-area coefficient `1/(2*361)`, polarized sector wedge energy
-`rho * |du|^2` with `rho = |chi|^2` (proved in Bounce C19 file),
-1D normal-mode stiffness `K = 12*rho/361`.
-Here: density is background field, sector mass readout declared
-`r = kappa*rho`, gradient of stiffness and of mass both exactly
-proportional to `D rho`, variation and Hessian of wedge-plus-mass
-site energy, prepared-background compensation `rho + p = S0`
-keeps local term fixed while stiffness and mass step.
-Not proved: existence/stability of prepared background in full
-C19, kappa derived from C19, measured tie. Named gaps for Greg.
+The declared one-dimensional stiffness `K = 12 ρ / 361` uses Greg Partin's
+C19 wedge-area energy at `χ₀ = 19` and the C19 stencil weights.
+[C19 wedge-area energy][area] · [C19 stencil weights][geometry]
+
+The model takes the mass readout `r = κ ρ` as an input. It proves the stiffness
+and mass gradient identities and the variation and Hessian identities for the
+site energy at fixed density. The compensated preparation `ρ + p = S₀` keeps
+the total density fixed.
+
+[area]: https://github.com/gpartin/C19Core/blob/08d4e14fc0b26857a08f631224cb58794a5abeae/C19Core/Area.lean#L24-L36
+[geometry]: https://github.com/gpartin/C19Core/blob/08d4e14fc0b26857a08f631224cb58794a5abeae/C19Core/Geometry.lean#L23-L50
 -/
 
 namespace LeanPool.DensityGradient

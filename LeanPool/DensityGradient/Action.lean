@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
@@ -111,9 +112,11 @@ theorem siteAction_const_recovery (kappa c u du:Rat) :
       = du*du + (kappa*c)*(kappa*c)*(u*u) := by
   simp [siteAction, massProfile, constField] <;> grind
 
-/-- Two-sector readout masses: heavy A and light B declared forms
-from DensitySectors, here as functions of density ratio x. -/
+/-- Heavy-sector mass readout at the modeled density ratio `x`. The coefficient
+`511 / 1000` is the declared calibration at unit density. -/
 @[expose] def sectorA (x:Rat) : Rat := (511/1000) * x
+/-- Light-sector mass readout at density ratio `x`, with the declared
+baseline `1 / 10^7` and relative density coefficient `1 / 20`. -/
 @[expose] def sectorB (x:Rat) : Rat := (1/10000000) * (1 + (1/20)*x)
 theorem sectorA_lab : sectorA 1 = 511/1000 := by simp [sectorA] <;> grind
 theorem sectorB_lab : sectorB 1 = 21/200000000 := by simp [sectorB] <;> grind

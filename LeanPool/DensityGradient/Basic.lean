@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
@@ -61,24 +62,38 @@ theorem absRat_neg (x:Rat) : absRat (-x) = absRat x := by unfold absRat; split <
 
 /-- 2x2 rational matrix. -/
 structure Mat2 where
+  /-- Upper-left entry. -/
   a : Rat
+  /-- Upper-right entry. -/
   b : Rat
+  /-- Lower-left entry. -/
   c : Rat
+  /-- Lower-right entry. -/
   d : Rat
 deriving DecidableEq, Repr
 
 namespace Mat2
 
+/-- Entrywise matrix addition. -/
 @[expose] def add (m n : Mat2) : Mat2 := ⟨m.a+n.a, m.b+n.b, m.c+n.c, m.d+n.d⟩
+/-- The entrywise additive inverse. -/
 @[expose] def neg (m : Mat2) : Mat2 := ⟨-m.a, -m.b, -m.c, -m.d⟩
+/-- Entrywise matrix subtraction. -/
 @[expose] def sub (m n : Mat2) : Mat2 := add m (neg n)
+/-- Multiplication of every entry by a rational scalar. -/
 @[expose] def smul (s : Rat) (m : Mat2) : Mat2 := ⟨s*m.a, s*m.b, s*m.c, s*m.d⟩
+/-- Row-by-column matrix multiplication. -/
 @[expose] def mul (m n : Mat2) : Mat2 :=
   ⟨m.a*n.a+m.b*n.c, m.a*n.b+m.b*n.d, m.c*n.a+m.d*n.c, m.c*n.b+m.d*n.d⟩
+/-- The matrix with rows and columns exchanged. -/
 @[expose] def transpose (m : Mat2) : Mat2 := ⟨m.a, m.c, m.b, m.d⟩
+/-- The sum of the two diagonal entries. -/
 @[expose] def trace (m : Mat2) : Rat := m.a + m.d
+/-- The signed difference of the diagonal and off-diagonal products. -/
 @[expose] def det (m : Mat2) : Rat := m.a*m.d - m.b*m.c
+/-- The matrix with all entries zero. -/
 @[expose] def zero : Mat2 := ⟨0,0,0,0⟩
+/-- The identity matrix. -/
 @[expose] def one : Mat2 := ⟨1,0,0,1⟩
 /-- Derivative gamma matrix, squares to -I. -/
 @[expose] def gamma : Mat2 := ⟨0,1,-1,0⟩

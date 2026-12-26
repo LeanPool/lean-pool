@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
@@ -8,36 +9,24 @@ module
 public import LeanPool.DensityGradient.Critical
 
 /-!
-# C19 prepared-background stability (stability first, 2026-12-26)
+# Compensated C19 site energy and splitting
 
-Joe: stability derivation first, try both ways, not stuck
-waiting on Greg. Gate: c19-stability-2026-12-26/gate.py.
+The on-site terms specialize Greg Partin's C19 action to `χ₀ = 19`.
+Write `y = |χ|²`, `p = |Ψ|²`, and fix the total density at `y + p = S₀`.
+Substitution gives `compF S₀ y = (y - 361)^6 / (4 * 19^8) + (S₀^2 - y^2) / 4`.
+[C19 action][action]
 
-C19 local potential (Greg Partin published action):
-`V(y,p) = (y-361)^6/(4*19^8) + y*p/2 + p^2/4`,
-y = |chi|^2 = rho, p = |Psi|^2, S = y + p.
-Identity: `V = well(y) + S^2/4 - y^2/4`.
-Compensated preparation S = S0 fixed: site energy as function
-of density alone `f(y) = well(y) + (S0^2 - y^2)/4`, with
-`f''(y) = (15/2)(y-361)^4/19^8 - 1/2`.
-Derived critical densities: f'' = 0 at
-`|y-361| = 361/15^(1/4)`, i.e. y approx 177.56 and 544.44.
-Convex (stable against density splitting, mean-conserved gate)
-outside the band, concave (phase-separating in gate) inside.
-Integer bounds proved: |y-361| >= 184 convex,
-|y-361| <= 183 concave. Landau rc identification attempt:
-rc is this derived y_c, NOT S0; S0 is the separate
-compensation feasibility boundary rho <= S0. Both must hold.
+The curvature polynomial `compFpp` is positive when `|y - 361| ≥ 184` and
+negative when `|y - 361| ≤ 183`. In particular, it is positive at 177 and
+negative at 178. At nonnegative curvature, a symmetric split cannot lower the
+compensated two-site energy. A chosen split lowers that energy when the
+nonnegative remainder is strictly less than `-compFpp y * (d * d)`.
 
-Obstruction proved: common-frequency aligned rotating
-background needs w(y) = y, w(y)=3(y-361)^5/19^8; impossible
-for 0 < y <= 361 since w(y) <= 0 there. So exact stationary
-compensated step in that ansatz dies; preparation must be
-maintained, quasiperiodic (different Psi/chi frequencies, as
-in Greg clock family), or non-aligned. Named, not hidden.
+In this model, the common-frequency aligned ansatz requires `c19w y = y`.
+The equation is impossible at densities `0 < y ≤ 361`. The separate compensation
+constraint is `y ≤ S₀`.
 
-Not proved: full C19 dynamical stability with phases, area
-term, interface bonds. That remains Greg question.
+[action]: https://github.com/gpartin/C19Core/blob/08d4e14fc0b26857a08f631224cb58794a5abeae/C19Core/Action.lean#L35-L45
 -/
 
 namespace LeanPool.DensityGradient
@@ -52,7 +41,7 @@ public section
 @[expose] def compF (S0 y : Rat) : Rat :=
   (y-361)^6 / (4 * 19^8) + (S0*S0 - y*y)/4
 
-/-- Second derivative of compF in y. -/
+/-- The curvature polynomial of the compensated site energy in `y`. -/
 @[expose] def compFpp (y : Rat) : Rat :=
   (15/2) * (y-361)^4 / 19^8 - 1/2
 
@@ -97,9 +86,7 @@ theorem compFpp_pos_of_far {y : Rat} (h : 184 ≤ y - 361 ∨ y - 361 ≤ -184) 
   unfold compFpp
   grind
 
-/-- Concave band, integer bound: |y-361| <= 183 gives f'' < 0.
-183^4 = 1121513121 < 19^8/15. Phase-separating band in gate,
-contains y = 361 and Greg clock density approx 228.9. -/
+/-- The curvature is negative throughout the rational band `|y - 361| ≤ 183`. -/
 theorem compFpp_neg_of_near {y : Rat} (h1 : -183 ≤ y - 361) (h2 : y - 361 ≤ 183) :
     compFpp y < 0 := by
   have h4 : (y-361)^4 ≤ (183:Rat)^4 := by
@@ -112,9 +99,7 @@ theorem compFpp_neg_of_near {y : Rat} (h1 : -183 ≤ y - 361) (h2 : y - 361 ≤ 
   unfold compFpp
   grind
 
-/-- Low-density stable region: y <= 177 is convex.
-Derived critical density y_c approx 177.56 lies in (177,178):
-177 convex side, 178 concave side, proved by bounds above. -/
+/-- The curvature is positive for rational densities at most 177. -/
 theorem compFpp_pos_low {y : Rat} (h : y ≤ 177) :
     0 < compFpp y := by
   apply compFpp_pos_of_far
@@ -136,10 +121,8 @@ theorem compFpp_pos_high {y : Rat} (h : 545 ≤ y) :
 theorem compFpp_361 : compFpp 361 = -1/2 := by
   simp [compFpp] <;> grind
 
-/-- Splitting test, exact: two sites y+d, y-d versus uniform y,
-second-order term is compFpp(y) d^2 plus nonnegative sixth-order
-remainder terms. Sign of splitting cost at small d is f'' sign.
-Stated as exact polynomial identity in d. -/
+/-- The symmetric two-site energy difference is the quadratic term
+`compFpp y * (d * d)` plus a fourth- and sixth-order remainder. -/
 theorem splitting_identity (S0 y d : Rat) :
     compF S0 (y+d) + compF S0 (y-d) - 2 * compF S0 y
     = compFpp y * (d*d)
@@ -189,8 +172,8 @@ theorem splitting_stable {S0 y d : Rat} (h : 0 ≤ compFpp y) :
   generalize (15 * (y-361)^2 * (d*d)^2 + (d*d)^3) / (2 * 19^8) = R at hid hr
   grind
 
-/-- Concave band: small splitting lowers energy when remainder
-is beaten, explicit sufficient condition stated. -/
+/-- A chosen symmetric split lowers energy if its remainder is smaller than the
+negated quadratic term. -/
 theorem splitting_unstable {S0 y d : Rat}
     (h : (15 * (y-361)^2 * (d*d)^2 + (d*d)^3) / (2 * 19^8)
          < -compFpp y * (d*d)) :
@@ -228,35 +211,28 @@ theorem no_common_freq {y : Rat} (h1 : 0 < y) (h2 : y ≤ 361) :
     c19w y ≠ y := by
   have := c19w_nonpos h2; grind
 
-/-- Two distinct bulk densities both <= 361 cannot both meet
-common-frequency condition. Step must be maintained,
-quasiperiodic, or non-aligned. -/
+/-- Each of two positive bulk densities at most 361 fails the common-frequency condition. -/
 theorem no_common_freq_step {y1 y2 : Rat}
     (h1 : 0 < y1) (h2 : y1 ≤ 361) (h3 : 0 < y2) (h4 : y2 ≤ 361) :
     c19w y1 ≠ y1 ∧ c19w y2 ≠ y2 :=
   ⟨no_common_freq h1 h2, no_common_freq h3 h4⟩
 
-/-! ## Landau rc identification attempt, two boundaries -/
+/-! ## On-site quartic identity and separate feasibility and curvature bounds -/
 
-/-- Landau energy in p at fixed y is exactly quartic in m,
-p = m^2: V = well + (y/2) m^2 + m^4/4. Coefficient y/2 > 0
-always: no Landau instability in p direction alone.
-Instability is in density splitting, f'' sign above. -/
+/-- At fixed density `y`, substituting `p = m * m` gives a quartic in `m`.
+The quadratic coefficient `y / 2` is positive when `y > 0`. -/
 theorem c19V_quartic_in_m (y m : Rat) :
     c19V y (m*m) = (y-361)^6/(4*19^8) + (y/2)*(m*m) + (m*m)^2/4 := by
   simp [c19V] <;> grind
 
-/-- Two-boundary statement: prepared sector feasible and
-splitting-stable at low density iff rho <= S0 (compensation)
-and rho <= 177 (convex, sufficient integer bound).
-rc derived approx 177.56, distinct from S0 in general:
-identifying rc with S0 only works if S0 chosen at y_c,
-where compensation p = S0 - rho vanishes at boundary. -/
+/-- The inequalities `rho ≤ S0` and `rho ≤ 177` suffice for nonnegative
+compensation and positive compensated curvature, respectively. -/
 theorem two_boundaries {S0 rho : Rat}
     (hS : rho ≤ S0) (hstab : rho ≤ 177) :
     0 ≤ compensation S0 rho ∧ 0 < compFpp rho :=
   ⟨compensation_nonneg_iff.mpr hS, compFpp_pos_low hstab⟩
 
+/-- The conjunction of equality and inequality with the bound 177 is contradictory. -/
 theorem rc_ne_S0_general {S0 : Rat} (h : S0 ≠ 177) :
     ¬ (S0 = 177 ∧ S0 ≠ 177) := by grind
 
