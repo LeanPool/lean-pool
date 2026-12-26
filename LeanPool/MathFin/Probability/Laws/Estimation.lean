@@ -31,8 +31,7 @@ draws independent of each other) makes the expected realised variance
 Zhang, Mykland and Aït-Sahalia). The square-root estimator of a nondegenerate variance target
 is biased low, `E[σ̂] < σ` (`sqrtBias_oneSided`, with the one-sample Gaussian instance
 `sqrtBias_absGaussianSample`). For one Gaussian sample the bias is exact:
-`E|Z| = √(2v/π)` for `Z ∼ N(0, v)` (`integral_abs_gaussianReal`), read off the truncated first
-moment of the standard normal in `Probability/Gaussian/GaussianPartialMoments.lean`. The endpoint
+`E|Z| = √(2v/π)` for `Z ∼ N(0, v)` (`integral_abs_gaussianReal`), from Tau Ceti. The endpoint
 drift estimator `(X_T − X_0)/T` of `X_t = μt + σB_t` has law `N(μ, σ²/T)`, so its standard error
 `σ/√T` does not depend on the sampling frequency (`drift_se_endpoint_hasLaw`,
 `drift_se_endpoint_var`).
@@ -493,39 +492,11 @@ theorem sqrtBias_absGaussianSample {v : ℝ≥0} (hv : v ≠ 0) :
 
 /-- **Mean absolute value of a centred Gaussian: `E|Z| = √(2v/π)` for `Z ∼ N(0, v)`.** The
 one-sample volatility estimator `|Z|` therefore underestimates `σ = √v` by the exact factor
-`√(2/π) ≈ 0.798` (compare `sqrtBias_absGaussianSample`). For `v = 1`, `|x|ϕ(x)` is the even
-function `y ↦ yϕ(y)` of `|x|`, so `E|Z| = 2∫₀^∞ zϕ(z) dz = 2ϕ(0)` by the truncated first
-moment `integral_id_mul_gaussianPDFReal_Ioi`; a general `v` is the image of `N(0, 1)` under
-`x ↦ √v·x` (`gaussianReal_map_const_mul`). -/
+`√(2/π) ≈ 0.798` (compare `sqrtBias_absGaussianSample`). The value is Tau Ceti's
+`TauCeti.Probability.integral_abs_gaussianReal`. -/
 theorem integral_abs_gaussianReal (v : ℝ≥0) :
-    ∫ x, |x| ∂(gaussianReal 0 v) = √(2 * v / π) := by
-  have hφ (x : ℝ) : gaussianPDFReal 0 1 |x| = gaussianPDFReal 0 1 x := by
-    simp [gaussianPDFReal, sq_abs]
-  have hstd : ∫ x, |x| ∂(gaussianReal 0 1) = 2 * (√(2 * π))⁻¹ := by
-    calc ∫ x, |x| ∂(gaussianReal 0 1)
-        = ∫ x, |x| * gaussianPDFReal 0 1 |x| := by
-          rw [integral_gaussianReal_eq_integral_smul one_ne_zero]
-          congr 1 with x
-          rw [hφ, smul_eq_mul, mul_comm]
-      _ = 2 * ∫ x in Set.Ioi 0, x * gaussianPDFReal 0 1 x :=
-          integral_comp_abs (f := fun y ↦ y * gaussianPDFReal 0 1 y)
-      _ = 2 * (√(2 * π))⁻¹ := by
-          rw [integral_id_mul_gaussianPDFReal_Ioi]
-          simp [gaussianPDFReal]
-  have hmap : gaussianReal 0 v = (gaussianReal 0 1).map (√(v : ℝ) * ·) := by
-    rw [gaussianReal_map_const_mul, mul_zero, mul_one]
-    congr 1
-    ext
-    exact (Real.sq_sqrt (NNReal.coe_nonneg v)).symm
-  rw [hmap, integral_map (continuous_const_mul _).aemeasurable continuous_abs.aestronglyMeasurable]
-  simp_rw [abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)]
-  rw [integral_const_mul, hstd, eq_comm,
-    Real.sqrt_eq_iff_mul_self_eq (by positivity) (by positivity)]
-  have h : √(v : ℝ) * (2 * (√(2 * π))⁻¹) * (√(v : ℝ) * (2 * (√(2 * π))⁻¹)) =
-      (√(v : ℝ) * √(v : ℝ)) * 4 * (√(2 * π) * √(2 * π))⁻¹ := by ring
-  rw [h, Real.mul_self_sqrt (NNReal.coe_nonneg v), Real.mul_self_sqrt (by positivity)]
-  field_simp
-  ring
+    ∫ x, |x| ∂(gaussianReal 0 v) = √(2 * v / π) :=
+  TauCeti.Probability.integral_abs_gaussianReal v
 
 end SqrtBias
 

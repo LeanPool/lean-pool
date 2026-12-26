@@ -68,6 +68,8 @@ public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessHawkesHalfLin
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessEntropyRate
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessLevyItoJumps
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessClockInvertibility
+public import LeanPool.StochasticAnalysisToolkit.FourierCarlson
+public import LeanPool.StochasticAnalysisToolkit.StepKernelAverage
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -1116,3 +1118,32 @@ public theorem problem_clockMarkInverse_clockMarkPath_of_mem :
       (_h2 : MarkedPointProcess.seqTime 0 ω = 0),
       MarkedPointProcess.clockMarkInverse θ ginv z₀ (MarkedPointProcess.clockMarkPath θ g ω) = ω :=
   MarkedPointProcess.clockMarkInverse_clockMarkPath_of_mem
+
+public theorem problem_sq_integral_norm_fourier_le :
+    ∀ {K K' : ℝ → ℂ} (_hd : ∀ x, HasDerivAt K (K' x) x) (_h1 : Integrable K) (_h2 : MemLp K 2)
+      (_h1' : Integrable K') (_h2' : MemLp K' 2),
+      Integrable (FourierTransform.fourier K) ∧
+        (∫ x, ‖FourierTransform.fourier K x‖) ^ 2 ≤ √(∫ x, ‖K x‖ ^ 2) * √(∫ x, ‖K' x‖ ^ 2) :=
+  _root_.MeasureTheory.sq_integral_norm_fourier_le
+
+public theorem problem_exists_symm_step_kernel_of_bounds :
+    ∀ {X : Type*} [MeasurableSpace X] {ρ : Measure X} [IsFiniteMeasure ρ]
+      (_hsmall : ∀ η : ℝ, 0 < η → ∃ (m : ℕ) (κ : X → Fin m), Measurable κ ∧
+        ∀ i, ρ.real (κ ⁻¹' {i}) ≤ η)
+      {f : X × X → ℝ} (_mf : Measurable f) (_hs : ∀ x y, f (x, y) = f (y, x)) {M : ℝ}
+      (_hM0 : 0 ≤ M) (_hM : ∀ p, |f p| ≤ M) {v : ℝ} (_hv : 0 < v)
+      (_h2 : ∫ p, f p ^ 2 ∂(ρ.prod ρ) = v) {r η : ℝ} (_hr0 : 0 ≤ r)
+      (_hr : ∀ᵐ x ∂ρ, ∫ y, f (x, y) ^ 2 ∂ρ ≤ r) (_hη : 0 < η)
+      (_hop : ∀ u : X → ℝ, Measurable u → (∃ B, ∀ x, |u x| ≤ B) →
+        ∫ x, (∫ y, f (x, y) * u y ∂ρ) ^ 2 ∂ρ ≤ η ^ 2 * ∫ x, u x ^ 2 ∂ρ) {δ : ℝ} (_hδ : 0 < δ)
+      {q : ℝ} (_hq : 1 < q),
+      ∃ (n : ℕ) (π : X → Fin n) (A : Fin n → Fin n → ℝ), Measurable π ∧
+        (∀ a b, A a b = A b a) ∧ (∀ a, A a a = 0) ∧ (∀ a b, |A a b| ≤ q * M) ∧
+        (∀ a, ∑ b, A a b ^ 2 * MeasureTheory.cellWeight ρ π b ≤ q ^ 2 * r) ∧
+        (∀ ξ : Fin n → ℝ, ∑ a, MeasureTheory.cellWeight ρ π a *
+            (∑ b, A a b * (MeasureTheory.cellWeight ρ π b * ξ b)) ^ 2 ≤
+          q ^ 2 * η ^ 2 * ∑ a, MeasureTheory.cellWeight ρ π a * ξ a ^ 2) ∧
+        ∑ a, MeasureTheory.cellWeight ρ π a *
+          ∑ b, A a b ^ 2 * MeasureTheory.cellWeight ρ π b = v ∧
+        ∫ p, |f p - A (π p.1) (π p.2)| ∂(ρ.prod ρ) ≤ δ :=
+  _root_.MeasureTheory.exists_symm_step_kernel_of_bounds
