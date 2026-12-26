@@ -75,9 +75,10 @@ to every integrand on `[0, T] × E`. After `T`, `(s, ω) ↦ 1_{T < s} L(ω)` is
 ## Conventions
 
 * As in `MarkedPointProcessGirsanovInfiniteActivity`: time is `ℝ≥0` with `TauCeti.nnvolume`, the
-  horizon is `[0, T]`, `T < ∞`, the compensator under `P` is `λ = ds ν(dz)` on `[0, T] × E`
-  (`ν` σ-finite, infinite activity allowed), `ξ` is adapted (`IsAdaptedRandomMeasure`), almost
-  surely integer-valued with at most one point on each time slice, and `φ` is predictable with
+  horizon is `[0, T]` with `T < ∞`. Under `P` the reference density `ψ₀` is predictable on the
+  whole time axis relative to `λ = ds ν(dz)` with σ-finite `ν`, and equals one on `[0, T] × E`.
+  The adapted random measure `ξ` is almost surely integer-valued with total mass at most one
+  on every time slice. The factor `φ` is predictable with
   values in `[0, ∞]`, unbounded, possibly `0` or `∞`. Positivity of `φ` is needed only for
   `P ≪ Q`. The Hellinger case also asks `ξ` to be time-simple (`IsTimeSimple`), for the `L²`
   integral.
@@ -96,7 +97,8 @@ to every integrand on `[0, T] × E`. After `T`, `(s, ω) ↦ 1_{T < s} L(ω)` is
 * J. Jacod, *Calcul stochastique et problèmes de martingales*, LNM 714, Springer (1979),
   doi:10.1007/BFb0064907, Chapter III (3.18); Chapter VII, Theorem 7.31.
 * L. Leskelä, *Information divergences and likelihood ratios of Poisson processes and point
-  patterns*, IEEE Trans. Inf. Theory 70 (2024), doi:10.1109/TIT.2024.3472448, Theorem 4.4.
+  patterns*, IEEE Trans. Inf. Theory 70 (2024), doi:10.1109/TIT.2024.3472448, Theorem 4
+  (arXiv:2404.00294, Theorem 4.4), for the deterministic Poisson likelihood ratio.
 -/
 
 @[expose] public section

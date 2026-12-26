@@ -55,7 +55,7 @@ General facts on lean-pool's predictable intensities: the intensity of a marked 
 
 * J. Jacod, *Multivariate point processes: predictable projection, Radon–Nikodym derivatives,
   representation of martingales*, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31 (1975),
-  235–253, doi:10.1007/BF00536010 (Theorem 3.4).
+  235–253, doi:10.1007/BF00536010 (Theorem 2.1, uniqueness of the predictable projection).
 -/
 
 @[expose] public section

@@ -19,10 +19,10 @@ import TauCeti.MeasureTheory.Integral.Lebesgue.Cumulative
 /-!
 # Watanabe's characterisation of Poisson random measures, in infinite activity
 
-Jacod (1979), Theorem 3.34(b), after Watanabe (1964): an integer-valued random measure whose
-compensator is the deterministic measure `dt ⊗ ν` is a Poisson random measure, independent of the
-past. This file proves it for `ν` σ-finite, so infinite activity is allowed and the atoms need
-not be enumerable in time order.
+Following Watanabe (1964) and Jacod (1979), Theorem 3.34(b), a random measure with deterministic
+compensator `dt ⊗ ν` is Poisson if it is almost surely integer-valued with total mass at most one
+on every time slice. The future restriction is independent of the given filtration at each
+time. This file allows σ-finite `ν` and infinite activity, with no time-ordered enumeration.
 
 ## Main results
 
@@ -95,8 +95,9 @@ and Tau Ceti's `isPoissonRandomMeasure_of_laplaceFunctional` and
 * Jacod's (iii) asks the counts on disjoint sets of `(t, ∞) × E` to be independent of `𝓕_t` and
   of each other; here the whole restriction of `ξ` to `(a, ∞) × E` is independent of `𝓕_a`, and
   the law is Poisson.
-* Jacod (1975), Theorem 3.6, gives the same conclusion in finite activity, for marked point
-  processes whose points are enumerated in time.
+* In finite activity, Jacod (1975), Theorem 3.6, gives the canonical uniqueness argument for
+  the Poisson law by prescribing its predictable projection. The independence of the future
+  restriction from the given filtration follows the 1979 reference above.
 
 ## References
 

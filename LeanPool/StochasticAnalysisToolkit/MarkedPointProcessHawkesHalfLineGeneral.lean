@@ -26,11 +26,11 @@ As in `MarkedPointProcessHawkesHalfLine`: lean-pool's canonical space `ℕ → [
 activity, natural filtration), `E` standard Borel and nonempty, `ν` finite,
 `P = mppLaw (poissonMPPKernel ν z₀) (dirac (0, z₀))` the Poisson process with mark intensity `ν`,
 and `Pᴴ` the law of the Girsanov kernels of `hawkesFactor μ h`,
-`ψ_t(z) = μ(z) + ∑_{Tᵢ < t} h(t - Tᵢ, z, Zᵢ)` (lag, new mark, parent mark). `𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t`
-with `t ∈ ℝ≥0`, and `H_∞ = ∫_{(T₀, ∞] × E} (√ψ - 1)² dt ν(dz)` is `mppHellinger`. The Markov
-property of the Girsanov kernels is an instance hypothesis. `MarkedPointProcessHawkesHalfLine`
-keeps the Hellinger integral for `μ ≥ 1` (`ae_mppHellinger_hawkesFactor_eq_top_of_one_le`), used
-here for the baseline `1`.
+`ψ_t(z) = μ(z) + ∑_{i ≥ 1, Tᵢ < t} h(t - Tᵢ, z, Zᵢ)`. The time-zero seed gives no excitation.
+Here `𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t` for `t ∈ ℝ≥0`, and `H_∞ = ∫_{(T₀, ∞] × E} (√ψ - 1)² dt ν(dz)`
+is `mppHellinger`. The Markov property of the Girsanov kernels is an instance hypothesis.
+`MarkedPointProcessHawkesHalfLine` keeps the Hellinger integral for `μ ≥ 1`
+(`ae_mppHellinger_hawkesFactor_eq_top_of_one_le`), used here for the baseline `1`.
 
 ## Main results
 
@@ -1007,8 +1007,8 @@ theorem tendsto_lintegral_setLIntegral_Ioi_natCast (hh : Measurable h)
 
 /-- **A baseline below the reference rate on a set of positive measure makes the Hellinger integral
 infinite under the Poisson law.** Let `P` be the Poisson process with finite mark intensity `ν`,
-started at `(0, z₀)`, and `ψ_t(z) = μ(z) + ∑_{Tᵢ < t} h(t - Tᵢ, z, Zᵢ)` a linear Hawkes factor
-with `∫∫∫ h(s, z, z') ds ν(dz) ν(dz') < ∞`. If `ν{μ < 1} > 0`, then
+started at `(0, z₀)`, and `ψ_t(z) = μ(z) + ∑_{i ≥ 1, Tᵢ < t} h(t - Tᵢ, z, Zᵢ)` a linear Hawkes
+factor with `∫∫∫ h(s, z, z') ds ν(dz) ν(dz') < ∞`. If `ν{μ < 1} > 0`, then
 `H_∞ = ∫ (√ψ - 1)² dt ν(dz) = ∞` `P`-almost surely.
 
 The proof uses long gaps. Take `A = {μ ≤ 1 - δ}` with `ν(A) > 0`. After the `n`-th point, the
@@ -1272,8 +1272,8 @@ variable {E : Type*} [MeasurableSpace E] [StandardBorelSpace E] [Nonempty E] {ν
 omit [StandardBorelSpace E] [Nonempty E] in
 /-- **The Hellinger integral of a non-trivial Hawkes factor is infinite under the Poisson law,
 for every baseline.** Let `P` be the Poisson process with finite mark intensity `ν`, started at
-`(0, z₀)`, and `ψ_t(z) = μ(z) + ∑_{Tᵢ < t} h(t - Tᵢ, z, Zᵢ)` a linear Hawkes factor with `μ`, `h`
-finite and `∫∫∫ h(s, z, z') ds ν(dz) ν(dz') < ∞`. Unless `μ = 1` `ν`-a.e. and
+`(0, z₀)`, and `ψ_t(z) = μ(z) + ∑_{i ≥ 1, Tᵢ < t} h(t - Tᵢ, z, Zᵢ)` a linear Hawkes factor
+with finite `μ`, `h` and `∫∫∫ h(s, z, z') ds ν(dz) ν(dz') < ∞`. Unless `μ = 1` `ν`-a.e. and
 `∫∫ h(s, z, z') ds ν(dz) = 0` for `ν`-a.e. `z'`, `H_∞ = ∞` `P`-almost surely. Three cases:
 `ν{μ < 1} > 0` (`ae_mppHellinger_hawkesFactor_eq_top_of_lt_one`, long gaps), `ν{μ > 1} > 0`
 (`mppHellinger_hawkesFactor_eq_top_of_one_lt`), and `μ = 1` a.e. with a non-trivial excitation

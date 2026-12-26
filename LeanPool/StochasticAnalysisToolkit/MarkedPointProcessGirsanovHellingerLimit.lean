@@ -14,18 +14,19 @@ import Mathlib.MeasureTheory.Function.UniformIntegrable
 The Girsanov density of a random predictable factor `φ` for a random measure with compensator
 `λ = ds ν(dz)`, `ν` σ-finite, under the Hellinger condition alone: the box densities converge in
 `L¹` to the compensated limit `exp(∫ 1_S log φ d(ξ - λ) - ∫ 1_S (φ - 1 - log φ) dλ) · ∏_{atoms
-off S} φ · exp ∫ 1_{Sᶜ} (1 - φ) dλ` of Leskelä (2024, Theorem 4.4) and Jacod (1979, 8.25–8.30).
+off S} φ · exp ∫ 1_{Sᶜ} (1 - φ) dλ`. This extends Leskelä's deterministic Poisson likelihood
+ratio (2024, Theorem 4) to random predictable factors, in the framework of Jacod (1979,
+8.25–8.30).
 `MarkedPointProcessGirsanovInfiniteActivity` treats the absolutely summable case
 `∫ |φ - 1| dλ ≤ K`.
 
 ## Setting
 
-As in `MarkedPointProcessGirsanovInfiniteActivity`: `ξ` is a random measure on `ℝ≥0 × E` with the
-intensity `ψ₀ = 1` on `[0, T] × E` (compensator `λ = ds ν(dz)` there, `ν` σ-finite, any
-filtration), an adapted random measure, almost surely integer-valued with at most one point on
-each time slice; moreover almost surely time-simple (`IsTimeSimple`, needed by the `L²`
-integral of `MarkedPointProcessCompensatedIntegral`). The factor `φ` is predictable,
-`[0, ∞]`-valued and unbounded. The hypothesis is the **Hellinger bound**
+The adapted random measure `ξ` on `ℝ≥0 × E` has a global predictable intensity `ψ₀` relative
+to `λ = ds ν(dz)` with σ-finite `ν`, and `ψ₀ = 1` through time `T`. Almost surely `ξ` is
+integer-valued with total mass at most one on every time slice and satisfies `IsTimeSimple`,
+as required by the `L²` integral of `MarkedPointProcessCompensatedIntegral`. The factor `φ`
+is predictable and takes values in `[0, ∞]`. The hypothesis is the **Hellinger bound**
 `H_T = ∫_{[0, T] × E} (√φ - 1)² dλ ≤ K` almost surely.
 
 ## Main definitions
@@ -103,7 +104,8 @@ variation, as here) is not needed: the limit is identified directly.
 * J. Jacod, *Calcul stochastique et problèmes de martingales*, LNM 714, Springer (1979),
   doi:10.1007/BFb0064907, Chapter III, (3.18), §3c; Chapter VIII, 8.25, 8.27, 8.28, 8.30.
 * L. Leskelä, *Information divergences and likelihood ratios of Poisson processes and point
-  patterns*, IEEE Trans. Inf. Theory 70 (2024), doi:10.1109/TIT.2024.3472448, Theorem 4.4.
+  patterns*, IEEE Trans. Inf. Theory 70 (2024), doi:10.1109/TIT.2024.3472448, Theorem 4
+  (arXiv:2404.00294, Theorem 4.4), for the deterministic Poisson likelihood ratio.
 -/
 
 @[expose] public section
@@ -1110,7 +1112,8 @@ with a random factor; the limit over boxes without the `L¹` hypothesis of
 `HasRandomMeasureIntensity.tendsto_girsanovBoxDensity`): for a random measure with intensity `1` on
 `[0, T] × E`, almost surely integer-valued, with at most one point at each time and time-simple, and
 a predictable factor `φ ≥ 0` with `∫_{[0, T] × E} (√φ - 1)² dλ ≤ K` almost surely, the densities on
-the boxes `[0, T] × Bₙ`, `Bₙ ↑ E`, `ν(Bₙ) < ∞`, converge in `L¹(P)` to `girsanovHellingerDensity`,
+the boxes `[0, T] × Bₙ` along an increasing measurable exhaustion of `E` with `ν(Bₙ) < ∞`
+converge in `L¹(P)` to `girsanovHellingerDensity`,
 the compensated limit
 `exp(∫ 1_S log φ d(ξ - λ) - ∫ 1_S (φ - 1 - log φ) dλ) ∏_{atoms off S} φ exp ∫ 1_{Sᶜ} (1 - φ) dλ`,
 `S = {|√φ - 1| ≤ ½}`, and the limit has mean one. -/

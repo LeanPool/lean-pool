@@ -2471,8 +2471,9 @@ theorem IsMPPLocallyFinite.trim_iSup_poissonMPPKernel_absolutelyContinuous
 
 /-- **Hellinger characterization of `Pʸ ≪ P` for an unbounded factor** (Jacod 1979, Theorem 8.35(b)
 with no time atoms). Let `P` be the Poisson process with finite mark intensity `ν` and `Pʸ` the law
-with compensator `φ(t, z) dt ν(dz)`, `φ = mppPredFactor y`, for a locally finite factor `y ≥ 0` with
-Markov Girsanov kernels and a non-explosive `Pʸ`. Then `Pʸ ≪ P` on `𝓕_∞` iff the Hellinger integral
+given by Markov Girsanov kernels, with the same initial law as `P`. Suppose the factor `y ≥ 0` is
+locally integrable after every finite history and `Pʸ` does not explode. Then `Pʸ ≪ P` on `𝓕_∞`
+iff the Hellinger integral of `φ = mppPredFactor y`,
 `∫_{(T₀, ∞] × E} (√φ - 1)² ds ν(dz)` is finite `Pʸ`-almost surely. -/
 theorem IsMPPLocallyFinite.girsanovKernel_poissonMPPKernel_absolutelyContinuous_iff
     [StandardBorelSpace E] [Nonempty E] (hloc : IsMPPLocallyFinite ν y) (z₀ : E)

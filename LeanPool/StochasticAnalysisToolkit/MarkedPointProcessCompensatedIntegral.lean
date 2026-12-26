@@ -74,7 +74,8 @@ is Jacod (1979), Chapter III, §3c, for an absolutely continuous compensator.
   predictable for `𝒫 ⊗ 𝓔` (Mathlib's `Filtration.predictable`, lean-pool's `predictable_prod_le`).
   A time horizon is a cut `W 1_{s ≤ t}`. The integrals are pathwise Bochner integrals, a.s.
   integrable under the `L¹` hypothesis.
-* **No time atoms.** `ψλ({s} × E) = 0`, so Jacod's `a = ν({s} × E)` and `Ŵ` vanish:
+* **No time atoms.** `ψλ({s} × E) = 0`, so both Jacod's `a = ν({s} × E)` and his `W`-hat term
+  vanish.
   `C⁰(W, ν) = |W| ψ * λ`, `C^∞(W, ν) = W² ψ * λ`, and there is no `a`-term in the isometry. In the
   proofs, the diagonals `{s = s'}` of `ξ ⊗ ψλ` and `ψλ ⊗ ψλ` are null
   (`lintegral_mul_lintegral_of_measure_singleton_prod`).

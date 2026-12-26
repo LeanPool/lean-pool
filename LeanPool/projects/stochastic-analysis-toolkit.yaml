@@ -130,22 +130,35 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   Files on point processes with time-dependent random compensators define the compensator of an
   increasing process in Jacod's dual form and prove its martingale characterisation (Theorem 1.38 of
   Jacod 1979, without the section theorem), and connect it with random measures whose compensator
-  has a predictable, unbounded intensity ψ(t, ω, z) dt ν(dz). With σ-finite ν, without requiring
-  atoms to be enumerable in time order, they build the L¹ and L² integrals against the compensated measure
-  with Itô's isometry, and prove Watanabe's characterisation of Poisson random measures, the
-  Girsanov density of a random predictable factor under an L¹ or a Hellinger bound with Girsanov's
-  theorem for it, the independent and stationary increments of the Lévy–Itô jump part of a Poisson
-  random measure, and the construction of self-exciting random measures, linear Hawkes processes
-  among them, as strong solutions of a Poisson thinning equation. For marked point processes of
-  finite activity they prove that an intensity in the natural filtration determines the law, a
-  non-explosion criterion, the existence of linear Hawkes laws, the Hellinger criteria of Kabanov,
-  Liptser and Shiryaev for unbounded random factors, that a non-trivial subcritical Hawkes law is
-  singular to the Poisson law on the whole half-line although its density has mean one on every
-  finite horizon, the relative entropy of a Girsanov–Poisson law with an unbounded factor, the
-  growth of the entropy of Hawkes laws with the horizon, the entropy defect of two intensities of
-  one process in nested filtrations, the change of an intensity under an adapted clock and a change
-  of marks, the natural filtration of the time-changed process, and the pathwise inversion of one
-  clock and a change of marks.
+  has a predictable, unbounded intensity ψ(t, ω, z) dt ν(dz). For σ-finite ν, the L¹ compensated
+  integral allows infinite activity. The L² construction and Itô isometry assume that almost
+  surely the sampled measure is s-finite and its restriction to the time slice of almost every
+  sampled point is the unit Dirac mass at that point. Watanabe's characterization applies to
+  almost surely integer-valued random measures with total mass at most one on every time slice.
+  The Girsanov formulas use an L¹ or Hellinger bound for a predictable factor. The whole-axis
+  result assumes a predictable reference density relative to the same time and mark measure,
+  equal to one through the horizon. The Hellinger density is the L¹ limit over boxes along an
+  increasing measurable exhaustion of the mark space by finite-measure sets. Other results give
+  independent and stationary increments of the Lévy–Itô jump part of a Poisson random measure and
+  construct self-exciting random measures, including linear Hawkes processes, by strong Poisson
+  thinning.
+  In finite activity, the initial law and the predictable intensity in the natural filtration
+  determine the law under a locally integrable history factor whose tilted hazard has infinite
+  mass whenever the reference hazard does, with a fixed mark at infinity. The files also prove a
+  non-explosion criterion. The Hellinger criterion for an unbounded history factor assumes local
+  integrability after every finite history and a common initial law, and integrates strictly
+  after the initial time. The files also give the relative entropy of a
+  Girsanov–Poisson law with an unbounded predictable factor equal to one after a fixed horizon.
+  A nontrivial subcritical linear Hawkes law is singular to the Poisson law on the half-line
+  although its density has mean one on each finite horizon. Excitation sums over positive event
+  indices, with time zero a non-exciting seed. The relative entropy tends to infinity, with
+  positive linear lower bounds when the mean baseline exceeds one on a positive-measure set of
+  marks or the subcritical upper-rate bound is below one.
+  The files also prove a nested-filtration entropy identity for two intensities of the same
+  process. Kabanov's Poisson channel formula gives a mutual-information interpretation in the
+  channel setting. The clock fixes the horizon. The clock and mark transport formulas use
+  supplied predictable pushforward densities. The toolkit identifies the natural filtration after one
+  adapted clock and inverts one clock and a change of marks path by path.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -1088,45 +1101,47 @@ main_results:
   informal: Let ξ be an adapted random measure on [0, ∞) × E whose compensator is ψ(s, ω, z) ds
     ν(dz) for a predictable ψ with values in [0, ∞] and a σ-finite ν. Assume ξ is almost surely
     finite on bounded time intervals on a countable mark cover and time-simple, meaning that its
-    measure is s-finite and its charged time slices restrict to point masses. For every predictable
-    H that is square integrable against P(dω)
-    ψ ds ν(dz), the L² compensated integral of H against ξ - ψ ds ν(dz) has the same L² norm under P
-    as H against that measure.
+    measure is s-finite and for ξ(ω)-almost every point (t, z) its restriction to {t} × E is the
+    unit Dirac mass at (t, z). For every predictable H square integrable against
+    P(dω) ψ ds ν(dz), the L² compensated integral of H against ξ - ψ ds ν(dz) has the same L²
+    norm under P as H against that measure.
   source_ref: J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
     Springer (1979), doi:10.1007/BFb0064907, (3.63)–(3.66) and Proposition 3.71(a), for an
     absolutely continuous compensator and with no integrability of ξ itself; the atoms need not be
     enumerable in time.
 - declaration: ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.isPoissonRandomMeasure
   informal: A random measure on [0, ∞) × E that has the compensator ds ν(dz) in some filtration,
-    with ν σ-finite, and that is almost surely integer-valued with at most one atom on each time
-    slice {t} × E, is a Poisson random measure of intensity ds ⊗ ν.
+    with ν σ-finite, and is almost surely integer-valued with total mass at most one on every
+    time slice {t} × E, is a Poisson random measure of intensity ds ⊗ ν.
   source_ref: S. Watanabe, On discontinuous additive functionals and Lévy measures of a Markov
     process, Japan. J. Math. 34 (1964), 53–70, doi:10.4099/jjm1924.34.0_53, for Poisson processes;
     J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714, Springer
     (1979), doi:10.1007/BFb0064907, Theorem 3.34(b), for integer-valued random measures, here with
-    the deterministic compensator ds ⊗ ν and in infinite activity.
+    the deterministic compensator ds ⊗ ν and almost-sure total mass at most one on every
+    time slice, allowing infinite activity.
 - declaration: ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.withDensity_girsanovHellingerDensity
-  informal: Let ξ be an adapted random measure on [0, ∞) × E with compensator ds ν(dz) on [0, T] ×
-    E with σ-finite ν. Assume ξ is almost surely finite on bounded time intervals on a countable
-    mark cover, integer-valued and time-simple, with mass at most one on each time slice. Let φ be a
-    predictable factor with values in [0, ∞] such that ∫_[0,T]×E (√φ - 1)² ds ν(dz) ≤ K almost
-    surely for a finite K. The Girsanov density of φ, the L¹ limit of the densities on boxes [0, T]
-    × B with ν(B) < ∞, has mean one, and under the law with this density ξ has the compensator φ ds
-    ν(dz) on [0, T] × E and its former compensator after T.
+  informal: Let ξ be an adapted random measure on [0, ∞) × E with compensator ψ₀ ds ν(dz)
+    on the whole time axis, with σ-finite ν and predictable ψ₀ equal to one through T. Assume ξ is
+    almost surely finite on bounded time intervals on a countable mark cover, integer-valued
+    and time-simple, with total mass at most one on each time slice. Let φ be a predictable
+    factor with values in [0, ∞] such that ∫_[0,T]×E (√φ - 1)² ds ν(dz) ≤ K almost surely for
+    a finite K. Along any increasing measurable exhaustion Bₙ of E with ν(Bₙ) < ∞, the
+    densities on [0, T] × Bₙ converge in L¹ to a density of mean one. Under the law with this
+    density ξ has compensator φ ds ν(dz) through T and ψ₀ ds ν(dz) after T.
   source_ref: J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
     Springer (1979), doi:10.1007/BFb0064907, Theorem 7.31 and 8.25–8.30, for compensators without
     time atoms; L. Leskelä, Information divergences and likelihood ratios of Poisson processes and
-    point patterns, IEEE Trans. Inf. Theory 70 (2024), doi:10.1109/TIT.2024.3472448, Theorem 4.4,
-    for deterministic intensities. Here the factor is random and predictable and the intensity
-    measure is infinite.
+    point patterns, IEEE Trans. Inf. Theory 70 (2024), doi:10.1109/TIT.2024.3472448, Theorem 4
+    (arXiv:2404.00294, Theorem 4.4), for deterministic Poisson intensities. The Lean construction
+    extends the compensated likelihood ratio to random predictable factors in infinite activity.
 - declaration: ProbabilityTheory.MarkedPointProcess.IsMPPLocallyFinite.girsanovKernel_poissonMPPKernel_absolutelyContinuous_iff
   informal: Let P be the Poisson marked point process with finite mark intensity ν on a nonempty
-    standard Borel space, and P^y the law, built from Jacod's Girsanov kernels, with compensator
-    φ(t, z) dt ν(dz) for a predictable factor φ of the history with values in [0, ∞], no bound
-    assumed, that is integrable on bounded time intervals and has Markov Girsanov kernels. If P^y
-    does not explode, then P^y is absolutely continuous with respect to P on the σ-algebra generated
-    by all times if and only if the Hellinger integral ∫ (√φ - 1)² dt ν(dz) is finite P^y-almost
-    surely.
+    standard Borel space, and P^y the law given by Jacod's Markov Girsanov kernels with the
+    same initial law (T₀, Z₀). The predictable factor φ takes values in [0, ∞] and is integrable
+    on bounded time intervals after every finite history. Assume P^y does not explode. Then
+    P^y is absolutely continuous with respect to P on the σ-algebra generated by all times
+    exactly when the Hellinger integral of (√φ - 1)² over times strictly after T₀ and all marks
+    is finite P^y-almost surely.
   source_ref: Yu. M. Kabanov, R. Sh. Liptser and A. N. Shiryaev, Absolute continuity and singularity
     of locally absolutely continuous probability distributions. II, Math. USSR-Sb. 36 (1980), 31–58,
     doi:10.1070/SM1980v036n01ABEH001760; J. Jacod, Calcul stochastique et problèmes de martingales,
@@ -1136,8 +1151,9 @@ main_results:
 - declaration: ProbabilityTheory.MarkedPointProcess.trim_iSup_mppLaw_hawkesFactor_mutuallySingular
   informal: Let P be the Poisson marked point process with finite mark intensity ν on a nonempty
     standard Borel space, started at (0, z₀), and P^H the law with the linear Hawkes intensity μ(z)
-    + Σ_{T_i < t} h(t - T_i, z, Z_i), with μ and h measurable and finite, 0 < ∫ μ dν < ∞, ∫∫ h(s, z,
-    z') ds ν(dz) ≤ c < 1 for every parent mark z', and Markov Girsanov kernels. Unless μ = 1
+    + Σ_{i ≥ 1, T_i < t} h(t - T_i, z, Z_i), where time zero is a non-exciting seed. Assume μ and h
+    are measurable and finite, 0 < ∫ μ dν < ∞, ∫∫ h(s, z, z') ds ν(dz) ≤ c < 1 for every parent
+    mark z', and the Girsanov kernels are Markov. Unless μ = 1
     ν-almost everywhere and ∫∫ h(s, z, z') ds ν(dz) = 0 for ν-almost every z', P^H and P are
     mutually singular on the σ-algebra generated by all times.
   source_ref: J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
@@ -1153,10 +1169,11 @@ main_results:
     every S. Then the supremum over S of the defect E ∫_(0,S]×E 𝔥(a) - E ∫_(0,S]×E 𝔥(b) is zero if
     and only if a = b almost everywhere for P ⊗ ds ⊗ ν on (0, S] × E for every S.
   source_ref: 'Yu. M. Kabanov, The capacity of a channel of the Poisson type, Theory Probab. Appl.
-    23 (1978), 143–147, doi:10.1137/1123013, where the defect is the mutual information E ∫ b 𝔥(a /
-    b) (HasPredictableIntensity.mppIntensityEnergy_eq_add); P. Brémaud, Point Processes and Queues:
-    Martingale Dynamics, Springer (1981), doi:10.1007/978-1-4684-9477-8, Chapter II, for intensities
-    in a smaller filtration.'
+    23 (1978), 143–147, doi:10.1137/1123013, equation (2), gives the mutual information of a Poisson
+    channel input and its counting-process output. The Lean identity
+    HasPredictableIntensity.mppIntensityEnergy_eq_add gives E ∫ b 𝔥(a / b) as the entropy defect for
+    generic nested filtrations. See P. Brémaud, Point Processes and Queues: Martingale Dynamics,
+    Springer (1981), doi:10.1007/978-1-4684-9477-8, Chapter II, for smaller-filtration intensities.'
 - declaration: ProbabilityTheory.MarkedPointProcess.IsPoissonRandomMeasure.hasIndepIncrements_levyJumpProcess
   informal: Let N be a Poisson random measure on [0, ∞) × ℝ^d with intensity dt ⊗ ν for a Lévy
     measure ν (no mass at 0 and ∫ min(1, |x|²) dν < ∞). The jump process X_t = ∫_[0,t]×{|x| ≥ 1} x
@@ -1187,9 +1204,10 @@ main_results:
     allowed to repeat at the end, the explicit recursion clockMarkInverse recovers the path
     from its image under the clock θ and the change of marks g.
   source_ref: L. Coutin and L. Decreusefond, Invertibility of functionals of the Poisson process and
-    applications, arXiv:2307.02887, Lemma 3.2 and Theorem 3.3, the case g = id without marks; J.
-    Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714, Springer
-    (1979), doi:10.1007/BFb0064907, §X.1, for time changes.
+    applications, arXiv:2307.02887v2, §3, gives related law-based inversion results for unmarked
+    Poisson processes. The Lean theorem gives a pathwise inverse of one adapted clock and a mark
+    change on increasing paths. See also J. Jacod, Calcul stochastique et problèmes de martingales,
+    Lecture Notes in Math. 714, Springer (1979), doi:10.1007/BFb0064907, §X.1, for time changes.
 tags:
 - malliavin-calculus
 - steins-method

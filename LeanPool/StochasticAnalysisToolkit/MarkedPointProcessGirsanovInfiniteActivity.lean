@@ -86,17 +86,19 @@ convergence again gives the `L¹` limit.
   `[0, T] × Bₙ` and `1` elsewhere.
 * For a random `φ`, `φ - 1 ∈ L¹(P ⊗ λ)` is not enough for the `L¹` limit; the statement here asks
   `∫ |φ - 1| dλ ≤ K` almost surely. Positivity is not needed for the density and its mean.
-* **Elsewhere.** The Hellinger case `∫ (√φ - 1)² dλ ≤ K` (Leskelä's compensated limit with a
-  random `φ`, Jacod 1979, Theorem 8.25 and Corollary 8.30) is
-  `MarkedPointProcessGirsanovHellingerLimit`; Girsanov's theorem for the limit density
-  (`Q = L P` has the intensity `φ`) is `MarkedPointProcessGirsanovInfiniteIntensity`.
+* `MarkedPointProcessGirsanovHellingerLimit` treats the Hellinger bound `∫ (√φ - 1)² dλ ≤ K`.
+  It extends Leskelä's compensated Poisson ratio to a random predictable factor, using the
+  setting of Jacod 1979, Theorem 8.25 and Corollary 8.30.
+  `MarkedPointProcessGirsanovInfiniteIntensity` proves the change of intensity for the limit
+  density.
 
 ## References
 
 * J. Jacod, *Calcul stochastique et problèmes de martingales*, LNM 714, Springer (1979),
   doi:10.1007/BFb0064907, Chapter III, (3.18), §3c; Chapter VIII, 8.25, 8.28, 8.30.
 * L. Leskelä, *Information divergences and likelihood ratios of Poisson processes and point
-  patterns*, IEEE Trans. Inf. Theory 70 (2024), doi:10.1109/TIT.2024.3472448, Theorem 4.4.
+  patterns*, IEEE Trans. Inf. Theory 70 (2024), doi:10.1109/TIT.2024.3472448, Theorem 4
+  (arXiv:2404.00294, Theorem 4.4), for the deterministic Poisson likelihood ratio.
 -/
 
 @[expose] public section

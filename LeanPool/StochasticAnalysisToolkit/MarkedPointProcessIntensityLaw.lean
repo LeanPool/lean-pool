@@ -23,8 +23,9 @@ intensity `ψ(t, ω, z) dt ν(dz)`, four facts on laws given by intensities.
    hazards `yₙ(x, ·) dt ν(dz)`, `y` finite almost everywhere, with no integrability.
 2. **An intensity in `𝓕^Y` determines the law of `Y`** (Jacod 1975, Theorem 3.4):
    `map_eq_mppLaw_girsanovKernel_of_hasPredictableIntensity`, for points on any probability
-   space. With item 1, any process whose points have this intensity (and the mark `z₀` at
-   `T = ∞`) has the law `Pʸ`.
+   space. The locally integrable history factor gives an infinite tilted hazard whenever the
+   reference hazard is infinite. With the mark `z₀` at `T = ∞`, the identified law is `Pʸ`
+   with the input process's initial law.
 3. **Non-explosion** (Jacod 1979, Corollary 8.37(a)). In any filtration, almost surely finitely
    many points fall in `[0, τ]` iff `∫_{(0, τ] × E} ψ dt ν(dz) < ∞` almost surely:
    `HasPredictableIntensity.ae_exists_count_iff`. For the Girsanov law, `E_P[L_τ] = 1` iff this
@@ -34,7 +35,8 @@ intensity `ψ(t, ω, z) dt ν(dz)`, four facts on laws given by intensities.
 4. **Existence with unbounded intensities, and linear Hawkes processes.** General case:
    `girsanovAdmissible_poissonNextKernel_of_lintegral` (in
    `MarkedPointProcessHellingerUnbounded`), `IsPoissonGirsanovFactor.isMarkovKernel` and item 1.
-   Hawkes case, `ψ_t(z) = μ(z) + ∫_{[0, t)} h(t - s, z, z') N(ds, dz')`:
+   Hawkes case, `ψ_t(z) = μ(z) + ∑_{i ≥ 1, Tᵢ < t} h(t - Tᵢ, z, Zᵢ)`, where the seed at
+   time zero gives no excitation:
    `hawkesFactor`, `isPoissonGirsanovFactor_hawkesFactor`,
    `hasPredictableIntensity_mppLaw_hawkesFactor`, `mppPredIntensity_hawkesFactor_of_mem_Ioc`,
    `lintegral_count_mppLaw_hawkesFactor_le`
@@ -909,8 +911,8 @@ section Law
 
 variable [StandardBorelSpace E] [Nonempty E] [IsFiniteMeasure ν]
 
-/-- **A law given by its hazards has an intensity** (Jacod 1975, Theorem 3.4 read in
-reverse). Let the hazard of each kernel `Gₙ(x)` be `yₙ(x, ·) dt ν(dz)`
+/-- **A law given by its hazards has an intensity** (Jacod 1975, Proposition 3.1).
+Let the hazard of each kernel `Gₙ(x)` be `yₙ(x, ·) dt ν(dz)`
 after the last time of the history `x`, with `yₙ(x, ·)` finite almost everywhere there, and let
 the coordinates of `mppLaw G μ₀` increase almost surely, from `T₀ = 0`. Then on every horizon
 `τ ≥ 0`, the points `Tₙ₊₁` have the predictable intensity `mppPredIntensity y` for their natural
@@ -1416,8 +1418,9 @@ variable [StandardBorelSpace E] [Nonempty E] [IsFiniteMeasure ν]
 intensities). Let the points `Tₙ`, increasing while finite, and the marks `Zₙ` live on any
 probability space, and suppose the points `Tₙ₊₁` have, for their natural filtration and on every
 horizon `τ ≥ 0`, a predictable intensity `λ` which on each stratum `(Tₙ, Tₙ₊₁]` is
-`yₙ(Yₙ, t, z)` (made finite) for a locally integrable factor `y`. If the mark is `z₀` at `T = ∞`,
-then the law of `(Tₙ, Zₙ)ₙ` is the Girsanov law `Pʸ` with the initial law of `(T₀, Z₀)`.
+`yₙ(Yₙ, t, z)` (made finite) for a locally integrable factor `y` whose tilted hazard has infinite
+mass whenever the reference hazard does. If the mark is `z₀` at `T = ∞`, the law of `(Tₙ, Zₙ)ₙ`
+is the Girsanov law `Pʸ` with the initial law of `(T₀, Z₀)`.
 By `hasPredictableIntensity_mppLaw_girsanovKernel`, `Pʸ` itself satisfies these hypotheses. -/
 theorem map_eq_mppLaw_girsanovKernel_of_hasPredictableIntensity (z₀ : E)
     (hy : IsPoissonGirsanovFactor ν y) [IsProbabilityMeasure P] (hT : ∀ n, Measurable (T n))
@@ -1552,7 +1555,7 @@ variable {E : Type*} [MeasurableSpace E] {ν : Measure E}
 variable (μ : E → ℝ≥0∞) (h : ℝ≥0∞ × E × E → ℝ≥0∞) in
 /-- **The linear Hawkes factor**: after the history `x = ((t₀, z₀), …, (tₙ, zₙ))`, the intensity at
 `(t, z)` is `μ(z) + ∑_{1 ≤ i ≤ n, tᵢ < t} h(t - tᵢ, z, zᵢ)`, that is
-`ψ_t(z) = μ(z) + ∫_{[0, t)} h(t - s, z, z') N(ds, dz')`, with baseline `μ` and kernel `h ≥ 0`
+`ψ_t(z) = μ(z) + ∑_{i ≥ 1, Tᵢ < t} h(t - Tᵢ, z, Zᵢ)`, with baseline `μ` and kernel `h ≥ 0`
 (lag, new mark, parent mark). The initial point `(t₀, z₀)` does not excite. -/
 noncomputable def hawkesFactor (n : ℕ) (p : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E)) : ℝ≥0∞ :=
   μ p.2.2 + ∑ i : Fin n,
@@ -1630,7 +1633,7 @@ theorem isPoissonGirsanovFactor_hawkesFactor [IsFiniteMeasure ν] (hμ : Measura
 omit [MeasurableSpace E] in
 /-- **The intensity of the Hawkes law is the Hawkes intensity**: on every stratum, the
 predictable intensity of the Girsanov law of the Hawkes factor is
-`μ(z) + ∑_{Tᵢ < t} h(t - Tᵢ, z, Zᵢ)` (made finite), the sum running over the points `i ≥ 1`. -/
+`μ(z) + ∑_{i ≥ 1, Tᵢ < t} h(t - Tᵢ, z, Zᵢ)` (made finite). -/
 theorem mppPredIntensity_hawkesFactor_of_mem_Ioc {ω : ℕ → ℝ≥0∞ × E} {n : ℕ} {t : ℝ≥0∞} (z : E)
     (h1 : cutTime n ω < t) (h2 : t ≤ cutTime (n + 1) ω) :
     mppPredIntensity (hawkesFactor μ h) ((t, ω), z) = (μ z + ∑' i, if cutTime (i + 1) ω < t then
@@ -1668,7 +1671,8 @@ variable [StandardBorelSpace E] [Nonempty E] [IsFiniteMeasure ν]
 kernel with `∫ h(s, z, z') ds ν(dz) < ∞` for every parent mark `z'`, the Girsanov law `Pᴴ` of the
 Hawkes factor, started at `(0, z₀)`, has on every horizon `τ ≥ 0` the predictable intensity
 `mppPredIntensity (hawkesFactor μ h)`. On the strata this intensity is
-`μ(z) + ∑_{Tᵢ < t} h(t - Tᵢ, z, Zᵢ)` (`mppPredIntensity_hawkesFactor_of_mem_Ioc`), for finite mark
+`μ(z) + ∑_{i ≥ 1, Tᵢ < t} h(t - Tᵢ, z, Zᵢ)` (`mppPredIntensity_hawkesFactor_of_mem_Ioc`),
+for finite mark
 intensity. No subcriticality is needed here. -/
 theorem hasPredictableIntensity_mppLaw_hawkesFactor (z₀ : E) (hμ : Measurable μ)
     (hh : Measurable h) (hμfin : ∫⁻ z, μ z ∂ν ≠ ⊤) (hμpos : ∫⁻ z, μ z ∂ν ≠ 0)

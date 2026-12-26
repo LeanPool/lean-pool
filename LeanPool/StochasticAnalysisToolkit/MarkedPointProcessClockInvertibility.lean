@@ -45,9 +45,9 @@ With `gₙ(x, t, z) = z` this is the time change of one clock, `Y = (θ(Tₙ), Z
 ## Remarks
 
 * **One adapted clock is always invertible, path by path.** The left and the right inverse are
-  the same explicit recursion, with no condition on the clock beyond its adaptedness and no
-  measure: every adapted clock with `θ̇ > 0` (an order isomorphism of `[0, ∞]`) has a two-sided
-  inverse on the paths that increase from `0`. With a change of marks, a left inverse in the mark
+  the same explicit recursion. At each outcome, the adapted clock is an order isomorphism of
+  `[0, ∞]`. The inverse is defined on paths that increase from `0`. With a change of marks, a left
+  inverse in the mark
   variable gives the left inverse, and a two-sided one gives both. So, in finite activity and in
   the natural filtration, non-invertibility can only come from a mark map that is not injective
   on a fibre (or has no jointly measurable left inverse), or from a condition of absolute
@@ -69,8 +69,10 @@ With `gₙ(x, t, z) = z` this is the time change of one clock, `Y = (θ(Tₙ), Z
   Springer 1979, doi:10.1007/BFb0064907: §X.1 (time changes), Prop. 3.39–3.40 (the natural
   filtration of a multivariate point process), bypassed by the recursion.
 * L. Coutin and L. Decreusefond, *Invertibility of functionals of the Poisson process and
-  applications*, arXiv:2307.02887: Lemma 3.2, Thm 3.3 and Thm 3.4 (left and right inverses of a
-  time change of the Poisson process), whose unmarked statements are the case `g = id`.
+  applications*, arXiv:2307.02887v2, §3, gives related law-based results for unmarked Poisson
+  processes. Lemma 3.2 characterizes an inverse by an almost-sure clock identity, and Theorem
+  3.3 relates left invertibility to filtration equality under absolute continuity of the image
+  law. The construction here inverts the clock and mark change on individual increasing paths.
 -/
 
 @[expose] public section

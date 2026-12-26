@@ -26,7 +26,7 @@ lean-pool's canonical space `ℕ → [0, ∞] × E` (finite activity, natural fi
 `P = mppLaw (poissonMPPKernel ν z₀) (dirac (0, z₀))` is the Poisson process with finite mark
 intensity `ν`, and `Pᴴ` the law built from the Girsanov kernels of the linear Hawkes factor
 `hawkesFactor μ h` (`MarkedPointProcessIntensityLaw`),
-`ψ_t(z) = μ(z) + ∑_{Tᵢ < t} h(t - Tᵢ, z, Zᵢ)` (lag, new mark, parent mark).
+`ψ_t(z) = μ(z) + ∑_{i ≥ 1, Tᵢ < t} h(t - Tᵢ, z, Zᵢ)`. The time-zero seed gives no excitation.
 `𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t` with `t ∈ ℝ≥0` (`mppFiltrationNNReal`), and
 `H_∞ = ∫_{(T₀, ∞] × E} (√ψ - 1)² dt ν(dz)` is lean-pool's `mppHellinger`.
 
@@ -546,10 +546,10 @@ theorem ae_mppLaw_poissonMPPKernel_dirac (hν : ν univ ≠ 0) (z₀ : E) :
 /-- **The Hellinger integral of a Hawkes factor with `μ ≥ 1` is infinite under the Poisson law**
 (for every baseline: `ae_mppHellinger_hawkesFactor_eq_top`). Let `P` be
 the Poisson process with finite mark intensity `ν`, started at `(0, z₀)`, and
-`ψ_t(z) = μ(z) + ∑_{Tᵢ < t} h(t - Tᵢ, z, Zᵢ)` a linear Hawkes factor with `μ ≥ 1` and `μ`, `h`
-finite. If `μ ≠ 1` on a set of positive `ν`-measure (case (a)), or if the excitation does not
-vanish, `∫∫ h(s, z, z') ds ν(dz) ≠ 0` for a set of parent marks `z'` of positive `ν`-measure
-(case (b)), then `H_∞ = ∫ (√ψ - 1)² dt ν(dz) = ∞` `P`-almost surely. In case (a) the baseline
+`ψ_t(z) = μ(z) + ∑_{i ≥ 1, Tᵢ < t} h(t - Tᵢ, z, Zᵢ)` a linear Hawkes factor with `μ ≥ 1`
+and finite `μ`, `h`. Suppose `μ ≠ 1` on a set of positive `ν`-measure (case (a)), or
+`∫∫ h(s, z, z') ds ν(dz) ≠ 0` on a set of parent marks `z'` of positive `ν`-measure (case (b)).
+Then `H_∞ = ∫ (√ψ - 1)² dt ν(dz) = ∞` `P`-almost surely. In case (a) the baseline
 alone gives `∞`; in case (b), infinitely many marks fall where the excitation of one parent has
 Hellinger integral at least `δ > 0`, and the excitations add up by superadditivity. -/
 theorem ae_mppHellinger_hawkesFactor_eq_top_of_one_le (z₀ : E) (hμ : Measurable μ)

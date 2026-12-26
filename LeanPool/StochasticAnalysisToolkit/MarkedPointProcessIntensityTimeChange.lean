@@ -31,8 +31,9 @@ points have an intensity (`𝓕^N` is a special case). `HasPredictableIntensity.
 ## Main results
 
 * **The pullback lemma**: `measurable_timeChange_predictable` and
-  `measurable_timeChange_predictableMark`, `H ↦ H ∘ Θ` maps `𝒫̃(𝒢)` into `𝒫̃(𝓕)`; conversely
-  `measurable_timeChange_symm_predictable(Mark)`, `H ↦ H ∘ Θ⁻¹` maps `𝒫̃(𝓕)` into `𝒫̃(𝒢)`.
+  `measurable_timeChange_predictableMark`, `H ↦ H ∘ Θ` takes functions measurable for
+  `predictableMark 𝒢` to functions measurable for `predictableMark 𝓕`. The inverse composition
+  `H ↦ H ∘ Θ⁻¹` has the reverse property by `measurable_timeChange_symm_predictable(Mark)`.
   Bi-predictability of the clock: `measurable_clock_predictable`,
   `measurable_clock_symm_predictable`; `measurable_clock_comp`, the clock at a random time.
 * **Change of marks**: `HasPredictableIntensity.markMap` (in `𝓕`) and
@@ -44,7 +45,7 @@ points have an intensity (`𝓕^N` is a special case). `HasPredictableIntensity.
   continuous.
 * **One clock, in new time**: `HasPredictableIntensity.timeChange` (any `𝒢`-predictable version
   of the new intensity), `HasPredictableIntensity.timeChange_jacobian` (the intensity
-  `λ(θ*(s), z) Θ̇*(s)`) and `HasPredictableIntensity.isCompensator_timeChange` (the compensator
+  `λ(θ*(s), z) jac(s)`) and `HasPredictableIntensity.isCompensator_timeChange` (the compensator
   form).
 * **A clock with Jacobian `1 / λ`**: `HasPredictableIntensity.timeChange_eq_one`, the time-changed
   points have the intensity `1`.
@@ -56,9 +57,9 @@ points have an intensity (`𝓕^N` is a special case). `HasPredictableIntensity.
   `θ(0) = 0` and `θ(∞) = ∞`. The hypothesis `θ(τ) = τ` says that it preserves `[0, τ]`; only its
   restriction to `[0, τ]` matters.
 * **Regularity of the clock**, all explicit hypotheses. `θ(t)` is `𝓕_t`-measurable (adapted;
-  `measurable_clock_predictable` shows that the clock is then predictable). The Jacobian `Θ̇*` is
-  given path by path by `θ_#(dt|_{(0, τ]}) = Θ̇* ds|_{(0, τ]}` on `(0, τ] × E`; it follows from the
-  absolute continuity `θ*(s) = ∫_0^s Θ̇*` (`map_restrict_Ioc_clock_eq_withDensity`). `Θ̇*` is
+  `measurable_clock_predictable` shows that the clock is then predictable). The Jacobian `jac` is
+  given path by path by `θ_#(dt|_{(0, τ]}) = jac ds|_{(0, τ]}` on `(0, τ] × E`; it follows from the
+  absolute continuity `θ*(s) = ∫_0^s jac` (`map_restrict_Ioc_clock_eq_withDensity`). `jac` is
   finite (`ℝ≥0`-valued) and jointly measurable.
 * **One clock.** `θ` does not depend on the mark. Clocks `θ(t, x)` depending on the mark, with
   filtrations `𝓕^N_{R_t}` for stopping sets `R_t`, are not covered. For one clock
@@ -68,8 +69,8 @@ points have an intensity (`𝓕^N` is a special case). `HasPredictableIntensity.
   transported by the change of variables path by path. No optional sampling is needed.
 * **Predictability of the inverse clock.** `θ*` is `𝒢`-predictable as soon as `θ` is adapted
   (`measurable_clock_symm_predictable`): bi-predictability holds without further hypothesis. The
-  `𝒢`-predictability of the Jacobian `Θ̇*` is an explicit hypothesis of `timeChange_jacobian`. It
-  can be removed when `Θ̇* = j ∘ Θ⁻¹` for an `𝓕`-predictable `j`, for instance `j = 1 / θ̇`
+  `𝒢`-predictability of the Jacobian `jac` is an explicit hypothesis of `timeChange_jacobian`. It
+  can be removed when `jac = j ∘ Θ⁻¹` for an `𝓕`-predictable `j`, for instance `j = 1 / θ'`
   (`measurable_timeChange_symm_predictable`), and `timeChange_eq_one` does not need it.
 * **The intensity before the change** is any intensity `λ`, not only `λ = 1`.
 * **Finite activity.** The points are enumerated, as in `HasPredictableIntensity`. The image
@@ -86,7 +87,7 @@ points have an intensity (`𝓕^N` is a special case). `HasPredictableIntensity.
 
 * J. Jacod, *Multivariate point processes: predictable projection, Radon–Nikodym derivatives,
   representation of martingales*, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31 (1975),
-  235–253, doi:10.1007/BF00536010, §3 (predictable random functions, `𝒫̃`).
+  235–253, doi:10.1007/BF00536010, §3 (predictable random functions).
 * P. Brémaud, *Point Processes and Queues: Martingale Dynamics*, Springer 1981, Chapter II,
   doi:10.1007/978-1-4684-9477-8 (intensities).
 -/
@@ -246,7 +247,7 @@ theorem measurable_clock_symm_predictable :
     Measurable[(timeChangeFiltration 𝓕 θ hθ).predictable] fun p : ℝ≥0∞ × Ω => (θ p.2).symm p.1 :=
   (measurable_fst_predictable 𝓕).comp measurable_timeChange_symm_predictable
 
-/-- The pullback `H ↦ H ∘ Θ` maps `𝒫̃(𝒢)` into `𝒫̃(𝓕)`. -/
+/-- The pullback `H ↦ H ∘ Θ` maps `predictableMark 𝒢` into `predictableMark 𝓕`. -/
 theorem measurable_timeChange_predictableMark :
     Measurable[predictableMark (E := E) 𝓕, predictableMark (timeChangeFiltration 𝓕 θ hθ)]
       fun x : (ℝ≥0∞ × Ω) × E => ((θ x.1.2 x.1.1, x.1.2), x.2) := by
@@ -254,7 +255,7 @@ theorem measurable_timeChange_predictableMark :
   let _ : MeasurableSpace (ℝ≥0∞ × Ω) := (timeChangeFiltration 𝓕 θ hθ).predictable
   exact (measurable_timeChange_predictable.comp measurable_fst).prodMk measurable_snd
 
-/-- The push-forward `H ↦ H ∘ Θ⁻¹` maps `𝒫̃(𝓕)` into `𝒫̃(𝒢)`. -/
+/-- The push-forward `H ↦ H ∘ Θ⁻¹` maps `predictableMark 𝓕` into `predictableMark 𝒢`. -/
 theorem measurable_timeChange_symm_predictableMark :
     Measurable[predictableMark (timeChangeFiltration 𝓕 θ hθ), predictableMark (E := E) 𝓕]
       fun x : (ℝ≥0∞ × Ω) × E => (((θ x.1.2).symm x.1.1, x.1.2), x.2) := by
@@ -339,7 +340,7 @@ theorem HasPredictableIntensity.measurableSet_markMap (H : HasPredictableIntensi
 the `𝓕`-intensity `λ` and let `φ(t, ω, z)` be a predictable mark map. If, at almost every time of
 `(0, τ]`, the image of `λ(t, ω, ·) ν` under `φ(t, ω, ·)` is `μ(t, ω, ·) ν` with `μ` predictable,
 then the changed points `(Tₙ, φ(Tₙ, Zₙ))` have the `𝓕`-intensity `μ`. For the intensity `λ = 1`,
-`μ = Θ̇*`. -/
+`μ = jac`. -/
 theorem HasPredictableIntensity.markMap [SFinite ν] (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
     {φ : (ℝ≥0∞ × Ω) × E → E} (hφ : Measurable[predictableMark 𝓕] φ)
     {mu : (ℝ≥0∞ × Ω) × E → ℝ≥0} (hmu : Measurable[predictableMark 𝓕] mu)
@@ -434,7 +435,7 @@ theorem setOf_ofReal_le_inter_Ioc {τ : ℝ} (hτ0 : 0 ≤ τ) (x : ℝ≥0∞) 
 omit [MeasurableSpace E] in
 /-- **The Jacobian of an absolutely continuous clock.** If `θ` is an increasing bijection of
 `[0, ∞]` with `θ(τ) = τ` and `θ*(s) = ∫_0^s j` on `[0, τ]` (absolute continuity of `θ*` with
-density `j`), then `θ_#(dt|_{(0, τ]}) = j(s) ds|_{(0, τ]}`: `j` is the Jacobian `Θ̇*` on
+density `j`), then `θ_#(dt|_{(0, τ]}) = j(s) ds|_{(0, τ]}`: `j` is the Jacobian `jac` on
 `(0, τ]`. -/
 theorem map_restrict_Ioc_clock_eq_withDensity {θ : ℝ≥0∞ ≃o ℝ≥0∞} {τ : ℝ} (hτ0 : 0 ≤ τ)
     (hτ : θ (ENNReal.ofReal τ) = ENNReal.ofReal τ) {j : ℝ → ℝ≥0∞} (hac : ∀ s ∈ Icc 0 τ,
@@ -544,10 +545,10 @@ theorem HasPredictableIntensity.measurableSet_clock_le_mark
 
 /-- **The intensity after one clock, in new time** (for `Θ(t, z) = (θ(t), z)`). Let the points
 `(Tₙ, Zₙ)` have the `𝓕`-intensity `λ` on `[0, τ]`, let the clock `θ` be adapted, increasing and
-onto, with `θ(τ) = τ`, and let `Θ̇*` be the Jacobian of `θ` on `(0, τ]`:
-`θ_#(ds|_{(0, τ]}) = Θ̇*(s) ds|_{(0, τ]}` for every `ω` (the definition of `Θ̇*`, path by path).
+onto, with `θ(τ) = τ`, and let `jac` be the Jacobian of `θ` on `(0, τ]`:
+`θ_#(ds|_{(0, τ]}) = jac(s) ds|_{(0, τ]}` for every `ω` (the definition of `jac`, path by path).
 Then the points `(θ(Tₙ), Zₙ)` have the `𝒢`-intensity `μ` for every `𝒢`-predictable `μ` equal to
-`λ(θ*(s), z) Θ̇*(s)` at almost every `s ∈ (0, τ]`. The proof pulls `H` back to `H ∘ Θ` and changes
+`λ(θ*(s), z) jac(s)` at almost every `s ∈ (0, τ]`. The proof pulls `H` back to `H ∘ Θ` and changes
 variables path by path. -/
 theorem HasPredictableIntensity.timeChange [SFinite ν]
     (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
@@ -593,11 +594,11 @@ theorem HasPredictableIntensity.timeChange [SFinite ν]
         rw [hq q.2, ENNReal.coe_mul, mul_assoc]
 
 /-- **The intensity after one clock**: under the
-hypotheses of `HasPredictableIntensity.timeChange`, if the Jacobian `Θ̇*` is `𝒢`-predictable,
-the points `(θ(Tₙ), Zₙ)` have the `𝒢`-intensity `λ(θ*(s), z) Θ̇*(s)`, that is `λ ∘ Θ* · Θ̇*`.
+hypotheses of `HasPredictableIntensity.timeChange`, if the Jacobian `jac` is `𝒢`-predictable,
+the points `(θ(Tₙ), Zₙ)` have the `𝒢`-intensity `λ(θ*(s), z) jac(s)`, that is `λ ∘ Θ* · jac`.
 The predictability of `λ ∘ Θ*` is automatic
-(`measurable_timeChange_symm_predictableMark`); that of `Θ̇*` holds when `Θ̇* = j ∘ Θ*` for an
-`𝓕`-predictable `j`, such as `1 / θ̇`, by `measurable_timeChange_symm_predictable`. -/
+(`measurable_timeChange_symm_predictableMark`); that of `jac` holds when `jac = j ∘ Θ*` for an
+`𝓕`-predictable `j`, such as `1 / θ'`, by `measurable_timeChange_symm_predictable`. -/
 theorem HasPredictableIntensity.timeChange_jacobian [SFinite ν]
     (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
     (hτ : ∀ ω, θ ω (ENNReal.ofReal τ) = ENNReal.ofReal τ)
@@ -615,12 +616,12 @@ theorem HasPredictableIntensity.timeChange_jacobian [SFinite ν]
   exact H.timeChange hτ (hjacp.mono (predictable_le _) le_rfl) hjac hmu
     fun ω => .of_forall fun _ _ => rfl
 
-/-- **The compensator after one clock**: `Y` admits `Θ̇* λ` as compensator for the time-changed
+/-- **The compensator after one clock**: `Y` admits `jac λ` as compensator for the time-changed
 filtration. Under the hypotheses of
 `HasPredictableIntensity.timeChange_jacobian`, if the points of `[0, τ]` are finitely many and
 `∫∫_{(0, τ] × A} λ` is finite at every `ω`, then on the filtration `𝒢` restricted to `ℝ≥0`, the
 counting process `s ↦ Y((0, s ∧ τ] × A)` has the compensator
-`s ↦ ∫∫_{(0, s ∧ τ] × A} λ(θ*(u), z) Θ̇*(u) du ν(dz)`, in the sense of
+`s ↦ ∫∫_{(0, s ∧ τ] × A} λ(θ*(u), z) jac(u) du ν(dz)`, in the sense of
 `MeasureTheory.IsCompensator` (through `HasPredictableIntensity.isCompensator`). -/
 theorem HasPredictableIntensity.isCompensator_timeChange [IsFiniteMeasure P] [SFinite ν]
     (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
@@ -653,9 +654,9 @@ theorem HasPredictableIntensity.isCompensator_timeChange [IsFiniteMeasure P] [SF
     by_cases hq : q.2 ∈ A <;> simp [hq]
 
 /-- **A clock that turns the intensity into `1`.** If the points have the `𝓕`-intensity `λ`
-and `λ(θ*(s), z) Θ̇*(s) = 1` for almost every `s ∈ (0, τ]` (for `λ = θ̇`, the relation
-`Θ̇* = 1 / (θ̇ ∘ θ⁻¹)`, pathwise), then the time-changed points have the
-`𝒢`-intensity `1`. No predictability of `Θ̇*` is needed. -/
+and `λ(θ*(s), z) jac(s) = 1` for almost every `s ∈ (0, τ]` (for `λ = θ'`, the relation
+`jac = 1 / (θ' ∘ θ⁻¹)`, pathwise), then the time-changed points have the
+`𝒢`-intensity `1`. No predictability of `jac` is needed. -/
 theorem HasPredictableIntensity.timeChange_eq_one [SFinite ν]
     (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
     (hτ : ∀ ω, θ ω (ENNReal.ofReal τ) = ENNReal.ofReal τ)

@@ -17,10 +17,13 @@ import TauCeti.Probability.Process.Predictable.Basic
 Three facts on the relative entropy of point process laws on finite horizons. (a) The entropy on
 `𝓕_t` of a non-trivial subcritical Hawkes law with respect to the Poisson law tends to `∞` as
 `t → ∞` (the Hawkes law is singular on `𝓕_∞`, `MarkedPointProcessHawkesHalfLineGeneral`).
-(b) It grows at least linearly when the baseline is above or below the reference rate on average.
+(b) It has a positive linear lower bound when the mean baseline exceeds one on a positive-measure
+mark set or the subcritical upper-rate bound is below one.
 (c) For one process with intensities `a` in a filtration `𝓖` and `b` in a smaller `𝓕`, the defect
-`E ∫ 𝔥(a) - E ∫ 𝔥(b)` is the relative entropy `E ∫ b 𝔥(a / b)` of the two intensities (Kabanov's
-mutual information, 1978), so it vanishes on every horizon iff `a = b` almost everywhere.
+`E ∫ 𝔥(a) - E ∫ 𝔥(b)` is the relative entropy `E ∫ b 𝔥(a / b)` of the two intensities, so it
+vanishes on every horizon iff `a = b` almost everywhere. In Kabanov's Poisson channel setting,
+the defect gives the mutual information between the channel input and its counting-process
+output.
 
 ## Setting and conventions
 
@@ -72,7 +75,8 @@ mutual information, 1978), so it vanishes on every horizon iff `a = b` almost ev
     `t ν(A) 𝔥(m) ≤ KL_t`;
   * `…_of_le_one`: if `m = ∫ μ dν / ((1 - c) ν(E)) ≤ 1`, `t ν(E) 𝔥(m) ≤ KL_t`.
   So `lim inf KL_t / t > 0` when the baseline exceeds the reference rate on average on a set of
-  marks, or when the mean rate stays below it. Tools: `lintegral_mppCounting_hawkesFactor_mem_Icc`
+  marks of positive measure, or when the subcritical upper-rate bound is below the reference
+  rate. Tools: `lintegral_mppCounting_hawkesFactor_mem_Icc`
   (`t ∫_A μ ≤ E N_t(A) ≤ t ∫ μ / (1 - c)`),
   `HasPredictableIntensity.mul_setLIntegral_le_lintegral_tsum`,
   `ae_le_mppPredIntensity_hawkesFactor` (the intensity is at least the baseline).
@@ -99,8 +103,8 @@ mutual information, 1978), so it vanishes on every horizon iff `a = b` almost ev
 * D. J. Daley and D. Vere-Jones, *Scoring probability forecasts for point processes: the entropy
   score and information gain*, J. Appl. Probab. 41A (2004), 297–312.
 * Yu. M. Kabanov, *The capacity of a channel of the Poisson type*, Theory Probab. Appl. 23
-  (1978), 143–147, doi:10.1137/1123013 (the mutual information `E ∫ (λ log λ - λ̂ log λ̂)`, which
-  is the defect of part (c)).
+  (1978), 143–147, doi:10.1137/1123013, equation (2) (the mutual-information interpretation
+  of the two-intensity defect in the Poisson channel setting).
 * P. Brémaud, *Point Processes and Queues: Martingale Dynamics*, Springer 1981, Chapter II,
   doi:10.1007/978-1-4684-9477-8 (intensities in a smaller filtration).
 * L. Coutin and L. Decreusefond, *Invertibility of functionals of the Poisson process and
