@@ -20,7 +20,10 @@ intersection of dense open sets. Almost all points lie off a given line, and by 
 every nonempty open set contains a point of a residual set.
 
 `Gm z` stands for almost all points near `z`, `GmL a b z` for almost all points near `z` and left of
-`a → b`. `LC f O`: near every point of `O`, the function `f` is constant on almost all points. -/
+`a → b`. `LC f O`: near every point of `O`, the function `f` is constant on almost all points.
+
+`ccw_perp` adapts the squared-norm argument of `dense_ccw` in `Rooms/Limit.lean` from the earlier
+orthogonal-polygon formalization credited in `formalization.yaml`. -/
 
 @[expose] public section
 

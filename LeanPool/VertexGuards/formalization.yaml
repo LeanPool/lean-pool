@@ -42,11 +42,21 @@ related_formalizations:
 - name: A proof of Shermer's conjecture for orthogonal polygons with holes
   id: https://github.com/Nicholas-Amirsoleimani/shermer-conjecture-orthogonal/tree/ef2b274f337d26cc9b72b147fbf4c7d1db659dc2
   relationship: adapts
-  note: >-
+  note: |-
     Nicholas Amirsoleimani's Apache-2.0 formalization supplies the Polygon and IsRegion definitions
-    adapted from Rooms/Statement.lean and the signed area and triangle crossing lemmas from
-    Rooms/Tile.lean, including tri_aux, tri_aux', and tri_cr. The adaptations are in
-    Plane/Statement.lean and Plane/Tri.lean.
+    from Rooms/Statement.lean. Plane/Tri.lean adapts signed area and triangle crossing material
+    from Rooms/Cutting.lean and Rooms/Tile.lean, including tri_aux, tri_aux', and tri_cr, and
+    ccw_combo from Rooms/Limit.lean. Plane/Plane.lean adapts the squared-norm argument of dense_ccw
+    from Rooms/Limit.lean in ccw_perp. Plane/Wind.lean adapts the crossing estimate from Rooms/Tile.lean
+    in cr_far.
+
+    Audit/OwnPolygon.lean adapts coordinate definitions and comparisons from Audit/OwnPolygon.lean,
+    Audit/OwnTheoremA.lean, and Audit/SameClass.lean of the earlier project. Audit/OwnTheoremA.lean
+    adapts the distance and topology comparisons from the earlier file of that name. The parity,
+    cyclic traversal, and bounding-box arguments in Audit/OwnInside.lean draw on Audit/OwnPolygon.lean
+    and Audit/OwnTheoremB.lean of the earlier project. The bounding-box argument also supports
+    Audit/OwnJordan.lean and Audit/SameClass.lean, and Audit/OwnTheoremB.lean adapts the earlier
+    region_isRegion argument in Room.isRegion.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

@@ -9,19 +9,14 @@ public import LeanPool.VertexGuards.Corners.Main
 
 /-! # A second definition of a simple polygon
 
-The folder `Audit` compares the formal statement of Theorem 1.2, `VertexGuards.MainStatement`, with
-other definitions, which do not use it. This file has the definition of a simple polygon,
-`VertexGuards.PolygonCoordinates.Poly`, as in a
-textbook. It uses neither `VertexGuards.Polygon` nor Mathlib's `segment` and `ZMod`: there are `n
-≥ 3` different
-points `v 0, .., v (n-1)`; edge `i` joins `v i` to the next point (after the last comes the
-first); edges that
-follow each other meet only in their common corner; other edges do not meet. Edges may have any
-direction. A
-corner of 180 degrees is allowed and counts as a corner.
+The folder `Audit` compares `VertexGuards.MainStatement`, the result of Section 12 of the preprint,
+with independent formulations. Theorem 1.2 is the connected case. Here `Poly` describes a simple
+polygon using `n ≥ 3` cyclically ordered points. Consecutive edges meet at their common corner,
+and other edges are disjoint. Edges may have any direction, and a straight angle counts as a corner.
+`Poly.toPkg` and `ofPkg` compare this definition with `VertexGuards.Polygon`.
 
-`Poly.toPkg` and `ofPkg` prove that these polygons and those of `VertexGuards.Polygon` are the
-same. -/
+The coordinate definitions and comparisons adapt the earlier orthogonal-polygon audit files
+`OwnPolygon.lean`, `OwnTheoremA.lean`, and `SameClass.lean`, credited in `formalization.yaml`. -/
 
 @[expose] public section
 

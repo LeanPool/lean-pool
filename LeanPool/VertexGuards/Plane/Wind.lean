@@ -12,7 +12,10 @@ public import LeanPool.VertexGuards.Plane.Plane
 This is the only tool from plane topology in the proof. Let every directed edge `p a → p b` have a
 weight `c a b`, such that at every corner as much goes in as comes out (`Cyc`). `wind p c x` is the
 weighted number of edges below `x`, counted with the sign of `cr`. It is constant near every point
-off the edges (`wind_lc`), and at an edge it jumps by the weight of this edge (`wind_jump`). -/
+off the edges (`wind_lc`), and at an edge it jumps by the weight of this edge (`wind_jump`).
+
+The crossing estimate `cr_far` adapts the far-edge calculation in `Rooms/Tile.lean` from the
+orthogonal-polygon formalization credited in `formalization.yaml`. -/
 
 @[expose] public section
 

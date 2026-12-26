@@ -11,10 +11,9 @@ public import LeanPool.VertexGuards.Plane.Sight
 
 /-! # From complexes to polygons
 
-The proof of Theorem 1.2 at the end of Section 3. `main_of_K`: if
-Theorem 2.8 holds for all complexes, then every region that is bounded by `h + 1`
-polygons with `n` corners is seen by at most `(n + h) / 3` of these corners. The region need not be
-connected; Theorem 2.8 is applied to each of its components. -/
+`main_of_K` derives the full region statement of Section 12 from the combinatorial Theorem 2.8.
+Theorem 2.8 is applied to each component. When the region is connected, this gives Theorem 1.2,
+whose reduction to Theorem 2.8 is at the end of Section 3. -/
 
 @[expose] public section
 
@@ -109,7 +108,7 @@ theorem main_of_need (hK : Need) : MainStatement := by
 
 end Room
 
-/-- **Theorem 1.2 follows from Theorem 2.8.** -/
+/-- The combinatorial Theorem 2.8 implies the guard bound of Section 12. -/
 theorem main_of_K (hK : ∀ (D V : Type) [DecidableEq D] (r : Rule V) (S : Reg D V), S.OK →
     ∀ d ∈ S.A, S.Kf r d) : MainStatement :=
   Room.main_of_need fun D V _ pt S hS _ _ => by

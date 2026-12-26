@@ -26,8 +26,9 @@ passes below `x` from left to right, -1 if it passes below `x` from right to lef
 Added over the three sides of a counterclockwise triangle it gives 1 inside and 0 outside (`tri_cr`,
 for a point that lies on no line through a side and not straight above or below a corner).
 
-The signed area and triangle crossing lemmas adapt `Rooms/Tile.lean` from Nicholas Amirsoleimani's
-Apache-2.0 formalization of Shermer's conjecture for orthogonal polygons, at revision
+The signed area and triangle crossing material adapts `Rooms/Cutting.lean` and `Rooms/Tile.lean`,
+and `ccw_combo` adapts `Rooms/Limit.lean`, from Nicholas Amirsoleimani's Apache-2.0 formalization
+of Shermer's conjecture for orthogonal polygons at revision
 `ef2b274f337d26cc9b72b147fbf4c7d1db659dc2`. -/
 
 @[expose] public section

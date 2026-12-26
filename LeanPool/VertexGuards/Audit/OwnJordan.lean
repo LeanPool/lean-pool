@@ -17,7 +17,8 @@ contains `x`
 is bounded. `statement_jordan`: version B of the theorem with this second definition of the inside.
 
 In the comments of this file, a set is *in one piece* if it is connected or empty (Mathlib's
-`IsPreconnected`). -/
+`IsPreconnected`). The bounding-box argument draws on `Audit/OwnTheoremB.lean` from the earlier
+orthogonal-polygon formalization credited in `formalization.yaml`. -/
 
 @[expose] public section
 

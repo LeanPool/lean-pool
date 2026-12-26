@@ -25,7 +25,11 @@ crossed edges does not change (`par_const`). Every point of the polygon is a lim
 either parity
 (`touches`). A point with odd parity lies between the corners in both directions (`box`), so
 points far away
-are not inside. -/
+are not inside.
+
+The parity, cyclic traversal, and bounding-box arguments adapt `Audit/OwnPolygon.lean` and
+`Audit/OwnTheoremB.lean` from the earlier orthogonal-polygon work credited in
+`formalization.yaml`. -/
 
 @[expose] public section
 

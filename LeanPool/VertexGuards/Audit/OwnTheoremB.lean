@@ -21,7 +21,10 @@ Nothing is assumed about closure, interior, or boundary. `Room.isRegion` proves 
 set satisfies
 `VertexGuards.IsRegion`. So the hypotheses of `VertexGuards.MainStatement` leave out no polygon
 with holes in this
-sense. The final theorem is used only in `statement_true`. -/
+sense. The final theorem is used only in `statement_true`.
+
+`Room.isRegion` adapts `region_isRegion` from `Audit/OwnTheoremB.lean` in the earlier
+orthogonal-polygon formalization credited in `formalization.yaml`. -/
 
 @[expose] public section
 

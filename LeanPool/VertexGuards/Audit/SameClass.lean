@@ -17,12 +17,13 @@ odd number of them. So every family of `h + 1` pairwise disjoint simple polygons
 one region
 (`exists_unique_region`). Apart from "pairwise disjoint" the hypothesis asks nothing of the
 polygons. In
-particular, polygons may lie side by side, or be nested to any depth, as an island in a hole
-(`island_isRegion` in `Audit/Tests.lean`); then the region is not connected.
+particular, the polygons can lie side by side or be nested to any depth, so the region may be
+disconnected.
 
 The final theorem is not used in this file. It is not proved here that a connected region has one
 outer
-polygon and `h` holes. -/
+polygon and `h` holes. The bounding-box argument draws on `Audit/OwnTheoremB.lean` from the earlier
+orthogonal-polygon formalization credited in `formalization.yaml`. -/
 
 @[expose] public section
 

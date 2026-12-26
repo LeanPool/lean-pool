@@ -27,7 +27,10 @@ given by its number (polygon `k`, corner `i`), so corners are counted.
 `main_of_statement` prove that this version and `VertexGuards.MainStatement` follow from each
 other; the proofs do
 not use that one of them is true. Only `statement_true` uses the final theorem
-`VertexGuards.art_gallery_corner_guards`. -/
+`VertexGuards.art_gallery_corner_guards`.
+
+The distance and topology comparisons adapt `Audit/OwnTheoremA.lean` from the earlier
+orthogonal-polygon formalization credited in `formalization.yaml`. -/
 
 @[expose] public section
 
