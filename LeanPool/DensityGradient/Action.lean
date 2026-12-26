@@ -1,0 +1,144 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joseph Bolle
+-/
+
+module
+
+public import LeanPool.DensityGradient.Basic
+
+/-!
+# Background density coupling, variation and Hessian
+
+Finite lattice sites `Nat`, fields `Nat -> Rat`. Background density
+`rho`, declared coupling `r = kappa * rho` per sector (kappa a
+declared input; calibration fixes kappa at lab density, it is not
+derived). Quadratic action density at a site for perturbation `u`
+with forward difference `Du`:
+`A = (Du)^2 + r(rho)^2 * u^2` up to overall sign conventions.
+First variation in `u` and second variation (Hessian) are computed
+exactly as polynomial identities in the perturbation parameter.
+C19 link: this is the sector readout form; deriving kappa and the
+prepared background from full C19 action remains open (README).
+-/
+
+namespace LeanPool.DensityGradient
+
+public section
+
+/-- Field on lattice sites. -/
+abbrev Field := Nat -> Rat
+
+/-- Forward difference. -/
+@[expose] def D (f : Field) : Field := fun n => f (n+1) - f n
+/-- Multiplication operator by a profile. -/
+@[expose] def mulOp (r : Field) (f : Field) : Field := fun n => r n * f n
+/-- Constant field. -/
+@[expose] def constField (c : Rat) : Field := fun _ => c
+/-- Density-set mass profile, declared coupling kappa. -/
+@[expose] def massProfile (kappa : Rat) (rho : Field) : Field :=
+  fun n => kappa * rho n
+
+theorem D_const (c:Rat) : D (constField c) = constField 0 := by
+  funext n; simp [D, constField] <;> grind
+theorem D_add (f g:Field) : D (fun n => f n + g n) = fun n => D f n + D g n := by
+  funext n; simp [D] <;> grind
+theorem D_smul (s:Rat)(f:Field) : D (fun n => s * f n) = fun n => s * D f n := by
+  funext n; simp [D] <;> grind
+/-- Leibniz rule: the source of the gradient term. -/
+theorem D_mulOp (r f:Field) (n:Nat) :
+    D (mulOp r f) n = r (n+1) * D f n + D r n * f n := by
+  simp [D, mulOp] <;> grind
+theorem D_mulOp' (r f:Field) (n:Nat) :
+    D (mulOp r f) n = r n * D f n + D r n * f (n+1) := by
+  simp [D, mulOp] <;> grind
+/-- Commutator `[D, r] f = (Dr) f` shifted form, exact. -/
+theorem commutator (r f:Field) (n:Nat) :
+    D (mulOp r f) n - r (n+1) * D f n = D r n * f n := by
+  rw [D_mulOp] <;> grind
+theorem commutator_const (c:Rat)(f:Field)(n:Nat) :
+    D (mulOp (constField c) f) n - c * D f n = 0 := by
+  simp [D, mulOp, constField] <;> grind
+theorem massProfile_const (kappa c:Rat) :
+    massProfile kappa (constField c) = constField (kappa*c) := by
+  funext n; simp [massProfile, constField] <;> grind
+theorem D_massProfile (kappa:Rat)(rho:Field) :
+    D (massProfile kappa rho) = fun n => kappa * D rho n := by
+  funext n; simp [D, massProfile] <;> grind
+theorem massProfile_add (kappa:Rat)(rho sigma:Field) :
+    massProfile kappa (fun n => rho n + sigma n)
+      = fun n => massProfile kappa rho n + massProfile kappa sigma n := by
+  funext n; simp [massProfile] <;> grind
+
+/-- Site action density. -/
+@[expose] def siteAction (r u du : Rat) : Rat := du*du + r*r*(u*u)
+/-- First variation: coefficient of epsilon. -/
+theorem siteAction_variation (r u du v dv eps : Rat) :
+    siteAction r (u+eps*v) (du+eps*dv)
+      = siteAction r u du
+        + eps * (2*du*dv + 2*r*r*u*v)
+        + eps*eps * siteAction r v dv := by
+  simp [siteAction] <;> grind
+/-- Hessian: second variation is exactly `2 * siteAction r v dv`,
+independent of base point `u, du` (quadratic action). -/
+theorem siteAction_hessian (r u du v dv eps : Rat) :
+    siteAction r (u+eps*v) (du+eps*dv)
+      + siteAction r (u-eps*v) (du-eps*dv)
+      - 2 * siteAction r u du
+      = 2 * eps*eps * siteAction r v dv := by
+  simp [siteAction] <;> grind
+/-- Variation with respect to density coupling: changing kappa
+changes action through `r^2` only at fixed background. -/
+theorem siteAction_kappa (kappa rho u du eps : Rat) :
+    siteAction ((kappa+eps)*rho) u du
+      = siteAction (kappa*rho) u du
+        + eps * (2*kappa*rho*rho*(u*u))
+        + eps*eps * (rho*rho*(u*u)) := by
+  simp [siteAction] <;> grind
+theorem siteAction_nonneg_of_sq (r u du:Rat)
+    (h1:0 ≤ du*du) (h2:0 ≤ r*r*(u*u)) : 0 ≤ siteAction r u du := by
+  simp [siteAction]; grind
+theorem siteAction_zero_field (r:Rat) : siteAction r 0 0 = 0 := by
+  simp [siteAction] <;> grind
+theorem siteAction_mass_only (r u:Rat) :
+    siteAction r u 0 = r*r*(u*u) := by simp [siteAction] <;> grind
+theorem siteAction_kinetic_only (u du:Rat) :
+    siteAction 0 u du = du*du := by simp [siteAction] <;> grind
+/-- Constant density recovery at action level: r constant gives
+ordinary constant-mass quadratic action. -/
+theorem siteAction_const_recovery (kappa c u du:Rat) :
+    siteAction (massProfile kappa (constField c) 0) u du
+      = du*du + (kappa*c)*(kappa*c)*(u*u) := by
+  simp [siteAction, massProfile, constField] <;> grind
+
+/-- Two-sector readout masses: heavy A and light B declared forms
+from DensitySectors, here as functions of density ratio x. -/
+@[expose] def sectorA (x:Rat) : Rat := (511/1000) * x
+@[expose] def sectorB (x:Rat) : Rat := (1/10000000) * (1 + (1/20)*x)
+theorem sectorA_lab : sectorA 1 = 511/1000 := by simp [sectorA] <;> grind
+theorem sectorB_lab : sectorB 1 = 21/200000000 := by simp [sectorB] <;> grind
+theorem sectorA_pos {x:Rat} (hx:0<x) : 0 < sectorA x := by
+  simp [sectorA] <;> grind
+theorem sectorB_pos {x:Rat} (hx:0≤x) : 0 < sectorB x := by
+  simp [sectorB] <;> grind
+theorem sectorA_linear (x y:Rat) : sectorA (x+y) = sectorA x + sectorA y := by
+  simp [sectorA] <;> grind
+theorem sectorA_smul (s x:Rat) : sectorA (s*x) = s * sectorA x := by
+  simp [sectorA] <;> grind
+/-- Sector gradient: D of sector A profile is kappa_A * D rho,
+kappa_A = 511/1000 exactly. -/
+theorem D_sectorA (rho:Field) :
+    D (fun n => sectorA (rho n)) = fun n => (511/1000) * D rho n := by
+  funext n; simp [D, sectorA] <;> grind
+theorem D_sectorB (rho:Field) :
+    D (fun n => sectorB (rho n)) = fun n => (1/200000000) * D rho n := by
+  funext n; simp [D, sectorB] <;> grind
+/-- Heavy sector gradient dominates light sector gradient by
+factor 102200000/1000 at same density gradient (exact ratio of
+couplings 511/1000 vs 1/200000000). -/
+theorem sector_gradient_ratio :
+    (511/1000 : Rat) = 102200000 * (1/200000000) := by grind
+
+end
+
+end LeanPool.DensityGradient
