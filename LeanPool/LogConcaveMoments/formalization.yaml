@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharp forward moment comparison for centered log-concave laws
+  description: The normalized absolute moments of a centered log-concave density on
+    the real line are log-convex on the nonnegative exponents. The resulting sharp
+    comparison of positive moments has equality exactly for uniform laws on centered
+    intervals. The development proves exponential tail bounds and uses localization
+    to reduce the comparison to truncated exponential densities.
+  authors:
+  - Yoshitsugu Kojima
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60E15
+  - 26D15
+  - 52A40
+sources:
+- title: Sharp forward comparison of moments for centered log-concave laws
+  id: https://github.com/YK-math/log-concave-moments/tree/bc9436889b1ed426db43155a9f9b91dbd92532ab
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+  type: repository
+- title: From simplex slicing to sharp reverse Hölder inequalities
+  authors:
+  - James Melbourne
+  - Michael Roysdon
+  - Colin Tang
+  - Tomasz Tkocz
+  id: arXiv:2505.00944
+  location: https://arxiv.org/abs/2505.00944v2
+  type: paper
+  relationship: background
+  note: Section 3.2 poses forward Hölder comparison and conjectures the centered uniform
+    extremizer for positive exponents. This development proves that case and classifies equality.
+related_formalizations:
+- name: YK-math/log-concave-moments
+  id: https://github.com/YK-math/log-concave-moments/tree/bc9436889b1ed426db43155a9f9b91dbd92532ab
+  relationship: adapts
+  note: 'Source revision recorded on import: bc9436889b1ed426db43155a9f9b91dbd92532ab.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LogConcaveMoments.logConvex_moments
+  - declaration: LogConcaveMoments.forward_holder
+  - declaration: LogConcaveMoments.forward_holder_rv
+automation:
+  methods:
+  - method: agent
+    models:
+    - Astra 6.3
+    tool_setup: Mathematical arguments
+  - method: agent
+    models:
+    - Claude Opus 5.6
+    framework: Claude Code
+    tool_setup: Lean definitions, statements, and proofs
+review:
+  status: machine-checked
+  notes: The upstream provenance and public source are recorded separately.
+prover:
+  name: Lean
+  version: v4.36.0
+dependencies:
+- name: mathlib
+  version: v4.36.0
+- name: TauCeti
+  version: aa3cfad1274c06cff25f2b58848498b3c3f68d0f
