@@ -9,7 +9,7 @@ summary: Formalizes results used in the Lean development of Euler's papers. For 
   by the gcd. Every m ≥ 2 is uniquely n^e with n not a perfect power, and the sum
   of 1/(m − 1) over perfect powers m is 1. Whenever the full reciprocal-power series converges,
   its odd terms sum to (1 − 2^(−m)) times the full sum. The Euler-related results adapt
-  EulerArchivesProofs modules E026, E036, E041, E072 and E798. A nonnegative real number is
+  EulerArchivesProofs modules E026, E036, E041, E072, E445 and E798. A nonnegative real number is
   rational exactly when its digits in a base b ≥ 2 are eventually periodic. For squarefree n,
   every residue a modulo n satisfies a^(k λ(n) + 1) = a, where λ is the Carmichael function.
   For n ≠ 0 the identity with k = 1 characterizes squarefree n. For a Carmichael number n,
@@ -29,6 +29,9 @@ summary: Formalizes results used in the Lean development of Euler's papers. For 
   centraliser. These are subgroups of the group of field-valued points.
   A complete flag and a translate of the standard flag have opposite stabilisers exactly
   when their complementary steps intersect trivially.
+  Over a finite field F, every form a x² + b y² + c z² with nonzero coefficients has a zero
+  with x, y and z all nonzero exactly when F does not have 2, 3 or 5 elements. This corrects
+  and extends a theorem of Euler (E445).
 branch: number theory
 entry_module: LeanPool.NumberTheoryToolkit
 authors:
@@ -64,6 +67,7 @@ main_declarations:
 - IsPrimitiveRoot.det_pow_mul_ne_zero
 - Matrix.GeneralLinearGroup.inf_coordinateFlag_eq_bot_iff_prime
 - Matrix.GeneralLinearGroup.areOppositeBorels_of_cyclicTorus_le_iff_prime
+- FiniteField.forall_exists_ne_zero_sum_mul_sq_eq_zero_iff
 main_results:
 - declaration: ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul
   informal: For 0 < d and 2 ≤ k, k σ(d) < σ(dk), where σ is the sum of divisors.
@@ -199,6 +203,14 @@ main_results:
     The explicit matrix model for type A in
     [hexagon:2612.01515v1](https://hexagonmath.org/pdf/2612.01515v1), Theorem A and Proposition 2.2.
     The problem originates in Grothendieck's letter to Kostant of 22 October 1969.
+- declaration: FiniteField.forall_exists_ne_zero_sum_mul_sq_eq_zero_iff
+  informal: Let F be a finite field. For all nonzero a, b, c in F the equation
+    a x² + b y² + c z² = 0 has a solution with x, y and z all nonzero, if and only if F does
+    not have 2, 3 or 5 elements.
+  source_ref: >-
+    L. Euler, [E445](https://scholarlycommons.pacific.edu/euler-works/445/), §12, Theorem VI.
+    The prime-field statement excludes 2, 3 and 5 in the
+    [pinned EulerArchivesProofs correction](https://github.com/Commutator-IO/EulerArchivesProofs/blob/bebdd1e22a71bbd773d4b13f206de847f88a66ec/Euler/NumberTheory/E445.lean).
 tags:
 - divisor-sums
 - legendre-symbol
@@ -209,6 +221,7 @@ msc:
 - 11A25
 - 11A15
 - 11A07
+- 11E04
 - 11N25
 - 11M06
 - 40A05

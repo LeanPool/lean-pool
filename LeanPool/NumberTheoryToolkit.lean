@@ -7,6 +7,7 @@ module
 
 public import LeanPool.NumberTheoryToolkit.ChebotarevFourierMinors
 public import LeanPool.NumberTheoryToolkit.ChineseRemainderSolvable
+public import LeanPool.NumberTheoryToolkit.DiagonalTernaryForms
 public import LeanPool.NumberTheoryToolkit.LegendreSymbolThree
 public import LeanPool.NumberTheoryToolkit.MinpolyTwoCos
 public import LeanPool.NumberTheoryToolkit.OddReciprocalPowers
@@ -38,9 +39,10 @@ Main declarations: `ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul`,
   `Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt`, `ZMod.natCard_sq_eq_one_of_odd`,
   `ZMod.natCard_isIdempotentElem_of_odd`, `IsPrimitiveRoot.det_pow_mul_ne_zero`,
   `Matrix.GeneralLinearGroup.inf_coordinateFlag_eq_bot_iff_prime`,
-  `Matrix.GeneralLinearGroup.areOppositeBorels_of_cyclicTorus_le_iff_prime`
+  `Matrix.GeneralLinearGroup.areOppositeBorels_of_cyclicTorus_le_iff_prime`,
+  `FiniteField.forall_exists_ne_zero_sum_mul_sq_eq_zero_iff`
 Tags: divisor-sums, legendre-symbol, chinese-remainder-theorem, perfect-powers, euler-products
-MSC: 11A25, 11A15, 11A07, 11N25, 11M06, 40A05, 11A63, 11A51, 11R18, 11T24, 20G15
+MSC: 11A25, 11A15, 11A07, 11E04, 11N25, 11M06, 40A05, 11A63, 11A51, 11R18, 11T24, 20G15
 -/
 
 /-!
@@ -74,4 +76,8 @@ Chebotarev's theorem follows Frenkel's proof (arXiv:math/0312398). It and its ap
 Borel subgroups through tori in apposition adapt GrothendieckArchivesProofs (Kostant's question
 as transmitted by Grothendieck, folder 123; hexagon:2612.01515, AI-produced and checked by no
 person), generalised from `ℂ` to algebraically closed fields of characteristic zero.
+
+The theorem on diagonal ternary forms adapts the EulerArchivesProofs module `E445` on the prime
+fields to all finite fields, with a new argument in characteristic two. It starts from Mathlib's
+`FiniteField.exists_root_sum_quadratic`.
 -/
