@@ -85,9 +85,9 @@ theorem chain_landau_eq_floor_iff (n : Nat) (rc rho coupling : Rat)
     refine ⟨field 0, landau_minimizer_iff.mp (sub_eq_zero.mp initial), ?_⟩
     intro i
     exact Fin.induction rfl (fun j previous => (adjacent j).trans previous) i
-  · rintro ⟨a, root, constant⟩
+  · rintro ⟨a, root, same⟩
     unfold chainLandauEnergy chainLandauFloor
-    simp [constant, landau_minimizer_iff.mpr root]
+    simp [same, landau_minimizer_iff.mpr root]
 
 /-- If the rational on-site bound is attainable, the chain's global minimizers
 at fixed control are precisely the constant on-site minimizers. -/
