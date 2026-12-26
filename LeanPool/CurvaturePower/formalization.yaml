@@ -14,9 +14,10 @@ project:
     the same ends and end tangents, E_m is as great as one likes, and a curve without inflexion is
     not a local maximum even for the C² distance. For −1 < m < 0 Euler's curve is the unique
     maximum among the graphs without inflexion with its end tangents, but for −1/2 < m < 0 there
-    is no upper bound once inflexions are allowed. For m > 0 it is the unique minimum among the
-    graphs whose second derivative keeps its sign. The rectangular elastica dx = y² dy/√(c⁴ − y⁴)
-    gives E_(−2) = 4(b − a)/c², its least value. In the results on minima and maxima only the
+    is no upper bound once inflexions are allowed. For m > 0 it is the unique minimum among
+    graphs whose second derivative is everywhere nonzero and has the same sign as the
+    extremal's. The rectangular elastica dx = y² dy/√(c⁴ − y⁴) gives E_(−2) = 4(b − a)/c²,
+    its least value. In the results on minima and maxima only the
     abscissae of the ends and the slopes there are given, not the ordinates; the equation with a
     second constant, which fixed ends need, is not treated.
   authors:

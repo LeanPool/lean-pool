@@ -23,7 +23,8 @@ open Real MeasureTheory Set
 
 variable {a b : ℝ}
 
-/-- The least value of `∫ rᵐ ds` over an interval of length `l` between the slopes `p₀`, `p₁`. -/
+/-- The endpoint formula for `∫ rᵐ ds` over length `l` with slopes `p₀`, `p₁`.
+It is a lower bound for all graphs when `m < -1`. -/
 noncomputable def leastEnergy (m l p₀ p₁ : ℝ) : ℝ :=
   l ^ (m + 1) * |slopeMap m p₁ - slopeMap m p₀| ^ (-m)
 
@@ -62,7 +63,7 @@ theorem IsExtremal.energy_eq_leastEnergy (hab : a < b) {m A : ℝ} (hm : m ≠ 0
     inv_rpow hA.le, rpow_neg hA.le, inv_inv, ← mul_assoc, ← rpow_add hl,
     show m + 1 + -m = 1 by ring, rpow_one, mul_comm]
 
-/-- The least value is attained, with any slopes at the ends. -/
+/-- For negative `m`, the endpoint formula is attained with any slopes at the ends. -/
 theorem exists_energy_eq_leastEnergy (hab : a < b) {m : ℝ} (hm : m < 0) (y₀ p₀ p₁ : ℝ) :
     ∃ γ : Curve a b, γ.y a = y₀ ∧ γ.p a = p₀ ∧ γ.p b = p₁ ∧
       energy m γ = leastEnergy m (b - a) p₀ p₁ := by

@@ -39,11 +39,13 @@ which in general excludes the straight line.
 
 # The proof
 
-With `u = slopeMap m y'` one has `rᵐ ds = |u'|^(-m) dx`, and the end tangents fix the mean of `u'`.
-Euler's curves are those on which `u'` is constant. By Bernoulli's inequality for the power `-m`,
-which is convex for `m < -1` and `m > 0` and concave for `-1 < m < 0`, they are minima in the first
-two cases and maxima in the third. That there is no maximum for `m < -1` is seen by adding a wave
-of small amplitude and high frequency.
+For `m ≠ 0`, with `u = slopeMap m y'`, the energy density is `|u'|^(-m)`. The end tangents fix
+the mean of `u'`, and Euler's curves are those on which `u'` is constant. Bernoulli's inequality
+gives a minimum for `m < -1`. For `m > 0` it gives a minimum among competitors whose second
+derivative is everywhere nonzero and has the same sign as the extremal's. For `-1 < m < 0` it
+gives a maximum among competitors whose second derivative has the same weak sign as the
+extremal's, allowing zero. A wave of small amplitude and high frequency shows there is no
+maximum for `m < -1`.
 
 # Sources
 

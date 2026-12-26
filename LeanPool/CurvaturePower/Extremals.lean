@@ -264,7 +264,7 @@ theorem exists_isExtremal (hab : a < b) (m y₀ : ℝ) {p₀ p₁ : ℝ} (hp : p
     ∃ (γ : Curve a b) (A : ℝ), IsExtremal m A γ ∧ γ.y a = y₀ ∧ γ.p a = p₀ ∧ γ.p b = p₁ := by
   have hL := (sub_pos.2 hab).ne'
   set k := (slopeMap m p₁ - slopeMap m p₀) / (b - a) with hk
-  have hk0 : k ≠ 0 := div_ne_zero 
+  have hk0 : k ≠ 0 := div_ne_zero
     (sub_ne_zero.2 fun e ↦ hp ((strictMono_slopeMap m).injective e).symm) hL
   let u : ℝ → ℝ := fun x ↦ slopeMap m p₀ + k * (x - a)
   have hu (x : ℝ) : HasDerivAt u k x := by
