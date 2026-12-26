@@ -236,31 +236,19 @@ theorem of_integrable (hf : Integrable f μ) : IsStepKernelLimit μ f := by
 
 end IsStepKernelLimit
 
-/-- **Symmetric step kernels.** A bounded symmetric kernel is a limit in `L¹` of symmetric step
-kernels that vanish on the diagonal cells and have the same `L²` norm. -/
-theorem exists_symm_step_kernel {ρ : Measure X} [IsFiniteMeasure ρ]
+/-- Approximate a bounded symmetric kernel before normalizing its squared integral. -/
+theorem exists_bounded_symm_step_kernel {ρ : Measure X} [IsFiniteMeasure ρ]
     (hsmall : ∀ η : ℝ, 0 < η → ∃ (m : ℕ) (κ : X → Fin m), Measurable κ ∧
       ∀ i, ρ.real (κ ⁻¹' {i}) ≤ η)
     {f : X × X → ℝ} (mf : Measurable f) (hs : ∀ x y, f (x, y) = f (y, x)) {M : ℝ} (hM0 : 0 ≤ M)
-    (hM : ∀ p, |f p| ≤ M) {v : ℝ} (hv : 0 < v) (h2 : ∫ p, f p ^ 2 ∂(ρ.prod ρ) = v) {δ : ℝ}
-    (hδ : 0 < δ) :
+    (hM : ∀ p, |f p| ≤ M) {δ : ℝ} (hδ : 0 < δ) :
     ∃ (n : ℕ) (π : X → Fin n) (A : Fin n → Fin n → ℝ), Measurable π ∧ (∀ a b, A a b = A b a) ∧
-      (∀ a, A a a = 0) ∧ (∀ a b, |A a b| ≤ 2 * M) ∧
-      ∫ p, A (π p.1) (π p.2) ^ 2 ∂(ρ.prod ρ) = v ∧
+      (∀ a, A a a = 0) ∧ (∀ a b, |A a b| ≤ M) ∧
       ∫ p, |f p - A (π p.1) (π p.2)| ∂(ρ.prod ρ) ≤ δ := by
   set r := ρ.real univ with hr
   have hr0 : 0 ≤ r := measureReal_nonneg
-  set c := (1 + M * r) * (1 + 2 / v * M ^ 2 * 2 * r ^ 2) with hc
-  have hc0 : 0 < c := by positivity
-  obtain ⟨η, hη, hη1, hη2⟩ : ∃ η : ℝ, 0 < η ∧ c * η ≤ δ ∧ 2 * M * ((1 + M * r) * η) ≤ v / 2 := by
-    refine ⟨min (δ / c) (v / 2 / (2 * M * (1 + M * r) + 1)), by positivity, ?_, ?_⟩
-    · calc _ ≤ c * (δ / c) := by gcongr; exact min_le_left _ _
-        _ = δ := mul_div_cancel₀ _ hc0.ne'
-    · have h0 : 0 < 2 * M * (1 + M * r) + 1 := by positivity
-      calc _ = 2 * M * (1 + M * r) * min (δ / c) (v / 2 / (2 * M * (1 + M * r) + 1)) := by ring
-        _ ≤ (2 * M * (1 + M * r) + 1) * (v / 2 / (2 * M * (1 + M * r) + 1)) :=
-          mul_le_mul (le_add_of_nonneg_right zero_le_one) (min_le_right _ _) (by positivity) h0.le
-        _ = v / 2 := mul_div_cancel₀ _ h0.ne'
+  let η := δ / (1 + M * r)
+  have hη : 0 < η := by positivity
   have iB : ∀ {g : X × X → ℝ} {B : ℝ}, Measurable g → (∀ p, |g p| ≤ B) →
       Integrable g (ρ.prod ρ) := fun mg hB => .of_bound mg.aestronglyMeasurable _ (.of_forall hB)
   have if' := iB mf hM
@@ -361,72 +349,110 @@ theorem exists_symm_step_kernel {ρ : Measure X} [IsFiniteMeasure ρ]
         integral_div, integral_add ik i6, integral_indicator_const _ mD,
         integral_prod_swap (fun p => |f p - k p|), smul_eq_mul]
       nlinarith
-  -- the normalisation
-  set d := ∫ p, |f p - k' p| ∂(ρ.prod ρ) with hd
-  have hd0 : 0 ≤ d := integral_nonneg fun p => abs_nonneg _
-  set V := ∫ p, k' p ^ 2 ∂(ρ.prod ρ) with hV
-  have sqB : ∀ {g : X × X → ℝ}, Measurable g → (∀ p, |g p| ≤ M) →
-      Integrable (fun p => g p ^ 2) (ρ.prod ρ) := fun mg hg =>
+  refine ⟨n * m, π', A', hπ', fun a b => ?_, fun a => by simp [A'], hA', ?_⟩
+  · simp only [A', B, eq_comm (a := (e.symm a).2)]
+    split_ifs
+    · rfl
+    · ring
+  · exact hdist.trans_eq (mul_div_cancel₀ _ (by positivity))
+
+/-- Rescale a bounded approximation to recover the squared integral of the original function. -/
+theorem exists_sq_integral_normalization {μ : Measure X} [IsFiniteMeasure μ]
+    {f k : X → ℝ} (mf : Measurable f) (mk : Measurable k) {M : ℝ} (hM0 : 0 ≤ M)
+    (hf : ∀ p, |f p| ≤ M) (hk : ∀ p, |k p| ≤ M) {v : ℝ} (hv : 0 < v)
+    (h2 : ∫ p, f p ^ 2 ∂μ = v) {d : ℝ} (hd : ∫ p, |f p - k p| ∂μ ≤ d)
+    (hdv : 2 * M * d ≤ v / 2) :
+    ∃ s : ℝ, 0 ≤ s ∧ s ≤ 2 ∧ |s - 1| ≤ 4 * M / v * d ∧
+      (∫ p, (s * k p) ^ 2 ∂μ) = v ∧
+      ∫ p, |f p - s * k p| ∂μ ≤ (1 + 4 * M ^ 2 * μ.real univ / v) * d := by
+  have iB : ∀ {g : X → ℝ} {B : ℝ}, Measurable g → (∀ p, |g p| ≤ B) → Integrable g μ :=
+    fun mg hB => .of_bound mg.aestronglyMeasurable _ (.of_forall hB)
+  have iD : Integrable (fun p => |f p - k p|) μ := ((iB mf hf).sub (iB mk hk)).abs
+  have hd0 : 0 ≤ d := (integral_nonneg fun p => abs_nonneg (f p - k p)).trans hd
+  set V := ∫ p, k p ^ 2 ∂μ with hV
+  have sqB : ∀ {g : X → ℝ}, Measurable g → (∀ p, |g p| ≤ M) →
+      Integrable (fun p => g p ^ 2) μ := fun mg hg =>
     iB (mg.pow_const 2) (B := M ^ 2) fun p => by
-      rw [abs_pow]; exact pow_le_pow_left₀ (abs_nonneg _) (hg p) 2
+      rw [abs_pow]
+      exact pow_le_pow_left₀ (abs_nonneg _) (hg p) 2
   have hVv : |v - V| ≤ 2 * M * d := by
-    rw [← h2, hV, ← integral_sub (sqB mf hM) (sqB mk' hk'), ← Real.norm_eq_abs, hd,
-      ← integral_const_mul]
-    refine norm_integral_le_of_norm_le ((if'.sub (iB mk' hk')).abs.const_mul _)
-      (.of_forall fun p => ?_)
-    rw [Real.norm_eq_abs, sq_sub_sq, abs_mul]
-    exact mul_le_mul_of_nonneg_right ((abs_add_le _ _).trans (by linarith [hM p, hk' p]))
-      (abs_nonneg _)
-  have hV2 : v / 2 ≤ V := by
-    have h3 : 2 * M * d ≤ v / 2 := (by gcongr : _ ≤ 2 * M * ((1 + M * r) * η)).trans hη2
-    linarith [(abs_le.1 hVv).2]
+    rw [← h2, hV, ← integral_sub (sqB mf hf) (sqB mk hk), ← Real.norm_eq_abs]
+    refine (norm_integral_le_of_norm_le (iD.const_mul (2 * M)) (.of_forall fun p => ?_)).trans ?_
+    · rw [Real.norm_eq_abs, sq_sub_sq, abs_mul]
+      exact mul_le_mul_of_nonneg_right ((abs_add_le _ _).trans (by linarith [hf p, hk p]))
+        (abs_nonneg _)
+    · rw [integral_const_mul]
+      gcongr
+  have hV2 : v / 2 ≤ V := by linarith [(abs_le.1 hVv).2]
   have hV0 : 0 < V := by linarith
-  set s := √(v / V) with hs'
+  set s := √(v / V)
   have hs0 : 0 ≤ s := Real.sqrt_nonneg _
   have hsq : s ^ 2 = v / V := Real.sq_sqrt (by positivity)
   have hs2 : s ≤ 2 := by
     refine Real.sqrt_le_iff.2 ⟨two_pos.le, ?_⟩
     rw [div_le_iff₀ hV0]
     linarith
-  have hs1 : |s - 1| ≤ 2 / v * (2 * M * d) := by
-    have h3 : |s - 1| ≤ |s ^ 2 - 1| := by
+  have hs1 : |s - 1| ≤ 4 * M / v * d := by
+    have h : |s - 1| ≤ |s ^ 2 - 1| := by
       rw [show s ^ 2 - 1 = (s - 1) * (s + 1) by ring, abs_mul]
       refine le_mul_of_one_le_right (abs_nonneg _) ?_
       rw [abs_of_nonneg (by linarith)]
       linarith
-    refine h3.trans ?_
-    rw [hsq, div_sub_one hV0.ne', abs_div, abs_of_pos hV0, div_le_iff₀ hV0]
-    calc _ ≤ 2 * M * d := hVv
-      _ = 2 / v * (2 * M * d) * (v / 2) := by field_simp
-      _ ≤ _ := by gcongr
-  refine ⟨n * m, π', fun a b => s * A' a b, hπ', fun a b => ?_, fun a => by simp [A'],
-    fun a b => ?_, ?_, ?_⟩
-  · simp only [A', B, eq_comm (a := (e.symm a).2)]
-    split_ifs
-    · rfl
-    · ring
-  · rw [abs_mul, abs_of_nonneg hs0]
-    exact mul_le_mul hs2 (hA' a b) (abs_nonneg _) two_pos.le
+    refine h.trans ?_
+    rw [hsq, div_sub_one hV0.ne', abs_div, abs_of_pos hV0]
+    calc |v - V| / V ≤ 2 * M * d / (v / 2) := by gcongr
+      _ = _ := by ring
+  refine ⟨s, hs0, hs2, hs1, ?_, ?_⟩
   · simp only [mul_pow]
     rw [integral_const_mul, hsq]
     exact div_mul_cancel₀ _ hV0.ne'
-  · have i3 : Integrable (fun p => |f p - k' p| + |s - 1| * M) (ρ.prod ρ) :=
-      (if'.sub (iB mk' hk')).abs.add (integrable_const _)
-    refine (integral_mono (if'.sub ((iB mk' hk').const_mul s)).abs i3 fun p => ?_).trans ?_
-    · change |f p - s * k' p| ≤ |f p - k' p| + |s - 1| * M
-      rw [show f p - s * k' p = (f p - k' p) - (s - 1) * k' p by ring]
+  · have i3 : Integrable (fun p => |f p - k p| + |s - 1| * M) μ :=
+      iD.add (integrable_const _)
+    refine (integral_mono ((iB mf hf).sub ((iB mk hk).const_mul s)).abs i3 fun p => ?_).trans ?_
+    · change |f p - s * k p| ≤ _
+      rw [show f p - s * k p = (f p - k p) - (s - 1) * k p by ring]
       refine (abs_sub _ _).trans (add_le_add le_rfl ?_)
       rw [abs_mul]
-      exact mul_le_mul_of_nonneg_left (hk' p) (abs_nonneg _)
-    · have i5 : Integrable (fun p => |f p - k' p|) (ρ.prod ρ) := (if'.sub (iB mk' hk')).abs
-      rw [integral_add i5 (integrable_const _), integral_const, smul_eq_mul]
-      have h4 : (ρ.prod ρ).real univ = r ^ 2 := by
-        rw [← univ_prod_univ, measureReal_prod_prod, sq]
-      rw [h4]
-      calc _ ≤ d + r ^ 2 * (2 / v * (2 * M * d) * M) := by gcongr
-        _ = (1 + 2 / v * M ^ 2 * 2 * r ^ 2) * d := by ring
-        _ ≤ (1 + 2 / v * M ^ 2 * 2 * r ^ 2) * ((1 + M * r) * η) := by gcongr
-        _ = c * η := by rw [hc]; ring
-        _ ≤ δ := hη1
+      exact mul_le_mul_of_nonneg_left (hk p) (abs_nonneg _)
+    · rw [integral_add iD (integrable_const _), integral_const, smul_eq_mul]
+      have hR : 0 ≤ μ.real univ := measureReal_nonneg
+      calc _ ≤ d + μ.real univ * (4 * M / v * d * M) := by gcongr
+        _ = _ := by ring
+
+/-- **Symmetric step kernels.** A bounded symmetric kernel is a limit in `L¹` of symmetric step
+kernels that vanish on the diagonal cells and have the same `L²` norm. -/
+theorem exists_symm_step_kernel {ρ : Measure X} [IsFiniteMeasure ρ]
+    (hsmall : ∀ η : ℝ, 0 < η → ∃ (m : ℕ) (κ : X → Fin m), Measurable κ ∧
+      ∀ i, ρ.real (κ ⁻¹' {i}) ≤ η)
+    {f : X × X → ℝ} (mf : Measurable f) (hs : ∀ x y, f (x, y) = f (y, x)) {M : ℝ} (hM0 : 0 ≤ M)
+    (hM : ∀ p, |f p| ≤ M) {v : ℝ} (hv : 0 < v) (h2 : ∫ p, f p ^ 2 ∂(ρ.prod ρ) = v) {δ : ℝ}
+    (hδ : 0 < δ) :
+    ∃ (n : ℕ) (π : X → Fin n) (A : Fin n → Fin n → ℝ), Measurable π ∧ (∀ a b, A a b = A b a) ∧
+      (∀ a, A a a = 0) ∧ (∀ a b, |A a b| ≤ 2 * M) ∧
+      ∫ p, A (π p.1) (π p.2) ^ 2 ∂(ρ.prod ρ) = v ∧
+      ∫ p, |f p - A (π p.1) (π p.2)| ∂(ρ.prod ρ) ≤ δ := by
+  let c := 1 + 4 * M ^ 2 * (ρ.prod ρ).real univ / v
+  have hc : 0 < c := by positivity
+  let d := min (δ / c) (v / 2 / (2 * M + 1))
+  have hd : 0 < d := by positivity
+  have hdδ : c * d ≤ δ := by
+    calc c * d ≤ c * (δ / c) := mul_le_mul_of_nonneg_left (min_le_left _ _) hc.le
+      _ = δ := mul_div_cancel₀ _ hc.ne'
+  have hdv : 2 * M * d ≤ v / 2 := by
+    have h : 0 < 2 * M + 1 := by positivity
+    calc 2 * M * d ≤ (2 * M + 1) * (v / 2 / (2 * M + 1)) :=
+          mul_le_mul (le_add_of_nonneg_right zero_le_one) (min_le_right _ _) hd.le h.le
+      _ = v / 2 := mul_div_cancel₀ _ h.ne'
+  obtain ⟨n, π, A, hπ, hsymm, hdiag, hA, hD⟩ :=
+    exists_bounded_symm_step_kernel hsmall mf hs hM0 hM hd
+  have mk : Measurable (fun p : X × X => A (π p.1) (π p.2)) :=
+    IsStepKernel.measurable ⟨n, π, A, hπ, fun _ => rfl⟩
+  obtain ⟨s, hs0, hs2, -, hnorm, hdist⟩ :=
+    exists_sq_integral_normalization mf mk hM0 hM (fun p => hA (π p.1) (π p.2)) hv h2 hD hdv
+  refine ⟨n, π, fun a b => s * A a b, hπ, fun a b => congrArg (s * ·) (hsymm a b),
+    fun a => by simpa only [mul_zero] using congrArg (s * ·) (hdiag a),
+    fun a b => ?_, hnorm, hdist.trans hdδ⟩
+  rw [abs_mul, abs_of_nonneg hs0]
+  exact mul_le_mul hs2 (hA a b) (abs_nonneg _) two_pos.le
 
 end MeasureTheory
