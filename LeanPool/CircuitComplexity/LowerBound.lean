@@ -8,7 +8,9 @@ module
 public import LeanPool.CircuitComplexity.EssentialInput
 public import LeanPool.CircuitComplexity.Internal.LowerBound
 
-import Mathlib.Data.Finset.Attr
+import Aesop.Frontend
+import Aesop.Frontend.Basic
+import Mathlib.Init
 import Mathlib.Tactic.Bound.Init
 import Mathlib.Tactic.Finiteness.Attr
 import Mathlib.Tactic.SetLike
