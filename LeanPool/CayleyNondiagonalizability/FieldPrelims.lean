@@ -52,10 +52,8 @@ lemma card_pos_rat {F : Type*} [Fintype F] (hq : Fintype.card F % 4 = 3) :
   have h3 : 3 ≤ Fintype.card F := card_ge_three hq
   exact_mod_cast (by omega : 0 < Fintype.card F)
 
-lemma card_add_one_ne_zero_rat {F : Type*} [Fintype F] (hq : Fintype.card F % 4 = 3) :
-    (Fintype.card F : ℚ) + 1 ≠ 0 := by
-  have hpos := card_pos_rat hq
-  linarith
+lemma card_add_one_ne_zero_rat {F : Type*} [Fintype F] :
+    (Fintype.card F : ℚ) + 1 ≠ 0 := by positivity
 
 lemma card_sub_one_ne_zero_rat {F : Type*} [Fintype F] (hq : Fintype.card F % 4 = 3) :
     (Fintype.card F : ℚ) - 1 ≠ 0 := by

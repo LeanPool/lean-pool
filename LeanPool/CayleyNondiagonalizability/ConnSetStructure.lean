@@ -283,6 +283,23 @@ lemma connSet_conj (g u v : PSL2 F) :
 def branches (F : Type*) [Field F] [DecidableEq F] : List (ℤ × ℤ) :=
   if (3 : F) = 0 then [(1, -1)] else [(1, -1), (1, 2), (-2, -1)]
 
+omit [Fintype F] in
+lemma mem_branches_cases {α β : ℤ} (hab : (α, β) ∈ branches F) :
+    (α = 1 ∧ β = -1) ∨ (α = 1 ∧ β = 2) ∨ (α = -2 ∧ β = -1) := by
+  unfold branches at hab
+  split_ifs at hab
+  · exact Or.inl (by simpa using hab)
+  · simpa using hab
+
+omit [Fintype F] in
+lemma branch_exponents_distinct {α β : ℤ} (hab : (α, β) ∈ branches F) (h2 : (2 : F) ≠ 0) :
+    (α : F) ≠ 0 ∧ (β : F) ≠ 0 ∧ (α : F) ≠ (β : F) := by
+  rcases mem_branches_cases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> push_cast
+  · exact ⟨one_ne_zero, neg_ne_zero.mpr one_ne_zero, fun h => h2 (by linear_combination h)⟩
+  · exact ⟨one_ne_zero, h2, fun h => one_ne_zero (by linear_combination -h)⟩
+  · exact ⟨neg_ne_zero.mpr h2, neg_ne_zero.mpr one_ne_zero,
+      fun h => one_ne_zero (by linear_combination -h)⟩
+
 /-- Number of distinct branches of the connection set in the given characteristic. -/
 def branchCount (F : Type*) [Field F] [DecidableEq F] : ℕ :=
   (branches F).length

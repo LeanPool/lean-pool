@@ -314,21 +314,14 @@ lemma orbIdx_BInf {g : PSL2 F} (hg : pslPerm F g none = none) (p : PG1 F × PG1 
   rcases (mem_BInf_iff g).mp hg with ⟨a, b, rfl⟩
   exact orbIdx_bElem a b p
 
-/-- Sum over `PG₁(q)²` of any function depending only on the 6 `B_∞`-orbits. -/
-lemma sum_orbIdx (hq : Fintype.card F % 4 = 3) (c : Fin 6 → ℚ) :
-    ∑ p : PG1 F × PG1 F, c (orbIdx p) =
-      c 0 + (Fintype.card F : ℚ) * c 1 + (Fintype.card F : ℚ) * c 2 +
-        (Fintype.card F : ℚ) * c 3 +
-        ((Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1) / 2) * c 4 +
-        ((Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1) / 2) * c 5 := by
-  rw [Fintype.sum_prod_type, Fintype.sum_option]
-  have hnone : ∑ Q : PG1 F, c (orbIdx (none, Q)) = c 0 + (Fintype.card F : ℚ) * c 1 := by
-    rw [Fintype.sum_option]
-    simp [orbIdx]
-  have hsome : ∀ x : F, ∑ Q : PG1 F, c (orbIdx (some x, Q)) =
+lemma sum_row_comp_orbIdx (hq : Fintype.card F % 4 = 3) (c : Fin 6 → ℚ) :
+    (∑ Q : PG1 F, c (orbIdx (none, Q)) = c 0 + (Fintype.card F : ℚ) * c 1) ∧
+    (∀ x : F, ∑ Q : PG1 F, c (orbIdx (some x, Q)) =
       c 2 + c 3 + (((Fintype.card F : ℚ) - 1) / 2) * c 4 +
-        (((Fintype.card F : ℚ) - 1) / 2) * c 5 := by
-    intro x
+        (((Fintype.card F : ℚ) - 1) / 2) * c 5) := by
+  constructor
+  · rw [Fintype.sum_option]; simp [orbIdx]
+  · intro x
     rw [Fintype.sum_option]
     have hshift : ∑ y : F, c (orbIdx (some x, some y)) =
         ∑ d : F, c (if d = 0 then 3 else if IsSquare d then 4 else 5) := by
@@ -339,21 +332,21 @@ lemma sum_orbIdx (hq : Fintype.card F % 4 = 3) (c : Fin 6 → ℚ) :
       · simp [hd]
       · have hxne : x ≠ x + d := fun h => hd (by linear_combination -h)
         simp [hd, hxne]
-    rw [hshift]
-    have h0 : ∑ d : F, c (if d = 0 then 3 else if IsSquare d then 4 else 5) =
-        c 3 + ∑ d ∈ Finset.univ.erase (0 : F), (if IsSquare d then c 4 else c 5) := by
-      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : F))]
-      simp only [↓reduceIte, add_right_inj]
-      refine Finset.sum_congr rfl fun d hd => ?_
-      have hd0 : d ≠ 0 := (Finset.mem_erase.mp hd).1
-      simp only [hd0, ↓reduceIte]
-      split_ifs <;> rfl
-    rw [h0]
-    have hsplit : ∑ d ∈ Finset.univ.erase (0 : F), (if IsSquare d then c 4 else c 5) =
+    rw [hshift, ← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : F))]
+    simp only [↓reduceIte]
+    have hsplit : ∑ d ∈ Finset.univ.erase (0 : F),
+          c (if d = 0 then 3 else if IsSquare d then 4 else 5) =
         ((Finset.univ.filter (fun d : F => d ≠ 0 ∧ IsSquare d)).card : ℚ) * c 4 +
         ((Finset.univ.filter (fun d : F => d ≠ 0 ∧ ¬ IsSquare d)).card : ℚ) * c 5 := by
       classical
-      rw [Finset.sum_ite]
+      have hcongr : ∑ d ∈ Finset.univ.erase (0 : F),
+            c (if d = 0 then 3 else if IsSquare d then 4 else 5) =
+          ∑ d ∈ Finset.univ.erase (0 : F), if IsSquare d then c 4 else c 5 := by
+        refine Finset.sum_congr rfl fun d hd => ?_
+        have hd0 : d ≠ 0 := (Finset.mem_erase.mp hd).1
+        simp only [hd0, ↓reduceIte]
+        split_ifs <;> rfl
+      rw [hcongr, Finset.sum_ite]
       simp only [Finset.sum_const, nsmul_eq_mul]
       have hS : (Finset.univ.erase (0 : F)).filter (fun d : F => IsSquare d) =
           Finset.univ.filter (fun d : F => d ≠ 0 ∧ IsSquare d) := by
@@ -365,8 +358,16 @@ lemma sum_orbIdx (hq : Fintype.card F % 4 = 3) (c : Fin 6 → ℚ) :
     rw [hsplit, card_isSquare_nz_rat hq, card_not_isSquare_nz_rat hq]
     simp only [orbIdx]
     ring
-  rw [hnone]
-  simp_rw [hsome, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+
+/-- Sum over `PG₁(q)²` of any function depending only on the 6 `B_∞`-orbits. -/
+lemma sum_orbIdx (hq : Fintype.card F % 4 = 3) (c : Fin 6 → ℚ) :
+    ∑ p : PG1 F × PG1 F, c (orbIdx p) =
+      c 0 + (Fintype.card F : ℚ) * c 1 + (Fintype.card F : ℚ) * c 2 +
+        (Fintype.card F : ℚ) * c 3 +
+        ((Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1) / 2) * c 4 +
+        ((Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1) / 2) * c 5 := by
+  rw [Fintype.sum_prod_type, Fintype.sum_option, (sum_row_comp_orbIdx hq c).1]
+  simp_rw [(sum_row_comp_orbIdx hq c).2, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   ring
 
 /-- Every `B_∞`-invariant function on `PG₁(q)²` is constant on the 6 orbits. -/
@@ -545,53 +546,8 @@ lemma InM_uDiag : InM (uDiag F) := by
   refine ⟨fun Q => ?_, hrow⟩
   simpa only [uDiag_eq_ite, eq_comm] using hrow Q
 
-lemma sum_row_comp_orbIdx (hq : Fintype.card F % 4 = 3) (c : Fin 6 → ℚ) :
-    (∑ Q : PG1 F, c (orbIdx (none, Q)) = c 0 + (Fintype.card F : ℚ) * c 1) ∧
-    (∀ x : F, ∑ Q : PG1 F, c (orbIdx (some x, Q)) =
-      c 2 + c 3 + (((Fintype.card F : ℚ) - 1) / 2) * c 4 +
-        (((Fintype.card F : ℚ) - 1) / 2) * c 5) := by
-  constructor
-  · rw [Fintype.sum_option]; simp [orbIdx]
-  · intro x
-    rw [Fintype.sum_option]
-    have hshift : ∑ y : F, c (orbIdx (some x, some y)) =
-        ∑ d : F, c (if d = 0 then 3 else if IsSquare d then 4 else 5) := by
-      refine (Equiv.sum_comp (Equiv.addLeft x) (fun y => c (orbIdx (some x, some y)))).symm.trans ?_
-      refine Finset.sum_congr rfl fun d _ => ?_
-      simp only [orbIdx]
-      by_cases hd : d = 0
-      · simp [hd]
-      · have hxne : x ≠ x + d := fun h => hd (by linear_combination -h)
-        simp [hd, hxne]
-    rw [hshift, ← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : F))]
-    simp only [↓reduceIte]
-    have hsplit : ∑ d ∈ Finset.univ.erase (0 : F),
-          c (if d = 0 then 3 else if IsSquare d then 4 else 5) =
-        ((Finset.univ.filter (fun d : F => d ≠ 0 ∧ IsSquare d)).card : ℚ) * c 4 +
-        ((Finset.univ.filter (fun d : F => d ≠ 0 ∧ ¬ IsSquare d)).card : ℚ) * c 5 := by
-      classical
-      have hcongr : ∑ d ∈ Finset.univ.erase (0 : F),
-            c (if d = 0 then 3 else if IsSquare d then 4 else 5) =
-          ∑ d ∈ Finset.univ.erase (0 : F), if IsSquare d then c 4 else c 5 := by
-        refine Finset.sum_congr rfl fun d hd => ?_
-        have hd0 : d ≠ 0 := (Finset.mem_erase.mp hd).1
-        simp only [hd0, ↓reduceIte]
-        split_ifs <;> rfl
-      rw [hcongr, Finset.sum_ite]
-      simp only [Finset.sum_const, nsmul_eq_mul]
-      have hS : (Finset.univ.erase (0 : F)).filter (fun d : F => IsSquare d) =
-          Finset.univ.filter (fun d : F => d ≠ 0 ∧ IsSquare d) := by
-        ext d; simp [Finset.mem_erase, and_comm]
-      have hN : (Finset.univ.erase (0 : F)).filter (fun d : F => ¬ IsSquare d) =
-          Finset.univ.filter (fun d : F => d ≠ 0 ∧ ¬ IsSquare d) := by
-        ext d; simp [Finset.mem_erase, and_comm]
-      rw [hS, hN]
-    rw [hsplit, card_isSquare_nz_rat hq, card_not_isSquare_nz_rat hq]
-    simp only [orbIdx]
-    ring
-
 lemma InM_ePlus (hq : Fintype.card F % 4 = 3) : InM (ePlus F) := by
-  have hq1 : (Fintype.card F : ℚ) + 1 ≠ 0 := card_add_one_ne_zero_rat hq
+  have hq1 : (Fintype.card F : ℚ) + 1 ≠ 0 := card_add_one_ne_zero_rat
   have hrow : ∀ P : PG1 F, ∑ Q : PG1 F, ePlus F (P, Q) = 0 := by
     intro P
     cases P with
@@ -635,7 +591,7 @@ lemma InM_eMinus (hq : Fintype.card F % 4 = 3) : InM (eMinus F) := by
 
 lemma ip_ePlus_ePlus (hq : Fintype.card F % 4 = 3) :
     ip (ePlus F) (ePlus F) = (Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1) := by
-  have hq1 : (Fintype.card F : ℚ) + 1 ≠ 0 := card_add_one_ne_zero_rat hq
+  have hq1 : (Fintype.card F : ℚ) + 1 ≠ 0 := card_add_one_ne_zero_rat
   have h := sum_orbIdx hq (fun i => ePlusVal F i * ePlusVal F i)
   change ∑ p : PG1 F × PG1 F, ePlusVal F (orbIdx p) * ePlusVal F (orbIdx p) = _
   rw [h]
@@ -665,7 +621,7 @@ lemma ip_ePlus_eMinus (hq : Fintype.card F % 4 = 3) :
 
 lemma ip_ePlus_uDiag (hq : Fintype.card F % 4 = 3) :
     ip (ePlus F) (uDiag F) = 0 := by
-  have hq1 : (Fintype.card F : ℚ) + 1 ≠ 0 := card_add_one_ne_zero_rat hq
+  have hq1 : (Fintype.card F : ℚ) + 1 ≠ 0 := card_add_one_ne_zero_rat
   have h := sum_orbIdx hq (fun i => ePlusVal F i * uDiagVal F i)
   change ∑ p : PG1 F × PG1 F, ePlusVal F (orbIdx p) * uDiagVal F (orbIdx p) = _
   rw [h]
@@ -721,7 +677,7 @@ lemma decomp_in_M_BInf (hq : Fintype.card F % 4 = 3) {φ : WSpace F} (hM : InM �
   rcases eq_comp_orbIdx_of_BInf_inv hq hinv with ⟨c, hc⟩
   set q : ℚ := (Fintype.card F : ℚ)
   have hq0 : q ≠ 0 := (card_pos_rat hq).ne'
-  have hq1 : q + 1 ≠ 0 := card_add_one_ne_zero_rat hq
+  have hq1 : q + 1 ≠ 0 := card_add_one_ne_zero_rat
   have hqm1 : q - 1 ≠ 0 := card_sub_one_ne_zero_rat hq
   have hr0 : c 0 + q * c 1 = 0 := by
     have h := hM.2 none
@@ -832,53 +788,21 @@ lemma T_ab_eval_inf (hq : Fintype.card F % 4 = 3) {α β : ℤ}
     branchOperator α β (ePlus F) (none, none) = ((q + 1) / 2) * ePlus F (none, none) ∧
     branchOperator α β (eMinus F) (none, none) = eps F * ((q + 1) / 2) * ePlus F (none, none) := by
   have h2 : (2 : F) ≠ 0 := two_ne_zero_of_mod4 hq
-  have hα0 : (α : F) ≠ 0 ∧ (β : F) ≠ 0 ∧ IsSquare (((β : F) - (α : F)) / ((α : F) * (β : F)) / 2)
-    := by
-    unfold branches at hab
-    by_cases h3 : (3 : F) = 0
-    · simp only [h3, ↓reduceIte, List.mem_singleton, Prod.mk.injEq] at hab
-      rcases hab with ⟨rfl, rfl⟩
-      push_cast
-      refine ⟨one_ne_zero, neg_ne_zero.mpr one_ne_zero, ⟨1, ?_⟩⟩
+  obtain ⟨hα, hβ, hab_ne⟩ := branch_exponents_distinct hab h2
+  have hratio_sq : IsSquare (((β : F) - (α : F)) / ((α : F) * (β : F)) / 2) := by
+    rcases mem_branches_cases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> push_cast
+    · refine ⟨1, ?_⟩
       field_simp; ring
-    · simp only [h3, ↓reduceIte, List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hab
-      rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-      · push_cast
-        refine ⟨one_ne_zero, neg_ne_zero.mpr one_ne_zero, ⟨1, ?_⟩⟩
-        field_simp; ring
-      · push_cast
-        refine ⟨one_ne_zero, h2, ⟨(2 : F)⁻¹, ?_⟩⟩
-        field_simp; ring
-      · push_cast
-        refine ⟨neg_ne_zero.mpr h2, neg_ne_zero.mpr one_ne_zero, ⟨(2 : F)⁻¹, ?_⟩⟩
-        field_simp; ring
-  rcases hα0 with ⟨hα, hβ, hratio_sq⟩
+    · refine ⟨(2 : F)⁻¹, ?_⟩
+      field_simp; ring
+    · refine ⟨(2 : F)⁻¹, ?_⟩
+      field_simp; ring
   have hdiff_eta : ∀ (c : F), c ≠ 0 →
       eta F (((β : F) - (α : F)) / ((α : F) * (β : F)) / c ^ 2) = eps F := by
     intro c hc
     rcases hratio_sq with ⟨s, hs⟩
-    have hne : ((β : F) - (α : F)) / ((α : F) * (β : F)) ≠ 0 := by
-      -- Since it equals 2 * s^2 and actually s ≠ 0 (check directly)
-      intro h0
-      rw [h0, zero_div] at hs
-      unfold branches at hab
-      by_cases h3 : (3 : F) = 0
-      · simp only [h3, ↓reduceIte, List.mem_singleton, Prod.mk.injEq] at hab
-        rcases hab with ⟨rfl, rfl⟩
-        push_cast at h0
-        have : (-1 : F) - 1 = 0 := (div_eq_zero_iff.mp h0).resolve_right (by norm_num)
-        exact h2 (by linear_combination -this)
-      · simp only [h3, ↓reduceIte, List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hab
-        rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-        · push_cast at h0
-          have : (-1 : F) - 1 = 0 := (div_eq_zero_iff.mp h0).resolve_right (by norm_num)
-          exact h2 (by linear_combination -this)
-        · push_cast at h0
-          have : (2 : F) - 1 = 0 := (div_eq_zero_iff.mp h0).resolve_right (by simp [h2])
-          exact one_ne_zero (by linear_combination this)
-        · push_cast at h0
-          have : (-1 : F) - (-2 : F) = 0 := (div_eq_zero_iff.mp h0).resolve_right (by simp [h2])
-          exact one_ne_zero (by linear_combination this)
+    have hne : ((β : F) - (α : F)) / ((α : F) * (β : F)) ≠ 0 :=
+      div_ne_zero (sub_ne_zero.mpr hab_ne.symm) (mul_ne_zero hα hβ)
     have hs0 : s ≠ 0 := by
       intro h0; rw [h0, mul_zero] at hs
       exact hne ((div_eq_zero_iff.mp hs).resolve_right h2)
@@ -987,7 +911,7 @@ lemma T_ab_eval_inf (hq : Fintype.card F % 4 = 3) {α β : ℤ}
       have h1 : 1 ≤ Fintype.card F := by have := card_ge_three hq; omega
       rw [Nat.cast_mul, Nat.cast_sub h1, Nat.cast_one]
     rw [hs1, hs2]
-  have hq1 : (Fintype.card F : ℚ) + 1 ≠ 0 := card_add_one_ne_zero_rat hq
+  have hq1 : (Fintype.card F : ℚ) + 1 ≠ 0 := card_add_one_ne_zero_rat
   dsimp only
   constructor
   · have h := hsum_split (ePlus F)
@@ -1027,7 +951,7 @@ lemma lemma4_entries (hq : Fintype.card F % 4 = 3) :
   set q : ℚ := (Fintype.card F : ℚ)
   set m : ℚ := (branchCount F : ℚ)
   have hq0 : q ≠ 0 := (card_pos_rat hq).ne'
-  have hq1 : q + 1 ≠ 0 := card_add_one_ne_zero_rat hq
+  have hq1 : q + 1 ≠ 0 := card_add_one_ne_zero_rat
   have hqm1 : q - 1 ≠ 0 := card_sub_one_ne_zero_rat hq
   have heP_ne : ePlus F (none, none) ≠ 0 := by
     change q * (q - 1) / (q + 1) ≠ 0
@@ -1091,16 +1015,18 @@ def projM (φ : WSpace F) : WSpace F :=
     - (1 / ((Fintype.card F : ℚ) + 1)) * ∑ Q' : PG1 F, φ (p.1, Q')
     + (1 / (((Fintype.card F : ℚ) + 1) ^ 2)) * ∑ r : PG1 F × PG1 F, φ r
 
+omit [DecidableEq (PSL2 F)] [Fintype F] [Fintype (PSL2 F)] in
+/-- The average of the diagonal action over a finite set of projective transformations. -/
+noncomputable def diagAverage (S : Finset (PSL2 F)) (φ : WSpace F) : WSpace F :=
+  fun p => (1 / (S.card : ℚ)) * ∑ g ∈ S, diagAct g φ p
+
 /-- Orthogonal projection `Q : W → W^{B_∞}`. -/
 noncomputable def projB (φ : WSpace F) : WSpace F :=
-  fun p =>
-    (1 / ((Finset.univ.filter (fun g : PSL2 F => pslPerm F g none = none)).card : ℚ)) *
-      ∑ b ∈ Finset.univ.filter (fun g : PSL2 F => pslPerm F g none = none), diagAct b φ p
+  diagAverage (Finset.univ.filter (fun g : PSL2 F => pslPerm F g none = none)) φ
 
 /-- Orthogonal projection `P₀ : W → W^{G_q}`. -/
 noncomputable def projG (φ : WSpace F) : WSpace F :=
-  fun p =>
-    (1 / (Fintype.card (PSL2 F) : ℚ)) * ∑ k : PSL2 F, diagAct k φ p
+  diagAverage Finset.univ φ
 
 /-- The coordinate basis vector of the indicated ordered pair. -/
 def deltaW (p₀ : PG1 F × PG1 F) : WSpace F :=
@@ -1110,10 +1036,10 @@ def deltaW (p₀ : PG1 F × PG1 F) : WSpace F :=
 def opTrace (L : WSpace F → WSpace F) : ℚ :=
   ∑ p : PG1 F × PG1 F, L (deltaW p) p
 
-omit [DecidableEq (PSL2 F)] [DecidableEq F] [Fintype (PSL2 F)] in
-lemma InM_projM (hq : Fintype.card F % 4 = 3) (φ : WSpace F) : InM (projM φ) := by
+omit [Field F] [DecidableEq (PSL2 F)] [DecidableEq F] [Fintype (PSL2 F)] in
+lemma InM_projM (φ : WSpace F) : InM (projM φ) := by
   set q : ℚ := (Fintype.card F : ℚ)
-  have hq1 : q + 1 ≠ 0 := card_add_one_ne_zero_rat hq
+  have hq1 : q + 1 ≠ 0 := card_add_one_ne_zero_rat
   have hcard : (Fintype.card (PG1 F) : ℚ) = q + 1 := by
     rw [Fintype.card_option, Nat.cast_add, Nat.cast_one]
   constructor
@@ -1199,7 +1125,7 @@ omit [DecidableEq (PSL2 F)] [Fintype F] in
 lemma projB_BInf_inv {g : PSL2 F} (hg : pslPerm F g none = none) (φ : WSpace F) :
     diagAct g (projB φ) = projB φ := by
   funext p
-  unfold diagAct projB
+  unfold diagAct projB diagAverage
   congr 1
   set B := Finset.univ.filter (fun k : PSL2 F => pslPerm F k none = none)
   have hmul : ∀ b ∈ B, diagAct b φ (pslPerm F g⁻¹ p.1, pslPerm F g⁻¹ p.2) =
@@ -1223,107 +1149,85 @@ omit [DecidableEq (PSL2 F)] [Fintype F] in
 lemma projG_G_inv (g : PSL2 F) (φ : WSpace F) :
     diagAct g (projG φ) = projG φ := by
   funext p
-  unfold diagAct projG
+  unfold diagAct projG diagAverage
   congr 1
   have hmul : ∀ k : PSL2 F, diagAct k φ (pslPerm F g⁻¹ p.1, pslPerm F g⁻¹ p.2) =
       diagAct (g * k) φ p := fun k => by rw [diagAct_mul]; rfl
   simp_rw [hmul]
   exact Equiv.sum_comp (Equiv.mulLeft g) (fun k => diagAct k φ p)
 
+omit [DecidableEq (PSL2 F)] [Fintype (PSL2 F)] in
+private lemma ip_diagAverage_symm (S : Finset (PSL2 F))
+    (inv_mem : ∀ g ∈ S, g⁻¹ ∈ S) (φ₁ φ₂ : WSpace F) :
+    ip (diagAverage S φ₁) φ₂ = ip φ₁ (diagAverage S φ₂) := by
+  unfold ip diagAverage
+  have hpullL : ∑ p : PG1 F × PG1 F, ((1 / (S.card : ℚ)) * ∑ g ∈ S, diagAct g φ₁ p) * φ₂ p =
+      (1 / (S.card : ℚ)) * ∑ p : PG1 F × PG1 F, ∑ g ∈ S, diagAct g φ₁ p * φ₂ p := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun p _ => by rw [mul_assoc, Finset.sum_mul]
+  have hpullR : ∑ p : PG1 F × PG1 F, φ₁ p * ((1 / (S.card : ℚ)) * ∑ g ∈ S, diagAct g φ₂ p) =
+      (1 / (S.card : ℚ)) * ∑ p : PG1 F × PG1 F, ∑ g ∈ S, φ₁ p * diagAct g φ₂ p := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun p _ => by rw [mul_left_comm, Finset.mul_sum]
+  rw [hpullL, hpullR]
+  congr 1
+  rw [Finset.sum_comm]
+  have hstep : ∀ g ∈ S,
+      ∑ p : PG1 F × PG1 F, diagAct g φ₁ p * φ₂ p =
+        ∑ p : PG1 F × PG1 F, φ₁ p * diagAct g⁻¹ φ₂ p := fun g _ => ip_diagAct g φ₁ φ₂
+  rw [Finset.sum_congr rfl hstep, Finset.sum_comm (s := (Finset.univ : Finset (PG1 F × PG1 F)))]
+  exact Finset.sum_bij (fun g _ => g⁻¹) inv_mem
+    (fun _ _ _ _ h => inv_injective h) (fun g hg => ⟨g⁻¹, inv_mem g hg, inv_inv g⟩) (fun _ _ => rfl)
+
 omit [DecidableEq (PSL2 F)] in
 lemma ip_projB_symm (φ₁ φ₂ : WSpace F) : ip (projB φ₁) φ₂ = ip φ₁ (projB φ₂) := by
-  unfold ip projB
-  set B := Finset.univ.filter (fun g : PSL2 F => pslPerm F g none = none)
-  have hpullL : ∑ p : PG1 F × PG1 F, ((1 / (B.card : ℚ)) * ∑ b ∈ B, diagAct b φ₁ p) * φ₂ p =
-      (1 / (B.card : ℚ)) * ∑ p : PG1 F × PG1 F, ∑ b ∈ B, diagAct b φ₁ p * φ₂ p := by
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun p _ => by rw [mul_assoc, Finset.sum_mul]
-  have hpullR : ∑ p : PG1 F × PG1 F, φ₁ p * ((1 / (B.card : ℚ)) * ∑ b ∈ B, diagAct b φ₂ p) =
-      (1 / (B.card : ℚ)) * ∑ p : PG1 F × PG1 F, ∑ b ∈ B, φ₁ p * diagAct b φ₂ p := by
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun p _ => by rw [mul_left_comm, Finset.mul_sum]
-  rw [hpullL, hpullR]
-  congr 1
-  rw [Finset.sum_comm]
-  have hstep : ∀ b ∈ B,
-      ∑ p : PG1 F × PG1 F, diagAct b φ₁ p * φ₂ p =
-        ∑ p : PG1 F × PG1 F, φ₁ p * diagAct b⁻¹ φ₂ p := fun b _ => ip_diagAct b φ₁ φ₂
-  rw [Finset.sum_congr rfl hstep]
-  have hinv : ∑ b ∈ B, ∑ p : PG1 F × PG1 F, φ₁ p * diagAct b⁻¹ φ₂ p =
-      ∑ b ∈ B, ∑ p : PG1 F × PG1 F, φ₁ p * diagAct b φ₂ p := by
-    refine Finset.sum_bij (fun b _ => b⁻¹) ?_ ?_ ?_ ?_
-    · intro b hb
-      simp only [B, Finset.mem_filter, Finset.mem_univ, true_and] at hb ⊢
-      rw [map_inv, Equiv.Perm.inv_def, Equiv.symm_apply_eq]; exact hb.symm
-    · intro b₁ _ b₂ _ h; exact inv_injective h
-    · intro b hb
-      simp only [B, Finset.mem_filter, Finset.mem_univ, true_and] at hb
-      refine ⟨b⁻¹, ?_, inv_inv b⟩
-      simp only [B, Finset.mem_filter, Finset.mem_univ, true_and]
-      rw [map_inv, Equiv.Perm.inv_def, Equiv.symm_apply_eq]; exact hb.symm
-    · intro _ _; rfl
-  rw [hinv, Finset.sum_comm]
+  refine ip_diagAverage_symm _ (fun g hg => ?_) φ₁ φ₂
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hg ⊢
+  rw [map_inv, Equiv.Perm.inv_def, Equiv.symm_apply_eq]
+  exact hg.symm
 
 omit [DecidableEq (PSL2 F)] in
-lemma ip_projG_symm (φ₁ φ₂ : WSpace F) : ip (projG φ₁) φ₂ = ip φ₁ (projG φ₂) := by
-  unfold ip projG
-  have hpullL : ∑ p : PG1 F × PG1 F, ((1 / (Fintype.card (PSL2 F) : ℚ)) * ∑ k : PSL2 F,
-    diagAct k φ₁ p) * φ₂ p =
-      (1 / (Fintype.card (PSL2 F) : ℚ)) * ∑ p : PG1 F × PG1 F, ∑ k : PSL2 F, diagAct k φ₁ p * φ₂ p
-        := by
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun p _ => by rw [mul_assoc, Finset.sum_mul]
-  have hpullR : ∑ p : PG1 F × PG1 F, φ₁ p * ((1 / (Fintype.card (PSL2 F) : ℚ)) * ∑ k : PSL2 F,
-    diagAct k φ₂ p) =
-      (1 / (Fintype.card (PSL2 F) : ℚ)) * ∑ p : PG1 F × PG1 F, ∑ k : PSL2 F, φ₁ p * diagAct k φ₂ p
-        := by
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun p _ => by rw [mul_left_comm, Finset.mul_sum]
-  rw [hpullL, hpullR]
-  congr 1
-  rw [Finset.sum_comm]
-  simp_rw [show ∀ k : PSL2 F, ∑ p : PG1 F × PG1 F, diagAct k φ₁ p * φ₂ p =
-      ∑ p : PG1 F × PG1 F, φ₁ p * diagAct k⁻¹ φ₂ p from fun k => ip_diagAct k φ₁ φ₂]
-  exact (Equiv.sum_comp (Equiv.inv (PSL2 F))
-    (fun k => ∑ p : PG1 F × PG1 F, φ₁ p * diagAct k φ₂ p)).trans Finset.sum_comm
+lemma ip_projG_symm (φ₁ φ₂ : WSpace F) : ip (projG φ₁) φ₂ = ip φ₁ (projG φ₂) :=
+  ip_diagAverage_symm _ (fun g _ => Finset.mem_univ g⁻¹) φ₁ φ₂
 
-omit [DecidableEq (PSL2 F)] in
-lemma projB_of_BInf_inv (hq : Fintype.card F % 4 = 3) {φ : WSpace F}
+omit [DecidableEq (PSL2 F)] [Fintype F] in
+private lemma stabilizer_nonempty :
+    (Finset.univ.filter (fun g : PSL2 F => pslPerm F g none = none)).Nonempty :=
+  ⟨1, by simp⟩
+
+omit [DecidableEq (PSL2 F)] [Fintype (PSL2 F)] [Fintype F] in
+private lemma diagAverage_of_invariant {S : Finset (PSL2 F)} (hS : S.Nonempty) {φ : WSpace F}
+    (hinv : ∀ g ∈ S, diagAct g φ = φ) : diagAverage S φ = φ := by
+  funext p
+  unfold diagAverage
+  have hcard : (S.card : ℚ) ≠ 0 := by exact_mod_cast (Finset.card_pos.mpr hS).ne'
+  rw [Finset.sum_congr rfl (fun g hg => congrFun (hinv g hg) p), Finset.sum_const, nsmul_eq_mul]
+  field_simp
+
+omit [DecidableEq (PSL2 F)] [Fintype F] in
+lemma projB_of_BInf_inv {φ : WSpace F}
     (hinv : ∀ g : PSL2 F, pslPerm F g none = none → diagAct g φ = φ) :
-    projB φ = φ := by
-  funext p
-  unfold projB
-  set B := Finset.univ.filter (fun g : PSL2 F => pslPerm F g none = none)
-  have hBne : (B.card : ℚ) ≠ 0 := by
-    rw [card_BInf_rat hq]
-    have hq0 := (card_pos_rat hq).ne'
-    have hqm1 := card_sub_one_ne_zero_rat hq
-    exact div_ne_zero (mul_ne_zero hq0 hqm1) two_ne_zero
-  have hcongr : ∀ b ∈ B, diagAct b φ p = φ p := fun b hb =>
-    congrFun (hinv b (Finset.mem_filter.mp hb).2) p
-  rw [Finset.sum_congr rfl hcongr, Finset.sum_const, nsmul_eq_mul]
-  field_simp
+    projB φ = φ :=
+  diagAverage_of_invariant stabilizer_nonempty fun g hg => hinv g (Finset.mem_filter.mp hg).2
 
-omit [DecidableEq (PSL2 F)] in
-lemma projG_of_G_inv (hq : Fintype.card F % 4 = 3) {φ : WSpace F}
-    (hinv : ∀ g : PSL2 F, diagAct g φ = φ) :
-    projG φ = φ := by
-  have hGne : (Fintype.card (PSL2 F) : ℚ) ≠ 0 := by
-    rw [card_psl2_rat hq]
-    have hq0 := (card_pos_rat hq).ne'
-    have hq1 := card_add_one_ne_zero_rat hq
-    have hqm1 := card_sub_one_ne_zero_rat hq
-    have hsq : (Fintype.card F : ℚ) ^ 2 - 1 ≠ 0 := by
-      have : (Fintype.card F : ℚ) ^ 2 - 1 = ((Fintype.card F : ℚ) - 1) * ((Fintype.card F : ℚ) +
-        1) := by
-        ring
-      rw [this]; exact mul_ne_zero hqm1 hq1
-    exact div_ne_zero (mul_ne_zero hq0 hsq) two_ne_zero
-  funext p
-  unfold projG
-  simp_rw [fun k : PSL2 F => congrFun (hinv k) p]
-  rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  field_simp
+omit [DecidableEq (PSL2 F)] [Fintype F] in
+lemma projG_of_G_inv {φ : WSpace F} (hinv : ∀ g : PSL2 F, diagAct g φ = φ) :
+    projG φ = φ :=
+  diagAverage_of_invariant ⟨1, Finset.mem_univ _⟩ fun g _ => hinv g
+
+omit [DecidableEq (PSL2 F)] [Fintype (PSL2 F)] in
+private lemma InM_diagAverage (S : Finset (PSL2 F)) {φ : WSpace F} (hφ : InM φ) :
+    InM (diagAverage S φ) := by
+  have hact (g : PSL2 F) : InM (diagAct g φ) := InM_diagAct g hφ
+  constructor
+  · intro Q
+    unfold diagAverage
+    rw [← Finset.mul_sum, Finset.sum_comm]
+    simp_rw [fun g : PSL2 F => (hact g).1 Q, Finset.sum_const_zero, mul_zero]
+  · intro P
+    unfold diagAverage
+    rw [← Finset.mul_sum, Finset.sum_comm]
+    simp_rw [fun g : PSL2 F => (hact g).2 P, Finset.sum_const_zero, mul_zero]
 
 omit [DecidableEq (PSL2 F)] in
 /-- Explicit rank-2 projection identity: `(Q - P₀) P_M = (e_+ e_+^T + e_- e_-^T) / (q(q - 1))`. -/
@@ -1331,45 +1235,21 @@ lemma projB_sub_projG_projM (hq : Fintype.card F % 4 = 3) (φ : WSpace F) (p : P
     projB (projM φ) p - projG (projM φ) p =
       (ip φ (ePlus F) / ((Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1))) * ePlus F p +
       (ip φ (eMinus F) / ((Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1))) * eMinus F p := by
-  have hBM : InM (projB (projM φ)) := by
-    constructor
-    · intro Q
-      unfold projB; rw [← Finset.mul_sum, Finset.sum_comm]
-      have : ∀ b ∈ Finset.univ.filter (fun g : PSL2 F => pslPerm F g none = none),
-          ∑ P : PG1 F, diagAct b (projM φ) (P, Q) = 0 :=
-        fun b _ => (InM_diagAct b (InM_projM hq φ)).1 Q
-      rw [Finset.sum_congr rfl this, Finset.sum_const_zero, mul_zero]
-    · intro P
-      unfold projB; rw [← Finset.mul_sum, Finset.sum_comm]
-      have : ∀ b ∈ Finset.univ.filter (fun g : PSL2 F => pslPerm F g none = none),
-          ∑ Q : PG1 F, diagAct b (projM φ) (P, Q) = 0 :=
-        fun b _ => (InM_diagAct b (InM_projM hq φ)).2 P
-      rw [Finset.sum_congr rfl this, Finset.sum_const_zero, mul_zero]
-  have hGM : InM (projG (projM φ)) := by
-    constructor
-    · intro Q
-      unfold projG; rw [← Finset.mul_sum, Finset.sum_comm]
-      have : ∀ k : PSL2 F, ∑ P : PG1 F, diagAct k (projM φ) (P, Q) = 0 :=
-        fun k => (InM_diagAct k (InM_projM hq φ)).1 Q
-      simp_rw [this, Finset.sum_const_zero, mul_zero]
-    · intro P
-      unfold projG; rw [← Finset.mul_sum, Finset.sum_comm]
-      have : ∀ k : PSL2 F, ∑ Q : PG1 F, diagAct k (projM φ) (P, Q) = 0 :=
-        fun k => (InM_diagAct k (InM_projM hq φ)).2 P
-      simp_rw [this, Finset.sum_const_zero, mul_zero]
+  have hBM : InM (projB (projM φ)) := InM_diagAverage _ (InM_projM φ)
+  have hGM : InM (projG (projM φ)) := InM_diagAverage _ (InM_projM φ)
   have hdB := decomp_in_M_BInf hq hBM (fun g hg => projB_BInf_inv hg (projM φ)) p
   have hdG := decomp_in_M_BInf hq hGM (fun g _ => projG_G_inv g (projM φ)) p
   have hBu : ip (projB (projM φ)) (uDiag F) = ip φ (uDiag F) := by
-    rw [ip_projB_symm, projB_of_BInf_inv hq (fun g _ => diagAct_uDiag g), ip_projM_symm,
+    rw [ip_projB_symm, projB_of_BInf_inv (fun g _ => diagAct_uDiag g), ip_projM_symm,
       projM_of_InM InM_uDiag]
   have hBp : ip (projB (projM φ)) (ePlus F) = ip φ (ePlus F) := by
-    rw [ip_projB_symm, projB_of_BInf_inv hq (fun g hg => diagAct_ePlus_BInf hg), ip_projM_symm,
+    rw [ip_projB_symm, projB_of_BInf_inv (fun g hg => diagAct_ePlus_BInf hg), ip_projM_symm,
       projM_of_InM (InM_ePlus hq)]
   have hBm : ip (projB (projM φ)) (eMinus F) = ip φ (eMinus F) := by
-    rw [ip_projB_symm, projB_of_BInf_inv hq (fun g hg => diagAct_eMinus_BInf hg), ip_projM_symm,
+    rw [ip_projB_symm, projB_of_BInf_inv (fun g hg => diagAct_eMinus_BInf hg), ip_projM_symm,
       projM_of_InM (InM_eMinus hq)]
   have hGu : ip (projG (projM φ)) (uDiag F) = ip φ (uDiag F) := by
-    rw [ip_projG_symm, projG_of_G_inv hq (fun g => diagAct_uDiag g), ip_projM_symm,
+    rw [ip_projG_symm, projG_of_G_inv (fun g => diagAct_uDiag g), ip_projM_symm,
       projM_of_InM InM_uDiag]
   have hGp : ip (projG (projM φ)) (ePlus F) = 0 := by
     have hsmul := eq_smul_uDiag_of_G_inv hGM (fun g => projG_G_inv g (projM φ))
@@ -1407,13 +1287,10 @@ lemma opTrace_conj_diagAct (g : PSL2 F) (L : WSpace F → WSpace F) :
     _ = ∑ q : PG1 F × PG1 F, L (deltaW q) q := Equiv.sum_comp e (fun q => L (deltaW q) q)
 
 omit [DecidableEq (PSL2 F)] [Fintype (PSL2 F)] in
-lemma opTrace_shift_projM (hq : Fintype.card F % 4 = 3) (u v : PSL2 F) :
+lemma opTrace_shift_projM (u v : PSL2 F) :
     opTrace (fun φ => fun p => projM φ (pslPerm F u p.1, pslPerm F v p.2)) =
       ((fixCount u : ℚ) - 1) * ((fixCount v : ℚ) - 1) := by
-  have hq1 : (Fintype.card F : ℚ) + 1 ≠ 0 := card_add_one_ne_zero_rat hq
-  have hfix : ∀ (w : PSL2 F),
-      (∑ P : PG1 F, if pslPerm F w P = P then (1 : ℚ) else 0) = (fixCount w : ℚ) := by
-    intro w; unfold fixCount; rw [Finset.sum_boole]
+  have hq1 : (Fintype.card F : ℚ) + 1 ≠ 0 := card_add_one_ne_zero_rat
   unfold opTrace projM deltaW
   set q : ℚ := (Fintype.card F : ℚ)
   have hterm : ∀ P Q : PG1 F,
@@ -1445,23 +1322,24 @@ lemma opTrace_shift_projM (hq : Fintype.card F % 4 = 3) (u v : PSL2 F) :
     rw [h1, h2, h3, h4, mul_one]
   rw [Fintype.sum_prod_type]
   simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
-    ← Finset.sum_mul, hfix, Finset.sum_const, Finset.card_univ, Fintype.card_option, nsmul_eq_mul]
+    ← Finset.sum_mul, ← fixCount_rat_eq_sum, Finset.sum_const, Finset.card_univ,
+    Fintype.card_option, nsmul_eq_mul]
   dsimp only [q]
   push_cast
   field_simp
-  rw [← Finset.mul_sum, hfix]
+  rw [← Finset.mul_sum, ← fixCount_rat_eq_sum]
   ring
 
 omit [DecidableEq (PSL2 F)] in
-private lemma opTrace_T_ab_projB_projM (α β : ℤ)
-    (hGne : (Fintype.card (PSL2 F) : ℚ) ≠ 0)
-    (hBne : (((Finset.univ.filter (fun g : PSL2 F => pslPerm F g none = none)).card) : ℚ) ≠ 0) :
+private lemma opTrace_T_ab_projB_projM (α β : ℤ) :
     opTrace (fun φ : WSpace F => branchOperator α β (projB (projM φ))) =
     (1 / (Fintype.card (PSL2 F) : ℚ)) *
       ∑ k : PSL2 F, (fixCount k : ℚ) * opTrace (fun φ : WSpace F => branchOperator α β (diagAct k
         (projM φ))) := by
   let B := Finset.univ.filter (fun g : PSL2 F => pslPerm F g none = none)
-  change (B.card : ℚ) ≠ 0 at hBne
+  have hBne : (B.card : ℚ) ≠ 0 := by
+    exact_mod_cast (Finset.card_pos.mpr (stabilizer_nonempty (F := F))).ne'
+  have hGne : (Fintype.card (PSL2 F) : ℚ) ≠ 0 := by positivity
   have hconj : ∀ g : PSL2 F,
       opTrace (fun φ : WSpace F => branchOperator α β (projB (projM φ))) =
         (1 / (B.card : ℚ)) *
@@ -1478,7 +1356,7 @@ private lemma opTrace_T_ab_projB_projM (α β : ℤ)
       have hproj : diagAct g (projB (diagAct g⁻¹ (projM φ))) =
           fun p => (1 / (B.card : ℚ)) * ∑ b ∈ B, diagAct (g * b * g⁻¹) (projM φ) p := by
         funext p
-        unfold diagAct projB
+        unfold diagAct projB diagAverage
         congr 1
         refine Finset.sum_congr rfl fun b _ => ?_
         have h1 := congrFun (diagAct_mul g (b * g⁻¹) (projM φ)) p
@@ -1608,17 +1486,6 @@ lemma trace_T_ab_U2 (hq : Fintype.card F % 4 = 3) (α β : ℤ) :
         ((fixCount ((hElem F) ^ β * k) : ℚ) - 1) := by
   set q : ℚ := (Fintype.card F : ℚ)
   set U := unipFinset F
-  set B := Finset.univ.filter (fun g : PSL2 F => pslPerm F g none = none)
-  have hGne : (Fintype.card (PSL2 F) : ℚ) ≠ 0 := by
-    rw [card_psl2_rat hq]
-    have hq0 := (card_pos_rat hq).ne'
-    have hq1 := card_add_one_ne_zero_rat hq
-    have hqm1 := card_sub_one_ne_zero_rat hq
-    have hsq : q ^ 2 - 1 = (q - 1) * (q + 1) := by ring
-    rw [hsq]; exact div_ne_zero (mul_ne_zero hq0 (mul_ne_zero hqm1 hq1)) two_ne_zero
-  have hBne : (B.card : ℚ) ≠ 0 := by
-    rw [card_BInf_rat hq]
-    exact div_ne_zero (mul_ne_zero (card_pos_rat hq).ne' (card_sub_one_ne_zero_rat hq)) two_ne_zero
   -- Express the two inner products as a difference of traces.
   have hLHS :
       (ip (branchOperator α β (ePlus F)) (ePlus F) +
@@ -1644,12 +1511,13 @@ lemma trace_T_ab_U2 (hq : Fintype.card F % 4 = 3) (α β : ℤ) :
       mul_comm (ePlus F _), mul_comm (eMinus F _)]
     ring
   -- Step 2: Express opTrace (branchOperator ∘ projB ∘ projM) via averaging over G_q
-  have htrB := opTrace_T_ab_projB_projM α β hGne hBne
+  have htrB := opTrace_T_ab_projB_projM (F := F) α β
   -- Step 3: Express opTrace (branchOperator ∘ projG ∘ projM)
   have htrG : opTrace (fun φ : WSpace F => branchOperator α β (projG (projM φ))) =
       (1 / (Fintype.card (PSL2 F) : ℚ)) *
         ∑ k : PSL2 F, opTrace (fun φ : WSpace F => branchOperator α β (diagAct k (projM φ))) := by
-    unfold opTrace branchOperator projG
+    unfold opTrace branchOperator projG diagAverage
+    rw [Finset.card_univ]
     simp_rw [← Finset.mul_sum]
     congr 1
     calc ∑ p : PG1 F × PG1 F, ∑ x ∈ U, ∑ k : PSL2 F,
@@ -1675,7 +1543,7 @@ lemma trace_T_ab_U2 (hq : Fintype.card F % 4 = 3) (α β : ℤ) :
       refine Finset.sum_congr rfl fun ⟨P, Q⟩ _ => ?_
       simp [map_mul]
     rw [hstep]
-    refine Finset.sum_congr rfl fun x _ => opTrace_shift_projM hq (k⁻¹ * x ^ α) (k⁻¹ * x ^ β)
+    refine Finset.sum_congr rfl fun x _ => opTrace_shift_projM (k⁻¹ * x ^ α) (k⁻¹ * x ^ β)
   -- Step 5: Combine Steps 1-4 and use conjugacy of U to hElem F
   dsimp only
   rw [hLHS, htrB, htrG, ← mul_sub, ← Finset.sum_sub_distrib]

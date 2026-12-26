@@ -168,6 +168,12 @@ def slAct (M : SL2 F) (P : PG1 F) : PG1 F :=
   | none => if c = 0 then none else some (a / c)
   | some x => if c * x + d = 0 then none else some ((a * x + b) / (c * x + d))
 
+private lemma slAct_some_eq_some_iff (M : SL2 F) (x y : F) :
+    slAct M (some x) = some y ↔
+      M.1 1 0 * x + M.1 1 1 ≠ 0 ∧
+        (M.1 0 0 * x + M.1 0 1) / (M.1 1 0 * x + M.1 1 1) = y := by
+  by_cases h : M.1 1 0 * x + M.1 1 1 = 0 <;> simp [slAct, h]
+
 lemma slAct_one (P : PG1 F) : slAct (1 : SL2 F) P = P := by
   cases P with
   | none => simp [slAct]
@@ -620,6 +626,15 @@ lemma card_stab_two_points (hq : Fintype.card F % 4 = 3) [Fintype (PSL2 F)]
   rw [Finset.sum_congr rfl htwo, Finset.sum_const, smul_eq_mul, mul_comm] at hfib
   rw [hfib, Fintype.card_units]
 
+lemma card_stab_two_points_rat (hq : Fintype.card F % 4 = 3) [Fintype (PSL2 F)]
+    {P₁ P₂ Q₁ Q₂ : PG1 F} (hP : P₁ ≠ P₂) (hQ : Q₁ ≠ Q₂) :
+    ((Finset.univ.filter (fun g : PSL2 F => pslPerm F g P₁ = Q₁ ∧ pslPerm F g P₂ = Q₂)).card : ℚ) =
+      ((Fintype.card F : ℚ) - 1) / 2 := by
+  have hcard : 1 ≤ Fintype.card F := (by decide : 1 ≤ 3).trans (card_ge_three hq)
+  have h := congrArg (fun n : ℕ => (n : ℚ)) (card_stab_two_points hq hP hQ)
+  push_cast [Nat.cast_sub hcard] at h
+  linarith
+
 omit [Fintype F] in
 lemma psl2_stab_three_unique {P₁ P₂ P₃ : PG1 F} (h12 : P₁ ≠ P₂) (h13 : P₁ ≠ P₃) (h23 : P₂ ≠ P₃)
     {g₁ g₂ : PSL2 F} (h₁ : pslPerm F g₁ P₁ = pslPerm F g₂ P₁)
@@ -748,18 +763,10 @@ lemma psl2_exists_three_some_iff {P₁ P₂ P₃ Q₁ Q₂ Q₃ : F}
     rcases QuotientGroup.mk_surjective g with ⟨M, rfl⟩
     set a := M.1 0 0; set b := M.1 0 1; set c := M.1 1 0; set d := M.1 1 1
     have hdet : a * d - b * c = 1 := det_sl2 M
-    have extract : ∀ x y : F, pslPerm F (QuotientGroup.mk M) (some x) = some y →
-        c * x + d ≠ 0 ∧ (a * x + b) / (c * x + d) = y := by
-      intro x y hxy
-      rw [pslPerm_mk] at hxy
-      change (if c * x + d = 0 then none else some ((a * x + b) / (c * x + d))) = some y at hxy
-      by_cases hd0 : c * x + d = 0
-      · simp [hd0] at hxy
-      · simp only [hd0, ↓reduceIte, Option.some.injEq] at hxy
-        exact ⟨hd0, hxy⟩
-    rcases extract P₁ Q₁ h1 with ⟨hd1, hq1⟩
-    rcases extract P₂ Q₂ h2 with ⟨hd2, hq2⟩
-    rcases extract P₃ Q₃ h3 with ⟨hd3, hq3⟩
+    simp only [pslPerm_mk, slAct_some_eq_some_iff] at h1 h2 h3
+    obtain ⟨hd1, hq1⟩ := h1
+    obtain ⟨hd2, hq2⟩ := h2
+    obtain ⟨hd3, hq3⟩ := h3
     have hdiff : ∀ (x y qx qy : F),
         c * x + d ≠ 0 → c * y + d ≠ 0 →
         (a * x + b) / (c * x + d) = qx → (a * y + b) / (c * y + d) = qy →
@@ -803,62 +810,42 @@ lemma psl2_exists_three_some_iff {P₁ P₂ P₃ Q₁ Q₂ Q₃ : F}
       rw [div_pow, sq, hss]
       field_simp
     let M : SL2 F := ⟨mat, hdet_mat⟩
+    have hscale : scale ≠ 0 := div_ne_zero hs0 hQprod
+    have image (x y den : F)
+        (hden : scale * (-(Q₃ - Q₂) * (P₃ - P₁) + (Q₃ - Q₁) * (P₃ - P₂)) * x +
+          scale * (-(Q₃ - Q₂) * (-P₂ * (P₃ - P₁)) + (Q₃ - Q₁) * (-P₁ * (P₃ - P₂))) = den)
+        (hnum : scale * (-Q₁ * (Q₃ - Q₂) * (P₃ - P₁) + Q₂ * (Q₃ - Q₁) * (P₃ - P₂)) * x +
+          scale * (-Q₁ * (Q₃ - Q₂) * (-P₂ * (P₃ - P₁)) + Q₂ * (Q₃ - Q₁) * (-P₁ * (P₃ - P₂))) =
+          y * den) (hne : den ≠ 0) : pslPerm F (QuotientGroup.mk M) (some x) = some y := by
+      rw [pslPerm_mk, slAct_some_eq_some_iff]
+      simpa only [M, mat, aQadj, aP, Matrix.smul_apply, smul_eq_mul,
+        Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, hden, hnum] using
+        And.intro hne (mul_div_cancel_right₀ y hne)
     refine ⟨QuotientGroup.mk M, ?_, ?_, ?_⟩
-    · -- Check M • some P₁ = some Q₁
-      rw [pslPerm_mk]
-      simp only [slAct, M, mat, aQadj, aP, Matrix.smul_apply, smul_eq_mul,
-        Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-      have hden : scale * (-(Q₃ - Q₂) * (P₃ - P₁) + (Q₃ - Q₁) * (P₃ - P₂)) * P₁ +
-          scale * (-(Q₃ - Q₂) * (-P₂ * (P₃ - P₁)) + (Q₃ - Q₁) * (-P₁ * (P₃ - P₂))) =
-          scale * (Q₃ - Q₂) * (P₂ - P₁) * (P₃ - P₁) := by ring
-      have hnum : scale * (-Q₁ * (Q₃ - Q₂) * (P₃ - P₁) + Q₂ * (Q₃ - Q₁) * (P₃ - P₂)) * P₁ +
-          scale * (-Q₁ * (Q₃ - Q₂) * (-P₂ * (P₃ - P₁)) + Q₂ * (Q₃ - Q₁) * (-P₁ * (P₃ - P₂))) =
-          Q₁ * (scale * (Q₃ - Q₂) * (P₂ - P₁) * (P₃ - P₁)) := by ring
-      have hsc : scale ≠ 0 := div_ne_zero hs0 hQprod
-      have hne : scale * (Q₃ - Q₂) * (P₂ - P₁) * (P₃ - P₁) ≠ 0 :=
-        mul_ne_zero (mul_ne_zero (mul_ne_zero hsc (sub_ne_zero.mpr hQ23.symm))
-          (sub_ne_zero.mpr h12.symm)) hP31
-      simp only [hden, hnum, hne, ↓reduceIte, Option.some.injEq]
-      exact mul_div_cancel_right₀ Q₁ hne
-    · -- Check M • some P₂ = some Q₂
-      rw [pslPerm_mk]
-      simp only [slAct, M, mat, aQadj, aP, Matrix.smul_apply, smul_eq_mul,
-        Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-      have hden : scale * (-(Q₃ - Q₂) * (P₃ - P₁) + (Q₃ - Q₁) * (P₃ - P₂)) * P₂ +
-          scale * (-(Q₃ - Q₂) * (-P₂ * (P₃ - P₁)) + (Q₃ - Q₁) * (-P₁ * (P₃ - P₂))) =
-          scale * (Q₃ - Q₁) * (P₂ - P₁) * (P₃ - P₂) := by ring
-      have hnum : scale * (-Q₁ * (Q₃ - Q₂) * (P₃ - P₁) + Q₂ * (Q₃ - Q₁) * (P₃ - P₂)) * P₂ +
-          scale * (-Q₁ * (Q₃ - Q₂) * (-P₂ * (P₃ - P₁)) + Q₂ * (Q₃ - Q₁) * (-P₁ * (P₃ - P₂))) =
-          Q₂ * (scale * (Q₃ - Q₁) * (P₂ - P₁) * (P₃ - P₂)) := by ring
-      have hsc : scale ≠ 0 := div_ne_zero hs0 hQprod
-      have hne : scale * (Q₃ - Q₁) * (P₂ - P₁) * (P₃ - P₂) ≠ 0 :=
-        mul_ne_zero (mul_ne_zero (mul_ne_zero hsc hQ31')
-          (sub_ne_zero.mpr h12.symm)) (sub_ne_zero.mpr h23.symm)
-      simp only [hden, hnum, hne, ↓reduceIte, Option.some.injEq]
-      exact mul_div_cancel_right₀ Q₂ hne
-    · -- Check M • some P₃ = some Q₃
-      rw [pslPerm_mk]
-      simp only [slAct, M, mat, aQadj, aP, Matrix.smul_apply, smul_eq_mul,
-        Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-      have hden : scale * (-(Q₃ - Q₂) * (P₃ - P₁) + (Q₃ - Q₁) * (P₃ - P₂)) * P₃ +
-          scale * (-(Q₃ - Q₂) * (-P₂ * (P₃ - P₁)) + (Q₃ - Q₁) * (-P₁ * (P₃ - P₂))) =
-          scale * (Q₂ - Q₁) * (P₃ - P₂) * (P₃ - P₁) := by ring
-      have hnum : scale * (-Q₁ * (Q₃ - Q₂) * (P₃ - P₁) + Q₂ * (Q₃ - Q₁) * (P₃ - P₂)) * P₃ +
-          scale * (-Q₁ * (Q₃ - Q₂) * (-P₂ * (P₃ - P₁)) + Q₂ * (Q₃ - Q₁) * (-P₁ * (P₃ - P₂))) =
-          Q₃ * (scale * (Q₂ - Q₁) * (P₃ - P₂) * (P₃ - P₁)) := by ring
-      have hsc : scale ≠ 0 := div_ne_zero hs0 hQprod
-      have hne : scale * (Q₂ - Q₁) * (P₃ - P₂) * (P₃ - P₁) ≠ 0 :=
-        mul_ne_zero (mul_ne_zero (mul_ne_zero hsc (sub_ne_zero.mpr hQ12.symm))
-          (sub_ne_zero.mpr h23.symm)) hP31
-      simp only [hden, hnum, hne, ↓reduceIte, Option.some.injEq]
-      exact mul_div_cancel_right₀ Q₃ hne
+    · exact image P₁ Q₁ _ (by ring) (by ring)
+        (mul_ne_zero (mul_ne_zero (mul_ne_zero hscale (sub_ne_zero.mpr hQ23.symm))
+          (sub_ne_zero.mpr h12.symm)) hP31)
+    · exact image P₂ Q₂ _ (by ring) (by ring)
+        (mul_ne_zero (mul_ne_zero (mul_ne_zero hscale hQ31')
+          (sub_ne_zero.mpr h12.symm)) (sub_ne_zero.mpr h23.symm))
+    · exact image P₃ Q₃ _ (by ring) (by ring)
+        (mul_ne_zero (mul_ne_zero (mul_ne_zero hscale (sub_ne_zero.mpr hQ12.symm))
+          (sub_ne_zero.mpr h23.symm)) hP31)
 
 /-- Fixed point count `fix(g) = #{P ∈ PG₁(q) : g • P = P}`. -/
 noncomputable def fixCount (g : PSL2 F) : ℕ :=
   (Finset.univ.filter (fun P : PG1 F => pslPerm F g P = P)).card
+
+lemma fixCount_rat_eq_sum (g : PSL2 F) :
+    (fixCount g : ℚ) = ∑ P : PG1 F, if pslPerm F g P = P then (1 : ℚ) else 0 := by
+  rw [fixCount, Finset.sum_boole]
+
+lemma fixCount_mul_rat_eq_sum (g k : PSL2 F) :
+    (fixCount (g * k) : ℚ) =
+      ∑ P : PG1 F, if pslPerm F k P = pslPerm F g⁻¹ P then (1 : ℚ) else 0 := by
+  rw [fixCount_rat_eq_sum]
+  simp only [map_mul, Equiv.Perm.mul_apply, map_inv, Equiv.Perm.inv_def, Equiv.eq_symm_apply]
 
 lemma fixCount_inv (g : PSL2 F) : fixCount g⁻¹ = fixCount g := by
   unfold fixCount

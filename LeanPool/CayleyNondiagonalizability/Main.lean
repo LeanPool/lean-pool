@@ -188,10 +188,10 @@ theorem not_isGammaDiagonalizable_of_mod4 (F : Type) [Field F] [Fintype F]
   have heP_ne : ePlus F (none, none) ≠ 0 := by
     change q * (q - 1) / (q + 1) ≠ 0
     exact div_ne_zero (mul_ne_zero (card_pos_rat hq).ne' (card_sub_one_ne_zero_rat hq))
-      (card_add_one_ne_zero_rat hq)
+      card_add_one_ne_zero_rat
   have hlam_ne : lam ≠ 0 := by
     simp only [lam]
-    exact div_ne_zero (mul_ne_zero (branchCount_ne_zero_rat (F := F)) (card_add_one_ne_zero_rat hq))
+    exact div_ne_zero (mul_ne_zero (branchCount_ne_zero_rat (F := F)) card_add_one_ne_zero_rat)
       two_ne_zero
   rw [heM0, mul_zero, add_zero] at h11
   exact (mul_ne_zero hlam_ne heP_ne) h11

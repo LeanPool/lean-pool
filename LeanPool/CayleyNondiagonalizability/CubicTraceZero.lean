@@ -30,10 +30,7 @@ lemma sum_fixCount (hq : Fintype.card F % 4 = 3) :
   set B := Finset.univ.filter (fun g : PSL2 F => pslPerm F g none = none)
   have h1 : ∑ k : PSL2 F, (fixCount k : ℚ) =
       ∑ P : PG1 F, ((Finset.univ.filter (fun k : PSL2 F => pslPerm F k P = P)).card : ℚ) := by
-    have hstep : ∀ k : PSL2 F, (fixCount k : ℚ) =
-        ∑ P : PG1 F, if pslPerm F k P = P then (1 : ℚ) else 0 := by
-      intro k; unfold fixCount; rw [Finset.sum_boole]
-    simp_rw [hstep]
+    simp_rw [fixCount_rat_eq_sum]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun P _ => by rw [Finset.sum_boole]
   have hconst : ∀ P : PG1 F,
@@ -74,24 +71,8 @@ lemma sum_fixCount_pair (hq : Fintype.card F % 4 = 3) {r : F} (hr : r ≠ 0) :
           if pslPerm F k P.1 = P.1 ∧ pslPerm F k P.2 = pslPerm F (hPow (-r)) P.2 then
             (1 : ℚ) else 0 := by
       intro k
-      have hf1 : (fixCount k : ℚ) = ∑ P₁ : PG1 F, if pslPerm F k P₁ = P₁ then (1 : ℚ) else 0 := by
-        unfold fixCount; rw [Finset.sum_boole]
-      have hf2 : (fixCount (hPow r * k) : ℚ) =
-          ∑ P₂ : PG1 F, if pslPerm F k P₂ = pslPerm F (hPow (-r)) P₂ then (1 : ℚ) else 0 := by
-        unfold fixCount
-        rw [Finset.sum_boole]
-        congr 2
-        ext P₂
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-        rw [map_mul, Equiv.Perm.mul_apply, ← hPow_neg]
-        constructor
-        · intro h
-          have h' := congrArg (pslPerm F (hPow r)⁻¹) h
-          rwa [← Equiv.Perm.mul_apply, ← map_mul, inv_mul_cancel, map_one,
-            Equiv.Perm.one_apply] at h'
-        · intro h
-          rw [h, ← Equiv.Perm.mul_apply, ← map_mul, mul_inv_cancel, map_one]; rfl
-      rw [hf1, hf2, Fintype.sum_prod_type, Finset.sum_mul]
+      rw [fixCount_rat_eq_sum k, fixCount_mul_rat_eq_sum, hPow_neg,
+        Fintype.sum_prod_type, Finset.sum_mul]
       refine Finset.sum_congr rfl fun P₁ _ => ?_
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun P₂ _ => ?_
@@ -139,11 +120,7 @@ lemma sum_fixCount_pair (hq : Fintype.card F % 4 = 3) {r : F} (hr : r ≠ 0) :
       have h12 : P₁ ≠ P₂ := (Finset.mem_filter.mp hP).2
       by_cases hQ : P₁ ≠ pslPerm F (hPow (-r)) P₂
       · dsimp only; rw [ite_eq_left hQ]
-        have h2 := card_stab_two_points hq h12 hQ
-        have h1' : 1 ≤ Fintype.card F := by have := card_ge_three hq; omega
-        have hq' := congrArg (fun n : ℕ => (n : ℚ)) h2
-        push_cast [Nat.cast_sub h1'] at hq'
-        dsimp only [q]; linarith
+        exact card_stab_two_points_rat hq h12 hQ
       · dsimp only; rw [ite_eq_right hQ]
         push Not at hQ
         have hempty : Finset.univ.filter (fun k : PSL2 F =>
@@ -215,27 +192,31 @@ lemma sum_fixCount_pair (hq : Fintype.card F % 4 = 3) {r : F} (hr : r ≠ 0) :
   rw [hdiag, hoff, card_psl2_rat hq]
   ring
 
+/-- The nonzero distinct differences used to parameterize triples of finite points. -/
+def triplePairDomain (K : Type*) [Zero K] [DecidableEq K] [Fintype K] : Finset (K × K) :=
+  (Finset.univ.erase (0 : K) ×ˢ Finset.univ.erase (0 : K)).filter (fun p : K × K => p.1 ≠ p.2)
+
+omit [Fintype F] [DecidableEq F] [Fintype (PSL2 F)] [DecidableEq (PSL2 F)] in
+/-- The quotient of the two triple products for the differences `p` shifted by `a` and `b`. -/
+def triplePairRatio (a b : F) (p : F × F) : F :=
+  ((p.1 - a) * (p.2 - b) * ((p.1 - p.2) + (b - a))) / (p.1 * p.2 * (p.1 - p.2))
+
 omit [DecidableEq (PSL2 F)] [Fintype (PSL2 F)] in
 /-- Odd-cubic character sum evaluation for all branches `(α, β) ∈ branches F`. -/
 lemma cubic_char_sum_eq (hq : Fintype.card F % 4 = 3) {α β : ℤ}
     (hab : (α, β) ∈ branches F) :
     let a : F := (α : F)
     let b : F := (β : F)
-    ∑ p ∈ (Finset.univ.erase (0 : F) ×ˢ Finset.univ.erase (0 : F)).filter
-        (fun p : F × F => p.1 ≠ p.2),
-      eta F (((p.1 - a) * (p.2 - b) * ((p.1 - p.2) + (b - a))) / (p.1 * p.2 * (p.1 - p.2))) =
-      -((Fintype.card F : ℚ) - 2) := by
+    ∑ p ∈ triplePairDomain F, eta F (triplePairRatio a b p) = -((Fintype.card F : ℚ) - 2) := by
   set a : F := (α : F)
   set b : F := (β : F)
   have h2 : (2 : F) ≠ 0 := two_ne_zero_of_mod4 hq
   -- Reparametrize (x, y) by (t, z) ∈ (F \ {0, 1}) × Fˣ via x = t / z, y = 1 / z
-  set Dom := (Finset.univ.erase (0 : F) ×ˢ Finset.univ.erase (0 : F)).filter
-    (fun p : F × F => p.1 ≠ p.2)
+  set Dom := triplePairDomain F
   set Tset := (Finset.univ.erase (0 : F)).erase (1 : F)
   set Zset := Finset.univ.erase (0 : F)
   have hreparam :
-      ∑ p ∈ Dom,
-        eta F (((p.1 - a) * (p.2 - b) * ((p.1 - p.2) + (b - a))) / (p.1 * p.2 * (p.1 - p.2))) =
+      ∑ p ∈ Dom, eta F (triplePairRatio a b p) =
       ∑ t ∈ Tset, ∑ z ∈ Zset,
         eta F (((t - a * z) * (1 - b * z) * ((t - 1) + (b - a) * z)) / (t * (t - 1))) := by
     have hprod_rhs :
@@ -250,14 +231,14 @@ lemma cubic_char_sum_eq (hq : Fintype.card F % 4 = 3) {α β : ℤ}
     rw [hprod_rhs]
     refine Finset.sum_bij (fun p _ => (p.1 / p.2, p.2⁻¹)) ?_ ?_ ?_ ?_
     · intro ⟨x, y⟩ hp
-      simp only [Dom, Tset, Zset, Finset.mem_filter, Finset.mem_product, Finset.mem_erase,
-        Finset.mem_univ, and_true] at hp ⊢
+      simp only [Dom, triplePairDomain, Tset, Zset, Finset.mem_filter, Finset.mem_product,
+        Finset.mem_erase, Finset.mem_univ, and_true] at hp ⊢
       rcases hp with ⟨⟨hx0, hy0⟩, hxy⟩
       refine ⟨⟨?_, div_ne_zero hx0 hy0⟩, inv_ne_zero hy0⟩
       intro hdiv
       exact hxy (by rw [div_eq_one_iff_eq hy0] at hdiv; exact hdiv)
     · intro ⟨x₁, y₁⟩ h1 ⟨x₂, y₂⟩ h2 h
-      simp only [Dom, Finset.mem_filter, Finset.mem_product, Finset.mem_erase,
+      simp only [Dom, triplePairDomain, Finset.mem_filter, Finset.mem_product, Finset.mem_erase,
         Finset.mem_univ, and_true] at h1 h2
       rcases Prod.mk.inj h with ⟨ht, hz⟩
       have hy : y₁ = y₂ := inv_injective hz
@@ -267,8 +248,8 @@ lemma cubic_char_sum_eq (hq : Fintype.card F % 4 = 3) {α β : ℤ}
         rwa [div_mul_cancel₀ _ h1.1.2, div_mul_cancel₀ _ h1.1.2] at this
       exact Prod.ext hx rfl
     · intro ⟨t, z⟩ htz
-      simp only [Dom, Tset, Zset, Finset.mem_filter, Finset.mem_product, Finset.mem_erase,
-        Finset.mem_univ, and_true] at htz ⊢
+      simp only [Dom, triplePairDomain, Tset, Zset, Finset.mem_filter, Finset.mem_product,
+        Finset.mem_erase, Finset.mem_univ, and_true] at htz ⊢
       rcases htz with ⟨⟨ht1, ht0⟩, hz0⟩
       refine ⟨(t / z, 1 / z), ⟨⟨div_ne_zero ht0 hz0, div_ne_zero one_ne_zero hz0⟩, ?_⟩, ?_⟩
       · intro h; apply ht1; field_simp at h; exact h
@@ -276,13 +257,14 @@ lemma cubic_char_sum_eq (hq : Fintype.card F % 4 = 3) {α β : ℤ}
         · field_simp
         · field_simp
     · intro ⟨x, y⟩ hp
-      simp only [Dom, Finset.mem_filter, Finset.mem_product, Finset.mem_erase,
+      simp only [Dom, triplePairDomain, Finset.mem_filter, Finset.mem_product, Finset.mem_erase,
         Finset.mem_univ, and_true] at hp
       rcases hp with ⟨⟨hx0, hy0⟩, hxy⟩
       congr 1
       have hxy' : x - y ≠ 0 := sub_ne_zero.mpr hxy
       have hdiv1 : x / y - 1 ≠ 0 := by
         intro h0; exact hxy ((div_eq_one_iff_eq hy0).mp (sub_eq_zero.mp h0))
+      simp only [triplePairRatio]
       field_simp
   dsimp only
   rw [hreparam]
@@ -300,20 +282,13 @@ lemma cubic_char_sum_eq (hq : Fintype.card F % 4 = 3) {α β : ℤ}
       simp only [P, mul_zero, sub_zero, add_zero, mul_one]
       exact div_self (mul_ne_zero ht0 ht1')
     have hodd_exists : ∃ z₀ : F, ∀ w : F, P (z₀ - w) = - P (z₀ + w) := by
-      unfold branches at hab
-      by_cases h3 : (3 : F) = 0
-      · simp only [h3, ↓reduceIte, List.mem_singleton, Prod.mk.injEq] at hab
-        rcases hab with ⟨rfl, rfl⟩
-        refine ⟨(t - 1) / 2, fun w => ?_⟩
+      rcases mem_branches_cases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · refine ⟨(t - 1) / 2, fun w => ?_⟩
         simp only [P, a, b]; push_cast; field_simp; ring
-      · simp only [h3, ↓reduceIte, List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hab
-        rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-        · refine ⟨(t - 1) / 2, fun w => ?_⟩
-          simp only [P, a, b]; push_cast; field_simp; ring
-        · refine ⟨1 / 2, fun w => ?_⟩
-          simp only [P, a, b]; push_cast; field_simp; ring
-        · refine ⟨-t / 2, fun w => ?_⟩
-          simp only [P, a, b]; push_cast; field_simp; ring
+      · refine ⟨1 / 2, fun w => ?_⟩
+        simp only [P, a, b]; push_cast; field_simp; ring
+      · refine ⟨-t / 2, fun w => ?_⟩
+        simp only [P, a, b]; push_cast; field_simp; ring
     rcases hodd_exists with ⟨z₀, hodd⟩
     have htot : ∑ z : F, eta F (P z) = 0 := sum_eta_odd_shifted hq P z₀ hodd
     have hsplit : eta F (P 0) + ∑ z ∈ Zset, eta F (P z) = ∑ z : F, eta F (P z) :=
@@ -338,55 +313,26 @@ lemma card_valid_pairs (hq : Fintype.card F % 4 = 3) {α β : ℤ}
     let a : F := (α : F)
     let b : F := (β : F)
     (((Finset.univ.erase (0 : F) ×ˢ Finset.univ.erase (0 : F)).filter
-        (fun p : F × F => p.1 ≠ p.2 ∧
-          ((p.1 - a) * (p.2 - b) * ((p.1 - p.2) + (b - a))) / (p.1 * p.2 * (p.1 - p.2)) ≠ 0)).card
-            : ℚ) =
+        (fun p : F × F => p.1 ≠ p.2 ∧ triplePairRatio a b p ≠ 0)).card : ℚ) =
       (Fintype.card F : ℚ) ^ 2 - 6 * (Fintype.card F : ℚ) + 10 := by
   set a : F := (α : F)
   set b : F := (β : F)
-  have h2 : (2 : F) ≠ 0 := two_ne_zero_of_mod4 hq
-  -- Key distinctness facts for all branches
-  have hdist : a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧ a - b ≠ 0 ∧ a - b ≠ a := by
-    unfold branches at hab
-    by_cases h3 : (3 : F) = 0
-    · simp only [h3, ↓reduceIte, List.mem_singleton, Prod.mk.injEq] at hab
-      rcases hab with ⟨rfl, rfl⟩
-      simp only [a, b]; push_cast
-      refine ⟨one_ne_zero, neg_ne_zero.mpr one_ne_zero, ?_, ?_, ?_⟩
-      · intro h; exact h2 (by linear_combination h)
-      · intro h; exact h2 (by linear_combination h)
-      · intro h; exact neg_ne_zero.mpr one_ne_zero (by linear_combination -h)
-    · simp only [h3, ↓reduceIte, List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hab
-      rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-      · simp only [a, b]; push_cast
-        refine ⟨one_ne_zero, neg_ne_zero.mpr one_ne_zero, ?_, ?_, ?_⟩
-        · intro h; exact h2 (by linear_combination h)
-        · intro h; exact h2 (by linear_combination h)
-        · intro h; exact one_ne_zero (by linear_combination h)
-      · simp only [a, b]; push_cast
-        refine ⟨one_ne_zero, h2, ?_, ?_, ?_⟩
-        · intro h; exact one_ne_zero (by linear_combination -h)
-        · intro h; exact one_ne_zero (by linear_combination -h)
-        · intro h; exact h2 (by linear_combination -h)
-      · simp only [a, b]; push_cast
-        refine ⟨neg_ne_zero.mpr h2, neg_ne_zero.mpr one_ne_zero, ?_, ?_, ?_⟩
-        · intro h; exact one_ne_zero (by linear_combination -h)
-        · intro h; exact one_ne_zero (by linear_combination -h)
-        · intro h; exact one_ne_zero (by linear_combination h)
-  rcases hdist with ⟨ha0, hb0, hab_ne, hab_sub, hab_ne_a⟩
+  obtain ⟨ha0, hb0, hab_ne⟩ := branch_exponents_distinct hab (two_ne_zero_of_mod4 hq)
+  have hab_sub : a - b ≠ 0 := sub_ne_zero.mpr hab_ne
+  have hab_ne_a : a - b ≠ a := fun h => hb0 (by linear_combination -h)
   -- Rewrite the valid set as Box \ (L1 ∪ L2)
   set Box := (Finset.univ.erase (0 : F)).erase a ×ˢ (Finset.univ.erase (0 : F)).erase b
   set L1 := Box.filter (fun p : F × F => p.1 = p.2)
   set L2 := Box.filter (fun p : F × F => p.2 = p.1 - a + b)
-  set V := (Finset.univ.erase (0 : F) ×ˢ Finset.univ.erase (0 : F)).filter
-    (fun p : F × F => p.1 ≠ p.2 ∧
-      ((p.1 - a) * (p.2 - b) * ((p.1 - p.2) + (b - a))) / (p.1 * p.2 * (p.1 - p.2)) ≠ 0)
+  set V := (triplePairDomain F).filter (fun p => triplePairRatio a b p ≠ 0)
   have hV_eq : V = (Box \ L1) \ L2 := by
-    ext ⟨x, y⟩
-    simp only [V, Box, L1, L2, Finset.mem_sdiff, Finset.mem_filter, Finset.mem_product,
-      Finset.mem_erase, Finset.mem_univ, and_true]
+    refine Finset.ext fun ⟨x, y⟩ => ?_
+    unfold V triplePairDomain
+    rw [Finset.mem_filter, Finset.mem_filter]
+    simp only [triplePairRatio, Box, L1, L2, Finset.mem_sdiff, Finset.mem_filter,
+      Finset.mem_product, Finset.mem_erase, Finset.mem_univ, and_true]
     constructor
-    · rintro ⟨⟨hx0, hy0⟩, hxy, hdiv⟩
+    · rintro ⟨⟨⟨hx0, hy0⟩, hxy⟩, hdiv⟩
       have hnum : (x - a) * (y - b) * (x - y + (b - a)) ≠ 0 :=
         (div_ne_zero_iff.mp hdiv).1
       have hxa : x ≠ a := fun h => hnum (by simp [h])
@@ -396,7 +342,7 @@ lemma card_valid_pairs (hq : Fintype.card F % 4 = 3) {α β : ℤ}
     · rintro ⟨⟨⟨⟨hxa, hx0⟩, ⟨hyb, hy0⟩⟩, hnot1⟩, hnot2⟩
       have hxy : x ≠ y := fun h => hnot1 ⟨⟨⟨hxa, hx0⟩, ⟨hyb, hy0⟩⟩, h⟩
       have hline : y ≠ x - a + b := fun h => hnot2 ⟨⟨⟨hxa, hx0⟩, ⟨hyb, hy0⟩⟩, h⟩
-      refine ⟨⟨hx0, hy0⟩, hxy, div_ne_zero ?_ ?_⟩
+      refine ⟨⟨⟨hx0, hy0⟩, hxy⟩, div_ne_zero ?_ ?_⟩
       · refine mul_ne_zero (mul_ne_zero (sub_ne_zero.mpr hxa) (sub_ne_zero.mpr hyb)) ?_
         intro h0; exact hline (by linear_combination -h0)
       · exact mul_ne_zero (mul_ne_zero hx0 hy0) (sub_ne_zero.mpr hxy)
@@ -468,6 +414,7 @@ lemma card_valid_pairs (hq : Fintype.card F % 4 = 3) {α β : ℤ}
   have hsub2 : L2.card ≤ Box.card - L1.card := by
     rw [← Finset.card_sdiff_of_subset hL1_sub]; exact Finset.card_le_card hL2_sub
   dsimp only
+  rw [← Finset.filter_filter]
   change (V.card : ℚ) = _
   rw [hVcard, Nat.cast_sub hsub2, Nat.cast_sub hsub1, hBox_card, hL1_card, hL2_card]
   have h2le : 2 ≤ Fintype.card F := by omega
@@ -519,16 +466,6 @@ private lemma lemma5_case2 (hq : Fintype.card F % 4 = 3) {a b : F}
     ∑ P ∈ Finset.univ.filter (fun P : PG1 F × PG1 F × PG1 F => tripleCls P = 1), cTriple a b P =
       3 * ((Fintype.card F : ℚ) * ((Fintype.card F : ℚ) - 1) / 2) := by
   set q : ℚ := (Fintype.card F : ℚ)
-  have h2_val : ∀ (P₁ P₂ Q₁ Q₂ : PG1 F), P₁ ≠ P₂ → Q₁ ≠ Q₂ →
-      ((Finset.univ.filter (fun k : PSL2 F => pslPerm F k P₁ = Q₁ ∧ pslPerm F k P₂ = Q₂)).card :
-        ℚ) =
-        (q - 1) / 2 := by
-    intro P₁ P₂ Q₁ Q₂ hP hQ
-    have h := card_stab_two_points hq hP hQ
-    have h1' : 1 ≤ Fintype.card F := by have := card_ge_three hq; omega
-    have hq' := congrArg (fun n : ℕ => (n : ℚ)) h
-    push_cast [Nat.cast_sub h1'] at hq'
-    dsimp only [q]; linarith
   set S12 := Finset.univ.image (fun x : F => ((none : PG1 F), (none : PG1 F), some x))
   set S13 := Finset.univ.image (fun x : F => ((none : PG1 F), some x, (none : PG1 F)))
   set S23 := Finset.univ.image (fun x : F => (some x, (none : PG1 F), (none : PG1 F)))
@@ -599,7 +536,8 @@ private lemma lemma5_case2 (hq : Fintype.card F % 4 = 3) {a b : F}
     rw [Finset.sum_image (fun x _ y _ h => by simpa using h)]
     have hterm : ∀ x : F, cTriple a b (none, none, some x) = (q - 1) / 2 := fun x => by
       simp only [cTriple, pslPerm_hPow_none, and_self_left, pslPerm_hPow_some]
-      exact h2_val none (some x) none (some (x + -b)) (by simp) (by simp)
+      exact card_stab_two_points_rat hq (P₁ := none) (P₂ := some x)
+        (Q₁ := none) (Q₂ := some (x + -b)) (by simp) (by simp)
     simp_rw [hterm, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring
   have hsum13 : ∑ P ∈ S13, cTriple a b P = q * (q - 1) / 2 := by
     rw [Finset.sum_image (fun x _ y _ h => by simpa using h)]
@@ -612,13 +550,15 @@ private lemma lemma5_case2 (hq : Fintype.card F % 4 = 3) {a b : F}
           pslPerm F k none = none ∧ pslPerm F k (some x) = some (x + -a)) := by
         ext k; simp; tauto
       rw [hfilt]
-      exact h2_val none (some x) none (some (x + -a)) (by simp) (by simp)
+      exact card_stab_two_points_rat hq (P₁ := none) (P₂ := some x)
+        (Q₁ := none) (Q₂ := some (x + -a)) (by simp) (by simp)
     simp_rw [hterm, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring
   have hsum23 : ∑ P ∈ S23, cTriple a b P = q * (q - 1) / 2 := by
     rw [Finset.sum_image (fun x _ y _ h => by simpa using h)]
     have hterm : ∀ x : F, cTriple a b (some x, none, none) = (q - 1) / 2 := fun x => by
       simp only [cTriple, pslPerm_hPow_none, and_self]
-      exact h2_val (some x) none (some x) none (by simp) (by simp)
+      exact card_stab_two_points_rat hq (P₁ := some x) (P₂ := none)
+        (Q₁ := some x) (Q₂ := none) (by simp) (by simp)
     simp_rw [hterm, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring
   rw [hsum12, hsum13, hsum23]; ring
 
@@ -803,10 +743,8 @@ private lemma lemma5_case4 (hq : Fintype.card F % 4 = 3) {α β : ℤ}
   set a : F := (α : F)
   set b : F := (β : F)
   set q : ℚ := (Fintype.card F : ℚ)
-  set Dom := (Finset.univ.erase (0 : F) ×ˢ Finset.univ.erase (0 : F)).filter
-    (fun p : F × F => p.1 ≠ p.2)
-  let R : F × F → F := fun p =>
-    ((p.1 - a) * (p.2 - b) * ((p.1 - p.2) + (b - a))) / (p.1 * p.2 * (p.1 - p.2))
+  set Dom := triplePairDomain F
+  let R := triplePairRatio a b
   have hbij :
       ∑ P ∈ Finset.univ.filter (fun P => tripleCls P = 3), cTriple a b P =
       ∑ P₁ : F, ∑ p ∈ Dom,
@@ -822,8 +760,8 @@ private lemma lemma5_case4 (hq : Fintype.card F % 4 = 3) {α β : ℤ}
       (fun (q3 : F × F × F) _ => (some q3.1, some (q3.1 + q3.2.1), some (q3.1 + q3.2.2)))
       ?_ ?_ ?_ ?_).symm
     · intro ⟨P₁, x, y⟩ h
-      simp only [Finset.mem_product, Finset.mem_univ, true_and, and_true, Dom, Finset.mem_filter,
-        Finset.mem_erase] at h ⊢
+      simp only [Finset.mem_product, Finset.mem_univ, true_and, and_true, Dom, triplePairDomain,
+        Finset.mem_filter, Finset.mem_erase] at h ⊢
       rcases h with ⟨⟨hx0, hy0⟩, hxy⟩
       have h12 : P₁ ≠ P₁ + x := fun e => hx0 (by linear_combination -e)
       have h13 : P₁ ≠ P₁ + y := fun e => hy0 (by linear_combination -e)
@@ -858,13 +796,13 @@ private lemma lemma5_case4 (hq : Fintype.card F % 4 = 3) {α β : ℤ}
               exact ⟨h2.1, h2.2.1, h2.2.2⟩
             refine ⟨(u₁, u₂ - u₁, u₃ - u₁), ?_, ?_⟩
             · simp only [Finset.mem_product, Finset.mem_univ, true_and, and_true, Dom,
-                Finset.mem_filter, Finset.mem_erase]
+                triplePairDomain, Finset.mem_filter, Finset.mem_erase]
               exact ⟨⟨sub_ne_zero.mpr hne.1.symm, sub_ne_zero.mpr hne.2.1.symm⟩,
                 fun e => hne.2.2 (by linear_combination e)⟩
             · simp
     · intro ⟨P₁, x, y⟩ h
-      simp only [Finset.mem_product, Finset.mem_univ, true_and, and_true, Dom, Finset.mem_filter,
-        Finset.mem_erase] at h
+      simp only [Finset.mem_product, Finset.mem_univ, true_and, and_true, Dom, triplePairDomain,
+        Finset.mem_filter, Finset.mem_erase] at h
       rcases h with ⟨⟨hx0, hy0⟩, hxy⟩
       have h12 : P₁ ≠ P₁ + x := fun e => hx0 (by linear_combination -e)
       have h13 : P₁ ≠ P₁ + y := fun e => hy0 (by linear_combination -e)
@@ -872,7 +810,7 @@ private lemma lemma5_case4 (hq : Fintype.card F % 4 = 3) {α β : ℤ}
       have hratio_eq :
           ((P₁ - (P₁ + x + -a)) * ((P₁ + x + -a) - (P₁ + y + -b)) * ((P₁ + y + -b) - P₁)) /
             ((P₁ - (P₁ + x)) * ((P₁ + x) - (P₁ + y)) * ((P₁ + y) - P₁)) = R (x, y) := by
-        simp only [R]
+        simp only [R, triplePairRatio]
         have hden1 : (P₁ - (P₁ + x)) * (P₁ + x - (P₁ + y)) * (P₁ + y - P₁) =
             -(x * y * (x - y)) := by ring
         have hnum1 : (P₁ - (P₁ + x + -a)) * (P₁ + x + -a - (P₁ + y + -b)) * (P₁ + y + -b - P₁) =
@@ -887,7 +825,7 @@ private lemma lemma5_case4 (hq : Fintype.card F % 4 = 3) {α β : ℤ}
         constructor
         · rintro ⟨hq12, hq13, hq23, hsq⟩
           refine ⟨?_, hsq⟩
-          simp only [R]
+          simp only [R, triplePairRatio]
           refine div_ne_zero ?_ (mul_ne_zero (mul_ne_zero hx0 hy0) (sub_ne_zero.mpr hxy))
           refine mul_ne_zero (mul_ne_zero ?_ ?_) ?_
           · intro h0; exact hq12 (by linear_combination -h0)
@@ -930,15 +868,9 @@ private lemma lemma5_case4 (hq : Fintype.card F % 4 = 3) {α β : ℤ}
         simp [hempty]
   rw [hbij, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Finset.sum_boole]
   have hsq_count := two_mul_card_sq_eq Dom R
-  have hvalid := card_valid_pairs hq hab
-  have hsum_eta := cubic_char_sum_eq hq hab
-  have hvalid' : ((Dom.filter (fun p => R p ≠ 0)).card : ℚ) = q ^ 2 - 6 * q + 10 := by
-    have hfilt : Dom.filter (fun p => R p ≠ 0) =
-        (Finset.univ.erase (0 : F) ×ˢ Finset.univ.erase (0 : F)).filter
-          (fun p : F × F => p.1 ≠ p.2 ∧ R p ≠ 0) := by
-      ext p; simp [Dom, and_assoc]
-    rw [hfilt]; exact hvalid
-  rw [hvalid', hsum_eta] at hsq_count
+  have hvalid : ((Dom.filter (fun p => R p ≠ 0)).card : ℚ) = q ^ 2 - 6 * q + 10 := by
+    simpa only [Dom, R, triplePairDomain, Finset.filter_filter] using card_valid_pairs hq hab
+  rw [hvalid, cubic_char_sum_eq hq hab] at hsq_count
   dsimp only [q] at hsq_count ⊢
   linear_combination (Fintype.card F : ℚ) / 2 * hsq_count
 
@@ -952,24 +884,7 @@ lemma lemma5_triple_sum_zero (hq : Fintype.card F % 4 = 3) {α β : ℤ}
       ((fixCount ((hElem F) ^ β * k) : ℚ) - 1) = 0 := by
   set a : F := (α : F)
   set b : F := (β : F)
-  have h2 : (2 : F) ≠ 0 := two_ne_zero_of_mod4 hq
-  have hdist : a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b := by
-    unfold branches at hab
-    by_cases h3 : (3 : F) = 0
-    · simp only [h3, ↓reduceIte, List.mem_singleton, Prod.mk.injEq] at hab
-      rcases hab with ⟨rfl, rfl⟩
-      simp only [a, b]; push_cast
-      exact ⟨one_ne_zero, neg_ne_zero.mpr one_ne_zero, fun h => h2 (by linear_combination h)⟩
-    · simp only [h3, ↓reduceIte, List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hab
-      rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-      · simp only [a, b]; push_cast
-        exact ⟨one_ne_zero, neg_ne_zero.mpr one_ne_zero, fun h => h2 (by linear_combination h)⟩
-      · simp only [a, b]; push_cast
-        exact ⟨one_ne_zero, h2, fun h => one_ne_zero (by linear_combination -h)⟩
-      · simp only [a, b]; push_cast
-        exact ⟨neg_ne_zero.mpr h2, neg_ne_zero.mpr one_ne_zero,
-          fun h => one_ne_zero (by linear_combination -h)⟩
-  rcases hdist with ⟨ha0, hb0, hab_ne⟩
+  obtain ⟨ha0, hb0, hab_ne⟩ := branch_exponents_distinct hab (two_ne_zero_of_mod4 hq)
   have hba0 : b - a ≠ 0 := sub_ne_zero.mpr hab_ne.symm
   have hT1_0 : ∑ k : PSL2 F, (fixCount k : ℚ) = (Fintype.card (PSL2 F) : ℚ) := sum_fixCount hq
   have hT1_a : ∑ k : PSL2 F, (fixCount ((hElem F) ^ α * k) : ℚ) = (Fintype.card (PSL2 F) : ℚ) :=
@@ -1024,32 +939,14 @@ lemma lemma5_triple_sum_zero (hq : Fintype.card F % 4 = 3) {α β : ℤ}
   have hT3_eq : ∑ k : PSL2 F,
       (fixCount k : ℚ) * (fixCount (hPow a * k) : ℚ) * (fixCount (hPow b * k) : ℚ) =
       ∑ P : PG1 F × PG1 F × PG1 F, cTriple a b P := by
-    have hfix_shift : ∀ (r : F) (k : PSL2 F),
-        (fixCount (hPow r * k) : ℚ) =
-          ∑ P : PG1 F, if pslPerm F k P = pslPerm F (hPow (-r)) P then (1 : ℚ) else 0 := by
-      intro r k
-      unfold fixCount
-      rw [Finset.sum_boole]
-      congr 2
-      ext P
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      rw [map_mul, Equiv.Perm.mul_apply, ← hPow_neg]
-      constructor
-      · intro h
-        have h' := congrArg (pslPerm F (hPow r)⁻¹) h
-        rwa [← Equiv.Perm.mul_apply, ← map_mul, inv_mul_cancel, map_one,
-          Equiv.Perm.one_apply] at h'
-      · intro h
-        rw [h, ← Equiv.Perm.mul_apply, ← map_mul, mul_inv_cancel, map_one]; rfl
     have hprod : ∀ k : PSL2 F,
         (fixCount k : ℚ) * (fixCount (hPow a * k) : ℚ) * (fixCount (hPow b * k) : ℚ) =
         ∑ P : PG1 F × PG1 F × PG1 F,
           if pslPerm F k P.1 = P.1 ∧ pslPerm F k P.2.1 = pslPerm F (hPow (-a)) P.2.1 ∧
             pslPerm F k P.2.2 = pslPerm F (hPow (-b)) P.2.2 then (1 : ℚ) else 0 := by
       intro k
-      have hf0 : (fixCount k : ℚ) = ∑ P₁ : PG1 F, if pslPerm F k P₁ = P₁ then (1 : ℚ) else 0 := by
-        unfold fixCount; rw [Finset.sum_boole]
-      rw [hf0, hfix_shift a k, hfix_shift b k, mul_assoc, Fintype.sum_prod_type]
+      rw [fixCount_rat_eq_sum k, fixCount_mul_rat_eq_sum (hPow a), fixCount_mul_rat_eq_sum (hPow b),
+        hPow_neg, hPow_neg, mul_assoc, Fintype.sum_prod_type]
       simp_rw [Fintype.sum_prod_type]
       rw [Finset.sum_mul]
       refine Finset.sum_congr rfl fun P₁ _ => ?_
