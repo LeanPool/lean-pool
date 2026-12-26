@@ -203,13 +203,13 @@ theorem native_increment_law {P : @Measure Ω mΩ} {K : ι → ι → ℝ} {g h 
     (fun _ ↦ (measurable_pi_apply t).sub (measurable_pi_apply s))
   apply hi.hasLaw_pi
   intro i
-  have hv : nndist (t : ℝ) (s : ℝ) = t - s := by
+  have hv : nnDist (t : ℝ) (s : ℝ) = t - s := by
     apply NNReal.eq
     rw [coe_nnDist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr (show (s : ℝ) ≤ (t : ℝ) from hst)),
       NNReal.coe_sub hst]
   rw [← hv]
   change HasLaw (fun w ↦ path.noise i t w - path.noise i s w)
-    (gaussianReal 0 (nndist (t : ℝ) (s : ℝ))) P
+    (gaussianReal 0 (nnDist (t : ℝ) (s : ℝ))) P
   exact (path.brownian i).hasLaw_sub t s
 
 end C173.Call01

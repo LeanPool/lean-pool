@@ -75,15 +75,19 @@ private theorem coeff_quarticSignature (g : ι → ℝ) (K : ι → ι → ℝ) 
     _ = ∑ k, if k = i then g k * K k j else 0 := by
       apply Finset.sum_congr rfl
       intro k _
-      by_cases hk : k = i <;> simp [hk]
+      by_cases hk : k = i
+      · subst k
+        simp
+      · have hki : ¬i = k := Ne.symm hk
+        simp [hk, hki]
     _ = _ := by simp
 
 private theorem coeff_fieldSignature (g h : ι → ℝ) (i : ι) :
     (fieldSignature g h).coeff (Finsupp.single i 3) = g i * h i := by
   classical
   simp only [fieldSignature, coeff_sum, coeff_monomial,
-    Finsupp.single_left_inj (by decide : (3 : ℕ) ≠ 0), Finset.sum_ite_eq', Finset.mem_univ,
-    ite_true]
+    Finsupp.single_left_inj (by decide : (3 : ℕ) ≠ 0)]
+  simp
 
 /-- All relabelings that preserve the recovered quartic strengths. -/
 noncomputable def strengthPermutations (g : ι → ℝ) : Finset (Equiv.Perm ι) := by

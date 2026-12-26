@@ -39,7 +39,7 @@ theorem nativeCenteredFourth_memLp (α κ T : ℝ) :
   let m (y : ℝ) := y/16
   have h₂ : MemLp (fun y : ℝ ↦ y ^ 2) 2 Q := by
     have hh := (memLp_id_gaussianReal' (μ := 0) (v := Real.toNNReal (16 * T/α))
-      4 (by norm_num)).norm_rpow_div 2
+      4 (by norm_num)).norm_rpow_div (q := 2) (Or.inr (by norm_num)) ENNReal.ofNat_ne_top
     have hcast : (4 : ℝ≥0∞) / 2 = 2 := by
       rw [show (4 : ℝ≥0∞) = 2 * 2 by norm_num,
         ENNReal.mul_div_cancel_right (by norm_num) (by simp)]
@@ -52,7 +52,7 @@ theorem nativeCenteredFourth_memLp (α κ T : ℝ) :
     exact hh
   have h₄ : MemLp (fun y : ℝ ↦ y ^ 4) 2 Q := by
     have hh := (memLp_id_gaussianReal' (μ := 0) (v := Real.toNNReal (16 * T/α))
-      8 (by norm_num)).norm_rpow_div 4
+      8 (by norm_num)).norm_rpow_div (q := 4) (Or.inr (by norm_num)) ENNReal.ofNat_ne_top
     have hcast : (8 : ℝ≥0∞) / 4 = 2 := by
       rw [show (8 : ℝ≥0∞) = 2 * 4 by norm_num,
         ENNReal.mul_div_cancel_right (by norm_num) (by simp)]
@@ -270,6 +270,9 @@ theorem native_normalized_static_contrast_l2_error {α κ T : ℝ}
         congr 1
         unfold C
         ring
-  exact ⟨memLp_iff.2 (herr.trans_lt ENNReal.ofReal_lt_top), herr⟩
+  have hErr : MemLp (fun y ↦ v * (rR y-rS y)-F y) 2 Q := by
+    rw [memLp_iff_eLpNorm_of_pos (by norm_num : (0 : ℝ≥0∞) < 2)]
+    exact herr.trans_lt ENNReal.ofReal_lt_top
+  exact ⟨hErr, herr⟩
 
 end C173.StaticEq30

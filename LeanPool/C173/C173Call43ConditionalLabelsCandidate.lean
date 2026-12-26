@@ -105,7 +105,7 @@ theorem native_pair_label_moments {L : Type} [Finite L]
     let V := pairLabels G α κ a i t
     (∀ p, (∫ x, V x p ∂μ) = α^(a p).val * (y (t p)/16)) ∧
     (∀ p q, cov[fun x ↦ V x p, fun x ↦ V x q; μ] =
-      darkCovEntry G α κ T (t p).1 (t q).1 (a p) (a q) (i p) (i q)) := by
+      darkCovEntry G α κ T (t p).val (t q).val (a p) (a q) (i p) (i q)) := by
   classical
   let : Fintype L := Fintype.ofFinite L
   dsimp only
@@ -114,7 +114,7 @@ theorem native_pair_label_moments {L : Type} [Finite L]
   let V := pairLabels G α κ a i t
   let LIFT := Call34.brightLift (ι := Site) y
   let W (w : Ω) := D w + LIFT
-  let z (p : L) (w : Ω) := literalDarkLeg G α κ (a p) (path.state (t p).1 w) (i p)
+  let z (p : L) (w : Ω) := literalDarkLeg G α κ (a p) (path.state (t p).val w) (i p)
   let m (p : L) := α^(a p).val * (y (t p)/16)
   have hHp : 0 < (H : ℝ) := NNReal.coe_pos.mpr hH
   have hProj : Continuous (Call34.darkProject (ι := Site) (H := (H : ℝ))) := by
@@ -135,12 +135,12 @@ theorem native_pair_label_moments {L : Type} [Finite L]
     (measurable_pi_apply p).comp (pairLabels_measurable G α κ a i t)
   have hRep (p : L) : (fun w ↦ V (W w) p) =ᵐ[P] fun w ↦ z p w + m p := by
     filter_upwards [path.stateSegment_ae_extend hHp] with w hw
-    have he := hw (t p).1 (t p).2
-    simp only [extendPath, projIcc_of_mem hHp.le (t p).2] at he
-    have hd : (D w) (t p) = darkState (path.state (t p).1 w) := by
+    have he := hw (t p).val (t p).property
+    simp only [extendPath, projIcc_of_mem hHp.le (t p).property] at he
+    have hd : (D w) (t p) = darkState (path.state (t p).val w) := by
       funext j
       change X w (t p) j - (∑ k, X w (t p) k) / (Fintype.card Site : ℝ) = _
-      rw [show X w (t p) = path.state (t p).1 w from he]
+      rw [show X w (t p) = path.state (t p).val w from he]
       norm_num [darkState, Site]
     have hb : LIFT (t p) = fun _ ↦ y (t p)/16 := by
       funext j
@@ -153,7 +153,9 @@ theorem native_pair_label_moments {L : Type} [Finite L]
       simp only [Call27.linearMode, Pi.add_apply, mul_add, Finset.sum_add_distrib]
     rw [hlin, pair_constant_leg]
     rfl
-  have hz (p : L) := native_dark_moments G hK hα hκ hT path hind hH (a p) (i p) (t p).1 (t p).2
+  have hz (p : L) :=
+    native_dark_moments G hK hα hκ hT path hind hH (a p) (i p)
+      (t p).val (t p).property
   change (∀ p, (∫ x, V x p ∂Call34.shiftedDarkKernel (P.map D) y) = m p) ∧
     (∀ p q, cov[fun x ↦ V x p, fun x ↦ V x q; Call34.shiftedDarkKernel (P.map D) y] = _)
   rw [hμ]
@@ -168,7 +170,7 @@ theorem native_pair_label_moments {L : Type} [Finite L]
       covariance_add_const_left ((hz p).1.integrable (by norm_num)),
       covariance_add_const_right ((hz q).1.integrable (by norm_num))]
     exact native_pair_dark_covariance G hK hα hκ hT path hind hH
-      (a p) (a q) (i p) (i q) (t p).2 (t q).2
+      (a p) (a q) (i p) (i q) (t p).property (t q).property
 
 /-- Wick readback with the original label list, the explicit optical mean,
 and the literal Rook or Shrikhande time covariance at every pair of labels. -/
@@ -182,7 +184,7 @@ theorem native_pair_conditional_occurrence {L : Type} [Finite L]
     let μ := Call34.shiftedDarkKernel (P.map (Call34.darkProject ∘ path.stateSegment H)) y
     (∫ x, Call29.occurrenceProduct (pairLabels G α κ a i t x) labels ∂μ) =
       Call17.wickFuel (fun p ↦ α^(a p).val * (y (t p)/16))
-        (fun p q ↦ darkCovEntry G α κ T (t p).1 (t q).1 (a p) (a q) (i p) (i q))
+        (fun p q ↦ darkCovEntry G α κ T (t p).val (t q).val (a p) (a q) (i p) (i q))
         labels.length labels := by
   classical
   let : Fintype L := Fintype.ofFinite L

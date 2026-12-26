@@ -107,8 +107,8 @@ theorem native_eq24_common_polynomial_moments
     let F := eq24Legs (harmonicGraphMatrix G α κ) a i t
     let F' := eq24Legs (harmonicGraphMatrix G' α κ) a i' t
     let m := fun l ↦ α ^ (a l) * (y (t l)/(Fintype.card U : ℝ))
-    let p := fun l r ↦ eq24CommonPolynomial G G' α κ T d (a l) (a r) (t l).1 (t r).1
-    let j := fun l r ↦ eq24BrightCorrection α T (Fintype.card U) (a l) (a r) (t l).1 (t r).1
+    let p := fun l r ↦ eq24CommonPolynomial G G' α κ T d (a l) (a r) (t l).val (t r).val
+    let j := fun l r ↦ eq24BrightCorrection α T (Fintype.card U) (a l) (a r) (t l).val (t r).val
     ((∀ l, (∫ x, F x l ∂μ) = m l) ∧
       (∀ l r, cov[fun x ↦ F x l, fun x ↦ F x r; μ] =
         (Polynomial.aeval (G.adjMatrix ℝ) (p l r)) (i l) (i r) + j l r)) ∧
@@ -119,22 +119,22 @@ theorem native_eq24_common_polynomial_moments
   obtain ⟨hMS, hCS⟩ := native_eq24_shifted_leg_moments G' hd' hα hκ hT S hiS hH y a i' t
   refine ⟨⟨hMR, ?_⟩, ⟨?_, ?_⟩⟩
   · intro l r
-    let f := hierarchySpectralKernel α κ T d (a l) (a r) (t l).1 (t r).1
-    let p := eq24CommonPolynomial G G' α κ T d (a l) (a r) (t l).1 (t r).1
+    let f := hierarchySpectralKernel α κ T d (a l) (a r) (t l).val (t r).val
+    let p := eq24CommonPolynomial G G' α κ T d (a l) (a r) (t l).val (t r).val
     have hP : Polynomial.aeval (G.adjMatrix ℝ) p = (adjacency_hermitian G).cfc f :=
       (Call39.common_spectralPolynomial (adjacency_hermitian G) (adjacency_hermitian G') f).1
-    have hD := common_poly_eval_degree G G' hd α κ T (a l) (a r) (t l).1 (t r).1
+    have hD := common_poly_eval_degree G G' hd α κ T (a l) (a r) (t l).val (t r).val
     exact (hCR l r).trans (dark_entry_eq_polynomial G hd p hP hD (i l) (i r))
   · intro l
     rw [hSize]
     exact hMS l
   · intro l r
     rw [hSize]
-    let f := hierarchySpectralKernel α κ T d (a l) (a r) (t l).1 (t r).1
-    let p := eq24CommonPolynomial G G' α κ T d (a l) (a r) (t l).1 (t r).1
+    let f := hierarchySpectralKernel α κ T d (a l) (a r) (t l).val (t r).val
+    let p := eq24CommonPolynomial G G' α κ T d (a l) (a r) (t l).val (t r).val
     have hP : Polynomial.aeval (G'.adjMatrix ℝ) p = (adjacency_hermitian G').cfc f :=
       (Call39.common_spectralPolynomial (adjacency_hermitian G) (adjacency_hermitian G') f).2
-    have hD := common_poly_eval_degree G G' hd α κ T (a l) (a r) (t l).1 (t r).1
+    have hD := common_poly_eval_degree G G' hd α κ T (a l) (a r) (t l).val (t r).val
     exact (hCS l r).trans (dark_entry_eq_polynomial G' hd' p hP hD (i' l) (i' r))
 
 end C173.Hierarchy

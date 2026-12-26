@@ -139,7 +139,7 @@ theorem native_mixed_common_exit_on_graph (path : GibbsQuarticPath P K₀ 0 0 T)
       unfold extraForce Call33.deltaForce
       fun_prop
     apply hf.comp
-    exact hX.comp_continuous (continuous_subtype_val.comp continuous_projIcc)
+    exact hX.comp_continuous (continuous_subtypeVal.comp continuous_projIcc)
       (fun s ↦ (projIcc 0 H hH s).property)
   have hA (t : ℝ) (ht : t ∈ Icc 0 H) (i : ι) :
       A t i = ∫ s in 0..t, extraForce K₀ K u (X s) i := by

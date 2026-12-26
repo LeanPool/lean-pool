@@ -30,8 +30,8 @@ theorem vitali_L1_of_L2 [IsFiniteMeasure P] {f : ℕ → Ω → ℝ} {r : Ω →
     (h2 : ∀ n, eLpNorm (f n) 2 P ≤ B) (hlim : TendstoInMeasure P f atTop r) :
     MemLp r 2 P ∧ Tendsto (fun n ↦ eLpNorm (f n - r) 1 P) atTop (𝓝 0) := by
   have hr : MemLp r 2 P := by
-    exact memLp_iff.mpr
-      ((eLpNorm_le_of_tendstoInMeasure (Eventually.of_forall h2) hlim hf).trans_lt hB)
+    rw [memLp_iff_eLpNorm_of_pos (by norm_num : (0 : ℝ≥0∞) < 2)]
+    exact (eLpNorm_le_of_tendstoInMeasure (Eventually.of_forall h2) hlim hf).trans_lt hB
   have hUI : UnifIntegrable f 1 P := by
     unfold UnifIntegrable
     have hsmall : Tendsto (fun x : ℝ≥0∞ ↦ B * x ^ (1 / 2 : ℝ)) (𝓝 0) (𝓝 0) :=

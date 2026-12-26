@@ -97,7 +97,7 @@ theorem native_spring_dark_occurrence_covariance_continuous
     Call17.wickFuel (fun _ : L => 0) (fun p q => C p q u) q.length q
   have hC (p q : L) : Continuous (C p q) :=
     native_darkCovEntry_continuous_along G α κ T _ _
-      (continuous_subtype_val.comp (hD p)) (continuous_subtype_val.comp (hD q))
+      (continuous_subtypeVal.comp (hD p)) (continuous_subtypeVal.comp (hD q))
       (a p) (a q) (i p) (i q)
   have wC (q : List L) : Continuous (W q) :=
     continuous_native_wickFuel (fun _ : L => fun _ : S => 0) C
@@ -107,7 +107,7 @@ theorem native_spring_dark_occurrence_covariance_continuous
   have eq (q : List L) (u : S) : (∫ x, F q u x ∂μ) = W q u := by
     have e := native_pair_conditional_occurrence G hK hα hκ hT
       path hind hH (0 : Call34.BrightPath H) a i (fun j => d j u) q
-    simpa only [F, W, C, μ, ContinuousMap.zero_apply, zero_div, mul_zero] using e
+    simpa only [F, W, C, μ, zero_apply, zero_div, mul_zero] using e
   have h (u : S) : cov[F l u, F r u;μ] = W (l++r) u-W l u * W r u := by
     rw [covariance_eq_sub (hF l u) (hF r u), eq l u, eq r u, ←eq (l++r) u]
     apply congrArg (fun z : ℝ => z-W l u * W r u)

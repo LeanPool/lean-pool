@@ -101,7 +101,7 @@ theorem nativeProfile_four_visible_physical_force_kernel {α κ : ℝ} (hα : 0 
     physicalForceMeanPower α ρ * ∏ e, physicalForceEdgePower (fun e ↦ darkRate α κ (b e)) ρ e
   have hOne (ρ : NativeProfileForceRecipients) :
       rowValue (nativeProfilePhysicalMean α y t) (nativeProfilePhysicalColor α κ T t)
-        (nativeProfileForceTaggedRow (nativeProfileForceRecipientEquiv ρ).1) =
+        (nativeProfileForceTaggedRow (nativeProfileForceRecipientEquiv ρ).val) =
         ∑ b : Fin 6 → Bool, Y * B b * U ρ b := by
     rw [nativeProfile_force_recipient_row_factor ρ _ _ (physical_adjacency_color_swap α κ T t),
       physical_force_mean_readback]

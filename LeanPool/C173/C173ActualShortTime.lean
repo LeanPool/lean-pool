@@ -44,7 +44,7 @@ theorem additiveNoise_increment_gaussian {μ : Measure Ω} {W : ι → ℝ≥0 �
       (∀ i, HasLaw (fun w ↦ Z w i) (gaussianReal 0 v) μ) ∧ iIndepFun (fun i w ↦ Z w i) μ := by
   dsimp only
   let v : ℝ≥0 := ⟨2 * T * (b - a), mul_nonneg (mul_nonneg (by norm_num) hT) (sub_nonneg.mpr hab)⟩
-  let v₀ := nndist (b.toNNReal : ℝ) (a.toNNReal : ℝ)
+  let v₀ := nnDist (b.toNNReal : ℝ) (a.toNNReal : ℝ)
   have hv₀ : (v₀ : ℝ) = b - a := by
     change dist (b.toNNReal : ℝ) (a.toNNReal : ℝ) = b - a
     rw [Real.coe_toNNReal b (ha.trans hab), Real.coe_toNNReal a ha, Real.dist_eq,

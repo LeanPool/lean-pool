@@ -34,7 +34,7 @@ The explicit endpoint clause bounds the height even on exceptional paths. -/
 def alive (path : GibbsQuarticPath P K g h T) (R τ t : ℝ) (ht : 0 ≤ t) : Set Ω :=
   if t < τ then
     ⋃ m : ℕ, ({w | ‖path.state t w‖ ≤ R - 1 / ((m : ℝ) + 1)} ∩
-      ⋂ n : ℕ, {w | ‖path.state (prefixSample t ht n).1 w‖ ≤ R - 1 / ((m : ℝ) + 1)})
+      ⋂ n : ℕ, {w | ‖path.state (prefixSample t ht n).val w‖ ≤ R - 1 / ((m : ℝ) + 1)})
   else ∅
 
 /-- The strict margin event depends only on the sigma algebra at its left endpoint. -/
@@ -52,7 +52,7 @@ theorem measurable_alive (path : GibbsQuarticPath P K g h T) {R τ t : ℝ} (ht 
     · apply MeasurableSet.iInter
       intro n
       let s := prefixSample t ht n
-      exact measurableSet_le (hstate s.1 s.2.1 s.2.2).norm measurable_const
+      exact measurableSet_le (hstate s.val s.property.1 s.property.2).norm measurable_const
   · exact MeasurableSet.empty
 
 /-- On a continuous trajectory the countable event is exactly strict safety
@@ -65,7 +65,7 @@ theorem mem_alive_iff_prefix (path : GibbsQuarticPath P K g h T)
   by_cases hl : t < τ
   · have hiff : w ∈ alive path R τ t ht ↔ ∃ m : ℕ,
         ‖path.state t w‖ ≤ R - 1 / ((m : ℝ) + 1) ∧
-        ∀ n, ‖path.state (prefixSample t ht n).1 w‖ ≤ R - 1 / ((m : ℝ) + 1) := by
+        ∀ n, ‖path.state (prefixSample t ht n).val w‖ ≤ R - 1 / ((m : ℝ) + 1) := by
       simp [alive, hl]
     rw [hiff]
     constructor
@@ -73,7 +73,7 @@ theorem mem_alive_iff_prefix (path : GibbsQuarticPath P K g h T)
       refine ⟨hl, ?_⟩
       intro s hs
       let _ : Nonempty (Icc (0 : ℝ) t) := ⟨⟨0, ⟨le_rfl, ht⟩⟩⟩
-      let D : Set (Icc (0 : ℝ) t) := {v | ‖path.state v.1 w‖ ≤ R - 1 / ((m : ℝ) + 1)}
+      let D : Set (Icc (0 : ℝ) t) := {v | ‖path.state v.val w‖ ≤ R - 1 / ((m : ℝ) + 1)}
       have hD : IsClosed D := isClosed_Iic.preimage
         (continuousOn_iff_continuous_domRestrict.mp hc).norm
       have hDense : DenseRange (prefixSample t ht) := denseRange_denseSeq _
@@ -89,7 +89,7 @@ theorem mem_alive_iff_prefix (path : GibbsQuarticPath P K g h T)
       have hmargin : ∀ v ∈ Icc (0 : ℝ) t, ‖path.state v w‖ ≤ R - 1 / ((m : ℝ) + 1) := by
         intro v hv
         exact (hmax hv).trans (by linarith)
-      exact ⟨m, hmargin t ⟨ht, le_rfl⟩, fun n ↦ hmargin _ (prefixSample t ht n).2⟩
+      exact ⟨m, hmargin t ⟨ht, le_rfl⟩, fun n ↦ hmargin _ (prefixSample t ht n).property⟩
   · simp [alive, hl]
 
 /-- Native state-dependent stopped height in physical units. -/

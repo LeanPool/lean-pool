@@ -110,7 +110,7 @@ theorem nativeProfile_four_bridge_observed_annihilates_endpoint {ι Ω D : Type}
       · exact he.1 hz
       · exact he.2 hz
     exact hh.trans_le h4
-  let K (i : Fin 4) (j : D') := brightBridgeCovariance α T (a i) (b i) (c i) (d j.1)
+  let K (i : Fin 4) (j : D') := brightBridgeCovariance α T (a i) (b i) (c i) (d j.val)
   have hK (i j : Fin 4) (l : D') (hij : i ≠ j) : K i l * K j l = 0 := by
     rcases lt_or_gt_of_ne hij with h | h
     · exact bright_bridge_covariance_disjoint α T (hab _) (hbc _) (hsep i j h) (hab _) (hbc _) _

@@ -29,7 +29,7 @@ private theorem bulk_time_finite (H : ℝ≥0) :
     ext x
     constructor
     · rintro ⟨t, _, rfl⟩
-      exact t.2
+      exact t.property
     · intro hx
       exact ⟨⟨x, hx⟩, Set.mem_univ _, rfl⟩
   calc
@@ -68,7 +68,7 @@ theorem closed_bulk_interval (H : ℝ≥0) (x : StatePath ι H) (f : (ι → ℝ
     ← integral_subtype_comap measurableSet_Icc]
   apply integral_congr_ae
   filter_upwards with t
-  rw [extendPath, projIcc_of_mem H.coe_nonneg t.2]
+  rw [extendPath, projIcc_of_mem H.coe_nonneg t.property]
 
 /-- Physical value at one vertex before putting in its signed scalar weight
 and the designated endpoint/bulk measure. -/

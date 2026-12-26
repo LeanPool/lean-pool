@@ -44,7 +44,7 @@ theorem correctedInput_full_graph_ae (path : GibbsQuarticPath P K 0 0 T)
       mul_zero, add_zero]
   have hXY (s : ℝ) : extendPath hH.le X s = extendPath hH.le Y s + extendPath hH.le B s := rfl
   have hXZ (s : ℝ) : extendPath hH.le (X - Z) s + extendPath hH.le Z s = extendPath hH.le X s := by
-    simp only [extendPath, ContinuousMap.sub_apply, sub_add_cancel]
+    simp only [extendPath, sub_apply, sub_add_cancel]
   change ((path.state 0 w, Z), X-Z) ∈ shiftedSolutionGraph hH.le K (fun _ ↦ u) 0
   intro t i
   change (X-Z) t i = path.state 0 w i + ∫ s in 0..(t : ℝ),
@@ -56,8 +56,8 @@ theorem correctedInput_full_graph_ae (path : GibbsQuarticPath P K 0 0 T)
   simp only [← hXY] at hY
   have hZ :
       Z t i = B t i + u * (∫ s in 0..(t : ℝ), (extendPath hH.le X s i) ^ 3) := by
-    simp only [Z, correctedInput, cubicCorrection, ContinuousMap.add_apply,
-      ContinuousMap.smul_apply, ContinuousMap.coe_mk, Pi.add_apply, Pi.smul_apply,
+    simp only [Z, correctedInput, cubicCorrection, add_apply,
+      smul_apply, ContinuousMap.coe_mk, Pi.add_apply, Pi.smul_apply,
       smul_eq_mul, min_eq_left t.property.2, B, X]
   have hdiff (s : ℝ) :
       drift K (fun _ ↦ u) 0 (extendPath hH.le X s) i =
@@ -68,7 +68,7 @@ theorem correctedInput_full_graph_ae (path : GibbsQuarticPath P K 0 0 T)
     exact hD.comp (X.continuous.comp continuous_projIcc)
   have hCube : Continuous (fun s ↦ (extendPath hH.le X s i) ^ 3) :=
     ((continuous_apply i).comp (X.continuous.comp continuous_projIcc)).pow 3
-  simp only [ContinuousMap.sub_apply, Pi.sub_apply, hZ]
+  simp only [sub_apply, Pi.sub_apply, hZ]
   change Y t i + B t i - (B t i + u * (∫ s in 0..(t : ℝ), (extendPath hH.le X s i) ^ 3)) = _
   simp_rw [hdiff]
   rw [intervalIntegral.integral_sub (hBase.intervalIntegrable _ _)

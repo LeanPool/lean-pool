@@ -41,7 +41,7 @@ theorem GibbsQuarticPath.stateSegment_ae_extend (path : GibbsQuarticPath P K g h
     ∀ᵐ w ∂P, ∀ s ∈ Icc 0 H, extendPath hH.le (path.stateSegment H w) s = path.state s w := by
   filter_upwards [path.shiftedSegment_ae_eval hH, path.forcingSegment_ae_eval hH] with w hy hz
   intro s hs
-  rw [extendPath, projIcc_of_mem hH.le hs, stateSegment, ContinuousMap.add_apply, hy, hz]
+  rw [extendPath, projIcc_of_mem hH.le hs, stateSegment, add_apply, hy, hz]
   rfl
 
 omit [Fintype ι] in
@@ -121,7 +121,7 @@ def cubicCorrection {H : ℝ} (hH : 0 ≤ H) (x : StatePath ι H) (ρ : ℝ) : S
       ((continuous_apply i).comp (x.continuous.comp continuous_projIcc)).pow 3
     apply (intervalIntegral.continuous_primitive
       (μ := volume) (fun a b ↦ hc.intervalIntegrable a b) 0).comp
-    exact continuous_subtype_val.min continuous_const
+    exact continuous_subtypeVal.min continuous_const
 
 omit [Fintype ι] in
 theorem measurable_cubicCorrection [Finite ι] {H : ℝ} (hH : 0 ≤ H) :

@@ -65,9 +65,10 @@ theorem native_regular_hierarchy_tuple_cancel {r s w0 : ℕ}
   let μ := Call34.shiftedDarkKernel (P.map (Call34.darkProject ∘ R.stateSegment H)) y
   let μ' := Call34.shiftedDarkKernel (P'.map (Call34.darkProject ∘ S.stateSegment H)) y
   let m (l : Fin c × Bool) := α ^ (a l) * (y (t l.1)/(Fintype.card U : ℝ))
-  let p (l q : Fin c × Bool) := eq24CommonPolynomial G G' α κ T d (a l) (a q) (t l.1).1 (t q.1).1
+  let p (l q : Fin c × Bool) :=
+    eq24CommonPolynomial G G' α κ T d (a l) (a q) (t l.1).val (t q.1).val
   let j (l q : Fin c × Bool) := eq24BrightCorrection α T (Fintype.card U) (a l) (a q) (t
-    l.1).1 (t q.1).1
+    l.1).val (t q.1).val
   let u0 : U := Classical.choice ‹Nonempty U›
   let v0 : V := Classical.choice ‹Nonempty V›
   have hR' (site : Fin c → U) :=
