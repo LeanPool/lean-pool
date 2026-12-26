@@ -255,7 +255,7 @@ theorem nonempty_relabeling_of_pairMultiplicity_eq
         ((Equiv.sigmaCongrRight fiberEquiv).trans
           (Equiv.sigmaFiberEquiv target.edgeKey)), fun edge => ?_⟩
     exact (fiberEquiv (source.mappedEdgeKey vertexEquiv edge)
-      ⟨edge, rfl⟩).2
+      ⟨edge, rfl⟩).property
   have hEndpoints : ∀ edge : Fin p,
       (target.tail (slotEquiv edge) = vertexEquiv (source.tail edge) ∧
           target.head (slotEquiv edge) = vertexEquiv (source.head edge)) ∨

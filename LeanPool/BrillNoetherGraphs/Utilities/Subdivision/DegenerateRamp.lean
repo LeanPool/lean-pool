@@ -330,7 +330,7 @@ theorem divisor_ext {D E : CFDiv d.graph}
   funext x
   rcases x with c | ⟨e, o⟩
   · have hc : d.coreVertex c.val = Sum.inl c :=
-      congrArg Sum.inl (Subtype.ext c.2)
+      congrArg Sum.inl (Subtype.ext c.property)
     rw [← hc]
     exact hcore c.val
   · exact hint e o

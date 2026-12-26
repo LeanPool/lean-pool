@@ -240,36 +240,36 @@ private theorem rank_ge_nearest_of_split {ι : Type*} [Fintype ι]
     (ys : ι → (spec.scale N hN).Vertex) (D₀ : CFDiv spec.graph) (r : ℤ)
     (P : ι → Prop)
     (chips : {i : ι // P i} → spec.Chip N) (lefts : {i : ι // ¬ P i} → spec.Vertex)
-    (hchips : ∀ i : {i : ι // P i}, spec.roundData N hN (ys i.1) = Sum.inr (chips i))
-    (hlefts : ∀ i : {i : ι // ¬ P i}, spec.roundData N hN (ys i.1) = Sum.inl (lefts i))
+    (hchips : ∀ i : {i : ι // P i}, spec.roundData N hN (ys i.val) = Sum.inr (chips i))
+    (hlefts : ∀ i : {i : ι // ¬ P i}, spec.roundData N hN (ys i.val) = Sum.inl (lefts i))
     (hbudget : (∑ i, (spec.roundDist N hN (ys i) : ℤ)) < N)
     (hrank : rank (spec.scale N hN).graph
       (spec.embed N hN D₀ + ∑ i, oneChip (ys i)) ≥ r) :
     rank spec.graph (D₀ + ∑ i, oneChip (spec.nearest N hN (ys i))) ≥ r := by
   classical
-  have hys_right : ∀ i : {i : ι // P i}, ys i.1 = (chips i).fineVertex hN :=
+  have hys_right : ∀ i : {i : ι // P i}, ys i.val = (chips i).fineVertex hN :=
     fun i => spec.eq_fineVertex_of_roundData_eq_inr N hN (hchips i)
-  have hys_left : ∀ i : {i : ι // ¬ P i}, ys i.1 = spec.fineOf N hN (lefts i) :=
+  have hys_left : ∀ i : {i : ι // ¬ P i}, ys i.val = spec.fineOf N hN (lefts i) :=
     fun i => spec.eq_fineOf_of_roundData_eq_inl N hN (hlefts i)
   have hnear_right : ∀ i : {i : ι // P i},
-      spec.nearest N hN (ys i.1) = (chips i).coarseVertex := by
+      spec.nearest N hN (ys i.val) = (chips i).coarseVertex := by
     intro i
     unfold nearest
     rw [hchips i]
     rfl
   have hnear_left : ∀ i : {i : ι // ¬ P i},
-      spec.nearest N hN (ys i.1) = lefts i := by
+      spec.nearest N hN (ys i.val) = lefts i := by
     intro i
     unfold nearest
     rw [hlefts i]
     rfl
   have hdist_right : ∀ i : {i : ι // P i},
-      spec.roundDist N hN (ys i.1) = (chips i).distance := by
+      spec.roundDist N hN (ys i.val) = (chips i).distance := by
     intro i
     unfold roundDist
     rw [hchips i]
     rfl
-  have hdist_left : ∀ i : {i : ι // ¬ P i}, spec.roundDist N hN (ys i.1) = 0 := by
+  have hdist_left : ∀ i : {i : ι // ¬ P i}, spec.roundDist N hN (ys i.val) = 0 := by
     intro i
     unfold roundDist
     rw [hlefts i]
@@ -278,10 +278,10 @@ private theorem rank_ge_nearest_of_split {ι : Type*} [Fintype ι]
   have hbudget' : (∑ i : {i : ι // P i}, ((chips i).distance : ℤ)) < N := by
     rw [← Fintype.sum_subtype_add_sum_subtype P
       (fun i => (spec.roundDist N hN (ys i) : ℤ))] at hbudget
-    have h1 : (∑ i : {i : ι // P i}, (spec.roundDist N hN (ys i.1) : ℤ))
+    have h1 : (∑ i : {i : ι // P i}, (spec.roundDist N hN (ys i.val) : ℤ))
         = ∑ i : {i : ι // P i}, ((chips i).distance : ℤ) :=
       Finset.sum_congr rfl (fun i _ => by rw [hdist_right i])
-    have h2 : (∑ i : {i : ι // ¬ P i}, (spec.roundDist N hN (ys i.1) : ℤ)) = 0 :=
+    have h2 : (∑ i : {i : ι // ¬ P i}, (spec.roundDist N hN (ys i.val) : ℤ)) = 0 :=
       Finset.sum_eq_zero (fun i _ => by rw [hdist_left i]; norm_num)
     rw [h1, h2, add_zero] at hbudget
     exact hbudget
@@ -290,10 +290,10 @@ private theorem rank_ge_nearest_of_split {ι : Type*} [Fintype ι]
       = spec.embed N hN (D₀ + ∑ i : {i : ι // ¬ P i}, oneChip (lefts i))
         + spec.fineChips N hN chips := by
     have hE : (∑ i : {i : ι // ¬ P i}, spec.embed N hN (oneChip (lefts i)))
-        = ∑ i : {i : ι // ¬ P i}, oneChip (ys i.1) :=
+        = ∑ i : {i : ι // ¬ P i}, oneChip (ys i.val) :=
       Finset.sum_congr rfl (fun i _ => by
         rw [spec.embed_one_chip N hN, ← hys_left i])
-    have hF : spec.fineChips N hN chips = ∑ i : {i : ι // P i}, oneChip (ys i.1) := by
+    have hF : spec.fineChips N hN chips = ∑ i : {i : ι // P i}, oneChip (ys i.val) := by
       unfold fineChips
       exact Finset.sum_congr rfl (fun i _ => by rw [hys_right i])
     have hsplit := Fintype.sum_subtype_add_sum_subtype P
@@ -305,11 +305,11 @@ private theorem rank_ge_nearest_of_split {ι : Type*} [Fintype ι]
       = (D₀ + ∑ i : {i : ι // ¬ P i}, oneChip (lefts i))
         + spec.coarseChips N chips := by
     have hC : spec.coarseChips N chips
-        = ∑ i : {i : ι // P i}, oneChip (spec.nearest N hN (ys i.1)) := by
+        = ∑ i : {i : ι // P i}, oneChip (spec.nearest N hN (ys i.val)) := by
       unfold coarseChips
       exact Finset.sum_congr rfl (fun i _ => by rw [hnear_right i])
     have hL : (∑ i : {i : ι // ¬ P i}, oneChip (lefts i) : CFDiv spec.graph)
-        = ∑ i : {i : ι // ¬ P i}, oneChip (spec.nearest N hN (ys i.1)) :=
+        = ∑ i : {i : ι // ¬ P i}, oneChip (spec.nearest N hN (ys i.val)) :=
       Finset.sum_congr rfl (fun i _ => by rw [hnear_left i])
     have hsplit := Fintype.sum_subtype_add_sum_subtype P
       (fun i => (oneChip (spec.nearest N hN (ys i)) : CFDiv spec.graph))
@@ -332,10 +332,10 @@ theorem rank_ge_of_rank_scale_ge_nearest {ι : Type*} [Fintype ι]
     rank spec.graph (D₀ + ∑ i, oneChip (spec.nearest N hN (ys i))) ≥ r :=
   spec.rank_ge_nearest_of_split N hN ys D₀ r
     (fun i => (spec.roundData N hN (ys i)).isRight = true)
-    (fun i => (spec.roundData N hN (ys i.1)).getRight i.2)
-    (fun i => (spec.roundData N hN (ys i.1)).getLeft (Sum.not_isRight.mp i.2))
-    (fun i => Sum.eq_right_iff_getRight_eq.mpr ⟨i.2, rfl⟩)
-    (fun i => Sum.eq_left_iff_getLeft_eq.mpr ⟨Sum.not_isRight.mp i.2, rfl⟩)
+    (fun i => (spec.roundData N hN (ys i.val)).getRight i.property)
+    (fun i => (spec.roundData N hN (ys i.val)).getLeft (Sum.not_isRight.mp i.property))
+    (fun i => Sum.eq_right_iff_getRight_eq.mpr ⟨i.property, rfl⟩)
+    (fun i => Sum.eq_left_iff_getLeft_eq.mpr ⟨Sum.not_isRight.mp i.property, rfl⟩)
     hbudget hrank
 
 /-! ## Brill--Noether rank descends along odd refinements -/

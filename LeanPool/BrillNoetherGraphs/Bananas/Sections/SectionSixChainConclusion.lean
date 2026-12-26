@@ -60,8 +60,8 @@ noncomputable def vertexWedgeCommPresentation
   vertex_cover := by
     rintro (b | a)
     · exact Or.inr ⟨b, rfl⟩
-    · refine Or.inl ⟨a.1, ?_⟩
-      exact wedgeRightVertex_unmarked H G y x a.1 a.2
+    · refine Or.inl ⟨a.val, ?_⟩
+      exact wedgeRightVertex_unmarked H G y x a.val a.property
   num_edges_left := by
     intro a b
     exact num_edges_vertexWedge_rightVertex H G y x a b

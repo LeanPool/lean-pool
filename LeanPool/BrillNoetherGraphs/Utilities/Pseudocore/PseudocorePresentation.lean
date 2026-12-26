@@ -1167,10 +1167,10 @@ private theorem exists_markedPartition {N P : ℕ} (spec : Spec N P)
       (Equiv.symm_apply_eq _).mpr rfl
     simp [hρ, hInner]
   have hBaseMarker : ∀ i : Fin k, shape.isMarker (baseOf i) = false :=
-    fun i => (eb.symm i).2
+    fun i => (eb.symm i).property
   have hMarkMarker : ∀ j : Fin L, shape.isMarker (markOf j) = true := by
     intro j
-    have := (em.symm j).2
+    have := (em.symm j).property
     simp only [hIsBase] at this
     simpa using this
   have hBaseInj : Function.Injective baseOf := by

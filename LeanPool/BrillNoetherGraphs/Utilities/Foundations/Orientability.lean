@@ -808,7 +808,7 @@ private lemma chiMin_le_eulerChi_set_firing (h_conn : graphConnected G) (D : CFD
   have hmin₀ : eulerChi G S₀ D = chiMin G D := chiMinimizer_eq D
   -- `S₀` is neither empty nor everything, so connectivity gives an edge across it
   have hS₀ne : S₀.Nonempty := by
-    rw [Finset.ne_empty_iff_nonempty]
+    apply Finset.ne_empty_iff_nonempty.mp
     rintro h
     rw [h, eulerChi_empty] at hmin₀
     omega

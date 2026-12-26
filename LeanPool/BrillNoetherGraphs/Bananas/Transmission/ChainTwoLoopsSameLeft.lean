@@ -525,9 +525,9 @@ private theorem wedge_right_aux_pair
     oneChip (G := vertexWedge G H x y) (Sum.inr b) +
         oneChip (G := vertexWedge G H x y) (Sum.inl x) -
         oneChip (G := vertexWedge G H x y) (Sum.inl u) =
-      wedgeAddDivisor G H x y (oneChip x - oneChip u) (oneChip b.1) := by
-  rw [← wedgeRightVertex_unmarked G H x y b.1 b.2,
-    ← wedgeAddDivisor_one_chip_right G H x y b.1,
+      wedgeAddDivisor G H x y (oneChip x - oneChip u) (oneChip b.val) := by
+  rw [← wedgeRightVertex_unmarked G H x y b.val b.property,
+    ← wedgeAddDivisor_one_chip_right G H x y b.val,
     ← wedgeAddDivisor_one_chip_left G H x y x,
     ← wedgeAddDivisor_one_chip_left G H x y u,
     wedgeAddDivisor_add, wedgeAddDivisor_sub]
@@ -545,7 +545,7 @@ theorem wedge_right_aux_pair_not_winnable
   intro hWin
   obtain ⟨t, hLeft, hRight⟩ :=
     (winnable_vertexWedge_iff_exists_chipShift G H x y
-      (oneChip x - oneChip u) (oneChip b.1)).mp hWin
+      (oneChip x - oneChip u) (oneChip b.val)).mp hWin
   have htNonneg : 0 ≤ t := by
     have hDeg := deg_nonneg_of_winnable G _ hLeft
     rw [chipShift, CFDiv.degree.map_add, map_zsmul, CFDiv.degree.map_sub,
@@ -566,15 +566,15 @@ theorem wedge_right_aux_pair_not_winnable
     exact hG.nontrivial u hu hPrin
   · have htOne : t = 1 := by omega
     subst t
-    have hPrin : linearEquiv H (oneChip b.1 - oneChip y) 0 :=
+    have hPrin : linearEquiv H (oneChip b.val - oneChip y) 0 :=
       linear_equiv_zero_of_winnable_deg_zero H _
         (by
           convert hRight using 1
           unfold chipShift
           abel)
         (by rw [CFDiv.degree.map_sub, deg_one_chip, deg_one_chip]; norm_num)
-    exact (swapped_difference_not_principal y b.1
-      (hH.nontrivial b.1 b.2)) hPrin
+    exact (swapped_difference_not_principal y b.val
+      (hH.nontrivial b.val b.property)) hPrin
 
 end Generic
 

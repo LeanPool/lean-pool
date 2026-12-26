@@ -102,72 +102,72 @@ theorem wedge_kGeneral_placement
           · subst a
             have hK' : KGeneralTransmission (mark (vertexWedge G H x y)
                 (wedgeRightVertex G H x y y)
-                (wedgeRightVertex G H x y b.1)) k := by
-              rw [wedgeRightVertex_marked, wedgeRightVertex_unmarked G H x y b.1 b.2]
+                (wedgeRightVertex G H x y b.val)) k := by
+              rw [wedgeRightVertex_marked, wedgeRightVertex_unmarked G H x y b.val b.property]
               exact hK
-            have hSame := same_rightFactor_marks_of_kGeneral G H x y y b.1 k
+            have hSame := same_rightFactor_marks_of_kGeneral G H x y y b.val k
               hG hH hHCut hK'
             obtain ⟨_, hCardLe⟩ := hSame
             right; right; left
-            refine ⟨b.1, ?_, ?_, b.2,
+            refine ⟨b.val, ?_, ?_, b.property,
               card_eq_two_of_le_two_rigid H y hH hCardLe, ?_⟩
             · rw [wedgeRightVertex_marked]
-            · exact (wedgeRightVertex_unmarked G H x y b.1 b.2).symm
-            · exact same_rightFactor_kGeneral_period_eq_two G H x y b.1 k
-                hG hH hHCut (card_eq_two_of_le_two_rigid H y hH hCardLe) b.2 hK'
-          · rcases opposite_wedge_kGeneral_factor_orders G H x a y b.1 k
-              hG hH hax b.2 hWCut (by
-                rw [wedgeRightVertex_unmarked G H x y b.1 b.2]
+            · exact (wedgeRightVertex_unmarked G H x y b.val b.property).symm
+            · exact same_rightFactor_kGeneral_period_eq_two G H x y b.val k
+                hG hH hHCut (card_eq_two_of_le_two_rigid H y hH hCardLe) b.property hK'
+          · rcases opposite_wedge_kGeneral_factor_orders G H x a y b.val k
+              hG hH hax b.property hWCut (by
+                rw [wedgeRightVertex_unmarked G H x y b.val b.property]
                 exact hK) with ⟨r, hA, hB, hk⟩
             right; right; right; right; left
-            exact ⟨a, b.1, rfl, (wedgeRightVertex_unmarked G H x y b.1 b.2).symm,
-              hax, b.2, r, hA, hB, hk⟩
+            exact ⟨a, b.val, rfl, (wedgeRightVertex_unmarked G H x y b.val b.property).symm,
+              hax, b.property, r, hA, hB, hk⟩
   | inr a =>
       cases v with
       | inl b =>
           by_cases hbx : b = x
           · subst b
             have hK' : KGeneralTransmission (mark (vertexWedge G H x y)
-                (wedgeRightVertex G H x y a.1)
+                (wedgeRightVertex G H x y a.val)
                 (wedgeRightVertex G H x y y)) k := by
-              rw [wedgeRightVertex_marked, wedgeRightVertex_unmarked G H x y a.1 a.2]
+              rw [wedgeRightVertex_marked, wedgeRightVertex_unmarked G H x y a.val a.property]
               exact hK
-            have hSame := same_rightFactor_marks_of_kGeneral G H x y a.1 y k
+            have hSame := same_rightFactor_marks_of_kGeneral G H x y a.val y k
               hG hH hHCut hK'
             obtain ⟨_, hCardLe⟩ := hSame
             right; right; right; left
-            refine ⟨a.1, ?_, ?_, a.2,
+            refine ⟨a.val, ?_, ?_, a.property,
               card_eq_two_of_le_two_rigid H y hH hCardLe, ?_⟩
-            · exact (wedgeRightVertex_unmarked G H x y a.1 a.2).symm
+            · exact (wedgeRightVertex_unmarked G H x y a.val a.property).symm
             · rw [wedgeRightVertex_marked]
             · have hSwap : KGeneralTransmission (mark (vertexWedge G H x y)
                   (wedgeRightVertex G H x y y)
-                  (wedgeRightVertex G H x y a.1)) k :=
+                  (wedgeRightVertex G H x y a.val)) k :=
                 KGeneralTransmission.swap_marks _ _ hK'
-              exact same_rightFactor_kGeneral_period_eq_two G H x y a.1 k
-                hG hH hHCut (card_eq_two_of_le_two_rigid H y hH hCardLe) a.2 hSwap
-          · rcases opposite_wedge_kGeneral_factor_orders G H x b y a.1 k
-              hG hH hbx a.2 hWCut (by
+              exact same_rightFactor_kGeneral_period_eq_two G H x y a.val k
+                hG hH hHCut (card_eq_two_of_le_two_rigid H y hH hCardLe) a.property hSwap
+          · rcases opposite_wedge_kGeneral_factor_orders G H x b y a.val k
+              hG hH hbx a.property hWCut (by
                 have hSwap : KGeneralTransmission
                     (mark (vertexWedge G H x y) (Sum.inl b) (Sum.inr a)) k :=
                   KGeneralTransmission.swap_marks _ _ hK
-                rw [wedgeRightVertex_unmarked G H x y a.1 a.2]
+                rw [wedgeRightVertex_unmarked G H x y a.val a.property]
                 exact hSwap) with ⟨r, hA, hB, hk⟩
             right; right; right; right; right
-            exact ⟨b, a.1, (wedgeRightVertex_unmarked G H x y a.1 a.2).symm, rfl,
-              hbx, a.2, r, hA, hB, hk⟩
+            exact ⟨b, a.val, (wedgeRightVertex_unmarked G H x y a.val a.property).symm, rfl,
+              hbx, a.property, r, hA, hB, hk⟩
       | inr b =>
           have hK' : KGeneralTransmission (mark (vertexWedge G H x y)
-              (wedgeRightVertex G H x y a.1)
-              (wedgeRightVertex G H x y b.1)) k := by
-            rw [wedgeRightVertex_unmarked G H x y a.1 a.2,
-              wedgeRightVertex_unmarked G H x y b.1 b.2]
+              (wedgeRightVertex G H x y a.val)
+              (wedgeRightVertex G H x y b.val)) k := by
+            rw [wedgeRightVertex_unmarked G H x y a.val a.property,
+              wedgeRightVertex_unmarked G H x y b.val b.property]
             exact hK
-          have hSame := same_rightFactor_marks_of_kGeneral G H x y a.1 b.1 k
+          have hSame := same_rightFactor_marks_of_kGeneral G H x y a.val b.val k
             hG hH hHCut hK'
           rcases hSame with ⟨ha | hb, _⟩
-          · exact (a.2 ha).elim
-          · exact (b.2 hb).elim
+          · exact (a.property ha).elim
+          · exact (b.property hb).elim
 
 /-- Sufficiency half of the intrinsic wedge classification.  Each placement
 is either the automatic order-two two-vertex exception or an opposite-factor

@@ -58,7 +58,7 @@ theorem effectiveDegreeOneTwistResidues_ncard_le_two_of_nonRecurrent_bridgeless
   · change S.ncard ≤ 2
     rw [hEmpty]
     simp
-  obtain ⟨c, hcS⟩ := Set.nonempty_iff_ne_empty.mpr hEmpty
+  obtain ⟨c, hcS⟩ := Set.ne_empty_iff_nonempty.mp hEmpty
   have hRankC : rank G (degreeTwistInt M D 1 c.val) = 0 := by
     apply rank_eq_zero_of_degree_one_rank_nonneg_of_twoEdgeCutCondition
       G hConnected hCut hNontrivial
