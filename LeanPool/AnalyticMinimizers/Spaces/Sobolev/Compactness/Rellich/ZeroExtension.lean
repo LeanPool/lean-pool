@@ -219,7 +219,7 @@ theorem translationDefectCLM.norm_le
     ‖h‖ * ‖testFunctionToH10 (n := n) (Ω := Ω) φΩ‖
   rw [← ZeroTrace.norm_zeroExtendH10 hΩmeas, hzero]
   simpa [wkpBaseCoordinateCLM, wkpCoordinateCLM] using
-    norm_translateL2_sub_globalTestFunction_le φΩ.1 h
+    norm_translateL2_sub_globalTestFunction_le φΩ.val h
 
 /-- Integrated translation control over the box of within-cell shifts.
 This is the quantitative input for the finite-grid proof of the

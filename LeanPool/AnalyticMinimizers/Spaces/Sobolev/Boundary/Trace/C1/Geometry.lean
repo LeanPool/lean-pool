@@ -129,7 +129,7 @@ theorem chart_height_le_mul_infDist_frontier_on_boundarySupport
   obtain ⟨M, hM⟩ := hKcompact.exists_bound_of_continuousOn
     ((PiLp.continuous_apply 2 (fun _ : Fin n ↦ ℝ) (PDE.Common.lastIndex (n := n))).comp
       (hΩ.chart_contDiff i).continuous).continuousOn
-  refine ⟨max (L : ℝ) (max M 0 / δ), L.2.trans (le_max_left _ _), fun x ⟨hxK, hxΩ⟩ ↦ ?_⟩
+  refine ⟨max (L : ℝ) (max M 0 / δ), L.val_nonneg.trans (le_max_left _ _), fun x ⟨hxK, hxΩ⟩ ↦ ?_⟩
   obtain ⟨z, hzFrontier, hdistComplement⟩ :=
     exists_mem_frontier_infDist_compl_eq_dist hxΩ ne_univ
   have hdist : Metric.infDist x (frontier Ω) = dist x z :=

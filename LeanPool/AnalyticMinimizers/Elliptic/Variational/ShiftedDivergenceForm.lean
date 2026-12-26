@@ -126,7 +126,7 @@ theorem inner_mulLpLeft_base_testFunction_eq_integral
     ⟪mulLpLeft (n := n) (p := (2 : ℝ≥0∞)) (Ω := Ω) q w,
       baseCoordCLM (n := n) (Ω := Ω)
         (testFunctionToH10 (n := n) (Ω := Ω) φ)⟫_ℝ =
-      ∫ x, q x * w x * φ.1.toFun x ∂domainMeasure n Ω := by
+      ∫ x, q x * w x * φ.val.toFun x ∂domainMeasure n Ω := by
   rw [MeasureTheory.L2.inner_def]
   apply integral_congr_ae
   filter_upwards
@@ -143,7 +143,7 @@ theorem inner_deriv_testFunction_data_eq_integral
     (g : L2) (i : Fin n) (φ : TestFunctionOn n Ω) :
     ⟪g, derivCoordCLM (n := n) (Ω := Ω) i
       (testFunctionToH10 (n := n) (Ω := Ω) φ)⟫_ℝ =
-      ∫ x, (g : ℝ^n → ℝ) x * (∂[i] φ.1.toFun) x
+      ∫ x, (g : ℝ^n → ℝ) x * (∂[i] φ.val.toFun) x
         ∂domainMeasure n Ω := by
   rw [MeasureTheory.L2.inner_def]
   apply integral_congr_ae
@@ -160,7 +160,7 @@ theorem inner_base_base_testFunction_eq_integral
       baseCoordCLM (n := n) (Ω := Ω)
         (testFunctionToH10 (n := n) (Ω := Ω) φ)⟫_ℝ =
       ∫ x, (baseCoordCLM (n := n) (Ω := Ω) u : ℝ^n → ℝ) x *
-        φ.1.toFun x ∂domainMeasure n Ω :=
+        φ.val.toFun x ∂domainMeasure n Ω :=
   inner_base_testFunction_eq_integral (baseCoordCLM (n := n) (Ω := Ω) u) φ
 
 /-- Evans' distributional weak formulation of the shifted full
@@ -183,25 +183,25 @@ structure IsWeakShiftedFullDivergenceSolution
       (∑ i : Fin n, ∑ j : Fin n,
         ∫ x, a i j x *
             (derivCoordCLM (n := n) (Ω := Ω) j u : ℝ^n → ℝ) x *
-            (∂[i] φ.1.toFun) x
+            (∂[i] φ.val.toFun) x
           ∂domainMeasure n Ω) +
         (∑ i : Fin n,
           ∫ x, b i x *
               (derivCoordCLM (n := n) (Ω := Ω) i u : ℝ^n → ℝ) x *
-              φ.1.toFun x
+              φ.val.toFun x
             ∂domainMeasure n Ω) +
         (∫ x, c x *
             (baseCoordCLM (n := n) (Ω := Ω) u : ℝ^n → ℝ) x *
-            φ.1.toFun x
+            φ.val.toFun x
           ∂domainMeasure n Ω) +
         lambda * (∫ x,
           (baseCoordCLM (n := n) (Ω := Ω) u : ℝ^n → ℝ) x *
-            φ.1.toFun x
+            φ.val.toFun x
           ∂domainMeasure n Ω) =
-        (∫ x, (f0 : ℝ^n → ℝ) x * φ.1.toFun x
+        (∫ x, (f0 : ℝ^n → ℝ) x * φ.val.toFun x
           ∂domainMeasure n Ω) +
         ∑ i : Fin n,
-          ∫ x, (f i : ℝ^n → ℝ) x * (∂[i] φ.1.toFun) x
+          ∫ x, (f i : ℝ^n → ℝ) x * (∂[i] φ.val.toFun) x
             ∂domainMeasure n Ω
 
 /-- A shifted divergence-form weak solution can be applied directly to a test function. -/
@@ -216,25 +216,25 @@ instance
         (∑ i : Fin n, ∑ j : Fin n,
           ∫ x, a i j x *
               (derivCoordCLM (n := n) (Ω := Ω) j u : ℝ^n → ℝ) x *
-              (∂[i] φ.1.toFun) x
+              (∂[i] φ.val.toFun) x
             ∂domainMeasure n Ω) +
           (∑ i : Fin n,
             ∫ x, b i x *
                 (derivCoordCLM (n := n) (Ω := Ω) i u : ℝ^n → ℝ) x *
-                φ.1.toFun x
+                φ.val.toFun x
               ∂domainMeasure n Ω) +
           (∫ x, c x *
               (baseCoordCLM (n := n) (Ω := Ω) u : ℝ^n → ℝ) x *
-              φ.1.toFun x
+              φ.val.toFun x
             ∂domainMeasure n Ω) +
           lambda * (∫ x,
             (baseCoordCLM (n := n) (Ω := Ω) u : ℝ^n → ℝ) x *
-              φ.1.toFun x
+              φ.val.toFun x
             ∂domainMeasure n Ω) =
-          (∫ x, (f0 : ℝ^n → ℝ) x * φ.1.toFun x
+          (∫ x, (f0 : ℝ^n → ℝ) x * φ.val.toFun x
             ∂domainMeasure n Ω) +
           ∑ i : Fin n,
-            ∫ x, (f i : ℝ^n → ℝ) x * (∂[i] φ.1.toFun) x
+            ∫ x, (f i : ℝ^n → ℝ) x * (∂[i] φ.val.toFun) x
               ∂domainMeasure n Ω) where
   coe h := h.equation
 

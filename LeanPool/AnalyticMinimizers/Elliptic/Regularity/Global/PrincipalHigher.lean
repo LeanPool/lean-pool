@@ -101,11 +101,11 @@ theorem exists_coordinateDerivative_higherOrder_weakEquation_identity
               [k] (by simp) U : W^{1,2}(Omega)) :
                 WkpAmbientOn n 1 2 Omega) (singleDerivIndex n j) :
                   DerivLp n 2 Omega) : ℝ^n → ℝ) x *
-          (∂[i] phi.1.toFun) x
+          (∂[i] phi.val.toFun) x
         ∂domainMeasure n Omega) =
       ∫ x,
         ((((G : WkpAmbientOn n r 2 Omega) (baseIndex n r) :
-          DerivLp n 2 Omega) : ℝ^n → ℝ) x) * phi.1.toFun x
+          DerivLp n 2 Omega) : ℝ^n → ℝ) x) * phi.val.toFun x
         ∂domainMeasure n Omega := by
   classical
   let U0 : W^{1,2}(Omega) := lowerOrderCLM (n := n) (p := 2) (Ω := Omega) (by omega) U

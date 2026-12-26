@@ -134,7 +134,7 @@ theorem memLp_higherOrderExponent
         ⟨by exact_mod_cast Inequalities.one_le_pStar hn hq_one hq_lt⟩
       rw [← pStar_higherOrderExponent hp0 hsub']
       exact Inequalities.memLp_pStar_of_sobolevSpace (n := n) (p := q)
-        (p' := Inequalities.pStar n q) hq_one hn
+        (p' := Inequalities.pStar n q) hq_one hn hq_lt
         (Inequalities.inv_pStar_eq hn (NNReal.coe_pos.2 (zero_lt_one.trans_le hq_one)) hq_lt) u1
 
 /-- Global higher-order Sobolev embedding with the target exponent specified

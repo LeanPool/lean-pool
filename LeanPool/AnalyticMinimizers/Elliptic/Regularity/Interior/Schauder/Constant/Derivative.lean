@@ -34,9 +34,9 @@ private theorem constantCoefficient_test_integral
     (hA : ∀ i j, (A i j : ℝ^n → ℝ) =ᵐ[domainMeasure n Ω] fun _ ↦ a i j)
     (v : H¹(Ω)) (φ : TestFunctionOn n Ω) (i j : Fin n) :
     (∫ x, A i j x * wkpCoordinateCLM (singleDerivIndex n j) v x *
-      (∂[i] φ.1.toFun) x ∂domainMeasure n Ω) =
+      (∂[i] φ.val.toFun) x ∂domainMeasure n Ω) =
       a i j * ∫ x, wkpCoordinateCLM (singleDerivIndex n j) v x *
-        (∂[i] φ.1.toFun) x ∂domainMeasure n Ω := by
+        (∂[i] φ.val.toFun) x ∂domainMeasure n Ω := by
   rw [← integral_const_mul]
   apply integral_congr_ae
   filter_upwards [hA i j] with x hx
@@ -62,36 +62,36 @@ theorem IsInteriorWeakDivergenceSolution.partialDeriv_of_constant_representative
     simp only [partialDerivCLM, wkpCoordinateCLM_apply, derivativeWordCLM_apply,
       derivativeWordIndex_singleDerivIndex_comm j k (by omega : 2 ≤ 2)]
   have hzero (φ : TestFunctionOn n Ω) :
-      (∫ x, (0 : DerivLp n 2 Ω) x * φ.1.toFun x ∂domainMeasure n Ω) = 0 := by
+      (∫ x, (0 : DerivLp n 2 Ω) x * φ.val.toFun x ∂domainMeasure n Ω) = 0 := by
     apply integral_eq_zero_of_ae
     filter_upwards [Lp.coeFn_zero ℝ 2 (domainMeasure n Ω)] with x hx
     simp only [hx, Pi.zero_apply, zero_mul]
   apply (isInteriorWeakDivergenceSolution_iff_testFunctions hu.isOpen A 0 (∂[k] W)).mpr
   intro φ
   let ψ := φ.iteratedPartialDeriv [k]
-  have hψ : ψ.1.toFun = ∂[k] φ.1.toFun := rfl
+  have hψ : ψ.val.toFun = ∂[k] φ.val.toFun := rfl
   have ht := (isInteriorWeakDivergenceSolution_iff_testFunctions hu.isOpen A 0 U).mp hu ψ
   simp only [constantCoefficient_test_integral A a hA, hzero] at ht ⊢
   have hparts (i j : Fin n) :
       (∫ x, wkpCoordinateCLM (singleDerivIndex n j) U x *
-        (∂[i] ψ.1.toFun) x ∂domainMeasure n Ω) =
+        (∂[i] ψ.val.toFun) x ∂domainMeasure n Ω) =
       -(∫ x, wkpCoordinateCLM (singleDerivIndex n j) (∂[k] W) x *
-        (∂[i] φ.1.toFun) x ∂domainMeasure n Ω) := by
+        (∂[i] φ.val.toFun) x ∂domainMeasure n Ω) := by
     have hw : HasWeakDerivativeOn Ω [k]
         (wkpBaseCoordinateCLM (∂[j] W))
         (wkpCoordinateCLM (singleDerivIndex n k) (∂[j] W)) := by
       simpa only [firstDerivIndex_one, wkpBaseCoordinateCLM_apply, wkpCoordinateCLM_apply]
         using (∂[j] W : H¹(Ω)).property.hasWeakDerivativeOn_first (by norm_num) k
     rw [hbase, hcomm] at hw
-    have htest : ∂[i] ψ.1.toFun =
-        iteratedPartialDeriv [k] (φ.iteratedPartialDeriv [i]).1.toFun := by
+    have htest : ∂[i] ψ.val.toFun =
+        iteratedPartialDeriv [k] (φ.iteratedPartialDeriv [i]).val.toFun := by
       rw [hψ, TestFunctionOn.iteratedPartialDeriv_toFun]
       simpa only [iteratedPartialDeriv, TestFunction.toFun_eq_coe] using
-        iteratedPartialDeriv_congr_perm_smooth φ.1.contDiff (List.Perm.swap k i [])
+        iteratedPartialDeriv_congr_perm_smooth φ.val.contDiff (List.Perm.swap k i [])
     rw [htest]
     simpa only [TestFunctionOn.iteratedPartialDeriv_toFun, iteratedPartialDeriv,
       List.length_cons, List.length_nil, zero_add, pow_one, neg_one_mul] using
-        hw (φ.iteratedPartialDeriv [i]).1 (φ.iteratedPartialDeriv [i]).2
+        hw (φ.iteratedPartialDeriv [i]).val (φ.iteratedPartialDeriv [i]).property
   simp_rw [hparts, mul_neg, Finset.sum_neg_distrib] at ht
   exact neg_eq_zero.mp ht
 

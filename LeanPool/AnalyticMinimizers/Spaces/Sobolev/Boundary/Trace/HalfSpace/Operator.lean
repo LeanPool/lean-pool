@@ -231,23 +231,23 @@ theorem globalTestFunctionToUpperH1Linear_eq_mk
       GraphSpace.mkWkpSpaceOnOfContDiff
         (n := n + 1) (k := 1) (p := (2 : ℝ≥0∞))
         (Ω := HalfSpace.upper (n + 1))
-        (f := φ.1.toFun) φ.1.contDiff φ.1.hasCompactSupport := by
+        (f := φ.val.toFun) φ.val.contDiff φ.val.hasCompactSupport := by
   exact GraphSpace.restrictCLM_mkWkpSpaceOnOfContDiff
     (HalfSpace.measurableSet_upper (n := n + 1)) (Set.subset_univ _)
-    φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport
+    φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport
 
 /-- The flat boundary value of a global test function is square integrable. -/
 theorem smoothBoundaryValue_memLp (φ : GlobalTestFunction (n := n)) :
-    MemLp (smoothBoundaryValue φ.1.toFun) 2 (volume : Measure (ℝ^n)) :=
-  (smoothBoundaryValue_continuous (n := n) φ.1.contDiff.continuous).memLp_of_hasCompactSupport
-    (smoothBoundaryValue_hasCompactSupport (n := n) φ.1.hasCompactSupport)
+    MemLp (smoothBoundaryValue φ.val.toFun) 2 (volume : Measure (ℝ^n)) :=
+  (smoothBoundaryValue_continuous (n := n) φ.val.contDiff.continuous).memLp_of_hasCompactSupport
+    (smoothBoundaryValue_hasCompactSupport (n := n) φ.val.hasCompactSupport)
 
 /-- Literal restriction to the flat boundary on global test functions, valued
 in `L²(ℝ^n)`. -/
 noncomputable def globalTestFunctionBoundaryLinear :
     GlobalTestFunction (n := n) →ₗ[ℝ]
       MeasureTheory.Lp ℝ 2 (volume : Measure (ℝ^n)) where
-  toFun φ := (smoothBoundaryValue_memLp n φ).toLp (smoothBoundaryValue φ.1.toFun)
+  toFun φ := (smoothBoundaryValue_memLp n φ).toLp (smoothBoundaryValue φ.val.toFun)
   map_add' φ ψ := by
     rw [← MemLp.toLp_add]
     apply MemLp.toLp_congr
@@ -264,12 +264,12 @@ everywhere with literal evaluation on the flat boundary. -/
 theorem globalTestFunctionBoundaryLinear_apply_ae
     (φ : GlobalTestFunction (n := n)) :
     (globalTestFunctionBoundaryLinear n φ : ℝ^n → ℝ) =ᵐ[
-      (volume : Measure (ℝ^n))] smoothBoundaryValue φ.1.toFun :=
+      (volume : Measure (ℝ^n))] smoothBoundaryValue φ.val.toFun :=
   (smoothBoundaryValue_memLp n φ).coeFn_toLp
 
 private theorem upper_base_integral_eq_coordinate_sq
     (φ : GlobalTestFunction n) :
-    (∫ x in HalfSpace.upper (n + 1), φ.1.toFun x ^ 2) =
+    (∫ x in HalfSpace.upper (n + 1), φ.val.toFun x ^ 2) =
       ‖((globalTestFunctionToUpperH1Linear n φ :
           GraphSpace.WkpAmbientOn (n + 1) 1 2 (HalfSpace.upper (n + 1)))
         (GraphSpace.baseIndex (n + 1) 1))‖ ^ 2 := by
@@ -277,7 +277,7 @@ private theorem upper_base_integral_eq_coordinate_sq
   let v := ((U : GraphSpace.WkpAmbientOn (n + 1) 1 2 (HalfSpace.upper (n + 1)))
     (GraphSpace.baseIndex (n + 1) 1))
   have hv : (v : ℝ^(n + 1) → ℝ) =ᵐ[domainMeasure (n + 1) (HalfSpace.upper (n + 1))]
-      φ.1.toFun := by
+      φ.val.toFun := by
     change ((((globalTestFunctionToUpperH1Linear n φ :
       H¹(HalfSpace.upper (n + 1))) :
       GraphSpace.WkpAmbientOn (n + 1) 1 2 (HalfSpace.upper (n + 1)))
@@ -287,10 +287,10 @@ private theorem upper_base_integral_eq_coordinate_sq
     simpa [v, U, GraphSpace.baseIndex_toList, iteratedPartialDeriv] using
       (GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
         (n := n + 1) (k := 1) (p := (2 : ℝ≥0∞))
-        (Ω := HalfSpace.upper (n + 1)) (f := φ.1.toFun)
-        φ.1.contDiff φ.1.hasCompactSupport (GraphSpace.baseIndex (n + 1) 1))
+        (Ω := HalfSpace.upper (n + 1)) (f := φ.val.toFun)
+        φ.val.contDiff φ.val.hasCompactSupport (GraphSpace.baseIndex (n + 1) 1))
   calc
-    (∫ x in HalfSpace.upper (n + 1), φ.1.toFun x ^ 2) =
+    (∫ x in HalfSpace.upper (n + 1), φ.val.toFun x ^ 2) =
         ∫ x, (v x) ^ 2 ∂domainMeasure (n + 1) (HalfSpace.upper (n + 1)) := by
           apply integral_congr_ae
           filter_upwards [hv] with x hx
@@ -300,7 +300,7 @@ private theorem upper_base_integral_eq_coordinate_sq
 private theorem upper_normal_integral_eq_coordinate_sq
     (φ : GlobalTestFunction n) :
     (∫ x in HalfSpace.upper (n + 1),
-        (∂[Fin.last n] φ.1.toFun) x ^ 2) =
+        (∂[Fin.last n] φ.val.toFun) x ^ 2) =
       ‖((globalTestFunctionToUpperH1Linear n φ :
           GraphSpace.WkpAmbientOn (n + 1) 1 2 (HalfSpace.upper (n + 1)))
         (GraphSpace.singleDerivIndex (n := n + 1) (Fin.last n)))‖ ^ 2 := by
@@ -308,7 +308,7 @@ private theorem upper_normal_integral_eq_coordinate_sq
   let v := ((U : GraphSpace.WkpAmbientOn (n + 1) 1 2 (HalfSpace.upper (n + 1)))
     (GraphSpace.singleDerivIndex (n := n + 1) (Fin.last n)))
   have hv : (v : ℝ^(n + 1) → ℝ) =ᵐ[domainMeasure (n + 1) (HalfSpace.upper (n + 1))]
-      fun x ↦ (∂[Fin.last n] φ.1.toFun) x := by
+      fun x ↦ (∂[Fin.last n] φ.val.toFun) x := by
     change ((((globalTestFunctionToUpperH1Linear n φ :
       H¹(HalfSpace.upper (n + 1))) :
       GraphSpace.WkpAmbientOn (n + 1) 1 2 (HalfSpace.upper (n + 1)))
@@ -318,12 +318,12 @@ private theorem upper_normal_integral_eq_coordinate_sq
     simpa [v, U, GraphSpace.singleDerivIndex_toList, iteratedPartialDeriv] using
       (GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
         (n := n + 1) (k := 1) (p := (2 : ℝ≥0∞))
-        (Ω := HalfSpace.upper (n + 1)) (f := φ.1.toFun)
-        φ.1.contDiff φ.1.hasCompactSupport
+        (Ω := HalfSpace.upper (n + 1)) (f := φ.val.toFun)
+        φ.val.contDiff φ.val.hasCompactSupport
         (GraphSpace.singleDerivIndex (n := n + 1) (Fin.last n)))
   calc
     (∫ x in HalfSpace.upper (n + 1),
-        (∂[Fin.last n] φ.1.toFun) x ^ 2) =
+        (∂[Fin.last n] φ.val.toFun) x ^ 2) =
         ∫ x, (v x) ^ 2 ∂domainMeasure (n + 1) (HalfSpace.upper (n + 1)) := by
           apply integral_congr_ae
           filter_upwards [hv] with x hx
@@ -332,15 +332,15 @@ private theorem upper_normal_integral_eq_coordinate_sq
 
 private theorem boundary_norm_sq_eq_integral (φ : GlobalTestFunction n) :
     ‖globalTestFunctionBoundaryLinear n φ‖ ^ 2 =
-      ∫ y : ℝ^n, smoothBoundaryValue φ.1.toFun y ^ 2 := by
+      ∫ y : ℝ^n, smoothBoundaryValue φ.val.toFun y ^ 2 := by
   let v := globalTestFunctionBoundaryLinear n φ
   have hv : (v : ℝ^n → ℝ) =ᵐ[(volume : Measure (ℝ^n))]
-      smoothBoundaryValue φ.1.toFun :=
+      smoothBoundaryValue φ.val.toFun :=
     (smoothBoundaryValue_memLp n φ).coeFn_toLp
   calc
     ‖v‖ ^ 2 = ∫ y, (v y) ^ 2 :=
       MeasureTheory.Lp.norm_sq_eq_integral_sq v
-    _ = ∫ y, smoothBoundaryValue φ.1.toFun y ^ 2 := by
+    _ = ∫ y, smoothBoundaryValue φ.val.toFun y ^ 2 := by
       apply integral_congr_ae
       filter_upwards [hv] with y hy
       rw [hy]
@@ -352,16 +352,16 @@ private theorem norm_globalTestFunctionBoundaryLinear_le
   let U := (globalTestFunctionToUpperH1Linear n φ :
     GraphSpace.WkpAmbientOn (n + 1) 1 2 (HalfSpace.upper (n + 1)))
   have htrace := smooth_boundary_integral_sq_le_upper_energy
-    (n := n) (φ.1.contDiff.of_le (by simp)) φ.1.hasCompactSupport
+    (n := n) (φ.val.contDiff.of_le (by simp)) φ.val.hasCompactSupport
   have htrace' : ‖globalTestFunctionBoundaryLinear n φ‖ ^ 2 ≤
       ‖U (GraphSpace.baseIndex (n + 1) 1)‖ ^ 2 +
         ‖U (GraphSpace.singleDerivIndex (n := n + 1) (Fin.last n))‖ ^ 2 := by
     calc
-      _ = ∫ y : ℝ^n, smoothBoundaryValue φ.1.toFun y ^ 2 :=
+      _ = ∫ y : ℝ^n, smoothBoundaryValue φ.val.toFun y ^ 2 :=
         boundary_norm_sq_eq_integral n φ
-      _ ≤ (∫ x in HalfSpace.upper (n + 1), φ.1.toFun x ^ 2) +
+      _ ≤ (∫ x in HalfSpace.upper (n + 1), φ.val.toFun x ^ 2) +
           ∫ x in HalfSpace.upper (n + 1),
-            (∂[Fin.last n] φ.1.toFun) x ^ 2 := by
+            (∂[Fin.last n] φ.val.toFun) x ^ 2 := by
         simpa using htrace
       _ = _ := by
         rw [upper_base_integral_eq_coordinate_sq n φ,
@@ -404,7 +404,7 @@ theorem denseRange_globalTestFunctionToUpperH1Linear :
   · intro m
     exact ⟨φ m, rfl⟩
   · rw [tendsto_iff_norm_sub_tendsto_zero]
-    have hφ_toFun (m : ℕ) : (φ m).1.toFun = f m := by
+    have hφ_toFun (m : ℕ) : (φ m).val.toFun = f m := by
       funext x
       rfl
     simp_rw [globalTestFunctionToUpperH1Linear_eq_mk, hφ_toFun]

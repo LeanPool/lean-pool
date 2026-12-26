@@ -576,6 +576,7 @@ convergent first-derivative norms. An almost-everywhere convergent subsequence
 and Fatou's lemma then give membership of the same base function. -/
 theorem memLp_pStar_of_sobolevSpace
     {p p' : NNReal} (hp : (1 : NNReal) ≤ p) (hn : 0 < n)
+    (hp_lt : (p : ℝ) < (n : ℝ))
     (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (n : ℝ)⁻¹)
     (u : _root_.SobolevSpace.GlobalSobolevSpace n 1 (p : ℝ≥0∞)) :
     MeasureTheory.MemLp u.toFun (p' : ℝ≥0∞) (MeasureTheory.volume : Measure (ℝ^n)) := by
@@ -613,6 +614,14 @@ theorem memLp_pStar_of_sobolevSpace
       _ ≤ _ := (eLpNorm_add_le hpE).trans (add_le_add_left (hm i) _)
   obtain ⟨φ, hφ, hφlim⟩ := (tendstoInMeasure_of_tendsto_eLpNorm
     (ne_of_gt (lt_of_lt_of_le (by simp) hpE)) hfbase).exists_seq_tendsto_ae
+  have hp0 : (0 : ℝ) < p := by exact_mod_cast (zero_lt_one.trans_le hp)
+  have hp'inv : 0 < (p' : ℝ)⁻¹ := by
+    rw [hp']
+    simpa only [NNReal.coe_inv] using
+      (sub_pos.mpr (by simpa only [one_div] using one_div_lt_one_div_of_lt hp0 hp_lt))
+  have hp'pos : 0 < (p' : ℝ≥0∞) := by
+    exact_mod_cast (inv_pos.mp hp'inv)
+  rw [memLp_iff_eLpNorm_of_pos hp'pos]
   refine lt_of_le_of_lt ?_ hB
   exact Lp.eLpNorm_le_of_ae_tendsto (hφ.tendsto_atTop.eventually hbound)
     (fun m ↦ (hf (φ m)).continuous.aestronglyMeasurable)
@@ -648,7 +657,7 @@ theorem memLp_pStar_of_sobolevSpaceOn_of_extension
       MeasureTheory.MemLp (extend u).toFun (pStar n p : ℝ≥0∞)
         (MeasureTheory.volume : Measure (ℝ^n)) :=
     memLp_pStar_of_sobolevSpace
-      (n := n) (p := p) (p' := pStar n p) hp hn hpinv (extend u)
+      (n := n) (p := p) (p' := pStar n p) hp hn hp_lt hpinv (extend u)
   have hExtΩ :
       MeasureTheory.MemLp (extend u).toFun (pStar n p : ℝ≥0∞) (domainMeasure n Ω) := by
     simpa [domainMeasure] using (hExt.restrict Ω)

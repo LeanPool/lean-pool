@@ -92,7 +92,8 @@ theorem inv_higherOrderExponent_eq
     (((higherOrderExponent n k p : NNReal) : ℝ)⁻¹) =
       (p : ℝ)⁻¹ - (k : ℝ) * (n : ℝ)⁻¹ := by
   rw [higherOrderExponent_coe hsub]
-  have hn0 : (0 : ℝ) < n := by exact_mod_cast pos_of_mul_lt_natCast (Nat.cast_nonneg k) p.2 hsub
+  have hn0 : (0 : ℝ) < n := by
+    exact_mod_cast pos_of_mul_lt_natCast (Nat.cast_nonneg k) p.val_nonneg hsub
   have hp_ne : (p : ℝ) ≠ 0 := ne_of_gt hp
   have hn_ne : (n : ℝ) ≠ 0 := ne_of_gt hn0
   have hden : (n : ℝ) - (k : ℝ) * p ≠ 0 :=
@@ -119,7 +120,7 @@ theorem pStar_higherOrderExponent
     (hsub : ((k : ℝ) + 1) * p < n) :
     Inequalities.pStar n (higherOrderExponent n k p) =
       higherOrderExponent n (k + 1) p := by
-  have hn : 0 < n := pos_of_mul_lt_natCast (by positivity) p.2 hsub
+  have hn : 0 < n := pos_of_mul_lt_natCast (by positivity) p.val_nonneg hsub
   have hksub : (k : ℝ) * p < n := by
     have hp_nonneg : (0 : ℝ) ≤ p := le_of_lt hp
     nlinarith
@@ -166,7 +167,7 @@ theorem le_higherOrderExponent
     sub_pos.mpr hsub
   rw [le_div_iff₀ hden]
   have hk_nonneg : (0 : ℝ) ≤ k := by positivity
-  have hp_nonneg : (0 : ℝ) ≤ p := p.2
+  have hp_nonneg : (0 : ℝ) ≤ p := p.val_nonneg
   nlinarith [mul_nonneg hk_nonneg (sq_nonneg (p : ℝ))]
 
 /-- Under `1 ≤ p`, every iterated subcritical Sobolev exponent is at least
@@ -183,7 +184,7 @@ theorem higherOrderExponent_lt_dimension
     {n k : ℕ} {p : NNReal}
     (hsub : ((k : ℝ) + 1) * p < n) :
     ((higherOrderExponent n k p : NNReal) : ℝ) < n := by
-  have hp_nonneg : (0 : ℝ) ≤ p := p.2
+  have hp_nonneg : (0 : ℝ) ≤ p := p.val_nonneg
   have hn0 : (0 : ℝ) < n := lt_of_le_of_lt (mul_nonneg (by positivity) hp_nonneg) hsub
   have hksub : (k : ℝ) * p < n := by nlinarith
   rw [higherOrderExponent_coe hksub]
@@ -199,7 +200,8 @@ theorem higherOrderExponent_add
     (hsub : (((k + j : ℕ) : ℝ) * (p : ℝ)) < (n : ℝ)) :
     higherOrderExponent n j (higherOrderExponent n k p) =
       higherOrderExponent n (k + j) p := by
-  have hn0 : (0 : ℝ) < n := by exact_mod_cast pos_of_mul_lt_natCast (Nat.cast_nonneg _) p.2 hsub
+  have hn0 : (0 : ℝ) < n := by
+    exact_mod_cast pos_of_mul_lt_natCast (Nat.cast_nonneg _) p.val_nonneg hsub
   have hsub' : ((k : ℝ) + (j : ℝ)) * (p : ℝ) < (n : ℝ) := by
     simpa [Nat.cast_add] using hsub
   have hksub : (k : ℝ) * (p : ℝ) < (n : ℝ) := by

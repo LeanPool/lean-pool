@@ -56,17 +56,17 @@ theorem integral_principalPairing_test_eq_sum
           (fun j ↦
             (derivCoordCLM (n := n) (Ω := Omega) j u :
               ℝ^n → ℝ) x)
-          (fun i ↦ (∂[i] phi.1.toFun) x)
+          (fun i ↦ (∂[i] phi.val.toFun) x)
       ∂domainMeasure n Omega) =
       ∑ i : Fin n, ∑ j : Fin n,
         ∫ x, (a i j : ℝ^n → ℝ) x *
             (derivCoordCLM (n := n) (Ω := Omega) j u :
               ℝ^n → ℝ) x *
-            (∂[i] phi.1.toFun) x
+            (∂[i] phi.val.toFun) x
           ∂domainMeasure n Omega := by
   classical
   have hterm (i j : Fin n) : Integrable (fun x ↦ (a i j : ℝ^n → ℝ) x *
-      (derivCoordCLM (n := n) (Ω := Omega) j u : ℝ^n → ℝ) x * (∂[i] phi.1.toFun) x)
+      (derivCoordCLM (n := n) (Ω := Omega) j u : ℝ^n → ℝ) x * (∂[i] phi.val.toFun) x)
       (domainMeasure n Omega) := by
     refine (L2.integrable_inner (𝕜 := ℝ) (multiplicationCoefficientOperator a i j
       (derivCoordCLM j u)) (derivCoordCLM i (testFunctionToH10 phi))).congr ?_

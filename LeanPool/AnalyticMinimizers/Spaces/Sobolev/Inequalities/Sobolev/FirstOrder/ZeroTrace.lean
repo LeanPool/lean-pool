@@ -208,8 +208,8 @@ theorem norm_h10LpEmbedding_apply_le_of_testFunction_bound
     [IsFiniteMeasure (domainMeasure n Ω)] {q : ℝ} (hq : 2 ≤ q)
     (hnq : 2 < n → q ≤ 2 * (n : ℝ) / ((n : ℝ) - 2)) (C : ℝ≥0)
     (hbound : ∀ φ : TestFunctionOn n Ω,
-      eLpNorm φ.1.toFun (ENNReal.ofReal q) volume ≤
-        C * eLpNorm (fderiv ℝ φ.1.toFun) 2 volume)
+      eLpNorm φ.val.toFun (ENNReal.ofReal q) volume ≤
+        C * eLpNorm (fderiv ℝ φ.val.toFun) 2 volume)
     (u : H¹₀(Ω)) :
     have : Fact (1 ≤ ENNReal.ofReal q) :=
       ⟨ENNReal.one_le_ofReal.mpr (by linarith)⟩
@@ -223,34 +223,34 @@ theorem norm_h10LpEmbedding_apply_le_of_testFunction_bound
   change ‖h10LpEmbedding hn hΩ hq hnq U‖ ≤ C * ‖gradientCLM U‖
   have hJ := (h10LpEmbedding_ae hn hΩ hq hnq U).trans
     (baseCoordCLM_testFunction_apply_ae φ)
-  have hJnorm : eLpNorm φ.1.toFun (ENNReal.ofReal q) volume =
+  have hJnorm : eLpNorm φ.val.toFun (ENNReal.ofReal q) volume =
       eLpNorm (h10LpEmbedding hn hΩ hq hnq U) (ENNReal.ofReal q)
         (domainMeasure n Ω) := by
     calc
-      _ = eLpNorm φ.1.toFun (ENNReal.ofReal q) (domainMeasure n Ω) :=
-        (eLpNorm_restrict_eq_of_support_subset φ.1.contDiff.continuous.aestronglyMeasurable
-          ((subset_tsupport _).trans φ.2)).symm
+      _ = eLpNorm φ.val.toFun (ENNReal.ofReal q) (domainMeasure n Ω) :=
+        (eLpNorm_restrict_eq_of_support_subset φ.val.contDiff.continuous.aestronglyMeasurable
+          ((subset_tsupport _).trans φ.property)).symm
       _ = _ := (eLpNorm_congr_ae hJ).symm
   have hd : ∀ᵐ x ∂domainMeasure n Ω, ∀ i : Fin n,
-      derivCoordCLM i U x = (∂[i] φ.1.toFun) x :=
+      derivCoordCLM i U x = (∂[i] φ.val.toFun) x :=
     ae_all_iff.mpr fun i ↦ derivCoordCLM_testFunction_apply_ae i φ
   have hg : (gradientCLM U : ℝ^n → ℝ^n) =ᵐ[domainMeasure n Ω]
-      gradient φ.1.toFun := by
+      gradient φ.val.toFun := by
     filter_upwards [gradientCLM_apply_ae U, hd] with x hx hy
     ext i
     exact (hx i).trans ((hy i).trans (PDE.gradient_apply_eq_partialDeriv _ _ _).symm)
-  have hderivnorm : eLpNorm (fderiv ℝ φ.1.toFun) 2 volume =
+  have hderivnorm : eLpNorm (fderiv ℝ φ.val.toFun) 2 volume =
       eLpNorm (gradientCLM U) 2 (domainMeasure n Ω) := by
     calc
-      _ = eLpNorm (fderiv ℝ φ.1.toFun) 2 (domainMeasure n Ω) := by
+      _ = eLpNorm (fderiv ℝ φ.val.toFun) 2 (domainMeasure n Ω) := by
         apply (eLpNorm_restrict_eq_of_support_subset
-          (φ.1.contDiff.continuous_fderiv (by simp)).aestronglyMeasurable ?_).symm
+          (φ.val.contDiff.continuous_fderiv (by simp)).aestronglyMeasurable ?_).symm
         intro x hx
         by_contra hout
-        exact hx (fderiv_of_notMem_tsupport ℝ (fun h ↦ hout (φ.2 h)))
+        exact hx (fderiv_of_notMem_tsupport ℝ (fun h ↦ hout (φ.property h)))
       _ = _ := by
         apply eLpNorm_congr_norm_ae
-          (φ.1.contDiff.continuous_fderiv (by simp)).aestronglyMeasurable
+          (φ.val.contDiff.continuous_fderiv (by simp)).aestronglyMeasurable
           (Lp.memLp _).aestronglyMeasurable
         filter_upwards [hg] with x hx
         rw [hx]
@@ -269,17 +269,17 @@ theorem norm_h10LpEmbedding_le_of_testFunction_bound
     [IsFiniteMeasure (domainMeasure n Ω)] {q : ℝ} (hq : 2 ≤ q)
     (hnq : 2 < n → q ≤ 2 * (n : ℝ) / ((n : ℝ) - 2)) (C : ℝ≥0)
     (hbound : ∀ φ : TestFunctionOn n Ω,
-      eLpNorm φ.1.toFun (ENNReal.ofReal q) volume ≤
-        C * eLpNorm (fderiv ℝ φ.1.toFun) 2 volume) :
+      eLpNorm φ.val.toFun (ENNReal.ofReal q) volume ≤
+        C * eLpNorm (fderiv ℝ φ.val.toFun) 2 volume) :
     have : Fact (1 ≤ ENNReal.ofReal q) :=
       ⟨ENNReal.one_le_ofReal.mpr (by linarith)⟩
     ‖h10LpEmbedding hn hΩ hq hnq‖ ≤ C := by
   have : Fact (1 ≤ ENNReal.ofReal q) :=
     ⟨ENNReal.one_le_ofReal.mpr (by linarith)⟩
-  apply (h10LpEmbedding hn hΩ hq hnq).opNorm_le_bound C.property
+  apply (h10LpEmbedding hn hΩ hq hnq).opNorm_le_bound C.val_nonneg
   intro u
   exact (norm_h10LpEmbedding_apply_le_of_testFunction_bound hn hΩ hq hnq C hbound u).trans
-    (mul_le_mul_of_nonneg_left (gradientCLM_norm_le u) C.property)
+    (mul_le_mul_of_nonneg_left (gradientCLM_norm_le u) C.val_nonneg)
 
 /-- The critical zero-boundary inclusion has an explicit dimension-dependent
 constant, obtained from the coordinate endpoint inequality. -/
@@ -315,7 +315,7 @@ theorem norm_h10LpEmbedding_le_critical
   · simpa only [Real.coe_toNNReal _ hC] using h
   intro φ
   have hφ := Inequalities.eLpNorm_le_explicit_mul_eLpNorm_fderiv_pStar
-    (φ.1.contDiff.of_le (by simp)) φ.1.hasCompactSupport
+    (φ.val.contDiff.of_le (by simp)) φ.val.hasCompactSupport
     (p := 2) (by norm_num) (by omega) (by simpa using hnR)
   have hpStar : (Inequalities.pStar n 2 : ℝ≥0∞) =
       ENNReal.ofReal (2 * (n : ℝ) / ((n : ℝ) - 2)) := by
@@ -421,14 +421,14 @@ private theorem norm_h10LpEmbedding_testFunction_le_one
   have : Fact (1 ≤ ENNReal.ofReal q) :=
     ⟨ENNReal.one_le_ofReal.mpr (by linarith)⟩
   let μ := domainMeasure 1 Ω
-  let d : ℝ^1 → ℝ := ∂[0] φ.1.toFun
+  let d : ℝ^1 → ℝ := ∂[0] φ.val.toFun
   have hdcont : Continuous d := by
     simpa [d, iteratedPartialDeriv] using
-      (PDE.contDiff_top_iteratedPartialDeriv φ.1.contDiff [0]).continuous
+      (PDE.contDiff_top_iteratedPartialDeriv φ.val.contDiff [0]).continuous
   have hdsupp : Function.support d ⊆ Ω :=
     (subset_tsupport d).trans <|
       (tsupport_fderiv_apply_subset ℝ
-        (f := φ.1.toFun) (EuclideanSpace.single 0 (1 : ℝ))).trans φ.2
+        (f := φ.val.toFun) (EuclideanSpace.single 0 (1 : ℝ))).trans φ.property
   have hdRestrict : eLpNorm d 1 volume = eLpNorm d 1 μ := by
     exact (eLpNorm_restrict_eq_of_support_subset
       hdcont.aestronglyMeasurable hdsupp).symm
@@ -451,10 +451,10 @@ private theorem norm_h10LpEmbedding_testFunction_le_one
     have hreal := ENNReal.toReal_mono hfinite h
     simpa only [Lp.norm_def, ENNReal.toReal_mul, ENNReal.toReal_rpow,
       μ, domainMeasure, Measure.restrict_apply_univ] using hreal
-  have hpoint (x : ℝ^1) : ‖φ.1.toFun x‖ ≤
+  have hpoint (x : ℝ^1) : ‖φ.val.toFun x‖ ≤
       ‖derivCoordCLM 0 (testFunctionToH10 φ)‖ * (volume Ω).toReal ^ (1 / 2 : ℝ) :=
     (CriticalOneDimensional.norm_apply_le_eLpNorm_partialDeriv_one_toReal
-      φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport x).trans hdCompare
+      φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport x).trans hdCompare
   have hJ := (h10LpEmbedding_ae (by omega) hΩ hq (by omega)
     (testFunctionToH10 φ)).trans (baseCoordCLM_testFunction_apply_ae φ)
   have hbound := Lp.norm_le_of_ae_bound (by positivity)
