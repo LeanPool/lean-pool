@@ -143,7 +143,7 @@ theorem actual_large_one_occurrence_one_mark {β J t : ℝ} (b0 : 0 ≤ β) (t0 
         unfold w C ρ nativeHighActivation
         have ex : -β*((8*J-4*t)+2*(J-t)*((↑(8+k):ℝ)-4))=
             -β*(16*J-12*t)+(k:ℝ)*(-β*(2*(J-t))) := by push_cast; ring
-        rw [ex,Real.exp_add,Real.exp_nat_mul,pow_add,mul_pow]
+        rw [ex,Real.exp_add,Real.exp_natCast_mul,pow_add,mul_pow]
         ring
   apply hsum.trans
   rw [fibre]

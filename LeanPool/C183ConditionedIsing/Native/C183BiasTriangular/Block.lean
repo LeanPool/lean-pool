@@ -239,7 +239,7 @@ private theorem actual_retained_block_triangular_error {L b : ℕ} [NeZero b]
     ring
   have gw : gaussianChar t=w^((L/b)^2) := by
     unfold w
-    rw [←Complex.exp_nat_mul,gaussianChar]
+    rw [←Complex.exp_natCast_mul,gaussianChar]
     congr 1
     have id : q^2*(-v)= -(t^2)/2 := by linarith only [qv]
     have h := congrArg (fun r : ℝ=>(r:ℂ)) id

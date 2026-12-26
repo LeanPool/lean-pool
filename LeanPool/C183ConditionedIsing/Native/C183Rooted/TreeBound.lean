@@ -179,7 +179,7 @@ theorem rooted_factorial_tree_row_bound (f : A → A → ℝ) (v : A → ℝ)
       mul_le_mul_of_nonneg_right (Real.pow_div_factorial_le_exp _ (by positivity) m) (by positivity)
     _=_ := by
       have ex : Real.exp (m:ℝ)=(Real.exp (1:ℝ))^m := by
-        simpa only [mul_one] using (Real.exp_nat_mul (1:ℝ) m)
+        simpa only [mul_one] using (Real.exp_natCast_mul m (1:ℝ))
       rw [Nat.cast_add,Nat.cast_one,Real.exp_add,ex,mul_pow]
       ring
 

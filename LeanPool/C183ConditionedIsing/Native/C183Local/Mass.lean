@@ -107,7 +107,7 @@ theorem native_site_activity_mass {β J t ζ : ℝ} (hβ : 0 ≤ β) (t0 : 0 ≤
       _=((F.filter (fun v=>atomPerimeter v=4+k)).card:ℝ)*w := by simp [nsmul_eq_mul]
       _≤(2*64^(4+k))*w := mul_le_mul_of_nonneg_right
         (by exact_mod_cast native_anchored_colored_count B r x (4+k)) (by unfold w; positivity)
-      _=C*ρ^k := by unfold w C ρ; rw [ex,Real.exp_add,Real.exp_nat_mul,pow_add,mul_pow]; ring
+      _=C*ρ^k := by unfold w C ρ; rw [ex,Real.exp_add,Real.exp_natCast_mul,pow_add,mul_pow]; ring
   change (∑ v∈F,nativeTiltedAbsAtom β J t ζ a v)≤_
   rw [eq,parts]
   calc

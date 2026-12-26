@@ -113,7 +113,7 @@ theorem parent_label_mass_pays_row_power (w : A → A → ℝ) (wn : ∀ a b, 0 
   by_cases nil : S=∅
   · subst S
     simp [parentProduct]
-  · have non : S.Nonempty := nonempty_iff_ne_empty.mpr nil
+  · have non : S.Nonempty := ne_empty_iff_nonempty.mp nil
     have im : (S.image depth).Nonempty := non.image _
     obtain ⟨e,he,eq⟩ := mem_image.mp (max'_mem _ im)
     have top (i : V) (hi : i∈S) : depth i≤depth e := by
