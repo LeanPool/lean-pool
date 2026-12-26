@@ -152,7 +152,13 @@ theorem c179_E3_original_host_area_finite (Γ : Subgroup PGL(2, ℝ))
         UpperHalfPlane.isOpenEmbedding_coe.measurableEmbedding
     have : IsLocallyFiniteMeasure (volume.comap UpperHalfPlane.coe) := inferInstance
     let y (z : ℍ) : ℝ≥0 := ⟨z.im, z.im_pos.le⟩
-    have hy : Continuous y := UpperHalfPlane.continuous_im.subtype_mk _
+    have hy : Continuous y := by
+      have hEq : y = fun z : ℍ => Real.toNNReal z.im := by
+        funext z
+        apply NNReal.eq
+        exact (Real.coe_toNNReal z.im z.im_pos.le).symm
+      rw [hEq]
+      exact continuous_real_toNNReal.comp UpperHalfPlane.continuous_im
     have hy0 (z : ℍ) : y z ≠ 0 := by
       intro h
       exact z.im_pos.ne' (congrArg (fun a : ℝ≥0 => (a : ℝ)) h)

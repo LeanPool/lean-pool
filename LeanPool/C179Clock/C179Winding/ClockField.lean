@@ -54,7 +54,7 @@ theorem guest_nondegenerate {c : ℝ} (a : Fin 5 → analyticFuncs c) : 0<(guest
 /-- Exact separation over the four-element field; no degree assumption on the leading
 quadratic guest coefficient and no regular root assumption at this center. -/
 theorem normalized_fit {c : ℝ} (a : Fin 5 → analyticFuncs c) (x y : S)
-    (hn : ∀ t, (a 3).1 t = 1)
+    (hn : ∀ t, (a 3).val t = 1)
     (hf : ∑ q, realComplexMap c (a q) * x ^ (support q).1 * y ^ (support q).2 = 0) :
     aeval (j x) (hostPoly a)=aeval (j y) (guestPoly a) := by
   have ha : a 3=1 := Subtype.ext (funext hn)
@@ -70,7 +70,7 @@ theorem normalized_fit {c : ℝ} (a : Fin 5 → analyticFuncs c) (x y : S)
 as algebraic: map the normalized recorder into the larger field; its Y coefficient
 remains one even if the quadratic coefficient vanishes identically. -/
 theorem actual_guest_length_algebraic {c : ℝ} (a : Fin 5 → analyticFuncs c) (x y : S)
-    (hn : ∀ t, (a 3).1 t = 1)
+    (hn : ∀ t, (a 3).val t = 1)
     (hf : ∑ q, realComplexMap c (a q) * x ^ (support q).1 * y ^ (support q).2 = 0)
     (E : IntermediateField (coeffField a) F) (hx : j x ∈ E) : IsAlgebraic E (j y) := by
   let u : E := ⟨j x,hx⟩

@@ -45,7 +45,7 @@ private theorem encoded_pair : (portArea.prod portArea).map enc ≪ chartLeb := 
   let e : Chart→Fin 4→ℝ := Subtype.val
   have op : IsOpen chartSet := (isOpen_lt continuous_const (continuous_apply 1)).inter
     (isOpen_lt continuous_const (continuous_apply 3))
-  have em : MeasurableEmbedding e := MeasurableEmbedding.subtype_coe op.measurableSet
+  have em : MeasurableEmbedding e := MeasurableEmbedding.subtypeVal op.measurableSet
   apply Measure.AbsolutelyContinuous.mk
   intro S hS zero
   have z : volume (e '' S)=0 := by
@@ -62,7 +62,7 @@ private theorem positive_chart : chartLeb ≪ chartArea univ := by
   rw [Measure.restrict_univ]
   apply withDensity_absolutelyContinuous'
   · have coord (i:Fin 4) : Measurable (fun x:Chart => x.val i) :=
-      (measurable_pi_apply i).comp measurable_subtype_coe
+      (measurable_pi_apply i).comp measurable_subtypeVal
     exact (ENNReal.measurable_ofReal.comp (((coord 1).mul (coord 3)).pow_const
       (2:ℕ)).inv).aemeasurable
   · exact ae_of_all _ fun x => (ENNReal.ofReal_pos.mpr
@@ -78,7 +78,7 @@ theorem product_to_full_chart (Γ : Subgroup PGL(2, ℝ)) (A B : Set ℍ) :
       := by
   have hc : Continuous (project Γ) := continuous_quotient_mk' (s:=MulAction.orbitRel Γ ℍ)
   have co (i:Fin 4) : Continuous (fun x:Chart=>((x.val i:ℝ):ℂ)) :=
-    Complex.continuous_ofReal.comp ((continuous_apply i).comp continuous_subtype_val)
+    Complex.continuous_ofReal.comp ((continuous_apply i).comp continuous_subtypeVal)
   have left : Continuous leftPort := by
     apply Continuous.upperHalfPlaneMk; simp only [Complex.mk_eq_add_mul_I]
     exact (co 0).add ((co 1).mul continuous_const)

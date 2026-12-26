@@ -31,8 +31,8 @@ theorem chart_interface (s : Set Chart) : SFinite (chartArea s) ∧ chartArea s 
   have op : IsOpen chartSet := (isOpen_lt continuous_const (continuous_apply 1)).inter
     (isOpen_lt continuous_const (continuous_apply 3))
   have : LocallyCompactSpace Chart := op.isOpenEmbedding_subtypeVal.locallyCompactSpace
-  have : IsFiniteMeasureOnCompacts chartLeb := .comap' _ continuous_subtype_val
-    (MeasurableEmbedding.subtype_coe op.measurableSet)
+  have : IsFiniteMeasureOnCompacts chartLeb := .comap' _ continuous_subtypeVal
+    (MeasurableEmbedding.subtypeVal op.measurableSet)
   have : IsLocallyFiniteMeasure chartLeb := inferInstance
   have : SFinite chartLeb := inferInstance
   constructor

@@ -63,11 +63,16 @@ theorem full_root {B : Type} [Field B] [CharZero B] [Algebra B ℂ]
     obtain ⟨H,inc,ht,hl,hr⟩ := single_field F t tn tr a h l c cn fac hp two j
     have Hb (b : B) : algebraMap B ℂ b ∈ H := by
       have Fsub : (adjoin F {t}).toSubfield ≤ H := by
-        change Subfield.closure _ ≤ H
-        apply Subfield.closure_le.mpr
-        rintro _ (⟨i,rfl⟩|e)
-        · exact inc i.2
-        · simpa using (Set.mem_singleton_iff.mp e) ▸ ht
+        intro x hx
+        change x ∈ adjoin F {t} at hx
+        refine IntermediateField.adjoin_induction F (motive := fun y _ => y ∈ H) ?_ ?_
+          (fun _ _ _ _ h₁ h₂ => H.add_mem h₁ h₂)
+          (fun _ _ h => H.inv_mem h)
+          (fun _ _ _ _ h₁ h₂ => H.mul_mem h₁ h₂) hx
+        · rintro _ rfl
+          exact ht
+        · intro b
+          exact inc b.property
       exact Fsub (embed b)
     refine ⟨H,?_,?_⟩
     · intro b

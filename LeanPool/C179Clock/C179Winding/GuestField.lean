@@ -43,7 +43,7 @@ private theorem coordinate_value {c : ℝ} (G : Fin 4 → analyticFuncs c)
     rw [MvPolynomial.map_eval₂Hom,MvPolynomial.map_eval₂Hom]
     have hq : (algebraMap K F).comp q=(algebraMap S F).comp qSeries := Subsingleton.elim _ _
     rw [hq]; rfl
-  exact e ▸ u.2
+  exact e ▸ u.property
 
 /-- For each genuine guest time whose cosh is the recorded coordinate in the
 same four generators, its exponential is a nonzero root of a native monic
