@@ -10,6 +10,7 @@ public import LeanPool.DBonacciShifts
 public import LeanPool.DBonacciShifts.CanonicalPoint
 public import LeanPool.DBonacciShifts.Far
 public import LeanPool.DBonacciShifts.Frame
+public import LeanPool.DBonacciShifts.Late
 public import LeanPool.DBonacciShifts.LayerBound
 public import LeanPool.DBonacciShifts.MultiCut
 public import LeanPool.DBonacciShifts.MultiGrowth
@@ -19,6 +20,7 @@ public import LeanPool.DBonacciShifts.OneProbe
 public import LeanPool.DBonacciShifts.Opposite
 public import LeanPool.DBonacciShifts.Phase
 public import LeanPool.DBonacciShifts.Placement
+public import LeanPool.DBonacciShifts.Precise
 public import LeanPool.DBonacciShifts.ProbeCount
 public import LeanPool.DBonacciShifts.ProbeLift
 public import LeanPool.DBonacciShifts.ProbeWidth

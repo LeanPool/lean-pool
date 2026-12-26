@@ -5,10 +5,11 @@ Authors: Ranbaixin
 -/
 module
 
+public import LeanPool.DBonacciShifts.Precise
 public import LeanPool.DBonacciShifts.ProbeCount
 
 /-!
-# State bounds and single-suffix tests for shifted d-bonacci words
+# State bounds and distinguishing suffixes for shifted d-bonacci words
 
 Source: url:https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes
 Authors: Ranbaixin
@@ -17,9 +18,16 @@ Main declarations: `Multinacci.logarithmic`, `Multinacci.lower`, `Multinacci.fib
   `Multinacci.CanonicalPoint.complete`, `Multinacci.CanonicalPoint.same_budget`,
   `Multinacci.CanonicalPoint.full_bound`, `Multinacci.CanonicalPoint.inclusive`,
   `Multinacci.Probes.one_probe`, `Multinacci.Probes.unique_small`, `Multinacci.Probes.exactly_two`,
-  `Multinacci.Probes.width`
+  `Multinacci.Probes.width`, `Multinacci.Late.cutoff`, `Multinacci.Late.precise`
 Tags: automata-theory, state-complexity, d-bonacci, numeration-systems
 MSC: 68Q45, 68R15
+-/
+
+/-
+The phase of a legal prefix is its number of trailing ones. The test results
+recover this phase from a shifted letter. The cutoff results ask how
+long two prefixes in one phase can still be distinguished. The project card
+links each declaration to the relevant source version.
 -/
 
 /-
