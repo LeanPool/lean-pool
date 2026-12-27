@@ -79,7 +79,9 @@ main_declarations:
 main_results:
   - declaration: LeanPool.BlackbodyInterface.softening_exact
     informal: >-
-      softening and hesitance sum to one, half at width equals scale; effective temperature below sharp by exactly the held-back share.
+      At positive sharp temperature, scale, and width, softening and hesitance sum to one.
+      Effective temperature is strictly below sharp temperature by the sharp temperature times
+      the held-back share. At width equal to scale, both shares are one half.
   - declaration: LeanPool.BlackbodyInterface.flux_exact
     informal: >-
       At positive width and positive coefficient, temperature and scale, flux is positive and
@@ -134,7 +136,10 @@ main_results:
       accumulated effective temperature exact quadratic; accumulated invariant exactly step count times invariant, no drift; accumulated flux nonnegative and monotone.
   - declaration: LeanPool.BlackbodyInterface.tolerance_attainment
     informal: >-
-      width attains every effective temperature and flux tolerance and drives peak past every target.
+      At fixed positive flux and peak coefficients, sharp temperature, and scale, for any positive
+      tolerance there is a nonnegative width with effective temperature below that tolerance
+      and a nonnegative width with flux below it. For any rational peak target, there is a
+      nonnegative width with peak wavelength above the target.
   - declaration: LeanPool.BlackbodyInterface.finite_arrival_obstruction
     informal: >-
       With positive coefficients, sharp temperature, scale and width, effective temperature
