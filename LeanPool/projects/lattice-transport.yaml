@@ -1,0 +1,147 @@
+slug: lattice-transport
+
+title: "Lattice transport: finite propagation speed, domain of dependence, energy flux, dispersion and stability threshold for a discrete wave equation on Nat sites"
+
+summary: >-
+  Exact rational formalization of a specified discrete wave equation on
+  the half-line of Nat sites with mirror boundary at the origin and
+  declared coupling c: u(t+2) = 2u(t+1) - u(t) + c*(neighbours - 2u(t+1)).
+  Existence by explicit update and uniqueness from initial fields,
+  superposition and step reversibility, finite propagation speed by
+  two-step induction (support expands at most one site per step),
+  domain of dependence on the cone |y-x|<=t, a sharp spike front of
+  amplitude c^t, and no superluminal signal. Finite-segment leapfrog
+  energy changes by exactly two signed boundary flux terms, is
+  conserved under zero flux or support strictly inside the segment,
+  and is nonnegative exactly in the stable range by a per-bond square
+  decomposition. Dispersion is algebraic in squared quantities:
+  spatial symbol 2-z-1/z, discriminant c*kappa*(c*kappa-4), squared
+  group velocity c(1-A)/(1-cA) at most c and at most 1, stability for
+  every band symbol kappa in [0,4] iff 0<=c<=1, and explicit
+  checkerboard growth by factor 4c-3 or 1-4c outside that range.
+  Distinct from StringModes (spectrum) and BounceInterface
+  (interface reflection): this is propagation, causality, and energy
+  flux of the transport update. C19 lattice foundation is Greg D.
+  Partin's construction, credited distinctly; Partin is not a
+  coauthor and no derivation from C19 dynamics is claimed. Candidate
+  model only; whether a physical lattice realizes the update, and at
+  what coupling, remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.LatticeTransport.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: LatticeTransport original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean formalization by Joe Bolle with Kai (AI);
+  Joe Bolle directed the research, selected the model, and
+  is responsible for the submission. This Apache-2.0 Lean
+  source is distinct from the CC BY 4.0 Zenodo background
+  record 10.5281/zenodo.24525538 (main paper) by Joseph
+  Bolle, cited in formalization.yaml. The C19 lattice
+  foundation is Greg D. Partin's work, credited distinctly
+  there and in the module docs; Partin is not a coauthor
+  of this project.
+
+main_declarations:
+  - LeanPool.LatticeTransport.evolve_is_solution
+  - LeanPool.LatticeTransport.solution_unique
+  - LeanPool.LatticeTransport.superposition_reversal
+  - LeanPool.LatticeTransport.finite_speed
+  - LeanPool.LatticeTransport.domain_of_dependence
+  - LeanPool.LatticeTransport.front_sharp
+  - LeanPool.LatticeTransport.no_superluminal_signal
+  - LeanPool.LatticeTransport.energy_flux_identity
+  - LeanPool.LatticeTransport.energy_conserved_zero_flux
+  - LeanPool.LatticeTransport.energy_nonneg_stable
+  - LeanPool.LatticeTransport.dispersion_relation
+  - LeanPool.LatticeTransport.group_velocity_bound
+  - LeanPool.LatticeTransport.stability_threshold
+  - LeanPool.LatticeTransport.checkerboard_growth_outside
+  - LeanPool.LatticeTransport.falsification_kill_criteria
+  - LeanPool.LatticeTransport.capstone_lattice_transport
+
+main_results:
+  - declaration: LeanPool.LatticeTransport.evolve_is_solution
+    informal: >-
+      The explicit update builds a solution from any initial pair, with the stated initial fields; existence is constructive.
+  - declaration: LeanPool.LatticeTransport.solution_unique
+    informal: >-
+      Initial fields determine the solution uniquely for every coupling; no hidden branch in the update.
+  - declaration: LeanPool.LatticeTransport.superposition_reversal
+    informal: >-
+      Sums, scalings, and differences of solutions are solutions, and each step runs backward exactly with no division.
+  - declaration: LeanPool.LatticeTransport.finite_speed
+    informal: >-
+      Data supported in [a,b] at times 0 and 1 stays inside the expanding support: zero right of b+t and zero where x+t<a. One site per step, every coupling.
+  - declaration: LeanPool.LatticeTransport.domain_of_dependence
+    informal: >-
+      Initial pairs agreeing on the cone |y-x|<=t give the same value at (t,x); changes outside the cone change nothing inside.
+  - declaration: LeanPool.LatticeTransport.front_sharp
+    informal: >-
+      For c nonzero the spike front at time t+1 sits exactly at site t with amplitude c^t nonzero, zero beyond; speed one is attained.
+  - declaration: LeanPool.LatticeTransport.no_superluminal_signal
+    informal: >-
+      Support, arrival-time bounds, and cone independence packaged: no signal outruns one site per step.
+  - declaration: LeanPool.LatticeTransport.energy_flux_identity
+    informal: >-
+      One step changes finite-segment leapfrog energy by exactly the two signed boundary flux terms, mirror origin and right edge.
+  - declaration: LeanPool.LatticeTransport.energy_conserved_zero_flux
+    informal: >-
+      Zero flux, flat edges, or support strictly inside the segment each give exact energy conservation for the step.
+  - declaration: LeanPool.LatticeTransport.energy_nonneg_stable
+    informal: >-
+      Segment energy is nonnegative for 0<=c<=1 and bounds endpoint signed velocities, via a per-bond square decomposition.
+  - declaration: LeanPool.LatticeTransport.dispersion_relation
+    informal: >-
+      Spatial symbol values at z=1 and z=-1, symbol formula, discriminant factorization c*kappa*(c*kappa-4), sign condition, no real temporal root inside the band.
+  - declaration: LeanPool.LatticeTransport.group_velocity_bound
+    informal: >-
+      Squared group velocity c(1-A)/(1-cA) is positive, at most c, at most 1, and equals c at A=0 in the stable range.
+  - declaration: LeanPool.LatticeTransport.stability_threshold
+    informal: >-
+      Every band symbol kappa in [0,4] has nonpositive discriminant iff 0<=c<=1; checkerboard kappa=4 forces the bound.
+  - declaration: LeanPool.LatticeTransport.checkerboard_growth_outside
+    informal: >-
+      Outside [0,1] the checkerboard mode grows by explicit factor 4c-3 (c>1) or 1-4c (c<0), amplitude at least r^t.
+  - declaration: LeanPool.LatticeTransport.falsification_kill_criteria
+    informal: >-
+      Contrapositive kill criteria: signal beyond cone, energy jump unequal to flux, squared group velocity above 1, or positive discriminant in band each refute a named claim.
+  - declaration: LeanPool.LatticeTransport.capstone_lattice_transport
+    informal: >-
+      Capstone combining finite speed, energy balance, stable-range positivity and group-velocity bound, growth outside, and sharp front. Candidate only.
+
+# Overlap note: StringModes treats the spectrum of string modes and
+# BounceInterface the sharp-interface reflection law; this project
+# re-proves none of their mains and contains no mode spectrum,
+# reflection coefficient, or impedance ratio. Its subject is
+# propagation, causality, and energy flux of the discrete transport
+# update. Credits: C19 foundation Greg D. Partin (c19-core,
+# Apache-2.0); background record Joseph Bolle, Zenodo
+# 10.5281/zenodo.24525538, CC BY 4.0, distinct from this Apache-2.0
+# Lean source.
+tags:
+  - mathematical-physics
+  - lattice
+  - causality
+  - falsification
+
+msc:
+  - 82B20
+  - 35L05
