@@ -12,7 +12,9 @@ project:
     density 722-y. The supporting tangent line at y exists for all rational
     site densities if and only if 19^8 <= 3*(y-361)^4; at integer resolution
     for y<=86 or y>=636, and at no slope at all for 87<=y<=635, since any
-    supporting slope must be the tangent slope. The binodal region is strictly
+    supporting slope must be the tangent slope. At the reference density 361,
+    the reflected pair coincides, so the tangent/secant equality includes that
+    degenerate case. The binodal region is strictly
     outside the spinodal region: bands 87..177 and 545..635 are locally convex
     but globally unsupported, with 177 and 545 reflecting to each other at
     exact negative gap. For a rational mean y <= 86 or y >= 636, a finite
@@ -135,7 +137,7 @@ status:
       informal: "tied minimizer in stable region is identically the mean density at nonnegative coupling"
     - declaration: "LeanPool.PreparedBinodal.reflected_pair_beats_uniform"
       file: "LeanPool/PreparedBinodal/Chain.lean"
-      informal: "reflected pair beats uniform 361 profile strictly between endpoints 0 and 722"
+      informal: "reflected pair beats uniform 361 profile for 0 < y < 722 with y != 361"
     - declaration: "LeanPool.PreparedBinodal.falsification_profile_exact"
       file: "LeanPool/PreparedBinodal/Falsification.lean"
       informal: "explicit competitor and no supporting slope in middle, metastable bands, exact metastable gap"

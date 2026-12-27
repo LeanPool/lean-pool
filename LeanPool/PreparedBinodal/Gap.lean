@@ -60,7 +60,7 @@ theorem reflected_gap_neg (S0 y : Rat) (hy : y ≠ 361)
     tangentGap S0 (722 - y) y < 0 := by
   rw [reflected_gap_exact]
   have hsq : (0 : Rat) < (722 - 2 * y) ^ 2 :=
-    sq_pos_of_ne_bin (by grind)
+    by have h := sq_pos' (d := 722 - 2 * y) (by grind); grind
   have hnum : (722 - 2 * y) ^ 2 * (3 * (y - 361) ^ 4 - 19 ^ 8)
       < 0 :=
     mul_neg_bin hsq (by grind)
@@ -75,7 +75,7 @@ theorem reflected_gap_pos (S0 y : Rat) (hy : y ≠ 361)
     0 < tangentGap S0 (722 - y) y := by
   rw [reflected_gap_exact]
   have hsq : (0 : Rat) < (722 - 2 * y) ^ 2 :=
-    sq_pos_of_ne_bin (by grind)
+    by have h := sq_pos' (d := 722 - 2 * y) (by grind); grind
   have hnum : 0 < (722 - 2 * y) ^ 2
       * (3 * (y - 361) ^ 4 - 19 ^ 8) :=
     Rat.mul_pos hsq (by grind)
@@ -104,12 +104,17 @@ theorem supporting_of_threshold (S0 y : Rat)
   rw [supportingAt_iff_gap_nonneg]
   intro x
   rw [tangent_gap_identity]
-  apply Rat.mul_nonneg (sq_nonneg_bin _)
+  apply Rat.mul_nonneg (by have h := sq_nonneg' (x - y); grind)
   have hge := gapBracket_ge_reflected x y
   have hnn : (0 : Rat)
       ≤ (3 * (y - 361) ^ 4 - 19 ^ 8) / (4 * 19 ^ 8) := by
     have hden : (0 : Rat) < 4 * 19 ^ 8 := by grind
-    exact div_nonneg_bin (by grind) hden
+    exact (show 0 ≤ (3 * (y - 361) ^ 4 - 19 ^ 8) / (4 * 19 ^ 8) by
+      have hdiv := div_le_div_bin (a := 0)
+        (b := 3 * (y - 361) ^ 4 - 19 ^ 8) (by grind) hden
+      have hz : (0 : Rat) / (4 * 19 ^ 8) = 0 := by grind
+      rw [hz] at hdiv
+      exact hdiv)
   grind
 
 /-- Gap nonnegativity outside the threshold, pointwise. -/
@@ -180,7 +185,7 @@ theorem gap_strict_of_far (S0 x y : Rat)
     0 < tangentGap S0 x y := by
   rw [tangent_gap_identity]
   have hsq : (0 : Rat) < (x - y) ^ 2 :=
-    sq_pos_of_ne_bin (by grind)
+    by have h := sq_pos' (d := x - y) (by grind); grind
   have hge := gapBracket_ge_reflected x y
   have hpos : (0 : Rat)
       < (3 * (y - 361) ^ 4 - 19 ^ 8) / (4 * 19 ^ 8) := by

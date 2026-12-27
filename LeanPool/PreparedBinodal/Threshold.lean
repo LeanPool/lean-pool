@@ -212,18 +212,18 @@ theorem gapBracket_le_near (x y : Rat)
   have hA : ((x - 361) + (y - 361)) ^ 2
       ≤ 2 * (4 * (y - 361) ^ 2 + 1) := by
     have hnn : 0 ≤ ((x - y) - 2 * (y - 361)) ^ 2 :=
-      sq_nonneg_bin _
+      by have h := sq_nonneg' ((x - y) - 2 * (y - 361)); grind
     grind
   have hB : (x - 361) ^ 2 + 2 * (y - 361) ^ 2
       ≤ 4 * (y - 361) ^ 2 + 2 := by
     have hnn : 0 ≤ ((x - y) - (y - 361)) ^ 2 :=
-      sq_nonneg_bin _
+      by have h := sq_nonneg' ((x - y) - (y - 361)); grind
     grind
   have hAnn : 0 ≤ ((x - 361) + (y - 361)) ^ 2 :=
-    sq_nonneg_bin _
+    by have h := sq_nonneg' ((x - 361) + (y - 361)); grind
   have hBnn : 0 ≤ (x - 361) ^ 2 + 2 * (y - 361) ^ 2 := by
-    have h1' := sq_nonneg_bin (x - 361)
-    have h2' := sq_nonneg_bin (y - 361)
+    have h1' := sq_nonneg' (x - 361)
+    have h2' := sq_nonneg' (y - 361)
     grind
   have hprod : ((x - 361) + (y - 361)) ^ 2
         * ((x - 361) ^ 2 + 2 * (y - 361) ^ 2)
@@ -232,7 +232,7 @@ theorem gapBracket_le_near (x y : Rat)
     have step1 := Rat.mul_le_mul_of_nonneg_right hB hAnn
     have step2 := Rat.mul_le_mul_of_nonneg_left hA
       (show (0 : Rat) ≤ 4 * (y - 361) ^ 2 + 2 by
-        have := sq_nonneg_bin (y - 361); grind)
+        have := sq_nonneg' (y - 361); grind)
     grind
   have hden : (0 : Rat) < 4 * 19 ^ 8 := by grind
   have hdiv : (((x - 361) + (y - 361)) ^ 2
@@ -253,14 +253,22 @@ the tangent point, depending only on `y`. -/
 theorem bracketBound_nonneg (y : Rat) :
     0 ≤ bracketBound y := by
   unfold bracketBound
-  apply div_nonneg_bin _ (by grind)
-  have h2 := sq_nonneg_bin (y - 361)
-  have h4 := pow4_nonneg_bin (y - 361)
-  have hprod : 0 ≤ 2 * (4 * (y - 361) ^ 2 + 1)
-      * (4 * (y - 361) ^ 2 + 2) :=
-    Rat.mul_nonneg (Rat.mul_nonneg (by grind) (by grind))
-      (by grind)
-  grind
+  have hden : (0 : Rat) < 4 * 19 ^ 8 := by grind
+  have hnum : (0 : Rat) ≤ 2 * (4 * (y - 361) ^ 2 + 1)
+        * (4 * (y - 361) ^ 2 + 2) + 3 * (y - 361) ^ 4 := by
+    have h2 := sq_nonneg' (y - 361)
+    have h4 := pow4_nonneg_bin (y - 361)
+    have hprod : 0 ≤ 2 * (4 * (y - 361) ^ 2 + 1)
+        * (4 * (y - 361) ^ 2 + 2) :=
+      Rat.mul_nonneg (Rat.mul_nonneg (by grind) (by grind))
+        (by grind)
+    grind
+  have hdiv := div_le_div_bin (a := 0)
+    (b := 2 * (4 * (y - 361) ^ 2 + 1) * (4 * (y - 361) ^ 2 + 2)
+      + 3 * (y - 361) ^ 4) hnum hden
+  have hz : (0 : Rat) / (4 * 19 ^ 8) = 0 := by grind
+  rw [hz] at hdiv
+  exact hdiv
 
 theorem gapBracket_le_bound (x y : Rat)
     (h1 : -1 ≤ x - y) (h2 : x - y ≤ 1) :
@@ -275,27 +283,22 @@ theorem small_step_neg_pos {M d : Rat} (hM : 0 ≤ M)
     (hd : 0 < d) :
     ∃ t : Rat, -1 ≤ t ∧ t ≤ 0
       ∧ ∀ B : Rat, B ≤ M → t ^ 2 * B + d * t < 0 := by
+  have hD : (0 : Rat) < M + d + 1 := by grind
+  have hDt : (M + d + 1) * (-d / (M + d + 1)) = -d := by
+    grind
   refine ⟨-d / (M + d + 1), ?_, ?_, ?_⟩
-  · have hD : (0 : Rat) < M + d + 1 := by grind
-    have hDt : (M + d + 1) * (-d / (M + d + 1)) = -d := by
-      grind
-    have h : 0 < (M + d + 1) * (-d / (M + d + 1) + 1) := by
+  · have h : 0 < (M + d + 1) * (-d / (M + d + 1) + 1) := by
       have e : (M + d + 1) * (-d / (M + d + 1) + 1)
           = M + 1 := by grind
       rw [e]; grind
     have hpos := pos_of_mul_pos_left_bin hD h
     grind
-  · have hD : (0 : Rat) < M + d + 1 := by grind
-    have hDt : (M + d + 1) * (-d / (M + d + 1)) = -d := by
-      grind
+  ·
     have hneg := neg_of_mul_neg_left_bin hD
       (show (M + d + 1) * (-d / (M + d + 1)) < 0 by
         rw [hDt]; grind)
     grind
   · intro B hB
-    have hD : (0 : Rat) < M + d + 1 := by grind
-    have hDt : (M + d + 1) * (-d / (M + d + 1)) = -d := by
-      grind
     have htneg : -d / (M + d + 1) < 0 :=
       neg_of_mul_neg_left_bin hD (by rw [hDt]; grind)
     have hpos : 0 < (-d / (M + d + 1)) * M + d := by
@@ -310,7 +313,7 @@ theorem small_step_neg_pos {M d : Rat} (hM : 0 ≤ M)
     have h1 : (-d / (M + d + 1)) ^ 2 * B
         ≤ (-d / (M + d + 1)) ^ 2 * M :=
       Rat.mul_le_mul_of_nonneg_left hB
-        (sq_nonneg_bin _)
+        (by have h := sq_nonneg' (-d / (M + d + 1)); grind)
     have h2 : (-d / (M + d + 1)) ^ 2 * M
         + d * (-d / (M + d + 1)) < 0 := by
       have e : (-d / (M + d + 1)) ^ 2 * M

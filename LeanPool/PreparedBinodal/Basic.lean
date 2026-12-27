@@ -48,18 +48,9 @@ open LeanPool.PreparedStability
 
 /-! ## Rational helpers missing from core -/
 
-/-- A square of a rational is nonnegative. -/
-theorem sq_nonneg_bin (k : Rat) : 0 ≤ k ^ 2 := by
-  by_cases h : 0 ≤ k
-  · have e : k ^ 2 = k * k := by grind
-    rw [e]; exact Rat.mul_nonneg h h
-  · have h' : 0 ≤ -k := by grind
-    have e : k ^ 2 = (-k) * (-k) := by grind
-    rw [e]; exact Rat.mul_nonneg h' h'
-
 /-- A fourth power of a rational is nonnegative. -/
 theorem pow4_nonneg_bin (k : Rat) : 0 ≤ k ^ 4 := by
-  have h := sq_nonneg_bin (k ^ 2)
+  have h := sq_nonneg' (k ^ 2)
   grind
 
 /-- Product of a positive and a negative rational. -/
@@ -67,11 +58,6 @@ theorem mul_neg_bin {a b : Rat} (ha : 0 < a) (hb : b < 0) :
     a * b < 0 := by
   have h := Rat.mul_pos ha (show (0 : Rat) < -b by grind)
   grind
-
-/-- Product of two nonnegative rationals, named for reuse. -/
-theorem mul_nonneg_bin {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    0 ≤ a * b :=
-  Rat.mul_nonneg ha hb
 
 /-- A product of rationals vanishes only at a factor. -/
 theorem mul_eq_zero_bin {a b : Rat} (h : a * b = 0) :
@@ -82,17 +68,6 @@ theorem mul_eq_zero_bin {a b : Rat} (h : a * b = 0) :
     have hinv : a⁻¹ * a = 1 := Rat.inv_mul_cancel a ha
     have e : b = a⁻¹ * (a * b) := by grind
     rw [e, h]; grind
-
-/-- Square of a nonzero rational is positive. -/
-theorem sq_pos_of_ne_bin {k : Rat} (hk : k ≠ 0) :
-    0 < k ^ 2 := by
-  have hnn := sq_nonneg_bin k
-  by_cases hz : k ^ 2 = 0
-  · exfalso
-    have e : k ^ 2 = k * k := by grind
-    rw [e] at hz
-    rcases mul_eq_zero_bin hz with h1 | h1 <;> exact hk h1
-  · exact Rat.lt_of_le_of_ne hnn (Ne.symm hz)
 
 /-- Positivity descends through a positive left factor. -/
 theorem pos_of_mul_pos_left_bin {D z : Rat} (hD : 0 < D)
@@ -112,26 +87,15 @@ theorem neg_of_mul_neg_left_bin {D z : Rat} (hD : 0 < D)
       (show (0 : Rat) ≤ z by grind)
     grind
 
-/-- Squares are monotone on nonnegative rationals. -/
-theorem sq_mono_bin {a b : Rat} (ha : 0 ≤ a) (h : a ≤ b) :
-    a ^ 2 ≤ b ^ 2 := by
-  have hb : 0 ≤ b := by grind
-  have h1 := Rat.mul_le_mul_of_nonneg_right h ha
-  have h2 := Rat.mul_le_mul_of_nonneg_left h hb
-  grind
-
 /-- Fourth powers are monotone on nonnegative rationals. -/
 theorem pow4_mono_bin {a b : Rat} (ha : 0 ≤ a) (h : a ≤ b) :
     a ^ 4 ≤ b ^ 4 := by
-  have h2 := sq_mono_bin ha h
-  have h4 := sq_mono_bin (sq_nonneg_bin a) h2
+  have h2 := sq_mono' ha h
+  have h4 := sq_mono' (by exact sq_nonneg' a) h2
   grind
 
 /-- Fourth power of a negation. -/
 theorem neg_pow4_bin (k : Rat) : (-k) ^ 4 = k ^ 4 := by grind
-
-/-- Fifth power of a negation. -/
-theorem neg_pow5_bin (k : Rat) : (-k) ^ 5 = (-(k ^ 5) : Rat) := by grind
 
 /-- Division by a positive rational is monotone. -/
 theorem div_le_div_bin {a b c : Rat} (h : a ≤ b) (hc : 0 < c) :
@@ -143,12 +107,6 @@ theorem div_le_div_bin {a b c : Rat} (h : a ≤ b) (hc : 0 < c) :
   have e2 : b / c = b * c⁻¹ := by grind
   rw [e1, e2]
   exact Rat.mul_le_mul_of_nonneg_right h hinv
-
-/-- Nonnegativity of a quotient with positive denominator. -/
-theorem div_nonneg_bin {a c : Rat} (ha : 0 ≤ a) (hc : 0 < c) :
-    0 ≤ a / c := by
-  have h0 : (0 : Rat) / c ≤ a / c := div_le_div_bin ha hc
-  grind
 
 /-! ## Definitions -/
 
@@ -175,11 +133,6 @@ nonnegative and vanishes exactly at the reflected density
   (((x - 361) + (y - 361)) ^ 2
       * ((x - 361) ^ 2 + 2 * (y - 361) ^ 2)
     + 3 * (y - 361) ^ 4) / (4 * 19 ^ 8) - 1 / 4
-
-/-- Reflected density about the reference density `361`.
-The two metastable boundary densities `177` and `545`
-reflect to each other. -/
-@[expose] def reflectDensity (y : Rat) : Rat := 722 - y
 
 /-- Supporting line at `y` with a named slope `s`, in the
 exact shape `PreparedStability.stabConstant_minimizer`
@@ -216,14 +169,10 @@ theorem sextic_quotient_factorization (u v : Rat) :
 equality at the reflected point `u = -v`. -/
 theorem quotient_excess_nonneg (u v : Rat) :
     0 ≤ (u + v) ^ 2 * (u ^ 2 + 2 * v ^ 2) := by
-  apply Rat.mul_nonneg (sq_nonneg_bin _)
-  have h1 := sq_nonneg_bin u
-  have h2 := sq_nonneg_bin v
+  apply Rat.mul_nonneg (by have h := sq_nonneg' (u + v); grind)
+  have h1 := sq_nonneg' u
+  have h2 := sq_nonneg' v
   grind
-
-/-- The quotient excess vanishes at the reflected point. -/
-theorem quotient_excess_reflected (v : Rat) :
-    ((-v) + v) ^ 2 * ((-v) ^ 2 + 2 * v ^ 2) = 0 := by grind
 
 /-! ## The gap identity -/
 
@@ -259,17 +208,6 @@ theorem compFp_reflected (y : Rat) :
     compFp (722 - y) = -361 - compFp y := by
   unfold compFp
   grind
-
-/-- Reflection is an involution. -/
-theorem reflect_reflect (y : Rat) :
-    reflectDensity (reflectDensity y) = y := by
-  unfold reflectDensity
-  grind
-
-/-- The reflected density in shifted coordinates is the
-negation: `(722 - y) - 361 = -(y - 361)`. -/
-theorem reflected_shift (y : Rat) :
-    (722 - y) - 361 = -(y - 361) := by grind
 
 /-- Gap profile: factorization, `S0` cancellation, vanishing
 at the tangent point, and the reflected-slope relation, as
@@ -307,17 +245,6 @@ theorem gapBracket_reflected (y : Rat) :
     gapBracket (722 - y) y
       = (3 * (y - 361) ^ 4 - 19 ^ 8) / (4 * 19 ^ 8) := by
   unfold gapBracket
-  grind
-
-/-- The bracket at the tangent point is half the second
-derivative from `PreparedStability`:
-`gapBracket y y = compFpp y / 2`. Local convexity is the
-bracket sign at `x = y`; global supporting is the bracket
-sign at every `x`, minimized at the reflected point. The
-gap between those two signs is the metastable band. -/
-theorem gapBracket_self (y : Rat) :
-    gapBracket y y = compFpp y / 2 := by
-  unfold gapBracket compFpp LeanPool.DensityGradient.compFpp
   grind
 
 /-- Supporting-slope gap in tangent form: replacing the
