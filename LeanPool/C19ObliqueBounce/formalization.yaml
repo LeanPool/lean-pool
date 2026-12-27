@@ -1,0 +1,210 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "C19 oblique bounce: reflection sign flips against density step"
+  description: >-
+    Exact rational analysis of oblique modes on a prepared C19 density step.
+    The polarized dispersion law and the squared impedance normalized by
+    a common positive factor are model inputs. The affine stencil form gives
+    the forced normal cosine and the closed band for positive density and
+    positive transverse factor. The impedance difference factors into the
+    density difference, a sign bracket, and a positive denominator when the
+    transverse factor is nonzero. The Cartesian and axial formulas restate
+    Greg D. Partin's pooled transport formulas in rational coordinates. The
+    zero-mode characterization specializes the pooled Brillouin-zone result.
+    For transverse cosines zero and densities 1 and 10/9, both forced cosines
+    are in the closed bands on [50/9, 6] and the denser side has the smaller
+    squared impedance. At the lower endpoint its squared impedance is zero.
+    On (50/9, 6] both squares are positive, and the matching criterion gives
+    negative reflection when positive rational impedances realize the squares.
+    At energy 6, impedances 1 and 8/9 realize the squares and give reflection
+    -1/17. At that energy the first axial squared impedance is zero.
+    BounceInterface supplies prepared compensation and matching. The model
+    leaves full C19 preparation stability, interface-bond dynamics, and
+    measured reflection open.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Original C19ObliqueBounce Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/b66974ffc89c9ab8084b46de212cb8b273e0bfe0/LeanPool/C19ObliqueBounce"
+    type: "software"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "Original submitted Lean development, before the realized reflection witness and exercise repair."
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "From a lattice to a clock: C19 action"
+    authors: ["Greg D. Partin"]
+    id: "https://emergentphysicslab.com/blog/from-a-lattice-to-a-clock"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 action input: six face neighbors weight two, twelve
+      edge neighbors weight one, chi0 nineteen, area term and
+      local S term. Greg D. Partin credited distinctly, not a
+      coauthor, no C19Core theorem imported.
+  - title: "Can a wave tell which way a cubic lattice points"
+    authors: ["Greg D. Partin"]
+    id: "https://emergentphysicslab.com/blog/lorentz-invariance-cubic-lattice"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Greg D. Partin's uniform-vacuum transport formula is restated as a rational
+      polynomial here. The theorem compares that polynomial with twice Lambda.
+  - title: "Lean Pool C19 Brillouin-zone zero audit"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/f01403ea7e85e5513d6738b2b849efcec196e956/LeanPool/LatticeDiracDerivation/BrillouinZoneAudit.lean#L52"
+    type: "software"
+    relationship: "background"
+    note: >-
+      LeanDirac.c19_zero_forces_axis_cosines gives the zero-mode characterization
+      specialized here to rational cosine coordinates.
+  - title: "Lean Pool Cartesian C19 transport formula"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/f01403ea7e85e5513d6738b2b849efcec196e956/LeanPool/C19FreeWaveLorentz/FiniteLatticeDiagnostics.lean#L34"
+    type: "software"
+    relationship: "background"
+    note: >-
+      LeanLorentz.transport_cartesian gives the uniform C19 polynomial at real
+      cosines, and LeanLorentz.axial_transport_symbol gives its axial restriction.
+  - title: "BounceInterface"
+    authors: ["Joe Bolle", "Kai"]
+    id: "LeanPool.BounceInterface"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Merged LeanPool project supplying prepared compensated
+      step, polarized stiffness, and interface matching.
+      Imported directly.
+
+classification:
+  msc2020: ["82B20", "35P25"]
+
+status:
+  scope: >-
+    The model prescribes the polarized dispersion law, the common positive
+    normalization of oblique impedance, and BounceInterface matching. Cosine
+    variables are rational and the cosine addition identities are supplied as
+    hypotheses. The closed band needs positive density and transverse factor.
+    At the lower endpoint 50/9 of the displayed overlap interval the denser
+    side has zero squared impedance. Reflection conclusions require positive
+    rational impedances realizing the prescribed squares. The witness at scaled
+    energy 6 gives reflection -1/17 at densities 1 and 10/9. Full C19 preparation
+    stability, interface-bond dynamics, and measured bounce remain open.
+  sorry_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LeanPool.C19ObliqueBounce.edge_plane_pair"
+      file: "LeanPool/C19ObliqueBounce/Basic.lean"
+      informal: "edge neighbor plane sum derived from cosine addition pair identities, sines cancel exactly"
+    - declaration: "LeanPool.C19ObliqueBounce.symbol_bounds"
+      file: "LeanPool/C19ObliqueBounce/Basic.lean"
+      informal: "symbol between isotropic quadratic term minus exact anisotropy bound and isotropic term on cosine cube"
+    - declaration: "LeanPool.C19ObliqueBounce.symbol_eq_zero_iff"
+      file: "LeanPool/C19ObliqueBounce/Basic.lean"
+      informal: "Rational-cosine specialization of the pooled C19 Brillouin-zone zero-mode characterization"
+    - declaration: "LeanPool.C19ObliqueBounce.symbol_profile_exact"
+      file: "LeanPool/C19ObliqueBounce/Basic.lean"
+      informal: "Rational versions of the pooled Cartesian and axial transport formulas, with the anisotropy identity, transverse affine form, and factor two between the two rational polynomials"
+    - declaration: "LeanPool.C19ObliqueBounce.band_iff"
+      file: "LeanPool/C19ObliqueBounce/Dispersion.lean"
+      informal: "propagating band exact: forced normal cosine in range iff scaled energy between band endpoints"
+    - declaration: "LeanPool.C19ObliqueBounce.no_propagating_outside_band"
+      file: "LeanPool/C19ObliqueBounce/Dispersion.lean"
+      informal: "evanescent obstruction: no propagating mode outside band at fixed transverse mode and energy"
+    - declaration: "LeanPool.C19ObliqueBounce.dispersion_profile_exact"
+      file: "LeanPool/C19ObliqueBounce/Dispersion.lean"
+      informal: "Affine form of the prescribed polarized dispersion law, axial stiffness recovery, forced cosine, and closed band"
+    - declaration: "LeanPool.C19ObliqueBounce.zSq_order_iff"
+      file: "LeanPool/C19ObliqueBounce/Impedance.lean"
+      informal: "The sign bracket determines squared-impedance order at a denser second side when the transverse factor is nonzero"
+    - declaration: "LeanPool.C19ObliqueBounce.zSq_axial_order"
+      file: "LeanPool/C19ObliqueBounce/Impedance.lean"
+      informal: "At positive scaled energy the denser side has larger axial squared impedance"
+    - declaration: "LeanPool.C19ObliqueBounce.sign_flip_witness"
+      file: "LeanPool/C19ObliqueBounce/Impedance.lean"
+      informal: "explicit oblique sign-flip witness densities 1 and 10/9, squared impedances 1 and 64/81 realized by impedances 1 and 8/9, reflection exactly -1/17"
+    - declaration: "LeanPool.C19ObliqueBounce.zSq_nonneg_iff_band"
+      file: "LeanPool/C19ObliqueBounce/Impedance.lean"
+      informal: "Squared impedance is nonnegative exactly on the closed band when density and the transverse factor are positive"
+    - declaration: "LeanPool.C19ObliqueBounce.impedance_profile_exact"
+      file: "LeanPool/C19ObliqueBounce/Impedance.lean"
+      informal: "impedance difference factorization, sign criterion, axial bracket"
+    - declaration: "LeanPool.C19ObliqueBounce.prepared_reflect_sign"
+      file: "LeanPool/C19ObliqueBounce/Prepared.lean"
+      informal: "The sign bracket determines reflection for positive rational impedances realizing the model squares, using the pooled matching and compensation laws"
+    - declaration: "LeanPool.C19ObliqueBounce.witness_prepared_flip"
+      file: "LeanPool/C19ObliqueBounce/Prepared.lean"
+      informal: "explicit prepared witness step densities 1 and 10/9, populations 1 and 8/9, reflection exactly -1/17 against density step"
+    - declaration: "LeanPool.C19ObliqueBounce.prepared_profile_exact"
+      file: "LeanPool/C19ObliqueBounce/Prepared.lean"
+      informal: "prepared profile: flip criterion, axial bracket, common S, stiffness ratio"
+    - declaration: "LeanPool.C19ObliqueBounce.axial_only_sign_prediction_false"
+      file: "LeanPool/C19ObliqueBounce/Falsification.lean"
+      informal: "At energy 6 the axial and oblique modes have opposite squared-impedance orders on the same step, with the first axial square zero"
+    - declaration: "LeanPool.C19ObliqueBounce.oblique_bands_can_be_disjoint"
+      file: "LeanPool/C19ObliqueBounce/Falsification.lean"
+      informal: "oblique two-sided bands can be disjoint, no common propagating energy"
+    - declaration: "LeanPool.C19ObliqueBounce.sign_flip_regime_interval"
+      file: "LeanPool/C19ObliqueBounce/Falsification.lean"
+      informal: "On [50/9, 6] both forced cosines belong to the closed bands and the denser side has smaller squared impedance"
+    - declaration: "LeanPool.C19ObliqueBounce.falsification_profile_exact"
+      file: "LeanPool/C19ObliqueBounce/Falsification.lean"
+      informal: "Opposite axial and oblique squared-impedance orders at the witness, a degenerate transverse mode, and disjoint bands"
+    - declaration: "LeanPool.C19ObliqueBounce.capstone_c19_oblique_bounce"
+      file: "LeanPool/C19ObliqueBounce/Falsification.lean"
+      informal: "Stencil identities, squared-impedance difference factorization, opposite axial and oblique squared-impedance orders, and exact oblique reflection -1/17 at the prepared witness"
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance, not mix. Joe Bolle is responsible author and
+    submitter. Greg D. Partin C19 action credited distinctly,
+    not a coauthor. Challenge and Submission are generated
+    restatements, marked non-evidence, identical statements
+    differing only in proof terms; each Submission proof is one
+    existing core theorem identifier with no applied arguments.
+
+fidelity:
+  divergences: >-
+    The proofs derive band membership, squared-impedance order, and reflection
+    sign from the prescribed polarized dispersion and normalized impedance
+    formulas, prepared compensation, and the imported matching law.
+    Derivation of impedance from C19 plane-mode flux and full interface-bond
+    dynamics remain outside the formalization. The witness is exact rational
+    arithmetic.
+
+review:
+  status: "agent-reviewed"
+  note: >-
+    Local mirror build with Lean v4.36.0 and warningAsError over entry,
+    five core modules, Submission, and Imports, importing the local
+    BounceInterface tree; Challenge compiled under a local challenge_pair
+    stub with exactly twenty expected sorry warnings; axiom audit of all
+    twenty mains shows only propext, Classical.choice, Quot.sound.
+    Exercise pairs regenerated in repository format with quantified
+    statements; Submission proofs are single core theorem identifiers.
+    Real LeanPoolLinters, mk_all check, upstream challenge checker, and
+    card schema were not run in a pool checkout. Imports excludes
+    Challenge. Project card source revision is pinned to the original
+    Apache-2.0 Lean revision on the PR branch.
