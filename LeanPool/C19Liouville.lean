@@ -17,7 +17,7 @@ Authors: G. D. Partin
 Status: verified
 Main declarations: `Liouville.native_step_conjugacy`, `Liouville.nativePairStep_measurePreserving`,
   `Liouville.c19_pair_volume`, `Liouville.c19_iterate_volume`,
-  `Liouville.nativeStaggeredStep_measurePreserving`, `Liouville.native_staggered_conjugacy`,
+  `Liouville.nativeStaggeredStep_measurePreserving`, `Liouville.pairToStaggered_staggeredToPair`,
   `Liouville.coordAcceleration_eq_neg_nativeGradient`, `Liouville.nativePairStep_symplectic`,
   `Liouville.nativePairStep_iterate_symplectic`, `Liouville.c19_pair_symplectic`,
   `Liouville.c19_iterate_symplectic`

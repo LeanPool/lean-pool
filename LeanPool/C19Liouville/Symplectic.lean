@@ -5,7 +5,7 @@ Authors: G. D. Partin
 -/
 module
 
-public import LeanPool.C19Liouville.Staggered
+public import LeanPool.C19Liouville.Native
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
@@ -46,6 +46,18 @@ namespace Liouville
   · simp only [LeanDirac.wedge, Fin.reduceFinMk, Fin.isValue]
     fun_prop
 
+private def phaseForm {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (pairing : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (u v : V × V) : ℝ :=
+  pairing u.1 v.2 - pairing u.2 v.1
+
+private theorem pairStep_form_defect {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (pairing : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (h : ℝ) (force : V → V) (u v : V × V) :
+    phaseForm pairing (pairStep h force u) (pairStep h force v) - phaseForm pairing u v =
+      h ^ 2 * (pairing u.2 (force v.2) - pairing (force u.2) v.2) := by
+  simp [phaseForm, pairStep, two_smul, LinearMap.add_apply, LinearMap.sub_apply,
+    LinearMap.smul_apply]
+  ring
+
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G]
 
 /-- Canonical real symplectic form on a configuration--momentum pair. -/
@@ -54,7 +66,7 @@ def canonicalForm (u v : G × G) : ℝ :=
 
 /-- Tangent update of position-Verlet for a force with linear response `A`. -/
 def tangentPairStep (h : ℝ) (A : G →ₗ[ℝ] G) (u : G × G) : G × G :=
-  (u.2, 2 • u.2 - u.1 + h ^ 2 • A u.2)
+  pairStep h A u
 
 /-- The exact symplectic defect of one tangent step is the antisymmetric
 part of the force response. -/
@@ -63,9 +75,7 @@ theorem tangentPairStep_form_defect (h : ℝ) (A : G →ₗ[ℝ] G)
     canonicalForm (tangentPairStep h A u) (tangentPairStep h A v) -
       canonicalForm u v =
       h ^ 2 * (inner ℝ u.2 (A v.2) - inner ℝ (A u.2) v.2) := by
-  simp [canonicalForm, tangentPairStep, two_smul, inner_add_left, inner_add_right,
-    inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right]
-  ring
+  exact pairStep_form_defect (innerₗ G) h A u v
 
 /-- A symmetric force response preserves the canonical two-form exactly. -/
 theorem tangentPairStep_symplectic (h : ℝ) (A : G →ₗ[ℝ] G)
@@ -76,11 +86,15 @@ theorem tangentPairStep_symplectic (h : ℝ) (A : G →ₗ[ℝ] G)
   rw [← sub_eq_zero, tangentPairStep_form_defect, ← hA]
   ring
 
+/-- The full substrate potential in the lossless native configuration coordinates. -/
+noncomputable def nativePotential {S E : Type} [Fintype S] [Fintype E]
+    (bond : E → LeanDirac.Bond S) : Coord S → ℝ :=
+  fun q => LeanDirac.substratePotential 19 (decode q) bond
+
 theorem nativePotential_contDiff {S E : Type} [Fintype S] [Fintype E]
     (bond : E → LeanDirac.Bond S) :
-    ContDiff ℝ 2 (fun q : Coord S =>
-      LeanDirac.substratePotential 19 (decode q) bond) := by
-  unfold LeanDirac.substratePotential LeanDirac.substrateSitePotential
+    ContDiff ℝ 2 (nativePotential bond) := by
+  unfold nativePotential LeanDirac.substratePotential LeanDirac.substrateSitePotential
     LeanDirac.substrateRadialWell LeanDirac.substrateChiSpringBond
     LeanDirac.exteriorAreaBond LeanDirac.density LeanDirac.difference
     decode
@@ -92,10 +106,8 @@ potential commute at every finite native state. -/
 theorem nativePotential_hessian_symmetric {S E : Type}
     [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
     (q u v : Coord S) :
-    (fderiv ℝ (fderiv ℝ (fun x : Coord S =>
-      LeanDirac.substratePotential 19 (decode x) bond)) q) u v =
-    (fderiv ℝ (fderiv ℝ (fun x : Coord S =>
-      LeanDirac.substratePotential 19 (decode x) bond)) q) v u := by
+    (fderiv ℝ (fderiv ℝ (nativePotential bond)) q) u v =
+    (fderiv ℝ (fderiv ℝ (nativePotential bond)) q) v u := by
   have hs := ((nativePotential_contDiff bond).contDiffAt (x := q)).isSymmSndFDerivAt
     (by simp)
   exact hs u v
@@ -104,8 +116,7 @@ theorem nativePotential_hessian_symmetric {S E : Type}
 the exact action first variation for every joint Ψ--χ direction. -/
 theorem nativePotential_fderiv {S E : Type} [Fintype S] [Fintype E]
     (bond : E → LeanDirac.Bond S) (q d : Coord S) :
-    (fderiv ℝ (fun x : Coord S =>
-      LeanDirac.substratePotential 19 (decode x) bond) q) d =
+    (fderiv ℝ (nativePotential bond) q) d =
       LeanDirac.substratePotentialFirstVariation 19 (decode q) (decode d) bond := by
   have hline : (fun t : ℝ =>
       LeanDirac.substratePotential 19 (decode (q + t • d)) bond) =
@@ -114,7 +125,7 @@ theorem nativePotential_fderiv {S E : Type} [Fintype S] [Fintype E]
     funext t
     congr 1
   have hd : HasLineDerivAt ℝ
-      (fun x : Coord S => LeanDirac.substratePotential 19 (decode x) bond)
+      (nativePotential bond)
       (LeanDirac.substratePotentialFirstVariation 19 (decode q) (decode d) bond)
       q d := by
     change HasDerivAt (fun t : ℝ =>
@@ -156,8 +167,7 @@ theorem acceleration_psi_real_derivative {S E : Type}
     [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
     (q : Coord S) (x : S) (i : Fin 3) :
     (coordAcceleration bond q (false, x, i)).re =
-      - (fderiv ℝ (fun z : Coord S =>
-        LeanDirac.substratePotential 19 (decode z) bond) q)
+      - (fderiv ℝ (nativePotential bond) q)
           (coordProbe (false, x, i) 1) := by
   rw [nativePotential_fderiv, decode_real_probe]
   rfl
@@ -166,8 +176,7 @@ theorem acceleration_psi_imag_derivative {S E : Type}
     [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
     (q : Coord S) (x : S) (i : Fin 3) :
     (coordAcceleration bond q (false, x, i)).im =
-      - (fderiv ℝ (fun z : Coord S =>
-        LeanDirac.substratePotential 19 (decode z) bond) q)
+      - (fderiv ℝ (nativePotential bond) q)
           (coordProbe (false, x, i) Complex.I) := by
   rw [nativePotential_fderiv, decode_real_probe]
   rfl
@@ -176,8 +185,7 @@ theorem acceleration_chi_real_derivative {S E : Type}
     [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
     (q : Coord S) (x : S) (i : Fin 3) :
     (coordAcceleration bond q (true, x, i)).re =
-      - (fderiv ℝ (fun z : Coord S =>
-        LeanDirac.substratePotential 19 (decode z) bond) q)
+      - (fderiv ℝ (nativePotential bond) q)
           (coordProbe (true, x, i) 1) := by
   rw [nativePotential_fderiv, decode_chi_probe]
   rfl
@@ -186,20 +194,28 @@ theorem acceleration_chi_imag_derivative {S E : Type}
     [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
     (q : Coord S) (x : S) (i : Fin 3) :
     (coordAcceleration bond q (true, x, i)).im =
-      - (fderiv ℝ (fun z : Coord S =>
-        LeanDirac.substratePotential 19 (decode z) bond) q)
+      - (fderiv ℝ (nativePotential bond) q)
           (coordProbe (true, x, i) Complex.I) := by
   rw [nativePotential_fderiv, decode_chi_probe]
   rfl
 
+/-- Convert a real covector to coordinates by evaluating its real and imaginary probes. -/
+noncomputable def covectorToCoord {S : Type} [Fintype S] :
+    (Coord S →L[ℝ] ℝ) →L[ℝ] Coord S :=
+  ContinuousLinearMap.pi fun c =>
+    (Complex.equivRealProdCLM.symm : (ℝ × ℝ) →L[ℝ] ℂ).comp
+      ((ContinuousLinearMap.apply ℝ ℝ (coordProbe c 1)).prod
+        (ContinuousLinearMap.apply ℝ ℝ (coordProbe c Complex.I)))
+
+theorem covectorToCoord_apply {S : Type} [Fintype S]
+    (L : Coord S →L[ℝ] ℝ) (c : Bool × S × Fin 3) :
+    covectorToCoord L c = ⟨L (coordProbe c 1), L (coordProbe c Complex.I)⟩ := by
+  apply Complex.ext <;> simp [covectorToCoord, Complex.equivRealProdCLM_symm_apply]
+
 /-- The real coordinate gradient of the exact native potential. -/
 noncomputable def nativeGradient {S E : Type}
-    [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
-    (q : Coord S) : Coord S := fun c =>
-  ⟨(fderiv ℝ (fun z : Coord S =>
-      LeanDirac.substratePotential 19 (decode z) bond) q) (coordProbe c 1),
-   (fderiv ℝ (fun z : Coord S =>
-      LeanDirac.substratePotential 19 (decode z) bond) q) (coordProbe c Complex.I)⟩
+    [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S) : Coord S → Coord S :=
+  covectorToCoord ∘ fderiv ℝ (nativePotential bond)
 
 /-- The force actually used by `LeanGauge.advance` is the negative
 coordinate gradient of the entire native Ψ--χ potential. -/
@@ -209,11 +225,15 @@ theorem coordAcceleration_eq_neg_nativeGradient {S E : Type}
   funext ⟨b, x, i⟩
   cases b
   · apply Complex.ext
-    · simpa [nativeGradient] using acceleration_psi_real_derivative bond q x i
-    · simpa [nativeGradient] using acceleration_psi_imag_derivative bond q x i
+    · simpa [nativeGradient, covectorToCoord_apply] using
+        acceleration_psi_real_derivative bond q x i
+    · simpa [nativeGradient, covectorToCoord_apply] using
+        acceleration_psi_imag_derivative bond q x i
   · apply Complex.ext
-    · simpa [nativeGradient] using acceleration_chi_real_derivative bond q x i
-    · simpa [nativeGradient] using acceleration_chi_imag_derivative bond q x i
+    · simpa [nativeGradient, covectorToCoord_apply] using
+        acceleration_chi_real_derivative bond q x i
+    · simpa [nativeGradient, covectorToCoord_apply] using
+        acceleration_chi_imag_derivative bond q x i
 
 /-- The real Euclidean pairing in the finite complex coordinate chart. -/
 def coordPair {S : Type} [Fintype S] (u v : Coord S) : ℝ :=
@@ -223,12 +243,11 @@ def coordPair {S : Type} [Fintype S] (u v : Coord S) : ℝ :=
 theorem nativePotential_fderiv_eq_coordPair {S E : Type}
     [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
     (q d : Coord S) :
-    (fderiv ℝ (fun z : Coord S =>
-      LeanDirac.substratePotential 19 (decode z) bond) q) d =
+    (fderiv ℝ (nativePotential bond) q) d =
       coordPair (nativeGradient bond q) d := by
   conv_lhs => rw [coord_decomposition d]
-  simp [coordPair, nativeGradient, map_sum, map_add, map_smul,
-    mul_comm]
+  simp [coordPair, nativeGradient, covectorToCoord_apply, map_sum, map_add,
+    map_smul, mul_comm]
 
 theorem coordPair_comm {S : Type} [Fintype S] (u v : Coord S) :
     coordPair u v = coordPair v u := by
@@ -292,69 +311,39 @@ theorem coordPair_neg_right {S : Type} [Fintype S] (u v : Coord S) :
     coordPair u (-v) = -coordPair u v := by
   simpa using coordPair_smul_right (-1) u v
 
-/-- The force response given by the Hessian of the exact native potential.
-Both fields and every bond are included before taking this derivative. -/
-noncomputable def nativeHessianResponse {S E : Type}
-    [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
-    (q u : Coord S) : Coord S := fun c =>
-  ⟨-((fderiv ℝ (fderiv ℝ (fun z : Coord S =>
-      LeanDirac.substratePotential 19 (decode z) bond)) q) u)
-        (coordProbe c 1),
-   -((fderiv ℝ (fderiv ℝ (fun z : Coord S =>
-      LeanDirac.substratePotential 19 (decode z) bond)) q) u)
-        (coordProbe c Complex.I)⟩
-
-/-- The Hessian response as a continuous real-linear operator on the
-finite native configuration chart. -/
+/-- The negative Hessian, expressed in the real native coordinates. -/
 noncomputable def nativeHessianCLM {S E : Type}
     [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
-    (q : Coord S) : Coord S →L[ℝ] Coord S := by
-  let H := fderiv ℝ (fderiv ℝ (fun z : Coord S =>
-    LeanDirac.substratePotential 19 (decode z) bond)) q
-  exact ContinuousLinearMap.pi (fun c =>
-    -((Complex.equivRealProdCLM.symm : (ℝ × ℝ) →L[ℝ] ℂ).comp
-      ((H.flip (coordProbe c 1)).prod (H.flip (coordProbe c Complex.I)))))
+    (q : Coord S) : Coord S →L[ℝ] Coord S :=
+  -(covectorToCoord.comp (fderiv ℝ (fderiv ℝ (nativePotential bond)) q))
+
+/-- Apply the force response from the Hessian of the complete native potential. -/
+noncomputable def nativeHessianResponse {S E : Type}
+    [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
+    (q u : Coord S) : Coord S :=
+  nativeHessianCLM bond q u
 
 theorem nativeHessianCLM_apply {S E : Type}
     [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
     (q u : Coord S) : nativeHessianCLM bond q u =
-      nativeHessianResponse bond q u := by
-  funext c
-  apply Complex.ext <;> simp [nativeHessianCLM, nativeHessianResponse,
-    Complex.equivRealProdCLM_symm_apply]
+      nativeHessianResponse bond q u := rfl
+
+theorem nativeHessianResponse_apply {S E : Type}
+    [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
+    (q u : Coord S) (c : Bool × S × Fin 3) :
+    nativeHessianResponse bond q u c =
+      -⟨(fderiv ℝ (fderiv ℝ (nativePotential bond)) q u) (coordProbe c 1),
+        (fderiv ℝ (fderiv ℝ (nativePotential bond)) q u) (coordProbe c Complex.I)⟩ := by
+  simp [nativeHessianResponse, nativeHessianCLM, covectorToCoord_apply]
 
 theorem nativeGradient_hasFDerivAt {S E : Type}
     [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
     (q : Coord S) :
     HasFDerivAt (nativeGradient bond) (-(nativeHessianCLM bond q)) q := by
-  let U : Coord S → ℝ := fun z =>
-    LeanDirac.substratePotential 19 (decode z) bond
-  let H := fderiv ℝ (fderiv ℝ U) q
-  have hU : ContDiff ℝ 2 U := nativePotential_contDiff bond
-  have hf : HasFDerivAt (fderiv ℝ U) H q :=
-    ((hU.fderiv_right (m := 1) (by norm_num)).differentiable (by decide) q).hasFDerivAt
-  let D : Coord S →L[ℝ] Coord S := ContinuousLinearMap.pi (fun c =>
-    (Complex.equivRealProdCLM.symm : (ℝ × ℝ) →L[ℝ] ℂ).comp
-      ((H.flip (coordProbe c 1)).prod (H.flip (coordProbe c Complex.I))))
-  have hpi : HasFDerivAt (nativeGradient bond) D q := by
-    change HasFDerivAt (fun x c => nativeGradient bond x c) D q
-    apply hasFDerivAt_pi.mpr
-    intro c
-    have hr : HasFDerivAt (fun x => (fderiv ℝ U x) (coordProbe c 1))
-        (H.flip (coordProbe c 1)) q := by
-      simpa using hf.clm_apply (hasFDerivAt_const (coordProbe c 1) q)
-    have hi : HasFDerivAt (fun x => (fderiv ℝ U x) (coordProbe c Complex.I))
-        (H.flip (coordProbe c Complex.I)) q := by
-      simpa using hf.clm_apply (hasFDerivAt_const (coordProbe c Complex.I) q)
-    have hc := (Complex.equivRealProdCLM.symm : (ℝ × ℝ) →L[ℝ] ℂ).hasFDerivAt.comp
-      q (hr.prodMk hi)
-    convert hc using 1
-    funext x
-    apply Complex.ext <;> simp [nativeGradient, U, Complex.equivRealProdCLM_symm_apply]
-  apply hpi.congr_fderiv
-  ext x c
-  apply Complex.ext <;> simp [D, nativeHessianCLM, H, U,
-    Complex.equivRealProdCLM_symm_apply]
+  have smooth : ContDiff ℝ 2 (nativePotential bond) := nativePotential_contDiff bond
+  have differentiable := (smooth.fderiv_right (m := 1) (by norm_num)).differentiable (by decide) q
+  simpa only [nativeGradient, nativeHessianCLM, neg_neg] using
+    covectorToCoord.hasFDerivAt.comp q differentiable.hasFDerivAt
 
 theorem coordAcceleration_hasFDerivAt {S E : Type}
     [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
@@ -372,7 +361,7 @@ noncomputable def nativeTangentStep {S E : Type}
     [Fintype S] [Fintype E] (h : ℝ)
     (bond : E → LeanDirac.Bond S) (q : Coord S)
     (u : Coord S × Coord S) : Coord S × Coord S :=
-  (u.2, 2 • u.2 - u.1 + h ^ 2 • nativeHessianResponse bond q u.2)
+  pairStep h (nativeHessianResponse bond q) u
 
 /-- The exact tangent step as a continuous linear operator. -/
 noncomputable def nativeTangentCLM {S E : Type}
@@ -389,7 +378,7 @@ theorem nativeTangentCLM_apply {S E : Type}
     (bond : E → LeanDirac.Bond S) (q : Coord S)
     (u : Coord S × Coord S) :
     nativeTangentCLM h bond q u = nativeTangentStep h bond q u := by
-  simp [nativeTangentCLM, nativeTangentStep, nativeHessianCLM_apply, two_smul]
+  simp [nativeTangentCLM, nativeTangentStep, pairStep, nativeHessianResponse, two_smul]
 
 theorem nativePairStep_hasFDerivAt {S E : Type}
     [Fintype S] [Fintype E] (h : ℝ)
@@ -427,10 +416,10 @@ theorem coordPair_nativeHessianResponse {S E : Type}
     [Fintype S] [Fintype E] (bond : E → LeanDirac.Bond S)
     (q u v : Coord S) :
     coordPair (nativeHessianResponse bond q u) v =
-      -((fderiv ℝ (fderiv ℝ (fun z : Coord S =>
-        LeanDirac.substratePotential 19 (decode z) bond)) q) u) v := by
+      -((fderiv ℝ (fderiv ℝ (nativePotential bond)) q) u) v := by
   conv_rhs => rw [coord_decomposition v]
-  simp only [coordPair, nativeHessianResponse, map_sum, map_add, map_smul,
+  simp only [coordPair, nativeHessianResponse_apply, Complex.neg_re, Complex.neg_im,
+    map_sum, map_add, map_smul,
     smul_eq_mul]
   rw [← Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
@@ -444,11 +433,9 @@ theorem nativeHessianResponse_symmetric {S E : Type}
       coordPair u (nativeHessianResponse bond q v) := by
   calc
     coordPair (nativeHessianResponse bond q u) v =
-        -((fderiv ℝ (fderiv ℝ (fun z : Coord S =>
-          LeanDirac.substratePotential 19 (decode z) bond)) q) u) v :=
+        -((fderiv ℝ (fderiv ℝ (nativePotential bond)) q) u) v :=
       coordPair_nativeHessianResponse bond q u v
-    _ = -((fderiv ℝ (fderiv ℝ (fun z : Coord S =>
-          LeanDirac.substratePotential 19 (decode z) bond)) q) v) u := by
+    _ = -((fderiv ℝ (fderiv ℝ (nativePotential bond)) q) v) u := by
       rw [nativePotential_hessian_symmetric bond q u v]
     _ = coordPair (nativeHessianResponse bond q v) u :=
       (coordPair_nativeHessianResponse bond q v u).symm
@@ -500,12 +487,16 @@ theorem nativeTangentStep_symplectic {S E : Type}
     (u v : Coord S × Coord S) :
     nativeCanonicalForm (nativeTangentStep h bond q u)
       (nativeTangentStep h bond q v) = nativeCanonicalForm u v := by
-  simp only [nativeCanonicalForm, nativeTangentStep]
-  simp only [coordPair_add_left, coordPair_add_right, coordPair_smul_left,
-    coordPair_smul_right, coordPair_neg_left, coordPair_neg_right,
-    sub_eq_add_neg, two_smul]
-  rw [nativeHessianResponse_symmetric bond q u.2 v.2]
-  ring
+  let pairing := LinearMap.mk₂ ℝ (coordPair (S := S)) coordPair_add_left
+    (fun c u v => coordPair_smul_left c u v) coordPair_add_right
+    (fun c u v => coordPair_smul_right c u v)
+  have defect := pairStep_form_defect pairing h (nativeHessianResponse bond q) u v
+  change nativeCanonicalForm (nativeTangentStep h bond q u) (nativeTangentStep h bond q v) -
+    nativeCanonicalForm u v = _ at defect
+  change _ = h ^ 2 * (coordPair u.2 (nativeHessianResponse bond q v.2) -
+    coordPair (nativeHessianResponse bond q u.2) v.2) at defect
+  rw [nativeHessianResponse_symmetric bond q u.2 v.2, sub_self, mul_zero] at defect
+  exact sub_eq_zero.mp defect
 
 /-- The Fréchet derivative of the *implemented* full two-field C19 update
 preserves the canonical symplectic form at every finite configuration.

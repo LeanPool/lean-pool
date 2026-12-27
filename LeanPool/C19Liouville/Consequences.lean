@@ -6,6 +6,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Liouville.Native
+public import LeanPool.C19Core.Reversal
 
 /-! # Finite-time native volume and measurable event consequences -/
 

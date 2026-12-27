@@ -46,12 +46,10 @@ public theorem problem_native_pair_volume :
         ((volume : Measure (Coord S)).prod volume)
         ((volume : Measure (Coord S)).prod volume) :=
   Liouville.nativePairStep_measurePreserving
-public theorem problem_staggered_conjugacy :
-    ∀ {S E : Type} [Fintype S] [Fintype E] (h : ℝ) (_hh : h ≠ 0)
-      (bond : E → Bond S) (z : Coord S × Coord S),
-      pairToStaggered h (nativePairStep h bond z) =
-        staggeredStep h (coordAcceleration bond) (pairToStaggered h z) :=
-  Liouville.native_staggered_conjugacy
+public theorem problem_staggered_chart_inverse :
+    ∀ {G : Type*} [AddCommGroup G] [Module ℝ G] (h : ℝ) (_hh : h ≠ 0) (z : G × G),
+      pairToStaggered h (staggeredToPair h z) = z :=
+  Liouville.pairToStaggered_staggeredToPair
 
 public theorem problem_c19_pair_symplectic :
     ∀ {S : Type} [Fintype S] (geometry : C19Lattice S) (h : ℝ)

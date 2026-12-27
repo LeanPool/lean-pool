@@ -6,6 +6,8 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Liouville.Volume
+public import LeanPool.C19Core.C19Geometry
+public import LeanPool.C19Core.Dynamics
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import Mathlib.MeasureTheory.Constructions.Pi
 

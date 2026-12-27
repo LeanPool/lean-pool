@@ -2,7 +2,7 @@
 version: v0.4
 project:
   name: Finite C19 phase-space volume and symplectic preservation
-  description: The complete action-derived two-field C19 position-Verlet update preserves finite-dimensional complex product Lebesgue volume for every finite iterate. A lossless coordinate chart and an exact staggered momentum chart connect the abstract shear theorem to the native Psi-chi update. The complete native action gradient and symmetric Hessian imply exact one-step and finite-orbit symplecticity. Exact finite-step Hamiltonian conservation is outside this result.
+  description: The complete action-derived two-field C19 position-Verlet update preserves finite-dimensional complex product Lebesgue volume for every finite iterate. A lossless coordinate chart and a staggered momentum chart with explicit inverses connect the abstract shear theorem to the native Psi-chi update. The staggered wrapper instantiates the pooled zero-source kick–drift identity. The complete native action gradient and symmetric Hessian imply exact one-step and finite-orbit symplecticity. Exact finite-step Hamiltonian conservation is outside this result.
   authors:
   - G. D. Partin
   license: MIT
@@ -15,6 +15,10 @@ sources:
   id: https://github.com/gpartin/LeanLiouvilleDerivation/tree/f7c5745723feca9beef2bed66501a03dfef7900a
   relationship: other
   note: Upstream Lean formalization pinned at the source commit.
+- title: C19Core centered kick–drift identity
+  id: https://github.com/LeanPool/lean-pool/blob/b76313c3f72a7f29dbc6c7f6645dffe4d8898913/LeanPool/C19Core/Extensions/CoarseGraining/CenteredStability.lean#L55
+  relationship: adapts
+  note: The native staggered wrapper uses C19Core.CoarseGraining.forcedKick_native at zero source.
 related_formalizations:
 - name: gpartin/LeanLiouvilleDerivation
   id: https://github.com/gpartin/LeanLiouvilleDerivation/tree/f7c5745723feca9beef2bed66501a03dfef7900a
@@ -29,7 +33,7 @@ status:
   - declaration: Liouville.c19_pair_volume
   - declaration: Liouville.c19_iterate_volume
   - declaration: Liouville.nativeStaggeredStep_measurePreserving
-  - declaration: Liouville.native_staggered_conjugacy
+  - declaration: Liouville.pairToStaggered_staggeredToPair
   - declaration: Liouville.coordAcceleration_eq_neg_nativeGradient
   - declaration: Liouville.nativePairStep_symplectic
   - declaration: Liouville.nativePairStep_iterate_symplectic

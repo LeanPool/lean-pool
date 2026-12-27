@@ -6,6 +6,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Liouville.Native
+import LeanPool.C19Core.Extensions.CoarseGraining.CenteredStability
 
 /-! # Kick-drift chart for native staggered momentum -/
 
@@ -20,27 +21,9 @@ noncomputable section
 variable {G : Type*} [AddCommGroup G] [MeasurableSpace G]
   [MeasurableAdd₂ G] [MeasurableNeg G]
 
-/-- A kick changes the staggered momentum at fixed configuration. -/
-def momentumKick (k : G → G) (z : G × G) : G × G :=
-  (z.1, z.2 + k z.1)
-
 /-- A drift changes the configuration at fixed staggered momentum. -/
 def positionDrift (d : G → G) (z : G × G) : G × G :=
   (z.1 + d z.2, z.2)
-
-omit [MeasurableNeg G] in
-theorem momentumKick_measurePreserving (μ : Measure G) [SFinite μ]
-    [Measure.IsAddLeftInvariant μ] (k : G → G) (hk : Measurable k) :
-    MeasurePreserving (momentumKick k) (μ.prod μ) (μ.prod μ) := by
-  have hfiber (q : G) : MeasurePreserving (fun p : G => p + k q) μ μ := by
-    convert measurePreserving_add_left μ (k q) using 1
-    funext p
-    exact add_comm _ _
-  convert
-    (MeasurePreserving.id μ).skew_product
-      (measurable_snd.add (hk.comp measurable_fst))
-      (Filter.Eventually.of_forall fun q => (hfiber q).map_eq) using 1
-  rfl
 
 omit [MeasurableNeg G] in
 theorem positionDrift_measurePreserving (μ : Measure G) [SFinite μ]
@@ -66,7 +49,7 @@ theorem staggeredStep_formula [SMul ℝ G] (h : ℝ) (force : G → G) (q p : G)
 omit [MeasurableNeg G] in
 /-- A measurable native force gives exact volume preservation in staggered
 configuration-momentum coordinates. -/
-theorem staggeredStep_measurePreserving [Module ℝ G] [MeasurableSMul ℝ G]
+theorem staggeredStep_measurePreserving [SMul ℝ G] [MeasurableConstSMul ℝ G]
     (μ : Measure G) [SFinite μ] [Measure.IsAddLeftInvariant μ]
     (h : ℝ) (force : G → G) (hf : Measurable force) :
     MeasurePreserving (staggeredStep h force) (μ.prod μ) (μ.prod μ) := by
@@ -88,11 +71,11 @@ theorem nativeStaggeredStep_measurePreserving {S E : Type}
     h (coordAcceleration bond) (measurable_coordAcceleration bond)
 
 /-- Read a two-layer history as configuration and staggered momentum. -/
-def pairToStaggered [Module ℝ G] (h : ℝ) (z : G × G) : G × G :=
+def pairToStaggered [SMul ℝ G] (h : ℝ) (z : G × G) : G × G :=
   (z.2, h⁻¹ • (z.2 - z.1))
 
 /-- Reconstruct the two consecutive configurations from staggered momentum. -/
-def staggeredToPair [Module ℝ G] (h : ℝ) (z : G × G) : G × G :=
+def staggeredToPair [SMul ℝ G] (h : ℝ) (z : G × G) : G × G :=
   (z.1 - h • z.2, z.1)
 
 omit [MeasurableSpace G] [MeasurableAdd₂ G] [MeasurableNeg G] in
@@ -126,13 +109,18 @@ theorem pairStep_staggered_conjugacy [Module ℝ G] (h : ℝ) (hh : h ≠ 0)
   simp only [pairToStaggered, pairStep, staggeredStep_formula]
   ext <;> simp [two_smul, smul_add, smul_sub, smul_smul, pow_two, hh] <;> abel
 
+/-- The native force instantiates C19Core's zero-source kick–drift identity. -/
 theorem native_staggered_conjugacy {S E : Type} [Fintype S] [Fintype E]
     (h : ℝ) (hh : h ≠ 0) (bond : E → Bond S)
     (z : Coord S × Coord S) :
     pairToStaggered h (nativePairStep h bond z) =
       staggeredStep h (coordAcceleration bond) (pairToStaggered h z) := by
   rw [nativePairStep_eq_pairStep]
-  exact pairStep_staggered_conjugacy h hh (coordAcceleration bond) z
+  rcases z with ⟨old, now⟩
+  simpa only [C19Core.CoarseGraining.centeredPhase, C19Core.CoarseGraining.forcedKick,
+    C19Core.CoarseGraining.verlet, add_zero, pairToStaggered, pairStep,
+    staggeredStep_formula] using
+    (C19Core.CoarseGraining.forcedKick_native (coordAcceleration bond) h hh old now).symm
 
 end
 end Liouville
