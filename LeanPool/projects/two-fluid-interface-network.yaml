@@ -3,14 +3,13 @@ slug: two-fluid-interface-network
 title: "Two-fluid interface network: opposing fluxes, equilibrium sigma"
 
 summary: >-
-  In this rational two-fluid interface model, opposing fluxes set the signed velocity. The
-  closing speed and initial gap give the first nonpositive sampled gap by taking a natural
-  ceiling. An exact meeting occurs at a sampled tick only if the rational crossing time equals
-  that tick. Width spreads before contact and continues spreading while compressing at and after
-  contact. The exact width formula counts compression updates. For positive initial width,
-  nonnegative spreading, and compression between zero and one with zero excluded, the first
-  deficit from free spreading identifies contact one tick earlier. Positive impedances give
-  BounceInterface's reflection, inversion, and energy split.
+  In the strictly closing two-interface model the rear interface is faster. The natural
+  ceiling of the rational crossing time is the first nonpositive sampled gap. An exact meeting
+  occurs when that time equals a sampled tick. Width spreads freely until contact. Compression
+  also acts on updates that start at a nonpositive gap. For positive initial width,
+  nonnegative spreading and 0 < c ≤ 1, the first deficit relative to free spreading occurs one
+  tick after first sampled contact. The model uses the affine interface trajectories and
+  BounceInterface’s reflection and energy laws as background.
 
 branch: mathematical physics
 
@@ -103,8 +102,8 @@ main_results:
       positive tick with compression one.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.driven_attainment
     informal: >-
-      A unique spreading drive attains each signed one-step width target. Positive densities
-      give a unique incoming flux for each specified velocity.
+      The signed one-step width target gives a unique spreading drive. At fixed opposing flux
+      and positive densities, a specified velocity determines the incoming flux uniquely.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.position_target_attainment
     informal: >-
       Position reaches at or above any target iff already there
@@ -126,14 +125,14 @@ main_results:
       equilibrium width. Positive impedances give reflection inversion.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.falsification_kill_criteria
     informal: >-
-      For 0 < c < 2, the equilibrium is fixed and signed deviations strictly decrease in the
-      stated off-equilibrium regime. Positive density and impedance inputs give the
-      zero-velocity and energy equalities.
+      For 0 < c < 2 the equilibrium is fixed. Away from equilibrium and for c ≠ 1, the
+      absolute deviation strictly decreases. The same positive pair serves as densities in the
+      zero-velocity test and impedances in the energy identity.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.capstone_two_fluid_interface_network
     informal: >-
-      For positive impedances and densities, 0 < c < 2, and positive tolerance, the capstone
-      combines the velocity law, signed width tolerance attainment, the opposing-interface gap
-      formula, energy conservation, and equilibrium identification.
+      The positive pair serves as densities and impedances. For 0 < c < 2 and a positive
+      tolerance, the bundle gives velocity, width tolerance attainment, energy conservation
+      and equilibrium identification. Its second interface swaps the density and flux inputs.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.gap_nonpos_iff_firstContact_le
     informal: >-
       For a strictly faster rear interface, the nonpositive gap samples are precisely the ticks

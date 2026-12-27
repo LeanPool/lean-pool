@@ -5,14 +5,13 @@ version: "v0.4"
 project:
   name: "Two-fluid interface network: opposing fluxes, equilibrium sigma"
   description: >-
-    In this rational two-fluid interface model, opposing fluxes set the signed velocity. The
-    closing speed and initial gap give the first nonpositive sampled gap by taking a natural
-    ceiling. An exact meeting occurs at a sampled tick only if the rational crossing time equals
-    that tick. Width spreads before contact and continues spreading while compressing at and
-    after contact. The exact width formula counts compression updates. For positive initial
-    width, nonnegative spreading, and compression between zero and one with zero excluded, the
-    first deficit from free spreading identifies contact one tick earlier. Positive impedances
-    give BounceInterface's reflection, inversion, and energy split.
+    In the strictly closing two-interface model the rear interface is faster. The natural
+    ceiling of the rational crossing time is the first nonpositive sampled gap. An exact
+    meeting occurs when that time equals a sampled tick. Width spreads freely until contact.
+    Compression also acts on updates that start at a nonpositive gap. For positive initial
+    width, nonnegative spreading and 0 < c ≤ 1, the first deficit relative to free spreading
+    occurs one tick after first sampled contact. The model uses the affine interface
+    trajectories and BounceInterface’s reflection and energy laws as background.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -61,9 +60,10 @@ classification:
 
 status:
   scope: >-
-    The candidate model assumes prescribed opposing fluxes, densities, spreading, and
+    The single-switch model assumes prescribed opposing fluxes, densities, spreading, and
     compression. Compression acts on an update only when the sampled gap at its start is
-    nonpositive. Physical admissibility of this model remains open. The nonnegative width
+    nonpositive. The sampled ceiling, width closed form and deficit criterion use strictly
+    closing velocities. Physical admissibility of this model remains open. The nonnegative width
     theorem uses nonnegative spreading and initial width and compression in [0, 1].
   sorry_count: 0
   sorry_in_definitions: 0

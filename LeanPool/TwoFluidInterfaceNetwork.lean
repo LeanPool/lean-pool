@@ -44,12 +44,16 @@ MSC: 85A05, 37N10
 -/
 
 /-!
-## Scope
+## Model scope
 
-The original Lean project is by Joe Bolle and Kai. The contact-triggered width
-law is a Lean Pool follow-up to the original source at the pinned revision.
-The first nonpositive gap sample is distinct from equality of sampled positions.
-For suitable positive widths and physical compression, the coupled trajectory
-first departs below free spreading one tick after the sampled contact.
-Reflection and the energy law use the existing BounceInterface matching model.
+In the strictly closing two-interface model the rear interface is faster. The natural ceiling
+of the rational crossing time is the first nonpositive sampled gap. An exact meeting occurs
+when that time equals a sampled tick. Width spreads freely until contact. Compression also
+acts on updates that start at a nonpositive gap. For positive initial width, nonnegative
+spreading and 0 < c ≤ 1, the first deficit relative to free spreading occurs one tick after
+first sampled contact. The model uses the affine interface trajectories and BounceInterface’s
+reflection and energy laws as background.
+
+Joe Bolle and Kai developed the original rational model. Its single-switch extension uses the
+sampled gap to detect contact through width observations.
 -/
