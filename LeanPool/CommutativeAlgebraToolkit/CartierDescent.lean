@@ -107,7 +107,7 @@ theorem exp_mul_exp (x : A) :
       (∑ k ∈ range p, monomial k ((-x) ^ k * invFactorial k)) - 1 := by
     refine X_pow_dvd_iff.2 fun m hm => ?_
     simp only [coeff_sub, coeff_mul, finsetSum_coeff, coeff_monomial, Finsupp.single_apply,
-      sum_ite_eq', mem_range, coeff_one]
+      sum_ite_eq, mem_range, coeff_one]
     have hs : ∑ ij ∈ antidiagonal m, (if ij.1 < p then x ^ ij.1 * invFactorial ij.1 else 0) *
         (if ij.2 < p then (-x) ^ ij.2 * invFactorial ij.2 else 0) =
         (∑ ij ∈ antidiagonal m, m.choose ij.1 • (x ^ ij.1 * (-x) ^ ij.2)) * invFactorial m := by
