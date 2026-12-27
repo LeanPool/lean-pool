@@ -63,9 +63,7 @@ theorem orbit_below {lam crit a0 eps : Rat} (hlam : 0 < lam)
 theorem critWidth_nat_stress {s E g : Rat} {n : Nat}
     (hn : (n : Rat) ≠ 0) :
     critWidth (n * s) E g = critWidth s E g / (n : Rat) ^ 2 := by
-  unfold critWidth
-  have h1 : (n : Rat) ^ 2 ≠ 0 := ne_zero_of_pos (sq_pos hn)
-  grind
+  exact critWidth_stress_scale hn
 
 theorem critWidth_div_nat_stress {s E g : Rat} {n : Nat}
     (hn : (n : Rat) ≠ 0) :
@@ -165,9 +163,7 @@ theorem energy_zero_iff {s E g a : Rat} (hs : 0 < s)
     (hE : 0 < E) :
     energy s E g a = 0 ↔ a = 0 ∨ a = 2 * critWidth s E g := by
   have hd := drive_pos hs hE
-  have hfac : energy s E g a = a * (2 * g - drive s E * a) := by
-    unfold energy; grind
-  rw [hfac]
+  rw [energy_eq_factor]
   constructor
   · intro h
     by_cases ha : a = 0

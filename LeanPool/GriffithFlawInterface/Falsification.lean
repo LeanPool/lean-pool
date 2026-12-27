@@ -83,7 +83,7 @@ theorem degeneracy_obstruction :
 
 theorem falsification_kill_criteria :
     ∀ {s E g H sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g) (_hH : 0 < H) (_hsg : 0 < sigma),
+    (_hg : 0 < g) (_hsg : 0 < sigma),
     (∀ y : Rat, barrier s E g < y
         → energy s E g sigma ≠ y) ∧
     (sigma < critWidth s E g → 0 < slope s E g sigma
@@ -103,7 +103,7 @@ theorem falsification_kill_criteria :
     drive s E * critWidth s E g = g ∧
     (H ≤ critWidth s E g → ∀ w : Rat, w < H
         → 0 < slope s E g w) := by
-  intro s E g H sigma hs hE hg _hH hsg
+  intro s E g H sigma hs hE hg hsg
   refine ⟨fun y hy h => ?_,
     fun h => ⟨(slope_pos_iff hs hE).mpr h, by
       have h2 := (slope_pos_iff hs hE).mpr h; grind⟩,
@@ -117,7 +117,7 @@ theorem falsification_kill_criteria :
     fun r hr0 hr => ?_,
     fun a => ⟨slope_zero_stress, by
       rw [slope_zero_stress]; grind⟩,
-    barrier_eq_g_mul_critWidth hs hE,
+    barrier_eq_g_mul_critWidth hs,
     drive_mul_critWidth hs hE,
     fun h => specimen_no_flip hs hE h⟩
   · have hle := energy_le_barrier (g := g) (a := sigma) hs hE
@@ -136,8 +136,8 @@ theorem falsification_kill_criteria :
 
 theorem capstone_griffith_flaw :
     ∀ {s E g H sigma lam : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g) (_hH : 0 < H) (_hsg : 0 < sigma)
-    (_hlt : sigma < critWidth s E g) (_hH2 : sigma < H)
+    (_hg : 0 < g) (_hsg : 0 < sigma)
+    (_hlt : sigma < critWidth s E g)
     (_hlam : 0 < lam),
     0 < critWidth s E g ∧ 0 < slope s E g sigma ∧
     0 < margin s E g sigma ∧
@@ -153,11 +153,11 @@ theorem capstone_griffith_flaw :
         → ∃ w : Rat, w < H ∧ slope s E g w < 0) ∧
     (H ≤ critWidth s E g → ∀ w : Rat, w < H
         → 0 < slope s E g w) := by
-  intro s E g H sigma lam hs hE hg _hH hsg hlt _hH2 hlam
+  intro s E g H sigma lam hs hE hg hsg hlt hlam
   refine ⟨critWidth_pos hs hE hg,
     (slope_pos_iff hs hE).mpr hlt, margin_pos_iff.mpr hlt,
     ?_, drive_mul_critWidth hs hE,
-    barrier_eq_g_mul_critWidth hs hE,
+    barrier_eq_g_mul_critWidth hs,
     recSigma_critStressSq hE hg hsg,
     fun n => (orbit_sub hlam hlt n).1,
     energy_symm hs hE,
@@ -177,8 +177,7 @@ theorem supercritical_specimen_exit :
       ∃ n : Nat, ∀ k ≥ n, H < crackOrbit lam crit a0 k := by
   intro lam crit a0 H hlam h0
   obtain ⟨n, hn⟩ := orbit_exceeds (B := H) hlam h0
-  have increases : Monotone (crackOrbit lam crit a0) :=
-    monotone_nat_of_le_succ fun m => (orbit_super hlam h0 m).2.le
+  have increases := orbit_super_monotone hlam h0
   exact ⟨n, fun k hk => hn.trans_le (increases hk)⟩
 
 /-- With positive crack gain, a subcritical extended orbit eventually reaches nonpositive
@@ -188,8 +187,7 @@ theorem subcritical_specimen_exit :
       ∃ n : Nat, ∀ k ≥ n, crackOrbit lam crit a0 k ≤ 0 := by
   intro lam crit a0 hlam h0
   obtain ⟨n, hn⟩ := orbit_below (eps := 0) hlam h0
-  have decreases : Antitone (crackOrbit lam crit a0) :=
-    antitone_nat_of_succ_le fun m => (orbit_sub hlam h0 m).2.le
+  have decreases := orbit_sub_antitone hlam h0
   exact ⟨n, fun k hk => (decreases hk).trans hn.le⟩
 
 end

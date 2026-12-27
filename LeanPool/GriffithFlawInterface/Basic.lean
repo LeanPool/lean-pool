@@ -197,7 +197,7 @@ exactly critical. -/
 
 /-- Width recovered from a critical-stress-squared
 readout. -/
-@[expose] def recSigma (E g r : Rat) : Rat := g * E / r
+@[expose] def recSigma (E g r : Rat) : Rat := critStressSq E g r
 
 /-! ## Derived energy law -/
 
@@ -227,7 +227,7 @@ theorem drive_mul_critWidth {s E g : Rat} (hs : 0 < s)
   grind
 
 theorem barrier_eq_g_mul_critWidth {s E g : Rat}
-    (hs : 0 < s) (_hE : 0 < E) :
+    (hs : 0 < s) :
     barrier s E g = g * critWidth s E g := by
   unfold barrier critWidth
   have h1 : s ^ 2 ≠ 0 := ne_zero_of_pos (sq_pos (ne_zero_of_pos hs))
@@ -335,6 +335,11 @@ theorem energy_increment {s E g a d : Rat} :
       = d * (2 * g - drive s E * (2 * a + d)) := by
   unfold energy; grind
 
+theorem energy_eq_factor {s E g a : Rat} :
+    energy s E g a = a * (2 * g - drive s E * a) := by
+  unfold energy
+  grind
+
 /-- A positive increment uses the finite-step coefficient in the energy balance. -/
 theorem energy_increase_iff :
     ∀ {s E g a d : Rat}, 0 < d →
@@ -352,7 +357,7 @@ theorem energy_two_critWidth {s E g : Rat} (hs : 0 < s)
     (hE : 0 < E) :
     energy s E g (2 * critWidth s E g) = 0 := by
   rw [energy_eq_barrier_sub hs hE,
-    barrier_eq_g_mul_critWidth hs hE]
+    barrier_eq_g_mul_critWidth hs]
   have h := drive_mul_critWidth (g := g) hs hE
   grind
 
@@ -366,10 +371,7 @@ theorem energy_pos_iff {s E g a : Rat} (hs : 0 < s)
     (hE : 0 < E) (hg : 0 < g) :
     0 < energy s E g a ↔ 0 < a ∧ a < 2 * critWidth s E g := by
   have hd := drive_pos hs hE
-  have hfac : energy s E g a
-      = a * (2 * g - drive s E * a) := by
-    unfold energy; grind
-  rw [hfac]
+  rw [energy_eq_factor]
   constructor
   · intro h
     by_cases ha : 0 < a
@@ -427,15 +429,17 @@ theorem recSigma_critStressSq {E g sigma : Rat}
 theorem critStressSq_recSigma {E g r : Rat} (hE : 0 < E)
     (hg : 0 < g) (hr : 0 < r) :
     critStressSq E g (recSigma E g r) = r := by
-  unfold critStressSq recSigma
-  have h1 : g * E ≠ 0 :=
-    mul_ne_zero_rat (ne_zero_of_pos hg) (ne_zero_of_pos hE)
-  have h2 : r ≠ 0 := ne_zero_of_pos hr
-  grind
+  exact recSigma_critStressSq hE hg hr
 
 theorem critWidth_eq_recSigma {s E g : Rat} :
     critWidth s E g = recSigma E g (s ^ 2) := by
-  unfold critWidth recSigma; grind
+  rfl
+
+theorem critWidth_stress_scale {s E g k : Rat} (hk : k ≠ 0) :
+    critWidth (k * s) E g = critWidth s E g / k ^ 2 := by
+  unfold critWidth
+  have h1 : k ^ 2 ≠ 0 := ne_zero_of_pos (sq_pos hk)
+  grind
 
 theorem sigma_critical_iff {s E g sigma : Rat} (hs : 0 < s)
     (hE : 0 < E) (hg : 0 < g) (hsg : 0 < sigma) :
@@ -605,9 +609,9 @@ theorem critStressSq_injective {E g a b : Rat} (hE : 0 < E)
 /-! ## Main declarations -/
 
 theorem flaw_profile_exact :
-    ∀ {s E g H sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g) (_hH : 0 < H) (_hsg : 0 < sigma)
-    (_hlt : sigma < critWidth s E g) (_hH2 : sigma < H),
+    ∀ {s E g sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
+    (_hg : 0 < g) (_hsg : 0 < sigma)
+    (_hlt : sigma < critWidth s E g),
     0 < critWidth s E g ∧ 0 < barrier s E g ∧
     0 < margin s E g sigma ∧ 0 < slope s E g sigma ∧
     energy s E g sigma < barrier s E g ∧
@@ -616,11 +620,11 @@ theorem flaw_profile_exact :
     barrier s E g = g * critWidth s E g ∧
     recSigma E g (critStressSq E g sigma) = sigma ∧
     (sigma < s → critWidth s E g < critWidth sigma E g) := by
-  intro s E g H sigma hs hE hg _hH hsg hlt _hH2
+  intro s E g sigma hs hE hg hsg hlt
   refine ⟨critWidth_pos hs hE hg, barrier_pos hs hE hg,
     margin_pos_iff.mpr hlt, (slope_pos_iff hs hE).mpr hlt,
     ?_, ?_, drive_mul_critWidth hs hE,
-    barrier_eq_g_mul_critWidth hs hE,
+    barrier_eq_g_mul_critWidth hs,
     recSigma_critStressSq hE hg hsg,
     fun h => critWidth_anti_stress hsg h hE hg⟩
   · have h := energy_le_barrier (g := g) (a := sigma) hs hE
@@ -633,8 +637,7 @@ theorem flaw_profile_exact :
       ⟨hsg, by have h := critWidth_pos hs hE hg; grind⟩
 
 theorem derived_energy_law :
-    ∀ {s E g : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g),
+    ∀ {s E g : Rat} (_hs : 0 < s) (_hE : 0 < E),
     (∀ a : Rat, energy s E g a
         = barrier s E g
           - drive s E * (a - critWidth s E g) ^ 2) ∧
@@ -648,19 +651,19 @@ theorem derived_energy_law :
         = d * (2 * g - drive s E * (2 * a + d))) ∧
     (∀ a : Rat, slope s E g a
         = 2 * drive s E * (critWidth s E g - a)) := by
-  intro s E g hs hE _hg
+  intro s E g hs hE
   refine ⟨fun a => energy_eq_barrier_sub hs hE,
     energy_critWidth hs hE,
     fun a => energy_le_barrier hs hE,
     fun a => energy_eq_barrier_iff hs hE,
     drive_mul_critWidth hs hE,
-    barrier_eq_g_mul_critWidth hs hE,
+    barrier_eq_g_mul_critWidth hs,
     fun a d => energy_increment,
     fun a => slope_eq hs hE⟩
 
 theorem threshold_regime_exact :
     ∀ {s E g sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g) (_hsg : 0 ≤ sigma),
+    (_hg : 0 < g),
     (0 < slope s E g sigma ↔ sigma < critWidth s E g) ∧
     (slope s E g sigma < 0 ↔ critWidth s E g < sigma) ∧
     (slope s E g sigma = 0 ↔ sigma = critWidth s E g) ∧
@@ -670,7 +673,7 @@ theorem threshold_regime_exact :
         ↔ 0 < sigma ∧ sigma < 2 * critWidth s E g) ∧
     (0 < sigma → (sigma = critWidth s E g
         ↔ critStressSq E g sigma = s ^ 2)) := by
-  intro s E g sigma hs hE hg _hsg
+  intro s E g sigma hs hE hg
   refine ⟨slope_pos_iff hs hE, slope_neg_iff hs hE,
     slope_zero_iff hs hE, margin_pos_iff, margin_neg_iff,
     energy_pos_iff hs hE hg,
@@ -678,8 +681,7 @@ theorem threshold_regime_exact :
 
 /-- The normalized energy slope changes sign at the critical width. -/
 theorem width_flips_growth :
-    ∀ {s E g : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g),
+    ∀ {s E g : Rat} (_hs : 0 < s) (_hE : 0 < E),
     (∀ sigma : Rat, sigma < critWidth s E g
         → 0 < slope s E g sigma ∧ 0 < margin s E g sigma) ∧
     slope s E g (critWidth s E g) = 0 ∧
@@ -690,7 +692,7 @@ theorem width_flips_growth :
     barrier s E g = g * critWidth s E g ∧
     energy s E g (critWidth s E g) = barrier s E g ∧
     energy s E g (2 * critWidth s E g) = 0 := by
-  intro s E g hs hE _hg
+  intro s E g hs hE
   refine ⟨fun sigma h => ⟨(slope_pos_iff hs hE).mpr h,
       margin_pos_iff.mpr h⟩,
     (slope_zero_iff hs hE).mpr rfl,
@@ -698,7 +700,7 @@ theorem width_flips_growth :
     fun sigma h => ⟨(slope_neg_iff hs hE).mpr h,
       margin_neg_iff.mpr h⟩,
     drive_mul_critWidth hs hE,
-    barrier_eq_g_mul_critWidth hs hE,
+    barrier_eq_g_mul_critWidth hs,
     energy_critWidth hs hE,
     energy_two_critWidth hs hE⟩
 

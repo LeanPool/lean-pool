@@ -3,17 +3,19 @@ slug: griffith-flaw-interface
 title: "Griffith flaw interface: energy slope, admissible histories and interval readouts"
 
 summary: >-
-  The normalized rational quadratic balances surface cost against elastic release, motivated by A.
-  A. Griffith. Its critical width is the unique energy maximum and the point where the slope
-  changes sign. The finite-width increment has its own exact sign criterion. The stipulated crack
-  orbit with gain λ is the first coordinate of pair relaxation with parameter −λ, initialized with
-  the starting width and its reflection across the critical width. For positive crack gain λ and
-  an initial width in (0, H], the history through step n stays in the specimen exactly when its
-  closed-form endpoint lies in (0, H]. With positive gain, the extended orbit eventually stays
-  above H from a supercritical start and at nonpositive width from a subcritical start. The
-  inverse interval for the critical-stress-squared readout clips at H. With positive modulus,
-  surface energy, and specimen size, a positive critical-stress-squared target is attainable in
-  the specimen exactly when it is at least the boundary readout.
+  For positive stress, modulus, and surface energy, the normalized rational quadratic balances
+  surface cost against elastic release and has a unique maximum over rational widths at its
+  critical width, where the slope changes sign. The finite-width increment has its own exact
+  sign criterion. The stipulated crack orbit with gain λ is the first coordinate of pair
+  relaxation with parameter −λ, initialized with the starting width and its reflection across
+  the critical width. For positive crack gain λ and an initial width in (0, H], the history
+  through step n stays in the specimen exactly when its closed-form endpoint lies in (0, H].
+  The extended orbit eventually stays above H from a supercritical start and at nonpositive
+  width from a subcritical start. The inverse interval for the critical-stress-squared readout
+  clips at H and can be empty. Its lower endpoint is attained when a positive in-specimen width
+  realizes the band. With positive modulus, surface energy, and specimen size, a positive
+  critical-stress-squared target is attainable in the specimen exactly when it is at least the
+  boundary readout.
 
 branch: mathematical physics
 
@@ -77,22 +79,22 @@ main_declarations:
 main_results:
   - declaration: LeanPool.GriffithFlawInterface.flaw_profile_exact
     informal: >-
-      subcritical profile exact: critical width and barrier positive,
+      for positive stress, modulus, and surface energy, the subcritical profile has positive
+      critical width and barrier,
       margin and slope positive, energy below barrier and positive,
       pinned drive and barrier relations, width recovered from critical-
       stress-squared readout.
   - declaration: LeanPool.GriffithFlawInterface.derived_energy_law
     informal: >-
-      energy law derived by completing the square: energy equals barrier
-      minus drive times squared deviation from critical width, unique
-      maximum at critical width, pinned relations, exact increment and
-      slope formulas.
+      for positive stress, modulus, and surface energy, the energy law is derived by completing
+      the square: energy equals barrier minus drive times squared deviation from critical width,
+      with a unique maximum over rational widths at critical width, pinned relations, and exact
+      increment and slope formulas.
   - declaration: LeanPool.GriffithFlawInterface.threshold_regime_exact
     informal: >-
-      slope, margin, and energy regimes exact both directions as width
-      comparisons against critical width and twice critical width;
-      critical width is attained exactly when the critical-stress-squared readout equals the
-      square of the applied stress.
+      slope and margin regimes, together with the positive-energy test, are exact both directions
+      as width comparisons against critical width and twice critical width. The critical-width
+      readout equivalence applies at positive width.
   - declaration: LeanPool.GriffithFlawInterface.width_flips_growth
     informal: >-
       The slope and margin change sign at critical width, where both are zero. The energy
@@ -109,21 +111,23 @@ main_results:
       share energy.
   - declaration: LeanPool.GriffithFlawInterface.interval_readout_bounds
     informal: >-
-      Every recovered width within the clipped band is attained. The lower endpoint is attained,
-      and the original upper endpoint survives exactly when it is at most H. The specimen
-      boundary is attained when it lies in the inverse interval.
+      Every recovered width within the clipped band is attained. The lower endpoint is attained
+      when a positive width inside the specimen already realizes the band, and the original upper
+      endpoint survives exactly when it is at most H. The specimen boundary is attained when it
+      lies in the inverse interval, which may be empty.
   - declaration: LeanPool.GriffithFlawInterface.interval_width_bounds
     informal: >-
-      width interval traps margin, slope, and critical stress squared on
-      monotone sides, and energy below critical width.
+      for a strictly positive lower width, a width interval traps margin, slope, and critical
+      stress squared on their monotone sides, and energy below critical width.
   - declaration: LeanPool.GriffithFlawInterface.interval_common_width
     informal: >-
       two systems sharing one width have overlapping recovered intervals
       containing that width; disjointness excluded.
   - declaration: LeanPool.GriffithFlawInterface.width_ramp_evolution
     informal: >-
-      A positive prescribed ramp crosses the critical width in finitely many steps, with a
-      positive margin before and a negative margin after it.
+      A positive prescribed ramp eventually stays strictly above the critical width with negative
+      margin. At earlier steps, the slope is positive exactly while the ramp remains below the
+      critical width, and a crossing step may equal the critical width.
   - declaration: LeanPool.GriffithFlawInterface.crack_orbit_evolution
     informal: >-
       With positive crack gain, the extended rational orbit has exact geometric deviation and
@@ -147,16 +151,16 @@ main_results:
   - declaration: LeanPool.GriffithFlawInterface.driven_attainment
     informal: >-
       Algebraic targets on nonnegative widths for margin, slope, and energy, and on positive
-      widths for critical stress squared. The energy target requires an exact rational-square
-      deficit.
+      widths for critical stress squared. The energy target requires that the barrier deficit
+      divided by the drive be a rational square with a nonnegative corresponding root.
   - declaration: LeanPool.GriffithFlawInterface.admissible_regimes
     informal: >-
       Critical width and the slope sign in the declared quadratic under the stated stress and
       surface energy hypotheses, with the specimen cutoff and energy sign regimes.
   - declaration: LeanPool.GriffithFlawInterface.scaling_regimes
     informal: >-
-      stress, surface, modulus, and length scaling exact; joint stress
-      and surface scaling leaves critical width invariant.
+      stress, surface, modulus, and length scaling exact. Multiplying stress by a nonzero k and
+      surface energy by k² leaves critical width invariant.
   - declaration: LeanPool.GriffithFlawInterface.degeneracy_obstruction
     informal: >-
       no single energy, barrier, or critical-stress-squared readout

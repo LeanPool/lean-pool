@@ -145,6 +145,16 @@ theorem orbit_at_crit {lam crit : Rat} :
     simp only [crackOrbit, crackStep]
     rw [h]; grind
 
+theorem orbit_super_monotone {lam crit a0 : Rat}
+    (hlam : 0 < lam) (h0 : crit < a0) :
+    Monotone (crackOrbit lam crit a0) :=
+  monotone_nat_of_le_succ fun m => (orbit_super hlam h0 m).2.le
+
+theorem orbit_sub_antitone {lam crit a0 : Rat}
+    (hlam : 0 < lam) (h0 : a0 < crit) :
+    Antitone (crackOrbit lam crit a0) :=
+  antitone_nat_of_succ_le fun m => (orbit_sub hlam h0 m).2.le
+
 /-- With positive crack gain and an initially admissible width, the entire history through
 step `n` stays in the specimen exactly when its closed-form endpoint lies in the specimen. -/
 theorem admissible_crack_history :
@@ -157,14 +167,12 @@ theorem admissible_crack_history :
   refine ⟨fun h => h n le_rfl, ?_⟩
   intro endpoint k hk
   rcases lt_trichotomy a0 crit with subcritical | critical | supercritical
-  · have decreases : Antitone (crackOrbit lam crit a0) :=
-      antitone_nat_of_succ_le fun m => (orbit_sub hlam subcritical m).2.le
+  · have decreases := orbit_sub_antitone hlam subcritical
     exact ⟨endpoint.1.trans_le (decreases hk),
       (decreases (Nat.zero_le k)).trans haH⟩
   · rw [critical, orbit_at_crit]
     exact ⟨critical ▸ ha0, critical ▸ haH⟩
-  · have increases : Monotone (crackOrbit lam crit a0) :=
-      monotone_nat_of_le_succ fun m => (orbit_super hlam supercritical m).2.le
+  · have increases := orbit_super_monotone hlam supercritical
     exact ⟨ha0.trans_le (increases (Nat.zero_le k)),
       (increases hk).trans endpoint.2⟩
 
@@ -276,7 +284,7 @@ theorem bernoulli {lam : Rat} (hlam : 0 ≤ lam) :
 
 theorem width_ramp_evolution :
     ∀ {s E g a0 d : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g) (_hd : 0 < d),
+    (_hd : 0 < d),
     (∀ n : Nat, rampWidth a0 d n = a0 + n * d) ∧
     (∃ n : Nat, critWidth s E g < rampWidth a0 d n
         ∧ ∀ m : Nat, n ≤ m
@@ -287,7 +295,7 @@ theorem width_ramp_evolution :
         → 0 < slope s E g (rampWidth a0 d n)) ∧
     (∀ n : Nat, rampWidth a0 d n
         < rampWidth a0 d (n + 1)) := by
-  intro s E g a0 d hs hE _hg hd
+  intro s E g a0 d hs hE hd
   obtain ⟨n, hn1, hn2⟩ := ramp_cross (crit := critWidth s E g)
     (a0 := a0) hd
   refine ⟨fun n => rfl, ⟨n, hn1, fun m hm => ?_⟩,
@@ -302,7 +310,7 @@ theorem width_ramp_evolution :
 
 theorem crack_orbit_evolution :
     ∀ {s E g lam a0 : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g) (_hlam : 0 < lam),
+    (_hlam : 0 < lam),
     (∀ n : Nat, crackOrbit lam (critWidth s E g) a0 n
         - critWidth s E g
         = (1 + lam) ^ n * (a0 - critWidth s E g)) ∧
@@ -329,7 +337,7 @@ theorem crack_orbit_evolution :
           * (a0 - critWidth s E g) ^ 2) ∧
     (∀ n : Nat, crackOrbit lam (critWidth s E g)
         (critWidth s E g) n = critWidth s E g) := by
-  intro s E g lam a0 hs hE _hg hlam
+  intro s E g lam a0 hs hE hlam
   exact ⟨fun n => orbit_deviation n, fun n => orbit_eq n,
     fun h n => orbit_ne_crit hlam h n,
     fun h n => orbit_super hlam h n,

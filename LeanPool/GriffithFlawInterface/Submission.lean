@@ -22,9 +22,9 @@ open LeanPool.GriffithFlawInterface
 challenge_pair
 
 public theorem flaw_profile_exact_challenge :
-    ∀ {s E g H sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g) (_hH : 0 < H) (_hsg : 0 < sigma)
-    (_hlt : sigma < critWidth s E g) (_hH2 : sigma < H),
+    ∀ {s E g sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
+    (_hg : 0 < g) (_hsg : 0 < sigma)
+    (_hlt : sigma < critWidth s E g),
     0 < critWidth s E g ∧ 0 < barrier s E g ∧
     0 < margin s E g sigma ∧ 0 < slope s E g sigma ∧
     energy s E g sigma < barrier s E g ∧
@@ -36,8 +36,7 @@ public theorem flaw_profile_exact_challenge :
   LeanPool.GriffithFlawInterface.flaw_profile_exact
 
 public theorem derived_energy_law_challenge :
-    ∀ {s E g : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g),
+    ∀ {s E g : Rat} (_hs : 0 < s) (_hE : 0 < E),
     (∀ a : Rat, energy s E g a
         = barrier s E g
           - drive s E * (a - critWidth s E g) ^ 2) ∧
@@ -55,7 +54,7 @@ public theorem derived_energy_law_challenge :
 
 public theorem threshold_regime_exact_challenge :
     ∀ {s E g sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g) (_hsg : 0 ≤ sigma),
+    (_hg : 0 < g),
     (0 < slope s E g sigma ↔ sigma < critWidth s E g) ∧
     (slope s E g sigma < 0 ↔ critWidth s E g < sigma) ∧
     (slope s E g sigma = 0 ↔ sigma = critWidth s E g) ∧
@@ -68,8 +67,7 @@ public theorem threshold_regime_exact_challenge :
   LeanPool.GriffithFlawInterface.threshold_regime_exact
 
 public theorem width_flips_growth_challenge :
-    ∀ {s E g : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g),
+    ∀ {s E g : Rat} (_hs : 0 < s) (_hE : 0 < E),
     (∀ sigma : Rat, sigma < critWidth s E g
         → 0 < slope s E g sigma ∧ 0 < margin s E g sigma) ∧
     slope s E g (critWidth s E g) = 0 ∧
@@ -167,7 +165,7 @@ public theorem interval_common_width_challenge :
 
 public theorem width_ramp_evolution_challenge :
     ∀ {s E g a0 d : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g) (_hd : 0 < d),
+    (_hd : 0 < d),
     (∀ n : Nat, rampWidth a0 d n = a0 + n * d) ∧
     (∃ n : Nat, critWidth s E g < rampWidth a0 d n
         ∧ ∀ m : Nat, n ≤ m
@@ -182,7 +180,7 @@ public theorem width_ramp_evolution_challenge :
 
 public theorem crack_orbit_evolution_challenge :
     ∀ {s E g lam a0 : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g) (_hlam : 0 < lam),
+    (_hlam : 0 < lam),
     (∀ n : Nat, crackOrbit lam (critWidth s E g) a0 n
         - critWidth s E g
         = (1 + lam) ^ n * (a0 - critWidth s E g)) ∧
@@ -276,7 +274,7 @@ public theorem driven_attainment_challenge :
 
 public theorem admissible_regimes_challenge :
     ∀ {s E g H sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g) (_hH : 0 < H) (_hsg : 0 ≤ sigma),
+    (_hg : 0 < g),
     0 < critWidth s E g ∧
     (∀ a : Rat, slope 0 E g a = 2 * g
         ∧ energy 0 E g a = 2 * g * a) ∧
@@ -327,7 +325,7 @@ public theorem degeneracy_obstruction_challenge :
 
 public theorem falsification_kill_criteria_challenge :
     ∀ {s E g H sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g) (_hH : 0 < H) (_hsg : 0 < sigma),
+    (_hg : 0 < g) (_hsg : 0 < sigma),
     (∀ y : Rat, barrier s E g < y
         → energy s E g sigma ≠ y) ∧
     (sigma < critWidth s E g → 0 < slope s E g sigma
@@ -351,8 +349,8 @@ public theorem falsification_kill_criteria_challenge :
 
 public theorem capstone_griffith_flaw_challenge :
     ∀ {s E g H sigma lam : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g) (_hH : 0 < H) (_hsg : 0 < sigma)
-    (_hlt : sigma < critWidth s E g) (_hH2 : sigma < H)
+    (_hg : 0 < g) (_hsg : 0 < sigma)
+    (_hlt : sigma < critWidth s E g)
     (_hlam : 0 < lam),
     0 < critWidth s E g ∧ 0 < slope s E g sigma ∧
     0 < margin s E g sigma ∧

@@ -91,9 +91,7 @@ theorem energy_neg_past_two_crit {s E g a : Rat}
     (h : 2 * critWidth s E g < a) :
     energy s E g a < 0 := by
   have hd := drive_pos hs hE
-  have hfac : energy s E g a = a * (2 * g - drive s E * a) := by
-    unfold energy; grind
-  rw [hfac]
+  rw [energy_eq_factor]
   have hcrit := critWidth_pos hs hE hg
   have ha : (0 : Rat) < a := by grind
   have hneg : 2 * g - drive s E * a < 0 := by
@@ -107,14 +105,8 @@ theorem energy_half_crit {s E g : Rat} (hs : 0 < s)
     energy s E g (critWidth s E g / 2)
       = 3 * barrier s E g / 4 := by
   rw [energy_eq_barrier_sub hs hE,
-    barrier_eq_g_mul_critWidth hs hE]
+    barrier_eq_g_mul_critWidth hs]
   have h := drive_mul_critWidth (g := g) hs hE
-  grind
-
-theorem critWidth_stress_scale {s E g k : Rat} (hk : k ≠ 0) :
-    critWidth (k * s) E g = critWidth s E g / k ^ 2 := by
-  unfold critWidth
-  have h1 : k ^ 2 ≠ 0 := ne_zero_of_pos (sq_pos hk)
   grind
 
 theorem barrier_stress_scale {s E g k : Rat} (hk : k ≠ 0) :
@@ -163,7 +155,7 @@ theorem critWidth_joint_invariant {s E g k : Rat}
 
 theorem admissible_regimes :
     ∀ {s E g H sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
-    (_hg : 0 < g) (_hH : 0 < H) (_hsg : 0 ≤ sigma),
+    (_hg : 0 < g),
     0 < critWidth s E g ∧
     (∀ a : Rat, slope 0 E g a = 2 * g
         ∧ energy 0 E g a = 2 * g * a) ∧
@@ -183,7 +175,7 @@ theorem admissible_regimes :
         → 0 < energy s E g sigma) ∧
     energy s E g (critWidth s E g / 2)
       = 3 * barrier s E g / 4 := by
-  intro s E g H sigma hs hE hg _hH _hsg
+  intro s E g H sigma hs hE hg
   exact ⟨critWidth_pos hs hE hg,
     fun a => ⟨slope_zero_stress, energy_zero_stress⟩,
     fun a b hab => energy_zero_stress_mono hg hab,
