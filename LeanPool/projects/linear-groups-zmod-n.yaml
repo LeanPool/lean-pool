@@ -1,15 +1,15 @@
 slug: linear-groups-zmod-n
 title: The orders of GL(n, Z/N) and SL(n, Z/N) and strong approximation for SL(n, Z)
-summary: For every matrix size n and every modulus N, the orders of the general and special
-  linear groups over Z/N are computed, |GL(n, Z/N)| = N^(n^2) prod_{p | N} prod_{i=1}^n (1 - p^-i)
-  and |SL(n, Z/N)| = N^(n^2 - 1) prod_{p | N} prod_{i=2}^n (1 - p^-i), through a general count
-  along a surjective homomorphism of finite rings that reflects units, the reduction Z/p^e -> Z/p,
-  and the Chinese remainder theorem. Reduction SL(n, Z) -> SL(n, Z/N) is proved surjective for
-  every finite index type, by induction on the size with stable range one for Z/N and elementary
-  integral matrices, so the principal congruence subgroup of level N has index |SL(n, Z/N)|; for
-  n = 2 this gives the classical index N^3 prod_{p | N} (1 - p^-2) of Mathlib's Gamma(N). The
-  unimodular vectors of (Z/N)^n are counted by Jordan's totient N^n prod_{p | N} (1 - p^-n), and
-  each is the reduction of a column of a matrix of SL(n, Z). These results are classical.
+summary: For each positive modulus N, this project computes the orders of GL(n, Z/N) and,
+  for positive n, SL(n, Z/N). The formulas are N^(n^2) prod_{p | N} prod_{i=1}^n
+  (1 - p^-i) and N^(n^2 - 1) prod_{p | N} prod_{i=2}^n (1 - p^-i), respectively.
+  The proof uses finite-ring counts along surjections that reflect units, prime-power reduction,
+  and the Chinese remainder theorem. Reduction of SL from Z to Z/N is surjective for every
+  finite index type and every natural modulus. For positive rank and modulus the kernel's
+  index equals the order of SL(n, Z/N), giving the classical N^3 prod_{p | N} (1 - p^-2)
+  formula for Mathlib's Gamma(N). For positive N, Jordan's totient counts the unimodular
+  vectors. With at least two coordinates, each such vector lifts to a column of an integral
+  special linear matrix. These results are classical.
 branch: group theory
 entry_module: LeanPool.LinearGroupsZModN
 authors:

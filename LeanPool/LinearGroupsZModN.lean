@@ -36,17 +36,19 @@ MSC: 20G40, 11F06, 20H05, 11A25
 /-!
 ## Overview
 
-For every matrix size `n` and every modulus `N ≥ 1`,
+For every matrix size `n` and modulus `N ≥ 1`,
 
-  `|GL(n, ℤ/N)| = N ^ (n²) ∏_{p ∣ N} ∏_{i = 1}^{n} (1 - p⁻ⁱ)`,
-  `|SL(n, ℤ/N)| = N ^ (n² - 1) ∏_{p ∣ N} ∏_{i = 2}^{n} (1 - p⁻ⁱ)`   (`n ≥ 1`),
+  `|GL(n, ℤ/N)| = N ^ (n²) ∏_{p ∣ N} ∏_{i = 1}^{n} (1 - p⁻ⁱ)`.
 
-reduction `SL(n, ℤ) → SL(n, ℤ/N)` is surjective, and so the principal congruence subgroup
-`Γₙ(N)` has index `|SL(n, ℤ/N)|` in `SL(n, ℤ)`; for `n = 2` this is the index
-`N³ ∏_{p ∣ N} (1 - p⁻²)` of Mathlib's `CongruenceSubgroup.Gamma N`. The unimodular vectors of
-`(ℤ/N)ⁿ`, the possible columns of these matrices, are counted by Jordan's totient
-`N ^ n ∏_{p ∣ N} (1 - p⁻ⁿ)`. All of these are classical; the matrix size is arbitrary
-throughout.
+For `n ≥ 1`, the corresponding formula is
+`|SL(n, ℤ/N)| = N ^ (n² - 1) ∏_{p ∣ N} ∏_{i = 2}^{n} (1 - p⁻ⁱ)`.
+
+Reduction `SL(n, ℤ) → SL(n, ℤ/N)` is surjective for every `n` and natural modulus `N`.
+For positive `n` and `N`, its kernel `Γₙ(N)` has index `|SL(n, ℤ/N)|` in `SL(n, ℤ)`.
+For `n = 2`, this gives the index `N³ ∏_{p ∣ N} (1 - p⁻²)` of Mathlib's
+`CongruenceSubgroup.Gamma N`. For `N ≥ 1`, Jordan's totient
+`N ^ n ∏_{p ∣ N} (1 - p⁻ⁿ)` counts the unimodular vectors of `(ℤ/N)ⁿ`. With
+`n ≥ 2`, each such vector lifts to a column of an integral special linear matrix.
 
 * `LeanPool.LinearGroupsZModN.LocalLift`: along a surjective homomorphism of finite rings that
   reflects units, `|GL n R| = |ker| ^ (n²) |GL n S|` and `|SL n R| |ker| = |ker| ^ (n²) |SL n S|`.
@@ -57,8 +59,8 @@ throughout.
   finite index type, by induction on the size, using stable range one for `ℤ/N` and two kinds of
   elementary integral matrices `1 + u vᵀ` with `v · u = 0`.
 * `LeanPool.LinearGroupsZModN.Index`: the index of the principal congruence subgroup.
-* `LeanPool.LinearGroupsZModN.Unimodular`: Jordan's totient counts unimodular vectors, and every
-  unimodular vector modulo `N` is the reduction of a column of a matrix of `SL(n, ℤ)`.
+* `LeanPool.LinearGroupsZModN.Unimodular`: Jordan's totient counts unimodular vectors for `N ≥ 1`,
+  and with `n ≥ 2` each vector lifts to a column of a matrix of `SL(n, ℤ)`.
 
 Mathlib has the order of `GL(n, 𝔽_q)` and `SL(n, 𝔽_q)` over finite fields
 (`Matrix.card_GL_field`, `Matrix.card_SL_field`); Tau Ceti has the surjectivity of
