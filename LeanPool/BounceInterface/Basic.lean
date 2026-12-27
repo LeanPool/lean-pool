@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
 
@@ -62,7 +63,9 @@ public section
 /-- Bounce amplitude from the impedance ratio alone. -/
 @[expose] def rFromZRatio (z : Rat) : Rat := (z - 1) / (z + 1)
 
+/-- Reflected energy fraction for a reflection amplitude. -/
 @[expose] def reflected (r : Rat) : Rat := r * r
+/-- Remaining energy fraction for a reflection amplitude. -/
 @[expose] def transmitted (r : Rat) : Rat := 1 - r * r
 
 /-- Temperature-corrected Z ratio. q stands for sqrt(T_dense/T_light),

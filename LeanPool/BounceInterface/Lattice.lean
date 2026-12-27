@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
 
@@ -160,6 +161,23 @@ theorem step_uniform_of_no_reflection (zLight zDense : Rat)
   rcases stepProfile_cases zLight zDense s n with hc | hc
   · exact hc
   · rw [hc, ← heq]
+
+/-- The declared step matching equations determine both rational amplitudes and conserve flux. -/
+theorem lattice_step_matching_flux (z1 z2 r t : Rat)
+    (h1 : z1 ≠ 0) (h2 : z2 ≠ 0) (hsum : z2 + z1 ≠ 0)
+    (hm : Matching z1 z2 r t) :
+    r = reflect z1 z2 ∧ t = transmit z1 z2
+    ∧ reflectedEnergy z1 z2 + transmittedEnergy z1 z2 = 1 := by
+  obtain ⟨hr, ht⟩ := matching_unique z1 z2 h1 h2 hsum r t hm
+  exact ⟨hr, ht, energy_conservation z1 z2 h2 hsum⟩
+
+/-- Positive impedances in the two-impedance matching model give nonzero transmitted energy. -/
+theorem lattice_step_no_total_reflection (z1 z2 : Rat)
+    (h1 : 0 < z1) (h2 : 0 < z2) :
+    reflectedEnergy z1 z2 < 1 ∧ 0 < transmittedEnergy z1 z2 :=
+  ⟨reflectedEnergy_lt_one z1 z2 h1 h2,
+   transmittedEnergy_pos z1 z2 h1 h2⟩
+
 
 end
 

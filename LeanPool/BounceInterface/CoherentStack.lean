@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
 
@@ -235,7 +236,7 @@ theorem reflect_compose (z1 z2 z3 : Rat) (h1 : 0 < z1)
   clear ha hb h1 h2 h3
   apply div_eq_div_of_cross_eq _ _ _ _ hne h13
   apply eq_of_mul_eq_right _ _ ((z2 + z1) * (z3 + z2)) (by grind)
-  unfold reflect; grind
+  unfold reflect bounce; grind
 
 /-- Zero phase recovers the direct interface exactly, whatever
     the layer impedance: coherent `slab_zero_thickness`, and
@@ -267,7 +268,7 @@ theorem layer_quarter_wave_matched (z1 z2 z3 : Rat) (h1 : 0 < z1)
     (h2 : 0 < z2) (h3 : 0 < z3) (hm : z2 ^ 2 = z1 * z3) :
     layerReflectedEnergy z1 z2 z3 (-1) = 0 := by
   have hab : reflect z1 z2 = reflect z2 z3 := by
-    unfold reflect; grind
+    unfold reflect bounce; grind
   have ha : reflect z1 z2 ^ 2 < 1 :=
     reflectedEnergy_lt_one z1 z2 h1 h2
   have hb : reflect z2 z3 ^ 2 < 1 :=
@@ -657,15 +658,15 @@ theorem stack_matching (M : StackMatrix) (z1 z3 : Rat)
   refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
 
 /-- No layers: identity stack is the direct interface. -/
-theorem stackId_energy (z1 z3 : Rat) (h1 : 0 < z1) (h3 : 0 < z3) :
+theorem stackId_energy (z1 z3 : Rat) (_h1 : 0 < z1) (_h3 : 0 < z3) :
     stackReflectedEnergy stackId z1 z3 = reflectedEnergy z1 z3
       ∧ stackTransmittedFlux stackId z1 z3
         = transmittedEnergy z1 z3 := by
   constructor
   · unfold stackReflectedEnergy stackId stackP stackQ
-      reflectedEnergy reflect; grind
+      reflectedEnergy reflect bounce; grind
   · unfold stackTransmittedFlux stackId stackP stackQ
-    rw [transmittedEnergy_eq z1 z3 (by grind) (by grind)]; grind
+    rw [transmittedEnergy_eq]; grind
 
 /-- Negating the matrix changes no energy: half-wave layer
     (`c = -1`, `s = 0`) is the absentee layer. -/
@@ -719,11 +720,11 @@ theorem phaseDenom_layer (z1 z2 z3 c s : Rat)
   have h1ab : 1 - reflect z1 z2 * reflect z2 z3
       = 2 * (z2 ^ 2 + z1 * z3) / ((z2 + z1) * (z3 + z2)) := by
     apply eq_div_of_mul_eq _ _ _ (by grind)
-    unfold reflect; grind
+    unfold reflect bounce; grind
   have hab : reflect z1 z2 * reflect z2 z3
       = (z2 - z1) * (z3 - z2) / ((z2 + z1) * (z3 + z2)) := by
     apply eq_div_of_mul_eq _ _ _ (by grind)
-    unfold reflect; grind
+    unfold reflect bounce; grind
   have hkey : (z2 - z1) * (z3 - z2) * ((z2 + z1) * (z3 + z2))
       = z2 ^ 2 * (z1 + z3) ^ 2 - (z2 ^ 2 + z1 * z3) ^ 2 := by
     grind
@@ -754,11 +755,11 @@ theorem layer_transmission_product (z1 z2 z3 : Rat)
   have e1 : 1 - reflect z1 z2 ^ 2
       = 4 * z1 * z2 / (z2 + z1) ^ 2 := by
     apply eq_div_of_mul_eq _ _ _ (by grind)
-    unfold reflect; grind
+    unfold reflect bounce; grind
   have e2 : 1 - reflect z2 z3 ^ 2
       = 4 * z2 * z3 / (z3 + z2) ^ 2 := by
     apply eq_div_of_mul_eq _ _ _ (by grind)
-    unfold reflect; grind
+    unfold reflect bounce; grind
   rw [e1, e2]
   have hP : (z2 + z1) ^ 2 ≠ 0 := by grind
   have hQ : (z3 + z2) ^ 2 ≠ 0 := by grind

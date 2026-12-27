@@ -1,34 +1,20 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
 
 module
 
-public import LeanPool.BounceInterface.Predictions
-public import LeanPool.BounceInterface.C19
+public import LeanPool.BounceInterface.Basic
 
 /-!
 # Cold-front intervals under declared uncertainty
 
-Joe approved derive-all 2026-12-26. Gate first:
-derive-all-2026-12-26/gate.py. Candidate only, predicted
-not measured.
-
-Extension beyond point predictions, and extension beyond the
-cited Zenodo record 10.5281/zenodo.25661461: the sign and
-uncertainty scenarios in this file are not in that record.
-Contrast and temperature ratio carry intervals, bounce,
-reflected energy and transmitted energy intervals follow by
-monotonicity, sign stability is proved or refuted per front.
-The 10 percent scenario below is a DECLARED illustrative
-uncertainty scenario, not observational error bars and not
-observations (none are claimed here). Result: A3667 sign stable
-positive under scenario, RXCJ0352 sign NOT determined under
-scenario, its interval straddles zero. That asymmetry is a
-falsifiable statement about which front can carry a sign test.
-Bounce sign, energy conservation and bounds themselves are in
-Interface/Bounds and are used, not reproved.
+The declared 10 percent input scenarios extend the model's point
+predictions. Their intervals are illustrative inputs. Monotonicity
+gives a positive amplitude for A3667 throughout its scenario, while
+the endpoint amplitudes for RXCJ0352 have opposite signs.
 -/
 
 namespace LeanPool.BounceInterface
@@ -59,7 +45,9 @@ theorem r_reciprocal {z : Rat} (hz : z ≠ 0) (hz1 : z + 1 ≠ 0) :
 theorem reflected_reciprocal {z : Rat} (hz : z ≠ 0)
     (hz1 : z + 1 ≠ 0) :
     reflected (rFromZRatio (1 / z)) = reflected (rFromZRatio z) := by
-  rw [r_reciprocal hz hz1]; simp [reflected] <;> grind
+  rw [r_reciprocal hz hz1]
+  unfold reflected
+  grind
 
 /-- Energy interval from positive bounce interval. -/
 theorem energy_interval_of_r_interval {r lo hi : Rat}
@@ -70,7 +58,7 @@ theorem energy_interval_of_r_interval {r lo hi : Rat}
   have hhi : 0 < hi := by grind
   have e1 : lo * lo < r * r := by
     by_cases hz : lo = 0
-    · rw [hz]; simp
+    · rw [hz, Rat.zero_mul]
       exact Rat.mul_pos hr hr
     · have hpos : 0 < lo := by grind
       have m1 := Rat.mul_lt_mul_of_pos_right h1 hpos
@@ -105,7 +93,8 @@ theorem coldfront_interval {c q clo chi qlo qhi : Rat}
       rFromZRatio a ≤ rFromZRatio b := by
     intro a b ha hab
     by_cases he : a = b
-    · rw [he]; exact Rat.le_refl
+    · rw [he]
+      exact Rat.le_refl
     · have hlt : a < b := by grind
       have := rFromZRatio_mono a b ha hlt
       grind
@@ -115,8 +104,7 @@ theorem coldfront_interval {c q clo chi qlo qhi : Rat}
 
 /-- A3667 under declared 10 percent scenario: contrast in
 [351/100, 429/100], q bracket [69/100, 77/100] (from
-q^2 in 9/10..11/10 of 41/77, bracket checked by squares in
-gate). Bounce in (41/100, 54/100), sign stable positive,
+an illustrative range for q² around 41/77). Bounce in (41/100, 54/100), sign stable positive,
 reflected energy in (168/1000, 292/1000). -/
 theorem a3667_scenario {c q : Rat}
     (hc1 : 351 / 100 ≤ c) (hc2 : c ≤ 429 / 100)
@@ -164,7 +152,10 @@ theorem rxcj0352_scenario {c q : Rat}
     intro r hr1' hr2'
     by_cases hsign : 0 ≤ r
     · by_cases hz : r = 0
-      · simp [reflected, hz] <;> grind
+      · rw [hz]
+        unfold reflected
+        rw [Rat.zero_mul]
+        grind
       · have he := energy_interval_of_r_interval (r := r) (lo := 0)
           (hi := 10/100) (by grind) (by grind) hr2'
         simp [reflected] at he ⊢; grind
@@ -176,18 +167,13 @@ theorem rxcj0352_scenario {c q : Rat}
   have hE := key _ hr1 hr2
   exact ⟨hr1, hr2, hE⟩
 
-/-- Sign instability witness, declared scenario only (extension
-beyond the cited Zenodo record, not an observation): scenario
-interval endpoints give opposite bounce signs, so no sign
-claim survives the scenario. -/
+/-- Sign instability witness: scenario interval endpoints give
+opposite bounce signs, so no sign claim survives scenario. -/
 theorem rxcj0352_sign_not_determined :
     rFromZRatio (1233/1000 * (724/1000)) < 0
     ∧ 0 < rFromZRatio (1507/1000 * (801/1000)) := by
   constructor <;> unfold rFromZRatio <;> grind
 
-/-- Declared-scenario sign stability (extension beyond the
-cited Zenodo record, not an observation): the A3667 scenario
-lower endpoint has positive coefficient. -/
 theorem a3667_sign_stable :
     0 < rFromZRatio (351/100 * (69/100)) := by
   unfold rFromZRatio; grind
