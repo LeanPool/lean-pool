@@ -1,0 +1,158 @@
+slug: toomre-disk-interface
+
+title: "Toomre disk interface: finite unstable band and width elimination"
+
+summary: >-
+    Exact rational formalization of a candidate disk
+    interface of width sigma adding in quadrature to
+    sharp dispersion. No added numbers: epicyclic
+    term, gravity coupling, sharp dispersion, width,
+    wavenumber, targets, interval bounds, ramp
+    increment, step, scaling, and tolerance are
+    declared inputs; the only known relation used is
+    the Safronov-Toomre disk dispersion relation,
+    with the disk record cited qualitatively only, no
+    measured value used, and no DOI asserted.
+    Rotation stabilizes long waves, dispersion
+    stabilizes short waves, gravity destabilizes
+    only a finite intermediate band, and width past
+    an exact Pythagorean threshold eliminates
+    instability with marginal stability attained at
+    finite width. Peak, minimum, and squared Toomre
+    readouts must agree on one dispersion, interval
+    readouts force sharp bounds, ramps cross
+    stability in finite steps, modal energy grows
+    or decays by signed drive, tolerance and driven
+    targets are attained, and exact kill criteria
+    are proved. C19 foundation is Greg D. Partin's
+    construction, credited distinctly, not a
+    coauthor, no C19 result used. Candidate model
+    only; physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.ToomreDiskInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: ToomreDiskInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/toomre-disk-interface
+  license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most of
+  the Lean proofs and carried out the formalization and pool port. Joe
+  Bolle is responsible for the submission, on branch
+  malahydeal/toomre-disk-interface of malahydeal/lean-pool. Licenses distinct: this
+  Lean source Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
+  MIT, credited distinctly, not a coauthor, no C19 result used;
+  disk record cited qualitatively only, no measured value
+  used and no DOI asserted. No added numbers: declared inputs only, all else falls out
+  of the known dispersion relation and the specified dynamics.
+
+main_declarations:
+  - LeanPool.ToomreDiskInterface.disk_profile_exact
+  - LeanPool.ToomreDiskInterface.dispersion_minimum
+  - LeanPool.ToomreDiskInterface.stability_threshold
+  - LeanPool.ToomreDiskInterface.unstable_band
+  - LeanPool.ToomreDiskInterface.monotonicity_readouts
+  - LeanPool.ToomreDiskInterface.cross_readout_consistency
+  - LeanPool.ToomreDiskInterface.width_elimination
+  - LeanPool.ToomreDiskInterface.interval_peak_bounds
+  - LeanPool.ToomreDiskInterface.interval_min_bounds
+  - LeanPool.ToomreDiskInterface.interval_common_width
+  - LeanPool.ToomreDiskInterface.evolution_closed_form
+  - LeanPool.ToomreDiskInterface.accumulation_bounds
+  - LeanPool.ToomreDiskInterface.tolerance_attainment
+  - LeanPool.ToomreDiskInterface.finite_arrival_obstruction
+  - LeanPool.ToomreDiskInterface.driven_attainment
+  - LeanPool.ToomreDiskInterface.disk_regimes
+  - LeanPool.ToomreDiskInterface.scaling_regimes
+  - LeanPool.ToomreDiskInterface.degeneracy_obstruction
+  - LeanPool.ToomreDiskInterface.falsification_kill_criteria
+  - LeanPool.ToomreDiskInterface.capstone_toomre_disk_interface
+
+main_results:
+  - declaration: LeanPool.ToomreDiskInterface.disk_profile_exact
+    informal: >-
+      quadrature dispersion, long-wave and short-wave stability exact.
+  - declaration: LeanPool.ToomreDiskInterface.dispersion_minimum
+    informal: >-
+      complete-square minimum at peak wavenumber, equality iff at peak.
+  - declaration: LeanPool.ToomreDiskInterface.stability_threshold
+    informal: >-
+      stability, strict stability, and instability exactly at squared Toomre thresholds.
+  - declaration: LeanPool.ToomreDiskInterface.unstable_band
+    informal: >-
+      finite unstable band exact, unstable wavenumbers trapped between rotation and dispersion bounds.
+  - declaration: LeanPool.ToomreDiskInterface.monotonicity_readouts
+    informal: >-
+      dispersion, gravity, and rotation monotonicity with exact gaps.
+  - declaration: LeanPool.ToomreDiskInterface.cross_readout_consistency
+    informal: >-
+      peak, minimum, and squared Toomre readouts recover one dispersion; band roots sum and product exact.
+  - declaration: LeanPool.ToomreDiskInterface.width_elimination
+    informal: >-
+      width past exact Pythagorean threshold eliminates instability, marginal stability attained at finite width.
+  - declaration: LeanPool.ToomreDiskInterface.interval_peak_bounds
+    informal: >-
+      interval peak readout forces sharp dispersion bounds, endpoints attained, exact span.
+  - declaration: LeanPool.ToomreDiskInterface.interval_min_bounds
+    informal: >-
+      interval minimum readout forces sharp dispersion bounds, endpoints attained, exact span.
+  - declaration: LeanPool.ToomreDiskInterface.interval_common_width
+    informal: >-
+      two disks sharing one width have overlapping recovered width-squared intervals; disjoint intervals falsify.
+  - declaration: LeanPool.ToomreDiskInterface.evolution_closed_form
+    informal: >-
+      dispersion ramp crosses marginal stability in finite steps and stays stable; modal energy step exact and grows past every target.
+  - declaration: LeanPool.ToomreDiskInterface.accumulation_bounds
+    informal: >-
+      accumulated energy closed form and count bound exact; accumulated drive under dispersion ramp exact quadratic.
+  - declaration: LeanPool.ToomreDiskInterface.tolerance_attainment
+    informal: >-
+      width attains stability, minimum, peak, and growth tolerances; energy exceeds every target.
+  - declaration: LeanPool.ToomreDiskInterface.finite_arrival_obstruction
+    informal: >-
+      exact marginality only at critical width squared, impossible when sharp disk already strictly stable; peak never zero, energy never zero.
+  - declaration: LeanPool.ToomreDiskInterface.driven_attainment
+    informal: >-
+      driven peak, minimum, and squared Toomre targets attained uniquely with exact admissibility.
+  - declaration: LeanPool.ToomreDiskInterface.disk_regimes
+    informal: >-
+      zero width sharp, width equal dispersion halves peak and doubles squared Toomre, marginal and large-width bounds exact.
+  - declaration: LeanPool.ToomreDiskInterface.scaling_regimes
+    informal: >-
+      length and velocity rescalings exact, squared Toomre parameter invariant under both.
+  - declaration: LeanPool.ToomreDiskInterface.degeneracy_obstruction
+    informal: >-
+      peak, minimum, and squared Toomre readouts alone cannot return width squared; width sign and zero wavenumber blind.
+  - declaration: LeanPool.ToomreDiskInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: stable but unstable, minimum claim, readout mismatch, band sign, energy ratio.
+  - declaration: LeanPool.ToomreDiskInterface.capstone_toomre_disk_interface
+    informal: >-
+      capstone: complete square, threshold, width elimination window, cross-readout recovery. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 85A15
+  - 76E05
