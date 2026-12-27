@@ -1,68 +1,26 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
-/-! # Density-sector sigma beat: the specified model
+public import Mathlib.Algebra.QuadraticAlgebra.Basic
 
-Candidate model only. Claims only what Lean proves.
+/-!
+# Rational width parameters for a two-sector beat
 
-Two density sectors, `A` and `B`, each carry a quadrature
-density-contrast phasor over `Rat`: the real component is the
-in-phase density contrast and the imaginary component is its
-quadrature partner. Each sector has a declared width, `sigmaA`
-for sector `A` and `sigmaB` for sector `B`, and one evolution
-step has declared duration `dt`. In one step a sector phasor is
-rotated by the exact rational unit turn whose half-angle
-tangent is `dt / (2 * sigma)`: a narrower sector turns faster.
-No trigonometric function is used; the turn is the rational
-point `((1 - s*s) / (1 + s*s), 2*s / (1 + s*s))` on the unit
-circle, so every statement below is exact rational arithmetic.
+Both sectors have positive prescribed widths. Their rational unit turns are
+parametrized by the half-angle tangent `dt / (2 * sigma)`. The relative
+phasor is `b * conj a`, in the order used by the C19 χ beat readout.
+The signed width law, its threshold and inverse, and the timing and
+attainment results concern these prescribed turns.
+-/
 
-The subject is the beat between the sectors: the relative
-phasor `b * conj a`, whose argument is the phase of sector `B`
-minus the phase of sector `A` and whose squared length is the
-product of the sector powers. The evolution module proves the
-relative phasor itself rotates, by the beat turn
-`(turnB - turnA) / (1 + turnA * turnB)`, at every step. The
-timing module reads that beat turn in closed form in the
-widths, characterizes its sign and thresholds, solves for the
-width that attains a prescribed beat, and computes the exact
-quarter-turn beat timing. The attainment module exhibits
-initial states and impulses that attain prescribed relative
-phasors at prescribed steps. The falsification module states
-the sharp kill criteria: wrong-sign beat, power drift, and
-interference power outside its exact envelope are impossible
-under the stated hypotheses.
+namespace LeanPool
 
-Overlap fence: DensityGradient proves gradient, critical
-density, and stability facts for a density profile; it has no
-two-sector quadrature state, no width-driven turn, and no beat
-timing. SigmaGeometry proves conditional geometry for a
-candidate sigma; sigma is not derived there and is not derived
-here either: both widths are declared inputs. SectorReadout
-proves readout and inversion for sector fields, not an
-iterated two-sector evolution or attainment at a prescribed
-step. PulseEvolution and CoupledWaveReflection evolve a chain
-and two half-chains; neither has density-sector widths or a
-beat turn. This project re-proves none of their mains.
-Different object (relative phasor of two width-driven density
-sectors), different mechanism (rational unit turns and the
-tangent-subtraction beat turn), different kill criteria
-(wrong-sign beat for a narrower sector, relative-power drift,
-beat threshold missed on the wrong side of the width bound).
-
-Background: Joe Bolle, main paper, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from this
-Apache-2.0 Lean source by Joe Bolle and Kai. The C19 lattice
-foundation is Greg D. Partin's construction (c19-core,
-MIT-licensed), credited distinctly as background only; Partin
-is not a coauthor, no C19 code is imported or copied, and no
-C19 result is used. Exact `Rat`; no Mathlib. -/
-
-namespace LeanPool.DensitySigmaBeat
+namespace DensitySigmaBeat
 
 public section
 
@@ -172,14 +130,14 @@ theorem absRat_of_neg {a : Rat} (h : a < 0) : absRat a = -a := by
 /-- Every rational is at most its absolute value. -/
 theorem le_absRat (a : Rat) : a ≤ absRat a := by
   by_cases h : 0 ≤ a
-  · rw [absRat_of_nonneg h]; exact Rat.le_refl
+  · rw [absRat_of_nonneg h]
   · rw [absRat_of_neg (show a < 0 by grind)]; grind
 
 /-- The negation of a rational is at most its absolute value. -/
 theorem neg_le_absRat (a : Rat) : -a ≤ absRat a := by
   by_cases h : 0 ≤ a
   · rw [absRat_of_nonneg h]; grind
-  · rw [absRat_of_neg (show a < 0 by grind)]; exact Rat.le_refl
+  · rw [absRat_of_neg (show a < 0 by grind)]
 
 /-- The square of the absolute value is the square. -/
 theorem absRat_sq (a : Rat) : absRat a * absRat a = a * a := by
@@ -190,13 +148,15 @@ theorem absRat_sq (a : Rat) : absRat a * absRat a = a * a := by
 /-! ## Phasors
 
 A phasor is a pair of exact rationals. The operations are the
-usual complex ones, written out so no library complex numbers
-are needed. -/
+usual complex ones. The algebraic laws come from Mathlib's
+rational quadratic algebra. -/
 
 /-- A quadrature phasor: in-phase density contrast `re` and
 quadrature component `im`, exact rationals. -/
 structure Phasor where
+  /-- In-phase density contrast. -/
   re : Rat
+  /-- Quadrature component of the contrast. -/
   im : Rat
 
 /-- Two phasors with equal components are equal. -/
@@ -236,6 +196,24 @@ theorem phasor_ext {z w : Phasor} (h1 : z.re = w.re)
 as products so everything stays exact. -/
 @[expose] def normSq (z : Phasor) : Rat := z.re * z.re + z.im * z.im
 
+private def asQuadratic (z : Phasor) : QuadraticAlgebra Rat (-1) 0 := ⟨z.re, z.im⟩
+
+private theorem asQuadratic_injective : Function.Injective asQuadratic := by
+  intro z w h
+  exact phasor_ext (congrArg QuadraticAlgebra.re h) (congrArg QuadraticAlgebra.im h)
+
+private theorem asQuadratic_mul (z w : Phasor) :
+    asQuadratic (mulPhasor z w) = asQuadratic z * asQuadratic w := by
+  ext <;> simp [asQuadratic, mulPhasor, sub_eq_add_neg]
+
+private theorem asQuadratic_conj (z : Phasor) :
+    asQuadratic (conjPhasor z) = star (asQuadratic z) := by
+  ext <;> simp [asQuadratic, conjPhasor]
+
+private theorem asQuadratic_norm (z : Phasor) :
+    (asQuadratic z).norm = normSq z := by
+  simp [QuadraticAlgebra.norm_def, asQuadratic, normSq]
+
 /-- Dot product of two phasors: the in-phase overlap. It is
 the real part of `w * conj z`. -/
 @[expose] def dot (z w : Phasor) : Rat := z.re * w.re + z.im * w.im
@@ -248,32 +226,32 @@ ahead of `z`. -/
 /-- Addition of phasors commutes. -/
 theorem addPhasor_comm (z w : Phasor) :
     addPhasor z w = addPhasor w z := by
-  apply phasor_ext <;> simp [addPhasor] <;> grind
+  apply phasor_ext <;> simp [addPhasor, add_comm]
 
 /-- Addition of phasors associates. -/
 theorem addPhasor_assoc (z w u : Phasor) :
     addPhasor (addPhasor z w) u = addPhasor z (addPhasor w u) := by
-  apply phasor_ext <;> simp [addPhasor] <;> grind
+  apply phasor_ext <;> simp [addPhasor, add_assoc]
 
 /-- Adding the zero phasor changes nothing. -/
 theorem addPhasor_zero (z : Phasor) :
     addPhasor z zeroPhasor = z := by
-  apply phasor_ext <;> simp [addPhasor, zeroPhasor] <;> grind
+  apply phasor_ext <;> simp [addPhasor, zeroPhasor]
 
 /-- Subtracting then adding back recovers the phasor. -/
 theorem add_sub_cancel (z w : Phasor) :
     addPhasor z (subPhasor w z) = w := by
-  apply phasor_ext <;> simp [addPhasor, subPhasor] <;> grind
+  apply phasor_ext <;> simp [addPhasor, subPhasor]
 
 /-- A phasor minus itself is zero. -/
 theorem subPhasor_self (z : Phasor) :
     subPhasor z z = zeroPhasor := by
-  apply phasor_ext <;> simp [subPhasor, zeroPhasor] <;> grind
+  apply phasor_ext <;> simp [subPhasor, zeroPhasor]
 
 /-- Negation is subtraction from zero. -/
 theorem negPhasor_eq_sub (z : Phasor) :
     negPhasor z = subPhasor zeroPhasor z := by
-  apply phasor_ext <;> simp [negPhasor, subPhasor, zeroPhasor] <;> grind
+  apply phasor_ext <;> simp [negPhasor, subPhasor, zeroPhasor]
 
 /-- Scaling by one changes nothing. -/
 theorem scalePhasor_one (z : Phasor) : scalePhasor 1 z = z := by
@@ -293,28 +271,32 @@ theorem scalePhasor_add (c : Rat) (z w : Phasor) :
 /-- Multiplication of phasors commutes. -/
 theorem mulPhasor_comm (z w : Phasor) :
     mulPhasor z w = mulPhasor w z := by
-  apply phasor_ext <;> simp [mulPhasor] <;> grind
+  apply asQuadratic_injective
+  simpa only [asQuadratic_mul] using mul_comm (asQuadratic z) (asQuadratic w)
 
 /-- Multiplication of phasors associates. -/
 theorem mulPhasor_assoc (z w u : Phasor) :
     mulPhasor (mulPhasor z w) u = mulPhasor z (mulPhasor w u) := by
-  apply phasor_ext <;> simp [mulPhasor] <;> grind
+  apply asQuadratic_injective
+  simpa only [asQuadratic_mul] using mul_assoc (asQuadratic z) (asQuadratic w) (asQuadratic u)
 
 /-- The four-factor rearrangement used to isolate the beat
 turn from the two sector turns. -/
 theorem mulPhasor_rearrange (w x y z : Phasor) :
     mulPhasor (mulPhasor w x) (mulPhasor y z)
       = mulPhasor (mulPhasor w y) (mulPhasor x z) := by
-  apply phasor_ext <;> simp [mulPhasor] <;> grind
+  apply asQuadratic_injective
+  simpa only [asQuadratic_mul] using mul_mul_mul_comm
+    (asQuadratic w) (asQuadratic x) (asQuadratic y) (asQuadratic z)
 
 /-- Multiplying by the unit phasor changes nothing. -/
 theorem mulPhasor_one (z : Phasor) : mulPhasor onePhasor z = z := by
-  apply phasor_ext <;> simp [mulPhasor, onePhasor] <;> grind
+  apply phasor_ext <;> simp [mulPhasor, onePhasor]
 
 /-- Multiplying by the zero phasor gives zero. -/
 theorem mulPhasor_zero (z : Phasor) :
     mulPhasor zeroPhasor z = zeroPhasor := by
-  apply phasor_ext <;> simp [mulPhasor, zeroPhasor] <;> grind
+  apply phasor_ext <;> simp [mulPhasor, zeroPhasor]
 
 /-- Multiplication distributes over addition. -/
 theorem mulPhasor_add (z w u : Phasor) :
@@ -331,19 +313,22 @@ theorem conjPhasor_conj (z : Phasor) :
 theorem conjPhasor_add (z w : Phasor) :
     conjPhasor (addPhasor z w)
       = addPhasor (conjPhasor z) (conjPhasor w) := by
-  apply phasor_ext <;> simp [conjPhasor, addPhasor] <;> grind
+  apply phasor_ext <;> simp [conjPhasor, addPhasor]
+  grind
 
 /-- Conjugation distributes over multiplication. -/
 theorem conjPhasor_mul (z w : Phasor) :
     conjPhasor (mulPhasor z w)
       = mulPhasor (conjPhasor z) (conjPhasor w) := by
-  apply phasor_ext <;> simp [conjPhasor, mulPhasor] <;> grind
+  apply asQuadratic_injective
+  simp only [asQuadratic_mul, asQuadratic_conj, star_mul, mul_comm]
 
 /-- A phasor times its conjugate is its power on the real
 axis. -/
 theorem mulPhasor_conj_self (z : Phasor) :
     mulPhasor z (conjPhasor z) = ⟨normSq z, 0⟩ := by
-  apply phasor_ext <;> simp [mulPhasor, conjPhasor, normSq] <;> grind
+  apply phasor_ext <;> simp [mulPhasor, conjPhasor, normSq]
+  grind
 
 /-- Power is nonnegative. -/
 theorem normSq_nonneg (z : Phasor) : 0 ≤ normSq z := by
@@ -376,12 +361,14 @@ theorem normSq_pos_of_ne {z : Phasor} (h : z ≠ zeroPhasor) :
 /-- Power of a product is the product of the powers. -/
 theorem normSq_mul (z w : Phasor) :
     normSq (mulPhasor z w) = normSq z * normSq w := by
-  simp [normSq, mulPhasor]; grind
+  rw [← asQuadratic_norm (mulPhasor z w), asQuadratic_mul, map_mul,
+    asQuadratic_norm, asQuadratic_norm]
 
 /-- Conjugation preserves power. -/
 theorem normSq_conj (z : Phasor) :
     normSq (conjPhasor z) = normSq z := by
-  simp [normSq, conjPhasor]; grind
+  rw [← asQuadratic_norm (conjPhasor z), asQuadratic_conj,
+    QuadraticAlgebra.norm_star, asQuadratic_norm]
 
 /-- Power of a scaled phasor scales by the square. -/
 theorem normSq_scale (c : Rat) (z : Phasor) :
@@ -485,7 +472,7 @@ theorem rotateBy_normSq (s : Rat) (z : Phasor) :
 
 /-- The zero turn is the unit phasor. -/
 theorem unitTurn_zero : unitTurn 0 = onePhasor := by
-  apply phasor_ext <;> simp [unitTurn, cosTurn, sinTurn, onePhasor] <;> grind
+  apply phasor_ext <;> simp [unitTurn, cosTurn, sinTurn, onePhasor]
 
 /-- Rotating by the zero turn changes nothing. -/
 theorem rotateBy_zero (z : Phasor) : rotateBy 0 z = z := by
@@ -493,7 +480,7 @@ theorem rotateBy_zero (z : Phasor) : rotateBy 0 z = z := by
 
 /-- Cosine of a turn is even in the turn parameter. -/
 theorem cosTurn_neg (s : Rat) : cosTurn (-s) = cosTurn s := by
-  simp [cosTurn]; grind
+  simp [cosTurn]
 
 /-- Sine of a turn is odd in the turn parameter. -/
 theorem sinTurn_neg (s : Rat) : sinTurn (-s) = -sinTurn s := by
@@ -514,7 +501,7 @@ theorem rotateBy_neg_cancel (s : Rat) (z : Phasor) :
   rw [unitTurn_neg, ← mulPhasor_assoc, mulPhasor_comm
     (conjPhasor (unitTurn s)) (unitTurn s), mulPhasor_conj_self,
     unitTurn_normSq]
-  apply phasor_ext <;> simp [mulPhasor] <;> grind
+  apply phasor_ext <;> simp [mulPhasor]
 
 /-- Rotating by `s` undoes rotating by `-s`. -/
 theorem rotateBy_cancel_neg (s : Rat) (z : Phasor) :
@@ -674,12 +661,12 @@ theorem unitTurn_beat (u v : Rat) (h : 1 + u * v ≠ 0) :
   have hp : (1 + v * v) * (1 + u * u) ≠ 0 :=
     mul_ne_zero_of_ne hv hu
   apply phasor_ext
-  · show cosTurn v * cosTurn u - sinTurn v * (-sinTurn u)
+  · change cosTurn v * cosTurn u - sinTurn v * (-sinTurn u)
         = cosTurn ((v - u) / (1 + u * v))
     rw [cosTurn_beat u v h]
     unfold cosTurn sinTurn
     grind
-  · show cosTurn v * (-sinTurn u) + sinTurn v * cosTurn u
+  · change cosTurn v * (-sinTurn u) + sinTurn v * cosTurn u
         = sinTurn ((v - u) / (1 + u * v))
     rw [sinTurn_beat u v h]
     unfold cosTurn sinTurn
@@ -694,14 +681,19 @@ names exactly the model it is about. -/
 and the duration `dt` of one evolution step. The widths are
 declared inputs, not derived constants. -/
 structure BeatParams where
+  /-- Prescribed width of sector A. -/
   sigmaA : Rat
+  /-- Prescribed width of sector B. -/
   sigmaB : Rat
+  /-- Prescribed duration of one step. -/
   dt : Rat
 
 /-- A state: the density-contrast phasor of sector `A` and of
 sector `B`. -/
 structure BeatState where
+  /-- Density-contrast phasor of sector A. -/
   a : Phasor
+  /-- Density-contrast phasor of sector B. -/
   b : Phasor
 
 /-- Two states with equal sector phasors are equal. -/
@@ -876,3 +868,8 @@ theorem beat_denom_ne {p : BeatParams} (hA : 0 < p.sigmaA)
     (hB : 0 < p.sigmaB) : 1 + turnA p * turnB p ≠ 0 := by
   have := beat_denom_pos hA hB; grind
 
+end
+
+end DensitySigmaBeat
+
+end LeanPool
