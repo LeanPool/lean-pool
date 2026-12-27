@@ -1,0 +1,77 @@
+slug: gaussian-fourth-moment
+title: Quantitative fourth moment theorem on Gaussian Wiener chaos
+summary: >-
+  Proves the quantitative fourth moment theorem for an element of a fixed Wiener
+  chaos of an isonormal Gaussian process with unit variance. Its distance
+  to the standard normal law, in the Kolmogorov and first Wasserstein distances,
+  is bounded by the square root of its fourth moment minus three, with
+  explicit constants. The project builds the finite-dimensional and
+  Hilbert-space Malliavin calculus behind the bound, including the Stein
+  weight and hypercontractivity.
+branch: probability theory
+entry_module: LeanPool.GaussianFourthMoment
+authors:
+  - Google DeepMind
+source:
+  title: Lectures on Gaussian approximations with Malliavin calculus
+  authors:
+    - Ivan Nourdin
+  arxiv: '1203.4147'
+  doi: 10.1007/978-3-319-00321-4_1
+  url: https://arxiv.org/abs/1203.4147
+  github_repo: google-deepmind/formal-papers
+  commit: 73c76b4ba5589d4214cc55baeacc7d3984d29c86
+  project_path: PaperLib/Probability/Malliavin/IsonormalChaos
+  notes: >-
+    The fourth moment theorem is due to Nualart and Peccati (Ann. Probab. 33,
+    2005, doi:10.1214/009117904000000621) and its quantitative form to Nourdin and
+    Peccati (Probab. Theory Related Fields 145, 2009,
+    doi:10.1007/s00440-008-0162-x). The source states the bound in total
+    variation, with an extra factor 2, for multiple Wiener integrals. The
+    formalized statements use the Kolmogorov and Wasserstein distances and define the
+    chaos as the closed span of Hermite polynomials. The modules are
+    ported from PaperLib release v4.36.0 (Apache-2.0), reduced to what the main
+    results use.
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  PaperLib is the AI-generated Lean library of Google DeepMind. The proofs over
+  the length limit were split into lemmas with an AI system for this import.
+main_declarations:
+  - ProbabilityTheory.abs_measureReal_le_sub_cdf_le_fourthMoment
+  - ProbabilityTheory.wassersteinEDist_one_isonormal_le_fourthMoment
+  - ProbabilityTheory.fourthMoment_steinWeight_variance_le
+  - ProbabilityTheory.three_le_integral_pow_four_of_mem_isonormalWienerChaos
+main_results:
+  - declaration: ProbabilityTheory.abs_measureReal_le_sub_cdf_le_fourthMoment
+    informal: >-
+      For F in the chaos of order q >= 1 with unit variance, the distribution
+      function of F differs from that of the standard normal law by at most
+      sqrt((q - 1) / (3 q) (E[F^4] - 3)) at every point.
+    source_ref: Theorem 5.4, for the Kolmogorov distance and without the factor 2.
+  - declaration: ProbabilityTheory.wassersteinEDist_one_isonormal_le_fourthMoment
+    informal: >-
+      Under the same hypotheses, the Wasserstein distance of order 1 to the
+      standard normal law is at most sqrt(2 / pi) times the same quantity.
+    source_ref: Theorem 5.4, for the Wasserstein distance.
+  - declaration: ProbabilityTheory.fourthMoment_steinWeight_variance_le
+    informal: >-
+      The fourth moment and the variance of the Stein weight are finite, and the
+      mean square distance of the Stein weight to 1 is at most
+      (q - 1) / (3 q) (E[F^4] - 3).
+    source_ref: Inequality (5.61) of Lemma 5.3, with unit variance.
+  - declaration: ProbabilityTheory.three_le_integral_pow_four_of_mem_isonormalWienerChaos
+    informal: >-
+      In a chaos of order q >= 2, an element with unit variance has fourth
+      moment at least 3.
+    source_ref: Consequence of Lemma 5.3.
+tags:
+  - fourth moment theorem
+  - wiener chaos
+  - malliavin calculus
+  - stein method
+msc:
+  - 60F05
+  - 60H07
+  - 60G15
