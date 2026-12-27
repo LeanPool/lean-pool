@@ -7,14 +7,17 @@ module
 
 public import LeanPool.DBonacciShifts.Precise
 public import LeanPool.DBonacciShifts.ProbeCount
+public import LeanPool.DBonacciShifts.SmallExact
+public import LeanPool.DBonacciShifts.Weight
 meta import LeanPoolLinters.Challenge
 
 /-!
 # State bounds and suffix tests for shifted d-bonacci words
 
 The first seven statements cover machines on padded and positive canonical inputs.
-Four statements describe legal suffixes that separate phases. The last two concern
-distinguishing prefixes with the same number of trailing ones.
+Four statements describe legal suffixes that separate phases. Two concern prefixes
+with the same number of trailing ones. The final four give minima at shifts one and
+two and lower bounds at shifts one below a positional weight.
 -/
 
 challenge_pair
@@ -122,4 +125,28 @@ public theorem problem_precise :
         phase 0 p = phase 0 q ∧ u.length = j ∧
         legal d 0 (p ++ u) = true ∧ legal d 0 (q ++ u) = true ∧
         shiftedBy d s (p ++ u) ≠ shiftedBy d s (q ++ u)) :=
+  sorry
+
+public theorem problem_exact_one :
+    ∀ (d : ℕ) (_hd : 2 ≤ d),
+    IsLeast (Dyadic.full d 1) (2 * d - 1) ∧ IsLeast (Dyadic.positive d 1) (2 * d - 1) :=
+  sorry
+
+public theorem problem_exact_two :
+    ∀ (d : ℕ) (_hd : 2 ≤ d),
+    IsLeast (Dyadic.full d 2) (3 * d - 2) ∧ IsLeast (Dyadic.positive d 2) (3 * d - 2) :=
+  sorry
+
+public theorem problem_weight_bound :
+    ∀ (d m : ℕ) (_hd : 2 ≤ d) (_hm : 1 ≤ m) (n : ℕ) (a : Machine n)
+      (_ok : ∀ v, legal d 0 (true :: v) = true →
+        observe a (true :: v) = shiftedBy d (weight d m - 1) (true :: v)),
+    d + (d - 1) * m ≤ n :=
+  sorry
+
+public theorem problem_tribonacci_weight_bound :
+    ∀ (m : ℕ) (_hm : 1 ≤ m) (n : ℕ) (a : Machine n)
+      (_ok : ∀ v, legal 3 0 (true :: v) = true →
+        observe a (true :: v) = shiftedBy 3 (weight 3 m - 1) (true :: v)),
+    2 * m + 3 ≤ n :=
   sorry

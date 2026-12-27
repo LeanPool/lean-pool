@@ -8,6 +8,9 @@ summary: A partial machine reads digits most significant first and outputs the d
   identify the number of trailing ones. There is one such test for s < 2^(d − 1) and exactly two otherwise.
   We determine the minimum test length. For s > 0 the longest suffix that distinguishes some two legal
   prefixes with the same trailing count has length j given by c(j) < s ≤ c(j + 1).
+  Both domains have minima 2d − 1 and 3d − 2 at shifts 1 and 2, respectively.
+  For m ≥ 1 let U_m be the length of the m-th substitution iterate on 0.
+  At shift U_m − 1 the positive domain requires at least d + (d − 1)m live states.
 branch: automata theory
 entry_module: LeanPool.DBonacciShifts
 authors:
@@ -40,6 +43,10 @@ main_declarations:
 - Multinacci.Probes.width
 - Multinacci.Late.cutoff
 - Multinacci.Late.precise
+- Multinacci.Dyadic.exact_one
+- Multinacci.Dyadic.exact_two
+- Multinacci.CanonicalPoint.weight_bound
+- Multinacci.CanonicalPoint.tribonacci_weight_bound
 main_results:
 - declaration: Multinacci.logarithmic
   informal: For d ≥ 2 and 2^k ≤ s, a partial machine correct on all legal words and undefined on all
@@ -99,6 +106,21 @@ main_results:
     shifted outputs, including the undefined case. At length j some such pair gives different
     outputs with both extensions legal. This distinguishing suffix can be empty.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/a2ecd828cee1056b0a303c5a78b7cdd9d0d0f26b/results/late/Precise.lean#L6
+- declaration: Multinacci.Dyadic.exact_one
+  informal: For d ≥ 2 and shift 1, the minimum number of live states is 2d − 1 on each input domain.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2fccc19a4596fc4ec72d0cefc23daa53bcc01ca3/results/shift-checkpoints/SmallExact.lean#L26
+- declaration: Multinacci.Dyadic.exact_two
+  informal: For d ≥ 2 and shift 2, the minimum number of live states is 3d − 2 on each input domain.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2fccc19a4596fc4ec72d0cefc23daa53bcc01ca3/results/shift-checkpoints/SmallExact.lean#L32
+- declaration: Multinacci.CanonicalPoint.weight_bound
+  informal: For d ≥ 2 and m ≥ 1 let U_m be the length of the m-th iterate of the substitution on 0.
+    At shift U_m − 1, correctness on legal words starting with one requires at least d + (d − 1)m live
+    states.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2fccc19a4596fc4ec72d0cefc23daa53bcc01ca3/results/shift-checkpoints/Weight.lean#L25
+- declaration: Multinacci.CanonicalPoint.tribonacci_weight_bound
+  informal: For d = 3 and m ≥ 1 the preceding bound at shift U_m − 1 gives at least 2m + 3 live states
+    on positive canonical inputs.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2fccc19a4596fc4ec72d0cefc23daa53bcc01ca3/results/shift-checkpoints/Weight.lean#L37
 tags:
 - automata-theory
 - state-complexity
