@@ -6,9 +6,14 @@ Authors: Joseph Bolle, Kai
 
 module
 
-public import LeanPool.DesiSigmaDensity.Falsification
+public import Mathlib.Basic.ExistsUnique
+public import LeanPool.DesiSigmaDensity.Evolution
+
+import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
@@ -51,8 +56,9 @@ phase advances, at the declared rate.
 
 Source roles, kept distinct. DESI Collaboration DR2 BAO
 measurements (arXiv:2503.14738, arXiv:2503.14739) provide BAO
-background. Bolle Appendix D.2.2 and D.3.3 give the chosen span and
-illustrative timing inputs. The formal phase clock takes the
+background. Bolle's Appendix D.2.2 lists the observations. The
+lookback endpoints 5.28 and 10.99 Gyr come from Appendix D.2.3,
+and Appendix D.3.3 supplies the illustrative fit. The formal phase clock takes the
 difference of reciprocal rounded periods, while the appendix also
 reports rounded angular frequencies. Planck Collaboration 2018 results
 VI (Astron. Astrophys. 641, A6 (2020), arXiv:1807.06209) supplied
@@ -486,6 +492,75 @@ theorem iterState_width_tracking_error (s : State) (n : Nat) :
   have initial := targetWidth_sub_equilibrium s.density
   simp only [couplingSlope, criticalDensity] at width target initial ⊢
   linear_combination width - target + powRat (3 / 4) n * initial
+
+/-- From an initial width error opposite to the density offset, there is a unique
+first step at which the width reaches or crosses the moving target. The product
+of the width error and the initial density offset is nonnegative exactly from
+that step onward, and strictly positive after it. -/
+theorem moving_target_unique_first_crossing (s : State)
+    (initial : widthTrackingError s * (s.density - criticalDensity) < 0) :
+    ∃! first : Nat, 0 < first ∧
+      (∀ n : Nat, 0 ≤ widthTrackingError (iterState n s) *
+        (s.density - criticalDensity) ↔ first ≤ n) ∧
+      (∀ n : Nat, first < n → 0 < widthTrackingError (iterState n s) *
+        (s.density - criticalDensity)) := by
+  let gap := s.density - criticalDensity
+  let coefficient := couplingSlope * gap ^ 2
+  let scaled (n : Nat) :=
+    widthTrackingError s * gap + coefficient * ((7 / 6 : Rat) ^ n - 1)
+  have gap_nonzero : gap ≠ 0 := by
+    intro h
+    have error : widthTrackingError s * gap < 0 := initial
+    rw [h, mul_zero] at error
+    exact (lt_irrefl 0) error
+  have coefficient_pos : 0 < coefficient :=
+    mul_pos couplingSlope_pos (sq_pos_of_ne_zero gap_nonzero)
+  have exact_error (n : Nat) :
+      widthTrackingError (iterState n s) * gap = (3 / 4 : Rat) ^ n * scaled n := by
+    have rates : (7 / 8 : Rat) ^ n = (3 / 4 : Rat) ^ n * (7 / 6 : Rat) ^ n := by
+      rw [← mul_pow]
+      norm_num
+    rw [iterState_width_tracking_error]
+    simp only [powRat_eq_pow, rates, scaled, coefficient, gap, couplingSlope]
+    ring
+  have error_sign (n : Nat) :
+      0 ≤ widthTrackingError (iterState n s) * gap ↔ 0 ≤ scaled n := by
+    rw [exact_error]
+    exact mul_nonneg_iff_of_pos_left (by positivity)
+  have increasing : StrictMono scaled := by
+    intro first second ordered
+    have powers := pow_lt_pow_right₀ (show (1 : Rat) < 7 / 6 by norm_num) ordered
+    exact add_lt_add_of_le_of_lt le_rfl
+      (mul_lt_mul_of_pos_left (sub_lt_sub_right powers 1) coefficient_pos)
+  have eventually : ∃ n, 0 ≤ scaled n := by
+    obtain ⟨n, large⟩ := pow_unbounded_of_one_lt
+      (1 - widthTrackingError s * gap / coefficient) (show (1 : Rat) < 7 / 6 by norm_num)
+    have bound : -(widthTrackingError s * gap) / coefficient < (7 / 6 : Rat) ^ n - 1 := by
+      rw [neg_div]
+      linarith only [large]
+    exact ⟨n, by
+      have cross := (div_lt_iff₀ coefficient_pos).mp bound
+      rw [mul_comm] at cross
+      dsimp [scaled]
+      linarith only [cross]⟩
+  have initially : scaled 0 < 0 := by simpa [scaled, gap] using initial
+  have first_pos : 0 < Nat.find eventually := by
+    apply Nat.pos_of_ne_zero
+    intro first_zero
+    have first_nonneg := Nat.find_spec eventually
+    rw [first_zero] at first_nonneg
+    exact (not_le.mpr initially) first_nonneg
+  refine ⟨Nat.find eventually, ⟨first_pos, ?_, ?_⟩, ?_⟩
+  · intro n
+    rw [error_sign]
+    exact ⟨Nat.find_min' eventually, fun hn =>
+      (Nat.find_spec eventually).trans (increasing.monotone hn)⟩
+  · intro n later
+    rw [exact_error]
+    exact mul_pos (by positivity) ((Nat.find_spec eventually).trans_lt (increasing later))
+  · intro other h
+    exact le_antisymm ((h.2.1 _).mp ((error_sign _).mpr (Nat.find_spec eventually)))
+      (Nat.find_min' eventually ((error_sign _).mp ((h.2.1 _).mpr le_rfl)))
 
 /-- Starting at density zero, one can hit the new target from a different width
 or cross it in one step. Both starting widths lie in the stated width box. -/

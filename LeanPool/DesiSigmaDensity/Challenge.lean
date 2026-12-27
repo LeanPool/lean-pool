@@ -29,6 +29,16 @@ public theorem iterState_width_tracking_error_challenge :
       powRat (7 / 8) n * (widthCand * tangentRatio * (s.density - criticalDensity)) :=
   sorry
 
+public theorem moving_target_unique_first_crossing_challenge :
+    ∀ (s : State),
+      widthTrackingError s * (s.density - criticalDensity) < 0 →
+      ∃! first : Nat, 0 < first ∧
+        (∀ n : Nat, 0 ≤ widthTrackingError (iterState n s) *
+          (s.density - criticalDensity) ↔ first ≤ n) ∧
+        (∀ n : Nat, first < n → 0 < widthTrackingError (iterState n s) *
+          (s.density - criticalDensity)) :=
+  sorry
+
 public theorem moving_target_hit_and_cross_challenge :
     (∃ s : State, s.density = 0 ∧ InInterval 0 1 s.width ∧
       0 < widthTrackingError s ∧ widthTrackingError (evolve s) = 0) ∧

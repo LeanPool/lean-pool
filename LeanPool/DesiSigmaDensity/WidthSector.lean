@@ -55,7 +55,7 @@ theorem sectorOf_sub {d : Rat} (h : d < 1) : sectorOf d = Sector.sub := by
   unfold sectorOf criticalDensity; grind
 
 /-- Critical classification. -/
-theorem sectorOf_crit  : sectorOf 1 = Sector.crit := by
+theorem sectorOf_crit : sectorOf 1 = Sector.crit := by
   unfold sectorOf criticalDensity; grind
 
 /-- Supercritical classification. -/
@@ -117,11 +117,11 @@ theorem targetWidth_sector_bounds_attained {d : Rat} (h0 : 0 ≤ d) (h2 : d ≤ 
     unfold targetWidth widthCand tangentRatio <;> grind
 
 /-- Width target at critical density. -/
-theorem targetWidth_critical_value  : targetWidth 1 = 719 / 1000 * (373 / 361) := by
+theorem targetWidth_critical_value : targetWidth 1 = 719 / 1000 * (373 / 361) := by
   unfold targetWidth widthCand tangentRatio; grind
 
 /-- Target swing across the whole density box. -/
-theorem targetWidth_gap  : targetWidth 2 - targetWidth 0 = 719 / 1000 * (24 / 361) := by
+theorem targetWidth_gap : targetWidth 2 - targetWidth 0 = 719 / 1000 * (24 / 361) := by
   unfold targetWidth widthCand tangentRatio; grind
 
 /-- Exact target slope in density. -/
@@ -134,7 +134,7 @@ theorem widthStep_target_mono_density {d e w : Rat} (h : d ≤ e) :
     widthStep (targetWidth d) w ≤ widthStep (targetWidth e) w := by
   exact widthStep_mono_t (targetWidth_mono h)
 
-/-- MAIN: sector share bounds, endpoints attained. -/
+/-- Bounds on both shares, with both sector A endpoints and the upper sector B endpoint. -/
 theorem sector_share_bounds_attained {x : Rat} (h0 : 0 ≤ x) (h2 : x ≤ 2) :
     0 ≤ sectorShareA x ∧ sectorShareA x ≤ 511 / 500 ∧
     sectorShareA 2 = 511 / 500 ∧ sectorShareA 0 = 0 ∧
@@ -145,7 +145,7 @@ theorem sector_share_bounds_attained {x : Rat} (h0 : 0 ≤ x) (h2 : x ≤ 2) :
   refine ⟨?_, ?_, by grind, by grind, ?_, ?_, by grind⟩ <;> grind
 
 /-- Sector shares at critical density. -/
-theorem sector_share_sum_critical  : sectorShareA 1 + sectorShareB 1 =
+theorem sector_share_sum_critical : sectorShareA 1 + sectorShareB 1 =
     511 / 1000 + 21 / 200000000 := by
   unfold sectorShareA sectorShareB; grind
 
@@ -180,11 +180,11 @@ theorem sigma_not_derived_fence : sigmaTangentScaled ≠ sigmaCandScaled ∧
     exact (width_no_finite_attainment hw n).1
 
 /-- Sigma candidates differ by over three scaled units. -/
-theorem sigma_candidates_distinct  : sigmaCandScaled - sigmaTangentScaled = 3241 / 1000 := by
+theorem sigma_candidates_distinct : sigmaCandScaled - sigmaTangentScaled = 3241 / 1000 := by
   unfold sigmaCandScaled sigmaTangentScaled; grind
 
 /-- Target at zero density is the declared candidate width itself. -/
-theorem width_target_sigma_scale  : targetWidth 0 = widthCand := by
+theorem width_target_sigma_scale : targetWidth 0 = widthCand := by
   unfold targetWidth; grind
 
 /-- One coupled step preserves the sector. -/
@@ -231,43 +231,43 @@ theorem density_error_sign_preserved_super {d : Rat} (h : 1 < d) (n : Nat) :
 /-! ## Sector and sigma comparisons -/
 
 /-- Zero density is subcritical. -/
-theorem sectorOf_zero  : sectorOf 0 = Sector.sub := by
+theorem sectorOf_zero : sectorOf 0 = Sector.sub := by
   unfold sectorOf criticalDensity; grind
 
 /-- Double critical density is supercritical. -/
-theorem sectorOf_two  : sectorOf 2 = Sector.super := by
+theorem sectorOf_two : sectorOf 2 = Sector.super := by
   unfold sectorOf criticalDensity; grind
 
 /-- Half critical is subcritical. -/
-theorem sectorOf_half  : sectorOf (1 / 2) = Sector.sub := by
+theorem sectorOf_half : sectorOf (1 / 2) = Sector.sub := by
   unfold sectorOf criticalDensity; grind
 
 /-- Target at half critical density. -/
-theorem targetWidth_half  : targetWidth (1 / 2) = 719 / 1000 * (367 / 361) := by
+theorem targetWidth_half : targetWidth (1 / 2) = 719 / 1000 * (367 / 361) := by
   unfold targetWidth widthCand tangentRatio; grind
 
 /-- Target at one and a half critical. -/
-theorem targetWidth_three_half  : targetWidth (3 / 2) = 719 / 1000 * (379 / 361) := by
+theorem targetWidth_three_half : targetWidth (3 / 2) = 719 / 1000 * (379 / 361) := by
   unfold targetWidth widthCand tangentRatio; grind
 
 /-- Scaled sigma candidate exceeds candidate width numerically; units differ, recorded only. -/
-theorem sigma_cand_gt_width  : widthCand < sigmaCandScaled := by
+theorem sigma_cand_gt_width : widthCand < sigmaCandScaled := by
   unfold widthCand sigmaCandScaled; grind
 
 /-- First share at double critical. -/
-theorem sectorShareA_two  : sectorShareA 2 = 511 / 500 := by
+theorem sectorShareA_two : sectorShareA 2 = 511 / 500 := by
   unfold sectorShareA; grind
 
 /-- Second share at zero density. -/
-theorem sectorShareB_zero  : sectorShareB 0 = 1 / 10000000 := by
+theorem sectorShareB_zero : sectorShareB 0 = 1 / 10000000 := by
   unfold sectorShareB; grind
 
 /-- First share at half critical. -/
-theorem sectorShareA_half  : sectorShareA (1 / 2) = 511 / 2000 := by
+theorem sectorShareA_half : sectorShareA (1 / 2) = 511 / 2000 := by
   unfold sectorShareA; grind
 
 /-- Tangent ratio under four percent. -/
-theorem tangent_small  : tangentRatio < 1 / 25 := by
+theorem tangent_small : tangentRatio < 1 / 25 := by
   unfold tangentRatio; grind
 
 /-- Width target strictly increases with density. -/

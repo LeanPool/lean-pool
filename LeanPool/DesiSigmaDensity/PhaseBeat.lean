@@ -13,7 +13,7 @@ public import LeanPool.DesiSigmaDensity.Evolution
 
 The two periods of Bolle's illustrative fit give the reciprocal-period
 beat `8757 / 380` Gyr. The paper's separate angular-frequency calculation
-gives the rounded `22.9` Gyr value. Appendix D.2.2 records the selected
+gives the rounded `22.9` Gyr value. Appendix D.2.3 records the selected
 lookback endpoints 5.28 and 10.99 Gyr. Appendix D.3.3 gives the fit inputs.
 
 The clock advances by `380 / 8757` cycles in each one-Gyr step,
@@ -127,7 +127,8 @@ theorem phaseAfter_zero (p : Rat) : phaseAfter 0 p = p := by
   unfold phaseAfter; rw [iterRat_zero]
 
 /-- Phase step recursion. -/
-theorem phaseAfter_succ (n : Nat) (p : Rat) : phaseAfter (n + 1) p = phaseStep (phaseAfter n p) := by
+theorem phaseAfter_succ (n :
+    Nat) (p : Rat) : phaseAfter (n + 1) p = phaseStep (phaseAfter n p) := by
   unfold phaseAfter; rw [iterRat_succ]
 
 /-- Phase order preserved. -/
@@ -139,19 +140,19 @@ theorem phaseAfter_strict (p : Rat) (n : Nat) : phaseAfter n p < phaseAfter (n +
   unfold phaseAfter; exact phase_iterate_strict_mono p n
 
 /-- Phase advance across the data span, exact. -/
-theorem phase_span_advance  : dataSpan * phaseRateOf period1 period2 = 571 * 380 / (100 * 8757) := by
+theorem phase_span_advance : dataSpan * phaseRateOf period1 period2 = 571 * 380 / (100 * 8757) := by
   unfold dataSpan phaseRateOf period1 period2; grind
 
 /-- Less than a quarter beat cycle across the whole span. -/
-theorem phase_span_lt_quarter  : dataSpan * phaseRateOf period1 period2 < 1 / 4 := by
+theorem phase_span_lt_quarter : dataSpan * phaseRateOf period1 period2 < 1 / 4 := by
   unfold dataSpan phaseRateOf period1 period2; grind
 
 /-- Span under half the shorter declared period. -/
-theorem span_lt_half_short  : dataSpan < period2 / 2 := by
+theorem span_lt_half_short : dataSpan < period2 / 2 := by
   unfold dataSpan period2; grind
 
 /-- Span under a quarter of the longer declared period. -/
-theorem span_lt_quarter_long  : dataSpan < period1 / 4 := by
+theorem span_lt_quarter_long : dataSpan < period1 / 4 := by
   unfold dataSpan period1; grind
 
 /-- Rounding box for the beat contains the stated 22.9 but not as the rounded value. -/
@@ -232,27 +233,29 @@ theorem factor_phase_window {s1 s2 : Rat} (h1 : absRat s1 ≤ 1) (h2 : absRat s2
   grind
 
 /-- First frequency-period product brackets 2 pi scale, recorded only. -/
-theorem omega_period_product1  : 6 < omega1 * period1 ∧ omega1 * period1 < 7 := by
+theorem omega_period_product1 : 6 < omega1 * period1 ∧ omega1 * period1 < 7 := by
   unfold omega1 period1; constructor <;> grind
 
 /-- Second frequency-period product brackets 2 pi scale, recorded only. -/
-theorem omega_period_product2  : 6 < omega2 * period2 ∧ omega2 * period2 < 7 := by
+theorem omega_period_product2 : 6 < omega2 * period2 ∧ omega2 * period2 < 7 := by
   unfold omega2 period2; constructor <;> grind
 
 /-- Declared period ratio, exact. -/
-theorem period_ratio  : period1 / period2 = 139 / 63 := by
+theorem period_ratio : period1 / period2 = 139 / 63 := by
   unfold period1 period2; grind
 
 /-- Beat is over four data spans long. -/
-theorem beat_over_span  : 4 < beatPeriod period1 period2 / dataSpan := by
+theorem beat_over_span : 4 < beatPeriod period1 period2 / dataSpan := by
   unfold beatPeriod period1 period2 dataSpan; grind
 
 /-- Quarter cycle bracketed between steps 5 and 6. -/
-theorem phase_steps_to_quarter (p : Rat) : phaseAfter 5 p < p + 1 / 4 ∧ p + 1 / 4 ≤ phaseAfter 6 p := by
+theorem phase_steps_to_quarter (p :
+    Rat) : phaseAfter 5 p < p + 1 / 4 ∧ p + 1 / 4 ≤ phaseAfter 6 p := by
   constructor <;> rw [phaseAfter_closed] <;> grind
 
 /-- Half cycle bracketed between steps 11 and 12. -/
-theorem phase_steps_to_half (p : Rat) : phaseAfter 11 p < p + 1 / 2 ∧ p + 1 / 2 ≤ phaseAfter 12 p := by
+theorem phase_steps_to_half (p :
+    Rat) : phaseAfter 11 p < p + 1 / 2 ∧ p + 1 / 2 ≤ phaseAfter 12 p := by
   constructor <;> rw [phaseAfter_closed] <;> grind
 
 /-- Coupled evolution phase equals the phase-only evolution. -/
@@ -266,43 +269,44 @@ theorem evolve_phase_after (s : State) (n : Nat) :
 /-! ## Timing comparisons -/
 
 /-- Beat lies between the declared periods at the stated values. -/
-theorem beat_between_periods  : period2 < beatPeriod period1 period2 ∧ beatPeriod period1 period2 < period1 := by
+theorem beat_between_periods :
+    period2 < beatPeriod period1 period2 ∧ beatPeriod period1 period2 < period1 := by
   unfold beatPeriod period1 period2; grind
 
 /-- Beat over twenty Gyr. -/
-theorem beat_gt_twenty  : 20 < beatPeriod period1 period2 := by
+theorem beat_gt_twenty : 20 < beatPeriod period1 period2 := by
   unfold beatPeriod period1 period2; grind
 
 /-- Beat under twenty-four Gyr. -/
-theorem beat_lt_twentyfour  : beatPeriod period1 period2 < 24 := by
+theorem beat_lt_twentyfour : beatPeriod period1 period2 < 24 := by
   unfold beatPeriod period1 period2; grind
 
 /-- Reciprocal phase rate is the beat. -/
-theorem phase_rate_reciprocal  : 1 / phaseRateOf period1 period2 = 8757 / 380 := by
+theorem phase_rate_reciprocal : 1 / phaseRateOf period1 period2 = 8757 / 380 := by
   unfold phaseRateOf period1 period2; grind
 
 /-- Span is under half the short period as a fraction. -/
-theorem span_fraction_short  : dataSpan / period2 < 1 / 2 := by
+theorem span_fraction_short : dataSpan / period2 < 1 / 2 := by
   unfold period2 dataSpan; grind
 
 /-- Span is under a quarter of the long period as a fraction. -/
-theorem span_fraction_long  : dataSpan / period1 < 1 / 4 := by
+theorem span_fraction_long : dataSpan / period1 < 1 / 4 := by
   unfold period1 dataSpan; grind
 
 /-- Total modulation under nine percent. -/
-theorem amp_total_percent  : amp1 + amp2 < 9 / 100 := by
+theorem amp_total_percent : amp1 + amp2 < 9 / 100 := by
   unfold amp1 amp2; grind
 
 /-- Declared period sum. -/
-theorem period_sum  : period1 + period2 = 404 / 10 := by
+theorem period_sum : period1 + period2 = 404 / 10 := by
   unfold period1 period2; grind
 
 /-- Declared period product. -/
-theorem period_product  : period1 * period2 = 35028 / 100 := by
+theorem period_product : period1 * period2 = 35028 / 100 := by
   unfold period1 period2; grind
 
 /-- Declared frequency sum. -/
-theorem omega_sum  : omega1 + omega2 = 7258 / 10000 := by
+theorem omega_sum : omega1 + omega2 = 7258 / 10000 := by
   unfold omega1 omega2; grind
 
 /-- Phase after a hundred steps. -/

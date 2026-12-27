@@ -3,10 +3,14 @@ title: Exact moving-target width relaxation and a separate rational phase clock
 summary: In the prescribed rational model, density relaxes toward one at rate 7/8 and width relaxes
   toward the current density-dependent target. The width error relative to the moving target is an
   exact sum of the 3/4 width mode and the 7/8 density mode. Explicit starts at density zero hit or
-  cross the new target in one step. No-overshoot, exact same-target contraction, and finite-time
+  cross the new target in one step. If the initial width error is opposite the initial density
+  offset, there is a unique first step at which the width reaches or crosses the moving target,
+  and it stays strictly on the new side after that step. No-overshoot, exact same-target contraction,
+  and finite-time
   non-attainment for width refer to the fixed-target scalar subsystem. The independent phase clock
-  uses the reciprocals of Bolle's illustrative rounded periods, and the amplitude bounds use free
-  sine inputs. The periods, width scale, tangent coefficient, and sector shares are supplied parameters.
+  uses Bolle's illustrative rounded periods from Appendix D.3.3. The 5.28 and 10.99 Gyr lookback
+  endpoints are from the table in Appendix D.2.3. Appendix D.2.2 lists the observations. The
+  amplitude bounds use free sine inputs. The periods, width scale, tangent coefficient, and sector shares are supplied parameters.
   The coupled density and width coordinates have a unique equilibrium, and the phase advances there
   at the declared rate. The fixed parameters yield exact predictions for a given initial state and
   step count.
@@ -31,6 +35,7 @@ provenance_evidence: Joseph Bolle confirmed that Kai, an AI assistant, wrote mos
   Bolle directed the research, designed the model, and reviewed the work.
 main_declarations:
 - LeanPool.DesiSigmaDensity.iterState_width_tracking_error
+- LeanPool.DesiSigmaDensity.moving_target_unique_first_crossing
 - LeanPool.DesiSigmaDensity.moving_target_hit_and_cross
 - LeanPool.DesiSigmaDensity.declared_factor_bounds_attained
 - LeanPool.DesiSigmaDensity.width_iterate_error_closed_form
@@ -54,6 +59,10 @@ main_results:
 - declaration: LeanPool.DesiSigmaDensity.iterState_width_tracking_error
   informal: For the coupled update, the error against the current width target is the exact sum of
     the decaying 3/4 width mode and the decaying 7/8 density mode.
+- declaration: LeanPool.DesiSigmaDensity.moving_target_unique_first_crossing
+  informal: If the initial width error and density offset have opposite signs, the product of that
+    fixed density offset with the current width error is nonnegative exactly from a unique positive
+    step onward, and strictly positive after that step.
 - declaration: LeanPool.DesiSigmaDensity.moving_target_hit_and_cross
   informal: Two explicit starts at zero density and admissible widths above their old target respectively
     hit and cross the new target in one step.
@@ -73,7 +82,7 @@ main_results:
     by (3/4)^n after n steps.
 - declaration: LeanPool.DesiSigmaDensity.evolve_invariant_interval_attained
   informal: The coupled specified evolution keeps density in [0,2] and width in [0,1] for all steps,
-    and the one-step width bounds at the box corners are attained by the corner starts themselves.
+    and the theorem computes the one-step width at each of the two specified box corners.
 - declaration: LeanPool.DesiSigmaDensity.beat_phase_timing_mesh
   informal: The reciprocal difference of Bolle's rounded periods gives 380/8757 cycles per Gyr and
     period 8757/380 Gyr. The latter exceeds the manuscript's rounded angular-frequency period 22.9
@@ -92,8 +101,8 @@ main_results:
     at the endpoints, and stays below one: the density coupling cannot push the target out of the
     width box.'
 - declaration: LeanPool.DesiSigmaDensity.sector_share_bounds_attained
-  informal: 'Both shares attain their stated bounds on the density interval [0, 2]. For density at
-    least one, the second share is less than one thousandth of the first.'
+  informal: 'Both sector shares are bounded on the density interval [0, 2]. The theorem computes
+    both endpoints for sector A and the upper endpoint for sector B.'
 - declaration: LeanPool.DesiSigmaDensity.sigma_not_derived_fence
   informal: The scalar width update accepts any positive fixed target. Each proposed sigma is a
     fixed point when chosen as that update's target.
@@ -105,8 +114,8 @@ main_results:
     [w, t]. An observation outside that interval excludes that fixed-target trajectory.
 - declaration: LeanPool.DesiSigmaDensity.desi_sigma_density_capstone
   informal: Combines the rounded-period beat calculation, span inequality, distinct sigma candidates,
-    density-sector preservation, fixed-target width non-attainment, free-sine factor bound, and exact
-    phase clock attainment.
+    density-sector preservation, and fixed-target width non-attainment. The readout equals 1.0858
+    at the sine pair (1, 1), and the phase reaches 380 cycles after 8757 steps from phase zero.
 - declaration: LeanPool.DesiSigmaDensity.coupled_moving_target_closed_form
   informal: 'Coupled mechanism solved exactly with its moving target: phase, density, and width after
     n steps in closed form, the width carrying (3/4)^n memory plus density forcing in (7/8)^n minus

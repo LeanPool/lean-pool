@@ -5,7 +5,9 @@ project:
   description: In the prescribed rational model, density relaxes toward one at rate 7/8 and width
     relaxes toward the current density-dependent target. The width error relative to the moving target
     is an exact sum of the 3/4 width mode and the 7/8 density mode. Explicit starts at density zero
-    hit or cross the new target in one step. No-overshoot, exact same-target contraction, and finite-time
+    hit or cross the new target in one step. Starting with an error opposite the initial density
+    offset gives a unique first step reaching or crossing the moving target, followed by strict
+    separation on the new side. No-overshoot, exact same-target contraction, and finite-time
     non-attainment for width refer to the fixed-target scalar subsystem. The independent phase clock
     uses the reciprocals of Bolle's illustrative rounded periods, and the amplitude bounds use free
     sine inputs. The periods, width scale, tangent coefficient, and sector shares are supplied parameters.
@@ -36,10 +38,10 @@ sources:
   type: preprint
   relationship: background
   license: CC BY 4.0
-  location: Appendix D.2.2, PDF pp. 156–157, and D.3.3, PDF pp. 158–159.
-  note: The first section lists the eight observations and rounded lookback endpoints. The second
-    gives the illustrative periods, amplitudes and angular frequencies. Lean computes a separate
-    beat from the rounded periods.
+  location: Appendix D.2.2 (PDF p. 156), D.2.3 (PDF pp. 156–157), and D.3.3 (PDF pp. 158–159).
+  note: Appendix D.2.2 lists the eight observations. The 5.28 and 10.99 Gyr lookback endpoints
+    are from the cosmic-time table in D.2.3. Appendix D.3.3 gives the illustrative periods,
+    amplitudes, and angular frequencies. The formalized clock uses the rounded periods.
 - title: 'DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints'
   authors:
   - DESI Collaboration
@@ -79,7 +81,9 @@ status:
   scope: In the prescribed rational model, density relaxes toward one at rate 7/8 and width relaxes
     toward the current density-dependent target. The width error relative to the moving target is
     an exact sum of the 3/4 width mode and the 7/8 density mode. Explicit starts at density zero
-    hit or cross the new target in one step. No-overshoot, exact same-target contraction, and finite-time
+    hit or cross the new target in one step. Starting with an error opposite the initial density
+    offset gives a unique first step reaching or crossing the moving target, followed by strict
+    separation on the new side. No-overshoot, exact same-target contraction, and finite-time
     non-attainment for width refer to the fixed-target scalar subsystem. The independent phase clock
     uses the reciprocals of Bolle's illustrative rounded periods, and the amplitude bounds use free
     sine inputs. The periods, width scale, tangent coefficient, and sector shares are supplied parameters.
@@ -94,6 +98,13 @@ status:
   - Classical.choice
   main_results:
   - declaration: LeanPool.DesiSigmaDensity.iterState_width_tracking_error
+    file: LeanPool/DesiSigmaDensity/Coupled.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - propext
+    - Quot.sound
+  - declaration: LeanPool.DesiSigmaDensity.moving_target_unique_first_crossing
     file: LeanPool/DesiSigmaDensity/Coupled.lean
     sorry_count: 0
     axioms:

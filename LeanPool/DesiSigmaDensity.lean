@@ -20,6 +20,7 @@ Source: url:https://github.com/malahydeal/lean-pool/tree/d35062bedd16289789d7651
 Authors: Joseph Bolle, Kai
 Status: verified
 Main declarations: `LeanPool.DesiSigmaDensity.iterState_width_tracking_error`,
+  `LeanPool.DesiSigmaDensity.moving_target_unique_first_crossing`,
   `LeanPool.DesiSigmaDensity.moving_target_hit_and_cross`,
   `LeanPool.DesiSigmaDensity.declared_factor_bounds_attained`,
   `LeanPool.DesiSigmaDensity.width_iterate_error_closed_form`,
@@ -41,4 +42,11 @@ Main declarations: `LeanPool.DesiSigmaDensity.iterState_width_tracking_error`,
   `LeanPool.DesiSigmaDensity.coupled_fixed_point_characterization`
 Tags: mathematical-physics, cosmology, dynamical-systems
 MSC: 85A40, 37N10
+-/
+/-!
+## Timing sources
+
+The 5.28 and 10.99 Gyr lookback endpoints come from Bolle's cosmic-time
+table in Appendix D.2.3. Appendix D.2.2 lists the DESI-based observations,
+and Appendix D.3.3 supplies the illustrative timing fit.
 -/

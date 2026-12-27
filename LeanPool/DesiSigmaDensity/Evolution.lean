@@ -6,6 +6,9 @@ Authors: Joseph Bolle, Kai
 
 module
 
+import Mathlib.Algebra.Group.Basic
+import Mathlib.Data.Rat.Defs
+
 public import LeanPool.DesiSigmaDensity.Basic
 
 /-!
@@ -17,7 +20,7 @@ advances by a fixed increment and does not enter either relaxation.
 
 The scalar width results here hold for a fixed target. The coupled box
 invariance allows the target to move. The current-target tracking formula
-and its finite-step examples are in `CoupledWidth`.
+and its crossing results are in `Coupled`.
 -/
 
 namespace LeanPool
@@ -115,15 +118,18 @@ theorem widthStep_between {t w : Rat} (h : w ≤ t) : w ≤ widthStep t w ∧ wi
   constructor <;> simp only [widthStep, relaxWidth] <;> grind
 
 /-- Width step from above: moves down, never overshoots. -/
-theorem widthStep_between_above {t w : Rat} (h : t ≤ w) : t ≤ widthStep t w ∧ widthStep t w ≤ w := by
+theorem widthStep_between_above {t w :
+    Rat} (h : t ≤ w) : t ≤ widthStep t w ∧ widthStep t w ≤ w := by
   constructor <;> simp only [widthStep, relaxWidth] <;> grind
 
 /-- Density step from below never overshoots critical. -/
-theorem densityStep_between {c d : Rat} (h : d ≤ c) : d ≤ densityStep c d ∧ densityStep c d ≤ c := by
+theorem densityStep_between {c d :
+    Rat} (h : d ≤ c) : d ≤ densityStep c d ∧ densityStep c d ≤ c := by
   constructor <;> simp only [densityStep, relaxDensity] <;> grind
 
 /-- Density step from above never overshoots critical. -/
-theorem densityStep_between_above {c d : Rat} (h : c ≤ d) : c ≤ densityStep c d ∧ densityStep c d ≤ d := by
+theorem densityStep_between_above {c d :
+    Rat} (h : c ≤ d) : c ≤ densityStep c d ∧ densityStep c d ≤ d := by
   constructor <;> simp only [densityStep, relaxDensity] <;> grind
 
 /-- Width step monotone in current width. -/
@@ -176,23 +182,30 @@ theorem phaseStep_gt (p : Rat) : p < phaseStep p := by
 theorem phaseStep_add (p q : Rat) : phaseStep (p + q) = phaseStep p + q := by
   unfold phaseStep; grind
 
+private theorem iterRat_eq_iterate (f : Rat → Rat) (n : Nat) (x : Rat) :
+    iterRat f n x = f^[n] x := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [iterRat_succ, Function.iterate_succ_apply', ih]
+
+private theorem affine_error_iterate (f : Rat → Rat) (a t x : Rat) (n : Nat)
+    (step : ∀ y, f y - t = a * (y - t)) :
+    iterRat f n x - t = powRat a n * (x - t) := by
+  have commutes : Function.Semiconj (fun y : Rat => y - t) f (a * ·) := step
+  rw [iterRat_eq_iterate, powRat_eq_pow]
+  calc
+    f^[n] x - t = (a * ·)^[n] (x - t) := (commutes.iterate_right n) x
+    _ = a ^ n * (x - t) := mul_left_iterate_apply a (x - t)
+
 /-- MAIN: closed-form width error in the fixed-target subsystem. -/
 theorem width_iterate_error_closed_form (t w : Rat) (n : Nat) :
-    iterRat (widthStep t) n w - t = powRat (3 / 4) n * (w - t) := by
-  induction n with
-  | zero => simp [iterRat, powRat]
-  | succ n ih =>
-    rw [iterRat_succ, widthStep_error, ih, powRat_succ]
-    grind
+    iterRat (widthStep t) n w - t = powRat (3 / 4) n * (w - t) :=
+  affine_error_iterate (widthStep t) (3 / 4) t w n (widthStep_error t)
 
 /-- MAIN: closed-form density error under the specified evolution. -/
 theorem density_iterate_error_closed_form (c d : Rat) (n : Nat) :
-    iterRat (densityStep c) n d - c = powRat (7 / 8) n * (d - c) := by
-  induction n with
-  | zero => simp [iterRat, powRat]
-  | succ n ih =>
-    rw [iterRat_succ, densityStep_error, ih, powRat_succ]
-    grind
+    iterRat (densityStep c) n d - c = powRat (7 / 8) n * (d - c) :=
+  affine_error_iterate (densityStep c) (7 / 8) c d n (densityStep_error c)
 
 /-- MAIN: finite-time non-attainment and no crossing for a fixed width target. -/
 theorem width_no_finite_attainment {t w : Rat} (h : w ≠ t) (n : Nat) :
@@ -322,11 +335,13 @@ theorem evolve_phase (s : State) : (evolve s).phase = phaseStep s.phase := by
   rfl
 
 /-- Evolved width component, coupled to density. -/
-theorem evolve_width (s : State) : (evolve s).width = widthStep (targetWidth s.density) s.width := by
+theorem evolve_width (s :
+    State) : (evolve s).width = widthStep (targetWidth s.density) s.width := by
   rfl
 
 /-- Evolved density component. -/
-theorem evolve_density (s : State) : (evolve s).density = densityStep criticalDensity s.density := by
+theorem evolve_density (s :
+    State) : (evolve s).density = densityStep criticalDensity s.density := by
   rfl
 
 /-- Coupled phase after n steps, exact. -/
@@ -380,12 +395,14 @@ theorem evolve_invariant_step {s : State} (hd : InInterval 0 2 s.density)
   obtain ⟨hd0, hd2⟩ := hd
   constructor
   · rw [evolve_density]
-    exact densityStep_interval ⟨by unfold criticalDensity; grind, by unfold criticalDensity; grind⟩ hd'
+    apply densityStep_interval _ hd'
+    unfold InInterval criticalDensity
+    grind
   · rw [evolve_width]
     exact widthStep_interval
       ⟨by have := targetWidth_pos hd0; grind, targetWidth_le_one hd0 hd2⟩ hw
 
-/-- MAIN: coupled invariant boxes forever, corner bounds attained. -/
+/-- MAIN: the coupled update preserves the box and gives the one-step widths at two corners. -/
 theorem evolve_invariant_interval_attained {s : State} (hd : InInterval 0 2 s.density)
     (hw : InInterval 0 1 s.width) (n : Nat) :
     InInterval 0 2 (iterState n s).density ∧
@@ -396,7 +413,7 @@ theorem evolve_invariant_interval_attained {s : State} (hd : InInterval 0 2 s.de
         InInterval 0 1 (iterState m s).width := by
     intro m
     induction m with
-    | zero => simp [iterState]; exact ⟨hd, hw⟩
+    | zero => exact ⟨hd, hw⟩
     | succ m ih =>
       rw [iterState_succ]
       exact evolve_invariant_step ih.1 ih.2
@@ -414,17 +431,20 @@ theorem evolve_density_mono {s t : State} (hd : s.density ≤ t.density) :
   rw [evolve_density, evolve_density]; exact densityStep_mono hd
 
 /-- One width iterate, explicit. -/
-theorem width_iterate_small_one (t w : Rat) : iterRat (widthStep t) 1 w = (3 / 4) * w + (1 / 4) * t := by
+theorem width_iterate_small_one (t w :
+    Rat) : iterRat (widthStep t) 1 w = (3 / 4) * w + (1 / 4) * t := by
   rw [iterRat_succ, iterRat_zero, widthStep_eq]
 
 /-- Two width iterates, explicit weights. -/
-theorem width_iterate_small_two (t w : Rat) : iterRat (widthStep t) 2 w = (9 / 16) * w + (7 / 16) * t := by
+theorem width_iterate_small_two (t w :
+    Rat) : iterRat (widthStep t) 2 w = (9 / 16) * w + (7 / 16) * t := by
   have e := width_iterate_error_closed_form t w 2
   simp [powRat] at e
   grind
 
 /-- Two density iterates, explicit weights. -/
-theorem density_iterate_small_two (c d : Rat) : iterRat (densityStep c) 2 d = (49 / 64) * d + (15 / 64) * c := by
+theorem density_iterate_small_two (c d :
+    Rat) : iterRat (densityStep c) 2 d = (49 / 64) * d + (15 / 64) * c := by
   have e := density_iterate_error_closed_form c d 2
   simp [powRat] at e
   grind
@@ -496,15 +516,15 @@ theorem density_error_strict_shrink {c d : Rat} (h : d ≠ c) :
   grind
 
 /-- Concrete trajectory: density from zero reaches an eighth in one step. -/
-theorem evolve_concrete_density  : (evolve ⟨0, 0, 0⟩).density = 1 / 8 := by
+theorem evolve_concrete_density : (evolve ⟨0, 0, 0⟩).density = 1 / 8 := by
   unfold evolve densityStep criticalDensity relaxDensity; grind
 
 /-- Concrete trajectory: width from zero at zero density. -/
-theorem evolve_concrete_width  : (evolve ⟨0, 0, 0⟩).width = 719 / 4000 := by
+theorem evolve_concrete_width : (evolve ⟨0, 0, 0⟩).width = 719 / 4000 := by
   unfold evolve widthStep targetWidth widthCand tangentRatio relaxWidth; grind
 
 /-- Concrete trajectory: phase after one step. -/
-theorem evolve_concrete_phase  : (evolve ⟨0, 0, 0⟩).phase = 380 / 8757 := by
+theorem evolve_concrete_phase : (evolve ⟨0, 0, 0⟩).phase = 380 / 8757 := by
   unfold evolve phaseStep phaseRateOf period1 period2; grind
 
 /-- Density trajectory from zero, exact closed form. -/

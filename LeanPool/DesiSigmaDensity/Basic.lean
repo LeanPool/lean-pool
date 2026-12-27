@@ -10,8 +10,8 @@ module
 # Declared model inputs and rational helpers
 
 The phase periods and amplitudes are Bolle's illustrative fit parameters
-from Appendix D.3.3, and the span uses the rounded endpoints from Appendix
-D.2.2. The readout takes independent rational sine inputs. The width scale,
+from Appendix D.3.3. The span uses the 5.28 and 10.99 Gyr lookback endpoints
+in Appendix D.2.3. The readout takes independent rational sine inputs. The width scale,
 tangent coefficient, and sector shares are stipulated in the original
 Lean model. C19Core provides context for the stencil.
 -/
@@ -95,6 +95,12 @@ public section
 @[expose] def powRat (r : Rat) : Nat → Rat
   | 0 => 1
   | n + 1 => r * powRat r n
+
+/-- The model's rational power agrees with the ordinary natural power. -/
+theorem powRat_eq_pow (r : Rat) (n : Nat) : powRat r n = r ^ n := by
+  induction n with
+  | zero => simp [powRat]
+  | succ n ih => rw [powRat, ih, Rat.pow_succ, Rat.mul_comm]
 
 /-- Zeroth power. -/
 theorem powRat_zero (r : Rat) : powRat r 0 = 1 := by
