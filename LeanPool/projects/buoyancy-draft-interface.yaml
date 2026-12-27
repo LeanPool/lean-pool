@@ -15,9 +15,12 @@ summary: >-
   dynamics are driven by the imbalance itself, deriving the fixed point,
   geometric approach, overshoot, and retreat. No added numbers: densities,
   height, width, rate, initial draft, targets, interval bounds, scaling, and
-  tolerance are declared inputs; the only known relation used is the
-  buoyancy balance, with the buoyancy record cited qualitatively only, no
-  measured value used, and no DOI asserted. Physically admissible regimes
+  tolerance are declared inputs; the only known relation used is
+  Archimedes' principle (Archimedes, On Floating Bodies, cited
+  qualitatively only, no measured value, no DOI), in
+  constant-cross-section per-unit-area form f * d = mass. Fixed-width
+  draft evolution reuses the merged PreparedStability affine iteration
+  relaxIter and geometric sums of geomPow. Physically admissible regimes
   are characterized exactly: heavy interface sinks past critical width,
   light interface flips the verdict the other way at the same critical
   width, light-enough layers always float, dense layers never float, sharp
@@ -38,13 +41,14 @@ authors:
   - Kai
 
 source:
-  title: BuoyancyDraftInterface original Lean formalization by Joe Bolle with Kai
+  title: BuoyancyDraftInterface original Lean formalization by Joseph Bolle with Kai
   authors:
     - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool
   github_repo: malahydeal/lean-pool
   branch: malahydeal/buoyancy-draft-interface
+  revision: PR1694_HEAD_REVISION
 
 license: Apache-2.0
 
@@ -53,15 +57,18 @@ status: verified
 provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joe Bolle directed the research, designed and selected the
+  AI provenance: Joseph Bolle directed the research, designed and selected the
   model, and reviewed the result; Kai (AI) wrote most of the Lean proofs and
-  carried out the formalization and pool port. Joe Bolle is responsible for
+  carried out the formalization and pool port. Joseph Bolle is responsible for
   the submission, on branch malahydeal/buoyancy-draft-interface of
   malahydeal/lean-pool. Licenses distinct: this Lean source Apache-2.0;
   background main paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19
   foundation Greg D. Partin MIT, credited distinctly, not a coauthor, no C19
-  result used; buoyancy record cited qualitatively only, no measured value
-  used and no DOI asserted. No added numbers: declared inputs only. The
+  result used; Archimedes' principle cited qualitatively only, no measured
+  value used and no DOI asserted. Fixed-width evolution reuses merged
+  PreparedStability relaxIter/geomPow. Source revision placeholder
+  PR1694_HEAD_REVISION must be replaced with the full immutable
+  reviewed PR #1694 head hash before upload. No added numbers: declared inputs only. The
   width law is derived from mass composition and the specified Archimedes
   balance and imbalance dynamics, not stipulated, and admissible regimes are
   characterized exactly.
@@ -139,18 +146,23 @@ main_results:
       excluded.
   - declaration: LeanPool.BuoyancyDraftInterface.draft_evolution
     informal: >-
-      draft evolution exact: geometric deviation and imbalance closed forms,
-      fixed point, zero-rate pinning, unit-rate arrival from the first step.
+      fixed-width draft evolution exact: geometric deviation and imbalance,
+      equality with merged PreparedStability relaxIter on the reflected
+      pair, fixed point, zero-rate pinning, unit-rate arrival, and exact
+      two-cycle at gain two.
   - declaration: LeanPool.BuoyancyDraftInterface.direction_evolution
     informal: >-
-      direction regimes exact: admissible rates keep draft between start and
-      equilibrium from either side, width ramp crosses critical width in
-      finite steps and stays past, overshoot above unit rate, retreat below
-      zero rate.
+      direction regimes exact, each under its own gain hypothesis:
+      admissible rates keep draft between start and equilibrium from either
+      side, width ramp crosses critical width in finite steps and stays
+      past with equilibrium draft crossing specimen height, overshoot above
+      unit rate, retreat below zero rate; no clause is bundled under gain
+      hypotheses that exclude it.
   - declaration: LeanPool.BuoyancyDraftInterface.accumulation_exact
     informal: >-
       accumulation exact: accumulated draft, accumulated imbalance, and
-      accumulated ramp width closed forms with exact step increments.
+      accumulated ramp width closed forms, with geometric sums of merged
+      PreparedStability geomPow and exact step increments.
   - declaration: LeanPool.BuoyancyDraftInterface.tolerance_attainment
     informal: >-
       every tolerance attained: draft and freeboard above any bound at wide
