@@ -95,7 +95,7 @@ main_results:
       One step changes segment energy by exactly the far-edge boundary terms, the interface contributing nothing; a segment containing the support conserves energy through iterated evolution.
   - declaration: LeanPool.CoupledWaveReflection.interface_continuity_unique
     informal: >-
-      Interface outgoing amplitudes are the unique pair matching pressure and velocity across the interface, at every step.
+      At each scattering event, the incoming amplitudes determine the unique outgoing pair matching pressure and velocity. The step matches pre-step incoming values with post-step outgoing values.
   - declaration: LeanPool.CoupledWaveReflection.reflection_transmission_derived
     informal: >-
       The BounceInterface reflect/transmit coefficients (imported, aliased) equal the outgoing-to-incident ratios from either side, with two-sided superposition; coefficient algebra is reused, not new.
@@ -104,7 +104,7 @@ main_results:
       In the specified model, net flux lost by the left medium equals net flux gained by the right; outgoing energy equals incoming; reflected plus transmitted flux equals incident, neither exceeding it.
   - declaration: LeanPool.CoupledWaveReflection.no_reflection_iff_matched
     informal: >-
-      BounceInterface coefficient fact applied to attained amplitudes: no reflection exactly when impedances match, and then transmission is the identity.
+      For nonzero incidence from the left alone, the reflected amplitude vanishes exactly at matched impedances, and the transmitted amplitude then equals the incident amplitude.
   - declaration: LeanPool.CoupledWaveReflection.sign_regimes
     informal: >-
       BounceInterface sign and bound facts applied to attained amplitudes: reflection positive iff zL<zR, negative iff zR<zL, always in (-1,1); transmission in (0,2), exceeding 1 iff zL<zR; coefficient strictly increasing in right impedance.
@@ -128,7 +128,7 @@ main_results:
       Inside the specified model only: reflected/transmitted energy exceeding incident, wrong-sign reflection, coefficients out of range, early signal, and energy jumps unequal to boundary flux are impossible in evolved states. Not a physical measurement claim.
   - declaration: LeanPool.CoupledWaveReflection.capstone_coupled_wave_reflection
     informal: >-
-      Capstone: attained scattering, flux and energy conservation, transparency iff matched, sign regime, and ratio identifiability. Candidate only.
+      Capstone: attained scattering, flux and energy conservation, a zero reflection coefficient exactly at matched impedances, sign regime, and ratio identifiability. Candidate only.
 
 # Reuse note: BounceInterface coefficient algebra (reflect, transmit,
 # reflectedEnergy, transmittedEnergy, rFromZRatio) is imported and
