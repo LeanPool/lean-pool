@@ -1,0 +1,127 @@
+slug: dark-port-companion
+
+title: "Dark-port companion: finite core around the detector bound, log-convex closure under mixture and loss, generating discriminants, falsification and identifiability"
+
+summary: >-
+  Original finite-core companion helping Fierthraix, proposer of
+  LeanPool issue #1545 (Fierthraix/dark-port-log-convexity v1.0.0,
+  MIT, OpenAI Codex for Fierthraix), whose detector inequality
+  p1^2 <= 2 p0 p2 is equation (B8) of Hertz et al. (2026),
+  DOI 10.1007/s40509-026-00402-0. This package does not copy that
+  code, reprove its quantum-optical theorem, or claim it; the bound
+  is studied as a rational hypothesis. Proved: log-convexity implies
+  the bound with constant one and constant two is sharp over the
+  rationals; vanishing outer terms force the middle term to vanish;
+  log-convex sequences close under mixture, pointwise product,
+  affine loss reindexing c eta^n a(n+m), and stride two; the
+  quadratic generating discriminant at zero is exactly the bound,
+  has an exact correction identity, and is sign-controlled on its
+  interval; affine substitution preserves the derivative bound with
+  discriminant scaled by the squared slope; derivative coefficients
+  carry the sharp factorial factor 4/3; interval data falsify the
+  bound robustly; and finite observations, mixtures, loss factors,
+  and finitely many generating values do not identify the underlying
+  object. Exact rational arithmetic in Lean core only: no Hilbert
+  space, trace norm, limit, or physical claim. Fierthraix (LeanPool issue #1545; Fierthraix/dark-port-log-convexity v1.0.0, MIT, developed with OpenAI Codex for Fierthraix) is the original proposer and Hertz et al. (2026), DOI 10.1007/s40509-026-00402-0, is the source of equation (B8); both are credited in every relevant document. No code is copied from the original repository and its quantum-optical detector theorem is not reproved or claimed. Joe Bolle and Kai are authors of this companion only, Apache-2.0.
+
+branch: mathematical physics
+
+entry_module: LeanPool.DarkPortCompanion.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: Original DarkPortCompanion Lean formalization
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+
+license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean by Joe Bolle and Kai (AI assistant) for this
+  companion only: Joe Bolle directed the work and selected the
+  finite-core scope; Kai assisted with the Lean formalization,
+  audit, and LeanPool port. Joe Bolle is the responsible author.
+  Fierthraix (LeanPool issue #1545; Fierthraix/dark-port-log-convexity v1.0.0, MIT, developed with OpenAI Codex for Fierthraix) is the original proposer and Hertz et al. (2026), DOI 10.1007/s40509-026-00402-0, is the source of equation (B8); both are credited in every relevant document. No code is copied from the original repository and its quantum-optical detector theorem is not reproved or claimed. Joe Bolle and Kai are authors of this companion only, Apache-2.0.
+
+main_declarations:
+  - LeanPool.DarkPortCompanion.detector_of_logConvex
+  - LeanPool.DarkPortCompanion.detector_constant_two_sharp
+  - LeanPool.DarkPortCompanion.detector_zero_forces_middle_zero
+  - LeanPool.DarkPortCompanion.logConvex_add
+  - LeanPool.DarkPortCompanion.logConvex_mix
+  - LeanPool.DarkPortCompanion.logConvex_prod
+  - LeanPool.DarkPortCompanion.logConvex_affine_loss_reindex
+  - LeanPool.DarkPortCompanion.logConvex_stride_two
+  - LeanPool.DarkPortCompanion.quad_deriv_detector_iff
+  - LeanPool.DarkPortCompanion.quad_discriminant_sign
+  - LeanPool.DarkPortCompanion.affine_substitution_preserves_deriv_bound
+  - LeanPool.DarkPortCompanion.derivative_coeff_factor_sharp
+  - LeanPool.DarkPortCompanion.interval_falsification
+  - LeanPool.DarkPortCompanion.finite_observations_not_identify_tail
+  - LeanPool.DarkPortCompanion.capstone_dark_port_companion
+
+main_results:
+  - declaration: LeanPool.DarkPortCompanion.detector_of_logConvex
+    informal: >-
+      Log-convexity implies the detector bound at every triple with constant one in place of two, so the factor two is genuine slack for log-convex counts.
+  - declaration: LeanPool.DarkPortCompanion.detector_constant_two_sharp
+    informal: >-
+      Constant two is best possible over the rationals: the triple (1,2,2) saturates p1^2 <= 2 p0 p2 and violates every smaller constant.
+  - declaration: LeanPool.DarkPortCompanion.detector_zero_forces_middle_zero
+    informal: >-
+      Either outer term vanishing forces the middle term to vanish under the bound; a nonzero middle count certifies both outer counts are nonzero.
+  - declaration: LeanPool.DarkPortCompanion.logConvex_add
+    informal: >-
+      Sum of two nonnegative log-convex sequences is log-convex, via a root-free arithmetic-geometric mean step on the cross term.
+  - declaration: LeanPool.DarkPortCompanion.logConvex_mix
+    informal: >-
+      Every weighted mixture with weight in [0,1] of nonnegative log-convex sequences is log-convex.
+  - declaration: LeanPool.DarkPortCompanion.logConvex_prod
+    informal: >-
+      Pointwise product of log-convex sequences is log-convex with no sign hypothesis.
+  - declaration: LeanPool.DarkPortCompanion.logConvex_affine_loss_reindex
+    informal: >-
+      Combined scaling, loss weighting eta^n, and shift a(n+m) preserve log-convexity.
+  - declaration: LeanPool.DarkPortCompanion.logConvex_stride_two
+    informal: >-
+      Even and odd subsequences of a positive log-convex sequence are log-convex, by multiplying outer inequalities and cancelling the middle square.
+  - declaration: LeanPool.DarkPortCompanion.quad_deriv_detector_iff
+    informal: >-
+      At x=0 the quadratic generating inequality F'^2 <= F F'' is exactly the detector bound.
+  - declaration: LeanPool.DarkPortCompanion.quad_discriminant_sign
+    informal: >-
+      Quadratic discriminant equals detector slack minus explicit corrections and is nonnegative where x <= 0 and p1 + p2 x >= 0.
+  - declaration: LeanPool.DarkPortCompanion.affine_substitution_preserves_deriv_bound
+    informal: >-
+      Affine substitution G(x)=F(alpha+beta x) preserves the derivative bound wherever it holds, the discriminant scaling by beta^2.
+  - declaration: LeanPool.DarkPortCompanion.derivative_coeff_factor_sharp
+    informal: >-
+      Derivative coefficients obey log-convexity only up to the sharp factorial factor 4/3 at the first triple, shown by the constant sequence.
+  - declaration: LeanPool.DarkPortCompanion.interval_falsification
+    informal: >-
+      Interval data with L^2 > 2 U0 U2 falsify the detector bound however exact values sit in their intervals.
+  - declaration: LeanPool.DarkPortCompanion.finite_observations_not_identify_tail
+    informal: >-
+      For every N, nonnegative sequences agreeing up to N and differing at N+1 exist with one log-convex and one not; finite observations do not identify the tail.
+  - declaration: LeanPool.DarkPortCompanion.capstone_dark_port_companion
+    informal: >-
+      Capstone collecting the implication, sharpness, closure, discriminant, affine transport, factorial factor, interval falsification, and non-identifiability results.
+
+tags:
+  - mathematical-physics
+  - quantum-optics
+  - identifiability
+
+msc:
+  - 81Q05
+  - 26D15
