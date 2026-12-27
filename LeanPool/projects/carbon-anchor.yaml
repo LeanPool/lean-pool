@@ -1,0 +1,142 @@
+slug: carbon-anchor
+
+title: "Carbon anchor: declared-composition replication ruler, conditional uniqueness and non-identifiability, impedance thresholds, and the missing wavelength"
+
+summary: >-
+  Exact rational formalization of a declared-composition carbon
+  anchor and its fences. Declared densities 2000, 2260, and 3510
+  spread by exactly 351/200 from amorphous to diamond; atom count
+  and mass are exact inverses at declared atom mass, with the
+  Earth count near 3*10^50 carried as an interval, not an exact
+  integer. Replication at declared density and shape scales
+  girth, area, volume, mass, and atom count by the first, second,
+  and third powers of the factor, density invariant exactly at
+  the cube law, and mass per girth cubed reads density and shape
+  only. With density and shape declared, mass fixes radius and
+  girth uniquely and equal mass is characterised by density ratio
+  against inverse cube of radius ratio; without the declaration,
+  girth alone cannot fix mass and mass alone cannot fix girth,
+  stated as decoder-impossibility theorems, and density-interval
+  uncertainty propagates to radius cubed with endpoint ratio
+  351/200. Declared Earth-mass radii 7406, 8577, and 8933 km are
+  mutually consistent to one part in a thousand as rounded
+  inputs. Reflection sees only impedance ratio: three percent
+  holds exactly at ratio 103/97, an outside medium matching the
+  inside to about six percent, conditional on the unknown
+  outside medium and not a consequence of carbon; the declared
+  carbon-against-air proxy reflects above ninety-five percent,
+  and attenuating the declared bounce box to three percent needs
+  load in [11, 18]. Attenuation depends on dimensionless width
+  k*w, not size: self-similar rescaling leaves it unchanged,
+  shrinking at fixed carrier wavelength sharpens the boundary,
+  and identical anchor readings admit different wavelengths and
+  reflections, so the wavelength (scale) remains missing.
+  Falsification thresholds and a capstone fence collect the
+  conditions. Candidate model only: composition is declared, not
+  derived; no real body, outside medium, measured reflection, or
+  physical scale is proved. The C19 lattice context for the wider
+  programme is Greg D. Partin's work, with full credit to Greg D.
+  Partin; no C19 result is used or restated here.
+
+branch: mathematical physics
+
+entry_module: LeanPool.CarbonAnchor.Imports
+
+authors:
+  - Joseph Bolle
+
+source:
+  title: Superfluid bubble universe, main paper
+  authors:
+    - Joseph Bolle
+  url: https://doi.org/10.5281/zenodo.24525538
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Joseph Bolle directed the research and selected the model. AI
+  assisted with the Lean formalization, audit, and LeanPool port.
+
+main_declarations:
+  - LeanPool.CarbonAnchor.carbon_density_order_spread
+  - LeanPool.CarbonAnchor.carbon_count_mass_inverse_bounds
+  - LeanPool.CarbonAnchor.replication_scaling
+  - LeanPool.CarbonAnchor.density_invariance_characterization
+  - LeanPool.CarbonAnchor.anchor_equal_mass_characterization
+  - LeanPool.CarbonAnchor.anchor_conditional_uniqueness
+  - LeanPool.CarbonAnchor.girth_alone_cannot_fix_mass
+  - LeanPool.CarbonAnchor.mass_alone_cannot_fix_girth
+  - LeanPool.CarbonAnchor.density_interval_radius_bounds
+  - LeanPool.CarbonAnchor.declared_earth_readings_consistent
+  - LeanPool.CarbonAnchor.three_percent_iff
+  - LeanPool.CarbonAnchor.proxy_far_above_three_percent
+  - LeanPool.CarbonAnchor.attenuation_load_to_three_percent
+  - LeanPool.CarbonAnchor.kw_self_similar_and_sharpening
+  - LeanPool.CarbonAnchor.lambda_missing_obstruction
+  - LeanPool.CarbonAnchor.falsification_thresholds
+  - LeanPool.CarbonAnchor.carbon_capstone_fence
+
+main_results:
+  - declaration: LeanPool.CarbonAnchor.carbon_density_order_spread
+    informal: >-
+      Declared carbon densities 2000, 2260, 3510 are ordered and positive, with diamond-to-amorphous ratio exactly 351/200. Declared inputs only; no real body's composition is proved.
+  - declaration: LeanPool.CarbonAnchor.carbon_count_mass_inverse_bounds
+    informal: >-
+      Atom count and mass are exact inverses at declared atom mass, and the declared Earth count near 3*10^50 is an interval statement with rounding one part in a thousand, not an exact integer.
+  - declaration: LeanPool.CarbonAnchor.replication_scaling
+    informal: >-
+      Replication by any factor at declared density and shape scales girth, area, volume, mass, and atom count by the first, second, and third powers, with density invariant; doubling doubles girth and multiplies mass and atoms by eight.
+  - declaration: LeanPool.CarbonAnchor.density_invariance_characterization
+    informal: >-
+      Density under rescaling is invariant exactly at the cube law, and mass per girth cubed is a density-and-shape readout independent of radius.
+  - declaration: LeanPool.CarbonAnchor.anchor_equal_mass_characterization
+    informal: >-
+      Equal mass at declared shape holds exactly when density times radius cubed matches, equivalently density ratio is the inverse cube of radius ratio.
+  - declaration: LeanPool.CarbonAnchor.anchor_conditional_uniqueness
+    informal: >-
+      With density and shape declared, mass fixes radius and girth uniquely; with shape and radius declared, mass fixes density. Uniqueness is bought by the declarations.
+  - declaration: LeanPool.CarbonAnchor.girth_alone_cannot_fix_mass
+    informal: >-
+      Same girth at diamond and amorphous density carries masses in ratio 351/200, and no decoder recovers mass from girth alone across densities.
+  - declaration: LeanPool.CarbonAnchor.mass_alone_cannot_fix_girth
+    informal: >-
+      Equal masses at different densities carry different girths, and no decoder recovers girth from mass alone across densities.
+  - declaration: LeanPool.CarbonAnchor.density_interval_radius_bounds
+    informal: >-
+      Fixed mass and shape with density in the declared carbon interval puts radius cubed in the inverted interval, endpoints differing by exactly 351/200.
+  - declaration: LeanPool.CarbonAnchor.declared_earth_readings_consistent
+    informal: >-
+      Declared Earth-mass radii 7406, 8577, 8933 km are ordered by density and mutually consistent to one part in a thousand in density times radius cubed. Rounded declared inputs only.
+  - declaration: LeanPool.CarbonAnchor.three_percent_iff
+    informal: >-
+      Reflection of 3/100 holds exactly at impedance ratio 103/97: outside impedance matching inside to about six percent. Conditional on the unknown outside medium, not a consequence of carbon.
+  - declaration: LeanPool.CarbonAnchor.proxy_far_above_three_percent
+    informal: >-
+      Declared carbon-solid-against-air proxy ratio between 43 and 44 reflects above 95 percent, nowhere near three percent; the real outside medium is unknown.
+  - declaration: LeanPool.CarbonAnchor.attenuation_load_to_three_percent
+    informal: >-
+      Attenuating the declared bounce box [36/100, 57/100] to three percent needs load in [11, 18], endpoints exact, centre 433/30. Declared box, large load, no scale derived.
+  - declaration: LeanPool.CarbonAnchor.kw_self_similar_and_sharpening
+    informal: >-
+      Self-similar rescaling of boundary width and carrier wavelength leaves k*w and attenuated reflection unchanged at any size; shrinking width at fixed wavelength strictly sharpens toward the sharp value.
+  - declaration: LeanPool.CarbonAnchor.lambda_missing_obstruction
+    informal: >-
+      Identical mass and girth readings are compatible with different wavelengths and different attenuated reflections, while identical k*w at different sizes gives identical reflection. The anchor fixes the ruler, not the scale.
+  - declaration: LeanPool.CarbonAnchor.falsification_thresholds
+    informal: >-
+      Reflection outside the two-to-four-percent band forces impedance ratio outside [51/49, 13/12] and conversely; load at most ten cannot reach three percent from the declared box, load at least nineteen overshoots, and a band holding both three percent and the declared proxy is wider than ninety-two points.
+  - declaration: LeanPool.CarbonAnchor.carbon_capstone_fence
+    informal: >-
+      Capstone fence: density spread 351/200, both non-identifiability directions, three percent exactly at ratio 103/97, proxy above ninety-five percent, load in [11, 18], wavelength free, doubling exact. Candidate only.
+
+tags:
+  - mathematical-physics
+  - identifiability
+  - dimensional-analysis
+
+msc:
+  - 81Q05
+  - 35P25
