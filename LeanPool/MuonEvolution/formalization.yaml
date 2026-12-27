@@ -1,0 +1,178 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Muon kappa evolution: specified relaxation dynamics, residual attainment, and falsification of readout histories"
+  description: >-
+    Exact rational evolution and attainment theory for a specified affine relaxation
+    dynamics of the muon coupling kappa toward a declared target, with readout
+    kappa * 6931 * eps: closed form, fixed-point characterisation, composition,
+    history-difference decay at exactly q^t, contraction, residual attainment
+    characterised exactly and by explicit undriven and driven constructions,
+    attainment nonuniqueness across mechanisms, kappa=1 overshoot at every step,
+    residual/gap disjointness for evolved states, exact residual band and readout
+    thresholds, and the exact one-step jump law. Kappa is underived; retention,
+    target, and amplitude are declared inputs.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Muon kappa evolution (original formalization)"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/malahydeal/muon-evolution"
+    type: "original-proof"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Original Lean code by Joe Bolle and Kai, submitted with Joe Bolle's
+      permission under Apache-2.0. Joe directed the research and model
+      choice; Kai produced the Lean formalization.
+  - title: "Muon g-2 paper (background)"
+    authors: ["Joe Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525372"
+    type: "paper"
+    relationship: "background"
+    license: "CC BY 4.0"
+    note: >-
+      Distinct CC BY 4.0 background record declaring the readout, residual,
+      gap, and amplitude box. It is not the Apache-2.0 code license, and
+      the evolution/attainment layer here is original to this formalization.
+  - title: "Main paper (background)"
+    authors: ["Joe Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    license: "CC BY 4.0"
+    note: >-
+      Distinct CC BY 4.0 background record, not the code license.
+  - title: "C19Core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/gpartin/C19Core"
+    type: "formalization"
+    relationship: "background"
+    license: "MIT"
+    note: >-
+      Greg D. Partin's MIT-licensed C19 lattice foundation, credited as
+      background only. Partin is not a coauthor; no C19Core code is
+      imported or copied and no C19 result is used.
+
+related_formalizations:
+  - id: "https://github.com/gpartin/C19Core"
+    relationship: "other"
+    note: "MIT-licensed C19Core by Greg D. Partin; background credit only."
+
+classification:
+  msc2020: ["70F99", "81V99"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate model
+    only: kappa is underived, and retention, target, and amplitude are
+    declared inputs, not derived constants. No claim that nature relaxes
+    this way, no continuum limit, and no physical observation is claimed.
+    Overlap: MuonAnomaly is static readout analysis for a frozen coupling;
+    MuonProtocol is measurement protocol. This project is the iterated
+    evolution and attainment layer and re-proves none of their mains.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.MuonEvolution.evolve_closed_form"
+      file: "LeanPool/MuonEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonEvolution.fixed_point_evolution"
+      file: "LeanPool/MuonEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonEvolution.evolve_add"
+      file: "LeanPool/MuonEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonEvolution.history_difference"
+      file: "LeanPool/MuonEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonEvolution.contraction_bound"
+      file: "LeanPool/MuonEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonEvolution.residual_attainment_iff"
+      file: "LeanPool/MuonEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonEvolution.residual_attainment_construction"
+      file: "LeanPool/MuonEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonEvolution.driven_residual_attainment"
+      file: "LeanPool/MuonEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonEvolution.attainment_nonunique"
+      file: "LeanPool/MuonEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonEvolution.kappa_one_evolution_overshoot"
+      file: "LeanPool/MuonEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonEvolution.residual_gap_evolution_disjoint"
+      file: "LeanPool/MuonEvolution/Residual.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonEvolution.residual_band_iff"
+      file: "LeanPool/MuonEvolution/Residual.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonEvolution.readout_threshold_iff"
+      file: "LeanPool/MuonEvolution/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonEvolution.jump_falsification"
+      file: "LeanPool/MuonEvolution/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonEvolution.capstone_muon_evolution"
+      file: "LeanPool/MuonEvolution/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, selected the declared dynamics, and
+        is responsible for the submission. No substantial human-written
+        Lean proof is claimed.
+    - method: "agent"
+      tool_setup: >-
+        Kai, an AI system, produced the Lean formalization, audit, and
+        LeanPool port under Joe Bolle's direction.
+  notes: >-
+    Provenance is AI, not mix: human direction plus AI Lean
+    formalization. Original code by Joe Bolle and Kai is Apache-2.0 with
+    Joe Bolle's permission; the Zenodo background papers are CC BY 4.0 and
+    C19Core is MIT, all distinct background records.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared model assumptions. Arithmetic is exact
+    over Rat with no Mathlib and no floating point. The evolution is the
+    discrete affine relaxation step, not a continuum-time flow, and
+    attainment statements are about evolved states of this specified model
+    only. Kappa, retention, target, and amplitude are not derived.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Entry module LeanPool.MuonEvolution publicly imports the result
+    modules. Challenge and Submission use open LeanPool.MuonEvolution
+    with explicit forall telescopes, import the core modules directly, and
+    are byte-identical except proof terms: Challenge sorry per main,
+    Submission a single identifier per main. The Imports aggregate lists
+    the entry, core modules, and Submission, excluding Challenge. Local
+    mirror build on Lean v4.36.0 with warningAsError; real
+    LeanPoolLinters and mk_all were not run locally and are not claimed.
