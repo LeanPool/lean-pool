@@ -18,29 +18,31 @@ project:
     declared rounded constants are stated fit inputs; no DESI
     data are entered and no fit is recomputed, so this does not
     reproduce a DESI Collaboration fit.
-  authors: ["Joseph Bolle"]
+  authors: ["Joseph Bolle", "Kai"]
   responsible_maintainers: ["Joseph Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: "Original DesiOscillation Lean formalization"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/01ab1bdc0af76e4e6a823cf85b4f913f1c3e5f52/LeanPool/DesiOscillation"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Apache-2.0 Lean source. The refit values beyond the
+      theory-paper fits, plus the subset and growth examples,
+      are inputs recorded in this pinned code.
   - title: "DESI Prediction Note for the Superfluid Bubble Universe"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24614099"
     type: "paper"
     relationship: "background"
     note: >-
-      Published CC BY PDF, cited for background only: it
-      records the stated two-frequency fit inputs (declared
-      rounded amplitudes, periods, frequencies, and phases),
-      the support-note chi-squared version 378/100, 508/100,
-      1138/100, and the prediction target. This original Lean
-      development by Joseph Bolle with Kai does not formalize
-      the PDF as a whole, and the PDF's CC BY license is not
-      the Lean license; the Lean code is Apache-2.0 under the
-      project card.
+      CC BY 4.0. The abstract reports chi-squared values 3.78,
+      5.08, and 11.38. Sections 2–3 give the prediction target.
   - title: "DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints"
     authors: ["DESI Collaboration"]
-    id: "https://arxiv.org/abs/2503.14738"
+    id: "https://arxiv.org/abs/2503.14738v3"
     type: "paper"
     relationship: "background"
     note: >-
@@ -76,9 +78,16 @@ sources:
     type: "paper"
     relationship: "background"
     note: >-
-      Wider candidate model, background only. Nothing in this
-      project derives amplitudes or periods from it, and no
-      C19 result (Greg D. Partin) is used or restated.
+      CC BY 4.0. Section 9.12 and Appendix D give the
+      rounded periods, the eight H(z) points, and the first
+      score triplet, 3.75, 5.07, and 11.39. Appendix D.3.2
+      uses sin^4 and D.3.3 uses a sum of two sine terms.
+  - title: "DESI chi-squared verification script"
+    authors: ["Joseph Bolle"]
+    id: "https://github.com/malahydeal/superfluid-bubble-python-tests/blob/54472908ea1ccf9c5faa7fa5bf71116caa650c51/desi_chi_squared.py"
+    type: "software"
+    relationship: "background"
+    note: "Pinned author script for the DESI and historical fit-score comparison."
 
 classification:
   msc2020: ["85A40", "62F10"]

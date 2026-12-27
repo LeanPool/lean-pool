@@ -13,6 +13,28 @@ public import LeanPool.DesiOscillation.Falsification
 public import LeanPool.DesiOscillation.Identifiability
 
 /-!
+# DESI two-frequency oscillation readout: beat correction, chi-squared drift and penalty thresholds, identifiability, and falsification bands
+
+Source: url:https://github.com/malahydeal/lean-pool/tree/01ab1bdc0af76e4e6a823cf85b4f913f1c3e5f52/LeanPool/DesiOscillation
+Authors: Joseph Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.DesiOscillation.declared_factor_bounds`,
+  `LeanPool.DesiOscillation.span_under_half_period`, `LeanPool.DesiOscillation.beatPeriod_interval`,
+  `LeanPool.DesiOscillation.beat_stated_correction`, `LeanPool.DesiOscillation.beat_rounding_box`,
+  `LeanPool.DesiOscillation.beatPeriod_short_shift_bound`,
+  `LeanPool.DesiOscillation.beat_spread_across_fits`,
+  `LeanPool.DesiOscillation.chi2Pairs_perturb_bound`,
+  `LeanPool.DesiOscillation.chi2Pairs_separation_bound`,
+  `LeanPool.DesiOscillation.chi2_ordering_drift_robust`,
+  `LeanPool.DesiOscillation.penalty_threshold_one_frequency`,
+  `LeanPool.DesiOscillation.aic_reversal`, `LeanPool.DesiOscillation.two_epoch_unique_iff`,
+  `LeanPool.DesiOscillation.recovery_error_bound`, `LeanPool.DesiOscillation.aliasing_at_samples`,
+  `LeanPool.DesiOscillation.period1_band_min_width`, `LeanPool.DesiOscillation.desi_capstone_fence`
+Tags: mathematical-physics, cosmology, identifiability
+MSC: 85A40, 62F10
+-/
+
+/-!
 # DesiOscillation: elementary two-frequency readout, identifiability,
 # sensitivity, and penalty thresholds
 

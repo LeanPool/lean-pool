@@ -20,7 +20,7 @@ exact ordering and deltas for both stated versions of the DESI
 fit; robustness of the ordering under the recorded drift; and the
 penalty thresholds at which the two-frequency gain stops winning.
 
-Chi-squared drift, stated plainly: the analysis record states
+Chi-squared drift, stated plainly: the theory paper (§9.12 and Appendix D) states
 `3.75 / 5.07 / 11.39` (two-frequency / one-frequency / LCDM) while
 the support note states `3.78 / 5.08 / 11.38`. Both orderings hold
 and every delta moves by at most `0.04`, so the ordering claim is
@@ -30,9 +30,8 @@ model is `1.32` for three extra parameters on eight points; under
 any per-parameter penalty above `11/25` the penalized score
 reverses, and at the AIC penalty `2` the two-frequency model has
 the worst score of the three. That fence is a headline result,
-not a footnote. Archive fences are likewise exact: five isotropic
-BAO points alone prefer LCDM, and the growth check separates
-nothing.
+not a footnote. The declared five-point score example favors LCDM, and
+its declared growth scores tie.
 -/
 
 namespace LeanPool.DesiOscillation

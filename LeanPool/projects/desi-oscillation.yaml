@@ -17,10 +17,11 @@ summary: >-
   and chi-squared 375/100, 507/100, 1139/100 in the analysis
   version against 378/100, 508/100, 1138/100 in the support-note
   version. Specific input sources, by role: Joseph Bolle's DESI
-  prediction note (Zenodo DOI 10.5281/zenodo.24614099, a CC BY
+  prediction note (Zenodo DOI 10.5281/zenodo.24614099, a CC BY 4.0
   published PDF cited for background only) records the stated
-  two-frequency fit, its support-note chi-squared version, and
-  the prediction target; the DESI Collaboration's DR2 BAO
+  second score triplet and the prediction target. Section 9.12
+  and Appendix D of the theory paper (DOI 10.5281/zenodo.24525538)
+  give the rounded fit inputs and first score triplet; the DESI Collaboration's DR2 BAO
   measurements (arXiv:2503.14738 and arXiv:2503.14739) are the
   data behind the eight stated H(z) points, so this is not a
   DESI Collaboration fit and does not reproduce one; Planck
@@ -29,7 +30,9 @@ summary: >-
   stated H(z) points and comparator, with no Planck value
   entered in Lean; the one-frequency comparator is Velasquez's
   model (Discover Space, 2026) as refit in the stated analysis,
-  not Velasquez's own reported chi-squared. The CC BY license
+  with sin^4 in Appendix D.3.2. Appendix D.3.3 uses two sine
+  terms. The Lean factor reduces pointwise when the second
+  amplitude is zero. The CC BY 4.0 license
   of the prediction-note PDF is distinct from the Apache-2.0
   license of this original Lean source. Results: declared
   amplitudes cap the factor in [9142/10000, 10858/10000],
@@ -41,7 +44,8 @@ summary: >-
   amplitudes iff the sine determinant s1 * t2 - s2 * t1 is
   nonzero, with explicit recovery and error propagation
   amplified by the inverse determinant; aliasing at equally
-  spaced samples is exact for any abstract periodic waveform),
+  spaced samples is exact for any abstract periodic waveform.
+  The lookback epochs in Appendix D have nonuniform spacing),
   sensitivity structure (beat period monotone in each period,
   exact finite-difference sensitivity about 3.35 in the shorter
   period and 0.69 in the longer at the declared pair, exact
@@ -52,13 +56,12 @@ summary: >-
   one frequency and 191/150 against LCDM, so at AIC penalty 2
   and in reduced chi-squared the two-frequency model scores
   worst). Period correction: the exact beat from the rounded
-  periods is 8757/380 = 23.04 Gyr, not the stated 229/10 Gyr,
-  a gap of exactly 11/76 Gyr inside the rounding box
-  [2284/100, 2325/100]. Across five stated fits P1 spreads
-  1673/100 Gyr and implied beats spread over 17 Gyr, so any
-  band containing all stated P1 fits has width at least
-  1673/100 Gyr: periods are not pinned. Five isotropic BAO
-  points alone prefer LCDM and the growth check ties.
+  periods is 8757/380 Gyr (about 23.04), 11/76 Gyr above
+  the stated 229/10 Gyr. Both are inside the propagated
+  rounding box [2284/100, 2325/100]. The additional refit,
+  subset, and growth tables are stipulated Lean inputs. The
+  five period pairs imply a first-period spread of 1673/100
+  Gyr and a beat spread above 17 Gyr.
   Candidate model only; no claim the oscillation is real, and
   nothing is derived from bubble dynamics or a C19 action
   (C19 context: Greg D. Partin).
@@ -69,12 +72,13 @@ entry_module: LeanPool.DesiOscillation
 
 authors:
   - Joseph Bolle
+  - Kai
 
 source:
   title: Original DesiOscillation Lean formalization
   authors:
     - Joseph Bolle
-  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/desi-oscillation
+  url: https://github.com/malahydeal/lean-pool/tree/01ab1bdc0af76e4e6a823cf85b4f913f1c3e5f52/LeanPool/DesiOscillation
   github_repo: malahydeal/lean-pool
 
 license: Apache-2.0
@@ -88,7 +92,7 @@ provenance_evidence: >-
   Bolle directed the research and selected the model; Kai
   assisted with the Lean formalization, audit, and LeanPool
   port. Joseph Bolle is the responsible author. Joseph Bolle's
-  DESI prediction note at doi:10.5281/zenodo.24614099 is a CC BY
+  DESI prediction note at doi:10.5281/zenodo.24614099 is a CC BY 4.0
   published PDF cited for background and stated fit inputs
   only; it is not the licensed Lean source, and this Lean code
   is Apache-2.0. DESI DR2 BAO data (DESI Collaboration) and the
@@ -127,7 +131,7 @@ main_results:
       Beat period over period boxes is bracketed exactly by the corner beats, by monotonicity in each period.
   - declaration: LeanPool.DesiOscillation.beat_stated_correction
     informal: >-
-      Period correction: exact beat from stated rounded periods 27.8 and 12.6 Gyr is 8757/380 = 23.04 Gyr, exceeding the stated 22.9 Gyr by exactly 11/76 Gyr.
+      Period correction: exact beat from stated rounded periods 27.8 and 12.6 Gyr is 8757/380 Gyr (approximately 23.04 Gyr), exceeding the stated 22.9 Gyr by exactly 11/76 Gyr.
   - declaration: LeanPool.DesiOscillation.beat_rounding_box
     informal: >-
       Unrounded periods rounding to 27.8 and 12.6 have beat in [22.84, 23.25]; the stated 22.9 is inside the rounding box but does not reproduce from the rounded values.
@@ -136,7 +140,7 @@ main_results:
       Finite-difference sensitivity bound for the beat in the shorter period, with worst-corner factor; at the declared pair sensitivity is about 3.35.
   - declaration: LeanPool.DesiOscillation.beat_spread_across_fits
     informal: >-
-      Implied beat periods across stated fits spread over more than 17 Gyr; no beat period is pinned.
+      The beat periods computed from the declared refit inputs differ by more than 17 Gyr.
   - declaration: LeanPool.DesiOscillation.chi2Pairs_perturb_bound
     informal: >-
       Residual perturbation bound for list chi-squared, term by term; small stated drift is bounded by residual-level drift.
@@ -163,10 +167,10 @@ main_results:
       Frequencies differing by one waveform period per sample spacing are indistinguishable at equally spaced samples, for any periodic waveform.
   - declaration: LeanPool.DesiOscillation.period1_band_min_width
     informal: >-
-      Any band containing the DESI-only and H55+BAO stated P1 fits has width at least 16.73 Gyr; a narrow pre-stated band is a genuine prediction excluding current fits.
+      Any band containing the declared DESI-only and H55+BAO first-period inputs has width at least 16.73 Gyr.
   - declaration: LeanPool.DesiOscillation.desi_capstone_fence
     informal: >-
-      Capstone fence: modulation cap, beat correction, penalty reversal, band-width obstruction, sector non-identifiability, archive subset verdict, and span limit in one statement.
+      Capstone fence: modulation cap, beat correction, penalty reversal, band-width obstruction, sector non-identifiability, the declared subset-score comparison, and span limit in one statement.
 
 tags:
   - mathematical-physics

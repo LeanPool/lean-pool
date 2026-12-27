@@ -27,7 +27,7 @@ are not checked here and must not be read into these theorems.
 What is proved is what the declared readout forces regardless of
 where the numbers came from: exact modulation caps and their
 attainability, positivity, Lipschitz and sensitivity identities,
-corner values, nested-model reductions, and the arithmetic of the
+corner values, pointwise zero-amplitude reductions, and the arithmetic of the
 declared periods, frequencies, and data span. Later modules prove
 beat-period arithmetic and sensitivity, chi-squared ordering,
 drift, and penalty thresholds, identifiability and its failures,
@@ -393,12 +393,9 @@ theorem factor_one_frequency (a1 s1 s2 : Rat) :
 theorem factor_zero_sines (a1 a2 : Rat) :
     factor a1 a2 0 0 = 1 := by simp [factor]; grind
 
-/-- Nested models: every one-frequency factor value is a
-two-frequency value (second amplitude zero), and the baseline
-value `1` is both. Nesting is why the two-frequency chi-squared
-can never exceed the one-frequency optimum on the same data; the
-gain must be judged against the extra parameters (see
-`ChiSquared`), not against zero. -/
+/-- The factor reduces to the one-term expression when its second amplitude is zero.
+The constant baseline is also attained. Appendix D.3 compares a separate one-frequency
+sin⁴ fit with a two-sine fit. -/
 theorem nested_factor_values (a1 s1 : Rat) :
     (∃ a2 s2, factor a1 a2 s1 s2 = 1 + a1 * s1)
       ∧ (∃ b1 b2 t1 t2, factor b1 b2 t1 t2 = 1) := by
