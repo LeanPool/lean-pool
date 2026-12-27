@@ -1,0 +1,188 @@
+slug: two-carrier-mixing
+
+title: "Two coupled carriers: avoided-crossing gap, mixing ratios and weights, transfer amplitude, resonance width, decoupling, identifiability, and falsification thresholds"
+
+summary: >-
+  Exact rational spectral and mixing theory of a specified two-carrier
+  system with bare levels m+d and m-d (centre m, signed half-detuning d) and
+  signed coupling g, over Rat with squared quantities throughout and the
+  discriminant root as a declared s with s*s = d*d+g*g. Eigenvalues are
+  exactly m+s and m-s; the squared gap 4*(d*d+g*g) is at least (2*absRat
+  g)^2 with equality iff d=0 (avoided crossing, minimum at resonance) and at
+  least (2*absRat d)^2 with equality iff g=0; degeneracy needs both
+  parameters zero and nonzero coupling forces strict splitting with level
+  repulsion outside the bare levels. Eigenvector mixing ratios are
+  orthogonal (product -1) with signs fixed by the coupling sign; carrier
+  weights sum to one, differ by d/s, and are both 1/2 at resonance. The
+  squared transfer amplitude g*g/(d*d+g*g) lies in [0,1], equals one exactly
+  at resonance and zero exactly when decoupled, is at least half exactly
+  inside the resonance width absRat d <= absRat g, and obeys exact
+  decoupling enclosures. A gap measurement alone cannot separate detuning
+  from coupling, proved by the swap symmetry with extreme pair (1,0) versus
+  (0,1) sharing gap square 4 at amplitudes 0 and 1, while gap with amplitude
+  identifies both squares exactly and amplitude alone is scale-blind.
+  Explicit falsification thresholds are stated as kill criteria. Distinct
+  from SectorReadout and DensityGradient: no readout and no gradient appears
+  here; the subject is the mixing gap and transfer amplitude. Background
+  Joseph Bolle, Zenodo 10.5281/zenodo.24525538, CC BY 4.0, distinct from
+  this Apache-2.0 source; C19 foundation is Greg D. Partin's construction,
+  credited distinctly, and no derivation of m, d, or g from C19 dynamics is
+  claimed. Candidate model only.
+
+branch: mathematical physics
+
+entry_module: LeanPool.TwoCarrierMixing.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: TwoCarrierMixing original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean formalization by Joe Bolle with Kai (AI); Joe Bolle directed
+  the research, selected the model, and is responsible for the submission.
+  This Apache-2.0 Lean source is distinct from the CC BY 4.0 Zenodo
+  background record 10.5281/zenodo.24525538 (main paper) by Joseph Bolle,
+  cited in formalization.yaml. The C19 lattice foundation is Greg D.
+  Partin's work, credited distinctly there and in the module docs; Partin is
+  not a coauthor of this project.
+
+main_declarations:
+  - LeanPool.TwoCarrierMixing.eigenvalues_characterization
+  - LeanPool.TwoCarrierMixing.trace_and_product
+  - LeanPool.TwoCarrierMixing.root_enclosures
+  - LeanPool.TwoCarrierMixing.avoided_crossing_gap
+  - LeanPool.TwoCarrierMixing.no_crossing_degeneracy
+  - LeanPool.TwoCarrierMixing.level_repulsion
+  - LeanPool.TwoCarrierMixing.mixing_ratio_orthogonality
+  - LeanPool.TwoCarrierMixing.mixing_weights
+  - LeanPool.TwoCarrierMixing.mixing_ratio_bounds
+  - LeanPool.TwoCarrierMixing.transfer_amplitude_bounds
+  - LeanPool.TwoCarrierMixing.transfer_oscillation
+  - LeanPool.TwoCarrierMixing.resonance_width
+  - LeanPool.TwoCarrierMixing.decoupling_limits
+  - LeanPool.TwoCarrierMixing.gap_not_identifiable
+  - LeanPool.TwoCarrierMixing.joint_identifiability
+  - LeanPool.TwoCarrierMixing.falsification_thresholds
+  - LeanPool.TwoCarrierMixing.capstone_two_carrier_mixing
+
+main_results:
+  - declaration: LeanPool.TwoCarrierMixing.eigenvalues_characterization
+    informal: >-
+      Eigenvalues through the discriminant: for a declared root s with s*s =
+      d*d+g*g the characteristic polynomial factors as
+      (lam-(m+s))*(lam-(m-s)), so the eigenvalues are exactly m+s and m-s.
+  - declaration: LeanPool.TwoCarrierMixing.trace_and_product
+    informal: >-
+      Trace and product: eigenvalues sum to 2*m and multiply to m*m-s*s;
+      bare levels multiply to m*m-d*d, so coupling lowers the product by
+      exactly g*g.
+  - declaration: LeanPool.TwoCarrierMixing.root_enclosures
+    informal: >-
+      Root enclosures: absRat d and absRat g are at most s, s is at most
+      their sum, with equalities exactly at zero coupling and at resonance
+      respectively, strict otherwise.
+  - declaration: LeanPool.TwoCarrierMixing.avoided_crossing_gap
+    informal: >-
+      Avoided crossing: squared gap at least (2*absRat g)^2 with equality
+      iff d=0, at least (2*absRat d)^2 with equality iff g=0, minimized over
+      detuning exactly at resonance.
+  - declaration: LeanPool.TwoCarrierMixing.no_crossing_degeneracy
+    informal: >-
+      No crossing: eigenvalues coincide iff detuning and coupling both
+      vanish; nonzero coupling alone, or nonzero detuning alone, forces
+      strict splitting.
+  - declaration: LeanPool.TwoCarrierMixing.level_repulsion
+    informal: >-
+      Level repulsion: upper eigenvalue at or above both bare levels, lower
+      at or below both, strict on all sides at nonzero coupling; shift
+      identity (s-absRat d)*(s+absRat d)=g*g.
+  - declaration: LeanPool.TwoCarrierMixing.mixing_ratio_orthogonality
+    informal: >-
+      Eigenvector mixing ratios: both rows of both eigenvector equations,
+      ratio product -1 (orthogonality), neither ratio zero at nonzero
+      coupling, coupling sign fixes both ratio signs.
+  - declaration: LeanPool.TwoCarrierMixing.mixing_weights
+    informal: >-
+      Carrier weights sum to one, lie in [0,1], differ by d/s, swap between
+      eigenstates, both 1/2 at resonance (maximal mixing), detuning sign
+      decides dominance.
+  - declaration: LeanPool.TwoCarrierMixing.mixing_ratio_bounds
+    informal: >-
+      Squared ratio bounds: upper squared ratio (s-d)/(s+d), at most one on
+      the nonnegative-detuning side, at least one on the other, one exactly
+      at resonance; r-1/r=-2*d/g.
+  - declaration: LeanPool.TwoCarrierMixing.transfer_amplitude_bounds
+    informal: >-
+      Transfer amplitude g*g/(d*d+g*g) in [0,1], complements detuning share,
+      one exactly at resonance, zero exactly when decoupled, sign- and
+      scale-invariant, four times the weight product.
+  - declaration: LeanPool.TwoCarrierMixing.transfer_oscillation
+    informal: >-
+      Transfer oscillation: at any declared factor in [0,1] transferred
+      fraction lies between zero and the amplitude, attains both ends,
+      monotone in the factor, complements staying fraction; same in phase
+      form.
+  - declaration: LeanPool.TwoCarrierMixing.resonance_width
+    informal: >-
+      Resonance width: amplitude at least half exactly on absRat d <= absRat
+      g (width 2*absRat g), half exactly at d*d=g*g, general threshold t
+      cuts by t*(d*d) <= (1-t)*(g*g).
+  - declaration: LeanPool.TwoCarrierMixing.decoupling_limits
+    informal: >-
+      Decoupling limits: zero coupling gives zero transfer and bare spectrum
+      with pure weights; amplitude at most (g/d)^2 and at most 1/(1+n) under
+      n-fold dominance; shift at most (g*g)/(2*absRat d).
+  - declaration: LeanPool.TwoCarrierMixing.gap_not_identifiable
+    informal: >-
+      Gap non-identifiability proved: detuning-coupling swap fixes the
+      squared gap and complements the amplitude; (1,0) and (0,1) share gap
+      square 4 at amplitudes 0 and 1; signs invisible to gap and amplitude.
+  - declaration: LeanPool.TwoCarrierMixing.joint_identifiability
+    informal: >-
+      Joint identifiability: gap square with amplitude recovers both squares
+      exactly and equal data force equal squares; amplitude alone is scale-
+      blind, (1,1) versus (2,2).
+  - declaration: LeanPool.TwoCarrierMixing.falsification_thresholds
+    informal: >-
+      Kill criteria: gap below coupling floor, amplitude above one, half-
+      maximum outside the width, crossing at nonzero coupling, transfer
+      above amplitude, or above a quarter under threefold dominance each
+      kill the model.
+  - declaration: LeanPool.TwoCarrierMixing.capstone_two_carrier_mixing
+    informal: >-
+      Capstone combining spectrum, avoided crossing, orthogonality, weights,
+      amplitude, width, non-identifiability, and joint identification.
+      Candidate only; physical identification and parameter derivation
+      remain open.
+
+# Overlap note: SectorReadout proves readout theory for sector quantities
+# and DensityGradient proves density-gradient gate theory. This project
+# proves neither and contains no readout and no gradient: its subject is
+# the mixing gap and transfer amplitude of two coupled carriers, their
+# resonance width, decoupling enclosures, identifiability, and kill
+# criteria. Credits: C19 foundation Greg D. Partin (c19-core,
+# Apache-2.0); background record Joseph Bolle, Zenodo
+# 10.5281/zenodo.24525538, CC BY 4.0, distinct from this Apache-2.0
+# Lean source.
+tags:
+  - mathematical-physics
+  - spectral-theory
+  - identifiability
+  - falsification
+
+msc:
+  - 81Q05
+  - 82B20
