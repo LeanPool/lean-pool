@@ -3,129 +3,124 @@
 version: "v0.4"
 
 project:
-  name: "Cold-front reflection on a rational lattice: packet attainment and observational witnesses"
+  name: "Cold-front evolution as coupled-wave specialization: target attainment, A3667 and RXCJ0352 windows, and temperature-pair sign witnesses"
   description: >-
-    A rational two-medium lattice model with one-site shifts on both sides and sharp matching
-    from BounceInterface. Density contrast c and declared factor q give the impedance ratio z =
-    c*q. Under acoustic impedance Z = ρv, q is the dense-to-light wave-speed ratio. The
-    temperature-based model assumes its square is the temperature ratio. Equal lattice steps
-    specify the discrete coordinates. The model gives exact packet propagation and energy
-    balance and an explicit dense-side steady input for any desired outgoing light-side
-    amplitude. Rounded A3667 box points have positive reflected ratio in (362/1000, 566/1000).
-    At the centre contrast 137/100, three RXCJ0352.9+1941 input temperature pairs strictly
-    inside the published intervals realize negative, zero, and positive reflected packets. The
-    A3667 reflected ratio exceeds the RXCJ0352 ratio across the two rounded boxes. The
-    observational error model uses independent hard intervals, and the rounded boxes contain
-    rational points satisfying the observational constraints. Whether the discrete update
-    describes a physical cold front remains open.
+    Exact rational cold-front evolution specialized from
+    CoupledWaveReflection at zL=1, zR=c*q, reusing BounceInterface
+    cold-front intervals: acoustic impedance parameterization,
+    prescribed-target attainment with exact cancellation, A3667 and
+    RXCJ0352.9+1941 evolved windows, explicit RXCJ0352 temperature
+    pairs in the input intervals with negative, zero, and positive
+    signs, ordering, and sharp falsification thresholds.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
-  - title: "Cold-front evolution (original formalization)"
+  - title: "ColdFrontEvolution original Lean formalization"
     authors: ["Joe Bolle", "Kai"]
-    id: "https://github.com/malahydeal/lean-pool/tree/42681c437098c5e6e80459059515fe42d8863606/LeanPool/ColdFrontEvolution"
+    id: "https://github.com/malahydeal/lean-pool/tree/malahydeal/cold-front-evolution"
     type: "original-proof"
     relationship: "other"
     license: "Apache-2.0"
     note: >-
-      Original Lean code by Joe Bolle and Kai, submitted with Joe Bolle's
-      permission under Apache-2.0. Joe directed the research and model
-      choice; Kai produced the Lean formalization.
-  - title: "The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular Black Holes, and the Dark Sector"
+      Original Lean code by Joe Bolle with Kai, Apache-2.0, pinned to
+      branch malahydeal/cold-front-evolution of malahydeal/lean-pool.
+      Joe directed and designed the work and reviewed it; Kai
+      produced the Lean formalization.
+  - title: "Main paper (background)"
     authors: ["Joe Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
     type: "paper"
     relationship: "background"
-    license: "CC-BY-4.0"
+    license: "CC BY 4.0"
     note: >-
-      Candidate-model background distinct from the Apache-2.0 Lean source.
+      Distinct CC BY 4.0 background record, not the Apache-2.0 code
+      license.
   - title: "A moving cold front in the intergalactic medium of A3667"
     authors: ["A. Vikhlinin", "M. Markevitch", "S. S. Murray"]
     id: "arXiv:astro-ph/0008496"
     type: "paper"
     relationship: "background"
     note: >-
-      Observational input: density jump 3.9 ± 0.8, temperature drop factor
-      1.9 ± 0.2 (ApJ 551, 160). Printed values are treated as exact decimals
-      in independent symmetric hard intervals.
-  - title: "Cool-core, X-ray cavities and cold front revealed in RXCJ0352.9+1941 cluster by Chandra and GMRT observations"
+      Observational input: density jump 3.9 ± 0.8, temperature drop
+      factor 1.9 ± 0.2 (ApJ 551, 160), as exact decimals in
+      independent symmetric hard intervals.
+  - title: "Cool-core, X-ray cavities and cold front revealed in RXCJ0352.9+1941"
     authors: ["S. S. Sonkamble", "S. K. Kadam", "Surajit Paul", "M. B. Pandge", "P. K. Pawar", "M. K. Patil"]
     id: "arXiv:2404.19549"
     type: "paper"
     relationship: "background"
     note: >-
       Observational input: density jump 1.37 ± 0.05, temperatures
-      2.01 ± 0.19 / 3.45 ± 0.50 keV, spectral errors 90 percent confidence.
-      Printed values are treated as exact decimals in independent symmetric
-      hard intervals.
+      2.01 ± 0.19 / 3.45 ± 0.50 keV, spectral errors 90 percent
+      confidence, as exact decimals in independent symmetric hard
+      intervals.
   - title: "C19Core"
     authors: ["Greg D. Partin"]
-    id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
+    id: "https://github.com/gpartin/C19Core"
     type: "formalization"
     relationship: "background"
     license: "MIT"
     note: >-
-      Greg D. Partin's MIT-licensed C19 lattice foundation, credited as
-      background only. Partin is not a coauthor; no C19Core code is imported
-      or copied and no C19 result is used.
+      Greg D. Partin's MIT-licensed C19 lattice foundation, credited
+      as background only; Partin is not a coauthor and no C19 result
+      is used.
 
 related_formalizations:
-  - id: "https://github.com/LeanPool/lean-pool/blob/c7c8fb16c75352f1e794ea79fe755d3d71b3ef0c/LeanPool/BounceInterface/MeasuredColdFront.lean"
-    relationship: "builds-on"
-    note: "Uses BounceInterface's sharp matching, energy, and interval propagation laws."
-  - id: "https://github.com/LeanPool/lean-pool/pull/1620"
+  - id: "https://github.com/gpartin/C19Core"
     relationship: "other"
-    note: "Related shared two-medium packet dynamics. This contribution specializes to cold-front inputs."
-  - id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
-    relationship: "other"
-    note: "Greg D. Partin's MIT-licensed C19Core supplies lattice background."
+    note: "MIT-licensed C19Core by Greg D. Partin; background credit only."
 
 classification:
   msc2020: ["81Q05", "35P25"]
 
 status:
   scope: >-
-    The candidate model shifts by one site per step on each side in its discrete
-    coordinates. Its acoustic interpretation uses the declared ratio z = c*q with
-    q the speed ratio and q^2 specified by the input temperature ratio. Physical
-    applicability remains open. The rounded rational boxes contain rational
-    observational points under independent hard intervals. The three RXCJ0352
-    witnesses satisfy the original published temperature intervals strictly.
+    Main results are exactly the card main_declarations. Candidate
+    model only; bounce predicted, not measured. This project
+    specializes CoupledWaveReflection at zL=1, zR=c*q and reuses
+    BounceInterface cold-front intervals; it does not re-prove their
+    mains. Contrast c and rational factor q are declared inputs.
+    Under Z=rho*v, q is the speed ratio multiplying density
+    contrast; q^2 is the temperature ratio only under the stated
+    acoustic hypothesis. Equal one-site steps are in lattice
+    coordinates, separate from physical wave speeds; an acoustic
+    reading needs side-dependent physical spacing or rescaling.
+    Published errors are independent symmetric hard intervals with
+    differing confidence levels stated and no posterior, covariance,
+    or confidence conversion. RXCJ0352 sign witnesses include
+    explicit temperature pairs inside the input temperature
+    intervals with the stated squared ratios.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
-    - declaration: "LeanPool.ColdFrontEvolution.interface_matching_unique"
-      file: "LeanPool/ColdFrontEvolution/Interface.lean"
+    - declaration: "LeanPool.ColdFrontEvolution.specialization_impedance"
+      file: "LeanPool/ColdFrontEvolution/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.ColdFrontEvolution.evolve_outgoing"
-      file: "LeanPool/ColdFrontEvolution/Evolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.ColdFrontEvolution.no_early_signal"
-      file: "LeanPool/ColdFrontEvolution/Evolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.ColdFrontEvolution.invEvolve_evolve"
-      file: "LeanPool/ColdFrontEvolution/Evolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.ColdFrontEvolution.segmentEnergy_step"
-      file: "LeanPool/ColdFrontEvolution/Evolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.ColdFrontEvolution.packet_reflection_attainment"
+    - declaration: "LeanPool.ColdFrontEvolution.front_evolution_linear_reversible"
       file: "LeanPool/ColdFrontEvolution/Attainment.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.ColdFrontEvolution.packet_energy_split"
+    - declaration: "LeanPool.ColdFrontEvolution.front_finite_propagation"
       file: "LeanPool/ColdFrontEvolution/Attainment.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.ColdFrontEvolution.steady_stream_attainment"
+    - declaration: "LeanPool.ColdFrontEvolution.front_segment_energy_balance"
+      file: "LeanPool/ColdFrontEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontEvolution.front_interface_matching_unique"
+      file: "LeanPool/ColdFrontEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontEvolution.front_packet_reflection_attainment"
+      file: "LeanPool/ColdFrontEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontEvolution.front_steady_stream_attainment"
       file: "LeanPool/ColdFrontEvolution/Attainment.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -141,7 +136,11 @@ status:
       file: "LeanPool/ColdFrontEvolution/Measured.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.ColdFrontEvolution.rxcj_evolved_sign_open"
+    - declaration: "LeanPool.ColdFrontEvolution.rxcj_evolved_window"
+      file: "LeanPool/ColdFrontEvolution/Measured.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontEvolution.rxcj_temperature_witnesses"
       file: "LeanPool/ColdFrontEvolution/Measured.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -162,44 +161,42 @@ automation:
   methods:
     - method: "manual"
       tool_setup: >-
-        Joe Bolle directed the research, selected the declared model and
-        observational inputs, and is responsible for the submission. No
-        substantial human-written Lean proof is claimed.
+        Joe Bolle directed the research, designed the model and
+        project scope, selected the declared and observational
+        inputs, reviewed the formalization, and is responsible for
+        the submission.
     - method: "agent"
       tool_setup: >-
-        Kai, an AI system, produced the Lean formalization, audit, and
-        LeanPool port under Joe Bolle's direction.
+        Kai, an AI system, produced the Lean formalization, audit,
+        and LeanPool port under Joe Bolle's direction and review.
   notes: >-
-    Provenance is AI, not mix: human direction plus AI Lean formalization.
-    Original code by Joe Bolle and Kai is Apache-2.0 with Joe Bolle's
-    permission; the Zenodo deposit is CC BY 4.0 and C19Core is MIT, both
-    distinct background records.
+    AI provenance: Joe Bolle direction, design, and review plus
+    Kai formalization. Original code by Joe Bolle with Kai is
+    Apache-2.0; the Zenodo background record is CC BY 4.0 and
+    C19Core is MIT, both distinct.
 
 fidelity:
   divergences: >-
-    All physical inputs are declared model assumptions. The characteristic
-    evolution at equal steps in the discrete coordinates, pressure and velocity matching, and
-    impedance ratio z = c*q are the specified model; derivation from C19
-    dynamics or from plasma physics is not claimed. Cold-front intervals use
-    published errors from Vikhlinin et al. 2001 (arXiv:astro-ph/0008496) and
-    Sonkamble et al. 2024 (arXiv:2404.19549) as independent symmetric hard
-    intervals around exact printed decimals, not posteriors, with differing
-    confidence levels stated. The temperature factor is real conceptually;
-    Lean uses rational points and outward-rounded brackets, so A3667
-    endpoint 69/100, whose square is below 10/21, is not observationally
-    allowed and exact corner attainment is a rounded-box statement only.
-    RXCJ0352 sign witnesses are strict interior points at centre contrast
-    137/100. Overlap with CoupledWaveReflection dynamics and
-    ColdFrontMeasured boxes is fenced in the card and entry doc: the
-    headlines here are measured sign, ordering, and falsification as
-    theorems about explicit evolved packets.
+    All physical inputs are declared model assumptions. The coupled
+    characteristic evolution, pressure and velocity matching, and
+    impedance ratio c*q are the specified model; derivation from
+    C19 dynamics or plasma physics is not claimed. Equal one-site
+    lattice steps are not equal physical wave speeds. Cold-front
+    intervals use published errors from Vikhlinin et al. 2001
+    (arXiv:astro-ph/0008496) and Sonkamble et al. 2024
+    (arXiv:2404.19549) as independent symmetric hard intervals, not
+    posteriors. The q brackets are the landed BounceInterface
+    rational brackets; RXCJ0352 sign witnesses are additionally
+    given as explicit temperature pairs in the input intervals.
 
 review:
   status: "agent-reviewed"
   notes: >-
-    Entry module LeanPool.ColdFrontEvolution publicly imports the result
-    modules. Challenge and Submission use open LeanPool.ColdFrontEvolution
-    with explicit forall telescopes, import the core modules directly, and
-    differ only in proof terms: Challenge sorry per main, Submission a
-    single identifier per main. Imports aggregates entry, core modules, and
-    Submission, excluding Challenge.
+    Entry module LeanPool.ColdFrontEvolution publicly imports the
+    core modules and is registered as the card entry_module.
+    Challenge and Submission use open LeanPool.ColdFrontEvolution,
+    not a namespace, with challenge_pair registration, explicit
+    forall telescopes, and bare identifiers; they import the core
+    modules directly and differ only in proof terms. Imports lists
+    the entry, core modules, and Submission, excluding Challenge,
+    acyclic and mk_all-ready.

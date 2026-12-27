@@ -1,340 +1,284 @@
 /-
-Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
-public import LeanPool.ColdFrontEvolution.Interface
+public import LeanPool.ColdFrontEvolution.Basic
 
 /-!
-# Cold-front evolution: attainment
+# Cold-front attainment by specialization
 
-Candidate model only. Claims only what Lean proves.
-
-Attainment means an explicit initial state whose iterated evolution is computed exactly
-and exhibits the claimed reflected and transmitted amplitudes. A packet starting `n`
-sites out arrives after exactly `n` steps and after `n + 1 + k` steps the evolved state
-is exactly the reflected spike `R * A` and transmitted spike `T * A` at site `k`, with
-no other field anywhere. General profiles attain the same ratios site by site. A steady
-two-sided stream is a fixed point with continuous pressure, velocity, and flux. Any
-prescribed outgoing target is attained by an explicit dense-side incoming amplitude, and
-exact cancellation of the reflection is attained at an explicit amplitude. Sign of the
-attained reflection is characterised exactly.
+Every dynamical statement here is the corresponding
+`CoupledWaveReflection` result at `zL = 1`, `zR = c * q`:
+matching, propagation, reversibility, segment balance,
+packet and steady-state attainment are reused, not
+re-proved. The one additional corollary is the
+prescribed dense-side amplitude attaining a target
+outgoing light amplitude, from the shared two-sided map.
 -/
 
 namespace LeanPool.ColdFrontEvolution
 
 public section
 
-/--
-**Main: packet reflection attainment.** A spike of amplitude `A` starting `n` sites out
-on the light side, evolved for `n + 1 + k` steps, is exactly the reflected spike `R * A`
-at light site `k` and the transmitted spike `T * A` at dense site `k`, with both
-incoming fields identically zero and no outgoing amplitude at any other site. The
-coefficients are attained by the evolution, not read off a formula.
--/
-theorem packet_reflection_attainment : ∀ (p : FrontParams) (n k : Nat) (A : Rat),
-    (∀ i : Nat, (evolve p (spikeState n A) (n + 1 + k)).lightOut i
-        = if i = k then reflectCoeff (impedance p) * A
-          else 0) ∧ (∀ j : Nat, (evolve p (spikeState n A) (n + 1 + k)).denseOut j
-        = if j = k then transmitCoeff (impedance p) * A
-          else 0) ∧ (∀ i : Nat, (evolve p (spikeState n A) (n + 1 + k)).lightIn i = 0)
-    ∧ (∀ j : Nat, (evolve p (spikeState n A) (n + 1 + k)).denseIn j = 0) := by
-  intro p n k A
-  have ht : k < n + 1 + k := by omega
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro i
-    by_cases hi : i = k
-    · rw [hi]
-      rw [evolve_lightOut_of_lt p _ ht]
-      have e1 : n + 1 + k - 1 - k = n := by omega
-      rw [e1]
-      unfold spikeState outLight
-      grind
-    · by_cases hit : i < n + 1 + k
-      · rw [evolve_lightOut_of_lt p _ hit]
-        have hidx : n + 1 + k - 1 - i ≠ n := by omega
-        unfold spikeState outLight
-        grind
-      · have hi2 : n + 1 + k ≤ i := by omega
-        rw [evolve_lightOut_of_le p _ hi2]
-        unfold spikeState
-        grind
-  · intro j
-    by_cases hj : j = k
-    · rw [hj]
-      rw [evolve_denseOut_of_lt p _ ht]
-      have e1 : n + 1 + k - 1 - k = n := by omega
-      rw [e1]
-      unfold spikeState outDense
-      grind
-    · by_cases hjt : j < n + 1 + k
-      · rw [evolve_denseOut_of_lt p _ hjt]
-        have hidx : n + 1 + k - 1 - j ≠ n := by omega
-        unfold spikeState outDense
-        grind
-      · have hj2 : n + 1 + k ≤ j := by omega
-        rw [evolve_denseOut_of_le p _ hj2]
-        unfold spikeState
-        grind
-  · intro i
-    rw [evolve_lightIn]
-    unfold spikeState
-    grind
-  · intro j
-    rw [evolve_denseIn]
-    unfold spikeState
-    rfl
+/-- **Main: linearity and reversibility**, specialized. -/
+theorem front_evolution_linear_reversible :
+    ∀ {c q : Rat}, 0 < c → 0 < q →
+      ∀ (s u : LeanPool.CoupledWaveReflection.WaveState)
+        (k : Rat) (t : Nat),
+      frontEvolve c q t
+          (LeanPool.CoupledWaveReflection.addState s u)
+        = LeanPool.CoupledWaveReflection.addState
+            (frontEvolve c q t s) (frontEvolve c q t u)
+        ∧ frontEvolve c q t
+            (LeanPool.CoupledWaveReflection.scaleState k s)
+          = LeanPool.CoupledWaveReflection.scaleState k
+              (frontEvolve c q t s)
+        ∧ frontEvolve c q t
+            LeanPool.CoupledWaveReflection.zeroState
+          = LeanPool.CoupledWaveReflection.zeroState
+        ∧ LeanPool.CoupledWaveReflection.invStep 1 (c * q)
+            (frontStep c q s) = s
+        ∧ frontStep c q
+            (LeanPool.CoupledWaveReflection.invStep 1 (c * q) s)
+          = s
+        ∧ frontInvEvolve c q t (frontEvolve c q t s) = s := by
+  intro c q hc hq s u k t
+  unfold frontEvolve frontStep frontInvEvolve
+  exact LeanPool.CoupledWaveReflection.evolution_linear_reversible
+    (by grind) (Rat.mul_pos hc hq) s u k t
 
-/--
-Dense-side packet attainment: a spike from the dense side attains the cross amplitude on
-the light side and the sign-flipped reflection `-R * D` back into the dense side.
--/
-theorem dense_packet_attainment (p : FrontParams)
-    (n k : Nat) (D : Rat) : (evolve p (denseSpikeState n D)
-        (n + 1 + k)).lightOut k = crossCoeff (impedance p) * D
-    ∧ (evolve p (denseSpikeState n D)
-        (n + 1 + k)).denseOut k = -reflectCoeff (impedance p) * D := by
-  have ht : k < n + 1 + k := by omega
-  have e1 : n + 1 + k - 1 - k = n := by omega
+/-- **Main: finite propagation and exact outgoing
+fields**, specialized. No outgoing signal before
+arrival. -/
+theorem front_finite_propagation :
+    ∀ (c q : Rat)
+      (s : LeanPool.CoupledWaveReflection.WaveState) {N : Nat},
+      LeanPool.CoupledWaveReflection.BoundedSupport s N →
+      ∀ t : Nat,
+      LeanPool.CoupledWaveReflection.BoundedSupport
+          (frontEvolve c q t s) (N + t)
+        ∧ (∀ i, (frontEvolve c q t s).lr i = s.lr (i + t))
+        ∧ (∀ j, (frontEvolve c q t s).rl j = s.rl (j + t))
+        ∧ (∀ m i, (frontEvolve c q (m + 1 + i) s).ll i
+            = frontOutLight c q (s.lr m) (s.rl m))
+        ∧ (∀ m j, (frontEvolve c q (m + 1 + j) s).rr j
+            = frontOutDense c q (s.lr m) (s.rl m))
+        ∧ ((∀ i, i < t → s.lr i = 0)
+            → (∀ i, i < t → s.rl i = 0)
+            → (∀ i, s.ll i = 0) → (∀ i, s.rr i = 0)
+            → (∀ i, (frontEvolve c q t s).ll i = 0)
+              ∧ ∀ j, (frontEvolve c q t s).rr j = 0) := by
+  intro c q s N hN t
+  unfold frontEvolve frontOutLight frontOutDense
+  exact LeanPool.CoupledWaveReflection.finite_propagation_arrival
+    s hN t
+
+/-- **Main: segment energy balance**, specialized; the
+interface contributes nothing. -/
+theorem front_segment_energy_balance :
+    ∀ {c q : Rat}, 0 < c → 0 < q →
+      ∀ (s : LeanPool.CoupledWaveReflection.WaveState)
+        (n : Nat),
+      LeanPool.CoupledWaveReflection.segEnergy 1 (c * q)
+          (frontStep c q s) (n + 1)
+        - LeanPool.CoupledWaveReflection.segEnergy 1 (c * q)
+            s (n + 1)
+      = (s.lr (n + 1) * s.lr (n + 1)) / 1
+          + (s.rl (n + 1) * s.rl (n + 1)) / (c * q)
+          - (s.ll n * s.ll n) / 1
+          - (s.rr n * s.rr n) / (c * q)
+        ∧ 0 ≤ LeanPool.CoupledWaveReflection.segEnergy
+            1 (c * q) s n
+        ∧ (∀ {N : Nat},
+            LeanPool.CoupledWaveReflection.BoundedSupport s N →
+            ∀ t : Nat, N + t ≤ n →
+            LeanPool.CoupledWaveReflection.segEnergy 1 (c * q)
+                (frontEvolve c q t s) (n + 1)
+              = LeanPool.CoupledWaveReflection.segEnergy
+                  1 (c * q) s (n + 1))
+        ∧ (∀ {N : Nat},
+            LeanPool.CoupledWaveReflection.BoundedSupport s N →
+            ∀ k : Nat,
+            LeanPool.CoupledWaveReflection.segEnergy 1 (c * q)
+                s (N + 1 + k)
+              = LeanPool.CoupledWaveReflection.segEnergy
+                  1 (c * q) s (N + 1)) := by
+  intro c q hc hq s n
+  unfold frontStep frontEvolve
+  exact LeanPool.CoupledWaveReflection.segment_energy_balance
+    (by grind) (Rat.mul_pos hc hq) s n
+
+/-- **Main: unique pressure and velocity matching**,
+specialized. -/
+theorem front_interface_matching_unique :
+    ∀ {c q : Rat}, 0 < c → 0 < q →
+      ∀ (a d : Rat)
+        (s : LeanPool.CoupledWaveReflection.WaveState),
+      a + frontOutLight c q a d = frontOutDense c q a d + d
+        ∧ (a - frontOutLight c q a d) / 1
+            = (frontOutDense c q a d - d) / (c * q)
+        ∧ (∀ b e : Rat, a + b = e + d →
+            (a - b) / 1 = (e - d) / (c * q) →
+            b = frontOutLight c q a d
+              ∧ e = frontOutDense c q a d)
+        ∧ s.lr 0 + (frontStep c q s).ll 0
+            = (frontStep c q s).rr 0 + s.rl 0
+        ∧ (s.lr 0 - (frontStep c q s).ll 0) / 1
+            = ((frontStep c q s).rr 0 - s.rl 0) / (c * q) := by
+  intro c q hc hq a d s
+  unfold frontOutLight frontOutDense frontStep
+  exact LeanPool.CoupledWaveReflection.interface_continuity_unique
+    (by grind) (Rat.mul_pos hc hq) a d s
+
+/-- **Main: packet attainment**, specialized, with the
+evolved ratio identified. -/
+theorem front_packet_reflection_attainment :
+    ∀ {c q : Rat}, 0 < c → 0 < q →
+      ∀ (A : Rat) (n k : Nat),
+      (∀ t, t ≤ n →
+          frontEvolve c q t
+              (LeanPool.CoupledWaveReflection.spikeState A n)
+            = LeanPool.CoupledWaveReflection.spikeState
+                A (n - t))
+        ∧ frontEvolve c q (n + 1 + k)
+            (LeanPool.CoupledWaveReflection.spikeState A n)
+          = LeanPool.CoupledWaveReflection.reflectedState
+              (LeanPool.CoupledWaveReflection.reflCoeff
+                1 (c * q) * A)
+              (LeanPool.CoupledWaveReflection.transCoeff
+                1 (c * q) * A) k
+        ∧ (∀ f : Nat → Rat, ∀ m i : Nat,
+            (frontEvolve c q (m + 1 + i)
+                (LeanPool.CoupledWaveReflection.packetState
+                  f)).ll i
+              = LeanPool.CoupledWaveReflection.reflCoeff
+                  1 (c * q) * f m
+            ∧ (frontEvolve c q (m + 1 + i)
+                (LeanPool.CoupledWaveReflection.packetState
+                  f)).rr i
+              = LeanPool.CoupledWaveReflection.transCoeff
+                  1 (c * q) * f m)
+        ∧ LeanPool.CoupledWaveReflection.segEnergy 1 (c * q)
+            (frontEvolve c q (n + 1 + k)
+              (LeanPool.CoupledWaveReflection.spikeState A n))
+            (k + 1)
+          = LeanPool.CoupledWaveReflection.segEnergy 1 (c * q)
+              (LeanPool.CoupledWaveReflection.spikeState A n)
+              (n + 1)
+        ∧ evolvedRatio c q
+            = LeanPool.BounceInterface.rFromZRatio (c * q) := by
+  intro c q hc hq A n k
+  have h :=
+    LeanPool.CoupledWaveReflection.packet_reflection_attained
+      (zL := 1) (zR := c * q) (by grind)
+      (Rat.mul_pos hc hq) A n k
+  unfold frontEvolve
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, evolvedRatio_eq c q⟩
+
+/-- **Main: steady-stream attainment**, specialized. -/
+theorem front_steady_stream_attainment :
+    ∀ {c q : Rat}, 0 < c → 0 < q →
+      ∀ (a d : Rat) (t i j : Nat),
+      frontStep c q
+          (LeanPool.CoupledWaveReflection.steadyState
+            1 (c * q) a d)
+        = LeanPool.CoupledWaveReflection.steadyState
+            1 (c * q) a d
+        ∧ frontEvolve c q t
+            (LeanPool.CoupledWaveReflection.steadyState
+              1 (c * q) a d)
+          = LeanPool.CoupledWaveReflection.steadyState
+              1 (c * q) a d
+        ∧ LeanPool.CoupledWaveReflection.pressureL
+            (LeanPool.CoupledWaveReflection.steadyState
+              1 (c * q) a d) i
+          = LeanPool.CoupledWaveReflection.pressureR
+              (LeanPool.CoupledWaveReflection.steadyState
+                1 (c * q) a d) j
+        ∧ LeanPool.CoupledWaveReflection.velocityL 1
+            (LeanPool.CoupledWaveReflection.steadyState
+              1 (c * q) a d) i
+          = LeanPool.CoupledWaveReflection.velocityR (c * q)
+              (LeanPool.CoupledWaveReflection.steadyState
+                1 (c * q) a d) j
+        ∧ LeanPool.CoupledWaveReflection.fluxL 1
+            (LeanPool.CoupledWaveReflection.steadyState
+              1 (c * q) a d) i
+          = LeanPool.CoupledWaveReflection.fluxR (c * q)
+              (LeanPool.CoupledWaveReflection.steadyState
+                1 (c * q) a d) j
+        ∧ (LeanPool.CoupledWaveReflection.steadyState
+            1 (c * q) a 0).ll 0
+          = LeanPool.CoupledWaveReflection.reflCoeff
+              1 (c * q) * a
+        ∧ (LeanPool.CoupledWaveReflection.steadyState
+            1 (c * q) a 0).rr 0
+          = LeanPool.CoupledWaveReflection.transCoeff
+              1 (c * q) * a := by
+  intro c q hc hq a d t i j
+  unfold frontStep frontEvolve
+  exact LeanPool.CoupledWaveReflection.steady_mode_attained
+    (by grind) (Rat.mul_pos hc hq) a d t i j
+
+/-- **Main: prescribed-target attainment.** The explicit
+dense-side amplitude attains any prescribed outgoing
+light target `Y`, as a steady stream; exact
+cancellation `Y = 0` is included, so vanishing
+reflection alone does not prove matching. This is the
+additional corollary of the shared two-sided map. -/
+theorem target_reflection_attainment :
+    ∀ {c q : Rat}, 0 < c → 0 < q →
+      ∀ (A Y : Rat), ∃ D : Rat,
+      D = ((1 + c * q) * Y - (c * q - 1) * A) / 2
+        ∧ frontOutLight c q A D = Y
+        ∧ (∀ t : Nat,
+            (frontEvolve c q t
+              (LeanPool.CoupledWaveReflection.steadyState
+                1 (c * q) A D)).ll 0 = Y)
+        ∧ (Y = 0 → D = -(c * q - 1) * A / 2) := by
+  intro c q hc hq A Y
+  have hz : (0 : Rat) < c * q := Rat.mul_pos hc hq
+  refine ⟨((1 + c * q) * Y - (c * q - 1) * A) / 2, rfl, ?_, ?_, ?_⟩
+  · unfold frontOutLight
+      LeanPool.CoupledWaveReflection.outL
+    grind
+  · intro t
+    have h :=
+      LeanPool.CoupledWaveReflection.steady_mode_attained
+        (zL := 1) (zR := c * q) (by grind) hz A
+        (((1 + c * q) * Y - (c * q - 1) * A) / 2) t 0 0
+    unfold frontEvolve
+    rw [h.2.1]
+    unfold LeanPool.CoupledWaveReflection.steadyState
+      LeanPool.CoupledWaveReflection.outL
+    grind
+  · intro hY
+    rw [hY]; grind
+
+/-- **Main: sign of the attained reflection** decided
+by `c * q` against `1`. -/
+theorem reflection_sign_attainment :
+    ∀ {c q : Rat}, 0 < c → 0 < q →
+      (0 < evolvedRatio c q ↔ 1 < c * q)
+        ∧ (evolvedRatio c q < 0 ↔ c * q < 1)
+        ∧ (evolvedRatio c q = 0 ↔ c * q = 1) := by
+  intro c q hc hq
+  have hz : (0 : Rat) < c * q := Rat.mul_pos hc hq
+  rw [evolvedRatio_eq_refl]
+  refine ⟨LeanPool.CoupledWaveReflection.reflCoeff_pos_iff
+      (by grind) hz,
+    LeanPool.CoupledWaveReflection.reflCoeff_neg_iff
+      (by grind) hz, ?_⟩
   constructor
-  · rw [evolve_lightOut_of_lt p _ ht, e1]
-    unfold denseSpikeState outLight
-    grind
-  · rw [evolve_denseOut_of_lt p _ ht, e1]
-    unfold denseSpikeState outDense
-    grind
-
-/--
-General profile attainment: an arbitrary incoming profile `f` on the light side, evolved
-`t` steps, has reflected field `R * f (t - 1 - k)` and transmitted field `T * f (t - 1 -
-k)` at every reached site `k`. The packet is the special case, not the mechanism.
--/
-theorem profile_attainment (p : FrontParams)
-    (f : Nat → Rat) {t k : Nat} (hk : k < t) : (evolve p (profileState f) t).lightOut k
-        = reflectCoeff (impedance p) * f (t - 1 - k)
-    ∧ (evolve p (profileState f) t).denseOut k
-        = transmitCoeff (impedance p) * f (t - 1 - k) := by
-  constructor
-  · rw [evolve_lightOut_of_lt p _ hk]
-    unfold profileState outLight
-    grind
-  · rw [evolve_denseOut_of_lt p _ hk]
-    unfold profileState outDense
-    grind
-
-/--
-**Main: packet energy split attainment.** The attained reflected and transmitted spikes
-carry exactly the reflected and transmitted fractions of the incident energy `A^2`, the
-two fractions sum to the whole, and the segment energy of the evolved state, in any
-segment containing site `k`, equals the incident segment energy exactly.
--/
-theorem packet_energy_split : ∀ {p : FrontParams} (_hz : 0 < impedance p)
-      (n k : Nat) (A : Rat), (evolve p (spikeState n A) (n + 1 + k)).lightOut k
-        * (evolve p (spikeState n A)
-            (n + 1 + k)).lightOut k = reflectCoeff (impedance p)
-          * reflectCoeff (impedance p) * (A * A)
-    ∧ ((evolve p (spikeState n A) (n + 1 + k)).denseOut k * (evolve p (spikeState n A)
-            (n + 1 + k)).denseOut k) / impedance p = (transmitCoeff (impedance p)
-          * transmitCoeff (impedance p) / impedance p) * (A * A)
-    ∧ reflectCoeff (impedance p) * reflectCoeff (impedance p)
-        + transmitCoeff (impedance p) * transmitCoeff (impedance p) / impedance p = 1
-    ∧ ∀ N : Nat, k < N → n < N → segmentEnergy p
-          (evolve p (spikeState n A) (n + 1 + k)) N = A * A := by
-  intro p hz n k A
-  have h := packet_reflection_attainment p n k A
-  have hk1 := h.1 k
-  have hk2 := h.2.1 k
-  simp only [ite_eq_left] at hk1 hk2
-  refine ⟨by rw [hk1]; grind, by rw [hk2]; grind, (energy_fractions_partition hz).1, ?_⟩
-  intro N hkN _
-  rw [segmentEnergy_eq]
-  have hsum : ∀ (g : Nat → Rat) (c : Rat), (∀ i, g i = if i = k then c else 0) →
-      sumTo (fun i => g i * g i) N = c * c := by
-    intro g c hg
-    have hgen : ∀ m, sumTo (fun i => g i * g i) m = if k < m then c * c else 0 := by
-      intro m
-      induction m with
-      | zero =>
-        show (0 : Rat) = if k < 0 then c * c else 0
-        grind
-      | succ m ih =>
-        show sumTo (fun i => g i * g i) m + g m * g m
-            = if k < m + 1 then c * c else 0
-        rw [ih, hg m]
-        by_cases hm : m = k
-        · subst hm
-          grind
-        · grind
-    rw [hgen N]
-    grind
-  have hzero : ∀ g : Nat → Rat, (∀ i, g i = 0) → sumTo (fun i => g i * g i) N = 0 := by
-    intro g hg
-    exact sumTo_eq_zero_of_forall
-      (fun i => by rw [hg i]; grind) N
-  rw [hzero _ h.2.2.1, hsum _ _ h.1, hsum _ _ h.2.1, hzero _ h.2.2.2]
-  have hpart := (energy_fractions_partition hz).1
-  grind
-
-/--
-**Main: steady stream attainment.** The constant two-sided stream with incoming
-amplitudes `A` and `D` and outgoing fields at the interface output is a fixed point of
-the evolution at every step count, with continuous pressure, velocity, and flux across
-the front at site `0`.
--/
-theorem steady_stream_attainment : ∀ {p : FrontParams} (_hz : 0 < impedance p)
-      (A D : Rat) (t : Nat), evolve p (steadyState (impedance p) A D) t
-        = steadyState (impedance p) A D
-    ∧ pressureLight (steadyState (impedance p) A D) 0
-        = pressureDense (steadyState (impedance p) A D) 0
-    ∧ velocityLight (steadyState (impedance p) A D) 0 = velocityDense (impedance p)
-            (steadyState (impedance p) A D) 0
-    ∧ fluxLight (steadyState (impedance p) A D) 0 = fluxDense (impedance p)
-            (steadyState (impedance p) A D) 0 := by
-  intro p hz A D t
-  have hstep : step p (steadyState (impedance p) A D)
-      = steadyState (impedance p) A D := by
-    apply FrontState.ext_fields <;> intro i
-    · rfl
-    · cases i with
-      | zero => rfl
-      | succ k => rfl
-    · cases i with
-      | zero => rfl
-      | succ k => rfl
-    · rfl
-  have hevolve : ∀ t : Nat, evolve p (steadyState (impedance p) A D) t
-        = steadyState (impedance p) A D := by
-    intro t
-    induction t with
-    | zero => rfl
-    | succ k ih =>
-      unfold evolve
-      rw [ih, hstep]
-  refine ⟨hevolve t, ?_, ?_, ?_⟩
-  · unfold pressureLight pressureDense steadyState
-    exact out_pressure_match (by grind) A D
-  · unfold velocityLight velocityDense steadyState
-    exact out_velocity_match (by grind) (by grind) A D
-  · unfold fluxLight fluxDense steadyState
-    exact interface_flux_continuous (by grind)
-      (by grind) A D
-
-/--
-**Main: target reflection attainment.** For any prescribed outgoing light-side target
-`Y` and any incoming light amplitude `A`, the explicit dense-side incoming amplitude `D
-= ((z + 1) * Y - (z - 1) * A) / 2` attains `Y` exactly, both as a steady stream fixed by
-the evolution and as the interface output. In particular exact cancellation `Y = 0` is
-attained at `D = -(z - 1) * A / 2`, so a vanishing reflection does not by itself prove
-matching when a dense-side stream is present.
--/
-theorem target_reflection_attainment : ∀ {z : Rat} (_hz : 0 < z) (A Y : Rat), ∃ D : Rat,
-      D = ((z + 1) * Y - (z - 1) * A) / 2 ∧ outLight z A D = Y
-      ∧ ∀ p : FrontParams, impedance p = z → ∀ t : Nat,
-        (evolve p (steadyState z A D) t).lightOut 0 = Y := by
-  intro z hz A Y
-  refine ⟨((z + 1) * Y - (z - 1) * A) / 2, rfl, ?_, ?_⟩
-  · unfold outLight reflectCoeff LeanPool.BounceInterface.rFromZRatio crossCoeff
-    grind
-  · intro p hp t
-    have h := steady_stream_attainment
-      (p := p) (by rw [hp]; exact hz) A
-      (((z + 1) * Y - (z - 1) * A) / 2) t
-    rw [hp] at h
-    rw [h.1]
-    unfold steadyState outLight reflectCoeff LeanPool.BounceInterface.rFromZRatio crossCoeff
-    grind
-
-/--
-Cancellation amplitude, singled out: the dense-side stream that exactly cancels the
-reflection of `A`.
--/
-theorem reflection_cancellation {z : Rat}
-    (hz : 0 < z) (A : Rat) : outLight z A (-(z - 1) * A / 2) = 0 := by
-  have h := target_reflection_attainment hz A 0
-  obtain ⟨D, hD, hY, -⟩ := h
-  have e1 : D = -(z - 1) * A / 2 := by
-    rw [hD]; grind
-  rw [e1] at hY
-  exact hY
-
-/--
-**Main: sign of the attained reflection.** For a positive incident packet, the attained
-reflected amplitude is positive iff `z > 1`, negative iff `z < 1`, and zero iff `z = 1`,
-at every attained site and step count of the form `n + 1 + k`. Sign is a property of the
-evolved state, decided by the impedance ratio alone.
--/
-theorem reflection_sign_attainment : ∀ {p : FrontParams} (_hz : 0 < impedance p)
-      (n k : Nat) {A : Rat} (_hA : 0 < A), (0 < (evolve p (spikeState n A)
-          (n + 1 + k)).lightOut k ↔ 1 < impedance p) ∧ ((evolve p (spikeState n A)
-          (n + 1 + k)).lightOut k < 0 ↔ impedance p < 1) ∧ ((evolve p (spikeState n A)
-          (n + 1 + k)).lightOut k = 0 ↔ impedance p = 1) := by
-  intro p hz n k A hA
-  have h := (packet_reflection_attainment p n k A).1 k
-  rw [h]; simp only [ite_eq_left]
-  refine ⟨?_, ?_, ?_⟩
-  · constructor
-    · intro hpos
-      by_cases hz1 : 1 < impedance p
-      · exact hz1
-      · have hle : reflectCoeff (impedance p) ≤ 0 :=
-          (reflect_nonpos_iff hz).mpr (by grind)
-        have := mul_nonpos_of_nonneg_of_nonpos
-          (show (0 : Rat) ≤ A by grind) hle
-        grind
-    · intro hz1
-      exact Rat.mul_pos ((reflect_pos_iff hz).mpr hz1) hA
-  · constructor
-    · intro hneg
-      by_cases hz1 : impedance p < 1
-      · exact hz1
-      · have hge : 0 ≤ reflectCoeff (impedance p) :=
-          (reflect_nonneg_iff hz).mpr (by grind)
-        have := Rat.mul_nonneg hge
-          (show (0 : Rat) ≤ A by grind)
-        grind
-    · intro hz1
-      have hneg := mul_neg_of_pos_of_neg hA
-        ((reflect_neg_iff hz).mpr hz1)
-      grind
-  · constructor
-    · intro hzero
-      have hR : reflectCoeff (impedance p) = 0 := by
-        cases Rat.mul_eq_zero.mp hzero with
-        | inl h1 =>
-          exact h1
-        | inr h1 => grind
-      exact (reflect_zero_iff hz).mp hR
-    · intro hz1
-      have hR : reflectCoeff (impedance p) = 0 :=
-        (reflect_zero_iff hz).mpr hz1
-      rw [hR]
-      grind
-
-/--
-Attainment is not unique: the steady stream and the packet both attain reflected
-amplitude `R * A`, in genuinely different states when `A ≠ 0` (the steady incoming field
-is `A` everywhere, the attained packet incoming field is zero everywhere).
--/
-theorem attainment_nonunique {p : FrontParams}
-    (A : Rat) (hA : A ≠ 0) (n k : Nat) : (steadyState (impedance p) A 0).lightOut 0
-        = reflectCoeff (impedance p) * A ∧ (evolve p (spikeState n A)
-          (n + 1 + k)).lightOut k = reflectCoeff (impedance p) * A
-    ∧ (steadyState (impedance p) A 0).lightIn 0
-        ≠ (evolve p (spikeState n A)
-            (n + 1 + k)).lightIn 0 := by
-  have h := packet_reflection_attainment p n k A
-  refine ⟨?_, ?_, ?_⟩
-  · unfold steadyState outLight
-    grind
-  · have hk := h.1 k
-    grind
-  · have h0 := h.2.2.1 0
-    unfold steadyState
-    rw [h0]
-    exact hA
+  · intro h
+    exact ((LeanPool.CoupledWaveReflection.reflCoeff_eq_zero_iff
+      (by grind) hz).mp h).symm
+  · intro h
+    exact (LeanPool.CoupledWaveReflection.reflCoeff_eq_zero_iff
+      (by grind) hz).mpr h.symm
 
 end
 
