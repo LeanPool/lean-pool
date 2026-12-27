@@ -8,7 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.Data.ZMod.Units
-public import Mathlib.Data.Nat.PrimeFin
+import Mathlib.Data.Fintype.Powerset
+import LeanPool.CommutativeAlgebraToolkit.SemilocalStableRange
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.RingTheory.Int.Basic
 
@@ -26,10 +27,9 @@ here is by induction on the size, with only two kinds of integral matrices of de
 Both have determinant `1` by the matrix determinant lemma, and both lift from `ℤ/N` to `ℤ`
 entry by entry. The steps are:
 
-1. **Stable range one for `ℤ/N`** (`exists_isUnit_add_mul`): if `z x + y = 1` in `ℤ/N`, `N ≠ 0`,
-   then `x + t y` is a unit for some `t`; take for `t` the product of the primes dividing `N`
-   but not `x`.
-2. **Columns** (`exists_mulVec_eq_single`): with at least two coordinates, the reductions of
+1. **Stable range one for `ℤ/N`** comes from the pooled `IsCoprime.exists_isUnit_add_mul`:
+   if `z x + y = 1` in `ℤ/N`, `N ≠ 0`, then `x + t y` is a unit for some `t`.
+2. **Columns** (`reach_single`): with at least two coordinates, the reductions of
    integral matrices carry every unimodular vector of `(ℤ/N)ⁿ` to the basis vector `e_s`; the
    last column of a matrix of determinant one is unimodular.
 3. **Blocks** (`mem_range_of_toBlocks`): a matrix of determinant one of the block shape
@@ -47,48 +47,14 @@ namespace LeanPool.LinearGroupsZModN
 
 open Matrix
 
-/-! ### Stable range one for `ℤ/N` -/
-
-/-- **Stable range one for `ℤ/N`.** For `N ≠ 0`, if `z x + y = 1` in `ℤ/N` then `x + t y` is a
-unit for some `t`: take for `t` the product of the primes dividing `N` but not a lift of `x`. -/
-theorem exists_isUnit_add_mul {N : ℕ} (hN : N ≠ 0) {x y z : ZMod N} (h : z * x + y = 1) :
-    ∃ t : ZMod N, IsUnit (x + t * y) := by
-  classical
-  obtain ⟨X, rfl⟩ := ZMod.intCast_surjective x
-  obtain ⟨Y, rfl⟩ := ZMod.intCast_surjective y
-  obtain ⟨Z, rfl⟩ := ZMod.intCast_surjective z
-  have hdiv : (N : ℤ) ∣ Z * X + Y - 1 := by
-    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
-    push_cast
-    rw [h, sub_self]
-  set T : ℕ := ∏ p ∈ N.primeFactors.filter (fun p : ℕ ↦ ¬ (p : ℤ) ∣ X), p with hT
-  refine ⟨((T : ℤ) : ZMod N), ?_⟩
-  rw [show ((X : ZMod N) + ((T : ℤ) : ZMod N) * (Y : ZMod N)) = ((X + T * Y : ℤ) : ZMod N) by
-    push_cast; ring, ZMod.isUnit_intCast_iff_isCoprime, Int.isCoprime_iff_nat_coprime,
-    Int.natAbs_natCast]
-  refine Nat.coprime_of_dvd fun k hk hkN hkXY ↦ ?_
-  have hkZ : Prime (k : ℤ) := Nat.prime_iff_prime_int.mp hk
-  have hkN' : (k : ℤ) ∣ N := Int.natCast_dvd_natCast.mpr hkN
-  have hkXY' : (k : ℤ) ∣ X + T * Y := Int.natCast_dvd.mpr hkXY
-  have hk1 : ¬ (k : ℤ) ∣ 1 := hkZ.not_dvd_one
-  by_cases hkX : (k : ℤ) ∣ X
-  · have hTY : (k : ℤ) ∣ T * Y := by simpa using dvd_sub hkXY' hkX
-    rcases hkZ.dvd_or_dvd hTY with hkT | hkY
-    · obtain ⟨p, hp, hkp⟩ := Prime.dvd_finsetProd_iff (Nat.Prime.prime hk) _ |>.mp
-        (Int.natCast_dvd_natCast.mp hkT)
-      rw [Finset.mem_filter] at hp
-      have hp' : p.Prime := Nat.prime_of_mem_primeFactors hp.1
-      rw [(Nat.prime_dvd_prime_iff_eq hk hp').mp hkp] at hkX
-      exact hp.2 hkX
-    · apply hk1
-      have h1 := dvd_trans hkN' hdiv
-      have h2 : (k : ℤ) ∣ Z * X + Y := dvd_add (dvd_mul_of_dvd_right hkX _) hkY
-      simpa using dvd_sub h2 h1
-  · apply hkX
-    have hkT : (k : ℤ) ∣ T :=
-      Int.natCast_dvd_natCast.mpr (Finset.dvd_prod_of_mem (fun p : ℕ ↦ p) (Finset.mem_filter.mpr
-        ⟨Nat.mem_primeFactors.mpr ⟨hk, hkN, hN⟩, hkX⟩))
-    simpa using dvd_sub hkXY' (dvd_mul_of_dvd_left hkT Y)
+/-- Specialize the pooled semilocal stable range theorem to positive-modulus residue rings. -/
+private theorem exists_isUnit_add_mul_zmod {N : ℕ} (hN : N ≠ 0) {x y z : ZMod N}
+    (h : z * x + y = 1) : ∃ t : ZMod N, IsUnit (x + t * y) := by
+  let _ : NeZero N := ⟨hN⟩
+  let _ : Finite (MaximalSpectrum (ZMod N)) :=
+    Finite.of_injective (fun m : MaximalSpectrum (ZMod N) ↦ (m.asIdeal : Set (ZMod N)))
+      fun _ _ eq ↦ MaximalSpectrum.ext (SetLike.coe_injective eq)
+  exact IsCoprime.exists_isUnit_add_mul ⟨z, 1, by simpa using h⟩
 
 /-! ### Two kinds of elementary matrices -/
 
@@ -105,10 +71,11 @@ theorem elementary_mulVec (u v : ι → R) (h : v ⬝ᵥ u = 0) (x : ι → R) :
     (elementary u v h : Matrix ι ι R) *ᵥ x = x + (v ⬝ᵥ x) • u := by
   simp [elementary, add_mulVec, vecMulVec_mulVec]
 
-/-- Reduction of `1 + u vᵀ` is `1 + ū v̄ᵀ`. -/
+/-- Reduction of an elementary matrix applies the homomorphism to both vectors. -/
 theorem map_elementary {S : Type*} [CommRing S] (φ : R →+* S) (u v : ι → R)
-    (h : v ⬝ᵥ u = 0) (h' : (φ ∘ v) ⬝ᵥ (φ ∘ u) = 0) :
-    SpecialLinearGroup.map φ (elementary u v h) = elementary (φ ∘ u) (φ ∘ v) h' := by
+    (h : v ⬝ᵥ u = 0) :
+    SpecialLinearGroup.map φ (elementary u v h) =
+      elementary (φ ∘ u) (φ ∘ v) (by rw [← RingHom.map_dotProduct, h, map_zero]) := by
   ext i j
   change φ ((1 + vecMulVec u v) i j) = ((1 : Matrix ι ι S) + vecMulVec (φ ∘ u) (φ ∘ v)) i j
   by_cases hij : i = j <;> simp [vecMulVec_apply, hij]
@@ -125,6 +92,13 @@ def liftVec {ι : Type*} {N : ℕ} (u : ι → ZMod N) : ι → ℤ := fun i ↦
 theorem liftVec_apply_eq_zero {ι : Type*} {N : ℕ} {u : ι → ZMod N} {s : ι} (hu : u s = 0) :
     liftVec u s = 0 := by
   simp [liftVec, hu]
+
+private theorem liftVec_single_one {ι : Type*} [DecidableEq ι] {N : ℕ} (s : ι) :
+    liftVec (N := N) (Pi.single s 1) = Pi.single s (((1 : ZMod N).cast : ℤ)) := by
+  ext i
+  by_cases hi : i = s
+  · subst hi; simp [liftVec]
+  · simp [liftVec, hi]
 
 /-! ### Reachability of vectors under reductions of integral matrices -/
 
@@ -148,10 +122,8 @@ theorem Reach.trans {x y z : ι → ZMod N} (hxy : Reach x y) (hyz : Reach y z) 
 
 theorem elementary_mem_reductionRange (u v : ι → ZMod N) (h : v ⬝ᵥ u = 0)
     (h' : liftVec v ⬝ᵥ liftVec u = 0) : elementary u v h ∈ reductionRange ι N := by
-  have hu : (Int.castRingHom (ZMod N)) ∘ liftVec u = u := funext fun i ↦ by simp
-  have hv : (Int.castRingHom (ZMod N)) ∘ liftVec v = v := funext fun i ↦ by simp
   refine ⟨elementary _ _ h', ?_⟩
-  rw [map_elementary _ _ _ _ (by rw [hu, hv]; exact h)]
+  rw [map_elementary]
   ext i j
   simp [elementary, vecMulVec_apply]
 
@@ -160,24 +132,14 @@ theorem reach_rowOp (s : ι) {v : ι → ZMod N} (hv : v s = 0) (x : ι → ZMod
     Reach x (x + (v ⬝ᵥ x) • Pi.single s 1) := by
   refine ⟨elementary (Pi.single s 1) v (by simp [dotProduct_single, hv]),
     elementary_mem_reductionRange _ _ _ ?_, elementary_mulVec _ _ _ _⟩
-  have : liftVec (N := N) (Pi.single s 1) = Pi.single s (((1 : ZMod N).cast : ℤ)) := by
-    ext i
-    by_cases hi : i = s
-    · subst hi; simp [liftVec]
-    · simp [liftVec, hi]
-  rw [this, dotProduct_single, liftVec_apply_eq_zero hv, zero_mul]
+  rw [liftVec_single_one, dotProduct_single, liftVec_apply_eq_zero hv, zero_mul]
 
 /-- **Column operation.** `x ↦ x + x_s u` for `u_s = 0`. -/
 theorem reach_colOp (s : ι) {u : ι → ZMod N} (hu : u s = 0) (x : ι → ZMod N) :
     Reach x (x + x s • u) := by
   refine ⟨elementary u (Pi.single s 1) (by simp [single_dotProduct, hu]),
     elementary_mem_reductionRange _ _ _ ?_, by simp [elementary_mulVec, single_dotProduct]⟩
-  have : liftVec (N := N) (Pi.single s 1) = Pi.single s (((1 : ZMod N).cast : ℤ)) := by
-    ext i
-    by_cases hi : i = s
-    · subst hi; simp [liftVec]
-    · simp [liftVec, hi]
-  rw [this, single_dotProduct, liftVec_apply_eq_zero hu, mul_zero]
+  rw [liftVec_single_one, single_dotProduct, liftVec_apply_eq_zero hu, mul_zero]
 
 /-- **Unimodular vectors.** For `N ≠ 0` and two distinct coordinates `s ≠ j`, every unimodular
 vector of `(ℤ/N)^ι` is carried to `e_s` by the reduction of an integral matrix of determinant
@@ -186,21 +148,20 @@ theorem reach_single (hN : N ≠ 0) {s j : ι} (hj : j ≠ s) {c w : ι → ZMod
     (hw : w ⬝ᵥ c = 1) : Reach c (Pi.single s 1) := by
   classical
   -- Step 1: make the `s`-coordinate a unit.
-  set w' := Function.update w s 0 with hw'
+  set w' := Function.update w s 0
   have hsplit : w s * c s + w' ⬝ᵥ c = 1 := by
     rw [← hw]
     conv_rhs => rw [show w = w' + Pi.single s (w s) by
       ext i; by_cases hi : i = s <;> simp [w', hi]]
     rw [add_dotProduct, single_dotProduct, add_comm]
-  obtain ⟨t, ht⟩ := exists_isUnit_add_mul hN hsplit
+  obtain ⟨t, ht⟩ := exists_isUnit_add_mul_zmod hN hsplit
   have hv : (t • w') s = 0 := by simp [w']
-  set a := c s + t * (w' ⬝ᵥ c) with ha
-  set x₁ := c + ((t • w') ⬝ᵥ c) • Pi.single s (1 : ZMod N) with hx₁
+  set a := c s + t * (w' ⬝ᵥ c)
+  set x₁ := c + ((t • w') ⬝ᵥ c) • Pi.single s (1 : ZMod N)
   have hx₁s : x₁ s = a := by simp [x₁, a, smul_dotProduct]
-  have hx₁i : ∀ i, i ≠ s → x₁ i = c i := fun i hi ↦ by simp [x₁, hi]
   refine (reach_rowOp s hv c).trans ?_
   -- Step 2: clear the other coordinates.
-  set u₂ : ι → ZMod N := fun i ↦ if i = s then 0 else -(x₁ i * a⁻¹) with hu₂
+  set u₂ : ι → ZMod N := fun i ↦ if i = s then 0 else -(x₁ i * a⁻¹)
   have hu₂s : u₂ s = 0 := by simp [u₂]
   have hx₂ : x₁ + x₁ s • u₂ = a • Pi.single s 1 := by
     ext i
@@ -362,13 +323,8 @@ theorem surjective_of_equiv {α β : Type*} [Fintype α] [DecidableEq α] [Finty
   intro B
   obtain ⟨A, hA⟩ := h (SpecialLinearGroup.reindex (ZMod N) e.symm B)
   refine ⟨SpecialLinearGroup.reindex ℤ e A, ?_⟩
-  ext i j
-  have h := congrArg (fun M : SpecialLinearGroup α (ZMod N) ↦
-    (M : Matrix α α (ZMod N)) (e.symm i) (e.symm j)) hA
-  change (((A : Matrix α α ℤ) (e.symm i) (e.symm j) : ℤ) : ZMod N) =
-    (B : Matrix β β (ZMod N)) (e.symm.symm (e.symm i)) (e.symm.symm (e.symm j)) at h
-  change (((A : Matrix α α ℤ) (e.symm i) (e.symm j) : ℤ) : ZMod N) = (B : Matrix β β (ZMod N)) i j
-  simpa using h
+  rw [← SpecialLinearGroup.reindex_map, hA, ← SpecialLinearGroup.symm_reindex]
+  exact (SpecialLinearGroup.reindex (ZMod N) e).apply_symm_apply B
 
 /-- Over `ℤ/0 = ℤ`, reduction is the identity. -/
 theorem map_intCast_zmod_zero_surjective (ι : Type*) [Fintype ι] [DecidableEq ι] :

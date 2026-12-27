@@ -61,8 +61,6 @@ main_results:
     dividing N of prod_{i=2}^n (1 - p^-i).
 - declaration: LeanPool.LinearGroupsZModN.card_SL_two_zmod
   informal: For every N >= 1, |SL_2(Z/N)| = N^3 prod over primes p dividing N of (1 - p^-2).
-- declaration: LeanPool.LinearGroupsZModN.exists_isUnit_add_mul
-  informal: Z/N has stable range one for N >= 1, if zx + y = 1 then x + ty is a unit for some t.
 - declaration: LeanPool.LinearGroupsZModN.map_intCast_surjective
   informal: For every finite index type and every N, reduction modulo N from SL_n(Z) to
     SL_n(Z/N) is surjective.

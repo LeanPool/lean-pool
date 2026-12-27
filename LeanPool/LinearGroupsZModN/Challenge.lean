@@ -82,12 +82,12 @@ public theorem problem_index_Gamma_eq :
 
 public theorem problem_card_isUnimodular_zmod :
     ∀ {n N : ℕ}, N ≠ 0 →
-      (Nat.card {v : Fin n → ZMod N // ∃ w : Fin n → ZMod N, w ⬝ᵥ v = 1} : ℚ) =
+      (Nat.card {v : Fin n → ZMod N // Module.IsUnimodular (ZMod N) v} : ℚ) =
         (N : ℚ) ^ n * ∏ p ∈ N.primeFactors, (1 - ((p : ℚ) ^ n)⁻¹) :=
   sorry
 
 public theorem problem_exists_col_eq_of_isUnimodular :
     ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {N : ℕ}, N ≠ 0 → ∀ {s j : ι}, j ≠ s →
-      ∀ {c : ι → ZMod N}, (∃ w : ι → ZMod N, w ⬝ᵥ c = 1) →
+      ∀ {c : ι → ZMod N}, Module.IsUnimodular (ZMod N) c →
         ∃ γ : SpecialLinearGroup ι ℤ, ∀ i, (((γ : Matrix ι ι ℤ) i s : ℤ) : ZMod N) = c i :=
   sorry

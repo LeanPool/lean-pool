@@ -7,7 +7,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
-public import Mathlib.GroupTheory.Coset.Basic
+public import Mathlib.GroupTheory.Coset.Card
 public import Mathlib.SetTheory.Cardinal.Finite
 
 /-!
@@ -90,15 +90,13 @@ noncomputable def unitsEquivIsUnit {M : Type*} [Monoid M] : Mˣ ≃ {x : M // Is
 noncomputable def gLEquivIsUnitDet : GL n R ≃ {M : Matrix n n R // IsUnit M.det} :=
   unitsEquivIsUnit.trans (Equiv.subtypeEquivRight fun M ↦ isUnit_iff_isUnit_det M)
 
-/-- A surjective homomorphism of finite rings: `|R| = |ker φ| * |S|`. -/
-theorem card_eq_card_ker_mul [Finite R] (φ : R →+* S) (hφ : Function.Surjective φ) :
+/-- Cardinality along a surjective ring homomorphism. -/
+theorem card_eq_card_ker_mul (φ : R →+* S) (hφ : Function.Surjective φ) :
     Nat.card R = Nat.card (RingHom.ker φ) * Nat.card S := by
-  have key := card_preimage_of_surjective (φ : R →+ S) hφ Set.univ
-  have hk : Nat.card (φ : R →+ S).ker = Nat.card (RingHom.ker φ) :=
-    Nat.card_congr (Equiv.subtypeEquivRight fun _ ↦ by simp [RingHom.mem_ker])
-  rw [hk, Nat.card_univ] at key
-  rw [mul_comm, ← key]
-  exact (Nat.card_congr (Equiv.subtypeUnivEquiv fun _ ↦ Set.mem_univ _)).symm
+  change Nat.card R = Nat.card (φ : R →+ S).ker * Nat.card S
+  rw [AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup (φ : R →+ S).ker,
+    Nat.card_congr (QuotientAddGroup.quotientKerEquivOfSurjective (φ : R →+ S) hφ).toEquiv,
+    mul_comm]
 
 variable [Finite R] (φ : R →+* S) [IsLocalHom φ] (hφ : Function.Surjective φ)
 include hφ
@@ -126,9 +124,7 @@ theorem card_units_of_isLocalHom :
     Nat.card Rˣ = Nat.card (RingHom.ker φ) * Nat.card Sˣ := by
   have key := card_preimage_of_surjective (φ : R →+ S) hφ {s | IsUnit s}
   simp only [Set.coe_ofPred, Set.mem_ofPred_eq] at key
-  have hk : Nat.card (φ : R →+ S).ker = Nat.card (RingHom.ker φ) :=
-    Nat.card_congr (Equiv.subtypeEquivRight fun _ ↦ by simp [RingHom.mem_ker])
-  rw [hk] at key
+  change _ = _ * Nat.card (RingHom.ker φ) at key
   rw [Nat.card_congr (unitsEquivIsUnit (M := R)), Nat.card_congr (unitsEquivIsUnit (M := S)),
     mul_comm, ← key]
   exact Nat.card_congr (Equiv.subtypeEquivRight fun r ↦ (isUnit_map_iff φ r).symm)

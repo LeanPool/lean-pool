@@ -7,6 +7,8 @@ module
 
 public import LeanPool.LinearGroupsZModN.Order
 public import LeanPool.LinearGroupsZModN.Surjective
+public import Mathlib.LinearAlgebra.Unimodular
+import Mathlib.LinearAlgebra.Matrix.Dual
 
 /-!
 # Unimodular vectors of `(ℤ/N)ⁿ`
@@ -43,11 +45,19 @@ namespace LeanPool.LinearGroupsZModN
 
 open Matrix
 
-variable {ι : Type*} [Fintype ι]
+variable {ι : Type*}
 
-/-- A vector is unimodular when its coordinates generate the unit ideal. -/
-def IsUnimodular {R : Type*} [CommRing R] (v : ι → R) : Prop :=
-  ∃ w : ι → R, w ⬝ᵥ v = 1
+private theorem isUnimodular_iff_dotProduct [Fintype ι] {R : Type*} [CommRing R] (v : ι → R) :
+    Module.IsUnimodular R v ↔ ∃ w : ι → R, w ⬝ᵥ v = 1 := by
+  classical
+  rw [Module.isUnimodular_iff]
+  constructor
+  · rintro ⟨f, hf⟩
+    refine ⟨(dotProductEquiv R ι).symm f, ?_⟩
+    change (dotProductEquiv R ι ((dotProductEquiv R ι).symm f)) v = 1
+    rw [LinearEquiv.apply_symm_apply, hf]
+  · rintro ⟨w, hw⟩
+    exact ⟨dotProductEquiv R ι w, hw⟩
 
 section Local
 
@@ -55,8 +65,11 @@ variable {R K : Type*} [CommRing R] [Field K] (φ : R →+* K) [IsLocalHom φ]
 
 /-- Along a local homomorphism to a field, a vector is unimodular exactly when its image is
 nonzero. -/
-theorem isUnimodular_iff_of_isLocalHom (v : ι → R) : IsUnimodular v ↔ φ ∘ v ≠ 0 := by
+theorem isUnimodular_iff_of_isLocalHom [Finite ι] (v : ι → R) :
+    Module.IsUnimodular R v ↔ φ ∘ v ≠ 0 := by
   classical
+  let _ := Fintype.ofFinite ι
+  rw [isUnimodular_iff_dotProduct]
   constructor
   · rintro ⟨w, hw⟩ h0
     have h := congrArg φ hw
@@ -80,8 +93,8 @@ def kerCompLeftEquiv {S : Type*} [CommRing S] (ψ : R →+* S) :
 
 /-- **Counting unimodular vectors along a surjective local homomorphism to a field:**
 `(|K| ^ |ι| - 1) |ker φ| ^ |ι|` of them. -/
-theorem card_isUnimodular_of_isLocalHom [Finite R] (hφ : Function.Surjective φ) :
-    Nat.card {v : ι → R // IsUnimodular v} =
+theorem card_isUnimodular_of_isLocalHom [Fintype ι] [Finite R] (hφ : Function.Surjective φ) :
+    Nat.card {v : ι → R // Module.IsUnimodular R v} =
       (Nat.card K ^ Fintype.card ι - 1) * Nat.card (RingHom.ker φ) ^ Fintype.card ι := by
   classical
   have : Finite K := Finite.of_surjective φ hφ
@@ -104,9 +117,9 @@ section ZMod
 
 /-- **Unimodular vectors at a prime power:** `(pⁿ - 1) p ^ ((e - 1) n)` of them in
 `(ℤ/pᵉ)ⁿ`, `e ≥ 1`. -/
-theorem card_isUnimodular_zmod_prime_pow {p e : ℕ} [hp : Fact p.Prime]
+theorem card_isUnimodular_zmod_prime_pow [Fintype ι] {p e : ℕ} [hp : Fact p.Prime]
     (he : e ≠ 0) :
-    Nat.card {v : ι → ZMod (p ^ e) // IsUnimodular v} =
+    Nat.card {v : ι → ZMod (p ^ e) // Module.IsUnimodular (ZMod (p ^ e)) v} =
       (p ^ Fintype.card ι - 1) * p ^ ((e - 1) * Fintype.card ι) := by
   have : NeZero (p ^ e) := ⟨pow_ne_zero _ hp.out.ne_zero⟩
   have := ZMod.isLocalHom_castHom_pow (n := p) he
@@ -114,8 +127,10 @@ theorem card_isUnimodular_zmod_prime_pow {p e : ℕ} [hp : Fact p.Prime]
     card_ker_castHom_pow he, Nat.card_zmod, ← pow_mul]
 
 /-- Unimodularity is preserved by ring isomorphisms. -/
-theorem isUnimodular_map_iff {R S : Type*} [CommRing R] [CommRing S] (e : R ≃+* S)
-    (v : ι → R) : IsUnimodular (e ∘ v) ↔ IsUnimodular v := by
+theorem isUnimodular_map_iff [Finite ι] {R S : Type*} [CommRing R] [CommRing S] (e : R ≃+* S)
+    (v : ι → R) : Module.IsUnimodular S (e ∘ v) ↔ Module.IsUnimodular R v := by
+  let _ := Fintype.ofFinite ι
+  simp only [isUnimodular_iff_dotProduct]
   constructor
   · rintro ⟨w, hw⟩
     refine ⟨e.symm ∘ w, ?_⟩
@@ -129,8 +144,11 @@ theorem isUnimodular_map_iff {R S : Type*} [CommRing R] [CommRing S] (e : R ≃+
       _ = 1 := by rw [hw, map_one]
 
 /-- A vector over a product of rings is unimodular when both components are. -/
-theorem isUnimodular_prod_iff {R S : Type*} [CommRing R] [CommRing S] (v : ι → R × S) :
-    IsUnimodular v ↔ IsUnimodular (fun i ↦ (v i).1) ∧ IsUnimodular (fun i ↦ (v i).2) := by
+theorem isUnimodular_prod_iff [Finite ι] {R S : Type*} [CommRing R] [CommRing S] (v : ι → R × S) :
+    Module.IsUnimodular (R × S) v ↔
+      Module.IsUnimodular R (fun i ↦ (v i).1) ∧ Module.IsUnimodular S (fun i ↦ (v i).2) := by
+  let _ := Fintype.ofFinite ι
+  simp only [isUnimodular_iff_dotProduct]
   constructor
   · rintro ⟨w, hw⟩
     refine ⟨⟨fun i ↦ (w i).1, ?_⟩, ⟨fun i ↦ (w i).2, ?_⟩⟩
@@ -143,33 +161,36 @@ theorem isUnimodular_prod_iff {R S : Type*} [CommRing R] [CommRing S] (v : ι �
 
 /-- **Multiplicativity:** the number of unimodular vectors of `(ℤ/ab)ⁿ` is the product of the
 numbers for `a` and `b`, for coprime `a` and `b`. -/
-theorem card_isUnimodular_zmod_mul {a b : ℕ} (h : a.Coprime b) :
-    Nat.card {v : ι → ZMod (a * b) // IsUnimodular v} =
-      Nat.card {v : ι → ZMod a // IsUnimodular v} *
-        Nat.card {v : ι → ZMod b // IsUnimodular v} := by
+theorem card_isUnimodular_zmod_mul [Finite ι] {a b : ℕ} (h : a.Coprime b) :
+    Nat.card {v : ι → ZMod (a * b) // Module.IsUnimodular (ZMod (a * b)) v} =
+      Nat.card {v : ι → ZMod a // Module.IsUnimodular (ZMod a) v} *
+        Nat.card {v : ι → ZMod b // Module.IsUnimodular (ZMod b) v} := by
   set e := ZMod.chineseRemainder h
-  have e₁ : {v : ι → ZMod (a * b) // IsUnimodular v} ≃
-      {v : ι → ZMod a × ZMod b // IsUnimodular v} :=
+  have e₁ : {v : ι → ZMod (a * b) // Module.IsUnimodular (ZMod (a * b)) v} ≃
+      {v : ι → ZMod a × ZMod b // Module.IsUnimodular (ZMod a × ZMod b) v} :=
     (Equiv.arrowCongr (Equiv.refl ι) e.toEquiv).subtypeEquiv fun v ↦
       (isUnimodular_map_iff e v).symm
-  have e₂ : {v : ι → ZMod a × ZMod b // IsUnimodular v} ≃
-      {v : (ι → ZMod a) × (ι → ZMod b) // IsUnimodular v.1 ∧ IsUnimodular v.2} :=
+  have e₂ : {v : ι → ZMod a × ZMod b // Module.IsUnimodular (ZMod a × ZMod b) v} ≃
+      {v : (ι → ZMod a) × (ι → ZMod b) // Module.IsUnimodular (ZMod a) v.1 ∧
+        Module.IsUnimodular (ZMod b) v.2} :=
     (Equiv.arrowProdEquivProdArrow ι _ _).subtypeEquiv fun v ↦ isUnimodular_prod_iff v
   rw [← Nat.card_prod]
   exact Nat.card_congr ((e₁.trans e₂).trans Equiv.subtypeProdEquivProd)
 
 /-- Over the zero ring every vector is unimodular. -/
-theorem card_isUnimodular_zmod_one : Nat.card {v : ι → ZMod 1 // IsUnimodular v} = 1 :=
+theorem card_isUnimodular_zmod_one :
+    Nat.card {v : ι → ZMod 1 // Module.IsUnimodular (ZMod 1) v} = 1 :=
   Nat.card_eq_one_iff_unique.mpr
     ⟨⟨fun _ _ ↦ Subtype.ext (Subsingleton.elim _ _)⟩,
-      ⟨⟨0, 0, Subsingleton.elim _ _⟩⟩⟩
+      ⟨⟨0, Module.isUnimodular_of_apply_eq_one (f := 0) (Subsingleton.elim _ _)⟩⟩⟩
 
 /-- **Jordan's totient counts unimodular vectors:**
 `#{v ∈ (ℤ/N)ⁿ unimodular} = N ^ n ∏_{p ∣ N} (1 - p⁻ⁿ)` for `N ≥ 1`. -/
 theorem card_isUnimodular_zmod {n N : ℕ} (hN : N ≠ 0) :
-    (Nat.card {v : Fin n → ZMod N // IsUnimodular v} : ℚ) =
+    (Nat.card {v : Fin n → ZMod N // Module.IsUnimodular (ZMod N) v} : ℚ) =
       (N : ℚ) ^ n * ∏ p ∈ N.primeFactors, (1 - ((p : ℚ) ^ n)⁻¹) := by
-  rw [Nat.multiplicative_factorization (fun N ↦ Nat.card {v : Fin n → ZMod N // IsUnimodular v})
+  rw [Nat.multiplicative_factorization
+      (fun N ↦ Nat.card {v : Fin n → ZMod N // Module.IsUnimodular (ZMod N) v})
     (fun _ _ h ↦ card_isUnimodular_zmod_mul h) card_isUnimodular_zmod_one hN, Finsupp.prod,
     Nat.support_factorization, Nat.cast_prod, cast_eq_prod_primeFactors hN, ← Finset.prod_pow,
     ← Finset.prod_mul_distrib]
@@ -192,10 +213,10 @@ section Columns
 /-- **Unimodular vectors are columns of `SL(n, ℤ)` modulo `N`.** For at least two coordinates
 and `N ≠ 0`, every unimodular vector of `(ℤ/N)^ι` is the reduction of the column `s` of a
 matrix of `SL(ι, ℤ)`. -/
-theorem exists_col_eq_of_isUnimodular [DecidableEq ι] {N : ℕ} (hN : N ≠ 0) {s j : ι}
-    (hj : j ≠ s) {c : ι → ZMod N} (hc : IsUnimodular c) :
+theorem exists_col_eq_of_isUnimodular [Fintype ι] [DecidableEq ι] {N : ℕ} (hN : N ≠ 0) {s j : ι}
+    (hj : j ≠ s) {c : ι → ZMod N} (hc : Module.IsUnimodular (ZMod N) c) :
     ∃ γ : SpecialLinearGroup ι ℤ, ∀ i, (((γ : Matrix ι ι ℤ) i s : ℤ) : ZMod N) = c i := by
-  obtain ⟨w, hw⟩ := hc
+  obtain ⟨w, hw⟩ := (isUnimodular_iff_dotProduct c).mp hc
   obtain ⟨g, ⟨γ, hγ⟩, hgc⟩ := reach_single hN hj hw
   refine ⟨γ⁻¹, fun i ↦ ?_⟩
   have h : ((g⁻¹ : SpecialLinearGroup ι (ZMod N)) : Matrix ι ι (ZMod N)) *ᵥ

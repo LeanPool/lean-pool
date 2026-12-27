@@ -36,6 +36,12 @@ sources:
   note: Exercise 1.2.2(b) states surjectivity of SL(2, Z) -> SL(2, Z/N), and Exercise
     1.2.3(b) gives the index N^3 prod (1 - p^-2) of Gamma(N). The project also proves the
     classical general-rank analogues under the stated rank and modulus conditions.
+- title: Lean Pool semilocal stable range theorem
+  id: https://github.com/LeanPool/lean-pool/blob/3c254e8282608aabdea09693701a6affdce2f8f0/LeanPool/CommutativeAlgebraToolkit/SemilocalStableRange.lean#L27-L32
+  type: software
+  relationship: adapts
+  license: Apache-2.0
+  note: The reduction proof specializes IsCoprime.exists_isUnit_add_mul to positive-modulus residue rings.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -49,7 +55,6 @@ status:
   - declaration: LeanPool.LinearGroupsZModN.card_GL_zmod
   - declaration: LeanPool.LinearGroupsZModN.card_SL_zmod
   - declaration: LeanPool.LinearGroupsZModN.card_SL_two_zmod
-  - declaration: LeanPool.LinearGroupsZModN.exists_isUnit_add_mul
   - declaration: LeanPool.LinearGroupsZModN.map_intCast_surjective
   - declaration: LeanPool.LinearGroupsZModN.index_principalCongruenceSubgroup_eq
   - declaration: LeanPool.LinearGroupsZModN.index_Gamma_eq

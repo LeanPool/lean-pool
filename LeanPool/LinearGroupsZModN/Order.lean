@@ -9,7 +9,6 @@ public import LeanPool.LinearGroupsZModN.LocalLift
 public import Mathlib.RingTheory.ZMod.LocalRing
 public import Mathlib.Data.Nat.Factorization.Induction
 public import Mathlib.Data.Nat.Totient
-public import Mathlib.FieldTheory.Finite.Basic
 
 /-!
 # The orders of `GL(n, ℤ/N)` and `SL(n, ℤ/N)`
@@ -232,7 +231,7 @@ theorem card_SL_zmod [NeZero n] (hN : N ≠ 0) :
     omega
   rw [hnn, pow_succ] at hq
   apply mul_right_cancel₀ (mul_ne_zero hN' hA)
-  linear_combination hq
+  exact hq.trans (by ac_rfl)
 
 /-- **The order of `SL(2, ℤ/N)`:** `|SL(2, ℤ/N)| = N³ ∏_{p ∣ N} (1 - p⁻²)` for `N ≥ 1`. -/
 theorem card_SL_two_zmod (hN : N ≠ 0) :

@@ -54,8 +54,9 @@ For `n = 2`, this gives the index `N³ ∏_{p ∣ N} (1 - p⁻²)` of Mathlib's
   the modulus by the Chinese remainder theorem, and the closed forms in `ℚ`, from Mathlib's
   order of `GL(n, 𝔽_p)` and Euler's product for the totient.
 * `LeanPool.LinearGroupsZModN.Surjective`: surjectivity of `SL(ι, ℤ) → SL(ι, ℤ/N)` for every
-  finite index type, by induction on the size, using stable range one for `ℤ/N` and two kinds of
-  elementary integral matrices `1 + u vᵀ` with `v · u = 0`.
+  finite index type, by induction on the size. The induction uses the pooled semilocal stable
+  range theorem `IsCoprime.exists_isUnit_add_mul` and elementary integral matrices `1 + u vᵀ`
+  with `v · u = 0`.
 * `LeanPool.LinearGroupsZModN.Index`: the index of the principal congruence subgroup.
 * `LeanPool.LinearGroupsZModN.Unimodular`: Jordan's totient counts unimodular vectors for `N ≥ 1`,
   and with `n ≥ 2` each vector lifts to a column of a matrix of `SL(n, ℤ)`.
