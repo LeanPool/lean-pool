@@ -1,0 +1,71 @@
+slug: euler-officers
+title: "Euler's thirty-six officers: orthogonal Latin squares of every order"
+summary: >-
+  Euler asks for a square of n² officers, of n ranks and from n regiments, in which each row and
+  each column has every rank and every regiment. Such a square is a pair of orthogonal Latin
+  squares. It exists exactly when n is neither 2 nor 6. So Euler was right that the thirty-six
+  officers cannot be arranged (Tarry's theorem), and wrong for n = 10, 14, 18 and every greater
+  n = 4k + 2 (the theorem of Bose, Shrikhande and Parker). The case n = 6 reduces every Latin
+  square to one of 22 by isotopy and searches the transversals of each. The squares of the other
+  orders come from finite fields, products, cyclic starters and truncated transversal designs.
+branch: combinatorics
+entry_module: LeanPool.EulerOfficers
+authors:
+- Google DeepMind
+- Michel Hua
+source:
+  title: Recherches sur une nouvelle espèce de quarrés magiques (L. Euler, E530)
+  url: https://scholarlycommons.pacific.edu/euler-works/530/
+  github_repo: google-deepmind/formal-papers
+  commit: 73c76b4ba5589d4214cc55baeacc7d3984d29c86
+  project_path: PaperLib/Combinatorics/LatinSquare
+  notes: >-
+    The definitions and proofs on Latin squares are Google DeepMind's, copied from PaperLib,
+    release v4.36.0 of formal-papers (Apache-2.0): seven files of Combinatorics/LatinSquare and
+    Combinatorics/Configuration/MOLS.lean. Only the declarations used are kept. Euler's statement
+    on the officers, in Officers.lean, comes from Commutator-IO/EulerArchivesProofs, commit
+    73e942c157ab54373ce59cff384fbc0974a4eab0 (Apache-2.0).
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The README of google-deepmind/formal-papers says that its formalizations were generated
+  autonomously by AI systems.
+main_declarations:
+- EulerOfficers.exists_isOfficerSquare_iff
+- EulerOfficers.not_exists_isOfficerSquare_six
+- EulerOfficers.exists_isOfficerSquare_four_mul_add_two
+- EulerOfficers.LatinSquare.exists_orthogonal_iff
+main_results:
+- declaration: EulerOfficers.exists_isOfficerSquare_iff
+  informal: >-
+    A square of n² officers, of n ranks and from n regiments, with every rank and every regiment
+    once in each row and each column and no two officers alike, exists exactly when n is neither
+    2 nor 6.
+  source_ref: >-
+    Euler, E530, § 1 for the question. The answer is due to Tarry (1900) and to Bose, Shrikhande
+    and Parker (1959–1960).
+- declaration: EulerOfficers.not_exists_isOfficerSquare_six
+  informal: >-
+    Thirty-six officers, of six ranks and from six regiments, cannot be arranged so.
+  source_ref: >-
+    Euler, E530, § 144, without a proof; G. Tarry (1900).
+- declaration: EulerOfficers.exists_isOfficerSquare_four_mul_add_two
+  informal: >-
+    For every k at least 2 the officers can be arranged for n = 4k + 2.
+  source_ref: >-
+    Contrary to Euler, E530, § 144; Bose, Shrikhande and Parker (1960).
+- declaration: EulerOfficers.LatinSquare.exists_orthogonal_iff
+  informal: >-
+    On a finite set there are two orthogonal Latin squares exactly when its number of elements is
+    neither 2 nor 6.
+  source_ref: >-
+    R. C. Bose, S. S. Shrikhande and E. T. Parker, Canad. J. Math. 12 (1960), 189–203.
+tags:
+- latin-squares
+- orthogonal-latin-squares
+- combinatorial-designs
+- euler-conjecture
+msc:
+- 05B15
+- 01A50
