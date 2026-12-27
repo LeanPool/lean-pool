@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Classical identities for the Weierstrass functions and Jacobi's odd theta
+    function
+  description: For a lattice L in the complex plane, the Weierstrass function satisfies
+    ℘''' = 12℘℘', its derivative of order 2n is a polynomial
+    P_n(℘) of degree n + 1 with leading coefficient (2n + 1)! and its derivative of
+    order 2n + 1 is ℘'P_n'(℘), and it is the only doubly periodic function holomorphic
+    off L with ℘(z) − 1/z² → 0 at 0. Comparing Laurent coefficients in the differential
+    equation ℘'' = 6℘² − g₂/2 gives the recursion between the Eisenstein sums, G₈ = 3G₄²/7, G₁₀ = 5G₄G₆/11,
+    and G_n ∈ ℚ[G₄, G₆] for n ≥ 3. For the Weierstrass ζ and σ functions of the Chudnovsky
+    project, ζ(z) = 1/z − Σ_{k≥1} G_{2k+2} z^{2k+1} for ‖z‖ less than the norm of every nonzero
+    period, ζ(z + mω₁ + nω₂) = ζ(z) + mη₁ + nη₂, so that the quasi-period η(l) = ζ(z + l) −
+    ζ(z) of a period l does not depend on z, is additive in l, equals 2ζ(l/2) when l/2 is not
+    a period, and η(ω) = 3/ω − ω² Σ' 1/(a²(a − ω)); and σ(z + ω) = −exp(2ζ(ω/2)(z + ω/2)) σ(z)
+    when ω/2 is not a period. Jacobi's odd theta function θ₁(z | τ) is
+    odd, quasi-periodic, vanishes on ℤ + ℤτ, has a sine series, and satisfies Jacobi's
+    imaginary transformation and the heat equation, as does jacobiTheta₂; differentiating
+    the transformation at 0 gives Σ (−1)ⁿ(2n + 1)exp(−π(n + ½)²T) = T^(−3/2) Σ (−1)ⁿ(2n
+    + 1)exp(−π(n + ½)²/T). If multiplication by u maps L onto itself then G_n(L) =
+    0 unless uⁿ = 1, so g₃ vanishes for the square lattice and g₂ for the hexagonal
+    lattice.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 33E05
+  - 11F11
+  - 14H52
+sources:
+- title: E. T. Whittaker and G. N. Watson, A course of modern analysis, 4th edition, Cambridge
+    University Press (1927)
+  id: https://doi.org/10.1017/CBO9780511608759
+  relationship: background
+  note: Chapters XX and XXI give the Weierstrass functions ℘, ζ, σ, the recursion for the
+    coefficients of ℘, the quasi-periodicity of σ, and the theta function θ₁ with its series,
+    its transformation and the heat equation.
+- title: J.-P. Serre, A course in arithmetic, Graduate Texts in Mathematics 7, Springer (1973)
+  id: https://doi.org/10.1007/978-1-4684-9884-4
+  relationship: background
+  note: Chapter VII derives the recursion between the Eisenstein series from the differential
+    equation of ℘ and shows that they are polynomials in G₄ and G₆.
+related_formalizations:
+- name: GrothendieckArchivesProofs, folder 62 (the Weierstrass ζ and σ functions)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/7be685a1013fd858c3273164d5514ccf0cd7908a/Grothendieck/AlgebraicGeometry/Folder62Zeta.lean
+  relationship: adapts
+  note: Source of the Laurent expansion of ζ, the quasi-periods of arbitrary periods, their
+    expression as a lattice sum, and the quasi-periodicity of σ, restated here for the ζ and σ
+    of the Chudnovsky project.
+- name: GrothendieckArchivesProofs, folder 62 (℘, Eisenstein sums and theta functions)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/7be685a1013fd858c3273164d5514ccf0cd7908a/Grothendieck/AlgebraicGeometry/Folder62Classical.lean
+  relationship: adapts
+  note: Source of the derivatives of ℘, its characterisation, the recursion between the G_n,
+    the odd theta function with its transformation and the heat equation, and the square and
+    hexagonal lattices; statements specific to the notes are left out.
+- name: Lean Pool, Chudnovsky
+  id: https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/chudnovsky.yaml
+  relationship: builds-on
+  note: Supplies the Weierstrass ζ and σ functions, ζ' = −℘, σ'/σ = ζ, the quasi-periods η₁, η₂
+    and the quasi-periodicity of ζ in ω₁ and ω₂, from which this project derives that in every
+    period.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.ClassicalEllipticFunctions.deriv_deriv_derivWeierstrassP
+  - declaration: LeanPool.ClassicalEllipticFunctions.exists_iteratedDeriv_weierstrassP
+  - declaration: LeanPool.ClassicalEllipticFunctions.eqOn_weierstrassP_of_periodic
+  - declaration: LeanPool.ClassicalEllipticFunctions.G_recursion
+  - declaration: LeanPool.ClassicalEllipticFunctions.G_mem_adjoin
+  - declaration: LeanPool.ClassicalEllipticFunctions.hasSum_weierstrassZeta_sub_inv
+  - declaration: LeanPool.ClassicalEllipticFunctions.iteratedDeriv_weierstrassZeta_sub_inv
+  - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add_int_mul_add
+  - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add_sub_eq_tsum
+  - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassSigma_add
+  - declaration: LeanPool.ClassicalEllipticFunctions.jacobiTheta₁_transformation
+  - declaration: LeanPool.ClassicalEllipticFunctions.jacobi_identity_odd_squares
+  - declaration: LeanPool.ClassicalEllipticFunctions.jacobiTheta₂_heat
+  - declaration: LeanPool.ClassicalEllipticFunctions.jacobiTheta₁_heat
+  - declaration: LeanPool.ClassicalEllipticFunctions.G_eq_zero_of_mul_lattice
+  - declaration: LeanPool.ClassicalEllipticFunctions.squareLattice_g₃
+  - declaration: LeanPool.ClassicalEllipticFunctions.hexLattice_g₂
+  - declaration: LeanPool.ClassicalEllipticFunctions.leadingCoeff_derivPoly
+  - declaration: LeanPool.ClassicalEllipticFunctions.G_eight
+  - declaration: LeanPool.ClassicalEllipticFunctions.G_ten
+  - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add_sub_eq_add_sub
+  - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add_add_sub
+  - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add_of_half_notMem
+  - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassZeta_half_periods_sum
+  - declaration: LeanPool.ClassicalEllipticFunctions.jacobiTheta₁_add_mul_τ
+  - declaration: LeanPool.ClassicalEllipticFunctions.hasSum_jacobiTheta₁_sin
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were predominantly produced by an AI system and checked by Lean.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
