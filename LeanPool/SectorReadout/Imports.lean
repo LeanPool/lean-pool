@@ -8,6 +8,7 @@ module -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 
+public import LeanPool.SectorReadout
 public import LeanPool.SectorReadout.Basic
 public import LeanPool.SectorReadout.CoupledReadout
 public import LeanPool.SectorReadout.Fields

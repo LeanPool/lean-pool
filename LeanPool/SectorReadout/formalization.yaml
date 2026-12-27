@@ -23,7 +23,9 @@ sources:
       CC BY, background only; not the formalized source. The Lean
       formalization is original work by Joe Bolle with Kai AI
       assistance, Apache-2.0, at
-      https://github.com/malahydeal/lean-pool.
+      https://github.com/malahydeal/lean-pool/tree/malahydeal/sector-readout/LeanPool/SectorReadout
+      (github_repo malahydeal/lean-pool, branch
+      malahydeal/sector-readout).
 
 classification:
   msc2020: ["81Q05", "35P25"]
@@ -132,8 +134,13 @@ review:
     Challenge statements restate the main declarations with all
     arguments in an explicit forall telescope after the colon;
     Submission differs from Challenge only in proof terms, each a
-    single identifier naming the original theorem. Both share the
-    same direct imports (CoupledReadout and Intervals), not the
-    generated Imports index, which includes Submission and leaves
-    Challenge out. Pool-toolchain and linter checks remain for
-    the pool checkout if not run locally.
+    single identifier naming the original theorem. Neither file
+    uses a namespace; both open LeanPool.SectorReadout and keep
+    bare identifiers. Both share the same direct imports
+    (CoupledReadout and Intervals), not the entry module
+    LeanPool.SectorReadout (which publicly imports the five
+    implementation modules) and not the generated Imports
+    aggregate, which lists the entry, the implementation
+    modules, and Submission, and leaves Challenge out.
+    Pool-toolchain and linter checks remain for the pool
+    checkout if not run locally.

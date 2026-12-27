@@ -11,7 +11,7 @@ meta import LeanPoolLinters.Challenge
 public import LeanPool.SectorReadout.CoupledReadout
 public import LeanPool.SectorReadout.Intervals
 
-namespace LeanPool.SectorReadout
+open LeanPool.SectorReadout
 
 challenge_pair
 
@@ -138,5 +138,3 @@ theorem constant_readout_minimizes_of_supporting_line_challenge :
         ≤ profileEnergy (fun t => f (invA t)) (kappaA kappa)
             (ys.map sectorA) :=
   constant_readout_minimizes_of_supporting_line
-
-end LeanPool.SectorReadout
