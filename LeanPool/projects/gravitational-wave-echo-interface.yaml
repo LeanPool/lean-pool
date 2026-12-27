@@ -1,0 +1,133 @@
+slug: gravitational-wave-echo-interface
+
+title: "Gravitational-wave echo interface: bounce train attains tolerance, delay identifies width, energy cannot read sign"
+
+summary: >-
+  Exact rational formalization of a candidate density-sector
+  interface cavity for gravitational-wave echoes. No added
+  numbers: impedances, retention, gain, target, amplitudes,
+  width, and speed are declared inputs; known relations are
+  impedance-step reflection, reflected plus transmitted
+  energy, round-trip delay, and per-trip retention. Reflection
+  lies strictly inside unit magnitude with sign exactly
+  impedance ordering. Coupled echo and width evolution has
+  exact closed forms, attains every declared tolerance below
+  unit retention and at stable gain, has obstructed finite
+  arrival, unique driven attainment, and exact regimes.
+  Successive echo ratio identifies retention, delay with
+  declared speed identifies width, while energy alone cannot
+  identify sign, delay alone cannot identify width under
+  scaling, and one echo cannot separate amplitude from
+  retention. Kill criteria exact. No echo detection claimed.
+  C19 foundation is Greg D. Partin's construction, credited
+  distinctly, not a coauthor, no C19 result used. Candidate
+  model only; physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.GravitationalWaveEchoInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: GravitationalWaveEchoInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/gravitational-wave-echo-interface
+  license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most
+  of the Lean proofs and carried out the formalization and pool
+  port. Joe Bolle is responsible for the submission, on branch
+  malahydeal/gravitational-wave-echo-interface of
+  malahydeal/lean-pool. Licenses distinct: this Lean source
+  Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
+  Partin MIT, credited distinctly, not a coauthor, no C19 result
+  used. No added numbers: declared inputs only, all else falls
+  out of known interface relations and dynamics.
+
+main_declarations:
+  - LeanPool.GravitationalWaveEchoInterface.reflection_bounds_sign
+  - LeanPool.GravitationalWaveEchoInterface.energy_partition_transmission
+  - LeanPool.GravitationalWaveEchoInterface.echo_train_closed_form
+  - LeanPool.GravitationalWaveEchoInterface.delay_arrival_identification
+  - LeanPool.GravitationalWaveEchoInterface.cavity_retention_bound
+  - LeanPool.GravitationalWaveEchoInterface.cumulative_energy_bound
+  - LeanPool.GravitationalWaveEchoInterface.coupled_evolution_closed_form
+  - LeanPool.GravitationalWaveEchoInterface.echo_width_attainment_tolerance
+  - LeanPool.GravitationalWaveEchoInterface.finite_arrival_obstruction
+  - LeanPool.GravitationalWaveEchoInterface.driven_attainment_unique
+  - LeanPool.GravitationalWaveEchoInterface.retention_gain_regimes
+  - LeanPool.GravitationalWaveEchoInterface.identification_channels
+  - LeanPool.GravitationalWaveEchoInterface.energy_sign_obstruction
+  - LeanPool.GravitationalWaveEchoInterface.delay_single_echo_obstruction
+  - LeanPool.GravitationalWaveEchoInterface.falsification_kill_criteria
+
+main_results:
+  - declaration: LeanPool.GravitationalWaveEchoInterface.reflection_bounds_sign
+    informal: >-
+      Reflection at positive impedances lies strictly inside unit magnitude, sign is exactly impedance ordering, zero iff matched, swapping sides negates.
+  - declaration: LeanPool.GravitationalWaveEchoInterface.energy_partition_transmission
+    informal: >-
+      Reflected plus transmitted energy is one, transmission is positive and at most one with equality iff matched, and reflection inverts to the impedance ratio.
+  - declaration: LeanPool.GravitationalWaveEchoInterface.echo_train_closed_form
+    informal: >-
+      Echo amplitude and energy obey exact one-step retention laws and the amplitude magnitude is starting magnitude times retention magnitude to the echo count.
+  - declaration: LeanPool.GravitationalWaveEchoInterface.delay_arrival_identification
+    informal: >-
+      Round-trip delay is positive, delay with declared speed identifies cavity width and speed, and successive arrivals are spaced by exactly the delay.
+  - declaration: LeanPool.GravitationalWaveEchoInterface.cavity_retention_bound
+    informal: >-
+      A two-interface cavity built from physical impedance steps has retention strictly inside unit magnitude.
+  - declaration: LeanPool.GravitationalWaveEchoInterface.cumulative_energy_bound
+    informal: >-
+      Cumulative echo energy is nonnegative, monotone, and bounded by starting energy over one minus retention squared.
+  - declaration: LeanPool.GravitationalWaveEchoInterface.coupled_evolution_closed_form
+    informal: >-
+      Coupled evolution has exact closed forms: amplitude is the echo train, width deviation is initial deviation times the gain factor power.
+  - declaration: LeanPool.GravitationalWaveEchoInterface.echo_width_attainment_tolerance
+    informal: >-
+      Below unit retention echo amplitude and energy attain every declared tolerance, and stable-gain width relaxation attains its target within every tolerance.
+  - declaration: LeanPool.GravitationalWaveEchoInterface.finite_arrival_obstruction
+    informal: >-
+      Exact finite arrival is obstructed: echo vanishes only from zero start or zero retention, width reaches target only from target or critical gain.
+  - declaration: LeanPool.GravitationalWaveEchoInterface.driven_attainment_unique
+    informal: >-
+      A declared drive attains any amplitude target in one step uniquely, and critical gain is the unique gain attaining width target in one step.
+  - declaration: LeanPool.GravitationalWaveEchoInterface.retention_gain_regimes
+    informal: >-
+      Exact regimes: zero retention kills, unit preserves, above unit grows, below unit decays, critical gain arrives, zero gain freezes width.
+  - declaration: LeanPool.GravitationalWaveEchoInterface.identification_channels
+    informal: >-
+      Successive echo ratio identifies retention, energy ratio identifies retention squared, delay with speed identifies width.
+  - declaration: LeanPool.GravitationalWaveEchoInterface.energy_sign_obstruction
+    informal: >-
+      Energy readout is sign blind and no function of retention squared returns retention for every retention.
+  - declaration: LeanPool.GravitationalWaveEchoInterface.delay_single_echo_obstruction
+    informal: >-
+      Delay alone cannot identify width under scaling, and one echo alone cannot separate starting amplitude from retention.
+  - declaration: LeanPool.GravitationalWaveEchoInterface.falsification_kill_criteria
+    informal: >-
+      Kill criteria: physical reflection inside unit magnitude, sub-unit echo magnitude strictly decays, energy sign blind, vanishing echo forces zero retention. Mismatch kills, no refit.
+
+tags:
+  - mathematical-physics
+  - gravitational-waves
+  - interface
+  - falsification
+
+msc:
+  - 83C35
+  - 85A05
