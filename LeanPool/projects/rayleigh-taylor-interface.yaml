@@ -1,0 +1,160 @@
+slug: rayleigh-taylor-interface
+
+title: "Rayleigh-Taylor interface: mixed-density threshold"
+
+summary: >-
+  Exact rational formalization of a candidate interface
+  width mixing both densities toward their mean at a
+  Rayleigh-Taylor interface. No added numbers: heavy
+  and light densities, gravity, tension coefficient,
+  scale, width, wavenumber, targets, interval bounds,
+  ramp increments, scaling, and tolerance are declared
+  inputs; the only known relation used is growth rate
+  squared equals Atwood number times gravity times
+  wavenumber minus tension coefficient times
+  wavenumber cubed, with the Rayleigh-Taylor record
+  cited qualitatively only, no measured value used,
+  and no DOI asserted. Mixing preserves the density
+  sum and shrinks the difference, effective Atwood
+  number, and buoyancy drive by exactly scale over
+  scale plus width, while the tension term reading
+  the preserved sum is unchanged. Width cannot flip
+  the stratification sign, eliminates the instability
+  past an exact threshold only with tension present,
+  and never eliminates it without tension. Interval
+  readouts force sharp bounds, ramps cross thresholds
+  in finite steps, tolerance and driven targets are
+  attained, and exact arrival at zero or sharp is
+  obstructed. Scaling regimes, obstructions, and
+  exact kill criteria are proved. C19 foundation is
+  Greg D. Partin's construction, credited distinctly,
+  not a coauthor, no C19 result used. Candidate model
+  only; physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.RayleighTaylorInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: RayleighTaylorInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/rayleigh-taylor-interface
+  license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most of
+  the Lean proofs and carried out the formalization and pool port. Joe
+  Bolle is responsible for the submission, on branch
+  malahydeal/rayleigh-taylor-interface of malahydeal/lean-pool. Licenses distinct: this
+  Lean source Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
+  MIT, credited distinctly, not a coauthor, no C19 result used;
+  Rayleigh-Taylor record cited qualitatively only, no measured value
+  used and no DOI asserted. No added numbers: declared inputs only, all else falls out
+  of the known Rayleigh-Taylor relation and the specified dynamics.
+
+main_declarations:
+  - LeanPool.RayleighTaylorInterface.mixing_profile_exact
+  - LeanPool.RayleighTaylorInterface.sign_regime_exact
+  - LeanPool.RayleighTaylorInterface.growth_band_threshold
+  - LeanPool.RayleighTaylorInterface.width_elimination_threshold
+  - LeanPool.RayleighTaylorInterface.cross_readout_consistency
+  - LeanPool.RayleighTaylorInterface.width_identification
+  - LeanPool.RayleighTaylorInterface.monotonicity_exact
+  - LeanPool.RayleighTaylorInterface.interval_readout_bounds
+  - LeanPool.RayleighTaylorInterface.interval_width_bounds
+  - LeanPool.RayleighTaylorInterface.interval_common_width
+  - LeanPool.RayleighTaylorInterface.evolution_closed_form
+  - LeanPool.RayleighTaylorInterface.accumulation_exact
+  - LeanPool.RayleighTaylorInterface.tolerance_attainment
+  - LeanPool.RayleighTaylorInterface.finite_arrival_obstruction
+  - LeanPool.RayleighTaylorInterface.driven_attainment
+  - LeanPool.RayleighTaylorInterface.width_regimes
+  - LeanPool.RayleighTaylorInterface.scaling_regimes
+  - LeanPool.RayleighTaylorInterface.degeneracy_obstruction
+  - LeanPool.RayleighTaylorInterface.falsification_kill_criteria
+  - LeanPool.RayleighTaylorInterface.capstone_rayleigh_taylor_interface
+
+main_results:
+  - declaration: LeanPool.RayleighTaylorInterface.mixing_profile_exact
+    informal: >-
+      mixed densities keep the sum, difference shrinks by softening, mixed Atwood equals effective Atwood, ordering and softening values exact.
+  - declaration: LeanPool.RayleighTaylorInterface.sign_regime_exact
+    informal: >-
+      width never flips stratification sign: heavy-over-light stays positive below sharp, equal densities zero, stable stays negative above sharp.
+  - declaration: LeanPool.RayleighTaylorInterface.growth_band_threshold
+    informal: >-
+      growth positive, zero, negative exactly below, at, above cutoff squared wavenumber; below sharp with exact held-back gap.
+  - declaration: LeanPool.RayleighTaylorInterface.width_elimination_threshold
+    informal: >-
+      growth negative iff width past exact threshold, positive iff below it; without tension growth positive at every finite width.
+  - declaration: LeanPool.RayleighTaylorInterface.cross_readout_consistency
+    informal: >-
+      two wavenumbers recover buoyancy and tension; buoyancy readout recovers width and softening.
+  - declaration: LeanPool.RayleighTaylorInterface.width_identification
+    informal: >-
+      width recovered from readout, equal drives iff equal widths, softening equality iff width equality, drive falls with width.
+  - declaration: LeanPool.RayleighTaylorInterface.monotonicity_exact
+    informal: >-
+      drive and growth fall with width and tension, rise with heavy density and gravity, fall with light density.
+  - declaration: LeanPool.RayleighTaylorInterface.interval_readout_bounds
+    informal: >-
+      interval buoyancy readout forces sharp recovered width bounds, span exact, endpoints attained.
+  - declaration: LeanPool.RayleighTaylorInterface.interval_width_bounds
+    informal: >-
+      width interval traps drive and growth between reversed endpoints, drive span exact.
+  - declaration: LeanPool.RayleighTaylorInterface.interval_common_width
+    informal: >-
+      two systems sharing one width have overlapping recovered intervals containing the width.
+  - declaration: LeanPool.RayleighTaylorInterface.evolution_closed_form
+    informal: >-
+      squared-wavenumber and width ramps cross cutoff and elimination threshold in finite steps and stay past; amplitude closed form.
+  - declaration: LeanPool.RayleighTaylorInterface.accumulation_exact
+    informal: >-
+      accumulated margin exact quadratic closed form and eventually negative; amplitude growth past target and decay below tolerance.
+  - declaration: LeanPool.RayleighTaylorInterface.tolerance_attainment
+    informal: >-
+      wide enough width drives buoyancy below every tolerance and stabilizes with tension; without tension never stable.
+  - declaration: LeanPool.RayleighTaylorInterface.finite_arrival_obstruction
+    informal: >-
+      zero drive, sharp drive, zero and unit softening obstructed at finite positive width.
+  - declaration: LeanPool.RayleighTaylorInterface.driven_attainment
+    informal: >-
+      driven width, gravity, and tension attain declared targets uniquely.
+  - declaration: LeanPool.RayleighTaylorInterface.width_regimes
+    informal: >-
+      zero width sharp, half width halves drive, large-width bound, equal densities tension only, stable stratification stable.
+  - declaration: LeanPool.RayleighTaylorInterface.scaling_regimes
+    informal: >-
+      joint density and scale-width scaling invariant; gravity scaling linear; wavenumber scaling exact.
+  - declaration: LeanPool.RayleighTaylorInterface.degeneracy_obstruction
+    informal: >-
+      no function of a single buoyancy readout returns width across systems; single growth readout compensated by tension.
+  - declaration: LeanPool.RayleighTaylorInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: at or above sharp, stable stratification growing, third-wavenumber mismatch.
+  - declaration: LeanPool.RayleighTaylorInterface.capstone_rayleigh_taylor_interface
+    informal: >-
+      capstone: sum preserved, Atwood and drive softened exactly, elimination threshold, sign regimes, width recovery. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 76E17
+  - 76E30
