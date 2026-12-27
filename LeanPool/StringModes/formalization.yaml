@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Declared wave-current string modes, spectrum discrimination, tension scaling, and oscillation thresholds"
+  description: >-
+    Exact rational formalization of declared phononic mode
+    spectrum omega_n = w*c*n/L, three-point discrimination
+    against the declared string comparison law M^2 = s*(N-1),
+    Bogoliubov crossover, declared tension T = rho*c^2 scaling
+    and bands, finite tower energy partition, oscillator
+    stability threshold, falsification bands, and real sqrt
+    enclosures. Declared model only; string theory is not
+    derived and no measured value is used.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Original StringModes formalization (malahydeal/lean-pool)"
+    authors: ["Joe Bolle", "Kai"]
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Original formalization by Joe Bolle and Kai, Apache-2.0,
+      source repository malahydeal/lean-pool. Declared inputs
+      and scope fences in the project card are part of the
+      formalization claim.
+  - title: "String Theory as Superfluid Wave Currents (Joe Bolle, Zenodo 10.5281/zenodo.24525944)"
+    authors: ["Joe Bolle"]
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background only, CC BY, distinct from this Apache-2.0 Lean
+      source. Main paper background: Zenodo
+      10.5281/zenodo.24525538, CC BY. Greg Partin C19 work is
+      distinct background credit only; no C19 result is
+      restated and Partin is not a coauthor.
+
+classification:
+  msc2020: ["81Q05", "82B20"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. All
+    parameters are declared inputs; the tension identification
+    T = rho*c^2 and both spectrum laws are declared, not
+    derived. Falsification results are conditionals; no
+    measurement is asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.StringModes.modeFreq_spacing"
+      file: "LeanPool/StringModes/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.modeFreq_ratio"
+      file: "LeanPool/StringModes/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.modeMassSq_pos"
+      file: "LeanPool/StringModes/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.gap_ne_of_length_ne"
+      file: "LeanPool/StringModes/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.three_point_discrimination"
+      file: "LeanPool/StringModes/Spectrum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.phononic_dominates_iff"
+      file: "LeanPool/StringModes/Spectrum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.phononic_mode_bound"
+      file: "LeanPool/StringModes/Spectrum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.tension_ratio_eq_density_ratio"
+      file: "LeanPool/StringModes/Tension.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.tension_band_iff"
+      file: "LeanPool/StringModes/Tension.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.towerEnergy_formula"
+      file: "LeanPool/StringModes/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.top_mode_share"
+      file: "LeanPool/StringModes/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.oscEnergy_nonneg_all_iff"
+      file: "LeanPool/StringModes/Stability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.oscEnergy_unbounded_of_neg"
+      file: "LeanPool/StringModes/Stability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.ratio_bands_disjoint"
+      file: "LeanPool/StringModes/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.tension_falsification_band"
+      file: "LeanPool/StringModes/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.sqrtTwo_enclosure"
+      file: "LeanPool/StringModes/RealModes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StringModes.phononic_ratio_above_string_ratio"
+      file: "LeanPool/StringModes/RealModes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the declared
+        model.
+    - method: "agent"
+      tool_setup: >-
+        Kai assisted with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    Scaled units throughout: the angular factor w stands for the
+    paper's 2*pi and h for hbar, both declared symbolic inputs
+    because the exact values are irrational or unit-dependent.
+    Ratios, spacing laws, bands, and thresholds are exact in
+    these units. Square-root ratios are real enclosures proved
+    by squaring endpoints; no rational squares to 2 or 3.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with
+    explicit forall telescopes after the colon. Submission
+    differs from Challenge only in proof terms, each a single
+    identifier naming the original theorem. Pool-toolchain and
+    linter checks remain for the pool checkout if not run
+    locally.
