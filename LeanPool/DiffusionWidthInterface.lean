@@ -14,12 +14,14 @@ public import LeanPool.DiffusionWidthInterface.Interval
 public import LeanPool.DiffusionWidthInterface.Regimes
 
 /-!
-# Diffusion width interface: sigma squared is the intercept, slope exact
+# Diffusion width interface: exact recovery from observation bands
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/28c83e4d4d8b9291884e95dc4c6f38e33cbff01c/LeanPool/DiffusionWidthInterface
 Authors: Joseph Bolle, Kai
 Status: verified
-Main declarations: `LeanPool.DiffusionWidthInterface.intercept_exact`,
+Main declarations: `LeanPool.DiffusionWidthInterface.bounded_coefficient_width_iff`,
+  `LeanPool.DiffusionWidthInterface.bounded_coefficient_recovery_iff`,
+  `LeanPool.DiffusionWidthInterface.intercept_exact`,
   `LeanPool.DiffusionWidthInterface.readout_ordering`,
   `LeanPool.DiffusionWidthInterface.target_time_exact`,
   `LeanPool.DiffusionWidthInterface.ratio_closure_exact`,
@@ -48,15 +50,13 @@ MSC: 60J60, 82C31
 
 /-! ## Observational scope
 
-Two distinct-time observations identify the affine slope and intercept. The intercept
-is interpreted as squared width in the candidate model. A pair of bounded observations
-admits a common nonnegative rational width when the clipped offset intersection has
-positive span or is a singleton at a rational square. An offset in that intersection,
-including an endpoint, is realized exactly when it is a rational square.
+For two ordered positive lags, observation bands and an independent coefficient interval
+give exact lower and upper bounds on the compatible squared width. For each width in
+the projected interval, the proof reconstructs a compatible coefficient. A nonnegative
+rational width and compatible coefficient exist when the interval has positive span or
+is a singleton at a rational square. At exact readouts, two ordered lags identify the
+affine slope and intercept using ScaleBridge.
 
-At fixed coefficient and time, an exact target has a nonnegative rational width precisely
-when its offset is a rational square. In the zero-exposure limit, Michalet's two-dimensional
-Brownian localization model gives the same affine curve after rescaling. An independently
-calibrated localization uncertainty with the same slope can be compared with the fitted
-offset. The affine data alone give the shared observable.
+The localization comparison identifies affine extensions of Michalet's zero-exposure
+formula, whose zero-time intercept is extrapolated from positive observation lags.
 -/

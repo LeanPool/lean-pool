@@ -40,20 +40,18 @@ public section
 theorem exists_time_frac_lt {a sigma eps : Rat} (ha : 0 < a)
     (he : 0 < eps) :
     ∃ t : Rat, 0 < t ∧ fracExcess a sigma t < eps := by
-  refine ⟨(sigma * sigma + 1) / (a * eps), ?_, ?_⟩
-  · have h1 : 0 < sigma * sigma + 1 := by
-      have h2 := sq_nonneg sigma; grind
-    exact div_pos_of_pos_of_pos h1 (Rat.mul_pos ha he)
-  · have hne : a ≠ 0 := by grind
-    have hene : eps ≠ 0 := by grind
-    have hsq : 0 ≤ sigma * sigma := sq_nonneg sigma
-    have htpos : 0 < (sigma * sigma + 1) / (a * eps) :=
-      div_pos_of_pos_of_pos (by grind) (Rat.mul_pos ha he)
-    have hkey : eps * (a * ((sigma * sigma + 1) / (a * eps)))
-        = sigma * sigma + 1 := by grind
-    unfold fracExcess
-    rw [Rat.div_lt_iff (Rat.mul_pos ha htpos)]
-    grind
+  have hsq := sq_nonneg sigma
+  have denominator_pos := Rat.mul_pos ha he
+  have htpos : 0 < (sigma * sigma + 1) / (a * eps) :=
+    div_pos_of_pos_of_pos (by grind) denominator_pos
+  refine ⟨_, htpos, ?_⟩
+  have hkey : eps * (a * ((sigma * sigma + 1) / (a * eps))) = sigma * sigma + 1 := by
+    calc
+      _ = ((sigma * sigma + 1) / (a * eps)) * (a * eps) := by grind
+      _ = _ := Rat.div_mul_cancel (ne_of_pos denominator_pos)
+  unfold fracExcess
+  rw [Rat.div_lt_iff (Rat.mul_pos ha htpos)]
+  grind
 
 theorem driven_coeff_unique {sigma t y a1 a2 : Rat}
     (ht : 0 < t) (h1 : msd a1 sigma t = y)
@@ -85,7 +83,7 @@ theorem walk_no_arrival_below {a sigma h Y : Rat}
   grind
 
 /-- Main: tolerance_attainment. -/
-theorem tolerance_attainment {a sigma eps Y : Rat} (ha : 0 < a) (he : 0 < eps) (_hs : 0 ≤ sigma) :
+theorem tolerance_attainment {a sigma eps Y : Rat} (ha : 0 < a) (he : 0 < eps) :
     (∃ t : Rat, 0 < t ∧ fracExcess a sigma t < eps) ∧
       (∃ t : Rat, 0 < t ∧ Y < msd a sigma t) ∧
       (∀ t1 t2 : Rat, 0 < t1 → t1 < t2 → 0 < sigma → fracExcess a sigma t2 < fracExcess a sigma t1)
@@ -93,14 +91,14 @@ theorem tolerance_attainment {a sigma eps Y : Rat} (ha : 0 < a) (he : 0 < eps) (
   refine ⟨exists_time_frac_lt ha he, ?_, fun t1 t2 h1 h hspos =>
     fracExcess_anti_time ha hspos h1 h⟩
   obtain ⟨n, hn⟩ := exists_nat_gt ((Y - sigma * sigma) / a)
-  refine ⟨(n : Rat) + 1, by have hnn := nat_cast_nonneg n; grind, ?_⟩
+  refine ⟨(n : Rat) + 1, by have hnn := Rat.natCast_nonneg (a := n); grind, ?_⟩
   have hkey : (Y - sigma * sigma) / a * a < (n : Rat) * a :=
     Rat.mul_lt_mul_of_pos_right hn ha
   rw [Rat.div_mul_cancel (by grind : a ≠ 0)] at hkey
   unfold msd; grind
 
 /-- Main: finite_arrival_obstruction. -/
-theorem finite_arrival_obstruction {a sigma h Y : Rat} (ha : 0 < a) (hh : 0 < h) (_hs : 0 < sigma)
+theorem finite_arrival_obstruction {a sigma h Y : Rat} (ha : 0 < a) (hh : 0 < h)
     (hY : Y < sigma * sigma) :
     (∀ n : Nat, walk a sigma h n = Y ↔ (n : Rat) * (a * h) = Y - sigma * sigma) ∧
       (∀ n : Nat, walk a sigma h n ≠ Y) ∧
@@ -110,12 +108,12 @@ theorem finite_arrival_obstruction {a sigma h Y : Rat} (ha : 0 < a) (hh : 0 < h)
     walk_zero a sigma h, ?_⟩
   intro n hn
   rw [walk_closed]
-  have hstep := Rat.mul_pos (nat_cast_pos hn) (Rat.mul_pos ha hh)
+  have hstep := Rat.mul_pos (Rat.natCast_pos.mpr hn) (Rat.mul_pos ha hh)
   grind
 
 /-- The coefficient and time are recovered directly. Width recovery has a square domain. -/
 theorem driven_attainment {a sigma t Y : Rat}
-    (ha : 0 < a) (ht : 0 < t) (_hs : 0 ≤ sigma) (hY : sigma * sigma < Y) :
+    (ha : 0 < a) (ht : 0 < t) (hY : sigma * sigma < Y) :
     msd (recoveredCoeff sigma t Y) sigma t = Y ∧
       0 < recoveredCoeff sigma t Y ∧
       msd a sigma (critTime a sigma Y) = Y ∧

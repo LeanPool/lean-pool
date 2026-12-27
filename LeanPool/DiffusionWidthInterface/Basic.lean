@@ -6,6 +6,13 @@ Authors: Joe Bolle, Kai
 
 module
 
+import LeanPool.ScaleBridge.ThreeFront
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import TauCeti.Algebra.BigOperators.Intervals
+
 /-! # Diffusion width interface: sigma squared is the intercept, slope exact
 
 Known relation, stated plainly: mean-squared
@@ -56,11 +63,6 @@ theorem sq_nonneg (a : Rat) : 0 ≤ a * a := by
     have h2 := Rat.mul_nonneg h' h'
     grind
 
-theorem mul_nonpos_of_nonneg_of_nonpos
-    {a b : Rat} (ha : 0 ≤ a) (hb : b ≤ 0) : a * b ≤ 0 := by
-  have h := Rat.mul_nonneg ha (show (0 : Rat) ≤ -b by grind)
-  grind
-
 theorem div_pos_of_pos_of_pos
     {a b : Rat} (ha : 0 < a) (hb : 0 < b) : 0 < a / b := by
   rw [Rat.lt_div_iff hb]
@@ -73,14 +75,6 @@ theorem div_nonneg_of_nonneg_of_pos
   · have := div_pos_of_pos_of_pos
       (show (0 : Rat) < a by grind) hb
     grind
-
-theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [h]; grind
 
 theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
   by_cases hx : x < 1
@@ -105,243 +99,6 @@ theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
         = ((Rat.ceil x).toNat : Rat) + 1 := by simp
     rw [h5, h3]
     grind
-
-/-! ## Absolute value and powers -/
-
-/-- Absolute value on `Rat`, by cases on sign. -/
-@[expose] def absR (a : Rat) : Rat :=
-  if 0 ≤ a then a else -a
-
-theorem absR_of_nonneg {a : Rat} (h : 0 ≤ a) :
-    absR a = a := by
-  simp [absR, h]
-
-theorem absR_of_nonpos {a : Rat} (h : a ≤ 0) :
-    absR a = -a := by
-  by_cases h1 : 0 ≤ a
-  · have : a = 0 := by grind
-    rw [this]
-    simp [absR]
-  · simp [absR, h1]
-
-theorem absR_nonneg (a : Rat) : 0 ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; exact h
-  · rw [absR_of_nonpos (by grind)]; grind
-
-theorem le_absR (a : Rat) : a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]; grind
-
-theorem neg_le_absR (a : Rat) : -a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]; grind
-
-theorem absR_pos_of_ne {a : Rat} (h : a ≠ 0) :
-    0 < absR a := by
-  have h1 := absR_nonneg a
-  by_cases h2 : absR a = 0
-  · by_cases h3 : 0 ≤ a
-    · rw [absR_of_nonneg h3] at h2; exact absurd h2 h
-    · rw [absR_of_nonpos (by grind)] at h2
-      exact absurd (by grind : a = 0) h
-  · grind
-
-theorem absR_eq_zero {a : Rat} : absR a = 0 ↔ a = 0 := by
-  constructor
-  · intro h
-    by_cases h1 : 0 ≤ a
-    · rw [absR_of_nonneg h1] at h; exact h
-    · rw [absR_of_nonpos (by grind)] at h; grind
-  · intro h; rw [h]; simp [absR]
-
-theorem absR_neg (x : Rat) : absR (-x) = absR x := by
-  by_cases h : 0 ≤ x
-  · rw [absR_of_nonpos (by grind), absR_of_nonneg h]
-    grind
-  · rw [absR_of_nonneg (by grind),
-      absR_of_nonpos (by grind)]
-
-theorem absR_mul (a b : Rat) :
-    absR (a * b) = absR a * absR b := by
-  by_cases ha : 0 ≤ a <;> by_cases hb : 0 ≤ b
-  · rw [absR_of_nonneg (Rat.mul_nonneg ha hb),
-      absR_of_nonneg ha, absR_of_nonneg hb]
-  · rw [absR_of_nonpos
-        (mul_nonpos_of_nonneg_of_nonpos ha (by grind)),
-      absR_of_nonneg ha, absR_of_nonpos (by grind : b ≤ 0)]
-    grind
-  · have hle : a * b ≤ 0 := by
-      have h := mul_nonpos_of_nonneg_of_nonpos hb
-        (show a ≤ 0 by grind)
-      grind
-    rw [absR_of_nonpos hle, absR_of_nonpos (by grind : a ≤ 0),
-      absR_of_nonneg hb]
-    grind
-  · have h : (0 : Rat) ≤ a * b := by
-      have h1 := Rat.mul_nonneg (show (0 : Rat) ≤ -a by grind)
-        (show (0 : Rat) ≤ -b by grind)
-      grind
-    rw [absR_of_nonneg h, absR_of_nonpos (by grind : a ≤ 0),
-      absR_of_nonpos (by grind : b ≤ 0)]
-    grind
-
-/-- Rational power by recursion on the exponent. -/
-@[expose] def powR (a : Rat) : Nat → Rat
-  | 0 => 1
-  | n + 1 => a * powR a n
-
-theorem powR_zero (a : Rat) : powR a 0 = 1 := rfl
-
-theorem powR_succ (a : Rat) (n : Nat) :
-    powR a (n + 1) = a * powR a n := rfl
-
-theorem powR_nonneg {a : Rat} (ha : 0 ≤ a) (n : Nat) :
-    0 ≤ powR a n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ]; exact Rat.mul_nonneg ha ih
-
-theorem powR_pos {a : Rat} (ha : 0 < a) (n : Nat) :
-    0 < powR a n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ]; exact Rat.mul_pos ha ih
-
-theorem powR_le_one {a : Rat} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
-    (n : Nat) : powR a n ≤ 1 := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ]
-    have h := Rat.mul_le_mul_of_nonneg_left ih ha0
-    grind
-
-theorem powR_eq_zero_iff {a : Rat} {n : Nat} (hn : 0 < n) :
-    powR a n = 0 ↔ a = 0 := by
-  induction n with
-  | zero => omega
-  | succ k ih =>
-    rw [powR_succ]
-    constructor
-    · intro h
-      cases Rat.mul_eq_zero.mp h with
-      | inl h1 => exact h1
-      | inr h1 =>
-        by_cases hk : k = 0
-        · rw [hk] at h1; grind [powR]
-        · exact (ih (by omega)).mp h1
-    · intro h; rw [h]; grind
-
-theorem absR_powR (a : Rat) (n : Nat) :
-    absR (powR a n) = powR (absR a) n := by
-  induction n with
-  | zero => rw [powR_zero, powR_zero, absR_of_nonneg (by grind)]
-  | succ k ih => rw [powR_succ, powR_succ, absR_mul, ih]
-
-theorem powR_add (a : Rat) (m n : Nat) :
-    powR a (m + n) = powR a m * powR a n := by
-  induction m with
-  | zero => grind [powR]
-  | succ k ih =>
-    have h : k + 1 + n = (k + n) + 1 := by omega
-    rw [h, powR_succ, powR_succ, ih]
-    grind
-
-theorem powR_le_of_le_add {a : Rat} (ha0 : 0 ≤ a)
-    (ha1 : a ≤ 1) (m n : Nat) :
-    powR a (m + n) ≤ powR a m := by
-  rw [powR_add]
-  have h1 := powR_nonneg ha0 m
-  have h2 := powR_le_one ha0 ha1 n
-  have h3 := Rat.mul_le_mul_of_nonneg_left h2 h1
-  grind
-
-theorem bernoulli {x : Rat} (hx : 0 ≤ x) (n : Nat) :
-    1 + n * x ≤ powR (1 + x) n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ]
-    have hcast : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [hcast]
-    have hnn := nat_cast_nonneg k
-    have h1 := Rat.mul_le_mul_of_nonneg_left ih
-      (show (0 : Rat) ≤ 1 + x by grind)
-    have h2 : (0 : Rat) ≤ k * (x * x) :=
-      Rat.mul_nonneg hnn (sq_nonneg x)
-    have hexp : (1 + x) * (1 + k * x)
-        = 1 + ((k : Rat) + 1) * x + k * (x * x) := by
-      grind
-    grind
-
-theorem powR_inv {r : Rat} (hr0 : 0 < r) (n : Nat) :
-    powR (1 / r) n = 1 / powR r n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ, powR_succ, ih]
-    have hp := powR_pos hr0 k
-    grind
-
-theorem powR_decay_bound {r : Rat} (hr0 : 0 < r)
-    (hr1 : r < 1) (n : Nat) :
-    powR r n ≤ 1 / (1 + n * ((1 - r) / r)) := by
-  have hx : (0 : Rat) ≤ (1 - r) / r :=
-    div_nonneg_of_nonneg_of_pos (by grind) hr0
-  have hb := bernoulli hx n
-  have hbase : (1 : Rat) + (1 - r) / r = 1 / r := by grind
-  rw [hbase] at hb
-  rw [powR_inv hr0 n] at hb
-  have hden : (0 : Rat) < 1 + n * ((1 - r) / r) := by
-    have h := Rat.mul_nonneg (nat_cast_nonneg n) hx
-    grind
-  have hp := powR_pos hr0 n
-  have hle : (1 + n * ((1 - r) / r)) * powR r n ≤ 1 := by
-    have h := Rat.mul_le_mul_of_nonneg_right hb
-      (by grind : (0 : Rat) ≤ powR r n)
-    have e1 : 1 / powR r n * powR r n = 1 := by grind
-    grind
-  by_cases hc : powR r n
-      ≤ 1 / (1 + n * ((1 - r) / r))
-  · exact hc
-  · exfalso
-    have hlt : 1 / (1 + n * ((1 - r) / r)) < powR r n := by
-      grind
-    rw [Rat.div_lt_iff hden] at hlt
-    grind
-
-theorem powR_tendsto_zero {r : Rat} (hr0 : 0 ≤ r)
-    (hr1 : r < 1) {eps : Rat} (heps : 0 < eps) :
-    ∃ n : Nat, powR r n < eps := by
-  by_cases hM : r = 0
-  · exact ⟨1, by rw [hM]; grind [powR]⟩
-  · have hrpos : 0 < r := by grind
-    obtain ⟨n, hn⟩ := exists_nat_gt
-      ((1 / eps) / ((1 - r) / r))
-    refine ⟨n, ?_⟩
-    have hb := powR_decay_bound hrpos hr1 n
-    have hx : (0 : Rat) < (1 - r) / r :=
-      div_pos_of_pos_of_pos (by grind) hrpos
-    have hgt : 1 / eps < n * ((1 - r) / r) := by
-      rw [Rat.div_lt_iff hx] at hn
-      have h := (Rat.mul_lt_mul_right hx).mpr hn
-      grind
-    have hden : (0 : Rat) < 1 + n * ((1 - r) / r) := by
-      have h := Rat.mul_nonneg (nat_cast_nonneg n)
-        (by grind : (0 : Rat) ≤ (1 - r) / r)
-      grind
-    have hlt : 1 / (1 + n * ((1 - r) / r)) < eps := by
-      rw [Rat.div_lt_iff hden]
-      have h1 : (1 : Rat) / eps < 1 + n * ((1 - r) / r) := by
-        grind
-      rw [Rat.div_lt_iff heps] at h1
-      grind
-    grind
-
 
 theorem div_lt_div_of_pos {a b c d : Rat} (hb : 0 < b)
     (hd : 0 < d) : a / b < c / d ↔ a * d < c * b := by
@@ -386,76 +143,7 @@ theorem div_nonpos_of_nonpos_of_pos {a d : Rat}
   rw [neg_div_of_pos hd] at h2
   grind
 
-theorem le_div_iff_of_pos {a b c : Rat} (hc : 0 < c) :
-    a ≤ b / c ↔ a * c ≤ b := by
-  constructor
-  · intro h
-    by_cases he : a = b / c
-    · have h2 : a * c = b := by
-        rw [he]
-        exact Rat.div_mul_cancel (by grind)
-      grind
-    · have hlt : a < b / c := by grind
-      rw [Rat.lt_div_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a * c = b
-    · have h2 : a = b / c := by
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a * c < b := by grind
-      have h3 := (Rat.lt_div_iff hc).mpr hlt
-      grind
-
-theorem div_le_iff_of_pos {a b c : Rat} (hc : 0 < c) :
-    a / c ≤ b ↔ a ≤ b * c := by
-  constructor
-  · intro h
-    by_cases he : a / c = b
-    · have h2 : a = b * c := by
-        have h3 := congrArg (fun x => x * c) he
-        rw [Rat.div_mul_cancel (by grind : c ≠ 0)] at h3
-        exact h3
-      grind
-    · have hlt : a / c < b := by grind
-      rw [Rat.div_lt_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a = b * c
-    · have h2 : a / c = b := by
-        rw [he]
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a < b * c := by grind
-      have h3 := (Rat.div_lt_iff hc).mpr hlt
-      grind
-
-
-
 /-! ## Square helpers -/
-
-theorem absR_add_le (a b : Rat) :
-    absR (a + b) ≤ absR a + absR b := by
-  by_cases ha : 0 ≤ a <;> by_cases hb : 0 ≤ b
-  · rw [absR_of_nonneg ha, absR_of_nonneg hb,
-      absR_of_nonneg (show (0 : Rat) ≤ a + b by grind)]
-    grind
-  · rw [absR_of_nonneg ha,
-      absR_of_nonpos (a := b) (by grind)]
-    by_cases hab : 0 ≤ a + b
-    · rw [absR_of_nonneg hab]; grind
-    · rw [absR_of_nonpos (a := a + b) (by grind)]; grind
-  · rw [absR_of_nonpos (a := a) (by grind),
-      absR_of_nonneg hb]
-    by_cases hab : 0 ≤ a + b
-    · rw [absR_of_nonneg hab]; grind
-    · rw [absR_of_nonpos (a := a + b) (by grind)]; grind
-  · rw [absR_of_nonpos (a := a) (by grind),
-      absR_of_nonpos (a := b) (by grind),
-      absR_of_nonpos (a := a + b) (by grind)]
-    grind
 
 theorem sq_pos_of_pos {a : Rat} (ha : 0 < a) :
     0 < a * a :=
@@ -472,7 +160,7 @@ theorem sq_lt_sq {a b : Rat} (ha : 0 ≤ a)
 theorem sq_le_sq {a b : Rat} (ha : 0 ≤ a)
     (h : a ≤ b) : a * a ≤ b * b := by
   by_cases he : a = b
-  · rw [he]; grind
+  · rw [he]
   · have := sq_lt_sq ha (show a < b by grind)
     grind
 
@@ -591,8 +279,7 @@ theorem sharp_pos {a t : Rat} (ha : 0 < a) (ht : 0 < t) :
 theorem sharp_nonneg {a t : Rat} (ha : 0 ≤ a) (ht : 0 ≤ t) :
     0 ≤ sharpMsd a t := Rat.mul_nonneg ha ht
 
-theorem msd_pos {a sigma t : Rat} (ha : 0 < a) (ht : 0 < t)
-    (_hs : 0 ≤ sigma) : 0 < msd a sigma t := by
+theorem msd_pos {a sigma t : Rat} (ha : 0 < a) (ht : 0 < t) : 0 < msd a sigma t := by
   have h1 : 0 < a * t := Rat.mul_pos ha ht
   have h2 : 0 ≤ sigma * sigma := sq_nonneg sigma
   unfold msd; grind
@@ -668,21 +355,22 @@ theorem msd_mono_time_le {a sigma t1 t2 : Rat} (ha : 0 ≤ a)
     Rat.mul_le_mul_of_nonneg_left h ha
   unfold msd; grind
 
+/-- Squaring is injective on nonnegative rational numbers. -/
+theorem rat_mul_self_injective_nonneg {a b : Rat}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hsq : a * a = b * b) : a = b := by
+  by_cases h : a < b
+  · have := sq_lt_sq ha h
+    grind
+  · by_cases h' : b < a
+    · have := sq_lt_sq hb h'
+      grind
+    · grind
+
 theorem msd_eq_width {a s1 s2 t : Rat} (h1 : 0 ≤ s1)
     (h2 : 0 ≤ s2) (h : msd a s1 t = msd a s2 t) : s1 = s2 := by
-  have hsq : s1 * s1 = s2 * s2 := by
-    unfold msd at h; grind
-  by_cases hz : s1 = 0
-  · rw [hz] at hsq
-    by_cases hz2 : s2 = 0
-    · grind
-    · have := sq_pos_of_pos (show 0 < s2 by grind); grind
-  · have hs2 : 0 < s2 := by
-      by_cases hz2 : s2 = 0
-      · rw [hz2] at hsq
-        have := sq_pos_of_pos (show 0 < s1 by grind); grind
-      · grind
-    exact sq_eq_of_pos (by grind) hs2 hsq
+  apply rat_mul_self_injective_nonneg h1 h2
+  unfold msd at h
+  grind
 
 theorem msd_eq_coeff {a1 a2 sigma t : Rat} (ht : t ≠ 0)
     (h : msd a1 sigma t = msd a2 sigma t) : a1 = a2 := by
@@ -702,10 +390,6 @@ theorem msd_diff_width (a s1 s2 t : Rat) :
 
 theorem msd_diff_coeff (a1 a2 sigma t : Rat) :
     msd a2 sigma t - msd a1 sigma t = (a2 - a1) * t := by
-  unfold msd; grind
-
-theorem two_sector_diff (a1 a2 sigma t : Rat) :
-    msd a1 sigma t - msd a2 sigma t = (a1 - a2) * t := by
   unfold msd; grind
 
 /-! ## Fractional excess -/
@@ -748,8 +432,7 @@ theorem fracExcess_eq_one {a sigma : Rat} (ha : 0 < a)
   have hne2 : sigma * sigma ≠ 0 := by grind
   unfold fracExcess; grind
 
-theorem msd_double_at_frac_one {a sigma : Rat} (ha : 0 < a)
-    (_hs : 0 < sigma) :
+theorem msd_double_at_frac_one {a sigma : Rat} (ha : 0 < a) :
     msd a sigma ((sigma * sigma) / a) = 2 * (sigma * sigma) := by
   have hne : a ≠ 0 := by grind
   unfold msd; grind
@@ -780,16 +463,26 @@ theorem fracExcess_mono_width {a s1 s2 t : Rat} (ha : 0 < a)
 
 /-! ## Slope and intercept identification -/
 
+/-- Use the pooled affine load model with time in place of width. -/
+private theorem affine_readout_eq (a sigma t : Rat) :
+    ScaleBridge.loadModel a (sigma * sigma) t = msd a sigma t := by
+  unfold ScaleBridge.loadModel msd
+  exact Rat.add_comm _ _
+
 theorem slope_msd {a sigma t1 t2 : Rat} (h : t1 < t2) :
-    slope (msd a sigma t1) (msd a sigma t2) t1 t2 = a := by
-  have hne : t2 - t1 ≠ 0 := by grind
-  unfold slope msd; grind
+    slope (msd a sigma t1) (msd a sigma t2) t1 t2 = a :=
+  (ScaleBridge.slope_forced (ne_of_lt h) (affine_readout_eq a sigma t1)
+    (affine_readout_eq a sigma t2)).1.symm
 
 theorem intercept_msd {a sigma t1 t2 : Rat} (h : t1 < t2) :
-    intercept (msd a sigma t1) (msd a sigma t2) t1 t2
-      = sigma * sigma := by
+    intercept (msd a sigma t1) (msd a sigma t2) t1 t2 = sigma * sigma := by
+  have pooled := (ScaleBridge.slope_forced (ne_of_lt h) (affine_readout_eq a sigma t1)
+    (affine_readout_eq a sigma t2)).2.symm
+  refine Eq.trans ?_ pooled
+  unfold intercept ScaleBridge.interceptOf ScaleBridge.slopeOf
   have hne : t2 - t1 ≠ 0 := by grind
-  unfold intercept msd; grind
+  field_simp [hne]
+  ring
 
 theorem slope_const_pair {a sigma t1 t2 t3 : Rat}
     (h1 : t1 < t2) (h2 : t2 < t3) :
@@ -867,9 +560,9 @@ theorem recoveredCoeff_pos {sigma t y : Rat} (ht : 0 < t)
 /-! ## Ratios -/
 
 theorem ratio_gt_one {a sigma t1 t2 : Rat} (ha : 0 < a)
-    (hs : 0 ≤ sigma) (h1 : 0 < t1) (h : t1 < t2) :
+    (h1 : 0 < t1) (h : t1 < t2) :
     1 < msd a sigma t2 / msd a sigma t1 := by
-  have hm1 : 0 < msd a sigma t1 := msd_pos ha h1 hs
+  have hm1 : 0 < msd a sigma t1 := msd_pos ha h1
   rw [Rat.lt_div_iff hm1]
   have := msd_mono_time (sigma := sigma) ha h
   grind
@@ -879,7 +572,7 @@ theorem ratio_lt_sharp_ratio {a sigma t1 t2 : Rat}
     (h : t1 < t2) :
     msd a sigma t2 / msd a sigma t1 < t2 / t1 := by
   have hm1 : 0 < msd a sigma t1 :=
-    msd_pos ha h1 (by grind)
+    msd_pos ha h1
   have hsq : 0 < sigma * sigma := sq_pos_of_pos hs
   have hkey : sigma * sigma * t1 < sigma * sigma * t2 :=
     Rat.mul_lt_mul_of_pos_left h hsq
@@ -887,21 +580,21 @@ theorem ratio_lt_sharp_ratio {a sigma t1 t2 : Rat}
   unfold msd; grind
 
 theorem ratio_closure {a sigma t1 t2 t3 : Rat} (ha : 0 < a)
-    (hs : 0 ≤ sigma) (h1 : 0 < t1) (h2 : 0 < t2)
+    (h1 : 0 < t1) (h2 : 0 < t2)
     (h3 : 0 < t3) :
     (msd a sigma t2 / msd a sigma t1)
         * (msd a sigma t3 / msd a sigma t2)
         * (msd a sigma t1 / msd a sigma t3) = 1 := by
   have hm1 : msd a sigma t1 ≠ 0 := by
-    have := msd_pos ha h1 hs; grind
+    exact Rat.ne_of_gt (msd_pos (sigma := sigma) ha h1)
   have hm2 : msd a sigma t2 ≠ 0 := by
-    have := msd_pos ha h2 hs; grind
+    exact Rat.ne_of_gt (msd_pos (sigma := sigma) ha h2)
   have hm3 : msd a sigma t3 ≠ 0 := by
-    have := msd_pos ha h3 hs; grind
+    exact Rat.ne_of_gt (msd_pos (sigma := sigma) ha h3)
   grind
 
 theorem diff_ratio {a sigma t1 t2 t3 : Rat} (ha : 0 < a)
-    (h1 : t1 < t2) (_h2 : t2 < t3) :
+    (h1 : t1 < t2) :
     (msd a sigma t3 - msd a sigma t2)
         / (msd a sigma t2 - msd a sigma t1)
       = (t3 - t2) / (t2 - t1) := by
@@ -921,15 +614,10 @@ theorem walk_closed (a sigma h : Rat) (n : Nat) :
     walk a sigma h n
       = sigma * sigma + (n : Rat) * (a * h) := by
   induction n with
-  | zero =>
-    show sigma * sigma
-        = sigma * sigma + ((0 : Nat) : Rat) * (a * h)
-    simp; grind
-  | succ k ih =>
-    have hcast : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    show walk a sigma h k + a * h = _
-    rw [ih, hcast]; grind
+  | zero => simp [walk_zero]
+  | succ n ih =>
+    rw [walk_succ, ih, Nat.cast_succ]
+    ring
 
 theorem walkSum_zero (a sigma h : Rat) :
     walkSum a sigma h 0 = 0 := rfl
@@ -938,23 +626,23 @@ theorem walkSum_succ (a sigma h : Rat) (n : Nat) :
     walkSum a sigma h (n + 1)
       = walkSum a sigma h n + walk a sigma h n := rfl
 
+open scoped BigOperators in
+private theorem walkSum_eq_sum_range (a sigma h : Rat) (n : Nat) :
+    walkSum a sigma h n = ∑ k ∈ Finset.range n, walk a sigma h k := by
+  induction n with
+  | zero => simp [walkSum_zero]
+  | succ n ih => rw [walkSum_succ, Finset.sum_range_succ, ih]
+
+open scoped BigOperators in
 theorem walkSum_closed (a sigma h : Rat) (n : Nat) :
     2 * walkSum a sigma h n
       = 2 * (n : Rat) * (sigma * sigma)
         + a * h * (n : Rat) * ((n : Rat) - 1) := by
-  induction n with
-  | zero =>
-    show 2 * (0 : Rat)
-        = 2 * ((0 : Nat) : Rat) * (sigma * sigma)
-          + a * h * ((0 : Nat) : Rat)
-            * (((0 : Nat) : Rat) - 1)
-    simp; grind
-  | succ k ih =>
-    have hcast : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    show 2 * (walkSum a sigma h k + walk a sigma h k) = _
-    rw [walk_closed, hcast]
-    grind
+  rw [walkSum_eq_sum_range]
+  simp_rw [walk_closed, Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+  rw [← Finset.sum_mul]
+  have hsum := Finset.sum_range_natCast_mul_two (R := Rat) n
+  nlinarith only [congrArg (fun x : Rat => a * h * x) hsum]
 
 theorem walkSum_excess (a sigma h : Rat) (n : Nat) :
     walkSum a sigma h n - walkSum a 0 h n
@@ -1004,21 +692,14 @@ theorem ne_of_pos {x : Rat} (h : 0 < x) : x ≠ 0 := by
   rw [he] at h
   exact absurd h (by grind)
 
-theorem nat_cast_pos {n : Nat} (hn : 0 < n) : (0 : Rat) < n := by
-  have h := nat_cast_nonneg n
-  by_cases heq : (n : Rat) = 0
-  · cases n with
-    | zero => omega
-    | succ k =>
-      have hcast : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-        simp
-      rw [hcast] at heq
-      have hk := nat_cast_nonneg k
-      grind
-  · grind
+theorem walkSum_sharp_lt {a sigma h : Rat} (hs : 0 < sigma) {n : Nat} (hn : 0 < n) :
+    walkSum a 0 h n < walkSum a sigma h n := by
+  have offset := walkSum_excess a sigma h n
+  have positive := Rat.mul_pos (Rat.natCast_pos.mpr hn) (sq_pos_of_pos hs)
+  grind
 
 /-- Main: intercept_exact. -/
-theorem intercept_exact {a sigma t : Rat} (ha : 0 < a) (_ht : 0 < t) (hs : 0 < sigma) :
+theorem intercept_exact {a sigma t : Rat} (ha : 0 < a) (hs : 0 < sigma) :
     msd a sigma 0 = sigma * sigma ∧
       msd a sigma t - sharpMsd a t = excess sigma ∧
       sharpMsd a t < msd a sigma t ∧
@@ -1029,7 +710,7 @@ theorem intercept_exact {a sigma t : Rat} (ha : 0 < a) (_ht : 0 < t) (hs : 0 < s
     excess_exact a sigma t,
     msd_gt_sharp hs,
     fun t2 => excess_exact a sigma t2,
-    msd_double_at_frac_one ha hs,
+    msd_double_at_frac_one ha,
     fracExcess_eq_one ha hs⟩
 
 /-- Main: readout_ordering. -/
@@ -1072,15 +753,15 @@ theorem ratio_closure_exact {a sigma t1 t2 t3 : Rat} (ha : 0 < a) (hs : 0 < sigm
         ∧
       intercept (msd a sigma t1) (msd a sigma t2) t1 t2 = intercept (msd a sigma t2) (msd a sigma
         t3) t2 t3 := by
-  exact ⟨ratio_gt_one ha (by grind) h1 h12,
+  exact ⟨ratio_gt_one ha h1 h12,
     ratio_lt_sharp_ratio ha hs h1 h12,
-    ratio_closure ha (by grind) h1 (by grind) (by grind),
-    diff_ratio ha h12 h23,
+    ratio_closure ha h1 (by grind) (by grind),
+    diff_ratio ha h12,
     slope_const_pair h12 h23,
     intercept_const_pair h12 h23⟩
 
 /-- Main: width_identification. -/
-theorem width_identification {a sigma t1 t2 : Rat} (_ha : 0 < a) (_hs : 0 ≤ sigma) (h1 : 0 < t1) (h
+theorem width_identification {a sigma t1 t2 : Rat} (h1 : 0 < t1) (h
     : t1 < t2) :
     slope (msd a sigma t1) (msd a sigma t2) t1 t2 = a ∧
       intercept (msd a sigma t1) (msd a sigma t2) t1 t2 = sigma * sigma ∧
@@ -1095,7 +776,7 @@ theorem width_identification {a sigma t1 t2 : Rat} (_ha : 0 < a) (_hs : 0 ≤ si
     recoveredCoeff_msd h1⟩
 
 /-- Main: readout_threshold. -/
-theorem readout_threshold {a sigma t Y : Rat} (ha : 0 < a) (_ht : 0 < t) (_hs : 0 ≤ sigma) :
+theorem readout_threshold {a sigma t Y : Rat} (ha : 0 < a) :
     (msd a sigma t < Y ↔ sigma * sigma < Y - a * t) ∧
       (msd a sigma t = Y ↔ sigma * sigma = Y - a * t) ∧
       (Y < msd a sigma t ↔ Y - a * t < sigma * sigma) ∧
@@ -1106,7 +787,7 @@ theorem readout_threshold {a sigma t Y : Rat} (ha : 0 < a) (_ht : 0 < t) (_hs : 
     msd_lt_iff_time_lt_crit ha⟩
 
 /-- Main: accumulation_exact. -/
-theorem accumulation_exact {a sigma h : Rat} (_ha : 0 < a) (_hh : 0 < h) (hs : 0 < sigma) :
+theorem accumulation_exact {a sigma h : Rat} (hs : 0 < sigma) :
     walkSum a sigma h 0 = 0 ∧
       (∀ n : Nat, walkSum a sigma h (n + 1) = walkSum a sigma h n + walk a sigma h n) ∧
       (∀ n : Nat, 2 * walkSum a sigma h n = 2 * (n : Rat) * (sigma * sigma) + a * h * (n : Rat) *
@@ -1117,8 +798,7 @@ theorem accumulation_exact {a sigma h : Rat} (_ha : 0 < a) (_hh : 0 < h) (hs : 0
     fun n => walkSum_succ a sigma h n,
     fun n => walkSum_closed a sigma h n,
     fun n => walkSum_excess a sigma h n,
-    fun n hn => by have h1 := walkSum_excess a sigma h n; have h2 : 0 < (n : Rat) * (sigma * sigma)
-      := Rat.mul_pos (nat_cast_pos hn) (sq_pos_of_pos hs); grind⟩
+    fun _ hn => walkSum_sharp_lt hs hn⟩
 
 end
 

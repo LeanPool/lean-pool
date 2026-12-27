@@ -10,6 +10,7 @@ public import LeanPool.DiffusionWidthInterface.Basic
 public import Mathlib.Algebra.Group.Even
 
 import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.Linarith
 
 /-! # Diffusion width interface: interval feasibility
 
@@ -59,23 +60,6 @@ theorem interval_msd_bounds {a s lo hi t : Rat}
   · exact msd_mono_width_le hlo h1
   · exact msd_mono_width_le (by grind) h2
 
-theorem interval_msd_span (a lo hi t : Rat) :
-    msd a hi t - msd a lo t = hi * hi - lo * lo := by
-  unfold msd; grind
-
-theorem interval_common_sq {a sigma t1 t2 lo1 hi1 lo2 hi2 : Rat}
-    (ha1 : lo1 ≤ msd a sigma t1) (ha2 : msd a sigma t1 ≤ hi1)
-    (hb1 : lo2 ≤ msd a sigma t2) (hb2 : msd a sigma t2 ≤ hi2) :
-    lo1 - a * t1 ≤ sigma * sigma
-      ∧ sigma * sigma ≤ hi1 - a * t1
-      ∧ lo2 - a * t2 ≤ sigma * sigma
-      ∧ sigma * sigma ≤ hi2 - a * t2
-      ∧ ¬ (hi1 - a * t1 < lo2 - a * t2)
-      ∧ ¬ (hi2 - a * t2 < lo1 - a * t1) := by
-  have h1 := interval_sq_bounds ha1 ha2
-  have h2 := interval_sq_bounds hb1 hb2
-  refine ⟨h1.1, h1.2, h2.1, h2.2, ?_, ?_⟩ <;> grind
-
 theorem interval_slope_bounds {a sigma t1 t2 lo hi : Rat}
     (h : t1 < t2) (h1 : lo ≤ msd a sigma t2)
     (h2 : msd a sigma t2 ≤ hi) :
@@ -86,7 +70,7 @@ theorem interval_slope_bounds {a sigma t1 t2 lo hi : Rat}
       = a * (t2 - t1) := by
     rw [msd_diff_time]
   unfold slope
-  rw [div_le_iff_of_pos hne, le_div_iff_of_pos hne]
+  rw [div_le_iff₀ hne, le_div_iff₀ hne]
   constructor <;> grind
 
 /-- Main: interval_readout_bounds. -/
@@ -97,11 +81,9 @@ theorem interval_readout_bounds {a sigma t lo hi : Rat} (h1 : lo ≤ msd a sigma
       (hi - a * t) - (lo - a * t) = hi - lo ∧
       (∃ y : Rat, lo ≤ y ∧ y ≤ hi ∧ y - a * t = lo - a * t) ∧
       (∃ y : Rat, lo ≤ y ∧ y ≤ hi ∧ y - a * t = hi - a * t) := by
-  exact ⟨(interval_sq_bounds h1 h2).1,
-    (interval_sq_bounds h1 h2).2,
-    interval_sq_span a t lo hi,
-    ⟨lo, by grind, by grind, rfl⟩,
-    ⟨hi, by grind, by grind, rfl⟩⟩
+  obtain ⟨hlo, hhi⟩ := interval_sq_bounds h1 h2
+  have endpoints := interval_sq_endpoints (a := a) (t := t) (h1.trans h2)
+  exact ⟨hlo, hhi, interval_sq_span a t lo hi, endpoints.1, endpoints.2⟩
 
 /-- Main: interval_width_bounds. -/
 theorem interval_width_bounds {a lo hi t s : Rat} (hlo : 0 ≤ lo) (hhi : lo ≤ hi) (hs1 : lo ≤ s) (hs2
@@ -113,7 +95,7 @@ theorem interval_width_bounds {a lo hi t s : Rat} (hlo : 0 ≤ lo) (hhi : lo ≤
       (∃ x : Rat, lo ≤ x ∧ x ≤ hi ∧ msd a x t = msd a hi t) := by
   exact ⟨(interval_msd_bounds hlo hs1 hs2).1,
     (interval_msd_bounds hlo hs1 hs2).2,
-    interval_msd_span a lo hi t,
+    msd_diff_width a lo hi t,
     ⟨lo, by grind, hhi, rfl⟩,
     ⟨hi, hhi, by grind, rfl⟩⟩
 
@@ -126,7 +108,9 @@ theorem interval_common_width {a sigma t1 t2 lo1 hi1 lo2 hi2 : Rat} (ha1 : lo1 �
       sigma * sigma ≤ hi2 - a * t2 ∧
       ¬ (hi1 - a * t1 < lo2 - a * t2) ∧
       ¬ (hi2 - a * t2 < lo1 - a * t1) := by
-  exact interval_common_sq ha1 ha2 hb1 hb2
+  obtain ⟨hlo1, hhi1⟩ := interval_sq_bounds ha1 ha2
+  obtain ⟨hlo2, hhi2⟩ := interval_sq_bounds hb1 hb2
+  exact ⟨hlo1, hhi1, hlo2, hhi2, by grind, by grind⟩
 
 /-- A squared width is realized by exactly one nonnegative rational width when it is a square. -/
 theorem square_attainment_iff (offset : Rat) :
@@ -138,9 +122,7 @@ theorem square_attainment_iff (offset : Rat) :
     have hwidth : |root| * |root| = offset := by rw [abs_mul_abs_self, ← hroot]
     refine ⟨|root|, ⟨abs_nonneg root, hwidth⟩, ?_⟩
     intro width hw
-    apply msd_eq_width (a := 0) (t := 0) hw.1 (abs_nonneg root)
-    unfold msd
-    rw [hw.2, hwidth]
+    exact rat_mul_self_injective_nonneg hw.1 (abs_nonneg root) (hw.2.trans hwidth.symm)
 
 /-- Fixing coefficient and time leaves a target attainable exactly on the rational-square domain. -/
 theorem readout_target_realizable_iff (a t y : Rat) :
@@ -222,6 +204,99 @@ theorem joint_interval_feasibility (a t₁ t₂ lo₁ hi₁ lo₂ hi₂ : Rat) :
       obtain ⟨w, hw, huniq⟩ := (square_attainment_iff offset).2 hsq
       have hin := (hb w hw.1).2 ⟨hw.2 ▸ hlo, hw.2 ▸ hhi⟩
       exact ⟨w, ⟨hw.1, hw.2, hin⟩, fun s hs => huniq s ⟨hs.1, hs.2.1⟩⟩
+
+/-- Lower endpoint of the feasible squared-width interval for bounded coefficients and two lags. -/
+@[expose] def recoveryLower (t1 t2 lo1 lo2 hi2 coefficientHi : Rat) : Rat :=
+  max 0 (max (lo1 - coefficientHi * t1)
+    (max (lo2 - coefficientHi * t2) ((t2 * lo1 - t1 * hi2) / (t2 - t1))))
+
+/-- Upper endpoint of the feasible squared-width interval for bounded coefficients and two lags. -/
+@[expose] def recoveryUpper (t1 t2 lo2 hi1 hi2 coefficientLo : Rat) : Rat :=
+  min (hi1 - coefficientLo * t1)
+    (min (hi2 - coefficientLo * t2) ((t2 * hi1 - t1 * lo2) / (t2 - t1)))
+
+/-- For each width, eliminate the unknown coefficient between the two measurement bands.
+The reverse implication reconstructs the smallest compatible coefficient. -/
+theorem bounded_coefficient_width_iff {t1 t2 lo1 hi1 lo2 hi2 coefficientLo coefficientHi : Rat}
+    (ht1 : 0 < t1) (ht : t1 < t2) (h1 : lo1 ≤ hi1) (h2 : lo2 ≤ hi2)
+    (hcoefficient : coefficientLo ≤ coefficientHi) (width : Rat) :
+    (∃ a : Rat, coefficientLo ≤ a ∧ a ≤ coefficientHi ∧
+      (lo1 ≤ msd a width t1 ∧ msd a width t1 ≤ hi1) ∧
+      (lo2 ≤ msd a width t2 ∧ msd a width t2 ≤ hi2)) ↔
+    recoveryLower t1 t2 lo1 lo2 hi2 coefficientHi ≤ width * width ∧
+      width * width ≤ recoveryUpper t1 t2 lo2 hi1 hi2 coefficientLo := by
+  have ht2 : 0 < t2 := ht1.trans ht
+  have hdt : 0 < t2 - t1 := sub_pos.mpr ht
+  generalize hOffset : width * width = offset at *
+  simp only [msd, hOffset, recoveryLower, recoveryUpper, max_le_iff, le_min_iff]
+  constructor
+  · rintro ⟨a, haLo, haHi, ⟨hlo1, hhi1⟩, hlo2, hhi2⟩
+    have hlo1' := mul_le_mul_of_nonneg_right haHi ht1.le
+    have hlo2' := mul_le_mul_of_nonneg_right haHi ht2.le
+    have hhi1' := mul_le_mul_of_nonneg_right haLo ht1.le
+    have hhi2' := mul_le_mul_of_nonneg_right haLo ht2.le
+    refine ⟨⟨?_, by linarith, by linarith, ?_⟩, by linarith, by linarith, ?_⟩
+    · exact hOffset ▸ sq_nonneg width
+    · apply (div_le_iff₀ hdt).2
+      nlinarith only [mul_le_mul_of_nonneg_left hlo1 ht2.le,
+        mul_le_mul_of_nonneg_left hhi2 ht1.le]
+    · apply (le_div_iff₀ hdt).2
+      nlinarith only [mul_le_mul_of_nonneg_left hlo2 ht1.le,
+        mul_le_mul_of_nonneg_left hhi1 ht2.le]
+  · rintro ⟨⟨_, hlo1, hlo2, hcrossLo⟩, hhi1, hhi2, hcrossHi⟩
+    let a := max coefficientLo (max ((lo1 - offset) / t1) ((lo2 - offset) / t2))
+    have haLo : coefficientLo ≤ a := le_max_left _ _
+    have hloc1 : (lo1 - offset) / t1 ≤ a := (le_max_left _ _).trans (le_max_right _ _)
+    have hloc2 : (lo2 - offset) / t2 ≤ a := (le_max_right _ _).trans (le_max_right _ _)
+    refine ⟨a, haLo, ?_, ⟨?_, ?_⟩, ?_, ?_⟩
+    · simp only [a, max_le_iff]
+      exact ⟨hcoefficient, (div_le_iff₀ ht1).2 (by linarith), (div_le_iff₀ ht2).2 (by linarith)⟩
+    · have := (div_le_iff₀ ht1).1 hloc1
+      linarith
+    · suffices a ≤ (hi1 - offset) / t1 by
+        have := (le_div_iff₀ ht1).1 this
+        linarith
+      simp only [a, max_le_iff]
+      refine ⟨(le_div_iff₀ ht1).2 (by linarith),
+        div_le_div_of_nonneg_right (by linarith) ht1.le, ?_⟩
+      apply (div_le_div_iff₀ ht2 ht1).2
+      have := (le_div_iff₀ hdt).1 hcrossHi
+      nlinarith only [this]
+    · have := (div_le_iff₀ ht2).1 hloc2
+      linarith
+    · suffices a ≤ (hi2 - offset) / t2 by
+        have := (le_div_iff₀ ht2).1 this
+        linarith
+      simp only [a, max_le_iff]
+      refine ⟨(le_div_iff₀ ht2).2 (by linarith), ?_,
+        div_le_div_of_nonneg_right (by linarith) ht2.le⟩
+      apply (div_le_div_iff₀ ht1 ht2).2
+      have := (div_le_iff₀ hdt).1 hcrossLo
+      nlinarith only [this]
+
+/-- Exact joint recovery with an uncertain coefficient. A positive-length projected
+interval is feasible over the rationals, and a singleton is feasible precisely at
+a rational square. The compatible coefficient is supplied by the projection proof. -/
+theorem bounded_coefficient_recovery_iff {t1 t2 lo1 hi1 lo2 hi2 coefficientLo coefficientHi : Rat}
+    (ht1 : 0 < t1) (ht : t1 < t2) (h1 : lo1 ≤ hi1) (h2 : lo2 ≤ hi2)
+    (hcoefficient : coefficientLo ≤ coefficientHi) :
+    let lower := recoveryLower t1 t2 lo1 lo2 hi2 coefficientHi
+    let upper := recoveryUpper t1 t2 lo2 hi1 hi2 coefficientLo
+    (∃ width a : Rat, 0 ≤ width ∧ coefficientLo ≤ a ∧ a ≤ coefficientHi ∧
+      (lo1 ≤ msd a width t1 ∧ msd a width t1 ≤ hi1) ∧
+      (lo2 ≤ msd a width t2 ∧ msd a width t2 ≤ hi2)) ↔
+    lower < upper ∨ (lower = upper ∧ IsSquare upper) := by
+  intro lower upper
+  have hlower : 0 ≤ lower := le_max_left _ _
+  rw [← square_interval_feasible_iff hlower]
+  constructor
+  · rintro ⟨width, a, hw, haLo, haHi, hfirst, hsecond⟩
+    exact ⟨width, hw, (bounded_coefficient_width_iff ht1 ht h1 h2 hcoefficient width).1
+      ⟨a, haLo, haHi, hfirst, hsecond⟩⟩
+  · rintro ⟨width, hw, bounds⟩
+    obtain ⟨a, haLo, haHi, hfirst, hsecond⟩ :=
+      (bounded_coefficient_width_iff ht1 ht h1 h2 hcoefficient width).2 bounds
+    exact ⟨width, a, hw, haLo, haHi, hfirst, hsecond⟩
 
 /-- A single interval observation uses the same rational-square feasibility condition. -/
 theorem interval_readout_feasible_iff (a t lo hi : Rat) :

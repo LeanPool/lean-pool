@@ -13,7 +13,7 @@ public import LeanPool.DiffusionWidthInterface.Evolution
 
 Step regimes exact; joint scaling of coefficient
 and time leaves the readout invariant; scaling the
-width scales the intercept by the square; fractional
+width multiplies the intercept by the square of the scaling factor; fractional
 excess falls with time and saturates the readout
 above sharp at every positive width.
 
@@ -71,12 +71,10 @@ theorem step_sign_regimes {a h : Rat} :
     | inr h => rw [h]; grind
 
 
-theorem fracExcess_scaling_width {a sigma t lam : Rat}
-    (ha : 0 < a) (ht : 0 < t) :
-    fracExcess a (lam * sigma) t
-      = lam * lam * fracExcess a sigma t := by
-  have hne : a * t ≠ 0 := ne_of_pos (Rat.mul_pos ha ht)
-  unfold fracExcess; grind
+theorem fracExcess_scaling_width (a sigma t lam : Rat) :
+    fracExcess a (lam * sigma) t = lam * lam * fracExcess a sigma t := by
+  simp only [fracExcess, Rat.div_def]
+  grind
 
 theorem msd_time_scaling {a sigma t lam : Rat} :
     msd a sigma (lam * t) - sigma * sigma
@@ -84,7 +82,7 @@ theorem msd_time_scaling {a sigma t lam : Rat} :
   unfold msd; grind
 
 /-- Main: step_regimes. -/
-theorem step_regimes {a sigma h : Rat} (ha : 0 < a) (hh : 0 < h) (_hs : 0 < sigma) :
+theorem step_regimes {a sigma h : Rat} (ha : 0 < a) (hh : 0 < h) :
     (∀ n : Nat, walk a 0 h n = (n : Rat) * (a * h)) ∧
       (∀ n : Nat, walk a sigma 0 n = sigma * sigma) ∧
       (∀ n : Nat, walk a sigma h n < walk a sigma h (n + 1)) ∧
@@ -97,7 +95,7 @@ theorem step_regimes {a sigma h : Rat} (ha : 0 < a) (hh : 0 < h) (_hs : 0 < sigm
     Rat.mul_pos ha hh⟩
 
 /-- Main: width_scaling_regimes. -/
-theorem width_scaling_regimes {a sigma t lam h : Rat} (_ha : 0 < a) (_ht : 0 < t) (hs : 0 < sigma)
+theorem width_scaling_regimes {a sigma t lam h : Rat} (hs : 0 < sigma)
     (hl : 0 < lam) :
     msd (a / lam) sigma (lam * t) = msd a sigma t ∧
       excess (lam * sigma) = lam * lam * excess sigma ∧

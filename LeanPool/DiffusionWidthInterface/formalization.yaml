@@ -3,15 +3,16 @@
 version: "v0.4"
 
 project:
-  name: "Diffusion width interface: sigma squared is the intercept, slope exact"
+  name: "Diffusion width interface: exact recovery from observation bands"
   description: >-
-    Rational affine diffusion readouts and a candidate squared-width intercept.
-    Exact joint interval feasibility distinguishes positive span from a singleton
-    rational-square offset. Each endpoint requires square realizability.
-    Coefficient and time recovery are direct under the stated hypotheses, and
-    width recovery at a fixed coefficient and time has a rational-square domain.
-    The affine readout is equivalent to the zero-exposure Brownian localization
-    curve under rescaling.
+    For two ordered positive lags, observation bands and an independent coefficient interval
+    give exact lower and upper bounds on the compatible squared width. For each width in
+    the projected interval, the proof reconstructs a compatible coefficient. A nonnegative
+    rational width and compatible coefficient exist when the interval has positive span or
+    is a singleton at a rational square. At exact readouts, two ordered lags identify the
+    affine slope and intercept using ScaleBridge. The localization comparison identifies
+    affine extensions of Michalet's zero-exposure formula, whose zero-time intercept is
+    extrapolated from positive observation lags.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -29,9 +30,22 @@ sources:
     type: "paper"
     relationship: "background"
     note: >-
-      Section 3.1 and Equations (14), (15), and (24)–(25) give the affine Brownian observation
-      law. At zero exposure, the two-dimensional model has slope 4D and intercept
-      four times the squared localization uncertainty, DOI 10.1103/PhysRevE.82.041914.
+      Section 3, Equations (12), (14) and (15), gives the localization offset,
+      the affine mean squared displacement and the finite-exposure correction.
+      Section 5, Equations (24)–(25), identifies the affine fit and the expected
+      slope and intercept at zero exposure. The observed lags are positive
+      multiples of the frame duration, so zero-time evaluation of the affine
+      extension is an extrapolation. DOI 10.1103/PhysRevE.82.041914.
+  - title: Lean Pool ScaleBridge
+    id: "https://github.com/LeanPool/lean-pool/blob/64bba6db5b5be88c4f89539444186f89f236a95a/LeanPool/ScaleBridge/ThreeFront.lean"
+    type: "software"
+    relationship: "other"
+    note: Pooled affine recovery and three-point consistency specialized to time and readout.
+  - title: Tau Ceti arithmetic progression sum
+    id: "https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/BigOperators/Intervals.lean#L155"
+    type: "software"
+    relationship: "other"
+    note: The walk-sum proof uses Finset.sum_range_natCast_mul_two.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -65,8 +79,9 @@ classification:
 
 status:
   scope: >-
-    Candidate rational affine readouts. Two distinct observation times recover
-    slope and the squared-width offset. A positive-span intersection above zero
+    Candidate rational affine readouts. Two observation bands and an interval
+    for the coefficient give sharp endpoints for the feasible squared width.
+    Exact readouts at ordered lags recover slope and squared-width offset. A positive-span intersection above zero
     contains a rational square, while a singleton or endpoint requires rational
     square realizability. With the slope and time fixed, recovering a width at
     an exact target has that same square condition. A single affine curve cannot
@@ -77,6 +92,14 @@ status:
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
+    - declaration: "LeanPool.DiffusionWidthInterface.bounded_coefficient_width_iff"
+      file: "LeanPool/DiffusionWidthInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.bounded_coefficient_recovery_iff"
+      file: "LeanPool/DiffusionWidthInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.DiffusionWidthInterface.intercept_exact"
       file: "LeanPool/DiffusionWidthInterface/Basic.lean"
       sorry_count: 0
@@ -193,8 +216,10 @@ fidelity:
     and all inputs as declared rationals. The feasibility proof uses real square
     roots and density to obtain rational witnesses for positive spans. Neither
     reported widths nor displacement readouts use floating-point arithmetic.
-    The Brownian comparison treats zero camera exposure and compares affine
-    readouts with the same slope.
+    The Brownian comparison uses affine extensions at zero camera exposure;
+    the intercept at zero time is extrapolated from positive observation lags.
+    The coefficient-band result gives exact algebraic feasibility for
+    supplied measurement and coefficient intervals.
 
 review:
   status: "agent-reviewed"

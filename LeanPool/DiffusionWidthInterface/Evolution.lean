@@ -57,14 +57,14 @@ theorem walk_ge_intercept {a sigma h : Rat} (ha : 0 ≤ a)
     sigma * sigma ≤ walk a sigma h n := by
   rw [walk_closed]
   have h1 : 0 ≤ (n : Rat) * (a * h) :=
-    Rat.mul_nonneg (nat_cast_nonneg n) (Rat.mul_nonneg ha hh)
+    Rat.mul_nonneg (Rat.natCast_nonneg (a := n)) (Rat.mul_nonneg ha hh)
   grind
 
 theorem walk_pos {a sigma h : Rat} (ha : 0 < a)
-    (hh : 0 < h) (_hs : 0 ≤ sigma) {n : Nat} (hn : 0 < n) :
+    (hh : 0 < h) {n : Nat} (hn : 0 < n) :
     0 < walk a sigma h n := by
   rw [walk_closed]
-  have h1 : 0 < (n : Rat) := nat_cast_pos hn
+  have h1 : 0 < (n : Rat) := Rat.natCast_pos.mpr hn
   have h2 : 0 < (n : Rat) * (a * h) :=
     Rat.mul_pos h1 (Rat.mul_pos ha hh)
   have h3 : 0 ≤ sigma * sigma := sq_nonneg sigma
@@ -94,26 +94,20 @@ theorem walk_eventually_gt {a sigma h Y : Rat} (ha : 0 < a)
       (Rat.mul_nonneg (by grind) (by grind))
   grind
 
+private theorem walk_nonneg {a sigma h : Rat} (ha : 0 ≤ a)
+    (hh : 0 ≤ h) (n : Nat) : 0 ≤ walk a sigma h n :=
+  Rat.le_trans (sq_nonneg sigma) (walk_ge_intercept ha hh n)
+
 theorem walkSum_nonneg {a sigma h : Rat} (ha : 0 ≤ a)
     (hh : 0 ≤ h) (n : Nat) : 0 ≤ walkSum a sigma h n := by
   induction n with
-  | zero => rw [walkSum_zero]; grind
-  | succ k ih =>
-    rw [walkSum_succ]
-    have h1 : 0 ≤ walk a sigma h k := by
-      have h2 := walk_ge_intercept (sigma := sigma) ha hh k
-      have h3 : 0 ≤ sigma * sigma := sq_nonneg sigma
-      grind
-    grind
+  | zero => rw [walkSum_zero]; exact Rat.le_refl
+  | succ n ih => rw [walkSum_succ]; exact Rat.add_nonneg ih (walk_nonneg ha hh n)
 
 theorem walkSum_mono {a sigma h : Rat} (ha : 0 ≤ a)
-    (hh : 0 ≤ h) (n : Nat) :
-    walkSum a sigma h n ≤ walkSum a sigma h (n + 1) := by
+    (hh : 0 ≤ h) (n : Nat) : walkSum a sigma h n ≤ walkSum a sigma h (n + 1) := by
   rw [walkSum_succ]
-  have h1 : 0 ≤ walk a sigma h n := by
-    have h2 := walk_ge_intercept (sigma := sigma) ha hh n
-    have h3 : 0 ≤ sigma * sigma := sq_nonneg sigma
-    grind
+  have := walk_nonneg (sigma := sigma) ha hh n
   grind
 
 theorem walk_zero_width (a h : Rat) (n : Nat) :
@@ -145,7 +139,7 @@ theorem walk_add_steps (a sigma h : Rat) (m n : Nat) :
   rw [hcast]; grind
 
 /-- Main: evolution_closed_form. -/
-theorem evolution_closed_form {a sigma h Y : Rat} (ha : 0 < a) (hh : 0 < h) (_hs : 0 ≤ sigma) :
+theorem evolution_closed_form {a sigma h Y : Rat} (ha : 0 < a) (hh : 0 < h) :
     (∀ n : Nat, walk a sigma h n = sigma * sigma + (n : Rat) * (a * h)) ∧
       (∀ n : Nat, walk a sigma h n < walk a sigma h (n + 1)) ∧
       (∀ n : Nat, sigma * sigma ≤ walk a sigma h n) ∧
@@ -169,8 +163,7 @@ theorem deviation_accumulation {a sigma h : Rat} (ha : 0 < a) (hh : 0 < h) (hs :
   exact ⟨fun n => walkSum_excess a sigma h n,
     fun n => walkSum_nonneg (by grind) (by grind) n,
     fun n => walkSum_mono (by grind) (by grind) n,
-    fun n hn => by have h1 := walkSum_excess a sigma h n; have h2 : 0 < (n : Rat) * (sigma * sigma)
-      := Rat.mul_pos (nat_cast_pos hn) (sq_pos_of_pos hs); grind,
+    fun _ hn => walkSum_sharp_lt hs hn,
     walkSum_zero a sigma h⟩
 
 end

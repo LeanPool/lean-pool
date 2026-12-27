@@ -1,20 +1,16 @@
 slug: diffusion-width-interface
 
-title: "Diffusion width interface: sigma squared is the intercept, slope exact"
+title: "Diffusion width interface: exact recovery from observation bands"
 
 summary: >-
-  Exact rational model of a diffusion readout with an affine slope and
-  squared-width intercept. Two distinct times identify the slope and offset.
-  Translated observation intervals admit a common nonnegative rational width
-  if the offset intersection clipped at zero has positive span or is a singleton
-  at a rational square. An offset in the intersection, including an endpoint,
-  has a unique nonnegative rational width precisely when it is a rational square.
-  A driven coefficient or time is recovered directly under the stated positivity
-  conditions. Width recovery at fixed coefficient and time requires a
-  rational-square target offset. A normalized zero-exposure Brownian localization
-  model has the same readout curve. A mismatch with an independently calibrated
-  localization offset excludes that calibration. The model also gives exact
-  finite-step crossing, accumulation and arrival results.
+  For two ordered positive lags, observation bands and an independent coefficient interval
+  give exact lower and upper bounds on the compatible squared width. For each width in
+  the projected interval, the proof reconstructs a compatible coefficient. A nonnegative
+  rational width and compatible coefficient exist when the interval has positive span or
+  is a singleton at a rational square. At exact readouts, two ordered lags identify the
+  affine slope and intercept using ScaleBridge. The localization comparison identifies
+  affine extensions of Michalet's zero-exposure formula, whose zero-time intercept is
+  extrapolated from positive observation lags.
 
 branch: mathematical physics
 
@@ -46,9 +42,13 @@ provenance_evidence: >-
   formalization and Lean Pool port. The original Lean development is Apache-2.0.
   Joseph Bolle's Zenodo paper is CC BY 4.0 background. Greg D. Partin's MIT C19
   foundation is credited separately. Michalet's zero-exposure Brownian localization
-  model is an independent source for the equivalent affine readout.
+  formula supplies the affine comparison at positive observation lags.
+  Lean Pool’s ScaleBridge supplies affine recovery and three-point consistency.
+  Tau Ceti supplies the arithmetic progression sum.
 
 main_declarations:
+  - LeanPool.DiffusionWidthInterface.bounded_coefficient_width_iff
+  - LeanPool.DiffusionWidthInterface.bounded_coefficient_recovery_iff
   - LeanPool.DiffusionWidthInterface.intercept_exact
   - LeanPool.DiffusionWidthInterface.readout_ordering
   - LeanPool.DiffusionWidthInterface.target_time_exact
@@ -74,27 +74,52 @@ main_declarations:
   - LeanPool.DiffusionWidthInterface.capstone_diffusion_width_interface
 
 main_results:
+  - declaration: LeanPool.DiffusionWidthInterface.bounded_coefficient_width_iff
+    informal: >-
+      For two ordered positive lags and ordered coefficient and measurement bands, the
+      squared width is feasible exactly when it lies between the explicit projected
+      endpoints. The proof constructs the smallest compatible coefficient.
+  - declaration: LeanPool.DiffusionWidthInterface.bounded_coefficient_recovery_iff
+    informal: >-
+      For two ordered positive lags and ordered coefficient and measurement bands, a
+      nonnegative rational width with a compatible coefficient exists exactly when the
+      projected interval has positive span or is a singleton at a rational square.
   - declaration: LeanPool.DiffusionWidthInterface.intercept_exact
     informal: >-
-      intercept sigma squared exact at zero time and above sharp at every time; readout doubles the intercept when fractional excess is one.
+      With positive width the readout strictly exceeds the sharp curve by the squared
+      width. With a positive coefficient, the excess fraction is one at the stated
+      time and the readout there is twice the intercept.
   - declaration: LeanPool.DiffusionWidthInterface.readout_ordering
     informal: >-
-      ordering exact: wider, faster coefficient, and later all read larger; equal readouts force equal width.
+      At positive coefficient and time, the readout strictly increases with width
+      from a nonnegative width, with coefficient at fixed time, and with time at
+      fixed coefficient. The strict width comparison excludes equal readouts.
+      At fixed coefficient and time, msd_eq_width gives injectivity on nonnegative widths.
   - declaration: LeanPool.DiffusionWidthInterface.target_time_exact
     informal: >-
-      target time exact: readout below, at, above target iff time below, at, above critical time.
+      A positive coefficient and target above the intercept give a positive time
+      that uniquely attains the target. Before that time the readout is smaller,
+      and afterward it is larger. The intercept itself occurs at time zero.
   - declaration: LeanPool.DiffusionWidthInterface.ratio_closure_exact
     informal: >-
-      readout ratio above one and softened below sharp time ratio; three-time closure and difference ratio exact, slope and intercept constant across pairs.
+      For positive coefficient and width and strictly ordered positive lags, the
+      readout ratio lies strictly between one and the lag ratio. The associated
+      two-point slopes and intercepts agree. Zero width gives the sharp ratio.
   - declaration: LeanPool.DiffusionWidthInterface.width_identification
     informal: >-
-      two readouts recover slope and squared width exactly and reconstruct every readout; intercept nonnegative.
+      At ordered positive lags, two exact readouts give the coefficient and squared
+      width. The slope_msd, intercept_msd and readout_reconstruct lemmas also apply
+      to ordered lags that include zero.
   - declaration: LeanPool.DiffusionWidthInterface.readout_threshold
     informal: >-
-      readout past target iff squared width past exact threshold; equality at threshold.
+      At any time, comparisons with a target are comparisons of the squared width
+      with the target minus the sharp readout. A positive coefficient also links
+      the lower readout bound to being earlier than the critical time.
   - declaration: LeanPool.DiffusionWidthInterface.accumulation_exact
     informal: >-
-      accumulated readout exact quadratic; excess over sharp accumulation is step count times sigma squared.
+      The quadratic walk sum uses Tau Ceti's arithmetic progression formula.
+      With positive width and a positive step count, the sum strictly exceeds
+      the zero-width sum by the count times the squared width.
   - declaration: LeanPool.DiffusionWidthInterface.interval_readout_bounds
     informal: >-
       A compatible observation bounds squared width by translation of the readout
@@ -121,46 +146,61 @@ main_results:
       each endpoint, is attained by a unique rational width exactly if it is a square.
   - declaration: LeanPool.DiffusionWidthInterface.evolution_closed_form
     informal: >-
-      walk closed form exact, strictly increasing, crosses and stays past every target, equals readout on the time grid.
+      A positive coefficient and positive step make the walk strictly increasing
+      and eventually above every target. The closed form is the affine readout
+      along the grid with that step.
   - declaration: LeanPool.DiffusionWidthInterface.deviation_accumulation
     informal: >-
-      accumulated deviation exact and nonnegative; accumulation monotone and above sharp.
+      For a positive coefficient and step, cumulative readout is nonnegative and
+      nondecreasing. With positive width, its strictly positive excess at every
+      positive step count equals that count times the squared width.
   - declaration: LeanPool.DiffusionWidthInterface.tolerance_attainment
     informal: >-
-      fractional excess attains every tolerance and readout exceeds every target at large time; excess falls with time.
+      With a positive coefficient, fractional excess falls below any positive
+      tolerance for some positive time. It decreases strictly over positive
+      times when the width is positive. Zero width gives constant zero excess.
   - declaration: LeanPool.DiffusionWidthInterface.finite_arrival_obstruction
     informal: >-
-      exact arrival characterized; targets below the intercept are never attained.
+      For a positive coefficient and step, a target below the intercept is
+      never attained. The separate walk_arrival_iff gives the general arrival
+      criterion, including step zero at the intercept.
   - declaration: LeanPool.DiffusionWidthInterface.driven_attainment
     informal: >-
-      A positive observation time and a target above the known intercept
-      give a unique positive coefficient. A positive coefficient gives a unique
-      time for the target. At fixed coefficient and time the target has a unique
-      nonnegative rational width exactly when its offset is a rational square.
+      For positive coefficient and time and a target above the intercept, the
+      bundle gives the unique recovered coefficient and time. At fixed
+      coefficient and time, readout_target_realizable_iff identifies the
+      rational-square domain for nonnegative width even outside that regime.
   - declaration: LeanPool.DiffusionWidthInterface.step_regimes
     informal: >-
-      step regimes exact: zero width sharp, zero step frozen at intercept, positive increment strict.
+      Zero width gives the sharp walk and zero step gives the intercept at every
+      step. A positive coefficient and step give a positive increment.
   - declaration: LeanPool.DiffusionWidthInterface.width_scaling_regimes
     informal: >-
-      joint coefficient-time scaling invariant; width scaling squares the intercept; fractional excess scales inversely with time.
+      Scaling the width multiplies the intercept by the square of the scaling
+      factor. Reciprocally rescaling coefficient and time preserves the readout.
+      Positive width gives the strict comparison with the sharp model.
   - declaration: LeanPool.DiffusionWidthInterface.degeneracy_obstruction
     informal: >-
       no function of a single readout or of slope returns width; signed width invisible; intercept cannot return coefficient.
   - declaration: LeanPool.DiffusionWidthInterface.falsification_kill_criteria
     informal: >-
-      kill criteria exact: excess constant, slope and intercept constant, collinearity, nonnegative intercept, softened ratio. Mismatch kills, no refit.
+      The pooled three-point consistency condition specializes to these readouts.
+      With positive coefficient and width and ordered positive lags, the readout
+      ratio lies strictly between one and the lag ratio. Failure of the strict
+      upper bound excludes a positive-width fit, while zero width gives equality.
   - declaration: LeanPool.DiffusionWidthInterface.localization_observation_equivalence
     informal: >-
-      Rescaling coefficient and width gives exactly Michalet's zero-exposure
-      affine readout. At the same slope, an independently given localization
-      uncertainty is compatible with the whole curve exactly when four times
-      its square equals the fitted offset.
+      The rescaling matches the affine extension of Michalet's zero-exposure
+      formula for positive lags. The zero-time intercept is extrapolated.
+      At the same slope, an independent localization calibration is compatible
+      exactly when four times its squared uncertainty equals the fitted offset.
   - declaration: LeanPool.DiffusionWidthInterface.capstone_diffusion_width_interface
     informal: >-
-      Positive width raises the readout above sharp. Two distinct times identify
-      slope and squared-width intercept, and the grid walk crosses any target
-      in finitely many steps. At fixed coefficient and first observation time,
-      exact target recovery in nonnegative rational widths requires a square offset.
+      For positive coefficient and width and two ordered positive measurements,
+      the grid with step equal to the first lag crosses any target. The
+      observations identify slope and squared-width intercept. At fixed
+      coefficient and first lag, exact target recovery by a nonnegative
+      rational width requires a rational-square offset.
 
 tags:
   - mathematical-physics

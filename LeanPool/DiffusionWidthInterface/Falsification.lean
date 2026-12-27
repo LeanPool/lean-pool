@@ -6,6 +6,8 @@ Authors: Joe Bolle, Kai
 
 module
 
+import LeanPool.ScaleBridge.ThreeFront
+
 public import LeanPool.DiffusionWidthInterface.Basic
 public import LeanPool.DiffusionWidthInterface.Evolution
 public import LeanPool.DiffusionWidthInterface.Interval
@@ -47,7 +49,15 @@ public section
 theorem collinear_exact {a sigma t1 t2 t3 : Rat} :
     (msd a sigma t3 - msd a sigma t1) * (t2 - t1)
       = (msd a sigma t2 - msd a sigma t1) * (t3 - t1) := by
-  unfold msd; grind
+  by_cases ht : t1 = t2
+  · subst t2
+    grind
+  · have affine (t : Rat) : ScaleBridge.loadModel a (sigma * sigma) t = msd a sigma t := by
+      unfold ScaleBridge.loadModel msd
+      exact Rat.add_comm _ _
+    have det := (ScaleBridge.third_front_consistent_iff ht).1
+      ⟨a, sigma * sigma, affine t1, affine t2, affine t3⟩
+    grind
 
 theorem single_readout_no_width :
     ¬ ∃ f : Rat → Rat, ∀ a sigma t : Rat,
@@ -130,10 +140,11 @@ theorem falsification_kill_criteria {a sigma t1 t2 t3 : Rat} (ha : 0 < a) (hs : 
     collinear_exact,
     intercept_nonneg h12,
     ratio_lt_sharp_ratio ha hs h1 h12,
-    ratio_gt_one ha (by grind) h1 h12⟩
+    ratio_gt_one ha h1 h12⟩
 
-/-- Michalet's zero-exposure model has the same readout curve after rescaling.
-Fixing localization uncertainty independently adds an exact compatibility test. -/
+/-- The rescaling matches the affine extension of Michalet's zero-exposure formula.
+Its value at zero lag is an extrapolated intercept. An independently fixed localization
+uncertainty agrees with the extension precisely when the two squared offsets match. -/
 theorem localization_observation_equivalence (a sigma uncertainty : Rat) :
     (∀ t : Rat, msd a sigma t = 4 * (a / 4) * t + 4 * (sigma / 2) * (sigma / 2)) ∧
     ((∀ t : Rat, msd a sigma t = 4 * (a / 4) * t + 4 * uncertainty * uncertainty) ↔

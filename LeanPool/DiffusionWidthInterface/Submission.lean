@@ -21,8 +21,31 @@ open LeanPool.DiffusionWidthInterface
 
 challenge_pair
 
+public theorem bounded_coefficient_width_iff_challenge :
+    ∀ {t1 t2 lo1 hi1 lo2 hi2 coefficientLo coefficientHi : Rat}
+    (_ : 0 < t1) (_ : t1 < t2) (_ : lo1 ≤ hi1) (_ : lo2 ≤ hi2)
+    (_ : coefficientLo ≤ coefficientHi) (width : Rat),
+    (∃ a : Rat, coefficientLo ≤ a ∧ a ≤ coefficientHi ∧
+      (lo1 ≤ msd a width t1 ∧ msd a width t1 ≤ hi1) ∧
+      (lo2 ≤ msd a width t2 ∧ msd a width t2 ≤ hi2)) ↔
+    recoveryLower t1 t2 lo1 lo2 hi2 coefficientHi ≤ width * width ∧
+      width * width ≤ recoveryUpper t1 t2 lo2 hi1 hi2 coefficientLo :=
+  bounded_coefficient_width_iff
+
+public theorem bounded_coefficient_recovery_iff_challenge :
+    ∀ {t1 t2 lo1 hi1 lo2 hi2 coefficientLo coefficientHi : Rat}
+    (_ : 0 < t1) (_ : t1 < t2) (_ : lo1 ≤ hi1) (_ : lo2 ≤ hi2)
+    (_ : coefficientLo ≤ coefficientHi),
+    let lower := recoveryLower t1 t2 lo1 lo2 hi2 coefficientHi
+    let upper := recoveryUpper t1 t2 lo2 hi1 hi2 coefficientLo
+    (∃ width a : Rat, 0 ≤ width ∧ coefficientLo ≤ a ∧ a ≤ coefficientHi ∧
+      (lo1 ≤ msd a width t1 ∧ msd a width t1 ≤ hi1) ∧
+      (lo2 ≤ msd a width t2 ∧ msd a width t2 ≤ hi2)) ↔
+    lower < upper ∨ (lower = upper ∧ IsSquare upper) :=
+  bounded_coefficient_recovery_iff
+
 public theorem intercept_exact_challenge :
-    ∀ {a sigma t : Rat} (_ : 0 < a) (_ : 0 < t) (_ : 0 < sigma),
+    ∀ {a sigma t : Rat} (_ : 0 < a) (_ : 0 < sigma),
     msd a sigma 0 = sigma * sigma ∧
       msd a sigma t - sharpMsd a t = excess sigma ∧
       sharpMsd a t < msd a sigma t ∧
@@ -66,7 +89,7 @@ public theorem ratio_closure_exact_challenge :
   ratio_closure_exact
 
 public theorem width_identification_challenge :
-    ∀ {a sigma t1 t2 : Rat} (_ : 0 < a) (_ : 0 ≤ sigma) (_ : 0 < t1) (_ : t1 < t2),
+    ∀ {a sigma t1 t2 : Rat} (_ : 0 < t1) (_ : t1 < t2),
     slope (msd a sigma t1) (msd a sigma t2) t1 t2 = a ∧
       intercept (msd a sigma t1) (msd a sigma t2) t1 t2 = sigma * sigma ∧
       0 ≤ intercept (msd a sigma t1) (msd a sigma t2) t1 t2 ∧
@@ -76,7 +99,7 @@ public theorem width_identification_challenge :
   width_identification
 
 public theorem readout_threshold_challenge :
-    ∀ {a sigma t Y : Rat} (_ : 0 < a) (_ : 0 < t) (_ : 0 ≤ sigma),
+    ∀ {a sigma t Y : Rat} (_ : 0 < a),
     (msd a sigma t < Y ↔ sigma * sigma < Y - a * t) ∧
       (msd a sigma t = Y ↔ sigma * sigma = Y - a * t) ∧
       (Y < msd a sigma t ↔ Y - a * t < sigma * sigma) ∧
@@ -84,7 +107,7 @@ public theorem readout_threshold_challenge :
   readout_threshold
 
 public theorem accumulation_exact_challenge :
-    ∀ {a sigma h : Rat} (_ : 0 < a) (_ : 0 < h) (_ : 0 < sigma),
+    ∀ {a sigma h : Rat} (_ : 0 < sigma),
     walkSum a sigma h 0 = 0 ∧
       (∀ n : Nat, walkSum a sigma h (n + 1) = walkSum a sigma h n + walk a sigma h n) ∧
       (∀ n : Nat, 2 * walkSum a sigma h n = 2 * (n : Rat) * (sigma * sigma) + a * h * (n : Rat) *
@@ -144,7 +167,7 @@ public theorem joint_interval_feasibility_challenge :
   joint_interval_feasibility
 
 public theorem evolution_closed_form_challenge :
-    ∀ {a sigma h Y : Rat} (_ : 0 < a) (_ : 0 < h) (_ : 0 ≤ sigma),
+    ∀ {a sigma h Y : Rat} (_ : 0 < a) (_ : 0 < h),
     (∀ n : Nat, walk a sigma h n = sigma * sigma + (n : Rat) * (a * h)) ∧
       (∀ n : Nat, walk a sigma h n < walk a sigma h (n + 1)) ∧
       (∀ n : Nat, sigma * sigma ≤ walk a sigma h n) ∧
@@ -163,7 +186,7 @@ public theorem deviation_accumulation_challenge :
   deviation_accumulation
 
 public theorem tolerance_attainment_challenge :
-    ∀ {a sigma eps Y : Rat} (_ : 0 < a) (_ : 0 < eps) (_ : 0 ≤ sigma),
+    ∀ {a sigma eps Y : Rat} (_ : 0 < a) (_ : 0 < eps),
     (∃ t : Rat, 0 < t ∧ fracExcess a sigma t < eps) ∧
       (∃ t : Rat, 0 < t ∧ Y < msd a sigma t) ∧
       (∀ t1 t2 : Rat, 0 < t1 → t1 < t2 → 0 < sigma → fracExcess a sigma t2 < fracExcess a sigma t1)
@@ -171,7 +194,7 @@ public theorem tolerance_attainment_challenge :
   tolerance_attainment
 
 public theorem finite_arrival_obstruction_challenge :
-    ∀ {a sigma h Y : Rat} (_ : 0 < a) (_ : 0 < h) (_ : 0 < sigma) (_ : Y < sigma * sigma),
+    ∀ {a sigma h Y : Rat} (_ : 0 < a) (_ : 0 < h) (_ : Y < sigma * sigma),
     (∀ n : Nat, walk a sigma h n = Y ↔ (n : Rat) * (a * h) = Y - sigma * sigma) ∧
       (∀ n : Nat, walk a sigma h n ≠ Y) ∧
       walk a sigma h 0 = sigma * sigma ∧
@@ -179,7 +202,7 @@ public theorem finite_arrival_obstruction_challenge :
   finite_arrival_obstruction
 
 public theorem driven_attainment_challenge :
-    ∀ {a sigma t Y : Rat} (_ : 0 < a) (_ : 0 < t) (_ : 0 ≤ sigma) (_ : sigma * sigma < Y),
+    ∀ {a sigma t Y : Rat} (_ : 0 < a) (_ : 0 < t) (_ : sigma * sigma < Y),
     msd (recoveredCoeff sigma t Y) sigma t = Y ∧
       0 < recoveredCoeff sigma t Y ∧
       msd a sigma (critTime a sigma Y) = Y ∧
@@ -190,7 +213,7 @@ public theorem driven_attainment_challenge :
   driven_attainment
 
 public theorem step_regimes_challenge :
-    ∀ {a sigma h : Rat} (_ : 0 < a) (_ : 0 < h) (_ : 0 < sigma),
+    ∀ {a sigma h : Rat} (_ : 0 < a) (_ : 0 < h),
     (∀ n : Nat, walk a 0 h n = (n : Rat) * (a * h)) ∧
       (∀ n : Nat, walk a sigma 0 n = sigma * sigma) ∧
       (∀ n : Nat, walk a sigma h n < walk a sigma h (n + 1)) ∧
@@ -199,7 +222,7 @@ public theorem step_regimes_challenge :
   step_regimes
 
 public theorem width_scaling_regimes_challenge :
-    ∀ {a sigma t lam h : Rat} (_ : 0 < a) (_ : 0 < t) (_ : 0 < sigma) (_ : 0 < lam),
+    ∀ {a sigma t lam h : Rat} (_ : 0 < sigma) (_ : 0 < lam),
     msd (a / lam) sigma (lam * t) = msd a sigma t ∧
       excess (lam * sigma) = lam * lam * excess sigma ∧
       fracExcess a sigma (lam * t) = fracExcess a sigma t / lam ∧
