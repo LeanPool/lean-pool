@@ -1,9 +1,9 @@
 slug: prepared-coexistence
 
-title: "Prepared coexistence: common tangents exactly reflected at threshold, coupling 1/6"
+title: "Prepared coexistence obstruction: no rational common tangent, strict minorant"
 
 summary: >-
-  Exact rational characterization of common tangents of the compensated C19 site energy compF imported from merged PreparedStability. Equal tangent slopes and tangent-equals-secant are two quartic conditions in shifted densities; their difference factors as (u-v)*(u+v)*(2u^2+uv+2v^2), forcing any rational common-tangent pair to reflect about 361 at threshold 3*(x-361)^4=19^8, with common slope -361/2 and densities strictly between 86 and 87 and between 635 and 636. A rational line of coexistence slope lies under the energy everywhere and within 1/4 at coexistence densities; the equal mixture beats uniformity by (x-361)^2/6; on a two-site chain the pair wins exactly below coupling 1/6. C19 action input is Greg D. Partin published model, credited distinctly, not a coauthor, no C19Core theorem imported. Candidate only: preparation existence, full C19 stability, and measured bounce remain open.
+  Exact rational obstruction for common tangents of compensated C19 site energy compF imported from merged PreparedStability. Quartic factorization forces any hypothetical rational common tangent to reflect about 361 at threshold 3*(x-361)^4=19^8, but descent proves threshold has no rational solution, so no rational common tangent exists. Affine line slope -361/2 is strict minorant with positive gap everywhere, not supporting line or envelope. Reflected pair comparison reuses coupledDelta unconditional; integer pair 87 and 635 threshold exact. No attained coexistence pair, density windows as attained pair, mixture gain, or 1/6 coupling claim. Greg D. Partin C19 credited distinctly not coauthor. Candidate only.
 
 branch: mathematical physics
 
@@ -14,13 +14,14 @@ authors:
   - Kai
 
 source:
-  title: PreparedCoexistence original Lean formalization by Joe Bolle with Kai
+  title: PreparedCoexistence original Lean formalization by Joseph Bolle with Kai
   authors:
     - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool
   github_repo: malahydeal/lean-pool
   branch: malahydeal/prepared-coexistence
+  revision: PR1699_HEAD_REVISION
 
 license: Apache-2.0
 
@@ -29,15 +30,15 @@ status: verified
 provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joe Bolle directed the research, designed and selected the
+  AI provenance: Joseph Bolle directed the research, designed and selected the
   model, and reviewed the result; Kai (AI) wrote most of the Lean proofs and
-  carried out the formalization and pool port. Joe Bolle is responsible for
+  carried out the formalization and pool port. Joseph Bolle is responsible for
   the submission, on branch malahydeal/prepared-coexistence of
   malahydeal/lean-pool. Licenses distinct: this Lean source Apache-2.0;
   background main paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19
   action Greg D. Partin published model, credited distinctly, not a
   coauthor, no C19Core theorem imported; PreparedStability compensated
-  energy and chain energy are Joe Bolle with Kai, merged in LeanPool.
+  energy and chain energy are Joseph Bolle with Kai, merged in LeanPool.
   No added numbers: 361 and 19 from the C19 action through
   PreparedStability, integer bounds derived and proved. Candidate only.
 
@@ -50,17 +51,17 @@ main_declarations:
   - LeanPool.PreparedCoexistence.equal_slopes_iff
   - LeanPool.PreparedCoexistence.tangent_eq_secant_iff
   - LeanPool.PreparedCoexistence.common_tangent_reflected
-  - LeanPool.PreparedCoexistence.common_tangent_threshold
-  - LeanPool.PreparedCoexistence.common_tangent_slope_value
-  - LeanPool.PreparedCoexistence.reflected_threshold_is_common
-  - LeanPool.PreparedCoexistence.common_tangent_iff
-  - LeanPool.PreparedCoexistence.coexistence_density_windows
-  - LeanPool.PreparedCoexistence.coexistence_square_bounds
-  - LeanPool.PreparedCoexistence.slope_line_identity
-  - LeanPool.PreparedCoexistence.slope_line_global_lower_bound
-  - LeanPool.PreparedCoexistence.slope_line_near_sharp_at_coexistence
-  - LeanPool.PreparedCoexistence.mixture_beats_uniform_exact
-  - LeanPool.PreparedCoexistence.two_site_coupling_threshold
+  - LeanPool.PreparedCoexistence.no_rational_common_tangent
+  - LeanPool.PreparedCoexistence.no_rational_threshold
+  - LeanPool.PreparedCoexistence.window_sign_change_no_contact
+  - LeanPool.PreparedCoexistence.square_integer_sandwich
+  - LeanPool.PreparedCoexistence.minorant_strict_gap
+  - LeanPool.PreparedCoexistence.minorant_gap_integer_pair
+  - LeanPool.PreparedCoexistence.minorant_identity
+  - LeanPool.PreparedCoexistence.minorant_global_strict
+  - LeanPool.PreparedCoexistence.reflected_average_exact
+  - LeanPool.PreparedCoexistence.two_site_reflected_threshold_general
+  - LeanPool.PreparedCoexistence.integer_pair_coupling_threshold
   - LeanPool.PreparedCoexistence.capstone_prepared_coexistence
 
 main_results:
@@ -75,10 +76,10 @@ main_results:
       tangent minus secant factorized at both endpoints.
   - declaration: LeanPool.PreparedCoexistence.coexistence_key_factorization
     informal: >-
-      key factorization tangent quartic minus three slope quartic equals (u-v)(u+v)(2u^2+uv+2v^2).
+      key factorization tangent quartic minus three slope quartic.
   - declaration: LeanPool.PreparedCoexistence.quadratic_form_positive
     informal: >-
-      quadratic factor sum of squares, positive away from origin.
+      quadratic factor sum of squares positive away from origin.
   - declaration: LeanPool.PreparedCoexistence.equal_slopes_iff
     informal: >-
       equal tangent slopes iff three times slope quartic equals 19^8.
@@ -87,43 +88,43 @@ main_results:
       tangent equals secant iff tangent quartic equals 19^8.
   - declaration: LeanPool.PreparedCoexistence.common_tangent_reflected
     informal: >-
-      common tangent forces reflection x+y=722, no non-reflected pair.
-  - declaration: LeanPool.PreparedCoexistence.common_tangent_threshold
+      conditional obstruction: common tangent would force reflection x+y=722.
+  - declaration: LeanPool.PreparedCoexistence.no_rational_common_tangent
     informal: >-
-      common tangent densities at threshold 3*(x-361)^4=19^8 both sides.
-  - declaration: LeanPool.PreparedCoexistence.common_tangent_slope_value
+      no rational common tangent exists by descent nonattainment.
+  - declaration: LeanPool.PreparedCoexistence.no_rational_threshold
     informal: >-
-      common slope forced to -361/2, tangent and secant.
-  - declaration: LeanPool.PreparedCoexistence.reflected_threshold_is_common
+      threshold 3*(y-361)^4=19^8 has no rational solution.
+  - declaration: LeanPool.PreparedCoexistence.window_sign_change_no_contact
     informal: >-
-      reflected threshold pair is a common tangent, converse.
-  - declaration: LeanPool.PreparedCoexistence.common_tangent_iff
+      window sign change without rational contact.
+  - declaration: LeanPool.PreparedCoexistence.square_integer_sandwich
     informal: >-
-      full characterization reflected pair at threshold.
-  - declaration: LeanPool.PreparedCoexistence.coexistence_density_windows
+      integer sandwich 3*75240^2<19^8<3*75241^2.
+  - declaration: LeanPool.PreparedCoexistence.minorant_strict_gap
     informal: >-
-      densities strictly between 86 and 87 and between 635 and 636.
-  - declaration: LeanPool.PreparedCoexistence.coexistence_square_bounds
+      affine minorant strict positive gap everywhere exact deficit.
+  - declaration: LeanPool.PreparedCoexistence.minorant_gap_integer_pair
     informal: >-
-      squared displacement pinned between 75240 and 75241 both sides.
-  - declaration: LeanPool.PreparedCoexistence.slope_line_identity
+      minorant gap at integer pair 87 and 635 positive below 1/4.
+  - declaration: LeanPool.PreparedCoexistence.minorant_identity
     informal: >-
-      tilted profile identity, S0 constant shift only.
-  - declaration: LeanPool.PreparedCoexistence.slope_line_global_lower_bound
+      tilted profile identity S0 constant shift only.
+  - declaration: LeanPool.PreparedCoexistence.minorant_global_strict
     informal: >-
-      rational line slope -361/2 under energy everywhere, exact deficit.
-  - declaration: LeanPool.PreparedCoexistence.slope_line_near_sharp_at_coexistence
+      minorant strictly below energy everywhere not supporting line.
+  - declaration: LeanPool.PreparedCoexistence.reflected_average_exact
     informal: >-
-      gap positive below 1/4 at both coexistence densities.
-  - declaration: LeanPool.PreparedCoexistence.mixture_beats_uniform_exact
+      reflected pair average exact unconditional.
+  - declaration: LeanPool.PreparedCoexistence.two_site_reflected_threshold_general
     informal: >-
-      equal mixture beats uniform by (x-361)^2/6 pinned window.
-  - declaration: LeanPool.PreparedCoexistence.two_site_coupling_threshold
+      reflected pair threshold reusing coupledDelta unconditional.
+  - declaration: LeanPool.PreparedCoexistence.integer_pair_coupling_threshold
     informal: >-
-      two-site pair wins iff kappa<1/6 ties at equality loses above.
+      integer pair 87 635 coupling threshold exact unconditional.
   - declaration: LeanPool.PreparedCoexistence.capstone_prepared_coexistence
     informal: >-
-      capstone characterization windows slope line mixture coupling threshold.
+      capstone conjunction no rational tangent strict minorant thresholds.
 
 tags:
   - c19
