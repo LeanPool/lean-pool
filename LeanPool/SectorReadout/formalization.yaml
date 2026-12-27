@@ -20,12 +20,10 @@ sources:
     type: "paper"
     relationship: "background"
     note: >-
-      CC BY, background only; not the formalized source. The Lean
+      CC BY 4.0. The record supplies model background. The Lean
       formalization is original work by Joe Bolle with Kai AI
       assistance, Apache-2.0, at
-      https://github.com/malahydeal/lean-pool/tree/malahydeal/sector-readout/LeanPool/SectorReadout
-      (github_repo malahydeal/lean-pool, branch
-      malahydeal/sector-readout).
+      https://github.com/malahydeal/lean-pool/tree/b4beb915159838d370f4de680dbc3b8afe5e19df/LeanPool/SectorReadout.
 
 classification:
   msc2020: ["81Q05", "35P25"]

@@ -36,8 +36,8 @@ summary: >-
   coordinate energy transport. This is an original Lean
   formalization by Joe Bolle with Kai AI assistance. Joe Bolle,
   Density-Gradient and Bounce Gate Tests, Planet Y and
-  AGC 322753 Stress Tests, https://doi.org/10.5281/zenodo.25661461
-  (CC BY), is background only, not the formalized source.
+  AGC 322753 Stress Tests: Support Record 2026-12-26, https://doi.org/10.5281/zenodo.25661461
+  (CC BY 4.0), is background only, not the formalized source.
 
 branch: mathematical physics
 
@@ -53,7 +53,7 @@ source:
   authors:
     - Joe Bolle
   github_repo: malahydeal/lean-pool
-  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/sector-readout/LeanPool/SectorReadout
+  url: https://github.com/malahydeal/lean-pool/tree/b4beb915159838d370f4de680dbc3b8afe5e19df/LeanPool/SectorReadout
 
 status: verified
 
@@ -63,7 +63,7 @@ provenance_evidence: >-
   Original authorship: Joe Bolle directed the research and
   selected the model, with Kai AI assistance for the Lean
   formalization, audit, and LeanPool port. The Zenodo record
-  10.5281/zenodo.25661461 (CC BY) is background only.
+  10.5281/zenodo.25661461 (CC BY 4.0) is background only.
 
 main_declarations:
   - LeanPool.SectorReadout.triple_consistent_iff

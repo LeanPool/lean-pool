@@ -11,42 +11,42 @@ meta import LeanPoolLinters.Challenge
 public import LeanPool.SectorReadout.CoupledReadout
 public import LeanPool.SectorReadout.Intervals
 
-open LeanPool.SectorReadout
-
 challenge_pair
 
-theorem triple_consistent_iff_challenge :
+open LeanPool.SectorReadout
+
+public theorem triple_consistent_iff_challenge :
     ∀ (a b k : Rat),
       (∃ x, a = sectorA x ∧ b = sectorB x ∧ k = stiffness x)
         ↔ b = 1 / 10000000 + a / 102200000
           ∧ k = (12000 / 184471) * a :=
   triple_consistent_iff
 
-theorem any_channel_determines_triple_challenge :
+public theorem any_channel_determines_triple_challenge :
     ∀ {x y : Rat}
       (_h : sectorA x = sectorA y ∨ sectorB x = sectorB y
         ∨ stiffness x = stiffness y),
       x = y ∧ readoutTriple x = readoutTriple y :=
   any_channel_determines_triple
 
-theorem sectorProduct_eq_iff_challenge :
+public theorem sectorProduct_eq_iff_challenge :
     ∀ {x y : Rat},
       sectorProduct x = sectorProduct y
         ↔ x = y ∨ x + y = -20 :=
   sectorProduct_eq_iff
 
-theorem sum_product_unordered_unique_challenge :
+public theorem sum_product_unordered_unique_challenge :
     ∀ {a b a' b' : Rat}
       (_hs : a + b = a' + b') (_hp : a * b = a' * b'),
       (a = a' ∧ b = b') ∨ (a = b' ∧ b = a') :=
   sum_product_unordered_unique
 
-theorem sectorGap_pos_iff_challenge :
+public theorem sectorGap_pos_iff_challenge :
     ∀ {x : Rat},
       0 < sectorGap x ↔ 20 / 102199999 < x :=
   sectorGap_pos_iff
 
-theorem readout_interval_exact_challenge :
+public theorem readout_interval_exact_challenge :
     ∀ {lo hi x : Rat},
       InInterval lo hi x
         ↔ InInterval (sectorA lo) (sectorA hi) (sectorA x)
@@ -55,14 +55,14 @@ theorem readout_interval_exact_challenge :
               (stiffness x) :=
   readout_interval_exact
 
-theorem precision_width_sectorA_iff_challenge :
+public theorem precision_width_sectorA_iff_challenge :
     ∀ {lo hi w : Rat},
       intervalWidth lo hi ≤ w
         ↔ intervalWidth (sectorA lo) (sectorA hi)
             ≤ (511 / 1000) * w :=
   precision_width_sectorA_iff
 
-theorem tolerance_pair_obstruction_challenge :
+public theorem tolerance_pair_obstruction_challenge :
     ∀ {a b ea eb : Rat}
       (_h : eb + ea / 102200000
         < absRat (b - (1 / 10000000 + a / 102200000))),
@@ -70,7 +70,7 @@ theorem tolerance_pair_obstruction_challenge :
         ∧ absRat (sectorB x - b) ≤ eb :=
   tolerance_pair_obstruction
 
-theorem varying_profile_all_channels_challenge :
+public theorem varying_profile_all_channels_challenge :
     ∀ {rho : Field} {i j : Nat}
       (_h : rho i ≠ rho j),
       sectorA (rho i) ≠ sectorA (rho j)
@@ -78,7 +78,7 @@ theorem varying_profile_all_channels_challenge :
         ∧ stiffness (rho i) ≠ stiffness (rho j) :=
   varying_profile_all_channels
 
-theorem coupling_zero_readout_iff_challenge :
+public theorem coupling_zero_readout_iff_challenge :
     ∀ (ys : List Rat),
       profileCoupling ys = 0
         ↔ profileCoupling (ys.map sectorA) = 0
@@ -86,14 +86,14 @@ theorem coupling_zero_readout_iff_challenge :
           ∧ profileCoupling (ys.map stiffness) = 0 :=
   coupling_zero_readout_iff
 
-theorem coupled_energy_transport_sectorA_challenge :
+public theorem coupled_energy_transport_sectorA_challenge :
     ∀ (a b c kappa : Rat) (ys : List Rat),
       profileEnergy (wellA a b c) (kappaA kappa)
           (ys.map sectorA)
         = profileEnergy (quadWell a b c) kappa ys :=
   coupled_energy_transport_sectorA
 
-theorem constant_readout_profile_minimizes_challenge :
+public theorem constant_readout_profile_minimizes_challenge :
     ∀ {a b c kappa m : Rat} {n : Nat} {ys : List Rat}
       (_ha : 0 ≤ a) (_hk : 0 ≤ kappa)
       (_hlen : ys.length = n)
@@ -104,7 +104,7 @@ theorem constant_readout_profile_minimizes_challenge :
             (ys.map sectorA) :=
   constant_readout_profile_minimizes
 
-theorem readout_phase_threshold_iff_challenge :
+public theorem readout_phase_threshold_iff_challenge :
     ∀ {a b c kappa m delta : Rat} (_hd : delta ≠ 0),
       (profileEnergy (wellA a b c) (kappaA kappa)
           [sectorA m + delta, sectorA m - delta]
@@ -114,7 +114,7 @@ theorem readout_phase_threshold_iff_challenge :
       ∧ (kappaA kappa = -curvatureA a / 2 ↔ kappa = -a / 2) :=
   readout_phase_threshold_iff
 
-theorem euler_lagrange_readout_transfer_challenge :
+public theorem euler_lagrange_readout_transfer_challenge :
     ∀ {a b c kappa u y v : Rat}
       (_hmin : ∀ eps : Rat,
         profileEnergy (wellA a b c) (kappaA kappa) [u, y, v]
@@ -126,7 +126,7 @@ theorem euler_lagrange_readout_transfer_challenge :
         - 2 * kappaA kappa * (v - y) = 0 :=
   euler_lagrange_readout_transfer
 
-theorem constant_readout_minimizes_of_supporting_line_challenge :
+public theorem constant_readout_minimizes_of_supporting_line_challenge :
     ∀ {f : Rat → Rat} {kappa m s : Rat}
       {n : Nat} {ys : List Rat}
       (_hsup : ∀ y, f m + s * (y - m) ≤ f y)
