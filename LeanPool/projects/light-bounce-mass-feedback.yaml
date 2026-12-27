@@ -25,13 +25,13 @@ entry_module: LeanPool.LightBounceMassFeedback
 license: Apache-2.0
 
 authors:
-  - Joe Bolle
+  - Joseph Bolle
   - Kai
 
 source:
   title: LightBounceMassFeedback original Lean formalization by Joe Bolle with Kai
   authors:
-    - Joe Bolle
+    - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool/tree/0546e6ed96666fada1dcd29412b5871f88ffb95d/LeanPool/LightBounceMassFeedback
   commit: 0546e6ed96666fada1dcd29412b5871f88ffb95d
