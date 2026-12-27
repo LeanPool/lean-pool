@@ -6,7 +6,7 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.GravityHesitanceAtmosphere.Attainment
+public import LeanPool.GravityHesitanceAtmosphere.Basic
 
 /-! # Light bounce off the hesitance boundary
 
@@ -16,17 +16,12 @@ declared inputs, and the bounce is BounceInterface's
 sharp reflection attenuated across the same width
 `sigma` that gravity hesitates across.
 
-This is the electromagnetic channel Joe added to the
-test. Gravity alone cannot identify `sigma` (proved
-in `Falsification`), but light can: at declared
-wavenumber the bounce ratio against the sharp value
-is the attenuation filter at load `k * sigma`, so
-`sigma` falls out of the ratio; at two declared
-wavenumbers the ratio of bounces identifies `sigma`
-without knowing the sharp amplitude at all. The
-optically identified width then predicts the mass
-difference, and a mismatch between the two channels
-is a kill criterion, not a refit.
+At a known positive wavenumber, the calibrated bounce identifies
+the width by the attenuation filter at load `k * sigma`. With
+two distinct positive wavenumbers the width follows from their
+bounce ratio when the sharp amplitude is common and nonzero.
+The inferred width predicts the mass difference under the
+assumptions of the cross-channel consistency result.
 -/
 
 namespace LeanPool.GravityHesitanceAtmosphere
@@ -57,58 +52,19 @@ theorem lightBounce_sign {z1 z2 k sigma : Rat}
       ∧ (lightBounce z1 z2 k sigma < 0 ↔ z2 < z1)
       ∧ (lightBounce z1 z2 k sigma = 0 ↔ z1 = z2) := by
   unfold lightBounce
-  have hatten : 0
-      < LeanPool.BounceInterface.atten (k * sigma) :=
-    LeanPool.BounceInterface.atten_pos
-      (Rat.mul_nonneg hk hs)
-  have hpos := LeanPool.BounceInterface.reflect_pos_iff
-    z1 z2 h1 h2
-  have hneg := LeanPool.BounceInterface.reflect_neg_iff
-    z1 z2 h1 h2
-  have hzero := LeanPool.BounceInterface.reflect_eq_zero_iff
-    z1 z2 h1 h2
+  have attenuation := LeanPool.BounceInterface.atten_pos (Rat.mul_nonneg hk hs)
+  have pos := Rat.mul_lt_mul_right (a := 0) (b := LeanPool.BounceInterface.reflect z1 z2)
+    attenuation
+  have neg := Rat.mul_lt_mul_right (a := LeanPool.BounceInterface.reflect z1 z2) (b := 0)
+    attenuation
   refine ⟨?_, ?_, ?_⟩
-  · constructor
-    · intro h
-      by_cases hr : 0
-          < LeanPool.BounceInterface.reflect z1 z2
-      · exact hpos.mp hr
-      · have hle : LeanPool.BounceInterface.reflect z1 z2
-            * LeanPool.BounceInterface.atten (k * sigma)
-            ≤ 0 :=
-          by
-            have h := mul_nonpos_of_nonneg_of_nonpos
-              (by grind : (0 : Rat)
-                ≤ LeanPool.BounceInterface.atten
-                  (k * sigma))
-              (by grind : LeanPool.BounceInterface.reflect
-                z1 z2 ≤ 0)
-            grind
-        grind
-    · intro h
-      exact Rat.mul_pos (hpos.mpr h) hatten
-  · constructor
-    · intro h
-      by_cases hr : LeanPool.BounceInterface.reflect z1 z2
-          < 0
-      · exact hneg.mp hr
-      · have hnn : (0 : Rat)
-            ≤ LeanPool.BounceInterface.reflect z1 z2
-              * LeanPool.BounceInterface.atten
-                (k * sigma) :=
-          Rat.mul_nonneg (by grind) (by grind)
-        grind
-    · intro h
-      have hr := hneg.mpr h
-      have h2 := (Rat.mul_lt_mul_right hatten).mpr hr
-      grind
-  · constructor
-    · intro h
-      cases Rat.mul_eq_zero.mp h with
-      | inl h1 => exact hzero.mp h1
-      | inr h1 => grind
-    · intro h
-      rw [hzero.mpr h]; grind
+  · simpa only [zero_mul] using
+      pos.trans (LeanPool.BounceInterface.reflect_pos_iff z1 z2 h1 h2)
+  · simpa only [zero_mul] using
+      neg.trans (LeanPool.BounceInterface.reflect_neg_iff z1 z2 h1 h2)
+  · have nonzero : LeanPool.BounceInterface.atten (k * sigma) ≠ 0 := by grind
+    rw [Rat.mul_eq_zero, or_iff_left nonzero]
+    exact LeanPool.BounceInterface.reflect_eq_zero_iff z1 z2 h1 h2
 
 theorem lightBounce_abs_le_sharp {z1 z2 k sigma : Rat}
     (hk : 0 ≤ k) (hs : 0 ≤ sigma) :
@@ -180,8 +136,7 @@ theorem lightBounce_energy {z1 z2 k sigma : Rat}
   · right; grind
 
 theorem lightBounce_ratio {z1 z2 k sigma : Rat}
-    (h1 : 0 < z1) (h2 : 0 < z2) (hne : z1 ≠ z2)
-    (_hk : 0 ≤ k) (_hs : 0 ≤ sigma) :
+    (h1 : 0 < z1) (h2 : 0 < z2) (hne : z1 ≠ z2) :
     lightBounce z1 z2 k sigma
         / LeanPool.BounceInterface.reflect z1 z2
       = LeanPool.BounceInterface.atten (k * sigma) := by
@@ -317,8 +272,7 @@ widths give distinct bounces; wider hesitance
 bounces strictly less when the far side is stiffer. -/
 theorem light_bounce_identifies_sigma
     {z1 z2 k s1 s2 : Rat} (h1 : 0 < z1) (h2 : 0 < z2)
-    (hne : z1 ≠ z2) (hk : 0 < k) (hs1 : 0 ≤ s1)
-    (hs2 : 0 ≤ s2) (hz : z1 < z2) :
+    (hk : 0 < k) (hs1 : 0 ≤ s1) (hs2 : 0 ≤ s2) (hz : z1 < z2) :
     s1 = (LeanPool.BounceInterface.reflect z1 z2
         / lightBounce z1 z2 k s1 - 1) / k
       ∧ (lightBounce z1 z2 k s1
@@ -326,6 +280,7 @@ theorem light_bounce_identifies_sigma
       ∧ (s1 < s2
           → lightBounce z1 z2 k s2
             < lightBounce z1 z2 k s1) := by
+  have hne : z1 ≠ z2 := by grind
   exact ⟨sigma_of_lightBounce h1 h2 hne hk hs1,
     fun h => lightBounce_injective_sigma
       h1 h2 hne hk hs1 hs2 h,

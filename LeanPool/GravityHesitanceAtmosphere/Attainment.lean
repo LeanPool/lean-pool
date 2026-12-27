@@ -14,50 +14,54 @@ Candidate model only. Claims only what Lean proves.
 No added numbers: thresholds below are the declared
 tolerance and the fractions that fell out in `Basic`.
 
-What the specified evolution attains, and what it
-refuses to attain. At positive width the gravity
-target and the column equilibrium are approached at
-an exact geometric rate and are not reached in finite
-steps from off-target starts; that non-attainment is
-itself the hesitance signature, because at zero width
-the target is reached in one step. A driven source
-can force the column to any declared target in one
-step, and the required source is explicit. Wider
-hesitance retains strictly more atmosphere at every
-positive step count.
+The gravity target is approached at a geometric rate. At positive
+width the target cannot be reached in a finite step count from a
+different initial value. At zero width it is reached after one step.
+The constant-retention column approaches equilibrium when its
+retention fraction lies strictly between zero and one. A driven
+source can force a declared rational column in one step.
 -/
 
 namespace LeanPool.GravityHesitanceAtmosphere
 
 public section
 
-theorem evolveY_eq_target_iff {H sigma y0 : Rat}
-    (hH : 0 < H) (hs : 0 < sigma) {t : Nat}
-    (_ht : 0 < t) :
-    evolveY H sigma y0 t = yStar H sigma
-      ↔ y0 = yStar H sigma := by
-  have heq := evolveY_error (sigma := sigma) hH (by grind) t
-    (y0 := y0)
+private theorem affine_target_iff {current initial target factor : Rat} {n : Nat}
+    (factor_positive : 0 < factor)
+    (error : current - target = powR factor n * (initial - target)) :
+    current = target ↔ initial = target := by
+  have power_positive := powR_pos factor_positive n
   constructor
-  · intro h
-    have h0 : powR (delta H sigma) t
-        * (y0 - yStar H sigma) = 0 := by
-      rw [← heq]; grind
-    cases Rat.mul_eq_zero.mp h0 with
-    | inl h1 =>
-      have hd : 0 < delta H sigma :=
-        (delta_pos_iff hH (by grind)).mpr hs
-      have hp := powR_pos hd t
-      grind
-    | inr h1 => grind
-  · intro h
-    rw [h] at heq
+  · intro reached
+    have product : powR factor n * (initial - target) = 0 := by grind
+    rcases Rat.mul_eq_zero.mp product with zero | zero
+    · grind
+    · grind
+  · intro started
     grind
+
+private theorem scaled_power_small {factor magnitude eps : Rat}
+    (factor_nonnegative : 0 ≤ factor) (factor_below : factor < 1)
+    (magnitude_nonnegative : 0 ≤ magnitude) (tolerance : 0 < eps) :
+    ∃ n : Nat, powR factor n * magnitude < eps := by
+  by_cases zero : magnitude = 0
+  · exact ⟨0, by grind⟩
+  have positive : 0 < magnitude := by grind
+  obtain ⟨n, bound⟩ := powR_tendsto_zero factor_nonnegative factor_below
+    (div_pos_of_pos_of_pos tolerance positive)
+  refine ⟨n, ?_⟩
+  have scaled := (Rat.mul_lt_mul_right positive).mpr bound
+  grind
+
+theorem evolveY_eq_target_iff {H sigma y0 : Rat}
+    (hH : 0 < H) (hs : 0 < sigma) {t : Nat} :
+    evolveY H sigma y0 t = yStar H sigma ↔ y0 = yStar H sigma :=
+  affine_target_iff ((delta_pos_iff hH hs.le).mpr hs) (evolveY_error hH hs.le t)
 
 theorem evolveY_zero_width {H y0 : Rat} (hH : 0 < H)
     {t : Nat} (ht : 0 < t) :
     evolveY H 0 y0 t = yStar H 0 := by
-  rw [evolveY_closed hH (by grind) t, delta_zero hH]
+  rw [evolveY_closed hH (by grind) t, delta_zero]
   have hp : powR (0 : Rat) t = 0 :=
     (powR_eq_zero_iff ht).mpr rfl
   rw [hp]; grind
@@ -66,26 +70,9 @@ theorem evolveY_rate {H sigma y0 eps : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) (heps : 0 < eps) :
     ∃ t : Nat,
       absR (evolveY H sigma y0 t - yStar H sigma) < eps := by
-  by_cases hy : y0 = yStar H sigma
-  · exact ⟨0, by rw [evolveY_zero, hy]; grind [absR]⟩
-  · have habs : 0 < absR (y0 - yStar H sigma) := by
-      have h1 := absR_nonneg (y0 - yStar H sigma)
-      have h2 : absR (y0 - yStar H sigma) ≠ 0 := by
-        intro hc
-        have := absR_eq_zero.mp hc
-        grind
-      grind
-    obtain ⟨t, ht⟩ := powR_tendsto_zero
-      (delta_nonneg hH hs) (delta_lt_one hH hs)
-      (show (0 : Rat)
-        < eps / absR (y0 - yStar H sigma) from
-        div_pos_of_pos_of_pos heps habs)
-    refine ⟨t, ?_⟩
-    rw [evolveY_abs_error hH hs t]
-    have h := (Rat.mul_lt_mul_right habs).mpr ht
-    have e : eps / absR (y0 - yStar H sigma)
-        * absR (y0 - yStar H sigma) = eps := by grind
-    grind
+  obtain ⟨n, bound⟩ := scaled_power_small (delta_nonneg hH hs) (delta_lt_one hH hs)
+    (absR_nonneg (y0 - yStar H sigma)) heps
+  exact ⟨n, by rwa [evolveY_abs_error hH hs n]⟩
 
 theorem evolveY_driven {H sigma y target : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) :
@@ -97,26 +84,9 @@ theorem evolveY_driven {H sigma y target : Rat}
   grind
 
 theorem evolveC_eq_star_iff {H sigma e0 s c0 : Rat}
-    (hH : 0 < H) (hs : 0 ≤ sigma) (he0 : 0 < e0)
-    (_he1 : e0 ≤ 1) (hr : 0 < retention H sigma e0)
-    {t : Nat} (_ht : 0 < t) :
-    evolveC H sigma e0 s c0 t = columnStar H sigma e0 s
-      ↔ c0 = columnStar H sigma e0 s := by
-  have heq := evolveC_error hH hs he0 t
-    (s := s) (c0 := c0)
-  constructor
-  · intro h
-    have h0 : powR (retention H sigma e0) t
-        * (c0 - columnStar H sigma e0 s) = 0 := by
-      rw [← heq]; grind
-    cases Rat.mul_eq_zero.mp h0 with
-    | inl h1 =>
-      have hp := powR_pos hr t
-      grind
-    | inr h1 => grind
-  · intro h
-    rw [h] at heq
-    grind
+    (hH : 0 < H) (hs : 0 ≤ sigma) (he0 : 0 < e0) (hr : 0 < retention H sigma e0) {t : Nat} :
+    evolveC H sigma e0 s c0 t = columnStar H sigma e0 s ↔ c0 = columnStar H sigma e0 s :=
+  affine_target_iff hr (evolveC_error hH hs he0 t)
 
 theorem evolveC_rate {H sigma e0 s c0 eps : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) (he0 : 0 < e0)
@@ -124,31 +94,9 @@ theorem evolveC_rate {H sigma e0 s c0 eps : Rat}
     ∃ t : Nat,
       absR (evolveC H sigma e0 s c0 t
         - columnStar H sigma e0 s) < eps := by
-  by_cases hc : c0 = columnStar H sigma e0 s
-  · exact ⟨0, by rw [evolveC_zero, hc]; grind [absR]⟩
-  · have habs : 0
-        < absR (c0 - columnStar H sigma e0 s) := by
-      have h1 := absR_nonneg
-        (c0 - columnStar H sigma e0 s)
-      have h2 : absR (c0 - columnStar H sigma e0 s)
-          ≠ 0 := by
-        intro hc
-        have := absR_eq_zero.mp hc
-        grind
-      grind
-    obtain ⟨t, ht⟩ := powR_tendsto_zero
-      (retention_nonneg hH hs he0 he1)
-      (retention_lt_one hH hs he0)
-      (show (0 : Rat)
-        < eps / absR (c0 - columnStar H sigma e0 s) from
-        div_pos_of_pos_of_pos heps habs)
-    refine ⟨t, ?_⟩
-    rw [evolveC_abs_error hH hs he0 he1 t]
-    have h := (Rat.mul_lt_mul_right habs).mpr ht
-    have e : eps / absR (c0 - columnStar H sigma e0 s)
-        * absR (c0 - columnStar H sigma e0 s) = eps := by
-      grind
-    grind
+  obtain ⟨n, bound⟩ := scaled_power_small (retention_nonneg hH hs he0 he1)
+    (retention_lt_one hH hs he0) (absR_nonneg (c0 - columnStar H sigma e0 s)) heps
+  exact ⟨n, by rwa [evolveC_abs_error hH hs he0 he1 n]⟩
 
 theorem evolveC_driven {H sigma e0 c target : Rat} :
     ∃ s : Rat, stepC H sigma e0 s c = target := by
@@ -211,29 +159,10 @@ theorem evolveC_no_source_mono {H s1 s2 e0 c0 : Rat}
     evolveC H s1 e0 0 c0 t < evolveC H s2 e0 0 c0 t := by
   rw [evolveC_no_source hH h1 he0 t,
     evolveC_no_source hH (by grind) he0 t]
-  have hr2 : 0 < retention H s2 e0 := by
-    unfold retention escapeFrac
-    have hy : yStar H s2 < 1 :=
-      (yStar_lt_one_iff hH (by grind)).mpr (by grind)
-    have hy0 : 0 < yStar H s2 := yStar_pos hH (by grind)
-    have hlt : e0 * yStar H s2 < 1 := by
-      have h := Rat.mul_le_mul_of_nonneg_right he1
-        (by grind : (0 : Rat) ≤ yStar H s2)
-      grind
-    grind
-  by_cases hr1 : retention H s1 e0 = 0
-  · rw [hr1]
-    have hp : powR (0 : Rat) t = 0 :=
-      (powR_eq_zero_iff ht).mpr rfl
-    rw [hp]
-    have hpos := Rat.mul_pos (powR_pos hr2 t) hc0
-    grind
-  · have hr1pos : 0 < retention H s1 e0 := by
-      have hnn := retention_nonneg hH h1 he0 he1
-      grind
-    have hr := retention_strict_mono hH h1 h12 he0
-    have hpow := powR_strict_mono hr1pos hr ht
-    exact (Rat.mul_lt_mul_right hc0).mpr hpow
+  have power : powR (retention H s1 e0) t < powR (retention H s2 e0) t :=
+    pow_lt_pow_left₀ (retention_strict_mono hH h1 h12 he0)
+      (retention_nonneg hH h1 he0 he1) (Nat.ne_of_gt ht)
+  exact (Rat.mul_lt_mul_right hc0).mpr power
 
 theorem layer_column_bound {H sigma rho0 : Rat}
     (hH : 0 < H) (hs : 0 < sigma) (hr : 0 ≤ rho0)
@@ -277,22 +206,19 @@ theorem gravity_attainment_and_obstruction
       ∧ (∀ target : Rat, ∃ drive : Rat,
           (sigma * y0 + H * drive) / (H + sigma)
             = target) := by
-  exact ⟨evolveY_eq_target_iff hH hs ht,
+  exact ⟨evolveY_eq_target_iff hH hs,
     evolveY_rate hH (by grind) heps,
     evolveY_zero_width hH ht,
     fun target => evolveY_driven hH (by grind)⟩
 
-/-- Main declaration: atmosphere attainment. The
-equilibrium column is approached within every
-declared tolerance, reached in finite steps only
-from equilibrium itself when retention is positive,
-and any declared target column is attained in one
-driven step by a unique explicit source. -/
+/-- With retention strictly between zero and one, every positive tolerance is met,
+and finite arrival requires starting at equilibrium. Any rational target column
+is attained in one driven step by a unique rational source. -/
 theorem atmosphere_attainment
     {H sigma e0 s c0 eps : Rat} (hH : 0 < H)
     (hs : 0 ≤ sigma) (he0 : 0 < e0) (he1 : e0 ≤ 1)
     (hr : 0 < retention H sigma e0) (heps : 0 < eps)
-    {t : Nat} (ht : 0 < t) :
+    {t : Nat} :
     (evolveC H sigma e0 s c0 t
         = columnStar H sigma e0 s
       ↔ c0 = columnStar H sigma e0 s)
@@ -304,7 +230,7 @@ theorem atmosphere_attainment
             ∧ ∀ src' : Rat,
               stepC H sigma e0 src' c0 = target
                 → src' = src) := by
-  refine ⟨evolveC_eq_star_iff hH hs he0 he1 hr ht,
+  refine ⟨evolveC_eq_star_iff hH hs he0 hr,
     evolveC_rate hH hs he0 he1 heps, ?_⟩
   intro target
   obtain ⟨src, hsrc⟩ := evolveC_driven
@@ -316,13 +242,10 @@ theorem atmosphere_attainment
   have e2 := evolveC_driven_unique hsrc
   grind
 
-/-- Main declaration: wider hesitance holds more
-atmosphere. Escape fraction strictly falls, retention
-strictly rises, equilibrium column strictly rises,
-and with no source the retained column after any
-positive number of steps is strictly larger at the
-wider width. Hesitance can give atmosphere, in
-exactly this comparison sense. -/
+/-- At positive baseline per-step escape fraction in the physical range, larger
+nonnegative width lowers per-step escape and raises retention. It strictly
+increases the equilibrium column at positive source and the retained column
+after positive time at zero source and positive initial column. -/
 theorem retention_comparison
     {H s1 s2 e0 s c0 : Rat} (hH : 0 < H)
     (h1 : 0 ≤ s1) (h12 : s1 < s2) (he0 : 0 < e0)
@@ -338,12 +261,9 @@ theorem retention_comparison
     columnStar_strict_mono hH h1 h12 he0 hsrc,
     evolveC_no_source_mono hH h1 h12 he0 he1 hc0 ht⟩
 
-/-- Main declaration: the layer profile column is
-exact. Summing the hesitance profile over `n` layers
-gives surface density times effective height over
-width times one minus the profile ratio power, and
-never exceeds surface density times effective height
-over width. -/
+/-- The finite unweighted sum of the layer densities equals surface density
+times effective height over width times one minus the profile ratio power.
+It is bounded by surface density times effective height over width. -/
 theorem layer_profile_column
     {H sigma rho0 : Rat} (hH : 0 < H) (hs : 0 < sigma)
     (hr : 0 ≤ rho0) (n : Nat) :

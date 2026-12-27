@@ -1,30 +1,22 @@
 slug: gravity-hesitance-atmosphere
 
-title: "Gravitational hesitance atmosphere: mass difference, retention evolution, and light-bounce identification of sigma"
+title: "Atmospheric retention with transient gravity and optical recovery"
 
 summary: >-
-  Exact rational formalization of a candidate gravitational
-  hesitance boundary of declared width sigma at declared scale
-  height H. No added numbers: every quantity is a declared
-  input or falls out of the known scale-height, surface-gravity,
-  Jeans, escape, and thermal relations and the specified
-  dynamics. Effective gravity fraction relaxes to H/(H+sigma),
-  atmosphere sees effective height H+sigma and equilibrium
-  column scaled by 1+sigma/H, escape fraction is reduced, and
-  reported mass differs from outside mass by the hesitance
-  fraction with difference over reported mass sigma/H. Light
-  bouncing off the same boundary is BounceInterface sharp
-  reflection attenuated across the same width, imported and
-  reused; that electromagnetic channel identifies sigma, as
-  does the mass difference with fixed positive outside mass.
-  Two distinct positive wavenumbers identify sigma from the bounce
-  ratio when they share the same nonzero sharp amplitude. At fixed
-  inputs, the baseline scale height, Jeans parameter, and squared
-  escape speed cannot recover every sigma. A cross-channel mismatch
-  excludes the model with the same width in both channels. C19 foundation is Greg D. Partin's
-  construction, credited distinctly, not a coauthor, no C19
-  result used. Candidate model only; physical realization
-  remains open.
+  An exact rational candidate model couples the atmospheric column
+  to transient gravity. At each step the escape fraction equals
+  the current gravity fraction times a baseline escape fraction.
+  Lower initial gravity retains strictly more column under the
+  stated physical conditions. A calibrated BounceInterface
+  light bounce, two transient mass readings, and three column
+  readings jointly recover width, outside mass, baseline escape,
+  and source when the two gravity–column products differ.
+  The equilibrium-fraction model retains the original fixed
+  relaxation and column results. At fixed inputs, baseline scale
+  height, Jeans parameter, and squared escape speed cannot recover
+  every width. At known positive height, the equilibrium gravity
+  fraction can recover the width. Physical realization of the
+  candidate model remains open.
 
 branch: mathematical physics
 
@@ -66,6 +58,13 @@ provenance_evidence: >-
   else falls out of the known relations and dynamics.
 
 main_declarations:
+  - LeanPool.GravityHesitanceAtmosphere.coupled_column_strict_order
+  - LeanPool.GravityHesitanceAtmosphere.coupled_joint_inverse
+  - LeanPool.GravityHesitanceAtmosphere.coupled_evolve_preserves_nonnegative
+  - LeanPool.GravityHesitanceAtmosphere.coupled_equal_exposure_ambiguity
+  - LeanPool.GravityHesitanceAtmosphere.coupled_equilibrium_gravity_specialization
+  - LeanPool.GravityHesitanceAtmosphere.sigma_of_lightBounce
+  - LeanPool.GravityHesitanceAtmosphere.sigma_eq_of_yStar
   - LeanPool.GravityHesitanceAtmosphere.scale_height_jeans_escape_relations
   - LeanPool.GravityHesitanceAtmosphere.hesitance_mass_difference
   - LeanPool.GravityHesitanceAtmosphere.gravity_relaxation_evolution
@@ -83,6 +82,40 @@ main_declarations:
   - LeanPool.GravityHesitanceAtmosphere.capstone_gravity_hesitance_atmosphere
 
 main_results:
+  - declaration: LeanPool.GravityHesitanceAtmosphere.coupled_column_strict_order
+    informal: >-
+      With positive scale height and width, a baseline escape fraction strictly between zero and one,
+      nonnegative source, and equal positive initial columns, the lower of two initial gravity
+      fractions in the unit interval leaves a strictly larger column after every positive step count.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.coupled_joint_inverse
+    informal: >-
+      A calibrated light bounce, two successive transient reported masses, and three successive
+      column readings recover the width, outside mass, baseline per-step escape fraction, and
+      source. The two gravity–column products must differ to separate escape from source.
+      The inverse assumes positive scale height, known positive wavenumber, positive outside
+      mass, nonnegative width, and unequal positive impedances.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.coupled_evolve_preserves_nonnegative
+    informal: >-
+      At positive scale height and nonnegative width, a nonnegative source and a baseline
+      escape fraction in the unit interval keep gravity in the unit interval and the
+      column nonnegative whenever the initial state satisfies those same bounds.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.coupled_equal_exposure_ambiguity
+    informal: >-
+      For any alternate rational baseline escape, the adjustment to the source set by
+      the first column reading also reproduces the second change exactly when the
+      escape fractions coincide or the two gravity–column products agree.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.coupled_equilibrium_gravity_specialization
+    informal: >-
+      At positive scale height and nonnegative width, starting at the equilibrium
+      gravity fraction recovers the original constant-retention column trajectory.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.sigma_of_lightBounce
+    informal: >-
+      A calibrated bounce gives the width by the sharp-to-bounced amplitude ratio at
+      positive wavenumber, nonnegative width, and unequal positive impedances in either ordering.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.sigma_eq_of_yStar
+    informal: >-
+      At known positive scale height and nonnegative width, the measured equilibrium
+      gravity fraction gives the width exactly.
   - declaration: LeanPool.GravityHesitanceAtmosphere.scale_height_jeans_escape_relations
     informal: >-
       From declared known relations alone Jeans parameter is radius over scale height, escape squared is twice surface gravity times radius, Jeans is squared escape speed divided by twice squared thermal speed; sigma does not appear.
@@ -100,19 +133,30 @@ main_results:
       Positive width finite-step arrival only from target, every tolerance met, zero width one-step arrival, driven attainment exists.
   - declaration: LeanPool.GravityHesitanceAtmosphere.atmosphere_attainment
     informal: >-
-      With positive retention the equilibrium is approached within every tolerance, and finite arrival requires starting there. A unique rational source attains any rational target in one step.
+      With retention strictly between zero and one, the equilibrium is approached within every
+      positive tolerance, and finite arrival requires starting there.
+      A unique rational source attains any rational target in one step.
   - declaration: LeanPool.GravityHesitanceAtmosphere.retention_comparison
     informal: >-
-      A wider boundary lowers escape and increases retention. It raises the equilibrium column at positive source and the retained column after positive time at zero source and positive initial column.
+      At positive scale height and baseline per-step escape fraction in (0, 1], increasing a
+      nonnegative width strictly lowers the per-step escape fraction and raises retention.
+      It raises the equilibrium column at positive source and the retained column after
+      positive time at zero source and positive initial column.
   - declaration: LeanPool.GravityHesitanceAtmosphere.layer_profile_column
     informal: >-
-      Exact geometric layer-profile column sum and bound.
+      Exact finite unweighted layer-density sum and upper bound at positive scale height
+      and width and nonnegative initial density.
   - declaration: LeanPool.GravityHesitanceAtmosphere.light_bounce_attenuation
     informal: >-
-      Light bounce is BounceInterface rEff at load k*sigma, sign by impedance jump, magnitude strictly below sharp, coherent plus diffuse energy equals sharp.
+      At positive width and wavenumber and unequal positive impedances, the BounceInterface
+      effective reflection has the sign of the impedance jump and strictly smaller
+      magnitude than sharp reflection. It equals sharp reflection at zero width, and
+      the coherent and diffuse energies sum to sharp energy.
   - declaration: LeanPool.GravityHesitanceAtmosphere.light_bounce_identifies_sigma
     informal: >-
-      The sharp-to-bounced amplitude ratio recovers the width at positive wavenumber and unequal positive impedances. The signed amplitude decreases with width when the far side has higher impedance.
+      With positive wavenumber, nonnegative widths, and positive near-side impedance
+      strictly below the far-side impedance, the named theorem recovers width and
+      proves that signed amplitude strictly decreases as width increases.
   - declaration: LeanPool.GravityHesitanceAtmosphere.two_wavenumber_identification
     informal: >-
       At distinct positive wavenumbers, the bounce ratio recovers the width when the two channels share a nonzero sharp amplitude.
@@ -124,7 +168,12 @@ main_results:
       At fixed baseline inputs, no function of scale height, the Jeans parameter, and squared escape speed recovers every nonnegative width.
   - declaration: LeanPool.GravityHesitanceAtmosphere.falsification_kill_criteria
     informal: >-
-      At positive width, arrival after positive time requires an initial state at target. Escape, reported mass, and absolute reflection are below their baseline values, a positive impedance jump yields positive reflection, and the equilibrium column exceeds its zero-width value.
+      Assume positive scale height, width, baseline per-step escape fraction, source,
+      outside mass, impedances, and wavenumber, and unequal impedances. Gravity
+      arrival at any step requires an initial state at target. The
+      per-step escape fraction, reported mass, and absolute reflection lie strictly
+      below their baselines, and the equilibrium column strictly exceeds the
+      zero-width value. A positive impedance jump gives positive reflection.
   - declaration: LeanPool.GravityHesitanceAtmosphere.capstone_gravity_hesitance_atmosphere
     informal: >-
       The model scales the equilibrium column and reduces escape. Relative mass difference and optical amplitude yield the width formula, while the three baseline observables cannot recover every width at fixed inputs.

@@ -8,36 +8,56 @@ module
 
 public import LeanPool.GravityHesitanceAtmosphere.Attainment
 public import LeanPool.GravityHesitanceAtmosphere.Basic
+public import LeanPool.GravityHesitanceAtmosphere.Coupled
 public import LeanPool.GravityHesitanceAtmosphere.Evolution
 public import LeanPool.GravityHesitanceAtmosphere.Falsification
 public import LeanPool.GravityHesitanceAtmosphere.Regimes
 
 /-!
-# GravityHesitanceAtmosphere
+# Atmospheric retention with transient gravity and optical recovery
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known relations
-and the specified dynamics.
+Source: url:https://github.com/malahydeal/lean-pool/tree/73b421042c0b18da9802630b919d05252685e86e/LeanPool/GravityHesitanceAtmosphere
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.GravityHesitanceAtmosphere.coupled_column_strict_order`,
+  `LeanPool.GravityHesitanceAtmosphere.coupled_joint_inverse`,
+  `LeanPool.GravityHesitanceAtmosphere.coupled_evolve_preserves_nonnegative`,
+  `LeanPool.GravityHesitanceAtmosphere.coupled_equal_exposure_ambiguity`,
+  `LeanPool.GravityHesitanceAtmosphere.coupled_equilibrium_gravity_specialization`,
+  `LeanPool.GravityHesitanceAtmosphere.sigma_of_lightBounce`,
+  `LeanPool.GravityHesitanceAtmosphere.sigma_eq_of_yStar`,
+  `LeanPool.GravityHesitanceAtmosphere.scale_height_jeans_escape_relations`,
+  `LeanPool.GravityHesitanceAtmosphere.hesitance_mass_difference`,
+  `LeanPool.GravityHesitanceAtmosphere.gravity_relaxation_evolution`,
+  `LeanPool.GravityHesitanceAtmosphere.atmosphere_column_evolution`,
+  `LeanPool.GravityHesitanceAtmosphere.gravity_attainment_and_obstruction`,
+  `LeanPool.GravityHesitanceAtmosphere.atmosphere_attainment`,
+  `LeanPool.GravityHesitanceAtmosphere.retention_comparison`,
+  `LeanPool.GravityHesitanceAtmosphere.layer_profile_column`,
+  `LeanPool.GravityHesitanceAtmosphere.light_bounce_attenuation`,
+  `LeanPool.GravityHesitanceAtmosphere.light_bounce_identifies_sigma`,
+  `LeanPool.GravityHesitanceAtmosphere.two_wavenumber_identification`,
+  `LeanPool.GravityHesitanceAtmosphere.cross_channel_consistency`,
+  `LeanPool.GravityHesitanceAtmosphere.sigma_obstruction_from_gravity_alone`,
+  `LeanPool.GravityHesitanceAtmosphere.falsification_kill_criteria`,
+  `LeanPool.GravityHesitanceAtmosphere.capstone_gravity_hesitance_atmosphere`
+Tags: mathematical-physics, atmosphere, interface, falsification
+MSC: 85A05, 35L05
+-/
 
-Gravity hesitates at the planet boundary across a
-width `sigma`: the effective gravity fraction relaxes
-to `H / (H + sigma)` for declared scale height `H`,
-the atmosphere sees effective height `H + sigma` and
-an equilibrium column scaled by `1 + sigma / H`, and
-the mass surface gravity reports differs from the
-outside mass by the hesitance fraction. Light bouncing
-off the same boundary is BounceInterface sharp
-reflection attenuated across the same width, and that
-electromagnetic channel identifies `sigma`, as does
-the mass difference. At fixed inputs the baseline scale height, Jeans parameter,
-and squared escape speed cannot recover every `sigma`; that
-obstruction is proved. Cross-channel mismatch is a
-kill criterion, not a refit. Background: Joseph
-Bolle, Zenodo DOI 10.5281/zenodo.24525538, CC BY 4.0,
-distinct from this Apache-2.0 source. C19 foundation
-is Greg D. Partin's construction, credited distinctly;
-not a coauthor, no C19 result used. Physical
-realization remains open.
+/-! ## Model and observations
+
+In the original column recurrence the per-step escape fraction is the baseline
+fraction times the equilibrium gravity fraction. The coupled recurrence uses
+the current gravity fraction, so the transient changes how much column escapes.
+At fixed width, escape baseline and source, lower initial gravity strictly
+increases the retained column after each positive step count under the stated
+bounds. A calibrated optical bounce, two transient mass readings and three
+column readings jointly determine the width, outside mass, escape baseline and
+source when the first two gravity–column products differ.
+
+At fixed inputs the baseline scale height, Jeans parameter and squared escape
+speed are independent of the width. At known positive scale height the
+equilibrium gravity fraction itself determines the width. The model uses exact
+rational inputs. Whether a physical boundary realizes these laws remains open.
 -/

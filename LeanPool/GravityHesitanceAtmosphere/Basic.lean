@@ -6,6 +6,10 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import Mathlib.Algebra.Field.GeomSum
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.Ring.Pow
 public import LeanPool.BounceInterface.BoundaryScatter
 public import LeanPool.BounceInterface.Interface
 
@@ -36,12 +40,11 @@ scale height `H = T / (m * g)`, surface gravity
 `g = G * M / (R * R)`, Jeans parameter
 `lambda = G * M * m / (T * R)`, escape speed squared
 `2 * G * M / R`, thermal speed squared `T / m`.
-From those alone `lambda = R / H` falls out. What does
-not fall out is `sigma`: scale height, Jeans
-parameter, and escape speed are the same for every
-`sigma`, proved as an obstruction in `Falsification`.
-`sigma` is identified only by an independent channel:
-the mass difference, or the light bounce.
+These relations give `lambda = R / H`. At fixed inputs, the baseline scale
+height, Jeans parameter, and squared escape speed are independent of width.
+With known positive scale height, the equilibrium gravity fraction can
+recover the width, as can the mass difference and a calibrated light bounce
+under their respective hypotheses.
 
 The sharp light-bounce coefficient and the width
 attenuation filter are BounceInterface's
@@ -116,218 +119,62 @@ theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
       simp
     rw [h]; grind
 
-theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
-  by_cases hx : x < 1
-  · exact ⟨1, by grind⟩
-  · have h1 : x ≤ (Rat.ceil x : Rat) := Rat.le_ceil
-    have hceil : (0 : Int) ≤ Rat.ceil x := by
-      by_cases hc : 0 ≤ Rat.ceil x
-      · exact hc
-      · have hle : Rat.ceil x ≤ -1 := by omega
-        have h2 : ((Rat.ceil x : Rat)) ≤ ((-1 : Int) : Rat) :=
-          Rat.intCast_le_intCast.mpr hle
-        grind
-    refine ⟨(Rat.ceil x).toNat + 1, ?_⟩
-    have h3 : (((Rat.ceil x).toNat : Rat))
-        = (Rat.ceil x : Rat) := by
-      have hh : (((Rat.ceil x).toNat : Int)) = Rat.ceil x :=
-        Int.toNat_of_nonneg hceil
-      have h4 : (((Rat.ceil x).toNat : Rat))
-          = ((((Rat.ceil x).toNat : Int)) : Rat) := rfl
-      rw [h4, hh]
-    have h5 : ((((Rat.ceil x).toNat + 1 : Nat)) : Rat)
-        = ((Rat.ceil x).toNat : Rat) + 1 := by simp
-    rw [h5, h3]
-    grind
+theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n :=
+  _root_.exists_nat_gt x
 
 /-! ## Absolute value, powers, sums -/
 
-/-- Absolute value on `Rat`, by cases on sign. -/
-@[expose] def absR (a : Rat) : Rat :=
-  if 0 ≤ a then a else -a
+/-- Absolute value on rationals. -/
+abbrev absR (a : Rat) : Rat := |a|
 
-theorem absR_of_nonneg {a : Rat} (h : 0 ≤ a) :
-    absR a = a := by
-  simp [absR, h]
+theorem absR_of_nonneg {a : Rat} (h : 0 ≤ a) : absR a = a := abs_of_nonneg h
 
-theorem absR_of_nonpos {a : Rat} (h : a ≤ 0) :
-    absR a = -a := by
-  by_cases h1 : 0 ≤ a
-  · have : a = 0 := by grind
-    rw [this]
-    simp [absR]
-  · simp [absR, h1]
+theorem absR_of_nonpos {a : Rat} (h : a ≤ 0) : absR a = -a := abs_of_nonpos h
 
-theorem absR_nonneg (a : Rat) : 0 ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; exact h
-  · rw [absR_of_nonpos (by grind)]; grind
+theorem absR_nonneg (a : Rat) : 0 ≤ absR a := abs_nonneg a
 
-theorem le_absR (a : Rat) : a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]
-  · rw [absR_of_nonpos (by grind)]; grind
+theorem le_absR (a : Rat) : a ≤ absR a := le_abs_self a
 
-theorem neg_le_absR (a : Rat) : -a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]
+theorem neg_le_absR (a : Rat) : -a ≤ absR a := neg_le_abs a
 
-theorem absR_sq (a : Rat) : absR a * absR a = a * a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]
-  · rw [absR_of_nonpos (by grind)]; grind
+theorem absR_sq (a : Rat) : absR a * absR a = a * a := abs_mul_abs_self a
 
-theorem absR_mul (a b : Rat) :
-    absR (a * b) = absR a * absR b := by
-  by_cases ha : 0 ≤ a <;> by_cases hb : 0 ≤ b
-  · rw [absR_of_nonneg (Rat.mul_nonneg ha hb),
-      absR_of_nonneg ha, absR_of_nonneg hb]
-  · rw [absR_of_nonpos
-        (mul_nonpos_of_nonneg_of_nonpos ha (by grind)),
-      absR_of_nonneg ha, absR_of_nonpos (by grind : b ≤ 0)]
-    grind
-  · have hle : a * b ≤ 0 := by
-      have h := mul_nonpos_of_nonneg_of_nonpos hb
-        (show a ≤ 0 by grind)
-      grind
-    rw [absR_of_nonpos hle, absR_of_nonpos (by grind : a ≤ 0),
-      absR_of_nonneg hb]
-    grind
-  · have h : (0 : Rat) ≤ a * b := by
-      have h1 := Rat.mul_nonneg (show (0 : Rat) ≤ -a by grind)
-        (show (0 : Rat) ≤ -b by grind)
-      grind
-    rw [absR_of_nonneg h, absR_of_nonpos (by grind : a ≤ 0),
-      absR_of_nonpos (by grind : b ≤ 0)]
-    grind
+theorem absR_mul (a b : Rat) : absR (a * b) = absR a * absR b := abs_mul a b
 
-theorem absR_eq_zero {a : Rat} : absR a = 0 ↔ a = 0 := by
-  constructor
-  · intro h
-    by_cases h1 : 0 ≤ a
-    · rw [absR_of_nonneg h1] at h; exact h
-    · rw [absR_of_nonpos (by grind)] at h; grind
-  · intro h; rw [h]; simp [absR]
+theorem absR_eq_zero {a : Rat} : absR a = 0 ↔ a = 0 := abs_eq_zero
 
-/-- Rational power by recursion on the exponent. -/
-@[expose] def powR (a : Rat) : Nat → Rat
-  | 0 => 1
-  | n + 1 => a * powR a n
+/-- Natural power of a rational. -/
+abbrev powR (a : Rat) (n : Nat) : Rat := a ^ n
 
-theorem powR_zero (a : Rat) : powR a 0 = 1 := rfl
+theorem powR_zero (a : Rat) : powR a 0 = 1 := pow_zero a
 
-theorem powR_succ (a : Rat) (n : Nat) :
-    powR a (n + 1) = a * powR a n := rfl
+theorem powR_succ (a : Rat) (n : Nat) : powR a (n + 1) = a * powR a n := pow_succ' a n
 
-theorem powR_nonneg {a : Rat} (ha : 0 ≤ a) (n : Nat) :
-    0 ≤ powR a n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ]; exact Rat.mul_nonneg ha ih
+theorem powR_nonneg {a : Rat} (ha : 0 ≤ a) (n : Nat) : 0 ≤ powR a n := pow_nonneg ha n
 
-theorem powR_pos {a : Rat} (ha : 0 < a) (n : Nat) :
-    0 < powR a n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ]; exact Rat.mul_pos ha ih
+theorem powR_pos {a : Rat} (ha : 0 < a) (n : Nat) : 0 < powR a n := pow_pos ha n
 
 theorem powR_le_one {a : Rat} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
-    (n : Nat) : powR a n ≤ 1 := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ]
-    have h := Rat.mul_le_mul_of_nonneg_left ih ha0
-    grind
+    (n : Nat) : powR a n ≤ 1 := pow_le_one₀ ha0 ha1
 
 theorem powR_lt_one {a : Rat} (ha0 : 0 ≤ a) (ha1 : a < 1)
-    {n : Nat} (hn : 0 < n) : powR a n < 1 := by
-  cases n with
-  | zero => omega
-  | succ k =>
-    rw [powR_succ]
-    have hle := powR_le_one ha0 (by grind) k
-    have hnn := powR_nonneg ha0 k
-    by_cases hk : powR a k = 0
-    · rw [hk]; grind
-    · have hpos : 0 < powR a k := by grind
-      have h := (Rat.mul_lt_mul_right hpos).mpr ha1
-      grind
+    {n : Nat} (hn : 0 < n) : powR a n < 1 := pow_lt_one₀ ha0 ha1 (Nat.ne_of_gt hn)
 
-theorem powR_eq_zero_iff {a : Rat} {n : Nat} (hn : 0 < n) :
-    powR a n = 0 ↔ a = 0 := by
-  induction n with
-  | zero => omega
-  | succ k ih =>
-    rw [powR_succ]
-    constructor
-    · intro h
-      cases Rat.mul_eq_zero.mp h with
-      | inl h1 => exact h1
-      | inr h1 =>
-        by_cases hk : k = 0
-        · rw [hk] at h1; grind [powR]
-        · exact (ih (by omega)).mp h1
-    · intro h; rw [h]; grind
+theorem powR_eq_zero_iff {a : Rat} {n : Nat} (hn : 0 < n) : powR a n = 0 ↔ a = 0 :=
+  pow_eq_zero_iff (Nat.ne_of_gt hn)
 
 theorem powR_mono {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b)
-    (n : Nat) : powR a n ≤ powR b n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ, powR_succ]
-    have hb : 0 ≤ b := by grind
-    have h1 := Rat.mul_le_mul_of_nonneg_left ih ha
-    have h2 := Rat.mul_le_mul_of_nonneg_right hab
-      (powR_nonneg hb k)
-    grind
+    (n : Nat) : powR a n ≤ powR b n := pow_le_pow_left₀ ha hab n
 
-theorem powR_strict_mono {a b : Rat} (ha : 0 < a)
-    (hab : a < b) {n : Nat} (hn : 0 < n) :
-    powR a n < powR b n := by
-  induction n with
-  | zero => omega
-  | succ k ih =>
-    rw [powR_succ, powR_succ]
-    by_cases hk : k = 0
-    · rw [hk]; grind [powR]
-    · have hlt := ih (by omega)
-      have hpos := powR_pos ha k
-      have h1 := (Rat.mul_lt_mul_left ha).mpr hlt
-      have h2 := (Rat.mul_lt_mul_right
-        (powR_pos (by grind : 0 < b) k)).mpr hab
-      grind
+theorem powR_strict_mono {a b : Rat} (ha : 0 < a) (hab : a < b)
+    {n : Nat} (hn : 0 < n) : powR a n < powR b n :=
+  pow_lt_pow_left₀ hab ha.le (Nat.ne_of_gt hn)
 
 theorem bernoulli {x : Rat} (hx : 0 ≤ x) (n : Nat) :
-    1 + n * x ≤ powR (1 + x) n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ]
-    have hcast : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [hcast]
-    have hnn := nat_cast_nonneg k
-    have h1 := Rat.mul_le_mul_of_nonneg_left ih
-      (show (0 : Rat) ≤ 1 + x by grind)
-    have h2 : (0 : Rat) ≤ k * (x * x) :=
-      Rat.mul_nonneg hnn (sq_nonneg x)
-    have hexp : (1 + x) * (1 + k * x)
-        = 1 + ((k : Rat) + 1) * x + k * (x * x) := by
-      grind
-    grind
+    1 + n * x ≤ powR (1 + x) n := one_add_mul_le_pow (by grind) n
 
-theorem powR_inv {r : Rat} (hr0 : 0 < r) (n : Nat) :
-    powR (1 / r) n = 1 / powR r n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ, powR_succ, ih]
-    have hp := powR_pos hr0 k
-    have hp' : powR r k ≠ 0 := by grind
-    have hr' : r ≠ 0 := by grind
-    grind
+theorem powR_inv {r : Rat} (_hr0 : 0 < r) (n : Nat) :
+    powR (1 / r) n = 1 / powR r n := one_div_pow r n
 
 theorem powR_decay_bound {r : Rat} (hr0 : 0 < r)
     (hr1 : r < 1) (n : Nat) :
@@ -359,61 +206,27 @@ theorem powR_decay_bound {r : Rat} (hr0 : 0 < r)
     rw [Rat.div_lt_iff hden] at hlt
     grind
 
-theorem powR_tendsto_zero {r : Rat} (hr0 : 0 ≤ r)
+theorem powR_tendsto_zero {r : Rat} (_hr0 : 0 ≤ r)
     (hr1 : r < 1) {eps : Rat} (heps : 0 < eps) :
-    ∃ n : Nat, powR r n < eps := by
-  by_cases hr : r = 0
-  · exact ⟨1, by rw [hr]; grind [powR]⟩
-  · have hrpos : 0 < r := by grind
-    obtain ⟨n, hn⟩ := exists_nat_gt
-      ((1 / eps) / ((1 - r) / r))
-    refine ⟨n, ?_⟩
-    have hb := powR_decay_bound hrpos hr1 n
-    have hx : (0 : Rat) < (1 - r) / r :=
-      div_pos_of_pos_of_pos (by grind) hrpos
-    have hnn := nat_cast_nonneg n
-    have hgt : 1 / eps < n * ((1 - r) / r) := by
-      rw [Rat.div_lt_iff hx] at hn
-      have h := (Rat.mul_lt_mul_right hx).mpr hn
-      grind
-    have hden : (0 : Rat) < 1 + n * ((1 - r) / r) := by
-      have h := Rat.mul_nonneg hnn (by grind : (0 : Rat)
-        ≤ (1 - r) / r)
-      grind
-    have hlt : 1 / (1 + n * ((1 - r) / r)) < eps := by
-      rw [Rat.div_lt_iff hden]
-      have h1 : (1 : Rat) / eps < 1 + n * ((1 - r) / r) := by
-        grind
-      have h2 := (Rat.mul_lt_mul_left heps).mpr h1
-      have e : eps * (1 / eps) = 1 := by grind
-      grind
-    grind
+    ∃ n : Nat, powR r n < eps := exists_pow_lt_of_lt_one heps hr1
 
-/-- Finite sum by recursion on the number of terms. -/
-@[expose] def sumR (f : Nat → Rat) : Nat → Rat
-  | 0 => 0
-  | n + 1 => sumR f n + f n
+/-- Unweighted sum of a sequence over the initial segment of length `n`. -/
+abbrev sumR (f : Nat → Rat) (n : Nat) : Rat := ∑ i ∈ Finset.range n, f i
 
-theorem sumR_zero (f : Nat → Rat) : sumR f 0 = 0 := rfl
+theorem sumR_zero (f : Nat → Rat) : sumR f 0 = 0 := by simp [sumR]
 
 theorem sumR_succ (f : Nat → Rat) (n : Nat) :
-    sumR f (n + 1) = sumR f n + f n := rfl
+    sumR f (n + 1) = sumR f n + f n := Finset.sum_range_succ f n
 
 theorem geometric_sum {a : Rat} (ha : a ≠ 1) (n : Nat) :
-    sumR (fun k => powR a k) n
-      = (1 - powR a n) / (1 - a) := by
-  induction n with
-  | zero => grind [sumR, powR]
-  | succ k ih =>
-    rw [sumR_succ, ih, powR_succ]
-    have h : (1 : Rat) - a ≠ 0 := by grind
-    grind
+    sumR (fun k => powR a k) n = (1 - powR a n) / (1 - a) := by
+  unfold sumR powR
+  rw [geom_sum_eq ha]
+  have denominator : (1 : Rat) - a ≠ 0 := by grind
+  grind
 
-theorem sumR_nonneg {f : Nat → Rat}
-    (hf : ∀ k, 0 ≤ f k) (n : Nat) : 0 ≤ sumR f n := by
-  induction n with
-  | zero => grind [sumR]
-  | succ k ih => rw [sumR_succ]; have := hf k; grind
+theorem sumR_nonneg {f : Nat → Rat} (hf : ∀ k, 0 ≤ f k) (n : Nat) :
+    0 ≤ sumR f n := Finset.sum_nonneg fun k _ => hf k
 
 /-! ## Declared known relations
 
@@ -517,7 +330,7 @@ theorem delta_pos_iff {H sigma : Rat} (hH : 0 < H)
   · intro h
     exact div_pos_of_pos_of_pos h (by grind)
 
-theorem delta_zero {H : Rat} (_hH : 0 < H) :
+theorem delta_zero {H : Rat} :
     delta H 0 = 0 := by
   unfold delta; grind
 

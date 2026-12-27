@@ -10,6 +10,7 @@ meta import LeanPoolLinters.Challenge
 
 public import LeanPool.GravityHesitanceAtmosphere.Attainment
 public import LeanPool.GravityHesitanceAtmosphere.Basic
+public import LeanPool.GravityHesitanceAtmosphere.Coupled
 public import LeanPool.GravityHesitanceAtmosphere.Evolution
 public import LeanPool.GravityHesitanceAtmosphere.Falsification
 public import LeanPool.GravityHesitanceAtmosphere.Regimes
@@ -86,7 +87,7 @@ public theorem gravity_attainment_and_obstruction_challenge :
 
 public theorem atmosphere_attainment_challenge :
     ∀ {H sigma e0 s c0 eps : Rat} (_ : 0 < H) (_ : 0 ≤ sigma) (_ : 0 < e0) (_ : e0 ≤ 1)
-      (_ : 0 < retention H sigma e0) (_ : 0 < eps) {t : Nat} (_ : 0 < t),
+      (_ : 0 < retention H sigma e0) (_ : 0 < eps) {t : Nat},
       (evolveC H sigma e0 s c0 t
         = columnStar H sigma e0 s
       ↔ c0 = columnStar H sigma e0 s)
@@ -136,7 +137,7 @@ public theorem light_bounce_attenuation_challenge :
           * LeanPool.BounceInterface.rSharp (z2 / z1) := light_bounce_attenuation
 
 public theorem light_bounce_identifies_sigma_challenge :
-    ∀ {z1 z2 k s1 s2 : Rat} (_ : 0 < z1) (_ : 0 < z2) (_ : z1 ≠ z2) (_ : 0 < k)
+    ∀ {z1 z2 k s1 s2 : Rat} (_ : 0 < z1) (_ : 0 < z2) (_ : 0 < k)
       (_ : 0 ≤ s1) (_ : 0 ≤ s2) (_ : z1 < z2),
       s1 = (LeanPool.BounceInterface.reflect z1 z2
         / lightBounce z1 z2 k s1 - 1) / k
@@ -178,7 +179,7 @@ public theorem sigma_obstruction_from_gravity_alone_challenge :
 public theorem falsification_kill_criteria_challenge :
     ∀ {H sigma e0 s M z1 z2 k y0 : Rat} (_ : 0 < H) (_ : 0 < sigma) (_ : 0 < e0)
       (_ : 0 < s) (_ : 0 < M) (_ : 0 < z1) (_ : 0 < z2) (_ : 0 < k)
-      (_ : z1 ≠ z2) {t : Nat} (_ : 0 < t),
+      (_ : z1 ≠ z2) {t : Nat},
       (evolveY H sigma y0 t = yStar H sigma
         → y0 = yStar H sigma)
       ∧ escapeFrac H sigma e0 < e0
@@ -203,3 +204,67 @@ public theorem capstone_gravity_hesitance_atmosphere_challenge :
             recover (scaleHeight T m (surfaceGravity G M R))
               (jeansParam G M m T R) (escapeSq G M R) = width) :=
   capstone_gravity_hesitance_atmosphere
+
+public theorem coupled_column_strict_order_challenge :
+    ∀ {H sigma escape source lower higher c : Rat}
+    (_ : 0 < H) (_ : 0 < sigma) (_ : 0 < escape) (_ : escape < 1) (_ : 0 ≤ source)
+    (_ : 0 ≤ lower) (_ : higher ≤ 1) (_ : lower < higher) (_ : 0 < c) (n : Nat),
+    (coupledEvolve H sigma escape source (higher, c) (n + 1)).2 <
+      (coupledEvolve H sigma escape source (lower, c) (n + 1)).2 :=
+  coupled_column_strict_order
+
+public theorem coupled_joint_inverse_challenge :
+    ∀ {H sigma z1 z2 k M escape source y0 c0 : Rat}
+    (_ : 0 < H) (_ : 0 ≤ sigma) (_ : 0 < z1) (_ : 0 < z2)
+    (_ : z1 ≠ z2) (_ : 0 < k) (_ : 0 < M)
+    (_ : (coupledStep H sigma escape source (y0, c0)).1 *
+      (coupledStep H sigma escape source (y0, c0)).2 ≠ y0 * c0),
+    let first := coupledStep H sigma escape source (y0, c0)
+    let second := coupledStep H sigma escape source first
+    let width := (LeanPool.BounceInterface.reflect z1 z2 / lightBounce z1 z2 k sigma - 1) / k
+    let mass := outsideMassFromReadings H width (y0 * M) (first.1 * M)
+    let initialGravity := y0 * M / mass
+    let nextGravity := first.1 * M / mass
+    let baseline := escapeFromColumns initialGravity c0 nextGravity first.2 second.2
+    width = sigma ∧ mass = M ∧ baseline = escape ∧
+      sourceFromColumns baseline initialGravity c0 first.2 = source :=
+  coupled_joint_inverse
+
+public theorem coupled_evolve_preserves_nonnegative_challenge :
+    ∀ {H sigma escape source y c : Rat}
+    (_ : 0 < H) (_ : 0 ≤ sigma) (_ : 0 ≤ escape) (_ : escape ≤ 1) (_ : 0 ≤ source)
+    (_ : 0 ≤ y) (_ : y ≤ 1) (_ : 0 ≤ c) (n : Nat),
+    let current := coupledEvolve H sigma escape source (y, c) n
+    0 ≤ current.1 ∧ current.1 ≤ 1 ∧ 0 ≤ current.2 :=
+  coupled_evolve_preserves_nonnegative
+
+public theorem sigma_of_lightBounce_challenge :
+    ∀ {z1 z2 k sigma : Rat}
+    (_ : 0 < z1) (_ : 0 < z2) (_ : z1 ≠ z2)
+    (_ : 0 < k) (_ : 0 ≤ sigma),
+    sigma = (LeanPool.BounceInterface.reflect z1 z2
+        / lightBounce z1 z2 k sigma - 1) / k :=
+  sigma_of_lightBounce
+
+public theorem sigma_eq_of_yStar_challenge :
+    ∀ {H sigma : Rat} (_ : 0 < H)
+    (_ : 0 ≤ sigma),
+    sigma = H * (1 - yStar H sigma) / yStar H sigma :=
+  sigma_eq_of_yStar
+
+public theorem coupled_equal_exposure_ambiguity_challenge :
+    ∀ (H sigma escape source y0 c0 alternate : Rat),
+    let first := coupledStep H sigma escape source (y0, c0)
+    let second := coupledStep H sigma escape source first
+    let adjusted := source + (alternate - escape) * (y0 * c0)
+    coupledStep H sigma alternate adjusted (y0, c0) = first ∧
+      (coupledStep H sigma alternate adjusted first = second ↔
+        alternate = escape ∨ first.1 * first.2 = y0 * c0) :=
+  coupled_equal_exposure_ambiguity
+
+public theorem coupled_equilibrium_gravity_specialization_challenge :
+    ∀ {H sigma escape source c : Rat}
+    (_ : 0 < H) (_ : 0 ≤ sigma) (n : Nat),
+    coupledEvolve H sigma escape source (yStar H sigma, c) n =
+      (yStar H sigma, evolveC H sigma escape source c n) :=
+  coupled_equilibrium_gravity_specialization

@@ -103,19 +103,24 @@ theorem stepY_sub {H sigma y1 y2 : Rat} (hH : 0 < H)
   have h : H + sigma ≠ 0 := by grind
   grind
 
+private theorem affine_trajectory {trajectory : Nat → Rat} {initial target factor : Rat}
+    (zero : trajectory 0 = initial)
+    (step : ∀ n, trajectory (n + 1) - target = factor * (trajectory n - target))
+    (n : Nat) : trajectory n = target + powR factor n * (initial - target) := by
+  induction n with
+  | zero => rw [zero, powR_zero]; grind
+  | succ n ih =>
+    have current := step n
+    rw [ih] at current
+    rw [powR_succ]
+    grind
+
 theorem evolveY_closed {H sigma y0 : Rat} (hH : 0 < H)
     (hs : 0 ≤ sigma) (t : Nat) :
     evolveY H sigma y0 t
       = yStar H sigma
         + powR (delta H sigma) t * (y0 - yStar H sigma) := by
-  induction t with
-  | zero => grind [evolveY, powR]
-  | succ k ih =>
-    rw [evolveY_succ, powR_succ]
-    have h := stepY_error hH hs
-      (y := evolveY H sigma y0 k)
-    rw [ih] at h
-    grind
+  exact affine_trajectory rfl (fun _ => stepY_error hH hs) t
 
 theorem evolveY_error {H sigma y0 : Rat} (hH : 0 < H)
     (hs : 0 ≤ sigma) (t : Nat) :
@@ -173,14 +178,7 @@ theorem evolveC_closed {H sigma e0 s c0 : Rat}
       = columnStar H sigma e0 s
         + powR (retention H sigma e0) t
           * (c0 - columnStar H sigma e0 s) := by
-  induction t with
-  | zero => grind [evolveC, powR]
-  | succ k ih =>
-    rw [evolveC_succ, powR_succ]
-    have h := stepC_error (s := s) hH hs he
-      (c := evolveC H sigma e0 s c0 k)
-    rw [ih] at h
-    grind
+  exact affine_trajectory rfl (fun _ => stepC_error hH hs he) t
 
 theorem evolveC_error {H sigma e0 s c0 : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) (he : 0 < e0)
@@ -224,14 +222,13 @@ theorem evolveC_nonneg {H sigma e0 s c0 : Rat}
     grind
 
 theorem evolveC_escape_account {H sigma e0 s c0 : Rat}
-    (_hH : 0 < H) (_hs : 0 ≤ sigma) (_he : 0 < e0)
     (t : Nat) :
     evolveC H sigma e0 s c0 t
       + sumR (fun k => escapeFrac H sigma e0
           * evolveC H sigma e0 s c0 k) t
       = c0 + t * s := by
   induction t with
-  | zero => grind [evolveC, sumR]
+  | zero => rw [evolveC_zero, sumR_zero]; grind
   | succ k ih =>
     rw [sumR_succ, evolveC_succ]
     unfold stepC retention
@@ -257,12 +254,7 @@ theorem layer_column_sum {H sigma rho0 : Rat}
     grind
   have hsum : sumR (layerDensity H sigma rho0) n
       = rho0 * sumR (fun k => powR (yStar H sigma) k) n := by
-    induction n with
-    | zero => grind [sumR]
-    | succ k ih =>
-      rw [sumR_succ, sumR_succ, ih]
-      unfold layerDensity
-      grind
+    simp only [sumR, layerDensity, Finset.mul_sum]
   rw [hsum, geometric_sum hy n]
   unfold effHeight yStar
   have h1 : H + sigma ≠ 0 := by grind
@@ -332,7 +324,7 @@ theorem atmosphere_column_evolution
     columnStar_eq hH hs he0,
     evolveC_closed hH hs he0 t,
     evolveC_nonneg hH hs he0 he1 hsrc hc0 t,
-    evolveC_escape_account hH hs he0 t⟩
+    evolveC_escape_account t⟩
 
 end
 

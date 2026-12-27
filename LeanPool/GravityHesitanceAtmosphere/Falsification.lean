@@ -6,25 +6,17 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import LeanPool.GravityHesitanceAtmosphere.Attainment
 public import LeanPool.GravityHesitanceAtmosphere.Regimes
 
-/-! # Cross-channel consistency, obstruction, kills
+/-! # Cross-channel consistency and falsification
 
-Candidate model only. Claims only what Lean proves.
-No added numbers: every quantity is a declared input
-or falls out of the known relations and the specified
-dynamics.
-
-The honest answer to Joe's question. Hesitance can
-give atmosphere and does show as a mass difference,
-but the baseline scale height, Jeans parameter, and squared
-escape speed are independent of width at fixed inputs. No
-function of those observations can recover every width. What
-identifies `sigma` is an independent channel: the
-mass difference, or the light bounce. Once one
-channel fixes `sigma`, the other channel is a
-prediction with no free width left, and a mismatch
-kills the candidate instead of refitting it.
+At fixed inputs, the baseline scale height, Jeans parameter and squared
+escape speed are independent of width. The equilibrium gravity fraction
+can recover the width at known positive scale height. When the calibrated
+bounce identifies the width, that width predicts the equilibrium mass
+difference. The stated strict comparisons test the candidate model within
+its positivity and impedance hypotheses.
 -/
 
 namespace LeanPool.GravityHesitanceAtmosphere
@@ -32,7 +24,7 @@ namespace LeanPool.GravityHesitanceAtmosphere
 public section
 
 theorem cross_channel_sigma {H z1 z2 k sigma M : Rat}
-    (hH : 0 < H) (hs : 0 ≤ sigma) (_hM : 0 < M)
+    (hH : 0 < H) (hs : 0 ≤ sigma)
     (h1 : 0 < z1) (h2 : 0 < z2) (hne : z1 ≠ z2)
     (hk : 0 < k) :
     massDiff H sigma M
@@ -73,7 +65,7 @@ theorem cross_channel_consistency
               / lightBounce z1 z2 k sigma - 1) / k) * M
       ∧ (massDiff H sGrav M = delta H sOpt * M
           ↔ sGrav = sOpt) := by
-  refine ⟨cross_channel_sigma hH hs hM h1 h2 hne hk, ?_⟩
+  refine ⟨cross_channel_sigma hH hs h1 h2 hne hk, ?_⟩
   constructor
   · exact cross_channel_mismatch hH hOpt hGrav hM
   · intro hwidth
@@ -92,20 +84,17 @@ theorem sigma_obstruction_from_gravity_alone (G M m T R : Rat) :
   have hone := hrecover 1 (by decide)
   exact (by decide : (0 : Rat) ≠ 1) (hzero.symm.trans hone)
 
-/-- Main declaration: falsification kill criteria,
-stated on evolved and bounced states. At positive
-width: finite-step arrival at the gravity target
-from off-target, escape fraction at or above the
-baseline, reported mass at or above outside mass,
-light bounce magnitude at or above sharp, wrong-sign
-bounce, and equilibrium column at or below the
-no-hesitance column are all impossible. Any one of
-them observed kills the candidate as specified. -/
+/-- At positive scale height, width, baseline per-step escape fraction,
+source, outside mass, impedances and wavenumber, and with unequal impedances,
+gravity arrival requires starting at target. The per-step escape fraction,
+reported mass, and absolute reflection each lie strictly below their
+baselines. Positive impedance jump gives positive reflection, and the
+equilibrium column strictly exceeds its zero-width value. -/
 theorem falsification_kill_criteria
     {H sigma e0 s M z1 z2 k y0 : Rat} (hH : 0 < H)
     (hs : 0 < sigma) (he0 : 0 < e0) (hsrc : 0 < s)
     (hM : 0 < M) (h1 : 0 < z1) (h2 : 0 < z2)
-    (hk : 0 < k) (hne : z1 ≠ z2) {t : Nat} (ht : 0 < t) :
+    (hk : 0 < k) (hne : z1 ≠ z2) {t : Nat} :
     (evolveY H sigma y0 t = yStar H sigma
         → y0 = yStar H sigma)
       ∧ escapeFrac H sigma e0 < e0
@@ -115,7 +104,7 @@ theorem falsification_kill_criteria
       ∧ (z1 < z2 → 0 < lightBounce z1 z2 k sigma)
       ∧ s / e0 < columnStar H sigma e0 s := by
   refine ⟨fun h =>
-      (evolveY_eq_target_iff hH hs ht).mp h,
+      (evolveY_eq_target_iff hH hs).mp h,
     (escapeFrac_lt_iff hH (by grind) he0).mpr hs,
     (massIn_lt_iff hH (by grind) hM).mpr hs,
     lightBounce_abs_lt_sharp h1 h2 hk hs hne,

@@ -9,6 +9,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.GravityHesitanceAtmosphere
 public import LeanPool.GravityHesitanceAtmosphere.Attainment
 public import LeanPool.GravityHesitanceAtmosphere.Basic
+public import LeanPool.GravityHesitanceAtmosphere.Coupled
 public import LeanPool.GravityHesitanceAtmosphere.Evolution
 public import LeanPool.GravityHesitanceAtmosphere.Falsification
 public import LeanPool.GravityHesitanceAtmosphere.Regimes

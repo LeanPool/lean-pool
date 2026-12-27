@@ -3,17 +3,19 @@
 version: "v0.4"
 
 project:
-  name: "Gravitational hesitance atmosphere: mass difference, retention evolution, and light-bounce identification of sigma"
+  name: "Atmospheric retention with transient gravity and optical recovery"
   description: >-
-    Exact rational candidate formalization. Declared scale
-    height H and hesitance width sigma; no added numbers.
-    Effective gravity relaxation, atmosphere retention and
-    equilibrium column scaled by 1+sigma/H, mass difference
-    sigma/H, light bounce as BounceInterface rEff at load
-    k*sigma identifying sigma, two-wavenumber identification,
-    cross-channel consistency, and non-recovery from
-    baseline scale height, Jeans parameter, and squared escape
-    speed at fixed inputs.
+    Exact rational candidate model with column escape driven
+    by the current gravity fraction. Lower initial gravity can
+    strictly retain more column throughout the transient. One
+    calibrated light bounce and successive mass and column
+    readings recover width, outside mass, baseline per-step
+    escape fraction, and source at distinct gravity–column
+    products. The equilibrium-fraction specialization retains
+    fixed-rate column results and optical comparisons. At fixed
+    inputs, baseline scale height, Jeans parameter, and squared
+    escape speed are independent of width. At known positive
+    height the equilibrium gravity fraction recovers width.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -25,9 +27,9 @@ sources:
     type: "software"
     relationship: "adapts"
     note: >-
-      Apache-2.0 Lean formalization. The pool revision states the
-      obstruction on the baseline observable tuple and clarifies the
-      conditions for the optical and atmospheric conclusions.
+      Apache-2.0 Lean formalization. The pool extends the original
+      fixed-coefficient model by using the transient gravity fraction
+      for column escape and proves a joint inverse from observations.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -68,12 +70,41 @@ status:
     a physical boundary realizes this hesitance dynamics
     remains open. The baseline scale height, Jeans parameter,
     and squared escape speed are independent of sigma at fixed
-    inputs. Mass difference and light bounce identify sigma under
-    their stated nondegeneracy conditions.
+    inputs. The equilibrium gravity fraction identifies sigma at known
+    positive height. The optical and transient joint inverses give
+    their own distinct conditions in the Lean statements.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.coupled_column_strict_order"
+      file: "LeanPool/GravityHesitanceAtmosphere/Coupled.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.coupled_joint_inverse"
+      file: "LeanPool/GravityHesitanceAtmosphere/Coupled.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.coupled_evolve_preserves_nonnegative"
+      file: "LeanPool/GravityHesitanceAtmosphere/Coupled.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.coupled_equal_exposure_ambiguity"
+      file: "LeanPool/GravityHesitanceAtmosphere/Coupled.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.coupled_equilibrium_gravity_specialization"
+      file: "LeanPool/GravityHesitanceAtmosphere/Coupled.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.sigma_of_lightBounce"
+      file: "LeanPool/GravityHesitanceAtmosphere/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.sigma_eq_of_yStar"
+      file: "LeanPool/GravityHesitanceAtmosphere/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.GravityHesitanceAtmosphere.scale_height_jeans_escape_relations"
       file: "LeanPool/GravityHesitanceAtmosphere/Basic.lean"
       sorry_count: 0
