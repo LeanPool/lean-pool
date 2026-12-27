@@ -49,13 +49,14 @@ sources:
       The shift and scattering update are stipulated independently.
   - title: "BounceInterface"
     authors: ["Joseph Bolle"]
-    id: "https://github.com/LeanPool/lean-pool/blob/16535624e5a367b17ad7c9af7dd459028123bde0/LeanPool/BounceInterface/Interface.lean"
+    id: "https://github.com/LeanPool/lean-pool/tree/c3b854b650bec2483ae0636f910387cc20a8a0ad/LeanPool/BounceInterface"
     type: "software"
-    relationship: "adapts"
+    relationship: "other"
     note: >-
-      Uses the normalized matching, zero-reflection, and energy partition
-      theorems for one-sided incidence. The new theorems concern the
-      two-sided shift/scatter evolution and its attained packets and energy balance.
+      Imports the one-sided reflection and transmission coefficients and their
+      sign, bound, energy-fraction, and impedance-ratio facts. The two-sided
+      shift/scatter evolution proves matching and energy balance for attained
+      states, and its energy balance specializes to one-sided flux.
 
 classification:
   msc2020: ["35L05", "82B20"]

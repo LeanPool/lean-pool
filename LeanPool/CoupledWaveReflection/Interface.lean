@@ -374,8 +374,8 @@ theorem interface_continuity_unique :
     interface_pressure_after_step h s, interface_velocity_after_step hL hR s⟩
 
 /-- Main: reflection and transmission coefficients derived
-from the matching law, as ratios of attained outgoing to incident amplitudes,
--/
+from the matching law. For nonzero one-sided incidence they are
+the ratios of attained outgoing to incident amplitude. -/
 theorem reflection_transmission_derived :
     ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (a d : Rat), outL zL zR a 0 = reflCoeff zL zR * a

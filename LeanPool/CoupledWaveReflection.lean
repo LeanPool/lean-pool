@@ -49,10 +49,11 @@ impedances `zL`, `zR`. Sites carry right-going and left-going
 characteristic amplitudes, pressure `p = r + l`, `Z * v = r - l`.
 The explicit coupled step shifts bulk amplitudes one site in their
 direction of travel and produces interface outgoing amplitudes as
-the unique pair matching pressure and velocity. The one-sided
-coefficients are BounceInterface's `reflect` and `transmit`,
-imported and aliased in Basic, and are proved equal to the outgoing
-amplitudes attained by the evolution: a steady stream is a fixed
+the unique pair matching pressure and velocity for the incoming
+amplitudes before the step and the outgoing amplitudes after it.
+For incidence from one side, the outgoing amplitudes are the
+incident amplitude times BounceInterface's imported reflection
+and transmission coefficients. A steady stream is a fixed
 point, and an incident packet iterated through the interface becomes
 exactly the reflected and transmitted packets. Sign, bound, and
 energy-fraction facts are BounceInterface results applied to those
