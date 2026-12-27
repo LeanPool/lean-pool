@@ -1,6 +1,5 @@
 /-
-Copyright (c) 2026 Joe Bolle. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -13,44 +12,46 @@ public import LeanPool.InterfaceWidthEvolution.Falsification
 public import LeanPool.InterfaceWidthEvolution.Regimes
 
 /-!
-# A scalar interface filter: energy balance, spike response, periodic modes, and width identification
+# InterfaceWidthEvolution
 
-Source: url:https://github.com/malahydeal/lean-pool/tree/d1b3f33f587202cc044913599e61b1f7fde03761/LeanPool/InterfaceWidthEvolution
-Authors: Joe Bolle, Kai
-Status: verified
-Main declarations: `LeanPool.InterfaceWidthEvolution.evolution_linear_contraction`,
-  `LeanPool.InterfaceWidthEvolution.causality_and_bounds`,
-  `LeanPool.InterfaceWidthEvolution.energy_balance_storage_dissipation`,
-  `LeanPool.InterfaceWidthEvolution.sharp_coefficients_derived`,
-  `LeanPool.InterfaceWidthEvolution.peak_reflection_attenuation`,
-  `LeanPool.InterfaceWidthEvolution.train_amplitude_sum_preserved`,
-  `LeanPool.InterfaceWidthEvolution.reflected_energy_attenuation`,
-  `LeanPool.InterfaceWidthEvolution.steady_mode_attained`,
-  `LeanPool.InterfaceWidthEvolution.oscillatory_mode_attenuated`,
-  `LeanPool.InterfaceWidthEvolution.sign_and_range_regimes`,
-  `LeanPool.InterfaceWidthEvolution.sharp_limit_recovery`,
-  `LeanPool.InterfaceWidthEvolution.wide_interface_limit`,
-  `LeanPool.InterfaceWidthEvolution.identifiability_kw`,
-  `LeanPool.InterfaceWidthEvolution.falsification_kill_criteria`,
-  `LeanPool.InterfaceWidthEvolution.capstone_interface_width_evolution`
-Tags: mathematical-physics, wave-equation, interface, falsification
-MSC: 35L05, 82B20
--/
+Original Lean formalization by Joe Bolle with Kai, Apache-2.0.
+Candidate model only. Claims only what Lean proves.
 
-/-! ## Model and scope
+A finite-width interface layer with dimensionless width
+`q = k * w` carries one internal amplitude, updated each
+step by the width-weighted average of its previous value
+and the incident amplitude; reflected and transmitted
+outputs are the sharp matching coefficients times the new
+internal amplitude. Iterating that specified step attains
+peak reflection attenuated by `1 / (1 + q)`, a reflected
+train whose amplitude sum is the full sharp amplitude and
+whose energy is attenuated by `1 / (1 + 2 * q)`, an
+unattenuated steady mode attained at a quantitative rate,
+and an alternating mode attenuated by `1 / (1 + 2 * q)`.
+Energy bookkeeping is exact, with stored layer energy and
+a declared dissipation term. The sharp law is recovered
+quantitatively as `q` tends to zero, reflection vanishes
+quantitatively as `q` grows, and `q` is identified exactly
+by the attained peak ratio while `k` and `w` separately
+are not.
 
-The declared rational input `q = k * w` sets the retention `q / (1 + q)`
-of a scalar filter. BounceInterface supplies the sharp coefficients that convert
-the updated state into reflected and transmitted amplitudes. The exact energy
-balance includes the change in layer storage and a nonnegative dissipation term.
-
-A zero-state spike produces the geometric train and the quantitative
-small- and large-`q` peak bounds. An equilibrium constant stream retains
-the sharp output for every width. The initialized alternating orbit
-has amplitude factor `1 / (1 + 2 * q)`. Width identification uses the
-zero-state spike and a known nonzero sharp reference amplitude.
-
-CoupledWaveReflection studies related two-sided sharp dynamics. The present
-results concern the scalar filter. Physical realization by a graded interface
-remains open.
+Reuse map: the sharp matching pair
+(`BounceInterface.reflect`/`transmit`, `matching_unique`)
+and the static attenuation filter (`BounceInterface.atten`,
+`rEff`) are imported from BounceInterface and identified
+with this project's coefficients by bridge theorems in
+`Basic`; duplicated sign, range, flux-partition, and
+filter lemmas delegate there. The headline is new proved
+evolution attainment: iterating the layer step produces
+the attenuated train, preserved sum, attenuated energy,
+and steady/alternating modes that the static filter only
+postulates. ColdFrontMeasured/ColdFrontEvolution share
+the `1 / (1 + t)` shape and CoupledWaveReflection treats
+sharp coupled evolution; both are referenced only, not
+imported. No stack, cold-front box, or C19 sector claim. Background:
+Joseph Bolle, Zenodo DOI 10.5281/zenodo.24525538, CC BY
+4.0, distinct from this Apache-2.0 source. C19 foundation
+is Greg D. Partin's construction, credited distinctly; not
+a coauthor, no C19 result used. Physical realization of
+the layer dynamics remains open.
 -/
