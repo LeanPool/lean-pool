@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Planet Y warp candidate: reproduction enclosures, classifier non-robustness, degradation index, hiding states"
+  description: >-
+    Declared-input rational formalization of the Planet Y warp candidate:
+    reproduction enclosures against Siraj, Chyba and Tremaine (2025), tilt-
+    chart geometry, significance threshold arithmetic, independent-
+    classifier non-robustness, proposed degradation index bounds,
+    monotonicity, ordering and non-identifiability, hiding-state
+    characterization conditional on search completeness, and falsification
+    criteria. Candidate only; warp not robust; no discovery claim.
+  authors: ["Joseph Bolle", "Kai"]
+  responsible_maintainers: ["Joseph Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.25661461"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Candidate-model record: reproduction, independent SBDynT-like
+      classification, and degradation index of 2026-12-26. Declared paper
+      inputs (warp 2.74 sigma, invariable plane, Table 1 sample, preferred
+      perturber window) are cited to Siraj, Chyba and Tremaine (2025),
+      Measuring the Mean Plane of the Distant Kuiper Belt, arXiv:2508.14156,
+      MNRAS 543, L27-L33, doi:10.1093/mnrasl/slaf091; that paper is a cited
+      input source only and no text, table, or code of it is reproduced.
+      Catalog inputs are from the JPL Small-Body Database query API fetched
+      2026-12-26. No C19 context is used, so no C19 credit arises; the wider
+      programme's C19 lattice context is Greg D. Partin's work and is
+      distinct.
+
+classification:
+  msc2020: ["85A04", "62F03"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate only; no
+    discovery claim; warp not robust. Declared numbers are rounded inputs
+    from the 2026-12-26 record and the cited paper, used only inside
+    explicit enclosures, orderings, and threshold comparisons. No warp,
+    significance, classification, albedo, magnitude, or planet is derived.
+    The degradation index is a proposed model with unmeasured components.
+    Hiding and exclusion statements are conditional on search completeness
+    at stated limits and distances. Naming preference is conditional on a
+    future discovery by others; no rights are claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.PlanetYWarp.warp_reproduction_enclosure"
+      file: "LeanPool/PlanetYWarp/WarpGeometry.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarp.warp_geometry_bounds"
+      file: "LeanPool/PlanetYWarp/WarpGeometry.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarp.significance_below_evidence"
+      file: "LeanPool/PlanetYWarp/Significance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarp.significance_scaling_projection"
+      file: "LeanPool/PlanetYWarp/Significance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarp.classifier_not_robust"
+      file: "LeanPool/PlanetYWarp/Classifier.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarp.classifier_direction_mismatch"
+      file: "LeanPool/PlanetYWarp/Classifier.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarp.degradation_weights_bounds"
+      file: "LeanPool/PlanetYWarp/Degradation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarp.degradation_monotonicity"
+      file: "LeanPool/PlanetYWarp/Degradation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarp.degradation_scenario_ordering"
+      file: "LeanPool/PlanetYWarp/Degradation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarp.degradation_nonidentifiability"
+      file: "LeanPool/PlanetYWarp/Degradation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarp.hiding_earth_bright_mercury_dark"
+      file: "LeanPool/PlanetYWarp/Hiding.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarp.hiding_distance_thresholds"
+      file: "LeanPool/PlanetYWarp/Hiding.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarp.falsification_criteria"
+      file: "LeanPool/PlanetYWarp/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarp.planet_y_capstone_fence"
+      file: "LeanPool/PlanetYWarp/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joseph Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joseph Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    Angles are carried in a rational tilt chart; no
+    trigonometric or logarithmic function is evaluated. The
+    degradation albedo term (a clipped logarithm in the model)
+    enters as an abstract unit-interval component with a
+    declared rational enclosure per scenario, and its
+    antitonicity in albedo is a declared law where used. The
+    spherical separation law, square-root sample-scaling law,
+    robustness criterion, significance bars, and revival/kill
+    criteria are declared conventions or hypotheses, stated
+    where used. Declared significances, magnitudes, and index
+    values are rounded record inputs checked inside
+    enclosures, not recomputed. The independent classifier is
+    SBDynT-like, not official SBDynT; that mismatch is a
+    stated fence, not hidden.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate main declarations with exact
+    binders and hypotheses. Submission differs only in proof
+    terms. Pool-toolchain and linter checks remain for the pool
+    checkout.
