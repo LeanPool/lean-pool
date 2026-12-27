@@ -1,0 +1,197 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Orbital decay interface: width slows decay, lifetime rises, quartic exact"
+  description: >-
+    Exact rational candidate formalization. Declared quartic,
+    decay coefficient, scale, width sigma, target lifetime,
+    interval bounds, targets, and tolerance; no added numbers.
+    Known relations: the fourth power of semimajor axis decays
+    linearly under gravitational-wave emission, carried as a
+    declared quartic with a declared sharp decay coefficient
+    absorbing known constants, and coalescence lifetime is quartic
+    over decay rate. Candidate decay rate is softened by scale
+    over scale plus sigma, so rate falls below sharp, lifetime
+    rises above sharp, rate times lifetime is exactly the quartic,
+    lifetime thresholds in width are exact, interval readouts
+    force sharp bounds, a rate readout recovers sigma while a
+    single rate cannot split coefficient, scale, and width, with
+    linear quartic decay and accumulated gap closed forms, finite
+    coalescence crossing, exact-arrival characterization, driven
+    attainment, obstructions, and kill criteria.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "Gravitational radiation and the motion of two point masses; binary pulsar orbital decay record"
+    authors: ["P. C. Peters", "R. A. Hulse", "J. H. Taylor"]
+    id: "Peters 1964; Hulse and Taylor 1975"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Cited for the qualitative binary orbital-decay record
+      and the known linear quartic decay relation only; no
+      measured value is used anywhere in the formalization,
+      and no DOI is asserted because the verification search
+      failed during this build.
+
+classification:
+  msc2020: ["83C35", "85A15"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Quartic, decay coefficient, scale, width, target
+    lifetime, interval bounds, targets, scaling, and tolerance are
+    declared inputs; no values are assigned and no data is
+    invented. The only known relations used are linear decay of
+    the fourth power of semimajor axis and lifetime equals quartic
+    over decay rate. Whether a physical interface realizes the
+    width remains open; a single rate cannot split coefficient,
+    scale, and width and the two-coefficient ratio cannot return
+    width, all proved as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.OrbitalDecayInterface.softening_exact"
+      file: "LeanPool/OrbitalDecayInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.rate_lifetime_ordering"
+      file: "LeanPool/OrbitalDecayInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.lifetime_threshold_exact"
+      file: "LeanPool/OrbitalDecayInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.ratio_closure_exact"
+      file: "LeanPool/OrbitalDecayInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.width_identification"
+      file: "LeanPool/OrbitalDecayInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.rate_threshold"
+      file: "LeanPool/OrbitalDecayInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.accumulation_exact"
+      file: "LeanPool/OrbitalDecayInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.interval_rate_bounds"
+      file: "LeanPool/OrbitalDecayInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.interval_width_bounds"
+      file: "LeanPool/OrbitalDecayInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.interval_common_width"
+      file: "LeanPool/OrbitalDecayInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.evolution_closed_form"
+      file: "LeanPool/OrbitalDecayInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.deviation_accumulation"
+      file: "LeanPool/OrbitalDecayInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.tolerance_attainment"
+      file: "LeanPool/OrbitalDecayInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.finite_arrival_obstruction"
+      file: "LeanPool/OrbitalDecayInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.driven_attainment"
+      file: "LeanPool/OrbitalDecayInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.step_regimes"
+      file: "LeanPool/OrbitalDecayInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.width_scaling_regimes"
+      file: "LeanPool/OrbitalDecayInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.degeneracy_obstruction"
+      file: "LeanPool/OrbitalDecayInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.falsification_kill_criteria"
+      file: "LeanPool/OrbitalDecayInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.OrbitalDecayInterface.capstone_orbital_decay_interface"
+      file: "LeanPool/OrbitalDecayInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT,
+    orbital-decay record cited qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Exact rational arithmetic
+    throughout with no root or floating point; the decay
+    coefficient absorbs known constants and masses and is
+    declared, not assigned, and the quartic is carried as a
+    declared fourth power so no root is taken. The interface
+    width and its softened decay rate are the candidate model
+    being tested, not established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.OrbitalDecayInterface rather than a namespace.
+    Submission differs from Challenge only in proof terms and
+    underscore-prefixed hypothesis binder names. Imports lists
+    entry, core, and Submission, excluding Challenge, with the
+    canonical generated header. Branch
+    malahydeal/orbital-decay-interface.
