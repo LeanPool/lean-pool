@@ -3,14 +3,27 @@
 version: "v0.4"
 
 project:
-  name: "Scale identifiability: dimensionless ratios, replication, signed impedance bounce, three-front solve, missing-scale obstruction"
+  name: "Scale identifiability under unit changes, replication, and affine loads"
   description: >-
-    Original exact rational formalization by Joseph Bolle with Kai (AI assistant) of scale identifiability and its obstruction: ratio-determined dimensionless observables, replication mass-radius-girth laws with conditional carbon anchor, impedance-ratio bounce with k*w attenuation and declared cold-front boxes, three-front identifiability, anchor circularity fence, and trap-mode readout bounds.
+    Exact rational formalization by Joseph Bolle with Kai (AI assistant)
+    of scale identifiability and its obstruction, extended with the
+    criterion for invariant monomials under independent unit changes.
+    Applications cover ratio observables, replication laws, illustrative
+    impedance intervals, affine loads, the fixed anchor and normalized
+    mode readouts.
   authors: ["Joseph Bolle"]
   responsible_maintainers: ["Joseph Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: "On Physically Similar Systems; Illustrations of the Use of Dimensional Equations"
+    authors: ["Edgar Buckingham"]
+    id: "https://doi.org/10.1103/PhysRev.4.345"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Dimensional-analysis background for the dimension matrix criterion
+      on positive rational monomials.
   - title: "The Scale Bridge Problem in the Superfluid Bubble Universe: From Lattice Mass to Physical Mass"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24612245"
@@ -104,6 +117,10 @@ status:
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
+    - declaration: "LeanPool.ScaleBridge.unitMonomial_invariant_iff"
+      file: "LeanPool/ScaleBridge/UnitMonomials.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.ScaleBridge.homogeneous_zero_determined_by_ratio"
       file: "LeanPool/ScaleBridge/Dimensionless.lean"
       sorry_count: 0
@@ -182,6 +199,10 @@ automation:
       tool_setup: >-
         Kai (AI assistant) assisted Joseph Bolle with the original
         Lean formalization, audit, and LeanPool port.
+    - method: "agent"
+      tool_setup: >-
+        The Lean Pool review response added the unit-monomial
+        criterion and its mass, density, and length example.
   notes: >-
     Mixed provenance. Joseph Bolle is responsible for the submission.
 

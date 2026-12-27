@@ -13,3 +13,4 @@ public import LeanPool.ScaleBridge.Impedance
 public import LeanPool.ScaleBridge.Replication
 public import LeanPool.ScaleBridge.Submission
 public import LeanPool.ScaleBridge.ThreeFront
+public import LeanPool.ScaleBridge.UnitMonomials

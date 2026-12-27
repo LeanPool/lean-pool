@@ -13,10 +13,21 @@ public import LeanPool.ScaleBridge.Dimensionless
 public import LeanPool.ScaleBridge.Impedance
 public import LeanPool.ScaleBridge.Replication
 public import LeanPool.ScaleBridge.ThreeFront
+public import LeanPool.ScaleBridge.UnitMonomials
+
+/-! # Scale identifiability exercises -/
 
 challenge_pair
 
 open LeanPool.ScaleBridge
+
+public theorem unitMonomial_invariant_iff :
+    ∀ {Quantity Unit : Type} [Fintype Quantity] [Fintype Unit]
+    (dimension : Unit → Quantity → ℤ) (exponent : Quantity → ℤ),
+    (∀ (scale : Unit → PositiveRat) (x : Quantity → PositiveRat),
+      unitMonomial exponent (rescaleUnits dimension scale x) = unitMonomial exponent x) ↔
+      ∀ j, unitDegree dimension exponent j = 0
+    := sorry
 
 public theorem homogeneous_zero_determined_by_ratio :
     ∀ {f : Rat → Rat → Rat} (_hf : Homogeneous 0 f) {x y : Rat} (_hy : y ≠ 0),

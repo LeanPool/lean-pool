@@ -1,11 +1,13 @@
 slug: scale-bridge
 
-title: "Scale identifiability: dimensionless ratios, replication, signed impedance bounce, three-front solve, and the missing-scale obstruction"
+title: "Scale identifiability under unit changes, replication, and affine loads"
 
 summary: >-
   Exact rational scale-identifiability theory for a candidate
-  scale bridge. On pairs with a nonzero second coordinate, ratios
-  determine degree-zero observables. A scale-invariant observable
+  scale bridge. For independent positive rational changes of base
+  units, the invariant monomials are exactly the integer exponent
+  vectors in the dimension matrix kernel. On pairs with a nonzero
+  second coordinate, ratios determine degree-zero observables. A scale-invariant observable
   has no decoder that recovers every input across all nonzero
   scalings. Replication scales girth, area,
   volume, mass, and atom count by the first, second, and third powers
@@ -67,9 +69,11 @@ provenance_evidence: >-
   the Lean formalization, audit, and LeanPool port. Joseph Bolle is
   the responsible author. The CC BY 4.0 Zenodo PDF at
   doi:10.5281/zenodo.24612245 is background only and is not the
-  licensed Lean source.
+  licensed Lean source. The review response added the unit-monomial
+  criterion and its mass, density, and length example.
 
 main_declarations:
+  - LeanPool.ScaleBridge.unitMonomial_invariant_iff
   - LeanPool.ScaleBridge.homogeneous_zero_determined_by_ratio
   - LeanPool.ScaleBridge.dimensionless_cannot_recover_scale
   - LeanPool.ScaleBridge.density_invariant_iff
@@ -89,6 +93,12 @@ main_declarations:
   - LeanPool.ScaleBridge.scale_missing_obstruction
 
 main_results:
+  - declaration: LeanPool.ScaleBridge.unitMonomial_invariant_iff
+    informal: >-
+      Over positive rationals, an integer-exponent monomial is invariant
+      under every independent rescaling of the base units exactly when
+      its exponent vector is in the kernel of the dimension matrix. The
+      mass divided by density and cubed length is a two-base-unit example.
   - declaration: LeanPool.ScaleBridge.homogeneous_zero_determined_by_ratio
     informal: >-
       On pairs with a nonzero second coordinate, a degree-zero homogeneous observable is determined by their ratio (the rational two-coordinate projective chart).

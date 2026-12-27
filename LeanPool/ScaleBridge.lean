@@ -11,14 +11,16 @@ public import LeanPool.ScaleBridge.Dimensionless
 public import LeanPool.ScaleBridge.Impedance
 public import LeanPool.ScaleBridge.Replication
 public import LeanPool.ScaleBridge.ThreeFront
+public import LeanPool.ScaleBridge.UnitMonomials
 
 /-!
-# Scale identifiability: dimensionless ratios, replication, signed impedance bounce, three-front solve, and the missing-scale obstruction
+# Scale identifiability under unit changes, replication, and affine loads
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/10fa81d0614dc3f2bfdfffe7b57282820d1a8c0d/LeanPool/ScaleBridge
 Authors: Joseph Bolle
 Status: verified
-Main declarations: `LeanPool.ScaleBridge.homogeneous_zero_determined_by_ratio`,
+Main declarations: `LeanPool.ScaleBridge.unitMonomial_invariant_iff`,
+  `LeanPool.ScaleBridge.homogeneous_zero_determined_by_ratio`,
   `LeanPool.ScaleBridge.dimensionless_cannot_recover_scale`,
   `LeanPool.ScaleBridge.density_invariant_iff`, `LeanPool.ScaleBridge.replication_doubling`,
   `LeanPool.ScaleBridge.carbon_anchor_conditional`, `LeanPool.ScaleBridge.mass_per_girth_cube`,
@@ -43,6 +45,9 @@ Candidate model only. Claims only what Lean proves.
 Degree-zero observables on pairs with nonzero second
 coordinate are determined by ratios. Scale-invariant readouts
 cannot uniformly recover the original quantity across scales.
+With several independently rescaled units, a monomial is
+invariant exactly when its exponent vector is in the kernel
+of the dimension matrix.
 replication determines girth from mass only after density
 and shape are declared; signed impedance bounce `rSharp`
 sees only an impedance ratio; `k*w` sees only width over
