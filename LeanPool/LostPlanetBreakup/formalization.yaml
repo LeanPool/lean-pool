@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Lost planet breakup: distance stabilizes, hesitance width threshold, shedding and fragment cascade"
+  description: >-
+    Exact rational candidate formalization. Declared inputs
+    only; no added numbers and no invented data. Solar
+    gravity, tide, and flux fall with distance while
+    self-gravity and escape contain no distance, so
+    distance alone stabilizes and lack of the sun's
+    gravity cannot break the body. Breakup is a gravity
+    hesitance width crossing the exact threshold
+    H*(g-s)/s against declared internal stress. Push-out,
+    width drift, intact-mass shedding, and fragment
+    cascade evolutions are specified with closed forms,
+    conservation, attainment, and finite-arrival
+    obstruction. Inward-rising flux and tide carry the
+    comet-channel sign opposite to far-loss breakup.
+    Margin identifies width exactly; readout cannot
+    identify distance. Whether any comet or meteor is a
+    dead planet fragment is not claimed.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+
+classification:
+  msc2020: ["85A05", "70F15"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Candidate model only. All physical quantities are
+    declared inputs; no values are assigned, no Planet Y
+    number is used, and no data is invented. The literal
+    far-from-the-sun breakup reading is obstructed by
+    sign: distance alone stabilizes. The surviving
+    candidate is hesitance width crossing threshold.
+    Physical realization remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.LostPlanetBreakup.known_distance_relations"
+      file: "LeanPool/LostPlanetBreakup/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.distance_alone_stabilizes"
+      file: "LeanPool/LostPlanetBreakup/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.hesitance_breakup_threshold"
+      file: "LeanPool/LostPlanetBreakup/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.push_out_evolution"
+      file: "LeanPool/LostPlanetBreakup/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.sigma_drift_evolution"
+      file: "LeanPool/LostPlanetBreakup/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.intact_mass_shedding_evolution"
+      file: "LeanPool/LostPlanetBreakup/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.fragment_cascade_conservation"
+      file: "LeanPool/LostPlanetBreakup/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.breakup_attainment"
+      file: "LeanPool/LostPlanetBreakup/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.driven_attainment"
+      file: "LeanPool/LostPlanetBreakup/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.retention_comparison"
+      file: "LeanPool/LostPlanetBreakup/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.comet_channel_sign_distinction"
+      file: "LeanPool/LostPlanetBreakup/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.distance_identifiability_obstruction"
+      file: "LeanPool/LostPlanetBreakup/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.sigma_identification_from_margin"
+      file: "LeanPool/LostPlanetBreakup/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.falsification_kill_criteria"
+      file: "LeanPool/LostPlanetBreakup/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.capstone_lost_planet_breakup"
+      file: "LeanPool/LostPlanetBreakup/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Known relations are
+    solar gravity, solar tide across the body, solar flux,
+    self-gravity, and escape speed squared, with only
+    their own structural factors. Internal stress lumps
+    rotation, pressure, and cohesion as one declared
+    input. Hesitance scaling of effective self-gravity,
+    push-out, drift, retention shedding, and two-way
+    fragment splitting are the specified candidate
+    dynamics being tested, not established physics. Exact
+    rational arithmetic; no square root.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.LostPlanetBreakup rather than a namespace.
+    Submission differs from Challenge only in proof terms.
+    Imports lists entry, core, and Submission, excluding
+    Challenge. Branch malahydeal/lost-planet-breakup.
