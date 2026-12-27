@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -19,8 +20,8 @@ the candidate pressure balances exactly when spring
 force equals pressure, cannot balance at or beyond
 the rest gap, and the net-force slope across two
 gaps is governed exactly by a positive Casimir
-stiffness: pull-in exactly when stiffness exceeds
-the spring. Greg D. Partin's C19 foundation is
+secant stiffness compared with the spring stiffness.
+The real equilibrium threshold is handled in `Spring`. Greg D. Partin's C19 foundation is
 credited distinctly in the card and formalization;
 Partin is not a coauthor and no C19 result is used.
 Background: Joseph Bolle, Zenodo DOI
@@ -56,10 +57,10 @@ theorem deviation_one_sign {target gain x : Rat}
       grind⟩
 
 /-- Main: exact gain regimes for the one-step
-deviation: zero freezes, unit kills, stable shrinks
-strictly, above one flips sign, two negates with
-magnitude preserved, outside the stable band grows
-strictly. -/
+deviation: gain zero leaves it fixed, gain one reaches the target, and
+gains strictly between zero and two reduce its magnitude. At gain two the
+deviation is negated. Outside the closed interval from zero to two its
+magnitude grows. -/
 theorem gain_regimes
     {target gain x : Rat} (hx : x ≠ target) :
     (gain = 0 → relaxIter target gain x 1 = x)
@@ -224,13 +225,9 @@ theorem netForce_slope {c D k d1 d2 sigma : Rat}
     grind
   grind
 
-/-- Main: spring balance and pull-in. Balance iff
-spring force equals pressure; no balance at or
-beyond the rest gap; positive net force forces gap
-below rest; stiffness positive and the net-force
-change across two gaps is exactly stiffness minus
-spring times gap change, so the slope sign is
-exactly the pull-in comparison. -/
+/-- A spring balances when force equals pressure, so any positive balanced
+gap lies below the rest gap. The net-force difference between two gaps equals
+their separation times the Casimir secant stiffness minus the spring stiffness. -/
 theorem spring_balance_pullin
     {c D k d d1 d2 sigma : Rat}
     (hc : 0 < c) (hk : 0 < k) (hd : 0 < d)

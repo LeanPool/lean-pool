@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -75,12 +76,10 @@ theorem single_gap_obstruction :
       grind
     grind
 
-/-- Main: exact kill criteria. Suppression at or
-above one at positive width, root readout at or
-above the sharp ratio, third-gap inconsistency,
-stable-gain sign flip, and balance at or beyond the
-rest gap are each impossible; any one observed
-kills the candidate with no refit. -/
+/-- The stated physical hypotheses exclude suppression at or above one,
+a root readout at or above the sharp ratio, disagreement of recovered widths
+for consistent data, and balance at or beyond the rest gap. A gain below one
+keeps an initial value above its target after the first step. -/
 theorem falsification_kill_criteria
     {c D k d d1 d2 d3 sigma q12 q13 target gain x : Rat}
     (hc : 0 < c) (hk : 0 < k) (hd : 0 < d)

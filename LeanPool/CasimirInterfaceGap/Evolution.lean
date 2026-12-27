@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -7,13 +8,13 @@ module
 
 public import LeanPool.CasimirInterfaceGap.Basic
 
-/-! # Casimir interface gap: coupled relaxation evolution
+/-! # Casimir interface gap: independent gap and width relaxation
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: targets, gains, initial gap and
 width are declared inputs. The specified dynamics
-relax the bare gap and the interface width toward
-declared targets at declared gains; the effective
+relax the bare gap and the interface width independently
+toward declared targets at declared gains; the effective
 gap deviation is the sum of the two deviations and
 the pressure at every step is the declared
 coefficient over the fourth power of the closed-form
@@ -158,17 +159,16 @@ theorem deviationSum_closed (target gain x : Rat)
     rw [ih, relaxIter_deviation, geomSum_succ]
     grind
 
-/-- Gap after `n` coupled steps: relaxation of the
-bare gap toward its declared target. -/
+/-- Bare gap after `n` steps of its own relaxation toward the declared target. -/
 @[expose] def gapIter (D g d : Rat) (n : Nat) : Rat :=
   relaxIter D g d n
 
-/-- Width after `n` coupled steps. -/
+/-- Width after `n` steps of its own relaxation. -/
 @[expose] def widthIter (S h sigma : Rat) (n : Nat) :
     Rat :=
   relaxIter S h sigma n
 
-/-- Pressure after `n` coupled steps. -/
+/-- Pressure evaluated at the gap and width after `n` steps. -/
 @[expose] def pressureIter (k D g d S h sigma : Rat)
     (n : Nat) : Rat :=
   pressure k (gapIter D g d n) (widthIter S h sigma n)
@@ -233,8 +233,8 @@ theorem effIter_equal_gains_step (D g d S sigma : Rat)
     powR_succ]
   grind
 
-/-- Main: coupled evolution closed forms. Gap, width,
-effective gap, and pressure at every step are exact;
+/-- Closed forms for the independent gap and width updates and for the
+resulting effective gap and pressure;
 at equal gains the effective deviation multiplies by
 exactly one minus the gain each step. -/
 theorem evolution_closed_form

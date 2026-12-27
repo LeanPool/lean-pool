@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -13,36 +14,18 @@ declared input variable or falls out of the known
 Casimir relation and the specified dynamics. No
 values are assigned and no data is invented.
 
-Known relation, stated plainly: two uncharged
-conducting plates attract, and the attractive
-pressure falls as the inverse fourth power of the
-plate separation. In declared units the pressure is
-a declared coefficient `k` over the fourth power of
-the gap; `k` absorbs every constant of the known
-relation, so no constant is assigned here. The
-known qualitative record this candidate addresses
-is that the attraction is measured and follows the
-inverse-fourth-power falloff (Casimir 1948;
-Lamoreaux 1997, cited qualitatively only in the
-card and formalization, no measured value used
-anywhere).
+[Casimir's 1948 calculation](https://web.mit.edu/kardar/www/research/seminars/Casimir/Casimir1948.pdf)
+gives attraction with an inverse-fourth-power pressure magnitude for ideal parallel
+conducting plates. The declared coefficient `k` absorbs the physical constants.
+[Lamoreaux's 1997 sphere–plate experiment](https://doi.org/10.1103/PhysRevLett.78.5)
+provides qualitative background for the attraction.
 
-Joe's candidate: density is the sector and sigma is
-the interface width, so the gap the boundary force
-sees is not the bare separation `d` but the
-effective gap `d + sigma`. The pressure is then
-`k / (d + sigma)^4`: strictly suppressed against
-the sharp-boundary pressure, the suppression
-exactly the fourth power of `d / (d + sigma)`, and
-the pressure ratio across two gaps softened toward
-one against the sharp ratio. A root readout across
-two gaps identifies sigma exactly, a third gap
-must satisfy an exact consistency condition or the
-candidate dies with no refit, and the work bounds
-between gaps are exact. Whether any physical
-interface realizes the width remains open;
-identification, evolution, attainment, balance,
-obstructions, and kill criteria are what is proved.
+The candidate model uses the effective gap `d + sigma` in the pressure
+law. With positive separation and width this lowers the pressure and
+softens the ratio between two gaps. A root readout at two positive gaps
+identifies the width when the ratio exceeds one and the recovered width
+is nonnegative. Three positive gaps with nonunit ratios fit a common
+physical width exactly when the recovered widths agree and are nonnegative.
 
 Greg D. Partin's C19 foundation is credited
 distinctly in the card and formalization; Partin is
@@ -794,10 +777,8 @@ theorem rootReadout_recovered {d1 d2 q : Rat}
   rw [recoveredSigma_spec hq]
   grind
 
-/-- Main: a root readout across two distinct gaps
-identifies the width exactly and uniquely; the
-recovered width reproduces the readout and every
-width reproducing it equals the recovered width. -/
+/-- At two positive gaps, a root ratio greater than one with nonnegative
+recovered width identifies a unique nonnegative width. -/
 theorem two_gap_identification
     {d1 d2 q : Rat} (hd1 : 0 < d1) (_hd2 : 0 < d2)
     (hq : 1 < q) (hpos : 0 ≤ recoveredSigma d1 d2 q) :
@@ -840,9 +821,8 @@ theorem recoveredSigma_rootReadout {d1 d2 sigma : Rat}
   have hmul := Rat.div_mul_cancel (a := d2 + sigma) he10
   grind
 
-/-- Main: root readouts at three gaps are consistent
-with a single width iff an exact cross condition
-holds; mismatch falsifies with no refit. -/
+/-- At three positive gaps and nonunit root ratios, a common physical width
+exists exactly when the recovered widths agree and are nonnegative. -/
 theorem three_gap_consistency
     {d1 d2 d3 q12 q13 : Rat} (hd1 : 0 < d1)
     (_hd2 : 0 < d2) (_hd3 : 0 < d3)
