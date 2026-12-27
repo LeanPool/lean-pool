@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -8,7 +9,7 @@ module
 public import LeanPool.PreparedEnvelopeGap.Basic
 
 /-!
-# Prepared envelope gap: no rational threshold point
+# Prepared lower-bound gap: no rational threshold point
 
 Candidate only. Claims only what is proved below.
 Lean core only, no Mathlib.
@@ -20,14 +21,16 @@ or `1`, and `19^8` is `1` mod `16`, so an integer solution
 of `3 * a^4 = 19^8 * b^4` forces both `a` and `b` even;
 infinite descent then excludes every solution with
 `b ≠ 0`. Hence no rational density sits exactly at
-threshold, and the envelope gap at any rational point is
-quantitatively positive at the level of the threshold
-equation: a nonzero integer difference is at least `1`.
+threshold, and the residual in the quartic threshold
+equation at any rational point is quantitatively
+positive: a nonzero integer difference is at least `1`.
+That residual bound is not an energy gap.
 
 This resolves the rational-attainment question left open
 by the coexistence characterization: the common-tangent
-densities are not rational, so no finite rational profile
-attains the envelope exactly.
+densities are not rational. The stated affine line in
+`Basic` is a strict lower bound only, not the envelope,
+and no optimal bound is claimed.
 
 C19 input is Greg D. Partin's published action, credited
 distinctly; he is not a coauthor and no C19Core theorem is

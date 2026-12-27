@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -8,7 +9,7 @@ module
 public import LeanPool.PreparedEnvelopeGap.Arithmetic
 
 /-!
-# Prepared envelope gap: quantitative gap and integer optimum
+# Prepared lower-bound gap: quantitative gap and integer minimizers
 
 Candidate only. Claims only what is proved below.
 Lean core only, no Mathlib.
@@ -18,10 +19,13 @@ Non-attainment is quantitative: a rational displacement
 `1 / b^4`, so approximating the coexistence density in
 the threshold equation forces the denominator to grow.
 Among integer displacements the tilted profile is
-minimized exactly at `274`, giving the explicit integer
-pair `87` and `635` with envelope deficit below `1 / 6`
-per site and exact profile value. No integer pair does
-better, and no rational pair attains the envelope at all.
+minimized exactly at `±274`, giving the explicit integer
+pair `87` and `635` with deficit to the stated strict
+lower-bound line below `1 / 6` per site and exact profile
+value. These are minimizers of the tilted (uncoupled)
+site profile only; no optimum at nonzero coupling is
+claimed here. The `1 / b^4` bound is the residual in the
+quartic threshold equation, not an energy gap.
 
 C19 input is Greg D. Partin's published action, credited
 distinctly; he is not a coauthor and no C19Core theorem is
@@ -225,14 +229,14 @@ theorem rational_threshold_gap (a : Int) (b : Nat)
     div_pos_gap (by grind) hpos4
   grind
 
-/-- Integer displacement optimum: among integer
+/-- Integer tilted minimizers, core estimate: among integer
 displacements the tilted profile is minimized exactly at
-`274` (and its reflection), strictly above at every other
+`±274`, strictly above at every other
 integer. The profile decreases while the symmetric form
 stays below `19^8` and increases once it exceeds it; the
 integer window `273^2` to `275^2` straddles the threshold
 form exactly. -/
-theorem integer_displacement_optimum (d : Int) :
+theorem integer_tilted_minimizers_core (d : Int) :
     tiltProfile (274 ^ 2) ≤ tiltProfile ((d : Rat) ^ 2)
     ∧ (d ≠ 274 → d ≠ -274 →
         tiltProfile (274 ^ 2)
@@ -350,21 +354,52 @@ theorem integer_displacement_optimum (d : Int) :
       (274 ^ 2) ((d : Rat) ^ 2)).2.2 hgt (by grind) hform
     refine ⟨by grind, fun _ _ => hinc⟩
 
+/-- Integer tilted minimizers: `±274` are exactly the
+integer minimizers of the tilted site profile. The profile
+at every integer displacement is at least the value at
+`274`, with equality exactly for displacement `274` or
+`-274`, and strict inequality at every other integer.
+This is the uncoupled tilted profile only; it does not
+identify an optimum at nonzero coupling. -/
+theorem integer_tilted_minimizers (d : Int) :
+    tiltProfile (274 ^ 2) ≤ tiltProfile ((d : Rat) ^ 2)
+    ∧ (tiltProfile ((d : Rat) ^ 2) = tiltProfile (274 ^ 2)
+        ↔ d = 274 ∨ d = -274)
+    ∧ (d ≠ 274 → d ≠ -274 →
+        tiltProfile (274 ^ 2)
+          < tiltProfile ((d : Rat) ^ 2)) := by
+  have hcore := integer_tilted_minimizers_core d
+  refine ⟨hcore.1, ?_, hcore.2⟩
+  constructor
+  · intro heq
+    by_cases h1 : d = 274
+    · exact Or.inl h1
+    · by_cases h2 : d = -274
+      · exact Or.inr h2
+      · have hlt := hcore.2 h1 h2
+        grind
+  · intro hd
+    cases hd with
+    | inl h => rw [h]; grind
+    | inr h => rw [h]; grind
+
 /-- Integer pair deficit: at densities `87` and `635`,
-displacement `274` each way, the envelope deficit per
-site is exactly `5367808951 / 33967126082`, below `1 / 6`,
-and the pair deficit is below `1 / 3`. This is the best
-integer pair, by the displacement optimum. -/
+displacement `274` each way, the deficit to the stated
+strict lower-bound line per site is exactly
+`5367808951 / 33967126082`, below `1 / 6`, and the pair
+deficit is below `1 / 3`. The displacements are the integer
+tilted-profile minimizers `±274`; the line is not optimal
+and no coupled optimum is claimed. -/
 theorem integer_pair_deficit (S0 : Rat) :
-    compF S0 87 - envelopeLine S0 87
+    compF S0 87 - lowerBoundLine S0 87
       = 5367808951 / 33967126082
-    ∧ compF S0 635 - envelopeLine S0 635
+    ∧ compF S0 635 - lowerBoundLine S0 635
       = 5367808951 / 33967126082
-    ∧ compF S0 87 - envelopeLine S0 87 < 1 / 6
-    ∧ (compF S0 87 - envelopeLine S0 87)
-        + (compF S0 635 - envelopeLine S0 635) < 1 / 3 := by
-  have h87 := (envelope_line_deficit S0 87).1
-  have h635 := (envelope_line_deficit S0 635).1
+    ∧ compF S0 87 - lowerBoundLine S0 87 < 1 / 6
+    ∧ (compF S0 87 - lowerBoundLine S0 87)
+        + (compF S0 635 - lowerBoundLine S0 635) < 1 / 3 := by
+  have h87 := (lower_bound_line_deficit S0 87).1
+  have h635 := (lower_bound_line_deficit S0 635).1
   simp [deficitProfile] at h87 h635
   refine ⟨by grind, by grind, by grind, by grind⟩
 

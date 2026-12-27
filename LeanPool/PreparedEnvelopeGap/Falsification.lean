@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -8,7 +9,7 @@ module
 public import LeanPool.PreparedEnvelopeGap.Chain
 
 /-!
-# Prepared envelope gap: falsification and capstone
+# Prepared lower-bound gap: falsification and capstone
 
 Candidate only. Claims only what is proved below.
 Lean core only, no Mathlib.
@@ -20,10 +21,14 @@ density window `(86, 87)` rational points lie on both
 sides of the threshold equation and never on it, so the
 window contains the irrational coexistence density but
 no rational contact point. Denominator-bounded
-approximation is limited exactly by `1 / b^4`. A finite
-rational chain at mean `361` attaining the envelope line
-would kill the strictness claim; site deficits are
-positive everywhere, so none does.
+approximation in the quartic threshold equation is
+limited exactly by `1 / b^4` residual. A finite rational
+chain at mean `361` attaining the stated strict
+lower-bound line, or that line raised by
+`61202 / (4 * 19^8)` per site, would kill the strictness
+claim; site deficits exceed the raise everywhere, so
+none does. The line is not the envelope and no optimal
+bound is claimed.
 
 C19 input is Greg D. Partin's published action, credited
 distinctly; he is not a coauthor and no C19Core theorem is
@@ -100,16 +105,23 @@ theorem denominator_approximation_limit (a : Int)
         = (b : Rat) ^ 4 := by grind
     grind
 
-/-- Capstone: the envelope of the compensated C19 site
-energy is not attained rationally, quantitatively. No
-rational threshold density exists; rational displacement
-with denominator `b` misses by at least `1 / b^4`; the
-integer optimum is displacement `274` with pair deficit
-below `1 / 6` per site; every finite rational chain at
-mean `361` and nonnegative coupling lies strictly above
-the envelope line; the integer pair beats uniformity
-exactly below coupling `11347157265 / 67934252164`. -/
-theorem capstone_prepared_envelope_gap (S0 : Rat) :
+/-- Capstone, a conjunction of separate facts: no rational
+threshold density exists; a rational displacement with
+denominator `b` misses the quartic threshold equation by
+residual at least `1 / b^4`; `±274` are exactly the
+integer minimizers of the tilted uncoupled profile, with
+pair deficit to the stated strict lower-bound line below
+`1 / 6` per site; that line raised by
+`61202 / (4 * 19^8)` still lies strictly below the site
+energy, so it is not the envelope and no optimal bound is
+claimed; every finite rational chain at mean `361` and
+nonnegative coupling lies strictly above the raised line;
+and the coupled pair at arbitrary displacement beats
+uniformity exactly below `kappaCrit 361 d`, with the
+`87`, `635` specialization below coupling
+`11347157265 / 67934252164`. No optimum at nonzero
+coupling is claimed. -/
+theorem capstone_prepared_lower_bound_gap (S0 : Rat) :
     (∀ y : Rat, 3 * (y - 361) ^ 4 ≠ 19 ^ 8)
     ∧ (∀ a : Int, ∀ b : Nat, b ≠ 0 →
         1 / (b : Rat) ^ 4
@@ -117,23 +129,39 @@ theorem capstone_prepared_envelope_gap (S0 : Rat) :
             (3 * ((a : Rat) / (b : Rat)) ^ 4 - 19 ^ 8))
     ∧ (∀ d : Int,
         tiltProfile (274 ^ 2)
-          ≤ tiltProfile ((d : Rat) ^ 2))
-    ∧ compF S0 87 - envelopeLine S0 87 < 1 / 6
+          ≤ tiltProfile ((d : Rat) ^ 2)
+        ∧ (tiltProfile ((d : Rat) ^ 2)
+              = tiltProfile (274 ^ 2)
+            ↔ d = 274 ∨ d = -274))
+    ∧ compF S0 87 - lowerBoundLine S0 87 < 1 / 6
+    ∧ (∀ y : Rat,
+        lowerBoundLine S0 y + 61202 / (4 * 19 ^ 8)
+          < compF S0 y)
     ∧ (∀ xs : List Rat, xs ≠ [] →
         stabDevSum 361 xs = 0 →
         ∀ kappa : Rat, 0 ≤ kappa →
-          (xs.length : Rat) * envelopeLine S0 361
+          (xs.length : Rat)
+              * (lowerBoundLine S0 361
+                + 61202 / (4 * 19 ^ 8))
             < stabChainEnergy S0 kappa xs)
+    ∧ (∀ kappa d : Rat, d ≠ 0 →
+        (stabChainEnergy S0 kappa [361 + d, 361 - d]
+            < stabChainEnergy S0 kappa [361, 361]
+          ↔ kappa < kappaCrit 361 d))
     ∧ (∀ kappa : Rat,
         stabChainEnergy S0 kappa [87, 635]
           < stabChainEnergy S0 kappa [361, 361]
           ↔ kappa < 11347157265 / 67934252164) := by
   refine ⟨fun y => (no_rational_threshold y).1,
     fun a b hb => (rational_threshold_gap a b hb).1,
-    fun d => (integer_displacement_optimum d).1,
+    fun d => ⟨(integer_tilted_minimizers d).1,
+      (integer_tilted_minimizers d).2.1⟩,
     (integer_pair_deficit S0).2.2.1,
+    fun y => (lower_bound_line_strict S0 y).2.2.1,
     fun xs hne hmean kappa hkappa =>
-      (chain_strict_above_envelope S0 kappa xs hne
-        hmean hkappa).1,
+      (chain_strict_above_lower_bound S0 kappa xs hne
+        hmean hkappa).2.1,
+    fun kappa d hd =>
+      (coupled_pair_displacement_threshold S0 kappa d).2.2.1 hd,
     fun kappa =>
-      (integer_pair_chain_threshold S0 kappa).2.1⟩
+      (coupled_pair_displacement_threshold S0 kappa 274).2.2.2.2.2.2.1⟩
