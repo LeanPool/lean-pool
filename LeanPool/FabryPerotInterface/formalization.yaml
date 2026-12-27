@@ -1,0 +1,195 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Fabry-Perot interface: peak pinned, trough rises"
+  description: >-
+    Exact rational formalization of a candidate interface width
+    softening the Fabry-Perot coefficient of finesse. No added
+    numbers: sharp coefficient, scale, width, phase load, targets,
+    interval bounds, ramp starts and steps, scaling, and tolerance
+    are declared inputs; the only known relation used is the Airy
+    transmission, one over one plus coefficient times squared sine
+    of half the phase difference, with peak exactly one, trough one
+    over one plus coefficient, and half maximum exactly where
+    coefficient times squared sine equals one, with the Fabry-Perot
+    record cited qualitatively only, no measured value used, and no
+    DOI asserted. The candidate effective coefficient is sharp
+    coefficient times scale over scale plus width, so width cannot
+    touch the peak: resonance stays exactly one at every width while
+    the trough rises, contrast falls, and the half-maximum crossing
+    dies exactly past the critical width scale times coefficient
+    minus one. Interval readouts force sharp attainable bounds after
+    intersecting with the feasible range, ramps cross in finite
+    steps with bounded phase attainment characterized including
+    jump-over, every tolerance is attained, exact finite arrival is
+    obstructed, and exact kill criteria are proved. C19 foundation
+    is Greg D. Partin's construction, credited distinctly, not a
+    coauthor, no C19 result used. Candidate model only; physical
+    realization remains open.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this Apache-2.0
+      Lean source by Joe Bolle with Kai. Context only; no main-
+      paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor, no C19
+      result is used.
+  - title: "Fabry-Perot record"
+    authors: []
+    id: "Fabry-Perot record"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Cited for the qualitative Fabry-Perot record and the known
+      Airy transmission relation only; no measured value is used
+      anywhere in the formalization and no DOI is asserted for
+      this record.
+
+classification:
+  msc2020: ["78A45", "35Q60"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Sharp coefficient, scale, width, phase load,
+    targets, interval bounds, ramp starts and steps, scaling, and
+    tolerance are declared inputs; no values are assigned and no
+    data is invented. The only known relation used is the Airy
+    transmission. Whether a physical interface realizes the softened
+    coefficient remains open; no single readout across systems
+    returns width, proved as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.FabryPerotInterface.airy_profile_exact"
+      file: "LeanPool/FabryPerotInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.peak_trough_regime_exact"
+      file: "LeanPool/FabryPerotInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.width_raises_trough"
+      file: "LeanPool/FabryPerotInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.cross_readout_consistency"
+      file: "LeanPool/FabryPerotInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.width_identification"
+      file: "LeanPool/FabryPerotInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.monotonicity_exact"
+      file: "LeanPool/FabryPerotInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.interval_readout_bounds"
+      file: "LeanPool/FabryPerotInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.interval_width_bounds"
+      file: "LeanPool/FabryPerotInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.interval_common_width"
+      file: "LeanPool/FabryPerotInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.width_ramp_evolution"
+      file: "LeanPool/FabryPerotInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.phase_ramp_evolution"
+      file: "LeanPool/FabryPerotInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.accumulation_exact"
+      file: "LeanPool/FabryPerotInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.tolerance_attainment"
+      file: "LeanPool/FabryPerotInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.finite_arrival_obstruction"
+      file: "LeanPool/FabryPerotInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.driven_attainment"
+      file: "LeanPool/FabryPerotInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.width_regimes"
+      file: "LeanPool/FabryPerotInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.scaling_regimes"
+      file: "LeanPool/FabryPerotInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.degeneracy_obstruction"
+      file: "LeanPool/FabryPerotInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.falsification_kill_criteria"
+      file: "LeanPool/FabryPerotInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.FabryPerotInterface.capstone_fabry_perot_interface"
+      file: "LeanPool/FabryPerotInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the submission.
+    Licenses distinct: this source Apache-2.0, Zenodo background CC
+    BY 4.0, C19 foundation MIT, Fabry-Perot record cited
+    qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added numbers and
+    no invented data. Exact rational arithmetic throughout, no root
+    and no floating point. The softened coefficient is the candidate
+    model being tested, not established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi types
+    with exact binders, under open LeanPool.FabryPerotInterface
+    rather than a namespace. Submission differs from Challenge only
+    in proof terms. Imports lists entry, core, and Submission,
+    excluding Challenge, with the canonical generated header. Branch
+    malahydeal/fabry-perot-interface.
