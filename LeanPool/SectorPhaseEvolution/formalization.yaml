@@ -3,16 +3,20 @@
 version: "v0.4"
 
 project:
-  name: "Sector phase evolution: iterated mean coupling, prepared-state attainment, sharp stability band, and falsification thresholds"
+  name: "Finite-sector mean coupling, critical attainment, and the sharp variance band"
   description: >-
-    Exact rational evolution and attainment theory for a specified finite
-    sector system under an iterated mean-coupling step: mean preservation,
-    explicit evolved densities and variance, uniform and prepared critical
-    attainment characterisations, unique one-step preparation coupling,
-    driven attainment by explicit deposit, non-uniqueness of attainment,
-    prepared stability exactly inside the sharp band [0,2], strict
-    contraction, phase-sign and overshoot regimes, split witness, and
-    falsification no-go thresholds.
+    A declared finite family of rational densities evolves by moving each coordinate
+    a fixed fraction toward the common mean. At two sectors, the update and all
+    iterates project to the shared PreparedStability relaxation. For every count
+    at least two, squared-deviation sum never increases for all states exactly
+    when the coupling lies in [0, 2]. Necessity already holds among states of
+    critical mean, using two split coordinates and all other coordinates at the
+    centre. With at most one sector the squared-deviation sum vanishes for every
+    state. A uniform constant drive can attain the critical mean at any coupling
+    in a prescribed positive number of steps. Unit coupling also uniformly
+    prepares the driven state. The sign and overshoot results assume critical
+    initial mean, with the overshoot and amplification clauses starting above
+    critical and applying for one step.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -20,57 +24,49 @@ project:
 sources:
   - title: "Sector phase evolution (original formalization)"
     authors: ["Joe Bolle", "Kai"]
-    id: "https://github.com/malahydeal/lean-pool/tree/malahydeal/sector-phase-evolution"
-    type: "original-proof"
-    relationship: "other"
-    license: "Apache-2.0"
-    note: >-
-      Original Lean code by Joe Bolle and Kai, submitted with Joe Bolle's
-      permission under Apache-2.0. Joe directed the research and model
-      choice; Kai produced the Lean formalization.
-  - title: "Main paper (background)"
-    authors: ["Joe Bolle"]
-    id: "https://doi.org/10.5281/zenodo.24525538"
-    type: "paper"
-    relationship: "background"
-    license: "CC BY 4.0"
-    note: >-
-      Distinct CC BY 4.0 background record. It is not the Apache-2.0 code
-      license, and the evolution/attainment layer here is original to this
-      formalization.
-  - title: "C19Core"
-    authors: ["Greg D. Partin"]
-    id: "https://github.com/gpartin/C19Core"
-    type: "formalization"
-    relationship: "background"
-    license: "MIT"
-    note: >-
-      Greg D. Partin's MIT-licensed C19 lattice foundation, credited as
-      background only. Partin is not a coauthor; no C19Core code is
-      imported or copied and no C19 result is used.
+    id: https://github.com/malahydeal/lean-pool/tree/e6c369ec20a1735ee9fb2e2dc121eda9293fa312/LeanPool/SectorPhaseEvolution
+    type: software
+    relationship: adapts
+    license: Apache-2.0
+    note: The contributor pins the original Lean transfer and attributes the formalization to Kai.
+  - title: "The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular Black Holes, and the Dark Sector"
+    authors: [Joseph Bolle]
+    id: 10.5281/zenodo.24525538
+    type: article
+    relationship: background
+    license: CC BY 4.0
+  - title: PreparedStability two-sector rational relaxation
+    authors: [Joe Bolle, Kai]
+    id: https://github.com/LeanPool/lean-pool/blob/83a11a70ac94b58ca029cf3ab9129a10e7f895a7/LeanPool/PreparedStability/Dynamics.lean
+    type: software
+    relationship: adapts
+    license: Apache-2.0
+    location: Dynamics.lean, declarations relaxStep and relaxIter.
+    note: The finite-sector iteration is proved to restrict to this shared update at two sectors.
+  - title: C19Core
+    authors: [Greg D. Partin]
+    id: https://github.com/gpartin/C19Core
+    type: software
+    relationship: background
+    license: MIT
+    note: Background lattice development. The rational mean-coupling dynamics are stipulated.
 
 related_formalizations:
-  - id: "https://github.com/gpartin/C19Core"
-    relationship: "other"
-    note: "MIT-licensed C19Core by Greg D. Partin; background credit only."
+  - id: https://github.com/LeanPool/lean-pool/blob/83a11a70ac94b58ca029cf3ab9129a10e7f895a7/LeanPool/PreparedStability/Dynamics.lean
+    relationship: builds-on
+    note: The two-sector projection reuses the landed PreparedStability relaxation iterator.
 
 classification:
   msc2020: ["70F99", "37N99"]
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate model
-    only: sector count, coupling, and critical density are declared
-    inputs, not derived constants. The mean-coupling step is the
-    dynamics; exact uniformity is not claimed to arrive gradually in
-    finite time except where characterised. No continuum limit,
-    dispersion relation, mode spectrum, reflection coefficient, or
-    physical observation is claimed. Overlap: SectorReadout is readout
-    identifiability; PreparedStability is compensated-potential
-    stability; CriticalDensity is compensation-boundary feasibility;
-    PulseEvolution is harmonic-chain recoil attainment. This project is
-    the iterated sector evolution and prepared attainment layer and
-    re-proves none of their mains.
+    Sector count, coupling and critical density are declared inputs.
+    Variance means the unnormalized sum of squared deviations.
+    The sharp band's necessity holds for any count of at least two,
+    even within the critical-mean states. The zero- and one-sector
+    cases have zero variance. The constant drive attains the critical
+    mean at any coupling and attains uniform preparation at unit coupling.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -135,6 +131,22 @@ status:
       file: "LeanPool/SectorPhaseEvolution/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: LeanPool.SectorPhaseEvolution.evolve_two_eq_relaxIter
+      file: LeanPool/SectorPhaseEvolution/FiniteFamily.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.SectorPhaseEvolution.variance_split_of_two_le
+      file: LeanPool/SectorPhaseEvolution/FiniteFamily.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.SectorPhaseEvolution.critical_mean_variance_band_iff
+      file: LeanPool/SectorPhaseEvolution/FiniteFamily.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.SectorPhaseEvolution.variance_band_all_counts
+      file: LeanPool/SectorPhaseEvolution/FiniteFamily.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
 
 automation:
   methods:
@@ -146,7 +158,8 @@ automation:
     - method: "agent"
       tool_setup: >-
         Kai, an AI system, produced the Lean formalization, audit, and
-        LeanPool port under Joe Bolle's direction.
+        LeanPool port under Joe Bolle's direction. Codex proved the
+        finite-family extensions and the shared-update comparison.
   notes: >-
     Provenance is AI, not mix: human direction plus AI Lean
     formalization. Original code by Joe Bolle and Kai is Apache-2.0 with
@@ -157,21 +170,10 @@ fidelity:
   divergences: >-
     All physical inputs are declared model assumptions. Sectors are
     Nat-indexed with a finite declared cutoff for total, mean, and
-    variance; arithmetic is exact over Rat with no Mathlib and no
-    floating point. The evolution is the discrete mean-coupling step,
-    not a continuum-time flow, and attainment statements are about
-    evolved states of this specified model only. Variance is the
-    unnormalized sum of squared deviations, as stated.
+    variance. Arithmetic is exact over the rationals. The attainment
+    statements concern the discrete mean-coupling evolution. Variance is
+    the unnormalized sum of squared deviations.
 
 review:
-  status: "agent-reviewed"
-  notes: >-
-    Entry module LeanPool.SectorPhaseEvolution publicly imports the
-    result modules. Challenge and Submission use open
-    LeanPool.SectorPhaseEvolution with explicit forall telescopes,
-    import the core modules directly, and are byte-identical except
-    proof terms: Challenge sorry per main, Submission a single
-    identifier per main. The Imports aggregate lists the entry, core
-    modules, and Submission, excluding Challenge. Local mirror build
-    on Lean v4.36.0 with warningAsError; real LeanPoolLinters and
-    mk_all were not run locally and are not claimed.
+  status: agent-reviewed
+  notes: The exercise pair restates the registered declarations with checked Lean proofs.

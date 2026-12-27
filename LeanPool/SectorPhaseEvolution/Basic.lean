@@ -46,13 +46,17 @@ declared sectors.
 of sectors, the mean-coupling fraction applied at each
 step, and the critical density of the prepared phase. -/
 structure SectorParams where
+  /-- Number of sector coordinates included in the sums. -/
   sectors : Nat
+  /-- Fraction of the mean-to-coordinate gap applied in one step. -/
   coupling : Rat
+  /-- Target density for uniform preparation. -/
   critical : Rat
 
 /-- A state of the sector system: an exact rational
 density at every Nat-indexed sector. -/
 structure SectorState where
+  /-- Densities indexed by sector, with the cutoff supplied by the parameters. -/
   x : Nat → Rat
 
 /-- Sum of `f` over sectors `0 .. n - 1`, by recursion
@@ -150,7 +154,7 @@ Attainment and Stability modules. -/
 
 /-- Two-sector split state around a centre `c`: sector
 `0` at `c + d`, sector `1` at `c - d`, every other
-sector at `c`. With two declared sectors its mean is
+sector at `c`. For at least two declared sectors its mean is
 exactly `c` and its variance is exactly `2 * d * d`; it
 is the explicit witness behind the stability band, the
 non-uniqueness of attainment, and the falsification

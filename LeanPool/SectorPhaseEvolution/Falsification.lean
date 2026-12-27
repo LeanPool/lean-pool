@@ -6,29 +6,27 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.SectorPhaseEvolution.Stability
+public import LeanPool.SectorPhaseEvolution.FiniteFamily
 
 /-!
-# Sector phase evolution: falsification
+# Exact exclusion conditions for the specified model
 
-Candidate model only. Claims only what Lean proves.
-
-The thresholds are exact within the model, so each one
-is a kill criterion with no fitted parameter to adjust:
-a wrong mean never attains the prepared state, variance
-never increases inside the stability band and strictly
-grows on the split witness outside it, no sector crosses
-the critical density at coupling in `[0, 1]`, and no
-split state becomes exactly uniform in finite time at
-any coupling other than `1`. A measured violation kills
-a stated assumption of the dynamics — the mean coupling,
-the declared coupling value, or the sector accounting —
-not a parameter fit, because there is none.
+A wrong initial mean obstructs undriven preparation. Variance never grows
+inside the coupling band and grows on the nontrivial two-sector split
+outside it. From critical initial mean, coupling in `[0, 1]` preserves the
+initial side of critical density. An initially nonuniform state cannot
+become uniform in finitely many steps at coupling other than `1`.
 -/
 
 namespace LeanPool.SectorPhaseEvolution
 
 public section
+
+private theorem geomPow_eq_powR (a : Rat) (t : Nat) :
+    PreparedStability.geomPow a t = powR a t := by
+  induction t with
+  | zero => rfl
+  | succ t ih => rw [PreparedStability.geomPow_succ, powR_succ, ih]
 
 /-- Main result: the two-sector split witness, computed
 exactly through the evolution. A split of amplitude `d`
@@ -50,19 +48,19 @@ theorem split_sector_witness {p : SectorParams}
     (PreparedOn p (evolve p (splitState p.critical d) t)
       ↔ powR (factor p) t = 0 ∨ d = 0) := by
   have hn0 : 0 < p.sectors := by omega
-  refine ⟨mean_split_two hn p.critical d, ?_, ?_, ?_,
+  have hpair := evolve_two_eq_relaxIter hn (splitState p.critical d) t
+  rw [splitState_zero, splitState_one] at hpair
+  have hmean : (p.critical + d + (p.critical - d)) / 2 = p.critical := by grind
+  have hsplit : (p.critical + d - (p.critical - d)) / 2 = d := by grind
+  have hpower : PreparedStability.geomPow (1 - p.coupling) t = powR (factor p) t :=
+    geomPow_eq_powR _ _
+  refine ⟨mean_split_of_two_le (by omega) p.critical d, ?_, ?_, ?_,
     split_prepared_attainment_iff hn d t⟩
-  · have hx := (explicit_sector_evolution hn0
-      (splitState p.critical d) t 0).1
-    rw [mean_split_two hn p.critical d, deviation_apply,
-      splitState_zero, mean_split_two hn p.critical d] at hx
-    rw [hx]; grind
-  · have hx := (explicit_sector_evolution hn0
-      (splitState p.critical d) t 1).1
-    rw [mean_split_two hn p.critical d, deviation_apply,
-      splitState_one, mean_split_two hn p.critical d] at hx
-    rw [hx]; grind
-  · rw [variance_evolve hn0, variance_split_two hn]
+  · simpa only [PreparedStability.relaxIter_fst, hmean, hsplit, hpower] using
+      congrArg Prod.fst hpair
+  · simpa only [PreparedStability.relaxIter_snd, hmean, hsplit, hpower] using
+      congrArg Prod.snd hpair
+  · rw [variance_evolve hn0, variance_split_of_two_le (by omega)]
 
 theorem variance_halving_threshold_iff {p : SectorParams}
     (hn : p.sectors = 2) :

@@ -9,21 +9,15 @@ module
 public import LeanPool.SectorPhaseEvolution.Attainment
 
 /-!
-# Sector phase evolution: prepared stability
+# Variance and critical-side behavior
 
-Candidate model only. Claims only what Lean proves.
-
-The prepared state is stable exactly inside a sharp
-coupling band. The sector variance is an exact Lyapunov
-quantity: one step rescales it by the square of
-`1 - coupling`, so it never increases for every state
-if and only if the coupling lies in `[0, 2]`, it strictly
-contracts at every interior coupling from every split
-state, and it strictly grows outside the band on an
-explicit split witness. Inside `[0, 1]` a sector never
-crosses the critical density; above `1` it overshoots
-to the opposite side in one step; below `0` its
-deviation is amplified on the same side.
+One step rescales the squared-deviation sum by the square of `1 - coupling`.
+In the band `[0, 2]` the sum never increases, and it strictly decreases in
+the interior on nonuniform states. The two-sector split witnesses growth
+outside the band. With critical initial mean, coupling in `[0, 1]` preserves
+the initial side of critical density. A sector initially above critical
+crosses below it in one step when coupling exceeds `1`, and moves farther
+above it in one step when coupling is negative.
 -/
 
 namespace LeanPool.SectorPhaseEvolution
