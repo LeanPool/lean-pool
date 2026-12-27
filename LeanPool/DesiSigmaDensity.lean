@@ -7,47 +7,35 @@ Authors: Joseph Bolle, Kai
 module
 
 public import LeanPool.DesiSigmaDensity.Basic
+public import LeanPool.DesiSigmaDensity.CoupledWidth
 public import LeanPool.DesiSigmaDensity.Evolution
 public import LeanPool.DesiSigmaDensity.Falsification
 public import LeanPool.DesiSigmaDensity.PhaseBeat
 public import LeanPool.DesiSigmaDensity.WidthSector
 
 /-!
-# DesiSigmaDensity: specified evolution meshing DESI timing,
-# candidate sigma width, and density sector
+# Exact moving-target width relaxation and a separate rational phase clock
 
-Original Lean formalization by Joseph Bolle with Kai (AI
-assistant), released under Apache-2.0 as in the file headers.
-Candidate model only. Claims only what Lean proves.
-
-The specified discrete evolution advances relative DESI phase by
-the declared rate `380/8757` cycles per Gyr, relaxes interface
-width a quarter of the way toward a density-dependent target
-built from the declared candidate width `719/1000`, and relaxes
-normalized density an eighth of the way toward critical density
-`1`. Declared inputs, none derived here: DESI fit periods
-`278/10` and `126/10` Gyr, amplitudes `381/10000` and
-`477/10000`, span `571/100` Gyr; scaled sigma candidates
-`4798/1000` and `1557/1000`; tangent ratio `12/361` and sector
-shares. Sigma is a candidate only: the dynamics are proved for
-every positive target alike, so they do not derive or select
-sigma. Attainment is characterized exactly: factor bounds,
-target bounds, and phase cycles are attained at stated corners
-and step counts, while the width target and critical density
-are never attained in finite time from any other start, and the
-density sector never crosses in finite time.
-
-Licenses kept distinct: Joseph Bolle's main paper,
-https://doi.org/10.5281/zenodo.24525538, is CC BY background
-only, not the licensed Lean source. C19 lattice context is
-Greg D. Partin's work under the MIT license, distinct from both
-the CC BY paper and this Apache-2.0 Lean source; no C19 code or
-result is copied or restated. DESI DR2 BAO measurements
-(arXiv:2503.14738, arXiv:2503.14739) are the data behind the
-stated timing inputs; no data are entered and this is not a
-DESI Collaboration fit.
-
-Entry point: `LeanPool.DesiSigmaDensity`, which publicly
-imports every implementation module, so all main declarations
-are reachable from the entry.
+Source: url:https://github.com/malahydeal/lean-pool/tree/d35062bedd16289789d765118d54aa8d2ed9de3b/LeanPool/DesiSigmaDensity
+Authors: Joseph Bolle
+Status: verified
+Main declarations: `LeanPool.DesiSigmaDensity.iterState_width_tracking_error`,
+  `LeanPool.DesiSigmaDensity.moving_target_hit_and_cross`,
+  `LeanPool.DesiSigmaDensity.declared_factor_bounds_attained`,
+  `LeanPool.DesiSigmaDensity.width_iterate_error_closed_form`,
+  `LeanPool.DesiSigmaDensity.density_iterate_error_closed_form`,
+  `LeanPool.DesiSigmaDensity.width_no_finite_attainment`,
+  `LeanPool.DesiSigmaDensity.trajectory_contraction_iterate`,
+  `LeanPool.DesiSigmaDensity.evolve_invariant_interval_attained`,
+  `LeanPool.DesiSigmaDensity.beat_phase_timing_mesh`,
+  `LeanPool.DesiSigmaDensity.phase_cycle_attainment`,
+  `LeanPool.DesiSigmaDensity.density_sector_no_finite_attainment`,
+  `LeanPool.DesiSigmaDensity.targetWidth_sector_bounds_attained`,
+  `LeanPool.DesiSigmaDensity.sector_share_bounds_attained`,
+  `LeanPool.DesiSigmaDensity.sigma_not_derived_fence`,
+  `LeanPool.DesiSigmaDensity.sigma_band_min_width`,
+  `LeanPool.DesiSigmaDensity.specified_evolution_falsification`,
+  `LeanPool.DesiSigmaDensity.desi_sigma_density_capstone`
+Tags: mathematical-physics, cosmology, dynamical-systems
+MSC: 85A40, 37N10
 -/

@@ -7,54 +7,18 @@ Authors: Joseph Bolle, Kai
 module
 
 /-!
-# DesiSigmaDensity: declared DESI timing, candidate sigma width,
-# and density sector inputs
+# Declared model inputs and rational helpers
 
-Candidate model only. Claims only what is proved here.
-
-This project meshes three declared inputs into one specified
-discrete evolution (see `Evolution`): DESI two-frequency timing
-(periods `278/10` and `126/10` Gyr, amplitudes `381/10000` and
-`477/10000`, eight-point lookback span `571/100` Gyr), a candidate
-interface width (`719/1000`, with scaled sigma candidates
-`4798/1000` and `1557/1000` in units of `10^-12`), and a normalized
-density sector (critical density `1`, tangent ratio `12/361`,
-sector shares `511/1000` and the small second sector). Every one
-of these numbers is a DECLARED input. The DESI values are stated
-fit outputs, not derived here and not a DESI Collaboration fit.
-Sigma is a candidate only: no theorem in this project derives
-sigma, and `sigma_not_derived_fence` proves the specified
-dynamics are satisfied by distinct positive sigma values alike,
-so the dynamics alone do not pick sigma. The width target is
-likewise declared, not derived from bubble dynamics.
-
-What is proved is what the specified evolution forces: exact
-phase and beat timing, contraction and closed-form error decay,
-invariant intervals with attained one-step bounds, finite-time
-non-attainment of the width target and of the critical density
-from either side, sector preservation, falsification bands, and
-the fences collected in the capstone. Sine values are abstract
-rationals in `[-1, 1]`; no trigonometry, DESI data, likelihood,
-or covariance is entered, and no fit is recomputed.
-
-Source roles and licenses, kept distinct. Joseph Bolle, main
-paper, https://doi.org/10.5281/zenodo.24525538, is a CC BY
-published paper cited for background only: the wider candidate
-model. It is not the licensed Lean source and is not formalized
-as a whole. The DESI Collaboration's DR2 BAO measurements
-(DR2 Results II, arXiv:2503.14738, Phys. Rev. D 112, 083515
-(2025); DR2 Results I, arXiv:2503.14739) are the data behind
-the stated timing inputs; no data are entered. C19 lattice
-context for the wider programme is Greg D. Partin's work,
-released under the MIT license; that license is distinct from
-both the CC BY paper and this Apache-2.0 Lean source, and no
-C19 code or result is copied or restated here: the tangent
-ratio and sector shares enter only as declared rational inputs.
-Original Lean by Joseph Bolle with Kai (AI assistant),
-Apache-2.0.
+The phase periods and amplitudes are Bolle's illustrative fit parameters
+from Appendix D.3.3, and the span uses the rounded endpoints from Appendix
+D.2.2. The readout takes independent rational sine inputs. The width scale,
+tangent coefficient, and sector shares are stipulated in the original
+Lean model. C19Core provides context for the stencil.
 -/
 
-namespace LeanPool.DesiSigmaDensity
+namespace LeanPool
+
+namespace DesiSigmaDensity
 
 public section
 
@@ -655,3 +619,9 @@ theorem band_width_ge {lo hi x y : Rat} (hx : InInterval lo hi x) (hy : InInterv
     absRat (x - y) ≤ hi - lo := by
   rw [absRat_le_iff]; obtain ⟨a, b⟩ := hx; obtain ⟨c, d⟩ := hy; constructor <;> grind
 
+
+end
+
+end DesiSigmaDensity
+
+end LeanPool

@@ -9,31 +9,20 @@ module
 public import LeanPool.DesiSigmaDensity.Basic
 
 /-!
-# Specified evolution: phase advance, width relaxation, density relaxation
+# Width and density relaxation and an independent phase clock
 
-The dynamics are SPECIFIED, not identities. One step advances the
-relative DESI phase by the declared phase rate, relaxes the
-interface width a quarter of the way toward the density-dependent
-target `targetWidth density`, and relaxes the normalized density
-an eighth of the way toward critical density `1`. The width
-target moves as the density moves: the three components are
-coupled through `targetWidth`.
+Density relaxes an eighth of the distance to one. Width relaxes a quarter
+of the distance to the target at the current density. The phase coordinate
+advances by a fixed increment and does not enter either relaxation.
 
-Proved here: the scalar width and density relaxations contract by
-exactly `3/4` and `7/8` per step, with closed-form iterate error
-`(3/4)^n` and `(7/8)^n` times the initial error; trajectories
-contract toward each other at the same rate; the target and the
-critical density are attained in finite time only if the start
-already equals them (attainment is characterized, not assumed);
-the sign of the error never flips, so there is no overshoot and
-no sector crossing in finite time; phase advances exactly
-linearly; and the coupled state keeps density in `[0, 2]` and
-width in `[0, 1]` forever, with one-step bounds attained at
-endpoint starts. Sigma and the width candidate enter only as the
-declared target scale: nothing here derives them.
+The scalar width results here hold for a fixed target. The coupled box
+invariance allows the target to move. The current-target tracking formula
+and its finite-step examples are in `CoupledWidth`.
 -/
 
-namespace LeanPool.DesiSigmaDensity
+namespace LeanPool
+
+namespace DesiSigmaDensity
 
 public section
 
@@ -54,7 +43,9 @@ structure State where
   density : Rat
 
 /-- The specified coupled evolution step. -/
-@[expose] def evolve (s : State) : State := ⟨phaseStep s.phase, widthStep (targetWidth s.density) s.width, densityStep criticalDensity s.density⟩
+@[expose] def evolve (s : State) : State :=
+  ⟨phaseStep s.phase, widthStep (targetWidth s.density) s.width,
+    densityStep criticalDensity s.density⟩
 
 /-- Iterates of a scalar step map. -/
 @[expose] def iterRat (f : Rat → Rat) : Nat → Rat → Rat
@@ -182,7 +173,7 @@ theorem phaseStep_gt (p : Rat) : p < phaseStep p := by
 theorem phaseStep_add (p q : Rat) : phaseStep (p + q) = phaseStep p + q := by
   unfold phaseStep; grind
 
-/-- MAIN: closed-form width error under the specified evolution. -/
+/-- MAIN: closed-form width error in the fixed-target subsystem. -/
 theorem width_iterate_error_closed_form (t w : Rat) (n : Nat) :
     iterRat (widthStep t) n w - t = powRat (3 / 4) n * (w - t) := by
   induction n with
@@ -200,7 +191,7 @@ theorem density_iterate_error_closed_form (c d : Rat) (n : Nat) :
     rw [iterRat_succ, densityStep_error, ih, powRat_succ]
     grind
 
-/-- MAIN: finite-time non-attainment and no crossing for width. -/
+/-- MAIN: finite-time non-attainment and no crossing for a fixed width target. -/
 theorem width_no_finite_attainment {t w : Rat} (h : w ≠ t) (n : Nat) :
     iterRat (widthStep t) n w ≠ t ∧
     (w < t → iterRat (widthStep t) n w < t) ∧
@@ -530,3 +521,9 @@ theorem density_iterate_ge_critical_of_ge {c d : Rat} (h : c ≤ d) (n : Nat) :
     c ≤ iterRat (densityStep c) n d := by
   exact (density_iterate_between_above h n).1
 
+
+end
+
+end DesiSigmaDensity
+
+end LeanPool

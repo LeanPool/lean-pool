@@ -9,16 +9,33 @@ module
 meta import LeanPoolLinters.Challenge
 
 public import LeanPool.DesiSigmaDensity.Basic
+public import LeanPool.DesiSigmaDensity.CoupledWidth
 public import LeanPool.DesiSigmaDensity.Evolution
 public import LeanPool.DesiSigmaDensity.Falsification
 public import LeanPool.DesiSigmaDensity.PhaseBeat
 public import LeanPool.DesiSigmaDensity.WidthSector
 
+/-! Exercises for the phase clock and the coupled width and density update. -/
+
 challenge_pair
 
 open LeanPool.DesiSigmaDensity
 
-theorem declared_factor_bounds_attained_challenge :
+public theorem iterState_width_tracking_error_challenge :
+    ∀ (s : State) (n : Nat),
+    widthTrackingError (iterState n s) =
+      powRat (3 / 4) n *
+        (widthTrackingError s - widthCand * tangentRatio * (s.density - criticalDensity)) +
+      powRat (7 / 8) n * (widthCand * tangentRatio * (s.density - criticalDensity)) :=
+  sorry
+
+public theorem moving_target_hit_and_cross_challenge :
+    (∃ s : State, s.density = 0 ∧ InInterval 0 1 s.width ∧
+      0 < widthTrackingError s ∧ widthTrackingError (evolve s) = 0) ∧
+      (∃ s : State, s.density = 0 ∧ InInterval 0 1 s.width ∧
+        0 < widthTrackingError s ∧ widthTrackingError (evolve s) < 0) := sorry
+
+public theorem declared_factor_bounds_attained_challenge :
     ∀ {s1 s2 : Rat} (_hs1 : absRat s1 ≤ 1) (_hs2 : absRat s2 ≤ 1),
       9142 / 10000 ≤ factor amp1 amp2 s1 s2 ∧
       factor amp1 amp2 s1 s2 ≤ 10858 / 10000 ∧
@@ -26,30 +43,30 @@ theorem declared_factor_bounds_attained_challenge :
       factor amp1 amp2 (-1) (-1) = 9142 / 10000
     := sorry
 
-theorem width_iterate_error_closed_form_challenge :
+public theorem width_iterate_error_closed_form_challenge :
     ∀ (t w : Rat) (n : Nat),
       iterRat (widthStep t) n w - t = powRat (3 / 4) n * (w - t)
     := sorry
 
-theorem density_iterate_error_closed_form_challenge :
+public theorem density_iterate_error_closed_form_challenge :
     ∀ (c d : Rat) (n : Nat),
       iterRat (densityStep c) n d - c = powRat (7 / 8) n * (d - c)
     := sorry
 
-theorem width_no_finite_attainment_challenge :
+public theorem width_no_finite_attainment_challenge :
     ∀ {t w : Rat} (_h : w ≠ t) (n : Nat),
       iterRat (widthStep t) n w ≠ t ∧
       (w < t → iterRat (widthStep t) n w < t) ∧
       (t < w → t < iterRat (widthStep t) n w)
     := sorry
 
-theorem trajectory_contraction_iterate_challenge :
+public theorem trajectory_contraction_iterate_challenge :
     ∀ (t w v : Rat) (n : Nat),
       absRat (iterRat (widthStep t) n w - iterRat (widthStep t) n v) =
       powRat (3 / 4) n * absRat (w - v)
     := sorry
 
-theorem evolve_invariant_interval_attained_challenge :
+public theorem evolve_invariant_interval_attained_challenge :
     ∀ {s : State} (_hd : InInterval 0 2 s.density)
       (_hw : InInterval 0 1 s.width) (n : Nat),
       InInterval 0 2 (iterState n s).density ∧
@@ -58,7 +75,7 @@ theorem evolve_invariant_interval_attained_challenge :
       widthStep (targetWidth 2) 1 = 3 / 4 + targetWidth 2 / 4
     := sorry
 
-theorem beat_phase_timing_mesh_challenge :
+public theorem beat_phase_timing_mesh_challenge :
     beatPeriod period1 period2 = 8757 / 380 ∧
       beatPeriod period1 period2 - 229 / 10 = 11 / 76 ∧
       phaseRateOf period1 period2 = 380 / 8757 ∧
@@ -66,20 +83,20 @@ theorem beat_phase_timing_mesh_challenge :
       dataSpan < period2 / 2 ∧ dataSpan < period1 / 4
     := sorry
 
-theorem phase_cycle_attainment_challenge :
+public theorem phase_cycle_attainment_challenge :
     ∀ (p : Rat),
       phaseAfter 8757 p = p + 380 ∧
       (∀ n : Nat, n ≤ 23 → phaseAfter n p < p + 1) ∧
       p + 1 ≤ phaseAfter 24 p
     := sorry
 
-theorem density_sector_no_finite_attainment_challenge :
+public theorem density_sector_no_finite_attainment_challenge :
     ∀ {d : Rat} (_h : d ≠ 1) (n : Nat),
       sectorOf (iterRat (densityStep criticalDensity) n d) = sectorOf d ∧
       iterRat (densityStep criticalDensity) n d ≠ criticalDensity
     := sorry
 
-theorem targetWidth_sector_bounds_attained_challenge :
+public theorem targetWidth_sector_bounds_attained_challenge :
     ∀ {d : Rat} (_h0 : 0 ≤ d) (_h2 : d ≤ 2),
       targetWidth 0 ≤ targetWidth d ∧ targetWidth d ≤ targetWidth 2 ∧
       targetWidth 0 = 719 / 1000 ∧
@@ -87,7 +104,7 @@ theorem targetWidth_sector_bounds_attained_challenge :
       targetWidth d ≤ 1
     := sorry
 
-theorem sector_share_bounds_attained_challenge :
+public theorem sector_share_bounds_attained_challenge :
     ∀ {x : Rat} (_h0 : 0 ≤ x) (_h2 : x ≤ 2),
       0 ≤ sectorShareA x ∧ sectorShareA x ≤ 511 / 500 ∧
       sectorShareA 2 = 511 / 500 ∧ sectorShareA 0 = 0 ∧
@@ -96,7 +113,7 @@ theorem sector_share_bounds_attained_challenge :
       sectorShareB 2 = 11 / 100000000
     := sorry
 
-theorem sigma_not_derived_fence_challenge :
+public theorem sigma_not_derived_fence_challenge :
     sigmaTangentScaled ≠ sigmaCandScaled ∧
       (∀ σ : Rat, 0 < σ → widthStep σ σ = σ ∧
         (∀ w : Rat, absRat (widthStep σ w - σ) = (3 / 4) * absRat (w - σ)) ∧
@@ -105,18 +122,18 @@ theorem sigma_not_derived_fence_challenge :
       widthStep sigmaTangentScaled sigmaTangentScaled = sigmaTangentScaled
     := sorry
 
-theorem sigma_band_min_width_challenge :
+public theorem sigma_band_min_width_challenge :
     ∀ {lo hi : Rat} (_h1 : InInterval lo hi sigmaCandScaled)
       (_h2 : InInterval lo hi sigmaTangentScaled),
       3241 / 1000 ≤ hi - lo
     := sorry
 
-theorem specified_evolution_falsification_challenge :
+public theorem specified_evolution_falsification_challenge :
     ∀ {t w y : Rat} (_h : w ≤ t) (_hy : y < w ∨ t < y),
       ∀ n : Nat, iterRat (widthStep t) n w ≠ y
     := sorry
 
-theorem desi_sigma_density_capstone_challenge :
+public theorem desi_sigma_density_capstone_challenge :
     beatPeriod period1 period2 - 229 / 10 = 11 / 76 ∧
       dataSpan < period2 / 2 ∧
       sigmaTangentScaled ≠ sigmaCandScaled ∧
