@@ -49,13 +49,8 @@ theorem crit_witness :
   unfold critHeat; grind
 
 theorem no_advance_nonpos {L q : Rat} (hL : 0 < L)
-    (hq : q ≤ 0) : stepWidth L q ≤ 0 := by
-  by_cases hq0 : q = 0
-  · rw [(stepWidth_eq_zero (ne_zero_of_pos hL)).mpr hq0]
-    grind
-  · have hneg : stepWidth L q < 0 :=
-      stepWidth_neg hL (by grind)
-    grind
+    (hq : q ≤ 0) : stepWidth L q ≤ 0 :=
+  div_nonpos_of_nonpos_of_nonneg hq hL.le
 
 theorem no_meltthrough_below_crit {L H s0 t : Rat}
     (hL : 0 < L) (h : t < critHeat L H s0) :
@@ -152,3 +147,7 @@ theorem capstone_stefan_front {L q H s0 : Rat}
     widthOfHeat_crit (ne_zero_of_pos hL),
     scale_step_joint (by grind) (ne_zero_of_pos hL),
     advance_witness.1⟩
+
+end
+
+end LeanPool.StefanFrontInterface

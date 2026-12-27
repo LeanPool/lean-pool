@@ -8,16 +8,12 @@ module
 
 public import LeanPool.StefanFrontInterface.Basic
 
-/-! # Stefan front: evolution under the balance
+/-!
+# Stefan front evolution
 
-The front position is defined by iterating the
-heat balance; the closed form, the pinned
-heat-width relation at every step, finite-step
-melt-through under positive heat, retreat under
-negative heat, and pinning under zero heat are
-theorems. Declared model dynamics, separate from
-physical interpretation. Candidate only, declared
-inputs only, no added numbers.
+The constant-input front has exact positions and accumulated heat. For a
+varying nonnegative schedule, the first crossing occurs at the first step
+whose accumulated heat reaches the critical threshold.
 -/
 
 namespace LeanPool.StefanFrontInterface
@@ -37,7 +33,7 @@ public section
 theorem frontAt_closed {L q s0 : Rat} (n : Nat) :
     frontAt L q s0 n = s0 + n * stepWidth L q := by
   induction n with
-  | zero => show s0 = s0 + ((0 : Nat) : Rat) * stepWidth L q; grind
+  | zero => simp [frontAt]
   | succ k ih =>
     rw [frontAt_succ, ih, nat_cast_succ]
     grind
@@ -158,7 +154,7 @@ theorem accumFront_closed {L q s0 : Rat} (n : Nat) :
     accumFront L q s0 n
       = n * s0 + stepWidth L q * tri n := by
   induction n with
-  | zero => show accumFront L q s0 0 = ((0 : Nat) : Rat) * s0 + stepWidth L q * tri 0; grind [accumFront, tri]
+  | zero => simp [accumFront, tri]
   | succ k ih =>
     have e1 : accumFront L q s0 (k + 1)
         = accumFront L q s0 k + frontAt L q s0 k := rfl
@@ -233,6 +229,13 @@ theorem front_evolution {L q H s0 : Rat} (hL : 0 < L)
     (show (0 : Rat) < H - frontAt L q s0 n by grind)
   grind
 
+theorem frontAt_le_start_of_nonpos {L q s0 : Rat} (hL : 0 < L) (hq : q ≤ 0) (n : Nat) :
+    frontAt L q s0 n ≤ s0 := by
+  rw [frontAt_closed]
+  have advance : stepWidth L q ≤ 0 := div_nonpos_of_nonpos_of_nonneg hq hL.le
+  have increment := mul_nonpos_of_nonneg_of_nonpos (nat_cast_nonneg n) advance
+  grind
+
 -- @main
 theorem direction_evolution {L q H s0 bound : Rat}
     (hL : 0 < L) (_hH : 0 < H) (hlt : s0 < H) :
@@ -244,36 +247,11 @@ theorem direction_evolution {L q H s0 bound : Rat}
       ∧ (q ≤ 0 → ∀ n : Nat, frontAt L q s0 n < H)
       ∧ (0 < q → ∃ n : Nat, H < frontAt L q s0 n) := by
   refine ⟨fun h n => by rw [h]; exact frontAt_pinned_step n,
-    fun h => front_retreat_cross hL h,
-    fun h n => ?_, fun h n => ?_,
-    fun h => ?_⟩
-  · rw [frontAt_closed]
-    have hs : stepWidth L q ≤ 0 := by
-      by_cases hq0 : q = 0
-      · rw [(stepWidth_eq_zero (ne_zero_of_pos hL)).mpr hq0]
-        grind
-      · have hneg : stepWidth L q < 0 :=
-          stepWidth_neg hL (by grind)
-        grind
-    have hmul := Rat.mul_nonneg (nat_cast_nonneg n)
-      (show (0 : Rat) ≤ -stepWidth L q by grind)
-    grind
-  · have hle : frontAt L q s0 n ≤ s0 := by
-      rw [frontAt_closed]
-      have hs : stepWidth L q ≤ 0 := by
-        by_cases hq0 : q = 0
-        · rw [(stepWidth_eq_zero (ne_zero_of_pos hL)).mpr hq0]
-          grind
-        · have hneg : stepWidth L q < 0 :=
-            stepWidth_neg hL (by grind)
-          grind
-      have hmul := Rat.mul_nonneg (nat_cast_nonneg n)
-        (show (0 : Rat) ≤ -stepWidth L q by grind)
-      grind
-    grind
-  · obtain ⟨n, hn, -⟩ := front_cross hL h
-      (s0 := s0) (bound := H)
-    exact ⟨n, hn⟩
+    fun h => front_retreat_cross hL h, frontAt_le_start_of_nonpos hL,
+    fun h n => (frontAt_le_start_of_nonpos hL h n).trans_lt hlt, ?_⟩
+  intro h
+  obtain ⟨n, hn, -⟩ := front_cross hL h (s0 := s0) (bound := H)
+  exact ⟨n, hn⟩
 
 -- @main
 theorem accumulation_exact {L q s0 : Rat} (hL : L ≠ 0) :
@@ -293,3 +271,50 @@ theorem accumulation_exact {L q s0 : Rat} (hL : L ≠ 0) :
     fun n => pinned_heat_width hL n,
     fun n => by rw [heatAt_succ]; grind,
     fun n => by rw [frontAt_succ]; grind⟩
+
+/-- Cumulative heat input before step `n`. -/
+@[expose] def scheduledHeat (input : Nat → Rat) : Nat → Rat
+  | 0 => 0
+  | n + 1 => scheduledHeat input n + input n
+
+/-- Position of the reduced front under a prescribed heat schedule. -/
+@[expose] def scheduledFront (L s0 : Rat) (input : Nat → Rat) (n : Nat) : Rat :=
+  s0 + scheduledHeat input n / L
+
+theorem scheduledFront_succ (L s0 : Rat) (input : Nat → Rat) (n : Nat) :
+    scheduledFront L s0 input (n + 1) = frontStep L (input n) (scheduledFront L s0 input n) := by
+  simp only [scheduledFront, scheduledHeat, frontStep, stepWidth, add_div, add_assoc]
+
+theorem scheduledHeat_mono {input : Nat → Rat} (nonnegative : ∀ k, 0 ≤ input k) :
+    Monotone (scheduledHeat input) := by
+  apply monotone_nat_of_le_succ
+  intro k
+  change scheduledHeat input k ≤ scheduledHeat input k + input k
+  exact le_add_of_nonneg_right (nonnegative k)
+
+theorem scheduledFront_crossing {L H s0 : Rat} (hL : 0 < L) (input : Nat → Rat) (n : Nat) :
+    H ≤ scheduledFront L s0 input n ↔ critHeat L H s0 ≤ scheduledHeat input n := by
+  have divide := le_div_iff_of_pos (a := H - s0) (b := scheduledHeat input n) hL
+  unfold scheduledFront critHeat
+  rw [mul_comm L]
+  grind
+
+/-- For nonnegative heat inputs, the front first reaches or crosses the target at step
+`n + 1` exactly when the cumulative heat crosses the critical threshold at that step. -/
+theorem scheduled_first_passage {L H s0 : Rat} (hL : 0 < L) (input : Nat → Rat)
+    (nonnegative : ∀ k, 0 ≤ input k) (n : Nat) :
+    ((∀ k ≤ n, scheduledFront L s0 input k < H) ∧ H ≤ scheduledFront L s0 input (n + 1)) ↔
+      scheduledHeat input n < critHeat L H s0 ∧ critHeat L H s0 ≤ scheduledHeat input (n + 1) := by
+  have below (k : Nat) : scheduledFront L s0 input k < H ↔
+      scheduledHeat input k < critHeat L H s0 := by
+    simpa only [not_le] using not_congr (scheduledFront_crossing hL input k)
+  constructor
+  · intro ⟨earlier, crossing⟩
+    exact ⟨(below n).mp (earlier n le_rfl), (scheduledFront_crossing hL input (n + 1)).mp crossing⟩
+  · intro ⟨earlier, crossing⟩
+    refine ⟨fun k hk => (below k).mpr ?_, (scheduledFront_crossing hL input (n + 1)).mpr crossing⟩
+    exact lt_of_le_of_lt (scheduledHeat_mono nonnegative hk) earlier
+
+end
+
+end LeanPool.StefanFrontInterface

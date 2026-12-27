@@ -47,18 +47,8 @@ theorem meltthrough_exists {L q H s0 : Rat} (hL : 0 < L)
 
 theorem no_meltthrough_nonpos {L q H s0 : Rat}
     (hL : 0 < L) (hq : q ≤ 0) (hlt : s0 < H)
-    (n : Nat) : frontAt L q s0 n < H := by
-  rw [frontAt_closed]
-  have hs : stepWidth L q ≤ 0 := by
-    by_cases hq0 : q = 0
-    · rw [(stepWidth_eq_zero (ne_zero_of_pos hL)).mpr hq0]
-      grind
-    · have hneg : stepWidth L q < 0 :=
-        stepWidth_neg hL (by grind)
-      grind
-  have hmul := Rat.mul_nonneg (nat_cast_nonneg n)
-    (show (0 : Rat) ≤ -stepWidth L q by grind)
-  grind
+    (n : Nat) : frontAt L q s0 n < H :=
+  (frontAt_le_start_of_nonpos hL hq n).trans_lt hlt
 
 theorem already_melted {H s0 : Rat} (h : H ≤ s0) :
     remaining H s0 ≤ 0 ∧ (0 < H → 1 ≤ meltFrac H s0) := by
@@ -133,15 +123,15 @@ theorem double_latent_half_step {L q : Rat} :
 
 -- @main
 theorem admissible_regimes {L q H s0 x : Rat}
-    (hL : 0 < L) (hH : 0 < H) (hlt : s0 < H) :
+    (hL : 0 < L) (hH : 0 < H) :
     (0 < stepWidth L q ↔ 0 < q)
       ∧ (stepWidth L q = 0 ↔ q = 0)
       ∧ (stepWidth L q < 0 ↔ q < 0)
       ∧ (q ≠ 0 → ¬ ((0 : Rat) * x = q))
       ∧ ((0 : Rat) * x = 0)
       ∧ (0 < q → ∃ n : Nat, H < frontAt L q s0 n)
-      ∧ (q ≤ 0 → ∀ n : Nat, frontAt L q s0 n < H)
-      ∧ (0 < critHeat L H s0)
+      ∧ (s0 < H → q ≤ 0 → ∀ n : Nat, frontAt L q s0 n < H)
+      ∧ (s0 < H → 0 < critHeat L H s0)
       ∧ (H ≤ s0 → remaining H s0 ≤ 0
         ∧ 1 ≤ meltFrac H s0) := by
   obtain ⟨a1, a2, a3⟩ := stepWidth_sign hL
@@ -149,8 +139,8 @@ theorem admissible_regimes {L q H s0 x : Rat}
     fun h => zero_latent_no_solution h,
     zero_latent_all_solutions,
     fun h => meltthrough_exists hL h,
-    fun h n => no_meltthrough_nonpos hL h hlt n,
-    critHeat_pos hL hlt,
+    fun initial h n => no_meltthrough_nonpos hL h initial n,
+    critHeat_pos hL,
     fun h => ⟨(already_melted h).1,
       (already_melted h).2 hH⟩⟩
 
@@ -174,3 +164,7 @@ theorem scaling_regimes {L q H s0 c : Rat} (hc : c ≠ 0)
     fun n => scale_front_joint hc hL n,
     half_latent_double_step hL,
     double_latent_half_step⟩
+
+end
+
+end LeanPool.StefanFrontInterface

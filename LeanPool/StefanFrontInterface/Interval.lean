@@ -31,22 +31,12 @@ public section
 theorem widthOfHeat_mono {L s0 t1 t2 : Rat} (hL : 0 < L)
     (h : t1 ≤ t2) :
     widthOfHeat L s0 t1 ≤ widthOfHeat L s0 t2 := by
-  unfold widthOfHeat
-  have h2 : t1 / L ≤ t2 / L := by
-    rw [div_le_iff_of_pos hL]
-    have h3 : t2 / L * L = t2 := by grind
-    grind
-  grind
+  exact add_le_add_right (div_le_div_of_nonneg_right h hL.le) s0
 
 theorem widthOfHeat_strictMono {L s0 t1 t2 : Rat}
     (hL : 0 < L) (h : t1 < t2) :
     widthOfHeat L s0 t1 < widthOfHeat L s0 t2 := by
-  unfold widthOfHeat
-  have h2 : t1 / L < t2 / L := by
-    rw [div_lt_iff_of_pos hL]
-    have h3 : t2 / L * L = t2 := by grind
-    grind
-  grind
+  exact add_lt_add_right (div_lt_div_of_pos_right h hL) s0
 
 theorem widthOfHeat_zero {L s0 : Rat} :
     widthOfHeat L s0 0 = s0 := by
@@ -262,3 +252,66 @@ theorem interval_common_width {L1 L2 s0 w lo1 hi1
   refine ⟨?_, by grind, by grind, ?_⟩
   · grind
   · unfold recoveredHeat; grind
+
+/-- Two width bands share a feasible first pulse and a feasible intervening heat input
+exactly when the first-pulse heat interval is nonempty. -/
+theorem joint_width_observations {L s0 lowerFirst upperFirst lowerSecond upperSecond
+    lowerPulse upperPulse : Rat} (hL : 0 < L) (observeOrder : lowerSecond ≤ upperSecond)
+    (pulseRange : 0 ≤ lowerPulse ∧ lowerPulse ≤ upperPulse) :
+    (∃ first pulse : Rat, 0 ≤ first ∧ lowerPulse ≤ pulse ∧ pulse ≤ upperPulse ∧
+      lowerFirst ≤ widthOfHeat L s0 first ∧ widthOfHeat L s0 first ≤ upperFirst ∧
+      lowerSecond ≤ widthOfHeat L s0 (first + pulse) ∧
+      widthOfHeat L s0 (first + pulse) ≤ upperSecond) ↔
+    max 0 (max (recoveredHeat L s0 lowerFirst) (recoveredHeat L s0 lowerSecond - upperPulse)) ≤
+      min (recoveredHeat L s0 upperFirst) (recoveredHeat L s0 upperSecond - lowerPulse) := by
+  have lower_iff (width heat : Rat) :
+      width ≤ widthOfHeat L s0 heat ↔ recoveredHeat L s0 width ≤ heat := by
+    constructor
+    · intro bound
+      have converted := (width_interval_heat (s0 := s0) hL bound le_rfl).1
+      rwa [recoveredHeat_widthOfHeat hL.ne'] at converted
+    · intro bound
+      have converted := widthOfHeat_mono (s0 := s0) hL bound
+      rwa [widthOfHeat_recoveredHeat hL.ne'] at converted
+  have upper_iff (width heat : Rat) :
+      widthOfHeat L s0 heat ≤ width ↔ heat ≤ recoveredHeat L s0 width := by
+    constructor
+    · intro bound
+      have converted := (width_interval_heat (s0 := s0) hL le_rfl bound).2
+      rwa [recoveredHeat_widthOfHeat hL.ne'] at converted
+    · intro bound
+      have converted := widthOfHeat_mono (s0 := s0) hL bound
+      rwa [widthOfHeat_recoveredHeat hL.ne'] at converted
+  have secondOrder : recoveredHeat L s0 lowerSecond ≤ recoveredHeat L s0 upperSecond :=
+    (width_interval_heat (s0 := s0) hL (le_rfl : lowerSecond ≤ lowerSecond) observeOrder).2
+  simp only [lower_iff, upper_iff]
+  constructor
+  · intro ⟨first, pulse, firstNonnegative, pulseLower, pulseUpper,
+      firstLower, firstUpper, secondLower, secondUpper⟩
+    apply le_trans _ (le_min firstUpper _)
+    · exact max_le firstNonnegative (max_le firstLower (by grind))
+    · grind
+  · intro intersection
+    let first := max 0 (max (recoveredHeat L s0 lowerFirst)
+      (recoveredHeat L s0 lowerSecond - upperPulse))
+    let pulse := max lowerPulse (recoveredHeat L s0 lowerSecond - first)
+    have firstUpper : first ≤ recoveredHeat L s0 upperFirst :=
+      le_trans intersection (min_le_left ..)
+    have secondUpper : first ≤ recoveredHeat L s0 upperSecond - lowerPulse :=
+      le_trans intersection (min_le_right ..)
+    have firstNonnegative : 0 ≤ first := le_max_left ..
+    have firstLower : recoveredHeat L s0 lowerFirst ≤ first :=
+      le_trans (le_max_left ..) (le_max_right ..)
+    have pulseLower : lowerPulse ≤ pulse := le_max_left ..
+    have secondLower : recoveredHeat L s0 lowerSecond - first ≤ pulse := le_max_right ..
+    have pulseBound : recoveredHeat L s0 lowerSecond - upperPulse ≤ first :=
+      le_trans (le_max_right ..) (le_max_right ..)
+    have pulseUpper : pulse ≤ upperPulse := max_le pulseRange.2 (by grind)
+    have pulseSecond : pulse ≤ recoveredHeat L s0 upperSecond - first :=
+      max_le (by grind) (by grind)
+    exact ⟨first, pulse, firstNonnegative, pulseLower, pulseUpper, firstLower, firstUpper,
+      by grind, by grind⟩
+
+end
+
+end LeanPool.StefanFrontInterface

@@ -14,44 +14,58 @@ public import LeanPool.StefanFrontInterface.Interval
 public import LeanPool.StefanFrontInterface.Regimes
 
 /-!
-# StefanFrontInterface
+# Stefan front interface: prescribed heat, first passage, and joint observations
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known Stefan
-heat-balance relation and the specified dynamics.
+Source: url:https://github.com/malahydeal/lean-pool/tree/ee592190a9ad71b2b6b1e36677ed3ebb6873de52/LeanPool/StefanFrontInterface
+Authors: Joseph Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.StefanFrontInterface.front_profile_exact`,
+  `LeanPool.StefanFrontInterface.derived_front_law`,
+  `LeanPool.StefanFrontInterface.threshold_regime_exact`,
+  `LeanPool.StefanFrontInterface.width_flips_meltthrough`,
+  `LeanPool.StefanFrontInterface.cross_readout_consistency`,
+  `LeanPool.StefanFrontInterface.width_identification`,
+  `LeanPool.StefanFrontInterface.interval_readout_bounds`,
+  `LeanPool.StefanFrontInterface.interval_width_bounds`,
+  `LeanPool.StefanFrontInterface.interval_common_width`,
+  `LeanPool.StefanFrontInterface.front_evolution`,
+  `LeanPool.StefanFrontInterface.direction_evolution`,
+  `LeanPool.StefanFrontInterface.accumulation_exact`,
+  `LeanPool.StefanFrontInterface.tolerance_attainment`,
+  `LeanPool.StefanFrontInterface.finite_arrival_obstruction`,
+  `LeanPool.StefanFrontInterface.driven_attainment`,
+  `LeanPool.StefanFrontInterface.admissible_regimes`,
+  `LeanPool.StefanFrontInterface.scaling_regimes`,
+  `LeanPool.StefanFrontInterface.degeneracy_obstruction`,
+  `LeanPool.StefanFrontInterface.falsification_kill_criteria`,
+  `LeanPool.StefanFrontInterface.capstone_stefan_front`,
+  `LeanPool.StefanFrontInterface.scheduled_first_passage`,
+  `LeanPool.StefanFrontInterface.joint_width_observations`,
+  `LeanPool.StefanFrontInterface.positive_advance_feasible`
+Tags: mathematical-physics, interface, falsification
+MSC: 80A22, 35R35
+-/
 
-Known relation: at a phase-change front, latent
-heat absorbed per unit width advanced balances heat
-delivered to the front. The phase-change record is
-cited qualitatively only with no measured value
-used and no DOI asserted. Candidate physical
-picture with derived width law: an interface front
-at width sigma inside a specimen of size H, with
-declared latent heat L per unit width and declared
-heat q delivered per step. The advance is never
-stipulated by substitution: the specified balance
-L * x = q forces a unique advance q / L, exact
-width after any number of steps, accumulated heat
-pinned to L times width gained, and melt-through
-exactly when accumulated heat reaches critical
-heat L * (H - sigma0). Admissible regimes are
-exact: positive heat advances and melts through in
-finite steps, zero heat pins the front forever,
-negative heat retreats it, and zero latent heat is
-degenerate, with no balance solution under nonzero
-heat and every advance a solution under zero heat.
-Declared front and accumulation dynamics are
-separate from physical interpretation. Interval
-readouts force sharp attainable bounds intersected
-with the feasible heat range, exact arrival is
-characterized by critical heat, driven targets are
-attained inside true feasible ranges, and exact
-kill criteria are proved. Background: Joseph
-Bolle, Zenodo DOI 10.5281/zenodo.24525538, CC BY
-4.0, distinct from this Apache-2.0 source. C19
-foundation is Greg D. Partin's construction,
-credited distinctly; not a coauthor, no C19 result
-used. Physical realization remains open.
+/-!
+# Prescribed-heat Stefan front
+
+The Stefan energy balance relates the heat-flux jump across the interface
+to the latent heat consumed by moving it. See [Continuum Methods for
+Industry, §1.2, equation (1.5)](https://people.maths.ox.ac.uk/howell/Infomm/notes1.pdf#page=2).
+This reduced discrete model prescribes the delivered heat and the
+latent coefficient per unit width. Each advance solves `L * advance = q`.
+
+For a varying nonnegative heat schedule, first passage is equivalent to
+crossing the cumulative critical heat threshold at the same step.
+Two width bands and bounds on the intervening pulse determine an exact
+feasible interval for the first cumulative heat.
+
+For the constant-input model the first strict crossing from at or below
+the target overshoots by less than the tolerance when each advance is
+smaller than the tolerance. Exact arrival uses equality of cumulative and
+critical heat. With positive delivered heat, a positive latent coefficient
+can realize precisely the positive advance targets.
+
+Joseph Bolle directed the work, and Kai wrote most of the original Lean
+proofs. Greg D. Partin is credited for the C19 background.
 -/

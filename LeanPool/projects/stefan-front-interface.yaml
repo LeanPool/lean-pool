@@ -1,31 +1,22 @@
 slug: stefan-front-interface
 
-title: "Stefan front interface: derived width law flips melt-through"
+title: "Stefan front interface: prescribed heat, first passage, and joint observations"
 
 summary: >-
-  Exact rational formalization of a candidate phase-change interface front
-  under Stefan heat balance, with the width law derived from the specified
-  balance dynamics rather than stipulated. An interface front at width sigma
-  inside a specimen of size H with declared latent heat L per unit width and
-  declared heat q delivered per step advances by the unique solution of L *
-  x = q; iterating that balance derives exact width after any number of
-  steps, accumulated heat pinned to L times width gained, and melt-through
-  exactly when accumulated heat reaches critical heat L * (H - sigma0). No
-  added numbers: latent heat, delivered heat, specimen size, initial width,
-  targets, interval bounds, scaling, and tolerance are declared inputs; the
-  only known relation used is the Stefan heat balance, with the phase-change
-  record cited qualitatively only, no measured value used, and no DOI
-  asserted. Physically admissible regimes are characterized exactly:
-  positive heat advances and melts through in finite steps, zero heat pins
-  the front forever, negative heat retreats it, and zero latent heat is
-  degenerate, with no balance solution under nonzero heat and every advance
-  a solution under zero heat. Declared front and accumulation dynamics are
-  separate from physical interpretation. Interval readouts force sharp
-  attainable bounds intersected with the feasible heat range, exact arrival
-  is characterized by critical heat, driven targets are attained inside true
-  feasible ranges, and exact kill criteria are proved. C19 foundation is
-  Greg D. Partin's construction, credited distinctly, not a coauthor, no C19
-  result used. Candidate model only; physical realization remains open.
+  A reduced prescribed-heat model for an interface with positive latent
+  heat per unit width. The step balance L * advance = q prescribes the
+  advance from the delivered heat. For a varying nonnegative heat schedule,
+  the front first reaches or crosses the specimen boundary at step n + 1
+  exactly when the cumulative heat crosses the critical threshold at that
+  step. Two observed width bands and bounds on the intervening pulse give
+  an exact feasible interval for the first cumulative heat. For constant
+  positive heat, a front starting at or below the target has a bounded
+  first-crossing overshoot whenever each advance is smaller than the
+  tolerance. Exact arrival requires equality to the critical heat.
+  A positive prescribed heat admits a positive latent coefficient for a
+  target advance exactly when the advance is positive. The underlying
+  interface condition is the Stefan energy balance in Continuum Methods
+  for Industry, §1.2. The front here is driven by the prescribed heat.
 
 branch: mathematical physics
 
@@ -40,9 +31,10 @@ source:
   authors:
     - Joseph Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/ee592190a9ad71b2b6b1e36677ed3ebb6873de52/LeanPool/StefanFrontInterface
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/stefan-front-interface
+  commit: ee592190a9ad71b2b6b1e36677ed3ebb6873de52
+  license: Apache-2.0
 
 license: Apache-2.0
 
@@ -57,11 +49,8 @@ provenance_evidence: >-
   the submission, on branch malahydeal/stefan-front-interface of
   malahydeal/lean-pool. Licenses distinct: this Lean source Apache-2.0;
   background main paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19
-  foundation Greg D. Partin MIT, credited distinctly, not a coauthor, no C19
-  result used; phase-change record cited qualitatively only, no measured
-  value used and no DOI asserted. No added numbers: declared inputs only.
-  The width law is derived from the specified Stefan heat-balance dynamics,
-  not stipulated, and admissible regimes are characterized exactly.
+  foundation Greg D. Partin MIT, credited distinctly. The Stefan interface
+  balance motivates the reduced prescribed-heat dynamics.
 
 main_declarations:
   - LeanPool.StefanFrontInterface.front_profile_exact
@@ -84,6 +73,9 @@ main_declarations:
   - LeanPool.StefanFrontInterface.degeneracy_obstruction
   - LeanPool.StefanFrontInterface.falsification_kill_criteria
   - LeanPool.StefanFrontInterface.capstone_stefan_front
+  - LeanPool.StefanFrontInterface.scheduled_first_passage
+  - LeanPool.StefanFrontInterface.joint_width_observations
+  - LeanPool.StefanFrontInterface.positive_advance_feasible
 
 main_results:
   - declaration: LeanPool.StefanFrontInterface.front_profile_exact
@@ -145,9 +137,9 @@ main_results:
       increments.
   - declaration: LeanPool.StefanFrontInterface.tolerance_attainment
     informal: >-
-      every tolerance attained in finite steps: width above any bound,
-      remaining below any tolerance, heat above any bound, advance below any
-      tolerance at large latent heat; existence only.
+      For positive heat and a front starting at or below the target, the
+      first strict crossing overshoots by less than the tolerance if the
+      advance is smaller than the tolerance. Retreat uses negative heat.
   - declaration: LeanPool.StefanFrontInterface.finite_arrival_obstruction
     informal: >-
       exact arrival at specimen size iff accumulated heat equals critical
@@ -155,14 +147,14 @@ main_results:
       exactly at specimen size; pinned front never arrives from below.
   - declaration: LeanPool.StefanFrontInterface.driven_attainment
     informal: >-
-      driven width, fraction, remaining, and advance targets attained inside
-      true feasible ranges with uniqueness separate; critical heat drives
-      width exactly to specimen size.
+      Algebraic width, fraction, remaining, and advance targets have unique
+      inverses under the stated nonzero assumptions. Critical heat yields
+      exact arrival.
   - declaration: LeanPool.StefanFrontInterface.admissible_regimes
     informal: >-
-      admissible regimes exact: advance sign by heat sign, zero latent heat
-      degenerate with no solution under nonzero heat and every advance a
-      solution under zero heat, melt-through exactly in advancing regime.
+      With positive latent heat the advance sign follows the heat sign.
+      From below the target, nonpositive heat stays below. At or beyond the
+      target the remaining width is nonpositive and the fraction is at least one.
   - declaration: LeanPool.StefanFrontInterface.scaling_regimes
     informal: >-
       scaling exact: joint latent and heat scaling leaves advance and front
@@ -184,6 +176,18 @@ main_results:
       pinned heat at every step, subcritical start, finite melt-through,
       critical heat arrival, scaling invariance, degeneracy witness.
       Candidate only.
+  - declaration: LeanPool.StefanFrontInterface.scheduled_first_passage
+    informal: >-
+      For a nonnegative varying heat schedule, the first crossing is exactly
+      the step where the cumulative heat first reaches the threshold.
+  - declaration: LeanPool.StefanFrontInterface.joint_width_observations
+    informal: >-
+      Two width bands with bounded intervening heat give an exact interval
+      of feasible first cumulative heat values.
+  - declaration: LeanPool.StefanFrontInterface.positive_advance_feasible
+    informal: >-
+      Positive delivered heat realizes a target with positive latent heat
+      exactly when the target advance is positive.
 
 tags:
   - mathematical-physics

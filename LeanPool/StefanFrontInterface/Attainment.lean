@@ -6,19 +6,21 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import Mathlib.Data.Nat.Find
 public import LeanPool.StefanFrontInterface.Basic
 public import LeanPool.StefanFrontInterface.Evolution
 public import LeanPool.StefanFrontInterface.Interval
 
-/-! # Stefan front: attainment and obstruction
+/-!
+# Stefan front attainment
 
-Every tolerance is attained in finite steps under
-the admissible sign regime, exact arrival is
-characterized rather than assumed, and driven
-targets are attained inside their true feasible
-ranges with uniqueness stated separately.
-Candidate only, declared inputs only, no added
-numbers.
+For a positive constant input, the first strict crossing of a target has
+overshoot smaller than the tolerance if the initial front is at or below
+the target and each advance is smaller than the tolerance. Negative input
+gives a separate retreat result. Exact arrival corresponds to equality of
+delivered and critical heat. The algebraic inverse formulas have their
+stated nonzero assumptions, and the positive-advance theorem characterizes
+positive latent coefficients for positive delivered heat.
 -/
 
 namespace LeanPool.StefanFrontInterface
@@ -126,20 +128,35 @@ theorem driven_advance {q target : Rat} (hq : q ≠ 0)
   unfold stepWidth at h
   grind
 
+theorem first_crossing_tolerance {L q H s0 eps : Rat} (hL : 0 < L) (hq : 0 < q)
+    (initial : s0 ≤ H) (fine : stepWidth L q < eps) :
+    ∃ n : Nat, (∀ k < n, frontAt L q s0 k ≤ H) ∧
+      0 ≤ frontAt L q s0 n - H ∧ frontAt L q s0 n - H < eps := by
+  let hit : ∃ n : Nat, H < frontAt L q s0 n := front_exceeds hL hq
+  have reached := Nat.find_spec hit
+  cases first : Nat.find hit with
+  | zero =>
+    rw [first, frontAt_zero] at reached
+    exact (not_lt_of_ge initial reached).elim
+  | succ n =>
+    have earlier (k : Nat) (hk : k < n + 1) : frontAt L q s0 k ≤ H :=
+      le_of_not_gt (Nat.find_min hit (by simpa only [first] using hk))
+    have predecessor := earlier n (Nat.lt_succ_self n)
+    rw [first] at reached
+    refine ⟨n + 1, earlier, by grind, ?_⟩
+    rw [frontAt_succ]
+    grind
+
 -- @main
-theorem tolerance_attainment {L q H s0 bound eps : Rat}
-    (hL : 0 < L) (hq : 0 < q) (heps : 0 < eps) :
-    (∃ n : Nat, bound < frontAt L q s0 n)
-      ∧ (∃ n : Nat,
-        remaining H (frontAt L q s0 n) < eps)
-      ∧ (∃ n : Nat, bound < heatAt q n)
-      ∧ (∃ L' : Rat, 0 < L' ∧ stepWidth L' q < eps)
+theorem tolerance_attainment {L q H s0 bound eps : Rat} (hL : 0 < L) (heps : 0 < eps) :
+    (0 < q → ∃ n : Nat, bound < frontAt L q s0 n)
+      ∧ (0 < q → s0 ≤ H → stepWidth L q < eps → ∃ n : Nat,
+        (∀ k < n, frontAt L q s0 k ≤ H) ∧ 0 ≤ frontAt L q s0 n - H ∧ frontAt L q s0 n - H < eps)
+      ∧ (0 < q → ∃ n : Nat, bound < heatAt q n)
+      ∧ (0 < q → ∃ L' : Rat, 0 < L' ∧ stepWidth L' q < eps)
       ∧ (q < 0 → ∃ n : Nat, frontAt L q s0 n < bound) := by
-  exact ⟨front_exceeds hL hq,
-    remaining_below_eps hL hq,
-    heat_exceeds hq,
-    step_small_of_large_L hq heps,
-    fun h => front_below hL h⟩
+  exact ⟨front_exceeds hL, fun hq initial fine => first_crossing_tolerance hL hq initial fine,
+    heat_exceeds, fun hq => step_small_of_large_L hq heps, front_below hL⟩
 
 -- @main
 theorem finite_arrival_obstruction {L q H s0 : Rat}
@@ -184,3 +201,19 @@ theorem driven_attainment {L q H s0 target : Rat}
   exact ⟨driven_width hL, driven_frac hH,
     driven_remaining, driven_advance hq ht,
     widthOfHeat_crit hL⟩
+
+/-- A positive prescribed heat input admits a positive latent coefficient for a target advance
+exactly when the target advance is positive. -/
+theorem positive_advance_feasible {q target : Rat} (hq : 0 < q) :
+    (∃ L : Rat, 0 < L ∧ stepWidth L q = target) ↔ 0 < target := by
+  constructor
+  · rintro ⟨L, hL, rfl⟩
+    exact stepWidth_pos hL hq
+  · intro ht
+    have positive := div_pos_of_pos hq ht
+    refine ⟨q / target, positive, ?_⟩
+    exact ((balance_iff positive.ne').mp (div_mul_cancel₀ q ht.ne')).symm
+
+end
+
+end LeanPool.StefanFrontInterface

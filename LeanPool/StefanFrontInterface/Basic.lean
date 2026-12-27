@@ -5,56 +5,21 @@ Authors: Joe Bolle, Kai
 -/
 
 module
-/-! # Stefan front: derived width law from heat balance
 
-Known relation, stated plainly: at a phase-change
-front the Stefan condition balances latent heat
-absorbed per unit width advanced against heat
-delivered to the front, so the front advances
-exactly as fast as heat arrives and no faster.
-The phase-change record is cited qualitatively
-only; no measured value is used anywhere, and no
-DOI is asserted for it in this package.
+public import Mathlib.Algebra.Order.Archimedean.Basic
 
-Candidate physical picture, with the width law
-derived rather than stipulated: an interface front
-at width sigma inside a specimen of size H, with
-declared latent heat L per unit width and declared
-heat q delivered per step. Nothing about the width
-is defined by a softening substitution. The
-specified dynamics are the heat balance itself:
-each step the advance x must satisfy L * x = q,
-and that balance forces, as theorems, a unique
-advance q / L when L is nonzero, exact width after
-any number of steps, accumulated heat pinned to
-L times width gained, and melt-through exactly
-when accumulated heat reaches L * (H - sigma0).
-Physically admissible regimes are characterized
-exactly, not assumed: positive latent heat with
-positive heat advances and melts through in finite
-steps; zero heat pins the front forever; negative
-heat retreats it; zero latent heat is degenerate,
-with no advance solving the balance when heat is
-nonzero and every advance solving it when heat is
-zero; a front already at or past H is already
-melted through. The pinned heat-width relation
-against the flipping melt-through verdict is the
-discriminator. Front, ramp, and accumulation
-dynamics are declared model dynamics, separate
-from physical interpretation.
+/-!
+# Prescribed-heat Stefan balance
 
-Candidate model only. Claims only what Lean proves.
-No added numbers: every quantity is a declared
-input variable or falls out of the known Stefan
-heat-balance relation and the specified dynamics.
-No values are assigned and no data is invented.
-Greg D. Partin's C19 foundation is credited
-distinctly in the card and formalization; Partin
-is not a coauthor and no C19 result is used.
-Background: Joseph Bolle, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. Exact `Rat` throughout;
-no root and no floating point.
+The reduced model prescribes delivered heat and the latent coefficient per
+unit width. The advance is the unique solution of the scalar balance when
+the latent coefficient is nonzero. The full Stefan boundary condition in
+[Continuum Methods for Industry, §1.2](https://people.maths.ox.ac.uk/howell/Infomm/notes1.pdf#page=2)
+relates the heat-flux jump to the latent heat consumed by the moving interface.
+
+The exact rational comparisons below distinguish positions strictly below
+and above the boundary from exact arrival. Greg D. Partin is credited for
+the C19 background.
 -/
 
 namespace LeanPool.StefanFrontInterface
@@ -99,28 +64,8 @@ theorem mul_ne_zero_rat {x y : Rat} (hx : x ≠ 0)
   rw [h] at h2
   grind
 
-theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
-  by_cases hx : x < 1
-  · exact ⟨1, by grind⟩
-  · have h1 : x ≤ (Rat.ceil x : Rat) := Rat.le_ceil
-    have hceil : (0 : Int) ≤ Rat.ceil x := by
-      by_cases hc : 0 ≤ Rat.ceil x
-      · exact hc
-      · have hle : Rat.ceil x ≤ -1 := by omega
-        have h2 : ((Rat.ceil x : Rat)) ≤ ((-1 : Int) : Rat) :=
-          Rat.intCast_le_intCast.mpr hle
-        grind
-    refine ⟨(Rat.ceil x).toNat + 1, ?_⟩
-    have h3 : (((Rat.ceil x).toNat : Rat)) = (Rat.ceil x : Rat) := by
-      have hh : (((Rat.ceil x).toNat : Int)) = Rat.ceil x :=
-        Int.toNat_of_nonneg hceil
-      have h4 : (((Rat.ceil x).toNat : Rat))
-          = ((((Rat.ceil x).toNat : Int)) : Rat) := rfl
-      rw [h4, hh]
-    have h5 : ((((Rat.ceil x).toNat + 1 : Nat)) : Rat)
-        = ((Rat.ceil x).toNat : Rat) + 1 := by simp
-    rw [h5, h3]
-    grind
+theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n :=
+  _root_.exists_nat_gt x
 
 theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
   induction n with
@@ -357,7 +302,7 @@ theorem front_profile_exact {L q H s0 : Rat}
     div_nonneg_of_nonneg hs0 hH,
     stepWidth_balance (ne_zero_of_pos hL),
     frac_remaining_pinned (ne_zero_of_pos hH), rfl,
-    rfl, by show (0 : Rat) + q = q; grind⟩
+    rfl, by simp [heatAt]⟩
 
 -- @main
 theorem derived_front_law {L q H s0 s x : Rat}
@@ -447,3 +392,6 @@ theorem width_identification {L q H s0 s t : Rat}
   · unfold meltFrac; rw [h]; grind
   · rw [← h]; exact recoveredLatent_step hL hq
 
+end
+
+end LeanPool.StefanFrontInterface
