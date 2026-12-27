@@ -20,7 +20,7 @@ sources:
   relationship: other
   note: Primary upstream project. The reviewed Lean Pool port has its own history.
 - title: The Gravitational Potentials Near Various Bodies, Hollow Spherical Shell
-  id: https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Celestial_Mechanics_%28Tatum%29/05%3A_Gravitational_Field_and_Potential/5.8.08%3A_Hollow_Spherical_Shell
+  id: https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Celestial_Mechanics_%28Tatum%29/05%3A_Gravitational_Field_and_Potential/5.08%3A_The_Gravitational_Potentials_Near_Various_Bodies/5.8.08%3A_Hollow_Spherical_Shell
   relationship: other
   note: Classical comparison for the continuum shell law.
 related_formalizations:
