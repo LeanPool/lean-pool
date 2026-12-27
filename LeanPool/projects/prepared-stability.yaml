@@ -28,7 +28,7 @@ branch: mathematical physics
 entry_module: LeanPool.PreparedStability
 
 authors:
-  - Joe Bolle
+  - Joseph Bolle
   - Kai
 
 license: Apache-2.0
@@ -36,7 +36,7 @@ license: Apache-2.0
 source:
   title: PreparedStability original Lean formalization by Joe Bolle with Kai
   authors:
-    - Joe Bolle
+    - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool/tree/37e7bc56137a8fdb315840a22dc1837cf017bea9/LeanPool/PreparedStability
   github_repo: malahydeal/lean-pool
