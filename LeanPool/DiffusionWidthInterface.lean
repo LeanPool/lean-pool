@@ -17,7 +17,7 @@ public import LeanPool.DiffusionWidthInterface.Regimes
 # Diffusion width interface: sigma squared is the intercept, slope exact
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/28c83e4d4d8b9291884e95dc4c6f38e33cbff01c/LeanPool/DiffusionWidthInterface
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle, Kai
 Status: verified
 Main declarations: `LeanPool.DiffusionWidthInterface.intercept_exact`,
   `LeanPool.DiffusionWidthInterface.readout_ordering`,
