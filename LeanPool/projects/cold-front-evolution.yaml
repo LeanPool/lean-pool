@@ -1,0 +1,162 @@
+slug: cold-front-evolution
+
+title: "Cold-front evolution: specified two-medium dynamics, packet reflection attainment, measured A3667 and RXCJ0352 boxes, sign decisiveness, and sharp falsification"
+
+summary: >-
+  Exact rational formalization of a specified cold-front evolution: light and dense sides carry
+  incoming and outgoing characteristic amplitude fields over Rat, impedance ratio z = c*q from
+  density contrast c and temperature factor q, one step shifts bulk amplitudes one site in their
+  direction of travel and produces outgoing interface amplitudes proved to be the unique pair
+  matching pressure and velocity. The subject is evolution and attainment: exact field formulas
+  for every evolved state, no outgoing signal before arrival, reversibility, exact segment energy
+  balance with the interface contributing nothing, a packet attaining exactly the reflected spike
+  R*A and transmitted spike T*A with exact energy split, a steady stream fixed by the evolution,
+  any prescribed reflection target attained by an explicit dense-side stream, and sign of the
+  attained reflection decided by z against 1. Measured layer on published-error rounded boxes:
+  A3667 (Vikhlinin et al. 2001, arXiv:astro-ph/0008496) evolves sign-decisive positive with ratio
+  in (362/1000, 566/1000); RXCJ0352.9+1941 (Sonkamble et al. 2024, arXiv:2404.19549, spectral
+  errors 90 percent confidence) sign is not determined, with explicit evolved negative, zero, and
+  positive witnesses at centre contrast 137/100; every A3667 box point reflects above every
+  RXCJ0352 box point; falsification thresholds are sharp iff statements. Printed centres and
+  errors are exact decimals in independent symmetric hard intervals with outward-rounded
+  temperature-factor brackets, so boxes are supersets of the observational squared-ratio sets:
+  bounds and sign cover the observational subsets, corner attainment is exact for the rounded box
+  only, and no covariance, posterior, or confidence conversion is claimed. Background main paper
+  Zenodo DOI 10.5281/zenodo.24525538 is CC BY 4.0, distinct from this Apache-2.0 Lean source by
+  Joe Bolle and Kai; Greg D. Partin's C19/c19-core is MIT-licensed, credited distinctly as
+  background only, not a coauthor, and no C19 result is used. Candidate model only; bounce
+  predicted, not measured.
+
+branch: mathematical physics
+
+entry_module: LeanPool.ColdFrontEvolution
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: ColdFrontEvolution original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  doi: 10.5281/zenodo.24525538
+  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/cold-front-evolution
+  github_repo: malahydeal/lean-pool
+  deposit_license: CC BY 4.0
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  Joe Bolle directed the research, selected the declared model and observational inputs, and is
+  responsible for the submission. Kai, an AI system, produced the Lean formalization and LeanPool
+  port; no substantial human-written Lean proof is claimed, so provenance is AI rather than mix.
+  The Lean code is original work by Joe Bolle and Kai, submitted with Joe Bolle's permission under
+  Apache-2.0. The background main paper, Zenodo DOI 10.5281/zenodo.24525538, is CC BY 4.0, a
+  distinct record and not the code license. Greg D. Partin's C19/c19-core is MIT-licensed and
+  credited as background only; Partin is not a coauthor, no C19 code is imported or copied, and no
+  C19 result is used. Observational inputs are credited to Vikhlinin et al. 2001
+  (arXiv:astro-ph/0008496) and Sonkamble et al. 2024 (arXiv:2404.19549).
+
+main_declarations:
+  - LeanPool.ColdFrontEvolution.interface_matching_unique
+  - LeanPool.ColdFrontEvolution.evolve_outgoing
+  - LeanPool.ColdFrontEvolution.no_early_signal
+  - LeanPool.ColdFrontEvolution.invEvolve_evolve
+  - LeanPool.ColdFrontEvolution.segmentEnergy_step
+  - LeanPool.ColdFrontEvolution.packet_reflection_attainment
+  - LeanPool.ColdFrontEvolution.packet_energy_split
+  - LeanPool.ColdFrontEvolution.steady_stream_attainment
+  - LeanPool.ColdFrontEvolution.target_reflection_attainment
+  - LeanPool.ColdFrontEvolution.reflection_sign_attainment
+  - LeanPool.ColdFrontEvolution.a3667_evolved_window
+  - LeanPool.ColdFrontEvolution.rxcj_evolved_sign_open
+  - LeanPool.ColdFrontEvolution.evolved_front_ordering
+  - LeanPool.ColdFrontEvolution.falsification_thresholds_sharp
+  - LeanPool.ColdFrontEvolution.capstone_cold_front_evolution
+
+main_results:
+
+  - declaration: LeanPool.ColdFrontEvolution.interface_matching_unique
+    informal: >-
+      The outgoing pair produced by the step is the unique pair matching pressure and velocity across the front at positive impedance ratio: the reflection law is derived from the matching conditions of the specified dynamics, not assumed.
+
+  - declaration: LeanPool.ColdFrontEvolution.evolve_outgoing
+    informal: >-
+      Exact field formulas for every evolved state: at reached sites the outgoing amplitudes are exactly the interface output of the incoming amplitudes that met at the front t-1-k steps in; at unreached sites they are the initial outgoing field shifted outward.
+
+  - declaration: LeanPool.ColdFrontEvolution.no_early_signal
+    informal: >-
+      Finite propagation: a packet starting n sites out has produced no outgoing amplitude anywhere after any t at most n steps; the front cannot respond before arrival.
+
+  - declaration: LeanPool.ColdFrontEvolution.invEvolve_evolve
+    informal: >-
+      Inverse evolution undoes evolution after any number of steps: the specified dynamics loses no information.
+
+  - declaration: LeanPool.ColdFrontEvolution.segmentEnergy_step
+    informal: >-
+      One-step segment energy balance: segment energy changes by exactly the far-edge boundary terms, incoming energy entering minus outgoing energy leaving; the interface contributes nothing.
+
+  - declaration: LeanPool.ColdFrontEvolution.packet_reflection_attainment
+    informal: >-
+      Packet attainment: a spike A starting n sites out, evolved n+1+k steps, is exactly the reflected spike R*A at light site k and transmitted spike T*A at dense site k, incoming fields zero, no outgoing amplitude elsewhere.
+
+  - declaration: LeanPool.ColdFrontEvolution.packet_energy_split
+    informal: >-
+      Attained reflected and transmitted spikes carry exactly the reflected and transmitted fractions of incident energy A^2, fractions sum to the whole, and segment energy of the evolved state equals A^2 in any segment containing the attained site.
+
+  - declaration: LeanPool.ColdFrontEvolution.steady_stream_attainment
+    informal: >-
+      The constant two-sided stream with outgoing fields at the interface output is a fixed point of the evolution at every step count, with continuous pressure, velocity, and flux across the front.
+
+  - declaration: LeanPool.ColdFrontEvolution.target_reflection_attainment
+    informal: >-
+      Any prescribed outgoing target Y is attained by the explicit dense-side incoming amplitude D = ((z+1)*Y - (z-1)*A)/2, as a steady stream fixed by the evolution; exact cancellation is attained, so vanishing reflection alone does not prove matching with a dense-side stream present.
+
+  - declaration: LeanPool.ColdFrontEvolution.reflection_sign_attainment
+    informal: >-
+      Sign of the attained reflection for a positive incident packet: positive iff z > 1, negative iff z < 1, zero iff z = 1, at every attained site.
+
+  - declaration: LeanPool.ColdFrontEvolution.a3667_evolved_window
+    informal: >-
+      For every point of the A3667 rounded box (Vikhlinin et al. 2001, arXiv:astro-ph/0008496), the attained reflected ratio lies in (362/1000, 566/1000), sign decisive positive, reflected energy fraction in (131/1000, 321/1000). Bounds cover the observational subset inside the outward-rounded superset box.
+
+  - declaration: LeanPool.ColdFrontEvolution.rxcj_evolved_sign_open
+    informal: >-
+      RXCJ0352.9+1941 sign is not determined (Sonkamble et al. 2024, arXiv:2404.19549): at centre contrast 137/100, temperature factors 70/100, 100/137, and 80/100 inside the box evolve to negative, zero, and positive reflected packets.
+
+  - declaration: LeanPool.ColdFrontEvolution.evolved_front_ordering
+    informal: >-
+      Every A3667 box point evolves to a reflected ratio strictly above every RXCJ0352 box point, difference in (260/1000, 622/1000), even though the RXCJ0352 sign is open.
+
+  - declaration: LeanPool.ColdFrontEvolution.falsification_thresholds_sharp
+    informal: >-
+      Sharp falsification thresholds: evolved ratio at most eps iff z at most (1+eps)/(1-eps), at least eps iff z at least that, for eps in (-1,1); wrong-sign reflection against the ordering and reflected energy fraction at or above 1 are impossible.
+
+  - declaration: LeanPool.ColdFrontEvolution.capstone_cold_front_evolution
+    informal: >-
+      Capstone: unique interface matching, exact packet attainment, no early signal, A3667 sign-decisive window, RXCJ0352 sign open with evolved witnesses, and front ordering on the whole boxes. Candidate model only; bounce predicted, not measured.
+
+# Overlap note: BounceInterface proves a sharp-interface reflection law with
+# stacks and cold-front boxes; ColdFrontMeasured proves measurement theory for
+# that law with no state evolution; CoupledWaveReflection proves generic
+# two-medium characteristic evolution at declared impedances with no
+# contrast-temperature factorization and no measured boxes. This project
+# re-proves none of their mains. Its object is the cold-front evolution
+# itself: contrast-temperature parameterization, packet and steady
+# attainment, and sign and falsification of attained reflected packets over
+# the two measured boxes, with kill criteria stated on evolved states.
+tags:
+  - mathematical-physics
+  - scattering
+  - discrete-dynamics
+  - attainment
+  - interval-arithmetic
+
+msc:
+  - "81Q05"
+  - "35P25"
