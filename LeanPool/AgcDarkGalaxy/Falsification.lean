@@ -14,10 +14,10 @@ public import LeanPool.AgcDarkGalaxy.SurfaceBrightness
 # Deterministic detection thresholds and follow-up geometry
 
 A deterministic surface-brightness cut gives a mass threshold at fixed
-radius and mass-to-light ratio. Separate inequalities give the stipulated
-aperture readings, grid fractions, and the area change in a 5-arcsecond
-localization scenario. Monaci et al. (2026), section 4, propose spatially
-resolved H I and deeper optical imaging. The area calculation quantifies
+radius and mass-to-light ratio. Separate inequalities describe the archived aperture readings,
+finite recovery fractions, and the area change in a 5-arcsecond localization scenario.
+Monaci et al. (2026), section 4, propose spatially resolved H I and deeper optical imaging.
+The area calculation quantifies
 one consequence of localization under a prescribed search-area model.
 -/
 
@@ -124,9 +124,9 @@ theorem nondetection_radius_gap {lim q k re m : Rat}
   exact ⟨(threshold_le_iff hq hk hre).mpr hlo,
     (lt_threshold_iff hq hk (by grind)).mpr hhi, thresholdMass_doubling_radius⟩
 
-/-- Three stipulated cells have recovery fractions below one half, and one
+/-- Three archived cells have recovery fractions below one half, and one
 has a fraction above one half. The unrecovered fraction is three fifths
-in the stipulated radius-6 kpc, 10 ^ 8 solar mass, 60-degree cell. -/
+in the archived radius-6 kpc, 10 ^ 8 solar mass, 60-degree cell. -/
 theorem stipulated_low_completeness :
     completeness gridRe6M1e8I60 gridTrials < 1 / 2
       ∧ completeness gridRe6M1e8I80 gridTrials < 1 / 2
@@ -137,8 +137,8 @@ theorem stipulated_low_completeness :
     grid_re4_m5e7_fractions.2.1, grid_re2_m5e7_fractions.1]
   grind
 
-/-- Magnitude cut at five in squared form, together with the two stipulated
-signed readings being below five. -/
+/-- The squared form of the magnitude cut at five. Both rounded archival signed
+aperture readings lie below five. -/
 theorem snr_decision_threshold {flux sigmaPix area : Rat}
     (hs : sigmaPix ≠ 0) (ha : 0 < area) :
     (25 ≤ snrSq flux sigmaPix area
@@ -165,7 +165,7 @@ theorem positive_emission_recovery_iff {flux sigmaPix area : Rat}
   and_congr Iff.rfl (snr_decision_threshold hs ha).1
 
 /-- Deterministic brightness and squared magnitude cuts, the signed
-positive-emission condition, and a stipulated recovery fraction. -/
+positive-emission condition, and an archived recovery fraction. -/
 theorem deterministic_detection_thresholds {lim m q k re flux sigmaPix area : Rat}
     (hq : 0 < q) (hk : 0 < k) (hre : 0 < re)
     (hs : sigmaPix ≠ 0) (ha : 0 < area) :
@@ -227,7 +227,7 @@ beam dilution strictly dims; pinpoint scenario shrinks
 search area by 324; threshold mass quadruples under radius
 doubling. Candidate only, not a confirmed dark galaxy:
 every number is conditional on its declared inputs, cited
-to Monaci et al. 2026 or stipulated in the model. -/
+from Monaci et al. 2026 and the December 26 support record, with stipulated localization. -/
 theorem agc_capstone_fence {q k sb src beam lim re star : Rat}
     (hq : 0 < q) (hk : 0 < k)
     (hsb : 0 < sb) (hsrc : 0 < src) (hbeam : 0 < beam)
@@ -259,7 +259,7 @@ theorem agc_capstone_fence {q k sb src beam lim re star : Rat}
     pinpoint_shrink_vs_fashi_prior (by grind), thresholdMass_doubling_radius,
     hi_over_relhic_ceiling.1⟩
 
-/-- Stipulated signed readings, grid fractions, and the square-law
+/-- Rounded archival signed readings, finite trial fractions, and the square-law
 localization comparison under the declared scenario. -/
 theorem followup_scenario_comparisons {k : Rat} (hk : k ≠ 0) :
     apertureSnrGRe2 < 1

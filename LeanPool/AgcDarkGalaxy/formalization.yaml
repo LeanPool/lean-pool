@@ -7,7 +7,8 @@ project:
     ratio, two readings at ordered positive apertures uniquely identify stellar mass and squared
     half-light radius. The projected deterministic cut scales the exact threshold mass by the positive
     area factor. Monaci et al. supply the astronomical input values and the published mock-visibility
-    examples. The separate aperture readings and recovery counts are stipulated model inputs.
+    examples. The separate December 26 archive supplies the rounded aperture readings and
+    finite recovery fractions for the named cells.
   authors:
   - Joe Bolle
   - Kai
@@ -36,9 +37,20 @@ sources:
   note: Section 3.4 tests 25 mass–radius combinations per mass-to-light ratio and gives two visibility
     radii at the same injected mass. The 32/25 ratio in Lean instead compares mass thresholds at
     a common model brightness cut. Section 3.1 uses the projected neighbour separations in a tidal-tail
-    comparison, while the twenty-H I-radius comparison is arithmetic added here. The separate December
-    26 aperture readings and recovery counts are stipulated Lean inputs awaiting an archival reference.
+    comparison, while the twenty-H I-radius comparison is arithmetic added here.
   location: §§3.1, 3.4 and 4
+- title: Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests
+  authors:
+  - Joseph Bolle
+  id: https://doi.org/10.5281/zenodo.25661461
+  type: dataset
+  relationship: other
+  license: CC-BY-4.0
+  note: The December 26 report (04-agc322753.md) describes Legacy DR10 g-band exponential-disc
+    injections at mass-to-light ratio 0.5, with 60 trials per cell. The recovery criterion
+    is signal-to-noise strictly greater than five. The results file (04-agc-results.json) reports finite recovery fractions.
+    The Lean counts reconstruct the named g-band cells from the fractions and denominator.
+    The two signed aperture readings use the archived g-band values rounded to two decimals.
 - title: A concise reference to projected Sérsic quantities
   authors:
   - Alister W. Graham
@@ -59,7 +71,8 @@ status:
     ratio, two readings at ordered positive apertures uniquely identify stellar mass and squared
     half-light radius. The projected deterministic cut scales the exact threshold mass by the positive
     area factor. Monaci et al. supply the astronomical input values and the published mock-visibility
-    examples. The separate aperture readings and recovery counts are stipulated model inputs.
+    examples. The separate December 26 archive supplies the rounded aperture readings and
+    finite recovery fractions for the named cells.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -204,8 +217,8 @@ automation:
 fidelity:
   divergences: The rational brightness coefficient incorporates the half-light factor. Inclination
     is a stipulated projected-area factor. Beam dilution follows the declared area model, and the
-    5-arcsecond localization is a stipulated scenario. The aperture readings and recovery counts
-    are stipulated model inputs. Positive-emission recovery adds a positive-flux condition to the
+    5-arcsecond localization is a stipulated scenario. The aperture values round the archived readings, and the recovery counts
+    encode finite fractions from the archived trials. Positive-emission recovery adds a positive-flux condition to the
     squared signal-to-noise magnitude cut.
 review:
   status: agent-reviewed

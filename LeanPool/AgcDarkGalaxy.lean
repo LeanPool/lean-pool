@@ -38,3 +38,9 @@ Main declarations: `LeanPool.AgcDarkGalaxy.two_apertures_identify`,
 Tags: mathematical-physics, identifiability, astrophysics
 MSC: 85A99, 62P35
 -/
+
+/-!
+The [December 26 support record](https://doi.org/10.5281/zenodo.25661461) records the
+g-band aperture photometry and the 60-trial injection grid. The aperture readings are
+rounded to two decimals, and grid calculations describe the reported trial fractions.
+-/

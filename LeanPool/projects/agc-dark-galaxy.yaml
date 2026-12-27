@@ -5,7 +5,9 @@ summary: The single half-light brightness reading admits equal values at differe
   two readings at ordered positive apertures uniquely identify stellar mass and squared half-light
   radius. The projected deterministic cut scales the exact threshold mass by the positive area factor.
   Monaci et al. supply the astronomical input values and the published mock-visibility examples.
-  The separate aperture readings and recovery counts are stipulated model inputs.
+  The separately archived December 26 reanalysis supplies rounded g-band aperture readings and
+  finite recovery fractions from 60 trials per cell at mass-to-light ratio 0.5.
+  See https://doi.org/10.5281/zenodo.25661461.
 branch: mathematical physics
 entry_module: LeanPool.AgcDarkGalaxy
 license: Apache-2.0
@@ -74,7 +76,7 @@ main_results:
   informal: The squared signal-to-noise magnitude scales with flux squared and inverse area, and
     the magnitude cut has an equivalent squared flux bound.
 - declaration: LeanPool.AgcDarkGalaxy.completeness_grid_radius_dependence
-  informal: In the stipulated grid, 50-million-solar-mass face-on fractions are 5/6, 1/60 and 0 at
+  informal: In the archived 60-trial grid, 50-million-solar-mass face-on fractions are 5/6, 1/60 and 0 at
     effective radii 2, 4 and 6 kpc. At 100 million solar masses and radius 6 kpc, recovery is 2/5
     at 60° and 3/10 at 80°.
 - declaration: LeanPool.AgcDarkGalaxy.completeness_bounds
@@ -102,7 +104,7 @@ main_results:
     324 and 441 relative to the two stated priors.
 - declaration: LeanPool.AgcDarkGalaxy.deterministic_detection_thresholds
   informal: The deterministic brightness cut separates masses at the model threshold for a fixed
-    radius and mass-to-light ratio. The threshold quadruples with radius doubling. A stipulated cell
+    radius and mass-to-light ratio. The threshold quadruples with radius doubling. One archived grid cell
     has recovery fraction below one half. Positive-emission recovery requires positive flux and flux
     squared at least 25 times the noise squared.
 - declaration: LeanPool.AgcDarkGalaxy.agc_capstone_fence
@@ -110,7 +112,7 @@ main_results:
     impossibilities, completeness collapse with radius, strict beam dimming, pinpoint shrink 324,
     threshold quadrupling, RELHIC factor 2000/3. Candidate only.'
 - declaration: LeanPool.AgcDarkGalaxy.followup_scenario_comparisons
-  informal: The stipulated signed aperture readings are below 1 and 0 respectively, two stipulated
+  informal: The rounded archival aperture readings are below 1 and 0 respectively, two archived grid
     cells have recovery fractions below one half, and the localization scenario gives area ratios
     324 and 441 against the stated priors.
 tags:

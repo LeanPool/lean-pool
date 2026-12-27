@@ -14,15 +14,16 @@ public import Mathlib.Algebra.Order.Field.Rat
 
 Monaci, Forbes, Couch, and Brodie (2026), DOI 10.1093/mnras/stag1874,
 supply the rounded astronomical constants and the published mock-visibility
-settings. The December 26 aperture readings and recovery counts used in the
-Lean model are stipulated inputs.
+settings. The [December 26 support record](https://doi.org/10.5281/zenodo.25661461)
+supplies a separate g-band aperture analysis. The report describes the methods, and
+`04-agc-results.json` gives the aperture readings and injection recovery fractions.
 
 At mass-to-light ratio q, m / q gives total luminosity. Mean surface brightness
 inside the half-light radius uses half that luminosity. The model absorbs the
 factor of two into k, so k is twice the geometric aperture coefficient.
 For example, the circular-aperture convention corresponds to twice pi.
 The exact rational results concern this scaling law, squared aperture noise
-and signal-to-noise, and recovered-over-trials fractions on stipulated grids.
+and signal-to-noise, and recovered-over-trials fractions for the archived cells.
 -/
 
 namespace LeanPool.AgcDarkGalaxy
@@ -124,71 +125,70 @@ Declared inputs: Monaci et al. 2026. -/
 Declared input: Monaci et al. 2026. -/
 @[expose] def paperVisibleRadiusOne : Rat := 4
 
-/-- Stipulated aperture-recovery grid with Legacy DR10 g-band settings:
-exponential disc, mass-to-light ratio 0.5 and 60 trials per cell.
-At mass 5 * 10 ^ 7 solar masses, effective radius 2 kpc, and face-on inclination,
-the stipulated recovered count is 50. -/
+/-- The December 26 Legacy DR10 g-band grid uses exponential discs, mass-to-light ratio
+0.5, signal-to-noise strictly above five, and 60 trials per cell. For `5 * 10 ^ 7` solar masses,
+effective radius 2 kpc, and face-on inclination, the archived fraction gives 50 recoveries. -/
 @[expose] def gridRe2M5e7I0 : Rat := 50
 
-/-- Stipulated recovered count, `5 * 10 ^ 7`, radius
-2 kpc, inclination 60 degrees: 60 of 60. Stipulated model input. -/
+/-- Recovered count from the archived fraction, `5 * 10 ^ 7`, radius
+2 kpc, inclination 60 degrees: 60 of 60. -/
 @[expose] def gridRe2M5e7I60 : Rat := 60
 
-/-- Stipulated recovered count, `5 * 10 ^ 7`, radius
-2 kpc, inclination 80 degrees: 60 of 60. Stipulated model input. -/
+/-- Recovered count from the archived fraction, `5 * 10 ^ 7`, radius
+2 kpc, inclination 80 degrees: 60 of 60. -/
 @[expose] def gridRe2M5e7I80 : Rat := 60
 
-/-- Stipulated recovered count, `5 * 10 ^ 7`, radius
-4 kpc, face-on: 1 of 60. Stipulated model input. -/
+/-- Recovered count from the archived fraction, `5 * 10 ^ 7`, radius
+4 kpc, face-on: 1 of 60. -/
 @[expose] def gridRe4M5e7I0 : Rat := 1
 
-/-- Stipulated recovered count, `5 * 10 ^ 7`, radius
-4 kpc, inclination 60 degrees: 4 of 60. Stipulated model input. -/
+/-- Recovered count from the archived fraction, `5 * 10 ^ 7`, radius
+4 kpc, inclination 60 degrees: 4 of 60. -/
 @[expose] def gridRe4M5e7I60 : Rat := 4
 
-/-- Stipulated recovered count, `5 * 10 ^ 7`, radius
-4 kpc, inclination 80 degrees: 1 of 60. Stipulated model input. -/
+/-- Recovered count from the archived fraction, `5 * 10 ^ 7`, radius
+4 kpc, inclination 80 degrees: 1 of 60. -/
 @[expose] def gridRe4M5e7I80 : Rat := 1
 
-/-- Stipulated recovered count, `5 * 10 ^ 7`, radius
-6 kpc, face-on: 0 of 60. Stipulated model input. -/
+/-- Recovered count from the archived fraction, `5 * 10 ^ 7`, radius
+6 kpc, face-on: 0 of 60. -/
 @[expose] def gridRe6M5e7I0 : Rat := 0
 
-/-- Stipulated recovered count, `10 ^ 8`, radius 4 kpc,
-face-on: 50 of 60. Stipulated model input. -/
+/-- Recovered count from the archived fraction, `10 ^ 8`, radius 4 kpc,
+face-on: 50 of 60. -/
 @[expose] def gridRe4M1e8I0 : Rat := 50
 
-/-- Stipulated recovered count, `10 ^ 8`, radius 4 kpc,
-inclination 60 degrees: 51 of 60. Stipulated model input. -/
+/-- Recovered count from the archived fraction, `10 ^ 8`, radius 4 kpc,
+inclination 60 degrees: 51 of 60. -/
 @[expose] def gridRe4M1e8I60 : Rat := 51
 
-/-- Stipulated recovered count, `10 ^ 8`, radius 4 kpc,
-inclination 80 degrees: 58 of 60. Stipulated model input. -/
+/-- Recovered count from the archived fraction, `10 ^ 8`, radius 4 kpc,
+inclination 80 degrees: 58 of 60. -/
 @[expose] def gridRe4M1e8I80 : Rat := 58
 
-/-- Stipulated recovered count, `10 ^ 8`, radius 6 kpc,
-face-on: 23 of 60. Stipulated model input. -/
+/-- Recovered count from the archived fraction, `10 ^ 8`, radius 6 kpc,
+face-on: 23 of 60. -/
 @[expose] def gridRe6M1e8I0 : Rat := 23
 
-/-- Stipulated recovered count, `10 ^ 8`, radius 6 kpc,
-inclination 60 degrees: 24 of 60. Stipulated model input. -/
+/-- Recovered count from the archived fraction, `10 ^ 8`, radius 6 kpc,
+inclination 60 degrees: 24 of 60. -/
 @[expose] def gridRe6M1e8I60 : Rat := 24
 
-/-- Stipulated recovered count, `10 ^ 8`, radius 6 kpc,
-inclination 80 degrees: 18 of 60. Stipulated model input. -/
+/-- Recovered count from the archived fraction, `10 ^ 8`, radius 6 kpc,
+inclination 80 degrees: 18 of 60. -/
 @[expose] def gridRe6M1e8I80 : Rat := 18
 
-/-- Stipulated recovered count, `3 * 10 ^ 7`, radius
-2 kpc, face-on: 9 of 60 (15 percent). Stipulated model input. -/
+/-- Recovered count from the archived fraction, `3 * 10 ^ 7`, radius
+2 kpc, face-on: 9 of 60 (15 percent). -/
 @[expose] def gridRe2M3e7I0 : Rat := 9
 
-/-- Trials per stipulated grid cell, 60. Stipulated model input. -/
+/-- Trials per archived grid cell, 60. -/
 @[expose] def gridTrials : Rat := 60
 
-/-- Stipulated g-band aperture signal-to-noise at radius 2 kpc, rounded to 0.07. -/
+/-- Archived g-band aperture signal-to-noise at radius 2 kpc, rounded to 0.07. -/
 @[expose] def apertureSnrGRe2 : Rat := 7 / 100
 
-/-- Stipulated g-band aperture signal-to-noise at radius 6 kpc, rounded to -1.07. -/
+/-- Archived g-band aperture signal-to-noise at radius 6 kpc, rounded to -1.07. -/
 @[expose] def apertureSnrGRe6 : Rat := -107 / 100
 
 /-! ## Model definitions -/

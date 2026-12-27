@@ -13,9 +13,10 @@ public import LeanPool.AgcDarkGalaxy.Basic
 
 The squared aperture signal-to-noise magnitude falls with increasing area
 at fixed flux and per-pixel noise. Monaci et al. (2026), section 3.4, supply
-the published mock-visibility settings. The separate December 26 aperture
-grid uses stipulated counts with Legacy DR10 g-band settings and 60 trials
-per cell. Its fractions compare the stipulated counts across radius cells.
+the published mock-visibility settings. The separate
+[December 26 aperture reanalysis](https://doi.org/10.5281/zenodo.25661461) uses
+Legacy DR10 g-band settings and 60 trials per cell. The finite recovery fractions
+compare the archived counts across radius cells.
 The variance factor is a separate algebraic bound whose statistical use
 requires a sampling model.
 -/
@@ -192,7 +193,7 @@ theorem completeness_anti_trials
 
 /-- Abstract variance bound for a declared fraction: the
 Bernoulli factor over `n` trials is at most `1 / (4 * n)`.
-At the stipulated grid's 60 trials per cell that ceiling is
+At the archived grid's 60 trials per cell that ceiling is
 `1 / 240`. Applying this to a real grid needs a sampling
 model; the lemma alone asserts none. -/
 theorem completeness_variance_bound {p n : Rat}
@@ -218,7 +219,7 @@ theorem completeness_variance_nonneg {p n : Rat}
     0 ≤ p * (1 - p) / n :=
   div_nonneg_of (variance_factor_nonneg h0 h1) hn
 
-/-! ## Declared stipulated grid: exact fractions -/
+/-! ## Archived grid fractions -/
 
 theorem grid_re2_m5e7_fractions :
     completeness gridRe2M5e7I0 gridTrials = 5 / 6
@@ -265,7 +266,7 @@ theorem grid_re2_m3e7_fraction :
 /-- The radius drop at fixed declared mass `5 * 10 ^ 7`,
 face-on: completeness falls from `5 / 6` at radius 2 kpc to
 `1 / 60` at radius 4 kpc, a drop of `49 / 60`, and to zero
-at radius 6 kpc. Declared stipulated grid inputs. -/
+at radius 6 kpc. The inputs are counts derived from the archived fractions. -/
 theorem grid_radius_drop_face_on :
     completeness gridRe2M5e7I0 gridTrials
         - completeness gridRe4M5e7I0 gridTrials = 49 / 60
@@ -291,7 +292,7 @@ theorem grid_radius_drop_i60 :
 restore completeness at radius 6 kpc: every declared
 inclination cell stays at or below `2 / 5`, below the
 `5 / 6` achieved at half the mass and radius 2 kpc.
-Declared stipulated grid inputs. -/
+The inputs are counts derived from the archived fractions. -/
 theorem grid_mass_doubling_not_enough_at_re6 :
     completeness gridRe6M1e8I0 gridTrials ≤ 2 / 5
       ∧ completeness gridRe6M1e8I60 gridTrials ≤ 2 / 5
@@ -330,7 +331,7 @@ to the radius drop: at `5 * 10 ^ 7` and radius 4 kpc the
 three inclination cells span `1 / 60` to `1 / 15`, while the
 radius 2 to 4 kpc face-on drop is `49 / 60`. In this grid,
 radius is the load-bearing variable, inclination is not.
-Declared stipulated grid inputs. -/
+The inputs are counts derived from the archived fractions. -/
 theorem grid_inclination_spread_small :
     completeness gridRe4M5e7I60 gridTrials
         - completeness gridRe4M5e7I0 gridTrials = 1 / 20
@@ -341,7 +342,7 @@ theorem grid_inclination_spread_small :
     gridRe2M5e7I0 gridTrials
   grind
 
-/-- Main declaration: completeness on the stipulated
+/-- Main declaration: recovery fractions on the archived
 grid, exact fractions, with the radius dependence stated as
 the headline. At declared mass `5 * 10 ^ 7` recovery goes
 `5 / 6` to `1 / 60` to `0` as radius goes 2 to 4 to 6 kpc
@@ -388,13 +389,9 @@ theorem completeness_bounds {recovered recovered' trials p : Rat}
 
 /-! ## Declared aperture readings at the beam intersection -/
 
-/-- The declared stipulated aperture readings at the beam
-intersection show no excess: both signal-to-noise values
-are below 1 in the positive direction, and the radius
-6 kpc reading is negative. Declared rounded inputs,
-2026-12-26 reanalysis. A non-excess in an aperture is not
-proof of absence; the completeness grid above is exactly
-the statement of what such an aperture can miss. -/
+/-- Both rounded g-band aperture readings from the December 26 reanalysis are below one.
+The radius-6 kpc reading is negative. The grid above gives finite injection recovery
+fractions under the stated aperture settings. -/
 theorem stipulated_aperture_snr_bounds :
     apertureSnrGRe2 < 1
       ∧ apertureSnrGRe6 < 0
