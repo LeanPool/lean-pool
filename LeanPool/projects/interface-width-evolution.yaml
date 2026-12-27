@@ -1,0 +1,150 @@
+slug: interface-width-evolution
+
+title: "Finite-width interface evolution: kw reflection attenuation, attained spike train, steady and alternating modes, and identifiability"
+
+summary: >-
+  Exact rational formalization of a specified finite-width interface
+  layer dynamics. Declared parameters are positive impedances zL, zR,
+  wavenumber k, and width w, entering only through q=k*w. The layer
+  carries one internal amplitude updated each step by the
+  width-weighted average (q*x+a)/(1+q) of its previous value and the
+  incident amplitude; reflected and transmitted outputs are the sharp
+  coefficients, derived from the unique pressure/velocity matching
+  pair, times the new internal amplitude. The evolution is linear and
+  contracting with retention q/(1+q), causal, and exactly energy
+  balanced with stored layer energy and a declared nonnegative
+  dissipation. An incident spike attains a reflected train with peak
+  attenuated by 1/(1+q), amplitude sum equal to the full sharp
+  amplitude, and train energy attenuated by 1/(1+2q) carrying the
+  sharp reflected fraction. A steady stream is attained unattenuated
+  at quantitative rate q/(q+t); an alternating stream attains a
+  periodic orbit attenuated by 1/(1+2q). Sharp law recovered
+  quantitatively as q tends to zero; reflection vanishes
+  quantitatively as q grows; q is identified exactly by the attained
+  peak ratio while k and w separately are not. Distinct from
+  BounceInterface (sharp-interface law, coherent stacks, cold-front
+  boxes) and CoupledWaveReflection (coupled two-medium sharp
+  evolution): this is finite-width layer evolution attainment, with
+  no stack, cold-front box, or C19 sector claim. C19 foundation is
+  Greg D. Partin's construction, credited distinctly, not a coauthor,
+  no C19 result used. Candidate model only; physical realization of
+  the layer dynamics remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.InterfaceWidthEvolution
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: InterfaceWidthEvolution original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/interface-width-evolution
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean formalization by Joe Bolle with Kai (AI);
+  Joe Bolle directed the research, selected the model, and
+  is responsible for the submission, on branch
+  malahydeal/interface-width-evolution of malahydeal/lean-pool.
+  This Apache-2.0 Lean source is distinct from the CC BY 4.0
+  Zenodo background record 10.5281/zenodo.24525538 (main
+  paper) by Joseph Bolle, cited in formalization.yaml. The
+  C19 lattice foundation is Greg D. Partin's work (MIT),
+  credited distinctly there and in the module docs; Partin
+  is not a coauthor of this project and no C19 result is
+  used.
+
+main_declarations:
+  - LeanPool.InterfaceWidthEvolution.evolution_linear_contraction
+  - LeanPool.InterfaceWidthEvolution.causality_and_bounds
+  - LeanPool.InterfaceWidthEvolution.energy_balance_storage_dissipation
+  - LeanPool.InterfaceWidthEvolution.sharp_coefficients_derived
+  - LeanPool.InterfaceWidthEvolution.peak_reflection_attenuation
+  - LeanPool.InterfaceWidthEvolution.train_amplitude_sum_preserved
+  - LeanPool.InterfaceWidthEvolution.reflected_energy_attenuation
+  - LeanPool.InterfaceWidthEvolution.steady_mode_attained
+  - LeanPool.InterfaceWidthEvolution.oscillatory_mode_attenuated
+  - LeanPool.InterfaceWidthEvolution.sign_and_range_regimes
+  - LeanPool.InterfaceWidthEvolution.sharp_limit_recovery
+  - LeanPool.InterfaceWidthEvolution.wide_interface_limit
+  - LeanPool.InterfaceWidthEvolution.identifiability_kw
+  - LeanPool.InterfaceWidthEvolution.falsification_kill_criteria
+  - LeanPool.InterfaceWidthEvolution.capstone_interface_width_evolution
+
+main_results:
+  - declaration: LeanPool.InterfaceWidthEvolution.evolution_linear_contraction
+    informal: >-
+      The layer evolution is linear (superposition, scaling, zero fixed) and contracting: same-stream state difference decays by exactly the retention power.
+  - declaration: LeanPool.InterfaceWidthEvolution.causality_and_bounds
+    informal: >-
+      State depends only on past incident amplitudes; no outgoing signal before arrival; bounded stream gives exact retention-weighted state and reflected bounds.
+  - declaration: LeanPool.InterfaceWidthEvolution.energy_balance_storage_dissipation
+    informal: >-
+      Exact per-step and summed energy balance: incident flux equals outgoing flux plus stored-energy change plus nonnegative dissipation; total outgoing bounded by incident plus initial storage.
+  - declaration: LeanPool.InterfaceWidthEvolution.sharp_coefficients_derived
+    informal: >-
+      Sharp coefficients derived from the unique pressure/velocity matching pair; zero width recovers the sharp law in one step from any state.
+  - declaration: LeanPool.InterfaceWidthEvolution.peak_reflection_attenuation
+    informal: >-
+      Incident spike attains reflected train with peak attenuated by 1/(1+q), exact per-step amplitude, strict below sharp peak at positive q.
+  - declaration: LeanPool.InterfaceWidthEvolution.train_amplitude_sum_preserved
+    informal: >-
+      Reflected and transmitted train amplitude sums equal sharp amplitudes times (1 - retention^n); reflected sum never exceeds sharp amplitude.
+  - declaration: LeanPool.InterfaceWidthEvolution.reflected_energy_attenuation
+    informal: >-
+      Train outgoing energy equals energyAtten(q)=1/(1+2q) times incident energy times (1-retention^(2n)); reflected part carries the sharp reflected fraction.
+  - declaration: LeanPool.InterfaceWidthEvolution.steady_mode_attained
+    informal: >-
+      Steady stream is a fixed point attained with exact retention-power error and quantitative q/(q+t) rate; no steady attenuation.
+  - declaration: LeanPool.InterfaceWidthEvolution.oscillatory_mode_attenuated
+    informal: >-
+      Alternating stream attains a periodic orbit with reflected amplitude attenuated by 1/(1+2q); general initial state converges by retention power.
+  - declaration: LeanPool.InterfaceWidthEvolution.sign_and_range_regimes
+    informal: >-
+      Reflection sign is sign of impedance jump, |R|<1, transmission in (0,2) exceeding 1 iff stiffening; attenuation strictly decreasing and retention strictly increasing in q; train sign regimes.
+  - declaration: LeanPool.InterfaceWidthEvolution.sharp_limit_recovery
+    informal: >-
+      Quantitative sharp recovery as q tends to zero: peak error at most q times sharp peak, epsilon form with explicit threshold.
+  - declaration: LeanPool.InterfaceWidthEvolution.wide_interface_limit
+    informal: >-
+      Quantitative wide-interface vanishing: past explicit thresholds peak, attenuation factors, and 1-retention are below any tolerance.
+  - declaration: LeanPool.InterfaceWidthEvolution.identifiability_kw
+    informal: >-
+      q=k*w recovered exactly from attained peak ratio; attenuation and retention injective; evolution depends only on product k*w, so k and w separately not identifiable.
+  - declaration: LeanPool.InterfaceWidthEvolution.falsification_kill_criteria
+    informal: >-
+      Peak or alternating response at sharp amplitude, train energy above bound, wrong sign, early signal, energy jump off account, and steady attenuation are impossible in evolved states.
+  - declaration: LeanPool.InterfaceWidthEvolution.capstone_interface_width_evolution
+    informal: >-
+      Capstone: attenuated peak, preserved train sum, attenuated train energy, unattenuated steady mode, attenuated alternating mode, fraction partition, q identification. Candidate only.
+
+# Overlap note: BounceInterface treats a sharp-interface reflection
+# law with coherent stacks and cold-front boxes;
+# CoupledWaveReflection treats coupled two-medium evolution across a
+# sharp interface. This project re-proves none of their mains; its
+# subject is finite-width layer evolution and attained attenuation,
+# with no stack, cold-front box, or C19 sector claim. Credits: C19
+# foundation Greg D. Partin (MIT, distinct, not a coauthor, no C19
+# result used); background Joseph Bolle, Zenodo
+# 10.5281/zenodo.24525538, CC BY 4.0, distinct from this Apache-2.0
+# Lean source.
+tags:
+  - mathematical-physics
+  - wave-equation
+  - interface
+  - falsification
+
+msc:
+  - 35L05
+  - 82B20
