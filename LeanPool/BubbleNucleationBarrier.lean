@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -7,44 +8,60 @@ module
 
 public import LeanPool.BubbleNucleationBarrier.Attainment
 public import LeanPool.BubbleNucleationBarrier.Basic
+public import LeanPool.BubbleNucleationBarrier.Collapse
 public import LeanPool.BubbleNucleationBarrier.Evolution
 public import LeanPool.BubbleNucleationBarrier.Falsification
 public import LeanPool.BubbleNucleationBarrier.Regimes
 
 /-!
-# BubbleNucleationBarrier
+# Bubble nucleation barrier and nonnegative collapse
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known relations
-and the specified dynamics.
+Source: url:https://github.com/malahydeal/lean-pool/tree/11c3febb3001498cd43c761eeb028d4bc04cb881/LeanPool/BubbleNucleationBarrier
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.BubbleNucleationBarrier.known_nucleation_relations`,
+  `LeanPool.BubbleNucleationBarrier.barrier_is_maximum_on_nonneg_radius`,
+  `LeanPool.BubbleNucleationBarrier.radius_sign_regimes`,
+  `LeanPool.BubbleNucleationBarrier.deviation_evolution_closed_form`,
+  `LeanPool.BubbleNucleationBarrier.energy_falls_along_evolution`,
+  `LeanPool.BubbleNucleationBarrier.supercritical_growth_attainment`,
+  `LeanPool.BubbleNucleationBarrier.subcritical_collapse_attainment`,
+  `LeanPool.BubbleNucleationBarrier.critical_frozen_and_driven_attainment`,
+  `LeanPool.BubbleNucleationBarrier.barrier_scaling_laws`,
+  `LeanPool.BubbleNucleationBarrier.no_barrier_regimes`,
+  `LeanPool.BubbleNucleationBarrier.laplace_pressure_threshold`,
+  `LeanPool.BubbleNucleationBarrier.identification_from_critical_and_barrier`,
+  `LeanPool.BubbleNucleationBarrier.identification_obstructions`,
+  `LeanPool.BubbleNucleationBarrier.falsification_kill_criteria`,
+  `LeanPool.BubbleNucleationBarrier.capstone_bubble_nucleation_barrier`,
+  `LeanPool.BubbleNucleationBarrier.admissibleIter_eq_max`,
+  `LeanPool.BubbleNucleationBarrier.admissible_energy_descent`,
+  `LeanPool.BubbleNucleationBarrier.admissibleIter_zero_iff`,
+  `LeanPool.BubbleNucleationBarrier.admissible_finite_extinction_iff`,
+  `LeanPool.BubbleNucleationBarrier.admissible_supercritical_growth`
+Tags: mathematical-physics, nucleation, interface, falsification
+MSC: 82B26, 35L05
+-/
 
-A bubble of one density sector nucleating inside
-another, in the candidate superfluid ocean. Density
-is the sector; the interface is where the surface
-cost lives. The known classical nucleation relation
-splits free energy into surface cost `b * R^2` minus
-volume gain `a * R^3` for declared coefficients.
-Critical radius `2b / 3a`, barrier `4b^3 / 27a^2`,
-and zero crossing `b / a` fall out with no assigned
-values. The barrier is the exact maximum on
-nonnegative radius by factorization. Specified
-evolution moves radius by step size times the growth
-driver; deviation from critical multiplies by exactly
-`1 + 3ah`, so supercritical bubbles attain every
-target and turn free energy negative, subcritical
-bubbles collapse through zero, and exact arrival at
-critical from elsewhere is obstructed. Free energy
-falls along the evolution on both sides. Scaling
-laws, no-barrier regimes, and the Laplace pressure
-threshold are exact. Critical radius and barrier
-together identify both coefficients; either readout
-alone cannot. Whether a physical density sector
-realizes this nucleation dynamics remains open.
-Background: Joseph Bolle, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. C19 foundation is Greg D.
-Partin's construction, credited distinctly; not a
-coauthor, no C19 result used.
+/-!
+## Classical inputs and discrete model
+
+The classical spherical surface–volume free energy has a quadratic surface
+cost and a cubic volume gain. Absorbing geometric factors gives
+b R² − a R³ with the declared coefficients.
+[Gallo, Magaletti, and Casciola, section 2](https://doi.org/10.1017/jfm.2020.761)
+
+The Young–Laplace pressure jump is 2γ/R across a single spherical interface
+of positive radius.
+[Bush, *Interfacial Phenomena*, lecture 5](https://ocw.mit.edu/courses/18-357-interfacial-phenomena-fall-2010/04759cfc15c79928ca9f72a18b3864dd_MIT18_357F10_lec_all.pdf#page=18)
+
+The discrete candidate model stipulates the affine step R + h(3aR − 2b).
+The admissible extension clips its radius at zero, giving finite extinction
+below the barrier, strict energy descent at positive noncritical radii,
+and agreement with the supercritical raw orbit.
+[Original Lean source by Joe Bolle and Kai](https://github.com/malahydeal/lean-pool/tree/11c3febb3001498cd43c761eeb028d4bc04cb881/LeanPool/BubbleNucleationBarrier)
+
+Joseph Bolle's Zenodo record (DOI 10.5281/zenodo.24525538, CC BY 4.0) and
+Greg D. Partin's MIT-licensed C19 foundation are background references.
+The Lean source is Apache-2.0.
 -/

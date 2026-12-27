@@ -1,28 +1,21 @@
 slug: bubble-nucleation-barrier
 
-title: "Bubble nucleation barrier: critical radius, runaway evolution, and identification in a density-sector ocean"
+title: "Bubble nucleation barrier and nonnegative collapse"
 
 summary: >-
-  Exact rational formalization of a candidate density-sector
-  bubble nucleating in a superfluid ocean. No added numbers:
-  declared surface coefficient b and volume coefficient a,
-  known classical nucleation relation free energy b R^2 minus
-  a R^3 with geometric factors absorbed into the declared
-  inputs. Critical radius 2b/3a, barrier 4b^3/27a^2, and zero
-  radius b/a fall out; exact factorization proves the barrier
-  is the maximum on nonnegative radius. Specified evolution
-  moves radius by declared step size times growth driver,
-  deviation from critical multiplies by exactly 1+3ah, so
-  supercritical bubbles attain every target and turn free
-  energy negative while subcritical bubbles collapse through
-  zero, exact critical arrival is obstructed, and free energy
-  falls on both sides. Scaling laws, no-barrier regimes, and
-  Laplace pressure threshold are exact. Critical radius plus
-  barrier identify both coefficients; either readout alone
-  cannot, proved as no-function obstructions. C19 foundation
-  is Greg D. Partin's construction, credited distinctly, not
-  a coauthor, no C19 result used. Candidate model only;
-  physical realization remains open.
+  An exact rational candidate evolution for a bubble radius uses the classical
+  surface–volume free energy b R² − a R³ with declared coefficients. For
+  positive coefficients its maximum over nonnegative radii occurs at 2b/(3a).
+  The submitted affine step scales deviations from that radius by 1 + 3ah.
+  The admissible update clips the raw radius at zero and keeps it there after
+  collapse. For positive coefficients and step size, free energy is
+  nonincreasing along every admissible orbit. Each step strictly lowers it at a
+  positive radius different from the critical radius. Subcritical starts reach
+  zero permanently after finitely many steps, with an exact collapse-time
+  test. Supercritical starts follow the raw orbit and strictly exceed every
+  target at a finite step. The project also studies the Laplace pressure
+  threshold and recovers both coefficients from critical radius and energy
+  barrier together. Physical realization of the candidate update remains open.
 
 branch: mathematical physics
 
@@ -37,28 +30,22 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/11c3febb3001498cd43c761eeb028d4bc04cb881/LeanPool/BubbleNucleationBarrier
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/bubble-nucleation-barrier
+  commit: 11c3febb3001498cd43c761eeb028d4bc04cb881
   license: Apache-2.0
+
+license: Apache-2.0
 
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joe Bolle directed the research, designed
-  and selected the model, and reviewed the result; Kai (AI)
-  wrote most of the Lean proofs and carried out the
-  formalization and pool port. Joe Bolle is responsible for
-  the submission, on branch
-  malahydeal/bubble-nucleation-barrier of
-  malahydeal/lean-pool. Licenses distinct: this Lean source
-  Apache-2.0; background main paper Zenodo DOI
-  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
-  Partin MIT, credited distinctly, not a coauthor, no C19
-  result used. No added numbers: declared inputs only, all
-  else falls out of the known relations and dynamics.
+  Joe Bolle directed the research, designed and selected the model, and
+  reviewed the result. Kai wrote most of the original Lean proofs and carried
+  out the formalization and original port. Codex proved the admissible
+  collapse and energy results. Joe Bolle is responsible for the submission.
 
 main_declarations:
   - LeanPool.BubbleNucleationBarrier.known_nucleation_relations
@@ -76,11 +63,18 @@ main_declarations:
   - LeanPool.BubbleNucleationBarrier.identification_obstructions
   - LeanPool.BubbleNucleationBarrier.falsification_kill_criteria
   - LeanPool.BubbleNucleationBarrier.capstone_bubble_nucleation_barrier
+  - LeanPool.BubbleNucleationBarrier.admissibleIter_eq_max
+  - LeanPool.BubbleNucleationBarrier.admissible_energy_descent
+  - LeanPool.BubbleNucleationBarrier.admissibleIter_zero_iff
+  - LeanPool.BubbleNucleationBarrier.admissible_finite_extinction_iff
+  - LeanPool.BubbleNucleationBarrier.admissible_supercritical_growth
 
 main_results:
   - declaration: LeanPool.BubbleNucleationBarrier.known_nucleation_relations
     informal: >-
-      Known nucleation relation factored; slope is minus radius times growth; critical radius, zero radius, barrier closed form and positivity fall out with no assigned values.
+      For positive surface and volume coefficients, the factored energy gives
+      the critical radius, positive zero-energy radius, and positive barrier.
+      The slope is minus the radius times the candidate growth driver.
   - declaration: LeanPool.BubbleNucleationBarrier.barrier_is_maximum_on_nonneg_radius
     informal: >-
       Exact factorization of barrier gap; barrier is maximum on nonnegative radius, attained exactly at critical radius.
@@ -92,13 +86,21 @@ main_results:
       Deviation from critical radius multiplies by exactly 1+3ah per step; closed forms for radius, two-bubble gap, and growth; critical radius unstable.
   - declaration: LeanPool.BubbleNucleationBarrier.energy_falls_along_evolution
     informal: >-
-      Free energy falls along evolution on both sides of barrier; radius strictly rises supercritical and falls subcritical.
+      For positive coefficients and step size, a supercritical raw step lowers
+      free energy. A subcritical raw step does so when both radii are
+      nonnegative. The raw radius rises strictly above the barrier and
+      falls strictly below it.
   - declaration: LeanPool.BubbleNucleationBarrier.supercritical_growth_attainment
     informal: >-
-      Supercritical bubble exceeds every declared radius, deviation, and growth target in finite steps; free energy becomes negative.
+      For positive coefficients and step size, a supercritical raw orbit
+      strictly exceeds every radius, deviation, and growth target at a
+      finite step. Its free energy becomes negative.
   - declaration: LeanPool.BubbleNucleationBarrier.subcritical_collapse_attainment
     informal: >-
-      Subcritical bubble undershoots every declared target and collapses through zero in finite steps; exact critical arrival obstructed.
+      With positive coefficients and step size, the signed subcritical raw
+      orbit strictly undershoots every target, including zero, at a finite
+      step and never reaches the critical radius. The nonnegative collapse is
+      handled by the admissible orbit.
   - declaration: LeanPool.BubbleNucleationBarrier.critical_frozen_and_driven_attainment
     informal: >-
       Critical radius and zero step frozen; driven step size, surface, volume, and starting radius attain targets uniquely.
@@ -110,7 +112,10 @@ main_results:
       Nonpositive surface or volume coefficient removes barrier with exact free-energy and growth signs; boundary cases exact.
   - declaration: LeanPool.BubbleNucleationBarrier.laplace_pressure_threshold
     informal: >-
-      Laplace pressure positive, strictly falling in radius, exact critical value 3a gamma over b; supercritical exactly pressure below threshold.
+      For positive radius and surface tension, Laplace pressure is positive
+      and strictly decreasing in radius. At positive energy coefficients,
+      its critical value is 3a gamma/b, and a supercritical radius is
+      equivalent to a pressure below that threshold.
   - declaration: LeanPool.BubbleNucleationBarrier.identification_from_critical_and_barrier
     informal: >-
       Critical radius and barrier together identify both coefficients exactly, with recovered-pair attainment and uniqueness.
@@ -122,7 +127,33 @@ main_results:
       Kill criteria proved impossible in model: above barrier, wrong step direction, finite critical arrival, wrong energy sign, nonpositive barrier.
   - declaration: LeanPool.BubbleNucleationBarrier.capstone_bubble_nucleation_barrier
     informal: >-
-      Capstone: barrier maximum, runaway attainment, collapse, identification, obstruction, Laplace threshold. Candidate only.
+      The cubic barrier is maximal, a supercritical raw orbit strictly
+      exceeds any prescribed target at a finite step, and a subcritical raw
+      orbit reaches a nonpositive radius. The capstone also states the
+      identification and pressure results under its listed hypotheses.
+  - declaration: LeanPool.BubbleNucleationBarrier.admissibleIter_eq_max
+    informal: >-
+      With positive coefficients and step size, clipping at every step agrees
+      exactly with taking the nonnegative part of the corresponding raw orbit.
+  - declaration: LeanPool.BubbleNucleationBarrier.admissible_energy_descent
+    informal: >-
+      With positive coefficients and step size, free energy is nonincreasing
+      along the admissible orbit. A step strictly lowers it exactly at a
+      positive radius different from the critical radius.
+  - declaration: LeanPool.BubbleNucleationBarrier.admissibleIter_zero_iff
+    informal: >-
+      For positive coefficients and step size, the radius has collapsed by the
+      stated step exactly when the amplified initial critical-radius deficit
+      is at least the critical radius.
+  - declaration: LeanPool.BubbleNucleationBarrier.admissible_finite_extinction_iff
+    informal: >-
+      With positive coefficients and step size, eventual permanent zero radius
+      is equivalent to starting strictly below the critical radius.
+  - declaration: LeanPool.BubbleNucleationBarrier.admissible_supercritical_growth
+    informal: >-
+      With positive coefficients and step size, a supercritical start follows
+      the raw orbit at every step and strictly exceeds each target at a
+      finite step.
 
 tags:
   - mathematical-physics

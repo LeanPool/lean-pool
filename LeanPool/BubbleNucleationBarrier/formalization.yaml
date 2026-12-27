@@ -1,26 +1,49 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 
 version: "v0.4"
 
 project:
-  name: "Bubble nucleation barrier: critical radius, runaway evolution, and identification in a density-sector ocean"
+  name: "Bubble nucleation barrier and nonnegative collapse"
   description: >-
-    Exact rational candidate formalization. Declared surface
-    coefficient b and volume coefficient a; no added numbers.
-    Known classical nucleation relation free energy b R^2 minus
-    a R^3, critical radius 2b/3a, barrier 4b^3/27a^2, zero
-    radius b/a, exact barrier factorization and maximum,
-    specified radius evolution with deviation factor 1+3ah,
-    supercritical attainment, subcritical collapse, energy
-    falling both sides, scaling laws, no-barrier regimes,
-    Laplace pressure threshold, identification from critical
-    radius plus barrier, and proved obstructions from either
-    readout alone.
+    An exact rational candidate evolution for a bubble radius uses the classical
+    surface–volume free energy b R² − a R³ with declared coefficients. For
+    positive coefficients its maximum over nonnegative radii occurs at 2b/(3a).
+    The submitted affine step scales deviations from that radius by 1 + 3ah.
+    The admissible update clips the raw radius at zero and keeps it there after
+    collapse. For positive coefficients and step size, free energy is
+    nonincreasing along every admissible orbit. Each step strictly lowers it at a
+    positive radius different from the critical radius. Subcritical starts reach
+    zero permanently after finitely many steps, with an exact collapse-time
+    test. Supercritical starts follow the raw orbit and strictly exceed every
+    target at a finite step. The project also studies the Laplace pressure
+    threshold and recovers both coefficients from critical radius and energy
+    barrier together. Physical realization of the candidate update remains open.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: BubbleNucleationBarrier original Lean formalization
+    authors: ["Joe Bolle", "Kai"]
+    id: https://github.com/malahydeal/lean-pool/tree/11c3febb3001498cd43c761eeb028d4bc04cb881/LeanPool/BubbleNucleationBarrier
+    type: software
+    relationship: adapts
+    license: Apache-2.0
+    note: Source of the stipulated discrete affine radius update.
+  - title: Heterogeneous bubble nucleation dynamics
+    authors: ["Mirko Gallo", "Francesco Magaletti", "Carlo Massimo Casciola"]
+    id: https://doi.org/10.1017/jfm.2020.761
+    type: article
+    relationship: background
+    location: Section 2, homogeneous limit and equation (2.3).
+    note: Classical surface and volume contributions and the critical radius.
+  - title: "Interfacial Phenomena, lecture 5: normal stress balance"
+    authors: ["John W. M. Bush"]
+    id: https://ocw.mit.edu/courses/18-357-interfacial-phenomena-fall-2010/04759cfc15c79928ca9f72a18b3864dd_MIT18_357F10_lec_all.pdf#page=18
+    type: book
+    relationship: background
+    location: Stationary bubble discussion after equation (5.17).
+    note: Young–Laplace pressure jump across a single spherical interface.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -50,9 +73,10 @@ status:
     coefficient, step size, radius, targets, and Laplace
     surface coefficient are declared inputs; no values are
     assigned and no data is invented. Geometric factors are
-    absorbed into declared coefficients. Whether a physical
-    density sector realizes this nucleation dynamics remains
-    open.
+    absorbed into declared coefficients. The affine update and the
+    zero-radius clipping are part of the discrete candidate model. The
+    raw subcritical energy law assumes both radii are nonnegative.
+    Physical realization remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -117,6 +141,26 @@ status:
       file: "LeanPool/BubbleNucleationBarrier/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.admissibleIter_eq_max"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.admissible_energy_descent"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.admissibleIter_zero_iff"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.admissible_finite_extinction_iff"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.admissible_supercritical_growth"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:
@@ -127,7 +171,8 @@ automation:
     - method: "agent"
       tool_setup: >-
         Kai (AI) wrote most of the Lean proofs and carried out
-        the formalization, audit, and LeanPool port.
+        the formalization, audit, and original LeanPool port. Codex proved
+        the admissible collapse and energy results.
   notes: >-
     AI provenance: Joe direction/design/review plus Kai
     formalization. Joe Bolle is responsible for the

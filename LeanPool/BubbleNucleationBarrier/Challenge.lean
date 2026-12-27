@@ -1,25 +1,30 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
-meta import LeanPoolLinters.Challenge
-
 public import LeanPool.BubbleNucleationBarrier.Attainment
 public import LeanPool.BubbleNucleationBarrier.Basic
+public import LeanPool.BubbleNucleationBarrier.Collapse
 public import LeanPool.BubbleNucleationBarrier.Evolution
 public import LeanPool.BubbleNucleationBarrier.Falsification
 public import LeanPool.BubbleNucleationBarrier.Regimes
+meta import LeanPoolLinters.Challenge
+
+/-! # BubbleNucleationBarrier exercises
+
+Each exercise gives the complete statement of a registered result.
+-/
 
 open LeanPool.BubbleNucleationBarrier
 
 challenge_pair
 
-
-theorem known_nucleation_relations_challenge :
-    ∀ {a b R : Rat} (ha : 0 < a) (hb : 0 < b),
+public theorem known_nucleation_relations_challenge :
+    ∀ {a b R : Rat} (_ : 0 < a) (_ : 0 < b),
       freeEnergy a b R = R * R * (b - a * R)
       ∧ slope a b R = -R * growth a b R
       ∧ growth a b (critRadius a b) = 0
@@ -31,8 +36,8 @@ theorem known_nucleation_relations_challenge :
       ∧ barrier a b = 4 * (b * b * b) / (27 * (a * a))
       ∧ 0 < barrier a b := sorry
 
-theorem barrier_is_maximum_on_nonneg_radius_challenge :
-    ∀ {a b R : Rat} (ha : 0 < a) (hb : 0 < b) (hR : 0 ≤ R),
+public theorem barrier_is_maximum_on_nonneg_radius_challenge :
+    ∀ {a b R : Rat} (_ : 0 < a) (_ : 0 < b) (_ : 0 ≤ R),
       barrier a b - freeEnergy a b R
         = a * ((R - critRadius a b)
             * (R - critRadius a b))
@@ -43,8 +48,8 @@ theorem barrier_is_maximum_on_nonneg_radius_challenge :
       ∧ (R ≠ critRadius a b
           → freeEnergy a b R < barrier a b) := sorry
 
-theorem radius_sign_regimes_challenge :
-    ∀ {a b R : Rat} (ha : 0 < a) (hb : 0 < b) (hR : 0 < R),
+public theorem radius_sign_regimes_challenge :
+    ∀ {a b R : Rat} (_ : 0 < a) (_ : 0 < b) (_ : 0 < R),
       (growth a b R < 0 ↔ R < critRadius a b)
       ∧ (growth a b R = 0 ↔ R = critRadius a b)
       ∧ (0 < growth a b R ↔ critRadius a b < R)
@@ -54,8 +59,8 @@ theorem radius_sign_regimes_challenge :
       ∧ (zeroRadius a b < R → freeEnergy a b R < 0)
       ∧ (freeEnergy a b R = 0 ↔ R = zeroRadius a b) := sorry
 
-theorem deviation_evolution_closed_form_challenge :
-    ∀ {a b h R x y : Rat} (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (n : Nat),
+public theorem deviation_evolution_closed_form_challenge :
+    ∀ {a b h R x y : Rat} (_ : 0 < a) (_ : 0 < b) (_ : 0 < h) (n : Nat),
     step a b h R - critRadius a b
       = (1 + 3 * a * h) * (R - critRadius a b)
     ∧ iter a b h n R
@@ -75,8 +80,8 @@ theorem deviation_evolution_closed_form_challenge :
     ∧ (R ≠ critRadius a b
         → iter a b h n R ≠ critRadius a b) := sorry
 
-theorem energy_falls_along_evolution_challenge :
-    ∀ {a b h R : Rat} (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (n : Nat),
+public theorem energy_falls_along_evolution_challenge :
+    ∀ {a b h R : Rat} (_ : 0 < a) (_ : 0 < b) (_ : 0 < h) (n : Nat),
     (critRadius a b < R
       → freeEnergy a b (step a b h R)
         < freeEnergy a b R)
@@ -92,24 +97,24 @@ theorem energy_falls_along_evolution_challenge :
         → freeEnergy a b (iter a b h n R)
           < barrier a b) := sorry
 
-theorem supercritical_growth_attainment_challenge :
-    ∀ {a b h R T : Rat} (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hc : critRadius a b < R),
+public theorem supercritical_growth_attainment_challenge :
+    ∀ {a b h R T : Rat} (_ : 0 < a) (_ : 0 < b) (_ : 0 < h) (_ : critRadius a b < R),
     (∃ n : Nat, T < iter a b h n R)
     ∧ (∃ n : Nat, T < iter a b h n R - critRadius a b)
     ∧ (∃ n : Nat, T < growth a b (iter a b h n R))
     ∧ (∃ n : Nat, freeEnergy a b (iter a b h n R) < 0)
     ∧ (∀ n : Nat, iter a b h n R ≠ critRadius a b) := sorry
 
-theorem subcritical_collapse_attainment_challenge :
-    ∀ {a b h R T : Rat} (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hc : R < critRadius a b),
+public theorem subcritical_collapse_attainment_challenge :
+    ∀ {a b h R T : Rat} (_ : 0 < a) (_ : 0 < b) (_ : 0 < h) (_ : R < critRadius a b),
     (∃ n : Nat, iter a b h n R < T)
     ∧ (∃ n : Nat, iter a b h n R ≤ 0)
     ∧ (∀ n : Nat, iter a b h n R ≠ critRadius a b)
     ∧ (∀ n : Nat, iter a b h n R < critRadius a b)
     ∧ 0 < critRadius a b := sorry
 
-theorem critical_frozen_and_driven_attainment_challenge :
-    ∀ {a b h R T : Rat} (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hT : 0 < T) (hg : growth a b R ≠ 0),
+public theorem critical_frozen_and_driven_attainment_challenge :
+    ∀ {a b h R T : Rat} (_ : 0 < a) (_ : 0 < b) (_ : 0 < h) (_ : 0 < T) (_ : growth a b R ≠ 0),
     (∀ n : Nat,
       iter a b h n (critRadius a b) = critRadius a b)
     ∧ (∀ n : Nat, iter a b 0 n R = R)
@@ -123,8 +128,8 @@ theorem critical_frozen_and_driven_attainment_challenge :
     ∧ (∃ R' : Rat, step a b h R' = T
         ∧ ∀ R'' : Rat, step a b h R'' = T → R'' = R') := sorry
 
-theorem barrier_scaling_laws_challenge :
-    ∀ {a b t R : Rat} (ha : 0 < a) (hb : 0 < b) (ht : 0 < t),
+public theorem barrier_scaling_laws_challenge :
+    ∀ {a b t R : Rat} (_ : 0 < a) (_ : 0 < b) (_ : 0 < t),
     critRadius a (t * b) = t * critRadius a b
     ∧ barrier a (t * b) = (t * t * t) * barrier a b
     ∧ critRadius (t * a) b = critRadius a b / t
@@ -136,8 +141,8 @@ theorem barrier_scaling_laws_challenge :
       = (t * t) * freeEnergy (t * a) b R
     ∧ 0 < barrier a b := sorry
 
-theorem no_barrier_regimes_challenge :
-    ∀ {a b R : Rat} (ha : 0 < a) (hb : 0 < b) (hR : 0 < R),
+public theorem no_barrier_regimes_challenge :
+    ∀ {a b R : Rat} (_ : 0 < a) (_ : 0 < b) (_ : 0 < R),
     (∀ b' : Rat, b' ≤ 0 → freeEnergy a b' R < 0)
     ∧ (∀ b' : Rat, b' ≤ 0 → 0 < growth a b' R)
     ∧ (∀ a' : Rat, a' ≤ 0 → 0 < freeEnergy a' b R)
@@ -148,8 +153,9 @@ theorem no_barrier_regimes_challenge :
     ∧ critRadius a 0 = 0
     ∧ barrier a 0 = 0 := sorry
 
-theorem laplace_pressure_threshold_challenge :
-    ∀ {a b gamma R x y : Rat} (ha : 0 < a) (hb : 0 < b) (hg : 0 < gamma) (hR : 0 < R) (hx : 0 < x) (hxy : x < y),
+public theorem laplace_pressure_threshold_challenge :
+    ∀ {a b gamma R x y : Rat} (_ : 0 < a) (_ : 0 < b) (_ : 0 < gamma)
+    (_ : 0 < R) (_ : 0 < x) (_ : x < y),
     0 < laplace gamma R
     ∧ laplace gamma y < laplace gamma x
     ∧ laplace gamma x / laplace gamma y = y / x
@@ -163,8 +169,8 @@ theorem laplace_pressure_threshold_challenge :
           < laplace gamma R)
     ∧ (laplace gamma x = laplace gamma y ↔ x = y) := sorry
 
-theorem identification_from_critical_and_barrier_challenge :
-    ∀ {a b c G : Rat} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hG : 0 < G),
+public theorem identification_from_critical_and_barrier_challenge :
+    ∀ {a b c G : Rat} (_ : 0 < a) (_ : 0 < b) (_ : 0 < c) (_ : 0 < G),
     critRadius (2 * G / (c * c * c)) (3 * G / (c * c))
       = c
     ∧ barrier (2 * G / (c * c * c)) (3 * G / (c * c))
@@ -175,7 +181,7 @@ theorem identification_from_critical_and_barrier_challenge :
     ∧ barrier a b
       = b * (critRadius a b * critRadius a b) / 3 := sorry
 
-theorem identification_obstructions_challenge :
+public theorem identification_obstructions_challenge :
     (¬ ∃ f : Rat → Rat, ∀ a b : Rat,
       0 < a → 0 < b → f (critRadius a b) = a)
     ∧ (¬ ∃ f : Rat → Rat, ∀ a b : Rat,
@@ -185,8 +191,8 @@ theorem identification_obstructions_challenge :
     ∧ (¬ ∃ f : Rat → Rat, ∀ a b : Rat,
       0 < a → 0 < b → f (barrier a b) = a) := sorry
 
-theorem falsification_kill_criteria_challenge :
-    ∀ {a b h R : Rat} (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hR : 0 < R) (n : Nat),
+public theorem falsification_kill_criteria_challenge :
+    ∀ {a b h R : Rat} (_ : 0 < a) (_ : 0 < b) (_ : 0 < h) (_ : 0 < R) (n : Nat),
     ¬ barrier a b < freeEnergy a b R
     ∧ (critRadius a b < R → ¬ step a b h R ≤ R)
     ∧ (R < critRadius a b → ¬ R ≤ step a b h R)
@@ -202,8 +208,9 @@ theorem falsification_kill_criteria_challenge :
         → ¬ freeEnergy a b (step a b h R)
           ≥ freeEnergy a b R) := sorry
 
-theorem capstone_bubble_nucleation_barrier_challenge :
-    ∀ {a b h R S T gamma : Rat} (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hg : 0 < gamma) (hR : critRadius a b < R) (hS : S < critRadius a b) (hSpos : 0 < S),
+public theorem capstone_bubble_nucleation_barrier_challenge :
+    ∀ {a b h R S T gamma : Rat} (_ : 0 < a) (_ : 0 < b) (_ : 0 < h) (_ : 0 < gamma)
+    (_ : critRadius a b < R) (_ : S < critRadius a b) (_ : 0 < S),
     freeEnergy a b R < barrier a b
     ∧ (∃ n : Nat, T < iter a b h n R)
     ∧ (∃ n : Nat,
@@ -225,3 +232,34 @@ theorem capstone_bubble_nucleation_barrier_challenge :
     ∧ (S < critRadius a b
         ↔ laplace gamma (critRadius a b)
           < laplace gamma S) := sorry
+
+public theorem admissibleIter_eq_max_challenge :
+    ∀ {a b h : Rat}, 0 < a → 0 < b → 0 < h → ∀ (R : Rat) (n : Nat),
+      admissibleIter a b h n R = max 0 (iter a b h n R) :=
+  sorry
+
+public theorem admissible_energy_descent_challenge :
+    ∀ {a b h : Rat}, 0 < a → 0 < b → 0 < h → ∀ R : Rat,
+      Antitone (fun n => freeEnergy a b (admissibleIter a b h n R)) ∧
+        ∀ n : Nat,
+          freeEnergy a b (admissibleIter a b h (n + 1) R) <
+            freeEnergy a b (admissibleIter a b h n R) ↔
+            0 < admissibleIter a b h n R ∧ admissibleIter a b h n R ≠ critRadius a b :=
+  sorry
+
+public theorem admissibleIter_zero_iff_challenge :
+    ∀ {a b h : Rat}, 0 < a → 0 < b → 0 < h → ∀ (R : Rat) (n : Nat),
+      (admissibleIter a b h n R = 0 ↔
+        critRadius a b ≤ (1 + 3 * a * h) ^ n * (critRadius a b - R)) :=
+  sorry
+
+public theorem admissible_finite_extinction_iff_challenge :
+    ∀ {a b h R : Rat}, 0 < a → 0 < b → 0 < h →
+      ((∃ n : Nat, ∀ m : Nat, n ≤ m → admissibleIter a b h m R = 0) ↔ R < critRadius a b) :=
+  sorry
+
+public theorem admissible_supercritical_growth_challenge :
+    ∀ {a b h R : Rat}, 0 < a → 0 < b → 0 < h → critRadius a b < R →
+      (∀ n : Nat, admissibleIter a b h n R = iter a b h n R) ∧
+        ∀ target : Rat, ∃ n : Nat, target < admissibleIter a b h n R :=
+  sorry
