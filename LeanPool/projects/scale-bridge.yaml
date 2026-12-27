@@ -4,23 +4,28 @@ title: "Scale identifiability: dimensionless ratios, replication, signed impedan
 
 summary: >-
   Exact rational scale-identifiability theory for a candidate
-  scale bridge: degree-zero observables are determined by ratios and
-  cannot recover an absolute scale; replication scales girth, area,
+  scale bridge. On pairs with a nonzero second coordinate, ratios
+  determine degree-zero observables. A scale-invariant observable
+  has no decoder that recovers every input across all nonzero
+  scalings. Replication scales girth, area,
   volume, mass, and atom count by the first, second, and third powers
-  of the factor, with density invariant exactly at the cube law and
-  mass determining girth uniquely only once composition is declared
+  of the factor. For nonzero original mass, volume, and length factor,
+  density is invariant exactly at the cube law. Fixed nonzero density
+  and shape coefficients allow mass to determine girth uniquely
   (carbon anchor conditional, diamond against amorphous 351/200 at
   fixed girth); bounce sees only impedance ratio, three percent
   reflection is exactly ratio 103/97, self-similar rescaling leaves
   k*w and attenuation unchanged while growing k*w at fixed carrier
-  attenuates strictly more, and conditional on declared real-error
-  cold-front boxes every attenuated A3667 bounce is below 57/100
-  while the RXCJ0352.9+1941 sign is undetermined; two fronts of
+  attenuates strictly more. Illustrative rational impedance intervals
+  yield an A3667 attenuated bounce below 57/100 and admit both signs
+  for RXCJ0352.9+1941. Two fronts of
   distinct widths determine scale and offset uniquely in the linear
-  load model, a third front predicts or falsifies through a
-  determinant condition, and one front never identifies the scale;
-  an anchor-chosen calibration returning 511/1000 MeV is an identity,
-  an independent scale predicts it exactly at 511/19000, and
+  load model. When the first two widths differ, a determinant
+  condition characterizes compatibility with a third front. One
+  front leaves the scale undetermined. For the fixed lattice mass
+  of 19 native units and the fixed electron anchor of 511/1000 MeV,
+  calibration from the anchor is an identity, and an independent
+  scale reproduces it exactly at 511/19000. The
   normalized trap-mode readout lies between 1/n and 1. Candidate
   model only: no lattice density observable, trap-mode derivation,
   measured reflection, physical width, or physical scale is proved;
@@ -29,16 +34,11 @@ summary: >-
   The Lean development is original work by Joseph Bolle with Kai
   (AI assistant). Joseph Bolle, "The Scale Bridge Problem in the
   Superfluid Bubble Universe: From Lattice Mass to Physical Mass",
-  Zenodo DOI 10.5281/zenodo.24612245, is a CC BY 4.0 background
-  deposit cited for background and declared inputs only, not
-  formalized as a whole. A3667 and RXCJ0352.9+1941 impedance boxes are declared
-  inputs citing Vikhlinin, Markevitch and Murray 2001, ApJ 551, 160,
-  and Sonkamble et al. 2024, arXiv:2404.19549; the link from those
-  papers to the boxes is not proved in Lean. The RXCJ box upper
-  endpoint 1227/1000 is rounded outward past the published ratio
-  1.42*sqrt(2.20/2.95) = 1.226277... (1226/1000 would truncate
-  below it); coverage of that stated ratio is proved in Lean in
-  squared form (rxcj_published_ratio_covered).
+  Zenodo DOI 10.5281/zenodo.24612245, is a CC BY 4.0 paper cited
+  as model background. Vikhlinin, Markevitch and Murray 2001, ApJ
+  551, 160 and Sonkamble et al. 2024, arXiv:2404.19549, provide
+  observational background for the two illustrative impedance
+  intervals.
 
 branch: mathematical physics
 
@@ -51,7 +51,7 @@ source:
   title: Original ScaleBridge Lean formalization
   authors:
     - Joseph Bolle
-  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/scale-bridge/LeanPool/ScaleBridge
+  url: https://github.com/malahydeal/lean-pool/tree/10fa81d0614dc3f2bfdfffe7b57282820d1a8c0d/LeanPool/ScaleBridge
   github_repo: malahydeal/lean-pool
   license: Apache-2.0
 
@@ -65,11 +65,9 @@ provenance_evidence: >-
   Original Lean by Joseph Bolle and Kai (AI assistant): Joseph Bolle
   directed the research and selected the model; Kai assisted with
   the Lean formalization, audit, and LeanPool port. Joseph Bolle is
-  the responsible author. The CC BY 4.0 Zenodo background deposit
-  at doi:10.5281/zenodo.24612245 is background only and is not the
-  licensed Lean source; the Lean source is Apache-2.0 in the
-  malahydeal/lean-pool fork, branch malahydeal/scale-bridge,
-  path LeanPool/ScaleBridge.
+  the responsible author. The CC BY 4.0 Zenodo PDF at
+  doi:10.5281/zenodo.24612245 is background only and is not the
+  licensed Lean source.
 
 main_declarations:
   - LeanPool.ScaleBridge.homogeneous_zero_determined_by_ratio
@@ -93,22 +91,22 @@ main_declarations:
 main_results:
   - declaration: LeanPool.ScaleBridge.homogeneous_zero_determined_by_ratio
     informal: >-
-      A degree-zero homogeneous observable of two quantities is determined by their ratio alone (two-variable Buckingham Pi, exact over Rat).
+      On pairs with a nonzero second coordinate, a degree-zero homogeneous observable is determined by their ratio (the rational two-coordinate projective chart).
   - declaration: LeanPool.ScaleBridge.dimensionless_cannot_recover_scale
     informal: >-
-      No decoder recovers a nonzero absolute quantity from a scale-invariant observable of it.
+      A scale-invariant observable has no decoder that recovers the input uniformly over all nonzero scalings.
   - declaration: LeanPool.ScaleBridge.density_invariant_iff
     informal: >-
-      Density under replication is invariant exactly when the mass factor equals the cube of the length factor.
+      For nonzero original mass, volume, and length factor, density is invariant exactly when the mass factor equals the cube of the length factor.
   - declaration: LeanPool.ScaleBridge.replication_doubling
     informal: >-
       Doubling radius doubles girth, quadruples area, and multiplies mass and atom count by eight, at declared density and shape.
   - declaration: LeanPool.ScaleBridge.carbon_anchor_conditional
     informal: >-
-      With density and shape declared, equal mass forces equal girth; without the density declaration, equal mass is compatible with different girth (explicit witnesses). The carbon anchor is a ruler exactly to the extent composition is declared.
+      At a fixed nonzero density and with nonzero volume and girth shape coefficients, equal mass forces equal girth. The theorem gives distinct girths with equal mass at different densities.
   - declaration: LeanPool.ScaleBridge.mass_per_girth_cube
     informal: >-
-      Mass per girth cubed depends only on density and shape constants, not on radius.
+      At nonzero girth, mass per girth cubed depends only on density and shape coefficients.
   - declaration: LeanPool.ScaleBridge.attenKw_self_similar
     informal: >-
       Self-similar rescaling of boundary width and carrier wavelength leaves k*w, load, attenuation, and bounce unchanged.
@@ -120,22 +118,22 @@ main_results:
       Signed reflection rSharp = 3/100 holds exactly when the impedance ratio is 103/97: a condition on the outside medium, not a consequence of inside composition.
   - declaration: LeanPool.ScaleBridge.a3667_attenuated_below_57
     informal: >-
-      Conditional on the declared A3667 impedance box (Vikhlinin, Markevitch and Murray 2001, ApJ 551, 160), every attenuated coherent signed bounce at nonnegative load is positive and below 57/100; width and scatter cannot raise it.
+      For the illustrative A3667 impedance interval and nonnegative load, every attenuated coherent signed bounce is positive and below 57/100.
   - declaration: LeanPool.ScaleBridge.rxcj_band
     informal: >-
-      Conditional on the declared RXCJ0352.9+1941 impedance box z in [896/1000, 1227/1000] (upper endpoint rounded outward past the published ratio 1.42*sqrt(2.20/2.95) = 1.226277..., coverage proved in squared form by rxcj_published_ratio_covered), signed bounce lies in (-7/100, 11/100) with reflected energy below 121/10000; sign is not determined by the declared box (Sonkamble et al. 2024, arXiv:2404.19549).
+      For a rational impedance ratio in the illustrative RXCJ0352.9+1941 interval [896/1000, 1227/1000], signed bounce lies in (-7/100, 11/100) with reflected energy below 121/10000. The interval admits both signs.
   - declaration: LeanPool.ScaleBridge.two_front_solve_unique
     informal: >-
       Two fronts of distinct physical widths determine scale and offset uniquely in the declared linear load model, with explicit formulas.
   - declaration: LeanPool.ScaleBridge.third_front_consistent_iff
     informal: >-
-      A third front is consistent exactly when the determinant (collinearity) condition holds; otherwise no scale and offset fit all three fronts.
+      When the first two widths differ, all three fronts admit a common affine fit exactly when the collinearity determinant vanishes.
   - declaration: LeanPool.ScaleBridge.one_front_underdetermined
     informal: >-
       One front never identifies the scale: every proposed scale admits an offset fitting the single front.
   - declaration: LeanPool.ScaleBridge.bridge_characterization
     informal: >-
-      An independently produced scale s predicts the electron anchor exactly when s = 511/19000; that derivation, with the anchor nowhere in its constants, is the remaining bridge obligation.
+      For the fixed lattice mass of 19 native units, a scale s gives the electron anchor of 511/1000 MeV exactly when s = 511/19000.
   - declaration: LeanPool.ScaleBridge.ipr_bounds
     informal: >-
       A normalized finite mode over n sites has inverse-participation readout sum |amp|^4 between 1/n and 1.

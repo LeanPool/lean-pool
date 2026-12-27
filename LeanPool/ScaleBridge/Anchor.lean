@@ -7,7 +7,7 @@ Authors: Joseph Bolle
 module
 
 public import LeanPool.ScaleBridge.Replication
-public import LeanPool.ScaleBridge.ThreeFront
+public import LeanPool.ScaleBridge.Impedance
 
 /-!
 # Scale bridge — the anchor fence and the missing scale
@@ -18,17 +18,20 @@ Lean core only (`Rat`), no Mathlib.
 Background only: Joseph Bolle, "The Scale Bridge Problem
 in the Superfluid Bubble Universe: From Lattice Mass to
 Physical Mass", Zenodo DOI 10.5281/zenodo.24612245. That
-published PDF is CC BY 4.0; it is cited for background and
-declared inputs only. This original Lean development does
-not formalize the PDF as a whole.
+paper supplies the mass and calibration inputs. Its license is CC BY 4.0.
 
 Declared inputs from that background record: canonical
 lattice mass `19` in native units; electron mass
 `511 / 1000` MeV presently an anchor setting the physical
-scale, not an output; sector forms `rA(x) = (511/1000) * x`
+scale, not an output. Appendix H.4 of Bolle's framework paper
+(https://doi.org/10.5281/zenodo.24525538) supplies the sector forms `rA(x) = (511/1000) * x`
 and `rB(x) = (1/10^7) * (1 + x/20)` MeV at density ratio
 `x = rho / rho_lab`, with critical ratio `10 / 19`. These are
-chosen inputs. Nothing here derives a lattice density
+chosen inputs. Bolle's earlier MIT-licensed `DensitySectors.lean`
+(https://zenodo.org/records/24525372/files/DensitySectors.lean)
+formalizes the sector formulas, their positivity, and the sector A lab-density value in the
+real-valued model built on Greg Partin's lattice. This module restates that algebra over
+the rationals. It does not derive a lattice density
 observable, a trap mode from density, or the physical scale.
 
 Proved: the fence any real bridge must respect. A scale
@@ -219,11 +222,6 @@ theorem sectorA_gt_sectorB_of_gt {x : Rat}
 
 /-! ## Trap-mode readout: inverse participation -/
 
-/-- Two-site readout `sum |amp| ^ 4`, written with squares
-so no absolute value or root is needed. -/
-@[expose] def ipr2 (a b : Rat) : Rat :=
-  (a * a) * (a * a) + (b * b) * (b * b)
-
 /-- Sum of squares of a finite mode. -/
 @[expose] def sumSq : List Rat → Rat
   | [] => 0
@@ -234,6 +232,9 @@ inverse-participation readout. -/
 @[expose] def sumFourth : List Rat → Rat
   | [] => 0
   | x :: xs => (x * x) * (x * x) + sumFourth xs
+
+/-- The inverse-participation readout for a two-site mode. -/
+@[expose] def ipr2 (a b : Rat) : Rat := sumFourth [a, b]
 
 theorem sumSq_nonneg (xs : List Rat) : 0 ≤ sumSq xs := by
   induction xs with
@@ -298,13 +299,7 @@ theorem sum_map_sq_nonneg (xs : List Rat) (t : Rat) :
 
 /-- Positive natural cast is positive (core helper). -/
 theorem natCast_pos_of_ne {k : Nat} (h : k ≠ 0) :
-    (0 : Rat) < (k : Rat) := by
-  match k with
-  | 0 => grind
-  | m + 1 =>
-    have h1 : (((m + 1 : Nat)) : Rat) = (m : Rat) + 1 := by grind
-    have h2 : (0 : Rat) ≤ (m : Rat) := by grind
-    grind
+    (0 : Rat) < (k : Rat) := Rat.natCast_pos.mpr (Nat.pos_of_ne_zero h)
 
 /-- Normalized finite mode bounds: if `sumSq = 1` over `n`
 sites with `n > 0`, then `1 / n ≤ sumFourth ≤ 1`. The
@@ -353,44 +348,35 @@ the cross-term identity showing readout and cross term carry
 the same information at two sites. -/
 theorem ipr2_bounds {a b : Rat} (h : a * a + b * b = 1) :
     1 / 2 ≤ ipr2 a b ∧ ipr2 a b ≤ 1 := by
-  have hdiff := sq_nonneg (a * a - b * b)
-  have hprod : 0 ≤ (a * a) * (b * b) :=
-    Rat.mul_nonneg (sq_nonneg a) (sq_nonneg b)
-  have hid1 : 2 * ipr2 a b
-      = (a * a + b * b) * (a * a + b * b)
-        + (a * a - b * b) * (a * a - b * b) := by
-    unfold ipr2
-    grind
-  have hid2 : (a * a + b * b) * (a * a + b * b)
-      = ipr2 a b + 2 * ((a * a) * (b * b)) := by
-    unfold ipr2
-    grind
-  rw [h] at hid1 hid2
-  constructor <;> grind
+  have hnorm : sumSq [a, b] = 1 := by simpa [sumSq, Rat.add_zero] using h
+  have hlen : [a, b].length ≠ 0 := by
+    change 2 ≠ 0
+    decide
+  simpa [ipr2] using ipr_bounds hlen hnorm
 
 theorem ipr2_localized {a : Rat} (h : a * a = 1) :
     ipr2 a 0 = 1 := by
-  unfold ipr2
+  simp only [ipr2, sumFourth, Rat.add_zero]
   grind
 
 theorem ipr2_even_split {a b : Rat}
     (ha : a * a = 1 / 2) (hb : b * b = 1 / 2) :
     ipr2 a b = 1 / 2 := by
-  unfold ipr2
+  simp only [ipr2, sumFourth, Rat.add_zero]
   grind
 
 theorem ipr2_cross_term {a b : Rat} (h : a * a + b * b = 1) :
     (a * a) * (b * b) = (1 - ipr2 a b) / 2 := by
   have hid : (a * a + b * b) * (a * a + b * b)
       = ipr2 a b + 2 * ((a * a) * (b * b)) := by
-    unfold ipr2
+    simp only [ipr2, sumFourth, Rat.add_zero]
     grind
   rw [h] at hid
   grind
 
 theorem ipr2_scale (t a b : Rat) :
     ipr2 (t * a) (t * b) = (t * t) * (t * t) * ipr2 a b := by
-  unfold ipr2
+  simp only [ipr2, sumFourth, Rat.add_zero]
   grind
 
 /-! ## Capstone: one obstruction, four faces -/

@@ -13,15 +13,36 @@ public import LeanPool.ScaleBridge.Replication
 public import LeanPool.ScaleBridge.ThreeFront
 
 /-!
-# ScaleBridge: scale identifiability
+# Scale identifiability: dimensionless ratios, replication, signed impedance bounce, three-front solve, and the missing-scale obstruction
+
+Source: url:https://github.com/malahydeal/lean-pool/tree/10fa81d0614dc3f2bfdfffe7b57282820d1a8c0d/LeanPool/ScaleBridge
+Authors: Joseph Bolle
+Status: verified
+Main declarations: `LeanPool.ScaleBridge.homogeneous_zero_determined_by_ratio`,
+  `LeanPool.ScaleBridge.dimensionless_cannot_recover_scale`,
+  `LeanPool.ScaleBridge.density_invariant_iff`, `LeanPool.ScaleBridge.replication_doubling`,
+  `LeanPool.ScaleBridge.carbon_anchor_conditional`, `LeanPool.ScaleBridge.mass_per_girth_cube`,
+  `LeanPool.ScaleBridge.attenKw_self_similar`, `LeanPool.ScaleBridge.attenKw_grow`,
+  `LeanPool.ScaleBridge.three_percent_iff`, `LeanPool.ScaleBridge.a3667_attenuated_below_57`,
+  `LeanPool.ScaleBridge.rxcj_band`, `LeanPool.ScaleBridge.two_front_solve_unique`,
+  `LeanPool.ScaleBridge.third_front_consistent_iff`,
+  `LeanPool.ScaleBridge.one_front_underdetermined`, `LeanPool.ScaleBridge.bridge_characterization`,
+  `LeanPool.ScaleBridge.ipr_bounds`, `LeanPool.ScaleBridge.scale_missing_obstruction`
+Tags: mathematical-physics, scale-invariance, dimensional-analysis
+MSC: 81Q05, 35P25
+-/
+
+/-!
+## Mathematical overview
 
 Original Lean formalization by Joseph Bolle, directed by
 Joseph Bolle and produced with Kai (AI assistant). The Lean
 code is licensed under Apache-2.0; see the project card.
 Candidate model only. Claims only what Lean proves.
 
-Focus: scale identifiability. Degree-zero observables are
-determined by ratios and cannot recover an absolute scale;
+Degree-zero observables on pairs with nonzero second
+coordinate are determined by ratios. Scale-invariant readouts
+cannot uniformly recover the original quantity across scales.
 replication determines girth from mass only after density
 and shape are declared; signed impedance bounce `rSharp`
 sees only an impedance ratio; `k*w` sees only width over
@@ -38,14 +59,14 @@ published PDF is CC BY 4.0 and is cited for background and
 declared inputs only; this Lean development is original
 and does not formalize the PDF as a whole.
 
-Cold-front impedance boxes are declared inputs, not proved
-from the cited papers in Lean: A3667 from Vikhlinin,
-Markevitch and Murray 2001, ApJ 551, 160; RXCJ0352.9+1941
-from Sonkamble et al. 2024, arXiv:2404.19549. No measured
-reflection is claimed.
+The cold-front examples assume illustrative rational impedance
+intervals. The observational background is Vikhlinin,
+Markevitch and Murray 2001, ApJ 551, 160 for A3667 and
+Sonkamble et al. 2024, arXiv:2404.19549 for RXCJ0352.9+1941.
+The theorems give conditional bounce bounds for the illustrative
+intervals.
 
-Entry point: `LeanPool.ScaleBridge`, which publicly
-imports the five implementation modules above. The
-generated `LeanPool.ScaleBridge.Imports` aggregate
-additionally lists Submission; Challenge is excluded.
+`LeanPool.ScaleBridge` publicly imports the implementation.
+The generated `LeanPool.ScaleBridge.Imports` index also imports
+Submission and leaves Challenge available as an exercise.
 -/

@@ -43,21 +43,16 @@ signed value `rSharp z = 3/100` holds exactly when
 medium matching the inside impedance to about six percent
 and does not follow from carbon composition alone.
 
-Cold-front declared inputs: the A3667 impedance box
+Illustrative cold-front inputs: the A3667 impedance box
 `z` in `[2139/1000, 3605/1000]` and the RXCJ0352.9+1941 box
-`z` in `[896/1000, 1227/1000]` are declared inputs. They are
-not derived or proved in Lean from the cited papers; the
-link from published density and temperature jumps to these
-hard boxes is an input to this module, with differing
-confidence levels in the sources and no posterior claimed.
-The RXCJ upper endpoint is rounded outward: the published
-upper ratio `1.42 * sqrt(2.20 / 2.95) = 1.226277...` exceeds
-`1226/1000`, so `1226/1000` would truncate below it and
-`1227/1000` is used instead. Coverage of that stated ratio
-by the outward endpoint is proved below in
-`rxcj_published_ratio_covered` (squared form, exact over
-`Rat`); identifying the impedance ratio with that published
-expression remains a declared input.
+`z` in `[896/1000, 1227/1000]` are rational inputs to the
+bounce bounds. The source papers provide observational
+background for these model examples.
+For RXCJ0352.9+1941, the illustrative upper endpoint rounds
+outward the value `1.42 * sqrt (2.20 / 2.95)` obtained by
+applying the model `z = c * sqrt (T_in / T_out)` to one corner
+of the independent intervals for density contrast `c` and
+the temperatures.
 Citations: A3667, Vikhlinin, Markevitch and Murray, "A
 Moving Cold Front in the Intergalactic Medium of A3667",
 ApJ 551, 160 (2001), doi:10.1086/320078; RXCJ0352.9+1941,
@@ -372,16 +367,24 @@ theorem diffuse_nonneg {z t : Rat} (hz : 1 ≤ z) (ht : 0 ≤ t) :
   unfold diffuse
   grind
 
-/-- Load readout from bounces: if the effective bounce is
-the sharp bounce attenuated by load `t`, then
-`rSharp / rEff - 1` recovers `t` exactly, provided the
-effective bounce is nonzero. This is the per-front observable
-the three-front solve consumes. -/
-theorem load_readout {z t : Rat} (ht : 0 ≤ t)
-    (h : rEff z t ≠ 0) :
-    rSharp z / rEff z t - 1 = t := by
-  unfold rEff atten at h ⊢
+/-- Recover a load from the ratio of sharp to effective bounce. -/
+@[expose] def observedLoad (sharp effective : Rat) : Rat := sharp / effective - 1
+
+/-- Dividing a sharp amplitude by its finite-load attenuation recovers the load. -/
+theorem observedLoad_of_attenuation {sharp t : Rat}
+    (hden : 1 + t ≠ 0) (heff : sharp / (1 + t) ≠ 0) :
+    observedLoad sharp (sharp / (1 + t)) = t := by
+  unfold observedLoad
   grind
+
+/-- Recover the load from the sharp and effective bounce in the impedance model. -/
+theorem load_readout {z t : Rat} (ht : 0 ≤ t) (h : rEff z t ≠ 0) :
+    rSharp z / rEff z t - 1 = t := by
+  have heff : rEff z t = rSharp z / (1 + t) := by
+    unfold rEff atten
+    grind
+  rw [heff] at h ⊢
+  exact observedLoad_of_attenuation (by grind) h
 
 /-! ## `k*w`: width over carrier wavelength -/
 
@@ -432,8 +435,7 @@ theorem kw_fixed_width_scaling {c s w lam : Rat}
 /-- `k*w` determines the ratio `w / lambda` and nothing
 more: equal `k*w` at nonzero `c` is equal ratio. -/
 theorem kw_determines_ratio {c w₁ lam₁ w₂ lam₂ : Rat}
-    (hc : c ≠ 0) (_h1 : lam₁ ≠ 0) (_h2 : lam₂ ≠ 0)
-    (h : kwOf c w₁ lam₁ = kwOf c w₂ lam₂) :
+    (hc : c ≠ 0) (h : kwOf c w₁ lam₁ = kwOf c w₂ lam₂) :
     w₁ / lam₁ = w₂ / lam₂ := by
   unfold kwOf at h
   grind
@@ -513,40 +515,23 @@ theorem attenKw_shrink {s kw : Rat} (hs0 : 0 < s) (hs1 : s < 1)
 
 /-! ## Cold-front boxes (declared inputs, conditional claims) -/
 
-/-- A3667 sharp bounce over its declared box stays in
-`(36/100, 57/100)`: endpoints transport by monotonicity. -/
+private theorem a3667_sharp_upper {z : Rat} (hz : 0 < z) (hbox : z ≤ 3605 / 1000) :
+    rSharp z < 57 / 100 := by
+  unfold rSharp
+  rw [Rat.div_lt_iff (by grind : 0 < z + 1)]
+  grind
+
+/-- A3667 sharp bounce over its illustrative interval stays in `(36/100, 57/100)`. -/
 theorem a3667_sharp_band {z : Rat}
     (h1 : 2139 / 1000 ≤ z) (h2 : z ≤ 3605 / 1000) :
     36 / 100 < rSharp z ∧ rSharp z < 57 / 100 := by
-  constructor
-  · by_cases h : z = 2139 / 1000
-    · rw [h]
-      unfold rSharp
-      grind
-    · have hmono := rSharp_strict_mono
-        (a := 2139 / 1000) (b := z) (by grind) (by grind)
-      have hend : (36 : Rat) / 100 < rSharp (2139 / 1000) := by
-        unfold rSharp
-        grind
-      grind
-  · by_cases h : z = 3605 / 1000
-    · rw [h]
-      unfold rSharp
-      grind
-    · have hmono := rSharp_strict_mono
-        (a := z) (b := 3605 / 1000) (by grind) (by grind)
-      have hend : rSharp (3605 / 1000) < (57 : Rat) / 100 := by
-        unfold rSharp
-        grind
-      grind
+  refine ⟨?_, a3667_sharp_upper (by grind) h2⟩
+  unfold rSharp
+  rw [Rat.lt_div_iff (by grind : 0 < z + 1)]
+  grind
 
-/-- Every attenuated A3667 signed bounce, conditional on the
-declared impedance box cited in the module header (Vikhlinin,
-Markevitch and Murray 2001), at every nonnegative load,
-is positive and below `57 / 100`. Boundary width and scatter
-cannot raise it to `57 / 100`; a measured coherent bounce at
-or above `57 / 100` falsifies the declared box or the
-impedance law, with no refit available through load. -/
+/-- At every nonnegative load, the attenuated A3667 signed bounce
+for the illustrative impedance interval is positive and below `57 / 100`. -/
 theorem a3667_attenuated_below_57 {z t : Rat}
     (h1 : 2139 / 1000 ≤ z) (h2 : z ≤ 3605 / 1000) (ht : 0 ≤ t) :
     0 < rEff z t ∧ rEff z t < 57 / 100 := by
@@ -558,40 +543,27 @@ theorem a3667_attenuated_below_57 {z t : Rat}
 theorem measured_57_forces_above_box {z t : Rat}
     (hz : 1 ≤ z) (ht : 0 ≤ t) (h : 57 / 100 ≤ rEff z t) :
     3605 / 1000 < z := by
-  by_cases hcon : z ≤ 3605 / 1000
-  · exfalso
-    have hle := rEff_le_sharp hz ht
-    have hsharp : rSharp z < 57 / 100 := by
-      by_cases heq : z = 3605 / 1000
-      · rw [heq]
-        unfold rSharp
-        grind
-      · have hmono := rSharp_strict_mono
-          (a := z) (b := 3605 / 1000) (by grind) (by grind)
-        have hend : rSharp (3605 / 1000) < (57 : Rat) / 100 := by
-          unfold rSharp
-          grind
-        grind
+  by_cases hbox : z ≤ 3605 / 1000
+  · have hle := rEff_le_sharp hz ht
+    have hsharp := a3667_sharp_upper (by grind) hbox
     grind
   · grind
 
-/-- Outward coverage of the published RXCJ0352.9+1941 upper
-ratio: any nonnegative `z` whose square is
-`(142/100)^2 * ((220/100) / (295/100))` — that is,
-`z = 1.42 * sqrt(2.20 / 2.95) = 1.226277...` — lies strictly
-above `1226/1000` and strictly below `1227/1000`. So the
-declared box upper endpoint `1227/1000` covers the published
-ratio, while `1226/1000` would truncate below it. Stated in
-squared form so the proof is exact over `Rat`; identifying
-the impedance ratio with the published expression is the
-declared input, not proved here. -/
+/-- Exact squared comparisons for the upper RXCJ corner under the declared conversion.
+For the positive real square root these give the outward enclosure
+`(1226/1000, 1227/1000)`. -/
+theorem rxcj_assumed_upper_square_bounds :
+    (1226 / 1000 : Rat) ^ 2 < (142 / 100) ^ 2 * ((220 / 100) / (295 / 100)) ∧
+    (142 / 100 : Rat) ^ 2 * ((220 / 100) / (295 / 100)) < (1227 / 1000) ^ 2 := by
+  constructor <;> grind
+
+/-- The squared enclosure also applies to a nonnegative rational satisfying
+the same squared equation. -/
 theorem rxcj_published_ratio_covered {z : Rat} (hz : 0 ≤ z)
     (h : z ^ 2 = (142 / 100) ^ 2 * ((220 / 100) / (295 / 100))) :
     1226 / 1000 < z ∧ z < 1227 / 1000 := by
-  have hpow : z ^ 2 = z * z := by grind
-  have hnum : (142 / 100 : Rat) ^ 2 * ((220 / 100) / (295 / 100))
-      = 55451 / 36875 := by grind
-  have hzz : z * z = 55451 / 36875 := by grind
+  have bounds := rxcj_assumed_upper_square_bounds
+  rw [← h] at bounds
   constructor
   · by_cases hle : z ≤ 1226 / 1000
     · have hprod := Rat.mul_nonneg
@@ -606,38 +578,22 @@ theorem rxcj_published_ratio_covered {z : Rat} (hz : 0 ≤ z)
       grind
     · grind
 
-/-- RXCJ0352.9+1941 over its declared box, cited in the module
-header (Sonkamble et al. 2024): signed bounce in
-`(-7/100, 11/100)`, reflected energy below `121/10000`, and
-sign not determined — the box endpoints themselves are
-opposite-sign witnesses. An energy measurement decides
-something here; a sign measurement is not predicted. -/
+/-- The illustrative RXCJ0352.9+1941 rational interval gives signed bounce in
+`(-7/100, 11/100)` and reflected energy below `121/10000`.
+Both signs occur within this interval. -/
 theorem rxcj_band {z : Rat}
     (h1 : 896 / 1000 ≤ z) (h2 : z ≤ 1227 / 1000) :
     -7 / 100 < rSharp z ∧ rSharp z < 11 / 100
       ∧ rSharp z * rSharp z < 121 / 10000 := by
+  have hden : 0 < z + 1 := by grind
   have hlo : -7 / 100 < rSharp z := by
-    by_cases h : z = 896 / 1000
-    · rw [h]
-      unfold rSharp
-      grind
-    · have hmono := rSharp_strict_mono
-        (a := 896 / 1000) (b := z) (by grind) (by grind)
-      have hend : (-7 : Rat) / 100 < rSharp (896 / 1000) := by
-        unfold rSharp
-        grind
-      grind
+    unfold rSharp
+    rw [Rat.lt_div_iff hden]
+    grind
   have hhi : rSharp z < 11 / 100 := by
-    by_cases h : z = 1227 / 1000
-    · rw [h]
-      unfold rSharp
-      grind
-    · have hmono := rSharp_strict_mono
-        (a := z) (b := 1227 / 1000) (by grind) (by grind)
-      have hend : rSharp (1227 / 1000) < (11 : Rat) / 100 := by
-        unfold rSharp
-        grind
-      grind
+    unfold rSharp
+    rw [Rat.div_lt_iff hden]
+    grind
   refine ⟨hlo, hhi, ?_⟩
   have hprod : 0 < (11 / 100 - rSharp z) * (11 / 100 + rSharp z) :=
     Rat.mul_pos (by grind) (by grind)

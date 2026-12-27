@@ -16,37 +16,83 @@ sources:
     id: "https://doi.org/10.5281/zenodo.24612245"
     type: "paper"
     relationship: "background"
+    license: "CC-BY-4.0"
     note: >-
-      Published CC BY 4.0 PDF, cited for background and declared inputs
-      only. This original Lean development does not formalize the
-      PDF as a whole, and the PDF license is not the Lean license;
-      the Lean code is Apache-2.0 under the project card.
+      Published paper cited for the model background. The original
+      Lean proofs have their own Apache-2.0 license and pinned source
+      in the project card.
   - title: "A Moving Cold Front in the Intergalactic Medium of A3667"
     authors: ["A. Vikhlinin", "M. Markevitch", "S. S. Murray"]
     id: "https://doi.org/10.1086/320078"
     type: "paper"
     relationship: "background"
     note: >-
-      ApJ 551, 160 (2001). The A3667 impedance box
-      z in [2139/1000, 3605/1000] is a declared input; the link
-      from the published density and temperature jumps to that
-      hard box is not proved in Lean. No posterior is claimed.
+      ApJ 551, 160 (2001). The density and temperature jumps provide
+      observational context for the illustrative A3667 impedance
+      interval z in [2139/1000, 3605/1000].
   - title: "Cool-core, X-ray cavities and cold front revealed in RXCJ0352.9+1941 cluster by Chandra and GMRT observations"
     authors: ["S. S. Sonkamble", "S. K. Kadam", "Surajit Paul", "M. B. Pandge", "P. K. Pawar", "M. K. Patil"]
     id: "arXiv:2404.19549"
     type: "paper"
     relationship: "background"
+    location: "Section 4.4"
     note: >-
-      Sonkamble et al. 2024. The RXCJ0352.9+1941 impedance box
-      z in [896/1000, 1227/1000] is a declared input; the link
-      from the published density and temperature values to that
-      hard box is not proved in Lean. The upper endpoint is
-      rounded outward: the published upper ratio
-      1.42*sqrt(2.20/2.95) = 1.226277... exceeds 1226/1000, so
-      1227/1000 is used, and coverage of that stated ratio is
-      proved in Lean (rxcj_published_ratio_covered, squared
-      form). Confidence levels differ between the cold-front
-      sources; no posterior is claimed.
+      Sonkamble et al. 2024. The reported density and temperature
+      jumps provide observational context for the illustrative
+      RXCJ0352.9+1941 impedance interval z in [896/1000, 1227/1000].
+      Under the declared conversion z = c * sqrt(T_in / T_out),
+      treating the quoted intervals for density contrast and
+      temperatures as independent gives upper corner
+      1.42 * sqrt(2.20 / 2.95). Exact squared comparisons in
+      rxcj_assumed_upper_square_bounds give the outward upper
+      endpoint 1.227.
+  - title: "The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular Black Holes, and the Dark Sector"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    location: "Appendix H.4"
+    license: "CC-BY-4.0"
+    note: "Source for the two sector mass forms and the declared critical density."
+  - title: "Density-dependent sector masses on Greg Partin's lattice"
+    authors: ["Joseph Bolle"]
+    id: "https://zenodo.org/records/24525372/files/DensitySectors.lean"
+    type: "formalization"
+    relationship: "background"
+    license: "MIT"
+    note: >-
+      Earlier real-valued formalization by Bolle built on Partin's lattice.
+      Anchor independently restates the two sector formulas, positivity,
+      and the sector A lab-density identity over the rationals.
+  - title: "Mathlib quotient identities, Lagrange interpolation, and finite-sum inequalities"
+    id: "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      Density scaling and self-similar attenuation specialize quotient
+      cancellation. Two-front recovery is the two-node affine case of
+      Lagrange interpolation. The normalized fourth-moment bounds
+      specialize the finite-sum Cauchy–Schwarz and positivity inequalities.
+  - title: "Tau Ceti projective geometry and divided differences"
+    id: "https://github.com/TauCetiProject/TauCeti/tree/017645e1e702a05c75900a92601120c608b8fde3/TauCeti/LinearAlgebra"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      The two-coordinate ratio result uses the normalization underlying
+      Projectivization.mk_insertNth_affineChart. The three-front test is
+      affine collinearity via the determinant, as in
+      Projectivization.isCollinear_mk_iff_det_eq_zero. The two-front
+      slope is the first divided difference.
+  - title: "LatticeDiracDerivation physical conversion and scale identifiability"
+    authors: ["Greg Partin"]
+    id: "https://github.com/malahydeal/lean-pool/blob/f22b448c740944d5815696fb8c8117a761ee8dc9/LeanPool/LatticeDiracDerivation/ScaleIdentifiability.lean"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      The lattice model's physical conversion law is 19 times the
+      declared native energy unit and leaves the absolute scale
+      free. ScaleBridge specializes the calibration to the fixed
+      rational electron anchor.
 
 classification:
   msc2020: ["81Q05", "35P25"]
@@ -141,22 +187,12 @@ automation:
 
 fidelity:
   divergences: >-
-    Shape constants (girth, area, volume, and the k*w constant) are kept abstract so the algebra stays rational; no irrational constant is evaluated. The width load (k*w)^2 and attenuation 1/(1+t) are declared model laws, not derived from wave dynamics. Cold-front boxes are hard interval inputs with differing confidence levels in the source papers, not posteriors; the RXCJ upper endpoint 1227/1000 is rounded outward past the published ratio 1.42*sqrt(2.20/2.95) = 1.226277..., with coverage proved in squared form. Sector forms and carbon densities are declared inputs, not derived values.
+    The algebra is rational with abstract shape constants for girth, area, volume, and k*w. The width load (k*w)^2 and attenuation 1/(1+t) are declared model laws. The cold-front bounds assume illustrative rational intervals for the impedance ratio. Sector forms and carbon densities are declared inputs.
 
 review:
   status: "agent-reviewed"
   notes: >-
     Challenge and Submission use the same declaration names, the
-    standard challenge_pair command followed by
-    open LeanPool.ScaleBridge (no enclosing namespace), shared
-    direct imports, and identical explicit forall telescopes;
-    Submission differs only by replacing sorry with a single
-    qualified identifier naming the original theorem.
-    Both share the same direct imports (the five
-    implementation modules), not the entry module
-    LeanPool.ScaleBridge (which publicly imports those five
-    implementation modules) and not the generated Imports
-    aggregate, which lists the entry, the implementation
-    modules, and Submission, and leaves Challenge out.
-    Pool-toolchain and linter checks remain for the pool
-    checkout.
+    standard challenge_pair command, shared direct imports, public
+    theorems, and identical explicit forall telescopes. Each
+    Submission proof names the corresponding original theorem.

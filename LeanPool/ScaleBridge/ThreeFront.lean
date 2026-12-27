@@ -66,11 +66,7 @@ width-independent offset `b`. -/
 /-- Load predicted at a third width from the first two
 fronts. -/
 @[expose] def predictedLoad (W₁ W₂ y₁ y₂ W₃ : Rat) : Rat :=
-  interceptOf W₁ W₂ y₁ y₂ + slopeOf W₁ W₂ y₁ y₂ * W₃
-
-/-- Observed load read off sharp and effective bounces. -/
-@[expose] def observedLoad (rSharpVal rEffVal : Rat) : Rat :=
-  rSharpVal / rEffVal - 1
+  loadModel (slopeOf W₁ W₂ y₁ y₂) (interceptOf W₁ W₂ y₁ y₂) W₃
 
 
 /-- Division bound helper (core has the strict forms only):
@@ -158,9 +154,8 @@ theorem third_front_prediction {a b W₁ W₂ y₁ y₂ W₃ : Rat}
   have h := slope_forced hW h1 h2
   unfold predictedLoad loadModel
   rw [← h.1, ← h.2]
-  grind
 
-/-- Consistency of a third front is exactly the determinant
+/-- When the first two widths differ, consistency of a third front is exactly the determinant
 condition `(W₃ - W₁) * (y₂ - y₁) = (W₂ - W₁) * (y₃ - y₁)`:
 the three points are collinear in the width-load plane. -/
 theorem third_front_consistent_iff {W₁ W₂ W₃ y₁ y₂ y₃ : Rat}
@@ -196,7 +191,7 @@ theorem predictedLoad_weights {W₁ W₂ y₁ y₂ W₃ : Rat}
     (hW : W₁ ≠ W₂) :
     predictedLoad W₁ W₂ y₁ y₂ W₃
       = ((W₂ - W₃) * y₁ + (W₃ - W₁) * y₂) / (W₂ - W₁) := by
-  unfold predictedLoad interceptOf slopeOf
+  unfold predictedLoad loadModel interceptOf slopeOf
   grind
 
 /-- Interpolation stays in band: a third width between the
@@ -260,7 +255,7 @@ theorem one_front_underdetermined (W y a' : Rat) :
 the recovered scale by `1 / s` and leaves loads unchanged.
 The number `a` alone, without its width unit, carries no
 physical scale; predictions are the invariant content. -/
-theorem loadModel_width_rescale {s : Rat} (_hs : s ≠ 0)
+theorem loadModel_width_rescale {s : Rat}
     (a b W : Rat) :
     loadModel a b (s * W) = loadModel (s * a) b W := by
   unfold loadModel
@@ -318,8 +313,7 @@ by `d₁, d₂` perturbs the recovered scale by
 `(d₂ - d₁) / (W₂ - W₁)`. Width separation is the lever arm;
 close widths amplify load error without bound as they
 approach each other. -/
-theorem slope_perturbation {W₁ W₂ y₁ y₂ d₁ d₂ : Rat}
-    (_hW : W₁ ≠ W₂) :
+theorem slope_perturbation {W₁ W₂ y₁ y₂ d₁ d₂ : Rat} :
     slopeOf W₁ W₂ (y₁ + d₁) (y₂ + d₂) - slopeOf W₁ W₂ y₁ y₂
       = (d₂ - d₁) / (W₂ - W₁) := by
   unfold slopeOf
@@ -337,7 +331,7 @@ theorem slope_error_bound {W₁ W₂ y₁ y₂ d₁ d₂ e d : Rat}
         ≤ slopeOf W₁ W₂ (y₁ + d₁) (y₂ + d₂) - slopeOf W₁ W₂ y₁ y₂
       ∧ slopeOf W₁ W₂ (y₁ + d₁) (y₂ + d₂) - slopeOf W₁ W₂ y₁ y₂
           ≤ 2 * e / d := by
-  rw [slope_perturbation (by grind)]
+  rw [slope_perturbation]
   have hsep : (0 : Rat) < W₂ - W₁ := by grind
   have hnum_lo : -2 * e ≤ d₂ - d₁ := by grind
   have hnum_hi : d₂ - d₁ ≤ 2 * e := by grind
@@ -368,9 +362,8 @@ theorem observedLoad_recovers {rSharpVal a b W : Rat}
     (hden : 1 + loadModel a b W ≠ 0)
     (heff : rSharpVal / (1 + loadModel a b W) ≠ 0) :
     observedLoad rSharpVal (rSharpVal / (1 + loadModel a b W))
-      = loadModel a b W := by
-  unfold observedLoad
-  grind
+      = loadModel a b W :=
+  observedLoad_of_attenuation hden heff
 
 /-- Conversely, an observed load equal to the model load
 forces the effective bounce to be the attenuated sharp
@@ -391,7 +384,7 @@ theorem synthetic_recovery :
     slopeOf 1 2 (5 / 2) (9 / 2) = 2
       ∧ interceptOf 1 2 (5 / 2) (9 / 2) = 1 / 2
       ∧ predictedLoad 1 2 (5 / 2) (9 / 2) 3 = 13 / 2 := by
-  unfold predictedLoad interceptOf slopeOf
+  unfold predictedLoad loadModel interceptOf slopeOf
   refine ⟨by grind, by grind, by grind⟩
 
 end

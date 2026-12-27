@@ -106,8 +106,7 @@ theorem mass_scaling (rho v s r : Rat) :
 
 /-- Atom count scales with the cube as well: the carbon ruler
 counts volume, in units of one atom. -/
-theorem atomCount_scaling {mAtom : Rat} (_hm : mAtom ≠ 0)
-    (rho v s r : Rat) :
+theorem atomCount_scaling {mAtom : Rat} (rho v s r : Rat) :
     atomCount (massOf rho v (s * r)) mAtom
       = s ^ 3 * atomCount (massOf rho v r) mAtom := by
   unfold atomCount
@@ -117,8 +116,7 @@ theorem atomCount_scaling {mAtom : Rat} (_hm : mAtom ≠ 0)
 /-- Doubling, stated once as the conjunction the gate checks:
 girth doubles, area quadruples, mass and atom count go up
 eightfold. -/
-theorem replication_doubling {mAtom : Rat} (hm : mAtom ≠ 0)
-    (c a rho v r : Rat) :
+theorem replication_doubling {mAtom : Rat} (c a rho v r : Rat) :
     girthOf c (2 * r) = 2 * girthOf c r
       ∧ areaOf a (2 * r) = 4 * areaOf a r
       ∧ massOf rho v (2 * r) = 8 * massOf rho v r
@@ -129,7 +127,7 @@ theorem replication_doubling {mAtom : Rat} (hm : mAtom ≠ 0)
     grind
   · have h := mass_scaling rho v 2 r
     grind
-  · have h := atomCount_scaling hm rho v 2 r
+  · have h := atomCount_scaling (mAtom := mAtom) rho v 2 r
     grind
 
 /-- Replication composes multiplicatively and inverts: scale
@@ -309,13 +307,12 @@ theorem equal_count_equal_mass {m₁ m₂ mAtom : Rat} (hm : mAtom ≠ 0)
 has the declared count, doubling its radius at fixed density
 gives eight times the count. The declared count itself is a
 rounded input and is not asserted exact anywhere. -/
-theorem declared_count_doubling {mAtom : Rat} (hm : mAtom ≠ 0)
-    (rho v r : Rat)
+theorem declared_count_doubling {mAtom : Rat} (rho v r : Rat)
     (h : atomCount (massOf rho v r) mAtom
       = declaredEarthCarbonCount) :
     atomCount (massOf rho v (2 * r)) mAtom
       = 8 * declaredEarthCarbonCount := by
-  have hscale := atomCount_scaling hm rho v 2 r
+  have hscale := atomCount_scaling (mAtom := mAtom) rho v 2 r
   rw [h] at hscale
   grind
 

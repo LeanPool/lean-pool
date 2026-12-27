@@ -39,11 +39,8 @@ public section
 
 /-- Square of a rational is nonnegative. -/
 theorem sq_nonneg (x : Rat) : 0 ≤ x * x := by
-  by_cases h : 0 ≤ x
-  · exact Rat.mul_nonneg h h
-  · have h2 : 0 ≤ -x := by grind
-    have := Rat.mul_nonneg h2 h2
-    grind
+  simpa only [Lean.Grind.Semiring.pow_two] using
+    (Lean.Grind.OrderedRing.sq_nonneg (a := x))
 
 /-- Square of a nonzero rational is positive. -/
 theorem sq_pos {x : Rat} (hx : x ≠ 0) : 0 < x * x := by
@@ -56,45 +53,19 @@ theorem sq_pos {x : Rat} (hx : x ≠ 0) : 0 < x * x := by
 
 /-- Powers of a product split. -/
 theorem mul_pow_rat (s x : Rat) (n : Nat) : (s * x) ^ n = s ^ n * x ^ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have e1 : (s * x) ^ (k + 1) = (s * x) ^ k * (s * x) := by grind
-    have e2 : s ^ (k + 1) = s ^ k * s := by grind
-    have e3 : x ^ (k + 1) = x ^ k * x := by grind
-    rw [e1, e2, e3, ih]
-    grind
+  exact Lean.Grind.CommSemiring.mul_pow s x n
 
 /-- Powers add over multiplication of the same base. -/
 theorem pow_add_rat (s : Rat) (m n : Nat) : s ^ (m + n) = s ^ m * s ^ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have e1 : s ^ (m + (k + 1)) = s ^ (m + k) * s := by
-      have h : m + (k + 1) = (m + k) + 1 := by omega
-      rw [h]
-      grind
-    have e2 : s ^ (k + 1) = s ^ k * s := by grind
-    rw [e1, e2, ih]
-    grind
+  exact Lean.Grind.Semiring.pow_add s m n
 
 /-- A power of a nonzero rational is nonzero. -/
 theorem pow_ne_zero {s : Rat} (hs : s ≠ 0) (n : Nat) : s ^ n ≠ 0 := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have e : s ^ (k + 1) = s ^ k * s := by grind
-    rw [e]
-    grind
+  exact fun h => hs (Lean.Grind.Field.of_pow_eq_zero s n h)
 
 /-- One to any power is one. -/
 theorem one_pow_rat (n : Nat) : (1 : Rat) ^ n = 1 := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have e : (1 : Rat) ^ (k + 1) = (1 : Rat) ^ k * 1 := by grind
-    rw [e, ih]
-    grind
+  exact Lean.Grind.Semiring.one_pow n
 
 /-- Cubing is injective on the rationals. This is what lets a
 mass, at declared density, determine a radius uniquely in the
@@ -147,7 +118,7 @@ theorem normalized_representative {x y : Rat} (hy : y ≠ 0) :
 second entry `1` on the same scale orbit are equal. Gauge
 fixing the scale leaves exactly the ratio. -/
 theorem normalized_representative_unique {x x' s : Rat}
-    (_hs : s ≠ 0) (hx : x' = s * x) (hy : (1 : Rat) = s * 1) :
+    (hx : x' = s * x) (hy : (1 : Rat) = s * 1) :
     x' = x := by
   grind
 
@@ -159,9 +130,9 @@ dimensionless: the output does not see the scale at all. -/
 @[expose] def Homogeneous (d : Nat) (f : Rat → Rat → Rat) : Prop :=
   ∀ s x y : Rat, s ≠ 0 → f (s * x) (s * y) = s ^ d * f x y
 
-/-- A dimensionless (degree-zero) observable is determined by
-the ratio of its inputs alone. This is the two-variable
-Buckingham Pi statement, exact over `Rat`. -/
+/-- On pairs with a nonzero second coordinate, a degree-zero
+observable is determined by the ratio. This is the rational
+two-coordinate affine-chart normalization. -/
 theorem homogeneous_zero_determined_by_ratio {f : Rat → Rat → Rat}
     (hf : Homogeneous 0 f) {x y : Rat} (hy : y ≠ 0) :
     f x y = f (x / y) 1 := by
@@ -285,7 +256,7 @@ theorem monomial_common_scaling (s a b c : Rat) (p q r : Nat) :
 denominator by `ν`, the quotient rescales by `μ / ν`. Every
 density-like quantity below is this statement with a named
 denominator degree. -/
-theorem quotient_scaling {μ ν m v : Rat} (hν : ν ≠ 0) (hv : v ≠ 0) :
+theorem quotient_scaling {μ ν m v : Rat} :
     (μ * m) / (ν * v) = (μ / ν) * (m / v) := by
   grind
 
@@ -306,9 +277,8 @@ theorem quotient_invariant_iff {μ ν m v : Rat}
 `λ`, so volume factor `λ ^ 3`. Density rescales by `μ / λ^3`
 and is invariant exactly when `μ = λ ^ 3` — the cube law
 that the replication module builds on. -/
-theorem density_scaling {μ lam m v : Rat} (hlam : lam ≠ 0) (hv : v ≠ 0) :
-    (μ * m) / (lam ^ 3 * v) = (μ / lam ^ 3) * (m / v) :=
-  quotient_scaling (pow_ne_zero hlam 3) hv
+theorem density_scaling {μ lam m v : Rat} :
+    (μ * m) / (lam ^ 3 * v) = (μ / lam ^ 3) * (m / v) := quotient_scaling
 
 theorem density_invariant_iff {μ lam m v : Rat}
     (hlam : lam ≠ 0) (hv : v ≠ 0) (hm : m ≠ 0) :
