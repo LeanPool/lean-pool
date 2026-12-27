@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Lattice transport: finite propagation speed, domain of dependence, energy flux, dispersion and stability threshold for a discrete wave equation on Nat sites"
+  description: >-
+    Exact rational formalization of a specified discrete wave equation
+    on Nat sites with mirror boundary and declared coupling: existence
+    and uniqueness, finite propagation speed, domain of dependence,
+    sharp front, finite-segment energy flux identity and conservation,
+    energy positivity in the stable range, algebraic dispersion and
+    squared group-velocity bound, stability threshold 0<=c<=1,
+    checkerboard growth outside it, and falsification kill criteria.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Background record, CC BY 4.0, distinct from this Apache-2.0 Lean
+      source by Joe Bolle with Kai. Context for the candidate lattice
+      picture only; the transport equation, mirror boundary, and
+      coupling are declared model assumptions here, and no main-paper
+      claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, Apache-2.0,
+      distinct from this project; Partin is not a coauthor here, and
+      derivation of the transport equation from C19 dynamics is not
+      claimed.
+
+classification:
+  msc2020: ["82B20", "35L05"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. The coupling c, mirror boundary, and half-line are
+    declared assumptions; whether a physical lattice realizes the
+    update and at what coupling remains open. Plane waves are treated
+    algebraically in squared quantities; no sine, cosine, or square
+    root is formalized, and interior modes are distinguished from the
+    exact boundary modes z=1 and z=-1. No mode spectrum or interface
+    reflection content: that is StringModes and BounceInterface.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.LatticeTransport.evolve_is_solution"
+      file: "LeanPool/LatticeTransport/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.solution_unique"
+      file: "LeanPool/LatticeTransport/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.superposition_reversal"
+      file: "LeanPool/LatticeTransport/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.finite_speed"
+      file: "LeanPool/LatticeTransport/Propagation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.domain_of_dependence"
+      file: "LeanPool/LatticeTransport/Propagation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.front_sharp"
+      file: "LeanPool/LatticeTransport/Propagation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.no_superluminal_signal"
+      file: "LeanPool/LatticeTransport/Propagation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.energy_flux_identity"
+      file: "LeanPool/LatticeTransport/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.energy_conserved_zero_flux"
+      file: "LeanPool/LatticeTransport/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.energy_nonneg_stable"
+      file: "LeanPool/LatticeTransport/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.dispersion_relation"
+      file: "LeanPool/LatticeTransport/Dispersion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.group_velocity_bound"
+      file: "LeanPool/LatticeTransport/Dispersion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.stability_threshold"
+      file: "LeanPool/LatticeTransport/Dispersion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.checkerboard_growth_outside"
+      file: "LeanPool/LatticeTransport/Dispersion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.falsification_kill_criteria"
+      file: "LeanPool/LatticeTransport/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.capstone_lattice_transport"
+      file: "LeanPool/LatticeTransport/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) assisted with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared model assumptions. Sites are Nat
+    with an even-reflection mirror boundary at the origin, chosen so
+    constant and checkerboard fields are exact modes; a different
+    boundary would change the boundary flux term and the exact modes.
+    Energy is the leapfrog cross-time segment energy, not a diagonal
+    sum of squares, and its flux terms are signed. Group velocity is
+    carried squared with A = sin^2(k/2) as a declared algebraic
+    variable in [0,1]. Overlap with StringModes (spectrum) and
+    BounceInterface (reflection): this project contains no mode
+    spectrum, reflection coefficient, or impedance ratio and
+    re-proves none of their mains.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi types
+    with their exact binders and hypotheses. Submission differs from
+    Challenge only in proof terms (single identifier versus sorry)
+    and imports the core modules directly. Imports lists the root,
+    core modules, and Submission, excluding Challenge. Root module
+    is doc-only.
