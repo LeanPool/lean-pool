@@ -1,7 +1,9 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
+
 
 module
 
@@ -10,7 +12,32 @@ public import LeanPool.ColdFrontEvolution.Basic
 public import LeanPool.ColdFrontEvolution.Measured
 
 /-!
-# ColdFrontEvolution
+# Cold-front evolution: target attainment and observational witnesses
+
+Source: url:https://github.com/malahydeal/lean-pool/tree/42681c437098c5e6e80459059515fe42d8863606/LeanPool/ColdFrontEvolution
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.ColdFrontEvolution.specialization_impedance`,
+  `LeanPool.ColdFrontEvolution.front_evolution_linear_reversible`,
+  `LeanPool.ColdFrontEvolution.front_finite_propagation`,
+  `LeanPool.ColdFrontEvolution.front_segment_energy_balance`,
+  `LeanPool.ColdFrontEvolution.front_interface_matching_unique`,
+  `LeanPool.ColdFrontEvolution.front_packet_reflection_attainment`,
+  `LeanPool.ColdFrontEvolution.front_steady_stream_attainment`,
+  `LeanPool.ColdFrontEvolution.target_reflection_attainment`,
+  `LeanPool.ColdFrontEvolution.reflection_sign_attainment`,
+  `LeanPool.ColdFrontEvolution.a3667_evolved_window`,
+  `LeanPool.ColdFrontEvolution.rxcj_evolved_window`,
+  `LeanPool.ColdFrontEvolution.rxcj_temperature_witnesses`,
+  `LeanPool.ColdFrontEvolution.evolved_front_ordering`,
+  `LeanPool.ColdFrontEvolution.falsification_thresholds_sharp`,
+  `LeanPool.ColdFrontEvolution.capstone_cold_front_evolution`
+Tags: mathematical-physics, scattering, discrete-dynamics, attainment, interval-arithmetic
+MSC: 81Q05, 35P25
+-/
+
+/-!
+## Model and scope
 
 Original Lean formalization by Joe Bolle with Kai, Apache-2.0.
 Candidate model only. Claims only what Lean proves.

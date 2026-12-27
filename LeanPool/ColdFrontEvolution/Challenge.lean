@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -11,11 +12,13 @@ public import LeanPool.ColdFrontEvolution.Attainment
 public import LeanPool.ColdFrontEvolution.Basic
 public import LeanPool.ColdFrontEvolution.Measured
 
+/-! Challenge statements for the cold-front evolution results. -/
+
 open LeanPool.ColdFrontEvolution
 
 challenge_pair
 
-theorem specialization_impedance_challenge :
+public theorem specialization_impedance_challenge :
     ∀ (rhoL rhoD vL vD c q a d : Rat),
       rhoL ≠ 0 → vL ≠ 0 → c = rhoD / rhoL → q = vD / vL →
       (rhoD * vD) / (rhoL * vL) = c * q
@@ -26,8 +29,8 @@ theorem specialization_impedance_challenge :
         ∧ evolvedRatio c q
             = LeanPool.BounceInterface.rFromZRatio (c * q) := sorry
 
-theorem front_evolution_linear_reversible_challenge :
-    ∀ {c q : Rat}, 0 < c → 0 < q →
+public theorem front_evolution_linear_reversible_challenge :
+    ∀ {c q : Rat}, 1 + c * q ≠ 0 →
       ∀ (s u : LeanPool.CoupledWaveReflection.WaveState)
         (k : Rat) (t : Nat),
       frontEvolve c q t
@@ -48,7 +51,7 @@ theorem front_evolution_linear_reversible_challenge :
           = s
         ∧ frontInvEvolve c q t (frontEvolve c q t s) = s := sorry
 
-theorem front_finite_propagation_challenge :
+public theorem front_finite_propagation_challenge :
     ∀ (c q : Rat)
       (s : LeanPool.CoupledWaveReflection.WaveState) {N : Nat},
       LeanPool.CoupledWaveReflection.BoundedSupport s N →
@@ -67,8 +70,8 @@ theorem front_finite_propagation_challenge :
             → (∀ i, (frontEvolve c q t s).ll i = 0)
               ∧ ∀ j, (frontEvolve c q t s).rr j = 0) := sorry
 
-theorem front_segment_energy_balance_challenge :
-    ∀ {c q : Rat}, 0 < c → 0 < q →
+public theorem front_segment_energy_balance_challenge :
+    ∀ {c q : Rat}, c * q ≠ 0 → 1 + c * q ≠ 0 →
       ∀ (s : LeanPool.CoupledWaveReflection.WaveState)
         (n : Nat),
       LeanPool.CoupledWaveReflection.segEnergy 1 (c * q)
@@ -79,7 +82,7 @@ theorem front_segment_energy_balance_challenge :
           + (s.rl (n + 1) * s.rl (n + 1)) / (c * q)
           - (s.ll n * s.ll n) / 1
           - (s.rr n * s.rr n) / (c * q)
-        ∧ 0 ≤ LeanPool.CoupledWaveReflection.segEnergy
+        ∧ (0 < c * q → 0 ≤ LeanPool.CoupledWaveReflection.segEnergy
             1 (c * q) s n
         ∧ (∀ {N : Nat},
             LeanPool.CoupledWaveReflection.BoundedSupport s N →
@@ -94,10 +97,10 @@ theorem front_segment_energy_balance_challenge :
             LeanPool.CoupledWaveReflection.segEnergy 1 (c * q)
                 s (N + 1 + k)
               = LeanPool.CoupledWaveReflection.segEnergy
-                  1 (c * q) s (N + 1)) := sorry
+                  1 (c * q) s (N + 1))) := sorry
 
-theorem front_interface_matching_unique_challenge :
-    ∀ {c q : Rat}, 0 < c → 0 < q →
+public theorem front_interface_matching_unique_challenge :
+    ∀ {c q : Rat}, 0 < c * q →
       ∀ (a d : Rat)
         (s : LeanPool.CoupledWaveReflection.WaveState),
       a + frontOutLight c q a d = frontOutDense c q a d + d
@@ -112,44 +115,36 @@ theorem front_interface_matching_unique_challenge :
         ∧ (s.lr 0 - (frontStep c q s).ll 0) / 1
             = ((frontStep c q s).rr 0 - s.rl 0) / (c * q) := sorry
 
-theorem front_packet_reflection_attainment_challenge :
-    ∀ {c q : Rat}, 0 < c → 0 < q →
-      ∀ (A : Rat) (n k : Nat),
-      (∀ t, t ≤ n →
-          frontEvolve c q t
-              (LeanPool.CoupledWaveReflection.spikeState A n)
-            = LeanPool.CoupledWaveReflection.spikeState
-                A (n - t))
-        ∧ frontEvolve c q (n + 1 + k)
-            (LeanPool.CoupledWaveReflection.spikeState A n)
-          = LeanPool.CoupledWaveReflection.reflectedState
-              (LeanPool.CoupledWaveReflection.reflCoeff
-                1 (c * q) * A)
-              (LeanPool.CoupledWaveReflection.transCoeff
-                1 (c * q) * A) k
-        ∧ (∀ f : Nat → Rat, ∀ m i : Nat,
-            (frontEvolve c q (m + 1 + i)
-                (LeanPool.CoupledWaveReflection.packetState
-                  f)).ll i
-              = LeanPool.CoupledWaveReflection.reflCoeff
-                  1 (c * q) * f m
-            ∧ (frontEvolve c q (m + 1 + i)
-                (LeanPool.CoupledWaveReflection.packetState
-                  f)).rr i
-              = LeanPool.CoupledWaveReflection.transCoeff
-                  1 (c * q) * f m)
-        ∧ LeanPool.CoupledWaveReflection.segEnergy 1 (c * q)
-            (frontEvolve c q (n + 1 + k)
-              (LeanPool.CoupledWaveReflection.spikeState A n))
-            (k + 1)
-          = LeanPool.CoupledWaveReflection.segEnergy 1 (c * q)
-              (LeanPool.CoupledWaveReflection.spikeState A n)
-              (n + 1)
-        ∧ evolvedRatio c q
-            = LeanPool.BounceInterface.rFromZRatio (c * q) := sorry
+public theorem front_packet_reflection_attainment_challenge :
+    ∀ (c q A : Rat) (n k : Nat),
+      let state := frontEvolve c q (n + 1 + k) (LeanPool.CoupledWaveReflection.spikeState A n)
+      state = LeanPool.CoupledWaveReflection.reflectedState
+          (LeanPool.CoupledWaveReflection.reflCoeff 1 (c * q) * A)
+          (LeanPool.CoupledWaveReflection.transCoeff 1 (c * q) * A) k
+        ∧ evolvedRatio c q = LeanPool.BounceInterface.rFromZRatio (c * q)
+        ∧ (0 < c * q →
+          (∀ t, t ≤ n →
+              frontEvolve c q t (LeanPool.CoupledWaveReflection.spikeState A n) =
+                LeanPool.CoupledWaveReflection.spikeState A (n - t))
+          ∧ (∀ f : Nat → Rat, ∀ m i : Nat,
+              (frontEvolve c q (m + 1 + i) (LeanPool.CoupledWaveReflection.packetState f)).ll i =
+                LeanPool.CoupledWaveReflection.reflCoeff 1 (c * q) * f m
+              ∧ (frontEvolve c q (m + 1 + i) (LeanPool.CoupledWaveReflection.packetState f)).rr i =
+                LeanPool.CoupledWaveReflection.transCoeff 1 (c * q) * f m)
+          ∧ LeanPool.CoupledWaveReflection.segEnergy 1 (c * q) state (k + 1) =
+              LeanPool.CoupledWaveReflection.segEnergy 1 (c * q)
+                (LeanPool.CoupledWaveReflection.spikeState A n) (n + 1)
+          ∧ (state.ll k) ^ 2 = LeanPool.CoupledWaveReflection.reflCoeff 1 (c * q) ^ 2 * A ^ 2
+          ∧ (state.rr k) ^ 2 / (c * q) =
+              LeanPool.CoupledWaveReflection.transCoeff 1 (c * q) ^ 2 / (c * q) * A ^ 2
+          ∧ LeanPool.CoupledWaveReflection.reflCoeff 1 (c * q) ^ 2 +
+              LeanPool.CoupledWaveReflection.transCoeff 1 (c * q) ^ 2 / (c * q) = 1
+          ∧ ∀ N : Nat, k < N →
+              LeanPool.CoupledWaveReflection.segEnergy 1 (c * q) state N = A ^ 2) :=
+  sorry
 
-theorem front_steady_stream_attainment_challenge :
-    ∀ {c q : Rat}, 0 < c → 0 < q →
+public theorem front_steady_stream_attainment_challenge :
+    ∀ {c q : Rat}, 0 < c * q →
       ∀ (a d : Rat) (t i j : Nat),
       frontStep c q
           (LeanPool.CoupledWaveReflection.steadyState
@@ -188,8 +183,8 @@ theorem front_steady_stream_attainment_challenge :
           = LeanPool.CoupledWaveReflection.transCoeff
               1 (c * q) * a := sorry
 
-theorem target_reflection_attainment_challenge :
-    ∀ {c q : Rat}, 0 < c → 0 < q →
+public theorem target_reflection_attainment_challenge :
+    ∀ {c q : Rat}, 0 < c * q →
       ∀ (A Y : Rat), ∃ D : Rat,
       D = ((1 + c * q) * Y - (c * q - 1) * A) / 2
         ∧ frontOutLight c q A D = Y
@@ -199,55 +194,55 @@ theorem target_reflection_attainment_challenge :
                 1 (c * q) A D)).ll 0 = Y)
         ∧ (Y = 0 → D = -(c * q - 1) * A / 2) := sorry
 
-theorem reflection_sign_attainment_challenge :
-    ∀ {c q : Rat}, 0 < c → 0 < q →
+public theorem reflection_sign_attainment_challenge :
+    ∀ {c q : Rat}, 0 < c * q →
       (0 < evolvedRatio c q ↔ 1 < c * q)
         ∧ (evolvedRatio c q < 0 ↔ c * q < 1)
         ∧ (evolvedRatio c q = 0 ↔ c * q = 1) := sorry
 
-theorem a3667_evolved_window_challenge :
+public theorem a3667_evolved_window_challenge :
     ∀ {c q : Rat}, A3667Box c q →
-      36 / 100 < evolvedRatio c q
-        ∧ evolvedRatio c q < 57 / 100
+      362 / 1000 < evolvedRatio c q
+        ∧ evolvedRatio c q < 566 / 1000
         ∧ 0 < evolvedRatio c q
-        ∧ 12 / 100 < evolvedRatio c q * evolvedRatio c q
-        ∧ evolvedRatio c q * evolvedRatio c q < 33 / 100 := sorry
+        ∧ 131 / 1000 < evolvedRatio c q * evolvedRatio c q
+        ∧ evolvedRatio c q * evolvedRatio c q < 321 / 1000 := sorry
 
-theorem rxcj_evolved_window_challenge :
+public theorem rxcj_evolved_window_challenge :
     ∀ {c q : Rat}, RXCJBox c q →
-      -7 / 100 < evolvedRatio c q
-        ∧ evolvedRatio c q < 11 / 100
+      -56 / 1000 < evolvedRatio c q
+        ∧ evolvedRatio c q < 102 / 1000
         ∧ evolvedRatio c q * evolvedRatio c q
-            < 121 / 10000 := sorry
+            < 2601 / 250000 := sorry
 
-theorem rxcj_temperature_witnesses_challenge :
+public theorem rxcj_temperature_witnesses_challenge :
     132 / 100 ≤ 137 / 100 ∧ 137 / 100 ≤ 142 / 100
-        ∧ RXCJTempBox (3871 / 2000) (395 / 100)
+        ∧ RXCJTempBox (1911 / 1000) (39 / 10)
         ∧ (70 / 100 : Rat) * (70 / 100)
-            = (3871 / 2000) / (395 / 100)
+            = (1911 / 1000) / (39 / 10)
         ∧ RXCJBox (137 / 100) (70 / 100)
         ∧ evolvedRatio (137 / 100) (70 / 100) < 0
-        ∧ RXCJTempBox (34500 / 18769) (345 / 100)
+        ∧ RXCJTempBox (2) (18769 / 5000)
         ∧ (100 / 137 : Rat) * (100 / 137)
-            = (34500 / 18769) / (345 / 100)
+            = (2) / (18769 / 5000)
         ∧ RXCJBox (137 / 100) (100 / 137)
         ∧ evolvedRatio (137 / 100) (100 / 137) = 0
-        ∧ RXCJTempBox (236 / 125) (295 / 100)
+        ∧ RXCJTempBox (256 / 125) (16 / 5)
         ∧ (80 / 100 : Rat) * (80 / 100)
-            = (236 / 125) / (295 / 100)
+            = (256 / 125) / (16 / 5)
         ∧ RXCJBox (137 / 100) (80 / 100)
         ∧ 0 < evolvedRatio (137 / 100) (80 / 100) := sorry
 
-theorem evolved_front_ordering_challenge :
+public theorem evolved_front_ordering_challenge :
     ∀ {cA qA cX qX : Rat},
       A3667Box cA qA → RXCJBox cX qX →
       evolvedRatio cX qX < evolvedRatio cA qA
-        ∧ 25 / 100 < evolvedRatio cA qA - evolvedRatio cX qX
+        ∧ 260 / 1000 < evolvedRatio cA qA - evolvedRatio cX qX
         ∧ evolvedRatio cA qA - evolvedRatio cX qX
-            < 64 / 100 := sorry
+            < 622 / 1000 := sorry
 
-theorem falsification_thresholds_sharp_challenge :
-    ∀ {c q eps : Rat}, 0 < c → 0 < q →
+public theorem falsification_thresholds_sharp_challenge :
+    ∀ {c q eps : Rat}, 0 < c * q →
       -1 < eps → eps < 1 →
       (evolvedRatio c q ≤ eps
           ↔ c * q ≤ (1 + eps) / (1 - eps))
@@ -257,12 +252,12 @@ theorem falsification_thresholds_sharp_challenge :
         ∧ ¬ (c * q < 1 ∧ 0 ≤ evolvedRatio c q)
         ∧ evolvedRatio c q * evolvedRatio c q < 1 := sorry
 
-theorem capstone_cold_front_evolution_challenge :
-    (∀ {c q : Rat}, 0 < c → 0 < q → ∀ (A Y : Rat),
+public theorem capstone_cold_front_evolution_challenge :
+    (∀ {c q : Rat}, 0 < c * q → ∀ (A Y : Rat),
         ∃ D : Rat, frontOutLight c q A D = Y)
         ∧ (∀ {c q : Rat}, A3667Box c q →
-            36 / 100 < evolvedRatio c q
-              ∧ evolvedRatio c q < 57 / 100
+            362 / 1000 < evolvedRatio c q
+              ∧ evolvedRatio c q < 566 / 1000
               ∧ 0 < evolvedRatio c q)
         ∧ (evolvedRatio (137 / 100) (70 / 100) < 0
             ∧ evolvedRatio (137 / 100) (100 / 137) = 0
@@ -270,8 +265,7 @@ theorem capstone_cold_front_evolution_challenge :
         ∧ (∀ {cA qA cX qX : Rat},
             A3667Box cA qA → RXCJBox cX qX →
             evolvedRatio cX qX < evolvedRatio cA qA)
-        ∧ (∀ {c q : Rat}, 0 < c → 0 < q →
+        ∧ (∀ {c q : Rat}, 0 < c * q →
             evolvedRatio c q
               = LeanPool.BounceInterface.rFromZRatio
                   (c * q)) := sorry
-

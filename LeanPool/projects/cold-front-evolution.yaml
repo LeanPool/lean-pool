@@ -1,6 +1,6 @@
 slug: cold-front-evolution
 
-title: "Cold-front evolution as coupled-wave specialization: target attainment, A3667 and RXCJ0352 windows, and temperature-pair sign witnesses"
+title: "Cold-front evolution: target attainment and observational witnesses"
 
 summary: >-
   Exact rational cold-front evolution as a specialization of
@@ -18,9 +18,9 @@ summary: >-
   prescribed outgoing target is attained by an explicit dense-side
   amplitude including exact cancellation; A3667 (Vikhlinin et al.
   2001, arXiv:astro-ph/0008496) evolves sign-decisive positive in
-  (36/100,57/100); RXCJ0352.9+1941 (Sonkamble et al. 2024,
+  (362/1000,566/1000); RXCJ0352.9+1941 (Sonkamble et al. 2024,
   arXiv:2404.19549, spectral errors 90 percent confidence) evolves in
-  (-7/100,11/100) with explicit permissible temperature pairs in the
+  (-56/1000,102/1000) with explicit permissible temperature pairs strictly inside the
   input intervals attaining negative, zero, and positive signs;
   A3667 reflects above RXCJ0352 on the whole boxes; falsification
   thresholds are sharp. Published errors are independent symmetric
@@ -41,17 +41,18 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/42681c437098c5e6e80459059515fe42d8863606/LeanPool/ColdFrontEvolution
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/cold-front-evolution
-  license: Apache-2.0
+  commit: 42681c437098c5e6e80459059515fe42d8863606
+
+license: Apache-2.0
 
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
-  Mix: Joe Bolle directed the research, designed the model and
+  Joe Bolle directed the research, designed the model and
   project scope, selected the declared and observational inputs,
   reviewed the formalization, and is responsible for the submission.
   Kai, an AI system, produced the Lean formalization and LeanPool
@@ -90,7 +91,7 @@ main_results:
 
   - declaration: LeanPool.ColdFrontEvolution.front_evolution_linear_reversible
     informal: >-
-      Cold-front evolution is linear and reversible, by specialization of CoupledWaveReflection at zL=1, zR=c*q.
+      At zL=1 and zR=c*q, the shared evolution is linear and reversible whenever 1+c*q is nonzero.
 
   - declaration: LeanPool.ColdFrontEvolution.front_finite_propagation
     informal: >-
@@ -98,7 +99,7 @@ main_results:
 
   - declaration: LeanPool.ColdFrontEvolution.front_segment_energy_balance
     informal: >-
-      Segment energy changes by exactly the far-edge boundary terms, specialized from CoupledWaveReflection; the interface contributes nothing.
+      Segment energy changes by the far-edge boundary terms when c*q and 1+c*q are nonzero. Positive c*q also gives nonnegative segment energy and conservation for supported states before they reach the segment edge.
 
   - declaration: LeanPool.ColdFrontEvolution.front_interface_matching_unique
     informal: >-
@@ -106,7 +107,7 @@ main_results:
 
   - declaration: LeanPool.ColdFrontEvolution.front_packet_reflection_attainment
     informal: >-
-      Incident spike and general profile attain reflected and transmitted amplitudes with segment energy conserved, specialized from CoupledWaveReflection; evolved ratio equals the BounceInterface coefficient.
+      An evolved incident spike attains the shared reflected and transmitted profile. For positive impedance, the theorem gives the reflected and transmitted energy split and conserves energy in every segment containing the scattered packet.
 
   - declaration: LeanPool.ColdFrontEvolution.front_steady_stream_attainment
     informal: >-
@@ -122,19 +123,19 @@ main_results:
 
   - declaration: LeanPool.ColdFrontEvolution.a3667_evolved_window
     informal: >-
-      A3667 box (Vikhlinin et al. 2001, arXiv:astro-ph/0008496) evolved ratio in (36/100,57/100), sign decisive positive, reflected energy fraction in (12/100,33/100), reusing the landed BounceInterface interval.
+      A3667 box (Vikhlinin et al. 2001, arXiv:astro-ph/0008496) evolved ratio in (362/1000,566/1000), sign decisive positive, reflected energy fraction in (131/1000,321/1000), using the BounceInterface interval law.
 
   - declaration: LeanPool.ColdFrontEvolution.rxcj_evolved_window
     informal: >-
-      RXCJ0352.9+1941 box (Sonkamble et al. 2024, arXiv:2404.19549, spectral errors 90 percent confidence) evolved ratio in (-7/100,11/100), reflected energy fraction below 121/10000, reusing the landed BounceInterface interval.
+      RXCJ0352.9+1941 box (Sonkamble et al. 2024, arXiv:2404.19549, spectral errors 90 percent confidence) evolved ratio in (-56/1000,102/1000), reflected energy fraction below 2601/250000, using the BounceInterface interval law.
 
   - declaration: LeanPool.ColdFrontEvolution.rxcj_temperature_witnesses
     informal: >-
-      At centre contrast 137/100, explicit permissible RXCJ0352 temperature pairs in the input intervals [182/100,220/100] by [295/100,395/100] keV with squared ratios (70/100)^2, (100/137)^2, (80/100)^2 evolve to negative, zero, and positive reflected packets; sign is not determined by the input intervals themselves.
+      At centre contrast 137/100, explicit permissible RXCJ0352 temperature pairs strictly inside the input intervals [182/100,220/100] by [295/100,395/100] keV with squared ratios (70/100)^2, (100/137)^2, (80/100)^2 evolve to negative, zero, and positive reflected packets; sign is not determined by the input intervals themselves.
 
   - declaration: LeanPool.ColdFrontEvolution.evolved_front_ordering
     informal: >-
-      Every A3667 box point evolves above every RXCJ0352 box point, difference in (25/100,64/100).
+      Every A3667 box point evolves above every RXCJ0352 box point, difference in (260/1000,622/1000).
 
   - declaration: LeanPool.ColdFrontEvolution.falsification_thresholds_sharp
     informal: >-

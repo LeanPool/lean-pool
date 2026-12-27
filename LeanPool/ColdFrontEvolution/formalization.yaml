@@ -3,7 +3,7 @@
 version: "v0.4"
 
 project:
-  name: "Cold-front evolution as coupled-wave specialization: target attainment, A3667 and RXCJ0352 windows, and temperature-pair sign witnesses"
+  name: "Cold-front evolution: target attainment and observational witnesses"
   description: >-
     Exact rational cold-front evolution specialized from
     CoupledWaveReflection at zL=1, zR=c*q, reusing BounceInterface
@@ -19,13 +19,12 @@ project:
 sources:
   - title: "ColdFrontEvolution original Lean formalization"
     authors: ["Joe Bolle", "Kai"]
-    id: "https://github.com/malahydeal/lean-pool/tree/malahydeal/cold-front-evolution"
+    id: "https://github.com/malahydeal/lean-pool/tree/42681c437098c5e6e80459059515fe42d8863606/LeanPool/ColdFrontEvolution"
     type: "original-proof"
     relationship: "other"
     license: "Apache-2.0"
     note: >-
-      Original Lean code by Joe Bolle with Kai, Apache-2.0, pinned to
-      branch malahydeal/cold-front-evolution of malahydeal/lean-pool.
+      Original Apache-2.0 Lean code by Joe Bolle with Kai, pinned to the original commit.
       Joe directed and designed the work and reviewed it; Kai
       produced the Lean formalization.
   - title: "Main paper (background)"
@@ -33,7 +32,7 @@ sources:
     id: "https://doi.org/10.5281/zenodo.24525538"
     type: "paper"
     relationship: "background"
-    license: "CC BY 4.0"
+    license: "CC-BY-4.0"
     note: >-
       Distinct CC BY 4.0 background record, not the Apache-2.0 code
       license.
@@ -68,6 +67,12 @@ sources:
       is used.
 
 related_formalizations:
+  - id: "https://github.com/LeanPool/lean-pool/pull/1620"
+    relationship: "builds-on"
+    note: "Supplies the shared two-sided wave dynamics."
+  - id: "https://github.com/LeanPool/lean-pool/blob/c7c8fb16c75352f1e794ea79fe755d3d71b3ef0c/LeanPool/BounceInterface/MeasuredColdFront.lean"
+    relationship: "builds-on"
+    note: "Supplies the shared sharp reflection coefficient and interval propagation."
   - id: "https://github.com/gpartin/C19Core"
     relationship: "other"
     note: "MIT-licensed C19Core by Greg D. Partin; background credit only."
@@ -185,9 +190,10 @@ fidelity:
     intervals use published errors from Vikhlinin et al. 2001
     (arXiv:astro-ph/0008496) and Sonkamble et al. 2024
     (arXiv:2404.19549) as independent symmetric hard intervals, not
-    posteriors. The q brackets are the landed BounceInterface
-    rational brackets; RXCJ0352 sign witnesses are additionally
-    given as explicit temperature pairs in the input intervals.
+    posteriors. The project uses tighter outward-rounded q brackets
+    and propagates them with the BounceInterface interval law.
+    The RXCJ0352 witnesses use three exact temperature pairs strictly
+    inside the published measurement intervals.
 
 review:
   status: "agent-reviewed"

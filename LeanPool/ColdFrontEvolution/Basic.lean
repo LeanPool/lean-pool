@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -89,7 +90,7 @@ coefficient at impedance ratio `c * q`. -/
 theorem evolvedRatio_eq (c q : Rat) :
     evolvedRatio c q
       = LeanPool.BounceInterface.rFromZRatio (c * q) := by
-  show ((c * q - 1) * 1 + 2 * 1 * 0) / (1 + c * q)
+  change ((c * q - 1) * 1 + 2 * 1 * 0) / (1 + c * q)
       = (c * q - 1) / (c * q + 1)
   grind
 
@@ -98,7 +99,7 @@ coefficient at `zL = 1`, `zR = c * q`. -/
 theorem evolvedRatio_eq_refl (c q : Rat) :
     evolvedRatio c q
       = LeanPool.CoupledWaveReflection.reflCoeff 1 (c * q) := by
-  show ((c * q - 1) * 1 + 2 * 1 * 0) / (1 + c * q)
+  change ((c * q - 1) * 1 + 2 * 1 * 0) / (1 + c * q)
       = (c * q - 1) / (c * q + 1)
   grind
 
