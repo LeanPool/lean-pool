@@ -1,0 +1,206 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Blackbody interface: flux and peak cross-readout invariant"
+  description: >-
+    Exact rational formalization of a candidate interface width
+    in blackbody flux and peak wavelength readouts. No added
+    numbers: flux coefficient, peak coefficient, temperature,
+    scale, width, targets, interval bounds, ramp increment,
+    scaling, and tolerance are declared inputs; the only known
+    relations used are flux equals coefficient times fourth
+    power of temperature and peak wavelength times temperature
+    equals coefficient, with the blackbody record
+    (Stefan-Boltzmann flux law and Wien displacement law)
+    cited qualitatively only, no measured value used, and no
+    DOI asserted. Width softens effective temperature, flux
+    falls below sharp by the fourth power of the softening
+    share while peak rises above sharp by its reciprocal, and
+    flux times fourth power of peak is exactly the flux
+    coefficient times fourth power of the peak coefficient,
+    independent of temperature, scale, and width. Interval
+    readouts force sharp bounds with endpoints attained, the
+    temperature ramp crosses every flux and peak target in
+    finite steps with exact accumulation and no invariant
+    drift, tolerance and driven targets are attained, and
+    exact arrival at zero effective temperature is
+    obstructed. Scaling regimes, obstructions, and exact
+    kill criteria are proved. C19 foundation is Greg D.
+    Partin's construction, credited distinctly, not a coauthor,
+    no C19 result used. Candidate model only; physical
+    realization remains open.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "Stefan-Boltzmann flux law and Wien displacement law"
+    authors: []
+    id: "blackbody record"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Cited for the qualitative blackbody record and the
+      known flux and peak relations only; no measured
+      value is used anywhere in the formalization and no
+      DOI is asserted for this record.
+
+classification:
+  msc2020: ["82D10", "85A25"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Flux coefficient, peak coefficient, temperature,
+    scale, width, targets, interval bounds, ramp increment,
+    scaling, and tolerance are declared inputs; no values are
+    assigned and no data is invented. The only known relations
+    used are flux equals coefficient times fourth power of
+    temperature and peak times temperature equals coefficient.
+    Whether a physical interface realizes the width remains
+    open; a single flux, peak, or invariant readout cannot
+    return width or temperature, proved as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.BlackbodyInterface.softening_exact"
+      file: "LeanPool/BlackbodyInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.flux_exact"
+      file: "LeanPool/BlackbodyInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.peak_exact"
+      file: "LeanPool/BlackbodyInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.cross_readout_invariant"
+      file: "LeanPool/BlackbodyInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.readout_ordering"
+      file: "LeanPool/BlackbodyInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.width_identification"
+      file: "LeanPool/BlackbodyInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.readout_threshold"
+      file: "LeanPool/BlackbodyInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.interval_readout_bounds"
+      file: "LeanPool/BlackbodyInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.interval_width_bounds"
+      file: "LeanPool/BlackbodyInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.interval_common_width"
+      file: "LeanPool/BlackbodyInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.evolution_closed_form"
+      file: "LeanPool/BlackbodyInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.deviation_accumulation"
+      file: "LeanPool/BlackbodyInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.tolerance_attainment"
+      file: "LeanPool/BlackbodyInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.finite_arrival_obstruction"
+      file: "LeanPool/BlackbodyInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.driven_attainment"
+      file: "LeanPool/BlackbodyInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.temp_regimes"
+      file: "LeanPool/BlackbodyInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.width_scaling_regimes"
+      file: "LeanPool/BlackbodyInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.degeneracy_obstruction"
+      file: "LeanPool/BlackbodyInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.falsification_kill_criteria"
+      file: "LeanPool/BlackbodyInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.capstone_blackbody_interface"
+      file: "LeanPool/BlackbodyInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT,
+    blackbody record cited qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Exact rational arithmetic
+    throughout with the fourth power carried as repeated
+    multiplication, no root or floating point; both
+    coefficients absorb the known constants and are
+    declared, not assigned. The softened effective
+    temperature is the candidate model being tested, not
+    established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.BlackbodyInterface rather than a namespace.
+    Submission differs from Challenge only in proof terms
+    and underscore-prefixed hypothesis binder names.
+    Imports lists entry, core, and Submission, excluding
+    Challenge, with the canonical generated header. Branch
+    malahydeal/blackbody-interface.
