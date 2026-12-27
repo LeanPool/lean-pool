@@ -1,0 +1,162 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Muon protocol decision theory: blinding, pre-registration, interval verdicts, error-budget dominance, bin counts, and HVP method comparison"
+  description: >-
+    Exact rational formalization of what a blinded,
+    pre-registered muon time-binned analysis can and cannot
+    decide: blinding equivariance and flip obstruction,
+    post-hoc threshold freedom, interval verdict trichotomy
+    and decision boundary, error-budget composition and
+    dominance, bin-count requirements, HVP method-comparison
+    midpoint and robustness rules, and tolerance-agreement
+    drift across bins.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "A Time-Binned Muon Test of Universal Oscillation in the Superfluid Bubble Universe"
+    authors: ["Joe Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24614179"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Muon test protocol: time-binned reanalysis, declared
+      signal estimate 0.3 to 0.5 sigma, flat series weakens
+      the claim. The paper is CC BY and cited for background
+      and declared inputs; the Lean development is original
+      and Apache-2.0. No local-mode amplitude in x10^-11 is
+      stated there, so none is formalized.
+  - title: "Muon g-2 as a Local Probe of Universal Oscillation in the Superfluid Bubble Universe"
+    authors: ["Joe Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525372"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Declared rounded inputs: residual 38 with uncertainty
+      63, experimental uncertainty 14.8, lattice uncertainty
+      62, HVP 6931 lattice and 6845 dispersive, method gap
+      223 (all x10^-11). CC BY background source, distinct
+      from the Apache-2.0 Lean code. The coupling kappa is
+      underived there and does not appear here; the C19
+      lattice foundation is Greg D. Partin's construction.
+
+classification:
+  msc2020: ["81Q05", "62A01"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Kappa is not derived and does not appear; the declared
+    residual 38/63 is under one sigma, not a detection; no
+    measured tie, no claim that nature uses the coupling,
+    and no claim about which HVP method is correct is
+    proved. Distinct from the companion MuonAnomaly project
+    (kappa overshoot intervals and falsification modes).
+    Interval statements are exact arithmetic over declared
+    rounded inputs, not statistical error bars; bin-count
+    statements assume independent bins adding in squared
+    significance, stated as a hypothesis where used.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.MuonProtocol.blind_threshold_equivariant"
+      file: "LeanPool/MuonProtocol/Blinding.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonProtocol.blind_fixed_threshold_can_flip"
+      file: "LeanPool/MuonProtocol/Blinding.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonProtocol.posthoc_threshold_always_decides"
+      file: "LeanPool/MuonProtocol/Blinding.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonProtocol.verdict_trichotomy"
+      file: "LeanPool/MuonProtocol/Decision.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonProtocol.centered_on_threshold_never_decides"
+      file: "LeanPool/MuonProtocol/Decision.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonProtocol.shrinking_decides_off_threshold"
+      file: "LeanPool/MuonProtocol/Decision.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonProtocol.threshold_separates_iff_gap"
+      file: "LeanPool/MuonProtocol/Decision.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonProtocol.totalSq_between"
+      file: "LeanPool/MuonProtocol/ErrorBudget.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonProtocol.declared_lattice_dominates_variance"
+      file: "LeanPool/MuonProtocol/ErrorBudget.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonProtocol.experimental_improvement_cannot_decide"
+      file: "LeanPool/MuonProtocol/ErrorBudget.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonProtocol.bins_needed_at_signal_top"
+      file: "LeanPool/MuonProtocol/ErrorBudget.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonProtocol.closer_method_midpoint_iff"
+      file: "LeanPool/MuonProtocol/Methods.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonProtocol.robust_method_decision_iff"
+      file: "LeanPool/MuonProtocol/Methods.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonProtocol.tolerance_agreement_not_transitive"
+      file: "LeanPool/MuonProtocol/Methods.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonProtocol.capstone_protocol_decision_limits"
+      file: "LeanPool/MuonProtocol/Methods.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the
+        protocol.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI assistant) assisted with the Lean
+        formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is the responsible author.
+
+fidelity:
+  divergences: >-
+    All statements are exact rational arithmetic over
+    declared rounded inputs (residual 38, uncertainty 63,
+    experimental 14.8, lattice 62, HVP 6931 and 6845, method
+    gap 223, signal 3/10 to 1/2 sigma). Uncertainties are
+    compared in squares since Rat has no square root. The
+    223 is a declared total-prediction shift, not the 86
+    difference of the rounded HVP values, and the dispersive
+    residual 261 is conditional on the declared direction.
+    No statistical, dynamical, or coupling claim is
+    formalized.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with
+    explicit types and a forall telescope. Submission differs
+    from Challenge only in proof terms, each a single
+    identifier naming the original theorem. Pool-toolchain
+    and linter checks remain for the pool checkout if not run
+    locally.
