@@ -1,0 +1,58 @@
+slug: c19-stress-energy
+title: Native C19 energy transport and finite causal cones
+summary: >-
+  From the unchanged two-field C19 action, regional interface power yields
+  a spatial energy-moment current. For a nonzero time step, the centered
+  native update obeys the same balance with its nonlinear work defect.
+  Specializing the finite dot-product identity to C19 face and edge offsets
+  gives the parallel vector representation of directed bond power.
+  Agreement of both initial layers on the n-hop C19 stencil halo suffices
+  for field agreement after n updates. Regional energy agreement uses one
+  additional halo. Stencil reachability has path certificates with axis
+  and Manhattan hop bounds. Physical momentum stress and a continuum
+  tensor limit remain open.
+branch: mathematical physics
+entry_module: LeanPool.C19StressEnergy
+authors:
+- G. D. Partin
+source:
+  title: LeanStressEnergyDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanStressEnergyDerivation/tree/fafdcd9bffcc3a0e0457168619d78bc5fb8c193c
+  github_repo: gpartin/LeanStressEnergyDerivation
+  commit: fafdcd9bffcc3a0e0457168619d78bc5fb8c193c
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the project. AI assisted with the Lean proofs and local port.
+main_declarations:
+- StressEnergy.energyMoment_hasDerivAt
+- StressEnergy.centered_energy_moment_balance
+- StressEnergy.directedEnergyFlux_projection
+- StressEnergy.parallel_flux_unique
+- StressEnergy.c19_pair_finite_domain
+- StressEnergy.c19_energy_finite_domain
+- StressEnergy.c19_cone_has_bounded_path
+main_results:
+- declaration: StressEnergy.energyMoment_hasDerivAt
+  informal: The first spatial moment of regional energy has derivative equal to the action-derived interface current.
+- declaration: StressEnergy.centered_energy_moment_balance
+  informal: For a nonzero time step, the centered native update has the same energy-moment balance with its exact nonlinear work defect.
+- declaration: StressEnergy.directedEnergyFlux_projection
+  informal: The face- and edge-normalized C19 vector flux projects to the action-derived directed bond power.
+- declaration: StressEnergy.parallel_flux_unique
+  informal: The C19 bond-power projection uniquely fixes the coefficient of a vector flux parallel to that bond.
+- declaration: StressEnergy.c19_pair_finite_domain
+  informal: Agreement of both initial layers on the n-hop C19 stencil halo suffices for both native fields to agree on the target region after n synchronous updates.
+- declaration: StressEnergy.c19_energy_finite_domain
+  informal: Agreement of both initial layers on the C19 update halo with one extra energy halo suffices for regional energy agreement.
+- declaration: StressEnergy.c19_cone_has_bounded_path
+  informal: Every site in the iterated C19 stencil halo has a path certificate with explicit axis and Manhattan displacement bounds.
+tags:
+- mathematical-physics
+- conservation-laws
+- lattice-field-theory
+msc:
+- 37K05
+- 70H15
