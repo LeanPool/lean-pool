@@ -38,7 +38,9 @@ Main declarations: `LeanPool.GravitationalWaveEchoInterface.reflection_bounds_si
   `LeanPool.GravitationalWaveEchoInterface.evolvingArrival_lt_next`,
   `LeanPool.GravitationalWaveEchoInterface.echoSpacing_identifies_relaxation`,
   `LeanPool.GravitationalWaveEchoInterface.echo_retention_ambiguity`,
-  `LeanPool.GravitationalWaveEchoInterface.echo_recovers_second_reflectivity`
+  `LeanPool.GravitationalWaveEchoInterface.echo_recovers_second_reflectivity`,
+  `LeanPool.GravitationalWaveEchoInterface.echo_spacings_feasible_iff`,
+  `LeanPool.GravitationalWaveEchoInterface.constant_echo_spacings_iff`
 Tags: mathematical-physics, gravitational-waves, interface, falsification
 MSC: 83C35, 85A05
 -/
@@ -60,4 +62,13 @@ Joe Bolle and Kai wrote the pinned Apache-2.0 original Lean formalization. Codex
 timing and reflectivity observation results. Joseph Bolle's Zenodo record
 (DOI 10.5281/zenodo.24525538) provides candidate-model background. Greg D. Partin is
 credited for the C19 foundation in that background.
+-/
+
+/-!
+## Observations
+
+The rational cavity model uses evolving round-trip widths. Its three-spacing test gives exact
+feasibility at positive speed and includes the fixed-width and zero-gain ambiguity for a
+constant record. BounceInterface supplies the energy and reflection relations of the
+individual interfaces.
 -/

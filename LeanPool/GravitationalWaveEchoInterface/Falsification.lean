@@ -6,8 +6,7 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.GravitationalWaveEchoInterface.Attainment
-public import LeanPool.GravitationalWaveEchoInterface.Regimes
+public import LeanPool.GravitationalWaveEchoInterface.Evolution
 
 /-! # Identification, obstructions, kill criteria
 
@@ -47,9 +46,11 @@ theorem no_delay_width_function :
   rintro ⟨f, hf⟩
   have h1 := hf 1 1 (by grind) (by grind)
   have h2 := hf 2 2 (by grind) (by grind)
-  have e : delay (1:Rat) 1 = delay 2 2 := by
-    unfold delay; grind
-  rw [e] at h1; grind
+  have e : delay 2 2 = delay 1 1 := by
+    simpa only [Rat.mul_one] using
+      (delay_scale_blind (k := 2) (L := 1) (c := 1) (by grind) (by grind))
+  rw [e] at h2
+  grind
 
 theorem single_echo_blind {A R k : Rat}
     (hk : k ≠ 0) :
@@ -62,9 +63,10 @@ theorem no_single_echo_retention_function :
   rintro ⟨f, hf⟩
   have h1 := hf 1 1 (by grind)
   have h2 := hf 2 (1 / 2) (by grind)
-  have e : echoAmp (1:Rat) 1 1 = echoAmp 2 (1 / 2) 1 := by
-    rw [echoAmp_one, echoAmp_one]; grind
-  rw [e] at h1; grind
+  have e : echoAmp 2 (1 / 2) 1 = echoAmp 1 1 1 := by
+    simpa only [Rat.mul_one] using (single_echo_blind (k := 2) (A := 1) (R := 1) (by grind))
+  rw [e] at h2
+  grind
 
 
 /-! ## Main declarations -/

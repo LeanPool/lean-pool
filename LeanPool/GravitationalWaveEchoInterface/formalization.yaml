@@ -5,10 +5,14 @@ version: "v0.4"
 project:
   name: Echo timing and reflectivity in a rational cavity model
   description: >-
-    A rational cavity model links arrival spacing to the width at each round trip.
-    Under the stated domain hypotheses, successive spacings recover the current width,
-    gain and target. Amplitude ratios recover the reflectivity product, with a concrete
-    ambiguity for individual impedance steps and recovery when one reflectivity is known.
+    In this candidate rational cavity model, round-trip delay uses the evolving width.
+    For positive propagation speed, three measured spacings have an exact realizability
+    test with positive initial and target widths and gain in [0, 1]. Nonconstant spacings
+    determine the gain and target. A constant record determines the initial width and
+    has the exact parameter ambiguity from zero gain or an initial width equal to target.
+    A separate amplitude ratio recovers the reflectivity product when the earlier amplitude
+    is nonzero. The single-interface reflection and energy laws reuse BounceInterface.
+    The scalar geometric recurrences support the cavity observation results.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -20,6 +24,12 @@ sources:
     type: software
     relationship: adapts
     license: Apache-2.0
+  - title: BounceInterface reflection and transmission
+    authors: ["Joseph Bolle"]
+    id: https://github.com/LeanPool/lean-pool/blob/ede55b0455a05c132cc423ba48e64d36c0958b00/LeanPool/BounceInterface/Interface.lean
+    type: formalization
+    relationship: background
+    note: The cavity reuses the positive-impedance reflection and energy laws at each interface.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -122,6 +132,14 @@ status:
       file: LeanPool/GravitationalWaveEchoInterface/Observation.lean
     - declaration: LeanPool.GravitationalWaveEchoInterface.echo_recovers_second_reflectivity
       file: LeanPool/GravitationalWaveEchoInterface/Observation.lean
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.echo_spacings_feasible_iff"
+      file: "LeanPool/GravitationalWaveEchoInterface/Observation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.constant_echo_spacings_iff"
+      file: "LeanPool/GravitationalWaveEchoInterface/Observation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:

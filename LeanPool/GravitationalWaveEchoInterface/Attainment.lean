@@ -49,34 +49,9 @@ theorem echo_tolerance {A R eps : Rat}
 theorem energy_tolerance {E R eps : Rat}
     (hR : absR R < 1) (heps : 0 < eps) :
     ∃ n : Nat, absR (echoEnergy E R n) < eps := by
-  have hrr : absR (R * R) < 1 := by
-    rw [absR_mul]
-    by_cases hz : R = 0
-    · rw [hz]; grind [absR]
-    · have hpos : 0 < absR R := by
-        exact absR_pos_of_ne hz
-      have hm := (Rat.mul_lt_mul_left hpos).mpr hR
-      grind
-  have hD : (0:Rat) < absR E + 1 := by
-    have := absR_nonneg E; grind
-  obtain ⟨n, hn⟩ := powR_tendsto_zero (absR_nonneg (R * R)) hrr
-    (div_pos_of_pos_of_pos heps hD)
-  refine ⟨n, ?_⟩
-  unfold echoEnergy
-  rw [absR_mul, absR_powR]
-  have hpow : 0 ≤ powR (absR (R * R)) n :=
-    powR_nonneg (absR_nonneg _) n
-  have hle : absR E * powR (absR (R * R)) n
-      ≤ (absR E + 1) * powR (absR (R * R)) n := by
-    have h := Rat.mul_le_mul_of_nonneg_right
-      (show absR E ≤ absR E + 1 by grind) hpow
-    grind
-  have hlt : (absR E + 1) * powR (absR (R * R)) n < eps := by
-    have h := (Rat.mul_lt_mul_left hD).mpr hn
-    have e : (absR E + 1) * (eps / (absR E + 1)) = eps := by
-      grind
-    grind
-  grind
+  have hrr : absR (R * R) < 1 := retention_abs_lt_one hR hR
+  exact echo_tolerance hrr heps
+
 
 theorem width_tolerance {R g target A w eps : Rat}
     (hg0 : 0 < g) (hg2 : g < 2) (heps : 0 < eps) :

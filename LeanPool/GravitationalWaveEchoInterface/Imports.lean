@@ -13,4 +13,5 @@ public import LeanPool.GravitationalWaveEchoInterface.Evolution
 public import LeanPool.GravitationalWaveEchoInterface.Falsification
 public import LeanPool.GravitationalWaveEchoInterface.Observation
 public import LeanPool.GravitationalWaveEchoInterface.Regimes
+public import LeanPool.GravitationalWaveEchoInterface.StandardArithmetic
 public import LeanPool.GravitationalWaveEchoInterface.Submission

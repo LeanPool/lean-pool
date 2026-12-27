@@ -28,26 +28,23 @@ theorem echo_zero_retention (A : Rat) (n : Nat) :
     echoAmp A 0 (n + 1) = 0 := by
   rw [echoAmp_succ]; grind [echoAmp, powR]
 
+theorem powR_one (n : Nat) : powR (1 : Rat) n = 1 := by
+  induction n with
+  | zero => exact powR_zero 1
+  | succ n ih => rw [powR_succ, ih]; grind
+
 theorem echo_unit_retention (A : Rat) (n : Nat) :
     echoAmp A 1 n = A := by
-  unfold echoAmp
-  have h : powR (1 : Rat) n = 1 := by
-    induction n with
-    | zero => grind [powR]
-    | succ k ih => rw [powR_succ, ih]; grind
-  rw [h]; grind
+  rw [echoAmp, powR_one]
+  grind
 
 theorem echo_neg_unit_abs (A : Rat) (n : Nat) :
     absR (echoAmp A (-1) n) = absR A := by
   rw [absR_echoAmp]
   have h : absR (-1 : Rat) = 1 := by
     rw [absR_of_nonpos (by grind)]; grind
-  rw [h]
-  have h2 : powR (1 : Rat) n = 1 := by
-    induction n with
-    | zero => grind [powR]
-    | succ k ih => rw [powR_succ, ih]; grind
-  rw [h2]; grind
+  rw [h, powR_one]
+  grind
 
 theorem echo_growth_step {A R : Rat}
     (hR : 1 < absR R) (hA : A ≠ 0) (n : Nat) :
@@ -84,11 +81,6 @@ theorem width_unstable_step {R g target A w : Rat}
   have hm := (Rat.mul_lt_mul_right hpos).mpr
     (show (1:Rat) < g - 1 by grind)
   grind [powR]
-
-theorem powR_one (n : Nat) : powR (1 : Rat) n = 1 := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ, ih]; grind
 
 theorem width_frozen_zero_gain (R target A w : Rat)
     (n : Nat) :

@@ -18,31 +18,30 @@ namespace LeanPool.GravitationalWaveEchoInterface
 
 public section
 
-/-- Paired state evolution: amplitude retains by
-`R`, width relaxes toward `target` at gain `g`. -/
-@[expose] def evolve (R g target A w : Rat) :
-    Nat → Rat × Rat
-  | 0 => (A, w)
-  | n + 1 =>
-      let s := evolve R g target A w n
-      (R * s.1, widthStep g target s.2)
+/-- Cavity width at the start of a round trip. -/
+@[expose] def cavityWidth (gain target initial : Rat) : Nat → Rat
+  | 0 => initial
+  | n + 1 => widthStep gain target (cavityWidth gain target initial n)
+
+/-- Paired state evolution with independent amplitude and width coordinates. -/
+@[expose] def evolve (R g target A w : Rat) (n : Nat) : Rat × Rat :=
+  (echoAmp A R n, cavityWidth g target w n)
 
 theorem evolve_zero (R g target A w : Rat) :
-    evolve R g target A w 0 = (A, w) := rfl
+    evolve R g target A w 0 = (A, w) := by
+  unfold evolve cavityWidth
+  rw [echoAmp_zero]
 
 theorem evolve_succ (R g target A w : Rat) (n : Nat) :
     evolve R g target A w (n + 1)
       = (R * (evolve R g target A w n).1,
-          widthStep g target (evolve R g target A w n).2) := rfl
+          widthStep g target (evolve R g target A w n).2) := by
+  unfold evolve
+  rw [echoAmp_succ]
+  rfl
 
 theorem evolve_fst (R g target A w : Rat) (n : Nat) :
-    (evolve R g target A w n).1 = echoAmp A R n := by
-  induction n with
-  | zero => grind [evolve, echoAmp, powR]
-  | succ k ih =>
-    rw [evolve_succ]
-    simp only []
-    rw [ih, echoAmp_succ]
+    (evolve R g target A w n).1 = echoAmp A R n := rfl
 
 theorem widthStep_sub_target (g target w : Rat) :
     widthStep g target w - target
@@ -54,7 +53,7 @@ theorem evolve_snd_sub_target (R g target A w : Rat)
     (evolve R g target A w n).2 - target
       = powR (1 - g) n * (w - target) := by
   induction n with
-  | zero => grind [evolve, powR]
+  | zero => grind [evolve, cavityWidth, powR]
   | succ k ih =>
     rw [evolve_succ]
     simp only []

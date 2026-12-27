@@ -7,9 +7,11 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.GravitationalWaveEchoInterface.Evolution
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-! # Timing observations in a cavity with evolving width
@@ -24,10 +26,6 @@ constrain the reflectivity product independently.
 namespace LeanPool.GravitationalWaveEchoInterface
 
 public section
-
-/-- Cavity width at the start of a round trip, which is independent of amplitude and retention. -/
-@[expose] def cavityWidth (gain target initial : Rat) (n : Nat) : Rat :=
-  (evolve 0 gain target 0 initial n).2
 
 /-- Arrival time obtained by adding the round-trip delays at the successive cavity widths. -/
 @[expose] def evolvingArrival (start speed gain target initial : Rat) (n : Nat) : Rat :=
@@ -111,6 +109,140 @@ theorem echoSpacing_identifies_relaxation {start speed gain target initial : Rat
     ring
   · change target = (spacing (n + 1) - (1 - gain) * spacing n) / gain * speed / 2
     rw [targetDelay, delay_identifies_width hspeed]
+
+private theorem echoSpacing_zero (start speed gain target initial : Rat) :
+    echoSpacing start speed gain target initial 0 = delay initial speed := by
+  rw [echoSpacing_eq_delay]
+  rfl
+
+/-- Three consecutive spacings come from positive rational initial and target widths and
+a gain in `[0, 1]` exactly when the first spacing is positive and either they are all equal,
+or their reconstructed gain and target spacing satisfy the indicated physical bounds. -/
+theorem echo_spacings_feasible_iff (start speed first second third : Rat) (hSpeed : 0 < speed) :
+    let inferredGain := 1 - (third - second) / (second - first)
+    (∃ gain target initial : Rat, 0 ≤ gain ∧ gain ≤ 1 ∧ 0 < target ∧ 0 < initial ∧
+      echoSpacing start speed gain target initial 0 = first ∧
+      echoSpacing start speed gain target initial 1 = second ∧
+      echoSpacing start speed gain target initial 2 = third) ↔
+    0 < first ∧
+      ((second = first ∧ third = second) ∨
+        (second ≠ first ∧ 0 < inferredGain ∧ inferredGain ≤ 1 ∧
+          0 < (second - (1 - inferredGain) * first) / inferredGain)) := by
+  dsimp only
+  constructor
+  · rintro ⟨gain, target, initial, hg0, hg1, hTarget, hInitial, hFirst, hSecond, hThird⟩
+    have hFirstPos : 0 < first := by
+      rw [echoSpacing_zero] at hFirst
+      exact hFirst ▸ delay_pos hInitial hSpeed
+    refine ⟨hFirstPos, ?_⟩
+    have hFirstStep := echoSpacing_succ start speed gain target initial 0
+    have hSecondStep := echoSpacing_succ start speed gain target initial 1
+    rw [hFirst, hSecond] at hFirstStep
+    rw [hSecond, hThird] at hSecondStep
+    by_cases hConstant : second = first
+    · refine Or.inl ⟨hConstant, ?_⟩
+      rw [hConstant] at hFirstStep hSecondStep ⊢
+      linarith only [hFirstStep, hSecondStep]
+    · have hGain : 0 < gain := by
+        rcases eq_or_lt_of_le hg0 with hZero | hPositive
+        · rw [← hZero] at hFirstStep
+          exact False.elim (hConstant (by linarith only [hFirstStep]))
+        · exact hPositive
+      have hRatio : (third - second) / (second - first) = 1 - gain := by
+        apply (div_eq_iff (sub_ne_zero.mpr hConstant)).2
+        linear_combination hSecondStep - hFirstStep
+      have hDelay : (second - (1 - gain) * first) / gain = delay target speed := by
+        apply (div_eq_iff hGain.ne').2
+        linear_combination hFirstStep
+      rw [hRatio, sub_sub_cancel, hDelay]
+      exact Or.inr ⟨hConstant, hGain, hg1, delay_pos hTarget hSpeed⟩
+  · rintro ⟨hFirst, hConstant | hVarying⟩
+    · obtain ⟨hSecond, hThird⟩ := hConstant
+      let initial := first * speed / 2
+      have hInitial : 0 < initial := by dsimp [initial]; positivity
+      have hDelay : delay initial speed = first := by
+        unfold delay initial
+        field_simp [hSpeed.ne']
+      have hZero := echoSpacing_zero start speed 0 initial initial
+      rw [hDelay] at hZero
+      have hNext := echoSpacing_succ start speed 0 initial initial 0
+      have hLast := echoSpacing_succ start speed 0 initial initial 1
+      have hOne : echoSpacing start speed 0 initial initial 1 = first := by
+        rw [hZero] at hNext
+        linarith only [hNext]
+      refine ⟨0, initial, initial, le_rfl, zero_le_one, hInitial, hInitial,
+        hZero, hOne.trans hSecond.symm, ?_⟩
+      rw [hOne] at hLast
+      linarith only [hLast, hSecond, hThird]
+    · obtain ⟨hDifferent, hGain, hGainLe, hTarget⟩ := hVarying
+      let gain := 1 - (third - second) / (second - first)
+      let targetSpacing := (second - (1 - gain) * first) / gain
+      let target := targetSpacing * speed / 2
+      let initial := first * speed / 2
+      change 0 < gain at hGain
+      change gain ≤ 1 at hGainLe
+      change 0 < targetSpacing at hTarget
+      have hTargetPos : 0 < target := by dsimp only [target]; positivity
+      have hInitialPos : 0 < initial := by dsimp only [initial]; positivity
+      have hDelayTarget : delay target speed = targetSpacing := by
+        unfold delay target
+        field_simp [hSpeed.ne']
+      have hDelayInitial : delay initial speed = first := by
+        unfold delay initial
+        field_simp [hSpeed.ne']
+      have hZero := echoSpacing_zero start speed gain target initial
+      rw [hDelayInitial] at hZero
+      have hRecoversSecond : targetSpacing * gain = second - (1 - gain) * first :=
+        (div_mul_cancel₀ _ hGain.ne')
+      have hOne := echoSpacing_succ start speed gain target initial 0
+      rw [hZero, hDelayTarget] at hOne
+      have hOneEq : echoSpacing start speed gain target initial 1 = second := by
+        linear_combination hOne + hRecoversSecond
+      have hTwo := echoSpacing_succ start speed gain target initial 1
+      rw [hOneEq, hDelayTarget] at hTwo
+      have hRatio : (1 - gain) * (second - first) = third - second := by
+        apply (eq_div_iff (sub_ne_zero.mpr hDifferent)).1
+        dsimp [gain]
+        ring
+      exact ⟨gain, target, initial, hGain.le, hGainLe, hTargetPos, hInitialPos, hZero,
+        hOneEq, by linear_combination hTwo + hRatio + hRecoversSecond⟩
+
+/-- Constant spacings identify the initial width at known speed. All gains work with
+target equal to that width, and zero gain works with any target. -/
+theorem constant_echo_spacings_iff {start speed gain target initial datum : Rat}
+    (hSpeed : speed ≠ 0) :
+    (∀ n, echoSpacing start speed gain target initial n = datum) ↔
+      initial = datum * speed / 2 ∧ (gain = 0 ∨ target = initial) := by
+  have hZero := echoSpacing_zero start speed gain target initial
+  have hInitial (hDatum : delay initial speed = datum) : initial = datum * speed / 2 := by
+    rw [← hDatum, delay_identifies_width hSpeed]
+  constructor
+  · intro hAll
+    have hDatum : delay initial speed = datum := hZero.symm.trans (hAll 0)
+    refine ⟨hInitial hDatum, ?_⟩
+    have hNext := echoSpacing_succ start speed gain target initial 0
+    rw [hAll, hAll] at hNext
+    have hProduct : gain * (delay target speed - datum) = 0 := by
+      linear_combination -hNext
+    rcases mul_eq_zero.mp hProduct with hGain | hTarget
+    · exact Or.inl hGain
+    · have hEq := sub_eq_zero.mp hTarget
+      have hTargetWidth : target = datum * speed / 2 := by
+        rw [← hEq, delay_identifies_width hSpeed]
+      exact Or.inr (hTargetWidth.trans (hInitial hDatum).symm)
+  · rintro ⟨hWidth, hDegenerate⟩ n
+    have hDatum : delay initial speed = datum := by
+      rw [hWidth]
+      unfold delay
+      field_simp [hSpeed]
+    induction n with
+    | zero => exact hZero.trans hDatum
+    | succ n ih =>
+      rw [echoSpacing_succ, ih]
+      rcases hDegenerate with rfl | rfl
+      · ring
+      · rw [hDatum]
+        ring
 
 /-- The two impedance chains have different reflectivities and identical echo amplitudes
 at every round trip. -/

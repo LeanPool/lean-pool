@@ -32,7 +32,7 @@ public theorem delay_arrival_identification_challenge :
     ∀ {t L c : Rat} (_hL : 0 < L) (_hc : 0 < c) (n : Nat), 0 < delay L c ∧ delay L c * c / 2 = L ∧ 2 * L / delay L c = c ∧ arrival t L c (n + 1) - arrival t L c n = delay L c ∧ arrival t L c n < arrival t L c (n + 1) := sorry
 
 public theorem cavity_retention_bound_challenge :
-    ∀ {p q u v : Rat} (_hp : 0 < p) (_hq : 0 < q) (_hu : 0 < u) (_hv : 0 < v) (_h1 : reflect p q ≠ 0) (_h2 : reflect u v ≠ 0), absR (retention (reflect p q) (reflect u v)) < 1 ∧ retention (reflect p q) (reflect u v) = reflect p q * reflect u v := sorry
+    ∀ {p q u v : Rat} (_hp : 0 < p) (_hq : 0 < q) (_hu : 0 < u) (_hv : 0 < v), absR (retention (reflect p q) (reflect u v)) < 1 ∧ retention (reflect p q) (reflect u v) = reflect p q * reflect u v := sorry
 
 public theorem cumulative_energy_bound_challenge :
     ∀ {E R : Rat} (_hE : 0 ≤ E) (_hR : absR R < 1) (n : Nat), 0 ≤ cumEnergy E R n ∧ cumEnergy E R n ≤ cumEnergy E R (n + 1) ∧ cumEnergy E R n ≤ E / (1 - R * R) := sorry
@@ -97,3 +97,23 @@ public theorem echo_recovers_second_reflectivity_challenge :
     (_hfirst : first ≠ 0) (n : Nat) (_hret : retention first second ≠ 0 ∨ n = 0),
     (echoAmp amplitude (retention first second) (n + 1) /
       echoAmp amplitude (retention first second) n) / first = second := sorry
+
+public theorem echo_spacings_feasible_iff_challenge :
+    ∀ (start speed first second third : Rat) (_hSpeed : 0 < speed),
+    let inferredGain := 1 - (third - second) / (second - first)
+    (∃ gain target initial : Rat, 0 ≤ gain ∧ gain ≤ 1 ∧ 0 < target ∧ 0 < initial ∧
+      echoSpacing start speed gain target initial 0 = first ∧
+      echoSpacing start speed gain target initial 1 = second ∧
+      echoSpacing start speed gain target initial 2 = third) ↔
+    0 < first ∧
+      ((second = first ∧ third = second) ∨
+        (second ≠ first ∧ 0 < inferredGain ∧ inferredGain ≤ 1 ∧
+          0 < (second - (1 - inferredGain) * first) / inferredGain)) :=
+  sorry
+
+public theorem constant_echo_spacings_iff_challenge :
+    ∀ {start speed gain target initial datum : Rat}
+    (_hSpeed : speed ≠ 0),
+    (∀ n, echoSpacing start speed gain target initial n = datum) ↔
+      initial = datum * speed / 2 ∧ (gain = 0 ∨ target = initial) :=
+  sorry
