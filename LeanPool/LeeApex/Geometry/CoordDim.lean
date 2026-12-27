@@ -7,7 +7,8 @@ Authors: Bernardo Quintero
 module
 
 public import LeanPool.LeeApex.Geometry.BezoutDim
-public import LeanPool.LeeApex.Geometry.Choices
+public import LeanPool.LeeApex.Geometry.LeadCoords
+public import Mathlib.Logic.Equiv.Prod
 
 /-! Coordinate dimensions of prime quotients and evaluation of bounded-degree polynomials. -/
 
@@ -17,6 +18,10 @@ noncomputable section
 namespace Thresholds.Clean
 
 open MvPolynomial
+
+/-- Regard the two coordinate blocks of a point as a function on the variable indices. -/
+def Point.toFunction {K : Type*} {L B : ℕ} : Point K L B ≃ (Fin L ⊕ Fin B → K) :=
+  (Equiv.sumArrowEquivProdArrow (Fin L) (Fin B) K).symm
 
 variable {K : Type*} [Field K] {L B w d : ℕ}
 
@@ -28,11 +33,11 @@ open scoped Classical in
 /-- Algebra homomorphism evaluating such a polynomial on the two coordinate blocks. -/
 def polyEval (K : Type*) [Field K] (L B : ℕ) :
     Poly K L B →ₐ[K] (Point K L B → K) :=
-  AlgHom.pi (A := fun _ : Point K L B => K) (fun x => aeval (Sum.elim x.1 x.2))
+  AlgHom.pi (A := fun _ : Point K L B => K) (fun x => aeval (Point.toFunction x))
 
 open scoped Classical in
 theorem polyEval_apply (f : Poly K L B) (x : Point K L B) :
-    polyEval K L B f x = eval (Sum.elim x.1 x.2) f := by
+    polyEval K L B f x = eval (Point.toFunction x) f := by
   rw [polyEval, AlgHom.pi_apply, aeval_eq_eval]
 
 open scoped Classical in
@@ -58,7 +63,7 @@ variable {K σ : Type*} [Field K] [Fintype σ] {p q : Ideal (MvPolynomial σ K)}
 open scoped Classical in
 /-- Existence of an algebraically independent family of the given size among coordinate classes. -/
 def hasCoords (p : Ideal (MvPolynomial σ K)) (u : ℕ) : Prop :=
-  ∃ c : Fin u → σ, AlgebraicIndependent K (fun i => Ideal.Quotient.mk p (X (c i)))
+  indepOn p id u
 
 open scoped Classical in
 /-- Largest size of an algebraically independent family of coordinate classes. -/
@@ -87,7 +92,7 @@ theorem le_dim {u : ℕ} {c : Fin u → σ}
 open scoped Classical in
 theorem dim_strict (hp : p.IsPrime) (hq : q.IsPrime) (h : p < q) : dim q < dim p := by
   obtain ⟨c, hc⟩ := coords hq
-  obtain ⟨d, hd⟩ := Quad.coordinate_jump hp hq h c hc
+  obtain ⟨d, hd⟩ := Quad.coordinate_jump hp h c hc
   exact le_dim hd
 
 open scoped Classical in

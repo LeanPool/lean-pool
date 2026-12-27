@@ -20,6 +20,7 @@ public import LeanPool.LeeApex.Density
 public import LeanPool.LeeApex.Entropy
 public import LeanPool.LeeApex.Exponent
 public import LeanPool.LeeApex.Extension
+public import LeanPool.LeeApex.Failure
 public import LeanPool.LeeApex.Falling
 public import LeanPool.LeeApex.Fees
 public import LeanPool.LeeApex.Geometry.Bezout

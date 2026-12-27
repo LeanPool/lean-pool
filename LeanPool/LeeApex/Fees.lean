@@ -39,22 +39,12 @@ private theorem single_scale (hx : 0 < X) (he : E G a x y (z, w)) :
       mul_le_mul_of_nonneg_left hm (by positivity)
     _ = _ := by field_simp
 
-private theorem edge_rest (he : E G a x y (z, w)) :
-    E G a x z (y, w) ∧ E G a y z (x, w) := by
-  constructor
-  · change ({a, x, z, y, w} : Finset (Fin n)) ∈ G
-    rw [insert_comm z y]
-    exact he
-  · change ({a, y, z, x, w} : Finset (Fin n)) ∈ G
-    rw [insert_comm z x, insert_comm y x]
-    exact he
-
 private theorem product_scale (hx : 0 < X) (he : E G a x y (z, w)) :
     L G x y z w * (X ^ 2 / (n : ℝ) ^ 7) ≤
       (rootWt G x y (z, w) * D G a x y * fee G X a x y) *
       (rootWt G x z (y, w) * D G a x z * fee G X a x z) *
       (rootWt G y z (x, w) * D G a y z * fee G X a y z) := by
-  obtain ⟨he₂, he₃⟩ := edge_rest he
+  obtain ⟨he₂, he₃⟩ := he.reorder
   have h₁ := single_scale hx he
   have h₂ := single_scale hx he₂
   have h₃ := single_scale hx he₃

@@ -6,7 +6,7 @@ Authors: Bernardo Quintero
 
 module
 
-public import LeanPool.LeeApex.Geometry.ColourFull
+public import LeanPool.LeeApex.Failure
 public import LeanPool.LeeApex.Geometry.LeadEval
 public import LeanPool.LeeApex.Geometry.CutTrace
 public import LeanPool.LeeApex.Geometry.Bezout
@@ -38,12 +38,6 @@ private theorem lifted_degree (b : Point K S 0) (a : polyT K S 0 T) (i : ℕ)
   rw [support_map_of_injective _ (algebraMap K L).injective]
   exact hd
 
-private def pointFn (x : Point K S 0) : Fin S ⊕ Fin 0 → K := Sum.elim x.1 x.2
-
-private theorem eval_full (x : Point K S 0) (f : polyT K S 0 T) :
-    evaluation K (polyT K S 0 T) x f = eval (pointFn x) f.val :=
-  polyEval_apply f.val x
-
 variable [IsAlgClosed L]
 
 private theorem rational_count (hT : 1 ≤ T) (b : Point K S 0) (a : polyT K S 0 T)
@@ -55,18 +49,16 @@ private theorem rational_count (hT : 1 ≤ T) (b : Point K S 0) (a : polyT K S 0
   have hb := Bezout.bezout_points (fun i : Fin S => lifted L b a i (x i)) (fun _ => T)
     (fun _ => hT) (fun i => lifted_degree L b a i (x i)) hf
   rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin] at hb
-  let e := fun y : Point K S 0 => algebraMap K L ∘ pointFn y
-  have he : Function.Injective e := by
-    intro y z h
-    have hc (i) : pointFn y i = pointFn z i := (algebraMap K L).injective (congrFun h i)
-    exact Prod.ext (funext fun i => hc (.inl i)) (funext fun i => hc (.inr i))
+  let e := fun y : Point K S 0 => algebraMap K L ∘ Point.toFunction y
+  have he : Function.Injective e :=
+    (algebraMap K L).injective.comp_left.comp Point.toFunction.injective
   refine (Set.ncard_le_ncard_of_injOn e ?_ he.injOn hf).trans hb
   intro y hy
   rw [zeroLocus_span]
   rintro _ ⟨i, rfl⟩
   change aeval (e y) (lifted L b a i (x i)) = 0
-  rw [aeval_eq_eval, lifted, eval_map, show e y = algebraMap K L ∘ pointFn y by rfl,
-    ← eval₂_comp, ← eval_full, center, map_sub, map_smul, ha, smul_eq_mul, mul_one,
+  rw [aeval_eq_eval, lifted, eval_map, show e y = algebraMap K L ∘ Point.toFunction y by rfl,
+    ← eval₂_comp, ← evaluation_apply, center, map_sub, map_smul, ha, smul_eq_mul, mul_one,
     hy i, sub_self, map_zero]
 
 variable [Fintype K]
@@ -118,11 +110,8 @@ private theorem centered_infinite (hT : 1 ≤ T) (b : Point K S 0) (a : polyT K 
       (Geo.indepOn_shrink (show 1 ≤ Geo.dim p by omega) hc)
 
 theorem centered_failure (K : Type) [Field K] [Fintype K] (b : Point K 3 0) :
-    prob {f : Fin 3 → ↥(polyT K 3 0 15) | 3375 <
-      {x | ∀ i, evaluation K (polyT K 3 0 15) x (f i) =
-        evaluation K (polyT K 3 0 15) b (f i)}.ncard} ≤
-      10125 / (Fintype.card K : ℝ) ^ 15 := by
-  let : Finite (polyT K 3 0 15) := Module.finite_of_finite K
+    prob (failure b) ≤ 10125 / (Fintype.card K : ℝ) ^ 15 := by
+  let : Finite (Space K) := Module.finite_of_finite K
   obtain ⟨a, ha⟩ := full_one K 3 15
   refine (Geo.prob_mono ?_).trans
     ((centered_infinite (AlgebraicClosure K) (by decide) b a).trans_eq ?_)

@@ -65,7 +65,7 @@ theorem mem_apices (hu : Uniform 5 G) (j : ℕ) (f : Fin 9 → Fin n) (a : Fin n
   have edges : (∀ e ∈ triangle, insert a (e.image f) ∈ G) ↔
       E G a (f 0) (f 1) (f 3, f 4) ∧ E G a (f 0) (f 2) (f 5, f 6) ∧
         E G a (f 1) (f 2) (f 7, f 8) := by
-    simp [triangle, E]
+    simp [triangle, row, E]
   classical
   rw [apices, mem_filter, and_iff_right (mem_univ _)]
   constructor

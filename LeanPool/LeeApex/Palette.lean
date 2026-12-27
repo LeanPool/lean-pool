@@ -8,7 +8,6 @@ module
 
 public import LeanPool.LeeApex.Pattern
 public import Mathlib.Data.Fintype.CardEmbedding
-public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Tactic.FinCases
 
@@ -20,10 +19,6 @@ vertex. A bad mark has too many extensions with the very same colour vector. -/
 noncomputable section
 open Finset
 namespace Apex
-
-open scoped Classical in
-/-- The three edges of the loose triangle in order, on its nine labelled vertices. -/
-def row : Fin 3 → Finset (Fin 9) := ![{0, 1, 3, 4}, {0, 2, 5, 6}, {1, 2, 7, 8}]
 
 open scoped Classical in
 theorem row_mem (i : Fin 3) : row i ∈ triangle := by revert i; decide +kernel

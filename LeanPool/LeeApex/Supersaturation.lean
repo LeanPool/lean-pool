@@ -63,7 +63,7 @@ theorem sidorenko_cone (hu : Uniform 5 G) (ht : 2 ≤ t) :
     linarith
   have h := fractional hu 0 hp
   simp only [Real.rpow_natCast] at h
-  rw [homs_eq hu (by omega : 0 < t)]
+  rw [homs_eq hu]
   push_cast
   refine le_trans (le_of_eq ?_) h
   have h₀ : cutoff G 0 = (n : ℝ) * (120 * (G.card : ℝ) / (n : ℝ) ^ 5) ^ 3 := by

@@ -6,8 +6,8 @@ Authors: Bernardo Quintero
 
 module
 
+public import LeanPool.LeeApex.Failure
 public import LeanPool.LeeApex.Uniformity
-public import LeanPool.LeeApex.Geometry.ColourFull
 
 /-! Restrict a polynomial colouring to an arbitrary set of n points. -/
 
@@ -21,10 +21,6 @@ namespace Apex
 variable {n : ℕ} {K : Type} [Field K] [Fintype K]
 
 open scoped Classical in
-/-- The polynomial space used for colours in the lower-bound construction. -/
-abbrev Space (K : Type) [Field K] := ↥(polyT K 3 0 15)
-
-open scoped Classical in
 /-- Evaluation functionals at the embedded host vertices. -/
 def samples (s : Fin n ↪ Point K 3 0) (i : Fin n) : Dual K (Space K) :=
   evaluation K (polyT K 3 0 15) (s i)
@@ -35,12 +31,6 @@ theorem independent (s : Fin n ↪ Point K 3 0) (f : Fin 9 ↪ Fin n) :
     LinearIndependent K (samples s ∘ f) :=
   full_strong_degree (S := 3) K (show 9 ≤ 15 by decide) 9 le_rfl
     (s ∘ f) (s.injective.comp f.injective) (fun _ => Set.mem_univ _)
-
-open scoped Classical in
-/-- Triples of polynomials whose common evaluation fibre exceeds the cutoff. -/
-def failure (b : Point K 3 0) : Set (Fin 3 → Space K) :=
-  {f | 3375 < {x | ∀ i, evaluation K (polyT K 3 0 15) x (f i) =
-    evaluation K (polyT K 3 0 15) b (f i)}.ncard}
 
 open scoped Classical in
 omit [Fintype K] in

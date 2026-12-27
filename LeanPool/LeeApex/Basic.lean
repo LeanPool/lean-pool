@@ -26,6 +26,17 @@ open scoped Classical in
 def E (G : Host n) (a x y : Fin n) (p : Pair n) : Prop :=
   insert a ({x, y, p.1, p.2} : Finset (Fin n)) ∈ G
 
+/-- Regroup three of the non-apex vertices into the other centre pairs. -/
+theorem E.reorder {G : Host n} {a x y z w : Fin n} (h : E G a x y (z, w)) :
+    E G a x z (y, w) ∧ E G a y z (x, w) := by
+  constructor
+  · change ({a, x, z, y, w} : Finset (Fin n)) ∈ G
+    rw [insert_comm z y]
+    exact h
+  · change ({a, y, z, x, w} : Finset (Fin n)) ∈ G
+    rw [insert_comm z x, insert_comm y x]
+    exact h
+
 open scoped Classical in
 /-- Real-valued indicator of an ordered five-vertex edge. -/
 def edge (G : Host n) (a x y z w : Fin n) : ℝ :=

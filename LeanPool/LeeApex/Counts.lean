@@ -54,7 +54,7 @@ private def hom_fibre (hu : Uniform 5 G) (f : Fin 9 → Fin n) :
   toFun h j := ⟨h.val j, by
     have he : ∀ e ∈ triangle, insert (h.val j) (e.image f) ∈ G :=
       fun e he => h.property e he j
-    simpa [triangle, apices, Fits, veto, Fresh, E] using he⟩
+    simpa [triangle, row, apices, Fits, veto, Fresh, E] using he⟩
   invFun g := ⟨fun j => (g j).val, fun e he j =>
     ((mem_apices hu 0 f _).mp (g j).property).2.2 e he⟩
   left_inv _ := rfl
@@ -78,7 +78,7 @@ private def inj_fibre (hu : Uniform 5 G) (ht : 0 < t) (f : Fin 9 → Fin n) :
   right_inv _ := rfl
 
 open scoped Classical in
-theorem homs_eq (hu : Uniform 5 G) (_ht : 0 < t) :
+theorem homs_eq (hu : Uniform 5 G) :
     homs G t = ∑ f, (apices G 0 f).card ^ t := by
   rw [homs, by_base]
   refine sum_congr rfl fun f _ => ?_

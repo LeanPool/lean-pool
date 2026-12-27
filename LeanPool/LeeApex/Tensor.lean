@@ -18,7 +18,7 @@ noncomputable section
 open Finset Module
 namespace Apex
 
-variable {n : ℕ} {K H : Type} [Field K] [AddCommGroup H] [Module K H] [Fintype H]
+variable {n : ℕ} {K H : Type} [CommSemiring K] [AddCommMonoid H] [Module K H] [Fintype H]
 
 open scoped Classical in
 /-- Colouring of vertex sets by evaluating a function against a tensor of linear forms. -/

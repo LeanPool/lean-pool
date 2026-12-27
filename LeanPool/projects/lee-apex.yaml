@@ -49,15 +49,24 @@ main_results:
       The 4-uniform loose triangle is partite, has Sidorenko exponent 7/2,
       and refutes the predicted extremal order.
   - declaration: Apex.fractional
-    informal: Weighted common-apex counts satisfy the fractional moment bound for p ≥ 3/2.
+    informal: >-
+      For a 5-uniform host, the sum of the pth powers of common-apex counts
+      is at least n^9 times the pth power of the density cutoff for real p ≥ 3/2.
+      A positive injectivity index requires the base labels to be distinct.
   - declaration: Apex.sidorenko_cone
     informal: The t-fold cone satisfies the Sidorenko inequality when t ≥ 2.
   - declaration: Apex.supersaturation
-    informal: Bounds the number of labelled injective cone copies from below.
+    informal: >-
+      Gives a lower bound on labelled injective copies of the t-fold cone
+      in a 5-uniform host when t ≥ 2.
   - declaration: Apex.sidorenko_exact
     informal: The 4-uniform loose triangle has Sidorenko exponent 7/2.
   - declaration: Thresholds.Bezout.affine_bezout
-    informal: The affine Bézout bound used in the finite-field lower construction.
+    informal: >-
+      Over an algebraically closed field, a finite polynomial system in finitely
+      many variables has at most the product of the positive total-degree bounds
+      many irreducible components. The finite-field construction applies the bound
+      over the algebraic closure.
 tags:
   - extremal-hypergraphs
   - sidorenko-exponents

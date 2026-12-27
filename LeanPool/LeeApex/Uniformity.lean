@@ -18,7 +18,7 @@ open Finset Module Thresholds.Clean
 namespace Apex
 
 open scoped Classical in
-theorem uniform_image {K V W : Type} [Field K] [AddCommGroup V] [Module K V]
+theorem uniform_image {K V W : Type} [Semiring K] [AddCommGroup V] [Module K V]
     [AddCommGroup W] [Module K W] [Finite V] (A : V →ₗ[K] W)
     (hs : Function.Surjective A) (S : Set W) : prob (A ⁻¹' S) = prob S := by
   choose u hu using hs
@@ -40,7 +40,7 @@ theorem uniform_image {K V W : Type} [Field K] [AddCommGroup V] [Module K V]
   rw [Set.ncard_prod, Set.ncard_univ, Nat.card_prod, Nat.cast_mul, Nat.cast_mul]
   exact mul_div_mul_right _ _ (Nat.cast_ne_zero.mpr Nat.card_pos.ne')
 
-variable {n : ℕ} {K H : Type} [Field K] [AddCommGroup H] [Module K H] [Fintype H]
+variable {n : ℕ} {K H : Type} [CommSemiring K] [AddCommMonoid H] [Module K H] [Fintype H]
 
 open scoped Classical in
 theorem insert_value (v : Fin n → Dual K H) (c : H → K) (f : Fin 9 ↪ Fin n)
@@ -55,6 +55,6 @@ theorem insert_value (v : Fin n → Dual K H) (c : H → K) (f : Fin 9 ↪ Fin n
   rw [map_sum]
   refine sum_congr rfl fun g _ => ?_
   rw [prod_insert hne, prod_image f.injective.injOn, map_smul, smul_eq_mul]
-  ring
+  ac_rfl
 
 end Apex

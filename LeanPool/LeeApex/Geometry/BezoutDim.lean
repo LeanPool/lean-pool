@@ -52,10 +52,10 @@ private theorem algebraic_of_coordinates {p : Ideal (MvPolynomial σ K)} [p.IsPr
   | mul_X f i hf => rw [map_mul]; exact hf.mul (hall i)
 
 open scoped Classical in
-/-- At every strict prime inclusion one more coordinate can be added to
+/-- For a strict inclusion from a prime ideal, one more coordinate can be added to
 the independent coordinates inherited from the larger ideal. -/
 theorem coordinate_jump {p q : Ideal (MvPolynomial σ K)}
-    (hp : p.IsPrime) (_hq : q.IsPrime) (hlt : p < q) {u : ℕ} (c : Fin u → σ)
+    (hp : p.IsPrime) (hlt : p < q) {u : ℕ} (c : Fin u → σ)
     (h : AlgebraicIndependent K (fun i ↦ Ideal.Quotient.mk q (X (c i)))) :
     ∃ d : Fin (u + 1) → σ, AlgebraicIndependent K (fun i ↦ Ideal.Quotient.mk p (X (d i))) := by
   let x (i : Fin u) := Ideal.Quotient.mk p (X (c i))
@@ -109,7 +109,7 @@ theorem chain_coords
       (Ideal.orderEmbeddingOfSurjective (Ideal.Quotient.mk I)
         Ideal.Quotient.mk_surjective).strictMono (show x.asIdeal < s.head.asIdeal from hx)
     rw [RelSeries.cons_length]
-    exact coordinate_jump hp hq (hle.trans_lt hlt) c hc
+    exact coordinate_jump hp (hle.trans_lt hlt) c hc
 
 end Thresholds.Quad
 

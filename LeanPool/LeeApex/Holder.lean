@@ -8,8 +8,6 @@ module
 
 public import LeanPool.LeeApex.Basic
 public import Mathlib.Analysis.MeanInequalities
-public import Mathlib.Data.Fin.VecNotation
-public import Mathlib.Tactic.FinCases
 
 /-! Hölder's inequality for the common - apex moment over all nine base labels. -/
 
@@ -38,15 +36,9 @@ private theorem holder_cube {ι : Type*} [Fintype ι] (f g : ι → ℝ)
 open scoped Classical in
 private theorem assignments (F : (Fin 9 → Fin n) → ℝ) :
     (∑ f, F f) = ∑ x, ∑ y, ∑ z, ∑ p : Pair n, ∑ q : Pair n, ∑ r : Pair n,
-      F ![x, y, z, p.1, p.2, q.1, q.2, r.1, r.2] := by
-  let e : (Fin n × Fin n × Fin n × Pair n × Pair n × Pair n) ≃ (Fin 9 → Fin n) :=
-    { toFun := fun ⟨x, y, z, p, q, r⟩ => ![x, y, z, p.1, p.2, q.1, q.2, r.1, r.2]
-      invFun := fun f => (f 0, f 1, f 2, (f 3, f 4), (f 5, f 6), (f 7, f 8))
-      left_inv := fun _ => rfl
-      right_inv := by intro f; funext i; fin_cases i <;> rfl }
-  rw [← e.sum_comp F]
+      F ((triangleAssignments n).symm ((x, y, z), p, q, r)) := by
+  rw [← (triangleAssignments n).symm.sum_comp F]
   simp only [Fintype.sum_prod_type]
-  rfl
 
 open scoped Classical in
 private def baseWt (G : Host n) (f : Fin 9 → Fin n) : ℝ :=

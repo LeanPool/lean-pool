@@ -65,14 +65,7 @@ theorem extension (j : ℕ) (he : E G a x y (z, w)) (ho : loss G j a x y z w < 1
     split_ifs at ho with h₁ h₂ h₃
     · exact ⟨h₁, h₂, h₃⟩
     all_goals norm_num at ho
-  have hx : E G a x z (y, w) := by
-    change ({a, x, z, y, w} : Finset (Fin n)) ∈ G
-    rw [insert_comm z y]
-    exact he
-  have hy : E G a y z (x, w) := by
-    change ({a, y, z, x, w} : Finset (Fin n)) ∈ G
-    rw [insert_comm z x, insert_comm y x]
-    exact he
+  obtain ⟨hx, hy⟩ := he.reorder
   rw [← toll_exact he fresh.1, ← toll_exact hx fresh.2.1, ← toll_exact hy fresh.2.2]
   refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (score_min G j a x y z)

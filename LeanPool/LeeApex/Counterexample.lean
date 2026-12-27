@@ -39,7 +39,7 @@ theorem attained (n : ℕ) (ht : 0 < t) :
   have hn : (eligible n t).Nonempty := by
     refine ⟨∅, mem_filter.mpr ⟨mem_univ _, by simp [Uniform], ?_⟩⟩
     rintro ⟨f, b, _, he⟩
-    exact notMem_empty _ (he {0, 1, 3, 4} (by simp [triangle]) ⟨0, ht⟩)
+    exact notMem_empty _ (he {0, 1, 3, 4} (by simp [triangle, row]) ⟨0, ht⟩)
   obtain ⟨G, hg, hmax⟩ := (eligible n t).exists_mem_eq_sup hn Finset.card
   exact ⟨G, (mem_filter.mp hg).2.1, (mem_filter.mp hg).2.2, hmax.symm⟩
 

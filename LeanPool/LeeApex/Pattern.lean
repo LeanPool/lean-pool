@@ -7,6 +7,7 @@ Authors: Bernardo Quintero
 module
 
 public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Powerset
@@ -17,6 +18,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
 
 /-! The three four - sets of the loose triangle and the ordinary, unlabelled hosts. -/
 
@@ -30,9 +32,23 @@ abbrev Host (n : ℕ) := Finset (Finset (Fin n))
 /-- An ordered pair of vertices, used for the private vertices of each row. -/
 abbrev Pair (n : ℕ) := Fin n × Fin n
 
+/-- The three edges of the loose triangle in order, on its nine labelled vertices. -/
+def row : Fin 3 → Finset (Fin 9) := ![{0, 1, 3, 4}, {0, 2, 5, 6}, {1, 2, 7, 8}]
+
 /-- The loose four-uniform triangle with distinct pairwise intersections. -/
-def triangle : Host 9 :=
-  {{0, 1, 3, 4}, {0, 2, 5, 6}, {1, 2, 7, 8}}
+def triangle : Host 9 := {row 0, row 1, row 2}
+
+/-- The assignments to the three shared vertices and the three private pairs. -/
+abbrev TriangleAssignments (n : ℕ) := (Fin n × Fin n × Fin n) × (Pair n × Pair n × Pair n)
+
+/-- Regroup the nine labels by shared vertex and private pair. -/
+def triangleAssignments (n : ℕ) : (Fin 9 → Fin n) ≃ TriangleAssignments n where
+  toFun f := ((f 0, f 1, f 2), (f 3, f 4), (f 5, f 6), (f 7, f 8))
+  invFun := fun ⟨⟨x, y, z⟩, p, q, r⟩ => ![x, y, z, p.1, p.2, q.1, q.2, r.1, r.2]
+  left_inv f := by
+    funext i
+    fin_cases i <;> rfl
+  right_inv _ := rfl
 
 variable {n : ℕ}
 
