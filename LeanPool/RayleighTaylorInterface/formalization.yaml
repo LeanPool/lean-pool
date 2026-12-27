@@ -1,0 +1,207 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Rayleigh-Taylor interface: mixed-density threshold"
+  description: >-
+    Exact rational formalization of a candidate interface
+    width mixing both densities toward their mean at a
+    Rayleigh-Taylor interface. No added numbers: heavy
+    and light densities, gravity, tension coefficient,
+    scale, width, wavenumber, targets, interval bounds,
+    ramp increments, scaling, and tolerance are declared
+    inputs; the only known relation used is growth rate
+    squared equals Atwood number times gravity times
+    wavenumber minus tension coefficient times
+    wavenumber cubed, with the Rayleigh-Taylor record
+    cited qualitatively only, no measured value used,
+    and no DOI asserted. Mixing preserves the density
+    sum and shrinks the difference, effective Atwood
+    number, and buoyancy drive by exactly scale over
+    scale plus width, while the tension term reading
+    the preserved sum is unchanged. Width cannot flip
+    the stratification sign, eliminates the instability
+    past an exact threshold only with tension present,
+    and never eliminates it without tension. Interval
+    readouts force sharp bounds, ramps cross thresholds
+    in finite steps, tolerance and driven targets are
+    attained, and exact arrival at zero or sharp is
+    obstructed. Scaling regimes, obstructions, and
+    exact kill criteria are proved. C19 foundation is
+    Greg D. Partin's construction, credited distinctly,
+    not a coauthor, no C19 result used. Candidate model
+    only; physical realization remains open.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "Rayleigh-Taylor record"
+    authors: []
+    id: "Rayleigh-Taylor record"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Cited for the qualitative Rayleigh-Taylor record and
+      the known Atwood growth relation only; no measured
+      value is used anywhere in the formalization and no
+      DOI is asserted for this record.
+
+classification:
+  msc2020: ["76E17", "76E30"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Densities, gravity, tension coefficient, scale,
+    width, wavenumber, targets, interval bounds, ramp increments,
+    scaling, and tolerance are declared inputs; no values are
+    assigned and no data is invented. The only known relation used
+    is growth rate squared equals Atwood number times gravity
+    times wavenumber minus tension coefficient times wavenumber
+    cubed. Whether a physical interface realizes the width
+    remains open; a single readout across systems cannot return
+    width, proved as an obstruction.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.RayleighTaylorInterface.mixing_profile_exact"
+      file: "LeanPool/RayleighTaylorInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.sign_regime_exact"
+      file: "LeanPool/RayleighTaylorInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.growth_band_threshold"
+      file: "LeanPool/RayleighTaylorInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.width_elimination_threshold"
+      file: "LeanPool/RayleighTaylorInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.cross_readout_consistency"
+      file: "LeanPool/RayleighTaylorInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.width_identification"
+      file: "LeanPool/RayleighTaylorInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.monotonicity_exact"
+      file: "LeanPool/RayleighTaylorInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.interval_readout_bounds"
+      file: "LeanPool/RayleighTaylorInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.interval_width_bounds"
+      file: "LeanPool/RayleighTaylorInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.interval_common_width"
+      file: "LeanPool/RayleighTaylorInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.evolution_closed_form"
+      file: "LeanPool/RayleighTaylorInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.accumulation_exact"
+      file: "LeanPool/RayleighTaylorInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.tolerance_attainment"
+      file: "LeanPool/RayleighTaylorInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.finite_arrival_obstruction"
+      file: "LeanPool/RayleighTaylorInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.driven_attainment"
+      file: "LeanPool/RayleighTaylorInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.width_regimes"
+      file: "LeanPool/RayleighTaylorInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.scaling_regimes"
+      file: "LeanPool/RayleighTaylorInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.degeneracy_obstruction"
+      file: "LeanPool/RayleighTaylorInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.falsification_kill_criteria"
+      file: "LeanPool/RayleighTaylorInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.RayleighTaylorInterface.capstone_rayleigh_taylor_interface"
+      file: "LeanPool/RayleighTaylorInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT,
+    Rayleigh-Taylor record cited qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Exact rational arithmetic
+    throughout with squared growth carried directly, no
+    root and no floating point; the tension coefficient
+    absorbs the known constants and the density sum and is
+    declared, not assigned. The mixed-density softened
+    drive is the candidate model being tested, not
+    established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.RayleighTaylorInterface rather than a namespace.
+    Submission differs from Challenge only in proof terms
+    and underscore-prefixed hypothesis binder names.
+    Imports lists entry, core, and Submission, excluding
+    Challenge, with the canonical generated header. Branch
+    malahydeal/rayleigh-taylor-interface.
