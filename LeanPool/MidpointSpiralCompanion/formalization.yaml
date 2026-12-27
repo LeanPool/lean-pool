@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Midpoint-spiral companion: simultaneous and sequential midpoint evolution, exact slack contraction, attainment, and identifiability"
+  description: >-
+    Exact rational finite-core companion to the sequential
+    polygonal spiral proposal: a specified quadrilateral
+    midpoint dynamical system, simultaneous and sequential,
+    with centroid, signed area, variance, squared edge
+    energy, and squared diameter tracked by induction on
+    steps, exact slack and attainment, and falsification
+    and identifiability limits.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Contact laws for sequential polygonal spirals (LeanPool issue #1556)"
+    authors: ["Fierthraix"]
+    id: "https://github.com/LeanPool/lean-pool/issues/1556"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Original proposal by Fierthraix, repository
+      Fierthraix/midpoint-spirals. Background and motivation
+      only: this companion does not formalize the original,
+      copies no code from it, and does not reprove or claim
+      its contact-law theorems.
+  - title: "Joseph Bolle, main paper (background record)"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Zenodo DOI 10.5281/zenodo.24525538, CC BY 4.0,
+      distinct from this Apache-2.0 Lean source. Cited for
+      background only; nothing from it is formalized here.
+      Greg D. Partin C19 (c19-core, MIT) is likewise
+      distinct and is not used or claimed.
+
+classification:
+  msc2020: ["51M04", "37E99"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. The system is the
+    specified rational quadrilateral midpoint evolution; no contact law,
+    perimeter factor, limit, or real-number claim is proved. Fierthraix
+    (LeanPool issue #1556; Fierthraix/midpoint-spirals) is the original
+    proposer of the contact laws for sequential polygonal spirals and is
+    credited in every relevant document. No code is copied from the original
+    repository and its contact-law theorems are not reproved or claimed. Joe
+    Bolle and Kai are authors of this companion only, Apache-2.0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.MidpointSpiralCompanion.centroid_iterSim"
+      file: "LeanPool/MidpointSpiralCompanion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MidpointSpiralCompanion.area_iterSim"
+      file: "LeanPool/MidpointSpiralCompanion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MidpointSpiralCompanion.variance_sim_slack"
+      file: "LeanPool/MidpointSpiralCompanion/Contraction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MidpointSpiralCompanion.edgeEnergy_sim_diag"
+      file: "LeanPool/MidpointSpiralCompanion/Contraction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MidpointSpiralCompanion.diameter_iterSim_bound"
+      file: "LeanPool/MidpointSpiralCompanion/Contraction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MidpointSpiralCompanion.centroid_seq_drift"
+      file: "LeanPool/MidpointSpiralCompanion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MidpointSpiralCompanion.variance_seq_slack"
+      file: "LeanPool/MidpointSpiralCompanion/Contraction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MidpointSpiralCompanion.area_seq_signflip"
+      file: "LeanPool/MidpointSpiralCompanion/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MidpointSpiralCompanion.fixed_points_iff"
+      file: "LeanPool/MidpointSpiralCompanion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MidpointSpiralCompanion.attainment_parallelogram_square"
+      file: "LeanPool/MidpointSpiralCompanion/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MidpointSpiralCompanion.triangle_midpoint_exact"
+      file: "LeanPool/MidpointSpiralCompanion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MidpointSpiralCompanion.segment_collapse"
+      file: "LeanPool/MidpointSpiralCompanion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MidpointSpiralCompanion.no_escape_centroid_ball"
+      file: "LeanPool/MidpointSpiralCompanion/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MidpointSpiralCompanion.nonidentifiability_order"
+      file: "LeanPool/MidpointSpiralCompanion/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MidpointSpiralCompanion.capstone_midpoint_spiral_companion"
+      file: "LeanPool/MidpointSpiralCompanion/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the work and selected the
+        finite-core companion scope.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI assistant) assisted with the Lean
+        formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance for this companion only. Joe Bolle is
+    the responsible author.
+
+fidelity:
+  divergences: >-
+    All statements are exact rational arithmetic. Lengths
+    appear only squared; signed area is the shoelace form;
+    the sequential step is the specified sweep in vertex
+    order whose last replacement reads the new first
+    vertex. No contact law of the original proposal is
+    stated or derived.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with
+    explicit types and a forall telescope. Submission
+    differs from Challenge only in proof terms, each a
+    single identifier naming the original theorem. Pool
+    linters and mk_all remain for the pool checkout if not
+    run locally.
