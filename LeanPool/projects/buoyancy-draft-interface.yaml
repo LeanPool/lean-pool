@@ -1,36 +1,20 @@
 slug: buoyancy-draft-interface
 
-title: "Buoyancy draft interface: derived width law flips float"
+title: "Buoyancy draft for layered and linearly widening specimens"
 
 summary: >-
-  Exact rational formalization of a candidate layered specimen under
-  Archimedes balance, with the width law derived from mass composition and
-  the specified balance rather than stipulated. A specimen of height H
-  composed of bulk density a over thickness H - sigma and interface density
-  c over width sigma, in fluid of declared density f, satisfies the
-  specified balance f * d = mass; composition and balance derive a unique
-  equilibrium draft, mass and mean density affine in width, a critical width
-  where draft exactly meets specimen height, and a float verdict flip across
-  it while fluid density times draft stays pinned at composed mass. Draft
-  dynamics are driven by the imbalance itself, deriving the fixed point,
-  geometric approach, overshoot, and retreat. No added numbers: densities,
-  height, width, rate, initial draft, targets, interval bounds, scaling, and
-  tolerance are declared inputs; the only known relation used is
-  Archimedes' principle (Archimedes, On Floating Bodies, cited
-  qualitatively only, no measured value, no DOI), in
-  constant-cross-section per-unit-area form f * d = mass. Fixed-width
-  draft evolution reuses the merged PreparedStability affine iteration
-  relaxIter and geometric sums of geomPow. Physically admissible regimes
-  are characterized exactly: heavy interface sinks past critical width,
-  light interface flips the verdict the other way at the same critical
-  width, light-enough layers always float, dense layers never float, sharp
-  and full widths exact, and zero fluid density degenerate with no balance
-  draft at positive mass. Interval draft readouts are intersected with the
-  feasible specimen range, with sharp endpoints and every width between
-  attained. Declared draft, ramp, and accumulation dynamics are separate
-  from physical interpretation. C19 foundation is Greg D. Partin's
-  construction, credited distinctly, not a coauthor, no C19 result used.
-  Candidate model only; physical realization remains open.
+  The constant-cross-section model derives mass and draft from the
+  layered specimen and Archimedes’ balance. It characterizes when the
+  required draft is below, at, or above the specimen height, and when
+  a target draft is achieved by a width between zero and that height.
+  A draft above the specimen height represents displacement that
+  exceeds the specimen’s total volume.
+  For a linearly widening cross-section, the real displaced-mass law
+  has a unique admissible equilibrium depth for loads from zero through
+  the fully submerged displacement. At fixed width the draft orbit
+  uses the PreparedStability affine iteration about the equilibrium.
+  Bounds, overshoot, retreat, and accumulation have their own gain
+  conditions. The unrestricted rational inverses are algebraic.
 
 branch: mathematical physics
 
@@ -45,10 +29,10 @@ source:
   authors:
     - Joseph Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/ba8c222dfc8c38cd323565927279d381cbc0761c
   github_repo: malahydeal/lean-pool
   branch: malahydeal/buoyancy-draft-interface
-  revision: ba8c222dfc8c38cd323565927279d381cbc0761c
+  commit: ba8c222dfc8c38cd323565927279d381cbc0761c
 
 license: Apache-2.0
 
@@ -57,21 +41,12 @@ status: verified
 provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joseph Bolle directed the research, designed and selected the
-  model, and reviewed the result; Kai (AI) wrote most of the Lean proofs and
-  carried out the formalization and pool port. Joseph Bolle is responsible for
-  the submission, on branch malahydeal/buoyancy-draft-interface of
-  malahydeal/lean-pool. Licenses distinct: this Lean source Apache-2.0;
-  background main paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19
-  foundation Greg D. Partin MIT, credited distinctly, not a coauthor, no C19
-  result used; Archimedes' principle cited qualitatively only, no measured
-  value used and no DOI asserted. Fixed-width evolution reuses merged
-  PreparedStability relaxIter/geomPow. Source revision placeholder
-  ba8c222dfc8c38cd323565927279d381cbc0761c must be replaced with the full immutable
-  reviewed PR #1694 head hash before upload. No added numbers: declared inputs only. The
-  width law is derived from mass composition and the specified Archimedes
-  balance and imbalance dynamics, not stipulated, and admissible regimes are
-  characterized exactly.
+  Joseph Bolle directed the research, designed and reviewed the model.
+  Kai (AI) wrote most of the Lean proofs and carried out the port. This
+  Apache-2.0 Lean development uses the classical Archimedes balance
+  and the existing PreparedStability relaxation. Joseph Bolle’s
+  background paper and Greg D. Partin’s C19 foundation are credited
+  separately.
 
 main_declarations:
   - LeanPool.BuoyancyDraftInterface.buoyancy_profile_exact
@@ -94,6 +69,8 @@ main_declarations:
   - LeanPool.BuoyancyDraftInterface.degeneracy_obstruction
   - LeanPool.BuoyancyDraftInterface.falsification_kill_criteria
   - LeanPool.BuoyancyDraftInterface.capstone_buoyancy_draft
+  - LeanPool.BuoyancyDraftInterface.physical_draft_target_iff
+  - LeanPool.BuoyancyDraftInterface.tapered_equilibrium_iff
 
 main_results:
   - declaration: LeanPool.BuoyancyDraftInterface.buoyancy_profile_exact
@@ -165,17 +142,17 @@ main_results:
       PreparedStability geomPow and exact step increments.
   - declaration: LeanPool.BuoyancyDraftInterface.tolerance_attainment
     informal: >-
-      every tolerance attained: draft and freeboard above any bound at wide
-      or narrow width, reserve below any bound, narrow positive width
-      drafting within tolerance of sharp; existence only.
+      Unrestricted rational widths satisfy the algebraic unboundedness
+      bounds. A small positive width achieves draft within the stated
+      tolerance of the zero-width draft.
   - declaration: LeanPool.BuoyancyDraftInterface.finite_arrival_obstruction
     informal: >-
       exact arrival at equilibrium draft from the first step on iff unit
       rate or starting at draft; otherwise never arrives; start exact.
   - declaration: LeanPool.BuoyancyDraftInterface.driven_attainment
     informal: >-
-      driven draft, mass, reserve, and freeboard targets each attained at a
-      unique width; uniqueness separate from existence.
+      Each algebraic draft, mass, reserve, or freeboard target determines
+      a unique unrestricted rational width.
   - declaration: LeanPool.BuoyancyDraftInterface.admissible_regimes
     informal: >-
       admissible regimes exact: composed mass between bulk and interface
@@ -195,16 +172,25 @@ main_results:
       widths.
   - declaration: LeanPool.BuoyancyDraftInterface.falsification_kill_criteria
     informal: >-
-      kill criteria exact: floating past critical width, sinking below it,
-      nonpositive draft at positive mass, recovered-width mismatch, and
-      disjoint common-width intervals each falsify; mismatch kills, no
-      refit.
+      Excludes sub-height draft beyond the critical width and super-height
+      draft below it. Positive mass excludes nonpositive draft. Width
+      recovery and intersecting readout intervals constrain a common fit.
   - declaration: LeanPool.BuoyancyDraftInterface.capstone_buoyancy_draft
     informal: >-
       capstone conjunction: floats below critical width, balance pinned,
       marginal draft at critical width, geometric evolution, unit-rate
       arrival, width recovered, mean below fluid, degeneracy witness.
       Candidate only.
+  - declaration: LeanPool.BuoyancyDraftInterface.physical_draft_target_iff
+    informal: >-
+      A target draft is achieved by a unique admissible width exactly
+      when it is between the endpoint draft readings and between zero
+      and specimen height.
+  - declaration: LeanPool.BuoyancyDraftInterface.tapered_equilibrium_iff
+    informal: >-
+      A specimen with positive, linearly increasing cross-sectional area
+      has exactly one admissible balance depth for loads between zero
+      and the fully submerged displaced fluid mass, including the endpoints.
 
 tags:
   - mathematical-physics

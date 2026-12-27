@@ -13,33 +13,42 @@ public import LeanPool.BuoyancyDraftInterface.Falsification
 public import LeanPool.BuoyancyDraftInterface.Interval
 public import LeanPool.BuoyancyDraftInterface.Regimes
 
-/-! BuoyancyDraftInterface
+/-!
+# Buoyancy draft for layered and linearly widening specimens
 
-Original Lean formalization by Joseph Bolle with Kai, Apache-2.0. Candidate
-model only. Claims only what Lean proves. No added numbers: every
-quantity is a declared input or falls out of the known buoyancy balance
-relation and the specified dynamics.
+Source: url:https://github.com/malahydeal/lean-pool/tree/ba8c222dfc8c38cd323565927279d381cbc0761c
+Authors: Joseph Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.BuoyancyDraftInterface.buoyancy_profile_exact`,
+  `LeanPool.BuoyancyDraftInterface.derived_draft_law`,
+  `LeanPool.BuoyancyDraftInterface.threshold_regime_exact`,
+  `LeanPool.BuoyancyDraftInterface.width_flips_float`,
+  `LeanPool.BuoyancyDraftInterface.cross_readout_consistency`,
+  `LeanPool.BuoyancyDraftInterface.width_identification`,
+  `LeanPool.BuoyancyDraftInterface.interval_readout_bounds`,
+  `LeanPool.BuoyancyDraftInterface.interval_width_bounds`,
+  `LeanPool.BuoyancyDraftInterface.interval_common_width`,
+  `LeanPool.BuoyancyDraftInterface.draft_evolution`,
+  `LeanPool.BuoyancyDraftInterface.direction_evolution`,
+  `LeanPool.BuoyancyDraftInterface.accumulation_exact`,
+  `LeanPool.BuoyancyDraftInterface.tolerance_attainment`,
+  `LeanPool.BuoyancyDraftInterface.finite_arrival_obstruction`,
+  `LeanPool.BuoyancyDraftInterface.driven_attainment`,
+  `LeanPool.BuoyancyDraftInterface.admissible_regimes`,
+  `LeanPool.BuoyancyDraftInterface.scaling_regimes`,
+  `LeanPool.BuoyancyDraftInterface.degeneracy_obstruction`,
+  `LeanPool.BuoyancyDraftInterface.falsification_kill_criteria`,
+  `LeanPool.BuoyancyDraftInterface.capstone_buoyancy_draft`,
+  `LeanPool.BuoyancyDraftInterface.physical_draft_target_iff`,
+  `LeanPool.BuoyancyDraftInterface.tapered_equilibrium_iff`
+Tags: mathematical-physics, interface, falsification
+MSC: 76B45, 35Q35
+-/
 
-Known relation, cited: Archimedes' principle (Archimedes, On Floating
-Bodies, qualitative citation only, no measured value, no DOI). For a
-constant-cross-section specimen, per unit area, displaced fluid mass
-at draft d is f * d; f * d = mass is the Archimedes balance in that
-form. Fixed-width draft evolution reuses the merged PreparedStability
-affine iteration (relaxIter, geomPow); see Evolution. Candidate physical picture
-with derived width law: a specimen of height H composed of bulk density
-a over thickness H - sigma and interface density c over width sigma, in
-fluid of declared density f, specified balance f * d = mass. Composition
-and balance force a unique equilibrium draft, a critical width where
-draft exactly meets specimen height, and a float verdict flip across it
-while fluid density times draft stays pinned at composed mass. Draft
-dynamics are driven by the imbalance itself, so the fixed point and
-geometric approach are derived. Admissible regimes are exact: heavy
-interface sinks past critical width, light interface flips the other
-way, light-enough layers always float, dense layers never float, and
-zero fluid density is degenerate. Interval readouts are intersected with
-the feasible specimen range. Background: Joseph Bolle, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from this Apache-2.0
-source. C19 foundation is Greg D. Partin's construction, credited
-distinctly; not a coauthor, no C19 result used. Physical realization
-remains open.
+/-! ## Model scope
+
+The equilibrium condition specializes Archimedes’ principle to a layered
+constant-section specimen and a linearly widening specimen. A calculated
+draft above the specimen height exceeds the available displacement.
+The discrete fixed-width dynamics use the shared affine iteration.
 -/

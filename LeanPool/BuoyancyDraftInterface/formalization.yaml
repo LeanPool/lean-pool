@@ -3,36 +3,20 @@
 version: "v0.4"
 
 project:
-  name: "Buoyancy draft interface: derived width law flips float"
+  name: "Buoyancy draft for layered and linearly widening specimens"
   description: >-
-    Exact rational formalization of a candidate layered specimen under
-    Archimedes balance, with the width law derived from mass composition and
-    the specified balance rather than stipulated. A specimen of height H
-    composed of bulk density a over thickness H - sigma and interface
-    density c over width sigma, in fluid of declared density f, satisfies
-    the specified balance f * d = mass; composition and balance derive a
-    unique equilibrium draft, mass and mean density affine in width, a
-    critical width where draft exactly meets specimen height, and a float
-    verdict flip across it while fluid density times draft stays pinned at
-    composed mass. Draft dynamics are driven by the imbalance itself,
-    deriving the fixed point, geometric approach, overshoot, and retreat. No
-    added numbers: densities, height, width, rate, initial draft, targets,
-    interval bounds, scaling, and tolerance are declared inputs; the only
-    known relation used is Archimedes' principle (Archimedes, On Floating
-    Bodies, cited qualitatively only, no measured value, no DOI), in
-    constant-cross-section per-unit-area form f * d = mass. Fixed-width
-    draft evolution reuses merged PreparedStability relaxIter/geomPow.
-    Physically admissible regimes are characterized exactly: heavy interface
-    sinks past critical width, light interface flips the verdict the other
-    way at the same critical width, light-enough layers always float, dense
-    layers never float, sharp and full widths exact, and zero fluid density
-    degenerate with no balance draft at positive mass. Interval draft
-    readouts are intersected with the feasible specimen range, with sharp
-    endpoints and every width between attained. Declared draft, ramp, and
-    accumulation dynamics are separate from physical interpretation. C19
-    foundation is Greg D. Partin's construction, credited distinctly, not a
-    coauthor, no C19 result used. Candidate model only; physical realization
-    remains open.
+    The constant-cross-section model derives mass and draft from the
+    layered specimen and Archimedes’ balance. It characterizes when the
+    required draft is below, at, or above the specimen height, and when
+    a target draft is achieved by a width between zero and that height.
+    A draft above the specimen height represents displacement that
+    exceeds the specimen’s total volume.
+    For a linearly widening cross-section, the real displaced-mass law
+    has a unique admissible equilibrium depth for loads from zero through
+    the fully submerged displacement. At fixed width the draft orbit
+    uses the PreparedStability affine iteration about the equilibrium.
+    Bounds, overshoot, retreat, and accumulation have their own gain
+    conditions. The unrestricted rational inverses are algebraic.
   authors: ["Joseph Bolle", "Kai"]
   responsible_maintainers: ["Joseph Bolle"]
   license: "Apache-2.0"
@@ -56,54 +40,36 @@ sources:
       C19 lattice foundation credited to Greg D. Partin, MIT,
       distinct from this project; Partin is not a coauthor,
       no C19 result is used.
-  - title: "Archimedes' principle (On Floating Bodies)"
-    authors: ["Archimedes"]
-    id: "Archimedes, On Floating Bodies"
-    type: "paper"
+  - title: "University Physics Volume 1, §14.4 Archimedes’ Principle and Buoyancy"
+    authors: ["William Moebs", "Samuel J. Ling", "Jeff Sanny"]
+    id: "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy"
+    type: "book"
     relationship: "background"
-    note: >-
-      Cited for Archimedes' principle only: displaced fluid
-      mass balances body mass, here in constant-cross-section
-      per-unit-area form f * d = mass. Qualitative citation;
-      no measured value is used and no DOI is asserted.
+    note: "Source for the equilibrium condition equating specimen weight and displaced fluid weight."
   - title: "PreparedStability"
     authors: ["Joseph Bolle", "Kai"]
-    id: "LeanPool.PreparedStability"
-    type: "paper"
-    relationship: "background"
-    note: >-
-      Merged LeanPool project supplying affine relaxation
-      iteration relaxIter and geometric power geomPow. Its
-      Dynamics module is imported directly; fixed-width draft
-      evolution is identified with relaxIter on the reflected
-      pair and accumulation uses geometric sums of geomPow.
-  - title: "BuoyancyDraftInterface original Lean source"
+    id: "https://github.com/LeanPool/lean-pool/blob/e022ef93dcde4eaa014a0387bbe2e33f992ca517/LeanPool/PreparedStability/Dynamics.lean"
+    type: "software"
+    relationship: "adapts"
+    note: "The fixed-width draft evolves by the existing affine iteration about a fixed midpoint."
+  - title: "Original BuoyancyDraftInterface Lean source"
     authors: ["Joseph Bolle", "Kai"]
-    id: "ba8c222dfc8c38cd323565927279d381cbc0761c"
-    type: "paper"
-    relationship: "background"
-    note: >-
-      Original Apache-2.0 Lean source on branch
-      malahydeal/buoyancy-draft-interface. Replace
-      ba8c222dfc8c38cd323565927279d381cbc0761c with the full immutable reviewed
-      PR head hash before upload; do not upload placeholder.
+    id: "https://github.com/malahydeal/lean-pool/tree/ba8c222dfc8c38cd323565927279d381cbc0761c"
+    type: "software"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "Original Lean files at the reviewed PR head."
 
 classification:
   msc2020: ["76B45", "35Q35"]
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate model
-    only. Densities, height, width, rate, initial draft, targets, interval
-    bounds, scaling, and tolerance are declared inputs; no values are
-    assigned and no data is invented. The width law is derived from mass
-    composition and the specified Archimedes balance and imbalance dynamics
-    and admissible regimes are characterized exactly, not assumed. The only
-    known relation used is the buoyancy balance; draft, ramp, and
-    accumulation dynamics are declared model dynamics, separate from
-    physical interpretation. Whether a physical layered specimen realizes
-    the balance remains open; no single readout across systems returns
-    width, proved as obstructions.
+    The constant-section balance and discrete draft model use exact rational
+    inputs. The linearly widening specimen uses real depth and displaced
+    mass with a specified admissible load range. The evolution theorems
+    describe a fixed-width affine update and a separate prescribed ramp.
+    The unboundedness and unrestricted inverse theorems are algebraic.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -188,6 +154,14 @@ status:
       file: "LeanPool/BuoyancyDraftInterface/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.physical_draft_target_iff"
+      file: "LeanPool/BuoyancyDraftInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.tapered_equilibrium_iff"
+      file: "LeanPool/BuoyancyDraftInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:
@@ -208,28 +182,12 @@ automation:
 
 fidelity:
   divergences: >-
-    All physical inputs are declared variables; no added numbers
-    and no invented data. Exact rational arithmetic throughout,
-    no root and no floating point. The width law is not
-    stipulated by substitution: mass composition of bulk and
-    interface layers and the Archimedes balance f * d = mass are
-    specified, equilibrium draft and critical width are derived
-    as the unique balance solution and float crossing, and draft
-    dynamics are driven by the imbalance itself, separate from
-    physical interpretation. The layered specimen under the
-    balance is the candidate physical picture being tested, not
-    established physics.
+    The pressure-independent Archimedes balance is specialized to constant
+    cross-section and to linearly increasing cross-sectional area. Width,
+    densities, load, and update parameters are model inputs.
 
 review:
   status: "agent-reviewed"
   notes: >-
-    Challenge and Submission regenerated in repository format:
-    bare challenge_pair, _challenge names in both files,
-    identical statements and binders outside proof terms,
-    Challenge proofs bare sorry, Submission proofs single core
-    identifiers. Direction regimes each carry their own gain
-    hypothesis. Source pin placeholder ba8c222dfc8c38cd323565927279d381cbc0761c
-    in card and this manifest; replace before upload.
-    Imports lists entry, core, and Submission, excluding
-    Challenge, with the canonical generated header. Branch
-    malahydeal/buoyancy-draft-interface.
+    The challenge and submission share their imports and declarations.
+    The public Lean index exposes the verified submission.

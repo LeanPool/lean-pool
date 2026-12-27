@@ -201,14 +201,34 @@ theorem draft_interval_width_span {a c f H lo hi : Rat}
 
 /-! ## Main declarations -/
 
-theorem interval_readout_bounds {a c f H sigma lo hi : Rat} (_hf : 0 < f) (_hca : a < c) (_hH : 0 < H) (_hs0 : 0 ≤ sigma) (_hsH : sigma ≤ H) (_hlo : lo ≤ draft a c f H sigma) (_hhi : draft a c f H sigma ≤ hi) :
-    widthLo a c f H lo ≤ sigma ∧ sigma ≤ widthHi a c f H hi ∧ lo ≤ draft a c f H (widthLo a c f H lo) ∧ draft a c f H (widthLo a c f H lo) ≤ hi ∧ lo ≤ draft a c f H (widthHi a c f H hi) ∧ draft a c f H (widthHi a c f H hi) ≤ hi ∧ (∀ w : Rat, widthLo a c f H lo ≤ w → w ≤ widthHi a c f H hi → lo ≤ draft a c f H w ∧ draft a c f H w ≤ hi ∧ 0 ≤ w ∧ w ≤ H) := by
-  exact ⟨widthLo_le _hf _hca _hs0 _hlo, le_widthHi _hf _hca _hsH _hhi, draft_widthLo_ge _hf _hca, draft_widthLo_le _hf _hca _hH _hs0 _hsH _hlo _hhi, draft_widthHi_ge _hf _hca _hH _hs0 _hsH _hlo _hhi, draft_widthHi_le _hf _hca, fun w hw1 hw2 => interval_between _hf _hca _hH hw1 hw2⟩
+theorem interval_readout_bounds {a c f H sigma lo hi : Rat} (_hf : 0 < f) (_hca : a < c) (_hH : 0
+    < H) (_hs0 : 0 ≤ sigma) (_hsH : sigma ≤ H) (_hlo : lo ≤ draft a c f H sigma) (_hhi : draft a c
+    f H sigma ≤ hi) :
+    widthLo a c f H lo ≤ sigma ∧ sigma ≤ widthHi a c f H hi ∧ lo ≤ draft a c f H (widthLo a c f H
+      lo) ∧ draft a c f H (widthLo a c f H lo) ≤ hi ∧ lo ≤ draft a c f H (widthHi a c f H hi) ∧
+      draft a c f H (widthHi a c f H hi) ≤ hi ∧ (∀ w : Rat, widthLo a c f H lo ≤ w → w ≤ widthHi a
+      c f H hi → lo ≤ draft a c f H w ∧ draft a c f H w ≤ hi ∧ 0 ≤ w ∧ w ≤ H) := by
+  exact ⟨widthLo_le _hf _hca _hs0 _hlo, le_widthHi _hf _hca _hsH _hhi, draft_widthLo_ge _hf _hca,
+    draft_widthLo_le _hf _hca _hH _hs0 _hsH _hlo _hhi, draft_widthHi_ge _hf _hca _hH _hs0 _hsH
+    _hlo _hhi, draft_widthHi_le _hf _hca, fun w hw1 hw2 => interval_between _hf _hca _hH hw1 hw2⟩
 
 theorem interval_width_bounds {a c f H s1 s2 : Rat} (_hf : 0 < f) (_hca : a < c) (_h : s1 ≤ s2) :
-    draft a c f H s1 ≤ draft a c f H s2 ∧ massPerArea a c H s1 ≤ massPerArea a c H s2 ∧ reserve a c f H s2 ≤ reserve a c f H s1 ∧ freeboard a c f H s2 ≤ freeboard a c f H s1 ∧ (s2 < critWidth a c f H → draft a c f H s2 < H) ∧ (critWidth a c f H < s1 → H < draft a c f H s1) := by
-  exact ⟨draft_mono _hf _hca _h, mass_mono _hca _h, reserve_antitone _hca _h, freeboard_antitone _hf _hca _h, fun h => (draft_lt_height_iff _hf _hca).mpr h, fun h => (height_lt_draft_iff _hf _hca).mpr h⟩
+    draft a c f H s1 ≤ draft a c f H s2 ∧ massPerArea a c H s1 ≤ massPerArea a c H s2 ∧ reserve a
+      c f H s2 ≤ reserve a c f H s1 ∧ freeboard a c f H s2 ≤ freeboard a c f H s1 ∧ (s2 <
+      critWidth a c f H → draft a c f H s2 < H) ∧ (critWidth a c f H < s1 → H < draft a c f H s1)
+      := by
+  exact ⟨draft_mono _hf _hca _h, mass_mono _hca _h, reserve_antitone _hca _h, freeboard_antitone
+    _hf _hca _h, fun h => (draft_lt_height_iff _hf _hca).mpr h, fun h => (height_lt_draft_iff _hf
+    _hca).mpr h⟩
 
-theorem interval_common_width {a c f H sigma lo1 hi1 lo2 hi2 : Rat} (_hf : 0 < f) (_hca : a < c) (_hH : 0 < H) (_hs0 : 0 ≤ sigma) (_hsH : sigma ≤ H) (_hlo1 : lo1 ≤ draft a c f H sigma) (_hhi1 : draft a c f H sigma ≤ hi1) (_hlo2 : lo2 ≤ draft a c f H sigma) (_hhi2 : draft a c f H sigma ≤ hi2) :
-    max (widthLo a c f H lo1) (widthLo a c f H lo2) ≤ sigma ∧ sigma ≤ min (widthHi a c f H hi1) (widthHi a c f H hi2) ∧ max (widthLo a c f H lo1) (widthLo a c f H lo2) ≤ min (widthHi a c f H hi1) (widthHi a c f H hi2) ∧ ¬ (widthHi a c f H hi1 < widthLo a c f H lo2) ∧ ¬ (widthHi a c f H hi2 < widthLo a c f H lo1) := by
-  have h1 := widthLo_le _hf _hca _hs0 _hlo1; have h2 := widthLo_le _hf _hca _hs0 _hlo2; have h3 := le_widthHi _hf _hca _hsH _hhi1; have h4 := le_widthHi _hf _hca _hsH _hhi2; exact ⟨by grind, by grind, by grind, by grind, by grind⟩
+theorem interval_common_width {a c f H sigma lo1 hi1 lo2 hi2 : Rat} (_hf : 0 < f) (_hca : a < c)
+    (_hH : 0 < H) (_hs0 : 0 ≤ sigma) (_hsH : sigma ≤ H) (_hlo1 : lo1 ≤ draft a c f H sigma) (_hhi1
+    : draft a c f H sigma ≤ hi1) (_hlo2 : lo2 ≤ draft a c f H sigma) (_hhi2 : draft a c f H sigma
+    ≤ hi2) :
+    max (widthLo a c f H lo1) (widthLo a c f H lo2) ≤ sigma ∧ sigma ≤ min (widthHi a c f H hi1)
+      (widthHi a c f H hi2) ∧ max (widthLo a c f H lo1) (widthLo a c f H lo2) ≤ min (widthHi a c f
+      H hi1) (widthHi a c f H hi2) ∧ ¬ (widthHi a c f H hi1 < widthLo a c f H lo2) ∧ ¬ (widthHi a
+      c f H hi2 < widthLo a c f H lo1) := by
+  have h1 := widthLo_le _hf _hca _hs0 _hlo1; have h2 := widthLo_le _hf _hca _hs0 _hlo2; have h3 :=
+    le_widthHi _hf _hca _hsH _hhi1; have h4 := le_widthHi _hf _hca _hsH _hhi2; exact ⟨by grind, by
+    grind, by grind, by grind, by grind⟩

@@ -128,13 +128,34 @@ theorem kill_mean_sign {a c f H sigma : Rat}
 /-! ## Main declarations -/
 
 theorem degeneracy_obstruction :
-    (¬ ∃ g : Rat → Rat, ∀ a c f H sigma : Rat, 0 < a → 0 < c → 0 < f → 0 < H → 0 ≤ sigma → sigma ≤ H → g (draft a c f H sigma) = sigma) ∧ (¬ ∃ g : Rat → Rat, ∀ a c H sigma : Rat, 0 < a → 0 < c → 0 < H → 0 ≤ sigma → sigma ≤ H → g (massPerArea a c H sigma) = sigma) ∧ (¬ ∃ g : Rat → Rat, ∀ a c f H sigma : Rat, 0 < a → 0 < c → 0 < f → 0 < H → 0 ≤ sigma → sigma ≤ H → g (reserve a c f H sigma) = sigma) ∧ draft 1 2 3 2 1 = draft 1 3 3 2 (1 / 2) := by
+    (¬ ∃ g : Rat → Rat, ∀ a c f H sigma : Rat, 0 < a → 0 < c → 0 < f → 0 < H → 0 ≤ sigma → sigma ≤
+      H → g (draft a c f H sigma) = sigma) ∧ (¬ ∃ g : Rat → Rat, ∀ a c H sigma : Rat, 0 < a → 0 <
+      c → 0 < H → 0 ≤ sigma → sigma ≤ H → g (massPerArea a c H sigma) = sigma) ∧ (¬ ∃ g : Rat →
+      Rat, ∀ a c f H sigma : Rat, 0 < a → 0 < c → 0 < f → 0 < H → 0 ≤ sigma → sigma ≤ H → g
+      (reserve a c f H sigma) = sigma) ∧ draft 1 2 3 2 1 = draft 1 3 3 2 (1 / 2) := by
   exact ⟨no_draft_readout, no_mass_readout, no_reserve_readout, witness_draft_eq⟩
 
-theorem falsification_kill_criteria {a c f H sigma : Rat} (_hf : 0 < f) (_hca : a < c) (_hH : 0 < H) :
-    (critWidth a c f H < sigma → ¬ draft a c f H sigma < H) ∧ (sigma < critWidth a c f H → ¬ H < draft a c f H sigma) ∧ ¬ (0 < massPerArea a c H sigma ∧ draft a c f H sigma ≤ 0) ∧ (widthOfMass a c H (massPerArea a c H sigma) ≠ sigma → False) ∧ (∀ lo1 hi1 lo2 hi2 : Rat, lo1 ≤ draft a c f H sigma → draft a c f H sigma ≤ hi1 → lo2 ≤ draft a c f H sigma → draft a c f H sigma ≤ hi2 → 0 ≤ sigma → sigma ≤ H → ¬ (widthHi a c f H hi1 < widthLo a c f H lo2)) := by
-  exact ⟨fun h => kill_float_past_crit _hf _hca h, fun h => kill_sink_below_crit _hf _hca h, kill_nonpos_draft _hf, fun h => h (widthOfMass_mass (by grind)), fun lo1 hi1 lo2 hi2 h1 h2 h3 h4 h5 h6 => kill_disjoint _hf _hca _hH h1 h2 h3 h4 h5 h6⟩
+theorem falsification_kill_criteria {a c f H sigma : Rat} (_hf : 0 < f) (_hca : a < c) (_hH : 0 <
+    H) :
+    (critWidth a c f H < sigma → ¬ draft a c f H sigma < H) ∧ (sigma < critWidth a c f H → ¬ H <
+      draft a c f H sigma) ∧ ¬ (0 < massPerArea a c H sigma ∧ draft a c f H sigma ≤ 0) ∧
+      (widthOfMass a c H (massPerArea a c H sigma) ≠ sigma → False) ∧ (∀ lo1 hi1 lo2 hi2 : Rat,
+      lo1 ≤ draft a c f H sigma → draft a c f H sigma ≤ hi1 → lo2 ≤ draft a c f H sigma → draft a
+      c f H sigma ≤ hi2 → 0 ≤ sigma → sigma ≤ H → ¬ (widthHi a c f H hi1 < widthLo a c f H lo2))
+      := by
+  exact ⟨fun h => kill_float_past_crit _hf _hca h, fun h => kill_sink_below_crit _hf _hca h,
+    kill_nonpos_draft _hf, fun h => h (widthOfMass_mass (by grind)), fun lo1 hi1 lo2 hi2 h1 h2 h3
+    h4 h5 h6 => kill_disjoint _hf _hca _hH h1 h2 h3 h4 h5 h6⟩
 
-theorem capstone_buoyancy_draft {a c f H sigma lam d0 : Rat} (_ha : 0 < a) (_hc : 0 < c) (_hf : 0 < f) (_hH : 0 < H) (_hs0 : 0 ≤ sigma) (_hsH : sigma ≤ H) (_h1 : a < f) (_h2 : f < c) (_hlt : sigma < critWidth a c f H) :
-    draft a c f H sigma < H ∧ f * draft a c f H sigma = massPerArea a c H sigma ∧ draft a c f H (critWidth a c f H) = H ∧ (∀ n : Nat, draftAt a c f H sigma lam d0 n - draft a c f H sigma = (1 - lam) ^ n * (d0 - draft a c f H sigma)) ∧ draftStep a c f H sigma 1 d0 = draft a c f H sigma ∧ widthOfMass a c H (massPerArea a c H sigma) = sigma ∧ meanDensity a c H sigma < f ∧ draft 1 2 3 2 1 = draft 1 3 3 2 (1 / 2) := by
-  exact ⟨(draft_lt_height_iff _hf (by grind)).mpr _hlt, balance_draft (ne_zero_of_pos _hf), draft_at_crit (ne_zero_of_pos _hf) (by grind), fun n => deviation_closed (ne_zero_of_pos _hf) n, draftStep_one (ne_zero_of_pos _hf), widthOfMass_mass (by grind), mean_lt_of_draft_lt _hf _hH ((draft_lt_height_iff _hf (by grind)).mpr _hlt), witness_draft_eq⟩
+theorem capstone_buoyancy_draft {a c f H sigma lam d0 : Rat} (_ha : 0 < a) (_hc : 0 < c) (_hf : 0
+    < f) (_hH : 0 < H) (_hs0 : 0 ≤ sigma) (_hsH : sigma ≤ H) (_h1 : a < f) (_h2 : f < c) (_hlt :
+    sigma < critWidth a c f H) :
+    draft a c f H sigma < H ∧ f * draft a c f H sigma = massPerArea a c H sigma ∧ draft a c f H
+      (critWidth a c f H) = H ∧ (∀ n : Nat, draftAt a c f H sigma lam d0 n - draft a c f H sigma =
+      (1 - lam) ^ n * (d0 - draft a c f H sigma)) ∧ draftStep a c f H sigma 1 d0 = draft a c f H
+      sigma ∧ widthOfMass a c H (massPerArea a c H sigma) = sigma ∧ meanDensity a c H sigma < f ∧
+      draft 1 2 3 2 1 = draft 1 3 3 2 (1 / 2) := by
+  exact ⟨(draft_lt_height_iff _hf (by grind)).mpr _hlt, balance_draft (ne_zero_of_pos _hf),
+    draft_at_crit (ne_zero_of_pos _hf) (by grind), fun n => deviation_closed (ne_zero_of_pos _hf)
+    n, draftStep_one (ne_zero_of_pos _hf), widthOfMass_mass (by grind), mean_lt_of_draft_lt _hf
+    _hH ((draft_lt_height_iff _hf (by grind)).mpr _hlt), witness_draft_eq⟩

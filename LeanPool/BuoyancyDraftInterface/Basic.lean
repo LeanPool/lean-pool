@@ -6,47 +6,19 @@ Authors: Joseph Bolle, Kai
 
 module
 
-/-! # Buoyancy draft: derived width law from composition and balance
+/-! # Balance for a layered constant-section specimen
 
-Known relation, cited: Archimedes' principle (Archimedes, On Floating
-Bodies, cited qualitatively only; no measured value is used anywhere
-and no DOI is asserted). A floating body displaces fluid whose mass
-balances the body mass. For the constant-cross-section specimen here,
-per unit area, displaced fluid mass at draft d in fluid of density f
-is f * d, and composed specimen mass per unit area is the layer sum
-below; the balance f * d = mass is that Archimedes balance in
-constant-cross-section form, not a new law. The mass and draft
-formulas are its direct consequences.
+Archimedes’ principle equates the fluid mass displaced by a floating
+specimen with the specimen mass. See OpenStax, *University Physics*,
+§14.4. For constant cross-section, the displaced mass per unit area
+is the product of fluid density and draft. The specimen’s mass per
+unit area is the sum of the two layer contributions.
 
-Candidate physical picture, with the width law derived rather than
-stipulated: a specimen of height H composed of bulk density a over
-thickness H - sigma and interface density c over width sigma, in fluid
-of declared density f. Nothing is defined by a softening substitution.
-Mass per unit area is the declared composition of the two layers; the
-specified Archimedes balance f * d = mass forces, as theorems, a unique
-equilibrium draft, mass and mean density affine in width, a critical
-width at which draft exactly meets specimen height, and a float verdict
-flip across that width while fluid density times draft stays pinned at
-composed mass. Draft dynamics are driven by the imbalance itself, so the
-fixed point, geometric approach, overshoot past unit rate, and retreat
-under negative rate are derived. Physically admissible regimes are
-characterized exactly, not assumed: heavy interface sinks past critical
-width, light interface flips the verdict the other way at the same
-critical width, light-enough layers always float, dense layers never
-float, sharp and full widths are exact, and zero fluid density is
-degenerate with no balance draft at positive mass. Interval draft
-readouts are intersected with the feasible specimen range before width
-bounds are stated. Declared draft, ramp, and accumulation dynamics are
-separate from physical interpretation.
-
-Candidate model only. Claims only what Lean proves. No added numbers:
-every quantity is a declared input variable or falls out of the known
-buoyancy balance relation and the specified dynamics. No values are
-assigned and no data is invented. Greg D. Partin's C19 foundation is
-credited distinctly in the card and formalization; Partin is not a
-coauthor and no C19 result is used. Background: Joseph Bolle, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from this Apache-2.0
-source. Exact `Rat` throughout; no root and no floating point.
+The algebraic balance gives a unique draft at nonzero fluid density.
+A draft above specimen height exceeds the available displacement.
+The critical width marks equality, and the density ordering determines
+the direction of the crossing. The imbalance-driven update is a
+separate discrete model at fixed layer width.
 -/
 
 namespace LeanPool.BuoyancyDraftInterface
@@ -664,26 +636,70 @@ theorem freeboard_at_crit {a c f H : Rat} (_hf : f ≠ 0)
 
 /-! ## Main declarations -/
 
-theorem buoyancy_profile_exact {a c f H sigma : Rat} (_ha : 0 < a) (_hc : 0 < c) (_hf : 0 < f) (_hH : 0 < H) (_hs0 : 0 ≤ sigma) (_hsH : sigma ≤ H) (_h1 : a < f) (_h2 : f < c) (_hlt : sigma < critWidth a c f H) :
-    0 < massPerArea a c H sigma ∧ 0 < draft a c f H sigma ∧ draft a c f H sigma < H ∧ 0 < freeboard a c f H sigma ∧ 0 < reserve a c f H sigma ∧ f * draft a c f H sigma = massPerArea a c H sigma ∧ meanDensity a c H sigma < f ∧ widthOfMass a c H (massPerArea a c H sigma) = sigma ∧ imbalance a c f H sigma (draft a c f H sigma) = 0 ∧ 0 < critWidth a c f H ∧ critWidth a c f H < H := by
-  exact ⟨mass_pos _ha _hc _hH _hs0 _hsH, draft_pos _ha _hc _hf _hH _hs0 _hsH, (draft_lt_height_iff _hf (by grind)).mpr _hlt, freeboard_pos_of_draft_lt ((draft_lt_height_iff _hf (by grind)).mpr _hlt), reserve_pos_of_sigma_lt_crit _hf (by grind) _hlt, balance_draft (ne_zero_of_pos _hf), mean_lt_of_draft_lt _hf _hH ((draft_lt_height_iff _hf (by grind)).mpr _hlt), widthOfMass_mass (by grind), imbalance_draft (ne_zero_of_pos _hf), crit_pos_heavy _hH _h1 _h2, crit_lt_height_heavy _hH _h1 _h2⟩
+theorem buoyancy_profile_exact {a c f H sigma : Rat} (_ha : 0 < a) (_hc : 0 < c) (_hf : 0 < f)
+    (_hH : 0 < H) (_hs0 : 0 ≤ sigma) (_hsH : sigma ≤ H) (_h1 : a < f) (_h2 : f < c) (_hlt : sigma
+    < critWidth a c f H) :
+    0 < massPerArea a c H sigma ∧ 0 < draft a c f H sigma ∧ draft a c f H sigma < H ∧ 0 <
+      freeboard a c f H sigma ∧ 0 < reserve a c f H sigma ∧ f * draft a c f H sigma = massPerArea
+      a c H sigma ∧ meanDensity a c H sigma < f ∧ widthOfMass a c H (massPerArea a c H sigma) =
+      sigma ∧ imbalance a c f H sigma (draft a c f H sigma) = 0 ∧ 0 < critWidth a c f H ∧
+      critWidth a c f H < H := by
+  exact ⟨mass_pos _ha _hc _hH _hs0 _hsH, draft_pos _ha _hc _hf _hH _hs0 _hsH, (draft_lt_height_iff
+    _hf (by grind)).mpr _hlt, freeboard_pos_of_draft_lt ((draft_lt_height_iff _hf (by grind)).mpr
+    _hlt), reserve_pos_of_sigma_lt_crit _hf (by grind) _hlt, balance_draft (ne_zero_of_pos _hf),
+    mean_lt_of_draft_lt _hf _hH ((draft_lt_height_iff _hf (by grind)).mpr _hlt), widthOfMass_mass
+    (by grind), imbalance_draft (ne_zero_of_pos _hf), crit_pos_heavy _hH _h1 _h2,
+    crit_lt_height_heavy _hH _h1 _h2⟩
 
 theorem derived_draft_law {a c f H sigma d lam : Rat} (_hf : f ≠ 0) (_hH : H ≠ 0) (_hca : c ≠ a) :
-    (f * d = massPerArea a c H sigma ↔ d = draft a c f H sigma) ∧ massPerArea a c H sigma = a * H + (c - a) * sigma ∧ meanDensity a c H sigma = a + (c - a) * sigma / H ∧ imbalance a c f H sigma d = f * (draft a c f H sigma - d) ∧ draftStep a c f H sigma lam (draft a c f H sigma) = draft a c f H sigma ∧ draftStep a c f H sigma lam d - draft a c f H sigma = (1 - lam) * (d - draft a c f H sigma) ∧ imbalance a c f H sigma (draftStep a c f H sigma lam d) = (1 - lam) * imbalance a c f H sigma d ∧ draftStep a c f H sigma 1 d = draft a c f H sigma ∧ widthOfMass a c H (massPerArea a c H sigma) = sigma ∧ draft a c f H (critWidth a c f H) = H := by
-  exact ⟨balance_unique _hf, mass_eq, mean_eq _hH, imbalance_eq _hf, draftStep_fixed _hf, draftStep_deviation _hf, draftStep_imbalance _hf, draftStep_one _hf, widthOfMass_mass _hca, draft_at_crit _hf _hca⟩
+    (f * d = massPerArea a c H sigma ↔ d = draft a c f H sigma) ∧ massPerArea a c H sigma = a * H
+      + (c - a) * sigma ∧ meanDensity a c H sigma = a + (c - a) * sigma / H ∧ imbalance a c f H
+      sigma d = f * (draft a c f H sigma - d) ∧ draftStep a c f H sigma lam (draft a c f H sigma)
+      = draft a c f H sigma ∧ draftStep a c f H sigma lam d - draft a c f H sigma = (1 - lam) * (d
+      - draft a c f H sigma) ∧ imbalance a c f H sigma (draftStep a c f H sigma lam d) = (1 - lam)
+      * imbalance a c f H sigma d ∧ draftStep a c f H sigma 1 d = draft a c f H sigma ∧
+      widthOfMass a c H (massPerArea a c H sigma) = sigma ∧ draft a c f H (critWidth a c f H) = H
+      := by
+  exact ⟨balance_unique _hf, mass_eq, mean_eq _hH, imbalance_eq _hf, draftStep_fixed _hf,
+    draftStep_deviation _hf, draftStep_imbalance _hf, draftStep_one _hf, widthOfMass_mass _hca,
+    draft_at_crit _hf _hca⟩
 
 theorem threshold_regime_exact {a c f H sigma : Rat} (_hf : 0 < f) (_hca : a < c) :
-    (draft a c f H sigma < H ↔ sigma < critWidth a c f H) ∧ (H < draft a c f H sigma ↔ critWidth a c f H < sigma) ∧ (draft a c f H sigma = H ↔ sigma = critWidth a c f H) ∧ (0 < reserve a c f H sigma ↔ sigma < critWidth a c f H) ∧ (reserve a c f H sigma < 0 ↔ critWidth a c f H < sigma) ∧ (0 < freeboard a c f H sigma ↔ sigma < critWidth a c f H) ∧ draft a c f H (critWidth a c f H) = H := by
-  exact ⟨draft_lt_height_iff _hf _hca, height_lt_draft_iff _hf _hca, draft_eq_height_iff _hf _hca, reserve_pos_iff _hf _hca, reserve_neg_iff _hf _hca, freeboard_pos_iff _hf _hca, draft_at_crit (ne_zero_of_pos _hf) (by grind)⟩
+    (draft a c f H sigma < H ↔ sigma < critWidth a c f H) ∧ (H < draft a c f H sigma ↔ critWidth a
+      c f H < sigma) ∧ (draft a c f H sigma = H ↔ sigma = critWidth a c f H) ∧ (0 < reserve a c f
+      H sigma ↔ sigma < critWidth a c f H) ∧ (reserve a c f H sigma < 0 ↔ critWidth a c f H <
+      sigma) ∧ (0 < freeboard a c f H sigma ↔ sigma < critWidth a c f H) ∧ draft a c f H
+      (critWidth a c f H) = H := by
+  exact ⟨draft_lt_height_iff _hf _hca, height_lt_draft_iff _hf _hca, draft_eq_height_iff _hf _hca,
+    reserve_pos_iff _hf _hca, reserve_neg_iff _hf _hca, freeboard_pos_iff _hf _hca, draft_at_crit
+    (ne_zero_of_pos _hf) (by grind)⟩
 
-theorem width_flips_float {a c f H s1 s2 : Rat} (_hf : 0 < f) (_hH : 0 < H) (_h1 : a < f) (_h2 : f < c) (_hlt1 : s1 < critWidth a c f H) (_hlt2 : critWidth a c f H < s2) :
-    draft a c f H s1 < H ∧ H < draft a c f H s2 ∧ 0 < reserve a c f H s1 ∧ reserve a c f H s2 < 0 ∧ f * draft a c f H s1 = massPerArea a c H s1 ∧ f * draft a c f H s2 = massPerArea a c H s2 ∧ 0 < critWidth a c f H ∧ critWidth a c f H < H := by
-  exact ⟨(draft_lt_height_iff _hf (by grind)).mpr _hlt1, (height_lt_draft_iff _hf (by grind)).mpr _hlt2, reserve_pos_of_sigma_lt_crit _hf (by grind) _hlt1, reserve_neg_of_crit_lt_sigma _hf (by grind) _hlt2, balance_draft (ne_zero_of_pos _hf), balance_draft (ne_zero_of_pos _hf), crit_pos_heavy _hH _h1 _h2, crit_lt_height_heavy _hH _h1 _h2⟩
+theorem width_flips_float {a c f H s1 s2 : Rat} (_hf : 0 < f) (_hH : 0 < H) (_h1 : a < f) (_h2 : f
+    < c) (_hlt1 : s1 < critWidth a c f H) (_hlt2 : critWidth a c f H < s2) :
+    draft a c f H s1 < H ∧ H < draft a c f H s2 ∧ 0 < reserve a c f H s1 ∧ reserve a c f H s2 < 0
+      ∧ f * draft a c f H s1 = massPerArea a c H s1 ∧ f * draft a c f H s2 = massPerArea a c H s2
+      ∧ 0 < critWidth a c f H ∧ critWidth a c f H < H := by
+  exact ⟨(draft_lt_height_iff _hf (by grind)).mpr _hlt1, (height_lt_draft_iff _hf (by grind)).mpr
+    _hlt2, reserve_pos_of_sigma_lt_crit _hf (by grind) _hlt1, reserve_neg_of_crit_lt_sigma _hf (by
+    grind) _hlt2, balance_draft (ne_zero_of_pos _hf), balance_draft (ne_zero_of_pos _hf),
+    crit_pos_heavy _hH _h1 _h2, crit_lt_height_heavy _hH _h1 _h2⟩
 
-theorem cross_readout_consistency {a c f1 f2 H sigma : Rat} (_ha : 0 < a) (_hc : 0 < c) (_hf1 : 0 < f1) (_hf2 : 0 < f2) (_hH : 0 < H) (_hs0 : 0 ≤ sigma) (_hsH : sigma ≤ H) (_hca : c ≠ a) :
-    f1 * draft a c f1 H sigma = f2 * draft a c f2 H sigma ∧ widthOfDraft a c f1 H (draft a c f1 H sigma) = sigma ∧ widthOfDraft a c f2 H (draft a c f2 H sigma) = sigma ∧ (f1 < f2 → draft a c f2 H sigma < draft a c f1 H sigma) ∧ reserve a c f2 H sigma - reserve a c f1 H sigma = (f2 - f1) * H ∧ meanDensity a c H sigma = f1 * draft a c f1 H sigma / H := by
-  exact ⟨cross_balance _hf1 _hf2, widthOfDraft_draft (ne_zero_of_pos _hf1) _hca, widthOfDraft_draft (ne_zero_of_pos _hf2) _hca, fun h => draft_antitone_fluid _ha _hc _hf1 _hH _hs0 _hsH h, reserve_fluid_diff, mean_eq_balance (ne_zero_of_pos _hH) (ne_zero_of_pos _hf1)⟩
+theorem cross_readout_consistency {a c f1 f2 H sigma : Rat} (_ha : 0 < a) (_hc : 0 < c) (_hf1 : 0
+    < f1) (_hf2 : 0 < f2) (_hH : 0 < H) (_hs0 : 0 ≤ sigma) (_hsH : sigma ≤ H) (_hca : c ≠ a) :
+    f1 * draft a c f1 H sigma = f2 * draft a c f2 H sigma ∧ widthOfDraft a c f1 H (draft a c f1 H
+      sigma) = sigma ∧ widthOfDraft a c f2 H (draft a c f2 H sigma) = sigma ∧ (f1 < f2 → draft a c
+      f2 H sigma < draft a c f1 H sigma) ∧ reserve a c f2 H sigma - reserve a c f1 H sigma = (f2 -
+      f1) * H ∧ meanDensity a c H sigma = f1 * draft a c f1 H sigma / H := by
+  exact ⟨cross_balance _hf1 _hf2, widthOfDraft_draft (ne_zero_of_pos _hf1) _hca,
+    widthOfDraft_draft (ne_zero_of_pos _hf2) _hca, fun h => draft_antitone_fluid _ha _hc _hf1 _hH
+    _hs0 _hsH h, reserve_fluid_diff, mean_eq_balance (ne_zero_of_pos _hH) (ne_zero_of_pos _hf1)⟩
 
 theorem width_identification {a c f H s1 s2 : Rat} (_hf : f ≠ 0) (_hH : H ≠ 0) (_hca : c ≠ a) :
-    (massPerArea a c H s1 = massPerArea a c H s2 → s1 = s2) ∧ (draft a c f H s1 = draft a c f H s2 → s1 = s2) ∧ (freeboard a c f H s1 = freeboard a c f H s2 → s1 = s2) ∧ (reserve a c f H s1 = reserve a c f H s2 → s1 = s2) ∧ (meanDensity a c H s1 = meanDensity a c H s2 → s1 = s2) ∧ widthOfMass a c H (massPerArea a c H s1) = s1 ∧ widthOfDraft a c f H (draft a c f H s1) = s1 := by
-  exact ⟨fun h => mass_injective _hca h, fun h => draft_injective _hf _hca h, fun h => freeboard_injective _hf _hca h, fun h => reserve_injective _hca h, fun h => mean_injective _hH _hca h, widthOfMass_mass _hca, widthOfDraft_draft _hf _hca⟩
+    (massPerArea a c H s1 = massPerArea a c H s2 → s1 = s2) ∧ (draft a c f H s1 = draft a c f H s2
+      → s1 = s2) ∧ (freeboard a c f H s1 = freeboard a c f H s2 → s1 = s2) ∧ (reserve a c f H s1 =
+      reserve a c f H s2 → s1 = s2) ∧ (meanDensity a c H s1 = meanDensity a c H s2 → s1 = s2) ∧
+      widthOfMass a c H (massPerArea a c H s1) = s1 ∧ widthOfDraft a c f H (draft a c f H s1) = s1
+      := by
+  exact ⟨fun h => mass_injective _hca h, fun h => draft_injective _hf _hca h, fun h =>
+    freeboard_injective _hf _hca h, fun h => reserve_injective _hca h, fun h => mean_injective _hH
+    _hca h, widthOfMass_mass _hca, widthOfDraft_draft _hf _hca⟩

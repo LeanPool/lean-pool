@@ -194,10 +194,27 @@ theorem reserve_density_scale {a c f H sigma k : Rat} :
 
 /-! ## Main declarations -/
 
-theorem admissible_regimes {a c f H sigma : Rat} (_ha : 0 < a) (_hc : 0 < c) (_hf : 0 < f) (_hH : 0 < H) (_hs0 : 0 ≤ sigma) (_hsH : sigma ≤ H) :
-    (a ≤ c → a * H ≤ massPerArea a c H sigma ∧ massPerArea a c H sigma ≤ c * H) ∧ (c ≤ a → c * H ≤ massPerArea a c H sigma ∧ massPerArea a c H sigma ≤ a * H) ∧ (a < f → c ≤ f → sigma < H → draft a c f H sigma < H) ∧ (f ≤ a → f ≤ c → H ≤ draft a c f H sigma) ∧ (c < f → f < a → critWidth a c f H < sigma → draft a c f H sigma < H) ∧ (c < f → f < a → sigma < critWidth a c f H → H < draft a c f H sigma) ∧ (sigma = 0 → draft a c f H sigma = a * H / f) ∧ (sigma = H → draft a c f H sigma = c * H / f) ∧ (∀ d : Rat, (0 : Rat) * d ≠ massPerArea a c H sigma) := by
-  exact ⟨fun h => mass_between_heavy h _hs0 _hsH, fun h => mass_between_light h _hs0 _hsH, fun h1 h2 h3 => floats_light_enough _hf _hH _hs0 h1 h2 h3, fun h1 h2 => never_floats_dense _hf _hs0 _hsH h1 h2, fun h1 h2 h3 => light_interface_floats _hf h1 h2 h3, fun h1 h2 h3 => light_interface_sinks _hf h1 h2 h3, fun h => draft_zero_width h, fun h => draft_full_width h, fun d => zero_fluid_no_balance _ha _hc _hH _hs0 _hsH d⟩
+theorem admissible_regimes {a c f H sigma : Rat} (_ha : 0 < a) (_hc : 0 < c) (_hf : 0 < f) (_hH :
+    0 < H) (_hs0 : 0 ≤ sigma) (_hsH : sigma ≤ H) :
+    (a ≤ c → a * H ≤ massPerArea a c H sigma ∧ massPerArea a c H sigma ≤ c * H) ∧ (c ≤ a → c * H ≤
+      massPerArea a c H sigma ∧ massPerArea a c H sigma ≤ a * H) ∧ (a < f → c ≤ f → sigma < H →
+      draft a c f H sigma < H) ∧ (f ≤ a → f ≤ c → H ≤ draft a c f H sigma) ∧ (c < f → f < a →
+      critWidth a c f H < sigma → draft a c f H sigma < H) ∧ (c < f → f < a → sigma < critWidth a
+      c f H → H < draft a c f H sigma) ∧ (sigma = 0 → draft a c f H sigma = a * H / f) ∧ (sigma =
+      H → draft a c f H sigma = c * H / f) ∧ (∀ d : Rat, (0 : Rat) * d ≠ massPerArea a c H sigma)
+      := by
+  exact ⟨fun h => mass_between_heavy h _hs0 _hsH, fun h => mass_between_light h _hs0 _hsH, fun h1
+    h2 h3 => floats_light_enough _hf _hH _hs0 h1 h2 h3, fun h1 h2 => never_floats_dense _hf _hs0
+    _hsH h1 h2, fun h1 h2 h3 => light_interface_floats _hf h1 h2 h3, fun h1 h2 h3 =>
+    light_interface_sinks _hf h1 h2 h3, fun h => draft_zero_width h, fun h => draft_full_width h,
+    fun d => zero_fluid_no_balance _ha _hc _hH _hs0 _hsH d⟩
 
 theorem scaling_regimes {a c f H sigma k : Rat} (_hk : k ≠ 0) (_hf : f ≠ 0) (_hH : H ≠ 0) :
-    massPerArea (k * a) (k * c) H sigma = k * massPerArea a c H sigma ∧ draft (k * a) (k * c) (k * f) H sigma = draft a c f H sigma ∧ critWidth (k * a) (k * c) (k * f) H = critWidth a c f H ∧ massPerArea a c (k * H) (k * sigma) = k * massPerArea a c H sigma ∧ draft a c f (k * H) (k * sigma) = k * draft a c f H sigma ∧ critWidth a c f (k * H) = k * critWidth a c f H ∧ meanDensity (k * a) (k * c) H sigma = k * meanDensity a c H sigma ∧ draft a c (k * f) H sigma = draft a c f H sigma / k := by
-  exact ⟨mass_density_scale, draft_density_scale _hk _hf, crit_density_scale _hk, mass_size_scale, draft_size_scale, crit_size_scale, mean_density_scale _hH, draft_fluid_scale _hk _hf⟩
+    massPerArea (k * a) (k * c) H sigma = k * massPerArea a c H sigma ∧ draft (k * a) (k * c) (k *
+      f) H sigma = draft a c f H sigma ∧ critWidth (k * a) (k * c) (k * f) H = critWidth a c f H ∧
+      massPerArea a c (k * H) (k * sigma) = k * massPerArea a c H sigma ∧ draft a c f (k * H) (k *
+      sigma) = k * draft a c f H sigma ∧ critWidth a c f (k * H) = k * critWidth a c f H ∧
+      meanDensity (k * a) (k * c) H sigma = k * meanDensity a c H sigma ∧ draft a c (k * f) H
+      sigma = draft a c f H sigma / k := by
+  exact ⟨mass_density_scale, draft_density_scale _hk _hf, crit_density_scale _hk, mass_size_scale,
+    draft_size_scale, crit_size_scale, mean_density_scale _hH, draft_fluid_scale _hk _hf⟩
