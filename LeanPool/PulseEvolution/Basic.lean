@@ -55,12 +55,16 @@ structure ChainState where
   | 0 => 0
   | n + 1 => sumTo f n + f n
 
+/-- Difference across an existing bond, with zero for an absent bond. -/
+@[expose] def bondDifference (p : ChainParams) (values : Nat → Rat) (i : Nat) : Rat :=
+  if i + 1 < p.sites then values (i + 1) - values i else 0
+
 /-- Stretch of bond `i`: displacement of site `i + 1`
 minus displacement of site `i`, and `0` when bond `i`
 does not exist because `i + 1` is past the free end.
 The cutoff is what makes both ends free. -/
 @[expose] def stretchAt (p : ChainParams) (s : ChainState) (i : Nat) : Rat :=
-  if i + 1 < p.sites then s.x (i + 1) - s.x i else 0
+  bondDifference p s.x i
 
 /-- Tension of bond `i`: stiffness times stretch, `0`
 for an absent bond. Positive tension pulls site `i`
@@ -427,15 +431,15 @@ theorem sumTo_by_parts (b w : Nat → Rat) (n : Nat) : sumTo (fun i => (b i - pr
 
 theorem bondAt_of_absent {p : ChainParams} {s : ChainState} {i : Nat} (h : ¬ i + 1 < p.sites) :
     bondAt p s i = 0 := by
-  unfold bondAt stretchAt; rw [ite_eq_right h]; grind
+  unfold bondAt stretchAt bondDifference; rw [ite_eq_right h]; grind
 
 theorem stretchAt_of_absent {p : ChainParams} {s : ChainState} {i : Nat} (h : ¬ i + 1 < p.sites)
     : stretchAt p s i = 0 := by
-  unfold stretchAt; rw [ite_eq_right h]
+  unfold stretchAt bondDifference; rw [ite_eq_right h]
 
 theorem stretchAt_of_present {p : ChainParams} {s : ChainState} {i : Nat} (h : i + 1 < p.sites)
     : stretchAt p s i = s.x (i + 1) - s.x i := by
-  unfold stretchAt; rw [ite_eq_left h]
+  unfold stretchAt bondDifference; rw [ite_eq_left h]
 
 theorem bondAt_eq {p : ChainParams} {s : ChainState} {i : Nat} (h : i + 1 < p.sites) : bondAt p
     s i = p.stiffness * (s.x (i + 1) - s.x i) := by
@@ -443,7 +447,7 @@ theorem bondAt_eq {p : ChainParams} {s : ChainState} {i : Nat} (h : i + 1 < p.si
 
 theorem forceAt_congr_x {p : ChainParams} {s t : ChainState} (h : ∀ i : Nat, s.x i = t.x i) (i :
     Nat) : forceAt p s i = forceAt p t i := by
-  unfold forceAt bondAt stretchAt prevBond
+  unfold forceAt bondAt stretchAt bondDifference prevBond
   cases i with
   | zero => simp [h]
   | succ j => simp [h]
@@ -464,7 +468,7 @@ theorem potential_rigid (p : ChainParams) (a V : Rat) : potential p (rigidState 
       (rigidState a V) i)) p.sites = sumTo (fun _ => (0 : Rat)) p.sites := by
     apply sumTo_congr
     intro i _
-    unfold stretchAt rigidState
+    unfold stretchAt bondDifference rigidState
     split <;> grind
   rw [h, sumTo_const]; grind
 
@@ -476,7 +480,7 @@ theorem potential_impulse (p : ChainParams) (a : Rat) (site : Nat) (vel : Rat) :
       by
     apply sumTo_congr
     intro i _
-    unfold stretchAt impulseState
+    unfold stretchAt bondDifference impulseState
     split <;> grind
   rw [h, sumTo_const]; grind
 

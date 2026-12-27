@@ -36,66 +36,13 @@ MSC: 70F99, 65P10
 /-!
 ## Overview
 
-Candidate model only. Claims only what Lean proves.
-This entry module publicly imports the result modules.
+The finite rational chain has uniform site mass, nearest-neighbour springs, and free ends.
+The unforced and driven systems share a kick followed by a drift with the post-kick velocities.
+Momentum and modified energy are conserved in the unforced evolution, with nonzero site mass
+needed for the modified-energy identity. The impulse and driven attainment results specify
+the initial state or forcing and the relevant nondegenerate mass and time-step hypotheses.
 
-The specified model is a finite one-dimensional
-discrete harmonic chain over `Rat`: `sites` sites of
-uniform declared mass, nearest-neighbour springs of
-declared stiffness, free ends (absent end bonds), and
-one explicit kick-drift step of declared
-length `dt`, iterated. The subject is the evolution
-itself and what evolved states attain, not algebraic
-identities on arbitrary states.
-
-Headline content: total momentum is preserved through
-any number of steps; rigid translation is an exact
-solution with explicit displacement formula; an impulse
-deposited at one site with velocity `-pulse / mass`
-evolves with centre-of-mass velocity exactly the
-recoil velocity `-pulse / M` at every step, as does
-rigid translation at that velocity. With at least two
-sites and a nonzero pulse, the
-initial velocities at site 1 differ. Attainment holds
-if and only if the initial momentum is `-pulse`. With
-nonzero mass and step length on a nonempty chain, an
-explicit constant end force attains the recoil after
-any prescribed positive number of steps. Disturbances propagate
-at most one site per step; the step is invertible with an
-explicit inverse; affine prestress has interior force
-zero and end forces `±stiffness * d`; the mechanical
-energy has an exact one-step change formula and the
-modified energy is conserved exactly through the whole
-evolution. For positive mass and stiffness on a
-nonempty chain, the energy floor `P^2 / (2 * M)` is
-attained exactly by rigid states. Recoil-speed thresholds
-for evolved states are sharp if-and-only-if statements.
-
-## Fences
-
-The chain, site mass, stiffness, step length, and pulse
-momentum are declared model inputs, not derived
-constants of nature. No continuum limit, dispersion
-relation, mode spectrum, reflection coefficient, or
-physical observation is claimed. The kick-drift step defines
-the dynamics; its mechanical energy is not claimed
-conserved, only the modified energy, exactly as proved.
-
-Background: Joe Bolle, main paper, Zenodo DOI
-10.5281/zenodo.24525538 (CC BY 4.0 background record,
-distinct from this Apache-2.0 Lean source by Joe Bolle
-and Kai). The C19 lattice foundation is Greg D.
-Partin's construction (c19-core, MIT-licensed),
-credited distinctly; Partin is not a coauthor here, no
-C19 result is used, and no derivation of this chain or
-of recoil from C19 dynamics is claimed.
-
-Related work. The earlier PulseRecoil submission
-(#1607) formalized momentum bookkeeping, kinetic-energy
-bounds and recoil thresholds. This project specializes
-those statements to an explicitly iterated uniform chain.
-LatticeTransport (#1610) treats a related recurrence on a
-half-line. Here the two free ends yield an unconditional
-modified-energy identity for the finite chain, alongside
-impulse and driven recoil attainment.
+The recoil threshold concerns a prescribed impulse at a valid site on a chain with positive
+total mass. The energy-floor characterization assumes positive site mass and stiffness on
+a nonempty chain. The project-level metadata records the pinned Lean source and background.
 -/

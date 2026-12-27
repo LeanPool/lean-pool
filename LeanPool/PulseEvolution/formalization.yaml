@@ -5,14 +5,9 @@ version: "v0.4"
 project:
   name: "Pulse evolution on a discrete harmonic chain: kick-drift iteration, recoil attainment, finite propagation, and modified-energy invariance"
   description: >-
-    Exact rational evolution and attainment theory for a specified finite
-    harmonic chain under an iterated kick-drift step: momentum
-    preservation through evolution, rigid exact solution, impulse-deposit
-    and rigid recoil attainment at every step, attainment iff initial
-    momentum, driven-end attainment by explicit force construction, finite
-    propagation, step invertibility, affine prestress end forces, exact
-    energy change and modified-energy invariance, energy floor attainment
-    iff rigid, and sharp recoil thresholds for evolved states.
+    Rational kick–drift evolution for a finite free-end chain, with momentum conservation,
+    finite propagation, rigid translation, recoil attainment, and modified energy conservation
+    for nonzero site mass.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -59,16 +54,13 @@ classification:
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate model
-    only: the finite chain, uniform site mass, stiffness, step length, and
-    pulse momentum are declared inputs, not derived constants. The
-    kick-drift step is the dynamics; mechanical energy is not
-    claimed conserved, only the modified energy exactly as proved. No
-    continuum limit, dispersion relation, mode spectrum, reflection
-    coefficient, or physical observation is claimed. PulseRecoil (#1607) supplies the earlier momentum, kinetic-floor and
-    recoil comparisons. LatticeTransport (#1610) has a related half-line
-    recurrence. The finite free-end update here gives whole-chain modified
-    energy invariance and impulse and driven recoil attainment.
+    The kick–drift step acts on a finite rational chain with free ends. The exact energy change
+    and modified-energy invariance require nonzero site mass. The recoil threshold concerns
+    the specified impulse at a valid site and positive total mass. The rigid floor equality
+    requires a nonempty chain with positive mass and stiffness. The capstone assumes a
+    site-zero impulse on a nonempty chain with positive site mass and pulse and nonnegative
+    stiffness. PulseRecoil supplies earlier momentum and recoil comparisons, and LatticeTransport
+    supplies a related half-line recurrence.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

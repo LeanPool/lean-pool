@@ -76,7 +76,7 @@ public theorem problem_driven_recoil_attainment : ∀ {p : ChainParams} (s : Cha
   sorry
 
 public theorem problem_impulse_energy_excess : ∀ {p : ChainParams} (a pulse : Rat) {site : Nat} (_hsite
-    : site < p.sites) (_hm : 0 < p.mass) (_hn : 0 < p.sites), kinetic p (impulseState a site
+    : site < p.sites) (_hm : 0 < p.mass), kinetic p (impulseState a site
     (-pulse / p.mass)) = (p.sites : Rat) * (pulse * pulse / (2 * totalMass p)) ∧ (1 < p.sites →
     pulse ≠ 0 → pulse * pulse / (2 * totalMass p) < kinetic p (impulseState a site (-pulse /
     p.mass))) :=
@@ -97,7 +97,7 @@ public theorem problem_energy_floor_iff_rigid : ∀ {p : ChainParams} (s : Chain
   sorry
 
 public theorem problem_recoil_threshold_iff : ∀ {p : ChainParams} (a pulse eps : Rat) {site : Nat}
-    (_hsite : site < p.sites) (_hm : p.mass ≠ 0) (_hM : 0 < totalMass p) (t : Nat), comVelocity p
+    (_hsite : site < p.sites) (_hM : 0 < totalMass p) (t : Nat), comVelocity p
     (evolve p (impulseState a site (-pulse / p.mass)) t) ≤ -eps ↔ eps * totalMass p ≤ pulse :=
   sorry
 

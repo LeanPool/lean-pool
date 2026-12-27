@@ -25,9 +25,7 @@ public section
 bonds: the bond dissipation term in the exact energy
 change formula. Absent bonds contribute `0`. -/
 @[expose] def bondDiffSq (p : ChainParams) (w : Nat → Rat) : Rat :=
-  sumTo (fun i => if i + 1 < p.sites
-    then (w (i + 1) - w i) * (w (i + 1) - w i) else 0)
-    p.sites
+  sumTo (fun i => bondDifference p w i * bondDifference p w i) p.sites
 
 /-- Sum of squared site forces over the chain. -/
 @[expose] def forceSq (p : ChainParams) (s : ChainState) : Rat :=
@@ -54,27 +52,39 @@ theorem sum_force_mul (p : ChainParams) (s : ChainState) (w : Nat → Rat) : sum
     rw [hcong]
     grind
 
-theorem stretchAt_step (p : ChainParams) (s : ChainState) (i : Nat) : stretchAt p (stepState p
-    s) i = stretchAt p s i + p.dt * (if i + 1 < p.sites then (stepState p s).v (i + 1) -
-    (stepState p s).v i else 0) := by
+theorem stretchAt_step (p : ChainParams) (s : ChainState) (i : Nat) :
+    stretchAt p (stepState p s) i =
+      stretchAt p s i + p.dt * bondDifference p (stepState p s).v i := by
+  unfold stretchAt bondDifference
   by_cases hi : i + 1 < p.sites
-  · rw [stretchAt_of_present hi, stretchAt_of_present hi,
-      ite_eq_left hi]
-    show (s.x (i + 1) + p.dt * stepVel p s (i + 1))
-        - (s.x i + p.dt * stepVel p s i)
-      = (s.x (i + 1) - s.x i)
-        + p.dt * (stepVel p s (i + 1) - stepVel p s i)
+  · simp only [ite_eq_left hi]
+    show (s.x (i + 1) + p.dt * stepVel p s (i + 1)) -
+        (s.x i + p.dt * stepVel p s i) =
+          s.x (i + 1) - s.x i + p.dt * (stepVel p s (i + 1) - stepVel p s i)
     grind
-  · rw [stretchAt_of_absent hi, stretchAt_of_absent hi,
-      ite_eq_right hi]
+  · simp only [ite_eq_right hi]
     grind
 
-theorem bondAt_step (p : ChainParams) (s : ChainState) (i : Nat) : bondAt p (stepState p s) i =
-    bondAt p s i + p.stiffness * p.dt * (if i + 1 < p.sites then (stepState p s).v (i + 1) -
-    (stepState p s).v i else 0) := by
+theorem bondAt_step (p : ChainParams) (s : ChainState) (i : Nat) :
+    bondAt p (stepState p s) i = bondAt p s i +
+      p.stiffness * p.dt * bondDifference p (stepState p s).v i := by
   unfold bondAt
   rw [stretchAt_step]
   grind
+
+private theorem bondAt_mul_bondDifference (p : ChainParams) (s : ChainState)
+    (w : Nat → Rat) (i : Nat) :
+    bondAt p s i * bondDifference p w i = bondAt p s i * (w (i + 1) - w i) := by
+  by_cases hi : i + 1 < p.sites
+  · simp only [bondDifference, ite_eq_left hi]
+  · rw [bondAt_of_absent hi]
+    grind
+
+private theorem bondDifference_mul_raw (p : ChainParams) (w : Nat → Rat) (i : Nat) :
+    bondDifference p w i * (w (i + 1) - w i) =
+      bondDifference p w i * bondDifference p w i := by
+  unfold bondDifference
+  split <;> grind
 
 theorem kinetic_change {p : ChainParams} (s : ChainState) (hm : p.mass ≠ 0) : kinetic p
     (stepState p s) - kinetic p s = p.dt * sumTo (fun i => forceAt p s i * (stepState p s).v i)
@@ -88,44 +98,34 @@ theorem kinetic_change {p : ChainParams} (s : ChainState) (hm : p.mass ≠ 0) : 
       = p.dt * (forceAt p s i * stepVel p s i)
         - (p.dt * p.dt / (2 * p.mass))
           * (forceAt p s i * forceAt p s i)
-    unfold stepVel
+    unfold stepVel kickVelocity
     grind
   unfold kinetic forceSq
   rw [← sumTo_sub, sumTo_congr (fun i _ => hpoint i),
     sumTo_sub, sumTo_mul_left, sumTo_mul_left]
 
-theorem potential_change (p : ChainParams) (s : ChainState) : potential p (stepState p s) -
-    potential p s = -p.dt * sumTo (fun i => forceAt p s i * (stepState p s).v i) p.sites +
-    (p.stiffness * p.dt * p.dt / 2) * bondDiffSq p (stepState p s).v := by
-  have hpoint : ∀ i : Nat, (1 / 2) * p.stiffness * (stretchAt p (stepState p s) i * stretchAt p
-      (stepState p s) i) - (1 / 2) * p.stiffness * (stretchAt p s i * stretchAt p s i) =
-      p.stiffness * p.dt * (stretchAt p s i * (if i + 1 < p.sites then (stepState p s).v (i + 1)
-      - (stepState p s).v i else 0)) + (p.stiffness * p.dt * p.dt / 2) * (if i + 1 < p.sites
-      then ((stepState p s).v (i + 1) - (stepState p s).v i) * ((stepState p s).v (i + 1) -
-      (stepState p s).v i) else 0) := by
+theorem potential_change (p : ChainParams) (s : ChainState) :
+    potential p (stepState p s) - potential p s =
+      -p.dt * sumTo (fun i => forceAt p s i * (stepState p s).v i) p.sites +
+        (p.stiffness * p.dt * p.dt / 2) * bondDiffSq p (stepState p s).v := by
+  let difference := bondDifference p (stepState p s).v
+  have hpoint : ∀ i : Nat,
+      (1 / 2) * p.stiffness * (stretchAt p (stepState p s) i * stretchAt p (stepState p s) i) -
+        (1 / 2) * p.stiffness * (stretchAt p s i * stretchAt p s i) =
+      p.dt * (bondAt p s i * difference i) +
+        (p.stiffness * p.dt * p.dt / 2) * (difference i * difference i) := by
     intro i
     rw [stretchAt_step]
-    by_cases hi : i + 1 < p.sites
-    · rw [ite_eq_left hi, ite_eq_left hi]; grind
-    · rw [ite_eq_right hi, ite_eq_right hi,
-        stretchAt_of_absent hi]; grind
-  have hcross : p.stiffness * sumTo (fun i => stretchAt p s i * (if i + 1 < p.sites then
-      (stepState p s).v (i + 1) - (stepState p s).v i else 0)) p.sites = sumTo (fun i => bondAt
-      p s i * ((stepState p s).v (i + 1) - (stepState p s).v i)) p.sites := by
-    rw [← sumTo_mul_left]
-    apply sumTo_congr
-    intro i _
-    by_cases hi : i + 1 < p.sites
-    · rw [ite_eq_left hi]
-      unfold bondAt
-      grind
-    · rw [ite_eq_right hi, bondAt_of_absent hi,
-        stretchAt_of_absent hi]
-      grind
+    unfold bondAt difference
+    grind
+  have hcross : sumTo (fun i => bondAt p s i * difference i) p.sites =
+      sumTo (fun i => bondAt p s i * ((stepState p s).v (i + 1) - (stepState p s).v i))
+        p.sites :=
+    sumTo_congr fun i _ => bondAt_mul_bondDifference p s _ i
   have hparts := sum_force_mul p s (stepState p s).v
   unfold potential bondDiffSq
-  rw [← sumTo_sub, sumTo_congr (fun i _ => hpoint i),
-    sumTo_add, sumTo_mul_left, sumTo_mul_left]
+  rw [← sumTo_sub, sumTo_congr (fun i _ => hpoint i), sumTo_add,
+    sumTo_mul_left, sumTo_mul_left, hcross]
   grind
 
 /-- Main: exact one-step energy change. The mechanical
@@ -151,17 +151,16 @@ theorem forceWork_change {p : ChainParams} (s : ChainState) (hm : p.mass ≠ 0) 
       := by
     unfold forceWork
     rw [sum_force_mul p (stepState p s) (stepState p s).v]
-    have hcong : sumTo (fun i => bondAt p (stepState p s) i * ((stepState p s).v (i + 1) -
-        (stepState p s).v i)) p.sites = sumTo (fun i => bondAt p s i * ((stepState p s).v (i +
-        1) - (stepState p s).v i) + p.stiffness * p.dt * (if i + 1 < p.sites then ((stepState p
-        s).v (i + 1) - (stepState p s).v i) * ((stepState p s).v (i + 1) - (stepState p s).v i)
-        else 0)) p.sites := by
+    let w := (stepState p s).v
+    have hcong : sumTo (fun i => bondAt p (stepState p s) i * (w (i + 1) - w i)) p.sites =
+        sumTo (fun i => bondAt p s i * (w (i + 1) - w i) +
+          p.stiffness * p.dt * (bondDifference p w i * bondDifference p w i)) p.sites := by
       apply sumTo_congr
       intro i _
       rw [bondAt_step]
-      by_cases hi : i + 1 < p.sites
-      · rw [ite_eq_left hi, ite_eq_left hi]; grind
-      · rw [ite_eq_right hi, ite_eq_right hi]; grind
+      change (bondAt p s i + p.stiffness * p.dt * bondDifference p w i) * (w (i + 1) - w i) = _
+      have hb := bondDifference_mul_raw p w i
+      grind
     rw [hcong, sumTo_add, sumTo_mul_left]
     unfold bondDiffSq
     grind
@@ -176,7 +175,7 @@ theorem forceWork_change {p : ChainParams} (s : ChainState) (hm : p.mass ≠ 0) 
           = forceAt p s i * stepVel p s i
             - (p.dt / p.mass)
               * (forceAt p s i * forceAt p s i)
-      unfold stepVel
+      unfold stepVel kickVelocity
       grind
     rw [hcong, sumTo_sub, sumTo_mul_left]
   have hparts := sum_force_mul p s (stepState p s).v
@@ -222,8 +221,6 @@ theorem energy_drift_bound {p : ChainParams} (s : ChainState) (hm : p.mass ≠ 0
       grind
     rw [heq] at h
     exact h
-  have h2 : (0 : Rat) ≤ absRat (p.dt / 2) :=
-    absRat_nonneg _
   have h3 : absRat (p.dt / 2) = absRat p.dt / 2 := by
     by_cases hdt : 0 ≤ p.dt
     · rw [absRat_of_nonneg hdt,
@@ -260,18 +257,20 @@ theorem kinetic_eq_half_mass_sum (p : ChainParams) (s : ChainState) : kinetic p 
   intro i _
   grind
 
-theorem comVelocity_eq_sum_div {p : ChainParams} (s : ChainState) (hm : p.mass ≠ 0) (hn :
-    p.sites ≠ 0) : comVelocity p s = sumTo s.v p.sites / (p.sites : Rat) := by
+theorem comVelocity_eq_sum_div {p : ChainParams} (s : ChainState) (hm : p.mass ≠ 0) :
+    comVelocity p s = sumTo s.v p.sites / (p.sites : Rat) := by
   unfold comVelocity momentum totalMass
-  have hn' : (p.sites : Rat) ≠ 0 := by exact_mod_cast hn
-  grind
+  by_cases hn : p.sites = 0
+  · simp [hn, sumTo]
+  · have hn' : (p.sites : Rat) ≠ 0 := by exact_mod_cast hn
+    grind
 
 theorem variance_decomposition {p : ChainParams} (s : ChainState) (hm : p.mass ≠ 0) (hn :
     p.sites ≠ 0) : kinetic p s = momentum p s * momentum p s / (2 * totalMass p) + (p.mass / 2)
     * sumTo (fun i => (s.v i - comVelocity p s) * (s.v i - comVelocity p s)) p.sites := by
   have hn' : (p.sites : Rat) ≠ 0 := by exact_mod_cast hn
   have hc : comVelocity p s * (p.sites : Rat) = sumTo s.v p.sites := by
-    rw [comVelocity_eq_sum_div s hm hn]
+    rw [comVelocity_eq_sum_div s hm]
     grind
   have hexpand : sumTo (fun i => (s.v i - comVelocity p s) * (s.v i - comVelocity p s)) p.sites
       = sumTo (fun i => s.v i * s.v i) p.sites - 2 * comVelocity p s * sumTo s.v p.sites +
@@ -393,27 +392,15 @@ theorem energy_floor_iff_rigid {p : ChainParams} (s : ChainState) (hm : 0 < p.ma
     unfold energy
     grind
 
-theorem energy_of_uniform {p : ChainParams} {s : ChainState} {a V : Rat} (hx : ∀ i : Nat, s.x i
-    = a) (hv : ∀ i : Nat, s.v i = V) : energy p s = (1 / 2) * totalMass p * (V * V) := by
-  unfold energy kinetic potential totalMass
-  have hkcong : sumTo (fun i => (1 / 2) * p.mass * (s.v i * s.v i)) p.sites = sumTo (fun _ => (1
-      / 2) * p.mass * (V * V)) p.sites := by
-    apply sumTo_congr
-    intro i _
-    rw [hv i]
-  have hpcong : sumTo (fun i => (1 / 2) * p.stiffness * (stretchAt p s i * stretchAt p s i))
-      p.sites = sumTo (fun _ => (0 : Rat)) p.sites := by
-    apply sumTo_congr
-    intro i _
-    by_cases hi : i + 1 < p.sites
-    · rw [stretchAt_of_present hi, hx (i + 1), hx i]; grind
-    · rw [stretchAt_of_absent hi]; grind
-  rw [hkcong, hpcong, sumTo_const, sumTo_const]
-  grind
+theorem energy_of_uniform {p : ChainParams} {s : ChainState} {a V : Rat}
+    (hx : ∀ i : Nat, s.x i = a) (hv : ∀ i : Nat, s.v i = V) :
+    energy p s = (1 / 2) * totalMass p * (V * V) := by
+  have hs : s = rigidState a V := chainState_eq hx hv
+  rw [hs, energy_rigid]
 
-theorem energy_rigid_evolve {p : ChainParams} (a V : Rat) (hM : totalMass p ≠ 0) (t : Nat) :
+theorem energy_rigid_evolve {p : ChainParams} (a V : Rat) (t : Nat) :
     energy p (evolve p (rigidState a V) t) = (1 / 2) * totalMass p * (V * V) := by
-  have h := (rigid_exact_evolution a V hM t).1
+  have h := rigid_evolve_pointwise (p := p) a V t
   apply energy_of_uniform (a := a + (t : Rat) * p.dt * V)
     (V := V)
   · intro i; exact (h i).1
@@ -436,7 +423,7 @@ theorem potential_scale (p : ChainParams) (c : Rat) (s : ChainState) : potential
   apply sumTo_congr
   intro i _
   have hs : stretchAt p (scaleState c s) i = c * stretchAt p s i := by
-    unfold stretchAt scaleState
+    unfold stretchAt bondDifference scaleState
     split <;> grind
   rw [hs]; grind
 
@@ -462,7 +449,7 @@ theorem stepState_dt_zero {p : ChainParams} (hdt : p.dt = 0) (s : ChainState) (i
   · show s.x i + p.dt * stepVel p s i = s.x i
     rw [hdt]; grind
   · show stepVel p s i = s.v i
-    unfold stepVel
+    unfold stepVel kickVelocity
     rw [hdt]; grind
 
 end

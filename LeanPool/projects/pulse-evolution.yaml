@@ -3,25 +3,16 @@ slug: pulse-evolution
 title: "Pulse evolution on a discrete harmonic chain: kick-drift iteration, recoil attainment, finite propagation, and modified-energy invariance"
 
 summary: >-
-  Exact rational formalization of a specified finite harmonic chain (uniform site mass,
-  nearest-neighbour springs, free ends, all over Rat) under an explicit kick-drift
-  step, iterated. The subject is evolution and attainment, not identities on arbitrary states:
-  total momentum is preserved through any number of steps; rigid translation is an exact
-  solution with explicit displacement formula; an impulse deposited at one site with velocity
-  -pulse/mass attains centre-of-mass velocity exactly -pulse/M at every step, as does rigid
-  translation. With at least two sites and a nonzero pulse, the initial site-1 velocities differ.
-  Attainment holds iff initial momentum
-  is -pulse; an explicitly constructed constant driven-end force attains the recoil after any
-  prescribed positive number of steps with nonzero mass and step length on a nonempty chain; disturbances propagate at most one site per step; the
-  step is invertible with explicit inverse; affine prestress has end forces plus/minus
-  stiffness*d; mechanical energy has an exact one-step change formula while the modified
-  energy is conserved exactly through the evolution. With positive mass and stiffness on a
-  nonempty chain, the floor P^2/(2*M) is attained exactly by rigid states. The impulse deposit pays exactly sites times that floor. Recoil-speed
-  thresholds for evolved states are sharp iff statements. Chain, mass, stiffness, step, and
-  pulse are declared inputs. Background main paper Zenodo DOI 10.5281/zenodo.24525538 is
-  CC BY 4.0, distinct from this Apache-2.0 Lean source by Joe Bolle and Kai; Greg D. Partin's
-  C19/c19-core is MIT-licensed, credited distinctly as background only, not a coauthor, and
-  no C19 result is used. Candidate model only.
+  Iterated rational kick–drift evolution on a finite free-end harmonic chain preserves total
+  momentum. Uniform translation is exact. With nonzero total mass, the centre-of-mass result is
+  determined by the momentum; an impulse at a valid site with nonzero site mass realizes the
+  prescribed recoil. A driven end realizes it on a nonempty chain with nonzero site mass and
+  time step after any positive step count. The disturbance from a site-zero impulse reaches
+  at most one new site per step. With nonzero site mass, the mechanical-energy change has an
+  exact expression and the modified energy is conserved. On a nonempty chain with positive
+  site mass and stiffness, the rigid configuration exactly attains the energy floor.
+  The exact recoil-speed threshold concerns the prescribed impulse at a valid site and
+  requires positive total mass.
 
 branch: mathematical physics
 
@@ -81,7 +72,8 @@ main_results:
 
   - declaration: LeanPool.PulseEvolution.rigid_exact_evolution
     informal: >-
-      Rigid translation is an exact solution of the evolution: after t steps every site sits at displacement a + t*dt*V moving at velocity V, and the centre-of-mass velocity of the evolved state is V.
+      For nonzero total mass, rigid translation after t steps has displacement a + t*dt*V and
+      velocity V at every site, with centre-of-mass velocity V.
 
   - declaration: LeanPool.PulseEvolution.finite_propagation_impulse
     informal: >-
@@ -93,19 +85,26 @@ main_results:
 
   - declaration: LeanPool.PulseEvolution.affine_prestress_end_forces
     informal: >-
-      An affinely prestressed chain has interior force 0 and end forces +stiffness*d and -stiffness*d, and its left end velocity genuinely changes in one step when stiffness*d and dt are nonzero: prestress is not rigid motion.
+      Affine prestress gives zero force at interior sites and end forces +stiffness*d and
+      -stiffness*d with at least two sites. The left-end velocity changes in one step if there
+      are at least two sites and stiffness*d, dt, and site mass are nonzero.
 
   - declaration: LeanPool.PulseEvolution.impulse_recoil_attainment
     informal: >-
-      Impulse-deposit attainment: depositing velocity -pulse/mass at any one chain site evolves with total momentum exactly -pulse and centre-of-mass velocity exactly the recoil velocity -pulse/M at every step.
+      With nonzero site mass, assigning velocity -pulse/mass to a valid chain site in the
+      constant-displacement initial state yields momentum exactly -pulse and centre-of-mass
+      velocity -pulse/M at every step.
 
   - declaration: LeanPool.PulseEvolution.attainment_nonunique
     informal: >-
-      Attainment is not unique: with at least two sites and a nonzero pulse, rigid translation and the single-site impulse both evolve at centre-of-mass velocity -pulse/M and their initial site-1 velocities differ.
+      With at least two sites, nonzero site mass, and nonzero pulse, rigid translation and the
+      impulse at site zero both evolve with centre-of-mass velocity -pulse/M, and their initial
+      site-one velocities differ.
 
   - declaration: LeanPool.PulseEvolution.recoil_attainment_iff
     informal: >-
-      Attainment characterised exactly: the evolved centre-of-mass velocity equals -pulse/M if and only if the initial total momentum is -pulse, for any initial state and step count.
+      For nonzero total mass, any evolved initial state has centre-of-mass velocity -pulse/M
+      exactly when its initial momentum is -pulse.
 
   - declaration: LeanPool.PulseEvolution.driven_recoil_attainment
     informal: >-
@@ -113,27 +112,40 @@ main_results:
 
   - declaration: LeanPool.PulseEvolution.impulse_energy_excess
     informal: >-
-      The impulse deposit attains the recoil at an exact energy premium: its kinetic energy is exactly sites times the rigid recoil floor pulse^2/(2*M), strictly above the floor with at least two sites and a nonzero pulse.
+      For an impulse at a valid site of a nonempty chain with positive site mass, its kinetic
+      energy is exactly the site count times the recoil floor pulse^2/(2*M). It is strictly above
+      that floor with at least two sites and nonzero pulse.
 
   - declaration: LeanPool.PulseEvolution.energy_change_exact
     informal: >-
-      Exact one-step mechanical energy change of the kick-drift step: (dt^2/2)*stiffness*bondDiffSq of the post-kick velocities minus (dt^2/(2*mass))*forceSq of the pre-step forces.
+      With nonzero site mass, the exact one-step mechanical-energy change is
+      (dt^2/2)*stiffness*bondDiffSq of the post-kick velocities minus (dt^2/(2*mass))*forceSq of
+      the pre-step forces.
 
   - declaration: LeanPool.PulseEvolution.modified_energy_evolve_invariant
     informal: >-
-      The modified energy, mechanical energy plus (dt/2) times the force-velocity pairing, is conserved exactly through the whole evolution with no stability hypothesis on dt.
+      For nonzero site mass, mechanical energy plus (dt/2) times the force-velocity pairing is
+      exactly conserved for every number of steps and every time step.
 
   - declaration: LeanPool.PulseEvolution.energy_floor_iff_rigid
     informal: >-
-      Energy floor attainment exactly: total energy equals P^2/(2*M) if and only if every chain velocity equals the centre-of-mass velocity and the displacement is flat.
+      For positive site mass and stiffness and at least one site, total energy equals P^2/(2*M)
+      exactly when all chain site velocities agree with the centre-of-mass velocity and the
+      displacement is flat.
 
   - declaration: LeanPool.PulseEvolution.recoil_threshold_iff
     informal: >-
-      Sharp recoil-speed threshold for the evolved state: centre-of-mass velocity at most -eps if and only if eps*M is at most pulse, with no slack in either direction.
+      For positive total mass, which implies nonzero site mass, deposit the prescribed impulse at
+      a valid chain site. At every step the centre-of-mass velocity is at most -eps exactly when
+      eps*M is at most pulse.
 
   - declaration: LeanPool.PulseEvolution.capstone_pulse_evolution
     informal: >-
-      Capstone: impulse deposit evolves with momentum exactly -pulse, centre-of-mass velocity exactly -pulse/M and strictly negative, finite propagation, exact modified-energy invariance, energy at least the recoil floor, and the attainment if-and-only-if for every initial state. Candidate model only.
+      A site-zero impulse on a nonempty chain with positive site mass, nonnegative stiffness, and
+      positive pulse evolves with momentum -pulse and strictly negative centre-of-mass velocity
+      -pulse/M. It has finite propagation, exact modified-energy conservation, and the recoil
+      floor. For arbitrary initial states under these chain assumptions, the recoil occurs
+      exactly when initial momentum is -pulse.
 
 # Overlap note: PulseRecoil proves segment momentum bookkeeping and recoil
 # formulas for a chain without displacement evolution or attainment;

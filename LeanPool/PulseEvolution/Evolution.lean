@@ -21,16 +21,35 @@ namespace LeanPool.PulseEvolution
 
 public section
 
-/-- Velocity of site `i` after the kick: old velocity
-plus `dt / mass` times the site force. -/
-@[expose] def stepVel (p : ChainParams) (s : ChainState) (i : Nat) : Rat :=
-  s.v i + (p.dt / p.mass) * forceAt p s i
+theorem chainState_eq {s t : ChainState}
+    (hx : ∀ i, s.x i = t.x i) (hv : ∀ i, s.v i = t.v i) : s = t := by
+  cases s with
+  | mk sx sv =>
+    cases t with
+    | mk tx tv =>
+      have heqx : sx = tx := funext hx
+      have heqv : sv = tv := funext hv
+      cases heqx
+      cases heqv
+      rfl
 
-/-- One evolution step: kick every velocity by the
-forces at the current displacements, then drift every
-displacement by `dt` times its new velocity. -/
+/-- Apply one force kick to a site velocity. -/
+@[expose] def kickVelocity (p : ChainParams) (velocity force : Rat) : Rat :=
+  velocity + (p.dt / p.mass) * force
+
+/-- Velocity of site `i` after the unforced kick. -/
+@[expose] def stepVel (p : ChainParams) (s : ChainState) (i : Nat) : Rat :=
+  kickVelocity p (s.v i) (forceAt p s i)
+
+/-- Kick with the specified total force field, then drift with the new velocities. -/
+@[expose] def kickDriftWithForce (p : ChainParams) (s : ChainState) (forces : Nat → Rat) :
+    ChainState :=
+  let velocities i := kickVelocity p (s.v i) (forces i)
+  ⟨fun i => s.x i + p.dt * velocities i, velocities⟩
+
+/-- The kick–drift step with only the internal chain forces. -/
 @[expose] def stepState (p : ChainParams) (s : ChainState) : ChainState :=
-  ⟨fun i => s.x i + p.dt * stepVel p s i, stepVel p s⟩
+  kickDriftWithForce p s (forceAt p s)
 
 /-- `t` steps of evolution, by recursion on `t`. -/
 @[expose] def evolve (p : ChainParams) (s : ChainState) :
@@ -52,11 +71,7 @@ external force `G` also acts at site `0` during the
 kick. This is the driven-end variant whose momentum
 deposit is exact and attained. -/
 @[expose] def drivenStepState (p : ChainParams) (G : Rat) (s : ChainState) : ChainState :=
-  ⟨fun i => s.x i + p.dt
-      * (s.v i + (p.dt / p.mass)
-        * (forceAt p s i + if i = 0 then G else 0)),
-   fun i => s.v i + (p.dt / p.mass)
-     * (forceAt p s i + if i = 0 then G else 0)⟩
+  kickDriftWithForce p s fun i => forceAt p s i + if i = 0 then G else 0
 
 /-- `t` driven steps at constant end force `G`. -/
 @[expose] def drivenEvolve (p : ChainParams) (G : Rat)
@@ -149,7 +164,7 @@ theorem forceAt_of_uniform_x {p : ChainParams} {s : ChainState} {a : Rat} (hx : 
     = a) (i : Nat) : forceAt p s i = 0 := by
   have hb : ∀ j : Nat, bondAt p s j = 0 := by
     intro j
-    unfold bondAt stretchAt
+    unfold bondAt stretchAt bondDifference
     rw [hx (j + 1), hx j]
     split <;> grind
   unfold forceAt
@@ -169,9 +184,38 @@ theorem forceAt_rigid (p : ChainParams) (a V : Rat) (i : Nat) : forceAt p (rigid
 
 theorem stepVel_rigid (p : ChainParams) (a V : Rat) (i : Nat) : stepVel p (rigidState a V) i = V
     := by
-  unfold stepVel
+  unfold stepVel kickVelocity
   have hv : (rigidState a V).v i = V := rfl
   rw [hv, forceAt_rigid]; grind
+
+/-- The coordinates of rigid translation evolve exactly for every chain parameter. -/
+theorem rigid_evolve_pointwise {p : ChainParams} (a V : Rat) (t : Nat) :
+    ∀ i : Nat, (evolve p (rigidState a V) t).x i = a + (t : Rat) * p.dt * V ∧
+      (evolve p (rigidState a V) t).v i = V := by
+  induction t with
+  | zero =>
+    intro i
+    constructor <;> simp [evolve, rigidState] <;> grind
+  | succ t ih =>
+    intro i
+    have hx : ∀ j : Nat, (evolve p (rigidState a V) t).x j = a + (t : Rat) * p.dt * V :=
+      fun j => (ih j).1
+    have hv : ∀ j : Nat, (evolve p (rigidState a V) t).v j = V :=
+      fun j => (ih j).2
+    have hforce : forceAt p (evolve p (rigidState a V) t) i = 0 :=
+      forceAt_of_uniform_x hx i
+    constructor
+    · show (evolve p (rigidState a V) t).x i
+          + p.dt * stepVel p (evolve p (rigidState a V) t) i
+        = a + ((t + 1 : Nat) : Rat) * p.dt * V
+      unfold stepVel kickVelocity
+      rw [hx i, hv i, hforce]
+      have hcast : ((t + 1 : Nat) : Rat) = (t : Rat) + 1 := by
+        grind
+      rw [hcast]; grind
+    · show stepVel p (evolve p (rigidState a V) t) i = V
+      unfold stepVel kickVelocity
+      rw [hv i, hforce]; grind
 
 /-- Main: rigid translation evolves exactly. After `t`
 steps every site sits at displacement `a + t * dt * V`
@@ -183,33 +227,7 @@ named by a formula. -/
 theorem rigid_exact_evolution {p : ChainParams} (a V : Rat) (hM : totalMass p ≠ 0) (t : Nat) :
     (∀ i : Nat, (evolve p (rigidState a V) t).x i = a + (t : Rat) * p.dt * V ∧ (evolve p
     (rigidState a V) t).v i = V) ∧ comVelocity p (evolve p (rigidState a V) t) = V := by
-  have hpoint : ∀ i : Nat, (evolve p (rigidState a V) t).x i = a + (t : Rat) * p.dt * V ∧
-      (evolve p (rigidState a V) t).v i = V := by
-    induction t with
-    | zero =>
-      intro i
-      constructor <;> simp [evolve, rigidState] <;> grind
-    | succ t ih =>
-      intro i
-      have hx : ∀ j : Nat, (evolve p (rigidState a V) t).x j = a + (t : Rat) * p.dt * V :=
-        fun j => (ih j).1
-      have hv : ∀ j : Nat, (evolve p (rigidState a V) t).v j = V :=
-        fun j => (ih j).2
-      have hforce : forceAt p (evolve p (rigidState a V) t) i = 0 :=
-        forceAt_of_uniform_x hx i
-      constructor
-      · show (evolve p (rigidState a V) t).x i
-            + p.dt * stepVel p (evolve p (rigidState a V) t) i
-          = a + ((t + 1 : Nat) : Rat) * p.dt * V
-        unfold stepVel
-        rw [hx i, hv i, hforce]
-        have hcast : ((t + 1 : Nat) : Rat) = (t : Rat) + 1 := by
-          grind
-        rw [hcast]; grind
-      · show stepVel p (evolve p (rigidState a V) t) i = V
-        unfold stepVel
-        rw [hv i, hforce]; grind
-  refine ⟨hpoint, ?_⟩
+  refine ⟨rigid_evolve_pointwise a V t, ?_⟩
   rw [comVelocity_evolve _ t, comVelocity_rigid a V hM]
 
 theorem rigid_momentum_evolve {p : ChainParams} (a V : Rat) (t : Nat) : momentum p (evolve p
@@ -235,12 +253,12 @@ theorem forceAt_of_quiet {p : ChainParams} {s : ChainState} {r : Nat} {a : Rat} 
     have hj2 : r ≤ j + 2 := by omega
     unfold forceAt
     have hb1 : bondAt p s (j + 1) = 0 := by
-      unfold bondAt stretchAt
+      unfold bondAt stretchAt bondDifference
       split
       · rw [(hq (j + 2) hj2).1, (hq (j + 1) hj1).1]; grind
       · grind
     have hb0 : bondAt p s j = 0 := by
-      unfold bondAt stretchAt
+      unfold bondAt stretchAt bondDifference
       split
       · rw [(hq (j + 1) hj1).1, (hq j hj).1]; grind
       · grind
@@ -255,10 +273,10 @@ theorem quietBeyond_step {p : ChainParams} {s : ChainState} {r : Nat} {a : Rat} 
   have hqi := hq i (by omega)
   constructor
   · show s.x i + p.dt * stepVel p s i = a
-    unfold stepVel
+    unfold stepVel kickVelocity
     rw [hqi.1, hqi.2, hforce]; grind
   · show stepVel p s i = 0
-    unfold stepVel
+    unfold stepVel kickVelocity
     rw [hqi.2, hforce]; grind
 
 theorem quietBeyond_evolve {p : ChainParams} {s : ChainState} {r : Nat} {a : Rat} (hq :
@@ -315,12 +333,12 @@ theorem evolve_outside {p : ChainParams} (s : ChainState) {i : Nat} (hi : p.site
       forceAt_of_ge_sites _ hi
     constructor
     · show stepVel p (evolve p s t) i = s.v i
-      unfold stepVel
+      unfold stepVel kickVelocity
       rw [ih.1, hforce]; grind
     · show (evolve p s t).x i
           + p.dt * stepVel p (evolve p s t) i
         = s.x i + ((t + 1 : Nat) : Rat) * p.dt * s.v i
-      unfold stepVel
+      unfold stepVel kickVelocity
       rw [ih.1, ih.2, hforce]
       have hcast : ((t + 1 : Nat) : Rat) = (t : Rat) + 1 := by
         grind
@@ -349,13 +367,13 @@ theorem step_invertible (p : ChainParams) (s : ChainState) : (∀ i : Nat, (step
     constructor
     · show (s.x i - p.dt * s.v i)
           + p.dt * stepVel p (invStepState p s) i = s.x i
-      unfold stepVel
+      unfold stepVel kickVelocity
       have hv : (invStepState p s).v i = s.v i - (p.dt / p.mass) * forceAt p ⟨fun j => s.x j -
           p.dt * s.v j, s.v⟩ i :=
         rfl
       rw [hv, hforce]; grind
     · show stepVel p (invStepState p s) i = s.v i
-      unfold stepVel
+      unfold stepVel kickVelocity
       have hv : (invStepState p s).v i = s.v i - (p.dt / p.mass) * forceAt p ⟨fun j => s.x j -
           p.dt * s.v j, s.v⟩ i :=
         rfl
@@ -375,7 +393,7 @@ theorem step_invertible (p : ChainParams) (s : ChainState) : (∀ i : Nat, (step
         intro j
         grind
       rw [hforce]
-      unfold stepVel
+      unfold stepVel kickVelocity
       grind
 
 /-! ## Driven end: exact momentum deposit
@@ -420,37 +438,31 @@ theorem momentum_drivenEvolve {p : ChainParams} (G : Rat) (s : ChainState) (hm :
       grind
     rw [hcast]; grind
 
+theorem drivenStepState_zero_force (p : ChainParams) (s : ChainState) :
+    drivenStepState p 0 s = stepState p s := by
+  have hforce : (fun i : Nat => forceAt p s i + if i = 0 then 0 else 0) = forceAt p s := by
+    funext i
+    by_cases hi : i = 0 <;> simp [hi] <;> grind
+  unfold drivenStepState stepState
+  rw [hforce]
+
 theorem drivenEvolve_zero_force {p : ChainParams} (s : ChainState) (t : Nat) : ∀ i : Nat,
-    (drivenEvolve p 0 s t).x i = (evolve p s t).x i ∧ (drivenEvolve p 0 s t).v i = (evolve p s
-    t).v i := by
-  induction t with
-  | zero => intro i; exact ⟨rfl, rfl⟩
-  | succ t ih =>
-    intro i
-    have hforce : forceAt p (drivenEvolve p 0 s t) i = forceAt p (evolve p s t) i :=
-      forceAt_congr_x (fun j => (ih j).1) i
-    constructor
-    · show (drivenEvolve p 0 s t).x i + p.dt
-          * ((drivenEvolve p 0 s t).v i + (p.dt / p.mass)
-            * (forceAt p (drivenEvolve p 0 s t) i
-              + if i = 0 then (0 : Rat) else 0))
-        = (evolve p s t).x i + p.dt * stepVel p (evolve p s t) i
-      unfold stepVel
-      rw [(ih i).1, (ih i).2, hforce]
-      split <;> grind
-    · show (drivenEvolve p 0 s t).v i + (p.dt / p.mass)
-          * (forceAt p (drivenEvolve p 0 s t) i
-            + if i = 0 then (0 : Rat) else 0)
-        = stepVel p (evolve p s t) i
-      unfold stepVel
-      rw [(ih i).2, hforce]
-      split <;> grind
+    (drivenEvolve p 0 s t).x i = (evolve p s t).x i ∧
+      (drivenEvolve p 0 s t).v i = (evolve p s t).v i := by
+  have hstate : drivenEvolve p 0 s t = evolve p s t := by
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      rw [drivenEvolve_succ, evolve_succ, drivenStepState_zero_force, ih]
+  rw [hstate]
+  intro i
+  exact ⟨rfl, rfl⟩
 
 /-! ## Scaling covariance -/
 
 theorem bondAt_scale (p : ChainParams) (c : Rat) (s : ChainState) (i : Nat) : bondAt p
     (scaleState c s) i = c * bondAt p s i := by
-  unfold bondAt stretchAt scaleState
+  unfold bondAt stretchAt bondDifference scaleState
   split <;> grind
 
 theorem forceAt_scale (p : ChainParams) (c : Rat) (s : ChainState) (i : Nat) : forceAt p
@@ -475,41 +487,26 @@ theorem stepState_scale (p : ChainParams) (c : Rat) (s : ChainState) (i : Nat) :
   constructor
   · show c * s.x i + p.dt * stepVel p (scaleState c s) i
         = c * (s.x i + p.dt * stepVel p s i)
-    unfold stepVel
+    unfold stepVel kickVelocity
     have hv : (scaleState c s).v i = c * s.v i := rfl
     rw [hv, forceAt_scale]; grind
   · show stepVel p (scaleState c s) i
         = c * stepVel p s i
-    unfold stepVel
+    unfold stepVel kickVelocity
     have hv : (scaleState c s).v i = c * s.v i := rfl
     rw [hv, forceAt_scale]; grind
 
-theorem evolve_scale (p : ChainParams) (c : Rat) (s : ChainState) (t : Nat) : ∀ i : Nat, (evolve
-    p (scaleState c s) t).x i = c * (evolve p s t).x i ∧ (evolve p (scaleState c s) t).v i = c *
-    (evolve p s t).v i := by
+theorem evolve_scale (p : ChainParams) (c : Rat) (s : ChainState) (t : Nat) : ∀ i : Nat,
+    (evolve p (scaleState c s) t).x i = c * (evolve p s t).x i ∧
+      (evolve p (scaleState c s) t).v i = c * (evolve p s t).v i := by
   induction t with
   | zero => intro i; exact ⟨rfl, rfl⟩
   | succ t ih =>
+    have hstate : evolve p (scaleState c s) t = scaleState c (evolve p s t) :=
+      chainState_eq (fun i => (ih i).1) (fun i => (ih i).2)
     intro i
-    have hforce : forceAt p (evolve p (scaleState c s) t) i = c * forceAt p (evolve p s t) i :=
-        by
-      have h1 : forceAt p (evolve p (scaleState c s) t) i = forceAt p (scaleState c (evolve p s
-          t)) i := by
-        apply forceAt_congr_x
-        intro j
-        exact (ih j).1
-      rw [h1, forceAt_scale]
-    constructor
-    · show (evolve p (scaleState c s) t).x i
-          + p.dt * stepVel p (evolve p (scaleState c s) t) i
-        = c * ((evolve p s t).x i
-          + p.dt * stepVel p (evolve p s t) i)
-      unfold stepVel
-      rw [(ih i).1, (ih i).2, hforce]; grind
-    · show stepVel p (evolve p (scaleState c s) t) i
-        = c * stepVel p (evolve p s t) i
-      unfold stepVel
-      rw [(ih i).2, hforce]; grind
+    rw [evolve_succ, evolve_succ, hstate]
+    exact stepState_scale p c (evolve p s t) i
 
 theorem momentum_scale (p : ChainParams) (c : Rat) (s : ChainState) : momentum p (scaleState c
     s) = c * momentum p s := by
@@ -575,7 +572,7 @@ theorem affine_prestress_end_forces {p : ChainParams} (a d V : Rat) : (∀ i : N
     have hv : (stepState p (affineState a d V)).v 0
         = V + (p.dt / p.mass) * (p.stiffness * d) := by
       show stepVel p (affineState a d V) 0 = _
-      unfold stepVel
+      unfold stepVel kickVelocity
       have hv0 : (affineState a d V).v 0 = V := rfl
       rw [hv0, hforce]
     rw [hv] at hcontra

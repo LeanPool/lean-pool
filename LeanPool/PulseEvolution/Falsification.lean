@@ -21,11 +21,16 @@ namespace LeanPool.PulseEvolution
 
 public section
 
+private theorem mass_ne_of_totalMass_pos {p : ChainParams} (h : 0 < totalMass p) :
+    p.mass ≠ 0 := by
+  intro hm
+  simp [totalMass, hm] at h
+
 theorem wrong_sign_impossible {p : ChainParams} (a pulse : Rat) {site : Nat} (hsite : site <
-    p.sites) (hm : p.mass ≠ 0) (hM : 0 < totalMass p) (hpulse : 0 < pulse) (t : Nat) :
+    p.sites) (hM : 0 < totalMass p) (hpulse : 0 < pulse) (t : Nat) :
     comVelocity p (evolve p (impulseState a site (-pulse / p.mass)) t) < 0 ∧ ¬ (0 ≤ comVelocity
     p (evolve p (impulseState a site (-pulse / p.mass)) t)) := by
-  have hcom := (impulse_recoil_attainment a pulse hsite hm t).2
+  have hcom := (impulse_recoil_attainment a pulse hsite (mass_ne_of_totalMass_pos hM) t).2
   rw [hcom]
   have hsign := recoil_velocity_sign hpulse hM
   exact ⟨hsign, by grind⟩
@@ -48,9 +53,9 @@ Both directions are exact; a measured recoil speed
 below `eps` with `eps * M ≤ pulse` falsifies the
 deposit or the evolution, with no slack. -/
 theorem recoil_threshold_iff {p : ChainParams} (a pulse eps : Rat) {site : Nat} (hsite : site <
-    p.sites) (hm : p.mass ≠ 0) (hM : 0 < totalMass p) (t : Nat) : comVelocity p (evolve p
+    p.sites) (hM : 0 < totalMass p) (t : Nat) : comVelocity p (evolve p
     (impulseState a site (-pulse / p.mass)) t) ≤ -eps ↔ eps * totalMass p ≤ pulse := by
-  have hcom := (impulse_recoil_attainment a pulse hsite hm t).2
+  have hcom := (impulse_recoil_attainment a pulse hsite (mass_ne_of_totalMass_pos hM) t).2
   rw [hcom]
   unfold recoilVelocity
   constructor
@@ -67,10 +72,10 @@ theorem recoil_threshold_iff {p : ChainParams} (a pulse eps : Rat) {site : Nat} 
     grind
 
 theorem recoil_speed_threshold {p : ChainParams} (a pulse eps : Rat) {site : Nat} (hsite : site
-    < p.sites) (hm : p.mass ≠ 0) (hM : 0 < totalMass p) (hpulse : 0 ≤ pulse) (t : Nat) : absRat
+    < p.sites) (hM : 0 < totalMass p) (hpulse : 0 ≤ pulse) (t : Nat) : absRat
     (comVelocity p (evolve p (impulseState a site (-pulse / p.mass)) t)) ≤ eps ↔ pulse ≤ eps *
     totalMass p := by
-  have hcom := (impulse_recoil_attainment a pulse hsite hm t).2
+  have hcom := (impulse_recoil_attainment a pulse hsite (mass_ne_of_totalMass_pos hM) t).2
   rw [hcom]
   have habs : absRat
       (recoilVelocity pulse (totalMass p)) = pulse / totalMass p := by
@@ -90,10 +95,10 @@ theorem recoil_speed_threshold {p : ChainParams} (a pulse eps : Rat) {site : Nat
     exact div_le_of_le_mul hM h
 
 theorem mass_threshold {p : ChainParams} (a pulse eps : Rat) {site : Nat} (hsite : site <
-    p.sites) (hm : p.mass ≠ 0) (hM : 0 < totalMass p) (hpulse : 0 ≤ pulse) (heps : 0 < eps) (t :
+    p.sites) (hM : 0 < totalMass p) (hpulse : 0 ≤ pulse) (heps : 0 < eps) (t :
     Nat) : absRat (comVelocity p (evolve p (impulseState a site (-pulse / p.mass)) t)) ≤ eps ↔
     pulse / eps ≤ totalMass p := by
-  rw [recoil_speed_threshold a pulse eps hsite hm hM hpulse t]
+  rw [recoil_speed_threshold a pulse eps hsite hM hpulse t]
   constructor
   · intro h
     exact div_le_of_le_mul heps (by grind)
@@ -149,8 +154,6 @@ theorem driven_attainment_needs_force {p : ChainParams} (s : ChainState) (pulse 
   intro hcontra
   have hbound := driven_deposit_bound s G Gmax hm hn hG t
   rw [hcontra] at hbound
-  have heq : -pulse - momentum p s
-      = -pulse - momentum p s := rfl
   grind
 
 theorem bond_eq_zero_of_force_zero {p : ChainParams} {s : ChainState} (hF : ∀ i : Nat, forceAt p
@@ -215,7 +218,7 @@ theorem concrete_two_site_evolution : (evolve ⟨2, 1, 1, 1⟩ (impulseState 0 0
     1, 1, 1⟩ (impulseState 0 0 (-2)) 2).x 1 = -2 ∧ comVelocity ⟨2, 1, 1, 1⟩ (evolve ⟨2, 1, 1, 1⟩
     (impulseState 0 0 (-2)) 2) = -1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp [evolve, stepState, stepVel, forceAt, bondAt,
+    simp [evolve, stepState, kickDriftWithForce, kickVelocity, forceAt, bondAt, bondDifference,
       stretchAt, prevBond, impulseState, comVelocity,
       momentum, totalMass, sumTo] <;> grind
 

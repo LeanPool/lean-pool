@@ -201,21 +201,20 @@ nonzero. Attainment by deposit is exact in momentum
 and expensive in energy; attainment by rigid motion
 sits on the floor. -/
 theorem impulse_energy_excess {p : ChainParams} (a pulse : Rat) {site : Nat} (hsite : site <
-    p.sites) (hm : 0 < p.mass) (hn : 0 < p.sites) : kinetic p (impulseState a site (-pulse /
+    p.sites) (hm : 0 < p.mass) : kinetic p (impulseState a site (-pulse /
     p.mass)) = (p.sites : Rat) * (pulse * pulse / (2 * totalMass p)) ∧ (1 < p.sites → pulse ≠ 0
     → pulse * pulse / (2 * totalMass p) < kinetic p (impulseState a site (-pulse / p.mass))) :=
     by
+  have hn : 0 < p.sites := Nat.zero_lt_of_lt hsite
   have hm' : p.mass ≠ 0 := by grind
   have hn' : (p.sites : Rat) ≠ 0 := by exact_mod_cast (by omega : p.sites ≠ 0)
   have hM : totalMass p ≠ 0 := totalMass_ne_zero hm' (by omega)
   rw [kinetic_impulse a _ hsite]
-  have hfloor : (0 : Rat) ≤ pulse * pulse / (2 * totalMass p) := by
-    apply div_nonneg_of_nonneg (sq_nonneg pulse)
-    have hMpos : 0 < totalMass p := totalMass_pos hm hn
+  have heq : (1 / 2) * p.mass * ((-pulse / p.mass) * (-pulse / p.mass)) =
+      (p.sites : Rat) * (pulse * pulse / (2 * totalMass p)) := by
+    unfold totalMass
     grind
-  constructor
-  · unfold totalMass
-    grind
+  refine ⟨heq, ?_⟩
   · intro hn1 hpulse
     have hfloorpos : 0 < pulse * pulse / (2 * totalMass p) := by
       apply div_pos_of_pos (sq_pos_of_ne hpulse)
@@ -228,10 +227,6 @@ theorem impulse_energy_excess {p : ChainParams} (a pulse : Rat) {site : Nat} (hs
       grind
     have hpos : (0 : Rat) < ((p.sites : Rat) - 1) * (pulse * pulse / (2 * totalMass p)) :=
       Rat.mul_pos (by grind) hfloorpos
-    have heq : (1 / 2) * p.mass * ((-pulse / p.mass) * (-pulse / p.mass)) = (p.sites : Rat) *
-        (pulse * pulse / (2 * totalMass p)) := by
-      unfold totalMass
-      grind
     rw [heq, hdecomp]
     grind
 
