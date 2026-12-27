@@ -1,32 +1,26 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 
 version: "v0.4"
 
 project:
-  name: "Planet Y orbit region: phase inference from two projections"
+  name: "Planet Y orbit region: coordinate obstruction and ring attainment"
   description: >-
-    A declared rational circular-orbit model separates orbital phase from tilt,
-    radius, and mass. The exact readout gives the latter three and is identical
-    along antipodal trajectories. Two extra orbital-plane projections at known
-    times constrain phase. When the intervening unit rotation has nonzero sine,
-    the projections determine the initial phase, and they are feasible exactly
-    when the reconstructed vector has unit norm. At a singular lag, compatibility
-    requires the appropriate signed repetition of the first projection and a
-    rational unit-circle completion. The possible phases are the inverse
-    rotations of the two reflected completions. The orbital-plane result,
-    radius and mass windows, and supplied significance checks concern the
-    declared model. The 80–400 AU any-clone non-librating input is 1.19 sigma.
+    Candidate only; no discovery claim; warp not robust. Exact rational
+    formalization of identifiability of position for the Planet Y
+    candidate: a specified evolution rotates orbital phase while tilt
+    deviation precesses and contracts, the exact readout (tilt, radius,
+    mass) trajectory is phase-blind, antipodal states keep identical
+    readouts and opposite coordinates, no coordinate predictor from the
+    readout exists, every point prediction misses an antipodal
+    alternative by at least the squared declared minimum radius, the
+    whole ring and window annulus are attained, and a phase-resolving
+    datum is necessary. Declared inputs only from the existing record;
+    no added numbers.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
-  - title: "Original PlanetYOrbitRegion Lean formalization"
-    authors: ["Joe Bolle", "Kai"]
-    id: "https://github.com/malahydeal/lean-pool/tree/3ca0bc71197db3ea28c19cc2b8948c62198d0025/LeanPool/PlanetYOrbitRegion"
-    type: software
-    relationship: adapts
-    license: "Apache-2.0"
   - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
     authors: ["Joe Bolle"]
     id: "https://doi.org/10.5281/zenodo.25661461"
@@ -36,9 +30,9 @@ sources:
       Candidate-model record: reproduction, independent SBDynT-like
       classification, and stress tests of 2026-12-26, CC BY background
       record distinct from this Apache-2.0 Lean source. Declared
-      inputs include 13.28 degrees and 2.714 sigma. The published node is
-      117.94 degrees. The independent any-clone non-librating 80–400 AU
-      tier uses the table's 1.19 sigma value.
+      readings (13.28 degrees, 117.94 degrees, 2.714 sigma, tiers
+      0.329 to 1.978 sigma) are taken as stated; no warp or planet is
+      derived here.
   - title: "Measuring the Mean Plane of the Distant Kuiper Belt"
     authors: ["Siraj, Chyba and Tremaine"]
     id: "https://doi.org/10.1093/mnrasl/slaf091"
@@ -75,27 +69,19 @@ classification:
 
 status:
   scope: >-
-    The mathematical results concern the declared rational circular-orbit
-    model. Tilt dynamics omits phase, and the exact readout contains only
-    tilt, radius, and mass. Coverage is restricted to rational chart
-    vectors at rational radii. The significance criteria are declared and
-    tested against supplied values, without a formal survey analysis.
+    Main results are exactly the card main_declarations. Candidate only;
+    no discovery claim; warp not robust. Retention, rotations, and
+    forced plane are declared model inputs. The orbit is circular in the
+    model; eccentricity, argument of perihelion, and mean anomaly are
+    absent from the known record and would only widen the region.
+    Coordinates are in the orbital-plane basis. The classifier behind
+    the declared tiers is SBDynT-like, not official SBDynT, mismatch
+    both ways; the paper is not refuted. No naming right, priority, or
+    discovery is claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
-    - declaration: "LeanPool.PlanetYOrbitRegion.phase_samples_identify_initial"
-      file: "LeanPool/PlanetYOrbitRegion/PhaseObservations.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.PlanetYOrbitRegion.phase_samples_feasible_iff"
-      file: "LeanPool/PlanetYOrbitRegion/PhaseObservations.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.PlanetYOrbitRegion.singular_phase_samples_fiber"
-      file: "LeanPool/PlanetYOrbitRegion/PhaseObservations.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.PlanetYOrbitRegion.evolve_closed_form"
       file: "LeanPool/PlanetYOrbitRegion/Evolution.lean"
       sorry_count: 0
@@ -132,10 +118,6 @@ status:
       file: "LeanPool/PlanetYOrbitRegion/Attainment.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.PlanetYOrbitRegion.tilt_attainment_only_from_forced"
-      file: "LeanPool/PlanetYOrbitRegion/Attainment.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.PlanetYOrbitRegion.window_nonidentifiability"
       file: "LeanPool/PlanetYOrbitRegion/Obstruction.lean"
       sorry_count: 0
@@ -160,16 +142,31 @@ status:
       file: "LeanPool/PlanetYOrbitRegion/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+
 automation:
   methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, ran the reproduction and
+        stress tests, selected the declared model, and reviewed the
+        result.
     - method: "agent"
-      models: ["Kai", "Codex"]
-      notes: "Kai wrote the original proofs under Joe Bolle's direction. Codex proved the two-projection follow-up. Joe Bolle is the human author. Greg D. Partin is credited distinctly for the wider programme's C19 lattice foundation; Partin is not a coauthor of this submission, no C19 code is imported or copied, no C19 result is used, and no derivation from C19 is claimed. Candidate-only: no discovery claim is made, and the result is an orbit region, not a coordinate prediction."
-review:
-  status: "self-assessed"
-  reviewers: []
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out the
+        formalization, audit, and LeanPool port.
   notes: >-
-    The challenge and submission declare matching public theorem types.
-    Challenge uses an exercise placeholder for each result. Submission
-    invokes the corresponding proved theorem. No independent review of
-    this follow-up is recorded.
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the submission.
+    Licenses distinct: this source Apache-2.0, Zenodo background
+    CC BY, main paper CC BY 4.0, C19 foundation MIT, Siraj, Chyba
+    and Tremaine (2025) cited for declared inputs only.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the 15 main declarations with exact
+    binders under open; Submission proves each by the corresponding
+    main declaration. The window-corner main exports
+    s.phase = phase and q.phase = phase explicitly. The any-clone
+    tier uses the published 1.19 sigma figure (119/100). Candidate
+    only; no discovery claim.

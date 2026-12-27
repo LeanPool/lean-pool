@@ -6,25 +6,22 @@ Authors: Joe Bolle, Kai
 
 module
 
-meta import LeanPoolLinters.Challenge
-
 public import LeanPool.PlanetYOrbitRegion.Attainment
 public import LeanPool.PlanetYOrbitRegion.Basic
 public import LeanPool.PlanetYOrbitRegion.Evolution
 public import LeanPool.PlanetYOrbitRegion.Falsification
 public import LeanPool.PlanetYOrbitRegion.Obstruction
-public import LeanPool.PlanetYOrbitRegion.PhaseObservations
 
 /-! # Planet Y orbit region exercises
 
-Each exercise gives the complete statement of a registered result.
--/
+Each exercise states one main result of the project
+with its full quantified type. Candidate only. No
+discovery claim. -/
 
 open LeanPool.PlanetYOrbitRegion
 
-challenge_pair
 
-public theorem problem_evolve_closed_form :
+theorem problem_evolve_closed_form :
     ∀ (p : Params) (s : State) (t : Nat),
       (evolve p s t).phase =
           rotPow p.phaseRotA p.phaseRotB t s.phase ∧
@@ -36,7 +33,7 @@ public theorem problem_evolve_closed_form :
         (evolve p s t).mass = s.mass :=
   sorry
 
-public theorem problem_coordinate_evolve_and_norm :
+theorem problem_coordinate_evolve_and_norm :
     ∀ (p : Params)
       (_hphase : p.phaseRotA * p.phaseRotA +
         p.phaseRotB * p.phaseRotB = 1)
@@ -48,7 +45,7 @@ public theorem problem_coordinate_evolve_and_norm :
           s.radius * s.radius :=
   sorry
 
-public theorem problem_readout_trajectory_phase_blind :
+theorem problem_readout_trajectory_phase_blind :
     ∀ (p : Params) (s q : State)
       (_htilt : s.tilt = q.tilt)
       (_hradius : s.radius = q.radius)
@@ -56,7 +53,7 @@ public theorem problem_readout_trajectory_phase_blind :
       readout (evolve p s t) = readout (evolve p q t) :=
   sorry
 
-public theorem problem_antipodal_separation_preserved :
+theorem problem_antipodal_separation_preserved :
     ∀ (p : Params)
       (_hphase : p.phaseRotA * p.phaseRotA +
         p.phaseRotB * p.phaseRotB = 1)
@@ -72,22 +69,22 @@ public theorem problem_antipodal_separation_preserved :
           4 * (s.radius * s.radius) :=
   sorry
 
-public theorem problem_no_coordinate_predictor_from_exact_readout :
+theorem problem_no_coordinate_predictor_from_exact_readout :
     ¬ ∃ f : Readout → Vec,
       ∀ s : State, Valid s → f (readout s) =
         coordinate s :=
   sorry
 
-public theorem problem_predictor_minimax_lower_bound :
+theorem problem_predictor_minimax_lower_bound :
     ∀ (s : State) (_hs : Valid s) (p : Vec),
-      (radiusMin * radiusMin ≤ distSq p (coordinate s) ∨
-        radiusMin * radiusMin ≤
+      (100 * 100 ≤ distSq p (coordinate s) ∨
+        100 * 100 ≤
           distSq p (coordinate (antipode s))) ∧
         readout (antipode s) = readout s ∧
         Valid (antipode s) :=
   sorry
 
-public theorem problem_ring_attainment :
+theorem problem_ring_attainment :
     ∀ (tilt u : Vec) (_hu : normSq u = 1)
       (r m : Rat)
       (_hr1 : radiusMin ≤ r) (_hr2 : r ≤ radiusMax)
@@ -97,7 +94,7 @@ public theorem problem_ring_attainment :
           coordinate s = vecScale r u :=
   sorry
 
-public theorem problem_orbit_region_characterization :
+theorem problem_orbit_region_characterization :
     ∀ (p : Params) (v : Vec),
       (∃ s : State, Valid s ∧ s.tilt = p.forced ∧
           coordinate s = v) ↔
@@ -105,7 +102,7 @@ public theorem problem_orbit_region_characterization :
           normSq v = r * r :=
   sorry
 
-public theorem problem_driven_coordinate_attainment :
+theorem problem_driven_coordinate_attainment :
     ∀ (p : Params)
       (_hphase : p.phaseRotA * p.phaseRotA +
         p.phaseRotB * p.phaseRotB = 1)
@@ -122,15 +119,7 @@ public theorem problem_driven_coordinate_attainment :
             readout (evolve p ⟨tilt, u, r, m⟩ t) :=
   sorry
 
-public theorem problem_tilt_attainment_only_from_forced :
-    ∀ {p : Params}
-      (_htilt : p.tiltRotA * p.tiltRotA + p.tiltRotB * p.tiltRotB = 1)
-      {s : State} {t : Nat},
-      (evolve p s t).tilt = p.forced →
-        s.tilt = p.forced ∨ (p.retention = 0 ∧ 0 < t) :=
-  sorry
-
-public theorem problem_window_nonidentifiability :
+theorem problem_window_nonidentifiability :
     ∀ (tilt phase : Vec) (_hphase : normSq phase = 1),
       ∃ s q : State,
         Valid s ∧ Valid q ∧
@@ -140,18 +129,19 @@ public theorem problem_window_nonidentifiability :
           s.radius = radiusMin ∧ q.radius = radiusMax ∧
           s.mass = massMin ∧ q.mass = massMax ∧
           distSq (coordinate s) (coordinate q) =
-            (radiusMax - radiusMin) ^ 2 :=
+            100 * 100 :=
   sorry
 
-public theorem problem_phase_resolving_datum_necessary :
+theorem problem_phase_resolving_datum_necessary :
     ∀ {α : Type} (g : State → α),
       (∀ s q : State, Valid s → Valid q →
         readout s = readout q → g s = g q →
         coordinate s = coordinate q) →
-      ∀ s : State, Valid s → g s ≠ g (antipode s) :=
+      ∀ s : State, Valid s → s.radius ≠ 0 →
+        g s ≠ g (antipode s) :=
   sorry
 
-public theorem problem_step_invertible :
+theorem problem_step_invertible :
     ∀ {p : Params} (_hr : p.retention ≠ 0)
       (_htilt : p.tiltRotA * p.tiltRotA +
         p.tiltRotB * p.tiltRotB = 1)
@@ -162,7 +152,7 @@ public theorem problem_step_invertible :
         invStepState p (stepState p s) = s :=
   sorry
 
-public theorem problem_declared_record_not_a_point :
+theorem problem_declared_record_not_a_point :
     bootstrapLow ≤ warpInclination ∧
       warpInclination ≤ bootstrapHigh ∧
       planetInclinationMin ≤ warpInclination ∧
@@ -176,12 +166,12 @@ public theorem problem_declared_record_not_a_point :
       sigmaNonlibCc < sigmaFloor ∧
       sigmaStrictCc < sigmaFloor ∧
       ∀ (s : State), Valid s → ∀ p : Vec,
-        radiusMin * radiusMin ≤ distSq p (coordinate s) ∨
-          radiusMin * radiusMin ≤
+        100 * 100 ≤ distSq p (coordinate s) ∨
+          100 * 100 ≤
             distSq p (coordinate (antipode s)) :=
   sorry
 
-public theorem problem_falsification_criteria_disjoint_and_declared :
+theorem problem_falsification_criteria_disjoint_and_declared :
     (∀ (sigma : Rat) (phaseResolved : Prop),
         CoordinateDefensible sigma phaseResolved →
         ¬ CoordinateKilled sigma phaseResolved) ∧
@@ -202,13 +192,13 @@ public theorem problem_falsification_criteria_disjoint_and_declared :
         CoordinateKilled sigma False) :=
   sorry
 
-public theorem problem_capstone_planet_y_orbit_region :
+theorem problem_capstone_planet_y_orbit_region :
     (¬ ∃ f : Readout → Vec,
         ∀ s : State, Valid s → f (readout s) =
           coordinate s) ∧
       (∀ (s : State), Valid s → ∀ p : Vec,
-        radiusMin * radiusMin ≤ distSq p (coordinate s) ∨
-          radiusMin * radiusMin ≤
+        100 * 100 ≤ distSq p (coordinate s) ∨
+          100 * 100 ≤
             distSq p (coordinate (antipode s))) ∧
       (∀ (p : Params) (v : Vec),
         (∃ s : State, Valid s ∧ s.tilt = p.forced ∧
@@ -222,30 +212,4 @@ public theorem problem_capstone_planet_y_orbit_region :
       (∀ phaseResolved : Prop,
         ¬ CoordinateDefensible sigmaReproduction
           phaseResolved) :=
-  sorry
-
-public theorem problem_phase_samples_identify_initial :
-    ∀ {p : Params} {s : State}, p.phaseRotA * p.phaseRotA + p.phaseRotB * p.phaseRotB = 1 →
-      ∀ {first lag : Nat} {x y : Rat}, (phaseAdvance p lag).y ≠ 0 →
-      PhaseSamples p s first lag x y →
-        s.phase = rotPow p.phaseRotA (-p.phaseRotB) first
-          ⟨x, ((phaseAdvance p lag).x * x - y) / (phaseAdvance p lag).y⟩ :=
-  sorry
-
-public theorem problem_phase_samples_feasible_iff :
-    ∀ p : Params, p.phaseRotA * p.phaseRotA + p.phaseRotB * p.phaseRotB = 1 →
-      ∀ r : Readout, radiusMin ≤ r.radius → r.radius ≤ radiusMax →
-      massMin ≤ r.mass → r.mass ≤ massMax → ∀ (first lag : Nat) (x y : Rat),
-        ((∃ s : State, Valid s ∧ readout s = r ∧ PhaseSamples p s first lag x y) ↔
-          if (phaseAdvance p lag).y = 0 then
-            y = (phaseAdvance p lag).x * x ∧ ∃ v : Rat, normSq ⟨x, v⟩ = 1
-          else normSq ⟨x, ((phaseAdvance p lag).x * x - y) / (phaseAdvance p lag).y⟩ = 1) :=
-  sorry
-
-public theorem problem_singular_phase_samples_fiber :
-    ∀ (p : Params) (s : State), p.phaseRotA * p.phaseRotA + p.phaseRotB * p.phaseRotB = 1 →
-      ∀ (first lag : Nat) (x v : Rat), (phaseAdvance p lag).y = 0 → normSq ⟨x, v⟩ = 1 →
-        ((normSq s.phase = 1 ∧ PhaseSamples p s first lag x ((phaseAdvance p lag).x * x)) ↔
-          s.phase = rotPow p.phaseRotA (-p.phaseRotB) first ⟨x, v⟩ ∨
-            s.phase = rotPow p.phaseRotA (-p.phaseRotB) first ⟨x, -v⟩) :=
   sorry

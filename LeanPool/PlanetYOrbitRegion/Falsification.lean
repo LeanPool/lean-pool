@@ -9,12 +9,25 @@ module
 public import LeanPool.PlanetYOrbitRegion.Attainment
 
 /-!
-# Declared criteria and the supplied record
+# Falsification criteria and the declared verdict
 
-The model's coordinate criterion requires evidence-level significance and a
-phase-resolving datum. The inequalities here use the supplied reproduction
-and classification-tier values. The rational chart obstruction and attainable
-region are independent of those numerical checks.
+Candidate only. No discovery claim. Claims only
+what Lean proves.
+
+A defensible coordinate prediction needs two
+ingredients the current record does not have:
+evidence-level warp significance and a
+phase-resolving datum. The declared record has
+neither. Reproduction significance `2.714` sigma is
+candidate-level, below the `3` sigma evidence bar;
+every independent tier is below the `2` sigma
+candidate floor; and no phase datum exists in the
+record at all. What the record does support is the
+orbit region of Main 8, with the minimax guarantee
+of Main 6 against any point prediction drawn from
+the warp alone. Rubin-era growth of the distant
+sample and official SBDynT classification decide
+the warp; only a detection decides the coordinate.
 -/
 
 namespace LeanPool.PlanetYOrbitRegion
@@ -60,8 +73,8 @@ theorem declared_record_not_a_point :
       sigmaNonlibCc < sigmaFloor ∧
       sigmaStrictCc < sigmaFloor ∧
       ∀ (s : State), Valid s → ∀ p : Vec,
-        radiusMin * radiusMin ≤ distSq p (coordinate s) ∨
-          radiusMin * radiusMin ≤
+        100 * 100 ≤ distSq p (coordinate s) ∨
+          100 * 100 ≤
             distSq p (coordinate (antipode s)) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, fun s hs p =>
@@ -126,19 +139,21 @@ theorem falsification_criteria_disjoint_and_declared :
 from the exact readout exists; every point
 prediction misses an antipodal alternative by at
 least the squared declared minimum radius; the
-rational ring points at declared radii are attained
-and the forced-tilt region is characterized by
-rational squared radii. A phase-resolving datum is necessary. The
+whole ring at the declared window is attained and
+the forced-plane region is exactly the window
+annulus; a phase-resolving datum is necessary; the
 declared record is candidate-level with every
 independent tier below the floor, so no coordinate
-claim is defensible on it. The region and the criteria belong to the specified model. -/
+claim is defensible on it. Candidate only, warp
+not robust, orbit region yes, coordinate no, no
+discovery, naming, or priority claim. -/
 theorem capstone_planet_y_orbit_region :
     (¬ ∃ f : Readout → Vec,
         ∀ s : State, Valid s → f (readout s) =
           coordinate s) ∧
       (∀ (s : State), Valid s → ∀ p : Vec,
-        radiusMin * radiusMin ≤ distSq p (coordinate s) ∨
-          radiusMin * radiusMin ≤
+        100 * 100 ≤ distSq p (coordinate s) ∨
+          100 * 100 ≤
             distSq p (coordinate (antipode s))) ∧
       (∀ (p : Params) (v : Vec),
         (∃ s : State, Valid s ∧ s.tilt = p.forced ∧
