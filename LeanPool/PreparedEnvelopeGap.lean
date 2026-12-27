@@ -65,10 +65,10 @@ no optimal bound is claimed: raised by
 energy at every rational density, with exact deficit.
 The integer minimizers of the tilted uncoupled profile
 are exactly `±274`, pair `87` and `635`, deficit to the
-stated line below `1 / 6` per site. Every finite rational
-chain at mean `361` and nonnegative coupling lies
-strictly above the raised line. The coupled pair at
-arbitrary displacement beats uniformity exactly below
+stated line below `1 / 6` per site. Every nonempty finite
+rational chain at mean `361` and nonnegative coupling
+lies strictly above the raised line. For nonzero
+displacement, the coupled pair beats uniformity exactly below
 `kappaCrit 361 d` from merged `PreparedStability`, with
 the `87`, `635` specialization below coupling
 `11347157265 / 67934252164`; no optimum at nonzero

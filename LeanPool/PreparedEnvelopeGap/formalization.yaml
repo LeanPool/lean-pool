@@ -5,7 +5,7 @@ version: "v0.4"
 project:
   name: "Prepared lower-bound gap: no rational threshold point, quantitative 1/b^4 residual, integer tilted minimizers ±274"
   description: >-
-    No rational threshold point for the compensated C19 site energy compF imported from merged PreparedStability. The coexistence threshold 3*(y-361)^4=19^8 has no rational solution: fourth powers mod 16 are 0 or 1 and 19^8 is 1 mod 16, so an integer solution forces both entries even and infinite descent excludes it; coexistence densities are irrational. A rational displacement with denominator b misses the quartic threshold equation by residual at least 1/b^4, a residual bound, not an energy gap. The rational affine line of slope -361/2 stated here is a strict lower bound only, not the envelope, and no optimal bound is claimed: raised by 61202/(4*19^8) it still lies strictly below the energy at every rational density with exact deficit. The integer minimizers of the tilted uncoupled profile are exactly ±274, pair 87 and 635, deficit to the stated line below 1/6 per site. Every finite rational chain at mean 361 and nonnegative coupling lies strictly above the raised line. The coupled pair at arbitrary displacement beats uniformity exactly below kappaCrit 361 d from merged PreparedStability, with the 87, 635 specialization below coupling 11347157265/67934252164; no optimum at nonzero coupling is claimed. C19 action input is Greg D. Partin published model, credited distinctly, not a coauthor, no C19Core theorem imported. Candidate only: preparation existence, full C19 stability, and measured bounce remain open.
+    No rational threshold point for the compensated C19 site energy compF imported from merged PreparedStability. The coexistence threshold 3*(y-361)^4=19^8 has no rational solution: fourth powers mod 16 are 0 or 1 and 19^8 is 1 mod 16, so an integer solution forces both entries even and infinite descent excludes it; coexistence densities are irrational. A rational displacement with denominator b misses the quartic threshold equation by residual at least 1/b^4, a residual bound, not an energy gap. The rational affine line of slope -361/2 stated here is a strict lower bound only, not the envelope, and no optimal bound is claimed: raised by 61202/(4*19^8) it still lies strictly below the energy at every rational density with exact deficit. The integer minimizers of the tilted uncoupled profile are exactly ±274, pair 87 and 635, deficit to the stated line below 1/6 per site. Every nonempty finite rational chain at mean 361 and nonnegative coupling lies strictly above the raised line. For nonzero displacement d, the coupled pair beats uniformity exactly below kappaCrit 361 d from merged PreparedStability, with the 87, 635 specialization below coupling 11347157265/67934252164; no optimum at nonzero coupling is claimed. C19 action input is Greg D. Partin published model, credited distinctly, not a coauthor, no C19Core theorem imported. Candidate only: preparation existence, full C19 stability, and measured bounce remain open.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -57,8 +57,8 @@ status:
     3*(y-361)^4 = 19^8 has no rational solution by mod-16 descent, the
     stated affine line is a strict lower bound only, not the envelope,
     raised by 61202/(4*19^8) still strictly below the energy at every
-    rational point, and finite rational chains at mean 361 stay
-    strictly above the raised line. No optimal bound is claimed.
+    rational point, and nonempty finite rational chains at mean 361
+    and nonnegative coupling stay strictly above the raised line. No optimal bound is claimed.
     Preparation existence, full C19 dynamical stability, and measured
     bounce remain open and are not claimed.
   sorry_count: 0
@@ -108,10 +108,10 @@ status:
       informal: "chain energy exact decomposition stated lower-bound line plus deficits plus coupling"
     - declaration: "LeanPool.PreparedEnvelopeGap.chain_strict_above_lower_bound"
       file: "LeanPool/PreparedEnvelopeGap/Chain.lean"
-      informal: "finite rational chains strictly above stated line raised by 61202/(4*19^8) per site at nonnegative coupling"
+      informal: "nonempty rational chains at mean 361 lie strictly above the raised line at nonnegative coupling"
     - declaration: "LeanPool.PreparedEnvelopeGap.coupled_pair_displacement_threshold"
       file: "LeanPool/PreparedEnvelopeGap/Chain.lean"
-      informal: "coupled pair arbitrary displacement via PreparedStability coupledDelta and kappaCrit, 274 specialization exact"
+      informal: "exact coupled-pair difference for any displacement and strict threshold for nonzero displacement, including 274"
     - declaration: "LeanPool.PreparedEnvelopeGap.uniform_pair_gap"
       file: "LeanPool/PreparedEnvelopeGap/Chain.lean"
       informal: "uniform pair gap to stated lower-bound line exact, integer pair deficit below 1/3"
@@ -123,7 +123,7 @@ status:
       informal: "denominator approximation limit for quartic threshold residual exact rate"
     - declaration: "LeanPool.PreparedEnvelopeGap.capstone_prepared_lower_bound_gap"
       file: "LeanPool/PreparedEnvelopeGap/Falsification.lean"
-      informal: "capstone conjunction: no rational threshold, residual gap, ±274 tilted minimizers, raised strict lower bound, arbitrary-displacement coupled threshold"
+      informal: "capstone conjunction: no rational threshold, residual gap, ±274 tilted minimizers, raised strict lower bound, nonzero-displacement coupled threshold"
 
 automation:
   methods:
