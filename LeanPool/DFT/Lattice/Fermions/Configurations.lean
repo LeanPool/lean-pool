@@ -44,7 +44,9 @@ lemma τs_injective (s : Conf M N) : Function.Injective (τs s) :=
   (s.val.orderEmbOfFin s.property).injective
 
 lemma τs_surj (s : Conf M N) {x : Fin M} (hx : x ∈ s.val) : ∃ k, τs s k = x := by
-  have : x ∈ Set.range (s.val.orderEmbOfFin s.property) := by rw [Finset.range_orderEmbOfFin]; exact hx
+  have : x ∈ Set.range (s.val.orderEmbOfFin s.property) := by
+    rw [Finset.range_orderEmbOfFin]
+    exact hx
   obtain ⟨k, hk⟩ := this; exact ⟨k, hk⟩
 
 /-- Summing over the sorted positions sums over the configuration's sites. -/

@@ -179,7 +179,7 @@ theorem eq_C_of_pderiv_eq_zero {P : MvPolynomial σ ℝ} (h : ∀ i, pderiv i P 
   split_ifs with hm
   · rw [hm]
   · by_contra hne
-    obtain ⟨i, hi⟩ := Finsupp.ne_iff.1 (Ne.symm hm)
+    obtain ⟨i, hi⟩ := Finsupp.ne_iff.mp hm
     have hle : Finsupp.single i 1 ≤ m := Finsupp.single_le_iff.2 (Nat.one_le_iff_ne_zero.2 hi)
     have hc := coeff_pderiv (i := i) P (m - Finsupp.single i 1)
     rw [h i, tsub_add_cancel_of_le hle] at hc
