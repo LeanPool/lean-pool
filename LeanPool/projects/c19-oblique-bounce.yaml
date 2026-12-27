@@ -8,19 +8,25 @@ summary: >-
   symbol is derived from face and edge neighbor pair sums, reduced exactly to
   affine form in the normal cosine at fixed transverse mode, giving exact
   polarized dispersion, an exact propagating band, and exact squared
-  impedance. The impedance difference factorizes as density difference times
-  a sign bracket over the squared transverse factor. Axially the bracket is
-  six times scaled energy, so reflection sign always follows density order
-  inside the band, recovering the board. Obliquely the bracket can go
-  negative: at transverse cosines zero, scaled energy six, densities one and
-  eleven tenths on a prepared compensated step, both sides propagate and the
-  denser side has smaller impedance, so reflection sign flips against the
-  density step. Evanescent outside-band and degenerate transverse regimes
-  are proved obstructions. C19 action input is Greg D. Partin published
-  model, credited distinctly, not a coauthor, no C19Core theorem imported.
-  Prepared compensation and matching are from BounceInterface. Candidate
-  only: preparation existence and stability in full C19, interface-bond
-  dynamics, and measured bounce remain open.
+  impedance. The uniform-vacuum Cartesian-cosine transport symbol is linked
+  exactly: uniformSymbol is eight times the six Cartesian terms and equals
+  twice the package symbol Lambda, the factor to Greg D. Partin
+  LeanDirac.c19TransportSymbol stated with no convention ambiguity. The
+  impedance difference factorizes as density difference times a sign bracket
+  over the squared transverse factor. Axially the bracket is six times
+  scaled energy, so reflection sign always follows density order inside the
+  band, recovering the board. Obliquely the bracket can go negative: at
+  transverse cosines zero, scaled energy six, densities one and ten ninths
+  on a prepared compensated step, both sides propagate, squared impedances
+  are one and sixty-four eighty-firsts realized by positive rational
+  impedances one and eight ninths, and reflection is exactly minus one
+  seventeenth, against the density step. Evanescent outside-band and
+  degenerate transverse regimes are proved obstructions. C19 action input
+  is Greg D. Partin published model, credited distinctly, not a coauthor,
+  no C19Core theorem imported as a dependency. Prepared compensation and
+  matching are from BounceInterface. Candidate only: preparation existence
+  and stability in full C19, interface-bond dynamics, and measured bounce
+  remain open.
 
 branch: mathematical physics
 
@@ -38,6 +44,7 @@ source:
   url: https://github.com/malahydeal/lean-pool
   github_repo: malahydeal/lean-pool
   branch: malahydeal/c19-oblique-bounce
+  revision: PR1683_HEAD_REVISION
 
 license: Apache-2.0
 
@@ -91,7 +98,7 @@ main_results:
       stencil symbol vanishes on cosine cube only at zero mode.
   - declaration: LeanPool.C19ObliqueBounce.symbol_profile_exact
     informal: >-
-      exact symbol closed form, axial eigenvalue recovery, anisotropy identity, affine transverse reduction.
+      exact symbol closed form, axial eigenvalue recovery, anisotropy identity, affine transverse reduction, uniform Cartesian-cosine symbol equals twice Lambda.
   - declaration: LeanPool.C19ObliqueBounce.band_iff
     informal: >-
       propagating band exact: forced normal cosine in range iff scaled energy between band endpoints.
@@ -109,7 +116,7 @@ main_results:
       axial no-flip: denser side larger squared impedance at positive scaled energy.
   - declaration: LeanPool.C19ObliqueBounce.sign_flip_witness
     informal: >-
-      explicit oblique sign-flip witness with exact cosines and squared impedances.
+      explicit oblique sign-flip witness densities 1 and 10/9, squared impedances 1 and 64/81 realized by impedances 1 and 8/9, reflection exactly -1/17.
   - declaration: LeanPool.C19ObliqueBounce.zSq_nonneg_iff_band
     informal: >-
       squared impedance nonnegative exactly inside propagating band.
@@ -121,7 +128,7 @@ main_results:
       prepared step reflection sign exactly sign bracket sign, compensation and stiffness ratio.
   - declaration: LeanPool.C19ObliqueBounce.witness_prepared_flip
     informal: >-
-      explicit prepared witness step with negative reflection sign against density step.
+      explicit prepared witness step densities 1 and 10/9, populations 1 and 8/9, reflection exactly -1/17 against density step.
   - declaration: LeanPool.C19ObliqueBounce.prepared_profile_exact
     informal: >-
       prepared profile: flip criterion, axial bracket, common S, stiffness ratio.
@@ -139,7 +146,7 @@ main_results:
       falsification profile: sign flip, degenerate transverse regime, disjoint bands.
   - declaration: LeanPool.C19ObliqueBounce.capstone_c19_oblique_bounce
     informal: >-
-      capstone conjunction: symbol, factorization, flip witness, axial no-flip, prepared witness.
+      capstone conjunction: symbol, uniform factor link, factorization, flip witness with reflection -1/17, axial no-flip, prepared witness.
 
 tags:
   - c19
@@ -150,6 +157,6 @@ tags:
   - prepared-background
   - candidate-model
 
-msc2020:
-  - "82B20"
-  - "35P25"
+msc:
+  - 82B20
+  - 35P25
