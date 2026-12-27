@@ -17,40 +17,52 @@ summary: >-
   gradients, totals, fluctuation sums, and interface sums scale
   by exact channel factors and flatness is readout-invariant.
   For coupled chain energy with declared coupling kappa, pulling
-  the well back through a channel inverse and rescaling kappa by
-  the inverse squared slope makes readout-coordinate energy equal
-  to density-coordinate energy profile by profile, so constant
-  readout profiles minimize at fixed mean, the phase-separation
-  threshold kappa = -a/2 transports exactly, and the
-  Euler-Lagrange transfer condition holds in readout coordinates.
+  the declared quadratic well back through the heavy-sector
+  channel inverse and rescaling kappa by the inverse squared
+  heavy slope makes heavy-sector coordinate energy equal to
+  density-coordinate energy profile by profile. At fixed mean,
+  when both curvature and coupling are nonnegative, the constant
+  heavy-mass profile minimizes the transported energy. For a
+  nonzero two-site split of the declared quadratic well, the
+  phase-separation threshold kappa = -a/2 transports exactly to
+  heavy-sector coordinates, and the Euler-Lagrange transfer
+  condition holds there.
   The 0.511 calibration, both mass forms, the stiffness form, and
   kappa are declared inputs, not derived. No measured tie, no
   derivation from a C19 action, and no claim that nature uses
   these sectors is proved. Candidate model only. Distinct from
   DensityGradient: no DensityGradient main is restated; the
-  headlines are consistency, precision, and coordinate transport.
+  headlines are consistency, precision, and heavy-sector
+  coordinate energy transport. This is an original Lean
+  formalization by Joe Bolle with Kai AI assistance. Joe Bolle,
+  Density-Gradient and Bounce Gate Tests, Planet Y and
+  AGC 322753 Stress Tests, https://doi.org/10.5281/zenodo.25661461
+  (CC BY), is background only, not the formalized source.
 
 branch: mathematical physics
 
 entry_module: LeanPool.SectorReadout.Imports
 
+license: Apache-2.0
+
 authors:
-  - Joseph Bolle
+  - Joe Bolle
 
 source:
-  title: Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests
+  title: SectorReadout
   authors:
-    - Joseph Bolle
-  url: https://doi.org/10.5281/zenodo.25661461
-  license: Apache-2.0
+    - Joe Bolle
+  github_repo: https://github.com/malahydeal/lean-pool
 
 status: verified
 
 provenance: mix
 
 provenance_evidence: >-
-  Joseph Bolle directed the research and selected the model. AI
-  assisted with the Lean formalization, audit, and LeanPool port.
+  Original authorship: Joe Bolle directed the research and
+  selected the model, with Kai AI assistance for the Lean
+  formalization, audit, and LeanPool port. The Zenodo record
+  10.5281/zenodo.25661461 (CC BY) is background only.
 
 main_declarations:
   - LeanPool.SectorReadout.triple_consistent_iff
@@ -102,19 +114,19 @@ main_results:
       Chain interface sum vanishes iff it vanishes for every channel profile: flatness is readout-invariant.
   - declaration: LeanPool.SectorReadout.coupled_energy_transport_sectorA
     informal: >-
-      With effective coupling kappa (1000/511)^2 and the well pulled back through the heavy-channel inverse, readout-coordinate coupled energy equals density-coordinate energy for every profile.
+      Heavy-sector coordinate energy transport: with effective coupling kappa (1000/511)^2 and the declared quadratic well pulled back through the heavy-channel inverse, heavy-sector coordinate coupled energy equals density-coordinate energy for every profile.
   - declaration: LeanPool.SectorReadout.constant_readout_profile_minimizes
     informal: >-
-      At fixed mean, nonnegative curvature and declared coupling, the constant heavy-mass profile minimizes transported coupled energy among readouts of fixed-mean profiles.
+      At fixed mean, when both curvature and declared coupling are nonnegative, the constant heavy-mass profile minimizes transported coupled energy among heavy-sector readouts of fixed-mean profiles.
   - declaration: LeanPool.SectorReadout.readout_phase_threshold_iff
     informal: >-
-      Two-site splitting lowers transported energy iff a + 2 kappa < 0, and the threshold kappa = -a/2 transports exactly to effective parameters; readout neither creates nor removes phase separation.
+      For a declared quadratic well, a nonzero two-site split (delta != 0) of the constant heavy-mass pair lowers transported energy iff a + 2 kappa < 0, and the threshold kappa = -a/2 transports exactly to effective heavy-sector parameters; heavy-sector readout neither creates nor removes phase separation.
   - declaration: LeanPool.SectorReadout.euler_lagrange_readout_transfer
     informal: >-
       An interior minimizer under adjacent mass transfer satisfies the Euler-Lagrange equation with effective curvature, scaled slope, and effective coupling.
   - declaration: LeanPool.SectorReadout.constant_readout_minimizes_of_supporting_line
     informal: >-
-      For a general well with a supporting line at the mean and nonnegative declared coupling, the constant heavy-mass profile minimizes transported energy at fixed mean.
+      For a general well with a supporting line at the mean and nonnegative declared coupling, the constant heavy-mass profile minimizes heavy-sector transported energy at fixed mean.
 
 tags:
   - mathematical-physics
