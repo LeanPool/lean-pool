@@ -1,0 +1,206 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Galaxy rotation mirage: two-shell relaxation and nonnegative excess"
+  description: >-
+    For positive gains with sum below two, the two-shell trajectory has nonnegative excess at
+    every step exactly when both initial and first-step excesses are nonnegative and the
+    limiting squared speed reaches both baryonic baselines. For gain sum at most one, the
+    plateau condition suffices from a nonnegative start. A plateau below either baseline
+    forces a negative excess at a finite step. The closed forms divide by the gain sum, and
+    the positive equal-gain case specializes PreparedStability. The flat squared-speed level
+    in Lean is a model target. Rubin, Ford and Thonnard found that most Sc rotation curves
+    were still rising at the last measured radius. In their sample, flat curves occurred only
+    in the largest galaxies.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: GalaxyRotationMirage original Lean formalization
+    authors: ["Joe Bolle", "Kai"]
+    id: https://github.com/malahydeal/lean-pool/tree/0063a33445eac8635179539699c4eb82c61f2c1a/LeanPool/GalaxyRotationMirage
+    type: software
+    relationship: adapts
+    license: Apache-2.0
+  - title: PreparedStability two-site relaxation
+    authors: ["Joe Bolle", "Kai"]
+    id: https://github.com/LeanPool/lean-pool/blob/067d2ce11f87e087cf9754e581bc92ba8c1f446f/LeanPool/PreparedStability/Dynamics.lean
+    type: software
+    relationship: adapts
+    license: Apache-2.0
+    location: Dynamics.lean, declarations relaxStep and relaxIter_sum.
+    note: The symmetric-gain squared speeds use this iterator.
+  - title: "Lean Pool two-shell trajectory admissibility classification"
+    authors: ["Vasily Ilin", "Codex"]
+    id: https://github.com/malahydeal/lean-pool/blob/91d7ced14825f34f74b68408b6f76f15b92e52b3/LeanPool/GalaxyRotationMirage/Admissibility.lean
+    type: formalization
+    relationship: other
+    license: Apache-2.0
+    note: >-
+      The extension proves finite violation below a baseline and the all-step nonnegativity
+      criteria for the stable and nonoscillatory gain ranges.
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "Rotational properties of 21 SC galaxies with a large range of luminosities and radii, from NGC 4605 /R = 4kpc/ to UGC 2885 /R = 122kpc/"
+    authors: ["Vera C. Rubin", "W. Kent Ford Jr.", "Norbert Thonnard"]
+    id: "https://doi.org/10.1086/158003"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Rubin, Ford and Thonnard found that most Sc rotation curves were still rising at the
+      last measured radius. In their sample, flat curves occurred only in the largest
+      galaxies. Sections IV and VIII. The Lean model uses a prescribed flat target.
+
+classification:
+  msc2020: ["85A05", "85A15"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Gravitational parameter, radii, gains, excesses,
+    level, tolerance, target, and lensing coupling are declared
+    inputs; no values are assigned and no data is invented. The
+    known relations used are squared circular speed equals enclosed
+    parameter over radius and squared period and angular speed
+    consequences, in declared dimensionless units. Whether a
+    physical density sector realizes this excess and evolution
+    remains open. Stable signed convergence and nonnegative trajectory
+    feasibility have separate statements. The declared lensing model
+    gives strict inequality with positive radius and excess and coupling
+    below one. Its discrimination theorem uses a nonnegative baryonic term
+    and coupling in [0, 1].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.GalaxyRotationMirage.baryonic_falloff_flatness_condition"
+      file: "LeanPool/GalaxyRotationMirage/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.apparent_mass_mirage_growth"
+      file: "LeanPool/GalaxyRotationMirage/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.flat_profile_attainment_family"
+      file: "LeanPool/GalaxyRotationMirage/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.sector_positivity_threshold"
+      file: "LeanPool/GalaxyRotationMirage/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.coupled_step_gap_budget_level"
+      file: "LeanPool/GalaxyRotationMirage/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.symmetric_budget_level_invariant"
+      file: "LeanPool/GalaxyRotationMirage/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.closed_form_evolution"
+      file: "LeanPool/GalaxyRotationMirage/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.flatness_attainment_tolerance"
+      file: "LeanPool/GalaxyRotationMirage/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.finite_arrival_obstruction"
+      file: "LeanPool/GalaxyRotationMirage/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.driven_level_attainment"
+      file: "LeanPool/GalaxyRotationMirage/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.gain_regimes"
+      file: "LeanPool/GalaxyRotationMirage/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.lensing_discrimination"
+      file: "LeanPool/GalaxyRotationMirage/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.real_mass_obstruction"
+      file: "LeanPool/GalaxyRotationMirage/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.falsification_kill_criteria"
+      file: "LeanPool/GalaxyRotationMirage/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.capstone_galaxy_rotation_mirage"
+      file: "LeanPool/GalaxyRotationMirage/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.negative_excess_of_limit_below"
+      file: "LeanPool/GalaxyRotationMirage/Admissibility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.stable_nonnegative_excess_iff"
+      file: "LeanPool/GalaxyRotationMirage/Admissibility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GalaxyRotationMirage.nonoscillatory_nonnegative_excess_iff"
+      file: "LeanPool/GalaxyRotationMirage/Admissibility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and original LeanPool port. Codex proved
+        the follow-up trajectory admissibility classification.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT,
+    rotation-curve record cited qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Squared speeds, squared
+    periods, and squared angular speeds keep every statement
+    exact rational with no square root. The sector excess,
+    coupled gain evolution, and lensing coupling are the
+    candidate model being tested, not established physics.
+    Two shells are the specified dynamics; the flat profile
+    attainment is also proved for an arbitrary shell family.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.GalaxyRotationMirage rather than a
+    namespace. Submission differs from Challenge only in
+    proof terms. Imports lists entry, core, and Submission,
+    excluding Challenge. Branch
+    malahydeal/galaxy-rotation-mirage.
