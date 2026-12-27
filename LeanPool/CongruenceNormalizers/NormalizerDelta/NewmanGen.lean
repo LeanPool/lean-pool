@@ -76,7 +76,7 @@ theorem NewmanData.factorization_n {N : ℕ} (D : NewmanData N Γ ε η) (hN : N
   have hn : nOf N η ≠ 0 := by rintro h0; rw [h0, zero_mul] at h; exact hN h.symm
   have := congrArg (fun m => m.factorization p) h
   rw [Nat.factorization_mul hn (by have := D.h_pos; positivity), Nat.factorization_pow] at this
-  simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul] at this
+  simp only [add_apply, smul_apply, smul_eq_mul] at this
   omega
 
 /-- The local matrix shape from primitivity and the necessary valuation bounds. -/
@@ -399,7 +399,7 @@ theorem newmanG {N : ℕ} [NeZero N] {g : SL(2, ℝ)} (D : NewmanData N Γ ε η
   have hN := NeZero.ne N
   have hgS : (g : Matrix (Fin 2) (Fin 2) ℝ) = κ • Smat (η) α β γ δ := by rw [hgm]; rfl
   have hdet : κ ^ 2 * ((α * δ - β * γ : ℤ) : ℝ) = 1 := by
-    have := g.2
+    have := g.property
     rw [hgS, det_smul, Fintype.card_fin, det_Smat hh] at this
     exact this
   have he : α * δ - β * γ ≠ 0 := by

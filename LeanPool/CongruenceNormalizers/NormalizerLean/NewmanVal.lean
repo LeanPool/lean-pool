@@ -150,7 +150,6 @@ theorem factorization_24 (p : ℕ) :
 
 theorem factorization_two (p : ℕ) : (2 : ℕ).factorization p = if p = 2 then 1 else 0 := by
   rw [Nat.prime_two.factorization, Finsupp.single_apply]
-  split_ifs <;> omega
 
 theorem factorization_hPart (N p : ℕ) :
     (hPart N).factorization p = if p = 2 then min 3 (N.factorization 2 / 2) else

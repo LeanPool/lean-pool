@@ -119,7 +119,7 @@ theorem inLe_of_mem_GammaDeltaR [NeZero N] {Y : SL(2, ℝ)} (hY : Y ∈ GammaDel
   · have hc : (N : ℤ) ∣ γ 1 0 :=
       (ZMod.intCast_zmod_eq_zero_iff_dvd _ N).1 (CongruenceSubgroup.Gamma0_mem.1 h0)
     have hdet : γ 0 0 * γ 1 1 - γ 0 1 * γ 1 0 = 1 := by
-      have := γ.2; rwa [det_fin_two] at this
+      have := γ.property; rwa [det_fin_two] at this
     set v : ℤ := ((u : ZMod N).val : ℤ)
     have hv : (N : ℤ) ∣ γ 1 1 - v := by
       rw [← ZMod.intCast_eq_intCast_iff_dvd_sub]
@@ -140,10 +140,10 @@ theorem factorization_hDelta [NeZero N] (p : ℕ) :
       min ((epsDelta N Δ).factorization p) (N.factorization p / 2) := by
   unfold hDelta
   rw [Nat.factorization_prod (fun q hq => pow_ne_zero _ (Nat.prime_of_mem_primeFactors hq).ne_zero),
-    Finset.sum_apply']
+    sum_apply]
   rw [Finset.sum_congr rfl (fun q hq => by
     rw [(Nat.prime_of_mem_primeFactors hq).factorization_pow, Finsupp.single_apply]),
-    Finset.sum_ite_eq']
+    Finset.sum_ite_eq]
   split_ifs with hp
   · rfl
   · have : N.factorization p = 0 := by
