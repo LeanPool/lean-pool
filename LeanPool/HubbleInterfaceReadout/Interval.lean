@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -38,7 +39,7 @@ predicted inside a convex combination of the two
 intervals, with no uncertainty amplification; a
 third readout beyond the far distance is predicted
 inside an extrapolated interval whose width strictly
-exceeds the far readout width. In both cases a
+exceeds the far readout width when either input interval has positive width. In both cases a
 third interval is feasible exactly when it overlaps
 the predicted interval, so disjointness falsifies
 the candidate with errors included, no refit.
@@ -46,7 +47,7 @@ Finally the offset uncertainty strictly shrinks as
 the second distance moves farther out, is amplified
 by an exact factor at the midpoint distance, and is
 unbounded as the second distance approaches the
-first: close readouts cannot identify the offset.
+first when the input intervals have positive total width.
 
 Greg D. Partin's C19 foundation is credited
 distinctly in the card and formalization; Partin is
