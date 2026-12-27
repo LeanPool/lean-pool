@@ -298,6 +298,18 @@ theorem sector_ordered_of_lab {x : Rat} (hx : 1 ≤ x) :
   simp [sectorGap] at h
   grind
 
+private theorem mul_self_eq_mul_self_rat_iff {x y : Rat} :
+    x * x = y * y ↔ x = y ∨ x = -y := by
+  constructor
+  · intro h
+    have factor : (x - y) * (x + y) = 0 := by grind
+    rcases Rat.mul_eq_zero.mp factor with h | h
+    · left; grind
+    · right; grind
+  · rintro (rfl | h)
+    · rfl
+    · grind
+
 /-- Product ambiguity, exact: equal sector products at densities
 `x, y` force `x = y` or `x + y = -20`. The product channel alone
 cannot distinguish a density from its reflection about `-10`;
@@ -305,18 +317,18 @@ every other channel here can. -/
 theorem sectorProduct_eq_iff {x y : Rat} :
     sectorProduct x = sectorProduct y
       ↔ x = y ∨ x + y = -20 := by
-  rw [sectorProduct_formula, sectorProduct_formula]
+  have squares : sectorProduct x = sectorProduct y ↔ (x + 10) * (x + 10) =
+      (y + 10) * (y + 10) := by
+    rw [sectorProduct_formula, sectorProduct_formula]
+    constructor <;> intro h <;> grind
+  rw [squares, mul_self_eq_mul_self_rat_iff]
   constructor
-  · intro h
-    have hfact :
-        (x - y) * ((511 / 200000000000) * (x + y)
-          + 511 / 10000000000) = 0 := by grind
-    rcases Rat.mul_eq_zero.mp hfact with h1 | h1
+  · rintro (h | h)
     · left; grind
     · right; grind
   · rintro (rfl | h)
-    · rfl
-    · grind
+    · left; rfl
+    · right; grind
 
 /-- On nonnegative densities the product ambiguity disappears:
 the reflection of a nonnegative density is nonpositive, so equal
@@ -345,10 +357,7 @@ theorem sum_product_unordered_unique {a b a' b' : Rat}
     (a = a' ∧ b = b') ∨ (a = b' ∧ b = a') := by
   have hdisc : (a - b) * (a - b) = (a' - b') * (a' - b') := by
     rw [readout_discriminant, readout_discriminant, hs, hp]
-  have hfact :
-      ((a - b) - (a' - b')) * ((a - b) + (a' - b')) = 0 := by
-    grind
-  rcases Rat.mul_eq_zero.mp hfact with h1 | h1
+  rcases mul_self_eq_mul_self_rat_iff.mp hdisc with h | h
   · left; constructor <;> grind
   · right; constructor <;> grind
 
@@ -361,25 +370,20 @@ theorem sum_product_ordered_unique {a b a' b' : Rat}
   · exact h
   · constructor <;> grind
 
-/-- Sector sum and product at one density determine that density
-among nonnegative densities, via the ordered pair: the heavy
-mass is the larger root whenever `x ≥ 1`. -/
+/-- The sector sum determines density without any sign restriction. -/
 theorem sector_sum_product_determine {x y : Rat}
-    (_hx : 1 ≤ x) (_hy : 1 ≤ y)
     (hs : sectorSum x = sectorSum y) : x = y :=
   sectorSum_eq_iff.mp hs
 
 /-! ## Ratio readout: light/heavy share falls as density rises -/
 
-/-- Cross-multiplied ratio monotonicity: for `0 < x < y`, the
+/-- Cross-multiplied ratio monotonicity: for `x < y`, the
 light share of the heavy mass is strictly smaller at `y` than at
 `x`. Stated without division so it is exact rational algebra. -/
 theorem light_share_decreasing {x y : Rat}
-    (hx : 0 < x) (hxy : x < y) :
+    (hxy : x < y) :
     sectorB y * sectorA x < sectorB x * sectorA y := by
   simp [sectorA, sectorB]
-  have h1 : (0 : Rat) < y - x := by grind
-  have h2 := Rat.mul_pos hx h1
   grind
 
 /-- At lab density and above, the light mass is below one

@@ -8,7 +8,8 @@ project:
     Exact rational formalization of overdetermined sector readout
     consistency, interval precision, chain readout scaling, and
     coupled-energy transport into heavy-sector coordinates for a
-    declared density-coupled model.
+    declared density-coupled model, with a sharp stability criterion
+    uniform over finite open quadratic chain lengths.
   authors: ["Joe Bolle"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -19,11 +20,64 @@ sources:
     id: "https://doi.org/10.5281/zenodo.25661461"
     type: "paper"
     relationship: "background"
+    license: "CC-BY-4.0"
     note: >-
       CC BY 4.0. The record supplies model background. The Lean
       formalization is original work by Joe Bolle with Kai AI
       assistance, Apache-2.0, at
       https://github.com/malahydeal/lean-pool/tree/b4beb915159838d370f4de680dbc3b8afe5e19df/LeanPool/SectorReadout.
+  - title: "Density-dependent sector masses on Greg Partin's lattice"
+    authors: ["Joe Bolle"]
+    id: "https://github.com/malahydeal/density-sectors-lean/blob/9d249ce40c7a9dff9522faa4c55b55b9d861e113/DensitySectors.lean"
+    type: "formalization"
+    relationship: "background"
+    license: "MIT"
+    note: >-
+      The earlier real-valued development supplies both mass formulas
+      and the heavy-channel calibration at unit density.
+  - title: "DensityGradient mass laws and gradient transport"
+    id: "https://github.com/LeanPool/lean-pool/blob/f36359a0c3dce9dc86865888941f15a73c7ca845/LeanPool/DensityGradient/Action.lean"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      The rational mass laws, their gradients, and the C19 stiffness
+      model precede the three-channel consistency result.
+  - title: "DensityGradient interval and ordered-pair readout"
+    id: "https://github.com/LeanPool/lean-pool/blob/f36359a0c3dce9dc86865888941f15a73c7ca845/LeanPool/DensityGradient/Critical.lean"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      The earlier development supplies stiffness inversion, forward
+      interval bounds, and the ordered sum/product readout proof.
+      SectorReadout keeps both branches of its squared-gap argument.
+  - title: "PreparedStability fixed-mean chain minimization"
+    id: "https://github.com/LeanPool/lean-pool/blob/bafd5a26f5b79249ebfd70e43f922cbaf6a78892/LeanPool/PreparedStability/Chain.lean"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      PreparedStability sums a supporting line at the mean for a
+      compensated well. SectorReadout treats arbitrary wells and
+      transports the conclusion to heavy-mass coordinates.
+  - title: "PreparedStability two-site Hessian threshold"
+    id: "https://github.com/LeanPool/lean-pool/blob/bafd5a26f5b79249ebfd70e43f922cbaf6a78892/LeanPool/PreparedStability/Hessian.lean"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      The earlier two-site Hessian calculation gives the same
+      density-coordinate threshold for an antisymmetric perturbation.
+      The same file's sumDiffSq_le_four_sumSq and
+      chainQ_ge_gershgorin_of_kappa_nonpos give the four-times bound
+      behind sufficiency. This development also proves necessity
+      under the fixed-mean constraint uniformly over chain lengths.
+  - title: "Mathlib algebra, polynomial roots, and interval preimages"
+    id: "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      Equal-square factorization and monic-polynomial root recovery
+      are the general counterparts of the product and pair readouts.
+      Order embeddings and positive scalar cancellation give the
+      corresponding general interval and precision laws.
 
 classification:
   msc2020: ["81Q05", "35P25"]
@@ -33,16 +87,21 @@ status:
     Main results are exactly the card main_declarations. The 0.511
     calibration, mass forms, stiffness form, and kappa coupling
     are declared, not derived; no measured tie and no derivation
-    from a C19 action is claimed. No DensityGradient main is
-    restated. Energy transport is in heavy-sector coordinates;
-    fixed-mean minimization requires both nonnegative curvature
+    from a C19 action is claimed. Energy transport is in heavy-sector coordinates;
+    both existing minimizers compare profiles at fixed length and mean.
+    The quadratic minimizer requires both nonnegative curvature
     and nonnegative coupling (supporting-line version:
     nonnegative coupling); the phase threshold is for a nonzero
-    two-site split of a declared quadratic well.
+    two-site split of a declared quadratic well. Stationarity compares
+    all rational transfers along the last link of a three-site chain.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
+    - declaration: "LeanPool.SectorReadout.constant_readout_minimizes_all_lengths_iff"
+      file: "LeanPool/SectorReadout/ChainStability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.SectorReadout.triple_consistent_iff"
       file: "LeanPool/SectorReadout/Inversion.lean"
       sorry_count: 0

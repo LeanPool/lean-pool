@@ -7,6 +7,7 @@ Authors: Joe Bolle
 module
 
 public import LeanPool.SectorReadout.Basic
+public import LeanPool.SectorReadout.ChainStability
 public import LeanPool.SectorReadout.CoupledReadout
 public import LeanPool.SectorReadout.Fields
 public import LeanPool.SectorReadout.Intervals
@@ -18,7 +19,8 @@ public import LeanPool.SectorReadout.Inversion
 Source: url:https://github.com/malahydeal/lean-pool/tree/b4beb915159838d370f4de680dbc3b8afe5e19df/LeanPool/SectorReadout
 Authors: Joe Bolle
 Status: verified
-Main declarations: `LeanPool.SectorReadout.triple_consistent_iff`,
+Main declarations: `LeanPool.SectorReadout.constant_readout_minimizes_all_lengths_iff`,
+  `LeanPool.SectorReadout.triple_consistent_iff`,
   `LeanPool.SectorReadout.any_channel_determines_triple`,
   `LeanPool.SectorReadout.sectorProduct_eq_iff`,
   `LeanPool.SectorReadout.sum_product_unordered_unique`, `LeanPool.SectorReadout.sectorGap_pos_iff`,

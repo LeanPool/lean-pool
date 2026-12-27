@@ -25,11 +25,10 @@ energy, profile by profile. Constant-profile minimizers,
 strictness, uniqueness, Euler-Lagrange transfer conditions, and
 the splitting threshold therefore transport with explicit
 effective curvature and coupling, and their signs are unchanged.
-This is not a restatement of a density-coordinate decomposition
-main: the headlines are the transport identities and the
-readout-coordinate minimizer/threshold statements. The main
-transport, minimizer, and threshold results are in heavy-sector
-coordinates: at fixed mean the constant heavy-mass profile
+PreparedStability's compensated-well minimization and two-site
+Hessian threshold are antecedents. Here the local energy
+transport works with any well, and the resulting statements
+are in heavy-sector coordinates. At fixed length and mean the constant heavy-mass profile
 minimizes when both curvature and coupling are nonnegative, and
 the threshold statement concerns a nonzero two-site split of a
 declared quadratic well. Background only: Joe Bolle,
@@ -130,32 +129,33 @@ theorem wellK_eq_quadWell (a b c k : Rat) :
 
 /-! ## Energy transport: readout energy equals density energy -/
 
-theorem profileLocal_map_sectorA (f : Rat → Rat)
-    (ys : List Rat) :
-    profileLocal (fun m => f (invA m)) (ys.map sectorA)
-      = profileLocal f ys := by
+/-- Transport a local functional along an invertible readout. -/
+theorem profileLocal_map_leftInverse {channel inverse : Rat → Rat}
+    (hinv : ∀ x, inverse (channel x) = x) (f : Rat → Rat) (ys : List Rat) :
+    profileLocal (fun z => f (inverse z)) (ys.map channel) = profileLocal f ys := by
   induction ys with
-  | nil => simp [profileLocal]
-  | cons y ys ih =>
-    simp [List.map_cons, profileLocal_cons, ih, invA_sectorA]
+  | nil => rfl
+  | cons y ys ih => simp only [List.map_cons, profileLocal_cons, hinv, ih]
 
-theorem profileLocal_map_sectorB (f : Rat → Rat)
-    (ys : List Rat) :
-    profileLocal (fun m => f (invB m)) (ys.map sectorB)
-      = profileLocal f ys := by
-  induction ys with
-  | nil => simp [profileLocal]
-  | cons y ys ih =>
-    simp [List.map_cons, profileLocal_cons, ih, invB_sectorB]
+theorem profileLocal_map_sectorA (f : Rat → Rat) (ys : List Rat) :
+    profileLocal (fun m => f (invA m)) (ys.map sectorA) = profileLocal f ys :=
+  profileLocal_map_leftInverse invA_sectorA f ys
 
-theorem profileLocal_map_stiffness (f : Rat → Rat)
+theorem profileLocal_map_sectorB (f : Rat → Rat) (ys : List Rat) :
+    profileLocal (fun m => f (invB m)) (ys.map sectorB) = profileLocal f ys :=
+  profileLocal_map_leftInverse invB_sectorB f ys
+
+theorem profileLocal_map_stiffness (f : Rat → Rat) (ys : List Rat) :
+    profileLocal (fun k => f (invK k)) (ys.map stiffness) = profileLocal f ys :=
+  profileLocal_map_leftInverse invK_stiffness f ys
+
+/-- Energy transports through the heavy channel for any density-coordinate well. -/
+theorem coupled_energy_transport_well_sectorA (f : Rat → Rat) (kappa : Rat)
     (ys : List Rat) :
-    profileLocal (fun k => f (invK k)) (ys.map stiffness)
-      = profileLocal f ys := by
-  induction ys with
-  | nil => simp [profileLocal]
-  | cons y ys ih =>
-    simp [List.map_cons, profileLocal_cons, ih, invK_stiffness]
+    profileEnergy (fun m => f (invA m)) (kappaA kappa) (ys.map sectorA)
+      = profileEnergy f kappa ys := by
+  simp [profileEnergy, profileLocal_map_sectorA, profileCoupling_map_sectorA, kappaA]
+  grind
 
 /-- **Energy transport, heavy channel.** With effective coupling
 `kappaA kappa`, the coupled energy of the heavy-mass profile
@@ -166,13 +166,8 @@ theorem coupled_energy_transport_sectorA
     (a b c kappa : Rat) (ys : List Rat) :
     profileEnergy (wellA a b c) (kappaA kappa)
         (ys.map sectorA)
-      = profileEnergy (quadWell a b c) kappa ys := by
-  have hlocal : profileLocal (wellA a b c) (ys.map sectorA)
-      = profileLocal (quadWell a b c) ys :=
-    profileLocal_map_sectorA (quadWell a b c) ys
-  simp [profileEnergy, hlocal, profileCoupling_map_sectorA,
-    kappaA]
-  grind
+      = profileEnergy (quadWell a b c) kappa ys :=
+  coupled_energy_transport_well_sectorA (quadWell a b c) kappa ys
 
 theorem coupled_energy_transport_sectorB
     (a b c kappa : Rat) (ys : List Rat) :
@@ -263,12 +258,14 @@ theorem coupled_decomposition_density {a b c kappa m : Rat}
 
 theorem map_sectorA_replicate (n : Nat) (m : Rat) :
     (List.replicate n m).map sectorA
-      = List.replicate n (sectorA m) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [List.replicate_succ, List.map_cons, ih,
-      List.replicate_succ]
+      = List.replicate n (sectorA m) :=
+  List.map_replicate
+
+/-- A constant chain has no interface energy. -/
+theorem profileEnergy_replicate (f : Rat → Rat) (kappa : Rat) (n : Nat) (m : Rat) :
+    profileEnergy f kappa (List.replicate n m) = n * f m := by
+  simp only [profileEnergy, profileLocal_replicate, profileCoupling_replicate]
+  grind
 
 /-! ## Constant readout profile minimizes at fixed total mass -/
 
@@ -291,13 +288,7 @@ theorem constant_readout_profile_minimizes
     coupled_energy_transport_sectorA,
     coupled_energy_transport_sectorA,
     coupled_decomposition_density hlen htot]
-  have hconst : profileEnergy (quadWell a b c) kappa
-        (List.replicate n m)
-      = n * quadWell a b c m := by
-    simp only [profileEnergy, profileLocal_replicate,
-      profileCoupling_replicate]
-    grind
-  rw [hconst]
+  rw [profileEnergy_replicate]
   have hf := profileFluctSq_nonneg m ys
   have hc := profileCoupling_nonneg ys
   have h1 : 0 ≤ (a / 2) * profileFluctSq m ys :=
@@ -323,13 +314,7 @@ theorem constant_readout_profile_strictly_minimizes
     coupled_energy_transport_sectorA,
     coupled_energy_transport_sectorA,
     coupled_decomposition_density hlen htot]
-  have hconst : profileEnergy (quadWell a b c) kappa
-        (List.replicate n m)
-      = n * quadWell a b c m := by
-    simp only [profileEnergy, profileLocal_replicate,
-      profileCoupling_replicate]
-    grind
-  rw [hconst]
+  rw [profileEnergy_replicate]
   have hf := profileFluctSq_nonneg m ys
   have hc := profileCoupling_nonneg ys
   have hcpos : 0 < profileCoupling ys := by grind
@@ -384,13 +369,7 @@ theorem readout_minimizer_unique_of_pos_curvature
     coupled_energy_transport_sectorA,
     coupled_energy_transport_sectorA,
     coupled_decomposition_density hlen htot] at heq
-  have hconst : profileEnergy (quadWell a b c) kappa
-        (List.replicate n m)
-      = n * quadWell a b c m := by
-    simp only [profileEnergy, profileLocal_replicate,
-      profileCoupling_replicate]
-    grind
-  rw [hconst] at heq
+  rw [profileEnergy_replicate] at heq
   have hf := profileFluctSq_nonneg m ys
   have hc := profileCoupling_nonneg ys
   have hfluct : profileFluctSq m ys = 0 := by
@@ -491,31 +470,22 @@ theorem readout_phase_threshold_iff
 
 theorem first_variation_eq_zero {L Q : Rat}
     (h : ∀ eps : Rat, 0 ≤ eps * L + eps ^ 2 * Q) : L = 0 := by
-  apply Classical.byContradiction; intro hL
-  by_cases hQ : Q + 1 = 0
-  · have hpos := h (-L / (Q + 2))
-    have heq : (-L / (Q + 2)) * L + (-L / (Q + 2)) ^ 2 * Q
-        = -(2 * (L * L)) / ((Q + 2) * (Q + 2)) := by grind
-    rw [heq] at hpos
-    have hnum : 0 < 2 * (L * L) := by
-      have hsq := sq_pos_rat hL; grind
-    have hmul := Rat.mul_nonneg hpos (show (0 : Rat)
-      ≤ (Q + 2) * (Q + 2) by
-        have := sq_nonneg_rat (Q + 2); grind)
-    have heq2 : (-(2 * (L * L)) / ((Q + 2) * (Q + 2)))
-        * ((Q + 2) * (Q + 2)) = -(2 * (L * L)) := by grind
-    rw [heq2] at hmul; grind
-  · have hpos := h (-L / (Q + 1))
-    have heq : (-L / (Q + 1)) * L + (-L / (Q + 1)) ^ 2 * Q
-        = -(L * L) / ((Q + 1) * (Q + 1)) := by grind
-    rw [heq] at hpos
-    have hnum : 0 < L * L := sq_pos_rat hL
-    have hmul := Rat.mul_nonneg hpos (show (0 : Rat)
-      ≤ (Q + 1) * (Q + 1) by
-        have := sq_nonneg_rat (Q + 1); grind)
-    have heq2 : (-(L * L) / ((Q + 1) * (Q + 1)))
-        * ((Q + 1) * (Q + 1)) = -(L * L) := by grind
-    rw [heq2] at hmul; grind
+  have hp := h 1
+  have hm := h (-1)
+  have hQ : 0 ≤ Q := by grind
+  have hden : Q + 1 ≠ 0 := by grind
+  have hpos := h (-L / (Q + 1))
+  have heq : (-L / (Q + 1)) * L + (-L / (Q + 1)) ^ 2 * Q
+      = -(L * L) / ((Q + 1) * (Q + 1)) := by grind
+  rw [heq] at hpos
+  have hmul := Rat.mul_nonneg hpos (sq_nonneg_rat (Q + 1))
+  have heq2 : (-(L * L) / ((Q + 1) * (Q + 1)))
+      * ((Q + 1) * (Q + 1)) = -(L * L) := by grind
+  rw [heq2] at hmul
+  apply Classical.byContradiction
+  intro hn
+  have := sq_pos_rat hn
+  grind
 
 theorem three_site_transfer_energy {a b c kappa u y v eps : Rat} :
     profileEnergy (quadWell a b c) kappa [u, y + eps, v - eps]
@@ -527,10 +497,9 @@ theorem three_site_transfer_energy {a b c kappa u y v eps : Rat} :
     quadWell, quadWellDeriv]
   grind
 
-/-- Euler-Lagrange condition transported to heavy-mass
-coordinates: an interior minimizer under adjacent transfer of
-mass `eps` satisfies the stationarity equation with effective
-curvature, scaled slope, and effective coupling. -/
+/-- Stationarity in a three-site quadratic chain in heavy coordinates.
+When the first site is fixed, energy comparison under every rational
+transfer between the last two sites gives the stated equation. -/
 theorem euler_lagrange_readout_transfer
     {a b c kappa u y v : Rat}
     (hmin : ∀ eps : Rat,
@@ -654,24 +623,12 @@ theorem constant_readout_minimizes_of_supporting_line
         (List.replicate n (sectorA m))
       ≤ profileEnergy (fun t => f (invA t)) (kappaA kappa)
           (ys.map sectorA) := by
-  have htrans : ∀ zs : List Rat,
-      profileEnergy (fun t => f (invA t)) (kappaA kappa)
-          (zs.map sectorA)
-        = profileEnergy f kappa zs := by
-    intro zs
-    simp [profileEnergy, profileLocal_map_sectorA,
-      profileCoupling_map_sectorA, kappaA]
-    grind
-  rw [← map_sectorA_replicate, htrans, htrans]
+  rw [← map_sectorA_replicate, coupled_energy_transport_well_sectorA,
+    coupled_energy_transport_well_sectorA]
   have hlocal := profileLocal_ge_of_supporting_line
     hsup hlen htot
   have hc := profileCoupling_nonneg ys
-  have hconst : profileEnergy f kappa (List.replicate n m)
-      = n * f m := by
-    simp only [profileEnergy, profileLocal_replicate,
-      profileCoupling_replicate]
-    grind
-  rw [hconst]
+  rw [profileEnergy_replicate]
   simp [profileEnergy]
   have h2 : 0 ≤ (kappa / 2) * profileCoupling ys :=
     Rat.mul_nonneg (by grind) hc

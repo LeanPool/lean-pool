@@ -156,15 +156,13 @@ theorem varying_profile_all_channels {rho : Field} {i j : Nat}
 
 /-! ## Finite chain profiles -/
 
-/-- Total of a finite profile. -/
-@[expose] def profileTotal : List Rat → Rat
-  | [] => 0
-  | y :: ys => y + profileTotal ys
-
 /-- Sum of a local function over a profile. -/
 @[expose] def profileLocal (f : Rat → Rat) : List Rat → Rat
   | [] => 0
   | y :: ys => f y + profileLocal f ys
+
+/-- Total of a finite profile. -/
+@[expose] def profileTotal : List Rat → Rat := profileLocal id
 
 /-- Interface sum of squared adjacent differences. -/
 @[expose] def profileCoupling : List Rat → Rat
@@ -173,14 +171,11 @@ theorem varying_profile_all_channels {rho : Field} {i j : Nat}
   | a :: b :: ys => (b - a) ^ 2 + profileCoupling (b :: ys)
 
 /-- Fluctuation sum of squared deviations from a center `m`. -/
-@[expose] def profileFluctSq (m : Rat) : List Rat → Rat
-  | [] => 0
-  | y :: ys => (y - m) ^ 2 + profileFluctSq m ys
+@[expose] def profileFluctSq (m : Rat) : List Rat → Rat :=
+  profileLocal fun y => (y - m) ^ 2
 
 /-- Sum of squared site values. -/
-@[expose] def profileSq : List Rat → Rat
-  | [] => 0
-  | y :: ys => y ^ 2 + profileSq ys
+@[expose] def profileSq : List Rat → Rat := profileLocal fun y => y ^ 2
 
 /-- Every adjacent pair carries equal values. -/
 @[expose] def AdjacentEqual : List Rat → Prop
@@ -189,11 +184,11 @@ theorem varying_profile_all_channels {rho : Field} {i j : Nat}
   | a :: b :: ys => a = b ∧ AdjacentEqual (b :: ys)
 
 theorem profileTotal_nil : profileTotal [] = 0 := by
-  simp [profileTotal]
+  simp [profileTotal, profileLocal]
 
 theorem profileTotal_cons (y : Rat) (ys : List Rat) :
     profileTotal (y :: ys) = y + profileTotal ys := by
-  simp [profileTotal]
+  simp [profileTotal, profileLocal]
 
 theorem profileLocal_nil (f : Rat → Rat) :
     profileLocal f [] = 0 := by
@@ -218,19 +213,19 @@ theorem profileCoupling_cons_cons (a b : Rat) (ys : List Rat) :
 
 theorem profileFluctSq_nil (m : Rat) :
     profileFluctSq m [] = 0 := by
-  simp [profileFluctSq]
+  simp [profileFluctSq, profileLocal]
 
 theorem profileFluctSq_cons (m y : Rat) (ys : List Rat) :
     profileFluctSq m (y :: ys)
       = (y - m) ^ 2 + profileFluctSq m ys := by
-  simp [profileFluctSq]
+  simp [profileFluctSq, profileLocal]
 
 theorem profileSq_nil : profileSq [] = 0 := by
-  simp [profileSq]
+  simp [profileSq, profileLocal]
 
 theorem profileSq_cons (y : Rat) (ys : List Rat) :
     profileSq (y :: ys) = y ^ 2 + profileSq ys := by
-  simp [profileSq]
+  simp [profileSq, profileLocal]
 
 theorem profileCoupling_nonneg (ys : List Rat) :
     0 ≤ profileCoupling ys := by
@@ -247,7 +242,7 @@ theorem profileCoupling_nonneg (ys : List Rat) :
 theorem profileFluctSq_nonneg (m : Rat) (ys : List Rat) :
     0 ≤ profileFluctSq m ys := by
   induction ys with
-  | nil => simp [profileFluctSq]
+  | nil => simp [profileFluctSq, profileLocal]
   | cons y ys ih =>
     rw [profileFluctSq_cons]
     have h : 0 ≤ (y - m) ^ 2 := by
@@ -282,15 +277,6 @@ theorem profileCoupling_eq_zero_iff (ys : List Rat) :
       have hsq : (b - a) ^ 2 = 0 := by grind
       rw [hsq, ih.mpr h.2]; grind
 
-theorem profileTotal_replicate (n : Nat) (m : Rat) :
-    profileTotal (List.replicate n m) = n * m := by
-  induction n with
-  | zero => simp [profileTotal]
-  | succ n ih =>
-    rw [List.replicate_succ, profileTotal_cons, ih]
-    have hn : ((n + 1 : Nat) : Rat) = n + 1 := by grind
-    rw [hn]; grind
-
 theorem profileLocal_replicate (f : Rat → Rat) (n : Nat)
     (m : Rat) :
     profileLocal f (List.replicate n m) = n * f m := by
@@ -300,6 +286,10 @@ theorem profileLocal_replicate (f : Rat → Rat) (n : Nat)
     rw [List.replicate_succ, profileLocal_cons, ih]
     have hn : ((n + 1 : Nat) : Rat) = n + 1 := by grind
     rw [hn]; grind
+
+theorem profileTotal_replicate (n : Nat) (m : Rat) :
+    profileTotal (List.replicate n m) = n * m :=
+  profileLocal_replicate id n m
 
 theorem profileCoupling_replicate (n : Nat) (m : Rat) :
     profileCoupling (List.replicate n m) = 0 := by
@@ -316,7 +306,7 @@ theorem profileCoupling_replicate (n : Nat) (m : Rat) :
 theorem profileFluctSq_replicate (n : Nat) (m : Rat) :
     profileFluctSq m (List.replicate n m) = 0 := by
   induction n with
-  | zero => simp [profileFluctSq]
+  | zero => simp [profileFluctSq, profileLocal]
   | succ n ih =>
     rw [List.replicate_succ, profileFluctSq_cons, ih]
     grind
@@ -327,7 +317,7 @@ theorem profileTotal_map_sectorA (ys : List Rat) :
     profileTotal (ys.map sectorA)
       = (511 / 1000) * profileTotal ys := by
   induction ys with
-  | nil => simp [profileTotal]
+  | nil => simp [profileTotal, profileLocal]
   | cons y ys ih =>
     simp [List.map_cons, profileTotal_cons, ih, sectorA]
     grind
@@ -336,7 +326,7 @@ theorem profileTotal_map_stiffness (ys : List Rat) :
     profileTotal (ys.map stiffness)
       = (12 / 361) * profileTotal ys := by
   induction ys with
-  | nil => simp [profileTotal]
+  | nil => simp [profileTotal, profileLocal]
   | cons y ys ih =>
     simp [List.map_cons, profileTotal_cons, ih, stiffness]
     grind
@@ -374,96 +364,55 @@ theorem profileTotal_eq_of_map_stiffness_eq {ys zs : List Rat}
 
 /-! ## Chain readout scaling: fluctuation and interface sums -/
 
+/-- An affine channel scales the squared fluctuations by its squared slope. -/
+theorem profileFluctSq_map_of_sub {f : Rat → Rat} {slope : Rat}
+    (h : ∀ x y, f x - f y = slope * (x - y)) (m : Rat) (ys : List Rat) :
+    profileFluctSq (f m) (ys.map f) = slope ^ 2 * profileFluctSq m ys := by
+  induction ys with
+  | nil => simp [profileFluctSq, profileLocal]
+  | cons y ys ih =>
+    simp only [List.map_cons, profileFluctSq_cons, h, ih]
+    grind
+
 theorem profileFluctSq_map_sectorA (m : Rat) (ys : List Rat) :
     profileFluctSq (sectorA m) (ys.map sectorA)
-      = (511 / 1000) ^ 2 * profileFluctSq m ys := by
-  induction ys with
-  | nil => simp [profileFluctSq]
-  | cons y ys ih =>
-    have e1 : profileFluctSq (sectorA m) ((y :: ys).map sectorA)
-        = (sectorA y - sectorA m) ^ 2
-          + profileFluctSq (sectorA m) (ys.map sectorA) := by
-      simp [List.map_cons, profileFluctSq_cons]
-    rw [e1, profileFluctSq_cons, ih]
-    simp [sectorA]
-    grind
+      = (511 / 1000) ^ 2 * profileFluctSq m ys :=
+  profileFluctSq_map_of_sub sectorA_sub m ys
 
 theorem profileFluctSq_map_sectorB (m : Rat) (ys : List Rat) :
     profileFluctSq (sectorB m) (ys.map sectorB)
-      = (1 / 200000000) ^ 2 * profileFluctSq m ys := by
-  induction ys with
-  | nil => simp [profileFluctSq]
-  | cons y ys ih =>
-    have e1 : profileFluctSq (sectorB m) ((y :: ys).map sectorB)
-        = (sectorB y - sectorB m) ^ 2
-          + profileFluctSq (sectorB m) (ys.map sectorB) := by
-      simp [List.map_cons, profileFluctSq_cons]
-    rw [e1, profileFluctSq_cons, ih]
-    simp [sectorB]
-    grind
+      = (1 / 200000000) ^ 2 * profileFluctSq m ys :=
+  profileFluctSq_map_of_sub sectorB_sub m ys
 
-theorem profileFluctSq_map_stiffness (m : Rat)
-    (ys : List Rat) :
+theorem profileFluctSq_map_stiffness (m : Rat) (ys : List Rat) :
     profileFluctSq (stiffness m) (ys.map stiffness)
-      = (12 / 361) ^ 2 * profileFluctSq m ys := by
-  induction ys with
-  | nil => simp [profileFluctSq]
-  | cons y ys ih =>
-    have e1 : profileFluctSq (stiffness m) ((y :: ys).map stiffness)
-        = (stiffness y - stiffness m) ^ 2
-          + profileFluctSq (stiffness m) (ys.map stiffness) := by
-      simp [List.map_cons, profileFluctSq_cons]
-    rw [e1, profileFluctSq_cons, ih]
-    simp [stiffness]
+      = (12 / 361) ^ 2 * profileFluctSq m ys :=
+  profileFluctSq_map_of_sub stiffness_sub m ys
+
+/-- The same squared slope scales each squared adjacent difference. -/
+theorem profileCoupling_map_of_sub {f : Rat → Rat} {slope : Rat}
+    (h : ∀ x y, f x - f y = slope * (x - y)) (ys : List Rat) :
+    profileCoupling (ys.map f) = slope ^ 2 * profileCoupling ys := by
+  match ys with
+  | [] => simp [profileCoupling]
+  | [_] => simp [profileCoupling]
+  | a :: b :: ys =>
+    have ih := profileCoupling_map_of_sub h (b :: ys)
+    simp only [List.map_cons, profileCoupling_cons_cons, h] at ih ⊢
+    rw [ih]
     grind
 
 theorem profileCoupling_map_sectorA (ys : List Rat) :
-    profileCoupling (ys.map sectorA)
-      = (511 / 1000) ^ 2 * profileCoupling ys := by
-  match ys with
-  | [] => simp [profileCoupling]
-  | [_] => simp [profileCoupling]
-  | a :: b :: ys =>
-    have ih := profileCoupling_map_sectorA (b :: ys)
-    have e1 : profileCoupling ((a :: b :: ys).map sectorA)
-        = (sectorA b - sectorA a) ^ 2
-          + profileCoupling ((b :: ys).map sectorA) := by
-      simp [List.map_cons, profileCoupling_cons_cons]
-    rw [e1, profileCoupling_cons_cons, ih]
-    simp [sectorA]
-    grind
+    profileCoupling (ys.map sectorA) = (511 / 1000) ^ 2 * profileCoupling ys :=
+  profileCoupling_map_of_sub sectorA_sub ys
 
 theorem profileCoupling_map_sectorB (ys : List Rat) :
-    profileCoupling (ys.map sectorB)
-      = (1 / 200000000) ^ 2 * profileCoupling ys := by
-  match ys with
-  | [] => simp [profileCoupling]
-  | [_] => simp [profileCoupling]
-  | a :: b :: ys =>
-    have ih := profileCoupling_map_sectorB (b :: ys)
-    have e1 : profileCoupling ((a :: b :: ys).map sectorB)
-        = (sectorB b - sectorB a) ^ 2
-          + profileCoupling ((b :: ys).map sectorB) := by
-      simp [List.map_cons, profileCoupling_cons_cons]
-    rw [e1, profileCoupling_cons_cons, ih]
-    simp [sectorB]
-    grind
+    profileCoupling (ys.map sectorB) = (1 / 200000000) ^ 2 * profileCoupling ys :=
+  profileCoupling_map_of_sub sectorB_sub ys
 
 theorem profileCoupling_map_stiffness (ys : List Rat) :
-    profileCoupling (ys.map stiffness)
-      = (12 / 361) ^ 2 * profileCoupling ys := by
-  match ys with
-  | [] => simp [profileCoupling]
-  | [_] => simp [profileCoupling]
-  | a :: b :: ys =>
-    have ih := profileCoupling_map_stiffness (b :: ys)
-    have e1 : profileCoupling ((a :: b :: ys).map stiffness)
-        = (stiffness b - stiffness a) ^ 2
-          + profileCoupling ((b :: ys).map stiffness) := by
-      simp [List.map_cons, profileCoupling_cons_cons]
-    rw [e1, profileCoupling_cons_cons, ih]
-    simp [stiffness]
-    grind
+    profileCoupling (ys.map stiffness) = (12 / 361) ^ 2 * profileCoupling ys :=
+  profileCoupling_map_of_sub stiffness_sub ys
 
 /-- Flatness is readout-invariant on chains: interface sum of
 a channel profile vanishes if and only if the density profile

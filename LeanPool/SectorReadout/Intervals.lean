@@ -47,24 +47,29 @@ public section
 
 /-! ## Interval images are exact endpoint intervals -/
 
+private theorem interval_preimage_of_le_iff {f : Rat → Rat}
+    (h : ∀ a b, f a ≤ f b ↔ a ≤ b) {lo hi x : Rat} :
+    InInterval lo hi x ↔ InInterval (f lo) (f hi) (f x) := by
+  simp only [InInterval, h]
+
 /-- Heavy-mass image of a density interval is exact: `x` lies in
 `[lo, hi]` if and only if `sectorA x` lies in
 `[sectorA lo, sectorA hi]`. No widening, no shrinking. -/
 theorem sectorA_interval_iff {lo hi x : Rat} :
     InInterval lo hi x
-      ↔ InInterval (sectorA lo) (sectorA hi) (sectorA x) := by
-  simp [InInterval, sectorA_le_iff]
+      ↔ InInterval (sectorA lo) (sectorA hi) (sectorA x) :=
+  interval_preimage_of_le_iff (fun _ _ => sectorA_le_iff)
 
 theorem sectorB_interval_iff {lo hi x : Rat} :
     InInterval lo hi x
-      ↔ InInterval (sectorB lo) (sectorB hi) (sectorB x) := by
-  simp [InInterval, sectorB_le_iff]
+      ↔ InInterval (sectorB lo) (sectorB hi) (sectorB x) :=
+  interval_preimage_of_le_iff (fun _ _ => sectorB_le_iff)
 
 theorem stiffness_interval_iff {lo hi x : Rat} :
     InInterval lo hi x
       ↔ InInterval (stiffness lo) (stiffness hi)
-          (stiffness x) := by
-  simp [InInterval, stiffness_le_iff]
+          (stiffness x) :=
+  interval_preimage_of_le_iff (fun _ _ => stiffness_le_iff)
 
 /-- All three channel intervals at once, exact. -/
 theorem readout_interval_exact {lo hi x : Rat} :
@@ -102,18 +107,18 @@ theorem interval_width_pos_iff {lo hi : Rat} :
 
 theorem sectorA_width (lo hi : Rat) :
     intervalWidth (sectorA lo) (sectorA hi)
-      = (511 / 1000) * intervalWidth lo hi := by
-  simp [intervalWidth, sectorA] <;> grind
+      = (511 / 1000) * intervalWidth lo hi :=
+  sectorA_sub hi lo
 
 theorem sectorB_width (lo hi : Rat) :
     intervalWidth (sectorB lo) (sectorB hi)
-      = (1 / 200000000) * intervalWidth lo hi := by
-  simp [intervalWidth, sectorB] <;> grind
+      = (1 / 200000000) * intervalWidth lo hi :=
+  sectorB_sub hi lo
 
 theorem stiffness_width (lo hi : Rat) :
     intervalWidth (stiffness lo) (stiffness hi)
-      = (12 / 361) * intervalWidth lo hi := by
-  simp [intervalWidth, stiffness] <;> grind
+      = (12 / 361) * intervalWidth lo hi :=
+  stiffness_sub hi lo
 
 /-- Reading a width back: density width is `1000/511` of the
 heavy-mass width, `200000000` times the light-mass width, and
@@ -140,18 +145,18 @@ theorem density_width_of_stiffness (lo hi : Rat) :
 
 theorem sectorA_mid (lo hi : Rat) :
     intervalMid (sectorA lo) (sectorA hi)
-      = sectorA (intervalMid lo hi) := by
-  simp [intervalMid, sectorA] <;> grind
+      = sectorA (intervalMid lo hi) :=
+  (sectorA_midpoint lo hi).symm
 
 theorem sectorB_mid (lo hi : Rat) :
     intervalMid (sectorB lo) (sectorB hi)
-      = sectorB (intervalMid lo hi) := by
-  simp [intervalMid, sectorB] <;> grind
+      = sectorB (intervalMid lo hi) :=
+  (sectorB_midpoint lo hi).symm
 
 theorem stiffness_mid (lo hi : Rat) :
     intervalMid (stiffness lo) (stiffness hi)
-      = stiffness (intervalMid lo hi) := by
-  simp [intervalMid, stiffness] <;> grind
+      = stiffness (intervalMid lo hi) :=
+  (stiffness_midpoint lo hi).symm
 
 theorem sectorA_radius (lo hi : Rat) :
     intervalRadius (sectorA lo) (sectorA hi)
@@ -183,6 +188,11 @@ theorem sectorA_mid_radius_iff {lo hi x : Rat} :
 
 /-! ## Precision requirements are if-and-only-if -/
 
+private theorem scaled_le_iff {slope x y : Rat} (h : 0 < slope) :
+    x ≤ y ↔ slope * x ≤ slope * y :=
+  ⟨fun hxy => Rat.mul_le_mul_of_nonneg_left hxy (Rat.le_of_lt h),
+    fun hxy => Rat.le_of_mul_le_mul_left hxy h⟩
+
 /-- A density interval has width at most `w` if and only if its
 heavy-mass image has width at most `(511/1000) * w`. The
 precision budget through the heavy channel is exact. -/
@@ -191,21 +201,21 @@ theorem precision_width_sectorA_iff {lo hi w : Rat} :
       ↔ intervalWidth (sectorA lo) (sectorA hi)
           ≤ (511 / 1000) * w := by
   rw [sectorA_width]
-  constructor <;> intro h <;> grind
+  exact scaled_le_iff (by grind)
 
 theorem precision_width_sectorB_iff {lo hi w : Rat} :
     intervalWidth lo hi ≤ w
       ↔ intervalWidth (sectorB lo) (sectorB hi)
           ≤ (1 / 200000000) * w := by
   rw [sectorB_width]
-  constructor <;> intro h <;> grind
+  exact scaled_le_iff (by grind)
 
 theorem precision_width_stiffness_iff {lo hi w : Rat} :
     intervalWidth lo hi ≤ w
       ↔ intervalWidth (stiffness lo) (stiffness hi)
           ≤ (12 / 361) * w := by
   rw [stiffness_width]
-  constructor <;> intro h <;> grind
+  exact scaled_le_iff (by grind)
 
 /-- Tolerance form: density within `eps` of a target if and only
 if heavy mass within `(511/1000) * eps` of the target mass.
@@ -257,13 +267,13 @@ theorem density_error_sq_stiffness (x y : Rat) :
 /-- Relative error is channel-invariant for the linear channels,
 cross-multiplied: at positive density, heavy-mass relative
 error equals density relative error. -/
-theorem relative_error_sectorA {x t : Rat} (_hx : 0 ≤ x) :
+theorem relative_error_sectorA {x t : Rat} :
     sectorA x * absRat (x - t)
       = x * absRat (sectorA x - sectorA t) := by
   rw [abs_sectorA_sub]
   simp [sectorA] <;> grind
 
-theorem relative_error_stiffness {x t : Rat} (_hx : 0 ≤ x) :
+theorem relative_error_stiffness {x t : Rat} :
     stiffness x * absRat (x - t)
       = x * absRat (stiffness x - stiffness t) := by
   rw [abs_stiffness_sub]
@@ -364,7 +374,7 @@ theorem threshold_all_channels_iff {x t : Rat} :
 
 /-- Two density intervals are disjoint with a gap if and only if
 their heavy-mass images are, with the gap scaled by `511/1000`. -/
-theorem interval_gap_sectorA {_lo hi lo' _hi' : Rat}
+theorem interval_gap_sectorA {hi lo' : Rat}
     (h : hi < lo') :
     sectorA hi < sectorA lo'
       ∧ sectorA lo' - sectorA hi

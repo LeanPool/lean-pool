@@ -84,47 +84,41 @@ abbrev Field := Nat → Rat
 @[expose] def sectorGap (x : Rat) : Rat := sectorA x - sectorB x
 
 /-- Absolute value on `Rat` (Lean core has no `|·|` for `Rat`). -/
-@[expose] def absRat (x : Rat) : Rat := if 0 ≤ x then x else -x
+@[expose] def absRat (x : Rat) : Rat := x.abs
 
 /-! ## Absolute value toolkit -/
 
-theorem absRat_of_nonneg {x : Rat} (h : 0 ≤ x) : absRat x = x := by
-  simp [absRat, h]
+theorem absRat_of_nonneg {x : Rat} (h : 0 ≤ x) : absRat x = x :=
+  Rat.abs_of_nonneg h
 
-theorem absRat_of_neg {x : Rat} (h : ¬ 0 ≤ x) : absRat x = -x := by
-  simp [absRat, h]
+theorem absRat_of_neg {x : Rat} (h : ¬ 0 ≤ x) : absRat x = -x :=
+  Rat.abs_of_nonpos (Rat.le_of_lt (Rat.not_le.mp h))
 
-theorem absRat_nonneg (x : Rat) : 0 ≤ absRat x := by
-  unfold absRat; split <;> grind
+theorem absRat_nonneg (x : Rat) : 0 ≤ absRat x :=
+  Rat.abs_nonneg
 
-theorem absRat_neg (x : Rat) : absRat (-x) = absRat x := by
-  unfold absRat; split <;> split <;> grind
+theorem absRat_neg (x : Rat) : absRat (-x) = absRat x :=
+  Rat.abs_neg
 
 theorem le_absRat (x : Rat) : x ≤ absRat x := by
-  unfold absRat; split <;> grind
+  unfold absRat Rat.abs; split <;> grind
 
 theorem neg_le_absRat (x : Rat) : -x ≤ absRat x := by
-  unfold absRat; split <;> grind
+  unfold absRat Rat.abs; split <;> grind
 
 theorem absRat_le_iff {x e : Rat} :
     absRat x ≤ e ↔ -e ≤ x ∧ x ≤ e := by
-  unfold absRat; split <;> constructor <;> intro h <;> grind
+  unfold absRat Rat.abs; split <;> constructor <;> intro h <;> grind
 
 theorem absRat_lt_iff {x e : Rat} :
     absRat x < e ↔ -e < x ∧ x < e := by
-  unfold absRat; split <;> constructor <;> intro h <;> grind
+  unfold absRat Rat.abs; split <;> constructor <;> intro h <;> grind
 
-theorem absRat_eq_zero_iff {x : Rat} : absRat x = 0 ↔ x = 0 := by
-  unfold absRat; split <;> constructor <;> intro h <;> grind
+theorem absRat_eq_zero_iff {x : Rat} : absRat x = 0 ↔ x = 0 :=
+  Rat.abs_eq_zero_iff
 
-theorem absRat_pos_iff {x : Rat} : 0 < absRat x ↔ x ≠ 0 := by
-  have h1 := absRat_nonneg x
-  constructor
-  · intro h hx; rw [hx] at h; simp [absRat] at h
-  · intro hx
-    by_cases hz : absRat x = 0
-    · exact absurd (absRat_eq_zero_iff.mp hz) hx
-    · grind
+theorem absRat_pos_iff {x : Rat} : 0 < absRat x ↔ x ≠ 0 :=
+  Rat.abs_pos_iff
 
 /-- Triangle inequality for `absRat`. -/
 theorem absRat_add_le (x y : Rat) :
@@ -148,7 +142,7 @@ theorem absRat_mul_of_nonneg {c : Rat} (hc : 0 ≤ c) (x : Rat) :
   · rw [absRat_of_nonneg hx,
       absRat_of_nonneg (Rat.mul_nonneg hc hx)]
   · by_cases hc0 : c = 0
-    · subst hc0; simp [absRat]
+    · subst hc0; simp [absRat, Rat.abs]
     · have hcx : ¬ 0 ≤ c * x := by
         intro h
         have hcpos : 0 < c := by grind

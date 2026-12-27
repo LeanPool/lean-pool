@@ -8,12 +8,21 @@ module
 
 meta import LeanPoolLinters.Challenge
 
+public import LeanPool.SectorReadout.ChainStability
 public import LeanPool.SectorReadout.CoupledReadout
 public import LeanPool.SectorReadout.Intervals
 
 challenge_pair
 
 open LeanPool.SectorReadout
+
+public theorem constant_readout_minimizes_all_lengths_iff_challenge :
+    ∀ (a b c kappa m : Rat),
+    (∀ ys : List Rat, profileTotal ys = (ys.length : Rat) * m →
+      profileEnergy (wellA a b c) (kappaA kappa) (List.replicate ys.length (sectorA m))
+        ≤ profileEnergy (wellA a b c) (kappaA kappa) (ys.map sectorA)) ↔
+      0 ≤ a ∧ 0 ≤ a + 4 * kappa
+    := LeanPool.SectorReadout.constant_readout_minimizes_all_lengths_iff
 
 public theorem triple_consistent_iff_challenge :
     ∀ (a b k : Rat),
