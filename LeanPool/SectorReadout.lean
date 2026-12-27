@@ -6,4 +6,8 @@ Authors: Joe Bolle
 
 module
 
-public import LeanPool.SectorReadout.Imports
+public import LeanPool.SectorReadout.Basic
+public import LeanPool.SectorReadout.CoupledReadout
+public import LeanPool.SectorReadout.Fields
+public import LeanPool.SectorReadout.Intervals
+public import LeanPool.SectorReadout.Inversion
