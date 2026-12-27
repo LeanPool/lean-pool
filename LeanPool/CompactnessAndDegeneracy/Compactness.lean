@@ -489,7 +489,7 @@ private theorem exists_bipartite_min_degree_subgraph
     apply Finite.card_pos_iff.mpr
     obtain ⟨⟨edge, hedge⟩⟩ := Finite.card_pos_iff.mp hHpositive
     induction edge using Sym2.inductionOn with
-    | hf u v =>
+    | mk u v =>
       have huv : H.Adj u v := by
         simpa only [SimpleGraph.mem_edgeSet] using hedge
       exact ⟨⟨u, huv.mem_support_left⟩⟩
@@ -5633,7 +5633,7 @@ private lemma edgeFinset_card_le_sum_degree_of_vertex_cover
       G.edgeFinset ⊆ cover.biUnion (fun v => G.incidenceFinset v) := by
     intro edge hedge
     induction edge using Sym2.inductionOn with
-    | hf u v =>
+    | mk u v =>
       have hadj : G.Adj u v := by
         simpa only [mem_edgeFinset, mem_edgeSet] using hedge
       rcases hcover hadj with hu | hv
@@ -7052,8 +7052,8 @@ private lemma symplecticLine_isCompl_of_disjoint
     {L M : SymplecticLine K}
     (hLM : Disjoint L.val M.val) : IsCompl L.val M.val := by
   apply (Submodule.isCompl_iff_disjoint L.val M.val ?_).mpr hLM
-  simp only [SymplecticVector, Module.finrank_fintype_fun_eq_card, Fintype.card_fin, L.property.1, M.property.1,
-    Nat.reduceAdd, Std.le_refl]
+  simp only [SymplecticVector, Module.finrank_fintype_fun_eq_card, Fintype.card_fin,
+    L.property.1, M.property.1, Nat.reduceAdd, Std.le_refl]
 
 private def symplecticLinePairing
     (L M : SymplecticLine K) :
