@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -15,14 +15,17 @@ public import LeanPool.BuoyancyDraftInterface.Regimes
 
 /-! BuoyancyDraftInterface
 
-Original Lean formalization by Joe Bolle with Kai, Apache-2.0. Candidate
+Original Lean formalization by Joseph Bolle with Kai, Apache-2.0. Candidate
 model only. Claims only what Lean proves. No added numbers: every
 quantity is a declared input or falls out of the known buoyancy balance
 relation and the specified dynamics.
 
-Known relation: a floating specimen displaces fluid whose mass balances
-the specimen mass. The buoyancy record is cited qualitatively only with
-no measured value used and no DOI asserted. Candidate physical picture
+Known relation, cited: Archimedes' principle (Archimedes, On Floating
+Bodies, qualitative citation only, no measured value, no DOI). For a
+constant-cross-section specimen, per unit area, displaced fluid mass
+at draft d is f * d; f * d = mass is the Archimedes balance in that
+form. Fixed-width draft evolution reuses the merged PreparedStability
+affine iteration (relaxIter, geomPow); see Evolution. Candidate physical picture
 with derived width law: a specimen of height H composed of bulk density
 a over thickness H - sigma and interface density c over width sigma, in
 fluid of declared density f, specified balance f * d = mass. Composition
