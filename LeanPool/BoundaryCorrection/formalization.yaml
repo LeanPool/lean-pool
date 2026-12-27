@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Boundary correction in a density-balance test: correction-term sign, magnitude, vanishing, crossing and dominance regimes, reported-route arithmetic, and anti-fitting"
+  description: >-
+    Exact rational formalization of a declared breakup-bond boundary
+    correction in a density-balance test: correction-term sign,
+    magnitude, vanishing, crossing, fractional and dominance regimes,
+    breakup-only versus global rescaling, exact arithmetic of the five
+    reported route values as declared reported decimals, near-additivity
+    of the two single corrections, exact tolerance interval, and
+    anti-fitting.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Boundary Correction Test for the Superfluid Bubble Density Balance"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24760586"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Background record, CC BY 4.0, distinct from this Apache-2.0 Lean
+      source by Joe Bolle with Kai. Declared inputs: balance target 190,
+      xi^2 = 6/19, sixth-moment ratios 1 and 3/2, candidate coefficient
+      3/361, and the five reported route decimals, which enter as
+      reported values and are not recomputed here. The correction-term
+      characterization, regimes, tolerance interval, and anti-fitting
+      layer are declared-model extensions beyond this record. The action
+      variation forcing the coefficient remains open in the record and
+      is not claimed here.
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Main-paper background, CC BY 4.0, distinct from this Apache-2.0
+      Lean source. Context only; no main-paper claim is formalized here.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, Apache-2.0,
+      distinct from this project; Partin is not a coauthor here, and
+      derivation of the correction from C19 dynamics is not claimed.
+
+classification:
+  msc2020: ["82B20", "81Q05"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate model
+    only. Reported route values are declared reported decimals, not
+    recomputed lattice sums; arctan is not formalized. The action
+    variation forcing coefficient 3/361, rho_crit, the SI scale bridge,
+    xi, and sigma remain open. No reflection law, cold-front, or
+    attenuation content: that is BounceInterface and ColdFrontMeasured.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.BoundaryCorrection.coeff_two_routes"
+      file: "LeanPool/BoundaryCorrection/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.corrected_miss_eq"
+      file: "LeanPool/BoundaryCorrection/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.correction_sign"
+      file: "LeanPool/BoundaryCorrection/Characterization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.correction_vanishes_iff"
+      file: "LeanPool/BoundaryCorrection/Characterization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.corrected_image_exact"
+      file: "LeanPool/BoundaryCorrection/Characterization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.crossing_unique"
+      file: "LeanPool/BoundaryCorrection/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.fractional_regimes"
+      file: "LeanPool/BoundaryCorrection/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.dominance_threshold"
+      file: "LeanPool/BoundaryCorrection/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.breakup_vs_global"
+      file: "LeanPool/BoundaryCorrection/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.reported_ordering"
+      file: "LeanPool/BoundaryCorrection/ReportedRoutes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.reported_boundary_closest"
+      file: "LeanPool/BoundaryCorrection/ReportedRoutes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.interaction_small"
+      file: "LeanPool/BoundaryCorrection/ReportedRoutes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.no_route_exact"
+      file: "LeanPool/BoundaryCorrection/ReportedRoutes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.fitting_always_possible"
+      file: "LeanPool/BoundaryCorrection/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.tolerance_interval_iff"
+      file: "LeanPool/BoundaryCorrection/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BoundaryCorrection.capstone_boundary_correction"
+      file: "LeanPool/BoundaryCorrection/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) assisted with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared model assumptions. The correction
+    is modelled as s0 - c*w with declared breakup-bond weight w; only
+    the product c*w is observable in the readout, proved as a scaling
+    invariance, so the coefficient needs independent derivation. The
+    five route values are reported decimals from Zenodo
+    10.5281/zenodo.24760586 taken as exact rationals; lattice sums
+    behind them are not recomputed and arctan is not formalized.
+    Signed misses are signed throughout. Overlap with BounceInterface
+    (PR 1586) and ColdFrontMeasured (PR 1597): those projects prove the
+    reflection law and its measurement theory; this project contains
+    no reflection coefficient, impedance ratio, cold front, or
+    attenuation load and re-proves none of their mains.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with their exact
+    binders and hypotheses. Submission differs from Challenge only in
+    proof terms and imports the core modules directly. Imports lists
+    the root, core modules, and Submission, excluding Challenge. Root
+    module is doc-only.
