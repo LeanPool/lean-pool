@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Coupled two-medium wave reflection: interface matching, attained reflected and transmitted packets, flux conservation, and total-reflection limits"
+  description: >-
+    Exact rational formalization of a specified coupled two-medium
+    characteristic evolution: interface outgoing amplitudes as the
+    unique pressure/velocity matching pair, derived reflection and
+    transmission coefficients, reversible finite-speed evolution,
+    segment energy balance with no interface contribution, steady
+    and packet attainment of the scattered amplitudes, sign
+    regimes, energy-fraction partition, quantitative
+    total-reflection limits, identifiability, and falsification
+    kill criteria.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Background record, CC BY 4.0, distinct from this Apache-2.0
+      Lean source by Joe Bolle with Kai. Context only; the coupled
+      evolution and impedances are declared model assumptions here
+      and no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor here,
+      no C19 result is used, and derivation of this evolution from
+      C19 dynamics is not claimed.
+
+classification:
+  msc2020: ["35L05", "82B20"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Impedances zL and zR are declared positive
+    parameters for media of different stiffness and mass at equal
+    wave speed; whether a physical pair of media realizes this
+    characteristic evolution remains open. Distinct from
+    BounceInterface (sharp-interface law, stacks, cold fronts) and
+    LatticeTransport (single chain); no cold-front box, stack, or
+    C19 sector claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.CoupledWaveReflection.evolution_linear_reversible"
+      file: "LeanPool/CoupledWaveReflection/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledWaveReflection.finite_propagation_arrival"
+      file: "LeanPool/CoupledWaveReflection/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledWaveReflection.segment_energy_balance"
+      file: "LeanPool/CoupledWaveReflection/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledWaveReflection.interface_continuity_unique"
+      file: "LeanPool/CoupledWaveReflection/Interface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledWaveReflection.reflection_transmission_derived"
+      file: "LeanPool/CoupledWaveReflection/Interface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledWaveReflection.energy_flux_interface"
+      file: "LeanPool/CoupledWaveReflection/Interface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledWaveReflection.no_reflection_iff_matched"
+      file: "LeanPool/CoupledWaveReflection/Interface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledWaveReflection.sign_regimes"
+      file: "LeanPool/CoupledWaveReflection/Interface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledWaveReflection.energy_fractions_partition"
+      file: "LeanPool/CoupledWaveReflection/Interface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledWaveReflection.total_reflection_limits"
+      file: "LeanPool/CoupledWaveReflection/Interface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledWaveReflection.identifiability_ratio"
+      file: "LeanPool/CoupledWaveReflection/Interface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledWaveReflection.steady_mode_attained"
+      file: "LeanPool/CoupledWaveReflection/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledWaveReflection.packet_reflection_attained"
+      file: "LeanPool/CoupledWaveReflection/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledWaveReflection.falsification_kill_criteria"
+      file: "LeanPool/CoupledWaveReflection/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledWaveReflection.capstone_coupled_wave_reflection"
+      file: "LeanPool/CoupledWaveReflection/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) assisted with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared model assumptions. The bulk
+    evolution is the exact characteristic shift at Courant number
+    one in each medium (equal wave speeds, different stiffness
+    and mass through impedance); a medium pair with unequal wave
+    speeds or dispersion is a different model. Interface outgoing
+    amplitudes are characterized by pressure and velocity matching
+    and proved unique, rather than postulated as coefficients.
+    Energies and fluxes are exact rational squares over impedance;
+    no square root is formalized. Overlap with BounceInterface and
+    LatticeTransport is fenced in the module docs; none of their
+    mains is re-proved.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi types
+    with exact binders, under `open LeanPool.CoupledWaveReflection`
+    rather than a namespace. Submission differs from Challenge
+    only in proof terms (single identifier versus sorry) and
+    imports the core modules directly. Imports lists the entry
+    module, core modules, and Submission, excluding Challenge;
+    the entry module publicly imports the core. Branch
+    malahydeal/coupled-wave-reflection.
