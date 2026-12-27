@@ -1,0 +1,189 @@
+slug: landau-order-interface
+
+title: "Landau order interface: width-shifted ordering"
+
+summary: >-
+  Exact rational formalization of a candidate interface
+  width shifting the quadratic Landau coefficient. No added
+  numbers: temperature distance, coupling, scale, width,
+  quartic coefficient, targets, interval bounds, ramp
+  increments, step, scaling, and tolerance are declared
+  inputs; the only known relation used is Landau free energy
+  a u / 2 + b u squared / 4 in squared order parameter u
+  with b positive, minimizer -a / b ordered and zero
+  disordered, minimum energy -a squared / (4 b) ordered,
+  curvature -2 a ordered against a disordered, with the
+  Landau record cited qualitatively only, no measured value
+  used, and no DOI asserted. The coefficient is t + C sigma
+  / (H + sigma), so ordering survives exactly below the
+  critical width H (-t) / (C + t). Interval readouts force
+  sharp bounds, relaxation attains the fixed point to every
+  tolerance, exact finite arrival is obstructed, and exact
+  kill criteria are proved. C19 foundation is Greg D.
+  Partin's construction, credited distinctly, not a
+  coauthor, no C19 result used. Candidate model only;
+  physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.LandauOrderInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: LandauOrderInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/landau-order-interface
+  license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most of
+  the Lean proofs and carried out the formalization and pool port. Joe
+  Bolle is responsible for the submission, on branch
+  malahydeal/landau-order-interface of malahydeal/lean-pool. Licenses distinct: this
+  Lean source Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
+  MIT, credited distinctly, not a coauthor, no C19 result used;
+  Landau record cited qualitatively only, no measured value
+  used and no DOI asserted. No added numbers: declared inputs only, all else falls out
+  of the known Landau relation and the specified dynamics.
+
+main_declarations:
+  - LeanPool.LandauOrderInterface.free_energy_profile_exact
+  - LeanPool.LandauOrderInterface.minimizer_exact
+  - LeanPool.LandauOrderInterface.threshold_regime_exact
+  - LeanPool.LandauOrderInterface.cross_readout_consistency
+  - LeanPool.LandauOrderInterface.width_identification
+  - LeanPool.LandauOrderInterface.monotonicity_exact
+  - LeanPool.LandauOrderInterface.interval_readout_bounds
+  - LeanPool.LandauOrderInterface.interval_width_bounds
+  - LeanPool.LandauOrderInterface.interval_common_width
+  - LeanPool.LandauOrderInterface.relaxation_evolution
+  - LeanPool.LandauOrderInterface.limit_attainment_evolution
+  - LeanPool.LandauOrderInterface.accumulation_exact
+  - LeanPool.LandauOrderInterface.tolerance_attainment
+  - LeanPool.LandauOrderInterface.finite_arrival_obstruction
+  - LeanPool.LandauOrderInterface.driven_attainment
+  - LeanPool.LandauOrderInterface.width_regimes
+  - LeanPool.LandauOrderInterface.scaling_regimes
+  - LeanPool.LandauOrderInterface.degeneracy_obstruction
+  - LeanPool.LandauOrderInterface.falsification_kill_criteria
+  - LeanPool.LandauOrderInterface.capstone_landau_order_interface
+
+main_results:
+  - declaration: LeanPool.LandauOrderInterface.free_energy_profile_exact
+    informal: >-
+      complete-square free energy, even in order parameter,
+      shares sum to one, coefficient trapped between sharp and
+      saturation, zero width sharp.
+  - declaration: LeanPool.LandauOrderInterface.minimizer_exact
+    informal: >-
+      global minimizer exact: minimum energy below every squared
+      order parameter, equality iff minimizer, ordered gap exact
+      quadratic.
+  - declaration: LeanPool.LandauOrderInterface.threshold_regime_exact
+    informal: >-
+      ordering survives exactly below critical width, critical
+      at it, eliminated past it; critical width positive and
+      coefficient zero there.
+  - declaration: LeanPool.LandauOrderInterface.cross_readout_consistency
+    informal: >-
+      ordered readouts consistent: coefficient, minimum energy,
+      curvature, and recovered width all recover the system;
+      curvature twice quartic readout.
+  - declaration: LeanPool.LandauOrderInterface.width_identification
+    informal: >-
+      coefficient and ordered order-parameter readouts each
+      identify width exactly; width order equals coefficient
+      order.
+  - declaration: LeanPool.LandauOrderInterface.monotonicity_exact
+    informal: >-
+      coefficient rises with width, temperature, coupling and
+      falls with scale; order parameter falls and minimum energy
+      rises with width.
+  - declaration: LeanPool.LandauOrderInterface.interval_readout_bounds
+    informal: >-
+      interval order-parameter readout forces sharp coefficient
+      and recovered-width bounds, exact span, endpoints
+      attained.
+  - declaration: LeanPool.LandauOrderInterface.interval_width_bounds
+    informal: >-
+      width interval traps coefficient, order parameter, and
+      minimum energy between endpoint values.
+  - declaration: LeanPool.LandauOrderInterface.interval_common_width
+    informal: >-
+      two systems sharing one width have overlapping recovered
+      intervals containing the width; disjoint intervals
+      impossible.
+  - declaration: LeanPool.LandauOrderInterface.relaxation_evolution
+    informal: >-
+      relaxation closed form exact, error multiplies by step
+      factor, positivity ordered, fixed point stationary,
+      displacement exact.
+  - declaration: LeanPool.LandauOrderInterface.limit_attainment_evolution
+    informal: >-
+      relaxation attains fixed point to every tolerance; width
+      ramp crosses critical width in finite steps and stays
+      past, ordering eliminated.
+  - declaration: LeanPool.LandauOrderInterface.accumulation_exact
+    informal: >-
+      accumulated error and accumulated free-energy gap
+      geometric closed forms; displacement exact.
+  - declaration: LeanPool.LandauOrderInterface.tolerance_attainment
+    informal: >-
+      every tolerance attained by narrow width, wide width
+      saturation, and relaxation steps.
+  - declaration: LeanPool.LandauOrderInterface.finite_arrival_obstruction
+    informal: >-
+      saturation never at finite width, sharp coefficient only
+      at zero width, fixed point in finite steps only from fixed
+      point.
+  - declaration: LeanPool.LandauOrderInterface.driven_attainment
+    informal: >-
+      driven width, temperature, and coupling attain declared
+      order-parameter targets uniquely.
+  - declaration: LeanPool.LandauOrderInterface.width_regimes
+    informal: >-
+      zero width sharp, scale width half coupling, half-scale
+      third, critical width at half coupling equals scale, sign
+      regimes exact.
+  - declaration: LeanPool.LandauOrderInterface.scaling_regimes
+    informal: >-
+      joint scale-width scaling invariant, recovered width
+      scales, quartic scaling inverse, temperature-coupling
+      scaling linear.
+  - declaration: LeanPool.LandauOrderInterface.degeneracy_obstruction
+    informal: >-
+      no function of a single order-parameter, coefficient, or
+      minimum-energy readout across systems returns width;
+      scaling family exact.
+  - declaration: LeanPool.LandauOrderInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: ordered energy off quartic curve,
+      curvature off twice readout, ordering past critical width,
+      negative order square, positive minimum energy.
+  - declaration: LeanPool.LandauOrderInterface.capstone_landau_order_interface
+    informal: >-
+      capstone: critical-width threshold, global minimum, width
+      recovery, relaxation attainment, curvature law. Candidate
+      only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 82B26
+  - 82B27
