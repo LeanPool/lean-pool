@@ -17,7 +17,7 @@ import Mathlib.LinearAlgebra.Dimension.Finrank
 /-!
 # The BBBSSz (1999) and Ball (2003) Direction Theorem over Finite Fields
 
-This module proves the complete Ball–Blokhuis–Brouwer–Storme–Szőnyi (1999) and Ball (2003)
+This module proves the complete Blokhuis–Ball–Brouwer–Storme–Szőnyi (1999) and Ball (2003)
 Direction Theorem for arbitrary functions `f : F → F` on a finite field `F` of cardinality
 `q = p ^ h` (`p = ringChar F`, `h = Module.finrank (ZMod p) F`), together with its direct bridge
 to `K`-linear endomorphisms of finite field extensions `E / K`:

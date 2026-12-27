@@ -348,7 +348,7 @@ end DiagonalizeFrobeniusConj
 
 section CommutingScalarGroupsConjugate
 
-/-- **Lemma 2 (`PROOF.md` Section 3)**: if `h : (F × F) ≃ₗ[F] (F × F)` and
+/-- **Norm-fiber untwisting (Le, Lemma 3.1)**: if `h : (F × F) ≃ₗ[F] (F × F)` and
 `Z₁' = h Z^(j) h⁻¹` stabilizes `connSet F D`, then `w ↦ h (twistY F j (h.symm w))`
 stabilizes `connSet F D`. -/
 theorem twist_conj_stabilizes_connSet {F : Type*} [Field F] [Finite F]
@@ -450,7 +450,7 @@ private noncomputable def linearEquivEquivLinearIndependent {K V : Type*}
       simp only [Module.Basis.equiv_apply, Equiv.refl_apply,
         coe_basisOfLinearIndependentOfCardEqFinrank']) }
 
-/-- Step 1a of Lemma 3: `(Nat.card ((F × F) ≃ₗ[K] (F × F))).factorization r = 2 * a`. -/
+/-- Sylow rigidity (Le, Lemma 3.3): `(Nat.card ((F × F) ≃ₗ[K] (F × F))).factorization r = 2 * a`. -/
 private theorem factorization_card_gl2_subfield {F : Type*} [Field F] [Finite F]
     (K : Subfield F) {s k r : ℕ}
     (hs : Nat.card K = s) (hk_dim : Module.finrank K F = k)
@@ -541,7 +541,7 @@ private theorem factorization_card_gl2_subfield {F : Type*} [Field F] [Finite F]
       Finset.mem_singleton, Fin.ext_iff, i₀, i₁]
   rw [← Finset.sum_filter, hpair, Finset.sum_pair (by simp [Fin.ext_iff, i₀, i₁]; omega), two_mul]
 
-/-- Step 1b of Lemma 3: every `r`-subgroup of `(F × F) ≃ₗ[K] (F × F)` is commutative. -/
+/-- Sylow rigidity (Le, Lemma 3.3): every `r`-subgroup of `(F × F) ≃ₗ[K] (F × F)` is commutative. -/
 private theorem isCommutative_of_isPGroup_gl2 {F : Type*} [Field F] [Fintype F]
     (K : Subfield F) {s k r : ℕ}
     (hs : Nat.card K = s) (hk_dim : Module.finrank K F = k)
@@ -641,7 +641,8 @@ private theorem isCommutative_of_isPGroup_gl2 {F : Type*} [Field F] [Fintype F]
     exact hTr_comm _ hxT _ hyT
   exact congrArg Subtype.val hxy
 
-/-- Step 3 of Lemma 3: if `c₀ : Fˣ` has `orderOf c₀ = r ^ a` (`a ≥ 1`) for a Zsigmondy prime `r`
+/-- Diagonalization step in Le’s Lemma 3.3.
+If `c₀ : Fˣ` has `orderOf c₀ = r ^ a` (`a ≥ 1`) for a Zsigmondy prime `r`
 of `(s, k)` (`s = Nat.card K`, `k = Module.finrank K F`), then every `T : (F × F) ≃ₗ[K] (F × F)`
 commuting with `(c₀ : F) • id` is `F`-linear! -/
 private def upgradeToFLinearOfCentralizesZsigmondy {F : Type*} [Field F] [Fintype F]
@@ -1006,7 +1007,7 @@ private theorem untwisted_is_scalar {F : Type*} [Field F] [Finite F]
     rfl
   exact ⟨c_α, hz_eq_scale, rfl⟩
 
-/-- **Lemma 3 (`PROOF.md` Section 3, Sylow-`r` Rigidity for Primitive Prime Divisors)**:
+/-- **Sylow-`r` rigidity for primitive prime divisors (Le, Lemma 3.3)**:
 under either *(i)* `K = subfieldOfPow F 1` (`s = p, k = d ≥ 2`) or *(ii)* `p = 2, d = 6,
 K = subfieldOfPow F 2` (`s = 4, k = 3, r = 7`), if `r` is a Zsigmondy prime for `(s, k)` and
 `M_K : (F × F) ≃ₗ[K] (F × F)` maps `connSet F D` to `connSet F D'`, then there exists a
@@ -1156,7 +1157,7 @@ theorem sylow_rigidity_semilinear {F : Type*} [Field F] [Fintype F]
     have heq := congrArg eqvα ht
     rw [map_pow, eqvα.apply_symm_apply] at heq
     rwa [hc_α]
-  -- Apply Lemma 2 (`twist_conj_stabilizes_connSet`) and Babai's Criterion!
+  -- Apply norm-fiber untwisting and Babai’s criterion.
   have hZ1'_stab : ∀ u : Fˣ, ∀ x : F × F,
       x ∈ connSet F D →
         h ((u : F) * (h.symm x).1, (u : F) ^ (ringChar F ^ j) * (h.symm x).2) ∈ connSet F D := by

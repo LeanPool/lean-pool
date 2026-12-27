@@ -209,11 +209,10 @@ private theorem reduce_to_KLinear_of_conj_scalars {F : Type*} [Field F] [Finite 
   rw [← hg_conn (ringEquivProd τ.symm w), hconn_tilde (ringEquivProd τ.symm w),
     ← hτ_symm_eq, (ringEquivProd τ).apply_symm_apply]
 
-/-- **`K`-linearity bound (`PROOF.md` Lemma 5 Claim)**: over a field `F` of cardinality `64`,
-for any subfield `K : Subfield F` and any subset `S_K ⊆ PG1 F` of lines invariant under
-`v ↦ M.symm (c • M v)` for all `c ∈ K`, either every `v ↦ M.symm (c • M v)` (`c ∈ K`) is an
-`F`-scalar
-multiplication `v ↦ β • v`, or `S_K.ncard ≤ 9`. -/
+/-- **The subfield-linearity bound in the proof of Le’s Lemma 4.3.**
+Over a field `F` of cardinality `64`, suppose the lines in `S_K` are invariant under
+`v ↦ M.symm (c • M v)` for every `c` in the subfield `K`. Either all these maps are
+`F`-scalar multiplications or `S_K.ncard ≤ 9`. -/
 private theorem k_linearity_dichotomy_64 {F : Type*} [Field F] [Fintype F]
     (hq64 : Fintype.card F = 64) (M : (F × F) ≃+ (F × F))
     (K : Subfield F) (S_K : Set (PG1 F))
@@ -480,10 +479,10 @@ private theorem normalized_line_image_eq_baerSet {F : Type*} [Field F] [Fintype 
     (hmeet (pZero F) (pZero_mem_pg1Subfield K₈))
     (hmeet (pOne F) (pOne_mem_pg1Subfield K₈))
 
-/-- **4-Line Stabilizer in `R^{opp}` (`PROOF.md` Lemma 5, Case 3)**: if `4` distinct directions
-`d₁, d₂, d₃, d₄ ∈ PG1 F` have `K₈`-invariant `M`-images all sharing the same Baer subline
-`pg1Map L₀ '' pg1Subfield K₈`, then every `M`-conjugate scalar map `v ↦ M (c • M.symm v)` is
-`F`-linear! -/
+/-- **Four-line stabilizer in the opposite regulus** (proof of Le’s Lemma 4.3).
+If four distinct directions have `K₈`-invariant `M`-images sharing the Baer subline
+`pg1Map L₀ '' pg1Subfield K₈`, every `M`-conjugate scalar map `v ↦ M (c • M.symm v)` is
+`F`-linear. -/
 private theorem four_in_opposite_regulus_implies_conj_FLinear {F : Type*} [Field F] [Fintype F]
     (hq64 : Fintype.card F = 64) (K₈ : Subfield F) (hc8 : Nat.card K₈ = 8)
     (M : (F × F) ≃+ (F × F)) (L₀ : (F × F) ≃ₗ[F] (F × F))
@@ -847,9 +846,10 @@ private theorem no_three_baer_sublines {F : Type*} [Field F] [Finite F]
   have hleE := Set.ncard_le_ncard hsubE (Set.toFinite _)
   omega
 
-/-- **Lemma 5 (`PROOF.md` Section 4, Remaining Exception `q = 64 = 2 ^ 6`)**:
-every direction graph `X(F, D)` over a field `F` of characteristic `2` and cardinality `64`
-is `AΓL(2, F)`-equivalent to any isomorphic direction graph `X(F, D')`. -/
+/-- **The reduced case of Le’s Lemma 4.3 (remaining exception `q = 64`).**
+The direction sets have the same size, between `4` and `32`. Given an additive equivalence
+carrying `connSet F D` onto `connSet F D'`, a semilinear equivalence carries the same sets
+onto each other. -/
 theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
     {D D' : Set (PG1 F)}
     (hp2 : ringChar F = 2) (hq64 : Fintype.card F = 64)
@@ -873,7 +873,7 @@ theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
   let F_bad : Set (PG1 F) :=
     { d ∈ D | ¬ ∃ y : PG1 F, M '' (d.submodule : Set (F × F)) = (y.submodule : Set (F × F)) }
   by_cases hF_empty : F_bad = ∅
-  · -- All lines in `D` map to lines in `D'`: Lemma 1(2) (`net_iso_implies_semilinear`) finishes!
+  · -- All lines in `D` map to lines in `D'`, so Le’s net isomorphism lemma applies.
     refine net_iso_implies_semilinear (by omega : 3 ≤ D.ncard) M hM (fun d hd => ?_)
     by_contra hno
     have hm : d ∈ F_bad := ⟨hd, hno⟩

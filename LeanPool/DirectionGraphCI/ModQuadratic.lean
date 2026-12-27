@@ -910,7 +910,8 @@ theorem semilinear_of_conj_scalar_isFLinear {F : Type*} [Field F] [Finite F]
   rw [twistY_symm_fst, twistY_symm_snd, mul_pow,
     ← frobPowEquiv_apply j ((frobPowEquiv F j).symm (h.symm y).2), RingEquiv.apply_symm_apply]
 
-/-- Pure Finset double-counting helper for Lemma 4: if `Fx_fin` has size `s + 1` (`s ≥ 2`),
+/-- Finite-set double counting in the proof of Le’s Lemma 4.2.
+If `Fx_fin` has size `s + 1` (`s ≥ 2`),
 `Ex_fin` has size `e - 1` with `2 * e ≤ s ^ 2 + 1`, and every `m ∈ Fx_fin` meets `s` elements of
 `Ex_fin`, then there exist two distinct `y₁ ≠ y₂` in `Ex_fin` each meeting at least `3` elements
 of `Fx_fin`. -/
@@ -1028,7 +1029,7 @@ private theorem map_smul_of_preserves_baerSets {F : Type*} [Field F] [Fintype F]
     ext <;> dsimp <;> ring
   exact hTc_Flin
 
-/-- Regulus geometric step of Lemma 4 (Steps D1 + D2): once `F_x ⊆ PG1 F` has size `s + 1` and
+/-- Regulus geometry in the proof of Le’s Lemma 4.2: once `F_x ⊆ PG1 F` has size `s + 1` and
 `x, y₁, y₂` are three pairwise distinct points of `PG1 F` such that `x` meets every `m ∈ F_x` and
 each of `y₁, y₂` meets at least `3` points of `F_x` under `N_K`, every `N_K`-conjugate scalar map
 is `F`-linear! -/
@@ -1460,7 +1461,8 @@ private theorem degrees_of_quadratic_incidence {F : Type*} [Field F] [Fintype F]
     exact Nat.eq_of_mul_eq_mul_right (by omega : 0 < s - 1) hsum_eq.symm
   exact ⟨hdeg_E, hdeg_F⟩
 
-/-- Core dichotomy of Lemma 4: EITHER `N_K` maps every `1`-dimensional `F`-subspace in `D`
+/-- Dichotomy in the proof of Le’s Lemma 4.2.
+Either `N_K` maps every `1`-dimensional `F`-subspace in `D`
 onto a `1`-dimensional `F`-subspace, OR every `N_K`-conjugate scalar map is `F`-linear! -/
 private theorem quadratic_conj_isFLinear_or_lines {F : Type*} [Field F] [Fintype F]
     {D D' : Set (PG1 F)} {K : Subfield F}
@@ -1610,7 +1612,7 @@ private theorem quadratic_conj_isFLinear_or_lines {F : Type*} [Field F] [Fintype
       (Ne.symm (Set.mem_singleton_iff.not.mp hy₂Ex.2))
       hy12 (fun m hm => hm.2) (hconv y₁ ▸ h3_1) (hconv y₂ ▸ h3_2)
 
-/-- **Lemma 4 (`PROOF.md` Section 4, Quadratic Case `q = s ^ 2`, `M_K ∈ GL(4, s)`)**:
+/-- **Quadratic case `q = s ^ 2` (Le, Lemma 4.2)**:
 whenever `Fintype.card F = (Nat.card K) ^ 2`, `3 ≤ D.ncard`, `D'.ncard = D.ncard`,
 `2 * D.ncard ≤ Fintype.card F + 1`, and `M_K : (F × F) ≃ₗ[K] (F × F)` maps `connSet F D` to
 `connSet F D'`, there exists a semilinear permutation `g` mapping `connSet F D` to `connSet F D'`.

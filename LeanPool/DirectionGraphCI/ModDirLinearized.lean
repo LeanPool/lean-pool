@@ -22,9 +22,9 @@ import Mathlib.RingTheory.Polynomial.Basic
 /-!
 # Linearized Projection and Uniform Line Sizes for the Finite-Field Direction Theorem
 
-This module develops the intermediate machinery for the Ball–Blokhuis–Brouwer–Storme–Szőnyi (1999)
-and Ball (2003) Direction Theorem over a finite field `F` of cardinality `q = p ^ h`
-(`p = ringChar F`):
+This module develops the intermediate machinery for the direction theorem of Blokhuis, Ball,
+Brouwer, Storme, and Szőnyi (1999) and Ball (2003) over a finite field `F` of cardinality
+`q = p ^ h` (`p = ringChar F`):
 
 1. **Case `s = 1` lower bound (`FiniteField.case_s_eq_one_bound`)**: if
    `IsMaxDirectionPrimePow 0 f`, then `q + 3 ≤ 2 * (directionSet f).ncard`, via the derivative of
@@ -474,9 +474,9 @@ private lemma rootMultiplicity_coeff_one_redeiPoly {g : F → F} (hg0 : g 0 = 0)
   rw [Finset.card_insert_of_notMem h0not] at hcard
   omega
 
-/-- **Uniform line intersection counts (BBBSSz 1999)**: if `HasLineMultiplicityDvd (p ^ e) f`
-with `1 ≤ e`, then for every direction `d`, all nonempty lines of slope `d` meet the graph of `f`
-in the exact same number of points. -/
+/-- **Derived uniformity of nonempty line intersection counts.**
+If `HasLineMultiplicityDvd (p ^ e) f` with `1 ≤ e`, all nonempty lines of a fixed slope `d`
+meet the graph of `f` in the same number of points. -/
 theorem uniform_lineIntersectionCount_of_one_lt_pow {e : ℕ} {f : F → F}
     (he : HasLineMultiplicityDvd (ringChar F ^ e) f) (he1 : 1 ≤ e) (d : F) :
     ∀ x y : F,
@@ -526,9 +526,12 @@ theorem uniform_lineIntersectionCount_of_one_lt_pow {e : ℕ} {f : F → F}
     rw [lineIntersectionCount_def]; exact (Set.ncard_pos (Set.toFinite _)).mpr ⟨y, rfl⟩
   omega
 
-/-- **Lower bound (BBBSSz 1999)**: if `IsMaxDirectionPrimePow e f` with `1 ≤ e` and
-`ringChar F ^ e < Nat.card F`, then `Nat.card F / ringChar F ^ e + 1 ≤ (directionSet f).ncard`,
-and there exists `d₀ ∈ directionSet f` whose nonempty lines all have size exactly `ringChar F ^ e`.
+/-- **Lower bound (Ball 2003, Theorem 1.1)**: for maximal multiplicity `s = p ^ e` with
+`1 ≤ e` and `s < q`, the direction count is at least `q / s + 1`. This includes the case `s = 2`
+left open for this bound by Blokhuis, Ball, Brouwer, Storme, and Szőnyi (1999).
+The proof also produces a direction whose nonempty lines meet the graph in exactly `s` points.
+
+See [Ball (2003)](https://web.mat.upc.edu/simeon.michael.ball/hassedirection.pdf).
 -/
 theorem exists_dir_exact_lineSize_and_lower_bound {e : ℕ} {f : F → F}
     (hmax : IsMaxDirectionPrimePow e f) (he1 : 1 ≤ e) (hlt : ringChar F ^ e < Nat.card F) :

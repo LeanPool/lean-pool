@@ -192,8 +192,9 @@ end SubmoduleOfDir
 
 section ThreeCosetsLemmas
 
-/-- **Lemma 1(1) (Additive 3-lines stabilizer on `W × W`)**: any additive endomorphism
-`f : (W × W) →+ (W × W)` preserving `W × {0}`, `{0} × W`, and `{(w, w) | w : W}` has the form
+/-- **Additive three-line stabilizer** (used in the proof of Le’s Lemma 2.2).
+Any additive endomorphism `f : (W × W) →+ (W × W)` preserving the two coordinate axes and
+the diagonal has the form
 `f (x, y) = (u x, u y)` for an additive endomorphism `u : W →+ W`. -/
 theorem addMonoidHom_stabilizing_three_lines {W : Type*} [AddCommGroup W]
     (f : (W × W) →+ (W × W))
@@ -227,8 +228,9 @@ theorem addMonoidHom_stabilizing_three_lines {W : Type*} [AddCommGroup W]
   · rw [h2 y, add_zero]; rfl
   · rw [h1 x, zero_add, hv_eq y]
 
-/-- `AddEquiv` version of Lemma 1(1): an additive equivalence `f : (W × W) ≃+ (W × W)`
-stabilizing `W × {0}`, `{0} × W`, and `Δ_W` acts coordinatewise via an `u : W ≃+ W`. -/
+/-- Equivalence form of the additive three-line stabilizer. An additive equivalence
+`f : (W × W) ≃+ (W × W)` stabilizing the two coordinate axes and the diagonal acts
+coordinatewise via an `u : W ≃+ W`. -/
 theorem addEquiv_stabilizing_three_lines {W : Type*} [AddCommGroup W]
     (f : (W × W) ≃+ (W × W))
     (h1 : ∀ x : W, (f (x, 0)).2 = 0)
@@ -408,9 +410,10 @@ private theorem exists_threeAddSubgroupsCoord {V : Type*} [AddCommGroup V]
       rw [hv_eq]
       exact w.2
 
-/-- **Section 3 Coset-Affineness Claim (MPY 2026)**: if `U₁, U₂, U₃ ≤ V` and `L₁, L₂, L₃ ≤ V'`
-are pairwise complementary additive subgroups and `f : V → V'` fixes `0` and maps cosets of `Uᵢ`
-into cosets of `Lᵢ` (`i = 1, 2, 3`), then `f` is additive (`f (x + y) = f x + f y`). -/
+/-- **Additive-group generalization of the claim in MPY (2026), Section 3.**
+The source uses a bijection of finite prime-field vector spaces mapping cosets onto cosets.
+Here each triple consists of pairwise complementary additive subgroups. An origin-preserving
+map taking each source coset into a corresponding target coset is additive. -/
 theorem map_add_of_three_cosets {V V' : Type*} [AddCommGroup V] [AddCommGroup V']
     (U₁ U₂ U₃ : AddSubgroup V) (L₁ L₂ L₃ : AddSubgroup V')
     (hU12i : U₁ ⊓ U₂ = ⊥) (hU12s : U₁ ⊔ U₂ = ⊤)
@@ -670,8 +673,9 @@ private theorem exists_ringEquivProd_of_norm_net_iso {F : Type*} [Field F] [Fini
   rw [← himg_eq]
   exact ⟨fun hw => ⟨w, hw, rfl⟩, fun ⟨u, hu, heq⟩ => (ringEquivProd τ).injective heq ▸ hu⟩
 
-/-- **Lemma 1(2) (Net isomorphism without `(G2)`)**: if `3 ≤ D.ncard` and `M : (F × F) ≃+ (F × F)`
-maps `connSet F D` to `connSet F D'` while mapping every `1`-dimensional `F`-subspace in `D`
+/-- **Net isomorphism without `(G2)` (Le, Lemma 2.2).**
+If `3 ≤ D.ncard` and `M : (F × F) ≃+ (F × F)` maps `connSet F D` to `connSet F D'`
+while mapping every `1`-dimensional `F`-subspace in `D`
 onto a `1`-dimensional `F`-subspace, then there exists `g : (F × F) ≃+ (F × F)` with
 `IsSemilinearPerm g` mapping `connSet F D` to `connSet F D'`. -/
 theorem net_iso_implies_semilinear {F : Type*} [Field F] [Finite F]
@@ -846,8 +850,10 @@ private theorem exists_linearEquiv_infty_eq {F : Type*} [Field F] [Finite F] (d 
     (Finset.ne_of_mem_erase hd₃).symm
   exact ⟨L, h1⟩
 
-/-- **MPY Lemma 2.2 (via Ball 2003, `ModDirTheorem`)**: if `2 * D.ncard ≤ Fintype.card F + 1`,
-`S ⊆ F × F` is a `q`-clique of `directionGraph F D` containing `0`, then:
+/-- **Origin-containing form of MPY (2026), Lemma 2.2.**
+The source treats affine cliques. This form fixes the origin and records the stronger
+subfield-dependent direction bound obtained using Ball’s theorem in `ModDirTheorem`.
+If `2 * D.ncard ≤ Fintype.card F + 1` and `S` is a `q`-clique containing `0`, then:
 1. `S` is closed under subtraction (`∀ u ∈ S, ∀ v ∈ S, u - v ∈ S`, hence an `AddSubgroup`), and
 2. either `S = (d.submodule : Set (F × F))` for some `d ∈ D` (an `F`-line), OR there exists a
    proper subfield `K : Subfield F` (`2 < Nat.card K` and `Nat.card K < Fintype.card F`) such that
@@ -1135,10 +1141,12 @@ private theorem addSubgroup_sup_eq_top_of_ncard_eq {F : Type*} [Field F] [Fintyp
   obtain ⟨⟨a, b⟩, rfl⟩ := hsurj v
   exact AddSubgroup.add_mem_sup a.2 b.2
 
-/-- **MPY Theorem 4.1 (`arXiv:2612.04430v1`, Section 4)**: when `3 ≤ D.ncard`, `D'.ncard = D.ncard`,
-and `2 * D.ncard ≤ Fintype.card F + 1`, any isomorphism `directionGraph F D ≃g directionGraph F D'`
-translates to an additive equivalence `M : (F × F) ≃+ (F × F)` mapping `connSet F D` onto
-`connSet F D'`. -/
+/-- **Normalized existence consequence of MPY (2026), Theorem 4.1.**
+Assume that the direction sets have equal size, `3 ≤ D.ncard`, and
+`2 * D.ncard ≤ Fintype.card F + 1`. An isomorphism yields an additive equivalence
+`M : (F × F) ≃+ (F × F)` carrying `connSet F D` onto `connSet F D'`.
+The source proves affineness for every isomorphism with `3 ≤ |D| ≤ q - 2` and normality of the
+translation group. See [MPY, Section 4](https://arxiv.org/html/2612.04430v1#S4). -/
 theorem exists_addEquiv_connSet_of_iso {F : Type*} [Field F] [Fintype F]
     {D D' : Set (PG1 F)} (hD3 : 3 ≤ D.ncard) (hcard_eq : D'.ncard = D.ncard)
     (h2D : 2 * D.ncard ≤ Fintype.card F + 1)

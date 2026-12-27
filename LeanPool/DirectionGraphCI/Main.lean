@@ -48,11 +48,11 @@ theorem everyDirectionGraphIsCI : EveryDirectionGraphIsCI := by
           exact M₁.map_smul ⟨x, hxK⟩ v }
     exact ⟨M, linearEquiv_isSemilinearPerm M_F, hM⟩
   · rcases eq_or_lt_of_le (show 2 ≤ d by omega) with hd_eq2 | hd_gt2
-    · -- Quadratic prime-square case `d = 2`: Lemma 4 (`quadratic_semilinear`)!
+    · -- Quadratic prime-square case `d = 2` (Le, Lemma 4.2).
       subst hd_eq2
       have hq_sq : Fintype.card F = Nat.card K₁ ^ 2 := by rw [hcardF, hK₁_card]
       exact quadratic_semilinear (by omega) hq_p K₁ hq_sq (by omega) hcard_eq h2D M₁ hM
-    · -- General degree `d ≥ 3`: split on `(p, d) = (2, 6)` vs Zsigmondy + Lemma 3(i)!
+    · -- For `d ≥ 3`, use Le’s Lemma 4.3 at `q = 64` and Sylow rigidity in the other cases.
       by_cases hex64 : ringChar F = 2 ∧ d = 6
       · obtain ⟨hp2, hd6⟩ := hex64
         have hq64 : Fintype.card F = 64 := by rw [hcardF, hp2, hd6]; decide
