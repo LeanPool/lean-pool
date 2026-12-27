@@ -35,9 +35,7 @@ shares are declared inputs; no C19 result (Greg D. Partin, MIT)
 is copied or restated.
 -/
 
-namespace LeanPool
-
-namespace DesiSigmaDensity
+namespace LeanPool.DesiSigmaDensity
 
 public section
 
@@ -291,9 +289,3 @@ theorem sigma_band_excludes_narrow {lo hi : Rat} (h : hi - lo < 3241 / 1000) :
   rw [absRat_of_nonneg (by grind)] at hb
   grind
 
-
-end
-
-end DesiSigmaDensity
-
-end LeanPool
