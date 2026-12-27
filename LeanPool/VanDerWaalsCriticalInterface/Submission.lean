@@ -19,7 +19,6 @@ open LeanPool.VanDerWaalsCriticalInterface
 
 challenge_pair
 
-public section
 
 public theorem vdw_profile_exact_challenge :
     ∀ {a b R T V sigma : Rat} (_ha : 0 < a)
