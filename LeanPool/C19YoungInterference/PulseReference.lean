@@ -20,10 +20,12 @@ noncomputable section
 open PeriodicSampling ScreenPlacement Radial ScreenPulse C19Core.CoarseGraining Filter
 open scoped Topology
 
+/-- Long-wave speed from the C19 transverse spring coefficient. -/
 def speed : ℝ := Real.sqrt 12
 
 theorem speed_pos : 0 < speed := by unfold speed; positivity
 
+/-- Spatial Hessian of the outgoing reference, extended by zero at its center. -/
 def spaceHessian (center : Point) (t : ℝ) (x : Point) : Hessian :=
   let r := separation x center
   if r = 0 then 0 else

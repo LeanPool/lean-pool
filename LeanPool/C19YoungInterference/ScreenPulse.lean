@@ -22,9 +22,11 @@ noncomputable section
 open MeasureTheory Radial Screen Filter
 open scoped Topology BigOperators
 
+/-- Smooth finite-duration emission centered at the specified negative time. -/
 def bump : ContDiffBump (-2 : ℝ) :=
   ⟨1 / 4, 1 / 2, by norm_num, by norm_num⟩
 
+/-- Real pulse profile used for both outgoing launches. -/
 def profile (t : ℝ) : ℝ := bump t
 
 theorem profile_smooth : ContDiff ℝ 4 profile := bump.contDiff
@@ -84,6 +86,7 @@ theorem outgoing_line_smooth {c t : ℝ} (hc : 0 < c) (ht : 0 ≤ t) (x v : Fin 
     unfold pulse
     exact (profile_smooth.contDiffAt.comp s hi).div hdist hR
 
+/-- Complex embedding of the real emitted pulse profile. -/
 def signal (t : ℝ) : ℂ := (profile t : ℂ)
 
 theorem reference_integrable (omega : ℝ) : Integrable (toneIntegrand omega signal) := by

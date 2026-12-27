@@ -26,6 +26,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 def energy (A : V →ₗ[ℝ] V) (a b : V) : ℝ :=
   ‖b - a‖ ^ 2 + ⟪b, A a⟫
 
+/-- Self-adjointness in the real inner product. -/
 def symmetric (A : V →ₗ[ℝ] V) : Prop :=
   ∀ x y, ⟪x, A y⟫ = ⟪y, A x⟫
 

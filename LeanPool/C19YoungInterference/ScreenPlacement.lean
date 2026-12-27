@@ -21,8 +21,10 @@ noncomputable section
 open PeriodicSampling Native Radial Screen Filter
 open scoped BigOperators Topology
 
+/-- Fold a Cartesian point into the chosen primary periodic cell. -/
 def foldPoint (L : ℝ) (x : Point) : Point := fun i => L * Int.fract (x i / L)
 
+/-- Extend a reference wave by folding its spatial arguments. -/
 def periodize (L : ℝ) (u : ℝ → Point → ℝ) : ℝ → Point → ℝ :=
   fun t x => u t (foldPoint L x)
 
@@ -47,11 +49,15 @@ theorem periodize_on_cell (L : ℝ) (hL : 0 < L) (u : ℝ → Point → ℝ)
   rw [(Int.fract_eq_self).2 ⟨div_nonneg hi.1 hL.le, (div_lt_one₀ hL).mpr hi.2⟩]
   field_simp
 
+/-- Screen location at the given range and signed baseline projection. -/
 def detectorPoint (R s : ℝ) : Point := ![R * s, R * Real.sqrt (1 - s ^ 2), 0]
+/-- One source location on the signed baseline. -/
 def portPoint (d : ℝ) : Point := ![d / 2, 0, 0]
 
+/-- Euclidean separation between two Cartesian positions. -/
 def separation (x y : Point) : ℝ := Real.sqrt (∑ i, (x i - y i) ^ 2)
 
+/-- Translate a radial outgoing waveform to a specified source location. -/
 def spherical (u : ℝ → ℝ) (c : ℝ) (center : Point) (t : ℝ) (x : Point) : ℝ :=
   pulse u c t (separation x center)
 

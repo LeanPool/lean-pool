@@ -18,15 +18,19 @@ noncomputable section
 open scoped BigOperators Topology
 open Filter Native
 
+/-- Source displacement supported on one coordinate axis. -/
 def axialBaseline (axis : Fin 3) (distance : ℤ) : Fin 3 → ℤ :=
   fun j => if j = axis then distance else 0
 
+/-- Euclidean magnitude of the integer wavevector. -/
 def waveIndexNorm (k : Fin 3 → ℤ) : ℝ :=
   Real.sqrt (∑ j, (k j : ℝ) ^ 2)
 
+/-- Signed projection of the wave direction onto the baseline axis. -/
 def angleSine (k : Fin 3 → ℤ) (axis : Fin 3) : ℝ :=
   (k axis : ℝ) / waveIndexNorm k
 
+/-- Wavelength in lattice coordinates at the selected periodic wave index. -/
 def wavelength (N : ℕ) (pitch : ℝ) (k : Fin 3 → ℤ) : ℝ :=
   pitch * N / waveIndexNorm k
 

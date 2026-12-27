@@ -80,6 +80,7 @@ theorem symmetric_remainder (f : ℝ → ℝ) (hf : ContDiff ℝ 4 f) (M : ℝ)
 /-- A compatible directional line is specified by the three samples, its
 curvature, and fourth-derivative bound. Its error certificate is derived. -/
 structure LineSample (left mid right second M s : ℝ) where
+  /-- A single smooth directional curve through the three reference samples. -/
   trace : ℝ → ℝ
   smooth : ContDiff ℝ 4 trace
   left_value : trace (-s) = left

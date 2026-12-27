@@ -24,6 +24,7 @@ open scoped Topology
 def tone (omega : ℝ) (g : ℝ → ℂ) : ℂ :=
   ∫ t, phasor (omega * t) * g t
 
+/-- The signal multiplied by its complex demodulation phase. -/
 def toneIntegrand (omega : ℝ) (g : ℝ → ℂ) (t : ℝ) : ℂ :=
   phasor (omega * t) * g t
 
@@ -39,6 +40,7 @@ theorem tone_delay (omega delay : ℝ) (g : ℝ → ℂ) :
   simp only [tone, he, integral_const_mul]
   rw [integral_add_right_eq_self (fun t : ℝ => phasor (omega * t) * g t)]
 
+/-- Arrival signal after geometric spreading and retarded travel time. -/
 def outgoingTrace (speed r : ℝ) (g : ℝ → ℂ) (t : ℝ) : ℂ :=
   ((r⁻¹ : ℝ) : ℂ) * g (t - r / speed)
 
@@ -73,6 +75,7 @@ theorem outgoing_integrable (omega speed r : ℝ) (g : ℝ → ℂ)
   rw [show toneIntegrand omega (outgoingTrace speed r g) = _ from funext he]
   exact ht.const_mul _
 
+/-- Local sum of two retarded arrivals with the chosen launch sign. -/
 def pairTrace (speed r₀ r₁ sign : ℝ) (g : ℝ → ℂ) (t : ℝ) : ℂ :=
   outgoingTrace speed r₀ g t + (sign : ℂ) * outgoingTrace speed r₁ g t
 

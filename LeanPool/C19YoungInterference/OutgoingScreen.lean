@@ -21,8 +21,10 @@ open Native Amplitude Refinement Window Screen ScreenPulse ScreenPlacement
   PulseReference LocalScreen PeriodicSampling Filter
 open scoped Topology
 
+/-- The periodic origin, placed at the physical detector by the shot coordinates. -/
 def detectorSite (m : ℕ) : Torus (meshSize m) := 0
 
+/-- The two periodized outgoing profiles in detector-centered coordinates. -/
 def shot (L R d s sign : ℝ) (offset : Point) (t : ℝ) (x : Point) : ℝ :=
   let p := offset + detectorPoint R s
   periodize L (spherical profile speed (offset + portPoint d)) t (x + p) +
@@ -106,8 +108,11 @@ theorem outgoing_screen (h L R d s sign margin : ℝ) (offset : Point)
     rw [hpos, hF]
     exact detector_trace L R d s sign offset hL hR hs hp _
 
+/-- Side length of a box that clears both pulse fronts during the observation. -/
 def extent (R d : ℝ) : ℝ := 32 * (R + |d| / 2 + 16)
+/-- Coordinate time step divided by site spacing throughout refinement. -/
 def clockRatio : ℝ := 1 / (32 * speed)
+/-- The center of the finite periodic box before moving its origin to the detector. -/
 def origin (R d : ℝ) : Point := fun _ => extent R d / 2
 
 private theorem speed_sq : speed ^ 2 = 12 := Real.sq_sqrt (by norm_num)

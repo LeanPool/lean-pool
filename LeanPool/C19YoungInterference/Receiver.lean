@@ -25,8 +25,10 @@ variable {G : Type*} [AddCommGroup G] [Fintype G]
 /-- Spatial Fourier weight. The sign convention may be chosen in the character. -/
 abbrev Character (G : Type*) [AddCommGroup G] := Multiplicative G →* ℂ
 
+/-- Translate the sampled field by the given baseline displacement. -/
 def translate (d : G) (f : G → ℂ) (x : G) : ℂ := f (x - d)
 
+/-- Measure the coefficient of the field in one group character. -/
 def detect (w : Character G) (f : G → ℂ) : ℂ :=
   ∑ x, w (Multiplicative.ofAdd x) * f x
 

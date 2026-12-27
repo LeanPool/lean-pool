@@ -19,11 +19,14 @@ namespace YoungInterference.Radial
 noncomputable section
 open scoped BigOperators Topology
 
+/-- Outgoing spherical wave with inverse-radius spreading and retarded launch time. -/
 def pulse (g : ℝ → ℝ) (c t r : ℝ) : ℝ := g (t - r / c) / r
 
+/-- First radial derivative of an outgoing spherical wave. -/
 def firstRadius (g g₁ : ℝ → ℝ) (c t r : ℝ) : ℝ :=
   -g₁ (t - r / c) / (c * r) - g (t - r / c) / r ^ 2
 
+/-- Second radial derivative of an outgoing spherical wave. -/
 def secondRadius (g g₁ g₂ : ℝ → ℝ) (c t r : ℝ) : ℝ :=
   g₂ (t - r / c) / (c ^ 2 * r) + 2 * g₁ (t - r / c) / (c * r ^ 2) + 2 * g (t - r / c) / r ^ 3
 
@@ -120,8 +123,10 @@ theorem distance_derivative (x v : Fin 3 → ℝ) (s r : ℝ) (hr : 0 < r)
     field_simp
 
 
+/-- Projection of the point on a direction along its Cartesian line. -/
 def lineDot (x v : Fin 3 → ℝ) (s : ℝ) : ℝ := ∑ i, (x i + s * v i) * v i
 
+/-- Distance from the radial center along a Cartesian line. -/
 def lineRadius (x v : Fin 3 → ℝ) (s : ℝ) : ℝ := Real.sqrt (∑ i, (x i + s * v i) ^ 2)
 
 theorem lineRadius_hasDerivAt (x v : Fin 3 → ℝ) (s : ℝ) (hr : 0 < lineRadius x v s) :

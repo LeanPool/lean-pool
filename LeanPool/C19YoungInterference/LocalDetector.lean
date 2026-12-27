@@ -24,16 +24,21 @@ open Filter
 /-- The same finite support and time weights are used in every control run.
 A physical detector can use a compact region and a common clock reference. -/
 structure LocalDetector (N : ℕ) (Event : Type*) where
+  /-- Location at which the specified event samples the transverse component. -/
   site : Event → Torus N
+  /-- Native layer used at the specified sampling event. -/
   time : Event → ℕ
+  /-- Complex weight of the specified local sample in the detector record. -/
   weight : Event → ℂ
 
 namespace LocalDetector
 variable {N : ℕ} {Event : Type*} [Fintype Event]
 
+/-- Weighted sum of transverse scalar samples at the detector events. -/
 def record (D : LocalDetector N Event) (f : ℕ → Torus N → ℝ) : ℂ :=
   ∑ j, D.weight j * (f (D.time j) (D.site j) : ℂ)
 
+/-- Sum of absolute weights controlling the detector error. -/
 def recordWeight (D : LocalDetector N Event) : ℝ :=
   ∑ j, ‖D.weight j‖
 
@@ -46,12 +51,15 @@ theorem record_error (D : LocalDetector N Event) (f g : ℕ → Torus N → ℝ)
   rw [← mul_sub, ← Complex.ofReal_sub, norm_mul, Complex.norm_real, Real.norm_eq_abs]
   exact mul_le_mul_of_nonneg_left (hb j) (norm_nonneg _)
 
+/-- Detector record of the exact nonlinear transverse history. -/
 def nativeRecord (D : LocalDetector N Event) (h a : ℝ) (u v : Scalar N) : ℂ :=
   D.record (fun n x => launched h (transverse u) (transverse v) a n x 1)
 
+/-- Record of the transverse first variation with respect to launch strength. -/
 def tangentRecord (D : LocalDetector N Event) (h : ℝ) (u v : Scalar N) : ℂ :=
   D.record (fun n x => tangent h (transverse u) (transverse v) n x 1)
 
+/-- Detector record of the scaled transverse remainder. -/
 def residualRecord (D : LocalDetector N Event) (h a : ℝ) (u v : Scalar N) : ℂ :=
   D.record (fun n x => (history h a u v n).error x)
 

@@ -18,12 +18,17 @@ namespace YoungInterference.ScreenWitness
 noncomputable section
 open Native Amplitude Stage1Native
 
+/-- Initially quiet sensor one edge-neighbor step from both launch sites. -/
 def sensor : Torus 8 := ![0, 0, 1]
+/-- First launch site, represented periodically by coordinate minus one. -/
 def leftPort : Torus 8 := ![7, 0, 0]
+/-- Second launch site on the positive side of the baseline. -/
 def rightPort : Torus 8 := ![1, 0, 0]
 
+/-- A unit perturbation confined to the selected cubic site. -/
 def point (p : Torus 8) : Scalar 8 := fun x => if x = p then 1 else 0
 
+/-- Two separated point preparations with a selectable sign on the second launch. -/
 def shot (s : ℝ) : Scalar 8 := fun x => point leftPort x + s * point rightPort x
 
 private theorem left_edge (d : C19Neighbor) :

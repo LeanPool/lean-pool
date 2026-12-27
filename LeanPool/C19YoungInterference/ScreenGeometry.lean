@@ -108,6 +108,7 @@ def amplitude (d s k invR sign : ℝ) : ℂ :=
     (sign : ℂ) * (↑(radius (d * invR / 2) s)⁻¹ : ℂ) *
       phasor (k * pathDifference d s invR)
 
+/-- Squared modulus of the two-source amplitude with common range scaling. -/
 def intensity (d s k invR sign : ℝ) : ℝ :=
   Complex.normSq (amplitude d s k invR sign)
 

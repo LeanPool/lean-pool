@@ -18,13 +18,17 @@ namespace YoungInterference.PeriodicSampling
 noncomputable section
 open Native Amplitude Refinement Sampling C19Core.CoarseGraining Stage1Native.SharedAction
 
+/-- Cartesian position or displacement in three real coordinates. -/
 abbrev Point := Fin 3 → ℝ
 
+/-- Physical coordinate of a periodic site at the specified box size. -/
 def position {N : ℕ} (L : ℝ) (x : Torus N) : Point :=
   fun j => (L / N) * (x j).val
 
+/-- Real displacement vector of a native C19 step. -/
 def direction (v : LeanDirac.C19Neighbor) : Point := fun j => LeanDirac.c19Coord j v
 
+/-- A line through the given point along the selected displacement. -/
 def line (x v : Point) (s : ℝ) : Point := fun j => x j + s * v j
 
 @[simp] theorem line_zero (x v : Point) : line x v 0 = x := by
@@ -79,7 +83,9 @@ theorem along_shift {N : ℕ} [NeZero N] (L : ℝ) (u : ℝ → Point → ℝ)
 curvature data must be the derivatives of those curves, not independently
 chosen source or phase data. -/
 structure Reference (L T Mx Mt : ℝ) where
+  /-- One continuous physical wave supplying the samples at every refinement. -/
   field : ℝ → Point → ℝ
+  /-- The spatial second derivatives associated with the reference wave. -/
   hessian : ℝ → Point → Hessian
   periodic : Periodic L field
   spatialSmooth : ∀ t ∈ Set.Icc 0 T, ∀ x v, ContDiff ℝ 4 (fun s => field t (line x (direction v) s))
@@ -135,6 +141,7 @@ private theorem derivative_pair {f g : ℝ → ℝ} {a : ℝ} (n : ℕ) (b : ℝ
       iteratedDeriv n f a + b * iteratedDeriv n g a := by
   rw [iteratedDeriv_fun_add hf (contDiffAt_const.mul hg), iteratedDeriv_const_mul_field]
 
+/-- Superpose two references and add their absolute weighted error bounds. -/
 def Reference.pair {L T Mx Mt Nx Nt : ℝ} (U : Reference L T Mx Mt) (V : Reference L T Nx Nt)
     (b : ℝ) : Reference L T (Mx + |b| * Nx) (Mt + |b| * Nt) where
   field := fun t x => U.field t x + b * V.field t x
@@ -181,6 +188,7 @@ def Reference.pair {L T Mx Mt Nx Nt : ℝ} (U : Reference L T Mx Mt) (V : Refere
           rw [abs_mul]
           exact mul_le_mul_of_nonneg_left (V.temporalFourth t x a ha) (abs_nonneg _)))
 
+/-- Sample the reference at one native layer and periodic site. -/
 def sample {N : ℕ} (h L : ℝ) (F : ℝ → Point → ℝ) (n : ℕ) (x : Torus N) : ℝ :=
   F ((n : ℝ) * (h * (L / N))) (position L x)
 

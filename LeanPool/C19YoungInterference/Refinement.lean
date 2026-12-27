@@ -23,6 +23,7 @@ open scoped Topology BigOperators
 open Filter
 open C19Core.CoarseGraining
 
+/-- The C19 neighbor geometry with periodic site coordinates. -/
 def periodicGeometry (N : ℕ) : LeanDirac.C19Lattice (Torus N) where
   neighbor := shift
   neighbor_reverse x d := by
@@ -43,6 +44,7 @@ theorem spring_native {N : ℕ} (f : Scalar N) (x : Torus N) :
   change 2 * (Stage1Native.c19Weight d * (f (shift x d) - f x)) = _
   ring
 
+/-- Defect obtained by inserting three sampled layers into the centered spring step. -/
 def positionResidual {N : ℕ} (h : ℝ) (f : ℕ → Scalar N) (n : ℕ) (x : Torus N) : ℝ :=
   (f (n + 2) x - f (n + 1) x) - (f (n + 1) x - f n x) + h ^ 2 * (2 * scalarLap (f (n + 1)) x)
 
@@ -78,6 +80,7 @@ theorem residual_bound {N : ℕ} (h eps Mx Mt : ℝ)
       add_le_add ht' (mul_le_mul_of_nonneg_left hs' (sq_nonneg _))
     _ = _ := by ring
 
+/-- Real transverse history of the weak-launch spring dynamics. -/
 def tangentScalar {N : ℕ} (h : ℝ) (u v : Scalar N) (n : ℕ) : Scalar N :=
   fun x => tangent h (transverse u) (transverse v) n x 1
 
@@ -148,6 +151,7 @@ def meshSize (m : ℕ) : ℕ := (m + 1) ^ 2
 instance meshSize_neZero (m : ℕ) : NeZero (meshSize m) :=
   ⟨by unfold meshSize; positivity⟩
 
+/-- Physical pitch of the square-index refinement of a fixed box. -/
 def spacing (L : ℝ) (m : ℕ) : ℝ := L / ((m + 1 : ℕ) : ℝ) ^ 2
 
 theorem fixed_scale_bound (h L C T : ℝ) (_hL : 0 ≤ L) (hC : 0 ≤ C)

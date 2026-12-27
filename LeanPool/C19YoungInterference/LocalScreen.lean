@@ -32,6 +32,7 @@ theorem time_extent (h L : ℝ) (m : ℕ) :
   rw [Nat.cast_pow]
   field_simp
 
+/-- One-site time-window detector on the specified refinement grid. -/
 def screenDetector (h L omega : ℝ) (m : ℕ) (x : Torus (meshSize m)) :
     LocalDetector (meshSize m) (Fin (meshSize m)) :=
   detector (meshSize m) (meshSize m) x omega (step h L m)
@@ -120,6 +121,7 @@ theorem fixed_window_record (h L omega C D : ℝ) (hh : 0 ≤ h) (hL : 0 ≤ L)
     simpa using (hEzero.add (hszero.const_mul D)).const_mul (h * L)
   exact tendsto_iff_norm_sub_tendsto_zero.mpr (squeeze_zero (fun _ => norm_nonneg _) hbound hall)
 
+/-- Power after dividing out launch amplitude and inverse screen distance. -/
 def observedPower {N : ℕ} {I : Type*} [Fintype I] (D : LocalDetector N I)
     (h a invR : ℝ) (u v : Scalar N) : ℝ :=
   Complex.normSq ((D.nativeRecord h a u v / (a : ℂ)) / (invR : ℂ))

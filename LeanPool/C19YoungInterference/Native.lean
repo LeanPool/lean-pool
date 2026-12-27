@@ -22,11 +22,15 @@ open scoped BigOperators
 namespace Native
 open LeanEinstein.Stage1.InfiniteDynamics
 
+/-- The three-dimensional periodic lattice of the given side length. -/
 abbrev Torus (N : ℕ) := Fin 3 → ZMod N
+/-- A real three-component field on the periodic lattice at one time layer. -/
 abbrev Layer (N : ℕ) := Torus N → Fin 3 → ℝ
 
+/-- Reduce integer coordinates modulo the periodic side length. -/
 def wrap {N : ℕ} (x : CubicSite) : Torus N := fun j => x j
 
+/-- Move a periodic site by a single native C19 displacement. -/
 def shift {N : ℕ} (x : Torus N) (d : C19Neighbor) : Torus N :=
   fun j => x j + c19Coord j d
 
@@ -35,16 +39,21 @@ theorem wrap_neighbor {N : ℕ} (x : CubicSite) (d : C19Neighbor) :
   ext j
   simp [infiniteGeometry, wrap, shift]
 
+/-- Weighted C19 difference operator on one real field component. -/
 def laplace {N : ℕ} (u : Layer N) (x : Torus N) (j : Fin 3) : ℝ :=
   ∑ d : C19Neighbor, c19Weight d * (u x j - u (shift x d) j)
 
+/-- Squared Euclidean amplitude of the real three-component field at one site. -/
 def radiusSq (v : Fin 3 → ℝ) : ℝ := ∑ j, (v j) ^ 2
 
+/-- Radial restoring coefficient on the real zero-matter slice. -/
 def well (v : Fin 3 → ℝ) : ℝ := 3 * (radiusSq v - 19 ^ 2) ^ 5 / 19 ^ 8
 
+/-- Next real layer in the exact centered zero-matter recurrence. -/
 def layerStep {N : ℕ} (h : ℝ) (p q : Layer N) : Layer N :=
   fun x j => 2 * q x j - p x j - h ^ 2 * (well (q x) * q x j + 2 * laplace q x j)
 
+/-- Embed a real periodic layer into the complex infinite native fields. -/
 def lift {N : ℕ} (u : Layer N) : Field :=
   ⟨0, fun x j => (u (wrap x) j : ℂ)⟩
 
@@ -90,6 +99,7 @@ theorem lift_next {N : ℕ} (h : ℝ) (p q : Layer N) :
   cases hc
   rfl
 
+/-- Evolve the real periodic slices from two initial time layers. -/
 def layers {N : ℕ} (h : ℝ) (p q : Layer N) : ℕ → Layer N
   | 0 => p
   | 1 => q
@@ -111,6 +121,7 @@ theorem variational_history {N : ℕ} (h : ℝ) (p q : Layer N) :
   rw [← he]
   exact free h (lift p) (lift q)
 
+/-- Homogeneous norm-19 radial reference with zero transverse components. -/
 def reference {N : ℕ} : Layer N := fun _ j => if j = 0 then 19 else 0
 
 @[simp] theorem reference_radiusSq {N : ℕ} (x : Torus N) :
@@ -123,17 +134,21 @@ theorem fixed_reference {N : ℕ} (h : ℝ) :
   simp [layerStep, well, laplace, reference]
   split <;> ring
 
+/-- Centered spring step in the linearized transverse dynamics. -/
 def linearStep {N : ℕ} (h : ℝ) (p q : Layer N) : Layer N :=
   fun x j => 2 * q x j - p x j - h ^ 2 * (2 * laplace q x j)
 
+/-- First-variation history with the specified two initial perturbations. -/
 def tangent {N : ℕ} (h : ℝ) (p q : Layer N) : ℕ → Layer N
   | 0 => p
   | 1 => q
   | n + 2 => linearStep h (tangent h p q n) (tangent h p q (n + 1))
 
+/-- Add an amplitude-scaled disturbance to the homogeneous reference. -/
 def prepare {N : ℕ} (a : ℝ) (p : Layer N) : Layer N :=
   reference + a • p
 
+/-- Exact periodic history prepared with the given perturbation amplitude. -/
 def launched {N : ℕ} (h : ℝ) (p q : Layer N) (a : ℝ) (n : ℕ) : Layer N :=
   layers h (prepare a p) (prepare a q) n
 

@@ -19,12 +19,15 @@ noncomputable section
 open Native Stage1Native Stage1Native.SharedAction
 open LeanEinstein.Stage1.InfiniteDynamics
 
+/-- Coordinatewise distance at most the given number of cube hops. -/
 def within (x y : CubicSite) (r : ℕ) : Prop :=
   ∀ j, |y j - x j| ≤ (r : ℤ)
 
+/-- Equality of both native fields at a specified site. -/
 def sameSite (x : CubicSite) (u v : Field) : Prop :=
   u.psi x = v.psi x ∧ u.chi x = v.chi x
 
+/-- Equality of both native fields throughout a cube of the given radius. -/
 def sameBox (x : CubicSite) (r : ℕ) (u v : Field) : Prop :=
   ∀ y, within x y r → sameSite y u v
 

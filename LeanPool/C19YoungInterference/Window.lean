@@ -22,8 +22,10 @@ open MeasureTheory
 open scoped BigOperators Topology Interval
 open Screen Native Amplitude Refinement Filter
 
+/-- Coordinate time at the given native layer. -/
 def time (step : ℝ) (n : ℕ) : ℝ := n * step
 
+/-- Exact phasor integral across one detector time panel. -/
 def phaseWeight (omega step : ℝ) (n : ℕ) : ℂ :=
   ∫ t in time step n..time step (n + 1), phasor (omega * t)
 
@@ -51,6 +53,7 @@ theorem weight_bound (omega step : ℝ) (hs : 0 ≤ step) (n : ℕ) :
     (C := 1) (fun t _ => (phasor_norm _).le)
   simpa [phaseWeight, time_diff, abs_of_nonneg hs] using ht
 
+/-- Time-panel demodulation with the signal sampled at each panel start. -/
 def quadrature (omega step : ℝ) (count : ℕ) (f : ℝ → ℂ) : ℂ :=
   ∑ j : Fin count, phaseWeight omega step j.val * f (time step j.val)
 

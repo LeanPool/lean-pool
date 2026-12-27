@@ -23,8 +23,10 @@ open Native Amplitude Stage1Native
 open scoped BigOperators RealInnerProductSpace
 
 variable {N : ℕ} [NeZero N]
+/-- Real square-summable scalar fields on the finite periodic lattice. -/
 abbrev Grid (N : ℕ) := EuclideanSpace ℝ (Torus N)
 
+/-- The site permutation induced by one periodic neighbor translation. -/
 def shiftPerm (v : C19Neighbor) : Equiv.Perm (Torus N) :=
   Equiv.addRight (shift 0 v)
 
@@ -54,6 +56,7 @@ private theorem reverse_weight (v : C19Neighbor) : c19Weight (c19Reverse v) = c1
 private theorem weight_total : ∑ v : C19Neighbor, c19Weight v = 24 := by
   exact C19Core.CoarseGraining.weights_sum
 
+/-- Time-step-scaled positive spring operator on the finite grid. -/
 def operator (h : ℝ) : Grid N →ₗ[ℝ] Grid N where
   toFun u := WithLp.toLp 2 (fun x => h ^ 2 * (2 * scalarLap u x))
   map_add' u v := by
