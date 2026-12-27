@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 AgcDarkGalaxy contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
@@ -8,48 +9,17 @@ module
 /-!
 # AGC 322753: declared inputs and rational toolkit
 
-Candidate only, not a confirmed dark galaxy. Claims only what
-is proved here.
+Monaci, Forbes, Couch, and Brodie (2026), DOI 10.1093/mnras/stag1874,
+supply the rounded astronomical constants and the published mock-visibility
+settings. The December 26 aperture readings and recovery counts used in the
+Lean model are stipulated inputs.
 
-Source for every observational number declared in this file:
-Marco Monaci, Duncan A. Forbes, Warrick J. Couch, and
-Jean P. Brodie, "AGC 322753: A dark galaxy candidate detected
-by ALFALFA and FASHI", MNRAS 552(4), stag1874 (2026),
-DOI 10.1093/mnras/stag1874. The numbers below are declared
-inputs transcribed from that paper (and, where marked, from
-the 2026-12-26 archival reanalysis recorded in
-`agc322753-2026-12-26/results.json`). Lean proves arithmetic
-consequences of the declared inputs and of the declared
-rational models in later modules. Lean does not prove that
-AGC 322753 is a dark galaxy, that it has no stellar
-counterpart, that any limit is the true limit of any survey,
-or that any follow-up observation will detect anything.
-The authors themselves call it a candidate, note it is too
-massive to be totally starless in current models, and do not
-exclude a tidal origin in principle. Those fences are part
-of every claim in this project.
-
-Model conventions, kept rational and abstract on purpose:
-
-* Stellar luminosity is `luminosityOf m q = m / q` at declared
-  mass-to-light ratio `q` (the paper's injection grid uses
-  `M/Lg = 0.5` and `1`).
-* Mean surface brightness inside an abstract shape constant
-  `k` (for a circular aperture `k = pi`, never evaluated) is
-  `surfaceBrightness m q k re = (m / q) / (k * re ^ 2)`.
-  The load-bearing content is the scaling: linear in mass,
-  inverse in `q`, inverse-square in effective radius `re`.
-* Aperture noise is carried squared,
-  `noiseSq sigmaPix area = sigmaPix ^ 2 * area`, so no square
-  root is ever evaluated; signal-to-noise is carried squared
-  for the same reason.
-* Injection-recovery completeness is a plain recovered-over-
-  trials fraction. No binomial model is assumed in the grid
-  theorems; the variance bound is a separate abstract lemma.
-
-Magnitudes are not formalized: every threshold here is a
-flux or surface-brightness inequality, which is the part the
-identifiability argument actually uses.
+At mass-to-light ratio q, m / q gives total luminosity. Mean surface brightness
+inside the half-light radius uses half that luminosity. The model absorbs the
+factor of two into k, so k is twice the geometric aperture coefficient.
+For example, the circular-aperture convention corresponds to twice pi.
+The exact rational results concern this scaling law, squared aperture noise
+and signal-to-noise, and recovered-over-trials fractions on stipulated grids.
 -/
 
 namespace LeanPool.AgcDarkGalaxy
@@ -150,90 +120,71 @@ Declared inputs: Monaci et al. 2026. -/
 Declared input: Monaci et al. 2026. -/
 @[expose] def paperVisibleRadiusOne : Rat := 4
 
-/-- Archival reanalysis injection grid, 2026-12-26: Legacy
-DR10 `g` band, exponential disc, `M/Lg = 0.5`, recovery at
-signal-to-noise above 5, 60 trials per cell. Recovered count
-at stellar mass `5 * 10 ^ 7`, effective radius 2 kpc,
-face-on: 50 of 60. Declared input from
-`agc322753-2026-12-26/results.json`, not a published value. -/
+/-- Stipulated aperture-recovery grid with Legacy DR10 g-band settings:
+exponential disc, mass-to-light ratio 0.5 and 60 trials per cell.
+At mass 5 * 10 ^ 7 solar masses, effective radius 2 kpc, and face-on inclination,
+the stipulated recovered count is 50. -/
 @[expose] def gridRe2M5e7I0 : Rat := 50
 
-/-- Archival grid recovered count, `5 * 10 ^ 7`, radius
-2 kpc, inclination 60 degrees: 60 of 60. Declared input,
-2026-12-26 reanalysis. -/
+/-- Stipulated recovered count, `5 * 10 ^ 7`, radius
+2 kpc, inclination 60 degrees: 60 of 60. Stipulated model input. -/
 @[expose] def gridRe2M5e7I60 : Rat := 60
 
-/-- Archival grid recovered count, `5 * 10 ^ 7`, radius
-2 kpc, inclination 80 degrees: 60 of 60. Declared input,
-2026-12-26 reanalysis. -/
+/-- Stipulated recovered count, `5 * 10 ^ 7`, radius
+2 kpc, inclination 80 degrees: 60 of 60. Stipulated model input. -/
 @[expose] def gridRe2M5e7I80 : Rat := 60
 
-/-- Archival grid recovered count, `5 * 10 ^ 7`, radius
-4 kpc, face-on: 1 of 60. Declared input, 2026-12-26
-reanalysis. -/
+/-- Stipulated recovered count, `5 * 10 ^ 7`, radius
+4 kpc, face-on: 1 of 60. Stipulated model input. -/
 @[expose] def gridRe4M5e7I0 : Rat := 1
 
-/-- Archival grid recovered count, `5 * 10 ^ 7`, radius
-4 kpc, inclination 60 degrees: 4 of 60. Declared input,
-2026-12-26 reanalysis. -/
+/-- Stipulated recovered count, `5 * 10 ^ 7`, radius
+4 kpc, inclination 60 degrees: 4 of 60. Stipulated model input. -/
 @[expose] def gridRe4M5e7I60 : Rat := 4
 
-/-- Archival grid recovered count, `5 * 10 ^ 7`, radius
-4 kpc, inclination 80 degrees: 1 of 60. Declared input,
-2026-12-26 reanalysis. -/
+/-- Stipulated recovered count, `5 * 10 ^ 7`, radius
+4 kpc, inclination 80 degrees: 1 of 60. Stipulated model input. -/
 @[expose] def gridRe4M5e7I80 : Rat := 1
 
-/-- Archival grid recovered count, `5 * 10 ^ 7`, radius
-6 kpc, face-on: 0 of 60. Declared input, 2026-12-26
-reanalysis. -/
+/-- Stipulated recovered count, `5 * 10 ^ 7`, radius
+6 kpc, face-on: 0 of 60. Stipulated model input. -/
 @[expose] def gridRe6M5e7I0 : Rat := 0
 
-/-- Archival grid recovered count, `10 ^ 8`, radius 4 kpc,
-face-on: 50 of 60. Declared input, 2026-12-26 reanalysis. -/
+/-- Stipulated recovered count, `10 ^ 8`, radius 4 kpc,
+face-on: 50 of 60. Stipulated model input. -/
 @[expose] def gridRe4M1e8I0 : Rat := 50
 
-/-- Archival grid recovered count, `10 ^ 8`, radius 4 kpc,
-inclination 60 degrees: 51 of 60. Declared input,
-2026-12-26 reanalysis. -/
+/-- Stipulated recovered count, `10 ^ 8`, radius 4 kpc,
+inclination 60 degrees: 51 of 60. Stipulated model input. -/
 @[expose] def gridRe4M1e8I60 : Rat := 51
 
-/-- Archival grid recovered count, `10 ^ 8`, radius 4 kpc,
-inclination 80 degrees: 58 of 60. Declared input,
-2026-12-26 reanalysis. -/
+/-- Stipulated recovered count, `10 ^ 8`, radius 4 kpc,
+inclination 80 degrees: 58 of 60. Stipulated model input. -/
 @[expose] def gridRe4M1e8I80 : Rat := 58
 
-/-- Archival grid recovered count, `10 ^ 8`, radius 6 kpc,
-face-on: 23 of 60. Declared input, 2026-12-26 reanalysis. -/
+/-- Stipulated recovered count, `10 ^ 8`, radius 6 kpc,
+face-on: 23 of 60. Stipulated model input. -/
 @[expose] def gridRe6M1e8I0 : Rat := 23
 
-/-- Archival grid recovered count, `10 ^ 8`, radius 6 kpc,
-inclination 60 degrees: 24 of 60. Declared input,
-2026-12-26 reanalysis. -/
+/-- Stipulated recovered count, `10 ^ 8`, radius 6 kpc,
+inclination 60 degrees: 24 of 60. Stipulated model input. -/
 @[expose] def gridRe6M1e8I60 : Rat := 24
 
-/-- Archival grid recovered count, `10 ^ 8`, radius 6 kpc,
-inclination 80 degrees: 18 of 60. Declared input,
-2026-12-26 reanalysis. -/
+/-- Stipulated recovered count, `10 ^ 8`, radius 6 kpc,
+inclination 80 degrees: 18 of 60. Stipulated model input. -/
 @[expose] def gridRe6M1e8I80 : Rat := 18
 
-/-- Archival grid recovered count, `3 * 10 ^ 7`, radius
-2 kpc, face-on: 9 of 60 (15 percent). Declared input,
-2026-12-26 reanalysis. -/
+/-- Stipulated recovered count, `3 * 10 ^ 7`, radius
+2 kpc, face-on: 9 of 60 (15 percent). Stipulated model input. -/
 @[expose] def gridRe2M3e7I0 : Rat := 9
 
-/-- Trials per archival grid cell, 60. Declared input,
-2026-12-26 reanalysis. -/
+/-- Trials per stipulated grid cell, 60. Stipulated model input. -/
 @[expose] def gridTrials : Rat := 60
 
-/-- Archival aperture signal-to-noise at the beam
-intersection, `g` band, radius 2 kpc aperture: about 0.07.
-No excess. Declared rounded input, 2026-12-26 reanalysis;
-the recorded value is 0.07248. -/
+/-- Stipulated g-band aperture signal-to-noise at radius 2 kpc, rounded to 0.07. -/
 @[expose] def apertureSnrGRe2 : Rat := 7 / 100
 
-/-- Archival aperture signal-to-noise at the beam
-intersection, `g` band, radius 6 kpc aperture: about -1.07.
-No excess. Declared rounded input, 2026-12-26 reanalysis. -/
+/-- Stipulated g-band aperture signal-to-noise at radius 6 kpc, rounded to -1.07. -/
 @[expose] def apertureSnrGRe6 : Rat := -107 / 100
 
 /-! ## Model definitions -/
@@ -247,11 +198,9 @@ No excess. Declared rounded input, 2026-12-26 reanalysis. -/
 declares; the algebra is unit-free. -/
 @[expose] def luminosityOf (m q : Rat) : Rat := m / q
 
-/-- Mean surface brightness of a counterpart of stellar mass
-`m`, mass-to-light ratio `q`, abstract shape constant `k`,
-and effective radius `re`: luminosity spread over area
-`k * re ^ 2`. This is a declared model law, not a profile
-fit; Sersic index, seeing, and masking live outside it. -/
+/-- Mean brightness inside effective radius re, where k is twice the
+geometric coefficient of the aperture area. This gives half the total
+luminosity divided by the aperture area. -/
 @[expose] def surfaceBrightness (m q k re : Rat) : Rat :=
   luminosityOf m q / (k * re ^ 2)
 
@@ -275,9 +224,7 @@ no square root is evaluated. -/
 @[expose] def noiseSq (sigmaPix area : Rat) : Rat :=
   sigmaPix ^ 2 * area
 
-/-- Signal-to-noise squared: flux squared over noise
-squared. Detection at signal-to-noise at least `t` is
-`snrSq flux sigmaPix area ≥ t ^ 2` for nonnegative flux. -/
+/-- Squared signal-to-noise magnitude, independent of the sign of flux. -/
 @[expose] def snrSq (flux sigmaPix area : Rat) : Rat :=
   flux ^ 2 / noiseSq sigmaPix area
 

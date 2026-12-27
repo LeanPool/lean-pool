@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 AgcDarkGalaxy contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
@@ -8,47 +9,14 @@ module
 public import LeanPool.AgcDarkGalaxy.BeamAndMass
 
 /-!
-# Follow-up decision thresholds and falsification fences
+# Deterministic detection thresholds and follow-up geometry
 
-The follow-up logic, stated as inequalities so it can be
-checked rather than asserted.
-
-Position first: search area scales as radius squared. The
-declared single-dish position prior is arcminute-scale
-(beam radii 1.5 and 1.75 arcmin; the paper notes 94 percent
-of FASHI counterparts within 1.5 arcmin). An interferometric
-HI pinpoint to a declared scenario radius of 5 arcseconds
-shrinks the optical search area by a factor 324 against the
-1.5 arcmin prior, and by 441 against the Arecibo beam
-radius. The 5 arcsecond figure is a declared scenario, not
-a promised VLA performance number; the theorem is the
-square law and its evaluation at declared radii. This is
-the arithmetic behind the paper's own call for
-interferometric HI, for example a VLA rotation map, and
-behind ordering that pinpoint before deep optical imaging:
-deep optical over the full beam intersection spends the
-same exposure over hundreds of times the area a pinpoint
-would leave.
-
-Decision thresholds: a counterpart claim at declared mass,
-radius, and mass-to-light ratio is a surface-brightness
-inequality; a non-detection at a declared limit excludes
-exactly the region above the threshold curve and nothing
-below it. Completeness below one half at a grid cell means
-a non-detection there is the majority outcome even if the
-mock is real, so it cannot falsify that cell. Conversely a
-detected counterpart above the threshold mass at its
-declared radius would break the declared limit statement,
-not the arithmetic.
-
-Classification fences: surface brightness, completeness,
-and mass ratios together do not decide dark galaxy against
-tidal tail against almost-dark galaxy. The decoder
-impossibility and the conditional bounds are collected in
-the capstone so the numbers cannot be quoted without them.
-
-Candidate only, not confirmed. Nothing here proposes,
-schedules, or promises any observation.
+A deterministic surface-brightness cut gives a mass threshold at fixed
+radius and mass-to-light ratio. Separate inequalities give the stipulated
+aperture readings, grid fractions, and the area change in a 5-arcsecond
+localization scenario. Monaci et al. (2026), section 4, propose spatially
+resolved H I and deeper optical imaging. The area calculation quantifies
+one consequence of localization under a prescribed search-area model.
 -/
 
 namespace LeanPool.AgcDarkGalaxy
@@ -109,11 +77,7 @@ theorem exposure_per_area_gain {exposure k : Rat}
   unfold searchArea fashiPriorArcmin pinpointScenarioArcmin
   grind
 
-/-- Main declaration: pinpoint-first arithmetic. Declared
-scenario radius 5 arcseconds against declared arcminute
-priors shrinks search area by 324 to 441, by the square
-law. Scenario and declared inputs only; no observation is
-promised or scheduled. -/
+/-- Search-area ratios for the declared 5-arcsecond localization scenario. -/
 theorem pinpoint_search_area_shrink {k : Rat} (hk : k ≠ 0) :
     searchArea k fashiPriorArcmin
         / searchArea k pinpointScenarioArcmin = 324
@@ -130,13 +94,9 @@ theorem pinpoint_search_area_shrink {k : Rat} (hk : k ≠ 0) :
 
 /-! ## Detection and non-detection decision thresholds -/
 
-/-- A declared detection claim is exactly a threshold
-inequality: surface brightness at or above the limit iff
-mass at or above threshold mass, and a non-detection below
-the limit excludes exactly masses at or above threshold at
-the declared radius and mass-to-light ratio. Nothing below
-the curve is excluded. -/
-theorem nondetection_excludes_above_curve
+/-- In the deterministic threshold model, brightness below the cut
+implies mass below the threshold for the fixed radius and mass-to-light ratio. -/
+theorem nondetection_below_threshold
     {lim m q k re : Rat}
     (hq : 0 < q) (hk : 0 < k) (hre : 0 < re)
     (hnd : surfaceBrightness m q k re < lim) :
@@ -149,12 +109,8 @@ theorem detection_above_curve {lim m q k re : Rat}
     thresholdMass lim q k re ≤ m :=
   (threshold_le_iff hq hk hre).mp hdet
 
-/-- The excluded region shrinks as declared radius grows:
-a non-detection at radius `2 * re` excludes only masses at
-or above four times the radius-`re` threshold, so masses
-between the two thresholds are excluded at the smaller
-declared radius and not at the larger. Radius declaration
-decides what a non-detection means. -/
+/-- Masses between the two thresholds meet the cut at the smaller radius
+and fall below it at the doubled radius. -/
 theorem nondetection_radius_gap {lim q k re m : Rat}
     (hq : 0 < q) (hk : 0 < k) (hre : 0 < re)
     (_hlim : 0 < lim)
@@ -172,12 +128,10 @@ theorem nondetection_radius_gap {lim q k re m : Rat}
   exact ⟨(threshold_le_iff hq hk hre).mpr hlo,
     (lt_threshold_iff hq hk (by grind)).mpr hhi, hquad⟩
 
-/-- Completeness below one half: at a declared grid cell
-with completeness below `1 / 2`, non-recovery is the
-majority outcome for that mock, so a non-detection cannot
-falsify that cell. Evaluated at the declared radius 6 kpc,
-`10 ^ 8` cells and the radius 4 kpc, `5 * 10 ^ 7` cells. -/
-theorem low_completeness_cannot_falsify :
+/-- Three stipulated cells have recovery fractions below one half, and one
+has a fraction above one half. The unrecovered fraction is three fifths
+in the stipulated radius-6 kpc, 10 ^ 8 solar mass, 60-degree cell. -/
+theorem stipulated_low_completeness :
     completeness gridRe6M1e8I60 gridTrials < 1 / 2
       ∧ completeness gridRe6M1e8I80 gridTrials < 1 / 2
       ∧ completeness gridRe4M5e7I60 gridTrials < 1 / 2
@@ -187,11 +141,8 @@ theorem low_completeness_cannot_falsify :
     gridRe4M5e7I60 gridRe2M5e7I0 gridTrials
   grind
 
-/-- Signal-to-noise decision threshold in squared form at
-the declared recovery cut 5: recovery requires flux squared
-at least 25 times noise squared, and the declared aperture
-readings at the beam intersection, both below 1, are far
-below that cut. Declared inputs and squared model. -/
+/-- Magnitude cut at five in squared form, together with the two stipulated
+signed readings being below five. -/
 theorem snr_decision_threshold {flux sigmaPix area : Rat}
     (hs : sigmaPix ≠ 0) (ha : 0 < area) :
     (25 ≤ snrSq flux sigmaPix area
@@ -206,14 +157,20 @@ theorem snr_decision_threshold {flux sigmaPix area : Rat}
   · unfold apertureSnrGRe2; grind
   · unfold apertureSnrGRe6; grind
 
-/-- Main declaration: falsification thresholds. A
-non-detection excludes exactly the region above the
-threshold curve at declared radius and mass-to-light ratio;
-the excluded threshold quadruples under radius doubling;
-declared low-completeness cells cannot be falsified by a
-non-detection; the recovery cut is flux squared at least
-25 times noise squared. -/
-theorem falsification_thresholds {lim m q k re flux sigmaPix area : Rat}
+/-- A positive-emission recovery has positive flux and a squared
+signal-to-noise magnitude of at least 25. -/
+@[expose] def PositiveEmissionRecovery (flux sigmaPix area : Rat) : Prop :=
+  0 < flux ∧ 25 ≤ snrSq flux sigmaPix area
+
+theorem positive_emission_recovery_iff {flux sigmaPix area : Rat}
+    (hs : sigmaPix ≠ 0) (ha : 0 < area) :
+    PositiveEmissionRecovery flux sigmaPix area ↔
+      0 < flux ∧ 25 * noiseSq sigmaPix area ≤ flux ^ 2 :=
+  and_congr Iff.rfl (snr_decision_threshold hs ha).1
+
+/-- Deterministic brightness and squared magnitude cuts, the signed
+positive-emission condition, and a stipulated recovery fraction. -/
+theorem deterministic_detection_thresholds {lim m q k re flux sigmaPix area : Rat}
     (hq : 0 < q) (hk : 0 < k) (hre : 0 < re)
     (hs : sigmaPix ≠ 0) (ha : 0 < area) :
     (surfaceBrightness m q k re < lim
@@ -224,16 +181,18 @@ theorem falsification_thresholds {lim m q k re flux sigmaPix area : Rat}
         = 4 * thresholdMass lim q k re
       ∧ completeness gridRe6M1e8I60 gridTrials < 1 / 2
       ∧ (25 ≤ snrSq flux sigmaPix area
-        ↔ 25 * noiseSq sigmaPix area ≤ flux ^ 2) := by
+        ↔ 25 * noiseSq sigmaPix area ≤ flux ^ 2)
+      ∧ (PositiveEmissionRecovery flux sigmaPix area
+        ↔ 0 < flux ∧ 25 * noiseSq sigmaPix area ≤ flux ^ 2) := by
   have hquad : thresholdMass lim q k (2 * re)
       = 4 * thresholdMass lim q k re := by
     have h := thresholdMass_radius_scaling (s := 2)
       (lim := lim) (q := q) (k := k) (re := re)
     grind
-  exact ⟨fun h => nondetection_excludes_above_curve hq hk hre h,
+  exact ⟨fun h => nondetection_below_threshold hq hk hre h,
     fun h => detection_above_curve hq hk hre h, hquad,
-    low_completeness_cannot_falsify.1,
-    (snr_decision_threshold hs ha).1⟩
+    stipulated_low_completeness.1,
+    (snr_decision_threshold hs ha).1, positive_emission_recovery_iff hs ha⟩
 
 /-! ## Classification fences -/
 
@@ -282,7 +241,7 @@ beam dilution strictly dims; pinpoint scenario shrinks
 search area by 324; threshold mass quadruples under radius
 doubling. Candidate only, not a confirmed dark galaxy:
 every number is conditional on its declared inputs, cited
-to Monaci et al. 2026 or to the 2026-12-26 archival grid. -/
+to Monaci et al. 2026 or stipulated in the model. -/
 theorem agc_capstone_fence {q k sb src beam lim re star : Rat}
     (hq : 0 < q) (hk : 0 < k) (_hre : 0 < re)
     (hsb : 0 < sb) (hsrc : 0 < src) (hbeam : 0 < beam)
@@ -319,14 +278,9 @@ theorem agc_capstone_fence {q k sb src beam lim re star : Rat}
     pinpoint_shrink_vs_fashi_prior (by grind), hquad,
     hi_over_relhic_ceiling.1⟩
 
-/-- Main declaration: follow-up ordering, as inequalities.
-The declared aperture readings show no excess, declared
-low-completeness cells cannot be falsified by that
-non-excess, and a pinpoint scenario shrinks the search
-area by 324 before deep optical imaging is spent over it.
-That ordering, position before depth, is the strongest
-follow-up statement the declared inputs support. -/
-theorem followup_decision_order {k : Rat} (hk : k ≠ 0) :
+/-- Stipulated signed readings, grid fractions, and the square-law
+localization comparison under the declared scenario. -/
+theorem followup_scenario_comparisons {k : Rat} (hk : k ≠ 0) :
     apertureSnrGRe2 < 1
       ∧ apertureSnrGRe6 < 0
       ∧ completeness gridRe6M1e8I60 gridTrials < 1 / 2
@@ -335,10 +289,10 @@ theorem followup_decision_order {k : Rat} (hk : k ≠ 0) :
           / searchArea k pinpointScenarioArcmin = 324
       ∧ searchArea k (areciboBeamArcmin / 2)
           / searchArea k pinpointScenarioArcmin = 441 := by
-  exact ⟨aperture_no_excess_declared.1,
-    aperture_no_excess_declared.2.1,
-    low_completeness_cannot_falsify.1,
-    low_completeness_cannot_falsify.2.2.1,
+  exact ⟨stipulated_aperture_snr_bounds.1,
+    stipulated_aperture_snr_bounds.2.1,
+    stipulated_low_completeness.1,
+    stipulated_low_completeness.2.2.1,
     pinpoint_shrink_vs_fashi_prior hk,
     pinpoint_shrink_vs_arecibo_radius hk⟩
 

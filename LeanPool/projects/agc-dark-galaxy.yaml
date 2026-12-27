@@ -1,83 +1,47 @@
 slug: agc-dark-galaxy
 
-title: "AGC 322753 archival faint-counterpart identifiability: surface-brightness scaling, injection-recovery completeness, beam dilution, and conditional mass-ratio bounds for a dark-galaxy candidate"
+title: "AGC 322753 model thresholds, decoder non-identifiability, and follow-up geometry"
 
 summary: >-
-  Exact rational formalization of faint-counterpart
-  identifiability for AGC 322753, the dark-galaxy candidate
-  of Monaci, Forbes, Couch, and Brodie (MNRAS 552(4),
-  stag1874, 2026): about 2*10^9 solar masses of HI, almost
-  no stars to the declared limits, about 310 million
-  light-years away, no optical excess at the ALFALFA/FASHI
-  beam intersection in archival DESI Legacy DR10 imaging,
-  and injection-recovery completeness with strong
-  effective-radius dependence. Every observational number is
-  a declared input cited to the source paper or to the
-  2026-12-26 archival reanalysis grid; Lean proves
-  arithmetic consequences of declared inputs and declared
-  rational models only. Mean surface brightness at declared
-  mass-to-light ratio, shape constant, and effective radius
-  is linear in stellar mass, inverse in mass-to-light ratio,
-  and inverse-square in radius, with joint mass-radius
-  invariance along the threshold curve. A surface-brightness
-  limit is exactly a threshold mass lim*q*k*re^2, quadrupling
-  under radius doubling and doubling under mass-to-light
-  doubling, so a stellar-mass limit quoted without its
-  radius and mass-to-light declarations is incomplete.
-  Surface brightness alone fixes neither stellar mass across
-  radii nor radius across masses, stated as
-  decoder-impossibility theorems. Aperture signal-to-noise
-  squared scales with flux squared and inverse area, with
-  threshold characterisation in squared form. On the
-  declared archival grid (Legacy DR10 g band, exponential
-  disc, M/Lg 0.5, recovery above signal-to-noise 5, 60
-  trials per cell), completeness at 5*10^7 solar masses
-  falls from 5/6 at radius 2 kpc to 1/60 at 4 kpc to 0 at
-  6 kpc face-on, and at 10^8 and radius 6 kpc remains at
-  most 2/5; abstract completeness lies in the unit interval
-  with variance factor at most 1/240 at 60 trials under a
-  separately declared sampling model. Beam dilution factor
-  src/(src+beam) lies in the unit interval, is one half at
-  equal areas, and strictly dims any positive peak; the
-  declared beams (3.5 and 3 arcmin, centres 2.2 arcmin
-  apart) overlap without containment, area ratio 49/36.
-  At positive stellar mass at or below the declared
-  5*10^7 limit, HI-to-stellar ratio is at least 40, falling
-  to 20, 10, and 5 under mass-to-light, radius, and
-  combined weakenings of the limit; a starless object has
-  no finite ratio and none is claimed. HI is 4/11 of the
-  declared edge-on dynamical mass, the stellar limit 1/110
-  of it, and HI mass 2000/3 times the quoted RELHIC ceiling.
-  A non-detection excludes exactly the region above the
-  threshold curve at declared radius and mass-to-light
-  ratio, declared low-completeness cells cannot be
-  falsified by a non-detection, and a declared 5 arcsecond
-  pinpoint scenario shrinks the optical search area by 324
-  against the 1.5 arcmin prior, supporting interferometric
-  HI pinpoint before deep optical imaging as the strongest
-  follow-up ordering. Candidate only, not a confirmed dark
-  galaxy: no counterpart, absence, tidal or dark
-  classification, or observation is proved, and the source
-  authors note the object is too massive to be totally
-  starless in current models and do not exclude a tidal
-  origin in principle.
+  Monaci et al. report approximately two billion solar masses of H I for
+  the dark-galaxy candidate AGC 322753 and estimate a stellar-mass limit of
+  50 million solar masses from mock injection. This project studies a
+  rational model with those declared quantities and with stipulated
+  aperture readings and recovery counts.
+  The half-light aperture contains half the total luminosity. The brightness
+  law absorbs the factor of two into the aperture coefficient, so doubling
+  the radius quarters mean brightness and quadruples the threshold mass
+  under the deterministic brightness cut. The model includes an explicit
+  decoder collision for both mass and radius. Positive-emission recovery
+  requires positive flux as well as a squared signal-to-noise cut.
+  Stipulated face-on recovery fractions at 50 million solar masses are
+  5/6, 1/60, and 0 at radii 2, 4, and 6 kpc. The algebraic variance factor
+  for 60 trials is at most 1/240 under the separate sampling model.
+  Beam and mass calculations give the conditional H I-to-stellar lower
+  bound 40 and the upper bound 41/110 on H I plus stars as a fraction of
+  the declared edge-on dynamical mass. A stipulated 5-arcsecond localization
+  radius reduces the model search area by factors 324 and 441 against the
+  two chosen priors. Monaci et al. propose both spatially resolved H I and
+  deeper optical imaging. The Lean results describe model thresholds,
+  stipulated fractions, and search geometry.
 
 branch: mathematical physics
 
-entry_module: LeanPool.AgcDarkGalaxy.Imports
+entry_module: LeanPool.AgcDarkGalaxy
+
+license: Apache-2.0
 
 authors:
   - Joe Bolle
   - Kai
 
 source:
-  title: "AGC 322753: A dark galaxy candidate detected by ALFALFA and FASHI"
+  title: "Original AgcDarkGalaxy Lean development"
   authors:
-    - Marco Monaci
-    - Duncan A. Forbes
-    - Warrick J. Couch
-    - Jean P. Brodie
-  url: https://doi.org/10.1093/mnras/stag1874
+    - Joe Bolle
+    - Kai
+  github_repo: malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/ca226f8e02dce51b76197bd74c0cf7b129d83eee/LeanPool/AgcDarkGalaxy
   license: Apache-2.0
 
 status: verified
@@ -85,14 +49,10 @@ status: verified
 provenance: mix
 
 provenance_evidence: >-
-  Joe Bolle directed the research, selected the model, and
-  ran the 2026-12-26 archival reanalysis with Kai. AI
-  assisted with the Lean formalization, audit, and LeanPool
-  port. Observational numbers are declared inputs cited to
-  Monaci et al. 2026 (MNRAS 552(4), stag1874,
-  DOI 10.1093/mnras/stag1874) or to the archival grid in
-  agc322753-2026-12-26/results.json; no source text is
-  reproduced, and the formalization itself is Apache-2.0.
+  The original Lean source credits Joe Bolle and Kai. The submission
+  records Joe Bolle's research and model selection and AI assistance
+  with formalization, audit, and porting. The original Lean proof-writing
+  split awaits author confirmation.
 
 main_declarations:
   - LeanPool.AgcDarkGalaxy.declared_inputs_consistent
@@ -108,32 +68,41 @@ main_declarations:
   - LeanPool.AgcDarkGalaxy.hi_to_stellar_lower_bound
   - LeanPool.AgcDarkGalaxy.dynamical_and_relhic_fences
   - LeanPool.AgcDarkGalaxy.pinpoint_search_area_shrink
-  - LeanPool.AgcDarkGalaxy.falsification_thresholds
+  - LeanPool.AgcDarkGalaxy.deterministic_detection_thresholds
   - LeanPool.AgcDarkGalaxy.agc_capstone_fence
-  - LeanPool.AgcDarkGalaxy.followup_decision_order
+  - LeanPool.AgcDarkGalaxy.followup_scenario_comparisons
 
 main_results:
   - declaration: LeanPool.AgcDarkGalaxy.declared_inputs_consistent
     informal: >-
-      Declared inputs are mutually consistent as transcribed: HI mass over stellar limit exactly 40, the two HI detections agree in velocity to 4.19 km/s and in W50 to 0.07 km/s, beam separation below both beam widths. Declared inputs only, cited to Monaci et al. 2026.
+      The declared inputs from Monaci et al. give an H I mass over stellar limit of 40,
+      velocity difference 4.19 km/s, line-width difference 0.07 km/s, and beam separation
+      below both widths.
   - declaration: LeanPool.AgcDarkGalaxy.surface_brightness_scaling
     informal: >-
-      Mean surface brightness is linear in stellar mass, inverse in mass-to-light ratio, inverse-square in effective radius, invariant under joint mass-by-s^2 and radius-by-s scaling, and quarters under radius doubling. Declared model law.
+      Mean brightness in the half-light aperture scales linearly with stellar mass,
+      inversely with mass-to-light ratio, and as inverse-square effective radius. The
+      aperture coefficient includes the half-light factor.
   - declaration: LeanPool.AgcDarkGalaxy.detection_threshold_iff
     informal: >-
-      A surface-brightness limit is exactly threshold mass lim*q*k*re^2; the threshold quadruples under radius doubling and doubles under mass-to-light doubling. A mass limit without radius and mass-to-light declarations is incomplete.
+      In the deterministic model the threshold mass is lim*q*k*re^2. The threshold
+      quadruples when radius doubles and doubles when the mass-to-light ratio doubles.
   - declaration: LeanPool.AgcDarkGalaxy.sb_nonidentifiability
     informal: >-
-      No decoder recovers stellar mass from surface brightness alone across radii, and none recovers radius across masses. A non-detection constrains the threshold curve, not a point.
+      The model has pairs with equal brightness and different masses or radii, so
+      brightness alone admits neither a mass nor a radius decoder.
   - declaration: LeanPool.AgcDarkGalaxy.inclination_projection_bounds
     informal: >-
       Declared projection area factor moves surface brightness by its inverse and threshold mass by the factor itself; face-on is the hardest case at fixed mass.
   - declaration: LeanPool.AgcDarkGalaxy.aperture_snr_scaling
     informal: >-
-      Aperture signal-to-noise squared scales with flux squared and inverse area; detection threshold characterisation in squared form, no square root evaluated.
+      The squared signal-to-noise magnitude scales with flux squared and inverse area, and
+      the magnitude cut has an equivalent squared flux bound.
   - declaration: LeanPool.AgcDarkGalaxy.completeness_grid_radius_dependence
     informal: >-
-      Declared archival grid: completeness at 5*10^7 solar masses falls 5/6 to 1/60 to 0 as radius goes 2 to 4 to 6 kpc face-on; at 10^8 and radius 6 kpc at most 2/5. Radius cell is part of any completeness statement.
+      On the stipulated grid, face-on recovery fractions at 50 million solar masses are
+      5/6, 1/60, and 0 at radii 2, 4, and 6 kpc. At 100 million solar masses and radius 6
+      kpc the stipulated fractions are at most 2/5.
   - declaration: LeanPool.AgcDarkGalaxy.completeness_bounds
     informal: >-
       Abstract completeness lies in the unit interval, is monotone in recovered count, and has variance factor at most 1/240 at 60 trials under a separately declared sampling model.
@@ -148,19 +117,28 @@ main_results:
       At positive stellar mass at or below the declared 5*10^7 limit, HI-to-stellar ratio at least 40, falling to 20, 10, 5 under mass-to-light, radius, and combined weakenings. No finite ratio claimed for a starless object.
   - declaration: LeanPool.AgcDarkGalaxy.dynamical_and_relhic_fences
     informal: >-
-      HI is 4/11 of declared edge-on dynamical mass, stellar limit 1/110 of it, baryons at the limit at most 41/110, HI mass 2000/3 times the quoted RELHIC ceiling, line width 17/4 times the quoted RELHIC width.
+      H I is 4/11 and the stellar-mass limit is 1/110 of the declared edge-on dynamical
+      mass. The H I plus stellar mass fraction is at most 41/110 under the stated stellar
+      bound. H I mass and line width are 2000/3 and 17/4 times the respective RELHIC
+      comparison values.
   - declaration: LeanPool.AgcDarkGalaxy.pinpoint_search_area_shrink
     informal: >-
-      Declared 5 arcsecond pinpoint scenario shrinks search area by 324 against the 1.5 arcmin prior and 441 against the Arecibo beam radius, by the square law. Scenario only, no observation promised.
-  - declaration: LeanPool.AgcDarkGalaxy.falsification_thresholds
+      The stipulated 5-arcsecond localization radius reduces the model search area by
+      factors 324 and 441 relative to the two stated priors.
+  - declaration: LeanPool.AgcDarkGalaxy.deterministic_detection_thresholds
     informal: >-
-      A non-detection excludes exactly masses above the threshold curve at declared radius and mass-to-light ratio; threshold quadruples under radius doubling; declared low-completeness cells cannot be falsified by a non-detection; recovery cut is flux squared at least 25 times noise squared.
+      The deterministic brightness cut separates masses at the model threshold for a fixed
+      radius and mass-to-light ratio. The threshold quadruples with radius doubling. A
+      stipulated cell has recovery fraction below one half. Positive-emission recovery
+      requires positive flux and flux squared at least 25 times the noise squared.
   - declaration: LeanPool.AgcDarkGalaxy.agc_capstone_fence
     informal: >-
       Capstone fence: ratio 40 at the declared limit and 10 under radius weakening, both decoder impossibilities, completeness collapse with radius, strict beam dimming, pinpoint shrink 324, threshold quadrupling, RELHIC factor 2000/3. Candidate only.
-  - declaration: LeanPool.AgcDarkGalaxy.followup_decision_order
+  - declaration: LeanPool.AgcDarkGalaxy.followup_scenario_comparisons
     informal: >-
-      Declared aperture readings show no excess, low-completeness cells cannot be falsified by that non-excess, and pinpoint scenario shrinks search area by 324 to 441 before deep optical imaging: position before depth.
+      The stipulated signed aperture readings are below 1 and 0 respectively, two
+      stipulated cells have recovery fractions below one half, and the localization
+      scenario gives area ratios 324 and 441 against the stated priors.
 
 tags:
   - mathematical-physics

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 AgcDarkGalaxy contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
@@ -10,33 +11,12 @@ public import LeanPool.AgcDarkGalaxy.Basic
 /-!
 # Surface-brightness scaling and detection thresholds
 
-The identifiability core. At declared mass-to-light ratio
-`q`, shape constant `k`, and effective radius `re`, mean
-surface brightness is linear in stellar mass, inverse in
-`q`, and inverse-square in `re`. Consequences proved here:
-
-* A surface-brightness limit is exactly a mass threshold
-  `lim * q * k * re ^ 2`; the threshold quadruples when the
-  declared radius doubles and doubles when `q` doubles.
-  A single stellar-mass limit quoted without its radius and
-  `q` is therefore not a complete statement. This is the
-  formal content of the strong effective-radius dependence
-  in the Monaci et al. 2026 injection tests (visible to
-  5 kpc at `M/Lg = 0.5`, to 4 kpc at `M/Lg = 1`, for a
-  `5 * 10 ^ 7` solar-mass counterpart) and in the
-  2026-12-26 archival grid.
-* Surface brightness alone cannot fix stellar mass across
-  radii, and cannot fix radius across masses: explicit
-  decoder-impossibility theorems. A non-detection constrains
-  a curve in the mass-radius plane, not a point.
-* Projection (inclination) enters as a declared area factor;
-  compressing apparent area raises surface brightness by the
-  inverse factor, so face-on or spherical counterparts are
-  the hardest to detect at fixed mass, matching the paper's
-  caveat.
-
-Candidate only. Nothing here proves a counterpart exists,
-does not exist, or has any particular radius.
+The model relates mean brightness within the effective radius to stellar
+mass, mass-to-light ratio, and twice the geometric aperture coefficient.
+The brightness cut gives a deterministic threshold mass. The threshold's
+radius dependence and the equal-brightness examples show that brightness
+alone cannot determine both mass and radius. The projected-area correction
+uses a prescribed compression factor and compares brightness at fixed mass.
 -/
 
 namespace LeanPool.AgcDarkGalaxy
@@ -49,6 +29,14 @@ theorem surfaceBrightness_eq {m q k re : Rat}
     (hq : q ≠ 0) (hk : k ≠ 0) (hre : re ≠ 0) :
     surfaceBrightness m q k re = m / (q * k * re ^ 2) := by
   unfold surfaceBrightness luminosityOf
+  grind
+
+/-- With k equal to twice the aperture coefficient, the brightness uses
+half the total luminosity inside the effective radius. -/
+theorem surfaceBrightness_half_light (m q apertureCoefficient re : Rat) :
+    surfaceBrightness m q (2 * apertureCoefficient) re =
+      (luminosityOf m q / 2) / searchArea apertureCoefficient re := by
+  unfold surfaceBrightness searchArea
   grind
 
 theorem surfaceBrightness_pos {m q k re : Rat}

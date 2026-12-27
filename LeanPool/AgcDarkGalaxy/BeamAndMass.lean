@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 AgcDarkGalaxy contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
@@ -352,7 +353,7 @@ theorem hi_to_stellar_lower_bound {star : Rat}
     fun h => hi_to_stellar_weakened_combined hstar h,
     hi_over_stellar_limit⟩
 
-/-! ## Dynamical, baryonic, and RELHIC comparisons -/
+/-! ## Dynamical, H I plus stellar, and RELHIC comparisons -/
 
 theorem hi_over_dynamical :
     hiMass / dynamicalMassEdgeOn = 4 / 11 := by
@@ -364,7 +365,7 @@ theorem stellar_limit_over_dynamical :
   unfold stellarMassLimit dynamicalMassEdgeOn
   grind
 
-theorem baryonic_over_dynamical {star : Rat}
+theorem hi_and_stellar_over_dynamical {star : Rat}
     (_hstar : 0 ≤ star) (h : star ≤ stellarMassLimit) :
     (hiMass + star) / dynamicalMassEdgeOn ≤ 41 / 110 := by
   have h' : star ≤ 5 * 10 ^ 7 := h
@@ -400,7 +401,7 @@ theorem neighbour_separation_over_hi_radius :
 /-- Main declaration: dynamical and RELHIC fences as exact
 declared-input arithmetic. HI is `4 / 11` of the declared
 edge-on dynamical mass, the stellar limit `1 / 110` of it,
-baryons at the limit at most `41 / 110` of it, and HI mass
+H I plus stars at the stellar limit at most `41 / 110` of it, and HI mass
 `2000 / 3` times the quoted RELHIC ceiling with line width
 `17 / 4` times the quoted RELHIC width. Inclination moves
 the dynamical estimate, as the paper notes; edge-on is the
@@ -414,7 +415,7 @@ theorem dynamical_and_relhic_fences {star : Rat}
       ∧ w50Alfalfa / relhicW50 = 17 / 4
       ∧ hiMass < dynamicalMassEdgeOn := by
   exact ⟨hi_over_dynamical, stellar_limit_over_dynamical,
-    baryonic_over_dynamical hstar h,
+    hi_and_stellar_over_dynamical hstar h,
     hi_over_relhic_ceiling.1, w50_over_relhic.1,
     dynamical_minus_hi.2⟩
 
