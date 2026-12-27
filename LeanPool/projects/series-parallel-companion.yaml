@@ -5,9 +5,9 @@ title: Effective resistance of sequential series-parallel circuits
 summary: >-
   Starting with one unit resistor, each history of n sequential unit attachments in series
   or parallel gives a distinct effective resistance. Exactly 2^(n-k) distinct values exceed
-  the integer k for 0 ≤ k ≤ n. For general positive rational leaf values the library proves
-  sharp resistance bounds and reciprocal duality, refutes identification by leaf moments,
-  and derives log-convexity and defect inequalities for the sums of leaf powers.
+  the natural threshold k for 0 ≤ k ≤ n. For general positive rational leaf values the library proves
+  sharp resistance bounds and reciprocal duality, and refutes identification by leaf moments.
+  Finite-family Cauchy–Schwarz gives log-convexity for the sums of leaf powers.
 
 branch: mathematical physics
 
@@ -70,7 +70,7 @@ main_results:
   - declaration: LeanPool.SeriesParallelCompanion.card_attachmentResistances
     informal: After n unit attachments there are exactly 2^n distinct effective resistance values.
   - declaration: LeanPool.SeriesParallelCompanion.card_attachmentResistances_gt
-    informal: At depth n exactly 2^(n-k) distinct effective resistances exceed the integer k when k ≤ n.
+    informal: At depth n exactly 2^(n-k) distinct effective resistances exceed k for 0 ≤ k ≤ n.
   - declaration: LeanPool.SeriesParallelCompanion.resistance_pos
     informal: >-
       Effective resistance of a valid series-parallel network is positive, by structural induction on the inductive network type.
@@ -92,19 +92,21 @@ main_results:
       Resistance is monotone in a branch under series and parallel joins; adding a series branch strictly raises it and adding a parallel branch strictly lowers it.
   - declaration: LeanPool.SeriesParallelCompanion.m1_sq_le_count_mul_m2
     informal: >-
-      First power-mean step m1^2 <= N * m2 for leaf count N, equality for equal-leaf chains.
+      Finite-family Cauchy–Schwarz gives m1^2 ≤ N * m2 for leaf count N, with equality for equal leaves.
   - declaration: LeanPool.SeriesParallelCompanion.moment_log_convex_with_cubic
     informal: >-
-      The moment sequence of a valid network is log-convex at every order, in particular m2^2 <= m1 * m3.
+      Finite-family Cauchy–Schwarz gives log-convexity at every order for valid networks, including m2^2 ≤ m1 * m3.
   - declaration: LeanPool.SeriesParallelCompanion.power_mean_chain
     informal: >-
-      Power-mean chain in polynomial form: m1^3 <= N^2 * m3 and m2^3 <= N * m3^2, with no roots taken.
+      The Cauchy–Schwarz bounds give the polynomial power-mean inequalities m1^3 ≤ N^2 * m3 and m2^3 ≤ N * m3^2.
   - declaration: LeanPool.SeriesParallelCompanion.two_leaf_obstruction_identity
     informal: >-
-      Exact two-leaf defects: variance defect (r-s)^2 and cubic defect r*s*(r-s)^2, each vanishing iff the leaves agree.
+      For positive rational leaves r and s, the variance defect is (r-s)^2 and the cubic defect is
+      r*s*(r-s)^2. Each vanishes exactly when r and s agree.
   - declaration: LeanPool.SeriesParallelCompanion.equal_leaf_attainment
     informal: >-
-      Equal-leaf series and parallel chains attain every bound: both defects vanish, m1^2 = N * m2, R = m1 in series, 1/R = conductance sum in parallel.
+      For equal positive leaves, the cubic defect vanishes in both chains. The series chain has zero
+      variance defect, m1^2 = N * m2, and R = m1. The parallel chain has 1/R equal to the conductance sum.
   - declaration: LeanPool.SeriesParallelCompanion.sharp_resistance_bounds_attained
     informal: >-
       Resistance and conductance bounds are sharp and attained, and strict at the opposite top node.
@@ -119,7 +121,9 @@ main_results:
       Capstone collecting positivity, both resistance bounds, duality, moment inequalities, power-mean step, and defect nonnegativity for every valid network.
   - declaration: LeanPool.SeriesParallelCompanion.effective_resistance_representation_independence
     informal: >-
-      Equal branch resistance permits substitution under either operation. Joins commute and associate, mirroring preserves resistance and leaf data, and every valid network has an equivalent leaf.
+      Equal branch resistance permits substitution under either join. Exchanging branches and
+      regrouping valid branches preserve effective resistance. Mirroring preserves resistance
+      and leaf data, and every valid network has an equivalent leaf.
   - declaration: LeanPool.SeriesParallelCompanion.effective_resistance_scale_independence
     informal: >-
       Positive uniform rescaling preserves normalized resistance, normalized conductance, and the normalized cubic leaf-moment defect. An ordinary resistance can change.

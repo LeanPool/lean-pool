@@ -48,15 +48,20 @@ MSC: 94C05, 26D15
 # Effective resistance of sequential series-parallel circuits
 
 The main results count the distinct effective resistances obtained by sequentially
-attaching unit resistors, with an exact upper-tail formula at integer thresholds.
-A circuit's resistance identifies its attachment history in this family.
+attaching unit resistors. At depth `n`, exactly `2^(n-k)` of those resistances exceed
+a natural threshold `k ≤ n`. A circuit's resistance identifies its attachment history
+in this family.
 
-The library also develops resistance bounds, reciprocal duality, and
-non-identifiability for arbitrary rational leaf values. Equal resistance permits branch
-substitution. The normalized resistance and conductance are scale-invariant, and the
-extremal bounds characterize networks containing only one kind of join. Its leaf-moment bounds are
-inequalities for sums over leaves of one circuit. The effective-resistance counts
-use the specified family of sequential unit attachments.
+For networks with positive rational leaf values, the library proves sharp resistance
+bounds, reciprocal duality, and explicit failures of identification by leaf moments.
+Equal resistance permits branch substitution, and regrouping valid branches preserves
+effective resistance. The normalized resistance and conductance are scale-invariant.
+The extremal resistance bounds characterize networks containing only one kind of join.
+
+The leaf-moment bounds apply finite-family Cauchy–Schwarz through Mathlib's
+`Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul`. The circuit results determine
+the equality cases for the resistance bounds and count distinct resistances
+from sequential unit attachments.
 
 For unit circuits, dual inversion is Theorem 2.1 of Mehdi Nikopour Deilami and Bohdan
 Zhelyabovskyy, *On the Average Resistance of n-circuits* (arXiv:2410.07261v2). Fierthraix's

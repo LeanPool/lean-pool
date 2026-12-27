@@ -3,8 +3,9 @@ version: v0.4
 project:
   name: Effective resistance of sequential series-parallel circuits
   description: >-
-    Exact integer-threshold counts for effective resistances of sequential unit attachments,
-    with sharp resistance bounds and leaf-moment inequalities for rational networks.
+    Exact counts above natural thresholds up to the attachment depth for sequential unit
+    attachments. The project proves sharp resistance bounds for positive rational networks
+    and applies finite-family Cauchy–Schwarz to their leaf moments.
   authors:
     - Joe Bolle
     - Kai
@@ -55,8 +56,9 @@ classification:
     - 26D15
 status:
   scope: >-
-    The exact tail counts apply to sequential attachments of unit resistors. The general
-    resistance, duality and leaf-moment results apply to the inductive rational network type.
+    The exact tail counts apply to sequential attachments of unit resistors at natural
+    thresholds bounded by the depth. The resistance bounds and duality require positive
+    rational leaves. The leaf-moment inequalities apply finite-family Cauchy–Schwarz.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
