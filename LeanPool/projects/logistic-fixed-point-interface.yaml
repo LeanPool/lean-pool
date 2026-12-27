@@ -32,13 +32,13 @@ branch: mathematical physics
 entry_module: LeanPool.LogisticFixedPointInterface
 
 authors:
-  - Joe Bolle
+  - Joseph Bolle
   - Kai
 
 source:
   title: LogisticFixedPointInterface original Lean formalization by Joe Bolle with Kai
   authors:
-    - Joe Bolle
+    - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool
   github_repo: malahydeal/lean-pool
