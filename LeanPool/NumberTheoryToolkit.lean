@@ -41,10 +41,8 @@ Main declarations: `ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul`,
   `ZMod.natCard_isIdempotentElem_of_odd`, `IsPrimitiveRoot.det_pow_mul_ne_zero`,
   `Matrix.GeneralLinearGroup.inf_coordinateFlag_eq_bot_iff_prime`,
   `Matrix.GeneralLinearGroup.areOppositeBorels_of_cyclicTorus_le_iff_prime`,
-  `FiniteField.forall_exists_ne_zero_sum_mul_sq_eq_zero_iff`,
-  `irrational_tsum_one_div_pow_sub_one`
-Tags: divisor-sums, legendre-symbol, chinese-remainder-theorem, perfect-powers, euler-products,
-  irrationality
+  `FiniteField.forall_exists_ne_zero_sum_mul_sq_eq_zero_iff`, `irrational_tsum_one_div_pow_sub_one`
+Tags: divisor-sums, legendre-symbol, chinese-remainder-theorem, perfect-powers, euler-products, irrationality
 MSC: 11A25, 11A15, 11A07, 11E04, 11N25, 11M06, 40A05, 11A63, 11A51, 11R18, 11T24, 20G15, 11J72
 -/
 
