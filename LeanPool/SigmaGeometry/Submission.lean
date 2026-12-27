@@ -1,76 +1,96 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
 
 module
 
+public import LeanPool.SigmaGeometry.Basic
+public import LeanPool.SigmaGeometry.Carbon
+public import LeanPool.SigmaGeometry.Geometry
+public import LeanPool.SigmaGeometry.Healing
+public import LeanPool.SigmaGeometry.Normalization
+public import LeanPool.SigmaGeometry.Obstruction
 meta import LeanPoolLinters.Challenge
 
-public import LeanPool.SigmaGeometry.Imports
+/-!
+# SigmaGeometry exercises
 
-namespace LeanPool.SigmaGeometry
+Statements for the registered project results.
+-/
+
+open LeanPool.SigmaGeometry
 
 challenge_pair
 
-theorem gap_factor_challenge : xiSqCandidate / tangentRatio = 19 / 2 := gap_factor
+public theorem gap_factor_challenge : xiSqCandidate / tangentRatio = 19 / 2 :=
+  _root_.LeanPool.SigmaGeometry.gap_factor
 
-theorem face_count_fraction_eq_candidate_challenge : (faceDirs.length : Rat) / siteDirs.length = xiSqCandidate := face_count_fraction_eq_candidate
+public theorem face_count_fraction_eq_candidate_challenge :
+    (faceDirs.length : Rat) / siteDirs.length = xiSqCandidate :=
+  _root_.LeanPool.SigmaGeometry.face_count_fraction_eq_candidate
 
-theorem weighted_face_share_challenge : sumOver shellWeight faceDirs / sumOver shellWeight siteDirs
-      = 1 / 2 := weighted_face_share
+public theorem weighted_face_share_challenge :
+    sumOver shellWeight faceDirs / sumOver shellWeight siteDirs = 1 / 2 :=
+  _root_.LeanPool.SigmaGeometry.weighted_face_share
 
-theorem weighted_eq_count_iff_mean_challenge {w a W n : Rat}
-    (ha : 0 < a) (hW : 0 < W) (hn : 0 < n) :
-    weightedShare w a W = countShare a n ↔ w = W / n := weighted_eq_count_iff_mean ha hW hn
+public theorem weighted_eq_count_iff_mean_challenge :
+    ∀ {w a W n : Rat}, 0 < a → 0 < W → 0 < n →
+      (weightedShare w a W = countShare a n ↔ w = W / n) :=
+  _root_.LeanPool.SigmaGeometry.weighted_eq_count_iff_mean
 
-theorem twoClass_eq_count_iff_challenge {wf we a b : Rat}
-    (ha : 0 < a) (hb : 0 < b) (hwf : 0 < wf) (hwe : 0 < we) :
-    twoClassShare wf we a b = countShare a (a + b) ↔ wf = we := twoClass_eq_count_iff ha hb hwf hwe
+public theorem twoClass_eq_count_iff_challenge :
+    ∀ {wf we a b : Rat}, 0 < a → 0 < b → 0 < wf → 0 < we →
+      (twoClassShare wf we a b = countShare a (a + b) ↔ wf = we) :=
+  _root_.LeanPool.SigmaGeometry.twoClass_eq_count_iff
 
-theorem interpShare_eq_candidate_iff_challenge {s : Rat} (hs : 0 ≤ s) :
-    interpShare s = 6 / 19 ↔ s = 0 := interpShare_eq_candidate_iff hs
+public theorem interpShare_eq_candidate_iff_challenge :
+    ∀ {s : Rat}, 0 ≤ s → (interpShare s = 6 / 19 ↔ s = 0) :=
+  _root_.LeanPool.SigmaGeometry.interpShare_eq_candidate_iff
 
-theorem sector_ratio_le_tangent_challenge (rho p : Rat)
-    (hr : 0 < rho) (hp : 0 ≤ p) :
-    sectorRatio rho p ≤ tangentRatio := sector_ratio_le_tangent rho p hr hp
+public theorem sector_ratio_le_tangent_challenge :
+    ∀ rho p : Rat, 0 < rho → 0 ≤ p → sectorRatio rho p ≤ tangentRatio :=
+  _root_.LeanPool.SigmaGeometry.sector_ratio_le_tangent
 
-theorem sector_ratio_lt_candidate_challenge (rho p : Rat)
-    (hr : 0 < rho) (hp : 0 ≤ p) :
-    sectorRatio rho p < xiSqCandidate := sector_ratio_lt_candidate rho p hr hp
+public theorem sector_ratio_lt_candidate_challenge :
+    ∀ rho p : Rat, 0 < rho → 0 ≤ p → sectorRatio rho p < xiSqCandidate :=
+  _root_.LeanPool.SigmaGeometry.sector_ratio_lt_candidate
 
-theorem compensated_eq_candidate_impossible_challenge {rho S0 : Rat}
-    (hr : 0 < rho) (hS : rho ≤ S0) :
-    (12 * rho / 361) / S0 ≠ 6 / 19 := compensated_eq_candidate_impossible hr hS
+public theorem compensated_eq_candidate_impossible_challenge :
+    ∀ {rho S0 : Rat}, 0 < rho → rho ≤ S0 → (12 * rho / 361) / S0 ≠ 6 / 19 :=
+  _root_.LeanPool.SigmaGeometry.compensated_eq_candidate_impossible
 
-theorem stiffness_forced_iff_challenge (k : Rat) :
-    k / 361 = 6 / 19 ↔ k = 114 := stiffness_forced_iff k
+public theorem stiffness_forced_iff_challenge :
+    ∀ k : Rat, k / 361 = 6 / 19 ↔ k = 114 :=
+  _root_.LeanPool.SigmaGeometry.stiffness_forced_iff
 
-theorem mass_sq_forced_iff_challenge (m : Rat) (hm : m ≠ 0) :
-    12 / m = 6 / 19 ↔ m = 38 := mass_sq_forced_iff m hm
+public theorem mass_sq_forced_iff_challenge :
+    ∀ m : Rat, m ≠ 0 → (12 / m = 6 / 19 ↔ m = 38) :=
+  _root_.LeanPool.SigmaGeometry.mass_sq_forced_iff
 
-theorem softened_ratio_forced_iff_challenge {w : Rat} (hw : w < 361) :
-    12 / (361 - w) = 6 / 19 ↔ w = 323 := softened_ratio_forced_iff hw
+public theorem softened_ratio_forced_iff_challenge :
+    ∀ {w : Rat}, w < 361 → (12 / (361 - w) = 6 / 19 ↔ w = 323) :=
+  _root_.LeanPool.SigmaGeometry.softened_ratio_forced_iff
 
-theorem xi_bounds_of_sq_eq_challenge {xi : Rat} (hxi : 0 ≤ xi)
-    (h : xi * xi = xiSqCandidate) :
-    5619 / 10000 < xi ∧ xi < 5620 / 10000 := xi_bounds_of_sq_eq hxi h
+public theorem candidate_healing_length_bounds_challenge :
+    5619 / 10000 < candidateHealingLength ∧ candidateHealingLength < 5620 / 10000 :=
+  _root_.LeanPool.SigmaGeometry.candidate_healing_length_bounds
 
-theorem sigma_sector_below_candidate_challenge {xiT xiC : Rat}
-    (hT : xiT < 1824 / 10000) (hC : 5619 / 10000 < xiC) :
-    sigmaScaled xiT < sigmaScaled xiC := sigma_sector_below_candidate hT hC
+public theorem sigma_sector_below_candidate_challenge :
+    sigmaReadout tangentHealingLength < sigmaReadout candidateHealingLength :=
+  _root_.LeanPool.SigmaGeometry.sigma_sector_below_candidate
 
-theorem rSharp_eq_3pct_iff_challenge {z : Rat} (hz : 0 < z) :
-    rSharp z = 3 / 100 ↔ z = 103 / 97 := rSharp_eq_3pct_iff hz
+public theorem rSharp_eq_3pct_iff_challenge :
+    ∀ {z : Rat}, 0 < z → (rSharp z = 3 / 100 ↔ z = 103 / 97) :=
+  _root_.LeanPool.SigmaGeometry.rSharp_eq_3pct_iff
 
-theorem carbon_spacing_bounds_challenge {a : Rat} (ha : 0 ≤ a)
-    (h : a * a * a = 20975 / 10000) :
-    128 / 100 < a ∧ a < 129 / 100 := carbon_spacing_bounds ha h
+public theorem carbon_spacing_bounds_challenge :
+    128 / 100 < carbonSpacing ∧ carbonSpacing < 129 / 100 :=
+  _root_.LeanPool.SigmaGeometry.carbon_spacing_bounds
 
-theorem two_front_unique_challenge {a b a' b' W1 W2 y1 y2 : Rat}
-    (hW : W1 ≠ W2)
-    (h1 : a * W1 + b = y1) (h2 : a * W2 + b = y2)
-    (h1' : a' * W1 + b' = y1) (h2' : a' * W2 + b' = y2) :
-    a = a' ∧ b = b' := two_front_unique hW h1 h2 h1' h2'
-
-end LeanPool.SigmaGeometry
+public theorem two_front_unique_challenge :
+    ∀ {a b a' b' W1 W2 y1 y2 : Rat}, W1 ≠ W2 →
+      a * W1 + b = y1 → a * W2 + b = y2 → a' * W1 + b' = y1 → a' * W2 + b' = y2 →
+      a = a' ∧ b = b' :=
+  _root_.LeanPool.SigmaGeometry.two_front_unique

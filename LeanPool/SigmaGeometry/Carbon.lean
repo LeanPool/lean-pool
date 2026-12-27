@@ -1,45 +1,43 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
 
 module
 
 public import LeanPool.SigmaGeometry.Healing
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 /-!
 # Sigma geometry: the carbon link, conditional only
 
-Sigma might lead to carbon, in the following limited sense. A
-carbon anchor fixes an inside mass and density; one carbon mass per
-cell at the stated medium density gives a candidate cell spacing
-near `1.28` metres, and the candidate healing width against that
-spacing is then a product of two intervals. Reflection `R = 0.03`
-would require outside impedance ratio `z = 103 / 97`, which sigma
-alone does not set.
+The declared carbon mass and density give a candidate cell volume
+under the one-carbon-per-cell assumption. Its real cube root is the
+corresponding model spacing. A signed reflection amplitude of
++0.03 determines the impedance ratio in the sharp-boundary model.
 
-Fences, all load-bearing: carbon does not derive `xi`, `xi` does not
-derive carbon composition, and using the spacing as a physical
-lattice spacing needs independent scale evidence or it is
-numerology. Every result here is conditional arithmetic. Sigma is
-not derived in this project.
+Interpreting the spacing as a physical lattice scale would require
+independent evidence for the mass, density and composition inputs.
 -/
 
 namespace LeanPool.SigmaGeometry
 
 public section
 
-/-- Sharp-boundary reflection amplitude at impedance ratio `z`. -/
+/-- Sharp-boundary signed reflection amplitude at impedance ratio `z`. -/
 @[expose] def rSharp (z : Rat) : Rat := (z - 1) / (z + 1)
 
-/-- Three percent reflection exactly at `z = 103 / 97`. -/
+/-- A signed reflection amplitude of +3% occurs exactly at `z = 103 / 97`. -/
 theorem carbon_r003_z : rSharp (103 / 97) = 3 / 100 := by
   unfold rSharp; grind
 
 /-- Conversely, positive `z` with `R = 3 / 100` forces
 `z = 103 / 97`: the impedance condition is unique, so a measured
-reflection near three percent is a sharp claim about the outside
-medium, not a fit. -/
+signed amplitude near three percent would constrain the outside
+impedance in this model. -/
 theorem z_of_rSharp_3pct {z : Rat} (hz : 0 < z)
     (h : rSharp z = 3 / 100) : z = 103 / 97 := by
   unfold rSharp at h
@@ -69,7 +67,7 @@ theorem rSharp_of_z_eq {z R : Rat} (hz : z + 1 ≠ 0)
   apply (div_eq_iff_mul_eq hz).mpr
   grind
 
-/-- Reflection is strictly monotone in impedance ratio on positive
+/-- The signed amplitude is strictly monotone in impedance ratio on positive
 `z`: larger contrast, larger reflection, no plateau where a range
 of outside media gives the same `R`. -/
 theorem rSharp_strictMono {z₁ z₂ : Rat}
@@ -97,7 +95,7 @@ theorem z_3pct_near_one :
 theorem z_3pct_sq_lt : (103 / 97 : Rat) * (103 / 97) < 113 / 100 := by
   grind
 
-/-- Reflection below three percent exactly when impedance ratio is
+/-- Signed amplitude below +3% exactly when impedance ratio is
 below `103 / 97`, for positive `z`: the threshold is crossed once. -/
 theorem rSharp_lt_3pct_iff {z : Rat} (hz : 0 < z) :
     rSharp z < 3 / 100 ↔ z < 103 / 97 := by
@@ -160,33 +158,31 @@ theorem carbon_spacing_bounds_rat :
         < (129 / 100) * (129 / 100) * (129 / 100) := by
   constructor <;> grind
 
-/-- Any nonnegative spacing whose cube is the stated volume ratio
-lies in `(1.28, 1.29)`. Conditional on the one-carbon-per-cell
-reading; the spacing is a candidate, not a derived lattice. -/
-theorem carbon_spacing_bounds {a : Rat} (ha : 0 ≤ a)
-    (h : a * a * a = 20975 / 10000) :
+theorem carbon_spacing_bounds_of_cube_eq {a : ℝ} (ha : 0 ≤ a)
+    (h : a ^ 3 = 20975 / 10000) :
     128 / 100 < a ∧ a < 129 / 100 := by
-  obtain ⟨h1, h2⟩ := carbon_spacing_bounds_rat
   constructor
-  · by_cases hle : a ≤ 128 / 100
-    · exfalso
-      by_cases heq : a = 128 / 100
-      · rw [heq] at h
-        grind
-      · have hlt := cube_strictMono_nonneg ha (by grind : a < 128 / 100)
-        rw [h] at hlt
-        grind
-    · grind
-  · by_cases hle : 129 / 100 ≤ a
-    · exfalso
-      by_cases heq : a = 129 / 100
-      · rw [heq] at h
-        grind
-      · have hlt := cube_strictMono_nonneg (by grind : (0 : Rat) ≤ 129 / 100)
-          (by grind : 129 / 100 < a)
-        rw [h] at hlt
-        grind
-    · grind
+  · have hLower : (0 : ℝ) ≤ 128 / 100 := by positivity
+    apply (pow_lt_pow_iff_left₀ hLower ha (by decide : (3 : ℕ) ≠ 0)).mp
+    rw [h]
+    norm_num
+  · have hUpper : (0 : ℝ) ≤ 129 / 100 := by positivity
+    apply (pow_lt_pow_iff_left₀ ha hUpper (by decide : (3 : ℕ) ≠ 0)).mp
+    rw [h]
+    norm_num
+
+/-- Nonnegative cube root of the declared one-carbon-per-cell volume ratio. -/
+noncomputable def carbonSpacing : ℝ := (20975 / 10000 : ℝ) ^ (1 / 3 : ℝ)
+
+theorem carbon_spacing_cube : carbonSpacing ^ 3 = 20975 / 10000 := by
+  unfold carbonSpacing
+  rw [← Real.rpow_mul_natCast (by positivity : (0 : ℝ) ≤ 20975 / 10000)]
+  norm_num
+
+/-- The real spacing in the declared carbon model lies in (1.28, 1.29). -/
+theorem carbon_spacing_bounds :
+    128 / 100 < carbonSpacing ∧ carbonSpacing < 129 / 100 :=
+  carbon_spacing_bounds_of_cube_eq (by unfold carbonSpacing; positivity) carbon_spacing_cube
 
 /-- Cube-law replication: doubling radius at fixed density
 multiplies volume, hence atom count and mass, by eight. -/
@@ -213,20 +209,20 @@ supplied, the healing width is their product and inherits interval
 bounds. Neither input is derived here; this is the arithmetic a
 future scale measurement would test. -/
 
-theorem carbon_healing_width_bounds {xi a : Rat}
-    (hxi : 0 ≤ xi) (hxiSq : xi * xi = xiSqCandidate)
-    (ha : 0 ≤ a) (haCube : a * a * a = 20975 / 10000) :
+theorem carbon_healing_width_bounds {xi a : ℝ}
+    (hxi : 0 ≤ xi) (hxiSq : xi * xi = (xiSqCandidate : ℝ))
+    (ha : 0 ≤ a) (haCube : a ^ 3 = 20975 / 10000) :
     (5619 / 10000) * (128 / 100) < xi * a
       ∧ xi * a < (5620 / 10000) * (129 / 100) := by
   obtain ⟨hxi1, hxi2⟩ := xi_bounds_of_sq_eq hxi hxiSq
-  obtain ⟨ha1, ha2⟩ := carbon_spacing_bounds ha haCube
+  obtain ⟨ha1, ha2⟩ := carbon_spacing_bounds_of_cube_eq ha haCube
   exact healing_width_bounds hxi1 hxi2 ha1 ha2
 
-theorem carbon_width_below_spacing {xi a : Rat}
-    (hxi : 0 ≤ xi) (hxiSq : xi * xi = xiSqCandidate)
+theorem carbon_width_below_spacing {xi a : ℝ}
+    (hxi : 0 ≤ xi) (hxiSq : xi * xi = (xiSqCandidate : ℝ))
     (ha : 0 < a) : xi * a < a := by
   have hb := (xi_bounds_of_sq_eq hxi hxiSq).2
-  exact healing_width_lt_spacing (by grind) ha
+  exact healing_width_lt_spacing (hb.trans (by norm_num)) ha
 
 /-- Attenuation load to reach three percent from the stated
 sharp-reflection box: `R` in `[0.36, 0.57]` with

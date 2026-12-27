@@ -1,26 +1,24 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
 
 module
 
 public import LeanPool.SigmaGeometry.Obstruction
+public import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 /-!
 # Sigma geometry: healing-length and sigma readout bounds
 
-Bounds are stated as squares so no square root is needed: a
-nonnegative length with square `6 / 19` lies between explicit
-rationals, and the sigma readout interval follows by monotonicity.
-These are conditional bounds. They say what sigma would be if the
-candidate healing length were derived; they do not derive it. The
-derived sector healing length is the tangent one, bounded here as
-well, and its sigma readout is strictly smaller.
-
-Fence: continuum `xi` and the discrete decay length on record are
-different numbers, separated below. A derivation must say which
-one it produces. Sigma is not derived in this project.
+The square roots use the declared candidate and the sector tangent
+ratio. Exact rational square comparisons enclose both real roots and
+separate their scaled readouts under the declared linear convention.
+The continuum candidate and the discrete decay-length benchmark are
+distinct model inputs.
 -/
 
 namespace LeanPool.SigmaGeometry
@@ -59,28 +57,53 @@ theorem tangent_xi_bounds_sq_fine :
   simp [tangentRatio]
   constructor <;> grind
 
-/-- From squared bounds to length bounds: any nonnegative `xi` with
-`xi * xi = 6 / 19` lies in `(0.5619, 0.5620)`. The hypothesis is
-the candidate; nothing here produces such an `xi` from the action. -/
-theorem xi_bounds_of_sq_eq {xi : Rat} (hxi : 0 ≤ xi)
-    (h : xi * xi = xiSqCandidate) :
+theorem xi_bounds_of_sq_eq {xi : ℝ} (hxi : 0 ≤ xi)
+    (h : xi * xi = (xiSqCandidate : ℝ)) :
     5619 / 10000 < xi ∧ xi < 5620 / 10000 := by
-  obtain ⟨h1, h2⟩ := xi_bounds_sq
   constructor
-  · apply lt_of_sq_lt_sq_nonneg (by grind) hxi
-    rw [h]; exact h1
-  · apply lt_of_sq_lt_sq_nonneg hxi (by grind)
-    rw [h]; exact h2
+  · apply (sq_lt_sq₀ (by positivity) hxi).mp
+    rw [pow_two, pow_two, h]
+    simpa only [Rat.cast_mul, Rat.cast_div, Rat.cast_ofNat] using
+      (Rat.cast_lt (K := ℝ)).mpr xi_bounds_sq.1
+  · apply (sq_lt_sq₀ hxi (by positivity)).mp
+    rw [pow_two, h, pow_two]
+    simpa only [Rat.cast_mul, Rat.cast_div, Rat.cast_ofNat] using
+      (Rat.cast_lt (K := ℝ)).mpr xi_bounds_sq.2
 
-theorem tangent_xi_bounds_of_sq_eq {xi : Rat} (hxi : 0 ≤ xi)
-    (h : xi * xi = tangentRatio) :
+theorem tangent_xi_bounds_of_sq_eq {xi : ℝ} (hxi : 0 ≤ xi)
+    (h : xi * xi = (tangentRatio : ℝ)) :
     1823 / 10000 < xi ∧ xi < 1824 / 10000 := by
-  obtain ⟨h1, h2⟩ := tangent_xi_bounds_sq
   constructor
-  · apply lt_of_sq_lt_sq_nonneg (by grind) hxi
-    rw [h]; exact h1
-  · apply lt_of_sq_lt_sq_nonneg hxi (by grind)
-    rw [h]; exact h2
+  · apply (sq_lt_sq₀ (by positivity) hxi).mp
+    rw [pow_two, pow_two, h]
+    simpa only [Rat.cast_mul, Rat.cast_div, Rat.cast_ofNat] using
+      (Rat.cast_lt (K := ℝ)).mpr tangent_xi_bounds_sq.1
+  · apply (sq_lt_sq₀ hxi (by positivity)).mp
+    rw [pow_two, h, pow_two]
+    simpa only [Rat.cast_mul, Rat.cast_div, Rat.cast_ofNat] using
+      (Rat.cast_lt (K := ℝ)).mpr tangent_xi_bounds_sq.2
+
+/-- Nonnegative healing length of the declared candidate model. -/
+noncomputable def candidateHealingLength : ℝ := Real.sqrt (xiSqCandidate : ℝ)
+
+/-- Nonnegative healing length corresponding to the tangent ratio. -/
+noncomputable def tangentHealingLength : ℝ := Real.sqrt (tangentRatio : ℝ)
+
+private theorem candidateHealingLength_mul_self :
+    candidateHealingLength * candidateHealingLength = (xiSqCandidate : ℝ) :=
+  Real.mul_self_sqrt (by exact_mod_cast xiSqCandidate_pos.le)
+
+private theorem tangentHealingLength_mul_self :
+    tangentHealingLength * tangentHealingLength = (tangentRatio : ℝ) :=
+  Real.mul_self_sqrt (by norm_num [tangentRatio])
+
+theorem candidate_healing_length_bounds :
+    5619 / 10000 < candidateHealingLength ∧ candidateHealingLength < 5620 / 10000 :=
+  xi_bounds_of_sq_eq (Real.sqrt_nonneg _) candidateHealingLength_mul_self
+
+theorem tangent_healing_length_bounds :
+    1823 / 10000 < tangentHealingLength ∧ tangentHealingLength < 1824 / 10000 :=
+  tangent_xi_bounds_of_sq_eq (Real.sqrt_nonneg _) tangentHealingLength_mul_self
 
 /-- Uniqueness: at most one nonnegative healing length has a given
 square, so candidate and tangent lengths cannot be confused by a
@@ -92,14 +115,14 @@ theorem healing_length_unique {xi eta : Rat}
 
 /-- Candidate length exceeds tangent length, from the squared
 bounds alone: `0.1824 < 0.5619` separates the intervals. -/
-theorem tangent_xi_lt_candidate_xi {xiT xiC : Rat}
+theorem tangent_xi_lt_candidate_xi {xiT xiC : ℝ}
     (hT : 0 ≤ xiT) (hC : 0 ≤ xiC)
-    (hTeq : xiT * xiT = tangentRatio)
-    (hCeq : xiC * xiC = xiSqCandidate) :
+    (hTeq : xiT * xiT = (tangentRatio : ℝ))
+    (hCeq : xiC * xiC = (xiSqCandidate : ℝ)) :
     xiT < xiC := by
-  have hbT := (tangent_xi_bounds_of_sq_eq hT hTeq).2
-  have hbC := (xi_bounds_of_sq_eq hC hCeq).1
-  grind
+  have hGap : (1824 / 10000 : ℝ) < 5619 / 10000 := by norm_num
+  exact (tangent_xi_bounds_of_sq_eq hT hTeq).2.trans
+    (hGap.trans (xi_bounds_of_sq_eq hC hCeq).1)
 
 /-- Ratio of the lengths, as squares: the candidate-to-tangent
 length ratio lies between `3.08` and `3.09`, since its square is
@@ -109,15 +132,16 @@ theorem length_ratio_bounds_sq :
       ∧ (19 : Rat) / 2 < (309 / 100) * (309 / 100) := by
   constructor <;> grind
 
-theorem length_ratio_bounds {r : Rat} (hr : 0 ≤ r)
-    (h : r * r = 19 / 2) :
-    308 / 100 < r ∧ r < 309 / 100 := by
-  obtain ⟨h1, h2⟩ := length_ratio_bounds_sq
+theorem length_ratio_bounds {ratio : ℝ} (hRatio : 0 ≤ ratio)
+    (h : ratio * ratio = 19 / 2) :
+    308 / 100 < ratio ∧ ratio < 309 / 100 := by
   constructor
-  · apply lt_of_sq_lt_sq_nonneg (by grind) hr
-    rw [h]; exact h1
-  · apply lt_of_sq_lt_sq_nonneg hr (by grind)
-    rw [h]; exact h2
+  · apply (sq_lt_sq₀ (by positivity) hRatio).mp
+    rw [pow_two, pow_two, h]
+    norm_num
+  · apply (sq_lt_sq₀ hRatio (by positivity)).mp
+    rw [pow_two, h, pow_two]
+    norm_num
 
 /-- Definition fence: the discrete decay length on record,
 `0.6240377321266803`, is separated from the continuum candidate
@@ -126,64 +150,62 @@ which it produces. -/
 theorem discrete_continuum_separated :
     (5620 / 10000 : Rat) < 6240 / 10000 := by grind
 
-theorem discrete_above_candidate_xi {xi : Rat} (hxi : 0 ≤ xi)
-    (h : xi * xi = xiSqCandidate) :
-    xi < 6240 / 10000 := by
-  have hb := (xi_bounds_of_sq_eq hxi h).2
-  grind
+theorem discrete_above_candidate_xi {xi : ℝ} (hxi : 0 ≤ xi)
+    (h : xi * xi = (xiSqCandidate : ℝ)) :
+    xi < 6240 / 10000 :=
+  (xi_bounds_of_sq_eq hxi h).2.trans (by norm_num)
 
-/-! ## Sigma readout intervals
+/-! ## Sigma readout intervals -/
 
-Sigma readout is linear in `xi` in the stated convention, so length
-intervals map to sigma intervals exactly. Candidate sigma and
-tangent sigma intervals are disjoint, with tangent below. -/
+/-- Real-valued readout using the same scaling as the rational readout. -/
+noncomputable def sigmaReadout (xi : ℝ) : ℝ := (sigmaScaled 1 : ℝ) * xi
 
-theorem sigma_interval_of_xi_bounds {xi : Rat}
+private theorem sigmaReadout_strictMono : StrictMono sigmaReadout := by
+  intro a b hab
+  exact mul_lt_mul_of_pos_left hab (by norm_num [sigmaScaled])
+
+theorem sigma_interval_of_xi_bounds {xi : ℝ}
     (h1 : 5619 / 10000 < xi) (h2 : xi < 5620 / 10000) :
-    855 * (5619 / 10000) < sigmaScaled xi
-      ∧ sigmaScaled xi < 855 * (5620 / 10000) := by
+    855 * (5619 / 10000) < sigmaReadout xi
+      ∧ sigmaReadout xi < 855 * (5620 / 10000) := by
   constructor
-  · have h := sigmaScaled_strictMono h1
-    simp [sigmaScaled] at h ⊢
-    grind
-  · have h := sigmaScaled_strictMono h2
-    simp [sigmaScaled] at h ⊢
-    grind
+  · have h := sigmaReadout_strictMono h1
+    norm_num [sigmaReadout, sigmaScaled] at h ⊢
+    exact h
+  · have h := sigmaReadout_strictMono h2
+    norm_num [sigmaReadout, sigmaScaled] at h ⊢
+    exact h
 
-theorem sigma_candidate_interval {xi : Rat} (hxi : 0 ≤ xi)
-    (h : xi * xi = xiSqCandidate) :
-    855 * (5619 / 10000) < sigmaScaled xi
-      ∧ sigmaScaled xi < 855 * (5620 / 10000) := by
+theorem sigma_candidate_interval {xi : ℝ} (hxi : 0 ≤ xi)
+    (h : xi * xi = (xiSqCandidate : ℝ)) :
+    855 * (5619 / 10000) < sigmaReadout xi
+      ∧ sigmaReadout xi < 855 * (5620 / 10000) := by
   obtain ⟨h1, h2⟩ := xi_bounds_of_sq_eq hxi h
   exact sigma_interval_of_xi_bounds h1 h2
 
-theorem sigma_tangent_interval {xi : Rat} (hxi : 0 ≤ xi)
-    (h : xi * xi = tangentRatio) :
-    855 * (1823 / 10000) < sigmaScaled xi
-      ∧ sigmaScaled xi < 855 * (1824 / 10000) := by
-  obtain ⟨h1, h2⟩ := tangent_xi_bounds_of_sq_eq hxi h
+theorem sigma_tangent_interval {xi : ℝ} (hxi : 0 ≤ xi)
+    (h : xi * xi = (tangentRatio : ℝ)) :
+    855 * (1823 / 10000) < sigmaReadout xi
+      ∧ sigmaReadout xi < 855 * (1824 / 10000) := by
+  obtain ⟨hLower, hUpper⟩ := tangent_xi_bounds_of_sq_eq hxi h
   constructor
-  · have := sigmaScaled_strictMono h1
-    simp [sigmaScaled] at this ⊢
-    grind
-  · have := sigmaScaled_strictMono h2
-    simp [sigmaScaled] at this ⊢
-    grind
+  · have h' := sigmaReadout_strictMono hLower
+    norm_num [sigmaReadout, sigmaScaled] at h' ⊢
+    exact h'
+  · have h' := sigmaReadout_strictMono hUpper
+    norm_num [sigmaReadout, sigmaScaled] at h' ⊢
+    exact h'
 
-/-- Derived sector sigma is the smaller one unless the geometry
-normalization closes: tangent readout below candidate readout,
-with disjoint intervals. -/
-theorem sigma_sector_below_candidate {xiT xiC : Rat}
-    (hT : xiT < 1824 / 10000) (hC : 5619 / 10000 < xiC) :
-    sigmaScaled xiT < sigmaScaled xiC :=
-  sigmaScaled_strictMono (by grind)
+/-- The tangent root gives the smaller readout under the declared scaling. -/
+theorem sigma_sector_below_candidate :
+    sigmaReadout tangentHealingLength < sigmaReadout candidateHealingLength :=
+  sigmaReadout_strictMono (tangent_xi_lt_candidate_xi (Real.sqrt_nonneg _)
+    (Real.sqrt_nonneg _) tangentHealingLength_mul_self candidateHealingLength_mul_self)
 
 theorem sigma_intervals_disjoint :
     855 * (1824 / 10000 : Rat) < 855 * (5619 / 10000) := by grind
 
-/-- Sigma readout determines `xi` uniquely in this convention, so
-a measured sigma would pin the healing length with no ambiguity;
-conversely no sigma value can be claimed without an `xi`. -/
+/-- Sigma readout determines the healing length uniquely in this convention. -/
 theorem xi_of_sigmaScaled {xi eta : Rat}
     (h : sigmaScaled xi = sigmaScaled eta) : xi = eta :=
   sigmaScaled_injective h
@@ -195,54 +217,36 @@ If a spacing `a` is supplied independently, the healing width
 supplied by this project; the carbon module states the conditional
 spacing candidate and its fence. -/
 
-theorem healing_width_bounds {xi a : Rat}
+theorem healing_width_bounds {xi a : ℝ}
     (hxi1 : 5619 / 10000 < xi) (hxi2 : xi < 5620 / 10000)
     (ha1 : 128 / 100 < a) (ha2 : a < 129 / 100) :
     (5619 / 10000) * (128 / 100) < xi * a
       ∧ xi * a < (5620 / 10000) * (129 / 100) := by
-  constructor
-  · exact mul_lt_bounds_of_pos (by grind) (by grind) hxi1 ha1
-  · exact mul_lt_bounds_of_pos (by grind) (by grind) hxi2 ha2
+  have hPositiveXi : (0 : ℝ) < 5619 / 10000 := by norm_num
+  have hPositiveA : (0 : ℝ) < 128 / 100 := by norm_num
+  exact ⟨mul_lt_mul hxi1 ha1.le hPositiveA (hPositiveXi.trans hxi1).le,
+    mul_lt_mul hxi2 ha2.le (hPositiveA.trans ha1) (by positivity)⟩
 
-theorem healing_width_lt_spacing {xi a : Rat}
+theorem healing_width_lt_spacing {xi a : ℝ}
     (hxi : xi < 1) (ha : 0 < a) : xi * a < a := by
-  have h := Rat.mul_lt_mul_of_pos_right hxi ha
-  grind
+  simpa only [one_mul] using mul_lt_mul_of_pos_right hxi ha
 
-theorem healing_width_pos {xi a : Rat}
+theorem healing_width_pos {xi a : ℝ}
     (hxi : 0 < xi) (ha : 0 < a) : 0 < xi * a :=
-  Rat.mul_pos hxi ha
+  mul_pos hxi ha
 
-/-- Threshold form: a nonnegative length undershoots the candidate
-exactly when its square undershoots `6 / 19`. Any claimed healing
-length can be tested against the candidate by squaring alone. -/
-theorem xi_lt_candidate_iff_sq {xi eta : Rat}
+/-- A nonnegative length undershoots the candidate exactly when its square does. -/
+theorem xi_lt_candidate_iff_sq {xi eta : ℝ}
     (hxi : 0 ≤ xi) (heta : 0 ≤ eta)
-    (hetaSq : eta * eta = xiSqCandidate) :
-    xi < eta ↔ xi * xi < xiSqCandidate := by
-  constructor
-  · intro h
-    have hsq := sq_lt_sq_of_nonneg hxi h
-    rw [hetaSq] at hsq
-    exact hsq
-  · intro h
-    apply lt_of_sq_lt_sq_nonneg hxi heta
-    rw [hetaSq]
-    exact h
+    (hetaSq : eta * eta = (xiSqCandidate : ℝ)) :
+    xi < eta ↔ xi * xi < (xiSqCandidate : ℝ) := by
+  simpa only [pow_two, hetaSq] using (sq_lt_sq₀ hxi heta).symm
 
-theorem xi_gt_candidate_iff_sq {xi eta : Rat}
+theorem xi_gt_candidate_iff_sq {xi eta : ℝ}
     (hxi : 0 ≤ xi) (heta : 0 ≤ eta)
-    (hetaSq : eta * eta = xiSqCandidate) :
-    eta < xi ↔ xiSqCandidate < xi * xi := by
-  constructor
-  · intro h
-    have hsq := sq_lt_sq_of_nonneg heta h
-    rw [hetaSq] at hsq
-    exact hsq
-  · intro h
-    apply lt_of_sq_lt_sq_nonneg heta hxi
-    rw [hetaSq]
-    exact h
+    (hetaSq : eta * eta = (xiSqCandidate : ℝ)) :
+    eta < xi ↔ (xiSqCandidate : ℝ) < xi * xi := by
+  simpa only [pow_two, hetaSq] using (sq_lt_sq₀ heta hxi).symm
 
 end
 

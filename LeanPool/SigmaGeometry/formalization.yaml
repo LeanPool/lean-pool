@@ -3,37 +3,36 @@
 version: "v0.4"
 
 project:
-  name: "Sigma geometry count, weighted-versus-site normalization obstruction, sector healing bound, and conditional carbon spacing"
+  name: "Sigma shell counts, normalization obstruction, and conditional length bounds"
   description: >-
-    Exact rational formalization of the declared candidate xi^2 = 6/19,
-    the 19-site shell count, the weighted-versus-site normalization
-    characterization, the universal sector obstruction K/S <= 12/361,
-    forced stiffness/mass/softening thresholds, conditional healing
-    and sigma bounds, and the conditional carbon spacing and
-    impedance link. Sigma is not derived.
+    Exact shell counts and normalization comparisons, sector bounds and
+    uniqueness thresholds in a declared model. Real square and cube roots
+    instantiate the candidate healing length, tangent length, and carbon
+    spacing, with certified rational enclosures.
   authors: ["Joseph Bolle"]
   responsible_maintainers: ["Joseph Bolle"]
   license: "Apache-2.0"
 
 sources:
-  - title: "Sigma derivation and carbon anchor gate records (2026-12-26)"
+  - title: "Original SigmaGeometry Lean development"
+    id: "https://github.com/malahydeal/lean-pool/tree/86d423305d3a38ef6d9e1106945791cb2205d11a/LeanPool/SigmaGeometry"
     authors: ["Joseph Bolle"]
-    type: "paper"
-    relationship: "formalizes"
+    type: "original-proof"
+    relationship: "adapts"
     note: >-
-      Candidate-model gate record. Declared inputs and scope fences in
-      the project card are part of the formalization claim. No source
-      URL is asserted for this gate record.
+      The original Apache-2.0 Lean development is pinned here. The healing
+      candidate, readout scale, and carbon volume ratio are declared model
+      inputs.
 
 classification:
   msc2020: ["81Q05", "82B20"]
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate
-    xi^2 = 6/19 is declared, not derived; site-count normalization is
-    the un-derived step; sigma is not derived; carbon spacing and
-    impedance are conditional and need independent scale evidence.
+    Card results describe the declared normalization, sector and carbon
+    models. The real roots instantiate the model lengths. Physical
+    identification of the candidate and carbon scale needs independent
+    evidence.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -86,7 +85,7 @@ status:
       file: "LeanPool/SigmaGeometry/Obstruction.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SigmaGeometry.xi_bounds_of_sq_eq"
+    - declaration: "LeanPool.SigmaGeometry.candidate_healing_length_bounds"
       file: "LeanPool/SigmaGeometry/Healing.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -116,20 +115,19 @@ automation:
       tool_setup: >-
         AI assisted with the Lean formalization, audit, and LeanPool port.
   notes: >-
-    Mixed provenance. Joseph Bolle is responsible for the submission.
+    Joseph Bolle is responsible for the submission. The split of original
+    Lean proof writing between people and AI awaits author confirmation.
 
 fidelity:
   divergences: >-
-    Sigma values are readout intervals in the stated scaled convention
-    conditional on a healing length; no sigma value is derived. Carbon
-    spacing bounds are conditional on the one-carbon-per-cell volume
-    ratio 20975/10000. The discrete decay length and continuum xi are
-    kept distinct.
+    The original source states some enclosures using rational exact-root
+    hypotheses. The revised proofs instantiate real roots of the same declared
+    constants and certify their enclosures. The sigma comparison uses the same
+    scaled convention on the real tangent and candidate roots. The spacing
+    remains conditional on the declared one-carbon-per-cell volume ratio.
 
 review:
   status: "agent-reviewed"
   notes: >-
-    Challenge statements restate the main declarations with their exact
-    binders and hypotheses. Submission differs from Challenge only in
-    proof terms. Pool-toolchain and linter checks remain for the pool
-    checkout if not run locally.
+    Challenge and submission use the same explicit statements for all card declarations.
+    Each submission proof names its corresponding theorem.
