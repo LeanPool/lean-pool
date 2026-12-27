@@ -1,6 +1,7 @@
 /-
+Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Authors: Joe Bolle, Kai
 -/
 
 module
@@ -24,9 +25,24 @@ action (Greg D. Partin's lattice; sector selection open) would
 have to land in, and the values that would falsify the model
 as declared.  The 223 method gap behaves differently: it sits
 inside the `kappa = 1` interval, but the coupling it forces is
-disjoint from the coupling the residual forces, so one
-`(kappa, eps-box)` pair cannot account for both numbers.
-Sources as in `Basic.lean`.
+disjoint from the coupling the residual forces, so no single
+`kappa` accounts for both numbers even when the two
+amplitudes are allowed to differ, as long as each amplitude
+lies in the declared box; that amplitude hypothesis is
+explicit in `residual_gap_kappa_disjoint` and in the
+capstone.  Likewise every overshoot and forced-interval
+statement below carries its `eps ∈ [1/50, 1/20]` hypothesis
+in the theorem, not just in this prose.
+
+Beyond interval propagation, the contribution is exactness
+in both directions: the forced coupling interval is attained
+at every point (`kappa_interval_attained`), so it has no
+slack; the residual and method-gap forced intervals are
+disjoint, so the two numbers make incompatible demands on
+one coupling under the stated amplitude hypotheses; and the
+thresholds are equivalences with exact constants, so a
+future derivation or measurement lands on a definite side.
+Sources and provenance as in `Basic.lean`.
 -/
 
 namespace LeanPool.MuonAnomaly

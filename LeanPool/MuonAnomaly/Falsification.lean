@@ -1,6 +1,7 @@
 /-
+Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Authors: Joe Bolle, Kai
 -/
 
 module
@@ -17,11 +18,14 @@ declared linear model and declared inputs.  In particular the
 declared residual box already excludes `kappa = 1` as interval
 arithmetic (`38 + 63 = 101 < 138.62`), which is a statement
 about the declared numbers, not a statistical exclusion claim
-about nature.  The electron control uses the declared
-mass-squared factor 42754: a synchronous electron fluctuation
-at the `10^-11` level would force a muon shift five orders of
-magnitude above anything in the declared box, so the
-mass-scaling form is falsifiable independently of `kappa`.
+about nature.  The electron control is conditional on the declared
+mass-squared scaling law (source paper Sec. 5.4), encoded in
+the definition `electronShift s = s / 42754`; the scaling
+law is assumed, not derived.  Conditional on it, a
+synchronous electron fluctuation at the `10^-11` level would
+force a muon shift five orders of magnitude above anything
+in the declared box, so the mass-scaling form is falsifiable
+independently of `kappa`.
 `kappa` itself remains underived and open.
 -/
 
@@ -202,9 +206,11 @@ theorem mass_ratio_sq_bounds :
   simp [massRatio, massFactor]
   refine ⟨by grind, by grind, by grind⟩
 
-/-- Electron shift under the declared mass-squared scaling:
-muon shift divided by 42754.  Definition of the control
-channel, not a derivation of the scaling law. -/
+/-- Electron shift conditional on the declared mass-squared
+scaling law (source paper Sec. 5.4): muon shift divided by
+the declared rounded factor 42754.  This definition encodes
+the assumption; it does not derive the scaling law, and
+every electron theorem below is conditional on it. -/
 @[expose] def electronShift (muonShift : Rat) : Rat :=
   muonShift / massFactor
 
@@ -235,12 +241,14 @@ theorem electron_shift_small {s : Rat}
       rw [hid] at hm
       grind
 
-/-- Synchronous-fluctuation obstruction: if the electron
-channel fluctuated at or above `1 × 10^-11` in sync with the
-muon, mass scaling would force a muon shift of at least
-42754, over a hundred times the top of the declared
-`kappa = 1` interval.  The mass-scaling form is therefore
-falsifiable by the electron control alone. -/
+/-- Synchronous-fluctuation obstruction, conditional on the
+declared mass-squared scaling encoded in `electronShift`:
+if the electron channel fluctuated at or above
+`1 × 10^-11` in sync with the muon, that scaling would force
+a muon shift of at least `42754 × 10^-11`, over a hundred
+times the top of the declared `kappa = 1` interval.  The
+mass-scaling form is therefore falsifiable by the electron
+control alone, on its own stated assumption. -/
 theorem electron_sync_obstruction {s : Rat}
     (he : 1 ≤ electronShift s) :
     42754 ≤ s ∧ 6931 / 20 < s := by

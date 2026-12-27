@@ -1,6 +1,7 @@
 /-
+Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Authors: Joe Bolle, Kai
 -/
 
 module
@@ -12,7 +13,8 @@ Candidate model only. Claims only what is proved here.
 
 The declared model is the linear density-coupling readout
 `shift kappa eps = kappa * hvp * eps`, in units of `10^-11`,
-where `hvp = 6931` is the declared lattice-QCD hadronic vacuum
+where `hvp = 6931` (source paper Sec. 2.3) is the declared
+lattice-QCD hadronic vacuum
 polarization contribution, `kappa` is a dimensionless coupling,
 and `eps` is a fractional substrate-density amplitude.  In the
 source paper `kappa ~ 1` is an order-of-magnitude estimate tagged
@@ -25,10 +27,35 @@ of `kappa` extracted from it remain open.  Every theorem below
 states what the declared linear form forces, and several state
 what it cannot force: the shift sees only the product
 `kappa * eps`, so no shift measurement alone identifies either
-factor.  Sources: Joseph Bolle, Muon g-2 as a Local Probe of
+factor.
+
+Provenance and licenses, kept separate.  The Lean proofs in
+this project are original work written by Joe Bolle and Kai
+(AI assistant), directed by Joe Bolle, and are licensed
+Apache-2.0.  They are not copied from, and do not import, the
+`DensitySectors.lean` Lean attachment associated with the
+cited muon paper: that attachment concerns density-dependent
+sector masses on Greg D. Partin's C19 lattice, and none of its
+declarations are used here.  Partin's C19 construction is
+background context only, credited above; no Partin code is in
+this package, and sector selection and any `kappa` extracted
+from it remain open.
+
+Declared model and inputs versus reproduced analysis.  The
+background paper, Joe Bolle, Muon g-2 as a Local Probe of
 Universal Oscillation in the Superfluid Bubble Universe,
-https://doi.org/10.5281/zenodo.24525372, and the muon test
-protocol, https://doi.org/10.5281/zenodo.24614179 (Apache-2.0).
+https://doi.org/10.5281/zenodo.24525372 (CC BY 4.0), declares
+the model and the rounded inputs used here; the muon test
+protocol, https://doi.org/10.5281/zenodo.24614179 (CC BY), is
+background for the time-binned test.  Neither paper is
+formalized as a whole, and neither paper's license is the
+license of this Lean code.  What this project reproduces and
+sharpens is only the arithmetic analysis of the declared
+linear form: the paper's order-of-magnitude estimate
+(Sec. 5.5, roughly 140 to 350 at `kappa ~ 1`) becomes exact
+interval, forced-coupling, disjointness, and threshold
+statements, with every amplitude hypothesis stated in the
+theorem that uses it.
 -/
 
 namespace LeanPool.MuonAnomaly
@@ -179,26 +206,39 @@ gap audited in `Overshoot.lean`. -/
 `38 × 10^-11` (source paper Sec. 2.4). -/
 @[expose] def residual : Rat := 38
 
-/-- Declared residual uncertainty, `63 × 10^-11`. -/
+/-- Declared residual uncertainty, `63 × 10^-11`, so the
+declared residual is `38(63) × 10^-11` (source paper
+Abstract and Sec. 2.4).  Input, not derived here. -/
 @[expose] def residualErr : Rat := 63
 
 /-- Declared Fermilab measurement `116592070.5 × 10^-11`
 (source paper Abstract). -/
 @[expose] def expValue : Rat := 1165920705 / 10
 
-/-- Declared lattice-QCD prediction `116592033 × 10^-11`. -/
+/-- Declared lattice-QCD prediction `116592033(62) × 10^-11`
+(source paper Abstract and Sec. 2.4).  Input, not derived
+here; the rounded difference from `expValue` is 37.5, half a
+unit below the declared rounded residual 38. -/
 @[expose] def latticePred : Rat := 116592033
 
-/-- Lower end of the declared cosmological amplitude box, 2%. -/
+/-- Lower end of the declared amplitude box, 2%: the
+cosmological oscillation amplitude range declared in the
+source paper (Secs. 3.4 and 5.5), assumed comparable locally
+there and here.  The local amplitude is not predicted. -/
 @[expose] def epsLo : Rat := 1 / 50
 
-/-- Upper end of the declared cosmological amplitude box, 5%. -/
+/-- Upper end of the declared amplitude box, 5% (source
+paper Secs. 3.4 and 5.5).  Assumed, not predicted. -/
 @[expose] def epsHi : Rat := 1 / 20
 
-/-- Declared muon-to-electron mass ratio, 206.77. -/
+/-- Declared muon-to-electron mass ratio, 206.77 (source
+paper Secs. 4.2 and 5.4).  Input, not derived here. -/
 @[expose] def massRatio : Rat := 20677 / 100
 
-/-- Declared rounded mass-squared scaling factor, 42754. -/
+/-- Declared rounded mass-squared scaling factor, 42754,
+the paper's rounding of `206.77^2` (source paper Sec. 5.4).
+The scaling law itself is a declared model assumption, not
+derived here; electron results are conditional on it. -/
 @[expose] def massFactor : Rat := 42754
 
 theorem hvp_pos : 0 < hvp := by decide

@@ -5,33 +5,58 @@ version: "v0.4"
 project:
   name: "Muon anomaly coupling obstruction, overshoot bounds, interval precision, and falsification thresholds for a declared density-coupling model"
   description: >-
-    Exact rational formalization of the kappa obstruction,
-    overshoot bounds, interval arithmetic, falsification
-    thresholds, electron control, and time-bin identifiability
-    for a declared linear muon density-coupling model.
-  authors: ["Joseph Bolle"]
-  responsible_maintainers: ["Joseph Bolle"]
+    Exact rational analysis of the kappa obstruction,
+    overshoot bounds, forced-interval attainment, residual
+    and method-gap coupling disjointness, interval
+    arithmetic, falsification thresholds, conditional
+    electron control, and time-bin identifiability for a
+    declared linear muon density-coupling model. The model
+    and rounded inputs are declared in the background paper;
+    the exact analysis is original to this project. Kappa is
+    not derived and the local amplitude is not predicted.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
   - title: "Muon g-2 as a Local Probe of Universal Oscillation in the Superfluid Bubble Universe"
-    authors: ["Joseph Bolle"]
+    authors: ["Joe Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525372"
     type: "paper"
-    relationship: "formalizes"
+    relationship: "background"
     note: >-
-      Candidate-model source. Kappa is an open estimate and the
-      local amplitude is assumed there; those fences are part
-      of the formalization claim. The C19 lattice foundation
-      is Greg D. Partin's construction.
+      CC BY 4.0. Background and declared-input source only;
+      not formalized as a whole, and its license is not the
+      license of this Lean code. Declared model
+      delta_a = kappa * 6931 * eps in x10^-11 (Sec. 5.2),
+      kappa ~ 1 underived and tagged open, local amplitude
+      assumed comparable to the declared cosmological 2-5
+      percent box (Secs. 3.4 and 5.5). Declared rounded
+      inputs, all x10^-11 where applicable: lattice HVP 6931
+      and dispersive HVP 6845 (Sec. 2.3), residual 38(63)
+      (Abstract and Sec. 2.4), method gap 223 as a
+      total-prediction shift, not the difference of the
+      rounded HVP values (Abstract and Secs. 2.5 and 5.6),
+      mass ratio 206.77 and declared mass-squared scaling
+      (Secs. 4.2 and 5.4). The DensitySectors.lean Lean
+      attachment associated with this paper concerns
+      density-dependent sector masses; no declaration or code
+      from it is copied or imported here. The C19 lattice
+      foundation is Greg D. Partin's construction, background
+      context only; sector selection and any kappa extracted
+      from it remain open, and no Partin code is in this
+      package. The Lean proofs are original work written by
+      Joe Bolle and Kai, Apache-2.0, at
+      https://github.com/malahydeal/lean-pool/tree/malahydeal/muon-anomaly/LeanPool/MuonAnomaly
   - title: "Muon test protocol"
-    authors: ["Joseph Bolle"]
+    authors: ["Joe Bolle"]
     id: "https://doi.org/10.5281/zenodo.24614179"
     type: "paper"
-    relationship: "formalizes"
+    relationship: "background"
     note: >-
-      Time-binned reanalysis protocol; no local-mode amplitude
-      in x10^-11 is stated there, so no numeric prediction is
+      CC BY. Background for the time-binned test only; not
+      formalized as a whole. No local-mode amplitude in
+      x10^-11 is stated there, so no numeric prediction is
       formalized.
 
 classification:
@@ -39,11 +64,18 @@ classification:
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Kappa
-    is not derived, the local amplitude and phase are not
-    predicted, and no measured tie or claim that nature uses
-    this coupling is proved. Interval statements are exact
-    arithmetic over declared boxes, not statistical error bars.
+    Main results are exactly the card main_declarations. The
+    declared model and rounded inputs come from the
+    background paper; the exact forced-interval attainment,
+    coupling disjointness under explicit amplitude
+    hypotheses, and threshold equivalences are the analysis
+    reproduced and sharpened here, beyond interval
+    propagation. Kappa is not derived, the local amplitude
+    and phase are not predicted, and no measured tie or claim
+    that nature uses this coupling is proved. Electron
+    results are conditional on the declared mass-squared
+    scaling law. Interval statements are exact arithmetic
+    over declared boxes, not statistical error bars.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -113,28 +145,50 @@ automation:
   methods:
     - method: "manual"
       tool_setup: >-
-        Joseph Bolle directed the research and selected the model.
+        Joe Bolle directed the research and selected the model.
     - method: "agent"
       tool_setup: >-
-        AI assisted with the Lean formalization, audit, and LeanPool port.
+        Kai (AI assistant) wrote Lean formalization, audit,
+        and LeanPool port material with Joe Bolle.
   notes: >-
-    Mixed provenance. Joseph Bolle is responsible for the submission.
+    Mixed provenance: original Lean proofs written by Joe
+    Bolle and Kai. Joe Bolle is responsible for the
+    submission. Background papers are CC BY and are not the
+    licensed source of the Apache-2.0 Lean code; the
+    DensitySectors.lean attachment is not copied or imported.
 
 fidelity:
   divergences: >-
-    All statements are exact rational algebra over declared
-    inputs (HVP 6931, dispersive 6845, method gap 223,
-    residual 38 with uncertainty 63, amplitude box 2-5 percent,
-    mass factor 42754). Phase factors are abstract rationals in
-    [-1, 1]; no trigonometric, statistical, or dynamical claim
-    is formalized. The 223 is a declared total-prediction
-    shift, not the difference of the rounded HVP values.
+    Declared model and inputs are separated from the
+    reproduced analysis. All statements are exact rational
+    algebra over declared inputs in x10^-11 where applicable
+    (HVP 6931 lattice and 6845 dispersive, Sec. 2.3; residual
+    38 with uncertainty 63, Sec. 2.4; method gap 223 as a
+    total-prediction shift, Abstract and Secs. 2.5 and 5.6;
+    amplitude box 2-5 percent, Secs. 3.4 and 5.5; mass ratio
+    206.77 and rounded mass-squared factor 42754, Sec. 5.4).
+    Amplitude hypotheses are explicit in every
+    incompatible-coupling comparison: each amplitude lies in
+    the declared box, and the two amplitudes may differ.
+    Electron results are conditional on the declared
+    mass-squared scaling law encoded in electronShift; the
+    law is assumed, not derived. Phase factors are abstract
+    rationals in [-1, 1]; no trigonometric, statistical, or
+    dynamical claim is formalized. The 223 is not the
+    difference of the rounded HVP values (86), and the
+    package proves that arithmetic gap.
 
 review:
   status: "agent-reviewed"
   notes: >-
-    Challenge statements restate the main declarations with
-    their exact binders and hypotheses. Submission differs
-    from Challenge only in proof terms. Pool-toolchain and
-    linter checks remain for the pool checkout if not run
-    locally.
+    Challenge and Submission share the same direct proof
+    imports, use open rather than an enclosing namespace, put
+    all arguments in explicit post-colon forall telescopes,
+    and differ only in proof terms: sorry in Challenge, one
+    bare theorem identifier per Submission proof. The entry
+    module LeanPool.MuonAnomaly publicly imports the
+    implementation modules; the generated Imports aggregate
+    imports the entry, the implementation, and Submission,
+    excluding Challenge, with no import cycle. Real
+    LeanPoolLinters and mk_all checks remain for the pool
+    checkout if not run locally.

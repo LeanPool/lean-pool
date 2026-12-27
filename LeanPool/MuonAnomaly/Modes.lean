@@ -1,6 +1,7 @@
 /-
+Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Authors: Joe Bolle, Kai
 -/
 
 module
@@ -238,8 +239,10 @@ theorem drift_bound {kappa L t1 t2 : Rat} {eps : Rat → Rat}
     (e1 := eps t1) (e2 := eps t2) hlip
   exact h
 
-/-- Capstone obstruction, collected: at amplitudes in the
-declared box, (i) `kappa = 1` overshoots the residual,
+/-- Capstone obstruction, collected: at amplitudes `e1` and
+`e2` each in the declared box `[1/50, 1/20]` (they may
+differ; both hypotheses are explicit below), (i) `kappa = 1`
+overshoots the residual at `e1`,
 (ii) hitting the residual forces `kappa` into
 `[760/6931, 1900/6931]`, (iii) the same `kappa` cannot also
 account for the 223 gap, and (iv) a flat time series bounds
