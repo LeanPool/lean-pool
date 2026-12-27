@@ -27,13 +27,13 @@ entry_module: LeanPool.LatticeTransport
 license: Apache-2.0
 
 authors:
-  - Joe Bolle
+  - Joseph Bolle
   - Kai
 
 source:
   title: LatticeTransport Lean implementation at the configured review
   authors:
-    - Joe Bolle
+    - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool/tree/af69e6703f864465975f6675c5dd775f2b350650/LeanPool/LatticeTransport
   commit: af69e6703f864465975f6675c5dd775f2b350650
