@@ -1,0 +1,193 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Superasymmetry: symmetry relative to density and flow rate"
+  description: >-
+    A finite-network candidate model for exact rational flux transport. With symmetric
+    conductances, the update conserves total density. With nonnegative gain, rates and
+    conductances on a loopless network, it preserves nonnegative states exactly when
+    the local gain times rate times outgoing conductance is at most one at each site.
+    Positive gain and a positive incoming flux contribution give a positive destination
+    density under its local retention bound, with nonnegative inputs. At fixed total,
+    the two-sector specialization uses PreparedStability's relaxation after translating
+    the equilibrium to the midpoint. Its flux coefficients can coincide. For positive
+    rates and 0 < g ≤ 1 each flux moves toward the other when they differ. Signed
+    two-sector densities approach balance for positive rates and 0 < g < 2.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: Original SuperasymmetryFlowDensity Lean formalization
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/b6fc39054719588b08b5c8b3a46c95f9741deb83/LeanPool/SuperasymmetryFlowDensity"
+    type: "original-proof"
+    relationship: "other"
+    license: "Apache-2.0"
+  - title: "PreparedStability two-site relaxation"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/LeanPool/lean-pool/blob/ede55b0455a05c132cc423ba48e64d36c0958b00/LeanPool/PreparedStability/Dynamics.lean"
+    type: "software"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: >-
+      The shifted two-sector evolution reuses relaxStep and the sum and difference
+      iteration formulas. The finite conductance-network results are a separate extension.
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Greg D. Partin's MIT-licensed C19 lattice work supplies
+      background. The proof reuse here is PreparedStability's
+      rational two-site relaxation.
+
+classification:
+  msc2020: ["85A05", "37N10"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Candidate model only. Densities, flow rates, gain,
+    tolerances, targets, and drives are declared inputs;
+    no values are assigned and no data is invented.
+    Whether a physical boundary realizes this transfer
+    coupling remains open. Flux is density times flow
+    rate, the known relation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.balance_characterization"
+      file: "LeanPool/SuperasymmetryFlowDensity/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.equilibrium_state"
+      file: "LeanPool/SuperasymmetryFlowDensity/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.step_transfer"
+      file: "LeanPool/SuperasymmetryFlowDensity/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.closed_form_evolution"
+      file: "LeanPool/SuperasymmetryFlowDensity/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.asymmetry_evolution"
+      file: "LeanPool/SuperasymmetryFlowDensity/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.dissipation"
+      file: "LeanPool/SuperasymmetryFlowDensity/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.balance_attainment"
+      file: "LeanPool/SuperasymmetryFlowDensity/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.finite_arrival_characterization"
+      file: "LeanPool/SuperasymmetryFlowDensity/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.driven_attainment"
+      file: "LeanPool/SuperasymmetryFlowDensity/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.critical_and_unstable_regimes"
+      file: "LeanPool/SuperasymmetryFlowDensity/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.positivity_and_bounds"
+      file: "LeanPool/SuperasymmetryFlowDensity/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.swap_and_scaling_symmetry"
+      file: "LeanPool/SuperasymmetryFlowDensity/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.readout_obstruction"
+      file: "LeanPool/SuperasymmetryFlowDensity/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.falsification_kill_criteria"
+      file: "LeanPool/SuperasymmetryFlowDensity/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.capstone_superasymmetry"
+      file: "LeanPool/SuperasymmetryFlowDensity/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.flux_transport_conserves_total"
+      file: "LeanPool/SuperasymmetryFlowDensity/Transport.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.flux_transport_nonnegative_iff"
+      file: "LeanPool/SuperasymmetryFlowDensity/Transport.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.flux_transport_spreads_positive"
+      file: "LeanPool/SuperasymmetryFlowDensity/Transport.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.flux_transport_two_sectors"
+      file: "LeanPool/SuperasymmetryFlowDensity/Transport.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SuperasymmetryFlowDensity.two_sector_flux_gains"
+      file: "LeanPool/SuperasymmetryFlowDensity/Transport.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+    - method: "agent"
+      tool_setup: >-
+        Codex formalized the finite-network extension and the
+        reduction to PreparedStability during Lean Pool review.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. The flux relation,
+    density times flow rate, is the known relation. The
+    declared-gain transfer step is the candidate model
+    being tested, not established physics. Exact rational
+    arithmetic; no square root.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.SuperasymmetryFlowDensity rather than a
+    namespace. Submission differs from Challenge only in
+    proof terms. Imports lists entry, core, and Submission,
+    excluding Challenge. Branch
+    malahydeal/superasymmetry-flow-density.
