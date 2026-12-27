@@ -1,0 +1,233 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Neutrino density resonance: maximal mixing at exact density, antineutrino sign obstruction, interface width adiabatic threshold"
+  description: >-
+    Exact rational matter-mixing relations and a candidate population model. With positive
+    vacuum scale and mixing input, maximal mixing occurs exactly at resonance. Positive vacuum
+    term and matter potential exclude antineutrino resonance after the potential changes sign.
+    Signed cosine recovers the potential from a supplied positive rational gap with the prescribed
+    square, and density recovery requires known nonzero coupling. The algebraic ramp can overshoot;
+    from below one half, the model jump is admissible exactly for targets in the closed interval
+    from the initial population to one half. The jump is half the width score. With positive vacuum
+    scale, mixing input and potential change, the width schedule gives an exact product of step
+    factors. Widths between the threshold and a finite ceiling give a uniform geometric
+    bound attained by the constant ceiling schedule. The Particle Data Group supplies the
+    conventional matter-mixing relations.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: Original NeutrinoDensityResonance Lean formalization
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/0f1b550b4cc4ceefa64ffa3be54352655814b4fc/LeanPool/NeutrinoDensityResonance"
+    type: "original-proof"
+    relationship: "other"
+    license: "Apache-2.0"
+  - title: "Review of Particle Physics: Neutrino Masses, Mixing, and Oscillations"
+    authors: ["M. C. Gonzalez-Garcia", "R. Wendell"]
+    id: "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-neutrino-mixing.pdf#page=12"
+    type: "article"
+    relationship: "background"
+    location: "Section 14.5, equations (14.58) and (14.60)–(14.63), pp. 12–13."
+    note: >-
+      Source for the two-flavor matter gap, mixing angle, resonance,
+      and sign reversal of the matter potential. The width and population
+      jump rules are separate assumptions of the Lean model.
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+
+classification:
+  msc2020: ["81V35", "85A05"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Candidate model only. All physical quantities are
+    declared inputs; no oscillation parameter, density,
+    energy, or width value is assigned and no data is
+    invented. Known MSW relations are used as declared
+    inputs; the interface width adiabaticity law is the
+    specified candidate dynamics being tested.
+    Physical realization remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.NeutrinoDensityResonance.known_msw_relations"
+      file: "LeanPool/NeutrinoDensityResonance/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.resonance_maximal_mixing"
+      file: "LeanPool/NeutrinoDensityResonance/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.adiabatic_width_threshold"
+      file: "LeanPool/NeutrinoDensityResonance/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.density_ramp_evolution"
+      file: "LeanPool/NeutrinoDensityResonance/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.population_jump_evolution"
+      file: "LeanPool/NeutrinoDensityResonance/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.width_gamma_evolution"
+      file: "LeanPool/NeutrinoDensityResonance/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.resonance_crossing_attainment"
+      file: "LeanPool/NeutrinoDensityResonance/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.driven_attainment"
+      file: "LeanPool/NeutrinoDensityResonance/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.survival_attainment"
+      file: "LeanPool/NeutrinoDensityResonance/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.antineutrino_sign_obstruction"
+      file: "LeanPool/NeutrinoDensityResonance/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.resonance_side_obstruction"
+      file: "LeanPool/NeutrinoDensityResonance/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.density_identification_from_cos"
+      file: "LeanPool/NeutrinoDensityResonance/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.width_comparison"
+      file: "LeanPool/NeutrinoDensityResonance/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.falsification_kill_criteria"
+      file: "LeanPool/NeutrinoDensityResonance/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.capstone_neutrino_density_resonance"
+      file: "LeanPool/NeutrinoDensityResonance/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.width_constrained_jump_dynamics"
+      file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.pair_relaxation_identification"
+      file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.physical_input_scope"
+      file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.ramp_crossing_nonnegative"
+      file: "LeanPool/NeutrinoDensityResonance/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.matter_density_from_signed_cosine"
+      file: "LeanPool/NeutrinoDensityResonance/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.width_jump_bounds"
+      file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.width_population_strict_decay"
+      file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.width_population_geometric_decay"
+      file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.width_population_physical_convergence"
+      file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.driven_jump_admissible_iff"
+      file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.width_population_offset_product"
+      file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.width_population_ceiling_exact"
+      file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Known relations are
+    matter potential proportional to density, resonance
+    potential, detuning, gap squared, and effective
+    mixing squared, with declared cosine and sine
+    stand-ins and no trigonometric identity used.
+    Interface width adiabaticity, jump score (half of it
+    specified as the admissible jump fraction in
+    WidthDynamics), density ramp, population jump
+    fraction, and width drift are the specified candidate
+    dynamics being tested, not established physics and
+    not a derived Landau-Zener probability. Signed cosine
+    needs a supplied positive rational gap with correct
+    square; density recovery needs known nonzero coupling;
+    the algebraic jump from below the equal split is admissible for targets
+    in the closed interval from the start to one half; an algebraic ramp
+    bracket can overshoot below zero. Positive vacuum term and positive
+    matter potential obstruct antineutrino resonance. A negative vacuum
+    term equal to minus the positive matter potential gives resonance.
+    Exact rational arithmetic; no square root.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.NeutrinoDensityResonance rather than a
+    namespace. Submission differs from Challenge only in
+    proof terms. Imports lists entry, core, and Submission,
+    excluding Challenge. Branch
+    malahydeal/neutrino-density-resonance.
