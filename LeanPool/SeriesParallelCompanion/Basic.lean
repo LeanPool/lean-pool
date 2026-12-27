@@ -1,35 +1,21 @@
-/- Copyright (c) 2026 Joe Bolle. All rights reserved.
+/-
+Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Data.Fintype.BigOperators
+
 /-!
-# Series-parallel companion: rational toolkit
+# Rational operations for series-parallel networks
 
-Original finite-core companion by Joe Bolle with Kai (AI
-assistant), directed by Joe Bolle, licensed Apache-2.0.
-Claims only what Lean proves here.
-
-This package is a companion to, not a formalization of, the
-original proposal by Fierthraix, "Cubic obstruction for
-power moments of series-parallel resistance" (LeanPool
-issue #1542; repository Fierthraix/series-parallel-power-means,
-which is Fierthraix's own work under its own terms).  No
-code or theorem is copied from that repository, its cubic
-obstruction theorem is not reproved, and it is not claimed
-here.  Fierthraix is credited as the original proposer
-throughout; Joe Bolle and Kai are authors of this companion
-only, and its Apache-2.0 license covers this companion code
-only, not Fierthraix's original.
-
-Everything is exact rational arithmetic in Lean core: no
-Mathlib, no real numbers, no limit, and no claim about any
-physical circuit beyond the inductive network model defined
-in the next module.  This file is the order, division, and
-Cauchy-Schwarz toolkit that the structural inductions use,
-plus the parallel-resistance operation on positive rationals.
+The parallel-resistance formula and its order properties use exact rational arithmetic.
+Finite-sum Cauchy–Schwarz is from Mathlib.
 -/
 
 namespace LeanPool.SeriesParallelCompanion
@@ -40,132 +26,76 @@ public section
 
 /-- Squares of rationals are nonnegative; every defect and
 discriminant argument in this package starts here. -/
-theorem sq_nonneg (x : Rat) : 0 ≤ x * x := by
-  by_cases hx : 0 ≤ x
-  · exact Rat.mul_nonneg hx hx
-  · have h := Rat.mul_nonneg (show (0 : Rat) ≤ -x by grind)
-      (show (0 : Rat) ≤ -x by grind)
-    grind
+theorem sq_nonneg (x : Rat) : 0 ≤ x * x :=
+  mul_self_nonneg x
 
 /-- A nonzero rational has strictly positive square, so a
 vanishing square forces the quantity itself to vanish. -/
-theorem sq_pos_of_ne {x : Rat} (h : x ≠ 0) : 0 < x * x := by
-  by_cases hx : 0 < x
-  · exact Rat.mul_pos hx hx
-  · have hpos := Rat.mul_pos (show (0 : Rat) < -x by grind)
-      (show (0 : Rat) < -x by grind)
-    grind
+theorem sq_pos_of_ne {x : Rat} (h : x ≠ 0) : 0 < x * x :=
+  mul_self_pos.mpr h
 
 /-- A square vanishes only at zero: the equality case of
 every defect identity below. -/
-theorem eq_zero_of_sq_eq_zero {x : Rat} (h : x * x = 0) : x = 0 := by
-  by_cases hx : x = 0
-  · exact hx
-  · exfalso
-    have hpos := sq_pos_of_ne hx
-    grind
+theorem eq_zero_of_sq_eq_zero {x : Rat} (h : x * x = 0) : x = 0 :=
+  mul_self_eq_zero.mp h
 
 /-- Product of nonnegative quantities is monotone in both
 factors; the workhorse for multiplying moment inequalities
 together along a network node. -/
 theorem mul_le_mul_nonneg {a b c d : Rat} (hab : a ≤ b) (hcd : c ≤ d) (ha : 0 ≤ a) (hc : 0 ≤ c) :
-    a * c ≤ b * d := by
-  have h1 : a * c ≤ b * c := Rat.mul_le_mul_of_nonneg_right hab hc
-  have h2 : b * c ≤ b * d := Rat.mul_le_mul_of_nonneg_left hcd (by grind)
-  grind
+    a * c ≤ b * d :=
+  mul_le_mul hab hcd hc (ha.trans hab)
 
 /-- Strict version: one strict factor with a positive
 partner makes the product strict. -/
 theorem mul_lt_mul_nonneg {a b c d : Rat} (hab : a < b) (hcd : c ≤ d) (ha : 0 ≤ a) (hc : 0 < c) :
-    a * c < b * d := by
-  have h1 : a * c < b * c := Rat.mul_lt_mul_of_pos_right hab hc
-  have h2 : b * c ≤ b * d := Rat.mul_le_mul_of_nonneg_left hcd (by grind)
-  grind
+    a * c < b * d :=
+  (mul_lt_mul_of_pos_right hab hc).trans_le
+    (mul_le_mul_of_nonneg_left hcd (ha.trans hab.le))
 
 /-- Squaring is monotone on nonnegative quantities, so
 moment bounds can be compared through their squares. -/
 theorem sq_le_sq_of_nonneg {a b : Rat} (ha : 0 ≤ a) (h : a ≤ b) : a * a ≤ b * b :=
-  mul_le_mul_nonneg h h ha ha
+  mul_self_le_mul_self ha h
 
 /-- Strict squaring monotonicity on nonnegative quantities,
 including the zero endpoint. -/
-theorem sq_lt_sq_of_nonneg {a b : Rat} (ha : 0 ≤ a) (h : a < b) : a * a < b * b := by
-  by_cases ha0 : a = 0
-  · subst ha0
-    have hb : b ≠ 0 := by grind
-    have hpos := sq_pos_of_ne hb
-    grind
-  · exact mul_lt_mul_nonneg h (by grind) ha (by grind)
+theorem sq_lt_sq_of_nonneg {a b : Rat} (ha : 0 ≤ a) (h : a < b) : a * a < b * b :=
+  mul_self_lt_mul_self ha h
 
 /-- Comparing squares of nonnegative quantities compares the
 quantities themselves; this replaces square roots, which
 `Rat` does not have, in every power-mean step. -/
-theorem le_of_sq_le_sq {a b : Rat} (_ha : 0 ≤ a) (hb : 0 ≤ b) (h : a * a ≤ b * b) : a ≤ b := by
-  by_cases hab : a ≤ b
-  · exact hab
-  · exfalso
-    have hlt : b * b < a * a := sq_lt_sq_of_nonneg hb (by grind)
-    grind
+theorem le_of_sq_le_sq {a b : Rat} (_ha : 0 ≤ a) (hb : 0 ≤ b) (h : a * a ≤ b * b) : a ≤ b :=
+  nonneg_le_nonneg_of_sq_le_sq hb h
 
 /-- Strict companion of `le_of_sq_le_sq`. -/
-theorem lt_of_sq_lt_sq {a b : Rat} (_ha : 0 ≤ a) (hb : 0 ≤ b) (h : a * a < b * b) : a < b := by
-  by_cases hab : a < b
-  · exact hab
-  · exfalso
-    have hle : b * b ≤ a * a := sq_le_sq_of_nonneg hb (by grind)
-    grind
+theorem lt_of_sq_lt_sq {a b : Rat} (_ha : 0 ≤ a) (hb : 0 ≤ b) (h : a * a < b * b) : a < b :=
+  lt_of_not_ge fun hba => h.not_ge (mul_self_le_mul_self hb hba)
 
 /-- Cancelling a positive factor from a non-strict
 inequality, used to strip a common moment factor. -/
-theorem le_of_mul_le_mul_pos {a b c : Rat} (hc : 0 < c) (h : a * c ≤ b * c) : a ≤ b := by
-  by_cases hab : a ≤ b
-  · exact hab
-  · exfalso
-    have hlt : b * c < a * c := Rat.mul_lt_mul_of_pos_right (by grind) hc
-    grind
+theorem le_of_mul_le_mul_pos {a b c : Rat} (hc : 0 < c) (h : a * c ≤ b * c) : a ≤ b :=
+  le_of_mul_le_mul_right h hc
 
 /-- Cancelling a positive factor from a strict inequality. -/
-theorem lt_of_mul_lt_mul_pos {a b c : Rat} (hc : 0 < c) (h : a * c < b * c) : a < b := by
-  by_cases hab : a < b
-  · exact hab
-  · exfalso
-    have hle : b * c ≤ a * c := Rat.mul_le_mul_of_nonneg_right (by grind) (by grind)
-    grind
+theorem lt_of_mul_lt_mul_pos {a b c : Rat} (hc : 0 < c) (h : a * c < b * c) : a < b :=
+  lt_of_mul_lt_mul_right h hc.le
 
 /-- Cancelling a nonzero factor from an equality, used to
 identify two parallel combinations through a common
 denominator. -/
-theorem eq_of_mul_eq_mul_ne {a b c : Rat} (hc : c ≠ 0) (h : a * c = b * c) : a = b := by
-  by_cases hab : a = b
-  · exact hab
-  · exfalso
-    by_cases hlt : a < b
-    · by_cases hcpos : 0 < c
-      · have := Rat.mul_lt_mul_of_pos_right hlt hcpos
-        grind
-      · have := Rat.mul_lt_mul_of_pos_right hlt
-          (show (0 : Rat) < -c by grind)
-        grind
-    · by_cases hcpos : 0 < c
-      · have := Rat.mul_lt_mul_of_pos_right
-          (show b < a by grind) hcpos
-        grind
-      · have := Rat.mul_lt_mul_of_pos_right
-          (show b < a by grind) (show (0 : Rat) < -c by grind)
-        grind
+theorem eq_of_mul_eq_mul_ne {a b c : Rat} (hc : c ≠ 0) (h : a * c = b * c) : a = b :=
+  mul_right_cancel₀ hc h
 
 /-- Arithmetic-geometric mean step without roots: if
 `u^2 <= X * Y` for nonnegative `u, X, Y` then `2u <= X + Y`.
 This is the algebraic heart of the moment inequalities. -/
-theorem two_mul_le_of_sq_le_mul {u X Y : Rat} (hu : 0 ≤ u) (hX : 0 ≤ X) (hY : 0 ≤ Y)
-    (h : u * u ≤ X * Y) : 2 * u ≤ X + Y := by
-  have hsq : (2 * u) * (2 * u) ≤ (X + Y) * (X + Y) := by
-    have hdiff : 0 ≤ (X - Y) * (X - Y) := sq_nonneg _
-    grind
-  exact le_of_sq_le_sq (by grind) (by grind) hsq
+theorem two_mul_le_of_sq_le_mul {u X Y : Rat} (_hu : 0 ≤ u) (hX : 0 ≤ X) (hY : 0 ≤ Y)
+    (h : u * u ≤ X * Y) : 2 * u ≤ X + Y :=
+  two_mul_le_add_of_sq_le_mul hX hY (by simpa [_root_.pow_two] using h)
 
-/-- The cross term of a Cauchy-Schwarz combination: from
-`a^2 <= b * c` and `d^2 <= e * f` for nonnegative quantities, -/
+/-- Cauchy–Schwarz bounds the cross term in the sum of two systems. -/
 theorem cauchy_cross {a b c d e f : Rat} (h1 : a * a ≤ b * c) (h2 : d * d ≤ e * f)
     (ha : 0 ≤ a) (hd : 0 ≤ d) (hb : 0 ≤ b) (hc : 0 ≤ c)
     (he : 0 ≤ e) (hf : 0 ≤ f) :
@@ -183,11 +113,21 @@ theorem cauchy_cross {a b c d e f : Rat} (h1 : a * a ≤ b * c) (h2 : d * d ≤ 
 `a^2 <= b * c` are preserved when two systems are joined,
 which is how every moment inequality climbs a network node. -/
 theorem cauchy_combine {a b c d e f : Rat} (h1 : a * a ≤ b * c) (h2 : d * d ≤ e * f)
-    (ha : 0 ≤ a) (hd : 0 ≤ d) (hb : 0 ≤ b) (hc : 0 ≤ c)
+    (_ha : 0 ≤ a) (_hd : 0 ≤ d) (hb : 0 ≤ b) (hc : 0 ≤ c)
     (he : 0 ≤ e) (hf : 0 ≤ f) :
     (a + d) * (a + d) ≤ (b + e) * (c + f) := by
-  have hcross := cauchy_cross h1 h2 ha hd hb hc he hf
-  grind
+  let first : Bool → Rat := fun upper => if upper then a else d
+  let second : Bool → Rat := fun upper => if upper then b else e
+  let third : Bool → Rat := fun upper => if upper then c else f
+  have secondNonnegative (i : Bool) : 0 ≤ second i := by cases i <;> assumption
+  have thirdNonnegative (i : Bool) : 0 ≤ third i := by cases i <;> assumption
+  have termBound (i : Bool) : first i ^ 2 ≤ second i * third i := by
+    cases i
+    · simpa [first, second, third, _root_.pow_two] using h2
+    · simpa [first, second, third, _root_.pow_two] using h1
+  have bound := Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul Finset.univ
+    (fun i _ => secondNonnegative i) (fun i _ => thirdNonnegative i) (fun i _ => termBound i)
+  simpa [first, second, third, Fintype.sum_bool, _root_.pow_two] using bound
 
 /-- The square of a sum splits with the cross term that the
 defect identities isolate. -/
@@ -267,42 +207,23 @@ theorem pow_one_eq (x : Rat) : x ^ 1 = x := by grind
 /-- Division form of a multiplied inequality: from
 `a <= b * c` with `c` positive, `a / c <= b`.  Lean core
 has no `Rat` division-order lemma in this form. -/
-theorem div_le_of_le_mul {a b c : Rat} (hc : 0 < c) (h : a ≤ b * c) : a / c ≤ b := by
-  by_cases hle : a / c ≤ b
-  · exact hle
-  · exfalso
-    have hlt : b < a / c := by grind
-    have hmul : b * c < (a / c) * c := Rat.mul_lt_mul_of_pos_right hlt hc
-    rw [Rat.div_mul_cancel (by grind : c ≠ 0)] at hmul
-    grind
+theorem div_le_of_le_mul {a b c : Rat} (hc : 0 < c) (h : a ≤ b * c) : a / c ≤ b :=
+  (div_le_iff₀ hc).2 h
 
 /-- Strict division form: from `a < b * c` with `c`
 positive, `a / c < b`. -/
-theorem div_lt_of_lt_mul {a b c : Rat} (hc : 0 < c) (h : a < b * c) : a / c < b := by
-  by_cases hlt : a / c < b
-  · exact hlt
-  · exfalso
-    have hmul : b * c ≤ (a / c) * c := Rat.mul_le_mul_of_nonneg_right (by grind) (by grind)
-    rw [Rat.div_mul_cancel (by grind : c ≠ 0)] at hmul
-    grind
+theorem div_lt_of_lt_mul {a b c : Rat} (hc : 0 < c) (h : a < b * c) : a / c < b :=
+  (div_lt_iff₀ hc).2 h
 
 /-- A quotient of positives is positive: a parallel
 combination of positive resistances is positive. -/
-theorem div_pos_of_pos {x y : Rat} (hx : 0 < x) (hy : 0 < y) : 0 < x / y := by
-  by_cases hle : 0 < x / y
-  · exact hle
-  · exfalso
-    have hmul : (x / y) * y ≤ 0 * y := Rat.mul_le_mul_of_nonneg_right (by grind) (by grind)
-    rw [Rat.div_mul_cancel (by grind : y ≠ 0)] at hmul
-    grind
+theorem div_pos_of_pos {x y : Rat} (hx : 0 < x) (hy : 0 < y) : 0 < x / y :=
+  div_pos hx hy
 
 /-- A quotient of a nonnegative by a positive is
 nonnegative. -/
-theorem div_nonneg_of_nonneg {x y : Rat} (hx : 0 ≤ x) (hy : 0 < y) : 0 ≤ x / y := by
-  by_cases hx0 : x = 0
-  · subst hx0; grind
-  · have h := div_pos_of_pos (show 0 < x by grind) hy
-    grind
+theorem div_nonneg_of_nonneg {x y : Rat} (hx : 0 ≤ x) (hy : 0 < y) : 0 ≤ x / y :=
+  div_nonneg hx hy.le
 
 /-- Cross-multiplication for quotients with positive
 denominators, the comparison rule for parallel values. -/
@@ -324,28 +245,18 @@ theorem div_le_div_cross {a b c d : Rat} (hb : 0 < b)
 
 /-- Reciprocals reverse order on positives: larger
 resistance, smaller conductance. -/
-theorem inv_le_inv_of_le {a b : Rat} (ha : 0 < a) (hb : 0 < b) (h : a ≤ b) : 1 / b ≤ 1 / a := by
-  by_cases hle : 1 / b ≤ 1 / a
-  · exact hle
-  · exfalso
-    have hmul : (1 / a) * (a * b) < (1 / b) * (a * b) := Rat.mul_lt_mul_of_pos_right (by grind)
-        (Rat.mul_pos ha hb)
-    have e1 : (1 / a) * (a * b) = b := by
-      have ha' : a ≠ 0 := by grind
-      grind
-    have e2 : (1 / b) * (a * b) = a := by
-      have hb' : b ≠ 0 := by grind
-      grind
-    rw [e1, e2] at hmul
-    grind
+theorem inv_le_inv_of_le {a b : Rat} (ha : 0 < a) (hb : 0 < b) (h : a ≤ b) : 1 / b ≤ 1 / a :=
+  (one_div_le_one_div hb ha).2 h
 
 /-- Reciprocals of positives are positive, in `1 / x`
 form. -/
-theorem one_div_pos {x : Rat} (hx : 0 < x) : 0 < 1 / x := div_pos_of_pos (by grind) hx
+theorem one_div_pos {x : Rat} (hx : 0 < x) : 0 < 1 / x :=
+  _root_.one_div_pos.mpr hx
 
 /-- Double reciprocal of a nonzero rational is itself: the
 leaf case of dual-of-dual. -/
-theorem one_div_one_div {x : Rat} (_hx : x ≠ 0) : 1 / (1 / x) = x := by grind
+theorem one_div_one_div {x : Rat} (_hx : x ≠ 0) : 1 / (1 / x) = x :=
+  _root_.one_div_one_div x
 
 /-- A positive rational times its reciprocal is one, in
 `1 / x` form. -/

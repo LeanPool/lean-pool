@@ -1,26 +1,13 @@
 slug: series-parallel-companion
 
-title: "Series-parallel companion: inductive network model, power moments, cubic obstruction defects, attainment, and identifiability"
+title: Effective resistance of sequential series-parallel circuits
 
 summary: >-
-  Original finite-core companion helping Fierthraix, proposer of LeanPool
-  issue #1542 (Fierthraix/series-parallel-power-means). The specified
-  model is an inductive type of series-parallel networks (leaf resistor,
-  series node, parallel node) over the rationals, with effective
-  resistance, leaf count, and power moments by recursion, and theorems
-  about that type by structural induction. Proved: resistance is
-  positive, at most the leaf sum, with reciprocal at most total
-  conductance; duality inverts resistance; scaling scales resistance
-  and moments; resistance is monotone under the network operations;
-  the moment sequence is log-convex at every order, in particular the
-  cubic obstruction m2^2 <= m1 * m3, with the power-mean chain;
-  two-leaf defect identities are exact with equality iff leaves agree;
-  equal-leaf chains attain every bound; named moment triples are
-  unrealizable; moments and resistance do not identify each other or
-  the topology; and a plausible m1 <= N^2 * R bound is false by explicit
-  counterexample. Exact rational arithmetic in Lean core only: no real
-  numbers, limits, or physical-circuit claim beyond the model.
-  Fierthraix is the original proposer of LeanPool issue #1542 (repository Fierthraix/series-parallel-power-means, Fierthraix's own work under its own terms) and is credited throughout; this companion copies no code or theorem from that repository, does not reprove its cubic obstruction theorem, and does not claim it. It is framed as companion to #1542, not as closing it; Fierthraix should be consulted before any submission presenting it as helping #1542, and the modules can fold into the original project if a reviewer prefers. Joe Bolle and Kai are authors of this companion only, Apache-2.0 for this companion code only. Background only, not formalized or claimed: Joe Bolle's Zenodo paper DOI 10.5281/zenodo.24525538 (CC BY 4.0) and Greg D. Partin's C19 work (MIT; Greg D. Partin is not a coauthor). Licenses are distinct.
+  Starting with one unit resistor, each history of n sequential unit attachments in series
+  or parallel gives a distinct effective resistance. Exactly 2^(n-k) distinct values exceed
+  the integer k for 0 ≤ k ≤ n. For general positive rational leaf values the library proves
+  sharp resistance bounds and reciprocal duality, refutes identification by leaf moments,
+  and derives log-convexity and defect inequalities for the sums of leaf powers.
 
 branch: mathematical physics
 
@@ -35,9 +22,9 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/6a7b64e2a6b961ce4480461255cfb6fee099226d/LeanPool/SeriesParallelCompanion
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/series-parallel-companion
+  commit: 6a7b64e2a6b961ce4480461255cfb6fee099226d
 
 license: Apache-2.0
 
@@ -46,13 +33,15 @@ status: verified
 provenance: mix
 
 provenance_evidence: >-
-  Original Lean by Joe Bolle and Kai (AI assistant) for this companion
-  only: Joe Bolle directed the work and selected the finite-core
-  companion scope, approving helping other LeanPool authors on
-  2026-12-26; Kai assisted with the Lean formalization, audit, and
-  LeanPool port. Joe Bolle is the responsible author. Fierthraix is the original proposer of LeanPool issue #1542 (repository Fierthraix/series-parallel-power-means, Fierthraix's own work under its own terms) and is credited throughout; this companion copies no code or theorem from that repository, does not reprove its cubic obstruction theorem, and does not claim it. It is framed as companion to #1542, not as closing it; Fierthraix should be consulted before any submission presenting it as helping #1542, and the modules can fold into the original project if a reviewer prefers. Joe Bolle and Kai are authors of this companion only, Apache-2.0 for this companion code only. Background only, not formalized or claimed: Joe Bolle's Zenodo paper DOI 10.5281/zenodo.24525538 (CC BY 4.0) and Greg D. Partin's C19 work (MIT; Greg D. Partin is not a coauthor). Licenses are distinct.
+  The pinned submission attributes the original Lean formalization to Joe Bolle and Kai
+  and records Bolle's research direction and Kai's Lean assistance. The division of
+  original Lean proof writing awaits direct clarification. The sequential-attachment
+  distribution and the review fixes were added with Codex.
 
 main_declarations:
+  - LeanPool.SeriesParallelCompanion.attachmentResistance_injective
+  - LeanPool.SeriesParallelCompanion.card_attachmentResistances
+  - LeanPool.SeriesParallelCompanion.card_attachmentResistances_gt
   - LeanPool.SeriesParallelCompanion.resistance_pos
   - LeanPool.SeriesParallelCompanion.resistance_le_m1
   - LeanPool.SeriesParallelCompanion.one_div_resistance_le_conductanceSum
@@ -60,7 +49,7 @@ main_declarations:
   - LeanPool.SeriesParallelCompanion.scale_resistance_moment
   - LeanPool.SeriesParallelCompanion.resistance_monotone_operations
   - LeanPool.SeriesParallelCompanion.m1_sq_le_count_mul_m2
-  - LeanPool.SeriesParallelCompanion.moment_log_convex_cubic_obstruction
+  - LeanPool.SeriesParallelCompanion.moment_log_convex_with_cubic
   - LeanPool.SeriesParallelCompanion.power_mean_chain
   - LeanPool.SeriesParallelCompanion.two_leaf_obstruction_identity
   - LeanPool.SeriesParallelCompanion.equal_leaf_attainment
@@ -70,6 +59,12 @@ main_declarations:
   - LeanPool.SeriesParallelCompanion.capstone_series_parallel_companion
 
 main_results:
+  - declaration: LeanPool.SeriesParallelCompanion.attachmentResistance_injective
+    informal: Effective resistance uniquely identifies a history of sequential series or parallel unit attachments.
+  - declaration: LeanPool.SeriesParallelCompanion.card_attachmentResistances
+    informal: After n unit attachments there are exactly 2^n distinct effective resistance values.
+  - declaration: LeanPool.SeriesParallelCompanion.card_attachmentResistances_gt
+    informal: At depth n exactly 2^(n-k) distinct effective resistances exceed the integer k when k ≤ n.
   - declaration: LeanPool.SeriesParallelCompanion.resistance_pos
     informal: >-
       Effective resistance of a valid series-parallel network is positive, by structural induction on the inductive network type.
@@ -82,6 +77,7 @@ main_results:
   - declaration: LeanPool.SeriesParallelCompanion.dual_resistance
     informal: >-
       Duality (swap series/parallel, reciprocate leaves) inverts effective resistance.
+    source_ref: Nikopour Deilami and Zhelyabovskyy, Theorem 2.1 (unit-resistor case).
   - declaration: LeanPool.SeriesParallelCompanion.scale_resistance_moment
     informal: >-
       Scaling every leaf by a positive factor scales resistance by that factor and the k-th moment by its k-th power.
@@ -91,9 +87,9 @@ main_results:
   - declaration: LeanPool.SeriesParallelCompanion.m1_sq_le_count_mul_m2
     informal: >-
       First power-mean step m1^2 <= N * m2 for leaf count N, equality for equal-leaf chains.
-  - declaration: LeanPool.SeriesParallelCompanion.moment_log_convex_cubic_obstruction
+  - declaration: LeanPool.SeriesParallelCompanion.moment_log_convex_with_cubic
     informal: >-
-      The moment sequence of a valid network is log-convex at every order, in particular the cubic obstruction m2^2 <= m1 * m3.
+      The moment sequence of a valid network is log-convex at every order, in particular m2^2 <= m1 * m3.
   - declaration: LeanPool.SeriesParallelCompanion.power_mean_chain
     informal: >-
       Power-mean chain in polynomial form: m1^3 <= N^2 * m3 and m2^3 <= N * m3^2, with no roots taken.
@@ -108,7 +104,7 @@ main_results:
       Resistance and conductance bounds are sharp and attained, and strict at the opposite top node.
   - declaration: LeanPool.SeriesParallelCompanion.unrealizable_moment_triples
     informal: >-
-      No valid network realizes moment triples (2,3,4), (1,2,_), or (3,3,2); the cubic obstruction and m2 <= m1^2 forbid them.
+      No valid network realizes moment triples (2,3,4), (1,2,_), or (3,3,2); the cubic moment bound and m2 <= m1^2 forbid them.
   - declaration: LeanPool.SeriesParallelCompanion.moments_and_resistance_do_not_identify
     informal: >-
       Moments do not identify topology or resistance, and resistance does not identify moments: explicit networks witness both directions.
