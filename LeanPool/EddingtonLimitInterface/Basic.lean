@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -1301,7 +1302,8 @@ theorem crit_ratio_exact {lum k r1 r2 r3 H sigma : Rat}
     hratio.2,
     crit_three_closure hlum hk h1 (by grind) h3 hH hs⟩
 
-/-- Main: critical readout recovers sigma and luminosity exactly and uniquely; every nonzero readout attained. -/
+/-- Recovery of width and luminosity for physical widths, together with the algebraic inverse
+at each nonzero readout. The algebraic inverse can return a signed width. -/
 theorem width_identification {lum k M H sigma y : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hH : 0 < H) (hs : 0 ≤ sigma) (hy : y ≠ 0) :
@@ -1318,7 +1320,8 @@ theorem width_identification {lum k M H sigma y : Rat}
     recoveredLuminosity_crit hlum hk hM hH hs,
     fun t ht heq => crit_inj_width hlum hk hM hH ht hs heq⟩
 
-/-- Main: critical opacity past a target iff width below exact threshold; equality attained at threshold. -/
+/-- The strict critical-opacity threshold and its algebraic equality. The inverse width
+for the target can be signed. -/
 theorem crit_threshold {lum k M H sigma y : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hH : 0 < H) (hs : 0 ≤ sigma) (hy : 0 < y) :

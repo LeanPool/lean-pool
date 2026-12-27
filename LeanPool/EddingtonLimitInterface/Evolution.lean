@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -279,6 +280,7 @@ theorem powR_mul_lt_of_tendsto {r C eps : Rat}
     grind
   grind
 
+/-- For gain in `(0, 1]` and a negative target margin, some iterate has negative margin. -/
 theorem margin_crossing_eventual
     {k M op H sigma target gain x : Rat}
     (h0 : 0 < gain) (h1 : gain ≤ 1)
@@ -301,7 +303,8 @@ theorem margin_crossing_eventual
     grind
   grind
 
-/-- Main: luminosity relaxation closed form, deviation factor exact, margin exact every step, target fixed, blowout target crossed eventually. -/
+/-- The luminosity and margin have exact closed forms. If the target margin is negative,
+some iterate has negative margin for gain in `(0, 1]`. -/
 theorem evolution_closed_form
     {k M op H sigma target gain x : Rat}
     (h0 : 0 < gain) (h1 : gain ≤ 1)

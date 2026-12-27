@@ -1,30 +1,43 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 
 version: "v0.4"
 
 project:
-  name: "Eddington limit interface: width softens gravity, blowout threshold exact, blowout crossed"
+  name: "Eddington limit interface: width softening and physical opacity readouts"
   description: >-
-    Exact rational candidate formalization. Declared luminosity,
-    coefficient, mass, opacity, scale, width sigma, interval bounds,
-    gains, targets, and tolerance; no added numbers. Known relation:
-    Eddington limit luminosity equals declared coefficient times mass
-    over declared opacity, coefficient absorbing known constants and
-    declared not assigned. Candidate effective mass is softened by
-    scale over scale plus sigma, so the limit and margin fall below
-    sharp by exactly the held-back hesitance share, blowout
-    thresholds in opacity and mass are exact, interval readouts
-    force sharp bounds, a critical readout recovers sigma while a
-    single critical opacity cannot split luminosity, mass, and
-    width, with relaxation and accumulation closed forms, tolerance
-    attainment, finite blowout crossing, finite-arrival
-    obstruction, driven attainment, obstructions, and kill
-    criteria.
+    The conventional Eddington luminosity comes from balancing radiative acceleration and
+    gravity. The rational candidate model uses a declared coefficient times mass over opacity
+    and introduces the width factor H/(H+sigma) and a declared luminosity relaxation gain. A
+    critical-opacity readout for fixed positive luminosity, coefficient, mass, and scale has a
+    unique nonnegative width exactly when it is positive and no greater than the zero-width
+    opacity. Clipped inverse intervals give exact physical width bounds. Their intersection
+    decides feasibility for a finite family of positive-mass readouts at common luminosity,
+    coefficient, and scale. Under gain in (0, 1], a negative target margin implies a negative
+    margin at some iterate.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: EddingtonLimitInterface original Lean development
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/2457d248c85f31d4e6cb6c2b6d4e6065c3420772/LeanPool/EddingtonLimitInterface"
+    type: original-proof
+    relationship: other
+    license: Apache-2.0
+    note: >-
+      Joe Bolle directed, designed, and reviewed the original model. Kai wrote most of the Lean
+      proofs and ported the project. The physical inverse and common-width criterion are Lean Pool
+      follow-ups.
+  - title: "ASTR 4610: The Maximum Possible Accretion Rate (The Eddington Luminosity)"
+    authors: ["University of Wyoming Department of Physics and Astronomy"]
+    id: "https://physics.uwyo.edu/~chip/Classes/ASTR4610/Lec_Gravity.pdf#page=15"
+    type: educational
+    relationship: background
+    note: >-
+      Pages 15–16 derive the conventional force balance and express the cross section in terms
+      of opacity. This supports the zero-width relation L_Edd = 4 pi G M c / kappa. The width
+      factor and gain law are declared parts of the candidate model.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -152,6 +165,26 @@ status:
       file: "LeanPool/EddingtonLimitInterface/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.physical_width_inverse_iff"
+      file: "LeanPool/EddingtonLimitInterface/PhysicalInterval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.physical_interval_crit_iff"
+      file: "LeanPool/EddingtonLimitInterface/PhysicalInterval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.physical_interval_endpoints"
+      file: "LeanPool/EddingtonLimitInterface/PhysicalInterval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.physical_common_width_interval_iff"
+      file: "LeanPool/EddingtonLimitInterface/PhysicalInterval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.physical_common_width_feasible_iff"
+      file: "LeanPool/EddingtonLimitInterface/PhysicalInterval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:
@@ -187,7 +220,6 @@ review:
     types with exact binders, under open
     LeanPool.EddingtonLimitInterface rather than a
     namespace. Submission differs from Challenge only in
-    proof terms and underscore-prefixed hypothesis binder
-    names. Imports lists entry, core, and Submission,
+    proof terms. Imports lists entry, core, and Submission,
     excluding Challenge, with the canonical generated
     header. Branch malahydeal/eddington-limit-interface.

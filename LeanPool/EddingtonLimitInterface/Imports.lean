@@ -12,5 +12,6 @@ public import LeanPool.EddingtonLimitInterface.Basic
 public import LeanPool.EddingtonLimitInterface.Evolution
 public import LeanPool.EddingtonLimitInterface.Falsification
 public import LeanPool.EddingtonLimitInterface.Interval
+public import LeanPool.EddingtonLimitInterface.PhysicalInterval
 public import LeanPool.EddingtonLimitInterface.Regimes
 public import LeanPool.EddingtonLimitInterface.Submission

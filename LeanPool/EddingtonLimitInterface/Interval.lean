@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -9,7 +10,9 @@ public import LeanPool.EddingtonLimitInterface.Basic
 
 /-! # Eddington limit interface: interval feasibility
 
-Interval critical-opacity readouts force the width into sharp bounds with endpoints attained and exact spans; interval width readouts force the critical opacity into sharp bounds; two masses share the common width, so disjoint recovered intervals falsify with errors included, no refit.
+Critical-opacity intervals give algebraic bounds on the width and an exact span of the
+algebraic endpoints. Width intervals in the nonnegative domain give attained critical-opacity
+bounds. Disjoint algebraic width intervals exclude a shared width across two readouts.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: every quantity is a declared
@@ -83,7 +86,8 @@ theorem crit_sub {lum k M H s1 s2 : Rat}
   have e4 : H + s2 ≠ 0 := by grind
   grind
 
-/-- Main: interval critical readout forces width into sharp bounds, endpoints attained, span exact. -/
+/-- An opacity interval bounds the width between the algebraic inverses of its endpoints.
+The span is exact for those inverses, which can include negative widths. -/
 theorem interval_crit_bounds {lum k M H sigma lo hi : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hH : 0 < H) (hs : 0 ≤ sigma) (hlo : 0 < lo)

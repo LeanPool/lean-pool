@@ -1,31 +1,17 @@
 slug: eddington-limit-interface
 
-title: "Eddington limit interface: width softens gravity, blowout threshold exact, blowout crossed"
+title: "Eddington limit interface: width softening and physical opacity readouts"
 
 summary: >-
-  Exact rational formalization of a candidate interface width
-  softening gravity in the Eddington limit. No added numbers:
-  luminosity, coefficient, mass, opacity, scale, width, interval
-  bounds, gains, targets, and tolerance are declared inputs; the
-  only known relation used is limit luminosity equals declared
-  coefficient times mass over declared opacity, coefficient
-  absorbing known constants and declared not assigned, with the
-  Eddington limit record cited qualitatively only and no measured
-  value used. Width lowers the limit and margin below sharp by
-  exactly the held-back hesitance share, blowout thresholds in
-  opacity and mass are exact with critical opacity below sharp
-  and critical mass above sharp, interval readouts force sharp
-  bounds with endpoints attained, a critical readout recovers
-  sigma exactly while a single critical opacity cannot split
-  luminosity, mass, and width, and accumulated margin shares are
-  exact. Luminosity relaxation and accumulated deviation have
-  exact closed forms, attain every tolerance at stable gains,
-  cross a blowout target in finite steps, and arrive exactly only
-  from target or unit gain. Driven attainment, scaling regimes,
-  obstructions, and exact kill criteria are proved. C19 foundation
-  is Greg D. Partin's construction, credited distinctly, not a
-  coauthor, no C19 result used. Candidate model only; physical
-  realization remains open.
+  The conventional Eddington luminosity comes from balancing radiative acceleration and
+  gravity. The rational candidate model uses a declared coefficient times mass over opacity and
+  introduces the width factor H/(H+sigma) and a declared luminosity relaxation gain. A
+  critical-opacity readout for fixed positive luminosity, coefficient, mass, and scale has a
+  unique nonnegative width exactly when it is positive and no greater than the zero-width
+  opacity. Clipped inverse intervals give exact physical width bounds. Their intersection
+  decides feasibility for a finite family of positive-mass readouts at common luminosity,
+  coefficient, and scale. Under gain in (0, 1], a negative target margin implies a negative
+  margin at some iterate.
 
 branch: mathematical physics
 
@@ -40,14 +26,17 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/2457d248c85f31d4e6cb6c2b6d4e6065c3420772/LeanPool/EddingtonLimitInterface
   github_repo: malahydeal/lean-pool
   branch: malahydeal/eddington-limit-interface
+  commit: 2457d248c85f31d4e6cb6c2b6d4e6065c3420772
   license: Apache-2.0
+
+license: Apache-2.0
 
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
   AI provenance: Joe Bolle directed the research, designed and
@@ -61,7 +50,7 @@ provenance_evidence: >-
   result used; Eddington limit record cited qualitatively only, no
   measured value used. No added numbers: declared inputs only, all
   else falls out of the known Eddington relation and the specified
-  dynamics.
+  dynamics. The clipped physical inverse and joint feasibility are Lean Pool follow-ups.
 
 main_declarations:
   - LeanPool.EddingtonLimitInterface.softening_exact
@@ -84,6 +73,11 @@ main_declarations:
   - LeanPool.EddingtonLimitInterface.degeneracy_obstruction
   - LeanPool.EddingtonLimitInterface.falsification_kill_criteria
   - LeanPool.EddingtonLimitInterface.capstone_eddington_limit_interface
+  - LeanPool.EddingtonLimitInterface.physical_width_inverse_iff
+  - LeanPool.EddingtonLimitInterface.physical_interval_crit_iff
+  - LeanPool.EddingtonLimitInterface.physical_interval_endpoints
+  - LeanPool.EddingtonLimitInterface.physical_common_width_interval_iff
+  - LeanPool.EddingtonLimitInterface.physical_common_width_feasible_iff
 
 main_results:
   - declaration: LeanPool.EddingtonLimitInterface.softening_exact
@@ -100,25 +94,34 @@ main_results:
       critical ratio exact softening, two-mass ratio exact below one, three-mass closure to one.
   - declaration: LeanPool.EddingtonLimitInterface.width_identification
     informal: >-
-      critical readout recovers sigma and luminosity exactly and uniquely; every nonzero readout attained.
+      For fixed positive luminosity, coefficient, mass and scale and nonnegative input width,
+      the exact readout identifies the width. With known width the readout also recovers
+      luminosity. The algebraic inverse at a nonzero readout may be signed.
   - declaration: LeanPool.EddingtonLimitInterface.crit_threshold
     informal: >-
-      critical opacity past target iff width below exact threshold; equality attained at threshold.
+      For positive target opacity and fixed positive parameters, an actual nonnegative width
+      gives a critical opacity above target exactly when it is below the algebraic inverse
+      threshold. Equality at the algebraic threshold can occur at a signed width.
   - declaration: LeanPool.EddingtonLimitInterface.margin_accumulation_exact
     informal: >-
       accumulated margin exact, below sharp and limit accumulation, held-back share exact.
   - declaration: LeanPool.EddingtonLimitInterface.interval_crit_bounds
     informal: >-
-      interval critical readout forces width into sharp bounds, endpoints attained, span exact.
+      A positive opacity interval containing the readout confines the physical width between
+      its algebraic inverse endpoints, with the stated algebraic span. A negative algebraic
+      endpoint is outside the nonnegative width domain.
   - declaration: LeanPool.EddingtonLimitInterface.interval_width_bounds
     informal: >-
       interval width readout forces critical opacity into sharp bounds, endpoints attained, span exact.
   - declaration: LeanPool.EddingtonLimitInterface.interval_common_width
     informal: >-
-      two critical intervals at two masses share common width; disjoint recovered intervals falsify.
+      If a nonnegative width already fits both measured intervals at fixed masses and common
+      positive parameters, the algebraic inverse width bounds overlap.
   - declaration: LeanPool.EddingtonLimitInterface.evolution_closed_form
     informal: >-
-      luminosity relaxation closed form, margin exact every step, blowout target crossed eventually.
+      For gain in (0, 1] and nonnegative initial and target luminosity, the luminosity and
+      margin follow the stated closed forms. A negative target margin implies that some iterate
+      has negative margin.
   - declaration: LeanPool.EddingtonLimitInterface.deviation_accumulation
     informal: >-
       accumulated luminosity deviation closed form; frozen gain accumulates linearly.
@@ -130,7 +133,9 @@ main_results:
       exact arrival after positive steps iff unit gain or target start.
   - declaration: LeanPool.EddingtonLimitInterface.driven_attainment
     informal: >-
-      driven gain, width, and luminosity attain targets uniquely.
+      The one-step gain, the width at fixed luminosity, and the luminosity at width zero solve
+      their respective readout equations uniquely. The gain and width in these algebraic
+      equations are signed rationals.
   - declaration: LeanPool.EddingtonLimitInterface.gain_regimes
     informal: >-
       exact gain regimes: freeze, unit arrival, negation at two, shrink inside, growth outside.
@@ -146,6 +151,29 @@ main_results:
   - declaration: LeanPool.EddingtonLimitInterface.capstone_eddington_limit_interface
     informal: >-
       capstone: softening, margin below sharp, threshold sign, width identification, ratio, accumulation share. Candidate only.
+  - declaration: LeanPool.EddingtonLimitInterface.physical_width_inverse_iff
+    informal: >-
+      At fixed positive luminosity, coefficient, mass, and scale, a unique nonnegative width
+      realizes a critical opacity exactly when the opacity is positive and at most the zero-
+      width value.
+  - declaration: LeanPool.EddingtonLimitInterface.physical_interval_crit_iff
+    informal: >-
+      The feasible nonnegative widths for a positive ordered opacity interval run from the
+      inverse of its upper endpoint clipped at zero to the inverse of its lower endpoint.
+  - declaration: LeanPool.EddingtonLimitInterface.physical_interval_endpoints
+    informal: >-
+      If the reported lower opacity is at most the zero-width opacity, both physical width
+      endpoints are attained. The lower width reads the lesser of the reported upper opacity
+      and the zero-width opacity.
+  - declaration: LeanPool.EddingtonLimitInterface.physical_common_width_interval_iff
+    informal: >-
+      For finitely many readouts of known positive masses at common positive luminosity,
+      coefficient, and scale, a shared nonnegative width lies exactly between the greatest
+      clipped lower bound and the least upper bound.
+  - declaration: LeanPool.EddingtonLimitInterface.physical_common_width_feasible_iff
+    informal: >-
+      A shared physical width exists exactly when the greatest clipped lower endpoint is at
+      most the least upper endpoint.
 
 tags:
   - mathematical-physics

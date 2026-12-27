@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -153,7 +154,8 @@ theorem finite_arrival_obstruction {target gain x : Rat}
       rw [hx]
       exact lumIter_target_fixed target gain n
 
-/-- Main: driven gain, width, and luminosity attain one-step, critical, and readout targets uniquely. -/
+/-- A prescribed readout determines the driving gain, width, or luminosity in
+the corresponding algebraic equation. The width and gain here are signed rationals. -/
 theorem driven_attainment {lum k M H target x y : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hH : 0 < H) (hx : x ≠ target) (hy : 0 < y) :

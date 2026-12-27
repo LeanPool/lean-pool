@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -10,39 +11,56 @@ public import LeanPool.EddingtonLimitInterface.Basic
 public import LeanPool.EddingtonLimitInterface.Evolution
 public import LeanPool.EddingtonLimitInterface.Falsification
 public import LeanPool.EddingtonLimitInterface.Interval
+public import LeanPool.EddingtonLimitInterface.PhysicalInterval
 public import LeanPool.EddingtonLimitInterface.Regimes
 
 /-!
-# EddingtonLimitInterface
+# Eddington limit interface: width softening and physical opacity readouts
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known Eddington
-relations and the specified dynamics.
+Source: url:https://github.com/malahydeal/lean-pool/tree/2457d248c85f31d4e6cb6c2b6d4e6065c3420772/LeanPool/EddingtonLimitInterface
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.EddingtonLimitInterface.softening_exact`,
+  `LeanPool.EddingtonLimitInterface.margin_ordering`,
+  `LeanPool.EddingtonLimitInterface.blowout_threshold_exact`,
+  `LeanPool.EddingtonLimitInterface.crit_ratio_exact`,
+  `LeanPool.EddingtonLimitInterface.width_identification`,
+  `LeanPool.EddingtonLimitInterface.crit_threshold`,
+  `LeanPool.EddingtonLimitInterface.margin_accumulation_exact`,
+  `LeanPool.EddingtonLimitInterface.interval_crit_bounds`,
+  `LeanPool.EddingtonLimitInterface.interval_width_bounds`,
+  `LeanPool.EddingtonLimitInterface.interval_common_width`,
+  `LeanPool.EddingtonLimitInterface.evolution_closed_form`,
+  `LeanPool.EddingtonLimitInterface.deviation_accumulation`,
+  `LeanPool.EddingtonLimitInterface.tolerance_attainment`,
+  `LeanPool.EddingtonLimitInterface.finite_arrival_obstruction`,
+  `LeanPool.EddingtonLimitInterface.driven_attainment`,
+  `LeanPool.EddingtonLimitInterface.gain_regimes`,
+  `LeanPool.EddingtonLimitInterface.width_scaling_regimes`,
+  `LeanPool.EddingtonLimitInterface.degeneracy_obstruction`,
+  `LeanPool.EddingtonLimitInterface.falsification_kill_criteria`,
+  `LeanPool.EddingtonLimitInterface.capstone_eddington_limit_interface`,
+  `LeanPool.EddingtonLimitInterface.physical_width_inverse_iff`,
+  `LeanPool.EddingtonLimitInterface.physical_interval_crit_iff`,
+  `LeanPool.EddingtonLimitInterface.physical_interval_endpoints`,
+  `LeanPool.EddingtonLimitInterface.physical_common_width_interval_iff`,
+  `LeanPool.EddingtonLimitInterface.physical_common_width_feasible_iff`
+Tags: mathematical-physics, interface, falsification
+MSC: 85A15, 76E15
+-/
 
-Known relation: Eddington limit luminosity is a
-declared coefficient times mass over declared
-opacity, coefficient absorbing known constants,
-declared not assigned; Eddington limit record cited
-qualitatively only with no measured value used.
-Candidate: mass is the sector, sigma is the
-interface width, and gravity reads effective mass
-softened by scale over scale plus sigma, so the
-limit and margin fall below sharp by exactly the
-held-back hesitance share, blowout thresholds in
-opacity and mass are exact, interval readouts force
-sharp bounds, a critical readout recovers sigma
-while a single critical opacity cannot split
-luminosity, mass, and width, luminosity relaxation
-and accumulated deviation have exact closed forms
-and attain every tolerance at stable gains, a
-blowout target is crossed in finite steps, and
-exact kill criteria are proved.
-Background: Joseph Bolle, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. C19 foundation is Greg D.
-Partin's construction, credited distinctly; not a
-coauthor, no C19 result used. Physical realization
-remains open.
+/-!
+## Conventional limit and candidate model
+
+Balancing gravity and radiative acceleration gives the Eddington luminosity
+`4π G M c / κ`. [University of Wyoming lecture notes](https://physics.uwyo.edu/~chip/Classes/ASTR4610/Lec_Gravity.pdf#page=15)
+
+The rational model groups the constants into the declared coefficient `k`.
+It stipulates the width factor `H / (H + sigma)` and the luminosity gain law.
+
+The physical inverse and joint interval results extend the pinned Lean formalization
+by Joe Bolle and Kai. The opacity bounds assume a common positive luminosity,
+coefficient, and scale and use the positive mass of each readout. The luminosity
+iteration has a negative margin at some step if the target margin is negative and
+the gain is positive and at most one.
 -/
