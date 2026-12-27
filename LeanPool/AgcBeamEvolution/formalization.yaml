@@ -1,9 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Beam dilution and the squared-SNR failure interval in an affine model
+  name: Beam dilution and robust squared-SNR windows in an affine model
   description: The prescribed rational model advances source area, beam area, and injected flux by
-    constant increments. For nonzero noise and positive total areas, failure at both ends of a time
+    constant increments. For a strict squared-SNR cut and an affine upper bound on noise variance
+    times total area, a candidate step with margin no larger than its in-window neighbors gives an
+    exact uniform test. Every admissible measurement passes throughout the window precisely when the
+    cleared margin is positive at that candidate. Noise and area may vary across steps.
+    For nonzero noise and positive total areas, failure at both ends of a time
     window implies failure of the squared signal-to-noise criterion throughout the window. A separate
     linear margin can pass where the squared-SNR criterion fails. Areas use a fixed pixel-area normalization,
     flux uses a common integrated flux unit, and sigma is the per-pixel noise RMS in the same flux
@@ -22,12 +26,20 @@ sources:
   authors:
   - Joe Bolle
   - Kai
-  id: https://github.com/malahydeal/lean-pool/tree/a9ac7d673e0f61744eb3b29e1546861c274bf61f/LeanPool/AgcBeamEvolution
+  id: https://github.com/malahydeal/lean-pool/tree/6c63980d4db694ef9381b36bde22ce1e29407d46/LeanPool/AgcBeamEvolution
   type: original-proof
   relationship: other
   license: Apache-2.0
-  note: Apache-2.0 original Lean revision. The fixed counts in this source encode the separately archived
-    December 26 trial fractions.
+  note: Immutable source including the two original RecoveryWindow theorems. The fixed counts encode
+    the separately archived December 26 trial fractions. The robust window criterion was added
+    during Lean Pool review.
+- title: AgcDarkGalaxy rational proof library
+  id: https://github.com/LeanPool/lean-pool/blob/ca226f8e02dce51b76197bd74c0cf7b129d83eee/LeanPool/AgcDarkGalaxy/Basic.lean
+  type: formalization
+  relationship: adapts
+  license: Apache-2.0
+  note: The division, unit-fraction, and square helper proofs match the earlier development.
+
 - title: 'AGC 322753: A dark galaxy candidate detected by ALFALFA and FASHI'
   authors:
   - Marco Monaci
@@ -61,7 +73,7 @@ sources:
   relationship: background
   license: CC BY 4.0
   note: Distinct CC BY 4.0 background record. It is not the Apache-2.0 code license, and the evolution
-    and attainment layer here is original to this formalization.
+    and attainment layer here concerns the prescribed beam-evolution model.
 - title: C19Core
   authors:
   - Greg D. Partin
@@ -81,7 +93,11 @@ classification:
   - 39A99
 status:
   scope: The prescribed rational model advances source area, beam area, and injected flux by constant
-    increments. For nonzero noise and positive total areas, failure at both ends of a time window
+    increments. For a strict squared-SNR cut and an affine upper bound on noise variance times total
+    area, a candidate step with margin no larger than its in-window neighbors gives an exact uniform
+    test. Every admissible measurement passes throughout the window precisely when the cleared
+    margin is positive at that candidate. Noise and area may vary across steps.
+    For nonzero noise and positive total areas, failure at both ends of a time window
     implies failure of the squared signal-to-noise criterion throughout the window. A separate linear
     margin can pass where the squared-SNR criterion fails. Areas use a fixed pixel-area normalization,
     flux uses a common integrated flux unit, and sigma is the per-pixel noise RMS in the same flux
@@ -96,6 +112,13 @@ status:
   - Quot.sound
   - Classical.choice
   main_results:
+  - declaration: LeanPool.AgcBeamEvolution.robust_snr_window_iff
+    file: LeanPool/AgcBeamEvolution/RecoveryWindow.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
   - declaration: LeanPool.AgcBeamEvolution.snr_failure_between
     file: LeanPool/AgcBeamEvolution/RecoveryWindow.lean
     sorry_count: 0

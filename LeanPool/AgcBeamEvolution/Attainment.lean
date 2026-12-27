@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.AgcBeamEvolution.Evolution
+import Mathlib.Algebra.Order.Field.Rat
 
 /-!
 # Attainment: when evolved states hit their targets
@@ -25,7 +26,8 @@ at that step, and likewise an explicit flux increment
 attains any prescribed injected flux and any prescribed
 injection margin. Attainment is not unique: scaling a
 whole history by `2` attains the same dilution at
-every step from a genuinely different state. Under
+every step and has different evolved source area wherever
+the original evolved source area is nonzero. Under
 strict cross drift a dilution value is attained at
 most once, because dilution moves strictly; under zero
 cross drift an attained value persists at every step.
@@ -67,14 +69,6 @@ theorem dilution_attainment_iff {p : BeamParams}
         = r * (s.beam + (t : Rat) * p.beamStep) := by
   rw [dilution_eq_iff harea, evolve_src, evolve_beam]
 
-theorem dilution_attainment_zero {p : BeamParams}
-    {s : BeamState} {r : Rat}
-    (harea : totalArea s ≠ 0) :
-    dilution (evolve p s 0) = r ↔
-      (1 - r) * s.src = r * s.beam := by
-  change dilution s = r ↔ _
-  exact dilution_eq_iff harea
-
 /-- Attainment persists under zero cross drift: a
 target attained initially is attained at every step,
 because dilution is exactly constant. -/
@@ -100,34 +94,14 @@ theorem attainment_at_most_once {p : BeamParams}
     {t t' : Nat} (htt : t < t')
     (h1 : dilution (evolve p s t) = r)
     (h2 : dilution (evolve p s t') = r) : False := by
-  have hmono := dilution_evolve_monotone hsrc hbeam hu hv
-  by_cases hc : 0 < crossDrift p s
-  · have hlt : dilution (evolve p s t)
-        < dilution (evolve p s t') := by
-      obtain ⟨k, hk⟩ : ∃ k, t' = t + (k + 1) :=
-        ⟨t' - t - 1, by omega⟩
-      rw [hk, evolve_add]
-      have hstep := dilution_evolve_gt_of_cross_pos
-        (evolve_src_pos hsrc hu t)
-        (evolve_beam_pos hbeam hv t) hu hv
-        (by rw [evolve_crossDrift]; exact hc)
-        (show 0 < k + 1 by omega)
-      exact hstep
-    rw [h1, h2] at hlt
-    grind
-  · have hc' : crossDrift p s < 0 := by grind
-    have hlt : dilution (evolve p s t')
-        < dilution (evolve p s t) := by
-      obtain ⟨k, hk⟩ : ∃ k, t' = t + (k + 1) :=
-        ⟨t' - t - 1, by omega⟩
-      rw [hk, evolve_add]
-      exact dilution_evolve_lt_of_cross_neg
-        (evolve_src_pos hsrc hu t)
-        (evolve_beam_pos hbeam hv t) hu hv
-        (by rw [evolve_crossDrift]; exact hc')
-        (show 0 < k + 1 by omega)
-    rw [h1, h2] at hlt
-    grind
+  have firstArea := evolve_totalArea_pos hsrc hbeam hu hv t
+  have secondArea := evolve_totalArea_pos hsrc hbeam hu hv t'
+  have difference := dilution_evolve_sub firstArea.ne' secondArea.ne'
+  rw [h1, h2, sub_self] at difference
+  have delta : 0 < (t' : Rat) - t := sub_pos.mpr (by exact_mod_cast htt)
+  have numerator := mul_ne_zero hcross delta.ne'
+  have denominator := Rat.mul_pos secondArea firstArea
+  exact div_ne_zero numerator denominator.ne' difference.symm
 
 /-! ## Driven attainment by explicit construction -/
 
@@ -146,33 +120,21 @@ theorem driven_dilution_attainment {p : BeamParams}
       u = (r * (s.beam + (t : Rat) * p.beamStep)
             / (1 - r) - s.src) / (t : Rat)
       ∧ dilution (evolve (withSrcStep p u) s t) = r := by
-  refine ⟨(r * (s.beam + (t : Rat) * p.beamStep)
-      / (1 - r) - s.src) / (t : Rat), rfl, ?_⟩
-  have hsrc_t :
-      (evolve (withSrcStep p
-        ((r * (s.beam + (t : Rat) * p.beamStep)
-          / (1 - r) - s.src) / (t : Rat))) s t).src
-      = r * (s.beam + (t : Rat) * p.beamStep) / (1 - r) := by
+  let increment := (r * (s.beam + (t : Rat) * p.beamStep) / (1 - r) - s.src) / (t : Rat)
+  let final := evolve (withSrcStep p increment) s t
+  refine ⟨increment, rfl, ?_⟩
+  have source : final.src = r * (s.beam + (t : Rat) * p.beamStep) / (1 - r) := by
+    dsimp only [final]
     rw [evolve_src]
-    change s.src + (t : Rat)
-        * ((r * (s.beam + (t : Rat) * p.beamStep)
-            / (1 - r) - s.src) / (t : Rat)) = _
+    simp only [withSrcStep, increment]
     grind
-  have hbeam_t :
-      (evolve (withSrcStep p
-        ((r * (s.beam + (t : Rat) * p.beamStep)
-          / (1 - r) - s.src) / (t : Rat))) s t).beam
-      = s.beam + (t : Rat) * p.beamStep := by
-    rw [evolve_beam]
-    rfl
-  have harea :
-      totalArea (evolve (withSrcStep p
-        ((r * (s.beam + (t : Rat) * p.beamStep)
-          / (1 - r) - s.src) / (t : Rat))) s t) ≠ 0 := by
+  have beam : final.beam = s.beam + (t : Rat) * p.beamStep := evolve_beam _ _ _
+  have area : totalArea final ≠ 0 := by
     unfold totalArea
-    rw [hsrc_t, hbeam_t]
+    rw [source, beam]
     grind
-  rw [dilution_eq_iff harea, hsrc_t, hbeam_t]
+  change dilution final = r
+  rw [dilution_eq_iff area, source, beam]
   grind
 
 /-- The driven source increment is unique: any two
@@ -189,15 +151,9 @@ theorem driven_srcStep_unique {p : BeamParams}
     (h1 : dilution (evolve (withSrcStep p u) s t) = r)
     (h2 : dilution (evolve (withSrcStep p u') s t) = r) :
     u = u' := by
-  rw [dilution_eq_iff harea] at h1
-  rw [dilution_eq_iff harea'] at h2
-  rw [evolve_src, evolve_beam] at h1 h2
-  have e1 : (withSrcStep p u).srcStep = u := rfl
-  have e2 : (withSrcStep p u').srcStep = u' := rfl
-  have e3 : (withSrcStep p u).beamStep = p.beamStep := rfl
-  have e4 : (withSrcStep p u').beamStep = p.beamStep := rfl
-  rw [e1, e3] at h1
-  rw [e2, e4] at h2
+  have first := (dilution_attainment_iff harea).mp h1
+  have second := (dilution_attainment_iff harea').mp h2
+  simp only [withSrcStep] at first second
   grind
 
 /-- Driven attainment through the beam instead: for
@@ -214,36 +170,22 @@ theorem driven_beam_attainment {p : BeamParams}
       v = ((1 - r) * (s.src + (t : Rat) * p.srcStep) / r
             - s.beam) / (t : Rat)
       ∧ dilution (evolve (withBeamStep p v) s t) = r := by
-  refine ⟨((1 - r) * (s.src + (t : Rat) * p.srcStep) / r
-      - s.beam) / (t : Rat), rfl, ?_⟩
-  have hbeam_t :
-      (evolve (withBeamStep p
-        (((1 - r) * (s.src + (t : Rat) * p.srcStep) / r
-          - s.beam) / (t : Rat))) s t).beam
-      = (1 - r) * (s.src + (t : Rat) * p.srcStep) / r := by
+  let increment := ((1 - r) * (s.src + (t : Rat) * p.srcStep) / r - s.beam) / (t : Rat)
+  let final := evolve (withBeamStep p increment) s t
+  refine ⟨increment, rfl, ?_⟩
+  have source : final.src = s.src + (t : Rat) * p.srcStep := evolve_src _ _ _
+  have beam : final.beam = (1 - r) * (s.src + (t : Rat) * p.srcStep) / r := by
+    dsimp only [final]
     rw [evolve_beam]
-    change s.beam + (t : Rat)
-        * (((1 - r) * (s.src + (t : Rat) * p.srcStep) / r
-            - s.beam) / (t : Rat)) = _
+    simp only [withBeamStep, increment]
     grind
-  have hsrc_t :
-      (evolve (withBeamStep p
-        (((1 - r) * (s.src + (t : Rat) * p.srcStep) / r
-          - s.beam) / (t : Rat))) s t).src
-      = s.src + (t : Rat) * p.srcStep := by
-    rw [evolve_src]
-    rfl
-  have harea :
-      totalArea (evolve (withBeamStep p
-        (((1 - r) * (s.src + (t : Rat) * p.srcStep) / r
-          - s.beam) / (t : Rat))) s t) ≠ 0 := by
+  have area : totalArea final ≠ 0 := by
     unfold totalArea
-    rw [hsrc_t, hbeam_t]
+    rw [source, beam]
     grind
-  rw [dilution_eq_iff harea, hsrc_t, hbeam_t]
+  change dilution final = r
+  rw [dilution_eq_iff area, source, beam]
   grind
-
-/-! ## Half dilution and other named targets -/
 
 /-- Main declaration: half-dilution attainment. The
 evolved dilution is exactly `1 / 2` if and only if
@@ -300,7 +242,6 @@ a whole dilution history, does not determine the
 areas that produced it. -/
 theorem attainment_nonunique {p : BeamParams}
     {s : BeamState} (t : Nat)
-    (harea : totalArea (evolve p s t) ≠ 0)
     (hsrc : (evolve p s t).src ≠ 0) :
     dilution (evolve (scaleParams 2 p) (scaleState 2 s) t)
         = dilution (evolve p s t)
@@ -308,14 +249,11 @@ theorem attainment_nonunique {p : BeamParams}
           = 2 * (evolve p s t).src
       ∧ (evolve (scaleParams 2 p) (scaleState 2 s) t).src
           ≠ (evolve p s t).src := by
-  refine ⟨dilution_evolve_scale (by grind) p t harea, ?_, ?_⟩
+  refine ⟨dilution_evolve_scale (by grind) p t, ?_, ?_⟩
   · rw [evolve_scale]
-    change (scaleState 2 (evolve p s t)).src = _
     unfold scaleState
     grind
   · rw [evolve_scale]
-    change (scaleState 2 (evolve p s t)).src
-      ≠ (evolve p s t).src
     unfold scaleState
     grind
 

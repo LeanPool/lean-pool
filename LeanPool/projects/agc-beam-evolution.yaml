@@ -1,7 +1,11 @@
 slug: agc-beam-evolution
-title: Beam dilution and the squared-SNR failure interval in an affine model
+title: Beam dilution and robust squared-SNR windows in an affine model
 summary: The prescribed rational model advances source area, beam area, and injected flux by constant
-  increments. For nonzero noise and positive total areas, failure at both ends of a time window implies
+  increments. For a strict squared-SNR cut and an affine upper bound on noise variance times total
+  area, a candidate step with margin no larger than its in-window neighbors gives an exact uniform
+  test. Every admissible measurement passes throughout the window precisely when the cleared margin
+  is positive at that candidate. Noise and area may vary across steps.
+  For nonzero noise and positive total areas, failure at both ends of a time window implies
   failure of the squared signal-to-noise criterion throughout the window. A separate linear margin
   can pass where the squared-SNR criterion fails. Areas use a fixed pixel-area normalization, flux
   uses a common integrated flux unit, and sigma is the per-pixel noise RMS in the same flux unit.
@@ -15,20 +19,24 @@ authors:
 - Joseph Bolle
 - Kai
 source:
-  title: AgcBeamEvolution original Lean formalization by Joe Bolle with Kai
+  title: AgcBeamEvolution source including the squared-SNR failure window
   authors:
   - Joseph Bolle
   - Kai
-  url: https://github.com/malahydeal/lean-pool/tree/a9ac7d673e0f61744eb3b29e1546861c274bf61f/LeanPool/AgcBeamEvolution
+  url: https://github.com/malahydeal/lean-pool/tree/6c63980d4db694ef9381b36bde22ce1e29407d46/LeanPool/AgcBeamEvolution
   github_repo: malahydeal/lean-pool
-  commit: a9ac7d673e0f61744eb3b29e1546861c274bf61f
+  commit: 6c63980d4db694ef9381b36bde22ce1e29407d46
   license: Apache-2.0
 license: Apache-2.0
 status: verified
 provenance: AI
 provenance_evidence: The contributor credits Joe Bolle with research direction and model choice and
-  credits Kai, an AI system, with the Lean proofs and port.
+  credits Kai, an AI system, with the original Lean proofs and port. The pinned revision contains
+  the two original RecoveryWindow declarations. The rational division, unit-fraction, and square
+  helpers reuse earlier AgcDarkGalaxy proofs. The robust window criterion is a new Lean Pool
+  review-response result.
 main_declarations:
+- LeanPool.AgcBeamEvolution.robust_snr_window_iff
 - LeanPool.AgcBeamEvolution.snr_failure_between
 - LeanPool.AgcBeamEvolution.margin_and_snr_disagree
 - LeanPool.AgcBeamEvolution.evolve_closed_form
@@ -47,6 +55,11 @@ main_declarations:
 - LeanPool.AgcBeamEvolution.impossible_attainments
 - LeanPool.AgcBeamEvolution.capstone_beam_evolution
 main_results:
+- declaration: LeanPool.AgcBeamEvolution.robust_snr_window_iff
+  informal: At nonnegative cutoff and with a positive effective upper bound at the candidate, a step
+    that minimizes the cleared margin against its in-window neighbors certifies the exact strict
+    squared-SNR test for every positive-area measurement of the modeled flux with nonzero noise
+    under the affine variance-area ceiling. The ceiling is realized at the candidate.
 - declaration: LeanPool.AgcBeamEvolution.snr_failure_between
   informal: For nonzero noise and positive total areas at the endpoints, a strict squared-SNR failure
     at both endpoints forces failure at every intervening step.
@@ -61,9 +74,9 @@ main_results:
   informal: The cross drift srcStep*beam - beamStep*src is invariant through every evolution step
     and at every evolved state.
 - declaration: LeanPool.AgcBeamEvolution.dilution_step_difference
-  informal: 'Exact one-step dilution difference: the invariant cross drift over the product of successive
-    total areas, so dilution rises, falls, or holds exactly as the cross drift is positive, negative,
-    or zero.'
+  informal: At positive starting source and beam areas and nonnegative area increments, the dilution
+    change is the invariant cross drift divided by the product of successive total areas. Its sign
+    agrees with the sign of the drift.
 - declaration: LeanPool.AgcBeamEvolution.dilution_evolve_monotone
   informal: With positive initial areas and nonnegative area increments, the invariant cross drift
     determines whether dilution rises, falls or stays constant.
@@ -71,15 +84,16 @@ main_results:
   informal: The affine step has an explicit two-sided inverse with no parameter hypotheses, so evolution
     loses no information.
 - declaration: LeanPool.AgcBeamEvolution.dilution_attainment_iff
-  informal: Evolved dilution attains a declared target r if and only if (1-r)*(src + t*srcStep) =
-    r*(beam + t*beamStep), one explicit linear equation.
+  informal: When the evolved total area is nonzero, dilution attains target r exactly when
+    (1-r)*(src + t*srcStep) = r*(beam + t*beamStep).
 - declaration: LeanPool.AgcBeamEvolution.driven_dilution_attainment
   informal: For a positive step count, target r unequal to one, and nonzero final beam area, the
     explicitly chosen source increment attains r. Positive evolved areas restrict physical model
     dilution to (0, 1).
 - declaration: LeanPool.AgcBeamEvolution.attainment_nonunique
-  informal: 'Attainment is not unique: the doubled history attains the same dilution at every step
-    as the original while its evolved source area is twice as large and genuinely different.'
+  informal: At each step where the evolved source area is nonzero, the doubled history has the same
+    dilution and a genuinely different source area. Equality of dilution holds even at zero total
+    area.
 - declaration: LeanPool.AgcBeamEvolution.half_dilution_attainment
   informal: Half dilution occurs at equal evolved source and beam areas when total area is nonzero.
     The explicit source increment gives a synthetic construction.
@@ -96,16 +110,17 @@ main_results:
     cuts correspond to the matching squared-flux bounds. A positive emission interpretation additionally
     assumes positive flux.
 - declaration: LeanPool.AgcBeamEvolution.dilution_threshold_iff
-  informal: 'Sharp falsification thresholds for evolved dilution: at least, above, and at most a
-    declared target exactly on explicit linear inequalities with no slack.'
+  informal: At positive evolved total area the at-least, above, and at-most dilution comparisons are
+    each equivalent to the corresponding linear inequality in the evolved source and beam areas.
 - declaration: LeanPool.AgcBeamEvolution.impossible_attainments
-  informal: 'Impossible attainments: evolved dilution at positive areas is strictly between 0 and
-    1, never attains either endpoint, a positive peak is strictly dimmed, and under strict cross
-    drift dilution never returns to its initial value.'
+  informal: From positive initial source and beam areas and with nonnegative area increments,
+    dilution stays strictly between zero and one and dims a positive peak. Strict cross drift
+    excludes return to the initial dilution after a positive number of steps.
 - declaration: LeanPool.AgcBeamEvolution.capstone_beam_evolution
-  informal: 'Capstone: closed form, cross-drift invariance and direction, attainment iff, sharp threshold,
-    affine margin, driven construction, and endpoint impossibility, with the candidate fence. Candidate
-    only.'
+  informal: At positive initial areas and nonnegative area increments, the capstone gives the affine
+    closed form, cross-drift invariance, exact target conditions, a driven construction under its
+    stated hypotheses, and endpoint impossibility. Positive cross drift gives a strict increase
+    after a positive number of steps, and zero drift gives constancy.
 tags:
 - mathematical-physics
 - astrophysics

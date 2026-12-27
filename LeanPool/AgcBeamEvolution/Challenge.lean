@@ -24,6 +24,25 @@ open LeanPool.AgcBeamEvolution
 
 challenge_pair
 
+public theorem problem_robust_snr_window_iff :
+    ∀ {cut upperBase upperStep : Rat} {p : BeamParams} {s : BeamState}
+    {first candidate last : Nat}
+    (_cutNonneg : 0 ≤ cut)
+    (_firstLe : first ≤ candidate) (_lastLe : candidate ≤ last)
+    (_boundPositive : 0 < upperBase + (candidate : Rat) * upperStep)
+    (_left : first < candidate →
+      worstCaseMargin cut upperBase upperStep p s candidate ≤
+        worstCaseMargin cut upperBase upperStep p s (candidate - 1))
+    (_right : candidate < last →
+      worstCaseMargin cut upperBase upperStep p s candidate ≤
+        worstCaseMargin cut upperBase upperStep p s (candidate + 1)),
+    (∀ t : Nat, first ≤ t → t ≤ last → ∀ (noise : Rat) (actual : BeamState),
+      noise ≠ 0 → 0 < totalArea actual → actual.flux = (evolve p s t).flux →
+      noise ^ 2 * totalArea actual ≤ upperBase + (t : Rat) * upperStep →
+      cut < snrSq noise actual) ↔
+    0 < worstCaseMargin cut upperBase upperStep p s candidate :=
+  sorry
+
 public theorem problem_snr_failure_between :
     ∀ {sigma cut : Rat}, sigma ≠ 0 →
       ∀ (p : BeamParams) (s : BeamState) {i j k : Nat}, i ≤ j → j ≤ k →
@@ -109,7 +128,6 @@ public theorem problem_driven_dilution_attainment : ∀ {p : BeamParams} {s : Be
   sorry
 
 public theorem problem_attainment_nonunique : ∀ {p : BeamParams} {s : BeamState} (t : Nat)
-    (_harea : totalArea (evolve p s t) ≠ 0)
     (_hsrc : (evolve p s t).src ≠ 0),
     dilution (evolve (scaleParams 2 p) (scaleState 2 s) t)
         = dilution (evolve p s t)

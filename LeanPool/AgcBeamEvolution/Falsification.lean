@@ -6,7 +6,7 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.AgcBeamEvolution.Injection
+public import LeanPool.AgcBeamEvolution.Attainment
 
 /-!
 # Falsification thresholds and the capstone
@@ -176,33 +176,33 @@ attains half dilution exactly. This is a synthetic instrument change. Monaci et 
 FAST peak than the Arecibo peak. -/
 theorem concrete_beam_witness :
     dilution ⟨fastBeamArea, areciboBeamArea, 0⟩ = 36 / 85
-      ∧ (evolve ⟨0, -(13 / 4), 0⟩
+      ∧ (evolve ⟨0, fastBeamArea - areciboBeamArea, 0⟩
           ⟨fastBeamArea, areciboBeamArea, 0⟩ 1).beam
         = fastBeamArea
-      ∧ dilution (evolve ⟨0, -(13 / 4), 0⟩
+      ∧ dilution (evolve ⟨0, fastBeamArea - areciboBeamArea, 0⟩
           ⟨fastBeamArea, areciboBeamArea, 0⟩ 1) = 1 / 2
       ∧ areciboBeamArea - fastBeamArea = 13 / 4 := by
   have hstate :
-      evolve ⟨0, -(13 / 4), 0⟩
+      evolve ⟨0, fastBeamArea - areciboBeamArea, 0⟩
           ⟨fastBeamArea, areciboBeamArea, 0⟩ 1
         = ⟨fastBeamArea, fastBeamArea, 0⟩ := by
     apply state_ext
     · rw [evolve_src]
-      unfold fastBeamArea
+      unfold fastBeamArea fastBeamArcmin
       grind
     · rw [evolve_beam]
-      unfold fastBeamArea areciboBeamArea
+      unfold fastBeamArea areciboBeamArea fastBeamArcmin areciboBeamArcmin
       grind
     · rw [evolve_flux]
       grind
   refine ⟨?_, ?_, ?_, ?_⟩
-  · unfold dilution totalArea fastBeamArea areciboBeamArea
+  · unfold dilution totalArea fastBeamArea areciboBeamArea fastBeamArcmin areciboBeamArcmin
     grind
   · rw [hstate]
   · rw [hstate]
-    unfold dilution totalArea fastBeamArea
+    unfold dilution totalArea fastBeamArea fastBeamArcmin
     grind
-  · unfold areciboBeamArea fastBeamArea
+  · unfold areciboBeamArea fastBeamArea fastBeamArcmin areciboBeamArcmin
     grind
 
 /-- The same witness read as attainment: the
@@ -211,7 +211,7 @@ evolved areas are equal, exactly the half-attainment
 locus, and dilution strictly rose from `36 / 85`. -/
 theorem concrete_witness_rises :
     dilution ⟨fastBeamArea, areciboBeamArea, 0⟩
-      < dilution (evolve ⟨0, -(13 / 4), 0⟩
+      < dilution (evolve ⟨0, fastBeamArea - areciboBeamArea, 0⟩
           ⟨fastBeamArea, areciboBeamArea, 0⟩ 1) := by
   have h := concrete_beam_witness
   rw [h.1, h.2.2.1]
@@ -222,8 +222,8 @@ theorem concrete_witness_rises :
 /-- Main declaration: capstone. From a positive state
 under nonnegative area increments, the evolved state
 has the exact closed form, the cross drift is
-invariant and fixes dilution direction for the whole
-history, evolved dilution attains a declared target
+invariant and gives strict increase under positive drift
+and constancy under zero drift, evolved dilution attains a declared target
 exactly on the explicit linear equation and can be
 driven to any target other than `1` by the exhibited
 source increment, thresholds are sharp

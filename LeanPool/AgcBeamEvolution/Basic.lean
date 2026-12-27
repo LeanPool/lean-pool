@@ -112,11 +112,11 @@ Declared input: Monaci et al. 2026. -/
 
 /-- Arecibo beam area proxy: declared width squared,
 `49 / 4`. Only ratios of area proxies are used. -/
-@[expose] def areciboBeamArea : Rat := 49 / 4
+@[expose] def areciboBeamArea : Rat := areciboBeamArcmin ^ 2
 
 /-- FAST beam area proxy: declared width squared, `9`.
 Only ratios of area proxies are used. -/
-@[expose] def fastBeamArea : Rat := 9
+@[expose] def fastBeamArea : Rat := fastBeamArcmin ^ 2
 
 /-- HI radius about 13 kpc from the size relation.
 Declared input: Monaci et al. 2026. -/
@@ -426,7 +426,7 @@ theorem dilution_half_of_eq {a f : Rat} (ha : 0 < a) :
 and beam areas by the same nonzero factor changes
 nothing. One mechanism behind non-unique attainment. -/
 theorem dilution_scale {k : Rat} {s : BeamState}
-    (hk : k ≠ 0) (_harea : totalArea s ≠ 0) :
+    (hk : k ≠ 0) :
     dilution (scaleState k s) = dilution s := by
   unfold dilution totalArea scaleState
   grind
@@ -602,7 +602,7 @@ theorem beams_pos :
 theorem beam_areas_pos :
     0 < areciboBeamArea ∧ 0 < fastBeamArea
       ∧ fastBeamArea < areciboBeamArea := by
-  unfold areciboBeamArea fastBeamArea
+  unfold areciboBeamArea fastBeamArea fastBeamArcmin areciboBeamArcmin
   grind
 
 /-- The declared beam area proxies are the squares of
@@ -666,6 +666,7 @@ theorem declared_inputs_consistent :
     fastBeamArcmin areciboBeamArcmin areciboBeamArea
     fastBeamArea distanceMpc hiRadiusKpc snrThreshold
     gridTrials
+  unfold areciboBeamArcmin fastBeamArcmin
   grind
 
 end

@@ -7,6 +7,12 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.AgcBeamEvolution.Basic
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Ring
+import TauCeti.Algebra.Field.LinearFractional
 
 /-!
 # The evolution: one affine step, iterated
@@ -101,8 +107,17 @@ theorem totalArea_step (p : BeamParams) (s : BeamState) :
 
 theorem crossDrift_step (p : BeamParams) (s : BeamState) :
     crossDrift p (stepState p s) = crossDrift p s := by
-  unfold crossDrift stepState
-  grind
+  let rows : Matrix (Fin 2) (Fin 2) Rat := !![p.srcStep, p.beamStep; s.src, s.beam]
+  let updated : Matrix (Fin 2) (Fin 2) Rat :=
+    !![p.srcStep, p.beamStep; (stepState p s).src, (stepState p s).beam]
+  have update : rows.updateRow 1 (rows 1 + (1 : Rat) • rows 0) = updated := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [rows, updated, Matrix.updateRow, Function.update, stepState, add_comm]
+  have invariant :=
+    Matrix.det_updateRow_add_smul_self rows (i := 1) (j := 0) (by decide) (1 : Rat)
+  rw [update] at invariant
+  simpa only [rows, updated, Matrix.det_fin_two_of, crossDrift] using invariant
 
 theorem margin_step (c : Rat) (p : BeamParams)
     (s : BeamState) :
@@ -114,43 +129,62 @@ theorem margin_step (c : Rat) (p : BeamParams)
 
 /-! ## Closed form of the evolved state -/
 
+private abbrev Coordinates := Rat × Rat × Rat
+
+private def coordinates (s : BeamState) : Coordinates := (s.src, s.beam, s.flux)
+
+private def stepVector (p : BeamParams) : Coordinates := (p.srcStep, p.beamStep, p.fluxStep)
+
+private def translation (p : BeamParams) : Coordinates ≃ᵃ[Rat] Coordinates :=
+  AffineEquiv.constVAdd Rat Coordinates (stepVector p)
+
+private theorem coordinates_step (p : BeamParams) (s : BeamState) :
+    coordinates (stepState p s) = translation p (coordinates s) := by
+  change (s.src + p.srcStep, s.beam + p.beamStep, s.flux + p.fluxStep) =
+    (p.srcStep + s.src, p.beamStep + s.beam, p.fluxStep + s.flux)
+  simp only [add_comm]
+
+private theorem coordinates_invStep (p : BeamParams) (s : BeamState) :
+    coordinates (invStepState p s) = (translation p).symm (coordinates s) := by
+  simp only [translation, AffineEquiv.constVAdd_symm]
+  change (s.src - p.srcStep, s.beam - p.beamStep, s.flux - p.fluxStep) =
+    (-p.srcStep + s.src, -p.beamStep + s.beam, -p.fluxStep + s.flux)
+  simp only [sub_eq_add_neg, add_comm]
+
+private theorem coordinates_injective : Function.Injective coordinates := by
+  rintro ⟨a, b, c⟩ ⟨x, y, z⟩ equal
+  cases equal
+  rfl
+
+private theorem coordinates_evolve_pow (p : BeamParams) (s : BeamState) (t : Nat) :
+    coordinates (evolve p s t) = (translation p ^ t) (coordinates s) := by
+  induction t with
+  | zero => simp [evolve_zero]
+  | succ t ih =>
+    rw [evolve_succ, coordinates_step, ih, pow_succ']
+    rfl
+
+private theorem coordinates_evolve (p : BeamParams) (s : BeamState) (t : Nat) :
+    coordinates (evolve p s t) = coordinates s + (t : Rat) • stepVector p := by
+  rw [coordinates_evolve_pow, translation, ← AffineEquiv.constVAdd_nsmul]
+  rw [AffineEquiv.constVAdd_apply, vadd_eq_add, Nat.cast_smul_eq_nsmul, add_comm]
+
 theorem evolve_src (p : BeamParams) (s : BeamState)
     (t : Nat) :
-    (evolve p s t).src = s.src + (t : Rat) * p.srcStep := by
-  induction t with
-  | zero =>
-    change s.src = s.src + ((0 : Nat) : Rat) * p.srcStep
-    grind
-  | succ t ih =>
-    rw [evolve_succ, stepState_src, ih]
-    push_cast
-    grind
+    (evolve p s t).src = s.src + (t : Rat) * p.srcStep :=
+  congrArg Prod.fst (coordinates_evolve p s t)
 
 theorem evolve_beam (p : BeamParams) (s : BeamState)
     (t : Nat) :
     (evolve p s t).beam =
-      s.beam + (t : Rat) * p.beamStep := by
-  induction t with
-  | zero =>
-    change s.beam = s.beam + ((0 : Nat) : Rat) * p.beamStep
-    grind
-  | succ t ih =>
-    rw [evolve_succ, stepState_beam, ih]
-    push_cast
-    grind
+      s.beam + (t : Rat) * p.beamStep :=
+  congrArg (fun c : Coordinates => c.2.1) (coordinates_evolve p s t)
 
 theorem evolve_flux (p : BeamParams) (s : BeamState)
     (t : Nat) :
     (evolve p s t).flux =
-      s.flux + (t : Rat) * p.fluxStep := by
-  induction t with
-  | zero =>
-    change s.flux = s.flux + ((0 : Nat) : Rat) * p.fluxStep
-    grind
-  | succ t ih =>
-    rw [evolve_succ, stepState_flux, ih]
-    push_cast
-    grind
+      s.flux + (t : Rat) * p.fluxStep :=
+  congrArg (fun c : Coordinates => c.2.2) (coordinates_evolve p s t)
 
 theorem evolve_totalArea (p : BeamParams) (s : BeamState)
     (t : Nat) :
@@ -226,26 +260,17 @@ theorem evolve_add (p : BeamParams) (s : BeamState)
     have h : t + (k + 1) = (t + k) + 1 := by omega
     rw [h, evolve_succ, ih, evolve_succ]
 
-theorem evolve_evolve (p : BeamParams) (s : BeamState)
-    (t k : Nat) :
-    evolve p (evolve p s t) k = evolve p s (t + k) :=
-  (evolve_add p s t k).symm
-
 theorem stepState_invStepState (p : BeamParams)
     (s : BeamState) :
     stepState p (invStepState p s) = s := by
-  unfold stepState invStepState
-  cases s
-  simp
-  constructor <;> grind
+  apply coordinates_injective
+  rw [coordinates_step, coordinates_invStep, AffineEquiv.apply_symm_apply]
 
 theorem invStepState_stepState (p : BeamParams)
     (s : BeamState) :
     invStepState p (stepState p s) = s := by
-  unfold stepState invStepState
-  cases s
-  simp
-  constructor <;> grind
+  apply coordinates_injective
+  rw [coordinates_invStep, coordinates_step, AffineEquiv.symm_apply_apply]
 
 /-- Main declaration: the step is invertible with the
 explicit two-sided inverse `invStepState`, with no
@@ -332,12 +357,11 @@ theorem evolve_scale (k : Rat) (p : BeamParams)
 
 theorem dilution_evolve_scale {k : Rat} (hk : k ≠ 0)
     (p : BeamParams) {s : BeamState}
-    (t : Nat)
-    (harea : totalArea (evolve p s t) ≠ 0) :
+    (t : Nat) :
     dilution (evolve (scaleParams k p) (scaleState k s) t)
       = dilution (evolve p s t) := by
   rw [evolve_scale]
-  exact dilution_scale hk harea
+  exact dilution_scale hk
 
 /-! ## Positivity through the evolution -/
 
@@ -447,118 +471,60 @@ theorem evolve_margin_mono {c : Rat} {p : BeamParams}
 
 /-! ## The exact dilution step difference -/
 
-/-- One-step dilution change in closed form, at
-nonzero successive total areas: the cross drift over
-the product of the two total areas. The numerator is
-the invariant; only the denominator moves. -/
+/-- The difference between two dilution readouts is the cross drift times the step
+difference, divided by the product of the two nonzero total areas. -/
+theorem dilution_evolve_sub {p : BeamParams} {s : BeamState} {i j : Nat}
+    (firstArea : totalArea (evolve p s i) ≠ 0)
+    (secondArea : totalArea (evolve p s j) ≠ 0) :
+    dilution (evolve p s j) - dilution (evolve p s i) =
+      crossDrift p s * ((j : Rat) - i) /
+        (totalArea (evolve p s j) * totalArea (evolve p s i)) := by
+  let step := p.srcStep + p.beamStep
+  have area (t : Nat) : totalArea (evolve p s t) = step * (t : Rat) + totalArea s := by
+    rw [evolve_totalArea]
+    dsimp only [step]
+    ring
+  have source (t : Nat) : (evolve p s t).src = p.srcStep * (t : Rat) + s.src := by
+    rw [evolve_src]
+    ring
+  rw [area] at firstArea secondArea
+  unfold dilution
+  rw [source, source, area, area, TauCeti.moebius_sub_moebius firstArea secondArea]
+  unfold crossDrift totalArea
+  congr 1
+  dsimp only [step]
+  ring
+
+/-- The one-step form of the two-time fractional difference. -/
 theorem dilution_step_sub {p : BeamParams} {s : BeamState}
     (h0 : totalArea s ≠ 0)
     (h1 : totalArea (stepState p s) ≠ 0) :
     dilution (stepState p s) - dilution s =
-      crossDrift p s
-        / (totalArea (stepState p s) * totalArea s) := by
-  unfold totalArea at h0
-  unfold totalArea stepState at h1
-  unfold dilution crossDrift totalArea stepState
-  grind
+      crossDrift p s / (totalArea (stepState p s) * totalArea s) := by
+  simpa only [evolve_zero, evolve_one, Nat.cast_one, Nat.cast_zero, sub_zero, mul_one]
+    using (dilution_evolve_sub (p := p) (s := s) (i := 0) (j := 1) h0 h1)
 
-theorem dilution_step_ge {p : BeamParams} {s : BeamState}
-    (hsrc : 0 < s.src) (hbeam : 0 < s.beam)
-    (hu : 0 ≤ p.srcStep) (hv : 0 ≤ p.beamStep)
-    (hcross : 0 ≤ crossDrift p s) :
-    dilution s ≤ dilution (stepState p s) := by
-  have h0 : 0 < totalArea s := totalArea_pos hsrc hbeam
-  have h1 : 0 < totalArea (stepState p s) := by
-    apply totalArea_pos
-    · unfold stepState; grind
-    · unfold stepState; grind
-  have hdiff : dilution (stepState p s) - dilution s =
-      crossDrift p s
-        / (totalArea (stepState p s) * totalArea s) :=
-    dilution_step_sub (by grind) (by grind)
-  have hnn : 0 ≤ dilution (stepState p s) - dilution s := by
-    rw [hdiff]
-    exact div_nonneg_of hcross (Rat.mul_pos h1 h0)
-  grind
+private theorem dilution_directions {p : BeamParams} {s : BeamState} {i j : Nat}
+    (firstArea : 0 < totalArea (evolve p s i))
+    (secondArea : 0 < totalArea (evolve p s j)) :
+    (dilution (evolve p s i) ≤ dilution (evolve p s j) ↔
+      0 ≤ crossDrift p s * ((j : Rat) - i)) ∧
+    (dilution (evolve p s j) ≤ dilution (evolve p s i) ↔
+      crossDrift p s * ((j : Rat) - i) ≤ 0) ∧
+    (dilution (evolve p s i) < dilution (evolve p s j) ↔
+      0 < crossDrift p s * ((j : Rat) - i)) ∧
+    (dilution (evolve p s j) < dilution (evolve p s i) ↔
+      crossDrift p s * ((j : Rat) - i) < 0) := by
+  have denominator := Rat.mul_pos secondArea firstArea
+  have difference := dilution_evolve_sub firstArea.ne' secondArea.ne'
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [← sub_nonneg, difference, le_div_iff₀ denominator, zero_mul]
+  · rw [← sub_nonpos, difference, div_le_iff₀ denominator, zero_mul]
+  · rw [← sub_pos, difference, lt_div_iff₀ denominator, zero_mul]
+  · rw [← sub_neg, difference, div_lt_iff₀ denominator, zero_mul]
 
-theorem dilution_step_le {p : BeamParams} {s : BeamState}
-    (hsrc : 0 < s.src) (hbeam : 0 < s.beam)
-    (hu : 0 ≤ p.srcStep) (hv : 0 ≤ p.beamStep)
-    (hcross : crossDrift p s ≤ 0) :
-    dilution (stepState p s) ≤ dilution s := by
-  have h0 : 0 < totalArea s := totalArea_pos hsrc hbeam
-  have h1 : 0 < totalArea (stepState p s) := by
-    apply totalArea_pos
-    · unfold stepState; grind
-    · unfold stepState; grind
-  have hdiff : dilution (stepState p s) - dilution s =
-      crossDrift p s
-        / (totalArea (stepState p s) * totalArea s) :=
-    dilution_step_sub (by grind) (by grind)
-  have hnn : dilution (stepState p s) - dilution s ≤ 0 := by
-    rw [hdiff]
-    by_cases hc : crossDrift p s = 0
-    · rw [hc]; grind
-    · have hlt : crossDrift p s
-          / (totalArea (stepState p s) * totalArea s) < 0 := by
-        rw [Rat.div_lt_iff (Rat.mul_pos h1 h0)]
-        grind
-      grind
-  grind
-
-theorem dilution_step_eq {p : BeamParams} {s : BeamState}
-    (h0 : totalArea s ≠ 0)
-    (h1 : totalArea (stepState p s) ≠ 0)
-    (hcross : crossDrift p s = 0) :
-    dilution (stepState p s) = dilution s := by
-  have hdiff := dilution_step_sub h0 h1
-  rw [hcross] at hdiff
-  grind
-
-theorem dilution_step_gt {p : BeamParams} {s : BeamState}
-    (hsrc : 0 < s.src) (hbeam : 0 < s.beam)
-    (hu : 0 ≤ p.srcStep) (hv : 0 ≤ p.beamStep)
-    (hcross : 0 < crossDrift p s) :
-    dilution s < dilution (stepState p s) := by
-  have h0 : 0 < totalArea s := totalArea_pos hsrc hbeam
-  have h1 : 0 < totalArea (stepState p s) := by
-    apply totalArea_pos
-    · unfold stepState; grind
-    · unfold stepState; grind
-  have hdiff : dilution (stepState p s) - dilution s =
-      crossDrift p s
-        / (totalArea (stepState p s) * totalArea s) :=
-    dilution_step_sub (by grind) (by grind)
-  have hpos : 0 < dilution (stepState p s) - dilution s := by
-    rw [hdiff]
-    exact div_pos_of hcross (Rat.mul_pos h1 h0)
-  grind
-
-theorem dilution_step_lt {p : BeamParams} {s : BeamState}
-    (hsrc : 0 < s.src) (hbeam : 0 < s.beam)
-    (hu : 0 ≤ p.srcStep) (hv : 0 ≤ p.beamStep)
-    (hcross : crossDrift p s < 0) :
-    dilution (stepState p s) < dilution s := by
-  have h0 : 0 < totalArea s := totalArea_pos hsrc hbeam
-  have h1 : 0 < totalArea (stepState p s) := by
-    apply totalArea_pos
-    · unfold stepState; grind
-    · unfold stepState; grind
-  have hdiff : dilution (stepState p s) - dilution s =
-      crossDrift p s
-        / (totalArea (stepState p s) * totalArea s) :=
-    dilution_step_sub (by grind) (by grind)
-  have hneg : dilution (stepState p s) - dilution s < 0 := by
-    rw [hdiff, Rat.div_lt_iff (Rat.mul_pos h1 h0)]
-    grind
-  grind
-
-/-- Main declaration: the exact one-step dilution
-difference and its sign. The change is the invariant
-cross drift over the product of successive total
-areas, so dilution rises, falls, or holds in one step
-exactly as the cross drift is positive, negative, or
-zero. -/
+/-- Main declaration: exact dilution difference and its sign at positive initial
+areas and nonnegative increments. -/
 theorem dilution_step_difference {p : BeamParams}
     {s : BeamState} (hsrc : 0 < s.src)
     (hbeam : 0 < s.beam) (hu : 0 ≤ p.srcStep)
@@ -572,102 +538,29 @@ theorem dilution_step_difference {p : BeamParams}
           dilution (stepState p s) < dilution s)
       ∧ (crossDrift p s = 0 →
           dilution (stepState p s) = dilution s) := by
-  have h0 : 0 < totalArea s := totalArea_pos hsrc hbeam
-  have h1 : 0 < totalArea (stepState p s) := by
-    apply totalArea_pos
-    · unfold stepState; grind
-    · unfold stepState; grind
-  exact ⟨dilution_step_sub (by grind) (by grind),
-    fun h => dilution_step_gt hsrc hbeam hu hv h,
-    fun h => dilution_step_lt hsrc hbeam hu hv h,
-    fun h => dilution_step_eq (by grind) (by grind) h⟩
-
-/-! ## Dilution direction through the whole evolution -/
-
-theorem dilution_evolve_ge_of_cross_nonneg
-    {p : BeamParams} {s : BeamState}
-    (hsrc : 0 < s.src) (hbeam : 0 < s.beam)
-    (hu : 0 ≤ p.srcStep) (hv : 0 ≤ p.beamStep)
-    (hcross : 0 ≤ crossDrift p s) (t : Nat) :
-    dilution s ≤ dilution (evolve p s t) := by
-  induction t with
-  | zero => simp [evolve]
-  | succ t ih =>
-    rw [evolve_succ]
-    have hstep := dilution_step_ge
-      (evolve_src_pos hsrc hu t) (evolve_beam_pos hbeam hv t)
-      hu hv (by rw [evolve_crossDrift]; exact hcross)
-    grind
-
-theorem dilution_evolve_le_of_cross_nonpos
-    {p : BeamParams} {s : BeamState}
-    (hsrc : 0 < s.src) (hbeam : 0 < s.beam)
-    (hu : 0 ≤ p.srcStep) (hv : 0 ≤ p.beamStep)
-    (hcross : crossDrift p s ≤ 0) (t : Nat) :
-    dilution (evolve p s t) ≤ dilution s := by
-  induction t with
-  | zero => simp [evolve]
-  | succ t ih =>
-    rw [evolve_succ]
-    have hstep := dilution_step_le
-      (evolve_src_pos hsrc hu t) (evolve_beam_pos hbeam hv t)
-      hu hv (by rw [evolve_crossDrift]; exact hcross)
-    grind
-
-theorem dilution_evolve_eq_of_cross_zero
-    {p : BeamParams} {s : BeamState}
-    (hsrc : 0 < s.src) (hbeam : 0 < s.beam)
-    (hu : 0 ≤ p.srcStep) (hv : 0 ≤ p.beamStep)
-    (hcross : crossDrift p s = 0) (t : Nat) :
-    dilution (evolve p s t) = dilution s := by
-  have h1 := dilution_evolve_ge_of_cross_nonneg
-    hsrc hbeam hu hv (by rw [hcross]; grind) t
-  have h2 := dilution_evolve_le_of_cross_nonpos
-    hsrc hbeam hu hv (by rw [hcross]; grind) t
-  grind
-
-theorem dilution_evolve_gt_of_cross_pos
-    {p : BeamParams} {s : BeamState}
-    (hsrc : 0 < s.src) (hbeam : 0 < s.beam)
-    (hu : 0 ≤ p.srcStep) (hv : 0 ≤ p.beamStep)
-    (hcross : 0 < crossDrift p s) {t : Nat} (ht : 0 < t) :
-    dilution s < dilution (evolve p s t) := by
-  cases t with
-  | zero => omega
-  | succ t =>
-    rw [evolve_succ]
-    have hstep := dilution_step_gt
-      (evolve_src_pos hsrc hu t) (evolve_beam_pos hbeam hv t)
-      hu hv (by rw [evolve_crossDrift]; exact hcross)
-    have hge := dilution_evolve_ge_of_cross_nonneg
-      hsrc hbeam hu hv (by grind : (0 : Rat) ≤ crossDrift p s) t
-    grind
-
-theorem dilution_evolve_lt_of_cross_neg
-    {p : BeamParams} {s : BeamState}
-    (hsrc : 0 < s.src) (hbeam : 0 < s.beam)
-    (hu : 0 ≤ p.srcStep) (hv : 0 ≤ p.beamStep)
-    (hcross : crossDrift p s < 0) {t : Nat} (ht : 0 < t) :
-    dilution (evolve p s t) < dilution s := by
-  cases t with
-  | zero => omega
-  | succ t =>
-    rw [evolve_succ]
-    have hstep := dilution_step_lt
-      (evolve_src_pos hsrc hu t) (evolve_beam_pos hbeam hv t)
-      hu hv (by rw [evolve_crossDrift]; exact hcross)
-    have hle := dilution_evolve_le_of_cross_nonpos
-      hsrc hbeam hu hv (by grind : crossDrift p s ≤ 0) t
-    grind
+  have firstArea := totalArea_pos hsrc hbeam
+  have secondArea : 0 < totalArea (stepState p s) :=
+    evolve_totalArea_pos hsrc hbeam hu hv 1
+  have difference := dilution_step_sub firstArea.ne' secondArea.ne'
+  have denominator := Rat.mul_pos secondArea firstArea
+  refine ⟨difference, ?_, ?_, ?_⟩
+  · intro cross
+    rw [← sub_pos, difference, lt_div_iff₀ denominator, zero_mul]
+    exact cross
+  · intro cross
+    rw [← sub_neg, difference, div_lt_iff₀ denominator, zero_mul]
+    exact cross
+  · intro cross
+    rw [cross, zero_div, sub_eq_zero] at difference
+    exact difference
 
 /-- Main declaration: dilution direction through the
 whole evolution is fixed by the invariant cross drift.
 Nonnegative cross drift makes evolved dilution
 monotone nondecreasing in step count, nonpositive
 makes it nonincreasing, and zero cross drift makes it
-exactly constant; strict cross drift gives strict
-movement after any positive number of steps. Dilution
-never reverses course mid-evolution. -/
+exactly constant. Strict cross drift gives strict
+movement after any positive number of steps. -/
 theorem dilution_evolve_monotone {p : BeamParams}
     {s : BeamState} (hsrc : 0 < s.src)
     (hbeam : 0 < s.beam) (hu : 0 ≤ p.srcStep)
@@ -684,32 +577,56 @@ theorem dilution_evolve_monotone {p : BeamParams}
           dilution s < dilution (evolve p s t))
       ∧ (crossDrift p s < 0 → ∀ {t : Nat}, 0 < t →
           dilution (evolve p s t) < dilution s) := by
+  let area := evolve_totalArea_pos hsrc hbeam hu hv
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · intro hcross t t' htt
-    obtain ⟨k, hk⟩ : ∃ k, t' = t + k :=
-      ⟨t' - t, by omega⟩
-    rw [hk, evolve_add]
-    exact dilution_evolve_ge_of_cross_nonneg
-      (evolve_src_pos hsrc hu t)
-      (evolve_beam_pos hbeam hv t) hu hv
-      (by rw [evolve_crossDrift]; exact hcross) k
-  · intro hcross t t' htt
-    obtain ⟨k, hk⟩ : ∃ k, t' = t + k :=
-      ⟨t' - t, by omega⟩
-    rw [hk, evolve_add]
-    exact dilution_evolve_le_of_cross_nonpos
-      (evolve_src_pos hsrc hu t)
-      (evolve_beam_pos hbeam hv t) hu hv
-      (by rw [evolve_crossDrift]; exact hcross) k
-  · intro hcross t
-    exact dilution_evolve_eq_of_cross_zero
-      hsrc hbeam hu hv hcross t
-  · intro hcross t ht
-    exact dilution_evolve_gt_of_cross_pos
-      hsrc hbeam hu hv hcross ht
-  · intro hcross t ht
-    exact dilution_evolve_lt_of_cross_neg
-      hsrc hbeam hu hv hcross ht
+  · intro drift t t' order
+    have delta : 0 ≤ (t' : Rat) - t := sub_nonneg.mpr (by exact_mod_cast order)
+    exact (dilution_directions (area t) (area t')).1.mpr (Rat.mul_nonneg drift delta)
+  · intro drift t t' order
+    have delta : 0 ≤ (t' : Rat) - t := sub_nonneg.mpr (by exact_mod_cast order)
+    exact (dilution_directions (area t) (area t')).2.1.mpr
+      (mul_nonpos_of_nonpos_of_nonneg drift delta)
+  · intro drift t
+    have difference := dilution_evolve_sub (area 0).ne' (area t).ne'
+    simpa only [evolve_zero, drift, zero_mul, zero_div, sub_eq_zero] using difference
+  · intro drift t positive
+    have delta : 0 < (t : Rat) - (0 : Nat) := by
+      simpa only [Nat.cast_zero, sub_zero] using (by exact_mod_cast positive : (0 : Rat) < t)
+    exact (dilution_directions (area 0) (area t)).2.2.1.mpr (Rat.mul_pos drift delta)
+  · intro drift t positive
+    have delta : 0 < (t : Rat) - (0 : Nat) := by
+      simpa only [Nat.cast_zero, sub_zero] using (by exact_mod_cast positive : (0 : Rat) < t)
+    exact (dilution_directions (area 0) (area t)).2.2.2.mpr (mul_neg_of_neg_of_pos drift delta)
+
+theorem dilution_evolve_ge_of_cross_nonneg {p : BeamParams} {s : BeamState}
+    (hsrc : 0 < s.src) (hbeam : 0 < s.beam) (hu : 0 ≤ p.srcStep) (hv : 0 ≤ p.beamStep)
+    (hcross : 0 ≤ crossDrift p s) (t : Nat) :
+    dilution s ≤ dilution (evolve p s t) :=
+  (dilution_evolve_monotone hsrc hbeam hu hv).1 hcross (Nat.zero_le t)
+
+theorem dilution_evolve_le_of_cross_nonpos {p : BeamParams} {s : BeamState}
+    (hsrc : 0 < s.src) (hbeam : 0 < s.beam) (hu : 0 ≤ p.srcStep) (hv : 0 ≤ p.beamStep)
+    (hcross : crossDrift p s ≤ 0) (t : Nat) :
+    dilution (evolve p s t) ≤ dilution s :=
+  (dilution_evolve_monotone hsrc hbeam hu hv).2.1 hcross (Nat.zero_le t)
+
+theorem dilution_evolve_eq_of_cross_zero {p : BeamParams} {s : BeamState}
+    (hsrc : 0 < s.src) (hbeam : 0 < s.beam) (hu : 0 ≤ p.srcStep) (hv : 0 ≤ p.beamStep)
+    (hcross : crossDrift p s = 0) (t : Nat) :
+    dilution (evolve p s t) = dilution s :=
+  (dilution_evolve_monotone hsrc hbeam hu hv).2.2.1 hcross t
+
+theorem dilution_evolve_gt_of_cross_pos {p : BeamParams} {s : BeamState}
+    (hsrc : 0 < s.src) (hbeam : 0 < s.beam) (hu : 0 ≤ p.srcStep) (hv : 0 ≤ p.beamStep)
+    (hcross : 0 < crossDrift p s) {t : Nat} (ht : 0 < t) :
+    dilution s < dilution (evolve p s t) :=
+  (dilution_evolve_monotone hsrc hbeam hu hv).2.2.2.1 hcross ht
+
+theorem dilution_evolve_lt_of_cross_neg {p : BeamParams} {s : BeamState}
+    (hsrc : 0 < s.src) (hbeam : 0 < s.beam) (hu : 0 ≤ p.srcStep) (hv : 0 ≤ p.beamStep)
+    (hcross : crossDrift p s < 0) {t : Nat} (ht : 0 < t) :
+    dilution (evolve p s t) < dilution s :=
+  (dilution_evolve_monotone hsrc hbeam hu hv).2.2.2.2 hcross ht
 
 /-- Proportional increments are the constant-dilution
 locus in one direction: if the increments are the

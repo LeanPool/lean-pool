@@ -6,7 +6,8 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.AgcBeamEvolution.Attainment
+public import LeanPool.AgcBeamEvolution.Evolution
+import Mathlib.Algebra.Order.Field.Rat
 
 /-!
 # Injection evolution: margin crossing and SNR threshold
@@ -46,73 +47,42 @@ theorem snrSq_evolve (sigma : Rat) (p : BeamParams)
   unfold snrSq
   rw [evolve_flux, evolve_totalArea]
 
-theorem snrSq_step (sigma : Rat) (p : BeamParams)
-    (s : BeamState) :
-    snrSq sigma (stepState p s) =
-      (s.flux + p.fluxStep) ^ 2
-        / (sigma ^ 2
-          * (totalArea s + (p.srcStep + p.beamStep))) := by
-  unfold snrSq
-  rw [stepState_flux, totalArea_step]
+/-- The squared-SNR denominator is positive at nonzero noise and positive area. -/
+theorem snr_denominator_pos {sigma : Rat} {s : BeamState}
+    (noiseNonzero : sigma ≠ 0) (areaPositive : 0 < totalArea s) :
+    0 < sigma ^ 2 * totalArea s := by
+  rw [pow_two_eq]
+  exact Rat.mul_pos (sq_pos_of_ne noiseNonzero) areaPositive
 
-/-- Squared-threshold characterisation at a state:
-signal-to-noise squared at least `25` exactly when
-flux squared is at least `25` times noise squared
-times total area, at nonzero noise and positive area.
-The threshold `25` is the declared recovery threshold
-`5` squared; no square root is evaluated. -/
+theorem le_snrSq_iff {sigma cut : Rat} {s : BeamState}
+    (noiseNonzero : sigma ≠ 0) (areaPositive : 0 < totalArea s) :
+    cut ≤ snrSq sigma s ↔ cut * (sigma ^ 2 * totalArea s) ≤ s.flux ^ 2 := by
+  exact le_div_iff₀ (snr_denominator_pos noiseNonzero areaPositive)
+
+theorem lt_snrSq_iff {sigma cut : Rat} {s : BeamState}
+    (noiseNonzero : sigma ≠ 0) (areaPositive : 0 < totalArea s) :
+    cut < snrSq sigma s ↔ cut * (sigma ^ 2 * totalArea s) < s.flux ^ 2 := by
+  exact lt_div_iff₀ (snr_denominator_pos noiseNonzero areaPositive)
+
+theorem snrSq_lt_iff {sigma cut : Rat} {s : BeamState}
+    (noiseNonzero : sigma ≠ 0) (areaPositive : 0 < totalArea s) :
+    snrSq sigma s < cut ↔ s.flux ^ 2 < cut * (sigma ^ 2 * totalArea s) := by
+  exact div_lt_iff₀ (snr_denominator_pos noiseNonzero areaPositive)
+
 theorem snrSq_ge_25_iff {sigma : Rat} {s : BeamState}
     (hsigma : sigma ≠ 0) (harea : 0 < totalArea s) :
-    25 ≤ snrSq sigma s ↔
-      25 * (sigma ^ 2 * totalArea s) ≤ s.flux ^ 2 := by
-  unfold snrSq
-  have hden : 0 < sigma ^ 2 * totalArea s := by
-    apply Rat.mul_pos _ harea
-    rw [pow_two_eq]
-    exact sq_pos_of_ne hsigma
-  constructor
-  · intro h
-    have h' : (25 : Rat) / 1
-        ≤ s.flux ^ 2 / (sigma ^ 2 * totalArea s) := by
-      grind
-    have hc := cross_le_of_div_le (by grind) hden h'
-    grind
-  · intro h
-    have h' : (25 : Rat) / 1
-        ≤ s.flux ^ 2 / (sigma ^ 2 * totalArea s) := by
-      apply div_le_div_of_cross (by grind) hden
-      grind
-    grind
+    25 ≤ snrSq sigma s ↔ 25 * (sigma ^ 2 * totalArea s) ≤ s.flux ^ 2 :=
+  le_snrSq_iff hsigma harea
 
 theorem snrSq_gt_25_iff {sigma : Rat} {s : BeamState}
     (hsigma : sigma ≠ 0) (harea : 0 < totalArea s) :
-    25 < snrSq sigma s ↔
-      25 * (sigma ^ 2 * totalArea s) < s.flux ^ 2 := by
-  unfold snrSq
-  have hden : 0 < sigma ^ 2 * totalArea s := by
-    apply Rat.mul_pos _ harea
-    rw [pow_two_eq]
-    exact sq_pos_of_ne hsigma
-  constructor
-  · intro h
-    have h' : (25 : Rat) / 1
-        < s.flux ^ 2 / (sigma ^ 2 * totalArea s) := by
-      grind
-    have hc := cross_lt_of_div_lt (by grind) hden h'
-    grind
-  · intro h
-    have h' : (25 : Rat) / 1
-        < s.flux ^ 2 / (sigma ^ 2 * totalArea s) := by
-      apply div_lt_div_of_cross_lt (by grind) hden
-      grind
-    grind
+    25 < snrSq sigma s ↔ 25 * (sigma ^ 2 * totalArea s) < s.flux ^ 2 :=
+  lt_snrSq_iff hsigma harea
 
 theorem snrSq_lt_25_iff {sigma : Rat} {s : BeamState}
     (hsigma : sigma ≠ 0) (harea : 0 < totalArea s) :
-    snrSq sigma s < 25 ↔
-      s.flux ^ 2 < 25 * (sigma ^ 2 * totalArea s) := by
-  have h := snrSq_ge_25_iff hsigma harea
-  constructor <;> intro hh <;> grind
+    snrSq sigma s < 25 ↔ s.flux ^ 2 < 25 * (sigma ^ 2 * totalArea s) :=
+  snrSq_lt_iff hsigma harea
 
 /-- Main declaration: the evolved recovery threshold
 is sharp. After `t` steps, signal-to-noise squared at
@@ -233,7 +203,6 @@ theorem injection_margin_evolution {c : Rat}
     have h := nonrecovery_persists hdrift
       (Nat.zero_le t) (s := s) (p := p) (c := c)
     apply h
-    change margin c (evolve p s 0) < 0
     exact h0
 
 /-! ## Completeness as an evolving fraction -/
