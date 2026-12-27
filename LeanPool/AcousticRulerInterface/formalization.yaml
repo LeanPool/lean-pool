@@ -1,0 +1,237 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Acoustic ruler interface: physical angle bands and timed calibration"
+  description: >-
+    The rational candidate model uses the sum of ruler length and nonnegative width as its
+    effective ruler. At a known distance an absolute angle gives this sum. Recovering width or
+    ruler length also requires the other, and recovering distance uses the known effective
+    ruler. At fixed ruler length, two angle bands yield an exact common-width interval and an
+    exact prediction interval at a third positive distance. Both endpoints are attainable when
+    the intersection is nonempty. The endpoint comparisons show when the second band strictly
+    tightens the prediction.
+    For recovery, readings at steps zero and one at known positive distances separate the
+    ruler and initial width at a calibrated target and nonzero gain. At gain in (0, 2] and
+    with a nonnegative target the physical feasibility test checks the ruler and first two
+    widths. An uncertain target in a closed band is feasible exactly when the least
+    admissible target is in the band and gives a strictly positive ruler. For gain in
+    [0, 2] a nonnegative target and nonnegative first two widths imply a nonnegative
+    trajectory. Signed convergence holds for gain in (0, 2). The acoustic peak motivates
+    the use of a standard ruler. The width law and its relaxation are model inputs.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: AcousticRulerInterface original Lean development
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/8d9171872083eb8d387c30809d501688cc1f3f8d/LeanPool/AcousticRulerInterface"
+    type: original-proof
+    relationship: other
+    license: Apache-2.0
+    note: >-
+      Joe Bolle directed, designed and reviewed the original model. Kai wrote most of the Lean
+      proofs and prepared the port. The physical angle bands and timed calibration, including
+      the uncertain-target band theorem, are Lean Pool follow-ups.
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "Detection of the Baryon Acoustic Peak in the Large-Scale Correlation Function of SDSS Luminous Red Galaxies"
+    authors: ["Daniel J. Eisenstein et al."]
+    id: "https://doi.org/10.1086/466512"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Astrophysical Journal 633, 560-574 (2005). Cited for
+      the qualitative measured acoustic peak standard ruler
+      record. The candidate width law and relaxation are model inputs.
+
+  - title: "Scale Bridge affine recovery"
+    authors: ["Joseph Bolle"]
+    id: "https://github.com/LeanPool/lean-pool/blob/8a16b02d12de19b926508642af4fad6cd824df37/LeanPool/ScaleBridge/ThreeFront.lean#L131"
+    type: "other"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: "The timed calibration specializes the existing slope_forced theorem."
+
+classification:
+  msc2020: ["83F05", "85A40"]
+
+status:
+  scope: >-
+    The width law and relaxation are candidate model inputs. At known distance the angle
+    identifies the effective ruler. Joint physical predictions and timed recovery use the
+    stated calibrations. Signed convergence is separate from nonnegative trajectory
+    feasibility.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.AcousticRulerInterface.ruler_shift"
+      file: "LeanPool/AcousticRulerInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.angle_ordering"
+      file: "LeanPool/AcousticRulerInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.two_distance_ratio"
+      file: "LeanPool/AcousticRulerInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.three_distance_closure"
+      file: "LeanPool/AcousticRulerInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.width_identification"
+      file: "LeanPool/AcousticRulerInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.distance_bias"
+      file: "LeanPool/AcousticRulerInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.interval_bounds_sharp"
+      file: "LeanPool/AcousticRulerInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.interval_two_distance_feasibility"
+      file: "LeanPool/AcousticRulerInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.interval_third_distance_prediction"
+      file: "LeanPool/AcousticRulerInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.evolution_closed_form"
+      file: "LeanPool/AcousticRulerInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.angle_accumulation"
+      file: "LeanPool/AcousticRulerInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.tolerance_attainment"
+      file: "LeanPool/AcousticRulerInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.finite_arrival_obstruction"
+      file: "LeanPool/AcousticRulerInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.driven_attainment"
+      file: "LeanPool/AcousticRulerInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.gain_regimes"
+      file: "LeanPool/AcousticRulerInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.width_scaling_regimes"
+      file: "LeanPool/AcousticRulerInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.ratio_obstruction"
+      file: "LeanPool/AcousticRulerInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.falsification_kill_criteria"
+      file: "LeanPool/AcousticRulerInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.capstone_acoustic_ruler_interface"
+      file: "LeanPool/AcousticRulerInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.physical_joint_width_iff"
+      file: "LeanPool/AcousticRulerInterface/Calibration.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.physical_two_distance_feasible_iff"
+      file: "LeanPool/AcousticRulerInterface/Calibration.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.physical_two_distance_endpoints"
+      file: "LeanPool/AcousticRulerInterface/Calibration.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.physical_third_prediction_iff"
+      file: "LeanPool/AcousticRulerInterface/Calibration.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.physical_third_prediction_tightening"
+      file: "LeanPool/AcousticRulerInterface/Calibration.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.widthIter_physical_iff"
+      file: "LeanPool/AcousticRulerInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.timed_ruler_width_recovery"
+      file: "LeanPool/AcousticRulerInterface/Calibration.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.timed_ruler_width_feasible_iff"
+      file: "LeanPool/AcousticRulerInterface/Calibration.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+    - declaration: "LeanPool.AcousticRulerInterface.timed_target_band_feasible_iff"
+      file: "LeanPool/AcousticRulerInterface/Calibration.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT,
+    acoustic peak record cited qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Exact rational arithmetic
+    throughout with no root or floating point. The interface
+    width, its relaxation evolution, and angle accumulation
+    are the candidate model being tested, not established
+    physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.AcousticRulerInterface rather than a namespace.
+    Submission differs from Challenge only in proof terms
+    and underscore-prefixed hypothesis binder names.
+    Imports lists entry, core, and Submission, excluding
+    Challenge, with the canonical generated header.
+    Branch malahydeal/acoustic-ruler-interface.
