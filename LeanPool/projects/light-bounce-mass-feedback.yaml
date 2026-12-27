@@ -1,0 +1,162 @@
+slug: light-bounce-mass-feedback
+
+title: "Light bounce and mass difference feedback: coupled channels evolve sigma to consensus"
+
+summary: >-
+  Exact rational formalization of a candidate coupled feedback between
+  light bounce and mass difference at a boundary of width sigma. No
+  added numbers: gains, estimates, load, impedance, mass, and scale
+  height are declared inputs, everything else falls out of the channel
+  relations and specified dynamics. Each channel width estimate pulls
+  the other by a declared gain; both move when gains are positive and
+  estimates disagree. Weighted sum is an exact invariant, disagreement
+  is multiplied by exactly 1-a-b per step, closed forms and variance
+  dissipation are exact, stable gains attain consensus within every
+  tolerance, gain sum one is critical, above two is unstable, one-way
+  and feedback-off cases are exact, a common drive attains any
+  consensus target uniquely, consensus predicts both mass deficit and
+  light bounce loss, and one channel alone cannot fix consensus.
+  Distinct from GravityHesitanceAtmosphere, where width is fixed and
+  channels only identify it one way. Light bounce is BounceInterface
+  effective reflection, imported and reused. C19 foundation is Greg D.
+  Partin's construction, credited distinctly, not a coauthor, no C19
+  result used. Candidate model only; physical realization remains
+  open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.LightBounceMassFeedback
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: LightBounceMassFeedback original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/light-bounce-mass-feedback
+  license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most of
+  the Lean proofs and carried out the formalization and pool port. Joe
+  Bolle is responsible for the submission, on branch malahydeal/light-
+  bounce-mass-feedback of malahydeal/lean-pool. Licenses distinct:
+  this Lean source Apache-2.0; imported BounceInterface Apache-2.0
+  (Joseph Bolle), reused for sharp reflection and attenuation filter;
+  background main paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0;
+  C19 foundation Greg D. Partin MIT, credited distinctly, not a
+  coauthor, no C19 result used. No added numbers: declared inputs
+  only, all else falls out of the channel relations and dynamics.
+
+main_declarations:
+  - LeanPool.LightBounceMassFeedback.channel_maps_and_inversion
+  - LeanPool.LightBounceMassFeedback.mass_channel_readout
+  - LeanPool.LightBounceMassFeedback.light_bounce_channel_readout
+  - LeanPool.LightBounceMassFeedback.coupled_step_mutual_effect
+  - LeanPool.LightBounceMassFeedback.invariant_and_difference_evolution
+  - LeanPool.LightBounceMassFeedback.closed_form_evolution
+  - LeanPool.LightBounceMassFeedback.variance_dissipation
+  - LeanPool.LightBounceMassFeedback.consensus_attainment
+  - LeanPool.LightBounceMassFeedback.driven_attainment
+  - LeanPool.LightBounceMassFeedback.critical_and_unstable_regimes
+  - LeanPool.LightBounceMassFeedback.feedback_off_and_one_way
+  - LeanPool.LightBounceMassFeedback.cross_channel_prediction
+  - LeanPool.LightBounceMassFeedback.one_channel_obstruction
+  - LeanPool.LightBounceMassFeedback.falsification_kill_criteria
+  - LeanPool.LightBounceMassFeedback.capstone_light_bounce_mass_feedback
+
+main_results:
+  - declaration: LeanPool.LightBounceMassFeedback.channel_maps_and_inversion
+    informal: >-
+      Mass deficit and light loss readouts lie in range, invert
+      exactly to width ratio, and vanish iff width is zero; light
+      loss is mass deficit of loaded width.
+  - declaration: LeanPool.LightBounceMassFeedback.mass_channel_readout
+    informal: >-
+      Reported mass is outside mass scaled by one minus deficit
+      fraction, deficit over reported mass is width ratio, width
+      recovered from deficit fraction.
+  - declaration: LeanPool.LightBounceMassFeedback.light_bounce_channel_readout
+    informal: >-
+      Light bounce is BounceInterface sharp reflection times one
+      minus loss fraction; width recovered from bounce amplitude
+      and from loss fraction.
+  - declaration: LeanPool.LightBounceMassFeedback.coupled_step_mutual_effect
+    informal: >-
+      At positive gains with disagreeing estimates both channels
+      move, each toward the other by exactly its gain times
+      disagreement; a channel is still iff its gain is zero or
+      estimates agree.
+  - declaration: LeanPool.LightBounceMassFeedback.invariant_and_difference_evolution
+    informal: >-
+      Weighted sum a*p+b*q is an exact invariant, disagreement is
+      multiplied by exactly 1-a-b per step, consensus never moves.
+  - declaration: LeanPool.LightBounceMassFeedback.closed_form_evolution
+    informal: >-
+      Exact closed forms for both estimates around consensus with
+      disagreement-factor powers.
+  - declaration: LeanPool.LightBounceMassFeedback.variance_dissipation
+    informal: >-
+      Weighted variance around consensus is multiplied by exactly
+      (1-a-b)^2 per step, is nonnegative, vanishes iff estimates
+      agree, factor below one in stable regime.
+  - declaration: LeanPool.LightBounceMassFeedback.consensus_attainment
+    informal: >-
+      Stable gains attain consensus within every tolerance; exact
+      finite arrival only from agreement or critical gain sum;
+      disagreement factor below one.
+  - declaration: LeanPool.LightBounceMassFeedback.driven_attainment
+    informal: >-
+      Common drive shifts consensus by exactly the drive, leaves
+      disagreement evolution unchanged, unique drive attains any
+      consensus target in one step.
+  - declaration: LeanPool.LightBounceMassFeedback.critical_and_unstable_regimes
+    informal: >-
+      Gain sum one reaches consensus in one step, above one flips
+      disagreement sign, sum two preserves magnitude, above two
+      grows disagreement and variance strictly.
+  - declaration: LeanPool.LightBounceMassFeedback.feedback_off_and_one_way
+    informal: >-
+      One gain zero freezes that channel while the other relaxes
+      to it exactly; both zero freezes the pair.
+  - declaration: LeanPool.LightBounceMassFeedback.cross_channel_prediction
+    informal: >-
+      Consensus width predicts mass deficit and light bounce loss
+      exactly, each readout inverts back to consensus, sigma is
+      consensus times scale height.
+  - declaration: LeanPool.LightBounceMassFeedback.one_channel_obstruction
+    informal: >-
+      Same mass estimate with different optical estimate, or same
+      estimates at different gain ratio, give different consensus;
+      one channel alone cannot fix sigma.
+  - declaration: LeanPool.LightBounceMassFeedback.falsification_kill_criteria
+    informal: >-
+      Stable regime: disagreement magnitude strictly decays, no
+      sign flip at or below critical sum, invariant never moves,
+      variance strictly drops, finite arrival off agreement needs
+      critical gains.
+  - declaration: LeanPool.LightBounceMassFeedback.capstone_light_bounce_mass_feedback
+    informal: >-
+      Capstone: mutual motion, invariant and exact disagreement
+      evolution, tolerance attainment, both channel predictions at
+      consensus, positive sigma. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - feedback
+  - falsification
+
+msc:
+  - 85A05
+  - 35L05
