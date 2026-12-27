@@ -7,15 +7,15 @@ summary: >-
   transverse modes on a prepared C19 density step. The full 19-point stencil
   symbol is derived from face and edge neighbor pair sums, reduced exactly to
   affine form in the normal cosine at fixed transverse mode, giving exact
-  polarized dispersion, an exact propagating band, and exact squared
-  impedance. The uniform-vacuum Cartesian-cosine transport symbol is linked
+  polarized dispersion, a closed cosine band for positive density and
+  positive transverse factor, and exact squared impedance. The uniform-vacuum Cartesian-cosine transport symbol is linked
   exactly: uniformSymbol is eight times the six Cartesian terms and equals
   twice the package symbol Lambda, the factor to Greg D. Partin
   LeanDirac.c19TransportSymbol stated with no convention ambiguity. The
   impedance difference factorizes as density difference times a sign bracket
   over the squared transverse factor. Axially the bracket is six times
-  scaled energy, so reflection sign always follows density order inside the
-  band, recovering the board. Obliquely the bracket can go negative: at
+  scaled energy. When both axial impedances are positive, reflection
+  sign follows density order, recovering the board. Obliquely the bracket can go negative: at
   transverse cosines zero, scaled energy six, densities one and ten ninths
   on a prepared compensated step, both sides propagate, squared impedances
   are one and sixty-four eighty-firsts realized by positive rational
@@ -41,10 +41,10 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/b66974ffc89c9ab8084b46de212cb8b273e0bfe0
   github_repo: malahydeal/lean-pool
   branch: malahydeal/c19-oblique-bounce
-  revision: b66974ffc89c9ab8084b46de212cb8b273e0bfe0
+  commit: b66974ffc89c9ab8084b46de212cb8b273e0bfe0
 
 license: Apache-2.0
 
@@ -101,7 +101,7 @@ main_results:
       exact symbol closed form, axial eigenvalue recovery, anisotropy identity, affine transverse reduction, uniform Cartesian-cosine symbol equals twice Lambda.
   - declaration: LeanPool.C19ObliqueBounce.band_iff
     informal: >-
-      propagating band exact: forced normal cosine in range iff scaled energy between band endpoints.
+      For positive density and transverse factor, the forced normal cosine is in range exactly when energy lies between the closed band endpoints.
   - declaration: LeanPool.C19ObliqueBounce.no_propagating_outside_band
     informal: >-
       evanescent obstruction: no propagating mode outside band at fixed transverse mode and energy.
@@ -119,7 +119,7 @@ main_results:
       explicit oblique sign-flip witness densities 1 and 10/9, squared impedances 1 and 64/81 realized by impedances 1 and 8/9, reflection exactly -1/17.
   - declaration: LeanPool.C19ObliqueBounce.zSq_nonneg_iff_band
     informal: >-
-      squared impedance nonnegative exactly inside propagating band.
+      For positive density and transverse factor, squared impedance is nonnegative exactly on the closed band.
   - declaration: LeanPool.C19ObliqueBounce.impedance_profile_exact
     informal: >-
       impedance difference factorization, sign criterion, axial bracket.
@@ -134,7 +134,7 @@ main_results:
       prepared profile: flip criterion, axial bracket, common S, stiffness ratio.
   - declaration: LeanPool.C19ObliqueBounce.axial_only_sign_prediction_false
     informal: >-
-      axial-only sign prediction refuted: same step axial positive oblique negative.
+      The same prepared step reverses squared-impedance order between axial and oblique modes. The first axial impedance is zero at this energy.
   - declaration: LeanPool.C19ObliqueBounce.oblique_bands_can_be_disjoint
     informal: >-
       oblique two-sided bands can be disjoint, no common propagating energy.
@@ -154,8 +154,6 @@ tags:
   - lattice-symbol
   - oblique-incidence
   - reflection-sign
-  - prepared-background
-  - candidate-model
 
 msc:
   - 82B20

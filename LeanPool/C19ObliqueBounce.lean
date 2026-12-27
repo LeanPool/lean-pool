@@ -13,13 +13,39 @@ public import LeanPool.C19ObliqueBounce.Impedance
 public import LeanPool.C19ObliqueBounce.Prepared
 
 /-!
+# C19 oblique bounce: reflection sign flips against density step
+
+Source: url:https://github.com/malahydeal/lean-pool/tree/b66974ffc89c9ab8084b46de212cb8b273e0bfe0
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.C19ObliqueBounce.edge_plane_pair`,
+  `LeanPool.C19ObliqueBounce.symbol_bounds`, `LeanPool.C19ObliqueBounce.symbol_eq_zero_iff`,
+  `LeanPool.C19ObliqueBounce.symbol_profile_exact`, `LeanPool.C19ObliqueBounce.band_iff`,
+  `LeanPool.C19ObliqueBounce.no_propagating_outside_band`,
+  `LeanPool.C19ObliqueBounce.dispersion_profile_exact`, `LeanPool.C19ObliqueBounce.zSq_order_iff`,
+  `LeanPool.C19ObliqueBounce.zSq_axial_order`, `LeanPool.C19ObliqueBounce.sign_flip_witness`,
+  `LeanPool.C19ObliqueBounce.zSq_nonneg_iff_band`,
+  `LeanPool.C19ObliqueBounce.impedance_profile_exact`,
+  `LeanPool.C19ObliqueBounce.prepared_reflect_sign`,
+  `LeanPool.C19ObliqueBounce.witness_prepared_flip`,
+  `LeanPool.C19ObliqueBounce.prepared_profile_exact`,
+  `LeanPool.C19ObliqueBounce.axial_only_sign_prediction_false`,
+  `LeanPool.C19ObliqueBounce.oblique_bands_can_be_disjoint`,
+  `LeanPool.C19ObliqueBounce.sign_flip_regime_interval`,
+  `LeanPool.C19ObliqueBounce.falsification_profile_exact`,
+  `LeanPool.C19ObliqueBounce.capstone_c19_oblique_bounce`
+Tags: c19, bounce-interface, lattice-symbol, oblique-incidence, reflection-sign
+MSC: 82B20, 35P25
+-/
+
+/-!
 # C19ObliqueBounce
 
 Exact oblique-mode bounce on a prepared C19 density step.
 Extension of the merged `BounceInterface`: full 19-point
 stencil symbol derived from neighbor pair sums, affine
-transverse reduction, exact propagating band, exact squared
-impedance, and the reflection-sign criterion
+transverse reduction, closed cosine band for positive density
+and transverse factor, exact squared impedance, and the reflection-sign criterion
 
 `zSq2 - zSq1 = (rho2 - rho1) * signBracket / B^2`.
 
@@ -30,8 +56,8 @@ Greg D. Partin's `LeanDirac.c19TransportSymbol` at
 `cx = cos kx`, `cy = cos ky`, `cz = cos kz`. The package symbol
 `Lambda` is therefore half the uniform transport symbol.
 
-Axially the sign bracket is `6 * E`, so reflection sign always
-follows density order inside the band, recovering the board.
+Axially the sign bracket is `6 * E`. When both axial impedances
+are positive, reflection sign follows density order.
 Obliquely the bracket can go negative: at transverse mode
 `cy = cz = 0`, scaled energy `6`, densities `1` and `10 / 9`
 on a prepared step, squared impedances are `1` and `64 / 81`,

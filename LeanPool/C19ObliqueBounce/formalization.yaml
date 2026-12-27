@@ -9,15 +9,15 @@ project:
     transverse modes on a prepared C19 density step. The full 19-point stencil
     symbol is derived from face and edge neighbor pair sums, reduced exactly to
     affine form in the normal cosine at fixed transverse mode, giving exact
-    polarized dispersion, an exact propagating band, and exact squared
-    impedance. The uniform-vacuum Cartesian-cosine transport symbol is linked
+    polarized dispersion, a closed cosine band for positive density and
+    positive transverse factor, and exact squared impedance. The uniform-vacuum Cartesian-cosine transport symbol is linked
     exactly: uniformSymbol is eight times the six Cartesian terms and equals
     twice the package symbol Lambda, the factor to Greg D. Partin
     LeanDirac.c19TransportSymbol stated with no convention ambiguity. The
     impedance difference factorizes as density difference times a sign bracket
     over the squared transverse factor. Axially the bracket is six times
-    scaled energy, so reflection sign always follows density order inside the
-    band, recovering the board. Obliquely the bracket can go negative: at
+    scaled energy. When both axial impedances are positive, reflection
+    sign follows density order, recovering the board. Obliquely the bracket can go negative: at
     transverse cosines zero, scaled energy six, densities one and ten ninths
     on a prepared compensated step, both sides propagate, squared impedances
     are one and sixty-four eighty-firsts realized by positive rational
@@ -34,6 +34,13 @@ project:
   license: "Apache-2.0"
 
 sources:
+  - title: "Original C19ObliqueBounce Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/b66974ffc89c9ab8084b46de212cb8b273e0bfe0/LeanPool/C19ObliqueBounce"
+    type: "software"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "Original submitted Lean development, before the realized reflection witness and exercise repair."
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
