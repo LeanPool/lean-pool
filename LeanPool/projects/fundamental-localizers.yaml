@@ -26,6 +26,8 @@ authors:
 source:
   title: G. Maltsiniotis, La théorie de l'homotopie de Grothendieck, Astérisque 301 (2005)
   url: https://www.numdam.org/item/AST_2005__301__R1_0/
+  github_repo: Commutator-IO/GrothendieckArchivesProofs
+  commit: 7be685a1013fd858c3273164d5514ccf0cd7908a
 license: Apache-2.0
 status: verified
 provenance: AI
