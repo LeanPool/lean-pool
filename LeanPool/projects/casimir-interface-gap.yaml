@@ -22,13 +22,13 @@ branch: mathematical physics
 entry_module: LeanPool.CasimirInterfaceGap
 
 authors:
-  - Joe Bolle
+  - Joseph Bolle
   - Kai
 
 source:
   title: CasimirInterfaceGap original Lean formalization by Joe Bolle with Kai
   authors:
-    - Joe Bolle
+    - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool/tree/eae239765c26ddcb4341bdae77f12eb4d7859e4a/LeanPool/CasimirInterfaceGap
   commit: eae239765c26ddcb4341bdae77f12eb4d7859e4a
