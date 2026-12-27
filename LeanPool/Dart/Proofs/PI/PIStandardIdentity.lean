@@ -82,6 +82,7 @@ theorem coeff_sPoly (v : FreeMonoid (Fin N)) :
   rw [sum_apply]
   exact Finset.sum_congr rfl fun σ _ => by
     rw [MonoidAlgebra.coeff_single, Finsupp.single_apply]
+    simp [eq_comm]
 
 theorem coeff_sPoly_permWord (τ : Equiv.Perm (Fin N)) :
     (sPoly N).coeff (permWord τ) = ((Equiv.Perm.sign τ : ℤ)) := by

@@ -824,7 +824,7 @@ theorem not_isFGCRing_quotient_of_isThinPatch_three {Y : Set (PrimeSpectrum R)}
     intro U U' W W' hW hW' hWe hW'e hd
     by_contra hc
     obtain ⟨y, hyW, hymin⟩ :=
-      inter_minSet_nonempty_of_isOpen hY (hW.inter hW') (Set.ne_empty_iff_nonempty.mpr hc)
+      inter_minSet_nonempty_of_isOpen hY (hW.inter hW') (Set.ne_empty_iff_nonempty.mp hc)
     have h1 : y ∈ U ∩ Y := by
       have : y ∈ W ∩ minSet Y := ⟨hyW.1, hymin⟩
       rw [hWe] at this

@@ -77,6 +77,15 @@ theorem relVec_sum_apply (c : ℕ →₀ R) (j : ℕ) :
   refine Finset.sum_congr rfl fun i _ => ?_
   simp only [relVec, smul_apply, sub_apply, Finsupp.single_apply, smul_eq_mul,
     mul_sub, mul_ite, mul_one, mul_zero]
+  by_cases hji : j = i
+  · subst j
+    simp
+  by_cases hji1 : j = i + 1
+  · subst j
+    simp
+  have hij : i ≠ j := Ne.symm hji
+  have hij1 : i + 1 ≠ j := by omega
+  simp only [ite_eq_right hji, ite_eq_right hji1, ite_eq_right hij, ite_eq_right hij1, sub_zero]
 
 /-- If all the "initial products" `f₀ f₁ ⋯ fₙ` are nonzero, then `e₀` is not a relation: the
 colimit module is nonzero.

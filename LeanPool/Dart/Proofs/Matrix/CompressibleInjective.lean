@@ -227,7 +227,7 @@ theorem cornerCenter_eq_centerCorner_of_bimodule_extension
     intro t h
     have h2 : T.quotKerEquivRange.symm ⟨T t, h⟩ = (LinearMap.ker T).mkQ t :=
       LinearMap.quotKerEquivRange_symm_apply_image T t h
-    simp only [hφdef, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [hφdef, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [h2, Submodule.mkQ_apply, Submodule.liftQ_apply]
   -- `φ` is a *bimodule* map: right multiplication by `r` shifts the generator index
   have hmemJ : ∀ a b : R, a * f * b ∈ twoSidedIdealOf f := fun a b => mem_twoSidedIdealOf f a b

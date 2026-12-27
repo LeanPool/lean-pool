@@ -435,7 +435,7 @@ theorem baer_quotient (hreg : IsVonNeumannRegular he.Corner)
   have hg₀apply : ∀ u : (K' →₀ R), g₀ ⟨π u, ⟨u, rfl⟩⟩ = F u := by
     intro u
     rw [hg₀]
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [show ((π.quotKerEquivRange).symm ⟨π u, ⟨u, rfl⟩⟩ : (K' →₀ R) ⧸ LinearMap.ker π)
           = Submodule.Quotient.mk u from ?_]
     · exact Submodule.liftQ_apply _ _ _
