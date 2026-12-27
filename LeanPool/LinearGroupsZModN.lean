@@ -27,7 +27,7 @@ Main declarations: `LeanPool.LinearGroupsZModN.card_GL_of_isLocalHom`,
   `LeanPool.LinearGroupsZModN.index_principalCongruenceSubgroup_eq`,
   `LeanPool.LinearGroupsZModN.index_Gamma_eq`, `LeanPool.LinearGroupsZModN.card_isUnimodular_zmod`,
   `LeanPool.LinearGroupsZModN.exists_col_eq_of_isUnimodular`
-Tags: general-linear-group, special-linear-group, congruence-subgroups, strong-approximation, finite-rings, jordan-totient
+Tags: linear-groups, congruence-subgroups, strong-approximation, finite-rings, jordan-totient
 MSC: 20G40, 11F06, 20H05, 11A25
 -/
 

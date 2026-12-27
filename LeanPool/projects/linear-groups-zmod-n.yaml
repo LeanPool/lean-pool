@@ -79,8 +79,7 @@ main_results:
   informal: For N >= 1 and at least two coordinates, every unimodular vector of (Z/N)^n is the
     reduction modulo N of a column of a matrix of SL_n(Z).
 tags:
-- general-linear-group
-- special-linear-group
+- linear-groups
 - congruence-subgroups
 - strong-approximation
 - finite-rings
