@@ -8,6 +8,7 @@ module
 public import LeanPool.DeBruijnNewman.PhiDecay
 public import LeanPool.DeBruijnNewman.Hurwitz
 public import LeanPool.DeBruijnNewman.Laguerre
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-!
 # De Bruijn's theorem (milestone A8)
