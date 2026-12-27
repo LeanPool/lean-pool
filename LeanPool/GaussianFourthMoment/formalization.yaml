@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Quantitative fourth moment theorem on Gaussian Wiener chaos
+  description: Proves the quantitative fourth moment theorem for an element of a fixed
+    Wiener chaos of positive order for an isonormal Gaussian process with unit variance. Its distance
+    to the standard normal law, in the Kolmogorov and first Wasserstein distances,
+    is bounded by the square root of its fourth moment minus three, with explicit
+    constants. The project builds the finite-dimensional and Hilbert-space Malliavin
+    calculus behind the bound, including the Stein weight and hypercontractivity.
+  authors:
+  - Google DeepMind
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60F05
+  - 60H07
+  - 60G15
+sources:
+- title: Lectures on Gaussian approximations with Malliavin calculus
+  relationship: adapts
+  id: https://doi.org/10.1007/978-3-319-00321-4_1
+  authors:
+  - Ivan Nourdin
+  note: Inequality (5.61) bounds the Stein-weight discrepancy. Theorem 5.4
+    gives a total variation bound. This project uses Kolmogorov and Wasserstein bounds.
+- title: Stein's method on Wiener chaos
+  relationship: adapts
+  id: https://doi.org/10.1007/s00440-008-0162-x
+  authors:
+  - Ivan Nourdin
+  - Giovanni Peccati
+  note: Theorem 3.1, equations (3.35) and (3.37) of arXiv:0712.2940v5,
+    gives the Wasserstein and Kolmogorov estimates in terms of the Stein weight.
+    The formalization proves a sharper Wasserstein prefactor.
+- title: On Stein factors in Stein's method for normal approximation
+  relationship: background
+  id: https://arxiv.org/abs/2410.05475v2
+  authors:
+  - Robert E. Gaunt
+  note: Equation (1.4) records the Lipschitz-test derivative factor used in the
+    stated Wasserstein bound.
+related_formalizations:
+- name: google-deepmind/formal-papers
+  id: https://github.com/google-deepmind/formal-papers
+  relationship: adapts
+  note: 'Source revision recorded on import: 73c76b4ba5589d4214cc55baeacc7d3984d29c86.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ProbabilityTheory.abs_measureReal_le_sub_cdf_le_fourthMoment
+  - declaration: ProbabilityTheory.wassersteinEDist_one_isonormal_le_fourthMoment
+  - declaration: ProbabilityTheory.fourthMoment_steinWeight_variance_le
+  - declaration: ProbabilityTheory.three_le_integral_pow_four_of_mem_isonormalWienerChaos
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
