@@ -10,6 +10,7 @@ module -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.ClusterCollisionOffset
 public import LeanPool.ClusterCollisionOffset.Attainment
 public import LeanPool.ClusterCollisionOffset.Basic
+public import LeanPool.ClusterCollisionOffset.Challenge
 public import LeanPool.ClusterCollisionOffset.Evolution
 public import LeanPool.ClusterCollisionOffset.Falsification
 public import LeanPool.ClusterCollisionOffset.Regimes
