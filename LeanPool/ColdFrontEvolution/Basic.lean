@@ -1,52 +1,35 @@
-/- Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+/-
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai -/
+Authors: Joe Bolle, Kai
+-/
 
 module
 
+public import LeanPool.BounceInterface.Interface
+
 /-!
-# Cold-front evolution: the specified model
+# A rational lattice model for cold-front packets
 
-Candidate model only. Claims only what Lean proves. Bounce is predicted, not measured:
-nothing here claims a galaxy-cluster cold front has been observed to reflect anything.
+The light and dense sides each carry incoming and outgoing characteristic
+amplitudes on Nat-indexed sites, with site `0` next to the front. Each time
+step shifts the bulk fields one lattice site on both sides. This is an
+assumption about the discrete coordinates. A physical interpretation would
+need a choice of site spacings and time step.
 
-This project is about *evolution and attainment* for a cold front, not about reading a
-reflection formula off a target. A specified two-medium characteristic system is
-formalized exactly over `Rat`. The light side and the dense side each carry incoming and
-outgoing characteristic amplitude fields on Nat-indexed sites, site `0` adjacent to the
-front. One step shifts every bulk amplitude one site in its direction of travel (exact
-characteristic evolution at Courant number one, equal wave speeds on the two sides) and
-produces the two outgoing interface amplitudes from the two incoming ones. Those
-outgoing amplitudes are proved, in the interface module, to be the unique pair matching
-pressure and velocity across the front; the reflection and transmission coefficients are
-then derived from attained evolved states, not postulated.
+The model takes positive density contrast `c` and factor `q`, with impedance
+ratio `z = c * q`. Under the acoustic interpretation `Z = ρv`, `q` is the
+dense-to-light wave-speed ratio. The temperature-based boxes take `q ^ 2`
+to be the dense-to-light temperature ratio as a model input. The designated
+interface amplitudes use BounceInterface's sharp coefficients. The
+formalization concerns the specified rational update and its evolved packets.
+Whether an observed cold front realizes the update remains open.
 
-The front is parameterized by density contrast `c` and temperature factor `q`, with
-impedance ratio `z = c * q`, where conceptually `q^2` is the dense to light temperature
-ratio. The measured modules put `(c, q)` in the published-error boxes for A3667
-(Vikhlinin, Markevitch and Murray 2001, ApJ 551, 160; arXiv:astro-ph/0008496) and
-RXCJ0352.9+1941 (Sonkamble et al. 2024, arXiv:2404.19549), treated as exact decimal
-rationals combined independently as symmetric closed hard intervals, with outward-
-rounded rational `q` brackets. The closed boxes are therefore supersets of the
-observational squared-ratio sets: bounds, sign, and ordering proved over the boxes cover
-the observational subsets, while exact corner attainment is exact for the rounded
-rational box only and is not claimed observationally. Confidence levels differ between
-the two papers (the RXCJ0352 spectral errors are 90 percent confidence); that is stated,
-not hidden, and no covariance, posterior, or confidence conversion is claimed.
-
-Background: Joe Bolle, main paper, Zenodo DOI 10.5281/zenodo.24525538 (CC BY 4.0
-background record, distinct from this Apache-2.0 Lean source by Joe Bolle and Kai). The
-C19 lattice foundation is Greg D. Partin's construction (c19-core, MIT-licensed),
-credited distinctly; Partin is not a coauthor here, no C19 result is used, and no
-derivation of this evolution from C19 dynamics is claimed. Whether a physical cold front
-realizes this characteristic evolution, and at what contrast and temperature factor,
-remains open.
-
-This module: rational helpers, parameters, state, coefficients and their sign, bounds,
-monotonicity and identifiability, pressure, velocity, flux and energy density, segment
-sums, the measured boxes, and the explicit spike, profile, and steady states whose
-evolution the later modules compute. Exact `Rat` throughout; no floating point and no
-Mathlib.
+The A3667 and RXCJ0352 inputs model the published errors as independent hard
+intervals around exact decimals. The rational temperature-factor box
+endpoints are rounded outward. The corner attainment theorems apply to
+these rounded boxes, and the bounds apply to rational points in the
+observational intervals.
 -/
 
 namespace LeanPool.ColdFrontEvolution
@@ -232,14 +215,14 @@ and velocity; they are named here so the step can be stated.
 
 /-- Reflection coefficient at impedance ratio `z`: `R = (z - 1) / (z + 1)`. -/
 @[expose] def reflectCoeff (z : Rat) : Rat :=
-  (z - 1) / (z + 1)
+  LeanPool.BounceInterface.rFromZRatio z
 
 /--
 Transmission coefficient at impedance ratio `z`: `T = 2 * z / (z + 1)`, the dense-side
 outgoing amplitude per unit light-side incoming amplitude.
 -/
 @[expose] def transmitCoeff (z : Rat) : Rat :=
-  2 * z / (z + 1)
+  LeanPool.BounceInterface.transmit 1 z
 
 /--
 Cross coefficient `2 / (z + 1)`: the light-side outgoing amplitude per unit dense-side
@@ -247,6 +230,16 @@ incoming amplitude.
 -/
 @[expose] def crossCoeff (z : Rat) : Rat :=
   2 / (z + 1)
+
+/-- The impedance ratio normalizes the incident-side impedance to `1`. -/
+theorem reflectCoeff_eq_sharp (z : Rat) :
+    reflectCoeff z = LeanPool.BounceInterface.reflect 1 z := rfl
+
+/-- Reverse-incidence transmission equals the cross coefficient. -/
+theorem crossCoeff_eq_sharp (z : Rat) :
+    crossCoeff z = LeanPool.BounceInterface.transmit z 1 := by
+  unfold crossCoeff LeanPool.BounceInterface.transmit
+  grind
 
 /--
 Outgoing light-side amplitude produced at the front by incoming amplitudes `a` (light)
@@ -329,19 +322,21 @@ inductions on length.
 /-- Transmission exceeds reflection by exactly `1`: `T = 1 + R`. -/
 theorem transmit_eq_one_add_reflect {z : Rat}
     (hz : z + 1 ≠ 0) : transmitCoeff z = 1 + reflectCoeff z := by
-  unfold transmitCoeff reflectCoeff
-  grind
+  rw [reflectCoeff_eq_sharp]
+  exact LeanPool.BounceInterface.transmit_eq_one_add_reflect 1 z hz
 
 /-- The cross coefficient is `1 - R`. -/
 theorem cross_eq_one_sub_reflect {z : Rat}
     (hz : z + 1 ≠ 0) : crossCoeff z = 1 - reflectCoeff z := by
-  unfold crossCoeff reflectCoeff
+  rw [crossCoeff_eq_sharp, reflectCoeff_eq_sharp]
+  have h := LeanPool.BounceInterface.transmit_eq_one_add_reflect z 1 (by grind)
+  rw [LeanPool.BounceInterface.reflect_swap_eq_neg 1 z] at h
   grind
 
 /-- Reflection plus cross is `1`. -/
 theorem reflect_add_cross {z : Rat} (hz : z + 1 ≠ 0) :
     reflectCoeff z + crossCoeff z = 1 := by
-  unfold reflectCoeff crossCoeff
+  rw [cross_eq_one_sub_reflect hz]
   grind
 
 /--
@@ -350,7 +345,8 @@ Transmission minus cross is twice the reflection: the two one-sided responses di
 -/
 theorem transmit_sub_cross {z : Rat} (_hz : z + 1 ≠ 0) : transmitCoeff z - crossCoeff z
       = 2 * reflectCoeff z := by
-  unfold transmitCoeff crossCoeff reflectCoeff
+  unfold transmitCoeff
+    LeanPool.BounceInterface.transmit crossCoeff reflectCoeff LeanPool.BounceInterface.rFromZRatio
   grind
 
 /--
@@ -359,14 +355,17 @@ Energy partition identity: reflected fraction `R^2` plus transmitted fraction `4
 -/
 theorem reflect_sq_add_transmitted {z : Rat}
     (hz : z + 1 ≠ 0) : reflectCoeff z * reflectCoeff z + 4 * z / (z + 1) ^ 2 = 1 := by
-  unfold reflectCoeff
+  have h := LeanPool.BounceInterface.energy_conservation_of_sum_ne_zero 1 z hz
+  rw [LeanPool.BounceInterface.transmittedEnergy_eq] at h
+  unfold LeanPool.BounceInterface.reflectedEnergy at h
+  rw [reflectCoeff_eq_sharp]
   grind
 
 /-- Transmitted fraction in coefficient form: `T^2 / z = 4 * z / (z + 1)^2` for nonzero `z`. -/
 theorem transmit_sq_div {z : Rat} (hz : z ≠ 0)
     (hz1 : z + 1 ≠ 0) : transmitCoeff z * transmitCoeff z / z
       = 4 * z / (z + 1) ^ 2 := by
-  unfold transmitCoeff
+  unfold transmitCoeff LeanPool.BounceInterface.transmit
   grind
 
 /--
@@ -386,19 +385,19 @@ none is claimed.
 theorem reflect_sub {a b : Rat} (ha : a + 1 ≠ 0)
     (hb : b + 1 ≠ 0) : reflectCoeff b - reflectCoeff a
       = 2 * (b - a) / ((a + 1) * (b + 1)) := by
-  unfold reflectCoeff
+  unfold reflectCoeff LeanPool.BounceInterface.rFromZRatio
   grind
 
 /-- The readout inverts the coefficient: impedance read back from `R(z)` is `z`. -/
 theorem impedanceFromReflect_reflect {z : Rat}
     (hz : z + 1 ≠ 0) (hz0 : z ≠ 0) : impedanceFromReflect (reflectCoeff z) = z := by
-  unfold impedanceFromReflect reflectCoeff
+  unfold impedanceFromReflect reflectCoeff LeanPool.BounceInterface.rFromZRatio
   grind
 
 /-- The coefficient inverts the readout on `(-1, 1)`. -/
 theorem reflect_impedanceFromReflect {r : Rat}
     (h1 : r ≠ 1) (h2 : r ≠ -1) : reflectCoeff (impedanceFromReflect r) = r := by
-  unfold reflectCoeff impedanceFromReflect
+  unfold reflectCoeff LeanPool.BounceInterface.rFromZRatio impedanceFromReflect
   grind
 
 /-! ## Sign, bounds, monotonicity of the coefficients -/
@@ -406,14 +405,7 @@ theorem reflect_impedanceFromReflect {r : Rat}
 /-- Reflection is strictly increasing in the impedance ratio on positive ratios. -/
 theorem reflect_strictMono {a b : Rat} (ha : 0 < a)
     (hab : a < b) : reflectCoeff a < reflectCoeff b := by
-  have hdiff := reflect_sub (a := a) (b := b)
-    (by grind) (by grind)
-  have hden : (0 : Rat) < (a + 1) * (b + 1) :=
-    Rat.mul_pos (by grind) (by grind)
-  have hpos : 0 < reflectCoeff b - reflectCoeff a := by
-    rw [hdiff, Rat.lt_div_iff hden]
-    grind
-  grind
+  exact LeanPool.BounceInterface.rFromZRatio_mono a b ha hab
 
 /-- Reflection is monotone in the impedance ratio. -/
 theorem reflect_mono {a b : Rat} (ha : 0 < a)
@@ -441,33 +433,26 @@ theorem reflect_injective {a b : Rat} (ha : 0 < a)
 
 /-- Reflection is positive iff the dense side is the higher-impedance side, `z > 1`. -/
 theorem reflect_pos_iff {z : Rat} (hz : 0 < z) : 0 < reflectCoeff z ↔ 1 < z := by
-  unfold reflectCoeff
-  rw [Rat.lt_div_iff (by grind : (0 : Rat) < z + 1)]
-  constructor <;> intro h <;> grind
+  rw [reflectCoeff_eq_sharp]
+  exact (LeanPool.BounceInterface.reflect_pos_iff 1 z (by grind) hz)
 
 /-- Reflection is negative iff `z < 1`. -/
 theorem reflect_neg_iff {z : Rat} (hz : 0 < z) : reflectCoeff z < 0 ↔ z < 1 := by
-  unfold reflectCoeff
-  rw [Rat.div_lt_iff (by grind : (0 : Rat) < z + 1)]
-  constructor <;> intro h <;> grind
+  rw [reflectCoeff_eq_sharp]
+  exact (LeanPool.BounceInterface.reflect_neg_iff 1 z (by grind) hz)
 
 /-- No reflection iff the front is impedance-matched, `z = 1`. -/
 theorem reflect_zero_iff {z : Rat} (hz : 0 < z) : reflectCoeff z = 0 ↔ z = 1 := by
-  unfold reflectCoeff
-  constructor
-  · intro h
-    have h1 : z - 1 = 0 := by grind
-    grind
-  · intro h
-    rw [h]
-    grind
+  rw [reflectCoeff_eq_sharp]
+  have h := LeanPool.BounceInterface.reflect_eq_zero_iff 1 z (by grind) hz
+  exact ⟨fun hr => (h.mp hr).symm, fun he => h.mpr he.symm⟩
 
 /-- Reflection is nonnegative iff `z ≥ 1`. -/
 theorem reflect_nonneg_iff {z : Rat} (hz : 0 < z) : 0 ≤ reflectCoeff z ↔ 1 ≤ z := by
   by_cases h : z = 1
   · rw [h]
     have h0 : reflectCoeff (1 : Rat) = 0 := by
-      unfold reflectCoeff; grind
+      unfold reflectCoeff LeanPool.BounceInterface.rFromZRatio; grind
     rw [h0]
     constructor <;> intro _ <;> grind
   · have hpos := reflect_pos_iff hz
@@ -479,7 +464,7 @@ theorem reflect_nonpos_iff {z : Rat} (hz : 0 < z) : reflectCoeff z ≤ 0 ↔ z �
   by_cases h : z = 1
   · rw [h]
     have h0 : reflectCoeff (1 : Rat) = 0 := by
-      unfold reflectCoeff; grind
+      unfold reflectCoeff LeanPool.BounceInterface.rFromZRatio; grind
     rw [h0]
     constructor <;> intro _ <;> grind
   · have hpos := reflect_pos_iff hz
@@ -506,26 +491,21 @@ Reflection is always below `1` at positive ratio: no passive front reflects more
 everything.
 -/
 theorem reflect_lt_one {z : Rat} (hz : 0 < z) : reflectCoeff z < 1 := by
-  unfold reflectCoeff
-  rw [Rat.div_lt_iff (by grind : (0 : Rat) < z + 1)]
-  grind
+  rw [reflectCoeff_eq_sharp]
+  exact (LeanPool.BounceInterface.reflect_mem 1 z (by grind) hz).2
 
 /-- Reflection is always above `-1` at positive ratio. -/
 theorem neg_one_lt_reflect {z : Rat} (hz : 0 < z) : -1 < reflectCoeff z := by
-  unfold reflectCoeff
-  rw [Rat.lt_div_iff (by grind : (0 : Rat) < z + 1)]
-  grind
+  rw [reflectCoeff_eq_sharp]
+  exact (LeanPool.BounceInterface.reflect_mem 1 z (by grind) hz).1
 
 /-- Transmission is positive at positive ratio. -/
 theorem transmit_pos {z : Rat} (hz : 0 < z) : 0 < transmitCoeff z := by
-  unfold transmitCoeff
-  exact div_pos_of_pos_of_pos (by grind) (by grind)
+  exact LeanPool.BounceInterface.transmit_pos 1 z (by grind) hz
 
 /-- Transmission is below `2` at positive ratio. -/
 theorem transmit_lt_two {z : Rat} (hz : 0 < z) : transmitCoeff z < 2 := by
-  unfold transmitCoeff
-  rw [Rat.div_lt_iff (by grind : (0 : Rat) < z + 1)]
-  grind
+  exact LeanPool.BounceInterface.transmit_lt_two 1 z (by grind) hz
 
 /--
 Transmission exceeds `1` iff the dense side is stiffer, `z > 1`: amplitude can grow
@@ -661,8 +641,8 @@ theorem segmentEnergy_zeroState (p : FrontParams)
 ## Measured boxes
 
 Published centres and errors as exact decimals, independent symmetric closed hard
-intervals, outward rounded temperature-factor brackets. The boxes are supersets of the
-observational squared-ratio sets; see the module fence.
+intervals, and outward-rounded temperature-factor brackets. The boxes contain rational
+points satisfying the observational squared-ratio constraints.
 -/
 
 /--

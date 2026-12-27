@@ -1,23 +1,19 @@
-/- Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+/-
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai -/
+Authors: Joe Bolle, Kai
+-/
 
 module
 
 public import LeanPool.ColdFrontEvolution.Evolution
 
 /-!
-# Cold-front evolution: interface matching
+# Sharp-interface matching
 
-Candidate model only. Claims only what Lean proves.
-
-The outgoing amplitudes in the step are not postulated scattering coefficients. This
-module proves they are the unique pair matching pressure and velocity across the front,
-that signed energy flux is continuous across the front, and derives the one-sided
-responses from each side, the sign regimes, identifiability of the impedance ratio from
-an attained reflection, and quantitative total-reflection limits. Coefficients are
-outputs of the matching problem; attainment of the corresponding evolved states is in
-the next module.
+The outgoing amplitudes combine the left and right sharp responses of
+BounceInterface. This module checks the matching and flux conditions for the
+pair and derives its one-sided and impedance-readout consequences.
 -/
 
 namespace LeanPool.ColdFrontEvolution
@@ -30,22 +26,26 @@ dense-side pressure.
 -/
 theorem out_pressure_match {z : Rat} (hz : z + 1 ≠ 0)
     (a d : Rat) : a + outLight z a d = outDense z a d + d := by
-  unfold outLight outDense reflectCoeff transmitCoeff
-    crossCoeff
+  have hT := transmit_eq_one_add_reflect hz
+  have hC := cross_eq_one_sub_reflect hz
+  unfold outLight outDense
   grind
 
 /-- Velocity matching at the front: light-side velocity equals dense-side velocity. -/
 theorem out_velocity_match {z : Rat} (hz : z ≠ 0)
     (hz1 : z + 1 ≠ 0) (a d : Rat) : a - outLight z a d = (outDense z a d - d) / z := by
-  unfold outLight outDense reflectCoeff transmitCoeff
-    crossCoeff
+  have left := LeanPool.BounceInterface.matching_of_reflect_transmit 1 z (by grind) hz hz1
+  have right := LeanPool.BounceInterface.matching_of_reflect_transmit z 1 hz (by grind) (by grind)
+  have hl := left.flow
+  have hr := right.flow
+  rw [LeanPool.BounceInterface.reflect_swap_eq_neg 1 z] at hr
+  simp only [outLight, outDense, reflectCoeff_eq_sharp, crossCoeff_eq_sharp, transmitCoeff]
   grind
 
 /--
 **Main: interface matching is unique.** For positive impedance ratio, the outgoing pair
 produced by the step is the unique pair matching pressure and velocity across the front.
-The reflection law is therefore derived from the matching conditions of the specified
-dynamics, not assumed.
+This recovers the shared sharp matching law for the rational lattice update.
 -/
 theorem interface_matching_unique : ∀ {z : Rat} (_hz : 0 < z) (a d x y : Rat),
     a + outLight z a d = outDense z a d + d
@@ -56,8 +56,10 @@ theorem interface_matching_unique : ∀ {z : Rat} (_hz : 0 < z) (a d x y : Rat),
   refine ⟨out_pressure_match (by grind) a d,
     out_velocity_match (by grind) (by grind) a d, ?_⟩
   intro hp hv
-  unfold outLight outDense reflectCoeff transmitCoeff
-    crossCoeff
+  have hmPressure := out_pressure_match (z := z) (by grind) a d
+  have hmVelocity := out_velocity_match (z := z) (by grind) (by grind) a d
+  have hzNonzero : z ≠ 0 := by grind
+  have hzSum : z + 1 ≠ 0 := by grind
   constructor <;> grind
 
 /--
@@ -129,7 +131,8 @@ theorem matched_iff {z : Rat} (hz : 0 < z) : (reflectCoeff z = 0 ∧ transmitCoe
     exact h.mp hcon.1
   · intro hz1
     rw [hz1] at ht ⊢
-    unfold reflectCoeff transmitCoeff
+    unfold reflectCoeff LeanPool.BounceInterface.rFromZRatio transmitCoeff
+      LeanPool.BounceInterface.transmit
     constructor <;> grind
 
 /--
@@ -167,7 +170,7 @@ theorem rigid_limit {eps z : Rat} (heps : 0 < eps)
     1 - eps ≤ reflectCoeff z ∧ reflectCoeff z < 1 := by
   have hlt := reflect_lt_one hz
   have hdiff : 1 - reflectCoeff z = 2 / (z + 1) := by
-    unfold reflectCoeff
+    unfold reflectCoeff LeanPool.BounceInterface.rFromZRatio
     grind
   have hle : 2 / (z + 1) ≤ eps := by
     rw [div_le_iff_of_pos (by grind : (0 : Rat) < z + 1)]
@@ -189,7 +192,7 @@ theorem pressure_release_limit {eps z : Rat}
     (hsmall : z ≤ eps / 2) : -1 < reflectCoeff z ∧ reflectCoeff z ≤ -1 + eps := by
   have hgt := neg_one_lt_reflect hz
   have hdiff : reflectCoeff z + 1 = 2 * z / (z + 1) := by
-    unfold reflectCoeff
+    unfold reflectCoeff LeanPool.BounceInterface.rFromZRatio
     grind
   have hle : 2 * z / (z + 1) ≤ eps := by
     rw [div_le_iff_of_pos (by grind : (0 : Rat) < z + 1)]

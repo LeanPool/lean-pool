@@ -6,6 +6,8 @@ Authors: Joe Bolle, Kai
 
 module
 
+meta import LeanPoolLinters.Challenge
+
 public import LeanPool.ColdFrontEvolution.Attainment
 public import LeanPool.ColdFrontEvolution.Basic
 public import LeanPool.ColdFrontEvolution.Evolution
@@ -19,14 +21,16 @@ with its full quantified type. -/
 
 open LeanPool.ColdFrontEvolution
 
-theorem problem_interface_matching_unique : ∀ {z : Rat} (_hz : 0 < z) (a d x y : Rat),
+challenge_pair
+
+public theorem problem_interface_matching_unique : ∀ {z : Rat} (_hz : 0 < z) (a d x y : Rat),
     a + outLight z a d = outDense z a d + d
       ∧ a - outLight z a d = (outDense z a d - d) / z
       ∧ (a + x = y + d → a - x = (y - d) / z →
         x = outLight z a d ∧ y = outDense z a d) :=
   sorry
 
-theorem problem_evolve_outgoing : ∀ (p : FrontParams)
+public theorem problem_evolve_outgoing : ∀ (p : FrontParams)
     (s : FrontState), ∀ t : Nat,
     (∀ k : Nat, k < t →
       (evolve p s t).lightOut k
@@ -43,18 +47,18 @@ theorem problem_evolve_outgoing : ∀ (p : FrontParams)
         = s.denseOut (k - t)) :=
   sorry
 
-theorem problem_no_early_signal : ∀ (p : FrontParams) (n : Nat)
+public theorem problem_no_early_signal : ∀ (p : FrontParams) (n : Nat)
     (A : Rat) {t : Nat} (_ht : t ≤ n) (k : Nat), (evolve p (spikeState n A) t).lightOut k = 0
       ∧ (evolve p (spikeState n A) t).denseOut k
         = 0 :=
   sorry
 
-theorem problem_invEvolve_evolve : ∀ {p : FrontParams}
+public theorem problem_invEvolve_evolve : ∀ {p : FrontParams}
     (_hz : impedance p + 1 ≠ 0), ∀ (t : Nat)
     (s : FrontState), invEvolve p (evolve p s t) t = s :=
   sorry
 
-theorem problem_segmentEnergy_step : ∀ {p : FrontParams}
+public theorem problem_segmentEnergy_step : ∀ {p : FrontParams}
     (_hz : impedance p ≠ 0)
     (_hz1 : impedance p + 1 ≠ 0) (s : FrontState)
     (N : Nat), segmentEnergy p (step p s) (N + 1)
@@ -66,7 +70,7 @@ theorem problem_segmentEnergy_step : ∀ {p : FrontParams}
           / impedance p) :=
   sorry
 
-theorem problem_packet_reflection_attainment : ∀ (p : FrontParams) (n k : Nat) (A : Rat),
+public theorem problem_packet_reflection_attainment : ∀ (p : FrontParams) (n k : Nat) (A : Rat),
     (∀ i : Nat,
       (evolve p (spikeState n A) (n + 1 + k)).lightOut i
         = if i = k then reflectCoeff (impedance p) * A
@@ -83,7 +87,7 @@ theorem problem_packet_reflection_attainment : ∀ (p : FrontParams) (n k : Nat)
         = 0) :=
   sorry
 
-theorem problem_packet_energy_split : ∀ {p : FrontParams} (_hz : 0 < impedance p)
+public theorem problem_packet_energy_split : ∀ {p : FrontParams} (_hz : 0 < impedance p)
       (n k : Nat) (A : Rat),
     (evolve p (spikeState n A) (n + 1 + k)).lightOut k
         * (evolve p (spikeState n A)
@@ -107,7 +111,7 @@ theorem problem_packet_energy_split : ∀ {p : FrontParams} (_hz : 0 < impedance
         = A * A :=
   sorry
 
-theorem problem_steady_stream_attainment : ∀ {p : FrontParams} (_hz : 0 < impedance p)
+public theorem problem_steady_stream_attainment : ∀ {p : FrontParams} (_hz : 0 < impedance p)
       (A D : Rat) (t : Nat),
     evolve p (steadyState (impedance p) A D) t
         = steadyState (impedance p) A D
@@ -121,7 +125,7 @@ theorem problem_steady_stream_attainment : ∀ {p : FrontParams} (_hz : 0 < impe
             (steadyState (impedance p) A D) 0 :=
   sorry
 
-theorem problem_target_reflection_attainment : ∀ {z : Rat} (_hz : 0 < z) (A Y : Rat),
+public theorem problem_target_reflection_attainment : ∀ {z : Rat} (_hz : 0 < z) (A Y : Rat),
     ∃ D : Rat,
       D = ((z + 1) * Y - (z - 1) * A) / 2
       ∧ outLight z A D = Y
@@ -130,7 +134,7 @@ theorem problem_target_reflection_attainment : ∀ {z : Rat} (_hz : 0 < z) (A Y 
         (evolve p (steadyState z A D) t).lightOut 0 = Y :=
   sorry
 
-theorem problem_reflection_sign_attainment : ∀ {p : FrontParams} (_hz : 0 < impedance p)
+public theorem problem_reflection_sign_attainment : ∀ {p : FrontParams} (_hz : 0 < impedance p)
       (n k : Nat) {A : Rat} (_hA : 0 < A),
     (0 < (evolve p (spikeState n A)
           (n + 1 + k)).lightOut k
@@ -143,7 +147,7 @@ theorem problem_reflection_sign_attainment : ∀ {p : FrontParams} (_hz : 0 < im
       ↔ impedance p = 1) :=
   sorry
 
-theorem problem_a3667_evolved_window : ∀ {c q : Rat} (_h : A3667Box c q),
+public theorem problem_a3667_evolved_window : ∀ {c q : Rat} (_h : A3667Box c q),
     362 / 1000 < evolvedRatio c q
       ∧ evolvedRatio c q < 566 / 1000
       ∧ 0 < evolvedRatio c q
@@ -152,15 +156,17 @@ theorem problem_a3667_evolved_window : ∀ {c q : Rat} (_h : A3667Box c q),
         < 321 / 1000 :=
   sorry
 
-theorem problem_rxcj_evolved_sign_open : RXCJBox (137 / 100) (70 / 100)
-      ∧ RXCJBox (137 / 100) (100 / 137)
-      ∧ RXCJBox (137 / 100) (80 / 100)
+public theorem problem_rxcj_evolved_sign_open : RXCJBox (137 / 100) (70 / 100)
+      ∧ RXCJBox (137 / 100) (100 / 137) ∧ RXCJBox (137 / 100) (80 / 100)
       ∧ evolvedRatio (137 / 100) (70 / 100) < 0
       ∧ evolvedRatio (137 / 100) (100 / 137) = 0
-      ∧ 0 < evolvedRatio (137 / 100) (80 / 100) :=
+      ∧ 0 < evolvedRatio (137 / 100) (80 / 100)
+      ∧ IsRxcjTemperaturePair (70 / 100) (1911 / 1000) (39 / 10)
+      ∧ IsRxcjTemperaturePair (100 / 137) 2 (18769 / 5000)
+      ∧ IsRxcjTemperaturePair (80 / 100) (256 / 125) (16 / 5) :=
   sorry
 
-theorem problem_evolved_front_ordering : ∀ {cA qA cX qX : Rat} (_hA : A3667Box cA qA)
+public theorem problem_evolved_front_ordering : ∀ {cA qA cX qX : Rat} (_hA : A3667Box cA qA)
       (_hX : RXCJBox cX qX),
     evolvedRatio cX qX < evolvedRatio cA qA
       ∧ 260 / 1000
@@ -169,7 +175,7 @@ theorem problem_evolved_front_ordering : ∀ {cA qA cX qX : Rat} (_hA : A3667Box
         < 622 / 1000 :=
   sorry
 
-theorem problem_falsification_thresholds_sharp : ∀ {z eps : Rat} (_hz : 0 < z)
+public theorem problem_falsification_thresholds_sharp : ∀ {z eps : Rat} (_hz : 0 < z)
       (_h1 : -1 < eps) (_h2 : eps < 1),
     (reflectCoeff z ≤ eps
         ↔ z ≤ (1 + eps) / (1 - eps))
@@ -180,7 +186,7 @@ theorem problem_falsification_thresholds_sharp : ∀ {z eps : Rat} (_hz : 0 < z)
     ∧ reflectCoeff z * reflectCoeff z < 1 :=
   sorry
 
-theorem problem_capstone_cold_front_evolution : (∀ z : Rat, 0 < z → ∀ a d x y : Rat,
+public theorem problem_capstone_cold_front_evolution : (∀ z : Rat, 0 < z → ∀ a d x y : Rat,
       a + x = y + d → a - x = (y - d) / z →
       x = outLight z a d ∧ y = outDense z a d)
     ∧ (∀ (p : FrontParams) (n k : Nat) (A : Rat),

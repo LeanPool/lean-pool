@@ -1,6 +1,8 @@
-/- Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+/-
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai -/
+Authors: Joe Bolle, Kai
+-/
 
 module
 
@@ -344,7 +346,8 @@ recovers the incoming pair. This is the algebraic heart of reversibility.
 theorem out_involution {z : Rat} (hz : z + 1 ≠ 0)
     (a d : Rat) : outLight z (outLight z a d) (outDense z a d) = a
       ∧ outDense z (outLight z a d) (outDense z a d) = d := by
-  unfold outLight outDense reflectCoeff transmitCoeff
+  unfold outLight outDense reflectCoeff LeanPool.BounceInterface.rFromZRatio transmitCoeff
+    LeanPool.BounceInterface.transmit
     crossCoeff
   constructor <;> grind
 
@@ -546,7 +549,8 @@ makes the segment balance exact.
 theorem interface_energy {z : Rat} (hz : z ≠ 0)
     (hz1 : z + 1 ≠ 0) (a d : Rat) : outLight z a d * outLight z a d
         + (outDense z a d * outDense z a d) / z = a * a + (d * d) / z := by
-  unfold outLight outDense reflectCoeff transmitCoeff
+  unfold outLight outDense reflectCoeff LeanPool.BounceInterface.rFromZRatio transmitCoeff
+    LeanPool.BounceInterface.transmit
     crossCoeff
   grind
 

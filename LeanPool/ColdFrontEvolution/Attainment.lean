@@ -1,6 +1,8 @@
-/- Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+/-
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai -/
+Authors: Joe Bolle, Kai
+-/
 
 module
 
@@ -234,7 +236,7 @@ theorem target_reflection_attainment : ∀ {z : Rat} (_hz : 0 < z) (A Y : Rat), 
         (evolve p (steadyState z A D) t).lightOut 0 = Y := by
   intro z hz A Y
   refine ⟨((z + 1) * Y - (z - 1) * A) / 2, rfl, ?_, ?_⟩
-  · unfold outLight reflectCoeff crossCoeff
+  · unfold outLight reflectCoeff LeanPool.BounceInterface.rFromZRatio crossCoeff
     grind
   · intro p hp t
     have h := steady_stream_attainment
@@ -242,7 +244,7 @@ theorem target_reflection_attainment : ∀ {z : Rat} (_hz : 0 < z) (A Y : Rat), 
       (((z + 1) * Y - (z - 1) * A) / 2) t
     rw [hp] at h
     rw [h.1]
-    unfold steadyState outLight reflectCoeff crossCoeff
+    unfold steadyState outLight reflectCoeff LeanPool.BounceInterface.rFromZRatio crossCoeff
     grind
 
 /--

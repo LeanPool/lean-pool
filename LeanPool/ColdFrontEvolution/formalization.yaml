@@ -3,15 +3,21 @@
 version: "v0.4"
 
 project:
-  name: "Cold-front evolution: specified two-medium dynamics, packet reflection attainment, measured A3667 and RXCJ0352 boxes, sign decisiveness, and sharp falsification"
+  name: "Cold-front reflection on a rational lattice: packet attainment and observational witnesses"
   description: >-
-    Exact rational evolution and attainment theory for a specified cold-front
-    characteristic system: unique pressure-velocity interface matching, exact
-    evolved field formulas, finite propagation, reversibility, segment energy
-    balance, packet and steady-stream attainment, target attainment, sign of
-    the attained reflection, and the measured A3667 and RXCJ0352.9+1941
-    rounded-box windows, sign decisiveness and openness, ordering, and sharp
-    falsification thresholds.
+    A rational two-medium lattice model with one-site shifts on both sides and sharp matching
+    from BounceInterface. Density contrast c and declared factor q give the impedance ratio z =
+    c*q. Under acoustic impedance Z = ρv, q is the dense-to-light wave-speed ratio. The
+    temperature-based model assumes its square is the temperature ratio. Equal lattice steps
+    specify the discrete coordinates. The model gives exact packet propagation and energy
+    balance and an explicit dense-side steady input for any desired outgoing light-side
+    amplitude. Rounded A3667 box points have positive reflected ratio in (362/1000, 566/1000).
+    At the centre contrast 137/100, three RXCJ0352.9+1941 input temperature pairs strictly
+    inside the published intervals realize negative, zero, and positive reflected packets. The
+    A3667 reflected ratio exceeds the RXCJ0352 ratio across the two rounded boxes. The
+    observational error model uses independent hard intervals, and the rounded boxes contain
+    rational points satisfying the observational constraints. Whether the discrete update
+    describes a physical cold front remains open.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -19,7 +25,7 @@ project:
 sources:
   - title: "Cold-front evolution (original formalization)"
     authors: ["Joe Bolle", "Kai"]
-    id: "https://github.com/malahydeal/lean-pool/tree/malahydeal/cold-front-evolution"
+    id: "https://github.com/malahydeal/lean-pool/tree/42681c437098c5e6e80459059515fe42d8863606/LeanPool/ColdFrontEvolution"
     type: "original-proof"
     relationship: "other"
     license: "Apache-2.0"
@@ -27,16 +33,14 @@ sources:
       Original Lean code by Joe Bolle and Kai, submitted with Joe Bolle's
       permission under Apache-2.0. Joe directed the research and model
       choice; Kai produced the Lean formalization.
-  - title: "Main paper (background)"
+  - title: "The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular Black Holes, and the Dark Sector"
     authors: ["Joe Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
     type: "paper"
     relationship: "background"
-    license: "CC BY 4.0"
+    license: "CC-BY-4.0"
     note: >-
-      Distinct CC BY 4.0 background record. It is not the Apache-2.0 code
-      license, and the evolution/attainment layer here is original to this
-      formalization.
+      Candidate-model background distinct from the Apache-2.0 Lean source.
   - title: "A moving cold front in the intergalactic medium of A3667"
     authors: ["A. Vikhlinin", "M. Markevitch", "S. S. Murray"]
     id: "arXiv:astro-ph/0008496"
@@ -46,7 +50,7 @@ sources:
       Observational input: density jump 3.9 ± 0.8, temperature drop factor
       1.9 ± 0.2 (ApJ 551, 160). Printed values are treated as exact decimals
       in independent symmetric hard intervals.
-  - title: "Cool-core, X-ray cavities and cold front revealed in RXCJ0352.9+1941"
+  - title: "Cool-core, X-ray cavities and cold front revealed in RXCJ0352.9+1941 cluster by Chandra and GMRT observations"
     authors: ["S. S. Sonkamble", "S. K. Kadam", "Surajit Paul", "M. B. Pandge", "P. K. Pawar", "M. K. Patil"]
     id: "arXiv:2404.19549"
     type: "paper"
@@ -58,7 +62,7 @@ sources:
       hard intervals.
   - title: "C19Core"
     authors: ["Greg D. Partin"]
-    id: "https://github.com/gpartin/C19Core"
+    id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
     type: "formalization"
     relationship: "background"
     license: "MIT"
@@ -68,32 +72,27 @@ sources:
       or copied and no C19 result is used.
 
 related_formalizations:
-  - id: "https://github.com/gpartin/C19Core"
+  - id: "https://github.com/LeanPool/lean-pool/blob/c7c8fb16c75352f1e794ea79fe755d3d71b3ef0c/LeanPool/BounceInterface/MeasuredColdFront.lean"
+    relationship: "builds-on"
+    note: "Uses BounceInterface's sharp matching, energy, and interval propagation laws."
+  - id: "https://github.com/LeanPool/lean-pool/pull/1620"
     relationship: "other"
-    note: "MIT-licensed C19Core by Greg D. Partin; background credit only."
+    note: "Related shared two-medium packet dynamics. This contribution specializes to cold-front inputs."
+  - id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
+    relationship: "other"
+    note: "Greg D. Partin's MIT-licensed C19Core supplies lattice background."
 
 classification:
   msc2020: ["81Q05", "35P25"]
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate model
-    only; bounce predicted, not measured. Contrast, temperature factor,
-    equal wave speeds, and the characteristic step are declared inputs, not
-    derived constants; whether a physical cold front realizes this evolution
-    remains open. Published errors enter as independent symmetric hard
-    intervals around exact printed decimals, with differing confidence
-    levels stated and no posterior, covariance, or confidence conversion.
-    Temperature-factor endpoints are rounded outward, so closed rational
-    boxes are supersets of the observational squared-ratio sets; exact
-    corner attainment is claimed only for the rounded boxes, while bounds,
-    sign, and ordering over them cover the observational subsets. Overlap:
-    BounceInterface is the interface law with stacks and boxes;
-    ColdFrontMeasured is measurement theory without state evolution;
-    CoupledWaveReflection is generic two-medium evolution without
-    contrast-temperature factorization or measured boxes. This project is
-    the cold-front evolution and attained-packet measured layer and
-    re-proves none of their mains.
+    The candidate model shifts by one site per step on each side in its discrete
+    coordinates. Its acoustic interpretation uses the declared ratio z = c*q with
+    q the speed ratio and q^2 specified by the input temperature ratio. Physical
+    applicability remains open. The rounded rational boxes contain rational
+    observational points under independent hard intervals. The three RXCJ0352
+    witnesses satisfy the original published temperature intervals strictly.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -179,7 +178,7 @@ automation:
 fidelity:
   divergences: >-
     All physical inputs are declared model assumptions. The characteristic
-    evolution at equal wave speeds, pressure and velocity matching, and
+    evolution at equal steps in the discrete coordinates, pressure and velocity matching, and
     impedance ratio z = c*q are the specified model; derivation from C19
     dynamics or from plasma physics is not claimed. Cold-front intervals use
     published errors from Vikhlinin et al. 2001 (arXiv:astro-ph/0008496) and

@@ -1,31 +1,21 @@
 slug: cold-front-evolution
 
-title: "Cold-front evolution: specified two-medium dynamics, packet reflection attainment, measured A3667 and RXCJ0352 boxes, sign decisiveness, and sharp falsification"
+title: "Cold-front reflection on a rational lattice: packet attainment and observational witnesses"
 
 summary: >-
-  Exact rational formalization of a specified cold-front evolution: light and dense sides carry
-  incoming and outgoing characteristic amplitude fields over Rat, impedance ratio z = c*q from
-  density contrast c and temperature factor q, one step shifts bulk amplitudes one site in their
-  direction of travel and produces outgoing interface amplitudes proved to be the unique pair
-  matching pressure and velocity. The subject is evolution and attainment: exact field formulas
-  for every evolved state, no outgoing signal before arrival, reversibility, exact segment energy
-  balance with the interface contributing nothing, a packet attaining exactly the reflected spike
-  R*A and transmitted spike T*A with exact energy split, a steady stream fixed by the evolution,
-  any prescribed reflection target attained by an explicit dense-side stream, and sign of the
-  attained reflection decided by z against 1. Measured layer on published-error rounded boxes:
-  A3667 (Vikhlinin et al. 2001, arXiv:astro-ph/0008496) evolves sign-decisive positive with ratio
-  in (362/1000, 566/1000); RXCJ0352.9+1941 (Sonkamble et al. 2024, arXiv:2404.19549, spectral
-  errors 90 percent confidence) sign is not determined, with explicit evolved negative, zero, and
-  positive witnesses at centre contrast 137/100; every A3667 box point reflects above every
-  RXCJ0352 box point; falsification thresholds are sharp iff statements. Printed centres and
-  errors are exact decimals in independent symmetric hard intervals with outward-rounded
-  temperature-factor brackets, so boxes are supersets of the observational squared-ratio sets:
-  bounds and sign cover the observational subsets, corner attainment is exact for the rounded box
-  only, and no covariance, posterior, or confidence conversion is claimed. Background main paper
-  Zenodo DOI 10.5281/zenodo.24525538 is CC BY 4.0, distinct from this Apache-2.0 Lean source by
-  Joe Bolle and Kai; Greg D. Partin's C19/c19-core is MIT-licensed, credited distinctly as
-  background only, not a coauthor, and no C19 result is used. Candidate model only; bounce
-  predicted, not measured.
+  A rational two-medium lattice model with one-site shifts on both sides and sharp matching
+  from BounceInterface. Density contrast c and declared factor q give the impedance ratio z =
+  c*q. Under acoustic impedance Z = ρv, q is the dense-to-light wave-speed ratio. The
+  temperature-based model assumes its square is the temperature ratio. Equal lattice steps
+  specify the discrete coordinates. The model gives exact packet propagation and energy balance
+  and an explicit dense-side steady input for any desired outgoing light-side amplitude.
+  Rounded A3667 box points have positive reflected ratio in (362/1000, 566/1000). At the centre
+  contrast 137/100, three RXCJ0352.9+1941 input temperature pairs strictly inside the published
+  intervals realize negative, zero, and positive reflected packets. The A3667 reflected ratio
+  exceeds the RXCJ0352 ratio across the two rounded boxes. The observational error model uses
+  independent hard intervals, and the rounded boxes contain rational points satisfying the
+  observational constraints. Whether the discrete update describes a physical cold front
+  remains open.
 
 branch: mathematical physics
 
@@ -40,10 +30,9 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  doi: 10.5281/zenodo.24525538
-  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/cold-front-evolution
+  url: https://github.com/malahydeal/lean-pool/tree/42681c437098c5e6e80459059515fe42d8863606/LeanPool/ColdFrontEvolution
   github_repo: malahydeal/lean-pool
-  deposit_license: CC BY 4.0
+  commit: 42681c437098c5e6e80459059515fe42d8863606
 
 license: Apache-2.0
 
@@ -52,15 +41,12 @@ status: verified
 provenance: AI
 
 provenance_evidence: >-
-  Joe Bolle directed the research, selected the declared model and observational inputs, and is
-  responsible for the submission. Kai, an AI system, produced the Lean formalization and LeanPool
-  port; no substantial human-written Lean proof is claimed, so provenance is AI rather than mix.
-  The Lean code is original work by Joe Bolle and Kai, submitted with Joe Bolle's permission under
-  Apache-2.0. The background main paper, Zenodo DOI 10.5281/zenodo.24525538, is CC BY 4.0, a
-  distinct record and not the code license. Greg D. Partin's C19/c19-core is MIT-licensed and
-  credited as background only; Partin is not a coauthor, no C19 code is imported or copied, and no
-  C19 result is used. Observational inputs are credited to Vikhlinin et al. 2001
-  (arXiv:astro-ph/0008496) and Sonkamble et al. 2024 (arXiv:2404.19549).
+  Joe Bolle directed the research, selected the declared model and observational inputs,
+  and submitted the original Apache-2.0 Lean source. Kai produced the Lean formalization.
+  BounceInterface supplies the shared sharp matching formulas, flux identities, and
+  interval propagation. Greg D. Partin's MIT-licensed C19Core and Joseph Bolle's CC BY
+  4.0 Zenodo paper supply background. Observational inputs are credited to Vikhlinin et al.
+  (arXiv:astro-ph/0008496) and Sonkamble et al. (arXiv:2404.19549).
 
 main_declarations:
   - LeanPool.ColdFrontEvolution.interface_matching_unique
@@ -83,7 +69,8 @@ main_results:
 
   - declaration: LeanPool.ColdFrontEvolution.interface_matching_unique
     informal: >-
-      The outgoing pair produced by the step is the unique pair matching pressure and velocity across the front at positive impedance ratio: the reflection law is derived from the matching conditions of the specified dynamics, not assumed.
+      The shared sharp-interface coefficients give the unique pressure and velocity matching
+      pair at positive impedance ratio for the specified rational lattice update.
 
   - declaration: LeanPool.ColdFrontEvolution.evolve_outgoing
     informal: >-
@@ -123,11 +110,15 @@ main_results:
 
   - declaration: LeanPool.ColdFrontEvolution.a3667_evolved_window
     informal: >-
-      For every point of the A3667 rounded box (Vikhlinin et al. 2001, arXiv:astro-ph/0008496), the attained reflected ratio lies in (362/1000, 566/1000), sign decisive positive, reflected energy fraction in (131/1000, 321/1000). Bounds cover the observational subset inside the outward-rounded superset box.
+      For every point of the A3667 rounded rational box, the attained reflected ratio lies in
+      (362/1000, 566/1000) and its reflected energy fraction in (131/1000, 321/1000).
 
   - declaration: LeanPool.ColdFrontEvolution.rxcj_evolved_sign_open
     informal: >-
-      RXCJ0352.9+1941 sign is not determined (Sonkamble et al. 2024, arXiv:2404.19549): at centre contrast 137/100, temperature factors 70/100, 100/137, and 80/100 inside the box evolve to negative, zero, and positive reflected packets.
+      At contrast 137/100, factors 70/100, 100/137, and 80/100 yield negative, zero, and
+      positive evolved reflection. Their squares equal the exact inside/outside temperature
+      ratios for (1911/1000, 39/10), (2, 18769/5000), and (256/125, 16/5) keV. All six
+      temperatures are strictly inside their respective published RXCJ0352 error intervals.
 
   - declaration: LeanPool.ColdFrontEvolution.evolved_front_ordering
     informal: >-
@@ -141,15 +132,6 @@ main_results:
     informal: >-
       Capstone: unique interface matching, exact packet attainment, no early signal, A3667 sign-decisive window, RXCJ0352 sign open with evolved witnesses, and front ordering on the whole boxes. Candidate model only; bounce predicted, not measured.
 
-# Overlap note: BounceInterface proves a sharp-interface reflection law with
-# stacks and cold-front boxes; ColdFrontMeasured proves measurement theory for
-# that law with no state evolution; CoupledWaveReflection proves generic
-# two-medium characteristic evolution at declared impedances with no
-# contrast-temperature factorization and no measured boxes. This project
-# re-proves none of their mains. Its object is the cold-front evolution
-# itself: contrast-temperature parameterization, packet and steady
-# attainment, and sign and falsification of attained reflected packets over
-# the two measured boxes, with kill criteria stated on evolved states.
 tags:
   - mathematical-physics
   - scattering

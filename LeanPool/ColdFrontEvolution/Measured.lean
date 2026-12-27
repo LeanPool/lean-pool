@@ -1,10 +1,13 @@
-/- Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+/-
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai -/
+Authors: Joe Bolle, Kai
+-/
 
 module
 
 public import LeanPool.ColdFrontEvolution.Attainment
+public import LeanPool.BounceInterface.MeasuredColdFront
 
 /-!
 # Cold-front evolution: measured boxes, sign, falsification
@@ -18,9 +21,8 @@ positive. For RXCJ0352.9+1941 the sign is not determined: three explicit box poi
 evolve to negative, zero, and positive reflected packets. Every A3667 box point reflects
 more than every RXCJ0352 box point. Falsification thresholds for the evolved ratio are
 sharp if-and-only-if statements. Boxes are outward-rounded supersets of the
-observational sets (see Basic): bounds and sign over the boxes cover the observational
-subsets; corner attainment is exact for the rounded box only, not claimed
-observationally.
+rational points satisfying the observational constraints. Corner attainment
+concerns the rounded boxes.
 -/
 
 namespace LeanPool.ColdFrontEvolution
@@ -54,14 +56,9 @@ theorem box_reflect_bounds {clo chi qlo qhi c q : Rat}
     (hclo : 0 < clo) (hqlo : 0 < qlo)
     (h : InBox clo chi qlo qhi c q) : reflectCoeff (clo * qlo) ≤ reflectCoeff (c * q)
       ∧ reflectCoeff (c * q) ≤ reflectCoeff (chi * qhi) := by
-  have hb := box_impedance_bounds
-    (show (0 : Rat) ≤ clo by grind)
-    (show (0 : Rat) ≤ qlo by grind) h
-  constructor
-  · exact reflect_mono (Rat.mul_pos hclo hqlo) hb.1
-  · exact reflect_mono
-      (Rat.mul_pos (by obtain ⟨h1, -, -, -⟩ := h; grind)
-        (by obtain ⟨-, -, h3, -⟩ := h; grind)) hb.2
+  obtain ⟨hc1, hc2, hq1, hq2⟩ := h
+  have bounds := LeanPool.BounceInterface.coldfront_interval hclo hqlo hc1 hc2 hq1 hq2
+  exact ⟨bounds.2.2.1, bounds.2.2.2⟩
 
 /--
 **Main: A3667 evolved reflection window.** For every point of the A3667 rounded box, the
@@ -80,9 +77,9 @@ theorem a3667_evolved_window : ∀ {c q : Rat} (_h : A3667Box c q),
     (qlo := 69 / 100) (qhi := 767 / 1000)
     (by grind) (by grind) h
   have hlo : (362 / 1000 : Rat) < reflectCoeff (31 / 10 * (69 / 100)) := by
-    unfold reflectCoeff; grind
+    unfold reflectCoeff LeanPool.BounceInterface.rFromZRatio; grind
   have hhi : reflectCoeff (47 / 10 * (767 / 1000)) < 566 / 1000 := by
-    unfold reflectCoeff; grind
+    unfold reflectCoeff LeanPool.BounceInterface.rFromZRatio; grind
   have hpos : 0 < reflectCoeff (c * q) := by grind
   refine ⟨by grind, by grind, hpos, ?_, ?_⟩
   · have h1 := mul_lt_mul_of_nonneg_of_pos
@@ -123,9 +120,9 @@ theorem rxcj_evolved_window {c q : Rat}
     (qlo := 678 / 1000) (qhi := 864 / 1000)
     (by grind) (by grind) h
   have hlo : (-56 / 1000 : Rat) < reflectCoeff (132 / 100 * (678 / 1000)) := by
-    unfold reflectCoeff; grind
+    unfold reflectCoeff LeanPool.BounceInterface.rFromZRatio; grind
   have hhi : reflectCoeff (142 / 100 * (864 / 1000)) < 102 / 1000 := by
-    unfold reflectCoeff; grind
+    unfold reflectCoeff LeanPool.BounceInterface.rFromZRatio; grind
   refine ⟨by grind, by grind, ?_⟩
   by_cases hsign : 0 ≤ reflectCoeff (c * q)
   · have h1 : reflectCoeff (c * q) * reflectCoeff (c * q)
@@ -157,21 +154,30 @@ theorem rxcj_evolved_window {c q : Rat}
       grind
     grind
 
-/--
-**Main: RXCJ0352 evolved sign is not determined.** At the single centre contrast
-`137/100`, three explicit temperature factors inside the box evolve to reflected packets
-of negative, zero, and positive amplitude. The witnesses are strict interior points
-whose squares lie inside the published squared interval, so this is not an artifact of
-the outward rounding.
--/
+/-- The RXCJ0352 input temperatures are strictly inside the published hard
+intervals, and their ratio gives the declared squared factor. -/
+def IsRxcjTemperaturePair (q inside outside : Rat) : Prop :=
+  182 / 100 < inside ∧ inside < 220 / 100 ∧ 295 / 100 < outside ∧ outside < 395 / 100
+    ∧ q ^ 2 = inside / outside
+
+/-- At the single centre contrast `137/100`, three temperature factors in the
+rounded box give negative, zero, and positive evolved reflection. Each factor
+is realized by an explicit pair of input temperatures inside the published
+intervals. -/
 theorem rxcj_evolved_sign_open : RXCJBox (137 / 100) (70 / 100)
       ∧ RXCJBox (137 / 100) (100 / 137) ∧ RXCJBox (137 / 100) (80 / 100)
       ∧ evolvedRatio (137 / 100) (70 / 100) < 0
       ∧ evolvedRatio (137 / 100) (100 / 137) = 0
-      ∧ 0 < evolvedRatio (137 / 100) (80 / 100) := by
+      ∧ 0 < evolvedRatio (137 / 100) (80 / 100)
+      ∧ IsRxcjTemperaturePair (70 / 100) (1911 / 1000) (39 / 10)
+      ∧ IsRxcjTemperaturePair (100 / 137) 2 (18769 / 5000)
+      ∧ IsRxcjTemperaturePair (80 / 100) (256 / 125) (16 / 5) := by
   refine ⟨⟨by grind, by grind, by grind, by grind⟩,
     ⟨by grind, by grind, by grind, by grind⟩, ⟨by grind, by grind, by grind, by grind⟩,
-    ?_, ?_, ?_⟩ <;> rw [evolvedRatio_eq] <;> unfold reflectCoeff <;> grind
+    ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first
+    | unfold IsRxcjTemperaturePair; grind
+    | rw [evolvedRatio_eq]; unfold reflectCoeff LeanPool.BounceInterface.rFromZRatio; grind
 
 /--
 Sign decisiveness over a box, exactly: every point of a positive box evolves to a
@@ -233,8 +239,8 @@ theorem rounded_corner_attainment : A3667Box (31 / 10) (69 / 100)
 
 Kill criteria are stated on evolved states. Thresholds are sharp: each is an if-and-
 only-if, so there is no slack to retune. A measured violation kills a stated model
-assumption (characteristic evolution at equal wave speeds, pressure and velocity
-matching, box inputs), not a fitted parameter, because there is no fitted parameter to
+assumption (the one-site characteristic update, pressure and velocity matching,
+or the box inputs), not a fitted parameter, because there is no fitted parameter to
 adjust.
 -/
 
@@ -347,7 +353,7 @@ theorem capstone_cold_front_evolution : (∀ z : Rat, 0 < z → ∀ a d x y : Ra
     have hw := a3667_evolved_window h
     exact ⟨hw.1, hw.2.1, hw.2.2.1⟩
   · have h := rxcj_evolved_sign_open
-    exact ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
+    exact ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1⟩
   · intro cA qA cX qX hA hX
     exact (evolved_front_ordering hA hX).1
 
