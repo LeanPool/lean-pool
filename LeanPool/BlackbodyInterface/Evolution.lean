@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.BlackbodyInterface.Basic
+import Mathlib.Algebra.Order.Field.Rat
 
 /-! # Blackbody interface: temperature ramp
 
@@ -52,29 +53,11 @@ theorem ramp_strict_mono {T0 h : Rat} (hh : 0 < h)
     (n : Nat) : ramp T0 h n < ramp T0 h (n + 1) := by
   rw [ramp_succ]; grind
 
-theorem nat_cast_le {m n : Nat} (hmn : m ≤ n) :
-    (m : Rat) ≤ n := by
-  by_cases he : m = n
-  · rw [he]; grind
-  · have hlt : m < n := by omega
-    induction n with
-    | zero => omega
-    | succ k ih =>
-      by_cases hk : m = k
-      · rw [hk]
-        have hc : (((k + 1 : Nat)) : Rat)
-            = (k : Rat) + 1 := by simp
-        rw [hc]; grind
-      · have h2 := ih (by omega)
-        have hc : (((k + 1 : Nat)) : Rat)
-            = (k : Rat) + 1 := by simp
-        rw [hc]; grind
-
 theorem ramp_mono_step {T0 h : Rat} (hh : 0 < h)
     {m n : Nat} (hmn : m ≤ n) :
     ramp T0 h m ≤ ramp T0 h n := by
   unfold ramp
-  have h1 : (m : Rat) ≤ n := nat_cast_le hmn
+  have h1 : (m : Rat) ≤ n := Rat.natCast_le_natCast.mpr hmn
   have h2 : (m : Rat) * h ≤ n * h :=
     Rat.mul_le_mul_of_nonneg_right h1 (by grind)
   grind
@@ -84,7 +67,7 @@ theorem ramp_crosses {T0 h Y : Rat} (hh : 0 < h) :
   obtain ⟨n, hn⟩ := exists_nat_gt ((Y - T0) / h)
   refine ⟨n, ?_⟩
   unfold ramp
-  rw [div_lt_iff_of_pos hh] at hn
+  rw [Rat.div_lt_iff hh] at hn
   grind
 
 theorem ramp_stays_past {T0 h Y : Rat} (hh : 0 < h)
@@ -98,7 +81,7 @@ theorem ramp_pos {T0 h : Rat} (hT0 : 0 < T0)
     (hh : 0 ≤ h) (n : Nat) : 0 < ramp T0 h n := by
   unfold ramp
   have h1 : (0:Rat) ≤ n * h :=
-    Rat.mul_nonneg (nat_cast_nonneg n) hh
+    Rat.mul_nonneg (Rat.natCast_nonneg (a := n)) hh
   grind
 
 theorem effTemp_ramp {T0 h H sigma : Rat} (n : Nat) :
@@ -141,78 +124,27 @@ theorem effTemp_eventually_gt {T0 h H sigma Y : Rat}
     (Y := Y / soften H sigma)
   refine ⟨n, ?_⟩
   unfold effTemp
-  rw [div_lt_iff_of_pos (soften_pos hH hs)] at hn
+  rw [Rat.div_lt_iff (soften_pos hH hs)] at hn
   grind
-
-theorem effTemp_ramp_mono_le {T0 h H sigma : Rat}
-    (hh : 0 < h) (hH : 0 < H) (hs : 0 ≤ sigma)
-    {m n : Nat} (hmn : m ≤ n) :
-    effTemp (ramp T0 h m) H sigma
-      ≤ effTemp (ramp T0 h n) H sigma := by
-  unfold effTemp
-  have h1 := ramp_mono_step (T0 := T0) hh hmn
-  have h2 := Rat.mul_le_mul_of_nonneg_right h1
-    (by have := soften_pos hH hs; grind :
-      (0:Rat) ≤ soften H sigma)
-  exact h2
 
 theorem flux_eventually_gt {a T0 h H sigma Y : Rat}
     (ha : 0 < a) (hh : 0 < h) (hH : 0 < H)
     (hs : 0 ≤ sigma) :
     ∃ n : Nat, Y < flux a (ramp T0 h n) H sigma := by
-  obtain ⟨n1, hn1⟩ := effTemp_eventually_gt (T0 := T0) hh hH hs
-    (Y := 1)
-  obtain ⟨n2, hn2⟩ := effTemp_eventually_gt (T0 := T0) hh hH hs
-    (Y := Y / a + 1)
-  refine ⟨max n1 n2, ?_⟩
-  have hgt1 : 1 < effTemp (ramp T0 h (max n1 n2))
-      H sigma := by
-    have hle := effTemp_ramp_mono_le (T0 := T0) hh hH hs
-      (show n1 ≤ max n1 n2 by omega)
-    grind
-  have hgt2 : Y / a + 1
-      < effTemp (ramp T0 h (max n1 n2)) H sigma := by
-    have hle := effTemp_ramp_mono_le (T0 := T0) hh hH hs
-      (show n2 ≤ max n1 n2 by omega)
-    grind
-  have hq := quartic_gt_self hgt1
-  unfold flux
-  have h2 : a * (Y / a + 1)
-      < a * quartic (effTemp (ramp T0 h (max n1 n2))
-          H sigma) := by
-    have h3 : Y / a + 1
-        < quartic (effTemp (ramp T0 h (max n1 n2))
-            H sigma) := by
-      grind
-    exact Rat.mul_lt_mul_of_pos_left h3 ha
-  have heq : a * (Y / a + 1) = Y + a := by
-    have hne : a ≠ 0 := by grind
-    grind
-  grind
+  obtain ⟨n, hn⟩ := effTemp_eventually_gt (T0 := T0) hh hH hs (Y := max 1 (Y / a))
+  have hunit := (le_max_left 1 (Y / a)).trans_lt hn
+  have htarget := (le_max_right 1 (Y / a)).trans_lt hn
+  have hflux := (Rat.div_lt_iff ha).mp (htarget.trans (quartic_gt_self hunit))
+  exact ⟨n, by simpa only [flux_def, Rat.mul_comm] using hflux⟩
 
 theorem peak_eventually_lt {b T0 h H sigma Y : Rat}
     (hb : 0 < b) (hh : 0 < h) (hH : 0 < H)
     (hs : 0 ≤ sigma) (hY : 0 < Y) :
     ∃ n : Nat, peak b (ramp T0 h n) H sigma < Y := by
-  obtain ⟨n, hn⟩ := effTemp_eventually_gt (T0 := T0) hh hH hs
-    (Y := b / Y)
-  refine ⟨n, ?_⟩
-  have heff : 0 < effTemp (ramp T0 h n) H sigma := by
-    have hpos : 0 < b / Y :=
-      div_pos_of_pos_of_pos hb hY
-    grind
-  have hT : 0 < ramp T0 h n := by
-    unfold effTemp at heff
-    by_cases hc : 0 < ramp T0 h n
-    · exact hc
-    · have hle : ramp T0 h n ≤ 0 := by grind
-      have h1 := soften_pos hH hs
-      have h3 : ramp T0 h n * soften H sigma ≤ 0 := by
-        have h4 := Rat.mul_le_mul_of_nonneg_right hle
-          (by grind : (0:Rat) ≤ soften H sigma)
-        grind
-      exact absurd heff (by grind)
-  exact (peak_lt_iff hb hT hH hs hY).mpr hn
+  obtain ⟨n, hn⟩ := effTemp_eventually_gt (T0 := T0) hh hH hs (Y := b / Y)
+  have heff := lt_trans (div_pos_of_pos_of_pos hb hY) hn
+  have hmul := (Rat.div_lt_iff hY).mp hn
+  exact ⟨n, (Rat.div_lt_iff heff).mpr (by rwa [Rat.mul_comm] at hmul)⟩
 
 theorem effTempSum_zero (T0 h H sigma : Rat) :
     effTempSum T0 h H sigma 0 = 0 := rfl
@@ -334,3 +266,7 @@ theorem deviation_accumulation
     invariantSum_closed hT0 hh hH hs n,
     fluxSum_nonneg ha hT0 hh hH hs n,
     fluxSum_mono ha hT0 hh hH hs n⟩
+
+end
+
+end LeanPool.BlackbodyInterface

@@ -101,20 +101,11 @@ theorem soften_large_width_bound {H sigma eps : Rat}
     (h : H / eps < sigma) :
     soften H sigma < eps := by
   unfold soften
-  rw [div_lt_iff_of_pos (by grind : (0:Rat) < H + sigma)]
-  rw [div_lt_iff_of_pos heps] at h
+  rw [Rat.div_lt_iff (by grind : (0:Rat) < H + sigma)]
+  rw [Rat.div_lt_iff heps] at h
   have h1 : (0:Rat) < eps * H := Rat.mul_pos heps hH
   have h2 : eps * sigma = sigma * eps := by grind
   grind
-
-theorem flux_half_width {a T H : Rat} (hH : 0 < H) :
-    flux a T H H = sharpFlux a T / 16 :=
-  flux_half hH
-
-theorem peak_half_width {b T H : Rat} (hT : 0 < T)
-    (hH : 0 < H) :
-    peak b T H H = 2 * sharpPeak b T :=
-  peak_half hT hH
 
 /-! ## Mains: Regimes -/
 
@@ -133,8 +124,8 @@ theorem temp_regimes {a b T H sigma : Rat}
     flux_zero_width hH,
     peak_zero_width hT hH,
     effTemp_half hH,
-    flux_half_width hH,
-    peak_half_width hT hH,
+    flux_half hH,
+    peak_half hT hH,
     effTemp_zero_temp H sigma,
     flux_zero_temp a H sigma⟩
 

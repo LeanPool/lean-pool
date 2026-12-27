@@ -93,8 +93,8 @@ public theorem readout_ordering_challenge :
   readout_ordering
 
 public theorem width_identification_challenge :
-    ∀ {a b T H sigma : Rat}
-      (_ha : 0 < a) (_hb : 0 < b) (_hT : 0 < T)
+    ∀ {b T H sigma : Rat}
+      (_hb : 0 < b) (_hT : 0 < T)
       (_hH : 0 < H) (_hs : 0 ≤ sigma),
     recoveredWidth T H (effTemp T H sigma) = sigma
       ∧ recoveredWidthFromPeak T H b
@@ -108,7 +108,7 @@ public theorem width_identification_challenge :
 
 public theorem readout_threshold_challenge :
     ∀ {a b T H sigma e lam : Rat}
-      (_ha : 0 < a) (_hb : 0 < b) (_hT : 0 < T)
+      (_ha : 0 < a) (_hT : 0 < T)
       (_hH : 0 < H) (_hs : 0 ≤ sigma) (_he : 0 < e)
       (_hlam : 0 < lam),
     (flux a T H sigma < a * quartic e
@@ -128,7 +128,7 @@ public theorem interval_readout_bounds_challenge :
       (_hT : 0 < T) (_hH : 0 < H) (_hs : 0 ≤ sigma)
       (_hlo : 0 < lo) (_h1 : lo ≤ effTemp T H sigma)
       (_h2 : effTemp T H sigma ≤ hi)
-      (_hloT : lo ≤ T) (_hhiT : hi ≤ T),
+      (_hhiT : hi ≤ T),
     recoveredWidth T H hi ≤ sigma
       ∧ sigma ≤ recoveredWidth T H lo
       ∧ recoveredWidth T H lo - recoveredWidth T H hi
@@ -327,14 +327,14 @@ public theorem capstone_blackbody_interface_challenge :
 
 public theorem calibrated_joint_readout_iff_challenge :
     ∀ {a b T H f lam : Rat}
-      (_ha : 0 < a) (_hb : 0 < b) (_hT : 0 < T) (_hH : 0 < H),
+      (_hb : 0 < b) (_hT : 0 < T) (_hH : 0 < H),
     (∃! sigma : Rat, 0 ≤ sigma ∧ flux a T H sigma = f ∧ peak b T H sigma = lam) ↔
       sharpPeak b T ≤ lam ∧ f * quartic lam = a * quartic b :=
   calibrated_joint_readout_iff
 
 public theorem calibrated_joint_windows_iff_challenge :
     ∀ {a b T H flo fhi plo phi : Rat}
-      (_ha : 0 < a) (_hb : 0 < b) (_hT : 0 < T) (_hH : 0 < H),
+      (_hb : 0 < b) (_hT : 0 < T) (_hH : 0 < H),
     (∃ sigma : Rat, 0 ≤ sigma ∧ flo ≤ flux a T H sigma ∧ flux a T H sigma ≤ fhi ∧
       plo ≤ peak b T H sigma ∧ peak b T H sigma ≤ phi) ↔
     ∃ lam : Rat, max plo (sharpPeak b T) ≤ lam ∧ lam ≤ phi ∧
@@ -362,7 +362,7 @@ public theorem calibrated_common_width_feasible_iff_challenge :
 
 public theorem calibrated_ramp_parameters_challenge :
     ∀ {b T0 h H sigma lam0 lam1 : Rat}
-      (_hb : 0 < b) (_hT0 : 0 < T0) (_hh : 0 < h) (_hH : 0 < H) (_hs : 0 ≤ sigma)
+      (_hT0 : 0 < T0) (_hh : 0 < h) (_hH : 0 < H) (_hs : 0 ≤ sigma)
       (_hl0 : 0 < lam0) (_hl1 : 0 < lam1)
       (_hpeak0 : peak b (ramp T0 h 0) H sigma = lam0)
       (_hpeak1 : peak b (ramp T0 h 1) H sigma = lam1),
@@ -379,3 +379,24 @@ public theorem calibrated_ramp_feasible_iff_challenge :
       peak b (ramp state.1 h 1) H state.2 = lam1) ↔
     0 < rampRecoveredShare b h lam0 lam1 ∧ rampRecoveredShare b h lam0 lam1 ≤ 1 :=
   calibrated_ramp_feasible_iff
+
+public theorem calibrated_ramp_effective_window_challenge :
+    ∀ {H firstLo firstHi secondLo secondHi stepLo stepHi : Rat}
+    (_hH : 0 < H) (_hfirst : 0 < firstLo) (_hfirstWindow : firstLo ≤ firstHi)
+    (_hsecondWindow : secondLo ≤ secondHi) (_hgap : firstHi < secondLo)
+    (_hphysical : secondHi - firstLo ≤ stepLo) (_hstepWindow : stepLo ≤ stepHi),
+    let lower := rampStateFromEffective H stepLo firstLo secondHi
+    let upper := rampStateFromEffective H stepHi firstHi secondLo
+    (∀ {start width step : Rat}, 0 ≤ width → stepLo ≤ step → step ≤ stepHi →
+      firstLo ≤ effTemp (ramp start step 0) H width →
+      effTemp (ramp start step 0) H width ≤ firstHi →
+      secondLo ≤ effTemp (ramp start step 1) H width →
+      effTemp (ramp start step 1) H width ≤ secondHi →
+      lower.1 ≤ start ∧ start ≤ upper.1 ∧ lower.2 ≤ width ∧ width ≤ upper.2) ∧
+    (0 < lower.1 ∧ 0 ≤ lower.2 ∧
+      effTemp (ramp lower.1 stepLo 0) H lower.2 = firstLo ∧
+      effTemp (ramp lower.1 stepLo 1) H lower.2 = secondHi) ∧
+    (0 < upper.1 ∧ 0 ≤ upper.2 ∧
+      effTemp (ramp upper.1 stepHi 0) H upper.2 = firstHi ∧
+      effTemp (ramp upper.1 stepHi 1) H upper.2 = secondLo) :=
+  calibrated_ramp_effective_window

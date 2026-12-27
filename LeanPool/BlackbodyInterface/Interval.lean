@@ -87,16 +87,6 @@ theorem interval_eff_span {T H lo hi : Rat}
   have h3 : lo * hi ≠ 0 := by grind
   grind
 
-theorem interval_eff_endpoint_lo {T H lo : Rat}
-    (hH : 0 < H) (hlo : 0 < lo) (h : lo ≤ T) :
-    effTemp T H (recoveredWidth T H lo) = lo :=
-  effTemp_recovered hH hlo h
-
-theorem interval_eff_endpoint_hi {T H hi : Rat}
-    (hH : 0 < H) (hhi : 0 < hi) (h : hi ≤ T) :
-    effTemp T H (recoveredWidth T H hi) = hi :=
-  effTemp_recovered hH hhi h
-
 theorem interval_width_flux_bounds
     {a T H sigma slo shi : Rat}
     (ha : 0 < a) (hT : 0 < T) (hH : 0 < H)
@@ -214,7 +204,7 @@ theorem interval_readout_bounds
     (hT : 0 < T) (hH : 0 < H) (hs : 0 ≤ sigma)
     (hlo : 0 < lo) (h1 : lo ≤ effTemp T H sigma)
     (h2 : effTemp T H sigma ≤ hi)
-    (hloT : lo ≤ T) (hhiT : hi ≤ T) :
+    (hhiT : hi ≤ T) :
     recoveredWidth T H hi ≤ sigma
       ∧ sigma ≤ recoveredWidth T H lo
       ∧ recoveredWidth T H lo - recoveredWidth T H hi
@@ -225,8 +215,8 @@ theorem interval_readout_bounds
     hlo h1 h2
   exact ⟨hb.1, hb.2,
     interval_eff_span hlo (by grind),
-    interval_eff_endpoint_lo hH hlo hloT,
-    interval_eff_endpoint_hi hH (by grind) hhiT⟩
+    effTemp_recovered hH hlo (Rat.le_trans h1 (effTemp_le_T hT hH hs)),
+    effTemp_recovered hH (by grind) hhiT⟩
 
 /-- Main: interval_width_bounds. -/
 theorem interval_width_bounds

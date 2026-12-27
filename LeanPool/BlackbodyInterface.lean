@@ -43,7 +43,8 @@ Main declarations: `LeanPool.BlackbodyInterface.softening_exact`,
   `LeanPool.BlackbodyInterface.calibrated_quartic_flux_windows_iff`,
   `LeanPool.BlackbodyInterface.calibrated_common_width_feasible_iff`,
   `LeanPool.BlackbodyInterface.calibrated_ramp_parameters`,
-  `LeanPool.BlackbodyInterface.calibrated_ramp_feasible_iff`
+  `LeanPool.BlackbodyInterface.calibrated_ramp_feasible_iff`,
+  `LeanPool.BlackbodyInterface.calibrated_ramp_effective_window`
 Tags: mathematical-physics, interface, falsification
 MSC: 82D10, 85A25
 -/

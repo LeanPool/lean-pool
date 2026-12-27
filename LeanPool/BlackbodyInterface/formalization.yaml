@@ -180,6 +180,10 @@ status:
       file: "LeanPool/BlackbodyInterface/JointReadout.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.calibrated_ramp_effective_window"
+      file: "LeanPool/BlackbodyInterface/JointReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:

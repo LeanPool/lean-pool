@@ -38,11 +38,6 @@ theorem mul_nonpos_of_nonneg_of_nonpos
   have h := Rat.mul_nonneg ha (show (0 : Rat) ≤ -b by grind)
   grind
 
-theorem mul_pos_of_pos_of_pos
-    {a b : Rat} (ha : 0 < a) (hb : 0 < b) :
-    0 < a * b :=
-  Rat.mul_pos ha hb
-
 theorem div_pos_of_pos_of_pos
     {a b : Rat} (ha : 0 < a) (hb : 0 < b) :
     0 < a / b := by
@@ -58,59 +53,13 @@ theorem div_nonneg_of_nonneg_of_pos
       (show (0 : Rat) < a by grind) hb
     grind
 
-theorem div_lt_iff_of_pos {a b c : Rat} (hc : 0 < c) :
-    a / c < b ↔ a < b * c := by
-  rw [Rat.div_lt_iff hc]
-
-theorem lt_div_iff_of_pos {a b c : Rat} (hc : 0 < c) :
-    a < b / c ↔ a * c < b := by
-  rw [Rat.lt_div_iff hc]
-
 theorem div_le_iff_of_pos {a b c : Rat} (hc : 0 < c) :
     a / c ≤ b ↔ a ≤ b * c := by
-  constructor
-  · intro h
-    by_cases he : a / c = b
-    · have h2 : a = b * c := by
-        have h3 := congrArg (fun x => x * c) he
-        rw [Rat.div_mul_cancel (by grind : c ≠ 0)] at h3
-        exact h3
-      grind
-    · have hlt : a / c < b := by grind
-      rw [Rat.div_lt_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a = b * c
-    · have h2 : a / c = b := by
-        rw [he]
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a < b * c := by grind
-      have h3 := (Rat.div_lt_iff hc).mpr hlt
-      grind
+  rw [← Rat.not_lt, ← Rat.not_lt, Rat.lt_div_iff hc]
 
 theorem le_div_iff_of_pos {a b c : Rat} (hc : 0 < c) :
     a ≤ b / c ↔ a * c ≤ b := by
-  constructor
-  · intro h
-    by_cases he : a = b / c
-    · have h2 : a * c = b := by
-        rw [he]
-        exact Rat.div_mul_cancel (by grind)
-      grind
-    · have hlt : a < b / c := by grind
-      rw [Rat.lt_div_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a * c = b
-    · have h2 : a = b / c := by
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a * c < b := by grind
-      have h3 := (Rat.lt_div_iff hc).mpr hlt
-      grind
+  rw [← Rat.not_lt, ← Rat.not_lt, Rat.div_lt_iff hc]
 
 theorem div_lt_div_of_pos {a b c d : Rat} (hb : 0 < b)
     (hd : 0 < d) : a / b < c / d ↔ a * d < c * b := by
@@ -119,25 +68,6 @@ theorem div_lt_div_of_pos {a b c d : Rat} (hb : 0 < b)
     have hdne : d ≠ 0 := by grind
     grind
   rw [e, Rat.lt_div_iff hd]
-
-theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [h]; grind
-
-theorem nat_cast_pos {n : Nat} (hn : 0 < n) :
-    (0 : Rat) < n := by
-  induction n with
-  | zero => omega
-  | succ k _ =>
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [h]
-    have := nat_cast_nonneg k
-    grind
 
 theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
   by_cases hx : x < 1
@@ -406,7 +336,7 @@ theorem soften_le_one {H sigma : Rat} (hH : 0 < H)
 
 theorem soften_lt_one {H sigma : Rat} (hH : 0 < H)
     (hs : 0 < sigma) : soften H sigma < 1 := by
-  rw [soften_def, div_lt_iff_of_pos (by grind : 0 < H + sigma)]
+  rw [soften_def, Rat.div_lt_iff (by grind : 0 < H + sigma)]
   grind
 
 theorem soften_eq_one_of_zero_width {H : Rat}
@@ -440,7 +370,7 @@ theorem hesitance_pos {H sigma : Rat} (hH : 0 < H)
 theorem hesitance_lt_one {H sigma : Rat} (hH : 0 < H)
     (hs : 0 ≤ sigma) : hesitance H sigma < 1 := by
   rw [hesitance_def,
-    div_lt_iff_of_pos (by grind : 0 < H + sigma)]
+    Rat.div_lt_iff (by grind : 0 < H + sigma)]
   grind
 
 theorem soften_add_hesitance {H sigma : Rat}
@@ -771,7 +701,7 @@ theorem peak_gt_sharp {b T H sigma : Rat} (hb : 0 < b)
     (hT : 0 < T) (hH : 0 < H) (hs : 0 < sigma) :
     sharpPeak b T < peak b T H sigma := by
   rw [peak_eq_sharp_div_soften hT hH (by grind),
-    lt_div_iff_of_pos (soften_pos (sigma := sigma) hH (by grind))]
+    Rat.lt_div_iff (soften_pos (sigma := sigma) hH (by grind))]
   have h1 := soften_lt_one hH hs
   have hpos := sharpPeak_pos hb hT
   have h2 := Rat.mul_lt_mul_of_pos_left h1 hpos
@@ -909,7 +839,7 @@ theorem recoveredWidthFromPeak_eq {T H b sigma : Rat}
   exact recoveredWidth_eq hT hH hs
 
 theorem effTemp_eq_of_peak_eq {b T H sigma lam : Rat}
-    (_hb : 0 < b) (hT : 0 < T) (hH : 0 < H)
+    (hT : 0 < T) (hH : 0 < H)
     (hs : 0 ≤ sigma) (hlam : 0 < lam)
     (h : peak b T H sigma = lam) :
     effTemp T H sigma = b / lam := by
@@ -919,20 +849,6 @@ theorem effTemp_eq_of_peak_eq {b T H sigma lam : Rat}
   grind
 
 /-! ## Cross-readout invariant and ratios -/
-
-theorem cross_invariant {a b T H sigma : Rat}
-    (hT : 0 < T) (hH : 0 < H) (hs : 0 ≤ sigma) :
-    flux a T H sigma * quartic (peak b T H sigma)
-      = a * quartic b := by
-  unfold flux peak
-  have hne : effTemp T H sigma ≠ 0 := by
-    have := effTemp_pos hT hH hs
-    grind
-  rw [quartic_div hne]
-  have hq : quartic (effTemp T H sigma) ≠ 0 := by
-    have := quartic_pos (effTemp_pos hT hH hs)
-    grind
-  grind
 
 theorem cross_invariant_sharp {a b T : Rat}
     (hT : 0 < T) :
@@ -945,6 +861,12 @@ theorem cross_invariant_sharp {a b T : Rat}
     have := quartic_pos hT
     grind
   grind
+
+theorem cross_invariant {a b T H sigma : Rat}
+    (hT : 0 < T) (hH : 0 < H) (hs : 0 ≤ sigma) :
+    flux a T H sigma * quartic (peak b T H sigma)
+      = a * quartic b :=
+  cross_invariant_sharp (effTemp_pos hT hH hs)
 
 theorem cross_consistency {a b T H sigma : Rat}
     (ha : 0 < a) (hb : 0 < b) (hT : 0 < T)
@@ -969,7 +891,7 @@ theorem cross_mismatch {a b T H sigma lam : Rat}
   exact h h2
 
 theorem flux_ratio_temps {a t1 t2 H sigma : Rat}
-    (ha : 0 < a) (_ht1 : 0 < t1) (ht2 : 0 < t2)
+    (ha : 0 < a) (ht2 : 0 < t2)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     flux a t1 H sigma / flux a t2 H sigma
       = quartic (t1 / t2) := by
@@ -1002,46 +924,10 @@ theorem peak_ratio_temps {b t1 t2 H sigma : Rat}
   have h4 : b ≠ 0 := by grind
   grind
 
-theorem flux_ratio_closure {a t1 t2 t3 H sigma : Rat}
-    (ha : 0 < a) (ht1 : 0 < t1) (ht2 : 0 < t2)
-    (ht3 : 0 < t3) (hH : 0 < H) (hs : 0 ≤ sigma) :
-    (flux a t1 H sigma / flux a t2 H sigma)
-      * (flux a t2 H sigma / flux a t3 H sigma)
-      * (flux a t3 H sigma / flux a t1 H sigma)
-      = 1 := by
-  have h1 : flux a t1 H sigma ≠ 0 := by
-    have := flux_pos ha ht1 hH hs
-    grind
-  have h2 : flux a t2 H sigma ≠ 0 := by
-    have := flux_pos ha ht2 hH hs
-    grind
-  have h3 : flux a t3 H sigma ≠ 0 := by
-    have := flux_pos ha ht3 hH hs
-    grind
-  grind
-
-theorem peak_ratio_closure {b t1 t2 t3 H sigma : Rat}
-    (hb : 0 < b) (ht1 : 0 < t1) (ht2 : 0 < t2)
-    (ht3 : 0 < t3) (hH : 0 < H) (hs : 0 ≤ sigma) :
-    (peak b t1 H sigma / peak b t2 H sigma)
-      * (peak b t2 H sigma / peak b t3 H sigma)
-      * (peak b t3 H sigma / peak b t1 H sigma)
-      = 1 := by
-  have h1 : peak b t1 H sigma ≠ 0 := by
-    have := peak_pos hb ht1 hH hs
-    grind
-  have h2 : peak b t2 H sigma ≠ 0 := by
-    have := peak_pos hb ht2 hH hs
-    grind
-  have h3 : peak b t3 H sigma ≠ 0 := by
-    have := peak_pos hb ht3 hH hs
-    grind
-  grind
-
 /-! ## Readout thresholds -/
 
 theorem effTemp_lt_iff_width_gt {T H sigma e : Rat}
-    (_hT : 0 < T) (hH : 0 < H) (hs : 0 ≤ sigma)
+    (hH : 0 < H) (hs : 0 ≤ sigma)
     (he : 0 < e) :
     effTemp T H sigma < e
       ↔ recoveredWidth T H e < sigma := by
@@ -1054,8 +940,8 @@ theorem effTemp_lt_iff_width_gt {T H sigma e : Rat}
   have hrec : recoveredWidth T H e < sigma
       ↔ H * (T - e) < sigma * e := by
     unfold recoveredWidth
-    rw [div_lt_iff_of_pos he]
-  rw [heff, div_lt_iff_of_pos hsum, hrec]
+    rw [Rat.div_lt_iff he]
+  rw [heff, Rat.div_lt_iff hsum, hrec]
   constructor <;> intro h <;> grind
 
 theorem effTemp_eq_iff_width_eq {T H sigma e : Rat}
@@ -1075,7 +961,7 @@ theorem effTemp_eq_iff_width_eq {T H sigma e : Rat}
     · have hgt : T < e := by grind
       have hneg : recoveredWidth T H e < 0 := by
         unfold recoveredWidth
-        rw [div_lt_iff_of_pos he]
+        rw [Rat.div_lt_iff he]
         have h1 : H * (T - e) < 0 := by
           have := Rat.mul_pos hH
             (show (0:Rat) < e - T by grind)
@@ -1120,23 +1006,23 @@ theorem flux_eq_iff {a T H sigma e : Rat}
   · intro h; rw [h]
 
 theorem peak_lt_iff {b T H sigma lam : Rat}
-    (_hb : 0 < b) (hT : 0 < T) (hH : 0 < H)
+    (hT : 0 < T) (hH : 0 < H)
     (hs : 0 ≤ sigma) (hlam : 0 < lam) :
     peak b T H sigma < lam
       ↔ b / lam < effTemp T H sigma := by
   unfold peak
-  rw [div_lt_iff_of_pos (effTemp_pos hT hH hs),
-    div_lt_iff_of_pos hlam]
+  rw [Rat.div_lt_iff (effTemp_pos hT hH hs),
+    Rat.div_lt_iff hlam]
   constructor <;> intro h <;> grind
 
 theorem peak_gt_iff {b T H sigma lam : Rat}
-    (_hb : 0 < b) (hT : 0 < T) (hH : 0 < H)
+    (hT : 0 < T) (hH : 0 < H)
     (hs : 0 ≤ sigma) (hlam : 0 < lam) :
     lam < peak b T H sigma
       ↔ effTemp T H sigma < b / lam := by
   unfold peak
-  rw [lt_div_iff_of_pos (effTemp_pos hT hH hs),
-    lt_div_iff_of_pos hlam]
+  rw [Rat.lt_div_iff (effTemp_pos hT hH hs),
+    Rat.lt_div_iff hlam]
   constructor <;> intro h <;> grind
 
 theorem peak_eq_iff {b T H sigma lam : Rat}
@@ -1146,7 +1032,7 @@ theorem peak_eq_iff {b T H sigma lam : Rat}
       ↔ effTemp T H sigma = b / lam := by
   constructor
   · intro h
-    exact effTemp_eq_of_peak_eq hb hT hH hs hlam h
+    exact effTemp_eq_of_peak_eq hT hH hs hlam h
   · intro h
     unfold peak
     rw [h]
@@ -1254,8 +1140,8 @@ theorem readout_ordering {a b T H s1 s2 : Rat}
       (by grind) heq⟩
 
 /-- Main: width_identification. -/
-theorem width_identification {a b T H sigma : Rat}
-    (_ha : 0 < a) (hb : 0 < b) (hT : 0 < T)
+theorem width_identification {b T H sigma : Rat}
+    (hb : 0 < b) (hT : 0 < T)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     recoveredWidth T H (effTemp T H sigma) = sigma
       ∧ recoveredWidthFromPeak T H b
@@ -1274,7 +1160,7 @@ theorem width_identification {a b T H sigma : Rat}
 
 /-- Main: readout_threshold. -/
 theorem readout_threshold {a b T H sigma e lam : Rat}
-    (ha : 0 < a) (hb : 0 < b) (hT : 0 < T)
+    (ha : 0 < a) (hT : 0 < T)
     (hH : 0 < H) (hs : 0 ≤ sigma) (he : 0 < e)
     (hlam : 0 < lam) :
     (flux a T H sigma < a * quartic e
@@ -1289,7 +1175,7 @@ theorem readout_threshold {a b T H sigma e lam : Rat}
         ↔ recoveredWidth T H e < sigma) := by
   exact ⟨flux_lt_iff ha hT hH hs he,
     flux_eq_iff ha hT hH hs he,
-    peak_lt_iff hb hT hH hs hlam,
-    peak_gt_iff hb hT hH hs hlam,
-    effTemp_lt_iff_width_gt hT hH hs he⟩
+    peak_lt_iff hT hH hs hlam,
+    peak_gt_iff hT hH hs hlam,
+    effTemp_lt_iff_width_gt hH hs he⟩
 

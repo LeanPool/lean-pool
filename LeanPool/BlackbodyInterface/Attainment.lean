@@ -33,7 +33,7 @@ namespace LeanPool.BlackbodyInterface
 public section
 
 theorem effTemp_tolerance {T H eps : Rat}
-    (hT : 0 < T) (hH : 0 < H) (heps : 0 < eps) :
+    (hH : 0 < H) (heps : 0 < eps) :
     ∃ sigma : Rat, 0 ≤ sigma
       ∧ effTemp T H sigma < eps := by
   by_cases hle : T < eps
@@ -49,14 +49,14 @@ theorem flux_tolerance {a T H eps : Rat}
     (heps : 0 < eps) :
     ∃ sigma : Rat, 0 ≤ sigma
       ∧ flux a T H sigma < eps := by
-  obtain ⟨sigma, hs, heff⟩ := effTemp_tolerance hT hH
+  obtain ⟨sigma, hs, heff⟩ := effTemp_tolerance (T := T) hH
     (eps := eps / (2 * (a + eps)))
     (div_pos_of_pos_of_pos heps (by grind))
   refine ⟨sigma, hs, ?_⟩
   have heffpos : 0 < effTemp T H sigma :=
     effTemp_pos hT hH hs
   have hbound : eps / (2 * (a + eps)) < 1 := by
-    rw [div_lt_iff_of_pos (by grind)]
+    rw [Rat.div_lt_iff (by grind)]
     grind
   have heff1 : effTemp T H sigma < 1 := by grind
   have hq : quartic (effTemp T H sigma)
@@ -73,7 +73,7 @@ theorem flux_tolerance {a T H eps : Rat}
         = a * eps / (2 * (a + eps)) := by
       have hne : (2:Rat) * (a + eps) ≠ 0 := by grind
       grind
-    rw [heq, div_lt_iff_of_pos
+    rw [heq, Rat.div_lt_iff
       (by grind : (0:Rat) < 2 * (a + eps))]
     have hsq : (0:Rat) < eps * eps :=
       Rat.mul_pos heps heps
@@ -88,10 +88,10 @@ theorem peak_exceeds {b T H Y : Rat}
     ∃ sigma : Rat, 0 ≤ sigma
       ∧ Y < peak b T H sigma := by
   by_cases hY : 0 < Y
-  · obtain ⟨sigma, hs, heff⟩ := effTemp_tolerance hT hH
+  · obtain ⟨sigma, hs, heff⟩ := effTemp_tolerance (T := T) hH
       (eps := b / Y) (div_pos_of_pos_of_pos hb hY)
     exact ⟨sigma, hs,
-      (peak_gt_iff hb hT hH hs hY).mpr heff⟩
+      (peak_gt_iff hT hH hs hY).mpr heff⟩
   · exact ⟨0, by grind, by
       have h1 := peak_pos hb hT hH (by grind :
         (0:Rat) ≤ 0)
@@ -146,7 +146,7 @@ theorem driven_width_attained {T H e : Rat}
     effTemp_recovered hH he h⟩
 
 theorem driven_peak_width_attained {b T H lam : Rat}
-    (hb : 0 < b) (_hT : 0 < T) (hH : 0 < H)
+    (hb : 0 < b) (hH : 0 < H)
     (hlam : 0 < lam) (h : b / lam ≤ T) :
     0 ≤ recoveredWidthFromPeak T H b lam
       ∧ peak b T H (recoveredWidthFromPeak T H b lam)
@@ -219,7 +219,7 @@ theorem tolerance_attainment {a b T H eps Y : Rat}
         ∧ flux a T H sigma < eps)
       ∧ (∃ sigma : Rat, 0 ≤ sigma
         ∧ Y < peak b T H sigma) := by
-  exact ⟨effTemp_tolerance hT hH heps,
+  exact ⟨effTemp_tolerance hH heps,
     flux_tolerance ha hT hH heps,
     peak_exceeds hb hT hH⟩
 
