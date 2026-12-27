@@ -1,0 +1,148 @@
+slug: lattice-mode-sum
+
+title: "Finite harmonic chain mode sums: exact power sums, spectrum and density-of-states counting, zero-point and thermal totals, equipartition, heat-capacity bounds, per-site enclosures, and cutoff divergence obstruction"
+
+summary: >-
+  Exact rational formalization of a declared finite harmonic chain:
+  N sites, N modes k = 1..N, acoustic branch f0*k/(N+1) at declared
+  scale f0, algebraic dispersion surrogate x*(2-x) at x = k/(N+1),
+  zero-point h*f/2 per mode, classical equipartition and declared
+  rational freeze-out surrogates in units with Boltzmann constant 1.
+  Finite power sums for p = 0,1,2,3 are proved by induction and give
+  exact totals: frequency sum f0*N/2, squared-frequency and dispersion
+  sums in closed form, zero-point total h*f0*N/4 with per-site value
+  exact at every N, equipartition total N*T. Spectrum is enclosed on
+  every side with exact spacing f0/(N+1); density-of-states counting
+  countLE N M = min N M with exact interval counts. Heat capacity is
+  exact classically (difference quotient N, per site 1) and enclosed
+  for the surrogate (total in [0,N], at least 3*N/4 once temperature
+  reaches the scale, deficit identity 1 - c = f^2/(T+f)^2). Per-site
+  enclosures carry explicit errors: squared-frequency per site below
+  f0^2/3 and dispersion per site above 2/3, each by a 1/(6*(N+1))
+  term shrinking with N. The unnormalized cutoff sum at fixed spacing
+  is exactly delta*K*(K+1)/2, exceeding any bound past the explicit
+  threshold 2*B/delta, with doubling factor 4 - 2/(K+1) in [3,4):
+  no cutoff-independent finite total exists. Distinct from StringModes
+  single-spectrum discrimination: no competing tower laws are compared
+  here. C19 lattice foundation is Greg D. Partin's construction,
+  credited distinctly; no derivation from C19 dynamics, no branch
+  derivation, and no Bose factor are claimed. Candidate model only.
+
+branch: mathematical physics
+
+entry_module: LeanPool.LatticeModeSum.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: LatticeModeSum original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean formalization by Joe Bolle with Kai (AI);
+  Joe Bolle directed the research, selected the model, and
+  is responsible for the submission. This Apache-2.0 Lean
+  source is distinct from the CC BY 4.0 Zenodo background
+  record 10.5281/zenodo.24525538 (main paper) by Joseph
+  Bolle, cited in formalization.yaml. The finite-chain
+  model is a declared specified model, not extracted from
+  that record. The C19 lattice foundation is Greg D.
+  Partin's work, credited distinctly there and in the
+  module docs; Partin is not a coauthor of this project.
+
+main_declarations:
+  - LeanPool.LatticeModeSum.sumPow_closed_forms
+  - LeanPool.LatticeModeSum.spectrum_bounds
+  - LeanPool.LatticeModeSum.spectrum_spacing_monotone
+  - LeanPool.LatticeModeSum.dos_count_exact
+  - LeanPool.LatticeModeSum.mode_freq_sum_exact
+  - LeanPool.LatticeModeSum.squared_and_dispersion_sums
+  - LeanPool.LatticeModeSum.zero_point_total_exact
+  - LeanPool.LatticeModeSum.equipartition_total
+  - LeanPool.LatticeModeSum.thermal_surrogate_bounds
+  - LeanPool.LatticeModeSum.heat_capacity_classical
+  - LeanPool.LatticeModeSum.heat_capacity_surrogate_bounds
+  - LeanPool.LatticeModeSum.per_site_limit_enclosures
+  - LeanPool.LatticeModeSum.cutoff_sum_exact_diverges
+  - LeanPool.LatticeModeSum.cutoff_doubling_obstruction
+  - LeanPool.LatticeModeSum.falsification_kill_criteria
+  - LeanPool.LatticeModeSum.capstone_lattice_mode_sum
+
+main_results:
+  - declaration: LeanPool.LatticeModeSum.sumPow_closed_forms
+    informal: >-
+      Finite power sums for p = 0, 1, 2, 3 in exact closed form by induction, including sum of cubes as square of sum of first powers.
+  - declaration: LeanPool.LatticeModeSum.spectrum_bounds
+    informal: >-
+      Genuine mode frequency strictly between zero and scale, squared frequency below squared scale, dispersion between wave number and twice it and below 1.
+  - declaration: LeanPool.LatticeModeSum.spectrum_spacing_monotone
+    informal: >-
+      Exact equal spacing f0/(N+1), strict monotonicity of frequency, squared frequency and dispersion, equal bottom and top gaps.
+  - declaration: LeanPool.LatticeModeSum.dos_count_exact
+    informal: >-
+      Density-of-states counting countLE N M = M for M <= N, interval counts exact, threshold characterization of modes below f0*M/(N+1).
+  - declaration: LeanPool.LatticeModeSum.mode_freq_sum_exact
+    informal: >-
+      Acoustic frequency sum exactly f0*N/2, mean mode frequency exactly f0/2.
+  - declaration: LeanPool.LatticeModeSum.squared_and_dispersion_sums
+    informal: >-
+      Squared-frequency and dispersion sums in exact closed form; dispersion total between N/2 and N.
+  - declaration: LeanPool.LatticeModeSum.zero_point_total_exact
+    informal: >-
+      Zero-point total exactly h*f0*N/4 and per site exactly h*f0/4 at every N, no finite-size correction.
+  - declaration: LeanPool.LatticeModeSum.equipartition_total
+    informal: >-
+      Classical equipartition: kinetic and potential totals each N*T/2, thermal total exactly N*T, spectrum-independent.
+  - declaration: LeanPool.LatticeModeSum.thermal_surrogate_bounds
+    informal: >-
+      Declared freeze-out surrogate total between zero and classical N*T, above N*T^2/(T+f0), at least N*T/2 once T reaches scale.
+  - declaration: LeanPool.LatticeModeSum.heat_capacity_classical
+    informal: >-
+      Classical heat capacity as exact difference quotient N, per site exactly 1, at every temperature step.
+  - declaration: LeanPool.LatticeModeSum.heat_capacity_surrogate_bounds
+    informal: >-
+      Surrogate heat-capacity total between 0 and N, per site at most 1, at least 3*N/4 once temperature reaches scale.
+  - declaration: LeanPool.LatticeModeSum.per_site_limit_enclosures
+    informal: >-
+      Per-site enclosures: mean frequency and zero-point exact; squared-frequency below f0^2/3 and dispersion above 2/3 by explicit shrinking errors 1/(6*(N+1)) terms.
+  - declaration: LeanPool.LatticeModeSum.cutoff_sum_exact_diverges
+    informal: >-
+      Unnormalized cutoff sum exactly delta*K*(K+1)/2, exceeding any bound past explicit threshold 2*B/delta and staying above thereafter.
+  - declaration: LeanPool.LatticeModeSum.cutoff_doubling_obstruction
+    informal: >-
+      Doubling cutoff multiplies sum by exactly 4 - 2/(K+1) in [3,4); increase exactly delta*K*(3*K+1)/2.
+  - declaration: LeanPool.LatticeModeSum.falsification_kill_criteria
+    informal: >-
+      Exact exclusion regions for dispersion per site, squared-frequency per site, heat capacity per site, doubling factor, mode count, zero-point per site.
+  - declaration: LeanPool.LatticeModeSum.capstone_lattice_mode_sum
+    informal: >-
+      Capstone: exact sums, enclosed spectrum, exact counting and totals, per-site enclosures, quantified cutoff obstruction. Candidate declared model only.
+
+# Overlap note: StringModes proves single-spectrum discrimination
+# between competing tower laws for one spectrum; this project proves
+# none of that. Its subject is finite-chain sums and thermodynamics
+# of one declared branch: power sums, counting, totals, heat
+# capacity, per-site enclosures, cutoff obstruction. Credits: C19
+# foundation Greg D. Partin (c19-core, Apache-2.0); background
+# record Joseph Bolle, Zenodo 10.5281/zenodo.24525538, CC BY 4.0,
+# distinct from this Apache-2.0 Lean source.
+tags:
+  - mathematical-physics
+  - lattice
+  - statistical-mechanics
+  - falsification
+
+msc:
+  - 82B20
+  - 81Q05
