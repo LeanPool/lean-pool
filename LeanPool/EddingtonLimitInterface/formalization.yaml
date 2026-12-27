@@ -1,0 +1,269 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Eddington limit interface: width softening and physical opacity readouts"
+  description: >-
+    The conventional Eddington luminosity comes from balancing radiative acceleration and gravity.
+    The rational candidate model uses a declared coefficient times mass over opacity and
+    introduces the width factor H/(H+sigma) and a declared luminosity relaxation gain. A critical-
+    opacity readout for fixed positive luminosity, coefficient, mass, and scale has a unique
+    nonnegative width exactly when it is positive and no greater than the zero-width opacity.
+    Clipped inverse intervals give exact physical width bounds. Their intersection decides
+    feasibility for a nonempty finite family of positive, ordered opacity bands at known positive
+    masses. When scale is also unknown, exact readings identify the width-to-scale ratio. The
+    band observations constrain scale and width between two rays. If the bands have a common
+    fit at unit scale, a positive closed scale interval gives a sharp attainable interval
+    of widths. Under gain in (0, 1], a negative target margin implies a negative margin at
+    some iterate.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: EddingtonLimitInterface original Lean development
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/2457d248c85f31d4e6cb6c2b6d4e6065c3420772/LeanPool/EddingtonLimitInterface"
+    type: original-proof
+    relationship: other
+    license: Apache-2.0
+    note: >-
+      Joe Bolle directed, designed, and reviewed the original model. Kai wrote most of the Lean
+      proofs and ported the project. The clipped intervals, common-width criterion, and coupled
+      scale and width results are Lean Pool follow-ups.
+  - title: "Measured Cold Front attenuation inverse"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "https://github.com/LeanPool/lean-pool/blob/7b4f9f66d84c7c3b2eb8a181b007b9ac0b164e88/LeanPool/ColdFrontMeasured/Attenuation.lean#L217-L232"
+    type: original-proof
+    relationship: adapts
+    license: Apache-2.0
+    note: >-
+      The physical single-readout proof uses attenuation_degeneracy with width divided by
+      scale and opacity divided by twice the sharp opacity at impedance ratio three.
+      The joint interval criterion combines opacity bands across masses.
+  - title: "Tau Ceti linear fractional difference and inverse formulas"
+    authors: ["The Tau Ceti contributors"]
+    id: "https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/Field/LinearFractional.lean"
+    type: original-proof
+    relationship: adapts
+    license: Apache-2.0
+    note: >-
+      The opacity and inverse-width spans specialize TauCeti.moebius_sub_moebius.
+      Width recovery specializes TauCeti.moebius_inv_moebius.
+  - title: "Prepared Stability two-site geometric relaxation"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "https://github.com/LeanPool/lean-pool/blob/7b4f9f66d84c7c3b2eb8a181b007b9ac0b164e88/LeanPool/PreparedStability/Dynamics.lean#L599-L611"
+    type: original-proof
+    relationship: background
+    license: Apache-2.0
+    note: The same geometric factor scales the difference between the two sites.
+  - title: "ASTR 4610: The Maximum Possible Accretion Rate (The Eddington Luminosity)"
+    authors: ["University of Wyoming Department of Physics and Astronomy"]
+    id: "https://physics.uwyo.edu/~chip/Classes/ASTR4610/Lec_Gravity.pdf#page=15"
+    type: educational
+    relationship: background
+    note: >-
+      Pages 15–16 derive the conventional force balance and express the cross section in terms
+      of opacity. This supports the zero-width relation L_Edd = 4 pi G M c / kappa. The width
+      factor and gain law are declared parts of the candidate model.
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "The Internal Constitution of the Stars"
+    authors: ["Arthur Stanley Eddington"]
+    id: "https://archive.org/details/internalconstitu0000unse_n4w5/page/115/mode/1up"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Section 82 derives a necessary opacity bound under stellar equilibrium assumptions.
+      The qualitative historical citation supplies no numerical input to the formalization.
+
+classification:
+  msc2020: ["85A15", "76E15"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Luminosity, coefficient, mass, opacity, scale,
+    width, interval bounds, gains, targets, scaling, and tolerance
+    are declared inputs; no values are assigned and no data is
+    invented. The only known relation used is limit luminosity
+    equals declared coefficient times mass over declared opacity.
+    Whether a physical interface realizes the width and its
+    relaxation evolution remains open; a single critical opacity
+    cannot split luminosity, mass, and width and the two-mass ratio
+    cannot return width, all proved as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.EddingtonLimitInterface.softening_exact"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.margin_ordering"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.margin_inj_width"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.blowout_threshold_exact"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.crit_ratio_exact"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.width_identification"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.crit_threshold"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.margin_accumulation_exact"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.interval_crit_bounds"
+      file: "LeanPool/EddingtonLimitInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.interval_width_bounds"
+      file: "LeanPool/EddingtonLimitInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.interval_common_width"
+      file: "LeanPool/EddingtonLimitInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.evolution_closed_form"
+      file: "LeanPool/EddingtonLimitInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.deviation_accumulation"
+      file: "LeanPool/EddingtonLimitInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.tolerance_attainment"
+      file: "LeanPool/EddingtonLimitInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.finite_arrival_obstruction"
+      file: "LeanPool/EddingtonLimitInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.driven_attainment"
+      file: "LeanPool/EddingtonLimitInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.gain_regimes"
+      file: "LeanPool/EddingtonLimitInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.width_scaling_regimes"
+      file: "LeanPool/EddingtonLimitInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.degeneracy_obstruction"
+      file: "LeanPool/EddingtonLimitInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.falsification_kill_criteria"
+      file: "LeanPool/EddingtonLimitInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.capstone_eddington_limit_interface"
+      file: "LeanPool/EddingtonLimitInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.physical_width_inverse_iff"
+      file: "LeanPool/EddingtonLimitInterface/PhysicalInterval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.physical_interval_crit_iff"
+      file: "LeanPool/EddingtonLimitInterface/PhysicalInterval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.physical_interval_endpoints"
+      file: "LeanPool/EddingtonLimitInterface/PhysicalInterval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.physical_common_width_interval_iff"
+      file: "LeanPool/EddingtonLimitInterface/PhysicalInterval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.physical_common_width_feasible_iff"
+      file: "LeanPool/EddingtonLimitInterface/PhysicalInterval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.critOpacity_eq_iff_width_ratio_eq"
+      file: "LeanPool/EddingtonLimitInterface/PhysicalInterval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.physical_scale_width_fit_iff"
+      file: "LeanPool/EddingtonLimitInterface/PhysicalInterval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.physical_width_with_scale_band_iff"
+      file: "LeanPool/EddingtonLimitInterface/PhysicalInterval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT,
+    Eddington limit record cited qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Exact rational arithmetic
+    throughout with no root or floating point; the limit
+    coefficient absorbs known constants and is declared, not
+    assigned. The interface width, its relaxation evolution, and
+    accumulated deviation are the candidate model being tested,
+    not established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.EddingtonLimitInterface rather than a
+    namespace. Submission differs from Challenge only in
+    proof terms. Imports lists entry, core, and Submission,
+    excluding Challenge, with the canonical generated
+    header. Branch malahydeal/eddington-limit-interface.
