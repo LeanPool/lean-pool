@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Gravitational hesitance atmosphere: mass difference, retention evolution, and light-bounce identification of sigma"
+  description: >-
+    Exact rational candidate formalization. Declared scale
+    height H and hesitance width sigma; no added numbers.
+    Effective gravity relaxation, atmosphere retention and
+    equilibrium column scaled by 1+sigma/H, mass difference
+    sigma/H, light bounce as BounceInterface rEff at load
+    k*sigma identifying sigma, two-wavenumber identification,
+    cross-channel consistency, and proved obstruction that
+    scale height, Jeans parameter, and escape speed alone
+    cannot recover sigma.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "BounceInterface"
+    authors: ["Joseph Bolle"]
+    id: "https://github.com/malahydeal/lean-pool"
+    type: "software"
+    relationship: "uses"
+    note: >-
+      Sharp reflection, attenuation filter, rEff, and diffuse
+      energy imported and reused for the light bounce,
+      Apache-2.0, distinct from the CC BY background record.
+
+classification:
+  msc2020: ["85A05", "35L05"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Candidate model only. H, sigma, baseline escape fraction,
+    source, impedances, and wavenumber are declared inputs;
+    no values are assigned and no data is invented. Whether
+    a physical boundary realizes this hesitance dynamics
+    remains open. Sigma does not derive from scale height,
+    Jeans parameter, and escape speed alone; it is identified
+    only by mass difference or light bounce.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.scale_height_jeans_escape_relations"
+      file: "LeanPool/GravityHesitanceAtmosphere/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.hesitance_mass_difference"
+      file: "LeanPool/GravityHesitanceAtmosphere/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.gravity_relaxation_evolution"
+      file: "LeanPool/GravityHesitanceAtmosphere/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.atmosphere_column_evolution"
+      file: "LeanPool/GravityHesitanceAtmosphere/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.gravity_attainment_and_obstruction"
+      file: "LeanPool/GravityHesitanceAtmosphere/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.atmosphere_attainment"
+      file: "LeanPool/GravityHesitanceAtmosphere/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.retention_comparison"
+      file: "LeanPool/GravityHesitanceAtmosphere/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.layer_profile_column"
+      file: "LeanPool/GravityHesitanceAtmosphere/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.light_bounce_attenuation"
+      file: "LeanPool/GravityHesitanceAtmosphere/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.light_bounce_identifies_sigma"
+      file: "LeanPool/GravityHesitanceAtmosphere/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.two_wavenumber_identification"
+      file: "LeanPool/GravityHesitanceAtmosphere/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.cross_channel_consistency"
+      file: "LeanPool/GravityHesitanceAtmosphere/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.sigma_obstruction_from_gravity_alone"
+      file: "LeanPool/GravityHesitanceAtmosphere/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.falsification_kill_criteria"
+      file: "LeanPool/GravityHesitanceAtmosphere/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravityHesitanceAtmosphere.capstone_gravity_hesitance_atmosphere"
+      file: "LeanPool/GravityHesitanceAtmosphere/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    imported BounceInterface Apache-2.0, Zenodo background
+    CC BY 4.0, C19 foundation MIT.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Known relations are scale
+    height, surface gravity, Jeans parameter, escape speed
+    squared, and thermal speed squared in units with the
+    thermal constant absorbed into the declared thermal
+    input. The hesitance dynamics, escape-fraction reduction,
+    and light-bounce attenuation across the same width are
+    the candidate model being tested, not established
+    physics. Exact rational arithmetic; no square root.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.GravityHesitanceAtmosphere rather than a
+    namespace. Submission differs from Challenge only in
+    proof terms. Imports lists entry, core, and Submission,
+    excluding Challenge. Branch
+    malahydeal/gravity-hesitance-atmosphere.
