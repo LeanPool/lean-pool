@@ -29,9 +29,9 @@ intensity `μ_t` is sharp.
 * `TauCeti.Probability.ae_eq_zero_of_condExp_addOneDiff_eq_zero`:
   atomless-time `L¹` Malliavin uniqueness: if `μ_t` has no atoms (`[NullSingletonClass μ_t]`),
   `S ≥ 0`, `μ_t (Ioc 0 S) < ∞`, `F` is Giry-measurable and supported on `Ioc 0 S ×ˢ univ` with
-  `Integrable F Π_Λ` and `∫ F ∂Π_Λ = 0`, and
-  `Π_Λ[addOneDiff F p | productLeftHistory Y p.1] =ᵐ[Π_Λ] 0` for `Λ`-a.e. `p ∈ Ioc 0 S ×ˢ univ`,
-  then `F =ᵐ[Π_Λ] 0`.
+  `Integrable F Π_Λ` and `∫ F ∂Π_Λ = 0`, and for `Λ`-a.e. `p ∈ Ioc 0 S ×ˢ univ` one has
+  `Integrable (addOneDiff F p) Π_Λ` and
+  `Π_Λ[addOneDiff F p | productLeftHistory Y p.1] =ᵐ[Π_Λ] 0`, then `F =ᵐ[Π_Λ] 0`.
 * `TauCeti.Probability.ae_eq_integral_add_poissonKabanovInt`:
   predictable Poisson Clark–Ocone representation: under the same hypotheses (without assuming
   zero mean), if `Π_Λ[addOneDiff F p | productLeftHistory Y p.1] =ᵐ[Π_Λ] U (p, ·)` for a bounded

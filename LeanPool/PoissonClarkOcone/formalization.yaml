@@ -4,12 +4,13 @@ project:
   name: The Clark-Ocone formula for Poisson random measures
   description: Proves a Clark-Ocone representation for functionals of a Poisson random
     measure on a product of time and marks, with sigma-finite intensity and no atom
-    in time. An integrable functional of the points up to a finite time is its mean
-    plus the compensated Poisson integral of the predictable projection of its add-one
-    difference, when this projection has a bounded integrable version. The project
-    also proves the isometry of the compensated integral for predictable integrands,
-    the uniqueness statement behind the formula, and a counterexample when time has
-    an atom.
+    in time. An integrable functional that depends only on the points in a finite
+    horizon (0, S] is its mean plus the compensated Poisson integral of the predictable
+    projection of its add-one difference. The add-one difference must be integrable
+    at almost every point of the horizon, and the projection must have a bounded integrable
+    version that vanishes outside the horizon. The project also proves the isometry
+    of the compensated integral for predictable integrands, the uniqueness statement
+    behind the formula, and a counterexample when time has an atom.
   authors:
   - Google DeepMind
   license: Apache-2.0
