@@ -116,8 +116,12 @@ status:
 
 automation:
   methods:
-    - manual
-    - agent
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle: research direction, model design, selection, review, responsible author and submitter.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI): most Lean proofs, formalization, audit, and pool port.
   notes: >-
     Joe Bolle: research direction, model design, selection, review, responsible author and submitter. Kai (AI): most Lean proofs, formalization, audit, and pool port.
     AI provenance, not mix. Greg D. Partin C19 action credited distinctly,
