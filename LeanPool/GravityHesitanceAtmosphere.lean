@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -30,8 +31,8 @@ outside mass by the hesitance fraction. Light bouncing
 off the same boundary is BounceInterface sharp
 reflection attenuated across the same width, and that
 electromagnetic channel identifies `sigma`, as does
-the mass difference. Scale height, Jeans parameter,
-and escape speed alone cannot recover `sigma`; that
+the mass difference. At fixed inputs the baseline scale height, Jeans parameter,
+and squared escape speed cannot recover every `sigma`; that
 obstruction is proved. Cross-channel mismatch is a
 kill criterion, not a refit. Background: Joseph
 Bolle, Zenodo DOI 10.5281/zenodo.24525538, CC BY 4.0,

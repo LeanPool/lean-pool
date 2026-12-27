@@ -11,14 +11,23 @@ project:
     equilibrium column scaled by 1+sigma/H, mass difference
     sigma/H, light bounce as BounceInterface rEff at load
     k*sigma identifying sigma, two-wavenumber identification,
-    cross-channel consistency, and proved obstruction that
-    scale height, Jeans parameter, and escape speed alone
-    cannot recover sigma.
+    cross-channel consistency, and non-recovery from
+    baseline scale height, Jeans parameter, and squared escape
+    speed at fixed inputs.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: "GravityHesitanceAtmosphere original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/73b421042c0b18da9802630b919d05252685e86e/LeanPool/GravityHesitanceAtmosphere"
+    type: "software"
+    relationship: "adapts"
+    note: >-
+      Apache-2.0 Lean formalization. The pool revision states the
+      obstruction on the baseline observable tuple and clarifies the
+      conditions for the optical and atmospheric conclusions.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -30,8 +39,8 @@ sources:
       only; no main-paper claim is formalized.
   - title: "c19-core"
     authors: ["Greg D. Partin"]
-    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
-    type: "paper"
+    id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
+    type: "software"
     relationship: "background"
     note: >-
       C19 lattice foundation credited to Greg D. Partin, MIT,
@@ -39,9 +48,9 @@ sources:
       no C19 result is used.
   - title: "BounceInterface"
     authors: ["Joseph Bolle"]
-    id: "https://github.com/malahydeal/lean-pool"
+    id: "https://github.com/LeanPool/lean-pool/tree/c3b854b650bec2483ae0636f910387cc20a8a0ad/LeanPool/BounceInterface"
     type: "software"
-    relationship: "uses"
+    relationship: "other"
     note: >-
       Sharp reflection, attenuation filter, rEff, and diffuse
       energy imported and reused for the light bounce,
@@ -57,9 +66,10 @@ status:
     source, impedances, and wavenumber are declared inputs;
     no values are assigned and no data is invented. Whether
     a physical boundary realizes this hesitance dynamics
-    remains open. Sigma does not derive from scale height,
-    Jeans parameter, and escape speed alone; it is identified
-    only by mass difference or light bounce.
+    remains open. The baseline scale height, Jeans parameter,
+    and squared escape speed are independent of sigma at fixed
+    inputs. Mass difference and light bounce identify sigma under
+    their stated nondegeneracy conditions.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

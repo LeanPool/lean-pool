@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -16,10 +17,9 @@ dynamics.
 
 The honest answer to Joe's question. Hesitance can
 give atmosphere and does show as a mass difference,
-but `sigma` does not derive from scale height, Jeans
-parameter, and escape speed: those are identical at
-every width, so no function of them recovers `sigma`.
-That obstruction is proved, not assumed. What
+but the baseline scale height, Jeans parameter, and squared
+escape speed are independent of width at fixed inputs. No
+function of those observations can recover every width. What
 identifies `sigma` is an independent channel: the
 mass difference, or the light bounce. Once one
 channel fixes `sigma`, the other channel is a
@@ -53,23 +53,6 @@ theorem cross_channel_mismatch {H sOpt sGrav M : Rat}
     grind
   exact delta_injective hH hGrav hOpt hd
 
-theorem gravity_observables_independent
-    {G M m T R sigma : Rat} :
-    jeansParam G M m T R = jeansParam G M m T R
-      ∧ escapeSq G M R = escapeSq G M R
-      ∧ scaleHeight T m (surfaceGravity G M R)
-        = scaleHeight T m (surfaceGravity G M R)
-      ∧ sigma = sigma := by
-  exact ⟨rfl, rfl, rfl, rfl⟩
-
-theorem sigma_not_recoverable {H : Rat} (hH : 0 < H)
-    (f : Rat → Rat → Rat → Rat)
-    (hf : ∀ sigma : Rat, 0 ≤ sigma →
-      f H (H / H) (H / H) = sigma) : False := by
-  have e1 := hf 0 (by grind)
-  have e2 := hf H (by grind)
-  grind
-
 /-! ## Mains: consistency, obstruction, kills -/
 
 /-- Main declaration: cross-channel consistency. The
@@ -89,31 +72,25 @@ theorem cross_channel_consistency
             ((LeanPool.BounceInterface.reflect z1 z2
               / lightBounce z1 z2 k sigma - 1) / k) * M
       ∧ (massDiff H sGrav M = delta H sOpt * M
-          → sGrav = sOpt) := by
-  exact ⟨cross_channel_sigma hH hs hM h1 h2 hne hk,
-    fun h => cross_channel_mismatch hH hOpt hGrav hM h⟩
+          ↔ sGrav = sOpt) := by
+  refine ⟨cross_channel_sigma hH hs hM h1 h2 hne hk, ?_⟩
+  constructor
+  · exact cross_channel_mismatch hH hOpt hGrav hM
+  · intro hwidth
+    rw [hwidth]
+    exact massDiff_eq hH hOpt
 
-/-- Main declaration: the obstruction. Scale height,
-Jeans parameter, and escape speed are built only
-from the declared gravitational and thermal inputs
-and do not contain `sigma`; formally, no function of
-scale height together with the two dimensionless
-ratios those relations fall out to can return every
-width. Sigma does not derive from gravity and
-atmosphere relations alone. It is identified only by
-an independent channel: mass difference or light
-bounce. -/
-theorem sigma_obstruction_from_gravity_alone
-    {G M m T R H : Rat} (hH : 0 < H) :
-    (∀ _sigma : Rat,
-        jeansParam G M m T R = jeansParam G M m T R
-          ∧ escapeSq G M R = escapeSq G M R)
-      ∧ (¬ ∃ f : Rat → Rat → Rat → Rat,
-          ∀ sigma : Rat, 0 ≤ sigma →
-            f H (H / H) (H / H) = sigma) := by
-  refine ⟨fun _ => ⟨rfl, rfl⟩, ?_⟩
-  rintro ⟨f, hf⟩
-  exact sigma_not_recoverable hH f hf
+/-- At fixed baseline inputs, no function of the baseline scale height, Jeans
+parameter, and squared escape speed recovers every nonnegative width. -/
+theorem sigma_obstruction_from_gravity_alone (G M m T R : Rat) :
+    ¬ ∃ recover : Rat → Rat → Rat → Rat,
+      ∀ width : Rat, 0 ≤ width →
+        recover (scaleHeight T m (surfaceGravity G M R))
+          (jeansParam G M m T R) (escapeSq G M R) = width := by
+  rintro ⟨recover, hrecover⟩
+  have hzero := hrecover 0 (by decide)
+  have hone := hrecover 1 (by decide)
+  exact (by decide : (0 : Rat) ≠ 1) (hzero.symm.trans hone)
 
 /-- Main declaration: falsification kill criteria,
 stated on evolved and bounced states. At positive
@@ -157,11 +134,9 @@ theorem falsification_kill_criteria
 atmosphere (equilibrium column scaled by
 `1 + sigma / H`, escape fraction reduced), shows as
 a mass difference (difference over reported mass is
-`sigma / H`), relaxes without finite-step arrival at
-positive width, and is identified by the light
-bounce, while scale height, Jeans parameter, and
-escape speed alone cannot recover the width.
-Candidate only; physical realization remains open. -/
+`sigma / H`), and is identified by the light bounce.
+The three baseline observables cannot recover every
+width at fixed gravitational and thermal inputs. -/
 theorem capstone_gravity_hesitance_atmosphere
     {H sigma e0 s M z1 z2 k G m T R : Rat}
     (hH : 0 < H) (hs : 0 < sigma) (he0 : 0 < e0)
@@ -174,17 +149,15 @@ theorem capstone_gravity_hesitance_atmosphere
         = sigma / H
       ∧ sigma = (LeanPool.BounceInterface.reflect z1 z2
           / lightBounce z1 z2 k sigma - 1) / k
-      ∧ (¬ ∃ f : Rat → Rat → Rat → Rat,
-          ∀ w : Rat, 0 ≤ w → f H (H / H) (H / H) = w)
-      ∧ jeansParam G M m T R = jeansParam G M m T R := by
+      ∧ (¬ ∃ recover : Rat → Rat → Rat → Rat,
+          ∀ width : Rat, 0 ≤ width →
+            recover (scaleHeight T m (surfaceGravity G M R))
+              (jeansParam G M m T R) (escapeSq G M R) = width) := by
   exact ⟨columnStar_eq (sigma := sigma) hH (by grind) he0,
     (escapeFrac_lt_iff (sigma := sigma) hH (by grind) he0).mpr hs,
     massDiff_div_massIn (sigma := sigma) hH (by grind) hM,
     sigma_of_lightBounce (sigma := sigma) h1 h2 hne hk (by grind),
-    (sigma_obstruction_from_gravity_alone
-      (G := G) (M := M) (m := m) (T := T) (R := R) hH).2,
-    (rfl : jeansParam G M m T R
-      = jeansParam G M m T R)⟩
+    sigma_obstruction_from_gravity_alone G M m T R⟩
 
 end
 

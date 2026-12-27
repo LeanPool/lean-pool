@@ -16,11 +16,12 @@ summary: >-
   bouncing off the same boundary is BounceInterface sharp
   reflection attenuated across the same width, imported and
   reused; that electromagnetic channel identifies sigma, as
-  does the mass difference, including by two-wavenumber bounce
-  ratio with no sharp amplitude needed. Scale height, Jeans
-  parameter, and escape speed alone cannot recover sigma,
-  proved as an obstruction. Cross-channel mismatch is a kill
-  criterion, not a refit. C19 foundation is Greg D. Partin's
+  does the mass difference with fixed positive outside mass.
+  Two distinct positive wavenumbers identify sigma from the bounce
+  ratio when they share the same nonzero sharp amplitude. At fixed
+  inputs, the baseline scale height, Jeans parameter, and squared
+  escape speed cannot recover every sigma. A cross-channel mismatch
+  excludes the model with the same width in both channels. C19 foundation is Greg D. Partin's
   construction, credited distinctly, not a coauthor, no C19
   result used. Candidate model only; physical realization
   remains open.
@@ -38,14 +39,15 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/73b421042c0b18da9802630b919d05252685e86e/LeanPool/GravityHesitanceAtmosphere
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/gravity-hesitance-atmosphere
+  commit: 73b421042c0b18da9802630b919d05252685e86e
   license: Apache-2.0
 
+license: Apache-2.0
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
   AI provenance: Joe Bolle directed the research, designed
@@ -83,7 +85,7 @@ main_declarations:
 main_results:
   - declaration: LeanPool.GravityHesitanceAtmosphere.scale_height_jeans_escape_relations
     informal: >-
-      From declared known relations alone Jeans parameter is radius over scale height, escape squared is twice surface gravity times radius, Jeans is escape over twice thermal; sigma does not appear.
+      From declared known relations alone Jeans parameter is radius over scale height, escape squared is twice surface gravity times radius, Jeans is squared escape speed divided by twice squared thermal speed; sigma does not appear.
   - declaration: LeanPool.GravityHesitanceAtmosphere.hesitance_mass_difference
     informal: >-
       Hesitance is exactly a mass difference: reported mass scaled by effective gravity fraction, difference is hesitance fraction of outside mass, difference over reported mass is sigma/H, sigma recovered from hesitance fraction.
@@ -98,10 +100,10 @@ main_results:
       Positive width finite-step arrival only from target, every tolerance met, zero width one-step arrival, driven attainment exists.
   - declaration: LeanPool.GravityHesitanceAtmosphere.atmosphere_attainment
     informal: >-
-      Equilibrium approached within every tolerance, finite arrival only from equilibrium, unique driven source attains any target in one step.
+      With positive retention the equilibrium is approached within every tolerance, and finite arrival requires starting there. A unique rational source attains any rational target in one step.
   - declaration: LeanPool.GravityHesitanceAtmosphere.retention_comparison
     informal: >-
-      Wider hesitance strictly lowers escape, raises retention, equilibrium column, and retained column. Hesitance can give atmosphere.
+      A wider boundary lowers escape and increases retention. It raises the equilibrium column at positive source and the retained column after positive time at zero source and positive initial column.
   - declaration: LeanPool.GravityHesitanceAtmosphere.layer_profile_column
     informal: >-
       Exact geometric layer-profile column sum and bound.
@@ -110,22 +112,22 @@ main_results:
       Light bounce is BounceInterface rEff at load k*sigma, sign by impedance jump, magnitude strictly below sharp, coherent plus diffuse energy equals sharp.
   - declaration: LeanPool.GravityHesitanceAtmosphere.light_bounce_identifies_sigma
     informal: >-
-      Sigma falls out of sharp over bounced amplitude; distinct widths give distinct bounces; wider bounces less.
+      The sharp-to-bounced amplitude ratio recovers the width at positive wavenumber and unequal positive impedances. The signed amplitude decreases with width when the far side has higher impedance.
   - declaration: LeanPool.GravityHesitanceAtmosphere.two_wavenumber_identification
     informal: >-
-      Bounce ratio at two wavenumbers identifies sigma with no sharp amplitude needed.
+      At distinct positive wavenumbers, the bounce ratio recovers the width when the two channels share a nonzero sharp amplitude.
   - declaration: LeanPool.GravityHesitanceAtmosphere.cross_channel_consistency
     informal: >-
-      Optically identified width predicts mass difference exactly; matching channels imply same width, mismatch falsifies.
+      The optically identified width predicts mass difference. A match holds exactly when both nonnegative widths agree at fixed positive baseline height and outside mass.
   - declaration: LeanPool.GravityHesitanceAtmosphere.sigma_obstruction_from_gravity_alone
     informal: >-
-      Scale height, Jeans, escape do not contain sigma; no function of them recovers every width.
+      At fixed baseline inputs, no function of scale height, the Jeans parameter, and squared escape speed recovers every nonnegative width.
   - declaration: LeanPool.GravityHesitanceAtmosphere.falsification_kill_criteria
     informal: >-
-      Finite arrival, escape at baseline, reported mass at outside mass, bounce at sharp, wrong sign, equilibrium at no-hesitance column are impossible at positive width.
+      At positive width, arrival after positive time requires an initial state at target. Escape, reported mass, and absolute reflection are below their baseline values, a positive impedance jump yields positive reflection, and the equilibrium column exceeds its zero-width value.
   - declaration: LeanPool.GravityHesitanceAtmosphere.capstone_gravity_hesitance_atmosphere
     informal: >-
-      Capstone: atmosphere scaled, escape reduced, mass difference sigma/H, light identifies sigma, gravity alone cannot. Candidate only.
+      The model scales the equilibrium column and reduces escape. Relative mass difference and optical amplitude yield the width formula, while the three baseline observables cannot recover every width at fixed inputs.
 
 tags:
   - mathematical-physics
