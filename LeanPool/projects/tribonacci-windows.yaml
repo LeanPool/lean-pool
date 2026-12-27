@@ -1,7 +1,7 @@
 slug: tribonacci-windows
-title: Window certificates for 39 shifts of the Tribonacci word
+title: Window certificates for 41 shifts of the Tribonacci word
 summary: For the fixed point starting in a of a ↦ ab, b ↦ ac, c ↦ a, we certify the minimum number
-  of live states for shifts 0 through 32, 33, 34, 43, 45, 80 and 82. A partial binary automaton
+  of live states for shifts 0–34, 43–45 and 80–82. A partial binary automaton
   reads the most significant digit first. It outputs one of a, b and c at the position given by
   the numeral plus the shift. Leading zeros are allowed and the empty word represents zero. Words
   containing 111 have undefined output. No rejecting sink contributes to the count. Each certificate
@@ -25,11 +25,13 @@ provenance: AI
 provenance_note: OpenAI Codex of the GPT-6 family developed the Lean proofs, finite certificate
   workflow and this adaptation. The first source describes Python generation of the certificate
   data. The six-shift source also credits DeepSeek Flash, MiMo V2.6 Flash and MiMo V2.6 Pro for
-  earlier investigations and checks in the wider project. No model output is an axiom. The 39 generated
-  instance files account for 7141 of 7570 lines in the 42 implementation files, counting comments
-  and blank lines. The tables contain 1807 window rows, 65708 window letters and 1147 live states
-  across the 39 machines. Each instance supplies a projection, access words, suffix tests and a
+  earlier investigations and checks in the wider project. No model output is an axiom. The 41 generated
+  instance files account for 8160 of 8589 lines in the 44 implementation files, counting comments
+  and blank lines. The tables contain 2063 window rows, 83333 window letters and 1256 live states
+  across the 41 machines. Each instance supplies a projection, access words, suffix tests and a
   recovery table. The Lean library checks these finite witnesses with kernel reduction.
+  Shifts 44 and 81 come from the separate place-value source. The entry module gives commands
+  for regenerating the files and comparing them byte for byte.
 main_declarations:
 - Tribonacci.numeral_weights
 - Tribonacci.exact_first_33
@@ -40,6 +42,8 @@ main_declarations:
 - Tribonacci.Shift45.exact_count
 - Tribonacci.Shift80.exact_count
 - Tribonacci.Shift82.exact_count
+- Tribonacci.Shift44.exact_count
+- Tribonacci.Shift81.exact_count
 main_results:
 - declaration: Tribonacci.numeral_weights
   informal: The lengths of the iterated images of a start at 1, 2 and 4. Each subsequent length
@@ -85,6 +89,16 @@ main_results:
     word correctly on all inputs, and every such machine needs at least 60 live states. The rejecting
     sink is excluded.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/5282d57149639e2db2e5039d5873de0f95c7e12f/results/six-shifts/Instances/Shift82.lean#L221
+- declaration: Tribonacci.Shift44.exact_count
+  informal: At shift 44, a partial binary machine with 44 live states computes the shifted Tribonacci
+    word correctly on all inputs, and every such machine needs at least 44 live states. The rejecting
+    sink is excluded.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/Instances/Shift44.lean#L145
+- declaration: Tribonacci.Shift81.exact_count
+  informal: At shift 81, a partial binary machine with 65 live states computes the shifted Tribonacci
+    word correctly on all inputs, and every such machine needs at least 65 live states. The rejecting
+    sink is excluded.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/Instances/Shift81.lean#L219
 tags:
 - automata
 - automatic-sequences

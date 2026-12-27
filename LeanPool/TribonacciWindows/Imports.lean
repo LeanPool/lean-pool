@@ -39,12 +39,14 @@ public import LeanPool.TribonacciWindows.Shift33
 public import LeanPool.TribonacciWindows.Shift34
 public import LeanPool.TribonacciWindows.Shift4
 public import LeanPool.TribonacciWindows.Shift43
+public import LeanPool.TribonacciWindows.Shift44
 public import LeanPool.TribonacciWindows.Shift45
 public import LeanPool.TribonacciWindows.Shift5
 public import LeanPool.TribonacciWindows.Shift6
 public import LeanPool.TribonacciWindows.Shift7
 public import LeanPool.TribonacciWindows.Shift8
 public import LeanPool.TribonacciWindows.Shift80
+public import LeanPool.TribonacciWindows.Shift81
 public import LeanPool.TribonacciWindows.Shift82
 public import LeanPool.TribonacciWindows.Shift9
 public import LeanPool.TribonacciWindows.Submission
