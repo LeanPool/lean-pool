@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Discrete soliton in a specified DNLS model: amplitude-width branches, focusing existence regime, asymmetric pitchfork threshold, tail band exclusion and decay, norm-energy identities, Peierls pinning, and stability slope sign"
+  description: >-
+    Exact rational formalization of a declared stationary discrete
+    nonlinear Schrodinger model on a half-line: dimer and trimer
+    amplitude-width relations, focusing versus defocusing existence
+    regimes, asymmetric pitchfork threshold, geometric tail band
+    exclusion and decay by induction, finite-sum norm and energy
+    identities, Peierls site-versus-bond pinning difference, reduced
+    stability slope sign, and kill criteria.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Background record, CC BY 4.0, distinct from this Apache-2.0 Lean
+      source by Joe Bolle with Kai. Context only: the DNLS equation,
+      its parameters C, gamma, mu, and every branch, threshold, tail,
+      pinning, and slope statement here are a declared specified-model
+      formalization; no claim that a physical excitation obeys the
+      equation is made or proved.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, Apache-2.0,
+      distinct from this project; Partin is not a coauthor here, and
+      derivation of DNLS dynamics from C19 is not claimed.
+
+classification:
+  msc2020: ["37K40", "82B20"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    specified model only: real signed amplitudes, squared amplitudes
+    carried as squares with no square root, finite sums only with no
+    infinite series, reduced-model slope sign with no spectral
+    stability claim. Complex phase, infinite-lattice existence, and
+    the values of C, gamma, mu for any physical system remain open.
+    No prepared-state splitting, relaxation, string tension, or mode
+    frequency: that is PreparedStability and StringModes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.DiscreteSoliton.amplitude_width_sym"
+      file: "LeanPool/DiscreteSoliton/Stationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.antisym_branch"
+      file: "LeanPool/DiscreteSoliton/Stationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.focusing_existence_regime"
+      file: "LeanPool/DiscreteSoliton/Stationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.asymmetric_dimer_characterization"
+      file: "LeanPool/DiscreteSoliton/Stationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.geometric_tail_linear"
+      file: "LeanPool/DiscreteSoliton/Tail.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.tail_band_exclusion"
+      file: "LeanPool/DiscreteSoliton/Tail.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.nonlinear_geometric_obstruction"
+      file: "LeanPool/DiscreteSoliton/Tail.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.tail_decay_induction"
+      file: "LeanPool/DiscreteSoliton/Tail.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.recurrence_tail_step_bound"
+      file: "LeanPool/DiscreteSoliton/Tail.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.norm_energy_identity_dimer"
+      file: "LeanPool/DiscreteSoliton/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.finite_chain_identity"
+      file: "LeanPool/DiscreteSoliton/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.peierls_pinning_difference"
+      file: "LeanPool/DiscreteSoliton/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.stability_slope_criterion"
+      file: "LeanPool/DiscreteSoliton/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.falsification_criteria"
+      file: "LeanPool/DiscreteSoliton/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.capstone_discrete_soliton"
+      file: "LeanPool/DiscreteSoliton/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) assisted with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    The DNLS equation is a declared candidate model, not derived from
+    the background record or from C19 dynamics. Real amplitudes only;
+    existence is stated for positive squared amplitude because Rat has
+    no square root. Tail decay is a finite-window bound, not an
+    infinite-lattice existence theorem. The stability criterion is the
+    branch-norm slope sign in the dimer reduction, not spectral
+    stability of the linearized half-line operator. Overlap with
+    PreparedStability and StringModes: those prove prepared-state
+    relaxation stability and linear string modes; this project
+    contains no splitting, relaxation iterate, tension, or mode
+    frequency and re-proves none of their mains.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with their exact
+    binders and hypotheses. Submission differs from Challenge only in
+    proof terms and imports the core modules directly. Imports lists
+    the root, core modules, and Submission, excluding Challenge. Root
+    module is doc-only.
