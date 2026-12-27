@@ -1,0 +1,194 @@
+slug: van-der-waals-critical-interface
+
+title: "Van der Waals critical interface: width kills condensation"
+
+summary: >-
+  Exact rational formalization of a candidate interface width adding
+  to the van der Waals excluded volume. No added numbers: attraction,
+  excluded volume, gas constant, temperature, volume, width, targets,
+  interval bounds, ramp starts and steps, scaling, and tolerance are
+  declared inputs; the only known relation used is the van der Waals
+  equation with critical volume three b, critical pressure a over
+  twenty-seven b squared, critical temperature eight a over twenty-
+  seven R b, the universal reduced equation, and the three-eighths
+  invariant, with the van der Waals record cited qualitatively only,
+  no measured value used, and no DOI asserted. The candidate effective
+  excluded volume is b plus sigma, so width raises critical volume,
+  lowers critical pressure and temperature, and kills condensation at
+  a declared temperature exactly past a critical width, while the
+  reduced equation and the three-eighths invariant do not move at all.
+  Interval readouts force sharp attainable bounds after intersecting
+  with the feasible range, ramps cross in finite steps, every
+  tolerance is attained, exact finite arrival is obstructed, and exact
+  kill criteria are proved. C19 foundation is Greg D. Partin's
+  construction, credited distinctly, not a coauthor, no C19 result
+  used. Candidate model only; physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.VanDerWaalsCriticalInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: VanDerWaalsCriticalInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/van-der-waals-critical-interface
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most of
+  the Lean proofs and carried out the formalization and pool port. Joe
+  Bolle is responsible for the submission, on branch
+  malahydeal/van-der-waals-critical-interface of malahydeal/lean-pool. Licenses
+  distinct: this Lean source Apache-2.0; background main paper Zenodo
+  DOI 10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
+  Partin MIT, credited distinctly, not a coauthor, no C19 result
+  used; van der Waals record cited qualitatively only, no measured
+  value used and no DOI asserted. No added numbers: declared inputs
+  only, all else falls out of the known van der Waals relation and
+  the specified dynamics.
+
+main_declarations:
+  - LeanPool.VanDerWaalsCriticalInterface.vdw_profile_exact
+  - LeanPool.VanDerWaalsCriticalInterface.condensation_regime_exact
+  - LeanPool.VanDerWaalsCriticalInterface.width_kills_condensation
+  - LeanPool.VanDerWaalsCriticalInterface.cross_readout_consistency
+  - LeanPool.VanDerWaalsCriticalInterface.width_identification
+  - LeanPool.VanDerWaalsCriticalInterface.monotonicity_exact
+  - LeanPool.VanDerWaalsCriticalInterface.interval_readout_bounds
+  - LeanPool.VanDerWaalsCriticalInterface.interval_width_bounds
+  - LeanPool.VanDerWaalsCriticalInterface.interval_common_width
+  - LeanPool.VanDerWaalsCriticalInterface.width_ramp_evolution
+  - LeanPool.VanDerWaalsCriticalInterface.temperature_and_spinodal_evolution
+  - LeanPool.VanDerWaalsCriticalInterface.accumulation_exact
+  - LeanPool.VanDerWaalsCriticalInterface.tolerance_attainment
+  - LeanPool.VanDerWaalsCriticalInterface.finite_arrival_obstruction
+  - LeanPool.VanDerWaalsCriticalInterface.driven_attainment
+  - LeanPool.VanDerWaalsCriticalInterface.width_regimes
+  - LeanPool.VanDerWaalsCriticalInterface.scaling_regimes
+  - LeanPool.VanDerWaalsCriticalInterface.degeneracy_obstruction
+  - LeanPool.VanDerWaalsCriticalInterface.falsification_kill_criteria
+  - LeanPool.VanDerWaalsCriticalInterface.capstone_van_der_waals_critical_interface
+
+main_results:
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.vdw_profile_exact
+    informal: >-
+      critical volume, pressure, temperature positive with sharp
+      bounds, three-eighths invariant, universal reduced law,
+      width recovered from critical volume and temperature,
+      squared critical-pressure readout.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.condensation_regime_exact
+    informal: >-
+      condensing, marginal, and supercritical regimes exact both
+      directions as width comparisons against the critical width;
+      margin and reduced-temperature sign exact.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.width_kills_condensation
+    informal: >-
+      sharp-condensing temperature brought by width to marginal at
+      exact critical width, supercritical past it, invariant
+      pinned at the crossing.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.cross_readout_consistency
+    informal: >-
+      two systems sharing one width recover the same width from
+      critical volume and temperature; invariant, temperature-
+      width and pressure-volume products exact; spinodal bound at
+      reduced volume one.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.width_identification
+    informal: >-
+      critical volume, temperature, and pressure readouts identify
+      width uniquely; recovered width inverts both ways; critical
+      width unique.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.monotonicity_exact
+    informal: >-
+      critical volume and pressure rise with width while critical
+      pressure and temperature fall; recovered width monotone in
+      each readout on its side.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.interval_readout_bounds
+    informal: >-
+      interval critical-temperature readout forces sharp
+      recovered-width bounds after intersecting with the feasible
+      range, exact span, every width between attained.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.interval_width_bounds
+    informal: >-
+      width interval traps critical volume, pressure, temperature,
+      margin, and pressure on their monotone sides.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.interval_common_width
+    informal: >-
+      two systems sharing one width have overlapping recovered
+      intervals containing that width.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.width_ramp_evolution
+    informal: >-
+      width ramp lowers critical temperature and raises critical
+      volume each step, crosses the critical width in finite steps
+      and stays supercritical past it.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.temperature_and_spinodal_evolution
+    informal: >-
+      temperature ramp crosses critical temperature in finite
+      steps and stays past; margin falls by the step; reduced-
+      temperature ramp crosses the spinodal bound and slope turns
+      nonpositive.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.accumulation_exact
+    informal: >-
+      accumulated width exact quadratic closed form with step
+      recurrence, ramp and accumulation exceed any bound.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.tolerance_attainment
+    informal: >-
+      every tolerance by wide width driving critical temperature
+      and pressure down and critical volume up, and by narrow
+      width toward sharp critical temperature.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.finite_arrival_obstruction
+    informal: >-
+      zero critical temperature and pressure obstructed at finite
+      width; sharp values exactly at zero width; strict movement
+      at positive width.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.driven_attainment
+    informal: >-
+      driven critical-volume, critical-temperature, and pressure
+      targets attained uniquely inside their true feasible ranges.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.width_regimes
+    informal: >-
+      zero width sharp, width equal to excluded volume doubles it
+      with exact critical ratios, double width triples it, margin
+      zero at critical width.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.scaling_regimes
+    informal: >-
+      joint attraction, volume, width, and temperature scaling
+      leaves pressure and critical pressure invariant while
+      critical volume, temperature, and recovered widths scale.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.degeneracy_obstruction
+    informal: >-
+      no single critical-volume, critical-temperature, or
+      critical-pressure readout across systems returns width, by
+      explicit witness pairs.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: readouts outside feasible ranges,
+      invariant pinned, disjoint recovered intervals, recovered-
+      width mismatch between systems.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.capstone_van_der_waals_critical_interface
+    informal: >-
+      capstone conjunction: width kills condensation at exact
+      critical width while invariant and reduced law stay pinned;
+      single-readout degeneracy. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 82C20
+  - 35Q60
