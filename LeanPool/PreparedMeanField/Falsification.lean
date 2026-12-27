@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -11,7 +12,6 @@ public import LeanPool.PreparedMeanField.Regimes
 # Kill criteria and capstone
 
 Candidate only. Claims only what is proved below.
-Lean core only, no Mathlib.
 
 Falsification criteria are exact contrapositives of the
 proved laws: a nonuniform profile fixed at nonzero rate,

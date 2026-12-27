@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -11,7 +12,6 @@ public import LeanPool.PreparedMeanField.Energy
 # Rate regimes: contraction, reflection, expansion
 
 Candidate only. Claims only what is proved below.
-Lean core only, no Mathlib.
 
 The rate `t` has exact regimes, read off the deviation
 scale `1 - t`. Inside `0 < t < 2` the second moment

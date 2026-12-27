@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -11,28 +12,30 @@ public import LeanPool.PreparedMeanField.Moments
 # Chain energy law and the symmetric threshold
 
 Candidate only. Claims only what is proved below.
-Lean core only, no Mathlib.
 
 Mean-field iteration rescales every deviation by the same
 factor, so adjacent jumps rescale by that factor and the
 merged bond coupling rescales by its square. The full
 chain energy of every iterate is therefore the uniform
 energy plus an exact polynomial in the deviation scale,
-with the interface coupling entering the quadratic
-coefficient alongside `compFpp (mean) / 2`.
+whose quadratic coefficient is half the second derivative
+at the mean times the second deviation moment, plus half the
+coupling times the sum of squared adjacent jumps.
 
 For symmetric profiles (odd deviation moments vanish)
 the energy change factors exactly: scale squared minus
 one, times a bracket built from the even moments. The
-sign of the bracket is the exact dissipation threshold.
+sign of the bracket gives the exact local-energy trichotomy
+when the squared deviation scale is strictly below one.
 In the convex region the bracket is nonnegative and
 averaging dissipates; inside the concave band, at small
 enough deviation, the bracket is negative and averaging
-strictly raises the local energy: the mean-field shadow
-of phase separation, proved at the existing witnesses
-mean `361` (anti-dissipates) and mean `177`
-(dissipates). Declared dynamics only; no claim about
-full C19 relaxation.
+strictly raises the local energy relative to the initial profile.
+At rates `0 < t ≤ 1` and times `n ≥ 1`, the pair at mean `361`
+has greater local energy than its initial value, and the pair
+at mean `177` has lower local energy than its initial value.
+The closed-form orbit tends to the uniform mean in both cases,
+and reaches it in one step at unit rate.
 -/
 
 namespace LeanPool.PreparedMeanField
@@ -189,9 +192,8 @@ theorem symmetric_energy_diff (S0 t : Rat) (xs : List Rat)
   rw [hn, h0, h3, h5]
   grind
 
-/-- Main 6: exact chain energy moment law. Interface
-coupling joins the quadratic coefficient; nothing else
-about the bonds enters. -/
+/-- The quadratic coefficient of the chain energy is half the second derivative at the mean
+times the second deviation moment plus half the coupling times the sum of squared jumps. -/
 theorem chain_energy_moment_law (S0 kappa t : Rat)
     (xs : List Rat) (n : Nat) :
     stabChainEnergy S0 kappa (mfIter t n xs)
@@ -252,10 +254,8 @@ theorem coupling_scaling (kappa t : Rat) (xs : List Rat)
       hcoup
     grind
 
-/-- Main 8: symmetric threshold trichotomy. Inside the
-contraction regime the sign of the even-moment bracket
-decides dissipation, neutrality, or anti-dissipation
-exactly. -/
+/-- For a symmetric profile and squared deviation scale below one, the sign of the
+even-moment bracket gives the exact local energy comparison with the initial profile. -/
 theorem symmetric_threshold (S0 t : Rat) (xs : List Rat)
     (n : Nat) (hsym : mfSymmetric xs)
     (hu : geomPow (1 - t) n * geomPow (1 - t) n < 1) :
@@ -535,10 +535,8 @@ theorem mfSymmetric_pair_177 : mfSymmetric [178, 176] := by
   · show (178 - 177) ^ 5 + ((176 - 177) ^ 5 + 0) = 0
     grind
 
-/-- Main 11: band witness. The pair at mean `361`, deep
-inside the concave band, strictly gains local energy
-under every contracting averaging step: uniform is not
-the attractor of the declared dynamics there. -/
+/-- For `0 < t ≤ 1` and `n ≥ 1`, the pair at concave mean `361` has greater local energy
+than its initial value. Its orbit tends to the uniform mean. -/
 theorem witness_361_antidissipates (S0 t : Rat) (n : Nat)
     (h0 : 0 < t) (h1 : t ≤ 1) (hn : 1 ≤ n) :
     stabLocal S0 [362, 360]
@@ -562,9 +560,8 @@ theorem witness_361_antidissipates (S0 t : Rat) (n : Nat)
   unfold mfC2 mfC4 mfC6
   grind
 
-/-- Main 12: convex witness. The pair at mean `177`, on
-the convex side by the merged bound, strictly loses
-local energy under every contracting averaging step. -/
+/-- For `0 < t ≤ 1` and `n ≥ 1`, the pair at convex mean `177` has lower local energy
+than its initial value. -/
 theorem witness_177_dissipates (S0 t : Rat) (n : Nat)
     (h0 : 0 < t) (h1 : t ≤ 1) (hn : 1 ≤ n) :
     stabLocal S0 (mfIter t n [178, 176])

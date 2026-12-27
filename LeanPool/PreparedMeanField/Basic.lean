@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -13,16 +14,13 @@ public import LeanPool.PreparedStability.Dynamics
 # Prepared mean-field dynamics: N-site averaging
 
 Candidate only. Claims only what is proved below.
-Lean core only, no Mathlib.
 
-Deep extension of the merged `PreparedStability` package:
+The energy law extends the merged `PreparedStability` package:
 its `Potential`, `Chain`, and `Dynamics` modules are
-imported directly. No unmerged package is used. The merged
-`Dynamics` module proves exact two-site transfer
-relaxation and names chain dynamics among what it does
-not prove. This package proves the N-site mean-field
-version: every site moves the same fraction `t` of the
-way toward the profile mean,
+imported directly and transitively use Mathlib. The merged
+`Dynamics` module proves exact two-site transfer relaxation.
+In the finite mean-field update, every site moves the same
+fraction `t` of the way toward the profile mean,
 
   `x -> x + t * (mean - x)`,
 
@@ -32,8 +30,11 @@ physical relaxation rate is claimed. What is proved is
 exact: sum, mean, and length are conserved; the iterate
 has the closed form `mean + (1 - t)^n * (x - mean)` at
 every site; on a pair the step is exactly the merged
-two-site `relaxStep`, so this is a genuine extension of
-the merged dynamics, not a parallel definition.
+two-site `relaxStep`. The earlier `SectorPhaseEvolution`
+formalization gives the same finite mean-field update,
+mean conservation, explicit iterates, and variance stability.
+Here the list formulation supplies the deviation moments and
+bond jumps used by the exact energy laws.
 
 C19 input is Greg D. Partin's published action, credited
 distinctly; he is not a coauthor and no C19Core theorem

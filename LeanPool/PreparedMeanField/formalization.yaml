@@ -5,12 +5,42 @@ version: "v0.4"
 project:
   name: "Prepared mean-field dynamics: exact moment energy law, spinodal anti-dissipation"
   description: >-
-    N-site mean-field averaging extension of merged PreparedStability Dynamics: every site moves fraction t toward the profile mean, declared model dynamics separate from full C19. Sum mean length conserved, iterate closed form deviation scale (1-t)^n, pair case exactly merged relaxStep. Local and chain energy of every iterate are exact polynomials in the deviation scale with deviation-moment coefficients, quadratic coefficient compFpp(mean)/2 plus bond coupling. Symmetric profiles have exact bracket sign threshold: convex mean dissipates, small band profile anti-dissipates, witness pair mean 361 gains energy and mean 177 loses it under every contracting step. Fixed points exactly uniform at nonzero rate, tolerance attainment by Bernoulli bound, unit-rate finite arrival, rate-two reflection period two, expansion obstruction outside [0,2]. C19 action Greg D. Partin published model credited distinctly not coauthor no C19Core imported. Candidate only: preparation existence, full C19 stability, measured bounce remain open.
+    The declared finite averaging rule gives exact local and chain energy
+    polynomials in the deviation scale (1 - t)^n with coefficients from
+    the initial profile. The chain quadratic coefficient is half the
+    second derivative at the mean times the second deviation moment, plus
+    half the coupling times the sum of squared adjacent jumps. For symmetric
+    profiles and squared deviation scale below one, the even-moment bracket
+    gives the exact local energy comparison with the initial profile.
+    For 0 < t ≤ 1 and n ≥ 1, the mean-361 iterate has greater local energy
+    than its initial pair, and the mean-177 iterate has lower local energy
+    than its initial pair. Both orbits approach the uniform mean, with
+    one-step arrival at unit rate. SectorPhaseEvolution already gives the
+    finite averaging rule, mean conservation, explicit iterates, and variance
+    stability. The two-site case here agrees with PreparedStability, which
+    supplies the energy and incorporates the 361 and 19 inputs from Greg D.
+    Partin's C19 action. The dependencies include Mathlib.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: "Original PreparedMeanField Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/ed9a18b7cbaefd9d8ae07074ed999a09b79ac0bc/LeanPool/PreparedMeanField"
+    type: "original-proof"
+    relationship: "adapts"
+    license: "Apache-2.0"
+  - title: "SectorPhaseEvolution"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/LeanPool/lean-pool/tree/e022ef93dcde4eaa014a0387bbe2e33f992ca517/LeanPool/SectorPhaseEvolution"
+    type: "formalization"
+    relationship: "background"
+    license: "Apache-2.0"
+    note: >-
+      Basic.step is the earlier finite mean-field update. Evolution proves
+      conservation of the mean, explicit iterates, and exact variance scaling.
+      The extension here gives the local and chain energy moment laws.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -74,13 +104,17 @@ status:
       informal: "local energy exact moment polynomial quadratic compFpp over two"
     - declaration: "LeanPool.PreparedMeanField.chain_energy_moment_law"
       file: "LeanPool/PreparedMeanField/Energy.lean"
-      informal: "chain energy moment law coupling in quadratic coefficient"
+      informal: >-
+        The chain quadratic coefficient is half the second derivative at the mean times
+        the second deviation moment plus half the coupling times the squared-jump sum
     - declaration: "LeanPool.PreparedMeanField.coupling_scaling"
       file: "LeanPool/PreparedMeanField/Energy.lean"
       informal: "bond energy squared scale contraction nonincrease"
     - declaration: "LeanPool.PreparedMeanField.symmetric_threshold"
       file: "LeanPool/PreparedMeanField/Energy.lean"
-      informal: "symmetric bracket sign trichotomy dissipation neutrality anti"
+      informal: >-
+        For symmetric profiles with squared deviation scale below one, the bracket sign
+        determines the local energy comparison with the initial profile
     - declaration: "LeanPool.PreparedMeanField.convex_dissipation"
       file: "LeanPool/PreparedMeanField/Energy.lean"
       informal: "convex mean symmetric averaging dissipates strict conditions"
@@ -89,10 +123,12 @@ status:
       informal: "small symmetric band profile averaging raises energy"
     - declaration: "LeanPool.PreparedMeanField.witness_361_antidissipates"
       file: "LeanPool/PreparedMeanField/Energy.lean"
-      informal: "pair mean 361 gains energy every contracting step"
+      informal: >-
+        At 0 < t ≤ 1 and n ≥ 1 the mean-361 iterate has higher local energy than its initial pair
     - declaration: "LeanPool.PreparedMeanField.witness_177_dissipates"
       file: "LeanPool/PreparedMeanField/Energy.lean"
-      informal: "pair mean 177 loses energy every contracting step"
+      informal: >-
+        At 0 < t ≤ 1 and n ≥ 1 the mean-177 iterate has lower local energy than its initial pair
     - declaration: "LeanPool.PreparedMeanField.fixed_point_iff"
       file: "LeanPool/PreparedMeanField/Regimes.lean"
       informal: "fixed exactly zero rate or uniform profile"
@@ -151,12 +187,6 @@ fidelity:
 review:
   status: "agent-reviewed"
   note: >-
-    Local mirror build with Lean v4.36.0 and warningAsError over
-    entry, five core modules, Submission, and Imports, importing
-    the local PreparedStability Potential, Chain, and Dynamics
-    modules; Challenge compiled under a local challenge_pair stub
-    with exactly twenty expected sorry warnings; axiom audit of
-    all twenty mains shows only propext, Classical.choice,
-    Quot.sound. Real LeanPoolLinters, mk_all check, upstream
-    challenge checker, and card schema were not run in a pool
-    checkout. Imports excludes Challenge.
+    The project modules and their local dependency closure compile
+    with Lean 4.36.0, warnings as errors, and the repository compiler
+    plugin. The repository checker validates all twenty paired exercises.

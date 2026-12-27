@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -11,7 +12,6 @@ public import LeanPool.PreparedMeanField.Basic
 # Deviation moments and the exact energy moment law
 
 Candidate only. Claims only what is proved below.
-Lean core only, no Mathlib.
 
 The compensated site energy `compF` is a degree-six
 polynomial, so the local energy of a scaled-deviation
@@ -58,7 +58,8 @@ of `m`. -/
   1 / (4 * 19 ^ 8)
 
 theorem mfC2_eq (m : Rat) : mfC2 m = compFpp m / 2 := by
-  unfold mfC2 compFpp; grind
+  unfold mfC2 compFpp DensityGradient.compFpp
+  grind
 
 theorem mfC4_nonneg (m : Rat) : 0 ≤ mfC4 m := by
   unfold mfC4
@@ -76,7 +77,7 @@ theorem compF_expand (S0 m d : Rat) :
       = compF S0 m + mfC1 m * d + mfC2 m * d ^ 2
         + mfC3 m * d ^ 3 + mfC4 m * d ^ 4
         + mfC5 m * d ^ 5 + mfC6 * d ^ 6 := by
-  unfold compF mfC1 mfC2 mfC3 mfC4 mfC5 mfC6
+  unfold compF DensityGradient.compF mfC1 mfC2 mfC3 mfC4 mfC5 mfC6
   grind
 
 theorem mul_pow' (s d : Rat) :

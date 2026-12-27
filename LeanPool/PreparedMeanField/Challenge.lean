@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -9,19 +10,13 @@ meta import LeanPoolLinters.Challenge
 
 public import LeanPool.PreparedMeanField.Falsification
 
+open LeanPool.PreparedMeanField LeanPool.PreparedStability
+
 challenge_pair
 
-namespace LeanPool.PreparedMeanField
+/-! Exercises for the public energy-moment and averaging theorems. -/
 
-public section
-
-open LeanPool.PreparedStability
-
-/-! Challenge statements are generated restatements of the main
-results, marked non-evidence. They differ from the paired
-Submission only in proof terms. -/
-
-public theorem mean_field_profile_challenge :
+public theorem exercise_mean_field_profile :
     ∀ (t : Rat) (xs : List Rat) (n : Nat),
       (mfStep t xs).length = xs.length
             ∧ stabSum (mfStep t xs) = stabSum xs
@@ -32,38 +27,38 @@ public theorem mean_field_profile_challenge :
             ∧ mfStep t [] = []
             ∧ (∀ x : Rat, mfStep t [x] = [x])
             ∧ (xs ≠ [] →
-                (xs.length : Rat) * mfMean xs = stabSum xs) := by
+                (xs.length : Rat) * mfMean xs = stabSum xs) :=
   sorry
 
-public theorem pair_reduction_challenge :
+public theorem exercise_pair_reduction :
     ∀ (t a b : Rat) (n : Nat),
       mfStep t [a, b]
               = [(relaxStep t a b).1, (relaxStep t a b).2]
             ∧ mfIter t n [a, b]
-              = [(relaxIter t n (a, b)).1, (relaxIter t n (a, b)).2] := by
+              = [(relaxIter t n (a, b)).1, (relaxIter t n (a, b)).2] :=
   sorry
 
-public theorem iterate_closed_form_challenge :
+public theorem exercise_iterate_closed_form :
     ∀ (t : Rat) (xs : List Rat) (n : Nat),
       mfIter t n xs
               = xs.map (fun x =>
                   mfMean xs + geomPow (1 - t) n * (x - mfMean xs))
             ∧ mfStep 1 xs
               = xs.map (fun _ => mfMean xs)
-            ∧ mfStep 0 xs = xs := by
+            ∧ mfStep 0 xs = xs :=
   sorry
 
-public theorem moment_scaling_challenge :
+public theorem exercise_moment_scaling :
     ∀ (t : Rat) (xs : List Rat) (n k : Nat),
       mfMoment k (mfMean xs) (mfIter t n xs)
               = geomPow (1 - t) n ^ k * mfMoment k (mfMean xs) xs
             ∧ mfMoment 1 (mfMean xs) (mfIter t n xs) = 0
             ∧ 0 ≤ mfMoment 2 (mfMean xs) xs
             ∧ (mfMoment 2 (mfMean xs) xs = 0
-                ↔ ∀ x ∈ xs, x = mfMean xs) := by
+                ↔ ∀ x ∈ xs, x = mfMean xs) :=
   sorry
 
-public theorem energy_moment_law_challenge :
+public theorem exercise_energy_moment_law :
     ∀ (S0 t : Rat) (xs : List Rat) (n : Nat),
       stabLocal S0 (mfIter t n xs)
               = (xs.length : Rat) * compF S0 (mfMean xs)
@@ -77,10 +72,10 @@ public theorem energy_moment_law_challenge :
                   * mfMoment 5 (mfMean xs) xs
                 + mfC6 * geomPow (1 - t) n ^ 6
                   * mfMoment 6 (mfMean xs) xs
-            ∧ mfC2 (mfMean xs) = compFpp (mfMean xs) / 2 := by
+            ∧ mfC2 (mfMean xs) = compFpp (mfMean xs) / 2 :=
   sorry
 
-public theorem chain_energy_moment_law_challenge :
+public theorem exercise_chain_energy_moment_law :
     ∀ (S0 kappa t : Rat)
     (xs : List Rat) (n : Nat),
       stabChainEnergy S0 kappa (mfIter t n xs)
@@ -95,10 +90,10 @@ public theorem chain_energy_moment_law_challenge :
                 + mfC5 (mfMean xs) * geomPow (1 - t) n ^ 5
                   * mfMoment 5 (mfMean xs) xs
                 + mfC6 * geomPow (1 - t) n ^ 6
-                  * mfMoment 6 (mfMean xs) xs := by
+                  * mfMoment 6 (mfMean xs) xs :=
   sorry
 
-public theorem coupling_scaling_challenge :
+public theorem exercise_coupling_scaling :
     ∀ (kappa t : Rat) (xs : List Rat)
     (n : Nat),
       stabCoupling kappa (mfIter t n xs)
@@ -106,10 +101,10 @@ public theorem coupling_scaling_challenge :
                 * stabCoupling kappa xs
             ∧ (0 ≤ kappa → 0 < t → t ≤ 1 → 1 ≤ n →
                 stabCoupling kappa (mfIter t n xs)
-                  ≤ stabCoupling kappa xs) := by
+                  ≤ stabCoupling kappa xs) :=
   sorry
 
-public theorem symmetric_threshold_challenge :
+public theorem exercise_symmetric_threshold :
     ∀ (S0 t : Rat) (xs : List Rat)
     (n : Nat) (_hsym : mfSymmetric xs)
     (_hu : geomPow (1 - t) n * geomPow (1 - t) n < 1),
@@ -136,10 +131,10 @@ public theorem symmetric_threshold_challenge :
                 + mfC6 * mfMoment 6 (mfMean xs) xs
                   * (geomPow (1 - t) n * geomPow (1 - t) n
                       * (geomPow (1 - t) n * geomPow (1 - t) n)
-                    + geomPow (1 - t) n * geomPow (1 - t) n + 1) < 0) := by
+                    + geomPow (1 - t) n * geomPow (1 - t) n + 1) < 0) :=
   sorry
 
-public theorem convex_dissipation_challenge :
+public theorem exercise_convex_dissipation :
     ∀ (S0 t : Rat) (xs : List Rat)
     (n : Nat) (_hsym : mfSymmetric xs)
     (_hconv : 0 ≤ compFpp (mfMean xs))
@@ -148,10 +143,10 @@ public theorem convex_dissipation_challenge :
             ∧ (0 < compFpp (mfMean xs)
                 → 0 < mfMoment 2 (mfMean xs) xs
                 → stabLocal S0 (mfIter t n xs)
-                  < stabLocal S0 xs) := by
+                  < stabLocal S0 xs) :=
   sorry
 
-public theorem spinodal_antidissipation_challenge :
+public theorem exercise_spinodal_antidissipation :
     ∀ (S0 t : Rat) (xs : List Rat)
     (n : Nat) (_hsym : mfSymmetric xs)
     (_hu : geomPow (1 - t) n * geomPow (1 - t) n < 1)
@@ -160,50 +155,50 @@ public theorem spinodal_antidissipation_challenge :
         + 3 * (mfC6 * mfMoment 6 (mfMean xs) xs)
       < - (mfC2 (mfMean xs)
           * mfMoment 2 (mfMean xs) xs)),
-      stabLocal S0 xs < stabLocal S0 (mfIter t n xs) := by
+      stabLocal S0 xs < stabLocal S0 (mfIter t n xs) :=
   sorry
 
-public theorem witness_361_antidissipates_challenge :
+public theorem exercise_witness_361_antidissipates :
     ∀ (S0 t : Rat) (n : Nat)
     (_h0 : 0 < t) (_h1 : t ≤ 1) (_hn : 1 ≤ n),
       stabLocal S0 [362, 360]
-            < stabLocal S0 (mfIter t n [362, 360]) := by
+            < stabLocal S0 (mfIter t n [362, 360]) :=
   sorry
 
-public theorem witness_177_dissipates_challenge :
+public theorem exercise_witness_177_dissipates :
     ∀ (S0 t : Rat) (n : Nat)
     (_h0 : 0 < t) (_h1 : t ≤ 1) (_hn : 1 ≤ n),
       stabLocal S0 (mfIter t n [178, 176])
-            < stabLocal S0 [178, 176] := by
+            < stabLocal S0 [178, 176] :=
   sorry
 
-public theorem fixed_point_iff_challenge :
+public theorem exercise_fixed_point_iff :
     ∀ (t : Rat) (xs : List Rat),
       mfStep t xs = xs
-            ↔ t = 0 ∨ ∀ x ∈ xs, x = mfMean xs := by
+            ↔ t = 0 ∨ ∀ x ∈ xs, x = mfMean xs :=
   sorry
 
-public theorem contraction_tolerance_challenge :
+public theorem exercise_contraction_tolerance :
     ∀ {t : Rat} (_h0 : 0 < t)
     (_h1 : t ≤ 1) (xs : List Rat) {eps : Rat} (_heps : 0 < eps),
       ∃ n : Nat,
             mfMoment 2 (mfMean xs) (mfIter t n xs) < eps
               ∧ mfMoment 2 (mfMean xs) (mfIter t n xs)
                 = geomPow (1 - t) n * geomPow (1 - t) n
-                  * mfMoment 2 (mfMean xs) xs := by
+                  * mfMoment 2 (mfMean xs) xs :=
   sorry
 
-public theorem finite_arrival_t_one_challenge :
+public theorem exercise_finite_arrival_t_one :
     ∀ (S0 kappa : Rat) (xs : List Rat)
     (n : Nat) (_hn : 1 ≤ n),
       mfIter 1 n xs = xs.map (fun _ => mfMean xs)
             ∧ stabLocal S0 (mfIter 1 n xs)
               = (xs.length : Rat) * compF S0 (mfMean xs)
             ∧ stabCoupling kappa (mfIter 1 n xs) = 0
-            ∧ mfMoment 2 (mfMean xs) (mfIter 1 n xs) = 0 := by
+            ∧ mfMoment 2 (mfMean xs) (mfIter 1 n xs) = 0 :=
   sorry
 
-public theorem reflection_t_two_challenge :
+public theorem exercise_reflection_t_two :
     ∀ (kappa : Rat) (xs : List Rat)
     (n : Nat),
       mfIter 2 (n + 2) xs = mfIter 2 n xs
@@ -211,10 +206,10 @@ public theorem reflection_t_two_challenge :
               = mfMoment 2 (mfMean xs) xs
             ∧ stabCoupling kappa (mfIter 2 n xs)
               = stabCoupling kappa xs
-            ∧ mfStep 2 xs = xs.map (fun x => 2 * mfMean xs - x) := by
+            ∧ mfStep 2 xs = xs.map (fun x => 2 * mfMean xs - x) :=
   sorry
 
-public theorem expansion_obstruction_challenge :
+public theorem exercise_expansion_obstruction :
     ∀ {t : Rat}
     (_ht : t < 0 ∨ 2 < t) (xs : List Rat)
     (_hm2 : 0 < mfMoment 2 (mfMean xs) xs) (n : Nat),
@@ -222,10 +217,10 @@ public theorem expansion_obstruction_challenge :
               ≤ mfMoment 2 (mfMean xs) (mfIter t n xs)
             ∧ mfMoment 2 (mfMean xs) (mfIter t n xs)
               < mfMoment 2 (mfMean xs) (mfIter t (n + 1) xs)
-            ∧ 0 < mfMoment 2 (mfMean xs) (mfIter t n xs) := by
+            ∧ 0 < mfMoment 2 (mfMean xs) (mfIter t n xs) :=
   sorry
 
-public theorem admissible_regimes_challenge :
+public theorem exercise_admissible_regimes :
     ∀ (t : Rat) (xs : List Rat)
     (_hm2 : 0 < mfMoment 2 (mfMean xs) xs),
       ((1 - t) * (1 - t) < 1 ↔ 0 < t ∧ t < 2)
@@ -239,10 +234,10 @@ public theorem admissible_regimes_challenge :
                   = mfMoment 2 (mfMean xs) xs)
             ∧ (t < 0 ∨ 2 < t →
                 mfMoment 2 (mfMean xs) xs
-                  < mfMoment 2 (mfMean xs) (mfStep t xs)) := by
+                  < mfMoment 2 (mfMean xs) (mfStep t xs)) :=
   sorry
 
-public theorem falsification_criteria_challenge :
+public theorem exercise_falsification_criteria :
     (∀ (t : Rat) (xs : List Rat),
             mfStep t xs = xs → t ≠ 0
               → ∀ x ∈ xs, x = mfMean xs)
@@ -268,10 +263,10 @@ public theorem falsification_criteria_challenge :
               t < 0 ∨ 2 < t → 1 ≤ n
                 → mfMoment 2 (mfMean xs) (mfIter t n xs)
                   ≤ mfMoment 2 (mfMean xs) xs
-                → mfMoment 2 (mfMean xs) xs = 0) := by
+                → mfMoment 2 (mfMean xs) xs = 0) :=
   sorry
 
-public theorem capstone_prepared_mean_field_challenge :
+public theorem exercise_capstone_prepared_mean_field :
     (∀ (t : Rat) (xs : List Rat) (n : Nat),
             mfMean (mfIter t n xs) = mfMean xs
               ∧ mfIter t n xs
@@ -314,8 +309,5 @@ public theorem capstone_prepared_mean_field_challenge :
               t < 0 ∨ 2 < t
                 → 0 < mfMoment 2 (mfMean xs) xs
                 → mfMoment 2 (mfMean xs) xs
-                  ≤ mfMoment 2 (mfMean xs) (mfIter t n xs)) := by
+                  ≤ mfMoment 2 (mfMean xs) (mfIter t n xs)) :=
   sorry
-
-end
-end LeanPool.PreparedMeanField

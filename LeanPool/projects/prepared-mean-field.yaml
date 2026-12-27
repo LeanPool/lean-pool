@@ -3,7 +3,21 @@ slug: prepared-mean-field
 title: "Prepared mean-field dynamics: exact moment energy law, spinodal anti-dissipation"
 
 summary: >-
-  N-site mean-field averaging extension of merged PreparedStability Dynamics: every site moves fraction t toward the profile mean, declared model dynamics separate from full C19. Sum mean length conserved, iterate closed form deviation scale (1-t)^n, pair case exactly merged relaxStep. Local and chain energy of every iterate are exact polynomials in the deviation scale with deviation-moment coefficients, quadratic coefficient compFpp(mean)/2 plus bond coupling. Symmetric profiles have exact bracket sign threshold: convex mean dissipates, small band profile anti-dissipates, witness pair mean 361 gains energy and mean 177 loses it under every contracting step. Fixed points exactly uniform at nonzero rate, tolerance attainment by Bernoulli bound, unit-rate finite arrival, rate-two reflection period two, expansion obstruction outside [0,2]. C19 action Greg D. Partin published model credited distinctly not coauthor no C19Core imported. Candidate only: preparation existence, full C19 stability, measured bounce remain open.
+  The declared finite averaging rule gives exact local and chain energy
+  polynomials in the deviation scale (1 - t)^n with coefficients from
+  the initial profile. The chain quadratic coefficient is half the
+  second derivative at the mean times the second deviation moment, plus
+  half the coupling times the sum of squared adjacent jumps. For symmetric
+  profiles and squared deviation scale below one, the even-moment bracket
+  gives the exact local energy comparison with the initial profile.
+  For 0 < t ≤ 1 and n ≥ 1, the mean-361 iterate has greater local energy
+  than its initial pair, and the mean-177 iterate has lower local energy
+  than its initial pair. Both orbits approach the uniform mean, with
+  one-step arrival at unit rate. SectorPhaseEvolution already gives the
+  finite averaging rule, mean conservation, explicit iterates, and variance
+  stability. The two-site case here agrees with PreparedStability, which
+  supplies the energy and incorporates the 361 and 19 inputs from Greg D.
+  Partin's C19 action. The dependencies include Mathlib.
 
 branch: mathematical physics
 
@@ -18,9 +32,10 @@ source:
   authors:
     - Joseph Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/ed9a18b7cbaefd9d8ae07074ed999a09b79ac0bc/LeanPool/PreparedMeanField
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/prepared-mean-field
+  commit: ed9a18b7cbaefd9d8ae07074ed999a09b79ac0bc
+  license: Apache-2.0
 
 license: Apache-2.0
 
@@ -81,13 +96,15 @@ main_results:
       local energy exact moment polynomial quadratic compFpp over two.
   - declaration: LeanPool.PreparedMeanField.chain_energy_moment_law
     informal: >-
-      chain energy moment law coupling in quadratic coefficient.
+      The chain quadratic coefficient is half the second derivative at the mean times
+      the second deviation moment plus half the coupling times the squared-jump sum.
   - declaration: LeanPool.PreparedMeanField.coupling_scaling
     informal: >-
       bond energy squared scale contraction nonincrease.
   - declaration: LeanPool.PreparedMeanField.symmetric_threshold
     informal: >-
-      symmetric bracket sign trichotomy dissipation neutrality anti.
+      For symmetric profiles with squared deviation scale below one, the bracket sign
+      determines the local energy comparison with the initial profile.
   - declaration: LeanPool.PreparedMeanField.convex_dissipation
     informal: >-
       convex mean symmetric averaging dissipates strict conditions.
@@ -96,10 +113,10 @@ main_results:
       small symmetric band profile averaging raises energy.
   - declaration: LeanPool.PreparedMeanField.witness_361_antidissipates
     informal: >-
-      pair mean 361 gains energy every contracting step.
+      At 0 < t ≤ 1 and n ≥ 1 the mean-361 iterate has higher local energy than its initial pair.
   - declaration: LeanPool.PreparedMeanField.witness_177_dissipates
     informal: >-
-      pair mean 177 loses energy every contracting step.
+      At 0 < t ≤ 1 and n ≥ 1 the mean-177 iterate has lower local energy than its initial pair.
   - declaration: LeanPool.PreparedMeanField.fixed_point_iff
     informal: >-
       fixed exactly zero rate or uniform profile.
@@ -134,6 +151,6 @@ tags:
   - spinodal
   - candidate-model
 
-msc2020:
+msc:
   - "82B20"
   - "82B26"
