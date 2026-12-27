@@ -7,6 +7,9 @@ Authors: Joseph Bolle, Kai
 module
 
 public import LeanPool.DesiSigmaDensity.Falsification
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # The coupled mechanism, the moving target, and the pinned falsifier
@@ -28,13 +31,13 @@ the exact closed form in `coupled_moving_target_closed_form`,
 with both the `(3/4)^n` width memory and the `(7/8)^n` density
 forcing visible. Nothing is refit to obtain these formulas.
 
-Pinned inputs, fixed falsifier. Every declared input is pinned to
-one exact rational in `pinned_inputs_fixed_falsifier`: the DESI
+Pinned inputs, fixed falsifier. The numerical parameters used in the trajectory are pinned to
+exact rationals in `pinned_inputs_fixed_falsifier`: the DESI
 timing inputs, the sigma candidates, the candidate width, the
 tangent ratio, critical density, and both relaxation rates. The
 falsifier is the exact prediction those pinned values force at
-each step count: an observed phase, density, or width different
-from the pinned prediction cannot be a trajectory of this model.
+each step count: a phase, density, or width different from the prediction excludes
+that coordinate of the trajectory for the stated start and step count.
 Changing any input, including refitting the DESI timing inputs
 against a different baseline, is a different model with a
 different prediction; it does not move this falsifier.
@@ -47,9 +50,11 @@ equilibrium the width and density stay put and only the DESI
 phase advances, at the declared rate.
 
 Source roles, kept distinct. DESI Collaboration DR2 BAO
-measurements (arXiv:2503.14738, arXiv:2503.14739) are the data
-behind the stated timing inputs; no data are entered and this is
-not a DESI Collaboration fit. Planck Collaboration 2018 results
+measurements (arXiv:2503.14738, arXiv:2503.14739) provide BAO
+background. Bolle Appendix D.2.2 and D.3.3 give the chosen span and
+illustrative timing inputs. The formal phase clock takes the
+difference of reciprocal rounded periods, while the appendix also
+reports rounded angular frequencies. Planck Collaboration 2018 results
 VI (Astron. Astrophys. 641, A6 (2020), arXiv:1807.06209) supplied
 the fixed baseline cosmology against which the stated timing
 inputs were obtained upstream; no Planck value is entered here,
@@ -60,11 +65,10 @@ paper, https://doi.org/10.5281/zenodo.24525538, is CC BY
 background for the wider candidate model, not the licensed Lean
 source and not formalized as a whole. C19 lattice context is
 Greg D. Partin's work under the MIT license, distinct from both
-the CC BY paper and this Apache-2.0 Lean source; no C19 code or
-result is copied, used, or restated. Sigma remains a candidate
-only and is not derived. Provenance is a mix: Joseph Bolle
-directed, designed, and reviewed the model; Kai (AI assistant)
-carried out the Lean formalization, audit, and LeanPool port.
+the CC BY paper and this Apache-2.0 Lean source. The original Lean
+revision supplies the stipulated tangent coefficient and sector shares.
+Joseph Bolle directed, designed, and reviewed the model. Kai, an AI
+assistant, wrote most of the Lean proofs.
 -/
 
 namespace LeanPool.DesiSigmaDensity
@@ -250,10 +254,9 @@ theorem evolve_coupled_step (s : State) :
   · rw [evolve_phase]
     unfold phaseStep phaseRateOf period1 period2; grind
 
-/-- MAIN: pinned inputs and the fixed falsifier. Every declared
-input is pinned to one exact rational, and the exact phase,
-density, and width predictions those values force exclude every
-different observation at every step count. A refit is a different
+/-- Numerical trajectory parameters and their prediction. For a fixed
+initial state and step count, any other phase, density, or width
+value differs from the model prediction. A refit is a different
 model; it does not move this falsifier. -/
 theorem pinned_inputs_fixed_falsifier :
     period1 = 278 / 10 ∧ period2 = 126 / 10 ∧
@@ -458,3 +461,52 @@ theorem coupled_width_density_forcing {s t : State}
   unfold coupledWidthPrediction
   rw [hw]
   grind
+
+/-- The lag of the width behind the target at the state's own density. -/
+@[expose] def widthTrackingError (s : State) : Rat := s.width - targetWidth s.density
+
+/-- The current-target error includes the change of target during the step. -/
+theorem evolve_width_tracking_error (s : State) :
+    widthTrackingError (evolve s) = (3 / 4) * widthTrackingError s +
+      (widthCand * tangentRatio / 8) * (s.density - criticalDensity) := by
+  unfold widthTrackingError
+  rw [evolve_width, evolve_density, widthStep_eq, densityStep_eq]
+  unfold targetWidth
+  ring
+
+/-- Exact error against the moving target after any number of coupled steps. -/
+theorem iterState_width_tracking_error (s : State) (n : Nat) :
+    widthTrackingError (iterState n s) =
+      powRat (3 / 4) n *
+        (widthTrackingError s - widthCand * tangentRatio * (s.density - criticalDensity)) +
+      powRat (7 / 8) n * (widthCand * tangentRatio * (s.density - criticalDensity)) := by
+  unfold widthTrackingError
+  have width := coupled_width_error_closed_form s n
+  have target := moving_target_gap s n
+  have initial := targetWidth_sub_equilibrium s.density
+  simp only [couplingSlope, criticalDensity] at width target initial ⊢
+  linear_combination width - target + powRat (3 / 4) n * initial
+
+/-- Starting at density zero, one can hit the new target from a different width
+or cross it in one step. Both starting widths lie in the stated width box. -/
+theorem moving_target_hit_and_cross :
+    (∃ s : State, s.density = 0 ∧ InInterval 0 1 s.width ∧
+      0 < widthTrackingError s ∧ widthTrackingError (evolve s) = 0) ∧
+      (∃ s : State, s.density = 0 ∧ InInterval 0 1 s.width ∧
+        0 < widthTrackingError s ∧ widthTrackingError (evolve s) < 0) := by
+  constructor
+  · refine ⟨⟨0, targetWidth 0 + 4 * (targetWidth (1 / 8) - targetWidth 0) / 3, 0⟩,
+      rfl, ?_, ?_, ?_⟩
+    all_goals
+      norm_num [InInterval, widthTrackingError, targetWidth, widthCand, tangentRatio,
+        evolve, densityStep, widthStep, criticalDensity, relaxDensity, relaxWidth]
+  · refine ⟨⟨0, (targetWidth 0 + targetWidth (1 / 8)) / 2, 0⟩, rfl, ?_, ?_, ?_⟩
+    all_goals
+      norm_num [InInterval, widthTrackingError, targetWidth, widthCand, tangentRatio,
+        evolve, densityStep, widthStep, criticalDensity, relaxDensity, relaxWidth]
+
+end
+
+end DesiSigmaDensity
+
+end LeanPool

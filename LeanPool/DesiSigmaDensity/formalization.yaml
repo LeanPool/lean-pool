@@ -1,210 +1,251 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-
-version: "v0.4"
-
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
 project:
-  name: "DESI timing, candidate sigma width, and density sector under a specified evolution"
-  description: >-
-    Original exact rational formalization, AI provenance (Joseph
-    Bolle directed, designed, and reviewed the model; Kai, AI
-    assistant, carried out the Lean formalization, audit, and port),
-    of a specified discrete evolution: phase advance at the
-    declared DESI relative rate, width relaxation toward a density-
-    dependent candidate-width target, and density relaxation toward
-    critical density. Closed-form contraction, attainment and finite-
-    time non-attainment, sector preservation, beat correction, and
-    falsification bands, with candidate-sigma and chosen-fit fences as
-    headline results. The moving width target and the full coupled
-    trajectory are solved exactly, every declared input is pinned to
-    one exact rational, and the falsifier is the exact pinned
-    prediction; a refit is a different model. Declared constants are
-    inputs, not derived; no DESI data are entered and no fit is
-    recomputed.
-  authors: ["Joseph Bolle"]
-  responsible_maintainers: ["Joseph Bolle"]
-  license: "Apache-2.0"
-
+  name: Exact moving-target width relaxation and a separate rational phase clock
+  description: In the prescribed rational model, density relaxes toward one at rate 7/8 and width
+    relaxes toward the current density-dependent target. The width error relative to the moving target
+    is an exact sum of the 3/4 width mode and the 7/8 density mode. Explicit starts at density zero
+    hit or cross the new target in one step. No-overshoot, exact same-target contraction, and finite-time
+    non-attainment for width refer to the fixed-target scalar subsystem. The independent phase clock
+    uses the reciprocals of Bolle's illustrative rounded periods, and the amplitude bounds use free
+    sine inputs. The periods, width scale, tangent coefficient, and sector shares are supplied parameters.
+    The coupled density and width coordinates have a unique equilibrium, and the phase advances there
+    at the declared rate. The fixed parameters yield exact predictions for a given initial state
+    and step count.
+  authors:
+  - Joseph Bolle
+  - Kai
+  responsible_maintainers:
+  - Joseph Bolle
+  license: Apache-2.0
 sources:
-  - title: "The Superfluid Bubble Universe"
-    authors: ["Joseph Bolle"]
-    id: "https://doi.org/10.5281/zenodo.24525538"
-    type: "paper"
-    relationship: "background"
-    note: >-
-      Published CC BY paper, cited for background only: the wider
-      candidate model. This original Lean development (Joseph Bolle
-      direction, design, and review; Kai formalization) does not
-      formalize the paper as a whole, and the paper's CC BY
-      license is not the Lean license; the Lean code is Apache-2.0 under
-      the project card. Sigma and the width target are declared
-      candidates, not derived from the paper here.
-  - title: "DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints"
-    authors: ["DESI Collaboration"]
-    id: "https://arxiv.org/abs/2503.14738"
-    type: "paper"
-    relationship: "background"
-    note: >-
-      Phys. Rev. D 112, 083515 (2025), with DR2 Results I,
-      arXiv:2503.14739. Role: the BAO measurements behind the stated DESI
-      timing inputs (periods, amplitudes, span). No DESI data, likelihood,
-      or covariance are entered in Lean, the declared constants are taken
-      as stated, and the oscillation fit is not a DESI Collaboration fit.
-  - title: "Planck 2018 results. VI. Cosmological parameters"
-    authors: ["Planck Collaboration"]
-    id: "https://arxiv.org/abs/1807.06209"
-    type: "paper"
-    relationship: "background"
-    note: >-
-      Astron. Astrophys. 641, A6 (2020). Role: the fixed baseline
-      cosmology against which the stated DESI timing inputs were
-      obtained upstream. No Planck value, likelihood, or chain is
-      entered in Lean, normalized critical density 1 is not a Planck
-      value, and changing that baseline would change the inputs:
-      that refit is a different model and does not move the pinned
-      falsifier. The Planck Collaboration is not an author here.
-  - title: "C19 lattice programme"
-    authors: ["Greg D. Partin"]
-    id: "C19 (MIT-licensed)"
-    type: "paper"
-    relationship: "background"
-    note: >-
-      C19 lattice context for the wider programme is Greg D. Partin's
-      work, released under the MIT license, distinct from the CC BY
-      background paper and from this Apache-2.0 Lean source. No C19 code
-      or result is copied, used, or restated here; the tangent ratio and
-      sector shares enter only as declared rational inputs.
-
+- title: Original DesiSigmaDensity Lean formalization
+  authors:
+  - Joseph Bolle
+  - Kai
+  id: https://github.com/malahydeal/lean-pool/tree/d35062bedd16289789d765118d54aa8d2ed9de3b/LeanPool/DesiSigmaDensity
+  type: original-proof
+  relationship: other
+  license: Apache-2.0
+  note: This revision states the tangent coefficient and sector shares as rational model inputs.
+- title: 'The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular
+    Black Holes, and the Dark Sector'
+  authors:
+  - Joseph Bolle
+  id: 10.5281/zenodo.24525538
+  type: preprint
+  relationship: background
+  license: CC BY 4.0
+  location: Appendix D.2.2, PDF pp. 156–157, and D.3.3, PDF pp. 158–159.
+  note: The first section lists the eight observations and rounded lookback endpoints. The second
+    gives the illustrative periods, amplitudes and angular frequencies. Lean computes a separate
+    beat from the rounded periods.
+- title: 'DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints'
+  authors:
+  - DESI Collaboration
+  id: https://arxiv.org/abs/2503.14738
+  type: article
+  relationship: background
+  note: Background BAO measurements for the manuscript's fit.
+- title: 'DESI DR2 Results I: Baryon Acoustic Oscillations from the Lyman Alpha Forest'
+  authors:
+  - DESI Collaboration
+  id: https://arxiv.org/abs/2503.14739
+  type: article
+  relationship: background
+  note: Background BAO measurements from the Lyman-alpha forest.
+- title: Planck 2018 results. VI. Cosmological parameters
+  authors:
+  - Planck Collaboration
+  id: https://arxiv.org/abs/1807.06209
+  type: paper
+  relationship: background
+  note: Bolle uses the Planck 2018 baseline in Appendix D.2.2 and D.3.1. The formalization takes
+    the rounded fit inputs as parameters.
+- title: C19Core
+  authors:
+  - Greg D. Partin
+  id: https://github.com/gpartin/C19Core
+  type: formalization
+  relationship: background
+  license: MIT
+  note: Provides context for the stencil. The tangent coefficient and sector shares are stipulated
+    in the original Lean model.
 classification:
-  msc2020: ["85A40", "37N10"]
-
+  msc2020:
+  - 85A40
+  - 37N10
 status:
-  scope: >-
-    Main results are exactly the card main_declarations. Periods,
-    amplitudes, span, sigma candidates, candidate width, tangent ratio,
-    and sector shares are declared inputs taken as stated, not derived
-    and not refit from DESI DR2 data; the exact beat from rounded
-    periods is 8757/380 Gyr, not the stated 229/10 Gyr. Beyond
-    arithmetic: specified-evolution contraction with closed-form error,
-    attainment and finite-time non-attainment, sector preservation, and
-    falsification bands. The moving target is solved exactly, inputs
-    are pinned, and the falsifier is fixed against refits. Sigma is a
-    candidate only and is not derived. No claim the model is real.
+  scope: In the prescribed rational model, density relaxes toward one at rate 7/8 and width relaxes
+    toward the current density-dependent target. The width error relative to the moving target is
+    an exact sum of the 3/4 width mode and the 7/8 density mode. Explicit starts at density zero
+    hit or cross the new target in one step. No-overshoot, exact same-target contraction, and finite-time
+    non-attainment for width refer to the fixed-target scalar subsystem. The independent phase clock
+    uses the reciprocals of Bolle's illustrative rounded periods, and the amplitude bounds use free
+    sine inputs. The periods, width scale, tangent coefficient, and sector shares are supplied parameters.
+    The coupled density and width coordinates have a unique equilibrium, and the phase advances there
+    at the declared rate. The fixed parameters yield exact predictions for a given initial state
+    and step count.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
   main_results:
-    - declaration: "LeanPool.DesiSigmaDensity.declared_factor_bounds_attained"
-      file: "LeanPool/DesiSigmaDensity/Basic.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.width_iterate_error_closed_form"
-      file: "LeanPool/DesiSigmaDensity/Evolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.density_iterate_error_closed_form"
-      file: "LeanPool/DesiSigmaDensity/Evolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.width_no_finite_attainment"
-      file: "LeanPool/DesiSigmaDensity/Evolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.trajectory_contraction_iterate"
-      file: "LeanPool/DesiSigmaDensity/Evolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.evolve_invariant_interval_attained"
-      file: "LeanPool/DesiSigmaDensity/Evolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.beat_phase_timing_mesh"
-      file: "LeanPool/DesiSigmaDensity/PhaseBeat.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.phase_cycle_attainment"
-      file: "LeanPool/DesiSigmaDensity/PhaseBeat.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.density_sector_no_finite_attainment"
-      file: "LeanPool/DesiSigmaDensity/WidthSector.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.targetWidth_sector_bounds_attained"
-      file: "LeanPool/DesiSigmaDensity/WidthSector.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.sector_share_bounds_attained"
-      file: "LeanPool/DesiSigmaDensity/WidthSector.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.sigma_not_derived_fence"
-      file: "LeanPool/DesiSigmaDensity/WidthSector.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.sigma_band_min_width"
-      file: "LeanPool/DesiSigmaDensity/Falsification.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.specified_evolution_falsification"
-      file: "LeanPool/DesiSigmaDensity/Falsification.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.desi_sigma_density_capstone"
-      file: "LeanPool/DesiSigmaDensity/Falsification.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-
-    - declaration: "LeanPool.DesiSigmaDensity.coupled_moving_target_closed_form"
-      file: "LeanPool/DesiSigmaDensity/Coupled.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.pinned_inputs_fixed_falsifier"
-      file: "LeanPool/DesiSigmaDensity/Coupled.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DesiSigmaDensity.coupled_fixed_point_characterization"
-      file: "LeanPool/DesiSigmaDensity/Coupled.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-
+  - declaration: LeanPool.DesiSigmaDensity.iterState_width_tracking_error
+    file: LeanPool/DesiSigmaDensity/Coupled.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - propext
+    - Quot.sound
+  - declaration: LeanPool.DesiSigmaDensity.moving_target_hit_and_cross
+    file: LeanPool/DesiSigmaDensity/Coupled.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - propext
+    - Quot.sound
+  - declaration: LeanPool.DesiSigmaDensity.declared_factor_bounds_attained
+    file: LeanPool/DesiSigmaDensity/Basic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.width_iterate_error_closed_form
+    file: LeanPool/DesiSigmaDensity/Evolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.density_iterate_error_closed_form
+    file: LeanPool/DesiSigmaDensity/Evolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.width_no_finite_attainment
+    file: LeanPool/DesiSigmaDensity/Evolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.trajectory_contraction_iterate
+    file: LeanPool/DesiSigmaDensity/Evolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.evolve_invariant_interval_attained
+    file: LeanPool/DesiSigmaDensity/Evolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.beat_phase_timing_mesh
+    file: LeanPool/DesiSigmaDensity/PhaseBeat.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.phase_cycle_attainment
+    file: LeanPool/DesiSigmaDensity/PhaseBeat.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.density_sector_no_finite_attainment
+    file: LeanPool/DesiSigmaDensity/WidthSector.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.targetWidth_sector_bounds_attained
+    file: LeanPool/DesiSigmaDensity/WidthSector.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.sector_share_bounds_attained
+    file: LeanPool/DesiSigmaDensity/WidthSector.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.sigma_not_derived_fence
+    file: LeanPool/DesiSigmaDensity/WidthSector.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.sigma_band_min_width
+    file: LeanPool/DesiSigmaDensity/Falsification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.specified_evolution_falsification
+    file: LeanPool/DesiSigmaDensity/Falsification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.desi_sigma_density_capstone
+    file: LeanPool/DesiSigmaDensity/Falsification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.coupled_moving_target_closed_form
+    file: LeanPool/DesiSigmaDensity/Coupled.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.pinned_inputs_fixed_falsifier
+    file: LeanPool/DesiSigmaDensity/Coupled.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DesiSigmaDensity.coupled_fixed_point_characterization
+    file: LeanPool/DesiSigmaDensity/Coupled.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
 automation:
   methods:
-    - method: "manual"
-      tool_setup: >-
-        Joseph Bolle directed, designed, and reviewed the model.
-    - method: "agent"
-      tool_setup: >-
-        Kai (AI assistant) carried out the Lean formalization, audit, and LeanPool port.
-  notes: >-
-    AI provenance: Joseph Bolle direction, design, and review;
-    Kai formalization, audit, and port.
-    Joseph Bolle is responsible for the submission. The CC BY
-    main paper (doi:10.5281/zenodo.24525538) is background only
-    and is not the Apache-2.0 Lean source; Greg D. Partin's C19
-    work is MIT-licensed and distinct, with nothing copied.
-
+  - method: manual
+    tool_setup: Joseph Bolle directed the research and selected the model.
+  - method: agent
+    tool_setup: Kai (AI assistant) wrote most of the Lean proofs.
+  notes: Joseph Bolle confirmed that Kai, an AI assistant, wrote most of the Lean proofs. Bolle directed
+    the research, designed the model, and reviewed the work.
 fidelity:
-  divergences: >-
-    All statements are exact rational algebra for the specified
-    discrete evolution. Sine values are abstract rationals in
-    [-1, 1]; no trigonometry is formalized, so source phase
-    conventions are not checked. Declared constants are the
-    rounded stated values; sigma candidates and the width
-    target are declared, not derived, and the dynamics are
-    proved for arbitrary positive targets to make that fence a
-    theorem. No DESI data are entered and no fit is recomputed.
-
+  divergences: The phase clock uses rounded periods separately from the manuscript's rounded angular
+    frequencies. The readout takes independent abstract sine inputs. The density and width recurrences
+    are prescribed and are analyzed over exact rational numbers.
 review:
-  status: "agent-reviewed"
-  notes: >-
-    Challenge and Submission share direct implementation
-    imports and the standard challenge_pair command, use open
-    with no namespace wrapper, restate each main declaration
-    with an explicit post-colon telescope, and differ only in
-    proof terms: sorry in Challenge, the bare original
-    identifier in Submission. Public entry
-    LeanPool.DesiSigmaDensity imports every implementation
-    module so all mains are reachable from the entry; the
-    generated Imports index adds the root and Submission with
-    no cycle. Pool linters, mk_all, and card schema checks
-    remain for the pool checkout if not run locally.
+  status: under-review
+  notes: Scope and source corrections followed the submitted review. The contributor confirmed the
+    proof attribution.

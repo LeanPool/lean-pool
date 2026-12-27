@@ -9,24 +9,19 @@ module
 public import LeanPool.DesiSigmaDensity.WidthSector
 
 /-!
-# Falsification bands and the capstone fence
+# Conditional bounds for the specified model
 
-Every declared input carries a stated way to fail. A band
-containing both sigma candidates is at least `3241/1000` scaled
-units wide, so a narrow sigma band is a genuine prediction
-excluding at least one declared candidate. An observed width
-outside the one-sided reachable interval between start and target
-cannot be produced by the specified evolution at any step count.
-An observed readout deviation above `858/10000` falsifies the
-declared DESI amplitudes at any phase. A density observed across
-critical from its starting sector falsifies the specified density
-dynamics or the declared critical value. The capstone collects
-the fences so the mesh cannot be quoted without them: candidate
-sigma not derived, beat correction, span fence, sector
-non-attainment, width non-attainment, and factor cap.
+The fixed-target scalar width trajectory stays between its initial width
+and its fixed target, which gives an exclusion test for that subsystem.
+The coupled trajectory can hit or cross the moving target, as shown in
+`CoupledWidth`. The density-sector statements concern the density
+coordinate, while the amplitude bound concerns freely supplied sine
+values. The capstone records the independent conclusions together.
 -/
 
-namespace LeanPool.DesiSigmaDensity
+namespace LeanPool
+
+namespace DesiSigmaDensity
 
 public section
 
@@ -40,7 +35,7 @@ theorem sigma_band_min_width {lo hi : Rat}
   rw [absRat_of_nonneg (by grind)] at h
   grind
 
-/-- MAIN: outside the reachable interval, the evolution is falsified. -/
+/-- MAIN: outside the reachable interval, the fixed-target width trajectory is excluded. -/
 theorem specified_evolution_falsification {t w y : Rat} (h : w ≤ t)
     (hy : y < w ∨ t < y) :
     ∀ n : Nat, iterRat (widthStep t) n w ≠ y := by
@@ -205,3 +200,9 @@ theorem sigma_prediction_excludes {lo hi : Rat}
   have := sigma_band_min_width h1 h2
   grind
 
+
+end
+
+end DesiSigmaDensity
+
+end LeanPool

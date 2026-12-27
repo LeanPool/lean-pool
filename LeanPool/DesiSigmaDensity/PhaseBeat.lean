@@ -9,25 +9,22 @@ module
 public import LeanPool.DesiSigmaDensity.Evolution
 
 /-!
-# DESI timing: beat, phase advance under the specified evolution, span fence
+# Rounded-period phase clock
 
-The declared periods `27.8` and `12.6` Gyr give exact beat
-`8757/380 = 23.04` Gyr, not the stated `22.9` Gyr: the gap is
-exactly `11/76` Gyr and sits inside the rounding box, so `22.9`
-must not be quoted with the rounded periods. The specified
-evolution advances relative phase by `380/8757` cycles per Gyr;
-over the eight-point span `5.71` Gyr the phase moves less than a
-quarter cycle and the span is under half the shorter period, so
-neither oscillation is observed over half a cycle. Phase
-attainment is exact and discrete: after `8757` one-Gyr steps the
-relative phase has advanced exactly `380` whole cycles, and no
-smaller positive step count attains a whole cycle at the declared
-rate in the sense proved below for the first cycle window.
-Periods and amplitudes are declared fit inputs, not derived, and
-not a DESI Collaboration fit; sine values remain abstract.
+The two periods of Bolle's illustrative fit give the reciprocal-period
+beat `8757 / 380` Gyr. The paper's separate angular-frequency calculation
+gives the rounded `22.9` Gyr value. Appendix D.2.2 records the selected
+lookback endpoints 5.28 and 10.99 Gyr. Appendix D.3.3 gives the fit inputs.
+
+The clock advances by `380 / 8757` cycles in each one-Gyr step,
+independently of the width and density coordinates. The phase advance
+across the selected span is below a quarter cycle. The first full cycle
+is bracketed by steps 23 and 24, and 8757 steps advance 380 cycles exactly.
 -/
 
-namespace LeanPool.DesiSigmaDensity
+namespace LeanPool
+
+namespace DesiSigmaDensity
 
 public section
 
@@ -319,3 +316,9 @@ theorem phaseAfter_add (m n : Nat) (p : Rat) :
   have hc : ((m + n : Nat) : Rat) = (m : Rat) + (n : Rat) := by push_cast; grind
   rw [hc]; grind
 
+
+end
+
+end DesiSigmaDensity
+
+end LeanPool
