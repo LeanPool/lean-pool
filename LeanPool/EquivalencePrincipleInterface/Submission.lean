@@ -269,12 +269,12 @@ theorem falsification_kill_criteria_challenge :
 
 theorem capstone_equivalence_principle_interface_challenge :
     ∀ {tau g sigma H c1 c2 d0 u0 target : Rat}
-    (htau : 0 < tau) (hg : 0 < g)
-    (hH : 0 < H) (hs : 0 < sigma)
-    (hc : c2 < c1) (hsum : 0 < c1 + c2)
-    (hc1 : 0 ≤ c1) (hc1' : c1 ≤ 1)
-    (hc2 : 0 ≤ c2) (hc2' : c2 ≤ 1)
-    {n : Nat} (hn : 0 < n),
+    (htau : 0 < tau) (_hg : 0 < g)
+    (_hH : 0 < H) (_hs : 0 < sigma)
+    (_hc : c2 < c1) (_hsum : 0 < c1 + c2)
+    (_hc1 : 0 ≤ c1) (_hc1' : c1 ≤ 1)
+    (_hc2 : 0 ≤ c2) (_hc2' : c2 ≤ 1)
+    {n : Nat} (_hn : 0 < n),
     eotvos g (hesitance 0 H) c1 c2 = 0
     ∧ 0 < eotvos g (hesitance sigma H) c1 c2
     ∧ sepAt tau
