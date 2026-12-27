@@ -185,7 +185,8 @@ theorem exists_rayFamily (C : LevelBounds (Fintype.card α) k (Fintype.card S))
       exact hα.false (u.head (List.ne_nil_of_length_pos (by omega)))
     exact ⟨{
       level := l, le_top := hlt, rays := ∅, windowLength := 0, startCut := 0,
-      endCut := 0, ray := fun i => absurd i.property (Finset.notMem_empty _), targets := List.ofFn W,
+      endCut := 0,
+      ray := fun i => absurd i.property (Finset.notMem_empty _), targets := List.ofFn W,
       fixed := fun j _ => .inl (hmort j), mem_targets := fun j _ => List.mem_ofFn.mpr ⟨j, rfl⟩,
       no_positive_cycle := by rintro ⟨i, -⟩; exact absurd i.property (Finset.notMem_empty _),
       closed := by simp, ray_eq := by simp,
@@ -335,7 +336,8 @@ theorem exists_rayFamily (C : LevelBounds (Fintype.card α) k (Fintype.card S))
     · exact fun v hv => ⟨(hΩM v.val hv).2.2.2.2.1,
         fun u huv => hΩc v.val hv u.val u.property fun h => huv (Subtype.ext h)⟩
     · intro i j hi hj _ a b hb hadm heq
-      exact terminalRay_admission_edge hW (hagT i.val ((Finset.mem_union.mp i.property).resolve_right hi))
+      exact terminalRay_admission_edge hW
+        (hagT i.val ((Finset.mem_union.mp i.property).resolve_right hi))
         (hagT j.val ((Finset.mem_union.mp j.property).resolve_right hj)) hb hadm heq
 
 end Family
