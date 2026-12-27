@@ -10,12 +10,14 @@ project:
     advance from the delivered heat. For a varying nonnegative heat schedule,
     the front first reaches or crosses the specimen boundary at step n + 1
     exactly when the cumulative heat crosses the critical threshold at that
-    step. The two observed width bands and the bounds on the intervening
-    pulse admit compatible heat inputs exactly when the inferred interval
-    for the first cumulative heat is nonempty. With constant positive heat
+    step. The two observed width bands have ordered endpoints, and the intervening
+    pulse has ordered bounds with a nonnegative lower endpoint. They admit compatible
+    heat inputs exactly when the inferred interval for the first cumulative heat is
+    nonempty. With constant positive heat
     and each advance smaller than ε, a front starting at or below the target
     has a sample where the front minus the target is in [0, ε) and no earlier
-    sample is above the target. Exact arrival requires equality to the critical heat.
+    sample is above the target. Exact sampled arrival requires equality of
+    cumulative and critical heat at the same step.
     A positive prescribed heat admits a positive latent coefficient for a
     target advance exactly when the advance is positive. The underlying
     interface condition is the Stefan energy balance in Continuum Methods
@@ -70,12 +72,14 @@ status:
     advance from the delivered heat. For a varying nonnegative heat schedule,
     the front first reaches or crosses the specimen boundary at step n + 1
     exactly when the cumulative heat crosses the critical threshold at that
-    step. The two observed width bands and the bounds on the intervening
-    pulse admit compatible heat inputs exactly when the inferred interval
-    for the first cumulative heat is nonempty. With constant positive heat
+    step. The two observed width bands have ordered endpoints, and the intervening
+    pulse has ordered bounds with a nonnegative lower endpoint. They admit compatible
+    heat inputs exactly when the inferred interval for the first cumulative heat is
+    nonempty. With constant positive heat
     and each advance smaller than ε, a front starting at or below the target
     has a sample where the front minus the target is in [0, ε) and no earlier
-    sample is above the target. Exact arrival requires equality to the critical heat.
+    sample is above the target. Exact sampled arrival requires equality of
+    cumulative and critical heat at the same step.
     A positive prescribed heat admits a positive latent coefficient for a
     target advance exactly when the advance is positive. The underlying
     interface condition is the Stefan energy balance in Continuum Methods

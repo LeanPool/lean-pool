@@ -17,8 +17,10 @@ public import LeanPool.StefanFrontInterface.Interval
 With constant positive heat and each advance smaller than ε, a front
 starting at or below the target has a sample where the front minus the
 target is in [0, ε) and no earlier sample is above the target. Negative input
-gives a separate retreat result. Exact arrival corresponds to equality of
-delivered and critical heat. The algebraic inverse formulas have their
+gives a separate retreat result. Sampled exact arrival corresponds to equality
+of cumulative and critical heat at the same step. The algebraic critical-heat
+readout gives the target width whether or not a sampled constant pulse lands
+on it. The algebraic inverse formulas have their
 stated nonzero assumptions, and the positive-advance theorem characterizes
 positive latent coefficients for positive delivered heat.
 -/
@@ -87,9 +89,9 @@ theorem arrival_unique_heat {L H s0 t1 t2 : Rat}
     (hL : L ≠ 0)
     (h1 : widthOfHeat L s0 t1 = H)
     (h2 : widthOfHeat L s0 t2 = H) : t1 = t2 := by
-  have e1 := recoveredHeat_widthOfHeat (L := L)
+  have e1 := width_from_heat (L := L)
     (s0 := s0) (t := t1) hL
-  have e2 := recoveredHeat_widthOfHeat (L := L)
+  have e2 := width_from_heat (L := L)
     (s0 := s0) (t := t2) hL
   rw [h1] at e1
   rw [h2] at e2
@@ -100,9 +102,9 @@ theorem driven_width {L s0 target : Rat} (hL : L ≠ 0) :
       ∧ ∀ t' : Rat, widthOfHeat L s0 t' = target
         → t' = t :=
   ⟨recoveredHeat L s0 target,
-    widthOfHeat_recoveredHeat hL,
+    heat_from_width hL,
     fun _t' h => arrival_unique_heat hL h
-      (widthOfHeat_recoveredHeat hL)⟩
+      (heat_from_width hL)⟩
 
 theorem driven_frac {H target : Rat} (hH : H ≠ 0) :
     ∃ s : Rat, meltFrac H s = target

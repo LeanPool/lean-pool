@@ -130,6 +130,10 @@ balance. Closed forms are theorems. -/
 @[expose] def recoveredHeat (L s0 s : Rat) : Rat :=
   L * (s - s0)
 
+/-- Width forced by a delivered heat amount. -/
+@[expose] def widthOfHeat (L s0 t : Rat) : Rat :=
+  s0 + t / L
+
 /-- Heat needed to melt through from s0. -/
 @[expose] def critHeat (L H s0 : Rat) : Rat :=
   L * (H - s0)
@@ -252,12 +256,12 @@ theorem recoveredHeat_crit {L H s0 : Rat} :
     recoveredHeat L s0 H = critHeat L H s0 := rfl
 
 theorem width_from_heat {L s0 t : Rat} (hL : L ≠ 0) :
-    recoveredHeat L s0 (s0 + t / L) = t := by
-  unfold recoveredHeat; grind
+    recoveredHeat L s0 (widthOfHeat L s0 t) = t := by
+  unfold recoveredHeat widthOfHeat; grind
 
 theorem heat_from_width {L s0 s : Rat} (hL : L ≠ 0) :
-    s0 + recoveredHeat L s0 s / L = s := by
-  unfold recoveredHeat; grind
+    widthOfHeat L s0 (recoveredHeat L s0 s) = s := by
+  unfold recoveredHeat widthOfHeat; grind
 
 theorem recoveredLatent_step {L q : Rat} (hL : L ≠ 0)
     (hq : q ≠ 0) :

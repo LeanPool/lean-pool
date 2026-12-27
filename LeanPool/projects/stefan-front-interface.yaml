@@ -8,12 +8,14 @@ summary: >-
   advance from the delivered heat. For a varying nonnegative heat schedule,
   the front first reaches or crosses the specimen boundary at step n + 1
   exactly when the cumulative heat crosses the critical threshold at that
-  step. The two observed width bands and the bounds on the intervening
-  pulse admit compatible heat inputs exactly when the inferred interval
-  for the first cumulative heat is nonempty. With constant positive heat
+  step. The two observed width bands have ordered endpoints, and the intervening
+  pulse has ordered bounds with a nonnegative lower endpoint. They admit compatible
+  heat inputs exactly when the inferred interval for the first cumulative heat is
+  nonempty. With constant positive heat
   and each advance smaller than ε, a front starting at or below the target
   has a sample where the front minus the target is in [0, ε) and no earlier
-  sample is above the target. Exact arrival requires equality to the critical heat.
+  sample is above the target. Exact sampled arrival requires equality of
+  cumulative and critical heat at the same step.
   A positive prescribed heat admits a positive latent coefficient for a
   target advance exactly when the advance is positive. The underlying
   interface condition is the Stefan energy balance in Continuum Methods
@@ -81,7 +83,8 @@ main_declarations:
 main_results:
   - declaration: LeanPool.StefanFrontInterface.front_profile_exact
     informal: >-
-      subcritical profile exact: advance and critical heat positive,
+      for positive delivered and latent heat and a nonnegative initial width,
+      the subcritical profile is exact: advance and critical heat positive,
       remaining positive, melted fraction below one, pinned balance and
       fraction relations, first step exact.
   - declaration: LeanPool.StefanFrontInterface.derived_front_law
@@ -101,31 +104,33 @@ main_results:
       fraction one and zero remaining.
   - declaration: LeanPool.StefanFrontInterface.cross_readout_consistency
     informal: >-
-      two latent heats sharing delivered heat: both balances pinned to same
-      heat, latent heat recovered from each advance, larger latent heat
-      advances less, critical heat per latent heat agrees.
+      with positive delivered heat, two latent heats sharing that heat have
+      balances pinned to the same heat, latent heat recovered from each advance,
+      larger latent heat advances less, and equal critical heat per latent heat.
   - declaration: LeanPool.StefanFrontInterface.width_identification
     informal: >-
       recovered heat, melted fraction, and advance readouts identify width
       and latent heat uniquely inside their domains.
   - declaration: LeanPool.StefanFrontInterface.interval_readout_bounds
     informal: >-
-      interval heat readout intersected with feasible range forces sharp
-      attainable width bounds cut at initial width and specimen size,
-      endpoints and every width between attained.
+      interval heat readout intersected with the nonempty feasible range
+      `max 0 lo ≤ min hi (critHeat L H s0)` forces sharp attainable width
+      bounds cut at initial width and specimen size, with endpoints and every
+      width between attained.
   - declaration: LeanPool.StefanFrontInterface.interval_width_bounds
     informal: >-
       width interval traps remaining, melted fraction, and recovered heat on
       monotone sides, with sign verdicts outside specimen size.
   - declaration: LeanPool.StefanFrontInterface.interval_common_width
     informal: >-
-      two systems sharing one width have overlapping recovered intervals,
-      disjointness excluded, and recovered heat per latent heat agrees.
+      a width already lying in both inferred width intervals witnesses their
+      overlap, disjointness is excluded, and recovered heat per latent heat agrees.
   - declaration: LeanPool.StefanFrontInterface.front_evolution
     informal: >-
-      front evolution exact: closed form from iterated balance, pinned heat
-      at every step, strict advance, finite-step melt-through staying
-      melted, heat below critical before crossing.
+      with positive delivered heat and positive specimen size, front evolution
+      is exact: closed form from iterated balance, pinned heat at every step,
+      strict advance, finite-step melt-through staying melted, and heat below
+      critical whenever a sampled width is strictly below the specimen size.
   - declaration: LeanPool.StefanFrontInterface.direction_evolution
     informal: >-
       direction regimes exact: zero heat pins forever, negative heat

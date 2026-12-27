@@ -6,7 +6,6 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.StefanFrontInterface.Attainment
 public import LeanPool.StefanFrontInterface.Basic
 public import LeanPool.StefanFrontInterface.Evolution
 public import LeanPool.StefanFrontInterface.Interval
@@ -68,7 +67,7 @@ theorem recovered_mismatch_kills {L s0 s t : Rat}
     widthOfHeat L s0 t ≠ s := by
   intro he
   apply h
-  have e := recoveredHeat_widthOfHeat (L := L)
+  have e := width_from_heat (L := L)
     (s0 := s0) (t := t) hL
   rw [he] at e
   exact e
@@ -88,11 +87,11 @@ theorem degeneracy_obstruction :
         ∧ (2 : Rat) ≠ 1)
       ∧ (critHeat 1 2 0 = critHeat 2 1 0
         ∧ (2 : Rat) ≠ 1)
-      ∧ (∀ L q : Rat, L ≠ 0 → q ≠ 0
-        → stepWidth (2 * L) (2 * q) = stepWidth L q) := by
+      ∧ (∀ L q : Rat,
+        stepWidth (2 * L) (2 * q) = stepWidth L q) := by
   exact ⟨advance_witness, frac_witness, heat_witness,
     crit_witness,
-    fun L q hL _ => scale_step_joint (by grind) hL⟩
+    fun L q => scale_step_joint (by grind)⟩
 
 -- @main
 theorem falsification_kill_criteria {L q H s0 s t : Rat}
@@ -122,6 +121,9 @@ theorem falsification_kill_criteria {L q H s0 s t : Rat}
     fun h => ⟨(meltFrac_gt_one hH).mpr h,
       remaining_neg.mpr h⟩⟩
 
+/- The capstone keeps the algebraic critical-heat readout distinct from
+   sampled arrival. A sampled front reaches `H` exactly at a step only under
+   the cumulative-heat equality in `finite_arrival_obstruction`. -/
 -- @main
 theorem capstone_stefan_front {L q H s0 : Rat}
     (hL : 0 < L) (hq : 0 < q) (hH : 0 < H)
@@ -145,7 +147,7 @@ theorem capstone_stefan_front {L q H s0 : Rat}
     remaining_pos.mpr hlt,
     ⟨n, hn, remaining_neg.mpr hn⟩,
     widthOfHeat_crit (ne_zero_of_pos hL),
-    scale_step_joint (by grind) (ne_zero_of_pos hL),
+    scale_step_joint (by grind),
     advance_witness.1⟩
 
 end

@@ -82,8 +82,7 @@ theorem critHeat_sign {L H s0 : Rat} (hL : 0 < L) :
       (show (0 : Rat) < s0 - H by grind)
     grind
 
-theorem scale_step_joint {L q c : Rat} (hc : c ≠ 0)
-    (hL : L ≠ 0) :
+theorem scale_step_joint {L q c : Rat} (hc : c ≠ 0) :
     stepWidth (c * L) (c * q) = stepWidth L q := by
   unfold stepWidth; grind
 
@@ -107,13 +106,12 @@ theorem scale_critHeat {L H s0 c : Rat} :
     critHeat (c * L) H s0 = c * critHeat L H s0 := by
   unfold critHeat; grind
 
-theorem scale_front_joint {L q s0 c : Rat} (hc : c ≠ 0)
-    (hL : L ≠ 0) (n : Nat) :
+theorem scale_front_joint {L q s0 c : Rat} (hc : c ≠ 0) (n : Nat) :
     frontAt (c * L) (c * q) s0 n = frontAt L q s0 n := by
   rw [frontAt_closed, frontAt_closed,
-    scale_step_joint hc hL]
+    scale_step_joint hc]
 
-theorem half_latent_double_step {L q : Rat} (hL : L ≠ 0) :
+theorem half_latent_double_step {L q : Rat} :
     stepWidth (L / 2) q = 2 * stepWidth L q := by
   unfold stepWidth; grind
 
@@ -145,8 +143,7 @@ theorem admissible_regimes {L q H s0 x : Rat}
       (already_melted h).2 hH⟩⟩
 
 -- @main
-theorem scaling_regimes {L q H s0 c : Rat} (hc : c ≠ 0)
-    (hL : L ≠ 0) :
+theorem scaling_regimes {L q H s0 c : Rat} (hc : c ≠ 0) :
     stepWidth (c * L) (c * q) = stepWidth L q
       ∧ stepWidth L (c * q) = c * stepWidth L q
       ∧ stepWidth (c * L) q = stepWidth L q / c
@@ -158,11 +155,11 @@ theorem scaling_regimes {L q H s0 c : Rat} (hc : c ≠ 0)
         = frontAt L q s0 n)
       ∧ stepWidth (L / 2) q = 2 * stepWidth L q
       ∧ stepWidth (2 * L) q = stepWidth L q / 2 := by
-  exact ⟨scale_step_joint hc hL, scale_step_q,
+  exact ⟨scale_step_joint hc, scale_step_q,
     scale_step_L hc, scale_frac_joint hc,
     scale_remaining, scale_critHeat,
-    fun n => scale_front_joint hc hL n,
-    half_latent_double_step hL,
+    fun n => scale_front_joint hc n,
+    half_latent_double_step,
     double_latent_half_step⟩
 
 end

@@ -70,8 +70,9 @@ public theorem exercise_width_identification :
   sorry
 
 public theorem exercise_interval_readout_bounds :
-    ∀ {L H s0 lo hi : Rat} (_hL : 0 < L) (_hH : 0 < H) (_hs0 : s0 ≤ H)
-    (_hlohi : lo ≤ hi) (_hhi0 : 0 ≤ hi) (_hloc : lo ≤ critHeat L H s0),
+    ∀ {L H s0 lo hi : Rat} (_hL : 0 < L) (_hs0 : s0 ≤ H)
+    (_hlohi : lo ≤ hi) (_hhi0 : 0 ≤ hi) (_hloc : lo ≤ critHeat L H s0)
+    (_hfeasible : max 0 lo ≤ min hi (critHeat L H s0)),
     (∀ t : Rat, lo ≤ t → t ≤ hi → 0 ≤ t → t ≤ critHeat L H s0 → max s0
     (widthOfHeat L s0 lo) ≤ widthOfHeat L s0 t ∧ widthOfHeat L s0 t ≤
     min H (widthOfHeat L s0 hi)) ∧ (∃ t : Rat, lo ≤ t ∧ t ≤ hi ∧ 0 ≤ t ∧
@@ -104,8 +105,8 @@ public theorem exercise_interval_common_width :
   sorry
 
 public theorem exercise_front_evolution :
-    ∀ {L q H s0 : Rat} (_hL : 0 < L) (_hq : 0 < q) (_hH : 0 < H) (_hlt :
-    s0 < H), (∀ n : Nat, frontAt L q s0 n = s0 + n * stepWidth L q) ∧ (∀
+    ∀ {L q H s0 : Rat} (_hL : 0 < L) (_hq : 0 < q) (_hH : 0 < H),
+    (∀ n : Nat, frontAt L q s0 n = s0 + n * stepWidth L q) ∧ (∀
     n : Nat, recoveredHeat L s0 (frontAt L q s0 n) = heatAt q n) ∧ (∀ n
     : Nat, frontAt L q s0 n < frontAt L q s0 (n + 1)) ∧ (∃ n : Nat, H <
     frontAt L q s0 n ∧ ∀ m : Nat, n ≤ m → H < frontAt L q s0 m ∧
@@ -115,8 +116,8 @@ public theorem exercise_front_evolution :
   sorry
 
 public theorem exercise_direction_evolution :
-    ∀ {L q H s0 bound : Rat} (_hL : 0 < L) (_hH : 0 < H) (_hlt : s0 <
-    H), (q = 0 → ∀ n : Nat, frontAt L q s0 n = s0) ∧ (q < 0 → ∃ n : Nat,
+    ∀ {L q H s0 bound : Rat} (_hL : 0 < L) (_hlt : s0 < H),
+    (q = 0 → ∀ n : Nat, frontAt L q s0 n = s0) ∧ (q < 0 → ∃ n : Nat,
     frontAt L q s0 n < bound ∧ ∀ m : Nat, n ≤ m → frontAt L q s0 m <
     bound) ∧ (q ≤ 0 → ∀ n : Nat, frontAt L q s0 n ≤ s0) ∧ (q ≤ 0 → ∀ n :
     Nat, frontAt L q s0 n < H) ∧ (0 < q → ∃ n : Nat, H < frontAt L q s0
@@ -172,7 +173,7 @@ public theorem exercise_admissible_regimes :
   sorry
 
 public theorem exercise_scaling_regimes :
-    ∀ {L q H s0 c : Rat} (_hc : c ≠ 0) (_hL : L ≠ 0), stepWidth (c * L)
+    ∀ {L q H s0 c : Rat} (_hc : c ≠ 0), stepWidth (c * L)
     (c * q) = stepWidth L q ∧ stepWidth L (c * q) = c * stepWidth L q ∧
     stepWidth (c * L) q = stepWidth L q / c ∧ meltFrac (c * H) (c * s0)
     = meltFrac H s0 ∧ remaining (c * H) (c * s0) = c * remaining H s0 ∧
@@ -185,8 +186,8 @@ public theorem exercise_degeneracy_obstruction :
     (stepWidth 1 1 = stepWidth 2 2 ∧ (1 : Rat) ≠ 2) ∧ (meltFrac 1 (1 /
     2) = meltFrac 2 1 ∧ (1 : Rat) ≠ 2) ∧ (recoveredHeat 1 0 2 =
     recoveredHeat 2 0 1 ∧ (2 : Rat) ≠ 1) ∧ (critHeat 1 2 0 = critHeat 2
-    1 0 ∧ (2 : Rat) ≠ 1) ∧ (∀ L q : Rat, L ≠ 0 → q ≠ 0 → stepWidth (2 *
-    L) (2 * q) = stepWidth L q) :=
+    1 0 ∧ (2 : Rat) ≠ 1) ∧ (∀ L q : Rat,
+    stepWidth (2 * L) (2 * q) = stepWidth L q) :=
   sorry
 
 public theorem exercise_falsification_kill_criteria :
@@ -200,8 +201,9 @@ public theorem exercise_falsification_kill_criteria :
   sorry
 
 public theorem exercise_capstone_stefan_front :
-    ∀ {L q H s0 : Rat} (_hL : 0 < L) (_hq : 0 < q) (_hH : 0 < H) (_hlt :
-    s0 < H), (∀ x : Rat, L * x = q ↔ x = stepWidth L q) ∧ (∀ n : Nat,
+    ∀ {L q H s0 : Rat} (_hL : 0 < L) (_hq : 0 < q)
+    (_hH : 0 < H) (_hlt : s0 < H),
+    (∀ x : Rat, L * x = q ↔ x = stepWidth L q) ∧ (∀ n : Nat,
     recoveredHeat L s0 (frontAt L q s0 n) = heatAt q n) ∧ meltFrac H s0
     < 1 ∧ 0 < remaining H s0 ∧ (∃ n : Nat, H < frontAt L q s0 n ∧
     remaining H (frontAt L q s0 n) < 0) ∧ widthOfHeat L s0 (critHeat L H

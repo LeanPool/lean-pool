@@ -197,7 +197,7 @@ theorem meltthrough_heat_ge {L q H s0 : Rat} (hL : 0 < L)
 
 -- @main
 theorem front_evolution {L q H s0 : Rat} (hL : 0 < L)
-    (hq : 0 < q) (hH : 0 < H) (_hlt : s0 < H) :
+    (hq : 0 < q) (hH : 0 < H) :
     (∀ n : Nat, frontAt L q s0 n
       = s0 + n * stepWidth L q)
       ∧ (∀ n : Nat,
@@ -238,7 +238,7 @@ theorem frontAt_le_start_of_nonpos {L q s0 : Rat} (hL : 0 < L) (hq : q ≤ 0) (n
 
 -- @main
 theorem direction_evolution {L q H s0 bound : Rat}
-    (hL : 0 < L) (_hH : 0 < H) (hlt : s0 < H) :
+    (hL : 0 < L) (hlt : s0 < H) :
     (q = 0 → ∀ n : Nat, frontAt L q s0 n = s0)
       ∧ (q < 0 → ∃ n : Nat, frontAt L q s0 n < bound
         ∧ ∀ m : Nat, n ≤ m

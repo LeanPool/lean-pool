@@ -57,15 +57,15 @@ latent coefficient per unit width. Each advance solves `L * advance = q`.
 
 For a varying nonnegative heat schedule, first passage is equivalent to
 crossing the cumulative critical heat threshold at the same step.
-The two width bands and the bounds on the intervening pulse admit
-compatible heat inputs exactly when the inferred interval for the first
-cumulative heat is nonempty.
+The two width bands have ordered endpoints, and the intervening pulse has
+ordered bounds with a nonnegative lower endpoint. They admit compatible heat
+inputs exactly when the inferred interval for the first cumulative heat is nonempty.
 
 With constant positive heat and each advance smaller than ε, a front
 starting at or below the target has a sample where the front minus the
-target is in [0, ε) and no earlier sample is above the target. Exact arrival
-uses equality of cumulative and
-critical heat. With positive delivered heat, a positive latent coefficient
+target is in [0, ε) and no earlier sample is above the target. Exact sampled
+arrival uses equality of cumulative and critical heat at that step.
+With positive delivered heat, a positive latent coefficient
 can realize precisely the positive advance targets.
 
 Joseph Bolle directed the work, and Kai wrote most of the original Lean

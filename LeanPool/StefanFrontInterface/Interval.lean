@@ -24,10 +24,6 @@ namespace LeanPool.StefanFrontInterface
 
 public section
 
-/-- Width forced by delivered heat t. -/
-@[expose] def widthOfHeat (L s0 t : Rat) : Rat :=
-  s0 + t / L
-
 theorem widthOfHeat_mono {L s0 t1 t2 : Rat} (hL : 0 < L)
     (h : t1 ≤ t2) :
     widthOfHeat L s0 t1 ≤ widthOfHeat L s0 t2 := by
@@ -45,18 +41,6 @@ theorem widthOfHeat_zero {L s0 : Rat} :
 theorem widthOfHeat_crit {L H s0 : Rat} (hL : L ≠ 0) :
     widthOfHeat L s0 (critHeat L H s0) = H := by
   unfold widthOfHeat critHeat; grind
-
-theorem recoveredHeat_widthOfHeat {L s0 t : Rat}
-    (hL : L ≠ 0) :
-    recoveredHeat L s0 (widthOfHeat L s0 t) = t := by
-  unfold widthOfHeat
-  exact width_from_heat hL
-
-theorem widthOfHeat_recoveredHeat {L s0 s : Rat}
-    (hL : L ≠ 0) :
-    widthOfHeat L s0 (recoveredHeat L s0 s) = s := by
-  unfold widthOfHeat
-  exact heat_from_width hL
 
 theorem heat_interval_width_bounds {L s0 lo hi t : Rat}
     (hL : 0 < L) (hlo : lo ≤ t) (hhi : t ≤ hi) :
@@ -111,9 +95,10 @@ theorem width_interval_heat {L s0 a b s : Rat}
 
 -- @main
 theorem interval_readout_bounds {L H s0 lo hi : Rat}
-    (hL : 0 < L) (_hH : 0 < H) (hs0 : s0 ≤ H)
+    (hL : 0 < L) (hs0 : s0 ≤ H)
     (hlohi : lo ≤ hi) (hhi0 : 0 ≤ hi)
-    (hloc : lo ≤ critHeat L H s0) :
+    (hloc : lo ≤ critHeat L H s0)
+    (hfeasible : max 0 lo ≤ min hi (critHeat L H s0)) :
     (∀ t : Rat, lo ≤ t → t ≤ hi → 0 ≤ t
       → t ≤ critHeat L H s0
       → max s0 (widthOfHeat L s0 lo)
@@ -137,6 +122,12 @@ theorem interval_readout_bounds {L H s0 lo hi : Rat}
   have hcrit : 0 ≤ critHeat L H s0 := by
     unfold critHeat
     exact Rat.mul_nonneg (by grind) (by grind)
+  have hfeasible' : max lo 0 ≤ min hi (critHeat L H s0) := by
+    simpa [max_comm] using hfeasible
+  have feasible_hi : max lo 0 ≤ hi :=
+    le_trans hfeasible' (min_le_left ..)
+  have feasible_crit : max lo 0 ≤ critHeat L H s0 :=
+    le_trans hfeasible' (min_le_right ..)
   refine ⟨fun t htlo hthi ht0 htc => ⟨?_, ?_⟩,
     ⟨max lo 0, ?_, ?_, ?_, ?_, ?_⟩,
     ⟨min hi (critHeat L H s0), ?_, ?_, ?_, ?_, ?_⟩,
@@ -189,20 +180,20 @@ theorem interval_readout_bounds {L H s0 lo hi : Rat}
         grind
       rw [e, e2]
   · refine ⟨recoveredHeat L s0 w, ?_, ?_, ?_, ?_,
-      widthOfHeat_recoveredHeat (ne_zero_of_pos hL)⟩
+      heat_from_width (ne_zero_of_pos hL)⟩
     · have hw1 : widthOfHeat L s0 lo ≤ w := by grind
       have hmono : recoveredHeat L s0 (widthOfHeat L s0 lo)
           ≤ recoveredHeat L s0 w :=
         (width_interval_heat (s0 := s0) hL hw1
         (show w ≤ w by grind)).1
-      rwa [recoveredHeat_widthOfHeat (ne_zero_of_pos hL)]
+      rwa [width_from_heat (ne_zero_of_pos hL)]
         at hmono
     · have hw2 : w ≤ widthOfHeat L s0 hi := by grind
       have hmono : recoveredHeat L s0 w
           ≤ recoveredHeat L s0 (widthOfHeat L s0 hi) :=
         (width_interval_heat (s0 := s0) hL (show w ≤ w by grind)
         hw2).2
-      rwa [recoveredHeat_widthOfHeat (ne_zero_of_pos hL)]
+      rwa [width_from_heat (ne_zero_of_pos hL)]
         at hmono
     · have hw1 : s0 ≤ w := by grind
       unfold recoveredHeat
@@ -269,19 +260,19 @@ theorem joint_width_observations {L s0 lowerFirst upperFirst lowerSecond upperSe
     constructor
     · intro bound
       have converted := (width_interval_heat (s0 := s0) hL bound le_rfl).1
-      rwa [recoveredHeat_widthOfHeat hL.ne'] at converted
+      rwa [width_from_heat hL.ne'] at converted
     · intro bound
       have converted := widthOfHeat_mono (s0 := s0) hL bound
-      rwa [widthOfHeat_recoveredHeat hL.ne'] at converted
+      rwa [heat_from_width hL.ne'] at converted
   have upper_iff (width heat : Rat) :
       widthOfHeat L s0 heat ≤ width ↔ heat ≤ recoveredHeat L s0 width := by
     constructor
     · intro bound
       have converted := (width_interval_heat (s0 := s0) hL le_rfl bound).2
-      rwa [recoveredHeat_widthOfHeat hL.ne'] at converted
+      rwa [width_from_heat hL.ne'] at converted
     · intro bound
       have converted := widthOfHeat_mono (s0 := s0) hL bound
-      rwa [widthOfHeat_recoveredHeat hL.ne'] at converted
+      rwa [heat_from_width hL.ne'] at converted
   have secondOrder : recoveredHeat L s0 lowerSecond ≤ recoveredHeat L s0 upperSecond :=
     (width_interval_heat (s0 := s0) hL (le_rfl : lowerSecond ≤ lowerSecond) observeOrder).2
   simp only [lower_iff, upper_iff]
