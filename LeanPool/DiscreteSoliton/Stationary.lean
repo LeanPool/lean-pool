@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -8,45 +9,15 @@ module
 public import LeanPool.DiscreteSoliton.Basic
 
 /-!
-# Discrete soliton: stationary branches
+# Rational stationary dimer and trimer branches
 
-Candidate model only. Claims only what Lean proves.
-
-The dimer is where the amplitude-width relation is
-exact and complete. Symmetric profile `(A, A)`:
-`gamma * A^2 = mu + C`. Antisymmetric `(A, -A)`:
-`gamma * A^2 = mu - C`. The two branches split from
-the single-site relation `gamma * A^2 = mu` by
-exactly `2 * C` in frequency at fixed amplitude:
-coupling is what separates the in-phase and
-out-of-phase widths. Asymmetric profiles are
-characterized completely: `gamma * u * v = -C`,
-`gamma * (u^2 + v^2) = mu`, so an asymmetric dimer
-soliton exists in the focusing regime only past
-`mu = 2 * C`, a pitchfork threshold with an exact
-algebraic proof, no numerics.
-
-Existence is a sign statement about squared
-amplitude. A nonzero symmetric branch needs a
-positive squared amplitude `s` with
-`gamma * s = mu + C`, which holds exactly when
-`gamma` and `mu + C` have the same strict sign.
-Focusing (`gamma > 0`) therefore needs `mu > -C`;
-defocusing (`gamma < 0`) needs `mu < -C`, and in
-the regime `mu + C >= 0` defocusing is obstructed
-outright. That obstruction is a kill criterion, not
-a fit: no amplitude choice repairs a wrong sign.
-
-Background: Joseph Bolle, Zenodo
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. C19 foundation is Greg D.
-Partin's (c19-core), credited distinctly, not a
-coauthor; no derivation from C19 claimed. Overlap
-fence: PreparedStability is prepared-state stability
-under relaxation, StringModes is linear mode
-frequency; neither proves a nonlinear stationary
-branch, a pitchfork threshold, or a focusing
-obstruction, and none of their mains is re-proved.
+The symmetric and antisymmetric dimer equations determine their squared
+amplitude parameters. A positive parameter can be realized by a rational
+amplitude exactly when it has the required rational square root.
+The asymmetric branch requires square witnesses for both the sum and
+difference of the two amplitudes. The inequality mu > 2*C is necessary
+in the stated focusing regime. The trimer equations also constrain the
+ratio of its centre and end amplitudes.
 -/
 
 namespace LeanPool.DiscreteSoliton
@@ -124,6 +95,17 @@ theorem amplitude_width_sym_converse
   unfold symSq at h
   grind
 
+/-- A nonzero symmetric rational profile exists exactly when the branch
+parameter has a nonzero rational square root. -/
+theorem rational_symmetric_dimer_iff {C gamma mu : Rat} (hgamma : gamma ≠ 0) :
+    (∃ A : Rat, A ≠ 0 ∧ dimerEq C gamma mu A A) ↔
+      ∃ A : Rat, A ≠ 0 ∧ sq A = symSq C gamma mu := by
+  constructor
+  · rintro ⟨A, hA, h⟩
+    exact ⟨A, hA, (amplitude_width_sym hA hgamma h).2.1⟩
+  · rintro ⟨A, hA, h⟩
+    exact ⟨A, hA, amplitude_width_sym_converse h hgamma⟩
+
 /-- Main: antisymmetric branch and branch splitting.
 Nonzero antisymmetric amplitude forces
 `gamma * A^2 = mu - C`; at the same amplitude the
@@ -160,7 +142,7 @@ theorem sym_sq_sub_site {C gamma mu : Rat}
 
 /-! ## Existence regimes: focusing versus defocusing
 
-Existence of a branch is existence of a positive
+The sign test characterizes existence of a positive
 squared amplitude satisfying the branch relation.
 That is a pure sign condition, proved as an iff, so
 the obstructed regimes are obstructed for every
@@ -194,9 +176,7 @@ theorem pos_sq_amplitude_iff {gamma t : Rat}
       · have hne : gamma ≠ 0 := by grind
         grind
 
-/-- Main: focusing versus defocusing existence
-regime for the symmetric branch. A positive squared
-amplitude exists iff `gamma` and `mu + C` share a
+/-- The symmetric branch has a positive squared-amplitude parameter iff `gamma` and `mu + C` share a
 strict sign. In particular focusing needs
 `mu > -C`, and defocusing with `mu + C >= 0` is
 obstructed for every amplitude: the defocusing
@@ -367,12 +347,7 @@ theorem asymmetric_norm_fixed {C gamma mu u v : Rat}
   unfold normSq2
   grind
 
-/-- Converse direction: the two algebraic conditions
-`gamma * u * v = -C` and `gamma * (u^2+v^2) = mu`
-together with `u ≠ v` are not by themselves the
-dimer equation; what they do give is both factored
-relations, hence the equation up to the symmetric
-factor. Stated exactly, no more. -/
+/-- Product and norm identities yield the squares of the sum and difference. -/
 theorem asymmetric_factored_relations
     {C gamma mu u v : Rat}
     (hprod : gamma * (u * v) = -C)
@@ -381,6 +356,35 @@ theorem asymmetric_factored_relations
       ∧ gamma * sq (u + v) = mu - 2 * C := by
   unfold sq at hnorm ⊢
   constructor <;> grind
+
+/-- Both rational square witnesses are needed to realize the asymmetric
+branch. The sum and difference reconstruct the two site amplitudes. -/
+theorem rational_asymmetric_dimer_iff {C gamma mu : Rat} :
+    (∃ u v : Rat, u ≠ v ∧ u + v ≠ 0 ∧ dimerEq C gamma mu u v) ↔
+      ∃ s d : Rat, s ≠ 0 ∧ d ≠ 0 ∧
+        gamma * sq s = mu - 2 * C ∧ gamma * sq d = mu + 2 * C := by
+  constructor
+  · rintro ⟨u, v, huv, hsum, h⟩
+    have relations := asymmetric_dimer_characterization huv hsum h
+    exact ⟨u + v, u - v, hsum, by grind, relations.2.2.2.1, relations.2.2.1⟩
+  · rintro ⟨s, d, hs, hd, hSquareSum, hSquareDifference⟩
+    let u := (s + d) / 2
+    let v := (s - d) / 2
+    have hSum : u + v = s := by dsimp [u, v]; grind
+    have hDifference : u - v = d := by dsimp [u, v]; grind
+    have hSumSquare : gamma * sq (u + v) = mu - 2 * C := by
+      rw [hSum]
+      exact hSquareSum
+    have hDifferenceSquare : gamma * sq (u - v) = mu + 2 * C := by
+      rw [hDifference]
+      exact hSquareDifference
+    unfold sq at hSumSquare hDifferenceSquare
+    have hProduct : gamma * (u * v) = -C := by grind
+    have hNorm : gamma * (u * u + v * v) = mu := by grind
+    refine ⟨u, v, by grind, by grind, ?_⟩
+    unfold dimerEq cube
+    rw [← hNorm, ← hProduct]
+    constructor <;> grind
 
 /-! ## Trimer width ratio
 

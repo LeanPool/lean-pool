@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -9,50 +10,13 @@ public import LeanPool.DiscreteSoliton.Stationary
 public import LeanPool.DiscreteSoliton.Tail
 
 /-!
-# Discrete soliton: norm, energy, pinning, stability sign
+# Norm and energy in the stationary equation
 
-Candidate model only. Claims only what Lean proves.
-
-Multiplying the stationary equation by the amplitude
-and summing is where norm and energy stop being
-independent: on the dimer
-`mu * N = -2 * C * (u * v) + gamma * Q` and
-`mu * N = 2 * H + (gamma / 2) * Q` exactly, and the
-same identity holds on every finite window of the
-half-line by induction, boundary bonds included.
-These identities are the audit trail for the
-Hamiltonian factors: a wrong `1 / 4` or a wrong bond
-sign breaks them, so they pin the conventions down.
-
-Pinning is the Peierls comparison at fixed norm:
-site-centred `(A, 0)` against bond-centred `(B, B)`
-with `A^2 = 2 * B^2`. The energy difference is
-exactly `B^2 * (C + gamma * B^2 / 2)`, so in the
-focusing regime the bond-centred profile is lower,
-and the sign flips only past the explicit
-defocusing threshold `gamma * B^2 = -2 * C`. Which
-centre wins is a theorem with a threshold, not a
-numerical observation.
-
-Stability is stated only as a reduced-model sign
-criterion: the symmetric branch norm
-`N(mu) = 2 * (mu + C) / gamma` has exact slope
-`2 / gamma`, so norm grows with frequency exactly
-in the focusing regime. That is the
-Vakhitov-Kolokolov sign in this reduced model; full
-spectral stability of the half-line equation is not
-claimed and would need the linearized operator,
-which is not formalized here.
-
-Background: Joseph Bolle, Zenodo
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. C19 foundation is Greg D.
-Partin's (c19-core), credited distinctly, not a
-coauthor. Overlap fence: PreparedStability proves
-prepared-state relaxation stability, a different
-dynamics; the slope sign here is a property of the
-nonlinear stationary branch, and no
-PreparedStability or StringModes main is re-proved.
+The dimer identity and its finite-window counterpart follow by multiplying
+the stationary equation by the amplitude and summing. At fixed total
+weight, prescribed site and bond profiles have an exact energy difference.
+The empty-site equation separately constrains whether the site profile is
+stationary. The slope calculation concerns the defined branch norm expression.
 -/
 
 namespace LeanPool.DiscreteSoliton
@@ -195,18 +159,79 @@ theorem hamUpTo_lower_bound {C gamma : Rat}
   have h := Rat.mul_nonneg hg4 hq
   grind
 
-/-! ## Peierls pinning: site versus bond centre -/
+/-! ## Prescribed profile energies at fixed total weight -/
 
-/-- Main: Peierls-type pinning energy difference at
-fixed norm. Site-centred `(A, 0)` and bond-centred
-`(B, B)` with `sq A = 2 * sq B` (same norm) differ
-by exactly `sq B * (C + gamma * sq B / 2)`. For
-`C > 0` and focusing `gamma ≥ 0` the site-centred
-profile is strictly higher: the bond centre wins.
-The sign flips exactly at the defocusing threshold
-`gamma * sq B = -2 * C`, proved as an iff, so
-pinning to a site requires defocusing past that
-explicit strength at that amplitude. -/
+/-- The energy assigned to a prescribed site profile of total squared weight. -/
+@[expose] def siteWeightEnergy (gamma weight : Rat) : Rat :=
+  (gamma / 4) * sq weight
+
+/-- The energy assigned to an equal-amplitude bond with squared weight per site. -/
+@[expose] def bondWeightEnergy (C gamma weight : Rat) : Rat :=
+  -C * weight + (gamma / 2) * sq weight
+
+/-- The two prescribed profiles have the same total squared weight. Their
+energy comparison is an identity on a positive weight parameter. -/
+theorem prescribed_profile_energy_difference
+    {C gamma weight : Rat} (hWeight : 0 < weight) :
+    siteWeightEnergy gamma (2 * weight) - bondWeightEnergy C gamma weight
+        = weight * (C + gamma * weight / 2)
+      ∧ (0 < C → 0 ≤ gamma →
+          bondWeightEnergy C gamma weight < siteWeightEnergy gamma (2 * weight))
+      ∧ (bondWeightEnergy C gamma weight < siteWeightEnergy gamma (2 * weight)
+          ↔ -2 * C < gamma * weight)
+      ∧ (siteWeightEnergy gamma (2 * weight) = bondWeightEnergy C gamma weight
+          ↔ gamma * weight = -2 * C) := by
+  have hDifference : siteWeightEnergy gamma (2 * weight) -
+      bondWeightEnergy C gamma weight = weight * (C + gamma * weight / 2) := by
+    unfold siteWeightEnergy bondWeightEnergy sq
+    grind
+  have hOrder :
+      bondWeightEnergy C gamma weight < siteWeightEnergy gamma (2 * weight) ↔
+        -2 * C < gamma * weight := by
+    constructor
+    · intro hEnergy
+      by_cases hCut : -2 * C < gamma * weight
+      · exact hCut
+      · exfalso
+        have hFactor : C + gamma * weight / 2 ≤ 0 := by grind
+        have := mul_nonpos_of_nonpos_of_nonneg hFactor (Rat.le_of_lt hWeight)
+        grind
+    · intro hCut
+      have hFactor : 0 < C + gamma * weight / 2 := by grind
+      have := Rat.mul_pos hWeight hFactor
+      grind
+  refine ⟨hDifference, ?_, hOrder, ?_⟩
+  · intro hC hGamma
+    apply hOrder.mpr
+    have := Rat.mul_nonneg hGamma (Rat.le_of_lt hWeight)
+    grind
+  · constructor
+    · intro hEqual
+      have hProduct : weight * (C + gamma * weight / 2) = 0 := by grind
+      rw [Rat.mul_eq_zero] at hProduct
+      grind
+    · intro hCut
+      have hFactor : C + gamma * weight / 2 = 0 := by grind
+      grind
+
+/-- For a stationary site profile the equation at the empty site forces
+the product of the coupling and the occupied amplitude to vanish. -/
+theorem stationary_site_coupling_obstruction {C gamma mu A : Rat}
+    (h : dimerEq C gamma mu A 0) : C * A = 0 := by
+  have hEmpty := h.2
+  unfold cube at hEmpty
+  grind
+
+/-- A coupled dimer cannot have a stationary profile with just one site occupied. -/
+theorem nonzero_site_profile_not_stationary {C gamma mu A : Rat}
+    (hC : C ≠ 0) (hA : A ≠ 0) : ¬ dimerEq C gamma mu A 0 := by
+  intro h
+  have hProduct := stationary_site_coupling_obstruction h
+  exact (Rat.mul_eq_zero.mp hProduct).elim hC hA
+
+/-- The amplitude-level identity when two prescribed amplitudes satisfy the
+equal-weight relation. The weight formulation also applies directly to
+positive rational weights. -/
 theorem peierls_pinning_difference
     {C gamma A B : Rat} (hB : B ≠ 0)
     (hnorm : sq A = 2 * sq B) :
@@ -218,46 +243,8 @@ theorem peierls_pinning_difference
           ↔ -2 * C < gamma * sq B)
       ∧ (hamSite gamma A = hamBond C gamma B
           ↔ gamma * sq B = -2 * C) := by
-  have hdiff : hamSite gamma A - hamBond C gamma B
-      = sq B * (C + gamma * sq B / 2) := by
-    rw [hamBond_eq]
-    unfold sq at hnorm
-    unfold hamSite sq
-    grind
-  have hBpos := sq_pos_of_ne hB
-  refine ⟨hdiff, ?_, ?_, ?_⟩
-  · intro hC hgamma
-    have h1 : 0 < C + gamma * sq B / 2 := by
-      have h2 := Rat.mul_nonneg hgamma
-        (Rat.le_of_lt hBpos)
-      grind
-    have h3 := Rat.mul_pos hBpos h1
-    grind
-  · constructor
-    · intro hlt
-      by_cases hle : -2 * C < gamma * sq B
-      · exact hle
-      · exfalso
-        have h1 : C + gamma * sq B / 2 ≤ 0 := by grind
-        have h2 := mul_nonpos_of_nonpos_of_nonneg h1
-          (Rat.le_of_lt hBpos)
-        grind
-    · intro hlt
-      have h1 : 0 < C + gamma * sq B / 2 := by grind
-      have h3 := Rat.mul_pos hBpos h1
-      grind
-  · constructor
-    · intro heq
-      have h1 : sq B * (C + gamma * sq B / 2) = 0 := by
-        grind
-      rw [Rat.mul_eq_zero] at h1
-      rcases h1 with h1 | h1
-      · rw [sq_eq_zero_iff] at h1
-        exact absurd h1 hB
-      · grind
-    · intro heq
-      have h1 : C + gamma * sq B / 2 = 0 := by grind
-      grind
+  simp only [hamSite_eq, hamBond_eq, hnorm]
+  exact prescribed_profile_energy_difference (sq_pos_of_ne hB)
 
 theorem peierls_defocusing_flip
     {C gamma A B : Rat} (hB : B ≠ 0)
@@ -271,22 +258,13 @@ theorem peierls_defocusing_flip
   have h2 := mul_neg_of_pos_of_neg hBpos h1
   grind
 
-/-! ## Reduced-model stability sign criterion -/
+/-! ## Slope of the branch norm expression -/
 
-/-- Norm of the symmetric dimer branch at frequency
-`mu`: two sites at squared amplitude `symSq`. -/
+/-- Twice the symmetric squared-amplitude parameter as a function of frequency. -/
 @[expose] def branchNorm (C gamma mu : Rat) : Rat :=
   2 * symSq C gamma mu
 
-/-- Main: stability sign criterion in the reduced
-model. The symmetric branch norm has exact slope
-`2 / gamma`: `gamma * (N(mu2) - N(mu1)) =
-2 * (mu2 - mu1)`. Hence norm strictly increases
-with frequency exactly in the focusing regime and
-strictly decreases in the defocusing regime. This
-is the Vakhitov-Kolokolov sign for the dimer
-reduction; it is not a spectral stability proof for
-the half-line equation, and is not stated as one. -/
+/-- The affine branch norm expression has slope 2/gamma. -/
 theorem stability_slope_criterion
     {C gamma mu1 mu2 : Rat} (hgamma : gamma ≠ 0) :
     gamma * (branchNorm C gamma mu2

@@ -1,70 +1,18 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
 /-!
-# Discrete soliton: basic definitions
+# Rational stationary discrete nonlinear Schrödinger model
 
-Candidate model only. Claims only what Lean proves.
-
-This project formalizes a specified model, declared
-here in full: the stationary discrete nonlinear
-Schrodinger equation (DNLS) for a real signed
-amplitude sequence `u : Nat -> Rat` on a half-line,
-
-  `mu * u (n+1) = -C * (u (n+2) + u n)
-                    + gamma * (u (n+1))^3`
-
-for every `n`, with coupling `C`, cubic coefficient
-`gamma`, and frequency (chemical potential) `mu`.
-The sign convention is fixed once and used
-throughout: `gamma > 0` is called focusing and
-`gamma < 0` defocusing, because at fixed `mu` a
-focusing cubic term raises the on-site energy cost
-of amplitude in the Hamiltonian below and supports
-the bright branches proved in `Stationary`. Real
-amplitudes only: a complex phase is not formalized,
-and `|u|^2 * u` is `u^3` for signed real `u`, which
-is why no absolute value appears. All arithmetic is
-exact over `Rat`; no floating point and no Mathlib.
-Squared amplitudes are carried as squares: existence
-statements are about a positive squared amplitude
-`s` with `gamma * s = mu + C` and the like, never
-about a square root, which `Rat` does not supply.
-
-Background records: Joseph Bolle, main paper,
-Zenodo DOI 10.5281/zenodo.24525538 (CC BY 4.0
-background, distinct from this Apache-2.0 Lean
-source by Joe Bolle with Kai). The C19 lattice
-foundation is Greg D. Partin's construction
-(c19-core), credited distinctly; Partin is not a
-coauthor here, and no derivation of DNLS dynamics
-from C19 is claimed. The DNLS model is a declared
-candidate model for a localized lattice excitation;
-whether the candidate theory's excitations obey it,
-and with what `C`, `gamma`, and `mu`, is not proved
-here and is fenced as such throughout.
-
-Overlap fence, stated plainly. PreparedStability
-proves stability of a prepared state under its own
-splitting and relaxation dynamics; StringModes
-proves linear string mode frequencies, spacing, and
-oscillator energy. This project proves neither:
-there is no prepared-state splitting, no relaxation
-iterate, and no string tension or mode frequency
-here. Its subject is the nonlinear stationary
-equation itself: amplitude-width relations on the
-dimer, trimer, and tail, focusing versus defocusing
-existence regimes, geometric tail decay by
-induction, finite-sum norm and energy identities,
-the Peierls-type site-versus-bond pinning energy
-difference, a reduced-model stability sign
-criterion, and kill criteria. Linear tails appear
-only as the `gamma = 0` comparison that locates the
-band edge the nonlinear branch must leave.
+The model specifies a half-line recurrence over signed rational amplitudes
+with declared coupling, cubic coefficient, and frequency. The same conventions
+give finite dimer and trimer equations. Squared amplitudes and finite-window
+Hamiltonians supply the algebra used in the branch and tail results.
 -/
 
 namespace LeanPool.DiscreteSoliton

@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -8,47 +9,14 @@ module
 public import LeanPool.DiscreteSoliton.Basic
 
 /-!
-# Discrete soliton: tails and decay
+# Geometric profiles and finite tail bounds
 
-Candidate model only. Claims only what Lean proves.
-
-A localized profile decays geometrically in its
-tail, and the tail ratio is where width lives. This
-module proves the exact statements behind that
-sentence. A geometric profile `A, A r, A r^2, ...`
-solves the linear equation iff
-`mu * r = -C * (1 + r^2)`, and for `C > 0` a
-decaying unstaggered tail `0 < r < 1` forces
-`mu < -2 * C`, strictly below the linear band
-`[-2 * C, 2 * C]`, while a staggered tail
-`-1 < r < 0` forces `mu > 2 * C`, strictly above
-it. The band edges are exactly the non-decaying
-ratios `r = 1` and `r = -1`. A soliton frequency
-inside the band cannot have a geometric tail; that
-is a falsifiable prediction of the model.
-
-The nonlinear equation admits no exact geometric
-profile at all when `gamma ≠ 0`, `A ≠ 0`, and
-`r^2 ≠ 1`: the cubic term scales as `r^(3n)` against
-the linear terms' `r^n`, and two consecutive sites
-already contradict each other. Geometric decay is
-therefore a tail bound, not an ansatz, and it is
-proved as one: a one-step squared-amplitude
-contraction `sq (u (n+1)) ≤ q * sq (u n)` propagates
-by induction to `sq (u n) ≤ q^n * sq (u 0)` and to a
-finite norm bound `(1 - q) * norm ≤ sq (u 0)`. The
-recurrence itself supplies the one-step bound with
-explicit constants, so the contraction hypothesis
-is checkable from the equation, not assumed blind.
-
-Background: Joseph Bolle, Zenodo
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. C19 foundation is Greg D.
-Partin's (c19-core), credited distinctly, not a
-coauthor. Overlap fence: StringModes proves linear
-string frequencies; the linear tail here is the DNLS
-band comparison, a different equation, and no
-StringModes or PreparedStability main is re-proved.
+An exact geometric solution to the linear model obeys the ratio equation.
+In the decaying regime the frequency lies outside the linear band.
+The nonlinear model excludes an exact geometric profile under the stated
+nonzero and ratio hypotheses. Assuming per-site squared contraction gives
+finite-window bounds by induction. A separate pointwise estimate bounds the
+recurrence step by the frequency, hopping and cubic terms.
 -/
 
 namespace LeanPool.DiscreteSoliton
@@ -352,11 +320,8 @@ theorem nonlinear_geometric_obstruction
       * (1 - r * r) = 0 := by grind
   grind
 
-/-- Site relation in ratio form: at a site with
-nonzero amplitude, frequency is hopping ratio plus
-nonlinear shift `gamma * sq (u (n+1))`. As amplitude
-decays the shift dies and the linear tail relation
-is recovered; the shift sign is the focusing sign. -/
+/-- At a nonzero site, frequency is the hopping ratio plus a nonlinear
+shift proportional to the current squared amplitude. -/
 theorem tail_site_relation {C gamma mu : Rat}
     {u : Nat -> Rat} (h : statEq C gamma mu u)
     (n : Nat) (hu : u (n + 1) ≠ 0) :
@@ -396,13 +361,9 @@ theorem normUpTo_decay_bound {u : Nat -> Rat}
     have hN := sq_decay_step_iterate hq hstep N
     grind
 
-/-- Main: geometric tail decay by induction, with
-finite norm control. A one-step squared contraction
-with factor `q` in `[0, 1]` propagates to every site
-and every finite window, and the whole window norm
-obeys `(1 - q) * normUpTo u N ≤ sq (u 0)`: total
-tail mass is bounded by the first site divided by
-the contraction gap, with no infinite sum invoked. -/
+/-- Assuming per-site squared contraction by q in [0, 1], the squared
+amplitudes and each finite-window sum admit geometric estimates. For q < 1
+the factor 1 - q gives a uniform finite-window bound. -/
 theorem tail_decay_induction {u : Nat -> Rat}
     {q : Rat} (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (hstep : ∀ n, sq (u (n + 1)) ≤ q * sq (u n)) :
@@ -426,21 +387,14 @@ theorem tail_decay_induction {u : Nat -> Rat}
     grind
   grind
 
-/-! ## The recurrence supplies the step bound -/
+/-! ## Recurrence estimates -/
 
 theorem sq_mul (a b : Rat) :
     sq (a * b) = sq a * sq b := by
   unfold sq; grind
 
-/-- Main: recurrence step bound with explicit
-constants. On any stationary solution,
-`sq C * sq (u (n+2))` is at most three times the sum
-of frequency, hopping, and cubic contributions at
-the previous sites. When the previous ratio and the
-amplitude are small enough that the bracket is a
-contraction factor below `sq C`, this is exactly
-the one-step hypothesis of `tail_decay_induction`,
-checkable from the equation rather than assumed. -/
+/-- Pointwise recurrence bound in terms of the frequency, hopping, and
+cubic contributions at the two preceding sites. -/
 theorem recurrence_tail_step_bound
     {C gamma mu : Rat} {u : Nat -> Rat}
     (h : statEq C gamma mu u) (n : Nat) :
@@ -458,13 +412,9 @@ theorem recurrence_tail_step_bound
   simp only [sq_mul, sq_neg] at hsq
   grind
 
-/-- Contraction criterion read off the step bound:
-if the previous site is already contracted by `K`
-against the current one and the current squared
-amplitude is at most `delta`, the cubic contribution
-is at most `sq gamma * sq delta * sq (u (n+1))`, so
-the whole bracket is a multiple of the current
-squared amplitude with an explicit coefficient. -/
+/-- With bounds on the preceding ratio and current amplitude, the local
+recurrence estimate has an explicit coefficient. A contraction argument would
+additionally need a coefficient small enough relative to the squared coupling. -/
 theorem recurrence_contraction_coefficient
     {C gamma mu K delta : Rat} {u : Nat -> Rat}
     (h : statEq C gamma mu u) (n : Nat)

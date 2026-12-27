@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -8,38 +9,18 @@ module
 public import LeanPool.DiscreteSoliton.Energy
 
 /-!
-# Discrete soliton: falsification and capstone
+# Combined implications for the prescribed model
 
-Candidate model only. Claims only what Lean proves.
-
-Kill criteria are stated as implications with no
-fitting freedom: a defocusing symmetric branch at
-`mu ≥ -C`, an exact geometric nonlinear profile, a
-decaying unstaggered tail at in-band frequency, an
-asymmetric focusing dimer at `mu ≤ 2 * C`, site
-pinning without defocusing past
-`gamma * B^2 = -2 * C`, or branch norm falling with
-frequency in the focusing regime each contradict the
-specified model outright. Any one observation, at
-the stated signs, kills the model as specified;
-none can be absorbed by choosing an amplitude,
-because amplitude is what the relations fix.
-
-Background: Joseph Bolle, Zenodo
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. C19 foundation is Greg D.
-Partin's (c19-core), credited distinctly, not a
-coauthor. Overlap fence: PreparedStability and
-StringModes prove different dynamics and linear
-modes; no main of theirs is re-proved here.
+These bundles collect the pointwise dimer conditions, exact geometric-profile
+obstructions, conditional finite tail bounds, prescribed-profile energy identities,
+and the slope of the branch norm expression.
 -/
 
 namespace LeanPool.DiscreteSoliton
 
 public section
 
-/-- Main: falsification criteria for the specified
-DNLS model, as exact implications. -/
+/-- Implications under the equations and prescribed profile hypotheses. -/
 theorem falsification_criteria :
     (∀ C gamma mu A : Rat, gamma < 0 -> -C ≤ mu ->
         dimerEq C gamma mu A A -> A = 0)
@@ -92,14 +73,8 @@ theorem falsification_criteria :
   · intro C gamma mu1 mu2 hg hgpos hmu
     exact (stability_slope_criterion hg).2.1 hgpos hmu
 
-/-- Main: capstone. Amplitude-width relation and
-existence regime, asymmetric characterization, band
-exclusion and geometric obstruction, tail decay norm
-control, dimer norm-energy identity, Peierls
-pinning difference, and reduced-model stability
-slope sign, in one statement. Candidate model only:
-that a physical excitation obeys this DNLS equation
-with particular `C`, `gamma`, `mu` is not claimed. -/
+/-- Combined identities and bounds with their dimer, geometric-profile,
+per-site contraction, and equal-weight hypotheses. -/
 theorem capstone_discrete_soliton :
     (∀ C gamma mu A : Rat, A ≠ 0 ->
         dimerEq C gamma mu A A ->
