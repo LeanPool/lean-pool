@@ -96,7 +96,7 @@ main_results:
       conditional obstruction: common tangent would force reflection x+y=722.
   - declaration: LeanPool.PreparedCoexistence.no_rational_common_tangent
     informal: >-
-      no rational common tangent exists by descent nonattainment.
+      no rational common tangent exists by prime-factorization nonattainment.
   - declaration: LeanPool.PreparedCoexistence.no_rational_threshold
     informal: >-
       threshold 3*(y-361)^4=19^8 has no rational solution.

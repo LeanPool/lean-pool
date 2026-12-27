@@ -19,10 +19,10 @@ sources:
   - title: "PreparedCoexistence original Lean formalization"
     authors: ["Joseph Bolle", "Kai"]
     id: "https://github.com/malahydeal/lean-pool/tree/08ac0ec874902b43e10cb289267a17eec32234e2/LeanPool/PreparedCoexistence"
-    type: "paper"
-    relationship: "formalizes"
-    notes: >-
-      Original Apache-2.0 Lean source at the submitted revision.
+    type: "formalization"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    notes: "Original Lean source at the submitted revision."
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -49,6 +49,16 @@ sources:
     notes: >-
       Merged LeanPool project supplying compensated site
       energy compF and finite-chain energy. Imported directly.
+
+  - title: "PreparedEnvelopeGap"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/b8d8ee713e7ea8c21ebcee19f1830477e8607e9d/LeanPool/PreparedEnvelopeGap"
+    type: "formalization"
+    relationship: "background"
+    license: "Apache-2.0"
+    notes: >-
+      Parallel formalization of the rational threshold obstruction,
+      affine deficit identity, and reflected integer-pair deficit.
 
 classification:
   msc2020: ["82B20", "82B26"]
@@ -90,7 +100,7 @@ status:
       informal: "conditional obstruction: common tangent would force reflection x+y=722"
     - declaration: "LeanPool.PreparedCoexistence.no_rational_common_tangent"
       file: "LeanPool/PreparedCoexistence/Windows.lean"
-      informal: "no rational common tangent exists by descent nonattainment"
+      informal: "no rational common tangent exists by prime-factorization nonattainment"
     - declaration: "LeanPool.PreparedCoexistence.no_rational_threshold"
       file: "LeanPool/PreparedCoexistence/Windows.lean"
       informal: "threshold 3*(y-361)^4=19^8 has no rational solution"

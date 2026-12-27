@@ -58,6 +58,40 @@ theorem minorant_line_deficit (S0 y : Rat) :
 
 /-! ## Global lower bound -/
 
+/-- The deficit of the affine minorant is strictly positive at every density. -/
+theorem minorant_strict_gap (S0 y : Rat) :
+    0 < compF S0 y - minorantLine S0 y
+    ∧ compF S0 y - minorantLine S0 y
+      = (((y - 361) ^ 2 - 75241) ^ 2
+          * ((y - 361) ^ 2 + 150482)
+        + 61202 * (y - 361) ^ 2) / (4 * 19 ^ 8) := by
+  have hdef := minorant_line_deficit S0 y
+  refine ⟨?_, hdef⟩
+  rw [hdef]
+  by_cases hy : y = 361
+  · rw [hy]; grind
+  · have ht : 0 < (y - 361) ^ 2 :=
+      sq_pos_of_ne_coex (by grind)
+    have hsq := sq_nonneg_coex ((y - 361) ^ 2 - 75241)
+    have hprod := Rat.mul_nonneg hsq
+      (show (0 : Rat) ≤ (y - 361) ^ 2 + 150482 by grind)
+    have hterm : 0 < 61202 * (y - 361) ^ 2 :=
+      Rat.mul_pos (by grind) ht
+    have hnum : 0 < ((y - 361) ^ 2 - 75241) ^ 2
+        * ((y - 361) ^ 2 + 150482)
+        + 61202 * (y - 361) ^ 2 := by grind
+    have hinv : 0 < (4 * (19 : Rat) ^ 8)⁻¹ :=
+      Rat.inv_pos.mpr (by grind)
+    have e : (((y - 361) ^ 2 - 75241) ^ 2
+          * ((y - 361) ^ 2 + 150482)
+        + 61202 * (y - 361) ^ 2) / (4 * 19 ^ 8)
+        = (((y - 361) ^ 2 - 75241) ^ 2
+            * ((y - 361) ^ 2 + 150482)
+          + 61202 * (y - 361) ^ 2)
+          * (4 * (19 : Rat) ^ 8)⁻¹ := by grind
+    rw [e]
+    exact Rat.mul_pos hnum hinv
+
 /-- The affine line of slope `-361 / 2` lies under the
 site energy at every rational density, with the stated
 deficit identity. -/
@@ -67,32 +101,8 @@ theorem minorant_global_lower_bound (S0 y : Rat) :
       = (((y - 361) ^ 2 - 75241) ^ 2
           * ((y - 361) ^ 2 + 150482)
         + 61202 * (y - 361) ^ 2) / (4 * 19 ^ 8) := by
-  have hdef := minorant_line_deficit S0 y
-  refine ⟨?_, hdef⟩
-  have ht : 0 ≤ (y - 361) ^ 2 := sq_nonneg_coex _
-  have hsq := sq_nonneg_coex ((y - 361) ^ 2 - 75241)
-  have hprod := Rat.mul_nonneg hsq
-    (show (0 : Rat) ≤ (y - 361) ^ 2 + 150482 by grind)
-  have hterm : 0 ≤ 61202 * (y - 361) ^ 2 :=
-    Rat.mul_nonneg (by grind) ht
-  have hnum : 0 ≤ ((y - 361) ^ 2 - 75241) ^ 2
-      * ((y - 361) ^ 2 + 150482)
-      + 61202 * (y - 361) ^ 2 := by grind
-  have hdiv : 0 ≤ (((y - 361) ^ 2 - 75241) ^ 2
-        * ((y - 361) ^ 2 + 150482)
-      + 61202 * (y - 361) ^ 2) / (4 * 19 ^ 8) := by
-    have hinv : 0 ≤ (4 * (19 : Rat) ^ 8)⁻¹ :=
-      Rat.le_of_lt (Rat.inv_pos.mpr (by grind))
-    have e : (((y - 361) ^ 2 - 75241) ^ 2
-          * ((y - 361) ^ 2 + 150482)
-        + 61202 * (y - 361) ^ 2) / (4 * 19 ^ 8)
-        = (((y - 361) ^ 2 - 75241) ^ 2
-            * ((y - 361) ^ 2 + 150482)
-          + 61202 * (y - 361) ^ 2)
-          * (4 * (19 : Rat) ^ 8)⁻¹ := by grind
-    rw [e]
-    exact Rat.mul_nonneg hnum hinv
-  grind
+  obtain ⟨positive, deficit⟩ := minorant_strict_gap S0 y
+  exact ⟨Rat.le_of_lt (by grind), deficit⟩
 
 /-- Gap at a threshold density, exact form: the deficit of
 the rational line is `75241^3 / (2 * 19^8)` minus one sixth
@@ -217,41 +227,6 @@ theorem minorant_line_intercept_gap (S0 x y : Rat)
   have hsq := coexistence_square_bounds S0 x y h
   constructor <;> grind
 
-/-- Strict affine minorant: gap is positive everywhere, so
-minorant touches nowhere and is not supporting line or envelope. -/
-theorem minorant_strict_gap (S0 y : Rat) :
-    0 < compF S0 y - minorantLine S0 y
-    ∧ compF S0 y - minorantLine S0 y
-      = (((y - 361) ^ 2 - 75241) ^ 2
-          * ((y - 361) ^ 2 + 150482)
-        + 61202 * (y - 361) ^ 2) / (4 * 19 ^ 8) := by
-  have hdef := minorant_line_deficit S0 y
-  refine ⟨?_, hdef⟩
-  rw [hdef]
-  by_cases hy : y = 361
-  · rw [hy]; grind
-  · have ht : 0 < (y - 361) ^ 2 :=
-      sq_pos_of_ne_coex (by grind)
-    have hsq := sq_nonneg_coex ((y - 361) ^ 2 - 75241)
-    have hprod := Rat.mul_nonneg hsq
-      (show (0 : Rat) ≤ (y - 361) ^ 2 + 150482 by grind)
-    have hterm : 0 < 61202 * (y - 361) ^ 2 :=
-      Rat.mul_pos (by grind) ht
-    have hnum : 0 < ((y - 361) ^ 2 - 75241) ^ 2
-        * ((y - 361) ^ 2 + 150482)
-        + 61202 * (y - 361) ^ 2 := by grind
-    have hinv : 0 < (4 * (19 : Rat) ^ 8)⁻¹ :=
-      Rat.inv_pos.mpr (by grind)
-    have e : (((y - 361) ^ 2 - 75241) ^ 2
-          * ((y - 361) ^ 2 + 150482)
-        + 61202 * (y - 361) ^ 2) / (4 * 19 ^ 8)
-        = (((y - 361) ^ 2 - 75241) ^ 2
-            * ((y - 361) ^ 2 + 150482)
-          + 61202 * (y - 361) ^ 2)
-          * (4 * (19 : Rat) ^ 8)⁻¹ := by grind
-    rw [e]
-    exact Rat.mul_pos hnum hinv
-
 theorem minorant_global_strict (S0 y : Rat) :
     minorantLine S0 y < compF S0 y
     ∧ compF S0 y - minorantLine S0 y
@@ -267,7 +242,10 @@ theorem minorant_gap_integer_pair (S0 : Rat) :
     ∧ compF S0 87 - minorantLine S0 87 < 1 / 4
     ∧ 0 < compF S0 635 - minorantLine S0 635
     ∧ compF S0 635 - minorantLine S0 635 < 1 / 4 := by
-  have h87 := (minorant_strict_gap S0 87).2
-  have h635 := (minorant_strict_gap S0 635).2
-  refine ⟨(minorant_strict_gap S0 87).1, ?_,
-    (minorant_strict_gap S0 635).1, ?_⟩ <;> grind
+  have leftDeficit := minorant_line_deficit S0 87
+  have rightDeficit := minorant_line_deficit S0 635
+  have sameDeficit : compF S0 635 - minorantLine S0 635 =
+      compF S0 87 - minorantLine S0 87 := by grind
+  have below : compF S0 87 - minorantLine S0 87 < 1 / 4 := by grind
+  rw [sameDeficit]
+  exact ⟨(minorant_strict_gap S0 87).1, below, (minorant_strict_gap S0 87).1, below⟩
