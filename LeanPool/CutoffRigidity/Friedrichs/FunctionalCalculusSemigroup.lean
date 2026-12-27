@@ -61,7 +61,8 @@ lemma hfun_add (s t : ℝ≥0) (r : ℝ) : hfun (s + t) r = hfun s r * hfun t r 
   · simp [hs, hfun_zero]
   by_cases ht : t = 0
   · simp [ht, hfun_zero]
-  have hst : s + t ≠ 0 := ne_of_gt (lt_of_lt_of_le (pos_of_ne_zero hs) (le_add_of_nonneg_right t.val_nonneg))
+  have hst : s + t ≠ 0 := ne_of_gt
+    (lt_of_lt_of_le (pos_of_ne_zero hs) (le_add_of_nonneg_right t.val_nonneg))
   by_cases hr : 0 < r
   · rw [hfun_of_pos hs hr, hfun_of_pos ht hr, hfun_of_pos hst hr, ← Real.exp_add]
     congr 1

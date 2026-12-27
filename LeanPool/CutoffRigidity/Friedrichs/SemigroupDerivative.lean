@@ -154,14 +154,14 @@ lemma abs_hfun_mul_sub_le (s : ℝ≥0) {r : ℝ} (hr : r ∈ Icc (0 : ℝ) 1) :
     have h1 : 0 ≤ Real.exp (-(s : ℝ) * (r⁻¹ - 1)) := (Real.exp_pos _).le
     have h2 : Real.exp (-(s : ℝ) * (r⁻¹ - 1)) ≤ 1 := by
       apply Real.exp_le_one_iff.mpr
-      have : 0 ≤ (s : ℝ) := s.2
+      have : 0 ≤ (s : ℝ) := s.val_nonneg
       nlinarith
     have h3 : 1 - (s : ℝ) * (r⁻¹ - 1) ≤ Real.exp (-(s : ℝ) * (r⁻¹ - 1)) := by
       have := Real.add_one_le_exp (-(s : ℝ) * (r⁻¹ - 1))
       linarith
     rw [abs_le]
     have hrs : r * (r⁻¹ - 1) = 1 - r := by field_simp
-    have hs0 : (0 : ℝ) ≤ s := s.2
+    have hs0 : (0 : ℝ) ≤ s := s.val_nonneg
     constructor
     · nlinarith [mul_le_mul_of_nonneg_left h3 h.le]
     · nlinarith
@@ -174,7 +174,7 @@ lemma norm_cfcSemigroup_mul_sub_le (s : ℝ≥0) : ‖cfcSemigroup R s * R - R�
     simp only [id] at this
     rw [this, hR.rcfc_id']
   rw [h1]
-  exact hR.norm_rcfc_le s.2 (fun r hr => abs_hfun_mul_sub_le s hr)
+  exact hR.norm_rcfc_le s.val_nonneg (fun r hr => abs_hfun_mul_sub_le s hr)
 
 /-- Strong continuity at `0`. -/
 lemma tendsto_cfcSemigroup_zero (hinj : Function.Injective R) (u : H) :
@@ -349,7 +349,8 @@ theorem cfcSemigroup_integral (hinj : Function.Injective R) (g : H) (t : ℝ≥0
   have hcont' := continuous_cfcSemigroup_apply_real hR hinj (g - R g)
   have h := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (a := 0) (b := (t : ℝ))
     (f := fun s : ℝ => cfcSemigroup R s.toNNReal (R g))
-    (f' := fun s : ℝ => -(cfcSemigroup R s.toNNReal (g - R g))) t.2 hcont.continuousOn
+    (f' := fun s : ℝ => -(cfcSemigroup R s.toNNReal (g - R g))) t.val_nonneg
+      hcont.continuousOn
     (fun x hx => hasDerivAt_cfcSemigroup_apply hR hx.1 g) (hcont'.neg.intervalIntegrable _ _)
   rw [intervalIntegral.integral_neg] at h
   have h0 : cfcSemigroup R (0 : ℝ).toNNReal (R g) = R g := by

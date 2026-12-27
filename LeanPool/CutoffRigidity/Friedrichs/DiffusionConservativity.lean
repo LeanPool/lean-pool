@@ -65,7 +65,7 @@ private theorem tendsto_cutoffs_testToL2 (χ : ℕ → testSub F M)
   have hint : Tendsto (fun n => ∫ x, ((χ n : M → ℝ) x - 1) ^ 2 ∂μ) atTop (𝓝 0) := by
     have h := tendsto_integral_of_dominated_convergence (μ := μ) (fun _ => (1 : ℝ))
       (F := fun n x => ((χ n : M → ℝ) x - 1) ^ 2) (f := fun _ => 0)
-      (fun n => ((χ n).2.1.continuous.sub continuous_const).pow 2 |>.aestronglyMeasurable)
+      (fun n => ((χ n).property.1.continuous.sub continuous_const).pow 2 |>.aestronglyMeasurable)
       (integrable_const _) (fun n => Eventually.of_forall fun x => by
         obtain ⟨hzero, hone⟩ := bounds n x
         rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), sq_le_one_iff_abs_le_one,

@@ -139,7 +139,7 @@ theorem continuous_diffusionTestOrbit (f : testSub F M) (x : M) :
       rw [Real.toNNReal_of_nonpos hr.le, diffusionTestOrbit_zero]
     exact continuousAt_const.congr hConst.symm
   · let g := testGen F hV f
-    obtain ⟨bound, hBound⟩ := g.2.2.exists_bound_of_continuous (testSub_continuous F g)
+    obtain ⟨bound, hBound⟩ := g.property.2.exists_bound_of_continuous (testSub_continuous F g)
     have hNonneg := (norm_nonneg _).trans (hBound x)
     have hError (r : ℝ) : ‖diffusionTestOrbit F hV hμ regular f x r.toNNReal -
         (f : M → ℝ) x‖ ≤ bound * |r| := by
@@ -163,7 +163,8 @@ theorem diffusionTransitionKernel_dynkin (f : testSub F M) (x : M) (t : ℝ≥0)
       (f : M → ℝ) x +
         ∫ s in (0 : ℝ)..(t : ℝ), ∫ y, mgenerator F V (f : M → ℝ) y
           ∂diffusionTransitionKernel F hV hμ regular s.toNNReal x := by
-  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (a := 0) (b := (t : ℝ)) t.2
+  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
+    (a := 0) (b := (t : ℝ)) t.val_nonneg
     (continuous_diffusionTestOrbit F hV hμ regular f x).continuousOn
     (fun _ hr => hasDerivAt_diffusionTestOrbit F hV hμ regular hr.1 f x)
     ((continuous_diffusionTestOrbit F hV hμ regular (testGen F hV f) x).intervalIntegrable _ _)

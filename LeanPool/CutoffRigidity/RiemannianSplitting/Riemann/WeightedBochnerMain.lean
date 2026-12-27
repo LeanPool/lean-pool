@@ -48,7 +48,8 @@ private theorem weighted_bochner_identity {V f : M → ℝ} (hV : MSmooth F V)
   have hformula := laplaceBeltrami_norm_sq_mgradient hf x (stdOrthonormalBasis ℝ _)
   rw [← mHessNormSq_eq_sum_hessian F f x] at hformula
   simp only [← mgrad_eq_mgradient] at hformula hweighted
-  rw [hweighted, hformula, hessian_def, ← mgrad_eq_mgradient]
+  rw [hweighted, hformula,
+    ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient, ← mgrad_eq_mgradient]
   ring
 
 /-- The Bakry–Émery curvature-dimension condition bounds the squared Hessian

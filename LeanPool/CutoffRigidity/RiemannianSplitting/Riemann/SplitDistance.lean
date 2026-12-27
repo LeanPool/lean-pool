@@ -145,7 +145,7 @@ theorem edist_ge {x y : M} {r : ℝ≥0∞} (hr : edist x y < r) :
   obtain ⟨γ, hγx, hγy, hγ, hlen, -, -⟩ :=
     exists_lt_locally_constant_of_riemannianEDist_lt hr' zero_lt_one
   have hL : pathELength 𝓘(ℝ, F) γ 0 1 ≠ ⊤ := (hlen.trans hrtop.lt_top).ne
-  refine (sq_le_of_forall_unit hL ?_).trans (pow_le_pow_left' hlen.le 2)
+  refine (sq_le_of_forall_unit hL ?_).trans (pow_le_pow_left hlen.le 2)
   intro α β hαβ
   -- the two curves
   have hT : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) 1 (fun τ => fr.sv (γ τ)) :=
@@ -374,7 +374,7 @@ theorem edist_sq (x y : M) :
       exact this.mono_left nhdsWithin_le_nhds
     have h1 : edist x y ≤ ENNReal.ofReal (Real.sqrt (p ^ 2 + d ^ 2)) :=
       ge_of_tendsto hlim (eventually_nhdsWithin_of_forall fun δ hδ => hb δ hδ)
-    calc edist x y ^ 2 ≤ ENNReal.ofReal (Real.sqrt (p ^ 2 + d ^ 2)) ^ 2 := pow_le_pow_left' h1 2
+    calc edist x y ^ 2 ≤ ENNReal.ofReal (Real.sqrt (p ^ 2 + d ^ 2)) ^ 2 := pow_le_pow_left h1 2
       _ = ENNReal.ofReal (p ^ 2 + d ^ 2) := by
           rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg _), Real.sq_sqrt (by positivity)]
       _ = _ := by

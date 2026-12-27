@@ -56,7 +56,7 @@ theorem diffusion_resolvent_laplace {parameter : ℝ} (hParameter : 0 < paramete
   intro integral
   let orbit (x : M) (t : ℝ) := diffusionTestOrbit F hV hμ regular f x t.toNNReal
   let weight (t : ℝ) := Real.exp (-parameter * t)
-  obtain ⟨bound, hBound⟩ := f.2.2.exists_bound_of_continuous (testSub_continuous F f)
+  obtain ⟨bound, hBound⟩ := f.property.2.exists_bound_of_continuous (testSub_continuous F f)
   have hWeight : Continuous weight := by dsimp [weight]; fun_prop
   have hTime (x : M) : Continuous (orbit x) := continuous_diffusionTestOrbit F hV hμ regular f x
   have hSpace (t : ℝ) : Continuous (fun x => orbit x t) :=

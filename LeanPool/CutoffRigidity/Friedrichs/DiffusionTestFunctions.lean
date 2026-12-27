@@ -42,13 +42,13 @@ variable {M}
 
 theorem mem_testSub {f : M → ℝ} : f ∈ testSub F M ↔ MSmooth F f ∧ HasCompactSupport f := Iff.rfl
 
-theorem testSub_continuous (f : testSub F M) : Continuous (f : M → ℝ) := f.2.1.continuous
+theorem testSub_continuous (f : testSub F M) : Continuous (f : M → ℝ) := f.property.1.continuous
 
 variable [MeasurableSpace M] [BorelSpace M]
 
 theorem testSub_memLp (f : testSub F M) (μ : Measure M) [IsFiniteMeasure μ] :
     MemLp (f : M → ℝ) 2 μ :=
-  (testSub_continuous F f).memLp_of_hasCompactSupport f.2.2
+  (testSub_continuous F f).memLp_of_hasCompactSupport f.property.2
 
 /-- The embedding `𝒟 → L²(μ)`. -/
 noncomputable def testToL2 (μ : Measure M) [IsFiniteMeasure μ] :
@@ -97,10 +97,10 @@ theorem hasCompactSupport_mgenerator (V : M → ℝ) {f : M → ℝ}
 omit [MeasurableSpace M] [BorelSpace M] in
 /-- `𝓛` as a linear endomorphism of `𝒟`. -/
 noncomputable def testGen {V : M → ℝ} (hV : MSmooth F V) : testSub F M →ₗ[ℝ] testSub F M where
-  toFun f := ⟨fun x => mgenerator F V (f : M → ℝ) x, WReg.msmooth_mgenerator F hV f.2.1,
-    hasCompactSupport_mgenerator F V f.2.2⟩
-  map_add' f g := Subtype.ext (funext fun x => mgenerator_add F f.2.1 g.2.1 x)
-  map_smul' c f := Subtype.ext (funext fun x => mgenerator_const_mul F c f.2.1 x)
+  toFun f := ⟨fun x => mgenerator F V (f : M → ℝ) x, WReg.msmooth_mgenerator F hV f.property.1,
+    hasCompactSupport_mgenerator F V f.property.2⟩
+  map_add' f g := Subtype.ext (funext fun x => mgenerator_add F f.property.1 g.property.1 x)
+  map_smul' c f := Subtype.ext (funext fun x => mgenerator_const_mul F c f.property.1 x)
 
 omit [MeasurableSpace M] [BorelSpace M] in
 theorem testGen_apply {V : M → ℝ} (hV : MSmooth F V) (f : testSub F M) (x : M) :
@@ -129,7 +129,8 @@ theorem inner_testGen {V : M → ℝ} (hV : MSmooth F V) {μ : Measure M} [IsFin
     inner ℝ (testToL2 F μ f) (-(testToL2 F μ (testGen F hV g))) =
       ∫ x, carre F (f : M → ℝ) (g : M → ℝ) x ∂μ := by
   rw [inner_neg_right, inner_testToL2]
-  have := weightedIBP_of_isWeightedVolume F hV hμ (f : M → ℝ) (g : M → ℝ) f.2.1 g.2.1 f.2.2
+  have := weightedIBP_of_isWeightedVolume F hV hμ (f : M → ℝ) (g : M → ℝ)
+    f.property.1 g.property.1 f.property.2
   rw [this]
   rfl
 

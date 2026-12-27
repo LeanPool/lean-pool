@@ -34,7 +34,7 @@ theorem exists_riesz_of_dense_submodule_bound
   have hb : ∀ v : D, ‖ell v‖ ≤ C * ‖D.subtype v‖ := by
     intro v
     exact hbound v
-  have hL : ‖L‖ ≤ C := LinearMap.opNorm_extendOfNorm_le hD.denseRange_val hC hb
+  have hL : ‖L‖ ≤ C := LinearMap.opNorm_extendOfNorm_le hD.denseRange_subtypeVal hC hb
   let h := (InnerProductSpace.toDual ℝ H).symm L
   refine ⟨h, ?_, ?_⟩
   · change ‖(InnerProductSpace.toDual ℝ H).symm L‖ ≤ C
@@ -42,6 +42,6 @@ theorem exists_riesz_of_dense_submodule_bound
     exact hL
   · intro v
     rw [InnerProductSpace.toDual_symm_apply]
-    exact (LinearMap.extendOfNorm_eq hD.denseRange_val ⟨C, hb⟩ v).symm
+    exact (LinearMap.extendOfNorm_eq hD.denseRange_subtypeVal ⟨C, hb⟩ v).symm
 
 end CutoffRigidity

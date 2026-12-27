@@ -128,7 +128,7 @@ theorem inner_lp_chartTestFn (hV : Continuous V) (hμ : IsWeightedVolume F μ V)
     chart.continuousOn_symm.aemeasurable htarget
   have hcoord : AEStronglyMeasurable
       ((fun x ↦ representative x * (b : M → ℝ) x) ∘ chart.symm) (volume.restrict chart.target) :=
-    ((hrep.mul b.2.1.continuous.measurable).comp_aemeasurable hinverse).aestronglyMeasurable
+    ((hrep.mul b.property.1.continuous.measurable).comp_aemeasurable hinverse).aestronglyMeasurable
   rw [hpair, integral_eq_chart F center hV hμ _ hcoord hout]
   refine setIntegral_congr_fun htarget fun z hz ↦ ?_
   change weightedChartDensity F V center z * (representative (chart.symm z) *
@@ -155,7 +155,7 @@ theorem coreEnergy_chartTestFn (hV : MSmooth F V) (hμ : IsWeightedVolume F μ V
     exact (chartExtend_mem F center hsmooth hcompact hsupport).2
   dsimp only
   rw [en_diffFormData F hV hμ,
-    integral_carre_chart F center hV.continuous hμ a.2.1 b.2.1 hb_support]
+    integral_carre_chart F center hV.continuous hμ a.property.1 b.property.1 hb_support]
   refine setIntegral_congr_fun chart.open_target.measurableSet fun z hz ↦ ?_
   rw [hb, gradient_chartExtend F center hz]
 

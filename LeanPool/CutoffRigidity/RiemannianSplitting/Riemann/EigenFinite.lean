@@ -86,19 +86,19 @@ theorem finiteDimensional_eigenSub [Nonempty M] :
     FiniteDimensional ℝ (eigenSub F μ V ρ) := by
   classical
   obtain ⟨x₀⟩ := ‹Nonempty M›
-  have hE : ∀ f : eigenSub F μ V ρ, IsMEigenfunction F μ V ρ f.1 := fun f => f.2
+  have hE : ∀ f : eigenSub F μ V ρ, IsMEigenfunction F μ V ρ f.val := fun f => f.property
   let Φ : eigenSub F μ V ρ →ₗ[ℝ] TangentSpace 𝓘(ℝ, F) x₀ :=
-    { toFun := fun f => mgrad F f.1 x₀
+    { toFun := fun f => mgrad F f.val x₀
       map_add' := fun f g => by
         have := mgrad_add' F (hE f).1 (hE g).1 x₀
         exact this
-      map_smul' := fun c f => mgrad_const_mul F (f := f.1) c x₀ }
+      map_smul' := fun c f => mgrad_const_mul F (f := f.val) c x₀ }
   have hinj : Function.Injective Φ := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro f hf
     apply Subtype.ext
-    exact eigenfunction_eq_zero_of_grad_zero F hρ.ne' f.2
-      (fun x => manifold_eigenfunction_parallel_gradient F hV hμ hρ hCD hgap f.2 x) x₀ hf
+    exact eigenfunction_eq_zero_of_grad_zero F hρ.ne' f.property
+      (fun x => manifold_eigenfunction_parallel_gradient F hV hμ hρ hCD hgap f.property x) x₀ hf
   exact Module.Finite.of_injective Φ hinj
 
 include hV hμ hρ hCD hgap in
@@ -139,7 +139,7 @@ theorem exists_orthonormal_eigenbasis_with_representatives :
   let b : OrthonormalBasis (Fin (mFirstEigenDim F μ V)) ℝ (eigenClasses F μ V ρ) :=
     (stdOrthonormalBasis ℝ (eigenClasses F μ V ρ)).reindex (finCongr hk.symm)
   have hmem : ∀ i, ∃ f, IsMEigenfunction F μ V ρ f ∧ f =ᵐ[μ] ((b i : eigenClasses F μ V ρ) :
-      M →₂[μ] ℝ) := fun i => (b i).2
+      M →₂[μ] ℝ) := fun i => (b i).property
   choose T hT hTb using hmem
   refine ⟨b, T, hT, hTb, fun i j => ?_⟩
   have h1 : ∫ y, T i y * T j y ∂μ = inner ℝ (b i : M →₂[μ] ℝ) (b j : M →₂[μ] ℝ) := by

@@ -192,7 +192,8 @@ variable (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDime
 theorem coeFn_testPullLp (a : testSub F M) :
     (testPullLp F hV hμ x₀ a : F → ℝ) =ᵐ[chartNu F V x₀]
       fun z ↦ (a : M → ℝ) ((chartAt F x₀).symm z) :=
-  MemLp.coeFn_toLp (memLp_chartPull F hV hμ x₀ a.2.1.continuous.measurable (testSub_memLp F a μ))
+  MemLp.coeFn_toLp
+    (memLp_chartPull F hV hμ x₀ a.property.1.continuous.measurable (testSub_memLp F a μ))
 
 omit [IsFiniteMeasure μ] in
 theorem coeFn_lpPullLp (u : M →₂[μ] ℝ) :
@@ -323,7 +324,7 @@ theorem weak_gradient_identity_of_limit {u : M →₂[μ] ℝ} (a : ℕ → test
         -∫ z, inner ℝ (θ₁ z) (gradLp F hV hμ x₀ (a n) z) ∂(chartNu F V x₀) := by
     rw [pairingCongr (coeFn_testPullLp F hV hμ x₀ (a n)) θ₂,
       pairingCongr (coeFn_gradLp F hV hμ x₀ (a n)) θ₁, scalarPairing, vectorPairing]
-    exact integral_ibp_chart F x₀ (a n).2.1 hψ hψc hψT w
+    exact integral_ibp_chart F x₀ (a n).property.1 hψ hψc hψT w
   have hlim := tendsto_nhds_unique hA (hB.neg.congr fun n ↦ (integrationByParts n).symm)
   rw [pairingCongr (coeFn_lpPullLp F hV hμ x₀ u) θ₂, scalarPairing, vectorPairing] at hlim
   exact hlim

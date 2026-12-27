@@ -13,7 +13,7 @@ public import LeanPool.CutoffRigidity.RiemannianSplitting.Riemann.WeightedPointw
 public import LeanPool.CutoffRigidity.RiemannianSplitting.Riemann.WeightedVolume
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Geometry.Manifold.Riemannian.Basic
-import TauCeti.Geometry.Manifold.Riemannian.DivergenceTheorem
+import TauCeti.Geometry.Manifold.Riemannian.DivergenceTheorem.Basic
 
 /-! # Weighted integration by parts from Green’s identity -/
 
