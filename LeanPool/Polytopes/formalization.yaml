@@ -5,11 +5,12 @@ project:
   description: Formalizes the Minkowski–Weyl theorem — the equivalence between V-polytopes
     (convex hulls of finite point sets) and bounded H-polytopes (finite intersections
     of half-spaces) in a finite-dimensional real vector space.
-    From it derives Euler's relation for the convex hull of a nonempty finite set of points, that
-    the alternating sum of the numbers of faces of each dimension, the polytope itself included,
-    is 1. In dimension three this is Euler's formula V + F = E + 2. The relation is proved for
-    bounded intersections of half-spaces by parallel hyperplane sections and induction on the
-    dimension. Faces are the nonempty convex extreme subsets.
+    The Euler development proves an alternating-dimension identity for finite relatively open
+    convex partitions of nonempty compact convex sets by parallel sections and induction on
+    dimension. It identifies the faces of a bounded intersection of half-spaces with the cells
+    determined by the active constraints. The resulting face count transfers to finite convex
+    hulls and gives V + F = E + 2 for full-dimensional three-polytopes. The pooled KalaiD5
+    development already proves equivalent Euler identities by counting faces by rank.
   authors:
   - Jun Kwon
   - Michel Hua
@@ -47,8 +48,15 @@ related_formalizations:
 - name: EulerArchivesProofs E230Convex, Euler's formula for convex solids
   id: https://github.com/Commutator-IO/EulerArchivesProofs/blob/2b2f14c056e229f27d74eb7e96f0d476a21d73f6/Euler/Geometry/E230Convex.lean
   relationship: adapts
-  note: Source of the proof for intersections of half-spaces. The statements for convex hulls are
-    new here.
+  note: Source of the slicing proof for bounded intersections of half-spaces. The convex-hull
+    results are derived from that proof in this project.
+- name: Lean Pool KalaiD5
+  id: https://github.com/LeanPool/lean-pool/blob/2d5793614339044e33d2f6db49c74babd3f3c9d3/LeanPool/KalaiD5/Counting/LowDimEuler.lean
+  relationship: independent
+  note: The earlier ranked face count gives the same alternating identity for finite convex hulls
+    and the same three-dimensional formula. The half-space count also follows by compact
+    half-space-to-hull conversion. This project's partition theorem and active-cell face
+    correspondence give a separate proof.
 - name: Euler's Gem
   id: https://github.com/tangentproofs/eulers-gem/blob/5889bca96d4e1c6c423ca1e2392e15c9e9c56a58/lean/Results.lean
   relationship: independent
