@@ -5,11 +5,19 @@ version: "v0.4"
 project:
   name: "DESI two-frequency oscillation readout: beat correction, chi-squared drift and penalty thresholds, identifiability, and falsification bands"
   description: >-
-    Exact rational formalization of the declared DESI
-    two-frequency oscillation readout: modulation bounds, beat
-    arithmetic and sensitivity, chi-squared ordering, drift and
-    penalty thresholds, identifiability, and falsification
-    bands, with chosen-fit fences as headline results.
+    Original exact rational formalization by Joseph Bolle with
+    Kai (AI assistant) of the elementary readout factor
+    1 + a1 * s1 + a2 * s2 with abstract rational sine values in
+    [-1, 1] and an abstract periodic waveform: modulation
+    bounds, two-epoch identifiability exactly at nonzero sine
+    determinant with recovery-error propagation, beat
+    arithmetic, sensitivity and rounding-box propagation,
+    chi-squared perturbation and separation bounds, ordering,
+    drift and penalty thresholds, aliasing, and falsification
+    bands, with chosen-fit fences as headline results. The
+    declared rounded constants are stated fit inputs; no DESI
+    data are entered and no fit is recomputed, so this does not
+    reproduce a DESI Collaboration fit.
   authors: ["Joseph Bolle"]
   responsible_maintainers: ["Joseph Bolle"]
   license: "Apache-2.0"
@@ -19,27 +27,58 @@ sources:
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24614099"
     type: "paper"
-    relationship: "formalizes"
+    relationship: "background"
     note: >-
-      Candidate-model prediction note. Declared fit inputs and
-      scope fences in the project card are part of the claim.
+      Published CC BY PDF, cited for background only: it
+      records the stated two-frequency fit inputs (declared
+      rounded amplitudes, periods, frequencies, and phases),
+      the support-note chi-squared version 378/100, 508/100,
+      1138/100, and the prediction target. This original Lean
+      development by Joseph Bolle with Kai does not formalize
+      the PDF as a whole, and the PDF's CC BY license is not
+      the Lean license; the Lean code is Apache-2.0 under the
+      project card.
   - title: "DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints"
     authors: ["DESI Collaboration"]
     id: "https://arxiv.org/abs/2503.14738"
     type: "paper"
-    relationship: "uses"
+    relationship: "background"
     note: >-
-      Source of the BAO measurements behind the stated H(z)
-      points. No data are entered in Lean; stated fit values
-      are declared inputs.
+      Phys. Rev. D 112, 083515 (2025), with DR2 Results I,
+      arXiv:2503.14739. Role: the BAO measurements behind the
+      eight stated H(z) points. No DESI data, likelihood, or
+      covariance are entered in Lean, the declared constants
+      are taken as stated, and the oscillation fit is not a
+      DESI Collaboration fit.
+  - title: "Planck 2018 results. VI. Cosmological parameters"
+    authors: ["Planck Collaboration"]
+    id: "https://arxiv.org/abs/1807.06209"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Role: baseline LCDM parameters and sound horizon used
+      upstream in the stated fit to form the H(z) points and
+      the LCDM comparator. No Planck value is entered in Lean
+      and no Planck result is restated.
+  - title: "A phase dependent mechanism for the Hubble tension in oscillatory spacetime"
+    authors: ["Velasquez"]
+    id: "Discover Space (2026)"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Role: the one-frequency comparator model. The declared
+      one-frequency chi-squared values are the stated analysis
+      refit of that model form to the H(z) points, not
+      Velasquez's own reported chi-squared.
   - title: "The Superfluid Bubble Universe"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
     type: "paper"
-    relationship: "uses"
+    relationship: "background"
     note: >-
-      Wider candidate model. Nothing in this project derives
-      amplitudes or periods from it.
+      Wider candidate model, background only. Nothing in this
+      project derives amplitudes or periods from it, and no
+      C19 result (Greg D. Partin) is used or restated.
 
 classification:
   msc2020: ["85A40", "62F10"]
@@ -47,11 +86,16 @@ classification:
 status:
   scope: >-
     Main results are exactly the card main_declarations.
-    Amplitudes, periods, phases, and chi-squared values are
-    chosen-fit inputs declared as stated, not derived; the
-    exact beat from rounded periods is 23.04 Gyr, not the
-    stated 22.9 Gyr, and chi-squared drift between stated
-    versions is recorded. No claim the oscillation is real.
+    Amplitudes, periods, frequencies, phases, span, and
+    chi-squared values are declared rounded chosen-fit inputs
+    taken as stated, not derived and not refit from DESI DR2
+    data; the exact beat from rounded periods is 8757/380
+    Gyr, not the stated 229/10 Gyr, and chi-squared drift
+    between stated versions is recorded. Beyond arithmetic:
+    two-epoch identifiability iff the sine determinant is
+    nonzero, beat sensitivity and interval propagation, and
+    exact penalty thresholds. No claim the oscillation is
+    real.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -132,22 +176,37 @@ automation:
         Joseph Bolle directed the research and selected the model.
     - method: "agent"
       tool_setup: >-
-        AI assisted with the Lean formalization, audit, and LeanPool port.
+        Kai (AI assistant) assisted with the Lean formalization, audit, and LeanPool port.
   notes: >-
-    Mixed provenance. Joseph Bolle is responsible for the submission.
+    Mixed provenance: original Lean by Joseph Bolle with Kai.
+    Joseph Bolle is responsible for the submission. The CC BY
+    prediction-note PDF (doi:10.5281/zenodo.24614099) is
+    background only and is not the Apache-2.0 Lean source.
 
 fidelity:
   divergences: >-
-    All statements are exact rational algebra. Sine values are
-    abstract rationals in [-1, 1]; no trigonometry is
-    formalized, so source phase conventions are not checked.
-    Chi-squared values are stated fit results, not recomputed
-    from data. Pi enters only through bracket hypotheses.
+    All statements are exact rational algebra for the
+    elementary factor 1 + a1 * s1 + a2 * s2. Sine values are
+    abstract rationals in [-1, 1] and the aliasing waveform is
+    an abstract periodic w : Rat -> Rat; no trigonometry is
+    formalized, so source phase conventions are not checked
+    and the recorded phases are unused. Declared constants are
+    the rounded stated values; chi-squared values are stated
+    fit results, not recomputed from DESI DR2 data, and this
+    is not a DESI Collaboration fit. Pi enters only through
+    bracket hypotheses.
 
 review:
   status: "agent-reviewed"
   notes: >-
-    Challenge statements restate the main declarations with
-    their exact binders and hypotheses. Submission differs from
-    Challenge only in proof terms. Pool-toolchain and linter
-    checks remain for the pool checkout if not run locally.
+    Challenge and Submission share direct implementation
+    imports and the standard challenge_pair command, use open
+    with no namespace wrapper, restate each main declaration
+    with an explicit post-colon telescope, and differ only in
+    proof terms: sorry in Challenge, the bare original
+    identifier in Submission. Public entry
+    LeanPool.DesiOscillation imports the implementation
+    modules; the generated Imports index adds the root and
+    Submission with no cycle. Pool linters, mk_all, and card
+    schema checks remain for the pool checkout if not run
+    locally.

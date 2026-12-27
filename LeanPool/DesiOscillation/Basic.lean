@@ -1,6 +1,7 @@
 /-
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -35,15 +36,24 @@ claim: the fit is six parameters on eight points, the periods move
 between datasets, and the stated beat period does not reproduce
 from the stated rounded periods (see `Beat`).
 
-Sources: DESI Collaboration, DESI DR2 Results II, arXiv:2503.14738,
-Phys. Rev. D 112, 083515 (2025); DESI DR2 Results I, arXiv:2503.14739;
-Planck Collaboration 2018, arXiv:1807.06209 (baseline parameters and
-sound horizon in the source fit); Velasquez, one-frequency comparison
-model, Discover Space (2026); Joseph Bolle, DESI prediction note,
-https://doi.org/10.5281/zenodo.24614099, and main paper
-https://doi.org/10.5281/zenodo.24525538 (Apache-2.0). The C19
-lattice context for the wider programme is Greg D. Partin's work;
-no C19 result is used or restated here.
+Source roles: the DESI Collaboration's DR2 BAO measurements
+(DR2 Results II, arXiv:2503.14738, Phys. Rev. D 112, 083515
+(2025); DR2 Results I, arXiv:2503.14739) are the data behind
+the eight stated `H(z)` points; they are not entered here and
+the oscillation fit is not a DESI Collaboration fit. Joseph
+Bolle's DESI prediction note, https://doi.org/10.5281/zenodo.24614099,
+is a CC BY published PDF cited for background and the stated
+fit inputs only; its license is distinct from the Apache-2.0
+license of this original Lean source by Joseph Bolle with Kai.
+Planck Collaboration 2018, arXiv:1807.06209, supplied the
+baseline parameters and sound horizon used upstream in the
+stated fit; no Planck value is entered in Lean. The
+one-frequency comparator is Velasquez's model (Discover Space,
+2026) as refit in the stated analysis. The wider candidate
+model is Joseph Bolle, https://doi.org/10.5281/zenodo.24525538;
+nothing here derives the declared constants from it. The C19
+lattice context for the wider programme is Greg D. Partin's
+work; no C19 result is used or restated here.
 -/
 
 namespace LeanPool.DesiOscillation
