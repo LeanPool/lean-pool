@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Muon anomaly coupling obstruction, overshoot bounds, interval precision, and falsification thresholds for a declared density-coupling model"
+  description: >-
+    Exact rational formalization of the kappa obstruction,
+    overshoot bounds, interval arithmetic, falsification
+    thresholds, electron control, and time-bin identifiability
+    for a declared linear muon density-coupling model.
+  authors: ["Joseph Bolle"]
+  responsible_maintainers: ["Joseph Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Muon g-2 as a Local Probe of Universal Oscillation in the Superfluid Bubble Universe"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525372"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Candidate-model source. Kappa is an open estimate and the
+      local amplitude is assumed there; those fences are part
+      of the formalization claim. The C19 lattice foundation
+      is Greg D. Partin's construction.
+  - title: "Muon test protocol"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24614179"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Time-binned reanalysis protocol; no local-mode amplitude
+      in x10^-11 is stated there, so no numeric prediction is
+      formalized.
+
+classification:
+  msc2020: ["81Q05", "35P25"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Kappa
+    is not derived, the local amplitude and phase are not
+    predicted, and no measured tie or claim that nature uses
+    this coupling is proved. Interval statements are exact
+    arithmetic over declared boxes, not statistical error bars.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.MuonAnomaly.shift_eq_zero_iff"
+      file: "LeanPool/MuonAnomaly/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonAnomaly.any_target_reachable"
+      file: "LeanPool/MuonAnomaly/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonAnomaly.kappa_one_overshoot"
+      file: "LeanPool/MuonAnomaly/Overshoot.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonAnomaly.kappa_forced_by_residual"
+      file: "LeanPool/MuonAnomaly/Overshoot.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonAnomaly.kappa_interval_attained"
+      file: "LeanPool/MuonAnomaly/Overshoot.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonAnomaly.residual_gap_kappa_disjoint"
+      file: "LeanPool/MuonAnomaly/Overshoot.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonAnomaly.hvp_gap_arithmetic_obstruction"
+      file: "LeanPool/MuonAnomaly/Overshoot.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonAnomaly.shift_interval_exact_fixed_eps"
+      file: "LeanPool/MuonAnomaly/Intervals.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonAnomaly.error_propagation_bound"
+      file: "LeanPool/MuonAnomaly/Intervals.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonAnomaly.tolerance_obstruction_kappa_one"
+      file: "LeanPool/MuonAnomaly/Intervals.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonAnomaly.kappa_small_of_small_residual"
+      file: "LeanPool/MuonAnomaly/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonAnomaly.declared_box_excludes_kappa_one"
+      file: "LeanPool/MuonAnomaly/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonAnomaly.electron_sync_obstruction"
+      file: "LeanPool/MuonAnomaly/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonAnomaly.two_bin_difference"
+      file: "LeanPool/MuonAnomaly/Modes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.MuonAnomaly.capstone_kappa_obstruction"
+      file: "LeanPool/MuonAnomaly/Modes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joseph Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joseph Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All statements are exact rational algebra over declared
+    inputs (HVP 6931, dispersive 6845, method gap 223,
+    residual 38 with uncertainty 63, amplitude box 2-5 percent,
+    mass factor 42754). Phase factors are abstract rationals in
+    [-1, 1]; no trigonometric, statistical, or dynamical claim
+    is formalized. The 223 is a declared total-prediction
+    shift, not the difference of the rounded HVP values.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with
+    their exact binders and hypotheses. Submission differs
+    from Challenge only in proof terms. Pool-toolchain and
+    linter checks remain for the pool checkout if not run
+    locally.
