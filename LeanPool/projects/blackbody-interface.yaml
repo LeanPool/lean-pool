@@ -1,0 +1,222 @@
+slug: blackbody-interface
+
+title: "Blackbody interface: joint flux and peak feasibility"
+
+summary: >-
+  The candidate rational model applies the Stefan–Boltzmann flux law and Wien’s wavelength law
+  at a softened effective temperature. The flux times the fourth power of the peak wavelength
+  equals the flux coefficient times the fourth power of the peak coefficient, including at
+  zero width. With independently calibrated sharp temperature and scale and known
+  coefficients, compatible exact flux and peak readings give a unique physical width. The
+  interval theorems give exact joint feasibility and a direct endpoint test for flux bounds
+  expressed using positive rational temperature equivalents and positive peak bounds. For two
+  positive calibrated temperatures with a common positive scale, two positive temperature
+  windows admit a shared width exactly when the clipped inverse intervals overlap. At known
+  positive increment, scale and peak coefficient, consecutive positive peaks admit a unique
+  physical start and width exactly when the inferred softening share lies in (0, 1]. Along a ramp with positive initial temperature and increment, fixed positive
+  coefficients and scale and nonnegative width, flux exceeds any prescribed rational target
+  and peak eventually falls below any positive target.
+
+branch: mathematical physics
+
+entry_module: LeanPool.BlackbodyInterface
+
+authors:
+  - Joseph Bolle
+  - Kai
+
+source:
+  title: BlackbodyInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joseph Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool/tree/effcaf8a2f26e06e508bf38d6f42c1a742892570/LeanPool/BlackbodyInterface
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/blackbody-interface
+  commit: effcaf8a2f26e06e508bf38d6f42c1a742892570
+  license: Apache-2.0
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  Joe Bolle directed the research, selected and reviewed the original candidate model, and is
+  responsible for the submission. Kai wrote most of the original Lean proofs and ported the
+  formalization. The joint measurement and ramp calibration results are Lean Pool follow-ups.
+
+main_declarations:
+  - LeanPool.BlackbodyInterface.softening_exact
+  - LeanPool.BlackbodyInterface.flux_exact
+  - LeanPool.BlackbodyInterface.peak_exact
+  - LeanPool.BlackbodyInterface.cross_readout_invariant
+  - LeanPool.BlackbodyInterface.readout_ordering
+  - LeanPool.BlackbodyInterface.width_identification
+  - LeanPool.BlackbodyInterface.readout_threshold
+  - LeanPool.BlackbodyInterface.interval_readout_bounds
+  - LeanPool.BlackbodyInterface.interval_width_bounds
+  - LeanPool.BlackbodyInterface.interval_common_width
+  - LeanPool.BlackbodyInterface.evolution_closed_form
+  - LeanPool.BlackbodyInterface.deviation_accumulation
+  - LeanPool.BlackbodyInterface.tolerance_attainment
+  - LeanPool.BlackbodyInterface.finite_arrival_obstruction
+  - LeanPool.BlackbodyInterface.driven_attainment
+  - LeanPool.BlackbodyInterface.temp_regimes
+  - LeanPool.BlackbodyInterface.width_scaling_regimes
+  - LeanPool.BlackbodyInterface.degeneracy_obstruction
+  - LeanPool.BlackbodyInterface.falsification_kill_criteria
+  - LeanPool.BlackbodyInterface.capstone_blackbody_interface
+  - LeanPool.BlackbodyInterface.calibrated_joint_readout_iff
+  - LeanPool.BlackbodyInterface.calibrated_joint_windows_iff
+  - LeanPool.BlackbodyInterface.calibrated_quartic_flux_windows_iff
+  - LeanPool.BlackbodyInterface.calibrated_common_width_feasible_iff
+  - LeanPool.BlackbodyInterface.calibrated_ramp_parameters
+  - LeanPool.BlackbodyInterface.calibrated_ramp_feasible_iff
+  - LeanPool.BlackbodyInterface.calibrated_ramp_effective_window
+
+main_results:
+  - declaration: LeanPool.BlackbodyInterface.softening_exact
+    informal: >-
+      At positive sharp temperature, scale, and width, softening and hesitance sum to one.
+      Effective temperature is strictly below sharp temperature by the sharp temperature times
+      the held-back share. At width equal to scale, both shares are one half.
+  - declaration: LeanPool.BlackbodyInterface.flux_exact
+    informal: >-
+      At positive width and positive coefficient, temperature and scale, flux is positive and
+      below sharp. Its ratio to sharp flux is the fourth power of softening. Setting width
+      equal to scale gives one sixteenth of sharp flux.
+  - declaration: LeanPool.BlackbodyInterface.peak_exact
+    informal: >-
+      For positive coefficient, temperature, scale and width, peak wavelength is positive and
+      above the sharp wavelength. At width equal to scale it is twice the sharp wavelength.
+      Peak times effective temperature equals the peak coefficient.
+  - declaration: LeanPool.BlackbodyInterface.cross_readout_invariant
+    informal: >-
+      The flux times the fourth power of the peak checks consistency of the two readouts at a
+      common effective temperature. The product also holds for the sharp readouts at zero
+      width.
+  - declaration: LeanPool.BlackbodyInterface.readout_ordering
+    informal: >-
+      With fixed positive coefficients, sharp temperature and scale, a strict increase between
+      nonnegative widths decreases flux and effective temperature and increases peak wavelength.
+      Separate equal_flux_width_eq and equal_peak_width_eq results give injectivity on all
+      nonnegative widths.
+  - declaration: LeanPool.BlackbodyInterface.width_identification
+    informal: >-
+      At fixed positive sharp temperature and scale, the inverse recovers nonnegative width
+      from effective temperature or peak at a fixed positive peak coefficient. Every positive
+      effective temperature at most the sharp temperature is attained by the given inverse.
+  - declaration: LeanPool.BlackbodyInterface.readout_threshold
+    informal: >-
+      For positive flux coefficient, sharp temperature and scale and nonnegative width,
+      the flux comparison takes a positive rational equivalent temperature. A positive peak
+      threshold gives the corresponding inverse comparison. Effective temperature is below
+      its positive target exactly when width exceeds its inverse.
+  - declaration: LeanPool.BlackbodyInterface.interval_readout_bounds
+    informal: >-
+      When both endpoints are positive and at most the calibrated sharp temperature, an
+      effective-temperature observation in the window forces the width into the reversed
+      inverse bounds. The bounds are attained and the span is exact.
+  - declaration: LeanPool.BlackbodyInterface.interval_width_bounds
+    informal: >-
+      interval width forces flux and peak into sharp bounds, endpoints attained, flux span exact.
+  - declaration: LeanPool.BlackbodyInterface.interval_common_width
+    informal: >-
+      For two effective-temperature intervals with positive lower endpoints, if a shared
+      physical width fits both calibrated readings, the algebraic inverse bounds overlap.
+  - declaration: LeanPool.BlackbodyInterface.evolution_closed_form
+    informal: >-
+      At positive initial temperature, increment, scale and coefficients and nonnegative
+      width, the closed forms give increasing flux and decreasing peak. Some step exceeds any
+      rational flux target and falls below any positive peak target.
+  - declaration: LeanPool.BlackbodyInterface.deviation_accumulation
+    informal: >-
+      accumulated effective temperature exact quadratic; accumulated invariant exactly step count times invariant, no drift; accumulated flux nonnegative and monotone.
+  - declaration: LeanPool.BlackbodyInterface.tolerance_attainment
+    informal: >-
+      At fixed positive flux and peak coefficients, sharp temperature, and scale, for any positive
+      tolerance there is a nonnegative width with effective temperature below that tolerance
+      and a nonnegative width with flux below it. For any rational peak target, there is a
+      nonnegative width with peak wavelength above the target.
+  - declaration: LeanPool.BlackbodyInterface.finite_arrival_obstruction
+    informal: >-
+      With positive coefficients, sharp temperature, scale and width, effective temperature
+      and flux are nonzero and flux and peak differ from their sharp values. The separate
+      effTemp_ne_zero and flux_ne_zero lemmas also cover zero width.
+  - declaration: LeanPool.BlackbodyInterface.driven_attainment
+    informal: >-
+      The nonnegative width realizing a positive effective temperature at most the calibrated
+      sharp temperature is unique. The temperature and coefficient formulas give attainment of
+      their respective readouts.
+  - declaration: LeanPool.BlackbodyInterface.temp_regimes
+    informal: >-
+      At positive sharp temperature and scale, zero width gives the sharp results. At width
+      equal to scale, effective temperature halves, flux is one sixteenth, and peak wavelength
+      doubles.
+  - declaration: LeanPool.BlackbodyInterface.width_scaling_regimes
+    informal: >-
+      Joint scale-width scaling preserves the readouts. Temperature scales the effective
+      temperature linearly, flux quartically and peak inversely. Width greater than
+      scale divided by the positive tolerance suffices for softening below that tolerance.
+  - declaration: LeanPool.BlackbodyInterface.degeneracy_obstruction
+    informal: >-
+      With sharp temperature and width allowed to vary, neither a single flux nor a single
+      peak determines width or sharp temperature. The underlying witnesses also give the
+      same flux and peak pair at sharp temperatures 2 and 1 with respective widths 1 and 0.
+  - declaration: LeanPool.BlackbodyInterface.falsification_kill_criteria
+    informal: >-
+      At positive width, coefficients, sharp temperature and scale, the theorem gives the
+      precise flux and peak ratios, invariant product, inequalities relative to the sharp
+      values, and readings at width equal to scale.
+  - declaration: LeanPool.BlackbodyInterface.capstone_blackbody_interface
+    informal: >-
+      At fixed positive coefficients, sharp temperature, scale and width, the peak inverse
+      recovers width and the flux and peak obey the invariant and their respective sharp-value
+      inequalities.
+  - declaration: LeanPool.BlackbodyInterface.calibrated_joint_readout_iff
+    informal: >-
+      At fixed positive sharp temperature, scale and peak coefficient, an exact
+      flux and peak pair determines a unique physical width exactly when the peak is at least
+      its sharp value and the pair satisfies the invariant.
+  - declaration: LeanPool.BlackbodyInterface.calibrated_joint_windows_iff
+    informal: >-
+      For arbitrary rational flux and peak bounds at a calibrated temperature and scale, a
+      physical width fits both intervals exactly when a rational wavelength in the clipped
+      peak interval satisfies both quartic inequalities.
+  - declaration: LeanPool.BlackbodyInterface.calibrated_quartic_flux_windows_iff
+    informal: >-
+      With positive coefficients, sharp temperature, scale, peak endpoints and rational
+      temperature equivalents for the flux endpoints, a physical width fits both windows
+      exactly when the effective-temperature bounds intersect.
+  - declaration: LeanPool.BlackbodyInterface.calibrated_common_width_feasible_iff
+    informal: >-
+      Two positive calibrated sharp temperatures and a common positive scale admit a shared
+      physical width for their positive effective-temperature windows exactly when the clipped
+      inverse width intervals intersect.
+  - declaration: LeanPool.BlackbodyInterface.calibrated_ramp_parameters
+    informal: >-
+      For positive readings known to come from a physical ramp at steps zero and one,
+      a known positive increment and scale determine the softening share, positive
+      starting temperature, and nonnegative width from the two readings and peak coefficient.
+  - declaration: LeanPool.BlackbodyInterface.calibrated_ramp_feasible_iff
+    informal: >-
+      Two positive consecutive initial peaks fit a unique pair of positive starting
+      temperature and nonnegative width at a known positive ramp increment exactly when the
+      inferred softening share lies in (0, 1].
+  - declaration: LeanPool.BlackbodyInterface.calibrated_ramp_effective_window
+    informal: >-
+      When all first effective-temperature readings are positive, the second window is
+      strictly above the first and every increment is at least the largest difference,
+      the opposite corners simultaneously attain the sharp bounds for starting temperature
+      and width at a fixed positive scale.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 82D10
+  - 85A25
