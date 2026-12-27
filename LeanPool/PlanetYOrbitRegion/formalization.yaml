@@ -143,10 +143,11 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
 automation:
-  generated_by: "Kai (AI agent), under the direction of Joe Bolle"
-  model: "Kai"
-  human_in_loop: true
-  notes: "The proofs are Kai's, developed under Joe Bolle's direction; Joe Bolle is the human author. Greg D. Partin is credited distinctly for the wider programme's C19 lattice foundation; Partin is not a coauthor of this submission, no C19 code is imported or copied, no C19 result is used, and no derivation from C19 is claimed. Candidate-only: no discovery claim is made, and the result is an orbit region, not a coordinate prediction."
+  methods:
+    - method: "agent"
+      models: ["Kai"]
+      notes: "The proofs are Kai's, developed under Joe Bolle's direction; Joe Bolle is the human author. Greg D. Partin is credited distinctly for the wider programme's C19 lattice foundation; Partin is not a coauthor of this submission, no C19 code is imported or copied, no C19 result is used, and no derivation from C19 is claimed. Candidate-only: no discovery claim is made, and the result is an orbit region, not a coordinate prediction."
 review:
-  status: "agent-reviewed"
+  status: "self-assessed"
+  reviewers: []
   notes: "Challenge.lean states the main results as sorry-free theorem types; Submission.lean proves the same statement shapes by importing the proven modules and applying the capstone theorem. Independent human review has not yet been recorded."
