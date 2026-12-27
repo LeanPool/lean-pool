@@ -111,11 +111,11 @@ private theorem weierstrassZeta_of_lattice_eq {L₁ L₂ : PeriodPair}
     (LinearEquiv.ofEq _ _ h).toEquiv.subtypeEquiv (fun a => by
       rw [ne_eq, ne_eq, ← Submodule.coe_eq_zero, ← Submodule.coe_eq_zero (p := L₂.lattice),
         LinearEquiv.coe_toEquiv, hcoe])
-  change 1 / z + ∑' l : {l : L₁.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ)
-      = 1 / z + ∑' l : {l : L₂.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ)
+  change 1 / z + ∑' l : {l : L₁.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ)
+      = 1 / z + ∑' l : {l : L₂.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ)
   congr 1
-  rw [← e.tsum_eq (fun m => weierstrassZetaTerm z (m.1 : ℂ))]
-  exact tsum_congr (fun l => congrArg (weierstrassZetaTerm z) (hcoe l.1).symm)
+  rw [← e.tsum_eq (fun m => weierstrassZetaTerm z (m.val : ℂ))]
+  exact tsum_congr (fun l => congrArg (weierstrassZetaTerm z) (hcoe l.val).symm)
 
 /-- Two period pairs with the same periods are equal (the `indep` field is a proof). -/
 private lemma periodPair_eq {L M : PeriodPair} (h₁ : L.ω₁ = M.ω₁) (h₂ : L.ω₂ = M.ω₂) : L = M := by
@@ -158,9 +158,9 @@ private theorem mem_smulPP_lattice_iff (a : ℂˣ) (L : PeriodPair) (z : ℂ) :
     exact ⟨m, n, by rw [smulPP_ω₁, smulPP_ω₂]; ring⟩
 
 private def smulPPLatticeEquiv (a : ℂˣ) (L : PeriodPair) : L.lattice ≃ (smulPP a L).lattice where
-  toFun l := ⟨(a : ℂ) * l, (mem_smulPP_lattice_iff a L _).mpr ⟨(l : ℂ), l.2, rfl⟩⟩
+  toFun l := ⟨(a : ℂ) * l, (mem_smulPP_lattice_iff a L _).mpr ⟨(l : ℂ), l.property, rfl⟩⟩
   invFun z := ⟨(a : ℂ)⁻¹ * z, by
-    obtain ⟨w, hw, hz⟩ := (mem_smulPP_lattice_iff a L _).mp z.2
+    obtain ⟨w, hw, hz⟩ := (mem_smulPP_lattice_iff a L _).mp z.property
     rw [hz, ← mul_assoc, inv_mul_cancel₀ a.ne_zero, one_mul]; exact hw⟩
   left_inv l := by
     apply Subtype.ext; simp only; rw [← mul_assoc, inv_mul_cancel₀ a.ne_zero, one_mul]
@@ -178,7 +178,7 @@ private def smulPPLatticeEquiv' (a : ℂˣ) (L : PeriodPair) :
 
 @[simp] private lemma smulPPLatticeEquiv'_coe (a : ℂˣ) (L : PeriodPair)
     (l : {l : L.lattice // l ≠ 0}) :
-    (((smulPPLatticeEquiv' a L l).1 : (smulPP a L).lattice) : ℂ)
+    (((smulPPLatticeEquiv' a L l).val : (smulPP a L).lattice) : ℂ)
       = (a : ℂ) * ((l : L.lattice) : ℂ) :=
   rfl
 
@@ -204,7 +204,7 @@ private theorem weierstrassZeta_smulPP (a : ℂˣ) (L : PeriodPair) (z : ℂ) :
   · simp only [one_div, mul_inv]
   · refine tsum_congr fun l => ?_
     rw [smulPPLatticeEquiv'_coe]
-    exact zetaTerm_scale a.ne_zero (Submodule.coe_eq_zero.not.mpr l.2) z
+    exact zetaTerm_scale a.ne_zero (Submodule.coe_eq_zero.not.mpr l.property) z
 
 private lemma eta₁_smulPP (a : ℂˣ) (L : PeriodPair) : (smulPP a L).eta₁ = (a : ℂ)⁻¹ * L.eta₁ := by
   rw [eta₁, eta₁, smulPP_ω₁, show (a : ℂ) * L.ω₁ / 2 = (a : ℂ) * (L.ω₁ / 2) from by ring,
@@ -296,14 +296,14 @@ default heartbeat budget. -/
 private lemma bridgeF_summable_subtype (τ : ℍ) {z : ℂ}
     (hz : z ∉ (Lτ τ).lattice) (hz1 : z + 1 ∉ (Lτ τ).lattice) :
     Summable (fun pp : {p : ℤ × ℤ // p ≠ 0} =>
-      weierstrassZetaTerm (z + 1) ((bridgeEqv τ pp.1 : (Lτ τ).lattice) : ℂ)
-        - weierstrassZetaTerm z ((bridgeEqv τ pp.1 : (Lτ τ).lattice) : ℂ)) := by
+      weierstrassZetaTerm (z + 1) ((bridgeEqv τ pp.val : (Lτ τ).lattice) : ℂ)
+        - weierstrassZetaTerm z ((bridgeEqv τ pp.val : (Lτ τ).lattice) : ℂ)) := by
   have hGl_sum : Summable (fun l : {l : (Lτ τ).lattice // l ≠ 0} =>
-      weierstrassZetaTerm (z + 1) (l.1 : ℂ) - weierstrassZetaTerm z (l.1 : ℂ)) :=
+      weierstrassZetaTerm (z + 1) (l.val : ℂ) - weierstrassZetaTerm z (l.val : ℂ)) :=
     (summable_weierstrassZetaTerm (Lτ τ) (z + 1) hz1).sub
       (summable_weierstrassZetaTerm (Lτ τ) z hz)
   exact (Equiv.summable_iff (f := fun l : {l : (Lτ τ).lattice // l ≠ 0} =>
-    weierstrassZetaTerm (z + 1) (l.1 : ℂ) - weierstrassZetaTerm z (l.1 : ℂ))
+    weierstrassZetaTerm (z + 1) (l.val : ℂ) - weierstrassZetaTerm z (l.val : ℂ))
     ((bridgeEqv τ).subtypeEquiv (bridgeEqv_ne τ))).mpr hGl_sum
 
 /-- `bridgeF τ z` is summable over `ℤ × ℤ` (for a base point `z ∉ L_τ` with `z+1 ∉ L_τ`). -/
@@ -316,8 +316,8 @@ private lemma bridgeF_summable (τ : ℍ) {z : ℂ}
         - weierstrassZetaTerm z ((bridgeEqv τ p : (Lτ τ).lattice) : ℂ)) := by
     rw [← Finset.summable_compl_iff ({0} : Finset (ℤ × ℤ))]
     exact (Equiv.summable_iff (f := fun pp : {p : ℤ × ℤ // p ≠ 0} =>
-      weierstrassZetaTerm (z + 1) ((bridgeEqv τ pp.1 : (Lτ τ).lattice) : ℂ)
-        - weierstrassZetaTerm z ((bridgeEqv τ pp.1 : (Lτ τ).lattice) : ℂ))
+      weierstrassZetaTerm (z + 1) ((bridgeEqv τ pp.val : (Lτ τ).lattice) : ℂ)
+        - weierstrassZetaTerm z ((bridgeEqv τ pp.val : (Lτ τ).lattice) : ℂ))
       (Equiv.subtypeEquivRight (fun x => by simp))).mpr hFsum_sub
   refine hFsum.congr (fun p => ?_)
   simp only [bridgeF, bridgeEqv_coe]
@@ -329,12 +329,12 @@ private lemma bridgeF_eta₁_eq_tsum (τ : ℍ) {z : ℂ}
   set F : ℤ × ℤ → ℂ := fun p =>
     weierstrassZetaTerm (z + 1) ((bridgeEqv τ p : (Lτ τ).lattice) : ℂ)
       - weierstrassZetaTerm z ((bridgeEqv τ p : (Lτ τ).lattice) : ℂ) with hFdef
-  have hreindex : (∑' pp : {p : ℤ × ℤ // p ≠ 0}, F pp.1)
+  have hreindex : (∑' pp : {p : ℤ × ℤ // p ≠ 0}, F pp.val)
       = ∑' l : {l : (Lτ τ).lattice // l ≠ 0},
-          (weierstrassZetaTerm (z + 1) (l.1 : ℂ) - weierstrassZetaTerm z (l.1 : ℂ)) :=
+          (weierstrassZetaTerm (z + 1) (l.val : ℂ) - weierstrassZetaTerm z (l.val : ℂ)) :=
     Equiv.tsum_eq ((bridgeEqv τ).subtypeEquiv (bridgeEqv_ne τ))
       (fun l : {l : (Lτ τ).lattice // l ≠ 0} =>
-        weierstrassZetaTerm (z + 1) (l.1 : ℂ) - weierstrassZetaTerm z (l.1 : ℂ))
+        weierstrassZetaTerm (z + 1) (l.val : ℂ) - weierstrassZetaTerm z (l.val : ℂ))
   have hFsum : Summable F :=
     (bridgeF_summable τ hz hz1).congr (fun p => by simp only [hFdef, bridgeF, bridgeEqv_coe])
   have hF0 : F 0 = 1 / (z + 1) - 1 / z := by
@@ -343,20 +343,20 @@ private lemma bridgeF_eta₁_eq_tsum (τ : ℍ) {z : ℂ}
     simp [weierstrassZetaTerm]
   have hZeta : ∀ a : ℂ,
       (Lτ τ).weierstrassZeta a
-        = 1 / a + ∑' l : {l : (Lτ τ).lattice // l ≠ 0}, weierstrassZetaTerm a (l.1 : ℂ) :=
+        = 1 / a + ∑' l : {l : (Lτ τ).lattice // l ≠ 0}, weierstrassZetaTerm a (l.val : ℂ) :=
     fun a => rfl
   have heta_diff : (Lτ τ).eta₁ = (Lτ τ).weierstrassZeta (z + 1) - (Lτ τ).weierstrassZeta z := by
     have h := (Lτ τ).weierstrassZeta_add_ω₁ z hz
     rw [Lτ_ω₁] at h
     rw [h]; ring
-  have heta : (Lτ τ).eta₁ = F 0 + ∑' pp : {p : ℤ × ℤ // p ≠ 0}, F pp.1 := by
+  have heta : (Lτ τ).eta₁ = F 0 + ∑' pp : {p : ℤ × ℤ // p ≠ 0}, F pp.val := by
     rw [heta_diff, hZeta, hZeta, hreindex, hF0]
     rw [Summable.tsum_sub (summable_weierstrassZetaTerm (Lτ τ) (z + 1) hz1)
       (summable_weierstrassZetaTerm (Lτ τ) z hz)]
     ring
   have hsubtype :
-      (∑' pp : {p : ℤ × ℤ // p ≠ 0}, F pp.1) = ∑' p : ℤ × ℤ, if p = 0 then 0 else F p := by
-    rw [show (∑' pp : {p : ℤ × ℤ // p ≠ 0}, F pp.1)
+      (∑' pp : {p : ℤ × ℤ // p ≠ 0}, F pp.val) = ∑' p : ℤ × ℤ, if p = 0 then 0 else F p := by
+    rw [show (∑' pp : {p : ℤ × ℤ // p ≠ 0}, F pp.val)
           = ∑' x : ↥{p : ℤ × ℤ | p ≠ 0}, F ↑x from rfl, _root_.tsum_subtype]
     apply tsum_congr
     intro p
