@@ -32,15 +32,21 @@ touches them, so they drift freely; the momentum,
 site count, uniform site mass, spring stiffness, and
 the length `dt` of one evolution step. -/
 structure ChainParams where
+  /-- Number of sites in the finite chain. -/
   sites : Nat
+  /-- Uniform mass at each site. -/
   mass : Rat
+  /-- Stiffness of each nearest-neighbor spring. -/
   stiffness : Rat
+  /-- Time increment for the kick and drift. -/
   dt : Rat
 
 /-- A state of the chain: displacement and velocity at
 every Nat-indexed site, exact rationals. -/
 structure ChainState where
+  /-- Displacement at each site. -/
   x : Nat → Rat
+  /-- Velocity at each site. -/
   v : Nat → Rat
 
 /-- Sum of `f` over sites `0 .. n - 1`, by recursion on
