@@ -1,0 +1,150 @@
+slug: pulse-recoil
+
+title: "Pulse recoil on a discrete harmonic chain: segment momentum balance by telescoping bond forces, free and fixed ends, recoil velocity and energy, Cauchy energy-momentum bound, and falsification thresholds"
+
+summary: >-
+  Exact rational formalization of a specified discrete harmonic chain
+  (Nat-indexed sites, masses, displacements, velocities over Rat,
+  nearest-neighbour springs) with a light-pulse impulse of declared momentum
+  E/c. Segment site forces telescope to the two end bond tensions by
+  induction on segment length, so one step changes segment momentum by
+  exactly dt times the end-tension difference: free ends conserve momentum
+  exactly, step after step, fixed or driven ends exchange exactly the stated
+  amount, and momentum leak is bounded by end tensions alone. A finite block
+  of mass M recoils at velocity -(pulse/M) with energy pulse^2/(2*M),
+  opposite in sign to the pulse, with exact scaling in pulse momentum and
+  block mass. A finite-sum Cauchy bound (sum m v)^2 <= (sum m)(sum m v^2),
+  proved by induction through the shift identity, gives the kinetic-energy
+  floor P^2/(2*M), the exact excess-energy decomposition around the
+  centre-of-mass velocity, and equality for rigid motion. Falsification
+  thresholds are sharp: recoil speed at most eps iff pulse momentum at most
+  eps*M, mass-doubling ratio exactly 1/2, wrong-direction recoil and
+  sub-floor energy impossible. Distinct from BounceInterface,
+  ColdFrontMeasured, and StringModes: no reflection coefficient, impedance
+  ratio, cold front, or mode spectrum appears here; this is recoil and
+  momentum, not a reflection law. C19 lattice foundation is Greg D. Partin's
+  construction, credited distinctly; no derivation from C19 dynamics is
+  claimed. Candidate model only.
+
+branch: mathematical physics
+
+entry_module: LeanPool.PulseRecoil.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: PulseRecoil original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean formalization by Joe Bolle with Kai (AI);
+  Joe Bolle directed the research, selected the model, and
+  is responsible for the submission. This Apache-2.0 Lean
+  source is distinct from the CC BY 4.0 Zenodo background
+  record 10.5281/zenodo.24525538 (main paper) by Joseph
+  Bolle, cited in formalization.yaml. The C19 lattice
+  foundation is Greg D. Partin's work, credited distinctly
+  there and in the module docs; Partin is not a coauthor
+  of this project.
+
+main_declarations:
+  - LeanPool.PulseRecoil.segment_force_telescope
+  - LeanPool.PulseRecoil.segment_momentum_step
+  - LeanPool.PulseRecoil.free_end_conservation
+  - LeanPool.PulseRecoil.iterated_free_end_conservation
+  - LeanPool.PulseRecoil.fixed_end_momentum_exchange
+  - LeanPool.PulseRecoil.momentum_leak_bound
+  - LeanPool.PulseRecoil.recoil_momentum_balance
+  - LeanPool.PulseRecoil.recoil_velocity_eq
+  - LeanPool.PulseRecoil.recoil_sign_direction
+  - LeanPool.PulseRecoil.recoil_energy_eq
+  - LeanPool.PulseRecoil.recoil_scaling
+  - LeanPool.PulseRecoil.weighted_cauchy_momentum
+  - LeanPool.PulseRecoil.kinetic_energy_lower_bound
+  - LeanPool.PulseRecoil.energy_excess_decomposition
+  - LeanPool.PulseRecoil.uniform_velocity_equality
+  - LeanPool.PulseRecoil.recoil_threshold_iff
+  - LeanPool.PulseRecoil.capstone_pulse_recoil
+
+main_results:
+  - declaration: LeanPool.PulseRecoil.segment_force_telescope
+    informal: >-
+      Sum of site forces over sites a+1..a+n telescopes to right end bond tension minus left end bond tension; interior bonds cancel in pairs. Induction on segment length.
+  - declaration: LeanPool.PulseRecoil.segment_momentum_step
+    informal: >-
+      One explicit step changes segment momentum by exactly dt times the end-bond tension difference; interior springs cannot create segment momentum.
+  - declaration: LeanPool.PulseRecoil.free_end_conservation
+    informal: >-
+      Free ends (both end bond tensions zero) conserve segment momentum exactly in one step.
+  - declaration: LeanPool.PulseRecoil.iterated_free_end_conservation
+    informal: >-
+      Iterated free-end conservation: if every step exchanges only through end bonds and ends stay free, segment momentum at any step equals the initial momentum. Induction on steps.
+  - declaration: LeanPool.PulseRecoil.fixed_end_momentum_exchange
+    informal: >-
+      Fixed or driven ends exchange exactly dt*(right tension - left tension), with strict sign read off which end pulls harder; equal tensions conserve.
+  - declaration: LeanPool.PulseRecoil.momentum_leak_bound
+    informal: >-
+      One-step segment momentum change is at most |dt|*(|right|+|left|) end tensions, and at most 2*dt*B when both end tensions are bounded by B and dt >= 0.
+  - declaration: LeanPool.PulseRecoil.recoil_momentum_balance
+    informal: >-
+      Pulse plus block momentum is conserved: block momentum goes from P0 to P0 - pulse, velocity (P0-pulse)/M; from rest the block carries exactly -pulse.
+  - declaration: LeanPool.PulseRecoil.recoil_velocity_eq
+    informal: >-
+      Recoil velocity is -(pulse/M), mass times it is -pulse, it vanishes iff pulse momentum vanishes, and pulse is recoverable as -(M*v).
+  - declaration: LeanPool.PulseRecoil.recoil_sign_direction
+    informal: >-
+      Recoil sign and direction: positive pulse sends a positive-mass block negative, negative pulse sends it positive, zero pulse means no recoil.
+  - declaration: LeanPool.PulseRecoil.recoil_energy_eq
+    informal: >-
+      Recoil energy is pulse^2/(2*M), equals (1/2)*M*v^2 at the recoil velocity, is nonnegative, and is positive iff pulse momentum is nonzero.
+  - declaration: LeanPool.PulseRecoil.recoil_scaling
+    informal: >-
+      Exact scaling: doubling pulse doubles recoil velocity and quadruples energy; doubling block mass halves velocity and energy; scaling pulse by t scales velocity by t and energy by t^2.
+  - declaration: LeanPool.PulseRecoil.weighted_cauchy_momentum
+    informal: >-
+      Finite-sum Cauchy bound by induction via the shift identity: (total momentum)^2 <= (total mass)*(sum m v^2) for nonnegative site masses, zero-mass case included.
+  - declaration: LeanPool.PulseRecoil.kinetic_energy_lower_bound
+    informal: >-
+      Kinetic-energy floor: segment kinetic energy is at least P^2/(2*M); internal motion only adds energy.
+  - declaration: LeanPool.PulseRecoil.energy_excess_decomposition
+    informal: >-
+      Exact excess-energy decomposition: kinetic energy is P^2/(2*M) plus half the mass-weighted squared deviation from centre-of-mass velocity.
+  - declaration: LeanPool.PulseRecoil.uniform_velocity_equality
+    informal: >-
+      Uniform velocity attains the floor: momentum M*V, kinetic energy (1/2)*M*V^2 = P^2/(2*M). Rigid motion is the minimiser.
+  - declaration: LeanPool.PulseRecoil.recoil_threshold_iff
+    informal: >-
+      Sharp recoil-speed threshold: recoil speed at most eps iff pulse momentum at most eps*M, and exceeds eps iff pulse exceeds eps*M. No slack either side.
+  - declaration: LeanPool.PulseRecoil.capstone_pulse_recoil
+    informal: >-
+      Capstone combining telescoping, free-end conservation, recoil balance, sign, energy, mass-doubling, kinetic-energy floor, and speed threshold. Candidate only.
+
+# Overlap note: BounceInterface proves the sharp-interface reflection law,
+# ColdFrontMeasured proves measurement theory for that law, and StringModes
+# proves normal-mode facts. This project proves none of those and contains no
+# reflection coefficient, impedance ratio, cold front, or mode spectrum: its
+# subject is recoil and momentum on a specified harmonic chain, segment
+# momentum balance, and falsification thresholds. Credits: C19 foundation
+# Greg D. Partin (c19-core, Apache-2.0); background record Joseph Bolle,
+# Zenodo 10.5281/zenodo.24525538, CC BY 4.0, distinct from this Apache-2.0
+# Lean source.
+tags:
+  - mathematical-physics
+  - lattice
+  - momentum
+  - falsification
+
+msc:
+  - 70F10
+  - 82B20
