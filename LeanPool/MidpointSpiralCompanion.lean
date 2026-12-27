@@ -11,48 +11,41 @@ public import LeanPool.MidpointSpiralCompanion.Evolution
 public import LeanPool.MidpointSpiralCompanion.Contraction
 public import LeanPool.MidpointSpiralCompanion.Attainment
 public import LeanPool.MidpointSpiralCompanion.Falsification
+public import LeanPool.MidpointSpiralCompanion.Sequential
 
 /-!
-# MidpointSpiralCompanion: sequential midpoint spirals, finite core
+# A conserved center for sequential quadrilateral midpoint sweeps
 
-Original finite-core companion by Joe Bolle with Kai (AI
-assistant), directed by Joe Bolle, licensed Apache-2.0.
-Claims only what Lean proves here.
+Source: url:https://github.com/malahydeal/lean-pool/tree/3dca1643ba074ada4759f4f731e3d01339ad31e6/LeanPool/MidpointSpiralCompanion
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.MidpointSpiralCompanion.midpointWindow_recurrence`,
+  `LeanPool.MidpointSpiralCompanion.midpointWindow_sweeps`,
+  `LeanPool.MidpointSpiralCompanion.sweepCenter_iterSeq`,
+  `LeanPool.MidpointSpiralCompanion.sweepCenter_error_bound`,
+  `LeanPool.MidpointSpiralCompanion.flipQuad_interior_crossing`,
+  `LeanPool.MidpointSpiralCompanion.centroid_iterSim`,
+  `LeanPool.MidpointSpiralCompanion.area_iterSim`,
+  `LeanPool.MidpointSpiralCompanion.variance_sim_slack`,
+  `LeanPool.MidpointSpiralCompanion.edgeEnergy_sim_diag`,
+  `LeanPool.MidpointSpiralCompanion.diameter_iterSim_bound`,
+  `LeanPool.MidpointSpiralCompanion.centroid_seq_drift`,
+  `LeanPool.MidpointSpiralCompanion.variance_seq_slack`,
+  `LeanPool.MidpointSpiralCompanion.area_seq_signflip`,
+  `LeanPool.MidpointSpiralCompanion.fixed_points_iff`,
+  `LeanPool.MidpointSpiralCompanion.attainment_parallelogram_square`,
+  `LeanPool.MidpointSpiralCompanion.triangle_midpoint_exact`,
+  `LeanPool.MidpointSpiralCompanion.segment_collapse`,
+  `LeanPool.MidpointSpiralCompanion.no_escape_centroid_ball`,
+  `LeanPool.MidpointSpiralCompanion.nonidentifiability_order`,
+  `LeanPool.MidpointSpiralCompanion.capstone_midpoint_spiral_companion`
+Tags: geometry, dynamical-systems, identifiability
+MSC: 51M04, 37E99
+-/
 
-Companion to, not a formalization of, Fierthraix's
-original proposal "contact laws for sequential polygonal
-spirals" (LeanPool issue #1556;
-Fierthraix/midpoint-spirals).  No code is copied from that
-repository, its contact-law theorems are not reproved,
-and they are not claimed here.  Fierthraix is credited as
-the original proposer throughout; Joe Bolle and Kai are
-authors of this companion only.  If Fierthraix or the
-maintainers prefer, this material can be folded into the
-original project instead of standing beside it.
-
-Specified system: quadrilaterals over the rational plane,
-with a simultaneous midpoint step (Varignon) and a
-sequential sweep step whose last replacement reads the
-new first vertex.  Proved by induction on the number of
-steps: centroid invariant simultaneously and drifting by
-an exact sixteenth of the first edge sequentially; signed
-area exactly halving with sign preserved simultaneously,
-with an exact sequential correction that can flip sign;
-variance and squared edge energy at least halving under
-either evolution with exact slack identities; squared
-diameter geometrically bounded through variance; fixed
-points exactly the constant quadrilaterals, attained;
-parallelogram and square equality cases attained;
-triangle area and variance quartering exactly; segment
-collapse in one step; no escape from the shrinking
-centroid ball; and centroid-plus-area observations not
-identifying the start.  Exact rational arithmetic in Lean
-core, squared lengths throughout, no perimeter factor
-claimed.  Background: Joseph Bolle, main paper, Zenodo
-DOI 10.5281/zenodo.24525538, CC BY 4.0, distinct from this
-Apache-2.0 Lean source; Greg D. Partin's C19 lattice
-foundation (c19-core, MIT) is likewise distinct and is
-not used or claimed here.
-
-Entry point: `LeanPool.MidpointSpiralCompanion`.
+/-!
+The four-stroke bridge and weighted-center error bound apply to the sequential
+constant-half recurrence on rational quadrilaterals. The sign-flip example
+has an interior crossing of nonadjacent edges. The simultaneous diameter
+and Varignon area statements concern the simultaneous update.
 -/

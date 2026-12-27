@@ -40,7 +40,7 @@ theorem eq_of_pow2_mul_eq {n : Nat} {x y : Rat}
         (show (0 : Rat) < -(x - y) by grind)
       grind
 
-/-- MAIN: sequential area correction with sign flip attained. -/
+/-- Sequential area correction, with a sign flip on the self-crossing seed. -/
 theorem area_seq_signflip (q : Quad) :
     16 * signedArea (seqStep q)
         = 8 * signedArea q - 2 * crossPt q.a q.b

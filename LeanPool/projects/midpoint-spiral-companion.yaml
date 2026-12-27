@@ -1,36 +1,14 @@
 slug: midpoint-spiral-companion
 
-title: "Midpoint-spiral companion: simultaneous and sequential midpoint evolution, exact slack contraction, attainment, and identifiability"
+title: A conserved center for sequential quadrilateral midpoint sweeps
 
 summary: >-
-  Original finite-core companion helping Fierthraix, proposer of LeanPool
-  issue #1556 (Fierthraix/midpoint-spirals, contact laws for sequential
-  polygonal spirals). This package does not copy that code, reprove its
-  contact-law theorems, or claim them; it specifies its own exact rational
-  dynamical system: quadrilaterals over the rational plane with a
-  simultaneous midpoint step (Varignon) and a sequential sweep step whose
-  last replacement reads the new first vertex. Proved by induction on the
-  number of steps: centroid invariant simultaneously and drifting by an
-  exact sixteenth of the first edge sequentially; signed area exactly
-  halving with sign preserved simultaneously, with an exact sequential
-  correction that can flip sign by explicit example; variance and squared
-  edge energy at least halving under either evolution with exact slack
-  identities; squared diameter geometrically bounded through variance, with
-  no one-step factor below 100/101 by explicit rectangle; fixed points
-  exactly the constant quadrilaterals, attained; parallelogram and square
-  equality cases attained; triangle area and variance quartering exactly;
-  segment collapse in one step; no escape from the shrinking centroid ball;
-  and centroid-plus-area observations not identifying the start. Exact
-  rational arithmetic in Lean core only, squared lengths throughout, no
-  perimeter factor claimed. Background record: Joseph Bolle, main paper,
-  Zenodo DOI 10.5281/zenodo.24525538, CC BY 4.0, distinct from this
-  Apache-2.0 Lean source; Greg D. Partin C19 (c19-core, MIT) likewise
-  distinct, not used or claimed. Fierthraix (LeanPool issue #1556;
-  Fierthraix/midpoint-spirals) is the original proposer of the contact laws
-  for sequential polygonal spirals and is credited in every relevant
-  document. No code is copied from the original repository and its contact-
-  law theorems are not reproved or claimed. Joe Bolle and Kai are authors of
-  this companion only, Apache-2.0.
+  A four-point window shifts and appends the midpoint of its first edge. Observing this
+  recurrence every four strokes gives the sequential sweep. Exact centroid drift yields
+  the conserved center with vertex weights (1, 2, 2, 2)/7. The sum of squared distances
+  to that center contracts geometrically by the variance bound. The sign-flip example
+  has crossing nonadjacent edges and lies outside the candidate's weakly clockwise setting.
+  The separate simultaneous midpoint update has its own area, variance and diameter estimates.
 
 branch: mathematical physics
 
@@ -45,9 +23,9 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/3dca1643ba074ada4759f4f731e3d01339ad31e6/LeanPool/MidpointSpiralCompanion
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/midpoint-spiral-companion
+  commit: 3dca1643ba074ada4759f4f731e3d01339ad31e6
 
 license: Apache-2.0
 
@@ -56,17 +34,16 @@ status: verified
 provenance: mix
 
 provenance_evidence: >-
-  Original Lean by Joe Bolle and Kai (AI assistant) for this companion only:
-  Joe Bolle directed the work and selected the finite-core scope; Kai
-  assisted with the Lean formalization, audit, and LeanPool port. Joe Bolle
-  is the responsible author. Fierthraix (LeanPool issue #1556;
-  Fierthraix/midpoint-spirals) is the original proposer of the contact laws
-  for sequential polygonal spirals and is credited in every relevant
-  document. No code is copied from the original repository and its contact-
-  law theorems are not reproved or claimed. Joe Bolle and Kai are authors of
-  this companion only, Apache-2.0.
+  The pinned submission credits Joe Bolle with direction and scope and Kai with
+  Lean assistance. The division of original Lean proof writing awaits direct
+  clarification. Codex added the recurrence bridge, invariant and estimate.
 
 main_declarations:
+  - LeanPool.MidpointSpiralCompanion.midpointWindow_recurrence
+  - LeanPool.MidpointSpiralCompanion.midpointWindow_sweeps
+  - LeanPool.MidpointSpiralCompanion.sweepCenter_iterSeq
+  - LeanPool.MidpointSpiralCompanion.sweepCenter_error_bound
+  - LeanPool.MidpointSpiralCompanion.flipQuad_interior_crossing
   - LeanPool.MidpointSpiralCompanion.centroid_iterSim
   - LeanPool.MidpointSpiralCompanion.area_iterSim
   - LeanPool.MidpointSpiralCompanion.variance_sim_slack
@@ -84,6 +61,24 @@ main_declarations:
   - LeanPool.MidpointSpiralCompanion.capstone_midpoint_spiral_companion
 
 main_results:
+  - declaration: LeanPool.MidpointSpiralCompanion.midpointWindow_recurrence
+    informal: >-
+      The leading vertices of the four-point window obey the constant-half recurrence with a
+      four-stroke lag.
+  - declaration: LeanPool.MidpointSpiralCompanion.midpointWindow_sweeps
+    informal: >-
+      Observing the moving window every four strokes gives the sequential sweep iteration.
+  - declaration: LeanPool.MidpointSpiralCompanion.sweepCenter_iterSeq
+    informal: >-
+      The vertex-weighted center with weights (1, 2, 2, 2)/7 is conserved at every sequential
+      sweep.
+  - declaration: LeanPool.MidpointSpiralCompanion.sweepCenter_error_bound
+    informal: >-
+      The sum of squared vertex distances to the conserved center is bounded by 53/49 times the
+      initial centered variance divided by 2^n after n sweeps.
+  - declaration: LeanPool.MidpointSpiralCompanion.flipQuad_interior_crossing
+    informal: >-
+      The two nonadjacent edges of the sign-flip seed meet at interior parameters 4/7 and 3/7.
   - declaration: LeanPool.MidpointSpiralCompanion.centroid_iterSim
     informal: >-
       Centroid is invariant through the whole simultaneous midpoint
@@ -116,7 +111,7 @@ main_results:
   - declaration: LeanPool.MidpointSpiralCompanion.area_seq_signflip
     informal: >-
       Exact sequential area correction identity, with sign flip attained:
-      area 2 to sequential -1 while simultaneous gives 1.
+      the self-crossing seed gives area 2 to sequential -1 while simultaneous gives 1.
   - declaration: LeanPool.MidpointSpiralCompanion.fixed_points_iff
     informal: >-
       Fixed points of both steps are exactly the constant quadrilaterals; no

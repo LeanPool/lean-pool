@@ -313,20 +313,29 @@ theorem crossPt_rotPt (p : Pt) :
 
 /-- A segment -/
 structure Seg where
+  /-- First endpoint. -/
   a : Pt
+  /-- Second endpoint. -/
   b : Pt
 
 /-- A triangle -/
 structure Tri where
+  /-- First vertex. -/
   a : Pt
+  /-- Second vertex. -/
   b : Pt
+  /-- Third vertex. -/
   c : Pt
 
 /-- A quadrilateral -/
 structure Quad where
+  /-- First vertex of the ordered window. -/
   a : Pt
+  /-- Second vertex. -/
   b : Pt
+  /-- Third vertex. -/
   c : Pt
+  /-- Fourth vertex. -/
   d : Pt
 
 /-- Two quadrilaterals with equal vertices are equal. -/
@@ -661,7 +670,7 @@ theorem signedArea_eq_diag_cross (q : Quad) :
 @[expose] def bowtieQuad : Quad :=
   ⟨(0, 0), (2, 2), (2, 0), (0, 2)⟩
 
-/-- The sign-flip quadrilateral -/
+/-- A self-crossing sign-flip seed with intersecting edges `bc` and `da`. -/
 @[expose] def flipQuad : Quad :=
   ⟨(-2, -2), (2, -2), (-2, 2), (1, 2)⟩
 
