@@ -5,9 +5,11 @@ Authors: Lean Pool contributors
 -/
 module
 
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.BesselGeneratingFunction
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.ContDiffIsMeagreImage
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.DetPascalMatrix
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.EulerCosineProduct
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.EulerSoundEquation
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.FugledeKadisonDetCommutative
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.GramCorrection
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MonoidRightZero
@@ -151,4 +153,25 @@ public theorem problem_integral_cosh_sub_one_div_mul_exp_sub_one :
           (fun t ↦ (Real.cosh (a * t) - 1) / (t * (Real.exp (b * t) - 1))) (Set.Ioi 0) ∧
         ∫ t in Set.Ioi (0 : ℝ), (Real.cosh (a * t) - 1) / (t * (Real.exp (b * t) - 1)) =
           -Real.log (Real.sinc (Real.pi * a / b)) / 2 :=
+  sorry
+
+public theorem problem_hasSum_besselJ_mul_zpow :
+    ∀ (x : ℂ) {z : ℂ}, z ≠ 0 →
+      HasSum (fun n : ℤ => Complex.besselJ n x * z ^ n) (Complex.exp (x / 2 * (z - z⁻¹))) :=
+  sorry
+
+public theorem problem_besselJ_succ_pos_lt :
+    ∀ {x : ℝ}, 0 < x → ∀ {n : ℕ}, x ≤ n + 1 →
+      0 < (Complex.besselJ (n + 1 : ℕ) x).re ∧
+        (Complex.besselJ (n + 1 : ℕ) x).re < (Complex.besselJ n x).re :=
+  sorry
+
+public theorem problem_firstRoot_mem_Ioo :
+    ∀ {L : ℕ}, 10 ≤ L →
+      IsLeast (EulerSound.soundRoots L) (EulerSound.firstRoot L) ∧
+        1 - 3 / (2 * L) < EulerSound.firstRoot L ∧ EulerSound.firstRoot L < 1 :=
+  sorry
+
+public theorem problem_tendsto_firstRoot :
+    Filter.Tendsto EulerSound.firstRoot Filter.atTop (nhds 1) :=
   sorry
