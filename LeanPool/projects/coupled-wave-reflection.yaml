@@ -1,6 +1,6 @@
 slug: coupled-wave-reflection
 
-title: "Coupled two-medium characteristic evolution: attained reflected and transmitted packets, reusing BounceInterface coefficient algebra"
+title: "Coupled two-medium characteristic evolution and attained scattering packets"
 
 summary: >-
   Exact rational formalization of one specified coupled evolution, and
@@ -48,28 +48,23 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/16535624e5a367b17ad7c9af7dd459028123bde0/LeanPool/CoupledWaveReflection
+  commit: 16535624e5a367b17ad7c9af7dd459028123bde0
   github_repo: malahydeal/lean-pool
   branch: malahydeal/coupled-wave-reflection
   license: Apache-2.0
 
+license: Apache-2.0
+
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
-  AI provenance, neither human-only nor AI-only. Joe Bolle
-  (human) gave the direction, design, and review and is
-  responsible for the submission; Kai (AI) did the Lean
-  formalization. On branch
-  malahydeal/coupled-wave-reflection of malahydeal/lean-pool.
-  This Apache-2.0 Lean source is distinct from the CC BY 4.0
-  Zenodo background record 10.5281/zenodo.24525538 (main
-  paper) by Joseph Bolle, cited in formalization.yaml. The
-  C19 lattice foundation is Greg D. Partin's work (MIT),
-  credited distinctly there and in the module docs; Partin
-  is not a coauthor of this project and no C19 result is
-  used.
+  Kai wrote most of the Lean proofs. Joe Bolle provided the research
+  direction, design, and review and is responsible for the submission.
+  The original Apache-2.0 Lean source is pinned. The paper and C19Core
+  provide background, and the one-sided coefficient laws reuse BounceInterface.
 
 main_declarations:
   - LeanPool.CoupledWaveReflection.evolution_linear_reversible

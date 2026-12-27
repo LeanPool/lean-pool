@@ -36,9 +36,9 @@ cold-front box, stack, or C19 sector claim is made, and
 LatticeTransport (single chain) is not used.
 Background: Joseph Bolle, Zenodo DOI 10.5281/zenodo.24525538,
 CC BY 4.0, distinct from this Apache-2.0 source by Joe Bolle with
-Kai. Provenance: mix. Joe Bolle (human) direction, design, and review; Kai (AI) formalization.
+Kai. Kai wrote most Lean proofs. Joe Bolle led the research, design, and review.
 C19 foundation is Greg D. Partin's, credited distinctly; not
-a coauthor, no C19 result used. Exact `Rat`; no Mathlib. -/
+a coauthor, no C19 result used. Arithmetic is exact over `Rat`. -/
 
 namespace LeanPool.CoupledWaveReflection
 
@@ -320,7 +320,9 @@ theorem outR_scale {zL zR : Rat} (_h : zL + zR ≠ 0)
 
 theorem outL_one_sided {zL zR : Rat} (_h : zL + zR ≠ 0)
     (a : Rat) : outL zL zR a 0 = reflCoeff zL zR * a := by
-  simp only [outL, reflCoeff, LeanPool.BounceInterface.reflect]; grind
+  simp only [outL, reflCoeff, LeanPool.BounceInterface.reflect,
+    LeanPool.BounceInterface.bounce]
+  grind
 
 theorem outR_one_sided {zL zR : Rat} (_h : zL + zR ≠ 0)
     (a : Rat) : outR zL zR a 0 = transCoeff zL zR * a := by
@@ -332,21 +334,21 @@ theorem outL_other_sided {zL zR : Rat} (_h : zL + zR ≠ 0)
 
 theorem outR_other_sided {zL zR : Rat} (_h : zL + zR ≠ 0)
     (d : Rat) : outR zL zR 0 d = reflCoeffR zL zR * d := by
-  simp only [outR, reflCoeffR, LeanPool.BounceInterface.reflect]; grind
+  simp only [outR, reflCoeffR, LeanPool.BounceInterface.reflect,
+    LeanPool.BounceInterface.bounce]
+  grind
 
 theorem outL_decompose {zL zR : Rat} (_h : zL + zR ≠ 0)
     (a d : Rat) : outL zL zR a d
       = reflCoeff zL zR * a + transCoeffR zL zR * d := by
-  simp only [outL, reflCoeff, transCoeffR,
-    LeanPool.BounceInterface.reflect,
-    LeanPool.BounceInterface.transmit]; grind
+  simpa only [Rat.add_zero, Rat.zero_add, outL_one_sided _h, outL_other_sided _h] using
+    outL_add _h a 0 0 d
 
 theorem outR_decompose {zL zR : Rat} (_h : zL + zR ≠ 0)
     (a d : Rat) : outR zL zR a d
       = transCoeff zL zR * a + reflCoeffR zL zR * d := by
-  simp only [outR, transCoeff, reflCoeffR,
-    LeanPool.BounceInterface.transmit,
-    LeanPool.BounceInterface.reflect]; grind
+  simpa only [Rat.add_zero, Rat.zero_add, outR_one_sided _h, outR_other_sided _h] using
+    outR_add _h a 0 0 d
 
 theorem reflCoeffR_eq_neg {zL zR : Rat}
     (_h : zL + zR ≠ 0) : reflCoeffR zL zR = -reflCoeff zL zR :=

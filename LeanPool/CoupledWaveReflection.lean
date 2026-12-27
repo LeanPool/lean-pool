@@ -12,9 +12,34 @@ public import LeanPool.CoupledWaveReflection.Falsification
 public import LeanPool.CoupledWaveReflection.Interface
 
 /-!
-# CoupledWaveReflection
+# Coupled two-medium characteristic evolution and attained scattering packets
 
-Apache-2.0. Provenance: mix. Joe Bolle (human) direction, design, and review; Kai (AI) formalization.
+Source: url:https://github.com/malahydeal/lean-pool/tree/16535624e5a367b17ad7c9af7dd459028123bde0/LeanPool/CoupledWaveReflection
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.CoupledWaveReflection.evolution_linear_reversible`,
+  `LeanPool.CoupledWaveReflection.finite_propagation_arrival`,
+  `LeanPool.CoupledWaveReflection.segment_energy_balance`,
+  `LeanPool.CoupledWaveReflection.interface_continuity_unique`,
+  `LeanPool.CoupledWaveReflection.reflection_transmission_derived`,
+  `LeanPool.CoupledWaveReflection.energy_flux_interface`,
+  `LeanPool.CoupledWaveReflection.no_reflection_iff_matched`,
+  `LeanPool.CoupledWaveReflection.sign_regimes`,
+  `LeanPool.CoupledWaveReflection.energy_fractions_partition`,
+  `LeanPool.CoupledWaveReflection.total_reflection_limits`,
+  `LeanPool.CoupledWaveReflection.identifiability_ratio`,
+  `LeanPool.CoupledWaveReflection.steady_mode_attained`,
+  `LeanPool.CoupledWaveReflection.packet_reflection_attained`,
+  `LeanPool.CoupledWaveReflection.falsification_kill_criteria`,
+  `LeanPool.CoupledWaveReflection.capstone_coupled_wave_reflection`
+Tags: mathematical-physics, wave-equation, interface, falsification
+MSC: 35L05, 82B20
+-/
+
+/-!
+## Characteristic evolution
+
+Apache-2.0. Kai wrote most Lean proofs. Joe Bolle led the research, design, and review.
 Candidate model only. Claims only what Lean proves.
 
 Two half-chains with different stiffness and mass at the same wave

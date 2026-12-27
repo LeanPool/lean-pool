@@ -3,7 +3,7 @@
 version: "v0.4"
 
 project:
-  name: "Coupled two-medium characteristic evolution: attained reflected and transmitted packets, reusing BounceInterface coefficient algebra"
+  name: "Coupled two-medium characteristic evolution and attained scattering packets"
   description: >-
     Exact rational formalization of one specified coupled two-medium
     characteristic evolution. The one-sided coefficients and energy
@@ -22,26 +22,40 @@ project:
   license: "Apache-2.0"
 
 sources:
-  - title: "Superfluid Bubble Universe main paper"
+  - title: "CoupledWaveReflection original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/16535624e5a367b17ad7c9af7dd459028123bde0/LeanPool/CoupledWaveReflection"
+    type: "software"
+    license: "Apache-2.0"
+    relationship: "other"
+    note: "Kai wrote most of the Lean proofs. Joe Bolle led the research, design, and review."
+  - title: "The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular Black Holes, and the Dark Sector"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
     type: "paper"
-    relationship: "formalizes"
+    license: "CC BY 4.0"
+    relationship: "background"
     note: >-
-      Background record, CC BY 4.0, distinct from this Apache-2.0
-      Lean source by Joe Bolle with Kai. Context only; the coupled
-      evolution and impedances are declared model assumptions here
-      and no main-paper claim is formalized.
-  - title: "c19-core"
+      Background for the physical interpretation of the rational impedances
+      and the one-site shift.
+  - title: "C19Core"
     authors: ["Greg D. Partin"]
-    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
-    type: "paper"
-    relationship: "formalizes"
+    id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
+    type: "software"
+    license: "MIT"
+    relationship: "background"
     note: >-
-      C19 lattice foundation credited to Greg D. Partin, MIT,
-      distinct from this project; Partin is not a coauthor here,
-      no C19 result is used, and derivation of this evolution from
-      C19 dynamics is not claimed.
+      Partin's upstream C19 lattice construction supplies context.
+      The shift and scattering update are stipulated independently.
+  - title: "BounceInterface"
+    authors: ["Joseph Bolle"]
+    id: "https://github.com/LeanPool/lean-pool/blob/16535624e5a367b17ad7c9af7dd459028123bde0/LeanPool/BounceInterface/Interface.lean"
+    type: "software"
+    relationship: "adapts"
+    note: >-
+      Uses the normalized matching, zero-reflection, and energy partition
+      theorems for one-sided incidence. The new theorems concern the
+      two-sided shift/scatter evolution and its attained packets and energy balance.
 
 classification:
   msc2020: ["35L05", "82B20"]
@@ -131,8 +145,8 @@ automation:
       tool_setup: >-
         Kai (AI): Lean formalization, audit, and LeanPool port.
   notes: >-
-    AI provenance, neither human-only nor AI-only. Joe Bolle is
-    responsible for the submission.
+    Kai wrote most of the Lean proofs. Joe Bolle directed the research,
+    designed and reviewed the model, and is responsible for the submission.
 
 fidelity:
   divergences: >-

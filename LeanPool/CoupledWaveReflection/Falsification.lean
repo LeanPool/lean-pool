@@ -16,7 +16,7 @@ reflection sign contradicting the impedance ordering, no reflection at
 unmatched impedances, a coefficient outside its proved range, an outgoing
 signal before the packet could have arrived, or a segment-energy jump unequal
 to the boundary flux. Candidate model only.
-Provenance: mix. Joe Bolle (human) direction, design, and review; Kai (AI) formalization.
+Kai wrote most Lean proofs. Joe Bolle led the research, design, and review.
 -/
 
 namespace LeanPool.CoupledWaveReflection

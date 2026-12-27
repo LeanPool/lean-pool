@@ -16,8 +16,7 @@ are derived from BounceInterface theorems applied to the attained
 outgoing amplitudes, not re-proved as new algebra. The quantitative
 total-reflection limits are threshold statements at positive
 impedances only. Candidate model only; impedances are declared.
-Provenance: mix. Joe Bolle (human) direction, design, and review;
-Kai (AI) formalization. -/
+Kai wrote most Lean proofs. Joe Bolle led the research, design, and review. -/
 
 namespace LeanPool.CoupledWaveReflection
 
@@ -86,7 +85,7 @@ theorem outL_eq_zero_of_matched {z : Rat}
   have h : z + z ≠ 0 := by grind
   rw [outL_one_sided h, outR_one_sided h]
   have hr : reflCoeff z z = 0 :=
-    LeanPool.BounceInterface.reflect_self z (by grind)
+    LeanPool.BounceInterface.reflect_self z
   have ht : transCoeff z z = 1 :=
     LeanPool.BounceInterface.transmit_self z (by grind)
   rw [hr, ht]
@@ -272,8 +271,7 @@ theorem rigid_limit {zL : Rat} (hL : 0 < zL)
     have hfrac : transFrac zL zR
         = 4 * zL * zR / ((zL + zR) * (zL + zR)) := by
       rw [transFrac_eq_transmittedEnergy,
-        LeanPool.BounceInterface.transmittedEnergy_eq zL zR
-          (by grind) (by grind)]
+        LeanPool.BounceInterface.transmittedEnergy_eq zL zR]
       grind
     rw [hfrac]
     rw [Rat.div_lt_iff (Rat.mul_pos hsum hsum)]

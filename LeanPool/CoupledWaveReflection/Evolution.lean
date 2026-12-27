@@ -14,7 +14,7 @@ pure shifts: a packet `n` sites away arrives after exactly `n`
 steps, no outgoing signal before step `n + 1`. Segment energy
 changes by exactly far-edge boundary terms; the interface
 contributes nothing. Candidate model only.
-Provenance: mix. Joe Bolle (human) direction, design, and review; Kai (AI) formalization. -/
+Kai wrote most Lean proofs. Joe Bolle led the research, design, and review. -/
 
 namespace LeanPool.CoupledWaveReflection
 

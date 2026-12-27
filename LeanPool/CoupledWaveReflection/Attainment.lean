@@ -17,7 +17,7 @@ amplitude `reflCoeff zL zR * A` at left site `k` together with a transmitted
 spike of amplitude `transCoeff zL zR * A` at right site `k`, with no other
 signal anywhere. A general incident profile attains the same ratios site by
 site. Candidate model only.
-Provenance: mix. Joe Bolle (human) direction, design, and review; Kai (AI) formalization.
+Kai wrote most Lean proofs. Joe Bolle led the research, design, and review.
 -/
 
 namespace LeanPool.CoupledWaveReflection
