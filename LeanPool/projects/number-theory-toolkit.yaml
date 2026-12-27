@@ -1,5 +1,5 @@
 slug: number-theory-toolkit
-title: Divisor sums, the Legendre symbol at 3, perfect powers, two series and 2 cos(2π/n)
+title: Divisor sums, the Legendre symbol at 3, perfect powers, three series and 2 cos(2π/n)
 summary: Formalizes results used in the Lean development of Euler's papers. For d > 0 and k ≥ 2,
   k σ(d) < σ(dk), so the abundancy index σ(n)/n increases strictly along proper multiples.
   A number n coprime to σ(n) is the only number with index σ(n)/n, and no number has index
@@ -32,6 +32,8 @@ summary: Formalizes results used in the Lean development of Euler's papers. For 
   Over a finite field F, every form a x² + b y² + c z² with nonzero coefficients has a zero
   with x, y and z all nonzero exactly when F does not have 2, 3 or 5 elements. This corrects
   and extends a theorem of Euler (E445).
+  For every integer q ≥ 2 the sum of 1/(qᵏ − 1) over k ≥ 1 is irrational, as Erdős proved in
+  1948. Euler asserted the case q = 2 in E565. Borwein covered a wider class of series.
 branch: number theory
 entry_module: LeanPool.NumberTheoryToolkit
 authors:
@@ -68,6 +70,7 @@ main_declarations:
 - Matrix.GeneralLinearGroup.inf_coordinateFlag_eq_bot_iff_prime
 - Matrix.GeneralLinearGroup.areOppositeBorels_of_cyclicTorus_le_iff_prime
 - FiniteField.forall_exists_ne_zero_sum_mul_sq_eq_zero_iff
+- irrational_tsum_one_div_pow_sub_one
 main_results:
 - declaration: ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul
   informal: For 0 < d and 2 ≤ k, k σ(d) < σ(dk), where σ is the sum of divisors.
@@ -211,6 +214,14 @@ main_results:
     L. Euler, [E445](https://scholarlycommons.pacific.edu/euler-works/445/), §12, Theorem VI.
     The prime-field statement excludes 2, 3 and 5 in the
     [pinned EulerArchivesProofs correction](https://github.com/Commutator-IO/EulerArchivesProofs/blob/bebdd1e22a71bbd773d4b13f206de847f88a66ec/Euler/NumberTheory/E445.lean).
+- declaration: irrational_tsum_one_div_pow_sub_one
+  informal: For every integer q ≥ 2 the sum of 1/(qᵏ − 1) over k ≥ 1 is irrational. For q = 2 it is
+    the Erdős–Borwein constant 1 + 1/3 + 1/7 + 1/15 + ….
+  source_ref: >-
+    P. Erdős, "On arithmetical properties of Lambert series", J. Indian Math. Soc. 12 (1948),
+    63–66; P. B. Borwein, "On the irrationality of certain series", Math. Proc. Cambridge
+    Philos. Soc. 112 (1992), 141–146, doi:10.1017/S030500410007081X. The case q = 2 is asserted
+    without proof by L. Euler, [E565](https://scholarlycommons.pacific.edu/euler-works/565/), §2.
 tags:
 - divisor-sums
 - legendre-symbol
@@ -230,3 +241,4 @@ msc:
 - 11R18
 - 11T24
 - 20G15
+- 11J72

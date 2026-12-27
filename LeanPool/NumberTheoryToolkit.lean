@@ -8,6 +8,7 @@ module
 public import LeanPool.NumberTheoryToolkit.ChebotarevFourierMinors
 public import LeanPool.NumberTheoryToolkit.ChineseRemainderSolvable
 public import LeanPool.NumberTheoryToolkit.DiagonalTernaryForms
+public import LeanPool.NumberTheoryToolkit.IrrationalLambertSeries
 public import LeanPool.NumberTheoryToolkit.LegendreSymbolThree
 public import LeanPool.NumberTheoryToolkit.MinpolyTwoCos
 public import LeanPool.NumberTheoryToolkit.OddReciprocalPowers
@@ -24,7 +25,7 @@ public import LeanPool.NumberTheoryToolkit.ToriInApposition
 public import LeanPool.NumberTheoryToolkit.WeightedCyclicShift
 
 /-!
-# Divisor sums, the Legendre symbol at 3, perfect powers, two series and 2 cos(2π/n)
+# Divisor sums, the Legendre symbol at 3, perfect powers, three series and 2 cos(2π/n)
 
 Source: url:https://github.com/Commutator-IO/EulerArchivesProofs
 Authors: Michel Hua
@@ -40,9 +41,9 @@ Main declarations: `ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul`,
   `ZMod.natCard_isIdempotentElem_of_odd`, `IsPrimitiveRoot.det_pow_mul_ne_zero`,
   `Matrix.GeneralLinearGroup.inf_coordinateFlag_eq_bot_iff_prime`,
   `Matrix.GeneralLinearGroup.areOppositeBorels_of_cyclicTorus_le_iff_prime`,
-  `FiniteField.forall_exists_ne_zero_sum_mul_sq_eq_zero_iff`
+  `FiniteField.forall_exists_ne_zero_sum_mul_sq_eq_zero_iff`, `irrational_tsum_one_div_pow_sub_one`
 Tags: divisor-sums, legendre-symbol, chinese-remainder-theorem, perfect-powers, euler-products
-MSC: 11A25, 11A15, 11A07, 11E04, 11N25, 11M06, 40A05, 11A63, 11A51, 11R18, 11T24, 20G15
+MSC: 11A25, 11A15, 11A07, 11E04, 11N25, 11M06, 40A05, 11A63, 11A51, 11R18, 11T24, 20G15, 11J72
 -/
 
 /-!
@@ -80,4 +81,7 @@ person), generalised from `ℂ` to algebraically closed fields of characteristic
 The theorem on diagonal ternary forms adapts the EulerArchivesProofs module `E445` on the prime
 fields to all finite fields, with a new argument in characteristic two. It starts from Mathlib's
 `FiniteField.exists_root_sum_quadratic`.
+
+The irrationality of the sum of `1 / (qᵏ - 1)` adapts the EulerArchivesProofs module `E565`. The
+integrality of its denominators uses the pool's `qBinomial`.
 -/

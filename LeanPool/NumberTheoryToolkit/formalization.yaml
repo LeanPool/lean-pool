@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Divisor sums, the Legendre symbol at 3, perfect powers, two series and 2 cos(2π/n)
+  name: Divisor sums, the Legendre symbol at 3, perfect powers, three series and 2 cos(2π/n)
   description: Formalizes results used in the Lean development of Euler's papers.
     For d > 0 and k ≥ 2, k σ(d) < σ(dk), so the abundancy index σ(n)/n increases strictly
     along proper multiples. A number n coprime to σ(n) is the only number with index
@@ -37,6 +37,8 @@ project:
     Over a finite field F, every form a x² + b y² + c z² with nonzero coefficients has a zero
     with x, y and z all nonzero exactly when F does not have 2, 3 or 5 elements. This corrects
     and extends a theorem of Euler (E445).
+    For every integer q ≥ 2 the sum of 1/(qᵏ − 1) over k ≥ 1 is irrational, as Erdős proved in
+    1948. Euler asserted the case q = 2 in E565. Borwein covered a wider class of series.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -54,6 +56,7 @@ classification:
   - 11R18
   - 11T24
   - 20G15
+  - 11J72
 sources:
 - title: Divisor sums, the Legendre symbol at 3, perfect powers and two series
   id: https://github.com/Commutator-IO/EulerArchivesProofs
@@ -83,6 +86,31 @@ sources:
   note: Alderliefste, hexagon:2612.01515, an AI-produced article checked by no person. It
     answers in type A the question of Grothendieck's letter to Kostant of 22 October 1969
     (Montpellier archive, folder 123).
+- title: De plurimis quantitatibus transcendentibus, quas nullo modo per formulas integrales
+    exprimere licet
+  id: https://scholarlycommons.pacific.edu/euler-works/565/
+  authors:
+  - Leonhard Euler
+  type: article
+  location: E565, §2
+  relationship: other
+  note: Asserts the irrationality for q = 2 without proof. Euler's further assertion that the
+    sum is transcendental is not formalized.
+- title: On arithmetical properties of Lambert series
+  id: https://users.renyi.hu/~p_erdos/1948-04.pdf
+  authors:
+  - Paul Erdős
+  type: article
+  location: p. 63
+  relationship: other
+  note: Proves the Lambert sum irrational for all integer bases q ≥ 2.
+- title: On the irrationality of certain series
+  id: doi:10.1017/S030500410007081X
+  authors:
+  - Peter B. Borwein
+  type: article
+  relationship: other
+  note: Proves the irrationality for a wider class of series.
 related_formalizations:
 - name: Commutator-IO/EulerArchivesProofs
   id: https://github.com/Commutator-IO/EulerArchivesProofs
@@ -143,6 +171,11 @@ related_formalizations:
   note: Source of the prime case through Chebotarev's theorem and, with the companion file
     Alderliefste2612_01515Composite.lean, of the composite case, over ℂ; generalised here to
     algebraically closed fields of characteristic zero.
+- name: EulerArchivesProofs E565, irrationality of the sum of 1/(q^k - 1)
+  id: https://github.com/Commutator-IO/EulerArchivesProofs/blob/2b2f14c056e229f27d74eb7e96f0d476a21d73f6/Euler/Analysis/E565.lean
+  relationship: adapts
+  note: Source of the proof. Gaussian binomial coefficients of the pool replace its own
+    divisibility lemma.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -192,6 +225,7 @@ status:
   - declaration: Matrix.GeneralLinearGroup.inf_coordinateFlag_eq_bot_iff_prime
   - declaration: Matrix.GeneralLinearGroup.areOppositeBorels_of_cyclicTorus_le_iff_prime
   - declaration: FiniteField.forall_exists_ne_zero_sum_mul_sq_eq_zero_iff
+  - declaration: irrational_tsum_one_div_pow_sub_one
 automation:
   methods:
   - method: other
