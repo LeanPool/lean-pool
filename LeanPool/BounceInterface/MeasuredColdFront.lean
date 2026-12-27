@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
@@ -6,15 +7,15 @@ Authors: Joseph Bolle
 module
 
 public import LeanPool.BounceInterface.ColdFront
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Order.Interval.Set.Basic
+
+import Mathlib.Tactic.NormNum
 
 /-!
 # Cold-front bounce under published measurement errors
 
-Candidate only. Bounce is predicted, not measured.
-
-This module replaces the declared 10 percent scenario in
-`ColdFront.lean` with published errors, propagated as hard
-boxes (interval arithmetic, not a posterior):
+The declared model predicts reflection from hard intervals built from published measurement errors.
 
 - A3667 (Vikhlinin, Markevitch & Murray 2001, ApJ 551, 160):
   density jump 3.9 ± 0.8, temperature drop factor 1.9 ± 0.2.
@@ -30,10 +31,7 @@ boxes (interval arithmetic, not a posterior):
   Bounce in (-7/100, 11/100), sign not determined, reflected
   energy below 121/10000.
 
-Confidence levels differ between the two papers; that is
-stated, not hidden, and every claim is conditional on the
-stated box. A measured bounce outside a stated interval
-falsifies that box or the impedance law; no refit.
+The bounds are conditional on the stated intervals and impedance law.
 -/
 
 namespace LeanPool.BounceInterface
@@ -45,14 +43,14 @@ theorem a3667_q_bounds {q : Rat} (hq : 0 < q)
     69 / 100 < q ∧ q < 77 / 100 := by
   constructor
   · exact lt_of_sq_lt _ _ (by grind) hq (by grind)
-  · exact lt_of_lt_sq _ _ (by grind) (by grind) (by grind)
+  · exact lt_of_sq_lt _ _ hq.le (by norm_num) (h2.trans_lt (by norm_num))
 
 theorem rxcj_q_bounds {q : Rat} (hq : 0 < q)
     (h1 : 182 / 395 ≤ q ^ 2) (h2 : q ^ 2 ≤ 44 / 59) :
     67 / 100 < q ∧ q < 87 / 100 := by
   constructor
   · exact lt_of_sq_lt _ _ (by grind) hq (by grind)
-  · exact lt_of_lt_sq _ _ (by grind) (by grind) (by grind)
+  · exact lt_of_sq_lt _ _ hq.le (by norm_num) (h2.trans_lt (by norm_num))
 
 /-- A3667 with real errors: bounce in `(36/100, 57/100)`,
 sign stable positive, reflected energy in `(12/100, 33/100)`.
@@ -87,8 +85,8 @@ theorem a3667_measured_sign_decisive {c q : Rat}
   have h := (a3667_measured_box hc1 hc2 hq1 hq2).1
   grind
 
-/-- RXCJ0352 with real errors: bounce in `(-7/100, 11/100)`,
-reflected energy below `12/1000`. Gate: approx (-0.055, 0.102). -/
+/-- The rounded RXCJ0352 parameter box bounds the bounce by `(-7/100, 11/100)`
+and the reflected energy by `121/10000`. -/
 theorem rxcj_measured_box {c q : Rat}
     (hc1 : 132 / 100 ≤ c) (hc2 : c ≤ 142 / 100)
     (hq1 : 67 / 100 ≤ q) (hq2 : q ≤ 87 / 100) :
@@ -111,7 +109,7 @@ theorem rxcj_measured_box {c q : Rat}
     intro r hr1' hr2'
     by_cases hsign : 0 ≤ r
     · by_cases hz : r = 0
-      · simp [reflected, hz] <;> grind
+      · norm_num [reflected, hz]
       · have he := energy_interval_of_r_interval (r := r) (lo := 0)
           (hi := 11 / 100) (by grind) (by grind) hr2'
         have h2 := he.2.1
@@ -125,15 +123,18 @@ theorem rxcj_measured_box {c q : Rat}
       unfold reflected; grind
   exact ⟨hr1, hr2, key _ hr1 hr2⟩
 
-/-- RXCJ0352 sign is not determined under real errors:
-box endpoints bounce with opposite signs. -/
+/-- Two points in the RXCJ0352 contrast and squared-temperature intervals have opposite
+reflection signs in the declared model. -/
 theorem rxcj_measured_sign_not_determined :
-    rFromZRatio (132 / 100 * (67 / 100)) < 0
-    ∧ 0 < rFromZRatio (142 / 100 * (87 / 100)) := by
-  constructor <;> unfold rFromZRatio <;> grind
+    (∃ c q : Rat, c ∈ Set.Icc (132 / 100) (142 / 100) ∧ 0 < q ∧
+      q ^ 2 ∈ Set.Icc (182 / 395) (44 / 59) ∧ rFromZRatio (zRatioTemp c q) < 0) ∧
+    (∃ c q : Rat, c ∈ Set.Icc (132 / 100) (142 / 100) ∧ 0 < q ∧
+      q ^ 2 ∈ Set.Icc (182 / 395) (44 / 59) ∧ 0 < rFromZRatio (zRatioTemp c q)) := by
+  constructor
+  · refine ⟨132 / 100, 70 / 100, ⟨?_, ?_⟩, ?_, ⟨?_, ?_⟩, ?_⟩ <;> norm_num [zRatioTemp, rFromZRatio]
+  · refine ⟨142 / 100, 80 / 100, ⟨?_, ?_⟩, ?_, ⟨?_, ?_⟩, ?_⟩ <;> norm_num [zRatioTemp, rFromZRatio]
 
-/-- Falsification, A3667: measured R at or below 36/100
-kills the real-error box or the impedance law. No refit. -/
+/-- The A3667 parameter box and impedance law exclude reflection at or below `36/100`. -/
 theorem a3667_measured_falsifies_low {c q : Rat}
     (hc1 : 31 / 10 ≤ c) (hc2 : c ≤ 47 / 10)
     (hq1 : 69 / 100 ≤ q) (hq2 : q ≤ 77 / 100)
@@ -148,8 +149,8 @@ theorem a3667_measured_falsifies_high {c q : Rat}
   have h := (a3667_measured_box hc1 hc2 hq1 hq2).2.1
   grind
 
-/-- Falsification, RXCJ0352: reflected energy at or above
-12/1000 kills the real-error box or the law, sign aside. -/
+/-- The RXCJ0352 parameter box and impedance law exclude reflected energy at or above
+`121/10000`. -/
 theorem rxcj_measured_energy_falsifies {c q : Rat}
     (hc1 : 132 / 100 ≤ c) (hc2 : c ≤ 142 / 100)
     (hq1 : 67 / 100 ≤ q) (hq2 : q ≤ 87 / 100)

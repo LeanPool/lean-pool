@@ -1,156 +1,147 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-
-version: "v0.4"
-
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
 project:
-  name: "Sharp-interface bounce coefficient, coherent finite stack, measured cold-front intervals, boundary scatter, energy, bounds, and lattice flux balance"
-  description: >-
-    Exact rational formalization of a declared sharp-interface bounce model, coherent finite-thickness layer and finite stack scattering with phase carried as rational hypotheses, its bounds, prepared C19 sector, published-error cold-front intervals, and declared boundary width and scatter attenuation.
-  authors: ["Joseph Bolle"]
-  responsible_maintainers: ["Joseph Bolle"]
-  license: "Apache-2.0"
-
-sources:
-  - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
-    authors: ["Joseph Bolle"]
-    id: "https://doi.org/10.5281/zenodo.25661461"
-    type: "paper"
-    relationship: "formalizes"
-    note: >-
-      Candidate-model gate record. Declared inputs and scope fences in
-      the project card are part of the formalization claim. The
-      coherent stack theory and the cold-front sign and uncertainty
-      scenarios are declared-model extensions beyond this record, not
-      observations from it.
-
-  - title: "A moving cold front in the intergalactic medium of A3667"
-    authors: ["A. Vikhlinin", "M. Markevitch", "S. S. Murray"]
-    id: "2001ApJ...551..160V"
-    type: "paper"
-    relationship: "formalizes"
-    note: "Density jump 3.9 ± 0.8, temperature drop factor 1.9 ± 0.2, propagated as a hard box, not a posterior."
-  - title: "Cool-core, X-ray cavities and cold front revealed in RXCJ0352.9+1941"
-    authors: ["S. S. Sonkamble", "S. K. Kadam", "Surajit Paul", "M. B. Pandge", "P. K. Pawar", "M. K. Patil"]
-    id: "arXiv:2404.19549"
-    type: "paper"
-    relationship: "formalizes"
-    note: "Density jump 1.37 ± 0.05, temperatures 2.01 ± 0.19 / 3.45 ± 0.50 keV, spectral errors 90 percent confidence, hard box."
-
+  name: Sharp-interface bounce coefficient, energy, bounds, and lattice flux balance
+  description: For a coherent stack with positive impedances and positive layer thicknesses, transfer
+    matrices compose across consecutive stacks. Unit incidence from the left determines unique
+    outgoing amplitudes whose flux fractions sum to one. A mismatched layer in identical leads
+    is reflectionless exactly when the sine of its wavenumber times thickness vanishes. For
+    harmonic modes with positive half-angle sines and cosines, the evolution equation of a
+    nearest-neighbor lattice with an inertia step determines the reflection and transmission
+    amplitudes. With both half-angle cosines at least one half, the centered reflection differs
+    from its long-wave coefficient by at most the absolute difference of the squared half-angle
+    sines. The declared rational matching equations and incoherent composition formulas also
+    give the sharp-interface amplitudes and their energy identities under the stated
+    nonvanishing conditions. The cold-front interval and sign results extend the cited point
+    predictions. Observational inputs also determine explicit parameter boxes for the declared
+    impedance model. The attenuation bound assumes the declared boundary-scatter model and
+    nonnegative load.
+  authors:
+  - Joseph Bolle
+  license: Apache-2.0
+  responsible_maintainers:
+  - Joseph Bolle
 classification:
-  msc2020: ["81Q05", "35P25"]
-
+  msc2020:
+  - 81Q05
+  - 35P25
+sources:
+- title: 'Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests: Support Record
+    2026-12-26'
+  authors:
+  - Joseph Bolle
+  id: https://doi.org/10.5281/zenodo.25661461
+  type: paper
+  relationship: formalizes
+  note: Documents the declared interface model and cold-front point predictions. The scenario intervals
+    and endpoint sign results extend those predictions.
+- title: Bounce, formalized
+  id: https://github.com/malahydeal/superfluid-bubble-python-tests/blob/54472908ea1ccf9c5faa7fa5bf71116caa650c51/Bounce.lean
+  authors:
+  - Joseph Bolle
+  relationship: formalizes
+  note: Original rational bounce formulas and examples. The new interval results use real square roots.
+- title: C19Core V3.7 reference action
+  id: https://github.com/gpartin/C19Core/blob/14711c3904b3a9873006500998722fcddb1aa59a/C19Core/Compatibility/V37.lean#L21-L120
+  authors:
+  - G. D. Partin
+  relationship: other
+  note: Reference for the declared wedge interaction, face and edge weights, and potential.
+- title: A Moving Cold Front in the Intergalactic Medium of A3667
+  id: https://doi.org/10.1086/320078
+  authors:
+  - A. Vikhlinin
+  - M. Markevitch
+  - S. S. Murray
+  relationship: other
+  note: Source of the density contrast 3.9 ± 0.8, temperature-drop factor 1.9 ± 0.2,
+    and central temperatures 4.1 and 7.7 keV.
+- title: Cool-core, X-ray cavities, and cold front revealed in RXCJ0352.9+1941 cluster by Chandra and GMRT observations
+  id: https://doi.org/10.1007/s12036-024-10008-w
+  authors:
+  - S. S. Sonkamble
+  - S. K. Kadam
+  - Surajit Paul
+  - M. B. Pandge
+  type: paper
+  relationship: other
+  note: Sections 3 and 4 give the density contrast 1.37 ± 0.05 and deprojected
+    temperatures 2.01 ± 0.19 and 3.45 ± 0.50 keV. The paper reports 90 percent
+    confidence for spectral errors. These numbers are interval inputs for the model.
+related_formalizations:
+- name: malahydeal/superfluid-bubble-python-tests
+  id: https://github.com/malahydeal/superfluid-bubble-python-tests/blob/54472908ea1ccf9c5faa7fa5bf71116caa650c51/Bounce.lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 54472908ea1ccf9c5faa7fa5bf71116caa650c51.'
 status:
-  scope: >-
-    Main results are exactly the card main_declarations. Prepared-background existence and stability in full C19 dynamics, a posterior over the cold-front errors and measured bounce are not claimed; published errors enter only as stated hard boxes with differing confidence levels. step_bounce_eq_reflect is a consequence of the supplied two-impedance matching equations only; series_energy_conservation is the declared incoherent composition model only, phases ignored.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
-    - declaration: "LeanPool.BounceInterface.matching_unique"
-      file: "LeanPool/BounceInterface/Interface.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.energy_conservation"
-      file: "LeanPool/BounceInterface/Interface.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.reflect_swap"
-      file: "LeanPool/BounceInterface/Interface.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.slab_zero_thickness"
-      file: "LeanPool/BounceInterface/Slab.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.series_energy_conservation"
-      file: "LeanPool/BounceInterface/Slab.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.rFromZRatio_lipschitz"
-      file: "LeanPool/BounceInterface/Bounds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.telescoping"
-      file: "LeanPool/BounceInterface/Lattice.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.step_bounce_eq_reflect"
-      file: "LeanPool/BounceInterface/Lattice.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.prediction_contrast_390"
-      file: "LeanPool/BounceInterface/Predictions.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.prediction_a3667"
-      file: "LeanPool/BounceInterface/Predictions.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.PreparedStep.board"
-      file: "LeanPool/BounceInterface/C19.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.a3667_sign_stable"
-      file: "LeanPool/BounceInterface/ColdFront.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.rxcj0352_sign_not_determined"
-      file: "LeanPool/BounceInterface/ColdFront.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.stackOf_flux_conservation"
-      file: "LeanPool/BounceInterface/CoherentStack.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.quarter_wave_antireflection"
-      file: "LeanPool/BounceInterface/CoherentStack.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-
-    - declaration: "LeanPool.BounceInterface.a3667_measured_box"
-      file: "LeanPool/BounceInterface/MeasuredColdFront.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.rxcj_measured_box"
-      file: "LeanPool/BounceInterface/MeasuredColdFront.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.a3667_measured_sign_decisive"
-      file: "LeanPool/BounceInterface/MeasuredColdFront.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.rxcj_measured_sign_not_determined"
-      file: "LeanPool/BounceInterface/MeasuredColdFront.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.a3667_rEff_lt_57"
-      file: "LeanPool/BounceInterface/BoundaryScatter.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.measured_57_forces_above_box"
-      file: "LeanPool/BounceInterface/BoundaryScatter.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-
+  - declaration: LeanPool.BounceInterface.Coherent.stack_append
+    file: LeanPool/BounceInterface/CoherentStack.lean
+  - declaration: LeanPool.BounceInterface.Coherent.stack_scattering
+    file: LeanPool/BounceInterface/CoherentStack.lean
+  - declaration: LeanPool.BounceInterface.Coherent.single_layer_reflection_zero_iff
+    file: LeanPool/BounceInterface/CoherentStack.lean
+  - declaration: LeanPool.BounceInterface.lattice_step_scattering
+    file: LeanPool/BounceInterface/LatticeScattering.lean
+  - declaration: LeanPool.BounceInterface.lattice_reflection_finite_wavelength
+    file: LeanPool/BounceInterface/LatticeScattering.lean
+  - declaration: LeanPool.BounceInterface.matching_unique
+    file: LeanPool/BounceInterface/Interface.lean
+  - declaration: LeanPool.BounceInterface.energy_conservation
+    file: LeanPool/BounceInterface/Interface.lean
+  - declaration: LeanPool.BounceInterface.reflect_swap
+    file: LeanPool/BounceInterface/Interface.lean
+  - declaration: LeanPool.BounceInterface.slab_zero_thickness
+    file: LeanPool/BounceInterface/Slab.lean
+  - declaration: LeanPool.BounceInterface.series_energy_conservation
+    file: LeanPool/BounceInterface/Slab.lean
+  - declaration: LeanPool.BounceInterface.step_bounce_eq_reflect
+    file: LeanPool/BounceInterface/Lattice.lean
+  - declaration: LeanPool.BounceInterface.prediction_contrast_390
+    file: LeanPool/BounceInterface/Predictions.lean
+  - declaration: LeanPool.BounceInterface.prediction_a3667
+    file: LeanPool/BounceInterface/Predictions.lean
+  - declaration: LeanPool.BounceInterface.a3667_sign_stable
+    file: LeanPool/BounceInterface/ColdFront.lean
+  - declaration: LeanPool.BounceInterface.rxcj0352_sign_not_determined
+    file: LeanPool/BounceInterface/ColdFront.lean
+  - declaration: LeanPool.BounceInterface.rFromZRatio_lipschitz
+    file: LeanPool/BounceInterface/Bounds.lean
+  - declaration: LeanPool.BounceInterface.telescoping
+    file: LeanPool/BounceInterface/Lattice.lean
+  - declaration: LeanPool.BounceInterface.PreparedStep.board
+    file: LeanPool/BounceInterface/C19.lean
+  - declaration: LeanPool.BounceInterface.a3667_measured_box
+    file: LeanPool/BounceInterface/MeasuredColdFront.lean
+  - declaration: LeanPool.BounceInterface.rxcj_measured_box
+    file: LeanPool/BounceInterface/MeasuredColdFront.lean
+  - declaration: LeanPool.BounceInterface.a3667_measured_sign_decisive
+    file: LeanPool/BounceInterface/MeasuredColdFront.lean
+  - declaration: LeanPool.BounceInterface.rxcj_measured_sign_not_determined
+    file: LeanPool/BounceInterface/MeasuredColdFront.lean
+  - declaration: LeanPool.BounceInterface.a3667_rEff_lt_57
+    file: LeanPool/BounceInterface/BoundaryScatter.lean
+  - declaration: LeanPool.BounceInterface.measured_57_forces_above_box
+    file: LeanPool/BounceInterface/BoundaryScatter.lean
+  - declaration: LeanPool.BounceInterface.a3667_measured_rEff_lt_57
+    file: LeanPool/BounceInterface/BoundaryScatter.lean
+  scope: Sharp-interface matching, coherent finite stacks and scattering on a nearest-neighbor chain with
+    an inertia step. The C19 preparation and boundary attenuation are conditional. The interval
+    bounds evaluate the stated density and temperature inputs.
 automation:
   methods:
-    - method: "manual"
-      tool_setup: >-
-        Joseph Bolle directed the research and selected the model.
-    - method: "agent"
-      tool_setup: >-
-        AI assisted with the Lean formalization, audit, and LeanPool port.
-  notes: >-
-    Mixed provenance. Joseph Bolle is responsible for the submission.
-
-fidelity:
-  divergences: >-
-    All physical inputs are declared model assumptions. Cold-front measured intervals use published errors from Vikhlinin et al. 2001 and Sonkamble et al. 2024 propagated as hard boxes, not posteriors, with differing confidence levels stated; the earlier declared-scenario endpoints remain scenario only. Boundary attenuation A(t) = 1/(1+t) is a declared rational model, not derived from width or scatter microphysics. Layer phase is carried as rational hypotheses (c = cos (2δ) for the energy closed form; c = cos δ, s = sin δ with c^2 + s^2 = 1 for characteristic matrices), not derived from thickness, frequency, or C19 dynamics. Prediction theorems use rational bracket hypotheses enclosing square roots, satisfiable over Rat, instead of exact square hypotheses with no rational witness.
-
+  - method: manual
+    tool_setup: Joseph Bolle directed the research and selected the model.
+  - method: agent
+    tool_setup: AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: Joseph Bolle credits himself with the original bounce algebra and reports AI assistance with
+    the Lean formalization, audit, and port. AI assistance also produced the revised comparison statements
+    and real-root proofs and assisted with the coherent stack and nearest-neighbor lattice extensions.
 review:
-  status: "agent-reviewed"
-  notes: >-
-    Challenge statements restate the main declarations with their exact
-    binders and hypotheses. Submission differs from Challenge only in
-    proof terms. Pool-toolchain and linter checks remain for the pool
-    checkout if not run locally.
+  status: agent-reviewed
+  notes: The card declarations have byte-matched Challenge and Submission statements, with proof holes
+    replaced by the identifiers of the existing theorems.
+  links:
+  - https://github.com/LeanPool/lean-pool/pull/1586#issuecomment-8104429668

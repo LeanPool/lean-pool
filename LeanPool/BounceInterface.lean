@@ -7,11 +7,13 @@ Authors: Joseph Bolle
 module
 
 public import LeanPool.BounceInterface.Bounds
+public import LeanPool.BounceInterface.BoundaryScatter
 public import LeanPool.BounceInterface.C19
 public import LeanPool.BounceInterface.CoherentStack
 public import LeanPool.BounceInterface.ColdFront
 public import LeanPool.BounceInterface.Lattice
 public import LeanPool.BounceInterface.LatticeScattering
+public import LeanPool.BounceInterface.MeasuredColdFront
 public import LeanPool.BounceInterface.Predictions
 public import LeanPool.BounceInterface.Slab
 
@@ -32,7 +34,15 @@ Main declarations: `LeanPool.BounceInterface.Coherent.stack_append`,
   `LeanPool.BounceInterface.step_bounce_eq_reflect`,
   `LeanPool.BounceInterface.prediction_contrast_390`, `LeanPool.BounceInterface.prediction_a3667`,
   `LeanPool.BounceInterface.a3667_sign_stable`,
-  `LeanPool.BounceInterface.rxcj0352_sign_not_determined`
+  `LeanPool.BounceInterface.rxcj0352_sign_not_determined`,
+  `LeanPool.BounceInterface.rFromZRatio_lipschitz`, `LeanPool.BounceInterface.telescoping`,
+  `LeanPool.BounceInterface.PreparedStep.board`, `LeanPool.BounceInterface.a3667_measured_box`,
+  `LeanPool.BounceInterface.rxcj_measured_box`,
+  `LeanPool.BounceInterface.a3667_measured_sign_decisive`,
+  `LeanPool.BounceInterface.rxcj_measured_sign_not_determined`,
+  `LeanPool.BounceInterface.a3667_rEff_lt_57`,
+  `LeanPool.BounceInterface.measured_57_forces_above_box`,
+  `LeanPool.BounceInterface.a3667_measured_rEff_lt_57`
 Tags: mathematical-physics, scattering, interface
 MSC: 81Q05, 35P25
 -/
