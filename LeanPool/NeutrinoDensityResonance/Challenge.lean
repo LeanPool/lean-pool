@@ -18,7 +18,7 @@ open LeanPool.NeutrinoDensityResonance
 challenge_pair
 
 
-theorem known_msw_relations_challenge :
+public theorem known_msw_relations_challenge :
     ∀ {D c s k rho A : Rat}
     (hD : 0 < D) (hc : 0 < c) (hs : 0 < s) (hk : 0 < k)
     (hrho : 0 < rho) (hA : 0 < A),
@@ -34,7 +34,7 @@ theorem known_msw_relations_challenge :
       ∧ cosSqM D c s A < 1
       ∧ sinSqM D c s A + cosSqM D c s A = 1 := sorry
 
-theorem resonance_maximal_mixing_challenge :
+public theorem resonance_maximal_mixing_challenge :
     ∀ {D c s A : Rat}
     (hD : 0 < D) (hs : 0 < s),
       (sinSqM D c s A = 1 ↔ A = resonancePotential D c)
@@ -53,7 +53,7 @@ theorem resonance_maximal_mixing_challenge :
       ∧ gapSq D c s (2 * resonancePotential D c - A)
         = gapSq D c s A := sorry
 
-theorem adiabatic_width_threshold_challenge :
+public theorem adiabatic_width_threshold_challenge :
     ∀ {D s sigma delta : Rat}
     (hD : 0 < D) (hs : 0 < s) (hsig : 0 < sigma)
     (hdel : 0 < delta),
@@ -70,7 +70,7 @@ theorem adiabatic_width_threshold_challenge :
       ∧ (jumpBound (adiabaticGamma D s sigma delta) ≤ 1 / 2
         ↔ sigmaStar D s delta ≤ sigma) := sorry
 
-theorem density_ramp_evolution_challenge :
+public theorem density_ramp_evolution_challenge :
     ∀ {D c s A0 d : Rat}
     (hD : 0 < D) (hs : 0 < s) (hd : 0 < d) (n : Nat),
       rampPotential A0 d 0 = A0
@@ -89,7 +89,7 @@ theorem density_ramp_evolution_challenge :
         ≤ gapSq D c s (rampPotential A0 d n)
       ∧ sinSqM D c s (rampPotential A0 d n) ≤ 1 := sorry
 
-theorem population_jump_evolution_challenge :
+public theorem population_jump_evolution_challenge :
     ∀ {J p0 : Rat} (n : Nat),
       popIter J p0 0 = p0
       ∧ popIter J p0 n
@@ -100,7 +100,7 @@ theorem population_jump_evolution_challenge :
       ∧ absR (popIter J p0 n - 1 / 2)
         = powR (absR (1 - 2 * J)) n * absR (p0 - 1 / 2) := sorry
 
-theorem width_gamma_evolution_challenge :
+public theorem width_gamma_evolution_challenge :
     ∀ {D s sigma0 d delta : Rat}
     (hD : 0 < D) (hs : 0 < s) (h0 : 0 < sigma0)
     (hd : 0 < d) (hdel : 0 < delta) (n : Nat),
@@ -120,7 +120,7 @@ theorem width_gamma_evolution_challenge :
         < jumpBound (adiabaticGamma D s
             (sigmaIter sigma0 d n) delta) := sorry
 
-theorem resonance_crossing_attainment_challenge :
+public theorem resonance_crossing_attainment_challenge :
     ∀ {D c s A0 d : Rat}
     (hD : 0 < D) (hs : 0 < s) (hd : 0 < d)
     (hstart : resonancePotential D c < A0),
@@ -139,7 +139,7 @@ theorem resonance_crossing_attainment_challenge :
             = resonancePotential D c
           → sinSqM D c s (rampPotential A0 d n) = 1) := sorry
 
-theorem driven_attainment_challenge :
+public theorem driven_attainment_challenge :
     ∀ {D c s k A0 p target delta : Rat}
     (hD : 0 < D) (hs : 0 < s) (hk : 0 < k)
     (hdel : 0 < delta) (hp : p ≠ 1 / 2),
@@ -161,7 +161,7 @@ theorem driven_attainment_challenge :
       ∧ (∀ J : Rat, popStep J p = target
           → J = (target - p) / (1 - 2 * p)) := sorry
 
-theorem survival_attainment_challenge :
+public theorem survival_attainment_challenge :
     ∀ {J p0 eps : Rat}
     (hJ0 : 0 < J) (hJ1 : J < 1 / 2) (heps : 0 < eps)
     (hp : p0 ≠ 1 / 2),
@@ -170,7 +170,7 @@ theorem survival_attainment_challenge :
       ∧ (∀ n : Nat, absR (popIter J p0 (n + 1) - 1 / 2)
           < absR (popIter J p0 n - 1 / 2)) := sorry
 
-theorem antineutrino_sign_obstruction_challenge :
+public theorem antineutrino_sign_obstruction_challenge :
     ∀ {D c s k rho A : Rat}
     (hD : 0 < D) (hc : 0 < c) (hs : 0 < s) (hk : 0 < k)
     (hrho : 0 < rho) (hA : 0 < A),
@@ -182,7 +182,7 @@ theorem antineutrino_sign_obstruction_challenge :
       ∧ sinSqM D c s (antiPotential A) < 1
       ∧ sinSqM D c s (resonancePotential D c) = 1 := sorry
 
-theorem resonance_side_obstruction_challenge :
+public theorem resonance_side_obstruction_challenge :
     ∀ {D c s A : Rat}
     (hD : 0 < D) (hs : 0 < s)
     (h : A ≠ resonancePotential D c),
@@ -201,7 +201,7 @@ theorem resonance_side_obstruction_challenge :
       ∧ (¬ ∃ f : Rat → Rat,
           ∀ x : Rat, f (sinSqM D c s x) = x) := sorry
 
-theorem density_identification_from_cos_challenge :
+public theorem density_identification_from_cos_challenge :
     ∀ {D c s A gap : Rat}
     (hD : 0 < D) (hs : 0 < s) (hgap : 0 < gap)
     (hgapSq : gap * gap = gapSq D c s A),
@@ -213,7 +213,7 @@ theorem density_identification_from_cos_challenge :
       ∧ cosM D c (2 * resonancePotential D c - A) gap
         = -cosM D c A gap := sorry
 
-theorem width_comparison_challenge :
+public theorem width_comparison_challenge :
     ∀ {D s sigma1 sigma2 delta1 delta2 : Rat}
     (hD : 0 < D) (hs : 0 < s) (h1 : 0 < sigma1)
     (hd1 : 0 < delta1) (hsigma : sigma1 < sigma2)
@@ -227,7 +227,7 @@ theorem width_comparison_challenge :
       ∧ jumpBound (adiabaticGamma D s sigma1 delta1)
         < jumpBound (adiabaticGamma D s sigma1 delta2) := sorry
 
-theorem falsification_kill_criteria_challenge :
+public theorem falsification_kill_criteria_challenge :
     ∀ {D c s A A0 d J p0
     sigma1 sigma2 delta : Rat}
     (hD : 0 < D) (hc : 0 < c) (hs : 0 < s) (hA : 0 < A)
@@ -251,7 +251,7 @@ theorem falsification_kill_criteria_challenge :
       ∧ (¬ ∃ f : Rat → Rat,
           ∀ x : Rat, f (sinSqM D c s x) = x) := sorry
 
-theorem capstone_neutrino_density_resonance_challenge :
+public theorem capstone_neutrino_density_resonance_challenge :
     ∀ {D c s k A0 d
     J p0 sigma delta eps : Rat}
     (hD : 0 < D) (hc : 0 < c) (hs : 0 < s) (hk : 0 < k)
