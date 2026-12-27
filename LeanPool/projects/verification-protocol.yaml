@@ -1,0 +1,177 @@
+slug: verification-protocol
+
+title: "Verification protocol for declared theory gates: critical thresholds, identifiability and anti-fitting, error propagation, reproducibility fence, multiple-testing and look-elsewhere bounds, and gate-ledger composition"
+
+summary: >-
+  Exact rational verification theory for the declared theory gates of
+  Joseph Bolle's verification paper (PASS means checked, OPEN means not
+  proven yet, FIT means numbers were chosen to hit a target, FAIL means
+  tested and did not hold), with no statistical model smuggled in. The
+  z-score is the exact critical pass/fail threshold and raising a
+  decision threshold trades counts above against counts at or below on
+  any finite score list. A product observation identifies neither
+  factor: any target is reachable by fitting either factor, and the
+  level set is exactly one rescaling orbit. Two affine observations
+  identify slope and intercept exactly when their inputs differ. Affine
+  interval images are exact, product error propagation includes the
+  cross term with a counterexample to dropping it, and exact agreement
+  between reproductions is consistent with both being wrong by an
+  arbitrary amount. Finite Markov and Chebyshev counting bounds ration
+  far entries against a squared-deviation budget. The union bound and
+  Bonferroni correction, with a necessity statement, control many
+  simultaneous gates; look-elsewhere inflation over m looks is exactly m
+  times nominal in the disjoint configuration (20 looks at 1/20 reach
+  1); alpha spending is sound when budgets sum to the level; Bayes-odds
+  crossing is an exact likelihood-ratio quotient. Gate ledgers compose
+  soundly: one open, fit, or failed entry blocks the whole and status
+  counts exhaust the ledger. Applied to the declared ledger: six passed
+  checks, seven open gates, one fit and four failures, whole-ledger pass
+  blocked, exact declared-number arithmetic including dispersion
+  relative discrepancy 8/520693 above the paper's rounded 0.0015
+  percent. Candidate framework only; no open gate is closed, no quantity
+  is derived, and no measured tie is claimed. The C19 lattice foundation
+  behind one declared check is Greg D. Partin's construction, credited
+  distinctly; Partin is not a coauthor.
+
+branch: mathematical physics
+
+entry_module: LeanPool.VerificationProtocol.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: VerificationProtocol original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean formalization by Joe Bolle with Kai (AI); Joe Bolle
+  directed the research, selected the model, and is responsible for the
+  submission. This Apache-2.0 Lean source is distinct from the CC BY
+  Zenodo verification record 10.5281/zenodo.24611128 by Joseph Bolle,
+  cited in formalization.yaml for the declared ledger, statuses, and
+  numbers. The C19 lattice foundation behind one declared check is Greg
+  D. Partin's work, credited distinctly there and in the module docs;
+  Partin is not a coauthor of this project.
+
+main_declarations:
+  - LeanPool.VerificationProtocol.critical_threshold
+  - LeanPool.VerificationProtocol.threshold_tradeoff
+  - LeanPool.VerificationProtocol.any_target_reachable_by_fitting
+  - LeanPool.VerificationProtocol.product_level_set_is_rescaling_orbit
+  - LeanPool.VerificationProtocol.two_observations_identify_affine
+  - LeanPool.VerificationProtocol.affine_interval_image_exact_pos
+  - LeanPool.VerificationProtocol.product_error_propagation
+  - LeanPool.VerificationProtocol.agreement_not_correctness
+  - LeanPool.VerificationProtocol.chebyshev_counting_bound
+  - LeanPool.VerificationProtocol.union_bound
+  - LeanPool.VerificationProtocol.look_elsewhere_inflation
+  - LeanPool.VerificationProtocol.alpha_spending_sound
+  - LeanPool.VerificationProtocol.bayes_threshold_crossing
+  - LeanPool.VerificationProtocol.gate_composition_soundness
+  - LeanPool.VerificationProtocol.declared_ledger_audit
+
+main_results:
+  - declaration: LeanPool.VerificationProtocol.critical_threshold
+    informal: >-
+      The z-score is the exact critical threshold: a gate passes at k
+      iff k is at least the z-score, fails below it, and passes with
+      equality at it, so threshold language has no slack.
+  - declaration: LeanPool.VerificationProtocol.threshold_tradeoff
+    informal: >-
+      On any finite score list, raising the decision threshold weakly
+      decreases the count above it and weakly increases the count at or
+      below it, and the two counts exhaust the list: no threshold
+      improves both error counts on the same list.
+  - declaration: LeanPool.VerificationProtocol.any_target_reachable_by_fitting
+    informal: >-
+      Anti-fitting fence: any target product is hit exactly by choosing
+      either factor after the fact, so matching a target by choice is
+      FIT, not derivation, and carries no evidence.
+  - declaration: LeanPool.VerificationProtocol.product_level_set_is_rescaling_orbit
+    informal: >-
+      The level set of a nonzero product observation is exactly one
+      rescaling orbit: any two parameter pairs with the same product
+      differ by a single rescaling, so one independent fixing of either
+      factor, and nothing weaker, breaks the degeneracy.
+  - declaration: LeanPool.VerificationProtocol.two_observations_identify_affine
+    informal: >-
+      Two affine observations identify slope and intercept, with
+      explicit inverse formulas, exactly when their inputs differ; at
+      equal inputs distinct slope-intercept pairs give identical
+      observations, so separating coupling from offset requires varying
+      the input.
+  - declaration: LeanPool.VerificationProtocol.affine_interval_image_exact_pos
+    informal: >-
+      The image of an interval under a positive-slope affine map is
+      exactly the endpoint interval: hard-box propagation with no
+      widening and no gaps.
+  - declaration: LeanPool.VerificationProtocol.product_error_propagation
+    informal: >-
+      Exact product error identity and bound with the cross term
+      included, plus a counterexample at zero base values showing the
+      cross-term-free bound is false.
+  - declaration: LeanPool.VerificationProtocol.agreement_not_correctness
+    informal: >-
+      Exact agreement between two reproductions is consistent with both
+      being wrong by an arbitrary amount: agreement without varying
+      inputs or method is not correctness.
+  - declaration: LeanPool.VerificationProtocol.chebyshev_counting_bound
+    informal: >-
+      Finite Chebyshev bound: the count of entries at distance at least
+      t from any center, times t squared, is at most the squared-
+      deviation budget, with no probability model assumed.
+  - declaration: LeanPool.VerificationProtocol.union_bound
+    informal: >-
+      Union bound in survival form: one minus the product of one-minus
+      per-gate error rates is at most the sum of the rates, so family-
+      wise error is controlled by the sum with no independence
+      assumption.
+  - declaration: LeanPool.VerificationProtocol.look_elsewhere_inflation
+    informal: >-
+      Look-elsewhere inflation is exact: m looks at nominal rate alpha
+      have family-wise bound m times alpha, the disjoint configuration
+      attains it, and 20 looks at 1/20 reach family-wise rate 1.
+  - declaration: LeanPool.VerificationProtocol.alpha_spending_sound
+    informal: >-
+      Alpha spending is sound exactly when budgets sum to the level:
+      spent plus remaining never exceeds the total, and no single look
+      spends more than the total budget.
+  - declaration: LeanPool.VerificationProtocol.bayes_threshold_crossing
+    informal: >-
+      Bayes-odds threshold crossing is exact: posterior odds reach a
+      decision threshold iff the likelihood ratio reaches the threshold
+      divided by the prior odds, quantifying the evidence a weak prior
+      demands.
+  - declaration: LeanPool.VerificationProtocol.gate_composition_soundness
+    informal: >-
+      Gate ledgers compose soundly: a concatenated ledger passes iff
+      both parts pass, any single open, fit, or failed entry blocks the
+      whole, and the four status counts exhaust every ledger.
+  - declaration: LeanPool.VerificationProtocol.declared_ledger_audit
+    informal: >-
+      Declared-ledger audit: six passed checks, seven open gates, one
+      fit, four failures, whole-ledger pass blocked, with exact
+      declared-number arithmetic including chi-squared ordering, density
+      relative discrepancy 3/95, dispersion relative discrepancy
+      8/520693, and the C19 count 1+6+12=19. No open gate is closed.
+
+tags:
+  - mathematical-physics
+  - verification
+  - identifiability
+  - multiple-testing
+
+msc:
+  - 62F03
+  - 62F10
