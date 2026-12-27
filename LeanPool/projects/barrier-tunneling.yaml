@@ -1,0 +1,155 @@
+slug: barrier-tunneling
+
+title: "Finite-barrier evanescent tunnelling: exponential suppression in thickness, exact thresholds, resonance exception, flux balance, and identifiability"
+
+summary: >-
+  Exact rational formalization of a declared finite-barrier model: a wave
+  meets n lattice sites, each multiplying amplitude by a declared evanescent
+  decay factor q with 0<q<1, so amplitude is a0*q^n and transmission is
+  (q^n)^2 = (q^2)^n. The site-by-site profile is proved in closed form by
+  induction; transmission strictly decreases in thickness, multiplies when
+  barriers stack, and squares when thickness doubles; heterogeneous barriers
+  respect product bounds lo^length <= prod <= hi^length by induction on the
+  site list; stored intensity is a geometric sum with exact closed form and
+  a thickness-independent bound 1/(1-q^2). For every target eps>0 a least
+  thickness beats it (Bernoulli plus Archimedean Rat, no logarithm), with
+  exact thresholds q=1/2 to 1/1000 from 5 sites, q=2/3 to 1/100 from 6, and
+  q=1/3 to 1/1000000 from 7, each an iff. In the declared detuning model
+  resonant transmission x/(x+d), x=(q^n)^2, exact resonance d=0 transmits 1
+  at every thickness while any d>0 restores suppression, and transmission
+  at least 1/2 iff d<=x, so the defeating detuning window shrinks
+  exponentially. Reflected plus transmitted flux equals incident flux in
+  both resonant and amplitude models, with absorption. Identifiability:
+  transmission (q^m) n = transmission q (m*n), so one value cannot separate
+  thickness from decay (1/4 through 1 site and 1/2 through 2 both give
+  1/16), but the successive-thickness ratio is exactly q^2 and recovers the
+  decay. Distinct from BounceInterface (sharp single interface, impedance
+  ratio, reflection law) and DefectBoundState (bound state at a defect):
+  here the object is finite-thickness evanescent suppression. q and detuning
+  are declared inputs, not derived; C19 foundation is Greg D. Partin's
+  construction, credited distinctly. Candidate model only.
+
+branch: mathematical physics
+
+entry_module: LeanPool.BarrierTunneling.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: BarrierTunneling original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean formalization by Joe Bolle with Kai (AI);
+  Joe Bolle directed the research, selected the model, and
+  is responsible for the submission. This Apache-2.0 Lean
+  source is distinct from the CC BY 4.0 Zenodo background
+  record 10.5281/zenodo.24525538 (main paper) by Joseph
+  Bolle, cited in formalization.yaml. The C19 lattice
+  foundation is Greg D. Partin's work, credited distinctly
+  there and in the module docs; Partin is not a coauthor
+  of this project.
+
+main_declarations:
+  - LeanPool.BarrierTunneling.profile_closed_form
+  - LeanPool.BarrierTunneling.transmission_pow_form
+  - LeanPool.BarrierTunneling.transmission_strict_anti
+  - LeanPool.BarrierTunneling.heterogeneous_product_bounds
+  - LeanPool.BarrierTunneling.geometric_stored_sum
+  - LeanPool.BarrierTunneling.exponential_suppression
+  - LeanPool.BarrierTunneling.thickness_minimal
+  - LeanPool.BarrierTunneling.exact_thresholds
+  - LeanPool.BarrierTunneling.resonance_exception
+  - LeanPool.BarrierTunneling.resonance_threshold
+  - LeanPool.BarrierTunneling.flux_balance_resonant
+  - LeanPool.BarrierTunneling.flux_balance_amplitudes
+  - LeanPool.BarrierTunneling.identifiability_tradeoff
+  - LeanPool.BarrierTunneling.identifiability_restored
+  - LeanPool.BarrierTunneling.falsification_criteria
+  - LeanPool.BarrierTunneling.capstone_barrier_tunneling
+
+main_results:
+  - declaration: LeanPool.BarrierTunneling.profile_closed_form
+    informal: >-
+      Site-by-site evanescent profile equals a0*q^n by induction, each site multiplies amplitude by exactly q, positive and strictly decreasing for 0<q<1.
+  - declaration: LeanPool.BarrierTunneling.transmission_pow_form
+    informal: >-
+      Transmission is (q^2)^n = q^(2*n), in (0,1] for 0<q<=1 and strictly below 1 for 0<q<1 with at least one site.
+  - declaration: LeanPool.BarrierTunneling.transmission_strict_anti
+    informal: >-
+      Transmission strictly decreases in thickness, each added site multiplies it by q^2, and stacking barriers multiplies transmissions.
+  - declaration: LeanPool.BarrierTunneling.heterogeneous_product_bounds
+    informal: >-
+      Heterogeneous barrier with every site factor in [lo,hi] has amplitude factor between lo^length and hi^length, by induction on the site list; homogeneous case recovers q^n.
+  - declaration: LeanPool.BarrierTunneling.geometric_stored_sum
+    informal: >-
+      Stored-intensity geometric sum has closed form (1-r^n)/(1-r), is at least 1 after one site, increases, and is bounded by 1/(1-r) independently of thickness.
+  - declaration: LeanPool.BarrierTunneling.exponential_suppression
+    informal: >-
+      If 0<q<=c<1 transmission is at most (c^2)^n, attained at q=c; doubling thickness squares transmission; q<=1/2 gives at most (1/4)^n.
+  - declaration: LeanPool.BarrierTunneling.thickness_minimal
+    informal: >-
+      For any target eps>0 a least thickness beats it: that thickness and all greater work, all smaller fail. Existence via Bernoulli and Archimedean Rat, no logarithm.
+  - declaration: LeanPool.BarrierTunneling.exact_thresholds
+    informal: >-
+      Exact thresholds: q=1/2 reaches 1/1000 exactly from 5 sites, q=2/3 reaches 1/100 exactly from 6, q=1/3 reaches 1/1000000 exactly from 7, each as an iff in n.
+  - declaration: LeanPool.BarrierTunneling.resonance_exception
+    informal: >-
+      Resonance exception: at detuning d=0 resonant transmission is 1 at every thickness and no thickness suppresses it; any d>0 restores suppression below any target eventually.
+  - declaration: LeanPool.BarrierTunneling.resonance_threshold
+    informal: >-
+      Exact resonance thresholds: transmission at least 1/2 iff d<=(q^n)^2, at most eps iff (1-eps)*(q^n)^2<=eps*d; defeating window shrinks exponentially in thickness.
+  - declaration: LeanPool.BarrierTunneling.flux_balance_resonant
+    informal: >-
+      Flux balance in declared resonant model: reflection plus transmission is exactly 1, fluxes sum to incident flux, each fraction in [0,1].
+  - declaration: LeanPool.BarrierTunneling.flux_balance_amplitudes
+    informal: >-
+      Flux balance in amplitude form: r^2+t^2=1 gives reflected plus transmitted flux equals incident; with absorption a the three fluxes balance; evanescent t=q^n forces reflected fraction 1-(q^2)^n.
+  - declaration: LeanPool.BarrierTunneling.identifiability_tradeoff
+    informal: >-
+      Identifiability tradeoff proved: transmission (q^m) n = transmission q (m*n); q=1/4 through 1 site and q=1/2 through 2 sites both transmit 1/16, so one value determines neither thickness nor decay.
+  - declaration: LeanPool.BarrierTunneling.identifiability_restored
+    informal: >-
+      Identifiability restored: successive-thickness ratio is exactly q^2 independent of thickness, equal ratios force equal positive decay, and equal transmission at fixed positive thickness forces equal decay.
+  - declaration: LeanPool.BarrierTunneling.falsification_criteria
+    informal: >-
+      Kill criteria: transmission must fall with thickness, ratios must be constant, transmission in (0,1], fluxes balance, exact resonance transmits 1, positive detuning eventually suppresses, heterogeneous product bounds hold.
+  - declaration: LeanPool.BarrierTunneling.capstone_barrier_tunneling
+    informal: >-
+      Capstone combining profile, exponential suppression, least thickness, exact threshold, resonance exception and recovery, flux balance, tradeoff, and ratio recovery. Candidate declared model only.
+
+# Overlap note: BounceInterface proves the sharp-interface
+# reflection law for one interface between two media, with
+# coherent stacks and lattice flux; DefectBoundState
+# concerns a state bound to a defect. This project proves
+# neither: no impedance ratio, no single-interface
+# reflection coefficient, no bound-state energy. Its
+# object is a finite-thickness barrier region of n sites,
+# evanescent geometric decay across it, exact thickness
+# thresholds, the resonance exception in a declared
+# detuning model, flux balance, and the
+# thickness-versus-decay identifiability tradeoff.
+# Credits: C19 foundation Greg D. Partin (c19-core,
+# Apache-2.0); background record Joseph Bolle, Zenodo
+# 10.5281/zenodo.24525538, CC BY 4.0, distinct from this
+# Apache-2.0 Lean source.
+tags:
+  - mathematical-physics
+  - lattice
+  - identifiability
+  - falsification
+
+msc:
+  - 81Q05
+  - 82B20
