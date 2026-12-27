@@ -1,52 +1,47 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
 public import LeanPool.AcousticRulerInterface.Basic
+public import Mathlib.Algebra.Field.GeomSum
+public import Mathlib.Logic.Function.Iterate
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
-/-! # Acoustic ruler interface: evolution and accumulation
+/-!
+# Signed relaxation and accumulation
 
-The interface width relaxes toward its target at a declared gain; deviation multiplies by exactly one minus gain each step, the apparent angle is exact every step, and accumulated angle is a closed form in step count and a geometric sum.
-
-Candidate model only. Claims only what Lean proves.
-No added numbers: every quantity is a declared
-input variable or falls out of the known ruler
-relation and the specified dynamics. No values
-are assigned and no data is invented. Greg D.
-Partin's C19 foundation is credited distinctly in
-the card and formalization; Partin is not a
-coauthor and no C19 result is used. Background:
-Joseph Bolle, Zenodo DOI 10.5281/zenodo.24525538,
-CC BY 4.0, distinct from this Apache-2.0 source.
-Exact `Rat` throughout; no root or floating point.
+The declared gain determines the exact deviation factor and accumulated angle.
+The algebraic recurrence and the stable-gain tolerance results allow signed
+widths. The physical trajectory criterion separately characterizes when the
+width stays nonnegative.
 -/
 
 namespace LeanPool.AcousticRulerInterface
 
 public section
 
-@[expose] def widthIter (target gain x : Rat) :
-    Nat → Rat
-  | 0 => x
-  | n + 1 => widthIter target gain x n
-      + gain * (target - widthIter target gain x n)
+/-- Iterate the declared affine relaxation step. -/
+@[expose] def widthIter (target gain x : Rat) (n : Nat) : Rat :=
+  (fun w => w + gain * (target - w))^[n] x
 
-/-- Geometric sum of the first `n` powers. -/
-@[expose] def geomSum (r : Rat) : Nat → Rat
-  | 0 => 0
-  | n + 1 => geomSum r n + powR r n
+/-- Geometric sum of the first n powers. -/
+@[expose] def geomSum (r : Rat) (n : Nat) : Rat :=
+  ∑ k ∈ Finset.range n, powR r k
+
 theorem widthIter_zero (target gain x : Rat) :
     widthIter target gain x 0 = x := rfl
 
-theorem widthIter_succ (target gain x : Rat)
-    (n : Nat) :
-    widthIter target gain x (n + 1)
-      = widthIter target gain x n
-        + gain * (target
-          - widthIter target gain x n) := rfl
+theorem widthIter_succ (target gain x : Rat) (n : Nat) :
+    widthIter target gain x (n + 1) =
+      widthIter target gain x n + gain * (target - widthIter target gain x n) :=
+  Function.iterate_succ_apply' _ _ _
 
 theorem relaxStep_deviation (target gain x : Rat) :
     (x + gain * (target - x)) - target
@@ -58,7 +53,7 @@ theorem widthIter_deviation (target gain x : Rat)
     widthIter target gain x n - target
       = powR (1 - gain) n * (x - target) := by
   induction n with
-  | zero => grind [widthIter, powR]
+  | zero => simp [widthIter, powR]
   | succ k ih =>
     rw [widthIter_succ, powR_succ]
     have hstep := relaxStep_deviation target gain
@@ -82,6 +77,33 @@ theorem widthIter_one (target gain x : Rat) :
     widthIter target gain x 1
       = x + gain * (target - x) := rfl
 
+/-- When gain is in [0, 2] and the target is nonnegative, the entire trajectory is
+nonnegative exactly when the initial width and first update are nonnegative. This
+condition also covers overshooting gains, for which signed stability alone allows
+negative widths. -/
+theorem widthIter_physical_iff {target gain x : Rat} (ht : 0 ≤ target)
+    (hg : 0 ≤ gain) (hg2 : gain ≤ 2) :
+    (∀ n : Nat, 0 ≤ widthIter target gain x n) ↔
+      0 ≤ x ∧ 0 ≤ x + gain * (target - x) := by
+  constructor
+  · intro h
+    exact ⟨h 0, widthIter_one target gain x ▸ h 1⟩
+  · rintro ⟨hx, hfirst⟩
+    have hfactor : 0 ≤ (1 - gain) ^ 2 := _root_.sq_nonneg _
+    have hcomplement : 0 ≤ 1 - (1 - gain) ^ 2 := by
+      have h := mul_nonneg hg (sub_nonneg.mpr hg2)
+      nlinarith only [h]
+    have hpair (n : Nat) :
+        0 ≤ widthIter target gain x n ∧ 0 ≤ widthIter target gain x (n + 1) := by
+      induction n with
+      | zero => exact ⟨hx, (widthIter_one target gain x).symm ▸ hfirst⟩
+      | succ n ih =>
+        refine ⟨ih.2, ?_⟩
+        rw [widthIter_succ, widthIter_succ]
+        have h := add_nonneg (mul_nonneg hfactor ih.1) (mul_nonneg hcomplement ht)
+        nlinarith only [h]
+    exact fun n => (hpair n).1
+
 theorem relaxStep_fixed {target gain x : Rat} :
     x + gain * (target - x) = x
       ↔ gain = 0 ∨ x = target := by
@@ -102,10 +124,7 @@ theorem widthIter_target_fixed (target gain : Rat)
   have h := widthIter_closed target gain target n
   grind
 
-theorem powR_one (n : Nat) : powR 1 n = 1 := by
-  induction n with
-  | zero => rfl
-  | succ k ih => rw [powR_succ, ih]; grind
+theorem powR_one (n : Nat) : powR 1 n = 1 := one_pow n
 
 theorem widthIter_gain_zero (target x : Rat)
     (n : Nat) :
@@ -119,41 +138,27 @@ theorem widthIter_gain_one (target x : Rat) :
   rw [widthIter_one]
   grind
 
-theorem geomSum_zero (r : Rat) : geomSum r 0 = 0 := rfl
+theorem geomSum_zero (r : Rat) : geomSum r 0 = 0 := by simp [geomSum]
 
 theorem geomSum_succ (r : Rat) (n : Nat) :
-    geomSum r (n + 1) = geomSum r n + powR r n := rfl
+    geomSum r (n + 1) = geomSum r n + powR r n := Finset.sum_range_succ _ _
 
-theorem geomSum_closed {r : Rat} (hr : r ≠ 1)
-    (n : Nat) :
+theorem geomSum_closed {r : Rat} (hr : r ≠ 1) (n : Nat) :
     geomSum r n = (1 - powR r n) / (1 - r) := by
-  induction n with
-  | zero => grind [geomSum, powR]
-  | succ k ih =>
-    rw [geomSum_succ, ih, powR_succ]
-    have hne : (1 : Rat) - r ≠ 0 := by grind
-    grind
+  unfold geomSum
+  rw [geom_sum_eq hr]
+  rw [show 1 - powR r n = -(powR r n - 1) by ring,
+    show 1 - r = -(r - 1) by ring, neg_div_neg_eq]
 
-theorem geomSum_nonneg {r : Rat} (hr : 0 ≤ r)
-    (n : Nat) : 0 ≤ geomSum r n := by
-  induction n with
-  | zero => grind [geomSum]
-  | succ k ih =>
-    rw [geomSum_succ]
-    have := powR_nonneg hr k
-    grind
+theorem geomSum_nonneg {r : Rat} (hr : 0 ≤ r) (n : Nat) : 0 ≤ geomSum r n :=
+  Finset.sum_nonneg fun k _ => powR_nonneg hr k
 
 theorem geomSum_succ_head (r : Rat) (n : Nat) :
     geomSum r (n + 1) = 1 + r * geomSum r n := by
-  induction n with
-  | zero => grind [geomSum, powR]
-  | succ k ih =>
-    have hstep : geomSum r (k + 1 + 1)
-        = geomSum r (k + 1) + powR r (k + 1) :=
-      geomSum_succ r (k + 1)
-    rw [hstep, ih, powR_succ]
-    have h2 := geomSum_succ r k
-    grind
+  unfold geomSum
+  rw [Finset.sum_range_succ', powR_zero, Finset.mul_sum, add_comm 1]
+  congr 1
+  exact Finset.sum_congr rfl fun k _ => powR_succ r k
 
 theorem geomSum_pos {r : Rat} (hr : 0 ≤ r)
     {n : Nat} (hn : 0 < n) : 0 < geomSum r n := by
@@ -166,44 +171,22 @@ theorem geomSum_pos {r : Rat} (hr : 0 ≤ r)
     grind
 
 theorem geomSum_one (n : Nat) :
-    geomSum 1 n = n := by
-  induction n with
-  | zero => grind [geomSum]
-  | succ k ih =>
-    rw [geomSum_succ, ih, powR_one]
-    have hcast : (((k + 1 : Nat)) : Rat)
-        = (k : Rat) + 1 := by simp
-    rw [hcast]
+    geomSum 1 n = n := by simp [geomSum, powR]
 
 theorem geomSum_zero_base (n : Nat) :
-    geomSum 0 (n + 1) = 1 := by
-  induction n with
-  | zero => grind [geomSum, powR]
-  | succ k ih =>
-    rw [geomSum_succ, ih]
-    have hpow : powR 0 (k + 1) = 0 := by
-      rw [powR_succ]
-      grind
-    rw [hpow]
-    grind
+    geomSum 0 (n + 1) = 1 := by rw [geomSum_succ_head, zero_mul, add_zero]
 
-
-/-- Accumulated apparent angle: each step adds the
-apparent angle at the current width. -/
-@[expose] def angleAccum (r d sStar gain s0 : Rat) :
-    Nat → Rat
-  | 0 => 0
-  | n + 1 => angleAccum r d sStar gain s0 n
-      + angle r (widthIter sStar gain s0 n) d
+/-- Accumulated apparent angle through the first n steps. -/
+@[expose] def angleAccum (r d sStar gain s0 : Rat) (n : Nat) : Rat :=
+  ∑ k ∈ Finset.range n, angle r (widthIter sStar gain s0 k) d
 
 theorem angleAccum_zero (r d sStar gain s0 : Rat) :
-    angleAccum r d sStar gain s0 0 = 0 := rfl
+    angleAccum r d sStar gain s0 0 = 0 := by simp [angleAccum]
 
-theorem angleAccum_succ (r d sStar gain s0 : Rat)
-    (n : Nat) :
-    angleAccum r d sStar gain s0 (n + 1)
-      = angleAccum r d sStar gain s0 n
-        + angle r (widthIter sStar gain s0 n) d := rfl
+theorem angleAccum_succ (r d sStar gain s0 : Rat) (n : Nat) :
+    angleAccum r d sStar gain s0 (n + 1) =
+      angleAccum r d sStar gain s0 n + angle r (widthIter sStar gain s0 n) d :=
+  Finset.sum_range_succ _ _
 
 theorem angleIter_exact (r d sStar gain s0 : Rat)
     (n : Nat) :
@@ -223,7 +206,7 @@ theorem angleAccum_closed (r d sStar gain s0 : Rat)
         + ((s0 - sStar) / d)
           * geomSum (1 - gain) n := by
   induction n with
-  | zero => grind [angleAccum, geomSum]
+  | zero => simp [angleAccum_zero, geomSum_zero]
   | succ k ih =>
     rw [angleAccum_succ, ih, angleIter_exact,
       geomSum_succ]
@@ -239,7 +222,7 @@ theorem angleAccum_gain_zero (r d sStar s0 : Rat)
     angleAccum r d sStar 0 s0 n
       = (n : Rat) * angle r s0 d := by
   induction n with
-  | zero => grind [angleAccum]
+  | zero => simp [angleAccum_zero]
   | succ k ih =>
     rw [angleAccum_succ, ih, widthIter_gain_zero]
     have hcast : (((k + 1 : Nat)) : Rat)
@@ -260,7 +243,7 @@ theorem angleAccum_gain_one (r d sStar s0 : Rat)
     have hw : widthIter sStar 1 s0 (k + 1) = sStar := by
       have hdev := widthIter_deviation sStar 1 s0 (k + 1)
       have hpow : powR (1 - (1 : Rat)) (k + 1) = 0 := by
-        grind [powR]
+        grind
       grind
     rw [hw]
     have hcast : (((k + 1 : Nat)) : Rat)
@@ -277,17 +260,25 @@ theorem angleAccum_step_pos {r d sStar gain s0 : Rat}
   have hpos := angle_pos hr hstep hd
   grind
 
-/-- Main: width relaxation closed form with exact deviation factor; apparent angle exact every step; target fixed. -/
+/-- Main: width relaxation closed form with exact deviation factor; apparent angle exact every
+step; target fixed. -/
 theorem evolution_closed_form {sStar gain s0 r d : Rat} (_hd : 0 < d) :
-    ∀ n : Nat, widthIter sStar gain s0 n - sStar = powR (1 - gain) n * (s0 - sStar) ∧ angle r (widthIter sStar gain s0 n) d = (r + sStar) / d + powR (1 - gain) n * (s0 - sStar) / d ∧ widthIter sStar gain sStar n = sStar := by
+    ∀ n : Nat, widthIter sStar gain s0 n - sStar = powR (1 - gain) n * (s0 - sStar) ∧ angle r
+      (widthIter sStar gain s0 n) d = (r + sStar) / d + powR (1 - gain) n * (s0 - sStar) / d ∧
+      widthIter sStar gain sStar n = sStar := by
   intro n
   exact ⟨widthIter_deviation sStar gain s0 n,
     angleIter_exact r d sStar gain s0 n,
     widthIter_target_fixed sStar gain n⟩
-/-- Main: accumulated angle is step count times target angle plus starting deviation over distance times geometric sum. -/
-theorem angle_accumulation {r d sStar gain s0 : Rat}  :
-    ∀ n : Nat, angleAccum r d sStar gain s0 n = (n : Rat) * ((r + sStar) / d) + ((s0 - sStar) / d) * geomSum (1 - gain) n ∧ angleAccum r d sStar 0 s0 n = (n : Rat) * angle r s0 d := by
+/-- Main: accumulated angle is step count times target angle plus starting deviation over distance
+times geometric sum. -/
+theorem angle_accumulation {r d sStar gain s0 : Rat} :
+    ∀ n : Nat, angleAccum r d sStar gain s0 n = (n : Rat) * ((r + sStar) / d) + ((s0 - sStar) / d)
+      * geomSum (1 - gain) n ∧ angleAccum r d sStar 0 s0 n = (n : Rat) * angle r s0 d := by
   intro n
   exact ⟨angleAccum_closed r d sStar gain s0 n,
     angleAccum_gain_zero r d sStar s0 n⟩
 
+end
+
+end LeanPool.AcousticRulerInterface

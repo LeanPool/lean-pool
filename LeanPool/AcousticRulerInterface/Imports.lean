@@ -9,6 +9,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.AcousticRulerInterface
 public import LeanPool.AcousticRulerInterface.Attainment
 public import LeanPool.AcousticRulerInterface.Basic
+public import LeanPool.AcousticRulerInterface.Calibration
 public import LeanPool.AcousticRulerInterface.Evolution
 public import LeanPool.AcousticRulerInterface.Falsification
 public import LeanPool.AcousticRulerInterface.Interval

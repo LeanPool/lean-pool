@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -13,7 +14,9 @@ public import LeanPool.AcousticRulerInterface.Regimes
 
 /-! # Acoustic ruler interface: obstructions and kill criteria
 
-Ratios alone cannot return the width and a single angle cannot split ruler from width, both proved as no-function obstructions. Kill criteria are exact impossibilities; mismatch kills the candidate with no refit.
+Ratios alone cannot return the width and a single angle cannot split ruler from width, both proved
+as no-function obstructions. Kill criteria are exact impossibilities; mismatch kills the candidate
+with no refit.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: every quantity is a declared
@@ -31,7 +34,6 @@ Exact `Rat` throughout; no root or floating point.
 namespace LeanPool.AcousticRulerInterface
 
 public section
-
 
 theorem ratio_no_width : ¬ ∃ f : Rat → Rat,
     ∀ r sigma d1 d2 : Rat, 0 < r → 0 ≤ sigma →
@@ -100,22 +102,35 @@ theorem kill_excess_off {r sigma d : Rat}
   have := angle_gt_sharp (r := r) hs hd
   grind
 
-/-- Main: no function of the two-distance ratio returns sigma; no function of a single angle returns sigma. -/
-theorem ratio_obstruction  :
-    (¬ ∃ f : Rat → Rat, ∀ r sigma d1 d2 : Rat, 0 < r → 0 ≤ sigma → 0 < d1 → 0 < d2 → f (angle r sigma d1 / angle r sigma d2) = sigma) ∧ (¬ ∃ f : Rat → Rat, ∀ r sigma d : Rat, 0 < r → 0 ≤ sigma → 0 < d → f (angle r sigma d) = sigma) := by
+/-- Main: no function of the two-distance ratio returns sigma; no function of a single angle
+returns sigma. -/
+theorem ratio_obstruction :
+    (¬ ∃ f : Rat → Rat, ∀ r sigma d1 d2 : Rat, 0 < r → 0 ≤ sigma → 0 < d1 → 0 < d2 → f (angle r
+      sigma d1 / angle r sigma d2) = sigma) ∧ (¬ ∃ f : Rat → Rat, ∀ r sigma d : Rat, 0 < r → 0 ≤
+      sigma → 0 < d → f (angle r sigma d) = sigma) := by
   exact ⟨ratio_no_width, single_angle_no_split⟩
-/-- Main: kill criteria exact: wider smaller, farther larger, reversed bias, no excess, closure off one impossible. -/
-theorem falsification_kill_criteria {r sigma s1 s2 d d1 d2 d3 : Rat} (hr : 0 < r) (hs : 0 < sigma) (hd : 0 < d) (h1 : 0 < d1) (h2 : 0 < d2) (h3 : 0 < d3) (hwidth : s1 < s2) (hdist : d1 < d2) :
-    ¬ angle r s2 d ≤ angle r s1 d ∧ ¬ angle r sigma d1 ≤ angle r sigma d2 ∧ ¬ d ≤ inferredDist r sigma d ∧ ¬ angle r sigma d ≤ sharpAngle r d ∧ (angle r sigma d1 / angle r sigma d2) * (angle r sigma d2 / angle r sigma d3) * (angle r sigma d3 / angle r sigma d1) = 1 := by
+/-- Main: kill criteria exact: wider smaller, farther larger, reversed bias, no excess, closure off
+one impossible. -/
+theorem falsification_kill_criteria {r sigma s1 s2 d d1 d2 d3 : Rat} (hr : 0 < r) (hs : 0 < sigma)
+    (hd : 0 < d) (h1 : 0 < d1) (h2 : 0 < d2) (h3 : 0 < d3) (hwidth : s1 < s2) (hdist : d1 < d2) :
+    ¬ angle r s2 d ≤ angle r s1 d ∧ ¬ angle r sigma d1 ≤ angle r sigma d2 ∧ ¬ d ≤ inferredDist r
+      sigma d ∧ ¬ angle r sigma d ≤ sharpAngle r d ∧ (angle r sigma d1 / angle r sigma d2) * (angle
+      r sigma d2 / angle r sigma d3) * (angle r sigma d3 / angle r sigma d1) = 1 := by
   exact ⟨kill_wider_smaller hd hwidth,
     kill_farther_larger hr (by grind) h1 hdist,
     kill_bias_reversed hr hs hd,
     kill_excess_off hd hs,
     angle_closure hr (by grind) h1 h2 h3⟩
 /-- Main: capstone: excess, identification, distance bias. Candidate only. -/
-theorem capstone_acoustic_ruler_interface {r sigma d : Rat} (hr : 0 < r) (hs : 0 < sigma) (hd : 0 < d) :
-    sharpAngle r d < angle r sigma d ∧ angle r sigma d - sharpAngle r d = sigma / d ∧ recoveredWidth r d (angle r sigma d) = sigma ∧ inferredDist r sigma d < d ∧ biasFrac r sigma < 1 := by
+theorem capstone_acoustic_ruler_interface {r sigma d : Rat} (hr : 0 < r) (hs : 0 < sigma) (hd : 0 <
+    d) :
+    sharpAngle r d < angle r sigma d ∧ angle r sigma d - sharpAngle r d = sigma / d ∧
+      recoveredWidth r d (angle r sigma d) = sigma ∧ inferredDist r sigma d < d ∧ biasFrac r sigma
+      < 1 := by
   exact ⟨angle_gt_sharp hs hd, angle_excess hd,
     recoveredWidth_angle hd, inferredDist_lt hr hs hd,
     bias_lt_one hr (by grind)⟩
 
+end
+
+end LeanPool.AcousticRulerInterface

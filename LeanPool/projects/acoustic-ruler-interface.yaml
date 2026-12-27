@@ -1,34 +1,20 @@
 slug: acoustic-ruler-interface
 
-title: "Acoustic ruler interface: width shifts the standard ruler, interval bounds sharp, absolute readout identifies sigma"
+title: "Acoustic ruler interface: physical angle bands and timed calibration"
 
 summary: >-
-  Exact rational formalization of a candidate interface
-  width added to the baryon acoustic standard ruler.
-  No added numbers: ruler, width, distances, interval
-  bounds, gains, targets, and tolerance are declared
-  inputs; the only known relation used is apparent
-  angle equals ruler over distance, with the measured
-  acoustic peak record cited qualitatively only and no
-  measured value used. Apparent angle exceeds sharp by
-  sigma over distance, fractional excess sigma over
-  ruler, farther reads smaller and wider larger,
-  two-distance ratios cancel the width while products
-  keep it, three distances close exactly, interval
-  readouts force sharp width bounds with endpoints
-  attained and disjoint two-distance intervals falsify
-  with errors included, an absolute readout identifies
-  sigma while ratios and single angles cannot, and
-  ignoring width underestimates distance by exactly
-  sigma over ruler plus sigma. Width relaxation and
-  accumulated angle have exact closed forms, attain
-  every tolerance at stable gains, and arrive exactly
-  only from target or unit gain. Driven attainment,
-  scaling regimes, obstructions, and exact kill
-  criteria are proved. C19 foundation is Greg D.
-  Partin's construction, credited distinctly, not a
-  coauthor, no C19 result used. Candidate model only;
-  physical realization remains open.
+  The rational candidate model uses the sum of ruler length and nonnegative width as its
+  effective ruler. At a known distance an absolute angle gives this sum. Recovering width or
+  ruler length also requires the other, and recovering distance uses the known effective
+  ruler. At fixed ruler length, two angle bands yield an exact common-width interval and an
+  exact prediction interval at a third positive distance. Both endpoints are attainable when
+  the intersection is nonempty. The endpoint comparisons show when the second band strictly
+  tightens the prediction. With calibrated target width, gain and distances, two timed
+  readings separate the ruler and initial width and test physical feasibility. For a
+  nonnegative target and gain in [0, 2], the first two widths decide nonnegativity of the full
+  trajectory. The signed convergence theorem applies at gains in (0, 2). The acoustic peak
+  observation is background for using a standard ruler. The width law and its relaxation are
+  model inputs.
 
 branch: mathematical physics
 
@@ -43,28 +29,23 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/8d9171872083eb8d387c30809d501688cc1f3f8d/LeanPool/AcousticRulerInterface
   github_repo: malahydeal/lean-pool
   branch: malahydeal/acoustic-ruler-interface
+  commit: 8d9171872083eb8d387c30809d501688cc1f3f8d
   license: Apache-2.0
+
+license: Apache-2.0
 
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joe Bolle directed the research, designed and
-  selected the model, and reviewed the result; Kai (AI) wrote most
-  of the Lean proofs and carried out the formalization and pool
-  port. Joe Bolle is responsible for the submission, on branch
-  malahydeal/acoustic-ruler-interface of malahydeal/lean-pool.
-  Licenses distinct: this Lean source Apache-2.0; background main
-  paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19
-  foundation Greg D. Partin MIT, credited distinctly, not a
-  coauthor, no C19 result used; acoustic peak record cited
-  qualitatively only, no measured value used. No added numbers:
-  declared inputs only, all else falls out of the known ruler
-  relation and the specified dynamics.
+  Joe Bolle directed the research, designed and reviewed the model, and is responsible for the
+  submission. Kai wrote most of the original Lean proofs and prepared the Lean Pool port. The
+  physical angle bands, timed calibration, and trajectory feasibility are Lean Pool
+  follow-ups.
 
 main_declarations:
   - LeanPool.AcousticRulerInterface.ruler_shift
@@ -86,6 +67,14 @@ main_declarations:
   - LeanPool.AcousticRulerInterface.ratio_obstruction
   - LeanPool.AcousticRulerInterface.falsification_kill_criteria
   - LeanPool.AcousticRulerInterface.capstone_acoustic_ruler_interface
+  - LeanPool.AcousticRulerInterface.physical_joint_width_iff
+  - LeanPool.AcousticRulerInterface.physical_two_distance_feasible_iff
+  - LeanPool.AcousticRulerInterface.physical_two_distance_endpoints
+  - LeanPool.AcousticRulerInterface.physical_third_prediction_iff
+  - LeanPool.AcousticRulerInterface.physical_third_prediction_tightening
+  - LeanPool.AcousticRulerInterface.widthIter_physical_iff
+  - LeanPool.AcousticRulerInterface.timed_ruler_width_recovery
+  - LeanPool.AcousticRulerInterface.timed_ruler_width_feasible_iff
 
 main_results:
   - declaration: LeanPool.AcousticRulerInterface.ruler_shift
@@ -93,7 +82,9 @@ main_results:
       width shifts the ruler; apparent angle exceeds sharp by sigma over distance, fractional excess sigma over ruler.
   - declaration: LeanPool.AcousticRulerInterface.angle_ordering
     informal: >-
-      ordering exact: farther smaller, wider larger, larger ruler larger; equal angles force equal width or distance.
+      At fixed ruler and width, increasing positive distance lowers the angle. At fixed
+      distance, raising ruler length or width raises the angle when the other input is held
+      fixed. Under those calibrations, equal angles identify the varied width or distance.
   - declaration: LeanPool.AcousticRulerInterface.two_distance_ratio
     informal: >-
       two-distance angle ratio is the inverse distance ratio; width cancels in the ratio but not the product.
@@ -102,49 +93,100 @@ main_results:
       three-distance angle ratios close to one around any loop.
   - declaration: LeanPool.AcousticRulerInterface.width_identification
     informal: >-
-      an absolute angle readout identifies width, distance, and ruler exactly and uniquely.
+      Width recovery fixes ruler length and positive distance. Ruler recovery fixes width and
+      positive distance. Distance recovery uses the fixed positive effective ruler. The width
+      inverse is unique when ruler and distance are fixed.
   - declaration: LeanPool.AcousticRulerInterface.distance_bias
     informal: >-
       ignoring width underestimates distance by exactly the bias fraction sigma over ruler plus sigma.
   - declaration: LeanPool.AcousticRulerInterface.interval_bounds_sharp
     informal: >-
-      interval angle readout forces width into explicit sharp bounds, endpoints attained, span exact.
+      At one positive distance a signed width lies between the inverse band endpoints. Both
+      signed endpoints are attained and the width span is explicit.
   - declaration: LeanPool.AcousticRulerInterface.interval_two_distance_feasibility
     informal: >-
-      two interval readouts admit a common width iff the width intervals overlap; disjointness falsifies with errors included.
+      For two ordered angle bands at positive distances, some signed width fits both exactly
+      when the inverse width bands overlap.
   - declaration: LeanPool.AcousticRulerInterface.interval_third_distance_prediction
     informal: >-
-      third-distance angle is predicted inside the scaled interval, span scaled by distance ratio exactly.
+      A single band scales its endpoints and span from its positive observation distance to a
+      third positive distance.
   - declaration: LeanPool.AcousticRulerInterface.evolution_closed_form
     informal: >-
-      width relaxation closed form with exact deviation factor; apparent angle exact every step; target fixed.
+      The signed width recurrence has an exact deviation factor and closed-form angle at each
+      step. Starting at the target is a fixed trajectory.
   - declaration: LeanPool.AcousticRulerInterface.angle_accumulation
     informal: >-
       accumulated angle is step count times target angle plus starting deviation over distance times geometric sum.
   - declaration: LeanPool.AcousticRulerInterface.tolerance_attainment
     informal: >-
-      stable gains attain every tolerance for width and apparent angle at one common step and stay within tolerance later.
+      For gain in (0, 2), the signed width and angle deviations enter every positive tolerance
+      at one common step and remain within that tolerance thereafter.
   - declaration: LeanPool.AcousticRulerInterface.finite_arrival_obstruction
     informal: >-
-      exact arrival after positive steps iff unit gain or target start; unit gain arrives in one step.
+      For the signed recurrence, exact arrival after a positive number of steps occurs exactly
+      at unit gain or from a target start.
   - declaration: LeanPool.AcousticRulerInterface.driven_attainment
     informal: >-
-      driven width, gain, and starting width attain angle, one-step, and accumulation targets uniquely.
+      With calibrated ruler and distance the angle determines the driven width. Fixed distinct
+      start and target give a unique gain for a prescribed first update. Fixed ruler,
+      distance, target width and gain give a unique starting width for a prescribed
+      accumulation when the geometric sum is nonzero.
   - declaration: LeanPool.AcousticRulerInterface.gain_regimes
     informal: >-
-      exact gain regimes: freeze, unit arrival, negation at two, shrink inside the stable band, growth outside.
+      For signed widths, gain zero freezes, gain one arrives at the target and gain two
+      negates the deviation. A nonzero deviation contracts at gains in (0, 1) and grows at
+      gains outside [0, 2].
   - declaration: LeanPool.AcousticRulerInterface.width_scaling_regimes
     informal: >-
       joint scaling invariance, width-ruler trade, half bias at width equal ruler, bias saturation below one, doubled angle.
   - declaration: LeanPool.AcousticRulerInterface.ratio_obstruction
     informal: >-
-      no function of the two-distance ratio returns sigma; no function of a single angle returns sigma.
+      No function recovers the width from the two-distance angle ratio or from a single angle
+      across all varying model inputs. At known distance a single angle gives only the
+      effective ruler.
   - declaration: LeanPool.AcousticRulerInterface.falsification_kill_criteria
     informal: >-
       kill criteria exact: wider smaller, farther larger, reversed bias, no excess, closure off one impossible.
   - declaration: LeanPool.AcousticRulerInterface.capstone_acoustic_ruler_interface
     informal: >-
       capstone: excess, identification, distance bias. Candidate only.
+  - declaration: LeanPool.AcousticRulerInterface.physical_joint_width_iff
+    informal: >-
+      A nonnegative width fits both angle bands exactly when it lies in the intersection of
+      their inverse width intervals with the nonnegative half-line.
+  - declaration: LeanPool.AcousticRulerInterface.physical_two_distance_feasible_iff
+    informal: >-
+      At two positive distances, a shared nonnegative width exists exactly when the clipped
+      lower endpoint does not exceed the joint upper endpoint.
+  - declaration: LeanPool.AcousticRulerInterface.physical_two_distance_endpoints
+    informal: >-
+      If the joint physical interval is nonempty, each width endpoint fits both angle bands.
+  - declaration: LeanPool.AcousticRulerInterface.physical_third_prediction_iff
+    informal: >-
+      The angles predicted at a third positive distance are exactly the closed interval
+      obtained from the two joint physical width endpoints. Every rational value in this
+      interval is attained.
+  - declaration: LeanPool.AcousticRulerInterface.physical_third_prediction_tightening
+    informal: >-
+      The second band raises the lower predicted angle exactly when its inverse lower width
+      bound exceeds the first clipped lower bound. Its inverse upper bound lowers the upper
+      angle exactly when it is smaller than the first upper width bound. For compatible bands,
+      either strict change shrinks the prediction span.
+  - declaration: LeanPool.AcousticRulerInterface.widthIter_physical_iff
+    informal: >-
+      With a nonnegative target and gain in [0, 2], the whole width trajectory is nonnegative
+      exactly when its initial width and first update are nonnegative.
+  - declaration: LeanPool.AcousticRulerInterface.timed_ruler_width_recovery
+    informal: >-
+      Known distances, target and nonzero gain make the two initial angle readings identify
+      the ruler and initial width by explicit formulas.
+  - declaration: LeanPool.AcousticRulerInterface.timed_ruler_width_feasible_iff
+    informal: >-
+      With calibrated positive distances, nonnegative target and gain in (0, 2], two timed
+      angles fit a unique positive ruler and a wholly nonnegative trajectory exactly when the
+      recovered ruler is positive and the initial and next recovered widths are both
+      nonnegative.
 
 tags:
   - mathematical-physics

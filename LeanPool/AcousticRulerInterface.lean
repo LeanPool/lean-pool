@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -7,39 +8,53 @@ module
 
 public import LeanPool.AcousticRulerInterface.Attainment
 public import LeanPool.AcousticRulerInterface.Basic
+public import LeanPool.AcousticRulerInterface.Calibration
 public import LeanPool.AcousticRulerInterface.Evolution
 public import LeanPool.AcousticRulerInterface.Falsification
 public import LeanPool.AcousticRulerInterface.Interval
 public import LeanPool.AcousticRulerInterface.Regimes
 
 /-!
-# AcousticRulerInterface
+# Acoustic ruler interface: physical angle bands and timed calibration
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known standard
-ruler relation and the specified dynamics.
+Source: url:https://github.com/malahydeal/lean-pool/tree/8d9171872083eb8d387c30809d501688cc1f3f8d/LeanPool/AcousticRulerInterface
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.AcousticRulerInterface.ruler_shift`,
+  `LeanPool.AcousticRulerInterface.angle_ordering`,
+  `LeanPool.AcousticRulerInterface.two_distance_ratio`,
+  `LeanPool.AcousticRulerInterface.three_distance_closure`,
+  `LeanPool.AcousticRulerInterface.width_identification`,
+  `LeanPool.AcousticRulerInterface.distance_bias`,
+  `LeanPool.AcousticRulerInterface.interval_bounds_sharp`,
+  `LeanPool.AcousticRulerInterface.interval_two_distance_feasibility`,
+  `LeanPool.AcousticRulerInterface.interval_third_distance_prediction`,
+  `LeanPool.AcousticRulerInterface.evolution_closed_form`,
+  `LeanPool.AcousticRulerInterface.angle_accumulation`,
+  `LeanPool.AcousticRulerInterface.tolerance_attainment`,
+  `LeanPool.AcousticRulerInterface.finite_arrival_obstruction`,
+  `LeanPool.AcousticRulerInterface.driven_attainment`,
+  `LeanPool.AcousticRulerInterface.gain_regimes`,
+  `LeanPool.AcousticRulerInterface.width_scaling_regimes`,
+  `LeanPool.AcousticRulerInterface.ratio_obstruction`,
+  `LeanPool.AcousticRulerInterface.falsification_kill_criteria`,
+  `LeanPool.AcousticRulerInterface.capstone_acoustic_ruler_interface`,
+  `LeanPool.AcousticRulerInterface.physical_joint_width_iff`,
+  `LeanPool.AcousticRulerInterface.physical_two_distance_feasible_iff`,
+  `LeanPool.AcousticRulerInterface.physical_two_distance_endpoints`,
+  `LeanPool.AcousticRulerInterface.physical_third_prediction_iff`,
+  `LeanPool.AcousticRulerInterface.physical_third_prediction_tightening`,
+  `LeanPool.AcousticRulerInterface.widthIter_physical_iff`,
+  `LeanPool.AcousticRulerInterface.timed_ruler_width_recovery`,
+  `LeanPool.AcousticRulerInterface.timed_ruler_width_feasible_iff`
+Tags: mathematical-physics, interface, falsification
+MSC: 83F05, 85A40
+-/
 
-Known relation: the baryon acoustic peak is a
-standard ruler; apparent angle is ruler over
-distance, measured record cited qualitatively only
-with no measured value used. Candidate: density is
-the sector, sigma is the interface width, and the
-ruler a survey reads is the sharp ruler plus sigma,
-so the apparent angle exceeds sharp by sigma over
-distance, two-distance ratios cancel the width
-while products keep it, interval readouts force
-sharp width bounds and disjoint intervals falsify,
-an absolute readout identifies sigma while ratios
-cannot, ignoring width underestimates distance by
-exactly sigma over ruler plus sigma, width
-relaxation and accumulated angle have exact closed
-forms and attain every tolerance at stable gains,
-and exact kill criteria are proved. Background:
-Joseph Bolle, Zenodo DOI 10.5281/zenodo.24525538,
-CC BY 4.0, distinct from this Apache-2.0 source.
-C19 foundation is Greg D. Partin's construction,
-credited distinctly; not a coauthor, no C19 result
-used. Physical realization remains open.
+/-!
+Angle bands at two distances give a clipped width interval and exact predictions
+at a third distance. Timed readings can separate the ruler and initial width when
+the relaxation target and gain are known. Eisenstein et al. report the observed
+acoustic peak as a standard ruler. The candidate width law is a declared model input.
+[Eisenstein et al. (2005)](https://doi.org/10.1086/466512)
 -/

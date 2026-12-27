@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -10,7 +11,9 @@ public import LeanPool.AcousticRulerInterface.Evolution
 
 /-! # Acoustic ruler interface: attainment
 
-Stable gains attain every declared tolerance for width and apparent angle at a common step; exact finite arrival only from the target or unit gain; driven width, gain, and starting width targets are attained uniquely.
+Stable gains attain every declared tolerance for width and apparent angle at a common step; exact
+finite arrival only from the target or unit gain; driven width, gain, and starting width targets
+are attained uniquely.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: every quantity is a declared
@@ -86,7 +89,6 @@ theorem deviation_tolerance_later
   have hmul := Rat.mul_le_mul_of_nonneg_right hle hC
   grind
 
-
 theorem angle_deviation_abs (r d sStar gain s0 : Rat)
     (n : Nat) (hd : 0 < d) :
     absR (angle r (widthIter sStar gain s0 n) d
@@ -138,9 +140,13 @@ theorem driven_accum_unique {r d sStar gain target : Rat}
     have hne : d ≠ 0 := by grind
     grind
 
-/-- Main: stable gains attain every tolerance for width and apparent angle at one common step and stay within tolerance later. -/
-theorem tolerance_attainment {r d sStar gain s0 eps : Rat} (hd : 0 < d) (h0 : 0 < gain) (h2 : gain < 2) (heps : 0 < eps) :
-    ∃ n : Nat, absR (widthIter sStar gain s0 n - sStar) < eps ∧ absR (angle r (widthIter sStar gain s0 n) d - angle r sStar d) < eps / d ∧ ∀ m : Nat, absR (widthIter sStar gain s0 (n + m) - sStar) < eps := by
+/-- For gain in (0, 2), the signed width and angle deviations enter every positive tolerance
+at one common step and remain within tolerance thereafter. -/
+theorem tolerance_attainment {r d sStar gain s0 eps : Rat} (hd : 0 < d) (h0 : 0 < gain) (h2 : gain
+    < 2) (heps : 0 < eps) :
+    ∃ n : Nat, absR (widthIter sStar gain s0 n - sStar) < eps ∧ absR (angle r (widthIter sStar gain
+      s0 n) d - angle r sStar d) < eps / d ∧ ∀ m : Nat, absR (widthIter sStar gain s0 (n + m) -
+      sStar) < eps := by
   obtain ⟨n, hn⟩ := deviation_tolerance h0 h2 heps
   refine ⟨n, hn, ?_, fun m =>
     deviation_tolerance_later h0 h2 hn m⟩
@@ -149,9 +155,11 @@ theorem tolerance_attainment {r d sStar gain s0 eps : Rat} (hd : 0 < d) (h0 : 0 
   have e : eps / d * d = eps :=
     Rat.div_mul_cancel (by grind)
   grind
-/-- Main: exact arrival after positive steps iff unit gain or target start; unit gain arrives in one step. -/
+/-- Main: exact arrival after positive steps iff unit gain or target start; unit gain arrives in
+one step. -/
 theorem finite_arrival_obstruction {target gain x : Rat} (hn : 0 < n) :
-    (widthIter target gain x n = target ↔ gain = 1 ∨ x = target) ∧ widthIter target 1 x 1 = target ∧ widthIter target gain target n = target := by
+    (widthIter target gain x n = target ↔ gain = 1 ∨ x = target) ∧ widthIter target 1 x 1 = target
+      ∧ widthIter target gain target n = target := by
   refine ⟨?_, widthIter_gain_one target x,
     widthIter_target_fixed target gain n⟩
   constructor
@@ -176,14 +184,20 @@ theorem finite_arrival_obstruction {target gain x : Rat} (hn : 0 < n) :
       have hpow : powR (1 - (1 : Rat)) n = 0 := by
         cases n with
         | zero => omega
-        | succ k => grind [powR]
+        | succ k => grind
       grind
     | inr h1 =>
       rw [h1]
       exact widthIter_target_fixed target gain n
-/-- Main: driven width, gain, and starting width attain angle, one-step, and accumulation targets uniquely. -/
-theorem driven_attainment {r d theta sStar gain target : Rat} (_hr : 0 < r) (hd : 0 < d) (_ht : 0 < theta) (hG : geomSum (1 - gain) n ≠ 0) :
-    angle r (recoveredWidth r d theta) d = theta ∧ (∀ s : Rat, angle r s d = theta → s = recoveredWidth r d theta) ∧ angle r (theta * d - r) d = theta ∧ (∀ x y : Rat, x ≠ sStar → ∃ g : Rat, x + g * (sStar - x) = y ∧ ∀ g' : Rat, x + g' * (sStar - x) = y → g' = g) ∧ (∃ a : Rat, angleAccum r d sStar gain a n = target ∧ ∀ a' : Rat, angleAccum r d sStar gain a' n = target → a' = a) := by
+/-- Main: driven width, gain, and starting width attain angle, one-step, and accumulation targets
+uniquely. -/
+theorem driven_attainment {r d theta sStar gain target : Rat} (_hr : 0 < r) (hd : 0 < d) (_ht : 0 <
+    theta) (hG : geomSum (1 - gain) n ≠ 0) :
+    angle r (recoveredWidth r d theta) d = theta ∧ (∀ s : Rat, angle r s d = theta → s =
+      recoveredWidth r d theta) ∧ angle r (theta * d - r) d = theta ∧ (∀ x y : Rat, x ≠ sStar → ∃ g
+      : Rat, x + g * (sStar - x) = y ∧ ∀ g' : Rat, x + g' * (sStar - x) = y → g' = g) ∧ (∃ a : Rat,
+      angleAccum r d sStar gain a n = target ∧ ∀ a' : Rat, angleAccum r d sStar gain a' n = target
+      → a' = a) := by
   refine ⟨angle_recoveredWidth hd, ?_,
     angle_recoveredWidth hd, fun x y hx =>
     driven_gain_unique hx,
@@ -193,3 +207,6 @@ theorem driven_attainment {r d theta sStar gain target : Rat} (_hr : 0 < r) (hd 
   rw [h] at h1
   grind
 
+end
+
+end LeanPool.AcousticRulerInterface

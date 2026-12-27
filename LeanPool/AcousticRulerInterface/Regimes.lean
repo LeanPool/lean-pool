@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -10,7 +11,9 @@ public import LeanPool.AcousticRulerInterface.Evolution
 
 /-! # Acoustic ruler interface: regimes
 
-Gain regimes are exact: freeze, sign-preserved shrink, unit arrival, negation at two, growth outside the stable band. Joint scaling leaves the angle invariant, width trades against ruler exactly, bias is half at width equal to ruler and saturates below one.
+Gain regimes are exact: freeze, sign-preserved shrink, unit arrival, negation at two, growth
+outside the stable band. Joint scaling leaves the angle invariant, width trades against ruler
+exactly, bias is half at width equal to ruler and saturates below one.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: every quantity is a declared
@@ -34,7 +37,7 @@ theorem deviation_one_abs (target gain x : Rat) :
       = absR (1 - gain) * absR (x - target) := by
   have h := deviation_abs target gain x 1
   have e : powR (absR (1 - gain)) 1
-      = absR (1 - gain) := by grind [powR]
+      = absR (1 - gain) := by grind
   rw [e] at h
   exact h
 
@@ -55,7 +58,7 @@ theorem deviation_one_sign {target gain x : Rat}
       = (1 - gain) * (x - target) := by
     have h := widthIter_deviation target gain x 1
     have e : powR (1 - gain) 1 = 1 - gain := by
-      grind [powR]
+      grind
     rw [e] at h
     exact h
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -134,12 +137,6 @@ theorem deviation_shrink_inside {target gain x : Rat}
     hpos
   grind
 
-/-- Main: exact gain regimes for the one-step width
-deviation: freeze at zero gain, sign-preserved shrink
-below unit gain, exact arrival at unit gain,
-sign-flipped shrink between one and two, negation at
-two, strict growth outside the stable band. -/
-
 theorem angle_scaling_regime {r sigma d t : Rat}
     (ht : 0 < t) :
     angle (t * r) (t * sigma) (t * d) = angle r sigma d :=
@@ -158,9 +155,14 @@ theorem angle_double_regime {r d : Rat}
     angle r r d = 2 * sharpAngle r d :=
   angle_width_eq_ruler hr hd
 
-/-- Main: exact gain regimes: freeze, unit arrival, negation at two, shrink inside the stable band, growth outside. -/
-theorem gain_regimes {target gain x : Rat}  :
-    widthIter target 0 x 1 = x ∧ widthIter target 1 x 1 = target ∧ widthIter target 2 x 1 - target = -(x - target) ∧ (0 < gain → gain < 1 → x ≠ target → absR (widthIter target gain x 1 - target) < absR (x - target)) ∧ (gain < 0 ∨ 2 < gain → x ≠ target → absR (x - target) < absR (widthIter target gain x 1 - target)) := by
+/-- The signed one-step deviation freezes at gain zero, vanishes at one, and changes
+sign at two. For a nonzero deviation its magnitude shrinks between zero and one
+and grows at gains outside [0, 2]. -/
+theorem gain_regimes {target gain x : Rat} :
+    widthIter target 0 x 1 = x ∧ widthIter target 1 x 1 = target ∧ widthIter target 2 x 1 - target
+      = -(x - target) ∧ (0 < gain → gain < 1 → x ≠ target → absR (widthIter target gain x 1 -
+      target) < absR (x - target)) ∧ (gain < 0 ∨ 2 < gain → x ≠ target → absR (x - target) < absR
+      (widthIter target gain x 1 - target)) := by
   refine ⟨?_, widthIter_gain_one target x, ?_, ?_, ?_⟩
   · rw [widthIter_one]; grind
   · rw [widthIter_one]; grind
@@ -172,9 +174,15 @@ theorem gain_regimes {target gain x : Rat}  :
     have h := deviation_growth_outside (target := target)
       (gain := gain) (x := x) hx hg
     exact h
-/-- Main: joint scaling invariance, width-ruler trade, half bias at width equal ruler, bias saturation below one, doubled angle. -/
-theorem width_scaling_regimes {r sigma d t : Rat} (hr : 0 < r) (hs : 0 < sigma) (hd : 0 < d) (ht : 0 < t) :
-    angle (t * r) (t * sigma) (t * d) = angle r sigma d ∧ angle r sigma d = angle (r + sigma) 0 d ∧ biasFrac r r = 1 / 2 ∧ biasFrac r sigma < 1 ∧ angle r r d = 2 * sharpAngle r d := by
+/-- Main: joint scaling invariance, width-ruler trade, half bias at width equal ruler, bias
+saturation below one, doubled angle. -/
+theorem width_scaling_regimes {r sigma d t : Rat} (hr : 0 < r) (hs : 0 < sigma) (hd : 0 < d) (ht :
+    0 < t) :
+    angle (t * r) (t * sigma) (t * d) = angle r sigma d ∧ angle r sigma d = angle (r + sigma) 0 d ∧
+      biasFrac r r = 1 / 2 ∧ biasFrac r sigma < 1 ∧ angle r r d = 2 * sharpAngle r d := by
   exact ⟨angle_scaling ht, angle_trade, bias_half hr,
     bias_lt_one hr (by grind), angle_width_eq_ruler hr hd⟩
 
+end
+
+end LeanPool.AcousticRulerInterface
