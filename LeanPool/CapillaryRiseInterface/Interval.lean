@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -195,9 +195,17 @@ theorem interval_readout_bounds {A lo hi h w : Rat} (_hA : 0 < A) (_hlo
 hi ≤ w) (_hw2 : w ≤ A / lo) :
     (A / hi ≤ widthOf A h ∧ widthOf A h ≤ A / lo) ∧ (∃ h' : Rat, lo ≤ h'
     ∧ h' ≤ hi ∧ widthOf A h' = w) ∧ widthOf A hi = A / hi ∧ widthOf A lo
-    = A / lo ∧ (∀ w' : Rat, A / hi ≤ w' → ∃ h' : Rat, (0:Rat) ≤ h' ∧ h'
-    ≤ hi ∧ 0 < h' ∧ widthOf A h' = w') := by
-  exact ⟨height_interval_width_bounds _hA _hlo _h1 _h2, every_width_between_attained _hA _hlo _hlohi _hw1 _hw2, (interval_endpoint_attained _hA _hlo _hlohi).1, (interval_endpoint_attained _hA _hlo _hlohi).2, fun w' hw' => feasible_unbounded_width _hA (by grind) (by grind) hw'⟩
+    = A / lo := by
+  exact ⟨height_interval_width_bounds _hA _hlo _h1 _h2, every_width_between_attained _hA _hlo _hlohi _hw1 _hw2, (interval_endpoint_attained _hA _hlo _hlohi).1, (interval_endpoint_attained _hA _hlo _hlohi).2⟩
+
+/-- Unbounded widths occur only in the distinct regime
+where the readout interval reaches nonpositive heights:
+`lo ≤ 0 < hi`. This is not part of the bounded
+`0 < lo` readout theorem above. -/
+theorem interval_unbounded_width {A lo hi w : Rat} (_hA : 0 < A)
+    (_hlo : lo ≤ 0) (_hhi : 0 < hi) (_hw : A / hi ≤ w) :
+    ∃ h : Rat, lo ≤ h ∧ h ≤ hi ∧ 0 < h ∧ widthOf A h = w :=
+  feasible_unbounded_width _hA _hlo _hhi _hw
 
 theorem interval_width_bounds {A slo shi sigma D : Rat} (_hA : 0 < A)
 (_hslo : 0 < slo) (_h1 : slo ≤ sigma) (_h2 : sigma ≤ shi) (_hD : 0 < D)

@@ -31,8 +31,8 @@ project:
     separate from physical interpretation. C19 foundation is Greg D.
     Partin's construction, credited distinctly, not a coauthor, no C19
     result used. Candidate model only; physical realization remains open.
-  authors: ["Joe Bolle", "Kai"]
-  responsible_maintainers: ["Joe Bolle"]
+  authors: ["Joseph Bolle", "Kai"]
+  responsible_maintainers: ["Joseph Bolle"]
   license: "Apache-2.0"
 
 sources:
@@ -43,7 +43,7 @@ sources:
     relationship: "background"
     note: >-
       Background record, CC BY 4.0, distinct from this
-      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      Apache-2.0 Lean source by Joseph Bolle with Kai. Context
       only; no main-paper claim is formalized.
   - title: "c19-core"
     authors: ["Greg D. Partin"]
@@ -64,6 +64,28 @@ sources:
       known pressure-balance relation only; no measured
       value is used anywhere in the formalization and no DOI
       is asserted for this record.
+
+  - title: "PreparedStability"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "LeanPool.PreparedStability"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Merged LeanPool project supplying affine relaxation
+      iteration relaxIter and geometric power geomPow. Its
+      Dynamics module is imported directly; fixed-width column
+      evolution is identified with relaxIter on the reflected
+      pair and accumulation uses geometric sums of geomPow.
+  - title: "CapillaryRiseInterface original Lean source"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "PR1692_HEAD_REVISION"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Original Apache-2.0 Lean source on branch
+      malahydeal/capillary-rise-interface. Replace
+      PR1692_HEAD_REVISION with the full immutable reviewed
+      PR head hash before upload; do not upload placeholder.
 
 classification:
   msc2020: ["76B45", "35Q35"]
@@ -110,6 +132,10 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.CapillaryRiseInterface.interval_readout_bounds"
+      file: "LeanPool/CapillaryRiseInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.interval_unbounded_width"
       file: "LeanPool/CapillaryRiseInterface/Interval.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -170,7 +196,7 @@ automation:
   methods:
     - method: "manual"
       tool_setup: >-
-        Joe Bolle directed the research, designed and selected
+        Joseph Bolle directed the research, designed and selected
         the model, and reviewed the result.
     - method: "agent"
       tool_setup: >-
@@ -178,7 +204,7 @@ automation:
         the formalization, audit, and LeanPool port.
   notes: >-
     AI provenance: Joe direction/design/review plus Kai
-    formalization. Joe Bolle is responsible for the submission.
+    formalization. Joseph Bolle is responsible for the submission.
     Licenses distinct: this source Apache-2.0, Zenodo background
     CC BY 4.0, C19 foundation MIT, capillary record cited
     qualitatively only.

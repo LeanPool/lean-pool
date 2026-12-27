@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -14,6 +14,7 @@ public import LeanPool.CapillaryRiseInterface.Interval
 public import LeanPool.CapillaryRiseInterface.Regimes
 
 open LeanPool.CapillaryRiseInterface
+open LeanPool.PreparedStability
 
 challenge_pair
 
@@ -90,8 +91,14 @@ public theorem interval_readout_bounds_challenge :
     hi) (_h1 : lo ≤ h) (_h2 : h ≤ hi) (_hw1 : A / hi ≤ w) (_hw2 : w ≤ A
     / lo), (A / hi ≤ widthOf A h ∧ widthOf A h ≤ A / lo) ∧ (∃ h' : Rat,
     lo ≤ h' ∧ h' ≤ hi ∧ widthOf A h' = w) ∧ widthOf A hi = A / hi ∧
-    widthOf A lo = A / lo ∧ (∀ w' : Rat, A / hi ≤ w' → ∃ h' : Rat,
-    (0:Rat) ≤ h' ∧ h' ≤ hi ∧ 0 < h' ∧ widthOf A h' = w') :=
+    widthOf A lo = A / lo :=
+  by
+  sorry
+
+public theorem interval_unbounded_width_challenge :
+    ∀ {A lo hi w : Rat} (_hA : 0 < A) (_hlo : lo ≤ 0) (_hhi : 0 < hi)
+    (_hw : A / hi ≤ w), ∃ h : Rat, lo ≤ h ∧ h ≤ hi ∧ 0 < h ∧
+    widthOf A h = w :=
   by
   sorry
 
@@ -121,7 +128,10 @@ public theorem column_evolution_challenge :
     = (1 - lam) ^ n * imbalance A sigma h0) ∧ (∀ n : Nat, columnAt A
     sigma lam (eqHeight A sigma) n = eqHeight A sigma) ∧ (∀ n : Nat,
     columnAt A sigma 0 h0 n = h0) ∧ (∀ n : Nat, 1 ≤ n → columnAt A sigma
-    1 h0 n = eqHeight A sigma) :=
+    1 h0 n = eqHeight A sigma) ∧ (∀ n : Nat, columnAt A sigma lam h0 n =
+    (relaxIter lam n (h0, 2 * eqHeight A sigma - h0)).1) ∧ (∀ n : Nat,
+    columnAt A sigma 2 h0 (n + 2) = columnAt A sigma 2 h0 n) ∧ columnAt A
+    sigma 2 h0 1 = 2 * eqHeight A sigma - h0 :=
   by
   sorry
 
@@ -135,7 +145,9 @@ public theorem direction_evolution_challenge :
     m n : Nat, m ≤ n → critWidth A D < rampWidth s0 d m → critWidth A D
     < rampWidth s0 d n) ∧ (1 < lam → h0 < eqHeight A sigma → eqHeight A
     sigma < columnStep A sigma lam h0) ∧ (lam < 0 → h0 < eqHeight A
-    sigma → columnStep A sigma lam h0 < h0) :=
+    sigma → columnStep A sigma lam h0 < h0) ∧ (∃ n : Nat, 0 < rampWidth
+    s0 d n ∧ critWidth A D < rampWidth s0 d n ∧ eqHeight A (rampWidth s0
+    d n) < D ∧ ∀ m : Nat, n ≤ m → eqHeight A (rampWidth s0 d m) < D) :=
   by
   sorry
 
@@ -147,7 +159,11 @@ public theorem accumulation_exact_challenge :
     lam) ^ n) / lam) ∧ (∀ n : Nat, accHeight A sigma lam h0 (n + 1) =
     accHeight A sigma lam h0 n + columnAt A sigma lam h0 n) ∧ (∀ n :
     Nat, accImbalance A sigma lam h0 (n + 1) = accImbalance A sigma lam
-    h0 n + imbalance A sigma (columnAt A sigma lam h0 n)) :=
+    h0 n + imbalance A sigma (columnAt A sigma lam h0 n)) ∧ (∀ n : Nat,
+    geomSum (1 - lam) n = (1 - (1 - lam) ^ n) / lam) ∧ (∀ n : Nat,
+    accHeight A sigma lam h0 n = n * eqHeight A sigma + (h0 - eqHeight A
+    sigma) * geomSum (1 - lam) n) ∧ (∀ n : Nat, accImbalance A sigma lam
+    h0 n = imbalance A sigma h0 * geomSum (1 - lam) n) :=
   by
   sorry
 
