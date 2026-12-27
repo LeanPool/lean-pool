@@ -16,10 +16,10 @@ public import LeanPool.GriffithFlawInterface.Regimes
 
 Different widths can share the same energy, barrier, or critical-stress-squared
 readout when the model parameters vary. The obstructions below use the
-normalized slope and energy laws. The subcritical capstone concerns those laws
-and the declared orbit below the critical width. Separate exit theorems describe
-when the extended orbit passes the upper specimen boundary or reaches
-nonpositive width.
+normalized slope and energy laws. The subcritical capstone concerns those laws and the declared
+orbit below the critical width with positive gain. With positive gain, the extended orbit
+eventually stays above the upper specimen boundary from a supercritical start and stays at
+nonpositive width from a subcritical start.
 -/
 
 namespace LeanPool.GriffithFlawInterface
@@ -170,8 +170,8 @@ theorem capstone_griffith_flaw :
     grind
   · grind
 
-/-- A supercritical extended orbit exits through the upper specimen boundary
-and every subsequent iterate remains above that boundary. -/
+/-- With positive crack gain, a supercritical extended orbit eventually exceeds the upper
+specimen boundary and remains above it. -/
 theorem supercritical_specimen_exit :
     ∀ {lam crit a0 H : Rat}, 0 < lam → crit < a0 →
       ∃ n : Nat, ∀ k ≥ n, H < crackOrbit lam crit a0 k := by
@@ -181,7 +181,8 @@ theorem supercritical_specimen_exit :
     monotone_nat_of_le_succ fun m => (orbit_super hlam h0 m).2.le
   exact ⟨n, fun k hk => hn.trans_le (increases hk)⟩
 
-/-- A subcritical extended orbit eventually leaves the positive-width domain. -/
+/-- With positive crack gain, a subcritical extended orbit eventually reaches nonpositive
+width and remains there. -/
 theorem subcritical_specimen_exit :
     ∀ {lam crit a0 : Rat}, 0 < lam → a0 < crit →
       ∃ n : Nat, ∀ k ≥ n, crackOrbit lam crit a0 k ≤ 0 := by

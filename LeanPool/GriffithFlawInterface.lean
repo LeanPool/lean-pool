@@ -51,13 +51,16 @@ MSC: 74R10, 74A45
 
 /-!
 The normalized rational quadratic balances surface cost against elastic release, motivated by A.
-A. Griffith. Its critical width is the unique energy maximum and the point where the slope
-changes sign. The finite-width increment has its own exact sign criterion. A stipulated crack
-map is the first coordinate of negative-gain pair relaxation. For an initial width in (0, H],
-the entire history through step n stays in the specimen exactly when the closed-form endpoint
-does. Supercritical extended orbits eventually exceed H, and subcritical extended orbits
-eventually have nonpositive width. The inverse readout interval clips at H, and positive
-critical-stress targets are attainable in the specimen exactly above or at the boundary readout.
+A. Griffith. Its critical width is the unique energy maximum and the point where the slope changes
+sign. The finite-width increment has its own exact sign criterion. The stipulated crack orbit with
+gain λ is the first coordinate of pair relaxation with parameter −λ, initialized with the starting
+width and its reflection across the critical width. For positive crack gain λ and an initial width
+in (0, H], the history through step n stays in the specimen exactly when its closed-form endpoint
+lies in (0, H]. With positive gain, the extended orbit eventually stays above H from a
+supercritical start and at nonpositive width from a subcritical start. The inverse interval for
+the critical-stress-squared readout clips at H. With positive modulus, surface energy, and
+specimen size, a positive critical-stress-squared target is attainable in the specimen exactly
+when it is at least the boundary readout.
 
 [Griffith energy balance](https://doi.org/10.1098/rsta.1921.0006)
 -/

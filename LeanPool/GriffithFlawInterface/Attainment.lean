@@ -12,12 +12,10 @@ public import LeanPool.GriffithFlawInterface.Interval
 
 /-! # Attainment and obstruction
 
-Every tolerance is attained: supercritical orbits
-exceed any bound and subcritical orbits fall below
-any level in finite steps, and stress scaling drives
-critical width below any positive tolerance or above
-any bound. Exact finite arrival at critical width is
-obstructed from any different start. Driven margin,
+With positive crack gain, supercritical orbits exceed any bound and subcritical orbits fall
+below any level in finite steps. An orbit started away from the critical width never reaches
+it in finite steps. Stress scaling drives the critical width below any positive tolerance or
+above any bound. Driven margin,
 critical-stress-squared, and slope targets are
 attained uniquely inside their true feasible ranges,
 existence and uniqueness stated separately; driven

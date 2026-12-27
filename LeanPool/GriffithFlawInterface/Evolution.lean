@@ -14,27 +14,21 @@ public import Mathlib.Order.Monotone.Basic
 
 /-! # Declared crack dynamics
 
-Specified model dynamics, separate from physical
-interpretation: a crack step moves the flaw width
-away from critical width by a declared fraction of
-its deviation, so the critical width is an unstable
-equilibrium of this recurrence. The algebraic orbit
-continues beyond the specimen; admissible histories
-use only positive widths at most the specimen size.
-Deviation grows geometrically, supercritical flaws
-grow and subcritical flaws shrink, neither reaches
-critical width in finite steps from a different
-start, and energy along the orbit falls by the
-exact squared deviation. Width ramps cross critical
-width in finite steps and stay past it. Accumulation
-closed forms are exact. -/
+The crack step adds the declared gain times the width's deviation from critical width. With
+positive gain, the critical width is an unstable equilibrium. The algebraic orbit continues
+beyond the specimen, while admissible histories use only positive widths at most the specimen
+size. The deviation is geometric. With positive gain, supercritical flaws grow and subcritical
+flaws shrink, and an orbit started away from critical width never reaches it in finite steps.
+Energy along the orbit is the barrier minus the drive times the squared deviation. Positive
+width ramps cross critical width in finite steps when they start below it. Accumulation closed
+forms are exact. -/
 
 namespace LeanPool.GriffithFlawInterface
 
 public section
 
-/-- Declared crack step: width moves by fraction lam
-of its deviation from critical width, away from it. -/
+/-- The crack step adds `lam` times the width's deviation from the critical width.
+A positive `lam` moves the width away from criticality. -/
 @[expose] def crackStep (lam crit a : Rat) : Rat :=
   a + lam * (a - crit)
 
@@ -74,7 +68,7 @@ private theorem geomPow_eq_pow (r : Rat) (n : Nat) :
   | succ n inductionHypothesis =>
     rw [PreparedStability.geomPow_succ, inductionHypothesis, pow_succ, mul_comm]
 
-/-- Negative-gain two-site relaxation reproduces the crack orbit on its first site. -/
+/-- Two-site relaxation with parameter `-lam` reproduces the crack orbit on its first site. -/
 theorem crackOrbit_eq_relaxIter (lam crit a0 : Rat) (n : Nat) :
     crackOrbit lam crit a0 n =
       (PreparedStability.relaxIter (-lam) n (a0, 2 * crit - a0)).1 := by
@@ -151,8 +145,8 @@ theorem orbit_at_crit {lam crit : Rat} :
     simp only [crackOrbit, crackStep]
     rw [h]; grind
 
-/-- An initially admissible history stays in the specimen through step `n`
-exactly when its closed-form endpoint lies in the specimen. -/
+/-- With positive crack gain and an initially admissible width, the entire history through
+step `n` stays in the specimen exactly when its closed-form endpoint lies in the specimen. -/
 theorem admissible_crack_history :
     ∀ {lam crit a0 H : Rat}, 0 < lam → 0 < a0 → a0 ≤ H → ∀ n : Nat,
       (∀ k ≤ n, 0 < crackOrbit lam crit a0 k ∧ crackOrbit lam crit a0 k ≤ H) ↔
