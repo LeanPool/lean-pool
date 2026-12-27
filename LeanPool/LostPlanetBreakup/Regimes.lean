@@ -145,12 +145,9 @@ theorem distance_identifiability_obstruction
   exact (positive_distance_identifiability_obstruction g H sigma s x q t
     (a := 1) (b := 2) (by grind) (by grind) (by grind)).2 ⟨f, fun a _ => hf a⟩
 
-/-- Main declaration: sigma identification from margin.
-The width is recovered exactly from effective gravity
-and from the margin by inversion, and equal margins or
-equal effective gravities at nonnegative widths imply
-equal widths. The breakup channel identifies width,
-not distance. -/
+/-- With known positive gravity and scale, effective gravity recovers the nonnegative width.
+The margin inversion also uses fixed stress. Equal readouts of each kind identify equal
+nonnegative widths under their respective calibrations. -/
 theorem sigma_identification_from_margin
     {g H sigma s1 s2 s : Rat} (hg : 0 < g) (hH : 0 < H)
     (hs : 0 ≤ sigma) (hs1 : 0 ≤ s1) (hs2 : 0 ≤ s2) :

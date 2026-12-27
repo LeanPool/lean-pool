@@ -3,24 +3,23 @@
 version: "v0.4"
 
 project:
-  name: "Threshold-gated shedding in a rational tidal and width model"
+  name: "Threshold-gated shedding and rational solar distance inference"
   description: >-
-    The formalization compares prescribed solar gravity, tidal acceleration,
-    and flux at positive distances. With self-gravity and the other inputs
-    fixed, a larger distance increases the modeled tidal margin while the
-    solar quantities decrease. Separately, scaling self-gravity by
-    H/(H+sigma) and subtracting the prescribed stress gives a width
-    threshold H*(g-s)/s for the sign of the width margin. The proposed
-    dynamics applies the fixed retention factor only when that margin
-    is negative. The proof gives a strict increase in shed mass exactly
-    above the width threshold, conservation of total mass, and exact
-    geometric decay after the threshold is crossed by positive drift.
-    Zero drift from at or below the threshold causes no shedding. The
-    separate splitting rule gives exact fragment counts and conserves
-    mass. With the other inputs fixed, distinct positive distances
-    give the same width-margin and retained-mass readout. Neither rule
-    establishes a physical breakup mechanism or links solar flux or tide
-    to comet activity. The C19 lattice of Greg D. Partin is background.
+    With positive gravity constant, solar mass, radius and luminosity, solar gravity, tide and
+    flux decrease with distance while the tidal margin increases at fixed self-gravity. Joint
+    flux and tide readings admit an exact distance test when the source inputs are calibrated.
+    A single positive pair fits every positive distance if luminosity and solar mass are
+    unknown. Simultaneous scaling of the source parameters and initial distance preserves both
+    readouts throughout the prescribed multiplicative push-out. With the gravity constant and
+    radius fixed, two pairs at a known positive additive shift have an exact consistency test
+    and recover the initial distance, luminosity and solar mass when compatible. Separately,
+    the prescribed width margin has threshold H*(g-s)/s for positive gravity, scale and stress
+    and nonnegative width. With positive width drift and starting mass, and retention strictly
+    between zero and one, negative-margin steps increase shed mass and preserve the total.
+    Intact mass has a geometric tail after the threshold. Zero drift from at or below the
+    threshold causes no shedding. The width-margin and retained-mass pair is independent of
+    distance. The splitting and shedding rules are prescribed. The C19 lattice of Greg D.
+    Partin is background.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -53,8 +52,9 @@ status:
   scope: >-
     The rational tidal comparison holds at fixed self-gravity and other
     inputs. Width drift and the rule applying retention at negative
-    width margin are prescribed. The solar expressions model gravity,
-    tide, and flux and provide no claim about comet activity.
+    width margin are prescribed. Joint solar flux and tide observations
+    admit exact rational feasibility tests at a calibrated source or at
+    two distances separated by a known additive shift.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -115,6 +115,30 @@ status:
       file: "LeanPool/LostPlanetBreakup/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.distance_from_flux_tide"
+      file: "LeanPool/LostPlanetBreakup/DistanceInference.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.calibrated_flux_tide_feasible_iff"
+      file: "LeanPool/LostPlanetBreakup/DistanceInference.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.uncalibrated_flux_tide_at_distance"
+      file: "LeanPool/LostPlanetBreakup/DistanceInference.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.push_flux_tide_scale_invariance"
+      file: "LeanPool/LostPlanetBreakup/DistanceInference.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.shifted_flux_tide_parameters"
+      file: "LeanPool/LostPlanetBreakup/DistanceInference.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LostPlanetBreakup.shifted_flux_tide_feasible_iff"
+      file: "LeanPool/LostPlanetBreakup/DistanceInference.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:
@@ -129,8 +153,9 @@ automation:
   notes: >-
     AI provenance: Joe direction/design/review plus Kai
     formalization. Joe Bolle is responsible for the
-    submission. The review follow-up added threshold-gated shedding. Licenses distinct: this source Apache-2.0,
-    Zenodo background CC BY 4.0, C19 foundation MIT.
+    submission. The review follow-ups added threshold-gated shedding and distance inference.
+    The Lean source is Apache-2.0. The Zenodo background is CC BY 4.0 and the C19
+    foundation is MIT.
 
 fidelity:
   divergences: >-

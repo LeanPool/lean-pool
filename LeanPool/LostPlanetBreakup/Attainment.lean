@@ -275,13 +275,10 @@ theorem driven_attainment
     driven_retention hx ht0 ht1,
     driven_push ha hdt⟩
 
-/-- Main declaration: retention and width comparison.
-At any positive step count, strictly larger retention
-keeps strictly more intact mass and sheds strictly
-less; strictly larger width gives strictly smaller
-effective gravity and strictly smaller margin. The two
-controls act in opposite directions and neither is
-distance. -/
+/-- For positive starting mass and the same positive number of shedding
+steps, the larger of two positive retention factors preserves strictly
+more intact mass and sheds strictly less. With positive gravity and scale,
+increasing nonnegative width strictly decreases effective gravity and margin. -/
 theorem retention_comparison
     {g H s1 s2 s x q1 q2 : Rat} (hg : 0 < g) (hH : 0 < H)
     (hs1 : 0 ≤ s1) (h12s : s1 < s2) (hx : 0 < x)

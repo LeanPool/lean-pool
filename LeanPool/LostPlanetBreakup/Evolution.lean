@@ -348,10 +348,10 @@ theorem pieceMass_strict_step {M : Rat} (hM : 0 < M)
 
 /-- Main declaration: push-out evolution. Distance
 multiplies by the declared push factor each step and
-stays at or beyond the start; solar gravity and flux
-fall by the squared push power, tide by the cubed
-push power; and the tidal binding margin strictly
-rises each step. Pushing out protects against tide. -/
+stays at or beyond the start. Solar gravity and flux
+scale by the inverse squared push power, and tide by
+the inverse cubed push power. The tidal binding margin
+strictly rises each step under the stated hypotheses. -/
 theorem push_out_evolution
     {g G M L R a p : Rat} (hG : 0 < G) (hM : 0 < M)
     (hR : 0 < R) (ha : 0 < a) (hp : 1 < p) (t : Nat) :

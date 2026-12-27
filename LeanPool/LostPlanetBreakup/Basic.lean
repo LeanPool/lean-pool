@@ -9,9 +9,9 @@ module
 /-! # Tidal margin and the width threshold
 
 For the declared inverse-square gravity and flux and inverse-cube tide,
-increasing positive distance with the other inputs fixed decreases these
-three quantities and raises the modeled tidal margin. This compares a
-specified self-gravity term with a tidal term.
+increasing positive distance with positive gravity constant, solar mass,
+radius, and luminosity decreases these three quantities. At fixed self-gravity
+the modeled tidal margin increases.
 
 The separate width model scales self-gravity by `H / (H + sigma)` and
 subtracts the declared internal stress `s`. Under the stated positivity

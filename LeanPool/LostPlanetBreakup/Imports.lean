@@ -9,6 +9,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.LostPlanetBreakup
 public import LeanPool.LostPlanetBreakup.Attainment
 public import LeanPool.LostPlanetBreakup.Basic
+public import LeanPool.LostPlanetBreakup.DistanceInference
 public import LeanPool.LostPlanetBreakup.Evolution
 public import LeanPool.LostPlanetBreakup.Falsification
 public import LeanPool.LostPlanetBreakup.Regimes
