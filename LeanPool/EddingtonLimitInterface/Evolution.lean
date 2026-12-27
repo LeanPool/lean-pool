@@ -28,7 +28,7 @@ no root or floating point.
 namespace LeanPool.EddingtonLimitInterface
 
 public section
-@[expose] def lumIter (target gain x : Rat) :
+/-- Luminosity after n relaxation steps toward target at declared gain, starting from x. -/ @[expose] def lumIter (target gain x : Rat) :
     Nat → Rat
   | 0 => x
   | n + 1 => lumIter target gain x n
