@@ -1,0 +1,167 @@
+slug: neutrino-density-resonance
+
+title: "Neutrino density resonance: maximal mixing at exact density, antineutrino sign obstruction, interface width adiabatic threshold"
+
+summary: >-
+  Exact rational candidate formalization. Declared inputs
+  only; no added numbers and no invented data. A neutrino
+  crossing matter runs on Joe Bolle's density and width
+  spine: matter potential proportional to density detunes
+  against a declared vacuum term, mixing is maximal and the
+  gap at its floor exactly at the resonance density that
+  falls out of the known MSW relations, symmetric on both
+  sides so mixing alone cannot resolve the side.
+  Antineutrinos carry the opposite sign and never resonate
+  at positive vacuum term. Candidate interface width governs
+  adiabaticity through the exact threshold width sigmaStar;
+  wider is strictly more adiabatic with strictly smaller
+  jump bound. Density ramp, population jump, and width
+  growth evolutions are specified with closed forms,
+  conservation, crossing and tolerance attainment, driven
+  attainment, and finite-arrival obstruction. Physical
+  realization of the width law remains open and is not
+  claimed. C19 foundation is Greg D. Partin's construction,
+  credited distinctly, not a coauthor, no C19 result used.
+  Candidate model only; physical realization of the width
+  law remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.NeutrinoDensityResonance
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: NeutrinoDensityResonance original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/neutrino-density-resonance
+  license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed
+  and selected the model, and reviewed the result; Kai (AI)
+  wrote most of the Lean proofs and carried out the
+  formalization and pool port. Joe Bolle is responsible for
+  the submission, on branch
+  malahydeal/neutrino-density-resonance of
+  malahydeal/lean-pool. Licenses distinct: this Lean
+  source Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
+  Partin MIT, credited distinctly, not a coauthor, no C19
+  result used. No added numbers: declared inputs only, all
+  else falls out of the known relations and dynamics.
+
+main_declarations:
+  - LeanPool.NeutrinoDensityResonance.known_msw_relations
+  - LeanPool.NeutrinoDensityResonance.resonance_maximal_mixing
+  - LeanPool.NeutrinoDensityResonance.adiabatic_width_threshold
+  - LeanPool.NeutrinoDensityResonance.density_ramp_evolution
+  - LeanPool.NeutrinoDensityResonance.population_jump_evolution
+  - LeanPool.NeutrinoDensityResonance.width_gamma_evolution
+  - LeanPool.NeutrinoDensityResonance.resonance_crossing_attainment
+  - LeanPool.NeutrinoDensityResonance.driven_attainment
+  - LeanPool.NeutrinoDensityResonance.survival_attainment
+  - LeanPool.NeutrinoDensityResonance.antineutrino_sign_obstruction
+  - LeanPool.NeutrinoDensityResonance.resonance_side_obstruction
+  - LeanPool.NeutrinoDensityResonance.density_identification_from_cos
+  - LeanPool.NeutrinoDensityResonance.width_comparison
+  - LeanPool.NeutrinoDensityResonance.falsification_kill_criteria
+  - LeanPool.NeutrinoDensityResonance.capstone_neutrino_density_resonance
+
+main_results:
+  - declaration: LeanPool.NeutrinoDensityResonance.known_msw_relations
+    informal: >-
+      Known MSW relations fall out: resonance density gives
+      resonance potential, gap squared at or above its floor,
+      mixing squared in range, complementary squares sum to one.
+  - declaration: LeanPool.NeutrinoDensityResonance.resonance_maximal_mixing
+    informal: >-
+      Maximal mixing, gap floor, zero complementary mixing, and
+      zero detuning are each equivalent to resonance; mixing and
+      gap are symmetric across resonance.
+  - declaration: LeanPool.NeutrinoDensityResonance.adiabatic_width_threshold
+    informal: >-
+      Adiabaticity crosses one exactly at the width sigmaStar
+      that falls out of the relations; jump bound at or below
+      half exactly past threshold.
+  - declaration: LeanPool.NeutrinoDensityResonance.density_ramp_evolution
+    informal: >-
+      Potential ramp: exact step down, detuning ramps up by the
+      step, gap squared exact quadratic in step count, mixing at
+      or below one.
+  - declaration: LeanPool.NeutrinoDensityResonance.population_jump_evolution
+    informal: >-
+      Population jump evolution: closed form power of declared
+      factor times starting offset, complement conserved, equal
+      split fixed.
+  - declaration: LeanPool.NeutrinoDensityResonance.width_gamma_evolution
+    informal: >-
+      Width growth: linear drift, adiabaticity linear in step
+      count and strictly rising, jump bound strictly falling.
+  - declaration: LeanPool.NeutrinoDensityResonance.resonance_crossing_attainment
+    informal: >-
+      Ramp from above crosses resonance in finite steps with a
+      bracketed sign change; exact resonance iff drop is whole
+      steps; exact hit gives maximal mixing.
+  - declaration: LeanPool.NeutrinoDensityResonance.driven_attainment
+    informal: >-
+      Driven targets attained uniquely in one step: ramp step,
+      resonance density, threshold width, and jump fraction.
+  - declaration: LeanPool.NeutrinoDensityResonance.survival_attainment
+    informal: >-
+      Population offset attains every tolerance and strictly
+      shrinks each step, but never arrives exactly in finite
+      steps from off split.
+  - declaration: LeanPool.NeutrinoDensityResonance.antineutrino_sign_obstruction
+    informal: >-
+      Antineutrino sign obstruction: opposite potential never
+      resonates at positive vacuum term, gap larger, mixing
+      smaller than neutrino channel.
+  - declaration: LeanPool.NeutrinoDensityResonance.resonance_side_obstruction
+    informal: >-
+      Side obstruction: mirror potentials share mixing and gap,
+      so no function of mixing alone, or mixing and gap,
+      recovers the potential on both sides.
+  - declaration: LeanPool.NeutrinoDensityResonance.density_identification_from_cos
+    informal: >-
+      Signed cosine readout resolves the side and recovers the
+      potential exactly; its square is the complementary mixing
+      squared.
+  - declaration: LeanPool.NeutrinoDensityResonance.width_comparison
+    informal: >-
+      Wider interface strictly more adiabatic with strictly
+      smaller jump bound; sharper potential change strictly less
+      adiabatic.
+  - declaration: LeanPool.NeutrinoDensityResonance.falsification_kill_criteria
+    informal: >-
+      Kill criteria are proved impossibilities: mixing above
+      one, maximal off resonance, gap below floor, antineutrino
+      resonance, rising ramp, growing offset, finite exact
+      arrival, wider less adiabatic, jump rising with width,
+      side recovery from mixing.
+  - declaration: LeanPool.NeutrinoDensityResonance.capstone_neutrino_density_resonance
+    informal: >-
+      Capstone: resonance maximal at exact density, ramp crosses
+      in finite steps, antineutrinos never resonate, survival
+      attains tolerance never exact, width threshold exact, side
+      needs a resolving datum. Candidate only.
+
+tags:
+  - mathematical-physics
+  - neutrino
+  - interface
+  - falsification
+
+msc:
+  - 81V35
+  - 85A05
