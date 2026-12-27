@@ -18,7 +18,7 @@ public import LeanPool.SigmaGeometry.ShellAction
 # Sigma shell quadratic form, normalization, and conditional length bounds
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/86d423305d3a38ef6d9e1106945791cb2205d11a/LeanPool/SigmaGeometry
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle, Kai
 Status: verified
 Main declarations: `LeanPool.SigmaGeometry.shell_action_normalization`,
   `LeanPool.SigmaGeometry.gap_factor`, `LeanPool.SigmaGeometry.weighted_eq_count_iff_mean`,
