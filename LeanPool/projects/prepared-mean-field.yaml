@@ -1,0 +1,139 @@
+slug: prepared-mean-field
+
+title: "Prepared mean-field dynamics: exact moment energy law, spinodal anti-dissipation"
+
+summary: >-
+  N-site mean-field averaging extension of merged PreparedStability Dynamics: every site moves fraction t toward the profile mean, declared model dynamics separate from full C19. Sum mean length conserved, iterate closed form deviation scale (1-t)^n, pair case exactly merged relaxStep. Local and chain energy of every iterate are exact polynomials in the deviation scale with deviation-moment coefficients, quadratic coefficient compFpp(mean)/2 plus bond coupling. Symmetric profiles have exact bracket sign threshold: convex mean dissipates, small band profile anti-dissipates, witness pair mean 361 gains energy and mean 177 loses it under every contracting step. Fixed points exactly uniform at nonzero rate, tolerance attainment by Bernoulli bound, unit-rate finite arrival, rate-two reflection period two, expansion obstruction outside [0,2]. C19 action Greg D. Partin published model credited distinctly not coauthor no C19Core imported. Candidate only: preparation existence, full C19 stability, measured bounce remain open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.PreparedMeanField
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: PreparedMeanField original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/prepared-mean-field
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and selected the
+  model, and reviewed the result; Kai (AI) wrote most of the Lean proofs and
+  carried out the formalization and pool port. Joe Bolle is responsible for
+  the submission, on branch malahydeal/prepared-mean-field of
+  malahydeal/lean-pool. Licenses distinct: this Lean source Apache-2.0;
+  background main paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19
+  action Greg D. Partin published model, credited distinctly, not a
+  coauthor, no C19Core theorem imported; PreparedStability compensated
+  energy, chain energy, and two-site dynamics are Joe Bolle with Kai,
+  merged in LeanPool. No added numbers: 361 and 19 from the C19 action
+  through PreparedStability. Candidate only.
+
+main_declarations:
+  - LeanPool.PreparedMeanField.mean_field_profile
+  - LeanPool.PreparedMeanField.pair_reduction
+  - LeanPool.PreparedMeanField.iterate_closed_form
+  - LeanPool.PreparedMeanField.moment_scaling
+  - LeanPool.PreparedMeanField.energy_moment_law
+  - LeanPool.PreparedMeanField.chain_energy_moment_law
+  - LeanPool.PreparedMeanField.coupling_scaling
+  - LeanPool.PreparedMeanField.symmetric_threshold
+  - LeanPool.PreparedMeanField.convex_dissipation
+  - LeanPool.PreparedMeanField.spinodal_antidissipation
+  - LeanPool.PreparedMeanField.witness_361_antidissipates
+  - LeanPool.PreparedMeanField.witness_177_dissipates
+  - LeanPool.PreparedMeanField.fixed_point_iff
+  - LeanPool.PreparedMeanField.contraction_tolerance
+  - LeanPool.PreparedMeanField.finite_arrival_t_one
+  - LeanPool.PreparedMeanField.reflection_t_two
+  - LeanPool.PreparedMeanField.expansion_obstruction
+  - LeanPool.PreparedMeanField.admissible_regimes
+  - LeanPool.PreparedMeanField.falsification_criteria
+  - LeanPool.PreparedMeanField.capstone_prepared_mean_field
+
+main_results:
+  - declaration: LeanPool.PreparedMeanField.mean_field_profile
+    informal: >-
+      length sum mean conserved step and iterate empty singleton genuine average.
+  - declaration: LeanPool.PreparedMeanField.pair_reduction
+    informal: >-
+      pair step and iterate equal merged relaxStep and relaxIter.
+  - declaration: LeanPool.PreparedMeanField.iterate_closed_form
+    informal: >-
+      iterate deviation scale geomPow one minus t unit and zero rate.
+  - declaration: LeanPool.PreparedMeanField.moment_scaling
+    informal: >-
+      moments scale exact first moment zero second moment uniform iff.
+  - declaration: LeanPool.PreparedMeanField.energy_moment_law
+    informal: >-
+      local energy exact moment polynomial quadratic compFpp over two.
+  - declaration: LeanPool.PreparedMeanField.chain_energy_moment_law
+    informal: >-
+      chain energy moment law coupling in quadratic coefficient.
+  - declaration: LeanPool.PreparedMeanField.coupling_scaling
+    informal: >-
+      bond energy squared scale contraction nonincrease.
+  - declaration: LeanPool.PreparedMeanField.symmetric_threshold
+    informal: >-
+      symmetric bracket sign trichotomy dissipation neutrality anti.
+  - declaration: LeanPool.PreparedMeanField.convex_dissipation
+    informal: >-
+      convex mean symmetric averaging dissipates strict conditions.
+  - declaration: LeanPool.PreparedMeanField.spinodal_antidissipation
+    informal: >-
+      small symmetric band profile averaging raises energy.
+  - declaration: LeanPool.PreparedMeanField.witness_361_antidissipates
+    informal: >-
+      pair mean 361 gains energy every contracting step.
+  - declaration: LeanPool.PreparedMeanField.witness_177_dissipates
+    informal: >-
+      pair mean 177 loses energy every contracting step.
+  - declaration: LeanPool.PreparedMeanField.fixed_point_iff
+    informal: >-
+      fixed exactly zero rate or uniform profile.
+  - declaration: LeanPool.PreparedMeanField.contraction_tolerance
+    informal: >-
+      second moment below every tolerance finite steps exact formula.
+  - declaration: LeanPool.PreparedMeanField.finite_arrival_t_one
+    informal: >-
+      unit rate uniform arrival energy coupling moment vanish.
+  - declaration: LeanPool.PreparedMeanField.reflection_t_two
+    informal: >-
+      rate two reflection period two moment coupling invariant.
+  - declaration: LeanPool.PreparedMeanField.expansion_obstruction
+    informal: >-
+      outside rate interval second moment grows never approaches uniform.
+  - declaration: LeanPool.PreparedMeanField.admissible_regimes
+    informal: >-
+      squared scale trichotomy one step moment verdicts.
+  - declaration: LeanPool.PreparedMeanField.falsification_criteria
+    informal: >-
+      kill criteria exact contrapositives.
+  - declaration: LeanPool.PreparedMeanField.capstone_prepared_mean_field
+    informal: >-
+      capstone conjunction conservation laws witnesses regimes.
+
+tags:
+  - c19
+  - prepared-background
+  - mean-field
+  - dynamics
+  - phase-separation
+  - spinodal
+  - candidate-model
+
+msc2020:
+  - "82B20"
+  - "82B26"
