@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Prepared ring topology: closing the chain halves the critical coupling, topology flip interval"
+  description: >-
+    Closing the merged PreparedStability open chain into a ring by adding exactly one bond, from the last site back to the first, with the same imported bond law (kappa/2)*(jump)^2, flips the phase-separation verdict at finite size. The equal two-block reflected profile, n sites at 361-d and n sites at 361+d with mean 361, has open excess n*splitDelta S0 361 d + 2*kappa*d^2 over uniform (one interface) and ring excess n*splitDelta S0 361 d + 4*kappa*d^2 (two interfaces). It beats uniform on the open chain exactly when kappa < n*kappaCrit 361 d and on the ring exactly when kappa < n*kappaCrit 361 d/2, ties exact at the thresholds. At the existing witness d=184, kappaCrit 361 184 lies between 23/100 and 47/200 by the merged bounds, so the flip interval [n*kappaCrit/2, n*kappaCrit) is nonempty at every block size: open two-block beats uniform while ring two-block does not. Both critical couplings grow linearly in n and are unbounded; per-site ring interface cost 4*kappa*d^2/(n+n) is exact and epsilon-small for large n; four-site alternating against two-block coarsening differs by exactly 4*kappa*d^2; uniform ring profile minimizes under a supporting line. C19 action input is Greg D. Partin published model, credited distinctly, not a coauthor, no C19Core theorem imported. Candidate only: preparation existence, full C19 stability, and measured bounce remain open.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "From a lattice to a clock: C19 action"
+    authors: ["Greg D. Partin"]
+    id: "https://emergentphysicslab.com/blog/from-a-lattice-to-a-clock"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 action input: chi0 nineteen, reference density 361
+      through PreparedStability. Greg D. Partin credited
+      distinctly, not a coauthor, no C19Core theorem imported.
+  - title: "PreparedStability"
+    authors: ["Joe Bolle", "Kai"]
+    id: "LeanPool.PreparedStability"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Merged LeanPool project supplying compensated site
+      energy compF, finite-chain energy, bond law, step
+      profile, splitDelta and kappaCrit. Its Potential,
+      Chain, Interface, and PhaseSeparation modules are
+      imported directly; no unmerged package is used.
+
+classification:
+  msc2020: ["82B20", "82B26"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate model
+    only. Densities and coupling are rational variables; the ring is the
+    merged open chain plus one closing bond with the same bond law, and
+    the two-block thresholds, flip interval, finite-size scaling,
+    per-site cost, coarsening difference, and uniform minimizer are
+    exact. Preparation existence, full C19 dynamical stability, and
+    measured bounce remain open and are not claimed. Negative coupling
+    is outside the model and is treated only as a stated boundary.
+  sorry_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LeanPool.PreparedRingTopology.ring_energy_decomposition"
+      file: "LeanPool/PreparedRingTopology/Basic.lean"
+      informal: "ring energy is open chain plus one closing bond, empty singleton pair exact"
+    - declaration: "LeanPool.PreparedRingTopology.ring_ge_open_eq_iff"
+      file: "LeanPool/PreparedRingTopology/Basic.lean"
+      informal: "ring at least open at nonnegative coupling, equality iff zero coupling empty or first equals last"
+    - declaration: "LeanPool.PreparedRingTopology.uniform_ring_energy"
+      file: "LeanPool/PreparedRingTopology/Basic.lean"
+      informal: "uniform profile closing bond zero, ring equals open equals n site energies"
+    - declaration: "LeanPool.PreparedRingTopology.split_delta_factor"
+      file: "LeanPool/PreparedRingTopology/Basic.lean"
+      informal: "splitDelta equals -2 d^2 kappaCrit, derived from merged coupled factor"
+    - declaration: "LeanPool.PreparedRingTopology.two_block_profile_facts"
+      file: "LeanPool/PreparedRingTopology/Ring.lean"
+      informal: "two-block length n+n, mean exactly 361, first and last sites"
+    - declaration: "LeanPool.PreparedRingTopology.two_block_open_excess"
+      file: "LeanPool/PreparedRingTopology/Ring.lean"
+      informal: "open excess n splitDelta plus one interface 2 kappa d^2, factored"
+    - declaration: "LeanPool.PreparedRingTopology.two_block_ring_excess"
+      file: "LeanPool/PreparedRingTopology/Ring.lean"
+      informal: "ring excess n splitDelta plus two interfaces 4 kappa d^2, factored"
+    - declaration: "LeanPool.PreparedRingTopology.two_block_interface_count"
+      file: "LeanPool/PreparedRingTopology/Ring.lean"
+      informal: "interface count exact, ring excess exceeds open by one bond"
+    - declaration: "LeanPool.PreparedRingTopology.open_threshold_trichotomy"
+      file: "LeanPool/PreparedRingTopology/Threshold.lean"
+      informal: "open two-block beats uniform iff kappa below n kappaCrit, tie at threshold"
+    - declaration: "LeanPool.PreparedRingTopology.ring_threshold_trichotomy"
+      file: "LeanPool/PreparedRingTopology/Threshold.lean"
+      informal: "ring two-block beats uniform iff kappa below n kappaCrit/2, tie at threshold"
+    - declaration: "LeanPool.PreparedRingTopology.topology_flip_interval"
+      file: "LeanPool/PreparedRingTopology/Threshold.lean"
+      informal: "nonempty flip interval when kappaCrit positive, open wins ring does not"
+    - declaration: "LeanPool.PreparedRingTopology.topology_flip_184"
+      file: "LeanPool/PreparedRingTopology/Threshold.lean"
+      informal: "flip at witness d=184, explicit brackets from merged kappaCrit bounds"
+    - declaration: "LeanPool.PreparedRingTopology.ring_critical_coupling_linear"
+      file: "LeanPool/PreparedRingTopology/Threshold.lean"
+      informal: "critical couplings linear in n, exact increments, unbounded"
+    - declaration: "LeanPool.PreparedRingTopology.per_site_interface_cost"
+      file: "LeanPool/PreparedRingTopology/Threshold.lean"
+      informal: "per-site ring interface cost exact, epsilon-small for large n"
+    - declaration: "LeanPool.PreparedRingTopology.uniform_ring_minimizer"
+      file: "LeanPool/PreparedRingTopology/Coarsening.lean"
+      informal: "uniform ring minimizer under supporting line, strict and tied cases"
+    - declaration: "LeanPool.PreparedRingTopology.four_site_coarsening"
+      file: "LeanPool/PreparedRingTopology/Coarsening.lean"
+      informal: "alternating vs two-block four-site ring difference exactly 4 kappa d^2"
+    - declaration: "LeanPool.PreparedRingTopology.step_ring_energy_general"
+      file: "LeanPool/PreparedRingTopology/Coarsening.lean"
+      informal: "general step ring energy local plus two bonds, excess forms"
+    - declaration: "LeanPool.PreparedRingTopology.admissible_regimes"
+      file: "LeanPool/PreparedRingTopology/Coarsening.lean"
+      informal: "d=0 degenerate, kappaCrit nonpositive neither beats, negative coupling out of model"
+    - declaration: "LeanPool.PreparedRingTopology.falsification_criteria"
+      file: "LeanPool/PreparedRingTopology/Falsification.lean"
+      informal: "kill criteria as exact contrapositive implications"
+    - declaration: "LeanPool.PreparedRingTopology.capstone_prepared_ring_topology"
+      file: "LeanPool/PreparedRingTopology/Falsification.lean"
+      informal: "capstone conjunction topology flip thresholds scaling coarsening"
+
+automation:
+  manual:
+    - "Joe Bolle: research direction, model design, selection, review, responsible author and submitter"
+  agent:
+    - "Kai (AI): most Lean proofs, formalization, audit, and pool port"
+  note: >-
+    AI provenance, not mix. Greg D. Partin C19 action credited distinctly,
+    not a coauthor. Challenge and Submission are generated restatements,
+    marked non-evidence, identical statements differing only in proof terms.
+
+fidelity:
+  divergences: >-
+    The closing bond is the declared topology change: the merged bond
+    law applied from last site to first, empty profile zero and
+    singleton zero by the bond law itself, defined by matching on
+    head? and getLast?. No softening law and no stipulated interface
+    cost beyond the imported bond. No added numbers: 361 and 19 come
+    from the C19 action through PreparedStability; d=184 and its
+    kappaCrit bounds are the existing merged witness. Declared
+    compensation is separate from full C19 dynamics, which remains
+    open. No measured value is used; examples are exact rational
+    arithmetic.
+
+review:
+  status: "agent-reviewed"
+  note: >-
+    Local mirror build with Lean v4.36.0 and warningAsError over entry,
+    five core modules, Submission, and Imports, importing the local
+    PreparedStability Potential, Chain, Interface, and PhaseSeparation
+    modules; Challenge compiled under a local challenge_pair stub with
+    exactly twenty expected sorry warnings; axiom audit of all twenty
+    mains shows only propext, Classical.choice, Quot.sound. Real
+    LeanPoolLinters, mk_all check, upstream challenge checker, and
+    card schema were not run in a pool checkout. Imports excludes
+    Challenge.
