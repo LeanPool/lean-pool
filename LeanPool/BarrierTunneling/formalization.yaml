@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Finite-barrier evanescent tunnelling: exponential suppression in thickness, exact thresholds, resonance exception, flux balance, and identifiability"
+  description: >-
+    Exact rational formalization of a declared finite-barrier
+    evanescent model: geometric amplitude decay per lattice
+    site, transmission exponential in thickness, heterogeneous
+    product bounds, geometric stored-intensity sum, least
+    thickness for a target suppression with exact thresholds,
+    resonance exception in a declared detuning model, energy
+    flux balance, thickness-versus-decay identifiability and
+    its resolution by an incremental ratio, and falsification
+    criteria.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      for the lattice setting only; the finite-barrier
+      evanescent model, its decay factor q, and its detuning
+      parameter are declared model inputs specified in this
+      project, not quantities derived in or quoted from the
+      record. No main-paper claim is formalized here.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin,
+      Apache-2.0, distinct from this project; Partin is not
+      a coauthor here, and derivation of the decay factor
+      from C19 dynamics is not claimed.
+
+classification:
+  msc2020: ["81Q05", "82B20"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Candidate declared model only. The per-site decay factor
+    q, incident amplitude and flux, and detuning d are
+    declared inputs; deriving q from barrier height, wave
+    energy, or C19 dynamics, the continuum limit, phase
+    coherence beyond the declared detuning model, and any
+    measured value remain open. No sharp-interface
+    reflection law (BounceInterface) and no defect bound
+    state (DefectBoundState) content.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.BarrierTunneling.profile_closed_form"
+      file: "LeanPool/BarrierTunneling/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.transmission_pow_form"
+      file: "LeanPool/BarrierTunneling/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.transmission_strict_anti"
+      file: "LeanPool/BarrierTunneling/Decay.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.heterogeneous_product_bounds"
+      file: "LeanPool/BarrierTunneling/Decay.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.geometric_stored_sum"
+      file: "LeanPool/BarrierTunneling/Decay.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.exponential_suppression"
+      file: "LeanPool/BarrierTunneling/Decay.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.thickness_minimal"
+      file: "LeanPool/BarrierTunneling/Thickness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.exact_thresholds"
+      file: "LeanPool/BarrierTunneling/Thickness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.resonance_exception"
+      file: "LeanPool/BarrierTunneling/ResonanceFlux.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.resonance_threshold"
+      file: "LeanPool/BarrierTunneling/ResonanceFlux.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.flux_balance_resonant"
+      file: "LeanPool/BarrierTunneling/ResonanceFlux.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.flux_balance_amplitudes"
+      file: "LeanPool/BarrierTunneling/ResonanceFlux.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.identifiability_tradeoff"
+      file: "LeanPool/BarrierTunneling/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.identifiability_restored"
+      file: "LeanPool/BarrierTunneling/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.falsification_criteria"
+      file: "LeanPool/BarrierTunneling/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BarrierTunneling.capstone_barrier_tunneling"
+      file: "LeanPool/BarrierTunneling/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) assisted with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared model assumptions. The
+    barrier is n lattice sites with per-site amplitude factor
+    q in (0,1); transmission is the squared amplitude ratio.
+    Resonance is modelled by the declared detuning formula
+    x/(x+d) with x=(q^n)^2, not derived from a wave equation.
+    Overlap with BounceInterface: that project proves the
+    sharp-interface reflection law from an impedance ratio;
+    this project contains no impedance ratio or
+    single-interface reflection coefficient and studies
+    finite-thickness evanescent suppression instead.
+    DefectBoundState is likewise distinct: no bound-state
+    energy or defect profile appears here.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with
+    all arguments in a forall telescope; Submission differs
+    from Challenge only in proof terms, each a single
+    identifier naming the original theorem, and imports the
+    core modules directly. Imports lists the root, core
+    modules, and Submission, excluding Challenge. Root
+    module is doc-only.
