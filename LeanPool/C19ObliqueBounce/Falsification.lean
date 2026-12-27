@@ -191,9 +191,8 @@ theorem capstone_c19_oblique_bounce :
     fun cx cy cz => uniform_symbol_eq_two_symbol cx cy cz,
     fun E rho1 rho2 cy cz => zSq_diff_bracket E rho1 rho2 cy cz,
     ?_, sign_flip_witness.2.2.2.2.1, axial_same_point_no_flip,
-    ?_, ?_, ?_⟩
+    oblique_witness_reflection, ?_, ?_⟩
   · rw [signBracket_zero_transverse]; grind
-  · unfold reflect; grind
   · unfold witnessStep; grind
   · unfold witnessStep; grind
 

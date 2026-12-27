@@ -290,6 +290,11 @@ theorem sign_flip_zero_transverse_iff (E rho1 rho2 : Rat)
   · intro hh
     apply h.mpr; grind
 
+/-- Reflection coefficient for the two positive rational witness impedances. -/
+theorem oblique_witness_reflection : reflect 1 (8 / 9) = -1 / 17 := by
+  unfold reflect BounceInterface.bounce
+  grind
+
 /-- Explicit sign-flip witness, exact rationals.
 Transverse mode `cy = cz = 0`, scaled energy `E = 6`,
 densities `rho1 = 1 < rho2 = 10 / 9`. Both sides propagate:
@@ -309,8 +314,8 @@ theorem sign_flip_witness :
     ∧ (0 < (1 : Rat) ∧ 0 < (8 / 9 : Rat)
         ∧ (1 : Rat) ^ 2 = 1 ∧ (8 / 9 : Rat) ^ 2 = 64 / 81
         ∧ reflect 1 (8 / 9) = -1 / 17) := by
-  unfold cxOf zSq transverseA transverseB reflect
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ⟨?_, ?_, ?_, ?_, ?_⟩⟩ <;> grind
+  unfold cxOf zSq transverseA transverseB
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ⟨?_, ?_, ?_, ?_, oblique_witness_reflection⟩⟩ <;> grind
 
 /-- Same densities and energy, axial mode: order follows
 density. The flip is a transverse-mode effect, not a density

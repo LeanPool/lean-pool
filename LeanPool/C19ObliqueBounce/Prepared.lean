@@ -158,8 +158,9 @@ theorem witness_prepared_flip :
     ∧ witnessStep.rho1 < witnessStep.rho2
     ∧ witnessStep.rho1 + witnessStep.p1
         = witnessStep.rho2 + witnessStep.p2 := by
-  unfold witnessStep reflect zSq transverseA transverseB
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> grind
+  unfold witnessStep zSq transverseA transverseB
+  refine ⟨oblique_witness_reflection, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    grind [oblique_witness_reflection]
 
 /-- Matching pair exists and is unique at the oblique
 impedances, importing the `BounceInterface` matching law. The

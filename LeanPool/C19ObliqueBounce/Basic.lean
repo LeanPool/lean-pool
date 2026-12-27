@@ -356,9 +356,11 @@ the interface) and let `cx` be the normal cosine. Then
 `A = 6 - cy - cz - cy*cz` and `B = 1 + cy + cz`. This affine
 form is what makes the oblique bounce exactly solvable. -/
 
+/-- Constant term of the normalized symbol as a function of the normal cosine. -/
 @[expose] def transverseA (cy cz : Rat) : Rat :=
   6 - cy - cz - cy * cz
 
+/-- Negative of the normal-cosine coefficient in the normalized symbol. -/
 @[expose] def transverseB (cy cz : Rat) : Rat :=
   1 + cy + cz
 
