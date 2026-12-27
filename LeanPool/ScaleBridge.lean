@@ -6,6 +6,12 @@ Authors: Joseph Bolle
 
 module
 
+public import LeanPool.ScaleBridge.Anchor
+public import LeanPool.ScaleBridge.Dimensionless
+public import LeanPool.ScaleBridge.Impedance
+public import LeanPool.ScaleBridge.Replication
+public import LeanPool.ScaleBridge.ThreeFront
+
 /-!
 # ScaleBridge: scale identifiability
 
@@ -28,7 +34,7 @@ The physical scale remains missing.
 Background only: Joseph Bolle, "The Scale Bridge Problem
 in the Superfluid Bubble Universe: From Lattice Mass to
 Physical Mass", Zenodo DOI 10.5281/zenodo.24612245. That
-published PDF is CC BY and is cited for background and
+published PDF is CC BY 4.0 and is cited for background and
 declared inputs only; this Lean development is original
 and does not formalize the PDF as a whole.
 
@@ -38,5 +44,8 @@ Markevitch and Murray 2001, ApJ 551, 160; RXCJ0352.9+1941
 from Sonkamble et al. 2024, arXiv:2404.19549. No measured
 reflection is claimed.
 
-Entry point: `LeanPool.ScaleBridge.Imports`.
+Entry point: `LeanPool.ScaleBridge`, which publicly
+imports the five implementation modules above. The
+generated `LeanPool.ScaleBridge.Imports` aggregate
+additionally lists Submission; Challenge is excluded.
 -/
