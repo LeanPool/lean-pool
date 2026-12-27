@@ -79,7 +79,7 @@ theorem iteratedBondHalo_c19_eq (g : C19Lattice Site)
         c19IteratedHalo g n (c19Halo g region)
       rw [bondHalo_c19_eq, ih]
 
-/-- Exact finite C19 domain of dependence for the two committed layers. -/
+/-- Agreement on the iterated C19 stencil halo suffices for agreement on the target region. -/
 theorem c19_pair_finite_domain (g : C19Lattice Site) (h : ℝ)
     (n : ℕ) (region : Site → Prop)
     {old now old' now' : State Site}

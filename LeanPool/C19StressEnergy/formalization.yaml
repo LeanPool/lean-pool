@@ -2,14 +2,16 @@ version: v0.4
 project:
   name: Native C19 energy transport and finite causal cones
   description: >-
-    From the unchanged two-field C19 action, exact regional interface power
-    yields a spatial energy-moment current. The centered native update obeys
-    the corresponding balance with its nonlinear work defect retained. C19
-    face and edge geometry fixes the parallel vector representation of each
-    directed bond power. The reciprocal two-field update has an exact finite
-    domain of dependence, including an extra boundary halo for regional energy.
-    C19 influence has explicit hop certificates and axis/Manhattan bounds.
-    Momentum stress and a continuum tensor limit remain open.
+    From the unchanged two-field C19 action, regional interface power yields
+    a spatial energy-moment current. For a nonzero time step, the centered
+    native update obeys the same balance with its nonlinear work defect.
+    Specializing the finite dot-product identity to C19 face and edge offsets
+    gives the parallel vector representation of directed bond power.
+    Agreement of both initial layers on the n-hop C19 stencil halo suffices
+    for field agreement after n updates. Regional energy agreement uses one
+    additional halo. Stencil reachability has path certificates with axis
+    and Manhattan hop bounds. Physical momentum stress and a continuum
+    tensor limit remain open.
   authors:
   - G. D. Partin
   license: MIT
