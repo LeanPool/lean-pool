@@ -1,0 +1,137 @@
+slug: superasymmetry-flow-density
+
+title: "Superasymmetry: symmetry relative to density and flow rate"
+
+summary: >-
+  Exact rational formalization of a candidate
+  two-sector flux balance. Densities and flow rates
+  are declared inputs; no added numbers. Balance is
+  equal flux, not equal density: density asymmetry
+  plus flow asymmetry is exactly twice the imbalance
+  over total density times total flow, so balance is
+  exact cancellation of the two asymmetries, equal
+  densities balance exactly when flow rates match,
+  and balanced unequal flow forces unequal densities
+  in exact inverse ratio, slower sector denser. The
+  equilibrium at fixed total is unique. A
+  declared-gain transfer step conserves total density
+  exactly and multiplies imbalance, deviations, and
+  asymmetry gap by exactly 1-g, with closed forms,
+  energy dissipation, tolerance attainment,
+  finite-arrival characterization, driven attainment,
+  critical and unstable regimes, positivity, swap and
+  scaling symmetry, readout obstruction, and kill
+  criteria. Distinct from channel-consensus packages:
+  the sectors are two sides of one flux balance, not
+  estimates of one quantity. C19 foundation is Greg
+  D. Partin's construction, credited distinctly, not
+  a coauthor, no C19 result used. Candidate model
+  only; physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.SuperasymmetryFlowDensity
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: SuperasymmetryFlowDensity original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/superasymmetry-flow-density
+  license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote
+  most of the Lean proofs and carried out the formalization
+  and pool port. Joe Bolle is responsible for the submission,
+  on branch malahydeal/superasymmetry-flow-density of
+  malahydeal/lean-pool. Licenses distinct: this Lean source
+  Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
+  Partin MIT, credited distinctly, not a coauthor, no C19
+  result used. No added numbers: declared inputs only.
+
+main_declarations:
+  - LeanPool.SuperasymmetryFlowDensity.balance_characterization
+  - LeanPool.SuperasymmetryFlowDensity.equilibrium_state
+  - LeanPool.SuperasymmetryFlowDensity.step_transfer
+  - LeanPool.SuperasymmetryFlowDensity.closed_form_evolution
+  - LeanPool.SuperasymmetryFlowDensity.asymmetry_evolution
+  - LeanPool.SuperasymmetryFlowDensity.dissipation
+  - LeanPool.SuperasymmetryFlowDensity.balance_attainment
+  - LeanPool.SuperasymmetryFlowDensity.finite_arrival_characterization
+  - LeanPool.SuperasymmetryFlowDensity.driven_attainment
+  - LeanPool.SuperasymmetryFlowDensity.critical_and_unstable_regimes
+  - LeanPool.SuperasymmetryFlowDensity.positivity_and_bounds
+  - LeanPool.SuperasymmetryFlowDensity.swap_and_scaling_symmetry
+  - LeanPool.SuperasymmetryFlowDensity.readout_obstruction
+  - LeanPool.SuperasymmetryFlowDensity.falsification_kill_criteria
+  - LeanPool.SuperasymmetryFlowDensity.capstone_superasymmetry
+
+main_results:
+  - declaration: LeanPool.SuperasymmetryFlowDensity.balance_characterization
+    informal: >-
+      Balance is equal flux, exactly cancellation of density asymmetry by flow asymmetry; equal densities balance iff flow rates equal; balanced unequal flow forces unequal density, slower sector denser; asymmetries bounded.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.equilibrium_state
+    informal: >-
+      Equilibrium at same total: exact balance, positive, inverse-ratio densities, flow ratio recovered from density ratio, unique.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.step_transfer
+    informal: >-
+      Transfer step conserves total exactly, imbalance and deviations multiply by exactly 1-g, still iff zero gain or balance, balance fixed.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.closed_form_evolution
+    informal: >-
+      Exact closed forms at every time for total, imbalance, both densities, equilibrium invariant.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.asymmetry_evolution
+    informal: >-
+      Density asymmetry relaxes toward negative flow asymmetry with exact deviation factor.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.dissipation
+    informal: >-
+      Weighted imbalance energy nonnegative, zero iff balance, squared-factor dissipation step and closed form.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.balance_attainment
+    informal: >-
+      Stable gain attains equilibrium densities and balance within every declared tolerance.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.finite_arrival_characterization
+    informal: >-
+      Exact finite arrival iff prior balance or critical gain with at least one step.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.driven_attainment
+    informal: >-
+      Declared drive conserves total, unique drive attains any target imbalance or equilibrium in one step.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.critical_and_unstable_regimes
+    informal: >-
+      Frozen at zero gain, sign preserved and shrunk below critical, one-step balance at critical, sign flip above, magnitude preserved at twice critical, growth above.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.positivity_and_bounds
+    informal: >-
+      Unit gain interval: convex step toward equilibrium, densities nonnegative always, deviation never grows, sectors bounded by total.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.swap_and_scaling_symmetry
+    informal: >-
+      Swap negates asymmetries and commutes with evolution; common scaling preserves balance and asymmetries; one-sided flow scaling breaks balance.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.readout_obstruction
+    informal: >-
+      Density alone and flow alone cannot determine balance; equal densities balance iff flow rates match.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.falsification_kill_criteria
+    informal: >-
+      Kill criteria: total fixed, sign never flips, magnitude and energy strictly drop, finite balance forces critical gain, equilibrium ratios exact. Mismatch kills, no refit.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.capstone_superasymmetry
+    informal: >-
+      Capstone: asymmetry cancellation, unique equilibrium inverse ratio, exact evolution, attainment, dissipation, readout obstruction. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - symmetry
+  - falsification
+
+msc:
+  - 85A05
+  - 37N10
