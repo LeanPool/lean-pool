@@ -195,7 +195,7 @@ theorem prime_of_mem_principalGrading_wpow {γ : NatOrdinal} {y : PrincipalSubri
           rw [decomposableAt_wpow_eq_bot, Submodule.mem_bot, Finsupp.linearCombination_unique,
             smul_eq_zero] at hdec
           have h0 : c default = 0 := hdec.resolve_right hy0
-          exact Finsupp.ext fun u ↦ by rw [Subsingleton.elim u default, h0, Finsupp.zero_apply]
+          exact Finsupp.ext fun u ↦ by rw [Subsingleton.elim u default, h0, zero_apply]
   have hX : algEquivOfIsMinimalSystem hmin (X (e ())) = y := by
     rw [algEquivOfIsMinimalSystem_apply, aeval_X, hx']
   rw [← hX]

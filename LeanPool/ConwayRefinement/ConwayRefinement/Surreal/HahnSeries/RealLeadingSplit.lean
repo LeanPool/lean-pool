@@ -280,14 +280,14 @@ theorem splitTruncation_mapRealDomainToSurreal
           apply sub_eq_iff_eq_add.mpr
           simpa [add_comm] using hqeq
         have hzero := Submodule.disjoint_def.mp Surreal.disjoint_ball_realStratum
-          (b : Surreal.{u}) b.2 hrealB
+          (b : Surreal.{u}) b.property hrealB
         exact hb (Subtype.ext hzero)
       simp only [ofLex_toLex]
       rw [hleft]
       change 0 = (HahnSeries.C ((a : R⟦ℝ⟧).coeff r)).coeff b
       exact (HahnSeries.coeff_single_of_ne hb).symm
   · exact (HahnEmbedding.ArchimedeanStrata.stratumLexBallEquivClosedBall
-      (Surreal.archimedeanStrataWithReal u) Surreal.realFiniteClass (toLex (e r, b))).2
+      (Surreal.archimedeanStrataWithReal u) Surreal.realFiniteClass (toLex (e r, b))).property
 
 /-- A real-supported constant-one series gives an irreducible surreal truncation-integer-part
 element when its coefficient extension to the infinitesimal Hahn field is irreducible. -/
@@ -480,7 +480,7 @@ variable (ha : constantCoeff a ∈ Surreal.realIntegerSubring)
 
 /-- The signed Conway normal form of `ofRealSeries a ha` is `a` with surreal exponents. -/
 theorem toSignedFullHahnSeries_ofRealSeries :
-    (ofRealSeries.{u} a ha).1.toSignedFullHahnSeries = mapRealDomainToSurreal a := by
+    (ofRealSeries.{u} a ha).val.toSignedFullHahnSeries = mapRealDomainToSurreal a := by
   have h := signedSmallSupportIntegerPartRingEquiv.apply_symm_apply (boundedOfRealSeries a ha)
   rw [signedSmallSupportIntegerPartRingEquiv_apply] at h
   have hraw := congrArg (fun q : SignedSmallSupportIntegerPart.{u} ↦
@@ -498,7 +498,8 @@ theorem toSignedNonpositiveHahn_ofRealSeries :
 /-- The Conway normal form of `ofRealSeries a ha` has the support order type of `a`, lifted to
 the universe of the surreal model. -/
 theorem length_ofRealSeries :
-    (ofRealSeries.{u} a ha).1.length = Ordinal.lift.{u, 0} (a : ℝ⟦ℝ⟧).supportOrderType := by
+    (ofRealSeries.{u} a ha).val.length =
+      Ordinal.lift.{u, 0} (a : ℝ⟦ℝ⟧).supportOrderType := by
   apply Ordinal.lift_inj.{u + 1, u}.mp
   rw [Ordinal.lift_lift]
   exact Surreal.lift_length_of_toSignedFullHahnSeries_eq (toSignedFullHahnSeries_ofRealSeries a ha)

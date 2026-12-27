@@ -174,13 +174,14 @@ functional equal to `1` at the `m`-th vector and `0` at the others. -/
 theorem _root_.LinearIndependent.exists_dual_apply_eq {V : Type*} [AddCommGroup V] [Module K V]
     {ι : Type*} [DecidableEq ι] {v : ι → V} (hv : LinearIndependent K v) (m : ι) :
     ∃ φ : V →ₗ[K] K, ∀ i, φ (v i) = if i = m then 1 else 0 := by
-  obtain ⟨φ, hφ⟩ := LinearMap.exists_extend ((Finsupp.lapply m) ∘ₗ hv.repr)
+  obtain ⟨φ, hφ⟩ := LinearMap.exists_extend (FunLike.evalLinearMap K (ι →₀ K) m ∘ₗ hv.repr)
   refine ⟨φ, fun i ↦ ?_⟩
   have h := congrArg (fun f : Submodule.span K (Set.range v) →ₗ[K] K ↦
     f ⟨v i, Submodule.subset_span (Set.mem_range_self i)⟩) hφ
   simp only [LinearMap.comp_apply, Submodule.subtype_apply] at h
   rw [h, hv.repr_eq_single i ⟨v i, Submodule.subset_span (Set.mem_range_self i)⟩ rfl,
-    Finsupp.lapply_apply, Finsupp.single_apply]
+    FunLike.evalLinearMap_apply, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 variable (K) in
 /-- The `K(ℝ^{≤0})`-coordinate of `RV̂ ≅ P̂ ⊗ K(ℝ^{≤0})` along a linear functional
@@ -223,7 +224,7 @@ theorem rvProjection_finiteSupportGradedEmbedding
     rw [← ordinalValueDegree_le_coe_iff]
     refine (ordinalValueDegree_le_degree _).trans ?_
     rw [WithBot.coe_zero, HahnSeries.degree_le_zero_iff]
-    exact (mem_finiteSupportSubring_iff (p : Series K)).mp p.2
+    exact (mem_finiteSupportSubring_iff (p : Series K)).mp p.property
   rw [finiteSupportGradedEmbedding_eq_homogeneousMk, MaxAddDegree.homogeneousMk_apply,
     rvProjection_of, degreeLayerToPrincipalComponent_componentMk,
     gradeClass_eq_homogeneousMk hcut, MaxAddDegree.homogeneousMk_apply]
@@ -236,7 +237,7 @@ theorem rvProjection_finiteSupportMonomial_of_neg
   rw [rvProjection_finiteSupportGradedEmbedding]
   apply gradeClass_eq_zero_of_lt
   have heq : ((finiteSupportMonomial (K := K) g : Berarducci.FiniteSupportRing (K := K)) :
-      Series K) = single (g : ℝ) 1 g.2 :=
+      Series K) = single (g : ℝ) 1 g.property :=
     Subtype.ext ((coe_finiteSupportMonomial g).trans (coe_single _ _ _).symm)
   rw [heq, ordinalValue_of_mem_negativeMonomialIdeal (single_one_mem_negativeMonomialIdeal hg),
     NatOrdinal.wpow_zero]
@@ -281,7 +282,7 @@ theorem rvProjection_blockForm [CharZero K] {ι : Type*} [Fintype ι]
       rvProjection_finiteSupportMonomial_zero, mul_one]
   · intro i _ hi
     have hneg : ((δ i : exponentMonoid ℝ) : ℝ) < 0 := by
-      rcases lt_or_eq_of_le (show ((δ i : exponentMonoid ℝ) : ℝ) ≤ 0 from (δ i).2) with h | h
+      rcases lt_or_eq_of_le (show ((δ i : exponentMonoid ℝ) : ℝ) ≤ 0 from (δ i).property) with h | h
       · exact h
       · exact absurd (hδ i (Subtype.ext h)) hi
     rw [map_mul, rvProjection_finiteSupportMonomial_of_neg hneg, mul_zero]
@@ -411,7 +412,7 @@ theorem exists_isMonomial_factor_of_mul_eq [CharZero K] {n : NatOrdinal}
   rw [← hp₁, ← hp₂, ← map_mul] at hsplit
   have hp₁p₂ : p₁ * p₂ = finiteSupportMonomial γ :=
     finiteSupportGradedEmbedding_injective K hsplit.symm
-  have hγ0 : ((γ : exponentMonoid ℝ) : ℝ) ≤ 0 := γ.2
+  have hγ0 : ((γ : exponentMonoid ℝ) : ℝ) ≤ 0 := γ.property
   have hp₁p₂' : (p₁ : Series K) * (p₂ : Series K) = single (γ : ℝ) (1 : K) hγ0 := by
     have h1 := congrArg Subtype.val hp₁p₂
     rw [Subring.coe_mul] at h1

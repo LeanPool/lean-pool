@@ -109,10 +109,10 @@ def commonTailSubtypeOrderIso (T : Set (FiniteArchimedeanClass G)) :
     commonTail T ≃o _root_.FiniteArchimedeanClass.tailSubmodule ℚ T where
   toFun x := ⟨x, by
     rw [← commonTail_eq_tailSubmodule (G := G) T]
-    exact x.2⟩
+    exact x.property⟩
   invFun x := ⟨x, by
     rw [commonTail_eq_tailSubmodule (G := G) T]
-    exact x.2⟩
+    exact x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_rel_iff' := Iff.rfl
@@ -244,7 +244,7 @@ private theorem stratum_orderAddEquiv_real_of_isKappaSaturated
     have hqᵣR : ((qᵣ • a : S) : G) ∈ R := ⟨qᵣ, hqᵣ', rfl⟩
     have hstratumClosed (z : S) : (z : G) ∈ FiniteArchimedeanClass.closedBall ℚ c := by
       rw [← s.ball_sup_stratum_eq c]
-      exact Submodule.mem_sup_right z.2
+      exact Submodule.mem_sup_right z.property
     have hxclosed : x ∈ FiniteArchimedeanClass.closedBall ℚ c := by
       have hl := hstratumClosed (qₗ • a)
       have hr := hstratumClosed (qᵣ • a)
@@ -339,17 +339,17 @@ private theorem completeSpace_tailQuotient_of_isKappaSaturated
   let : Nonempty T := Set.nonempty_coe_sort.mpr hT.1
   let Q := G ⧸ commonTail T
   let ε : T → Q := fun c ↦
-    Submodule.Quotient.mk (FiniteArchimedeanClass.positiveRepresentative c.1)
+    Submodule.Quotient.mk (FiniteArchimedeanClass.positiveRepresentative c.val)
   have hε : ∀ c, 0 < ε c := by
     intro c
     apply ConvexQuotient.mk_lt_mk_iff.mpr
-    refine ⟨FiniteArchimedeanClass.positiveRepresentative_pos c.1, ?_⟩
+    refine ⟨FiniteArchimedeanClass.positiveRepresentative_pos c.val, ?_⟩
     intro hmem
-    have hmem' : FiniteArchimedeanClass.positiveRepresentative c.1 ∈
+    have hmem' : FiniteArchimedeanClass.positiveRepresentative c.val ∈
         (commonTail T).toAddSubgroup := by
       simpa only [sub_zero] using hmem
-    have hmem'' : FiniteArchimedeanClass.positiveRepresentative c.1 ∈ commonTail T := hmem'
-    obtain ⟨d, hdT, hcd⟩ := hT.2 c.1 c.2
+    have hmem'' : FiniteArchimedeanClass.positiveRepresentative c.val ∈ commonTail T := hmem'
+    obtain ⟨d, hdT, hcd⟩ := hT.2 c.val c.property
     have hdle := mem_commonTail_iff.mp hmem'' ⟨d, hdT⟩
     rw [FiniteArchimedeanClass.mk_positiveRepresentative] at hdle
     exact (not_le_of_gt hcd) hdle
@@ -396,7 +396,7 @@ private theorem cofinal_commonTail_of_isKappaSaturated
   have hscard : #s < κ := lt_of_not_ge hcard
   let L : Set G := {0} ∪ ((↑) : commonTail T → G) '' s
   let R : Set G := Set.range fun p : T × ℕ ↦
-    ((p.2 + 1 : ℚ)⁻¹) • FiniteArchimedeanClass.positiveRepresentative p.1.1
+    ((p.2 + 1 : ℚ)⁻¹) • FiniteArchimedeanClass.positiveRepresentative p.1.val
   have hLcard : #L < κ := by
     refine (Cardinal.mk_union_le _ _).trans_lt ?_
     apply Cardinal.add_lt_of_lt hκ.le
@@ -410,39 +410,39 @@ private theorem cofinal_commonTail_of_isKappaSaturated
     obtain rfl | ⟨z, hz, rfl⟩ := hx
     · obtain ⟨⟨c, n⟩, rfl⟩ := hy
       exact smul_pos (inv_pos.mpr (by positivity))
-        (FiniteArchimedeanClass.positiveRepresentative_pos c.1)
+        (FiniteArchimedeanClass.positiveRepresentative_pos c.val)
     · obtain ⟨⟨c, n⟩, rfl⟩ := hy
       by_cases hz0 : (z : G) = 0
       · rw [hz0]
         exact smul_pos (inv_pos.mpr (by positivity))
-          (FiniteArchimedeanClass.positiveRepresentative_pos c.1)
-      obtain ⟨d, hdT, hcd⟩ := hT.2 c.1 c.2
+          (FiniteArchimedeanClass.positiveRepresentative_pos c.val)
+      obtain ⟨d, hdT, hcd⟩ := hT.2 c.val c.property
       have hzTail : (z : G) ∈ FiniteArchimedeanClass.tailKernel T :=
-        (FiniteArchimedeanClass.mem_tailSubmodule_iff (K := ℚ)).mp z.2
-      have hdz : d.1 ≤ ArchimedeanClass.mk (z : G) :=
+        (FiniteArchimedeanClass.mem_tailSubmodule_iff (K := ℚ)).mp z.property
+      have hdz : d.val ≤ ArchimedeanClass.mk (z : G) :=
         FiniteArchimedeanClass.mem_tailKernel_iff.mp hzTail ⟨d, hdT⟩
-      have hcd' : c.1.1 < d.1 := hcd
-      have hcz : c.1.1 < ArchimedeanClass.mk (z : G) := hcd'.trans_le hdz
+      have hcd' : c.val.val < d.val := hcd
+      have hcz : c.val.val < ArchimedeanClass.mk (z : G) := hcd'.trans_le hdz
       rcases le_total (z : G) 0 with hzneg | hznonneg
       · exact hzneg.trans_lt (smul_pos (inv_pos.mpr (by positivity))
-          (FiniteArchimedeanClass.positiveRepresentative_pos c.1))
+          (FiniteArchimedeanClass.positiveRepresentative_pos c.val))
       · apply ArchimedeanClass.lt_of_mk_lt_mk_of_nonneg
         · rw [ArchimedeanClass.mk_smul _ (inv_ne_zero (by positivity)),
             FiniteArchimedeanClass.mk_positiveRepresentative]
           exact hcz
         · exact smul_nonneg (inv_nonneg.mpr (by positivity))
-            (FiniteArchimedeanClass.positiveRepresentative_pos c.1).le
+            (FiniteArchimedeanClass.positiveRepresentative_pos c.val).le
   obtain ⟨y, hyL, hyR⟩ := hG L R hLcard hRcard hLR
   have hypos : 0 < y := hyL 0 (Set.mem_union_left _ (Set.mem_singleton 0))
   have hyright (c : T) (n : ℕ) :
-      y < ((n + 1 : ℚ)⁻¹) • FiniteArchimedeanClass.positiveRepresentative c.1 :=
+      y < ((n + 1 : ℚ)⁻¹) • FiniteArchimedeanClass.positiveRepresentative c.val :=
     hyR _ (Set.mem_range_self (c, n))
   have hyTail : y ∈ commonTail T := by
     rw [FiniteArchimedeanClass.mem_tailSubmodule_iff,
       FiniteArchimedeanClass.mem_tailKernel_iff]
     intro c
-    obtain ⟨d, hdT, hcd⟩ := hT.2 c.1 c.2
-    have hcd' : c.1.1 < d.1 := hcd
+    obtain ⟨d, hdT, hcd⟩ := hT.2 c.val c.property
+    have hcd' : c.val.val < d.val := hcd
     apply hcd'.le.trans
     rw [← FiniteArchimedeanClass.mk_positiveRepresentative d,
       ArchimedeanClass.mk_le_mk]
@@ -560,8 +560,8 @@ theorem generatesFractionField_iff_fracSubring_eq_top (Z : Subring R) :
     intro x _
     obtain ⟨a, b, _hb, rfl⟩ := h x
     rw [div_eq_mul_inv]
-    exact (Subring.fracSubring Z).mul_mem (Subring.le_fracSubring a.2)
-      (Subring.inv_mem_fracSubring (Subring.le_fracSubring b.2))
+    exact (Subring.fracSubring Z).mul_mem (Subring.le_fracSubring a.property)
+      (Subring.inv_mem_fracSubring (Subring.le_fracSubring b.property))
   · intro h x
     have hx : x ∈ Subring.fracSubring Z := by rw [h]; trivial
     obtain ⟨b, hb, hb0, hbx⟩ := Subring.exists_den hx
@@ -584,7 +584,7 @@ theorem isFractionFieldOfHahnIntegerPart_iff_fracSubring_eq_top
   · intro h
     apply top_unique
     intro x _
-    obtain ⟨a₀, b₀, ha₀, hb₀, hb₀ne, hx⟩ := h (x : HahnSeries G R) x.2
+    obtain ⟨a₀, b₀, ha₀, hb₀, hb₀ne, hx⟩ := h (x : HahnSeries G R) x.property
     have ha₀' := (mem_hahnIntegerPart_iff.mp ha₀)
     have hb₀' := (mem_hahnIntegerPart_iff.mp hb₀)
     let a : HahnSeries.CardSuppLTField (G := G) (R := R) (κ := κ) := ⟨a₀, ha₀'.1⟩
@@ -614,11 +614,11 @@ theorem isFractionFieldOfHahnIntegerPart_iff_fracSubring_eq_top
     refine ⟨((b * X : HahnSeries.CardSuppLTField (G := G) (R := R) (κ := κ)) :
         HahnSeries G R), (b : HahnSeries G R), ?_, ?_, hb0', ?_⟩
     · rw [mem_hahnIntegerPart_iff]
-      exact ⟨(b * X).2,
+      exact ⟨(b * X).property,
         (HahnSeries.mem_cardSuppLTTruncationIntegerPart.mp hbX).1,
         (HahnSeries.mem_cardSuppLTTruncationIntegerPart.mp hbX).2⟩
     · rw [mem_hahnIntegerPart_iff]
-      exact ⟨b.2,
+      exact ⟨b.property,
         (HahnSeries.mem_cardSuppLTTruncationIntegerPart.mp hbS).1,
         (HahnSeries.mem_cardSuppLTTruncationIntegerPart.mp hbS).2⟩
     · change x = ((b : HahnSeries G R) * x) / (b : HahnSeries G R)
@@ -812,7 +812,7 @@ theorem of_assumptions : HahnIntegerPartRefinementCriterion (G := G) (R := R) :=
     constructor
     · rintro ⟨y, hy, rfl⟩
       have hy' := (HahnSeries.mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp hy
-      exact ⟨y.2, hy'.1, hy'.2⟩
+      exact ⟨y.property, hy'.1, hy'.2⟩
     · rintro ⟨hxcard, hxsupp, hxzero⟩
       refine ⟨⟨x, hxcard⟩, ?_, rfl⟩
       exact (HahnSeries.mem_cardSuppLTTruncationIntegerPart (Z := Z)).mpr ⟨hxsupp, hxzero⟩

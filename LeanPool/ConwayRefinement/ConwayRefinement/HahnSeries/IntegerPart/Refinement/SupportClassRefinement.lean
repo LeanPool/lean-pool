@@ -39,16 +39,16 @@ private theorem mk_finiteArchimedeanClasses_lt
       (G := G) (R := R) (κ := κ) Z)
     (T₀ : Set (ArchimedeanClass G))
     (hT₀ : T₀ ⊆ ArchimedeanClass.mk '' (a : HahnSeries G R).support) :
-    #{q : FiniteArchimedeanClass G | q.1 ∈ T₀} < κ := by
-  let T : Set (FiniteArchimedeanClass G) := {q | q.1 ∈ T₀}
+    #{q : FiniteArchimedeanClass G | q.val ∈ T₀} < κ := by
+  let T : Set (FiniteArchimedeanClass G) := {q | q.val ∈ T₀}
   have supportRep_exists (q : T) : ∃ g : (a : HahnSeries G R).support,
-      ArchimedeanClass.mk (g : G) = q.1.1 := by
-    obtain ⟨g, hg, hgq⟩ := hT₀ q.2
+      ArchimedeanClass.mk (g : G) = q.val.val := by
+    obtain ⟨g, hg, hgq⟩ := hT₀ q.property
     exact ⟨⟨g, hg⟩, hgq⟩
   let supportRep (q : T) : (a : HahnSeries G R).support :=
     Classical.choose (supportRep_exists q)
   have supportRep_spec (q : T) :
-      ArchimedeanClass.mk (supportRep q : G) = q.1.1 :=
+      ArchimedeanClass.mk (supportRep q : G) = q.val.val :=
     Classical.choose_spec (supportRep_exists q)
   have supportRep_injective : Function.Injective supportRep := by
     intro q r hqr
@@ -57,7 +57,7 @@ private theorem mk_finiteArchimedeanClasses_lt
     exact (supportRep_spec q).symm.trans
       ((congrArg (fun z : (a : HahnSeries G R).support ↦
         ArchimedeanClass.mk (z : G)) hqr).trans (supportRep_spec r))
-  exact (Cardinal.mk_le_of_injective supportRep_injective).trans_lt a.1.2
+  exact (Cardinal.mk_le_of_injective supportRep_injective).trans_lt a.val.property
 
 /-- A bounded nonpositive four-factor refinement after restriction to one closed
 Archimedean class in a specified family. -/
@@ -119,7 +119,7 @@ private theorem exists_nonpositive_closed_class_refinement_of_complete_tail_quot
         (FiniteArchimedeanClass.TailQuotient T) K) :
           HahnSeries (FiniteArchimedeanClass.TailQuotient T) K).cardSupp < κ := by
     have hx := (HahnSeries.mem_cardSuppLTSubfield
-      (Γ := FiniteArchimedeanClass.TailQuotient T) (R := K) (κ := κ)).mp x.1.2
+      (Γ := FiniteArchimedeanClass.TailQuotient T) (R := K) (κ := κ)).mp x.val.property
     simpa only [toN,
       HahnSeries.CardSuppLTTruncationIntegerPart.coe_toNonpositiveRingHom] using hx
   rw [HasNonpositiveClosedClassRefinement]
@@ -143,20 +143,20 @@ private theorem exists_nonpositive_refinement_at_support_class
       (G := G) (R := R) (κ := κ) Z)
     (habcd : a * b = c * d)
     (haclasses : ArchimedeanClass.mk '' (a : HahnSeries G R).support = T₀ ∪ T₁)
-    [Nonempty {q : FiniteArchimedeanClass G | q.1 ∈ T₀}]
+    [Nonempty {q : FiniteArchimedeanClass G | q.val ∈ T₀}]
     [CompleteSpace (FiniteArchimedeanClass.TailQuotient
-      {q : FiniteArchimedeanClass G | q.1 ∈ T₀})] :
-    let T : Set (FiniteArchimedeanClass G) := {q | q.1 ∈ T₀}
+      {q : FiniteArchimedeanClass G | q.val ∈ T₀})] :
+    let T : Set (FiniteArchimedeanClass G) := {q | q.val ∈ T₀}
     let P := FiniteArchimedeanClass.tailSubmodule ℚ T
     let S := HahnSeries.cardSuppLTTruncationIntegerPart (G := P) (R := R) (κ := κ) Z
     let E := HahnSeries.cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv
       (R := R) (κ := κ) P Z
     let U : Set (FiniteArchimedeanClass (FiniteArchimedeanClass.TailQuotient T)) :=
-      {q | q.1 ∈ ArchimedeanClass.mk ''
+      {q | q.val ∈ ArchimedeanClass.mk ''
         (HahnSeries.convexQuotientSplitRingEquiv P (a : HahnSeries G R)).support}
     HasNonpositiveClosedClassRefinement S U (E a) (E b) (E c) (E d) := by
   classical
-  let T : Set (FiniteArchimedeanClass G) := {q | q.1 ∈ T₀}
+  let T : Set (FiniteArchimedeanClass G) := {q | q.val ∈ T₀}
   let P := FiniteArchimedeanClass.tailSubmodule ℚ T
   let InnerField := HahnSeries.CardSuppLTField (G := P) (R := R) (κ := κ)
   let S := HahnSeries.cardSuppLTTruncationIntegerPart (G := P) (R := R) (κ := κ) Z
@@ -170,11 +170,11 @@ private theorem exists_nonpositive_refinement_at_support_class
     simpa only [A, B, C, D, map_mul] using congrArg E habcd
   have hT : ∀ x ∈ T, ∃ y ∈ T, x < y := by
     intro x hx
-    obtain ⟨y, hy, hxy⟩ := hT₀gt x.1 hx
+    obtain ⟨y, hy, hxy⟩ := hT₀gt x.val hx
     obtain ⟨z, hz, hyz⟩ := hT₀gt y hy
     exact ⟨⟨y, ne_top_of_lt hyz⟩, hy, hxy⟩
   let U : Set (FiniteArchimedeanClass (FiniteArchimedeanClass.TailQuotient T)) :=
-    {q | q.1 ∈ ArchimedeanClass.mk ''
+    {q | q.val ∈ ArchimedeanClass.mk ''
       (HahnSeries.convexQuotientSplitRingEquiv P (a : HahnSeries G R)).support}
   have hU : IsCofinal U := HahnSeries.isCofinal_supportArchimedeanClasses_convexQuotientSplit
     T₀ T₁ hT₀gt (a : HahnSeries G R) haclasses
@@ -197,7 +197,7 @@ private def HasClosedClassNormalization
       (G := G) (R := K) (κ := κ) S) : Prop :=
   a * b = c * d ∧
   IsPrimal (⟨(a : K⟦G⟧).coeff 0,
-    ((HahnSeries.mem_cardSuppLTTruncationIntegerPart (Z := S)).mp a.2).2⟩ : S) ∧
+    ((HahnSeries.mem_cardSuppLTTruncationIntegerPart (Z := S)).mp a.property).2⟩ : S) ∧
   Subring.fracSubring S = ⊤ ∧
   ∀ q ∈ U, closedClassRestrict S q a ≠ 0
 
@@ -249,19 +249,19 @@ private theorem has_closed_class_normalization_at_support_classes
     (htailfrac :
       Subring.fracSubring (HahnSeries.cardSuppLTTruncationIntegerPart
         (G := FiniteArchimedeanClass.tailSubmodule ℚ
-          {q : FiniteArchimedeanClass G | q.1 ∈ T₀})
+          {q : FiniteArchimedeanClass G | q.val ∈ T₀})
         (R := R) (κ := κ) Z) = ⊤) :
-    let T : Set (FiniteArchimedeanClass G) := {q | q.1 ∈ T₀}
+    let T : Set (FiniteArchimedeanClass G) := {q | q.val ∈ T₀}
     let P := FiniteArchimedeanClass.tailSubmodule ℚ T
     let S := HahnSeries.cardSuppLTTruncationIntegerPart
       (G := P) (R := R) (κ := κ) Z
     let E := HahnSeries.cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv
       (R := R) (κ := κ) P Z
     let U : Set (FiniteArchimedeanClass (FiniteArchimedeanClass.TailQuotient T)) :=
-      {q | q.1 ∈ ArchimedeanClass.mk ''
+      {q | q.val ∈ ArchimedeanClass.mk ''
         (HahnSeries.convexQuotientSplitRingEquiv P (a : HahnSeries G R)).support}
     HasClosedClassNormalization S U (E a) (E b) (E c) (E d) := by
-  let T : Set (FiniteArchimedeanClass G) := {q | q.1 ∈ T₀}
+  let T : Set (FiniteArchimedeanClass G) := {q | q.val ∈ T₀}
   let P := FiniteArchimedeanClass.tailSubmodule ℚ T
   let InnerField := HahnSeries.CardSuppLTField (G := P) (R := R) (κ := κ)
   let S := HahnSeries.cardSuppLTTruncationIntegerPart (G := P) (R := R) (κ := κ) Z
@@ -326,22 +326,22 @@ theorem exists_closed_class_refinement_at_support_class
       (G := G) (R := R) (κ := κ) Z)
     (habcd : a * b = c * d)
     (haclasses : ArchimedeanClass.mk '' (a : HahnSeries G R).support = T₀ ∪ T₁)
-    [Nonempty {q : FiniteArchimedeanClass G | q.1 ∈ T₀}]
+    [Nonempty {q : FiniteArchimedeanClass G | q.val ∈ T₀}]
     [CompleteSpace (FiniteArchimedeanClass.TailQuotient
-      {q : FiniteArchimedeanClass G | q.1 ∈ T₀})]
+      {q : FiniteArchimedeanClass G | q.val ∈ T₀})]
     (htailfrac :
       Subring.fracSubring (HahnSeries.cardSuppLTTruncationIntegerPart
         (G := FiniteArchimedeanClass.tailSubmodule ℚ
-          {q : FiniteArchimedeanClass G | q.1 ∈ T₀})
+          {q : FiniteArchimedeanClass G | q.val ∈ T₀})
         (R := R) (κ := κ) Z) = ⊤) :
-    let T : Set (FiniteArchimedeanClass G) := {q | q.1 ∈ T₀}
+    let T : Set (FiniteArchimedeanClass G) := {q | q.val ∈ T₀}
     let P := FiniteArchimedeanClass.tailSubmodule ℚ T
     let S := HahnSeries.cardSuppLTTruncationIntegerPart
       (G := P) (R := R) (κ := κ) Z
     let E := HahnSeries.cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv
       (R := R) (κ := κ) P Z
     ∃ q : FiniteArchimedeanClass (FiniteArchimedeanClass.TailQuotient T),
-      q.1 ∈ ArchimedeanClass.mk ''
+      q.val ∈ ArchimedeanClass.mk ''
         (HahnSeries.convexQuotientSplitRingEquiv P (a : HahnSeries G R)).support ∧
       ∃ e f g h : HahnSeries.cardSuppLTTruncationIntegerPart
           (G := FiniteArchimedeanClass.TailQuotient T)

@@ -50,14 +50,14 @@ example :
     scale_eq_one_div_three]
   norm_num
 
-example : (finitePowerOz 0).1.length = 2 := by
+example : (finitePowerOz 0).val.length = 2 := by
   rw [finitePowerOz_length]
   norm_num
 
-example : (finitePowerOz 1).1.length = ω + 1 := by
+example : (finitePowerOz 1).val.length = ω + 1 := by
   simpa using finitePowerOz_length 1
 
-example : (finitePowerOz 2).1.length = ω ^ (2 : Ordinal) + 1 :=
+example : (finitePowerOz 2).val.length = ω ^ (2 : Ordinal) + 1 :=
   finitePowerOz_length 2
 
 example : finitePowerOz 1 ≠ finitePowerOz 2 := by
@@ -65,11 +65,11 @@ example : finitePowerOz 1 ≠ finitePowerOz 2 := by
   have := finitePowerOz_injective h
   omega
 
-example (n : ℕ) : 0 ∉ ((finitePowerOz n).1 - 1).support :=
+example (n : ℕ) : 0 ∉ ((finitePowerOz n).val - 1).support :=
   zero_not_mem_finitePowerOz_sub_one_support n
 
 example (n : ℕ) :
-    (finitePowerFoil n).1.support = (finitePowerOz n).1.support :=
+    (finitePowerFoil n).val.support = (finitePowerOz n).val.support :=
   finitePowerFoil_support n
 
 example (n : ℕ) : ¬ ConwayRefinement.Standalone.Oz.IsReduced (finitePowerFoil n) :=

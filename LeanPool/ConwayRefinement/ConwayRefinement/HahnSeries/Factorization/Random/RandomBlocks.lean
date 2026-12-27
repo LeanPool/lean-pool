@@ -170,22 +170,23 @@ theorem isMutuallyCoefficientRandom_block [CharZero K] (hb : IsCoefficientRandom
     IsMutuallyCoefficientRandom d.block := by
   apply IsMutuallyCoefficientRandom.of
   have hpiece : ∀ p : coefficientIndex d.block,
-      d.exponent p.1.1 + p.1.2 ∈ ((d.piece p.1.1 : Series K) : K⟦ℝ⟧).support := by
+      d.exponent p.val.1 + p.val.2 ∈ ((d.piece p.val.1 : Series K) : K⟦ℝ⟧).support := by
     intro p
     rw [HahnSeries.mem_support, ← d.coeff_block]
-    exact (mem_coefficientIndex_iff d.block p.1).mp p.2
+    exact (mem_coefficientIndex_iff d.block p.val).mp p.property
   have hcoeff : ∀ p : coefficientIndex d.block,
-      ((d.block p.1.1 : Series K) : K⟦ℝ⟧).coeff p.1.2 =
-        (b : K⟦ℝ⟧).coeff (d.exponent p.1.1 + p.1.2) := fun p ↦ by
+      ((d.block p.val.1 : Series K) : K⟦ℝ⟧).coeff p.val.2 =
+        (b : K⟦ℝ⟧).coeff (d.exponent p.val.1 + p.val.2) := fun p ↦ by
     rw [d.coeff_eq_coeff_piece _ (hpiece p), d.coeff_block]
   let f : coefficientIndex d.block → (b : K⟦ℝ⟧).support := fun p ↦
-    ⟨d.exponent p.1.1 + p.1.2, by
+    ⟨d.exponent p.val.1 + p.val.2, by
       rw [HahnSeries.mem_support, ← hcoeff p]
-      exact (mem_coefficientIndex_iff d.block p.1).mp p.2⟩
+      exact (mem_coefficientIndex_iff d.block p.val).mp p.property⟩
   have hf : Function.Injective f := by
     intro p q hpq
-    have h : d.exponent p.1.1 + p.1.2 = d.exponent q.1.1 + q.1.2 := congrArg Subtype.val hpq
-    have hij : p.1.1 = q.1.1 := by
+    have h : d.exponent p.val.1 + p.val.2 = d.exponent q.val.1 + q.val.2 :=
+      congrArg Subtype.val hpq
+    have hij : p.val.1 = q.val.1 := by
       by_contra hne
       exact d.piece_disjoint hne (hpiece p) (h ▸ hpiece q)
     apply Subtype.ext
@@ -236,9 +237,9 @@ theorem isMutuallySupportRandom_block (hb : IsSupportRandom b) :
       ac_rfl
     have hpos : 0 < (L.indicatorFinsupp ℚ (d.exponent i + z) +
         L.indicatorFinsupp ℚ (d.exponent j)) ⟨_, hxL⟩ := by
-      rw [Finsupp.add_apply, L.indicatorFinsupp_apply_self hxL]
+      rw [add_apply, L.indicatorFinsupp_apply_self hxL]
       linarith [L.indicatorFinsupp_apply_nonneg (R := ℚ) (d.exponent j) ⟨_, hxL⟩]
-    rw [hrel, Finsupp.add_apply] at hpos
+    rw [hrel, add_apply] at hpos
     have hγi : L.indicatorFinsupp ℚ (d.exponent i) ⟨_, hxL⟩ = 0 := by
       apply L.indicatorFinsupp_apply_of_ne
       intro heq
@@ -258,10 +259,10 @@ theorem isMutuallySupportRandom_block (hb : IsSupportRandom b) :
     have hgS : ∀ z ∈ S, g z ≠ 0 := fun z hz ↦ (Finset.mem_filter.mp hz).2
     have hidx : ∀ z : supportClosureUnion d.block,
         ∃ i, (z : ℝ) ∈ closure ((d.block i : Series K) : K⟦ℝ⟧).support := fun z ↦
-      ((mem_supportClosureUnion_iff d.block z).mp z.2).1
+      ((mem_supportClosureUnion_iff d.block z).mp z.property).1
     choose idx hidx using hidx
     have hzne : ∀ z : supportClosureUnion d.block, (z : ℝ) ≠ 0 := fun z ↦
-      ((mem_supportClosureUnion_iff d.block z).mp z.2).2
+      ((mem_supportClosureUnion_iff d.block z).mp z.property).2
     have hzneg : ∀ z : supportClosureUnion d.block, (z : ℝ) < 0 := fun z ↦
       lt_of_le_of_ne (d.nonpos_of_mem_closure_block (idx z) (hidx z)) (hzne z)
     set ψ : supportClosureUnion d.block → ℝ := fun z ↦ d.exponent (idx z) + z with hψ
@@ -287,8 +288,7 @@ theorem isMutuallySupportRandom_block (hb : IsSupportRandom b) :
       simp only [hψ, add_sub_cancel_left]
     have hF0 : F = 0 := hinjL (by rw [hTF, map_zero])
     have hval := congrArg (fun f : L →₀ ℚ ↦ f ⟨ψ z₁, hψL z₁⟩) hF0
-    simp only [hF, Finsupp.finsetSum_apply, Finsupp.smul_apply, Finsupp.sub_apply,
-      Finsupp.zero_apply, smul_eq_mul] at hval
+    simp only [hF, sum_apply, smul_apply, sub_apply, zero_apply, smul_eq_mul] at hval
     rw [Finset.sum_eq_single z₁] at hval
     · rw [L.indicatorFinsupp_apply_self (hψL z₁),
         L.indicatorFinsupp_apply_of_ne _ _ (hψlt z₁).ne, sub_zero, mul_one] at hval

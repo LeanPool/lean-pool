@@ -85,13 +85,13 @@ theorem exists_closed_class_refinement_of_complete_tail_quotient
       (h : HahnSeries (FiniteArchimedeanClass.TailQuotient T) K).cardSupp < κ := by
   let C := FiniteArchimedeanClass.TailQuotient T
   let scale : T → C := fun c ↦
-    Submodule.Quotient.mk (FiniteArchimedeanClass.positiveRepresentative c.1)
+    Submodule.Quotient.mk (FiniteArchimedeanClass.positiveRepresentative c.val)
   have hscalePos (c : T) : 0 < scale c := by
     rw [← Submodule.Quotient.mk_zero]
     apply ConvexQuotient.mk_lt_mk_iff.mpr
-    refine ⟨FiniteArchimedeanClass.positiveRepresentative_pos c.1, ?_⟩
+    refine ⟨FiniteArchimedeanClass.positiveRepresentative_pos c.val, ?_⟩
     intro hmem
-    have htail : FiniteArchimedeanClass.positiveRepresentative c.1 ∈
+    have htail : FiniteArchimedeanClass.positiveRepresentative c.val ∈
         FiniteArchimedeanClass.tailKernel T := by
       rw [← FiniteArchimedeanClass.tailSubmodule_toAddSubgroup ℚ T]
       simpa using hmem
@@ -158,7 +158,7 @@ theorem exists_nonzeroSupportClass_bound_tailQuotient
     (T : Set (FiniteArchimedeanClass G))
     (q : FiniteArchimedeanClass (FiniteArchimedeanClass.TailQuotient T))
     (S W : Set G)
-    (hqocc : q.1 ∈ ArchimedeanClass.mk ''
+    (hqocc : q.val ∈ ArchimedeanClass.mk ''
       (Submodule.Quotient.mk (p := FiniteArchimedeanClass.tailSubmodule ℚ T) '' S))
     (hW : ∀ g ∈ W, g ≠ 0 →
       Submodule.Quotient.mk g ∉ FiniteArchimedeanClass.closedBallAddSubgroup q)
@@ -171,10 +171,10 @@ theorem exists_nonzeroSupportClass_bound_tailQuotient
   have hy0 : y ≠ 0 := by
     intro hy
     subst y
-    have hqtop : q.1 = ⊤ := by
+    have hqtop : q.val = ⊤ := by
       rw [← hyq]
       exact ArchimedeanClass.mk_eq_top_iff.mpr (Submodule.Quotient.mk_zero _)
-    exact q.2 hqtop
+    exact q.property hqtop
   refine ⟨ArchimedeanClass.mk y, ⟨y, ⟨hyS, by simpa using hy0⟩, rfl⟩, ?_⟩
   rintro _ ⟨g, ⟨hgW, hg0⟩, rfl⟩
   rw [Set.mem_singleton_iff] at hg0
@@ -194,7 +194,7 @@ theorem exists_nonzeroSupportClass_bound_tailQuotient
     apply hW g hgW hg0
     apply FiniteArchimedeanClass.mem_closedBallAddSubgroup_iff.mpr
     intro hgq0
-    change q.1 ≤ ArchimedeanClass.mk
+    change q.val ≤ ArchimedeanClass.mk
       (Submodule.Quotient.mk g : FiniteArchimedeanClass.TailQuotient T)
     rw [← hyq]
     exact ArchimedeanClass.mem_closedBallAddSubgroup_iff.mp hmem
@@ -207,18 +207,18 @@ theorem isCofinal_supportArchimedeanClasses_convexQuotientSplit
     (hT₀gt : ∀ a ∈ T₀, ∃ b ∈ T₀, a < b)
     (x : HahnSeries G R)
     (hxclasses : ArchimedeanClass.mk '' x.support = T₀ ∪ T₁) :
-    let T : Set (FiniteArchimedeanClass G) := {c | c.1 ∈ T₀}
+    let T : Set (FiniteArchimedeanClass G) := {c | c.val ∈ T₀}
     let P := FiniteArchimedeanClass.tailSubmodule ℚ T
     let y := convexQuotientSplitRingEquiv P x
     IsCofinal {q : FiniteArchimedeanClass (FiniteArchimedeanClass.TailQuotient T) |
-      q.1 ∈ ArchimedeanClass.mk '' y.support} := by
+      q.val ∈ ArchimedeanClass.mk '' y.support} := by
   dsimp only
   intro q
   induction q using FiniteArchimedeanClass.ind with
   | mk z hz =>
     obtain ⟨c, hcz⟩ := FiniteArchimedeanClass.exists_tailQuotient_positiveRepresentative_le
-      (T := {c : FiniteArchimedeanClass G | c.1 ∈ T₀}) (abs_pos.mpr hz)
-    obtain ⟨d, hdT₀, hcd⟩ := hT₀gt c.1 c.2
+      (T := {c : FiniteArchimedeanClass G | c.val ∈ T₀}) (abs_pos.mpr hz)
+    obtain ⟨d, hdT₀, hcd⟩ := hT₀gt c.val c.property
     obtain ⟨e, heT₀, hde⟩ := hT₀gt d hdT₀
     obtain ⟨f, _hfT₀, hef⟩ := hT₀gt e heT₀
     have hdOcc : d ∈ ArchimedeanClass.mk '' x.support := by
@@ -226,12 +226,12 @@ theorem isCofinal_supportArchimedeanClasses_convexQuotientSplit
       exact Or.inl hdT₀
     obtain ⟨g, hg, hgd⟩ := hdOcc
     let P := FiniteArchimedeanClass.tailSubmodule ℚ
-      {c : FiniteArchimedeanClass G | c.1 ∈ T₀}
+      {c : FiniteArchimedeanClass G | c.val ∈ T₀}
     let qp : (FiniteArchimedeanClass.TailQuotient
-        {c : FiniteArchimedeanClass G | c.1 ∈ T₀}) × P :=
+        {c : FiniteArchimedeanClass G | c.val ∈ T₀}) × P :=
       ofLex ((Submodule.quotientLexEquiv P).symm g)
     let zq : FiniteArchimedeanClass.TailQuotient
-        {c : FiniteArchimedeanClass G | c.1 ∈ T₀} := qp.1
+        {c : FiniteArchimedeanClass G | c.val ∈ T₀} := qp.1
     let p : P := qp.2
     have hzqmk : Submodule.Quotient.mk g = zq := by
       have hrepr : Submodule.quotientLexEquiv P (toLex qp) = g := by
@@ -267,19 +267,19 @@ theorem isCofinal_supportArchimedeanClasses_convexQuotientSplit
       rw [ArchimedeanClass.mk_le_mk]
       have habs : |zq| ≤ |z| := calc
         |zq| = (Submodule.Quotient.mk |g| : FiniteArchimedeanClass.TailQuotient
-            {c : FiniteArchimedeanClass G | c.1 ∈ T₀}) := by
+            {c : FiniteArchimedeanClass G | c.val ∈ T₀}) := by
           rw [← hzqmk]
           exact FiniteArchimedeanClass.tailQuotient_abs
-            {c : FiniteArchimedeanClass G | c.1 ∈ T₀} g
-        _ ≤ (Submodule.Quotient.mk (FiniteArchimedeanClass.positiveRepresentative c.1) :
+            {c : FiniteArchimedeanClass G | c.val ∈ T₀} g
+        _ ≤ (Submodule.Quotient.mk (FiniteArchimedeanClass.positiveRepresentative c.val) :
             FiniteArchimedeanClass.TailQuotient
-              {c : FiniteArchimedeanClass G | c.1 ∈ T₀}) := by
+              {c : FiniteArchimedeanClass G | c.val ∈ T₀}) := by
           apply ConvexQuotient.mk_le_mk
-          have hcg : c.1 < ArchimedeanClass.mk g := hcd.trans_eq hgd.symm
+          have hcg : c.val < ArchimedeanClass.mk g := hcd.trans_eq hgd.symm
           have hdom := ArchimedeanClass.mk_lt_mk.mp
-            (FiniteArchimedeanClass.mk_positiveRepresentative c.1 ▸ hcg) 1
+            (FiniteArchimedeanClass.mk_positiveRepresentative c.val ▸ hcg) 1
           simpa only [one_nsmul,
-            abs_of_pos (FiniteArchimedeanClass.positiveRepresentative_pos c.1)] using hdom.le
+            abs_of_pos (FiniteArchimedeanClass.positiveRepresentative_pos c.val)] using hdom.le
         _ ≤ |z| := hcz
       exact ⟨1, by simpa only [one_nsmul] using habs⟩
 

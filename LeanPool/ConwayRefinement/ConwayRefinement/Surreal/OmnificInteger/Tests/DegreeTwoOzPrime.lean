@@ -41,14 +41,14 @@ example : FoilHasNontrivialFactorization.{u} :=
   FoilHasNontrivialFactorization.proof
 
 /-- The prime and reducible foil have literally equal Conway supports. -/
-example : degreeTwoFoil.{u}.1.support = degreeTwoOz.1.support :=
+example : degreeTwoFoil.{u}.val.support = degreeTwoOz.val.support :=
   degreeTwoFoil_support
 
 /-- The two normal forms differ; their constant coefficients are two and one. -/
 theorem degreeTwoFoil_ne_degreeTwoOz : degreeTwoFoil.{u} ≠ degreeTwoOz := by
   intro h
   have hcoeff := congrArg
-    (fun q : ConwayRefinement.Standalone.Oz.OmnificInteger.{u} ↦ q.1.coeff 0) h
+    (fun q : ConwayRefinement.Standalone.Oz.OmnificInteger.{u} ↦ q.val.coeff 0) h
   rw [degreeTwoFoil_val, degreeTwoOz_val, two_mul] at hcoeff
   rw [SurrealHahnSeries.coeff_add_apply, normalForm_coeff_zero] at hcoeff
   norm_num at hcoeff

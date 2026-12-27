@@ -65,7 +65,7 @@ theorem exists_factor_with_smaller_support_class_orderType
     (q : FiniteArchimedeanClass (FiniteArchimedeanClass.TailQuotient T))
     (b : HahnSeries.cardSuppLTTruncationIntegerPart
       (G := G) (R := R) (κ := κ) Z)
-    (hqocc : q.1 ∈ ArchimedeanClass.mk ''
+    (hqocc : q.val ∈ ArchimedeanClass.mk ''
       (Submodule.Quotient.mk (p := FiniteArchimedeanClass.tailSubmodule ℚ T) ''
         (b : HahnSeries G R).support))
     (hne : HahnSeries.filter

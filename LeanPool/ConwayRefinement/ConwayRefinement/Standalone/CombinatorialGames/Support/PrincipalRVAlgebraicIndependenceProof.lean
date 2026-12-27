@@ -40,18 +40,20 @@ variable {K : Type u} [Field K]
 /-! ### The ring -/
 
 /-- The standalone and development presentations of `K((ℝ^{≤0}))` are the same `K`-algebra. -/
-@[expose] def seriesAlgEquiv : nonpos K ≃ₐ[K] Series K where
-  toFun a := ⟨(a : HahnSeries ℝ K), (HahnSeries.mem_nonpositiveSubring ℝ K).mpr a.2⟩
-  invFun s := ⟨(s : HahnSeries ℝ K), (HahnSeries.mem_nonpositiveSubring ℝ K).mp s.2⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_add' _ _ := rfl
-  map_mul' _ _ := rfl
-  commutes' k := by
+@[expose] def seriesAlgEquiv : nonpos K ≃ₐ[K] Series K :=
+  AlgEquiv.ofCommutes
+    { toFun a := ⟨(a : HahnSeries ℝ K), (HahnSeries.mem_nonpositiveSubring ℝ K).mpr a.property⟩
+      invFun s := ⟨(s : HahnSeries ℝ K), (HahnSeries.mem_nonpositiveSubring ℝ K).mp s.property⟩
+      left_inv _ := rfl
+      right_inv _ := rfl
+      map_add' _ _ := rfl
+      map_mul' _ _ := rfl } fun k ↦ by
     rw [HahnSeries.Nonpositive.algebraMap_apply]
-    exact Subtype.ext <| by
-      rw [Subalgebra.coe_algebraMap, HahnSeries.algebraMap_apply, Algebra.algebraMap_self,
-        RingHom.id_apply, HahnSeries.Nonpositive.coe_C]
+    apply Subtype.ext
+    change ((algebraMap K (nonpos K) k : nonpos K) : HahnSeries ℝ K) =
+      (HahnSeries.Nonpositive.C (Γ := ℝ) k : HahnSeries ℝ K)
+    rw [Subalgebra.coe_algebraMap, HahnSeries.algebraMap_apply, Algebra.algebraMap_self,
+      RingHom.id_apply, HahnSeries.Nonpositive.coe_C]
 
 /-- Regard the standalone presentation as Berarducci's series ring. -/
 abbrev toSeries (a : nonpos K) : Series K := seriesAlgEquiv a

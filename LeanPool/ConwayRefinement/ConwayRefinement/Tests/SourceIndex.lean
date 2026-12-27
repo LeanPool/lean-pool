@@ -943,7 +943,7 @@ example := (Tests.one_almostIrreducible_counterexample :
 
 /- LM24, Remark 6.5.1, final assertion. -/
 example := (@HahnSeries.Nonpositive.not_irreducible_of_realSupportSup_lt_zero :
-  ∀ {H : AddSubgroup ℝ} {K : Type v} [Field K] [DivisibleBy H ℤ]
+  ∀ {H : AddSubgroup ℝ} {K : Type v} [Field K] [IsDivisibleBy H ℤ]
     {b : HahnSeries.Nonpositive H K},
       HahnSeries.Nonpositive.realSupportSup H b < 0 → ¬Irreducible b)
 
@@ -951,7 +951,7 @@ example := (@HahnSeries.Nonpositive.not_irreducible_of_realSupportSup_lt_zero :
 `p = 0`, although the proof and the notation `p_H` require `p ≠ 0`. This proposition remains
 uninhabited until the Ritt-factorisation prerequisites are available. -/
 example := (fun {H : AddSubgroup ℝ} {K : Type v} [Field K] [CharZero K]
-    [DivisibleBy H ℤ]
+    [IsDivisibleBy H ℤ]
     (p : HahnSeries.Nonpositive.FiniteSupportRing (G := ℝ) (K := K)) ↦
   p ≠ 0 →
     ∃! q : HahnSeries.Nonpositive.ConstantTermOneFiniteSupport
@@ -980,7 +980,7 @@ example := (@HahnSeries.Nonpositive.IsNormalizedHPart.eq :
 normalized `H`-part of `p(b)` is defined. This relational statement avoids choosing it before
 Lemma 6.5.2 is proved. -/
 example := (fun {H : AddSubgroup ℝ} {K : Type v} [Field K] [CharZero K]
-    [DivisibleBy H ℤ] (b : HahnSeries.Nonpositive ℝ K) ↦
+    [IsDivisibleBy H ℤ] (b : HahnSeries.Nonpositive ℝ K) ↦
   b ≠ 0 →
     ∀ pH : HahnSeries.Nonpositive.ConstantTermOneFiniteSupport (G := H) (K := K),
       HahnSeries.Nonpositive.IsNormalizedHPart H
@@ -1010,7 +1010,7 @@ example := (@HahnSeries.Nonpositive.normalizedHPart_dvd_iff_dvd_series :
 /- Corrected relational target for LM24, Corollary 6.5.4. Both inputs are nonzero because the
 normalized `H`-part is a partial operation with codomain `1 + K(H^{<0})`. -/
 example := (fun {H : AddSubgroup ℝ} {K : Type v} [Field K] [CharZero K]
-    [DivisibleBy H ℤ]
+    [IsDivisibleBy H ℤ]
     (p q : HahnSeries.Nonpositive.FiniteSupportRing (G := ℝ) (K := K)) ↦
   p ≠ 0 → q ≠ 0 →
     ∀ pH qH pqH : HahnSeries.Nonpositive.ConstantTermOneFiniteSupport
@@ -1049,7 +1049,7 @@ example := (Tests.normalizedPartNonconstantSeries_mul_isNormalizedPart :
 
 /- Corrected relational target for LM24, Corollary 6.5.5. -/
 example := (fun {H : AddSubgroup ℝ} {K : Type v} [Field K] [CharZero K]
-    [DivisibleBy H ℤ] (b c : HahnSeries.Nonpositive ℝ K) ↦
+    [IsDivisibleBy H ℤ] (b c : HahnSeries.Nonpositive ℝ K) ↦
   b ≠ 0 → c ≠ 0 →
     ∀ bH cH bcH : HahnSeries.Nonpositive.ConstantTermOneFiniteSupport
         (G := H) (K := K),
@@ -1083,7 +1083,7 @@ example := (@HahnSeries.Nonpositive.normalizedHPart_seriesMaximal_mul_eq :
 
 /- Exact target for LM24, Corollary 6.5.6. -/
 example := (fun {H : AddSubgroup ℝ} {K : Type v} [Field K] [CharZero K]
-    [DivisibleBy H ℤ] ↦
+    [IsDivisibleBy H ℤ] ↦
   ∀ p : HahnSeries.Nonpositive.ConstantTermOneFiniteSupport (G := H) (K := K),
     IsPrimal
       (((p : HahnSeries.Nonpositive.FiniteSupportRing (G := H) (K := K)) :
@@ -1094,7 +1094,7 @@ first clause gives existence and global uniqueness of the normalized finite-supp
 the real support supremum lies in `H`, the second clause gives an irreducible factorisation whose
 monomial exponent equals that supremum and is globally unique among such factorisations. -/
 example := (fun {H : AddSubgroup ℝ} {K : Type v} [Field K] [CharZero K]
-    [DivisibleBy H ℤ] (b : HahnSeries.Nonpositive H K) ↦
+    [IsDivisibleBy H ℤ] (b : HahnSeries.Nonpositive H K) ↦
   b ≠ 0 →
     ∃ (k : Kˣ)
       (p : HahnSeries.Nonpositive.ConstantTermOneFiniteSupport (G := H) (K := K))
@@ -1246,7 +1246,7 @@ example := (@Berarducci.mem_residualPointSet_iff :
       γ ∈ Berarducci.residualPointSet b ↔
         γ < 0 ∧
           Berarducci.ordinalValue
-              (Berarducci.translatedTruncation (b.1 : K⟦ℝ⟧) γ) = b.residualValue)
+              (Berarducci.translatedTruncation (b.val : K⟦ℝ⟧) γ) = b.residualValue)
 
 example := (@Berarducci.residualPointTail_eq_inter_Ioo :
   ∀ {K : Type v} [Field K]

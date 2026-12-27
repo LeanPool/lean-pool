@@ -46,18 +46,18 @@ sets. -/
     .mk (Shrink s) (Shrink t)
       (fun i ↦
         let z := (equivShrink s).symm i
-        hs z.1 z.2)
+        hs z.val z.property)
       (fun i ↦
         let z := (equivShrink t).symm i
-        ht z.1 z.2)
+        ht z.val z.property)
 
 theorem Game.fromSupport_ofSets (s t : Set SupportGame.{u}) [Small.{u} s] [Small.{u} t] :
     Game.fromSupport
         (_root_.OfSets.ofSets
           (_root_.Player.cases s t) trivial) =
       .mk (Shrink s) (Shrink t)
-        (fun i ↦ Game.fromSupport ((equivShrink s).symm i).1)
-        (fun i ↦ Game.fromSupport ((equivShrink t).symm i).1) := by
+        (fun i ↦ Game.fromSupport ((equivShrink s).symm i).val)
+        (fun i ↦ Game.fromSupport ((equivShrink t).symm i).val) := by
   rw [Game.fromSupport,
     _root_.IGame.ofSetsRecOn_ofSets]
   simp only [Game.fromSupport]
@@ -76,8 +76,8 @@ theorem Game.toSupport_fromSupport (x : SupportGame.{u}) :
         constructor
         · rintro ⟨i, rfl⟩
           let y := (equivShrink s).symm i
-          change Game.toSupport (Game.fromSupport y.1) ∈ s
-          simpa only [ihs y.1 y.2] using y.2
+          change Game.toSupport (Game.fromSupport y.val) ∈ s
+          simpa only [ihs y.val y.property] using y.property
         · intro hz
           let i := equivShrink s ⟨z, hz⟩
           refine ⟨i, ?_⟩
@@ -86,8 +86,8 @@ theorem Game.toSupport_fromSupport (x : SupportGame.{u}) :
         constructor
         · rintro ⟨i, rfl⟩
           let y := (equivShrink t).symm i
-          change Game.toSupport (Game.fromSupport y.1) ∈ t
-          simpa only [iht y.1 y.2] using y.2
+          change Game.toSupport (Game.fromSupport y.val) ∈ t
+          simpa only [iht y.val y.property] using y.property
         · intro hz
           let i := equivShrink t ⟨z, hz⟩
           refine ⟨i, ?_⟩
@@ -185,7 +185,7 @@ theorem Game.Numeric.fromSupport {x : SupportGame.{u}}
       · intro i j
         let a := (equivShrink s).symm i
         let b := (equivShrink t).symm j
-        have hab : a.1 < b.1 := hdef.1 a.1 a.2 b.1 b.2
+        have hab : a.val < b.val := hdef.1 a.val a.property b.val b.property
         obtain ⟨hab, hba⟩ := lt_iff_le_not_ge.mp hab
         apply Game.less_iff _ _ |>.mpr
         constructor
@@ -197,12 +197,12 @@ theorem Game.Numeric.fromSupport {x : SupportGame.{u}}
           simpa only [Game.toSupport_fromSupport] using this
       · intro i
         let a := (equivShrink s).symm i
-        exact ihLeft a.1 a.2
-          (hdef.2 _root_.Player.left a.1 a.2)
+        exact ihLeft a.val a.property
+          (hdef.2 _root_.Player.left a.val a.property)
       · intro j
         let b := (equivShrink t).symm j
-        exact ihRight b.1 b.2
-          (hdef.2 _root_.Player.right b.1 b.2)
+        exact ihRight b.val b.property
+          (hdef.2 _root_.Player.right b.val b.property)
 
 theorem Game.toSupport_add (x y : Game.{u}) :
     Game.toSupport (Game.add x y) = Game.toSupport x + Game.toSupport y := by

@@ -24,8 +24,8 @@ variable [Field K]
 
 private def seriesRingEquiv :
     NonpositiveSeries G K ≃+* HahnSeries.Nonpositive G K where
-  toFun x := ⟨x, x.2⟩
-  invFun x := ⟨x, x.2⟩
+  toFun x := ⟨x, x.property⟩
+  invFun x := ⟨x, x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl
@@ -33,7 +33,7 @@ private def seriesRingEquiv :
 
 private def seriesAlgEquiv :
     NonpositiveSeries G K ≃ₐ[K] HahnSeries.Nonpositive G K :=
-  AlgEquiv.ofRingEquiv (f := seriesRingEquiv) fun k ↦ by
+  AlgEquiv.ofCommutes seriesRingEquiv fun k ↦ by
     apply Subtype.ext
     change (algebraMap K (HahnSeries G K)) k =
       ((HahnSeries.Nonpositive.C (Γ := G) k : HahnSeries.Nonpositive G K) : HahnSeries G K)
@@ -49,17 +49,19 @@ variable [Nontrivial G] [CompleteSpace G] [CharZero K]
 
 private theorem boundedAwayIdeal_map_eq :
     (HahnSeries.Nonpositive.cantorBendixsonValuation (G := G) (R := K)).supp =
-      (BoundedAwayIdeal G K).map seriesAlgEquiv := by
+      (BoundedAwayIdeal G K).map seriesAlgEquiv.toRingEquiv.toRingHom := by
   ext y
   rw [HahnSeries.Nonpositive.mem_cantorBendixsonValuation_supp,
-    Ideal.mem_map_iff_of_surjective seriesAlgEquiv seriesAlgEquiv.surjective]
+    Ideal.mem_map_iff_of_surjective _ seriesAlgEquiv.surjective]
   constructor
   · rintro ⟨r, hr, hyr⟩
     refine ⟨seriesAlgEquiv.symm y, ⟨r, hr, ?_⟩, seriesAlgEquiv.apply_symm_apply y⟩
     change (y : HahnSeries G K).support ⊆ Set.Iic r
     exact hyr
   · rintro ⟨x, ⟨r, hr, hxr⟩, rfl⟩
-    exact ⟨r, hr, by simpa only [coe_seriesEquiv] using hxr⟩
+    refine ⟨r, hr, ?_⟩
+    change (seriesAlgEquiv x : HahnSeries G K).support ⊆ Set.Iic r
+    simpa only [coe_seriesEquiv] using hxr
 
 /-- The internal Cantor–Bendixson construction gives the standalone polynomial presentation. -/
 theorem isPolynomialRing (G : Type u) (K : Type v)

@@ -66,7 +66,7 @@ theorem isPrimal_of_order_eq_zero [CharZero R]
       exact hg (le_antisymm hgNonpos hzeroLe)
   have hcoeffMem : (xN : R⟦G⟧).coeff 0 ∈ Z := by
     simpa only [xN, CardSuppLTTruncationIntegerPart.coe_toNonpositiveRingHom] using
-      ((mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.2).2
+      ((mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.property).2
   obtain ⟨z, hz⟩ := (hZ _).mp hcoeffMem
   have hxz : x = (z : cardSuppLTTruncationIntegerPart (G := G) (R := R) (κ := κ) Z) := by
     apply CardSuppLTTruncationIntegerPart.toNonpositiveRingHom_injective Z

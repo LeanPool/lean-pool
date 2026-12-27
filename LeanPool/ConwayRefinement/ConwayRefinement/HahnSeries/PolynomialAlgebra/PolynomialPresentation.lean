@@ -121,7 +121,7 @@ theorem exists_C_mul_eq_coordinatePolynomialMap
   obtain ⟨⟨h, m⟩, hm⟩ := IsLocalization.surj
     ((nonZeroDivisors (Berarducci.FiniteSupportRing (K := K))).map
       (MvPolynomial.C (σ := ι))) q
-  obtain ⟨u, hu, hum⟩ := Submonoid.mem_map.mp m.2
+  obtain ⟨u, hu, hum⟩ := Submonoid.mem_map.mp m.property
   refine ⟨u, h, nonZeroDivisors.ne_zero hu, ?_⟩
   simp only at hm
   rw [MvPolynomial.algebraMap_def, ← hum, MvPolynomial.map_C, mul_comm] at hm
@@ -244,7 +244,7 @@ theorem irreducible_coordinatePolynomialMap_of_irreducible_aeval
     have huvdeg : degreeValuation K ((u * v : Berarducci.FiniteSupportRing (K := K)) :
         Nonpositive ℝ K) = 0 := degreeValuation_finiteSupport_eq_zero _ huv
     obtain ⟨u₁, u₂, hu₁, hu₂, huv₁₂⟩ :=
-      isPrimal_of_mem_finiteSupportSubring (u * v).2 ⟨MvPolynomial.aeval b F, heval.symm⟩
+      isPrimal_of_mem_finiteSupportSubring (u * v).property ⟨MvPolynomial.aeval b F, heval.symm⟩
     obtain ⟨g₁, hg₁⟩ := hu₁
     obtain ⟨h₁, hh₁⟩ := hu₂
     have hprod : MvPolynomial.aeval b F = g₁ * h₁ := by
@@ -289,7 +289,7 @@ theorem mem_span_of_coordinatePolynomialMap_mem_span
   have hu' : (u : Nonpositive ℝ K) ≠ 0 := fun h0 ↦ hu (Subtype.ext h0)
   -- primality of `u` and the unit property of finite-support divisors of `a`
   obtain ⟨u₁, u₂, hu₁, hu₂, hu₁₂⟩ :=
-    isPrimal_of_mem_finiteSupportSubring u.2 ⟨MvPolynomial.aeval b g, heval.symm⟩
+    isPrimal_of_mem_finiteSupportSubring u.property ⟨MvPolynomial.aeval b g, heval.symm⟩
   have hu₁unit : IsUnit u₁ := by
     refine isUnit_of_dvd_of_seriesDegree_le_zero ha haDegree ?_ hu₁
     rw [← degreeValuation_finiteSupport_eq_zero u hu]

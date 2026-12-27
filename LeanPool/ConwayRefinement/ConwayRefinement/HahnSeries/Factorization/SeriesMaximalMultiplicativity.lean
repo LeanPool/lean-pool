@@ -46,7 +46,7 @@ private theorem degree_rightFactor_eq_of_monicFiniteSupport {p : FiniteSupportRi
   have hpDegree : (p : K⟦ℝ⟧).degree = 0 := by
     rw [HahnSeries.degree_eq_zero]
     exact ⟨hpHahn,
-      (mem_finiteSupportSubring_iff (p : Series K)).mp p.2⟩
+      (mem_finiteSupportSubring_iff (p : Series K)).mp p.property⟩
   have hproduct := HahnSeries.Nonpositive.degree_mul (p : Series K) b₀
   rw [← hbFactor, hpDegree, zero_add] at hproduct
   exact hproduct.symm

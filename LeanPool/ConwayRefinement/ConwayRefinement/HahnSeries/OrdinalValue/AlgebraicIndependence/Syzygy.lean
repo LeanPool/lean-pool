@@ -177,7 +177,7 @@ theorem exists_forall_componentsGE_pol_translatedTruncation_aeval_pderiv_mem
     ∃ ε > 0, ∀ γ : ℝ, -ε < γ → γ < 0 →
       componentsGE wt τ (σ.pol hx α
         (translatedTruncation ((aeval σ.lift (pderiv v' F) : Series K) : K⟦ℝ⟧) γ)) ∈
-      Ideal.span (Set.range fun j : {j : ι // j ∈ F.vars ∧ wt v' < wt j} ↦ pderiv j.1 F) := by
+      Ideal.span (Set.range fun j : {j : ι // j ∈ F.vars ∧ wt v' < wt j} ↦ pderiv j.val F) := by
   classical
   have hFdeg : ∀ d ∈ F.support, Finsupp.weight wt d ≤ α :=
     fun d hd ↦ (hF (mem_support_iff.mp hd)).le
@@ -229,13 +229,13 @@ theorem exists_forall_componentsGE_pol_translatedTruncation_aeval_pderiv_mem
   rw [hzero, componentsGE_zero, add_zero]
   -- the generators are homogeneous
   have hgen : ∀ j : {j : ι // j ∈ F.vars ∧ wt v' < wt j},
-      ∃ c, IsWeightedHomogeneous wt (pderiv j.1 F) c := by
+      ∃ c, IsWeightedHomogeneous wt (pderiv j.val F) c := by
     intro j
-    by_cases h : ∃ β, β + wt j.1 = α
+    by_cases h : ∃ β, β + wt j.val = α
     · obtain ⟨β, hβ⟩ := h
-      exact ⟨β, isWeightedHomogeneous_pderiv wt hF j.1 hβ⟩
+      exact ⟨β, isWeightedHomogeneous_pderiv wt hF j.val hβ⟩
     · exact ⟨0, by
-        rw [pderiv_eq_zero_of_isWeightedHomogeneous wt hF j.1 h]
+        rw [pderiv_eq_zero_of_isWeightedHomogeneous wt hF j.val h]
         exact isWeightedHomogeneous_zero _ _ _⟩
   choose c hc using hgen
   have : Finite {j : ι // j ∈ F.vars ∧ wt v' < wt j} :=

@@ -170,7 +170,7 @@ theorem irreducible_blockSum {n : ℕ} (hn : 1 ≤ n) {ι : Type} [Fintype ι]
         (degreeValuation K).filtrationLE 0 := by
       rw [MaxAddDegree.mem_filtrationLE_iff, degreeValuation_apply, WithBot.coe_zero,
         HahnSeries.degree_le_zero_iff]
-      exact (mem_finiteSupportSubring_iff _).mp (finiteSupportMonomial _).2
+      exact (mem_finiteSupportSubring_iff _).mp (finiteSupportMonomial _).property
     have hbi_form : (degreeValuation K).homogeneousMk (n : NatOrdinal) ⟨b i, hbi_mem⟩ =
         principalSubringEmbedding K
           (DirectSum.of (PrincipalComponent K) (n : NatOrdinal) (x i)) := by
@@ -183,7 +183,8 @@ theorem irreducible_blockSum {n : ℕ} (hn : 1 ≤ n) {ι : Type} [Fintype ι]
         rw [coe_monomial]),
       ← finiteSupportGradedEmbedding_eq_homogeneousMk' _ hti_mem, hbi_form,
       show (⟨γ i, hγ i⟩ : exponentMonoid ℝ) =
-          ⟨(γm : ℝ) + ((δ i : exponentMonoid ℝ) : ℝ), (exponentMonoid ℝ).add_mem γm.2 (δ i).2⟩ from
+          ⟨(γm : ℝ) + ((δ i : exponentMonoid ℝ) : ℝ),
+            (exponentMonoid ℝ).add_mem γm.property (δ i).property⟩ from
         Subtype.ext (by change γ i = γ m + (γ i - γ m); ring),
       ← finiteSupportMonomial_mul, map_mul]
     ac_rfl

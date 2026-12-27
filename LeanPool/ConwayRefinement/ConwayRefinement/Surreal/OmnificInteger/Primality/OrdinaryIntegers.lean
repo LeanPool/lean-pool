@@ -28,24 +28,24 @@ universe u
 
 /-- An omnific integer is ordinary when its underlying surreal is an integer. -/
 def IsOrdinaryInteger (x : Surreal.OmnificInteger.{u}) : Prop :=
-  ∃ z : ℤ, x.1 = (z : Surreal)
+  ∃ z : ℤ, x.val = (z : Surreal)
 
 /-- Characterization of ordinary omnific integers by an integer witness. -/
 theorem isOrdinaryInteger_iff (x : Surreal.OmnificInteger.{u}) :
-    IsOrdinaryInteger x ↔ ∃ z : ℤ, x.1 = (z : Surreal) :=
+    IsOrdinaryInteger x ↔ ∃ z : ℤ, x.val = (z : Surreal) :=
   (Iff.rfl)
 
 /-- A non-ordinary omnific integer has nonzero order in the signed Hahn orientation. -/
 theorem signedFullHahnSeries_order_ne_zero_of_not_isOrdinaryInteger
     (x : Surreal.OmnificInteger.{u}) (hx : ¬ IsOrdinaryInteger x) :
-    x.1.toSignedFullHahnSeries.order ≠ 0 := by
+    x.val.toSignedFullHahnSeries.order ≠ 0 := by
   intro horder
-  have hsupport : x.1.toSignedFullHahnSeries.support ⊆ Set.Iic 0 := by
+  have hsupport : x.val.toSignedFullHahnSeries.support ⊆ Set.Iic 0 := by
     intro g hg
-    exact x.toSignedNonpositiveHahn.2 (by
+    exact x.toSignedNonpositiveHahn.property (by
       simpa only [coe_toSignedNonpositiveHahn] using hg)
-  have hconstant : x.1.toSignedFullHahnSeries =
-      HahnSeries.C (x.1.toSignedFullHahnSeries.coeff 0) := by
+  have hconstant : x.val.toSignedFullHahnSeries =
+      HahnSeries.C (x.val.toSignedFullHahnSeries.coeff 0) := by
     ext g
     rcases eq_or_ne g 0 with rfl | hg
     · simp
@@ -54,8 +54,8 @@ theorem signedFullHahnSeries_order_ne_zero_of_not_isOrdinaryInteger
       exact hg (le_antisymm (hsupport hcoeff)
         (horder ▸ HahnSeries.order_le_of_coeff_ne_zero hcoeff))
   have hb := (HahnSeries.mem_cardSuppLTTruncationIntegerPart
-    (Z := Surreal.realIntegerSubring)).mp (toSignedSmallSupportIntegerPart x).2
-  have hcoeff : x.1.toSignedFullHahnSeries.coeff 0 ∈
+    (Z := Surreal.realIntegerSubring)).mp (toSignedSmallSupportIntegerPart x).property
+  have hcoeff : x.val.toSignedFullHahnSeries.coeff 0 ∈
       Surreal.realIntegerSubring := by
     rw [← coe_toSignedSmallSupportIntegerPart x]
     exact hb.2
@@ -66,9 +66,9 @@ theorem signedFullHahnSeries_order_ne_zero_of_not_isOrdinaryInteger
   refine ⟨z, ?_⟩
   apply Surreal.toSignedFullHahnSeries_injective
   calc
-    x.1.toSignedFullHahnSeries =
-        HahnSeries.C (x.1.toSignedFullHahnSeries.coeff 0) := hconstant
-    _ = HahnSeries.single 0 (x.1.toSignedFullHahnSeries.coeff 0) := by
+    x.val.toSignedFullHahnSeries =
+        HahnSeries.C (x.val.toSignedFullHahnSeries.coeff 0) := hconstant
+    _ = HahnSeries.single 0 (x.val.toSignedFullHahnSeries.coeff 0) := by
       ext g
       rw [HahnSeries.C_apply]
     _ = HahnSeries.single 0 (z : ℝ) := by rw [hz]
@@ -78,11 +78,12 @@ theorem signedFullHahnSeries_order_ne_zero_of_not_isOrdinaryInteger
 /-- An omnific integer whose signed Conway normal form has nonzero order is not an ordinary
 integer. -/
 theorem not_isOrdinaryInteger_of_signedFullHahnSeries_order_ne_zero
-    (x : Surreal.OmnificInteger.{u}) (horder : x.1.toSignedFullHahnSeries.order ≠ 0) :
+    (x : Surreal.OmnificInteger.{u})
+    (horder : x.val.toSignedFullHahnSeries.order ≠ 0) :
     ¬ IsOrdinaryInteger x := by
   rintro ⟨z, hz⟩
   apply horder
-  have hcast : x.1.toSignedFullHahnSeries = HahnSeries.single 0 (z : ℝ) := by
+  have hcast : x.val.toSignedFullHahnSeries = HahnSeries.single 0 (z : ℝ) := by
     rw [hz]
     simpa using Surreal.toSignedFullHahnSeries_realCast (z : ℝ)
   rw [hcast]

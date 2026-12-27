@@ -79,7 +79,7 @@ theorem exists_eq_add_single_add_single {d : ι →₀ ℕ} {i u : ι} (hi : i �
   have hdi : 1 ≤ d i := Nat.one_le_iff_ne_zero.mpr (Finsupp.mem_support_iff.mp hi)
   have hdu : 1 ≤ d u := Nat.one_le_iff_ne_zero.mpr (Finsupp.mem_support_iff.mp hu)
   have h1 : Finsupp.single u 1 ≤ d - Finsupp.single i 1 := by
-    rw [Finsupp.single_le_iff, Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right (Ne.symm hui)]
+    rw [Finsupp.single_le_iff, Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right hui]
     omega
   have h2 : Finsupp.single i 1 ≤ d := Finsupp.single_le_iff.mpr hdi
   rw [add_right_comm, tsub_add_cancel_of_le h1, tsub_add_cancel_of_le h2]
@@ -385,7 +385,7 @@ theorem partGE_lam₀_eq_of_hasProperLowDegreePartNotAlgebraicLE {i : ι}
     rw [zero_add] at hc
     exact htop ((S.lowDegreePartEq_iff i).mpr hc)
   have hs : s.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro h
     rw [h, Finset.sum_empty] at hcs
     exact hc0 hcs.symm

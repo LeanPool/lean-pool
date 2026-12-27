@@ -278,7 +278,7 @@ theorem gradedDivisibilityNonprincipalElement_not_mem :
     intro h
     have := congrArg Subtype.val h
     norm_num [gradedDivisibilityNonprincipalExponent] at this
-  rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (Ne.symm hne),
+  rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right hne,
     AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_left rfl] at hcoeff
   have hgraded :
       (0 : Berarducci.DegreeGraded K) = 1 := by

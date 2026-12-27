@@ -77,13 +77,13 @@ private theorem mapDomain_refinement
     (hincOrder : ∀ x y : D, inc x ≤ inc y ↔ x ≤ y)
     (a b c d e f g h : Nonpositive D K)
     (hea : ∃ r < (0 : D), ∀ q > r,
-      (a : HahnSeries D K).coeff q = (e * f : Nonpositive D K).1.coeff q)
+      (a : HahnSeries D K).coeff q = (e * f : Nonpositive D K).val.coeff q)
     (heb : ∃ r < (0 : D), ∀ q > r,
-      (b : HahnSeries D K).coeff q = (g * h : Nonpositive D K).1.coeff q)
+      (b : HahnSeries D K).coeff q = (g * h : Nonpositive D K).val.coeff q)
     (hec : ∃ r < (0 : D), ∀ q > r,
-      (c : HahnSeries D K).coeff q = (e * g : Nonpositive D K).1.coeff q)
+      (c : HahnSeries D K).coeff q = (e * g : Nonpositive D K).val.coeff q)
     (hed : ∃ r < (0 : D), ∀ q > r,
-      (d : HahnSeries D K).coeff q = (f * h : Nonpositive D K).1.coeff q) :
+      (d : HahnSeries D K).coeff q = (f * h : Nonpositive D K).val.coeff q) :
     (∃ r < (0 : C), ∀ q > r,
       (mapDomain inc hinc hincOrder a : HahnSeries C K).coeff q =
         (mapDomain inc hinc hincOrder (e * f) : HahnSeries C K).coeff q) ∧
@@ -115,22 +115,22 @@ private theorem exists_cardinal_refinement_mapDomain
     (hc₀ : mapDomain inc hinc hincOrder c₀ = c)
     (hd₀ : mapDomain inc hinc hincOrder d₀ = d)
     (hea : ∃ r < (0 : D), ∀ q > r,
-      (a₀ : HahnSeries D K).coeff q = (e₀ * f₀ : Nonpositive D K).1.coeff q)
+      (a₀ : HahnSeries D K).coeff q = (e₀ * f₀ : Nonpositive D K).val.coeff q)
     (heb : ∃ r < (0 : D), ∀ q > r,
-      (b₀ : HahnSeries D K).coeff q = (g₀ * h₀ : Nonpositive D K).1.coeff q)
+      (b₀ : HahnSeries D K).coeff q = (g₀ * h₀ : Nonpositive D K).val.coeff q)
     (hec : ∃ r < (0 : D), ∀ q > r,
-      (c₀ : HahnSeries D K).coeff q = (e₀ * g₀ : Nonpositive D K).1.coeff q)
+      (c₀ : HahnSeries D K).coeff q = (e₀ * g₀ : Nonpositive D K).val.coeff q)
     (hed : ∃ r < (0 : D), ∀ q > r,
-      (d₀ : HahnSeries D K).coeff q = (f₀ * h₀ : Nonpositive D K).1.coeff q) :
+      (d₀ : HahnSeries D K).coeff q = (f₀ * h₀ : Nonpositive D K).val.coeff q) :
     ∃ e f g h : Nonpositive C K,
       (∃ r < (0 : C), ∀ q > r,
-        (a : HahnSeries C K).coeff q = (e * f : Nonpositive C K).1.coeff q) ∧
+        (a : HahnSeries C K).coeff q = (e * f : Nonpositive C K).val.coeff q) ∧
       (∃ r < (0 : C), ∀ q > r,
-        (b : HahnSeries C K).coeff q = (g * h : Nonpositive C K).1.coeff q) ∧
+        (b : HahnSeries C K).coeff q = (g * h : Nonpositive C K).val.coeff q) ∧
       (∃ r < (0 : C), ∀ q > r,
-        (c : HahnSeries C K).coeff q = (e * g : Nonpositive C K).1.coeff q) ∧
+        (c : HahnSeries C K).coeff q = (e * g : Nonpositive C K).val.coeff q) ∧
       (∃ r < (0 : C), ∀ q > r,
-        (d : HahnSeries C K).coeff q = (f * h : Nonpositive C K).1.coeff q) ∧
+        (d : HahnSeries C K).coeff q = (f * h : Nonpositive C K).val.coeff q) ∧
       (e : HahnSeries C K).cardSupp < κ ∧
       (f : HahnSeries C K).cardSupp < κ ∧
       (g : HahnSeries C K).cardSupp < κ ∧
@@ -195,13 +195,13 @@ theorem exists_cardinal_germ_refinement
     (habcd : a * b = c * d) :
     ∃ e f g h : Nonpositive C K,
       (∃ r < (0 : C), ∀ q > r,
-        (a : HahnSeries C K).coeff q = (e * f : Nonpositive C K).1.coeff q) ∧
+        (a : HahnSeries C K).coeff q = (e * f : Nonpositive C K).val.coeff q) ∧
       (∃ r < (0 : C), ∀ q > r,
-        (b : HahnSeries C K).coeff q = (g * h : Nonpositive C K).1.coeff q) ∧
+        (b : HahnSeries C K).coeff q = (g * h : Nonpositive C K).val.coeff q) ∧
       (∃ r < (0 : C), ∀ q > r,
-        (c : HahnSeries C K).coeff q = (e * g : Nonpositive C K).1.coeff q) ∧
+        (c : HahnSeries C K).coeff q = (e * g : Nonpositive C K).val.coeff q) ∧
       (∃ r < (0 : C), ∀ q > r,
-        (d : HahnSeries C K).coeff q = (f * h : Nonpositive C K).1.coeff q) ∧
+        (d : HahnSeries C K).coeff q = (f * h : Nonpositive C K).val.coeff q) ∧
       (e : HahnSeries C K).cardSupp < κ ∧
       (f : HahnSeries C K).cardSupp < κ ∧
       (g : HahnSeries C K).cardSupp < κ ∧

@@ -194,16 +194,16 @@ theorem exists_blockDecomposition {b : Series K} {n m : ℕ} (hn : 1 ≤ n) {β 
     have hmem : y.supportOrderType ∈ β.additivePrincipalTerms := hdrop ▸ List.mem_map_of_mem hy
     exact ((le_list_sum_of_mem hmem).trans_eq (Ordinal.additivePrincipalTerms_sum β)).trans_lt hβ
   -- The terms of the first `m` blocks.
-  have hltT : ∀ i : Fin m, i.1 < terms.length := fun i ↦ lt_of_lt_of_le i.2 hlenT
-  have hltL : ∀ i : Fin m, i.1 < L.length := fun i ↦ lt_of_lt_of_le i.2 hlen
-  let tm : Fin m → NormalForm.Term K := fun i ↦ terms[i.1]'(hltT i)
+  have hltT : ∀ i : Fin m, i.val < terms.length := fun i ↦ lt_of_lt_of_le i.isLt hlenT
+  have hltL : ∀ i : Fin m, i.val < L.length := fun i ↦ lt_of_lt_of_le i.isLt hlen
+  let tm : Fin m → NormalForm.Term K := fun i ↦ terms[i.val]'(hltT i)
   have htm_mem : ∀ i, tm i ∈ terms := fun i ↦ List.getElem_mem _
-  have hLget : ∀ i : Fin m, L[i.1]'(hltL i) = (tm i).series := fun i ↦ by
+  have hLget : ∀ i : Fin m, L[i.val]'(hltL i) = (tm i).series := fun i ↦ by
     simp only [hL, List.getElem_map, tm]
   have hseries_mem : ∀ i, (tm i).series ∈ L.take m := by
     intro i
     rw [← hLget i,
-      ← List.getElem_take (h := (by rw [List.length_take]; exact lt_min i.2 (hltL i)))]
+      ← List.getElem_take (h := (by rw [List.length_take]; exact lt_min i.isLt (hltL i)))]
     exact List.getElem_mem _
   have hprinc' : ∀ i, IsPrincipal (tm i).coefficient := fun i ↦ hprinc _ (htm_mem i)
   have hot_tm : ∀ i, ((tm i).coefficient : K⟦ℝ⟧).supportOrderType =
@@ -223,7 +223,7 @@ theorem exists_blockDecomposition {b : Series K} {n m : ℕ} (hn : 1 ≤ n) {β 
   have hbelow : ∀ i j, i < j → SupportBelow (tm i).series (tm j).series := by
     intro i j hij
     rw [← hLget i, ← hLget j]
-    have h := List.pairwise_iff_get.mp hpair ⟨i.1, hltL i⟩ ⟨j.1, hltL j⟩ (by simpa using hij)
+    have h := List.pairwise_iff_get.mp hpair ⟨i.val, hltL i⟩ ⟨j.val, hltL j⟩ (by simpa using hij)
     simpa only [List.get_eq_getElem] using h
   have hpairAll : (L.take m ++ L.drop m).Pairwise SupportBelow := by
     rw [List.take_append_drop]; exact hpair

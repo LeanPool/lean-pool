@@ -52,7 +52,7 @@ theorem zero_row (h : ConwayConjecture.{u}) :
   have hz : IsConwayOmnificInteger (0 : Surreal.{u}) :=
     isConwayOmnificInteger_iff_mem.mpr (Subring.zero_mem _)
   exact h 0 3 0 2 hz
-    (isConwayOmnificInteger_iff_mem.mpr ((3 : Surreal.OmnificInteger).2)) hz
-    (isConwayOmnificInteger_iff_mem.mpr ((2 : Surreal.OmnificInteger).2)) (by simp)
+    (isConwayOmnificInteger_iff_mem.mpr ((3 : Surreal.OmnificInteger).property)) hz
+    (isConwayOmnificInteger_iff_mem.mpr ((2 : Surreal.OmnificInteger).property)) (by simp)
 
 end Tests.Conway
