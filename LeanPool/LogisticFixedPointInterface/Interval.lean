@@ -9,20 +9,13 @@ public import LeanPool.LogisticFixedPointInterface.Basic
 
 /-! # Logistic fixed-point interface: interval readouts
 
-Interval fixed-point readouts force sharp bounds on
-recovered width, with the readout interval
-intersected with the feasible range at or below
-the sharp fixed point and above zero, so the lower
-width bound is cut at zero and never a raw negative
-inverse from a readout above sharp. The recovered
-width is affine in the readout, so the exact span
-inside the feasible range is scale times sharp
-parameter times readout span. Width intervals trap
-every readout and regime, and two systems sharing
-one width have overlapping recovered intervals;
-disjoint recovered intervals falsify a common width
-with errors included. Candidate model only. No
-added numbers: bounds are declared inputs.
+For known positive `R` and `H`, the fixed-point readout is affine in width.
+An ordered band `0 < lo ≤ hi < 1` with `lo` at most the zero-width fixed
+point gives sharp width bounds. The lower width bound is clipped at zero,
+and a nonnegative width whose readout lies in the band satisfies both bounds.
+
+Width intervals also bound the other readouts. Two systems sharing a width
+must have overlapping recovered intervals.
 -/
 
 namespace LeanPool.LogisticFixedPointInterface

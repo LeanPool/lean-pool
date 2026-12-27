@@ -19,9 +19,6 @@ open LeanPool.LogisticFixedPointInterface
 
 challenge_pair
 
-public section
-
-
 public theorem logistic_profile_exact_challenge :
     ∀ {R H sigma : Rat}
     (_hR : 0 < R) (_hH : 0 < H) (_hs : 0 ≤ sigma) ,
@@ -298,6 +295,19 @@ public theorem width_ramp_evolution_challenge :
           effR R H (widthRamp s0 d n) < 1
             ∧ xStar R H (widthRamp s0 d n) < 0)
       ∧ (∃ n : Nat, sigma1 R H < widthRamp s0 d n) := sorry
+
+public theorem width_ramp_tracks_fixed_point_challenge :
+    ∀ {R H s0 d x0 radius rate : Rat}
+    (_hR : 0 < R) (_hH : 0 < H) (_hs0 : 0 ≤ s0) (_hd : 0 ≤ d)
+    (_hrate0 : 0 ≤ rate) (_hrate1 : rate < 1)
+    (_hinitial : absRat (x0 - xStar R H s0) ≤ radius)
+    (_hdrift : rate * radius + d / (R * H) ≤ radius) (n : Nat)
+    (_hcontract : ∀ k < n, absRat (multOf R H (widthRamp s0 d k)) +
+      effR R H (widthRamp s0 d k) * radius ≤ rate),
+    absRat (rampOrbit R H s0 d x0 n - xStar R H (widthRamp s0 d n)) ≤ radius ∧
+      absRat (rampOrbit R H s0 d x0 n - xStar R H (widthRamp s0 d n)) ≤
+        rate ^ n * absRat (x0 - xStar R H s0) +
+          (1 - rate ^ n) * (d / (R * H) / (1 - rate)) := sorry
 
 public theorem invariant_and_accumulation_challenge :
     ∀ {R H sigma s0 d

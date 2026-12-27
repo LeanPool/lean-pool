@@ -3,36 +3,34 @@
 version: "v0.4"
 
 project:
-  name: "Logistic fixed-point interface: width stabilizes, then extinguishes"
+  name: "Fixed-point tracking for a width-driven logistic map"
   description: >-
-    Exact rational formalization of a candidate interface width
-    softening the logistic-map parameter. No added numbers: sharp
-    parameter, scale, width, targets, interval bounds, ramp starts
-    and steps, scaling, tolerance, and basin data are declared
-    inputs; the only known relation used is the logistic map with
-    fixed points zero and one minus one over r, multiplier two
-    minus r, stable window one below r below three, extinction
-    side below one, period-doubling side above three, and
-    invariant unit interval up to parameter four, with the
-    logistic record cited qualitatively only, no measured value
-    used, and no DOI asserted. The candidate effective parameter
-    is sharp parameter times scale over scale plus width, so for
-    sharp parameter above three width first stabilizes then
-    extinguishes, crossing three at width scale times parameter
-    minus three over three and one at the wider width scale times
-    parameter minus one. Interval readouts force sharp attainable
-    bounds after intersecting with the feasible range, orbits
-    decay or exit as the regime dictates, ramps cross both
-    critical widths in finite steps, every tolerance is attained,
-    exact finite arrival is obstructed, and exact kill criteria
-    are proved. C19 foundation is Greg D. Partin's construction,
-    credited distinctly, not a coauthor, no C19 result used.
-    Candidate model only; physical realization remains open.
+    An exact rational model replaces the logistic parameter by R H / (H + σ),
+    with positive R and H and nonnegative width σ. At fixed width, the
+    positive fixed point is locally attracting for effective parameter
+    between one and three and locally repelling above three. Orbits in
+    [0,1] decay below parameter one. A sampled width ramp may skip the
+    attracting band. On a finite ramp segment with uniform local
+    contraction, the actual time-dependent orbit stays near the moving
+    fixed point when the step drift fits the contraction margin. Its error
+    has a geometric initial term and an explicit drift term. With R and H
+    known, an ordered fixed-point band 0 < lo ≤ hi < 1 with lo at most the
+    zero-width fixed point gives sharp nonnegative bounds by affine
+    inversion. A width known to produce a readout in that band lies
+    within those bounds. The logistic map follows Robert M. May's
+    classical analysis. The width dependence is a candidate model.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: "LogisticFixedPointInterface original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/faf4b7f8f475cdb10dc16d7cda4e1b8e0793f53c/LeanPool/LogisticFixedPointInterface"
+    type: "software"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: "Original submitted Lean source, pinned at the reviewed revision."
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -51,16 +49,15 @@ sources:
       C19 lattice foundation credited to Greg D. Partin, MIT,
       distinct from this project; Partin is not a coauthor, no C19
       result is used.
-  - title: "Logistic map record"
-    authors: []
-    id: "Logistic map record"
+  - title: "Simple mathematical models with very complicated dynamics"
+    authors: ["Robert M. May"]
+    id: "https://doi.org/10.1038/261459a0"
     type: "paper"
     relationship: "background"
     note: >-
-      Cited for the qualitative logistic record and the known
-      logistic fixed-point relation only; no measured value is
-      used anywhere in the formalization and no DOI is asserted
-      for this record.
+      Nature 261 (1976), 459–467. Classical logistic recurrence and
+      fixed-point analysis. The width dependence and orbit tracking
+      estimate concern the candidate model in this project.
 
 classification:
   msc2020: ["37E05", "92D25"]
@@ -123,6 +120,10 @@ status:
       file: "LeanPool/LogisticFixedPointInterface/Evolution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.width_ramp_tracks_fixed_point"
+      file: "LeanPool/LogisticFixedPointInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.LogisticFixedPointInterface.invariant_and_accumulation"
       file: "LeanPool/LogisticFixedPointInterface/Evolution.lean"
       sorry_count: 0
@@ -172,10 +173,10 @@ automation:
         the formalization, audit, and LeanPool port.
   notes: >-
     AI provenance: Joe direction/design/review plus Kai
-    formalization. Joe Bolle is responsible for the submission.
+    formalization. Joe Bolle is responsible for the submission. Codex
+    contributed the width-ramp tracking theorem during Lean Pool review.
     Licenses distinct: this source Apache-2.0, Zenodo background CC
-    BY 4.0, C19 foundation MIT, logistic record cited
-    qualitatively only.
+    BY 4.0, and C19 foundation MIT.
 
 fidelity:
   divergences: >-

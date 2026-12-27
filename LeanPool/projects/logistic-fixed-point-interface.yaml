@@ -1,31 +1,22 @@
 slug: logistic-fixed-point-interface
 
-title: "Logistic fixed-point interface: width stabilizes, then extinguishes"
+title: "Fixed-point tracking for a width-driven logistic map"
 
 summary: >-
-  Exact rational formalization of a candidate interface width
-  softening the logistic-map parameter. No added numbers: sharp
-  parameter, scale, width, targets, interval bounds, ramp starts
-  and steps, scaling, tolerance, and basin data are declared
-  inputs; the only known relation used is the logistic map with
-  fixed points zero and one minus one over r, multiplier two
-  minus r, stable window one below r below three, extinction
-  side below one, period-doubling side above three, and
-  invariant unit interval up to parameter four, with the
-  logistic record cited qualitatively only, no measured value
-  used, and no DOI asserted. The candidate effective parameter
-  is sharp parameter times scale over scale plus width, so for
-  sharp parameter above three width first stabilizes then
-  extinguishes, crossing three at width scale times parameter
-  minus three over three and one at the wider width scale times
-  parameter minus one. Interval readouts force sharp attainable
-  bounds after intersecting with the feasible range, orbits
-  decay or exit as the regime dictates, ramps cross both
-  critical widths in finite steps, every tolerance is attained,
-  exact finite arrival is obstructed, and exact kill criteria
-  are proved. C19 foundation is Greg D. Partin's construction,
-  credited distinctly, not a coauthor, no C19 result used.
-  Candidate model only; physical realization remains open.
+  An exact rational model replaces the logistic parameter by R H / (H + σ),
+  with positive R and H and nonnegative width σ. At fixed width, the
+  positive fixed point is locally attracting for effective parameter
+  between one and three and locally repelling above three. Orbits in
+  [0,1] decay below parameter one. A sampled width ramp may skip the
+  attracting band. On a finite ramp segment with uniform local
+  contraction, the actual time-dependent orbit stays near the moving
+  fixed point when the step drift fits the contraction margin. Its error
+  has a geometric initial term and an explicit drift term. With R and H
+  known, an ordered fixed-point band 0 < lo ≤ hi < 1 with lo at most the
+  zero-width fixed point gives sharp nonnegative bounds by affine
+  inversion. A width known to produce a readout in that band lies
+  within those bounds. The logistic map follows Robert M. May's
+  classical analysis. The width dependence is a candidate model.
 
 branch: mathematical physics
 
@@ -40,9 +31,10 @@ source:
   authors:
     - Joseph Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/faf4b7f8f475cdb10dc16d7cda4e1b8e0793f53c/LeanPool/LogisticFixedPointInterface
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/logistic-fixed-point-interface
+  commit: faf4b7f8f475cdb10dc16d7cda4e1b8e0793f53c
+  license: Apache-2.0
 
 license: Apache-2.0
 
@@ -51,17 +43,13 @@ status: verified
 provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joe Bolle directed the research, designed and
-  selected the model, and reviewed the result; Kai (AI) wrote most of
-  the Lean proofs and carried out the formalization and pool port. Joe
-  Bolle is responsible for the submission, on branch malahydeal/
-  logistic-fixed-point-interface of malahydeal/lean-pool. Licenses
-  distinct: this Lean source Apache-2.0; background main paper Zenodo
-  DOI 10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
-  MIT, credited distinctly, not a coauthor, no C19 result used;
-  logistic record cited qualitatively only, no measured value used and
-  no DOI asserted. No added numbers: declared inputs only, all else
-  falls out of the known logistic relation and the specified dynamics.
+  Kai (AI) wrote most of the original Lean proofs and performed the
+  formalization and pool port. Joe Bolle directed and reviewed the work,
+  designed the model, and is responsible for the submission. The pinned
+  Lean source is Apache-2.0. Joseph Bolle's CC BY 4.0 main paper
+  (10.5281/zenodo.24525538) and Greg D. Partin's MIT C19 foundation
+  are background. May's logistic-map paper (10.1038/261459a0) is the
+  source for the classical recurrence and fixed-point setting.
 
 main_declarations:
   - LeanPool.LogisticFixedPointInterface.logistic_profile_exact
@@ -75,6 +63,7 @@ main_declarations:
   - LeanPool.LogisticFixedPointInterface.interval_common_width
   - LeanPool.LogisticFixedPointInterface.orbit_evolution_exact
   - LeanPool.LogisticFixedPointInterface.width_ramp_evolution
+  - LeanPool.LogisticFixedPointInterface.width_ramp_tracks_fixed_point
   - LeanPool.LogisticFixedPointInterface.invariant_and_accumulation
   - LeanPool.LogisticFixedPointInterface.tolerance_attainment
   - LeanPool.LogisticFixedPointInterface.finite_arrival_obstruction
@@ -98,9 +87,8 @@ main_results:
       R-regime cases
   - declaration: LeanPool.LogisticFixedPointInterface.width_stabilizes_then_extinguishes
     informal: >-
-      for R above three width first stabilizes then extinguishes
-      across sigma3 then sigma1; R in (1,3] only extinguishes; R at or
-      below one never stable
+      exact width thresholds for the frozen parameter crossing three
+      and one when R exceeds three, with the remaining R ranges classified
   - declaration: LeanPool.LogisticFixedPointInterface.cross_readout_consistency
     informal: >-
       two systems sharing one width recover the same width from fixed
@@ -117,10 +105,10 @@ main_results:
       recovered width monotone in each readout
   - declaration: LeanPool.LogisticFixedPointInterface.interval_readout_bounds
     informal: >-
-      interval fixed-point readout forces sharp recovered-width bounds
-      after intersecting with the feasible range, lower bound cut at
-      zero, exact span inside it, endpoints and every width between
-      attained, true width inside
+      for known positive R and H and an observed readout in an ordered
+      band 0 < lo ≤ hi < 1 with lo at most the zero-width fixed point,
+      affine inversion gives sharp width bounds clipped at zero;
+      every width between them is attained
   - declaration: LeanPool.LogisticFixedPointInterface.interval_width_bounds
     informal: >-
       width interval traps parameter, fixed point, and multiplier
@@ -134,12 +122,17 @@ main_results:
     informal: >-
       error recurrence exact with factorization, extinction geometric
       decay and tolerance, stable-window local geometric decay under
-      explicit basin hypothesis and tolerance, overstable finite exit
-      unless error zero
+      explicit basin hypothesis and tolerance, and local repulsion
+      from the nonzero fixed point above parameter three
   - declaration: LeanPool.LogisticFixedPointInterface.width_ramp_evolution
     informal: >-
-      width ramp crosses sigma3 then sigma1 in finite steps and stays
-      past each, readouts monotone each step, regimes along the ramp
+      width samples pass the two ordered thresholds in finite time;
+      the crossings may occur at one step, skipping the stable band
+  - declaration: LeanPool.LogisticFixedPointInterface.width_ramp_tracks_fixed_point
+    informal: >-
+      when each update contracts in a tube and drift fits the contraction
+      margin, the width-driven orbit stays within that tube; its tracking
+      error is bounded by the geometric initial error and accumulated drift
   - declaration: LeanPool.LogisticFixedPointInterface.invariant_and_accumulation
     informal: >-
       unit interval invariant up to parameter four with escape witness

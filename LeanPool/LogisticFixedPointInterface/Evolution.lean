@@ -9,24 +9,16 @@ public import LeanPool.LogisticFixedPointInterface.Basic
 
 /-! # Logistic fixed-point interface: orbits and ramps
 
-Specified dynamics only. The error about the
-nonzero fixed point obeys the exact recurrence
-multiplier times error minus parameter times error
-squared. On the extinction side orbits in the unit
-interval decay geometrically to zero. In the stable
-window orbits decay geometrically under an explicit
-basin hypothesis with contraction factor absolute
-multiplier plus parameter times basin radius, stated
-as a hypothesis, not derived. On the overstable
-side every nonzero error exits an explicit small
-neighborhood in finite steps. A width ramp crosses
-the first critical width and then the second in
-finite steps and stays past each. The unit interval
-is invariant exactly up to parameter four, with an
-explicit escape witness past it. Accumulated width
-has an exact quadratic closed form. Candidate
-model only. No added numbers: starts, steps, basin
-data, and tolerance are declared inputs.
+For a frozen parameter, orbits have geometric decay in the extinction regime and local
+geometric decay near the nonzero fixed point in the stable window. Above parameter three,
+each nonzero error near that fixed point exits an explicit neighborhood in finite time.
+
+For a linear width ramp, the logistic update uses the parameter at the current width.
+The instantaneous fixed point drifts by exactly `d / (R * H)` per step. A tube about it
+is invariant over any segment with uniform local contraction and sufficiently small drift.
+The tracking bound gives geometric decay of the initial error and a bounded drift contribution.
+
+The threshold indices and unit-interval invariance are also characterized separately.
 -/
 
 namespace LeanPool.LogisticFixedPointInterface
@@ -122,6 +114,21 @@ theorem extinction_tolerance {r x0 eps : Rat}
 
 /-! ## Stable-window local decay -/
 
+private theorem logistic_error_le {r x delta : Rat} (hr : 0 < r)
+    (hdelta : absRat (x - fixedPt r) ≤ delta) :
+    absRat (logistic r x - fixedPt r) ≤
+      absRat (x - fixedPt r) * (absRat (2 - r) + r * delta) := by
+  rw [error_factor (by grind : r ≠ 0), absRat_mul]
+  apply Rat.mul_le_mul_of_nonneg_left _ (absRat_nonneg _)
+  calc
+    absRat ((2 - r) - r * (x - fixedPt r))
+        ≤ absRat (2 - r) + absRat (r * (x - fixedPt r)) := absRat_sub_le _ _
+    _ = absRat (2 - r) + r * absRat (x - fixedPt r) := by
+      rw [absRat_mul, absRat_of_nonneg (show 0 ≤ r by grind)]
+    _ ≤ absRat (2 - r) + r * delta := by
+      have h := Rat.mul_le_mul_of_nonneg_left hdelta (show 0 ≤ r by grind)
+      grind
+
 theorem stable_orbit {r delta x0 : Rat} (hr : 0 < r)
     (hdelta : 0 ≤ delta)
     (hq : absRat (2 - r) + r * delta < 1)
@@ -142,44 +149,8 @@ theorem stable_orbit {r delta x0 : Rat} (hr : 0 < r)
     have hstep : absRat (orbit r x0 (k + 1) - fixedPt r)
         ≤ absRat (orbit r x0 k - fixedPt r)
           * (absRat (2 - r) + r * delta) := by
-      rw [orbit_succ, error_recurrence (by grind : r ≠ 0)]
-      have htri := absRat_sub_le
-        ((2 - r) * (orbit r x0 k - fixedPt r))
-        (r * (orbit r x0 k - fixedPt r) ^ 2)
-      have habs1 : absRat ((2 - r) * (orbit r x0 k - fixedPt r))
-          = absRat (2 - r)
-            * absRat (orbit r x0 k - fixedPt r) :=
-        absRat_mul _ _
-      have habs2 : absRat (r * (orbit r x0 k - fixedPt r) ^ 2)
-          = r * (absRat (orbit r x0 k - fixedPt r)) ^ 2 := by
-        rw [absRat_mul, absRat_of_nonneg (by grind : (0 : Rat) ≤ r)]
-        have e : (orbit r x0 k - fixedPt r) ^ 2
-            = (orbit r x0 k - fixedPt r)
-              * (orbit r x0 k - fixedPt r) := by grind
-        rw [e, absRat_mul]
-        grind
-      have hfactor : absRat (2 - r)
-            * absRat (orbit r x0 k - fixedPt r)
-          + r * (absRat (orbit r x0 k - fixedPt r)) ^ 2
-          ≤ absRat (orbit r x0 k - fixedPt r)
-            * (absRat (2 - r) + r * delta) := by
-        have hnn := absRat_nonneg (orbit r x0 k - fixedPt r)
-        have hmul : r * (absRat (orbit r x0 k - fixedPt r)) ^ 2
-            ≤ absRat (orbit r x0 k - fixedPt r) * (r * delta) := by
-          have e : (absRat (orbit r x0 k - fixedPt r)) ^ 2
-              = absRat (orbit r x0 k - fixedPt r)
-                * absRat (orbit r x0 k - fixedPt r) := by grind
-          rw [e]
-          have h1 : r * (absRat (orbit r x0 k - fixedPt r)
-                * absRat (orbit r x0 k - fixedPt r))
-              = absRat (orbit r x0 k - fixedPt r)
-                * (r * absRat (orbit r x0 k - fixedPt r)) := by
-            grind
-          rw [h1]
-          exact Rat.mul_le_mul_of_nonneg_left
-            (Rat.mul_le_mul_of_nonneg_left ih.2 (by grind)) hnn
-        grind
-      grind
+      rw [orbit_succ]
+      exact logistic_error_le hr ih.2
     have hbound : absRat (orbit r x0 (k + 1) - fixedPt r)
         ≤ (absRat (2 - r) + r * delta) ^ (k + 1)
           * absRat (x0 - fixedPt r) := by
@@ -323,6 +294,104 @@ theorem widthRamp_cross {s0 d bound : Rat} (hd : 0 < d) :
   rw [Rat.div_lt_iff hd] at hn
   grind
 
+/-! ## Tracking under a linear width ramp -/
+
+/-- At each step, the orbit uses the effective parameter at that step's width. -/
+@[expose] def rampOrbit (R H s0 d x0 : Rat) : Nat → Rat
+  | 0 => x0
+  | n + 1 => logistic (effR R H (widthRamp s0 d n)) (rampOrbit R H s0 d x0 n)
+
+private theorem widthRamp_nonneg {s0 d : Rat} (hs0 : 0 ≤ s0) (hd : 0 ≤ d) (n : Nat) :
+    0 ≤ widthRamp s0 d n := by
+  have h := Rat.mul_nonneg (nat_cast_nonneg n) hd
+  unfold widthRamp
+  grind
+
+/-- Each ramp step lowers the instantaneous nonzero-branch fixed point by a constant. -/
+theorem xStar_ramp_drift {R H s0 d : Rat} (hR : 0 < R) (hH : 0 < H)
+    (hs0 : 0 ≤ s0) (hd : 0 ≤ d) (n : Nat) :
+    xStar R H (widthRamp s0 d n) - xStar R H (widthRamp s0 d (n + 1)) = d / (R * H) := by
+  rw [xStar_affine hR hH (widthRamp_nonneg hs0 hd n),
+    xStar_affine hR hH (widthRamp_nonneg hs0 hd (n + 1)), widthRamp_succ]
+  have hRH := Rat.mul_pos hR hH
+  grind
+
+private theorem ramp_error_step {R H s0 d x0 radius rate : Rat}
+    (hR : 0 < R) (hH : 0 < H) (hs0 : 0 ≤ s0) (hd : 0 ≤ d) (n : Nat)
+    (hrate : absRat (multOf R H (widthRamp s0 d n)) +
+      effR R H (widthRamp s0 d n) * radius ≤ rate)
+    (herror : absRat (rampOrbit R H s0 d x0 n - xStar R H (widthRamp s0 d n)) ≤ radius) :
+    absRat (rampOrbit R H s0 d x0 (n + 1) - xStar R H (widthRamp s0 d (n + 1)))
+      ≤ rate * absRat (rampOrbit R H s0 d x0 n - xStar R H (widthRamp s0 d n)) +
+        d / (R * H) := by
+  let previous := xStar R H (widthRamp s0 d n)
+  let next := xStar R H (widthRamp s0 d (n + 1))
+  let updated := rampOrbit R H s0 d x0 (n + 1)
+  let error := absRat (rampOrbit R H s0 d x0 n - previous)
+  have hlocal : absRat (updated - previous) ≤ error *
+      (absRat (multOf R H (widthRamp s0 d n)) + effR R H (widthRamp s0 d n) * radius) :=
+    logistic_error_le (effR_pos hR hH (widthRamp_nonneg hs0 hd n)) herror
+  have hcontract := Rat.mul_le_mul_of_nonneg_left hrate (absRat_nonneg
+    (rampOrbit R H s0 d x0 n - previous))
+  have hdrift : previous - next = d / (R * H) := xStar_ramp_drift hR hH hs0 hd n
+  have hmovement : 0 ≤ d / (R * H) := by
+    rw [le_div_iff_of_pos (Rat.mul_pos hR hH)]
+    grind
+  change absRat (updated - next) ≤ rate * error + d / (R * H)
+  calc
+    absRat (updated - next) = absRat ((updated - previous) + (previous - next)) := by
+      congr 1
+      grind
+    _ ≤ absRat (updated - previous) + absRat (previous - next) := absRat_add_le _ _
+    _ ≤ _ := by
+      rw [hdrift, absRat_of_nonneg hmovement]
+      change error * _ ≤ error * rate at hcontract
+      grind
+
+/-- A finite width-driven orbit tracks the instantaneous fixed point. If each update
+contracts in the specified tube and the drift fits its contraction margin, the orbit
+stays in the tube. The remaining error is bounded by a geometric initial term plus
+the accumulated drift, with limiting drift bound `d / (R * H) / (1 - rate)`. -/
+theorem width_ramp_tracks_fixed_point {R H s0 d x0 radius rate : Rat}
+    (hR : 0 < R) (hH : 0 < H) (hs0 : 0 ≤ s0) (hd : 0 ≤ d)
+    (hrate0 : 0 ≤ rate) (hrate1 : rate < 1)
+    (hinitial : absRat (x0 - xStar R H s0) ≤ radius)
+    (hdrift : rate * radius + d / (R * H) ≤ radius) (n : Nat)
+    (hcontract : ∀ k < n, absRat (multOf R H (widthRamp s0 d k)) +
+      effR R H (widthRamp s0 d k) * radius ≤ rate) :
+    absRat (rampOrbit R H s0 d x0 n - xStar R H (widthRamp s0 d n)) ≤ radius ∧
+      absRat (rampOrbit R H s0 d x0 n - xStar R H (widthRamp s0 d n)) ≤
+        rate ^ n * absRat (x0 - xStar R H s0) +
+          (1 - rate ^ n) * (d / (R * H) / (1 - rate)) := by
+  let steady := d / (R * H) / (1 - rate)
+  have hbalance : (1 - rate) * steady = d / (R * H) := by
+    have hne : 1 - rate ≠ 0 := by grind
+    dsimp [steady]
+    grind
+  induction n with
+  | zero =>
+    have hzero : widthRamp s0 d 0 = s0 := by
+      unfold widthRamp
+      grind
+    rw [hzero]
+    constructor
+    · exact hinitial
+    · change absRat (x0 - xStar R H s0) ≤
+        rate ^ 0 * absRat (x0 - xStar R H s0) + (1 - rate ^ 0) * steady
+      grind
+  | succ k ih =>
+    obtain ⟨htub, hbound⟩ := ih (fun j hj => hcontract j (Nat.lt_trans hj (Nat.lt_succ_self _)))
+    have hstep := ramp_error_step hR hH hs0 hd k (hcontract k (Nat.lt_succ_self _)) htub
+    constructor
+    · have h := Rat.mul_le_mul_of_nonneg_left htub hrate0
+      grind
+    · have hadvance := Rat.mul_le_mul_of_nonneg_left hbound hrate0
+      rw [pow_succ]
+      change _ ≤ rate ^ k * rate * absRat (x0 - xStar R H s0) + (1 - rate ^ k * rate) * steady
+      change _ ≤ rate * (rate ^ k * absRat (x0 - xStar R H s0) +
+        (1 - rate ^ k) * steady) at hadvance
+      grind
+
 theorem accumWidth_zero (s0 d : Rat) :
     accumWidth s0 d 0 = 0 := rfl
 
@@ -336,10 +405,7 @@ theorem accumWidth_nonneg {s0 d : Rat} (hs0 : 0 ≤ s0)
   | zero => rw [accumWidth_zero]; grind
   | succ k ih =>
     rw [accumWidth_succ]
-    have hramp : (0 : Rat) ≤ widthRamp s0 d k := by
-      unfold widthRamp
-      have h := Rat.mul_nonneg (nat_cast_nonneg k) hd
-      grind
+    have hramp := widthRamp_nonneg hs0 hd k
     grind
 
 theorem accumWidth_closed (s0 d : Rat) (n : Nat) :
@@ -492,12 +558,7 @@ theorem width_ramp_evolution {R H s0 d : Rat}
     (bound := sigma3 R H) hd
   obtain ⟨n1, hn1⟩ := widthRamp_cross (s0 := s0) (d := d)
     (bound := sigma1 R H) hd
-  have hrampnn : ∀ n : Nat, 0 ≤ widthRamp s0 d n := by
-    intro n
-    unfold widthRamp
-    have h := Rat.mul_nonneg (nat_cast_nonneg n)
-      (show (0 : Rat) ≤ d by grind)
-    grind
+  have hrampnn := widthRamp_nonneg hs0 (show 0 ≤ d by grind)
   refine ⟨fun n => by rw [widthRamp_succ]; grind,
     fun n hn => ⟨effR_strictAnti hR hH hn (by
         rw [widthRamp_succ]; grind),

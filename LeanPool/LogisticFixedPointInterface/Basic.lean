@@ -5,45 +5,18 @@ Authors: Joe Bolle, Kai
 -/
 
 module
-/-! # Logistic fixed-point interface: width stabilizes, then extinguishes
+/-! # Logistic fixed points at a prescribed width
 
-Known relation, stated plainly: the logistic map
-`f(x) = r * x * (1 - x)` has fixed points `0` and
-`x* = 1 - 1 / r`, multiplier `2 - r` at `x*`, a
-stable window `1 < r < 3`, an extinction side
-`r < 1`, a period-doubling side `r > 3`, and an
-invariant unit interval when `r <= 4`, with maximum
-`r / 4` at `x = 1 / 2`. The logistic record is
-cited qualitatively only; no measured value is used
-anywhere, and no DOI is asserted for it in this
-package. Candidate: an interface of width sigma
-against scale H softens the sharp parameter R to
-the effective parameter `R * H / (H + sigma)`.
+The classical logistic map `f(x) = r * x * (1 - x)` has fixed points `0`
+and `1 - 1 / r` for nonzero `r`. The multiplier at the latter is `2 - r`.
+It gives local attraction for `1 < r < 3` and local repulsion for `3 < r`.
+See Robert M. May, *Simple mathematical models with very complicated dynamics*,
+Nature 261 (1976), 459–467, DOI 10.1038/261459a0.
 
-Discriminator: for R above three, width first
-stabilizes and then extinguishes. The effective
-parameter crosses three at the critical width
-`H * (R - 3) / 3` and crosses one at the wider
-critical width `H * (R - 1)`: below the first the
-multiplier is below minus one, between them the
-fixed point sits in the stable window, and past
-the second the system is on the extinction side
-with the nonzero fixed point below zero. For R in
-the stable range width only extinguishes, and for
-R at or below one no width is ever stable; both
-cases are characterized honestly.
-
-Candidate model only. Claims only what Lean proves.
-No added numbers: every quantity is a declared
-input variable or falls out of the known logistic
-relation and the specified dynamics. No values are
-assigned and no data is invented. Greg D. Partin's
-C19 foundation is credited distinctly in the card
-and formalization; Partin is not a coauthor and no
-C19 result is used. Background: Joseph Bolle,
-Zenodo DOI 10.5281/zenodo.24525538, CC BY 4.0,
-distinct from this Apache-2.0 source. Exact `Rat`
-throughout; no root and no floating point.
+The candidate model sets `r = R * H / (H + σ)` at width `σ`. For `R > 3`,
+the frozen parameter equals three and one at the respective widths
+`H * (R - 3) / 3` and `H * (R - 1)`. This file gives the readouts, the
+exact width thresholds and the affine inverse for known positive `R` and `H`.
 -/
 
 namespace LeanPool.LogisticFixedPointInterface
@@ -358,7 +331,7 @@ by width `sigma` against scale `H`. -/
 /-- Sharp multiplier at zero width. -/
 @[expose] def sharpMult (R : Rat) : Rat := 2 - R
 /-- First critical width: effective parameter three,
-multiplier minus one, period-doubling boundary. -/
+where the nonzero fixed-point multiplier is minus one. -/
 @[expose] def sigma3 (R H : Rat) : Rat := H * (R - 3) / 3
 /-- Second critical width: effective parameter one,
 nonzero fixed point at zero, extinction boundary. -/

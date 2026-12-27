@@ -14,41 +14,46 @@ public import LeanPool.LogisticFixedPointInterface.Interval
 public import LeanPool.LogisticFixedPointInterface.Regimes
 
 /-!
-# LogisticFixedPointInterface
+# Fixed-point tracking for a width-driven logistic map
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known logistic
-relation and the specified dynamics.
+Source: url:https://github.com/malahydeal/lean-pool/tree/faf4b7f8f475cdb10dc16d7cda4e1b8e0793f53c/LeanPool/LogisticFixedPointInterface
+Authors: Joseph Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.LogisticFixedPointInterface.logistic_profile_exact`,
+  `LeanPool.LogisticFixedPointInterface.regime_exact`,
+  `LeanPool.LogisticFixedPointInterface.width_stabilizes_then_extinguishes`,
+  `LeanPool.LogisticFixedPointInterface.cross_readout_consistency`,
+  `LeanPool.LogisticFixedPointInterface.width_identification`,
+  `LeanPool.LogisticFixedPointInterface.monotonicity_exact`,
+  `LeanPool.LogisticFixedPointInterface.interval_readout_bounds`,
+  `LeanPool.LogisticFixedPointInterface.interval_width_bounds`,
+  `LeanPool.LogisticFixedPointInterface.interval_common_width`,
+  `LeanPool.LogisticFixedPointInterface.orbit_evolution_exact`,
+  `LeanPool.LogisticFixedPointInterface.width_ramp_evolution`,
+  `LeanPool.LogisticFixedPointInterface.width_ramp_tracks_fixed_point`,
+  `LeanPool.LogisticFixedPointInterface.invariant_and_accumulation`,
+  `LeanPool.LogisticFixedPointInterface.tolerance_attainment`,
+  `LeanPool.LogisticFixedPointInterface.finite_arrival_obstruction`,
+  `LeanPool.LogisticFixedPointInterface.driven_attainment`,
+  `LeanPool.LogisticFixedPointInterface.width_regimes`,
+  `LeanPool.LogisticFixedPointInterface.scaling_regimes`,
+  `LeanPool.LogisticFixedPointInterface.degeneracy_obstruction`,
+  `LeanPool.LogisticFixedPointInterface.falsification_kill_criteria`,
+  `LeanPool.LogisticFixedPointInterface.capstone_logistic_fixed_point_interface`
+Tags: mathematical-physics, interface, falsification
+MSC: 37E05, 92D25
+-/
 
-Known relation: the logistic map r times x times
-one minus x has fixed points zero and one minus
-one over r, multiplier two minus r at the nonzero
-fixed point, stable window one below r below
-three, extinction side r below one,
-period-doubling side r above three, and invariant
-unit interval when r is at most four with maximum
-r over four at one half; the logistic record is
-cited qualitatively only with no measured value
-used and no DOI asserted. Candidate: interface
-width sigma against scale H softens the sharp
-parameter R to R times H over H plus sigma. For R
-above three, width first stabilizes then
-extinguishes: the effective parameter crosses
-three at width H times R minus three over three
-and crosses one at the wider width H times R
-minus one, with multiplier below minus one below
-the first, the stable window between them, and
-extinction past the second. Interval readouts
-force sharp attainable bounds, orbits decay or
-exit as the regime dictates, ramps cross both
-critical widths in finite steps, every tolerance
-is attained, exact finite arrival is obstructed,
-and exact kill criteria are proved. Background:
-Joseph Bolle, Zenodo DOI 10.5281/zenodo.24525538,
-CC BY 4.0, distinct from this Apache-2.0 source.
-C19 foundation is Greg D. Partin's construction,
-credited distinctly; not a coauthor, no C19 result
-used. Physical realization remains open.
+/-! ## Mathematical overview
+
+The update uses the classical logistic map studied by Robert M. May
+(DOI 10.1038/261459a0) with a width-dependent effective parameter.
+The frozen results classify the nonzero fixed point, including local
+repulsion above parameter three. The width-ramp result bounds the error
+of the time-dependent orbit relative to its moving fixed point.
+For known positive parameters, the interval results give sharp
+width bounds from ordered positive readout bands.
+
+The project card and formalization manifest record the pinned original
+Lean source and the background works.
 -/
