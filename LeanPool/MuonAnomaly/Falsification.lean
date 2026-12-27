@@ -11,22 +11,13 @@ public import LeanPool.MuonAnomaly.Intervals
 /-!
 # Muon anomaly model: falsification thresholds and mass scaling
 
-Candidate model only. Claims only what is proved here.
+The declared residual box excludes `kappa = 1` as an interval comparison:
+`38 + 63 = 101 < 138.62`. Interpreting this as a statistical exclusion would
+require a model for the uncertainties and the instantaneous perturbation.
 
-Every threshold below is an exact rational consequence of the
-declared linear model and declared inputs.  In particular the
-declared residual box already excludes `kappa = 1` as interval
-arithmetic (`38 + 63 = 101 < 138.62`), which is a statement
-about the declared numbers, not a statistical exclusion claim
-about nature.  The electron control is conditional on the declared
-mass-squared scaling law (source paper Sec. 5.4), encoded in
-the definition `electronShift s = s / 42754`; the scaling
-law is assumed, not derived.  Conditional on it, a
-synchronous electron fluctuation at the `10^-11` level would
-force a muon shift five orders of magnitude above anything
-in the declared box, so the mass-scaling form is falsifiable
-independently of `kappa`.
-`kappa` itself remains underived and open.
+A separate control assumes the muon shift is exactly 42754 times the
+synchronous electron shift. With that assumption, an electron signal of
+at least `10^-11` implies a muon shift above the declared `kappa = 1` range.
 -/
 
 namespace LeanPool.MuonAnomaly
@@ -73,11 +64,9 @@ theorem shift_le_target_iff {kappa target eps : Rat}
     rw [shift_kappaFor (by grind [Rat.le_total])] at hm
     exact hm
 
-/-- Paper falsifier, exact form (source paper Sec. 6.1): if a
-future residual is under `10 × 10^-11` while the amplitude is
-at least 2% and `kappa ≥ 0`, then `kappa < 500/6931`, in
-particular `kappa < 1/10`.  The order-unity estimate would be
-dead at the predicted level. -/
+/-- A uniform implication over perturbations of at least 2%: if the modeled
+shift is below `10 × 10^-11` and the coupling is nonnegative, then
+`kappa < 500/6931`, which implies `kappa < 1/10`. -/
 theorem kappa_small_of_small_residual {kappa eps : Rat}
     (_hk : 0 ≤ kappa) (he : epsLo ≤ eps)
     (hshift : shift kappa eps < 10) :
@@ -90,6 +79,14 @@ theorem kappa_small_of_small_residual {kappa eps : Rat}
   have e1 : kappaFor 10 epsLo = 500 / 6931 := by
     simp [kappaFor, epsLo, hvp]; grind
   refine ⟨by grind, by grind⟩
+
+/-- At the 5% endpoint the small-residual coupling implication has no converse. -/
+theorem small_residual_ceiling_counterexample :
+    (1 / 20 : Rat) < 500 / 6931
+      ∧ shift (1 / 20) epsHi = 6931 / 400
+      ∧ 10 < shift (1 / 20) epsHi := by
+  simp [shift, epsHi, hvp]
+  grind
 
 /-- Threshold table at the low end of the amplitude box: the
 coupling ceilings forced by residual ceilings 10, 20, 38 and
@@ -241,14 +238,9 @@ theorem electron_shift_small {s : Rat}
       rw [hid] at hm
       grind
 
-/-- Synchronous-fluctuation obstruction, conditional on the
-declared mass-squared scaling encoded in `electronShift`:
-if the electron channel fluctuated at or above
-`1 × 10^-11` in sync with the muon, that scaling would force
-a muon shift of at least `42754 × 10^-11`, over a hundred
-times the top of the declared `kappa = 1` interval.  The
-mass-scaling form is therefore falsifiable by the electron
-control alone, on its own stated assumption. -/
+/-- Under the declared exact mass-squared scaling, a positive synchronous
+electron shift of at least `10^-11` forces a muon shift of at least
+`42754 × 10^-11`, above the top of the declared `kappa = 1` interval. -/
 theorem electron_sync_obstruction {s : Rat}
     (he : 1 ≤ electronShift s) :
     42754 ≤ s ∧ 6931 / 20 < s := by

@@ -1,110 +1,55 @@
 slug: muon-anomaly
 
-title: Muon anomaly coupling obstruction, overshoot bounds, interval precision, and falsification thresholds for a declared density-coupling model
+title: Identifiability and coupling bounds in a declared linear muon-anomaly model
 
 summary: >-
-  Declared model and inputs, kept separate from the analysis
-  reproduced here. Joe Bolle, Muon g-2 as a Local Probe of
-  Universal Oscillation in the Superfluid Bubble Universe,
-  https://doi.org/10.5281/zenodo.24525372 (CC BY 4.0),
-  declares the linear model delta_a = kappa * 6931 * eps in
-  units of x10^-11 (Sec. 5.2), with kappa ~ 1 an underived
-  order-of-magnitude estimate tagged open and the local
-  amplitude eps assumed comparable to the declared
-  cosmological 2-5 percent box (Secs. 3.4 and 5.5). Declared
-  rounded inputs, all x10^-11 where applicable: lattice HVP
-  6931 and dispersive HVP 6845 (Sec. 2.3), residual 38(63)
-  (Abstract and Sec. 2.4), experimental value 116592070.5 and
-  lattice prediction 116592033 (Abstract and Sec. 2.4), and
-  method gap 223, a total-prediction shift and not the
-  difference of the rounded HVP values (Abstract and
-  Secs. 2.5 and 5.6). The paper is background and
-  declared-input source only, not formalized as a whole.
-  What this project reproduces and sharpens is the arithmetic
-  analysis of that declared linear form, and the contribution
-  is exactness beyond interval propagation: at kappa = 1 and
-  eps in [1/50, 1/20] the shift lies in [6931/50, 6931/20]
-  x10^-11, overshooting the residual 38 x10^-11 by a factor
-  between 18/5 and 46/5; hitting the residual from the box
-  forces kappa into [760/6931, 1900/6931] and every value in
-  that forced interval is attained by some amplitude in the
-  box, so the interval is exact with no slack; no single
-  kappa accounts for both the residual 38 x10^-11 and the
-  method gap 223 x10^-11 when each of the two amplitudes
-  lies in the declared box, the amplitudes being allowed to
-  differ, because the forced coupling intervals are disjoint;
-  the declared rounded HVP values differ by only 86 x10^-11,
-  leaving 137 x10^-11 of the 223 unaccounted at face value;
-  interval images are exact, error propagation includes the
-  cross term, and tolerance and falsification thresholds are
-  equivalences with exact constants, so a future residual
-  under 10 x10^-11 at amplitude at least 2 percent with
-  kappa nonnegative forces kappa < 500/6931; the declared
-  residual box top 101 x10^-11 already lies below the
-  kappa = 1 interval as interval arithmetic, not as a
-  statistical exclusion; conditional on the declared
-  mass-squared scaling law (Sec. 5.4), encoded as electron
-  shift equals muon shift divided by the declared rounded
-  factor 42754, an electron fluctuation at or above
-  1 x10^-11 in sync would force a muon shift of at least
-  42754 x10^-11; and time-binned differences bound only the
-  product |kappa * 6931| * |eps difference|, with a constant
-  offset invisible to differences. Kappa is NOT derived, the
-  local amplitude is not predicted, and no claim that nature
-  uses this coupling is proved. Candidate model only. The C19
-  lattice foundation is Greg D. Partin's construction,
-  credited as background context; sector selection and any
-  kappa extracted from it remain open, and no Partin code is
-  in this package. The Lean development is original work
-  written by Joe Bolle and Kai (AI assistant), Apache-2.0; it
-  is not copied from, and does not import, the
-  DensitySectors.lean Lean attachment associated with the
-  cited muon paper.
+  For the declared linear law delta_a = kappa * 6931 * eps, in units of 10^-11,
+  the scale symmetry leaves kappa and the instantaneous fractional density
+  perturbation eps individually undetermined. Exact inverse bounds show that
+  one coupling cannot reproduce both the residual 38 and the total-prediction
+  gap 223 when each positive perturbation independently lies between 2% and
+  5%. A flat time-bin comparison bounds only the product of the coupling
+  and the difference in perturbations and is insensitive to a constant
+  offset. These results characterize the constraints on proposed measurements
+  within the model. Bolle's CC BY 4.0 paper uses a comparable range for the
+  maximum oscillation amplitude in its order-of-magnitude estimate. A positive
+  instantaneous perturbation in this range is a separate hypothesis. The
+  coupling and the phase remain model inputs. Greg D. Partin's C19 lattice
+  construction is background.
 
 branch: mathematical physics
 
 entry_module: LeanPool.MuonAnomaly
 
-license: Apache-2.0
-
 authors:
   - Joe Bolle
   - Kai
 
+license: Apache-2.0
+
 source:
-  title: Original MuonAnomaly Lean formalization by Joe Bolle and Kai
+  github_repo: malahydeal/lean-pool
+  commit: 418e5b1b80872371bea054c830d2c66a49ac1af7
+  url: https://github.com/malahydeal/lean-pool/tree/418e5b1b80872371bea054c830d2c66a49ac1af7/LeanPool/MuonAnomaly
+  license: Apache-2.0
+  title: MuonAnomaly Lean formalization
   authors:
     - Joe Bolle
     - Kai
-  github_repo: malahydeal/lean-pool
-  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/muon-anomaly/LeanPool/MuonAnomaly
+  mathematical_source: >-
+    The model inputs are described in Bolle's CC BY 4.0 background paper,
+    Muon g-2 as a Local Probe of Universal Oscillation in the Superfluid Bubble Universe,
+    doi:10.5281/zenodo.24525372. The deposit's Lean attachment DensitySectors.lean
+    formalizes a separate density-dependent Dirac model.
 
 status: verified
 
 provenance: mix
 
 provenance_evidence: >-
-  Original Lean proofs written by Joe Bolle and Kai (AI
-  assistant): Joe Bolle directed the research and selected
-  the model, and Joe Bolle and Kai wrote the Lean
-  formalization, audit, and LeanPool port. Joe Bolle is the
-  responsible author. The licensed source of these proofs is
-  this original Apache-2.0 Lean development at
-  malahydeal/lean-pool on branch malahydeal/muon-anomaly.
-  Joe Bolle, Muon g-2 as a Local Probe of Universal
-  Oscillation in the Superfluid Bubble Universe,
-  https://doi.org/10.5281/zenodo.24525372 (CC BY 4.0), and
-  the muon test protocol,
-  https://doi.org/10.5281/zenodo.24614179 (CC BY), are
-  background and declared-input sources only; neither is
-  formalized as a whole and neither license is the license
-  of this Lean code. The DensitySectors.lean Lean attachment
-  associated with the cited muon paper concerns
-  density-dependent sector masses on Greg D. Partin's C19
-  lattice; no declaration or code from it is copied or
-  imported here. Partin's C19 construction is background
-  context only, credited in the module docs; sector
-  selection and any kappa extracted from it remain open.
+  Joe Bolle directed the research and wrote the original Lean formalization
+  with Kai, an AI assistant, as disclosed in LeanPool/MuonAnomaly.lean
+  at 06b4ac116cca53ff027e833a75ce923e7f69c9ff.
 
 main_declarations:
   - LeanPool.MuonAnomaly.shift_eq_zero_iff
@@ -126,64 +71,49 @@ main_declarations:
 main_results:
   - declaration: LeanPool.MuonAnomaly.shift_eq_zero_iff
     informal: >-
-      The declared shift kappa * 6931 * eps (x10^-11) vanishes iff kappa = 0 or eps = 0: a nonzero offset needs both a derived nonzero coupling and a nonzero local amplitude, neither of which is supplied.
-    source_ref: Declared model, Bolle zenodo.24525372 Sec. 5.2; analysis original to this project.
+      The declared shift kappa * 6931 * eps vanishes iff kappa = 0 or eps = 0: a nonzero offset requires both a nonzero coupling and a nonzero instantaneous perturbation.
   - declaration: LeanPool.MuonAnomaly.any_target_reachable
     informal: >-
-      Anti-fitting fence: for nonzero eps and nonzero kappa, any target shift (x10^-11) is hit exactly by choosing kappa, or eps, after the fact, so matching the residual by choice carries no evidence.
-    source_ref: Declared model, Bolle zenodo.24525372 Sec. 5.2; analysis original to this project.
+      With either input held nonzero, a suitable choice of the other input realizes any target shift exactly.
   - declaration: LeanPool.MuonAnomaly.kappa_one_overshoot
     informal: >-
-      At kappa = 1 and amplitude eps in the declared box [1/50, 1/20], the shift lies in [6931/50, 6931/20] x10^-11 and exceeds the declared residual 38 x10^-11 by a factor between 18/5 and 46/5. The amplitude hypothesis is part of the statement.
-    source_ref: HVP 6931 x10^-11 Sec. 2.3, residual 38 x10^-11 Sec. 2.4, amplitude box Secs. 3.4 and 5.5, Bolle zenodo.24525372.
+      At kappa = 1 and eps in [1/50, 1/20] the shift lies in [6931/50, 6931/20] and exceeds the residual 38 by a factor between 18/5 and 46/5.
   - declaration: LeanPool.MuonAnomaly.kappa_forced_by_residual
     informal: >-
-      Hitting the declared residual 38 x10^-11 at an amplitude eps in [1/50, 1/20] forces 760/6931 <= kappa <= 1900/6931, inside (1/10, 3/10). The amplitude hypothesis is part of the statement.
-    source_ref: Residual 38 x10^-11 Sec. 2.4, HVP 6931 x10^-11 Sec. 2.3, amplitude box Secs. 3.4 and 5.5, Bolle zenodo.24525372.
+      Matching the declared residual 38 with an instantaneous perturbation in [1/50, 1/20] forces 760/6931 <= kappa <= 1900/6931, inside (1/10, 3/10).
   - declaration: LeanPool.MuonAnomaly.kappa_interval_attained
     informal: >-
-      For a positive target (x10^-11), every coupling between the endpoint forced values kappaFor target (1/20) and kappaFor target (1/50) is attained by some amplitude in the declared box hitting the target exactly: the forced interval is exact, with no slack. This attainment, not just the bounds, is the substantive content.
-    source_ref: Declared model and amplitude box, Bolle zenodo.24525372 Secs. 3.4, 5.2 and 5.5; attainment analysis original to this project.
+      Every coupling in the forced interval for a positive target is attained by some instantaneous perturbation in the declared positive box.
   - declaration: LeanPool.MuonAnomaly.residual_gap_kappa_disjoint
     informal: >-
-      Incompatible couplings: no single kappa accounts for both the declared residual 38 x10^-11 and the declared method gap 223 x10^-11 when the residual amplitude e1 and the gap amplitude e2 each lie in the declared box [1/50, 1/20], even allowing e1 and e2 to differ; the forced coupling intervals are disjoint. Both amplitude hypotheses are explicit in the statement.
-    source_ref: Residual 38 x10^-11 Sec. 2.4, method gap 223 x10^-11 Abstract and Secs. 2.5 and 5.6, amplitude box Secs. 3.4 and 5.5, Bolle zenodo.24525372.
+      If both instantaneous perturbations lie in [1/50, 1/20], the intervals for matching the residual 38 and the total-prediction gap 223 are disjoint, even with different perturbations.
   - declaration: LeanPool.MuonAnomaly.hvp_gap_arithmetic_obstruction
     informal: >-
-      The declared rounded HVP values 6931 and 6845 x10^-11 differ by 86 x10^-11, while the declared total-prediction method gap is 223 x10^-11, leaving 137 x10^-11 not accounted for by those rounded HVP values alone; the 223 may not be attributed to the HVP change at face value.
-    source_ref: HVP 6931 and 6845 x10^-11 Sec. 2.3, method gap 223 x10^-11 Abstract and Secs. 2.5 and 5.6, Bolle zenodo.24525372.
+      The two declared HVP inputs differ by 86, versus 223 between the White Paper total predictions. The inputs correspond to leading-order and total dispersive HVP in WP20.
   - declaration: LeanPool.MuonAnomaly.shift_interval_exact_fixed_eps
     informal: >-
-      At fixed positive amplitude eps, shifts (x10^-11) attained from a coupling box are exactly the endpoint interval: no widening, no gaps.
-    source_ref: Declared model, Bolle zenodo.24525372 Sec. 5.2; analysis original to this project.
+      At fixed positive amplitude, shifts attained from a coupling box are exactly the endpoint interval: no widening, no gaps.
   - declaration: LeanPool.MuonAnomaly.error_propagation_bound
     informal: >-
-      Exact error propagation with cross term, in x10^-11: |delta shift| <= 6931 (|eps| |dkappa| + |kappa| |deps| + |dkappa| |deps|).
-    source_ref: HVP 6931 x10^-11, Bolle zenodo.24525372 Sec. 2.3; analysis original to this project.
+      Exact error propagation with cross term: |delta shift| <= 6931 (|eps| |dkappa| + |kappa| |deps| + |dkappa| |deps|).
   - declaration: LeanPool.MuonAnomaly.tolerance_obstruction_kappa_one
     informal: >-
-      At amplitude eps in the declared box [1/50, 1/20], a target plus tolerance below 6931/50 x10^-11 is unreachable at kappa = 1: the exact exclusion precision, with the amplitude hypothesis explicit.
-    source_ref: Amplitude box Secs. 3.4 and 5.5, HVP 6931 x10^-11 Sec. 2.3, Bolle zenodo.24525372.
+      A target plus tolerance below 6931/50 is unreachable at kappa = 1 from the declared box: the exact exclusion precision.
   - declaration: LeanPool.MuonAnomaly.kappa_small_of_small_residual
     informal: >-
-      Falsification threshold: with kappa nonnegative and amplitude eps at least 1/50, a future residual shift under 10 x10^-11 forces kappa < 500/6931, in particular kappa < 1/10. The amplitude and sign hypotheses are explicit in the statement.
-    source_ref: Falsifier, Bolle zenodo.24525372 Sec. 6.1; exact threshold analysis original to this project.
+      A modeled shift below 10 at an instantaneous perturbation of at least 2% and nonnegative coupling implies kappa < 500/6931. At kappa = 1/20 and eps = 1/20 the shift is 17.3275, illustrating the one-way implication.
   - declaration: LeanPool.MuonAnomaly.declared_box_excludes_kappa_one
     informal: >-
-      At amplitude eps in the declared box [1/50, 1/20], the declared residual box top 38 + 63 = 101 x10^-11 lies below the kappa = 1 shift by margin 1881/50 x10^-11 at the box low end, as interval arithmetic on declared numbers, not a statistical exclusion.
-    source_ref: Residual 38(63) x10^-11 Sec. 2.4, amplitude box Secs. 3.4 and 5.5, Bolle zenodo.24525372.
+      The declared residual box top 101 lies below the kappa = 1 interval low end 6931/50 by 1881/50, as interval arithmetic on declared numbers.
   - declaration: LeanPool.MuonAnomaly.electron_sync_obstruction
     informal: >-
-      Conditional on the declared mass-squared scaling law, encoded as electron shift equals muon shift divided by the declared rounded factor 42754 (the rounded square of the declared mass ratio 206.77): an electron fluctuation at or above 1 x10^-11 in sync would force a muon shift of at least 42754 x10^-11. The scaling law is assumed, not derived.
-    source_ref: Mass ratio 206.77 and mass-squared scaling, Bolle zenodo.24525372 Secs. 4.2 and 5.4; obstruction analysis original to this project.
+      Assuming the exact synchronous mass-squared relation in electronShift, an electron shift at or above 1 forces a muon shift of at least 42754, both in units of 10^-11.
   - declaration: LeanPool.MuonAnomaly.two_bin_difference
     informal: >-
-      Two-bin difference identity, in x10^-11: |shift difference| = |kappa * 6931| * |e1 - e2|, so a flat time-binned series bounds the product, never kappa alone.
-    source_ref: Declared model Sec. 5.2 and time-binned test background, Bolle zenodo.24525372 and zenodo.24614179; analysis original to this project.
+      Two-bin difference identity: |shift difference| = |kappa * 6931| * |eps1 - eps2|, so a flat series bounds the product, never kappa alone.
   - declaration: LeanPool.MuonAnomaly.capstone_kappa_obstruction
     informal: >-
-      Capstone, with amplitudes e1 and e2 each in the declared box [1/50, 1/20] and allowed to differ: kappa = 1 overshoots the residual 38 x10^-11 at e1, hitting the residual at e1 forces kappa into [760/6931, 1900/6931], the same kappa cannot also account for the method gap 223 x10^-11 at e2, and bin differences bound only the product |kappa * 6931| * |e1 - e2| x10^-11.
-    source_ref: Residual Sec. 2.4, method gap Abstract and Secs. 2.5 and 5.6, amplitude box Secs. 3.4 and 5.5, Bolle zenodo.24525372; capstone analysis original to this project.
+      For two instantaneous perturbations in [1/50, 1/20], kappa = 1 overshoots, matching 38 forces kappa into [760/6931, 1900/6931], and the same kappa cannot also match 223. The two-bin difference gives the product identity.
 
 tags:
   - mathematical-physics

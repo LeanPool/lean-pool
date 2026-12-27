@@ -9,53 +9,23 @@ module
 /-!
 # Muon anomaly model: declared inputs and the linear shift
 
-Candidate model only. Claims only what is proved here.
+The model declares `shift kappa eps = kappa * hvp * eps` in units of `10^-11`.
+The coefficient `hvp = 6931` follows the model input in Bolle's paper (§5.5).
+The coupling `kappa` is dimensionless and `eps` is the instantaneous fractional
+density perturbation. Bolle estimates the maximum shift over the cosmological
+cycle from 2–5% (§5.5). The positive instantaneous box `eps ∈ [1/50, 1/20]`
+used here is an additional assumption for the comparisons that require it.
 
-The declared model is the linear density-coupling readout
-`shift kappa eps = kappa * hvp * eps`, in units of `10^-11`,
-where `hvp = 6931` (source paper Sec. 2.3) is the declared
-lattice-QCD hadronic vacuum
-polarization contribution, `kappa` is a dimensionless coupling,
-and `eps` is a fractional substrate-density amplitude.  In the
-source paper `kappa ~ 1` is an order-of-magnitude estimate tagged
-[OPEN] and the local amplitude `eps` is assumed comparable to the
-cosmological 2-5% amplitude; neither is derived there or here.
-The C19 lattice foundation is Greg D. Partin's construction (the
-19-point cubic lattice whose two sectors carry the Dirac
-operator); the density selection between sectors and any value
-of `kappa` extracted from it remain open.  Every theorem below
-states what the declared linear form forces, and several state
-what it cannot force: the shift sees only the product
-`kappa * eps`, so no shift measurement alone identifies either
-factor.
+The algebra identifies the product `kappa * eps` from a shift and leaves the
+two factors underdetermined. The model takes Greg D. Partin's C19 lattice as
+background. Bolle's paper (§§5.3, 8) leaves coupling derivation and dynamical
+sector selection open. Its separately supplied `DensitySectors.lean` treats a
+density-dependent Dirac model.
 
-Provenance and licenses, kept separate.  The Lean proofs in
-this project are original work written by Joe Bolle and Kai
-(AI assistant), directed by Joe Bolle, and are licensed
-Apache-2.0.  They are not copied from, and do not import, the
-`DensitySectors.lean` Lean attachment associated with the
-cited muon paper: that attachment concerns density-dependent
-sector masses on Greg D. Partin's C19 lattice, and none of its
-declarations are used here.  Partin's C19 construction is
-background context only, credited above; no Partin code is in
-this package, and sector selection and any `kappa` extracted
-from it remain open.
-
-Declared model and inputs versus reproduced analysis.  The
-background paper, Joe Bolle, Muon g-2 as a Local Probe of
-Universal Oscillation in the Superfluid Bubble Universe,
-https://doi.org/10.5281/zenodo.24525372 (CC BY 4.0), declares
-the model and the rounded inputs used here; the muon test
-protocol, https://doi.org/10.5281/zenodo.24614179 (CC BY), is
-background for the time-binned test.  Neither paper is
-formalized as a whole, and neither paper's license is the
-license of this Lean code.  What this project reproduces and
-sharpens is only the arithmetic analysis of the declared
-linear form: the paper's order-of-magnitude estimate
-(Sec. 5.5, roughly 140 to 350 at `kappa ~ 1`) becomes exact
-interval, forced-coupling, disjointness, and threshold
-statements, with every amplitude hypothesis stated in the
-theorem that uses it.
+Model and physical inputs are described in [Bolle, §5](https://doi.org/10.5281/zenodo.24525372)
+(CC BY 4.0). [WP20](https://muon-gm2-theory.illinois.edu/white-paper-20/) and
+[WP25](https://muon-gm2-theory.illinois.edu/white-paper-25/) supply the published
+Standard Model and experiment comparisons.
 -/
 
 namespace LeanPool.MuonAnomaly
@@ -187,48 +157,38 @@ theorem lt_of_mul_lt_mul_pos {a b c : Rat} (hc : 0 < c)
 
 /-! ## Declared inputs (not derived) -/
 
-/-- Declared lattice-QCD HVP contribution, `6931 × 10^-11`
-(source paper Sec. 2.3).  Input, not derived here. -/
+/-- Model coefficient `6931 × 10^-11` (Bolle §5.5). WP20 Eq. (2.33) gives
+6931 for leading-order dispersive HVP. WP25 Eq. (3.37) gives 7132 for the
+leading-order lattice estimate in the same units. -/
 @[expose] def hvp : Rat := 6931
 
-/-- Declared dispersive HVP contribution, `6845 × 10^-11`
-(source paper Sec. 2.3).  Input, not derived here. -/
+/-- The WP20 total dispersive HVP contribution, `6845 × 10^-11`, Eq. (8.5),
+also listed as a dispersive input in Bolle §2.3. -/
 @[expose] def hvpDispersive : Rat := 6845
 
-/-- Declared shift of the total Standard Model prediction when
-the lattice HVP value was adopted, `223 × 10^-11` (source paper
-Abstract and Sec. 2.5).  This is a total-prediction shift; the
-two rounded HVP values above differ by only 86, an arithmetic
-gap audited in `Overshoot.lean`. -/
+/-- The change in the central total Standard Model prediction, `223 × 10^-11`,
+from WP20 Eq. (8.12) to WP25 Eq. (9.4). Bolle §§2.5, 5.6 discusses this gap
+as a target for the model. -/
 @[expose] def methodGap : Rat := 223
 
-/-- Declared residual, experiment minus lattice prediction,
-`38 × 10^-11` (source paper Sec. 2.4). -/
+/-- The rounded difference of experiment and the 2025 Standard Model prediction,
+`38 × 10^-11`, WP25 Eq. (9.6). -/
 @[expose] def residual : Rat := 38
 
-/-- Declared residual uncertainty, `63 × 10^-11`, so the
-declared residual is `38(63) × 10^-11` (source paper
-Abstract and Sec. 2.4).  Input, not derived here. -/
+/-- The uncertainty paired with the residual, `63 × 10^-11`, WP25 Eq. (9.6). -/
 @[expose] def residualErr : Rat := 63
 
-/-- Declared Fermilab measurement `116592070.5 × 10^-11`
-(source paper Abstract). -/
+/-- The Fermilab-only central measurement `116592070.5 × 10^-11` (Bolle §2.2).
+The residual uses the experimental average from WP25 Eq. (9.5). -/
 @[expose] def expValue : Rat := 1165920705 / 10
 
-/-- Declared lattice-QCD prediction `116592033(62) × 10^-11`
-(source paper Abstract and Sec. 2.4).  Input, not derived
-here; the rounded difference from `expValue` is 37.5, half a
-unit below the declared rounded residual 38. -/
+/-- The total 2025 Standard Model prediction, `116592033 × 10^-11`, WP25 Eq. (9.4). -/
 @[expose] def latticePred : Rat := 116592033
 
-/-- Lower end of the declared amplitude box, 2%: the
-cosmological oscillation amplitude range declared in the
-source paper (Secs. 3.4 and 5.5), assumed comparable locally
-there and here.  The local amplitude is not predicted. -/
+/-- Lower bound of the declared positive instantaneous density perturbation, 2%. -/
 @[expose] def epsLo : Rat := 1 / 50
 
-/-- Upper end of the declared amplitude box, 5% (source
-paper Secs. 3.4 and 5.5).  Assumed, not predicted. -/
+/-- Upper bound of the declared positive instantaneous density perturbation, 5%. -/
 @[expose] def epsHi : Rat := 1 / 20
 
 /-- Declared muon-to-electron mass ratio, 206.77 (source
@@ -256,7 +216,7 @@ theorem residual_lt_residualErr : residual < residualErr := by
 
 /-- Declared linear shift `delta_a = kappa * HVP * eps`, in
 `10^-11`.  `kappa` is the underived coupling and `eps` the
-fractional density amplitude; both are inputs. -/
+instantaneous fractional density perturbation; both are inputs. -/
 @[expose] def shift (kappa eps : Rat) : Rat := kappa * hvp * eps
 
 /-- The product the shift actually sees.  Every identifiability

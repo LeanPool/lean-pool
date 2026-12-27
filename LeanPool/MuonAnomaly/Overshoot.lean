@@ -11,38 +11,11 @@ public import LeanPool.MuonAnomaly.Basic
 /-!
 # Muon anomaly model: the kappa obstruction and overshoot bounds
 
-Candidate model only. Claims only what is proved here.
-
-This module is the honest centre of the project.  With the
-declared amplitude box `eps ∈ [1/50, 1/20]` (2-5%), the
-order-unity estimate `kappa = 1` overshoots the declared
-residual `38 × 10^-11` by a factor between 3.6 and 9.2, and
-landing exactly on the residual forces
-`kappa ∈ [760/6931, 1900/6931]`, roughly `[0.110, 0.274]`.
-`kappa` is not derived anywhere in this project; these theorems
-state the interval a future derivation from the C19 density
-action (Greg D. Partin's lattice; sector selection open) would
-have to land in, and the values that would falsify the model
-as declared.  The 223 method gap behaves differently: it sits
-inside the `kappa = 1` interval, but the coupling it forces is
-disjoint from the coupling the residual forces, so no single
-`kappa` accounts for both numbers even when the two
-amplitudes are allowed to differ, as long as each amplitude
-lies in the declared box; that amplitude hypothesis is
-explicit in `residual_gap_kappa_disjoint` and in the
-capstone.  Likewise every overshoot and forced-interval
-statement below carries its `eps ∈ [1/50, 1/20]` hypothesis
-in the theorem, not just in this prose.
-
-Beyond interval propagation, the contribution is exactness
-in both directions: the forced coupling interval is attained
-at every point (`kappa_interval_attained`), so it has no
-slack; the residual and method-gap forced intervals are
-disjoint, so the two numbers make incompatible demands on
-one coupling under the stated amplitude hypotheses; and the
-thresholds are equivalences with exact constants, so a
-future derivation or measurement lands on a definite side.
-Sources and provenance as in `Basic.lean`.
+Assume the instantaneous density perturbation `eps` lies in `[1/50, 1/20]`.
+At `kappa = 1` the model overshoots `38 × 10^-11` by a factor between
+3.6 and 9.2. Matching 38 forces `kappa ∈ [760/6931, 1900/6931]`.
+Matching the separate total-prediction gap 223 yields a disjoint interval
+of couplings even if the two perturbations differ within the same box.
 -/
 
 namespace LeanPool.MuonAnomaly
@@ -267,11 +240,9 @@ theorem residual_significance :
   simp [residual, residualErr]
   constructor <;> grind
 
-/-- Rounding audit: the difference of the two declared rounded
-headline values is `75/2 = 37.5`, not the declared residual
-38.  The half-unit gap is rounding in the inputs; theorems
-here use the declared residual, and no conclusion may be
-drawn at sub-unit precision from these inputs. -/
+/-- Subtracting the rounded Standard Model prediction from the Fermilab-only
+headline value gives `37.5 × 10^-11`. The declared `38 × 10^-11` residual
+uses the experimental world average. -/
 theorem headline_rounding_gap :
     expValue - latticePred = 75 / 2
       ∧ residual - (expValue - latticePred) = 1 / 2 := by
@@ -334,12 +305,9 @@ theorem gap_residual_ratio :
   simp [methodGap, residual]
   refine ⟨by grind, by grind, by grind⟩
 
-/-- HVP arithmetic audit: the two declared rounded HVP values
-differ by 86, while the declared total-prediction shift is
-223.  The difference, 137, is not accounted for by these two
-rounded HVP numbers alone, so the 223 may not be attributed
-to the HVP change at face value from the stated inputs; other
-contributions or unrounded values must carry the rest. -/
+/-- The two declared HVP inputs differ by 86, and the total White Paper
+prediction changes by 223. Their arithmetic remainder is 137. The two
+inputs correspond to leading-order and total dispersive HVP in WP20. -/
 theorem hvp_gap_arithmetic_obstruction :
     hvp - hvpDispersive = 86
       ∧ methodGap - (hvp - hvpDispersive) = 137

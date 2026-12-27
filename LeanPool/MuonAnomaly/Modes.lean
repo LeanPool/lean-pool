@@ -239,8 +239,8 @@ theorem drift_bound {kappa L t1 t2 : Rat} {eps : Rat → Rat}
     (e1 := eps t1) (e2 := eps t2) hlip
   exact h
 
-/-- Capstone obstruction, collected: at amplitudes `e1` and
-`e2` each in the declared box `[1/50, 1/20]` (they may
+/-- Capstone obstruction, collected: at instantaneous perturbations `e1`
+and `e2` each in the declared box `[1/50, 1/20]` (they may
 differ; both hypotheses are explicit below), (i) `kappa = 1`
 overshoots the residual at `e1`,
 (ii) hitting the residual forces `kappa` into
