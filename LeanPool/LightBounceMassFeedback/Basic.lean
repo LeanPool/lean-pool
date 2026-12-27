@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -172,13 +173,13 @@ theorem absR_nonneg (a : Rat) : 0 ≤ absR a := by
 
 theorem le_absR (a : Rat) : a ≤ absR a := by
   by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; grind
+  · rw [absR_of_nonneg h]
   · rw [absR_of_nonpos (by grind)]; grind
 
 theorem neg_le_absR (a : Rat) : -a ≤ absR a := by
   by_cases h : 0 ≤ a
   · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]; grind
+  · rw [absR_of_nonpos (by grind)]
 
 theorem absR_sq (a : Rat) : absR a * absR a = a * a := by
   by_cases h : 0 ≤ a

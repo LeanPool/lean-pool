@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -190,6 +191,62 @@ theorem evolve_snd_of_b_zero (a p q : Rat) (t : Nat) :
     rw [powR_succ]
     grind
 
+private theorem one_way_error_eventually_small {g d : Rat}
+    (hg0 : 0 < g) (hg2 : g < 2) {eps : Rat} (heps : 0 < eps) :
+    ∃ n : Nat, ∀ t : Nat, n ≤ t → absR (powR (1 - g) t * d) < eps := by
+  have hr0 := absR_nonneg (1 - g)
+  have hr1 : absR (1 - g) < 1 := by
+    by_cases h : 0 ≤ 1 - g
+    · rw [absR_of_nonneg h]; grind
+    · rw [absR_of_nonpos (by grind)]; grind
+  have hd := absR_nonneg d
+  have hden : 0 < absR d + 1 := by grind
+  obtain ⟨n, hn⟩ := powR_tendsto_zero hr0 hr1 (div_pos_of_pos_of_pos heps hden)
+  have hbound : ∀ k : Nat, powR (absR (1 - g)) (n + k) < eps / (absR d + 1) := by
+    intro k
+    induction k with
+    | zero => exact hn
+    | succ k ih =>
+      rw [Nat.add_succ, powR_succ]
+      have hle := Rat.mul_le_mul_of_nonneg_right
+        (show absR (1 - g) ≤ 1 by grind) (powR_nonneg hr0 (n + k))
+      grind
+  refine ⟨n, ?_⟩
+  intro t ht
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le ht
+  rw [absR_mul, absR_powR]
+  have hlt := (Rat.mul_lt_mul_right hden).mpr (hbound k)
+  rw [Rat.div_mul_cancel (by grind)] at hlt
+  have hle := Rat.mul_le_mul_of_nonneg_left
+    (show absR d ≤ absR d + 1 by grind) (powR_nonneg hr0 (n + k))
+  grind only
+
+/-- The moving mass estimate converges to the fixed optical estimate for `0 < b < 2`. -/
+theorem one_way_mass_converges {b p q : Rat} (hb0 : 0 < b) (hb2 : b < 2) :
+    ∀ eps : Rat, 0 < eps → ∃ n : Nat, ∀ t : Nat, n ≤ t →
+      absR ((evolve 0 b p q t).1 - q) < eps := by
+  intro eps heps
+  obtain ⟨n, hn⟩ := one_way_error_eventually_small (d := p - q) hb0 hb2 heps
+  refine ⟨n, fun t ht => ?_⟩
+  have h : (evolve 0 b p q t).1 - q = powR (1 - b) t * (p - q) := by
+    rw [evolve_fst_of_a_zero]
+    grind
+  rw [h]
+  exact hn t ht
+
+/-- The moving optical estimate converges to the fixed mass estimate for `0 < a < 2`. -/
+theorem one_way_light_converges {a p q : Rat} (ha0 : 0 < a) (ha2 : a < 2) :
+    ∀ eps : Rat, 0 < eps → ∃ n : Nat, ∀ t : Nat, n ≤ t →
+      absR ((evolve a 0 p q t).2 - p) < eps := by
+  intro eps heps
+  obtain ⟨n, hn⟩ := one_way_error_eventually_small (d := q - p) ha0 ha2 heps
+  refine ⟨n, fun t ht => ?_⟩
+  have h : (evolve a 0 p q t).2 - p = powR (1 - a) t * (q - p) := by
+    rw [evolve_snd_of_b_zero]
+    grind
+  rw [h]
+  exact hn t ht
+
 theorem evolve_frozen (p q : Rat) (t : Nat) :
     evolve 0 0 p q t = (p, q) := by
   induction t with
@@ -244,13 +301,17 @@ theorem feedback_off_and_one_way
         = p + powR (1 - a) t * (q - p))
     ∧ (∀ t : Nat, evolve 0 0 p q t = (p, q))
     ∧ (stepP b p q = p ↔ b = 0 ∨ p = q)
-    ∧ (stepQ a p q = q ↔ a = 0 ∨ p = q) := by
+    ∧ (stepQ a p q = q ↔ a = 0 ∨ p = q)
+    ∧ (0 < b → b < 2 → ∀ eps : Rat, 0 < eps →
+        ∃ n : Nat, ∀ t : Nat, n ≤ t → absR ((evolve 0 b p q t).1 - q) < eps)
+    ∧ (0 < a → a < 2 → ∀ eps : Rat, 0 < eps →
+        ∃ n : Nat, ∀ t : Nat, n ≤ t → absR ((evolve a 0 p q t).2 - p) < eps) := by
   refine ⟨fun t => ⟨evolve_snd_of_a_zero b p q t,
       evolve_fst_of_a_zero b p q t⟩,
     fun t => ⟨evolve_fst_of_b_zero a p q t,
       evolve_snd_of_b_zero a p q t⟩,
     fun t => evolve_frozen p q t,
-    stepP_eq_self_iff, stepQ_eq_self_iff⟩
+    stepP_eq_self_iff, stepQ_eq_self_iff, one_way_mass_converges, one_way_light_converges⟩
 
 end
 

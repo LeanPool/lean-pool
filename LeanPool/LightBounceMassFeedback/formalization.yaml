@@ -5,20 +5,28 @@ version: "v0.4"
 project:
   name: "Light bounce and mass difference feedback: coupled channels evolve sigma to consensus"
   description: >-
-    Exact rational candidate formalization. Declared gains and
-    channel width-ratio estimates; no added numbers. Light bounce
-    and mass difference effect one another: each estimate pulls the
-    other, sigma is the consensus width the pair evolves toward.
-    Exact invariant, disagreement factor 1-a-b, closed forms,
-    variance dissipation, consensus attainment, critical and
-    unstable regimes, one-way and feedback-off cases, driven
-    attainment, cross-channel prediction, one-channel obstruction,
-    falsification kill criteria.
+    Rational two-channel feedback with exact interval invariance for physical
+    widths and signed contraction under the gain-sum criterion. Two successive
+    calibrated readings recover the two gains and initial width estimates.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: "LightBounceMassFeedback original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/0546e6ed96666fada1dcd29412b5871f88ffb95d/LeanPool/LightBounceMassFeedback"
+    type: "software"
+    relationship: "other"
+    note: "Original submitted Apache-2.0 Lean development."
+  - title: "PreparedStability symmetric relaxation"
+    id: "https://github.com/LeanPool/lean-pool/blob/c3b854b650bec2483ae0636f910387cc20a8a0ad/LeanPool/PreparedStability/Dynamics.lean#L550-L569"
+    type: "software"
+    relationship: "other"
+    note: >-
+      Its relaxStep with parameter 2a agrees with the update when both gains
+      equal a. The unequal-gain evolution and calibrated recovery are
+      developed here.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -39,7 +47,7 @@ sources:
       no C19 result is used.
   - title: "BounceInterface"
     authors: ["Joseph Bolle"]
-    id: "https://github.com/malahydeal/lean-pool"
+    id: "https://github.com/LeanPool/lean-pool/blob/c3b854b650bec2483ae0636f910387cc20a8a0ad/LeanPool/BounceInterface/Interface.lean"
     type: "software"
     relationship: "other"
     note: >-
@@ -52,12 +60,13 @@ classification:
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate
-    model only. Gains, estimates, load, impedance, mass, and scale
-    height are declared inputs; no values are assigned and no data
-    is invented. Whether a physical boundary realizes this feedback
-    dynamics remains open. Sigma is the consensus width ratio times
-    declared scale height; one channel alone cannot determine it.
+    Physical widths are nonnegative estimates with gains in [0,1].
+    Positive signed gains with sum below two can contract without preserving
+    nonnegativity. At distinct initial widths and known positive load and
+    outside mass with impedance ratio above one, two synchronized readings
+    recover both estimates and gains. Two mass samples suffice to recover
+    the unobserved initial width if the mass gain is known and positive.
+    Physical realization of the feedback law remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

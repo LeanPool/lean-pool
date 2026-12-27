@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -90,6 +91,55 @@ theorem step_invariant (a b p q : Rat) :
     a * stepP b p q + b * stepQ a p q
       = a * p + b * q := by
   unfold stepP stepQ; grind
+
+private theorem stepP_mem_interval {lo hi b p q : Rat}
+    (hb0 : 0 ≤ b) (hb1 : b ≤ 1)
+    (hp : lo ≤ p ∧ p ≤ hi) (hq : lo ≤ q ∧ q ≤ hi) :
+    lo ≤ stepP b p q ∧ stepP b p q ≤ hi := by
+  have hweight : 0 ≤ 1 - b := by grind
+  have hpLower := Rat.mul_le_mul_of_nonneg_left hp.1 hweight
+  have hqLower := Rat.mul_le_mul_of_nonneg_left hq.1 hb0
+  have hpUpper := Rat.mul_le_mul_of_nonneg_left hp.2 hweight
+  have hqUpper := Rat.mul_le_mul_of_nonneg_left hq.2 hb0
+  unfold stepP
+  constructor <;> grind
+
+/-- With both gains in `[0,1]`, every common interval containing the two initial
+estimates contains both estimates at every subsequent time. -/
+theorem evolve_preserves_interval {lo hi a b p q : Rat}
+    (ha : 0 ≤ a ∧ a ≤ 1) (hb : 0 ≤ b ∧ b ≤ 1)
+    (hp : lo ≤ p ∧ p ≤ hi) (hq : lo ≤ q ∧ q ≤ hi) (t : Nat) :
+    (lo ≤ (evolve a b p q t).1 ∧ (evolve a b p q t).1 ≤ hi) ∧
+      (lo ≤ (evolve a b p q t).2 ∧ (evolve a b p q t).2 ≤ hi) := by
+  induction t with
+  | zero => exact ⟨hp, hq⟩
+  | succ t ih =>
+    rw [evolve_succ]
+    exact ⟨stepP_mem_interval hb.1 hb.2 ih.1 ih.2,
+      stepP_mem_interval ha.1 ha.2 ih.2 ih.1⟩
+
+/-- Preserving nonnegative estimates for every nonnegative input pair is
+equivalent to both gains being convex weights. -/
+theorem physical_step_iff (a b : Rat) :
+    (∀ p q, 0 ≤ p → 0 ≤ q → 0 ≤ stepP b p q ∧ 0 ≤ stepQ a p q) ↔
+      (0 ≤ a ∧ a ≤ 1) ∧ (0 ≤ b ∧ b ≤ 1) := by
+  constructor
+  · intro h
+    have h01 := h 0 1 (by grind) (by grind)
+    have h10 := h 1 0 (by grind) (by grind)
+    unfold stepP stepQ at h01 h10
+    exact ⟨⟨by grind, by grind⟩, ⟨by grind, by grind⟩⟩
+  · rintro ⟨ha, hb⟩ p q hp hq
+    have h := evolve_preserves_interval (lo := 0) (hi := p + q) ha hb
+      ⟨hp, by grind⟩ ⟨hq, by grind⟩ 1
+    exact ⟨h.1.1, h.2.1⟩
+
+/-- The signed contraction test can hold even when one physical width becomes negative. -/
+theorem signed_stability_can_leave_physical_domain :
+    (0 : Rat) < 1 / 4 ∧ (0 : Rat) < 3 / 2 ∧ (1 / 4 + 3 / 2 : Rat) < 2 ∧
+      stepP (3 / 2) 1 0 = -1 / 2 := by
+  unfold stepP
+  grind
 
 theorem stepP_eq_self_iff {b p q : Rat} :
     stepP b p q = p ↔ b = 0 ∨ p = q := by

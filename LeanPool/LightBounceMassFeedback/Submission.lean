@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -13,14 +14,16 @@ public import LeanPool.LightBounceMassFeedback.Evolution
 public import LeanPool.LightBounceMassFeedback.Falsification
 public import LeanPool.LightBounceMassFeedback.Regimes
 
+/-! # Light bounce and mass feedback exercises -/
+
 open LeanPool.LightBounceMassFeedback
 
 challenge_pair
 
-theorem channel_maps_and_inversion_challenge :
-    ∀ {u x m l : Rat} (hu : 0 < u) (hx : 0 ≤ x)
-      (hm0 : 0 ≤ m) (hm1 : m < 1)
-      (hl0 : 0 ≤ l) (hl1 : l < 1),
+public theorem channel_maps_and_inversion_challenge :
+    ∀ {u x m l : Rat} (_ : 0 < u) (_ : 0 ≤ x)
+      (_ : 0 ≤ m) (_ : m < 1)
+      (_ : 0 ≤ l) (_ : l < 1),
     0 ≤ mu x ∧ mu x < 1
       ∧ 0 ≤ ell u x ∧ ell u x < 1
       ∧ widthOfMu (mu x) = x
@@ -31,8 +34,8 @@ theorem channel_maps_and_inversion_challenge :
       ∧ (mu x = 0 ↔ x = 0)
       ∧ (ell u x = 0 ↔ x = 0) := channel_maps_and_inversion
 
-theorem mass_channel_readout_challenge :
-    ∀ {x M : Rat} (hx : 0 ≤ x) (hM : 0 < M),
+public theorem mass_channel_readout_challenge :
+    ∀ {x M : Rat} (_ : 0 ≤ x) (_ : 0 < M),
     reportedMass x M = (1 - mu x) * M
       ∧ massDeficit x M = mu x * M
       ∧ massDeficit x M / reportedMass x M = x
@@ -40,9 +43,9 @@ theorem mass_channel_readout_challenge :
       ∧ (massDeficit x M = 0 ↔ x = 0)
       ∧ widthOfMu (massDeficit x M / M) = x := mass_channel_readout
 
-theorem light_bounce_channel_readout_challenge :
-    ∀ {z u x : Rat} (hz : 1 < z) (hu : 0 < u)
-      (hx : 0 ≤ x),
+public theorem light_bounce_channel_readout_challenge :
+    ∀ {z u x : Rat} (_ : 1 < z) (_ : 0 < u)
+      (_ : 0 ≤ x),
     bounceAmp z u x
         = LeanPool.BounceInterface.rSharp z
           * (1 - ell u x)
@@ -57,9 +60,9 @@ theorem light_bounce_channel_readout_challenge :
             / LeanPool.BounceInterface.rSharp z)
         = x := light_bounce_channel_readout
 
-theorem coupled_step_mutual_effect_challenge :
-    ∀ {a b p q : Rat} (ha : 0 < a) (hb : 0 < b)
-      (hpq : p ≠ q),
+public theorem coupled_step_mutual_effect_challenge :
+    ∀ {a b p q : Rat} (_ : 0 < a) (_ : 0 < b)
+      (_ : p ≠ q),
     stepP b p q ≠ p
     ∧ stepQ a p q ≠ q
     ∧ stepP b p q - p = b * (q - p)
@@ -69,8 +72,8 @@ theorem coupled_step_mutual_effect_challenge :
     ∧ (stepP b p q = p ↔ b = 0 ∨ p = q)
     ∧ (stepQ a p q = q ↔ a = 0 ∨ p = q) := coupled_step_mutual_effect
 
-theorem invariant_and_difference_evolution_challenge :
-    ∀ {a b p q : Rat} (hab : a + b ≠ 0) (t : Nat),
+public theorem invariant_and_difference_evolution_challenge :
+    ∀ {a b p q : Rat} (_ : a + b ≠ 0) (t : Nat),
     a * (evolve a b p q t).1
         + b * (evolve a b p q t).2
       = a * p + b * q
@@ -82,8 +85,8 @@ theorem invariant_and_difference_evolution_challenge :
     ∧ a * (p - consensus a b p q)
         + b * (q - consensus a b p q) = 0 := invariant_and_difference_evolution
 
-theorem closed_form_evolution_challenge :
-    ∀ {a b p q : Rat} (hab : a + b ≠ 0) (t : Nat),
+public theorem closed_form_evolution_challenge :
+    ∀ {a b p q : Rat} (_ : a + b ≠ 0) (t : Nat),
     (evolve a b p q t).1
       = consensus a b p q
         + b / (a + b)
@@ -99,8 +102,8 @@ theorem closed_form_evolution_challenge :
       = - (a / (a + b)
         * (powR (factor a b) t * (p - q))) := closed_form_evolution
 
-theorem variance_dissipation_challenge :
-    ∀ {a b p q : Rat} (ha : 0 < a) (hb : 0 < b)
+public theorem variance_dissipation_challenge :
+    ∀ {a b p q : Rat} (_ : 0 < a) (_ : 0 < b)
       (t : Nat),
     varOf a b (consensus a b p q)
           (evolve a b p q t).1 (evolve a b p q t).2
@@ -112,9 +115,9 @@ theorem variance_dissipation_challenge :
     ∧ (0 < a + b ∧ a + b < 2
         → factor a b * factor a b < 1) := variance_dissipation
 
-theorem consensus_attainment_challenge :
-    ∀ {a b p q : Rat} (ha : 0 < a) (hb : 0 < b)
-      (hstab : a + b < 2),
+public theorem consensus_attainment_challenge :
+    ∀ {a b p q : Rat} (_ : 0 < a) (_ : 0 < b)
+      (_ : a + b < 2),
     (∀ eps : Rat, 0 < eps → ∃ t : Nat,
       absR ((evolve a b p q t).1
         - consensus a b p q) < eps
@@ -127,8 +130,8 @@ theorem consensus_attainment_challenge :
     ∧ absR (factor a b) < 1
     ∧ (p ≤ consensus a b p q ∨ q ≤ consensus a b p q) := consensus_attainment
 
-theorem driven_attainment_challenge :
-    ∀ {a b p q target : Rat} (hab : a + b ≠ 0),
+public theorem driven_attainment_challenge :
+    ∀ {a b p q target : Rat} (_ : a + b ≠ 0),
     (∀ d : Rat,
       consensus a b (stepPd d b p q)
           (stepQd d a p q)
@@ -145,8 +148,8 @@ theorem driven_attainment_challenge :
     ∧ stepPd (target - p) b p p = target
     ∧ stepQd (target - p) a p p = target := driven_attainment
 
-theorem critical_and_unstable_regimes_challenge :
-    ∀ {a b p q : Rat} (ha : 0 < a) (hb : 0 < b),
+public theorem critical_and_unstable_regimes_challenge :
+    ∀ {a b p q : Rat} (_ : 0 < a) (_ : 0 < b),
     (a + b = 1
       → evolve a b p q 1
         = (consensus a b p q, consensus a b p q))
@@ -169,7 +172,7 @@ theorem critical_and_unstable_regimes_challenge :
                 (evolve a b p q 1).1
                 (evolve a b p q 1).2) := critical_and_unstable_regimes
 
-theorem feedback_off_and_one_way_challenge :
+public theorem feedback_off_and_one_way_challenge :
     ∀ {a b p q : Rat},
     (∀ t : Nat, (evolve 0 b p q t).2 = q
       ∧ (evolve 0 b p q t).1
@@ -179,12 +182,17 @@ theorem feedback_off_and_one_way_challenge :
         = p + powR (1 - a) t * (q - p))
     ∧ (∀ t : Nat, evolve 0 0 p q t = (p, q))
     ∧ (stepP b p q = p ↔ b = 0 ∨ p = q)
-    ∧ (stepQ a p q = q ↔ a = 0 ∨ p = q) := feedback_off_and_one_way
+    ∧ (stepQ a p q = q ↔ a = 0 ∨ p = q)
+    ∧ (0 < b → b < 2 → ∀ eps : Rat, 0 < eps →
+        ∃ n : Nat, ∀ t : Nat, n ≤ t → absR ((evolve 0 b p q t).1 - q) < eps)
+    ∧ (0 < a → a < 2 → ∀ eps : Rat, 0 < eps →
+        ∃ n : Nat, ∀ t : Nat, n ≤ t → absR ((evolve a 0 p q t).2 - p) < eps) :=
+  feedback_off_and_one_way
 
-theorem cross_channel_prediction_challenge :
-    ∀ {a b p q z u M H : Rat} (ha : 0 < a) (hb : 0 < b)
-      (hz : 1 < z) (hu : 0 < u) (hM : 0 < M)
-      (hH : 0 < H) (hc : 0 ≤ consensus a b p q),
+public theorem cross_channel_prediction_challenge :
+    ∀ {a b p q z u M H : Rat} (_ : 0 < a) (_ : 0 < b)
+      (_ : 1 < z) (_ : 0 < u) (_ : 0 < M)
+      (_ : 0 < H) (_ : 0 ≤ consensus a b p q),
     massDeficit (consensus a b p q) M
       = mu (consensus a b p q) * M
     ∧ bounceAmp z u (consensus a b p q)
@@ -201,11 +209,18 @@ theorem cross_channel_prediction_challenge :
       = consensus a b p q * H
     ∧ (∀ t : Nat,
         (evolve a b p q t).1 - (evolve a b p q t).2
-          = powR (factor a b) t * (p - q)) := cross_channel_prediction
+          = powR (factor a b) t * (p - q))
+    ∧ (a ≤ 1 → b ≤ 1 → 0 ≤ p → 0 ≤ q → p ≠ q →
+        recoverFeedback z u M
+          (readChannels z u M (evolve a b p q 0))
+          (readChannels z u M (evolve a b p q 1)) = ((a, b), (p, q)))
+    ∧ (a ≤ 1 → b ≤ 1 → ∀ lo hi, lo ≤ p → p ≤ hi → lo ≤ q → q ≤ hi →
+        ∀ t, (lo ≤ (evolve a b p q t).1 ∧ (evolve a b p q t).1 ≤ hi) ∧
+          (lo ≤ (evolve a b p q t).2 ∧ (evolve a b p q t).2 ≤ hi)) := cross_channel_prediction
 
-theorem one_channel_obstruction_challenge :
-    ∀ {a b p q : Rat} (ha : 0 < a) (hb : 0 < b),
-    (∃ q1 q2 : Rat, q1 ≠ q2
+public theorem one_channel_obstruction_challenge :
+    ∀ {a b p q : Rat} (_ : 0 < a) (_ : 0 < b),
+    (∃ q1 q2 : Rat, 0 ≤ q1 ∧ 0 ≤ q2 ∧ q1 ≠ q2
       ∧ consensus a b p q1 ≠ consensus a b p q2)
     ∧ (∀ a2 b2 : Rat, a2 + b2 ≠ 0
         → b / (a + b) ≠ b2 / (a2 + b2)
@@ -213,11 +228,15 @@ theorem one_channel_obstruction_challenge :
         → consensus a b p q
           ≠ consensus a2 b2 p q)
     ∧ consensus a b p q
-      = p + b / (a + b) * (q - p) := one_channel_obstruction
+      = p + b / (a + b) * (q - p)
+    ∧ (∀ M : Rat, 0 < M → 0 ≤ p → 0 ≤ stepP b p q →
+        massDeficit p M / reportedMass p M +
+          ((massDeficit (stepP b p q) M / reportedMass (stepP b p q) M) -
+            (massDeficit p M / reportedMass p M)) / b = q) := one_channel_obstruction
 
-theorem falsification_kill_criteria_challenge :
-    ∀ {a b p q : Rat} (ha : 0 < a) (hb : 0 < b)
-      (hstab : a + b < 2) (hpq : p ≠ q),
+public theorem falsification_kill_criteria_challenge :
+    ∀ {a b p q : Rat} (_ : 0 < a) (_ : 0 < b)
+      (_ : a + b < 2) (_ : p ≠ q),
     (∀ t : Nat, 0 < t
       → absR ((evolve a b p q t).1
             - (evolve a b p q t).2)
@@ -238,11 +257,11 @@ theorem falsification_kill_criteria_challenge :
             ∧ (evolve a b p q t).2
               = consensus a b p q)) := falsification_kill_criteria
 
-theorem capstone_light_bounce_mass_feedback_challenge :
-    ∀ {a b p q z u M H : Rat} (ha : 0 < a) (hb : 0 < b)
-      (hstab : a + b < 2) (hpq : p ≠ q)
-      (hz : 1 < z) (hu : 0 < u) (hM : 0 < M)
-      (hH : 0 < H) (hc : 0 < consensus a b p q),
+public theorem capstone_light_bounce_mass_feedback_challenge :
+    ∀ {a b p q z u M H : Rat} (_ : 0 < a) (_ : 0 < b)
+      (_ : a + b < 2) (_ : p ≠ q)
+      (_ : 1 < z) (_ : 0 < u) (_ : 0 < M)
+      (_ : 0 < H) (_ : 0 < consensus a b p q),
     (stepP b p q ≠ p ∧ stepQ a p q ≠ q)
     ∧ (∀ t : Nat,
         a * (evolve a b p q t).1

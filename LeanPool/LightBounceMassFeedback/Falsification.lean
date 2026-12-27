@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -102,6 +103,63 @@ theorem variance_strict_drop {a b p q : Rat}
   have h := (Rat.mul_lt_mul_right hvar).mpr hf
   grind
 
+/-! ## Observing the feedback parameters -/
+
+/-- The actual reported mass and reflected amplitude at the two width estimates. -/
+@[expose] def readChannels (z u M : Rat) (widths : Rat × Rat) : Rat × Rat :=
+  (reportedMass widths.1 M, bounceAmp z u widths.2)
+
+/-- Invert the mass and reflection channels using their known calibrations. -/
+@[expose] def decodeChannels (z u M : Rat) (reading : Rat × Rat) : Rat × Rat :=
+  ((M - reading.1) / reading.1, (LeanPool.BounceInterface.rSharp z / reading.2 - 1) / u)
+
+theorem decodeChannels_readChannels {z u M p q : Rat}
+    (hz : 1 < z) (hu : 0 < u) (hM : 0 < M) (hp : 0 ≤ p) (hq : 0 ≤ q) :
+    decodeChannels z u M (readChannels z u M (p, q)) = (p, q) := by
+  exact Prod.ext (massDeficit_over_reported hp hM) (width_from_bounce hz hu hq)
+
+/-- Recover the gains `(a,b)` and initial widths from two synchronized readings. -/
+@[expose] def recoverFeedback (z u M : Rat) (first next : Rat × Rat) :
+    (Rat × Rat) × (Rat × Rat) :=
+  let start := decodeChannels z u M first
+  let finish := decodeChannels z u M next
+  (((finish.2 - start.2) / (start.1 - start.2),
+    (finish.1 - start.1) / (start.2 - start.1)), start)
+
+/-- Two consecutive synchronized readings determine the initial widths and
+both gains, hence the whole feedback evolution. Agreement makes both gain
+denominators zero, so the uniqueness claim requires distinct initial widths. -/
+theorem recoverFeedback_readings {a b p q z u M : Rat}
+    (ha : 0 ≤ a ∧ a ≤ 1) (hb : 0 ≤ b ∧ b ≤ 1)
+    (hz : 1 < z) (hu : 0 < u) (hM : 0 < M)
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hne : p ≠ q) :
+    recoverFeedback z u M
+      (readChannels z u M (evolve a b p q 0))
+      (readChannels z u M (evolve a b p q 1)) = ((a, b), (p, q)) := by
+  have hnext := (physical_step_iff a b).mpr ⟨ha, hb⟩ p q hp hq
+  change recoverFeedback z u M (readChannels z u M (p, q))
+      (readChannels z u M (stepP b p q, stepQ a p q)) = _
+  unfold recoverFeedback
+  rw [decodeChannels_readChannels hz hu hM hp hq,
+    decodeChannels_readChannels hz hu hM hnext.1 hnext.2]
+  have haRecovered : (stepQ a p q - q) / (p - q) = a := by
+    rw [stepQ_sub]
+    grind
+  have hbRecovered : (stepP b p q - p) / (q - p) = b := by
+    rw [stepP_sub]
+    grind
+  exact Prod.ext (Prod.ext haRecovered hbRecovered) rfl
+
+/-- When only mass is observed, the second reading recovers the initial
+optical width if the mass channel's gain is known and positive. -/
+theorem optical_width_from_two_mass_readings {b p q M : Rat}
+    (hb : 0 < b) (hM : 0 < M) (hp : 0 ≤ p) (hnext : 0 ≤ stepP b p q) :
+    massDeficit p M / reportedMass p M +
+      ((massDeficit (stepP b p q) M / reportedMass (stepP b p q) M) -
+        (massDeficit p M / reportedMass p M)) / b = q := by
+  rw [massDeficit_over_reported hp hM, massDeficit_over_reported hnext hM, stepP_sub]
+  grind
+
 /-! ## Main: cross-channel prediction at consensus -/
 
 theorem cross_channel_prediction
@@ -124,18 +182,32 @@ theorem cross_channel_prediction
       = consensus a b p q * H
     ∧ (∀ t : Nat,
         (evolve a b p q t).1 - (evolve a b p q t).2
-          = powR (factor a b) t * (p - q)) := by
+          = powR (factor a b) t * (p - q))
+    ∧ (a ≤ 1 → b ≤ 1 → 0 ≤ p → 0 ≤ q → p ≠ q →
+        recoverFeedback z u M
+          (readChannels z u M (evolve a b p q 0))
+          (readChannels z u M (evolve a b p q 1)) = ((a, b), (p, q)))
+    ∧ (a ≤ 1 → b ≤ 1 → ∀ lo hi, lo ≤ p → p ≤ hi → lo ≤ q → q ≤ hi →
+        ∀ t, (lo ≤ (evolve a b p q t).1 ∧ (evolve a b p q t).1 ≤ hi) ∧
+          (lo ≤ (evolve a b p q t).2 ∧ (evolve a b p q t).2 ≤ hi)) := by
   have _keep : 0 < a ∧ 0 < b ∧ 0 < H := ⟨ha, hb, hH⟩
   have hm := mass_channel_readout hc hM
   have hl := light_bounce_channel_readout hz hu hc
-  exact ⟨hm.2.1, hl.1, hm.2.2.2.2.2, hl.2.2.2.2,
-    rfl, fun t => evolve_diff a b p q t⟩
+  refine ⟨hm.2.1, hl.1, hm.2.2.2.2.2, hl.2.2.2.2,
+    rfl, evolve_diff a b p q, ?_, ?_⟩
+  · intro ha1 hb1 hp hq hne
+    exact recoverFeedback_readings ⟨by grind, ha1⟩ ⟨by grind, hb1⟩ hz hu hM hp hq hne
+  · intro ha1 hb1 lo hi hp0 hp1 hq0 hq1 t
+    exact evolve_preserves_interval ⟨by grind, ha1⟩ ⟨by grind, hb1⟩ ⟨hp0, hp1⟩ ⟨hq0, hq1⟩ t
 
-/-! ## Main: one channel alone cannot fix consensus -/
+/-! ## Main: what one mass channel can determine -/
 
+/-- A single reported mass determines `p` when outside mass is known but
+leaves the unknown optical estimate ambiguous. Two consecutive mass readings
+and a known positive gain remove that ambiguity in the nonnegative domain. -/
 theorem one_channel_obstruction
     {a b p q : Rat} (ha : 0 < a) (hb : 0 < b) :
-    (∃ q1 q2 : Rat, q1 ≠ q2
+    (∃ q1 q2 : Rat, 0 ≤ q1 ∧ 0 ≤ q2 ∧ q1 ≠ q2
       ∧ consensus a b p q1 ≠ consensus a b p q2)
     ∧ (∀ a2 b2 : Rat, a2 + b2 ≠ 0
         → b / (a + b) ≠ b2 / (a2 + b2)
@@ -143,12 +215,17 @@ theorem one_channel_obstruction
         → consensus a b p q
           ≠ consensus a2 b2 p q)
     ∧ consensus a b p q
-      = p + b / (a + b) * (q - p) := by
+      = p + b / (a + b) * (q - p)
+    ∧ (∀ M : Rat, 0 < M → 0 ≤ p → 0 ≤ stepP b p q →
+        massDeficit p M / reportedMass p M +
+          ((massDeficit (stepP b p q) M / reportedMass (stepP b p q) M) -
+            (massDeficit p M / reportedMass p M)) / b = q) := by
   have hab : a + b ≠ 0 := by grind
-  refine ⟨⟨p, p + 1, by grind, ?_⟩, ?_,
-    consensus_eq_p_add hab⟩
+  refine ⟨⟨0, 1, by grind, by grind, by grind, ?_⟩, ?_,
+    consensus_eq_p_add hab,
+    fun _ hM hp hnext => optical_width_from_two_mass_readings hb hM hp hnext⟩
   · have h := consensus_strict_mono_q ha hb
-      (p := p) (q1 := p) (q2 := p + 1) (by grind)
+      (p := p) (q1 := 0) (q2 := 1) (by grind)
     grind
   · intro a2 b2 hab2 hratio hpq hc
     rw [consensus_eq_p_add hab,
