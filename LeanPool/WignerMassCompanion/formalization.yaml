@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Finite Fock-truncation companion to fixed Wigner mass: parity-proxy tradeoffs, infimum versus attainment, and mixtures"
+  description: >-
+    Exact rational finite Fock-truncation model: mass,
+    mean photon number, and a parity / Wigner-origin sign
+    proxy for nonnegative weights below a cutoff, with
+    mass-energy tradeoff bounds, infimum versus
+    attainment regimes, normalization and scaling,
+    convex mixtures, truncation tails, and exact
+    falsification thresholds. A companion to LeanPool
+    issue #1546 that copies no code and claims none of
+    the original proposal's theorems.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Propose a repo: Fixed Wigner mass at arbitrarily small mean photon number (LeanPool issue #1546)"
+    authors: ["Fierthraix"]
+    id: "https://github.com/LeanPool/lean-pool/issues/1546"
+    type: "other"
+    relationship: "background"
+    note: >-
+      The proposal this package accompanies. It proposes
+      Fierthraix/wigner-mass-energy v1.0.0 (MIT; OpenAI
+      Codex developed the argument and formalization for
+      Fierthraix) and names the context: a pure,
+      energy-bounded restriction of Arnhem et al.,
+      Eqs. (130)-(132), with a prior refutation of the
+      unrestricted conjecture using mixed states. All of
+      that is background only here; none of it is
+      formalized, copied, or claimed in this package.
+  - title: "wigner-mass-energy v1.0.0"
+    authors: ["Fierthraix"]
+    id: "https://github.com/Fierthraix/wigner-mass-energy"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Original repository proposed in issue #1546, MIT
+      license, provenance AI (OpenAI Codex for
+      Fierthraix). Credited as the original proposer
+      whose work this companion helps by contrast. No
+      code is copied and its finite-witness, infimum, and
+      nonattainment theorems for true absolute Wigner
+      mass are not restated or claimed here. The finite
+      diagonal proxy model in this package is original.
+
+classification:
+  msc2020: ["81Q05", "81P45"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Every statement is about the finite diagonal parity
+    proxy defined in this package: nonnegative rational
+    weights below a cutoff, with mass, mean photon
+    number, and even-minus-odd weight. The proxy is not
+    the Wigner function and not its absolute integral;
+    no theorem here proves or denies any statement about
+    true absolute Wigner mass, and the original
+    proposer's theorems in issue #1546 are neither
+    restated nor claimed. Arnhem et al. and the
+    mixed-state refutation are background context only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.WignerMassCompanion.abs_parity_le_mass"
+      file: "LeanPool/WignerMassCompanion/Weights.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WignerMassCompanion.oddWeight_le_mean"
+      file: "LeanPool/WignerMassCompanion/Weights.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WignerMassCompanion.origin_proxy_cannot_reach_mass_above_one"
+      file: "LeanPool/WignerMassCompanion/Weights.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WignerMassCompanion.negative_parity_requires_mean_gt_half"
+      file: "LeanPool/WignerMassCompanion/Tradeoff.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WignerMassCompanion.parity_deficit_tradeoff"
+      file: "LeanPool/WignerMassCompanion/Tradeoff.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WignerMassCompanion.deficit_bound_attained_level_one"
+      file: "LeanPool/WignerMassCompanion/Tradeoff.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WignerMassCompanion.even_level_parity_blind"
+      file: "LeanPool/WignerMassCompanion/Tradeoff.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WignerMassCompanion.tail_markov_bound"
+      file: "LeanPool/WignerMassCompanion/Tradeoff.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WignerMassCompanion.truncation_parity_error_le_tail"
+      file: "LeanPool/WignerMassCompanion/Tradeoff.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WignerMassCompanion.scaling_ratios_invariant"
+      file: "LeanPool/WignerMassCompanion/Tradeoff.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WignerMassCompanion.mixture_linearity"
+      file: "LeanPool/WignerMassCompanion/Mixtures.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WignerMassCompanion.mixture_between_endpoints"
+      file: "LeanPool/WignerMassCompanion/Mixtures.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WignerMassCompanion.infimum_epsilon_characterization"
+      file: "LeanPool/WignerMassCompanion/Infimum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WignerMassCompanion.negative_parity_infimum_not_attained"
+      file: "LeanPool/WignerMassCompanion/Infimum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WignerMassCompanion.capstone_finite_proxy_limits"
+      file: "LeanPool/WignerMassCompanion/Mixtures.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the work and selected the
+        companion scope and fences.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI assistant), companion only, assisted with
+        the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is the responsible
+    author. Background sources keep their own licenses:
+    the original repository is MIT and is credited, not
+    relicensed; this companion is Apache-2.0.
+
+fidelity:
+  divergences: >-
+    The parity proxy is a finite diagonal analogue of
+    Wigner-origin sign information only. It has no
+    coherences, no phase space, no integral, and no
+    infinite support, by design. Its bounds therefore
+    differ from true absolute Wigner mass behavior, and
+    that difference is the stated content of the
+    companion. No operator derivation, no Arnhem et al.
+    formalization, and no mixed-state refutation is
+    included.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations
+    with explicit types and a forall telescope.
+    Submission differs from Challenge only in proof
+    terms, each a single identifier naming the original
+    theorem. Pool-toolchain and linter checks remain for
+    the pool checkout if not run locally.
