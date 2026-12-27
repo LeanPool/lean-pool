@@ -1,5 +1,4 @@
-/-
-Copyright (c) 2026 Joe Bolle. All rights reserved.
+/- Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
@@ -9,10 +8,23 @@ module
 public import LeanPool.SeriesParallelCompanion.Obstruction
 
 /-!
-# Non-identifiability of network data
+# Series-parallel companion: falsification and identifiability
 
-Explicit valid networks with coincident data show the limits of identification by
-leaf moments or a single effective resistance.
+Original finite-core companion by Joe Bolle with Kai,
+Apache-2.0.  Companion to Fierthraix's original proposal
+"Cubic obstruction for power moments of series-parallel
+resistance" (LeanPool issue #1542;
+Fierthraix/series-parallel-power-means, Fierthraix's own
+work): no code or theorem copied, the original theorem is
+not reproved or claimed, and Fierthraix is credited as
+original proposer throughout.
+
+The limits are theorems, not caveats: moments do not
+identify topology, resistance does not identify moments,
+a plausible `m1 <= N^2 * R` bound is false with an explicit
+counterexample, interval moment data falsify realizability
+robustly, and fixed resistance is compatible with
+arbitrarily large first moment in an explicit family.
 -/
 
 namespace LeanPool.SeriesParallelCompanion
@@ -67,7 +79,7 @@ them, however the exact values sit inside the intervals. -/
 theorem interval_moment_falsification {n : Network} (h : Valid n) {L2 U1 U3 : Rat} (hL2 : 0 ≤ L2)
     (h2 : L2 ≤ m2 n) (h1 : m1 n ≤ U1) (h3 : m3 n ≤ U3)
     (_hU1 : 0 ≤ U1) (hbad : U1 * U3 < L2 * L2) : False := by
-  have hcubic := cubic_moment_bound h
+  have hcubic := cubic_obstruction h
   have hsq : L2 * L2 ≤ m2 n * m2 n := sq_le_sq_of_nonneg hL2 h2
   have hprod : m1 n * m3 n ≤ U1 * U3 := mul_le_mul_nonneg h1 h3
       (by have := m1_pos h; grind)
@@ -168,7 +180,7 @@ theorem capstone_series_parallel_companion : ∀ {n : Network} (_h : Valid n), 0
         ∧ 0 ≤ varianceDefect n := by
   intro n h
   exact ⟨resistance_pos h, resistance_le_m1 h, one_div_resistance_le_conductanceSum h,
-    dual_resistance h, m1_sq_le_count_mul_m2 h, cubic_moment_bound h, (power_mean_chain h).1,
+    dual_resistance h, m1_sq_le_count_mul_m2 h, cubic_obstruction h, (power_mean_chain h).1,
     cubicDefect_nonneg h, varianceDefect_nonneg h⟩
 
 end
