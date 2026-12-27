@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Finite harmonic chain mode sums: exact power sums, spectrum and density-of-states counting, zero-point and thermal totals, equipartition, heat-capacity bounds, per-site enclosures, and cutoff divergence obstruction"
+  description: >-
+    Exact rational formalization of a declared finite harmonic chain:
+    finite power sums by induction, spectrum bounds and spacing,
+    density-of-states counting, zero-point, equipartition and thermal
+    surrogate totals, classical and surrogate heat-capacity bounds,
+    large-N per-site enclosures with explicit error terms, quantified
+    cutoff divergence obstruction, falsification kill criteria, and a
+    capstone.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Background record, CC BY 4.0, distinct from this Apache-2.0 Lean
+      source by Joe Bolle with Kai. The finite harmonic chain is a
+      declared specified model stated in the module docs, not a result
+      extracted from this record; no main-paper claim is formalized
+      here, and no branch derivation is claimed.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, Apache-2.0,
+      distinct from this project; Partin is not a coauthor here, and
+      derivation of the chain model from C19 dynamics is not claimed.
+
+classification:
+  msc2020: ["82B20", "81Q05"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    declared model only. Dispersion x*(2-x) and the thermal and
+    heat-capacity functions are declared algebraic surrogates, not
+    sine or Bose formulas; no transcendental function is formalized.
+    Per-site statements are finite-N identities and enclosures with
+    explicit error terms, not limit theorems. Cutoff divergence is
+    quantified by exact closed form, explicit threshold, monotonicity,
+    and doubling factor. No single-spectrum discrimination: that is
+    StringModes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.LatticeModeSum.sumPow_closed_forms"
+      file: "LeanPool/LatticeModeSum/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.spectrum_bounds"
+      file: "LeanPool/LatticeModeSum/Spectrum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.spectrum_spacing_monotone"
+      file: "LeanPool/LatticeModeSum/Spectrum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.dos_count_exact"
+      file: "LeanPool/LatticeModeSum/Spectrum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.mode_freq_sum_exact"
+      file: "LeanPool/LatticeModeSum/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.squared_and_dispersion_sums"
+      file: "LeanPool/LatticeModeSum/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.zero_point_total_exact"
+      file: "LeanPool/LatticeModeSum/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.equipartition_total"
+      file: "LeanPool/LatticeModeSum/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.thermal_surrogate_bounds"
+      file: "LeanPool/LatticeModeSum/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.heat_capacity_classical"
+      file: "LeanPool/LatticeModeSum/Thermo.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.heat_capacity_surrogate_bounds"
+      file: "LeanPool/LatticeModeSum/Thermo.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.per_site_limit_enclosures"
+      file: "LeanPool/LatticeModeSum/Thermo.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.cutoff_sum_exact_diverges"
+      file: "LeanPool/LatticeModeSum/Cutoff.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.cutoff_doubling_obstruction"
+      file: "LeanPool/LatticeModeSum/Cutoff.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.falsification_kill_criteria"
+      file: "LeanPool/LatticeModeSum/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeModeSum.capstone_lattice_mode_sum"
+      file: "LeanPool/LatticeModeSum/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) assisted with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared model assumptions: acoustic
+    branch f0*k/(N+1), dispersion surrogate x*(2-x), zero-point
+    h*f/2, equipartition and freeze-out surrogates at Boltzmann
+    constant 1. The surrogates are not claimed to equal sine
+    dispersion or Bose thermal factors. Overlap with StringModes:
+    that project discriminates competing single-spectrum tower laws;
+    this project contains no competing spectrum law and re-proves
+    none of its mains, sharing only integer mode indexing.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with explicit
+    universal telescopes. Submission differs from Challenge only in
+    proof terms, each a single identifier, and imports the core
+    modules directly. Imports lists the root, core modules, and
+    Submission, excluding Challenge. Root module is doc-only.
