@@ -1,14 +1,11 @@
 /-
-Copyright (c) 2026 Joe Bolle. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
 public import LeanPool.NeutrinoDensityResonance.Basic
-
-import LeanPool.PreparedStability.Dynamics
 
 /-! # Specified evolutions: density ramp, population
 jump, width growth
@@ -24,10 +21,9 @@ leaves dense matter; detuning therefore ramps up by
 the same step and the gap squared is an exact
 quadratic in the step count. The eigenstate population
 evolves by a declared jump fraction pulling it toward
-the equal split for jumps strictly between zero and one half. This
-constant-jump subsystem uses a declared jump independently of width.
-Its closed form is the corresponding power times the starting offset,
-and the complement is conserved exactly. The interface width
+the equal split; its closed form is a power of the
+declared factor times the starting offset, and the
+complement is conserved exactly. The interface width
 grows by a declared drift, so adiabaticity grows
 linearly and the jump bound falls. -/
 
@@ -168,13 +164,7 @@ theorem popStep_eq (J p : Rat) :
 
 theorem popStep_offset (J p : Rat) :
     popStep J p - 1 / 2 = (1 - 2 * J) * (p - 1 / 2) := by
-  have pair : (popStep J p, 1 - popStep J p) =
-      PreparedStability.relaxStep (2 * J) p (1 - p) := by
-    unfold popStep PreparedStability.relaxStep
-    apply Prod.ext <;> grind
-  have difference := PreparedStability.relaxStep_diff (2 * J) p (1 - p)
-  rw [← pair] at difference
-  grind
+  unfold popStep; grind
 
 theorem popStep_complement (J p : Rat) :
     1 - popStep J p = popStep J (1 - p) := by
