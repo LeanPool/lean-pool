@@ -6,21 +6,22 @@ Authors: Joseph Bolle, Kai
 
 module
 
+public import Mathlib.Algebra.Field.GeomSum
+public import Mathlib.Algebra.Order.Field.Rat
 public import LeanPool.CapillaryRiseInterface.Basic
 public import LeanPool.PreparedStability.Dynamics
 
-/-! # Capillary rise: imbalance-driven evolution
+/-! # Frozen and width-driven capillary column updates
 
-The column step is driven by the pressure
-imbalance itself; the geometric deviation closed
-form, pinned balance at the fixed point, bounds
-between start and equilibrium at admissible
-rates, overshoot, retreat, accumulation closed
-forms, and finite-step width-ramp crossing of
-the critical width are theorems. Declared model
-dynamics, separate from physical interpretation.
-Candidate only, declared inputs only, no added
-numbers.
+At fixed width, the column recurrence is the first coordinate of the two-site
+relaxation in PreparedStability. This gives its geometric deviation and the
+height and imbalance sums. At gain two a nonequilibrium column has period two.
+
+Under a strictly increasing width ramp, each update uses the equilibrium at
+the current width. Positive drive and gains in `(0,1]` give an eventual strict
+retreat. Once a column is at or above the current equilibrium, it lies above
+the new equilibrium at the next step and remains above subsequent equilibria.
+These are results for the specified discrete model.
 -/
 
 namespace LeanPool.CapillaryRiseInterface
@@ -34,17 +35,13 @@ public section
   | 0 => h0
   | n + 1 => columnStep A sigma lam (columnAt A sigma lam h0 n)
 
-/-- Accumulated column height over the first n steps. -/
-@[expose] def accHeight (A sigma lam h0 : Rat) : Nat → Rat
-  | 0 => 0
-  | n + 1 => accHeight A sigma lam h0 n +
-      columnAt A sigma lam h0 n
+/-- Accumulated column height over the first `n` steps. -/
+@[expose] def accHeight (A sigma lam h0 : Rat) (n : Nat) : Rat :=
+  ∑ k ∈ Finset.range n, columnAt A sigma lam h0 k
 
-/-- Accumulated imbalance over the first n steps. -/
-@[expose] def accImbalance (A sigma lam h0 : Rat) : Nat → Rat
-  | 0 => 0
-  | n + 1 => accImbalance A sigma lam h0 n +
-      imbalance A sigma (columnAt A sigma lam h0 n)
+/-- Accumulated pressure imbalance over the first `n` steps. -/
+@[expose] def accImbalance (A sigma lam h0 : Rat) (n : Nat) : Rat :=
+  ∑ k ∈ Finset.range n, imbalance A sigma (columnAt A sigma lam h0 k)
 
 theorem mul_nonneg_rat {a b : Rat} (_ha : 0 ≤ a)
     (_hb : 0 ≤ b) : 0 ≤ a * b := by
@@ -63,17 +60,31 @@ theorem columnAt_succ (A sigma lam h0 : Rat) (n : Nat) :
     columnAt A sigma lam h0 (n + 1)
       = columnStep A sigma lam (columnAt A sigma lam h0 n) := rfl
 
-theorem deviation_closed {A sigma lam h0 : Rat}
-    (_hs : sigma ≠ 0) (n : Nat) :
+private theorem columnAt_relaxation {A sigma lam h0 : Rat} (hs : sigma ≠ 0) (n : Nat) :
+    let equilibrium := eqHeight A sigma
+    LeanPool.PreparedStability.relaxIter lam n (h0, 2 * equilibrium - h0) =
+      (columnAt A sigma lam h0 n, 2 * equilibrium - columnAt A sigma lam h0 n) := by
+  dsimp only
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    rw [LeanPool.PreparedStability.relaxIter_succ, ih, columnAt_succ]
+    dsimp only [LeanPool.PreparedStability.relaxStep]
+    have h := columnStep_deviation (lam := lam) (h := columnAt A sigma lam h0 k) (A := A) hs
+    congr 1 <;> grind
+
+theorem geomPow_eq_pow (r : Rat) (n : Nat) : geomPow r n = r ^ n := by
+  induction n with
+  | zero => rw [geomPow_zero, pow_zero]
+  | succ k ih => rw [geomPow_succ, ih, pow_succ, mul_comm]
+
+theorem deviation_closed {A sigma lam h0 : Rat} (_hs : sigma ≠ 0) (n : Nat) :
     columnAt A sigma lam h0 n - eqHeight A sigma
       = (1 - lam) ^ n * (h0 - eqHeight A sigma) := by
-  induction n with
-  | zero => rw [columnAt_zero]; grind
-  | succ k ih =>
-    rw [columnAt_succ, columnStep_deviation _hs, ih]
-    have h : (1 - lam) ^ (k + 1) = (1 - lam) ^ k * (1 - lam) := by
-      grind
-    rw [h]; grind
+  have h := LeanPool.PreparedStability.relaxIter_fst lam h0 (2 * eqHeight A sigma - h0) n
+  rw [columnAt_relaxation _hs, geomPow_eq_pow] at h
+  dsimp only at h
+  grind
 
 theorem columnAt_eq {A sigma lam h0 : Rat} (_hs : sigma ≠ 0)
     (n : Nat) :
@@ -161,40 +172,33 @@ theorem columnAt_bounds_above {A sigma lam h0 : Rat}
     grind
 
 theorem accHeight_succ (A sigma lam h0 : Rat) (n : Nat) :
-    accHeight A sigma lam h0 (n + 1)
-      = accHeight A sigma lam h0 n +
-        columnAt A sigma lam h0 n := rfl
+    accHeight A sigma lam h0 (n + 1) =
+      accHeight A sigma lam h0 n + columnAt A sigma lam h0 n :=
+  Finset.sum_range_succ _ _
 
 theorem accImbalance_succ (A sigma lam h0 : Rat) (n : Nat) :
-    accImbalance A sigma lam h0 (n + 1)
-      = accImbalance A sigma lam h0 n +
-        imbalance A sigma (columnAt A sigma lam h0 n) := rfl
+    accImbalance A sigma lam h0 (n + 1) =
+      accImbalance A sigma lam h0 n + imbalance A sigma (columnAt A sigma lam h0 n) :=
+  Finset.sum_range_succ _ _
 
-theorem accHeight_closed {A sigma lam h0 : Rat}
-    (_hs : sigma ≠ 0) (_hlam : lam ≠ 0) (n : Nat) :
-    accHeight A sigma lam h0 n
-      = n * eqHeight A sigma +
-        (h0 - eqHeight A sigma) *
-          (1 - (1 - lam) ^ n) / lam := by
-  induction n with
-  | zero => grind [accHeight]
-  | succ k ih =>
-    rw [accHeight_succ, ih, columnAt_eq _hs k, nat_cast_succ]
-    have h : (1 - lam) ^ (k + 1) = (1 - lam) ^ k * (1 - lam) := by
-      grind
-    rw [h]; grind
+private theorem relaxation_sum {lam : Rat} (hlam : lam ≠ 0) (n : Nat) :
+    ∑ k ∈ Finset.range n, (1 - lam) ^ k = (1 - (1 - lam) ^ n) / lam := by
+  rw [geom_sum_eq (by grind : (1 - lam : Rat) ≠ 1)]
+  have h : (1 - lam : Rat) - 1 = -lam := by grind
+  rw [h, div_neg]
+  grind
 
-theorem accImbalance_closed {A sigma lam h0 : Rat}
-    (_hs : sigma ≠ 0) (_hlam : lam ≠ 0) (n : Nat) :
-    accImbalance A sigma lam h0 n
-      = imbalance A sigma h0 * (1 - (1 - lam) ^ n) / lam := by
-  induction n with
-  | zero => grind [accImbalance]
-  | succ k ih =>
-    rw [accImbalance_succ, ih, imbalance_closed _hs k]
-    have h : (1 - lam) ^ (k + 1) = (1 - lam) ^ k * (1 - lam) := by
-      grind
-    rw [h]; grind
+theorem accHeight_closed {A sigma lam h0 : Rat} (_hs : sigma ≠ 0) (_hlam : lam ≠ 0) (n : Nat) :
+    accHeight A sigma lam h0 n =
+      n * eqHeight A sigma + (h0 - eqHeight A sigma) * (1 - (1 - lam) ^ n) / lam := by
+  simp only [accHeight, columnAt_eq _hs, Finset.sum_add_distrib, Finset.sum_const,
+    Finset.card_range, nsmul_eq_mul, ← Finset.sum_mul, relaxation_sum _hlam n]
+  grind
+
+theorem accImbalance_closed {A sigma lam h0 : Rat} (_hs : sigma ≠ 0) (_hlam : lam ≠ 0) (n : Nat) :
+    accImbalance A sigma lam h0 n = imbalance A sigma h0 * (1 - (1 - lam) ^ n) / lam := by
+  simp only [accImbalance, imbalance_closed _hs, ← Finset.sum_mul, relaxation_sum _hlam n]
+  grind
 
 theorem ramp_crossing {s0 d c : Rat} (_hd : 0 < d) :
     ∃ n : Nat, c < rampWidth s0 d n := by
@@ -235,10 +239,10 @@ theorem step_away {A sigma lam h : Rat} (_hs : 0 < sigma)
 
 
 theorem accHeight_zero (A sigma lam h0 : Rat) :
-    accHeight A sigma lam h0 0 = 0 := rfl
+    accHeight A sigma lam h0 0 = 0 := by simp [accHeight]
 
 theorem accImbalance_zero (A sigma lam h0 : Rat) :
-    accImbalance A sigma lam h0 0 = 0 := rfl
+    accImbalance A sigma lam h0 0 = 0 := by simp [accImbalance]
 
 theorem columnAt_two_steps {A sigma lam h0 : Rat}
     (_hs : sigma ≠ 0) :
@@ -267,45 +271,19 @@ theorem accHeight_one {A sigma lam h0 : Rat} :
   rw [accHeight_succ, accHeight_zero, columnAt_zero]; grind
 
 
-/-! ## Reuse of merged PreparedStability affine iteration
+/-! ## Fixed-width specialization -/
 
-The fixed-width column evolution is an affine iteration
-about equilibrium. It is exactly the first component of
-the merged PreparedStability `relaxIter` for the reflected
-pair `(h0, 2 * eqHeight A sigma - h0)`, whose mean is the
-equilibrium height. The width ramp below is a different
-evolution: width changes with step count and no fixed-width
-column iteration is claimed for it. -/
-
-theorem geomPow_eq_pow (r : Rat) : ∀ n : Nat, geomPow r n = r ^ n
-  | 0 => by rw [geomPow_zero]; grind
-  | n + 1 => by
-      rw [geomPow_succ, geomPow_eq_pow r n]
-      have h : r ^ (n + 1) = r ^ n * r := by grind
-      rw [h]; grind
-
-theorem columnAt_eq_relaxIter {A sigma lam h0 : Rat}
-    (_hs : sigma ≠ 0) (n : Nat) :
-    columnAt A sigma lam h0 n
-      = (relaxIter lam n (h0, 2 * eqHeight A sigma - h0)).1 := by
-  rw [columnAt_eq _hs n, relaxIter_fst]
-  rw [geomPow_eq_pow]
-  grind
+theorem columnAt_eq_relaxIter {A sigma lam h0 : Rat} (hs : sigma ≠ 0) (n : Nat) :
+    columnAt A sigma lam h0 n = (relaxIter lam n (h0, 2 * eqHeight A sigma - h0)).1 :=
+  (congrArg Prod.fst (columnAt_relaxation hs n)).symm
 
 /-- Finite geometric sum of the affine deviation factor. -/
-@[expose] def geomSum (r : Rat) : Nat → Rat
-  | 0 => 0
-  | n + 1 => geomSum r n + geomPow r n
+@[expose] def geomSum (r : Rat) (n : Nat) : Rat :=
+  ∑ k ∈ Finset.range n, r ^ k
 
-theorem geomSum_closed {lam : Rat} (_hlam : lam ≠ 0) (n : Nat) :
-    geomSum (1 - lam) n = (1 - (1 - lam) ^ n) / lam := by
-  induction n with
-  | zero => unfold geomSum; grind
-  | succ k ih =>
-    unfold geomSum
-    rw [ih, geomPow_eq_pow]
-    have h : (1 - lam) ^ (k + 1) = (1 - lam) ^ k * (1 - lam) := by grind
-    rw [h]; grind
+theorem geomSum_closed {lam : Rat} (hlam : lam ≠ 0) (n : Nat) :
+    geomSum (1 - lam) n = (1 - (1 - lam) ^ n) / lam :=
+  relaxation_sum hlam n
 
 theorem accHeight_geomSum {A sigma lam h0 : Rat}
     (_hs : sigma ≠ 0) (_hlam : lam ≠ 0) (n : Nat) :
@@ -323,9 +301,9 @@ theorem accImbalance_geomSum {A sigma lam h0 : Rat}
 /-! ## Gain regimes and the two-cycle
 
 `lam` is the gain. The deviation factor is `1 - lam`:
-contraction without sign change for `0 ≤ lam ≤ 1`,
+nonexpansion without sign change for `0 ≤ lam ≤ 1`,
 overshoot with contraction for `1 < lam < 2`, an exact
-two-cycle at `lam = 2`, and sign-alternating growth for
+two-cycle from nonequilibrium at `lam = 2`, and sign-alternating growth for
 `lam > 2`. Negative gain moves away without sign change
 in the deviation factor. -/
 
@@ -410,8 +388,92 @@ theorem width_ramp_height_crossing {A D s0 d : Rat}
   · exact (height_lt_demand_iff hpos _hD).mpr hcrit
   · intro m hm
     have hstay := ramp_stays_past (by grind : (0:Rat) ≤ d) hm hcrit
-    have hmpos : 0 < rampWidth s0 d m := by have hmono : rampWidth s0 d n ≤ rampWidth s0 d m := rampWidth_mono (by grind : (0:Rat) ≤ d) hm; grind
+    have hmpos : 0 < rampWidth s0 d m := by
+      have hmono := rampWidth_mono (s0 := s0) (show 0 ≤ d by grind) hm
+      grind
     exact (height_lt_demand_iff hmpos _hD).mpr hstay
+
+/-- At update `n`, feed the sampled width into the pressure imbalance. -/
+@[expose] def rampColumnAt (A s0 d lam h0 : Rat) : Nat → Rat
+  | 0 => h0
+  | n + 1 => columnStep A (rampWidth s0 d n) lam (rampColumnAt A s0 d lam h0 n)
+
+private theorem ramp_positive {s0 d : Rat} (hs0 : 0 < s0) (hd : 0 < d) (n : Nat) :
+    0 < rampWidth s0 d n := by
+  have hw := rampWidth_mono (s0 := s0) (show 0 ≤ d by grind) (Nat.zero_le n)
+  rw [rampWidth_zero] at hw
+  grind
+
+private theorem ramp_above_next {A s0 d lam h0 : Rat}
+    (hA : 0 < A) (hs0 : 0 < s0) (hd : 0 < d) (hlam : 0 < lam) (hle : lam ≤ 1)
+    (n : Nat) (habove : eqHeight A (rampWidth s0 d n) ≤ rampColumnAt A s0 d lam h0 n) :
+    eqHeight A (rampWidth s0 d (n + 1)) < rampColumnAt A s0 d lam h0 (n + 1) := by
+  have hs := ramp_positive hs0 hd n
+  have hfall := height_antitone_width (A := A) hA hs
+    (show rampWidth s0 d n < rampWidth s0 d (n + 1) by rw [rampWidth_succ]; grind)
+  have hstep : eqHeight A (rampWidth s0 d n) ≤ rampColumnAt A s0 d lam h0 (n + 1) := by
+    change _ ≤ columnStep _ _ _ _
+    rcases lt_or_eq_of_le habove with h | h
+    · exact (columnStep_between_above hs hlam hle h).1
+    · rw [← h, columnStep_fixed (ne_zero_of_pos hs)]
+  exact lt_of_lt_of_le hfall hstep
+
+private theorem ramp_eventually_above {A s0 d lam h0 : Rat}
+    (hA : 0 < A) (hs0 : 0 < s0) (hd : 0 < d) (hlam : 0 < lam) (hle : lam ≤ 1)
+    (hh0 : 0 ≤ h0) :
+    ∃ n, eqHeight A (rampWidth s0 d n) < rampColumnAt A s0 d lam h0 n := by
+  by_contra hnone
+  have hbelow (n : Nat) : rampColumnAt A s0 d lam h0 n ≤ eqHeight A (rampWidth s0 d n) :=
+    le_of_not_gt fun h => hnone ⟨n, h⟩
+  let first := rampColumnAt A s0 d lam h0 1
+  have hfirst : 0 < first := by
+    change 0 < columnStep A (rampWidth s0 d 0) lam h0
+    rw [rampWidth_zero]
+    have htarget := eqHeight_pos hA hs0
+    have hstep := columnStep_deviation (A := A) (lam := lam) (h := h0) (ne_zero_of_pos hs0)
+    have hforce := mul_pos_rat hlam htarget
+    have hinert := mul_nonneg_rat (show 0 ≤ 1 - lam by grind) hh0
+    grind
+  have hfirst_le : ∀ n : Nat, first ≤ rampColumnAt A s0 d lam h0 (n + 1) := by
+    intro n
+    induction n with
+    | zero => exact le_rfl
+    | succ k ih =>
+      apply le_trans ih
+      change _ ≤ columnStep A (rampWidth s0 d (k + 1)) lam _
+      have hs := ramp_positive hs0 hd (k + 1)
+      rcases lt_or_eq_of_le (hbelow (k + 1)) with hb | he
+      · exact le_of_lt (columnStep_toward hs hlam hle hb).1
+      · rw [he, columnStep_fixed (ne_zero_of_pos hs)]
+  obtain ⟨n, hn⟩ := ramp_crossing (s0 := s0) (c := critWidth A first) hd
+  have hn' := ramp_stays_past (show 0 ≤ d by grind) (Nat.le_succ n) hn
+  have hlt := (height_lt_demand_iff (ramp_positive hs0 hd (n + 1)) hfirst).mpr hn'
+  exact (not_lt_of_ge ((hfirst_le n).trans (hbelow (n + 1)))) hlt
+
+/-- Under widening, a column at or above its current equilibrium stays above
+later equilibria. Any nonnegative start reaches that strict regime in finite
+time and then decreases at every sampled update. -/
+theorem widening_column_eventual_retreat {A s0 d lam h0 : Rat}
+    (hA : 0 < A) (hs0 : 0 < s0) (hd : 0 < d) (hlam : 0 < lam) (hle : lam ≤ 1)
+    (hh0 : 0 ≤ h0) :
+    (∀ n : Nat, eqHeight A (rampWidth s0 d n) ≤ rampColumnAt A s0 d lam h0 n →
+      eqHeight A (rampWidth s0 d (n + 1)) < rampColumnAt A s0 d lam h0 (n + 1)) ∧
+    ∃ n : Nat, ∀ k : Nat, n ≤ k →
+      eqHeight A (rampWidth s0 d k) < rampColumnAt A s0 d lam h0 k ∧
+        rampColumnAt A s0 d lam h0 (k + 1) < rampColumnAt A s0 d lam h0 k := by
+  refine ⟨ramp_above_next hA hs0 hd hlam hle, ?_⟩
+  obtain ⟨n, hn⟩ := ramp_eventually_above hA hs0 hd hlam hle hh0
+  have habove : ∀ j : Nat, eqHeight A (rampWidth s0 d (n + j)) <
+      rampColumnAt A s0 d lam h0 (n + j) := by
+    intro j
+    induction j with
+    | zero => simpa using hn
+    | succ j ih =>
+      exact ramp_above_next hA hs0 hd hlam hle (n + j) (le_of_lt ih)
+  refine ⟨n, fun k hk => ?_⟩
+  obtain ⟨j, rfl⟩ := Nat.le.dest hk
+  exact ⟨habove j, (columnStep_between_above
+    (ramp_positive hs0 hd (n + j)) hlam hle (habove j)).2⟩
 
 /-! ## Main declarations -/
 
@@ -426,23 +488,29 @@ theorem column_evolution {A sigma lam h0 : Rat} (_hs : sigma ≠ 0) :
     - h0)).1) ∧ (∀ n : Nat, columnAt A sigma 2 h0 (n + 2) = columnAt A
     sigma 2 h0 n) ∧ columnAt A sigma 2 h0 1 = 2 * eqHeight A sigma - h0
     := by
-  exact ⟨fun n => deviation_closed _hs n, fun n => imbalance_closed _hs n, fun n => columnAt_fixed _hs n, fun n => columnAt_zero_lam A sigma h0 n, fun n hn => columnAt_one_lam _hs hn, fun n => columnAt_eq_relaxIter _hs n, fun n => (gain_two_cycle _hs n).1, (gain_two_cycle _hs 0).2⟩
+  exact ⟨fun n => deviation_closed _hs n, fun n => imbalance_closed _hs n,
+    fun n => columnAt_fixed _hs n, fun n => columnAt_zero_lam A sigma h0 n,
+    fun n hn => columnAt_one_lam _hs hn, fun n => columnAt_eq_relaxIter _hs n,
+    fun n => (gain_two_cycle _hs n).1, (gain_two_cycle _hs 0).2⟩
 
-theorem direction_evolution {A sigma lam h0 D s0 d : Rat} (_hA : 0 < A)
-(_hs : 0 < sigma) (_hD : 0 < D) (_h0 : 0 ≤ lam) (_h1 : lam ≤ 1) (_hd : 0
-< d) :
-    (∀ n : Nat, h0 ≤ eqHeight A sigma → h0 ≤ columnAt A sigma lam h0 n ∧
-    columnAt A sigma lam h0 n ≤ eqHeight A sigma) ∧ (∀ n : Nat, eqHeight
-    A sigma ≤ h0 → eqHeight A sigma ≤ columnAt A sigma lam h0 n ∧
-    columnAt A sigma lam h0 n ≤ h0) ∧ (∃ n : Nat, critWidth A D <
-    rampWidth s0 d n) ∧ (∀ m n : Nat, m ≤ n → critWidth A D < rampWidth
-    s0 d m → critWidth A D < rampWidth s0 d n) ∧ (1 < lam → h0 <
-    eqHeight A sigma → eqHeight A sigma < columnStep A sigma lam h0) ∧
+theorem direction_evolution {A sigma lam h0 D s0 d : Rat} (hs : 0 < sigma) :
+    (0 ≤ lam → lam ≤ 1 → ∀ n : Nat, h0 ≤ eqHeight A sigma →
+      h0 ≤ columnAt A sigma lam h0 n ∧ columnAt A sigma lam h0 n ≤ eqHeight A sigma) ∧
+    (0 ≤ lam → lam ≤ 1 → ∀ n : Nat, eqHeight A sigma ≤ h0 →
+      eqHeight A sigma ≤ columnAt A sigma lam h0 n ∧ columnAt A sigma lam h0 n ≤ h0) ∧
+    (0 < d → ∃ n : Nat, critWidth A D < rampWidth s0 d n) ∧
+    (0 ≤ d → ∀ m n : Nat, m ≤ n → critWidth A D < rampWidth s0 d m →
+      critWidth A D < rampWidth s0 d n) ∧
+    (1 < lam → h0 < eqHeight A sigma → eqHeight A sigma < columnStep A sigma lam h0) ∧
     (lam < 0 → h0 < eqHeight A sigma → columnStep A sigma lam h0 < h0) ∧
-    (∃ n : Nat, 0 < rampWidth s0 d n ∧ critWidth A D < rampWidth s0 d n ∧
-    eqHeight A (rampWidth s0 d n) < D ∧ ∀ m : Nat, n ≤ m → eqHeight A
-    (rampWidth s0 d m) < D) := by
-  exact ⟨fun n hle => columnAt_bounds (ne_zero_of_pos _hs) _h0 _h1 n hle, fun n hle => columnAt_bounds_above (ne_zero_of_pos _hs) _h0 _h1 n hle, ramp_crossing _hd, fun m n h hc => ramp_stays_past (by grind) h hc, fun hlam hlt => step_overshoot (ne_zero_of_pos _hs) hlam hlt, fun hlam hlt => step_away _hs hlam hlt, width_ramp_height_crossing _hA _hD _hd⟩
+    (0 < A → 0 < D → 0 < d → ∃ n : Nat, 0 < rampWidth s0 d n ∧
+      critWidth A D < rampWidth s0 d n ∧ eqHeight A (rampWidth s0 d n) < D ∧
+      ∀ m : Nat, n ≤ m → eqHeight A (rampWidth s0 d m) < D) := by
+  refine ⟨fun h0 h1 n h => columnAt_bounds (ne_zero_of_pos hs) h0 h1 n h,
+    fun h0 h1 n h => columnAt_bounds_above (ne_zero_of_pos hs) h0 h1 n h,
+    fun hd => ramp_crossing hd, fun hd _ _ h => ramp_stays_past hd h,
+    fun hlam => step_overshoot (ne_zero_of_pos hs) hlam, fun hlam => step_away hs hlam,
+    fun hA hD hd => width_ramp_height_crossing hA hD hd⟩
 
 theorem accumulation_exact {A sigma lam h0 : Rat} (_hs : sigma ≠ 0)
 (_hlam : lam ≠ 0) :
@@ -457,4 +525,11 @@ theorem accumulation_exact {A sigma lam h0 : Rat} (_hs : sigma ≠ 0)
     accHeight A sigma lam h0 n = n * eqHeight A sigma + (h0 - eqHeight A
     sigma) * geomSum (1 - lam) n) ∧ (∀ n : Nat, accImbalance A sigma lam
     h0 n = imbalance A sigma h0 * geomSum (1 - lam) n) := by
-  exact ⟨fun n => accHeight_closed _hs _hlam n, fun n => accImbalance_closed _hs _hlam n, fun n => accHeight_succ A sigma lam h0 n, fun n => accImbalance_succ A sigma lam h0 n, fun n => geomSum_closed _hlam n, fun n => accHeight_geomSum _hs _hlam n, fun n => accImbalance_geomSum _hs _hlam n⟩
+  exact ⟨fun n => accHeight_closed _hs _hlam n, fun n => accImbalance_closed _hs _hlam n,
+    fun n => accHeight_succ A sigma lam h0 n, fun n => accImbalance_succ A sigma lam h0 n,
+    fun n => geomSum_closed _hlam n, fun n => accHeight_geomSum _hs _hlam n,
+    fun n => accImbalance_geomSum _hs _hlam n⟩
+
+end
+
+end LeanPool.CapillaryRiseInterface

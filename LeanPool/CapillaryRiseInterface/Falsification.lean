@@ -88,16 +88,23 @@ sigma) :
     (critWidth A' D) = A') ∧ (¬ ∃ f : Rat → Rat, ∀ A' s D : Rat, 0 < A'
     → 0 < s → 0 < D → f (heightMargin A' s D) = s) ∧ eqHeight 2 2 =
     eqHeight 4 4 := by
-  exact ⟨height_readout_degeneracy, crit_readout_degeneracy, margin_readout_degeneracy, height_witness_pair.1⟩
+  exact ⟨height_readout_degeneracy, crit_readout_degeneracy, margin_readout_degeneracy,
+    height_witness_pair.1⟩
 
-theorem falsification_kill_criteria {A sigma D h lo1 hi1 lo2 hi2 s :
-Rat} (_hA : 0 < A) (_hs : 0 < sigma) (_hD : 0 < D) :
-    ¬ eqHeight A sigma ≤ 0 ∧ (critWidth A D < sigma → ¬ D < eqHeight A
-    sigma) ∧ (sigma < critWidth A D → ¬ eqHeight A sigma < D) ∧
-    (recoveredDrive sigma h ≠ A → h ≠ eqHeight A sigma) ∧ (hi1 < lo2 → ¬
-    (lo1 ≤ s ∧ s ≤ hi1 ∧ lo2 ≤ s ∧ s ≤ hi2)) ∧ (A ≤ 0 → ¬ D < eqHeight A
-    sigma) := by
-  exact ⟨by have := eqHeight_pos _hA _hs; grind, fun hlt hgt => by have := (demand_lt_height_iff _hs _hD).mp hgt; grind, fun hlt hgt => by have := (height_lt_demand_iff _hs _hD).mp hgt; grind, fun hne heq => hne (by rw [heq]; exact recoveredDrive_eqHeight (ne_zero_of_pos _hs)), fun hdis => disjoint_no_common_width hdis, fun hA hgt => by have := drive_nonpos_never_meets hA _hs _hD; grind⟩
+theorem falsification_kill_criteria {A sigma D h lo1 hi1 lo2 hi2 s : Rat}
+    (hs : 0 < sigma) (hD : 0 < D) :
+    (0 < A → ¬ eqHeight A sigma ≤ 0) ∧
+    (critWidth A D < sigma → ¬ D < eqHeight A sigma) ∧
+    (sigma < critWidth A D → ¬ eqHeight A sigma < D) ∧
+    (recoveredDrive sigma h ≠ A → h ≠ eqHeight A sigma) ∧
+    (hi1 < lo2 → ¬ (lo1 ≤ s ∧ s ≤ hi1 ∧ lo2 ≤ s ∧ s ≤ hi2)) ∧
+    (A ≤ 0 → ¬ D < eqHeight A sigma) := by
+  exact ⟨fun hA h => by have := eqHeight_pos hA hs; grind,
+    fun hlt hgt => by have := (demand_lt_height_iff hs hD).mp hgt; grind,
+    fun hlt hgt => by have := (height_lt_demand_iff hs hD).mp hgt; grind,
+    fun hne heq => hne (by rw [heq]; exact recoveredDrive_eqHeight (ne_zero_of_pos hs)),
+    fun hdis => disjoint_no_common_width hdis,
+    fun hA h => by have := drive_nonpos_never_meets hA hs hD; grind⟩
 
 theorem capstone_capillary_rise {A sigma D lam h0 : Rat} (_hA : 0 < A)
 (_hs : 0 < sigma) (_hD : 0 < D) (_hlt : sigma < critWidth A D) :
@@ -107,4 +114,12 @@ theorem capstone_capillary_rise {A sigma D lam h0 : Rat} (_hA : 0 < A)
     Nat, 1 ≤ n → columnAt A sigma 1 h0 n = eqHeight A sigma) ∧ eqHeight
     (2 * A) (2 * sigma) = eqHeight A sigma ∧ eqHeight 2 2 = eqHeight 4 4
     := by
-  exact ⟨balance_eqHeight (ne_zero_of_pos _hs), (demand_lt_height_iff _hs _hD).mpr _hlt, height_at_crit (ne_zero_of_pos _hD) (ne_zero_of_pos _hA), fun n => deviation_closed (ne_zero_of_pos _hs) n, fun n hn => columnAt_one_lam (ne_zero_of_pos _hs) hn, scale_joint_height (by grind) (ne_zero_of_pos _hs), height_witness_pair.1⟩
+  exact ⟨balance_eqHeight (ne_zero_of_pos _hs), (demand_lt_height_iff _hs _hD).mpr _hlt,
+    height_at_crit (ne_zero_of_pos _hD) (ne_zero_of_pos _hA),
+    fun n => deviation_closed (ne_zero_of_pos _hs) n,
+    fun n hn => columnAt_one_lam (ne_zero_of_pos _hs) hn,
+    scale_joint_height (by grind) (ne_zero_of_pos _hs), height_witness_pair.1⟩
+
+end
+
+end LeanPool.CapillaryRiseInterface

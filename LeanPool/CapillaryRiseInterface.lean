@@ -14,39 +14,46 @@ public import LeanPool.CapillaryRiseInterface.Interval
 public import LeanPool.CapillaryRiseInterface.Regimes
 
 /-!
-# CapillaryRiseInterface
+# Capillary column dynamics under a widening pore
 
-Original Lean formalization by Joseph Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known capillary
-pressure-balance relation and the specified
-dynamics.
+Source: url:https://github.com/malahydeal/lean-pool/tree/267daafedb15b483ccee5f63e851a0cf9281648d/LeanPool/CapillaryRiseInterface
+Authors: Joseph Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.CapillaryRiseInterface.capillary_profile_exact`,
+  `LeanPool.CapillaryRiseInterface.derived_height_law`,
+  `LeanPool.CapillaryRiseInterface.threshold_regime_exact`,
+  `LeanPool.CapillaryRiseInterface.width_flips_rise`,
+  `LeanPool.CapillaryRiseInterface.cross_readout_consistency`,
+  `LeanPool.CapillaryRiseInterface.width_identification`,
+  `LeanPool.CapillaryRiseInterface.interval_readout_bounds`,
+  `LeanPool.CapillaryRiseInterface.interval_unbounded_width`,
+  `LeanPool.CapillaryRiseInterface.interval_width_bounds`,
+  `LeanPool.CapillaryRiseInterface.interval_common_width`,
+  `LeanPool.CapillaryRiseInterface.column_evolution`,
+  `LeanPool.CapillaryRiseInterface.direction_evolution`,
+  `LeanPool.CapillaryRiseInterface.widening_column_eventual_retreat`,
+  `LeanPool.CapillaryRiseInterface.accumulation_exact`,
+  `LeanPool.CapillaryRiseInterface.tolerance_attainment`,
+  `LeanPool.CapillaryRiseInterface.finite_arrival_obstruction`,
+  `LeanPool.CapillaryRiseInterface.driven_attainment`,
+  `LeanPool.CapillaryRiseInterface.admissible_regimes`,
+  `LeanPool.CapillaryRiseInterface.scaling_regimes`,
+  `LeanPool.CapillaryRiseInterface.degeneracy_obstruction`,
+  `LeanPool.CapillaryRiseInterface.falsification_kill_criteria`,
+  `LeanPool.CapillaryRiseInterface.capstone_capillary_rise`
+Tags: mathematical-physics, interface, falsification
+MSC: 76B45, 35Q35
+-/
 
-Known relation: in a capillary pore the column
-rises until hydrostatic load balances capillary
-drive. The capillary record is cited qualitatively
-only with no measured value used and no DOI
-asserted. Candidate physical picture with derived
-width law: an interface pore of width sigma with
-declared capillary drive A, specified balance
-sigma * h = A. The balance forces a unique
-equilibrium height, a critical width where the
-rise exactly meets a declared demand, and a
-verdict flip across it while sigma times height
-stays pinned at A. Column dynamics are driven by
-the imbalance itself, so the fixed point and
-geometric approach are derived. Admissible regimes
-are exact: positive drive rises, zero drive gives
-zero height, negative drive depresses, nonpositive
-demand is met by any positive rise, nonpositive
-drive never meets positive demand, and zero width
-is degenerate. Interval readouts are intersected
-with the feasible positive range, including the
-unbounded-width case only when lo ≤ 0 < hi, separate from bounded 0 < lo readouts. Fixed-width evolution reuses merged PreparedStability relaxIter and geomPow; gain two at lam = 2 is an exact two-cycle. Background: Joseph Bolle,
-Zenodo DOI 10.5281/zenodo.24525538, CC BY 4.0,
-distinct from this Apache-2.0 source. C19
-foundation is Greg D. Partin's construction,
-credited distinctly; not a coauthor, no C19 result
-used. Physical realization remains open.
+/-! ## Mathematical overview
+
+Jurin's capillary balance gives the equilibrium height when the drive
+is known. The width-fed recurrence applies it at each sampled width,
+giving an eventual strict retreat under a widening ramp. The frozen
+iteration is a specialization of PreparedStability and includes an exact
+two-cycle at gain two. The readout inverse distinguishes bounded,
+unbounded and empty compatible width sets.
+
+The manifest links the original Apache-2.0 Lean source, the lecture notes
+for Jurin's law, and the reused PreparedStability result.
 -/

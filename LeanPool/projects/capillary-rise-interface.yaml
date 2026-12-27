@@ -1,34 +1,18 @@
 slug: capillary-rise-interface
 
-title: "Capillary rise interface: derived width law flips demand"
+title: "Capillary column dynamics under a widening pore"
 
 summary: >-
-  Exact rational formalization of a candidate capillary interface pore
-  under pressure balance, with the width law derived from the specified
-  balance rather than stipulated. An interface pore of width sigma with
-  declared capillary drive A, lumping declared surface, wetting, and
-  gravity inputs into one declared coefficient with no value assigned,
-  satisfies the specified balance sigma * h = A; that balance derives a
-  unique equilibrium height, a critical width where the rise exactly
-  meets a declared demand height, and a verdict flip across it while
-  sigma times height stays pinned at A. Column dynamics are driven by
-  the imbalance A - sigma * h itself, deriving the fixed point,
-  geometric approach, overshoot, and retreat. No added numbers: drive,
-  width, demand, rate, initial height, targets, interval bounds,
-  scaling, and tolerance are declared inputs; the only known relation
-  used is the capillary pressure balance, with the capillary record
-  cited qualitatively only, no measured value used, and no DOI
-  asserted. Physically admissible regimes are characterized exactly:
-  positive drive rises, zero drive gives zero height, negative drive
-  depresses, nonpositive demand is met by any positive rise,
-  nonpositive drive never meets positive demand, zero width is
-  degenerate, and negative width is out of model with algebraic sign
-  stated. Interval height readouts are intersected with the feasible
-  positive range, with bounded widths for 0 < lo; unbounded widths are the
-  separate lo ≤ 0 < hi regime. Declared column, ramp, and accumulation dynamics are
-  separate from physical interpretation. C19 foundation is Greg D.
-  Partin's construction, credited distinctly, not a coauthor, no C19
-  result used. Candidate model only; physical realization remains open.
+  The equilibrium uses Jurin's capillary balance, with surface, wetting and
+  gravity terms grouped into a drive. The rational discrete model uses the pressure
+  imbalance at the current width. With positive drive, initial width and width
+  increment, gain in (0,1], and nonnegative initial height, the column eventually
+  lies strictly above the moving equilibrium and decreases at every later step.
+  At fixed nonzero width, the signed error is geometric. Gain two instead gives
+  a two-cycle from any nonequilibrium start. For known positive drive, an ordered
+  positive height band gives sharp bounded inverse widths. A band lo ≤ 0 < hi
+  gives every width at or above drive divided by hi. A band ending at or below zero
+  has no feasible positive height.
 
 branch: mathematical physics
 
@@ -43,10 +27,10 @@ source:
   authors:
     - Joseph Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/267daafedb15b483ccee5f63e851a0cf9281648d/LeanPool/CapillaryRiseInterface
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/capillary-rise-interface
-  revision: 267daafedb15b483ccee5f63e851a0cf9281648d
+  commit: 267daafedb15b483ccee5f63e851a0cf9281648d
+  license: Apache-2.0
 
 license: Apache-2.0
 
@@ -55,18 +39,11 @@ status: verified
 provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joseph Bolle directed the research, designed and selected
-  the model, and reviewed the result; Kai (AI) wrote most of the Lean
-  proofs and carried out the formalization and pool port. Joseph Bolle is
-  responsible for the submission, on branch malahydeal/capillary-rise-interface of
-  malahydeal/lean-pool. Licenses distinct: this Lean source Apache-2.0;
-  background main paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0;
-  C19 foundation Greg D. Partin MIT, credited distinctly, not a
-  coauthor, no C19 result used; capillary record cited qualitatively
-  only, no measured value used and no DOI asserted. No added numbers:
-  declared inputs only. The width law is derived from the specified
-  capillary pressure balance and imbalance dynamics, not stipulated,
-  and admissible regimes are characterized exactly.
+  Kai (AI) wrote most of the original Lean proofs. Joseph Bolle designed
+  and reviewed the model and is responsible for the submission. The
+  original Lean source is pinned under Apache-2.0. Codex contributed the
+  widening-column result during Lean Pool review. Greg D. Partin's C19
+  foundation and Joseph Bolle's main paper are credited as background.
 
 main_declarations:
   - LeanPool.CapillaryRiseInterface.capillary_profile_exact
@@ -81,6 +58,7 @@ main_declarations:
   - LeanPool.CapillaryRiseInterface.interval_common_width
   - LeanPool.CapillaryRiseInterface.column_evolution
   - LeanPool.CapillaryRiseInterface.direction_evolution
+  - LeanPool.CapillaryRiseInterface.widening_column_eventual_retreat
   - LeanPool.CapillaryRiseInterface.accumulation_exact
   - LeanPool.CapillaryRiseInterface.tolerance_attainment
   - LeanPool.CapillaryRiseInterface.finite_arrival_obstruction
@@ -112,7 +90,8 @@ main_results:
       recovered drive, recovered width, critical width, and balance readouts identify height and width uniquely inside their domains.
   - declaration: LeanPool.CapillaryRiseInterface.interval_readout_bounds
     informal: >-
-      bounded interval readout with 0 < lo forces sharp attainable width bounds, endpoints and every width between attained.
+      For positive known drive and an ordered positive height band,
+      reciprocal inversion gives sharp attained width bounds.
   - declaration: LeanPool.CapillaryRiseInterface.interval_unbounded_width
     informal: >-
       separate unbounded regime lo ≤ 0 < hi: every width at least A / hi is attained by a positive feasible height in the interval.
@@ -124,10 +103,18 @@ main_results:
       two systems sharing one width have overlapping width intervals, height ratio equals drive ratio, width recovered from each, disjointness excluded.
   - declaration: LeanPool.CapillaryRiseInterface.column_evolution
     informal: >-
-      fixed-width column evolution exact: geometric deviation and imbalance, equality with merged PreparedStability relaxIter on the reflected pair, fixed point, zero-rate pinning, unit-rate arrival, and exact two-cycle at gain two.
+      At fixed nonzero width, geometric deviation and imbalance, equilibrium and zero-gain
+      pinning, and exact equilibrium from the first step at unit gain.
   - declaration: LeanPool.CapillaryRiseInterface.direction_evolution
     informal: >-
-      direction regimes exact: admissible rates keep the column between start and equilibrium from either side, width-ramp evolution distinct from fixed-width column evolution crosses critical width and equilibrium height crosses demand, overshoot above unit rate, retreat below zero rate.
+      At positive fixed width, gains in [0,1] keep the orbit between the initial height and
+      equilibrium. Gains above one overshoot from below, and negative gains retreat from
+      below. A positive width increment crosses any prescribed threshold.
+  - declaration: LeanPool.CapillaryRiseInterface.widening_column_eventual_retreat
+    informal: >-
+      With positive drive, initial width and increment, gain in (0,1], and nonnegative initial
+      height, the width-fed column eventually lies above its moving equilibrium and decreases
+      strictly on every later update.
   - declaration: LeanPool.CapillaryRiseInterface.accumulation_exact
     informal: >-
       accumulation exact: geometric-sum forms using merged geomPow, closed forms, and exact step increments.
@@ -142,7 +129,9 @@ main_results:
       driven height and margin targets attained uniquely at positive width inside true feasible ranges, drive target attained; uniqueness separate.
   - declaration: LeanPool.CapillaryRiseInterface.admissible_regimes
     informal: >-
-      admissible regimes exact: rise, zero, and depression by drive sign, nonpositive demand met, nonpositive drive never meets, zero width degenerate with no solution under nonzero drive and every height balancing zero drive, negative width algebraic sign.
+      At positive width, equilibrium height has the drive sign. A positive rise exceeds
+      nonpositive demand, and nonpositive drive misses positive demand. Zero width is
+      degenerate, while negative width has an algebraic sign result.
   - declaration: LeanPool.CapillaryRiseInterface.scaling_regimes
     informal: >-
       scaling exact: joint drive-width invariance of height and column step, drive and width scaling laws, critical width scaling, half and double width.
@@ -151,7 +140,9 @@ main_results:
       no single height, critical-width, or margin readout across systems returns width or drive, by explicit witness pairs.
   - declaration: LeanPool.CapillaryRiseInterface.falsification_kill_criteria
     informal: >-
-      kill criteria exact: nonpositive rise under positive drive, demand met past critical width, demand missed below it, recovered mismatch, disjoint common-width intervals, nonpositive drive meeting demand.
+      At positive width and demand, positive drive rules out nonpositive equilibrium height,
+      and nonpositive drive cannot exceed demand. Critical-width, recovered-drive and
+      disjoint-interval tests exclude inconsistent readouts.
   - declaration: LeanPool.CapillaryRiseInterface.capstone_capillary_rise
     informal: >-
       capstone conjunction: pinned balance, demand met below critical width, marginal height, geometric evolution, unit-rate arrival, joint scaling invariance, degeneracy witness. Candidate only.

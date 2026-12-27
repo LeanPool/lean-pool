@@ -133,7 +133,8 @@ theorem tolerance_attainment {A sigma h D B eps : Rat} (_hA : 0 < A)
     (∃ s : Rat, 0 < s ∧ B < eqHeight A s) ∧ (∃ s : Rat, 0 < s ∧ eqHeight
     A s < eps) ∧ (∃ s : Rat, 0 < s ∧ B < heightMargin A s D) ∧ (∃ lam :
     Rat, columnStep A sigma lam h = eqHeight A sigma) := by
-  exact ⟨height_above_bound _hA, height_below_eps _hA _heps, margin_above_bound _hA, column_tolerance _hs⟩
+  exact ⟨height_above_bound _hA, height_below_eps _hA _heps, margin_above_bound _hA,
+    column_tolerance _hs⟩
 
 theorem finite_arrival_obstruction {A sigma lam h0 : Rat} (_hs : sigma ≠
 0) :
@@ -141,7 +142,9 @@ theorem finite_arrival_obstruction {A sigma lam h0 : Rat} (_hs : sigma ≠
     lam = 1 ∨ h0 = eqHeight A sigma)) ∧ (lam ≠ 1 → h0 ≠ eqHeight A sigma
     → ∀ n : Nat, 1 ≤ n → columnAt A sigma lam h0 n ≠ eqHeight A sigma) ∧
     columnAt A sigma lam h0 0 = h0 := by
-  exact ⟨fun n hn => arrival_iff _hs hn, fun hlam hh n hn harr => by have := (arrival_iff _hs hn).mp harr; grind, columnAt_zero A sigma lam h0⟩
+  exact ⟨fun n hn => arrival_iff _hs hn,
+    fun hlam hh n hn harr => by have := (arrival_iff _hs hn).mp harr; grind,
+    columnAt_zero A sigma lam h0⟩
 
 theorem driven_attainment {A sigma D t m : Rat} (_hA : 0 < A) (_hs :
 sigma ≠ 0) (_ht : 0 < t) (_hm : 0 < D + m) :
@@ -150,3 +153,7 @@ sigma ≠ 0) (_ht : 0 < t) (_hm : 0 < D + m) :
     D = m) ∧ ∀ s' : Rat, 0 < s' → heightMargin A s' D = m → s' = s) ∧ (∃
     A' : Rat, eqHeight A' sigma = t) := by
   exact ⟨driven_height_target _hA _ht, driven_margin_target _hA _hm, driven_drive_target _hs⟩
+
+end
+
+end LeanPool.CapillaryRiseInterface

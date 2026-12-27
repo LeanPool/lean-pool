@@ -35,7 +35,7 @@ theorem eqHeight_neg_drive {A sigma : Rat} (_hA : A < 0)
 theorem eqHeight_nonpos_drive {A sigma : Rat} (_hA : A ≤ 0)
     (_hs : 0 < sigma) : eqHeight A sigma ≤ 0 := by
   by_cases hA0 : A = 0
-  · rw [hA0, eqHeight_zero_drive (ne_zero_of_pos _hs)]; grind
+  · rw [hA0, eqHeight_zero_drive (ne_zero_of_pos _hs)]
   · have := eqHeight_neg_drive (show A < 0 by grind) _hs
     grind
 
@@ -139,14 +139,21 @@ theorem eqHeight_sign_iff {A sigma : Rat} (_hs : 0 < sigma) :
 
 /-! ## Main declarations -/
 
-theorem admissible_regimes {A sigma D h : Rat} (_hs : sigma ≠ 0) (_hD :
-0 < D) :
-    (0 < A → 0 < sigma → 0 < eqHeight A sigma) ∧ (A = 0 → eqHeight A
-    sigma = 0) ∧ (A < 0 → 0 < sigma → eqHeight A sigma < 0) ∧ (A ≤ 0 → 0
-    < sigma → eqHeight A sigma < D) ∧ (0 < A → 0 < sigma → D ≤ 0 → D <
-    eqHeight A sigma) ∧ (A ≠ 0 → ¬ (0 : Rat) * h = A) ∧ ((0 : Rat) * h =
-    0) ∧ (sigma < 0 → 0 < A → eqHeight A sigma < 0) := by
-  exact ⟨fun hA hs => eqHeight_pos hA hs, fun hA => by rw [hA]; exact eqHeight_zero_drive _hs, fun hA hs => eqHeight_neg_drive hA hs, fun hA hs => drive_nonpos_never_meets hA hs _hD, fun hA hs hD => demand_nonpos_no_flip hA hs hD, fun hA => balance_zero_width_no_solution hA, balance_zero_width_zero_drive h, fun hs hA => eqHeight_neg_width hA hs⟩
+theorem admissible_regimes {A sigma D h : Rat} (hs : sigma ≠ 0) :
+    (0 < A → 0 < sigma → 0 < eqHeight A sigma) ∧
+    (A = 0 → eqHeight A sigma = 0) ∧
+    (A < 0 → 0 < sigma → eqHeight A sigma < 0) ∧
+    (0 < D → A ≤ 0 → 0 < sigma → eqHeight A sigma < D) ∧
+    (0 < A → 0 < sigma → D ≤ 0 → D < eqHeight A sigma) ∧
+    (A ≠ 0 → ¬ (0 : Rat) * h = A) ∧ ((0 : Rat) * h = 0) ∧
+    (sigma < 0 → 0 < A → eqHeight A sigma < 0) := by
+  exact ⟨fun hA hσ => eqHeight_pos hA hσ,
+    fun hA => by rw [hA]; exact eqHeight_zero_drive hs,
+    fun hA hσ => eqHeight_neg_drive hA hσ,
+    fun hD hA hσ => drive_nonpos_never_meets hA hσ hD,
+    fun hA hσ hD => demand_nonpos_no_flip hA hσ hD,
+    fun hA => balance_zero_width_no_solution hA,
+    balance_zero_width_zero_drive h, fun hσ hA => eqHeight_neg_width hA hσ⟩
 
 theorem scaling_regimes {c A sigma D lam h : Rat} (_hc : c ≠ 0) (_hs :
 sigma ≠ 0) (_hD : D ≠ 0) :
@@ -156,4 +163,10 @@ sigma ≠ 0) (_hD : D ≠ 0) :
     A) (c * D) = critWidth A D ∧ columnStep (c * A) (c * sigma) lam h =
     columnStep A sigma lam h ∧ eqHeight A (sigma / 2) = 2 * eqHeight A
     sigma ∧ eqHeight A (2 * sigma) = eqHeight A sigma / 2 := by
-  exact ⟨scale_joint_height _hc _hs, scale_drive_height _hs, scale_width_height _hc _hs, scale_critWidth _hc _hD, scale_joint_critWidth _hc _hD, scale_joint_step _hc _hs, half_width_height _hs, double_width_height _hs⟩
+  exact ⟨scale_joint_height _hc _hs, scale_drive_height _hs, scale_width_height _hc _hs,
+    scale_critWidth _hc _hD, scale_joint_critWidth _hc _hD, scale_joint_step _hc _hs,
+    half_width_height _hs, double_width_height _hs⟩
+
+end
+
+end LeanPool.CapillaryRiseInterface

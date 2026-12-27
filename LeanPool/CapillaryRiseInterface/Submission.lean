@@ -5,6 +5,9 @@ Authors: Joseph Bolle, Kai
 -/
 
 module
+
+meta import LeanPoolLinters.Challenge
+
 public import LeanPool.CapillaryRiseInterface.Attainment
 public import LeanPool.CapillaryRiseInterface.Basic
 public import LeanPool.CapillaryRiseInterface.Evolution
@@ -12,14 +15,12 @@ public import LeanPool.CapillaryRiseInterface.Falsification
 public import LeanPool.CapillaryRiseInterface.Interval
 public import LeanPool.CapillaryRiseInterface.Regimes
 
+/-! # Capillary column exercises -/
+
 open LeanPool.CapillaryRiseInterface
 open LeanPool.PreparedStability
 
-public section
-
-/-! Submission statements are generated restatements
-of the core mains and non-evidence; they differ from
-Challenge only in proof terms. -/
+challenge_pair
 
 public theorem capillary_profile_exact_challenge :
     ∀ {A sigma D : Rat} (_hA : 0 < A) (_hs : 0 < sigma) (_hD : 0 < D)
@@ -122,19 +123,31 @@ public theorem column_evolution_challenge :
   column_evolution
 
 public theorem direction_evolution_challenge :
-    ∀ {A sigma lam h0 D s0 d : Rat} (_hA : 0 < A) (_hs : 0 < sigma) (_hD
-    : 0 < D) (_h0 : 0 ≤ lam) (_h1 : lam ≤ 1) (_hd : 0 < d), (∀ n : Nat,
-    h0 ≤ eqHeight A sigma → h0 ≤ columnAt A sigma lam h0 n ∧ columnAt A
-    sigma lam h0 n ≤ eqHeight A sigma) ∧ (∀ n : Nat, eqHeight A sigma ≤
-    h0 → eqHeight A sigma ≤ columnAt A sigma lam h0 n ∧ columnAt A sigma
-    lam h0 n ≤ h0) ∧ (∃ n : Nat, critWidth A D < rampWidth s0 d n) ∧ (∀
-    m n : Nat, m ≤ n → critWidth A D < rampWidth s0 d m → critWidth A D
-    < rampWidth s0 d n) ∧ (1 < lam → h0 < eqHeight A sigma → eqHeight A
-    sigma < columnStep A sigma lam h0) ∧ (lam < 0 → h0 < eqHeight A
-    sigma → columnStep A sigma lam h0 < h0) ∧ (∃ n : Nat, 0 < rampWidth
-    s0 d n ∧ critWidth A D < rampWidth s0 d n ∧ eqHeight A (rampWidth s0
-    d n) < D ∧ ∀ m : Nat, n ≤ m → eqHeight A (rampWidth s0 d m) < D) :=
+    ∀ {A sigma lam h0 D s0 d : Rat} (_hs : 0 < sigma),
+    (0 ≤ lam → lam ≤ 1 → ∀ n : Nat, h0 ≤ eqHeight A sigma →
+      h0 ≤ columnAt A sigma lam h0 n ∧ columnAt A sigma lam h0 n ≤ eqHeight A sigma) ∧
+    (0 ≤ lam → lam ≤ 1 → ∀ n : Nat, eqHeight A sigma ≤ h0 →
+      eqHeight A sigma ≤ columnAt A sigma lam h0 n ∧ columnAt A sigma lam h0 n ≤ h0) ∧
+    (0 < d → ∃ n : Nat, critWidth A D < rampWidth s0 d n) ∧
+    (0 ≤ d → ∀ m n : Nat, m ≤ n → critWidth A D < rampWidth s0 d m →
+      critWidth A D < rampWidth s0 d n) ∧
+    (1 < lam → h0 < eqHeight A sigma → eqHeight A sigma < columnStep A sigma lam h0) ∧
+    (lam < 0 → h0 < eqHeight A sigma → columnStep A sigma lam h0 < h0) ∧
+    (0 < A → 0 < D → 0 < d → ∃ n : Nat, 0 < rampWidth s0 d n ∧
+      critWidth A D < rampWidth s0 d n ∧ eqHeight A (rampWidth s0 d n) < D ∧
+      ∀ m : Nat, n ≤ m → eqHeight A (rampWidth s0 d m) < D) :=
   direction_evolution
+
+public theorem widening_column_eventual_retreat_challenge :
+    ∀ {A s0 d lam h0 : Rat}
+    (_hA : 0 < A) (_hs0 : 0 < s0) (_hd : 0 < d) (_hlam : 0 < lam) (_hle : lam ≤ 1)
+    (_hh0 : 0 ≤ h0),
+    (∀ n : Nat, eqHeight A (rampWidth s0 d n) ≤ rampColumnAt A s0 d lam h0 n →
+      eqHeight A (rampWidth s0 d (n + 1)) < rampColumnAt A s0 d lam h0 (n + 1)) ∧
+    ∃ n : Nat, ∀ k : Nat, n ≤ k →
+      eqHeight A (rampWidth s0 d k) < rampColumnAt A s0 d lam h0 k ∧
+        rampColumnAt A s0 d lam h0 (k + 1) < rampColumnAt A s0 d lam h0 k :=
+  widening_column_eventual_retreat
 
 public theorem accumulation_exact_challenge :
     ∀ {A sigma lam h0 : Rat} (_hs : sigma ≠ 0) (_hlam : lam ≠ 0), (∀ n :
@@ -175,11 +188,13 @@ public theorem driven_attainment_challenge :
   driven_attainment
 
 public theorem admissible_regimes_challenge :
-    ∀ {A sigma D h : Rat} (_hs : sigma ≠ 0) (_hD : 0 < D), (0 < A → 0 <
-    sigma → 0 < eqHeight A sigma) ∧ (A = 0 → eqHeight A sigma = 0) ∧ (A
-    < 0 → 0 < sigma → eqHeight A sigma < 0) ∧ (A ≤ 0 → 0 < sigma →
-    eqHeight A sigma < D) ∧ (0 < A → 0 < sigma → D ≤ 0 → D < eqHeight A
-    sigma) ∧ (A ≠ 0 → ¬ (0 : Rat) * h = A) ∧ ((0 : Rat) * h = 0) ∧
+    ∀ {A sigma D h : Rat} (_hs : sigma ≠ 0),
+    (0 < A → 0 < sigma → 0 < eqHeight A sigma) ∧
+    (A = 0 → eqHeight A sigma = 0) ∧
+    (A < 0 → 0 < sigma → eqHeight A sigma < 0) ∧
+    (0 < D → A ≤ 0 → 0 < sigma → eqHeight A sigma < D) ∧
+    (0 < A → 0 < sigma → D ≤ 0 → D < eqHeight A sigma) ∧
+    (A ≠ 0 → ¬ (0 : Rat) * h = A) ∧ ((0 : Rat) * h = 0) ∧
     (sigma < 0 → 0 < A → eqHeight A sigma < 0) :=
   admissible_regimes
 
@@ -203,11 +218,13 @@ public theorem degeneracy_obstruction_challenge :
   degeneracy_obstruction
 
 public theorem falsification_kill_criteria_challenge :
-    ∀ {A sigma D h lo1 hi1 lo2 hi2 s : Rat} (_hA : 0 < A) (_hs : 0 <
-    sigma) (_hD : 0 < D), ¬ eqHeight A sigma ≤ 0 ∧ (critWidth A D <
-    sigma → ¬ D < eqHeight A sigma) ∧ (sigma < critWidth A D → ¬
-    eqHeight A sigma < D) ∧ (recoveredDrive sigma h ≠ A → h ≠ eqHeight A
-    sigma) ∧ (hi1 < lo2 → ¬ (lo1 ≤ s ∧ s ≤ hi1 ∧ lo2 ≤ s ∧ s ≤ hi2)) ∧
+    ∀ {A sigma D h lo1 hi1 lo2 hi2 s : Rat}
+    (_hs : 0 < sigma) (_hD : 0 < D),
+    (0 < A → ¬ eqHeight A sigma ≤ 0) ∧
+    (critWidth A D < sigma → ¬ D < eqHeight A sigma) ∧
+    (sigma < critWidth A D → ¬ eqHeight A sigma < D) ∧
+    (recoveredDrive sigma h ≠ A → h ≠ eqHeight A sigma) ∧
+    (hi1 < lo2 → ¬ (lo1 ≤ s ∧ s ≤ hi1 ∧ lo2 ≤ s ∧ s ≤ hi2)) ∧
     (A ≤ 0 → ¬ D < eqHeight A sigma) :=
   falsification_kill_criteria
 

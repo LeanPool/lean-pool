@@ -196,7 +196,9 @@ hi ≤ w) (_hw2 : w ≤ A / lo) :
     (A / hi ≤ widthOf A h ∧ widthOf A h ≤ A / lo) ∧ (∃ h' : Rat, lo ≤ h'
     ∧ h' ≤ hi ∧ widthOf A h' = w) ∧ widthOf A hi = A / hi ∧ widthOf A lo
     = A / lo := by
-  exact ⟨height_interval_width_bounds _hA _hlo _h1 _h2, every_width_between_attained _hA _hlo _hlohi _hw1 _hw2, (interval_endpoint_attained _hA _hlo _hlohi).1, (interval_endpoint_attained _hA _hlo _hlohi).2⟩
+  exact ⟨height_interval_width_bounds _hA _hlo _h1 _h2,
+    every_width_between_attained _hA _hlo _hlohi _hw1 _hw2,
+    (interval_endpoint_attained _hA _hlo _hlohi).1, (interval_endpoint_attained _hA _hlo _hlohi).2⟩
 
 /-- Unbounded widths occur only in the distinct regime
 where the readout interval reaches nonpositive heights:
@@ -214,7 +216,10 @@ theorem interval_width_bounds {A slo shi sigma D : Rat} (_hA : 0 < A)
     - D ≤ heightMargin A sigma D ∧ heightMargin A sigma D ≤ A / slo - D)
     ∧ (shi < critWidth A D → D < eqHeight A sigma) ∧ (critWidth A D <
     slo → eqHeight A sigma < D) := by
-  exact ⟨width_interval_height_bounds _hA _hslo _h1 _h2, width_interval_margin_bounds _hA _hslo _h1 _h2, fun hlt => (demand_lt_height_iff (by grind) _hD).mpr (by grind), fun hlt => (height_lt_demand_iff (by grind) _hD).mpr (by grind)⟩
+  exact ⟨width_interval_height_bounds _hA _hslo _h1 _h2,
+    width_interval_margin_bounds _hA _hslo _h1 _h2,
+    fun hlt => (demand_lt_height_iff (by grind) _hD).mpr (by grind),
+    fun hlt => (height_lt_demand_iff (by grind) _hD).mpr (by grind)⟩
 
 theorem interval_common_width {A1 A2 lo1 hi1 lo2 hi2 s : Rat} (_hA1 : 0
 < A1) (_hA2 : 0 < A2) (_hs : 0 < s) (_h1 : lo1 ≤ s) (_h2 : s ≤ hi1) (_h3
@@ -222,4 +227,12 @@ theorem interval_common_width {A1 A2 lo1 hi1 lo2 hi2 s : Rat} (_hA1 : 0
     (lo1 ≤ hi2 ∧ lo2 ≤ hi1) ∧ eqHeight A1 s / eqHeight A2 s = A1 / A2 ∧
     widthOf A1 (eqHeight A1 s) = s ∧ widthOf A2 (eqHeight A2 s) = s ∧
     (hi1 < lo2 → False) := by
-  exact ⟨common_width_overlap _h1 _h2 _h3 _h4, height_ratio_two_drives (ne_zero_of_pos _hA2) (ne_zero_of_pos _hs), widthOf_eqHeight (ne_zero_of_pos _hA1) (ne_zero_of_pos _hs), widthOf_eqHeight (ne_zero_of_pos _hA2) (ne_zero_of_pos _hs), fun hdis => disjoint_no_common_width hdis ⟨_h1, _h2, _h3, _h4⟩⟩
+  exact ⟨common_width_overlap _h1 _h2 _h3 _h4,
+    height_ratio_two_drives (ne_zero_of_pos _hA2) (ne_zero_of_pos _hs),
+    widthOf_eqHeight (ne_zero_of_pos _hA1) (ne_zero_of_pos _hs),
+    widthOf_eqHeight (ne_zero_of_pos _hA2) (ne_zero_of_pos _hs),
+    fun hdis => disjoint_no_common_width hdis ⟨_h1, _h2, _h3, _h4⟩⟩
+
+end
+
+end LeanPool.CapillaryRiseInterface

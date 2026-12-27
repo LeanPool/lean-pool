@@ -6,63 +6,14 @@ Authors: Joseph Bolle, Kai
 
 module
 
-/-! # Capillary rise: derived width law from pressure balance
+/-! # Capillary rise at fixed width
 
-Known relation, stated plainly: in a capillary
-pore the column rises until hydrostatic load
-balances capillary drive, so narrower pores lift
-the column higher and wider pores lift it less.
-The capillary record is cited qualitatively only;
-no measured value is used anywhere, and no DOI
-is asserted for it in this package.
-
-Candidate physical picture, with the width law
-derived rather than stipulated: an interface pore
-of width sigma with declared capillary drive A,
-where A lumps the declared surface, wetting, and
-gravity inputs into one declared coefficient and
-no value is assigned to it. Nothing is defined by
-a softening substitution. The specified balance
-is sigma * h = A, load proportional to width
-times height against drive, and that balance
-forces, as theorems, a unique equilibrium height,
-a critical width at which the rise exactly meets
-a declared demand height, and a verdict flip
-across that width while sigma times height stays
-pinned at A. The column dynamics are driven by
-the imbalance A - sigma * h itself, so the fixed
-point, the geometric approach, overshoot past
-unit rate, and retreat under negative rate are
-derived. Physically admissible regimes are
-characterized exactly, not assumed: positive
-drive in a positive pore rises; zero drive gives
-zero height; negative drive depresses the column;
-nonpositive demand is met by any positive rise;
-nonpositive drive never meets positive demand;
-zero width is degenerate, with no balance height
-under nonzero drive and every height balancing
-zero drive; negative width is outside the
-physical model and its algebraic sign is stated
-with no physical claim. Interval height readouts
-are intersected with the feasible positive range
-before width bounds are stated, including the
-unbounded-width case when the interval reaches
-zero height. Declared column, ramp, and
-accumulation dynamics are separate from physical
-interpretation.
-
-Candidate model only. Claims only what Lean
-proves. No added numbers: every quantity is a
-declared input variable or falls out of the known
-capillary balance relation and the specified
-dynamics. No values are assigned and no data is
-invented. Greg D. Partin's C19 foundation is
-credited distinctly in the card and
-formalization; Partin is not a coauthor and no
-C19 result is used. Background: Joseph Bolle,
-Zenodo DOI 10.5281/zenodo.24525538, CC BY 4.0,
-distinct from this Apache-2.0 source. Exact `Rat`
-throughout; no root and no floating point.
+Jurin's equilibrium balances hydrostatic pressure with capillary drive.
+See John W. M. Bush, *Interfacial Phenomena*, MIT OpenCourseWare, lecture 8,
+equation (8.1). Grouping the physical constants into drive `A` gives
+the specified balance `sigma * h = A`. Its unique equilibrium for nonzero
+width is `A / sigma`. The remaining formulas use the signed imbalance
+in the declared rational discrete model.
 -/
 
 namespace LeanPool.CapillaryRiseInterface
@@ -539,7 +490,11 @@ theorem capillary_profile_exact {A sigma D : Rat} (_hA : 0 < A) (_hs : 0
     < heightMargin A sigma D ∧ sigma * eqHeight A sigma = A ∧
     recoveredDrive sigma (eqHeight A sigma) = A ∧ widthOf A (eqHeight A
     sigma) = sigma ∧ imbalance A sigma (eqHeight A sigma) = 0 := by
-  exact ⟨eqHeight_pos _hA _hs, critWidth_pos _hA _hD, (demand_lt_height_iff _hs _hD).mpr _hlt, margin_pos_iff.mpr ((demand_lt_height_iff _hs _hD).mpr _hlt), balance_eqHeight (ne_zero_of_pos _hs), recoveredDrive_eqHeight (ne_zero_of_pos _hs), widthOf_eqHeight (ne_zero_of_pos _hA) (ne_zero_of_pos _hs), imbalance_eqHeight (ne_zero_of_pos _hs)⟩
+  exact ⟨eqHeight_pos _hA _hs, critWidth_pos _hA _hD, (demand_lt_height_iff _hs _hD).mpr _hlt,
+    margin_pos_iff.mpr ((demand_lt_height_iff _hs _hD).mpr _hlt),
+    balance_eqHeight (ne_zero_of_pos _hs), recoveredDrive_eqHeight (ne_zero_of_pos _hs),
+    widthOf_eqHeight (ne_zero_of_pos _hA) (ne_zero_of_pos _hs),
+    imbalance_eqHeight (ne_zero_of_pos _hs)⟩
 
 theorem derived_height_law {A sigma h lam : Rat} (_hs : sigma ≠ 0) :
     (sigma * h = A ↔ h = eqHeight A sigma) ∧ imbalance A sigma h = sigma
@@ -548,7 +503,8 @@ theorem derived_height_law {A sigma h lam : Rat} (_hs : sigma ≠ 0) :
     (1 - lam) * (h - eqHeight A sigma) ∧ imbalance A sigma (columnStep A
     sigma lam h) = (1 - lam) * imbalance A sigma h ∧ columnStep A sigma
     1 h = eqHeight A sigma := by
-  exact ⟨eqHeight_unique _hs, imbalance_eq _hs, columnStep_fixed _hs, columnStep_deviation _hs, columnStep_imbalance _hs, columnStep_one _hs⟩
+  exact ⟨eqHeight_unique _hs, imbalance_eq _hs, columnStep_fixed _hs, columnStep_deviation _hs,
+    columnStep_imbalance _hs, columnStep_one _hs⟩
 
 theorem threshold_regime_exact {A sigma D : Rat} (_hA : 0 < A) (_hs : 0
 < sigma) (_hD : 0 < D) :
@@ -557,7 +513,11 @@ theorem threshold_regime_exact {A sigma D : Rat} (_hA : 0 < A) (_hs : 0
     critWidth A D) ∧ (0 < heightMargin A sigma D ↔ sigma < critWidth A
     D) ∧ (heightMargin A sigma D < 0 ↔ critWidth A D < sigma) ∧ eqHeight
     A (critWidth A D) = D := by
-  exact ⟨demand_lt_height_iff _hs _hD, height_lt_demand_iff _hs _hD, critWidth_unique (ne_zero_of_pos _hA) (ne_zero_of_pos _hD) (ne_zero_of_pos _hs), by rw [margin_pos_iff]; exact demand_lt_height_iff _hs _hD, by rw [margin_neg_iff]; exact height_lt_demand_iff _hs _hD, height_at_crit (ne_zero_of_pos _hD) (ne_zero_of_pos _hA)⟩
+  exact ⟨demand_lt_height_iff _hs _hD, height_lt_demand_iff _hs _hD,
+    critWidth_unique (ne_zero_of_pos _hA) (ne_zero_of_pos _hD) (ne_zero_of_pos _hs),
+    by rw [margin_pos_iff]; exact demand_lt_height_iff _hs _hD,
+    by rw [margin_neg_iff]; exact height_lt_demand_iff _hs _hD,
+    height_at_crit (ne_zero_of_pos _hD) (ne_zero_of_pos _hA)⟩
 
 theorem width_flips_rise {A D s1 s2 : Rat} (_hA : 0 < A) (_hD : 0 < D)
 (_h1 : 0 < s1) (_hlt1 : s1 < critWidth A D) (_hlt2 : critWidth A D < s2)
@@ -566,7 +526,15 @@ theorem width_flips_rise {A D s1 s2 : Rat} (_hA : 0 < A) (_hD : 0 < D)
     heightMargin A s2 D < 0 ∧ eqHeight A (critWidth A D) = D ∧
     heightMargin A (critWidth A D) D = 0 ∧ s1 * eqHeight A s1 = A ∧ s2 *
     eqHeight A s2 = A := by
-  exact ⟨(demand_lt_height_iff _h1 _hD).mpr _hlt1, (height_lt_demand_iff (by have := critWidth_pos _hA _hD; grind) _hD).mpr _hlt2, margin_pos_iff.mpr ((demand_lt_height_iff _h1 _hD).mpr _hlt1), margin_neg_iff.mpr ((height_lt_demand_iff (by have := critWidth_pos _hA _hD; grind) _hD).mpr _hlt2), height_at_crit (ne_zero_of_pos _hD) (ne_zero_of_pos _hA), by rw [margin_zero_iff]; exact height_at_crit (ne_zero_of_pos _hD) (ne_zero_of_pos _hA), balance_eqHeight (ne_zero_of_pos _h1), balance_eqHeight (by have := critWidth_pos _hA _hD; grind)⟩
+  exact ⟨(demand_lt_height_iff _h1 _hD).mpr _hlt1,
+    (height_lt_demand_iff (by have := critWidth_pos _hA _hD; grind) _hD).mpr _hlt2,
+    margin_pos_iff.mpr ((demand_lt_height_iff _h1 _hD).mpr _hlt1),
+    margin_neg_iff.mpr
+      ((height_lt_demand_iff (by have := critWidth_pos _hA _hD; grind) _hD).mpr _hlt2),
+    height_at_crit (ne_zero_of_pos _hD) (ne_zero_of_pos _hA),
+    by rw [margin_zero_iff]; exact height_at_crit (ne_zero_of_pos _hD) (ne_zero_of_pos _hA),
+    balance_eqHeight (ne_zero_of_pos _h1),
+    balance_eqHeight (by have := critWidth_pos _hA _hD; grind)⟩
 
 theorem cross_readout_consistency {A1 A2 sigma D : Rat} (_hA1 : 0 < A1)
 (_hA2 : 0 < A2) (_hs : 0 < sigma) (_hD : 0 < D) (_hlt : A1 < A2) :
@@ -575,7 +543,12 @@ theorem cross_readout_consistency {A1 A2 sigma D : Rat} (_hA1 : 0 < A1)
     A2 ∧ widthOf A1 (eqHeight A1 sigma) = sigma ∧ widthOf A2 (eqHeight
     A2 sigma) = sigma ∧ recoveredDrive sigma (eqHeight A1 sigma) / A1 =
     1 ∧ recoveredDrive sigma (eqHeight A2 sigma) / A2 = 1 := by
-  exact ⟨height_mono_drive _hs _hlt, critWidth_mono_drive _hD _hlt, balance_eqHeight (ne_zero_of_pos _hs), balance_eqHeight (ne_zero_of_pos _hs), widthOf_eqHeight (ne_zero_of_pos _hA1) (ne_zero_of_pos _hs), widthOf_eqHeight (ne_zero_of_pos _hA2) (ne_zero_of_pos _hs), by rw [recoveredDrive_eqHeight (ne_zero_of_pos _hs)]; grind, by rw [recoveredDrive_eqHeight (ne_zero_of_pos _hs)]; grind⟩
+  exact ⟨height_mono_drive _hs _hlt, critWidth_mono_drive _hD _hlt,
+    balance_eqHeight (ne_zero_of_pos _hs), balance_eqHeight (ne_zero_of_pos _hs),
+    widthOf_eqHeight (ne_zero_of_pos _hA1) (ne_zero_of_pos _hs),
+    widthOf_eqHeight (ne_zero_of_pos _hA2) (ne_zero_of_pos _hs),
+    by rw [recoveredDrive_eqHeight (ne_zero_of_pos _hs)]; grind,
+    by rw [recoveredDrive_eqHeight (ne_zero_of_pos _hs)]; grind⟩
 
 theorem width_identification {A sigma h1 h2 D : Rat} (_hA : 0 < A) (_hs
 : 0 < sigma) (_hD : 0 < D) (_hh1 : h1 ≠ 0) (_hh2 : h2 ≠ 0) :
@@ -584,4 +557,13 @@ theorem width_identification {A sigma h1 h2 D : Rat} (_hA : 0 < A) (_hs
     sigma) = sigma ∧ eqHeight A (widthOf A h1) = h1 ∧ (eqHeight A sigma
     = D ↔ sigma = critWidth A D) ∧ (sigma * h1 = A ↔ h1 = eqHeight A
     sigma) := by
-  exact ⟨fun h => recoveredDrive_injective (ne_zero_of_pos _hs) h, fun h => widthOf_injective (ne_zero_of_pos _hA) _hh1 _hh2 h, widthOf_eqHeight (ne_zero_of_pos _hA) (ne_zero_of_pos _hs), eqHeight_widthOf (ne_zero_of_pos _hA) _hh1, critWidth_unique (ne_zero_of_pos _hA) (ne_zero_of_pos _hD) (ne_zero_of_pos _hs), eqHeight_unique (ne_zero_of_pos _hs)⟩
+  exact ⟨fun h => recoveredDrive_injective (ne_zero_of_pos _hs) h,
+    fun h => widthOf_injective (ne_zero_of_pos _hA) _hh1 _hh2 h,
+    widthOf_eqHeight (ne_zero_of_pos _hA) (ne_zero_of_pos _hs),
+    eqHeight_widthOf (ne_zero_of_pos _hA) _hh1,
+    critWidth_unique (ne_zero_of_pos _hA) (ne_zero_of_pos _hD) (ne_zero_of_pos _hs),
+    eqHeight_unique (ne_zero_of_pos _hs)⟩
+
+end
+
+end LeanPool.CapillaryRiseInterface
