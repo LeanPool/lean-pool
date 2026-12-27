@@ -1,0 +1,168 @@
+slug: photon-coherence-companion
+
+title: "Photon coherence companion: finite spectral and rank bounds beside the Wigner negativity coherence floor proposal"
+
+summary: >-
+  Original finite exact-rational companion to Fierthraix's LeanPool
+  issue #1550 Wigner negativity coherence floor proposal (extensions
+  #1546 and #1548; background repository Fierthraix/photon-coherence-
+  floor v1.0.0, MIT, prepared with OpenAI Codex for Fierthraix; no
+  code copied and Fierthraix's Photon.all_budgets and
+  Photon.sharp_rank are neither restated nor claimed): a packet read
+  on its first n modes has finite mass, purity, linear coherence sum,
+  and squared coherence sum over Rat; a spectral cap bounds purity by
+  cap times mass; nonnegative weights of mass one have purity at most
+  one with equality exactly for weights in {0, 1}, and purity at least
+  the reciprocal mode count; a fixed linear coherence sum forces the
+  squared-sum floor S*S <= n*Q, met exactly by flat packets; rank
+  truncation splits squared coherence exactly into kept part plus gap,
+  the gap is antitone in rank, positive exactly when a dropped mode is
+  occupied, and a captured packet obeys the floor at its effective
+  rank; coherence budgets are monotone, survive truncation, and cannot
+  be repaired by adding modes; squared coherence is convex under
+  interpolation between packets so endpoint budgets hold along the
+  segment; and the scalar summaries do not identify the packet, by
+  explicit counterexample, making the bounds usable as falsification
+  tests. No Wigner function, density operator, continuum limit, or
+  measured photon data is formalized, and no physical coherence floor
+  is claimed. Provenance is mixed: the question and original proposal
+  are Fierthraix's MIT background, credited here; this Lean
+  development is original work by Joe Bolle with Kai (AI assistant),
+  Apache-2.0, with Joe Bolle as responsible author.
+
+branch: mathematical physics
+
+entry_module: LeanPool.PhotonCoherenceCompanion.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: Original PhotonCoherenceCompanion Lean formalization
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+
+license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Mixed provenance. The question, the original proposal in LeanPool
+  issue #1550 with extensions #1546 and #1548, and the background
+  repository Fierthraix/photon-coherence-floor v1.0.0 (MIT, prepared
+  with OpenAI Codex for Fierthraix) are Fierthraix's and are credited
+  as background only; no code is copied from that repository and its
+  Photon.all_budgets and Photon.sharp_rank results are not stated or
+  claimed here. This companion Lean development is original work by
+  Joe Bolle and Kai (AI assistant): Joe Bolle directed the research;
+  Kai assisted with the Lean formalization, audit, and LeanPool port.
+  Joe Bolle is the responsible author. The companion Lean code is
+  Apache-2.0.
+
+main_declarations:
+  - LeanPool.PhotonCoherenceCompanion.spectral_cap_purity_le
+  - LeanPool.PhotonCoherenceCompanion.mass_one_purity_le_one
+  - LeanPool.PhotonCoherenceCompanion.mass_one_purity_eq_one_iff
+  - LeanPool.PhotonCoherenceCompanion.coherence_floor_of_linear_sum
+  - LeanPool.PhotonCoherenceCompanion.purity_floor_mass_one
+  - LeanPool.PhotonCoherenceCompanion.equal_packet_equality_floor
+  - LeanPool.PhotonCoherenceCompanion.rank_truncation_gap_eq_tail
+  - LeanPool.PhotonCoherenceCompanion.truncation_gap_pos_iff
+  - LeanPool.PhotonCoherenceCompanion.truncation_gap_antitone
+  - LeanPool.PhotonCoherenceCompanion.rank_capture_floor
+  - LeanPool.PhotonCoherenceCompanion.budget_monotone
+  - LeanPool.PhotonCoherenceCompanion.budget_extension_obstruction
+  - LeanPool.PhotonCoherenceCompanion.interpolation_coherence_convex
+  - LeanPool.PhotonCoherenceCompanion.identifiability_counterexample
+  - LeanPool.PhotonCoherenceCompanion.capstone_finite_coherence_floor
+
+main_results:
+  - declaration: LeanPool.PhotonCoherenceCompanion.spectral_cap_purity_le
+    informal: >-
+      A spectral cap bounds purity by cap times mass, and at mass
+      one by the cap itself; purity above the cap falsifies the
+      cap, the mass, or nonnegativity.
+  - declaration: LeanPool.PhotonCoherenceCompanion.mass_one_purity_le_one
+    informal: >-
+      Finite mass-one analogue: nonnegative weights of total mass
+      one have purity at most one.
+  - declaration: LeanPool.PhotonCoherenceCompanion.mass_one_purity_eq_one_iff
+    informal: >-
+      Equality at mass one holds exactly when every weight is 0 or
+      1, hence for a single occupied mode; any interior weight
+      falls strictly below.
+  - declaration: LeanPool.PhotonCoherenceCompanion.coherence_floor_of_linear_sum
+    informal: >-
+      Finite coherence floor: the square of the linear coherence
+      sum is at most the mode count times the squared coherence
+      sum.
+  - declaration: LeanPool.PhotonCoherenceCompanion.purity_floor_mass_one
+    informal: >-
+      At mass one, 1 <= n * purity: flattening over a fixed mode
+      count cannot make purity arbitrarily small.
+  - declaration: LeanPool.PhotonCoherenceCompanion.equal_packet_equality_floor
+    informal: >-
+      The flat packet meets the coherence floor with equality, so
+      the floor constant cannot be improved; conversely equality
+      forces a flat packet (supporting theorem).
+  - declaration: LeanPool.PhotonCoherenceCompanion.rank_truncation_gap_eq_tail
+    informal: >-
+      Exact truncation accounting: squared coherence is the kept
+      rank-r part plus the truncation gap, with nothing lost or
+      double-counted.
+  - declaration: LeanPool.PhotonCoherenceCompanion.truncation_gap_pos_iff
+    informal: >-
+      The truncation gap is positive exactly when some dropped
+      mode is occupied, so a capture claim at rank r is refuted by
+      any occupied later mode.
+  - declaration: LeanPool.PhotonCoherenceCompanion.truncation_gap_antitone
+    informal: >-
+      The truncation gap is antitone in rank and kept squared
+      coherence grows correspondingly.
+  - declaration: LeanPool.PhotonCoherenceCompanion.rank_capture_floor
+    informal: >-
+      A packet captured at rank r obeys the coherence floor with r
+      modes, however large the ambient mode count: effective rank
+      sets the floor.
+  - declaration: LeanPool.PhotonCoherenceCompanion.budget_monotone
+    informal: >-
+      Budget monotonicity in the safe directions: enlarging the
+      budget preserves admissibility, and truncating a packet
+      preserves admissibility at the same budget.
+  - declaration: LeanPool.PhotonCoherenceCompanion.budget_extension_obstruction
+    informal: >-
+      A broken coherence budget cannot be repaired by adding
+      modes: once exceeded on n modes, every extension still
+      exceeds it.
+  - declaration: LeanPool.PhotonCoherenceCompanion.interpolation_coherence_convex
+    informal: >-
+      Squared coherence is convex under mode-wise interpolation
+      between packets, with exact gap t*(1-t) times the squared
+      coherence of the difference packet (supporting identity).
+  - declaration: LeanPool.PhotonCoherenceCompanion.identifiability_counterexample
+    informal: >-
+      Scalar summaries do not identify the packet: mass, purity,
+      linear and squared coherence agree for spikes on different
+      modes, and squared coherence agrees under a sign flip that
+      reverses linear coherence.
+  - declaration: LeanPool.PhotonCoherenceCompanion.capstone_finite_coherence_floor
+    informal: >-
+      Capstone: mass-one purity sandwich, exact truncation split,
+      endpoint budgets preserved under interpolation, broken
+      budgets unrepairable by extension, and flat-packet floor
+      equality, in one finite statement.
+
+tags:
+  - mathematical-physics
+  - quantum-optics
+  - identifiability
+
+msc:
+  - 81Q05
+  - 81V80
