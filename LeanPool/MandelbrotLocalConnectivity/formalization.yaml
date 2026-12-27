@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Local connectivity of the Mandelbrot set
+  description: >-
+    Proves local connectivity of the Mandelbrot set for quadratic
+    polynomials, stated using Mathlib's local connectedness and also
+    in terms of connected neighborhoods in the complex plane.
+  authors:
+  - Kaarel Kurik
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 37F46
+  - 37F25
+  - 37F31
+  - 30C62
+sources:
+- title: The Mandelbrot set is locally connected, in Lean 4
+  id: https://github.com/KaarelKurik/mandelbrot-mlc/tree/1927e00ddc59c199d6968d699b3ab8f20c5e8296
+  type: repository
+  relationship: other
+- title: The Mandelbrot set is locally connected
+  authors:
+  - Manvir Jaswal
+  id: https://manvirjaswal.github.io/papers/mandelbrot-locally-connected/jaswal-mandelbrot-locally-connected.pdf
+  type: paper
+  relationship: adapts
+- title: The size of primitive copies of the Mandelbrot set and local connectivity
+  authors:
+  - Manvir Jaswal
+  id: https://doi.org/10.5281/zenodo.25506930
+  type: paper
+  relationship: adapts
+- title: Local connectivity of the Mandelbrot set at satellite parameters with unbounded denominators
+  authors:
+  - Manvir Jaswal
+  id: https://doi.org/10.5281/zenodo.25506943
+  type: paper
+  relationship: adapts
+- title: Nearly neutral cycles of unicritical polynomials
+  authors:
+  - Manvir Jaswal
+  id: https://doi.org/10.5281/zenodo.25506946
+  type: paper
+  relationship: adapts
+related_formalizations:
+- name: KaarelKurik/mandelbrot-mlc
+  id: https://github.com/KaarelKurik/mandelbrot-mlc/tree/1927e00ddc59c199d6968d699b3ab8f20c5e8296
+  relationship: adapts
+- name: No Wandering Domains
+  id: https://github.com/will1491/no-wandering-domains/tree/0a6497b0cc9ed39a6a705bf013449635894b56d0
+  relationship: builds-on
+  note: Ziang Li and Yusheng Luo. The imported proof uses a port of the quasiconformal analysis.
+- name: The Carleson project
+  id: https://github.com/fpvandoorn/carleson/tree/7ffacc834e6cbd6bd75bd78b890a275eae7a2d29
+  relationship: builds-on
+  note: The imported proof uses a port of the required singular integral estimates.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MLC.mandelbrot_locallyConnected
+  - declaration: MLC.mandelbrot_locallyConnected_metric
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    - Claude Opus 5.6
+    framework: Claude Code
+  notes: Kurik credits Claude agents with the upstream definitions, statements and proofs.
+review:
+  status: machine-checked
+  notes: The upstream comparator run was replayed by Palomar with Lean, nanoda and con-ron.
+prover:
+  name: Lean
+  version: v4.36.0
+dependencies:
+- name: mathlib
+  version: v4.36.0
+- name: TauCeti
+  version: aa3cfad1274c06cff25f2b58848498b3c3f68d0f
