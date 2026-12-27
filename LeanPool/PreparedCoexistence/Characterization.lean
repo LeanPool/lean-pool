@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle, Kai
 -/
 
@@ -24,9 +25,9 @@ is positive away from the origin, so `u + v = 0`: the pair
 reflects about `361`. Reflection collapses both quartic
 conditions to the single threshold
 `3 * (x - 361)^4 = 19^8`, and the common slope is forced to
-`-361 / 2`. The converse holds too, so common tangents are
-characterized completely: reflected pair at threshold, no
-other rational pair, at no other slope.
+`-361 / 2`. The converse identifies exactly the equation a
+common tangent would require. The rational obstruction in
+`Windows` shows that equation has no solution over `Rat`.
 
 C19 input is Greg D. Partin's published action, credited
 distinctly; he is not a coauthor and no C19Core theorem is

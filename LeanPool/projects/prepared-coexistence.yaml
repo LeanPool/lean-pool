@@ -3,7 +3,12 @@ slug: prepared-coexistence
 title: "Prepared coexistence obstruction: no rational common tangent, strict minorant"
 
 summary: >-
-  Exact rational obstruction for common tangents of compensated C19 site energy compF imported from merged PreparedStability. Quartic factorization forces any hypothetical rational common tangent to reflect about 361 at threshold 3*(x-361)^4=19^8, but descent proves threshold has no rational solution, so no rational common tangent exists. Affine line slope -361/2 is strict minorant with positive gap everywhere, not supporting line or envelope. Reflected pair comparison reuses coupledDelta unconditional; integer pair 87 and 635 threshold exact. No attained coexistence pair, density windows as attained pair, mixture gain, or 1/6 coupling claim. Greg D. Partin C19 credited distinctly not coauthor. Candidate only.
+  Quartic factorizations force any common tangent of the compensated C19 site
+  energy to reflect about 361 and satisfy 3*(x-361)^4=19^8. The equation
+  has no rational solution. An affine line of slope -361/2 is a strict
+  minorant with positive gap everywhere. For a reflected pair away from
+  density 361, the two-site energy threshold specializes PreparedStability;
+  the pair 87 and 635 gives an exact rational example.
 
 branch: mathematical physics
 
@@ -18,7 +23,7 @@ source:
   authors:
     - Joseph Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/08ac0ec874902b43e10cb289267a17eec32234e2/LeanPool/PreparedCoexistence
   github_repo: malahydeal/lean-pool
   branch: malahydeal/prepared-coexistence
   revision: 08ac0ec874902b43e10cb289267a17eec32234e2
@@ -118,7 +123,7 @@ main_results:
       reflected pair average exact unconditional.
   - declaration: LeanPool.PreparedCoexistence.two_site_reflected_threshold_general
     informal: >-
-      reflected pair threshold reusing coupledDelta unconditional.
+      exact reflected-pair threshold away from the reference density 361.
   - declaration: LeanPool.PreparedCoexistence.integer_pair_coupling_threshold
     informal: >-
       integer pair 87 635 coupling threshold exact unconditional.
@@ -134,6 +139,6 @@ tags:
   - phase-separation
   - candidate-model
 
-msc2020:
+msc:
   - "82B20"
   - "82B26"

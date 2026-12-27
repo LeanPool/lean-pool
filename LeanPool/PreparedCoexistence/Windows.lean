@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle, Kai
 -/
 
@@ -13,18 +14,11 @@ public import LeanPool.PreparedCoexistence.Characterization
 Candidate only. Claims only what is proved below.
 Lean core only, no Mathlib.
 
-The coexistence threshold `3 * (x - 361)^4 = 19^8` pins the
-displacement from the reference density between consecutive
-integers: `274 < |x - 361| < 275`, from the exact integer
-sandwich `3 * 274^4 < 19^8 < 3 * 275^4`. So any rational
-common-tangent pair has one density strictly between `86`
-and `87` and the other strictly between `635` and `636`.
-No integer density coexists, and no density in the wide
-middle region or the far tails coexists either. The squared
-displacement is likewise pinned between consecutive
-integers, `75240 < (x - 361)^2 < 75241`, which is what makes
-the rational minorant of the next module near-sharp
-with an explicit small gap.
+The threshold equation `3 * (x - 361)^4 = 19^8` implies
+`274 < |x - 361| < 275` and `75240 < (x - 361)^2 < 75241`.
+These bounds describe what a hypothetical solution would
+satisfy. The descent below excludes all rational solutions,
+so the window sign changes do not give rational contact.
 
 These are derived integer bounds, proved by exact rational
 arithmetic. No number is added: `361` and `19` come from
@@ -152,8 +146,8 @@ theorem coexistence_density_windows (S0 x y : Rat)
 
 /-- Squared displacement bounds at threshold:
 `75240 < (x - 361)^2 < 75241`. The squared displacement is
-pinned between consecutive integers, with the upper integer
-feeding the supporting-line intercept. -/
+bounded by consecutive integers. The upper integer is used
+in the strict affine minorant's intercept. -/
 theorem threshold_square_bounds (x : Rat)
     (h : 3 * (x - 361) ^ 4 = 19 ^ 8) :
     75240 < (x - 361) ^ 2 ∧ (x - 361) ^ 2 < 75241 := by

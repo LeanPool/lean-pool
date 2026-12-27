@@ -1,20 +1,21 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle, Kai
 -/
 
 module
 
+meta import LeanPoolLinters.Challenge
+
 public import LeanPool.PreparedCoexistence.Falsification
 
-namespace LeanPool.PreparedCoexistence
-
-public section
-
+open LeanPool.PreparedCoexistence
 open LeanPool.PreparedStability
 
-/-! Submission statements are generated restatements, marked
-non-evidence, identical outside proof terms. -/
+challenge_pair
+
+/-! Exercises for the compensated C19 energy and its rational common tangents. -/
 
 public theorem slope_difference_factorization_challenge : ∀ (x y : Rat),
     compFp x - compFp y
@@ -170,4 +171,3 @@ public theorem capstone_prepared_coexistence_challenge : ∀ (S0 kappa x : Rat),
         < stabChainEnergy S0 kappa [361, 361]
         ↔ kappa < 11347157265 / 67934252164) :=
   capstone_prepared_coexistence
-

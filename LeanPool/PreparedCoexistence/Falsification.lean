@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle, Kai
 -/
 
@@ -12,11 +13,12 @@ public import LeanPool.PreparedStability.PhaseSeparation
 /-!
 # Prepared coexistence obstruction: thresholds and capstone
 
-Candidate only. No rational common tangent exists.
-Reflected-pair comparison unconditional and reuses
-PreparedStability coupledDelta and kappaCrit comparison.
-Integer pair 87, 635 exact threshold. Greg D. Partin C19
-credited distinctly, not coauthor.
+No rational common tangent exists in the stated model.
+For a reflected pair away from the reference density, the
+energy comparison specializes PreparedStability's coupled
+energy and critical-coupling results. The integer pair
+`87, 635` is one rational specialization. The C19 action
+is due to Greg D. Partin.
 -/
 
 namespace LeanPool.PreparedCoexistence
@@ -27,6 +29,13 @@ open LeanPool.PreparedStability
 
 /-! ## Two-site coupling threshold -/
 
+private theorem reflected_pair_excess_eq_coupledDelta (S0 kappa x : Rat) :
+    stabChainEnergy S0 kappa [x, 722 - x] - stabChainEnergy S0 kappa [361, 361]
+      = coupledDelta kappa S0 361 (x - 361) := by
+  have hleft : 361 + (x - 361) = x := by grind
+  have hright : 361 - (x - 361) = 722 - x := by grind
+  simpa only [hleft, hright] using stabSplitPair_excess_eq_coupledDelta S0 kappa 361 (x - 361)
+
 /-- Two-site energy difference, general reflected pair: the
 pair `x, 722 - x` against the uniform reference pair, at
 coupling `kappa`, differs by the tilted cubic profile plus
@@ -36,9 +45,7 @@ theorem two_site_reflected_difference (S0 kappa x : Rat) :
       - stabChainEnergy S0 kappa [361, 361]
     = 2 * ((x - 361) ^ 6 / (4 * 19 ^ 8) - (x - 361) ^ 2 / 4)
       + 2 * kappa * (x - 361) ^ 2 := by
-  have hpair := stabChainEnergy_pair S0 kappa x (722 - x)
-  have hunif := stabChainEnergy_pair S0 kappa 361 361
-  have havg := reflected_average_exact S0 x
+  rw [reflected_pair_excess_eq_coupledDelta, coupledDelta, splitDelta_361]
   grind
 
 /-! ## General reflected pair threshold -/
@@ -65,55 +72,24 @@ theorem two_site_reflected_threshold_general
     ∧ (stabChainEnergy S0 kappa [x, 722 - x]
         = stabChainEnergy S0 kappa [361, 361]
         ↔ kappa = 1 / 4 - (x - 361) ^ 4 / (4 * 19 ^ 8)) := by
-  have hdiff := two_site_reflected_difference S0 kappa x
-  have htpos : 0 < (x - 361) ^ 2 :=
-    sq_pos_of_ne_coex (by grind)
-  have hsign := mul_sign_coex (t := 2 * (x - 361) ^ 2)
-    (d := kappa - (1 / 4 - (x - 361) ^ 4 / (4 * 19 ^ 8)))
-    (by grind)
-  have hdiff_eq : stabChainEnergy S0 kappa [x, 722 - x]
-        - stabChainEnergy S0 kappa [361, 361]
-      = 2 * (x - 361) ^ 2
-        * (kappa - (1 / 4 - (x - 361) ^ 4 / (4 * 19 ^ 8))) := by
+  have hd : x - 361 ≠ 0 := by grind
+  have hcoupled := reflected_pair_excess_eq_coupledDelta S0 kappa x
+  have hcritical : kappaCrit 361 (x - 361) = 1 / 4 - (x - 361) ^ 4 / (4 * 19 ^ 8) := by
+    rw [kappaCrit_361]
     grind
-  have hcoupled : stabChainEnergy S0 kappa [x, 722 - x]
-        - stabChainEnergy S0 kappa [361, 361]
-      = coupledDelta kappa S0 361 (x - 361) := by
-    have havg := reflected_average_exact S0 x
-    unfold coupledDelta splitDelta
-    simp only [compF_polynomial]
+  have hneg := coupledDelta_neg_iff (kappa := kappa) (S0 := S0) (y := 361) hd
+  have hzero := coupledDelta_eq_zero_iff (kappa := kappa) (S0 := S0) (y := 361) hd
+  rw [hcritical, ← hcoupled] at hneg hzero
+  refine ⟨hcoupled, ?_, ?_, ?_⟩
+  · rw [hcoupled, coupledDelta_eq_factor, hcritical]
     grind
-  refine ⟨hcoupled, hdiff_eq, ?_, ?_⟩
-  · constructor
-    · intro hk
-      have hneg : 2 * (x - 361) ^ 2
-          * (kappa - (1 / 4 - (x - 361) ^ 4 / (4 * 19 ^ 8)))
-          < 0 := by grind
-      have := hsign.1.mp hneg
-      grind
-    · intro hk
-      have hneg : 2 * (x - 361) ^ 2
-          * (kappa - (1 / 4 - (x - 361) ^ 4 / (4 * 19 ^ 8)))
-          < 0 := hsign.1.mpr (by grind)
-      grind
-  · constructor
-    · intro hk
-      have hzero : 2 * (x - 361) ^ 2
-          * (kappa - (1 / 4 - (x - 361) ^ 4 / (4 * 19 ^ 8)))
-          = 0 := by grind
-      have := hsign.2.1.mp hzero
-      grind
-    · intro hk
-      have hzero : 2 * (x - 361) ^ 2
-          * (kappa - (1 / 4 - (x - 361) ^ 4 / (4 * 19 ^ 8)))
-          = 0 := hsign.2.1.mpr (by grind)
-      grind
+  · grind
+  · grind
 
 /-- Far reflected pairs lose at nonnegative coupling: once
 `(x - 361)^4 ≥ 19^8`, the general threshold is at or below
 zero, so the uniform pair is no worse than the reflected
-pair for every `kappa ≥ 0`. Coexistence winning is a
-bounded-window phenomenon, not a tail effect. -/
+pair for every `kappa ≥ 0`. -/
 theorem uniform_wins_far_reflected (S0 kappa x : Rat)
     (hx : x ≠ 361) (hfar : 19 ^ 8 ≤ (x - 361) ^ 4)
     (hkappa : 0 ≤ kappa) :
@@ -128,9 +104,8 @@ theorem uniform_wins_far_reflected (S0 kappa x : Rat)
     grind
   · grind
 
-/-- Integer pair coupling threshold, unconditional specialization
-of general reflected pair at displacement 274. No rational
-coexistence pair or 1/6 attained threshold is claimed. -/
+/-- Specialize the general reflected-pair comparison to the
+integer pair of displacements `-274` and `274`. -/
 theorem integer_pair_coupling_threshold (S0 kappa : Rat) :
     stabChainEnergy S0 kappa [87, 635]
         - stabChainEnergy S0 kappa [361, 361]
@@ -148,8 +123,7 @@ theorem integer_pair_coupling_threshold (S0 kappa : Rat) :
   · have h := hgen.1
     have heven : coupledDelta kappa S0 361 (87 - 361)
         = coupledDelta kappa S0 361 274 := by
-      unfold coupledDelta splitDelta
-      simp only [compF_polynomial]
+      rw [coupledDelta_eq_factor, coupledDelta_eq_factor, kappaCrit_361, kappaCrit_361]
       grind
     grind
   · constructor <;> intro h

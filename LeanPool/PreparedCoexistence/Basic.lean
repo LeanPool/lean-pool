@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle, Kai
 -/
 
@@ -18,10 +19,8 @@ The compensated C19 site energy imported from the merged
 
 `compF S0 y = (y - 361)^6 / (4 * 19^8) + (S0^2 - y^2) / 4`.
 
-A common tangent at two distinct densities is the
-two-phase coexistence condition: equal tangent slopes, both
-equal to the secant slope. This package characterizes every
-rational common-tangent pair exactly. The slope difference
+A common tangent at two distinct densities requires equal
+tangent slopes, both equal to the secant slope. The slope difference
 and the tangent-secant difference factor through two quartic
 forms in the shifted densities `u = x - 361`, `v = y - 361`,
 and their difference factors again:
@@ -29,11 +28,9 @@ and their difference factors again:
 `(tangent quartic) - 3 * (slope quartic)`
 `= (u - v) * (u + v) * (2u^2 + uv + 2v^2)`.
 
-That last factorization is the engine: a common tangent
-forces `u + v = 0`, so coexistence densities reflect about
-the reference density `361`, sit exactly at the threshold
-`3 * (x - 361)^4 = 19^8`, and share slope `-361 / 2`. No
-non-reflected rational pair coexists, at any slope.
+The factorization forces any common-tangent densities to
+reflect about `361`, satisfy `3 * (x - 361)^4 = 19^8`, and
+share slope `-361 / 2`. The threshold has no rational solution.
 
 C19 input is Greg D. Partin's published action, credited
 distinctly; he is not a coauthor and no C19Core theorem is
@@ -222,11 +219,9 @@ for the other endpoint. -/
   u ^ 5 + u ^ 4 * v + u ^ 3 * v ^ 2 + u ^ 2 * v ^ 3
     + u * v ^ 4 + v ^ 5
 
-/-- Rational minorant of coexistence slope
-`-361 / 2`, with intercept chosen from the derived integer
-bound `75241` for the squared coexistence displacement.
-Proved below to lie under the site energy everywhere, and
-within `1 / 4` of it at any common-tangent density. -/
+/-- Strict affine minorant of slope `-361 / 2`. The
+intercept uses the integer upper bound `75241` for the
+squared displacement in the threshold equation. -/
 @[expose] def minorantLine (S0 y : Rat) : Rat :=
   -361 * y / 2 + (S0 ^ 2 + 361 ^ 2) / 4
     - 75241 ^ 3 / (2 * 19 ^ 8)

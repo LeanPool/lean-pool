@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle, Kai
 -/
 
@@ -8,26 +9,15 @@ module
 public import LeanPool.PreparedCoexistence.Windows
 
 /-!
-# Prepared coexistence: the coexistence slope line
+# Prepared coexistence: strict affine minorant
 
-Candidate only. Claims only what is proved below.
-Lean core only, no Mathlib.
-
-Coexistence happens at slope `-361 / 2` only. Tilting the
-site energy by that slope collapses it to a one-variable
-profile in the squared displacement `t = (y - 361)^2`:
-`compF S0 y + 361 * y / 2` equals a constant plus
-`t^3 / (4 * 19^8) - t / 4`. That cubic in `t` has an exact
-sum-of-squares deficit identity around the derived integer
-`75241`, the upper end of the squared-displacement window,
-so the rational line `minorantLine` of slope `-361 / 2` lies
-under the site energy at every density. At a common-tangent
-density the gap is positive but below `1 / 4`: the rational
-line is near-sharp exactly where coexistence sits, with the
-gap controlled by the squared-displacement window
-`75240 < t < 75241`. The equal mixture of a coexistence
-pair beats the uniform reference profile by exactly
-`(x - 361)^2 / 6`.
+Tilting the site energy by the common-tangent candidate slope
+`-361 / 2` leaves a cubic profile in the squared displacement
+`t = (y - 361)^2` plus a constant. The sum-of-squares deficit
+identity around `75241` gives an affine minorant with a strictly
+positive gap at every rational density. The gap is below `1 / 4`
+at the rational reflected pair `87, 635`. Lemmas stated under
+a common-tangent hypothesis are conditional identities.
 
 C19 input is Greg D. Partin's published action, credited
 distinctly; he is not a coauthor and no C19Core theorem is
@@ -43,8 +33,7 @@ open LeanPool.PreparedStability
 
 /-! ## Tilted profile -/
 
-/-- Slope-line identity. Tilting by the coexistence slope
-collapses the site energy to a constant plus a cubic in the
+/-- Tilting by slope `-361 / 2` reduces the site energy to a constant plus a cubic in the
 squared displacement. The `S0` dependence is the constant
 shift `S0^2 / 4` only. -/
 theorem minorant_identity (S0 y : Rat) :
@@ -69,11 +58,9 @@ theorem minorant_line_deficit (S0 y : Rat) :
 
 /-! ## Global lower bound -/
 
-/-- Global lower bound: the rational line of coexistence
-slope `-361 / 2` lies under the site energy at every
-density, with the exact deficit identity above. This is a
-minorant for the whole energy, not only at a
-coexistence point. -/
+/-- The affine line of slope `-361 / 2` lies under the
+site energy at every rational density, with the stated
+deficit identity. -/
 theorem minorant_global_lower_bound (S0 y : Rat) :
     minorantLine S0 y ≤ compF S0 y
     ∧ compF S0 y - minorantLine S0 y
@@ -118,13 +105,10 @@ theorem minorant_line_gap_threshold (S0 y : Rat)
   simp [minorantLine] at *
   grind
 
-/-! ## Near-sharp at coexistence -/
+/-! ## Conditional common-tangent gap -/
 
-/-- Near-sharp at coexistence. At both densities of a
-common-tangent pair, the rational minorant is
-strictly below the site energy but within `1 / 4` of it.
-The gap is controlled exactly by the squared-displacement
-window `75240 < t < 75241`. -/
+/-- Under a common-tangent hypothesis, the squared-displacement
+bounds imply a positive gap below `1 / 4` at both densities. -/
 theorem minorant_near_sharp_at_coexistence (S0 x y : Rat)
     (h : CommonTangent S0 x y) :
     0 < compF S0 x - minorantLine S0 x
@@ -137,7 +121,7 @@ theorem minorant_near_sharp_at_coexistence (S0 x y : Rat)
   have hgapy := minorant_line_gap_threshold S0 y hth.2
   refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
 
-/-! ## Mixture beats uniform -/
+/-! ## Reflected averages and conditional mixture values -/
 
 /-- Reflected-pair average, general form: the mean site
 energy of a reflected pair is the uniform reference energy
@@ -148,13 +132,9 @@ theorem reflected_average_exact (S0 x : Rat) :
         + (x - 361) ^ 6 / (4 * 19 ^ 8) - (x - 361) ^ 2 / 4 := by
   simp only [compF_polynomial] <;> grind
 
-/-- Mixture beats uniform, exact amount. The equal mixture
-of a coexistence pair has mean site energy below the
-uniform reference profile by exactly `(x - 361)^2 / 6`,
-which the squared-displacement window pins between
-`75240 / 6` and `75241 / 6`. Phase separation at the
-reference mean is not marginal; it wins by a pinned
-amount. -/
+/-- Under a common-tangent hypothesis, the equal mixture
+has mean site energy below the uniform reference profile by
+`(x - 361)^2 / 6`, between `75240 / 6` and `75241 / 6`. -/
 theorem mixture_beats_uniform_exact (S0 x y : Rat)
     (h : CommonTangent S0 x y) :
     (compF S0 x + compF S0 y) / 2
@@ -182,11 +162,9 @@ theorem mixture_beats_uniform_exact (S0 x y : Rat)
 
 /-! ## Intercept and mixture segment -/
 
-/-- Tilted value at coexistence: both densities have the
-same tilted energy `(S0^2 + 361^2) / 4 - (x - 361)^2 / 6`,
-pinned between the window bounds. The common tangent line
-is therefore `y ↦ -361 * y / 2 + intercept` with that
-intercept, whether or not a rational pair attains it. -/
+/-- Under a common-tangent hypothesis, the tilted energies
+are equal and give the intercept of the hypothetical tangent.
+The window bounds enclose this common value. -/
 theorem coexist_intercept_bounds (S0 x y : Rat)
     (h : CommonTangent S0 x y) :
     compF S0 x + 361 * x / 2
@@ -216,12 +194,8 @@ theorem coexist_intercept_bounds (S0 x y : Rat)
     grind
   refine ⟨heqx, heqy, ?_, ?_⟩ <;> grind
 
-/-- Mixture segment: every convex combination of a
-coexistence pair has mean site energy exactly on the
-common tangent line at the combined mean density. This is
-the flat segment of the convex envelope between the two
-coexistence densities, stated without assuming the
-combination weights are attained by a finite chain. -/
+/-- Under a common-tangent hypothesis, affine weights
+preserve the tangent identity at the weighted mean density. -/
 theorem mixture_line_segment (S0 x y a b : Rat)
     (h : CommonTangent S0 x y) (hab : a + b = 1) :
     a * compF S0 x + b * compF S0 y
@@ -230,10 +204,8 @@ theorem mixture_line_segment (S0 x y a b : Rat)
   have hbound := coexist_intercept_bounds S0 x y h
   grind
 
-/-- The rational minorant sits strictly below the
-exact coexistence intercept, by less than `1 / 4`: the
-intercept gap is the same near-sharp gap as at the
-densities themselves. -/
+/-- Under a common-tangent hypothesis, the minorant's
+intercept is below the tangent intercept by less than `1 / 4`. -/
 theorem minorant_line_intercept_gap (S0 x y : Rat)
     (h : CommonTangent S0 x y) :
     0 < ((S0 ^ 2 + 361 ^ 2) / 4 - (x - 361) ^ 2 / 6)

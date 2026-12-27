@@ -5,7 +5,12 @@ version: "v0.4"
 project:
   name: "Prepared coexistence obstruction: no rational common tangent, strict minorant"
   description: >-
-    Exact rational obstruction for common tangents of compensated C19 site energy compF imported from merged PreparedStability. Quartic factorization forces any hypothetical rational common tangent to reflect about 361 at threshold 3*(x-361)^4=19^8, but descent proves threshold has no rational solution, so no rational common tangent exists. Affine line slope -361/2 is strict minorant with positive gap everywhere, not supporting line or envelope. Reflected pair comparison reuses coupledDelta unconditional; integer pair 87 and 635 threshold exact. No attained coexistence pair, density windows as attained pair, mixture gain, or 1/6 coupling claim. Greg D. Partin C19 credited distinctly not coauthor. Candidate only.
+    Quartic factorizations force any common tangent of the compensated C19 site
+    energy to reflect about 361 and satisfy 3*(x-361)^4=19^8. The equation
+    has no rational solution. An affine line of slope -361/2 is a strict
+    minorant with positive gap everywhere. For a reflected pair away from
+    density 361, the two-site energy threshold specializes PreparedStability;
+    the pair 87 and 635 gives an exact rational example.
   authors: ["Joseph Bolle", "Kai"]
   responsible_maintainers: ["Joseph Bolle"]
   license: "Apache-2.0"
@@ -13,13 +18,11 @@ project:
 sources:
   - title: "PreparedCoexistence original Lean formalization"
     authors: ["Joseph Bolle", "Kai"]
-    id: "https://github.com/malahydeal/lean-pool/tree/08ac0ec874902b43e10cb289267a17eec32234e2"
+    id: "https://github.com/malahydeal/lean-pool/tree/08ac0ec874902b43e10cb289267a17eec32234e2/LeanPool/PreparedCoexistence"
     type: "paper"
     relationship: "formalizes"
     notes: >-
-      Original Apache-2.0 Lean source pinned to immutable revision
-      08ac0ec874902b43e10cb289267a17eec32234e2; parent must replace placeholder with full
-      reviewed PR 1699 head hash before upload.
+      Original Apache-2.0 Lean source at the submitted revision.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -52,7 +55,12 @@ classification:
 
 status:
   scope: >-
-    Exact rational obstruction for common tangents of compensated C19 site energy compF imported from merged PreparedStability. Quartic factorization forces any hypothetical rational common tangent to reflect about 361 at threshold 3*(x-361)^4=19^8, but descent proves threshold has no rational solution, so no rational common tangent exists. Affine line slope -361/2 is strict minorant with positive gap everywhere, not supporting line or envelope. Reflected pair comparison reuses coupledDelta unconditional; integer pair 87 and 635 threshold exact. No attained coexistence pair, density windows as attained pair, mixture gain, or 1/6 coupling claim. Greg D. Partin C19 credited distinctly not coauthor. Candidate only.
+    Quartic factorizations force any common tangent of the compensated C19 site
+    energy to reflect about 361 and satisfy 3*(x-361)^4=19^8. The equation
+    has no rational solution. An affine line of slope -361/2 is a strict
+    minorant with positive gap everywhere. For a reflected pair away from
+    density 361, the two-site energy threshold specializes PreparedStability;
+    the pair 87 and 635 gives an exact rational example.
   sorry_count: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
@@ -109,7 +117,7 @@ status:
       informal: "reflected pair average exact unconditional"
     - declaration: "LeanPool.PreparedCoexistence.two_site_reflected_threshold_general"
       file: "LeanPool/PreparedCoexistence/Falsification.lean"
-      informal: "reflected pair threshold reusing coupledDelta unconditional"
+      informal: "exact reflected-pair threshold away from the reference density 361"
     - declaration: "LeanPool.PreparedCoexistence.integer_pair_coupling_threshold"
       file: "LeanPool/PreparedCoexistence/Falsification.lean"
       informal: "integer pair 87 635 coupling threshold exact unconditional"
@@ -133,19 +141,17 @@ automation:
     Challenge and Submission generated restatements, marked
     non-evidence, identical statements differing only proof terms;
     each Submission proof one core identifier no applied arguments.
-    Card and manifest pin original Apache-2.0 Lean source to
-    08ac0ec874902b43e10cb289267a17eec32234e2 placeholder.
 
 fidelity:
   divergences: >-
-    The quartic factorizations, reflection obstruction, density windows,
-    minorant, mixture gain, and coupling threshold are derived from
-    the declared compensated C19 site energy imported from
-    PreparedStability. No added numbers: 361 and 19 come from the C19
-    action through PreparedStability; 274, 275, 75240, and 75241 are
-    derived integer bounds proved in Lean. Declared compensation is
-    separate from full C19 dynamics, which remains open. No measured
-    value is used; examples are exact rational arithmetic.
+    The rational obstruction and strict affine minorant concern the
+    compensated C19 site energy imported from PreparedStability. The
+    window bounds and mixture identities under a common-tangent
+    hypothesis do not supply a rational coexistence pair. The exact
+    two-site comparison applies to a reflected pair with density
+    different from 361 and uses PreparedStability's coupled energy
+    threshold. The example at 87 and 635 uses exact rational arithmetic.
+    Full C19 dynamics remain open.
 
 review:
   status: "agent-reviewed"
