@@ -101,7 +101,7 @@ sources:
   authors:
   - Paul Erdős
   type: article
-  location: Theorem 1
+  location: p. 63
   relationship: other
   note: Proves the Lambert sum irrational for all integer bases q ≥ 2.
 - title: On the irrationality of certain series
