@@ -370,7 +370,8 @@ theorem card_wreathProduct_le : Nat.card wreathProduct ≤ 1296 := by
     Nat.card wreathProduct ≤ Nat.card (TauCeti.WreathProduct (Equiv.Perm (Fin 3)) (Fin 3)) :=
       Nat.card_le_card_of_surjective action.rangeRestrict action.rangeRestrict_surjective
     _ = 1296 := by
-      simp only [TauCeti.WreathProduct.card, Nat.card_perm, Nat.card_fin] <;> decide
+      simp only [TauCeti.WreathProduct.card, Nat.card_perm, Nat.card_fin]
+      decide
 
 /-! ## The action on the nine diagonals -/
 
