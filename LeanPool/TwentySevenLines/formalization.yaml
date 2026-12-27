@@ -15,7 +15,16 @@ project:
     is the union of exactly two trihedral pairs, so the trihedral pairs fall into
     40 partitions of the lines into three. The automorphism group of the graph has
     order 51840, the order of W(E6), and the stabilisers of a six, of a skew triple
-    and of a trihedral pair have orders 720, 72 and 432. The finite checks are done
+    and of a trihedral pair have orders 720, 72 and 432. Relative to a trihedral pair,
+    the 120 trihedral pairs split as 1 + 2 + 27 + 54 + 36 according to their
+    intersection with it. The stabiliser of a partition of the lines into three
+    trihedral pairs has order 1296, acts on the nine diagonals of the three pairs as
+    the wreath product of the symmetric group S3 by itself, and has four orbits on the
+    skew triples, of sizes 18, 162, 216 and 324. The skew triples fall into 360 pairs
+    of opposite triples, which together with the triangles of skew-matched triples
+    form a cartesian square of coverings of the hexagons. The squares and anti-squares
+    in a trihedral pair are described, and the intersection graph has no induced
+    pentagonal or hexagonal prism but has an induced cube. The finite checks are done
     by the kernel on one representative and transported by explicit automorphisms.
   authors:
   - Michel Hua
@@ -65,6 +74,46 @@ related_formalizations:
   relationship: adapts
   note: Source of the adjacency table and of the automorphism tables giving the transitivity on
     ordered skew pairs.
+- name: GrothendieckArchivesProofs, folder 74 (relative positions of trihedral pairs)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5d5d4e877569fc256817416e2b2066cbd99603f3/Grothendieck/Combinatorics/Folder74Positions.lean
+  relationship: adapts
+  note: Source of the classification of the trihedral pairs relative to a given one and of the diagonals of a trihedral pair.
+- name: GrothendieckArchivesProofs, folder 74 (trihedral pairs meeting in a star)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5d5d4e877569fc256817416e2b2066cbd99603f3/Grothendieck/Combinatorics/Folder74Couples.lean
+  relationship: adapts
+  note: Source of the description of the trihedral pairs meeting a given one in a star or in a tritangent plane.
+- name: GrothendieckArchivesProofs, folder 74 (stabiliser of three trihedral pairs)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5d5d4e877569fc256817416e2b2066cbd99603f3/Grothendieck/Combinatorics/Folder74Trihexagon.lean
+  relationship: adapts
+  note: Source of the order 1296 and of the action on the nine diagonals.
+- name: GrothendieckArchivesProofs, folder 74 (orbits on skew triples)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5d5d4e877569fc256817416e2b2066cbd99603f3/Grothendieck/Combinatorics/Folder74Orbits.lean
+  relationship: adapts
+  note: Source of the generators, spanning trees and invariant of the four orbits.
+- name: GrothendieckArchivesProofs, folder 74 (neighbours in the orbits)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5d5d4e877569fc256817416e2b2066cbd99603f3/Grothendieck/Combinatorics/Folder74Types.lean
+  relationship: adapts
+  note: Source of the table of skew-joined and skew-matched triples among the orbits.
+- name: GrothendieckArchivesProofs, folder 74 (pairs of opposite skew triples)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5d5d4e877569fc256817416e2b2066cbd99603f3/Grothendieck/Combinatorics/Folder74OppPairs.lean
+  relationship: adapts
+  note: Source of the count 360.
+- name: GrothendieckArchivesProofs, folder 74 (coverings of the hexagons)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5d5d4e877569fc256817416e2b2066cbd99603f3/Grothendieck/Combinatorics/Folder74Coverings.lean
+  relationship: adapts
+  note: Source of the cartesian square of coverings.
+- name: GrothendieckArchivesProofs, folder 74 (squares and anti-squares)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5d5d4e877569fc256817416e2b2066cbd99603f3/Grothendieck/Combinatorics/Folder74Squares.lean
+  relationship: adapts
+  note: Source of the squares and anti-squares of a trihedral pair.
+- name: GrothendieckArchivesProofs, folder 74 (small hexagons)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5d5d4e877569fc256817416e2b2066cbd99603f3/Grothendieck/Combinatorics/Folder74SmallHexagons.lean
+  relationship: adapts
+  note: Source of the description of the hexagons of lines.
+- name: GrothendieckArchivesProofs, folder 74 (bands, prisms and cubes)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5d5d4e877569fc256817416e2b2066cbd99603f3/Grothendieck/Combinatorics/Folder74Bands.lean
+  relationship: adapts
+  note: Source of the cube; the search for ladders is rewritten here without changing instance-search limits.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -96,6 +145,28 @@ status:
   - declaration: LeanPool.TwentySevenLines.card_stabilizer_six
   - declaration: LeanPool.TwentySevenLines.card_stabilizer_skewTriple
   - declaration: LeanPool.TwentySevenLines.card_stabilizer_trihedralPair
+  - declaration: LeanPool.TwentySevenLines.card_trihedralPairs_by_position
+  - declaration: LeanPool.TwentySevenLines.trihedralPair_position_cases
+  - declaration: LeanPool.TwentySevenLines.card_diagonals
+  - declaration: LeanPool.TwentySevenLines.meet_star_iff
+  - declaration: LeanPool.TwentySevenLines.meet_tritangentPlane_of_disjoint
+  - declaration: LeanPool.TwentySevenLines.isSquare_iff
+  - declaration: LeanPool.TwentySevenLines.isAntiSquare_iff
+  - declaration: LeanPool.TwentySevenLines.card_trihedralPairs_containing_antiSquare
+  - declaration: LeanPool.TwentySevenLines.smallHexagon
+  - declaration: LeanPool.TwentySevenLines.exists_iso_trihedralTriple
+  - declaration: LeanPool.TwentySevenLines.card_tripleStabilizer
+  - declaration: LeanPool.TwentySevenLines.exists_mem_tripleStabilizer
+  - declaration: LeanPool.TwentySevenLines.diagonalAction_injective_range
+  - declaration: LeanPool.TwentySevenLines.orbit_tripleStabilizer
+  - declaration: LeanPool.TwentySevenLines.card_tripleInvariant
+  - declaration: LeanPool.TwentySevenLines.card_skewJoined_by_invariant
+  - declaration: LeanPool.TwentySevenLines.card_skewMatched_by_invariant
+  - declaration: LeanPool.TwentySevenLines.card_oppositePairs
+  - declaration: LeanPool.TwentySevenLines.coverings_cartesian
+  - declaration: LeanPool.TwentySevenLines.not_exists_ladder
+  - declaration: LeanPool.TwentySevenLines.not_exists_prism
+  - declaration: LeanPool.TwentySevenLines.exists_cube
 automation:
   methods:
   - method: other

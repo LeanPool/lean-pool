@@ -11,8 +11,15 @@ public import LeanPool.TwentySevenLines.Automorphisms
 public import LeanPool.TwentySevenLines.Basic
 public import LeanPool.TwentySevenLines.DoubleSixes
 public import LeanPool.TwentySevenLines.Hexagons
+public import LeanPool.TwentySevenLines.Ladders
+public import LeanPool.TwentySevenLines.OppositePairs
+public import LeanPool.TwentySevenLines.RelativePositions
 public import LeanPool.TwentySevenLines.Sixes
 public import LeanPool.TwentySevenLines.SkewTriples
+public import LeanPool.TwentySevenLines.SmallHexagons
+public import LeanPool.TwentySevenLines.Squares
 public import LeanPool.TwentySevenLines.Submission
 public import LeanPool.TwentySevenLines.TrihedralPairs
 public import LeanPool.TwentySevenLines.TrihedralTriples
+public import LeanPool.TwentySevenLines.TripleOrbits
+public import LeanPool.TwentySevenLines.TripleStabilizer
