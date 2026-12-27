@@ -289,33 +289,6 @@ theorem vel_succ {c : Rat} {u : Nat → Nat → Rat}
   unfold stepField at h
   grind
 
-theorem solution_eq_evolve {c : Rat}
-    {u : Nat → Nat → Rat} (hu : Sol c u) :
-    ∀ t x, u t x = evolve c (u 0) (u 1) t x := by
-  intro t
-  induction t using two_step_induction with
-  | h0 => intro x; rfl
-  | h1 => intro x; rfl
-  | hs t ih1 ih2 =>
-    intro x
-    rw [hu t x]
-    show stepField c (u t) (u (t + 1)) x
-      = evolve c (u 0) (u 1) (t + 2) x
-    rw [evolve_succ_succ]
-    unfold stepField lap leftNb
-    cases x with
-    | zero =>
-      have a1 := ih1 0
-      have a2 := ih2 0
-      have a3 := ih2 1
-      grind
-    | succ x =>
-      have a1 := ih1 (x + 1)
-      have a2 := ih2 (x + 1)
-      have a3 := ih2 (x + 2)
-      have a4 := ih2 x
-      grind
-
 /-- Main: initial fields determine the solution uniquely, for every coupling.
 There is no hidden branch in the update. -/
 theorem solution_unique {c : Rat}
@@ -330,20 +303,13 @@ theorem solution_unique {c : Rat}
   | h1 => exact h1
   | hs t ih1 ih2 =>
     intro x
-    rw [hu t x, hv t x]
-    unfold stepField lap leftNb
-    cases x with
-    | zero =>
-      have a1 := ih1 0
-      have a2 := ih2 0
-      have a3 := ih2 1
-      grind
-    | succ x =>
-      have a1 := ih1 (x + 1)
-      have a2 := ih2 (x + 1)
-      have a3 := ih2 (x + 2)
-      have a4 := ih2 x
-      grind
+    rw [hu t x, hv t x, funext ih1, funext ih2]
+
+theorem solution_eq_evolve {c : Rat}
+    {u : Nat → Nat → Rat} (hu : Sol c u) :
+    ∀ t x, u t x = evolve c (u 0) (u 1) t x :=
+  solution_unique hu (evolve_is_solution c (u 0) (u 1)).2.2
+    (fun _ => rfl) (fun _ => rfl)
 
 /-! ## Linearity, reversal, special solutions -/
 theorem sol_zero (c : Rat) : Sol c (fun _ _ => 0) := by

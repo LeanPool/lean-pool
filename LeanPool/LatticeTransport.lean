@@ -15,7 +15,7 @@ public import LeanPool.LatticeTransport.Propagation
 /-!
 # Lattice transport on the half-line: sharp propagation, energy flux, and checkerboard growth
 
-Source: url:https://github.com/malahydeal/lean-pool/tree/4e1986a23aee798fc899ced5b11ee047e4c9ecc9/LeanPool/LatticeTransport
+Source: url:https://github.com/malahydeal/lean-pool/tree/af69e6703f864465975f6675c5dd775f2b350650/LeanPool/LatticeTransport
 Authors: Joe Bolle, Kai
 Status: verified
 Main declarations: `LeanPool.LatticeTransport.evolve_is_solution`,

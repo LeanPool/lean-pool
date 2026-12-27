@@ -33,9 +33,7 @@ against `v`. -/
 /-- Kinetic energy of segment `N` between times `t` and `t + 1`. -/
 @[expose] def kinetic (u : Nat → Nat → Rat)
     (t N : Nat) : Rat :=
-  (1 / 2) * sumTo
-    (fun x => (u (t + 1) x - u t x)
-      * (u (t + 1) x - u t x)) N
+  (1 / 2) * sumTo (fun x => vel u t x * vel u t x) N
 
 /-- Cross-time bond potential, coupling `c`. -/ @[expose] def potential (c :
 Rat) (u : Nat → Nat → Rat) (t N : Nat) : Rat := (c / 2) * bondSum (u (t +
@@ -210,29 +208,22 @@ theorem energy_flux_identity {c : Rat}
           (fun x => (u (t + 2) x - u t x)
             * lap (u (t + 1)) x) N := by
     have hsum : sumTo (fun x =>
-          (u (t + 2) x - u (t + 1) x)
-            * (u (t + 2) x - u (t + 1) x)
-          - (u (t + 1) x - u t x)
-            * (u (t + 1) x - u t x)) N
-        = sumTo (fun x => c
-            * ((u (t + 2) x - u t x)
-              * lap (u (t + 1)) x)) N := by
+          vel u (t + 1) x * vel u (t + 1) x - vel u t x * vel u t x) N
+        = sumTo (fun x => c * ((u (t + 2) x - u t x) * lap (u (t + 1)) x)) N := by
       apply sumTo_congr
       intro x _
-      have h := hu t x
-      unfold stepField at h
-      grind
-    have hsub := sumTo_sub
-      (fun x => (u (t + 2) x - u (t + 1) x)
-        * (u (t + 2) x - u (t + 1) x))
-      (fun x => (u (t + 1) x - u t x)
-        * (u (t + 1) x - u t x)) N
+      have h := vel_succ hu t x
+      have htel : vel u (t + 1) x + vel u t x = u (t + 2) x - u t x := by
+        unfold vel
+        grind
+      calc
+        _ = (vel u (t + 1) x - vel u t x) * (vel u (t + 1) x + vel u t x) := by grind
+        _ = _ := by rw [htel, h]; grind
+    have hsub := sumTo_sub (fun x => vel u (t + 1) x * vel u (t + 1) x)
+      (fun x => vel u t x * vel u t x) N
     have hmul := sumTo_mul_const c
-      (fun x => (u (t + 2) x - u t x)
-        * lap (u (t + 1)) x) N
+      (fun x => (u (t + 2) x - u t x) * lap (u (t + 1)) x) N
     unfold kinetic
-    have h2 : t + 1 + 1 = t + 2 := by omega
-    rw [h2]
     grind
   have hpot : potential c u (t + 1) N
         - potential c u t N
@@ -313,9 +304,7 @@ theorem energy_conserved_zero_flux {c : Rat}
 theorem kinetic_nonneg (u : Nat → Nat → Rat)
     (t N : Nat) : 0 ≤ kinetic u t N := by
   unfold kinetic
-  have h := sumTo_nonneg (N := N)
-    (f := fun x => (u (t + 1) x - u t x)
-      * (u (t + 1) x - u t x))
+  have h := sumTo_nonneg (N := N) (f := fun x => vel u t x * vel u t x)
     (fun x _ => sq_nonneg _)
   grind
 
@@ -331,17 +320,11 @@ theorem energy_smul {c k : Rat}
       = (k * k) * kinetic u t N := by
     unfold kinetic
     have hsum : sumTo (fun x =>
-          ((fun s x => k * u s x) (t + 1) x
-            - (fun s x => k * u s x) t x)
-          * ((fun s x => k * u s x) (t + 1) x
-            - (fun s x => k * u s x) t x)) N
-        = sumTo (fun x => (k * k)
-            * ((u (t + 1) x - u t x)
-              * (u (t + 1) x - u t x))) N := by
+          vel (fun s y => k * u s y) t x * vel (fun s y => k * u s y) t x) N
+        = sumTo (fun x => (k * k) * (vel u t x * vel u t x)) N := by
       apply sumTo_congr
       intro x _
-      show (k * u (t + 1) x - k * u t x)
-          * (k * u (t + 1) x - k * u t x) = _
+      unfold vel
       grind
     rw [hsum, sumTo_mul_const]
     grind
@@ -405,7 +388,7 @@ theorem energy_ge_endpoints {c : Rat}
   intro k
   induction k with
   | zero =>
-    unfold energy kinetic potential bondSum
+    unfold energy kinetic potential bondSum vel
     rw [sumTo_succ, sumTo_zero, sumTo_zero]
     grind
   | succ k ih =>
@@ -416,7 +399,7 @@ theorem energy_ge_endpoints {c : Rat}
           + (c / 2) * ((u (t + 1) (k + 1)
                 - u (t + 1) k)
               * (u t (k + 1) - u t k)) := by
-      unfold energy kinetic potential
+      unfold energy kinetic potential vel
       rw [bondSum_succ_succ]
       have hsum : sumTo (fun x =>
             (u (t + 1) x - u t x)

@@ -18,6 +18,13 @@ sources:
     id: "https://github.com/malahydeal/lean-pool/tree/4e1986a23aee798fc899ced5b11ee047e4c9ecc9/LeanPool/LatticeTransport"
     relationship: "other"
     note: "Original submitted Lean source under Apache-2.0."
+  - title: "LatticeTransport implementation at the configured review"
+    id: "https://github.com/malahydeal/lean-pool/tree/af69e6703f864465975f6675c5dd775f2b350650/LeanPool/LatticeTransport"
+    type: "software"
+    relationship: "other"
+    note: >-
+      Exact Apache-2.0 source revision reviewed, including the symbol
+      exclusion and the growing checkerboard solution.
   - title: "The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular Black Holes, and the Dark Sector"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"

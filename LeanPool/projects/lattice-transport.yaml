@@ -31,12 +31,12 @@ authors:
   - Kai
 
 source:
-  title: LatticeTransport original Lean formalization by Joe Bolle with Kai
+  title: LatticeTransport Lean implementation at the configured review
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool/tree/4e1986a23aee798fc899ced5b11ee047e4c9ecc9/LeanPool/LatticeTransport
-  commit: 4e1986a23aee798fc899ced5b11ee047e4c9ecc9
+  url: https://github.com/malahydeal/lean-pool/tree/af69e6703f864465975f6675c5dd775f2b350650/LeanPool/LatticeTransport
+  commit: af69e6703f864465975f6675c5dd775f2b350650
   github_repo: malahydeal/lean-pool
   license: Apache-2.0
 
@@ -47,7 +47,11 @@ provenance: mix
 provenance_evidence: >-
   Original Lean formalization by Joe Bolle with Kai (AI).
   Joe Bolle directed the research, selected the model, and is responsible
-  for the submission. The submitted Apache-2.0 code is linked above.
+  for the submission. The original Apache-2.0 submission is pinned at
+  https://github.com/malahydeal/lean-pool/tree/4e1986a23aee798fc899ced5b11ee047e4c9ecc9/LeanPool/LatticeTransport.
+  The source entry identifies the implementation examined in the
+  configured review. Confirmation of the division of original Lean
+  proof writing is pending.
   Bolle's CC BY 4.0 paper and Partin's MIT-licensed C19Core are background.
 
 main_declarations:
@@ -95,7 +99,9 @@ main_results:
       One step changes finite-segment leapfrog energy by exactly the two signed boundary flux terms, mirror origin and right edge.
   - declaration: LeanPool.LatticeTransport.energy_conserved_zero_flux
     informal: >-
-      Zero flux, flat edges, or support strictly inside the segment each give exact energy conservation for the step.
+      The step conserves energy when both boundary fluxes vanish, when
+      the endpoint differences are flat, or when both initial fields
+      are supported in [a,b] and t + 2 < a and b + t + 3 < N.
   - declaration: LeanPool.LatticeTransport.energy_nonneg_stable
     informal: >-
       For 0 <= c <= 1 the segment energy bounds one quarter of the sum of the squared endpoint velocities, via a per-bond square decomposition.
@@ -116,7 +122,10 @@ main_results:
       The contrapositives give criteria using support, energy balance, values of the rational expression, and the discriminant on the abstract band.
   - declaration: LeanPool.LatticeTransport.capstone_lattice_transport
     informal: >-
-      Finite speed, exact energy balance and the nonnegative-energy and nonpositive-discriminant bounds on [0,1], with an exact growing checkerboard solution outside [0,1] and a sharp front for nonzero coupling.
+      Finite speed, exact energy balance and the nonnegative-energy and
+      nonpositive-discriminant bounds on [0,1], with one growing checkerboard
+      solution outside [0,1]. At nonzero coupling the spike amplitude at
+      site t and time t+1 is exactly c^t and is nonzero.
 
 tags:
   - mathematical-physics

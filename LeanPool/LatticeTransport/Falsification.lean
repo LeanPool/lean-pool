@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.LatticeTransport.Dispersion
+public import LeanPool.LatticeTransport.Energy
 
 /-! # Falsification and capstone
 

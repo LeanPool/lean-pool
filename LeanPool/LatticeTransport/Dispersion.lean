@@ -6,7 +6,7 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.LatticeTransport.Energy
+public import LeanPool.LatticeTransport.Basic
 
 /-! # Rational dispersion identities and checkerboard growth
 
@@ -70,7 +70,7 @@ theorem spatialSymbol_nonneg_of_neg {z : Rat}
     rw [heq, Rat.lt_div_iff (by grind : (0:Rat) < -z)]
     grind
 
-theorem spatialSymbol_reciprocal {z : Rat} (_hz : z ≠ 0) :
+theorem spatialSymbol_reciprocal {z : Rat} :
     spatialSymbol (1 / z) = spatialSymbol z := by
   unfold spatialSymbol; grind
 
@@ -246,20 +246,10 @@ theorem groupVelSq_one_coupling {A : Rat}
   unfold groupVelSq; grind
 
 theorem denom_pos {c A : Rat}
-    (_hc0 : 0 ≤ c) (hc1 : c ≤ 1)
-    (hA0 : 0 ≤ A) (hA1 : A < 1) :
+    (hc1 : c ≤ 1) (hA0 : 0 ≤ A) (hA1 : A < 1) :
     0 < 1 - c * A := by
-  by_cases hc : c = 0
-  · rw [hc]; grind
-  · by_cases hA : A = 0
-    · rw [hA]; grind
-    · by_cases hc1' : c = 1
-      · rw [hc1']; grind
-      · have h1 : c * A < 1 * A :=
-          Rat.mul_lt_mul_of_pos_right
-            (show c < 1 by grind)
-            (show (0:Rat) < A by grind)
-        grind
+  have hproduct := Rat.mul_le_mul_of_nonneg_right hc1 hA0
+  grind
 
 /-- For `0 < c ≤ 1` and `0 ≤ A < 1`, the rational expression is positive
 and bounded by `c` and by one. At `A = 0` it equals `c`. -/
@@ -270,38 +260,24 @@ theorem group_velocity_bound {c A : Rat}
       ∧ groupVelSq c A ≤ c
       ∧ groupVelSq c A ≤ 1
       ∧ groupVelSq c 0 = c := by
-  have hden : 0 < 1 - c * A :=
-    denom_pos (by grind) hc1 hA0 hA1
+  have hden := denom_pos hc1 hA0 hA1
+  have hbound : groupVelSq c A ≤ c := by
+    unfold groupVelSq
+    rw [div_le_iff_of_pos' hden]
+    have hproduct := Rat.mul_le_mul_of_nonneg_right hc1 hA0
+    exact Rat.mul_le_mul_of_nonneg_left (by grind) (by grind)
+  refine ⟨?_, hbound, Rat.le_trans hbound hc1, groupVelSq_zero c⟩
   unfold groupVelSq
-  refine ⟨?_, ?_, ?_, groupVelSq_zero c⟩
-  · rw [Rat.lt_div_iff hden]
-    have h := Rat.mul_pos hc0 (show (0:Rat) < 1 - A by grind)
-    grind
-  · rw [div_le_iff_of_pos' hden]
-    have h := Rat.mul_nonneg (show (0:Rat) ≤ c by grind) hA0
-    have h2 : c * (1 - A) ≤ c * (1 - c * A) := by
-      have h3 : c * A * c ≤ c * A := by
-        have h4 := Rat.mul_le_mul_of_nonneg_left hc1
-          (show (0:Rat) ≤ c * A by grind)
-        grind
-      grind
-    grind
-  · have hle : c * (1 - A) / (1 - c * A) ≤ c := by
-      rw [div_le_iff_of_pos' hden]
-      have h3 : c * A * c ≤ c * A := by
-        have h4 := Rat.mul_le_mul_of_nonneg_left hc1
-          (show (0:Rat) ≤ c * A by
-            exact Rat.mul_nonneg (show (0:Rat) ≤ c by grind) hA0)
-        grind
-      grind
-    grind
+  rw [Rat.lt_div_iff hden]
+  have hproduct := Rat.mul_pos hc0 (show (0 : Rat) < 1 - A by grind)
+  grind
 
 theorem groupVelSq_lt_c {c A : Rat}
     (hc0 : 0 < c) (hc1 : c < 1)
     (hA0 : 0 < A) (hA1 : A < 1) :
     groupVelSq c A < c := by
   have hden : 0 < 1 - c * A :=
-    denom_pos (by grind) (by grind) (by grind) hA1
+    denom_pos (by grind) (by grind) hA1
   unfold groupVelSq
   rw [Rat.div_lt_iff hden]
   have h1 : c * A * c < c * A := by
@@ -330,9 +306,9 @@ theorem groupVelSq_anti {c A B : Rat}
     (hA0 : 0 ≤ A) (hAB : A ≤ B) (hB1 : B < 1) :
     groupVelSq c B ≤ groupVelSq c A := by
   have hdenA : 0 < 1 - c * A :=
-    denom_pos hc0 hc1 hA0 (by grind)
+    denom_pos hc1 hA0 (by grind)
   have hdenB : 0 < 1 - c * B :=
-    denom_pos hc0 hc1 (by grind) hB1
+    denom_pos hc1 (by grind) hB1
   have hsec := groupVelSq_secant (c := c) (A := A)
     (B := B) (by grind) (by grind)
   have hnum : -(c * (1 - c) * (B - A)) ≤ 0 := by
@@ -380,69 +356,19 @@ theorem genSeq_growth {r : Rat} (hr : 1 < r) :
       ∧ (1 ≤ t → r * genSeq (r + 1) 1 1 t
           ≤ genSeq (r + 1) 1 1 (t + 1)) := by
   intro t
-  induction t using two_step_induction with
-  | h0 =>
-    refine ⟨by grind [genSeq], by grind [genSeq], ?_⟩
-    intro h; omega
-  | h1 =>
-    refine ⟨by grind [genSeq], ?_, ?_⟩
-    · show genSeq (r + 1) 1 1 1
-          ≤ genSeq (r + 1) 1 1 2
-      rw [show (2 : Nat) = 0 + 2 by omega,
-        genSeq_succ_succ, genSeq_one, genSeq_zero]
-      grind
-    · intro _
-      show r * genSeq (r + 1) 1 1 1
-          ≤ genSeq (r + 1) 1 1 2
-      rw [show (2 : Nat) = 0 + 2 by omega,
-        genSeq_succ_succ, genSeq_one, genSeq_zero]
-      grind
-  | hs t ih1 ih2 =>
-    have hrec : genSeq (r + 1) 1 1 (t + 2)
-        = (r + 1) * genSeq (r + 1) 1 1 (t + 1)
-          - genSeq (r + 1) 1 1 t :=
-      genSeq_succ_succ _ _ _ _
+  induction t with
+  | zero =>
+    exact ⟨by grind [genSeq], by grind [genSeq], fun h => by omega⟩
+  | succ t ih =>
+    obtain ⟨hlower, hmono, _⟩ := ih
+    have hlowerNext := Rat.le_trans hlower hmono
     have hgrow : r * genSeq (r + 1) 1 1 (t + 1)
         ≤ genSeq (r + 1) 1 1 (t + 2) := by
-      rw [hrec]
-      have h := ih1.2.1
+      rw [genSeq_succ_succ]
       grind
-    have hpos : 0 < genSeq (r + 1) 1 1 (t + 1) := by
-      have h := ih2.1
-      grind
-    have hmono : genSeq (r + 1) 1 1 (t + 1)
-        ≤ genSeq (r + 1) 1 1 (t + 2) := by
-      have hmul : genSeq (r + 1) 1 1 (t + 1)
-          < r * genSeq (r + 1) 1 1 (t + 1) := by
-        have h := Rat.mul_lt_mul_of_pos_right hr hpos
-        grind
-      grind
-    have hnext : r * genSeq (r + 1) 1 1 (t + 2)
-        ≤ genSeq (r + 1) 1 1 (t + 2 + 1) := by
-      have hrec2 : genSeq (r + 1) 1 1 (t + 3)
-          = (r + 1) * genSeq (r + 1) 1 1 (t + 2)
-            - genSeq (r + 1) 1 1 (t + 1) :=
-        genSeq_succ_succ _ _ _ _
-      have h3 : t + 2 + 1 = t + 3 := by omega
-      rw [h3, hrec2]
-      grind
-    refine ⟨?_, ?_, fun _ => hnext⟩
-    · have h := ih2.1
-      grind
-    · have h3 : t + 2 + 1 = t + 3 := by omega
-      have hrec2 : genSeq (r + 1) 1 1 (t + 3)
-          = (r + 1) * genSeq (r + 1) 1 1 (t + 2)
-            - genSeq (r + 1) 1 1 (t + 1) :=
-        genSeq_succ_succ _ _ _ _
-      rw [h3, hrec2]
-      have hpos2 : 0 < genSeq (r + 1) 1 1 (t + 2) := by
-        have h := ih2.1
-        grind
-      have hmul : genSeq (r + 1) 1 1 (t + 2)
-          < r * genSeq (r + 1) 1 1 (t + 2) := by
-        have h := Rat.mul_lt_mul_of_pos_right hr hpos2
-        grind
-      grind
+    have hscale := Rat.mul_le_mul_of_nonneg_right (show 1 ≤ r by grind)
+      (show 0 ≤ genSeq (r + 1) 1 1 (t + 1) by grind)
+    exact ⟨hlowerNext, Rat.le_trans (by grind) hgrow, fun _ => hgrow⟩
 
 theorem genSeq_growth_pow {r : Rat} (hr : 1 < r) :
     ∀ t, r ^ t ≤ genSeq (r + 1) 1 1 (t + 1) := by
@@ -458,10 +384,8 @@ theorem genSeq_growth_pow {r : Rat} (hr : 1 < r) :
     rw [pow_succ_eq]
     grind
 
-/-- Checkerboard amplitude with alternating sign removed: for `c > 1` it is the
-growing sequence with factor `4c - 3`. -/
-theorem checkerboard_amplitude_gt {c : Rat}
-    (_hc : 1 < c) :
+/-- Removing the alternating sign negates the checkerboard recurrence coefficient. -/
+theorem checkerboard_amplitude_gt {c : Rat} :
     ∀ t, genSeq (2 - 4 * c) 1 (-1) t
       = alt t * genSeq (4 * c - 2) 1 1 t := by
   intro t
@@ -497,20 +421,7 @@ theorem checkerboard_growth_uniform {c : Rat} (hc : c < 0 ∨ 1 < c) :
     left
     have hcoef : (4 * c - 3) + 1 = 4 * c - 2 := by grind
     rw [hcoef]
-    exact checkerboard_amplitude_gt hc (t + 1)
-
-/-- Pointwise form of the checkerboard growth comparison. -/
-theorem checkerboard_growth_outside {c : Rat}
-    (hc : c < 0 ∨ 1 < c) :
-    ∃ r : Rat, 1 < r
-      ∧ (∀ t, r ^ t ≤ genSeq (r + 1) 1 1 (t + 1))
-      ∧ (∀ t, ∃ s : Rat, (s = 1 ∨ s = -1)
-          ∧ (genSeq (2 - 4 * c) 1 s (t + 1)
-              = alt (t + 1) * genSeq (r + 1) 1 1 (t + 1)
-            ∨ genSeq (2 - 4 * c) 1 s (t + 1)
-              = genSeq (r + 1) 1 1 (t + 1))) := by
-  obtain ⟨r, s, hr, hs, hpow, hcompare⟩ := checkerboard_growth_uniform hc
-  exact ⟨r, hr, hpow, fun t => ⟨s, hs, hcompare t⟩⟩
+    exact checkerboard_amplitude_gt (t + 1)
 
 /-- A single exact checkerboard solution for coupling `c` whose squared
 amplitude at time `t + 1` is at least `(r ^ t) ^ 2` at every site. -/
