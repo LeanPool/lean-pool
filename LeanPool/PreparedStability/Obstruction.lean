@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -24,10 +25,9 @@ exactly, over `Rat`:
   distinct densities share the same `c19w` value.
 * The mismatch `freqMismatch y = y - c19w y` is strictly
   positive for every `y ≤ 690` and strictly negative for
-  every `y ≥ 691`. Hence any common-frequency root, if
-  one exists in a completion of this model, lies in the
-  open bracket `(690, 691)`, and there is at most one
-  root anywhere. Existence over `Rat` is not claimed:
+  every `y ≥ 691`. Hence any rational root of the aligned
+  ansatz lies in the open bracket `(690, 691)`, and there
+  is at most one. Existence over `Rat` is not proved:
   the bracket endpoints straddle, `c19w 690 < 690` and
   `691 < c19w 691`, but no rational root is exhibited.
 * Derivative sign, checked rather than assumed: for
@@ -48,30 +48,21 @@ exactly, over `Rat`:
   state exists in this ansatz at all, and two distinct
   densities can never both be compensated stationary.
 
-Not proved: existence of a root in any completion,
-non-aligned or quasiperiodic stationary states, or
-anything about full C19 dynamics. Preparation must be
-maintained, quasiperiodic, or non-aligned, unless the
-density sits in the narrow bracket above.
+The obstruction applies to the aligned common-frequency
+ansatz. The module does not address existence of a root
+in a completion, non-aligned or quasiperiodic states, or
+full C19 dynamics.
 -/
 
 namespace LeanPool.PreparedStability
 
 public section
 
-private theorem sq_pos_obs {d : Rat} (hd : d ≠ 0) :
-    0 < d * d := by
-  by_cases h : 0 < d
-  · exact Rat.mul_pos h h
-  · have h2 : 0 < -d := by grind
-    have := Rat.mul_pos h2 h2
-    grind
-
 private theorem sq_eq_zero_obs {x : Rat} (h : x * x = 0) :
     x = 0 := by
   by_cases hx : x = 0
   · exact hx
-  · have := sq_pos_obs hx
+  · have := sq_pos' hx
     grind
 
 private theorem lt_of_not_le_obs {a b : Rat}
@@ -179,8 +170,8 @@ theorem wSecantFactor_pos {u v : Rat}
     · have hv : v = 0 := by
         by_cases hv : v = 0
         · exact hv
-        · have := Rat.mul_pos (sq_pos_obs hu)
-            (sq_pos_obs hv)
+        · have := Rat.mul_pos (sq_pos' hu)
+            (sq_pos' hv)
           grind
       have huu : u * u = 0 := by grind
       exact ⟨sq_eq_zero_obs huu, hv⟩

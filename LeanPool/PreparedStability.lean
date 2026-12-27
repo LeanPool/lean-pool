@@ -1,12 +1,42 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
+public import LeanPool.PreparedStability.Chain
+public import LeanPool.PreparedStability.Dynamics
+public import LeanPool.PreparedStability.Hessian
+public import LeanPool.PreparedStability.Interface
+public import LeanPool.PreparedStability.Obstruction
+public import LeanPool.PreparedStability.PhaseSeparation
+public import LeanPool.PreparedStability.Potential
+
 /-!
-# PreparedStability
+# Prepared-background stability of the C19 compensated sector: splitting boundary, finite chains, interface ramps, transfer dynamics, and phase separation
+
+Source: url:https://github.com/malahydeal/lean-pool/tree/37e7bc56137a8fdb315840a22dc1837cf017bea9/LeanPool/PreparedStability
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.PreparedStability.splitting_identity`,
+  `LeanPool.PreparedStability.compFpp_pos_low`, `LeanPool.PreparedStability.splitting_stable`,
+  `LeanPool.PreparedStability.two_boundaries`, `LeanPool.PreparedStability.stabConstant_minimizer`,
+  `LeanPool.PreparedStability.stabRamp_coupling`,
+  `LeanPool.PreparedStability.stabSmoothing_threshold_iff`,
+  `LeanPool.PreparedStability.transfer_dissipates_t_mem`,
+  `LeanPool.PreparedStability.relaxIter_energy_sandwich`,
+  `LeanPool.PreparedStability.twoSiteQ_psd_iff`, `LeanPool.PreparedStability.chainQ_le_gershgorin`,
+  `LeanPool.PreparedStability.coupledDelta_neg_iff`,
+  `LeanPool.PreparedStability.two_phase_184_beats_uniform`,
+  `LeanPool.PreparedStability.common_freq_bracket`, `LeanPool.PreparedStability.common_freq_unique`
+Tags: mathematical-physics, stability, phase-separation
+MSC: 81Q05, 35P25
+-/
+
+/-!
+## Compensated model
 
 Original Lean formalization by Joe Bolle with Kai, released
 under Apache-2.0 as in the file headers. Candidate model
@@ -22,15 +52,12 @@ common-frequency aligned rotating ansatz obstruction
 (any root of `c19w y = y` lies in `(690, 691)` and is
 unique; existence over `Rat` is not claimed).
 
-Coupling normalization is aligned throughout: one bond
-costs `(kappa / 2) * (b - a)^2`, so a split pair
-`y + d, y - d` carries `2 * kappa * d^2`, matching the
-merged DensityGradient (PR #1587) chain energy. This
-project is distinct from DensityGradient: that project
-carries sector masses and the splitting boundary as one
-result; this project is the stability theory itself
-(chains, ramps, dynamics, Hessian, phase separation,
-aligned-ansatz obstruction). Full C19 dynamical stability,
+One bond costs `(kappa / 2) * (b - a)^2`, so a split pair
+`y + d, y - d` carries `2 * kappa * d^2`. The same bond
+cost in [DensityGradient][density-gradient] uses `coupling = kappa / 2`. The
+chain minimizers, ramp comparison, transfer dynamics and Hessian bounds
+build on the compensated potential and splitting identity shared with
+DensityGradient. Full C19 dynamical stability,
 prepared-background existence, and any measured tie are
 not proved.
 
@@ -38,10 +65,11 @@ Background record: Joseph Bolle, "Density-Gradient and
 Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests",
 Zenodo DOI 10.5281/zenodo.25661461, CC BY 4.0. That
 background license is distinct from this Apache-2.0 Lean
-source. The C19 local potential/action is Greg D. Partin's
-work, credited distinctly in the project card and
-`formalization.yaml`; Partin is not a coauthor of this
-project.
+source. The reduced on-site potential specializes
+[Greg D. Partin's C19 action][action].
 
-Entry point: `LeanPool.PreparedStability.Imports`.
+The full public aggregate is `LeanPool.PreparedStability.Imports`.
+
+[action]: https://github.com/gpartin/C19Core/blob/08d4e14fc0b26857a08f631224cb58794a5abeae/C19Core/Action.lean#L35-L45
+[density-gradient]: https://github.com/LeanPool/lean-pool/blob/f717ebbe69276d699750e652fbe1a0227409b696/LeanPool/DensityGradient/CoupledEnergy.lean#L112-L114
 -/

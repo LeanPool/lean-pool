@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -9,25 +10,23 @@ module
 # C19 prepared-background stability — potential and splitting
 
 Candidate only. Claims only what is proved below.
-Standalone stability slice: Lean core only, no Mathlib.
-This module is the potential layer; chain, interface,
-dynamics, Hessian, and phase-separation modules build on it.
-Overlap fence: the density-gradient project carries the
-splitting boundary as one result among sector masses; this
-project is the prepared-background stability theory itself,
-with finite-chain minimizers, interface width, transfer
-dynamics, and explicit phase-separation thresholds.
+This module gives the on-site energy used by the chain, interface,
+relaxation, Hessian, and phase-separation modules. The potential and
+two-site splitting algebra are shared mathematical foundations with
+[DensityGradient][density-gradient].
+PreparedStability extends this foundation with finite-chain minimizers under
+a supporting-line hypothesis, exact ramp costs, and transfer dynamics.
 
-Model (declared): C19 local potential, Greg Partin published
-action, `V(y,p) = (y-361)^6/(4*19^8) + y*p/2 + p^2/4`,
+The rational model specializes [Greg D. Partin's on-site C19 potential][action]
+at `chi0 = 19`, giving `V(y,p) = (y-361)^6/(4*19^8) + y*p/2 + p^2/4`,
 `y = |chi|^2 = rho`, `p = |Psi|^2`, `S = y + p`.
 Compensated preparation fixes `S = S0`, giving site energy
 `f(y) = well(y) + (S0^2 - y^2)/4` with
 `f''(y) = (15/2)(y-361)^4/19^8 - 1/2`.
 
-Proved: `f'' > 0` for `y <= 177` and `y >= 545` (integer
-bounds; exact roots near 177.56 and 544.44 are gate numerics,
-not Lean claims), `f'' < 0` on the band `178 <= y <= 544`,
+Proved: `f'' > 0` for rational `y ≤ 177` or `y ≥ 545`,
+and `f'' < 0` for `178 ≤ y ≤ 544`. The approximate root
+locations 177.56 and 544.44 are model numerics. The module also proves the
 exact two-site splitting identity with nonnegative remainder,
 splitting never lowers energy where `f'' >= 0`, explicit
 sufficient condition for splitting to lower it in the band,
@@ -38,8 +37,10 @@ background needs `w(y) = y`, impossible for `0 < y <= 361`.
 
 Not proved: full C19 dynamical stability with phases, area
 term, or interface bonds; existence of a prepared background;
-that preparation survives on any timescale. Those remain the
-open Greg question. See README for kill criteria.
+that preparation survives on any timescale.
+
+[action]: https://github.com/gpartin/C19Core/blob/08d4e14fc0b26857a08f631224cb58794a5abeae/C19Core/Action.lean#L35-L45
+[density-gradient]: https://github.com/LeanPool/lean-pool/blob/f717ebbe69276d699750e652fbe1a0227409b696/LeanPool/DensityGradient/Stability.lean
 -/
 
 namespace LeanPool.PreparedStability
@@ -52,6 +53,14 @@ theorem sq_nonneg' (x : Rat) : 0 ≤ x * x := by
   · exact Rat.mul_nonneg h h
   · have h2 : 0 ≤ -x := by grind
     have := Rat.mul_nonneg h2 h2
+    grind
+
+/-- The square of a nonzero rational is positive. -/
+theorem sq_pos' {d : Rat} (hd : d ≠ 0) : 0 < d * d := by
+  by_cases h : 0 < d
+  · exact Rat.mul_pos h h
+  · have h2 : 0 < -d := by grind
+    have := Rat.mul_pos h2 h2
     grind
 
 theorem sq_mono' {a b : Rat} (ha : 0 ≤ a) (h : a ≤ b) :
@@ -183,6 +192,10 @@ theorem hessian_det_neg_band {y : Rat} (h1 : 178 ≤ y) (h2 : y ≤ 544) :
 
 /-! ## Two-site splitting, exact -/
 
+/-- Sixth-order remainder at midpoint `y` and half-difference `d`. -/
+@[expose] def splitRem (y d : Rat) : Rat :=
+  (15 * (y - 361) ^ 2 * (d * d) ^ 2 + (d * d) ^ 3) / (2 * 19 ^ 8)
+
 /-- Splitting identity: two sites `y+d`, `y-d` versus uniform
 `y`. Second-order term is `compFpp y * d^2` plus a
 nonnegative sixth-order remainder (next theorem). -/
@@ -284,8 +297,7 @@ theorem c19w_nonpos {y : Rat} (h : y ≤ 361) : c19w y ≤ 0 := by
 
 /-- Common-frequency aligned rotating background requires
 `w(y) = y`. Impossible for `0 < y <= 361`: exact stationary
-compensated step in this ansatz does not exist there.
-Preparation must be maintained, quasiperiodic, or non-aligned. -/
+compensated step in this ansatz does not exist there. -/
 theorem no_common_freq {y : Rat} (h1 : 0 < y) (h2 : y ≤ 361) :
     c19w y ≠ y := by
   have := c19w_nonpos h2; grind

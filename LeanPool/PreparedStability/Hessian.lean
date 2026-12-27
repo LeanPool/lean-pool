@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -42,10 +43,10 @@ two-site mode decomposition
 
 so the uniform mode `(s, s)` has eigenvalue `a`, the
 antisymmetric mode `(s, -s)` has eigenvalue `a + 2 kappa`,
-and `Q2` is positive semidefinite for all `(x, y)` iff
+and `Q2` is nonnegative for all `(x, y)` iff
 `a >= 0` and `a + 2 kappa >= 0` — the exact stability
 threshold. Corollaries at `a = compFpp m`: low and high
-midpoints are two-site stable for every `kappa >= 0`; in
+midpoints yield a nonnegative two-site form for every `kappa >= 0`; in
 the concave band the uniform mode is negative for every
 `kappa` (coupling cannot save it) while the antisymmetric
 mode is saved exactly when `kappa >= -compFpp m / 2`, at
@@ -524,8 +525,8 @@ theorem antisym_nonneg_iff {a kappa : Rat} :
     have h := Rat.mul_nonneg ha (sq_nonneg' s)
     grind
 
-/-- Exact two-site stability threshold: `Q2` is positive
-semidefinite on all `(x, y)` iff `a >= 0` and
+/-- Exact nonnegativity threshold: `Q2` is nonnegative
+on all `(x, y)` iff `a >= 0` and
 `a + 2 kappa >= 0`. Forward by the two modes, backward
 by the mode decomposition. -/
 theorem twoSiteQ_psd_iff {a kappa : Rat} :

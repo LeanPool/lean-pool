@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -51,12 +52,6 @@ public section
 /-- Total compensated energy of two sites. -/
 @[expose] def twoSiteEnergy (S0 x y : Rat) : Rat :=
   compF S0 x + compF S0 y
-
-/-- Sixth-order remainder of the splitting identity at
-midpoint `m` and half-difference `d`, as in `Potential`. -/
-@[expose] def splitRem (m d : Rat) : Rat :=
-  (15 * (m - 361) ^ 2 * (d * d) ^ 2 + (d * d) ^ 3)
-    / (2 * 19 ^ 8)
 
 theorem splitRem_nonneg (m d : Rat) : 0 ≤ splitRem m d :=
   splitting_remainder_nonneg m d

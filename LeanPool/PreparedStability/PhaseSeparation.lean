@@ -1,10 +1,12 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
+public import LeanPool.PreparedStability.Chain
 public import LeanPool.PreparedStability.Potential
 
 /-!
@@ -22,9 +24,9 @@ giving `coupledDelta`. This is the same normalization as
 `Chain`/`Interface`: one bond costs
 `(kappa / 2) * (b - a)^2`, and a split pair has
 `b - a = 2 * d`, hence `(kappa / 2) * (2 * d)^2 =
-2 * kappa * d^2`. It also matches the merged
-DensityGradient chain energy `(kappa / 2)` times the
-adjacent-difference sum. The bond form is a declared
+2 * kappa * d^2`. The same squared-difference bond
+in DensityGradient uses its parameter `coupling = kappa / 2`.
+The bond form is a declared
 reduced-model coupling, not derived from full C19; whether
 the full interface bond has this form is an open question.
 
@@ -55,14 +57,6 @@ namespace LeanPool.PreparedStability
 
 public section
 
-private theorem sq_pos_phase {d : Rat} (hd : d ≠ 0) :
-    0 < d * d := by
-  by_cases h : 0 < d
-  · exact Rat.mul_pos h h
-  · have h2 : 0 < -d := by grind
-    have := Rat.mul_pos h2 h2
-    grind
-
 private theorem lt_of_not_le_phase {a b : Rat}
     (h : ¬ a ≤ b) : b < a := by
   rcases (Rat.le_total (a := a) (b := b)) with h1 | h1
@@ -83,9 +77,7 @@ local energy. -/
   -splitDelta S0 y d
 
 /-- Sixth-order remainder from `splitting_identity`. -/
-@[expose] def splitRemainder (y d : Rat) : Rat :=
-  (15 * (y - 361) ^ 2 * (d * d) ^ 2 + (d * d) ^ 3)
-    / (2 * 19 ^ 8)
+@[expose] def splitRemainder (y d : Rat) : Rat := splitRem y d
 
 /-- Coupled split energy change: local change plus the
 declared bond penalty `2 * kappa * d^2`, i.e. the
@@ -110,6 +102,13 @@ theorem splitDelta_eq (S0 y d : Rat) :
   unfold splitDelta splitRemainder
   exact splitting_identity S0 y d
 
+/-- The two-site chain excess is the phase-separation excess at the same coupling. -/
+theorem stabSplitPair_excess_eq_coupledDelta (S0 kappa y d : Rat) :
+    stabChainEnergy S0 kappa [y + d, y - d] - stabChainEnergy S0 kappa [y, y] =
+      coupledDelta kappa S0 y d := by
+  rw [stabSplitPair_excess, coupledDelta, splitDelta_eq]
+  rfl
+
 /-- Split energy change does not depend on the compensation
 level `S0`: compensation shifts both profiles equally. -/
 theorem splitDelta_s0_indep (S0 T0 y d : Rat) :
@@ -126,7 +125,7 @@ phases just swap sites. -/
 theorem splitDelta_neg_d (S0 y d : Rat) :
     splitDelta S0 y (-d) = splitDelta S0 y d := by
   rw [splitDelta_eq, splitDelta_eq]
-  unfold splitRemainder
+  unfold splitRemainder splitRem
   grind
 
 /-- Mean density is preserved by the split, exactly. -/
@@ -136,7 +135,7 @@ theorem split_mean_preserved (y d : Rat) :
 theorem splitDelta_zero_d (S0 y : Rat) :
     splitDelta S0 y 0 = 0 := by
   rw [splitDelta_eq]
-  unfold splitRemainder
+  unfold splitRemainder splitRem
   grind
 
 theorem coupledDelta_zero_d (kappa S0 y : Rat) :
@@ -153,7 +152,7 @@ theorem coupledDelta_eq_factor (kappa S0 y d : Rat) :
       = 2 * (kappa - kappaCrit y d) * (d * d) := by
   unfold coupledDelta kappaCrit
   rw [splitDelta_eq]
-  unfold splitRemainder
+  unfold splitRemainder splitRem
   grind
 
 /-- Critical threshold, exact iff: for a genuine split
@@ -163,7 +162,7 @@ theorem coupledDelta_neg_iff {kappa S0 y d : Rat}
     (hd : d ≠ 0) :
     coupledDelta kappa S0 y d < 0 ↔ kappa < kappaCrit y d := by
   rw [coupledDelta_eq_factor]
-  have hpos := sq_pos_phase hd
+  have hpos := sq_pos' hd
   constructor
   · intro h
     by_cases hc : kappa < kappaCrit y d
@@ -183,7 +182,7 @@ theorem coupledDelta_eq_zero_iff {kappa S0 y d : Rat}
     (hd : d ≠ 0) :
     coupledDelta kappa S0 y d = 0 ↔ kappa = kappaCrit y d := by
   rw [coupledDelta_eq_factor]
-  have hpos := sq_pos_phase hd
+  have hpos := sq_pos' hd
   constructor
   · intro h
     by_cases hc : kappa = kappaCrit y d
@@ -205,7 +204,7 @@ theorem coupledDelta_pos_iff {kappa S0 y d : Rat}
     (hd : d ≠ 0) :
     0 < coupledDelta kappa S0 y d ↔ kappaCrit y d < kappa := by
   rw [coupledDelta_eq_factor]
-  have hpos := sq_pos_phase hd
+  have hpos := sq_pos' hd
   constructor
   · intro h
     by_cases hc : kappaCrit y d < kappa
@@ -256,7 +255,7 @@ theorem splitDelta_361 (S0 d : Rat) :
     splitDelta S0 361 d
       = -(d * d) / 2 + (d * d) ^ 3 / (2 * 19 ^ 8) := by
   rw [splitDelta_eq, compFpp_361]
-  unfold splitRemainder
+  unfold splitRemainder splitRem
   grind
 
 theorem splitGain_361 (S0 d : Rat) :
@@ -288,7 +287,7 @@ theorem splitGain_361_pos {S0 d : Rat} (hd : d ≠ 0)
     rw [splitGain_361]
     grind
   rw [hfact]
-  have hpos := Rat.mul_pos (sq_pos_phase hd)
+  have hpos := Rat.mul_pos (sq_pos' hd)
     (by grind : (0 : Rat) < 19 ^ 8 - (d * d) ^ 2)
   grind
 
@@ -409,7 +408,7 @@ theorem splitGain_clock_100_bounds (S0 : Rat) :
     2855 < splitGain S0 (2289 / 10) 100
       ∧ splitGain S0 (2289 / 10) 100 < 2856 := by
   have hid := splitDelta_eq S0 (2289 / 10) 100
-  unfold splitGain splitRemainder at *
+  unfold splitGain splitRemainder splitRem at *
   simp [compFpp] at hid
   constructor <;> grind
 
@@ -555,10 +554,10 @@ theorem coupledDelta_pos_of_strict_convex
     0 < coupledDelta kappa S0 y d := by
   unfold coupledDelta
   rw [splitDelta_eq]
-  have hmain := Rat.mul_pos h (sq_pos_phase hd)
+  have hmain := Rat.mul_pos h (sq_pos' hd)
   have hrem := splitting_remainder_nonneg y d
   have hbond := Rat.mul_nonneg hk (sq_nonneg' d)
-  unfold splitRemainder at *
+  unfold splitRemainder splitRem at *
   grind
 
 theorem no_phase_separation_low_strict {kappa S0 y d : Rat}
