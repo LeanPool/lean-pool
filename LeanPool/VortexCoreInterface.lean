@@ -58,6 +58,7 @@ the circulation coefficient to vary, giving exact compatible widths and coeffici
 A positive affine ramp can skip the continuous maximum. The product of two consecutive
 radii decides the sign of the sampled speed change. The first pair whose product reaches
 the squared core radius starts at a sampled maximum and ties exactly at the threshold.
-With bounded observation error, the gaps to samples preceding and following the pair
-can certify that the observed peak lies within the pair.
+The observed peak lies in the turnover pair when the model gaps from its first sample
+to the immediate outside neighbors exceed twice the uniform observation error bound.
+The left gap is required only when there is a preceding sample.
 -/

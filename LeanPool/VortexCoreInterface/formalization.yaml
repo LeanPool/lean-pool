@@ -9,8 +9,9 @@ project:
     its standard continuous peak at the core radius. Two angular bands
     determine an exact rational-square feasibility criterion for joint
     circulation and width recovery. On a positive affine radius ramp,
-    sampled turnover localizes the observed peak under a uniform error bound
-    controlled by explicit model gaps.
+    the observed peak lies in the turnover pair when the model gaps to the
+    immediate outside neighbors exceed twice the uniform error bound.
+    The left gap is required only when a preceding sample exists.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"

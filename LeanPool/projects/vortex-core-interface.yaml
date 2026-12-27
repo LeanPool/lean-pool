@@ -9,8 +9,10 @@ summary: >-
   For separated bands the resulting interval must have positive span or be a
   singleton at a positive rational square. At any compatible width, the
   circulation lies in the intersection of the two scaled bands. A positive
-  affine radius ramp gives an exact sampled turnover and a two-sample
-  localization guarantee under bounded observation error. The standard
+  affine radius ramp gives an exact sampled turnover. The observed peak lies
+  in the turnover pair if the model gaps to the immediate outside neighbors
+  exceed twice the uniform error bound. The left gap is needed only when
+  a preceding sample exists. The standard
   continuous peak is given by the Burnham–Hallock profile in Ahmad et al.,
   equation (5)
   (https://ntrs.nasa.gov/api/citations/20140003974/downloads/20140003974.pdf#page=3).
