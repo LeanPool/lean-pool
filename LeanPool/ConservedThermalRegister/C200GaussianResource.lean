@@ -103,7 +103,7 @@ This controls the numerator as well as denominator, using a loose bound. -/
 theorem expPartial_abs_le {x : ℚ} (hx : 0 ≤ x) (hx' : x ≤ 1 / 2) (n : ℕ) :
     |expPartial x n| ≤ (n : ℚ) + 1 := by
   induction n with
-  | zero => simp [expPartial]
+  | zero => norm_num [expPartial]
   | succ n ih =>
     have ht := expTerm_small hx hx' (n + 1)
     have H : |expTerm x (n + 1)| ≤ 1 := by
@@ -135,10 +135,18 @@ of a rational whose magnitude is already bounded. -/
 theorem rat_num_bound {q : ℚ} {n : ℕ} (hq : |q| ≤ (n : ℚ)) :
     q.num.natAbs ≤ n * q.den := by
   have hD : 0 < (q.den : ℚ) := by exact_mod_cast q.den_pos
-  rw [← q.num_div_den, abs_div, abs_of_nonneg hD.le, div_le_iff₀ hD] at hq
+  rw [← q.num_div_den] at hq
+  have hbounds := abs_le.mp hq
+  have hlow : -(n : ℚ) * (q.den : ℚ) ≤ q.num :=
+    (le_div_iff₀ hD).mp hbounds.1
+  have hupp : (q.num : ℚ) ≤ (n : ℚ) * (q.den : ℚ) :=
+    (div_le_iff₀ hD).mp hbounds.2
+  have habs : |(q.num : ℚ)| ≤ (n : ℚ) * (q.den : ℚ) := by
+    apply abs_le.mpr
+    constructor <;> linarith
   exact_mod_cast (show (q.num.natAbs : ℤ) ≤ ((n * q.den : ℕ) : ℤ) from by
     rw [Int.natCast_natAbs]
-    exact_mod_cast hq)
+    exact_mod_cast habs)
 
 /-- Both retained integers in the exact Taylor loop have polynomial bit
 length: at most 1+n(b+L) bits for the denominator, and 2+L+n(b+L)

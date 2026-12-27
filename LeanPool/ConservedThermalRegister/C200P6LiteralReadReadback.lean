@@ -23,7 +23,7 @@ open scoped ENNReal NNReal
 theorem readClock_eq (d m : ℕ) {η : ℝ} (hη : 0 < η) :
     readClock d m η = C200.Physical.Patch.Array.paperClock d m η hη :=
   by
-  apply Subtype.ext
+  apply NNReal.eq
   have hbase := (C200.Physical.Patch.Array.base_pos hη d m).le
   exact Real.coe_toNNReal _ (mul_nonneg (by norm_num) hbase)
 

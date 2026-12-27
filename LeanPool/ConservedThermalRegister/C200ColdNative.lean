@@ -55,10 +55,10 @@ private theorem margin_power (τ : ℝ) (R : ℕ) :
   have expq : (1 / 2 : ℝ) ^ (M * L) = Real.exp (-(M : ℝ) * Real.log 2 * L) :=
     by
     rw [show -(M : ℝ) * Real.log 2 * L = -(((M * L : ℕ) : ℝ) * Real.log 2) by push_cast; ring,
-      Real.exp_neg, Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
+      Real.exp_neg, Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
     simp
   have prod : Real.exp (-(M : ℝ) * Real.log 2 * L) * Real.exp (τ * L) = r ^ L := by
-    rw [← Real.exp_add, ← Real.exp_nat_mul]; congr 1; ring
+    rw [← Real.exp_add, ← Real.exp_natCast_mul]; congr 1; ring
   rw [expq, show -τ * (L : ℝ) = -(τ * L) by ring, Real.exp_neg, ← one_div,
     le_div_iff₀ (Real.exp_pos _)]
   push_cast

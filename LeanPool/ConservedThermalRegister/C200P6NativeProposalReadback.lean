@@ -58,7 +58,7 @@ theorem readTime_interval_eq (d m : ℕ) (u T η : ℝ)
           (2 * ((2 * clockBase d m η) * (readGap d m T η : ℝ) / 2))
     unfold readExponent
     positivity
-  apply Subtype.ext
+  apply NNReal.eq
   exact Real.coe_toNNReal _ hp
 
 end C200.P6Physical.NativePhysical

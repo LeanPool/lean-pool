@@ -115,7 +115,13 @@ theorem book_exact {L H W : ℕ} (t : Fin (2 ^ L) → List Bool) (width : ∀ i,
       score H W t (book H W t j).1 =
         bumpWire (j := j) H W t (fun i : Fin j => (book H W t j).1[i]) :=
       funext (score_exact t width _)
-    rw [← same, minW_exact _ W _ (score_width t _)]
+    have bwidth (x : Cyclic L) :
+        (bumpWire H W t (fun i : Fin j => (book H W t j).1[i]) x).1.length = W := by
+      change (bumpWire H W t (book H W t j).1.get x).1.length = W
+      rw [← score_exact t width (book H W t j).1 x]
+      exact score_width t (book H W t j).1 x
+    simp only [same]
+    rw [minW_exact _ W _ bwidth]
     rfl
 
 end C200.P6.Public.Post

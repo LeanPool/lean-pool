@@ -54,7 +54,7 @@ theorem one_tail {u T : ℝ} (tp : 0 < T) (z : ℤ) (hu : 2 * |u| ≤ |(z : ℝ)
     rw [← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast]
   have E : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
   have B : (2 : ℝ) ^ z.natAbs ≤ Real.exp (z.natAbs : ℝ) := by
-    simpa [← Real.exp_nat_mul] using pow_le_pow_left₀ (by norm_num) E z.natAbs
+    simpa [← Real.exp_natCast_mul] using pow_le_pow_left₀ (by norm_num) E z.natAbs
   calc
     _ = Real.exp (-(((z : ℝ) - u) ^ 2 / (2 * T))) := by unfold gWeight; congr 1; ring
     _ ≤ Real.exp (-((z.natAbs : ℝ))) := by rw [Real.exp_le_exp, a]; linarith

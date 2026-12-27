@@ -73,7 +73,7 @@ theorem reducedExp_spec {y : ℚ} (hy : 0 ≤ y) (hh : y ≤ 1 / 2) (p r : ℕ) 
   have sp : 0 < s := by dsimp [s]; positivity
   obtain ⟨l, h, width⟩ := directed_restore sp g.2.2.1 (Real.exp_pos _).le g.1 g.2.1 r
   have eq : Real.exp (-(y : ℝ)) ^ (2 ^ r) = Real.exp (-((2 : ℝ) ^ r * y)) := by
-    rw [←Real.exp_nat_mul]; push_cast; ring_nf
+    rw [←Real.exp_natCast_mul]; push_cast; ring_nf
   rw [eq] at l h
   have sp' : (0 : ℝ) < s := by exact_mod_cast sp
   constructor
@@ -111,7 +111,7 @@ theorem expEnclose_spec {x : ℚ} (hx : 0 ≤ x) (p : ℕ) :
     refine ⟨(Real.exp_pos _).le, ?_⟩
     have ee : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
     have g : (2 : ℝ) ^ p ≤ Real.exp p := by
-      simpa [← Real.exp_nat_mul] using pow_le_pow_left₀ (by norm_num) ee p
+      simpa [← Real.exp_natCast_mul] using pow_le_pow_left₀ (by norm_num) ee p
     rw [Real.exp_neg, ←one_div]
     exact one_div_le_one_div_of_le (by positivity) (g.trans (Real.exp_le_exp.mpr (by
       exact_mod_cast hp)))

@@ -34,8 +34,8 @@ theorem mergeSort_exact {A : Type*} (le : A → A → Bool) (xs : List A) :
   |
   a :: b :: l =>
     let split := List.MergeSort.Internal.splitInTwo ⟨a :: b :: l, rfl⟩
-    have leftShort : split.1.val.length < (a :: b :: l).length := by simp [split.1.2]; omega
-    have rightShort : split.2.val.length < (a :: b :: l).length := by simp [split.2.2]; omega
+    have leftShort : split.1.val.length < (a :: b :: l).length := by simp [split.1.property]; omega
+    have rightShort : split.2.val.length < (a :: b :: l).length := by simp [split.2.property]; omega
     unfold mergeSort sortMeter
     change
       (merge le (mergeSort le split.1).1 (mergeSort le split.2).1 |>.1,
