@@ -1,0 +1,142 @@
+slug: muon-protocol
+
+title: "Muon protocol decision theory: blinding, pre-registration, interval verdicts, error-budget dominance, bin counts, and HVP method comparison"
+
+summary: >-
+  Exact rational decision theory for a blinded,
+  pre-registered muon time-binned analysis, distinct from the
+  companion MuonAnomaly kappa-obstruction project: offset
+  blinding is safe exactly in threshold-equivariant form and
+  flips fixed-threshold verdicts for some outcome at any
+  nonzero offset; a post-hoc threshold always manufactures
+  either verdict; interval verdicts against a registered
+  threshold form a trichotomy whose inconclusive case is
+  exactly straddling, centered-on-threshold intervals never
+  decide, and off-threshold intervals decide once radius
+  drops below distance; two intervals separate iff they have
+  a strict gap; squared error budgets obey correlation bounds
+  between squared difference and squared sum, the declared
+  lattice term 62 dominates the experimental 14.8 by over
+  nine tenths of the variance, and experimental improvement
+  alone cannot decide the declared residual 38 against zero;
+  three sigma at the declared 0.3 to 0.5 sigma signal needs
+  36 to 100 independent bins; HVP method choice by closeness
+  is a midpoint rule, robust exactly when the gap exceeds the
+  sum of radii, with declared residuals 38 and 261 separating
+  at radius 63 under an equal-radius hypothesis; tolerance
+  agreement across bins is not transitive and chains drift at
+  n*tol. Candidate model only: kappa is underived and does
+  not appear, the declared residual 38/63 is under one sigma
+  and not a detection, and no claim that nature uses the
+  coupling or that either HVP method is correct is proved.
+  The C19 lattice foundation is Greg D. Partin's construction,
+  credited as background only. The Lean development is
+  original work by Joe Bolle with Kai (AI assistant), Apache
+  2.0; Joe Bolle's Zenodo papers at doi 10.5281/zenodo.24525372
+  and doi 10.5281/zenodo.24614179 are CC BY, cited for
+  background and declared rounded inputs only, not formalized
+  as a whole.
+
+branch: mathematical physics
+
+entry_module: LeanPool.MuonProtocol.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: Original MuonProtocol Lean formalization
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+
+license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean by Joe Bolle and Kai (AI assistant): Joe Bolle
+  directed the research and selected the protocol; Kai assisted
+  with the Lean formalization, audit, and LeanPool port. Joe
+  Bolle is the responsible author. The CC BY Zenodo papers at
+  doi 10.5281/zenodo.24525372 and doi 10.5281/zenodo.24614179
+  are background and declared-input sources only and are not
+  the licensed Lean source.
+
+main_declarations:
+  - LeanPool.MuonProtocol.blind_threshold_equivariant
+  - LeanPool.MuonProtocol.blind_fixed_threshold_can_flip
+  - LeanPool.MuonProtocol.posthoc_threshold_always_decides
+  - LeanPool.MuonProtocol.verdict_trichotomy
+  - LeanPool.MuonProtocol.centered_on_threshold_never_decides
+  - LeanPool.MuonProtocol.shrinking_decides_off_threshold
+  - LeanPool.MuonProtocol.threshold_separates_iff_gap
+  - LeanPool.MuonProtocol.totalSq_between
+  - LeanPool.MuonProtocol.declared_lattice_dominates_variance
+  - LeanPool.MuonProtocol.experimental_improvement_cannot_decide
+  - LeanPool.MuonProtocol.bins_needed_at_signal_top
+  - LeanPool.MuonProtocol.closer_method_midpoint_iff
+  - LeanPool.MuonProtocol.robust_method_decision_iff
+  - LeanPool.MuonProtocol.tolerance_agreement_not_transitive
+  - LeanPool.MuonProtocol.capstone_protocol_decision_limits
+
+main_results:
+  - declaration: LeanPool.MuonProtocol.blind_threshold_equivariant
+    informal: >-
+      Offset equivariance: testing the blinded value against a threshold shifted by the same offset is exactly testing the true value against the original threshold; the only form in which an absolute decision may be frozen before unblinding.
+  - declaration: LeanPool.MuonProtocol.blind_fixed_threshold_can_flip
+    informal: >-
+      A fixed threshold is not blind-safe: for every nonzero offset some outcome flips verdict when the offset is applied, so deciding on blinded values against an unshifted threshold can reverse at unblinding.
+  - declaration: LeanPool.MuonProtocol.posthoc_threshold_always_decides
+    informal: >-
+      Anti-HARKing fence: for every outcome there is a threshold passing it and a threshold failing it, so a threshold chosen after seeing the outcome manufactures either verdict and carries no evidence.
+  - declaration: LeanPool.MuonProtocol.verdict_trichotomy
+    informal: >-
+      Exactly one verdict holds for any nonempty interval against any threshold: decided above, decided below, or straddling, with no overlap; inconclusive is a definite protocol state.
+  - declaration: LeanPool.MuonProtocol.centered_on_threshold_never_decides
+    informal: >-
+      An interval centered exactly on the threshold straddles at every positive radius: more precision of the same kind cannot decide a boundary truth.
+  - declaration: LeanPool.MuonProtocol.shrinking_decides_off_threshold
+    informal: >-
+      Centered off the threshold, once the radius drops below the distance to threshold the verdict is decided on the center's side; with the previous result this is the exact dichotomy for whether precision can settle the question.
+  - declaration: LeanPool.MuonProtocol.threshold_separates_iff_gap
+    informal: >-
+      A threshold separates two intervals if and only if there is a strict gap between them; overlapping or touching intervals cannot be separated by any threshold rule.
+  - declaration: LeanPool.MuonProtocol.totalSq_between
+    informal: >-
+      Correlation bounds: for nonnegative components and correlation in [-1,1], squared total uncertainty lies between the squared difference and the squared sum; quadrature and the linear sum are the rho = 0 and rho = 1 cases.
+  - declaration: LeanPool.MuonProtocol.declared_lattice_dominates_variance
+    informal: >-
+      Declared budget dominance: lattice variance 62^2 exceeds nine times experimental variance 14.8^2, and the experimental term is under a tenth of the quadrature total variance.
+  - declaration: LeanPool.MuonProtocol.experimental_improvement_cannot_decide
+    informal: >-
+      Even eliminating the experimental uncertainty entirely leaves total variance 62^2 above the 38^2 decision radius for the declared residual against zero; the lattice term must shrink.
+  - declaration: LeanPool.MuonProtocol.bins_needed_at_signal_top
+    informal: >-
+      At most 0.5 sigma per bin, reaching squared significance 9 needs at least 36 independent bins; at the declared 0.3 sigma bottom the bound is 100 bins (supporting theorem and capstone).
+  - declaration: LeanPool.MuonProtocol.closer_method_midpoint_iff
+    informal: >-
+      Midpoint rule: for method predictions a < b, the experimental value is strictly closer to a iff it lies below the midpoint; method choice by closeness is a threshold test at the midpoint.
+  - declaration: LeanPool.MuonProtocol.robust_method_decision_iff
+    informal: >-
+      Method intervals separate robustly iff the center gap exceeds the sum of radii; otherwise no threshold separates the methods at that precision.
+  - declaration: LeanPool.MuonProtocol.tolerance_agreement_not_transitive
+    informal: >-
+      Agreement within tolerance is not transitive: bins at 0, tol, 2*tol agree with neighbors while the ends disagree, so repeatability must be judged against a fixed reference, not bin to bin.
+  - declaration: LeanPool.MuonProtocol.capstone_protocol_decision_limits
+    informal: >-
+      Capstone: declared residual interval straddles zero, nonzero blinding can flip a fixed threshold, post-hoc thresholds always manufacture a verdict, three sigma needs 36 to 100 bins at the declared signal size, experimental improvement alone cannot decide, and declared method intervals separate at radius 63 under the equal-radius hypothesis.
+
+tags:
+  - mathematical-physics
+  - muon
+  - identifiability
+
+msc:
+  - 81Q05
+  - 62A01
