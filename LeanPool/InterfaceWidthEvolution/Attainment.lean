@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -9,11 +10,9 @@ public import LeanPool.InterfaceWidthEvolution.Evolution
 
 /-! # Attainment: spike train, steady mode, alternating mode
 
-The attenuation factors are BounceInterface's static
-filter, reused by import in `Basic`; they are not read
-off that formula here but attained by iterating the
-layer step on explicit streams. That attainment, with
-train sum, train energy, and modes, is the headline. A single incident spike produces a reflected
+The attenuation factors are not read off a formula; they
+are attained by iterating the layer step on explicit
+streams. A single incident spike produces a reflected
 train whose peak is attenuated by `1 / (1 + q)`, whose
 amplitude sum is the full sharp amplitude, and whose
 energy is attenuated by `1 / (1 + 2 * q)`. A steady stream
@@ -103,7 +102,6 @@ theorem powR_retention_le {q : Rat} (hq : 0 < q)
       have hq' : q ≠ 0 := by grind
       grind
     rw [h1]
-    grind
   | succ k ih =>
     have hk : (0 : Rat) ≤ k := nat_cast_nonneg k
     have hcast : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
@@ -577,7 +575,7 @@ theorem altOrbit_step {q : Rat} (hq : 0 ≤ q)
     stepLayer q (altOrbit q A t) (altSign t * A)
       = altOrbit q A (t + 1) := by
   simp only [altOrbit, altSign_succ, stepLayer,
-    energyAtten]
+    energyAtten, LeanPool.BounceInterface.atten]
   have h1 : (1 + q) ≠ 0 := one_add_q_ne hq
   have h2 : (1 + 2 * q) ≠ 0 := by grind
   grind

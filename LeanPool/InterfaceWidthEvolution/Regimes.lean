@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -11,11 +12,11 @@ public import LeanPool.InterfaceWidthEvolution.Attainment
 
 Sign and range of the sharp coefficients and the
 attenuation factors; quantitative recovery of the sharp
-law as `q = k * w` tends to zero; quantitative vanishing
-of reflection as `q` grows; and identifiability: `q` is
-recovered exactly from the attained peak ratio, while `k`
-and `w` separately are not, since only their product
-enters the dynamics. Candidate only.
+law as `q = k * w` tends to zero; quantitative decay of
+the reflected peak of a zero-state incident spike as `q` grows;
+and exact recovery of `q` from that peak and a known nonzero
+sharp reference amplitude. Only the product of `k` and `w`
+enters the specified rational filter.
 -/
 
 namespace LeanPool.InterfaceWidthEvolution
@@ -44,40 +45,16 @@ theorem div_le_iff_mul_le {a b c : Rat}
 theorem trans_gt_one_iff {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
     1 < transCoeff zL zR ↔ zL < zR := by
-  simp only [transCoeff]
-  constructor
-  · intro h
-    rw [Rat.lt_div_iff (by grind : (0 : Rat) < zL + zR)]
-      at h
-    grind
-  · intro h
-    rw [Rat.lt_div_iff (by grind : (0 : Rat) < zL + zR)]
-    grind
+  rw [trans_eq_one_add_refl hL hR]
+  have h := refl_pos_iff hL hR
+  grind
 
 theorem trans_lt_one_iff {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
     transCoeff zL zR < 1 ↔ zR < zL := by
-  constructor
-  · intro h
-    by_cases hc : zR < zL
-    · exact hc
-    · exfalso
-      by_cases h1 : zL < zR
-      · have h2 := (trans_gt_one_iff hL hR).mpr h1
-        grind
-      · have h2 : zL = zR := by grind
-        have h3 := (trans_eq_one_iff hL hR).mpr h2
-        grind
-  · intro h
-    by_cases hc : transCoeff zL zR < 1
-    · exact hc
-    · exfalso
-      by_cases h1 : 1 < transCoeff zL zR
-      · have h2 := (trans_gt_one_iff hL hR).mp h1
-        grind
-      · have h2 : transCoeff zL zR = 1 := by grind
-        have h3 := (trans_eq_one_iff hL hR).mp h2
-        grind
+  rw [trans_eq_one_add_refl hL hR]
+  have h := refl_neg_iff hL hR
+  grind
 
 theorem no_reflection_iff_matched {zL zR q : Rat}
     (hL : 0 < zL) (hR : 0 < zR) (hq : 0 ≤ q)
@@ -110,7 +87,7 @@ theorem peak_error_le {zL zR q : Rat}
   have e1 : atten q * (reflCoeff zL zR * A)
         - reflCoeff zL zR * A
       = -(q / (1 + q)) * (reflCoeff zL zR * A) := by
-    simp only [atten]
+    simp only [atten, LeanPool.BounceInterface.atten]
     have h : (1 + q) ≠ 0 := one_add_q_ne hq
     grind
   rw [e1, absR_mul]
@@ -140,7 +117,7 @@ theorem peak_error_le {zL zR q : Rat}
 
 theorem energyAtten_error_le {q : Rat} (hq : 0 ≤ q) :
     1 - energyAtten q ≤ 2 * q := by
-  simp only [energyAtten]
+  simp only [energyAtten, LeanPool.BounceInterface.atten]
   have h1 : 1 - 1 / (1 + 2 * q)
       = (2 * q) / (1 + 2 * q) := by
     have h : (1 + 2 * q) ≠ 0 := by grind
@@ -223,8 +200,8 @@ theorem sharp_recovery_eps {zL zR : Rat}
   grind
 
 /-- Quantitative wide-interface vanishing: past an
-explicit threshold the attained peak is below any given
-tolerance.
+explicit threshold the reflected peak of a zero-state
+incident spike is below any given tolerance.
 -/
 theorem wide_peak_eps {zL zR : Rat}
     (A eps : Rat) (heps : 0 < eps) :
@@ -251,7 +228,7 @@ theorem wide_peak_eps {zL zR : Rat}
       grind
     have h1 : atten q * absR (reflCoeff zL zR * A)
         < absR (reflCoeff zL zR * A) / q := by
-      simp only [atten]
+      simp only [atten, LeanPool.BounceInterface.atten]
       have e1 : 1 / (1 + q)
             * absR (reflCoeff zL zR * A)
           = absR (reflCoeff zL zR * A) / (1 + q) := by
@@ -286,7 +263,7 @@ theorem wide_atten_eps (eps : Rat) (heps : 0 < eps) :
       div_pos_of_pos_of_pos (by grind) heps
     grind
   have h1 : atten q < eps := by
-    simp only [atten]
+    simp only [atten, LeanPool.BounceInterface.atten]
     have h2 : 1 / (1 + q) < 1 / q :=
       div_lt_div_of_cross_lt (one_add_q_pos hq0) hqpos
         (by grind)
@@ -388,7 +365,7 @@ theorem sharp_limit_recovery :
   have h0 : reflected zL zR 0 (spike A) 0 0
       = reflCoeff zL zR * A := by
     rw [reflected_spike_peak (by grind)]
-    simp only [atten]
+    simp only [atten, LeanPool.BounceInterface.atten]
     grind
   exact ⟨h0, peak_error_le hq A,
     energyAtten_error_le hq, retention_le_q hq,

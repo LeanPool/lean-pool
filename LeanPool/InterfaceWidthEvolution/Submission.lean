@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -13,11 +14,15 @@ public import LeanPool.InterfaceWidthEvolution.Evolution
 public import LeanPool.InterfaceWidthEvolution.Falsification
 public import LeanPool.InterfaceWidthEvolution.Regimes
 
+/-! # Interface filter exercises
+
+The exercises cover the stated rational filter and its exact response laws. -/
+
 open LeanPool.InterfaceWidthEvolution
 
 challenge_pair
 
-theorem evolution_linear_contraction_challenge :
+public theorem evolution_linear_contraction_challenge :
     ∀ {q : Rat} (_hq : 0 ≤ q) (a b : Nat → Rat)
       (x0 y0 c : Rat) (t : Nat),
       evolve q (fun s => a s + b s) (x0 + y0) t
@@ -32,7 +37,7 @@ theorem evolution_linear_contraction_challenge :
         ∧ absR (evolve q a x0 t - evolve q a y0 t)
           ≤ absR (x0 - y0) := evolution_linear_contraction
 
-theorem causality_and_bounds_challenge :
+public theorem causality_and_bounds_challenge :
     ∀ {zL zR q : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (_hq : 0 ≤ q) (a b : Nat → Rat) (x0 M : Rat)
       (_hM : 0 ≤ M) (_ha : ∀ s, absR (a s) ≤ M)
@@ -49,7 +54,7 @@ theorem causality_and_bounds_challenge :
           ≤ powR (retention q) (t + 1) * absR x0
             + (1 - powR (retention q) (t + 1)) * M := causality_and_bounds
 
-theorem energy_balance_storage_dissipation_challenge :
+public theorem energy_balance_storage_dissipation_challenge :
     ∀ {zL zR q : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (_hq : 0 ≤ q) (a : Nat → Rat) (x0 x : Rat)
       (n t : Nat),
@@ -72,7 +77,7 @@ theorem energy_balance_storage_dissipation_challenge :
           ≤ sumR (fun s => inFlux zL (a s)) n
             + storage zL q x0 := energy_balance_storage_dissipation
 
-theorem sharp_coefficients_derived_challenge :
+public theorem sharp_coefficients_derived_challenge :
     ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (a d x0 : Rat) (s : Nat → Rat) (t : Nat),
       a + matchL zL zR a d = matchR zL zR a d + d
@@ -90,7 +95,7 @@ theorem sharp_coefficients_derived_challenge :
           = transCoeff zL zR * s t
         ∧ transCoeff zL zR = 1 + reflCoeff zL zR := sharp_coefficients_derived
 
-theorem peak_reflection_attenuation_challenge :
+public theorem peak_reflection_attenuation_challenge :
     ∀ {zL zR q : Rat} (_hq : 0 ≤ q) (A : Rat)
       (t : Nat),
       evolve q (spike A) 0 (t + 1)
@@ -108,7 +113,7 @@ theorem peak_reflection_attenuation_challenge :
           → absR (reflected zL zR q (spike A) 0 t)
             < absR (reflCoeff zL zR * A)) := peak_reflection_attenuation
 
-theorem train_amplitude_sum_preserved_challenge :
+public theorem train_amplitude_sum_preserved_challenge :
     ∀ {zL zR q : Rat} (_hq : 0 ≤ q) (A : Rat)
       (n : Nat),
       sumR (fun t => reflected zL zR q (spike A) 0 t) n
@@ -122,7 +127,7 @@ theorem train_amplitude_sum_preserved_challenge :
               (spike A) 0 t) n)
           ≤ absR (reflCoeff zL zR * A) := train_amplitude_sum_preserved
 
-theorem reflected_energy_attenuation_challenge :
+public theorem reflected_energy_attenuation_challenge :
     ∀ {zL zR q : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (_hq : 0 ≤ q) (A : Rat) (n : Nat),
       sumR (fun t => reflected zL zR q (spike A) 0 t
@@ -144,7 +149,7 @@ theorem reflected_energy_attenuation_challenge :
                 / zR) n
           ≤ energyAtten q * (A * A / zL) := reflected_energy_attenuation
 
-theorem steady_mode_attained_challenge :
+public theorem steady_mode_attained_challenge :
     ∀ {zL zR q : Rat} (_hq : 0 ≤ q) (A x0 : Rat)
       (t : Nat),
       stepLayer q A A = A
@@ -163,7 +168,7 @@ theorem steady_mode_attained_challenge :
             ≤ q / (q + (t + 1 : Nat))
               * absR (reflCoeff zL zR * (x0 - A))) := steady_mode_attained
 
-theorem oscillatory_mode_attenuated_challenge :
+public theorem oscillatory_mode_attenuated_challenge :
     ∀ {zL zR q : Rat} (_hq : 0 ≤ q) (A x0 : Rat)
       (t : Nat),
       evolve q (fun s => altSign s * A)
@@ -188,7 +193,7 @@ theorem oscillatory_mode_attenuated_challenge :
                 (altOrbit q A 0) t)
             < absR (reflCoeff zL zR * A)) := oscillatory_mode_attenuated
 
-theorem sign_and_range_regimes_challenge :
+public theorem sign_and_range_regimes_challenge :
     ∀ {zL zR q1 q2 : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (_hq1 : 0 ≤ q1) (_hq2 : q1 < q2) (A : Rat)
       (t : Nat),
@@ -207,7 +212,7 @@ theorem sign_and_range_regimes_challenge :
             ∧ (reflected zL zR q1 (spike A) 0 t < 0
               ↔ reflCoeff zL zR < 0)) := sign_and_range_regimes
 
-theorem sharp_limit_recovery_challenge :
+public theorem sharp_limit_recovery_challenge :
     ∀ {zL zR q : Rat} (_hq : 0 ≤ q) (A eps : Rat)
       (_heps : 0 < eps),
       reflected zL zR 0 (spike A) 0 0
@@ -222,7 +227,7 @@ theorem sharp_limit_recovery_challenge :
             → absR (reflected zL zR q' (spike A) 0 0
                   - reflCoeff zL zR * A) < eps := sharp_limit_recovery
 
-theorem wide_interface_limit_challenge :
+public theorem wide_interface_limit_challenge :
     ∀ {zL zR : Rat} (A eps : Rat) (_heps : 0 < eps),
       (∃ Q : Rat, ∀ q : Rat, Q ≤ q
         → absR (reflected zL zR q (spike A) 0 0) < eps)
@@ -230,7 +235,7 @@ theorem wide_interface_limit_challenge :
           → atten q < eps ∧ energyAtten q < eps
             ∧ 1 - retention q < eps := wide_interface_limit
 
-theorem identifiability_kw_challenge :
+public theorem identifiability_kw_challenge :
     ∀ {zL zR q q' k1 w1 k2 w2 : Rat}
       (_hq : 0 ≤ q) (_hq' : 0 ≤ q') (A : Rat)
       (_hA : reflCoeff zL zR * A ≠ 0)
@@ -251,7 +256,7 @@ theorem identifiability_kw_challenge :
         ∧ widthParam 2 3 = widthParam 3 2
         ∧ (2 : Rat) ≠ 3 := identifiability_kw
 
-theorem falsification_kill_criteria_challenge :
+public theorem falsification_kill_criteria_challenge :
     ∀ {zL zR q : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (_hq : 0 < q) (A : Rat)
       (_hA : reflCoeff zL zR * A ≠ 0)
@@ -285,7 +290,7 @@ theorem falsification_kill_criteria_challenge :
               (fun s => altSign s * A)
               (altOrbit q A 0) t) := falsification_kill_criteria
 
-theorem capstone_interface_width_evolution_challenge :
+public theorem capstone_interface_width_evolution_challenge :
     ∀ {zL zR q : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (_hq : 0 ≤ q) (A : Rat) (n t : Nat),
       reflected zL zR q (spike A) 0 0

@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -84,7 +85,7 @@ theorem stepLayer_eq_retention {q : Rat} (hq : 0 ≤ q)
     (x a : Rat) :
     stepLayer q x a
       = retention q * x + atten q * a := by
-  simp only [stepLayer, retention, atten]
+  simp only [stepLayer, retention, atten, LeanPool.BounceInterface.atten]
   have h : (1 + q) ≠ 0 := one_add_q_ne hq
   grind
 
