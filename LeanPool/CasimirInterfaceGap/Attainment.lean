@@ -116,42 +116,20 @@ theorem tolerance_attainment
     (target := D) (gain := g) (x := d) hg0 hg2 heps
   obtain ⟨n2, hn2⟩ := deviation_tolerance
     (target := S) (gain := h) (x := sigma) hh0 hh2 heps
-  refine ⟨n1 + n2, ?_, ?_, ?_⟩
-  · unfold gapIter
-    exact deviation_tolerance_later hg0 hg2 hn1 n2
-  · unfold widthIter
-    have hcomm : n1 + n2 = n2 + n1 := by omega
-    rw [hcomm]
+  have gap_bound : absR (gapIter D g d (n1 + n2) - D) < eps :=
+    deviation_tolerance_later hg0 hg2 hn1 n2
+  have width_bound : absR (widthIter S h sigma (n1 + n2) - S) < eps := by
+    unfold widthIter
+    rw [Nat.add_comm n1 n2]
     exact deviation_tolerance_later hh0 hh2 hn2 n1
-  · have hgap : absR (gapIter D g d (n1 + n2) - D)
-        < eps := by
-      unfold gapIter
-      exact deviation_tolerance_later hg0 hg2 hn1 n2
-    have hwidth : absR (widthIter S h sigma (n1 + n2)
-        - S) < eps := by
-      unfold widthIter
-      have hcomm : n1 + n2 = n2 + n1 := by omega
-      rw [hcomm]
-      exact deviation_tolerance_later hh0 hh2 hn2 n1
-    have hdev := effIter_deviation D g d S h sigma
-      (n1 + n2)
-    have hgapdev : gapIter D g d (n1 + n2) - D
-        = powR (1 - g) (n1 + n2) * (d - D) :=
-      relaxIter_deviation D g d (n1 + n2)
-    have hwidthdev : widthIter S h sigma (n1 + n2) - S
-        = powR (1 - h) (n1 + n2) * (sigma - S) :=
-      relaxIter_deviation S h sigma (n1 + n2)
-    have hsum : effGap (gapIter D g d (n1 + n2))
-          (widthIter S h sigma (n1 + n2)) - (D + S)
-        = (gapIter D g d (n1 + n2) - D)
-          + (widthIter S h sigma (n1 + n2) - S) := by
-      unfold effGap
-      grind
-    rw [hsum]
-    have htri := absR_add_le
-      (gapIter D g d (n1 + n2) - D)
-      (widthIter S h sigma (n1 + n2) - S)
+  refine ⟨n1 + n2, gap_bound, width_bound, ?_⟩
+  have sum_deviation : effGap (gapIter D g d (n1 + n2))
+        (widthIter S h sigma (n1 + n2)) - (D + S)
+      = (gapIter D g d (n1 + n2) - D) + (widthIter S h sigma (n1 + n2) - S) := by
+    unfold effGap
     grind
+  rw [sum_deviation]
+  exact (absR_add_le _ _).trans_lt (add_lt_add gap_bound width_bound)
 
 /-- Main: exact arrival at the target after positive
 steps iff unit gain or starting at the target; unit
@@ -211,34 +189,21 @@ theorem driven_attainment
     ∧ (∃ g : Rat, relaxStep target g x = y
       ∧ ∀ g' : Rat, relaxStep target g' x = y
         → g' = g) := by
-  refine ⟨⟨y - relaxStep target gain x, by grind,
-      fun u' hu' => by grind⟩, ?_, ?_, ?_⟩
-  · refine ⟨P * pow4 (effGap d sigma), ?_, ?_⟩
-    · unfold pressure
-      have hp : pow4 (effGap d sigma) ≠ 0 := by
-        have := pow4_pos (effGap_pos hd hs)
-        grind
-      apply cancel_right hp
-      rw [Rat.div_mul_cancel hp]
-    · intro k' hk'
-      unfold pressure at hk'
-      have hp : pow4 (effGap d sigma) ≠ 0 := by
-        have := pow4_pos (effGap_pos hd hs)
-        grind
-      have h := Rat.div_mul_cancel (a := k') hp
-      grind
-  · refine ⟨E - d, by unfold effGap; grind,
-      fun s' hs' => by unfold effGap at hs'; grind⟩
+  have press_den := (pow4_pos (effGap_pos hd hs)).ne'
+  have step_den : target - x ≠ 0 := sub_ne_zero.mpr hx.symm
+  refine ⟨⟨y - relaxStep target gain x, by grind, fun u' hu' => by grind⟩, ?_, ?_, ?_⟩
+  · refine ⟨P * pow4 (effGap d sigma), (div_eq_iff press_den).2 rfl, ?_⟩
+    exact fun k' hk' => (div_eq_iff press_den).1 hk'
+  · refine ⟨E - d, by unfold effGap; grind, fun s' hs' => by unfold effGap at hs'; grind⟩
   · refine ⟨(y - x) / (target - x), ?_, ?_⟩
     · unfold relaxStep
-      have hne : target - x ≠ 0 := by grind
-      have h := Rat.div_mul_cancel (a := y - x) hne
+      have inverse := Rat.div_mul_cancel (a := y - x) step_den
       grind
     · intro g' hg'
+      apply (eq_div_iff step_den).2
       unfold relaxStep at hg'
-      have hne : target - x ≠ 0 := by grind
-      apply cancel_right hne
-      have h := Rat.div_mul_cancel (a := y - x) hne
       grind
 
 end
+
+end LeanPool.CasimirInterfaceGap

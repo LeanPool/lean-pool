@@ -52,10 +52,13 @@ is positive, the attainable loads extend through the maximum there.
 That maximum has a unique equilibrium. Otherwise the zero-gap load is
 a strict upper bound for physical equilibria.
 
-At positive observed gaps the root ratios determine a candidate width
-under the stated ratio conditions. Fitting the three-gap observations
-requires a nonnegative recovered width and the affine consistency test.
-The gap and width relax independently. Their sum enters the force readout.
+At a positive reference gap, a nonunit root ratio and a nonnegative
+recovered width determine a unique nonnegative width. The inverse reuses
+`ColdFrontMeasured.load_recovery`. Fitting two root ratios with a common
+reference gap also requires the ScaleBridge affine consistency test.
+The gap and width relax independently. Their sum enters the rational
+pressure readout, which has a physical interpretation at an admissible gap
+and width.
 
 [Casimir's parallel-plate calculation](https://web.mit.edu/kardar/www/research/seminars/Casimir/Casimir1948.pdf)
 supplies the ideal inverse-fourth-power pressure law.

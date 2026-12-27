@@ -52,8 +52,8 @@ public theorem gap_ratio_softening_challenge :
 
 public theorem two_gap_identification_challenge :
     ∀
-    {d1 d2 q : Rat} (_hd1 : 0 < d1) (_hd2 : 0 < d2)
-    (_hq : 1 < q) (_hpos : 0 ≤ recoveredSigma d1 d2 q),
+    {d1 d2 q : Rat} (_hd1 : 0 < d1)
+    (_hq : q ≠ 1) (_hpos : 0 ≤ recoveredSigma d1 d2 q),
     rootReadout d1 d2 (recoveredSigma d1 d2 q) = q
     ∧ ∀ sigma : Rat, 0 ≤ sigma →
     rootReadout d1 d2 sigma = q →
@@ -62,7 +62,6 @@ public theorem two_gap_identification_challenge :
 public theorem three_gap_consistency_challenge :
     ∀
     {d1 d2 d3 q12 q13 : Rat} (_hd1 : 0 < d1)
-    (_hd2 : 0 < d2) (_hd3 : 0 < d3)
     (_hq12 : q12 ≠ 1) (_hq13 : q13 ≠ 1),
     (∃ sigma : Rat, 0 ≤ sigma
     ∧ rootReadout d1 d2 sigma = q12
@@ -223,10 +222,10 @@ public theorem falsification_kill_criteria_challenge :
     ∀
     {c D k d d1 d2 d3 sigma q12 q13 target gain x : Rat}
     (_hc : 0 < c) (_hk : 0 < k) (_hd : 0 < d)
-    (_hd1 : 0 < d1) (_hd2 : 0 < d2) (_hd3 : 0 < d3)
+    (_hd1 : 0 < d1)
     (_hs : 0 < sigma) (_h12 : d1 < d2)
     (_hq12 : q12 ≠ 1) (_hq13 : q13 ≠ 1)
-    (_hg0 : 0 < gain) (_hg1 : gain < 1)
+    (_hg1 : gain < 1)
     (_hx : target < x),
     ¬ (1 ≤ suppression d sigma)
     ∧ ¬ (d2 / d1 ≤ rootReadout d1 d2 sigma)
@@ -273,7 +272,7 @@ public theorem spring_maximum_equilibrium_unique_challenge :
 
 public theorem three_gap_physical_affine_iff_challenge :
     ∀ {d1 d2 d3 q12 q13 : Rat}
-    (_hd1 : 0 < d1) (_hd2 : 0 < d2) (_hd3 : 0 < d3) (_hd12 : d1 ≠ d2)
+    (_hd1 : 0 < d1) (_hd12 : d1 ≠ d2)
     (_hq12 : q12 ≠ 1) (_hq13 : q13 ≠ 1),
     (∃ sigma : Rat, 0 ≤ sigma ∧ rootReadout d1 d2 sigma = q12 ∧ rootReadout d1 d3 sigma = q13) ↔
       0 ≤ recoveredSigma d1 d2 q12 ∧

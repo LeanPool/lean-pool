@@ -17,6 +17,20 @@ project:
   license: "Apache-2.0"
 
 sources:
+  - title: "ColdFrontMeasured attenuation inverse"
+    id: "https://github.com/LeanPool/lean-pool/blob/133995f95f0997e8541e84d23fe17d6f5014495f/LeanPool/ColdFrontMeasured/Attenuation.lean#L245-L250"
+    type: "formalization"
+    relationship: "adapts"
+    note: "The nonunit root-readout inverse specializes the pooled load-recovery theorem after normalization."
+  - title: "Tau Ceti Cobb–Douglas maximization"
+    id: "https://github.com/TauCetiProject/TauCeti/blob/eca7166d9a5b33807a4c0a7c9560422a293ac3f9/TauCeti/Examples/ConsumerTheoryDuality/CobbDouglas.lean#L250"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      Fifth powers of two-good Cobb–Douglas utility with weights 1/5 and 4/5
+      recover the interior load polynomial. The cited declaration postdates this
+      project's Tau Ceti pin. The spring proof uses monotonicity to also handle
+      the positive-gap domain whose boundary can hide the unrestricted optimum.
   - title: Original CasimirInterfaceGap Lean formalization
     authors: ["Joe Bolle", "Kai"]
     id: "https://github.com/malahydeal/lean-pool/tree/eae239765c26ddcb4341bdae77f12eb4d7859e4a/LeanPool/CasimirInterfaceGap"
@@ -182,12 +196,12 @@ automation:
 fidelity:
   divergences: >-
     All physical inputs are declared variables; no added
-    numbers and no invented data. Exact rational arithmetic
-    throughout with no square root or floating point; the root
-    readout is stated as a ratio of effective gaps so no root
-    is taken. The interface width, its relaxation evolution,
-    and the spring balance are the candidate model being
-    tested, not established physics.
+    numbers and no invented data. Readouts, relaxation, and finite-force
+    bounds use exact rational arithmetic. The root readout is a ratio of
+    effective gaps. The spring existence threshold and uniqueness result
+    use real parameters and real gaps. Physical pressure requires positive
+    separation and nonnegative width. Effective separation, relaxation,
+    and spring balance are assumptions of the candidate model.
 
 review:
   status: "agent-reviewed"

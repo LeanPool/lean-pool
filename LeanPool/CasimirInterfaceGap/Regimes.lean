@@ -9,6 +9,8 @@ module
 public import LeanPool.CasimirInterfaceGap.Basic
 public import LeanPool.CasimirInterfaceGap.Attainment
 public import LeanPool.CasimirInterfaceGap.Evolution
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 /-! # Casimir interface gap: regimes, balance, pull-in
 
@@ -158,72 +160,30 @@ theorem casimirStiffness_pos {k d1 d2 sigma : Rat}
       (pow4_pos (by grind : (0 : Rat) < d2 + sigma))
   exact div_pos_of_pos_of_pos hnum hden
 
+private theorem pressure_drop {k d1 d2 sigma : Rat}
+    (h1 : pow4 (effGap d1 sigma) ≠ 0) (h2 : pow4 (effGap d2 sigma) ≠ 0) :
+    pressure k d1 sigma - pressure k d2 sigma =
+      k * (pow4 (effGap d2 sigma) - pow4 (effGap d1 sigma)) /
+        (pow4 (effGap d1 sigma) * pow4 (effGap d2 sigma)) := by
+  unfold pressure
+  field_simp [h1, h2]
+
 theorem netForce_slope {c D k d1 d2 sigma : Rat}
     (hd1 : 0 < d1) (hd2 : 0 < d2) (hs : 0 ≤ sigma)
     (h : d1 ≠ d2) :
     netForce c D k d2 sigma - netForce c D k d1 sigma
-      = (casimirStiffness k d1 d2 sigma - c)
-        * (d2 - d1) := by
-  unfold netForce casimirStiffness pressure effGap
-  have hp1 : pow4 (d1 + sigma) ≠ 0 := by
-    have := pow4_pos (show (0 : Rat) < d1 + sigma by grind)
-    grind
-  have hp2 : pow4 (d2 + sigma) ≠ 0 := by
-    have := pow4_pos (show (0 : Rat) < d2 + sigma by grind)
-    grind
-  have hden : ((d2 - d1) * pow4 (d1 + sigma)
-      * pow4 (d2 + sigma)) ≠ 0 := by
-    have h1 : (0 : Rat) < pow4 (d1 + sigma) :=
-      pow4_pos (by grind)
-    have h2 : (0 : Rat) < pow4 (d2 + sigma) :=
-      pow4_pos (by grind)
-    by_cases hc : (d2 - d1) * pow4 (d1 + sigma)
-        * pow4 (d2 + sigma) = 0
-    · cases Rat.mul_eq_zero.mp hc with
-      | inl h3 =>
-        cases Rat.mul_eq_zero.mp h3 with
-        | inl h4 => grind
-        | inr h4 => grind
-      | inr h3 => grind
-    · exact hc
-  apply cancel_right hden
-  have e1 : (k * (pow4 (d2 + sigma) - pow4 (d1 + sigma))
-        / ((d2 - d1) * pow4 (d1 + sigma)
-          * pow4 (d2 + sigma)) - c) * (d2 - d1)
-      * ((d2 - d1) * pow4 (d1 + sigma)
-        * pow4 (d2 + sigma))
-      = k * (pow4 (d2 + sigma) - pow4 (d1 + sigma))
-          * (d2 - d1)
-        - c * (d2 - d1)
-          * ((d2 - d1) * pow4 (d1 + sigma)
-            * pow4 (d2 + sigma)) := by
-    have hh := Rat.div_mul_cancel
-      (a := k * (pow4 (d2 + sigma) - pow4 (d1 + sigma)))
-      hden
-    grind
-  rw [e1]
-  have e2 : (c * (D - d2) - k / pow4 (d2 + sigma)
-        - (c * (D - d1) - k / pow4 (d1 + sigma)))
-      * ((d2 - d1) * pow4 (d1 + sigma)
-        * pow4 (d2 + sigma))
-      = (-c * (d2 - d1) + k / pow4 (d1 + sigma)
-          - k / pow4 (d2 + sigma))
-        * ((d2 - d1) * pow4 (d1 + sigma)
-          * pow4 (d2 + sigma)) := by grind
-  rw [e2]
-  have h3 : (k / pow4 (d1 + sigma))
-      * ((d2 - d1) * pow4 (d1 + sigma)
-        * pow4 (d2 + sigma))
-      = k * (d2 - d1) * pow4 (d2 + sigma) := by
-    have hh := Rat.div_mul_cancel (a := k) hp1
-    grind
-  have h4 : (k / pow4 (d2 + sigma))
-      * ((d2 - d1) * pow4 (d1 + sigma)
-        * pow4 (d2 + sigma))
-      = k * (d2 - d1) * pow4 (d1 + sigma) := by
-    have hh := Rat.div_mul_cancel (a := k) hp2
-    grind
-  grind
+      = (casimirStiffness k d1 d2 sigma - c) * (d2 - d1) := by
+  have h1 := (pow4_pos (effGap_pos hd1 hs)).ne'
+  have h2 := (pow4_pos (effGap_pos hd2 hs)).ne'
+  have gapDiff := sub_ne_zero.mpr h.symm
+  calc
+    _ = pressure k d1 sigma - pressure k d2 sigma - c * (d2 - d1) := by
+      unfold netForce
+      ring
+    _ = _ := by
+      rw [pressure_drop h1 h2]
+      unfold casimirStiffness
+      field_simp [h1, h2, gapDiff]
 
 /-- A spring balances when force equals pressure, so any positive balanced
 gap lies below the rest gap. The net-force difference between two gaps equals
@@ -354,3 +314,5 @@ theorem width_scaling_regimes
   exact div_lt_div_of_pos (by grind) he1 hlt
 
 end
+
+end LeanPool.CasimirInterfaceGap

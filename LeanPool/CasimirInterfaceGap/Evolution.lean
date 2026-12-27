@@ -233,10 +233,10 @@ theorem effIter_equal_gains_step (D g d S sigma : Rat)
     powR_succ]
   grind
 
-/-- Closed forms for the independent gap and width updates and for the
-resulting effective gap and pressure;
-at equal gains the effective deviation multiplies by
-exactly one minus the gain each step. -/
+/-- Closed forms for the independent gap and width updates and the resulting
+rational pressure quotient. Its physical interpretation requires admissible
+separation and width at the step. At equal gains the effective deviation
+multiplies by one minus the gain each step. -/
 theorem evolution_closed_form
     (k D g d S h sigma : Rat) (n : Nat) :
     gapIter D g d n
@@ -271,15 +271,12 @@ theorem evolution_total_deviation
       ∧ deviationSum target gain x n
         = (x - target)
           * ((1 - powR (1 - gain) n) / gain) := by
-  have hsum := geomSum_closed
-    (r := 1 - gain) (by grind) n
-  refine ⟨deviationSum_closed target gain x n, ?_, ?_⟩
-  · have e : (1 : Rat) - (1 - gain) = gain := by grind
-    rw [e] at hsum
-    exact hsum
-  · rw [deviationSum_closed]
-    have e : (1 : Rat) - (1 - gain) = gain := by grind
-    rw [e] at hsum
-    rw [hsum]
+  have hsum := geomSum_closed (r := 1 - gain) (by grind) n
+  have denominator : (1 : Rat) - (1 - gain) = gain := by grind
+  rw [denominator] at hsum
+  exact ⟨deviationSum_closed target gain x n, hsum, (deviationSum_closed target gain x n).trans
+    (congrArg ((x - target) * ·) hsum)⟩
 
 end
+
+end LeanPool.CasimirInterfaceGap

@@ -10,6 +10,8 @@ public import LeanPool.CasimirInterfaceGap.Attainment
 public import LeanPool.CasimirInterfaceGap.Basic
 public import LeanPool.CasimirInterfaceGap.Evolution
 public import LeanPool.CasimirInterfaceGap.Regimes
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
 
 /-! # Casimir interface gap: obstructions and kill criteria
 
@@ -55,26 +57,10 @@ theorem single_gap_obstruction :
     unfold pressure effGap pow4 at h1 h2
     grind
   · intro k1 k2 d1 sigma hk2 hd1 hs
+    have den := (pow4_pos (effGap_pos hd1 hs)).ne'
+    have second : k2 / pow4 (effGap d1 sigma) ≠ 0 := div_ne_zero hk2.ne' den
     unfold pressure
-    have hp : pow4 (effGap d1 sigma) ≠ 0 := by
-      have := pow4_pos (effGap_pos hd1 hs)
-      grind
-    have hk20 : k2 ≠ 0 := by grind
-    apply cancel_right hk20
-    have h1 := Rat.div_mul_cancel (a := k1) hk20
-    have h2 : (k1 / pow4 (effGap d1 sigma)
-        / (k2 / pow4 (effGap d1 sigma))) * k2 = k1 := by
-      apply cancel_right hp
-      have h3 := Rat.div_mul_cancel
-        (a := k1 / pow4 (effGap d1 sigma)
-          / (k2 / pow4 (effGap d1 sigma)))
-        (show k2 / pow4 (effGap d1 sigma) ≠ 0 by
-          by_cases hc : k2 / pow4 (effGap d1 sigma) = 0
-          · have hh := Rat.div_mul_cancel (a := k2) hp
-            grind
-          · exact hc)
-      grind
-    grind
+    field_simp [den, hk2.ne', second]
 
 /-- The stated physical hypotheses exclude suppression at or above one,
 a root readout at or above the sharp ratio, disagreement of recovered widths
@@ -83,10 +69,10 @@ keeps an initial value above its target after the first step. -/
 theorem falsification_kill_criteria
     {c D k d d1 d2 d3 sigma q12 q13 target gain x : Rat}
     (hc : 0 < c) (hk : 0 < k) (hd : 0 < d)
-    (hd1 : 0 < d1) (hd2 : 0 < d2) (hd3 : 0 < d3)
+    (hd1 : 0 < d1)
     (hs : 0 < sigma) (h12 : d1 < d2)
     (hq12 : q12 ≠ 1) (hq13 : q13 ≠ 1)
-    (_hg0 : 0 < gain) (hg1 : gain < 1)
+    (hg1 : gain < 1)
     (hx : target < x) :
     ¬ (1 ≤ suppression d sigma)
     ∧ ¬ (d2 / d1 ≤ rootReadout d1 d2 sigma)
@@ -103,9 +89,7 @@ theorem falsification_kill_criteria
   · have := rootReadout_lt_sharp_ratio (sigma := sigma) hd1 hs h12
     grind
   · intro hne hex
-    have hcons := (three_gap_consistency hd1 hd2 hd3
-      hq12 hq13).mp hex
-    grind
+    exact hne ((three_gap_consistency hd1 hq12 hq13).mp hex).2
   · have hsign := (deviation_one_sign hx).1 hg1
     grind
   · intro hle hzero
@@ -113,11 +97,10 @@ theorem falsification_kill_criteria
       hc hk hd (by grind) hle
     grind
 
-/-- Main: capstone. Width suppresses pressure below
-sharp, the two-gap ratio softens below the sharp
-ratio, the root readout identifies the width, stable
-gains attain tolerance, and no spring balance sits
-at or beyond the rest gap. Candidate only. -/
+/-- Width lowers pressure and the root readout below their sharp comparisons.
+The recovered width reproduces the root readout. Stable gains attain the gap
+and width tolerances at a common step, and no positive gap at or beyond
+rest balances the spring. -/
 theorem capstone_casimir_interface_gap
     {c D k d d1 d2 sigma Dg g S h eps : Rat}
     (hc : 0 < c) (hk : 0 < k) (hd : 0 < d)
@@ -134,23 +117,15 @@ theorem capstone_casimir_interface_gap
         absR (gapIter Dg g d n - Dg) < eps
         ∧ absR (widthIter S h sigma n - S) < eps)
     ∧ (D ≤ d → netForce c D k d sigma < 0) := by
-  have hd2 : 0 < d2 := by grind
-  have hroot1 : 1 < rootReadout d1 d2 sigma :=
-    rootReadout_gt_one (sigma := sigma) hd1 (by grind) h12
-  have hrecpos : 0 ≤ recoveredSigma d1 d2
-      (rootReadout d1 d2 sigma) := by
-    rw [recoveredSigma_rootReadout hd1 (by grind)
-      (by grind)]
-    grind
   refine ⟨pressure_lt_sharp hk hd hs,
-    rootReadout_lt_sharp_ratio hd1 hs h12,
-    (two_gap_identification hd1 hd2 hroot1 hrecpos).1,
-    ?_,
-    fun hle => netForce_neg_of_ge_rest hc hk hd
-      (by grind) hle⟩
-  obtain ⟨n, hn1, hn2, -⟩ := tolerance_attainment
-    (D := Dg) (g := g) (d := d) (S := S) (h := h)
-    (sigma := sigma) (eps := eps) hg0 hg2 hh0 hh2 heps
-  exact ⟨n, hn1, hn2⟩
+    rootReadout_lt_sharp_ratio hd1 hs h12, ?_, ?_,
+    fun hle => netForce_neg_of_ge_rest hc hk hd hs.le hle⟩
+  · rw [recoveredSigma_rootReadout hd1 hs.le h12.ne]
+  · obtain ⟨n, hn1, hn2, -⟩ := tolerance_attainment
+      (D := Dg) (g := g) (d := d) (S := S) (h := h)
+      (sigma := sigma) (eps := eps) hg0 hg2 hh0 hh2 heps
+    exact ⟨n, hn1, hn2⟩
 
 end
+
+end LeanPool.CasimirInterfaceGap
