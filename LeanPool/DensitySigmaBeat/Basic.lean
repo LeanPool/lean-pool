@@ -154,7 +154,9 @@ rational quadratic algebra. -/
 /-- A quadrature phasor: in-phase density contrast `re` and
 quadrature component `im`, exact rationals. -/
 structure Phasor where
+  /-- In-phase density contrast. -/
   re : Rat
+  /-- Quadrature component of the contrast. -/
   im : Rat
 
 /-- Two phasors with equal components are equal. -/
@@ -679,14 +681,19 @@ names exactly the model it is about. -/
 and the duration `dt` of one evolution step. The widths are
 declared inputs, not derived constants. -/
 structure BeatParams where
+  /-- Prescribed width of sector A. -/
   sigmaA : Rat
+  /-- Prescribed width of sector B. -/
   sigmaB : Rat
+  /-- Prescribed duration of one step. -/
   dt : Rat
 
 /-- A state: the density-contrast phasor of sector `A` and of
 sector `B`. -/
 structure BeatState where
+  /-- Density-contrast phasor of sector A. -/
   a : Phasor
+  /-- Density-contrast phasor of sector B. -/
   b : Phasor
 
 /-- Two states with equal sector phasors are equal. -/
