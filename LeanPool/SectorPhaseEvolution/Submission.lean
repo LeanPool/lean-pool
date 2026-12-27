@@ -11,6 +11,7 @@ public import LeanPool.SectorPhaseEvolution.Basic
 public import LeanPool.SectorPhaseEvolution.Evolution
 public import LeanPool.SectorPhaseEvolution.PreparedBridge
 public import LeanPool.SectorPhaseEvolution.Falsification
+public import LeanPool.SectorPhaseEvolution.PairExchange
 public import LeanPool.SectorPhaseEvolution.Stability
 meta import LeanPoolLinters.Challenge
 
@@ -166,3 +167,17 @@ public theorem problem_variance_evolve_le_of_band : ∀ {p : SectorParams}, 0 < 
     ∀ (s : SectorState) (t : Nat),
     variance p (evolve p s t) ≤ variance p s :=
   variance_evolve_le_of_band
+
+public theorem problem_variance_pairExchangeStep :
+    ∀ {p : SectorParams}, 2 ≤ p.sectors → ∀ (exchange : Rat) (s : SectorState),
+      variance p (pairExchangeStep p exchange s) =
+        (factor p - 2 * exchange) ^ 2 * pairContrastEnergy s +
+          factor p ^ 2 * remainingVariance p s :=
+  variance_pairExchangeStep
+
+public theorem problem_pairExchange_variance_band_iff :
+    ∀ {p : SectorParams}, 3 ≤ p.sectors → ∀ exchange : Rat,
+      ((∀ s : SectorState, variance p (pairExchangeStep p exchange s) ≤ variance p s) ↔
+        (0 ≤ p.coupling ∧ p.coupling ≤ 2) ∧
+          (0 ≤ p.coupling + 2 * exchange ∧ p.coupling + 2 * exchange ≤ 2)) :=
+  pairExchange_variance_band_iff

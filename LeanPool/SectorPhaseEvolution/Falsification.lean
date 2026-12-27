@@ -67,7 +67,7 @@ theorem variance_halving_threshold_iff {p : SectorParams}
   · intro hsq s
     rw [variance_step hn0 s]
     have hnn := variance_nonneg p s
-    have hprod := mul_le_mul_of_nonneg_left hsq hnn
+    have hprod := Rat.mul_le_mul_of_nonneg_left hsq hnn
     grind
 
 theorem deviation_threshold_iff {p : SectorParams}
@@ -197,9 +197,7 @@ theorem capstone_sector_phase_evolution {p : SectorParams}
     (prepared_state_stable hn hband).1 t⟩
   · rw [mean_evolve_preserved hn s t, hmean]
   · intro i
-    have hx := (explicit_sector_evolution hn s t i).1
-    rw [hmean] at hx
-    exact hx
+    rw [(explicit_sector_evolution hn s t i).1, hmean]
   · intro hκ i
     exact (phase_sign_and_overshoot hn hmean).1
       ⟨hband.1, hκ⟩ t i

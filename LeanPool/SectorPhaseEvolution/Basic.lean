@@ -6,6 +6,9 @@ Authors: Joe Bolle, Kai
 
 module
 
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+
 /-!
 # Sector phase evolution: the specified model
 
@@ -130,11 +133,8 @@ deposit `g` at each step. -/
   | 0 => s
   | t + 1 => drivenStep p g (evolveDriven p g s t)
 
-/-- Rational power by recursion, so power identities are
-inductions and no library power is needed. -/
-@[expose] def powR (a : Rat) : Nat → Rat
-  | 0 => 1
-  | t + 1 => a * powR a t
+/-- Rational natural power used by the sector-iteration formulas. -/
+@[expose] def powR (a : Rat) (t : Nat) : Rat := a ^ t
 
 /-- Absolute value on `Rat`, defined directly so no
 library absolute value is needed. -/
@@ -205,16 +205,6 @@ theorem sq_eq_zero_iff {a : Rat} : a * a = 0 ↔ a = 0 := by
     · have := sq_pos_of_ne ha
       grind
   · intro h; rw [h]; grind
-
-theorem mul_eq_zero_iff {a b : Rat} : a * b = 0 ↔ a = 0 ∨ b = 0 := by
-  constructor
-  · intro h
-    by_cases ha : a = 0
-    · exact Or.inl ha
-    · refine Or.inr ?_
-      grind
-  · intro h
-    rcases h with rfl | rfl <;> grind
 
 theorem sq_le_one_iff {a : Rat} : a * a ≤ 1 ↔ -1 ≤ a ∧ a ≤ 1 := by
   constructor
@@ -311,7 +301,6 @@ theorem absRat_neg (a : Rat) : absRat (-a) = absRat a := by
 theorem le_absRat (a : Rat) : a ≤ absRat a := by
   by_cases h : 0 ≤ a
   · rw [absRat_of_nonneg h]
-    exact Rat.le_refl
   · rw [absRat_of_neg (show a < 0 by grind)]; grind
 
 theorem neg_le_absRat (a : Rat) : -a ≤ absRat a := by
@@ -352,7 +341,7 @@ theorem absRat_sq (a : Rat) : absRat a * absRat a = a * a := by
   · rw [absRat_of_nonneg h]
   · rw [absRat_of_neg (show a < 0 by grind)]; grind
 
-theorem absRat_le_iff {a b : Rat} (_hb : 0 ≤ b) :
+theorem absRat_le_iff {a b : Rat} :
     absRat a ≤ b ↔ -b ≤ a ∧ a ≤ b := by
   constructor
   · intro h
@@ -364,26 +353,14 @@ theorem absRat_le_iff {a b : Rat} (_hb : 0 ≤ b) :
     · rw [absRat_of_nonneg ha]; exact h.2
     · rw [absRat_of_neg (show a < 0 by grind)]; grind
 
-theorem mul_le_mul_of_nonneg_left {a b c : Rat}
-    (h : a ≤ b) (hc : 0 ≤ c) : c * a ≤ c * b := by
-  by_cases hc0 : c = 0
-  · rw [hc0]; grind
-  · have hcpos : 0 < c := by grind
-    exact Rat.mul_le_mul_of_nonneg_left h (Rat.le_of_lt hcpos)
-
-theorem mul_lt_mul_of_pos_left {a b c : Rat}
-    (h : a < b) (hc : 0 < c) : c * a < c * b :=
-  Rat.mul_lt_mul_of_pos_left h hc
-
 /-! ## Powers of the deviation factor -/
 
-theorem powR_zero (a : Rat) : powR a 0 = 1 := rfl
+theorem powR_zero (a : Rat) : powR a 0 = 1 := Rat.pow_zero a
 
 theorem powR_succ (a : Rat) (t : Nat) :
-    powR a (t + 1) = a * powR a t := rfl
+    powR a (t + 1) = a * powR a t := (Rat.pow_succ a t).trans (Rat.mul_comm _ _)
 
-theorem powR_one (a : Rat) : powR a 1 = a := by
-  rw [powR_succ, powR_zero]; grind
+theorem powR_one (a : Rat) : powR a 1 = a := Rat.pow_one a
 
 theorem powR_add (a : Rat) (m n : Nat) :
     powR a (m + n) = powR a m * powR a n := by
@@ -424,7 +401,7 @@ theorem powR_eq_zero_iff {a : Rat} {t : Nat} :
     · intro h; grind
     · intro h; exact absurd rfl h.2
   | succ t ih =>
-    rw [powR_succ, mul_eq_zero_iff]
+    rw [powR_succ, Rat.mul_eq_zero]
     constructor
     · intro h
       rcases h with h | h
@@ -449,11 +426,11 @@ theorem powR_absRat (a : Rat) (t : Nat) :
 theorem powR_le_one {a : Rat} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
     (t : Nat) : powR a t ≤ 1 := by
   induction t with
-  | zero => rw [powR_zero]; exact Rat.le_refl
+  | zero => rw [powR_zero]
   | succ t ih =>
     rw [powR_succ]
     have h1 : a * powR a t ≤ a * 1 :=
-      mul_le_mul_of_nonneg_left ih ha0
+      Rat.mul_le_mul_of_nonneg_left ih ha0
     grind
 
 theorem powR_sq_le_one {a : Rat} (h : a * a ≤ 1) (t : Nat) :
@@ -472,7 +449,7 @@ theorem powR_sq_lt_one {a : Rat} (h : a * a < 1) {t : Nat}
   by_cases hk : powR (a * a) k = 0
   · rw [hk]; grind
   · have hpos : 0 < powR (a * a) k := by grind
-    have h2 := mul_lt_mul_of_pos_left h hpos
+    have h2 := Rat.mul_lt_mul_of_pos_left h hpos
     grind
 
 /-! ## Finite segment sums -/
@@ -483,27 +460,27 @@ theorem sumTo_succ (f : Nat → Rat) (n : Nat) :
 theorem sumTo_add (f g : Nat → Rat) (n : Nat) :
     sumTo (fun i => f i + g i) n = sumTo f n + sumTo g n := by
   induction n with
-  | zero => simp [sumTo] <;> grind
+  | zero => simp [sumTo]
   | succ n ih =>
     rw [sumTo_succ, sumTo_succ, sumTo_succ, ih]; grind
 
 theorem sumTo_sub (f g : Nat → Rat) (n : Nat) :
     sumTo (fun i => f i - g i) n = sumTo f n - sumTo g n := by
   induction n with
-  | zero => simp [sumTo] <;> grind
+  | zero => simp [sumTo]
   | succ n ih =>
     rw [sumTo_succ, sumTo_succ, sumTo_succ, ih]; grind
 
 theorem sumTo_mul_left (c : Rat) (f : Nat → Rat) (n : Nat) :
     sumTo (fun i => c * f i) n = c * sumTo f n := by
   induction n with
-  | zero => simp [sumTo] <;> grind
+  | zero => simp [sumTo]
   | succ n ih => rw [sumTo_succ, sumTo_succ, ih]; grind
 
 theorem sumTo_const (c : Rat) (n : Nat) :
     sumTo (fun _ => c) n = (n : Rat) * c := by
   induction n with
-  | zero => simp [sumTo] <;> grind
+  | zero => simp [sumTo]
   | succ n ih =>
     rw [sumTo_succ, ih]
     have hcast : ((n + 1 : Nat) : Rat) = (n : Rat) + 1 := by
@@ -522,7 +499,7 @@ theorem sumTo_congr {f g : Nat → Rat} {n : Nat}
 theorem sumTo_nonneg {f : Nat → Rat} {n : Nat}
     (h : ∀ i : Nat, i < n → 0 ≤ f i) : 0 ≤ sumTo f n := by
   induction n with
-  | zero => simp [sumTo] <;> grind
+  | zero => simp [sumTo]
   | succ n ih =>
     rw [sumTo_succ]
     have h1 := ih (fun i hi => h i (by omega))
@@ -562,7 +539,7 @@ theorem sumTo_le {f g : Nat → Rat} {n : Nat}
     (h : ∀ i : Nat, i < n → f i ≤ g i) :
     sumTo f n ≤ sumTo g n := by
   induction n with
-  | zero => simp [sumTo] <;> grind
+  | zero => simp [sumTo]
   | succ n ih =>
     rw [sumTo_succ, sumTo_succ]
     have h1 := ih (fun i hi => h i (by omega))
@@ -624,7 +601,7 @@ theorem deviation_uniform {p : SectorParams}
     deviation p (uniformState a) i = 0 := by
   unfold deviation
   rw [mean_uniform hn a]
-  show a - a = 0
+  change a - a = 0
   grind
 
 theorem variance_nonneg (p : SectorParams) (s : SectorState) :
@@ -676,7 +653,7 @@ theorem uniformOn_uniform {p : SectorParams}
     (hn : 0 < p.sectors) (a : Rat) :
     UniformOn p (uniformState a) := by
   intro i _
-  show a = mean p (uniformState a)
+  change a = mean p (uniformState a)
   rw [mean_uniform hn a]
 
 theorem preparedOn_prepared (p : SectorParams) :
@@ -723,37 +700,68 @@ theorem splitState_one (c d : Rat) :
 theorem splitState_other {c d : Rat} {i : Nat}
     (h0 : i ≠ 0) (h1 : i ≠ 1) :
     (splitState c d).x i = c := by
-  show (if i = 0 then c + d else if i = 1 then c - d else c) = c
+  change (if i = 0 then c + d else if i = 1 then c - d else c) = c
   rw [ite_eq_right h0, ite_eq_right h1]
 
-theorem total_split_two {p : SectorParams}
-    (hn : p.sectors = 2) (c d : Rat) :
-    total p (splitState c d) = 2 * c := by
+private theorem sumTo_split (c d : Rat) (n : Nat) :
+    sumTo (splitState c d).x (n + 2) = ((n + 2 : Nat) : Rat) * c := by
+  induction n with
+  | zero =>
+      rw [sumTo_succ, sumTo_succ, splitState_zero, splitState_one]
+      change (0 : Rat) + (c + d) + (c - d) = 2 * c
+      ring
+  | succ n ih =>
+      have hstep : n + 1 + 2 = n + 2 + 1 := by omega
+      simp only [hstep]
+      rw [sumTo_succ, ih, splitState_other (by omega) (by omega)]
+      push_cast
+      ring
+
+private theorem total_split_of_two_le {p : SectorParams} (hn : 2 ≤ p.sectors) (c d : Rat) :
+    total p (splitState c d) = (p.sectors : Rat) * c := by
   unfold total
-  rw [hn]
-  show sumTo (splitState c d).x 2 = 2 * c
-  rw [sumTo_succ, sumTo_succ]
-  simp [sumTo, splitState_zero, splitState_one]
-  grind
+  conv =>
+    lhs
+    rw [show p.sectors = (p.sectors - 2) + 2 by omega, sumTo_split]
+  rw [Nat.sub_add_cancel hn]
 
-theorem mean_split_two {p : SectorParams}
-    (hn : p.sectors = 2) (c d : Rat) :
+/-- Extra sectors at the centre preserve the mean of the split witness. -/
+theorem mean_split_of_two_le {p : SectorParams} (hn : 2 ≤ p.sectors) (c d : Rat) :
     mean p (splitState c d) = c := by
-  unfold mean
-  rw [total_split_two hn c d, hn]
-  grind
+  rw [mean, total_split_of_two_le hn]
+  exact (div_eq_iff (sectors_cast_ne_zero (by omega))).mpr (mul_comm _ _)
 
-theorem variance_split_two {p : SectorParams}
-    (hn : p.sectors = 2) (c d : Rat) :
+private theorem sumTo_split_squares (c d : Rat) (n : Nat) :
+    sumTo (fun i => ((splitState c d).x i - c) ^ 2) (n + 2) = 2 * d ^ 2 := by
+  induction n with
+  | zero =>
+      rw [sumTo_succ, sumTo_succ, splitState_zero, splitState_one]
+      change (0 : Rat) + (c + d - c) ^ 2 + (c - d - c) ^ 2 = 2 * d ^ 2
+      ring
+  | succ n ih =>
+      have hstep : n + 1 + 2 = n + 2 + 1 := by omega
+      simp only [hstep]
+      rw [sumTo_succ, ih, splitState_other (by omega) (by omega)]
+      ring
+
+/-- The split witness has the same squared-deviation sum at every count at least two. -/
+theorem variance_split_of_two_le {p : SectorParams} (hn : 2 ≤ p.sectors) (c d : Rat) :
     variance p (splitState c d) = 2 * (d * d) := by
   unfold variance deviation
-  rw [mean_split_two hn c d, hn]
-  show sumTo (fun i =>
-    ((splitState c d).x i - c) * ((splitState c d).x i - c)) 2
-    = 2 * (d * d)
-  rw [sumTo_succ, sumTo_succ]
-  simp [sumTo, splitState_zero, splitState_one]
-  grind
+  rw [mean_split_of_two_le hn c d, show p.sectors = p.sectors - 2 + 2 by omega]
+  simpa only [pow_two] using sumTo_split_squares c d (p.sectors - 2)
+
+theorem total_split_two {p : SectorParams} (hn : p.sectors = 2) (c d : Rat) :
+    total p (splitState c d) = 2 * c := by
+  simpa [hn] using total_split_of_two_le (by omega : 2 ≤ p.sectors) c d
+
+theorem mean_split_two {p : SectorParams} (hn : p.sectors = 2) (c d : Rat) :
+    mean p (splitState c d) = c :=
+  mean_split_of_two_le (by omega) c d
+
+theorem variance_split_two {p : SectorParams} (hn : p.sectors = 2) (c d : Rat) :
+    variance p (splitState c d) = 2 * (d * d) :=
+  variance_split_of_two_le (by omega) c d
 
 theorem not_uniformOn_split_two {p : SectorParams}
     (hn : p.sectors = 2) {c d : Rat} (hd : d ≠ 0) :

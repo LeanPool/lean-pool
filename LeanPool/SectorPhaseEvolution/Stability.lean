@@ -62,7 +62,7 @@ theorem variance_step_le_of_band {p : SectorParams}
   have hsq : factor p * factor p ≤ 1 :=
     factor_sq_le_one_iff.mpr hband
   have hnn := variance_nonneg p s
-  have hprod := mul_le_mul_of_nonneg_left hsq hnn
+  have hprod := Rat.mul_le_mul_of_nonneg_left hsq hnn
   grind
 
 theorem variance_evolve_le_of_band {p : SectorParams}
@@ -74,7 +74,7 @@ theorem variance_evolve_le_of_band {p : SectorParams}
   have hsq : powR (factor p) t * powR (factor p) t ≤ 1 :=
     powR_sq_le_one (factor_sq_le_one_iff.mpr hband) t
   have hnn := variance_nonneg p s
-  have hprod := mul_le_mul_of_nonneg_left hsq hnn
+  have hprod := Rat.mul_le_mul_of_nonneg_left hsq hnn
   grind
 
 theorem variance_evolve_succ_le_of_band {p : SectorParams}
@@ -97,12 +97,12 @@ theorem absRat_deviation_evolve_le_of_band
     have hsq : factor p * factor p ≤ 1 :=
       factor_sq_le_one_iff.mpr hband
     have hb := sq_le_one_iff.mp hsq
-    rw [absRat_le_iff (by grind : (0 : Rat) ≤ 1)]
+    rw [absRat_le_iff]
     constructor <;> grind
   have hpow : powR (absRat (factor p)) t ≤ 1 :=
     powR_le_one (absRat_nonneg _) habs t
   have hnn := absRat_nonneg (deviation p s i)
-  have hprod := mul_le_mul_of_nonneg_left hpow hnn
+  have hprod := Rat.mul_le_mul_of_nonneg_left hpow hnn
   grind
 
 /-- Main result: prepared stability. Inside the coupling
@@ -209,7 +209,7 @@ theorem variance_grows_outside_band {p : SectorParams}
   have hpos : (0 : Rat) < 2 * (d * d) := by
     have := sq_pos_of_ne hd
     grind
-  have hprod := mul_lt_mul_of_pos_left hsq hpos
+  have hprod := Rat.mul_lt_mul_of_pos_left hsq hpos
   grind
 
 theorem variance_preserved_at_band_edges
@@ -249,12 +249,12 @@ theorem strict_contraction_interior {p : SectorParams}
     factor_sq_lt_one_iff.mpr hint
   constructor
   · rw [variance_step hn s]
-    have hprod := mul_lt_mul_of_pos_left hsq hvpos
+    have hprod := Rat.mul_lt_mul_of_pos_left hsq hvpos
     grind
   · rw [variance_evolve hn s t]
     have hpow : powR (factor p) t * powR (factor p) t < 1 :=
       powR_sq_lt_one hsq ht
-    have hprod := mul_lt_mul_of_pos_left hpow hvpos
+    have hprod := Rat.mul_lt_mul_of_pos_left hpow hvpos
     grind
 
 theorem variance_evolve_lt_of_interior_succ
@@ -313,8 +313,6 @@ theorem phase_sign_and_overshoot {p : SectorParams}
       unfold factor; grind
     have hsign := deviation_sign_evolve_of_factor_nonneg
       hn hfactor s t i
-    have hx := (explicit_sector_evolution hn s t i).1
-    rw [hmean] at hx
     constructor
     · intro hi
       have hdev : 0 ≤ deviation p s i := by

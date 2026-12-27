@@ -74,16 +74,12 @@ theorem deviation_step {p : SectorParams}
     step_eq_mean_add_factor, deviation_apply]
   grind
 
-theorem variance_step {p : SectorParams}
-    (hn : 0 < p.sectors) (s : SectorState) :
-    variance p (step p s)
-      = (factor p * factor p) * variance p s := by
+private theorem variance_of_deviation_scaling {p : SectorParams} {s target : SectorState}
+    {scale : Rat} (h : ∀ i : Nat, deviation p target i = scale * deviation p s i) :
+    variance p target = (scale * scale) * variance p s := by
   unfold variance
-  rw [sumTo_congr (g := fun i =>
-    (factor p * factor p)
-      * (deviation p s i * deviation p s i))
-    (fun i _ => by rw [deviation_step hn s i]; grind)]
-  rw [sumTo_mul_left]
+  rw [sumTo_congr (g := fun i => (scale * scale) * (deviation p s i * deviation p s i))
+    (fun i _ => by rw [h]; grind), sumTo_mul_left]
 
 theorem step_uniform {p : SectorParams} (hn : 0 < p.sectors)
     (a : Rat) (i : Nat) :
@@ -253,13 +249,13 @@ theorem variance_evolve {p : SectorParams}
     (hn : 0 < p.sectors) (s : SectorState) (t : Nat) :
     variance p (evolve p s t)
       = (powR (factor p) t * powR (factor p) t)
-        * variance p s := by
-  unfold variance
-  rw [sumTo_congr (g := fun i =>
-    (powR (factor p) t * powR (factor p) t)
-      * (deviation p s i * deviation p s i))
-    (fun i _ => by rw [deviation_evolve hn s t i]; grind)]
-  rw [sumTo_mul_left]
+        * variance p s :=
+  variance_of_deviation_scaling (deviation_evolve hn s t)
+
+theorem variance_step {p : SectorParams}
+    (hn : 0 < p.sectors) (s : SectorState) :
+    variance p (step p s) = (factor p * factor p) * variance p s := by
+  simpa only [evolve_one, powR_one] using variance_evolve hn s 1
 
 /-- Main result: exact variance evolution. The sector
 variance after `t` steps is the initial variance
@@ -366,14 +362,8 @@ theorem variance_evolveDriven {p : SectorParams}
     (t : Nat) :
     variance p (evolveDriven p g s t)
       = (powR (factor p) t * powR (factor p) t)
-        * variance p s := by
-  unfold variance
-  rw [sumTo_congr (g := fun i =>
-    (powR (factor p) t * powR (factor p) t)
-      * (deviation p s i * deviation p s i))
-    (fun i _ => by
-      rw [deviation_evolveDriven hn g s t i]; grind)]
-  rw [sumTo_mul_left]
+        * variance p s :=
+  variance_of_deviation_scaling (deviation_evolveDriven hn g s t)
 
 theorem evolveDriven_zero_drive {p : SectorParams}
     (hn : 0 < p.sectors) (s : SectorState) (t : Nat)

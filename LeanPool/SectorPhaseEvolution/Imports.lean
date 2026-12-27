@@ -11,6 +11,7 @@ public import LeanPool.SectorPhaseEvolution.Attainment
 public import LeanPool.SectorPhaseEvolution.Basic
 public import LeanPool.SectorPhaseEvolution.Evolution
 public import LeanPool.SectorPhaseEvolution.Falsification
+public import LeanPool.SectorPhaseEvolution.PairExchange
 public import LeanPool.SectorPhaseEvolution.PreparedBridge
 public import LeanPool.SectorPhaseEvolution.Stability
 public import LeanPool.SectorPhaseEvolution.Submission

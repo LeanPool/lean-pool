@@ -11,6 +11,7 @@ public import LeanPool.SectorPhaseEvolution.Basic
 public import LeanPool.SectorPhaseEvolution.Evolution
 public import LeanPool.SectorPhaseEvolution.PreparedBridge
 public import LeanPool.SectorPhaseEvolution.Falsification
+public import LeanPool.SectorPhaseEvolution.PairExchange
 public import LeanPool.SectorPhaseEvolution.Stability
 
 /-!
@@ -39,7 +40,9 @@ Main declarations: `LeanPool.SectorPhaseEvolution.mean_evolve_preserved`,
   `LeanPool.SectorPhaseEvolution.critical_mean_variance_band_iff`,
   `LeanPool.SectorPhaseEvolution.variance_band_all_counts`,
   `LeanPool.SectorPhaseEvolution.driven_prepared_iff`,
-  `LeanPool.SectorPhaseEvolution.variance_evolve_le_of_band`
+  `LeanPool.SectorPhaseEvolution.variance_evolve_le_of_band`,
+  `LeanPool.SectorPhaseEvolution.variance_pairExchangeStep`,
+  `LeanPool.SectorPhaseEvolution.pairExchange_variance_band_iff`
 Tags: mathematical-physics, discrete-dynamics, attainment, stability
 MSC: 70F99, 37N99
 -/
@@ -49,5 +52,7 @@ MSC: 70F99, 37N99
 
 The two-sector case uses the shared PreparedStability relaxation.
 The finite-family results give the sharp variance band, including
-its necessity at critical mean and the degenerate counts.
+its necessity at critical mean and the degenerate counts. The separate
+local exchange yields an independent contrast mode and a sharp joint
+stability region for the two coupling parameters.
 -/

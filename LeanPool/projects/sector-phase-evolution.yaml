@@ -10,11 +10,16 @@ summary: >-
   when the coupling lies in [0, 2]. Necessity already holds among states of
   critical mean, using two split coordinates and all other coordinates at the
   centre. With at most one sector the squared-deviation sum vanishes for every
-  state. A uniform constant drive can attain the critical mean at any coupling
-  in a prescribed positive number of steps. Unit coupling also uniformly
-  prepares the driven state. The sign and overshoot results assume critical
-  initial mean, with the overshoot and amplification clauses starting above
-  critical and applying for one step.
+  state. For a positive sector count, a uniform constant drive can attain the critical
+  mean at any coupling in a prescribed positive number of steps. Unit coupling
+  also uniformly prepares the driven state. The sign and overshoot results
+  assume critical initial mean, with the overshoot and amplification clauses
+  starting above critical and applying for one step. With a separate symmetric
+  exchange between sectors zero and one,
+  the pair contrast and remaining deviations have distinct multipliers. For at
+  least three sectors, the squared-deviation sum is nonincreasing for all states
+  exactly when both the global coupling and the global coupling plus twice the
+  local exchange lie in [0, 2].
 
 branch: mathematical physics
 
@@ -43,7 +48,7 @@ provenance_evidence: >-
   Joe Bolle directed the research, selected the model, and is responsible
   for the submission. Kai produced the original Lean formalization and
   Muse (ChatGPT/Codex) prepared the contributor's shared-update bridge.
-  Codex also proved the full finite-family variance classification. The original statement credits
+  Codex also proved the finite-family variance and local-exchange classifications. The original statement credits
   Joe Bolle and Kai and identifies the Lean proof work as AI.
 
 main_declarations:
@@ -68,6 +73,8 @@ main_declarations:
   - LeanPool.SectorPhaseEvolution.variance_band_all_counts
   - LeanPool.SectorPhaseEvolution.driven_prepared_iff
   - LeanPool.SectorPhaseEvolution.variance_evolve_le_of_band
+  - LeanPool.SectorPhaseEvolution.variance_pairExchangeStep
+  - LeanPool.SectorPhaseEvolution.pairExchange_variance_band_iff
 
 main_results:
 
@@ -89,7 +96,7 @@ main_results:
 
   - declaration: LeanPool.SectorPhaseEvolution.prepared_attainment_iff
     informal: >-
-      Prepared attainment characterised exactly: the evolved state is the prepared critical state iff the initial mean is the critical density and either the factor power vanishes or the initial state was uniform.
+      For a positive sector count, the evolved state is prepared exactly when the initial mean is critical and either the deviation factor raised to the step count vanishes or the initial state was uniform.
 
   - declaration: LeanPool.SectorPhaseEvolution.one_step_attainment_characterised
     informal: >-
@@ -97,7 +104,7 @@ main_results:
 
   - declaration: LeanPool.SectorPhaseEvolution.driven_prepared_attainment
     informal: >-
-      Driven attainment by explicit construction: the constant uniform deposit g = (critical - mean)/t drives the mean exactly to critical in any prescribed positive number of steps, variance evolves by the exact factor square, and at unit coupling the driven state is exactly prepared.
+      For a positive sector count and positive step count t, the constant uniform deposit g = (critical - mean)/t drives the mean to critical. Variance is scaled by the square of the deviation factor raised to t, and at unit coupling the driven state is prepared.
 
   - declaration: LeanPool.SectorPhaseEvolution.attainment_nonunique
     informal: >-
@@ -125,7 +132,7 @@ main_results:
 
   - declaration: LeanPool.SectorPhaseEvolution.falsification_no_go
     informal: >-
-      Falsification no-go bundle: wrong-mean prepared attainment, variance increase in the band, critical-density crossing at coupling in [0,1], finite-time uniform attainment from split at coupling other than 1, and split variance non-growth outside the band are all impossible under the stated hypotheses.
+      With a positive sector count, a wrong initial mean rules out preparation and coupling in [0, 2] rules out variance increase. At critical initial mean and coupling in [0, 1], an initially at-or-above-critical sector stays at or above critical. Coupling other than 1 cannot make a nonuniform initial state uniform in finitely many steps. With two sectors and nonzero split amplitude, coupling outside [0, 2] gives strict one-step variance growth.
 
   - declaration: LeanPool.SectorPhaseEvolution.capstone_sector_phase_evolution
     informal: >-
@@ -153,13 +160,27 @@ main_results:
 
   - declaration: LeanPool.SectorPhaseEvolution.driven_prepared_iff
     informal: >-
-      Attaining the prepared state under a constant drive is equivalent to attaining the
-      critical mean with a vanishing deviation factor or uniform initial state.
+      For a positive sector count, preparation under a constant drive holds precisely when
+      the driven mean is critical and either the deviation factor raised to the step count
+      vanishes or the initial state is uniform.
 
   - declaration: LeanPool.SectorPhaseEvolution.variance_evolve_le_of_band
     informal: >-
       For a positive sector count in the coupling band, variance is at most its initial
       value after any number of steps.
+
+  - declaration: LeanPool.SectorPhaseEvolution.variance_pairExchangeStep
+    informal: >-
+      With at least two sectors, the first-pair contrast energy scales by the square
+      of one minus the sum of the global coupling and twice the local exchange. The remaining
+      variance scales by the square of one minus the global coupling.
+
+  - declaration: LeanPool.SectorPhaseEvolution.pairExchange_variance_band_iff
+    informal: >-
+      At least three sectors support both the local contrast and a distinct
+      mean-relaxation mode. One-step variance nonincrease for every initial state
+      is equivalent to both the global coupling and the global coupling plus twice
+      the local exchange lying in [0, 2].
 
 tags:
   - mathematical-physics

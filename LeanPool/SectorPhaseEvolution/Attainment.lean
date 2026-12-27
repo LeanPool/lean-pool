@@ -32,6 +32,21 @@ namespace LeanPool.SectorPhaseEvolution
 
 public section
 
+private theorem uniform_iff_variance_scaling {p : SectorParams} {s target : SectorState}
+    {scale : Rat} (h : variance p target = (scale * scale) * variance p s) :
+    UniformOn p target ↔ scale = 0 ∨ UniformOn p s := by
+  rw [← variance_eq_zero_iff target, h, Rat.mul_eq_zero, sq_eq_zero_iff,
+    variance_eq_zero_iff s]
+
+private theorem prepared_iff_mean_and_uniform {p : SectorParams} (hn : 0 < p.sectors)
+    (s : SectorState) : PreparedOn p s ↔ mean p s = p.critical ∧ UniformOn p s := by
+  constructor
+  · intro h
+    have hmean := mean_eq_of_preparedOn hn h
+    exact ⟨hmean, fun i hi => (h i hi).trans hmean.symm⟩
+  · rintro ⟨hmean, huni⟩ i hi
+    exact (huni i hi).trans hmean
+
 /-- Main result: uniform attainment characterised
 exactly. The evolved state is uniform on the declared
 sectors if and only if the factor power is zero — unit
@@ -42,21 +57,8 @@ other coupling. -/
 theorem uniform_attainment_iff {p : SectorParams}
     (hn : 0 < p.sectors) (s : SectorState) (t : Nat) :
     UniformOn p (evolve p s t)
-      ↔ powR (factor p) t = 0 ∨ UniformOn p s := by
-  constructor
-  · intro h
-    have hv : variance p (evolve p s t) = 0 :=
-      (variance_eq_zero_iff _).mpr h
-    rw [variance_evolve hn s t] at hv
-    rcases mul_eq_zero_iff.mp hv with hpow | hvar
-    · exact Or.inl (sq_eq_zero_iff.mp hpow)
-    · exact Or.inr ((variance_eq_zero_iff s).mp hvar)
-  · intro h i hi
-    have hx := (explicit_sector_evolution hn s t i).1
-    rw [mean_evolve_preserved hn s t, hx]
-    rcases h with hpow | huni
-    · rw [hpow]; grind
-    · rw [deviation_eq_zero_of_uniformOn huni hi]; grind
+      ↔ powR (factor p) t = 0 ∨ UniformOn p s :=
+  uniform_iff_variance_scaling (variance_evolve hn s t)
 
 /-- Main result: prepared attainment characterised
 exactly. The evolved state is the prepared critical
@@ -70,22 +72,8 @@ theorem prepared_attainment_iff {p : SectorParams}
     PreparedOn p (evolve p s t)
       ↔ mean p s = p.critical
         ∧ (powR (factor p) t = 0 ∨ UniformOn p s) := by
-  constructor
-  · intro h
-    have hmean : mean p s = p.critical := by
-      have h1 := mean_eq_of_preparedOn hn h
-      rw [mean_evolve_preserved hn s t] at h1
-      exact h1
-    refine ⟨hmean, ?_⟩
-    rw [← uniform_attainment_iff hn s t]
-    intro i hi
-    rw [h i hi, mean_evolve_preserved hn s t, hmean]
-  · intro h i hi
-    have hx := (explicit_sector_evolution hn s t i).1
-    rw [hx, h.1]
-    rcases h.2 with hpow | huni
-    · rw [hpow]; grind
-    · rw [deviation_eq_zero_of_uniformOn huni hi]; grind
+  rw [prepared_iff_mean_and_uniform hn, mean_evolve_preserved hn,
+    uniform_attainment_iff hn]
 
 theorem prepared_attainment_of_coupling_one
     {p : SectorParams} (hn : 0 < p.sectors)
@@ -121,13 +109,7 @@ theorem no_uniform_attainment_of_split
     ¬ UniformOn p (evolve p s t) := by
   intro h
   rcases (uniform_attainment_iff hn s t).mp h with hpow | huni
-  · have hfactor : factor p = 0 := by
-      by_cases ht : t = 0
-      · subst ht
-        rw [powR_zero] at hpow
-        grind
-      · exact (powR_eq_zero_iff.mp hpow).1
-    exact hκ (factor_eq_zero_iff.mp hfactor)
+  · exact hκ (factor_eq_zero_iff.mp (powR_eq_zero_iff.mp hpow).1)
   · exact hsplit huni
 
 /-- Main result: one-step attainment characterised.
@@ -234,30 +216,8 @@ theorem driven_prepared_iff {p : SectorParams}
     PreparedOn p (evolveDriven p g s t)
       ↔ mean p s + (t : Rat) * g = p.critical
         ∧ (powR (factor p) t = 0 ∨ UniformOn p s) := by
-  constructor
-  · intro h
-    have hmean : mean p s + (t : Rat) * g = p.critical := by
-      have h1 := mean_eq_of_preparedOn hn h
-      rw [mean_evolveDriven hn] at h1
-      exact h1
-    refine ⟨hmean, ?_⟩
-    by_cases hpow : powR (factor p) t = 0
-    · exact Or.inl hpow
-    · refine Or.inr ?_
-      rw [← variance_eq_zero_iff]
-      have hv : variance p (evolveDriven p g s t) = 0 := by
-        rw [variance_eq_zero_iff]
-        intro i hi
-        rw [h i hi, mean_evolveDriven hn, hmean]
-      rw [variance_evolveDriven hn] at hv
-      rcases mul_eq_zero_iff.mp hv with hsq | hvar
-      · exact absurd (sq_eq_zero_iff.mp hsq) hpow
-      · exact hvar
-  · intro h i hi
-    rw [explicit_driven_evolution hn, h.1]
-    rcases h.2 with hpow | huni
-    · rw [hpow]; grind
-    · rw [deviation_eq_zero_of_uniformOn huni hi]; grind
+  rw [prepared_iff_mean_and_uniform hn, mean_evolveDriven hn,
+    uniform_iff_variance_scaling (variance_evolveDriven hn g s t)]
 
 /-- Main result: attainment is not unique. At unit
 coupling with two sectors, the prepared state itself
