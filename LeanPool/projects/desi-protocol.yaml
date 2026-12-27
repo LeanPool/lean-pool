@@ -1,0 +1,143 @@
+slug: desi-protocol
+
+title: "DESI fit protocol: unrounded period pinning, split rules, penalty selection, blinded epoch holdout, decide-or-abstain"
+
+summary: >-
+  Exact rational formalization of the pre-registered fit protocol
+  for a declared two-frequency DESI oscillation fit, distinct
+  from the DesiOscillation readout project (beat, chi-squared
+  drift, identifiability, falsification bands are not restated).
+  The protocol is three-valued: gates pass, fail, or are unknown;
+  acceptance iff every gate passes, rejection iff some gate
+  fails, abstention iff none fails and at least one is unknown.
+  A period reported at resolution h is pinned only to its report
+  interval of width exactly h, endpoints attained, and certifies
+  every consistent truth within eps iff h/2 is at most eps; the
+  declared one-decimal periods 27.8 and 12.6 Gyr therefore
+  cannot certify a hundredth-of-a-Gyr pin, and unrounded periods
+  must be published and pinned before unblinding. Split rules:
+  disjointness, pre-registration, holdout-only verdicts; best
+  split chosen after seeing scores reports at most the
+  pre-registered score, strict improvement possible; eight
+  declared points and six parameters leave no internal split
+  that both fits and tests. Penalty selection: for any positive
+  gain some nonnegative penalty wins and some loses, so a
+  penalty chosen after seeing the gain is vacuous; over a
+  registered penalty interval the abstention zone in gain units
+  has width exactly interval width times extra parameters.
+  Blinded epoch holdout: equal blinded summaries give equal
+  verdicts, the cutoff epoch split is a disjoint covering
+  partition with counts adding, margin decisions are stable
+  under drift the margin covers, refitting six parameters on at
+  most six holdout points leaves zero degrees of freedom, and
+  peeking reports at most the first peek score. Decision table:
+  of 81 four-gate combinations exactly 1 accepts, 65 reject, 15
+  abstain. On the declared record the pinning gate is unknown
+  and the protocol abstains: a chosen fit awaiting a protocol,
+  not a prediction that has passed one. Declared fit values are
+  chosen-fit inputs, not derived from bubble dynamics or a C19
+  action (C19 context: Greg D. Partin, distinct); no DESI data
+  are entered. Candidate model only; no claim the oscillation
+  is real.
+
+branch: mathematical physics
+
+entry_module: LeanPool.DesiProtocol.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: DESI Prediction Note for the Superfluid Bubble Universe
+  authors:
+    - Joseph Bolle
+  url: https://doi.org/10.5281/zenodo.24614099
+  license: CC-BY-4.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Joe Bolle directed the research and selected the model. AI
+  assisted with the Lean formalization, audit, and LeanPool port.
+  Code is Apache-2.0; the Zenodo source notes are CC BY, a
+  distinct license for distinct material.
+
+main_declarations:
+  - LeanPool.DesiProtocol.decisionOf_accept_iff
+  - LeanPool.DesiProtocol.decisionOf_reject_iff
+  - LeanPool.DesiProtocol.decisionOf_abstain_iff
+  - LeanPool.DesiProtocol.marginDecision_zone_width
+  - LeanPool.DesiProtocol.report_certifies_iff
+  - LeanPool.DesiProtocol.declared_periods_not_pinned
+  - LeanPool.DesiProtocol.eight_point_split_fence
+  - LeanPool.DesiProtocol.best_split_selection_bias
+  - LeanPool.DesiProtocol.posthoc_penalty_vacuity
+  - LeanPool.DesiProtocol.penalty_interval_abstain_zone
+  - LeanPool.DesiProtocol.blinded_verdict_invariance
+  - LeanPool.DesiProtocol.epoch_partition_counts
+  - LeanPool.DesiProtocol.holdout_margin_stability
+  - LeanPool.DesiProtocol.protocol_decision_table
+  - LeanPool.DesiProtocol.protocol_capstone_fence
+  - LeanPool.DesiProtocol.protocol_no_single_fix_decides
+
+main_results:
+  - declaration: LeanPool.DesiProtocol.decisionOf_accept_iff
+    informal: >-
+      The protocol accepts iff every gate passes; one unknown gate blocks acceptance.
+  - declaration: LeanPool.DesiProtocol.decisionOf_reject_iff
+    informal: >-
+      The protocol rejects iff some gate fails; unknown gates alone never reject.
+  - declaration: LeanPool.DesiProtocol.decisionOf_abstain_iff
+    informal: >-
+      The protocol abstains iff no gate fails and at least one gate is unknown.
+  - declaration: LeanPool.DesiProtocol.marginDecision_zone_width
+    informal: >-
+      A margin decision abstains exactly on the open interval of width twice the margin around the threshold; endpoints are decided.
+  - declaration: LeanPool.DesiProtocol.report_certifies_iff
+    informal: >-
+      A report at resolution h certifies every consistent truth within eps iff h/2 is at most eps; finer certification from rounded digits is impossible.
+  - declaration: LeanPool.DesiProtocol.declared_periods_not_pinned
+    informal: >-
+      Declared one-decimal periods 27.8 and 12.6 Gyr admit truths a full tenth apart and cannot certify a hundredth-of-a-Gyr pin; unrounded periods must be published.
+  - declaration: LeanPool.DesiProtocol.eight_point_split_fence
+    informal: >-
+      Eight points, six parameters: training on at least seven holds out at most one; holding out at least two leaves at most six training points, zero residual degrees of freedom.
+  - declaration: LeanPool.DesiProtocol.best_split_selection_bias
+    informal: >-
+      Best split chosen after seeing scores reports at most the pre-registered split score, with strict improvement possible; post-hoc split choice is biased by construction.
+  - declaration: LeanPool.DesiProtocol.posthoc_penalty_vacuity
+    informal: >-
+      For any positive gain some nonnegative penalty makes the larger model win and some makes it lose; penalty selection after seeing the gain decides nothing.
+  - declaration: LeanPool.DesiProtocol.penalty_interval_abstain_zone
+    informal: >-
+      Over a registered penalty interval, gains decided by penalty choice form an abstention zone of width exactly interval width times extra parameters.
+  - declaration: LeanPool.DesiProtocol.blinded_verdict_invariance
+    informal: >-
+      Equal blinded summaries receive equal verdicts; every verdict difference must already live in the summary.
+  - declaration: LeanPool.DesiProtocol.epoch_partition_counts
+    informal: >-
+      Cutoff epoch split counts add: training epochs plus holdout epochs is the whole list, a disjoint covering partition.
+  - declaration: LeanPool.DesiProtocol.holdout_margin_stability
+    informal: >-
+      Holdout margin decision is stable under score drift the margin plus clearance covers, in both directions.
+  - declaration: LeanPool.DesiProtocol.protocol_decision_table
+    informal: >-
+      Of 81 four-gate combinations exactly 1 accepts, 65 reject, and 15 abstain; acceptance is the narrow outcome by design.
+  - declaration: LeanPool.DesiProtocol.protocol_capstone_fence
+    informal: >-
+      Capstone fence: on the declared record the protocol abstains, pinning obstruction proved from reporting resolution, acceptance needs all gates, any failure rejects, abstention is neither.
+  - declaration: LeanPool.DesiProtocol.protocol_no_single_fix_decides
+    informal: >-
+      Resolution 1/50 would certify a hundredth pin, but upgrading any single gate while others stay unknown still abstains; no single fix decides.
+
+tags:
+  - mathematical-physics
+  - cosmology
+  - identifiability
+
+msc:
+  - 85A40
+  - 62F10
