@@ -5,7 +5,7 @@ Authors: G. D. Partin
 -/
 module
 
-public import LeanPool.C19RadiationRecoil.ClearanceCheck
+public import LeanPool.C19RadiationRecoil.ImpulseFront
 meta import LeanPoolLinters.Challenge
 
 /-! # First recoil of a live material slab -/
@@ -44,3 +44,28 @@ public theorem problem_followup_not_cleared :
       Wide.incoming 0 0 L.1 L.2 (Wide.step dt L.1 L.2)
     (I 0 + I 1) / 100 < I 2 :=
   RadiationPressure.Wide.followup_not_cleared_at_one_percent
+
+open LeanDirac C19Core.CoarseGraining StressEnergy.Momentum RadiationPressure.Impulse
+open scoped BigOperators
+
+public theorem problem_native_ring_momentum_balance :
+    ∀ {N : ℕ} [NeZero N] (h : ℝ) (old now : State (ZMod N)),
+      let q := vectorLayer now
+      ringMomentum (sitePair 1 1) q
+          (vectorLayer (LeanGauge.advance h (c19Bond (axialGeometry N)) old now)) -
+        ringMomentum (sitePair 1 1) (vectorLayer old) q =
+          -(h ^ 2) / 2 * ringDefect q :=
+  StressEnergy.Momentum.native_ring_momentum_balance
+
+public theorem problem_matched_impulse_over_window :
+    ∀ {N : ℕ} [NeZero N] (dir : ℝ) (count : ℕ),
+      let total := fun n => matchedReading (N := N) matterReading dir n +
+        matchedReading (N := N) lightReading dir n + matchedReading (N := N) wakeReading dir n
+      total count - total 0 =
+        ∑ n ∈ Finset.range count,
+          (-(RadiationPressure.dt ^ 2) / 2 * matchedDefect (N := N) dir n) :=
+  RadiationPressure.Impulse.matched_impulse_over_window
+
+public theorem problem_front_impulse_mismatch :
+    0 < frontMatterGain ∧ frontMatterGain < frontLightLoss :=
+  RadiationPressure.Impulse.front_impulse_mismatch
