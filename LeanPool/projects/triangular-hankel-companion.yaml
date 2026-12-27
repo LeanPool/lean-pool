@@ -1,0 +1,161 @@
+slug: triangular-hankel-companion
+
+title: "Triangular Hankel companion: row-by-row triangular grid moments, Hankel determinant evolution and closed form, attained sign regimes, sharp quarter bound, non-identifiability and falsification"
+
+summary: >-
+  Original finite-core companion helping Fierthraix, proposer of LeanPool
+  issue #1543 (Fierthraix/triangular-resistor-hankel, OpenAI Codex for
+  Fierthraix), on Hankel determinants of triangular resistor grids. This
+  package does not copy that code, reprove its theorem, or claim it. Specified
+  here instead is an explicit finite model: a triangular grid built row by
+  row, each row applying the transfer (x, y) |-> (x + s y, r x + y) with
+  series resistance r and shunt conductance s, moments being the voltage
+  coordinate of the iterated boundary state. Proved: the moment recurrence;
+  2x2 Hankel determinant evolution by the exact factor 1 - r s per row and
+  closed form (r s) (1 - r s)^n; vanishing 3x3 determinant; positivity for 0 <
+  r s < 1 and a complete vanishing classification; explicit grids attaining
+  positive, zero, and negative regimes; the sharp bound 1/4 for the evolved
+  determinant with equality at r s = 1/2; monotonicity in grid size and in
+  resistance; non-identifiability, since only the product r s is seen by the
+  moments while currents differ between swapped grids; triangular node and
+  edge counts; the exact 3x3 determinant t (r s) (1 - r s)^2 of an injected
+  boundary mode, attaining both signs; and sharp interval falsification
+  thresholds. Exact rational arithmetic in Lean core only: no infinite grid,
+  continuum limit, or physical claim beyond the specified recursion.
+  Fierthraix (LeanPool issue #1543; Fierthraix/triangular-resistor-hankel,
+  developed with OpenAI Codex for Fierthraix) is the original proposer and is
+  credited in every relevant document; the original repository is MIT-licensed
+  background. No code is copied from it and its Hankel determinant theorem for
+  triangular resistor grids is not reproved or claimed. Joe Bolle and Kai are
+  authors of this companion only, Apache-2.0. Companion to #1543, not a claim
+  to close it; Fierthraix should be consulted before any submission presenting
+  this as helping #1543, and if the original port absorbs this scope the
+  modules should be folded in under the original project with credit lines
+  intact rather than competing.
+
+branch: mathematical physics
+
+entry_module: LeanPool.TriangularHankelCompanion
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: Original TriangularHankelCompanion Lean formalization
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/triangular-hankel-companion
+  github_repo: malahydeal/lean-pool
+
+license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean by Joe Bolle and Kai (AI assistant) for this companion only:
+  Joe Bolle directed the work and selected the finite-core companion scope;
+  Kai assisted with the Lean formalization, audit, and LeanPool port. Joe
+  Bolle is the responsible author. Fierthraix (LeanPool issue #1543;
+  Fierthraix/triangular-resistor-hankel, developed with OpenAI Codex for
+  Fierthraix) is the original proposer and is credited in every relevant
+  document; the original repository is MIT-licensed background. No code is
+  copied from it and its Hankel determinant theorem for triangular resistor
+  grids is not reproved or claimed. Joe Bolle and Kai are authors of this
+  companion only, Apache-2.0. Companion to #1543, not a claim to close it;
+  Fierthraix should be consulted before any submission presenting this as
+  helping #1543, and if the original port absorbs this scope the modules
+  should be folded in under the original project with credit lines intact
+  rather than competing.
+
+main_declarations:
+  - LeanPool.TriangularHankelCompanion.moment_recurrence
+  - LeanPool.TriangularHankelCompanion.hankel2_evolution
+  - LeanPool.TriangularHankelCompanion.hankel2_formula
+  - LeanPool.TriangularHankelCompanion.hankel3_eq_zero
+  - LeanPool.TriangularHankelCompanion.hankel2_pos_of_physical
+  - LeanPool.TriangularHankelCompanion.hankel2_eq_zero_iff
+  - LeanPool.TriangularHankelCompanion.attainment_three_regimes
+  - LeanPool.TriangularHankelCompanion.sharp_quarter_bound
+  - LeanPool.TriangularHankelCompanion.moments_monotone_in_size
+  - LeanPool.TriangularHankelCompanion.moments_monotone_in_resistance
+  - LeanPool.TriangularHankelCompanion.swap_nonidentifiability
+  - LeanPool.TriangularHankelCompanion.triangular_counts
+  - LeanPool.TriangularHankelCompanion.perturbed_hankel3_formula_sign
+  - LeanPool.TriangularHankelCompanion.interval_falsification
+  - LeanPool.TriangularHankelCompanion.capstone_triangular_hankel_companion
+
+main_results:
+  - declaration: LeanPool.TriangularHankelCompanion.moment_recurrence
+    informal: >-
+      The generated moment sequence obeys m (n+2) = 2 m (n+1) - (1 - r s) m n at
+      every row offset, proved from the row transfer.
+  - declaration: LeanPool.TriangularHankelCompanion.hankel2_evolution
+    informal: >-
+      Adding one grid row multiplies the 2x2 Hankel determinant by exactly 1 - r
+      s.
+  - declaration: LeanPool.TriangularHankelCompanion.hankel2_formula
+    informal: >-
+      Closed form: determinant s (r a^2 - s b^2) (1 - r s)^n from initial state
+      (a,b), and (r s) (1 - r s)^n for the unit grid.
+  - declaration: LeanPool.TriangularHankelCompanion.hankel3_eq_zero
+    informal: >-
+      The 3x3 Hankel determinant vanishes at every offset for every initial state;
+      two channels cannot fill a three-dimensional Hankel block.
+  - declaration: LeanPool.TriangularHankelCompanion.hankel2_pos_of_physical
+    informal: >-
+      If 0 < r s < 1 the determinant is strictly positive at every offset; the
+      positive regime is attained and persists.
+  - declaration: LeanPool.TriangularHankelCompanion.hankel2_eq_zero_iff
+    informal: >-
+      Determinant zero exactly when r = 0, s = 0, or r s = 1 with at least one row
+      of evolution.
+  - declaration: LeanPool.TriangularHankelCompanion.attainment_three_regimes
+    informal: >-
+      Explicit grids attain positive (1, 1/2), zero (0, 1), and negative (1, -1,
+      signed extension) determinant regimes with exact values.
+  - declaration: LeanPool.TriangularHankelCompanion.sharp_quarter_bound
+    informal: >-
+      In 0 <= r s <= 1 the evolved determinant is at most 1/4 from one row on,
+      equality at r s = 1/2, no smaller constant; initial determinant exempt and
+      attains 1.
+  - declaration: LeanPool.TriangularHankelCompanion.moments_monotone_in_size
+    informal: >-
+      Physical-regime moments are monotone in grid size with exact increment s
+      times current; first increment exactly zero.
+  - declaration: LeanPool.TriangularHankelCompanion.moments_monotone_in_resistance
+    informal: >-
+      Raising series resistance never lowers any moment or current; first current
+      equals r exactly.
+  - declaration: LeanPool.TriangularHankelCompanion.swap_nonidentifiability
+    informal: >-
+      Grids (2,3) and (3,2) share every moment and Hankel determinant yet currents
+      differ at row one; Hankel data cannot distinguish them.
+  - declaration: LeanPool.TriangularHankelCompanion.triangular_counts
+    informal: >-
+      Triangular counts: 2 nodes n = n (n+1), edges n = n n, both strictly
+      growing, edges dominate nodes from two rows on.
+  - declaration: LeanPool.TriangularHankelCompanion.perturbed_hankel3_formula_sign
+    informal: >-
+      Injected mode t 2^n gives 3x3 determinant t (r s) (1 - r s)^2 at offset
+      zero, sign of t in the physical regime, attaining 1/8, 0, -1/8.
+  - declaration: LeanPool.TriangularHankelCompanion.interval_falsification
+    informal: >-
+      Interval data excluding the predicted determinant exclude the parameters,
+      with sharp threshold since the predicted value is attained.
+  - declaration: LeanPool.TriangularHankelCompanion.capstone_triangular_hankel_companion
+    informal: >-
+      Capstone collecting recurrence, evolution, closed form, vanishing,
+      positivity, classification, attainment, sharp bound, monotonicity, non-
+      identifiability, counts, injected mode, and falsification.
+
+tags:
+  - mathematical-physics
+  - identifiability
+
+msc:
+  - 15A15
+  - 94C05
