@@ -1,0 +1,155 @@
+slug: c19-oblique-bounce
+
+title: "C19 oblique bounce: reflection sign flips against density step"
+
+summary: >-
+  Exact rational extension of the merged BounceInterface to oblique
+  transverse modes on a prepared C19 density step. The full 19-point stencil
+  symbol is derived from face and edge neighbor pair sums, reduced exactly to
+  affine form in the normal cosine at fixed transverse mode, giving exact
+  polarized dispersion, an exact propagating band, and exact squared
+  impedance. The impedance difference factorizes as density difference times
+  a sign bracket over the squared transverse factor. Axially the bracket is
+  six times scaled energy, so reflection sign always follows density order
+  inside the band, recovering the board. Obliquely the bracket can go
+  negative: at transverse cosines zero, scaled energy six, densities one and
+  eleven tenths on a prepared compensated step, both sides propagate and the
+  denser side has smaller impedance, so reflection sign flips against the
+  density step. Evanescent outside-band and degenerate transverse regimes
+  are proved obstructions. C19 action input is Greg D. Partin published
+  model, credited distinctly, not a coauthor, no C19Core theorem imported.
+  Prepared compensation and matching are from BounceInterface. Candidate
+  only: preparation existence and stability in full C19, interface-bond
+  dynamics, and measured bounce remain open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.C19ObliqueBounce
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: C19ObliqueBounce original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/c19-oblique-bounce
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and selected the
+  model, and reviewed the result; Kai (AI) wrote most of the Lean proofs and
+  carried out the formalization and pool port. Joe Bolle is responsible for
+  the submission, on branch malahydeal/c19-oblique-bounce of
+  malahydeal/lean-pool. Licenses distinct: this Lean source Apache-2.0;
+  background main paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19
+  action Greg D. Partin published model, credited distinctly, not a
+  coauthor, no C19Core theorem imported; BounceInterface prepared step and
+  matching are Joe Bolle with Kai, merged in LeanPool. No added numbers:
+  declared inputs and exact rational witness only. Candidate only.
+
+main_declarations:
+  - LeanPool.C19ObliqueBounce.edge_plane_pair
+  - LeanPool.C19ObliqueBounce.symbol_bounds
+  - LeanPool.C19ObliqueBounce.symbol_eq_zero_iff
+  - LeanPool.C19ObliqueBounce.symbol_profile_exact
+  - LeanPool.C19ObliqueBounce.band_iff
+  - LeanPool.C19ObliqueBounce.no_propagating_outside_band
+  - LeanPool.C19ObliqueBounce.dispersion_profile_exact
+  - LeanPool.C19ObliqueBounce.zSq_order_iff
+  - LeanPool.C19ObliqueBounce.zSq_axial_order
+  - LeanPool.C19ObliqueBounce.sign_flip_witness
+  - LeanPool.C19ObliqueBounce.zSq_nonneg_iff_band
+  - LeanPool.C19ObliqueBounce.impedance_profile_exact
+  - LeanPool.C19ObliqueBounce.prepared_reflect_sign
+  - LeanPool.C19ObliqueBounce.witness_prepared_flip
+  - LeanPool.C19ObliqueBounce.prepared_profile_exact
+  - LeanPool.C19ObliqueBounce.axial_only_sign_prediction_false
+  - LeanPool.C19ObliqueBounce.oblique_bands_can_be_disjoint
+  - LeanPool.C19ObliqueBounce.sign_flip_regime_interval
+  - LeanPool.C19ObliqueBounce.falsification_profile_exact
+  - LeanPool.C19ObliqueBounce.capstone_c19_oblique_bounce
+
+main_results:
+  - declaration: LeanPool.C19ObliqueBounce.edge_plane_pair
+    informal: >-
+      edge neighbor plane sum derived from cosine addition pair identities, sines cancel exactly.
+  - declaration: LeanPool.C19ObliqueBounce.symbol_bounds
+    informal: >-
+      symbol between isotropic quadratic term minus exact anisotropy bound and isotropic term on cosine cube.
+  - declaration: LeanPool.C19ObliqueBounce.symbol_eq_zero_iff
+    informal: >-
+      stencil symbol vanishes on cosine cube only at zero mode.
+  - declaration: LeanPool.C19ObliqueBounce.symbol_profile_exact
+    informal: >-
+      exact symbol closed form, axial eigenvalue recovery, anisotropy identity, affine transverse reduction.
+  - declaration: LeanPool.C19ObliqueBounce.band_iff
+    informal: >-
+      propagating band exact: forced normal cosine in range iff scaled energy between band endpoints.
+  - declaration: LeanPool.C19ObliqueBounce.no_propagating_outside_band
+    informal: >-
+      evanescent obstruction: no propagating mode outside band at fixed transverse mode and energy.
+  - declaration: LeanPool.C19ObliqueBounce.dispersion_profile_exact
+    informal: >-
+      affine polarized dispersion, axial stiffness recovery, forced cosine, exact band.
+  - declaration: LeanPool.C19ObliqueBounce.zSq_order_iff
+    informal: >-
+      impedance order exact sign criterion in sign bracket for denser side.
+  - declaration: LeanPool.C19ObliqueBounce.zSq_axial_order
+    informal: >-
+      axial no-flip: denser side larger squared impedance at positive scaled energy.
+  - declaration: LeanPool.C19ObliqueBounce.sign_flip_witness
+    informal: >-
+      explicit oblique sign-flip witness with exact cosines and squared impedances.
+  - declaration: LeanPool.C19ObliqueBounce.zSq_nonneg_iff_band
+    informal: >-
+      squared impedance nonnegative exactly inside propagating band.
+  - declaration: LeanPool.C19ObliqueBounce.impedance_profile_exact
+    informal: >-
+      impedance difference factorization, sign criterion, axial bracket.
+  - declaration: LeanPool.C19ObliqueBounce.prepared_reflect_sign
+    informal: >-
+      prepared step reflection sign exactly sign bracket sign, compensation and stiffness ratio.
+  - declaration: LeanPool.C19ObliqueBounce.witness_prepared_flip
+    informal: >-
+      explicit prepared witness step with negative reflection sign against density step.
+  - declaration: LeanPool.C19ObliqueBounce.prepared_profile_exact
+    informal: >-
+      prepared profile: flip criterion, axial bracket, common S, stiffness ratio.
+  - declaration: LeanPool.C19ObliqueBounce.axial_only_sign_prediction_false
+    informal: >-
+      axial-only sign prediction refuted: same step axial positive oblique negative.
+  - declaration: LeanPool.C19ObliqueBounce.oblique_bands_can_be_disjoint
+    informal: >-
+      oblique two-sided bands can be disjoint, no common propagating energy.
+  - declaration: LeanPool.C19ObliqueBounce.sign_flip_regime_interval
+    informal: >-
+      sign flip holds on an energy interval with both sides propagating, a regime not a point.
+  - declaration: LeanPool.C19ObliqueBounce.falsification_profile_exact
+    informal: >-
+      falsification profile: sign flip, degenerate transverse regime, disjoint bands.
+  - declaration: LeanPool.C19ObliqueBounce.capstone_c19_oblique_bounce
+    informal: >-
+      capstone conjunction: symbol, factorization, flip witness, axial no-flip, prepared witness.
+
+tags:
+  - c19
+  - bounce-interface
+  - lattice-symbol
+  - oblique-incidence
+  - reflection-sign
+  - prepared-background
+  - candidate-model
+
+msc2020:
+  - "82B20"
+  - "35P25"
