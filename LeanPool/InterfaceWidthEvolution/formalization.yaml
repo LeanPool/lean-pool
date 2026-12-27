@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Finite-width interface evolution: kw reflection attenuation, attained spike train, steady and alternating modes, and identifiability"
+  description: >-
+    Exact rational formalization of a specified finite-width
+    interface layer evolution with dimensionless width q=k*w:
+    width-weighted internal amplitude update, sharp coefficients
+    derived from unique pressure/velocity matching, linear
+    contracting causal evolution, exact energy balance with storage
+    and declared dissipation, attained spike train with peak
+    attenuation 1/(1+q) and energy attenuation 1/(1+2q), preserved
+    train amplitude sum, unattenuated steady mode at quantitative
+    rate, alternating mode attenuated by 1/(1+2q), quantitative
+    sharp and wide limits, identifiability of q but not of k and w
+    separately, and falsification kill criteria.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Background record, CC BY 4.0, distinct from this Apache-2.0
+      Lean source by Joe Bolle with Kai. Context only; the layer
+      dynamics and parameters are declared model assumptions here
+      and no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor here,
+      no C19 result is used, and derivation of this layer dynamics
+      from C19 dynamics is not claimed.
+
+classification:
+  msc2020: ["35L05", "82B20"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Impedances zL, zR, wavenumber k, and width w are
+    declared parameters entering only through q=k*w; whether a
+    physical graded interface realizes this one-amplitude layer
+    dynamics remains open. Distinct from BounceInterface
+    (sharp-interface law, stacks, cold fronts) and
+    CoupledWaveReflection (coupled sharp evolution); no stack,
+    cold-front box, or C19 sector claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.InterfaceWidthEvolution.evolution_linear_contraction"
+      file: "LeanPool/InterfaceWidthEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceWidthEvolution.causality_and_bounds"
+      file: "LeanPool/InterfaceWidthEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceWidthEvolution.energy_balance_storage_dissipation"
+      file: "LeanPool/InterfaceWidthEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceWidthEvolution.sharp_coefficients_derived"
+      file: "LeanPool/InterfaceWidthEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceWidthEvolution.peak_reflection_attenuation"
+      file: "LeanPool/InterfaceWidthEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceWidthEvolution.train_amplitude_sum_preserved"
+      file: "LeanPool/InterfaceWidthEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceWidthEvolution.reflected_energy_attenuation"
+      file: "LeanPool/InterfaceWidthEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceWidthEvolution.steady_mode_attained"
+      file: "LeanPool/InterfaceWidthEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceWidthEvolution.oscillatory_mode_attenuated"
+      file: "LeanPool/InterfaceWidthEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceWidthEvolution.sign_and_range_regimes"
+      file: "LeanPool/InterfaceWidthEvolution/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceWidthEvolution.sharp_limit_recovery"
+      file: "LeanPool/InterfaceWidthEvolution/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceWidthEvolution.wide_interface_limit"
+      file: "LeanPool/InterfaceWidthEvolution/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceWidthEvolution.identifiability_kw"
+      file: "LeanPool/InterfaceWidthEvolution/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceWidthEvolution.falsification_kill_criteria"
+      file: "LeanPool/InterfaceWidthEvolution/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceWidthEvolution.capstone_interface_width_evolution"
+      file: "LeanPool/InterfaceWidthEvolution/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) assisted with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared model assumptions. The layer
+    is a one-amplitude effective dynamics: internal amplitude
+    updated by width-weighted averaging, outputs given by the sharp
+    matching coefficients times the new internal amplitude, with a
+    declared dissipation term for unresolved internal degrees in
+    the exact energy balance. A fully resolved graded-profile wave
+    evolution is a different model. Energies and fluxes are exact
+    rational squares over impedance; no square root is formalized.
+    Overlap with BounceInterface and CoupledWaveReflection is
+    fenced in the module docs; none of their mains is re-proved.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi types
+    with exact binders, under `open
+    LeanPool.InterfaceWidthEvolution` rather than a namespace.
+    Submission differs from Challenge only in proof terms (single
+    identifier versus sorry) and imports the core modules directly.
+    Imports lists the entry module, core modules, and Submission,
+    excluding Challenge; the entry module publicly imports the
+    core. Branch malahydeal/interface-width-evolution.
