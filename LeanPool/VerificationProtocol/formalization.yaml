@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Verification protocol for declared theory gates: critical thresholds, identifiability and anti-fitting, error propagation, reproducibility fence, multiple-testing and look-elsewhere bounds, and gate-ledger composition"
+  description: >-
+    Exact rational formalization of verification theory for declared
+    theory gates: pass/fail threshold logic, identifiability and anti-
+    fitting fences, hard-box error propagation, reproducibility limits,
+    finite tail bounds, union and Bonferroni bounds, look-elsewhere
+    inflation, alpha spending, Bayes-odds thresholds, and sound gate-
+    ledger composition, applied to the declared ledger of the source
+    verification paper.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Verification of the Superfluid Bubble Universe Framework: Lattice Reproduction, Density Sectors, and Cosmological Checks"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24611128"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Declared-ledger source: PASS/OPEN/FIT/FAIL status discipline, six
+      passed checks, seven open gates, five failure-ledger entries, and
+      declared numbers (chi-squared 3.78/5.08/11.38, density scale 95
+      versus 92 in units of 10^-28 kg/m^3, dispersion 520685 versus
+      520693 millionths, C19 count, S_c target 190 against action-picked
+      46-48, SDSS median 23.55 against shuffle null 23.43, electron
+      anchor 511/1000 MeV against lattice mass 19). The Zenodo record is
+      CC BY, distinct from this Apache-2.0 Lean source by Joe Bolle with
+      Kai. The generic threshold, identifiability, error-propagation,
+      and multiple-testing theory is a declared-model extension beyond
+      the record, not a claim found in it. No open gate is closed.
+
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation (one center, six face neighbors, twelve
+      edge neighbors) is Greg D. Partin's construction, credited
+      distinctly; Partin is not a coauthor here, and no C19 sector,
+      density, or dispersion result is derived in this project. The
+      dispersion numbers are declared inputs from the verification
+      paper.
+
+classification:
+  msc2020: ["62F03", "62F10"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Statements are
+    exact rational algebra over declared inputs and abstract finite
+    lists; per-gate error rates are declared rationals in [0, 1] and no
+    probability space, posterior, or independence claim beyond the
+    stated product form is formalized. Hard boxes are not error bars.
+    The declared ledger audit proves statements about the declared
+    statuses and rounded numbers only; it does not re-derive the passed
+    checks, close any open gate, or claim a measured tie.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.VerificationProtocol.critical_threshold"
+      file: "LeanPool/VerificationProtocol/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VerificationProtocol.threshold_tradeoff"
+      file: "LeanPool/VerificationProtocol/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VerificationProtocol.any_target_reachable_by_fitting"
+      file: "LeanPool/VerificationProtocol/Identifiability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VerificationProtocol.product_level_set_is_rescaling_orbit"
+      file: "LeanPool/VerificationProtocol/Identifiability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VerificationProtocol.two_observations_identify_affine"
+      file: "LeanPool/VerificationProtocol/Identifiability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VerificationProtocol.affine_interval_image_exact_pos"
+      file: "LeanPool/VerificationProtocol/ErrorPropagation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VerificationProtocol.product_error_propagation"
+      file: "LeanPool/VerificationProtocol/ErrorPropagation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VerificationProtocol.agreement_not_correctness"
+      file: "LeanPool/VerificationProtocol/ErrorPropagation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VerificationProtocol.chebyshev_counting_bound"
+      file: "LeanPool/VerificationProtocol/ErrorPropagation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VerificationProtocol.union_bound"
+      file: "LeanPool/VerificationProtocol/MultipleTesting.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VerificationProtocol.look_elsewhere_inflation"
+      file: "LeanPool/VerificationProtocol/MultipleTesting.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VerificationProtocol.alpha_spending_sound"
+      file: "LeanPool/VerificationProtocol/MultipleTesting.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VerificationProtocol.bayes_threshold_crossing"
+      file: "LeanPool/VerificationProtocol/MultipleTesting.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VerificationProtocol.gate_composition_soundness"
+      file: "LeanPool/VerificationProtocol/Gates.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VerificationProtocol.declared_ledger_audit"
+      file: "LeanPool/VerificationProtocol/Gates.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai assisted with the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    Declared numbers are the verification paper's rounded values,
+    formalized as exact rationals; conclusions at finer precision would
+    need unrounded inputs. The dispersion relative discrepancy is
+    exactly 8/520693, above the paper's rounded 0.0015 percent, and the
+    formalization states the exact fraction. Gate names in the ledger
+    are labels for the paper's checks; the checks themselves are cited,
+    not re-run or re-derived. Error rates, thresholds, and score lists
+    are abstract declared quantities.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with explicit
+    types and all arguments in a forall telescope. Submission differs
+    from Challenge only in proof terms, each a single identifier. Pool-
+    toolchain build verified in a mirror; real LeanPoolLinters and
+    mk_all remain for the pool checkout.
