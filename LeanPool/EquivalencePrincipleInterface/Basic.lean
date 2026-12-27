@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -857,7 +858,8 @@ theorem eotvos_common_shift_formula
 
 /-- Main: exact universality holds exactly at zero
 width or equal couplings, and the readout sign is
-exactly the coupling ordering at positive width. -/
+exactly the coupling ordering at positive width and positive
+normalized denominator. -/
 theorem eotvos_null_condition
     {g sigma H c1 c2 : Rat} (hg : 0 < g)
     (hH : 0 < H) (hs : 0 ≤ sigma)

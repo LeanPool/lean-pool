@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -11,18 +12,18 @@ public import LeanPool.EquivalencePrincipleInterface.Basic
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: step size, differential
-acceleration, initial separation, and initial relative
+acceleration, initial signed displacement, and initial relative
 velocity are declared inputs.
 
 Specified dynamics: semi-implicit (symplectic) fall
 steps. At each step the relative velocity first gains
-`tau * delta`, then the separation gains `tau` times
+`tau * delta`, then the signed displacement gains `tau` times
 the new relative velocity. This is the discrete fall
 of the pair: constant differential acceleration,
 exact closed forms, exact second-difference curvature
 `tau^2 * delta`, and an exact modified-energy
 invariant. Zero differential acceleration is exact
-universality: separation drifts linearly, and from
+universality: signed displacement drifts linearly, and from
 rest it never moves.
 -/
 
@@ -31,7 +32,7 @@ namespace LeanPool.EquivalencePrincipleInterface
 public section
 
 /-- One semi-implicit fall step on the pair state
-(separation, relative velocity). -/
+(signed displacement, relative velocity). -/
 @[expose] def pairStep (tau delta : Rat) :
     Rat × Rat → Rat × Rat
   | (d, u) => (d + tau * (u + tau * delta),
@@ -90,14 +91,14 @@ theorem pairStep_pairStepInv (tau delta d u : Rat) :
   grind
 
 /-- Pair state after `n` fall steps from initial
-separation `d0` and relative velocity `u0`. -/
+signed displacement `d0` and relative velocity `u0`. -/
 @[expose] def stateAt (tau delta d0 u0 : Rat) :
     Nat → Rat × Rat
   | 0 => (d0, u0)
   | n + 1 => pairStep tau delta
       (stateAt tau delta d0 u0 n)
 
-/-- Separation after `n` fall steps. -/
+/-- Signed displacement after `n` fall steps. -/
 @[expose] def sepAt (tau delta d0 u0 : Rat) (n : Nat) :
     Rat :=
   (stateAt tau delta d0 u0 n).1
@@ -419,9 +420,9 @@ theorem momentum_invariant (tau delta d0 u0 : Rat)
 /-! ## Main declarations: evolution -/
 
 /-- Main: one fall step and its curvature. Velocity
-gains exactly `tau * delta`, separation gains exactly
+gains exactly `tau * delta`, signed displacement gains exactly
 `tau` times the new velocity, the second difference
-of separation is exactly `tau^2 * delta` with sign
+of signed displacement is exactly `tau^2 * delta` with sign
 exactly the differential acceleration sign, and the
 step is exactly invertible. -/
 theorem pair_step_curvature

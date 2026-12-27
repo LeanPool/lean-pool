@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -14,15 +15,15 @@ No added numbers: targets, tolerances, and bounds are
 declared inputs.
 
 Attainment content: a unique differential
-acceleration attains any declared separation target
+acceleration attains any declared signed displacement target
 at any positive step count, a unique composition
 coupling attains it through the interface, a unique
 hesitance attains any declared Eötvös target, and a
 unique initial relative velocity attains any
-separation target. Nonzero differential acceleration
+signed displacement target. Nonzero differential acceleration
 eventually exceeds every declared bound in its own
 direction. Exact universality from rest attains
-nothing new: the separation never moves.
+nothing new: the signed displacement never moves.
 -/
 
 namespace LeanPool.EquivalencePrincipleInterface
@@ -81,7 +82,7 @@ theorem absR_pos_of_ne {a : Rat} (h : a ≠ 0) :
 /-! ## Driven differential acceleration -/
 
 /-- Unique differential acceleration attaining a
-declared separation target at step `n`. -/
+declared signed displacement target at step `n`. -/
 @[expose] def driveDelta (tau d0 u0 target : Rat)
     (n : Nat) : Rat :=
   2 * (target - d0 - n * tau * u0)
@@ -486,9 +487,9 @@ theorem sep_deviation_bound
 
 /-! ## Main declarations: attainment -/
 
-/-- Main: driven separation attainment. A unique
+/-- Main: driven signed displacement attainment. A unique
 differential acceleration attains any declared
-separation target at any positive step count, and a
+signed displacement target at any positive step count, and a
 unique initial relative velocity does the same at
 fixed differential acceleration. -/
 theorem driven_separation_attainment
@@ -518,9 +519,9 @@ theorem driven_separation_attainment
     exact driven_velocity_unique htau hn hEq
 
 /-- Main: driven coupling and hesitance attainment.
-Through the interface, a unique composition coupling
-attains any separation target and a unique hesitance
-attains any Eötvös target. -/
+The algebraic drive determines a unique composition coupling for the
+signed displacement target and a unique hesitance for the Eötvös
+target under the stated nonzero conditions. -/
 theorem driven_coupling_attainment
     {g h tau d0 u0 target c1 c2 eta : Rat}
     (hg : g ≠ 0) (hh : h ≠ 0) (htau : tau ≠ 0)
@@ -572,7 +573,7 @@ theorem eventual_separation_exceedance
     exact null_rest_target_obstruction hne n
 
 /-- Main: null-fall attainment and obstruction. At
-zero differential acceleration separation drifts
+zero differential acceleration signed displacement drifts
 exactly linearly and exceeds every bound under
 positive drift; from rest under nonzero differential
 acceleration the pair meets its start only at step

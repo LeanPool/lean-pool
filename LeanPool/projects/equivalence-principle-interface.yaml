@@ -1,26 +1,21 @@
 slug: equivalence-principle-interface
 
-title: "Equivalence principle interface: composition-dependent fall, Eotvos readout, pair evolution attains targets"
+title: "Equivalence principle interface: physical readout ranges and pair observations"
 
 summary: >-
-  Exact rational formalization of a candidate interface-hesitance
-  violation channel for free-fall universality. No added numbers:
-  field, width, scale, couplings, step size, initial separation
-  and relative velocity, targets and bounds are declared inputs;
-  the only known relation used is the Eotvos readout
-  2(a1-a2)/(a1+a2), with the qualitative universality record
-  cited only and no measured value used. Hesitance fraction
-  sigma/(H+sigma) with composition coupling falls at g(1+ch):
-  exact universality exactly at zero width or equal couplings,
-  readout sign exactly coupling ordering, three-body closure
-  with field and width cancelled in ratios, semi-implicit
-  pair-fall evolution with exact closed forms, second-difference
-  curvature, modified-energy invariant, driven attainment of
-  any separation and Eotvos target, eventual exceedance,
-  saturation bounds, product and common-shift obstructions,
-  and exact kill criteria. C19 foundation is Greg D. Partin's
-  construction, credited distinctly, not a coauthor, no C19
-  result used. Candidate model only; physical realization
+  An exact rational candidate model assigns each composition an acceleration
+  g(1 + c h), where h = sigma/(H + sigma). A finite nonnegative width sigma at
+  positive scale H gives 0 ≤ h < 1. At positive field and fixed nonnegative
+  couplings, the Eötvös ratio ranges from zero to its sign-dependent open
+  limiting endpoint. Allowing both couplings in [0, 1] gives the exact range
+  (-2/3, 2/3). Pair evolution tracks signed relative displacement. At a nonzero
+  step size, a nonzero Eötvös ratio and a signed displacement second difference
+  determine the two accelerations. The pair of observations is feasible
+  exactly when both reconstructed accelerations lie in [g, 2g). A zero ratio
+  is feasible together with a curvature exactly when the curvature is zero.
+  The algebraic drive identities also cover parameters outside the admissible
+  domain under their denominator conditions. MICROSCOPE is cited for the
+  conventional measurement. Physical realization of the candidate model
   remains open.
 
 branch: mathematical physics
@@ -36,29 +31,23 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/7af7e17c8878c3037a87f02254e77d53557b6e52/LeanPool/EquivalencePrincipleInterface
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/equivalence-principle-interface
+  commit: 7af7e17c8878c3037a87f02254e77d53557b6e52
   license: Apache-2.0
+
+license: Apache-2.0
 
 status: verified
 
 provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joe Bolle directed the research, designed and
-  selected the model, and reviewed the result; Kai (AI) wrote most
-  of the Lean proofs and carried out the formalization and pool
-  port. Joe Bolle is responsible for the submission, on branch
-  malahydeal/equivalence-principle-interface of
-  malahydeal/lean-pool. Licenses distinct: this Lean source
-  Apache-2.0; background main paper Zenodo DOI
-  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
-  Partin MIT, credited distinctly, not a coauthor, no C19 result
-  used; MICROSCOPE universality record cited qualitatively only,
-  no measured value used. No added numbers: declared inputs
-  only, all else falls out of the known Eotvos relation and
-  dynamics.
+  Joe Bolle directed the research, designed and selected the candidate model,
+  and reviewed the result. Kai wrote most of the original Lean proofs and
+  carried out the formalization and original port. Codex proved the admissible
+  target ranges and simultaneous-readout results. Joe Bolle is responsible
+  for the submission.
 
 main_declarations:
   - LeanPool.EquivalencePrincipleInterface.eotvos_null_condition
@@ -77,23 +66,33 @@ main_declarations:
   - LeanPool.EquivalencePrincipleInterface.readout_obstructions
   - LeanPool.EquivalencePrincipleInterface.falsification_kill_criteria
   - LeanPool.EquivalencePrincipleInterface.capstone_equivalence_principle_interface
+  - LeanPool.EquivalencePrincipleInterface.physical_eotvos_fixed_couplings_iff
+  - LeanPool.EquivalencePrincipleInterface.physical_eotvos_unit_couplings_iff
+  - LeanPool.EquivalencePrincipleInterface.physical_readouts_identify_accelerations
+  - LeanPool.EquivalencePrincipleInterface.physical_nonzero_readouts_feasible_iff
+  - LeanPool.EquivalencePrincipleInterface.physical_zero_readout_feasible_iff
 
 main_results:
   - declaration: LeanPool.EquivalencePrincipleInterface.eotvos_null_condition
     informal: >-
-      Exact universality holds exactly at zero width or equal couplings; readout sign is exactly coupling ordering at positive width.
+      At positive field and scale, nonnegative width, and positive normalized
+      denominator 2 + h(c₁ + c₂), the ratio is zero exactly at zero width or
+      equal couplings. At positive width its sign follows coupling order.
   - declaration: LeanPool.EquivalencePrincipleInterface.hesitance_width_identification
     informal: >-
       Hesitance fraction identifies width exactly, strictly increases in width, saturates below one, and is scale invariant.
   - declaration: LeanPool.EquivalencePrincipleInterface.eotvos_exact_formula_inversion
     informal: >-
-      Eotvos readout inverts exactly to hesitance and coupling gap, cancels the field, and is strictly monotone in hesitance.
+      The Eötvös ratio has algebraic inverses for hesitance and coupling gap
+      when the relevant denominators are nonzero, is field-scale invariant,
+      and increases with hesitance when c₂ < c₁ and both denominators are positive.
   - declaration: LeanPool.EquivalencePrincipleInterface.three_body_closure_ratios
     informal: >-
       Differential accelerations add around any triple; their ratio is the coupling-gap ratio with field and width cancelled.
   - declaration: LeanPool.EquivalencePrincipleInterface.pair_step_curvature
     informal: >-
-      Fall step gains are exact; separation second difference is tau squared times differential acceleration with exact sign; step invertible.
+      The step is invertible. The second difference of signed relative
+      displacement is tau squared times differential acceleration.
   - declaration: LeanPool.EquivalencePrincipleInterface.closed_form_pair_evolution
     informal: >-
       Exact closed-form pair evolution at every step, rest and null specializations, step composition.
@@ -102,16 +101,23 @@ main_results:
       Modified energy conserved exactly; velocity readout identifies differential acceleration from curvature.
   - declaration: LeanPool.EquivalencePrincipleInterface.driven_separation_attainment
     informal: >-
-      Unique differential acceleration and unique initial relative velocity attain any separation target at positive step count.
+      With nonzero step size and positive step count, the algebraic drive
+      identifies a unique acceleration or, with acceleration held fixed,
+      a unique initial relative velocity for a signed displacement target.
   - declaration: LeanPool.EquivalencePrincipleInterface.driven_coupling_attainment
     informal: >-
-      Unique composition coupling attains any separation target; unique hesitance attains any Eotvos target.
+      The unrestricted algebraic drive gives a unique coupling for a signed
+      displacement target and a unique hesitance for an Eötvös target
+      under the stated nonzero factors and denominator conditions.
   - declaration: LeanPool.EquivalencePrincipleInterface.eventual_separation_exceedance
     informal: >-
       Nonzero differential acceleration eventually exceeds every bound in its direction; null rest never moves.
   - declaration: LeanPool.EquivalencePrincipleInterface.null_fall_attainment
     informal: >-
-      Null separation drifts exactly linearly; rest meeting under nonzero differential acceleration only at step zero; deviation exact.
+      With zero differential acceleration, signed relative displacement is
+      affine in the step count. Under nonzero differential acceleration and
+      nonzero step size, a rest trajectory meets its initial displacement
+      only at step zero.
   - declaration: LeanPool.EquivalencePrincipleInterface.width_coupling_regimes
     informal: >-
       Zero width and equal couplings exact universality; width against scale fixes hesitance against one half; readout increasing in width.
@@ -120,13 +126,44 @@ main_results:
       Readout strictly inside unit magnitude at unit couplings, below hesitance-gap and gap-over-sum bounds; differential bounded by field times gap.
   - declaration: LeanPool.EquivalencePrincipleInterface.readout_obstructions
     informal: >-
-      Product degeneracy, common-shift blindness of separation, single-body and readout-alone obstructions with witnesses.
+      The differential-acceleration product gives degeneracy, and a common
+      coupling shift leaves signed relative displacement unchanged. The
+      single-body and ratio-only obstructions have explicit witnesses.
   - declaration: LeanPool.EquivalencePrincipleInterface.falsification_kill_criteria
     informal: >-
-      Exact kill shapes: null condition, curvature sign, three-body closure, field cancellation, quadratic deviation growth. Mismatch kills, no refit.
+      The declared model gives the null condition, signed displacement
+      curvature law, three-body closure, field cancellation, and quadratic
+      deviation growth under their respective hypotheses.
   - declaration: LeanPool.EquivalencePrincipleInterface.capstone_equivalence_principle_interface
     informal: >-
-      Capstone: zero-width universality, positive readout, closed form, driven attainment, exceedance, saturation, obstruction. Candidate only.
+      The capstone combines zero-width universality, a positive ratio at
+      ordered couplings with positive width and denominator, signed
+      displacement evolution with its algebraic drive, and saturation.
+  - declaration: LeanPool.EquivalencePrincipleInterface.physical_eotvos_fixed_couplings_iff
+    informal: >-
+      With positive field and scale and fixed nonnegative couplings, the attainable
+      ratios at nonnegative finite widths form a half-open interval between zero
+      (included) and the limiting ratio (excluded), with orientation given by
+      the coupling ordering. Equal couplings give only zero.
+  - declaration: LeanPool.EquivalencePrincipleInterface.physical_eotvos_unit_couplings_iff
+    informal: >-
+      With positive field and scale, nonnegative width, and both couplings in
+      [0, 1], the exact attainable ratio range is (-2/3, 2/3).
+  - declaration: LeanPool.EquivalencePrincipleInterface.physical_readouts_identify_accelerations
+    informal: >-
+      At positive field and scale, a nonzero step size, and a nonzero Eötvös
+      ratio, the ratio and the signed displacement second difference determine
+      both modeled accelerations for any admissible explanation.
+  - declaration: LeanPool.EquivalencePrincipleInterface.physical_nonzero_readouts_feasible_iff
+    informal: >-
+      For positive field and scale and nonzero step size and ratio, the two
+      observations are simultaneously feasible exactly when both reconstructed
+      accelerations lie in [g, 2g).
+  - declaration: LeanPool.EquivalencePrincipleInterface.physical_zero_readout_feasible_iff
+    informal: >-
+      For positive field and scale, a zero Eötvös ratio and a signed displacement
+      second difference are feasible together exactly when the second
+      difference is zero.
 
 tags:
   - mathematical-physics

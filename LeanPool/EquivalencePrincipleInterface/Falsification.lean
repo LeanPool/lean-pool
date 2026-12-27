@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -16,7 +17,7 @@ physical values.
 
 Obstructions proved, not hidden: one differential
 fall cannot separate field, hesitance, and coupling
-gap, because only their product enters; separation
+gap, because only their product enters; signed displacement
 evolution is blind to a common coupling shift while
 the Eötvös readout is not; one body's acceleration
 cannot separate field from coupling; the Eötvös
@@ -174,7 +175,7 @@ theorem kill_three_body_shape
 /-! ## Main declarations: falsification -/
 
 /-- Main: readout obstructions. One differential fall
-sees only the field-hesitance-gap product, separation
+sees only the field-hesitance-gap product, signed displacement
 is blind to common coupling shifts that the Eötvös
 readout sees, one body cannot separate field from
 coupling, and the readout alone cannot fix hesitance
@@ -251,7 +252,7 @@ theorem falsification_kill_criteria
 
 /-- Main capstone: exact universality at zero width,
 closed-form pair evolution with exact curvature,
-driven coupling attainment of any separation target,
+driven coupling attainment of any signed displacement target,
 eventual exceedance under nonzero differential
 acceleration, readout saturation inside unit
 magnitude at unit couplings, and the product

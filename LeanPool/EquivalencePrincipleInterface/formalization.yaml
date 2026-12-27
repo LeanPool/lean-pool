@@ -1,28 +1,36 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 
 version: "v0.4"
 
 project:
-  name: "Equivalence principle interface: composition-dependent fall, Eotvos readout, pair evolution attains targets"
+  name: "Equivalence principle interface: physical readout ranges and pair observations"
   description: >-
-    Exact rational candidate formalization. Declared field, width,
-    scale, couplings, step size, initial separation and relative
-    velocity, targets and bounds; no added numbers. Known Eotvos
-    readout 2(a1-a2)/(a1+a2) for two bodies in the same field,
-    zero exactly at equal accelerations, with the qualitative
-    universality record cited only. Candidate hesitance fraction
-    sigma/(H+sigma) with composition coupling gives exact
-    universality exactly at zero width or equal couplings,
-    differential acceleration and readout sign, three-body
-    closure, field and width scaling, semi-implicit pair-fall
-    evolution with closed forms, curvature and modified-energy
-    invariant, driven attainment, eventual exceedance,
-    saturation bounds, obstructions and kill criteria.
+    An exact rational candidate model assigns each composition an acceleration
+    g(1 + c h), where h = sigma/(H + sigma). A finite nonnegative width sigma at
+    positive scale H gives 0 ≤ h < 1. At positive field and fixed nonnegative
+    couplings, the Eötvös ratio ranges from zero to its sign-dependent open
+    limiting endpoint. Allowing both couplings in [0, 1] gives the exact range
+    (-2/3, 2/3). Pair evolution tracks signed relative displacement. At a nonzero
+    step size, a nonzero Eötvös ratio and a signed displacement second difference
+    determine the two accelerations. The pair of observations is feasible
+    exactly when both reconstructed accelerations lie in [g, 2g). A zero ratio
+    is feasible together with a curvature exactly when the curvature is zero.
+    The algebraic drive identities also cover parameters outside the admissible
+    domain under their denominator conditions. MICROSCOPE is cited for the
+    conventional measurement. Physical realization of the candidate model
+    remains open.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: EquivalencePrincipleInterface original Lean formalization
+    authors: ["Joe Bolle", "Kai"]
+    id: https://github.com/malahydeal/lean-pool/tree/7af7e17c8878c3037a87f02254e77d53557b6e52/LeanPool/EquivalencePrincipleInterface
+    type: software
+    relationship: adapts
+    license: Apache-2.0
+    note: Source of the stipulated interface acceleration and signed displacement update.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -46,27 +54,26 @@ sources:
     id: "https://doi.org/10.1103/PhysRevLett.129.121102"
     type: "paper"
     relationship: "background"
+    location: Equations (1) and (2) and the differential electrostatic measurement.
     note: >-
-      Physical Review Letters 129, 121102 (2022). Cited for the
-      qualitative record only: free-fall universality tests keep
-      returning the Eotvos readout consistent with zero for
-      different compositions. No measured value from it is used
-      anywhere in the formalization.
+      Physical Review Letters 129, 121102 (2022). Equation (1) defines the
+      conventional normalized acceleration difference. The experiment
+      estimates its small-violation approximation from differential
+      electrostatic measurements. The citation supplies measurement context;
+      interface and trajectory laws are stipulated separately.
 
 classification:
   msc2020: ["83C10", "83D05"]
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate
-    model only. Field, width, scale, couplings, step size,
-    initial separation and relative velocity, targets and bounds
-    are declared inputs; no values are assigned and no data is
-    invented. The known relation used is the Eotvos readout
-    definition in declared dimensionless units. Whether a
-    physical interface realizes this hesitance and coupling
-    remains open; product, common-shift, single-body and
-    readout-alone obstructions are proved.
+    The physical range uses positive field and scale, finite nonnegative
+    width, and nonnegative couplings, with both couplings at most one for
+    the unit-coupling and joint-observation results. The sign law assumes
+    a positive normalized denominator. The displacement in pair evolution
+    is signed. The algebraic drive applies under its separate nonzero
+    conditions. Both recovered accelerations are identified by a nonzero
+    ratio and curvature, while the candidate realization remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -135,6 +142,26 @@ status:
       file: "LeanPool/EquivalencePrincipleInterface/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.physical_eotvos_fixed_couplings_iff"
+      file: "LeanPool/EquivalencePrincipleInterface/Observations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.physical_eotvos_unit_couplings_iff"
+      file: "LeanPool/EquivalencePrincipleInterface/Observations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.physical_readouts_identify_accelerations"
+      file: "LeanPool/EquivalencePrincipleInterface/Observations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.physical_nonzero_readouts_feasible_iff"
+      file: "LeanPool/EquivalencePrincipleInterface/Observations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.physical_zero_readout_feasible_iff"
+      file: "LeanPool/EquivalencePrincipleInterface/Observations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:
@@ -145,7 +172,8 @@ automation:
     - method: "agent"
       tool_setup: >-
         Kai (AI) wrote most of the Lean proofs and carried out
-        the formalization, audit, and LeanPool port.
+        the formalization, audit, and original LeanPool port. Codex proved
+        the admissible range and simultaneous-readout results.
   notes: >-
     AI provenance: Joe direction/design/review plus Kai
     formalization. Joe Bolle is responsible for the
