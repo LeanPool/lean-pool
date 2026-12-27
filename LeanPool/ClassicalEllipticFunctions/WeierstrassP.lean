@@ -23,7 +23,6 @@ and characterises `℘` among periodic functions.
 
 ## Main results
 
-* `deriv_derivWeierstrassP`: `℘'' = 6℘² − g₂/2` off the lattice;
 * `deriv_deriv_derivWeierstrassP`: `℘''' = 12℘℘'` off the lattice;
 * `derivPoly`, `natDegree_derivPoly`: the polynomials `P₀ = X`,
   `P_{n+1} = (6X² − g₂/2)P_n' + (4X³ − g₂X − g₃)P_n''`, of degree `n + 1` with leading
@@ -32,6 +31,13 @@ and characterises `℘` among periodic functions.
   `℘^{(2n+1)} = ℘' P_n'(℘)` off the lattice;
 * `eqOn_weierstrassP_of_periodic`: a function with the periods `ω₁`, `ω₂`, holomorphic off the
   lattice, with `f z − 1/z² → 0` as `z → 0`, is `℘` off the lattice (Liouville).
+
+## Implementation notes
+
+The identity `℘'' = 6℘² − g₂/2` is proved here as a private lemma: Tau Ceti proves it as
+`PeriodPair.deriv_derivWeierstrassP` (`TauCeti.Analysis.SpecialFunctions.Elliptic.AdditionTheorem`),
+but that module imports Tau Ceti's `PeriodPair.weierstrassZeta`, which clashes with the
+`PeriodPair.weierstrassZeta` of the `Chudnovsky` project imported by this project.
 -/
 
 @[expose] public section
@@ -51,12 +57,12 @@ theorem isPreconnected_compl_lattice : IsPreconnected (L.lattice : Set ℂ)ᶜ :
   (Set.Countable.isConnected_compl_of_one_lt_rank (by simp)
     (countable_of_Lindelof_of_discrete (X := L.lattice))).isPreconnected
 
-theorem hasDerivAt_weierstrassP {z : ℂ} (hz : z ∉ L.lattice) :
+private theorem hasDerivAt_weierstrassP {z : ℂ} (hz : z ∉ L.lattice) :
     HasDerivAt ℘[L] (℘'[L] z) z := by
   have := ((L.analyticOnNhd_weierstrassP z hz).differentiableAt).hasDerivAt
   rwa [L.deriv_weierstrassP] at this
 
-theorem hasDerivAt_derivWeierstrassP {z : ℂ} (hz : z ∉ L.lattice) :
+private theorem hasDerivAt_derivWeierstrassP {z : ℂ} (hz : z ∉ L.lattice) :
     HasDerivAt ℘'[L] (deriv ℘'[L] z) z :=
   (L.analyticOnNhd_derivWeierstrassP z hz).differentiableAt.hasDerivAt
 
@@ -79,8 +85,9 @@ theorem not_eqOn_derivWeierstrassP_zero : ¬ Set.EqOn ℘'[L] 0 (L.lattice : Set
 
 /-- `℘'' = 6℘² − g₂/2` off the lattice. Differentiating the differential equation gives
 `2℘'(℘'' − 6℘² + g₂/2) = 0`; `℘'` does not vanish identically and the complement of the lattice
-is connected. -/
-theorem deriv_derivWeierstrassP {z : ℂ} (hz : z ∉ L.lattice) :
+is connected. Tau Ceti's `PeriodPair.deriv_derivWeierstrassP` is the same identity; it is not
+imported because of the `weierstrassZeta` clash with the `Chudnovsky` project. -/
+private theorem deriv_derivWeierstrassP {z : ℂ} (hz : z ∉ L.lattice) :
     deriv ℘'[L] z = 6 * ℘[L] z ^ 2 - L.g₂ / 2 := by
   have hU := isOpen_compl_lattice L
   have hP : AnalyticOnNhd ℂ ℘[L] (L.lattice : Set ℂ)ᶜ := L.analyticOnNhd_weierstrassP

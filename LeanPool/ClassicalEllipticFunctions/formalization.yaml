@@ -4,11 +4,11 @@ project:
   name: Classical identities for the Weierstrass functions and Jacobi's odd theta
     function
   description: For a lattice L in the complex plane, the Weierstrass function satisfies
-    ℘'' = 6℘² − g₂/2 and ℘''' = 12℘℘', its derivative of order 2n is a polynomial
+    ℘''' = 12℘℘', its derivative of order 2n is a polynomial
     P_n(℘) of degree n + 1 with leading coefficient (2n + 1)! and its derivative of
     order 2n + 1 is ℘'P_n'(℘), and it is the only doubly periodic function holomorphic
     off L with ℘(z) − 1/z² → 0 at 0. Comparing Laurent coefficients in the differential
-    equation gives the recursion between the Eisenstein sums, G₈ = 3G₄²/7, G₁₀ = 5G₄G₆/11,
+    equation ℘'' = 6℘² − g₂/2 gives the recursion between the Eisenstein sums, G₈ = 3G₄²/7, G₁₀ = 5G₄G₆/11,
     and G_n ∈ ℚ[G₄, G₆] for n ≥ 3. For the Weierstrass ζ and σ functions of the Chudnovsky
     project, ζ(z) = 1/z − Σ_{k≥1} G_{2k+2} z^{2k+1} for ‖z‖ less than the norm of every nonzero
     period, ζ(z + mω₁ + nω₂) = ζ(z) + mη₁ + nη₂, so that the quasi-period η(l) = ζ(z + l) −
@@ -65,7 +65,7 @@ status:
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
-  - declaration: LeanPool.ClassicalEllipticFunctions.deriv_derivWeierstrassP
+  - declaration: LeanPool.ClassicalEllipticFunctions.deriv_deriv_derivWeierstrassP
   - declaration: LeanPool.ClassicalEllipticFunctions.exists_iteratedDeriv_weierstrassP
   - declaration: LeanPool.ClassicalEllipticFunctions.eqOn_weierstrassP_of_periodic
   - declaration: LeanPool.ClassicalEllipticFunctions.G_recursion
@@ -82,7 +82,6 @@ status:
   - declaration: LeanPool.ClassicalEllipticFunctions.G_eq_zero_of_mul_lattice
   - declaration: LeanPool.ClassicalEllipticFunctions.squareLattice_g₃
   - declaration: LeanPool.ClassicalEllipticFunctions.hexLattice_g₂
-  - declaration: LeanPool.ClassicalEllipticFunctions.deriv_deriv_derivWeierstrassP
   - declaration: LeanPool.ClassicalEllipticFunctions.leadingCoeff_derivPoly
   - declaration: LeanPool.ClassicalEllipticFunctions.G_eight
   - declaration: LeanPool.ClassicalEllipticFunctions.G_ten

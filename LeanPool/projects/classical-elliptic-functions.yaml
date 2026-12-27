@@ -1,10 +1,10 @@
 slug: classical-elliptic-functions
 title: Classical identities for the Weierstrass functions and Jacobi's odd theta function
-summary: For a lattice L in the complex plane, the Weierstrass function satisfies ℘'' = 6℘² −
-  g₂/2 and ℘''' = 12℘℘', its derivative of order 2n is a polynomial P_n(℘) of degree n + 1 with
-  leading coefficient (2n + 1)! and its derivative of order 2n + 1 is ℘'P_n'(℘), and it is the only
-  doubly periodic function holomorphic off L with ℘(z) − 1/z² → 0 at 0. Comparing Laurent
-  coefficients in the differential equation gives the recursion between the Eisenstein sums,
+summary: For a lattice L in the complex plane, the Weierstrass function satisfies ℘''' = 12℘℘',
+  its derivative of order 2n is a polynomial P_n(℘) of degree n + 1 with leading coefficient
+  (2n + 1)! and its derivative of order 2n + 1 is ℘'P_n'(℘), and it is the only doubly periodic
+  function holomorphic off L with ℘(z) − 1/z² → 0 at 0. Comparing Laurent coefficients in the
+  differential equation ℘'' = 6℘² − g₂/2 gives the recursion between the Eisenstein sums,
   G₈ = 3G₄²/7, G₁₀ = 5G₄G₆/11, and G_n ∈ ℚ[G₄, G₆] for n ≥ 3. For the Weierstrass ζ
   and σ functions of the Chudnovsky project, ζ(z) = 1/z − Σ_{k≥1} G_{2k+2} z^{2k+1} for ‖z‖ less
   than the norm of every nonzero period, ζ(z + mω₁ + nω₂) = ζ(z) + mη₁ + nη₂, so that the
@@ -29,7 +29,7 @@ license: Apache-2.0
 status: verified
 provenance: AI
 main_declarations:
-- LeanPool.ClassicalEllipticFunctions.deriv_derivWeierstrassP
+- LeanPool.ClassicalEllipticFunctions.deriv_deriv_derivWeierstrassP
 - LeanPool.ClassicalEllipticFunctions.exists_iteratedDeriv_weierstrassP
 - LeanPool.ClassicalEllipticFunctions.eqOn_weierstrassP_of_periodic
 - LeanPool.ClassicalEllipticFunctions.G_recursion
@@ -47,8 +47,6 @@ main_declarations:
 - LeanPool.ClassicalEllipticFunctions.squareLattice_g₃
 - LeanPool.ClassicalEllipticFunctions.hexLattice_g₂
 main_results:
-- declaration: LeanPool.ClassicalEllipticFunctions.deriv_derivWeierstrassP
-  informal: Off the lattice, the second derivative of the Weierstrass function is ℘'' = 6℘² − g₂/2.
 - declaration: LeanPool.ClassicalEllipticFunctions.deriv_deriv_derivWeierstrassP
   informal: Off the lattice, ℘''' = 12℘℘'.
 - declaration: LeanPool.ClassicalEllipticFunctions.exists_iteratedDeriv_weierstrassP

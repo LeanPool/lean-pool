@@ -92,8 +92,14 @@ theorem sq_mul_deriv_deriv_weierstrassPExcept {z : ℂ} (hz : z ∉ L.lattice) :
     have := L.derivWeierstrassPExcept_def ⟨0, zero_mem _⟩ w
     simpa using this
   have hP' : HasDerivAt ℘'[L] (6 * ℘[L] z ^ 2 - L.g₂ / 2) z := by
-    rw [← deriv_derivWeierstrassP L hz]
-    exact hasDerivAt_derivWeierstrassP L hz
+    have h2 := iteratedDeriv_even_weierstrassP L 1 hz
+    rw [show 2 * 1 = 1 + 1 from rfl, iteratedDeriv_succ, iteratedDeriv_one,
+      L.deriv_weierstrassP] at h2
+    simp only [derivPoly, Polynomial.derivative_X, Polynomial.derivative_one, mul_one, mul_zero,
+      add_zero, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow,
+      Polynomial.eval_X] at h2
+    rw [← h2]
+    exact (L.analyticOnNhd_derivWeierstrassP z hz).differentiableAt.hasDerivAt
   have hinv : HasDerivAt (fun w : ℂ => 2 / w ^ 3) (-6 / z ^ 4) z := by
     have := ((hasDerivAt_pow 3 z).inv (pow_ne_zero 3 hz0)).const_mul 2
     convert this using 1

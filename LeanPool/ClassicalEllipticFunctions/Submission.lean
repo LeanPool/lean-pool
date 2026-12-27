@@ -18,9 +18,10 @@ challenge_pair
 open Complex Filter PeriodPair Polynomial LeanPool.ClassicalEllipticFunctions
 open scoped Nat Real Topology
 
-public theorem problem_deriv_derivWeierstrassP :
-    ∀ (L : PeriodPair) {z : ℂ}, z ∉ L.lattice → deriv ℘'[L] z = 6 * ℘[L] z ^ 2 - L.g₂ / 2 :=
-  _root_.LeanPool.ClassicalEllipticFunctions.deriv_derivWeierstrassP
+public theorem problem_deriv_deriv_derivWeierstrassP :
+    ∀ (L : PeriodPair) {z : ℂ}, z ∉ L.lattice →
+      deriv (deriv ℘'[L]) z = 12 * ℘[L] z * ℘'[L] z :=
+  _root_.LeanPool.ClassicalEllipticFunctions.deriv_deriv_derivWeierstrassP
 
 public theorem problem_exists_iteratedDeriv_weierstrassP :
     ∀ (L : PeriodPair) (n : ℕ),

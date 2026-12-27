@@ -20,7 +20,7 @@ public import LeanPool.ClassicalEllipticFunctions.SpecialLattices
 Source: url:https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/7be685a1013fd858c3273164d5514ccf0cd7908a/Grothendieck/AlgebraicGeometry/Folder62Classical.lean
 Authors: Michel Hua
 Status: verified
-Main declarations: `LeanPool.ClassicalEllipticFunctions.deriv_derivWeierstrassP`,
+Main declarations: `LeanPool.ClassicalEllipticFunctions.deriv_deriv_derivWeierstrassP`,
   `LeanPool.ClassicalEllipticFunctions.exists_iteratedDeriv_weierstrassP`,
   `LeanPool.ClassicalEllipticFunctions.eqOn_weierstrassP_of_periodic`,
   `LeanPool.ClassicalEllipticFunctions.G_recursion`,
@@ -52,10 +52,12 @@ functions, `ζ' = −℘`, `σ'/σ = ζ`, the quasi-periods `η₁`, `η₂` wit
 that follow. It declares no `ζ` or `σ` function and no quasi-period map of its own: its
 statements about `ζ` and `σ` are about those of the `Chudnovsky` project.
 
-* `LeanPool.ClassicalEllipticFunctions.WeierstrassP`: `℘'' = 6℘² − g₂/2`, `℘''' = 12℘℘'`, the
-  polynomials `P_n` of degree `n + 1` with `℘^{(2n)} = P_n(℘)` and `℘^{(2n+1)} = ℘'P_n'(℘)`, and
-  the characterisation of `℘` as the only doubly periodic function, holomorphic off the lattice,
-  with principal part `1/z²` and no constant term at `0`;
+* `LeanPool.ClassicalEllipticFunctions.WeierstrassP`: `℘''' = 12℘℘'`, the polynomials `P_n` of
+  degree `n + 1` with `℘^{(2n)} = P_n(℘)` and `℘^{(2n+1)} = ℘'P_n'(℘)`, and the characterisation
+  of `℘` as the only doubly periodic function, holomorphic off the lattice, with principal part
+  `1/z²` and no constant term at `0` (the identity `℘'' = 6℘² − g₂/2` used here is Tau Ceti's
+  `PeriodPair.deriv_derivWeierstrassP`, reproved as a private lemma because that module cannot be
+  imported alongside the `Chudnovsky` project);
 * `LeanPool.ClassicalEllipticFunctions.Eisenstein`: the recursion
   `(m + 4)(m − 1)(m + 6) G_{m+5} = 6 Σ_{i<m} (i + 2)(m + 1 − i) G_{i+3} G_{m+2−i}`, `G₈ = 3G₄²/7`,
   `G₁₀ = 5G₄G₆/11`, and `G_n ∈ ℚ[G₄, G₆]` for `n ≥ 3`;

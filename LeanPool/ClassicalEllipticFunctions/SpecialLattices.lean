@@ -20,7 +20,6 @@ lattice `ℤ + ℤi` (`u = i`) this gives `G₆ = 0`, hence `g₃ = 0`; for the 
 ## Main results
 
 * `G_eq_zero_of_mul_lattice`: `G_n(L) = 0` when `uL = L` and `uⁿ ≠ 1`;
-* `G_eq_of_lattice_eq`: `G_n` depends only on the lattice;
 * `squareLattice_g₃`: `g₃(ℤ + ℤi) = 0`;
 * `hexLattice_g₂`: `g₂(ℤ + ℤρ) = 0`.
 -/
@@ -30,11 +29,6 @@ lattice `ℤ + ℤi` (`u = i`) this gives `G₆ = 0`, hence `g₃ = 0`; for the 
 namespace LeanPool.ClassicalEllipticFunctions
 
 open Complex PeriodPair
-
-/-- `G_n` depends only on the lattice. -/
-theorem G_eq_of_lattice_eq {L L' : PeriodPair} (h : L.lattice = L'.lattice) (n : ℕ) :
-    L.G n = L'.G n :=
-  (LinearEquiv.ofEq _ _ h).toEquiv.tsum_eq (fun l : L'.lattice => ((l : ℂ) ^ n)⁻¹)
 
 /-- Multiplication by `u` on a lattice stable under `u` and `u⁻¹`. -/
 noncomputable def mulLatticeEquiv (L : PeriodPair) {u : ℂ} (hu0 : u ≠ 0)
