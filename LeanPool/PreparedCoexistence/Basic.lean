@@ -1,6 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -74,6 +74,10 @@ theorem mul_eq_zero_coex {a b : Rat} (h : a * b = 0) :
     have hinv : a⁻¹ * a = 1 := Rat.inv_mul_cancel a ha
     have e : b = a⁻¹ * (a * b) := by grind
     rw [e, h]; grind
+
+/-- Polynomial form of imported compensated energy, unfolding underlying definition explicitly. -/
+theorem compF_polynomial (S0 y : Rat) :
+    compF S0 y = (y - 361) ^ 6 / (4 * 19 ^ 8) + (S0 * S0 - y * y) / 4 := rfl
 
 /-- Square of a nonzero rational is positive. -/
 theorem sq_pos_of_ne_coex {k : Rat} (hk : k ≠ 0) :
@@ -218,12 +222,12 @@ for the other endpoint. -/
   u ^ 5 + u ^ 4 * v + u ^ 3 * v ^ 2 + u ^ 2 * v ^ 3
     + u * v ^ 4 + v ^ 5
 
-/-- Rational supporting line of coexistence slope
+/-- Rational minorant of coexistence slope
 `-361 / 2`, with intercept chosen from the derived integer
 bound `75241` for the squared coexistence displacement.
 Proved below to lie under the site energy everywhere, and
 within `1 / 4` of it at any common-tangent density. -/
-@[expose] def coexistLine (S0 y : Rat) : Rat :=
+@[expose] def minorantLine (S0 y : Rat) : Rat :=
   -361 * y / 2 + (S0 ^ 2 + 361 ^ 2) / 4
     - 75241 ^ 3 / (2 * 19 ^ 8)
 
@@ -255,7 +259,7 @@ theorem secant_slope_exact (S0 x y : Rat) (h : x ≠ y) :
   have hxy : x - y ≠ 0 := by grind
   have hyx : y - x ≠ 0 := by grind
   refine ⟨?_, ?_, ?_⟩ <;>
-    simp [secantSlope, compF, secantQuintic] <;> grind
+    simp only [secantSlope, compF_polynomial, secantQuintic] <;> grind
 
 /-- Tangent minus secant, factorized at both endpoints.
 At `x` the tangent quartic in `(u, v)` controls the gap;
@@ -272,7 +276,7 @@ theorem tangent_secant_difference_factorization
             / (4 * 19 ^ 8) - 1 / 4) := by
   have hxy : x - y ≠ 0 := by grind
   constructor <;>
-    simp [compFp, secantSlope, compF, tangentQuartic] <;> grind
+    simp only [secantSlope, compF_polynomial, compFp, tangentQuartic] <;> grind
 
 /-- The coexistence key factorization. The tangent quartic
 minus three times the slope quartic factors as
@@ -325,7 +329,7 @@ of a reflected pair vanishes term by term. -/
 theorem secant_reflected (S0 y : Rat) (h : y ≠ 361) :
     secantSlope S0 y (722 - y) = -361 / 2 := by
   have h1 : y - (722 - y) ≠ 0 := by grind
-  simp [secantSlope, compF] <;> grind
+  simp only [secantSlope, compF_polynomial] <;> grind
 
 /-- Tangent slope at a threshold density is `-361 / 2`.
 The threshold condition `3 * (y - 361)^4 = 19^8` turns the

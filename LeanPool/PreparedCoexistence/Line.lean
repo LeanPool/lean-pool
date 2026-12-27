@@ -1,6 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -20,7 +20,7 @@ profile in the squared displacement `t = (y - 361)^2`:
 `t^3 / (4 * 19^8) - t / 4`. That cubic in `t` has an exact
 sum-of-squares deficit identity around the derived integer
 `75241`, the upper end of the squared-displacement window,
-so the rational line `coexistLine` of slope `-361 / 2` lies
+so the rational line `minorantLine` of slope `-361 / 2` lies
 under the site energy at every density. At a common-tangent
 density the gap is positive but below `1 / 4`: the rational
 line is near-sharp exactly where coexistence sits, with the
@@ -47,40 +47,40 @@ open LeanPool.PreparedStability
 collapses the site energy to a constant plus a cubic in the
 squared displacement. The `S0` dependence is the constant
 shift `S0^2 / 4` only. -/
-theorem slope_line_identity (S0 y : Rat) :
+theorem minorant_identity (S0 y : Rat) :
     compF S0 y + 361 * y / 2
       = (S0 ^ 2 + 361 ^ 2) / 4
         + (y - 361) ^ 6 / (4 * 19 ^ 8) - (y - 361) ^ 2 / 4
     ∧ compF S0 y = compF 0 y + S0 ^ 2 / 4 := by
-  constructor <;> simp [compF] <;> grind
+  constructor <;> simp only [compF_polynomial] <;> grind
 
-/-- Deficit identity for the rational supporting line. The
-gap between site energy and `coexistLine` is a sum of
+/-- Deficit identity for the rational minorant. The
+gap between site energy and `minorantLine` is a sum of
 nonnegative terms over `4 * 19^8`: a squared deviation of
 the squared displacement from `75241`, plus the exact
 excess `61202 = 3 * 75241^2 - 19^8` times the squared
 displacement. -/
-theorem coexist_line_deficit (S0 y : Rat) :
-    compF S0 y - coexistLine S0 y
+theorem minorant_line_deficit (S0 y : Rat) :
+    compF S0 y - minorantLine S0 y
       = (((y - 361) ^ 2 - 75241) ^ 2
           * ((y - 361) ^ 2 + 150482)
         + 61202 * (y - 361) ^ 2) / (4 * 19 ^ 8) := by
-  simp [compF, coexistLine] <;> grind
+  simp only [compF_polynomial]; simp [minorantLine] <;> grind
 
 /-! ## Global lower bound -/
 
 /-- Global lower bound: the rational line of coexistence
 slope `-361 / 2` lies under the site energy at every
 density, with the exact deficit identity above. This is a
-supporting line for the whole energy, not only at a
+minorant for the whole energy, not only at a
 coexistence point. -/
-theorem slope_line_global_lower_bound (S0 y : Rat) :
-    coexistLine S0 y ≤ compF S0 y
-    ∧ compF S0 y - coexistLine S0 y
+theorem minorant_global_lower_bound (S0 y : Rat) :
+    minorantLine S0 y ≤ compF S0 y
+    ∧ compF S0 y - minorantLine S0 y
       = (((y - 361) ^ 2 - 75241) ^ 2
           * ((y - 361) ^ 2 + 150482)
         + 61202 * (y - 361) ^ 2) / (4 * 19 ^ 8) := by
-  have hdef := coexist_line_deficit S0 y
+  have hdef := minorant_line_deficit S0 y
   refine ⟨?_, hdef⟩
   have ht : 0 ≤ (y - 361) ^ 2 := sq_nonneg_coex _
   have hsq := sq_nonneg_coex ((y - 361) ^ 2 - 75241)
@@ -110,31 +110,31 @@ theorem slope_line_global_lower_bound (S0 y : Rat) :
 /-- Gap at a threshold density, exact form: the deficit of
 the rational line is `75241^3 / (2 * 19^8)` minus one sixth
 of the squared displacement. -/
-theorem coexist_line_gap_threshold (S0 y : Rat)
+theorem minorant_line_gap_threshold (S0 y : Rat)
     (h : 3 * (y - 361) ^ 4 = 19 ^ 8) :
-    compF S0 y - coexistLine S0 y
+    compF S0 y - minorantLine S0 y
       = 75241 ^ 3 / (2 * 19 ^ 8) - (y - 361) ^ 2 / 6 := by
-  have hid := (slope_line_identity S0 y).1
-  simp [coexistLine] at *
+  have hid := (minorant_identity S0 y).1
+  simp [minorantLine] at *
   grind
 
 /-! ## Near-sharp at coexistence -/
 
 /-- Near-sharp at coexistence. At both densities of a
-common-tangent pair, the rational supporting line is
+common-tangent pair, the rational minorant is
 strictly below the site energy but within `1 / 4` of it.
 The gap is controlled exactly by the squared-displacement
 window `75240 < t < 75241`. -/
-theorem slope_line_near_sharp_at_coexistence (S0 x y : Rat)
+theorem minorant_near_sharp_at_coexistence (S0 x y : Rat)
     (h : CommonTangent S0 x y) :
-    0 < compF S0 x - coexistLine S0 x
-    ∧ compF S0 x - coexistLine S0 x < 1 / 4
-    ∧ 0 < compF S0 y - coexistLine S0 y
-    ∧ compF S0 y - coexistLine S0 y < 1 / 4 := by
+    0 < compF S0 x - minorantLine S0 x
+    ∧ compF S0 x - minorantLine S0 x < 1 / 4
+    ∧ 0 < compF S0 y - minorantLine S0 y
+    ∧ compF S0 y - minorantLine S0 y < 1 / 4 := by
   have hth := common_tangent_threshold S0 x y h
   have hsq := coexistence_square_bounds S0 x y h
-  have hgapx := coexist_line_gap_threshold S0 x hth.1
-  have hgapy := coexist_line_gap_threshold S0 y hth.2
+  have hgapx := minorant_line_gap_threshold S0 x hth.1
+  have hgapy := minorant_line_gap_threshold S0 y hth.2
   refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
 
 /-! ## Mixture beats uniform -/
@@ -146,7 +146,7 @@ theorem reflected_average_exact (S0 x : Rat) :
     (compF S0 x + compF S0 (722 - x)) / 2
       = compF S0 361
         + (x - 361) ^ 6 / (4 * 19 ^ 8) - (x - 361) ^ 2 / 4 := by
-  simp [compF] <;> grind
+  simp only [compF_polynomial] <;> grind
 
 /-- Mixture beats uniform, exact amount. The equal mixture
 of a coexistence pair has mean site energy below the
@@ -199,8 +199,8 @@ theorem coexist_intercept_bounds (S0 x y : Rat)
         < (S0 ^ 2 + 361 ^ 2) / 4 - 75240 / 6 := by
   have hth := common_tangent_threshold S0 x y h
   have hsq := coexistence_square_bounds S0 x y h
-  have hidx := (slope_line_identity S0 x).1
-  have hidy := (slope_line_identity S0 y).1
+  have hidx := (minorant_identity S0 x).1
+  have hidy := (minorant_identity S0 y).1
   have htsq : (y - 361) ^ 2 = (x - 361) ^ 2 := by
     have hsum := (common_tangent_reflected S0 x y h).1
     grind
@@ -230,11 +230,11 @@ theorem mixture_line_segment (S0 x y a b : Rat)
   have hbound := coexist_intercept_bounds S0 x y h
   grind
 
-/-- The rational supporting line sits strictly below the
+/-- The rational minorant sits strictly below the
 exact coexistence intercept, by less than `1 / 4`: the
 intercept gap is the same near-sharp gap as at the
 densities themselves. -/
-theorem coexist_line_intercept_gap (S0 x y : Rat)
+theorem minorant_line_intercept_gap (S0 x y : Rat)
     (h : CommonTangent S0 x y) :
     0 < ((S0 ^ 2 + 361 ^ 2) / 4 - (x - 361) ^ 2 / 6)
         - ((S0 ^ 2 + 361 ^ 2) / 4
@@ -244,3 +244,58 @@ theorem coexist_line_intercept_gap (S0 x y : Rat)
             - 75241 ^ 3 / (2 * 19 ^ 8)) < 1 / 4 := by
   have hsq := coexistence_square_bounds S0 x y h
   constructor <;> grind
+
+/-- Strict affine minorant: gap is positive everywhere, so
+minorant touches nowhere and is not supporting line or envelope. -/
+theorem minorant_strict_gap (S0 y : Rat) :
+    0 < compF S0 y - minorantLine S0 y
+    ∧ compF S0 y - minorantLine S0 y
+      = (((y - 361) ^ 2 - 75241) ^ 2
+          * ((y - 361) ^ 2 + 150482)
+        + 61202 * (y - 361) ^ 2) / (4 * 19 ^ 8) := by
+  have hdef := minorant_line_deficit S0 y
+  refine ⟨?_, hdef⟩
+  rw [hdef]
+  by_cases hy : y = 361
+  · rw [hy]; grind
+  · have ht : 0 < (y - 361) ^ 2 :=
+      sq_pos_of_ne_coex (by grind)
+    have hsq := sq_nonneg_coex ((y - 361) ^ 2 - 75241)
+    have hprod := Rat.mul_nonneg hsq
+      (show (0 : Rat) ≤ (y - 361) ^ 2 + 150482 by grind)
+    have hterm : 0 < 61202 * (y - 361) ^ 2 :=
+      Rat.mul_pos (by grind) ht
+    have hnum : 0 < ((y - 361) ^ 2 - 75241) ^ 2
+        * ((y - 361) ^ 2 + 150482)
+        + 61202 * (y - 361) ^ 2 := by grind
+    have hinv : 0 < (4 * (19 : Rat) ^ 8)⁻¹ :=
+      Rat.inv_pos.mpr (by grind)
+    have e : (((y - 361) ^ 2 - 75241) ^ 2
+          * ((y - 361) ^ 2 + 150482)
+        + 61202 * (y - 361) ^ 2) / (4 * 19 ^ 8)
+        = (((y - 361) ^ 2 - 75241) ^ 2
+            * ((y - 361) ^ 2 + 150482)
+          + 61202 * (y - 361) ^ 2)
+          * (4 * (19 : Rat) ^ 8)⁻¹ := by grind
+    rw [e]
+    exact Rat.mul_pos hnum hinv
+
+theorem minorant_global_strict (S0 y : Rat) :
+    minorantLine S0 y < compF S0 y
+    ∧ compF S0 y - minorantLine S0 y
+      = (((y - 361) ^ 2 - 75241) ^ 2
+          * ((y - 361) ^ 2 + 150482)
+        + 61202 * (y - 361) ^ 2) / (4 * 19 ^ 8) := by
+  have h := minorant_strict_gap S0 y
+  exact ⟨by grind, h.2⟩
+
+/-- Minorant gap at integer pair 87, 635 is positive below 1/4. -/
+theorem minorant_gap_integer_pair (S0 : Rat) :
+    0 < compF S0 87 - minorantLine S0 87
+    ∧ compF S0 87 - minorantLine S0 87 < 1 / 4
+    ∧ 0 < compF S0 635 - minorantLine S0 635
+    ∧ compF S0 635 - minorantLine S0 635 < 1 / 4 := by
+  have h87 := (minorant_strict_gap S0 87).2
+  have h635 := (minorant_strict_gap S0 635).2
+  refine ⟨(minorant_strict_gap S0 87).1, ?_,
+    (minorant_strict_gap S0 635).1, ?_⟩ <;> grind
