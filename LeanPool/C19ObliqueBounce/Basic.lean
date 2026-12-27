@@ -6,8 +6,7 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.BounceInterface.C19
-public import LeanPool.BounceInterface.Interface
+import Mathlib.Algebra.Order.Field.Rat
 
 /-!
 # C19 oblique bounce: exact symbol of the 19-point stencil
@@ -22,125 +21,22 @@ C19 input (Greg D. Partin's published action; see
 `https://emergentphysicslab.com/blog/from-a-lattice-to-a-clock`):
 six face neighbors with weight 2, twelve edge neighbors with
 weight 1, `chi0 = 19`, area force coefficient `2 / 361`, local
-term `S = |Psi|^2 + |chi|^2`. Greg's merged Lorentz work treats
-the uniform-vacuum transport symbol
-`LeanDirac.c19TransportSymbol`, whose exact Cartesian-cosine
-form is eight times the six terms
-`(1 - cx) + (1 - cy) + (1 - cz) + (1 - cx * cy)
-  + (1 - cx * cz) + (1 - cy * cz)`
-at `cx = cos kx`, `cy = cos ky`, `cz = cos kz`. This package's
-`symbol` is `Lambda = sum w (1 - cos (k . n))`, exactly half
-that uniform transport symbol; `uniformSymbol` below states
-the Cartesian form in rationals and
-`uniform_symbol_eq_two_symbol` proves the factor. The new
-content here is different:
-the symbol on a *prepared density step* (Joe Bolle's compensated
-background from `BounceInterface`), at oblique transverse mode,
-where the reflection sign is no longer forced by the density
-step alone.
+term `S = |Psi|^2 + |chi|^2`. The rational polynomial `uniformSymbol`
+restates the Cartesian-cosine formula in `LeanLorentz.transport_cartesian`
+for Greg D. Partin's uniform-vacuum `LeanDirac.c19TransportSymbol`. The
+factor-two identity is between the two rational polynomials in this module.
+The zero-mode result is the rational-cosine specialization of
+`LeanDirac.c19_zero_forces_axis_cosines`. The transverse affine form supplies
+the coefficients for the prepared-step band and impedance calculations.
 
 Cosines are carried as rational variables `cx cy cz` in
 `[-1, 1]`, with the cosine addition pair identities as explicit
-hypotheses where neighbor sums are derived. Lean core has no
-trigonometry; nothing here smuggles it in. Candidate only.
-Claims only what is proved. No measured bounce is claimed.
+hypotheses where neighbor sums are derived.
 -/
 
 namespace LeanPool.C19ObliqueBounce
 
 public section
-
-open LeanPool.BounceInterface
-
-/-! ## Rational helpers -/
-
-theorem sq_nonneg_ob (k : Rat) : 0 ≤ k ^ 2 := by
-  by_cases h : 0 ≤ k
-  · have e : k ^ 2 = k * k := by grind
-    rw [e]; exact Rat.mul_nonneg h h
-  · have h' : 0 ≤ -k := by grind
-    have e : k ^ 2 = (-k) * (-k) := by grind
-    rw [e]; exact Rat.mul_nonneg h' h'
-
-theorem mul_pos_ob {a b : Rat} (ha : 0 < a) (hb : 0 < b) :
-    0 < a * b :=
-  Rat.mul_pos ha hb
-
-theorem mul_nonneg_ob {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    0 ≤ a * b :=
-  Rat.mul_nonneg ha hb
-
-theorem div_pos_ob {a b : Rat} (ha : 0 < a) (hb : 0 < b) :
-    0 < a / b := by
-  rw [Rat.lt_div_iff hb]; grind
-
-theorem lt_of_sq_lt_ob {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (h : a ^ 2 < b ^ 2) : a < b := by
-  by_cases hgoal : a < b
-  · exact hgoal
-  have hba : b ≤ a := by grind
-  have h1 : b * b ≤ a * b :=
-    Rat.mul_le_mul_of_nonneg_right hba hb
-  have h2 : a * b ≤ a * a :=
-    Rat.mul_le_mul_of_nonneg_left hba ha
-  have e1 : a ^ 2 = a * a := by grind
-  have e2 : b ^ 2 = b * b := by grind
-  grind
-
-theorem sq_lt_of_lt_ob {a b : Rat} (ha : 0 ≤ a) (hab : a < b) :
-    a ^ 2 < b ^ 2 := by
-  have hpos : 0 < (b - a) * (b + a) :=
-    mul_pos_ob (by grind) (by grind)
-  have e : (b - a) * (b + a) = b ^ 2 - a ^ 2 := by grind
-  grind
-
-theorem sq_lt_iff_ob {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    a ^ 2 < b ^ 2 ↔ a < b :=
-  ⟨lt_of_sq_lt_ob ha hb, fun h => sq_lt_of_lt_ob ha h⟩
-
-theorem abs_le_one_of_sq_le_ob {c : Rat} (h : c ^ 2 ≤ 1) :
-    -1 ≤ c ∧ c ≤ 1 := by
-  constructor
-  · by_cases hgoal : -1 ≤ c
-    · exact hgoal
-    · have h1 : (1 : Rat) ^ 2 < (-c) ^ 2 :=
-        sq_lt_of_lt_ob (by grind) (by grind)
-      grind
-  · by_cases hgoal : c ≤ 1
-    · exact hgoal
-    · have h1 : (1 : Rat) ^ 2 < c ^ 2 :=
-        sq_lt_of_lt_ob (by grind) (by grind)
-      grind
-
-theorem le_div_ob {a b c : Rat} (hc : 0 < c) :
-    a ≤ b / c ↔ a * c ≤ b := by
-  constructor
-  · intro h
-    have h1 := Rat.mul_le_mul_of_nonneg_right h
-      (by grind : (0 : Rat) ≤ c)
-    have e : b / c * c = b := by grind
-    grind
-  · intro h
-    by_cases hgoal : a ≤ b / c
-    · exact hgoal
-    · have hlt : b / c < a := by grind
-      rw [Rat.div_lt_iff hc] at hlt
-      grind
-
-theorem div_le_ob {a b c : Rat} (hc : 0 < c) :
-    a / c ≤ b ↔ a ≤ b * c := by
-  constructor
-  · intro h
-    have h1 := Rat.mul_le_mul_of_nonneg_right h
-      (by grind : (0 : Rat) ≤ c)
-    have e : a / c * c = a := by grind
-    grind
-  · intro h
-    by_cases hgoal : a / c ≤ b
-    · exact hgoal
-    · have hlt : b < a / c := by grind
-      rw [Rat.lt_div_iff hc] at hlt
-      grind
 
 /-! ## The stencil symbol, derived from neighbor pair sums -/
 
@@ -163,20 +59,13 @@ convention here matches the `BounceInterface` eigenvalue
 @[expose] def symbol (cx cy cz : Rat) : Rat :=
   faceSymbol cx cy cz + edgeSymbol cx cy cz
 
-/-- Uniform-vacuum Cartesian-cosine symbol, in rational cosine
-variables. At `cx = cos kx`, `cy = cos ky`, `cz = cos kz` this
-is the exact Cartesian-cosine form of Greg D. Partin's
-`LeanDirac.c19TransportSymbol` in the merged
-`LatticeDiracDerivation` work: eight times the three face terms
-and three edge-product terms. It is twice this package's
-`symbol`, proved in `uniform_symbol_eq_two_symbol`. -/
+/-- Rational restatement of the uniform-vacuum Cartesian polynomial from
+`LeanLorentz.transport_cartesian`, using independent cosine coordinates. -/
 @[expose] def uniformSymbol (cx cy cz : Rat) : Rat :=
   8 * ((1 - cx) + (1 - cy) + (1 - cz)
     + (1 - cx * cy) + (1 - cx * cz) + (1 - cy * cz))
 
-/-- Exact factor link to the uniform Cartesian-cosine symbol:
-the uniform transport symbol is twice the package symbol
-`Lambda`, with no convention ambiguity. -/
+/-- The uniform Cartesian-cosine polynomial is twice the normalized stencil polynomial. -/
 theorem uniform_symbol_eq_two_symbol (cx cy cz : Rat) :
     uniformSymbol cx cy cz = 2 * symbol cx cy cz := by
   unfold uniformSymbol symbol faceSymbol edgeSymbol; grind
@@ -263,11 +152,11 @@ theorem symbol_le_iso (cx cy cz : Rat)
       ≤ 12 * ((1 - cx) + (1 - cy) + (1 - cz)) := by
   rw [symbol_aniso]
   have h1 : 0 ≤ (1 - cx) * (1 - cy) :=
-    mul_nonneg_ob (by grind) (by grind)
+    Rat.mul_nonneg (by grind) (by grind)
   have h2 : 0 ≤ (1 - cx) * (1 - cz) :=
-    mul_nonneg_ob (by grind) (by grind)
+    Rat.mul_nonneg (by grind) (by grind)
   have h3 : 0 ≤ (1 - cy) * (1 - cz) :=
-    mul_nonneg_ob (by grind) (by grind)
+    Rat.mul_nonneg (by grind) (by grind)
   grind
 
 /-- The anisotropy correction vanishes exactly for axial modes:
@@ -280,9 +169,9 @@ theorem symbol_iso_of_axial (cx : Rat) :
 theorem pair_le_sq_ob (ux uy uz : Rat) :
     ux * uy + ux * uz + uy * uz
       ≤ ((ux + uy + uz) ^ 2) / 3 := by
-  have h1 : 0 ≤ (ux - uy) ^ 2 := sq_nonneg_ob _
-  have h2 : 0 ≤ (ux - uz) ^ 2 := sq_nonneg_ob _
-  have h3 : 0 ≤ (uy - uz) ^ 2 := sq_nonneg_ob _
+  have h1 : 0 ≤ (ux - uy) ^ 2 := sq_nonneg _
+  have h2 : 0 ≤ (ux - uz) ^ 2 := sq_nonneg _
+  have h3 : 0 ≤ (uy - uz) ^ 2 := sq_nonneg _
   have e : (ux + uy + uz) ^ 2
       = ux ^ 2 + uy ^ 2 + uz ^ 2
         + 2 * (ux * uy + ux * uz + uy * uz) := by grind
@@ -308,9 +197,9 @@ theorem prod_le_one_ob {a b : Rat}
     (ha1 : -1 ≤ a) (ha2 : a ≤ 1) (hb1 : -1 ≤ b) (hb2 : b ≤ 1) :
     a * b ≤ 1 := by
   have h1 : 0 ≤ (1 - a) * (1 + b) :=
-    mul_nonneg_ob (by grind) (by grind)
+    Rat.mul_nonneg (by grind) (by grind)
   have h2 : 0 ≤ (1 + a) * (1 - b) :=
-    mul_nonneg_ob (by grind) (by grind)
+    Rat.mul_nonneg (by grind) (by grind)
   grind
 
 /-- Symbol is nonnegative on the cosine cube, as a sum of
@@ -329,7 +218,8 @@ theorem symbol_nonneg (cx cy cz : Rat)
     prod_le_one_ob hy1 hy2 hz1 hz2
   grind
 
-/-- Symbol vanishes on the cube only at the zero mode. -/
+/-- Rational-cosine specialization of `LeanDirac.c19_zero_forces_axis_cosines`
+using the Cartesian formula in `LeanLorentz.transport_cartesian`. -/
 theorem symbol_eq_zero_iff (cx cy cz : Rat)
     (hx1 : -1 ≤ cx) (hx2 : cx ≤ 1)
     (hy1 : -1 ≤ cy) (hy2 : cy ≤ 1)
@@ -410,10 +300,9 @@ theorem symbol_of_B_zero (cx cy cz : Rat)
     symbol cx cy cz = 4 * transverseA cy cz := by
   rw [symbol_affine, hB]; grind
 
-/-- Main 1: exact symbol profile. Neighbor pair sums, closed
-form, axial recovery of the merged eigenvalue count, anisotropy
-identity, affine transverse reduction, and the exact factor-two
-link to the uniform Cartesian-cosine transport symbol. -/
+/-- The normalized Cartesian and axial formulas of `LeanLorentz.transport_cartesian`
+and `LeanLorentz.axial_transport_symbol`, with the anisotropy identity, transverse affine form,
+and factor-two identity between rational polynomials. -/
 theorem symbol_profile_exact (cx cy cz : Rat) :
     symbol cx cy cz
         = 4 * (6 - (cx + cy + cz)

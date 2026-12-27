@@ -6,7 +6,12 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import LeanPool.BounceInterface.C19
+public import LeanPool.BounceInterface.Interface
 public import LeanPool.C19ObliqueBounce.Impedance
+
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Algebra.Order.Ring.Basic
 
 /-!
 # Prepared step: reflection sign at oblique transverse mode
@@ -18,22 +23,10 @@ stepping by density ratio), the exact oblique impedance from
 `BounceInterface.Interface` (`reflect z1 z2 = (z2 - z1)/(z2+z1)`
 forced by pressure and flow continuity).
 
-Impedances `z1 z2` are carried as positive rationals whose
-squares equal the exact `zSq` values. That is the honest
-rational form for the general criterion: no square root is
-asserted to exist in `Rat` for arbitrary parameters, and every
-general sign conclusion is proved from the squares. The
-explicit witness below is stronger: its squared impedances
-`1` and `64 / 81` are realized by positive rational impedances
-`1` and `8 / 9`, with reflection exactly `-1 / 17`.
-
-Headline: on a prepared step with `rho1 < rho2`, reflection
-sign at fixed transverse mode and scaled energy is exactly the
-sign of `signBracket`. Axially that is always positive inside
-the band. At `cy = cz = 0` it flips in an explicit regime, with
-an explicit prepared witness. Existence and stability of the
-preparation in full C19 remain open, as in `BounceInterface`;
-nothing here upgrades that. Candidate only.
+The sign criterion assumes positive rational impedances `z1`, `z2` realizing
+the model squares `zSq`. Axially the bracket is positive at positive scaled
+energy. For the oblique witness it is negative, and the squares `1` and
+`64 / 81` are realized by `1` and `8 / 9`, giving reflection `-1 / 17`.
 -/
 
 namespace LeanPool.C19ObliqueBounce
@@ -50,33 +43,10 @@ theorem reflect_sign_of_sq (z1 z2 E rho1 rho2 cy cz : Rat)
     (0 < reflect z1 z2 ↔ zSq E rho1 cy cz < zSq E rho2 cy cz)
     ∧ (reflect z1 z2 = 0 ↔ zSq E rho1 cy cz = zSq E rho2 cy cz)
     ∧ (reflect z1 z2 < 0 ↔ zSq E rho2 cy cz < zSq E rho1 cy cz) := by
-  have hpos := reflect_pos_iff z1 z2 hz1 hz2
-  have hneg := reflect_neg_iff z1 z2 hz1 hz2
-  have hzero := reflect_eq_zero_iff z1 z2 hz1 hz2
-  have hlt : z1 < z2 ↔ zSq E rho1 cy cz < zSq E rho2 cy cz := by
-    rw [← hsq1, ← hsq2]
-    exact (sq_lt_iff_ob (by grind) (by grind)).symm
-  have hgt : z2 < z1 ↔ zSq E rho2 cy cz < zSq E rho1 cy cz := by
-    rw [← hsq1, ← hsq2]
-    exact (sq_lt_iff_ob (by grind) (by grind)).symm
-  have heq : z1 = z2 ↔ zSq E rho1 cy cz = zSq E rho2 cy cz := by
-    constructor
-    · intro h; rw [← hsq1, ← hsq2, h]
-    · intro h
-      rw [← hsq1, ← hsq2] at h
-      by_cases hh : z1 < z2
-      · have := (sq_lt_iff_ob (by grind : (0 : Rat) ≤ z1)
-          (by grind)).mpr hh
-        grind
-      · by_cases hh2 : z2 < z1
-        · have := (sq_lt_iff_ob (by grind : (0 : Rat) ≤ z2)
-            (by grind)).mpr hh2
-          grind
-        · grind
-  refine ⟨?_, ?_, ?_⟩
-  · rw [hpos, hlt]
-  · rw [hzero, heq]
-  · rw [hneg, hgt]
+  rw [← hsq1, ← hsq2, sq_lt_sq₀ hz1.le hz2.le, sq_lt_sq₀ hz2.le hz1.le,
+    sq_eq_sq₀ hz1.le hz2.le]
+  exact ⟨reflect_pos_iff z1 z2 hz1 hz2, reflect_eq_zero_iff z1 z2 hz1 hz2,
+    reflect_neg_iff z1 z2 hz1 hz2⟩
 
 /-- Main sign theorem on a prepared step. -/
 theorem prepared_reflect_sign (P : PreparedStep)
@@ -162,15 +132,6 @@ theorem witness_prepared_flip :
   refine ⟨oblique_witness_reflection, ?_, ?_, ?_, ?_, ?_⟩ <;>
     grind [oblique_witness_reflection]
 
-/-- Matching pair exists and is unique at the oblique
-impedances, importing the `BounceInterface` matching law. The
-reflection coefficient is forced by matching, not chosen. -/
-theorem oblique_matching_unique (z1 z2 r t : Rat)
-    (hz1 : z1 ≠ 0) (hz2 : z2 ≠ 0) (hsum : z2 + z1 ≠ 0)
-    (hm : Matching z1 z2 r t) :
-    r = reflect z1 z2 ∧ t = transmit z1 z2 :=
-  matching_unique z1 z2 hz1 hz2 hsum r t hm
-
 /-- Reflected energy is strictly between zero and one at a
 sign-flip point with positive impedances: the flip is a phase
 flip, not amplification. -/
@@ -178,20 +139,7 @@ theorem flip_energy_mem (z1 z2 : Rat)
     (hz1 : 0 < z1) (hz2 : 0 < z2)
     (hflip : reflect z1 z2 < 0) :
     0 < reflectedEnergy z1 z2 ∧ reflectedEnergy z1 z2 < 1 := by
-  constructor
-  · unfold reflectedEnergy
-    have h := sq_nonneg_ob (reflect z1 z2)
-    by_cases hh : reflect z1 z2 ^ 2 = 0
-    · exfalso
-      have h0 : reflect z1 z2 = 0 := by
-        by_cases hsign : 0 ≤ reflect z1 z2
-        · grind
-        · have hpos : 0 < -reflect z1 z2 := by grind
-          have hmul := mul_pos_ob hpos hpos
-          grind
-      grind
-    · grind
-  · exact reflectedEnergy_lt_one z1 z2 hz1 hz2
+  exact ⟨sq_pos_of_ne_zero (ne_of_lt hflip), reflectedEnergy_lt_one z1 z2 hz1 hz2⟩
 
 /-- Main 4: prepared-step profile. Sign criterion, axial board
 sign, oblique flip regime, compensation and stiffness ratio. -/

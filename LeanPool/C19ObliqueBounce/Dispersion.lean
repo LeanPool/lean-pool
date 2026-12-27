@@ -6,16 +6,17 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import LeanPool.BounceInterface.C19
 public import LeanPool.C19ObliqueBounce.Basic
+
+import Mathlib.Algebra.Order.Field.Rat
 
 /-!
 # Polarized dispersion on a prepared background, oblique mode
 
-In the polarized sector of `BounceInterface`, the linearized
-area force is `-(2 / 361) * rho * (weighted neighbor sum)`, so a
-plane mode with symbol `Lambda` and common local term `S`
-satisfies `omega^2 = S + (2 * rho / 361) * Lambda`. With the
-affine symbol `Lambda = 4 * (A - B * cx)` this becomes
+The model prescribes the polarized dispersion law
+`omega^2 = S + (2 * rho / 361) * Lambda` for the common local term `S`.
+With the affine stencil symbol `Lambda = 4 * (A - B * cx)` this becomes
 `omega^2 = S + (8 * rho / 361) * (A - B * cx)`.
 
 The scaled mode energy `E = (omega^2 - S) * 361 / 8` therefore
@@ -24,12 +25,7 @@ cosines and fixed `E`, each side's normal cosine is forced:
 `cx = (A - E / rho) / B` when `B ≠ 0`. A propagating mode needs
 `|cx| ≤ 1`, which is an exact band condition on `E`. Outside
 the band there is no propagating mode at that transverse mode
-and frequency; that obstruction is proved, not assumed.
-
-Tighter hypotheses throughout: polarized sector, prepared
-compensation with common `S`, positive density, transverse
-cosines in `[-1, 1]`, and `B > 0` wherever a band interval is
-stated as an interval. Candidate only.
+and frequency. The closed band uses positive density and `B > 0`.
 -/
 
 namespace LeanPool.C19ObliqueBounce
@@ -38,7 +34,7 @@ public section
 
 open LeanPool.BounceInterface
 
-/-- Polarized dispersion relation, squared frequency. -/
+/-- Squared frequency in the prescribed polarized dispersion model. -/
 @[expose] def omegaSq (S rho cx cy cz : Rat) : Rat :=
   S + (2 * rho / 361) * symbol cx cy cz
 
@@ -110,37 +106,12 @@ theorem band_iff (E rho cy cz : Rat)
       ↔ rho * (transverseA cy cz - transverseB cy cz) ≤ E
         ∧ E ≤ rho * (transverseA cy cz + transverseB cy cz) := by
   unfold cxOf
-  constructor
-  · rintro ⟨hlo, hhi⟩
-    have h1 : -transverseB cy cz ≤ transverseA cy cz - E / rho := by
-      have := Rat.mul_le_mul_of_nonneg_right hlo
-        (by grind : (0 : Rat) ≤ transverseB cy cz)
-      have e : (transverseA cy cz - E / rho) / transverseB cy cz
-          * transverseB cy cz = transverseA cy cz - E / rho := by grind
-      grind
-    have h2 : transverseA cy cz - E / rho ≤ transverseB cy cz := by
-      have := Rat.mul_le_mul_of_nonneg_right hhi
-        (by grind : (0 : Rat) ≤ transverseB cy cz)
-      have e : (transverseA cy cz - E / rho) / transverseB cy cz
-          * transverseB cy cz = transverseA cy cz - E / rho := by grind
-      grind
-    constructor
-    · have h3 : transverseA cy cz - transverseB cy cz ≤ E / rho := by grind
-      have h4 : (transverseA cy cz - transverseB cy cz) * rho ≤ E := by
-        rw [le_div_ob hrho] at h3; grind
-      grind
-    · have h3 : E / rho ≤ transverseA cy cz + transverseB cy cz := by grind
-      have h4 : E ≤ (transverseA cy cz + transverseB cy cz) * rho := by
-        rw [div_le_ob hrho] at h3; grind
-      grind
-  · rintro ⟨hlo, hhi⟩
-    have h1 : transverseA cy cz - transverseB cy cz ≤ E / rho := by
-      rw [le_div_ob hrho]; grind
-    have h2 : E / rho ≤ transverseA cy cz + transverseB cy cz := by
-      rw [div_le_ob hrho]; grind
-    constructor
-    · rw [le_div_ob hB]; grind
-    · rw [div_le_ob hB]; grind
+  rw [le_div_iff₀ hB, div_le_iff₀ hB, neg_one_mul, one_mul]
+  calc
+    _ ↔ transverseA cy cz - transverseB cy cz ≤ E / rho
+          ∧ E / rho ≤ transverseA cy cz + transverseB cy cz := by
+        constructor <;> intro h <;> grind
+    _ ↔ _ := by rw [le_div_iff₀ hrho, div_le_iff₀ hrho, mul_comm _ rho, mul_comm _ rho]
 
 /-- Endpoint assignment. At `E = rho * (A - B)` the forced
 cosine is `cx = 1` (band bottom, long normal wavelength); at
@@ -157,8 +128,7 @@ theorem cxOf_band_top (rho cy cz : Rat)
         rho cy cz = -1 := by
   unfold cxOf; grind
 
-theorem cxOf_band_centre (rho cy cz : Rat)
-    (hrho : rho ≠ 0) (_hB : transverseB cy cz ≠ 0) :
+theorem cxOf_band_centre (rho cy cz : Rat) (hrho : rho ≠ 0) :
     cxOf (rho * transverseA cy cz) rho cy cz = 0 := by
   unfold cxOf; grind
 
@@ -167,18 +137,11 @@ theorem cxOf_band_centre (rho cy cz : Rat)
 theorem band_axial (E rho : Rat) (hrho : 0 < rho) :
     (-1 ≤ cxOf E rho 1 1 ∧ cxOf E rho 1 1 ≤ 1)
       ↔ 0 ≤ E ∧ E ≤ 6 * rho := by
-  have h := band_iff E rho 1 1 hrho (by
-    unfold transverseB; grind)
-  have hA : transverseA 1 1 = 3 := by
-    unfold transverseA; grind
-  have hB : transverseB 1 1 = 3 := by
-    unfold transverseB; grind
-  rw [hA, hB] at h
-  constructor
-  · intro hh
-    have := h.mp hh; grind
-  · intro hh
-    apply h.mpr; grind
+  have hB : 0 < transverseB 1 1 := by rw [transverse_axial.2]; decide
+  have h := band_iff E rho 1 1 hrho hB
+  rw [transverse_axial.1, transverse_axial.2, show (3 : Rat) + 3 = 6 by grind,
+    mul_comm rho 6] at h
+  simpa using h
 
 /-- Oblique band at `cy = cz = 0`: `E` between `5 * rho` and
 `7 * rho`. The band has lifted off zero: at this transverse
@@ -186,18 +149,11 @@ mode there is no low-energy propagating normal mode at all. -/
 theorem band_zero_transverse (E rho : Rat) (hrho : 0 < rho) :
     (-1 ≤ cxOf E rho 0 0 ∧ cxOf E rho 0 0 ≤ 1)
       ↔ 5 * rho ≤ E ∧ E ≤ 7 * rho := by
-  have h := band_iff E rho 0 0 hrho (by
-    unfold transverseB; grind)
-  have hA : transverseA 0 0 = 6 := by
-    unfold transverseA; grind
-  have hB : transverseB 0 0 = 1 := by
-    unfold transverseB; grind
-  rw [hA, hB] at h
-  constructor
-  · intro hh
-    have := h.mp hh; grind
-  · intro hh
-    apply h.mpr; grind
+  have hB : 0 < transverseB 0 0 := by rw [transverse_zero.2]; decide
+  have h := band_iff E rho 0 0 hrho hB
+  rw [transverse_zero.1, transverse_zero.2, show (6 : Rat) - 1 = 5 by grind,
+    show (6 : Rat) + 1 = 7 by grind, mul_comm rho 5, mul_comm rho 7] at h
+  exact h
 
 /-- Two-sided propagation: one scaled energy propagates on both
 sides of a density step exactly when it lies in both bands.
@@ -234,9 +190,8 @@ theorem no_propagating_outside_band (E rho cx cy cz : Rat)
 
 /-- Degenerate transverse regime `B = 0`: dispersion does not
 see the normal cosine. Either every `cx` is a mode at the one
-scaled energy `E = rho * A`, or none is. Group velocity in the
-normal direction is zero in this regime; impedance matching
-below excludes it by hypothesis. -/
+scaled energy `E = rho * A`, or none is. The matching criterion
+requires `B ≠ 0`. -/
 theorem dispersion_B_zero (E rho cx cy cz : Rat)
     (hB : transverseB cy cz = 0) :
     (E = rho * (transverseA cy cz - transverseB cy cz * cx))

@@ -8,35 +8,19 @@ module
 
 public import LeanPool.C19ObliqueBounce.Prepared
 
+import Mathlib.Algebra.Order.Field.Rat
+
 /-!
 # Falsification, obstructions, and the capstone
 
-Kill criteria, stated as theorems so they cannot be softened
-later:
+At the witness step the axial and oblique modes give opposite squared-impedance
+orders at the same energy. The first axial square is zero there. The oblique
+witness realizes both squares by positive rationals and has reflection `-1 / 17`.
 
-1. Axial-only sign prediction dies obliquely. Any model that
-   predicts reflection sign from density order alone, at every
-   transverse mode, is refuted by the explicit witness: same
-   prepared step, axial sign positive, oblique sign negative.
-2. Outside the two-sided band there is no propagating mode on
-   at least one side. A claimed propagating reflection there,
-   at that transverse mode and energy, contradicts dispersion.
-3. At `B = 0` the normal group velocity vanishes and the
-   impedance formula is singular. No sign claim is made there;
-   a claimed finite impedance from this formula at `B = 0`
-   is outside the model.
-4. Equal densities give no flip and no bounce in squared
-   impedance at any transverse mode: the flip needs the step.
-5. The anisotropy correction is strictly positive off-axis:
-   a claimed exact isotropy of the finite-lattice symbol at a
-   genuinely oblique mode contradicts the symbol identity.
-   Long-wave isotropy is Greg's merged result; finite-mode
-   exact isotropy is false, and the correction term is exact.
-
-Capstone is a conjunction of the proved pieces, stated as such.
-Candidate only. No measured bounce, no full C19 preparation
-existence or stability, no interface-bond derivation from C19
-dynamics is claimed.
+The two closed bands can be disjoint. At `B = 0` the prescribed dispersion
+is independent of the normal cosine. Equal densities give equal squared
+impedances, and the stencil's finite-mode anisotropy is strict when two
+cosine defects are positive.
 -/
 
 namespace LeanPool.C19ObliqueBounce
@@ -45,9 +29,8 @@ public section
 
 open LeanPool.BounceInterface
 
-/-- Kill criterion 1: axial-only sign prediction is false.
-Same prepared witness step and scaled energy: axial squared
-impedance order follows density, oblique order opposes it. -/
+/-- At the same prepared step and energy, axial squared-impedance order follows
+density and oblique squared-impedance order opposes it. The first axial square is zero. -/
 theorem axial_only_sign_prediction_false :
     zSq 6 witnessStep.rho1 1 1 < zSq 6 witnessStep.rho2 1 1
     ∧ zSq 6 witnessStep.rho2 0 0 < zSq 6 witnessStep.rho1 0 0
@@ -111,11 +94,11 @@ theorem symbol_strict_below_iso (cx cy cz : Rat)
       < 12 * ((1 - cx) + (1 - cy) + (1 - cz)) := by
   rw [symbol_aniso]
   have h1 : 0 ≤ (1 - cx) * (1 - cy) :=
-    mul_nonneg_ob (by grind) (by grind)
+    Rat.mul_nonneg (by grind) (by grind)
   have h2 : 0 ≤ (1 - cx) * (1 - cz) :=
-    mul_nonneg_ob (by grind) (by grind)
+    Rat.mul_nonneg (by grind) (by grind)
   have h3 : 0 ≤ (1 - cy) * (1 - cz) :=
-    mul_nonneg_ob (by grind) (by grind)
+    Rat.mul_nonneg (by grind) (by grind)
   rcases hxy with hxy | hxy | hxy <;> grind
 
 /-- Two-sided band overlap can fail obliquely even when each
@@ -137,11 +120,10 @@ theorem axial_bands_overlap (rho1 rho2 : Rat)
   · exact ⟨3 * rho1, by grind, by grind, by grind⟩
   · exact ⟨3 * rho2, by grind, by grind, by grind⟩
 
-/-- Sign-flip regime is nonempty and open in the energy
-direction at the witness transverse mode: every scaled energy
-in `[50 / 9, 6]` flips at densities `1` and `10 / 9`, and both
-sides propagate throughout that interval. The flip is a regime,
-not a tuned point. -/
+/-- On `[50 / 9, 6]`, both forced cosines lie in the closed band and the denser
+side has the smaller squared impedance. The square on the denser side is zero
+at `50 / 9`. Above that endpoint both squares are positive, and negative
+reflection follows when positive rational impedances realize them. -/
 theorem sign_flip_regime_interval (E : Rat)
     (hlo : 50 / 9 ≤ E) (hhi : E ≤ 6) :
     zSq E (10 / 9) 0 0 < zSq E 1 0 0
@@ -164,12 +146,8 @@ theorem falsification_profile_exact :
     degenerate_transverse_regime 0 |>.1,
     fun E => oblique_bands_can_be_disjoint E⟩
 
-/-- Capstone, a conjunction stated as such: exact symbol,
-affine dispersion with exact band, impedance difference
-factorization with sign criterion, axial no-flip, oblique
-sign-flip witness with exact reflection `-1 / 17` on a prepared
-step, uniform Cartesian-cosine factor link, evanescent and
-degenerate obstructions. Candidate only. -/
+/-- Symbol formulas and impedance factorization, with opposite axial and oblique
+squared-impedance orders at the prepared witness and oblique reflection `-1 / 17`. -/
 theorem capstone_c19_oblique_bounce :
     (∀ cx cy cz, symbol cx cy cz
       = 4 * (transverseA cy cz - transverseB cy cz * cx))

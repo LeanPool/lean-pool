@@ -6,19 +6,18 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import LeanPool.BounceInterface.Interface
 public import LeanPool.C19ObliqueBounce.Dispersion
+
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Field.Rat
 
 /-!
 # Oblique impedance and the exact reflection-sign criterion
 
-For a plane mode, normal energy flux is proportional to
-`rho * B * sin (kx)`, where `B = 1 + cy + cz` is the transverse
-factor in the affine symbol and `sin (kx)^2 = 1 - cx^2`. The
-matching impedance in `BounceInterface` is therefore, up to a
-common positive factor shared by both sides at fixed transverse
-mode and frequency,
-
-`z^2 = rho^2 * (1 - cx^2)`.
+The model prescribes the squared impedance `z^2 = rho^2 * (1 - cx^2)`,
+with a common positive normalization for both sides. The algebra below
+uses this formula and the prescribed polarized dispersion law.
 
 Substituting the forced cosine `cx = (A - E / rho) / B` gives
 the exact rational form
@@ -31,15 +30,11 @@ at the same transverse mode and scaled energy,
 `zSq2 - zSq1 = (rho2 - rho1)
     * ((B^2 - A^2) * (rho1 + rho2) + 2 * A * E) / B^2`.
 
-Axially `A = B = 3`, the bracket is `6 * E > 0` inside the band,
-so impedance order always follows density order: the board sign
-cannot flip. Obliquely `A` can exceed `B` enough that the
-bracket goes negative, and then the denser side has the smaller
-impedance: reflection sign flips against the density step. A
-fully explicit rational witness is proved below. This is the
-distinguishing prediction of the package. Candidate only; the
-matching model is the declared `BounceInterface` matching, and
-full C19 interface-bond dynamics remain open.
+Axially `A = B = 3`, so the bracket is `6 * E`, positive when `E > 0`.
+For an oblique mode the bracket can be negative, reversing squared-impedance
+order. The `BounceInterface` matching law gives the same reflection sign when
+positive rational impedances realize both squares. An explicit witness is proved
+below.
 -/
 
 namespace LeanPool.C19ObliqueBounce
@@ -107,127 +102,19 @@ theorem zSq_order_iff (E rho1 rho2 cy cz : Rat)
     ∧ (zSq E rho2 cy cz < zSq E rho1 cy cz
         ↔ signBracket E rho1 rho2 cy cz < 0) := by
   have hdiff := zSq_diff_bracket E rho1 rho2 cy cz
-  have hB2 : 0 < transverseB cy cz ^ 2 := by
-    have h := sq_nonneg_ob (transverseB cy cz)
-    by_cases hh : transverseB cy cz ^ 2 = 0
-    · exfalso
-      have : transverseB cy cz = 0 := by
-        by_cases hsign : 0 ≤ transverseB cy cz
-        · by_cases hpos : 0 < transverseB cy cz
-          · have := mul_pos_ob hpos hpos
-            grind
-          · grind
-        · have hpos : 0 < -transverseB cy cz := by grind
-          have := mul_pos_ob hpos hpos
-          grind
-      exact hB this
-    · grind
-  have hsign : (0 < (rho2 - rho1)
-        * signBracket E rho1 rho2 cy cz
-        / (transverseB cy cz ^ 2)
-      ↔ 0 < signBracket E rho1 rho2 cy cz)
-    ∧ ((rho2 - rho1) * signBracket E rho1 rho2 cy cz
-        / (transverseB cy cz ^ 2) = 0
-      ↔ signBracket E rho1 rho2 cy cz = 0)
-    ∧ ((rho2 - rho1) * signBracket E rho1 rho2 cy cz
-        / (transverseB cy cz ^ 2) < 0
-      ↔ signBracket E rho1 rho2 cy cz < 0) := by
-    constructor
-    · constructor
-      · intro h
-        rw [Rat.lt_div_iff hB2] at h
-        by_cases hb : 0 < signBracket E rho1 rho2 cy cz
-        · exact hb
-        · exfalso
-          have hle : (rho2 - rho1)
-              * signBracket E rho1 rho2 cy cz ≤ 0 := by
-            have h1 := Rat.mul_le_mul_of_nonneg_left
-              (by grind : signBracket E rho1 rho2 cy cz ≤ 0)
-              (by grind : (0 : Rat) ≤ rho2 - rho1)
-            grind
-          grind
-      · intro h
-        rw [Rat.lt_div_iff hB2]
-        have := mul_pos_ob (by grind : (0 : Rat) < rho2 - rho1) h
-        grind
-    · constructor
-      · constructor
-        · intro h
-          by_cases hb : signBracket E rho1 rho2 cy cz = 0
-          · exact hb
-          · exfalso
-            have hne : (rho2 - rho1)
-                * signBracket E rho1 rho2 cy cz ≠ 0 := by
-              intro hh
-              have h1 : rho2 - rho1 = 0
-                  ∨ signBracket E rho1 rho2 cy cz = 0 := by
-                by_cases ha : rho2 - rho1 = 0
-                · exact Or.inl ha
-                · right
-                  have e : signBracket E rho1 rho2 cy cz
-                      = ((rho2 - rho1)
-                          * signBracket E rho1 rho2 cy cz)
-                        / (rho2 - rho1) := by grind
-                  rw [hh] at e; grind
-              rcases h1 with h1 | h1
-              · grind
-              · exact hb h1
-            have h2 : (rho2 - rho1)
-                * signBracket E rho1 rho2 cy cz
-                / (transverseB cy cz ^ 2) ≠ 0 := by
-              intro hh
-              apply hne
-              have e : (rho2 - rho1)
-                  * signBracket E rho1 rho2 cy cz
-                  = ((rho2 - rho1)
-                      * signBracket E rho1 rho2 cy cz
-                      / (transverseB cy cz ^ 2))
-                    * (transverseB cy cz ^ 2) := by grind
-              rw [hh] at e; grind
-            exact h2 h
-        · intro h
-          rw [h]; grind
-      · constructor
-        · intro h
-          rw [Rat.div_lt_iff hB2] at h
-          by_cases hb : signBracket E rho1 rho2 cy cz < 0
-          · exact hb
-          · exfalso
-            have hge : 0 ≤ (rho2 - rho1)
-                * signBracket E rho1 rho2 cy cz :=
-              mul_nonneg_ob (by grind) (by grind)
-            grind
-        · intro h
-          rw [Rat.div_lt_iff hB2]
-          have h1 : (rho2 - rho1)
-              * signBracket E rho1 rho2 cy cz < 0 := by
-            have h2 := Rat.mul_lt_mul_of_pos_left h
-              (by grind : (0 : Rat) < rho2 - rho1)
-            grind
-          grind
-  obtain ⟨hs1, hs2, hs3⟩ := hsign
-  refine ⟨?_, ?_, ?_⟩
-  · constructor
-    · intro h
-      apply hs1.mp
-      rw [← hdiff]; grind
-    · intro h
-      have := hs1.mpr h
-      rw [← hdiff] at this; grind
-  · constructor
-    · intro h
-      apply hs2.mp
-      rw [← hdiff]; grind
-    · intro h
-      have := hs2.mpr h
-      rw [← hdiff] at this; grind
-  · constructor
-    · intro h
-      apply hs3.mp
-      rw [← hdiff]; grind
-    · intro h
-      have := hs3.mpr h
-      rw [← hdiff] at this; grind
+  have hgap := sub_pos.mpr hrho
+  have hsquare := sq_pos_of_ne_zero hB
+  constructor
+  · rw [← sub_pos, hdiff, div_pos_iff_of_pos_right hsquare, mul_pos_iff_of_pos_left hgap]
+  constructor
+  · calc
+      _ ↔ zSq E rho2 cy cz - zSq E rho1 cy cz = 0 := eq_comm.trans sub_eq_zero.symm
+      _ ↔ _ := by
+        rw [hdiff, div_eq_zero_iff, mul_eq_zero]
+        simp [ne_of_gt hgap, ne_of_gt hsquare]
+  · rw [← sub_neg, hdiff, div_lt_iff₀ hsquare, zero_mul]
+    simpa only [mul_zero] using
+      (mul_lt_mul_iff_right₀ (b := signBracket E rho1 rho2 cy cz) (c := 0) hgap)
 
 /-! ## Axial regime: sign cannot flip -/
 
@@ -239,9 +126,8 @@ theorem signBracket_axial (E rho1 rho2 : Rat) :
     signBracket E rho1 rho2 1 1 = 6 * E := by
   unfold signBracket transverseA transverseB; grind
 
-/-- Axial no-flip: inside the axial band (`0 < E`, both sides
-propagating), denser side has strictly larger squared
-impedance. The board sign is forced axially. -/
+/-- With positive scaled energy the axial squared-impedance formula orders the
+squares by density. Reflection also requires positive realizing impedances. -/
 theorem zSq_axial_order (E rho1 rho2 : Rat)
     (hrho : rho1 < rho2) (hE : 0 < E) :
     zSq E rho1 1 1 < zSq E rho2 1 1 := by
@@ -257,10 +143,13 @@ ratio as `E` approaches zero and deviating at finite `E`. This
 is the exact finite-lattice correction behind the board value,
 with no limit taken. -/
 theorem zSq_axial_ratio (E rho1 rho2 : Rat)
-    (hE : E ≠ 0) (h1 : 6 * rho1 - E ≠ 0) :
+    (hE : E ≠ 0) :
     zSq E rho2 1 1 / zSq E rho1 1 1
       = (6 * rho2 - E) / (6 * rho1 - E) := by
-  rw [zSq_axial, zSq_axial]; grind
+  rw [zSq_axial, zSq_axial]
+  by_cases h : 6 * rho1 - E = 0
+  · simp [h]
+  · grind
 
 /-! ## Oblique regime: sign flips, explicit witness -/
 
@@ -273,22 +162,15 @@ theorem signBracket_zero_transverse (E rho1 rho2 : Rat) :
       = 12 * E - 35 * (rho1 + rho2) := by
   unfold signBracket transverseA transverseB; grind
 
-/-- At `cy = cz = 0`, sign flips exactly when
-`12 * E < 35 * (rho1 + rho2)`, inside the two-sided band
-`5 * rho2 ≤ E ≤ 7 * rho1` (for `rho1 < rho2`). Both conditions
-can hold together; the witness below is one exact point. -/
+/-- At `cy = cz = 0`, squared-impedance order reverses density order exactly
+when `12 * E < 35 * (rho1 + rho2)`. The witness below realizes both squares
+with positive rational impedances. -/
 theorem sign_flip_zero_transverse_iff (E rho1 rho2 : Rat)
     (hrho : rho1 < rho2) :
     zSq E rho2 0 0 < zSq E rho1 0 0
       ↔ 12 * E < 35 * (rho1 + rho2) := by
-  have h := (zSq_order_iff E rho1 rho2 0 0 hrho (by
-    unfold transverseB; grind)).2.2
-  rw [signBracket_zero_transverse] at h
-  constructor
-  · intro hh
-    have := h.mp hh; grind
-  · intro hh
-    apply h.mpr; grind
+  have hB : transverseB 0 0 ≠ 0 := by rw [transverse_zero.2]; exact one_ne_zero
+  rw [(zSq_order_iff E rho1 rho2 0 0 hrho hB).2.2, signBracket_zero_transverse, sub_neg]
 
 /-- Reflection coefficient for the two positive rational witness impedances. -/
 theorem oblique_witness_reflection : reflect 1 (8 / 9) = -1 / 17 := by
@@ -328,76 +210,23 @@ theorem axial_same_point_no_flip :
 
 /-! ## Impedance positivity is band membership -/
 
-/-- With `B > 0` and `rho > 0`, squared impedance is
-nonnegative exactly inside the propagating band, positive
-exactly in its interior, and zero exactly at band edges. -/
+/-- With positive density and transverse factor, the squared impedance is
+nonnegative exactly on the closed band. -/
 theorem zSq_nonneg_iff_band (E rho cy cz : Rat)
     (hrho : 0 < rho) (hB : 0 < transverseB cy cz) :
     0 ≤ zSq E rho cy cz
       ↔ rho * (transverseA cy cz - transverseB cy cz) ≤ E
         ∧ E ≤ rho * (transverseA cy cz + transverseB cy cz) := by
-  have hband := band_iff E rho cy cz hrho hB
-  have hz := zSq_eq_rho_sq E rho cy cz (by grind) (by grind)
-  constructor
-  · intro h
-    apply hband.mp
-    rw [hz] at h
-    have hsq : cxOf E rho cy cz ^ 2 ≤ 1 := by
-      by_cases hh : cxOf E rho cy cz ^ 2 ≤ 1
-      · exact hh
-      · exfalso
-        have h1 : rho ^ 2 * (1 - cxOf E rho cy cz ^ 2) < 0 := by
-          have h2 : (0 : Rat) < rho ^ 2 := by
-            have e2 : rho ^ 2 = rho * rho := by grind
-            rw [e2]; exact mul_pos_ob hrho hrho
-          have h3 := Rat.mul_lt_mul_of_pos_left
-            (by grind : (1 : Rat) - cxOf E rho cy cz ^ 2 < 0) h2
-          grind
-        grind
-    exact abs_le_one_of_sq_le_ob hsq
-  · intro h
-    have hcx := hband.mpr h
-    rw [hz]
-    apply mul_nonneg_ob (sq_nonneg_ob rho)
-    have h1 : cxOf E rho cy cz ^ 2 ≤ 1 := by
-      have hprod : 0 ≤ (1 - cxOf E rho cy cz)
-          * (1 + cxOf E rho cy cz) :=
-        mul_nonneg_ob (by grind) (by grind)
-      have e : (1 - cxOf E rho cy cz) * (1 + cxOf E rho cy cz)
-          = 1 - cxOf E rho cy cz ^ 2 := by grind
-      grind
-    grind
+  rw [← band_iff E rho cy cz hrho hB, zSq_eq_rho_sq E rho cy cz hrho.ne' hB.ne',
+    mul_nonneg_iff_of_pos_left (pow_pos hrho 2), sub_nonneg, sq_le_one_iff_abs_le_one, abs_le]
 
 theorem zSq_pos_of_interior (E rho cy cz : Rat)
-    (hrho : 0 < rho) (hB : 0 < transverseB cy cz)
+    (hB : 0 < transverseB cy cz)
     (hlo : rho * (transverseA cy cz - transverseB cy cz) < E)
     (hhi : E < rho * (transverseA cy cz + transverseB cy cz)) :
     0 < zSq E rho cy cz := by
-  have hband := band_iff E rho cy cz hrho hB
-  have hcx := hband.mpr ⟨by grind, by grind⟩
-  have hz := zSq_eq_rho_sq E rho cy cz (by grind) (by grind)
-  rw [hz]
-  apply mul_pos_ob
-  · have e2 : rho ^ 2 = rho * rho := by grind
-    rw [e2]; exact mul_pos_ob hrho hrho
-  have hne1 : cxOf E rho cy cz ≠ 1 := by
-    intro hh
-    have hspec := cxOf_spec E rho cy cz (by grind) (by grind)
-    rw [hh] at hspec
-    grind
-  have hne2 : cxOf E rho cy cz ≠ -1 := by
-    intro hh
-    have hspec := cxOf_spec E rho cy cz (by grind) (by grind)
-    rw [hh] at hspec
-    grind
-  have hsq : cxOf E rho cy cz ^ 2 < 1 := by
-    have hprod : 0 < (1 - cxOf E rho cy cz)
-        * (1 + cxOf E rho cy cz) :=
-      mul_pos_ob (by grind) (by grind)
-    have e : (1 - cxOf E rho cy cz) * (1 + cxOf E rho cy cz)
-        = 1 - cxOf E rho cy cz ^ 2 := by grind
-    grind
-  grind
+  unfold zSq
+  exact div_pos (mul_pos (by grind) (by grind)) (pow_pos hB 2)
 
 /-- Main 3: impedance profile. Exact squared impedance,
 difference factorization, sign criterion, axial no-flip. -/

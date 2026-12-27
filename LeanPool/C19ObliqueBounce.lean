@@ -41,41 +41,27 @@ MSC: 82B20, 35P25
 /-!
 # C19ObliqueBounce
 
-Exact oblique-mode bounce on a prepared C19 density step.
-Extension of the merged `BounceInterface`: full 19-point
-stencil symbol derived from neighbor pair sums, affine
-transverse reduction, closed cosine band for positive density
-and transverse factor, exact squared impedance, and the reflection-sign criterion
+Exact rational analysis of oblique modes on a prepared C19 density step.
+The polarized dispersion law and the squared impedance normalized by a
+common positive factor are inputs. The transverse affine stencil formula
+gives the forced normal cosine and the closed propagation band.
 
-`zSq2 - zSq1 = (rho2 - rho1) * signBracket / B^2`.
+For transverse cosines zero and densities `1` and `10 / 9`, both forced
+cosines lie in their closed bands on `[50 / 9, 6]`, and the denser side has
+smaller squared impedance. Its square is zero at `50 / 9`. On `(50 / 9, 6]`
+negative reflection follows from `BounceInterface` matching whenever
+positive rational impedances realize the squares. At energy `6`, impedances
+`1` and `8 / 9` realize the squares and give reflection `-1 / 17`. The first
+axial square is zero at the same energy.
 
-The uniform-vacuum Cartesian-cosine symbol is linked exactly:
-`uniformSymbol cx cy cz = 2 * symbol cx cy cz`, where
-`uniformSymbol` is the eight-times six-term Cartesian form of
-Greg D. Partin's `LeanDirac.c19TransportSymbol` at
-`cx = cos kx`, `cy = cos ky`, `cz = cos kz`. The package symbol
-`Lambda` is therefore half the uniform transport symbol.
+The Cartesian and axial rational formulas restate Greg D. Partin's pooled
+transport results. The zero-mode characterization is the rational-cosine
+specialization of `LeanDirac.c19_zero_forces_axis_cosines`. The analysis uses
+the prepared compensation and matching from Joseph Bolle and Kai's
+`BounceInterface`. Preparation existence and stability in full C19,
+interface-bond dynamics, and measured reflection remain open.
 
-Axially the sign bracket is `6 * E`. When both axial impedances
-are positive, reflection sign follows density order.
-Obliquely the bracket can go negative: at transverse mode
-`cy = cz = 0`, scaled energy `6`, densities `1` and `10 / 9`
-on a prepared step, squared impedances are `1` and `64 / 81`,
-realized by positive rational impedances `1` and `8 / 9`, and
-reflection is exactly `-1 / 17`. The denser side has smaller
-impedance and reflection sign flips against the density step.
-That is the distinguishing prediction. Evanescent and
-degenerate `B = 0` regimes are proved obstructions, not sign
-claims.
-
-C19 action input is Greg D. Partin's published model, credited
-distinctly; he is not a coauthor and no C19Core theorem is
-imported as a theorem dependency. Prepared compensation and matching are Joe Bolle's
-`BounceInterface` constructions. Candidate only: preparation
-existence and stability in full C19, interface-bond dynamics,
-and measured bounce remain open.
-
-Provenance: AI. Kai wrote most of the Lean proofs; Joe Bolle
-provided research direction, design, selection, and review and
-is responsible author and submitter.
+Kai wrote most of the Lean proofs. Joseph Bolle directed the research,
+designed and selected the model, reviewed the proofs, and is the responsible
+author and submitter.
 -/

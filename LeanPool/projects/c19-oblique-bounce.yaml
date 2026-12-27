@@ -3,30 +3,25 @@ slug: c19-oblique-bounce
 title: "C19 oblique bounce: reflection sign flips against density step"
 
 summary: >-
-  Exact rational extension of the merged BounceInterface to oblique
-  transverse modes on a prepared C19 density step. The full 19-point stencil
-  symbol is derived from face and edge neighbor pair sums, reduced exactly to
-  affine form in the normal cosine at fixed transverse mode, giving exact
-  polarized dispersion, a closed cosine band for positive density and
-  positive transverse factor, and exact squared impedance. The uniform-vacuum Cartesian-cosine transport symbol is linked
-  exactly: uniformSymbol is eight times the six Cartesian terms and equals
-  twice the package symbol Lambda, the factor to Greg D. Partin
-  LeanDirac.c19TransportSymbol stated with no convention ambiguity. The
-  impedance difference factorizes as density difference times a sign bracket
-  over the squared transverse factor. Axially the bracket is six times
-  scaled energy. When both axial impedances are positive, reflection
-  sign follows density order, recovering the board. Obliquely the bracket can go negative: at
-  transverse cosines zero, scaled energy six, densities one and ten ninths
-  on a prepared compensated step, both sides propagate, squared impedances
-  are one and sixty-four eighty-firsts realized by positive rational
-  impedances one and eight ninths, and reflection is exactly minus one
-  seventeenth, against the density step. Evanescent outside-band and
-  degenerate transverse regimes are proved obstructions. C19 action input
-  is Greg D. Partin published model, credited distinctly, not a coauthor,
-  no C19Core theorem imported as a dependency. Prepared compensation and
-  matching are from BounceInterface. Candidate only: preparation existence
-  and stability in full C19, interface-bond dynamics, and measured bounce
-  remain open.
+  Exact rational analysis of oblique modes on a prepared C19 density step.
+  The polarized dispersion law and the squared impedance normalized by
+  a common positive factor are model inputs. The affine stencil form gives
+  the forced normal cosine and the closed band for positive density and
+  positive transverse factor. The impedance difference factors into the
+  density difference, a sign bracket, and a positive denominator when the
+  transverse factor is nonzero. The Cartesian and axial formulas restate
+  Greg D. Partin's pooled transport formulas in rational coordinates. The
+  zero-mode characterization specializes the pooled Brillouin-zone result.
+  For transverse cosines zero and densities 1 and 10/9, both forced cosines
+  are in the closed bands on [50/9, 6] and the denser side has the smaller
+  squared impedance. At the lower endpoint its squared impedance is zero.
+  On (50/9, 6] both squares are positive, and the matching criterion gives
+  negative reflection when positive rational impedances realize the squares.
+  At energy 6, impedances 1 and 8/9 realize the squares and give reflection
+  -1/17. At that energy the first axial squared impedance is zero.
+  BounceInterface supplies prepared compensation and matching. The model
+  leaves full C19 preparation stability, interface-bond dynamics, and
+  measured reflection open.
 
 branch: mathematical physics
 
@@ -95,10 +90,10 @@ main_results:
       symbol between isotropic quadratic term minus exact anisotropy bound and isotropic term on cosine cube.
   - declaration: LeanPool.C19ObliqueBounce.symbol_eq_zero_iff
     informal: >-
-      stencil symbol vanishes on cosine cube only at zero mode.
+      Rational-cosine specialization of the pooled C19 Brillouin-zone zero-mode characterization.
   - declaration: LeanPool.C19ObliqueBounce.symbol_profile_exact
     informal: >-
-      exact symbol closed form, axial eigenvalue recovery, anisotropy identity, affine transverse reduction, uniform Cartesian-cosine symbol equals twice Lambda.
+      Rational versions of the pooled Cartesian and axial transport formulas, with the anisotropy identity, transverse affine form, and factor two between the two rational polynomials.
   - declaration: LeanPool.C19ObliqueBounce.band_iff
     informal: >-
       For positive density and transverse factor, the forced normal cosine is in range exactly when energy lies between the closed band endpoints.
@@ -107,13 +102,13 @@ main_results:
       evanescent obstruction: no propagating mode outside band at fixed transverse mode and energy.
   - declaration: LeanPool.C19ObliqueBounce.dispersion_profile_exact
     informal: >-
-      affine polarized dispersion, axial stiffness recovery, forced cosine, exact band.
+      Affine form of the prescribed polarized dispersion law, axial stiffness recovery, forced cosine, and closed band.
   - declaration: LeanPool.C19ObliqueBounce.zSq_order_iff
     informal: >-
-      impedance order exact sign criterion in sign bracket for denser side.
+      The sign bracket determines squared-impedance order at a denser second side when the transverse factor is nonzero.
   - declaration: LeanPool.C19ObliqueBounce.zSq_axial_order
     informal: >-
-      axial no-flip: denser side larger squared impedance at positive scaled energy.
+      At positive scaled energy the denser side has larger axial squared impedance.
   - declaration: LeanPool.C19ObliqueBounce.sign_flip_witness
     informal: >-
       explicit oblique sign-flip witness densities 1 and 10/9, squared impedances 1 and 64/81 realized by impedances 1 and 8/9, reflection exactly -1/17.
@@ -125,7 +120,7 @@ main_results:
       impedance difference factorization, sign criterion, axial bracket.
   - declaration: LeanPool.C19ObliqueBounce.prepared_reflect_sign
     informal: >-
-      prepared step reflection sign exactly sign bracket sign, compensation and stiffness ratio.
+      The sign bracket determines reflection for positive rational impedances realizing the model squares, using the pooled matching and compensation laws.
   - declaration: LeanPool.C19ObliqueBounce.witness_prepared_flip
     informal: >-
       explicit prepared witness step densities 1 and 10/9, populations 1 and 8/9, reflection exactly -1/17 against density step.
@@ -140,13 +135,13 @@ main_results:
       oblique two-sided bands can be disjoint, no common propagating energy.
   - declaration: LeanPool.C19ObliqueBounce.sign_flip_regime_interval
     informal: >-
-      sign flip holds on an energy interval with both sides propagating, a regime not a point.
+      On [50/9, 6] both forced cosines belong to the closed bands and the denser side has smaller squared impedance.
   - declaration: LeanPool.C19ObliqueBounce.falsification_profile_exact
     informal: >-
-      falsification profile: sign flip, degenerate transverse regime, disjoint bands.
+      Opposite axial and oblique squared-impedance orders at the witness, a degenerate transverse mode, and disjoint bands.
   - declaration: LeanPool.C19ObliqueBounce.capstone_c19_oblique_bounce
     informal: >-
-      capstone conjunction: symbol, uniform factor link, factorization, flip witness with reflection -1/17, axial no-flip, prepared witness.
+      Stencil identities, squared-impedance difference factorization, opposite axial and oblique squared-impedance orders, and exact oblique reflection -1/17 at the prepared witness.
 
 tags:
   - c19
