@@ -6,6 +6,13 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import LeanPool.LocalClockInterface.Attainment
+public import LeanPool.LocalClockInterface.Basic
+public import LeanPool.LocalClockInterface.Evolution
+public import LeanPool.LocalClockInterface.Falsification
+public import LeanPool.LocalClockInterface.Observations
+public import LeanPool.LocalClockInterface.Regimes
+
 /-!
 # Local clock interface: calibrated redshift and admissible relaxation
 
