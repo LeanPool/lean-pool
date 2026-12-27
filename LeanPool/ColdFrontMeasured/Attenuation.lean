@@ -6,7 +6,9 @@ Authors: Joseph Bolle, Kai
 
 module
 
-public import LeanPool.ColdFrontMeasured.Precision
+public import LeanPool.ColdFrontMeasured.Basic
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Field.Rat
 
 /-!
 # Boundary attenuation: declared model, identifiability
@@ -15,11 +17,9 @@ Candidate only; bounce predicted, not measured.
 Declared rational attenuation model: dimensionless
 boundary load `t ≥ 0` (width and scatter combined,
 declared not derived), factor `A(t) = 1 / (1 + t)`,
-coherent bounce `R_eff = R_sharp * A(t)`. A transfer
-matrix gate checks the qualitative law (width
-attenuates monotonically; roughness feeds a diffuse
-part); this module proves the rational-model
-consequences exactly, for both signs of sharp bounce,
+coherent bounce `R_eff = R_sharp * A(t)`. This module
+derives the consequences of the declared model for
+both signs of sharp bounce,
 and states the identifiability obstruction plainly:
 one coherent measurement cannot separate impedance
 ratio from boundary load. Attenuation only pulls the
@@ -71,14 +71,7 @@ theorem atten_lt_one {t : Rat} (ht : 0 < t) :
 
 theorem atten_anti {a b : Rat} (ha : 0 ≤ a)
     (hab : a < b) : atten b < atten a := by
-  have hdiff : atten a - atten b
-      = (b - a) / ((1 + a) * (1 + b)) := by
-    unfold atten; grind
-  have hden : (0 : Rat) < (1 + a) * (1 + b) :=
-    Rat.mul_pos (by grind) (by grind)
-  have hpos : 0 < atten a - atten b := by
-    rw [hdiff, Rat.lt_div_iff hden]; grind
-  grind
+  exact one_div_lt_one_div_of_lt (by grind) (by grind)
 
 theorem atten_load_one : atten 1 = 1 / 2 := by
   unfold atten; grind
@@ -159,8 +152,7 @@ theorem rEff_pos_iff {z t : Rat} (hz : 0 < z)
 /-- Shrinkage toward zero, both sides: effective
 bounce lies between zero and the sharp bounce,
 whichever sign the sharp bounce has. -/
-theorem rEff_between {z t : Rat} (_hz : 0 < z)
-    (ht : 0 ≤ t) :
+theorem rEff_between {z t : Rat} (ht : 0 ≤ t) :
     (0 ≤ rEff z t ∧ rEff z t ≤ bounceOf z)
     ∨ (bounceOf z ≤ rEff z t ∧ rEff z t ≤ 0) := by
   have ha0 := atten_pos ht
@@ -187,8 +179,7 @@ theorem rEff_between {z t : Rat} (_hz : 0 < z)
         (0 : Rat) ≤ atten t)
       grind
 
-theorem rEff_strict_shrink {z t : Rat} (_hz : 0 < z)
-    (_hz1 : z ≠ 1) (ht : 0 < t) :
+theorem rEff_strict_shrink {z t : Rat} (ht : 0 < t) :
     (0 < bounceOf z → rEff z t < bounceOf z)
     ∧ (bounceOf z < 0 → bounceOf z < rEff z t) := by
   have ha1 := atten_lt_one ht
@@ -202,8 +193,7 @@ theorem rEff_strict_shrink {z t : Rat} (_hz : 0 < z)
       (by grind : (0 : Rat) < -bounceOf z)
     grind
 
-theorem diffuse_nonneg {z t : Rat} (_hz : 0 < z)
-    (ht : 0 ≤ t) : 0 ≤ diffuse z t := by
+theorem diffuse_nonneg {z t : Rat} (ht : 0 ≤ t) : 0 ≤ diffuse z t := by
   have h := atten_energy (r := bounceOf z)
     (alpha := atten t) (by
       have := atten_pos ht; grind) (atten_le_one ht)
@@ -254,11 +244,37 @@ theorem attenuation_not_identifiable :
 
 /-- Load recovery when the ratio is known: the load
 is forced. The obstruction is joint, not per-variable. -/
-theorem load_recovery {z t y : Rat} (_hz : 1 < z)
-    (_ht : 0 ≤ t) (h : rEff z t = y) (hy : y ≠ 0) :
+theorem load_recovery {z t y : Rat} (h : rEff z t = y) (hy : y ≠ 0) :
     t = bounceOf z / y - 1 := by
   unfold rEff atten at h
   grind
+
+/-- Coherent amplitude and diffuse energy together identify the impedance ratio
+and boundary load whenever the signed coherent amplitude is nonzero. -/
+theorem coherent_diffuse_identifies {z z' t t' : Rat}
+    (hz : 0 < z) (hz' : 0 < z') (ht : 0 ≤ t) (ht' : 0 ≤ t')
+    (hy : rEff z t ≠ 0) (hcoherent : rEff z t = rEff z' t')
+    (hdiffuse : diffuse z t = diffuse z' t') : z = z' ∧ t = t' := by
+  have hsquare : bounceOf z * bounceOf z = bounceOf z' * bounceOf z' := by
+    rw [← coherent_add_diffuse z t, ← coherent_add_diffuse z' t', hcoherent, hdiffuse]
+  have hsharp : bounceOf z = rEff z t * (1 + t) := by
+    unfold rEff atten
+    grind
+  have hsharp' : bounceOf z' = rEff z t * (1 + t') := by
+    rw [hcoherent]
+    unfold rEff atten
+    grind
+  have hload : t = t' := by
+    rw [hsharp, hsharp'] at hsquare
+    have hcoherentSquared : rEff z t * rEff z t ≠ 0 := mul_ne_zero hy hy
+    have hfactor : 2 + t + t' ≠ 0 := by grind
+    have hzero :
+        (rEff z t * rEff z t) * (2 + t + t') * (t - t') = 0 := by
+      grind
+    have h := (mul_eq_zero.mp hzero).resolve_left (mul_ne_zero hcoherentSquared hfactor)
+    grind
+  have hbounce : bounceOf z = bounceOf z' := by rw [hsharp, hsharp', hload]
+  exact ⟨bounce_injective hz hz' hbounce, hload⟩
 
 /-! ## Attenuated interval image, exact -/
 
@@ -305,13 +321,7 @@ theorem rEff_image_exact {zlo zhi T y : Rat}
             hypos hcase
         refine ⟨zlo, t, Rat.le_refl, hz, ht0, ?_, htEq⟩
         have hload : t = bounceOf zlo / y - 1 :=
-          load_recovery (by
-            by_cases hz1 : zlo = 1
-            · subst hz1
-              have : bounceOf (1 : Rat) = 0 := by
-                unfold bounceOf; grind
-              grind
-            · grind) ht0 htEq (by grind)
+          load_recovery htEq (by grind)
         rw [hload]
         have h1 : bounceOf zlo ≤ y * (1 + T) := by
           have hle := hy1
@@ -322,37 +332,13 @@ theorem rEff_image_exact {zlo zhi T y : Rat}
           rw [div_le_iff_of_pos hypos]
           grind
         grind
-    · have hylo : bounceOf zlo < y := by grind
-      have hrhi : bounceOf zlo ≤ bounceOf zhi :=
-        bounce_mono (by grind) hz
-      have hy1' : -1 < y := by
-        have h := (bounce_mem (z := zlo) (by grind)).1
-        grind
-      have hy2' : y < 1 := by
-        have h := (bounce_mem (z := zhi) (by grind)).2
-        grind
-      have hzpos : 0 < zFromR y := zFromR_pos hy1' hy2'
-      have hzb : bounceOf (zFromR y) = y :=
-        bounceOf_zFromR (by grind) (by grind)
-      have hz1 : zlo ≤ zFromR y := by
-        by_cases hcon : zlo ≤ zFromR y
-        · exact hcon
-        · have hmono := bounce_strictMono hzpos
-            (by grind : zFromR y < zlo)
-          grind
-      have hz2 : zFromR y ≤ zhi := by
-        by_cases hcon : zFromR y ≤ zhi
-        · exact hcon
-        · have hmono := bounce_strictMono
-            (by grind : (0 : Rat) < zhi)
-            (by grind : zhi < zFromR y)
-          grind
+    · obtain ⟨hz1, hz2, hzb⟩ :=
+        zFromR_mem_of_bounce_mem (lo := zlo) (by grind) (by grind) (by grind) hy2
       exact ⟨zFromR y, 0, hz1, hz2, by grind, hT, by
         rw [rEff_zero_load]; exact hzb⟩
   · rintro ⟨z, t, hz1, hz2, ht0, htT, hy⟩
     subst hy
-    have hbetween := rEff_between (z := z) (t := t)
-      (by grind) ht0
+    have hbetween := rEff_between (z := z) ht0
     have hmono : bounceOf z ≤ bounceOf zhi :=
       bounce_mono (by grind) hz2
     have hmono2 : bounceOf zlo ≤ bounceOf z :=
@@ -362,7 +348,7 @@ theorem rEff_image_exact {zlo zhi T y : Rat}
       have ha : atten T ≤ atten t :=
         by
           by_cases he : t = T
-          · rw [he]; exact Rat.le_refl
+          · rw [he]
           · have hlt := atten_anti ht0 (by grind : t < T)
             grind
       have h1 : bounceOf zlo * atten T
@@ -438,9 +424,8 @@ theorem measured_57_forces {z alpha : Rat}
     grind
 
 /-- Illustrative declared load: at load `1/12` the
-factor is `12/13` (about the gate's `kw = 1`
-attenuation, declared not derived), and the declared
-A3667 gate-centre coherent bounce lies in
+factor is `12/13`, and for the illustrative A3667
+centre ratio `2722/1000` the coherent bounce lies in
 `(426/1000, 428/1000)`. -/
 theorem a3667_centre_attenuated :
     atten (1 / 12) = 12 / 13

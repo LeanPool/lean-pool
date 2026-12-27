@@ -56,8 +56,7 @@ public theorem problem_box_trichotomy :
 
 public theorem problem_a3667_measured_tight :
     ∀ {c q : Rat},
-      LeanPool.ColdFrontMeasured.InBox (31 / 10) (47 / 10) (69 / 100)
-        (767 / 1000) c q →
+      LeanPool.ColdFrontMeasured.InA3667Box c q →
       362 / 1000 < LeanPool.ColdFrontMeasured.bounceOf (LeanPool.ColdFrontMeasured.zOf c q)
       ∧ LeanPool.ColdFrontMeasured.bounceOf (LeanPool.ColdFrontMeasured.zOf c q) < 566 / 1000
       ∧ 131 / 1000 < LeanPool.ColdFrontMeasured.reflected
@@ -72,8 +71,7 @@ public theorem problem_a3667_measured_tight :
 
 public theorem problem_rxcj_measured_tight :
     ∀ {c q : Rat},
-      LeanPool.ColdFrontMeasured.InBox (132 / 100) (142 / 100) (678 / 1000)
-        (864 / 1000) c q →
+      LeanPool.ColdFrontMeasured.InRxcjBox c q →
       -56 / 1000 < LeanPool.ColdFrontMeasured.bounceOf (LeanPool.ColdFrontMeasured.zOf c q)
       ∧ LeanPool.ColdFrontMeasured.bounceOf (LeanPool.ColdFrontMeasured.zOf c q) < 102 / 1000
       ∧ LeanPool.ColdFrontMeasured.reflected
@@ -93,18 +91,14 @@ public theorem problem_rounded_box_endpoints_not_observational :
   sorry
 
 public theorem problem_rxcj_sign_not_determined :
-    (∃ c q : Rat,
-        LeanPool.ColdFrontMeasured.InBox (132 / 100) (142 / 100) (678 / 1000)
-          (864 / 1000) c q
-        ∧ LeanPool.ColdFrontMeasured.bounceOf (LeanPool.ColdFrontMeasured.zOf c q) < 0)
-      ∧ (∃ c q : Rat,
-        LeanPool.ColdFrontMeasured.InBox (132 / 100) (142 / 100) (678 / 1000)
-          (864 / 1000) c q
-        ∧ 0 < LeanPool.ColdFrontMeasured.bounceOf (LeanPool.ColdFrontMeasured.zOf c q))
-      ∧ (∃ c q : Rat,
-        LeanPool.ColdFrontMeasured.InBox (132 / 100) (142 / 100) (678 / 1000)
-          (864 / 1000) c q
-        ∧ LeanPool.ColdFrontMeasured.bounceOf (LeanPool.ColdFrontMeasured.zOf c q) = 0) :=
+    LeanPool.ColdFrontMeasured.rxcjContrastLower < 137 / 100
+      ∧ (137 / 100 : Rat) < LeanPool.ColdFrontMeasured.rxcjContrastUpper
+      ∧ (∃ q : Rat, LeanPool.ColdFrontMeasured.IsRxcjCentreWitness q
+        ∧ LeanPool.ColdFrontMeasured.bounceOf (LeanPool.ColdFrontMeasured.zOf (137 / 100) q) < 0)
+      ∧ (∃ q : Rat, LeanPool.ColdFrontMeasured.IsRxcjCentreWitness q
+        ∧ 0 < LeanPool.ColdFrontMeasured.bounceOf (LeanPool.ColdFrontMeasured.zOf (137 / 100) q))
+      ∧ (∃ q : Rat, LeanPool.ColdFrontMeasured.IsRxcjCentreWitness q
+        ∧ LeanPool.ColdFrontMeasured.bounceOf (LeanPool.ColdFrontMeasured.zOf (137 / 100) q) = 0) :=
   sorry
 
 public theorem problem_rel_halfwidth_threshold :
@@ -147,6 +141,14 @@ public theorem problem_attenuation_degeneracy :
         ∧ ∀ t' : Rat, 0 ≤ t' → LeanPool.ColdFrontMeasured.rEff z t' = y → t' = t :=
   sorry
 
+public theorem problem_coherent_diffuse_identifies :
+    ∀ {z z' t t' : Rat}, 0 < z → 0 < z' → 0 ≤ t → 0 ≤ t' →
+      LeanPool.ColdFrontMeasured.rEff z t ≠ 0 →
+      LeanPool.ColdFrontMeasured.rEff z t = LeanPool.ColdFrontMeasured.rEff z' t' →
+      LeanPool.ColdFrontMeasured.diffuse z t = LeanPool.ColdFrontMeasured.diffuse z' t' →
+      z = z' ∧ t = t' :=
+  sorry
+
 public theorem problem_rEff_image_exact :
     ∀ {zlo zhi T y : Rat}, 1 ≤ zlo → zlo ≤ zhi →
       0 ≤ T →
@@ -166,10 +168,8 @@ public theorem problem_measured_57_forces :
 
 public theorem problem_front_ordering :
     ∀ {cA qA cX qX : Rat},
-      LeanPool.ColdFrontMeasured.InBox (31 / 10) (47 / 10) (69 / 100)
-        (767 / 1000) cA qA →
-      LeanPool.ColdFrontMeasured.InBox (132 / 100) (142 / 100) (678 / 1000)
-        (864 / 1000) cX qX →
+      LeanPool.ColdFrontMeasured.InA3667Box cA qA →
+      LeanPool.ColdFrontMeasured.InRxcjBox cX qX →
       LeanPool.ColdFrontMeasured.bounceOf (LeanPool.ColdFrontMeasured.zOf cX qX)
         < LeanPool.ColdFrontMeasured.bounceOf (LeanPool.ColdFrontMeasured.zOf cA qA)
       ∧ LeanPool.ColdFrontMeasured.reflected
@@ -192,13 +192,13 @@ public theorem problem_front_ordering :
 
 public theorem problem_capstone_measured_fronts :
     ∀ {cA qA cX qX : Rat},
-      LeanPool.ColdFrontMeasured.InBox (31 / 10) (47 / 10) (69 / 100)
-        (767 / 1000) cA qA →
-      LeanPool.ColdFrontMeasured.InBox (132 / 100) (142 / 100) (678 / 1000)
-        (864 / 1000) cX qX →
+      LeanPool.ColdFrontMeasured.InA3667Box cA qA →
+      LeanPool.ColdFrontMeasured.InRxcjBox cX qX →
       LeanPool.ColdFrontMeasured.SignDecisivePos (31 / 10) (47 / 10) (69 / 100)
           (767 / 1000)
       ∧ ¬ LeanPool.ColdFrontMeasured.SignDecisivePos (132 / 100) (142 / 100)
+          (678 / 1000) (864 / 1000)
+      ∧ ¬ LeanPool.ColdFrontMeasured.SignDecisiveNeg (132 / 100) (142 / 100)
           (678 / 1000) (864 / 1000)
       ∧ 362 / 1000 < LeanPool.ColdFrontMeasured.bounceOf (LeanPool.ColdFrontMeasured.zOf cA qA)
       ∧ LeanPool.ColdFrontMeasured.bounceOf (LeanPool.ColdFrontMeasured.zOf cA qA) < 566 / 1000

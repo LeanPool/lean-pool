@@ -7,6 +7,8 @@ Authors: Joseph Bolle, Kai
 module
 
 public import LeanPool.ColdFrontMeasured.SignDecisiveness
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Field.Rat
 
 /-!
 # Precision requirements: exact thresholds
@@ -53,39 +55,15 @@ theorem rel_halfwidth_threshold {z0 delta : Rat}
     (hz0 : 1 < z0) :
     1 < z0 * (1 - delta) ↔ delta < 1 - 1 / z0 := by
   have hzpos : (0 : Rat) < z0 := by grind
-  constructor
-  · intro h
-    by_cases hcon : delta < 1 - 1 / z0
-    · exact hcon
-    · have hle : 1 - 1 / z0 ≤ delta := by grind
-      have hmul := Rat.mul_le_mul_of_nonneg_right hle
-        (by grind : (0 : Rat) ≤ z0)
-      have he : (1 - 1 / z0) * z0 = z0 - 1 := by grind
-      grind
-  · intro h
-    have hmul := Rat.mul_lt_mul_of_pos_right h hzpos
-    have he : (1 - 1 / z0) * z0 = z0 - 1 := by grind
-    grind
+  rw [← div_lt_iff₀' hzpos, lt_sub_comm]
 
 /-- Negative-side form: a centre ratio `z0 < 1` keeps
 its interval below matching iff the relative
 half-width is below `1 / z0 - 1`. -/
 theorem rel_halfwidth_threshold_neg {z0 delta : Rat}
-    (hz0 : 0 < z0) (_hz1 : z0 < 1) :
+    (hz0 : 0 < z0) :
     z0 * (1 + delta) < 1 ↔ delta < 1 / z0 - 1 := by
-  constructor
-  · intro h
-    by_cases hcon : delta < 1 / z0 - 1
-    · exact hcon
-    · have hle : 1 / z0 - 1 ≤ delta := by grind
-      have hmul := Rat.mul_le_mul_of_nonneg_right hle
-        (by grind : (0 : Rat) ≤ z0)
-      have he : (1 / z0 - 1) * z0 = 1 - z0 := by grind
-      grind
-  · intro h
-    have hmul := Rat.mul_lt_mul_of_pos_right h hz0
-    have he : (1 / z0 - 1) * z0 = 1 - z0 := by grind
-    grind
+  rw [← lt_div_iff₀' hz0, lt_sub_iff_add_lt']
 
 /-! ## RXCJ0352: the 4.4 percent scale, sandwiched -/
 
@@ -136,28 +114,20 @@ theorem rxcj_precision_threshold {q : Rat}
   · intro delta hdelta hcon
     have hzpos : (0 : Rat) < zOf (137 / 100) q := by
       grind
-    by_cases hsign : 0 ≤ 1 - delta
-    · have h1 : (1 : Rat) - delta ≤ 955 / 1000 := by
-        grind
-      have m1 : zOf (137 / 100) q * (1 - delta)
-          ≤ zOf (137 / 100) q * (955 / 1000) :=
-        Rat.mul_le_mul_of_nonneg_left h1 (by grind)
-      have m2 : zOf (137 / 100) q * (955 / 1000)
-          < (104668 / 100000 : Rat) * (955 / 1000) :=
-        Rat.mul_lt_mul_of_pos_right hb.2 (by grind)
-      grind
-    · have hprod : zOf (137 / 100) q * (1 - delta)
-          ≤ 0 := by
-        have hnn := Rat.mul_nonneg (by grind : (0 : Rat) ≤ zOf (137 / 100) q)
-          (by grind : (0 : Rat) ≤ -(1 - delta))
-        grind
-      grind
+    have h1 : (1 : Rat) - delta ≤ 955 / 1000 := by grind
+    have m1 : zOf (137 / 100) q * (1 - delta)
+        ≤ zOf (137 / 100) q * (955 / 1000) :=
+      Rat.mul_le_mul_of_nonneg_left h1 (by grind)
+    have m2 : zOf (137 / 100) q * (955 / 1000)
+        < (104668 / 100000 : Rat) * (955 / 1000) :=
+      Rat.mul_lt_mul_of_pos_right hb.2 (by grind)
+    grind
 
 /-! ## Error-budget allocation between contrast and q -/
 
 /-- Allocation criterion, exact: a centred box with
-relative half-widths `u` (contrast) and `v`
-(temperature factor) is sign-decisive positive iff
+positive centres and relative half-widths `u` (contrast)
+and `v` (temperature factor) in `[0, 1)` is sign-decisive positive iff
 `(1 - u) * (1 - v) * z0 > 1`, where `z0` is the
 centre ratio. Budget can be traded between the two
 measurements along this curve and nowhere else. -/
@@ -211,7 +181,7 @@ leaves the low corner below matching. The temperature
 measurement is the bottleneck; no contrast precision
 compensates. -/
 theorem rxcj_contrast_alone_cannot {clo qlo : Rat}
-    (hclo : 0 < clo) (hqlo : 0 < qlo)
+    (hqlo : 0 < qlo)
     (hc : clo ≤ 137 / 100) (hq : qlo ≤ 678 / 1000) :
     clo * qlo < 1 := by
   have m1 := Rat.mul_le_mul_of_nonneg_right hc
@@ -272,27 +242,12 @@ theorem a3667_qlo_threshold {qlo qhi : Rat}
 
 /-! ## Measurement precision: reading z back from R -/
 
-/-- Exact readout sensitivity: impedance readouts of
-two measured bounces differ by
-`2 * (b - a) / ((1 - a) * (1 - b))`. Near matching
-the factor is about `2`; near total reflection it
-blows up, which is why high-bounce fronts need finer
-amplitude precision for the same ratio precision. -/
-theorem zFromR_sub {a b : Rat} (ha : a ≠ 1)
-    (hb : b ≠ 1) :
-    zFromR b - zFromR a
-      = 2 * (b - a) / ((1 - a) * (1 - b)) := by
-  unfold zFromR; grind
-
-/-- Readout error bound: bounces in `[lo, hi]` with
-`hi < 1`, measured within `eps` of each other, read
+/-- Readout error bound: bounces at most `hi < 1`,
+measured within `eps` of each other, read
 back to ratios within `2 * eps / (1 - hi)^2`. -/
-theorem zFromR_error_bound {a b lo hi eps : Rat}
-    (hhi : hi < 1)
-    (_ha1 : lo ≤ a) (ha2 : a ≤ hi)
-    (_hb1 : lo ≤ b) (hb2 : b ≤ hi)
-    (heps : b - a ≤ eps) (heps2 : a - b ≤ eps)
-    (_heps0 : 0 ≤ eps) :
+theorem zFromR_error_bound {a b hi eps : Rat}
+    (hhi : hi < 1) (ha : a ≤ hi) (hb : b ≤ hi)
+    (heps : b - a ≤ eps) (heps2 : a - b ≤ eps) :
     zFromR b - zFromR a ≤ 2 * eps / (1 - hi) ^ 2
     ∧ zFromR a - zFromR b ≤ 2 * eps / (1 - hi) ^ 2 := by
   have hsq : (0 : Rat) < (1 - hi) ^ 2 := by
@@ -331,7 +286,7 @@ theorem zFromR_error_bound {a b lo hi eps : Rat}
           = 2 * eps := by grind
       grind
     grind
-  exact ⟨key b a hb2 ha2 heps, key a b ha2 hb2 heps2⟩
+  exact ⟨key b a hb ha heps, key a b ha hb heps2⟩
 
 /-- Sign confirmation from a centre prediction: if the
 centre bounce exceeds `21/1000` (RXCJ0352 centre) and

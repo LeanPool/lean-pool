@@ -7,6 +7,9 @@ Authors: Joseph Bolle, Kai
 module
 
 public import LeanPool.ColdFrontMeasured.Basic
+import Mathlib.Algebra.Order.Group.Pointwise.Interval
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Algebra.Order.Positive.Field
 
 /-!
 # Interval propagation: exact images, no slack
@@ -22,8 +25,8 @@ decimal rationals in this model, combined independently
 as symmetric closed intervals; no covariance or
 confidence conversion is claimed. The rational `q`
 endpoints below are rounded outward, so the closed
-boxes are supersets of the observational squared-ratio
-sets. Exactness below is exactness for the rounded
+boxes contain the rational points satisfying the published squared-ratio
+constraints. Exactness below is exactness for the rounded
 rational boxes, not observational attainment.
 
 The point of this module is exactness. A hard box for
@@ -43,6 +46,40 @@ one-way sufficient conditions.
 namespace LeanPool.ColdFrontMeasured
 
 public section
+
+open scoped Pointwise
+
+/-- Outward-rounded lower contrast bound for A3667. -/
+abbrev a3667ContrastLower : Rat := 31 / 10
+
+/-- Outward-rounded upper contrast bound for A3667. -/
+abbrev a3667ContrastUpper : Rat := 47 / 10
+
+/-- Outward-rounded lower temperature factor for A3667. -/
+abbrev a3667TemperatureLower : Rat := 69 / 100
+
+/-- Outward-rounded upper temperature factor for A3667. -/
+abbrev a3667TemperatureUpper : Rat := 767 / 1000
+
+/-- Outward-rounded lower contrast bound for RXCJ0352. -/
+abbrev rxcjContrastLower : Rat := 132 / 100
+
+/-- Outward-rounded upper contrast bound for RXCJ0352. -/
+abbrev rxcjContrastUpper : Rat := 142 / 100
+
+/-- Outward-rounded lower temperature factor for RXCJ0352. -/
+abbrev rxcjTemperatureLower : Rat := 678 / 1000
+
+/-- Outward-rounded upper temperature factor for RXCJ0352. -/
+abbrev rxcjTemperatureUpper : Rat := 864 / 1000
+
+/-- Membership in the outward-rounded rational box for A3667. -/
+abbrev InA3667Box (c q : Rat) : Prop :=
+  InBox a3667ContrastLower a3667ContrastUpper a3667TemperatureLower a3667TemperatureUpper c q
+
+/-- Membership in the outward-rounded rational box for RXCJ0352. -/
+abbrev InRxcjBox (c q : Rat) : Prop :=
+  InBox rxcjContrastLower rxcjContrastUpper rxcjTemperatureLower rxcjTemperatureUpper c q
 
 /-! ## Product interval: containment and exactness -/
 
@@ -64,33 +101,26 @@ theorem zOf_mem {clo chi qlo qhi c q : Rat}
       (by grind : (0 : Rat) ≤ chi)
     grind
 
-/-- Exactness of the product image: every impedance
-ratio between `clo * qlo` and `chi * qhi` is attained
-at an admissible point of the box. The witness walks
-along the bottom edge `q = qlo` first, then up the
-right edge `c = chi`; no continuity argument is
-needed because the path is explicit and rational. -/
+/-- Every ratio between the corner products is attained. Mathlib's interval-product
+theorem applies in the ordered multiplicative group of positive rationals. -/
 theorem zOf_image_exact {clo chi qlo qhi z : Rat}
     (hclo : 0 < clo) (hqlo : 0 < qlo)
     (hc : clo ≤ chi) (hq : qlo ≤ qhi)
     (hz1 : clo * qlo ≤ z) (hz2 : z ≤ chi * qhi) :
     ∃ c q : Rat, InBox clo chi qlo qhi c q
       ∧ zOf c q = z := by
-  by_cases hcase : z ≤ chi * qlo
-  · refine ⟨z / qlo, qlo, ⟨?_, ?_, Rat.le_refl, hq⟩, ?_⟩
-    · rw [le_div_iff_of_pos hqlo]
-      have e : clo * qlo ≤ z := hz1
-      grind
-    · rw [div_le_iff_of_pos hqlo]
-      grind
-    · unfold zOf; grind
-  · have hchi : 0 < chi := by grind
-    refine ⟨chi, z / chi, ⟨hc, Rat.le_refl, ?_, ?_⟩, ?_⟩
-    · rw [le_div_iff_of_pos hchi]
-      grind
-    · rw [div_le_iff_of_pos hchi]
-      grind
-    · unfold zOf; grind
+  let lowerContrast : {c : Rat // 0 < c} := ⟨clo, hclo⟩
+  let upperContrast : {c : Rat // 0 < c} := ⟨chi, lt_of_lt_of_le hclo hc⟩
+  let lowerTemperature : {q : Rat // 0 < q} := ⟨qlo, hqlo⟩
+  let upperTemperature : {q : Rat // 0 < q} := ⟨qhi, lt_of_lt_of_le hqlo hq⟩
+  let target : {r : Rat // 0 < r} := ⟨z, lt_of_lt_of_le (mul_pos hclo hqlo) hz1⟩
+  have htarget : target ∈ Set.Icc lowerContrast upperContrast *
+      Set.Icc lowerTemperature upperTemperature := by
+    rw [Set.Icc_mul_Icc (show lowerContrast ≤ upperContrast from hc)
+      (show lowerTemperature ≤ upperTemperature from hq)]
+    exact ⟨hz1, hz2⟩
+  obtain ⟨c, hc, q, hq, equation⟩ := htarget
+  exact ⟨c.val, q.val, ⟨hc.1, hc.2, hq.1, hq.2⟩, congrArg Subtype.val equation⟩
 
 /-- Bounce containment: every admissible point bounces
 between the corner bounces. Monotonicity alone. -/
@@ -131,25 +161,7 @@ theorem bounce_image_exact {clo chi qlo qhi r : Rat}
       have h1 : 0 < chi := by grind
       have h2 : 0 < qhi := by grind
       exact Rat.mul_pos h1 h2
-    have hr1 : -1 < r := by
-      have h := (bounce_mem hzlo).1; grind
-    have hr2 : r < 1 := by
-      have h := (bounce_mem hzhi).2; grind
-    have hzpos : 0 < zFromR r := zFromR_pos hr1 hr2
-    have hzb : bounceOf (zFromR r) = r :=
-      bounceOf_zFromR (by grind) (by grind)
-    have hz1 : clo * qlo ≤ zFromR r := by
-      by_cases hcon : clo * qlo ≤ zFromR r
-      · exact hcon
-      · have hlt : zFromR r < clo * qlo := by grind
-        have hmono := bounce_strictMono hzpos hlt
-        grind
-    have hz2 : zFromR r ≤ chi * qhi := by
-      by_cases hcon : zFromR r ≤ chi * qhi
-      · exact hcon
-      · have hlt : chi * qhi < zFromR r := by grind
-        have hmono := bounce_strictMono hzhi hlt
-        grind
+    obtain ⟨hz1, hz2, hzb⟩ := zFromR_mem_of_bounce_mem hzlo hzhi hr.1 hr.2
     obtain ⟨c, q, hbox, hzcq⟩ :=
       zOf_image_exact hclo hqlo hc hq hz1 hz2
     exact ⟨c, q, hbox, by rw [hzcq]; exact hzb⟩
@@ -158,12 +170,6 @@ theorem bounce_image_exact {clo chi qlo qhi r : Rat}
     exact bounce_mem_box hclo hqlo hbox
 
 /-! ## Width of the propagated interval -/
-
-theorem bounce_width_eq {zlo zhi : Rat}
-    (hlo : zlo + 1 ≠ 0) (hhi : zhi + 1 ≠ 0) :
-    bounceOf zhi - bounceOf zlo
-      = 2 * (zhi - zlo) / ((zlo + 1) * (zhi + 1)) :=
-  bounce_sub hlo hhi
 
 /-- Width control: bounce-interval width is at most
 `2 / (zlo + 1)^2` times impedance-interval width.
@@ -174,7 +180,7 @@ theorem bounce_width_le {zlo zhi : Rat}
     (hlo : 0 < zlo) (h : zlo ≤ zhi) :
     bounceOf zhi - bounceOf zlo
       ≤ 2 * (zhi - zlo) / (zlo + 1) ^ 2 :=
-  bounce_lipschitz hlo (Rat.le_refl) h h
+  bounce_lipschitz hlo Rat.le_refl h
 
 theorem bounce_width_pos {zlo zhi : Rat}
     (hlo : 0 < zlo) (h : zlo < zhi) :
@@ -401,7 +407,7 @@ exact A3667 rounded-box impedance top is
 upper bound. Closed-box exactness and corner
 attainment therefore describe the rounded rational
 superset, while bounds over it still cover the
-observational subset. -/
+rational observational subset. -/
 theorem rounded_box_endpoints_not_observational :
     (69 / 100 : Rat) ^ 2 < 10 / 21
     ∧ (10 / 17 : Rat) < (767 / 1000) ^ 2
@@ -425,8 +431,7 @@ theorem a3667_box_from_published {c q f : Rat}
     (hc2 : c ≤ 39 / 10 + 8 / 10)
     (hf1 : 19 / 10 - 2 / 10 ≤ f)
     (hf2 : f ≤ 19 / 10 + 2 / 10) :
-    InBox (31 / 10) (47 / 10) (69 / 100) (767 / 1000)
-      c q := by
+    InA3667Box c q := by
   have hdrop := drop_factor_box (f := f) (a := 17 / 10)
     (b := 21 / 10) (by grind) (by grind) (by grind)
   have hqb := a3667_q_bracket hq
@@ -449,8 +454,7 @@ theorem rxcj_box_from_published {c q tin tout : Rat}
     (ht2 : tin ≤ 201 / 100 + 19 / 100)
     (ho1 : 345 / 100 - 50 / 100 ≤ tout)
     (ho2 : tout ≤ 345 / 100 + 50 / 100) :
-    InBox (132 / 100) (142 / 100) (678 / 1000)
-      (864 / 1000) c q := by
+    InRxcjBox c q := by
   have htemp := temp_ratio_box (tin := tin) (tout := tout) (a := 182 / 100)
     (b := 220 / 100) (c := 295 / 100) (d := 395 / 100)
     (by grind) (by grind) (by grind) (by grind)
@@ -464,12 +468,11 @@ closed rounded superset box: bounce in
 `(362/1000, 566/1000)`, reflected energy in
 `(131/1000, 321/1000)`, transmitted in
 `(679/1000, 869/1000)`. The bounds cover the
-observational subset; rounded-box corners are not
+rational observational subset; rounded-box corners are not
 claimed observationally attained. Conditional on the
 box; bounce predicted, not measured. -/
 theorem a3667_measured_tight {c q : Rat}
-    (h : InBox (31 / 10) (47 / 10) (69 / 100)
-      (767 / 1000) c q) :
+    (h : InA3667Box c q) :
     362 / 1000 < bounceOf (zOf c q)
     ∧ bounceOf (zOf c q) < 566 / 1000
     ∧ 131 / 1000 < reflected (bounceOf (zOf c q))
@@ -478,9 +481,9 @@ theorem a3667_measured_tight {c q : Rat}
     ∧ transmitted (bounceOf (zOf c q)) < 869 / 1000 := by
   have hmem := bounce_mem_box (by grind) (by grind) h
   have hlo : (362 : Rat) / 1000
-      < bounceOf (31 / 10 * (69 / 100)) := by
+      < bounceOf (a3667ContrastLower * a3667TemperatureLower) := by
     unfold bounceOf; grind
-  have hhi : bounceOf (47 / 10 * (767 / 1000))
+  have hhi : bounceOf (a3667ContrastUpper * a3667TemperatureUpper)
       < 566 / 1000 := by
     unfold bounceOf; grind
   have hr1 : 362 / 1000 < bounceOf (zOf c q) := by grind
@@ -494,13 +497,12 @@ theorem a3667_measured_tight {c q : Rat}
 the closed rounded superset box: bounce in
 `(-56/1000, 102/1000)`, reflected energy below
 `2601/250000`, transmitted above `247399/250000`.
-The bounds cover the observational subset; rounded-box
+The bounds cover the rational observational subset; rounded-box
 corners are not claimed observationally attained. The
 sign is not decided (see SignDecisiveness); the energy
 bound is. -/
 theorem rxcj_measured_tight {c q : Rat}
-    (h : InBox (132 / 100) (142 / 100) (678 / 1000)
-      (864 / 1000) c q) :
+    (h : InRxcjBox c q) :
     -56 / 1000 < bounceOf (zOf c q)
     ∧ bounceOf (zOf c q) < 102 / 1000
     ∧ reflected (bounceOf (zOf c q)) < 2601 / 250000
@@ -508,9 +510,9 @@ theorem rxcj_measured_tight {c q : Rat}
         < transmitted (bounceOf (zOf c q)) := by
   have hmem := bounce_mem_box (by grind) (by grind) h
   have hlo : (-56 : Rat) / 1000
-      < bounceOf (132 / 100 * (678 / 1000)) := by
+      < bounceOf (rxcjContrastLower * rxcjTemperatureLower) := by
     unfold bounceOf; grind
-  have hhi : bounceOf (142 / 100 * (864 / 1000))
+  have hhi : bounceOf (rxcjContrastUpper * rxcjTemperatureUpper)
       < 102 / 1000 := by
     unfold bounceOf; grind
   have hr1 : -56 / 1000 < bounceOf (zOf c q) := by grind
@@ -542,14 +544,10 @@ by less than `158/1000`. A measurement resolving
 inside a box must beat these widths. -/
 theorem measured_bounce_spread
     {c1 q1 c2 q2 c3 q3 c4 q4 : Rat}
-    (hA1 : InBox (31 / 10) (47 / 10) (69 / 100)
-      (767 / 1000) c1 q1)
-    (hA2 : InBox (31 / 10) (47 / 10) (69 / 100)
-      (767 / 1000) c2 q2)
-    (hX1 : InBox (132 / 100) (142 / 100) (678 / 1000)
-      (864 / 1000) c3 q3)
-    (hX2 : InBox (132 / 100) (142 / 100) (678 / 1000)
-      (864 / 1000) c4 q4) :
+    (hA1 : InA3667Box c1 q1)
+    (hA2 : InA3667Box c2 q2)
+    (hX1 : InRxcjBox c3 q3)
+    (hX2 : InRxcjBox c4 q4) :
     bounceOf (zOf c1 q1) - bounceOf (zOf c2 q2)
       < 204 / 1000
     ∧ bounceOf (zOf c3 q3) - bounceOf (zOf c4 q4)
@@ -564,7 +562,7 @@ theorem measured_bounce_spread
 
 Centre values are declared inputs for orientation;
 the box statements above are the measurement claims.
-A3667 declared gate-centre ratio `2722/1000` (sharp
+The illustrative A3667 centre ratio `2722/1000` (sharp
 bounce about `0.463`) is not derived here from the
 published A3667 centres. For RXCJ0352, the published
 centre contrast is `137/100` and the centre squared

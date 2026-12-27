@@ -50,15 +50,12 @@ Confidence levels differ between the two papers (the
 RXCJ0352 spectral errors are 90 percent confidence);
 that is stated, not hidden. Conceptually
 `q = sqrt(T_dense / T_light)` is real. The Lean model
-uses rational points and outward-rounded rational
-`q` brackets, so each closed rational box is a
-superset of the observational set described by the
-squared-ratio interval. Exact image and attainment
-claims are exact for that rounded rational box only,
-not for the observational subset; containment, sign,
-and bound claims over the superset do apply to the
-observational subset. Every claim is conditional on
-its stated box and the declared law.
+uses outward-rounded rational `q` brackets. Each closed box
+contains the rational points satisfying the observational
+squared-ratio interval. Image and attainment results are
+exact for the rounded boxes, and containment, sign and bound
+results also apply to those rational observational points.
+Every claim assumes the stated box and the declared law.
 
 This module: the readout map, its sign, monotonicity,
 exact difference and sensitivity formulas, inversion,
@@ -306,7 +303,7 @@ differences are at most `2 / (m + 1)^2` times ratio
 differences. This bounds how much box width in `z`
 can widen the bounce interval. -/
 theorem bounce_lipschitz {a b m : Rat} (hm : 0 < m)
-    (ha : m ≤ a) (_hb : m ≤ b) (hab : a ≤ b) :
+    (ha : m ≤ a) (hab : a ≤ b) :
     bounceOf b - bounceOf a
       ≤ 2 * (b - a) / (m + 1) ^ 2 := by
   by_cases he : a = b
@@ -389,26 +386,34 @@ theorem reflected_reciprocal {z : Rat} (hz : z ≠ 0)
 
 /-! ## Inversion: the measured-bounce readout -/
 
-theorem zFromR_bounceOf {z : Rat} (hz : z + 1 ≠ 0)
-    (hz2 : z ≠ 0) : zFromR (bounceOf z) = z := by
+theorem zFromR_bounceOf {z : Rat} (hz : z + 1 ≠ 0) :
+    zFromR (bounceOf z) = z := by
   unfold zFromR bounceOf; grind
 
-theorem bounceOf_zFromR {r : Rat} (hr : r ≠ 1)
-    (hr2 : r ≠ -1) : bounceOf (zFromR r) = r := by
+theorem bounceOf_zFromR {r : Rat} (hr : r ≠ 1) :
+    bounceOf (zFromR r) = r := by
   unfold bounceOf zFromR; grind
 
-/-- Readout monotonicity: on `(-1, 1)` a bigger measured
-bounce means a bigger impedance ratio, no reshuffling. -/
-theorem zFromR_strictMono {a b : Rat} (_ha : -1 < a)
-    (hb : b < 1) (hab : a < b) :
-    zFromR a < zFromR b := by
-  have hdiff : zFromR b - zFromR a
+/-- Exact readout sensitivity: impedance readouts of
+two measured bounces differ by
+`2 * (b - a) / ((1 - a) * (1 - b))`. Near matching
+the factor is about `2`; near total reflection it
+blows up, which is why high-bounce fronts need finer
+amplitude precision for the same ratio precision. -/
+theorem zFromR_sub {a b : Rat} (ha : a ≠ 1)
+    (hb : b ≠ 1) :
+    zFromR b - zFromR a
       = 2 * (b - a) / ((1 - a) * (1 - b)) := by
-    unfold zFromR; grind
+  unfold zFromR; grind
+
+/-- The impedance readout is strictly increasing below amplitude `1`. -/
+theorem zFromR_strictMono {a b : Rat} (hb : b < 1) (hab : a < b) :
+    zFromR a < zFromR b := by
   have hden : (0 : Rat) < (1 - a) * (1 - b) :=
     Rat.mul_pos (by grind) (by grind)
   have hpos : 0 < zFromR b - zFromR a := by
-    rw [hdiff, Rat.lt_div_iff hden]; grind
+    rw [zFromR_sub (by grind) (by grind), Rat.lt_div_iff hden]
+    grind
   grind
 
 theorem zFromR_pos {r : Rat} (h1 : -1 < r) (h2 : r < 1) :
@@ -425,8 +430,26 @@ theorem zFromR_gt_one_iff {r : Rat} (h1 : -1 < r)
     (h2 : r < 1) : 1 < zFromR r ↔ 0 < r := by
   have hz : 0 < zFromR r := zFromR_pos h1 h2
   have h := bounce_pos_iff hz
-  rw [bounceOf_zFromR (by grind) (by grind)] at h
+  rw [bounceOf_zFromR (by grind)] at h
   exact h.symm
+
+/-- An amplitude between given corner amplitudes reads out to an impedance in the same interval. -/
+theorem zFromR_mem_of_bounce_mem {lo hi r : Rat}
+    (hlo : 0 < lo) (hhi : 0 < hi)
+    (hrlo : bounceOf lo ≤ r) (hrhi : r ≤ bounceOf hi) :
+    lo ≤ zFromR r ∧ zFromR r ≤ hi ∧ bounceOf (zFromR r) = r := by
+  have hrlt : r < 1 := by have := (bounce_mem hhi).2; grind
+  have lowerInverse := zFromR_bounceOf (z := lo) (by grind)
+  have upperInverse := zFromR_bounceOf (z := hi) (by grind)
+  refine ⟨?_, ?_, bounceOf_zFromR (by grind)⟩
+  · by_cases heq : bounceOf lo = r
+    · grind
+    · have h := zFromR_strictMono hrlt (show bounceOf lo < r by grind)
+      grind
+  · by_cases heq : r = bounceOf hi
+    · grind
+    · have h := zFromR_strictMono (bounce_mem hhi).2 (show r < bounceOf hi by grind)
+      grind
 
 /-! ## Square-root brackets for the temperature factor
 
@@ -437,6 +460,8 @@ hypotheses `lo^2 < q^2 < hi^2`, which are satisfiable
 over `Rat` and are where published temperature errors
 enter. -/
 
+/-- Square comparison on nonnegative rationals, adapted from the Lean archive
+accompanying Joseph Bolle's Zenodo record 10.5281/zenodo.25661461. -/
 theorem lt_of_sq_lt {a s : Rat} (ha : 0 ≤ a)
     (hs : 0 < s) (h : a ^ 2 < s ^ 2) : a < s := by
   by_cases hc : a < s
@@ -446,17 +471,6 @@ theorem lt_of_sq_lt {a s : Rat} (ha : 0 ≤ a)
       Rat.mul_le_mul_of_nonneg_right hle (by grind)
     have h2 : a * s ≤ a * a :=
       Rat.mul_le_mul_of_nonneg_left hle ha
-    grind
-
-theorem lt_of_lt_sq {s a : Rat} (hs : 0 ≤ s)
-    (ha : 0 < a) (h : s ^ 2 < a ^ 2) : s < a := by
-  by_cases hc : s < a
-  · exact hc
-  · have hle : a ≤ s := by grind
-    have h1 : a * a ≤ s * a :=
-      Rat.mul_le_mul_of_nonneg_right hle (by grind)
-    have h2 : s * a ≤ s * s :=
-      Rat.mul_le_mul_of_nonneg_left hle hs
     grind
 
 /-- Bracket from a squared-ratio interval: if
@@ -470,7 +484,7 @@ theorem q_bracket_of_sq {q lo hi sLo sHi : Rat}
     lo < q ∧ q < hi := by
   constructor
   · exact lt_of_sq_lt hlo hq (by grind)
-  · exact lt_of_lt_sq (by grind) hhi (by grind)
+  · exact lt_of_sq_lt (by grind) hhi (by grind)
 
 /-- Temperature-ratio propagation: inside temperature
 in `[a, b]`, outside in `[c, d]`, all positive, forces

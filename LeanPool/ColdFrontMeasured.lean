@@ -32,6 +32,7 @@ Main declarations: `LeanPool.ColdFrontMeasured.zOf_image_exact`,
   `LeanPool.ColdFrontMeasured.rxcj_precision_threshold`,
   `LeanPool.ColdFrontMeasured.allocation_iff`, `LeanPool.ColdFrontMeasured.a3667_robustness`,
   `LeanPool.ColdFrontMeasured.attenuation_degeneracy`,
+  `LeanPool.ColdFrontMeasured.coherent_diffuse_identifies`,
   `LeanPool.ColdFrontMeasured.rEff_image_exact`, `LeanPool.ColdFrontMeasured.measured_57_forces`,
   `LeanPool.ColdFrontMeasured.front_ordering`, `LeanPool.ColdFrontMeasured.capstone_measured_fronts`
 Tags: mathematical-physics, scattering, interval-arithmetic, identifiability
@@ -56,11 +57,10 @@ decimal rationals, each `centre ± err` is a symmetric
 closed hard interval, inputs are independent, and no
 covariance, posterior, or confidence conversion is
 claimed. Temperature-factor endpoints are rounded
-outward, so the closed rational boxes are supersets of
-the observational squared-ratio sets. Exact image,
-corner, and rectangle claims are exact for those
-rounded boxes only; containment, sign, ordering, and
-falsification bounds cover the observational subsets.
+outward. The closed boxes contain rational points satisfying
+the observational squared-ratio constraints. The image,
+corner and rectangle results are exact for the rounded boxes.
+The bounds also apply to those rational observational points.
 In particular A3667 endpoint `69/100` is not
 observationally allowed, since `(69/100)^2 < 10/21`;
 the exact rounded-box top is `36049/10000`, with

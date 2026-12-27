@@ -15,11 +15,10 @@ Candidate only; bounce predicted, not measured.
 Hard boxes from published errors (Vikhlinin et al.
 2001, arXiv:astro-ph/0008496; Sonkamble et al. 2024,
 arXiv:2404.19549, spectral errors 90 percent
-confidence), not posteriors. The closed boxes are
-outward-rounded rational supersets of the observational
-squared-ratio sets; exact corner criteria are for those
-rounded boxes, and decisive bounds cover the
-observational subsets.
+confidence). Exact corner criteria apply to the closed
+outward-rounded rational boxes, and decisive bounds
+cover the rational points satisfying the observational
+squared-ratio constraints.
 
 A sign test is decisive when every admissible point
 of the box bounces with the same strict sign. Because
@@ -214,7 +213,7 @@ margin `m > 0`, every admissible bounce is at least
 not just a sign. -/
 theorem sign_margin_lower {clo chi qlo qhi m c q : Rat}
     (hclo : 0 < clo) (hqlo : 0 < qlo)
-    (hm : clo * qlo = 1 + m) (_hmpos : 0 < m)
+    (hm : clo * qlo = 1 + m)
     (hbox : InBox clo chi qlo qhi c q) :
     m / (2 + m) ≤ bounceOf (zOf c q) := by
   have hz := zOf_mem hclo hqlo hbox
@@ -271,52 +270,40 @@ theorem decisive_pos_nested
 margin `1139/1000` above matching. Every admissible
 point bounces above `362/1000` (Intervals). -/
 theorem a3667_sign_decisive :
-    SignDecisivePos (31 / 10) (47 / 10) (69 / 100)
-      (767 / 1000)
+    SignDecisivePos a3667ContrastLower a3667ContrastUpper
+        a3667TemperatureLower a3667TemperatureUpper
     ∧ (31 / 10 : Rat) * (69 / 100) - 1 = 1139 / 1000 := by
   constructor
   · exact (sign_decisive_pos_iff (by grind) (by grind)
       (by grind) (by grind)).mpr (by grind)
   · grind
 
-/-- RXCJ0352 sign is not determined, with strict
-interior witnesses at the single centre contrast
-`137/100`: temperature factor `70/100` bounces
-negative, `80/100` bounces positive, and `100/137`
-sits exactly at matching. Every witness coordinate is
-strictly inside the rounded box, and the three squared
-temperature factors lie inside the published squared
-interval `[182/395, 44/59]`, so the conclusion does
-not depend on rounded endpoints or on varying the
-contrast. -/
+/-- Strict interior temperature factors at contrast `137/100` whose squares
+satisfy the published RXCJ0352 bounds. -/
+def IsRxcjCentreWitness (q : Rat) : Prop :=
+  rxcjTemperatureLower < q ∧ q < rxcjTemperatureUpper ∧
+    (182 / 395 : Rat) ≤ q ^ 2 ∧ q ^ 2 ≤ 44 / 59
+
+/-- At the single interior contrast `137/100`, strict interior rational
+factors meeting the published squared bounds attain negative, positive and
+zero bounce. The three factors are `70/100`, `80/100`, and `100/137`. -/
 theorem rxcj_sign_not_determined :
-    (∃ c q : Rat,
-      InBox (132 / 100) (142 / 100) (678 / 1000)
-        (864 / 1000) c q
-      ∧ bounceOf (zOf c q) < 0)
-    ∧ (∃ c q : Rat,
-      InBox (132 / 100) (142 / 100) (678 / 1000)
-        (864 / 1000) c q
-      ∧ 0 < bounceOf (zOf c q))
-    ∧ (∃ c q : Rat,
-      InBox (132 / 100) (142 / 100) (678 / 1000)
-        (864 / 1000) c q
-      ∧ bounceOf (zOf c q) = 0) := by
-  refine ⟨⟨137 / 100, 70 / 100, ⟨by grind, by grind,
-      by grind, by grind⟩, by unfold bounceOf zOf; grind⟩,
-    ⟨137 / 100, 80 / 100, ⟨by grind, by grind,
-      by grind, by grind⟩, by unfold bounceOf zOf; grind⟩,
-    ⟨137 / 100, 100 / 137, ⟨by grind, by grind,
-      by grind, by grind⟩, by unfold bounceOf zOf; grind⟩⟩
+    rxcjContrastLower < 137 / 100 ∧ (137 / 100 : Rat) < rxcjContrastUpper
+    ∧ (∃ q : Rat, IsRxcjCentreWitness q ∧ bounceOf (zOf (137 / 100) q) < 0)
+    ∧ (∃ q : Rat, IsRxcjCentreWitness q ∧ 0 < bounceOf (zOf (137 / 100) q))
+    ∧ (∃ q : Rat, IsRxcjCentreWitness q ∧ bounceOf (zOf (137 / 100) q) = 0) := by
+  refine ⟨by grind, by grind, ⟨70 / 100, ?_, ?_⟩, ⟨80 / 100, ?_, ?_⟩,
+    ⟨100 / 137, ?_, ?_⟩⟩
+  all_goals first | unfold IsRxcjCentreWitness; grind | unfold bounceOf zOf; grind
 
 /-- Neither decisiveness holds for RXCJ0352: the box
 straddles matching. Stated through the criteria, so
 it is the corner products that fail, exactly. -/
 theorem rxcj_neither_decisive :
-    ¬ SignDecisivePos (132 / 100) (142 / 100)
-        (678 / 1000) (864 / 1000)
-    ∧ ¬ SignDecisiveNeg (132 / 100) (142 / 100)
-        (678 / 1000) (864 / 1000) := by
+    ¬ SignDecisivePos rxcjContrastLower rxcjContrastUpper
+        rxcjTemperatureLower rxcjTemperatureUpper
+    ∧ ¬ SignDecisiveNeg rxcjContrastLower rxcjContrastUpper
+        rxcjTemperatureLower rxcjTemperatureUpper := by
   constructor
   · rw [sign_decisive_pos_iff (by grind) (by grind)
       (by grind) (by grind)]
@@ -331,11 +318,10 @@ admissible point, even though the sign is open.
 A reflected-energy measurement at or above that bound
 falsifies the box or the law regardless of sign. -/
 theorem rxcj_energy_decisive {c q : Rat}
-    (h : InBox (132 / 100) (142 / 100) (678 / 1000)
-      (864 / 1000) c q) :
+    (h : InRxcjBox c q) :
     reflected (bounceOf (zOf c q)) < 2601 / 250000
-    ∧ ¬ SignDecisivePos (132 / 100) (142 / 100)
-        (678 / 1000) (864 / 1000) := by
+    ∧ ¬ SignDecisivePos rxcjContrastLower rxcjContrastUpper
+        rxcjTemperatureLower rxcjTemperatureUpper := by
   exact ⟨(rxcj_measured_tight h).2.2.1,
     rxcj_neither_decisive.1⟩
 
@@ -346,7 +332,6 @@ not to energy. -/
 theorem decisive_pos_reciprocal_neg
     {clo chi qlo qhi c q : Rat}
     (hclo : 0 < clo) (hqlo : 0 < qlo)
-    (_hc : clo ≤ chi) (_hq : qlo ≤ qhi)
     (hdec : SignDecisivePos clo chi qlo qhi)
     (hbox : InBox clo chi qlo qhi c q) :
     bounceOf (1 / zOf c q) < 0 := by

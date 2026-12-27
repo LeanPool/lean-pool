@@ -7,6 +7,7 @@ Authors: Joseph Bolle, Kai
 module
 
 public import LeanPool.ColdFrontMeasured.Attenuation
+public import LeanPool.ColdFrontMeasured.SignDecisiveness
 
 /-!
 # Joint two-front constraints and falsification
@@ -18,8 +19,8 @@ Hard boxes from Vikhlinin et al. 2001
 errors 90 percent confidence), not posteriors. Closed
 boxes are outward-rounded supersets; the joint
 rectangle is exact for those rounded boxes only, while
-ordering and falsification bounds cover the
-observational subsets.
+ordering and falsification bounds cover the rational
+points satisfying the observational constraints.
 
 Two fronts under one declared law constrain more
 than either alone: their bounce ordering and energy
@@ -43,10 +44,8 @@ the same for reflected energy, even though the
 RXCJ0352 sign is undetermined. Difference and sum
 lie in the stated exact-arithmetic windows. -/
 theorem front_ordering {cA qA cX qX : Rat}
-    (hA : InBox (31 / 10) (47 / 10) (69 / 100)
-      (767 / 1000) cA qA)
-    (hX : InBox (132 / 100) (142 / 100) (678 / 1000)
-      (864 / 1000) cX qX) :
+    (hA : InA3667Box cA qA)
+    (hX : InRxcjBox cX qX) :
     bounceOf (zOf cX qX) < bounceOf (zOf cA qA)
     ∧ reflected (bounceOf (zOf cX qX))
       < reflected (bounceOf (zOf cA qA))
@@ -67,10 +66,8 @@ theorem front_ordering {cA qA cX qX : Rat}
 A3667 ratio exceeds every admissible RXCJ0352 ratio.
 The bounce ordering is inherited, not accidental. -/
 theorem front_z_ordering {cA qA cX qX : Rat}
-    (hA : InBox (31 / 10) (47 / 10) (69 / 100)
-      (767 / 1000) cA qA)
-    (hX : InBox (132 / 100) (142 / 100) (678 / 1000)
-      (864 / 1000) cX qX) :
+    (hA : InA3667Box cA qA)
+    (hX : InRxcjBox cX qX) :
     zOf cX qX < zOf cA qA := by
   have hzA := zOf_mem (by grind) (by grind) hA
   have hzX := zOf_mem (by grind) (by grind) hX
@@ -87,25 +84,23 @@ rational boxes. This is not an observational
 attainment claim: rounded `q` endpoints lie outside
 the published squared-ratio intervals. -/
 theorem joint_rectangle_exact {rA rX : Rat} :
-    (bounceOf (31 / 10 * (69 / 100)) ≤ rA
-      ∧ rA ≤ bounceOf (47 / 10 * (767 / 1000))
-      ∧ bounceOf (132 / 100 * (678 / 1000)) ≤ rX
-      ∧ rX ≤ bounceOf (142 / 100 * (864 / 1000)))
+    (bounceOf (a3667ContrastLower * a3667TemperatureLower) ≤ rA
+      ∧ rA ≤ bounceOf (a3667ContrastUpper * a3667TemperatureUpper)
+      ∧ bounceOf (rxcjContrastLower * rxcjTemperatureLower) ≤ rX
+      ∧ rX ≤ bounceOf (rxcjContrastUpper * rxcjTemperatureUpper))
     ↔ (∃ cA qA : Rat,
-        InBox (31 / 10) (47 / 10) (69 / 100)
-          (767 / 1000) cA qA
+        InA3667Box cA qA
         ∧ bounceOf (zOf cA qA) = rA)
       ∧ (∃ cX qX : Rat,
-        InBox (132 / 100) (142 / 100) (678 / 1000)
-          (864 / 1000) cX qX
+        InRxcjBox cX qX
         ∧ bounceOf (zOf cX qX) = rX) := by
   have hA := bounce_image_exact
-    (clo := 31 / 10) (chi := 47 / 10)
-    (qlo := 69 / 100) (qhi := 767 / 1000) (r := rA)
+    (clo := a3667ContrastLower) (chi := a3667ContrastUpper)
+    (qlo := a3667TemperatureLower) (qhi := a3667TemperatureUpper) (r := rA)
     (by grind) (by grind) (by grind) (by grind)
   have hX := bounce_image_exact
-    (clo := 132 / 100) (chi := 142 / 100)
-    (qlo := 678 / 1000) (qhi := 864 / 1000) (r := rX)
+    (clo := rxcjContrastLower) (chi := rxcjContrastUpper)
+    (qlo := rxcjTemperatureLower) (qhi := rxcjTemperatureUpper) (r := rX)
     (by grind) (by grind) (by grind) (by grind)
   constructor
   · rintro ⟨h1, h2, h3, h4⟩
@@ -122,10 +117,8 @@ windows, the two boxes cannot both hold. At least
 one published box or the impedance law fails; the
 theorem does not say which, and no refit is offered. -/
 theorem joint_falsification {cA qA cX qX : Rat}
-    (hA : InBox (31 / 10) (47 / 10) (69 / 100)
-      (767 / 1000) cA qA)
-    (hX : InBox (132 / 100) (142 / 100) (678 / 1000)
-      (864 / 1000) cX qX)
+    (hA : InA3667Box cA qA)
+    (hX : InRxcjBox cX qX)
     (hobs : bounceOf (zOf cA qA) ≤ 362 / 1000
       ∨ 566 / 1000 ≤ bounceOf (zOf cA qA)
       ∨ bounceOf (zOf cX qX) ≤ -56 / 1000
@@ -140,10 +133,8 @@ common boundary load, A3667 coherent bounce still
 exceeds RXCJ0352 coherent bounce, and the gap is the
 sharp gap scaled by the attenuation factor. -/
 theorem shared_load_ordering {cA qA cX qX t : Rat}
-    (hA : InBox (31 / 10) (47 / 10) (69 / 100)
-      (767 / 1000) cA qA)
-    (hX : InBox (132 / 100) (142 / 100) (678 / 1000)
-      (864 / 1000) cX qX)
+    (hA : InA3667Box cA qA)
+    (hX : InRxcjBox cX qX)
     (ht : 0 ≤ t) :
     rEff (zOf cX qX) t < rEff (zOf cA qA) t
     ∧ rEff (zOf cA qA) t - rEff (zOf cX qX) t
@@ -162,10 +153,8 @@ both ratios are scaled by a common positive factor
 A3667 bounce still exceeds the RXCJ0352 bounce.
 Ordering survives the systematics that move levels. -/
 theorem shared_scale_ordering {cA qA cX qX s : Rat}
-    (hA : InBox (31 / 10) (47 / 10) (69 / 100)
-      (767 / 1000) cA qA)
-    (hX : InBox (132 / 100) (142 / 100) (678 / 1000)
-      (864 / 1000) cX qX)
+    (hA : InA3667Box cA qA)
+    (hX : InRxcjBox cX qX)
     (hs : 0 < s) :
     bounceOf (s * zOf cX qX) < bounceOf (s * zOf cA qA) := by
   have hz := front_z_ordering hA hX
@@ -182,22 +171,19 @@ theorem shared_scale_ordering {cA qA cX qX s : Rat}
 /-! ## Kill criteria, stated before measurement -/
 
 theorem a3667_falsifies_low {c q : Rat}
-    (h : InBox (31 / 10) (47 / 10) (69 / 100)
-      (767 / 1000) c q)
+    (h : InA3667Box c q)
     (hobs : bounceOf (zOf c q) ≤ 362 / 1000) : False := by
   have h' := a3667_measured_tight h
   grind
 
 theorem a3667_falsifies_high {c q : Rat}
-    (h : InBox (31 / 10) (47 / 10) (69 / 100)
-      (767 / 1000) c q)
+    (h : InA3667Box c q)
     (hobs : 566 / 1000 ≤ bounceOf (zOf c q)) : False := by
   have h' := a3667_measured_tight h
   grind
 
 theorem rxcj_falsifies_energy {c q : Rat}
-    (h : InBox (132 / 100) (142 / 100) (678 / 1000)
-      (864 / 1000) c q)
+    (h : InRxcjBox c q)
     (hobs : 2601 / 250000
       ≤ reflected (bounceOf (zOf c q))) : False := by
   have h' := rxcj_measured_tight h
@@ -221,14 +207,14 @@ the project's measurement claims, each conditional on
 its stated box and the declared law. Candidate only;
 bounce predicted, not measured. -/
 theorem capstone_measured_fronts {cA qA cX qX : Rat}
-    (hA : InBox (31 / 10) (47 / 10) (69 / 100)
-      (767 / 1000) cA qA)
-    (hX : InBox (132 / 100) (142 / 100) (678 / 1000)
-      (864 / 1000) cX qX) :
-    SignDecisivePos (31 / 10) (47 / 10) (69 / 100)
-        (767 / 1000)
-    ∧ ¬ SignDecisivePos (132 / 100) (142 / 100)
-        (678 / 1000) (864 / 1000)
+    (hA : InA3667Box cA qA)
+    (hX : InRxcjBox cX qX) :
+    SignDecisivePos a3667ContrastLower a3667ContrastUpper
+        a3667TemperatureLower a3667TemperatureUpper
+    ∧ ¬ SignDecisivePos rxcjContrastLower rxcjContrastUpper
+        rxcjTemperatureLower rxcjTemperatureUpper
+    ∧ ¬ SignDecisiveNeg rxcjContrastLower rxcjContrastUpper
+        rxcjTemperatureLower rxcjTemperatureUpper
     ∧ 362 / 1000 < bounceOf (zOf cA qA)
     ∧ bounceOf (zOf cA qA) < 566 / 1000
     ∧ -56 / 1000 < bounceOf (zOf cX qX)
@@ -241,7 +227,7 @@ theorem capstone_measured_fronts {cA qA cX qX : Rat}
   have hX' := rxcj_measured_tight hX
   have hord := (front_ordering hA hX).1
   refine ⟨a3667_sign_decisive.1,
-    rxcj_neither_decisive.1, hA'.1, hA'.2.1, hX'.1,
+    rxcj_neither_decisive.1, rxcj_neither_decisive.2, hA'.1, hA'.2.1, hX'.1,
     hX'.2.1, hX'.2.2.1, hord, ?_⟩
   intro alpha ha0 ha1
   have hrpos : 0 < bounceOf (zOf cA qA) := by grind
