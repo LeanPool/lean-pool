@@ -9,6 +9,7 @@ module -- shake: keep-all --deprecated_module: ignore
 
 public import LeanPool.PreparedMeanField
 public import LeanPool.PreparedMeanField.Basic
+public import LeanPool.PreparedMeanField.Challenge
 public import LeanPool.PreparedMeanField.Energy
 public import LeanPool.PreparedMeanField.Falsification
 public import LeanPool.PreparedMeanField.Moments
