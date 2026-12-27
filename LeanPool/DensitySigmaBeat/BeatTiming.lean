@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -28,7 +29,9 @@ relative phasor makes a quarter turn per step: anti-phase at
 exactly two steps from alignment, back at four, with period
 four thereafter. -/
 
-namespace LeanPool.DensitySigmaBeat
+namespace LeanPool
+
+namespace DensitySigmaBeat
 
 public section
 
@@ -362,7 +365,7 @@ theorem sigma_design_attainment {sigmaA dt q : Rat}
     have hAne : sigmaA ≠ 0 := by grind
     have hfactor : (2 : Rat) * (dt + 2 * q * sigmaA) ≠ 0 := by
       grind
-    show beatTurn ⟨sigmaA,
+    change beatTurn ⟨sigmaA,
       dt * (2 * sigmaA - q * dt) / (2 * (dt + 2 * q * sigmaA)),
       dt⟩ = q
     have hdtne : dt ≠ 0 := by grind
@@ -390,9 +393,9 @@ theorem rotateBy_one_phasor (z : Phasor) :
 /-- Two quarter turns negate the phasor. -/
 theorem rotatePow_one_two (z : Phasor) :
     rotatePow 1 2 z = negPhasor z := by
-  show rotateBy 1 (rotateBy 1 z) = negPhasor z
+  change rotateBy 1 (rotateBy 1 z) = negPhasor z
   rw [rotateBy_one_phasor, rotateBy_one_phasor]
-  apply phasor_ext <;> simp [negPhasor] <;> grind
+  apply phasor_ext <;> simp [negPhasor]
 
 /-- Four quarter turns return the phasor. -/
 theorem rotatePow_one_four (z : Phasor) :
@@ -401,7 +404,7 @@ theorem rotatePow_one_four (z : Phasor) :
       = rotatePow 1 2 (rotatePow 1 2 z) := by
     rw [← rotatePow_add_count]
   rw [h, rotatePow_one_two, rotatePow_one_two]
-  apply phasor_ext <;> simp [negPhasor] <;> grind
+  apply phasor_ext <;> simp [negPhasor]
 
 /-- Rotation commutes with negation. -/
 theorem rotateBy_negPhasor (s : Rat) (z : Phasor) :
@@ -415,7 +418,7 @@ theorem rotatePow_negPhasor (s : Rat) (t : Nat) (z : Phasor) :
   induction t with
   | zero => rfl
   | succ t ih =>
-    show rotateBy s (rotatePow s t (negPhasor z)) = _
+    change rotateBy s (rotatePow s t (negPhasor z)) = _
     rw [ih, rotateBy_negPhasor]
     rfl
 
@@ -442,13 +445,13 @@ theorem quarter_beat_timing {p : BeatParams}
           = negPhasor (relative (evolve p s t))) := by
   have h1 : relative (evolve p s 1) = ⟨0, r⟩ := by
     rw [relative_evolve_rotation hA hB, hq, hrel]
-    show rotateBy 1 ⟨r, 0⟩ = ⟨0, r⟩
+    change rotateBy 1 ⟨r, 0⟩ = ⟨0, r⟩
     rw [rotateBy_one_phasor]
-    apply phasor_ext <;> simp <;> grind
+    apply phasor_ext <;> simp
   have h2 : relative (evolve p s 2) = ⟨-r, 0⟩ := by
     rw [relative_evolve_rotation hA hB, hq, hrel,
       rotatePow_one_two]
-    apply phasor_ext <;> simp [negPhasor] <;> grind
+    apply phasor_ext <;> simp [negPhasor]
   have h4 : relative (evolve p s 4) = ⟨r, 0⟩ := by
     rw [relative_evolve_rotation hA hB, hq, hrel,
       rotatePow_one_four]
@@ -468,8 +471,8 @@ theorem quarter_beat_timing {p : BeatParams}
   refine ⟨h1, h2, ?_, h4, ?_, ?_, hper, hanti⟩
   · rw [h2]
     refine ⟨rfl, ?_⟩
-    show -r < 0; grind
-  · show ¬ antiPhase (relative s)
+    change -r < 0; grind
+  · change ¬ antiPhase (relative s)
     rw [hrel]
     intro hanti
     have hre : (0 : Rat) < r := hr
@@ -499,3 +502,8 @@ theorem beatTurn_concrete_third :
   · rw [h]; unfold cosTurn; grind
   · rw [h]; unfold sinTurn; grind
 
+end
+
+end DensitySigmaBeat
+
+end LeanPool

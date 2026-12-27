@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -25,7 +26,9 @@ characterized exactly by the initial relative phasor, and a
 single explicit impulse to sector `B` attains any target from
 any initial state with unit sector-`A` power. -/
 
-namespace LeanPool.DensitySigmaBeat
+namespace LeanPool
+
+namespace DensitySigmaBeat
 
 public section
 
@@ -44,10 +47,10 @@ theorem evolve_landingState (p : BeatParams) (t : Nat)
     evolve p (landingState p t A B) t = ⟨A, B⟩ := by
   apply state_ext
   · rw [evolve_a]
-    show rotatePow (turnA p) t (rotatePow (-turnA p) t A) = A
+    change rotatePow (turnA p) t (rotatePow (-turnA p) t A) = A
     exact rotatePow_cancel_neg _ _ _
   · rw [evolve_b]
-    show rotatePow (turnB p) t (rotatePow (-turnB p) t B) = B
+    change rotatePow (turnB p) t (rotatePow (-turnB p) t B) = B
     exact rotatePow_cancel_neg _ _ _
 
 /-- The relative phasor of landing data at the prescribed step
@@ -70,7 +73,6 @@ theorem relative_attainment (p : BeatParams) (t : Nat)
   refine ⟨landingState p t onePhasor w, ?_, ?_, ?_⟩
   · rw [relative_evolve_landingState]
     apply phasor_ext <;> simp [mulPhasor, conjPhasor, onePhasor]
-      <;> grind
   · rw [evolve_landingState]
   · rw [evolve_landingState]
 
@@ -98,7 +100,7 @@ theorem alignment_attainment (p : BeatParams) (t : Nat)
   · rw [hsrel]; exact ⟨rfl, hr⟩
   · unfold sumPower sumPhasor normSq
     rw [hsa, hsb]
-    simp [addPhasor, onePhasor]; grind
+    simp [addPhasor, onePhasor]
   · rw [hs'rel]; exact ⟨rfl, by grind⟩
   · unfold sumPower sumPhasor normSq
     rw [hs'a, hs'b]
@@ -124,9 +126,9 @@ theorem attainment_nonunique (p : BeatParams) (t : Nat)
     have hre : (1 : Rat) = 0 := congrArg Phasor.re ha
     grind
   · rw [relative_evolve_landingState]
-    apply phasor_ext <;> simp [mulPhasor, conjPhasor] <;> grind
+    apply phasor_ext <;> simp [mulPhasor, conjPhasor]
   · rw [relative_evolve_landingState]
-    apply phasor_ext <;> simp [mulPhasor, conjPhasor] <;> grind
+    apply phasor_ext <;> simp [mulPhasor, conjPhasor]
 
 /-- Main result: attainment characterized exactly. The evolved
 relative phasor equals a target `w` at step `t` if and only
@@ -187,7 +189,7 @@ theorem impulse_attainment (p : BeatParams) (s : BeatState)
       ∧ relative (evolve p ⟨s.a, addPhasor s.b delta⟩ t) = w := by
   refine ⟨impulseDelta p s w t, rfl, ?_, ?_⟩
   · rw [evolve_b]
-    show rotatePow (turnB p) t
+    change rotatePow (turnB p) t
         (addPhasor s.b (impulseDelta p s w t)) = _
     unfold impulseDelta
     rw [add_sub_cancel, rotatePow_cancel_neg]
@@ -195,7 +197,7 @@ theorem impulse_attainment (p : BeatParams) (s : BeatState)
         addPhasor s.b (impulseDelta p s w t)⟩ t).b
         = mulPhasor w (rotatePow (turnA p) t s.a) := by
       rw [evolve_b]
-      show rotatePow (turnB p) t
+      change rotatePow (turnB p) t
           (addPhasor s.b (impulseDelta p s w t)) = _
       unfold impulseDelta
       rw [add_sub_cancel, rotatePow_cancel_neg]
@@ -205,7 +207,7 @@ theorem impulse_attainment (p : BeatParams) (s : BeatState)
     unfold relative
     rw [hb, ha, mulPhasor_assoc, mulPhasor_conj_self,
       rotatePow_normSq, hs]
-    apply phasor_ext <;> simp [mulPhasor] <;> grind
+    apply phasor_ext <;> simp [mulPhasor]
 
 /-- Impulse attainment of alignment: from unit sector-`A`
 power, an explicit impulse lands the sectors in phase with
@@ -238,3 +240,8 @@ theorem impulseDelta_eq_zero_iff (p : BeatParams)
     rw [← h]
     exact subPhasor_self _
 
+end
+
+end DensitySigmaBeat
+
+end LeanPool
