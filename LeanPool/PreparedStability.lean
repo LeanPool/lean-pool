@@ -5,4 +5,8 @@ Authors: Joseph Bolle
 
 module
 
-public import LeanPool.PreparedStability.Imports
+/-! # PreparedStability
+
+Root module for the PreparedStability project. Project modules are
+aggregated in `LeanPool.PreparedStability.Imports`.
+-/
