@@ -23,10 +23,9 @@ every point prediction is at squared distance at
 least the squared radius from one of the two
 antipodal alternatives. On the declared window
 that is at least `100 * 100` square AU in the
-orbital-plane chart. A coordinate claim therefore
-needs a datum that separates antipodes: direct
-detection astrometry is such a datum, a warp plane
-is not.
+orbital-plane chart. Any additional datum used with
+the readout to determine a coordinate must separate
+antipodal alternatives.
 -/
 
 namespace LeanPool.PlanetYOrbitRegion
@@ -182,10 +181,8 @@ theorem window_nonidentifiability :
 if an extra datum `g`, together with the exact
 readout, determines the coordinate on valid states,
 then `g` separates every valid state from its
-antipode. Direct detection astrometry can be such
-a datum; any function of the warp plane cannot,
-by Main 3. This is the exact extra ingredient a
-defensible coordinate prediction needs. -/
+antipode. A function of tilt gives the same value
+at both alternatives. -/
 theorem phase_resolving_datum_necessary :
     ∀ {α : Type} (g : State → α),
       (∀ s q : State, Valid s → Valid q →

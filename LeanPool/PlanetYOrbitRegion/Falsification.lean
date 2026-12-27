@@ -9,25 +9,12 @@ module
 public import LeanPool.PlanetYOrbitRegion.Attainment
 
 /-!
-# Falsification criteria and the declared verdict
+# Declared criteria and the supplied record
 
-Candidate only. No discovery claim. Claims only
-what Lean proves.
-
-A defensible coordinate prediction needs two
-ingredients the current record does not have:
-evidence-level warp significance and a
-phase-resolving datum. The declared record has
-neither. Reproduction significance `2.714` sigma is
-candidate-level, below the `3` sigma evidence bar;
-every independent tier is below the `2` sigma
-candidate floor; and no phase datum exists in the
-record at all. What the record does support is the
-orbit region of Main 8, with the minimax guarantee
-of Main 6 against any point prediction drawn from
-the warp alone. Rubin-era growth of the distant
-sample and official SBDynT classification decide
-the warp; only a detection decides the coordinate.
+The model's coordinate criterion requires evidence-level significance and a
+phase-resolving datum. The inequalities here use the supplied reproduction
+and classification-tier values. The rational chart obstruction and attainable
+region are independent of those numerical checks.
 -/
 
 namespace LeanPool.PlanetYOrbitRegion
@@ -139,14 +126,12 @@ theorem falsification_criteria_disjoint_and_declared :
 from the exact readout exists; every point
 prediction misses an antipodal alternative by at
 least the squared declared minimum radius; the
-whole ring at the declared window is attained and
-the forced-plane region is exactly the window
-annulus; a phase-resolving datum is necessary; the
+rational ring points at declared radii are attained
+and the forced-tilt region is characterized by
+rational squared radii. A phase-resolving datum is necessary. The
 declared record is candidate-level with every
 independent tier below the floor, so no coordinate
-claim is defensible on it. Candidate only, warp
-not robust, orbit region yes, coordinate no, no
-discovery, naming, or priority claim. -/
+claim is defensible on it. The region and the criteria belong to the specified model. -/
 theorem capstone_planet_y_orbit_region :
     (¬ ∃ f : Readout → Vec,
         ∀ s : State, Valid s → f (readout s) =

@@ -1,26 +1,28 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 
 version: "v0.4"
 
 project:
   name: "Planet Y orbit region: coordinate obstruction and ring attainment"
   description: >-
-    Candidate only; no discovery claim; warp not robust. Exact rational
-    formalization of identifiability of position for the Planet Y
-    candidate: a specified evolution rotates orbital phase while tilt
-    deviation precesses and contracts, the exact readout (tilt, radius,
-    mass) trajectory is phase-blind, antipodal states keep identical
-    readouts and opposite coordinates, no coordinate predictor from the
-    readout exists, every point prediction misses an antipodal
-    alternative by at least the squared declared minimum radius, the
-    whole ring and window annulus are attained, and a phase-resolving
-    datum is necessary. Declared inputs only from the existing record;
-    no added numbers.
+    A declared rational circular-orbit model motivated by the Planet Y
+    candidate. Phase evolves independently of the exact readout of tilt,
+    radius, and mass. Antipodal states have identical readout trajectories,
+    giving a coordinate obstruction and a squared-radius minimax lower
+    bound. At the forced tilt, attainable rational chart vectors have
+    squared norm equal to the square of a rational radius in the model
+    window. The significance checks use supplied values.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: "Original PlanetYOrbitRegion Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/3ca0bc71197db3ea28c19cc2b8948c62198d0025/LeanPool/PlanetYOrbitRegion"
+    type: software
+    relationship: adapts
+    license: "Apache-2.0"
   - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
     authors: ["Joe Bolle"]
     id: "https://doi.org/10.5281/zenodo.25661461"
@@ -69,15 +71,11 @@ classification:
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate only;
-    no discovery claim; warp not robust. Retention, rotations, and
-    forced plane are declared model inputs. The orbit is circular in the
-    model; eccentricity, argument of perihelion, and mean anomaly are
-    absent from the known record and would only widen the region.
-    Coordinates are in the orbital-plane basis. The classifier behind
-    the declared tiers is SBDynT-like, not official SBDynT, mismatch
-    both ways; the paper is not refuted. No naming right, priority, or
-    discovery is claimed.
+    The mathematical results concern the declared rational circular-orbit
+    model. Tilt dynamics omits phase, and the exact readout contains only
+    tilt, radius, and mass. Coverage is restricted to rational chart
+    vectors at rational radii. The significance criteria are declared and
+    tested against supplied values, without a formal survey analysis.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -150,4 +148,8 @@ automation:
 review:
   status: "self-assessed"
   reviewers: []
-  notes: "Challenge.lean states the main results as sorry-free theorem types; Submission.lean proves the same statement shapes by importing the proven modules and applying the capstone theorem. Independent human review has not yet been recorded."
+  notes: >-
+    The challenge and submission declare matching public theorem types.
+    Challenge uses an exercise placeholder for each result. Submission
+    invokes the corresponding proved theorem. No independent review of
+    this follow-up is recorded.

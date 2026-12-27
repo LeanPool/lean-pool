@@ -9,99 +9,23 @@ module
 /-!
 # Planet Y orbit region: coordinate obstruction
 
-Candidate only. No discovery claim. The warp is not
-robust. Claims only what Lean proves. No added
-numbers: every declared numerical input below is
-taken from the existing Planet Y record, and every
-other number is derived from those by the proofs.
+This development studies identifiability in a declared rational circular-orbit
+model motivated by the Planet Y candidate. It treats the supplied mass and
+radius windows and significance figures as inputs. The paper and the
+stress-test record are background. Their observations and classifications are
+outside the formal model.
 
-The question of this package is narrow. Given the
-known Planet Y warp record, is a coordinate
-prediction for the hypothetical planet defensible,
-or only an orbit region?
+The state records tilt, a rational unit phase vector, radius, and mass.
+The readout gives the exact tilt, radius, and mass. The specified dynamics
+rotates phase separately from tilt and preserves radius and mass. The forced
+tilt, rotation parameters, and retention are prescribed. Contraction uses a
+unit tilt rotation and retention magnitude less than one.
 
-The known record, from the 2026-12-26 reproduction
-and stress test of Siraj, Chyba and Tremaine
-(2025), arXiv:2508.14156, MNRAS 543, L27-L33,
-doi:10.1093/mnrasl/slaf091: on the paper Table 1
-sample the warp reproduces at inclination `13.28`
-degrees, node `117.94` degrees, `2.714` sigma,
-bootstrap inclination interval `[10.41, 16.75]`
-degrees; the preferred perturber window is mass
-`0.06` to `1` Earth masses at `100` to `200` AU
-with inclination at least `10` degrees; independent
-SBDynT-like classifier tiers read `0.329`, `0.63`,
-`1.156`, `1.608`, and `1.978` sigma, every one
-below the `2` sigma candidate floor. The classifier
-is not official SBDynT and mismatch runs both ways;
-nothing here refutes the paper. Official SBDynT on
-the current catalog plus Rubin growth is the
-decisive replication.
-
-A warp constrains a plane. It does not constrain
-where along its orbit a planet sits now: the
-orbital phase, equivalently the mean anomaly at
-epoch, is absent from every number above. This
-package makes that obstruction exact. The state
-carries a tilt vector (the plane, in a rational
-chart), a unit phase vector (where along the orbit,
-in the orbital-plane basis), a radius, and a mass.
-The readout is deliberately generous: it hands the
-predictor the exact tilt, the exact radius, and
-the exact mass. Even then the antipodal state,
-half an orbit away, has the identical readout at
-every time under the specified evolution, so no
-function of the readout is the coordinate, and any
-point prediction misses one of the two antipodal
-alternatives by at least the radius in squared
-distance. What is defensible is the region: the
-whole ring in the plane at every radius in the
-declared window is attained, and the attained
-coordinates are characterized exactly.
-
-Fences. The dynamics is a specified discrete model:
-phase rotation, tilt deviation precession and
-contraction toward a declared forced plane, radius
-and mass constant. Retention, rotations, and the
-forced plane are declared inputs, not derived
-constants and not observations. The orbit is
-circular in the model; eccentricity, argument of
-perihelion, and mean anomaly are not in the known
-record and would only widen the region, so the
-circular best case is the strong form of the
-obstruction. Coordinates are in the orbital-plane
-basis; a linear projection to sky coordinates maps
-antipodes to antipodes. No trigonometry, logarithm,
-or square root is evaluated. No planet, warp, or
-coordinate is derived. No naming right, priority,
-or discovery is asserted.
-
-Background: Joe Bolle, Planet Y stress-test record,
-Zenodo DOI 10.5281/zenodo.25661461 (CC BY background
-record, distinct from this Apache-2.0 Lean source), and
-main paper, Zenodo DOI 10.5281/zenodo.24525538
-(CC BY 4.0 background record, distinct from this
-Apache-2.0 Lean source by Joe Bolle and Kai). The
-wider programme's C19 lattice foundation is Greg D.
-Partin's construction (c19-core, MIT-licensed),
-credited distinctly; Partin is not a coauthor here,
-no C19 code is imported or copied, no C19 result is
-used, and no derivation from C19 is claimed.
-
-Overlap fence. PlanetYWarp proves the static
-record and PlanetYWarpEvolution proves significance
-accumulation and classifier filtering. This package
-re-proves none of their mains. Its object is
-identifiability of position: phase blindness of the
-readout trajectory, antipodal separation preserved
-under evolution, non-existence of a coordinate
-predictor, a minimax lower bound, ring and region
-attainment, and necessity of a phase-resolving
-datum. Different object (coordinate, not reading),
-different mechanism (phase rotation at fixed plane),
-different kill criterion (any warp-only point
-prediction misses an antipodal alternative by at
-least the declared minimum radius).
+Every rational unit direction is attained at each rational radius in the
+window. At the forced tilt the attainable rational chart vectors are those
+whose squared norm is the square of a rational radius in the window.
+Antipodal alternatives share the readout trajectory and have opposite chart
+coordinates. The minimax bound concerns squared distance in that chart.
 -/
 
 namespace LeanPool.PlanetYOrbitRegion

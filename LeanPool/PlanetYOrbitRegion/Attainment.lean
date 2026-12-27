@@ -11,22 +11,12 @@ public import LeanPool.PlanetYOrbitRegion.Obstruction
 /-!
 # Attainment of the orbit region
 
-Candidate only. No discovery claim. Claims only
-what Lean proves.
-
-The obstruction says no point is named. This
-module says what is attained instead: the whole
-ring. Every unit phase direction, at every radius
-and mass in the declared window and every tilt, is
-the coordinate of a valid state with the prescribed
-exact readout. The attained coordinates at the
-forced plane are exactly the annulus of squared
-lengths between the squared window ends. And any
-target direction is attained at any prescribed
-time by an explicit initial phase, with the readout
-trajectory unchanged. The defensible prediction is
-the region, attained in full; a point inside it is
-not selected by the warp.
+For each rational radius and mass in the declared window, every rational
+unit phase direction occurs at the prescribed readout. At the forced tilt,
+a rational chart vector is attained exactly when its squared norm is the
+square of a rational radius in the window. Under a unit phase rotation, an
+explicit inverse rotation of the initial phase attains any given rational
+unit direction at a prescribed time.
 -/
 
 namespace LeanPool.PlanetYOrbitRegion
@@ -38,8 +28,8 @@ direction, at every radius and mass in the declared
 window and at every tilt, is attained as the
 coordinate of a valid state whose exact readout is
 the prescribed tilt, radius, and mass. The search
-region at fixed readout is the whole ring, not an
-arc: no longitude is excluded by the warp. -/
+region at fixed readout consists of all rational
+points of that circle in the orbital-plane chart. -/
 theorem ring_attainment :
     ∀ (tilt u : Vec) (_hu : normSq u = 1)
       (r m : Rat)
@@ -55,11 +45,9 @@ theorem ring_attainment :
 /-- Main 8. Orbit region characterization: a vector
 is the coordinate of a valid state on the forced
 plane if and only if its squared length is the
-square of some radius in the declared window. The
-defensible prediction is exactly this annulus in
-the orbital-plane chart: every direction at every
-window radius, and nothing outside the window
-radii. -/
+square of some rational radius in the declared
+window. The characterization applies to rational
+vectors in the orbital-plane chart. -/
 theorem orbit_region_characterization :
     ∀ (p : Params) (v : Vec),
       (∃ s : State, Valid s ∧ s.tilt = p.forced ∧
@@ -92,9 +80,8 @@ attained as the evolved coordinate of an explicit
 valid initial state with prescribed tilt, radius,
 and mass, under unit phase rotation. The initial
 phase is the target un-rotated by the prescribed
-steps. Every point of the ring is reachable at
-every time with the same readout trajectory, so
-waiting does not select a coordinate either. -/
+steps. Every rational point of the ring is reachable at
+every time with the same readout trajectory. -/
 theorem driven_coordinate_attainment :
     ∀ (p : Params)
       (_hphase : p.phaseRotA * p.phaseRotA +
