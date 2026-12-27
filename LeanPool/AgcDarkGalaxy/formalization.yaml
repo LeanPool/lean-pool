@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "AGC 322753 archival faint-counterpart identifiability"
+  description: >-
+    Exact rational formalization of faint-counterpart
+    identifiability for the AGC 322753 dark-galaxy
+    candidate: surface-brightness scaling and threshold
+    characterisation, decoder impossibility, aperture
+    signal-to-noise scaling, injection-recovery completeness
+    on declared grids, beam dilution and geometry,
+    conditional HI-to-stellar lower bounds, dynamical and
+    RELHIC comparisons, and falsification and follow-up
+    decision thresholds. Candidate only, not a confirmed
+    dark galaxy.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "AGC 322753: A dark galaxy candidate detected by ALFALFA and FASHI"
+    authors: ["Marco Monaci", "Duncan A. Forbes", "Warrick J. Couch", "Jean P. Brodie"]
+    id: "https://doi.org/10.1093/mnras/stag1874"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      MNRAS 552(4), stag1874 (2026). Every observational
+      number is a declared input cited to this paper or to
+      the 2026-12-26 archival reanalysis grid recorded in
+      agc322753-2026-12-26/results.json. No source text is
+      reproduced; the formalization is Apache-2.0. The
+      candidate is not confirmed: the source authors note it
+      is too massive to be totally starless in current
+      models and do not exclude a tidal origin in principle.
+
+classification:
+  msc2020: ["85A99", "62P35"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Candidate only. No counterpart, absence, dark or tidal
+    classification, survey limit, or observation is proved.
+    Mass-ratio bounds are conditional on positive stellar
+    mass and on the radius and mass-to-light declarations
+    inside the stellar-mass limit. Completeness fractions
+    are declared grid inputs from the aperture-method
+    archival reanalysis, not published survey completeness.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.AgcDarkGalaxy.declared_inputs_consistent"
+      file: "LeanPool/AgcDarkGalaxy/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.surface_brightness_scaling"
+      file: "LeanPool/AgcDarkGalaxy/SurfaceBrightness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.detection_threshold_iff"
+      file: "LeanPool/AgcDarkGalaxy/SurfaceBrightness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.sb_nonidentifiability"
+      file: "LeanPool/AgcDarkGalaxy/SurfaceBrightness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.inclination_projection_bounds"
+      file: "LeanPool/AgcDarkGalaxy/SurfaceBrightness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.aperture_snr_scaling"
+      file: "LeanPool/AgcDarkGalaxy/InjectionRecovery.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.completeness_grid_radius_dependence"
+      file: "LeanPool/AgcDarkGalaxy/InjectionRecovery.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.completeness_bounds"
+      file: "LeanPool/AgcDarkGalaxy/InjectionRecovery.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.beam_dilution_bounds"
+      file: "LeanPool/AgcDarkGalaxy/BeamAndMass.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.beam_intersection_geometry"
+      file: "LeanPool/AgcDarkGalaxy/BeamAndMass.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.hi_to_stellar_lower_bound"
+      file: "LeanPool/AgcDarkGalaxy/BeamAndMass.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.dynamical_and_relhic_fences"
+      file: "LeanPool/AgcDarkGalaxy/BeamAndMass.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.pinpoint_search_area_shrink"
+      file: "LeanPool/AgcDarkGalaxy/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.falsification_thresholds"
+      file: "LeanPool/AgcDarkGalaxy/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.agc_capstone_fence"
+      file: "LeanPool/AgcDarkGalaxy/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcDarkGalaxy.followup_decision_order"
+      file: "LeanPool/AgcDarkGalaxy/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, selected the model,
+        and ran the archival reanalysis with Kai.
+    - method: "agent"
+      tool_setup: >-
+        AI assisted with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the
+    submission.
+
+fidelity:
+  divergences: >-
+    Shape constants (aperture and search area) are kept
+    abstract so the algebra stays rational; no irrational
+    constant, magnitude, or square root is evaluated.
+    Surface brightness is a mean over k*re^2, not a Sersic
+    profile fit; seeing, masking, and matched filtering
+    live outside the model. Inclination enters as a
+    declared projected-area factor, not derived from an
+    angle. Beam dilution src/(src+beam) is a declared
+    model, not a beam pattern. The 5 arcsecond pinpoint
+    radius is a declared scenario, not a promised
+    interferometric accuracy. Archival grid fractions are
+    aperture-method recovery counts at 60 trials per cell.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate main declarations with exact
+    binders and hypotheses. Submission differs only in proof
+    terms. Pool-toolchain and linter checks remain for the
+    pool checkout.
