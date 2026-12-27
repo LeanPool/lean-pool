@@ -252,7 +252,7 @@ variable {α : Type*} [Fintype α] [DecidableEq α] {R S : Type*} [CommRing R] [
 
 /-- The block-diagonal matrix `diag(B, 1)`. -/
 def blockDiag (B : SpecialLinearGroup α R) : SpecialLinearGroup (α ⊕ Unit) R :=
-  ⟨fromBlocks (B : Matrix α α R) 0 0 1, by rw [det_fromBlocks_zero₂₁, B.2, det_one, one_mul]⟩
+  ⟨fromBlocks (B : Matrix α α R) 0 0 1, by rw [det_fromBlocks_zero₂₁, B.property, det_one, one_mul]⟩
 
 /-- The lower unipotent block matrix `[[1, 0], [r, 1]]`. -/
 def lowerUnipotent (r : Matrix Unit α R) : SpecialLinearGroup (α ⊕ Unit) R :=
@@ -284,7 +284,7 @@ theorem mem_reductionRange_of_toBlocks
   have hM : M' = fromBlocks M'.toBlocks₁₁ 0 M'.toBlocks₂₁ 1 := by
     rw [← h₁₂, ← h₂₂, fromBlocks_toBlocks]
   have hB : M'.toBlocks₁₁.det = 1 := by
-    have h := M.2
+    have h := M.property
     rw [show (M : Matrix (α ⊕ Unit) (α ⊕ Unit) (ZMod N)) = M' from rfl, hM,
       det_fromBlocks_zero₁₂, det_one, mul_one] at h
     exact h
@@ -316,7 +316,7 @@ theorem surjective_sum_unit (hN : N ≠ 0)
       ext i
       exact isEmptyElim i
     refine mem_reductionRange_of_toBlocks hP A h₁₂ ?_
-    have h := A.2
+    have h := A.property
     rw [show (A : Matrix (α ⊕ Unit) (α ⊕ Unit) (ZMod N)) = A' from rfl, ← fromBlocks_toBlocks A',
       h₁₂, det_fromBlocks_zero₁₂, det_isEmpty, one_mul, det_unique] at h
     ext ⟨⟩ ⟨⟩

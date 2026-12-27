@@ -65,10 +65,10 @@ variable {n : Type*} [Fintype n] [DecidableEq n] {R S : Type*} [CommRing R] [Com
 /-- The matrices whose entries lie in the kernel of `φ` are the functions to that kernel. -/
 def kerMapMatrixEquiv (φ : R →+* S) :
     (φ.mapMatrix (m := n) : Matrix n n R →+ Matrix n n S).ker ≃ (n → n → RingHom.ker φ) where
-  toFun M i j := ⟨M.1 i j, congrFun (congrFun (AddMonoidHom.mem_ker.mp M.2) i) j⟩
+  toFun M i j := ⟨M.val i j, congrFun (congrFun (AddMonoidHom.mem_ker.mp M.property) i) j⟩
   invFun X := ⟨Matrix.of fun i j ↦ (X i j : R), AddMonoidHom.mem_ker.mpr <| by
     ext i j
-    exact RingHom.mem_ker.mp (X i j).2⟩
+    exact RingHom.mem_ker.mp (X i j).property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -82,7 +82,7 @@ theorem card_ker_mapMatrix (φ : R →+* S) :
 /-- The units of a monoid as its elements that are units. -/
 noncomputable def unitsEquivIsUnit {M : Type*} [Monoid M] : Mˣ ≃ {x : M // IsUnit x} where
   toFun u := ⟨u, u.isUnit⟩
-  invFun x := x.2.unit
+  invFun x := x.property.unit
   left_inv _ := Units.ext rfl
   right_inv _ := rfl
 

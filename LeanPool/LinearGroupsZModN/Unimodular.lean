@@ -72,9 +72,9 @@ theorem isUnimodular_iff_of_isLocalHom (v : ι → R) : IsUnimodular v ↔ φ �
 /-- The kernel of coordinatewise reduction is the vectors with coordinates in `ker φ`. -/
 def kerCompLeftEquiv {S : Type*} [CommRing S] (ψ : R →+* S) :
     ((ψ : R →+ S).compLeft ι).ker ≃ (ι → RingHom.ker ψ) where
-  toFun v i := ⟨v.1 i, congrFun (AddMonoidHom.mem_ker.mp v.2) i⟩
+  toFun v i := ⟨v.val i, congrFun (AddMonoidHom.mem_ker.mp v.property) i⟩
   invFun x := ⟨fun i ↦ (x i : R), AddMonoidHom.mem_ker.mpr <| funext fun i ↦
-    RingHom.mem_ker.mp (x i).2⟩
+    RingHom.mem_ker.mp (x i).property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
