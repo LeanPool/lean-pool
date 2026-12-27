@@ -12,6 +12,7 @@ public import LeanPool.C19FieldSectors.Stage2.Stencil
 public import LeanPool.C19FieldSectors.Stage2.SourceAudit
 public import LeanPool.C19FieldSectors.Stage2.ThreeSectors
 public import LeanPool.C19FieldSectors.Stage2.MeasuredBalance
+public import LeanPool.C19FieldSectors.NewtonShell.Theorem
 
 /-!
 # Clock Green function and inverse-distance response on C19
@@ -20,7 +21,8 @@ Source: url:https://github.com/gpartin/LeanGravityDerivation/tree/52589ede1eba48
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanEinstein.Stage2.clock_from_measured_energy`,
-  `LeanEinstein.Stage2.massive_ball_clock`, `LeanEinstein.Stage2.measuredWeakSourceResponse`
+  `LeanEinstein.Stage2.massive_ball_clock`, `LeanEinstein.Stage2.measuredWeakSourceResponse`,
+  `LeanEinstein.Stage2.NewtonShell.newton_shell`
 Tags: mathematical-physics, discrete-green-function, discrete-laplacian, continuum-limit
 MSC: 39A12, 35J08
 -/
