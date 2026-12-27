@@ -18,13 +18,13 @@ branch: mathematical physics
 entry_module: LeanPool.PlanetYSpinPerihelion
 
 authors:
-  - Joe Bolle
+  - Joseph Bolle
   - Kai
 
 source:
   title: Original PlanetYSpinPerihelion Lean development
   authors:
-    - Joe Bolle
+    - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool/tree/451043a44dd3c87cf74a9b2444c77403649480f4/LeanPool/PlanetYSpinPerihelion
   github_repo: malahydeal/lean-pool
