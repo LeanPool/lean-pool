@@ -1,0 +1,237 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Implicit midpoint dynamics and exact width laws for a two-sector beat
+  description: The implicit midpoint equations for two prescribed rational skew-linear oscillators
+    have a unique update at nonzero widths. With positive widths their relative phasor evolves by
+    powers of an explicit relative unit turn. For nonzero initial relative phasors the exact periods
+    are one at zero turn and four at either quarter turn. The remaining trajectories are injective.
+    At positive step duration, the model gives an exact
+    width threshold and inverts the turn on its attainable range. With beat turn one and a nonzero
+    aligned starting relative phasor, the relative phasor first reaches anti-phase after two steps
+    and repeats after four. Unrestricted targets use an explicitly chosen landing state or an impulse
+    on sector B. The interference identity gives an exact equality condition for the power bound.
+  authors:
+  - Joe Bolle
+  - Kai
+  responsible_maintainers:
+  - Joe Bolle
+  license: Apache-2.0
+sources:
+- title: DensitySigmaBeat original Lean development
+  authors:
+  - Joe Bolle
+  - Kai
+  id: https://github.com/malahydeal/lean-pool/tree/a44ac0b9d4e4ffffe81237258d4b53d3c9e02707/LeanPool/DensitySigmaBeat
+  type: original-proof
+  relationship: other
+  license: Apache-2.0
+  note: Joe Bolle directed the research, designed and selected the model, and reviewed the statements
+    and scope. Kai produced the original Lean formalization and port. The Cayley midpoint
+    derivation and the relative-orbit classification are Lean Pool follow-ups.
+- title: The Cayley chart on square roots of −1
+  authors:
+  - Tau Ceti contributors
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/Ring/CayleyChart.lean
+  type: formalization
+  relationship: other
+  note: The rational midpoint specializes the defining Cayley equation. Its norm identity
+    gives power preservation for each sector.
+- title: 'The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular
+    Black Holes, and the Dark Sector'
+  authors:
+  - Joseph Bolle
+  id: 10.5281/zenodo.24525538
+  type: preprint
+  relationship: background
+  license: CC BY 4.0
+- title: C19Core phase modulation
+  authors:
+  - Greg D. Partin
+  id: https://github.com/LeanPool/lean-pool/blob/1fe820828f7f3ab3fe3b351792a8520b464f9161/LeanPool/C19Core/Extensions/CoarseGraining/PhaseModulation.lean
+  type: formalization
+  relationship: background
+  note: The landed C19Core relative phase readout is prior context for the separate width-specific
+    midpoint model.
+- title: C19Core
+  authors:
+  - Greg D. Partin
+  id: https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae
+  type: formalization
+  relationship: background
+  license: MIT
+  note: Greg D. Partin's pinned MIT-licensed C19Core supplies the earlier native lattice beat evolution.
+    The present project proves a distinct positive-width rational beat law from the implicit midpoint
+    scheme for specified oscillators.
+related_formalizations:
+- id: https://github.com/LeanPool/lean-pool/blob/1fe820828f7f3ab3fe3b351792a8520b464f9161/LeanPool/C19Core/Extensions/CoarseGraining/PhaseModulation.lean
+  relationship: other
+- id: https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae
+  relationship: other
+  note: Pinned upstream background for the C19 lattice beat evolution.
+classification:
+  msc2020:
+  - 70F99
+  - 37N99
+status:
+  scope: The implicit midpoint equations for two prescribed rational skew-linear oscillators have
+    a unique update at nonzero widths. With positive widths their relative phasor evolves by powers
+    of an explicit relative unit turn. A nonzero initial relative phasor has exact period one at
+    zero turn, exact period four at either quarter turn, and an injective trajectory otherwise.
+    At positive step duration, the model gives an exact width
+    threshold and inverts the turn on its attainable range. With beat turn one and a nonzero aligned
+    starting relative phasor, the relative phasor first reaches anti-phase after two steps and repeats
+    after four. Unrestricted targets use an explicitly chosen landing state or an impulse on sector
+    B. The interference identity gives an exact equality condition for the power bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: LeanPool.DensitySigmaBeat.midpoint_step_iff
+    file: LeanPool/DensitySigmaBeat/Midpoint.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.relative_evolve_rotation
+    file: LeanPool/DensitySigmaBeat/Evolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.relative_orbit_return_iff
+    file: LeanPool/DensitySigmaBeat/Orbit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.relative_orbit_injective
+    file: LeanPool/DensitySigmaBeat/Orbit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.sector_power_evolve_preserved
+    file: LeanPool/DensitySigmaBeat/Evolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.step_invertible
+    file: LeanPool/DensitySigmaBeat/Evolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.equal_width_no_beat
+    file: LeanPool/DensitySigmaBeat/Evolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.beatTurn_closed_form_sign
+    file: LeanPool/DensitySigmaBeat/BeatTiming.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.quarter_beat_timing
+    file: LeanPool/DensitySigmaBeat/BeatTiming.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.sigma_design_attainment
+    file: LeanPool/DensitySigmaBeat/BeatTiming.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.beat_threshold_iff
+    file: LeanPool/DensitySigmaBeat/BeatTiming.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.alignment_attainment
+    file: LeanPool/DensitySigmaBeat/Attainment.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.attainment_nonunique
+    file: LeanPool/DensitySigmaBeat/Attainment.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.attainment_iff_initial
+    file: LeanPool/DensitySigmaBeat/Attainment.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.impulse_attainment
+    file: LeanPool/DensitySigmaBeat/Attainment.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.interference_power_exact_bounds
+    file: LeanPool/DensitySigmaBeat/Falsification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.falsification_wrong_sign_no_drift
+    file: LeanPool/DensitySigmaBeat/Falsification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.DensitySigmaBeat.capstone_density_sigma_beat
+    file: LeanPool/DensitySigmaBeat/Falsification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+automation:
+  methods:
+  - method: manual
+    tool_setup: Joe Bolle directed the research, designed and selected the declared two-sector model,
+      and reviewed the statements, scope fences, and submission. Joe Bolle is the responsible maintainer.
+  - method: agent
+    tool_setup: Kai, an AI system, produced the Lean formalization, audit, metadata, and LeanPool
+      port under Joe Bolle's direction and review.
+  notes: Joe Bolle directed the research, designed and selected the model, and reviewed the statements
+    and scope. Kai, an AI system, produced the original Lean formalization, audit, and port. The
+    contributor disclosed AI assistance from Muse with the later uploads. The project cites Partin's
+    C19Core for the prior lattice beat readout.
+review:
+  status: under-review
+  notes: Subject to Lean Pool PR review and validation.
+fidelity:
+  divergences: The sector widths and step duration are prescribed. The proof connects the rational
+    width turn to a specified implicit midpoint update. The threshold, timing, and attainment theorems
+    concern that model under their stated hypotheses.
