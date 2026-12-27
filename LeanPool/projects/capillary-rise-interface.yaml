@@ -46,7 +46,7 @@ source:
   url: https://github.com/malahydeal/lean-pool
   github_repo: malahydeal/lean-pool
   branch: malahydeal/capillary-rise-interface
-  revision: PR1692_HEAD_REVISION
+  revision: 267daafedb15b483ccee5f63e851a0cf9281648d
 
 license: Apache-2.0
 
