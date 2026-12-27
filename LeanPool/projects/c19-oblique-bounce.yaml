@@ -44,7 +44,7 @@ source:
   url: https://github.com/malahydeal/lean-pool
   github_repo: malahydeal/lean-pool
   branch: malahydeal/c19-oblique-bounce
-  revision: PR1683_HEAD_REVISION
+  revision: b66974ffc89c9ab8084b46de212cb8b273e0bfe0
 
 license: Apache-2.0
 
