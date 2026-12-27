@@ -24,8 +24,8 @@ summary: >-
   nonpositive drive never meets positive demand, zero width is
   degenerate, and negative width is out of model with algebraic sign
   stated. Interval height readouts are intersected with the feasible
-  positive range, including unbounded widths when the interval reaches
-  zero height. Declared column, ramp, and accumulation dynamics are
+  positive range, with bounded widths for 0 < lo; unbounded widths are the
+  separate lo ≤ 0 < hi regime. Declared column, ramp, and accumulation dynamics are
   separate from physical interpretation. C19 foundation is Greg D.
   Partin's construction, credited distinctly, not a coauthor, no C19
   result used. Candidate model only; physical realization remains open.
@@ -39,13 +39,14 @@ authors:
   - Kai
 
 source:
-  title: CapillaryRiseInterface original Lean formalization by Joe Bolle with Kai
+  title: CapillaryRiseInterface original Lean formalization by Joseph Bolle with Kai
   authors:
     - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool
   github_repo: malahydeal/lean-pool
   branch: malahydeal/capillary-rise-interface
+  revision: PR1692_HEAD_REVISION
 
 license: Apache-2.0
 
@@ -54,9 +55,9 @@ status: verified
 provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joe Bolle directed the research, designed and selected
+  AI provenance: Joseph Bolle directed the research, designed and selected
   the model, and reviewed the result; Kai (AI) wrote most of the Lean
-  proofs and carried out the formalization and pool port. Joe Bolle is
+  proofs and carried out the formalization and pool port. Joseph Bolle is
   responsible for the submission, on branch malahydeal/capillary-rise-interface of
   malahydeal/lean-pool. Licenses distinct: this Lean source Apache-2.0;
   background main paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0;
@@ -75,6 +76,7 @@ main_declarations:
   - LeanPool.CapillaryRiseInterface.cross_readout_consistency
   - LeanPool.CapillaryRiseInterface.width_identification
   - LeanPool.CapillaryRiseInterface.interval_readout_bounds
+  - LeanPool.CapillaryRiseInterface.interval_unbounded_width
   - LeanPool.CapillaryRiseInterface.interval_width_bounds
   - LeanPool.CapillaryRiseInterface.interval_common_width
   - LeanPool.CapillaryRiseInterface.column_evolution
@@ -110,7 +112,10 @@ main_results:
       recovered drive, recovered width, critical width, and balance readouts identify height and width uniquely inside their domains.
   - declaration: LeanPool.CapillaryRiseInterface.interval_readout_bounds
     informal: >-
-      interval height readout intersected with the feasible positive range forces sharp attainable width bounds, endpoints and every width between attained, and unbounded widths attained when the interval reaches zero height.
+      bounded interval readout with 0 < lo forces sharp attainable width bounds, endpoints and every width between attained.
+  - declaration: LeanPool.CapillaryRiseInterface.interval_unbounded_width
+    informal: >-
+      separate unbounded regime lo ≤ 0 < hi: every width at least A / hi is attained by a positive feasible height in the interval.
   - declaration: LeanPool.CapillaryRiseInterface.interval_width_bounds
     informal: >-
       width interval traps height and margin on monotone sides, with demand verdicts when the whole interval lies on one side of critical width.
@@ -119,13 +124,13 @@ main_results:
       two systems sharing one width have overlapping width intervals, height ratio equals drive ratio, width recovered from each, disjointness excluded.
   - declaration: LeanPool.CapillaryRiseInterface.column_evolution
     informal: >-
-      column evolution exact: geometric deviation and imbalance closed forms, fixed point, zero-rate pinning, unit-rate arrival from the first step.
+      fixed-width column evolution exact: geometric deviation and imbalance, equality with merged PreparedStability relaxIter on the reflected pair, fixed point, zero-rate pinning, unit-rate arrival, and exact two-cycle at gain two.
   - declaration: LeanPool.CapillaryRiseInterface.direction_evolution
     informal: >-
-      direction regimes exact: admissible rates keep the column between start and equilibrium from either side, width ramp crosses critical width in finite steps and stays past, overshoot above unit rate, retreat below zero rate.
+      direction regimes exact: admissible rates keep the column between start and equilibrium from either side, width-ramp evolution distinct from fixed-width column evolution crosses critical width and equilibrium height crosses demand, overshoot above unit rate, retreat below zero rate.
   - declaration: LeanPool.CapillaryRiseInterface.accumulation_exact
     informal: >-
-      accumulation exact: accumulated height and accumulated imbalance closed forms with exact step increments.
+      accumulation exact: geometric-sum forms using merged geomPow, closed forms, and exact step increments.
   - declaration: LeanPool.CapillaryRiseInterface.tolerance_attainment
     informal: >-
       every tolerance attained: height and margin above any bound at narrow width, height below any tolerance at wide width, exact equilibrium in one driven step; existence only.
