@@ -1,0 +1,151 @@
+slug: sector-phase-evolution
+
+title: "Sector phase evolution: iterated mean coupling, prepared-state attainment, sharp stability band, and falsification thresholds"
+
+summary: >-
+  Exact rational formalization of a specified finite sector system (declared sector count,
+  coupling, and critical density, all over Rat) under an iterated mean-coupling step: every
+  sector moves the coupling fraction of its distance toward the common mean. The subject is
+  evolution and attainment, not identities on arbitrary states: the mean is preserved through
+  any number of steps; evolved densities and variance are given explicitly by the factor
+  1-coupling raised to the step count; uniform and prepared critical attainment are exact
+  if-and-only-if characterisations with the initial mean as absolute obstruction; unit coupling
+  is the unique one-step preparation coupling; an explicitly exhibited constant uniform drive
+  repairs a wrong mean in any prescribed positive number of steps; attainment is not unique;
+  the prepared state is stable exactly inside the sharp coupling band [0,2] with strict
+  contraction in its interior and exact growth outside it; coupling in [0,1] never crosses the
+  critical density while coupling above 1 overshoots; falsification thresholds are sharp no-go
+  statements. Sector count, coupling, and critical density are declared inputs. Background
+  main paper Zenodo DOI 10.5281/zenodo.24525538 is CC BY 4.0, distinct from this Apache-2.0
+  Lean source by Joe Bolle and Kai; Greg D. Partin's C19/c19-core is MIT-licensed, credited
+  distinctly as background only, not a coauthor, and no C19 result is used. Candidate model only.
+
+branch: mathematical physics
+
+entry_module: LeanPool.SectorPhaseEvolution
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: SectorPhaseEvolution original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  doi: 10.5281/zenodo.24525538
+  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/sector-phase-evolution
+  github_repo: malahydeal/lean-pool
+  deposit_license: CC BY 4.0
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  Joe Bolle directed the research, selected the declared model, and is responsible for the
+  submission. Kai, an AI system, produced the Lean formalization and LeanPool port; no
+  substantial human-written Lean proof is claimed, so provenance is AI rather than mix. The
+  Lean code is original work by Joe Bolle and Kai, submitted with Joe Bolle's permission
+  under Apache-2.0. The background main paper, Zenodo DOI 10.5281/zenodo.24525538, is
+  CC BY 4.0, a distinct record and not the code license. Greg D. Partin's C19/c19-core is
+  MIT-licensed and credited as background only; Partin is not a coauthor, no C19 code is
+  imported or copied, and no C19 result is used.
+
+main_declarations:
+  - LeanPool.SectorPhaseEvolution.mean_evolve_preserved
+  - LeanPool.SectorPhaseEvolution.explicit_sector_evolution
+  - LeanPool.SectorPhaseEvolution.variance_evolve_exact
+  - LeanPool.SectorPhaseEvolution.uniform_attainment_iff
+  - LeanPool.SectorPhaseEvolution.prepared_attainment_iff
+  - LeanPool.SectorPhaseEvolution.one_step_attainment_characterised
+  - LeanPool.SectorPhaseEvolution.driven_prepared_attainment
+  - LeanPool.SectorPhaseEvolution.attainment_nonunique
+  - LeanPool.SectorPhaseEvolution.prepared_state_stable
+  - LeanPool.SectorPhaseEvolution.stability_band_iff
+  - LeanPool.SectorPhaseEvolution.strict_contraction_interior
+  - LeanPool.SectorPhaseEvolution.phase_sign_and_overshoot
+  - LeanPool.SectorPhaseEvolution.split_sector_witness
+  - LeanPool.SectorPhaseEvolution.falsification_no_go
+  - LeanPool.SectorPhaseEvolution.capstone_sector_phase_evolution
+
+main_results:
+
+  - declaration: LeanPool.SectorPhaseEvolution.mean_evolve_preserved
+    informal: >-
+      The common sector mean is preserved through any number of mean-coupling evolution steps, for every initial state: the coupling redistributes density between sectors and creates or destroys none.
+
+  - declaration: LeanPool.SectorPhaseEvolution.explicit_sector_evolution
+    informal: >-
+      Explicit evolution: after t steps every sector density is the initial mean plus the initial deviation rescaled by the factor 1-coupling raised to t, with mean and deviation formulas stated alongside.
+
+  - declaration: LeanPool.SectorPhaseEvolution.variance_evolve_exact
+    informal: >-
+      Exact variance evolution: the sector variance after t steps is the initial variance rescaled by the square of the factor power, and one step rescales it by the squared factor, with no stability hypothesis.
+
+  - declaration: LeanPool.SectorPhaseEvolution.uniform_attainment_iff
+    informal: >-
+      Uniform attainment characterised exactly: the evolved state is uniform iff the factor power is zero or the initial state was already uniform; no gradual finite-time arrival from a split state at other couplings.
+
+  - declaration: LeanPool.SectorPhaseEvolution.prepared_attainment_iff
+    informal: >-
+      Prepared attainment characterised exactly: the evolved state is the prepared critical state iff the initial mean is the critical density and either the factor power vanishes or the initial state was uniform.
+
+  - declaration: LeanPool.SectorPhaseEvolution.one_step_attainment_characterised
+    informal: >-
+      Unit coupling attains the prepared state in one step from every critical-mean state, and unit coupling is necessary for one-step uniform attainment from any genuinely split state.
+
+  - declaration: LeanPool.SectorPhaseEvolution.driven_prepared_attainment
+    informal: >-
+      Driven attainment by explicit construction: the constant uniform deposit g = (critical - mean)/t drives the mean exactly to critical in any prescribed positive number of steps, variance evolves by the exact factor square, and at unit coupling the driven state is exactly prepared.
+
+  - declaration: LeanPool.SectorPhaseEvolution.attainment_nonunique
+    informal: >-
+      Attainment is not unique: at unit coupling with two sectors, the prepared state and a genuinely split state both evolve to the prepared state in one step while initial densities and variances differ.
+
+  - declaration: LeanPool.SectorPhaseEvolution.prepared_state_stable
+    informal: >-
+      Prepared stability in the band [0,2]: the prepared state evolves to itself, perturbation variance never increases and is nonincreasing step by step, and every sector deviation is no larger in absolute value than initially.
+
+  - declaration: LeanPool.SectorPhaseEvolution.stability_band_iff
+    informal: >-
+      Sharp stability band: with two sectors, variance never increases in one step for every state iff the coupling lies in [0,2], necessity witnessed by the explicit split state.
+
+  - declaration: LeanPool.SectorPhaseEvolution.strict_contraction_interior
+    informal: >-
+      Strict contraction at every interior coupling 0<coupling<2: every split state has strictly smaller variance after one step and after any positive number of steps.
+
+  - declaration: LeanPool.SectorPhaseEvolution.phase_sign_and_overshoot
+    informal: >-
+      Phase sign regimes at critical mean: coupling in [0,1] never crosses the critical density, coupling above 1 overshoots across it in one step, negative coupling amplifies on the same side.
+
+  - declaration: LeanPool.SectorPhaseEvolution.split_sector_witness
+    informal: >-
+      Two-sector split witness computed exactly through the evolution: mean critical, densities critical plus/minus factor-power times amplitude, variance the squared factor power times 2*d*d, prepared attainment iff factor power zero or amplitude zero.
+
+  - declaration: LeanPool.SectorPhaseEvolution.falsification_no_go
+    informal: >-
+      Falsification no-go bundle: wrong-mean prepared attainment, variance increase in the band, critical-density crossing at coupling in [0,1], finite-time uniform attainment from split at coupling other than 1, and split variance non-growth outside the band are all impossible under the stated hypotheses.
+
+  - declaration: LeanPool.SectorPhaseEvolution.capstone_sector_phase_evolution
+    informal: >-
+      Capstone: at critical mean inside the stability band, mean preservation, explicit sector formula, exact variance rescaling and nonincrease, sign preservation at coupling at most 1, prepared attainment characterisation, and prepared-state fixedness. Candidate model only.
+
+# Overlap note: SectorReadout proves readout identifiability and heavy-sector
+# coordinate transport; PreparedStability proves potential/Hessian/phase-separation
+# stability of a compensated model; CriticalDensity proves compensation-boundary
+# feasibility geometry; PulseEvolution proves recoil attainment for a harmonic
+# chain. This project is the iterated mean-coupling evolution of sector densities
+# and prepared-state attainment/stability under that specified dynamics. It
+# re-proves none of their mains.
+tags:
+  - mathematical-physics
+  - discrete-dynamics
+  - attainment
+  - stability
+
+msc:
+  - "70F99"
+  - "37N99"
