@@ -46,6 +46,26 @@ def Marked (g : V → ℤ) (u : V) (n : ℕ) : Prop :=
   u ≠ 0 ∧ ac g u = (if n = 32 then 128 else 256) ∧
     Fintype.card (rad (diff g u)) = n
 
+namespace Twist
+
+/-- The two-element field used for exponents of signs. -/
+abbrev Bit := ZMod 2
+
+/-- An ordered binary coordinate space of dimension n. -/
+abbrev Cube (n : ℕ) := Fin n → Bit
+
+/-- Six binary coordinates for a section of the nine-dimensional space. -/
+abbrev Six := Cube 6
+
+/-- Restrict the sign to the affine section parametrized by the given linear map. -/
+def cut (g : V → ℤ) (e : Six →ₗ[ZMod 2] V) (x : V) (i : Six) := g (x + e i)
+
+open scoped Classical in
+/-- Sum of the sign over a parametrized six-dimensional section. -/
+def weightSum (g : V → ℤ) (L : Six →ₗ[ZMod 2] V) (x : V) := ∑ i, cut g L x i
+
+end Twist
+
 /-- Coverage of every spectrum with a direction marked at `n`. -/
 def ClassifyAt (n : ℕ) : Prop :=
   ∀ g : V → ℤ, Spectrum g → ∀ u, Marked g u n → Covered g
