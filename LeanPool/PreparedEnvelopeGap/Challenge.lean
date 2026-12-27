@@ -19,8 +19,6 @@ open LeanPool.PreparedEnvelopeGap
 
 challenge_pair
 
-public section
-
 /-! Exercise statements are generated restatements of the core
 mains and non-evidence. Challenge and Submission differ only in
 proof terms; each Submission proof is the single existing core

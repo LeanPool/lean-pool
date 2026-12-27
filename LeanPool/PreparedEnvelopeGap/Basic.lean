@@ -99,7 +99,7 @@ theorem tilted_profile_identity (S0 y : Rat) :
       = (S0 ^ 2 + 361 ^ 2) / 4
         + tiltProfile ((y - 361) ^ 2)
     ∧ compF S0 y = compF 0 y + S0 ^ 2 / 4 := by
-  constructor <;> simp [compF, tiltProfile] <;> grind
+  constructor <;> simp [compF, LeanPool.DensityGradient.compF, tiltProfile] <;> grind
 
 /-- Lower-bound line deficit identity: the gap between site
 energy and the rational strict lower-bound line is exactly the
@@ -111,7 +111,7 @@ theorem lower_bound_line_deficit (S0 y : Rat) :
       = deficitProfile ((y - 361) ^ 2)
     ∧ 61202 = 3 * 75241 ^ 2 - 19 ^ 8 := by
   constructor
-  · simp [compF, lowerBoundLine, deficitProfile] <;> grind
+  · simp [compF, LeanPool.DensityGradient.compF, lowerBoundLine, deficitProfile] <;> grind
   · grind
 
 /-- The stated line is a strict lower bound, not the

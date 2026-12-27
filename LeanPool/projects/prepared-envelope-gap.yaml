@@ -18,7 +18,7 @@ source:
   authors:
     - Joseph Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/77202a1ddbd0a05938b20285d005cb3d25d317e3/LeanPool/PreparedEnvelopeGap
   github_repo: malahydeal/lean-pool
   branch: malahydeal/prepared-envelope-gap
   revision: 77202a1ddbd0a05938b20285d005cb3d25d317e3
@@ -134,6 +134,6 @@ tags:
   - non-attainment
   - candidate-model
 
-msc2020:
+msc:
   - "82B20"
   - "11D72"

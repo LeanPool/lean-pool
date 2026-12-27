@@ -13,6 +13,36 @@ public import LeanPool.PreparedEnvelopeGap.Falsification
 public import LeanPool.PreparedEnvelopeGap.Gap
 
 /-!
+# Prepared lower-bound gap: no rational threshold point, quantitative 1/b^4 residual, integer tilted minimizers ±274
+
+Source: url:https://github.com/malahydeal/lean-pool/tree/77202a1ddbd0a05938b20285d005cb3d25d317e3/LeanPool/PreparedEnvelopeGap
+Authors: Joseph Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.PreparedEnvelopeGap.tilted_profile_identity`,
+  `LeanPool.PreparedEnvelopeGap.lower_bound_line_deficit`,
+  `LeanPool.PreparedEnvelopeGap.lower_bound_line_strict`,
+  `LeanPool.PreparedEnvelopeGap.profile_difference_factorization`,
+  `LeanPool.PreparedEnvelopeGap.fourth_power_mod_sixteen`,
+  `LeanPool.PreparedEnvelopeGap.threshold_solution_even`,
+  `LeanPool.PreparedEnvelopeGap.no_integer_threshold`,
+  `LeanPool.PreparedEnvelopeGap.no_rational_threshold`,
+  `LeanPool.PreparedEnvelopeGap.integer_threshold_gap`,
+  `LeanPool.PreparedEnvelopeGap.rational_threshold_gap`,
+  `LeanPool.PreparedEnvelopeGap.integer_tilted_minimizers`,
+  `LeanPool.PreparedEnvelopeGap.integer_pair_deficit`,
+  `LeanPool.PreparedEnvelopeGap.integer_pair_profile`,
+  `LeanPool.PreparedEnvelopeGap.chain_energy_decomposition`,
+  `LeanPool.PreparedEnvelopeGap.chain_strict_above_lower_bound`,
+  `LeanPool.PreparedEnvelopeGap.coupled_pair_displacement_threshold`,
+  `LeanPool.PreparedEnvelopeGap.uniform_pair_gap`,
+  `LeanPool.PreparedEnvelopeGap.window_sign_change_no_contact`,
+  `LeanPool.PreparedEnvelopeGap.denominator_approximation_limit`,
+  `LeanPool.PreparedEnvelopeGap.capstone_prepared_lower_bound_gap`
+Tags: c19, prepared-background, coexistence, lower-bound, non-attainment, candidate-model
+MSC: 82B20, 11D72
+-/
+
+/-!
 # PreparedEnvelopeGap
 
 No rational threshold point for the compensated C19 site
