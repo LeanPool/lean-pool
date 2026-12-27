@@ -17,7 +17,7 @@ public import LeanPool.ToomreDiskInterface.Regimes
 # Toomre disk interface: finite unstable band and width elimination
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/3e6fbc65db74b2cc6dd034409e3fef79bb413358/LeanPool/ToomreDiskInterface
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle, Kai
 Status: verified
 Main declarations: `LeanPool.ToomreDiskInterface.joint_disk_readouts_iff_constraints`,
   `LeanPool.ToomreDiskInterface.joint_width_feasibility_iff`,
