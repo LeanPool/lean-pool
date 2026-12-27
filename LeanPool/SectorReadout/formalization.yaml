@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Sector readout identifiability, exact interval precision, and coupled minimizers in readout coordinates"
+  description: >-
+    Exact rational formalization of overdetermined sector readout
+    consistency, interval precision, chain readout scaling, and
+    coupled-energy transport into readout coordinates for a
+    declared density-coupled model.
+  authors: ["Joseph Bolle"]
+  responsible_maintainers: ["Joseph Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.25661461"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Candidate-model gate record. Declared inputs and scope fences
+      in the project card are part of the formalization claim.
+
+classification:
+  msc2020: ["81Q05", "35P25"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. The 0.511
+    calibration, mass forms, stiffness form, and kappa coupling
+    are declared, not derived; no measured tie and no derivation
+    from a C19 action is claimed. No DensityGradient main is
+    restated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.SectorReadout.triple_consistent_iff"
+      file: "LeanPool/SectorReadout/Inversion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.any_channel_determines_triple"
+      file: "LeanPool/SectorReadout/Inversion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.sectorProduct_eq_iff"
+      file: "LeanPool/SectorReadout/Inversion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.sum_product_unordered_unique"
+      file: "LeanPool/SectorReadout/Inversion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.sectorGap_pos_iff"
+      file: "LeanPool/SectorReadout/Inversion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.readout_interval_exact"
+      file: "LeanPool/SectorReadout/Intervals.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.precision_width_sectorA_iff"
+      file: "LeanPool/SectorReadout/Intervals.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.tolerance_pair_obstruction"
+      file: "LeanPool/SectorReadout/Intervals.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.varying_profile_all_channels"
+      file: "LeanPool/SectorReadout/Fields.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.coupling_zero_readout_iff"
+      file: "LeanPool/SectorReadout/Fields.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.coupled_energy_transport_sectorA"
+      file: "LeanPool/SectorReadout/CoupledReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.constant_readout_profile_minimizes"
+      file: "LeanPool/SectorReadout/CoupledReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.readout_phase_threshold_iff"
+      file: "LeanPool/SectorReadout/CoupledReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.euler_lagrange_readout_transfer"
+      file: "LeanPool/SectorReadout/CoupledReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.constant_readout_minimizes_of_supporting_line"
+      file: "LeanPool/SectorReadout/CoupledReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joseph Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joseph Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All statements are exact rational algebra over declared channel
+    forms. Tolerance and precision statements are model-internal
+    budgets from the declared slopes, not measured error bars.
+    Supporting-line convexity at the mean is a stated hypothesis
+    where used, not derived for a general well.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with their
+    exact binders and hypotheses. Submission differs from
+    Challenge only in proof terms. Pool-toolchain and linter
+    checks remain for the pool checkout if not run locally.

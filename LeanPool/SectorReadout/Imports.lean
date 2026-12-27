@@ -1,0 +1,14 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joseph Bolle
+-/
+
+module -- shake: keep-all --deprecated_module: ignore
+
+-- Generated project imports; run `lake exe mk_all`.
+
+public import LeanPool.SectorReadout.Basic
+public import LeanPool.SectorReadout.CoupledReadout
+public import LeanPool.SectorReadout.Fields
+public import LeanPool.SectorReadout.Intervals
+public import LeanPool.SectorReadout.Inversion
