@@ -1,28 +1,22 @@
 slug: van-der-waals-critical-interface
 
-title: "Van der Waals critical interface: width kills condensation"
+title: "Van der Waals critical-temperature crossing with shifted excluded volume"
 
 summary: >-
-  Exact rational formalization of a candidate interface width adding
-  to the van der Waals excluded volume. No added numbers: attraction,
-  excluded volume, gas constant, temperature, volume, width, targets,
-  interval bounds, ramp starts and steps, scaling, and tolerance are
-  declared inputs; the only known relation used is the van der Waals
-  equation with critical volume three b, critical pressure a over
-  twenty-seven b squared, critical temperature eight a over twenty-
-  seven R b, the universal reduced equation, and the three-eighths
-  invariant, with the van der Waals record cited qualitatively only,
-  no measured value used, and no DOI asserted. The candidate effective
-  excluded volume is b plus sigma, so width raises critical volume,
-  lowers critical pressure and temperature, and kills condensation at
-  a declared temperature exactly past a critical width, while the
-  reduced equation and the three-eighths invariant do not move at all.
-  Interval readouts force sharp attainable bounds after intersecting
-  with the feasible range, ramps cross in finite steps, every
-  tolerance is attained, exact finite arrival is obstructed, and exact
-  kill criteria are proved. C19 foundation is Greg D. Partin's
-  construction, credited distinctly, not a coauthor, no C19 result
-  used. Candidate model only; physical realization remains open.
+  An exact rational model replaces the van der Waals excluded volume b
+  by b + σ. At positive fixed temperature below the zero-width critical
+  temperature, increasing σ crosses the critical temperature at
+  8a/(27RT) − b. The reduced isotherm has a positive-slope part exactly
+  on the subcritical side. The result concerns the rational equation
+  of state and its slope. Equilibrium phase coexistence requires a
+  separate calculation.
+  Ordinary pressure rises with width at fixed temperature and volume
+  on the physical domain, while critical pressure and temperature fall.
+  Two critical-temperature bands admit a shared nonnegative width
+  exactly when their clipped inverse intervals intersect. A positive
+  critical-pressure target is realizable exactly when its inverse
+  square has a rational root at least b. The reduced equation and
+  three-eighths invariant retain their classical form.
 
 branch: mathematical physics
 
@@ -33,12 +27,13 @@ authors:
   - Kai
 
 source:
-  title: VanDerWaalsCriticalInterface original Lean formalization by Joe Bolle with Kai
+  title: VanDerWaalsCriticalInterface original Lean formalization by Joseph Bolle with Kai
   authors:
     - Joseph Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/fe1418621960d2d51db5796ea819ef36dd2ef8e0
   github_repo: malahydeal/lean-pool
+  commit: fe1418621960d2d51db5796ea819ef36dd2ef8e0
   branch: malahydeal/van-der-waals-critical-interface
 
 license: Apache-2.0
@@ -48,23 +43,16 @@ status: verified
 provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joe Bolle directed the research, designed and
-  selected the model, and reviewed the result; Kai (AI) wrote most of
-  the Lean proofs and carried out the formalization and pool port. Joe
-  Bolle is responsible for the submission, on branch
-  malahydeal/van-der-waals-critical-interface of malahydeal/lean-pool. Licenses
-  distinct: this Lean source Apache-2.0; background main paper Zenodo
-  DOI 10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
-  Partin MIT, credited distinctly, not a coauthor, no C19 result
-  used; van der Waals record cited qualitatively only, no measured
-  value used and no DOI asserted. No added numbers: declared inputs
-  only, all else falls out of the known van der Waals relation and
-  the specified dynamics.
+  Joseph Bolle directed the research, designed and selected the model, and
+  reviewed the results. Kai (AI) wrote most of the original Lean proofs
+  and carried out the port. Joseph Bolle is responsible for the submission.
+  Greg D. Partin is credited for the separate MIT-licensed C19 background.
+  This project formalizes the stated rational model independently of C19.
 
 main_declarations:
   - LeanPool.VanDerWaalsCriticalInterface.vdw_profile_exact
-  - LeanPool.VanDerWaalsCriticalInterface.condensation_regime_exact
-  - LeanPool.VanDerWaalsCriticalInterface.width_kills_condensation
+  - LeanPool.VanDerWaalsCriticalInterface.critical_temperature_regime_exact
+  - LeanPool.VanDerWaalsCriticalInterface.critical_temperature_crossing
   - LeanPool.VanDerWaalsCriticalInterface.cross_readout_consistency
   - LeanPool.VanDerWaalsCriticalInterface.width_identification
   - LeanPool.VanDerWaalsCriticalInterface.monotonicity_exact
@@ -82,6 +70,9 @@ main_declarations:
   - LeanPool.VanDerWaalsCriticalInterface.degeneracy_obstruction
   - LeanPool.VanDerWaalsCriticalInterface.falsification_kill_criteria
   - LeanPool.VanDerWaalsCriticalInterface.capstone_van_der_waals_critical_interface
+  - LeanPool.VanDerWaalsCriticalInterface.positive_isotherm_slope_iff
+  - LeanPool.VanDerWaalsCriticalInterface.common_width_exists_iff
+  - LeanPool.VanDerWaalsCriticalInterface.critical_pressure_attained_iff
 
 main_results:
   - declaration: LeanPool.VanDerWaalsCriticalInterface.vdw_profile_exact
@@ -90,16 +81,16 @@ main_results:
       bounds, three-eighths invariant, universal reduced law,
       width recovered from critical volume and temperature,
       squared critical-pressure readout.
-  - declaration: LeanPool.VanDerWaalsCriticalInterface.condensation_regime_exact
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.critical_temperature_regime_exact
     informal: >-
-      condensing, marginal, and supercritical regimes exact both
-      directions as width comparisons against the critical width;
-      margin and reduced-temperature sign exact.
-  - declaration: LeanPool.VanDerWaalsCriticalInterface.width_kills_condensation
+      Exact subcritical, critical, and supercritical temperature
+      comparisons in terms of width, with the margin and reduced
+      temperature characterizations.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.critical_temperature_crossing
     informal: >-
-      sharp-condensing temperature brought by width to marginal at
-      exact critical width, supercritical past it, invariant
-      pinned at the crossing.
+      When the positive declared temperature is below the zero-width
+      critical temperature, a positive critical width gives equality
+      and larger widths make the declared temperature supercritical.
   - declaration: LeanPool.VanDerWaalsCriticalInterface.cross_readout_consistency
     informal: >-
       two systems sharing one width recover the same width from
@@ -113,9 +104,9 @@ main_results:
       width unique.
   - declaration: LeanPool.VanDerWaalsCriticalInterface.monotonicity_exact
     informal: >-
-      critical volume and pressure rise with width while critical
-      pressure and temperature fall; recovered width monotone in
-      each readout on its side.
+      Critical volume rises with width, while critical pressure and
+      temperature fall. Ordinary pressure rises with width at fixed
+      positive temperature and fixed volume above the excluded volume.
   - declaration: LeanPool.VanDerWaalsCriticalInterface.interval_readout_bounds
     informal: >-
       interval critical-temperature readout forces sharp
@@ -156,8 +147,9 @@ main_results:
       at positive width.
   - declaration: LeanPool.VanDerWaalsCriticalInterface.driven_attainment
     informal: >-
-      driven critical-volume, critical-temperature, and pressure
-      targets attained uniquely inside their true feasible ranges.
+      Critical-volume and critical-temperature targets in their
+      feasible ranges are attained uniquely. The ordinary-pressure
+      inverse applies at fixed temperature and volume.
   - declaration: LeanPool.VanDerWaalsCriticalInterface.width_regimes
     informal: >-
       zero width sharp, width equal to excluded volume doubles it
@@ -180,9 +172,20 @@ main_results:
       width mismatch between systems.
   - declaration: LeanPool.VanDerWaalsCriticalInterface.capstone_van_der_waals_critical_interface
     informal: >-
-      capstone conjunction: width kills condensation at exact
-      critical width while invariant and reduced law stay pinned;
-      single-readout degeneracy. Candidate only.
+      Critical-temperature crossing, preservation of the classical
+      reduced law and invariant, and a single-readout ambiguity witness.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.positive_isotherm_slope_iff
+    informal: >-
+      A positive-slope point in the reduced-volume domain exists exactly
+      below the critical crossing width at a positive fixed temperature.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.common_width_exists_iff
+    informal: >-
+      Two positive critical-temperature bands have a common nonnegative
+      width exactly when their clipped inverse intervals intersect.
+  - declaration: LeanPool.VanDerWaalsCriticalInterface.critical_pressure_attained_iff
+    informal: >-
+      A positive critical-pressure target is attainable if and only if
+      a/(27 times that target) is the square of a rational number at least b.
 
 tags:
   - mathematical-physics

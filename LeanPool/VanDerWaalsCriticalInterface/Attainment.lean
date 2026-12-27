@@ -124,6 +124,8 @@ theorem finite_arrival_obstruction {a b R : Rat} (ha : 0 < a)
     simp only [critV, sharpV]
     constructor <;> intro h <;> grind
 
+/-- Attainment for critical-volume, critical-temperature, and ordinary-pressure targets.
+The pressure inverse holds temperature and volume fixed. -/
 theorem driven_attainment {a b R T V v t p : Rat} (ha : 0 < a)
     (hb : 0 < b) (hR : 0 < R) (hT : 0 < T) (hV : b < V)
     (hv : 3 * b ≤ v) (ht : 0 < t) (htle : t ≤ sharpT a b R)
@@ -198,3 +200,32 @@ theorem driven_attainment {a b R T V v t p : Rat} (ha : 0 < a)
         have h5 : p + a / V ^ 2 ≠ 0 := ne_zero_of_pos hq
         grind
       exact pressure_injective hR hT hs2 hsig h3
+
+/-- A positive critical-pressure target is attainable exactly when its inverse square has a
+rational root at least as large as the zero-width excluded volume. -/
+theorem critical_pressure_attained_iff {a b target : Rat}
+    (ha : 0 < a) (hb : 0 < b) (htarget : 0 < target) :
+    (∃ sigma : Rat, 0 ≤ sigma ∧ critP a b sigma = target) ↔
+      ∃ excludedVolume : Rat, b ≤ excludedVolume ∧
+        excludedVolume ^ 2 = a / (27 * target) := by
+  constructor
+  · rintro ⟨sigma, nonnegative, reading⟩
+    refine ⟨b + sigma, by grind, ?_⟩
+    rw [← reading, critP_sq_readout ha hb nonnegative]
+  · rintro ⟨excludedVolume, lower, square⟩
+    have denominatorPositive : 0 < 27 * target :=
+      Rat.mul_pos (by decide) htarget
+    have denominatorNonzero := ne_zero_of_pos denominatorPositive
+    have scaledSquare : excludedVolume ^ 2 * (27 * target) = a := by
+      rw [square]
+      exact Rat.div_mul_cancel denominatorNonzero
+    refine ⟨excludedVolume - b, by grind, ?_⟩
+    have effective : b + (excludedVolume - b) = excludedVolume := by grind
+    have volumePositive : 0 < excludedVolume := by grind
+    have squarePositive := sq_pos_of_pos volumePositive
+    have nonzeroDenominator := ne_zero_of_pos
+      (Rat.mul_pos (by decide : (0 : Rat) < 27) squarePositive)
+    unfold critP
+    rw [effective]
+    have scale : target * (27 * excludedVolume ^ 2) = a := by grind
+    rw [← scale, Rat.mul_div_cancel nonzeroDenominator]

@@ -15,9 +15,8 @@ intersected with the feasible range at or below the
 sharp critical temperature, so no negative width
 bound is ever claimed. Width intervals trap every
 critical readout, and two systems sharing one width
-have overlapping recovered intervals; disjoint
-recovered intervals falsify a common width with
-errors included. Candidate model only. No added
+have overlapping recovered intervals. Their intersection
+is exactly the set of common nonnegative widths. Candidate model only. No added
 numbers: bounds are declared inputs.
 -/
 
@@ -271,6 +270,48 @@ theorem interval_common_width
   have hb1 := interval_sigma_bounds ha hb hR hs hlo1 h1 h2
   have hb2 := interval_sigma_bounds ha2 hb2 hR2 hs hlo2 h3 h4
   exact ⟨by grind, by grind, hb1.1, hb1.2, hb2.1, hb2.2⟩
+
+/-- The intersection of the clipped inverse intervals gives all joint physical widths. -/
+theorem common_width_mem_iff
+    {a b R a2 b2 R2 lo1 hi1 lo2 hi2 sigma : Rat}
+    (ha : 0 < a) (hb : 0 < b) (hR : 0 < R) (ha2 : 0 < a2)
+    (hb2 : 0 < b2) (hR2 : 0 < R2)
+    (hlo1 : 0 < lo1) (hhi1 : 0 < hi1) (hlo2 : 0 < lo2) (hhi2 : 0 < hi2) :
+    (0 ≤ sigma ∧ lo1 ≤ critT a b R sigma ∧ critT a b R sigma ≤ hi1 ∧
+      lo2 ≤ critT a2 b2 R2 sigma ∧ critT a2 b2 R2 sigma ≤ hi2) ↔
+    (max (loBoundT a b R hi1) (loBoundT a2 b2 R2 hi2) ≤ sigma ∧
+      sigma ≤ min (recSigmaT a b R lo1) (recSigmaT a2 b2 R2 lo2)) := by
+  constructor
+  · rintro ⟨nonnegative, firstLower, firstUpper, secondLower, secondUpper⟩
+    have first := interval_sigma_bounds ha hb hR nonnegative hlo1 firstLower firstUpper
+    have second := interval_sigma_bounds ha2 hb2 hR2 nonnegative hlo2 secondLower secondUpper
+    grind
+  · rintro ⟨lower, upper⟩
+    have first := interval_every_width_attained ha hb hR hlo1 hhi1
+      (w := sigma) (by grind) (by grind)
+    have second := interval_every_width_attained ha2 hb2 hR2 hlo2 hhi2
+      (w := sigma) (by grind) (by grind)
+    exact ⟨first.2.2, first.1, first.2.1, second.1, second.2.1⟩
+
+/-- Two positive critical-temperature bands admit a common width exactly when their
+clipped inverse intervals intersect. -/
+theorem common_width_exists_iff
+    {a b R a2 b2 R2 lo1 hi1 lo2 hi2 : Rat}
+    (ha : 0 < a) (hb : 0 < b) (hR : 0 < R) (ha2 : 0 < a2)
+    (hb2 : 0 < b2) (hR2 : 0 < R2)
+    (hlo1 : 0 < lo1) (hhi1 : 0 < hi1) (hlo2 : 0 < lo2) (hhi2 : 0 < hi2) :
+    (∃ sigma : Rat, 0 ≤ sigma ∧ lo1 ≤ critT a b R sigma ∧ critT a b R sigma ≤ hi1 ∧
+      lo2 ≤ critT a2 b2 R2 sigma ∧ critT a2 b2 R2 sigma ≤ hi2) ↔
+    max (loBoundT a b R hi1) (loBoundT a2 b2 R2 hi2) ≤
+      min (recSigmaT a b R lo1) (recSigmaT a2 b2 R2 lo2) := by
+  constructor
+  · rintro ⟨sigma, fit⟩
+    obtain ⟨lower, upper⟩ := (common_width_mem_iff ha hb hR ha2 hb2 hR2
+      hlo1 hhi1 hlo2 hhi2).mp fit
+    exact Rat.le_trans lower upper
+  · intro overlap
+    exact ⟨_, (common_width_mem_iff ha hb hR ha2 hb2 hR2 hlo1 hhi1 hlo2 hhi2).mpr
+      ⟨Rat.le_refl, overlap⟩⟩
 
 theorem interval_disjoint_falsifies
     {a b R a2 b2 R2 lo1 hi1 lo2 hi2 : Rat}

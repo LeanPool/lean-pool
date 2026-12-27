@@ -14,7 +14,7 @@ temperature ramps in equal steps, reduced
 temperature ramps across the spinodal bound, and
 accumulated width over a ramp. Ramps cross their
 critical values in finite steps and stay past them;
-condensation is killed along the width ramp and
+the width ramp crosses the critical temperature and
 the reduced isotherm slope turns nonpositive along
 the spinodal ramp. Candidate model only. No added
 numbers: starts and steps are declared inputs.
@@ -146,7 +146,7 @@ theorem width_ramp_evolution {a b R T s0 d : Rat} (ha : 0 < a)
       have h1 : (0:Rat) ≤ n * d :=
         Rat.mul_nonneg (nat_cast_nonneg n) (by grind)
       grind
-    exact (condenses_iff ha hb hR hT hsn).mpr hlt
+    exact (subcritical_iff ha hb hR hT hsn).mpr hlt
 
 theorem temperature_and_spinodal_evolution
     {a b R sigma T0 d Tr0 Vr : Rat} (_ha : 0 < a) (_hb : 0 < b)

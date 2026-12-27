@@ -14,33 +14,45 @@ public import LeanPool.VanDerWaalsCriticalInterface.Interval
 public import LeanPool.VanDerWaalsCriticalInterface.Regimes
 
 /-!
-# VanDerWaalsCriticalInterface
+# Van der Waals critical-temperature crossing with shifted excluded volume
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known van der
-Waals relation and the specified dynamics.
+Source: url:https://github.com/malahydeal/lean-pool/tree/fe1418621960d2d51db5796ea819ef36dd2ef8e0
+Authors: Joseph Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.VanDerWaalsCriticalInterface.vdw_profile_exact`,
+  `LeanPool.VanDerWaalsCriticalInterface.critical_temperature_regime_exact`,
+  `LeanPool.VanDerWaalsCriticalInterface.critical_temperature_crossing`,
+  `LeanPool.VanDerWaalsCriticalInterface.cross_readout_consistency`,
+  `LeanPool.VanDerWaalsCriticalInterface.width_identification`,
+  `LeanPool.VanDerWaalsCriticalInterface.monotonicity_exact`,
+  `LeanPool.VanDerWaalsCriticalInterface.interval_readout_bounds`,
+  `LeanPool.VanDerWaalsCriticalInterface.interval_width_bounds`,
+  `LeanPool.VanDerWaalsCriticalInterface.interval_common_width`,
+  `LeanPool.VanDerWaalsCriticalInterface.width_ramp_evolution`,
+  `LeanPool.VanDerWaalsCriticalInterface.temperature_and_spinodal_evolution`,
+  `LeanPool.VanDerWaalsCriticalInterface.accumulation_exact`,
+  `LeanPool.VanDerWaalsCriticalInterface.tolerance_attainment`,
+  `LeanPool.VanDerWaalsCriticalInterface.finite_arrival_obstruction`,
+  `LeanPool.VanDerWaalsCriticalInterface.driven_attainment`,
+  `LeanPool.VanDerWaalsCriticalInterface.width_regimes`,
+  `LeanPool.VanDerWaalsCriticalInterface.scaling_regimes`,
+  `LeanPool.VanDerWaalsCriticalInterface.degeneracy_obstruction`,
+  `LeanPool.VanDerWaalsCriticalInterface.falsification_kill_criteria`,
+  `LeanPool.VanDerWaalsCriticalInterface.capstone_van_der_waals_critical_interface`,
+  `LeanPool.VanDerWaalsCriticalInterface.positive_isotherm_slope_iff`,
+  `LeanPool.VanDerWaalsCriticalInterface.common_width_exists_iff`,
+  `LeanPool.VanDerWaalsCriticalInterface.critical_pressure_attained_iff`
+Tags: mathematical-physics, interface, falsification
+MSC: 82C20, 35Q60
+-/
 
-Known relation: pressure equals R T over V minus b,
-minus a over V squared, with critical volume three
-b, critical pressure a over twenty-seven b squared,
-and critical temperature eight a over twenty-seven
-R b; the reduced equation is universal and the
-critical invariant is three eighths. The van der
-Waals record is cited qualitatively only with no
-measured value used and no DOI asserted. Candidate:
-an interface of width sigma adds to the excluded
-volume, so width kills condensation at a declared
-temperature exactly past a critical width, while
-the reduced equation and invariant do not move.
-Interval readouts force sharp attainable bounds,
-ramps cross in finite steps, every tolerance is
-attained, exact finite arrival is obstructed, and
-exact kill criteria are proved. Background: Joseph
-Bolle, Zenodo DOI 10.5281/zenodo.24525538, CC BY
-4.0, distinct from this Apache-2.0 source. C19
-foundation is Greg D. Partin's construction,
-credited distinctly; not a coauthor, no C19 result
-used. Physical realization remains open.
+/-! ## Model scope
+
+The critical-temperature crossing and reduced isotherm slope are derived
+from the rational van der Waals equation with a shifted excluded volume.
+Equilibrium phase coexistence requires a separate calculation.
+
+The original Lean development is by Joseph Bolle and Kai. Joseph Bolle's
+background paper and Greg D. Partin's C19 foundation are credited in the
+formalization metadata.
 -/

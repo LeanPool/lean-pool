@@ -112,6 +112,6 @@ theorem capstone_van_der_waals_critical_interface
     invariant_three_eighths ha hb hR hs,
     reduced_law ha hb hR hs hV, recSigmaV_critV,
     recSigmaT_critT ha hb hR hs,
-    condenses_iff ha hb hR hT hs,
+    subcritical_iff ha hb hR hT hs,
     supercritical_iff ha hb hR hT hs, spin_bound_at_one,
     degeneracy_obstruction.1⟩

@@ -5,45 +5,26 @@ Authors: Joe Bolle, Kai
 -/
 
 module
-/-! # Van der Waals critical interface: width kills condensation
+/-! # The width-dependent van der Waals critical point
 
-Known relation, stated plainly: a van der Waals
-gas with attraction a, excluded volume b, and gas
-constant R obeys pressure equals R T over V minus
-b, minus a over V squared. Its critical point is
-critical volume three b, critical pressure a over
-twenty-seven b squared, and critical temperature
-eight a over twenty-seven R b. In reduced variables
-the equation is universal: reduced pressure equals
-eight reduced temperature over three reduced volume
-minus one, minus three over reduced volume squared,
-and critical pressure times critical volume over
-R times critical temperature is three eighths. The
-van der Waals record is cited qualitatively only;
-no measured value is used anywhere, and no DOI is
-asserted for it in this package. Candidate: an
-interface of width sigma adds to the excluded
-volume, so the effective excluded volume is b plus
-sigma. Width then raises critical volume, lowers
-critical pressure and critical temperature, and
-kills condensation at a declared temperature
-exactly past a critical width, while the reduced
-equation and the three-eighths invariant do not
-move at all. That pinned reduced form against the
-moving critical point is the discriminator.
+The model adds a nonnegative width `σ` to the excluded volume `b` in the
+classical van der Waals equation. Increasing width increases the critical
+volume and decreases the critical pressure and temperature. At fixed positive
+temperature and gas constant and fixed volume above the excluded volume,
+ordinary pressure increases with width.
 
-Candidate model only. Claims only what Lean proves.
-No added numbers: every quantity is a declared
-input variable or falls out of the known van der
-Waals relation and the specified dynamics. No
-values are assigned and no data is invented. Greg
-D. Partin's C19 foundation is credited distinctly
-in the card and formalization; Partin is not a
-coauthor and no C19 result is used. Background:
-Joseph Bolle, Zenodo DOI 10.5281/zenodo.24525538,
-CC BY 4.0, distinct from this Apache-2.0 source.
-Exact `Rat` throughout; no root and no floating
-point.
+For a temperature below the zero-width critical temperature, the positive
+width `8 * a / (27 * R * T) - b` takes the model from subcritical temperature
+through equality to supercritical temperature. The crossing width is
+nonnegative exactly when the declared temperature is at most the zero-width
+critical temperature, and it is zero at equality. The reduced isotherm has a
+positive-slope part precisely on the subcritical side. These are statements
+about the rational equation of state. Equilibrium coexistence would require a
+separate phase-equilibrium calculation, such as Maxwell's construction.
+
+The classical equation and its reduced form are described in Daniel Arovas,
+*Thermodynamics and Statistical Mechanics*, §7.1. The reduced equation and the
+three-eighths invariant retain their classical form under the shift.
 -/
 
 namespace LeanPool.VanDerWaalsCriticalInterface
@@ -164,10 +145,9 @@ theorem sq_lt_sq_of_nonneg {x y : Rat} (hx : 0 ≤ x) (h : x < y) :
 /-- Width recovered from a critical-temperature readout. -/
 @[expose] def recSigmaT (a b R t : Rat) : Rat :=
   8 * a / (27 * R * t) - b
-/-- Critical width at which condensation at temperature
-T is killed: T equals critical temperature there. -/
+/-- Algebraic width at which the declared temperature equals the critical temperature. -/
 @[expose] def critSigma (a b R T : Rat) : Rat := recSigmaT a b R T
-/-- Condensation margin: critical minus declared temperature. -/
+/-- Critical temperature minus the declared temperature. -/
 @[expose] def margin (a b R T sigma : Rat) : Rat :=
   critT a b R sigma - T
 /-- Reduced volume. -/
@@ -437,7 +417,8 @@ theorem spin_slope_pos_iff {Tr Vr : Rat} (hVr : 1 / 3 < Vr) :
 theorem spin_bound_at_one : spinBound 1 = 1 := by
   unfold spinBound; grind
 
-theorem condenses_iff {a b R T sigma : Rat} (_ha : 0 < a)
+/-- The subcritical condition as an upper bound on width. -/
+theorem subcritical_iff {a b R T sigma : Rat} (_ha : 0 < a)
     (hb : 0 < b) (hR : 0 < R) (hT : 0 < T) (hs : 0 ≤ sigma) :
     T < critT a b R sigma ↔ sigma < critSigma a b R T := by
   unfold critT critSigma recSigmaT
@@ -487,14 +468,14 @@ theorem marginal_iff {a b R T sigma : Rat} (ha : 0 < a)
 theorem supercritical_iff {a b R T sigma : Rat} (ha : 0 < a)
     (hb : 0 < b) (hR : 0 < R) (hT : 0 < T) (hs : 0 ≤ sigma) :
     critT a b R sigma < T ↔ critSigma a b R T < sigma := by
-  have h1 := condenses_iff ha hb hR hT hs
+  have h1 := subcritical_iff ha hb hR hT hs
   have h2 := marginal_iff ha hb hR hT hs
   constructor <;> intro h <;> grind
 
 theorem critSigma_pos_iff {a b R T : Rat} (ha : 0 < a)
     (hb : 0 < b) (hR : 0 < R) (hT : 0 < T) :
     0 < critSigma a b R T ↔ T < sharpT a b R := by
-  have h1 := condenses_iff ha hb hR hT (by grind : (0:Rat) ≤ 0)
+  have h1 := subcritical_iff ha hb hR hT (by grind : (0:Rat) ≤ 0)
   rw [critT_zero] at h1
   constructor <;> intro h <;> grind
 
@@ -636,7 +617,8 @@ theorem vdw_profile_exact {a b R T V sigma : Rat} (ha : 0 < a)
     reduced_law ha hb hR hs hV, recSigmaV_critV,
     recSigmaT_critT ha hb hR hs, critP_sq_readout ha hb hs⟩
 
-theorem condensation_regime_exact {a b R T sigma : Rat}
+/-- Compare the declared temperature with the critical temperature via the crossing width. -/
+theorem critical_temperature_regime_exact {a b R T sigma : Rat}
     (ha : 0 < a) (hb : 0 < b) (hR : 0 < R) (hT : 0 < T)
     (hs : 0 ≤ sigma) :
     (T < critT a b R sigma ↔ sigma < critSigma a b R T)
@@ -645,7 +627,7 @@ theorem condensation_regime_exact {a b R T sigma : Rat}
       ∧ (0 < margin a b R T sigma ↔ T < critT a b R sigma)
       ∧ (0 < critSigma a b R T ↔ T < sharpT a b R)
       ∧ (redT a b R T sigma < 1 ↔ T < critT a b R sigma) := by
-  refine ⟨condenses_iff ha hb hR hT hs,
+  refine ⟨subcritical_iff ha hb hR hT hs,
     marginal_iff ha hb hR hT hs,
     supercritical_iff ha hb hR hT hs, ?_,
     critSigma_pos_iff ha hb hR hT, ?_⟩
@@ -654,7 +636,8 @@ theorem condensation_regime_exact {a b R T sigma : Rat}
     rw [div_lt_iff_of_pos (critT_pos ha hb hR hs)]
     constructor <;> intro h <;> grind
 
-theorem width_kills_condensation {a b R T : Rat} (ha : 0 < a)
+/-- Positive critical-temperature crossing for a temperature below its zero-width value. -/
+theorem critical_temperature_crossing {a b R T : Rat} (ha : 0 < a)
     (hb : 0 < b) (hR : 0 < R) (hT : 0 < T)
     (hsharp : T < sharpT a b R) :
     0 < critSigma a b R T
@@ -673,10 +656,52 @@ theorem width_kills_condensation {a b R T : Rat} (ha : 0 < a)
     margin_at_critSigma ha hR hT, ?_, ?_,
     invariant_three_eighths ha hb hR (by grind)⟩
   · intro sigma hs hlt
-    exact (condenses_iff ha hb hR hT hs).mpr hlt
+    exact (subcritical_iff ha hb hR hT hs).mpr hlt
   · intro sigma hlt
     have hs : 0 ≤ sigma := by grind
     exact (supercritical_iff ha hb hR hT hs).mpr hlt
+
+/-- The spinodal bound on the reduced-volume domain is maximized at volume one. -/
+theorem spin_bound_le_one {volume : Rat} (domain : 1 / 3 < volume) :
+    spinBound volume ≤ 1 := by
+  have volumePositive : 0 < volume := by grind
+  have volumeCubedPositive : 0 < volume ^ 3 := by
+    have productPositive := Rat.mul_pos (Rat.mul_pos volumePositive volumePositive) volumePositive
+    grind
+  have squareNonnegative : 0 ≤ (volume - 1) ^ 2 := by
+    by_cases nonnegative : 0 ≤ volume - 1
+    · have productNonnegative := Rat.mul_nonneg nonnegative nonnegative
+      grind
+    · have flippedPositive : 0 < 1 - volume := by grind
+      have squarePositive := sq_pos_of_pos flippedPositive
+      grind
+  have factorNonnegative : 0 ≤ 4 * volume - 1 := by grind
+  have productNonnegative := Rat.mul_nonneg squareNonnegative factorNonnegative
+  have factorization :
+      4 * volume ^ 3 - (3 * volume - 1) ^ 2 = (volume - 1) ^ 2 * (4 * volume - 1) := by
+    grind
+  rw [← factorization] at productNonnegative
+  unfold spinBound
+  rw [div_le_iff_of_pos (Rat.mul_pos (by decide : (0 : Rat) < 4) volumeCubedPositive)]
+  grind
+
+/-- An accessible reduced isotherm has a positive-slope point exactly below the crossing width. -/
+theorem positive_isotherm_slope_iff {a b R T sigma : Rat}
+    (ha : 0 < a) (hb : 0 < b) (hR : 0 < R) (hT : 0 < T) (hs : 0 ≤ sigma) :
+    (∃ volume : Rat, 1 / 3 < volume ∧ 0 < redSlope (redT a b R T sigma) volume) ↔
+      sigma < critSigma a b R T := by
+  have temperatureComparison :=
+    (critical_temperature_regime_exact ha hb hR hT hs).2.2.2.2.2
+  rw [← subcritical_iff ha hb hR hT hs, ← temperatureComparison]
+  constructor
+  · rintro ⟨volume, domain, slope⟩
+    have belowSpinodal := (spin_slope_pos_iff domain).mp slope
+    have bound := spin_bound_le_one domain
+    grind
+  · intro subcritical
+    have unitDomain : (1 : Rat) / 3 < 1 := by grind
+    refine ⟨1, unitDomain, (spin_slope_pos_iff unitDomain).mpr ?_⟩
+    rwa [spin_bound_at_one]
 
 theorem cross_readout_consistency {a b R a2 b2 R2 sigma : Rat}
     (ha : 0 < a) (hb : 0 < b) (hR : 0 < R) (ha2 : 0 < a2)

@@ -3,32 +3,24 @@
 version: "v0.4"
 
 project:
-  name: "Van der Waals critical interface: width kills condensation"
+  name: "Van der Waals critical-temperature crossing with shifted excluded volume"
   description: >-
-    Exact rational formalization of a candidate interface width
-    adding to the van der Waals excluded volume. No added numbers:
-    attraction, excluded volume, gas constant, temperature, volume,
-    width, targets, interval bounds, ramp starts and steps, scaling,
-    and tolerance are declared inputs; the only known relation used
-    is the van der Waals equation with critical volume three b,
-    critical pressure a over twenty-seven b squared, critical
-    temperature eight a over twenty-seven R b, the universal reduced
-    equation, and the three-eighths invariant, with the van der
-    Waals record cited qualitatively only, no measured value used,
-    and no DOI asserted. The candidate effective excluded volume is
-    b plus sigma, so width raises critical volume, lowers critical
-    pressure and temperature, and kills condensation at a declared
-    temperature exactly past a critical width, while the reduced
-    equation and the three-eighths invariant do not move at all.
-    Interval readouts force sharp attainable bounds after
-    intersecting with the feasible range, ramps cross in finite
-    steps, every tolerance is attained, exact finite arrival is
-    obstructed, and exact kill criteria are proved. C19 foundation
-    is Greg D. Partin's construction, credited distinctly, not a
-    coauthor, no C19 result used. Candidate model only; physical
-    realization remains open.
-  authors: ["Joe Bolle", "Kai"]
-  responsible_maintainers: ["Joe Bolle"]
+    An exact rational model replaces the van der Waals excluded volume b
+    by b + σ. At positive fixed temperature below the zero-width critical
+    temperature, increasing σ crosses the critical temperature at
+    8a/(27RT) − b. The reduced isotherm has a positive-slope part exactly
+    on the subcritical side. The result concerns the rational equation
+    of state and its slope. Equilibrium phase coexistence requires a
+    separate calculation.
+    Ordinary pressure rises with width at fixed temperature and volume
+    on the physical domain, while critical pressure and temperature fall.
+    Two critical-temperature bands admit a shared nonnegative width
+    exactly when their clipped inverse intervals intersect. A positive
+    critical-pressure target is realizable exactly when its inverse
+    square has a rational root at least b. The reduced equation and
+    three-eighths invariant retain their classical form.
+  authors: ["Joseph Bolle", "Kai"]
+  responsible_maintainers: ["Joseph Bolle"]
   license: "Apache-2.0"
 
 sources:
@@ -39,7 +31,7 @@ sources:
     relationship: "background"
     note: >-
       Background record, CC BY 4.0, distinct from this
-      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      Apache-2.0 Lean source by Joseph Bolle with Kai. Context
       only; no main-paper claim is formalized.
   - title: "c19-core"
     authors: ["Greg D. Partin"]
@@ -50,32 +42,31 @@ sources:
       C19 lattice foundation credited to Greg D. Partin, MIT,
       distinct from this project; Partin is not a coauthor,
       no C19 result is used.
-  - title: "Van der Waals record"
-    authors: []
-    id: "Van der Waals record"
-    type: "paper"
+  - title: "Original VanDerWaalsCriticalInterface Lean submission"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/fe1418621960d2d51db5796ea819ef36dd2ef8e0"
+    type: "software"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "Original Lean files at the reviewed PR head."
+  - title: "Thermodynamics and Statistical Mechanics, §7.1 The van der Waals system"
+    authors: ["Daniel Arovas"]
+    id: "https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Thermodynamics_and_Statistical_Mechanics_(Arovas)/07%3A_Mean_Field_Theory_of_Phase_Transitions/7.01%3A_The_van_der_Waals_system"
+    type: "book"
     relationship: "background"
     note: >-
-      Cited for the qualitative van der Waals record and the
-      known equation, critical constants, reduced equation,
-      and three-eighths invariant only; no measured value is
-      used anywhere in the formalization and no DOI is
-      asserted for this record.
+      Source for the classical equation, critical constants, reduced form,
+      and the separate Maxwell equilibrium construction.
 
 classification:
   msc2020: ["82C20", "35Q60"]
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate
-    model only. Attraction, excluded volume, gas constant,
-    temperature, volume, width, targets, interval bounds, ramp
-    starts and steps, scaling, and tolerance are declared inputs;
-    no values are assigned and no data is invented. The only known
-    relation used is the van der Waals relation. Whether a
-    physical interface realizes the shifted excluded volume
-    remains open; no single readout across systems returns width,
-    proved as obstructions.
+    The inputs are declared rational variables in a shifted excluded-volume
+    model. The results concern the critical-temperature crossing, positive
+    slope, width feasibility, and readout inversion. Equilibrium phase
+    coexistence and physical realization require further analysis.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -84,11 +75,11 @@ status:
       file: "LeanPool/VanDerWaalsCriticalInterface/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.VanDerWaalsCriticalInterface.condensation_regime_exact"
+    - declaration: "LeanPool.VanDerWaalsCriticalInterface.critical_temperature_regime_exact"
       file: "LeanPool/VanDerWaalsCriticalInterface/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.VanDerWaalsCriticalInterface.width_kills_condensation"
+    - declaration: "LeanPool.VanDerWaalsCriticalInterface.critical_temperature_crossing"
       file: "LeanPool/VanDerWaalsCriticalInterface/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -160,12 +151,24 @@ status:
       file: "LeanPool/VanDerWaalsCriticalInterface/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VanDerWaalsCriticalInterface.positive_isotherm_slope_iff"
+      file: "LeanPool/VanDerWaalsCriticalInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VanDerWaalsCriticalInterface.common_width_exists_iff"
+      file: "LeanPool/VanDerWaalsCriticalInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VanDerWaalsCriticalInterface.critical_pressure_attained_iff"
+      file: "LeanPool/VanDerWaalsCriticalInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:
     - method: "manual"
       tool_setup: >-
-        Joe Bolle directed the research, designed and selected
+        Joseph Bolle directed the research, designed and selected
         the model, and reviewed the result.
     - method: "agent"
       tool_setup: >-
@@ -173,17 +176,17 @@ automation:
         the formalization, audit, and LeanPool port.
   notes: >-
     AI provenance: Joe direction/design/review plus Kai
-    formalization. Joe Bolle is responsible for the submission.
+    formalization. Joseph Bolle is responsible for the submission.
     Licenses distinct: this source Apache-2.0, Zenodo background
-    CC BY 4.0, C19 foundation MIT, van der Waals record cited
-    qualitatively only.
+    CC BY 4.0, and C19 foundation MIT. The Arovas textbook is
+    cited for the classical equation and phase-equilibrium context.
 
 fidelity:
   divergences: >-
     All physical inputs are declared variables; no added numbers
     and no invented data. Exact rational arithmetic throughout,
-    no root and no floating point. The shifted excluded volume
-    is the candidate model being tested, not established physics.
+    using an exact rational-square condition and no numerical roots.
+    The shifted excluded volume is a modeling assumption.
 
 review:
   status: "agent-reviewed"

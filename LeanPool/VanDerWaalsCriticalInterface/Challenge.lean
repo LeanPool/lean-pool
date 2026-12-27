@@ -39,7 +39,7 @@ public theorem vdw_profile_exact_challenge :
       ∧ recSigmaT a b R (critT a b R sigma) = sigma
       ∧ a / (27 * critP a b sigma) = (b + sigma) ^ 2 := sorry
 
-public theorem condensation_regime_exact_challenge :
+public theorem critical_temperature_regime_exact_challenge :
     ∀ {a b R T sigma : Rat}
     (_ha : 0 < a) (_hb : 0 < b) (_hR : 0 < R) (_hT : 0 < T)
     (_hs : 0 ≤ sigma) ,
@@ -50,7 +50,7 @@ public theorem condensation_regime_exact_challenge :
       ∧ (0 < critSigma a b R T ↔ T < sharpT a b R)
       ∧ (redT a b R T sigma < 1 ↔ T < critT a b R sigma) := sorry
 
-public theorem width_kills_condensation_challenge :
+public theorem critical_temperature_crossing_challenge :
     ∀ {a b R T : Rat} (_ha : 0 < a)
     (_hb : 0 < b) (_hR : 0 < R) (_hT : 0 < T)
     (_hsharp : T < sharpT a b R) ,
@@ -326,3 +326,25 @@ public theorem capstone_van_der_waals_critical_interface_challenge :
       ∧ spinBound 1 = 1
       ∧ (¬ ∃ f : Rat → Rat, ∀ b sigma : Rat,
           f (critV b sigma) = sigma) := sorry
+
+public theorem positive_isotherm_slope_iff_challenge :
+    ∀ {a b R T sigma : Rat} (_ha : 0 < a) (_hb : 0 < b) (_hR : 0 < R)
+    (_hT : 0 < T) (_hs : 0 ≤ sigma),
+    (∃ volume : Rat, 1 / 3 < volume ∧ 0 < redSlope (redT a b R T sigma) volume) ↔
+      sigma < critSigma a b R T := sorry
+
+public theorem common_width_exists_iff_challenge :
+    ∀ {a b R a2 b2 R2 lo1 hi1 lo2 hi2 : Rat}
+    (_ha : 0 < a) (_hb : 0 < b) (_hR : 0 < R) (_ha2 : 0 < a2)
+    (_hb2 : 0 < b2) (_hR2 : 0 < R2)
+    (_hlo1 : 0 < lo1) (_hhi1 : 0 < hi1) (_hlo2 : 0 < lo2) (_hhi2 : 0 < hi2),
+    (∃ sigma : Rat, 0 ≤ sigma ∧ lo1 ≤ critT a b R sigma ∧ critT a b R sigma ≤ hi1 ∧
+      lo2 ≤ critT a2 b2 R2 sigma ∧ critT a2 b2 R2 sigma ≤ hi2) ↔
+    max (loBoundT a b R hi1) (loBoundT a2 b2 R2 hi2) ≤
+      min (recSigmaT a b R lo1) (recSigmaT a2 b2 R2 lo2) := sorry
+
+public theorem critical_pressure_attained_iff_challenge :
+    ∀ {a b target : Rat} (_ha : 0 < a) (_hb : 0 < b) (_htarget : 0 < target),
+    (∃ sigma : Rat, 0 ≤ sigma ∧ critP a b sigma = target) ↔
+      ∃ excludedVolume : Rat, b ≤ excludedVolume ∧
+        excludedVolume ^ 2 = a / (27 * target) := sorry
