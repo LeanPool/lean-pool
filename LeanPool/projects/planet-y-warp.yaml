@@ -1,0 +1,185 @@
+slug: planet-y-warp
+
+title: "Planet Y warp candidate: reproduction enclosures, classifier non-robustness, degradation index and hiding states"
+
+summary: >-
+  Candidate only. No discovery claim. The warp is not robust. Declared-
+  input formalization of the Planet Y candidate of Siraj, Chyba and
+  Tremaine (2025, arXiv:2508.14156, doi:10.1093/mnrasl/slaf091, cited for
+  inputs) and Joseph Bolle's 2026-12-26 reproduction and stress test. On
+  the paper's Table 1 sample the warp reproduces at inclination 13.3
+  degrees, node 118 degrees, 2.71 sigma against the paper's 2.74:
+  candidate-level under the declared bars (floor 2, evidence 3, discovery
+  5), below evidence, with few-percent false-alarm arithmetic and exact
+  enclosures. On independently classified samples (SBDynT-like, not
+  official SBDynT, classifier mismatch both ways) the warp does not
+  survive: strict 0.33, moderate 0.63, any-clone 1.16 and best-tier 1.98
+  sigma, every tier below the candidate floor, nodes scattering tens of
+  degrees and one tier over 150 degrees away, so the warp fails the
+  declared robustness criterion. Tilt-chart geometry, significance
+  interval arithmetic, a conditional sample-doubling projection, and
+  sensitivity carriers are proved. Joseph Bolle's proposed degradation
+  index (weights 0.45 albedo term, 0.25 methane, 0.20 atmosphere loss,
+  0.10 thermal; components unmeasured for Planet Y) is proved bounded,
+  strictly monotone with exact sensitivities, non-identifiable from the
+  index alone, and its declared model examples order fresh Earth 0.14,
+  fresh Mercury 0.29, darkened Earth 0.57, dark Mercury 0.75, bare dark
+  Earth 0.81 at 150 AU, each enclosed by declared components. Hiding
+  states are characterized conditionally on search completeness: every
+  declared Earth-mass state is brighter than magnitude 20 at 150 AU, dark
+  Mercury at 21.75 is the surviving hiding state, and no declared state
+  hides at limit 22. Falsification criteria and a capstone fence collect
+  the conditions. Naming preference is conditional on a future discovery
+  by others; no naming right, priority, or discovery is claimed. No C19
+  context is used.
+
+branch: mathematical physics
+
+entry_module: LeanPool.PlanetYWarp.Imports
+
+authors:
+  - Joseph Bolle
+  - Kai
+
+source:
+  title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
+  authors:
+    - Joseph Bolle
+  url: https://doi.org/10.5281/zenodo.25661461
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Joseph Bolle directed the research, ran the reproduction,
+  classification and degradation analysis, and selected the
+  model. AI assisted with the Lean formalization, audit, and
+  LeanPool port. Declared paper inputs are cited to Siraj,
+  Chyba and Tremaine (2025), arXiv:2508.14156,
+  doi:10.1093/mnrasl/slaf091; no text, table, or code of that
+  paper is reproduced.
+
+main_declarations:
+  - LeanPool.PlanetYWarp.warp_reproduction_enclosure
+  - LeanPool.PlanetYWarp.warp_geometry_bounds
+  - LeanPool.PlanetYWarp.significance_below_evidence
+  - LeanPool.PlanetYWarp.significance_scaling_projection
+  - LeanPool.PlanetYWarp.classifier_not_robust
+  - LeanPool.PlanetYWarp.classifier_direction_mismatch
+  - LeanPool.PlanetYWarp.degradation_weights_bounds
+  - LeanPool.PlanetYWarp.degradation_monotonicity
+  - LeanPool.PlanetYWarp.degradation_scenario_ordering
+  - LeanPool.PlanetYWarp.degradation_nonidentifiability
+  - LeanPool.PlanetYWarp.hiding_earth_bright_mercury_dark
+  - LeanPool.PlanetYWarp.hiding_distance_thresholds
+  - LeanPool.PlanetYWarp.falsification_criteria
+  - LeanPool.PlanetYWarp.planet_y_capstone_fence
+
+main_results:
+  - declaration: LeanPool.PlanetYWarp.warp_reproduction_enclosure
+    informal: >-
+      Declared reproduction warp inclination 13.28 degrees and node 117.94
+      degrees sit inside explicit enclosures around the paper's declared
+      values, significance within 0.02 sigma of the paper's 2.74, bins summing
+      to n=46, above the invariable plane, bootstrap interval containing the
+      reading, naive averaging below 51 percent of it. Enclosures around
+      declared inputs only; no warp is proved real.
+  - declaration: LeanPool.PlanetYWarp.warp_geometry_bounds
+    informal: >-
+      Tilt-chart geometry: squared tilt non-negative, zero only at the
+      reference plane, bounding each component, quarter-turn invariant,
+      quadratic under scaling, parallelogram identity; warp-versus-invariable
+      separation enclosed in [11.68, 14.88] degrees under the declared
+      spherical triangle law, stated as a hypothesis.
+  - declaration: LeanPool.PlanetYWarp.significance_below_evidence
+    informal: >-
+      Paper 2.74 sigma and reproduction 2.714 sigma are candidate-level under
+      the declared bars (floor 2, evidence 3, discovery 5), below evidence and
+      far below discovery, with exact gaps, few-percent false-alarm
+      arithmetic, sigma-squared enclosure against twice delta-log-likelihood,
+      and the delta-log-likelihood shortfall to three sigma.
+  - declaration: LeanPool.PlanetYWarp.significance_scaling_projection
+    informal: >-
+      Conditional projection: under a declared square-root-of-two scaling
+      factor (sample doubling at the same warp, enclosed rationally),
+      significance would clear evidence and 3.5 sigma but not discovery;
+      scaling alone needs a factor above 1.10 for evidence and above 1.84 for
+      discovery. Conditional arithmetic only.
+  - declaration: LeanPool.PlanetYWarp.classifier_not_robust
+    informal: >-
+      Every declared independent-classification tier (strict 0.329, moderate
+      0.63, any-clone 1.156, non-librating cc-at-most-3 1.608, strict cc-at-
+      most-3 1.978 sigma) is below the candidate floor, so the warp is not
+      robust across sample definitions under the declared criterion; drop
+      ratios and the classifier-mismatch fence (13 of 46 Table 1 objects
+      passing strict, classifier not official SBDynT) are part of the
+      statement.
+  - declaration: LeanPool.PlanetYWarp.classifier_direction_mismatch
+    informal: >-
+      Independent-tier nodes scatter tens of degrees from the reproduced node,
+      the partial-significance tier points over 150 degrees away, strict
+      inclination collapses below 15 percent of the reproduction, and removing
+      the high-inclination tail drops the Table 1 reading below the floor
+      while removing sednoids leaves it candidate-level.
+  - declaration: LeanPool.PlanetYWarp.degradation_weights_bounds
+    informal: >-
+      Proposed degradation index weights 0.45/0.25/0.20/0.10 sum to one;
+      components in the unit interval keep the index there; an index above one
+      forces a component above one; constant components give that constant.
+      Proposed model only, components unmeasured for Planet Y.
+  - declaration: LeanPool.PlanetYWarp.degradation_monotonicity
+    informal: >-
+      The index is strictly monotone in each component (albedo term, methane,
+      atmosphere loss, thermal) with exact weight sensitivities, and component
+      uncertainty propagates at the weights as Lipschitz constants.
+  - declaration: LeanPool.PlanetYWarp.degradation_scenario_ordering
+    informal: >-
+      Declared model examples order fresh Earth 0.143 below fresh Mercury
+      0.291 below darkened Earth 0.565 below dark Mercury 0.752 below the
+      dead-candidate calibration 0.787 below bare dark Earth 0.811, each
+      reported value enclosed within 0.001 by its declared components and
+      albedo-term enclosure. Model examples only.
+  - declaration: LeanPool.PlanetYWarp.degradation_nonidentifiability
+    informal: >-
+      One component is recoverable from the index plus the other three
+      declared components, but no component is recoverable from the index
+      alone, with an exact albedo-methane tradeoff. Degradation state cannot
+      be read off a single number.
+  - declaration: LeanPool.PlanetYWarp.hiding_earth_bright_mercury_dark
+    informal: >-
+      At 150 AU every declared Earth-mass state is exposed to a
+      magnitude-20-complete search (bare dark Earth 19.89 included), fresh
+      Mercury is exposed, dark Mercury at 21.75 alone hides at limits 20 and
+      21 but not 22. Conditional on search completeness; declared model
+      magnitudes only.
+  - declaration: LeanPool.PlanetYWarp.hiding_distance_thresholds
+    informal: >-
+      Distance moves the hiding boundary: dark Mercury exposed at 100 AU
+      against limit 20, hiding at 150 AU, hiding at 200 AU even against limit
+      22, with exact declared magnitude steps; bare dark Earth crosses limit
+      20 between 150 and 200 AU while fresh Earth stays exposed.
+  - declaration: LeanPool.PlanetYWarp.falsification_criteria
+    informal: >-
+      Declared revival and kill criteria are disjoint; no current declared
+      tier revives the candidate, strict and moderate tiers already kill its
+      declared strength, the wrong-direction tier cannot revive at its node,
+      and non-detection exclusion is conditional on completeness.
+  - declaration: LeanPool.PlanetYWarp.planet_y_capstone_fence
+    informal: >-
+      Capstone fence: reproduction candidate-level and not discovery-level,
+      independent tiers below the floor and not robust, direction scatter,
+      degradation ordering, Earth-mass brightness with dark Mercury the
+      surviving hiding state, and the naming preference conditional on a
+      future discovery by others with no rights claimed. Candidate only, warp
+      not robust, no discovery claim.
+
+tags:
+  - mathematical-physics
+  - identifiability
+  - planetary-science
+
+msc:
+  - 85A04
+  - 62F03
