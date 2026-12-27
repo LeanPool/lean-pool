@@ -10,6 +10,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.PlanetYOrbitRegion
 public import LeanPool.PlanetYOrbitRegion.Attainment
 public import LeanPool.PlanetYOrbitRegion.Basic
+public import LeanPool.PlanetYOrbitRegion.Challenge
 public import LeanPool.PlanetYOrbitRegion.Evolution
 public import LeanPool.PlanetYOrbitRegion.Falsification
 public import LeanPool.PlanetYOrbitRegion.Obstruction
