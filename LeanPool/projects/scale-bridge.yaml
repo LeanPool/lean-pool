@@ -1,9 +1,9 @@
 slug: scale-bridge
 
-title: "Scale bridge: dimensionless ratios, replication, impedance and k*w attenuation, three-front identifiability, and the missing-scale obstruction"
+title: "Scale identifiability: dimensionless ratios, replication, signed impedance bounce, three-front solve, and the missing-scale obstruction"
 
 summary: >-
-  Exact rational scale-invariance theory for a candidate
+  Exact rational scale-identifiability theory for a candidate
   scale bridge: degree-zero observables are determined by ratios and
   cannot recover an absolute scale; replication scales girth, area,
   volume, mass, and atom count by the first, second, and third powers
@@ -26,6 +26,15 @@ summary: >-
   measured reflection, physical width, or physical scale is proved;
   the electron mass remains an anchor input and the missing
   dimensionful scale is stated as a theorem about current inputs.
+  The Lean development is original work by Joseph Bolle with Kai
+  (AI assistant). Joseph Bolle, "The Scale Bridge Problem in the
+  Superfluid Bubble Universe: From Lattice Mass to Physical Mass",
+  Zenodo DOI 10.5281/zenodo.24612245, is a CC BY published PDF cited
+  for background and declared inputs only, not formalized as a
+  whole. A3667 and RXCJ0352.9+1941 impedance boxes are declared
+  inputs citing Vikhlinin, Markevitch and Murray 2001, ApJ 551, 160,
+  and Sonkamble et al. 2024, arXiv:2404.19549; the link from those
+  papers to the boxes is not proved in Lean.
 
 branch: mathematical physics
 
@@ -35,19 +44,25 @@ authors:
   - Joseph Bolle
 
 source:
-  title: Support paper, scale bridge
+  title: Original ScaleBridge Lean formalization
   authors:
     - Joseph Bolle
-  url: https://doi.org/10.5281/zenodo.24612245
-  license: Apache-2.0
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+
+license: Apache-2.0
 
 status: verified
 
 provenance: mix
 
 provenance_evidence: >-
-  Joseph Bolle directed the research and selected the model. AI assisted
-  with the Lean formalization, audit, and LeanPool port.
+  Original Lean by Joseph Bolle and Kai (AI assistant): Joseph Bolle
+  directed the research and selected the model; Kai assisted with
+  the Lean formalization, audit, and LeanPool port. Joseph Bolle is
+  the responsible author. The CC BY Zenodo PDF at
+  doi:10.5281/zenodo.24612245 is background only and is not the
+  licensed Lean source.
 
 main_declarations:
   - LeanPool.ScaleBridge.homogeneous_zero_determined_by_ratio
@@ -95,13 +110,13 @@ main_results:
       Growing dimensionless width k*w by a factor above one strictly attenuates more, whenever k*w is nonzero.
   - declaration: LeanPool.ScaleBridge.three_percent_iff
     informal: >-
-      Reflection of 3/100 holds exactly when the impedance ratio is 103/97: a condition on the outside medium, not a consequence of inside composition.
+      Signed reflection rSharp = 3/100 holds exactly when the impedance ratio is 103/97: a condition on the outside medium, not a consequence of inside composition.
   - declaration: LeanPool.ScaleBridge.a3667_attenuated_below_57
     informal: >-
-      Conditional on the declared A3667 impedance box, every attenuated coherent bounce at nonnegative load is positive and below 57/100; width and scatter cannot raise it.
+      Conditional on the declared A3667 impedance box (Vikhlinin, Markevitch and Murray 2001, ApJ 551, 160), every attenuated coherent signed bounce at nonnegative load is positive and below 57/100; width and scatter cannot raise it.
   - declaration: LeanPool.ScaleBridge.rxcj_band
     informal: >-
-      Conditional on the declared RXCJ0352.9+1941 impedance box, bounce lies in (-7/100, 11/100) with reflected energy below 121/10000; sign is not determined by the box.
+      Conditional on the declared RXCJ0352.9+1941 impedance box, signed bounce lies in (-7/100, 11/100) with reflected energy below 121/10000; sign is not determined by the declared box (Sonkamble et al. 2024, arXiv:2404.19549).
   - declaration: LeanPool.ScaleBridge.two_front_solve_unique
     informal: >-
       Two fronts of distinct physical widths determine scale and offset uniquely in the declared linear load model, with explicit formulas.
