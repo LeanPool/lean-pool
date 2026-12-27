@@ -1,0 +1,209 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Buoyancy draft interface: derived width law flips float"
+  description: >-
+    Exact rational formalization of a candidate layered specimen under
+    Archimedes balance, with the width law derived from mass composition and
+    the specified balance rather than stipulated. A specimen of height H
+    composed of bulk density a over thickness H - sigma and interface
+    density c over width sigma, in fluid of declared density f, satisfies
+    the specified balance f * d = mass; composition and balance derive a
+    unique equilibrium draft, mass and mean density affine in width, a
+    critical width where draft exactly meets specimen height, and a float
+    verdict flip across it while fluid density times draft stays pinned at
+    composed mass. Draft dynamics are driven by the imbalance itself,
+    deriving the fixed point, geometric approach, overshoot, and retreat. No
+    added numbers: densities, height, width, rate, initial draft, targets,
+    interval bounds, scaling, and tolerance are declared inputs; the only
+    known relation used is the buoyancy balance, with the buoyancy record
+    cited qualitatively only, no measured value used, and no DOI asserted.
+    Physically admissible regimes are characterized exactly: heavy interface
+    sinks past critical width, light interface flips the verdict the other
+    way at the same critical width, light-enough layers always float, dense
+    layers never float, sharp and full widths exact, and zero fluid density
+    degenerate with no balance draft at positive mass. Interval draft
+    readouts are intersected with the feasible specimen range, with sharp
+    endpoints and every width between attained. Declared draft, ramp, and
+    accumulation dynamics are separate from physical interpretation. C19
+    foundation is Greg D. Partin's construction, credited distinctly, not a
+    coauthor, no C19 result used. Candidate model only; physical realization
+    remains open.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "Buoyancy balance record"
+    authors: []
+    id: "Buoyancy balance record"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Cited for the qualitative buoyancy record and the
+      known Archimedes balance relation only; no measured
+      value is used anywhere in the formalization and no DOI
+      is asserted for this record.
+
+classification:
+  msc2020: ["76B45", "35Q35"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate model
+    only. Densities, height, width, rate, initial draft, targets, interval
+    bounds, scaling, and tolerance are declared inputs; no values are
+    assigned and no data is invented. The width law is derived from mass
+    composition and the specified Archimedes balance and imbalance dynamics
+    and admissible regimes are characterized exactly, not assumed. The only
+    known relation used is the buoyancy balance; draft, ramp, and
+    accumulation dynamics are declared model dynamics, separate from
+    physical interpretation. Whether a physical layered specimen realizes
+    the balance remains open; no single readout across systems returns
+    width, proved as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.BuoyancyDraftInterface.buoyancy_profile_exact"
+      file: "LeanPool/BuoyancyDraftInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.derived_draft_law"
+      file: "LeanPool/BuoyancyDraftInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.threshold_regime_exact"
+      file: "LeanPool/BuoyancyDraftInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.width_flips_float"
+      file: "LeanPool/BuoyancyDraftInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.cross_readout_consistency"
+      file: "LeanPool/BuoyancyDraftInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.width_identification"
+      file: "LeanPool/BuoyancyDraftInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.interval_readout_bounds"
+      file: "LeanPool/BuoyancyDraftInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.interval_width_bounds"
+      file: "LeanPool/BuoyancyDraftInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.interval_common_width"
+      file: "LeanPool/BuoyancyDraftInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.draft_evolution"
+      file: "LeanPool/BuoyancyDraftInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.direction_evolution"
+      file: "LeanPool/BuoyancyDraftInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.accumulation_exact"
+      file: "LeanPool/BuoyancyDraftInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.tolerance_attainment"
+      file: "LeanPool/BuoyancyDraftInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.finite_arrival_obstruction"
+      file: "LeanPool/BuoyancyDraftInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.driven_attainment"
+      file: "LeanPool/BuoyancyDraftInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.admissible_regimes"
+      file: "LeanPool/BuoyancyDraftInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.scaling_regimes"
+      file: "LeanPool/BuoyancyDraftInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.degeneracy_obstruction"
+      file: "LeanPool/BuoyancyDraftInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.falsification_kill_criteria"
+      file: "LeanPool/BuoyancyDraftInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.capstone_buoyancy_draft"
+      file: "LeanPool/BuoyancyDraftInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the submission.
+    Licenses distinct: this source Apache-2.0, Zenodo background
+    CC BY 4.0, C19 foundation MIT, buoyancy record cited
+    qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added numbers
+    and no invented data. Exact rational arithmetic throughout,
+    no root and no floating point. The width law is not
+    stipulated by substitution: mass composition of bulk and
+    interface layers and the Archimedes balance f * d = mass are
+    specified, equilibrium draft and critical width are derived
+    as the unique balance solution and float crossing, and draft
+    dynamics are driven by the imbalance itself, separate from
+    physical interpretation. The layered specimen under the
+    balance is the candidate physical picture being tested, not
+    established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.BuoyancyDraftInterface rather than a namespace.
+    Submission differs from Challenge only in proof terms.
+    Imports lists entry, core, and Submission, excluding
+    Challenge, with the canonical generated header. Branch
+    malahydeal/buoyancy-draft-interface.
