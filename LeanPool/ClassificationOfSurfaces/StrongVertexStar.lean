@@ -229,7 +229,7 @@ theorem faces_isStrongVertexStarConnected
     ⟨{x | 0 < (T.homeo.symm x).1 v}, by
       exact isOpen_lt continuous_const
         ((continuous_apply v).comp
-          (continuous_subtype_val.comp T.homeo.symm.continuous))⟩
+          (continuous_subtypeVal.comp T.homeo.symm.continuous))⟩
   let p : U := ⟨T.homeo pR, by
     change 0 < (T.homeo.symm (T.homeo pR)).1 v
     simp [pR, realizationVertex]⟩
@@ -246,7 +246,7 @@ theorem faces_isStrongVertexStarConnected
     fun q ↦ {z | T.homeo.symm z.1 ∈ T.toIntrinsic.faceCarrier q.1}
   have hCclosed (q : T.Triangle) : IsClosed (C q) := by
     exact (T.toIntrinsic.faceCarrier_closed q.1).preimage
-      (T.homeo.symm.continuous.comp continuous_subtype_val)
+      (T.homeo.symm.continuous.comp continuous_subtypeVal)
   let A : Set U := ⋃ q ∈ {q | Reach q}, C q
   let B : Set U := ⋃ q ∈ {q | ¬ Reach q}, C q
   have hAclosed : IsClosed A := by

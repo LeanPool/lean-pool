@@ -29,84 +29,84 @@ namespace IntrinsicTwoComplex
 variable (K : IntrinsicTwoComplex)
 
 /-- The barycentric realization point at a specified vertex of a specified maximal face. -/
-noncomputable def facePoint (t : K.Face) (v : t.1) : K.realization :=
-  K.vertexPoint ⟨v.1, t.1, t.2, v.2⟩
+noncomputable def facePoint (t : K.Face) (v : t.val) : K.realization :=
+  K.vertexPoint ⟨v.val, t.val, t.property, v.property⟩
 
-@[simp] theorem facePoint_val (t : K.Face) (v : t.1) :
-    (K.facePoint t v).1 = Pi.single v.1 1 := rfl
+@[simp] theorem facePoint_val (t : K.Face) (v : t.val) :
+    (K.facePoint t v).val = Pi.single v.val 1 := rfl
 
-theorem facePoint_mem_faceCarrier (t : K.Face) (v : t.1) :
-    K.facePoint t v ∈ K.faceCarrier t.1 :=
-  (K.vertexPoint_mem_faceCarrier_iff ⟨v.1, t.1, t.2, v.2⟩ t.1).mpr v.2
+theorem facePoint_mem_faceCarrier (t : K.Face) (v : t.val) :
+    K.facePoint t v ∈ K.faceCarrier t.val :=
+  (K.vertexPoint_mem_faceCarrier_iff ⟨v.val, t.val, t.property, v.property⟩ t.val).mpr v.property
 
 theorem sum_face_coords (t : K.Face) (x : K.realization)
-    (hx : x ∈ K.faceCarrier t.1) :
-    ∑ v : t.1, x.1 v.1 = 1 := by
+    (hx : x ∈ K.faceCarrier t.val) :
+    ∑ v : t.val, x.val v.val = 1 := by
   rw [Finset.sum_coe_sort]
   calc
-    ∑ v ∈ t.1, x.1 v = ∑ v, x.1 v :=
-      Finset.sum_subset (Finset.subset_univ t.1) (fun v _ hv => hx v hv)
-    _ = 1 := x.2.1.2
+    ∑ v ∈ t.val, x.val v = ∑ v, x.val v :=
+      Finset.sum_subset (Finset.subset_univ t.val) (fun v _ hv => hx v hv)
+    _ = 1 := x.property.1.2
 
 theorem face_affineCombination_eq (t : K.Face) (x : K.realization)
-    (hx : x ∈ K.faceCarrier t.1) :
+    (hx : x ∈ K.faceCarrier t.val) :
     (Finset.univ.affineCombination ℝ
-      (fun v : t.1 => (K.facePoint t v).1) (fun v => x.1 v.1)) = x.1 := by
+      (fun v : t.val => (K.facePoint t v).val) (fun v => x.val v.val)) = x.val := by
   rw [Finset.affineCombination_eq_linear_combination _ _ _ (K.sum_face_coords t x hx)]
   funext w
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, K.facePoint_val]
-  by_cases hw : w ∈ t.1
-  · let v : t.1 := ⟨w, hw⟩
+  by_cases hw : w ∈ t.val
+  · let v : t.val := ⟨w, hw⟩
     rw [Finset.sum_eq_single v]
     · simp only [Pi.single_eq_same, mul_one, v]
     · intro u _ huv
-      have huw : u.1 ≠ w := fun h => huv (Subtype.ext h)
+      have huw : u.val ≠ w := fun h => huv (Subtype.ext h)
       simp only [ne_eq, huw, not_false_eq_true, Pi.single_eq_of_ne', mul_zero]
     · simp only [Finset.univ_eq_attach, Finset.mem_attach, not_true_eq_false, mul_eq_zero,
       IsEmpty.forall_iff]
-  · have hxw : x.1 w = 0 := hx w hw
+  · have hxw : x.val w = 0 := hx w hw
     rw [hxw]
     apply Finset.sum_eq_zero
     intro v _
-    have hvw : v.1 ≠ w := fun h => hw (h ▸ v.2)
+    have hvw : v.val ≠ w := fun h => hw (h ▸ v.property)
     simp only [ne_eq, hvw, not_false_eq_true, Pi.single_eq_of_ne', mul_zero]
 
 /-- An affine image of a face lies in the convex hull of the images of its three vertices. -/
 theorem affine_mem_convexHull_facePoints
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (t : K.Face) (a : (K.Vertex → ℝ) →ᵃ[ℝ] E)
-    (x : K.realization) (hx : x ∈ K.faceCarrier t.1) :
-    a x.1 ∈ convexHull ℝ
-      (Set.range fun v : t.1 => a (K.facePoint t v).1) := by
-  let w : t.1 → ℝ := fun v => x.1 v.1
-  have hw0 : ∀ v ∈ (Finset.univ : Finset t.1), 0 ≤ w v :=
-    fun v _ => x.2.1.1 v.1
-  have hw1 : ∑ v ∈ (Finset.univ : Finset t.1), w v = 1 := by
+    (x : K.realization) (hx : x ∈ K.faceCarrier t.val) :
+    a x.val ∈ convexHull ℝ
+      (Set.range fun v : t.val => a (K.facePoint t v).val) := by
+  let w : t.val → ℝ := fun v => x.val v.val
+  have hw0 : ∀ v ∈ (Finset.univ : Finset t.val), 0 ≤ w v :=
+    fun v _ => x.property.1.1 v.val
+  have hw1 : ∑ v ∈ (Finset.univ : Finset t.val), w v = 1 := by
     simpa only [Finset.sum_const_zero, w] using K.sum_face_coords t x hx
   have hmem := affineCombination_mem_convexHull hw0 hw1
-    (v := fun v : t.1 => a (K.facePoint t v).1)
-  have heq : a x.1 = (Finset.univ.affineCombination ℝ
-      (fun v : t.1 => a (K.facePoint t v).1) w) := by
+    (v := fun v : t.val => a (K.facePoint t v).val)
+  have heq : a x.val = (Finset.univ.affineCombination ℝ
+      (fun v : t.val => a (K.facePoint t v).val) w) := by
     calc
-      a x.1 = a (Finset.univ.affineCombination ℝ
-          (fun v : t.1 => (K.facePoint t v).1) w) := by
+      a x.val = a (Finset.univ.affineCombination ℝ
+          (fun v : t.val => (K.facePoint t v).val) w) := by
         rw [K.face_affineCombination_eq t x hx]
       _ = Finset.univ.affineCombination ℝ
-          (a ∘ fun v : t.1 => (K.facePoint t v).1) w :=
+          (a ∘ fun v : t.val => (K.facePoint t v).val) w :=
         Finset.map_affineCombination _ _ _ hw1 a
       _ = Finset.univ.affineCombination ℝ
-          (fun v : t.1 => a (K.facePoint t v).1) w := rfl
+          (fun v : t.val => a (K.facePoint t v).val) w := rfl
   rwa [← heq] at hmem
 
 /-- Distances in an affine image of one face are bounded by a distance between vertex images. -/
 theorem exists_facePoints_dist_ge
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (t : K.Face) (a : (K.Vertex → ℝ) →ᵃ[ℝ] E)
-    (x y : K.realization) (hx : x ∈ K.faceCarrier t.1)
-    (hy : y ∈ K.faceCarrier t.1) :
-    ∃ v w : t.1,
-      dist (a x.1) (a y.1) ≤
-        dist (a (K.facePoint t v).1) (a (K.facePoint t w).1) := by
+    (x y : K.realization) (hx : x ∈ K.faceCarrier t.val)
+    (hy : y ∈ K.faceCarrier t.val) :
+    ∃ v w : t.val,
+      dist (a x.val) (a y.val) ≤
+        dist (a (K.facePoint t v).val) (a (K.facePoint t w).val) := by
   obtain ⟨p, ⟨v, rfl⟩, q, ⟨w, rfl⟩, hpq⟩ :=
     convexHull_exists_dist_ge2
       (K.affine_mem_convexHull_facePoints t a x hx)
@@ -150,21 +150,21 @@ theorem midpointPosition_faceEdge (t : K.Face) (i : ZMod 3) :
   · by_cases hvj : v = K.faceVertex t (i + 1)
     · subst v
       simp [midpoint, AffineMap.lineMap_apply_module, hvi]
-    · have hvEdge : v ∉ (K.faceEdge t i).1 := by
+    · have hvEdge : v ∉ (K.faceEdge t i).val := by
         simp [hvi, hvj]
       simp [midpointPosition, midpoint, AffineMap.lineMap_apply_module, hvi, hvj]
 
 theorem midpointEval_facePoint
-    (s : K.midpointComplex.Face) (w : s.1) :
-    (K.midpointEval (K.midpointComplex.facePoint s w)).1 =
-      K.midpointPosition w.1 := by
+    (s : K.midpointComplex.Face) (w : s.val) :
+    (K.midpointEval (K.midpointComplex.facePoint s w)).val =
+      K.midpointPosition w.val := by
   rw [K.midpointEval_val]
-  rw [show K.midpointEvalAffine (K.midpointComplex.facePoint s w).1 =
+  rw [show K.midpointEvalAffine (K.midpointComplex.facePoint s w).val =
       ∑ u : K.MidpointVertex,
-        (K.midpointComplex.facePoint s w).1 u • K.midpointPosition u from
-    K.midpointEvalAffine_apply (K.midpointComplex.facePoint s w).1]
+        (K.midpointComplex.facePoint s w).val u • K.midpointPosition u from
+    K.midpointEvalAffine_apply (K.midpointComplex.facePoint s w).val]
   simp only [K.midpointComplex.facePoint_val]
-  let q : K.MidpointVertex := w.1
+  let q : K.MidpointVertex := w.val
   change (∑ u : K.MidpointVertex,
     (Pi.single q 1 : K.MidpointVertex → ℝ) u • K.midpointPosition u) =
       K.midpointPosition q
@@ -176,9 +176,9 @@ theorem midpointEval_facePoint
     IsEmpty.forall_iff]
 
 theorem midpointEvalAffine_facePoint
-    (s : K.midpointComplex.Face) (w : s.1) :
-    K.midpointEvalAffine (K.midpointComplex.facePoint s w).1 =
-      K.midpointPosition w.1 := by
+    (s : K.midpointComplex.Face) (w : s.val) :
+    K.midpointEvalAffine (K.midpointComplex.facePoint s w).val =
+      K.midpointPosition w.val := by
   simpa only [← K.midpointEval_val] using K.midpointEval_facePoint s w
 
 /-- A mesh bound measured after transporting each refined face into the original realization. -/
@@ -188,10 +188,10 @@ def Subdivision.MeshLE {K : IntrinsicTwoComplex} (R : K.Subdivision) (d : ℝ) :
 
 theorem Subdivision.meshLE_nonneg {K : IntrinsicTwoComplex} {R : K.Subdivision} {d : ℝ}
     (hR : R.MeshLE d) (t : R.refined.Face) : 0 ≤ d := by
-  have htpos : 0 < t.1.card := by rw [R.refined.faces_card t.1 t.2]; decide
+  have htpos : 0 < t.val.card := by rw [R.refined.faces_card t.val t.property]; decide
   obtain ⟨v, hv⟩ := Finset.card_pos.mp htpos
   let p := R.refined.facePoint t ⟨v, hv⟩
-  simpa only [dist_self] using hR t.1 t.2 p
+  simpa only [dist_self] using hR t.val t.property p
     (R.refined.facePoint_mem_faceCarrier t _) p
     (R.refined.facePoint_mem_faceCarrier t _)
 
@@ -329,22 +329,22 @@ theorem Subdivision.meshLE_trans_midpoint
   rw [show R.refined.midpointHomeomorph y = R.refined.midpointEval y from
     R.refined.midpointHomeomorph_apply y]
   obtain ⟨t, hst⟩ := R.refined.exists_parentFace_of_mem_midpointFaces hs
-  obtain ⟨a, ha⟩ := R.affineOnFace t.1 t.2
-  have hxParent : R.refined.midpointEval x ∈ R.refined.faceCarrier t.1 :=
+  obtain ⟨a, ha⟩ := R.affineOnFace t.val t.property
+  have hxParent : R.refined.midpointEval x ∈ R.refined.faceCarrier t.val :=
     R.refined.midpointEval_mem_parentFace t hst x hx
-  have hyParent : R.refined.midpointEval y ∈ R.refined.faceCarrier t.1 :=
+  have hyParent : R.refined.midpointEval y ∈ R.refined.faceCarrier t.val :=
     R.refined.midpointEval_mem_parentFace t hst y hy
   have hvertex : ∀ j k : ZMod 3,
       dist (a (Pi.single (R.refined.faceVertex t j) 1))
         (a (Pi.single (R.refined.faceVertex t k) 1)) ≤ d := by
     intro j k
-    let v : t.1 := ⟨R.refined.faceVertex t j, R.refined.faceVertex_mem t j⟩
-    let w : t.1 := ⟨R.refined.faceVertex t k, R.refined.faceVertex_mem t k⟩
-    have h := hR t.1 t.2 (R.refined.facePoint t v)
+    let v : t.val := ⟨R.refined.faceVertex t j, R.refined.faceVertex_mem t j⟩
+    let w : t.val := ⟨R.refined.faceVertex t k, R.refined.faceVertex_mem t k⟩
+    have h := hR t.val t.property (R.refined.facePoint t v)
       (R.refined.facePoint_mem_faceCarrier t v) (R.refined.facePoint t w)
       (R.refined.facePoint_mem_faceCarrier t w)
-    change dist ((R.homeo (R.refined.facePoint t v)).1)
-      ((R.homeo (R.refined.facePoint t w)).1) ≤ d at h
+    change dist ((R.homeo (R.refined.facePoint t v)).val)
+      ((R.homeo (R.refined.facePoint t w)).val) ≤ d at h
     rw [ha _ (R.refined.facePoint_mem_faceCarrier t v),
       ha _ (R.refined.facePoint_mem_faceCarrier t w)] at h
     simpa only [R.refined.facePoint_val, v, w] using h
@@ -354,46 +354,46 @@ theorem Subdivision.meshLE_trans_midpoint
   obtain ⟨v, w, hvw⟩ :=
     R.refined.midpointComplex.exists_facePoints_dist_ge S b x y hx hy
   have hxy : dist (R.homeo (R.refined.midpointEval x))
-      (R.homeo (R.refined.midpointEval y)) = dist (b x.1) (b y.1) := by
-    change dist ((R.homeo (R.refined.midpointEval x)).1)
-      ((R.homeo (R.refined.midpointEval y)).1) = _
+      (R.homeo (R.refined.midpointEval y)) = dist (b x.val) (b y.val) := by
+    change dist ((R.homeo (R.refined.midpointEval x)).val)
+      ((R.homeo (R.refined.midpointEval y)).val) = _
     rw [ha _ hxParent, ha _ hyParent]
     rfl
   rw [hxy]
   refine hvw.trans ?_
-  have hbv : b (R.refined.midpointComplex.facePoint S v).1 =
-      a (R.refined.midpointPosition v.1) := by
+  have hbv : b (R.refined.midpointComplex.facePoint S v).val =
+      a (R.refined.midpointPosition v.val) := by
     change a (R.refined.midpointEvalAffine
-      (R.refined.midpointComplex.facePoint S v).1) = _
+      (R.refined.midpointComplex.facePoint S v).val) = _
     rw [R.refined.midpointEvalAffine_facePoint S v]
-  have hbw : b (R.refined.midpointComplex.facePoint S w).1 =
-      a (R.refined.midpointPosition w.1) := by
+  have hbw : b (R.refined.midpointComplex.facePoint S w).val =
+      a (R.refined.midpointPosition w.val) := by
     change a (R.refined.midpointEvalAffine
-      (R.refined.midpointComplex.facePoint S w).1) = _
+      (R.refined.midpointComplex.facePoint S w).val) = _
     rw [R.refined.midpointEvalAffine_facePoint S w]
   rw [hbv, hbw]
   have hd : 0 ≤ d := R.meshLE_nonneg hR t
   rcases Finset.mem_union.mp hst with hcorner | hcentral
   · obtain ⟨i, -, hsi⟩ := Finset.mem_image.mp hcorner
-    have hv : v.1 ∈ R.refined.midpointCornerFace t i := by rw [hsi]; exact v.2
-    have hw : w.1 ∈ R.refined.midpointCornerFace t i := by rw [hsi]; exact w.2
+    have hv : v.val ∈ R.refined.midpointCornerFace t i := by rw [hsi]; exact v.property
+    have hw : w.val ∈ R.refined.midpointCornerFace t i := by rw [hsi]; exact w.property
     exact R.refined.dist_midpointPosition_corner_le t i a hd hvertex hv hw
   · have hscentral : s = R.refined.midpointCentralFace t :=
       Finset.mem_singleton.mp hcentral
-    have hv : v.1 ∈ R.refined.midpointCentralFace t := by rw [← hscentral]; exact v.2
-    have hw : w.1 ∈ R.refined.midpointCentralFace t := by rw [← hscentral]; exact w.2
+    have hv : v.val ∈ R.refined.midpointCentralFace t := by rw [← hscentral]; exact v.property
+    have hw : w.val ∈ R.refined.midpointCentralFace t := by rw [← hscentral]; exact w.property
     exact R.refined.dist_midpointPosition_central_le t a hd hvertex hv hw
 
 /-- The identity subdivision has mesh at most one in barycentric sup distance. -/
 theorem Subdivision.refl_meshLE (K : IntrinsicTwoComplex) :
     (Subdivision.refl K).MeshLE 1 := by
   intro t ht x hx y hy
-  change dist x.1 y.1 ≤ 1
+  change dist x.val y.val ≤ 1
   rw [dist_pi_le_iff zero_le_one]
   intro v
   rw [Real.dist_eq, abs_le]
-  have hxv := mem_Icc_of_mem_stdSimplex x.2.1 v
-  have hyv := mem_Icc_of_mem_stdSimplex y.2.1 v
+  have hxv := mem_Icc_of_mem_stdSimplex x.property.1 v
+  have hyv := mem_Icc_of_mem_stdSimplex y.property.1 v
   rcases hxv with ⟨hx0, hx1⟩
   rcases hyv with ⟨hy0, hy1⟩
   constructor <;> linarith
@@ -567,7 +567,7 @@ theorem exists_openSubcomplex (K : IntrinsicTwoComplex) {C U : Set K.realization
     exact (Finset.mem_filter.mp ht).1
   · intro z hz
     let x : R.refined.realization := R.homeo.symm z
-    rcases x.2.2 with ⟨t, ht, hxt⟩
+    rcases x.property.2 with ⟨t, ht, hxt⟩
     obtain ⟨b, hb⟩ := hR t ht
     have htU : ∀ y ∈ R.refined.faceCarrier t, R.homeo y ∈ U := by
       cases b with
@@ -581,7 +581,7 @@ theorem exists_openSubcomplex (K : IntrinsicTwoComplex) {C U : Set K.realization
     have htkeep : t ∈ keep := Finset.mem_filter.mpr ⟨ht, htU⟩
     let y : (@IntrinsicTwoComplex.restrictFaces R.refined (fun s => s ∈ keep)
         (fun s => Finset.decidableMem s keep)).realization :=
-      ⟨x.1, x.2.1, ⟨t, (@Finset.mem_filter _ (fun s => s ∈ keep)
+      ⟨x.val, x.property.1, ⟨t, (@Finset.mem_filter _ (fun s => s ∈ keep)
         (fun s => Finset.decidableMem s keep) _ _).mpr ⟨ht, htkeep⟩, hxt⟩⟩
     refine ⟨y, ?_⟩
     change R.homeo (@IntrinsicTwoComplex.restrictFacesInclusion R.refined
@@ -589,12 +589,12 @@ theorem exists_openSubcomplex (K : IntrinsicTwoComplex) {C U : Set K.realization
     rw [← R.homeo.apply_symm_apply z]
     congr 1
   · rintro z ⟨y, rfl⟩
-    rcases y.2.2 with ⟨t, ht, hyt⟩
+    rcases y.property.2 with ⟨t, ht, hyt⟩
     have htParts := (@Finset.mem_filter _ (fun s => s ∈ keep)
       (fun s => Finset.decidableMem s keep) _ _).mp ht
     have htkeep : t ∈ keep := htParts.2
     have htU := (Finset.mem_filter.mp htkeep).2
-    exact htU ⟨y.1, y.2.1, ⟨t, htParts.1, hyt⟩⟩ hyt
+    exact htU ⟨y.val, y.property.1, ⟨t, htParts.1, hyt⟩⟩ hyt
 
 /-! ## Compact stages exhausting a proper open subset -/
 

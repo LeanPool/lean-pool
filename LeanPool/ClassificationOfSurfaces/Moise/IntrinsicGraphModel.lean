@@ -69,10 +69,10 @@ private theorem replacementSegmentFace_has_endpoints
     (q : K.ReplacementSegmentFace
       (hcont := hcont) (hinj := hinj) (D := D) (C := C)) :
     ∃ a b : Plane,
-      (K.replacementArc hcont hinj D C q.1).completeTarget.cellCarrier q.2.1 =
+      (K.replacementArc hcont hinj D C q.1).completeTarget.cellCarrier q.2.val =
         segment ℝ a b :=
   (K.replacementArc hcont hinj D C q.1).completeTarget.exists_cellCarrier_eq_segment
-    q.2.2.1 q.2.2.2
+    q.2.property.1 q.2.property.2
 
 /-- First endpoint of a selected replacement segment. -/
 noncomputable def replacementSegmentLeft
@@ -91,7 +91,7 @@ theorem replacementSegment_eq_cellCarrier
     (q : K.ReplacementSegmentFace
       (hcont := hcont) (hinj := hinj) (D := D) (C := C)) :
     segment ℝ (K.replacementSegmentLeft q) (K.replacementSegmentRight q) =
-      (K.replacementArc hcont hinj D C q.1).completeTarget.cellCarrier q.2.1 := by
+      (K.replacementArc hcont hinj D C q.1).completeTarget.cellCarrier q.2.val := by
   exact (Classical.choose_spec
     (Classical.choose_spec (private_decl% (K.replacementSegmentFace_has_endpoints q)))).symm
 
@@ -203,7 +203,7 @@ theorem replacementGraphCarrier_eq_image :
         (K.replacementArc hcont hinj D C q.1).completeCarrier := by
       rw [← (K.replacementArc hcont hinj D C q.1).completeTarget_support]
       exact (K.replacementArc hcont hinj D C q.1).completeTarget
-        |>.cellCarrier_subset_support q.2.2.1 hxq
+        |>.cellCarrier_subset_support q.2.property.1 hxq
     rw [← K.graphReplacementMap_image_faceCarrier] at hxEdge
     obtain ⟨y, hye, rfl⟩ := hxEdge
     exact ⟨y, ⟨q.1, hye⟩, rfl⟩
@@ -299,14 +299,14 @@ theorem replacementGraphComplex_support_eq_range :
     (K.replacementGraphComplex
       (hcont := hcont) (hinj := hinj) (D := D) (C := C)).support =
       Set.range (fun x : K.oneSkeleton ↦
-        K.graphReplacementMap hcont hinj D C x.1) := by
+        K.graphReplacementMap hcont hinj D C x.val) := by
   rw [K.replacementGraphComplex_support_eq_image]
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
     exact ⟨⟨y, hy⟩, rfl⟩
   · rintro ⟨y, rfl⟩
-    exact ⟨y.1, y.2, rfl⟩
+    exact ⟨y.val, y.property, rfl⟩
 
 /-- The intrinsic one-skeleton is homeomorphic to the support of its conforming polygonal plane
 graph model. -/
@@ -322,7 +322,7 @@ noncomputable def replacementGraphHomeomorph :
       (hcont := hcont) (hinj := hinj) (D := D) (C := C) x :
         (K.replacementGraphComplex
           (hcont := hcont) (hinj := hinj) (D := D) (C := C)).support) : Plane) =
-      K.graphReplacementMap hcont hinj D C x.1 := rfl
+      K.graphReplacementMap hcont hinj D C x.val := rfl
 
 end IntrinsicTwoComplex
 

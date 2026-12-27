@@ -3168,7 +3168,7 @@ private theorem exists_patchSubmesh_covering_compact
   let patchModel : Set c.kind.modelRegion :=
     {p | (p : Plane) ∈ c.kind.patchComplex.support}
   have hVmodelOpen : IsOpen Vmodel :=
-    hV.preimage continuous_subtype_val
+    hV.preimage continuous_subtypeVal
   have htargetOpen : IsOpen (Vmodel ∩ interior patchModel) :=
     hVmodelOpen.inter isOpen_interior
   let : LocallyCompactSpace c.kind.modelRegion :=
@@ -3177,7 +3177,7 @@ private theorem exists_patchSubmesh_covering_compact
     exists_compact_between hDcompact htargetOpen hDtarget
   let Ecoord : Set Plane := Subtype.val '' E
   have hEcoordCompact : IsCompact Ecoord :=
-    hEcompact.image continuous_subtype_val
+    hEcompact.image continuous_subtypeVal
   have hEcoordPatch : Ecoord ⊆ c.kind.patchComplex.support := by
     rintro p ⟨q, hqE, rfl⟩
     have hqPatch : q ∈ patchModel :=
@@ -3220,15 +3220,15 @@ private theorem exists_crossingWeldPatchContext
   let dModel := W.remainderModel
   let dCoord := W.remainderCoordinate
   have hdCoord_cont : Continuous dCoord := by
-    exact continuous_subtype_val.comp
+    exact continuous_subtypeVal.comp
       (c.chart.continuous.comp
-        (Continuous.subtype_mk continuous_subtype_val _))
+        (Continuous.subtype_mk continuous_subtypeVal _))
   let Dcoord : Set Plane := Set.range dCoord
   have hDcoordCompact : IsCompact Dcoord :=
     isCompact_range hdCoord_cont
   have hdModel_cont : Continuous dModel :=
     c.chart.continuous.comp
-      (Continuous.subtype_mk continuous_subtype_val _)
+      (Continuous.subtype_mk continuous_subtypeVal _)
   let Dmodel : Set c.kind.modelRegion := Set.range dModel
   have hDmodelCompact : IsCompact Dmodel :=
     isCompact_range hdModel_cont

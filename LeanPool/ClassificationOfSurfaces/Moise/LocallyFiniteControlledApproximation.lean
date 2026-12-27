@@ -90,25 +90,25 @@ theorem locallyFinite_closedRegions_of_uniformFrontierControl
     (hcontrol : FaceBoundariesControlled G phi)
     (hfrontier : G.UniformFrontierControl phi) :
     LocallyFinite fun f : K.Face ↦
-      {q : G.region | q.1 ∈
+      {q : G.region | q.val ∈
         (K.facePolygonalCircle (G := G) f).closedRegion} := by
   intro x
   by_cases hcomp : G.regionᶜ.Nonempty
-  · let d := Metric.infDist x.1 G.regionᶜ
+  · let d := Metric.infDist x.val G.regionᶜ
     have hd : 0 < d := by
       apply (G.regionOpen.isClosed_compl.notMem_iff_infDist_pos hcomp).mp
-      show x.1 ∉ G.regionᶜ
-      simpa only [Set.mem_compl_iff, not_not] using x.2
-    let U : Set G.region := {q | q.1 ∈ Metric.ball x.1 (d / 8)}
-    refine ⟨U, continuous_subtype_val.continuousAt
-      (Metric.ball_mem_nhds x.1 (div_pos hd (by norm_num))), ?_⟩
-    let C : Set Plane := Metric.closedBall x.1 (d / 2)
+      show x.val ∉ G.regionᶜ
+      simpa only [Set.mem_compl_iff, not_not] using x.property
+    let U : Set G.region := {q | q.val ∈ Metric.ball x.val (d / 8)}
+    refine ⟨U, continuous_subtypeVal.continuousAt
+      (Metric.ball_mem_nhds x.val (div_pos hd (by norm_num))), ?_⟩
+    let C : Set Plane := Metric.closedBall x.val (d / 2)
     have hCV : C ⊆ G.region := by
       intro q hq
       by_contra hqRegion
-      have hinf := Metric.infDist_le_dist_of_mem (x := x.1)
+      have hinf := Metric.infDist_le_dist_of_mem (x := x.val)
         (show q ∈ G.regionᶜ from hqRegion)
-      have hdist : dist x.1 q ≤ d / 2 := by
+      have hdist : dist x.val q ≤ d / 2 := by
         simpa only [C, Metric.mem_closedBall, dist_comm] using hq
       dsimp only [d] at hd hinf hdist
       linarith
@@ -127,22 +127,22 @@ theorem locallyFinite_closedRegions_of_uniformFrontierControl
     have hp : p ∈ faceInSupport (K := K) f := Set.mem_range_self y
     have hzBall := facePolygonalCircle_closedRegion_subset_closedBall
       hcontrol f p hp hzClosed
-    have hcenterZ : dist (G.map p) z.1 ≤ phi p := by
+    have hcenterZ : dist (G.map p) z.val ≤ phi p := by
       simpa only [Metric.mem_closedBall, dist_comm] using hzBall
-    have hzX : dist z.1 x.1 < d / 8 := Metric.mem_ball.mp hzU
+    have hzX : dist z.val x.val < d / 8 := Metric.mem_ball.mp hzU
     have hinf : Metric.infDist (G.map p) G.regionᶜ ≤
-        d + dist (G.map p) x.1 :=
+        d + dist (G.map p) x.val :=
       Metric.infDist_le_infDist_add_dist
-    have hmain : dist (G.map p) x.1 <
-        (d + dist (G.map p) x.1) / 4 + d / 8 := calc
-      dist (G.map p) x.1 ≤ dist (G.map p) z.1 + dist z.1 x.1 :=
+    have hmain : dist (G.map p) x.val <
+        (d + dist (G.map p) x.val) / 4 + d / 8 := calc
+      dist (G.map p) x.val ≤ dist (G.map p) z.val + dist z.val x.val :=
         dist_triangle _ _ _
       _ < phi p + d / 8 := add_lt_add_of_le_of_lt hcenterZ hzX
-      _ ≤ (d + dist (G.map p) x.1) / 4 + d / 8 := by
+      _ ≤ (d + dist (G.map p) x.val) / 4 + d / 8 := by
         gcongr
         exact (hfrontier.2 hcomp p).trans
           (div_le_div_of_nonneg_right hinf (by norm_num))
-    have hpCenter : dist (G.map p) x.1 ≤ d / 2 := by linarith
+    have hpCenter : dist (G.map p) x.val ≤ d / 2 := by linarith
     refine ⟨c, ?_, ?_⟩
     · exact ⟨p, hp, rfl⟩
     · exact hpCenter
@@ -151,10 +151,10 @@ theorem locallyFinite_closedRegions_of_uniformFrontierControl
       intro q
       by_contra hq
       exact hcomp ⟨q, hq⟩
-    let U : Set G.region := {q | q.1 ∈ Metric.ball x.1 1}
-    refine ⟨U, continuous_subtype_val.continuousAt
-      (Metric.ball_mem_nhds x.1 (by norm_num)), ?_⟩
-    let C : Set Plane := Metric.closedBall x.1 2
+    let U : Set G.region := {q | q.val ∈ Metric.ball x.val 1}
+    refine ⟨U, continuous_subtypeVal.continuousAt
+      (Metric.ball_mem_nhds x.val (by norm_num)), ?_⟩
+    let C : Set Plane := Metric.closedBall x.val 2
     have hCV : C ⊆ G.region := by rw [hregion]; exact Set.subset_univ _
     have hCcompact : IsCompact ((↑) ⁻¹' C : Set G.region) :=
       PlaneGraphRealization.isCompact_preimage_subtypeVal_of_subset
@@ -171,13 +171,13 @@ theorem locallyFinite_closedRegions_of_uniformFrontierControl
     have hp : p ∈ faceInSupport (K := K) f := Set.mem_range_self y
     have hzBall := facePolygonalCircle_closedRegion_subset_closedBall
       hcontrol f p hp hzClosed
-    have hcenterZ : dist (G.map p) z.1 ≤ phi p := by
+    have hcenterZ : dist (G.map p) z.val ≤ phi p := by
       simpa only [Metric.mem_closedBall, dist_comm] using hzBall
-    have hzX : dist z.1 x.1 < 1 := Metric.mem_ball.mp hzU
-    have hpCenter : dist (G.map p) x.1 ≤ 2 := by
+    have hzX : dist z.val x.val < 1 := Metric.mem_ball.mp hzU
+    have hpCenter : dist (G.map p) x.val ≤ 2 := by
       apply le_of_lt
       calc
-        dist (G.map p) x.1 ≤ dist (G.map p) z.1 + dist z.1 x.1 :=
+        dist (G.map p) x.val ≤ dist (G.map p) z.val + dist z.val x.val :=
           dist_triangle _ _ _
         _ < phi p + 1 := add_lt_add_of_le_of_lt hcenterZ hzX
         _ ≤ 2 := by linarith [hfrontier.1 p]
@@ -232,13 +232,13 @@ constructed global graph replacement. -/
 theorem polygonalReplacementMap_eq_graphReplacementMap
     (G : K.PlaneGraphRealization) (H : K.CellwiseCompatibility G)
     (p : oneSkeletonInSupport (K := K)) :
-    (K.polygonalReplacementMap H p.1).1.1 = G.graphReplacementMap p := by
+    (K.polygonalReplacementMap H p.val).val.val = G.graphReplacementMap p := by
   let e : K.Edge := containingEdge (K := K) p
   let f : K.Face := K.edgeFace e
-  have hpe : p.1 ∈ edgeInSupport (K := K) e :=
+  have hpe : p.val ∈ edgeInSupport (K := K) e :=
     mem_edgeInSupport_containingEdge (K := K) p
-  have hef : e.1 ⊆ K.faceVertices f := K.edge_subset_faceVertices e
-  have hpf : p.1 ∈ faceInSupport (K := K) f :=
+  have hef : e.val ⊆ K.faceVertices f := K.edge_subset_faceVertices e
+  have hpf : p.val ∈ faceInSupport (K := K) f :=
     edgeInSupport_subset_faceInSupport (K := K) f e hef hpe
   obtain ⟨x, hx⟩ := hpf
   have hpPolygon :
@@ -263,27 +263,27 @@ theorem polygonalReplacementMap_eq_graphReplacementMap
     apply K.faceMap_injective f
     have hzSupport :
         faceToSupport (K := K) f zFace =
-          (K.faceBoundaryLift f zBoundary).1 := rfl
+          (K.faceBoundaryLift f zBoundary).val := rfl
     exact congrArg Subtype.val
       (hx.trans ((congrArg Subtype.val hpLift).trans hzSupport.symm))
   have hglobal :=
     K.polygonalReplacementMap_faceToSupport H f x
   rw [hx] at hglobal
-  have hplane := congrArg (fun q => q.1.1) hglobal
+  have hplane := congrArg (fun q => q.val.val) hglobal
   have hplane' :
-      (K.polygonalReplacementMap H p.1).1.1 =
+      (K.polygonalReplacementMap H p.val).val.val =
         (K.facePLFilling (G := G) f).faceMap x := by
     exact hplane
   rw [hplane', hsource]
   change
     (K.facePLFilling (G := G) f).map
-        (K.facePlaneHomeomorph f zFace).1 =
+        (K.facePlaneHomeomorph f zFace).val =
       G.graphReplacementMap p
-  have hzFace : (K.facePlaneHomeomorph f zFace).1 = z := by
+  have hzFace : (K.facePlaneHomeomorph f zFace).val = z := by
     change
       (K.facePlaneHomeomorph f
         ((K.facePlaneHomeomorph f).symm
-          ⟨z, standardFaceBoundary_mem_region zBoundary⟩)).1 = z
+          ⟨z, standardFaceBoundary_mem_region zBoundary⟩)).val = z
     rw [(K.facePlaneHomeomorph f).apply_symm_apply]
   rw [hzFace]
   rw [(K.facePLFilling (G := G) f).eqOn_boundary hzFrontier]
@@ -304,7 +304,7 @@ def PlaneGraphRealization.FacewiseCoordZeroExposed
     b ⊆ K.faceVertices f ∧ b.card ≤ 2 ∧
       ∀ x : K.ClosedFace f,
         G.map (faceToSupport (K := K) f x) 0 = 0 ↔
-          ∀ v : {v // v ∈ K.faceVertices f}, v.1 ∉ b → x v = 0
+          ∀ v : {v // v ∈ K.faceVertices f}, v.val ∉ b → x v = 0
 
 omit [T2Space S] in
 /-- A facewise exposed zero locus is necessarily carried by the source one-skeleton. -/
@@ -321,7 +321,7 @@ theorem sourceCoordZeroCarriedByOneSkeleton_of_facewiseCoordZeroExposed
     apply Subtype.ext
     exact K.faceMap_supportFacePoint p
   have hxSupported : ∀ v : {v // v ∈ K.faceVertices f},
-      v.1 ∉ b → x v = 0 := by
+      v.val ∉ b → x v = 0 := by
     apply (hb x).mp
     rw [hfacePoint]
     exact hpZero
@@ -332,10 +332,10 @@ theorem sourceCoordZeroCarriedByOneSkeleton_of_facewiseCoordZeroExposed
     Finset.exists_subsuperset_card_eq hbf hbcard htwo
   let E : K.Edge := ⟨e, hecard, f, hef⟩
   have hxE : ∀ v : {v // v ∈ K.faceVertices f},
-      v.1 ∉ E.1 → x v = 0 := by
+      v.val ∉ E.val → x v = 0 := by
     intro v hv
     exact hxSupported v fun hvb ↦ hv (hbe hvb)
-  have hpEdge : p.1 ∈ K.edgeCarrier E := by
+  have hpEdge : p.val ∈ K.edgeCarrier E := by
     rw [← congrArg Subtype.val hfacePoint]
     exact K.faceMap_mem_edgeCarrier_of_supportedOnEdge f E hef x hxE
   apply Set.mem_iUnion.mpr
@@ -347,7 +347,7 @@ theorem sourceCoordZeroCarriedByOneSkeleton_of_facewiseCoordZeroExposed
 def PlaneGraphRealization.GraphReplacementPreservesCoordZero
     (G : K.PlaneGraphRealization) : Prop :=
   ∀ p : oneSkeletonInSupport (K := K),
-    G.graphReplacementMap p 0 = 0 ↔ G.map p.1 0 = 0
+    G.graphReplacementMap p 0 = 0 ↔ G.map p.val 0 = 0
 
 /-- The exact edgewise alternatives needed at a supporting boundary line.  On each old edge,
 the zero-normal locus is either the whole image, one incident vertex, or empty.  In particular,
@@ -358,7 +358,7 @@ def PlaneGraphRealization.EdgeCoordZeroTrichotomy
     (G : K.PlaneGraphRealization) : Prop :=
   ∀ e : K.Edge,
     (∀ x ∈ G.edgeImage e, x 0 = 0) ∨
-      (∃ v : K.Vertex, v ∈ e.1 ∧
+      (∃ v : K.Vertex, v ∈ e.val ∧
         G.edgeImage e ∩ {x | x 0 = 0} = {G.vertexImage v}) ∨
       G.edgeImage e ∩ {x | x 0 = 0} = ∅
 
@@ -366,36 +366,36 @@ omit [T2Space S] in
 /-- Including an edge simplex in an incident face does not change its endpoint
 coordinates. -/
 private theorem edgeSimplexInFace_apply
-    (f : K.Face) (e : K.Edge) (hef : e.1 ⊆ K.faceVertices f)
-    (z : stdSimplex ℝ {v // v ∈ e.1}) (w : {v // v ∈ e.1}) :
-    K.edgeSimplexInFace f e hef z ⟨w.1, hef w.2⟩ = z w := by
-  have hcoords := congrFun (extendFaceCoordinates_map_subset hef z) w.1
+    (f : K.Face) (e : K.Edge) (hef : e.val ⊆ K.faceVertices f)
+    (z : stdSimplex ℝ {v // v ∈ e.val}) (w : {v // v ∈ e.val}) :
+    K.edgeSimplexInFace f e hef z ⟨w.val, hef w.property⟩ = z w := by
+  have hcoords := congrFun (extendFaceCoordinates_map_subset hef z) w.val
   rw [extendFaceCoordinates_of_mem (K.faceVertices f)
-      (stdSimplex.map (fun v : {v // v ∈ e.1} ↦
-        ⟨v.1, hef v.2⟩) z) (hef w.2),
-    extendFaceCoordinates_of_mem e.1 z w.2] at hcoords
+      (stdSimplex.map (fun v : {v // v ∈ e.val} ↦
+        ⟨v.val, hef v.property⟩) z) (hef w.property),
+    extendFaceCoordinates_of_mem e.val z w.property] at hcoords
   exact hcoords
 
 omit [T2Space S] in
 /-- Support on a selected set of face vertices can be checked before including an edge
 simplex into its incident face. -/
 private theorem edgeSimplexInFace_supportedOn_iff
-    (f : K.Face) (e : K.Edge) (hef : e.1 ⊆ K.faceVertices f)
-    (b : Finset K.Vertex) (z : stdSimplex ℝ {v // v ∈ e.1}) :
-    (∀ v : {v // v ∈ K.faceVertices f}, v.1 ∉ b →
+    (f : K.Face) (e : K.Edge) (hef : e.val ⊆ K.faceVertices f)
+    (b : Finset K.Vertex) (z : stdSimplex ℝ {v // v ∈ e.val}) :
+    (∀ v : {v // v ∈ K.faceVertices f}, v.val ∉ b →
         K.edgeSimplexInFace f e hef z v = 0) ↔
-      ∀ w : {w // w ∈ e.1}, w.1 ∉ b → z w = 0 := by
+      ∀ w : {w // w ∈ e.val}, w.val ∉ b → z w = 0 := by
   constructor
   · intro h w hwb
-    have hw := h ⟨w.1, hef w.2⟩ hwb
+    have hw := h ⟨w.val, hef w.property⟩ hwb
     simpa only [edgeSimplexInFace_apply] using hw
   · intro h v hvb
-    by_cases hve : v.1 ∈ e.1
-    · let w : {w // w ∈ e.1} := ⟨v.1, hve⟩
+    by_cases hve : v.val ∈ e.val
+    · let w : {w // w ∈ e.val} := ⟨v.val, hve⟩
       have hw := h w hvb
       have happly := edgeSimplexInFace_apply (K := K) f e hef z w
       change K.edgeSimplexInFace f e hef z v = 0
-      rw [show v = ⟨w.1, hef w.2⟩ by apply Subtype.ext; rfl,
+      rw [show v = ⟨w.val, hef w.property⟩ by apply Subtype.ext; rfl,
         happly]
       exact hw
     · exact K.edgeSimplexInFace_supported f e hef z v hve
@@ -408,23 +408,23 @@ theorem edgeCoordZeroTrichotomy_of_facewiseCoordZeroExposed
   classical
   intro e
   let f : K.Face := K.edgeFace e
-  have hef : e.1 ⊆ K.faceVertices f := K.edge_subset_faceVertices e
+  have hef : e.val ⊆ K.faceVertices f := K.edge_subset_faceVertices e
   obtain ⟨b, -, -, hb⟩ := hface f
   let a : K.Vertex := K.edgeFirst e
   let d : K.Vertex := K.edgeSecond e
-  have hae : a ∈ e.1 := K.edgeFirst_mem e
-  have hde : d ∈ e.1 := K.edgeSecond_mem e
+  have hae : a ∈ e.val := K.edgeFirst_mem e
+  have hde : d ∈ e.val := K.edgeSecond_mem e
   have had : a ≠ d := K.edgeFirst_ne_edgeSecond e
-  have hendpoints (w : {v // v ∈ e.1}) : w.1 = a ∨ w.1 = d := by
-    have hw : w.1 ∈
+  have hendpoints (w : {v // v ∈ e.val}) : w.val = a ∨ w.val = d := by
+    have hw : w.val ∈
         ({K.edgeFirst e, K.edgeSecond e} : Finset K.Vertex) := by
       rw [← K.edge_eq_pair e]
-      exact w.2
+      exact w.property
     simpa only [a, d, Finset.mem_insert, Finset.mem_singleton] using hw
-  have hzero (p : K.support) (z : stdSimplex ℝ {v // v ∈ e.1})
-      (hz : K.edgeMap e z = p.1) :
+  have hzero (p : K.support) (z : stdSimplex ℝ {v // v ∈ e.val})
+      (hz : K.edgeMap e z = p.val) :
       G.map p 0 = 0 ↔
-        ∀ w : {w // w ∈ e.1}, w.1 ∉ b →
+        ∀ w : {w // w ∈ e.val}, w.val ∉ b →
           z w = 0 := by
     let x : K.ClosedFace f := K.edgeSimplexInFace f e hef z
     have hpx : faceToSupport (K := K) f x = p := by
@@ -433,9 +433,9 @@ theorem edgeCoordZeroTrichotomy_of_facewiseCoordZeroExposed
     calc
       G.map p 0 = 0 ↔
           G.map (faceToSupport (K := K) f x) 0 = 0 := by rw [hpx]
-      _ ↔ ∀ v : {v // v ∈ K.faceVertices f}, v.1 ∉ b → x v = 0 :=
+      _ ↔ ∀ v : {v // v ∈ K.faceVertices f}, v.val ∉ b → x v = 0 :=
         hb x
-      _ ↔ ∀ w : {w // w ∈ e.1}, w.1 ∉ b → z w = 0 :=
+      _ ↔ ∀ w : {w // w ∈ e.val}, w.val ∉ b → z w = 0 :=
         edgeSimplexInFace_supportedOn_iff (K := K) f e hef b z
   by_cases hab : a ∈ b
   · by_cases hdb : d ∈ b
@@ -453,19 +453,19 @@ theorem edgeCoordZeroTrichotomy_of_facewiseCoordZeroExposed
       ext y
       constructor
       · rintro ⟨⟨p, hp, rfl⟩, hpZero⟩
-        let z : stdSimplex ℝ {v // v ∈ e.1} := Classical.choose hp
-        have hz : K.edgeMap e z = p.1 := Classical.choose_spec hp
+        let z : stdSimplex ℝ {v // v ∈ e.val} := Classical.choose hp
+        have hz : K.edgeMap e z = p.val := Classical.choose_spec hp
         have hzSupport :
-            ∀ w : {w // w ∈ e.1}, w.1 ∉ b → z w = 0 :=
+            ∀ w : {w // w ∈ e.val}, w.val ∉ b → z w = 0 :=
           (hzero p z hz).mp hpZero
-        let wa : {v // v ∈ e.1} := ⟨a, hae⟩
-        let wd : {v // v ∈ e.1} := ⟨d, hde⟩
+        let wa : {v // v ∈ e.val} := ⟨a, hae⟩
+        let wd : {v // v ∈ e.val} := ⟨d, hde⟩
         have hzd : z wd = 0 := hzSupport wd hdb
         have hza : z wa = 1 := by
           calc
             z wa = z wa + z wd := by rw [hzd, add_zero]
             _ = ∑ w, z w := by
-              rw [show (Finset.univ : Finset {v // v ∈ e.1}) = {wa, wd} by
+              rw [show (Finset.univ : Finset {v // v ∈ e.val}) = {wa, wd} by
                 ext w
                 simp only [Finset.mem_univ, Finset.mem_insert,
                   Finset.mem_singleton, true_iff]
@@ -474,7 +474,7 @@ theorem edgeCoordZeroTrichotomy_of_facewiseCoordZeroExposed
                 · exact Or.inr (Subtype.ext hw)]
               simp [show wa ≠ wd by
                 intro h; exact had (congrArg Subtype.val h)]
-            _ = 1 := z.2.2
+            _ = 1 := z.property.2
         have hzVertex : z = stdSimplex.vertex wa := by
           apply stdSimplex.ext
           funext w
@@ -499,10 +499,10 @@ theorem edgeCoordZeroTrichotomy_of_facewiseCoordZeroExposed
         refine ⟨hvImage, ?_⟩
         let p : K.support :=
           ⟨K.vertexPoint a, K.vertexPoint_mem_support a⟩
-        let wa : {v // v ∈ e.1} := ⟨a, hae⟩
+        let wa : {v // v ∈ e.val} := ⟨a, hae⟩
         change G.map p 0 = 0
         have hzedge :
-            K.edgeMap e (stdSimplex.vertex wa) = p.1 := by
+            K.edgeMap e (stdSimplex.vertex wa) = p.val := by
           exact K.edgeMap_vertex_eq_vertexPoint e wa
         apply (hzero p (stdSimplex.vertex wa) hzedge).mpr
         intro w hwb
@@ -519,19 +519,19 @@ theorem edgeCoordZeroTrichotomy_of_facewiseCoordZeroExposed
       ext y
       constructor
       · rintro ⟨⟨p, hp, rfl⟩, hpZero⟩
-        let z : stdSimplex ℝ {v // v ∈ e.1} := Classical.choose hp
-        have hz : K.edgeMap e z = p.1 := Classical.choose_spec hp
+        let z : stdSimplex ℝ {v // v ∈ e.val} := Classical.choose hp
+        have hz : K.edgeMap e z = p.val := Classical.choose_spec hp
         have hzSupport :
-            ∀ w : {w // w ∈ e.1}, w.1 ∉ b → z w = 0 :=
+            ∀ w : {w // w ∈ e.val}, w.val ∉ b → z w = 0 :=
           (hzero p z hz).mp hpZero
-        let wa : {v // v ∈ e.1} := ⟨a, hae⟩
-        let wd : {v // v ∈ e.1} := ⟨d, hde⟩
+        let wa : {v // v ∈ e.val} := ⟨a, hae⟩
+        let wd : {v // v ∈ e.val} := ⟨d, hde⟩
         have hza : z wa = 0 := hzSupport wa hab
         have hzd : z wd = 1 := by
           calc
             z wd = z wa + z wd := by rw [hza, zero_add]
             _ = ∑ w, z w := by
-              rw [show (Finset.univ : Finset {v // v ∈ e.1}) = {wa, wd} by
+              rw [show (Finset.univ : Finset {v // v ∈ e.val}) = {wa, wd} by
                 ext w
                 simp only [Finset.mem_univ, Finset.mem_insert,
                   Finset.mem_singleton, true_iff]
@@ -540,7 +540,7 @@ theorem edgeCoordZeroTrichotomy_of_facewiseCoordZeroExposed
                 · exact Or.inr (Subtype.ext hw)]
               simp [show wa ≠ wd by
                 intro h; exact had (congrArg Subtype.val h)]
-            _ = 1 := z.2.2
+            _ = 1 := z.property.2
         have hzVertex : z = stdSimplex.vertex wd := by
           apply stdSimplex.ext
           funext w
@@ -565,10 +565,10 @@ theorem edgeCoordZeroTrichotomy_of_facewiseCoordZeroExposed
         refine ⟨hvImage, ?_⟩
         let p : K.support :=
           ⟨K.vertexPoint d, K.vertexPoint_mem_support d⟩
-        let wd : {v // v ∈ e.1} := ⟨d, hde⟩
+        let wd : {v // v ∈ e.val} := ⟨d, hde⟩
         change G.map p 0 = 0
         have hzedge :
-            K.edgeMap e (stdSimplex.vertex wd) = p.1 := by
+            K.edgeMap e (stdSimplex.vertex wd) = p.val := by
           exact K.edgeMap_vertex_eq_vertexPoint e wd
         apply (hzero p (stdSimplex.vertex wd) hzedge).mpr
         intro w hwb
@@ -582,10 +582,10 @@ theorem edgeCoordZeroTrichotomy_of_facewiseCoordZeroExposed
       right
       apply Set.eq_empty_iff_forall_notMem.mpr
       rintro y ⟨⟨p, hp, rfl⟩, hpZero⟩
-      let z : stdSimplex ℝ {v // v ∈ e.1} := Classical.choose hp
-      have hz : K.edgeMap e z = p.1 := Classical.choose_spec hp
+      let z : stdSimplex ℝ {v // v ∈ e.val} := Classical.choose hp
+      have hz : K.edgeMap e z = p.val := Classical.choose_spec hp
       have hzSupport :
-          ∀ w : {w // w ∈ e.1}, w.1 ∉ b → z w = 0 :=
+          ∀ w : {w // w ∈ e.val}, w.val ∉ b → z w = 0 :=
         (hzero p z hz).mp hpZero
       have hzeroAll : ∀ w, z w = 0 := by
         intro w
@@ -593,7 +593,7 @@ theorem edgeCoordZeroTrichotomy_of_facewiseCoordZeroExposed
         · exact hzSupport w (hw ▸ hab)
         · exact hzSupport w (hw ▸ hdb)
       have : (∑ w, z w) = 0 := by simp [hzeroAll]
-      have hone : (∑ w, z w) = 1 := z.2.2
+      have hone : (∑ w, z w) = 1 := z.property.2
       exact one_ne_zero (hone.symm.trans this)
 
 omit [T2Space S] in
@@ -607,14 +607,14 @@ theorem graphReplacementPreservesCoordZero_of_edgeCoordZeroTrichotomy
     G.GraphReplacementPreservesCoordZero := by
   intro p
   let e : K.Edge := containingEdge (K := K) p
-  have hpe : p.1 ∈ edgeInSupport (K := K) e :=
+  have hpe : p.val ∈ edgeInSupport (K := K) e :=
     mem_edgeInSupport_containingEdge (K := K) p
-  have hpCarrier : p.1.1 ∈ K.edgeCarrier e := by
-    change p.1 ∈ Subtype.val ⁻¹' K.edgeCarrier e
+  have hpCarrier : p.val.val ∈ K.edgeCarrier e := by
+    change p.val ∈ Subtype.val ⁻¹' K.edgeCarrier e
     rw [← edgeInSupport_eq_preimage (K := K) e]
     exact hpe
-  have hpImage : G.map p.1 ∈ G.edgeImage e :=
-    ⟨p.1, hpCarrier, rfl⟩
+  have hpImage : G.map p.val ∈ G.edgeImage e :=
+    ⟨p.val, hpCarrier, rfl⟩
   have hedgeHalf : G.edgeImage e ⊆ HalfPlaneSet := by
     rintro x ⟨q, -, rfl⟩
     exact hhalf (Set.mem_range_self q)
@@ -622,19 +622,19 @@ theorem graphReplacementPreservesCoordZero_of_edgeCoordZeroTrichotomy
   rcases hedges e with hfull | hsingle | hempty
   · constructor
     · intro _
-      exact hfull (G.map p.1) hpImage
+      exact hfull (G.map p.val) hpImage
     · intro _
       have hyCarrier :
-          G.replacementEdgeMap e ⟨p.1, hpe⟩ ∈
+          G.replacementEdgeMap e ⟨p.val, hpe⟩ ∈
             (G.replacementArc e).completeCarrier := by
         rw [← G.range_replacementEdgeMap e]
         exact Set.mem_range_self _
       have hyHull :
-          G.replacementEdgeMap e ⟨p.1, hpe⟩ ∈
+          G.replacementEdgeMap e ⟨p.val, hpe⟩ ∈
             convexHull ℝ (G.edgeImage e) :=
         (G.replacementArc e).completeCarrier_subset_edgeConvexHull hyCarrier
       have hyZero :
-          G.replacementEdgeMap e ⟨p.1, hpe⟩ ∈
+          G.replacementEdgeMap e ⟨p.val, hpe⟩ ∈
             {x | cartesianX x = 0} := by
         apply convexHull_min (𝕜 := ℝ)
         · intro x hx
@@ -659,38 +659,38 @@ theorem graphReplacementPreservesCoordZero_of_edgeCoordZeroTrichotomy
     constructor
     · intro hyZero
       have hyCarrier :
-          G.replacementEdgeMap e ⟨p.1, hpe⟩ ∈
+          G.replacementEdgeMap e ⟨p.val, hpe⟩ ∈
             (G.replacementArc e).completeCarrier := by
         rw [← G.range_replacementEdgeMap e]
         exact Set.mem_range_self _
       have hyHull :
-          G.replacementEdgeMap e ⟨p.1, hpe⟩ ∈
+          G.replacementEdgeMap e ⟨p.val, hpe⟩ ∈
             convexHull ℝ (G.edgeImage e ∩ {x | x 0 = 0}) :=
         (G.replacementArc e).mem_convexHull_edgeImage_coordZero G
           hedgeHalf hyCarrier hyZero
       have hyVertex :
-          G.replacementEdgeMap e ⟨p.1, hpe⟩ = G.vertexImage v := by
+          G.replacementEdgeMap e ⟨p.val, hpe⟩ = G.vertexImage v := by
         rw [hzeroSet, convexHull_singleton] at hyHull
         exact hyHull
-      have hpv : (⟨p.1, hpe⟩ : edgeInSupport (K := K) e) = pv := by
+      have hpv : (⟨p.val, hpe⟩ : edgeInSupport (K := K) e) = pv := by
         apply G.replacementEdgeMap_injective e
         rw [hyVertex, G.replacementEdgeMap_vertex e v hve]
       have hpSupport :
-          p.1 = (⟨K.vertexPoint v, K.vertexPoint_mem_support v⟩ : K.support) :=
-        congrArg (fun q : edgeInSupport (K := K) e ↦ q.1) hpv
+          p.val = (⟨K.vertexPoint v, K.vertexPoint_mem_support v⟩ : K.support) :=
+        congrArg (fun q : edgeInSupport (K := K) e ↦ q.val) hpv
       rw [hpSupport]
       exact hvZero
     · intro hpZero
       have hpZeroMem :
-          G.map p.1 ∈ G.edgeImage e ∩ {x | x 0 = 0} :=
+          G.map p.val ∈ G.edgeImage e ∩ {x | x 0 = 0} :=
         ⟨hpImage, hpZero⟩
-      have hpImageEq : G.map p.1 = G.vertexImage v := by
+      have hpImageEq : G.map p.val = G.vertexImage v := by
         rw [hzeroSet] at hpZeroMem
         exact hpZeroMem
       have hpSupport :
-          p.1 = (⟨K.vertexPoint v, K.vertexPoint_mem_support v⟩ : K.support) :=
+          p.val = (⟨K.vertexPoint v, K.vertexPoint_mem_support v⟩ : K.support) :=
         G.isEmbedding.injective hpImageEq
-      have hpv : (⟨p.1, hpe⟩ : edgeInSupport (K := K) e) = pv := by
+      have hpv : (⟨p.val, hpe⟩ : edgeInSupport (K := K) e) = pv := by
         apply Subtype.ext
         exact hpSupport
       rw [hpv, G.replacementEdgeMap_vertex e v hve]
@@ -698,12 +698,12 @@ theorem graphReplacementPreservesCoordZero_of_edgeCoordZeroTrichotomy
   · constructor
     · intro hyZero
       have hyCarrier :
-          G.replacementEdgeMap e ⟨p.1, hpe⟩ ∈
+          G.replacementEdgeMap e ⟨p.val, hpe⟩ ∈
             (G.replacementArc e).completeCarrier := by
         rw [← G.range_replacementEdgeMap e]
         exact Set.mem_range_self _
       have hyHull :
-          G.replacementEdgeMap e ⟨p.1, hpe⟩ ∈
+          G.replacementEdgeMap e ⟨p.val, hpe⟩ ∈
             convexHull ℝ (G.edgeImage e ∩ {x | x 0 = 0}) :=
         (G.replacementArc e).mem_convexHull_edgeImage_coordZero G
           hedgeHalf hyCarrier hyZero
@@ -711,7 +711,7 @@ theorem graphReplacementPreservesCoordZero_of_edgeCoordZeroTrichotomy
       exact hyHull.elim
     · intro hpZero
       have hpZeroMem :
-          G.map p.1 ∈ G.edgeImage e ∩ {x | x 0 = 0} :=
+          G.map p.val ∈ G.edgeImage e ∩ {x | x 0 = 0} :=
         ⟨hpImage, hpZero⟩
       rw [hempty] at hpZeroMem
       exact hpZeroMem.elim
@@ -736,7 +736,7 @@ theorem polygonalReplacementHomeomorph_coordZero_iff
     (hsource : G.SourceCoordZeroCarriedByOneSkeleton)
     (hgraph : G.GraphReplacementPreservesCoordZero)
     (p : K.support) :
-    (K.polygonalReplacementHomeomorph H p).1.1 0 = 0 ↔
+    (K.polygonalReplacementHomeomorph H p).val.val 0 = 0 ↔
       G.map p 0 = 0 := by
   constructor
   · intro hpZero
@@ -747,7 +747,7 @@ theorem polygonalReplacementHomeomorph_coordZero_iff
         (G := G) f).trans
           (range_graphReplacementMap_subset_halfPlane G hhalf)
     have hpClosed :
-        (K.polygonalReplacementHomeomorph H p).1.1 ∈ J.closedRegion := by
+        (K.polygonalReplacementHomeomorph H p).val.val ∈ J.closedRegion := by
       change
         (K.facePLFilling (G := G) (K.supportFace p)).faceMap
             (K.supportFacePoint p) ∈ J.closedRegion
@@ -756,22 +756,22 @@ theorem polygonalReplacementHomeomorph_coordZero_iff
         ← (K.facePLFilling (G := G) (K.supportFace p)).range_faceMap]
       exact Set.mem_range_self _
     have hpCarrier :
-        (K.polygonalReplacementHomeomorph H p).1.1 ∈ J.carrier :=
+        (K.polygonalReplacementHomeomorph H p).val.val ∈ J.carrier :=
       J.mem_carrier_of_mem_closedRegion_coordZero hcarrierHalf hpClosed hpZero
     obtain ⟨q, hq⟩ :=
       K.facePolygonalCircle_carrier_subset_graphReplacement
         (G := G) f hpCarrier
     have hqMap :
-        (K.polygonalReplacementHomeomorph H q.1).1.1 =
+        (K.polygonalReplacementHomeomorph H q.val).val.val =
           G.graphReplacementMap q :=
       polygonalReplacementMap_eq_graphReplacementMap G H q
     have hpqTarget :
         K.polygonalReplacementHomeomorph H p =
-          K.polygonalReplacementHomeomorph H q.1 := by
+          K.polygonalReplacementHomeomorph H q.val := by
       apply Subtype.ext
       apply Subtype.ext
       exact hq.symm.trans hqMap.symm
-    have hpq : p = q.1 :=
+    have hpq : p = q.val :=
       (K.polygonalReplacementHomeomorph H).injective hpqTarget
     rw [hpq]
     exact hgraph q |>.mp (by rw [← hqMap, ← hpq]; exact hpZero)
@@ -780,11 +780,11 @@ theorem polygonalReplacementHomeomorph_coordZero_iff
       ⟨p, hsource p hpZero⟩
     have hqZero : G.graphReplacementMap q 0 = 0 :=
       (hgraph q).mpr hpZero
-    rw [show p = q.1 by rfl]
+    rw [show p = q.val by rfl]
     have hqMap :=
       polygonalReplacementMap_eq_graphReplacementMap G H q
     change
-      (K.polygonalReplacementHomeomorph H q.1).1.1 =
+      (K.polygonalReplacementHomeomorph H q.val).val.val =
         G.graphReplacementMap q at hqMap
     rw [hqMap]
     exact hqZero
@@ -795,7 +795,7 @@ theorem polygonalReplacementHomeomorph_coordZero_iff_of_facewiseCoordZeroExposed
     (G : K.PlaneGraphRealization) (H : K.CellwiseCompatibility G)
     (hhalf : Set.range G.map ⊆ HalfPlaneSet)
     (hface : G.FacewiseCoordZeroExposed) (p : K.support) :
-    (K.polygonalReplacementHomeomorph H p).1.1 0 = 0 ↔
+    (K.polygonalReplacementHomeomorph H p).val.val 0 = 0 ↔
       G.map p 0 = 0 :=
   polygonalReplacementHomeomorph_coordZero_iff G H hhalf
     (sourceCoordZeroCarriedByOneSkeleton_of_facewiseCoordZeroExposed G hface)
@@ -809,11 +809,11 @@ theorem exists_controlled_polygonalReplacement (G : K.PlaneGraphRealization)
     (hregion : ∀ f : K.Face,
       (K.facePolygonalCircle (G := G) f).closedRegion ⊆ G.region)
     (hloc : LocallyFinite fun f : K.Face ↦
-      {q : G.region | q.1 ∈
+      {q : G.region | q.val ∈
         (K.facePolygonalCircle (G := G) f).closedRegion}) :
     ∃ H : K.CellwiseCompatibility G,
       (∀ p : K.support,
-        dist (K.polygonalReplacementHomeomorph H p).1.1 (G.map p) ≤ phi p) := by
+        dist (K.polygonalReplacementHomeomorph H p).val.val (G.map p) ≤ phi p) := by
   let H := cellwiseCompatibility_of_control (G := G) hfaces hcontrol hsep hregion hloc
   exact ⟨H, fun p ↦ polygonalReplacementMap_dist_le H hcontrol p⟩
 
@@ -827,7 +827,7 @@ theorem exists_controlled_polygonalReplacement_of_facewise_close
     (hclose : FaceBoundariesClose G (faceVertexSeparationRadius G)) :
     ∃ H : K.CellwiseCompatibility G,
       ∀ p : K.support,
-        dist (K.polygonalReplacementHomeomorph H p).1.1 (G.map p) ≤ phi p := by
+        dist (K.polygonalReplacementHomeomorph H p).val.val (G.map p) ≤ phi p := by
   let H := cellwiseCompatibility_of_facewise_close (G := G) hfaces hclose
     (closedRegions_mem_region_of_uniformFrontierControl G hcontrol hfrontier)
     (locallyFinite_closedRegions_of_uniformFrontierControl G hcontrol hfrontier)
@@ -845,7 +845,7 @@ theorem exists_controlled_polygonalReplacement_of_edgeMesh
       2 * Metric.diam (G.edgeImage e) < edgeFaceSeparationRadius G e) :
     ∃ H : K.CellwiseCompatibility G,
       ∀ p : K.support,
-        dist (K.polygonalReplacementHomeomorph H p).1.1 (G.map p) ≤ phi p := by
+        dist (K.polygonalReplacementHomeomorph H p).val.val (G.map p) ≤ phi p := by
   exact exists_controlled_polygonalReplacement_of_facewise_close G hfaces hcontrol hfrontier
     (faceBoundariesClose_of_edgeFaceSeparation_control (G := G) hmesh)
 
@@ -878,10 +878,10 @@ theorem polygonalReplacementHomeomorph_mem_halfPlane
     (G : K.PlaneGraphRealization) (H : K.CellwiseCompatibility G)
     (hgraph : Set.range G.graphReplacementMap ⊆ HalfPlaneSet)
     (p : K.support) :
-    (K.polygonalReplacementHomeomorph H p).1.1 ∈ HalfPlaneSet :=
+    (K.polygonalReplacementHomeomorph H p).val.val ∈ HalfPlaneSet :=
   polygonalReplacementComplex_support_subset_halfPlane G H hgraph
-    ⟨(K.polygonalReplacementHomeomorph H p).1,
-      (K.polygonalReplacementHomeomorph H p).2, rfl⟩
+    ⟨(K.polygonalReplacementHomeomorph H p).val,
+      (K.polygonalReplacementHomeomorph H p).property, rfl⟩
 
 end LocallyFiniteTriangleComplex
 

@@ -59,7 +59,7 @@ abstract edge to which it belongs. -/
 noncomputable abbrev FaceGraphSegment (t : K.Face) :=
   Σ i : ZMod 3, Σ s : FaceGraphSimplex
     (G := G) t i,
-      ({v // v ∈ s.1} × {v // v ∈ s.1})
+      ({v // v ∈ s.val} × {v // v ∈ s.val})
 
 noncomputable instance faceGraphSegmentFintype (t : K.Face) :
     Fintype (FaceGraphSegment
@@ -88,14 +88,14 @@ noncomputable def faceGraphSegmentLeft (t : K.Face)
     (p : FaceGraphSegment (G := G) t) :
     Plane :=
   (faceReplacementArc (G := G) t p.1
-    |>.completeChain.arrangementMesh.toPlaneComplex.position p.2.2.1.1)
+    |>.completeChain.arrangementMesh.toPlaneComplex.position p.2.2.1.val)
 
 /-- The `faceGraphSegmentRight` declaration. -/
 noncomputable def faceGraphSegmentRight (t : K.Face)
     (p : FaceGraphSegment (G := G) t) :
     Plane :=
   (faceReplacementArc (G := G) t p.1
-    |>.completeChain.arrangementMesh.toPlaneComplex.position p.2.2.2.1)
+    |>.completeChain.arrangementMesh.toPlaneComplex.position p.2.2.2.val)
 
 /-- The `faceBoundaryLeft` declaration. -/
 noncomputable def faceBoundaryLeft (t : K.Face)
@@ -130,7 +130,7 @@ theorem faceReplacementCarrier_inter_next (t : K.Face) (i : ZMod 3) :
     obtain ⟨v, hv, hxv⟩ := A.exists_shared_vertex_of_mem_completeCarriers
       (B := B) (K.faceEdge_ne_next t i) hx hx'
     have hv' : v = K.faceVertex t (i + 1) := by
-      have hvMem : v ∈ (K.faceEdge t i).1 ∩ (K.faceEdge t (i + 1)).1 := hv
+      have hvMem : v ∈ (K.faceEdge t i).val ∩ (K.faceEdge t (i + 1)).val := hv
       rw [K.faceEdge_inter_next t i] at hvMem
       exact Finset.mem_singleton.mp hvMem
     rw [Set.mem_singleton_iff, hxv, hv']
@@ -153,17 +153,17 @@ theorem faceBoundaryPiece_segment_subset (t : K.Face)
   classical
   rcases p with p | i
   · let A := faceReplacementArc (G := G) t p.1
-    have hleft : A.completeChain.arrangementMesh.toPlaneComplex.position p.2.2.1.1 ∈
-        A.completeChain.arrangementMesh.toPlaneComplex.cellCarrier p.2.1.1 :=
-      subset_convexHull ℝ _ ⟨p.2.2.1.1, p.2.2.1.2, rfl⟩
-    have hright : A.completeChain.arrangementMesh.toPlaneComplex.position p.2.2.2.1 ∈
-        A.completeChain.arrangementMesh.toPlaneComplex.cellCarrier p.2.1.1 :=
-      subset_convexHull ℝ _ ⟨p.2.2.2.1, p.2.2.2.2, rfl⟩
+    have hleft : A.completeChain.arrangementMesh.toPlaneComplex.position p.2.2.1.val ∈
+        A.completeChain.arrangementMesh.toPlaneComplex.cellCarrier p.2.1.val :=
+      subset_convexHull ℝ _ ⟨p.2.2.1.val, p.2.2.1.property, rfl⟩
+    have hright : A.completeChain.arrangementMesh.toPlaneComplex.position p.2.2.2.val ∈
+        A.completeChain.arrangementMesh.toPlaneComplex.cellCarrier p.2.1.val :=
+      subset_convexHull ℝ _ ⟨p.2.2.2.val, p.2.2.2.property, rfl⟩
     change segment ℝ
-      (A.completeChain.arrangementMesh.toPlaneComplex.position p.2.2.1.1)
-      (A.completeChain.arrangementMesh.toPlaneComplex.position p.2.2.2.1) ⊆ _
+      (A.completeChain.arrangementMesh.toPlaneComplex.position p.2.2.1.val)
+      (A.completeChain.arrangementMesh.toPlaneComplex.position p.2.2.2.val) ⊆ _
     exact (((convex_convexHull ℝ _).segment_subset hleft hright).trans
-      p.2.1.2.2.2).trans (Set.subset_iUnion (fun j : ZMod 3 =>
+      p.2.1.property.2.2).trans (Set.subset_iUnion (fun j : ZMod 3 =>
         (faceReplacementArc (G := G) t j
           |>.completeCarrier)) p.1)
   · change segment ℝ (G.vertexImage (K.faceVertex t i))
@@ -307,8 +307,8 @@ theorem exists_faceBoundaryPiece_segment_on_edge (t : K.Face) (i : ZMod 3) {x : 
   let q : FaceGraphSimplex
       (G := G) t i :=
     ⟨s, hs, hcard, hsub⟩
-  let vq : {u // u ∈ q.1} := ⟨v, hvs⟩
-  let wq : {u // u ∈ q.1} := ⟨w, hws⟩
+  let vq : {u // u ∈ q.val} := ⟨v, hvs⟩
+  let wq : {u // u ∈ q.val} := ⟨w, hws⟩
   let p : FaceBoundaryPiece
       (G := G) t :=
     Sum.inl ⟨i, q, vq, wq⟩
@@ -457,7 +457,7 @@ noncomputable def faceBoundaryEdgePath (t : K.Face) (i : ZMod 3) :
     (G := G) t i
   let hle := K.faceEdgeComplex_vertexGraph_le
     (G := G) t i
-  let q := (p.1.mapLe hle)
+  let q := (p.val.mapLe hle)
   refine ⟨q, ?_⟩
   exact p.property.mapLe hle
 
@@ -466,7 +466,7 @@ edge. -/
 theorem faceBoundaryEdgePath_position_mem (t : K.Face) (i : ZMod 3)
     {v : (faceBoundaryComplex
       (G := G) t).Vertex}
-    (hv : v ∈ (K.faceBoundaryEdgePath t i).1.support) :
+    (hv : v ∈ (K.faceBoundaryEdgePath t i).val.support) :
     (faceBoundaryComplex
       (G := G) t).position v ∈
       (faceReplacementArc
@@ -475,14 +475,14 @@ theorem faceBoundaryEdgePath_position_mem (t : K.Face) (i : ZMod 3)
     (G := G) t i
   let hle := K.faceEdgeComplex_vertexGraph_le
     (G := G) t i
-  have hvLocal : v ∈ p.1.support := by
-    change v ∈ (p.1.mapLe hle).support at hv
+  have hvLocal : v ∈ p.val.support := by
+    change v ∈ (p.val.mapLe hle).support at hv
     rw [SimpleGraph.Walk.support_mapLe_eq_support] at hv
     exact hv
   have hpos := (faceEdgeComplex
     (G := G) t i)
       |>.position_mem_support_of_mem_walk
-        p.1
+        p.val
         (K.faceBoundaryVertex_face_edge_finish t i) hvLocal
   rw [K.faceEdgeComplex_support t i] at hpos
   exact hpos
@@ -498,7 +498,7 @@ noncomputable def faceEdgeGeometricPath (t : K.Face) (i : ZMod 3) :
           (K.faceBoundaryVertex t (i + 1))) :=
   (faceEdgeComplex
     (G := G) t i).walkGeometricPath
-      (K.faceEdgeVertexPath t i).1
+      (K.faceEdgeVertexPath t i).val
 
 /-- The selected finite graph path covers the entire polygonal replacement edge.  The key input
 is that a connected subpath of an embedded arc containing both endpoints must be the whole arc. -/
@@ -517,7 +517,7 @@ theorem range_faceEdgeGeometricPath (t : K.Face) (i : ZMod 3) :
   have hpSub : Set.range p ⊆ A.completeCarrier := by
     rw [← K.faceEdgeComplex_support t i]
     exact B.range_walkGeometricPath_subset_support
-      (K.faceEdgeVertexPath t i).1 (K.faceBoundaryVertex_face_edge_finish t i)
+      (K.faceEdgeVertexPath t i).val (K.faceBoundaryVertex_face_edge_finish t i)
   rcases K.faceEdge_endpoint_order t i with hforward | hreverse
   · have hsource : G.vertexImage (K.edgeFirst e) =
         B.position (K.faceBoundaryVertex t i) := by
@@ -587,7 +587,7 @@ replacement edge. -/
 theorem range_faceBoundaryEdgePath (t : K.Face) (i : ZMod 3) :
     Set.range ((faceBoundaryComplex
       (G := G) t).walkGeometricPath
-        (K.faceBoundaryEdgePath t i).1) =
+        (K.faceBoundaryEdgePath t i).val) =
       (faceReplacementArc
         (G := G) t i).completeCarrier := by
   let B := faceBoundaryComplex
@@ -599,9 +599,9 @@ theorem range_faceBoundaryEdgePath (t : K.Face) (i : ZMod 3) :
   let hle := K.faceEdgeComplex_vertexGraph_le
     (G := G) t i
   calc
-    Set.range (B.walkGeometricPath (K.faceBoundaryEdgePath t i).1) =
-        Set.range ((B.restrictedTo A.completeCarrier).walkGeometricPath p.1) := by
-      exact B.range_walkGeometricPath_mapLe_restrictedTo A.completeCarrier p.1 hle
+    Set.range (B.walkGeometricPath (K.faceBoundaryEdgePath t i).val) =
+        Set.range ((B.restrictedTo A.completeCarrier).walkGeometricPath p.val) := by
+      exact B.range_walkGeometricPath_mapLe_restrictedTo A.completeCarrier p.val hle
     _ = A.completeCarrier := K.range_faceEdgeGeometricPath t i
 
 /-- Distinct cyclic corners remain distinct as vertices of the common arrangement. -/
@@ -623,7 +623,7 @@ theorem faceBoundaryVertex_ne_next (t : K.Face) (i : ZMod 3) :
 /-- Every oriented replacement-edge path contains at least one edge. -/
 theorem faceBoundaryEdgePath_length_pos (t : K.Face) (i : ZMod 3) :
     0 < (K.faceBoundaryEdgePath
-      (G := G) t i).1.length := by
+      (G := G) t i).val.length := by
   apply Nat.pos_of_ne_zero
   intro hzero
   exact K.faceBoundaryVertex_ne_next t i
@@ -634,9 +634,9 @@ the tail of the second path. -/
 theorem faceBoundaryEdgePath_support_disjoint_next_tail (t : K.Face) (i : ZMod 3) :
     List.Disjoint
       (K.faceBoundaryEdgePath
-        (G := G) t i).1.support
+        (G := G) t i).val.support
       (K.faceBoundaryEdgePath
-        (G := G) t (i + 1)).1.support.tail := by
+        (G := G) t (i + 1)).val.support.tail := by
   classical
   rw [List.disjoint_left]
   intro v hvi hvnext
@@ -668,7 +668,7 @@ theorem faceBoundaryEdgePath_support_disjoint_next_tail (t : K.Face) (i : ZMod 3
   let p := K.faceBoundaryEdgePath
     (G := G) t (i + 1)
   have hn := p.property.support_nodup
-  rw [← p.1.cons_tail_support, List.nodup_cons] at hn
+  rw [← p.val.cons_tail_support, List.nodup_cons] at hn
   exact hn.1 hvnext
 
 /-- The first two oriented replacement edges form a simple path from corner `i` to the second
@@ -684,7 +684,7 @@ noncomputable def faceBoundaryTwoEdgePath (t : K.Face) (i : ZMod 3) :
     (G := G) t i
   let q := K.faceBoundaryEdgePath
     (G := G) t (i + 1)
-  refine ⟨p.1.append q.1, ?_⟩
+  refine ⟨p.val.append q.val, ?_⟩
   rw [SimpleGraph.Walk.isPath_def, SimpleGraph.Walk.support_append,
     List.nodup_append']
   exact ⟨p.property.support_nodup, q.property.support_nodup.tail,
@@ -695,10 +695,10 @@ noncomputable def faceBoundaryTwoEdgePath (t : K.Face) (i : ZMod 3) :
 theorem faceBoundaryTwoEdgePath_tail_disjoint_closing_tail (t : K.Face) (i : ZMod 3) :
     List.Disjoint
       (K.faceBoundaryTwoEdgePath
-        (G := G) t i).1.support.tail
+        (G := G) t i).val.support.tail
       (K.faceBoundaryEdgePath
         (G := G) t
-          (i + 1 + 1)).1.support.tail := by
+          (i + 1 + 1)).val.support.tail := by
   classical
   let p := K.faceBoundaryEdgePath
     (G := G) t i
@@ -708,8 +708,8 @@ theorem faceBoundaryTwoEdgePath_tail_disjoint_closing_tail (t : K.Face) (i : ZMo
     (G := G) t (i + 1 + 1)
   rw [List.disjoint_left]
   intro v hvTwo hvr
-  change v ∈ (p.1.append q.1).support.tail at hvTwo
-  change v ∈ r.1.support.tail at hvr
+  change v ∈ (p.val.append q.val).support.tail at hvTwo
+  change v ∈ r.val.support.tail at hvr
   rw [SimpleGraph.Walk.tail_support_append, List.mem_append] at hvTwo
   rcases hvTwo with hvp | hvq
   · have hposp := K.faceBoundaryEdgePath_position_mem
@@ -761,7 +761,7 @@ theorem faceBoundaryTwoEdgePath_tail_disjoint_closing_tail (t : K.Face) (i : ZMo
           (hposition.trans (K.faceBoundaryVertex_position t i).symm)
     subst v
     have hn := p.property.support_nodup
-    rw [← p.1.cons_tail_support, List.nodup_cons] at hn
+    rw [← p.val.cons_tail_support, List.nodup_cons] at hn
     exact hn.1 hvp
   · have hposq := K.faceBoundaryEdgePath_position_mem
       (G := G) t (i + 1)
@@ -792,25 +792,25 @@ theorem faceBoundaryTwoEdgePath_tail_disjoint_closing_tail (t : K.Face) (i : ZMo
           (hposition.trans (K.faceBoundaryVertex_position t (i + 1 + 1)).symm)
     subst v
     have hn := r.property.support_nodup
-    rw [← r.1.cons_tail_support, List.nodup_cons] at hn
+    rw [← r.val.cons_tail_support, List.nodup_cons] at hn
     exact hn.1 hvr
 
 /-- The two-edge boundary path has length at least two. -/
 theorem one_lt_faceBoundaryTwoEdgePath_length (t : K.Face) (i : ZMod 3) :
     1 < (K.faceBoundaryTwoEdgePath
-      (G := G) t i).1.length := by
+      (G := G) t i).val.length := by
   let p := K.faceBoundaryEdgePath
     (G := G) t i
   let q := K.faceBoundaryEdgePath
     (G := G) t (i + 1)
-  change 1 < (p.1.append q.1).length
+  change 1 < (p.val.append q.val).length
   rw [SimpleGraph.Walk.length_append]
   have hp := K.faceBoundaryEdgePath_length_pos
     (G := G) t i
   have hq := K.faceBoundaryEdgePath_length_pos
     (G := G) t (i + 1)
-  change 0 < p.1.length at hp
-  change 0 < q.1.length at hq
+  change 0 < p.val.length at hp
+  change 0 < q.val.length at hq
   omega
 
 /-- The three oriented replacement-edge paths, with the final cyclic endpoint identified. -/
@@ -837,7 +837,7 @@ noncomputable def faceBoundaryCycleWalk (t : K.Face) (i : ZMod 3) :
         (G := G) t i :=
     congrArg (fun j => K.faceBoundaryVertex
       (G := G) t j) hcycle
-  exact p.1.append (r.1.copy rfl hend)
+  exact p.val.append (r.val.copy rfl hend)
 
 /-- The boundary walk extracted from the common arrangement is a simple graph cycle. -/
 theorem faceBoundaryCycleWalk_isCycle (t : K.Face) (i : ZMod 3) :
@@ -859,9 +859,9 @@ theorem faceBoundaryCycleWalk_isCycle (t : K.Face) (i : ZMod 3) :
         (G := G) t i :=
     congrArg (fun j => K.faceBoundaryVertex
       (G := G) t j) hcycle
-  change (p.1.append (r.1.copy rfl hend)).IsCycle
+  change (p.val.append (r.val.copy rfl hend)).IsCycle
   apply p.property.isCycle_append
-  · exact (SimpleGraph.Walk.isPath_copy r.1 rfl hend).mpr r.property
+  · exact (SimpleGraph.Walk.isPath_copy r.val rfl hend).mpr r.property
   · simpa only [SimpleGraph.Walk.support_copy] using
       K.faceBoundaryTwoEdgePath_tail_disjoint_closing_tail
         (G := G) t i
@@ -903,7 +903,7 @@ theorem range_faceBoundaryCycleWalk (t : K.Face) (i : ZMod 3) :
     congrArg (fun j => K.faceBoundaryVertex
       (G := G) t j) hcycle
   change Set.range (B.walkGeometricPath
-    ((p.1.append q.1).append (r.1.copy rfl hend))) = _
+    ((p.val.append q.val).append (r.val.copy rfl hend))) = _
   rw [B.range_walkGeometricPath_append, B.range_walkGeometricPath_append,
     B.range_walkGeometricPath_copy, K.range_faceBoundaryEdgePath t i,
     K.range_faceBoundaryEdgePath t (i + 1),

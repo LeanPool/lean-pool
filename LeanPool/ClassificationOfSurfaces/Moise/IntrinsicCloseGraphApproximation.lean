@@ -38,16 +38,16 @@ noncomputable def replacementGraphOriginalMap (p : Plane) : Plane := by
     (hcont := hcont) (hinj := hinj) (D := D) (C := C)
   let e := K.replacementGraphHomeomorph
     (hcont := hcont) (hinj := hinj) (D := D) (C := C)
-  exact if hp : p ∈ G.support then h (e.symm ⟨p, hp⟩).1 else 0
+  exact if hp : p ∈ G.support then h (e.symm ⟨p, hp⟩).val else 0
 
 @[simp] theorem replacementGraphOriginalMap_apply
     (p : (K.replacementGraphComplex
       (hcont := hcont) (hinj := hinj) (D := D) (C := C)).support) :
     K.replacementGraphOriginalMap
-        (hcont := hcont) (hinj := hinj) (D := D) (C := C) p.1 =
+        (hcont := hcont) (hinj := hinj) (D := D) (C := C) p.val =
       h ((K.replacementGraphHomeomorph
-        (hcont := hcont) (hinj := hinj) (D := D) (C := C)).symm p).1 := by
-  simp [replacementGraphOriginalMap, p.2]
+        (hcont := hcont) (hinj := hinj) (D := D) (C := C)).symm p).val := by
+  simp [replacementGraphOriginalMap, p.property]
 
 theorem continuousOn_replacementGraphOriginalMap :
     ContinuousOn
@@ -60,8 +60,8 @@ theorem continuousOn_replacementGraphOriginalMap :
     (hcont := hcont) (hinj := hinj) (D := D) (C := C)
   have hc : Continuous (fun p : (K.replacementGraphComplex
       (hcont := hcont) (hinj := hinj) (D := D) (C := C)).support ↦
-      h (e.symm p).1) :=
-    hcont.comp (continuous_subtype_val.comp e.symm.continuous)
+      h (e.symm p).val) :=
+    hcont.comp (continuous_subtypeVal.comp e.symm.continuous)
   convert hc using 1
   funext p
   exact K.replacementGraphOriginalMap_apply p
@@ -75,11 +75,11 @@ theorem replacementGraphOriginalMap_injOn :
   intro p hp q hq hpq
   let e := K.replacementGraphHomeomorph
     (hcont := hcont) (hinj := hinj) (D := D) (C := C)
-  have heq : h (e.symm ⟨p, hp⟩).1 = h (e.symm ⟨q, hq⟩).1 := by
+  have heq : h (e.symm ⟨p, hp⟩).val = h (e.symm ⟨q, hq⟩).val := by
     rw [← K.replacementGraphOriginalMap_apply ⟨p, hp⟩,
       ← K.replacementGraphOriginalMap_apply ⟨q, hq⟩]
     exact hpq
-  have hsource : (e.symm ⟨p, hp⟩).1 = (e.symm ⟨q, hq⟩).1 := hinj heq
+  have hsource : (e.symm ⟨p, hp⟩).val = (e.symm ⟨q, hq⟩).val := hinj heq
   have hsubtype : e.symm ⟨p, hp⟩ = e.symm ⟨q, hq⟩ := Subtype.ext hsource
   exact congrArg Subtype.val (e.symm.injective hsubtype)
 
@@ -159,11 +159,11 @@ theorem exists_closeGraphApproximation {ε : ℝ} (hε : 0 < ε) :
     let z : K.oneSkeleton := ⟨x, hx⟩
     let e := K.replacementGraphHomeomorph
       (hcont := hcont) (hinj := hinj) (D := D) (C := C)
-    have heVal : (e z).1 = K.graphReplacementMap hcont hinj D C x := by
+    have heVal : (e z).val = K.graphReplacementMap hcont hinj D C x := by
       exact K.replacementGraphHomeomorph_coe z
-    have hclose := hfclose (e z).1 (e z).2
+    have hclose := hfclose (e z).val (e z).property
     have hq : K.replacementGraphOriginalMap
-        (hcont := hcont) (hinj := hinj) (D := D) (C := C) (e z).1 = h x := by
+        (hcont := hcont) (hinj := hinj) (D := D) (C := C) (e z).val = h x := by
       rw [K.replacementGraphOriginalMap_apply (e z), e.symm_apply_apply]
     rw [hq] at hclose
     rw [heVal] at hclose

@@ -72,7 +72,7 @@ theorem isCompact_safeStageSupport (n : ℕ) :
 theorem safeStageSupport_subset (n : ℕ) : K.safeStageSupport U n ⊆ U := by
   classical
   rintro z ⟨x, rfl⟩
-  rcases x.2.2 with ⟨t, ht, hxt⟩
+  rcases x.property.2 with ⟨t, ht, hxt⟩
   have htParts := (@Finset.mem_filter _ (fun t ↦ t ∈ K.safeFaces U n)
     (K.safeFacesDecidablePred U n) _ _).mp ht
   have hsafe := (Finset.mem_filter.mp htParts.2).2
@@ -89,7 +89,7 @@ theorem safeStageSupport_mono (n : ℕ) :
   let R := K.safeSubdivision n
   let q : R.refined.realization :=
     R.refined.restrictFacesInclusion (fun t ↦ t ∈ K.safeFaces U n) x
-  rcases x.2.2 with ⟨t, ht, hqt⟩
+  rcases x.property.2 with ⟨t, ht, hqt⟩
   have htParts := (@Finset.mem_filter _ (fun t ↦ t ∈ K.safeFaces U n)
     (K.safeFacesDecidablePred U n) _ _).mp ht
   have htSafeMem : t ∈ K.safeFaces U n := htParts.2
@@ -112,21 +112,21 @@ theorem safeStageSupport_mono (n : ℕ) :
         R.homeo (R.refined.midpointHomeomorph x) ∈ U
     exact Finset.mem_filter.mpr ⟨hsFace, hsSafe⟩
   let y' : (K.safeStage U (n + 1)).realization :=
-    ⟨y.1, y.2.1, ⟨s, (@Finset.mem_filter _
+    ⟨y.val, y.property.1, ⟨s, (@Finset.mem_filter _
       (fun t ↦ t ∈ K.safeFaces U (n + 1)) (K.safeFacesDecidablePred U (n + 1)) _ _).mpr
         ⟨hsFace, hsMem⟩, hys⟩⟩
   refine ⟨y', ?_⟩
   apply Subtype.ext
   simp only [safeStageInclusion, Function.comp_apply]
-  change (R.homeo (R.refined.midpointHomeomorph y)).1 =
+  change (R.homeo (R.refined.midpointHomeomorph y)).val =
     (R.homeo (R.refined.restrictFacesInclusion
-      (fun t ↦ t ∈ K.safeFaces U n) x)).1
+      (fun t ↦ t ∈ K.safeFaces U n) x)).val
   have harg : R.refined.midpointHomeomorph y =
       R.refined.restrictFacesInclusion (fun t ↦ t ∈ K.safeFaces U n) x := by
     apply Subtype.ext
     simpa only [R.refined.midpointHomeomorph_apply,
       R.refined.midpointEval_val] using heval
-  exact congrArg (fun w : K.realization ↦ w.1) (congrArg R.homeo harg)
+  exact congrArg (fun w : K.realization ↦ w.val) (congrArg R.homeo harg)
 
 /-- Safe-stage supports are monotone in the subdivision level. -/
 theorem safeStageSupport_mono_of_le {n m : ℕ} (hnm : n ≤ m) :
@@ -144,7 +144,7 @@ theorem mem_safeStageSupport_of_mem (hU : IsOpen U) {p : K.realization} (hp : p 
     (by norm_num : (1 / 2 : ℝ) < 1)
   let R := K.safeSubdivision n
   let q : R.refined.realization := R.homeo.symm p
-  rcases q.2.2 with ⟨t, ht, hqt⟩
+  rcases q.property.2 with ⟨t, ht, hqt⟩
   have htSafe : ∀ x ∈ R.refined.faceCarrier t, R.homeo x ∈ U := by
     intro x hxt
     apply hball
@@ -158,7 +158,7 @@ theorem mem_safeStageSupport_of_mem (hU : IsOpen U) {p : K.realization} (hp : p 
   have htMem : t ∈ K.safeFaces U n :=
     Finset.mem_filter.mpr ⟨ht, htSafe⟩
   let x : (K.safeStage U n).realization :=
-    ⟨q.1, q.2.1, ⟨t, (@Finset.mem_filter _ (fun t ↦ t ∈ K.safeFaces U n)
+    ⟨q.val, q.property.1, ⟨t, (@Finset.mem_filter _ (fun t ↦ t ∈ K.safeFaces U n)
       (K.safeFacesDecidablePred U n) _ _).mpr ⟨ht, htMem⟩, hqt⟩⟩
   refine ⟨n, x, ?_⟩
   exact R.homeo.apply_symm_apply p
@@ -178,7 +178,7 @@ theorem mem_interior_safeStageSupport_of_mem (hU : IsOpen U)
   have hballSafe : Metric.ball p (ε / 2) ⊆ K.safeStageSupport U n := by
     intro z hz
     let q : R.refined.realization := R.homeo.symm z
-    rcases q.2.2 with ⟨t, ht, hqt⟩
+    rcases q.property.2 with ⟨t, ht, hqt⟩
     have htSafe : ∀ x ∈ R.refined.faceCarrier t, R.homeo x ∈ U := by
       intro x hxt
       apply hball
@@ -194,7 +194,7 @@ theorem mem_interior_safeStageSupport_of_mem (hU : IsOpen U)
     have htMem : t ∈ K.safeFaces U n :=
       Finset.mem_filter.mpr ⟨ht, htSafe⟩
     let x : (K.safeStage U n).realization :=
-      ⟨q.1, q.2.1, ⟨t, (@Finset.mem_filter _ (fun t ↦ t ∈ K.safeFaces U n)
+      ⟨q.val, q.property.1, ⟨t, (@Finset.mem_filter _ (fun t ↦ t ∈ K.safeFaces U n)
         (K.safeFacesDecidablePred U n) _ _).mpr ⟨ht, htMem⟩, hqt⟩⟩
     refine ⟨x, ?_⟩
     exact R.homeo.apply_symm_apply z
@@ -329,13 +329,13 @@ the original compact realization, which is precisely why the ambient space here 
 subspace. -/
 theorem locallyFinite_safeShell : LocallyFinite (K.safeShell U hU) := by
   intro x
-  have hxUnion : x.1 ∈ ⋃ n : ℕ, interior (K.safeExhaustion U hU n) := by
+  have hxUnion : x.val ∈ ⋃ n : ℕ, interior (K.safeExhaustion U hU n) := by
     rw [K.iUnion_interior_safeExhaustion U hU]
-    exact x.2
+    exact x.property
   obtain ⟨k, hxk⟩ := Set.mem_iUnion.mp hxUnion
   let V : Set U := Subtype.val ⁻¹' interior (K.safeExhaustion U hU k)
   refine ⟨V, ?_, ?_⟩
-  · exact (isOpen_interior.preimage continuous_subtype_val).mem_nhds hxk
+  · exact (isOpen_interior.preimage continuous_subtypeVal).mem_nhds hxk
   · apply (Finset.finite_toSet (Finset.range (k + 1))).subset
     intro n hn
     rw [Finset.mem_coe, Finset.mem_range]
@@ -344,7 +344,7 @@ theorem locallyFinite_safeShell : LocallyFinite (K.safeShell U hU) := by
     rcases n with _ | n
     · omega
     · obtain ⟨y, hyShell, hyV⟩ := hn
-      have hky : y.1 ∈ interior (K.safeExhaustion U hU n) := by
+      have hky : y.val ∈ interior (K.safeExhaustion U hU n) := by
         exact interior_mono (K.safeExhaustion_mono_of_le U hU (by omega)) hyV
       exact hyShell.2 hky
 

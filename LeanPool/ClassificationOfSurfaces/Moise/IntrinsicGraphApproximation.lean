@@ -36,7 +36,7 @@ structure VertexDiskControl (h : K.realization → Plane) where
   vertices_disjoint : ∀ v w : K.UsedVertex, v ≠ w →
     Disjoint (Metric.closedBall (h (K.vertexPoint v)) radius)
       (Metric.closedBall (h (K.vertexPoint w)) radius)
-  avoids_nonincident_edge : ∀ v : K.UsedVertex, ∀ e : K.Edge, v.1 ∉ e.1 →
+  avoids_nonincident_edge : ∀ v : K.UsedVertex, ∀ e : K.Edge, v.val ∉ e.val →
     Disjoint (Metric.closedBall (h (K.vertexPoint v)) radius)
       (Metric.cthickening radius (Set.range (K.mappedEdgePath h e)))
 
@@ -47,7 +47,7 @@ private theorem disjoint_vertex_images {h : K.realization → Plane}
   exact hinj.ne (K.injective_vertexPoint.ne hvw)
 
 private theorem disjoint_vertex_edge_image {h : K.realization → Plane}
-    (hinj : Function.Injective h) {v : K.UsedVertex} {e : K.Edge} (hve : v.1 ∉ e.1) :
+    (hinj : Function.Injective h) {v : K.UsedVertex} {e : K.Edge} (hve : v.val ∉ e.val) :
     Disjoint ({h (K.vertexPoint v)} : Set Plane)
       (Set.range (K.mappedEdgePath h e)) := by
   rw [Set.disjoint_singleton_left]
@@ -56,7 +56,7 @@ private theorem disjoint_vertex_edge_image {h : K.realization → Plane}
   rcases hv with ⟨x, hx, hvx⟩
   have hpoint : K.vertexPoint v = x := hinj hvx.symm
   rw [← hpoint] at hx
-  exact hve ((K.vertexPoint_mem_faceCarrier_iff v e.1).mp hx)
+  exact hve ((K.vertexPoint_mem_faceCarrier_iff v e.val).mp hx)
 
 /-- The finite uniform vertex-disk construction for an intrinsic embedded graph. -/
 theorem exists_vertexDiskControl {h : K.realization → Plane}
@@ -69,7 +69,7 @@ theorem exists_vertexDiskControl {h : K.realization → Plane}
     | some (Sum.inl (v, w)), δ => v = w ∨
         Disjoint (Metric.cthickening δ ({h (K.vertexPoint v)} : Set Plane))
           (Metric.cthickening δ ({h (K.vertexPoint w)} : Set Plane))
-    | some (Sum.inr (v, e)), δ => v.1 ∈ e.1 ∨
+    | some (Sum.inr (v, e)), δ => v.val ∈ e.val ∨
         Disjoint (Metric.cthickening δ ({h (K.vertexPoint v)} : Set Plane))
           (Metric.cthickening δ (Set.range (K.mappedEdgePath h e)))
   have hlocal : ∀ i : I, ∃ ε : ℝ, 0 < ε ∧
@@ -87,7 +87,7 @@ theorem exists_vertexDiskControl {h : K.realization → Plane}
           exact hthick.mono
             (Metric.cthickening_subset_thickening' hε hδε _)
             (Metric.cthickening_subset_thickening' hε hδε _)
-      · by_cases hve : v.1 ∈ e.1
+      · by_cases hve : v.val ∈ e.val
         · exact ⟨1, by norm_num, fun _ _ _ => Or.inl hve⟩
         · have hdis := K.disjoint_vertex_edge_image hinj hve
           obtain ⟨ε, hε, hthick⟩ := hdis.exists_thickenings isCompact_singleton
@@ -300,7 +300,7 @@ theorem isCompact_centralCarrier (T : K.EdgeTrimData h D e)
 
 theorem centralCarrier_subset_mapped_openEdge (T : K.EdgeTrimData h D e) :
     T.centralCarrier ⊆ K.mappedEdgePath h e ''
-      {r : Set.Icc (0 : ℝ) 1 | 0 < r.1 ∧ r.1 < 1} := by
+      {r : Set.Icc (0 : ℝ) 1 | 0 < r.val ∧ r.val < 1} := by
   rintro y ⟨t, ht, rfl⟩
   have htUnit : t ∈ Set.Icc (0 : ℝ) 1 :=
     ⟨T.left_pos.le.trans ht.1, ht.2.trans T.right_lt_one.le⟩
@@ -577,9 +577,9 @@ theorem exists_parameterization (A : K.CentralPolygonalArc hcont hinj D C e) :
       exact PlaneComplex.card_le_two_of_cellCarrier_subset_face hs ht (hSgraph t ht) hst
     source_vertex_mem := by
       intro v
-      change L.position v.1 ∈ (PlaneComplex.active L).support
+      change L.position v.val ∈ (PlaneComplex.active L).support
       rw [L.active_support]
-      exact v.2
+      exact v.property
     curve_eq := by intro t; rfl
     continuousOn := hcurveCont
     injectiveOn := hcurveInj
@@ -652,7 +652,7 @@ theorem trimmedCarrier_avoids_second
 
 theorem trimmedCarrier_avoids_nonincident
     (A : K.CentralPolygonalArc hcont hinj D C e) (v : K.UsedVertex)
-    (hv : v.1 ∉ e.1) :
+    (hv : v.val ∉ e.val) :
     Disjoint (Metric.closedBall (h (K.vertexPoint v)) D.radius) A.trimmedCarrier := by
   apply (D.avoids_nonincident_edge v e hv).mono_right
   apply A.trimmedCarrier_subset_resolvedCarrier.trans
@@ -991,7 +991,7 @@ theorem disjoint_leftSpoke_trimmedCarrier {d : K.Edge}
   rw [Set.disjoint_left]
   intro x hxSpoke hxTrim
   have hxBall := A.leftSpoke_subset_disk hxSpoke
-  by_cases hv : K.edgeFirst e ∈ d.1
+  by_cases hv : K.edgeFirst e ∈ d.val
   · rw [K.edge_eq_pair d] at hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
     rcases hv with hv | hv
@@ -1038,7 +1038,7 @@ theorem disjoint_rightSpoke_trimmedCarrier {d : K.Edge}
   have hxBall := A.rightSpoke_subset_disk hxSpoke
   have hxSpoke' : x ∈ segment ℝ (h (K.edgeSecondPoint e)) A.rightEndpoint := by
     rwa [segment_symm]
-  by_cases hv : K.edgeSecond e ∈ d.1
+  by_cases hv : K.edgeSecond e ∈ d.val
   · rw [K.edge_eq_pair d] at hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
     rcases hv with hv | hv
@@ -1184,18 +1184,18 @@ theorem disjoint_interiorCarrier {d : K.Edge}
 
 theorem completeCarrier_avoids_nonincident
     (A : K.CentralPolygonalArc hcont hinj D C e) (v : K.UsedVertex)
-    (hv : v.1 ∉ e.1) :
+    (hv : v.val ∉ e.val) :
     Disjoint (Metric.closedBall (h (K.vertexPoint v)) D.radius) A.completeCarrier := by
   have hvFirst : v ≠ K.edgeFirstUsed e := by
     intro heq
     apply hv
-    have hval : v.1 = K.edgeFirst e := congrArg Subtype.val heq
+    have hval : v.val = K.edgeFirst e := congrArg Subtype.val heq
     rw [hval]
     exact K.edgeFirst_mem e
   have hvSecond : v ≠ K.edgeSecondUsed e := by
     intro heq
     apply hv
-    have hval : v.1 = K.edgeSecond e := congrArg Subtype.val heq
+    have hval : v.val = K.edgeSecond e := congrArg Subtype.val heq
     rw [hval]
     exact K.edgeSecond_mem e
   rw [Set.disjoint_left]
@@ -1213,7 +1213,7 @@ theorem completeCarrier_avoids_nonincident
 /-- The image of either abstract endpoint belongs to its replacement edge carrier. -/
 theorem vertex_mem_completeCarrier
     (A : K.CentralPolygonalArc hcont hinj D C e) (v : K.UsedVertex)
-    (hv : v.1 ∈ e.1) : h (K.vertexPoint v) ∈ A.completeCarrier := by
+    (hv : v.val ∈ e.val) : h (K.vertexPoint v) ∈ A.completeCarrier := by
   rw [K.edge_eq_pair e] at hv
   simp only [Finset.mem_insert, Finset.mem_singleton] at hv
   rcases hv with hv | hv
@@ -1236,7 +1236,7 @@ theorem exists_shared_vertex_of_mem_completeCarriers {d : K.Edge}
     (A : K.CentralPolygonalArc hcont hinj D C e) (hed : e ≠ d)
     {x : Plane} (hx : x ∈ A.completeCarrier) (hx' : x ∈ A'.completeCarrier) :
     ∃ v : K.UsedVertex,
-      v.1 ∈ (e.1 ∩ d.1 : Finset K.Vertex) ∧ x = h (K.vertexPoint v) := by
+      v.val ∈ (e.val ∩ d.val : Finset K.Vertex) ∧ x = h (K.vertexPoint v) := by
   have hend : x = h (K.edgeFirstPoint e) ∨
       x = h (K.edgeSecondPoint e) ∨
       x = h (K.edgeFirstPoint d) ∨ x = h (K.edgeSecondPoint d) := by
@@ -1254,7 +1254,7 @@ theorem exists_shared_vertex_of_mem_completeCarriers {d : K.Edge}
       hxInt hxInt'
   rcases hend with hfirst | hsecond | hfirst' | hsecond'
   · let v := K.edgeFirstUsed e
-    have hvd : v.1 ∈ d.1 := by
+    have hvd : v.val ∈ d.val := by
       by_contra hvd
       exact Set.disjoint_left.mp (A'.completeCarrier_avoids_nonincident v hvd)
         (by simpa only [K.vertexPoint_edgeFirstUsed e, hfirst, Metric.mem_closedBall, dist_self,
@@ -1265,7 +1265,7 @@ theorem exists_shared_vertex_of_mem_completeCarriers {d : K.Edge}
     refine ⟨v, Finset.mem_inter.mpr ⟨K.edgeFirst_mem e, hvd⟩, ?_⟩
     simpa [v, K.vertexPoint_edgeFirstUsed e] using hfirst
   · let v := K.edgeSecondUsed e
-    have hvd : v.1 ∈ d.1 := by
+    have hvd : v.val ∈ d.val := by
       by_contra hvd
       exact Set.disjoint_left.mp (A'.completeCarrier_avoids_nonincident v hvd)
         (by simpa only [K.vertexPoint_edgeSecondUsed e, hsecond, Metric.mem_closedBall, dist_self,
@@ -1276,7 +1276,7 @@ theorem exists_shared_vertex_of_mem_completeCarriers {d : K.Edge}
     refine ⟨v, Finset.mem_inter.mpr ⟨K.edgeSecond_mem e, hvd⟩, ?_⟩
     simpa [v, K.vertexPoint_edgeSecondUsed e] using hsecond
   · let v := K.edgeFirstUsed d
-    have hve : v.1 ∈ e.1 := by
+    have hve : v.val ∈ e.val := by
       by_contra hve
       exact Set.disjoint_left.mp (A.completeCarrier_avoids_nonincident v hve)
         (by simpa only [K.vertexPoint_edgeFirstUsed d, hfirst', Metric.mem_closedBall, dist_self,
@@ -1287,7 +1287,7 @@ theorem exists_shared_vertex_of_mem_completeCarriers {d : K.Edge}
     refine ⟨v, Finset.mem_inter.mpr ⟨hve, K.edgeFirst_mem d⟩, ?_⟩
     simpa [v, K.vertexPoint_edgeFirstUsed d] using hfirst'
   · let v := K.edgeSecondUsed d
-    have hve : v.1 ∈ e.1 := by
+    have hve : v.val ∈ e.val := by
       by_contra hve
       exact Set.disjoint_left.mp (A.completeCarrier_avoids_nonincident v hve)
         (by simpa only [K.vertexPoint_edgeSecondUsed d, hsecond', Metric.mem_closedBall, dist_self,
@@ -1322,9 +1322,9 @@ theorem faceReplacementCarrier_inter_next {h : K.realization → Plane}
   · rintro x ⟨hx, hx'⟩
     obtain ⟨v, hv, hxv⟩ := A.exists_shared_vertex_of_mem_completeCarriers
       (A' := A') (K.faceEdge_ne_next t i) hx hx'
-    have hv' : v.1 = K.faceVertex t (i + 1) := by
-      have hvMem : v.1 ∈
-          (K.faceEdge t i).1 ∩ (K.faceEdge t (i + 1)).1 := hv
+    have hv' : v.val = K.faceVertex t (i + 1) := by
+      have hvMem : v.val ∈
+          (K.faceEdge t i).val ∩ (K.faceEdge t (i + 1)).val := hv
       rw [K.faceEdge_inter_next t i] at hvMem
       exact Finset.mem_singleton.mp hvMem
     have hvUsed : v = K.faceUsedVertex t (i + 1) := Subtype.ext hv'
@@ -1344,29 +1344,29 @@ def IsGraphVertexPoint (x : K.realization) : Prop :=
 
 /-- The unique unit-interval parameter of a point on an intrinsic edge. -/
 noncomputable def edgeParameter (e : K.Edge) (x : K.realization)
-    (hx : x ∈ K.faceCarrier e.1) : Set.Icc (0 : ℝ) 1 :=
+    (hx : x ∈ K.faceCarrier e.val) : Set.Icc (0 : ℝ) 1 :=
   Classical.choose (show x ∈ Set.range (K.edgePath e) by
     rwa [K.range_edgePath e])
 
 theorem edgePath_edgeParameter (e : K.Edge) (x : K.realization)
-    (hx : x ∈ K.faceCarrier e.1) :
+    (hx : x ∈ K.faceCarrier e.val) :
     K.edgePath e (K.edgeParameter e x hx) = x :=
   Classical.choose_spec (show x ∈ Set.range (K.edgePath e) by
     rwa [K.range_edgePath e])
 
 theorem edgeParameter_eq_secondCoordinate (e : K.Edge) (x : K.realization)
-    (hx : x ∈ K.faceCarrier e.1) :
-    (K.edgeParameter e x hx : ℝ) = x.1 (K.edgeSecond e) := by
-  have hcoord := congrArg (fun y : K.realization => y.1 (K.edgeSecond e))
+    (hx : x ∈ K.faceCarrier e.val) :
+    (K.edgeParameter e x hx : ℝ) = x.val (K.edgeSecond e) := by
+  have hcoord := congrArg (fun y : K.realization => y.val (K.edgeSecond e))
     (K.edgePath_edgeParameter e x hx)
   simpa using hcoord
 
 theorem edgeParameter_mem_open_of_not_vertex (e : K.Edge) (x : K.realization)
-    (hx : x ∈ K.faceCarrier e.1) (hnv : ¬K.IsGraphVertexPoint x) :
+    (hx : x ∈ K.faceCarrier e.val) (hnv : ¬K.IsGraphVertexPoint x) :
     0 < (K.edgeParameter e x hx : ℝ) ∧
       (K.edgeParameter e x hx : ℝ) < 1 := by
   let r := K.edgeParameter e x hx
-  have hr := r.2
+  have hr := r.property
   constructor
   · apply lt_of_le_of_ne hr.1
     intro heq
@@ -1394,7 +1394,7 @@ noncomputable def edgeAt (x : K.realization) (hx : x ∈ K.oneSkeleton) : K.Edge
   Classical.choose hx
 
 theorem edgeAt_spec (x : K.realization) (hx : x ∈ K.oneSkeleton) :
-    x ∈ K.faceCarrier (K.edgeAt x hx).1 :=
+    x ∈ K.faceCarrier (K.edgeAt x hx).val :=
   Classical.choose_spec hx
 
 /-- The edgewise replacement map, expressed on the intrinsic edge carrier. -/
@@ -1403,19 +1403,19 @@ noncomputable def edgeReplacementMap {h : K.realization → Plane}
     (D : K.VertexDiskControl h) (C : K.CentralTubeControl hcont hinj D)
     (e : K.Edge) (x : K.realization) : Plane :=
   (K.replacementArc hcont hinj D C e).completePath.extend
-    (x.1 (K.edgeSecond e))
+    (x.val (K.edgeSecond e))
 
 theorem edgeReplacementMap_mem_completeCarrier {h : K.realization → Plane}
     (hcont : Continuous h) (hinj : Function.Injective h)
     (D : K.VertexDiskControl h) (C : K.CentralTubeControl hcont hinj D)
-    (e : K.Edge) (x : K.realization) (hx : x ∈ K.faceCarrier e.1) :
+    (e : K.Edge) (x : K.realization) (hx : x ∈ K.faceCarrier e.val) :
     K.edgeReplacementMap hcont hinj D C e x ∈
       (K.replacementArc hcont hinj D C e).completeCarrier := by
   rw [← (K.replacementArc hcont hinj D C e).range_completePath]
   refine ⟨K.edgeParameter e x hx, ?_⟩
   rw [edgeReplacementMap, ← K.edgeParameter_eq_secondCoordinate e x hx]
   exact (Path.extend_apply (K.replacementArc hcont hinj D C e).completePath
-    (K.edgeParameter e x hx).2).symm
+    (K.edgeParameter e x hx).property).symm
 
 /-- Simultaneous replacement of every intrinsic edge. Vertices are handled first, so the
 definition is independent of the arbitrary chosen incident edge. -/
@@ -1440,11 +1440,11 @@ theorem graphReplacementMap_vertex {h : K.realization → Plane}
 private theorem edgeReplacementMap_eq_vertex {h : K.realization → Plane}
     (hcont : Continuous h) (hinj : Function.Injective h)
     (D : K.VertexDiskControl h) (C : K.CentralTubeControl hcont hinj D)
-    (e : K.Edge) (x : K.realization) (hx : x ∈ K.faceCarrier e.1)
+    (e : K.Edge) (x : K.realization) (hx : x ∈ K.faceCarrier e.val)
     (hv : K.IsGraphVertexPoint x) :
     K.edgeReplacementMap hcont hinj D C e x = h x := by
   obtain ⟨v, rfl⟩ := hv
-  have hve : v.1 ∈ e.1 := (K.vertexPoint_mem_faceCarrier_iff v e.1).mp hx
+  have hve : v.val ∈ e.val := (K.vertexPoint_mem_faceCarrier_iff v e.val).mp hx
   rw [K.edge_eq_pair e] at hve
   simp only [Finset.mem_insert, Finset.mem_singleton] at hve
   rcases hve with hfirst | hsecond
@@ -1476,7 +1476,7 @@ private theorem edgeReplacementMap_eq_vertex {h : K.realization → Plane}
 theorem graphReplacementMap_eq_edge {h : K.realization → Plane}
     (hcont : Continuous h) (hinj : Function.Injective h)
     (D : K.VertexDiskControl h) (C : K.CentralTubeControl hcont hinj D)
-    (e : K.Edge) (x : K.realization) (hx : x ∈ K.faceCarrier e.1) :
+    (e : K.Edge) (x : K.realization) (hx : x ∈ K.faceCarrier e.val) :
     K.graphReplacementMap hcont hinj D C x =
       K.edgeReplacementMap hcont hinj D C e x := by
   classical
@@ -1487,7 +1487,7 @@ theorem graphReplacementMap_eq_edge {h : K.realization → Plane}
     rw [graphReplacementMap, ite_eq_right hv, dite_eq_left hxOne]
     let d := K.edgeAt x hxOne
     have hxd := K.edgeAt_spec x hxOne
-    change x ∈ K.faceCarrier d.1 at hxd
+    change x ∈ K.faceCarrier d.val at hxd
     change K.edgeReplacementMap hcont hinj D C d x = _
     have hrd := K.edgeParameter_mem_open_of_not_vertex d x hxd hv
     have hre := K.edgeParameter_mem_open_of_not_vertex e x hx hv
@@ -1508,10 +1508,10 @@ theorem continuousOn_graphReplacementMap_faceCarrier
     {h : K.realization → Plane} (hcont : Continuous h) (hinj : Function.Injective h)
     (D : K.VertexDiskControl h) (C : K.CentralTubeControl hcont hinj D)
     (e : K.Edge) : ContinuousOn (K.graphReplacementMap hcont hinj D C)
-      (K.faceCarrier e.1) := by
+      (K.faceCarrier e.val) := by
   let A := K.replacementArc hcont hinj D C e
-  let q : K.realization → ℝ := fun x => x.1 (K.edgeSecond e)
-  have hq : Continuous q := (continuous_apply (K.edgeSecond e)).comp continuous_subtype_val
+  let q : K.realization → ℝ := fun x => x.val (K.edgeSecond e)
+  have hq : Continuous q := (continuous_apply (K.edgeSecond e)).comp continuous_subtypeVal
   have hmodel : Continuous (fun x : K.realization => A.completePath.extend (q x)) :=
     A.completePath.continuous_extend.comp hq
   apply hmodel.continuousOn.congr
@@ -1524,27 +1524,27 @@ theorem continuousOn_graphReplacementMap_oneSkeleton
     {h : K.realization → Plane} (hcont : Continuous h) (hinj : Function.Injective h)
     (D : K.VertexDiskControl h) (C : K.CentralTubeControl hcont hinj D) :
     ContinuousOn (K.graphReplacementMap hcont hinj D C) K.oneSkeleton := by
-  let carriers : K.Edge → Set K.realization := fun e => K.faceCarrier e.1
+  let carriers : K.Edge → Set K.realization := fun e => K.faceCarrier e.val
   have hfinite : LocallyFinite carriers := locallyFinite_of_finite carriers
   have hglue := hfinite.continuousOn_iUnion
-    (fun e => K.faceCarrier_closed e.1)
+    (fun e => K.faceCarrier_closed e.val)
     (fun e => K.continuousOn_graphReplacementMap_faceCarrier hcont hinj D C e)
   simpa only [carriers, ← K.oneSkeleton_eq_iUnion_faceCarrier] using hglue
 
 theorem edgeReplacementMap_eq_path {h : K.realization → Plane}
     (hcont : Continuous h) (hinj : Function.Injective h)
     (D : K.VertexDiskControl h) (C : K.CentralTubeControl hcont hinj D)
-    (e : K.Edge) (x : K.realization) (hx : x ∈ K.faceCarrier e.1) :
+    (e : K.Edge) (x : K.realization) (hx : x ∈ K.faceCarrier e.val) :
     K.edgeReplacementMap hcont hinj D C e x =
       (K.replacementArc hcont hinj D C e).completePath
         (K.edgeParameter e x hx) := by
   rw [edgeReplacementMap, ← K.edgeParameter_eq_secondCoordinate e x hx]
-  exact Path.extend_apply _ (K.edgeParameter e x hx).2
+  exact Path.extend_apply _ (K.edgeParameter e x hx).property
 
 theorem edgeReplacementMap_mem_interiorCarrier {h : K.realization → Plane}
     (hcont : Continuous h) (hinj : Function.Injective h)
     (D : K.VertexDiskControl h) (C : K.CentralTubeControl hcont hinj D)
-    (e : K.Edge) (x : K.realization) (hx : x ∈ K.faceCarrier e.1)
+    (e : K.Edge) (x : K.realization) (hx : x ∈ K.faceCarrier e.val)
     (hnv : ¬K.IsGraphVertexPoint x) :
     K.edgeReplacementMap hcont hinj D C e x ∈
       (K.replacementArc hcont hinj D C e).interiorCarrier := by
@@ -1575,13 +1575,13 @@ theorem vertex_image_ne_edgeReplacementMap {h : K.realization → Plane}
     (hcont : Continuous h) (hinj : Function.Injective h)
     (D : K.VertexDiskControl h) (C : K.CentralTubeControl hcont hinj D)
     (v : K.UsedVertex) (e : K.Edge) (x : K.realization)
-    (hx : x ∈ K.faceCarrier e.1) (hnv : ¬K.IsGraphVertexPoint x) :
+    (hx : x ∈ K.faceCarrier e.val) (hnv : ¬K.IsGraphVertexPoint x) :
     h (K.vertexPoint v) ≠ K.edgeReplacementMap hcont hinj D C e x := by
   let A := K.replacementArc hcont hinj D C e
   have hxInterior := K.edgeReplacementMap_mem_interiorCarrier
     hcont hinj D C e x hx hnv
   have hxCarrier := K.edgeReplacementMap_mem_completeCarrier hcont hinj D C e x hx
-  by_cases hv : v.1 ∈ e.1
+  by_cases hv : v.val ∈ e.val
   · rw [K.edge_eq_pair e] at hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
     rw [← A.completeCarrier_sdiff_endpoints] at hxInterior
@@ -1659,7 +1659,7 @@ theorem graphReplacementMap_isEmbedding_oneSkeleton
     {h : K.realization → Plane} (hcont : Continuous h) (hinj : Function.Injective h)
     (D : K.VertexDiskControl h) (C : K.CentralTubeControl hcont hinj D) :
     _root_.Topology.IsEmbedding
-      (fun x : K.oneSkeleton => K.graphReplacementMap hcont hinj D C x.1) := by
+      (fun x : K.oneSkeleton => K.graphReplacementMap hcont hinj D C x.val) := by
   let : CompactSpace K.oneSkeleton :=
     isCompact_iff_compactSpace.mp K.oneSkeleton_closed.isCompact
   apply Topology.IsClosedEmbedding.toIsEmbedding
@@ -1668,15 +1668,15 @@ theorem graphReplacementMap_isEmbedding_oneSkeleton
       (K.continuousOn_graphReplacementMap_oneSkeleton hcont hinj D C)
   · intro x y hxy
     exact Subtype.ext (K.graphReplacementMap_injectiveOn_oneSkeleton hcont hinj D C
-      x.2 y.2 hxy)
+      x.property y.property hxy)
 
 /-- Quantitative control for simultaneous intrinsic edge replacement.  The remaining input is
 the usual fine-mesh condition: the image of each source edge has diameter below `η`. -/
 theorem graphReplacementMap_dist_lt_two_mul
     {h : K.realization → Plane} (hcont : Continuous h) (hinj : Function.Injective h)
     (D : K.VertexDiskControl h) (C : K.CentralTubeControl hcont hinj D) {η : ℝ}
-    (hsmall : ∀ e : K.Edge, ∀ x ∈ K.faceCarrier e.1,
-      ∀ y ∈ K.faceCarrier e.1, dist (h x) (h y) < η)
+    (hsmall : ∀ e : K.Edge, ∀ x ∈ K.faceCarrier e.val,
+      ∀ y ∈ K.faceCarrier e.val, dist (h x) (h y) < η)
     (hD : D.radius < η) :
     ∀ x ∈ K.oneSkeleton,
       dist (K.graphReplacementMap hcont hinj D C x) (h x) < 2 * η := by
@@ -1686,10 +1686,10 @@ theorem graphReplacementMap_dist_lt_two_mul
   have hyCarrier : K.edgeReplacementMap hcont hinj D C e x ∈ A.completeCarrier :=
     K.edgeReplacementMap_mem_completeCarrier hcont hinj D C e x hxe
   rw [K.graphReplacementMap_eq_edge hcont hinj D C e x hxe]
-  have hfirst : K.edgeFirstPoint e ∈ K.faceCarrier e.1 := by
+  have hfirst : K.edgeFirstPoint e ∈ K.faceCarrier e.val := by
     rw [← K.range_edgePath e]
     exact ⟨⟨0, by simp only [Set.mem_Icc, Std.le_refl, zero_le_one, and_self]⟩, K.edgePath_zero e⟩
-  have hsecond : K.edgeSecondPoint e ∈ K.faceCarrier e.1 := by
+  have hsecond : K.edgeSecondPoint e ∈ K.faceCarrier e.val := by
     rw [← K.range_edgePath e]
     exact ⟨⟨1, by simp only [Set.mem_Icc, zero_le_one, Std.le_refl, and_self]⟩, K.edgePath_one e⟩
   rcases hyCarrier with (hyLeft | hyMiddle) | hyRight
@@ -1707,7 +1707,7 @@ theorem graphReplacementMap_dist_lt_two_mul
     obtain ⟨z, hzCentral, hdist⟩ := Metric.mem_thickening_iff.mp hyTube
     obtain ⟨r, hrOpen, hzr⟩ :=
       (K.edgeTrim hcont D e).centralCarrier_subset_mapped_openEdge hzCentral
-    have hrCarrier : K.edgePath e r ∈ K.faceCarrier e.1 := by
+    have hrCarrier : K.edgePath e r ∈ K.faceCarrier e.val := by
       rw [← K.range_edgePath e]
       exact ⟨r, rfl⟩
     have hz : z = h (K.edgePath e r) := hzr.symm

@@ -706,7 +706,7 @@ theorem exists_eq_vertexPoint_of_mem_faceCarrier_of_card_le_one
     (hx : x ∈ K.faceCarrier s) :
     ∃ v : K.UsedVertex, x = K.vertexPoint v := by
   have hsNonempty : s.Nonempty := by
-    rw [Finset.ne_empty_iff_nonempty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro hs
     subst s
     rw [K.faceCarrier_empty] at hx

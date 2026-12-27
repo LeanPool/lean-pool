@@ -136,8 +136,8 @@ noncomputable def vertexEquiv : K.Vertex ≃ Fin (Fintype.card K.Vertex) :=
 noncomputable def vertexAt (i : Fin (Fintype.card K.Vertex)) : K.Vertex :=
   K.vertexEquiv.symm i
 
-theorem edgeAt_card (i : Fin (Fintype.card K.EdgeFace)) : (K.edgeAt i).1.card = 2 := by
-  exact (Finset.mem_filter.mp (K.edgeAt i).2).2
+theorem edgeAt_card (i : Fin (Fintype.card K.EdgeFace)) : (K.edgeAt i).val.card = 2 := by
+  exact (Finset.mem_filter.mp (K.edgeAt i).property).2
 
 /-- The `edgeFirst` declaration. -/
 noncomputable def edgeFirst (i : Fin (Fintype.card K.EdgeFace)) : K.Vertex :=
@@ -152,12 +152,12 @@ theorem edgeFirst_ne_edgeSecond (i : Fin (Fintype.card K.EdgeFace)) :
   (Finset.card_eq_two.mp (K.edgeAt_card i)).choose_spec.choose_spec.1
 
 theorem edgeAt_eq (i : Fin (Fintype.card K.EdgeFace)) :
-    (K.edgeAt i).1 = {K.edgeFirst i, K.edgeSecond i} :=
+    (K.edgeAt i).val = {K.edgeFirst i, K.edgeSecond i} :=
   (Finset.card_eq_two.mp (K.edgeAt_card i)).choose_spec.choose_spec.2
 
 theorem edgeAt_mem_simplexes (i : Fin (Fintype.card K.EdgeFace)) :
-    (K.edgeAt i).1 ∈ K.simplexes :=
-  (Finset.mem_filter.mp (K.edgeAt i).2).1
+    (K.edgeAt i).val ∈ K.simplexes :=
+  (Finset.mem_filter.mp (K.edgeAt i).property).1
 
 /-- Affine coordinate from `0` to `1` on an enumerated source edge. -/
 noncomputable def edgeParameter (i : Fin (Fintype.card K.EdgeFace)) :
@@ -199,7 +199,7 @@ theorem edgeParameter_lineMap (i : Fin (Fintype.card K.EdgeFace)) (t : ℝ) :
   simp [AffineMap.lineMap_apply_module]
 
 theorem edgeParameter_mem_Icc (i : Fin (Fintype.card K.EdgeFace)) {x : Plane}
-    (hx : x ∈ K.cellCarrier (K.edgeAt i).1) : K.edgeParameter i x ∈ Set.Icc (0 : ℝ) 1 := by
+    (hx : x ∈ K.cellCarrier (K.edgeAt i).val) : K.edgeParameter i x ∈ Set.Icc (0 : ℝ) 1 := by
   rw [K.edgeAt_eq, PlaneComplex.cellCarrier] at hx
   have himage : K.position ''
       (({K.edgeFirst i, K.edgeSecond i} : Finset K.Vertex) : Set K.Vertex) =
@@ -214,7 +214,7 @@ theorem edgeParameter_mem_Icc (i : Fin (Fintype.card K.EdgeFace)) {x : Plane}
   simpa only [K.edgeParameter_lineMap, Set.mem_Icc]
 
 theorem lineMap_edgeParameter_eq (i : Fin (Fintype.card K.EdgeFace)) {x : Plane}
-    (hx : x ∈ K.cellCarrier (K.edgeAt i).1) :
+    (hx : x ∈ K.cellCarrier (K.edgeAt i).val) :
     AffineMap.lineMap (K.position (K.edgeFirst i)) (K.position (K.edgeSecond i))
       (K.edgeParameter i x) = x := by
   rw [K.edgeAt_eq, PlaneComplex.cellCarrier] at hx
@@ -321,7 +321,7 @@ theorem edgeChain_segment (i : Fin (Fintype.card K.EdgeFace)) :
     segment ℝ
         (K.edgeChain.vertex (K.edgeChainIndex i).castSucc)
         (K.edgeChain.vertex (K.edgeChainIndex i).succ) =
-      K.cellCarrier (K.edgeAt i).1 := by
+      K.cellCarrier (K.edgeAt i).val := by
   rw [K.edgeChainIndex_castSucc, K.edgeChainIndex_succ,
     K.edgeChain_vertex_even, K.edgeChain_vertex_odd, K.edgeAt_eq,
     PlaneComplex.cellCarrier]
@@ -665,7 +665,7 @@ theorem sampledFace_parameter_diameter (cuts : ℕ)
     {u : Finset (K.sampledEdgeChain cuts).arrangementMesh.Vertex}
     (hu : u ∈ (K.sampledEdgeChain cuts).arrangementMesh.toPlaneComplex.simplexes)
     (hui : (K.sampledEdgeChain cuts).arrangementMesh.toPlaneComplex.cellCarrier u ⊆
-      K.cellCarrier (K.edgeAt i).1)
+      K.cellCarrier (K.edgeAt i).val)
     {x y : Plane}
     (hx : x ∈ (K.sampledEdgeChain cuts).arrangementMesh.toPlaneComplex.cellCarrier u)
     (hy : y ∈ (K.sampledEdgeChain cuts).arrangementMesh.toPlaneComplex.cellCarrier u) :
@@ -735,7 +735,7 @@ theorem sampledEdgeChain_segment (cuts : ℕ)
     segment ℝ
         ((K.sampledEdgeChain cuts).vertex (K.sampledEdgeChainIndex cuts i).castSucc)
         ((K.sampledEdgeChain cuts).vertex (K.sampledEdgeChainIndex cuts i).succ) =
-      K.cellCarrier (K.edgeAt i).1 := by
+      K.cellCarrier (K.edgeAt i).val := by
   rw [K.sampledEdgeChainIndex_castSucc, K.sampledEdgeChainIndex_succ,
     K.sampledEdgeChain_vertex_even, K.sampledEdgeChain_vertex_odd, K.edgeAt_eq,
     PlaneComplex.cellCarrier]
@@ -1054,7 +1054,7 @@ theorem exists_sampledEdgeSubdivision_image_diameter_lt
   · let e : K.EdgeFace := ⟨s, Finset.mem_filter.mpr ⟨hs, hstwo⟩⟩
     obtain ⟨i, hi⟩ := K.exists_edgeAt e
     have husI : (K.sampledEdgeChain N).arrangementMesh.toPlaneComplex.cellCarrier u ⊆
-        K.cellCarrier (K.edgeAt i).1 := by
+        K.cellCarrier (K.edgeAt i).val := by
       simpa [sampledEdgeArrangement, hi] using hus
     have hparam := K.sampledFace_parameter_diameter N i huA husI hx hy
     have hxline := K.lineMap_edgeParameter_eq i (husI hx)

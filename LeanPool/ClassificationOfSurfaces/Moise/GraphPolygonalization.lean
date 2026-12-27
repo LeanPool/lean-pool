@@ -76,14 +76,14 @@ theorem exists_lastExitData {γ : ℝ → Plane} {center : Plane} {radius : ℝ}
     rw [hstart, Metric.mem_closedBall, dist_self]
     exact hradius.le
   obtain ⟨t, htE, htGreatest⟩ := hEcompact.exists_isGreatest hEne
-  have htmem : t.1 ∈ Set.Icc (0 : ℝ) 1 := t.2
-  have htlt : t.1 < 1 := by
+  have htmem : t.val ∈ Set.Icc (0 : ℝ) 1 := t.property
+  have htlt : t.val < 1 := by
     apply lt_of_le_of_ne htmem.2
     intro ht1
     apply hfinish
-    change γ t.1 ∈ Metric.closedBall center radius at htE
+    change γ t.val ∈ Metric.closedBall center radius at htE
     rwa [ht1] at htE
-  have htpos : 0 < t.1 := by
+  have htpos : 0 < t.val := by
     have hcont0 := (Metric.continuousWithinAt_iff.mp (hcont 0 (by norm_num)))
       radius hradius
     obtain ⟨δ, hδ, hclose⟩ := hcont0
@@ -94,7 +94,7 @@ theorem exists_lastExitData {γ : ℝ → Plane} {center : Plane} {radius : ℝ}
     let dI : I := ⟨d, ⟨hd.le, hd1⟩⟩
     have hdclose : dist (γ d) center < radius := by
       rw [← hstart]
-      apply hclose dI.2
+      apply hclose dI.property
       change dist d 0 < δ
       rw [Real.dist_eq, sub_zero, abs_of_pos hd]
       exact hdδ
@@ -102,50 +102,50 @@ theorem exists_lastExitData {γ : ℝ → Plane} {center : Plane} {radius : ℝ}
       exact Metric.mem_closedBall.mpr (le_of_lt hdclose)
     have hdt : dI ≤ t := htGreatest hdE
     exact hd.trans_le hdt
-  have hafter : ∀ u ∈ Set.Icc (0 : ℝ) 1, t.1 < u →
+  have hafter : ∀ u ∈ Set.Icc (0 : ℝ) 1, t.val < u →
       γ u ∉ Metric.closedBall center radius := by
     intro u hu htu huBall
     let uI : I := ⟨u, hu⟩
     have huE : uI ∈ E := huBall
     exact (not_le_of_gt htu) (htGreatest huE)
-  have htsphere : dist (γ t.1) center = radius := by
-    have htle : dist (γ t.1) center ≤ radius := by
+  have htsphere : dist (γ t.val) center = radius := by
+    have htle : dist (γ t.val) center ≤ radius := by
       exact Metric.mem_closedBall.mp htE
     apply le_antisymm htle
     by_contra hnot
-    have htinner : dist (γ t.1) center < radius := lt_of_not_ge hnot
-    let ε := radius - dist (γ t.1) center
+    have htinner : dist (γ t.val) center < radius := lt_of_not_ge hnot
+    let ε := radius - dist (γ t.val) center
     have hε : 0 < ε := sub_pos.mpr htinner
-    have hct := Metric.continuousWithinAt_iff.mp (hcont t.1 htmem) ε hε
+    have hct := Metric.continuousWithinAt_iff.mp (hcont t.val htmem) ε hε
     obtain ⟨δ, hδ, hclose⟩ := hct
-    let d : ℝ := min (δ / 2) ((1 - t.1) / 2)
+    let d : ℝ := min (δ / 2) ((1 - t.val) / 2)
     have hd : 0 < d := lt_min (half_pos hδ) (half_pos (sub_pos.mpr htlt))
     have hdδ : d < δ := (min_le_left _ _).trans_lt (half_lt_self hδ)
-    have hdend : d ≤ 1 - t.1 :=
+    have hdend : d ≤ 1 - t.val :=
       (min_le_right _ _).trans (half_le_self (sub_nonneg.mpr htmem.2))
-    let u := t.1 + d
+    let u := t.val + d
     have hu : u ∈ Set.Icc (0 : ℝ) 1 := by
       constructor
       · dsimp [u]
         linarith [htmem.1]
       · dsimp [u]
         linarith
-    have htu : t.1 < u := by dsimp [u]; linarith
-    have hdistut : dist u t.1 < δ := by
+    have htu : t.val < u := by dsimp [u]; linarith
+    have hdistut : dist u t.val < δ := by
       rw [Real.dist_eq]
-      have : u - t.1 = d := by simp only [add_sub_cancel_left, u]
+      have : u - t.val = d := by simp only [add_sub_cancel_left, u]
       rw [this, abs_of_pos hd]
       exact hdδ
-    have hγclose : dist (γ u) (γ t.1) < ε := hclose hu hdistut
+    have hγclose : dist (γ u) (γ t.val) < ε := hclose hu hdistut
     have huinner : dist (γ u) center < radius := by
       calc
-        dist (γ u) center ≤ dist (γ u) (γ t.1) + dist (γ t.1) center :=
+        dist (γ u) center ≤ dist (γ u) (γ t.val) + dist (γ t.val) center :=
           dist_triangle _ _ _
-        _ < ε + dist (γ t.1) center := by linarith
+        _ < ε + dist (γ t.val) center := by linarith
         _ = radius := by simp only [sub_add_cancel, ε]
     exact hafter u hu htu (Metric.mem_closedBall.mpr huinner.le)
   exact ⟨{
-    parameter := t.1
+    parameter := t.val
     parameter_mem := htmem
     parameter_pos := htpos
     parameter_lt_one := htlt
@@ -179,55 +179,55 @@ theorem exists_weakLastExitData {γ : ℝ → Plane} {center : Plane} {radius : 
     change γ 0 ∈ Metric.closedBall center radius
     rw [Metric.mem_closedBall, hstart]
   obtain ⟨t, htE, htGreatest⟩ := hEcompact.exists_isGreatest hEne
-  have htmem : t.1 ∈ Set.Icc (0 : ℝ) 1 := t.2
-  have htlt : t.1 < 1 := by
+  have htmem : t.val ∈ Set.Icc (0 : ℝ) 1 := t.property
+  have htlt : t.val < 1 := by
     apply lt_of_le_of_ne htmem.2
     intro ht1
     apply hfinish
-    change γ t.1 ∈ Metric.closedBall center radius at htE
+    change γ t.val ∈ Metric.closedBall center radius at htE
     rwa [ht1] at htE
-  have hafter : ∀ u ∈ Set.Icc (0 : ℝ) 1, t.1 < u →
+  have hafter : ∀ u ∈ Set.Icc (0 : ℝ) 1, t.val < u →
       γ u ∉ Metric.closedBall center radius := by
     intro u hu htu huBall
     let uI : I := ⟨u, hu⟩
     exact (not_le_of_gt htu) (htGreatest (show uI ∈ E from huBall))
-  have htsphere : dist (γ t.1) center = radius := by
-    have htle : dist (γ t.1) center ≤ radius := Metric.mem_closedBall.mp htE
+  have htsphere : dist (γ t.val) center = radius := by
+    have htle : dist (γ t.val) center ≤ radius := Metric.mem_closedBall.mp htE
     apply le_antisymm htle
     by_contra hnot
-    have htinner : dist (γ t.1) center < radius := lt_of_not_ge hnot
-    let ε := radius - dist (γ t.1) center
+    have htinner : dist (γ t.val) center < radius := lt_of_not_ge hnot
+    let ε := radius - dist (γ t.val) center
     have hε : 0 < ε := sub_pos.mpr htinner
     obtain ⟨δ, hδ, hclose⟩ :=
-      Metric.continuousWithinAt_iff.mp (hcont t.1 htmem) ε hε
-    let d : ℝ := min (δ / 2) ((1 - t.1) / 2)
+      Metric.continuousWithinAt_iff.mp (hcont t.val htmem) ε hε
+    let d : ℝ := min (δ / 2) ((1 - t.val) / 2)
     have hd : 0 < d := lt_min (half_pos hδ) (half_pos (sub_pos.mpr htlt))
     have hdδ : d < δ := (min_le_left _ _).trans_lt (half_lt_self hδ)
-    have hdend : d ≤ 1 - t.1 :=
+    have hdend : d ≤ 1 - t.val :=
       (min_le_right _ _).trans (half_le_self (sub_nonneg.mpr htmem.2))
-    let u := t.1 + d
+    let u := t.val + d
     have hu : u ∈ Set.Icc (0 : ℝ) 1 := by
       constructor
       · dsimp [u]
         linarith [htmem.1]
       · dsimp [u]
         linarith
-    have htu : t.1 < u := by dsimp [u]; linarith
-    have hdistut : dist u t.1 < δ := by
+    have htu : t.val < u := by dsimp [u]; linarith
+    have hdistut : dist u t.val < δ := by
       rw [Real.dist_eq]
-      have : u - t.1 = d := by simp only [add_sub_cancel_left, u]
+      have : u - t.val = d := by simp only [add_sub_cancel_left, u]
       rw [this, abs_of_pos hd]
       exact hdδ
-    have hγclose : dist (γ u) (γ t.1) < ε := hclose hu hdistut
+    have hγclose : dist (γ u) (γ t.val) < ε := hclose hu hdistut
     have huinner : dist (γ u) center < radius := by
       calc
-        dist (γ u) center ≤ dist (γ u) (γ t.1) + dist (γ t.1) center :=
+        dist (γ u) center ≤ dist (γ u) (γ t.val) + dist (γ t.val) center :=
           dist_triangle _ _ _
-        _ < ε + dist (γ t.1) center := by linarith
+        _ < ε + dist (γ t.val) center := by linarith
         _ = radius := by simp only [sub_add_cancel, ε]
     exact hafter u hu htu (Metric.mem_closedBall.mpr huinner.le)
   exact ⟨{
-    parameter := t.1
+    parameter := t.val
     parameter_mem := htmem
     parameter_lt_one := htlt
     on_sphere := htsphere
@@ -490,9 +490,9 @@ theorem Path.trans_injective_of_range_inter {X : Type*} [TopologicalSpace X]
     dsimp at hval
     linarith
   · let a : unitInterval := ⟨2 * s,
-      (unitInterval.mul_pos_mem_iff zero_lt_two).2 ⟨s.2.1, hs⟩⟩
+      (unitInterval.mul_pos_mem_iff zero_lt_two).2 ⟨s.property.1, hs⟩⟩
     let b : unitInterval := ⟨2 * t - 1,
-      unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 ht).le, t.2.2⟩⟩
+      unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 ht).le, t.property.2⟩⟩
     have hmem : γ a ∈ Set.range γ ∩ Set.range δ :=
       ⟨⟨a, rfl⟩, ⟨b, hst.symm⟩⟩
     have hjoin : γ a = y := by
@@ -506,9 +506,9 @@ theorem Path.trans_injective_of_range_inter {X : Type*} [TopologicalSpace X]
     dsimp [a, b] at ha' hb'
     linarith
   · let a : unitInterval := ⟨2 * t,
-      (unitInterval.mul_pos_mem_iff zero_lt_two).2 ⟨t.2.1, ht⟩⟩
+      (unitInterval.mul_pos_mem_iff zero_lt_two).2 ⟨t.property.1, ht⟩⟩
     let b : unitInterval := ⟨2 * s - 1,
-      unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 hs).le, s.2.2⟩⟩
+      unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 hs).le, s.property.2⟩⟩
     have hmem : γ a ∈ Set.range γ ∩ Set.range δ :=
       ⟨⟨a, rfl⟩, ⟨b, hst⟩⟩
     have hjoin : γ a = y := by
@@ -579,9 +579,9 @@ structure VertexDiskControl (h : Plane → Plane) where
   vertices_disjoint : ∀ v w : K.Vertex, v ≠ w →
     Disjoint (Metric.closedBall (h (K.position v)) radius)
       (Metric.closedBall (h (K.position w)) radius)
-  avoids_nonincident_edge : ∀ v : K.Vertex, ∀ e : K.EdgeFace, v ∉ e.1 →
+  avoids_nonincident_edge : ∀ v : K.Vertex, ∀ e : K.EdgeFace, v ∉ e.val →
     Disjoint (Metric.closedBall (h (K.position v)) radius)
-      (Metric.cthickening radius (h '' K.cellCarrier e.1))
+      (Metric.cthickening radius (h '' K.cellCarrier e.val))
 
 /-- The `edgeCurve` declaration. -/
 noncomputable def edgeCurve (h : Plane → Plane)
@@ -651,9 +651,9 @@ theorem exists_vertexDiskControl
     | some (Sum.inl (v, w)), δ => v = w ∨
         Disjoint (Metric.cthickening δ (h '' K.cellCarrier {v}))
           (Metric.cthickening δ (h '' K.cellCarrier {w}))
-    | some (Sum.inr (v, e)), δ => v ∈ e.1 ∨
+    | some (Sum.inr (v, e)), δ => v ∈ e.val ∨
         Disjoint (Metric.cthickening δ (h '' K.cellCarrier {v}))
-          (Metric.cthickening δ (h '' K.cellCarrier e.1))
+          (Metric.cthickening δ (h '' K.cellCarrier e.val))
   have hlocal : ∀ i : I, ∃ ε : ℝ, 0 < ε ∧
       ∀ δ : ℝ, 0 < δ → δ < ε → P i δ := by
     intro c
@@ -667,10 +667,10 @@ theorem exists_vertexDiskControl
           refine ⟨ε, hε, fun δ hδ hδε => Or.inr ?_⟩
           exact hdis.mono (Metric.cthickening_subset_thickening' hε hδε _)
             (Metric.cthickening_subset_thickening' hε hδε _)
-      · by_cases hve : v ∈ e.1
+      · by_cases hve : v ∈ e.val
         · exact ⟨1, by norm_num, fun _ _ _ => Or.inl hve⟩
-        · have he : e.1 ∈ K.simplexes := (Finset.mem_filter.mp e.2).1
-          have hdisFaces : Disjoint ({v} : Finset K.Vertex) e.1 := by
+        · have he : e.val ∈ K.simplexes := (Finset.mem_filter.mp e.property).1
+          have hdisFaces : Disjoint ({v} : Finset K.Vertex) e.val := by
             exact Finset.disjoint_singleton_left.mpr hve
           obtain ⟨ε, hε, hdis⟩ := K.exists_disjoint_image_face_thickenings
             hcont hinj (hvertex v) he hdisFaces
@@ -845,7 +845,7 @@ theorem openSegments_disjoint_of_ne
       (openSegment ℝ (K.position (K.edgeFirst j)) (K.position (K.edgeSecond j))) := by
   rw [Set.disjoint_left]
   intro x hxi hxj
-  have hxiSeg : x ∈ K.cellCarrier (K.edgeAt i).1 := by
+  have hxiSeg : x ∈ K.cellCarrier (K.edgeAt i).val := by
     rw [K.edgeAt_eq, PlaneComplex.cellCarrier]
     have himage : K.position ''
         (({K.edgeFirst i, K.edgeSecond i} : Finset K.Vertex) : Set K.Vertex) =
@@ -854,7 +854,7 @@ theorem openSegments_disjoint_of_ne
       simp
     rw [himage, convexHull_pair]
     exact openSegment_subset_segment ℝ _ _ hxi
-  have hxjSeg : x ∈ K.cellCarrier (K.edgeAt j).1 := by
+  have hxjSeg : x ∈ K.cellCarrier (K.edgeAt j).val := by
     rw [K.edgeAt_eq, PlaneComplex.cellCarrier]
     have himage : K.position ''
         (({K.edgeFirst j, K.edgeSecond j} : Finset K.Vertex) : Set K.Vertex) =
@@ -863,38 +863,38 @@ theorem openSegments_disjoint_of_ne
       simp
     rw [himage, convexHull_pair]
     exact openSegment_subset_segment ℝ _ _ hxj
-  have hxInter : x ∈ K.cellCarrier ((K.edgeAt i).1 ∩ (K.edgeAt j).1) := by
-    have hface := K.face_inter (K.edgeAt i).1 (K.edgeAt_mem_simplexes i)
-      (K.edgeAt j).1 (K.edgeAt_mem_simplexes j)
-    have hxPair : x ∈ K.cellCarrier (K.edgeAt i).1 ∩
-        K.cellCarrier (K.edgeAt j).1 := ⟨hxiSeg, hxjSeg⟩
-    change x ∈ convexHull ℝ (K.position '' ((K.edgeAt i).1 : Set K.Vertex)) ∩
-      convexHull ℝ (K.position '' ((K.edgeAt j).1 : Set K.Vertex)) at hxPair
+  have hxInter : x ∈ K.cellCarrier ((K.edgeAt i).val ∩ (K.edgeAt j).val) := by
+    have hface := K.face_inter (K.edgeAt i).val (K.edgeAt_mem_simplexes i)
+      (K.edgeAt j).val (K.edgeAt_mem_simplexes j)
+    have hxPair : x ∈ K.cellCarrier (K.edgeAt i).val ∩
+        K.cellCarrier (K.edgeAt j).val := ⟨hxiSeg, hxjSeg⟩
+    change x ∈ convexHull ℝ (K.position '' ((K.edgeAt i).val : Set K.Vertex)) ∩
+      convexHull ℝ (K.position '' ((K.edgeAt j).val : Set K.Vertex)) at hxPair
     rw [hface] at hxPair
     exact hxPair
-  have hinterCard : ((K.edgeAt i).1 ∩ (K.edgeAt j).1).card ≤ 1 := by
+  have hinterCard : ((K.edgeAt i).val ∩ (K.edgeAt j).val).card ≤ 1 := by
     by_contra hnot
-    have hcard : ((K.edgeAt i).1 ∩ (K.edgeAt j).1).card = 2 := by
+    have hcard : ((K.edgeAt i).val ∩ (K.edgeAt j).val).card = 2 := by
       have hle := Finset.card_le_card (Finset.inter_subset_left :
-        (K.edgeAt i).1 ∩ (K.edgeAt j).1 ⊆ (K.edgeAt i).1)
+        (K.edgeAt i).val ∩ (K.edgeAt j).val ⊆ (K.edgeAt i).val)
       rw [K.edgeAt_card i] at hle
       omega
-    have hiEq : (K.edgeAt i).1 ∩ (K.edgeAt j).1 = (K.edgeAt i).1 :=
+    have hiEq : (K.edgeAt i).val ∩ (K.edgeAt j).val = (K.edgeAt i).val :=
       Finset.eq_of_subset_of_card_le Finset.inter_subset_left (by
         rw [K.edgeAt_card i, hcard])
-    have hjEq : (K.edgeAt i).1 ∩ (K.edgeAt j).1 = (K.edgeAt j).1 :=
+    have hjEq : (K.edgeAt i).val ∩ (K.edgeAt j).val = (K.edgeAt j).val :=
       Finset.eq_of_subset_of_card_le Finset.inter_subset_right (by
         rw [K.edgeAt_card j, hcard])
     apply hij
     apply K.edgeEquiv.symm.injective
     apply Subtype.ext
     exact hiEq.symm.trans hjEq
-  have hinterNonempty : ((K.edgeAt i).1 ∩ (K.edgeAt j).1).Nonempty := by
+  have hinterNonempty : ((K.edgeAt i).val ∩ (K.edgeAt j).val).Nonempty := by
     by_contra hempty
     have hinterEmpty := Finset.not_nonempty_iff_eq_empty.mp hempty
     rw [hinterEmpty, PlaneComplex.cellCarrier] at hxInter
     simp at hxInter
-  have hinterOne : ((K.edgeAt i).1 ∩ (K.edgeAt j).1).card = 1 := by
+  have hinterOne : ((K.edgeAt i).val ∩ (K.edgeAt j).val).card = 1 := by
     exact le_antisymm hinterCard (Finset.one_le_card.mpr hinterNonempty)
   obtain ⟨v, hv⟩ := Finset.card_eq_one.mp hinterOne
   have hxv : x = K.position v := by
@@ -902,8 +902,8 @@ theorem openSegments_disjoint_of_ne
     simpa using hxInter
   rw [openSegment_eq_image_lineMap] at hxi
   obtain ⟨t, ht, htx⟩ := hxi
-  have hvi : v ∈ (K.edgeAt i).1 := by
-    have : v ∈ (K.edgeAt i).1 ∩ (K.edgeAt j).1 := by rw [hv]; simp
+  have hvi : v ∈ (K.edgeAt i).val := by
+    have : v ∈ (K.edgeAt i).val ∩ (K.edgeAt j).val := by rw [hv]; simp
     exact Finset.mem_of_mem_inter_left this
   rw [K.edgeAt_eq] at hvi
   simp only [Finset.mem_insert, Finset.mem_singleton] at hvi
@@ -1091,7 +1091,7 @@ structure CentralPolygonalArc {h : Plane → Plane} (hcont : ContinuousOn h K.su
   /-- The `data` declaration. -/
   data : BrokenLineData
     (Metric.thickening C.radius (K.edgeTrim hcont D i).centralCarrier ∩
-      convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).1))
+      convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).val))
   start_eq : data.start = K.edgeCurve h i (K.edgeTrim hcont D i).left
   finish_eq : data.finish = K.edgeCurve h i (K.edgeTrim hcont D i).right
 
@@ -1109,7 +1109,7 @@ theorem exists_centralPolygonalArc {h : Plane → Plane}
       (EdgeTrimData.left_mem_centralCarrier K hcont D i)
       (EdgeTrimData.right_mem_centralCarrier K hcont D i) C.radius_pos
   obtain ⟨B, hstart, hfinish⟩ := BrokenLineData.exists_data_of_joined hjoined
-  have hcentral : A ⊆ h '' K.cellCarrier (K.edgeAt i).1 := by
+  have hcentral : A ⊆ h '' K.cellCarrier (K.edgeAt i).val := by
     rintro y ⟨t, ht, rfl⟩
     refine ⟨AffineMap.lineMap (K.position (K.edgeFirst i))
         (K.position (K.edgeSecond i)) t, ?_, rfl⟩
@@ -1176,7 +1176,7 @@ theorem resolvedCarrier_subset_tube (A : K.CentralPolygonalArc hcont D C i) :
 theorem resolvedCarrier_subset_edgeConvexHull
     (A : K.CentralPolygonalArc hcont D C i) :
     A.data.resolvedCarrier ⊆
-      convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).1) := by
+      convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).val) := by
   apply (A.data.resolvedCarrier_subset ?_).trans Set.inter_subset_right
   rw [A.start_eq]
   refine ⟨Metric.self_subset_thickening C.radius_pos _
@@ -1314,9 +1314,9 @@ theorem exists_parameterization (A : K.CentralPolygonalArc hcont D C i) :
       exact card_le_two_of_cellCarrier_subset_face hs ht (hSgraph t ht) hst
     source_vertex_mem := by
       intro v
-      change L.position v.1 ∈ (PlaneComplex.active L).support
+      change L.position v.val ∈ (PlaneComplex.active L).support
       rw [L.active_support]
-      exact v.2
+      exact v.property
     curve_eq := by intro t; rfl
     continuousOn := hcurveCont
     injectiveOn := hcurveInj
@@ -1391,7 +1391,7 @@ theorem trimmedCarrier_avoids_second
 
 theorem trimmedCarrier_avoids_nonincident
     (A : K.CentralPolygonalArc hcont D C i) (v : K.Vertex)
-    (hv : v ∉ (K.edgeAt i).1) :
+    (hv : v ∉ (K.edgeAt i).val) :
     Disjoint (Metric.closedBall (h (K.position v)) D.radius) A.trimmedCarrier := by
   apply (D.avoids_nonincident_edge v (K.edgeAt i) hv).mono_right
   apply A.trimmedCarrier_subset_resolvedCarrier.trans
@@ -1438,32 +1438,32 @@ edge.  In particular, simultaneous finite graph approximation preserves any conv
 as the model half-plane. -/
 theorem completeCarrier_subset_edgeConvexHull
     (A : K.CentralPolygonalArc hcont D C i) :
-    A.completeCarrier ⊆ convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).1) := by
-  have hconvex : Convex ℝ (convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).1)) :=
+    A.completeCarrier ⊆ convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).val) := by
+  have hconvex : Convex ℝ (convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).val)) :=
     convex_convexHull ℝ _
   have hfirstSource : K.position (K.edgeFirst i) ∈
-      K.cellCarrier (K.edgeAt i).1 := by
+      K.cellCarrier (K.edgeAt i).val := by
     rw [K.edgeAt_eq, PlaneComplex.cellCarrier]
     exact subset_convexHull ℝ _ ⟨K.edgeFirst i, by simp only [Finset.coe_insert,
       Finset.coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff, true_or], rfl⟩
   have hsecondSource : K.position (K.edgeSecond i) ∈
-      K.cellCarrier (K.edgeAt i).1 := by
+      K.cellCarrier (K.edgeAt i).val := by
     rw [K.edgeAt_eq, PlaneComplex.cellCarrier]
     exact subset_convexHull ℝ _ ⟨K.edgeSecond i, by simp only [Finset.coe_insert,
       Finset.coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff, or_true], rfl⟩
   have hfirst : h (K.position (K.edgeFirst i)) ∈
-      convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).1) :=
+      convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).val) :=
     subset_convexHull ℝ _ ⟨_, hfirstSource, rfl⟩
   have hsecond : h (K.position (K.edgeSecond i)) ∈
-      convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).1) :=
+      convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).val) :=
     subset_convexHull ℝ _ ⟨_, hsecondSource, rfl⟩
   have hleft : A.leftEndpoint ∈
-      convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).1) :=
+      convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).val) :=
     A.resolvedCarrier_subset_edgeConvexHull
       (A.trimmedCarrier_subset_resolvedCarrier
         ⟨A.exitData.left, ⟨le_rfl, A.exitData.left_lt_right.le⟩, rfl⟩)
   have hright : A.rightEndpoint ∈
-      convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).1) :=
+      convexHull ℝ (h '' K.cellCarrier (K.edgeAt i).val) :=
     A.resolvedCarrier_subset_edgeConvexHull
       (A.trimmedCarrier_subset_resolvedCarrier
         ⟨A.exitData.right, ⟨A.exitData.left_lt_right.le, le_rfl⟩, rfl⟩)
@@ -1763,7 +1763,7 @@ theorem disjoint_leftSpoke_trimmedCarrier {j : Fin (Fintype.card K.EdgeFace)}
   rw [Set.disjoint_left]
   intro x hxSpoke hxTrim
   have hxBall := A.leftSpoke_subset_disk hxSpoke
-  by_cases hv : K.edgeFirst i ∈ (K.edgeAt j).1
+  by_cases hv : K.edgeFirst i ∈ (K.edgeAt j).val
   · rw [K.edgeAt_eq] at hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
     rcases hv with hv | hv
@@ -1803,7 +1803,7 @@ theorem disjoint_rightSpoke_trimmedCarrier {j : Fin (Fintype.card K.EdgeFace)}
   have hxBall := A.rightSpoke_subset_disk hxSpoke
   have hxSpoke' : x ∈ segment ℝ (h (K.position (K.edgeSecond i))) A.rightEndpoint := by
     rwa [segment_symm]
-  by_cases hv : K.edgeSecond i ∈ (K.edgeAt j).1
+  by_cases hv : K.edgeSecond i ∈ (K.edgeAt j).val
   · rw [K.edgeAt_eq] at hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
     rcases hv with hv | hv
@@ -1925,7 +1925,7 @@ theorem disjoint_interiorCarrier {j : Fin (Fintype.card K.EdgeFace)}
 
 theorem completeCarrier_avoids_nonincident
     (A : K.CentralPolygonalArc hcont D C i) (v : K.Vertex)
-    (hv : v ∉ (K.edgeAt i).1) :
+    (hv : v ∉ (K.edgeAt i).val) :
     Disjoint (Metric.closedBall (h (K.position v)) D.radius) A.completeCarrier := by
   have hvFirst : v ≠ K.edgeFirst i := by
     intro heq
@@ -2204,7 +2204,7 @@ theorem edgeReplacementMap_continuous {h : Plane → Plane}
 theorem edgeReplacementMap_image_cellCarrier {h : Plane → Plane}
     (hcont : ContinuousOn h K.support) (D : K.VertexDiskControl h)
     (C : K.CentralTubeControl hcont D) (i : Fin (Fintype.card K.EdgeFace)) :
-    K.edgeReplacementMap hcont D C i '' K.cellCarrier (K.edgeAt i).1 =
+    K.edgeReplacementMap hcont D C i '' K.cellCarrier (K.edgeAt i).val =
       (K.replacementArc hcont D C i).completeCarrier := by
   rw [← (K.replacementArc hcont D C i).range_completePath]
   apply Set.Subset.antisymm
@@ -2217,7 +2217,7 @@ theorem edgeReplacementMap_image_cellCarrier {h : Plane → Plane}
   · rintro y ⟨t, rfl⟩
     let x := AffineMap.lineMap (K.position (K.edgeFirst i))
       (K.position (K.edgeSecond i)) (t : ℝ)
-    have hx : x ∈ K.cellCarrier (K.edgeAt i).1 := by
+    have hx : x ∈ K.cellCarrier (K.edgeAt i).val := by
       rw [K.edgeAt_eq, PlaneComplex.cellCarrier]
       have himage : K.position ''
           (({K.edgeFirst i, K.edgeSecond i} : Finset K.Vertex) : Set K.Vertex) =
@@ -2227,14 +2227,14 @@ theorem edgeReplacementMap_image_cellCarrier {h : Plane → Plane}
           Set.image_singleton,
     Set.mem_insert_iff, Set.mem_singleton_iff]
       rw [himage, convexHull_pair]
-      exact lineMap_mem_segment ℝ _ _ t.2
+      exact lineMap_mem_segment ℝ _ _ t.property
     refine ⟨x, hx, ?_⟩
     change (K.replacementArc hcont D C i).completePath.extend (K.edgeParameter i x) =
       (K.replacementArc hcont D C i).completePath t
     have hparam : K.edgeParameter i x = (t : ℝ) := by
       exact K.edgeParameter_lineMap i t
     rw [hparam]
-    exact Path.extend_apply _ t.2
+    exact Path.extend_apply _ t.property
 
 /-- The `IsGraphVertexPoint` declaration. -/
 def IsGraphVertexPoint (x : Plane) : Prop :=
@@ -2242,13 +2242,13 @@ def IsGraphVertexPoint (x : Plane) : Prop :=
 
 /-- The `edgeIndexAt` declaration. -/
 noncomputable def edgeIndexAt (x : Plane)
-    (hx : ∃ i : Fin (Fintype.card K.EdgeFace), x ∈ K.cellCarrier (K.edgeAt i).1) :
+    (hx : ∃ i : Fin (Fintype.card K.EdgeFace), x ∈ K.cellCarrier (K.edgeAt i).val) :
     Fin (Fintype.card K.EdgeFace) :=
   Classical.choose hx
 
 theorem edgeIndexAt_spec (x : Plane)
-    (hx : ∃ i : Fin (Fintype.card K.EdgeFace), x ∈ K.cellCarrier (K.edgeAt i).1) :
-    x ∈ K.cellCarrier (K.edgeAt (K.edgeIndexAt x hx)).1 :=
+    (hx : ∃ i : Fin (Fintype.card K.EdgeFace), x ∈ K.cellCarrier (K.edgeAt i).val) :
+    x ∈ K.cellCarrier (K.edgeAt (K.edgeIndexAt x hx)).val :=
   Classical.choose_spec hx
 
 /-- The simultaneous replacement map.  Active graph vertices are handled first; every other
@@ -2260,7 +2260,7 @@ noncomputable def graphReplacementMap {h : Plane → Plane}
     classical
     exact if K.IsGraphVertexPoint x then h x
       else if hx : ∃ i : Fin (Fintype.card K.EdgeFace),
-          x ∈ K.cellCarrier (K.edgeAt i).1 then
+          x ∈ K.cellCarrier (K.edgeAt i).val then
         K.edgeReplacementMap hcont D C (K.edgeIndexAt x hx) x
       else h x
 
@@ -2274,19 +2274,19 @@ theorem graphReplacementMap_vertex {h : Plane → Plane}
 
 private theorem mem_openSegment_of_mem_edge_not_vertex
     {x : Plane} (i : Fin (Fintype.card K.EdgeFace))
-    (hx : x ∈ K.cellCarrier (K.edgeAt i).1) (hnv : ¬K.IsGraphVertexPoint x) :
+    (hx : x ∈ K.cellCarrier (K.edgeAt i).val) (hnv : ¬K.IsGraphVertexPoint x) :
     x ∈ openSegment ℝ (K.position (K.edgeFirst i)) (K.position (K.edgeSecond i)) := by
   apply mem_openSegment_of_ne_left_right
   · intro hxFirst
     apply hnv
     refine ⟨K.edgeFirst i, ?_, hxFirst.symm⟩
-    exact K.down_closed (K.edgeAt i).1 (K.edgeAt_mem_simplexes i) {K.edgeFirst i}
+    exact K.down_closed (K.edgeAt i).val (K.edgeAt_mem_simplexes i) {K.edgeFirst i}
       (by simp only [K.edgeAt_eq, Finset.singleton_subset_iff, Finset.mem_insert,
         Finset.mem_singleton, true_or]) (Finset.singleton_nonempty _)
   · intro hxSecond
     apply hnv
     refine ⟨K.edgeSecond i, ?_, hxSecond.symm⟩
-    exact K.down_closed (K.edgeAt i).1 (K.edgeAt_mem_simplexes i) {K.edgeSecond i}
+    exact K.down_closed (K.edgeAt i).val (K.edgeAt_mem_simplexes i) {K.edgeSecond i}
       (by simp only [K.edgeAt_eq, Finset.subset_insert]) (Finset.singleton_nonempty _)
   · rw [← convexHull_pair]
     rw [K.edgeAt_eq, PlaneComplex.cellCarrier] at hx
@@ -2301,8 +2301,8 @@ private theorem mem_openSegment_of_mem_edge_not_vertex
 
 theorem edgeIndexAt_eq_of_not_vertex {x : Plane}
     (hnv : ¬K.IsGraphVertexPoint x)
-    (hx : ∃ i : Fin (Fintype.card K.EdgeFace), x ∈ K.cellCarrier (K.edgeAt i).1)
-    (i : Fin (Fintype.card K.EdgeFace)) (hxi : x ∈ K.cellCarrier (K.edgeAt i).1) :
+    (hx : ∃ i : Fin (Fintype.card K.EdgeFace), x ∈ K.cellCarrier (K.edgeAt i).val)
+    (i : Fin (Fintype.card K.EdgeFace)) (hxi : x ∈ K.cellCarrier (K.edgeAt i).val) :
     K.edgeIndexAt x hx = i := by
   by_contra hne
   exact Set.disjoint_left.mp (K.openSegments_disjoint_of_ne hne)
@@ -2313,10 +2313,10 @@ theorem graphReplacementMap_eq_edge {h : Plane → Plane}
     (hcont : ContinuousOn h K.support) (D : K.VertexDiskControl h)
     (C : K.CentralTubeControl hcont D) {x : Plane}
     (hnv : ¬K.IsGraphVertexPoint x) (i : Fin (Fintype.card K.EdgeFace))
-    (hxi : x ∈ K.cellCarrier (K.edgeAt i).1) :
+    (hxi : x ∈ K.cellCarrier (K.edgeAt i).val) :
     K.graphReplacementMap hcont D C x = K.edgeReplacementMap hcont D C i x := by
   classical
-  let hx : ∃ j : Fin (Fintype.card K.EdgeFace), x ∈ K.cellCarrier (K.edgeAt j).1 := ⟨i, hxi⟩
+  let hx : ∃ j : Fin (Fintype.card K.EdgeFace), x ∈ K.cellCarrier (K.edgeAt j).val := ⟨i, hxi⟩
   rw [graphReplacementMap, ite_eq_right hnv, dite_eq_left hx,
     K.edgeIndexAt_eq_of_not_vertex hnv hx i hxi]
 
@@ -2324,7 +2324,7 @@ theorem graphReplacementMap_eq_edge_on_cellCarrier {h : Plane → Plane}
     (hcont : ContinuousOn h K.support) (D : K.VertexDiskControl h)
     (C : K.CentralTubeControl hcont D) (i : Fin (Fintype.card K.EdgeFace)) :
     Set.EqOn (K.graphReplacementMap hcont D C)
-      (K.edgeReplacementMap hcont D C i) (K.cellCarrier (K.edgeAt i).1) := by
+      (K.edgeReplacementMap hcont D C i) (K.cellCarrier (K.edgeAt i).val) := by
   intro x hx
   by_cases hnv : ¬K.IsGraphVertexPoint x
   · exact K.graphReplacementMap_eq_edge hcont D C hnv i hx
@@ -2332,19 +2332,19 @@ theorem graphReplacementMap_eq_edge_on_cellCarrier {h : Plane → Plane}
     obtain ⟨v, hvface, rfl⟩ := hnv
     have hvCarrier : K.position v ∈ K.cellCarrier ({v} : Finset K.Vertex) := by
       exact subset_convexHull ℝ _ ⟨v, Finset.mem_singleton_self _, rfl⟩
-    have hvEdge : v ∈ (K.edgeAt i).1 := by
+    have hvEdge : v ∈ (K.edgeAt i).val := by
       by_contra hvnot
-      have hinter : ({v} : Finset K.Vertex) ∩ (K.edgeAt i).1 = ∅ := by
+      have hinter : ({v} : Finset K.Vertex) ∩ (K.edgeAt i).val = ∅ := by
         ext w
         simp [hvnot]
       have hp : K.position v ∈ K.cellCarrier
-          (({v} : Finset K.Vertex) ∩ (K.edgeAt i).1) := by
+          (({v} : Finset K.Vertex) ∩ (K.edgeAt i).val) := by
         have hface := K.face_inter ({v} : Finset K.Vertex) hvface
-          (K.edgeAt i).1 (K.edgeAt_mem_simplexes i)
+          (K.edgeAt i).val (K.edgeAt_mem_simplexes i)
         have : K.position v ∈ K.cellCarrier ({v} : Finset K.Vertex) ∩
-            K.cellCarrier (K.edgeAt i).1 := ⟨hvCarrier, hx⟩
+            K.cellCarrier (K.edgeAt i).val := ⟨hvCarrier, hx⟩
         change K.position v ∈ convexHull ℝ (K.position '' ({v} : Finset K.Vertex)) ∩
-          convexHull ℝ (K.position '' ((K.edgeAt i).1 : Set K.Vertex)) at this
+          convexHull ℝ (K.position '' ((K.edgeAt i).val : Set K.Vertex)) at this
         rw [hface] at this
         exact this
       rw [hinter, PlaneComplex.cellCarrier] at hp
@@ -2360,7 +2360,7 @@ theorem graphReplacementMap_eq_edge_on_cellCarrier {h : Plane → Plane}
 theorem vertexPoint_or_exists_edge_of_mem_support
     (hgraph : ∀ s ∈ K.simplexes, s.card ≤ 2) {x : Plane} (hx : x ∈ K.support) :
     K.IsGraphVertexPoint x ∨
-      ∃ i : Fin (Fintype.card K.EdgeFace), x ∈ K.cellCarrier (K.edgeAt i).1 := by
+      ∃ i : Fin (Fintype.card K.EdgeFace), x ∈ K.cellCarrier (K.edgeAt i).val := by
   rw [PlaneComplex.support] at hx
   simp only [Set.mem_iUnion] at hx
   obtain ⟨s, hs, hxs⟩ := hx
@@ -2408,7 +2408,7 @@ theorem graphReplacementMap_mem_targetConvexHull
 theorem edgeReplacementMap_eq_path {h : Plane → Plane}
     (hcont : ContinuousOn h K.support) (D : K.VertexDiskControl h)
     (C : K.CentralTubeControl hcont D) (i : Fin (Fintype.card K.EdgeFace))
-    {x : Plane} (hx : x ∈ K.cellCarrier (K.edgeAt i).1) :
+    {x : Plane} (hx : x ∈ K.cellCarrier (K.edgeAt i).val) :
     K.edgeReplacementMap hcont D C i x =
       (K.replacementArc hcont D C i).completePath
         ⟨K.edgeParameter i x, K.edgeParameter_mem_Icc i hx⟩ := by
@@ -2417,7 +2417,7 @@ theorem edgeReplacementMap_eq_path {h : Plane → Plane}
 theorem edgeReplacementMap_eq_left {h : Plane → Plane}
     (hcont : ContinuousOn h K.support) (D : K.VertexDiskControl h)
     (C : K.CentralTubeControl hcont D) (i : Fin (Fintype.card K.EdgeFace))
-    {x : Plane} (hx : x ∈ K.cellCarrier (K.edgeAt i).1)
+    {x : Plane} (hx : x ∈ K.cellCarrier (K.edgeAt i).val)
     (ht : K.edgeParameter i x ≤ (1 / 2 : ℝ)) :
     K.edgeReplacementMap hcont D C i x =
       AffineMap.lineMap (h (K.position (K.edgeFirst i)))
@@ -2437,7 +2437,7 @@ theorem edgeReplacementMap_eq_left {h : Plane → Plane}
 theorem edgeReplacementMap_eq_middle {h : Plane → Plane}
     (hcont : ContinuousOn h K.support) (D : K.VertexDiskControl h)
     (C : K.CentralTubeControl hcont D) (i : Fin (Fintype.card K.EdgeFace))
-    {x : Plane} (hx : x ∈ K.cellCarrier (K.edgeAt i).1)
+    {x : Plane} (hx : x ∈ K.cellCarrier (K.edgeAt i).val)
     (ht0 : (1 / 2 : ℝ) ≤ K.edgeParameter i x)
     (ht1 : K.edgeParameter i x ≤ (3 / 4 : ℝ)) :
     K.edgeReplacementMap hcont D C i x =
@@ -2471,7 +2471,7 @@ theorem edgeReplacementMap_eq_middle {h : Plane → Plane}
 theorem edgeReplacementMap_eq_right {h : Plane → Plane}
     (hcont : ContinuousOn h K.support) (D : K.VertexDiskControl h)
     (C : K.CentralTubeControl hcont D) (i : Fin (Fintype.card K.EdgeFace))
-    {x : Plane} (hx : x ∈ K.cellCarrier (K.edgeAt i).1)
+    {x : Plane} (hx : x ∈ K.cellCarrier (K.edgeAt i).val)
     (ht : (3 / 4 : ℝ) ≤ K.edgeParameter i x) :
     K.edgeReplacementMap hcont D C i x =
       AffineMap.lineMap (K.replacementArc hcont D C i).rightEndpoint
@@ -2496,7 +2496,7 @@ theorem edgeReplacementMap_eq_right {h : Plane → Plane}
 theorem graphReplacementMap_affineOn_left {h : Plane → Plane}
     (hcont : ContinuousOn h K.support) (D : K.VertexDiskControl h)
     (C : K.CentralTubeControl hcont D) (i : Fin (Fintype.card K.EdgeFace))
-    {E : Set Plane} (hE : E ⊆ K.cellCarrier (K.edgeAt i).1)
+    {E : Set Plane} (hE : E ⊆ K.cellCarrier (K.edgeAt i).val)
     (hle : ∀ x ∈ E, K.edgeParameter i x ≤ (1 / 2 : ℝ)) :
     IsAffineOn (K.graphReplacementMap hcont D C) E := by
   let scalar : Plane →ᵃ[ℝ] ℝ := (2 : ℝ) • K.edgeParameter i
@@ -2512,7 +2512,7 @@ theorem graphReplacementMap_affineOn_left {h : Plane → Plane}
 theorem graphReplacementMap_affineOn_right {h : Plane → Plane}
     (hcont : ContinuousOn h K.support) (D : K.VertexDiskControl h)
     (C : K.CentralTubeControl hcont D) (i : Fin (Fintype.card K.EdgeFace))
-    {E : Set Plane} (hE : E ⊆ K.cellCarrier (K.edgeAt i).1)
+    {E : Set Plane} (hE : E ⊆ K.cellCarrier (K.edgeAt i).val)
     (hge : ∀ x ∈ E, (3 / 4 : ℝ) ≤ K.edgeParameter i x) :
     IsAffineOn (K.graphReplacementMap hcont D C) E := by
   let scalar : Plane →ᵃ[ℝ] ℝ :=
@@ -2532,7 +2532,7 @@ theorem graphReplacementMap_affineOn_middle {h : Plane → Plane}
     {u : Finset (K.graphReplacementSubdivision hcont D C).Vertex}
     (hu : u ∈ (K.graphReplacementSubdivision hcont D C).simplexes)
     (hui : (K.graphReplacementSubdivision hcont D C).cellCarrier u ⊆
-      K.cellCarrier (K.edgeAt i).1)
+      K.cellCarrier (K.edgeAt i).val)
     (hmid0 : ∀ x ∈ (K.graphReplacementSubdivision hcont D C).cellCarrier u,
       (1 / 2 : ℝ) ≤ K.edgeParameter i x)
     (hmid1 : ∀ x ∈ (K.graphReplacementSubdivision hcont D C).cellCarrier u,
@@ -2738,7 +2738,7 @@ theorem graphReplacementMap_affineOn_subdivision {h : Plane → Plane}
     rfl
   · have htEdge : t ∈ K.edges := Finset.mem_filter.mpr ⟨ht, httwo⟩
     obtain ⟨i, hi⟩ := K.exists_edgeAt ⟨t, htEdge⟩
-    have hti : t = (K.edgeAt i).1 := congrArg Subtype.val hi.symm
+    have hti : t = (K.edgeAt i).val := congrArg Subtype.val hi.symm
     subst t
     rcases K.graphReplacementFace_piece hcont D C i hu with hleft | hmiddle | hright
     · exact K.graphReplacementMap_affineOn_left hcont D C i hut hleft
@@ -2759,7 +2759,7 @@ theorem graphReplacementMap_isPL {h : Plane → Plane}
 theorem edgeReplacementMap_mem_interiorCarrier {h : Plane → Plane}
     (hcont : ContinuousOn h K.support) (D : K.VertexDiskControl h)
     (C : K.CentralTubeControl hcont D) (i : Fin (Fintype.card K.EdgeFace))
-    {x : Plane} (hx : x ∈ K.cellCarrier (K.edgeAt i).1)
+    {x : Plane} (hx : x ∈ K.cellCarrier (K.edgeAt i).val)
     (hnv : ¬K.IsGraphVertexPoint x) :
     K.edgeReplacementMap hcont D C i x ∈
       (K.replacementArc hcont D C i).interiorCarrier := by
@@ -2781,7 +2781,7 @@ theorem edgeReplacementMap_mem_interiorCarrier {h : Plane → Plane}
       (A.completePath_injective hzero)
     apply hnv
     refine ⟨K.edgeFirst i, ?_, ?_⟩
-    · exact K.down_closed (K.edgeAt i).1 (K.edgeAt_mem_simplexes i) {K.edgeFirst i}
+    · exact K.down_closed (K.edgeAt i).val (K.edgeAt_mem_simplexes i) {K.edgeFirst i}
         (by simp only [K.edgeAt_eq, Finset.singleton_subset_iff, Finset.mem_insert,
           Finset.mem_singleton, true_or]) (Finset.singleton_nonempty _)
     · calc
@@ -2799,7 +2799,7 @@ theorem edgeReplacementMap_mem_interiorCarrier {h : Plane → Plane}
       (A.completePath_injective hone)
     apply hnv
     refine ⟨K.edgeSecond i, ?_, ?_⟩
-    · exact K.down_closed (K.edgeAt i).1 (K.edgeAt_mem_simplexes i) {K.edgeSecond i}
+    · exact K.down_closed (K.edgeAt i).val (K.edgeAt_mem_simplexes i) {K.edgeSecond i}
         (by simp only [K.edgeAt_eq, Finset.subset_insert]) (Finset.singleton_nonempty _)
     · calc
         x = AffineMap.lineMap (K.position (K.edgeFirst i))
@@ -2811,14 +2811,14 @@ theorem vertex_image_ne_edgeReplacementMap {h : Plane → Plane}
     (hcont : ContinuousOn h K.support) (D : K.VertexDiskControl h)
     (C : K.CentralTubeControl hcont D) (v : K.Vertex)
     (i : Fin (Fintype.card K.EdgeFace)) {x : Plane}
-    (hx : x ∈ K.cellCarrier (K.edgeAt i).1) (hnv : ¬K.IsGraphVertexPoint x) :
+    (hx : x ∈ K.cellCarrier (K.edgeAt i).val) (hnv : ¬K.IsGraphVertexPoint x) :
     h (K.position v) ≠ K.edgeReplacementMap hcont D C i x := by
   let A := K.replacementArc hcont D C i
   have hxInterior := K.edgeReplacementMap_mem_interiorCarrier hcont D C i hx hnv
   have hxCarrier : K.edgeReplacementMap hcont D C i x ∈ A.completeCarrier := by
     rw [← K.edgeReplacementMap_image_cellCarrier hcont D C i]
     exact ⟨x, hx, rfl⟩
-  by_cases hv : v ∈ (K.edgeAt i).1
+  by_cases hv : v ∈ (K.edgeAt i).val
   · rw [K.edgeAt_eq] at hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
     rw [← A.completeCarrier_sdiff_endpoints] at hxInterior
@@ -2928,11 +2928,11 @@ theorem graphReplacementMap_dist_lt_two_mul {h : Plane → Plane}
         K.edgeReplacementMap hcont D C i x :=
       K.graphReplacementMap_eq_edge_on_cellCarrier hcont D C i hxi
     rw [hxMap]
-    have hfirst : K.position (K.edgeFirst i) ∈ K.cellCarrier (K.edgeAt i).1 := by
+    have hfirst : K.position (K.edgeFirst i) ∈ K.cellCarrier (K.edgeAt i).val := by
       exact subset_convexHull ℝ _ ⟨K.edgeFirst i, by simp only [K.edgeAt_eq, Finset.coe_insert,
         Finset.coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff,
     true_or], rfl⟩
-    have hsecond : K.position (K.edgeSecond i) ∈ K.cellCarrier (K.edgeAt i).1 := by
+    have hsecond : K.position (K.edgeSecond i) ∈ K.cellCarrier (K.edgeAt i).val := by
       exact subset_convexHull ℝ _ ⟨K.edgeSecond i, by simp only [K.edgeAt_eq, Finset.coe_insert,
         Finset.coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff,
     or_true], rfl⟩
@@ -2946,7 +2946,7 @@ theorem graphReplacementMap_dist_lt_two_mul {h : Plane → Plane}
         _ < η + η := add_lt_add
           ((Metric.mem_closedBall.mp hyBall).trans_lt hD)
           (by simpa only [dist_comm] using
-            hsmall (K.edgeAt i).1 (K.edgeAt_mem_simplexes i) x hxi _ hfirst)
+            hsmall (K.edgeAt i).val (K.edgeAt_mem_simplexes i) x hxi _ hfirst)
         _ = 2 * η := by ring
     · have hyTube := A.resolvedCarrier_subset_tube
           (A.trimmedCarrier_subset_resolvedCarrier hyMiddle)
@@ -2956,7 +2956,7 @@ theorem graphReplacementMap_dist_lt_two_mul {h : Plane → Plane}
         ⟨(K.edgeTrim hcont D i).left_pos.le.trans ht.1,
           ht.2.trans (K.edgeTrim hcont D i).right_lt_one.le⟩
       have htCarrier : AffineMap.lineMap (K.position (K.edgeFirst i))
-          (K.position (K.edgeSecond i)) t ∈ K.cellCarrier (K.edgeAt i).1 := by
+          (K.position (K.edgeSecond i)) t ∈ K.cellCarrier (K.edgeAt i).val := by
         rw [K.edgeAt_eq, PlaneComplex.cellCarrier]
         have himage : K.position ''
             (({K.edgeFirst i, K.edgeSecond i} : Finset K.Vertex) : Set K.Vertex) =
@@ -2974,7 +2974,7 @@ theorem graphReplacementMap_dist_lt_two_mul {h : Plane → Plane}
           dist_triangle _ _ _
         _ < η + η := add_lt_add (hdist.trans (C.radius_lt_vertex.trans hD))
           (by simpa only [edgeCurve, dist_comm] using
-            hsmall (K.edgeAt i).1 (K.edgeAt_mem_simplexes i) x hxi _ htCarrier)
+            hsmall (K.edgeAt i).val (K.edgeAt_mem_simplexes i) x hxi _ htCarrier)
         _ = 2 * η := by ring
     · have hyBall := A.rightSpoke_subset_disk hyRight
       calc
@@ -2985,7 +2985,7 @@ theorem graphReplacementMap_dist_lt_two_mul {h : Plane → Plane}
         _ < η + η := add_lt_add
           ((Metric.mem_closedBall.mp hyBall).trans_lt hD)
           (by simpa only [dist_comm] using
-            hsmall (K.edgeAt i).1 (K.edgeAt_mem_simplexes i) x hxi _ hsecond)
+            hsmall (K.edgeAt i).val (K.edgeAt_mem_simplexes i) x hxi _ hsecond)
         _ = 2 * η := by ring
 
 /-- Moise Chapter 6, Theorem 2 for finite plane complexes: after first sampling the source
@@ -3059,7 +3059,7 @@ theorem exists_graph_PL_approximation_facewise (K : PlaneComplex)
           (subset_convexHull ℝ _ ⟨w, by simp only [Finset.coe_singleton,
             Set.mem_singleton_iff], rfl⟩)
       have hne : ¬∃ i : Fin (Fintype.card L.EdgeFace),
-          K.position v ∈ L.cellCarrier (L.edgeAt i).1 := by
+          K.position v ∈ L.cellCarrier (L.edgeAt i).val := by
         rintro ⟨i, hi⟩
         exact hvL (L.cellCarrier_subset_support (L.edgeAt_mem_simplexes i) hi)
       simp only [graphReplacementMap, hnv, ↓reduceIte, hne, ↓reduceDIte, f]

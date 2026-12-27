@@ -111,7 +111,7 @@ noncomputable def polygonalPreMap :
 theorem continuous_polygonalPreMap : Continuous T.polygonalPreMap := by
   apply continuous_sigma
   intro f
-  exact continuous_subtype_val.comp (T.polygonFaceHomeomorph f).continuous
+  exact continuous_subtypeVal.comp (T.polygonFaceHomeomorph f).continuous
 
 /-- The original oriented geometric edge stored at an enumerated boundary occurrence. -/
 noncomputable abbrev cyclicOrientedEdge

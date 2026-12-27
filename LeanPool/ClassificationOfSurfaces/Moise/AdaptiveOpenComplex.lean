@@ -36,11 +36,11 @@ abbrev LevelFace (n : ℕ) := (K.safeSubdivision n).refined.Face
 /-- The carrier of a level face, transported back to the original realization. -/
 noncomputable def levelFaceCarrier {n : ℕ} (t : K.LevelFace n) : Set K.realization :=
   (K.safeSubdivision n).homeo ''
-    (K.safeSubdivision n).refined.faceCarrier t.1
+    (K.safeSubdivision n).refined.faceCarrier t.val
 
 theorem isCompact_levelFaceCarrier {n : ℕ} (t : K.LevelFace n) :
     IsCompact (K.levelFaceCarrier t) :=
-  ((K.safeSubdivision n).refined.faceCarrier_closed t.1).isCompact.image
+  ((K.safeSubdivision n).refined.faceCarrier_closed t.val).isCompact.image
     (K.safeSubdivision n).homeo.continuous
 
 /-- A hereditary rule selecting sufficiently small level faces inside `U`.
@@ -70,13 +70,13 @@ def LevelFace.IsSafe [AdaptiveSafety K U] {n : ℕ} (t : K.LevelFace n) : Prop :
 
 theorem levelFace_isSafe_iff {n : ℕ} (t : K.LevelFace n) :
     @LevelFace.IsSafe K U (defaultAdaptiveSafety K U) n t ↔
-      t.1 ∈ K.safeFaces U n := by
+      t.val ∈ K.safeFaces U n := by
   classical
   change (K.levelFaceCarrier t ⊆ U) ↔ _
   rw [safeFaces, Finset.mem_filter]
   constructor
   · intro ht
-    refine ⟨t.2, ?_⟩
+    refine ⟨t.property, ?_⟩
     intro x hx
     exact ht ⟨x, hx, rfl⟩
   · rintro ⟨-, ht⟩
@@ -99,7 +99,7 @@ class AdaptiveSafety.IsAdmissible [AdaptiveSafety K U] : Prop where
   locally_parent_safe : IsOpen U → ∀ p : U,
     ∃ ε : ℝ, 0 < ε ∧ ∃ N : ℕ,
       ∀ n : ℕ, N ≤ n → ∀ t : K.LevelFace (n + 1),
-        (K.levelFaceCarrier t ∩ Metric.ball p.1 (ε / 2)).Nonempty →
+        (K.levelFaceCarrier t ∩ Metric.ball p.val (ε / 2)).Nonempty →
           LevelFace.IsSafe K U (K.levelParentFace n t)
 
 theorem levelFaceCarrier_subset_parent (n : ℕ) (t : K.LevelFace (n + 1)) :
@@ -150,7 +150,7 @@ instance (priority := 100) defaultAdaptiveSafety_admissible :
     classical
     obtain ⟨n, hn⟩ := K.mem_safeStageSupport_of_mem U hU hp
     obtain ⟨x, hx⟩ := hn
-    rcases x.2.2 with ⟨t, ht, hxt⟩
+    rcases x.property.2 with ⟨t, ht, hxt⟩
     let q : (K.safeSubdivision n).refined.realization :=
       (K.safeSubdivision n).refined.restrictFacesInclusion
         (fun s ↦ s ∈ K.safeFaces U n) x
@@ -162,7 +162,7 @@ instance (priority := 100) defaultAdaptiveSafety_admissible :
     rintro z ⟨y, hy, rfl⟩
     exact (Finset.mem_filter.mp htParts.2).2 y hy
   · intro hU p
-    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hU p.1 p.2
+    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hU p.val p.property
     have hε2 : 0 < ε / 2 := half_pos hε
     obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hε2
       (by norm_num : (1 / 2 : ℝ) < 1)
@@ -178,15 +178,15 @@ instance (priority := 100) defaultAdaptiveSafety_admissible :
     apply hball
     rw [Metric.mem_ball]
     calc
-      dist y p.1 ≤ dist y z + dist z p.1 := dist_triangle _ _ _
-      _ ≤ (1 / 2 : ℝ) ^ n + dist z p.1 := by
+      dist y p.val ≤ dist y z + dist z p.val := dist_triangle _ _ _
+      _ ≤ (1 / 2 : ℝ) ^ n + dist z p.val := by
         gcongr
         obtain ⟨y', hy', rfl⟩ := hy
         obtain ⟨z', hz', hz'eq⟩ := hzParent
         have hz'eq' : (K.safeSubdivision n).homeo z' = z := hz'eq
         rw [← hz'eq']
         exact K.iteratedMidpointSubdivision_meshLE n
-          (K.levelParentFace n t).1 (K.levelParentFace n t).2 y' hy' z' hz'
+          (K.levelParentFace n t).val (K.levelParentFace n t).property y' hy' z' hz'
       _ < ε / 2 + ε / 2 := add_lt_add hpow hzBall
       _ = ε := by ring
 
@@ -228,46 +228,46 @@ theorem levelFaceCarrier_eq_iUnion_descendants (n k : ℕ) (t : K.LevelFace n) :
 theorem levelFaceCarrier_inter {n : ℕ} (s t : K.LevelFace n) :
     K.levelFaceCarrier s ∩ K.levelFaceCarrier t =
       (K.safeSubdivision n).homeo ''
-        (K.safeSubdivision n).refined.faceCarrier (s.1 ∩ t.1) := by
+        (K.safeSubdivision n).refined.faceCarrier (s.val ∩ t.val) := by
   rw [levelFaceCarrier, levelFaceCarrier,
     ← Set.image_inter (K.safeSubdivision n).homeo.injective,
     (K.safeSubdivision n).refined.faceCarrier_inter]
 
 /-- Distinct maximal faces at one level share at most two vertices. -/
 theorem card_inter_levelFace_le_two {n : ℕ} {s t : K.LevelFace n}
-    (hst : s ≠ t) : (s.1 ∩ t.1).card ≤ 2 := by
+    (hst : s ≠ t) : (s.val ∩ t.val).card ≤ 2 := by
   by_contra hcard
-  have hthree : (s.1 ∩ t.1).card = 3 := by
-    have hle : (s.1 ∩ t.1).card ≤ s.1.card := Finset.card_le_card Finset.inter_subset_left
-    rw [(K.safeSubdivision n).refined.faces_card s.1 s.2] at hle
+  have hthree : (s.val ∩ t.val).card = 3 := by
+    have hle : (s.val ∩ t.val).card ≤ s.val.card := Finset.card_le_card Finset.inter_subset_left
+    rw [(K.safeSubdivision n).refined.faces_card s.val s.property] at hle
     omega
-  have hstSets : s.1 = t.1 := by
-    have hleft : s.1 ∩ t.1 = s.1 :=
+  have hstSets : s.val = t.val := by
+    have hleft : s.val ∩ t.val = s.val :=
       Finset.eq_of_subset_of_card_le Finset.inter_subset_left (by
-        rw [(K.safeSubdivision n).refined.faces_card s.1 s.2, hthree])
-    have hright : s.1 ∩ t.1 = t.1 :=
+        rw [(K.safeSubdivision n).refined.faces_card s.val s.property, hthree])
+    have hright : s.val ∩ t.val = t.val :=
       Finset.eq_of_subset_of_card_le Finset.inter_subset_right (by
-        rw [(K.safeSubdivision n).refined.faces_card t.1 t.2, hthree])
+        rw [(K.safeSubdivision n).refined.faces_card t.val t.property, hthree])
     exact hleft.symm.trans hright
   exact hst (Subtype.ext hstSets)
 
 /-- A barycentric realization point supported on one face vertex is that face's canonical
 vertex point. -/
 theorem eq_facePoint_of_mem_faceCarrier_singleton (t : K.Face)
-    (v : {v // v ∈ t.1}) (x : K.realization)
-    (hx : x ∈ K.faceCarrier ({v.1} : Finset K.Vertex)) :
+    (v : {v // v ∈ t.val}) (x : K.realization)
+    (hx : x ∈ K.faceCarrier ({v.val} : Finset K.Vertex)) :
     x = K.facePoint t v := by
-  have hxv : x.1 v.1 = 1 := by
-    have hsum := x.2.1.2
-    rw [Finset.sum_eq_single v.1] at hsum
+  have hxv : x.val v.val = 1 := by
+    have hsum := x.property.1.2
+    rw [Finset.sum_eq_single v.val] at hsum
     · exact hsum
     · intro w _ hwv
       exact hx w (by simp [hwv])
     · intro hv
-      exact False.elim (hv (Finset.mem_univ v.1))
+      exact False.elim (hv (Finset.mem_univ v.val))
   apply Subtype.ext
   funext w
-  by_cases hwv : w = v.1
+  by_cases hwv : w = v.val
   · subst w
     rw [K.facePoint_val]
     simp [hxv]
@@ -276,11 +276,11 @@ theorem eq_facePoint_of_mem_faceCarrier_singleton (t : K.Face)
 
 /-- Two two-vertex subfaces of a triangle which share a nonvertex point are equal. -/
 theorem eq_of_card_two_of_mem_faceCarriers_not_vertex (t : K.Face)
-    {e d : Finset K.Vertex} (het : e ⊆ t.1) (_ : d ⊆ t.1)
+    {e d : Finset K.Vertex} (het : e ⊆ t.val) (_ : d ⊆ t.val)
     (hecard : e.card = 2) (hdcard : d.card = 2)
     {x : K.realization} (hxe : x ∈ K.faceCarrier e)
     (hxd : x ∈ K.faceCarrier d)
-    (hxNot : ∀ v : {v // v ∈ t.1}, x ≠ K.facePoint t v) :
+    (hxNot : ∀ v : {v // v ∈ t.val}, x ≠ K.facePoint t v) :
     e = d := by
   by_contra hed
   have hinterLe : (e ∩ d).card ≤ 1 := by
@@ -300,7 +300,7 @@ theorem eq_of_card_two_of_mem_faceCarriers_not_vertex (t : K.Face)
     rw [← K.faceCarrier_inter e d]
     exact ⟨hxe, hxd⟩
   have hinterNonempty : (e ∩ d).Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro hempty
     rw [hempty, K.faceCarrier_empty] at hxinter
     exact hxinter
@@ -308,7 +308,7 @@ theorem eq_of_card_two_of_mem_faceCarriers_not_vertex (t : K.Face)
     have := Finset.card_pos.mpr hinterNonempty
     omega
   obtain ⟨v, hv⟩ := Finset.card_eq_one.mp hinterOne
-  have hvt : v ∈ t.1 := het (Finset.inter_subset_left (by
+  have hvt : v ∈ t.val := het (Finset.inter_subset_left (by
     rw [hv]
     exact Finset.mem_singleton_self v))
   apply hxNot ⟨v, hvt⟩
@@ -326,8 +326,8 @@ coordinates on all three face vertices. -/
 noncomputable def levelFaceRelInterior {n : ℕ} (t : K.LevelFace n) : Set K.realization :=
   (K.safeSubdivision n).homeo ''
     {x : (K.safeSubdivision n).refined.realization |
-      x ∈ (K.safeSubdivision n).refined.faceCarrier t.1 ∧
-        ∀ v ∈ t.1, 0 < x.1 v}
+      x ∈ (K.safeSubdivision n).refined.faceCarrier t.val ∧
+        ∀ v ∈ t.val, 0 < x.val v}
 
 theorem levelFaceRelInterior_subset_carrier {n : ℕ} (t : K.LevelFace n) :
     K.levelFaceRelInterior t ⊆ K.levelFaceCarrier t := by
@@ -349,7 +349,7 @@ theorem levelFaceRelInterior_subset_parent (n : ℕ) (t : K.LevelFace (n + 1)) :
   · intro v hv
     exact R.refined.midpointEvalAffine_pos_on_parent
       (R.refined.midpointParentFace t) (R.refined.midpointFace_mem_parent t)
-      hx.1 x.2.1.1 hx.2 hv
+      hx.1 x.property.1.1 hx.2 hv
 
 /-- At a fixed midpoint level, the relative interior of one maximal face misses the carrier of
 every distinct maximal face. -/
@@ -359,16 +359,16 @@ theorem disjoint_levelFaceRelInterior_levelFaceCarrier {n : ℕ}
   rw [Set.disjoint_left]
   rintro z ⟨x, hx, rfl⟩ ⟨y, hy, hyx⟩
   have hxy : x = y := (K.safeSubdivision n).homeo.injective hyx.symm
-  have hnsub : ¬t.1 ⊆ u.1 := by
+  have hnsub : ¬t.val ⊆ u.val := by
     intro hsub
     apply htu
     apply Subtype.ext
     exact Finset.eq_of_subset_of_card_le hsub (by
-      rw [(K.safeSubdivision n).refined.faces_card t.1 t.2,
-        (K.safeSubdivision n).refined.faces_card u.1 u.2])
+      rw [(K.safeSubdivision n).refined.faces_card t.val t.property,
+        (K.safeSubdivision n).refined.faces_card u.val u.property])
   obtain ⟨v, hvt, hvu⟩ := Finset.not_subset.mp hnsub
-  have hyzero : y.1 v = 0 := hy v hvu
-  have hcoord : x.1 v = y.1 v := congrFun (congrArg Subtype.val hxy) v
+  have hyzero : y.val v = 0 := hy v hvu
+  have hcoord : x.val v = y.val v := congrFun (congrArg Subtype.val hxy) v
   linarith [hx.2 v hvt]
 
 /-- The ancestor at level `n` of a face at level `n + k`. -/
@@ -487,7 +487,7 @@ theorem adaptiveFace_level_le_commonLevel
 
 /-- Carrier of one adaptive triangle in the original realization. -/
 noncomputable def adaptiveFaceCarrier (t : K.AdaptiveFace U) : Set K.realization :=
-  K.levelFaceCarrier t.2.1
+  K.levelFaceCarrier t.2.val
 
 /-- Every tile in a finite adaptive family is a union of faces of the family's common midpoint
 level.  This is the finite source-subcomplex reduction used in the Radó crossing weld. -/
@@ -499,19 +499,19 @@ theorem adaptiveFaceCarrier_eq_iUnion_commonLevel_descendants
           K.levelFaceCarrier u := by
   have hle := K.adaptiveFace_level_le_commonLevel U F ht
   have h := K.levelFaceCarrier_eq_iUnion_descendants t.1
-    (K.adaptiveFaceCommonLevel U F - t.1) t.2.1
+    (K.adaptiveFaceCommonLevel U F - t.1) t.2.val
   rw [Nat.add_sub_of_le hle] at h
   exact h
 
 theorem adaptiveFaceCarrier_subset (t : K.AdaptiveFace U) :
     K.adaptiveFaceCarrier U t ⊆ U := by
   rcases t with ⟨(_ | n), t⟩
-  · exact AdaptiveSafety.carrier_subset (K := K) (U := U) t.2
-  · exact AdaptiveSafety.carrier_subset (K := K) (U := U) t.2.1
+  · exact AdaptiveSafety.carrier_subset (K := K) (U := U) t.property
+  · exact AdaptiveSafety.carrier_subset (K := K) (U := U) t.property.1
 
 /-- Relative interior of one adaptive face. -/
 noncomputable def adaptiveFaceRelInterior (t : K.AdaptiveFace U) : Set K.realization :=
-  K.levelFaceRelInterior t.2.1
+  K.levelFaceRelInterior t.2.val
 
 /-- Distinct first-safe adaptive faces meet only on their relative boundaries. -/
 theorem disjoint_adaptiveFaceRelInterior_carrier
@@ -523,9 +523,9 @@ theorem disjoint_adaptiveFaceRelInterior_carrier
   · obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_lt hnm
     have hmk : m = n + (k + 1) := by omega
     subst m
-    exact K.disjoint_firstSafeRelInterior_laterCarrier U s.2 t.2
+    exact K.disjoint_firstSafeRelInterior_laterCarrier U s.property t.property
   · subst m
-    have hfaces : s.1 ≠ t.1 := by
+    have hfaces : s.val ≠ t.val := by
       intro hfaces
       apply hst
       apply Sigma.ext
@@ -535,7 +535,7 @@ theorem disjoint_adaptiveFaceRelInterior_carrier
   · obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_lt hmn
     have hnk : n = m + (k + 1) := by omega
     subst n
-    exact K.disjoint_laterFirstSafeRelInterior_firstSafeCarrier U t.2 s.2
+    exact K.disjoint_laterFirstSafeRelInterior_firstSafeCarrier U t.property s.property
 
 variable [AdaptiveSafety.IsAdmissible (K := K) (U := U)]
 
@@ -550,14 +550,14 @@ theorem exists_safeLevelFace_containing (hU : IsOpen U)
 noncomputable def firstSafeLevel (hU : IsOpen U) (p : U) : ℕ :=
   by
     classical
-    exact Nat.find (K.exists_safeLevelFace_containing U hU p.2)
+    exact Nat.find (K.exists_safeLevelFace_containing U hU p.property)
 
 theorem exists_firstSafeLevelFace (hU : IsOpen U) (p : U) :
     ∃ t : K.LevelFace (K.firstSafeLevel U hU p),
-      LevelFace.IsSafe K U t ∧ p.1 ∈ K.levelFaceCarrier t :=
+      LevelFace.IsSafe K U t ∧ p.val ∈ K.levelFaceCarrier t :=
   by
     classical
-    exact Nat.find_spec (K.exists_safeLevelFace_containing U hU p.2)
+    exact Nat.find_spec (K.exists_safeLevelFace_containing U hU p.property)
 
 /-- A chosen least-level safe face through `p`. -/
 noncomputable def firstSafeFace (hU : IsOpen U) (p : U) :
@@ -569,7 +569,7 @@ theorem firstSafeFace_isSafe (hU : IsOpen U) (p : U) :
   (Classical.choose_spec (K.exists_firstSafeLevelFace U hU p)).1
 
 theorem mem_firstSafeFaceCarrier (hU : IsOpen U) (p : U) :
-    p.1 ∈ K.levelFaceCarrier (K.firstSafeFace U hU p) :=
+    p.val ∈ K.levelFaceCarrier (K.firstSafeFace U hU p) :=
   (Classical.choose_spec (K.exists_firstSafeLevelFace U hU p)).2
 
 theorem firstSafeFace_isFirstSafe (hU : IsOpen U) (p : U) :
@@ -579,7 +579,7 @@ theorem firstSafeFace_isFirstSafe (hU : IsOpen U) (p : U) :
   have hpface := K.mem_firstSafeFaceCarrier U hU p
   apply LevelFace.isFirstSafe_of_minimal K U _ hsafe hpface
   intro m hm
-  exact Nat.find_min (K.exists_safeLevelFace_containing U hU p.2) hm
+  exact Nat.find_min (K.exists_safeLevelFace_containing U hU p.property) hm
 
 /-- The first-safe adaptive triangles cover the whole open set. -/
 theorem iUnion_adaptiveFaceCarrier (hU : IsOpen U) :
@@ -602,7 +602,7 @@ theorem dist_le_pow_of_mem_levelFaceCarrier {n : ℕ} (t : K.LevelFace n)
     dist x y ≤ (1 / 2 : ℝ) ^ n := by
   obtain ⟨x', hx', rfl⟩ := hx
   obtain ⟨y', hy', rfl⟩ := hy
-  exact K.iteratedMidpointSubdivision_meshLE n t.1 t.2 x' hx' y' hy'
+  exact K.iteratedMidpointSubdivision_meshLE n t.val t.property x' hx' y' hy'
 
 omit [AdaptiveSafety K U] in
 /-- If a child face meets a half-radius ball and its parent mesh is below that half-radius,
@@ -634,8 +634,8 @@ theorem finite_adaptiveFace_level_lt (N : ℕ) :
     {t : K.AdaptiveFace U | t.1 < N}.Finite := by
   classical
   let encode : {t : K.AdaptiveFace U // t.1 < N} →
-      Σ i : Fin N, K.LevelFace i.1 :=
-    fun t ↦ ⟨⟨t.1.1, t.2⟩, t.1.2.1⟩
+      Σ i : Fin N, K.LevelFace i.val :=
+    fun t ↦ ⟨⟨t.val.1, t.property⟩, t.val.2.val⟩
   have hencode : Function.Injective encode := by
     rintro ⟨⟨sn, s⟩, hs⟩ ⟨⟨tn, t⟩, ht⟩ hst
     dsimp only [encode] at hst
@@ -663,9 +663,9 @@ theorem locallyFinite_adaptiveFaceCarrierInOpen (hU : IsOpen U) :
   obtain ⟨ε, hε, N, hparent⟩ :=
     AdaptiveSafety.IsAdmissible.locally_parent_safe (K := K) (U := U) hU p
   have hε2 : 0 < ε / 2 := half_pos hε
-  let V : Set U := Subtype.val ⁻¹' Metric.ball p.1 (ε / 2)
+  let V : Set U := Subtype.val ⁻¹' Metric.ball p.val (ε / 2)
   refine ⟨V, ?_, ?_⟩
-  · exact (Metric.isOpen_ball.preimage continuous_subtype_val).mem_nhds
+  · exact (Metric.isOpen_ball.preimage continuous_subtypeVal).mem_nhds
       (Metric.mem_ball_self hε2)
   · apply (K.finite_adaptiveFace_level_lt U (N + 1)).subset
     intro t ht
@@ -679,20 +679,20 @@ theorem locallyFinite_adaptiveFaceCarrierInOpen (hU : IsOpen U) :
       have hNn : N ≤ n := by omega
       obtain ⟨q, hqFace, hqV⟩ := ht
       have hinter :
-          (K.levelFaceCarrier t.1 ∩ Metric.ball p.1 (ε / 2)).Nonempty :=
-        ⟨q.1, hqFace, hqV⟩
-      exact t.2.2 (hparent n hNn t.1 hinter)
+          (K.levelFaceCarrier t.val ∩ Metric.ball p.val (ε / 2)).Nonempty :=
+        ⟨q.val, hqFace, hqV⟩
+      exact t.property.2 (hparent n hNn t.val hinter)
 
 /-! ## Finite boundary data on each adaptive tile -/
 
 /-- The geometric point represented by one vertex of a level face. -/
 noncomputable def levelFaceVertexPoint {n : ℕ} (t : K.LevelFace n)
-    (v : {v // v ∈ t.1}) : K.realization :=
+    (v : {v // v ∈ t.val}) : K.realization :=
   (K.safeSubdivision n).homeo
     ((K.safeSubdivision n).refined.facePoint t v)
 
 theorem levelFaceVertexPoint_mem_carrier {n : ℕ} (t : K.LevelFace n)
-    (v : {v // v ∈ t.1}) :
+    (v : {v // v ∈ t.val}) :
     K.levelFaceVertexPoint t v ∈ K.levelFaceCarrier t :=
   ⟨(K.safeSubdivision n).refined.facePoint t v,
     (K.safeSubdivision n).refined.facePoint_mem_faceCarrier t v, rfl⟩
@@ -701,37 +701,37 @@ theorem levelFaceVertexPoint_mem_carrier {n : ℕ} (t : K.LevelFace n)
 tiles are deliberately not quotiented here; `boundaryVertices` takes their finite image as
 actual points. -/
 abbrev AdaptiveVertexOccurrence (t : K.AdaptiveFace U) :=
-  {v // v ∈ t.2.1.1}
+  {v // v ∈ t.2.val.val}
 
 /-- The `adaptiveVertexPoint` declaration. -/
 noncomputable def adaptiveVertexPoint (t : K.AdaptiveFace U)
     (v : K.AdaptiveVertexOccurrence U t) : K.realization :=
-  K.levelFaceVertexPoint t.2.1 v
+  K.levelFaceVertexPoint t.2.val v
 
 omit [AdaptiveSafety.IsAdmissible K U] in
 theorem adaptiveVertexPoint_mem_carrier (t : K.AdaptiveFace U)
     (v : K.AdaptiveVertexOccurrence U t) :
     K.adaptiveVertexPoint U t v ∈ K.adaptiveFaceCarrier U t :=
-  K.levelFaceVertexPoint_mem_carrier t.2.1 v
+  K.levelFaceVertexPoint_mem_carrier t.2.val v
 
 omit [AdaptiveSafety.IsAdmissible K U] in
 theorem isCompact_adaptiveFaceCarrierInOpen (t : K.AdaptiveFace U) :
     IsCompact (K.adaptiveFaceCarrierInOpen U t) := by
   let e : {x // x ∈ K.adaptiveFaceCarrier U t} → U :=
-    fun x ↦ ⟨x.1, K.adaptiveFaceCarrier_subset U t x.2⟩
+    fun x ↦ ⟨x.val, K.adaptiveFaceCarrier_subset U t x.property⟩
   have he : Continuous e := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
   have hrange : Set.range e = K.adaptiveFaceCarrierInOpen U t := by
     ext x
     constructor
     · rintro ⟨y, rfl⟩
-      exact y.2
+      exact y.property
     · intro hx
-      exact ⟨⟨x.1, hx⟩, Subtype.ext rfl⟩
+      exact ⟨⟨x.val, hx⟩, Subtype.ext rfl⟩
   rw [← hrange]
   let : CompactSpace {x // x ∈ K.adaptiveFaceCarrier U t} :=
-    isCompact_iff_compactSpace.mp (K.isCompact_levelFaceCarrier t.2.1)
+    isCompact_iff_compactSpace.mp (K.isCompact_levelFaceCarrier t.2.val)
   exact isCompact_range he
 
 /-- Adaptive tiles touching a fixed tile. -/
@@ -748,10 +748,10 @@ theorem finite_touchingFace (hU : IsOpen U) (t : K.AdaptiveFace U) :
 /-- Every tile touches itself. -/
 noncomputable def selfTouchingFace (t : K.AdaptiveFace U) : K.TouchingFace U t := by
   refine ⟨t, ?_⟩
-  obtain ⟨v, hv⟩ : t.2.1.1.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+  obtain ⟨v, hv⟩ : t.2.val.val.Nonempty := by
+    rw [← Finset.ne_empty_iff_nonempty]
     intro hempty
-    have := (K.safeSubdivision t.1).refined.faces_card t.2.1.1 t.2.1.2
+    have := (K.safeSubdivision t.1).refined.faces_card t.2.val.val t.2.val.property
     rw [hempty] at this
     simp at this
   let p := K.adaptiveVertexPoint U t ⟨v, hv⟩
@@ -761,7 +761,7 @@ noncomputable def selfTouchingFace (t : K.AdaptiveFace U) : K.TouchingFace U t :
 
 /-- All vertex occurrences belonging to tiles which touch `t`. -/
 abbrev TouchingVertexOccurrence (t : K.AdaptiveFace U) :=
-  Σ u : K.TouchingFace U t, K.AdaptiveVertexOccurrence U u.1
+  Σ u : K.TouchingFace U t, K.AdaptiveVertexOccurrence U u.val
 
 /-- The finite set of all touching-tile vertices which lie in `t`.  It contains the original
 three corners of `t` and every hanging midpoint introduced by a finer neighboring tile. -/
@@ -771,15 +771,15 @@ noncomputable def boundaryVertices (hU : IsOpen U) (t : K.AdaptiveFace U) :
   letI : Finite (K.TouchingFace U t) := K.finite_touchingFace U hU t
   letI : Fintype (K.TouchingFace U t) := Fintype.ofFinite _
   let point : K.TouchingVertexOccurrence U t → K.realization :=
-    fun v ↦ K.adaptiveVertexPoint U v.1.1 v.2
+    fun v ↦ K.adaptiveVertexPoint U v.1.val v.2
   exact (Finset.univ.image point).filter fun p ↦ p ∈ K.adaptiveFaceCarrier U t
 
 theorem mem_boundaryVertices_iff (hU : IsOpen U) (t : K.AdaptiveFace U)
     (p : K.realization) :
     p ∈ K.boundaryVertices U hU t ↔
       p ∈ K.adaptiveFaceCarrier U t ∧
-        ∃ (u : K.TouchingFace U t) (v : K.AdaptiveVertexOccurrence U u.1),
-          K.adaptiveVertexPoint U u.1 v = p := by
+        ∃ (u : K.TouchingFace U t) (v : K.AdaptiveVertexOccurrence U u.val),
+          K.adaptiveVertexPoint U u.val v = p := by
   classical
   let : Finite (K.TouchingFace U t) := K.finite_touchingFace U hU t
   let : Fintype (K.TouchingFace U t) := Fintype.ofFinite _
@@ -804,21 +804,21 @@ theorem mem_boundaryVertices_iff_of_mem_adaptiveFaceCarrier_inter
   · intro hp
     obtain ⟨-, u, v, huv⟩ := (K.mem_boundaryVertices_iff U hU s p).mp hp
     rw [K.mem_boundaryVertices_iff U hU t p]
-    refine ⟨hpt, ⟨u.1, ?_⟩, v, huv⟩
+    refine ⟨hpt, ⟨u.val, ?_⟩, v, huv⟩
     let q : U := ⟨p, K.adaptiveFaceCarrier_subset U t hpt⟩
     refine ⟨q, ?_, hpt⟩
-    change p ∈ K.adaptiveFaceCarrier U u.1
+    change p ∈ K.adaptiveFaceCarrier U u.val
     rw [← huv]
-    exact K.adaptiveVertexPoint_mem_carrier U u.1 v
+    exact K.adaptiveVertexPoint_mem_carrier U u.val v
   · intro hp
     obtain ⟨-, u, v, huv⟩ := (K.mem_boundaryVertices_iff U hU t p).mp hp
     rw [K.mem_boundaryVertices_iff U hU s p]
-    refine ⟨hps, ⟨u.1, ?_⟩, v, huv⟩
+    refine ⟨hps, ⟨u.val, ?_⟩, v, huv⟩
     let q : U := ⟨p, K.adaptiveFaceCarrier_subset U s hps⟩
     refine ⟨q, ?_, hps⟩
-    change p ∈ K.adaptiveFaceCarrier U u.1
+    change p ∈ K.adaptiveFaceCarrier U u.val
     rw [← huv]
-    exact K.adaptiveVertexPoint_mem_carrier U u.1 v
+    exact K.adaptiveVertexPoint_mem_carrier U u.val v
 
 omit [AdaptiveSafety.IsAdmissible K U] in
 /-- Distinct first-safe tiles meet only in the relative boundary of each tile. -/
@@ -835,17 +835,17 @@ theorem adaptiveFaceCarrier_inter_subset_relativeBoundaries
       (K.disjoint_adaptiveFaceRelInterior_carrier U (fun h ↦ hst h.symm)) hpInt hps
 
 theorem levelFaceVertexPoint_not_mem_relInterior {n : ℕ} (t : K.LevelFace n)
-    (v : {v // v ∈ t.1}) :
+    (v : {v // v ∈ t.val}) :
     K.levelFaceVertexPoint t v ∉ K.levelFaceRelInterior t := by
   intro hvInt
   obtain ⟨x, hx, heq⟩ := hvInt
   have hsource : (K.safeSubdivision n).refined.facePoint t v = x :=
     (K.safeSubdivision n).homeo.injective heq.symm
-  have hone : 1 < t.1.card := by
-    rw [(K.safeSubdivision n).refined.faces_card t.1 t.2]
+  have hone : 1 < t.val.card := by
+    rw [(K.safeSubdivision n).refined.faces_card t.val t.property]
     omega
-  obtain ⟨w, hwt, hwv⟩ := Finset.exists_mem_ne hone v.1
-  have hzero : ((K.safeSubdivision n).refined.facePoint t v).1 w = 0 := by
+  obtain ⟨w, hwt, hwv⟩ := Finset.exists_mem_ne hone v.val
+  have hzero : ((K.safeSubdivision n).refined.facePoint t v).val w = 0 := by
     rw [(K.safeSubdivision n).refined.facePoint_val t v]
     simp only [ne_eq, hwv, not_false_eq_true, Pi.single_eq_of_ne]
   have hcoord := congrFun (congrArg Subtype.val hsource) w
@@ -855,7 +855,7 @@ omit [AdaptiveSafety.IsAdmissible K U] in
 theorem adaptiveVertexPoint_not_mem_relInterior (t : K.AdaptiveFace U)
     (v : K.AdaptiveVertexOccurrence U t) :
     K.adaptiveVertexPoint U t v ∉ K.adaptiveFaceRelInterior U t :=
-  K.levelFaceVertexPoint_not_mem_relInterior t.2.1 v
+  K.levelFaceVertexPoint_not_mem_relInterior t.2.val v
 
 /-- Every collected touching vertex lies on the relative boundary of the fixed tile. -/
 theorem boundaryVertices_not_mem_relInterior (hU : IsOpen U)
@@ -863,22 +863,22 @@ theorem boundaryVertices_not_mem_relInterior (hU : IsOpen U)
     (hp : p ∈ K.boundaryVertices U hU t) :
     p ∉ K.adaptiveFaceRelInterior U t := by
   obtain ⟨-, u, v, huv⟩ := (K.mem_boundaryVertices_iff U hU t p).mp hp
-  by_cases hut : u.1 = t
-  · have hvNot := K.adaptiveVertexPoint_not_mem_relInterior U u.1 v
+  by_cases hut : u.val = t
+  · have hvNot := K.adaptiveVertexPoint_not_mem_relInterior U u.val v
     intro hpInt
     apply hvNot
-    have hsets : K.adaptiveFaceRelInterior U u.1 =
+    have hsets : K.adaptiveFaceRelInterior U u.val =
         K.adaptiveFaceRelInterior U t := congrArg (K.adaptiveFaceRelInterior U) hut
-    have hpIntU : p ∈ K.adaptiveFaceRelInterior U u.1 := by
+    have hpIntU : p ∈ K.adaptiveFaceRelInterior U u.val := by
       rw [hsets]
       exact hpInt
     rw [huv]
     exact hpIntU
   · have hdisjoint := K.disjoint_adaptiveFaceRelInterior_carrier U
-      (s := t) (t := u.1) (fun h ↦ hut h.symm)
+      (s := t) (t := u.val) (fun h ↦ hut h.symm)
     intro hpInt
     exact Set.disjoint_left.mp hdisjoint hpInt
-      (huv ▸ K.adaptiveVertexPoint_mem_carrier U u.1 v)
+      (huv ▸ K.adaptiveVertexPoint_mem_carrier U u.val v)
 
 /-- All three original corners of a tile occur in its resolved boundary vertex set. -/
 theorem adaptiveVertexPoint_mem_boundaryVertices (hU : IsOpen U)
@@ -887,14 +887,16 @@ theorem adaptiveVertexPoint_mem_boundaryVertices (hU : IsOpen U)
   rw [K.mem_boundaryVertices_iff U hU t]
   refine ⟨K.adaptiveVertexPoint_mem_carrier U t v,
     K.selfTouchingFace U t, ?_⟩
-  exact ⟨v, rfl⟩
+  refine ⟨⟨v.val, ?_⟩, rfl⟩
+  change v.val ∈ t.2.val.val
+  exact v.property
 
 /-- Carrier of one cyclic edge of a level face. -/
 noncomputable def levelFaceEdgeCarrier {n : ℕ} (t : K.LevelFace n) (i : ZMod 3) :
     Set K.realization :=
   (K.safeSubdivision n).homeo ''
     (K.safeSubdivision n).refined.faceCarrier
-      ((K.safeSubdivision n).refined.faceEdge t i).1
+      ((K.safeSubdivision n).refined.faceEdge t i).val
 
 theorem levelFaceEdgeCarrier_subset {n : ℕ} (t : K.LevelFace n) (i : ZMod 3) :
     K.levelFaceEdgeCarrier t i ⊆ K.levelFaceCarrier t := by
@@ -911,30 +913,30 @@ theorem exists_levelFaceEdge_of_mem_not_relInterior {n : ℕ} (t : K.LevelFace n
     ∃ i : ZMod 3, p ∈ K.levelFaceEdgeCarrier t i := by
   classical
   obtain ⟨x, hxt, rfl⟩ := hp
-  have hzero : ∃ v ∈ t.1, x.1 v = 0 := by
+  have hzero : ∃ v ∈ t.val, x.val v = 0 := by
     by_contra h
-    have hpos : ∀ v ∈ t.1, 0 < x.1 v := by
+    have hpos : ∀ v ∈ t.val, 0 < x.val v := by
       intro v hv
-      exact lt_of_le_of_ne (x.2.1.1 v) (fun hz ↦ h ⟨v, hv, hz.symm⟩)
+      exact lt_of_le_of_ne (x.property.1.1 v) (fun hz ↦ h ⟨v, hv, hz.symm⟩)
     exact hpInt ⟨x, ⟨hxt, hpos⟩, rfl⟩
   obtain ⟨v, hvt, hxv⟩ := hzero
-  let e0 : Finset (K.safeSubdivision n).refined.Vertex := t.1.erase v
+  let e0 : Finset (K.safeSubdivision n).refined.Vertex := t.val.erase v
   have heCard : e0.card = 2 := by
     dsimp only [e0]
     rw [Finset.card_erase_of_mem hvt,
-      (K.safeSubdivision n).refined.faces_card t.1 t.2]
+      (K.safeSubdivision n).refined.faces_card t.val t.property]
   have heMem : e0 ∈ (K.safeSubdivision n).refined.edges := by
     change e0 ∈ (K.safeSubdivision n).refined.faces.biUnion
       (fun s ↦ s.powersetCard 2)
     exact Finset.mem_biUnion.mpr
-      ⟨t.1, t.2, Finset.mem_powersetCard.mpr ⟨Finset.erase_subset _ _, heCard⟩⟩
+      ⟨t.val, t.property, Finset.mem_powersetCard.mpr ⟨Finset.erase_subset _ _, heCard⟩⟩
   let e : (K.safeSubdivision n).refined.Edge := ⟨e0, heMem⟩
   obtain ⟨i, hi⟩ := (K.safeSubdivision n).refined.exists_faceEdge_eq_of_subset
     t e (Finset.erase_subset _ _)
   refine ⟨i, x, ?_, rfl⟩
   rw [hi]
   intro w hw
-  by_cases hwt : w ∈ t.1
+  by_cases hwt : w ∈ t.val
   · have hwv : w = v := by
       by_contra hne
       exact hw (Finset.mem_erase.mpr ⟨hne, hwt⟩)
@@ -946,20 +948,20 @@ noncomputable def boundaryEdgeVertices (hU : IsOpen U) (t : K.AdaptiveFace U)
     (i : ZMod 3) : Finset K.realization := by
   classical
   exact (K.boundaryVertices U hU t).filter fun p ↦
-    p ∈ K.levelFaceEdgeCarrier t.2.1 i
+    p ∈ K.levelFaceEdgeCarrier t.2.val i
 
 theorem mem_boundaryEdgeVertices_iff (hU : IsOpen U) (t : K.AdaptiveFace U)
     (i : ZMod 3) (p : K.realization) :
     p ∈ K.boundaryEdgeVertices U hU t i ↔
       p ∈ K.boundaryVertices U hU t ∧
-        p ∈ K.levelFaceEdgeCarrier t.2.1 i := by
+        p ∈ K.levelFaceEdgeCarrier t.2.val i := by
   classical
   exact Finset.mem_filter
 
 /-- Barycentric parameter along a cyclic level-face edge, from vertex `i` to vertex `i+1`. -/
 noncomputable def levelFaceEdgeParameter {n : ℕ} (t : K.LevelFace n)
     (i : ZMod 3) (p : K.realization) : ℝ :=
-  ((K.safeSubdivision n).homeo.symm p).1
+  ((K.safeSubdivision n).homeo.symm p).val
     ((K.safeSubdivision n).refined.faceVertex t (i + 1))
 
 theorem levelFaceEdgeParameter_injOn {n : ℕ} (t : K.LevelFace n) (i : ZMod 3) :
@@ -973,25 +975,25 @@ theorem levelFaceEdgeParameter_injOn {n : ℕ} (t : K.LevelFace n) (i : ZMod 3) 
   have hyEq : (K.safeSubdivision n).homeo.symm q = y := by
     rw [← hyq]
     exact (K.safeSubdivision n).homeo.symm_apply_apply y
-  have hsecond : x.1 ((K.safeSubdivision n).refined.faceVertex t (i + 1)) =
-      y.1 ((K.safeSubdivision n).refined.faceVertex t (i + 1)) := by
+  have hsecond : x.val ((K.safeSubdivision n).refined.faceVertex t (i + 1)) =
+      y.val ((K.safeSubdivision n).refined.faceVertex t (i + 1)) := by
     simpa only [levelFaceEdgeParameter, hxEq, hyEq] using hpq
-  have hfirst : x.1 ((K.safeSubdivision n).refined.faceVertex t i) =
-      y.1 ((K.safeSubdivision n).refined.faceVertex t i) := by
-    have hxsum : (∑ v ∈ ((K.safeSubdivision n).refined.faceEdge t i).1, x.1 v) = 1 := by
+  have hfirst : x.val ((K.safeSubdivision n).refined.faceVertex t i) =
+      y.val ((K.safeSubdivision n).refined.faceVertex t i) := by
+    have hxsum : (∑ v ∈ ((K.safeSubdivision n).refined.faceEdge t i).val, x.val v) = 1 := by
       calc
-        _ = ∑ v, x.1 v := by
+        _ = ∑ v, x.val v := by
           apply Finset.sum_subset (Finset.subset_univ _)
           intro v _ hv
           exact hx v hv
-        _ = 1 := x.2.1.2
-    have hysum : (∑ v ∈ ((K.safeSubdivision n).refined.faceEdge t i).1, y.1 v) = 1 := by
+        _ = 1 := x.property.1.2
+    have hysum : (∑ v ∈ ((K.safeSubdivision n).refined.faceEdge t i).val, y.val v) = 1 := by
       calc
-        _ = ∑ v, y.1 v := by
+        _ = ∑ v, y.val v := by
           apply Finset.sum_subset (Finset.subset_univ _)
           intro v _ hv
           exact hy v hv
-        _ = 1 := y.2.1.2
+        _ = 1 := y.property.1.2
     simp only [(K.safeSubdivision n).refined.faceEdge_val,
       Finset.sum_insert,
       Finset.mem_singleton,
@@ -1006,7 +1008,7 @@ theorem levelFaceEdgeParameter_injOn {n : ℕ} (t : K.LevelFace n) (i : ZMod 3) 
     · simpa only [hvi] using hfirst
     by_cases hvj : v = (K.safeSubdivision n).refined.faceVertex t (i + 1)
     · simpa only [hvj] using hsecond
-    have hvEdge : v ∉ ((K.safeSubdivision n).refined.faceEdge t i).1 := by
+    have hvEdge : v ∉ ((K.safeSubdivision n).refined.faceEdge t i).val := by
       simp only [(K.safeSubdivision n).refined.faceEdge_val, Finset.mem_insert,
         Finset.mem_singleton]
       exact fun h ↦ h.elim hvi hvj
@@ -1024,33 +1026,33 @@ abbrev BoundaryEdgeVertex (hU : IsOpen U) (t : K.AdaptiveFace U) (i : ZMod 3) :=
 theorem boundaryEdgeParameter_injective (hU : IsOpen U) (t : K.AdaptiveFace U)
     (i : ZMod 3) : Function.Injective
       (fun p : K.BoundaryEdgeVertex U hU t i ↦
-        K.levelFaceEdgeParameter t.2.1 i p.1) := by
+        K.levelFaceEdgeParameter t.2.val i p.val) := by
   intro p q hpq
   apply Subtype.ext
-  apply K.levelFaceEdgeParameter_injOn t.2.1 i
-  · exact (K.mem_boundaryEdgeVertices_iff U hU t i p.1).mp p.2 |>.2
-  · exact (K.mem_boundaryEdgeVertices_iff U hU t i q.1).mp q.2 |>.2
+  apply K.levelFaceEdgeParameter_injOn t.2.val i
+  · exact (K.mem_boundaryEdgeVertices_iff U hU t i p.val).mp p.property |>.2
+  · exact (K.mem_boundaryEdgeVertices_iff U hU t i q.val).mp q.property |>.2
   · exact hpq
 
 /-- The parameter order on the finite set of vertices of one resolved edge. -/
 def boundaryEdgeVertexLE (hU : IsOpen U) (t : K.AdaptiveFace U) (i : ZMod 3)
     (p q : K.BoundaryEdgeVertex U hU t i) : Prop :=
-  K.levelFaceEdgeParameter t.2.1 i p.1 ≤
-    K.levelFaceEdgeParameter t.2.1 i q.1
+  K.levelFaceEdgeParameter t.2.val i p.val ≤
+    K.levelFaceEdgeParameter t.2.val i q.val
 
 noncomputable instance boundaryEdgeVertexLEDecidable (hU : IsOpen U)
     (t : K.AdaptiveFace U) (i : ZMod 3) :
     DecidableRel (K.boundaryEdgeVertexLE U hU t i) :=
   fun p q ↦ inferInstanceAs (Decidable
-    (K.levelFaceEdgeParameter t.2.1 i p.1 ≤
-      K.levelFaceEdgeParameter t.2.1 i q.1))
+    (K.levelFaceEdgeParameter t.2.val i p.val ≤
+      K.levelFaceEdgeParameter t.2.val i q.val))
 
 instance boundaryEdgeVertexLE_total (hU : IsOpen U)
     (t : K.AdaptiveFace U) (i : ZMod 3) :
     Std.Total (K.boundaryEdgeVertexLE U hU t i) :=
   ⟨fun p q ↦ le_total
-    (K.levelFaceEdgeParameter t.2.1 i p.1)
-    (K.levelFaceEdgeParameter t.2.1 i q.1)⟩
+    (K.levelFaceEdgeParameter t.2.val i p.val)
+    (K.levelFaceEdgeParameter t.2.val i q.val)⟩
 
 instance boundaryEdgeVertexLE_antisymm (hU : IsOpen U)
     (t : K.AdaptiveFace U) (i : ZMod 3) :
@@ -1080,7 +1082,7 @@ theorem mem_boundaryEdgeVertexList_iff (hU : IsOpen U) (t : K.AdaptiveFace U)
     Finset.mem_attach]
   constructor
   · rintro ⟨q, -, rfl⟩
-    exact q.2
+    exact q.property
   · intro hp
     exact ⟨⟨p, hp⟩, trivial, rfl⟩
 
@@ -1094,8 +1096,8 @@ theorem boundaryEdgeVertexList_nodup (hU : IsOpen U) (t : K.AdaptiveFace U)
 theorem boundaryEdgeVertexList_pairwise_parameter_le (hU : IsOpen U)
     (t : K.AdaptiveFace U) (i : ZMod 3) :
     (K.boundaryEdgeVertexList U hU t i).Pairwise
-      (fun p q ↦ K.levelFaceEdgeParameter t.2.1 i p ≤
-        K.levelFaceEdgeParameter t.2.1 i q) := by
+      (fun p q ↦ K.levelFaceEdgeParameter t.2.val i p ≤
+        K.levelFaceEdgeParameter t.2.val i q) := by
   classical
   unfold boundaryEdgeVertexList
   simp only [List.pairwise_map]
@@ -1113,8 +1115,8 @@ theorem exists_adjacent_get_of_pairwise_le {α : Type*} (L : List α) (f : α �
     (hfirst : f (L.get ⟨0, by omega⟩) ≤ r)
     (hlast : r ≤ f (L.get ⟨L.length - 1, by omega⟩)) :
     ∃ j : Fin (L.length - 1),
-      f (L.get ⟨j.1, by omega⟩) ≤ r ∧
-        r ≤ f (L.get ⟨j.1 + 1, by omega⟩) := by
+      f (L.get ⟨j.val, by omega⟩) ≤ r ∧
+        r ≤ f (L.get ⟨j.val + 1, by omega⟩) := by
   classical
   let A : Finset (Fin L.length) :=
     Finset.univ.filter fun k ↦ f (L.get k) ≤ r
@@ -1126,7 +1128,7 @@ theorem exists_adjacent_get_of_pairwise_le {α : Type*} (L : List α) (f : α �
   have hkA : k ∈ A := Finset.max'_mem A hA
   have hkLower : f (L.get k) ≤ r := by
     simpa only [A, Finset.mem_filter, Finset.mem_univ, true_and] using hkA
-  by_cases hkLast : k.1 = L.length - 1
+  by_cases hkLast : k.val = L.length - 1
   · let prev : Fin L.length := ⟨L.length - 2, by omega⟩
     let last : Fin L.length := ⟨L.length - 1, by omega⟩
     have hklastFin : k = last := Fin.ext hkLast
@@ -1137,15 +1139,15 @@ theorem exists_adjacent_get_of_pairwise_le {α : Type*} (L : List α) (f : α �
         apply hpair.rel_get_of_lt
         exact Fin.mk_lt_mk.mpr (by omega)
       simpa only [j, prev, last] using hprev.trans hkLower
-    · have hjNext : (⟨j.1 + 1, by omega⟩ : Fin L.length) = last := by
+    · have hjNext : (⟨j.val + 1, by omega⟩ : Fin L.length) = last := by
         apply Fin.ext
         dsimp only [j, last]
         omega
       rw [hjNext]
       simpa only [last] using hlast
-  · have hkBeforeLast : k.1 < L.length - 1 := by omega
-    let j : Fin (L.length - 1) := ⟨k.1, hkBeforeLast⟩
-    let kNext : Fin L.length := ⟨k.1 + 1, by omega⟩
+  · have hkBeforeLast : k.val < L.length - 1 := by omega
+    let j : Fin (L.length - 1) := ⟨k.val, hkBeforeLast⟩
+    let kNext : Fin L.length := ⟨k.val + 1, by omega⟩
     have hkNextUpper : r ≤ f (L.get kNext) := by
       apply le_of_not_ge
       intro hkNextLower
@@ -1153,7 +1155,7 @@ theorem exists_adjacent_get_of_pairwise_le {α : Type*} (L : List α) (f : α �
         simp only [A, Finset.mem_filter, Finset.mem_univ, true_and]
         exact hkNextLower
       have hle : kNext ≤ k := Finset.le_max' A kNext hkNextA
-      change k.1 + 1 ≤ k.1 at hle
+      change k.val + 1 ≤ k.val at hle
       omega
     refine ⟨j, ?_, ?_⟩
     · simpa only [j] using hkLower
@@ -1162,16 +1164,16 @@ theorem exists_adjacent_get_of_pairwise_le {α : Type*} (L : List α) (f : α �
 /-- The first corner of a cyclic adaptive edge. -/
 noncomputable def adaptiveEdgeFirstCorner (t : K.AdaptiveFace U) (i : ZMod 3) :
     K.realization :=
-  K.levelFaceVertexPoint t.2.1
-    ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.1 i,
-      (K.safeSubdivision t.1).refined.faceVertex_mem t.2.1 i⟩
+  K.levelFaceVertexPoint t.2.val
+    ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.val i,
+      (K.safeSubdivision t.1).refined.faceVertex_mem t.2.val i⟩
 
 /-- The second corner of a cyclic adaptive edge. -/
 noncomputable def adaptiveEdgeSecondCorner (t : K.AdaptiveFace U) (i : ZMod 3) :
     K.realization :=
-  K.levelFaceVertexPoint t.2.1
-    ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.1 (i + 1),
-      (K.safeSubdivision t.1).refined.faceVertex_mem t.2.1 (i + 1)⟩
+  K.levelFaceVertexPoint t.2.val
+    ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.val (i + 1),
+      (K.safeSubdivision t.1).refined.faceVertex_mem t.2.val (i + 1)⟩
 
 theorem adaptiveEdgeFirstCorner_mem_boundaryEdgeVertices (hU : IsOpen U)
     (t : K.AdaptiveFace U) (i : ZMod 3) :
@@ -1179,16 +1181,16 @@ theorem adaptiveEdgeFirstCorner_mem_boundaryEdgeVertices (hU : IsOpen U)
   rw [K.mem_boundaryEdgeVertices_iff U hU t i]
   constructor
   · exact K.adaptiveVertexPoint_mem_boundaryVertices U hU t
-      ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.1 i,
-        (K.safeSubdivision t.1).refined.faceVertex_mem t.2.1 i⟩
-  · refine ⟨(K.safeSubdivision t.1).refined.facePoint t.2.1
-      ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.1 i,
-        (K.safeSubdivision t.1).refined.faceVertex_mem t.2.1 i⟩, ?_, rfl⟩
+      ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.val i,
+        (K.safeSubdivision t.1).refined.faceVertex_mem t.2.val i⟩
+  · refine ⟨(K.safeSubdivision t.1).refined.facePoint t.2.val
+      ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.val i,
+        (K.safeSubdivision t.1).refined.faceVertex_mem t.2.val i⟩, ?_, rfl⟩
     exact ((K.safeSubdivision t.1).refined.vertexPoint_mem_faceCarrier_iff
-      ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.1 i,
-        t.2.1.1, t.2.1.2,
-        (K.safeSubdivision t.1).refined.faceVertex_mem t.2.1 i⟩
-      ((K.safeSubdivision t.1).refined.faceEdge t.2.1 i).1).mpr (by
+      ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.val i,
+        t.2.val.val, t.2.val.property,
+        (K.safeSubdivision t.1).refined.faceVertex_mem t.2.val i⟩
+      ((K.safeSubdivision t.1).refined.faceEdge t.2.val i).val).mpr (by
       rw [(K.safeSubdivision t.1).refined.faceEdge_val]
       simp)
 
@@ -1198,16 +1200,16 @@ theorem adaptiveEdgeSecondCorner_mem_boundaryEdgeVertices (hU : IsOpen U)
   rw [K.mem_boundaryEdgeVertices_iff U hU t i]
   constructor
   · exact K.adaptiveVertexPoint_mem_boundaryVertices U hU t
-      ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.1 (i + 1),
-        (K.safeSubdivision t.1).refined.faceVertex_mem t.2.1 (i + 1)⟩
-  · refine ⟨(K.safeSubdivision t.1).refined.facePoint t.2.1
-      ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.1 (i + 1),
-        (K.safeSubdivision t.1).refined.faceVertex_mem t.2.1 (i + 1)⟩, ?_, rfl⟩
+      ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.val (i + 1),
+        (K.safeSubdivision t.1).refined.faceVertex_mem t.2.val (i + 1)⟩
+  · refine ⟨(K.safeSubdivision t.1).refined.facePoint t.2.val
+      ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.val (i + 1),
+        (K.safeSubdivision t.1).refined.faceVertex_mem t.2.val (i + 1)⟩, ?_, rfl⟩
     exact ((K.safeSubdivision t.1).refined.vertexPoint_mem_faceCarrier_iff
-      ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.1 (i + 1),
-        t.2.1.1, t.2.1.2,
-        (K.safeSubdivision t.1).refined.faceVertex_mem t.2.1 (i + 1)⟩
-      ((K.safeSubdivision t.1).refined.faceEdge t.2.1 i).1).mpr (by
+      ⟨(K.safeSubdivision t.1).refined.faceVertex t.2.val (i + 1),
+        t.2.val.val, t.2.val.property,
+        (K.safeSubdivision t.1).refined.faceVertex_mem t.2.val (i + 1)⟩
+      ((K.safeSubdivision t.1).refined.faceEdge t.2.val i).val).mpr (by
       rw [(K.safeSubdivision t.1).refined.faceEdge_val]
       simp)
 
@@ -1215,10 +1217,10 @@ omit [AdaptiveSafety.IsAdmissible K U] in
 theorem adaptiveEdgeFirstCorner_ne_second (t : K.AdaptiveFace U) (i : ZMod 3) :
     K.adaptiveEdgeFirstCorner U t i ≠ K.adaptiveEdgeSecondCorner U t i := by
   intro h
-  have hvne := (K.safeSubdivision t.1).refined.faceVertex_ne_next t.2.1 i
+  have hvne := (K.safeSubdivision t.1).refined.faceVertex_ne_next t.2.val i
   have hsource := (K.safeSubdivision t.1).homeo.injective h
   have hcoord := congrArg (fun x : (K.safeSubdivision t.1).refined.realization ↦
-    x.1 ((K.safeSubdivision t.1).refined.faceVertex t.2.1 i)) hsource
+    x.val ((K.safeSubdivision t.1).refined.faceVertex t.2.val i)) hsource
   simp only [(K.safeSubdivision t.1).refined.facePoint_val,
     Pi.single_apply, ite_eq_right hvne] at hcoord
   norm_num at hcoord
@@ -1248,15 +1250,15 @@ theorem two_le_boundaryEdgeVertexList_length (hU : IsOpen U)
 omit [AdaptiveSafety.IsAdmissible K U] in
 @[simp] theorem levelFaceEdgeParameter_adaptiveEdgeFirstCorner
     (t : K.AdaptiveFace U) (i : ZMod 3) :
-    K.levelFaceEdgeParameter t.2.1 i
+    K.levelFaceEdgeParameter t.2.val i
       (K.adaptiveEdgeFirstCorner U t i) = 0 := by
   simp [levelFaceEdgeParameter, adaptiveEdgeFirstCorner, levelFaceVertexPoint,
-    (K.safeSubdivision t.1).refined.faceVertex_ne_next t.2.1 i]
+    (K.safeSubdivision t.1).refined.faceVertex_ne_next t.2.val i]
 
 omit [AdaptiveSafety.IsAdmissible K U] in
 @[simp] theorem levelFaceEdgeParameter_adaptiveEdgeSecondCorner
     (t : K.AdaptiveFace U) (i : ZMod 3) :
-    K.levelFaceEdgeParameter t.2.1 i
+    K.levelFaceEdgeParameter t.2.val i
       (K.adaptiveEdgeSecondCorner U t i) = 1 := by
   simp [levelFaceEdgeParameter, adaptiveEdgeSecondCorner, levelFaceVertexPoint]
 
@@ -1266,11 +1268,11 @@ theorem levelFaceEdgeParameter_mem_Icc {n : ℕ} (t : K.LevelFace n)
     K.levelFaceEdgeParameter t i p ∈ Set.Icc (0 : ℝ) 1 := by
   obtain ⟨x, hx, rfl⟩ := hp
   rw [levelFaceEdgeParameter, (K.safeSubdivision n).homeo.symm_apply_apply]
-  exact mem_Icc_of_mem_stdSimplex x.2.1 _
+  exact mem_Icc_of_mem_stdSimplex x.property.1 _
 
 theorem boundaryEdgeVertexList_first_parameter (hU : IsOpen U)
     (t : K.AdaptiveFace U) (i : ZMod 3) :
-    K.levelFaceEdgeParameter t.2.1 i
+    K.levelFaceEdgeParameter t.2.val i
       ((K.boundaryEdgeVertexList U hU t i).get ⟨0, by
         have := K.two_le_boundaryEdgeVertexList_length U hU t i
         omega⟩) = 0 := by
@@ -1279,27 +1281,27 @@ theorem boundaryEdgeVertexList_first_parameter (hU : IsOpen U)
     dsimp only [L]
     have := K.two_le_boundaryEdgeVertexList_length U hU t i
     omega⟩
-  have hfirstEdge : L.get first ∈ K.levelFaceEdgeCarrier t.2.1 i :=
+  have hfirstEdge : L.get first ∈ K.levelFaceEdgeCarrier t.2.val i :=
     ((K.mem_boundaryEdgeVertices_iff U hU t i _).mp
       ((K.mem_boundaryEdgeVertexList_iff U hU t i _).mp
         (List.get_mem L first))).2
-  have hnonneg := (K.levelFaceEdgeParameter_mem_Icc t.2.1 i hfirstEdge).1
+  have hnonneg := (K.levelFaceEdgeParameter_mem_Icc t.2.val i hfirstEdge).1
   have hcornerL : K.adaptiveEdgeFirstCorner U t i ∈ L :=
     (K.mem_boundaryEdgeVertexList_iff U hU t i _).mpr
       (K.adaptiveEdgeFirstCorner_mem_boundaryEdgeVertices U hU t i)
   obtain ⟨k, hk⟩ := List.get_of_mem hcornerL
-  have hle : K.levelFaceEdgeParameter t.2.1 i (L.get first) ≤ 0 := by
+  have hle : K.levelFaceEdgeParameter t.2.val i (L.get first) ≤ 0 := by
     by_cases hkfirst : k = first
     · subst k
       simpa only [L, first, hk] using
         K.levelFaceEdgeParameter_adaptiveEdgeFirstCorner U t i |>.le
     · have hlt : first < k := by
-        have hk0 : k.1 ≠ 0 := by
+        have hk0 : k.val ≠ 0 := by
           intro hk0
           apply hkfirst
           apply Fin.ext
           simpa only [first] using hk0
-        change 0 < k.1
+        change 0 < k.val
         omega
       have hpair := K.boundaryEdgeVertexList_pairwise_parameter_le U hU t i
       have := hpair.rel_get_of_lt hlt
@@ -1309,7 +1311,7 @@ theorem boundaryEdgeVertexList_first_parameter (hU : IsOpen U)
 
 theorem boundaryEdgeVertexList_last_parameter (hU : IsOpen U)
     (t : K.AdaptiveFace U) (i : ZMod 3) :
-    K.levelFaceEdgeParameter t.2.1 i
+    K.levelFaceEdgeParameter t.2.val i
       ((K.boundaryEdgeVertexList U hU t i).get
         ⟨(K.boundaryEdgeVertexList U hU t i).length - 1, by
           have := K.two_le_boundaryEdgeVertexList_length U hU t i
@@ -1319,27 +1321,27 @@ theorem boundaryEdgeVertexList_last_parameter (hU : IsOpen U)
     dsimp only [L]
     have := K.two_le_boundaryEdgeVertexList_length U hU t i
     omega⟩
-  have hlastEdge : L.get last ∈ K.levelFaceEdgeCarrier t.2.1 i :=
+  have hlastEdge : L.get last ∈ K.levelFaceEdgeCarrier t.2.val i :=
     ((K.mem_boundaryEdgeVertices_iff U hU t i _).mp
       ((K.mem_boundaryEdgeVertexList_iff U hU t i _).mp
         (List.get_mem L last))).2
-  have hupper := (K.levelFaceEdgeParameter_mem_Icc t.2.1 i hlastEdge).2
+  have hupper := (K.levelFaceEdgeParameter_mem_Icc t.2.val i hlastEdge).2
   have hcornerL : K.adaptiveEdgeSecondCorner U t i ∈ L :=
     (K.mem_boundaryEdgeVertexList_iff U hU t i _).mpr
       (K.adaptiveEdgeSecondCorner_mem_boundaryEdgeVertices U hU t i)
   obtain ⟨k, hk⟩ := List.get_of_mem hcornerL
-  have hle : 1 ≤ K.levelFaceEdgeParameter t.2.1 i (L.get last) := by
+  have hle : 1 ≤ K.levelFaceEdgeParameter t.2.val i (L.get last) := by
     by_cases hklast : k = last
     · subst k
       simpa only [L, last, hk] using
         K.levelFaceEdgeParameter_adaptiveEdgeSecondCorner U t i |>.ge
     · have hlt : k < last := by
-        have hkne : k.1 ≠ L.length - 1 := by
+        have hkne : k.val ≠ L.length - 1 := by
           intro hkne
           apply hklast
           apply Fin.ext
           simpa only [last] using hkne
-        change k.1 < L.length - 1
+        change k.val < L.length - 1
         omega
       have hpair := K.boundaryEdgeVertexList_pairwise_parameter_le U hU t i
       have := hpair.rel_get_of_lt hlt
@@ -1349,18 +1351,18 @@ theorem boundaryEdgeVertexList_last_parameter (hU : IsOpen U)
 
 /-- The equal-weight point of the standard simplex on an intrinsic face. -/
 noncomputable def faceCenterSimplex (t : K.Face) :
-    stdSimplex ℝ {v // v ∈ t.1} := by
-  let x : {v // v ∈ t.1} → ℝ := fun _ ↦ 1 / 3
+    stdSimplex ℝ {v // v ∈ t.val} := by
+  let x : {v // v ∈ t.val} → ℝ := fun _ ↦ 1 / 3
   refine ⟨x, ?_, ?_⟩
   · intro v
     dsimp only [x]
     norm_num
-  · change ∑ _ : {v // v ∈ t.1}, (1 / 3 : ℝ) = 1
+  · change ∑ _ : {v // v ∈ t.val}, (1 / 3 : ℝ) = 1
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_coe,
-      K.faces_card t.1 t.2]
+      K.faces_card t.val t.property]
     norm_num
 
-@[simp] theorem faceCenterSimplex_apply (t : K.Face) (v : {v // v ∈ t.1}) :
+@[simp] theorem faceCenterSimplex_apply (t : K.Face) (v : {v // v ∈ t.val}) :
     K.faceCenterSimplex t v = 1 / 3 := rfl
 
 /-- The barycentric center of an arbitrary level face, transported to the original
@@ -1377,10 +1379,10 @@ theorem levelFaceCenter_mem_relInterior {n : ℕ} (t : K.LevelFace n) :
   constructor
   · intro v hv
     rw [(K.safeSubdivision n).refined.faceStandardMap_val]
-    exact extendFaceCoordinates_of_notMem t.1 _ hv
+    exact extendFaceCoordinates_of_notMem t.val _ hv
   · intro v hv
     rw [(K.safeSubdivision n).refined.faceStandardMap_val,
-      extendFaceCoordinates_of_mem t.1 _ hv]
+      extendFaceCoordinates_of_mem t.val _ hv]
     norm_num
 
 theorem levelFaceCenter_mem_carrier {n : ℕ} (t : K.LevelFace n) :
@@ -1397,7 +1399,7 @@ theorem levelFaceEdgeCarrier_subset_of_common_not_vertex (n k : ℕ)
     (hdisjoint : Disjoint (K.levelFaceRelInterior t) (K.levelFaceCarrier s))
     (hps : p ∈ K.levelFaceCarrier s)
     (hpt : p ∈ K.levelFaceEdgeCarrier t i)
-    (hpNot : ∀ v : {v // v ∈ t.1},
+    (hpNot : ∀ v : {v // v ∈ t.val},
       p ≠ K.levelFaceVertexPoint t v) :
     K.levelFaceEdgeCarrier t i ⊆ K.levelFaceCarrier s := by
   obtain ⟨r, hpr, hrs⟩ := K.exists_levelFace_add_containing n k s hps
@@ -1414,11 +1416,11 @@ theorem levelFaceEdgeCarrier_subset_of_common_not_vertex (n k : ℕ)
   rw [K.levelFaceCarrier_inter r t] at hpBoth
   obtain ⟨q, hqe, hqp⟩ := hpBoth
   let R := K.safeSubdivision (n + k)
-  let e : Finset R.refined.Vertex := r.1 ∩ t.1
-  let d : Finset R.refined.Vertex := (R.refined.faceEdge t i).1
+  let e : Finset R.refined.Vertex := r.val ∩ t.val
+  let d : Finset R.refined.Vertex := (R.refined.faceEdge t i).val
   have hecardLe : e.card ≤ 2 := K.card_inter_levelFace_le_two hrt
   have heNonempty : e.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro he
     have : q ∈ R.refined.faceCarrier (∅ : Finset R.refined.Vertex) := by
       simpa only [e, he] using hqe
@@ -1429,7 +1431,7 @@ theorem levelFaceEdgeCarrier_subset_of_common_not_vertex (n k : ℕ)
     have hcases : e.card = 1 ∨ e.card = 2 := by omega
     rcases hcases with hone | htwo
     · obtain ⟨v, hv⟩ := Finset.card_eq_one.mp hone
-      have hvt : v ∈ t.1 := Finset.inter_subset_right (by
+      have hvt : v ∈ t.val := Finset.inter_subset_right (by
         change v ∈ e
         rw [hv]
         exact Finset.mem_singleton_self v)
@@ -1446,7 +1448,7 @@ theorem levelFaceEdgeCarrier_subset_of_common_not_vertex (n k : ℕ)
   have hqy : q = y := R.homeo.injective (hqp.trans hyp.symm)
   have hqd : q ∈ R.refined.faceCarrier d := by
     simpa only [d, hqy] using hyd
-  have hdcard : d.card = 2 := R.refined.card_of_mem_edges (R.refined.faceEdge t i).2
+  have hdcard : d.card = 2 := R.refined.card_of_mem_edges (R.refined.faceEdge t i).property
   have hed : e = d := by
     apply R.refined.eq_of_card_two_of_mem_faceCarriers_not_vertex t
       Finset.inter_subset_right (R.refined.faceEdge_subset_face t i)
@@ -1472,13 +1474,13 @@ theorem adaptiveFace_edgeCarrier_subset_of_level_le_of_common_not_boundaryVertex
     (hU : IsOpen U) {s t : K.AdaptiveFace U} (hst : s ≠ t)
     (hlevel : s.1 ≤ t.1) (i : ZMod 3) {p : K.realization}
     (hps : p ∈ K.adaptiveFaceCarrier U s)
-    (hpt : p ∈ K.levelFaceEdgeCarrier t.2.1 i)
+    (hpt : p ∈ K.levelFaceEdgeCarrier t.2.val i)
     (hpNot : p ∉ K.boundaryVertices U hU t) :
-    K.levelFaceEdgeCarrier t.2.1 i ⊆ K.adaptiveFaceCarrier U s := by
+    K.levelFaceEdgeCarrier t.2.val i ⊆ K.adaptiveFaceCarrier U s := by
   rcases s with ⟨n, s⟩
   rcases t with ⟨m, t⟩
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hlevel
-  apply K.levelFaceEdgeCarrier_subset_of_common_not_vertex n k s.1 t.1 i
+  apply K.levelFaceEdgeCarrier_subset_of_common_not_vertex n k s.val t.val i
   · exact K.disjoint_adaptiveFaceRelInterior_carrier U
       (s := ⟨n + k, t⟩) (t := ⟨n, s⟩) (fun h ↦ hst h.symm)
   · exact hps
@@ -1491,27 +1493,27 @@ theorem adaptiveFace_edgeCarrier_subset_of_level_le_of_common_not_boundaryVertex
 /-- The barycentric center of one adaptive tile, transported to the original realization. -/
 noncomputable def adaptiveFaceCenter (t : K.AdaptiveFace U) : K.realization :=
   (K.safeSubdivision t.1).homeo
-    ((K.safeSubdivision t.1).refined.faceStandardMap t.2.1
-      ((K.safeSubdivision t.1).refined.faceCenterSimplex t.2.1))
+    ((K.safeSubdivision t.1).refined.faceStandardMap t.2.val
+      ((K.safeSubdivision t.1).refined.faceCenterSimplex t.2.val))
 
 omit [AdaptiveSafety.IsAdmissible K U] in
 theorem adaptiveFaceCenter_mem_relInterior (t : K.AdaptiveFace U) :
     K.adaptiveFaceCenter U t ∈ K.adaptiveFaceRelInterior U t := by
-  refine ⟨(K.safeSubdivision t.1).refined.faceStandardMap t.2.1
-      ((K.safeSubdivision t.1).refined.faceCenterSimplex t.2.1), ?_, rfl⟩
+  refine ⟨(K.safeSubdivision t.1).refined.faceStandardMap t.2.val
+      ((K.safeSubdivision t.1).refined.faceCenterSimplex t.2.val), ?_, rfl⟩
   constructor
   · intro v hv
     rw [(K.safeSubdivision t.1).refined.faceStandardMap_val]
-    exact extendFaceCoordinates_of_notMem t.2.1.1 _ hv
+    exact extendFaceCoordinates_of_notMem t.2.val.val _ hv
   · intro v hv
     rw [(K.safeSubdivision t.1).refined.faceStandardMap_val,
-      extendFaceCoordinates_of_mem t.2.1.1 _ hv]
+      extendFaceCoordinates_of_mem t.2.val.val _ hv]
     norm_num
 
 omit [AdaptiveSafety.IsAdmissible K U] in
 theorem adaptiveFaceCenter_mem_carrier (t : K.AdaptiveFace U) :
     K.adaptiveFaceCenter U t ∈ K.adaptiveFaceCarrier U t :=
-  K.levelFaceRelInterior_subset_carrier t.2.1
+  K.levelFaceRelInterior_subset_carrier t.2.val
     (K.adaptiveFaceCenter_mem_relInterior U t)
 
 theorem adaptiveFaceCenter_ne_boundaryVertex (hU : IsOpen U)
@@ -1531,8 +1533,8 @@ noncomputable def adaptiveEdgeIntervalFirst (hU : IsOpen U)
     (t : K.AdaptiveFace U) (i : ZMod 3)
     (j : K.AdaptiveEdgeInterval U hU t i) : K.realization :=
   (K.boundaryEdgeVertexList U hU t i).get
-    ⟨j.1, by
-      have hj := j.2
+    ⟨j.val, by
+      have hj := j.isLt
       omega⟩
 
 /-- Second endpoint of a resolved adaptive-edge interval. -/
@@ -1540,8 +1542,8 @@ noncomputable def adaptiveEdgeIntervalSecond (hU : IsOpen U)
     (t : K.AdaptiveFace U) (i : ZMod 3)
     (j : K.AdaptiveEdgeInterval U hU t i) : K.realization :=
   (K.boundaryEdgeVertexList U hU t i).get
-    ⟨j.1 + 1, by
-      have hj := j.2
+    ⟨j.val + 1, by
+      have hj := j.isLt
       omega⟩
 
 theorem adaptiveEdgeIntervalFirst_mem_boundaryEdgeVertices (hU : IsOpen U)
@@ -1576,28 +1578,28 @@ theorem adaptiveEdgeIntervalFirst_ne_second (hU : IsOpen U)
 theorem adaptiveEdgeInterval_parameter_lt (hU : IsOpen U)
     (t : K.AdaptiveFace U) (i : ZMod 3)
     (j : K.AdaptiveEdgeInterval U hU t i) :
-    K.levelFaceEdgeParameter t.2.1 i
+    K.levelFaceEdgeParameter t.2.val i
         (K.adaptiveEdgeIntervalFirst U hU t i j) <
-      K.levelFaceEdgeParameter t.2.1 i
+      K.levelFaceEdgeParameter t.2.val i
         (K.adaptiveEdgeIntervalSecond U hU t i j) := by
   let a : Fin (K.boundaryEdgeVertexList U hU t i).length :=
-    ⟨j.1, by
-      have hj := j.2
+    ⟨j.val, by
+      have hj := j.isLt
       omega⟩
   let b : Fin (K.boundaryEdgeVertexList U hU t i).length :=
-    ⟨j.1 + 1, by
-      have hj := j.2
+    ⟨j.val + 1, by
+      have hj := j.isLt
       omega⟩
   have hab : a < b := by
-    exact Nat.lt_succ_self j.1
+    exact Nat.lt_succ_self j.val
   have hle := (K.boundaryEdgeVertexList_pairwise_parameter_le U hU t i).rel_get_of_lt hab
-  have hne : K.levelFaceEdgeParameter t.2.1 i
+  have hne : K.levelFaceEdgeParameter t.2.val i
         (K.adaptiveEdgeIntervalFirst U hU t i j) ≠
-      K.levelFaceEdgeParameter t.2.1 i
+      K.levelFaceEdgeParameter t.2.val i
         (K.adaptiveEdgeIntervalSecond U hU t i j) := by
     intro heq
     exact K.adaptiveEdgeIntervalFirst_ne_second U hU t i j
-      (K.levelFaceEdgeParameter_injOn t.2.1 i
+      (K.levelFaceEdgeParameter_injOn t.2.val i
         ((K.mem_boundaryEdgeVertices_iff U hU t i _).mp
           (K.adaptiveEdgeIntervalFirst_mem_boundaryEdgeVertices U hU t i j)).2
         ((K.mem_boundaryEdgeVertices_iff U hU t i _).mp
@@ -1612,24 +1614,24 @@ theorem exists_adaptiveEdgeInterval_parameter_mem_Icc (hU : IsOpen U)
     (hr : r ∈ Set.Icc (0 : ℝ) 1) :
     ∃ j : K.AdaptiveEdgeInterval U hU t i,
       r ∈ Set.Icc
-        (K.levelFaceEdgeParameter t.2.1 i
+        (K.levelFaceEdgeParameter t.2.val i
           (K.adaptiveEdgeIntervalFirst U hU t i j))
-        (K.levelFaceEdgeParameter t.2.1 i
+        (K.levelFaceEdgeParameter t.2.val i
           (K.adaptiveEdgeIntervalSecond U hU t i j)) := by
   let L := K.boundaryEdgeVertexList U hU t i
   have hlength : 2 ≤ L.length :=
     K.two_le_boundaryEdgeVertexList_length U hU t i
-  have hfirst : K.levelFaceEdgeParameter t.2.1 i
+  have hfirst : K.levelFaceEdgeParameter t.2.val i
       (L.get ⟨0, by omega⟩) ≤ r := by
-    change K.levelFaceEdgeParameter t.2.1 i
+    change K.levelFaceEdgeParameter t.2.val i
       ((K.boundaryEdgeVertexList U hU t i).get ⟨0, by
         have := K.two_le_boundaryEdgeVertexList_length U hU t i
         omega⟩) ≤ r
     rw [K.boundaryEdgeVertexList_first_parameter U hU t i]
     exact hr.1
-  have hlast : r ≤ K.levelFaceEdgeParameter t.2.1 i
+  have hlast : r ≤ K.levelFaceEdgeParameter t.2.val i
       (L.get ⟨L.length - 1, by omega⟩) := by
-    change r ≤ K.levelFaceEdgeParameter t.2.1 i
+    change r ≤ K.levelFaceEdgeParameter t.2.val i
       ((K.boundaryEdgeVertexList U hU t i).get
         ⟨(K.boundaryEdgeVertexList U hU t i).length - 1, by
           have := K.two_le_boundaryEdgeVertexList_length U hU t i
@@ -1637,18 +1639,18 @@ theorem exists_adaptiveEdgeInterval_parameter_mem_Icc (hU : IsOpen U)
     rw [K.boundaryEdgeVertexList_last_parameter U hU t i]
     exact hr.2
   obtain ⟨j, hj⟩ := exists_adjacent_get_of_pairwise_le (r := r) L
-    (K.levelFaceEdgeParameter t.2.1 i)
+    (K.levelFaceEdgeParameter t.2.val i)
     hlength
     (K.boundaryEdgeVertexList_pairwise_parameter_le U hU t i)
     hfirst hlast
   refine ⟨j, ?_⟩
-  have hjlt : j.1 < (K.boundaryEdgeVertexList U hU t i).length - 1 := by
-    simpa only [L] using j.2
-  change K.levelFaceEdgeParameter t.2.1 i
-      ((K.boundaryEdgeVertexList U hU t i).get ⟨j.1, by
+  have hjlt : j.val < (K.boundaryEdgeVertexList U hU t i).length - 1 := by
+    simpa only [L] using j.isLt
+  change K.levelFaceEdgeParameter t.2.val i
+      ((K.boundaryEdgeVertexList U hU t i).get ⟨j.val, by
         omega⟩) ≤ r ∧
-    r ≤ K.levelFaceEdgeParameter t.2.1 i
-      ((K.boundaryEdgeVertexList U hU t i).get ⟨j.1 + 1, by
+    r ≤ K.levelFaceEdgeParameter t.2.val i
+      ((K.boundaryEdgeVertexList U hU t i).get ⟨j.val + 1, by
         omega⟩)
   exact hj
 
@@ -1658,51 +1660,51 @@ theorem not_parameter_mem_Ioo_adaptiveEdgeInterval (hU : IsOpen U)
     (t : K.AdaptiveFace U) (i : ZMod 3)
     (j : K.AdaptiveEdgeInterval U hU t i)
     {p : K.realization} (hp : p ∈ K.boundaryEdgeVertices U hU t i) :
-    K.levelFaceEdgeParameter t.2.1 i p ∉ Set.Ioo
-      (K.levelFaceEdgeParameter t.2.1 i
+    K.levelFaceEdgeParameter t.2.val i p ∉ Set.Ioo
+      (K.levelFaceEdgeParameter t.2.val i
         (K.adaptiveEdgeIntervalFirst U hU t i j))
-      (K.levelFaceEdgeParameter t.2.1 i
+      (K.levelFaceEdgeParameter t.2.val i
         (K.adaptiveEdgeIntervalSecond U hU t i j)) := by
   let L := K.boundaryEdgeVertexList U hU t i
-  let a : Fin L.length := ⟨j.1, by
-    have hj := j.2
+  let a : Fin L.length := ⟨j.val, by
+    have hj := j.isLt
     dsimp only [L]
     omega⟩
-  let b : Fin L.length := ⟨j.1 + 1, by
-    have hj := j.2
+  let b : Fin L.length := ⟨j.val + 1, by
+    have hj := j.isLt
     dsimp only [L]
     omega⟩
   have hab : a < b := by
-    exact Nat.lt_succ_self j.1
+    exact Nat.lt_succ_self j.val
   have hpL : p ∈ L :=
     (K.mem_boundaryEdgeVertexList_iff U hU t i p).mpr hp
   obtain ⟨k, hk⟩ := List.get_of_mem hpL
   have hpair := K.boundaryEdgeVertexList_pairwise_parameter_le U hU t i
   intro hpBetween
   by_cases hka : k ≤ a
-  · have hle : K.levelFaceEdgeParameter t.2.1 i (L.get k) ≤
-        K.levelFaceEdgeParameter t.2.1 i (L.get a) := by
+  · have hle : K.levelFaceEdgeParameter t.2.val i (L.get k) ≤
+        K.levelFaceEdgeParameter t.2.val i (L.get a) := by
       rcases hka.eq_or_lt with hka | hka
       · rw [hka]
       · exact hpair.rel_get_of_lt hka
-    have hpa : K.levelFaceEdgeParameter t.2.1 i p ≤
-        K.levelFaceEdgeParameter t.2.1 i
+    have hpa : K.levelFaceEdgeParameter t.2.val i p ≤
+        K.levelFaceEdgeParameter t.2.val i
           (K.adaptiveEdgeIntervalFirst U hU t i j) := by
       simpa only [hk, adaptiveEdgeIntervalFirst, L, a] using hle
     exact (not_lt_of_ge hpa) hpBetween.1
   · have hbk : b ≤ k := by
-      have : a.1 < k.1 := Nat.lt_of_not_ge hka
-      change j.1 < k.1 at this
-      change j.1 + 1 ≤ k.1
+      have : a.val < k.val := Nat.lt_of_not_ge hka
+      change j.val < k.val at this
+      change j.val + 1 ≤ k.val
       omega
-    have hle : K.levelFaceEdgeParameter t.2.1 i (L.get b) ≤
-        K.levelFaceEdgeParameter t.2.1 i (L.get k) := by
+    have hle : K.levelFaceEdgeParameter t.2.val i (L.get b) ≤
+        K.levelFaceEdgeParameter t.2.val i (L.get k) := by
       rcases hbk.eq_or_lt with hbk | hbk
       · rw [hbk]
       · exact hpair.rel_get_of_lt hbk
-    have hbp : K.levelFaceEdgeParameter t.2.1 i
+    have hbp : K.levelFaceEdgeParameter t.2.val i
           (K.adaptiveEdgeIntervalSecond U hU t i j) ≤
-        K.levelFaceEdgeParameter t.2.1 i p := by
+        K.levelFaceEdgeParameter t.2.val i p := by
       simpa only [hk, adaptiveEdgeIntervalSecond, L, b] using hle
     exact (not_lt_of_ge hbp) hpBetween.2
 

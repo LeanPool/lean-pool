@@ -127,7 +127,7 @@ theorem markedEdgeChain_segment (point : P → Plane)
     segment ℝ
         ((K.markedEdgeChain point).vertex (K.markedEdgeChainIndex point i).castSucc)
         ((K.markedEdgeChain point).vertex (K.markedEdgeChainIndex point i).succ) =
-      K.cellCarrier (K.edgeAt i).1 := by
+      K.cellCarrier (K.edgeAt i).val := by
   rw [show (K.markedEdgeChainIndex point i).castSucc =
       ⟨2 * i.val, by
         change 2 * i.val < 2 * Fintype.card K.EdgeFace + Fintype.card P +
@@ -675,7 +675,7 @@ theorem card_le_two_of_cellCarrier_subset_face
     rintro x ⟨v, rfl⟩
     apply convexHull_subset_affineSpan (K.position '' (t : Set K.Vertex))
     apply hut
-    exact subset_convexHull ℝ _ ⟨v.1, v.2, rfl⟩
+    exact subset_convexHull ℝ _ ⟨v.val, v.property, rfl⟩
   have hle : affineSpan ℝ (Set.range (fun v : u => L.position v)) ≤
       affineSpan ℝ (K.position '' (t : Set K.Vertex)) := affineSpan_le.mpr hsubset
   rw [hspanU] at hle

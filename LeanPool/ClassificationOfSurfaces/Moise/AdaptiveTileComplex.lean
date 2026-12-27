@@ -42,42 +42,42 @@ abbrev AdaptiveClosedFace (t : K.AdaptiveFace U) :=
 theorem levelFaceHomeoSymm_mem_carrier {n : ℕ} (t : K.LevelFace n)
     {p : K.realization} (hp : p ∈ K.levelFaceCarrier t) :
     (K.safeSubdivision n).homeo.symm p ∈
-      (K.safeSubdivision n).refined.faceCarrier t.1 := by
+      (K.safeSubdivision n).refined.faceCarrier t.val := by
   obtain ⟨x, hx, rfl⟩ := hp
   simpa only [(K.safeSubdivision n).homeo.symm_apply_apply] using hx
 
 /-- Remove the faithful subdivision transport from one adaptive tile. -/
 noncomputable def adaptiveFaceSourceHomeomorph (t : K.AdaptiveFace U) :
     K.AdaptiveClosedFace U t ≃ₜ
-      (K.safeSubdivision t.1).refined.ClosedFace t.2.1 where
-  toFun p := ⟨(K.safeSubdivision t.1).homeo.symm p.1,
-    K.levelFaceHomeoSymm_mem_carrier t.2.1 p.2⟩
-  invFun x := ⟨(K.safeSubdivision t.1).homeo x.1, ⟨x.1, x.2, rfl⟩⟩
+      (K.safeSubdivision t.1).refined.ClosedFace t.2.val where
+  toFun p := ⟨(K.safeSubdivision t.1).homeo.symm p.val,
+    K.levelFaceHomeoSymm_mem_carrier t.2.val p.property⟩
+  invFun x := ⟨(K.safeSubdivision t.1).homeo x.val, ⟨x.val, x.property, rfl⟩⟩
   left_inv p := by
     apply Subtype.ext
-    exact (K.safeSubdivision t.1).homeo.apply_symm_apply p.1
+    exact (K.safeSubdivision t.1).homeo.apply_symm_apply p.val
   right_inv x := by
     apply Subtype.ext
-    exact (K.safeSubdivision t.1).homeo.symm_apply_apply x.1
+    exact (K.safeSubdivision t.1).homeo.symm_apply_apply x.val
   continuous_toFun := by
     apply Continuous.subtype_mk
-    exact (K.safeSubdivision t.1).homeo.symm.continuous.comp continuous_subtype_val
+    exact (K.safeSubdivision t.1).homeo.symm.continuous.comp continuous_subtypeVal
   continuous_invFun := by
     apply Continuous.subtype_mk
-    exact (K.safeSubdivision t.1).homeo.continuous.comp continuous_subtype_val
+    exact (K.safeSubdivision t.1).homeo.continuous.comp continuous_subtypeVal
 
 /-- The canonical standard-plane chart of an adaptive tile. -/
 noncomputable def adaptiveFacePlaneHomeomorph (t : K.AdaptiveFace U) :
     K.AdaptiveClosedFace U t ≃ₜ standardTrianglePlaneComplex.support :=
   (K.adaptiveFaceSourceHomeomorph U t).trans
-    ((K.safeSubdivision t.1).refined.facePlaneHomeomorph t.2.1)
+    ((K.safeSubdivision t.1).refined.facePlaneHomeomorph t.2.val)
 
 /-- A point on an adaptive edge pulls back to the corresponding edge of the refined face. -/
 theorem homeo_symm_mem_levelFaceEdgeCarrier {n : ℕ} (t : K.LevelFace n)
     (i : ZMod 3) {p : K.realization} (hp : p ∈ K.levelFaceEdgeCarrier t i) :
     (K.safeSubdivision n).homeo.symm p ∈
       (K.safeSubdivision n).refined.faceCarrier
-        ((K.safeSubdivision n).refined.faceEdge t i).1 := by
+        ((K.safeSubdivision n).refined.faceEdge t i).val := by
   obtain ⟨x, hx, rfl⟩ := hp
   simpa only [(K.safeSubdivision n).homeo.symm_apply_apply] using hx
 
@@ -89,27 +89,27 @@ abbrev AdaptiveBoundaryVertex (hU : IsOpen U) (t : K.AdaptiveFace U) :=
 noncomputable def adaptiveBoundaryPlanePoint (hU : IsOpen U)
     (t : K.AdaptiveFace U) (p : K.AdaptiveBoundaryVertex U hU t) : Plane :=
   K.adaptiveFacePlaneHomeomorph U t
-    ⟨p.1, ((K.mem_boundaryVertices_iff U hU t p.1).mp p.2).1⟩
+    ⟨p.val, ((K.mem_boundaryVertices_iff U hU t p.val).mp p.property).1⟩
 
 /-- Every resolved boundary mark lies in the standard triangle's one-skeleton. -/
 theorem adaptiveBoundaryPlanePoint_mem_standardOneSkeleton (hU : IsOpen U)
     (t : K.AdaptiveFace U) (p : K.AdaptiveBoundaryVertex U hU t) :
     K.adaptiveBoundaryPlanePoint U hU t p ∈
       standardTrianglePlaneComplex.oneSkeleton.support := by
-  have hpCarrier : p.1 ∈ K.adaptiveFaceCarrier U t :=
-    ((K.mem_boundaryVertices_iff U hU t p.1).mp p.2).1
-  have hpNot : p.1 ∉ K.adaptiveFaceRelInterior U t :=
-    K.boundaryVertices_not_mem_relInterior U hU t p.2
+  have hpCarrier : p.val ∈ K.adaptiveFaceCarrier U t :=
+    ((K.mem_boundaryVertices_iff U hU t p.val).mp p.property).1
+  have hpNot : p.val ∉ K.adaptiveFaceRelInterior U t :=
+    K.boundaryVertices_not_mem_relInterior U hU t p.property
   obtain ⟨i, hpEdge⟩ :=
-    K.exists_levelFaceEdge_of_mem_not_relInterior t.2.1 hpCarrier hpNot
+    K.exists_levelFaceEdge_of_mem_not_relInterior t.2.val hpCarrier hpNot
   rw [standardTriangle_oneSkeleton_support]
   apply Set.mem_iUnion.mpr
   refine ⟨i, ?_⟩
-  rw [← (K.safeSubdivision t.1).refined.facePlaneHomeomorph_image_edge t.2.1 i]
-  let x : (K.safeSubdivision t.1).refined.ClosedFace t.2.1 :=
-    ⟨(K.safeSubdivision t.1).homeo.symm p.1,
-      K.levelFaceHomeoSymm_mem_carrier t.2.1 hpCarrier⟩
-  refine ⟨x, K.homeo_symm_mem_levelFaceEdgeCarrier t.2.1 i hpEdge, ?_⟩
+  rw [← (K.safeSubdivision t.1).refined.facePlaneHomeomorph_image_edge t.2.val i]
+  let x : (K.safeSubdivision t.1).refined.ClosedFace t.2.val :=
+    ⟨(K.safeSubdivision t.1).homeo.symm p.val,
+      K.levelFaceHomeoSymm_mem_carrier t.2.val hpCarrier⟩
+  refine ⟨x, K.homeo_symm_mem_levelFaceEdgeCarrier t.2.val i hpEdge, ?_⟩
   rfl
 
 /-- The standard boundary graph refined at every touching-tile vertex. -/
@@ -174,18 +174,18 @@ theorem adaptiveBoundaryGraph_vertex_mem_edge (hU : IsOpen U)
   by_contra hno
   push Not at hno
   let other : Set Plane := ⋃ s : {s : Finset G.Vertex // s ∈ G.simplexes ∧ s ≠ {v}},
-    G.cellCarrier s.1
+    G.cellCarrier s.val
   have hpNot : G.position v ∉ other := by
     intro hp
     obtain ⟨s, hps⟩ := Set.mem_iUnion.mp hp
-    have hinter : G.position v ∈ G.cellCarrier (({v} : Finset G.Vertex) ∩ s.1) := by
+    have hinter : G.position v ∈ G.cellCarrier (({v} : Finset G.Vertex) ∩ s.val) := by
       change G.position v ∈ convexHull ℝ
-        (G.position '' ((({v} : Finset G.Vertex) ∩ s.1 : Finset G.Vertex) : Set G.Vertex))
-      rw [← G.face_inter ({v} : Finset G.Vertex) hvFace s.1 s.2.1]
+        (G.position '' ((({v} : Finset G.Vertex) ∩ s.val : Finset G.Vertex) : Set G.Vertex))
+      rw [← G.face_inter ({v} : Finset G.Vertex) hvFace s.val s.property.1]
       exact ⟨hvCarrier, hps⟩
-    have hvs : v ∈ s.1 := by
+    have hvs : v ∈ s.val := by
       by_contra hvs
-      have hempty : ({v} : Finset G.Vertex) ∩ s.1 = ∅ := by
+      have hempty : ({v} : Finset G.Vertex) ∩ s.val = ∅ := by
         ext w
         simp only [Finset.mem_inter, Finset.mem_singleton, Finset.notMem_empty,
           iff_false]
@@ -193,21 +193,21 @@ theorem adaptiveBoundaryGraph_vertex_mem_edge (hU : IsOpen U)
         exact hvs hw
       rw [hempty, PlaneComplex.cellCarrier] at hinter
       simp at hinter
-    have hsle := K.adaptiveBoundaryGraph_isGraph U hU t s.1 s.2.1
-    have hstwo : s.1.card = 2 := by
-      have hsone : 1 ≤ s.1.card := Finset.one_le_card.mpr ⟨v, hvs⟩
-      have hsneone : s.1.card ≠ 1 := by
+    have hsle := K.adaptiveBoundaryGraph_isGraph U hU t s.val s.property.1
+    have hstwo : s.val.card = 2 := by
+      have hsone : 1 ≤ s.val.card := Finset.one_le_card.mpr ⟨v, hvs⟩
+      have hsneone : s.val.card ≠ 1 := by
         intro hsone'
         obtain ⟨a, ha⟩ := Finset.card_eq_one.mp hsone'
         have hva : v = a := Finset.mem_singleton.mp (ha ▸ hvs)
-        have hsingle : s.1 = {v} := by simpa only [hva] using ha
-        exact s.2.2 hsingle
+        have hsingle : s.val = {v} := by simpa only [hva] using ha
+        exact s.property.2 hsingle
       omega
-    exact hno s.1 s.2.1 hvs hstwo
+    exact hno s.val s.property.1 hvs hstwo
   have hotherClosed : IsClosed other := by
     apply isClosed_iUnion_of_finite
     intro s
-    exact (G.isCompact_cellCarrier s.1).isClosed
+    exact (G.isCompact_cellCarrier s.val).isClosed
   have hpOpen : G.position v ∈ otherᶜ := Set.mem_compl hpNot
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hotherClosed.isOpen_compl
     (G.position v) hpOpen
@@ -379,18 +379,18 @@ noncomputable def adaptiveTileSupportHomeomorph (hU : IsOpen U)
 noncomputable def adaptiveTileSupportEmbed (hU : IsOpen U)
     (t : K.AdaptiveFace U) :
     (K.adaptiveTilePlaneComplex U hU t).support → U :=
-  fun p ↦ ⟨(K.adaptiveTileSupportHomeomorph U hU t p).1,
+  fun p ↦ ⟨(K.adaptiveTileSupportHomeomorph U hU t p).val,
     K.adaptiveFaceCarrier_subset U t
-      (K.adaptiveTileSupportHomeomorph U hU t p).2⟩
+      (K.adaptiveTileSupportHomeomorph U hU t p).property⟩
 
 theorem isEmbedding_adaptiveTileSupportEmbed (hU : IsOpen U)
     (t : K.AdaptiveFace U) :
     _root_.Topology.IsEmbedding (K.adaptiveTileSupportEmbed U hU t) := by
   let e : K.AdaptiveClosedFace U t → U := fun p ↦
-    ⟨p.1, K.adaptiveFaceCarrier_subset U t p.2⟩
+    ⟨p.val, K.adaptiveFaceCarrier_subset U t p.property⟩
   have he : _root_.Topology.IsEmbedding e :=
     _root_.Topology.IsEmbedding.subtypeVal.codRestrict U
-      (fun p ↦ K.adaptiveFaceCarrier_subset U t p.2)
+      (fun p ↦ K.adaptiveFaceCarrier_subset U t p.property)
   unfold adaptiveTileSupportEmbed
   change _root_.Topology.IsEmbedding
     (e ∘ (K.adaptiveTileSupportHomeomorph U hU t))
@@ -402,19 +402,19 @@ theorem range_adaptiveTileSupportEmbed (hU : IsOpen U)
       K.adaptiveFaceCarrierInOpen U t := by
   apply Set.Subset.antisymm
   · rintro p ⟨q, rfl⟩
-    exact (K.adaptiveTileSupportHomeomorph U hU t q).2
+    exact (K.adaptiveTileSupportHomeomorph U hU t q).property
   · intro p hp
-    let q : K.AdaptiveClosedFace U t := ⟨p.1, hp⟩
+    let q : K.AdaptiveClosedFace U t := ⟨p.val, hp⟩
     let z := (K.adaptiveTileSupportHomeomorph U hU t).symm q
     refine ⟨z, ?_⟩
-    change (⟨((K.adaptiveTileSupportHomeomorph U hU t) z).1,
+    change (⟨((K.adaptiveTileSupportHomeomorph U hU t) z).val,
       K.adaptiveFaceCarrier_subset U t
-        ((K.adaptiveTileSupportHomeomorph U hU t) z).2⟩ : U) = p
+        ((K.adaptiveTileSupportHomeomorph U hU t) z).property⟩ : U) = p
     apply Subtype.ext
     have hzq :
-        ((K.adaptiveTileSupportHomeomorph U hU t) z).1 = q.1 := by
+        ((K.adaptiveTileSupportHomeomorph U hU t) z).val = q.val := by
       exact congrArg
-        (fun x : K.AdaptiveClosedFace U t ↦ x.1)
+        (fun x : K.AdaptiveClosedFace U t ↦ x.val)
         ((K.adaptiveTileSupportHomeomorph U hU t).apply_symm_apply q)
     exact hzq
 

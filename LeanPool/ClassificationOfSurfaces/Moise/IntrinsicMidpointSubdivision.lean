@@ -134,22 +134,22 @@ theorem exists_parentFace_of_mem_midpointFaces
 `midpointFace_mem_parent`; uniqueness is not needed for the adaptive open-complex
 construction. -/
 noncomputable def midpointParentFace (s : K.midpointComplex.Face) : K.Face :=
-  Classical.choose (K.exists_parentFace_of_mem_midpointFaces s.2)
+  Classical.choose (K.exists_parentFace_of_mem_midpointFaces s.property)
 
 theorem midpointFace_mem_parent (s : K.midpointComplex.Face) :
-    s.1 ∈ K.midpointFacesOver (K.midpointParentFace s) :=
-  Classical.choose_spec (K.exists_parentFace_of_mem_midpointFaces s.2)
+    s.val ∈ K.midpointFacesOver (K.midpointParentFace s) :=
+  Classical.choose_spec (K.exists_parentFace_of_mem_midpointFaces s.property)
 
 /-- Canonical old barycentric position of a midpoint-subdivision vertex. -/
 noncomputable def midpointPosition : K.MidpointVertex → (K.Vertex → ℝ)
   | Sum.inl v => Pi.single v 1
-  | Sum.inr e => fun v => if v ∈ e.1 then (2 : ℝ)⁻¹ else 0
+  | Sum.inr e => fun v => if v ∈ e.val then (2 : ℝ)⁻¹ else 0
 
 @[simp] theorem midpointPosition_old (v : K.Vertex) :
     K.midpointPosition (Sum.inl v) = Pi.single v 1 := rfl
 
 @[simp] theorem midpointPosition_edge_apply (e : K.Edge) (v : K.Vertex) :
-    K.midpointPosition (Sum.inr e) v = if v ∈ e.1 then (2 : ℝ)⁻¹ else 0 := rfl
+    K.midpointPosition (Sum.inr e) v = if v ∈ e.val then (2 : ℝ)⁻¹ else 0 := rfl
 
 theorem midpointPosition_nonneg (w : K.MidpointVertex) (u : K.Vertex) :
     0 ≤ K.midpointPosition w u := by
@@ -166,7 +166,7 @@ theorem sum_midpointPosition (w : K.MidpointVertex) :
   rcases w with v | e
   · simp only [midpointPosition, Finset.sum_pi_single', Finset.mem_univ, ↓reduceIte]
   · simp only [midpointPosition, Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const,
-    K.card_of_mem_edges e.2,
+    K.card_of_mem_edges e.property,
     nsmul_eq_mul, Nat.cast_ofNat, ne_eq, OfNat.ofNat_ne_zero,
     not_false_eq_true, mul_inv_cancel₀]
 
@@ -195,7 +195,7 @@ theorem sum_eq_sum_of_midpointSupport {x : K.MidpointVertex → ℝ}
     ∑ w, x w = ∑ w ∈ s, x w :=
   (Finset.sum_subset (Finset.subset_univ s) (fun w _ hw => hsupp w hw)).symm
 
-theorem exists_faceVertex_eq_of_mem (t : K.Face) {v : K.Vertex} (hv : v ∈ t.1) :
+theorem exists_faceVertex_eq_of_mem (t : K.Face) {v : K.Vertex} (hv : v ∈ t.val) :
     ∃ i : ZMod 3, K.faceVertex t i = v := by
   let j : Fin 3 := (K.faceVertexEquiv t).symm ⟨v, hv⟩
   let i : ZMod 3 := ZMod.finEquiv 3 j
@@ -297,7 +297,7 @@ theorem midpointRecoverEdge_faceEdge (p : K.Vertex → ℝ) (t : K.Face) (i : ZM
     ac_rfl
 
 /-- Every old edge contained in a face is one of its three cyclic edges. -/
-theorem exists_faceEdge_eq_of_subset (t : K.Face) (e : K.Edge) (het : e.1 ⊆ t.1) :
+theorem exists_faceEdge_eq_of_subset (t : K.Face) (e : K.Edge) (het : e.val ⊆ t.val) :
     ∃ i : ZMod 3, K.faceEdge t i = e := by
   obtain ⟨i, hi⟩ := K.exists_faceVertex_eq_of_mem t (het (K.edgeFirst_mem e))
   obtain ⟨j, hj⟩ := K.exists_faceVertex_eq_of_mem t (het (K.edgeSecond_mem e))
@@ -322,7 +322,7 @@ theorem exists_faceEdge_eq_of_subset (t : K.Face) (e : K.Edge) (het : e.1 ⊆ t.
     simp [or_comm]
 
 theorem faceEdge_subset_face (t : K.Face) (i : ZMod 3) :
-    (K.faceEdge t i).1 ⊆ t.1 := by
+    (K.faceEdge t i).val ⊆ t.val := by
   intro v hv
   simp only [K.faceEdge_val, Finset.mem_insert, Finset.mem_singleton] at hv
   rcases hv with rfl | rfl
@@ -332,7 +332,7 @@ theorem faceEdge_subset_face (t : K.Face) (i : ZMod 3) :
 /-- Every vertex of a refined face is supported on its parent old face. -/
 theorem midpointPosition_support_of_mem_face
     (t : K.Face) {s : Finset K.MidpointVertex} (hs : s ∈ K.midpointFacesOver t)
-    {w : K.MidpointVertex} (hw : w ∈ s) {v : K.Vertex} (hv : v ∉ t.1) :
+    {w : K.MidpointVertex} (hw : w ∈ s) {v : K.Vertex} (hv : v ∉ t.val) :
     K.midpointPosition w v = 0 := by
   rw [midpointFacesOver, Finset.mem_union] at hs
   rcases hs with hs | hs
@@ -371,7 +371,7 @@ theorem midpointPosition_support_of_mem_face
 theorem midpointEvalAffine_support
     (t : K.Face) {s : Finset K.MidpointVertex} (hs : s ∈ K.midpointFacesOver t)
     {x : K.MidpointVertex → ℝ} (hxs : ∀ w ∉ s, x w = 0) {v : K.Vertex}
-    (hv : v ∉ t.1) :
+    (hv : v ∉ t.val) :
     K.midpointEvalAffine x v = 0 := by
   classical
   rw [K.midpointEvalAffine_apply, Finset.sum_apply]
@@ -386,7 +386,7 @@ theorem midpointEvalAffine_support
 midpoint child. -/
 theorem exists_midpointPosition_pos_of_mem_parent
     (t : K.Face) {s : Finset K.MidpointVertex} (hs : s ∈ K.midpointFacesOver t)
-    {v : K.Vertex} (hv : v ∈ t.1) :
+    {v : K.Vertex} (hv : v ∈ t.val) :
     ∃ w ∈ s, 0 < K.midpointPosition w v := by
   obtain ⟨j, rfl⟩ := K.exists_faceVertex_eq_of_mem t hv
   rw [midpointFacesOver, Finset.mem_union] at hs
@@ -429,7 +429,7 @@ theorem midpointEvalAffine_pos_on_parent
     (t : K.Face) {s : Finset K.MidpointVertex} (hs : s ∈ K.midpointFacesOver t)
     {x : K.MidpointVertex → ℝ} (hxs : ∀ w ∉ s, x w = 0)
     (hx0 : ∀ w, 0 ≤ x w) (hxpos : ∀ w ∈ s, 0 < x w)
-    {v : K.Vertex} (hv : v ∈ t.1) :
+    {v : K.Vertex} (hv : v ∈ t.val) :
     0 < K.midpointEvalAffine x v := by
   obtain ⟨w, hws, hwpos⟩ := K.exists_midpointPosition_pos_of_mem_parent t hs hv
   rw [K.midpointEvalAffine_eq_sum_of_support hxs, Finset.sum_apply]
@@ -516,7 +516,7 @@ theorem midpointFacesOver_mixed_edge_card_le_one
 theorem edge_subset_parent_of_midpoint_mem
     (t : K.Face) {s : Finset K.MidpointVertex} (hs : s ∈ K.midpointFacesOver t)
     (e : K.Edge) (he : Sum.inr e ∈ s) :
-    e.1 ⊆ t.1 := by
+    e.val ⊆ t.val := by
   rw [midpointFacesOver, Finset.mem_union] at hs
   rcases hs with hcorner | hcentral
   · obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hcorner
@@ -555,7 +555,7 @@ theorem oldVertex_eq_of_mem_midpointFace
 /-- Two distinct edges of a triangular face cover the whole face. -/
 theorem faceEdge_union_eq_face_of_ne
     (t : K.Face) {i j : ZMod 3} (hij : i ≠ j) :
-    (K.faceEdge t i).1 ∪ (K.faceEdge t j).1 = t.1 := by
+    (K.faceEdge t i).val ∪ (K.faceEdge t j).val = t.val := by
   rcases (by decide : ∀ i j : ZMod 3, j = i ∨ j = i + 1 ∨ j = i + 2) i j with
     h | h | h
   · exact (hij h.symm).elim
@@ -584,8 +584,8 @@ theorem faceEdge_union_eq_face_of_ne
 /-- Two distinct old edges determine their triangular parent. -/
 theorem face_eq_of_two_edges_subset
     {t u : K.Face} {e d : K.Edge} (hed : e ≠ d)
-    (het : e.1 ⊆ t.1) (hdt : d.1 ⊆ t.1)
-    (heu : e.1 ⊆ u.1) (hdu : d.1 ⊆ u.1) :
+    (het : e.val ⊆ t.val) (hdt : d.val ⊆ t.val)
+    (heu : e.val ⊆ u.val) (hdu : d.val ⊆ u.val) :
     t = u := by
   obtain ⟨i, hi⟩ := K.exists_faceEdge_eq_of_subset t e het
   obtain ⟨j, hj⟩ := K.exists_faceEdge_eq_of_subset t d hdt
@@ -601,11 +601,11 @@ theorem face_eq_of_two_edges_subset
     rw [← hk, ← hl, h]
   apply Subtype.ext
   calc
-    t.1 = (K.faceEdge t i).1 ∪ (K.faceEdge t j).1 :=
+    t.val = (K.faceEdge t i).val ∪ (K.faceEdge t j).val :=
       (K.faceEdge_union_eq_face_of_ne t hij).symm
-    _ = e.1 ∪ d.1 := by rw [hi, hj]
-    _ = (K.faceEdge u k).1 ∪ (K.faceEdge u l).1 := by rw [hk, hl]
-    _ = u.1 := K.faceEdge_union_eq_face_of_ne u hkl
+    _ = e.val ∪ d.val := by rw [hi, hj]
+    _ = (K.faceEdge u k).val ∪ (K.faceEdge u l).val := by rw [hk, hl]
+    _ = u.val := K.faceEdge_union_eq_face_of_ne u hkl
 
 /-- In a fixed parent, two distinct midpoint vertices determine at most one corner child. -/
 theorem midpointCornerFace_eq_of_two_midpoints_mem
@@ -712,22 +712,22 @@ theorem midpoint_mixed_edge_valence
       ({Sum.inl v, Sum.inr e} : Finset K.MidpointVertex) ⊆ s).card ≤ 2 := by
   let I := K.midpointComplex.faces.filter fun s ↦
     ({Sum.inl v, Sum.inr e} : Finset K.MidpointVertex) ⊆ s
-  let P := K.faces.filter fun t ↦ e.1 ⊆ t
+  let P := K.faces.filter fun t ↦ e.val ⊆ t
   let parentMap : I → P := fun s ↦ by
     let sf : K.midpointComplex.Face :=
-      ⟨s.1, (Finset.mem_filter.mp s.2).1⟩
+      ⟨s.val, (Finset.mem_filter.mp s.property).1⟩
     refine ⟨K.midpointParentFace sf, Finset.mem_filter.mpr ⟨
-      (K.midpointParentFace sf).2, ?_⟩⟩
+      (K.midpointParentFace sf).property, ?_⟩⟩
     exact K.edge_subset_parent_of_midpoint_mem
       (K.midpointParentFace sf) (K.midpointFace_mem_parent sf) e
-      ((Finset.mem_filter.mp s.2).2 (by simp))
+      ((Finset.mem_filter.mp s.property).2 (by simp))
   have hinj : Function.Injective parentMap := by
     intro a b hab
     have hparent :
         K.midpointParentFace
-            (⟨a.1, (Finset.mem_filter.mp a.2).1⟩ : K.midpointComplex.Face) =
+            (⟨a.val, (Finset.mem_filter.mp a.property).1⟩ : K.midpointComplex.Face) =
           K.midpointParentFace
-            (⟨b.1, (Finset.mem_filter.mp b.2).1⟩ : K.midpointComplex.Face) :=
+            (⟨b.val, (Finset.mem_filter.mp b.property).1⟩ : K.midpointComplex.Face) :=
       by
         have hparent := congrArg Subtype.val hab
         apply Subtype.ext
@@ -736,18 +736,18 @@ theorem midpoint_mixed_edge_valence
     apply Finset.card_le_one_iff.mp
       (K.midpointFacesOver_mixed_edge_card_le_one
         (K.midpointParentFace
-          (⟨a.1, (Finset.mem_filter.mp a.2).1⟩ : K.midpointComplex.Face)) v e)
+          (⟨a.val, (Finset.mem_filter.mp a.property).1⟩ : K.midpointComplex.Face)) v e)
     · exact Finset.mem_filter.mpr ⟨
         K.midpointFace_mem_parent
-          (⟨a.1, (Finset.mem_filter.mp a.2).1⟩ : K.midpointComplex.Face),
-        (Finset.mem_filter.mp a.2).2⟩
+          (⟨a.val, (Finset.mem_filter.mp a.property).1⟩ : K.midpointComplex.Face),
+        (Finset.mem_filter.mp a.property).2⟩
     · exact Finset.mem_filter.mpr ⟨by
         rw [hparent]
         exact K.midpointFace_mem_parent
-          (⟨b.1, (Finset.mem_filter.mp b.2).1⟩ : K.midpointComplex.Face),
-        (Finset.mem_filter.mp b.2).2⟩
+          (⟨b.val, (Finset.mem_filter.mp b.property).1⟩ : K.midpointComplex.Face),
+        (Finset.mem_filter.mp b.property).2⟩
   change I.card ≤ 2
-  exact (Finset.card_le_card_of_injective hinj).trans (hK e.1 e.2)
+  exact (Finset.card_le_card_of_injective hinj).trans (hK e.val e.property)
 
 /-- Equality-normalized form of `midpoint_mixed_edge_valence`, convenient when the two
 endpoints of the unordered edge are presented in the opposite order. -/
@@ -774,10 +774,10 @@ theorem midpoint_midpoint_edge_valence
     let t := K.midpointParentFace sf
     let J := (K.midpointFacesOver t).filter fun q ↦
       ({Sum.inr e, Sum.inr d} : Finset K.MidpointVertex) ⊆ q
-    have heT : e.1 ⊆ t.1 :=
+    have heT : e.val ⊆ t.val :=
       K.edge_subset_parent_of_midpoint_mem t (K.midpointFace_mem_parent sf) e
         ((Finset.mem_filter.mp hs).2 (by simp))
-    have hdT : d.1 ⊆ t.1 :=
+    have hdT : d.val ⊆ t.val :=
       K.edge_subset_parent_of_midpoint_mem t (K.midpointFace_mem_parent sf) d
         ((Finset.mem_filter.mp hs).2 (by simp))
     have hsub : I ⊆ J := by
@@ -785,10 +785,10 @@ theorem midpoint_midpoint_edge_valence
       let qf : K.midpointComplex.Face :=
         ⟨q, (Finset.mem_filter.mp hq).1⟩
       let u := K.midpointParentFace qf
-      have heU : e.1 ⊆ u.1 :=
+      have heU : e.val ⊆ u.val :=
         K.edge_subset_parent_of_midpoint_mem u (K.midpointFace_mem_parent qf) e
           ((Finset.mem_filter.mp hq).2 (by simp))
-      have hdU : d.1 ⊆ u.1 :=
+      have hdU : d.val ⊆ u.val :=
         K.edge_subset_parent_of_midpoint_mem u (K.midpointFace_mem_parent qf) d
           ((Finset.mem_filter.mp hq).2 (by simp))
       have htu : t = u :=
@@ -839,7 +839,7 @@ theorem midpointRecoverOld_corner
       Finset.mem_singleton, or_self,
     not_false_eq_true, Finset.sum_insert, Sum.inr.injEq,
       K.faceEdge_ne_add_two t i, Finset.sum_singleton] using hx1
-  by_cases hv : v ∈ t.1
+  by_cases hv : v ∈ t.val
   · obtain ⟨j, rfl⟩ := K.exists_faceVertex_eq_of_mem t hv
     rcases (by decide : ∀ i j : ZMod 3, j = i ∨ j = i + 1 ∨ j = i + 2) i j with
       h | h | h
@@ -894,7 +894,7 @@ theorem midpointRecoverOld_central
     (hx : ∀ w ∉ K.midpointCentralFace t, x w = 0)
     (hx0 : ∀ w, 0 ≤ x w) (hx1 : ∑ w, x w = 1) (v : K.Vertex) :
     K.midpointRecoverOld (K.midpointEvalAffine x) v = x (Sum.inl v) := by
-  by_cases hv : v ∈ t.1
+  by_cases hv : v ∈ t.val
   · obtain ⟨i, rfl⟩ := K.exists_faceVertex_eq_of_mem t hv
     have hsum : x (Sum.inr (K.faceEdge t i)) +
         x (Sum.inr (K.faceEdge t (i + 1))) +
@@ -946,7 +946,7 @@ theorem midpointRecoverEdge_corner
   have hA0 : 0 ≤ A := hx0 _
   have hB0 : 0 ≤ B := hx0 _
   have hC0 : 0 ≤ C := hx0 _
-  by_cases het : e.1 ⊆ t.1
+  by_cases het : e.val ⊆ t.val
   · obtain ⟨j, rfl⟩ := K.exists_faceEdge_eq_of_subset t e het
     rcases (by decide : ∀ i j : ZMod 3, j = i ∨ j = i + 1 ∨ j = i + 2) i j with
       h | h | h
@@ -1006,7 +1006,7 @@ theorem midpointRecoverEdge_corner
     have hface : K.midpointCornerFace t i ∈ K.midpointFacesOver t := by
       apply Finset.mem_union_left
       exact Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩
-    have hend : K.edgeFirst e ∉ t.1 ∨ K.edgeSecond e ∉ t.1 := by
+    have hend : K.edgeFirst e ∉ t.val ∨ K.edgeSecond e ∉ t.val := by
       by_contra h
       simp only [not_or, not_not] at h
       apply het
@@ -1039,7 +1039,7 @@ theorem midpointRecoverEdge_central
     (hx : ∀ w ∉ K.midpointCentralFace t, x w = 0)
     (hx0 : ∀ w, 0 ≤ x w) (hx1 : ∑ w, x w = 1) (e : K.Edge) :
     K.midpointRecoverEdge (K.midpointEvalAffine x) e = x (Sum.inr e) := by
-  by_cases het : e.1 ⊆ t.1
+  by_cases het : e.val ⊆ t.val
   · obtain ⟨i, rfl⟩ := K.exists_faceEdge_eq_of_subset t e het
     let A := x (Sum.inr (K.faceEdge t i))
     let B := x (Sum.inr (K.faceEdge t (i + 1)))
@@ -1077,7 +1077,7 @@ theorem midpointRecoverEdge_central
       exact K.faceEdge_subset_face t j
     have hface : K.midpointCentralFace t ∈ K.midpointFacesOver t :=
       Finset.mem_union_right _ (Finset.mem_singleton_self _)
-    have hend : K.edgeFirst e ∉ t.1 ∨ K.edgeSecond e ∉ t.1 := by
+    have hend : K.edgeFirst e ∉ t.val ∨ K.edgeSecond e ∉ t.val := by
       by_contra h
       simp only [not_or, not_not] at h
       apply het
@@ -1107,8 +1107,8 @@ theorem midpointRecoverEdge_central
 
 /-- Midpoint coordinates are uniquely recovered from their old barycentric image. -/
 theorem midpointRecover_midpointEvalAffine (x : K.midpointComplex.realization) :
-    K.midpointRecover (K.midpointEvalAffine x.1) = x.1 := by
-  obtain ⟨s, hs, hxs⟩ := x.2.2
+    K.midpointRecover (K.midpointEvalAffine x.val) = x.val := by
+  obtain ⟨s, hs, hxs⟩ := x.property.2
   obtain ⟨t, hst⟩ := K.exists_parentFace_of_mem_midpointFaces hs
   have hst' : s ∈ K.midpointFacesOver t := hst
   have hcases : s ∈ Finset.univ.image (K.midpointCornerFace t) ∨
@@ -1117,22 +1117,22 @@ theorem midpointRecover_midpointEvalAffine (x : K.midpointComplex.realization) :
   rcases hcases with hcorner | hcentral
   · obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hcorner
     rcases w with v | e
-    · exact K.midpointRecoverOld_corner t i hxs x.2.1.1 x.2.1.2 v
-    · exact K.midpointRecoverEdge_corner t i hxs x.2.1.1 x.2.1.2 e
+    · exact K.midpointRecoverOld_corner t i hxs x.property.1.1 x.property.1.2 v
+    · exact K.midpointRecoverEdge_corner t i hxs x.property.1.1 x.property.1.2 e
   · rw [Finset.mem_singleton.mp hcentral] at hxs
     rcases w with v | e
-    · exact K.midpointRecoverOld_central t hxs x.2.1.1 x.2.1.2 v
-    · exact K.midpointRecoverEdge_central t hxs x.2.1.1 x.2.1.2 e
+    · exact K.midpointRecoverOld_central t hxs x.property.1.1 x.property.1.2 v
+    · exact K.midpointRecoverEdge_central t hxs x.property.1.1 x.property.1.2 e
 
 theorem injective_midpointEvalAffine_on_realization :
-    Function.Injective (fun x : K.midpointComplex.realization => K.midpointEvalAffine x.1) := by
+    Function.Injective (fun x : K.midpointComplex.realization => K.midpointEvalAffine x.val) := by
   intro x y hxy
   apply Subtype.ext
   exact (K.midpointRecover_midpointEvalAffine x).symm.trans
     ((congrArg K.midpointRecover hxy).trans (K.midpointRecover_midpointEvalAffine y))
 
 theorem face_eq_image_faceVertex (t : K.Face) :
-    t.1 = Finset.univ.image (K.faceVertex t) := by
+    t.val = Finset.univ.image (K.faceVertex t) := by
   ext v
   constructor
   · intro hv
@@ -1143,12 +1143,12 @@ theorem face_eq_image_faceVertex (t : K.Face) :
     exact K.faceVertex_mem t i
 
 theorem sum_faceVertex_coords (t : K.Face) (p : K.Vertex → ℝ)
-    (hsupp : ∀ v ∉ t.1, p v = 0) (hsum : ∑ v, p v = 1) (i : ZMod 3) :
+    (hsupp : ∀ v ∉ t.val, p v = 0) (hsum : ∑ v, p v = 1) (i : ZMod 3) :
     p (K.faceVertex t i) + p (K.faceVertex t (i + 1)) +
       p (K.faceVertex t (i + 2)) = 1 := by
-  have hsum' : ∑ v ∈ t.1, p v = 1 := by
+  have hsum' : ∑ v ∈ t.val, p v = 1 := by
     rw [← hsum]
-    exact Finset.sum_subset (Finset.subset_univ t.1) (fun v _ hv => hsupp v hv)
+    exact Finset.sum_subset (Finset.subset_univ t.val) (fun v _ hv => hsupp v hv)
   rw [K.face_eq_image_faceVertex t, Finset.sum_image] at hsum'
   · have hu : (Finset.univ : Finset (ZMod 3)) = {i, i + 1, i + 2} := by
       ext j
@@ -1298,20 +1298,20 @@ theorem sum_midpointCentralWeights (t : K.Face) (p : K.Vertex → ℝ)
 
 /-- The four named midpoint children of an old face cover that old face. -/
 theorem exists_midpoint_preimage_in_face (T : K.Face) (p : K.realization)
-    (hpt : p ∈ K.faceCarrier T.1) :
+    (hpt : p ∈ K.faceCarrier T.val) :
     ∃ (x : K.midpointComplex.realization) (s : Finset K.MidpointVertex),
       s ∈ K.midpointFacesOver T ∧ x ∈ K.midpointComplex.faceCarrier s ∧
-        K.midpointEvalAffine x.1 = p.1 := by
-  have hsum (i : ZMod 3) : p.1 (K.faceVertex T i) +
-      p.1 (K.faceVertex T (i + 1)) + p.1 (K.faceVertex T (i + 2)) = 1 :=
-    K.sum_faceVertex_coords T p.1 hpt p.2.1.2 i
-  by_cases hhigh : ∃ i : ZMod 3, (2 : ℝ)⁻¹ ≤ p.1 (K.faceVertex T i)
+        K.midpointEvalAffine x.val = p.val := by
+  have hsum (i : ZMod 3) : p.val (K.faceVertex T i) +
+      p.val (K.faceVertex T (i + 1)) + p.val (K.faceVertex T (i + 2)) = 1 :=
+    K.sum_faceVertex_coords T p.val hpt p.property.1.2 i
+  by_cases hhigh : ∃ i : ZMod 3, (2 : ℝ)⁻¹ ≤ p.val (K.faceVertex T i)
   · obtain ⟨i, hi⟩ := hhigh
-    let y := K.midpointCornerWeights T i p.1
-    have hy0 : ∀ w, 0 ≤ y w := K.midpointCornerWeights_nonneg T i p.1 p.2.1.1 hi
-    have hy1 : ∑ w, y w = 1 := K.sum_midpointCornerWeights T i p.1 (hsum i)
+    let y := K.midpointCornerWeights T i p.val
+    have hy0 : ∀ w, 0 ≤ y w := K.midpointCornerWeights_nonneg T i p.val p.property.1.1 hi
+    have hy1 : ∑ w, y w = 1 := K.sum_midpointCornerWeights T i p.val (hsum i)
     have hySupp : ∀ w ∉ K.midpointCornerFace T i, y w = 0 :=
-      K.midpointCornerWeights_support T i p.1
+      K.midpointCornerWeights_support T i p.val
     have hfaceOver : K.midpointCornerFace T i ∈ K.midpointFacesOver T := by
       apply Finset.mem_union_left
       exact Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩
@@ -1322,9 +1322,9 @@ theorem exists_midpoint_preimage_in_face (T : K.Face) (p : K.realization)
     let z : K.midpointComplex.realization :=
       ⟨y, ⟨hy0, hy1⟩, K.midpointCornerFace T i, hface, hySupp⟩
     refine ⟨z, K.midpointCornerFace T i, hfaceOver, hySupp, ?_⟩
-    change K.midpointEvalAffine y = p.1
+    change K.midpointEvalAffine y = p.val
     funext v
-    by_cases hv : v ∈ T.1
+    by_cases hv : v ∈ T.val
     · obtain ⟨j, rfl⟩ := K.exists_faceVertex_eq_of_mem T hv
       rcases (by decide : ∀ i j : ZMod 3, j = i ∨ j = i + 1 ∨ j = i + 2) i j with
         h | h | h
@@ -1340,14 +1340,14 @@ theorem exists_midpoint_preimage_in_face (T : K.Face) (p : K.realization)
         rw [K.midpointEval_corner_prev T i hySupp]
         simp [y]
     · rw [K.midpointEvalAffine_support T hfaceOver hySupp hv, hpt v hv]
-  · have hle : ∀ i : ZMod 3, p.1 (K.faceVertex T i) ≤ (2 : ℝ)⁻¹ := by
+  · have hle : ∀ i : ZMod 3, p.val (K.faceVertex T i) ≤ (2 : ℝ)⁻¹ := by
       intro i
       exact le_of_not_ge (fun hi => hhigh ⟨i, hi⟩)
-    let y := K.midpointCentralWeights T p.1
-    have hy0 : ∀ w, 0 ≤ y w := K.midpointCentralWeights_nonneg T p.1 hle
-    have hy1 : ∑ w, y w = 1 := K.sum_midpointCentralWeights T p.1 (hsum 0)
+    let y := K.midpointCentralWeights T p.val
+    have hy0 : ∀ w, 0 ≤ y w := K.midpointCentralWeights_nonneg T p.val hle
+    have hy1 : ∑ w, y w = 1 := K.sum_midpointCentralWeights T p.val (hsum 0)
     have hySupp : ∀ w ∉ K.midpointCentralFace T, y w = 0 :=
-      K.midpointCentralWeights_support T p.1
+      K.midpointCentralWeights_support T p.val
     have hfaceOver : K.midpointCentralFace T ∈ K.midpointFacesOver T :=
       Finset.mem_union_right _ (Finset.mem_singleton_self _)
     have hface : K.midpointCentralFace T ∈ K.midpointComplex.faces := by
@@ -1357,9 +1357,9 @@ theorem exists_midpoint_preimage_in_face (T : K.Face) (p : K.realization)
     let z : K.midpointComplex.realization :=
       ⟨y, ⟨hy0, hy1⟩, K.midpointCentralFace T, hface, hySupp⟩
     refine ⟨z, K.midpointCentralFace T, hfaceOver, hySupp, ?_⟩
-    change K.midpointEvalAffine y = p.1
+    change K.midpointEvalAffine y = p.val
     funext v
-    by_cases hv : v ∈ T.1
+    by_cases hv : v ∈ T.val
     · obtain ⟨i, rfl⟩ := K.exists_faceVertex_eq_of_mem T hv
       rw [K.midpointEval_central_coord T i hySupp]
       simp only [y, K.midpointCentralWeights_edge]
@@ -1371,60 +1371,60 @@ theorem exists_midpoint_preimage_in_face (T : K.Face) (p : K.realization)
 /-- The four midpoint triangles cover every old face, hence the whole realization. -/
 theorem surjective_midpointEvalAffine_on_realization :
     ∀ p : K.realization, ∃ x : K.midpointComplex.realization,
-      K.midpointEvalAffine x.1 = p.1 := by
+      K.midpointEvalAffine x.val = p.val := by
   intro p
-  obtain ⟨t, ht, hpt⟩ := p.2.2
+  obtain ⟨t, ht, hpt⟩ := p.property.2
   obtain ⟨x, s, -, -, hx⟩ :=
     K.exists_midpoint_preimage_in_face ⟨t, ht⟩ p hpt
   exact ⟨x, hx⟩
 
 theorem midpointEvalAffine_nonneg (x : K.midpointComplex.realization) (v : K.Vertex) :
-    0 ≤ K.midpointEvalAffine x.1 v := by
+    0 ≤ K.midpointEvalAffine x.val v := by
   classical
-  rw [show K.midpointEvalAffine x.1 = ∑ w, x.1 w • K.midpointPosition w from
-    K.midpointEvalAffine_apply x.1, Finset.sum_apply]
+  rw [show K.midpointEvalAffine x.val = ∑ w, x.val w • K.midpointPosition w from
+    K.midpointEvalAffine_apply x.val, Finset.sum_apply]
   exact Finset.sum_nonneg fun w _ =>
-    mul_nonneg (x.2.1.1 w) (K.midpointPosition_nonneg w v)
+    mul_nonneg (x.property.1.1 w) (K.midpointPosition_nonneg w v)
 
 theorem sum_midpointEvalAffine (x : K.midpointComplex.realization) :
-    ∑ v, K.midpointEvalAffine x.1 v = 1 := by
+    ∑ v, K.midpointEvalAffine x.val v = 1 := by
   classical
-  rw [show K.midpointEvalAffine x.1 = ∑ w, x.1 w • K.midpointPosition w from
-    K.midpointEvalAffine_apply x.1]
+  rw [show K.midpointEvalAffine x.val = ∑ w, x.val w • K.midpointPosition w from
+    K.midpointEvalAffine_apply x.val]
   simp_rw [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   calc
-    ∑ v, ∑ w, x.1 w * K.midpointPosition w v =
-        ∑ w, ∑ v, x.1 w * K.midpointPosition w v := Finset.sum_comm
-    _ = ∑ w, x.1 w * ∑ v, K.midpointPosition w v := by
+    ∑ v, ∑ w, x.val w * K.midpointPosition w v =
+        ∑ w, ∑ v, x.val w * K.midpointPosition w v := Finset.sum_comm
+    _ = ∑ w, x.val w * ∑ v, K.midpointPosition w v := by
       apply Finset.sum_congr rfl
       intro w _
       rw [Finset.mul_sum]
-    _ = ∑ w, x.1 w := by
+    _ = ∑ w, x.val w := by
       apply Finset.sum_congr rfl
       intro w _
       rw [show ∑ v, K.midpointPosition w v = 1 from K.sum_midpointPosition w]
       exact mul_one _
-    _ = 1 := x.2.1.2
+    _ = 1 := x.property.1.2
 
 /-- Canonical affine map from the midpoint realization into the old realization. -/
 noncomputable def midpointEval (x : K.midpointComplex.realization) : K.realization := by
-  refine ⟨K.midpointEvalAffine x.1,
+  refine ⟨K.midpointEvalAffine x.val,
     ⟨K.midpointEvalAffine_nonneg x, K.sum_midpointEvalAffine x⟩, ?_⟩
-  obtain ⟨s, hs, hxs⟩ := x.2.2
+  obtain ⟨s, hs, hxs⟩ := x.property.2
   obtain ⟨t, hst⟩ := K.exists_parentFace_of_mem_midpointFaces hs
-  exact ⟨t.1, t.2, fun v hv => K.midpointEvalAffine_support t hst hxs hv⟩
+  exact ⟨t.val, t.property, fun v hv => K.midpointEvalAffine_support t hst hxs hv⟩
 
 @[simp] theorem midpointEval_val (x : K.midpointComplex.realization) :
-    (K.midpointEval x).1 = K.midpointEvalAffine x.1 := rfl
+    (K.midpointEval x).val = K.midpointEvalAffine x.val := rfl
 
 theorem continuous_midpointEval : Continuous K.midpointEval := by
   apply Continuous.subtype_mk
-  exact K.midpointEvalAffine.continuous_of_finiteDimensional.comp continuous_subtype_val
+  exact K.midpointEvalAffine.continuous_of_finiteDimensional.comp continuous_subtypeVal
 
 theorem midpointEval_mem_parentFace
     (t : K.Face) {s : Finset K.MidpointVertex} (hs : s ∈ K.midpointFacesOver t)
     (x : K.midpointComplex.realization) (hx : x ∈ K.midpointComplex.faceCarrier s) :
-    K.midpointEval x ∈ K.faceCarrier t.1 := by
+    K.midpointEval x ∈ K.faceCarrier t.val := by
   intro v hv
   exact K.midpointEvalAffine_support t hs hx hv
 
@@ -1432,7 +1432,7 @@ theorem midpointEval_affineOnFace
     {s : Finset K.MidpointVertex} (_ : s ∈ K.midpointFaces) :
     ∃ a : (K.MidpointVertex → ℝ) →ᵃ[ℝ] (K.Vertex → ℝ),
       ∀ x : K.midpointComplex.realization,
-        x ∈ K.midpointComplex.faceCarrier s → (K.midpointEval x).1 = a x.1 :=
+        x ∈ K.midpointComplex.faceCarrier s → (K.midpointEval x).val = a x.val :=
   ⟨K.midpointEvalAffine, fun _ _ => rfl⟩
 
 theorem injective_midpointEval : Function.Injective K.midpointEval := by
@@ -1466,7 +1466,7 @@ noncomputable def midpointSubdivision : K.Subdivision where
   subordinate := by
     intro s hs
     obtain ⟨t, hst⟩ := K.exists_parentFace_of_mem_midpointFaces hs
-    exact ⟨t.1, t.2, fun x hx => K.midpointEval_mem_parentFace t hst x hx⟩
+    exact ⟨t.val, t.property, fun x hx => K.midpointEval_mem_parentFace t hst x hx⟩
 
 @[simp] theorem midpointSubdivision_refined :
     K.midpointSubdivision.refined = K.midpointComplex := rfl

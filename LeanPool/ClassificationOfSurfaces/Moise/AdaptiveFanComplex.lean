@@ -94,7 +94,7 @@ theorem adaptiveFanVertex_mem_carrier (hU : IsOpen U)
 theorem homeo_symm_mem_levelFaceCarrier {n : ℕ} (t : K.LevelFace n)
     {p : K.realization} (hp : p ∈ K.levelFaceCarrier t) :
     (K.safeSubdivision n).homeo.symm p ∈
-      (K.safeSubdivision n).refined.faceCarrier t.1 := by
+      (K.safeSubdivision n).refined.faceCarrier t.val := by
   obtain ⟨x, hx, hxp⟩ := hp
   have heq : (K.safeSubdivision n).homeo.symm p = x := by
     rw [← hxp]
@@ -106,15 +106,15 @@ noncomputable def adaptiveFanVertexSource (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (p : {p // p ∈ K.adaptiveFanFaceVertices U hU f}) :
     (K.safeSubdivision f.1.1).refined.realization :=
-  (K.safeSubdivision f.1.1).homeo.symm p.1
+  (K.safeSubdivision f.1.1).homeo.symm p.val
 
 theorem adaptiveFanVertexSource_mem_carrier (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (p : {p // p ∈ K.adaptiveFanFaceVertices U hU f}) :
     K.adaptiveFanVertexSource U hU f p ∈
-      (K.safeSubdivision f.1.1).refined.faceCarrier f.1.2.1.1 := by
-  apply K.homeo_symm_mem_levelFaceCarrier f.1.2.1
-  exact K.adaptiveFanVertex_mem_carrier U hU f p.2
+      (K.safeSubdivision f.1.1).refined.faceCarrier f.1.2.val.val := by
+  apply K.homeo_symm_mem_levelFaceCarrier f.1.2.val
+  exact K.adaptiveFanVertex_mem_carrier U hU f p.property
 
 /-- The distinguished cone-center vertex of a fan triangle. -/
 noncomputable def adaptiveFanCenterVertex (hU : IsOpen U)
@@ -146,7 +146,7 @@ theorem adaptiveFanVertex_univ (hU : IsOpen U)
   classical
   ext p
   simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_iff]
-  have hp := p.2
+  have hp := p.property
   simp only [adaptiveFanFaceVertices, Finset.mem_insert, Finset.mem_singleton] at hp
   rcases hp with hp | hp | hp
   · exact Or.inl (Subtype.ext hp)
@@ -184,9 +184,9 @@ theorem adaptiveFanFirstVertex_ne_second (hU : IsOpen U)
 theorem adaptiveFanWeights_sum (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f}) :
-    x.1 (K.adaptiveFanCenterVertex U hU f) +
-        x.1 (K.adaptiveFanFirstVertex U hU f) +
-      x.1 (K.adaptiveFanSecondVertex U hU f) = 1 := by
+    x.val (K.adaptiveFanCenterVertex U hU f) +
+        x.val (K.adaptiveFanFirstVertex U hU f) +
+      x.val (K.adaptiveFanSecondVertex U hU f) = 1 := by
   classical
   let c := K.adaptiveFanCenterVertex U hU f
   let p := K.adaptiveFanFirstVertex U hU f
@@ -196,7 +196,7 @@ theorem adaptiveFanWeights_sum (hU : IsOpen U)
       K.adaptiveFanCenterVertex_ne_second U hU f]
   have hpNot : p ∉ ({q} : Finset _) := by
     simp [p, q, K.adaptiveFanFirstVertex_ne_second U hU f]
-  have hsum := x.2.2
+  have hsum := x.property.2
   rw [K.adaptiveFanVertex_univ U hU f] at hsum
   rw [Finset.sum_insert hcNot, Finset.sum_insert hpNot,
     Finset.sum_singleton] at hsum
@@ -211,9 +211,9 @@ noncomputable def adaptiveFanBaseSimplexPath (hU : IsOpen U)
   let x := AffineMap.lineMap (stdSimplex.vertex a :
       {p // p ∈ K.adaptiveFanFaceVertices U hU f} → ℝ)
     (stdSimplex.vertex b :
-      {p // p ∈ K.adaptiveFanFaceVertices U hU f} → ℝ) r.1
+      {p // p ∈ K.adaptiveFanFaceVertices U hU f} → ℝ) r.val
   exact ⟨x, (convex_stdSimplex ℝ _).lineMap_mem
-    (stdSimplex.vertex a).2 (stdSimplex.vertex b).2 r.2⟩
+    (stdSimplex.vertex a).property (stdSimplex.vertex b).property r.property⟩
 
 theorem continuous_adaptiveFanBaseSimplexPath (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) :
@@ -224,16 +224,16 @@ theorem continuous_adaptiveFanBaseSimplexPath (hU : IsOpen U)
       {p // p ∈ K.adaptiveFanFaceVertices U hU f} → ℝ)
     (stdSimplex.vertex (K.adaptiveFanSecondVertex U hU f) :
       {p // p ∈ K.adaptiveFanFaceVertices U hU f} → ℝ)).continuous_of_finiteDimensional.comp
-        continuous_subtype_val
+        continuous_subtypeVal
 
 @[simp] theorem adaptiveFanBaseSimplexPath_apply_first (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) (r : Set.Icc (0 : ℝ) 1) :
     K.adaptiveFanBaseSimplexPath U hU f r
-        (K.adaptiveFanFirstVertex U hU f) = 1 - r.1 := by
+        (K.adaptiveFanFirstVertex U hU f) = 1 - r.val := by
   let a := K.adaptiveFanFirstVertex U hU f
   let b := K.adaptiveFanSecondVertex U hU f
   have hab : a ≠ b := K.adaptiveFanFirstVertex_ne_second U hU f
-  change (K.adaptiveFanBaseSimplexPath U hU f r).1 a = 1 - r.1
+  change (K.adaptiveFanBaseSimplexPath U hU f r).val a = 1 - r.val
   dsimp only [adaptiveFanBaseSimplexPath]
   rw [AffineMap.lineMap_apply_module]
   simp [a, b, hab]
@@ -241,11 +241,11 @@ theorem continuous_adaptiveFanBaseSimplexPath (hU : IsOpen U)
 @[simp] theorem adaptiveFanBaseSimplexPath_apply_second (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) (r : Set.Icc (0 : ℝ) 1) :
     K.adaptiveFanBaseSimplexPath U hU f r
-        (K.adaptiveFanSecondVertex U hU f) = r.1 := by
+        (K.adaptiveFanSecondVertex U hU f) = r.val := by
   let a := K.adaptiveFanFirstVertex U hU f
   let b := K.adaptiveFanSecondVertex U hU f
   have hab : a ≠ b := K.adaptiveFanFirstVertex_ne_second U hU f
-  change (K.adaptiveFanBaseSimplexPath U hU f r).1 b = r.1
+  change (K.adaptiveFanBaseSimplexPath U hU f r).val b = r.val
   dsimp only [adaptiveFanBaseSimplexPath]
   rw [AffineMap.lineMap_apply_module]
   simp [a, b, hab]
@@ -259,7 +259,7 @@ theorem continuous_adaptiveFanBaseSimplexPath (hU : IsOpen U)
   let c := K.adaptiveFanCenterVertex U hU f
   have hca : c ≠ a := K.adaptiveFanCenterVertex_ne_first U hU f
   have hcb : c ≠ b := K.adaptiveFanCenterVertex_ne_second U hU f
-  change (K.adaptiveFanBaseSimplexPath U hU f r).1 c = 0
+  change (K.adaptiveFanBaseSimplexPath U hU f r).val c = 0
   dsimp only [adaptiveFanBaseSimplexPath]
   rw [AffineMap.lineMap_apply_module]
   simp [a, b, c, hca, hcb]
@@ -269,26 +269,26 @@ fan point away from the cone center. -/
 noncomputable def adaptiveFanNormalizedBaseParameter (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
-    (hxCenter : x.1 (K.adaptiveFanCenterVertex U hU f) < 1) :
+    (hxCenter : x.val (K.adaptiveFanCenterVertex U hU f) < 1) :
     Set.Icc (0 : ℝ) 1 := by
-  let d := 1 - x.1 (K.adaptiveFanCenterVertex U hU f)
+  let d := 1 - x.val (K.adaptiveFanCenterVertex U hU f)
   have hd : 0 < d := sub_pos.mpr hxCenter
   have hsum := K.adaptiveFanWeights_sum U hU f x
-  have hsecondNonneg := x.2.1 (K.adaptiveFanSecondVertex U hU f)
-  have hfirstNonneg := x.2.1 (K.adaptiveFanFirstVertex U hU f)
-  refine ⟨x.1 (K.adaptiveFanSecondVertex U hU f) / d, ?_, ?_⟩
+  have hsecondNonneg := x.property.1 (K.adaptiveFanSecondVertex U hU f)
+  have hfirstNonneg := x.property.1 (K.adaptiveFanFirstVertex U hU f)
+  refine ⟨x.val (K.adaptiveFanSecondVertex U hU f) / d, ?_, ?_⟩
   · exact div_nonneg hsecondNonneg hd.le
   · apply (div_le_one hd).mpr
     dsimp only [d]
-    change x.1 (K.adaptiveFanSecondVertex U hU f) ≤
-      1 - x.1 (K.adaptiveFanCenterVertex U hU f)
+    change x.val (K.adaptiveFanSecondVertex U hU f) ≤
+      1 - x.val (K.adaptiveFanCenterVertex U hU f)
     linarith
 
 /-- The radial projection of a noncenter fan point to its resolved base interval. -/
 noncomputable def adaptiveFanNormalizedBasePoint (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
-    (hxCenter : x.1 (K.adaptiveFanCenterVertex U hU f) < 1) :
+    (hxCenter : x.val (K.adaptiveFanCenterVertex U hU f) < 1) :
     stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f} :=
   K.adaptiveFanBaseSimplexPath U hU f
     (K.adaptiveFanNormalizedBaseParameter U hU f x hxCenter)
@@ -296,7 +296,7 @@ noncomputable def adaptiveFanNormalizedBasePoint (hU : IsOpen U)
 @[simp] theorem adaptiveFanNormalizedBasePoint_apply_center (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
-    (hxCenter : x.1 (K.adaptiveFanCenterVertex U hU f) < 1) :
+    (hxCenter : x.val (K.adaptiveFanCenterVertex U hU f) < 1) :
     K.adaptiveFanNormalizedBasePoint U hU f x hxCenter
         (K.adaptiveFanCenterVertex U hU f) = 0 := by
   exact K.adaptiveFanBaseSimplexPath_apply_center U hU f _
@@ -304,11 +304,11 @@ noncomputable def adaptiveFanNormalizedBasePoint (hU : IsOpen U)
 @[simp] theorem adaptiveFanNormalizedBasePoint_apply_second (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
-    (hxCenter : x.1 (K.adaptiveFanCenterVertex U hU f) < 1) :
+    (hxCenter : x.val (K.adaptiveFanCenterVertex U hU f) < 1) :
     K.adaptiveFanNormalizedBasePoint U hU f x hxCenter
         (K.adaptiveFanSecondVertex U hU f) =
-      x.1 (K.adaptiveFanSecondVertex U hU f) /
-        (1 - x.1 (K.adaptiveFanCenterVertex U hU f)) := by
+      x.val (K.adaptiveFanSecondVertex U hU f) /
+        (1 - x.val (K.adaptiveFanCenterVertex U hU f)) := by
   rw [adaptiveFanNormalizedBasePoint,
     K.adaptiveFanBaseSimplexPath_apply_second U hU f]
   rfl
@@ -316,25 +316,25 @@ noncomputable def adaptiveFanNormalizedBasePoint (hU : IsOpen U)
 @[simp] theorem adaptiveFanNormalizedBasePoint_apply_first (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
-    (hxCenter : x.1 (K.adaptiveFanCenterVertex U hU f) < 1) :
+    (hxCenter : x.val (K.adaptiveFanCenterVertex U hU f) < 1) :
     K.adaptiveFanNormalizedBasePoint U hU f x hxCenter
         (K.adaptiveFanFirstVertex U hU f) =
-      x.1 (K.adaptiveFanFirstVertex U hU f) /
-        (1 - x.1 (K.adaptiveFanCenterVertex U hU f)) := by
+      x.val (K.adaptiveFanFirstVertex U hU f) /
+        (1 - x.val (K.adaptiveFanCenterVertex U hU f)) := by
   rw [adaptiveFanNormalizedBasePoint,
     K.adaptiveFanBaseSimplexPath_apply_first U hU f]
-  change 1 - x.1 (K.adaptiveFanSecondVertex U hU f) /
-      (1 - x.1 (K.adaptiveFanCenterVertex U hU f)) =
-    x.1 (K.adaptiveFanFirstVertex U hU f) /
-      (1 - x.1 (K.adaptiveFanCenterVertex U hU f))
+  change 1 - x.val (K.adaptiveFanSecondVertex U hU f) /
+      (1 - x.val (K.adaptiveFanCenterVertex U hU f)) =
+    x.val (K.adaptiveFanFirstVertex U hU f) /
+      (1 - x.val (K.adaptiveFanCenterVertex U hU f))
   have hsum := K.adaptiveFanWeights_sum U hU f x
-  have hxCenter' : x.1 (K.adaptiveFanCenterVertex U hU f) < 1 := hxCenter
-  have hden : 1 - x.1 (K.adaptiveFanCenterVertex U hU f) ≠ 0 :=
+  have hxCenter' : x.val (K.adaptiveFanCenterVertex U hU f) < 1 := hxCenter
+  have hden : 1 - x.val (K.adaptiveFanCenterVertex U hU f) ≠ 0 :=
     (sub_pos.mpr hxCenter').ne'
   have hnum :
-      (1 - x.1 (K.adaptiveFanCenterVertex U hU f)) -
-          x.1 (K.adaptiveFanSecondVertex U hU f) =
-        x.1 (K.adaptiveFanFirstVertex U hU f) := by
+      (1 - x.val (K.adaptiveFanCenterVertex U hU f)) -
+          x.val (K.adaptiveFanSecondVertex U hU f) =
+        x.val (K.adaptiveFanFirstVertex U hU f) := by
     linarith
   field_simp [hden]
   linarith
@@ -357,26 +357,26 @@ noncomputable def adaptiveFanSourcePoint (hU : IsOpen U)
     (K.safeSubdivision f.1.1).refined.realization := by
   classical
   let z : (K.safeSubdivision f.1.1).refined.Vertex → ℝ := fun v ↦
-    ∑ p, x p * (K.adaptiveFanVertexSource U hU f p).1 v
-  refine ⟨z, ⟨?_, ?_⟩, ⟨f.1.2.1.1, f.1.2.1.2, ?_⟩⟩
+    ∑ p, x p * (K.adaptiveFanVertexSource U hU f p).val v
+  refine ⟨z, ⟨?_, ?_⟩, ⟨f.1.2.val.val, f.1.2.val.property, ?_⟩⟩
   · intro v
     dsimp only [z]
     exact Finset.sum_nonneg fun p _ ↦
-      mul_nonneg (x.2.1 p) ((K.adaptiveFanVertexSource U hU f p).2.1.1 v)
+      mul_nonneg (x.property.1 p) ((K.adaptiveFanVertexSource U hU f p).property.1.1 v)
   · dsimp only [z]
     calc
-      ∑ v, ∑ p, x p * (K.adaptiveFanVertexSource U hU f p).1 v =
-          ∑ p, ∑ v, x p * (K.adaptiveFanVertexSource U hU f p).1 v :=
+      ∑ v, ∑ p, x p * (K.adaptiveFanVertexSource U hU f p).val v =
+          ∑ p, ∑ v, x p * (K.adaptiveFanVertexSource U hU f p).val v :=
         Finset.sum_comm
-      _ = ∑ p, x p * ∑ v, (K.adaptiveFanVertexSource U hU f p).1 v := by
+      _ = ∑ p, x p * ∑ v, (K.adaptiveFanVertexSource U hU f p).val v := by
         apply Finset.sum_congr rfl
         intro p _
         rw [Finset.mul_sum]
       _ = ∑ p, x p := by
         apply Finset.sum_congr rfl
         intro p _
-        rw [(K.adaptiveFanVertexSource U hU f p).2.1.2, mul_one]
-      _ = 1 := x.2.2
+        rw [(K.adaptiveFanVertexSource U hU f p).property.1.2, mul_one]
+      _ = 1 := x.property.2
   · intro v hv
     dsimp only [z]
     apply Finset.sum_eq_zero
@@ -387,15 +387,15 @@ noncomputable def adaptiveFanSourcePoint (hU : IsOpen U)
 theorem adaptiveFanSourcePoint_val (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f}) :
-    (K.adaptiveFanSourcePoint U hU f x).1 =
-      (fun v ↦ ∑ p, x p * (K.adaptiveFanVertexSource U hU f p).1 v) := by
+    (K.adaptiveFanSourcePoint U hU f x).val =
+      (fun v ↦ ∑ p, x p * (K.adaptiveFanVertexSource U hU f p).val v) := by
   simp only [adaptiveFanSourcePoint]
 
 theorem adaptiveFanSourcePoint_mem_carrier (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f}) :
     K.adaptiveFanSourcePoint U hU f x ∈
-      (K.safeSubdivision f.1.1).refined.faceCarrier f.1.2.1.1 :=
+      (K.safeSubdivision f.1.1).refined.faceCarrier f.1.2.val.val :=
   by
     classical
     intro v hv
@@ -410,9 +410,9 @@ noncomputable def adaptiveFanSimplexLineMap (hU : IsOpen U)
     (x y : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
     (r : Set.Icc (0 : ℝ) 1) :
     stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f} :=
-  ⟨AffineMap.lineMap x.1 y.1 r.1,
+  ⟨AffineMap.lineMap x.val y.val r.val,
     (convex_stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f}).lineMap_mem
-      x.2 y.2 r.2⟩
+      x.property y.property r.property⟩
 
 -- The affine source calculation expands three dependent finite sums.
 theorem adaptiveFanSourcePoint_simplexLineMap (hU : IsOpen U)
@@ -420,24 +420,24 @@ theorem adaptiveFanSourcePoint_simplexLineMap (hU : IsOpen U)
     (x y : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
     (r : Set.Icc (0 : ℝ) 1) :
     (K.adaptiveFanSourcePoint U hU f
-      (K.adaptiveFanSimplexLineMap U hU f x y r)).1 =
-        AffineMap.lineMap (K.adaptiveFanSourcePoint U hU f x).1
-          (K.adaptiveFanSourcePoint U hU f y).1 r.1 := by
+      (K.adaptiveFanSimplexLineMap U hU f x y r)).val =
+        AffineMap.lineMap (K.adaptiveFanSourcePoint U hU f x).val
+          (K.adaptiveFanSourcePoint U hU f y).val r.val := by
   classical
   funext v
   simp only [adaptiveFanSourcePoint_val, adaptiveFanSimplexLineMap,
     AffineMap.lineMap_apply_module, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-  change (∑ p, (((1 - r.1) • x.1 + r.1 • y.1) p) *
-      (K.adaptiveFanVertexSource U hU f p).1 v) =
-    (1 - r.1) * ∑ p, x p * (K.adaptiveFanVertexSource U hU f p).1 v +
-      r.1 * ∑ p, y p * (K.adaptiveFanVertexSource U hU f p).1 v
+  change (∑ p, (((1 - r.val) • x.val + r.val • y.val) p) *
+      (K.adaptiveFanVertexSource U hU f p).val v) =
+    (1 - r.val) * ∑ p, x p * (K.adaptiveFanVertexSource U hU f p).val v +
+      r.val * ∑ p, y p * (K.adaptiveFanVertexSource U hU f p).val v
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   calc
-    (∑ p, ((1 - r.1) * x p + r.1 * y p) *
-        (K.adaptiveFanVertexSource U hU f p).1 v) =
-        ∑ p, ((1 - r.1) *
-            (x p * (K.adaptiveFanVertexSource U hU f p).1 v) +
-          r.1 * (y p * (K.adaptiveFanVertexSource U hU f p).1 v)) := by
+    (∑ p, ((1 - r.val) * x p + r.val * y p) *
+        (K.adaptiveFanVertexSource U hU f p).val v) =
+        ∑ p, ((1 - r.val) *
+            (x p * (K.adaptiveFanVertexSource U hU f p).val v) +
+          r.val * (y p * (K.adaptiveFanVertexSource U hU f p).val v)) := by
       apply Finset.sum_congr rfl
       intro p _
       ring
@@ -468,8 +468,8 @@ theorem homeo_symm_apply_eq_zero_of_mem_levelFaceEdgeCarrier {n : ℕ}
     (t : K.LevelFace n) (i : ZMod 3) {p : K.realization}
     (hp : p ∈ K.levelFaceEdgeCarrier t i)
     {v : (K.safeSubdivision n).refined.Vertex}
-    (hv : v ∉ ((K.safeSubdivision n).refined.faceEdge t i).1) :
-    ((K.safeSubdivision n).homeo.symm p).1 v = 0 := by
+    (hv : v ∉ ((K.safeSubdivision n).refined.faceEdge t i).val) :
+    ((K.safeSubdivision n).homeo.symm p).val v = 0 := by
   obtain ⟨x, hx, rfl⟩ := hp
   rw [(K.safeSubdivision n).homeo.symm_apply_apply]
   exact hx v hv
@@ -477,7 +477,7 @@ theorem homeo_symm_apply_eq_zero_of_mem_levelFaceEdgeCarrier {n : ℕ}
 theorem faceVertex_add_two_not_mem_faceEdge {n : ℕ} (t : K.LevelFace n)
     (i : ZMod 3) :
     (K.safeSubdivision n).refined.faceVertex t (i + 2) ∉
-      ((K.safeSubdivision n).refined.faceEdge t i).1 := by
+      ((K.safeSubdivision n).refined.faceEdge t i).val := by
   simp only [(K.safeSubdivision n).refined.faceEdge_val,
     Finset.mem_insert, Finset.mem_singleton]
   rintro (h | h)
@@ -492,59 +492,59 @@ theorem adaptiveEdgeIntervalFirst_source_opposite (hU : IsOpen U)
     (t : K.AdaptiveFace U) (i : ZMod 3)
     (j : K.AdaptiveEdgeInterval U hU t i) :
     ((K.safeSubdivision t.1).homeo.symm
-      (K.adaptiveEdgeIntervalFirst U hU t i j)).1
-        ((K.safeSubdivision t.1).refined.faceVertex t.2.1 (i + 2)) = 0 := by
-  apply K.homeo_symm_apply_eq_zero_of_mem_levelFaceEdgeCarrier t.2.1 i
+      (K.adaptiveEdgeIntervalFirst U hU t i j)).val
+        ((K.safeSubdivision t.1).refined.faceVertex t.2.val (i + 2)) = 0 := by
+  apply K.homeo_symm_apply_eq_zero_of_mem_levelFaceEdgeCarrier t.2.val i
   · exact ((K.mem_boundaryEdgeVertices_iff U hU t i _).mp
       (K.adaptiveEdgeIntervalFirst_mem_boundaryEdgeVertices U hU t i j)).2
-  · exact K.faceVertex_add_two_not_mem_faceEdge t.2.1 i
+  · exact K.faceVertex_add_two_not_mem_faceEdge t.2.val i
 
 theorem adaptiveEdgeIntervalSecond_source_opposite (hU : IsOpen U)
     (t : K.AdaptiveFace U) (i : ZMod 3)
     (j : K.AdaptiveEdgeInterval U hU t i) :
     ((K.safeSubdivision t.1).homeo.symm
-      (K.adaptiveEdgeIntervalSecond U hU t i j)).1
-        ((K.safeSubdivision t.1).refined.faceVertex t.2.1 (i + 2)) = 0 := by
-  apply K.homeo_symm_apply_eq_zero_of_mem_levelFaceEdgeCarrier t.2.1 i
+      (K.adaptiveEdgeIntervalSecond U hU t i j)).val
+        ((K.safeSubdivision t.1).refined.faceVertex t.2.val (i + 2)) = 0 := by
+  apply K.homeo_symm_apply_eq_zero_of_mem_levelFaceEdgeCarrier t.2.val i
   · exact ((K.mem_boundaryEdgeVertices_iff U hU t i _).mp
       (K.adaptiveEdgeIntervalSecond_mem_boundaryEdgeVertices U hU t i j)).2
-  · exact K.faceVertex_add_two_not_mem_faceEdge t.2.1 i
+  · exact K.faceVertex_add_two_not_mem_faceEdge t.2.val i
 
 omit [AdaptiveSafety.IsAdmissible K U] in
 theorem adaptiveFaceCenter_source_apply (t : K.AdaptiveFace U)
     (i : ZMod 3) :
-    ((K.safeSubdivision t.1).homeo.symm (K.adaptiveFaceCenter U t)).1
-        ((K.safeSubdivision t.1).refined.faceVertex t.2.1 i) = 1 / 3 := by
+    ((K.safeSubdivision t.1).homeo.symm (K.adaptiveFaceCenter U t)).val
+        ((K.safeSubdivision t.1).refined.faceVertex t.2.val i) = 1 / 3 := by
   rw [adaptiveFaceCenter, (K.safeSubdivision t.1).homeo.symm_apply_apply,
     (K.safeSubdivision t.1).refined.faceStandardMap_val,
-    extendFaceCoordinates_of_mem t.2.1.1 _
-      ((K.safeSubdivision t.1).refined.faceVertex_mem t.2.1 i)]
-  exact (K.safeSubdivision t.1).refined.faceCenterSimplex_apply t.2.1 _
+    extendFaceCoordinates_of_mem t.2.val.val _
+      ((K.safeSubdivision t.1).refined.faceVertex_mem t.2.val i)]
+  exact (K.safeSubdivision t.1).refined.faceCenterSimplex_apply t.2.val _
 
 /-- The coordinate opposite a fan triangle's base edge is exactly one third of its cone-center
 weight. -/
 theorem adaptiveFanSourcePoint_opposite (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f}) :
-    (K.adaptiveFanSourcePoint U hU f x).1
-      ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 (f.2.1 + 2)) =
-      x.1 (K.adaptiveFanCenterVertex U hU f) / 3 := by
+    (K.adaptiveFanSourcePoint U hU f x).val
+      ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.val (f.2.1 + 2)) =
+      x.val (K.adaptiveFanCenterVertex U hU f) / 3 := by
   classical
   let c := K.adaptiveFanCenterVertex U hU f
   rw [K.adaptiveFanSourcePoint_val]
-  change (∑ p, x p * (K.adaptiveFanVertexSource U hU f p).1
-      ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 (f.2.1 + 2))) = x c / 3
+  change (∑ p, x p * (K.adaptiveFanVertexSource U hU f p).val
+      ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.val (f.2.1 + 2))) = x c / 3
   rw [Finset.sum_eq_single c]
   · have hc :
-        (K.adaptiveFanVertexSource U hU f c).1
-            ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 (f.2.1 + 2)) =
+        (K.adaptiveFanVertexSource U hU f c).val
+            ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.val (f.2.1 + 2)) =
           1 / 3 := by
       simpa only [c, adaptiveFanCenterVertex, adaptiveFanVertexSource] using
         K.adaptiveFaceCenter_source_apply U f.1 (f.2.1 + 2)
     rw [hc]
     ring
   · intro p _ hpc
-    have hp := p.2
+    have hp := p.property
     simp only [adaptiveFanFaceVertices, Finset.mem_insert, Finset.mem_singleton] at hp
     rcases hp with hp | hp | hp
     · exact False.elim (hpc (Subtype.ext hp))
@@ -566,9 +566,9 @@ theorem adaptiveFanSourcePoint_faceVertex_lower_bound (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
     (i : ZMod 3) :
-    x.1 (K.adaptiveFanCenterVertex U hU f) / 3 ≤
-      (K.adaptiveFanSourcePoint U hU f x).1
-        ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 i) := by
+    x.val (K.adaptiveFanCenterVertex U hU f) / 3 ≤
+      (K.adaptiveFanSourcePoint U hU f x).val
+        ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.val i) := by
   classical
   let c := K.adaptiveFanCenterVertex U hU f
   let p := K.adaptiveFanFirstVertex U hU f
@@ -578,19 +578,19 @@ theorem adaptiveFanSourcePoint_faceVertex_lower_bound (hU : IsOpen U)
       K.adaptiveFanCenterVertex_ne_second U hU f]
   have hpNot : p ∉ ({q} : Finset _) := by
     simp [p, q, K.adaptiveFanFirstVertex_ne_second U hU f]
-  have hcValue : (K.adaptiveFanVertexSource U hU f c).1
-      ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 i) = 1 / 3 := by
+  have hcValue : (K.adaptiveFanVertexSource U hU f c).val
+      ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.val i) = 1 / 3 := by
     simpa only [c, adaptiveFanCenterVertex, adaptiveFanVertexSource] using
       K.adaptiveFaceCenter_source_apply U f.1 i
-  have hpNonneg : 0 ≤ x p * (K.adaptiveFanVertexSource U hU f p).1
-      ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 i) :=
-    mul_nonneg (x.2.1 p) ((K.adaptiveFanVertexSource U hU f p).2.1.1 _)
-  have hqNonneg : 0 ≤ x q * (K.adaptiveFanVertexSource U hU f q).1
-      ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 i) :=
-    mul_nonneg (x.2.1 q) ((K.adaptiveFanVertexSource U hU f q).2.1.1 _)
+  have hpNonneg : 0 ≤ x p * (K.adaptiveFanVertexSource U hU f p).val
+      ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.val i) :=
+    mul_nonneg (x.property.1 p) ((K.adaptiveFanVertexSource U hU f p).property.1.1 _)
+  have hqNonneg : 0 ≤ x q * (K.adaptiveFanVertexSource U hU f q).val
+      ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.val i) :=
+    mul_nonneg (x.property.1 q) ((K.adaptiveFanVertexSource U hU f q).property.1.1 _)
   rw [K.adaptiveFanSourcePoint_val]
-  change x c / 3 ≤ ∑ r, x r * (K.adaptiveFanVertexSource U hU f r).1
-    ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 i)
+  change x c / 3 ≤ ∑ r, x r * (K.adaptiveFanVertexSource U hU f r).val
+    ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.val i)
   rw [K.adaptiveFanVertex_univ U hU f,
     Finset.sum_insert hcNot, Finset.sum_insert hpNot, Finset.sum_singleton,
     hcValue]
@@ -601,19 +601,19 @@ radial projection to the base. -/
 theorem adaptiveFanSourcePoint_eq_lineMap_normalizedBase (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
-    (hxCenter : x.1 (K.adaptiveFanCenterVertex U hU f) < 1) :
-    (K.adaptiveFanSourcePoint U hU f x).1 =
+    (hxCenter : x.val (K.adaptiveFanCenterVertex U hU f) < 1) :
+    (K.adaptiveFanSourcePoint U hU f x).val =
       AffineMap.lineMap
         (K.adaptiveFanVertexSource U hU f
-          (K.adaptiveFanCenterVertex U hU f)).1
+          (K.adaptiveFanCenterVertex U hU f)).val
         (K.adaptiveFanSourcePoint U hU f
-          (K.adaptiveFanNormalizedBasePoint U hU f x hxCenter)).1
-        (1 - x.1 (K.adaptiveFanCenterVertex U hU f)) := by
+          (K.adaptiveFanNormalizedBasePoint U hU f x hxCenter)).val
+        (1 - x.val (K.adaptiveFanCenterVertex U hU f)) := by
   classical
   let c := K.adaptiveFanCenterVertex U hU f
   let p := K.adaptiveFanFirstVertex U hU f
   let q := K.adaptiveFanSecondVertex U hU f
-  let d := 1 - x.1 c
+  let d := 1 - x.val c
   have hd : d ≠ 0 := (sub_pos.mpr hxCenter).ne'
   have hcNot : c ∉ ({p, q} : Finset _) := by
     simp [c, p, q, K.adaptiveFanCenterVertex_ne_first U hU f,
@@ -627,11 +627,11 @@ theorem adaptiveFanSourcePoint_eq_lineMap_normalizedBase (hU : IsOpen U)
     Finset.sum_insert hcNot, Finset.sum_insert hpNot, Finset.sum_singleton,
     AffineMap.lineMap_apply_module]
   rw [K.adaptiveFanSourcePoint_val]
-  change x.1 c * _ + (x.1 p * _ + x.1 q * _) =
-    (1 - d) * (K.adaptiveFanVertexSource U hU f c).1 v +
+  change x.val c * _ + (x.val p * _ + x.val q * _) =
+    (1 - d) * (K.adaptiveFanVertexSource U hU f c).val v +
       d * (∑ r,
         K.adaptiveFanNormalizedBasePoint U hU f x hxCenter r *
-          (K.adaptiveFanVertexSource U hU f r).1 v)
+          (K.adaptiveFanVertexSource U hU f r).val v)
   rw [K.adaptiveFanVertex_univ U hU f,
     Finset.sum_insert hcNot, Finset.sum_insert hpNot, Finset.sum_singleton,
     K.adaptiveFanNormalizedBasePoint_apply_center U hU f x hxCenter,
@@ -646,8 +646,8 @@ theorem adaptiveFanSourcePoint_eq_lineMap_normalizedBase (hU : IsOpen U)
 theorem eq_faceVertex_add_two_of_mem_face_not_mem_faceEdge {n : ℕ}
     (t : K.LevelFace n) (i : ZMod 3)
     {v : (K.safeSubdivision n).refined.Vertex}
-    (hvt : v ∈ t.1)
-    (hve : v ∉ ((K.safeSubdivision n).refined.faceEdge t i).1) :
+    (hvt : v ∈ t.val)
+    (hve : v ∉ ((K.safeSubdivision n).refined.faceEdge t i).val) :
     v = (K.safeSubdivision n).refined.faceVertex t (i + 2) := by
   obtain ⟨j, rfl⟩ :=
     (K.safeSubdivision n).refined.exists_faceVertex_eq_of_mem t hvt
@@ -672,7 +672,7 @@ theorem levelFace_faceEdge_injective {n : ℕ} (t : K.LevelFace n) :
       (K.safeSubdivision n).refined.faceEdge t i := by
   intro i j hij
   have hnot : (K.safeSubdivision n).refined.faceVertex t (j + 2) ∉
-      ((K.safeSubdivision n).refined.faceEdge t i).1 := by
+      ((K.safeSubdivision n).refined.faceEdge t i).val := by
     rw [congrArg Subtype.val hij]
     exact K.faceVertex_add_two_not_mem_faceEdge t j
   have hv := K.eq_faceVertex_add_two_of_mem_face_not_mem_faceEdge t i
@@ -684,26 +684,26 @@ theorem levelFace_faceEdge_injective {n : ℕ} (t : K.LevelFace n) :
 /-- Earlier resolved intervals on one ordered tile edge end no later than later intervals begin. -/
 theorem adaptiveEdgeIntervalSecond_parameter_le_first_of_lt
     (hU : IsOpen U) (t : K.AdaptiveFace U) (i : ZMod 3)
-    (a b : K.AdaptiveEdgeInterval U hU t i) (hab : a.1 < b.1) :
-    K.levelFaceEdgeParameter t.2.1 i
+    (a b : K.AdaptiveEdgeInterval U hU t i) (hab : a.val < b.val) :
+    K.levelFaceEdgeParameter t.2.val i
         (K.adaptiveEdgeIntervalSecond U hU t i a) ≤
-      K.levelFaceEdgeParameter t.2.1 i
+      K.levelFaceEdgeParameter t.2.val i
         (K.adaptiveEdgeIntervalFirst U hU t i b) := by
   let L := K.boundaryEdgeVertexList U hU t i
-  let ka : Fin L.length := ⟨a.1 + 1, by
-    have ha := a.2
+  let ka : Fin L.length := ⟨a.val + 1, by
+    have ha := a.isLt
     dsimp only [L]
     omega⟩
-  let kb : Fin L.length := ⟨b.1, by
-    have hb := b.2
+  let kb : Fin L.length := ⟨b.val, by
+    have hb := b.isLt
     dsimp only [L]
     omega⟩
   have hle : ka ≤ kb := by
-    change a.1 + 1 ≤ b.1
+    change a.val + 1 ≤ b.val
     omega
   rcases hle.eq_or_lt with heq | hlt
-  · change K.levelFaceEdgeParameter t.2.1 i (L.get ka) ≤
-      K.levelFaceEdgeParameter t.2.1 i (L.get kb)
+  · change K.levelFaceEdgeParameter t.2.val i (L.get ka) ≤
+      K.levelFaceEdgeParameter t.2.val i (L.get kb)
     rw [heq]
   · have hp :=
       (K.boundaryEdgeVertexList_pairwise_parameter_le U hU t i).rel_get_of_lt hlt
@@ -717,11 +717,11 @@ theorem adaptiveFanSourcePoint_mem_baseEdge_of_center_eq_zero
     (hxCenter : x (K.adaptiveFanCenterVertex U hU f) = 0) :
     K.adaptiveFanSourcePoint U hU f x ∈
       (K.safeSubdivision f.1.1).refined.faceCarrier
-        ((K.safeSubdivision f.1.1).refined.faceEdge f.1.2.1 f.2.1).1 := by
+        ((K.safeSubdivision f.1.1).refined.faceEdge f.1.2.val f.2.1).val := by
   intro v hve
-  by_cases hvt : v ∈ f.1.2.1.1
-  · have hxCenter' : x.1 (K.adaptiveFanCenterVertex U hU f) = 0 := hxCenter
-    rw [K.eq_faceVertex_add_two_of_mem_face_not_mem_faceEdge f.1.2.1 f.2.1 hvt hve,
+  by_cases hvt : v ∈ f.1.2.val.val
+  · have hxCenter' : x.val (K.adaptiveFanCenterVertex U hU f) = 0 := hxCenter
+    rw [K.eq_faceVertex_add_two_of_mem_face_not_mem_faceEdge f.1.2.val f.2.1 hvt hve,
       K.adaptiveFanSourcePoint_opposite U hU f x, hxCenter']
     norm_num
   · exact (K.adaptiveFanSourcePoint_mem_carrier U hU f x) v hvt
@@ -733,10 +733,10 @@ theorem adaptiveFanBaseWeights_sum_of_center_eq_zero
     (hxCenter : x (K.adaptiveFanCenterVertex U hU f) = 0) :
     x (K.adaptiveFanFirstVertex U hU f) +
       x (K.adaptiveFanSecondVertex U hU f) = 1 := by
-  let xf : {p // p ∈ K.adaptiveFanFaceVertices U hU f} → ℝ := x.1
+  let xf : {p // p ∈ K.adaptiveFanFaceVertices U hU f} → ℝ := x.val
   change xf (K.adaptiveFanFirstVertex U hU f) +
     xf (K.adaptiveFanSecondVertex U hU f) = 1
-  have hsum : ∑ p, xf p = 1 := x.2.2
+  have hsum : ∑ p, xf p = 1 := x.property.2
   rw [K.adaptiveFanVertex_univ U hU f] at hsum
   have hcNot : K.adaptiveFanCenterVertex U hU f ∉
       ({K.adaptiveFanFirstVertex U hU f,
@@ -755,7 +755,7 @@ theorem adaptiveFanBaseWeights_sum_of_center_eq_zero
 theorem adaptiveFanVertexSource_val_injective (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) : Function.Injective
       (fun p : {p // p ∈ K.adaptiveFanFaceVertices U hU f} ↦
-        (K.adaptiveFanVertexSource U hU f p).1) := by
+        (K.adaptiveFanVertexSource U hU f p).val) := by
   intro p q hpq
   apply Subtype.ext
   have hsource : K.adaptiveFanVertexSource U hU f p =
@@ -771,7 +771,7 @@ theorem affineIndependent_adaptiveFanVertexSource_val (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) :
     AffineIndependent ℝ
       (fun p : {p // p ∈ K.adaptiveFanFaceVertices U hU f} ↦
-        (K.adaptiveFanVertexSource U hU f p).1) := by
+        (K.adaptiveFanVertexSource U hU f p).val) := by
   classical
   let c : {p // p ∈ K.adaptiveFanFaceVertices U hU f} :=
     ⟨K.adaptiveFaceCenter U f.1, by
@@ -783,43 +783,43 @@ theorem affineIndependent_adaptiveFanVertexSource_val (hU : IsOpen U)
     ⟨K.adaptiveEdgeIntervalSecond U hU f.1 f.2.1 f.2.2, by
       simp [adaptiveFanFaceVertices]⟩
   let opposite :=
-    (K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 (f.2.1 + 2)
+    (K.safeSubdivision f.1.1).refined.faceVertex f.1.2.val (f.2.1 + 2)
   let H : AffineSubspace ℝ
       ((K.safeSubdivision f.1.1).refined.Vertex → ℝ) :=
     (LinearMap.ker (LinearMap.proj opposite)).toAffineSubspace
-  have hpH : (K.adaptiveFanVertexSource U hU f p).1 ∈ H := by
-    change (K.adaptiveFanVertexSource U hU f p).1 opposite = 0
+  have hpH : (K.adaptiveFanVertexSource U hU f p).val ∈ H := by
+    change (K.adaptiveFanVertexSource U hU f p).val opposite = 0
     simpa only [p, opposite, adaptiveFanVertexSource] using
       K.adaptiveEdgeIntervalFirst_source_opposite U hU f.1 f.2.1 f.2.2
-  have hqH : (K.adaptiveFanVertexSource U hU f q).1 ∈ H := by
-    change (K.adaptiveFanVertexSource U hU f q).1 opposite = 0
+  have hqH : (K.adaptiveFanVertexSource U hU f q).val ∈ H := by
+    change (K.adaptiveFanVertexSource U hU f q).val opposite = 0
     simpa only [q, opposite, adaptiveFanVertexSource] using
       K.adaptiveEdgeIntervalSecond_source_opposite U hU f.1 f.2.1 f.2.2
-  have hcH : (K.adaptiveFanVertexSource U hU f c).1 ∉ H := by
+  have hcH : (K.adaptiveFanVertexSource U hU f c).val ∉ H := by
     intro hc
-    have hzero : (K.adaptiveFanVertexSource U hU f c).1 opposite = 0 := hc
-    have hone : (K.adaptiveFanVertexSource U hU f c).1 opposite = 1 / 3 := by
+    have hzero : (K.adaptiveFanVertexSource U hU f c).val opposite = 0 := hc
+    have hone : (K.adaptiveFanVertexSource U hU f c).val opposite = 1 / 3 := by
       simpa only [c, opposite, adaptiveFanVertexSource] using
         K.adaptiveFaceCenter_source_apply U f.1 (f.2.1 + 2)
     linarith
-  have hpq : (K.adaptiveFanVertexSource U hU f p).1 ≠
-      (K.adaptiveFanVertexSource U hU f q).1 := by
+  have hpq : (K.adaptiveFanVertexSource U hU f p).val ≠
+      (K.adaptiveFanVertexSource U hU f q).val := by
     intro heq
     have hpqSubtype := K.adaptiveFanVertexSource_val_injective U hU f heq
     exact K.adaptiveEdgeIntervalFirst_ne_second U hU f.1 f.2.1 f.2.2
       (congrArg Subtype.val hpqSubtype)
   have hthree : AffineIndependent ℝ ![
-      (K.adaptiveFanVertexSource U hU f p).1,
-      (K.adaptiveFanVertexSource U hU f q).1,
-      (K.adaptiveFanVertexSource U hU f c).1] :=
+      (K.adaptiveFanVertexSource U hU f p).val,
+      (K.adaptiveFanVertexSource U hU f q).val,
+      (K.adaptiveFanVertexSource U hU f c).val] :=
     affineIndependent_of_ne_of_mem_of_mem_of_notMem hpq hpH hqH hcH
   let source := fun r : {r // r ∈ K.adaptiveFanFaceVertices U hU f} ↦
-    (K.adaptiveFanVertexSource U hU f r).1
+    (K.adaptiveFanVertexSource U hU f r).val
   have hrange : Set.range source = Set.range ![source p, source q, source c] := by
     ext z
     constructor
     · rintro ⟨r, rfl⟩
-      have hr := r.2
+      have hr := r.property
       simp only [adaptiveFanFaceVertices, Finset.mem_insert,
         Finset.mem_singleton] at hr
       rcases hr with hr | hr | hr
@@ -851,14 +851,14 @@ noncomputable def adaptiveFanSourcePointVal (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) :
     K.adaptiveFanSimplex U hU f →
       (K.safeSubdivision f.1.1).refined.Vertex → ℝ :=
-  fun x ↦ (K.adaptiveFanSourcePoint U hU f x).1
+  fun x ↦ (K.adaptiveFanSourcePoint U hU f x).val
 
 theorem adaptiveFanSourcePoint_val_injective (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) :
     Function.Injective (K.adaptiveFanSourcePointVal U hU f) := by
   intro x y hxy
   apply simplex_eq_of_weighted_sum_eq_of_affineIndependent
-    (fun p ↦ (K.adaptiveFanVertexSource U hU f p).1)
+    (fun p ↦ (K.adaptiveFanVertexSource U hU f p).val)
     (K.affineIndependent_adaptiveFanVertexSource_val U hU f)
   exact (K.adaptiveFanSourcePoint_val U hU f x).symm.trans
     (hxy.trans (K.adaptiveFanSourcePoint_val U hU f y))
@@ -877,14 +877,14 @@ noncomputable def adaptiveFanFaceMap (hU : IsOpen U)
 theorem adaptiveFanFaceMap_vertex (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (p : {p // p ∈ K.adaptiveFanFaceVertices U hU f}) :
-    K.adaptiveFanFaceMap U hU f (stdSimplex.vertex p) = ⟨p.1,
+    K.adaptiveFanFaceMap U hU f (stdSimplex.vertex p) = ⟨p.val,
       K.adaptiveFaceCarrier_subset U f.1
-        (K.adaptiveFanVertex_mem_carrier U hU f p.2)⟩ := by
+        (K.adaptiveFanVertex_mem_carrier U hU f p.property)⟩ := by
   apply Subtype.ext
   change (K.safeSubdivision f.1.1).homeo
-      (K.adaptiveFanSourcePoint U hU f (stdSimplex.vertex p)) = p.1
+      (K.adaptiveFanSourcePoint U hU f (stdSimplex.vertex p)) = p.val
   rw [K.adaptiveFanSourcePoint_vertex U hU f p]
-  exact (K.safeSubdivision f.1.1).homeo.apply_symm_apply p.1
+  exact (K.safeSubdivision f.1.1).homeo.apply_symm_apply p.val
 
 theorem adaptiveFanFaceMap_injective (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) :
@@ -904,8 +904,8 @@ theorem adaptiveFanCenterWeight_eq_of_faceMap_eq_of_tile_eq
     {y : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU ⟨t, j, b⟩}}
     (hxy : K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x =
       K.adaptiveFanFaceMap U hU ⟨t, j, b⟩ y) :
-    x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) =
-      y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) := by
+    x.val (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) =
+      y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) := by
   have hsource :
       K.adaptiveFanSourcePoint U hU ⟨t, i, a⟩ x =
         K.adaptiveFanSourcePoint U hU ⟨t, j, b⟩ y := by
@@ -918,31 +918,31 @@ theorem adaptiveFanCenterWeight_eq_of_faceMap_eq_of_tile_eq
   have hyOpp := K.adaptiveFanSourcePoint_opposite U hU ⟨t, j, b⟩ y
   have hxAtY := K.adaptiveFanSourcePoint_faceVertex_lower_bound U hU
     ⟨t, i, a⟩ x (j + 2)
-  have hleYX : y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) ≤
-      x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) := by
+  have hleYX : y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) ≤
+      x.val (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) := by
     have hcoord := congrFun hsourceVal
-      ((K.safeSubdivision t.1).refined.faceVertex t.2.1 (i + 2))
+      ((K.safeSubdivision t.1).refined.faceVertex t.2.val (i + 2))
     apply (div_le_div_iff_of_pos_right (by norm_num : (0 : ℝ) < 3)).mp
     calc
-      y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) / 3 ≤
-          (K.adaptiveFanSourcePoint U hU ⟨t, j, b⟩ y).1
-            ((K.safeSubdivision t.1).refined.faceVertex t.2.1 (i + 2)) := hyAtX
-      _ = (K.adaptiveFanSourcePoint U hU ⟨t, i, a⟩ x).1
-            ((K.safeSubdivision t.1).refined.faceVertex t.2.1 (i + 2)) := hcoord.symm
-      _ = x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) / 3 := by
+      y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) / 3 ≤
+          (K.adaptiveFanSourcePoint U hU ⟨t, j, b⟩ y).val
+            ((K.safeSubdivision t.1).refined.faceVertex t.2.val (i + 2)) := hyAtX
+      _ = (K.adaptiveFanSourcePoint U hU ⟨t, i, a⟩ x).val
+            ((K.safeSubdivision t.1).refined.faceVertex t.2.val (i + 2)) := hcoord.symm
+      _ = x.val (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) / 3 := by
         simpa only using hxOpp
-  have hleXY : x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) ≤
-      y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) := by
+  have hleXY : x.val (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) ≤
+      y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) := by
     have hcoord := congrFun hsourceVal
-      ((K.safeSubdivision t.1).refined.faceVertex t.2.1 (j + 2))
+      ((K.safeSubdivision t.1).refined.faceVertex t.2.val (j + 2))
     apply (div_le_div_iff_of_pos_right (by norm_num : (0 : ℝ) < 3)).mp
     calc
-      x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) / 3 ≤
-          (K.adaptiveFanSourcePoint U hU ⟨t, i, a⟩ x).1
-            ((K.safeSubdivision t.1).refined.faceVertex t.2.1 (j + 2)) := hxAtY
-      _ = (K.adaptiveFanSourcePoint U hU ⟨t, j, b⟩ y).1
-            ((K.safeSubdivision t.1).refined.faceVertex t.2.1 (j + 2)) := hcoord
-      _ = y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) / 3 := by
+      x.val (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) / 3 ≤
+          (K.adaptiveFanSourcePoint U hU ⟨t, i, a⟩ x).val
+            ((K.safeSubdivision t.1).refined.faceVertex t.2.val (j + 2)) := hxAtY
+      _ = (K.adaptiveFanSourcePoint U hU ⟨t, j, b⟩ y).val
+            ((K.safeSubdivision t.1).refined.faceVertex t.2.val (j + 2)) := hcoord
+      _ = y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) / 3 := by
         simpa only using hyOpp
   exact le_antisymm hleXY hleYX
 
@@ -957,8 +957,8 @@ theorem adaptiveFanNormalizedBaseFaceMap_eq_of_same_tile
     {y : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU ⟨t, j, b⟩}}
     (hxy : K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x =
       K.adaptiveFanFaceMap U hU ⟨t, j, b⟩ y)
-    (hxCenter : x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) < 1)
-    (hyCenter : y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) < 1) :
+    (hxCenter : x.val (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) < 1)
+    (hyCenter : y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) < 1) :
     K.adaptiveFanFaceMap U hU ⟨t, i, a⟩
         (K.adaptiveFanNormalizedBasePoint U hU ⟨t, i, a⟩ x hxCenter) =
       K.adaptiveFanFaceMap U hU ⟨t, j, b⟩
@@ -976,18 +976,18 @@ theorem adaptiveFanNormalizedBaseFaceMap_eq_of_same_tile
     U hU ⟨t, j, b⟩ y hyCenter
   have hcenterSource :
       (K.adaptiveFanVertexSource U hU ⟨t, i, a⟩
-          (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)).1 =
+          (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)).val =
         (K.adaptiveFanVertexSource U hU ⟨t, j, b⟩
-          (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)).1 := by
+          (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)).val := by
     -- Use the shared center to keep the subdivision homeomorphism folded.
-    change ((K.safeSubdivision t.1).homeo.symm (K.adaptiveFaceCenter U t)).1 =
-      ((K.safeSubdivision t.1).homeo.symm (K.adaptiveFaceCenter U t)).1
+    change ((K.safeSubdivision t.1).homeo.symm (K.adaptiveFaceCenter U t)).val =
+      ((K.safeSubdivision t.1).homeo.symm (K.adaptiveFaceCenter U t)).val
     rfl
   have hbaseVal :
       (K.adaptiveFanSourcePoint U hU ⟨t, i, a⟩
-        (K.adaptiveFanNormalizedBasePoint U hU ⟨t, i, a⟩ x hxCenter)).1 =
+        (K.adaptiveFanNormalizedBasePoint U hU ⟨t, i, a⟩ x hxCenter)).val =
       (K.adaptiveFanSourcePoint U hU ⟨t, j, b⟩
-        (K.adaptiveFanNormalizedBasePoint U hU ⟨t, j, b⟩ y hyCenter)).1 := by
+        (K.adaptiveFanNormalizedBasePoint U hU ⟨t, j, b⟩ y hyCenter)).val := by
     have hline := hxLine.symm.trans ((congrArg Subtype.val hsource).trans hyLine)
     rw [AffineMap.lineMap_apply_module, AffineMap.lineMap_apply_module,
       ← hc, ← hcenterSource] at hline
@@ -1011,7 +1011,7 @@ theorem continuous_adaptiveFanSourcePoint (hU : IsOpen U)
   intro v
   apply continuous_finsetSum
   intro p _
-  exact ((continuous_apply p).comp continuous_subtype_val).mul continuous_const
+  exact ((continuous_apply p).comp continuous_subtypeVal).mul continuous_const
 
 theorem continuous_adaptiveFanFaceMap (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) :
@@ -1042,12 +1042,12 @@ the two pulled-back endpoint vertices. -/
 theorem adaptiveFanSourcePoint_baseSimplexPath_val (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) (r : Set.Icc (0 : ℝ) 1) :
     (K.adaptiveFanSourcePoint U hU f
-        (K.adaptiveFanBaseSimplexPath U hU f r)).1 =
+        (K.adaptiveFanBaseSimplexPath U hU f r)).val =
       AffineMap.lineMap
         (K.adaptiveFanVertexSource U hU f
-          (K.adaptiveFanFirstVertex U hU f)).1
+          (K.adaptiveFanFirstVertex U hU f)).val
         (K.adaptiveFanVertexSource U hU f
-          (K.adaptiveFanSecondVertex U hU f)).1 r.1 := by
+          (K.adaptiveFanSecondVertex U hU f)).val r.val := by
   classical
   let c := K.adaptiveFanCenterVertex U hU f
   let p := K.adaptiveFanFirstVertex U hU f
@@ -1060,7 +1060,7 @@ theorem adaptiveFanSourcePoint_baseSimplexPath_val (hU : IsOpen U)
   funext v
   rw [K.adaptiveFanSourcePoint_val]
   change (∑ z, K.adaptiveFanBaseSimplexPath U hU f r z *
-      (K.adaptiveFanVertexSource U hU f z).1 v) = _
+      (K.adaptiveFanVertexSource U hU f z).val v) = _
   rw [K.adaptiveFanVertex_univ U hU f,
     Finset.sum_insert hcNot, Finset.sum_insert hpNot, Finset.sum_singleton]
   rw [K.adaptiveFanBaseSimplexPath_apply_center U hU f r,
@@ -1074,37 +1074,37 @@ theorem adaptiveFanSourcePoint_baseSimplexPath_val (hU : IsOpen U)
 ambient affine segment between its two declared endpoints. -/
 theorem adaptiveFanBasePath_val_eq_lineMap (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) (r : Set.Icc (0 : ℝ) 1) :
-    (K.adaptiveFanBasePath U hU f r).1.1 =
+    (K.adaptiveFanBasePath U hU f r).val.val =
       AffineMap.lineMap
-        (K.adaptiveFanFirstVertex U hU f).1.1
-        (K.adaptiveFanSecondVertex U hU f).1.1 r.1 := by
+        (K.adaptiveFanFirstVertex U hU f).val.val
+        (K.adaptiveFanSecondVertex U hU f).val.val r.val := by
   let R := K.safeSubdivision f.1.1
-  obtain ⟨a, ha⟩ := R.affineOnFace f.1.2.1.1 f.1.2.1.2
+  obtain ⟨a, ha⟩ := R.affineOnFace f.1.2.val.val f.1.2.val.property
   let z := K.adaptiveFanSourcePoint U hU f
     (K.adaptiveFanBaseSimplexPath U hU f r)
   let p := K.adaptiveFanVertexSource U hU f
     (K.adaptiveFanFirstVertex U hU f)
   let q := K.adaptiveFanVertexSource U hU f
     (K.adaptiveFanSecondVertex U hU f)
-  have hz : z.1 = AffineMap.lineMap p.1 q.1 r.1 :=
+  have hz : z.val = AffineMap.lineMap p.val q.val r.val :=
     K.adaptiveFanSourcePoint_baseSimplexPath_val U hU f r
-  have hpCarrier : p ∈ R.refined.faceCarrier f.1.2.1.1 :=
+  have hpCarrier : p ∈ R.refined.faceCarrier f.1.2.val.val :=
     K.adaptiveFanVertexSource_mem_carrier U hU f
       (K.adaptiveFanFirstVertex U hU f)
-  have hqCarrier : q ∈ R.refined.faceCarrier f.1.2.1.1 :=
+  have hqCarrier : q ∈ R.refined.faceCarrier f.1.2.val.val :=
     K.adaptiveFanVertexSource_mem_carrier U hU f
       (K.adaptiveFanSecondVertex U hU f)
-  have hzCarrier : z ∈ R.refined.faceCarrier f.1.2.1.1 :=
+  have hzCarrier : z ∈ R.refined.faceCarrier f.1.2.val.val :=
     K.adaptiveFanSourcePoint_mem_carrier U hU f _
-  have hpImage : a p.1 = (K.adaptiveFanFirstVertex U hU f).1.1 := by
+  have hpImage : a p.val = (K.adaptiveFanFirstVertex U hU f).val.val := by
     rw [← ha p hpCarrier]
-    change (R.homeo (R.homeo.symm (K.adaptiveFanFirstVertex U hU f).1)).1 = _
+    change (R.homeo (R.homeo.symm (K.adaptiveFanFirstVertex U hU f).val)).val = _
     rw [R.homeo.apply_symm_apply]
-  have hqImage : a q.1 = (K.adaptiveFanSecondVertex U hU f).1.1 := by
+  have hqImage : a q.val = (K.adaptiveFanSecondVertex U hU f).val.val := by
     rw [← ha q hqCarrier]
-    change (R.homeo (R.homeo.symm (K.adaptiveFanSecondVertex U hU f).1)).1 = _
+    change (R.homeo (R.homeo.symm (K.adaptiveFanSecondVertex U hU f).val)).val = _
     rw [R.homeo.apply_symm_apply]
-  change (R.homeo z).1 = _
+  change (R.homeo z).val = _
   rw [ha z hzCarrier, hz, AffineMap.apply_lineMap, hpImage, hqImage]
 
 theorem adaptiveFanBaseSimplexPath_zero (hU : IsOpen U)
@@ -1128,10 +1128,10 @@ theorem adaptiveFanBaseSimplexPath_one (hU : IsOpen U)
 theorem adaptiveFanBasePath_zero (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) :
     K.adaptiveFanBasePath U hU f ⟨0, by simp⟩ =
-      ⟨(K.adaptiveFanFirstVertex U hU f).1,
+      ⟨(K.adaptiveFanFirstVertex U hU f).val,
         K.adaptiveFaceCarrier_subset U f.1
           (K.adaptiveFanVertex_mem_carrier U hU f
-            (K.adaptiveFanFirstVertex U hU f).2)⟩ := by
+            (K.adaptiveFanFirstVertex U hU f).property)⟩ := by
   rw [adaptiveFanBasePath, Function.comp_apply,
     K.adaptiveFanBaseSimplexPath_zero U hU f,
     K.adaptiveFanFaceMap_vertex U hU f]
@@ -1139,10 +1139,10 @@ theorem adaptiveFanBasePath_zero (hU : IsOpen U)
 theorem adaptiveFanBasePath_one (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) :
     K.adaptiveFanBasePath U hU f ⟨1, by simp⟩ =
-      ⟨(K.adaptiveFanSecondVertex U hU f).1,
+      ⟨(K.adaptiveFanSecondVertex U hU f).val,
         K.adaptiveFaceCarrier_subset U f.1
           (K.adaptiveFanVertex_mem_carrier U hU f
-            (K.adaptiveFanSecondVertex U hU f).2)⟩ := by
+            (K.adaptiveFanSecondVertex U hU f).property)⟩ := by
   rw [adaptiveFanBasePath, Function.comp_apply,
     K.adaptiveFanBaseSimplexPath_one U hU f,
     K.adaptiveFanFaceMap_vertex U hU f]
@@ -1152,13 +1152,13 @@ theorem adaptiveFanBaseSimplexPath_eq_of_secondWeight (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
     (r : Set.Icc (0 : ℝ) 1)
-    (hr : r.1 = x (K.adaptiveFanSecondVertex U hU f))
+    (hr : r.val = x (K.adaptiveFanSecondVertex U hU f))
     (hxCenter : x (K.adaptiveFanCenterVertex U hU f) = 0) :
     K.adaptiveFanBaseSimplexPath U hU f r = x := by
   have hsum := K.adaptiveFanBaseWeights_sum_of_center_eq_zero U hU f x hxCenter
   apply Subtype.ext
   funext p
-  have hp := p.2
+  have hp := p.property
   simp only [adaptiveFanFaceVertices, Finset.mem_insert, Finset.mem_singleton] at hp
   rcases hp with hp | hp | hp
   · have hpc : p = K.adaptiveFanCenterVertex U hU f := Subtype.ext hp
@@ -1167,8 +1167,8 @@ theorem adaptiveFanBaseSimplexPath_eq_of_secondWeight (hU : IsOpen U)
   · have hpf : p = K.adaptiveFanFirstVertex U hU f := Subtype.ext hp
     subst p
     calc
-      (K.adaptiveFanBaseSimplexPath U hU f r).1
-          (K.adaptiveFanFirstVertex U hU f) = 1 - r.1 :=
+      (K.adaptiveFanBaseSimplexPath U hU f r).val
+          (K.adaptiveFanFirstVertex U hU f) = 1 - r.val :=
         K.adaptiveFanBaseSimplexPath_apply_first U hU f r
       _ = x (K.adaptiveFanFirstVertex U hU f) := by
         rw [hr]
@@ -1184,9 +1184,9 @@ theorem adaptiveFanBaseSimplexPath_secondWeight (hU : IsOpen U)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
     (hxCenter : x (K.adaptiveFanCenterVertex U hU f) = 0) :
     K.adaptiveFanBaseSimplexPath U hU f
-      ⟨x (K.adaptiveFanSecondVertex U hU f), ⟨x.2.1 _, by
+      ⟨x (K.adaptiveFanSecondVertex U hU f), ⟨x.property.1 _, by
         have hsum := K.adaptiveFanBaseWeights_sum_of_center_eq_zero U hU f x hxCenter
-        have hxFirst := x.2.1 (K.adaptiveFanFirstVertex U hU f)
+        have hxFirst := x.property.1 (K.adaptiveFanFirstVertex U hU f)
         exact (le_add_of_nonneg_left hxFirst).trans_eq hsum⟩⟩ = x := by
   apply K.adaptiveFanBaseSimplexPath_eq_of_secondWeight U hU f x
   · rfl
@@ -1194,8 +1194,8 @@ theorem adaptiveFanBaseSimplexPath_secondWeight (hU : IsOpen U)
 
 theorem adaptiveFanBasePath_mem_baseEdge (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) (r : Set.Icc (0 : ℝ) 1) :
-    (K.adaptiveFanBasePath U hU f r).1 ∈
-      K.levelFaceEdgeCarrier f.1.2.1 f.2.1 := by
+    (K.adaptiveFanBasePath U hU f r).val ∈
+      K.levelFaceEdgeCarrier f.1.2.val f.2.1 := by
   refine ⟨K.adaptiveFanSourcePoint U hU f
       (K.adaptiveFanBaseSimplexPath U hU f r), ?_, rfl⟩
   apply K.adaptiveFanSourcePoint_mem_baseEdge_of_center_eq_zero U hU
@@ -1213,37 +1213,37 @@ omit [AdaptiveSafety.IsAdmissible K U] in
 /-- The adaptive face chart takes a transported cyclic edge to the matching standard edge. -/
 theorem adaptiveFacePlaneHomeomorph_mem_edge
     (t : K.AdaptiveFace U) (i : ZMod 3) {p : K.realization}
-    (hpEdge : p ∈ K.levelFaceEdgeCarrier t.2.1 i) :
+    (hpEdge : p ∈ K.levelFaceEdgeCarrier t.2.val i) :
     (K.adaptiveFacePlaneHomeomorph U t
-      ⟨p, K.levelFaceEdgeCarrier_subset t.2.1 i hpEdge⟩).1 ∈
+      ⟨p, K.levelFaceEdgeCarrier_subset t.2.val i hpEdge⟩).val ∈
       standardTriangleCircle.edgeSegment i := by
-  rw [← (K.safeSubdivision t.1).refined.facePlaneHomeomorph_image_edge t.2.1 i]
-  let x : (K.safeSubdivision t.1).refined.ClosedFace t.2.1 :=
+  rw [← (K.safeSubdivision t.1).refined.facePlaneHomeomorph_image_edge t.2.val i]
+  let x : (K.safeSubdivision t.1).refined.ClosedFace t.2.val :=
     ⟨(K.safeSubdivision t.1).homeo.symm p,
-      K.levelFaceHomeoSymm_mem_carrier t.2.1
-        (K.levelFaceEdgeCarrier_subset t.2.1 i hpEdge)⟩
-  refine ⟨x, K.homeo_symm_mem_levelFaceEdgeCarrier t.2.1 i hpEdge, ?_⟩
+      K.levelFaceHomeoSymm_mem_carrier t.2.val
+        (K.levelFaceEdgeCarrier_subset t.2.val i hpEdge)⟩
+  refine ⟨x, K.homeo_symm_mem_levelFaceEdgeCarrier t.2.val i hpEdge, ?_⟩
   rfl
 
 omit [AdaptiveSafety.IsAdmissible K U] in
 theorem adaptiveFacePlaneHomeomorph_mem_edge_iff
     (t : K.AdaptiveFace U) (i : ZMod 3) {p : K.realization}
     (hp : p ∈ K.adaptiveFaceCarrier U t) :
-    (K.adaptiveFacePlaneHomeomorph U t ⟨p, hp⟩).1 ∈
+    (K.adaptiveFacePlaneHomeomorph U t ⟨p, hp⟩).val ∈
         standardTriangleCircle.edgeSegment i ↔
-      p ∈ K.levelFaceEdgeCarrier t.2.1 i := by
+      p ∈ K.levelFaceEdgeCarrier t.2.val i := by
   constructor
   · intro hchart
-    rw [← (K.safeSubdivision t.1).refined.facePlaneHomeomorph_image_edge t.2.1 i]
+    rw [← (K.safeSubdivision t.1).refined.facePlaneHomeomorph_image_edge t.2.val i]
       at hchart
     obtain ⟨x, hxEdge, hxchart⟩ := hchart
-    let y : (K.safeSubdivision t.1).refined.ClosedFace t.2.1 :=
+    let y : (K.safeSubdivision t.1).refined.ClosedFace t.2.val :=
       K.adaptiveFaceSourceHomeomorph U t ⟨p, hp⟩
     have hyx : y = x := by
-      apply (K.safeSubdivision t.1).refined.facePlaneHomeomorph t.2.1 |>.injective
+      apply (K.safeSubdivision t.1).refined.facePlaneHomeomorph t.2.val |>.injective
       apply Subtype.ext
       exact hxchart.symm
-    refine ⟨x.1, hxEdge, ?_⟩
+    refine ⟨x.val, hxEdge, ?_⟩
     rw [← hyx]
     exact (K.safeSubdivision t.1).homeo.apply_symm_apply p
   · intro hpEdge
@@ -1253,27 +1253,27 @@ omit [AdaptiveSafety.IsAdmissible K U] in
 /-- The adaptive tile barycenter is an interior point in the standard plane chart. -/
 theorem adaptiveFacePlaneCenter_mem_interior (t : K.AdaptiveFace U) :
     (K.adaptiveFacePlaneHomeomorph U t
-      ⟨K.adaptiveFaceCenter U t, K.adaptiveFaceCenter_mem_carrier U t⟩).1 ∈
+      ⟨K.adaptiveFaceCenter U t, K.adaptiveFaceCenter_mem_carrier U t⟩).val ∈
         interior standardTrianglePlaneComplex.support := by
   let c := K.adaptiveFacePlaneHomeomorph U t
     ⟨K.adaptiveFaceCenter U t, K.adaptiveFaceCenter_mem_carrier U t⟩
   have hclosed : IsClosed standardTrianglePlaneComplex.support :=
     standardTrianglePlaneComplex_isTriangle.isCompact.isClosed
   by_contra hc
-  have hcFrontier : c.1 ∈ frontier standardTrianglePlaneComplex.support := by
+  have hcFrontier : c.val ∈ frontier standardTrianglePlaneComplex.support := by
     rw [hclosed.frontier_eq]
-    exact ⟨c.2, hc⟩
-  have hcCircle : c.1 ∈ standardTriangleCircle.carrier := by
+    exact ⟨c.property, hc⟩
+  have hcCircle : c.val ∈ standardTriangleCircle.carrier := by
     rw [standardTriangleCircle_carrier, ← standardTrianglePlaneComplex_support]
     exact hcFrontier
   obtain ⟨i, hci⟩ := Set.mem_iUnion.mp hcCircle
   change ZMod 3 at i
   have hcEdge : K.adaptiveFaceCenter U t ∈
-      K.levelFaceEdgeCarrier t.2.1 i :=
+      K.levelFaceEdgeCarrier t.2.val i :=
     (K.adaptiveFacePlaneHomeomorph_mem_edge_iff U t i
       (K.adaptiveFaceCenter_mem_carrier U t)).mp hci
   have hzero := K.homeo_symm_apply_eq_zero_of_mem_levelFaceEdgeCarrier
-    t.2.1 i hcEdge (K.faceVertex_add_two_not_mem_faceEdge t.2.1 i)
+    t.2.val i hcEdge (K.faceVertex_add_two_not_mem_faceEdge t.2.val i)
   have honeThird := K.adaptiveFaceCenter_source_apply U t (i + 2)
   rw [honeThird] at hzero
   norm_num at hzero
@@ -1283,11 +1283,11 @@ omit [AdaptiveSafety.IsAdmissible K U] in
 barycentric coordinates. -/
 theorem adaptiveFaceSourceHomeomorph_val_eq_planeInverseAffine
     (t : K.AdaptiveFace U) (p : K.AdaptiveClosedFace U t) :
-    (K.adaptiveFaceSourceHomeomorph U t p).1.1 =
-      (K.safeSubdivision t.1).refined.facePlaneInverseAffine t.2.1
-        (K.adaptiveFacePlaneHomeomorph U t p).1 := by
+    (K.adaptiveFaceSourceHomeomorph U t p).val.val =
+      (K.safeSubdivision t.1).refined.facePlaneInverseAffine t.2.val
+        (K.adaptiveFacePlaneHomeomorph U t p).val := by
   have h := (K.safeSubdivision t.1).refined.facePlaneHomeomorph_symm_val
-    t.2.1 (K.adaptiveFacePlaneHomeomorph U t p)
+    t.2.val (K.adaptiveFacePlaneHomeomorph U t p)
   simpa only [adaptiveFacePlaneHomeomorph, Homeomorph.trans_apply,
     Homeomorph.symm_apply_apply] using h
 
@@ -1297,34 +1297,34 @@ the refined barycentric face. -/
 theorem adaptiveFaceSource_val_eq_lineMap_of_plane_eq
     (t : K.AdaptiveFace U) (p q : K.AdaptiveClosedFace U t)
     (r : ℝ)
-    (hplane : (K.adaptiveFacePlaneHomeomorph U t p).1 =
+    (hplane : (K.adaptiveFacePlaneHomeomorph U t p).val =
       AffineMap.lineMap
         (K.adaptiveFacePlaneHomeomorph U t
-          ⟨K.adaptiveFaceCenter U t, K.adaptiveFaceCenter_mem_carrier U t⟩).1
-        (K.adaptiveFacePlaneHomeomorph U t q).1 r) :
-    ((K.safeSubdivision t.1).homeo.symm p.1).1 =
+          ⟨K.adaptiveFaceCenter U t, K.adaptiveFaceCenter_mem_carrier U t⟩).val
+        (K.adaptiveFacePlaneHomeomorph U t q).val r) :
+    ((K.safeSubdivision t.1).homeo.symm p.val).val =
       AffineMap.lineMap
-        ((K.safeSubdivision t.1).homeo.symm (K.adaptiveFaceCenter U t)).1
-        ((K.safeSubdivision t.1).homeo.symm q.1).1 r := by
+        ((K.safeSubdivision t.1).homeo.symm (K.adaptiveFaceCenter U t)).val
+        ((K.safeSubdivision t.1).homeo.symm q.val).val r := by
   let c : K.AdaptiveClosedFace U t :=
     ⟨K.adaptiveFaceCenter U t, K.adaptiveFaceCenter_mem_carrier U t⟩
   calc
-    ((K.safeSubdivision t.1).homeo.symm p.1).1 =
-        (K.safeSubdivision t.1).refined.facePlaneInverseAffine t.2.1
-          (K.adaptiveFacePlaneHomeomorph U t p).1 :=
+    ((K.safeSubdivision t.1).homeo.symm p.val).val =
+        (K.safeSubdivision t.1).refined.facePlaneInverseAffine t.2.val
+          (K.adaptiveFacePlaneHomeomorph U t p).val :=
       K.adaptiveFaceSourceHomeomorph_val_eq_planeInverseAffine U t p
-    _ = (K.safeSubdivision t.1).refined.facePlaneInverseAffine t.2.1
-          (AffineMap.lineMap (K.adaptiveFacePlaneHomeomorph U t c).1
-            (K.adaptiveFacePlaneHomeomorph U t q).1 r) := by rw [hplane]
+    _ = (K.safeSubdivision t.1).refined.facePlaneInverseAffine t.2.val
+          (AffineMap.lineMap (K.adaptiveFacePlaneHomeomorph U t c).val
+            (K.adaptiveFacePlaneHomeomorph U t q).val r) := by rw [hplane]
     _ = AffineMap.lineMap
-          ((K.safeSubdivision t.1).refined.facePlaneInverseAffine t.2.1
-            (K.adaptiveFacePlaneHomeomorph U t c).1)
-          ((K.safeSubdivision t.1).refined.facePlaneInverseAffine t.2.1
-            (K.adaptiveFacePlaneHomeomorph U t q).1) r := by
+          ((K.safeSubdivision t.1).refined.facePlaneInverseAffine t.2.val
+            (K.adaptiveFacePlaneHomeomorph U t c).val)
+          ((K.safeSubdivision t.1).refined.facePlaneInverseAffine t.2.val
+            (K.adaptiveFacePlaneHomeomorph U t q).val) r := by
       rw [AffineMap.apply_lineMap]
     _ = AffineMap.lineMap
-          ((K.safeSubdivision t.1).homeo.symm (K.adaptiveFaceCenter U t)).1
-          ((K.safeSubdivision t.1).homeo.symm q.1).1 r := by
+          ((K.safeSubdivision t.1).homeo.symm (K.adaptiveFaceCenter U t)).val
+          ((K.safeSubdivision t.1).homeo.symm q.val).val r := by
       rw [← K.adaptiveFaceSourceHomeomorph_val_eq_planeInverseAffine U t c,
         ← K.adaptiveFaceSourceHomeomorph_val_eq_planeInverseAffine U t q]
       rfl
@@ -1336,9 +1336,9 @@ theorem adaptiveFacePlaneHomeomorph_mem_standardCircle_of_not_relInterior
     (t : K.AdaptiveFace U) {p : K.realization}
     (hp : p ∈ K.adaptiveFaceCarrier U t)
     (hpNot : p ∉ K.adaptiveFaceRelInterior U t) :
-    (K.adaptiveFacePlaneHomeomorph U t ⟨p, hp⟩).1 ∈
+    (K.adaptiveFacePlaneHomeomorph U t ⟨p, hp⟩).val ∈
       standardTriangleCircle.carrier := by
-  obtain ⟨i, hpEdge⟩ := K.exists_levelFaceEdge_of_mem_not_relInterior t.2.1 hp hpNot
+  obtain ⟨i, hpEdge⟩ := K.exists_levelFaceEdge_of_mem_not_relInterior t.2.val hp hpNot
   apply Set.mem_iUnion.mpr
   refine ⟨i, ?_⟩
   simpa only using K.adaptiveFacePlaneHomeomorph_mem_edge U t i hpEdge
@@ -1348,39 +1348,39 @@ tile's collected boundary marks. -/
 theorem mem_boundaryVertices_of_adaptiveFacePlaneHomeomorph_eq_vertex
     (hU : IsOpen U) (t : K.AdaptiveFace U) {p : K.realization}
     (hp : p ∈ K.adaptiveFaceCarrier U t) (j : ZMod 3)
-    (hpj : (K.adaptiveFacePlaneHomeomorph U t ⟨p, hp⟩).1 =
+    (hpj : (K.adaptiveFacePlaneHomeomorph U t ⟨p, hp⟩).val =
       standardTriangleCircle.vertex j) :
     p ∈ K.boundaryVertices U hU t := by
   let R := K.safeSubdivision t.1
   let q : Fin 3 := (ZMod.finEquiv 3).symm j
-  let x : R.refined.ClosedFace t.2.1 :=
-    ⟨R.homeo.symm p, K.levelFaceHomeoSymm_mem_carrier t.2.1 hp⟩
-  have hchart : (R.refined.facePlaneHomeomorph t.2.1 x).1 =
+  let x : R.refined.ClosedFace t.2.val :=
+    ⟨R.homeo.symm p, K.levelFaceHomeoSymm_mem_carrier t.2.val hp⟩
+  have hchart : (R.refined.facePlaneHomeomorph t.2.val x).val =
       standardTriangleVertex q := by
     simpa [R, x, q, adaptiveFacePlaneHomeomorph, adaptiveFaceSourceHomeomorph,
       standardTriangleCircle] using hpj
-  have hxval : x.1.1 =
-      Pi.single (R.refined.faceVertexEmbedding t.2.1 q) 1 := by
+  have hxval : x.val.val =
+      Pi.single (R.refined.faceVertexEmbedding t.2.val q) 1 := by
     calc
-      x.1.1 = ((R.refined.facePlaneHomeomorph t.2.1).symm
-          (R.refined.facePlaneHomeomorph t.2.1 x)).1.1 := by
-        rw [(R.refined.facePlaneHomeomorph t.2.1).symm_apply_apply]
-      _ = R.refined.facePlaneInverseAffine t.2.1
-          (R.refined.facePlaneHomeomorph t.2.1 x).1 :=
-        R.refined.facePlaneHomeomorph_symm_val t.2.1 _
-      _ = Pi.single (R.refined.faceVertexEmbedding t.2.1 q) 1 := by
+      x.val.val = ((R.refined.facePlaneHomeomorph t.2.val).symm
+          (R.refined.facePlaneHomeomorph t.2.val x)).val.val := by
+        rw [(R.refined.facePlaneHomeomorph t.2.val).symm_apply_apply]
+      _ = R.refined.facePlaneInverseAffine t.2.val
+          (R.refined.facePlaneHomeomorph t.2.val x).val :=
+        R.refined.facePlaneHomeomorph_symm_val t.2.val _
+      _ = Pi.single (R.refined.faceVertexEmbedding t.2.val q) 1 := by
         rw [hchart, R.refined.facePlaneInverseAffine_standardVertex]
-  let v₀ : R.refined.Vertex := R.refined.faceVertexEmbedding t.2.1 q
-  have hv₀ : v₀ ∈ t.2.1.1 := (R.refined.faceVertexEquiv t.2.1 q).2
+  let v₀ : R.refined.Vertex := R.refined.faceVertexEmbedding t.2.val q
+  have hv₀ : v₀ ∈ t.2.val.val := (R.refined.faceVertexEquiv t.2.val q).property
   let v : K.AdaptiveVertexOccurrence U t := ⟨v₀, hv₀⟩
-  have hxpoint : x.1 = R.refined.facePoint t.2.1 ⟨v₀, hv₀⟩ := by
+  have hxpoint : x.val = R.refined.facePoint t.2.val ⟨v₀, hv₀⟩ := by
     apply Subtype.ext
     rw [R.refined.facePoint_val]
     exact hxval
   have hpv : p = K.adaptiveVertexPoint U t v := by
     calc
       p = R.homeo (R.homeo.symm p) := (R.homeo.apply_symm_apply p).symm
-      _ = R.homeo (R.refined.facePoint t.2.1 ⟨v₀, hv₀⟩) :=
+      _ = R.homeo (R.refined.facePoint t.2.val ⟨v₀, hv₀⟩) :=
         congrArg R.homeo hxpoint
       _ = K.adaptiveVertexPoint U t v := rfl
   rw [hpv]
@@ -1392,7 +1392,7 @@ theorem continuous_levelFaceEdgeParameter {n : ℕ}
   unfold levelFaceEdgeParameter
   exact ((continuous_apply
       ((K.safeSubdivision n).refined.faceVertex t (i + 1))).comp
-        continuous_subtype_val).comp
+        continuous_subtypeVal).comp
     (K.safeSubdivision n).homeo.symm.continuous
 
 /-- Along a fan base, the ambient edge parameter is the convex combination of the two endpoint
@@ -1401,14 +1401,14 @@ theorem levelFaceEdgeParameter_adaptiveFanFaceMap_of_center_eq_zero
     (hU : IsOpen U) (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
     (hxCenter : x (K.adaptiveFanCenterVertex U hU f) = 0) :
-    K.levelFaceEdgeParameter f.1.2.1 f.2.1
-        (K.adaptiveFanFaceMap U hU f x).1 =
+    K.levelFaceEdgeParameter f.1.2.val f.2.1
+        (K.adaptiveFanFaceMap U hU f x).val =
       x (K.adaptiveFanFirstVertex U hU f) *
-          K.levelFaceEdgeParameter f.1.2.1 f.2.1
-            (K.adaptiveFanFirstVertex U hU f).1 +
+          K.levelFaceEdgeParameter f.1.2.val f.2.1
+            (K.adaptiveFanFirstVertex U hU f).val +
         x (K.adaptiveFanSecondVertex U hU f) *
-          K.levelFaceEdgeParameter f.1.2.1 f.2.1
-            (K.adaptiveFanSecondVertex U hU f).1 := by
+          K.levelFaceEdgeParameter f.1.2.val f.2.1
+            (K.adaptiveFanSecondVertex U hU f).val := by
   classical
   let c := K.adaptiveFanCenterVertex U hU f
   let p := K.adaptiveFanFirstVertex U hU f
@@ -1419,13 +1419,13 @@ theorem levelFaceEdgeParameter_adaptiveFanFaceMap_of_center_eq_zero
   have hpNot : p ∉ ({q} : Finset _) := by
     simp [p, q, K.adaptiveFanFirstVertex_ne_second U hU f]
   have hsymm : (K.safeSubdivision f.1.1).homeo.symm
-      (K.adaptiveFanFaceMap U hU f x).1 =
+      (K.adaptiveFanFaceMap U hU f x).val =
         K.adaptiveFanSourcePoint U hU f x := by
     exact (K.safeSubdivision f.1.1).homeo.symm_apply_apply _
   unfold levelFaceEdgeParameter
   rw [hsymm, K.adaptiveFanSourcePoint_val]
-  change (∑ r, x r * (K.adaptiveFanVertexSource U hU f r).1
-      ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 (f.2.1 + 1))) = _
+  change (∑ r, x r * (K.adaptiveFanVertexSource U hU f r).val
+      ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.val (f.2.1 + 1))) = _
   rw [K.adaptiveFanVertex_univ U hU f,
     Finset.sum_insert hcNot, Finset.sum_insert hpNot, Finset.sum_singleton]
   change x c * _ + (x p * _ + x q * _) = _
@@ -1437,30 +1437,30 @@ theorem levelFaceEdgeParameter_adaptiveFanFaceMap_mem_Icc_of_center_eq_zero
     (hU : IsOpen U) (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
     (hxCenter : x (K.adaptiveFanCenterVertex U hU f) = 0) :
-    K.levelFaceEdgeParameter f.1.2.1 f.2.1
-        (K.adaptiveFanFaceMap U hU f x).1 ∈ Set.Icc
-      (K.levelFaceEdgeParameter f.1.2.1 f.2.1
-        (K.adaptiveFanFirstVertex U hU f).1)
-      (K.levelFaceEdgeParameter f.1.2.1 f.2.1
-        (K.adaptiveFanSecondVertex U hU f).1) := by
+    K.levelFaceEdgeParameter f.1.2.val f.2.1
+        (K.adaptiveFanFaceMap U hU f x).val ∈ Set.Icc
+      (K.levelFaceEdgeParameter f.1.2.val f.2.1
+        (K.adaptiveFanFirstVertex U hU f).val)
+      (K.levelFaceEdgeParameter f.1.2.val f.2.1
+        (K.adaptiveFanSecondVertex U hU f).val) := by
   have hformula :=
     K.levelFaceEdgeParameter_adaptiveFanFaceMap_of_center_eq_zero U hU f x hxCenter
   have hsum := K.adaptiveFanBaseWeights_sum_of_center_eq_zero U hU f x hxCenter
   have hfirst := K.adaptiveEdgeInterval_parameter_lt U hU f.1 f.2.1 f.2.2
-  have hxFirst := x.2.1 (K.adaptiveFanFirstVertex U hU f)
-  have hxSecond := x.2.1 (K.adaptiveFanSecondVertex U hU f)
-  change K.levelFaceEdgeParameter f.1.2.1 f.2.1
-      (K.adaptiveFanFirstVertex U hU f).1 <
-    K.levelFaceEdgeParameter f.1.2.1 f.2.1
-      (K.adaptiveFanSecondVertex U hU f).1 at hfirst
+  have hxFirst := x.property.1 (K.adaptiveFanFirstVertex U hU f)
+  have hxSecond := x.property.1 (K.adaptiveFanSecondVertex U hU f)
+  change K.levelFaceEdgeParameter f.1.2.val f.2.1
+      (K.adaptiveFanFirstVertex U hU f).val <
+    K.levelFaceEdgeParameter f.1.2.val f.2.1
+      (K.adaptiveFanSecondVertex U hU f).val at hfirst
   change 0 ≤ x (K.adaptiveFanFirstVertex U hU f) at hxFirst
   change 0 ≤ x (K.adaptiveFanSecondVertex U hU f) at hxSecond
-  let z := K.levelFaceEdgeParameter f.1.2.1 f.2.1
-    (K.adaptiveFanFaceMap U hU f x).1
-  let a := K.levelFaceEdgeParameter f.1.2.1 f.2.1
-    (K.adaptiveFanFirstVertex U hU f).1
-  let b := K.levelFaceEdgeParameter f.1.2.1 f.2.1
-    (K.adaptiveFanSecondVertex U hU f).1
+  let z := K.levelFaceEdgeParameter f.1.2.val f.2.1
+    (K.adaptiveFanFaceMap U hU f x).val
+  let a := K.levelFaceEdgeParameter f.1.2.val f.2.1
+    (K.adaptiveFanFirstVertex U hU f).val
+  let b := K.levelFaceEdgeParameter f.1.2.val f.2.1
+    (K.adaptiveFanSecondVertex U hU f).val
   let α := x (K.adaptiveFanFirstVertex U hU f)
   let β := x (K.adaptiveFanSecondVertex U hU f)
   have hzLeft : z = a + β * (b - a) := by
@@ -1485,17 +1485,17 @@ theorem levelFaceEdgeParameter_adaptiveFanFaceMap_mem_Icc_of_center_eq_zero
 paths. -/
 theorem exists_adaptiveFanBasePath_eq_of_mem_levelFaceEdgeCarrier
     (hU : IsOpen U) (t : K.AdaptiveFace U) (i : ZMod 3)
-    {p : K.realization} (hp : p ∈ K.levelFaceEdgeCarrier t.2.1 i) :
+    {p : K.realization} (hp : p ∈ K.levelFaceEdgeCarrier t.2.val i) :
     ∃ j : K.AdaptiveEdgeInterval U hU t i, ∃ r : Set.Icc (0 : ℝ) 1,
       K.adaptiveFanBasePath U hU ⟨t, i, j⟩ r =
         ⟨p, K.adaptiveFaceCarrier_subset U t
-          (K.levelFaceEdgeCarrier_subset t.2.1 i hp)⟩ := by
-  let z := K.levelFaceEdgeParameter t.2.1 i p
+          (K.levelFaceEdgeCarrier_subset t.2.val i hp)⟩ := by
+  let z := K.levelFaceEdgeParameter t.2.val i p
   obtain ⟨j, hj⟩ := K.exists_adaptiveEdgeInterval_parameter_mem_Icc U hU t i
-    (K.levelFaceEdgeParameter_mem_Icc t.2.1 i hp)
-  let a := K.levelFaceEdgeParameter t.2.1 i
+    (K.levelFaceEdgeParameter_mem_Icc t.2.val i hp)
+  let a := K.levelFaceEdgeParameter t.2.val i
     (K.adaptiveEdgeIntervalFirst U hU t i j)
-  let b := K.levelFaceEdgeParameter t.2.1 i
+  let b := K.levelFaceEdgeParameter t.2.val i
     (K.adaptiveEdgeIntervalSecond U hU t i j)
   have hab : 0 < b - a := sub_pos.mpr
     (K.adaptiveEdgeInterval_parameter_lt U hU t i j)
@@ -1505,7 +1505,7 @@ theorem exists_adaptiveFanBasePath_eq_of_mem_levelFaceEdgeCarrier
       (div_le_one hab).mpr (by linarith [hj.2])⟩
   refine ⟨j, r, ?_⟩
   apply Subtype.ext
-  apply K.levelFaceEdgeParameter_injOn t.2.1 i
+  apply K.levelFaceEdgeParameter_injOn t.2.val i
   · exact K.adaptiveFanBasePath_mem_baseEdge U hU ⟨t, i, j⟩ r
   · exact hp
   have hformula :=
@@ -1514,11 +1514,11 @@ theorem exists_adaptiveFanBasePath_eq_of_mem_levelFaceEdgeCarrier
       (K.adaptiveFanBaseSimplexPath_apply_center U hU ⟨t, i, j⟩ r)
   rw [K.adaptiveFanBaseSimplexPath_apply_first U hU ⟨t, i, j⟩ r,
     K.adaptiveFanBaseSimplexPath_apply_second U hU ⟨t, i, j⟩ r] at hformula
-  change K.levelFaceEdgeParameter t.2.1 i
-      (K.adaptiveFanBasePath U hU ⟨t, i, j⟩ r).1 = z
-  rw [show K.levelFaceEdgeParameter t.2.1 i
-      (K.adaptiveFanBasePath U hU ⟨t, i, j⟩ r).1 =
-        (1 - r.1) * a + r.1 * b by
+  change K.levelFaceEdgeParameter t.2.val i
+      (K.adaptiveFanBasePath U hU ⟨t, i, j⟩ r).val = z
+  rw [show K.levelFaceEdgeParameter t.2.val i
+      (K.adaptiveFanBasePath U hU ⟨t, i, j⟩ r).val =
+        (1 - r.val) * a + r.val * b by
       simpa only [adaptiveFanBasePath, Function.comp_apply,
         adaptiveFanFirstVertex, adaptiveFanSecondVertex, a, b] using hformula]
   dsimp only [r]
@@ -1542,7 +1542,7 @@ theorem exists_adaptiveFanFaceMap_eq_of_mem_adaptiveFaceCarrier
   obtain ⟨y, hyFrontier, hpSegment⟩ := exists_frontier_endpoint
     standardTrianglePlaneComplex_isTriangle.convex
     standardTrianglePlaneComplex_isTriangle.isCompact
-    (K.adaptiveFacePlaneCenter_mem_interior U t) pPlane.2
+    (K.adaptiveFacePlaneCenter_mem_interior U t) pPlane.property
     standardTrianglePlaneComplex_isTriangle.frontier_nonempty
   have hclosed : IsClosed standardTrianglePlaneComplex.support :=
     standardTrianglePlaneComplex_isTriangle.isCompact.isClosed
@@ -1558,8 +1558,8 @@ theorem exists_adaptiveFanFaceMap_eq_of_mem_adaptiveFaceCarrier
     exact hyFrontier
   obtain ⟨i, hyEdge⟩ := Set.mem_iUnion.mp hyCircle
   change ZMod 3 at i
-  have hqEdge : qClosed.1 ∈ K.levelFaceEdgeCarrier t.2.1 i := by
-    apply (K.adaptiveFacePlaneHomeomorph_mem_edge_iff U t i qClosed.2).mp
+  have hqEdge : qClosed.val ∈ K.levelFaceEdgeCarrier t.2.val i := by
+    apply (K.adaptiveFacePlaneHomeomorph_mem_edge_iff U t i qClosed.property).mp
     rw [hqPlane]
     exact hyEdge
   obtain ⟨j, s, hbase⟩ :=
@@ -1574,21 +1574,21 @@ theorem exists_adaptiveFanFaceMap_eq_of_mem_adaptiveFaceCarrier
   let base := K.adaptiveFanBaseSimplexPath U hU f s
   let x := K.adaptiveFanSimplexLineMap U hU f center base rIcc
   refine ⟨i, j, x, ?_⟩
-  have hplane : (K.adaptiveFacePlaneHomeomorph U t pClosed).1 =
+  have hplane : (K.adaptiveFacePlaneHomeomorph U t pClosed).val =
       AffineMap.lineMap
-        (K.adaptiveFacePlaneHomeomorph U t cClosed).1
-        (K.adaptiveFacePlaneHomeomorph U t qClosed).1 r := by
+        (K.adaptiveFacePlaneHomeomorph U t cClosed).val
+        (K.adaptiveFacePlaneHomeomorph U t qClosed).val r := by
     calc
-      (K.adaptiveFacePlaneHomeomorph U t pClosed).1 = pPlane.1 := rfl
-      _ = AffineMap.lineMap cPlane.1 y r := hrPlane.symm
+      (K.adaptiveFacePlaneHomeomorph U t pClosed).val = pPlane.val := rfl
+      _ = AffineMap.lineMap cPlane.val y r := hrPlane.symm
       _ = AffineMap.lineMap
-          (K.adaptiveFacePlaneHomeomorph U t cClosed).1
-          (K.adaptiveFacePlaneHomeomorph U t qClosed).1 r := by
+          (K.adaptiveFacePlaneHomeomorph U t cClosed).val
+          (K.adaptiveFacePlaneHomeomorph U t qClosed).val r := by
         rw [hqPlane]
   have hpSource := K.adaptiveFaceSource_val_eq_lineMap_of_plane_eq U t
     pClosed qClosed r hplane
   have hbaseSource : K.adaptiveFanSourcePoint U hU f base =
-      (K.safeSubdivision t.1).homeo.symm qClosed.1 := by
+      (K.safeSubdivision t.1).homeo.symm qClosed.val := by
     apply (K.safeSubdivision t.1).homeo.injective
     have hbaseVal := congrArg Subtype.val hbase
     rw [(K.safeSubdivision t.1).homeo.apply_symm_apply]
@@ -1600,18 +1600,18 @@ theorem exists_adaptiveFanFaceMap_eq_of_mem_adaptiveFaceCarrier
   apply congrArg (K.safeSubdivision t.1).homeo
   apply Subtype.ext
   calc
-    (K.adaptiveFanSourcePoint U hU f x).1 =
+    (K.adaptiveFanSourcePoint U hU f x).val =
         AffineMap.lineMap
-          (K.adaptiveFanSourcePoint U hU f center).1
-          (K.adaptiveFanSourcePoint U hU f base).1 r :=
+          (K.adaptiveFanSourcePoint U hU f center).val
+          (K.adaptiveFanSourcePoint U hU f base).val r :=
       K.adaptiveFanSourcePoint_simplexLineMap U hU f center base rIcc
     _ = AffineMap.lineMap
-          ((K.safeSubdivision t.1).homeo.symm (K.adaptiveFaceCenter U t)).1
-          ((K.safeSubdivision t.1).homeo.symm qClosed.1).1 r := by
+          ((K.safeSubdivision t.1).homeo.symm (K.adaptiveFaceCenter U t)).val
+          ((K.safeSubdivision t.1).homeo.symm qClosed.val).val r := by
       rw [K.adaptiveFanSourcePoint_vertex U hU f
         (K.adaptiveFanCenterVertex U hU f), hbaseSource]
       rfl
-    _ = ((K.safeSubdivision t.1).homeo.symm p).1 := hpSource.symm
+    _ = ((K.safeSubdivision t.1).homeo.symm p).val := hpSource.symm
 
 theorem levelFaceEdgeParameter_adaptiveFanFaceMap_mem_Ioo_of_center_eq_zero
     (hU : IsOpen U) (f : K.AdaptiveFanFace U hU)
@@ -1619,26 +1619,26 @@ theorem levelFaceEdgeParameter_adaptiveFanFaceMap_mem_Ioo_of_center_eq_zero
     (hxCenter : x (K.adaptiveFanCenterVertex U hU f) = 0)
     (hxFirst : 0 < x (K.adaptiveFanFirstVertex U hU f))
     (hxSecond : 0 < x (K.adaptiveFanSecondVertex U hU f)) :
-    K.levelFaceEdgeParameter f.1.2.1 f.2.1
-        (K.adaptiveFanFaceMap U hU f x).1 ∈ Set.Ioo
-      (K.levelFaceEdgeParameter f.1.2.1 f.2.1
-        (K.adaptiveFanFirstVertex U hU f).1)
-      (K.levelFaceEdgeParameter f.1.2.1 f.2.1
-        (K.adaptiveFanSecondVertex U hU f).1) := by
+    K.levelFaceEdgeParameter f.1.2.val f.2.1
+        (K.adaptiveFanFaceMap U hU f x).val ∈ Set.Ioo
+      (K.levelFaceEdgeParameter f.1.2.val f.2.1
+        (K.adaptiveFanFirstVertex U hU f).val)
+      (K.levelFaceEdgeParameter f.1.2.val f.2.1
+        (K.adaptiveFanSecondVertex U hU f).val) := by
   have hformula :=
     K.levelFaceEdgeParameter_adaptiveFanFaceMap_of_center_eq_zero U hU f x hxCenter
   have hsum := K.adaptiveFanBaseWeights_sum_of_center_eq_zero U hU f x hxCenter
   have hfirst := K.adaptiveEdgeInterval_parameter_lt U hU f.1 f.2.1 f.2.2
-  change K.levelFaceEdgeParameter f.1.2.1 f.2.1
-      (K.adaptiveFanFirstVertex U hU f).1 <
-    K.levelFaceEdgeParameter f.1.2.1 f.2.1
-      (K.adaptiveFanSecondVertex U hU f).1 at hfirst
-  let z := K.levelFaceEdgeParameter f.1.2.1 f.2.1
-    (K.adaptiveFanFaceMap U hU f x).1
-  let a := K.levelFaceEdgeParameter f.1.2.1 f.2.1
-    (K.adaptiveFanFirstVertex U hU f).1
-  let b := K.levelFaceEdgeParameter f.1.2.1 f.2.1
-    (K.adaptiveFanSecondVertex U hU f).1
+  change K.levelFaceEdgeParameter f.1.2.val f.2.1
+      (K.adaptiveFanFirstVertex U hU f).val <
+    K.levelFaceEdgeParameter f.1.2.val f.2.1
+      (K.adaptiveFanSecondVertex U hU f).val at hfirst
+  let z := K.levelFaceEdgeParameter f.1.2.val f.2.1
+    (K.adaptiveFanFaceMap U hU f x).val
+  let a := K.levelFaceEdgeParameter f.1.2.val f.2.1
+    (K.adaptiveFanFirstVertex U hU f).val
+  let b := K.levelFaceEdgeParameter f.1.2.val f.2.1
+    (K.adaptiveFanSecondVertex U hU f).val
   let α := x (K.adaptiveFanFirstVertex U hU f)
   let β := x (K.adaptiveFanSecondVertex U hU f)
   have hzLeft : z = a + β * (b - a) := by
@@ -1667,13 +1667,13 @@ theorem adaptiveFanFaceMap_not_mem_boundaryVertices_of_base_weights_pos
     (hxCenter : x (K.adaptiveFanCenterVertex U hU f) = 0)
     (hxFirst : 0 < x (K.adaptiveFanFirstVertex U hU f))
     (hxSecond : 0 < x (K.adaptiveFanSecondVertex U hU f)) :
-    (K.adaptiveFanFaceMap U hU f x).1 ∉ K.boundaryVertices U hU f.1 := by
+    (K.adaptiveFanFaceMap U hU f x).val ∉ K.boundaryVertices U hU f.1 := by
   intro hp
-  have hpEdge : (K.adaptiveFanFaceMap U hU f x).1 ∈
-      K.levelFaceEdgeCarrier f.1.2.1 f.2.1 := by
+  have hpEdge : (K.adaptiveFanFaceMap U hU f x).val ∈
+      K.levelFaceEdgeCarrier f.1.2.val f.2.1 := by
     refine ⟨K.adaptiveFanSourcePoint U hU f x,
       K.adaptiveFanSourcePoint_mem_baseEdge_of_center_eq_zero U hU f x hxCenter, rfl⟩
-  have hpResolved : (K.adaptiveFanFaceMap U hU f x).1 ∈
+  have hpResolved : (K.adaptiveFanFaceMap U hU f x).val ∈
       K.boundaryEdgeVertices U hU f.1 f.2.1 :=
     (K.mem_boundaryEdgeVertices_iff U hU f.1 f.2.1 _).mpr ⟨hp, hpEdge⟩
   exact K.not_parameter_mem_Ioo_adaptiveEdgeInterval U hU f.1 f.2.1 f.2.2 hpResolved
@@ -1703,38 +1703,38 @@ theorem adaptiveFanSide_eq_of_faceMap_eq_of_same_tile_of_base_weights_pos
     apply R.homeo.injective
     exact congrArg Subtype.val hxy
   have hxEdge : K.adaptiveFanSourcePoint U hU ⟨t, i, a⟩ x ∈
-      R.refined.faceCarrier (R.refined.faceEdge t.2.1 i).1 :=
+      R.refined.faceCarrier (R.refined.faceEdge t.2.val i).val :=
     K.adaptiveFanSourcePoint_mem_baseEdge_of_center_eq_zero U hU
       ⟨t, i, a⟩ x hxCenter
   have hyEdge : K.adaptiveFanSourcePoint U hU ⟨t, i, a⟩ x ∈
-      R.refined.faceCarrier (R.refined.faceEdge t.2.1 j).1 := by
+      R.refined.faceCarrier (R.refined.faceEdge t.2.val j).val := by
     rw [hsource]
     exact K.adaptiveFanSourcePoint_mem_baseEdge_of_center_eq_zero U hU
       ⟨t, j, b⟩ y hyCenter
   have hxNotBoundary :=
     K.adaptiveFanFaceMap_not_mem_boundaryVertices_of_base_weights_pos
       U hU ⟨t, i, a⟩ x hxCenter hxFirst hxSecond
-  have hxNotVertex : ∀ v : {v // v ∈ t.2.1.1},
+  have hxNotVertex : ∀ v : {v // v ∈ t.2.val.val},
       K.adaptiveFanSourcePoint U hU ⟨t, i, a⟩ x ≠
-        R.refined.facePoint t.2.1 v := by
+        R.refined.facePoint t.2.val v := by
     intro v hv
     apply hxNotBoundary
-    have hmap : (K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x).1 =
+    have hmap : (K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x).val =
         K.adaptiveVertexPoint U t v := by
       change R.homeo (K.adaptiveFanSourcePoint U hU ⟨t, i, a⟩ x) =
-        R.homeo (R.refined.facePoint t.2.1 v)
+        R.homeo (R.refined.facePoint t.2.val v)
       exact congrArg R.homeo hv
     rw [hmap]
     exact K.adaptiveVertexPoint_mem_boundaryVertices U hU t v
-  have hedgeVal : (R.refined.faceEdge t.2.1 i).1 =
-      (R.refined.faceEdge t.2.1 j).1 := by
-    apply R.refined.eq_of_card_two_of_mem_faceCarriers_not_vertex t.2.1
-      (R.refined.faceEdge_subset_face t.2.1 i)
-      (R.refined.faceEdge_subset_face t.2.1 j)
-      (R.refined.card_of_mem_edges (R.refined.faceEdge t.2.1 i).2)
-      (R.refined.card_of_mem_edges (R.refined.faceEdge t.2.1 j).2)
+  have hedgeVal : (R.refined.faceEdge t.2.val i).val =
+      (R.refined.faceEdge t.2.val j).val := by
+    apply R.refined.eq_of_card_two_of_mem_faceCarriers_not_vertex t.2.val
+      (R.refined.faceEdge_subset_face t.2.val i)
+      (R.refined.faceEdge_subset_face t.2.val j)
+      (R.refined.card_of_mem_edges (R.refined.faceEdge t.2.val i).property)
+      (R.refined.card_of_mem_edges (R.refined.faceEdge t.2.val j).property)
       hxEdge hyEdge hxNotVertex
-  exact K.levelFace_faceEdge_injective t.2.1 (Subtype.ext hedgeVal)
+  exact K.levelFace_faceEdge_injective t.2.val (Subtype.ext hedgeVal)
 
 /-- Relative interiors of two consecutive-list intervals on the same tile edge are disjoint
 unless the interval indices are equal. -/
@@ -1758,43 +1758,43 @@ theorem adaptiveFanInterval_eq_of_faceMap_eq_of_same_edge_of_base_weights_pos
   have hyIoo :=
     K.levelFaceEdgeParameter_adaptiveFanFaceMap_mem_Ioo_of_center_eq_zero
       U hU ⟨t, i, b⟩ y hyCenter hyFirst hySecond
-  have hparam : K.levelFaceEdgeParameter t.2.1 i
-      (K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x).1 =
-    K.levelFaceEdgeParameter t.2.1 i
-      (K.adaptiveFanFaceMap U hU ⟨t, i, b⟩ y).1 := by
+  have hparam : K.levelFaceEdgeParameter t.2.val i
+      (K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x).val =
+    K.levelFaceEdgeParameter t.2.val i
+      (K.adaptiveFanFaceMap U hU ⟨t, i, b⟩ y).val := by
     rw [hxy]
   apply Fin.ext
   by_contra hab
   rcases lt_or_gt_of_ne hab with hab | hba
   · have hsep := K.adaptiveEdgeIntervalSecond_parameter_le_first_of_lt
       U hU t i a b hab
-    have hxUpper : K.levelFaceEdgeParameter t.2.1 i
-          (K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x).1 <
-        K.levelFaceEdgeParameter t.2.1 i
+    have hxUpper : K.levelFaceEdgeParameter t.2.val i
+          (K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x).val <
+        K.levelFaceEdgeParameter t.2.val i
           (K.adaptiveEdgeIntervalSecond U hU t i a) := hxIoo.2
-    have hyLower : K.levelFaceEdgeParameter t.2.1 i
+    have hyLower : K.levelFaceEdgeParameter t.2.val i
           (K.adaptiveEdgeIntervalFirst U hU t i b) <
-        K.levelFaceEdgeParameter t.2.1 i
-          (K.adaptiveFanFaceMap U hU ⟨t, i, b⟩ y).1 := hyIoo.1
+        K.levelFaceEdgeParameter t.2.val i
+          (K.adaptiveFanFaceMap U hU ⟨t, i, b⟩ y).val := hyIoo.1
     rw [← hparam] at hyLower
     exact (not_lt_of_ge hsep) (hyLower.trans hxUpper)
   · have hsep := K.adaptiveEdgeIntervalSecond_parameter_le_first_of_lt
       U hU t i b a hba
-    have hxLower : K.levelFaceEdgeParameter t.2.1 i
+    have hxLower : K.levelFaceEdgeParameter t.2.val i
           (K.adaptiveEdgeIntervalFirst U hU t i a) <
-        K.levelFaceEdgeParameter t.2.1 i
-          (K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x).1 := hxIoo.1
-    have hyUpper : K.levelFaceEdgeParameter t.2.1 i
-          (K.adaptiveFanFaceMap U hU ⟨t, i, b⟩ y).1 <
-        K.levelFaceEdgeParameter t.2.1 i
+        K.levelFaceEdgeParameter t.2.val i
+          (K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x).val := hxIoo.1
+    have hyUpper : K.levelFaceEdgeParameter t.2.val i
+          (K.adaptiveFanFaceMap U hU ⟨t, i, b⟩ y).val <
+        K.levelFaceEdgeParameter t.2.val i
           (K.adaptiveEdgeIntervalSecond U hU t i b) := hyIoo.2
     rw [hparam] at hxLower
     exact (not_lt_of_ge hsep) (hxLower.trans hyUpper)
 
 theorem adaptiveFanBasePath_not_mem_boundaryVertices_of_mem_Ioo
     (hU : IsOpen U) (f : K.AdaptiveFanFace U hU)
-    (r : Set.Icc (0 : ℝ) 1) (hr : r.1 ∈ Set.Ioo (0 : ℝ) 1) :
-    (K.adaptiveFanBasePath U hU f r).1 ∉ K.boundaryVertices U hU f.1 := by
+    (r : Set.Icc (0 : ℝ) 1) (hr : r.val ∈ Set.Ioo (0 : ℝ) 1) :
+    (K.adaptiveFanBasePath U hU f r).val ∉ K.boundaryVertices U hU f.1 := by
   apply K.adaptiveFanFaceMap_not_mem_boundaryVertices_of_base_weights_pos U hU
     (f := f) (x := K.adaptiveFanBaseSimplexPath U hU f r)
   · exact K.adaptiveFanBaseSimplexPath_apply_center U hU f r
@@ -1809,34 +1809,34 @@ theorem adaptiveFanFaceMap_mem_relInterior_of_center_pos (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
     (hxCenter : 0 < x (K.adaptiveFanCenterVertex U hU f)) :
-    (K.adaptiveFanFaceMap U hU f x).1 ∈
+    (K.adaptiveFanFaceMap U hU f x).val ∈
       K.adaptiveFaceRelInterior U f.1 := by
   classical
   refine ⟨K.adaptiveFanSourcePoint U hU f x, ⟨
     K.adaptiveFanSourcePoint_mem_carrier U hU f x, ?_⟩, rfl⟩
   intro v hv
   obtain ⟨i, rfl⟩ := (K.safeSubdivision f.1.1).refined.exists_faceVertex_eq_of_mem
-    f.1.2.1 hv
+    f.1.2.val hv
   let c := K.adaptiveFanCenterVertex U hU f
   have hterm : 0 < x c *
-      (K.adaptiveFanVertexSource U hU f c).1
-        ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 i) := by
+      (K.adaptiveFanVertexSource U hU f c).val
+        ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.val i) := by
     have hcCoord :
-        (K.adaptiveFanVertexSource U hU f c).1
-            ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 i) = 1 / 3 := by
+        (K.adaptiveFanVertexSource U hU f c).val
+            ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.val i) = 1 / 3 := by
       simpa only [c, adaptiveFanCenterVertex, adaptiveFanVertexSource] using
         K.adaptiveFaceCenter_source_apply U f.1 i
     rw [hcCoord]
     positivity
   have hnonneg : ∀ p : {p // p ∈ K.adaptiveFanFaceVertices U hU f},
-      0 ≤ x p * (K.adaptiveFanVertexSource U hU f p).1
-        ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 i) := by
+      0 ≤ x p * (K.adaptiveFanVertexSource U hU f p).val
+        ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.val i) := by
     intro p
-    exact mul_nonneg (x.2.1 p)
-      ((K.adaptiveFanVertexSource U hU f p).2.1.1 _)
+    exact mul_nonneg (x.property.1 p)
+      ((K.adaptiveFanVertexSource U hU f p).property.1.1 _)
   rw [K.adaptiveFanSourcePoint_val]
-  change 0 < ∑ p, x p * (K.adaptiveFanVertexSource U hU f p).1
-    ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 i)
+  change 0 < ∑ p, x p * (K.adaptiveFanVertexSource U hU f p).val
+    ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.val i)
   exact lt_of_lt_of_le hterm
     (Finset.single_le_sum (fun p _ ↦ hnonneg p) (Finset.mem_univ c))
 
@@ -1854,13 +1854,13 @@ theorem adaptiveFanCenterWeight_eq_zero_of_faceMap_eq_of_tile_ne
   · apply le_of_not_gt
     intro hx
     have hinter := K.adaptiveFanFaceMap_mem_relInterior_of_center_pos U hU f x hx
-    have hcarrier : (K.adaptiveFanFaceMap U hU f x).1 ∈
+    have hcarrier : (K.adaptiveFanFaceMap U hU f x).val ∈
         K.adaptiveFaceCarrier U g.1 := by
       rw [hxy]
       exact K.range_adaptiveFanFaceMap_subset_tile U hU g (Set.mem_range_self y)
     exact Set.disjoint_left.mp
       (K.disjoint_adaptiveFaceRelInterior_carrier U hfg) hinter hcarrier
-  · exact x.2.1 _
+  · exact x.property.1 _
 
 /-- At a common nonvertex point, the base edge belonging to the later adaptive tile lies in the
 earlier tile. -/
@@ -1873,17 +1873,17 @@ theorem adaptiveFanLaterBaseEdge_subset_earlierTile_of_faceMap_eq
       K.adaptiveFanFaceMap U hU g y)
     (hyFirst : 0 < y (K.adaptiveFanFirstVertex U hU g))
     (hySecond : 0 < y (K.adaptiveFanSecondVertex U hU g)) :
-    K.levelFaceEdgeCarrier g.1.2.1 g.2.1 ⊆
+    K.levelFaceEdgeCarrier g.1.2.val g.2.1 ⊆
       K.adaptiveFaceCarrier U f.1 := by
   have hyCenter :=
     K.adaptiveFanCenterWeight_eq_zero_of_faceMap_eq_of_tile_ne U hU
       hfg.symm hxy.symm
-  have hzInF : (K.adaptiveFanFaceMap U hU g y).1 ∈
+  have hzInF : (K.adaptiveFanFaceMap U hU g y).val ∈
       K.adaptiveFaceCarrier U f.1 := by
     rw [← hxy]
     exact K.range_adaptiveFanFaceMap_subset_tile U hU f (Set.mem_range_self x)
-  have hzEdgeG : (K.adaptiveFanFaceMap U hU g y).1 ∈
-      K.levelFaceEdgeCarrier g.1.2.1 g.2.1 := by
+  have hzEdgeG : (K.adaptiveFanFaceMap U hU g y).val ∈
+      K.levelFaceEdgeCarrier g.1.2.val g.2.1 := by
     refine ⟨K.adaptiveFanSourcePoint U hU g y,
       K.adaptiveFanSourcePoint_mem_baseEdge_of_center_eq_zero U hU g y hyCenter, rfl⟩
   have hzNotG :=
@@ -1906,8 +1906,8 @@ theorem adaptiveFanLaterBasePath_subset_earlierBaseEdge_of_faceMap_eq
     (hyFirst : 0 < y (K.adaptiveFanFirstVertex U hU g))
     (hySecond : 0 < y (K.adaptiveFanSecondVertex U hU g)) :
     ∀ r : Set.Icc (0 : ℝ) 1,
-      (K.adaptiveFanBasePath U hU g r).1 ∈
-        K.levelFaceEdgeCarrier f.1.2.1 f.2.1 := by
+      (K.adaptiveFanBasePath U hU g r).val ∈
+        K.levelFaceEdgeCarrier f.1.2.val f.2.1 := by
   have hxCenter :=
     K.adaptiveFanCenterWeight_eq_zero_of_faceMap_eq_of_tile_ne U hU hfg hxy
   have hyCenter :=
@@ -1916,23 +1916,23 @@ theorem adaptiveFanLaterBasePath_subset_earlierBaseEdge_of_faceMap_eq
     K.adaptiveFanLaterBaseEdge_subset_earlierTile_of_faceMap_eq U hU
       hfg hlevel hxy hyFirst hySecond
   let inc : Set.Ioo (0 : ℝ) 1 → Set.Icc (0 : ℝ) 1 :=
-    fun r ↦ ⟨r.1, ⟨r.2.1.le, r.2.2.le⟩⟩
+    fun r ↦ ⟨r.val, ⟨r.property.1.le, r.property.2.le⟩⟩
   let q : Set.Icc (0 : ℝ) 1 → K.AdaptiveClosedFace U f.1 :=
-    fun r ↦ ⟨(K.adaptiveFanBasePath U hU g r).1,
+    fun r ↦ ⟨(K.adaptiveFanBasePath U hU g r).val,
       hLaterInEarlier (K.adaptiveFanBasePath_mem_baseEdge U hU g r)⟩
   let a : Set.Icc (0 : ℝ) 1 → Plane :=
-    fun r ↦ (K.adaptiveFacePlaneHomeomorph U f.1 (q r)).1
+    fun r ↦ (K.adaptiveFacePlaneHomeomorph U f.1 (q r)).val
   let aOpen : Set.Ioo (0 : ℝ) 1 → Plane := a ∘ inc
   let A : Set Plane := Set.range aOpen
   have hqcont : Continuous q := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.comp (K.continuous_adaptiveFanBasePath U hU g)
+    exact continuous_subtypeVal.comp (K.continuous_adaptiveFanBasePath U hU g)
   have hacont : Continuous a :=
-    continuous_subtype_val.comp
+    continuous_subtypeVal.comp
       ((K.adaptiveFacePlaneHomeomorph U f.1).continuous.comp hqcont)
   have hinccont : Continuous inc := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
   have haOpenCont : Continuous aOpen := hacont.comp hinccont
   let : PreconnectedSpace (Set.Ioo (0 : ℝ) 1) :=
     isPreconnected_iff_preconnectedSpace.mp isPreconnected_Ioo
@@ -1941,12 +1941,12 @@ theorem adaptiveFanLaterBasePath_subset_earlierBaseEdge_of_faceMap_eq
     rintro z ⟨r, rfl⟩
     let r' : Set.Icc (0 : ℝ) 1 := inc r
     have hzGEdge := K.adaptiveFanBasePath_mem_baseEdge U hU g r'
-    have hzGCarrier : (K.adaptiveFanBasePath U hU g r').1 ∈
+    have hzGCarrier : (K.adaptiveFanBasePath U hU g r').val ∈
         K.adaptiveFaceCarrier U g.1 :=
-      K.levelFaceEdgeCarrier_subset g.1.2.1 g.2.1 hzGEdge
-    have hzFCarrier : (K.adaptiveFanBasePath U hU g r').1 ∈
+      K.levelFaceEdgeCarrier_subset g.1.2.val g.2.1 hzGEdge
+    have hzFCarrier : (K.adaptiveFanBasePath U hU g r').val ∈
         K.adaptiveFaceCarrier U f.1 := hLaterInEarlier hzGEdge
-    have hzNotF : (K.adaptiveFanBasePath U hU g r').1 ∉
+    have hzNotF : (K.adaptiveFanBasePath U hU g r').val ∉
         K.adaptiveFaceRelInterior U f.1 := by
       intro hzInt
       exact Set.disjoint_left.mp
@@ -1958,22 +1958,22 @@ theorem adaptiveFanLaterBasePath_subset_earlierBaseEdge_of_faceMap_eq
     obtain ⟨r, hrj⟩ := hj
     let r' : Set.Icc (0 : ℝ) 1 := inc r
     have hzGEdge := K.adaptiveFanBasePath_mem_baseEdge U hU g r'
-    have hzGCarrier : (K.adaptiveFanBasePath U hU g r').1 ∈
+    have hzGCarrier : (K.adaptiveFanBasePath U hU g r').val ∈
         K.adaptiveFaceCarrier U g.1 :=
-      K.levelFaceEdgeCarrier_subset g.1.2.1 g.2.1 hzGEdge
-    have hzFCarrier : (K.adaptiveFanBasePath U hU g r').1 ∈
+      K.levelFaceEdgeCarrier_subset g.1.2.val g.2.1 hzGEdge
+    have hzFCarrier : (K.adaptiveFanBasePath U hU g r').val ∈
         K.adaptiveFaceCarrier U f.1 := hLaterInEarlier hzGEdge
-    have hzMarkF : (K.adaptiveFanBasePath U hU g r').1 ∈
+    have hzMarkF : (K.adaptiveFanBasePath U hU g r').val ∈
         K.boundaryVertices U hU f.1 := by
       apply K.mem_boundaryVertices_of_adaptiveFacePlaneHomeomorph_eq_vertex
         U hU f.1 hzFCarrier j
       simpa [aOpen, a, q, r'] using hrj
-    have hzMarkG : (K.adaptiveFanBasePath U hU g r').1 ∈
+    have hzMarkG : (K.adaptiveFanBasePath U hU g r').val ∈
         K.boundaryVertices U hU g.1 :=
       (K.mem_boundaryVertices_iff_of_mem_adaptiveFaceCarrier_inter U hU
         f.1 g.1 hzFCarrier hzGCarrier).mp hzMarkF
     exact K.adaptiveFanBasePath_not_mem_boundaryVertices_of_mem_Ioo U hU g r'
-      r.2 hzMarkG
+      r.property hzMarkG
   have hAmeet : (A ∩ standardTriangleCircle.edgeSegment f.2.1).Nonempty := by
     have hySum := K.adaptiveFanBaseWeights_sum_of_center_eq_zero U hU g y hyCenter
     have hySecondLt : y (K.adaptiveFanSecondVertex U hU g) < 1 := by
@@ -1988,12 +1988,12 @@ theorem adaptiveFanLaterBasePath_subset_earlierBaseEdge_of_faceMap_eq
       change K.adaptiveFanFaceMap U hU g
         (K.adaptiveFanBaseSimplexPath U hU g r₁) = _
       rw [hyPathSimplex]
-    have hxEdge : (K.adaptiveFanFaceMap U hU f x).1 ∈
-        K.levelFaceEdgeCarrier f.1.2.1 f.2.1 := by
+    have hxEdge : (K.adaptiveFanFaceMap U hU f x).val ∈
+        K.levelFaceEdgeCarrier f.1.2.val f.2.1 := by
       refine ⟨K.adaptiveFanSourcePoint U hU f x,
         K.adaptiveFanSourcePoint_mem_baseEdge_of_center_eq_zero U hU f x hxCenter, rfl⟩
-    have hr₁Edge : (K.adaptiveFanBasePath U hU g r₁).1 ∈
-        K.levelFaceEdgeCarrier f.1.2.1 f.2.1 := by
+    have hr₁Edge : (K.adaptiveFanBasePath U hU g r₁).val ∈
+        K.levelFaceEdgeCarrier f.1.2.val f.2.1 := by
       rw [hyPath, ← hxy]
       exact hxEdge
     refine ⟨aOpen r₀, Set.mem_range_self r₀, ?_⟩
@@ -2007,17 +2007,17 @@ theorem adaptiveFanLaterBasePath_subset_earlierBaseEdge_of_faceMap_eq
   have hincDense (r : Set.Icc (0 : ℝ) 1) : r ∈ closure (Set.range inc) := by
     rw [_root_.Topology.IsInducing.closure_eq_preimage_closure_image
       _root_.Topology.IsEmbedding.subtypeVal.isInducing]
-    change r.1 ∈ closure (Subtype.val '' Set.range inc)
+    change r.val ∈ closure (Subtype.val '' Set.range inc)
     have himage : Subtype.val '' Set.range inc = Set.Ioo (0 : ℝ) 1 := by
       ext z
       constructor
       · rintro ⟨-, ⟨s, rfl⟩, rfl⟩
-        exact s.2
+        exact s.property
       · intro hz
         let s : Set.Ioo (0 : ℝ) 1 := ⟨z, hz⟩
         exact ⟨inc s, ⟨s, rfl⟩, rfl⟩
     rw [himage, closure_Ioo (by norm_num : (0 : ℝ) ≠ 1)]
-    exact r.2
+    exact r.property
   have hAimage : a '' Set.range inc = A := by
     ext z
     constructor
@@ -2044,8 +2044,8 @@ private theorem endpoint_values_eq_or_swap_of_injective
     (hrange : psi r ∈ Set.Ioo a b)
     (hzeroNot : psi ⟨0, by simp⟩ ∉ Set.Ioo a b)
     (honeNot : psi ⟨1, by simp⟩ ∉ Set.Ioo a b)
-    (hnoA : ∀ s : Set.Icc (0 : ℝ) 1, s.1 ∈ Set.Ioo (0 : ℝ) 1 → psi s ≠ a)
-    (hnoB : ∀ s : Set.Icc (0 : ℝ) 1, s.1 ∈ Set.Ioo (0 : ℝ) 1 → psi s ≠ b) :
+    (hnoA : ∀ s : Set.Icc (0 : ℝ) 1, s.val ∈ Set.Ioo (0 : ℝ) 1 → psi s ≠ a)
+    (hnoB : ∀ s : Set.Icc (0 : ℝ) 1, s.val ∈ Set.Ioo (0 : ℝ) 1 → psi s ≠ b) :
     (psi ⟨0, by simp⟩ = a ∧ psi ⟨1, by simp⟩ = b) ∨
       (psi ⟨0, by simp⟩ = b ∧ psi ⟨1, by simp⟩ = a) := by
   let rzero : Set.Icc (0 : ℝ) 1 := ⟨0, by simp⟩
@@ -2131,28 +2131,21 @@ private theorem endpoint_values_eq_or_swap_of_injective
 /-- Two resolved fan intervals whose relative interiors meet have the same geometric endpoints,
 possibly with opposite order. -/
 theorem adaptiveFanBaseEndpoints_eq_or_swap_of_faceMap_eq
-    (hU : IsOpen U) {f g : K.AdaptiveFanFace U hU}
-    (hfg : f.1 ≠ g.1) (hlevel : f.1.1 ≤ g.1.1)
+    (hU : IsOpen U) {f g : K.AdaptiveFanFace U hU} (hfg : f.1 ≠ g.1) (hlevel : f.1.1 ≤ g.1.1)
     {x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f}}
     {y : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU g}}
-    (hxy : K.adaptiveFanFaceMap U hU f x =
-      K.adaptiveFanFaceMap U hU g y)
+    (hxy : K.adaptiveFanFaceMap U hU f x = K.adaptiveFanFaceMap U hU g y)
     (hxFirst : 0 < x (K.adaptiveFanFirstVertex U hU f))
     (hxSecond : 0 < x (K.adaptiveFanSecondVertex U hU f))
     (hyFirst : 0 < y (K.adaptiveFanFirstVertex U hU g))
     (hySecond : 0 < y (K.adaptiveFanSecondVertex U hU g)) :
-    ((K.adaptiveFanFirstVertex U hU g).1 =
-        (K.adaptiveFanFirstVertex U hU f).1 ∧
-      (K.adaptiveFanSecondVertex U hU g).1 =
-        (K.adaptiveFanSecondVertex U hU f).1) ∨
-    ((K.adaptiveFanFirstVertex U hU g).1 =
-        (K.adaptiveFanSecondVertex U hU f).1 ∧
-      (K.adaptiveFanSecondVertex U hU g).1 =
-        (K.adaptiveFanFirstVertex U hU f).1) := by
+    ((K.adaptiveFanFirstVertex U hU g).val =         (K.adaptiveFanFirstVertex U hU f).val ∧
+      (K.adaptiveFanSecondVertex U hU g).val =         (K.adaptiveFanSecondVertex U hU f).val) ∨
+    ((K.adaptiveFanFirstVertex U hU g).val =         (K.adaptiveFanSecondVertex U hU f).val ∧
+      (K.adaptiveFanSecondVertex U hU g).val =         (K.adaptiveFanFirstVertex U hU f).val) := by
   let rzero : Set.Icc (0 : ℝ) 1 := ⟨0, by simp⟩
   let rone : Set.Icc (0 : ℝ) 1 := ⟨1, by simp⟩
-  have hxCenter :=
-    K.adaptiveFanCenterWeight_eq_zero_of_faceMap_eq_of_tile_ne U hU hfg hxy
+  have hxCenter :=     K.adaptiveFanCenterWeight_eq_zero_of_faceMap_eq_of_tile_ne U hU hfg hxy
   have hyCenter :=
     K.adaptiveFanCenterWeight_eq_zero_of_faceMap_eq_of_tile_ne U hU hfg.symm hxy.symm
   have hxSum := K.adaptiveFanBaseWeights_sum_of_center_eq_zero U hU f x hxCenter
@@ -2167,8 +2160,7 @@ theorem adaptiveFanBaseEndpoints_eq_or_swap_of_faceMap_eq
     K.adaptiveFanBaseSimplexPath_eq_of_secondWeight U hU f x rx rfl hxCenter
   have hyPathSimplex : K.adaptiveFanBaseSimplexPath U hU g ry = y :=
     K.adaptiveFanBaseSimplexPath_eq_of_secondWeight U hU g y ry rfl hyCenter
-  have hpathEq : K.adaptiveFanBasePath U hU f rx =
-      K.adaptiveFanBasePath U hU g ry := by
+  have hpathEq : K.adaptiveFanBasePath U hU f rx =       K.adaptiveFanBasePath U hU g ry := by
     change K.adaptiveFanFaceMap U hU f
       (K.adaptiveFanBaseSimplexPath U hU f rx) =
         K.adaptiveFanFaceMap U hU g
@@ -2178,39 +2170,39 @@ theorem adaptiveFanBaseEndpoints_eq_or_swap_of_faceMap_eq
   have hLaterInBase :=
     K.adaptiveFanLaterBasePath_subset_earlierBaseEdge_of_faceMap_eq U hU
       hfg hlevel hxy hxFirst hxSecond hyFirst hySecond
-  have hpathZeroVal : (K.adaptiveFanBasePath U hU g rzero).1 =
-      (K.adaptiveFanFirstVertex U hU g).1 := by
+  have hpathZeroVal : (K.adaptiveFanBasePath U hU g rzero).val =
+      (K.adaptiveFanFirstVertex U hU g).val := by
     have h := congrArg Subtype.val (K.adaptiveFanBasePath_zero U hU g)
     simpa only [rzero] using h
-  have hpathOneVal : (K.adaptiveFanBasePath U hU g rone).1 =
-      (K.adaptiveFanSecondVertex U hU g).1 := by
+  have hpathOneVal : (K.adaptiveFanBasePath U hU g rone).val =
+      (K.adaptiveFanSecondVertex U hU g).val := by
     have h := congrArg Subtype.val (K.adaptiveFanBasePath_one U hU g)
     simpa only [rone] using h
   let psi : Set.Icc (0 : ℝ) 1 → ℝ := fun r ↦
-    K.levelFaceEdgeParameter f.1.2.1 f.2.1
-      (K.adaptiveFanBasePath U hU g r).1
+    K.levelFaceEdgeParameter f.1.2.val f.2.1
+      (K.adaptiveFanBasePath U hU g r).val
   have hpsiCont : Continuous psi :=
-    (K.continuous_levelFaceEdgeParameter f.1.2.1 f.2.1).comp
-      (continuous_subtype_val.comp (K.continuous_adaptiveFanBasePath U hU g))
+    (K.continuous_levelFaceEdgeParameter f.1.2.val f.2.1).comp
+      (continuous_subtypeVal.comp (K.continuous_adaptiveFanBasePath U hU g))
   have hpsiInj : Function.Injective psi := by
     intro r s hrs
     apply K.adaptiveFanBasePath_injective U hU g
     apply Subtype.ext
-    exact K.levelFaceEdgeParameter_injOn f.1.2.1 f.2.1
+    exact K.levelFaceEdgeParameter_injOn f.1.2.val f.2.1
       (hLaterInBase r) (hLaterInBase s) hrs
   have hzIoo : psi ry ∈ Set.Ioo
-      (K.levelFaceEdgeParameter f.1.2.1 f.2.1
-        (K.adaptiveFanFirstVertex U hU f).1)
-      (K.levelFaceEdgeParameter f.1.2.1 f.2.1
-        (K.adaptiveFanSecondVertex U hU f).1) := by
+      (K.levelFaceEdgeParameter f.1.2.val f.2.1
+        (K.adaptiveFanFirstVertex U hU f).val)
+      (K.levelFaceEdgeParameter f.1.2.val f.2.1
+        (K.adaptiveFanSecondVertex U hU f).val) := by
     have hz := K.levelFaceEdgeParameter_adaptiveFanFaceMap_mem_Ioo_of_center_eq_zero
       U hU f x hxCenter hxFirst hxSecond
-    change K.levelFaceEdgeParameter f.1.2.1 f.2.1
-      (K.adaptiveFanBasePath U hU g ry).1 ∈ _
+    change K.levelFaceEdgeParameter f.1.2.val f.2.1
+      (K.adaptiveFanBasePath U hU g ry).val ∈ _
     rw [← hpathEq]
-    change K.levelFaceEdgeParameter f.1.2.1 f.2.1
+    change K.levelFaceEdgeParameter f.1.2.val f.2.1
       (K.adaptiveFanFaceMap U hU f
-        (K.adaptiveFanBaseSimplexPath U hU f rx)).1 ∈ _
+        (K.adaptiveFanBaseSimplexPath U hU f rx)).val ∈ _
     rwa [hxPathSimplex]
   have hgFirstEdgeG := (K.mem_boundaryEdgeVertices_iff U hU g.1 g.2.1 _).mp
     (K.adaptiveEdgeIntervalFirst_mem_boundaryEdgeVertices U hU
@@ -2218,81 +2210,81 @@ theorem adaptiveFanBaseEndpoints_eq_or_swap_of_faceMap_eq
   have hgSecondEdgeG := (K.mem_boundaryEdgeVertices_iff U hU g.1 g.2.1 _).mp
     (K.adaptiveEdgeIntervalSecond_mem_boundaryEdgeVertices U hU
       g.1 g.2.1 g.2.2)
-  have hgFirstEdgeF : (K.adaptiveFanFirstVertex U hU g).1 ∈
-      K.levelFaceEdgeCarrier f.1.2.1 f.2.1 := by
+  have hgFirstEdgeF : (K.adaptiveFanFirstVertex U hU g).val ∈
+      K.levelFaceEdgeCarrier f.1.2.val f.2.1 := by
     rw [← hpathZeroVal]
     exact hLaterInBase rzero
-  have hgSecondEdgeF : (K.adaptiveFanSecondVertex U hU g).1 ∈
-      K.levelFaceEdgeCarrier f.1.2.1 f.2.1 := by
+  have hgSecondEdgeF : (K.adaptiveFanSecondVertex U hU g).val ∈
+      K.levelFaceEdgeCarrier f.1.2.val f.2.1 := by
     rw [← hpathOneVal]
     exact hLaterInBase rone
-  have hgFirstCarrierF := K.levelFaceEdgeCarrier_subset f.1.2.1 f.2.1 hgFirstEdgeF
-  have hgSecondCarrierF := K.levelFaceEdgeCarrier_subset f.1.2.1 f.2.1 hgSecondEdgeF
-  have hgFirstCarrierG := K.levelFaceEdgeCarrier_subset g.1.2.1 g.2.1 hgFirstEdgeG.2
-  have hgSecondCarrierG := K.levelFaceEdgeCarrier_subset g.1.2.1 g.2.1 hgSecondEdgeG.2
-  have hgFirstMarkF : (K.adaptiveFanFirstVertex U hU g).1 ∈
+  have hgFirstCarrierF := K.levelFaceEdgeCarrier_subset f.1.2.val f.2.1 hgFirstEdgeF
+  have hgSecondCarrierF := K.levelFaceEdgeCarrier_subset f.1.2.val f.2.1 hgSecondEdgeF
+  have hgFirstCarrierG := K.levelFaceEdgeCarrier_subset g.1.2.val g.2.1 hgFirstEdgeG.2
+  have hgSecondCarrierG := K.levelFaceEdgeCarrier_subset g.1.2.val g.2.1 hgSecondEdgeG.2
+  have hgFirstMarkF : (K.adaptiveFanFirstVertex U hU g).val ∈
       K.boundaryVertices U hU f.1 :=
     (K.mem_boundaryVertices_iff_of_mem_adaptiveFaceCarrier_inter U hU
       g.1 f.1 hgFirstCarrierG hgFirstCarrierF).mp hgFirstEdgeG.1
-  have hgSecondMarkF : (K.adaptiveFanSecondVertex U hU g).1 ∈
+  have hgSecondMarkF : (K.adaptiveFanSecondVertex U hU g).val ∈
       K.boundaryVertices U hU f.1 :=
     (K.mem_boundaryVertices_iff_of_mem_adaptiveFaceCarrier_inter U hU
       g.1 f.1 hgSecondCarrierG hgSecondCarrierF).mp hgSecondEdgeG.1
-  have hgFirstBoundaryEdgeF : (K.adaptiveFanFirstVertex U hU g).1 ∈
+  have hgFirstBoundaryEdgeF : (K.adaptiveFanFirstVertex U hU g).val ∈
       K.boundaryEdgeVertices U hU f.1 f.2.1 :=
     (K.mem_boundaryEdgeVertices_iff U hU f.1 f.2.1 _).mpr
       ⟨hgFirstMarkF, hgFirstEdgeF⟩
-  have hgSecondBoundaryEdgeF : (K.adaptiveFanSecondVertex U hU g).1 ∈
+  have hgSecondBoundaryEdgeF : (K.adaptiveFanSecondVertex U hU g).val ∈
       K.boundaryEdgeVertices U hU f.1 f.2.1 :=
     (K.mem_boundaryEdgeVertices_iff U hU f.1 f.2.1 _).mpr
       ⟨hgSecondMarkF, hgSecondEdgeF⟩
   have hpsiZeroNot : psi rzero ∉ Set.Ioo
-      (K.levelFaceEdgeParameter f.1.2.1 f.2.1
-        (K.adaptiveFanFirstVertex U hU f).1)
-      (K.levelFaceEdgeParameter f.1.2.1 f.2.1
-        (K.adaptiveFanSecondVertex U hU f).1) := by
+      (K.levelFaceEdgeParameter f.1.2.val f.2.1
+        (K.adaptiveFanFirstVertex U hU f).val)
+      (K.levelFaceEdgeParameter f.1.2.val f.2.1
+        (K.adaptiveFanSecondVertex U hU f).val) := by
     have h := K.not_parameter_mem_Ioo_adaptiveEdgeInterval
       U hU f.1 f.2.1 f.2.2 hgFirstBoundaryEdgeF
-    change K.levelFaceEdgeParameter f.1.2.1 f.2.1
-      (K.adaptiveFanBasePath U hU g rzero).1 ∉ _
+    change K.levelFaceEdgeParameter f.1.2.val f.2.1
+      (K.adaptiveFanBasePath U hU g rzero).val ∉ _
     rw [hpathZeroVal]
     exact h
   have hpsiOneNot : psi rone ∉ Set.Ioo
-      (K.levelFaceEdgeParameter f.1.2.1 f.2.1
-        (K.adaptiveFanFirstVertex U hU f).1)
-      (K.levelFaceEdgeParameter f.1.2.1 f.2.1
-        (K.adaptiveFanSecondVertex U hU f).1) := by
+      (K.levelFaceEdgeParameter f.1.2.val f.2.1
+        (K.adaptiveFanFirstVertex U hU f).val)
+      (K.levelFaceEdgeParameter f.1.2.val f.2.1
+        (K.adaptiveFanSecondVertex U hU f).val) := by
     have h := K.not_parameter_mem_Ioo_adaptiveEdgeInterval
       U hU f.1 f.2.1 f.2.2 hgSecondBoundaryEdgeF
-    change K.levelFaceEdgeParameter f.1.2.1 f.2.1
-      (K.adaptiveFanBasePath U hU g rone).1 ∉ _
+    change K.levelFaceEdgeParameter f.1.2.val f.2.1
+      (K.adaptiveFanBasePath U hU g rone).val ∉ _
     rw [hpathOneVal]
     exact h
   have hnoEndpointParameter (r : Set.Icc (0 : ℝ) 1)
-      (hr : r.1 ∈ Set.Ioo (0 : ℝ) 1) (v : K.realization)
+      (hr : r.val ∈ Set.Ioo (0 : ℝ) 1) (v : K.realization)
       (hvMarkF : v ∈ K.boundaryVertices U hU f.1)
-      (hvEdgeF : v ∈ K.levelFaceEdgeCarrier f.1.2.1 f.2.1)
-      (hparam : psi r = K.levelFaceEdgeParameter f.1.2.1 f.2.1 v) : False := by
-    have hpEq : (K.adaptiveFanBasePath U hU g r).1 = v :=
-      K.levelFaceEdgeParameter_injOn f.1.2.1 f.2.1
+      (hvEdgeF : v ∈ K.levelFaceEdgeCarrier f.1.2.val f.2.1)
+      (hparam : psi r = K.levelFaceEdgeParameter f.1.2.val f.2.1 v) : False := by
+    have hpEq : (K.adaptiveFanBasePath U hU g r).val = v :=
+      K.levelFaceEdgeParameter_injOn f.1.2.val f.2.1
         (hLaterInBase r) hvEdgeF hparam
-    have hpCarrierG : (K.adaptiveFanBasePath U hU g r).1 ∈
+    have hpCarrierG : (K.adaptiveFanBasePath U hU g r).val ∈
         K.adaptiveFaceCarrier U g.1 :=
-      K.levelFaceEdgeCarrier_subset g.1.2.1 g.2.1
+      K.levelFaceEdgeCarrier_subset g.1.2.val g.2.1
         (K.adaptiveFanBasePath_mem_baseEdge U hU g r)
-    have hpMarkF : (K.adaptiveFanBasePath U hU g r).1 ∈
+    have hpMarkF : (K.adaptiveFanBasePath U hU g r).val ∈
         K.boundaryVertices U hU f.1 := hpEq ▸ hvMarkF
-    have hpMarkG : (K.adaptiveFanBasePath U hU g r).1 ∈
+    have hpMarkG : (K.adaptiveFanBasePath U hU g r).val ∈
         K.boundaryVertices U hU g.1 :=
       (K.mem_boundaryVertices_iff_of_mem_adaptiveFaceCarrier_inter U hU
-        f.1 g.1 (K.levelFaceEdgeCarrier_subset f.1.2.1 f.2.1
+        f.1 g.1 (K.levelFaceEdgeCarrier_subset f.1.2.val f.2.1
           (hLaterInBase r)) hpCarrierG).mp hpMarkF
     exact K.adaptiveFanBasePath_not_mem_boundaryVertices_of_mem_Ioo
       U hU g r hr hpMarkG
-  let af := K.levelFaceEdgeParameter f.1.2.1 f.2.1
-    (K.adaptiveFanFirstVertex U hU f).1
-  let bf := K.levelFaceEdgeParameter f.1.2.1 f.2.1
-    (K.adaptiveFanSecondVertex U hU f).1
+  let af := K.levelFaceEdgeParameter f.1.2.val f.2.1
+    (K.adaptiveFanFirstVertex U hU f).val
+  let bf := K.levelFaceEdgeParameter f.1.2.val f.2.1
+    (K.adaptiveFanSecondVertex U hU f).val
   have hfFirstBoundary := (K.mem_boundaryEdgeVertices_iff U hU f.1 f.2.1 _).mp
     (K.adaptiveEdgeIntervalFirst_mem_boundaryEdgeVertices U hU
       f.1 f.2.1 f.2.2)
@@ -2308,32 +2300,32 @@ theorem adaptiveFanBaseEndpoints_eq_or_swap_of_faceMap_eq
   have hendpointValues := endpoint_values_eq_or_swap_of_injective psi hpsiCont hpsiInj ry
     hzeroRy hryOne hzIoo hpsiZeroNot hpsiOneNot
     (fun r hr hpr ↦ hnoEndpointParameter r hr
-      (K.adaptiveFanFirstVertex U hU f).1 hfFirstBoundary.1 hfFirstBoundary.2
+      (K.adaptiveFanFirstVertex U hU f).val hfFirstBoundary.1 hfFirstBoundary.2
       (by simpa [psi, af] using hpr))
     (fun r hr hpr ↦ hnoEndpointParameter r hr
-      (K.adaptiveFanSecondVertex U hU f).1 hfSecondBoundary.1 hfSecondBoundary.2
+      (K.adaptiveFanSecondVertex U hU f).val hfSecondBoundary.1 hfSecondBoundary.2
       (by simpa [psi, bf] using hpr))
   rcases hendpointValues with ⟨hzero, hone⟩ | ⟨hzero, hone⟩
   · left
     constructor
-    · apply K.levelFaceEdgeParameter_injOn f.1.2.1 f.2.1
+    · apply K.levelFaceEdgeParameter_injOn f.1.2.val f.2.1
         hgFirstEdgeF hfFirstBoundary.2
       rw [← hpathZeroVal]
       change psi rzero = af
       simpa [rzero] using hzero
-    · apply K.levelFaceEdgeParameter_injOn f.1.2.1 f.2.1
+    · apply K.levelFaceEdgeParameter_injOn f.1.2.val f.2.1
         hgSecondEdgeF hfSecondBoundary.2
       rw [← hpathOneVal]
       change psi rone = bf
       simpa [rone] using hone
   · right
     constructor
-    · apply K.levelFaceEdgeParameter_injOn f.1.2.1 f.2.1
+    · apply K.levelFaceEdgeParameter_injOn f.1.2.val f.2.1
         hgFirstEdgeF hfSecondBoundary.2
       rw [← hpathZeroVal]
       change psi rzero = bf
       simpa [rzero] using hzero
-    · apply K.levelFaceEdgeParameter_injOn f.1.2.1 f.2.1
+    · apply K.levelFaceEdgeParameter_injOn f.1.2.val f.2.1
         hgSecondEdgeF hfFirstBoundary.2
       rw [← hpathOneVal]
       change psi rone = af
@@ -2344,48 +2336,48 @@ theorem extendFaceCoordinates_adaptiveFanFace (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f}) :
     extendFaceCoordinates (K.adaptiveFanFaceVertices U hU f) x =
-      Pi.single (K.adaptiveFanCenterVertex U hU f).1
+      Pi.single (K.adaptiveFanCenterVertex U hU f).val
           (x (K.adaptiveFanCenterVertex U hU f)) +
-        Pi.single (K.adaptiveFanFirstVertex U hU f).1
+        Pi.single (K.adaptiveFanFirstVertex U hU f).val
           (x (K.adaptiveFanFirstVertex U hU f)) +
-        Pi.single (K.adaptiveFanSecondVertex U hU f).1
+        Pi.single (K.adaptiveFanSecondVertex U hU f).val
           (x (K.adaptiveFanSecondVertex U hU f)) := by
   classical
   let c := K.adaptiveFanCenterVertex U hU f
   let p := K.adaptiveFanFirstVertex U hU f
   let q := K.adaptiveFanSecondVertex U hU f
-  have hcp : c.1 ≠ p.1 := fun h ↦
+  have hcp : c.val ≠ p.val := fun h ↦
     K.adaptiveFanCenterVertex_ne_first U hU f (Subtype.ext h)
-  have hcq : c.1 ≠ q.1 := fun h ↦
+  have hcq : c.val ≠ q.val := fun h ↦
     K.adaptiveFanCenterVertex_ne_second U hU f (Subtype.ext h)
-  have hpq : p.1 ≠ q.1 := fun h ↦
+  have hpq : p.val ≠ q.val := fun h ↦
     K.adaptiveFanFirstVertex_ne_second U hU f (Subtype.ext h)
   funext v
-  by_cases hvc : v = c.1
+  by_cases hvc : v = c.val
   · subst v
-    have hcMem : c.1 ∈ K.adaptiveFanFaceVertices U hU f := c.2
+    have hcMem : c.val ∈ K.adaptiveFanFaceVertices U hU f := c.property
     rw [extendFaceCoordinates_of_mem _ _ hcMem]
-    have hcEq : (⟨c.1, hcMem⟩ :
+    have hcEq : (⟨c.val, hcMem⟩ :
         {z // z ∈ K.adaptiveFanFaceVertices U hU f}) = c := Subtype.ext rfl
     rw [hcEq]
     simp only [Pi.add_apply, Pi.single_eq_same, ne_eq, hcp, not_false_eq_true, Pi.single_eq_of_ne,
       add_zero, hcq,
     c, p, q]
-  by_cases hvp : v = p.1
+  by_cases hvp : v = p.val
   · subst v
-    have hpMem : p.1 ∈ K.adaptiveFanFaceVertices U hU f := p.2
+    have hpMem : p.val ∈ K.adaptiveFanFaceVertices U hU f := p.property
     rw [extendFaceCoordinates_of_mem _ _ hpMem]
-    have hpEq : (⟨p.1, hpMem⟩ :
+    have hpEq : (⟨p.val, hpMem⟩ :
         {z // z ∈ K.adaptiveFanFaceVertices U hU f}) = p := Subtype.ext rfl
     rw [hpEq]
     simp only [Pi.add_apply, ne_eq, hcp, not_false_eq_true, Pi.single_eq_of_ne', Pi.single_eq_same,
       zero_add, hpq,
     Pi.single_eq_of_ne, add_zero, p, q, c]
-  by_cases hvq : v = q.1
+  by_cases hvq : v = q.val
   · subst v
-    have hqMem : q.1 ∈ K.adaptiveFanFaceVertices U hU f := q.2
+    have hqMem : q.val ∈ K.adaptiveFanFaceVertices U hU f := q.property
     rw [extendFaceCoordinates_of_mem _ _ hqMem]
-    have hqEq : (⟨q.1, hqMem⟩ :
+    have hqEq : (⟨q.val, hqMem⟩ :
         {z // z ∈ K.adaptiveFanFaceVertices U hU f}) = q := Subtype.ext rfl
     rw [hqEq]
     simp only [Pi.add_apply, ne_eq, hcq, not_false_eq_true, Pi.single_eq_of_ne', hpq, add_zero,
@@ -2407,7 +2399,7 @@ theorem extendFaceCoordinates_eq_center_add_smul_normalizedBase (hU : IsOpen U)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
     (hxCenter : x (K.adaptiveFanCenterVertex U hU f) < 1) :
     extendFaceCoordinates (K.adaptiveFanFaceVertices U hU f) x =
-      Pi.single (K.adaptiveFanCenterVertex U hU f).1
+      Pi.single (K.adaptiveFanCenterVertex U hU f).val
           (x (K.adaptiveFanCenterVertex U hU f)) +
         (1 - x (K.adaptiveFanCenterVertex U hU f)) •
           extendFaceCoordinates (K.adaptiveFanFaceVertices U hU f)
@@ -2415,22 +2407,22 @@ theorem extendFaceCoordinates_eq_center_add_smul_normalizedBase (hU : IsOpen U)
   classical
   let d := 1 - x (K.adaptiveFanCenterVertex U hU f)
   have hd : d ≠ 0 := (sub_pos.mpr hxCenter).ne'
-  have hfirst : d • Pi.single (K.adaptiveFanFirstVertex U hU f).1
+  have hfirst : d • Pi.single (K.adaptiveFanFirstVertex U hU f).val
         (x (K.adaptiveFanFirstVertex U hU f) / d) =
-      Pi.single (K.adaptiveFanFirstVertex U hU f).1
+      Pi.single (K.adaptiveFanFirstVertex U hU f).val
         (x (K.adaptiveFanFirstVertex U hU f)) := by
     funext v
-    by_cases hv : (K.adaptiveFanFirstVertex U hU f).1 = v
+    by_cases hv : (K.adaptiveFanFirstVertex U hU f).val = v
     · simp only [hv, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul]
       exact mul_div_cancel₀ _ hd
     · simp only [Pi.smul_apply, ne_eq, hv, not_false_eq_true, Pi.single_eq_of_ne', smul_eq_mul,
         mul_zero]
-  have hsecond : d • Pi.single (K.adaptiveFanSecondVertex U hU f).1
+  have hsecond : d • Pi.single (K.adaptiveFanSecondVertex U hU f).val
         (x (K.adaptiveFanSecondVertex U hU f) / d) =
-      Pi.single (K.adaptiveFanSecondVertex U hU f).1
+      Pi.single (K.adaptiveFanSecondVertex U hU f).val
         (x (K.adaptiveFanSecondVertex U hU f)) := by
     funext v
-    by_cases hv : (K.adaptiveFanSecondVertex U hU f).1 = v
+    by_cases hv : (K.adaptiveFanSecondVertex U hU f).val = v
     · simp only [hv, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul]
       exact mul_div_cancel₀ _ hd
     · simp [hv]
@@ -2443,20 +2435,20 @@ theorem extendFaceCoordinates_eq_center_add_smul_normalizedBase (hU : IsOpen U)
   dsimp only [d] at hfirst hsecond
   rw [smul_add, smul_add, Pi.single_zero, smul_zero, zero_add]
   change
-    Pi.single (K.adaptiveFanCenterVertex U hU f).1
+    Pi.single (K.adaptiveFanCenterVertex U hU f).val
           (x (K.adaptiveFanCenterVertex U hU f)) +
-        Pi.single (K.adaptiveFanFirstVertex U hU f).1
+        Pi.single (K.adaptiveFanFirstVertex U hU f).val
           (x (K.adaptiveFanFirstVertex U hU f)) +
-      Pi.single (K.adaptiveFanSecondVertex U hU f).1
+      Pi.single (K.adaptiveFanSecondVertex U hU f).val
           (x (K.adaptiveFanSecondVertex U hU f)) =
-      Pi.single (K.adaptiveFanCenterVertex U hU f).1
+      Pi.single (K.adaptiveFanCenterVertex U hU f).val
           (x (K.adaptiveFanCenterVertex U hU f)) +
         ((1 - x (K.adaptiveFanCenterVertex U hU f)) •
-            Pi.single (K.adaptiveFanFirstVertex U hU f).1
+            Pi.single (K.adaptiveFanFirstVertex U hU f).val
               (x (K.adaptiveFanFirstVertex U hU f) /
                 (1 - x (K.adaptiveFanCenterVertex U hU f))) +
           (1 - x (K.adaptiveFanCenterVertex U hU f)) •
-            Pi.single (K.adaptiveFanSecondVertex U hU f).1
+            Pi.single (K.adaptiveFanSecondVertex U hU f).val
               (x (K.adaptiveFanSecondVertex U hU f) /
                 (1 - x (K.adaptiveFanCenterVertex U hU f))))
   rw [hfirst, hsecond, add_assoc]
@@ -2500,24 +2492,24 @@ theorem adaptiveFanExtendedCoordinates_eq_of_faceMap_eq_of_tile_ne_of_base_weigh
           (K.adaptiveFanBaseSimplexPath U hU g ry)
     rw [hxPathSimplex, hyPathSimplex]
     exact hxy
-  have hcoordEq := congrArg (fun z : U ↦ z.1.1) hpathEq
+  have hcoordEq := congrArg (fun z : U ↦ z.val.val) hpathEq
   rw [K.adaptiveFanBasePath_val_eq_lineMap U hU f rx,
     K.adaptiveFanBasePath_val_eq_lineMap U hU g ry] at hcoordEq
-  have hPQ : (K.adaptiveFanFirstVertex U hU f).1.1 ≠
-      (K.adaptiveFanSecondVertex U hU f).1.1 := by
+  have hPQ : (K.adaptiveFanFirstVertex U hU f).val.val ≠
+      (K.adaptiveFanSecondVertex U hU f).val.val := by
     intro h
     exact K.adaptiveFanFirstVertex_ne_second U hU f
       (Subtype.ext (Subtype.ext h))
-  have hzeroF : Pi.single (K.adaptiveFanCenterVertex U hU f).1 (0 : ℝ) =
+  have hzeroF : Pi.single (K.adaptiveFanCenterVertex U hU f).val (0 : ℝ) =
       (0 : K.realization → ℝ) := Pi.single_zero _
-  have hzeroG : Pi.single (K.adaptiveFanCenterVertex U hU g).1 (0 : ℝ) =
+  have hzeroG : Pi.single (K.adaptiveFanCenterVertex U hU g).val (0 : ℝ) =
       (0 : K.realization → ℝ) := Pi.single_zero _
   rcases K.adaptiveFanBaseEndpoints_eq_or_swap_of_faceMap_eq U hU
       hfg hlevel hxy hxFirst hxSecond hyFirst hySecond with hsame | hswap
   · have hfirstCoord := congrArg Subtype.val hsame.1
     have hsecondCoord := congrArg Subtype.val hsame.2
     rw [hfirstCoord, hsecondCoord] at hcoordEq
-    have hr : rx.1 = ry.1 := (AffineMap.lineMap_injective ℝ hPQ) hcoordEq
+    have hr : rx.val = ry.val := (AffineMap.lineMap_injective ℝ hPQ) hcoordEq
     have hsecond : x (K.adaptiveFanSecondVertex U hU f) =
         y (K.adaptiveFanSecondVertex U hU g) := hr
     have hfirst : x (K.adaptiveFanFirstVertex U hU f) =
@@ -2530,14 +2522,14 @@ theorem adaptiveFanExtendedCoordinates_eq_of_faceMap_eq_of_tile_ne_of_base_weigh
     have hsecondCoord := congrArg Subtype.val hswap.2
     rw [hfirstCoord, hsecondCoord] at hcoordEq
     have hcoordEq' :
-        AffineMap.lineMap (K.adaptiveFanFirstVertex U hU f).1.1
-            (K.adaptiveFanSecondVertex U hU f).1.1 rx.1 =
-          AffineMap.lineMap (K.adaptiveFanFirstVertex U hU f).1.1
-            (K.adaptiveFanSecondVertex U hU f).1.1 (1 - ry.1) :=
+        AffineMap.lineMap (K.adaptiveFanFirstVertex U hU f).val.val
+            (K.adaptiveFanSecondVertex U hU f).val.val rx.val =
+          AffineMap.lineMap (K.adaptiveFanFirstVertex U hU f).val.val
+            (K.adaptiveFanSecondVertex U hU f).val.val (1 - ry.val) :=
       hcoordEq.trans (AffineMap.lineMap_apply_one_sub
-        (K.adaptiveFanFirstVertex U hU f).1.1
-        (K.adaptiveFanSecondVertex U hU f).1.1 ry.1).symm
-    have hr : rx.1 = 1 - ry.1 := (AffineMap.lineMap_injective ℝ hPQ) hcoordEq'
+        (K.adaptiveFanFirstVertex U hU f).val.val
+        (K.adaptiveFanSecondVertex U hU f).val.val ry.val).symm
+    have hr : rx.val = 1 - ry.val := (AffineMap.lineMap_injective ℝ hPQ) hcoordEq'
     have hsecondFirst : x (K.adaptiveFanSecondVertex U hU f) =
         y (K.adaptiveFanFirstVertex U hU g) := by linarith
     have hfirstSecond : x (K.adaptiveFanFirstVertex U hU f) =
@@ -2555,17 +2547,17 @@ theorem adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
     (hxCenter : x (K.adaptiveFanCenterVertex U hU f) = 0)
     (hxNot : ¬(0 < x (K.adaptiveFanFirstVertex U hU f) ∧
       0 < x (K.adaptiveFanSecondVertex U hU f))) :
-    ((K.adaptiveFanFaceMap U hU f x).1 =
-        (K.adaptiveFanFirstVertex U hU f).1 ∧
+    ((K.adaptiveFanFaceMap U hU f x).val =
+        (K.adaptiveFanFirstVertex U hU f).val ∧
       extendFaceCoordinates (K.adaptiveFanFaceVertices U hU f) x =
-        Pi.single (K.adaptiveFanFirstVertex U hU f).1 1) ∨
-    ((K.adaptiveFanFaceMap U hU f x).1 =
-        (K.adaptiveFanSecondVertex U hU f).1 ∧
+        Pi.single (K.adaptiveFanFirstVertex U hU f).val 1) ∨
+    ((K.adaptiveFanFaceMap U hU f x).val =
+        (K.adaptiveFanSecondVertex U hU f).val ∧
       extendFaceCoordinates (K.adaptiveFanFaceVertices U hU f) x =
-        Pi.single (K.adaptiveFanSecondVertex U hU f).1 1) := by
+        Pi.single (K.adaptiveFanSecondVertex U hU f).val 1) := by
   have hsum := K.adaptiveFanBaseWeights_sum_of_center_eq_zero U hU f x hxCenter
-  have hxFirstNonneg := x.2.1 (K.adaptiveFanFirstVertex U hU f)
-  have hxSecondNonneg := x.2.1 (K.adaptiveFanSecondVertex U hU f)
+  have hxFirstNonneg := x.property.1 (K.adaptiveFanFirstVertex U hU f)
+  have hxSecondNonneg := x.property.1 (K.adaptiveFanSecondVertex U hU f)
   by_cases hxFirst : x (K.adaptiveFanFirstVertex U hU f) = 0
   · right
     have hxSecond : x (K.adaptiveFanSecondVertex U hU f) = 1 := by linarith
@@ -2581,9 +2573,9 @@ theorem adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
     · rw [hxVertex, K.adaptiveFanFaceMap_vertex U hU f]
     · rw [hxVertex]
       funext v
-      by_cases hv : v = (K.adaptiveFanSecondVertex U hU f).1
+      by_cases hv : v = (K.adaptiveFanSecondVertex U hU f).val
       · subst v
-        simp only [extendFaceCoordinates, (K.adaptiveFanSecondVertex U hU f).2, ↓reduceDIte,
+        simp only [extendFaceCoordinates, (K.adaptiveFanSecondVertex U hU f).property, ↓reduceDIte,
           Subtype.coe_eta,
     stdSimplex.vertex_coe, Pi.single_eq_same]
       · by_cases hmem : v ∈ K.adaptiveFanFaceVertices U hU f
@@ -2618,9 +2610,9 @@ theorem adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
     · rw [hxVertex, K.adaptiveFanFaceMap_vertex U hU f]
     · rw [hxVertex]
       funext v
-      by_cases hv : v = (K.adaptiveFanFirstVertex U hU f).1
+      by_cases hv : v = (K.adaptiveFanFirstVertex U hU f).val
       · subst v
-        simp only [extendFaceCoordinates, (K.adaptiveFanFirstVertex U hU f).2, ↓reduceDIte,
+        simp only [extendFaceCoordinates, (K.adaptiveFanFirstVertex U hU f).property, ↓reduceDIte,
           Subtype.coe_eta,
     stdSimplex.vertex_coe, Pi.single_eq_same]
       · by_cases hmem : v ∈ K.adaptiveFanFaceVertices U hU f
@@ -2640,7 +2632,7 @@ theorem adaptiveFanFaceMap_mem_boundaryVertices_of_center_zero_of_not_base_weigh
     (hxCenter : x (K.adaptiveFanCenterVertex U hU f) = 0)
     (hxPos : ¬(0 < x (K.adaptiveFanFirstVertex U hU f) ∧
       0 < x (K.adaptiveFanSecondVertex U hU f))) :
-    (K.adaptiveFanFaceMap U hU f x).1 ∈ K.boundaryVertices U hU f.1 := by
+    (K.adaptiveFanFaceMap U hU f x).val ∈ K.boundaryVertices U hU f.1 := by
   rcases K.adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
       U hU f x hxCenter hxPos with hxEnd | hxEnd
   · rw [hxEnd.1]
@@ -2676,14 +2668,14 @@ theorem adaptiveFanBaseWeights_pos_of_faceMap_eq_of_same_tile
       0 < x (K.adaptiveFanSecondVertex U hU f)) :
     0 < y (K.adaptiveFanFirstVertex U hU g) ∧
       0 < y (K.adaptiveFanSecondVertex U hU g) := by
-  have hactual : (K.adaptiveFanFaceMap U hU f x).1 =
-      (K.adaptiveFanFaceMap U hU g y).1 :=
+  have hactual : (K.adaptiveFanFaceMap U hU f x).val =
+      (K.adaptiveFanFaceMap U hU g y).val :=
     congrArg Subtype.val hxy
   by_contra hyPos
   have hyMark :=
     K.adaptiveFanFaceMap_mem_boundaryVertices_of_center_zero_of_not_base_weights_pos
       U hU g y hyCenter hyPos
-  have hyMark' : (K.adaptiveFanFaceMap U hU g y).1 ∈
+  have hyMark' : (K.adaptiveFanFaceMap U hU g y).val ∈
       K.boundaryVertices U hU f.1 := by
     rw [hfg]
     exact hyMark
@@ -2704,8 +2696,8 @@ theorem adaptiveFanExtendedCoordinates_eq_of_faceMap_eq_of_same_tile_of_center_e
     (hyCenter : y (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) = 0) :
     extendFaceCoordinates (K.adaptiveFanFaceVertices U hU ⟨t, i, a⟩) x =
       extendFaceCoordinates (K.adaptiveFanFaceVertices U hU ⟨t, j, b⟩) y := by
-  have hactual : (K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x).1 =
-      (K.adaptiveFanFaceMap U hU ⟨t, j, b⟩ y).1 :=
+  have hactual : (K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x).val =
+      (K.adaptiveFanFaceMap U hU ⟨t, j, b⟩ y).val :=
     congrArg Subtype.val hxy
   by_cases hxPos :
       0 < x (K.adaptiveFanFirstVertex U hU ⟨t, i, a⟩) ∧
@@ -2727,7 +2719,7 @@ theorem adaptiveFanExtendedCoordinates_eq_of_faceMap_eq_of_same_tile_of_center_e
     rfl
   · rcases K.adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
         U hU ⟨t, i, a⟩ x hxCenter hxPos with hxEnd | hxEnd
-    · have hxMark : (K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x).1 ∈
+    · have hxMark : (K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x).val ∈
           K.boundaryVertices U hU t := by
         rw [hxEnd.1]
         exact ((K.mem_boundaryEdgeVertices_iff U hU t i _).mp
@@ -2739,15 +2731,15 @@ theorem adaptiveFanExtendedCoordinates_eq_of_faceMap_eq_of_same_tile_of_center_e
           U hU ⟨t, j, b⟩ ⟨t, i, a⟩ rfl hxy.symm hyCenter hxCenter hyPos)
       rcases K.adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
           U hU ⟨t, j, b⟩ y hyCenter hyNot with hyEnd | hyEnd
-      · have hv : (K.adaptiveFanFirstVertex U hU ⟨t, i, a⟩).1 =
-            (K.adaptiveFanFirstVertex U hU ⟨t, j, b⟩).1 :=
+      · have hv : (K.adaptiveFanFirstVertex U hU ⟨t, i, a⟩).val =
+            (K.adaptiveFanFirstVertex U hU ⟨t, j, b⟩).val :=
           hxEnd.1.symm.trans (hactual.trans hyEnd.1)
         rw [hxEnd.2, hyEnd.2, hv]
-      · have hv : (K.adaptiveFanFirstVertex U hU ⟨t, i, a⟩).1 =
-            (K.adaptiveFanSecondVertex U hU ⟨t, j, b⟩).1 :=
+      · have hv : (K.adaptiveFanFirstVertex U hU ⟨t, i, a⟩).val =
+            (K.adaptiveFanSecondVertex U hU ⟨t, j, b⟩).val :=
           hxEnd.1.symm.trans (hactual.trans hyEnd.1)
         rw [hxEnd.2, hyEnd.2, hv]
-    · have hxMark : (K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x).1 ∈
+    · have hxMark : (K.adaptiveFanFaceMap U hU ⟨t, i, a⟩ x).val ∈
           K.boundaryVertices U hU t := by
         rw [hxEnd.1]
         exact ((K.mem_boundaryEdgeVertices_iff U hU t i _).mp
@@ -2759,12 +2751,12 @@ theorem adaptiveFanExtendedCoordinates_eq_of_faceMap_eq_of_same_tile_of_center_e
           U hU ⟨t, j, b⟩ ⟨t, i, a⟩ rfl hxy.symm hyCenter hxCenter hyPos)
       rcases K.adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
           U hU ⟨t, j, b⟩ y hyCenter hyNot with hyEnd | hyEnd
-      · have hv : (K.adaptiveFanSecondVertex U hU ⟨t, i, a⟩).1 =
-            (K.adaptiveFanFirstVertex U hU ⟨t, j, b⟩).1 :=
+      · have hv : (K.adaptiveFanSecondVertex U hU ⟨t, i, a⟩).val =
+            (K.adaptiveFanFirstVertex U hU ⟨t, j, b⟩).val :=
           hxEnd.1.symm.trans (hactual.trans hyEnd.1)
         rw [hxEnd.2, hyEnd.2, hv]
-      · have hv : (K.adaptiveFanSecondVertex U hU ⟨t, i, a⟩).1 =
-            (K.adaptiveFanSecondVertex U hU ⟨t, j, b⟩).1 :=
+      · have hv : (K.adaptiveFanSecondVertex U hU ⟨t, i, a⟩).val =
+            (K.adaptiveFanSecondVertex U hU ⟨t, j, b⟩).val :=
           hxEnd.1.symm.trans (hactual.trans hyEnd.1)
         rw [hxEnd.2, hyEnd.2, hv]
 
@@ -2784,49 +2776,49 @@ theorem adaptiveFanExtendedCoordinates_eq_of_faceMap_eq_of_same_tile
     U hU t i j a b hxy
   have hxSum := K.adaptiveFanWeights_sum U hU ⟨t, i, a⟩ x
   have hySum := K.adaptiveFanWeights_sum U hU ⟨t, j, b⟩ y
-  have hxFirstNonneg := x.2.1 (K.adaptiveFanFirstVertex U hU ⟨t, i, a⟩)
-  have hxSecondNonneg := x.2.1 (K.adaptiveFanSecondVertex U hU ⟨t, i, a⟩)
-  have hyFirstNonneg := y.2.1 (K.adaptiveFanFirstVertex U hU ⟨t, j, b⟩)
-  have hySecondNonneg := y.2.1 (K.adaptiveFanSecondVertex U hU ⟨t, j, b⟩)
-  have hxCenterLe : x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) ≤ 1 := by
+  have hxFirstNonneg := x.property.1 (K.adaptiveFanFirstVertex U hU ⟨t, i, a⟩)
+  have hxSecondNonneg := x.property.1 (K.adaptiveFanSecondVertex U hU ⟨t, i, a⟩)
+  have hyFirstNonneg := y.property.1 (K.adaptiveFanFirstVertex U hU ⟨t, j, b⟩)
+  have hySecondNonneg := y.property.1 (K.adaptiveFanSecondVertex U hU ⟨t, j, b⟩)
+  have hxCenterLe : x.val (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) ≤ 1 := by
     linarith
-  have hyCenterLe : y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) ≤ 1 := by
+  have hyCenterLe : y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) ≤ 1 := by
     linarith
-  by_cases hxOne : x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) = 1
-  · have hyOne : y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) = 1 :=
+  by_cases hxOne : x.val (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) = 1
+  · have hyOne : y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) = 1 :=
       hc.symm.trans hxOne
-    have hxFirstZero : x.1 (K.adaptiveFanFirstVertex U hU ⟨t, i, a⟩) = 0 := by
+    have hxFirstZero : x.val (K.adaptiveFanFirstVertex U hU ⟨t, i, a⟩) = 0 := by
       linarith
-    have hxSecondZero : x.1 (K.adaptiveFanSecondVertex U hU ⟨t, i, a⟩) = 0 := by
+    have hxSecondZero : x.val (K.adaptiveFanSecondVertex U hU ⟨t, i, a⟩) = 0 := by
       linarith
-    have hyFirstZero : y.1 (K.adaptiveFanFirstVertex U hU ⟨t, j, b⟩) = 0 := by
+    have hyFirstZero : y.val (K.adaptiveFanFirstVertex U hU ⟨t, j, b⟩) = 0 := by
       linarith
-    have hySecondZero : y.1 (K.adaptiveFanSecondVertex U hU ⟨t, j, b⟩) = 0 := by
+    have hySecondZero : y.val (K.adaptiveFanSecondVertex U hU ⟨t, j, b⟩) = 0 := by
       linarith
     rw [K.extendFaceCoordinates_adaptiveFanFace U hU ⟨t, i, a⟩ x,
       K.extendFaceCoordinates_adaptiveFanFace U hU ⟨t, j, b⟩ y]
     change
-      (Pi.single (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩).1
-          (x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)) : K.realization → ℝ) +
-        (Pi.single (K.adaptiveFanFirstVertex U hU ⟨t, i, a⟩).1
-          (x.1 (K.adaptiveFanFirstVertex U hU ⟨t, i, a⟩)) : K.realization → ℝ) +
-        (Pi.single (K.adaptiveFanSecondVertex U hU ⟨t, i, a⟩).1
-          (x.1 (K.adaptiveFanSecondVertex U hU ⟨t, i, a⟩)) : K.realization → ℝ) =
-      (Pi.single (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩).1
-          (y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)) : K.realization → ℝ) +
-        (Pi.single (K.adaptiveFanFirstVertex U hU ⟨t, j, b⟩).1
-          (y.1 (K.adaptiveFanFirstVertex U hU ⟨t, j, b⟩)) : K.realization → ℝ) +
-        (Pi.single (K.adaptiveFanSecondVertex U hU ⟨t, j, b⟩).1
-          (y.1 (K.adaptiveFanSecondVertex U hU ⟨t, j, b⟩)) : K.realization → ℝ)
+      (Pi.single (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩).val
+          (x.val (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)) : K.realization → ℝ) +
+        (Pi.single (K.adaptiveFanFirstVertex U hU ⟨t, i, a⟩).val
+          (x.val (K.adaptiveFanFirstVertex U hU ⟨t, i, a⟩)) : K.realization → ℝ) +
+        (Pi.single (K.adaptiveFanSecondVertex U hU ⟨t, i, a⟩).val
+          (x.val (K.adaptiveFanSecondVertex U hU ⟨t, i, a⟩)) : K.realization → ℝ) =
+      (Pi.single (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩).val
+          (y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)) : K.realization → ℝ) +
+        (Pi.single (K.adaptiveFanFirstVertex U hU ⟨t, j, b⟩).val
+          (y.val (K.adaptiveFanFirstVertex U hU ⟨t, j, b⟩)) : K.realization → ℝ) +
+        (Pi.single (K.adaptiveFanSecondVertex U hU ⟨t, j, b⟩).val
+          (y.val (K.adaptiveFanSecondVertex U hU ⟨t, j, b⟩)) : K.realization → ℝ)
     rw [hxOne, hyOne, hxFirstZero, hxSecondZero, hyFirstZero, hySecondZero]
     simp only [Pi.single_zero, add_zero]
     rfl
-  · have hxCenter : x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) < 1 :=
+  · have hxCenter : x.val (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩) < 1 :=
       lt_of_le_of_ne hxCenterLe hxOne
-    have hyOne : y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) ≠ 1 := by
+    have hyOne : y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) ≠ 1 := by
       intro h
       exact hxOne (hc.trans h)
-    have hyCenter : y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) < 1 :=
+    have hyCenter : y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩) < 1 :=
       lt_of_le_of_ne hyCenterLe hyOne
     have hbaseMap := K.adaptiveFanNormalizedBaseFaceMap_eq_of_same_tile
       U hU t i j a b hxy hxCenter hyCenter
@@ -2837,26 +2829,26 @@ theorem adaptiveFanExtendedCoordinates_eq_of_faceMap_eq_of_same_tile
           (K.adaptiveFanNormalizedBasePoint_apply_center U hU ⟨t, j, b⟩ y hyCenter)
     calc
       extendFaceCoordinates (K.adaptiveFanFaceVertices U hU ⟨t, i, a⟩) x =
-          Pi.single (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩).1
-              (x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)) +
-            (1 - x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)) •
+          Pi.single (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩).val
+              (x.val (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)) +
+            (1 - x.val (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)) •
               extendFaceCoordinates (K.adaptiveFanFaceVertices U hU ⟨t, i, a⟩)
                 (K.adaptiveFanNormalizedBasePoint U hU ⟨t, i, a⟩ x hxCenter) :=
         K.extendFaceCoordinates_eq_center_add_smul_normalizedBase
           U hU ⟨t, i, a⟩ x hxCenter
-      _ = Pi.single (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩).1
-              (y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)) +
-            (1 - y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)) •
+      _ = Pi.single (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩).val
+              (y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)) +
+            (1 - y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)) •
               extendFaceCoordinates (K.adaptiveFanFaceVertices U hU ⟨t, j, b⟩)
                 (K.adaptiveFanNormalizedBasePoint U hU ⟨t, j, b⟩ y hyCenter) := by
         change Pi.single (K.adaptiveFaceCenter U t)
-              (x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)) +
-            (1 - x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)) •
+              (x.val (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)) +
+            (1 - x.val (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)) •
               extendFaceCoordinates (K.adaptiveFanFaceVertices U hU ⟨t, i, a⟩)
                 (K.adaptiveFanNormalizedBasePoint U hU ⟨t, i, a⟩ x hxCenter) =
           Pi.single (K.adaptiveFaceCenter U t)
-              (y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)) +
-            (1 - y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)) •
+              (y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)) +
+            (1 - y.val (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)) •
               extendFaceCoordinates (K.adaptiveFanFaceVertices U hU ⟨t, j, b⟩)
                 (K.adaptiveFanNormalizedBasePoint U hU ⟨t, j, b⟩ y hyCenter)
         rw [hc, hbaseCoords]
@@ -2880,8 +2872,8 @@ theorem adaptiveFanExtendedCoordinates_eq_of_faceMap_eq_of_tile_ne
     K.adaptiveFanCenterWeight_eq_zero_of_faceMap_eq_of_tile_ne U hU hfg hxy
   have hyCenter :=
     K.adaptiveFanCenterWeight_eq_zero_of_faceMap_eq_of_tile_ne U hU hfg.symm hxy.symm
-  have hactual : (K.adaptiveFanFaceMap U hU f x).1 =
-      (K.adaptiveFanFaceMap U hU g y).1 := congrArg Subtype.val hxy
+  have hactual : (K.adaptiveFanFaceMap U hU f x).val =
+      (K.adaptiveFanFaceMap U hU g y).val := congrArg Subtype.val hxy
   let xPos := 0 < x (K.adaptiveFanFirstVertex U hU f) ∧
     0 < x (K.adaptiveFanSecondVertex U hU f)
   let yPos := 0 < y (K.adaptiveFanFirstVertex U hU g) ∧
@@ -2896,33 +2888,33 @@ theorem adaptiveFanExtendedCoordinates_eq_of_faceMap_eq_of_tile_ne
     · rcases K.adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
           U hU g y hyCenter hyPos with hyEnd | hyEnd
       all_goals
-        have hyCarrierG : (K.adaptiveFanFaceMap U hU g y).1 ∈
+        have hyCarrierG : (K.adaptiveFanFaceMap U hU g y).val ∈
             K.adaptiveFaceCarrier U g.1 :=
           K.range_adaptiveFanFaceMap_subset_tile U hU g (Set.mem_range_self y)
-        have hyCarrierF : (K.adaptiveFanFaceMap U hU g y).1 ∈
+        have hyCarrierF : (K.adaptiveFanFaceMap U hU g y).val ∈
             K.adaptiveFaceCarrier U f.1 := by
           rw [← hactual]
           exact K.range_adaptiveFanFaceMap_subset_tile U hU f (Set.mem_range_self x)
-      · have hyMarkG : (K.adaptiveFanFaceMap U hU g y).1 ∈
+      · have hyMarkG : (K.adaptiveFanFaceMap U hU g y).val ∈
             K.boundaryVertices U hU g.1 := by
           rw [hyEnd.1]
           exact ((K.mem_boundaryEdgeVertices_iff U hU g.1 g.2.1 _).mp
             (K.adaptiveEdgeIntervalFirst_mem_boundaryEdgeVertices U hU
               g.1 g.2.1 g.2.2)).1
-        have hyMarkF : (K.adaptiveFanFaceMap U hU g y).1 ∈
+        have hyMarkF : (K.adaptiveFanFaceMap U hU g y).val ∈
             K.boundaryVertices U hU f.1 :=
           (K.mem_boundaryVertices_iff_of_mem_adaptiveFaceCarrier_inter U hU
             g.1 f.1 hyCarrierG hyCarrierF).mp hyMarkG
         exact False.elim
           (K.adaptiveFanFaceMap_not_mem_boundaryVertices_of_base_weights_pos
             U hU f x hxCenter hxPos.1 hxPos.2 (hactual ▸ hyMarkF))
-      · have hyMarkG : (K.adaptiveFanFaceMap U hU g y).1 ∈
+      · have hyMarkG : (K.adaptiveFanFaceMap U hU g y).val ∈
             K.boundaryVertices U hU g.1 := by
           rw [hyEnd.1]
           exact ((K.mem_boundaryEdgeVertices_iff U hU g.1 g.2.1 _).mp
             (K.adaptiveEdgeIntervalSecond_mem_boundaryEdgeVertices U hU
               g.1 g.2.1 g.2.2)).1
-        have hyMarkF : (K.adaptiveFanFaceMap U hU g y).1 ∈
+        have hyMarkF : (K.adaptiveFanFaceMap U hU g y).val ∈
             K.boundaryVertices U hU f.1 :=
           (K.mem_boundaryVertices_iff_of_mem_adaptiveFaceCarrier_inter U hU
             g.1 f.1 hyCarrierG hyCarrierF).mp hyMarkG
@@ -2931,20 +2923,20 @@ theorem adaptiveFanExtendedCoordinates_eq_of_faceMap_eq_of_tile_ne
             U hU f x hxCenter hxPos.1 hxPos.2 (hactual ▸ hyMarkF))
   · rcases K.adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
         U hU f x hxCenter hxPos with hxEnd | hxEnd
-    · have hxMarkF : (K.adaptiveFanFaceMap U hU f x).1 ∈
+    · have hxMarkF : (K.adaptiveFanFaceMap U hU f x).val ∈
           K.boundaryVertices U hU f.1 := by
         rw [hxEnd.1]
         exact ((K.mem_boundaryEdgeVertices_iff U hU f.1 f.2.1 _).mp
           (K.adaptiveEdgeIntervalFirst_mem_boundaryEdgeVertices U hU
             f.1 f.2.1 f.2.2)).1
-      have hxCarrierF : (K.adaptiveFanFaceMap U hU f x).1 ∈
+      have hxCarrierF : (K.adaptiveFanFaceMap U hU f x).val ∈
           K.adaptiveFaceCarrier U f.1 :=
         K.range_adaptiveFanFaceMap_subset_tile U hU f (Set.mem_range_self x)
-      have hxCarrierG : (K.adaptiveFanFaceMap U hU f x).1 ∈
+      have hxCarrierG : (K.adaptiveFanFaceMap U hU f x).val ∈
           K.adaptiveFaceCarrier U g.1 := by
         rw [hactual]
         exact K.range_adaptiveFanFaceMap_subset_tile U hU g (Set.mem_range_self y)
-      have hxMarkG : (K.adaptiveFanFaceMap U hU f x).1 ∈
+      have hxMarkG : (K.adaptiveFanFaceMap U hU f x).val ∈
           K.boundaryVertices U hU g.1 :=
         (K.mem_boundaryVertices_iff_of_mem_adaptiveFaceCarrier_inter U hU
           f.1 g.1 hxCarrierF hxCarrierG).mp hxMarkF
@@ -2954,28 +2946,28 @@ theorem adaptiveFanExtendedCoordinates_eq_of_faceMap_eq_of_tile_ne
           U hU g y hyCenter hyPos.1 hyPos.2 (hactual ▸ hxMarkG)
       rcases K.adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
           U hU g y hyCenter hyNot with hyEnd | hyEnd
-      · have hv : (K.adaptiveFanFirstVertex U hU f).1 =
-            (K.adaptiveFanFirstVertex U hU g).1 :=
+      · have hv : (K.adaptiveFanFirstVertex U hU f).val =
+            (K.adaptiveFanFirstVertex U hU g).val :=
           hxEnd.1.symm.trans (hactual.trans hyEnd.1)
         rw [hxEnd.2, hyEnd.2, hv]
-      · have hv : (K.adaptiveFanFirstVertex U hU f).1 =
-            (K.adaptiveFanSecondVertex U hU g).1 :=
+      · have hv : (K.adaptiveFanFirstVertex U hU f).val =
+            (K.adaptiveFanSecondVertex U hU g).val :=
           hxEnd.1.symm.trans (hactual.trans hyEnd.1)
         rw [hxEnd.2, hyEnd.2, hv]
-    · have hxMarkF : (K.adaptiveFanFaceMap U hU f x).1 ∈
+    · have hxMarkF : (K.adaptiveFanFaceMap U hU f x).val ∈
           K.boundaryVertices U hU f.1 := by
         rw [hxEnd.1]
         exact ((K.mem_boundaryEdgeVertices_iff U hU f.1 f.2.1 _).mp
           (K.adaptiveEdgeIntervalSecond_mem_boundaryEdgeVertices U hU
             f.1 f.2.1 f.2.2)).1
-      have hxCarrierF : (K.adaptiveFanFaceMap U hU f x).1 ∈
+      have hxCarrierF : (K.adaptiveFanFaceMap U hU f x).val ∈
           K.adaptiveFaceCarrier U f.1 :=
         K.range_adaptiveFanFaceMap_subset_tile U hU f (Set.mem_range_self x)
-      have hxCarrierG : (K.adaptiveFanFaceMap U hU f x).1 ∈
+      have hxCarrierG : (K.adaptiveFanFaceMap U hU f x).val ∈
           K.adaptiveFaceCarrier U g.1 := by
         rw [hactual]
         exact K.range_adaptiveFanFaceMap_subset_tile U hU g (Set.mem_range_self y)
-      have hxMarkG : (K.adaptiveFanFaceMap U hU f x).1 ∈
+      have hxMarkG : (K.adaptiveFanFaceMap U hU f x).val ∈
           K.boundaryVertices U hU g.1 :=
         (K.mem_boundaryVertices_iff_of_mem_adaptiveFaceCarrier_inter U hU
           f.1 g.1 hxCarrierF hxCarrierG).mp hxMarkF
@@ -2985,12 +2977,12 @@ theorem adaptiveFanExtendedCoordinates_eq_of_faceMap_eq_of_tile_ne
           U hU g y hyCenter hyPos.1 hyPos.2 (hactual ▸ hxMarkG)
       rcases K.adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
           U hU g y hyCenter hyNot with hyEnd | hyEnd
-      · have hv : (K.adaptiveFanSecondVertex U hU f).1 =
-            (K.adaptiveFanFirstVertex U hU g).1 :=
+      · have hv : (K.adaptiveFanSecondVertex U hU f).val =
+            (K.adaptiveFanFirstVertex U hU g).val :=
           hxEnd.1.symm.trans (hactual.trans hyEnd.1)
         rw [hxEnd.2, hyEnd.2, hv]
-      · have hv : (K.adaptiveFanSecondVertex U hU f).1 =
-            (K.adaptiveFanSecondVertex U hU g).1 :=
+      · have hv : (K.adaptiveFanSecondVertex U hU f).val =
+            (K.adaptiveFanSecondVertex U hU g).val :=
           hxEnd.1.symm.trans (hactual.trans hyEnd.1)
         rw [hxEnd.2, hyEnd.2, hv]
 
@@ -3032,11 +3024,11 @@ theorem adaptiveFanFaceMap_eq_of_extendedCoordinates_eq_of_same_tile
   apply Subtype.ext
   funext v
   rw [K.adaptiveFanSourcePoint_val, K.adaptiveFanSourcePoint_val]
-  change (∑ p, x p * (K.adaptiveFanVertexSource U hU ⟨t, i, a⟩ p).1 v) =
-    ∑ p, y p * (K.adaptiveFanVertexSource U hU ⟨t, j, b⟩ p).1 v
+  change (∑ p, x p * (K.adaptiveFanVertexSource U hU ⟨t, i, a⟩ p).val v) =
+    ∑ p, y p * (K.adaptiveFanVertexSource U hU ⟨t, j, b⟩ p).val v
   simpa only [adaptiveFanVertexSource] using
     (sum_extendFaceCoordinates_eq_of_eq x y hxy
-      (fun p ↦ ((K.safeSubdivision t.1).homeo.symm p).1 v))
+      (fun p ↦ ((K.safeSubdivision t.1).homeo.symm p).val v))
 
 /-- The center of one adaptive tile is not a fan vertex of a distinct tile. -/
 theorem adaptiveFaceCenter_not_mem_adaptiveFanFaceVertices_of_ne
@@ -3055,18 +3047,18 @@ theorem adaptiveFanFaceMap_val_eq_weightedVertices_of_center_eq_zero
     (hU : IsOpen U) (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f})
     (hxCenter : x (K.adaptiveFanCenterVertex U hU f) = 0) :
-    (K.adaptiveFanFaceMap U hU f x).1.1 =
-      fun v ↦ ∑ p, x p * p.1.1 v := by
+    (K.adaptiveFanFaceMap U hU f x).val.val =
+      fun v ↦ ∑ p, x p * p.val.val v := by
   classical
   have hsum := K.adaptiveFanBaseWeights_sum_of_center_eq_zero U hU f x hxCenter
-  have hsum' : x.1 (K.adaptiveFanFirstVertex U hU f) +
-      x.1 (K.adaptiveFanSecondVertex U hU f) = 1 := hsum
-  have hxSecondNonneg := x.2.1 (K.adaptiveFanSecondVertex U hU f)
-  have hxSecondLe : x.1 (K.adaptiveFanSecondVertex U hU f) ≤ 1 := by
-    have hxFirstNonneg := x.2.1 (K.adaptiveFanFirstVertex U hU f)
+  have hsum' : x.val (K.adaptiveFanFirstVertex U hU f) +
+      x.val (K.adaptiveFanSecondVertex U hU f) = 1 := hsum
+  have hxSecondNonneg := x.property.1 (K.adaptiveFanSecondVertex U hU f)
+  have hxSecondLe : x.val (K.adaptiveFanSecondVertex U hU f) ≤ 1 := by
+    have hxFirstNonneg := x.property.1 (K.adaptiveFanFirstVertex U hU f)
     linarith
   let r : Set.Icc (0 : ℝ) 1 :=
-    ⟨x.1 (K.adaptiveFanSecondVertex U hU f), hxSecondNonneg, hxSecondLe⟩
+    ⟨x.val (K.adaptiveFanSecondVertex U hU f), hxSecondNonneg, hxSecondLe⟩
   have hpath : K.adaptiveFanBaseSimplexPath U hU f r = x :=
     K.adaptiveFanBaseSimplexPath_eq_of_secondWeight U hU f x r rfl hxCenter
   have hmap : K.adaptiveFanFaceMap U hU f x = K.adaptiveFanBasePath U hU f r := by
@@ -3087,21 +3079,21 @@ theorem adaptiveFanFaceMap_val_eq_weightedVertices_of_center_eq_zero
     Finset.sum_insert hcNot, Finset.sum_insert hpNot, Finset.sum_singleton]
   simp only [AffineMap.lineMap_apply_module, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
     r, c, p, q]
-  have hxCenter' : x.1 (K.adaptiveFanCenterVertex U hU f) = 0 := hxCenter
+  have hxCenter' : x.val (K.adaptiveFanCenterVertex U hU f) = 0 := hxCenter
   change
-    (1 - x.1 (K.adaptiveFanSecondVertex U hU f)) *
-          (K.adaptiveFanFirstVertex U hU f).1.1 v +
-        x.1 (K.adaptiveFanSecondVertex U hU f) *
-          (K.adaptiveFanSecondVertex U hU f).1.1 v =
-      x.1 (K.adaptiveFanCenterVertex U hU f) *
-          (K.adaptiveFanCenterVertex U hU f).1.1 v +
-        (x.1 (K.adaptiveFanFirstVertex U hU f) *
-            (K.adaptiveFanFirstVertex U hU f).1.1 v +
-          x.1 (K.adaptiveFanSecondVertex U hU f) *
-            (K.adaptiveFanSecondVertex U hU f).1.1 v)
+    (1 - x.val (K.adaptiveFanSecondVertex U hU f)) *
+          (K.adaptiveFanFirstVertex U hU f).val.val v +
+        x.val (K.adaptiveFanSecondVertex U hU f) *
+          (K.adaptiveFanSecondVertex U hU f).val.val v =
+      x.val (K.adaptiveFanCenterVertex U hU f) *
+          (K.adaptiveFanCenterVertex U hU f).val.val v +
+        (x.val (K.adaptiveFanFirstVertex U hU f) *
+            (K.adaptiveFanFirstVertex U hU f).val.val v +
+          x.val (K.adaptiveFanSecondVertex U hU f) *
+            (K.adaptiveFanSecondVertex U hU f).val.val v)
   rw [hxCenter', zero_mul, zero_add]
-  have hxFirst : x.1 (K.adaptiveFanFirstVertex U hU f) =
-      1 - x.1 (K.adaptiveFanSecondVertex U hU f) := by
+  have hxFirst : x.val (K.adaptiveFanFirstVertex U hU f) =
+      1 - x.val (K.adaptiveFanSecondVertex U hU f) := by
     linarith [hsum']
   rw [hxFirst]
 
@@ -3118,24 +3110,24 @@ theorem adaptiveFanFaceMap_eq_of_extendedCoordinates_eq_of_tile_ne
     calc
       x (K.adaptiveFanCenterVertex U hU f) =
           extendFaceCoordinates (K.adaptiveFanFaceVertices U hU f) x
-            (K.adaptiveFanCenterVertex U hU f).1 := by
+            (K.adaptiveFanCenterVertex U hU f).val := by
         symm
         exact extendFaceCoordinates_of_mem _ _
-          (K.adaptiveFanCenterVertex U hU f).2
+          (K.adaptiveFanCenterVertex U hU f).property
       _ = extendFaceCoordinates (K.adaptiveFanFaceVertices U hU g) y
-            (K.adaptiveFanCenterVertex U hU f).1 := congrFun hxy _
+            (K.adaptiveFanCenterVertex U hU f).val := congrFun hxy _
       _ = 0 := extendFaceCoordinates_of_notMem _ _
         (K.adaptiveFaceCenter_not_mem_adaptiveFanFaceVertices_of_ne U hU hfg)
   have hyCenter : y (K.adaptiveFanCenterVertex U hU g) = 0 := by
     calc
       y (K.adaptiveFanCenterVertex U hU g) =
           extendFaceCoordinates (K.adaptiveFanFaceVertices U hU g) y
-            (K.adaptiveFanCenterVertex U hU g).1 := by
+            (K.adaptiveFanCenterVertex U hU g).val := by
         symm
         exact extendFaceCoordinates_of_mem _ _
-          (K.adaptiveFanCenterVertex U hU g).2
+          (K.adaptiveFanCenterVertex U hU g).property
       _ = extendFaceCoordinates (K.adaptiveFanFaceVertices U hU f) x
-            (K.adaptiveFanCenterVertex U hU g).1 := congrFun hxy.symm _
+            (K.adaptiveFanCenterVertex U hU g).val := congrFun hxy.symm _
       _ = 0 := extendFaceCoordinates_of_notMem _ _
         (K.adaptiveFaceCenter_not_mem_adaptiveFanFaceVertices_of_ne U hU hfg.symm)
   apply Subtype.ext
@@ -3143,7 +3135,7 @@ theorem adaptiveFanFaceMap_eq_of_extendedCoordinates_eq_of_tile_ne
   rw [K.adaptiveFanFaceMap_val_eq_weightedVertices_of_center_eq_zero U hU f x hxCenter,
     K.adaptiveFanFaceMap_val_eq_weightedVertices_of_center_eq_zero U hU g y hyCenter]
   funext v
-  exact sum_extendFaceCoordinates_eq_of_eq x y hxy (fun p ↦ p.1 v)
+  exact sum_extendFaceCoordinates_eq_of_eq x y hxy (fun p ↦ p.val v)
 
 /-- Equal global barycentric coordinates are sufficient for equality of adaptive fan images. -/
 theorem adaptiveFanFaceMap_eq_of_extendedCoordinates_eq (hU : IsOpen U)

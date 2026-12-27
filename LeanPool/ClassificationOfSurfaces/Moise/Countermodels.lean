@@ -66,7 +66,7 @@ noncomputable def stdSimplexTriangulation :
 /-- The empty-face strategy cannot triangulate a nonempty target. -/
 example {S : Type*} [TopologicalSpace S] [Nonempty S] (T : GeometricTriangulation S) :
     T.faces ≠ ∅ :=
-  Finset.nonempty_iff_ne_empty.mp T.faces_nonempty
+  Finset.ne_empty_iff_nonempty.mp T.faces_nonempty
 
 /-- The `PUnit`/one-vertex junk strategy cannot supply a three-vertex geometric face for a
 nonempty target. -/

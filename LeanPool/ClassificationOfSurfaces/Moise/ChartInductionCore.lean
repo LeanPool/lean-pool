@@ -52,14 +52,14 @@ open InvarianceOfDomain
 private theorem TriangleMesh.baryEval_eq_iff_of_triangles_subset (R : TriangleMesh)
     {F G : Finset (Finset R.Vertex)} (hF : F ⊆ R.triangles) (hG : G ⊆ R.triangles)
     (x : GeometricRealization R.Vertex F) (y : GeometricRealization R.Vertex G) :
-    R.toPlaneComplex.baryEval x.1 = R.toPlaneComplex.baryEval y.1 ↔ x.1 = y.1 := by
+    R.toPlaneComplex.baryEval x.val = R.toPlaneComplex.baryEval y.val ↔ x.val = y.val := by
   let xR : GeometricRealization R.Vertex R.triangles :=
-    ⟨x.1, x.2.1, by
-      obtain ⟨t, ht, hxt⟩ := x.2.2
+    ⟨x.val, x.property.1, by
+      obtain ⟨t, ht, hxt⟩ := x.property.2
       exact ⟨t, hF ht, hxt⟩⟩
   let yR : GeometricRealization R.Vertex R.triangles :=
-    ⟨y.1, y.2.1, by
-      obtain ⟨t, ht, hyt⟩ := y.2.2
+    ⟨y.val, y.property.1, by
+      obtain ⟨t, ht, hyt⟩ := y.property.2
       exact ⟨t, hG ht, hyt⟩⟩
   constructor
   · intro hxy
@@ -255,12 +255,12 @@ theorem restrictFaces_support (p : Finset T.Vertex → Prop)
   · rintro ⟨z, rfl⟩
     let x : T.toIntrinsic.realization := T.toIntrinsic.restrictFacesInclusion p z
     refine ⟨x, ?_, rfl⟩
-    rcases z.2.2 with ⟨t, ht, hzt⟩
+    rcases z.property.2 with ⟨t, ht, hzt⟩
     have ht' := (@Finset.mem_filter _ p decidableP _ _).mp ht
     exact ⟨t, ht'.1, ht'.2, hzt⟩
   · rintro ⟨x, ⟨t, ht, hpt, hxt⟩, rfl⟩
     let z : (T.toIntrinsic.restrictFaces p).realization :=
-      ⟨x.1, x.2.1,
+      ⟨x.val, x.property.1,
         ⟨t, (@Finset.mem_filter _ p decidableP _ _).mpr ⟨ht, hpt⟩, hxt⟩⟩
     exact ⟨z, rfl⟩
 
@@ -366,9 +366,9 @@ def BoundaryFacewiseRegularEmbedding
     (e : GeometricRealization V F → S) : Prop :=
   ∀ t ∈ F, ∃ b : Finset V,
     b ⊆ t ∧ b.card ≤ 2 ∧
-      ∀ x : GeometricRealization V F, (∀ v ∉ t, x.1 v = 0) →
+      ∀ x : GeometricRealization V F, (∀ v ∉ t, x.val v = 0) →
         (e x ∈ (modelWithCornersEuclideanHalfSpace 2).boundary S ↔
-          ∀ v ∉ b, x.1 v = 0)
+          ∀ v ∉ b, x.val v = 0)
 
 /-- In a nondegenerate affine triangle lying in the closed half-plane, the zero-normal locus is
 the convex hull of exactly those vertices on the boundary line.  Affine independence rules out
@@ -379,8 +379,8 @@ theorem planeComplex_baryEval_coordZero_exposed
     ∃ b : Finset K.Vertex,
       b ⊆ t ∧ b.card ≤ 2 ∧
         ∀ x : GeometricRealization K.Vertex K.cells,
-          (∀ v ∉ t, x.1 v = 0) →
-            (K.baryEval x.1 0 = 0 ↔ ∀ v ∉ b, x.1 v = 0) := by
+          (∀ v ∉ t, x.val v = 0) →
+            (K.baryEval x.val 0 = 0 ↔ ∀ v ∉ b, x.val v = 0) := by
   classical
   let b := t.filter fun v ↦ K.position v 0 = 0
   have hbt : b ⊆ t := Finset.filter_subset _ _
@@ -404,8 +404,8 @@ theorem planeComplex_baryEval_coordZero_exposed
         affineSpan ℝ (Set.range fun v : t ↦ K.position v) ≤ H := by
       apply affineSpan_le.mpr
       rintro p ⟨v, rfl⟩
-      change K.position v.1 0 = 0
-      have hvb : v.1 ∈ b := by rw [hbeq]; exact v.2
+      change K.position v.val 0 = 0
+      have hvb : v.val ∈ b := by rw [hbeq]; exact v.property
       exact (Finset.mem_filter.mp hvb).2
     have htopH : (⊤ : AffineSubspace ℝ Plane) ≤ H := by
       rw [← hspanTop]
@@ -419,19 +419,19 @@ theorem planeComplex_baryEval_coordZero_exposed
   intro x hxt
   rw [K.baryEval_eq_sum_of_support hxt]
   have hcoord :
-      (∑ v ∈ t, x.1 v • K.position v : Plane) 0 =
-        ∑ v ∈ t, x.1 v * K.position v 0 := by
+      (∑ v ∈ t, x.val v • K.position v : Plane) 0 =
+        ∑ v ∈ t, x.val v * K.position v 0 := by
     change
       ((PiLp.projₗ 2 (fun _ : Fin 2 ↦ ℝ) 0) : Plane →ₗ[ℝ] ℝ)
-          (∑ v ∈ t, x.1 v • K.position v) =
-        ∑ v ∈ t, x.1 v * K.position v 0
+          (∑ v ∈ t, x.val v • K.position v) =
+        ∑ v ∈ t, x.val v * K.position v 0
     simp only [Fin.isValue, map_sum, map_smul, PiLp.projₗ_apply, smul_eq_mul]
   rw [hcoord]
   constructor
   · intro hsum
-    have hterms : ∀ v ∈ t, x.1 v * K.position v 0 = 0 :=
+    have hterms : ∀ v ∈ t, x.val v * K.position v 0 = 0 :=
       (Finset.sum_eq_zero_iff_of_nonneg
-        (fun v hv ↦ mul_nonneg (x.2.1.1 v) (hnonneg v hv))).mp hsum
+        (fun v hv ↦ mul_nonneg (x.property.1.1 v) (hnonneg v hv))).mp hsum
     intro v hvb
     by_cases hvt : v ∈ t
     · have hvpos : K.position v 0 ≠ 0 := by
@@ -456,7 +456,7 @@ theorem TriangleMesh.boundaryFacewiseRegularEmbedding_chart
     BoundaryFacewiseRegularEmbedding M.triangles
       (fun x ↦
         (c.chart.symm
-          (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).1) := by
+          (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).val) := by
   classical
   intro t ht
   by_cases hk : c.kind = ChartKind.disk
@@ -467,13 +467,13 @@ theorem TriangleMesh.boundaryFacewiseRegularEmbedding_chart
       exact False.elim <|
         (hc.1 hk
           (c.chart.symm
-            (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).1
+            (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).val
           (c.chart.symm
-            (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).2) hx
+            (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).property) hx
     · intro hx
-      have hzero : ∀ v, x.1 v = 0 :=
+      have hzero : ∀ v, x.val v = 0 :=
         fun v ↦ hx v (Finset.notMem_empty v)
-      have hsum := x.2.1.2
+      have hsum := x.property.1.2
       simp only [hzero, Finset.sum_const_zero] at hsum
       norm_num at hsum
   · have hkHalf : c.kind = ChartKind.halfDisk := by
@@ -503,9 +503,9 @@ theorem TriangleMesh.boundaryFacewiseRegularEmbedding_chart
     have hchart :=
       hc.2 hkHalf
         (c.chart.symm
-          (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).1
+          (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).val
         (c.chart.symm
-          (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).2
+          (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).property
     have happly :=
       c.chart.apply_symm_apply
         (M.coordinateEmbedInto c.kind.modelRegion hmodel x)
@@ -515,13 +515,13 @@ theorem TriangleMesh.boundaryFacewiseRegularEmbedding_chart
     let x' :
         GeometricRealization M.toPlaneComplex.Vertex
           M.toPlaneComplex.cells :=
-      ⟨x.1, x.2.1, by
+      ⟨x.val, x.property.1, by
         rw [M.toPlaneComplex_cells]
-        exact x.2.2⟩
+        exact x.property.2⟩
     have hb' := hb x' hxt
     change
-      M.toPlaneComplex.baryEval x.1 0 = 0 ↔
-        ∀ v ∉ b, x.1 v = 0 at hb'
+      M.toPlaneComplex.baryEval x.val 0 = 0 ↔
+        ∀ v ∉ b, x.val v = 0 at hb'
     exact hchart.trans hb'
 
 /-- Boundary-face regularity depends only on which source points map to the ambient boundary. -/
@@ -568,9 +568,9 @@ theorem boundaryFacewiseRegularEmbedding_relabel
   intro x hxs
   let xA : GeometricRealization A F :=
     (relabelGeometricRealizationHomeomorph ι F).symm x
-  have hxAs : ∀ v ∉ s, xA.1 v = 0 := by
+  have hxAs : ∀ v ∉ s, xA.val v = 0 := by
     intro v hv
-    rw [show xA.1 v = x.1 (ι v) by
+    rw [show xA.val v = x.val (ι v) by
       exact pullGeometricRealization_apply ι F x v]
     apply hxs
     intro hvmap
@@ -579,7 +579,7 @@ theorem boundaryFacewiseRegularEmbedding_relabel
   have hboundary := hb xA hxAs
   change e xA ∈
       (modelWithCornersEuclideanHalfSpace 2).boundary S ↔
-    ∀ w ∉ b', x.1 w = 0
+    ∀ w ∉ b', x.val w = 0
   refine hboundary.trans ?_
   constructor
   · intro hx w hwb
@@ -594,7 +594,7 @@ theorem boundaryFacewiseRegularEmbedding_relabel
       rw [← congrFun hpush w]
       exact pushGeometricRealization_apply_of_notMem_range ι F xA hwRange
   · intro hx v hvb
-    change (pullGeometricRealization ι F x).1 v = 0
+    change (pullGeometricRealization ι F x).val v = 0
     rw [pullGeometricRealization_apply ι F x v]
     apply hx (ι v)
     intro hmem
@@ -607,9 +607,9 @@ theorem IntrinsicTwoComplex.Subdivision.affineIndependent_vertexImages
     {K : IntrinsicTwoComplex} (R : K.Subdivision)
     (t : R.refined.Face) :
     AffineIndependent ℝ
-      (fun v : t.1 ↦ (R.homeo (R.refined.facePoint t v)).1) := by
+      (fun v : t.val ↦ (R.homeo (R.refined.facePoint t v)).val) := by
   classical
-  obtain ⟨a, ha⟩ := R.affineOnFace t.1 t.2
+  obtain ⟨a, ha⟩ := R.affineOnFace t.val t.property
   let f : Plane →ᵃ[ℝ] (K.Vertex → ℝ) :=
     a.comp (R.refined.facePlaneInverseAffine t)
   have hfInj :
@@ -628,22 +628,22 @@ theorem IntrinsicTwoComplex.Subdivision.affineIndependent_vertexImages
     let Y : R.refined.ClosedFace t :=
       (R.refined.facePlaneHomeomorph t).symm yp
     have hXval :
-        X.1.1 = R.refined.facePlaneInverseAffine t x := by
+        X.val.val = R.refined.facePlaneInverseAffine t x := by
       simpa only [X, xp] using
         R.refined.facePlaneHomeomorph_symm_val t xp
     have hYval :
-        Y.1.1 = R.refined.facePlaneInverseAffine t y := by
+        Y.val.val = R.refined.facePlaneInverseAffine t y := by
       simpa only [Y, yp] using
         R.refined.facePlaneHomeomorph_symm_val t yp
-    have hRX : (R.homeo X.1).1 = f x := by
-      rw [ha X.1 X.2]
-      change a X.1.1 = a (R.refined.facePlaneInverseAffine t x)
+    have hRX : (R.homeo X.val).val = f x := by
+      rw [ha X.val X.property]
+      change a X.val.val = a (R.refined.facePlaneInverseAffine t x)
       rw [hXval]
-    have hRY : (R.homeo Y.1).1 = f y := by
-      rw [ha Y.1 Y.2]
-      change a Y.1.1 = a (R.refined.facePlaneInverseAffine t y)
+    have hRY : (R.homeo Y.val).val = f y := by
+      rw [ha Y.val Y.property]
+      change a Y.val.val = a (R.refined.facePlaneInverseAffine t y)
       rw [hYval]
-    have hRXY : R.homeo X.1 = R.homeo Y.1 := by
+    have hRXY : R.homeo X.val = R.homeo Y.val := by
       apply Subtype.ext
       rw [hRX, hRY]
       exact hxy
@@ -665,11 +665,11 @@ theorem IntrinsicTwoComplex.Subdivision.affineIndependent_vertexImages
   funext i
   change
     (R.homeo
-        (R.refined.facePoint t (R.refined.faceVertexEquiv t i))).1 =
+        (R.refined.facePoint t (R.refined.faceVertexEquiv t i))).val =
       f (standardTriangleVertex i)
   rw [ha _ (R.refined.facePoint_mem_faceCarrier t _)]
   change
-    a (R.refined.facePoint t (R.refined.faceVertexEquiv t i)).1 =
+    a (R.refined.facePoint t (R.refined.faceVertexEquiv t i)).val =
       a (R.refined.facePlaneInverseAffine t (standardTriangleVertex i))
   rw [R.refined.facePlaneInverseAffine_standardVertex,
     R.refined.facePoint_val]
@@ -680,18 +680,18 @@ coordinate vectors. -/
 theorem IntrinsicTwoComplex.mem_convexHull_unitVectors_of_mem_faceCarrier
     (K : IntrinsicTwoComplex) (b : Finset K.Vertex)
     (x : K.realization) (hx : x ∈ K.faceCarrier b) :
-    x.1 ∈ convexHull ℝ
+    x.val ∈ convexHull ℝ
       (((b.image fun v ↦ Pi.single v 1 : Finset (K.Vertex → ℝ))) :
         Set (K.Vertex → ℝ)) := by
   classical
-  have hsum : ∑ v ∈ b, x.1 v = 1 := by
+  have hsum : ∑ v ∈ b, x.val v = 1 := by
     calc
-      ∑ v ∈ b, x.1 v = ∑ v, x.1 v :=
+      ∑ v ∈ b, x.val v = ∑ v, x.val v :=
         Finset.sum_subset (Finset.subset_univ b)
           (fun v _ hv ↦ hx v hv)
-      _ = 1 := x.2.1.2
+      _ = 1 := x.property.1.2
   have hcenter :
-      b.centerMass x.1 (fun v ↦ Pi.single v 1) = x.1 := by
+      b.centerMass x.val (fun v ↦ Pi.single v 1) = x.val := by
     rw [Finset.centerMass_eq_of_sum_1 _ _ hsum]
     funext w
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
@@ -708,7 +708,7 @@ theorem IntrinsicTwoComplex.mem_convexHull_unitVectors_of_mem_faceCarrier
       simp [hvw]
   rw [← hcenter]
   apply Finset.centerMass_mem_convexHull b
-  · exact fun v _ ↦ x.2.1.1 v
+  · exact fun v _ ↦ x.property.1.1 v
   · rw [hsum]
     norm_num
   · intro v hv
@@ -738,7 +738,7 @@ theorem boundaryFacewiseRegular_refine
   have hb't : b' ⊆ t := by
     intro v hv
     obtain ⟨w, hwd, rfl⟩ := Finset.mem_map.mp hv
-    exact w.2
+    exact w.property
   have hdcard : d.card ≤ 2 := by
     by_contra hd
     have htcard : Fintype.card t = 3 := by
@@ -758,7 +758,7 @@ theorem boundaryFacewiseRegular_refine
     let B : Finset (T.toIntrinsic.Vertex → ℝ) :=
       b.image fun v ↦ Pi.single v 1
     have hspan :
-        Set.range (fun v : t ↦ (q v).1) ⊆
+        Set.range (fun v : t ↦ (q v).val) ⊆
           affineSpan ℝ (B : Set (T.toIntrinsic.Vertex → ℝ)) := by
       rintro z ⟨v, rfl⟩
       apply convexHull_subset_affineSpan
@@ -771,15 +771,15 @@ theorem boundaryFacewiseRegular_refine
           (fun v : t ↦
             (R.homeo
               (R.refined.facePoint
-                (⟨t, ht⟩ : R.refined.Face) v)).1) :=
+                (⟨t, ht⟩ : R.refined.Face) v)).val) :=
       IntrinsicTwoComplex.Subdivision.affineIndependent_vertexImages R
         (⟨t, ht⟩ : R.refined.Face)
     let A : Finset (T.toIntrinsic.Vertex → ℝ) :=
-      Finset.univ.image fun v : t ↦ (q v).1
-    have hqInjective : Function.Injective (fun v : t ↦ (q v).1) :=
+      Finset.univ.image fun v : t ↦ (q v).val
+    have hqInjective : Function.Injective (fun v : t ↦ (q v).val) :=
       hAI.injective
     let toA : t → A := fun v ↦
-      ⟨(q v).1, Finset.mem_image.mpr
+      ⟨(q v).val, Finset.mem_image.mpr
         ⟨v, Finset.mem_univ _, rfl⟩⟩
     have htoAInjective : Function.Injective toA := by
       intro v w hvw
@@ -809,7 +809,7 @@ theorem boundaryFacewiseRegular_refine
       hAI'.card_le_card_of_subset_affineSpan hAspan
     have hAcard : A.card = Fintype.card t := by
       change
-        (Finset.univ.image fun v : t ↦ (q v).1).card =
+        (Finset.univ.image fun v : t ↦ (q v).val).card =
           Fintype.card t
       rw [Finset.card_image_iff.mpr hqInjective.injOn,
         Finset.card_univ]
@@ -823,27 +823,27 @@ theorem boundaryFacewiseRegular_refine
   change R.refined.realization at x
   change x ∈ R.refined.faceCarrier t at hxt
   obtain ⟨a, ha⟩ := R.affineOnFace t ht
-  have hsum : ∑ v : t, x.1 v.1 = 1 :=
+  have hsum : ∑ v : t, x.val v.val = 1 :=
     R.refined.sum_face_coords (⟨t, ht⟩ : R.refined.Face) x hxt
   have hsource :
-      (R.homeo x).1 =
-        ∑ v : t, x.1 v.1 • (q v).1 := by
+      (R.homeo x).val =
+        ∑ v : t, x.val v.val • (q v).val := by
     calc
-      (R.homeo x).1 = a x.1 := ha x hxt
+      (R.homeo x).val = a x.val := ha x hxt
       _ = a (Finset.univ.affineCombination ℝ
           (fun v : t ↦
             (R.refined.facePoint
-              (⟨t, ht⟩ : R.refined.Face) v).1)
-          (fun v : t ↦ x.1 v.1)) := by
+              (⟨t, ht⟩ : R.refined.Face) v).val)
+          (fun v : t ↦ x.val v.val)) := by
         rw [R.refined.face_affineCombination_eq
           (⟨t, ht⟩ : R.refined.Face) x hxt]
       _ = Finset.univ.affineCombination ℝ
           (a ∘ fun v : t ↦
             (R.refined.facePoint
-              (⟨t, ht⟩ : R.refined.Face) v).1)
-          (fun v : t ↦ x.1 v.1) :=
+              (⟨t, ht⟩ : R.refined.Face) v).val)
+          (fun v : t ↦ x.val v.val) :=
         Finset.map_affineCombination _ _ _ hsum a
-      _ = ∑ v : t, x.1 v.1 • (q v).1 := by
+      _ = ∑ v : t, x.val v.val • (q v).val := by
         rw [Finset.affineCombination_eq_linear_combination _ _ _ hsum]
         apply Finset.sum_congr rfl
         intro v hv
@@ -1262,7 +1262,7 @@ theorem isClosed_modelInPerturbation (k : ChartKind) :
           exact ⟨p.2, hp⟩
       rw [hset]
       exact (isClosed_le continuous_const
-        (continuous_coordZero.comp continuous_subtype_val))
+        (continuous_coordZero.comp continuous_subtypeVal))
 
 /-- Identify the model-region subtype with its nested closed subtype in the perturbation disk. -/
 def modelToPerturbationRange (k : ChartKind) :
@@ -1385,7 +1385,7 @@ theorem isClosedEmbedding_chartOverlapModelMap [T2Space S]
     _root_.Topology.IsClosedEmbedding (T.chartOverlapModelMap c) := by
   let A : Set c.domain := {y | y.1 ∈ T.support}
   have hAclosed : IsClosed A :=
-    T.isCompact_support.isClosed.preimage continuous_subtype_val
+    T.isCompact_support.isClosed.preimage continuous_subtypeVal
   have hrange : Set.range (T.chartOverlapModelMap c) = c.chart '' A := by
     apply Set.Subset.antisymm
     · rintro z ⟨x, rfl⟩
@@ -1564,11 +1564,11 @@ theorem exists_chartMatchingControl_of_metricSpace {S' : Type*} [MetricSpace S']
       ((T.isOpen_chartOverlap c).mem_nhds y.2))
   have hsScont : Continuous sS :=
     (Metric.continuous_infDist_pt _).comp
-      (T.isEmbedding.continuous.comp continuous_subtype_val)
+      (T.isEmbedding.continuous.comp continuous_subtypeVal)
   -- the inverse chart on the model region
   set psi : c.kind.modelRegion → S' := fun z ↦ (c.chart.symm z).1 with hpsi
   have hpsiCont : Continuous psi :=
-    continuous_subtype_val.comp c.chart.symm.continuous
+    continuous_subtypeVal.comp c.chart.symm.continuous
   have hpsiModel : ∀ y : T.chartOverlap c,
       psi (T.chartOverlapModelMap c y) = T.embed y.1 := by
     intro y
@@ -1595,7 +1595,7 @@ theorem exists_chartMatchingControl_of_metricSpace {S' : Type*} [MetricSpace S']
     -- the compact model trace of C and a compact plane neighborhood inside the model
     have hmodelCont : Continuous fun y : T.chartOverlap c ↦
         (T.chartOverlapModelMap c y : Plane) :=
-      continuous_subtype_val.comp (T.isEmbedding_chartOverlapModelMap c).continuous
+      continuous_subtypeVal.comp (T.isEmbedding_chartOverlapModelMap c).continuous
     set Z : Set Plane := (fun y : T.chartOverlap c ↦
       (T.chartOverlapModelMap c y : Plane)) '' C with hZ
     have hZcompact : IsCompact Z := hC.image hmodelCont
@@ -1623,7 +1623,7 @@ theorem exists_chartMatchingControl_of_metricSpace {S' : Type*} [MetricSpace S']
       apply Continuous.dist
       · exact hpsiCont.comp continuous_snd
       · exact T.isEmbedding.continuous.comp
-          (continuous_subtype_val.comp continuous_fst)
+          (continuous_subtypeVal.comp continuous_fst)
     obtain ⟨δ₁, hδ₁, hδ₁close⟩ :=
       (Metric.uniformContinuousOn_iff.mp
         ((hC.prod hKMcompact).uniformContinuousOn_of_continuous
@@ -1751,14 +1751,14 @@ theorem exists_chartMatchingControlOn_of_metricSpace
   classical
   let toOverlap : U → T.chartOverlap c := fun y ↦ ⟨y.1, hsub y.2⟩
   have htoOverlapCont : Continuous toOverlap :=
-    Continuous.subtype_mk continuous_subtype_val _
+    Continuous.subtype_mk continuous_subtypeVal _
   let model : U → c.kind.modelRegion :=
     fun y ↦ T.chartOverlapModelMap c (toOverlap y)
   let coord : U → Plane := fun y ↦ (model y : Plane)
   have hmodelCont : Continuous model :=
     (T.isEmbedding_chartOverlapModelMap c).continuous.comp htoOverlapCont
   have hcoordCont : Continuous coord :=
-    continuous_subtype_val.comp hmodelCont
+    continuous_subtypeVal.comp hmodelCont
   by_cases hComp : Uᶜ.Nonempty
   swap
   · refine ⟨fun _ ↦ 1, fun C _ _ ↦ ⟨1, one_pos, fun _ _ ↦ le_rfl⟩, ?_⟩
@@ -1781,10 +1781,10 @@ theorem exists_chartMatchingControlOn_of_metricSpace
   have hsScont : Continuous sS := by
     rw [hsS]
     exact ((Metric.continuous_infDist_pt _).comp
-      (T.isEmbedding.continuous.comp continuous_subtype_val)).div_const 2
+      (T.isEmbedding.continuous.comp continuous_subtypeVal)).div_const 2
   set psi : c.kind.modelRegion → S' := fun z ↦ (c.chart.symm z).1 with hpsi
   have hpsiCont : Continuous psi :=
-    continuous_subtype_val.comp c.chart.symm.continuous
+    continuous_subtypeVal.comp c.chart.symm.continuous
   have hpsiModel : ∀ y : U, psi (model y) = T.embed y.1 := by
     intro y
     change (c.chart.symm
@@ -1832,7 +1832,7 @@ theorem exists_chartMatchingControlOn_of_metricSpace
       apply Continuous.dist
       · exact hpsiCont.comp continuous_snd
       · exact T.isEmbedding.continuous.comp
-          (continuous_subtype_val.comp continuous_fst)
+          (continuous_subtypeVal.comp continuous_fst)
     obtain ⟨δ₁, hδ₁, hδ₁close⟩ :=
       (Metric.uniformContinuousOn_iff.mp
         ((hC.prod hKMcompact).uniformContinuousOn_of_continuous
@@ -5293,7 +5293,7 @@ private noncomputable def straightenedChartOpenSourceHomeomorph
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ Subtype.ext rfl
       continuous_toFun := Continuous.subtype_mk continuous_id _
-      continuous_invFun := continuous_subtype_val }
+      continuous_invFun := continuous_subtypeVal }
   exact eU.trans (R.polygonalReplacementHomeomorph H)
 
 private noncomputable def straightenedChartOpenPresentation
@@ -5360,7 +5360,7 @@ private noncomputable def straightenedChartOpenSourceAtlas
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ Subtype.ext rfl
       continuous_toFun := Continuous.subtype_mk continuous_id _
-      continuous_invFun := continuous_subtype_val }
+      continuous_invFun := continuous_subtypeVal }
   let sourceParent (a : T.toIntrinsic.AdaptiveFanFace U hU) : T.toIntrinsic.Face := by
     let Rt := T.toIntrinsic.safeSubdivision a.1.1
     let h := Rt.subordinate a.1.2.1.1 a.1.2.1.2
@@ -5520,7 +5520,7 @@ private theorem straightenedChartOpen_coordZero_iff_boundary
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ Subtype.ext rfl
       continuous_toFun := Continuous.subtype_mk continuous_id _
-      continuous_invFun := continuous_subtype_val }
+      continuous_invFun := continuous_subtypeVal }
   let toOverlap : U → T.chartOverlap c := fun x ↦ ⟨x.1, hsub x.2⟩
   dsimp only
   intro hk y
@@ -5695,7 +5695,7 @@ theorem exists_straightenedChartOpen
       left_inv := fun x ↦ rfl
       right_inv := fun x ↦ Subtype.ext rfl
       continuous_toFun := Continuous.subtype_mk continuous_id _
-      continuous_invFun := continuous_subtype_val }
+      continuous_invFun := continuous_subtypeVal }
   let q := straightenedChartOpenSourceHomeomorph R G' H hRsupport
   let Q := straightenedChartOpenPresentation R G' H hRsupport
   have hfcoord : ∀ x, f x = T.chartOverlapMap c ⟨x.1, hsub x.2⟩ := fun _ ↦ rfl
@@ -5761,10 +5761,10 @@ theorem exists_straightenedChartOpen
   have hgcont : ContinuousOn g U := by
     have hg'cont : Continuous g' := by
       apply Continuous.subtype_mk
-      exact (continuous_subtype_val.comp
-        (continuous_subtype_val.comp q.continuous))
+      exact (continuous_subtypeVal.comp
+        (continuous_subtypeVal.comp q.continuous))
     have hcomp : Continuous (fun y : U ↦ (c.chart.symm (g' y)).1) :=
-      continuous_subtype_val.comp (c.chart.symm.continuous.comp hg'cont)
+      continuous_subtypeVal.comp (c.chart.symm.continuous.comp hg'cont)
     rw [continuousOn_iff_continuous_domRestrict]
     exact hcomp.congr fun y ↦ (hgval y).symm
   have hginj : Set.InjOn g U := by
@@ -5831,7 +5831,7 @@ theorem exists_straightenedChartAway
   let B : Set O := {y | T.embed y.1 ∈ A}
   have hBclosed : IsClosed B := by
     exact hA.preimage
-      (T.isEmbedding.continuous.comp continuous_subtype_val)
+      (T.isEmbedding.continuous.comp continuous_subtypeVal)
   let K : Set c.kind.perturbationRegion := F '' B
   have hKclosed : IsClosed K := by
     exact (T.isClosedEmbedding_chartOverlapPerturbationMap c).isClosedMap B hBclosed
@@ -5920,7 +5920,7 @@ theorem exists_straightenedChartAway
   let j : V → c.kind.perturbationRegion :=
     fun z ↦ ⟨z.1, hVsub z.2⟩
   have hjcont : Continuous j :=
-    Continuous.subtype_mk continuous_subtype_val _
+    Continuous.subtype_mk continuous_subtypeVal _
   have hrange : Set.range fV = j ⁻¹' Set.range F := by
     ext z
     constructor
@@ -6087,9 +6087,9 @@ theorem PartialTriangulation.exists_glued {S : Type*} [TopologicalSpace S] [T2Sp
       exact ((hC.preimage he.continuous).isCompact).image hιc
     refine IsClosed.union ?_ ?_
     · exact (hcompact F₁ e₁ he₁ _
-        (Continuous.subtype_mk continuous_subtype_val _)).isClosed
+        (Continuous.subtype_mk continuous_subtypeVal _)).isClosed
     · exact (hcompact F₂ e₂ he₂ _
-        (Continuous.subtype_mk continuous_subtype_val _)).isClosed
+        (Continuous.subtype_mk continuous_subtypeVal _)).isClosed
   -- assemble the glued partial triangulation
   refine ⟨{ Vertex := V, faces := F₁ ∪ F₂, faces_card := hcard, embed := glue,
             isEmbedding := ?_ }, Equiv.refl V, ?_, ?_, ?_, ?_⟩
@@ -6528,7 +6528,7 @@ theorem PartialTriangulation.exists_straightenedChartOverlap
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ Subtype.ext rfl
       continuous_toFun := Continuous.subtype_mk continuous_id _
-      continuous_invFun := continuous_subtype_val }
+      continuous_invFun := continuous_subtypeVal }
   let q := straightenedChartOpenSourceHomeomorph R G' H hRsupport
   let Q : PolygonalReplacementPresentation U V :=
     straightenedChartOpenPresentation R G' H hRsupport
@@ -6582,10 +6582,10 @@ theorem PartialTriangulation.exists_straightenedChartOverlap
   have hgcont : ContinuousOn g U := by
     have hg'cont : Continuous g' := by
       apply Continuous.subtype_mk
-      exact (continuous_subtype_val.comp
-        (continuous_subtype_val.comp q.continuous))
+      exact (continuous_subtypeVal.comp
+        (continuous_subtypeVal.comp q.continuous))
     have hcomp : Continuous (fun y : U ↦ (c.chart.symm (g' y)).1) :=
-      continuous_subtype_val.comp (c.chart.symm.continuous.comp hg'cont)
+      continuous_subtypeVal.comp (c.chart.symm.continuous.comp hg'cont)
     rw [continuousOn_iff_continuous_domRestrict]
     exact hcomp.congr fun y ↦ (hgval y).symm
   have hginj : Set.InjOn g U := by

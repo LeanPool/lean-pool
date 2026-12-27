@@ -64,10 +64,10 @@ noncomputable def faceOriginalMap (G : K.PlaneGraphRealization) (f : K.Face)
   else 0
 
 @[simp] theorem faceOriginalMap_apply (f : K.Face) (p : standardFaceRegion) :
-    faceOriginalMap G f p.1 =
+    faceOriginalMap G f p.val =
       G.map (faceToSupport (K := K) f
         ((K.facePlaneHomeomorph f).symm p)) := by
-  simp [faceOriginalMap, p.2]
+  simp [faceOriginalMap, p.property]
 
 theorem continuousOn_faceOriginalMap (f : K.Face) :
     ContinuousOn (faceOriginalMap G f) standardFaceRegion := by
@@ -79,7 +79,7 @@ theorem continuousOn_faceOriginalMap (f : K.Face) :
   exact faceOriginalMap_apply (G := G) f p
 
 theorem faceOriginalMap_mem_face_image (f : K.Face) (p : standardFaceRegion) :
-    faceOriginalMap G f p.1 ∈ G.map '' faceInSupport (K := K) f := by
+    faceOriginalMap G f p.val ∈ G.map '' faceInSupport (K := K) f := by
   refine ⟨faceToSupport (K := K) f
       ((K.facePlaneHomeomorph f).symm p), Set.mem_range_self _, ?_⟩
   exact (faceOriginalMap_apply (G := G) f p).symm
@@ -90,7 +90,7 @@ Moise's side-preservation argument. -/
 def FaceBoundariesClose (G : K.PlaneGraphRealization) (r : K.Face → ℝ) : Prop :=
   ∀ (f : K.Face) (q : StandardFaceBoundary),
     dist (G.graphReplacementMap (K.faceBoundaryLift f q))
-      (faceOriginalMap G f q.1) < r f
+      (faceOriginalMap G f q.val) < r f
 
 /-- A face-indexed radius separates every nonincident vertex from the original embedded face.
 The closed-ball/closed-thickening formulation is exactly what the bounded Tietze extension
@@ -104,7 +104,7 @@ def FaceVertexThickeningsSeparated (G : K.PlaneGraphRealization)
 /-- The relatively locally finite set of all vertex images not belonging to one face, made
 ambiently closed by adjoining the complement of the perturbation region. -/
 noncomputable def outsideVertexImages (G : K.PlaneGraphRealization) (f : K.Face) : Set Plane :=
-  (⋃ v : {v : K.Vertex // v ∉ K.faceVertices f}, G.vertexImageCarrier v.1) ∪
+  (⋃ v : {v : K.Vertex // v ∉ K.faceVertices f}, G.vertexImageCarrier v.val) ∪
     G.regionᶜ
 
 private theorem isClosed_union_compl_of_isClosed_preimage'
@@ -125,25 +125,25 @@ private theorem isClosed_union_compl_of_isClosed_preimage'
   · rintro ⟨y, hy, rfl⟩ h
     rcases h with hA | hV
     · exact hy hA
-    · exact hV y.2
+    · exact hV y.property
 
 theorem isClosed_outsideVertexImages (f : K.Face) :
     IsClosed (outsideVertexImages G f) := by
   apply isClosed_union_compl_of_isClosed_preimage' G.regionOpen
   have hlocal : LocallyFinite
       (fun v : {v : K.Vertex // v ∉ K.faceVertices f} ↦
-        G.vertexImageCarrierInRange v.1) :=
+        G.vertexImageCarrierInRange v.val) :=
     G.locallyFinite_vertexImages.comp_injective
-      (g := fun v : {v : K.Vertex // v ∉ K.faceVertices f} ↦ v.1)
+      (g := fun v : {v : K.Vertex // v ∉ K.faceVertices f} ↦ v.val)
       Subtype.val_injective
   have hclosed : IsClosed
       (⋃ v : {v : K.Vertex // v ∉ K.faceVertices f},
-        G.vertexImageCarrierInRange v.1) := by
+        G.vertexImageCarrierInRange v.val) := by
     apply hlocal.isClosed_iUnion
     intro v
     have hvclosed :=
-      ((isClosed_singleton : IsClosed ({G.vertexImage v.1} : Set Plane)).preimage
-        (continuous_subtype_val : Continuous (Subtype.val : G.region → Plane)))
+      ((isClosed_singleton : IsClosed ({G.vertexImage v.val} : Set Plane)).preimage
+        (continuous_subtypeVal : Continuous (Subtype.val : G.region → Plane)))
     convert hvclosed using 1
     ext q
     simp [PlaneGraphRealization.vertexImageCarrierInRange,
@@ -159,13 +159,13 @@ theorem faceImage_disjoint_outsideVertexImages (f : K.Face) :
   rintro q ⟨p, hpFace, rfl⟩ hqOutside
   rcases hqOutside with hqVertex | hqRegion
   · obtain ⟨v, hv⟩ := Set.mem_iUnion.mp hqVertex
-    have heq : G.map p = G.vertexImage v.1 := by
+    have heq : G.map p = G.vertexImage v.val := by
       simpa [PlaneGraphRealization.vertexImageCarrier] using hv
     let vp : K.support :=
-      ⟨K.vertexPoint v.1, K.vertexPoint_mem_support v.1⟩
+      ⟨K.vertexPoint v.val, K.vertexPoint_mem_support v.val⟩
     have hpv : p = vp := G.isEmbedding.injective heq
     have hvFace : vp ∈ faceInSupport (K := K) f := hpv ▸ hpFace
-    exact v.2 ((K.vertexSupportPoint_mem_faceInSupport_iff f v.1).mp hvFace)
+    exact v.property ((K.vertexSupportPoint_mem_faceInSupport_iff f v.val).mp hvFace)
   · exact hqRegion (G.map_mem_region p)
 
 /-- Every face admits one positive radius separating its compact image from all nonincident
@@ -275,27 +275,27 @@ theorem faceBoundariesClose_of_edgeFaceSeparation_control
       2 * Metric.diam (G.edgeImage e) < edgeFaceSeparationRadius G e) :
     FaceBoundariesClose G (faceVertexSeparationRadius G) := by
   intro f q
-  have hqSide : q.1 ∈ standardTriangleCircle.carrier := by
+  have hqSide : q.val ∈ standardTriangleCircle.carrier := by
     rw [standardTriangleCircle_carrier]
-    simpa only [standardFaceRegion, standardTrianglePlaneComplex_support] using q.2
+    simpa only [standardFaceRegion, standardTrianglePlaneComplex_support] using q.property
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hqSide
   let e := K.faceEdge f i
-  have hqe : (K.faceBoundaryLift f q).1 ∈ edgeInSupport (K := K) e :=
+  have hqe : (K.faceBoundaryLift f q).val ∈ edgeInSupport (K := K) e :=
     K.faceBoundarySupportPoint_mem_edge f i q hi
   calc
     dist (G.graphReplacementMap (K.faceBoundaryLift f q))
-        (faceOriginalMap G f q.1) =
+        (faceOriginalMap G f q.val) =
         dist (G.graphReplacementMap (K.faceBoundaryLift f q))
-          (G.map (K.faceBoundaryLift f q).1) := by
+          (G.map (K.faceBoundaryLift f q).val) := by
             congr 1
             change faceOriginalMap G f
-                (⟨q.1, standardFaceBoundary_mem_region q⟩ : standardFaceRegion).1 = _
+                (⟨q.val, standardFaceBoundary_mem_region q⟩ : standardFaceRegion).val = _
             rw [faceOriginalMap_apply]
             rfl
     _ < 2 * Metric.diam (G.edgeImage e) := by
       rw [G.graphReplacementMap_eq e _ hqe]
       exact G.replacementEdgeMap_dist_lt_two_mul_edgeImage_diam e
-        ⟨(K.faceBoundaryLift f q).1, hqe⟩
+        ⟨(K.faceBoundaryLift f q).val, hqe⟩
     _ < edgeFaceSeparationRadius G e := hsmall e
     _ ≤ faceVertexSeparationRadius G f :=
       edgeFaceSeparationRadius_le_of_mem (G := G)
@@ -309,8 +309,8 @@ def FaceBoundariesControlled (G : K.PlaneGraphRealization)
   ∀ (f : K.Face) (p : K.support),
     p ∈ faceInSupport (K := K) f → ∀ q : StandardFaceBoundary,
       dist (G.graphReplacementMap (K.faceBoundaryLift f q))
-          (G.map (K.faceBoundaryLift f q).1) +
-        dist (G.map (K.faceBoundaryLift f q).1) (G.map p) ≤ phi p
+          (G.map (K.faceBoundaryLift f q).val) +
+        dist (G.map (K.faceBoundaryLift f q).val) (G.map p) ≤ phi p
 
 /-- Separate the graph approximation allowance from the oscillation of the original map on one
 face.  This is the form discharged by an adaptive mesh. -/
@@ -318,8 +318,8 @@ def FaceOscillationControlled (G : K.PlaneGraphRealization)
     (rho phi : K.support → ℝ) : Prop :=
   ∀ (f : K.Face) (p : K.support),
     p ∈ faceInSupport (K := K) f → ∀ q : StandardFaceBoundary,
-      rho (K.faceBoundaryLift f q).1 +
-        dist (G.map (K.faceBoundaryLift f q).1) (G.map p) ≤ phi p
+      rho (K.faceBoundaryLift f q).val +
+        dist (G.map (K.faceBoundaryLift f q).val) (G.map p) ≤ phi p
 
 /-- Edgewise graph control plus within-face oscillation gives the exact boundary estimate used
 by every Schoenflies filling. -/
@@ -330,10 +330,10 @@ theorem faceBoundariesControlled_of_graph_and_oscillation
   intro f p hp q
   calc
     dist (G.graphReplacementMap (K.faceBoundaryLift f q))
-          (G.map (K.faceBoundaryLift f q).1) +
-        dist (G.map (K.faceBoundaryLift f q).1) (G.map p) ≤
-        rho (K.faceBoundaryLift f q).1 +
-          dist (G.map (K.faceBoundaryLift f q).1) (G.map p) :=
+          (G.map (K.faceBoundaryLift f q).val) +
+        dist (G.map (K.faceBoundaryLift f q).val) (G.map p) ≤
+        rho (K.faceBoundaryLift f q).val +
+          dist (G.map (K.faceBoundaryLift f q).val) (G.map p) :=
       add_le_add
         (G.isPhiApproximation_graphReplacementMap hgraph
           (K.faceBoundaryLift f q)).le le_rfl
@@ -352,21 +352,21 @@ theorem facePolygonalCircle_closedRegion_subset_closedBall
   obtain ⟨q, hq, rfl⟩ := hy
   let q' : StandardFaceBoundary := ⟨q, hq⟩
   rw [Metric.mem_closedBall, K.faceBoundaryMap_apply (G := G) f q']
-  exact (dist_triangle _ (G.map (K.faceBoundaryLift f q').1) _).trans
+  exact (dist_triangle _ (G.map (K.faceBoundaryLift f q').val) _).trans
     (hcontrol f p hp q')
 
 /-- Pointwise control of the global cellwise replacement. -/
 theorem polygonalReplacementMap_dist_le
     (H : K.CellwiseCompatibility G) {phi : K.support → ℝ}
     (hcontrol : FaceBoundariesControlled G phi) (p : K.support) :
-    dist (K.polygonalReplacementMap H p).1.1 (G.map p) ≤ phi p := by
+    dist (K.polygonalReplacementMap H p).val.val (G.map p) ≤ phi p := by
   let f := K.supportFace p
   let x := K.supportFacePoint p
   have hpFace : p ∈ faceInSupport (K := K) f := by
     refine ⟨x, ?_⟩
     apply Subtype.ext
     exact K.faceMap_supportFacePoint p
-  have hmapFace : (K.polygonalReplacementMap H p).1.1 ∈
+  have hmapFace : (K.polygonalReplacementMap H p).val.val ∈
       (K.facePolygonalCircle (G := G) f).closedRegion := by
     rw [show p = faceToSupport (K := K) f x by
       apply Subtype.ext

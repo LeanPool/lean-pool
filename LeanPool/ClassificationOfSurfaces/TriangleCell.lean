@@ -137,11 +137,11 @@ theorem boundaryParam_mem_frontier {x : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 3) :
 /-- The affine boundary traversal, with its frontier-membership proof. -/
 noncomputable def boundaryParamIcc (x : Set.Icc (0 : ℝ) (0 + 3)) :
     StandardTriangleBoundary :=
-  ⟨boundaryParam x, boundaryParam_mem_frontier (by simpa only [zero_add] using x.2)⟩
+  ⟨boundaryParam x, boundaryParam_mem_frontier (by simpa only [zero_add] using x.property)⟩
 
 theorem continuous_boundaryParamIcc : Continuous boundaryParamIcc := by
   apply Continuous.subtype_mk
-  exact continuous_boundaryParam.comp continuous_subtype_val
+  exact continuous_boundaryParam.comp continuous_subtypeVal
 
 theorem boundaryParamIcc_zero_eq_three :
     boundaryParamIcc ⟨0, by norm_num⟩ =
@@ -155,10 +155,10 @@ private theorem boundaryParam_eq_iff
     x = y ∨
       (x = ⟨0, by norm_num⟩ ∧ y = ⟨3, by norm_num⟩) ∨
       (x = ⟨3, by norm_num⟩ ∧ y = ⟨0, by norm_num⟩) := by
-  have hx0 : 0 ≤ (x : ℝ) := x.2.1
-  have hx3 : (x : ℝ) ≤ 3 := by simpa only [zero_add] using x.2.2
-  have hy0 : 0 ≤ (y : ℝ) := y.2.1
-  have hy3 : (y : ℝ) ≤ 3 := by simpa only [zero_add] using y.2.2
+  have hx0 : 0 ≤ (x : ℝ) := x.property.1
+  have hx3 : (x : ℝ) ≤ 3 := by simpa only [zero_add] using x.property.2
+  have hy0 : 0 ≤ (y : ℝ) := y.property.1
+  have hy3 : (y : ℝ) ≤ 3 := by simpa only [zero_add] using y.property.2
   have h0 := congrArg (fun p : Moise.Plane => p 0) h
   have h1 := congrArg (fun p : Moise.Plane => p 1) h
   by_cases hx1 : (x : ℝ) ≤ 1
@@ -262,15 +262,15 @@ theorem injective_boundaryQuotMap : Function.Injective boundaryQuotMap := by
 
 theorem surjective_boundaryQuotMap : Function.Surjective boundaryQuotMap := by
   intro p
-  have hpCarrier : p.1 ∈ Moise.standardTriangleCircle.carrier := by
+  have hpCarrier : p.val ∈ Moise.standardTriangleCircle.carrier := by
     rw [Moise.standardTriangleCircle_carrier,
       ← Moise.standardTrianglePlaneComplex_support]
-    exact p.2
-  change p.1 ∈
+    exact p.property
+  change p.val ∈
     ⋃ i : ZMod 3, Moise.standardTriangleCircle.edgeSegment i at hpCarrier
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hpCarrier
   fin_cases i
-  · change p.1 ∈ segment ℝ
+  · change p.val ∈ segment ℝ
       (Moise.standardTriangleVertex 0) (Moise.standardTriangleVertex 1) at hi
     rw [segment_eq_image_lineMap] at hi
     obtain ⟨t, ht, htp⟩ := hi
@@ -279,10 +279,10 @@ theorem surjective_boundaryQuotMap : Function.Surjective boundaryQuotMap := by
     refine ⟨Quot.mk _ x, ?_⟩
     change boundaryParamIcc x = p
     apply Subtype.ext
-    change boundaryParam t = p.1
+    change boundaryParam t = p.val
     rw [boundaryParam, ite_eq_left ht.2]
     exact htp
-  · change p.1 ∈ segment ℝ
+  · change p.val ∈ segment ℝ
       (Moise.standardTriangleVertex 1) (Moise.standardTriangleVertex 2) at hi
     rw [segment_eq_image_lineMap] at hi
     obtain ⟨t, ht, htp⟩ := hi
@@ -291,7 +291,7 @@ theorem surjective_boundaryQuotMap : Function.Surjective boundaryQuotMap := by
     refine ⟨Quot.mk _ x, ?_⟩
     change boundaryParamIcc x = p
     apply Subtype.ext
-    change boundaryParam (1 + t) = p.1
+    change boundaryParam (1 + t) = p.val
     by_cases ht0 : t = 0
     · subst t
       simpa only [add_zero, boundaryParam_one, standardTriangleVertex, Fin.isValue,
@@ -301,7 +301,7 @@ theorem surjective_boundaryQuotMap : Function.Surjective boundaryQuotMap := by
     · have htpos : 0 < t := lt_of_le_of_ne ht.1 (Ne.symm ht0)
       rw [boundaryParam, ite_eq_right (by linarith), ite_eq_left (by linarith [ht.2])]
       convert htp using 1; ring_nf
-  · change p.1 ∈ segment ℝ
+  · change p.val ∈ segment ℝ
       (Moise.standardTriangleVertex 2) (Moise.standardTriangleVertex 0) at hi
     rw [segment_eq_image_lineMap] at hi
     obtain ⟨t, ht, htp⟩ := hi
@@ -310,7 +310,7 @@ theorem surjective_boundaryQuotMap : Function.Surjective boundaryQuotMap := by
     refine ⟨Quot.mk _ x, ?_⟩
     change boundaryParamIcc x = p
     apply Subtype.ext
-    change boundaryParam (2 + t) = p.1
+    change boundaryParam (2 + t) = p.val
     by_cases ht0 : t = 0
     · subst t
       simpa only [add_zero, boundaryParam_two, standardTriangleVertex, Fin.isValue,
@@ -401,7 +401,7 @@ theorem circleBoundaryHomeomorph_side
           refine ⟨(i : ZMod 3), ?_⟩
           unfold Moise.PolygonalCircle.edgeSegment
           rw [segment_eq_image_lineMap]
-          refine ⟨t, t.2, ?_⟩
+          refine ⟨t, t.property, ?_⟩
           congr 2; fin_cases i <;> rfl⟩ := by
   let x : ℝ := i + t
   have hx : x ∈ Set.Icc (0 : ℝ) 3 := by
@@ -410,9 +410,9 @@ theorem circleBoundaryHomeomorph_side
     have hi2' : ((i : ℕ) : ℝ) ≤ 2 := by exact_mod_cast hi2
     constructor
     · dsimp [x]
-      exact add_nonneg hi0 t.2.1
+      exact add_nonneg hi0 t.property.1
     · dsimp [x]
-      linarith [t.2.2]
+      linarith [t.property.2]
   have hcircle :
       AddCircle.homeomorphCircle (by norm_num : (3 : ℝ) ≠ 0)
           (x : AddCircle (3 : ℝ)) =
@@ -443,7 +443,7 @@ theorem circleBoundaryHomeomorph_side
   · have hxval : x = (t : ℝ) := by simp only [Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod,
     CharP.cast_eq_zero, zero_add, x]
     have hrot : finRotate 3 (0 : Fin 3) = 1 := rfl
-    rw [hxval, hrot, boundaryParam, ite_eq_left t.2.2]
+    rw [hxval, hrot, boundaryParam, ite_eq_left t.property.2]
   · have hxval : x = 1 + (t : ℝ) := by norm_num [x]
     have hrot : finRotate 3 (1 : Fin 3) = 2 := rfl
     rw [hxval, hrot]
@@ -452,9 +452,9 @@ theorem circleBoundaryHomeomorph_side
       subst t
       norm_num [boundaryParam, AffineMap.lineMap_apply_module]
     · have htpos : 0 < (t : ℝ) :=
-        lt_of_le_of_ne t.2.1 (Ne.symm ht0)
+        lt_of_le_of_ne t.property.1 (Ne.symm ht0)
       rw [boundaryParam, ite_eq_right (by linarith),
-        ite_eq_left (by linarith [t.2.2])]
+        ite_eq_left (by linarith [t.property.2])]
       congr 2
       ring
   · have hxval : x = 2 + (t : ℝ) := by norm_num [x]
@@ -465,7 +465,7 @@ theorem circleBoundaryHomeomorph_side
       subst t
       norm_num [boundaryParam, AffineMap.lineMap_apply_module]
     · have htpos : 0 < (t : ℝ) :=
-        lt_of_le_of_ne t.2.1 (Ne.symm ht0)
+        lt_of_le_of_ne t.property.1 (Ne.symm ht0)
       rw [boundaryParam, ite_eq_right (by linarith),
         ite_eq_right (by linarith)]
       congr 2
@@ -548,9 +548,9 @@ theorem triangleAmbientHomeomorph_image_boundary :
 noncomputable def triangleDiskHomeomorph :
     StandardTriangle ≃ₜ PolygonCell 3 where
   toFun z :=
-    ⟨triangleAmbientHomeomorph z.1, by
+    ⟨triangleAmbientHomeomorph z.val, by
       rw [← triangleAmbientHomeomorph_image_triangle]
-      exact ⟨z.1, z.2, rfl⟩⟩
+      exact ⟨z.val, z.property, rfl⟩⟩
   invFun z :=
     ⟨triangleAmbientHomeomorph.symm z.val, by
       have hz :
@@ -565,14 +565,14 @@ noncomputable def triangleDiskHomeomorph :
   left_inv := by
     intro z
     apply Subtype.ext
-    exact triangleAmbientHomeomorph.symm_apply_apply z.1
+    exact triangleAmbientHomeomorph.symm_apply_apply z.val
   right_inv := by
     intro z
     apply PolygonCell.ext
     exact triangleAmbientHomeomorph.apply_symm_apply z.val
   continuous_toFun := by
     apply continuous_induced_rng.2
-    exact triangleAmbientHomeomorph.continuous.comp continuous_subtype_val
+    exact triangleAmbientHomeomorph.continuous.comp continuous_subtypeVal
   continuous_invFun := by
     apply continuous_induced_rng.2
     exact triangleAmbientHomeomorph.symm.continuous.comp PolygonCell.continuous_val
@@ -581,10 +581,10 @@ noncomputable def triangleDiskHomeomorph :
 noncomputable def boundaryCircleHomeomorph :
     StandardTriangleBoundary ≃ₜ Circle where
   toFun z :=
-    ⟨triangleAmbientHomeomorph z.1, by
-      change triangleAmbientHomeomorph z.1 ∈ Metric.sphere 0 1
+    ⟨triangleAmbientHomeomorph z.val, by
+      change triangleAmbientHomeomorph z.val ∈ Metric.sphere 0 1
       rw [← triangleAmbientHomeomorph_image_boundary]
-      exact ⟨z.1, z.2, rfl⟩⟩
+      exact ⟨z.val, z.property, rfl⟩⟩
   invFun z :=
     ⟨triangleAmbientHomeomorph.symm z, by
       have hz :
@@ -601,23 +601,24 @@ noncomputable def boundaryCircleHomeomorph :
   left_inv := by
     intro z
     apply Subtype.ext
-    exact triangleAmbientHomeomorph.symm_apply_apply z.1
+    exact triangleAmbientHomeomorph.symm_apply_apply z.val
   right_inv := by
     intro z
     apply Circle.ext
     exact triangleAmbientHomeomorph.apply_symm_apply z
   continuous_toFun := by
     apply continuous_induced_rng.2
-    exact triangleAmbientHomeomorph.continuous.comp continuous_subtype_val
+    exact triangleAmbientHomeomorph.continuous.comp continuous_subtypeVal
   continuous_invFun := by
     apply continuous_induced_rng.2
-    exact triangleAmbientHomeomorph.symm.continuous.comp continuous_subtype_val
+    exact triangleAmbientHomeomorph.symm.continuous.comp continuous_subtypeVal
 
 /-- Include the standard frontier in the closed standard triangle. -/
 def boundaryInclusion : C(StandardTriangleBoundary, StandardTriangle) where
   toFun z :=
-    ⟨z.1, Moise.standardTrianglePlaneComplex.isCompact_support.isClosed.frontier_subset z.2⟩
-  continuous_toFun := continuous_induced_rng.2 continuous_subtype_val
+    ⟨z.val, Moise.standardTrianglePlaneComplex.isCompact_support.isClosed.frontier_subset
+      z.property⟩
+  continuous_toFun := continuous_induced_rng.2 continuous_subtypeVal
 
 @[simp]
 theorem triangleDiskHomeomorph_boundary (z : StandardTriangleBoundary) :
@@ -657,13 +658,13 @@ theorem cellHomeomorph_side (i : Fin 3) (t : unitInterval) :
               (circleBoundaryHomeomorph_side i t)
             change
               (circleBoundaryHomeomorph
-                  (Circle.exp (PolygonCell.sideAngle i t))).1 =
+                  (Circle.exp (PolygonCell.sideAngle i t))).val =
                 AffineMap.lineMap (k := ℝ)
                   (Moise.standardTriangleVertex i)
                   (Moise.standardTriangleVertex (finRotate 3 i)) t at heq
             rw [← heq]
             exact (circleBoundaryHomeomorph
-              (Circle.exp (PolygonCell.sideAngle i t))).2
+              (Circle.exp (PolygonCell.sideAngle i t))).property
           exact
             Moise.standardTrianglePlaneComplex.isCompact_support.isClosed.frontier_subset
               hfrontier⟩ := by
@@ -674,7 +675,7 @@ theorem cellHomeomorph_side (i : Fin 3) (t : unitInterval) :
   apply Subtype.ext
   change
     (circleBoundaryHomeomorph
-        (Circle.exp (PolygonCell.sideAngle i t))).1 =
+        (Circle.exp (PolygonCell.sideAngle i t))).val =
       AffineMap.lineMap (k := ℝ)
         (Moise.standardTriangleVertex i)
         (Moise.standardTriangleVertex (finRotate 3 i)) t

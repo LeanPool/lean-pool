@@ -31,9 +31,9 @@ theorem exists_PL_segment_model {U : Set Plane} (B : BrokenLineData U) :
   let A : PlaneComplex := PlaneComplex.active B.resolvedComplex
   have hAvertex : ∀ v, A.position v ∈ A.support := by
     intro v
-    change B.resolvedComplex.position v.1 ∈ A.support
+    change B.resolvedComplex.position v.val ∈ A.support
     rw [B.resolvedComplex.active_support]
-    exact v.2
+    exact v.property
   have hAgraph : ∀ s ∈ A.simplexes, s.card ≤ 2 := by
     intro s hs
     have hsResolved := B.resolvedComplex.mem_activeSimplexes.mp hs
@@ -106,10 +106,10 @@ theorem exists_PL_segment_model {U : Set Plane} (B : BrokenLineData U) :
     (fun s hs => hAgraph s hs), ?_, ?_, ?_, ?_⟩
   · intro x hx y hy hxy
     have hxF : F x =
-        (S.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx⟩).1 := by
+        (S.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx⟩).val := by
       simp [F, PlaneComplex.repositionMap, hx]
     have hyF : F y =
-        (S.repositionHomeomorphAll qpos qinj qaff qface ⟨y, hy⟩).1 := by
+        (S.repositionHomeomorphAll qpos qinj qaff qface ⟨y, hy⟩).val := by
       simp [F, PlaneComplex.repositionMap, hy]
     have heq : S.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx⟩ =
         S.repositionHomeomorphAll qpos qinj qaff qface ⟨y, hy⟩ := by
@@ -124,17 +124,17 @@ theorem exists_PL_segment_model {U : Set Plane} (B : BrokenLineData U) :
     · rintro ⟨x, hx, rfl⟩
       have hx' : x ∈ S.support := hx
       have hFx : F x =
-          (S.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx'⟩).1 := by
+          (S.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx'⟩).val := by
         simp [F, PlaneComplex.repositionMap, hx']
       rw [hFx]
-      exact (S.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx'⟩).2
+      exact (S.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx'⟩).property
     · intro hy
       obtain ⟨x, hx⟩ :=
         (S.repositionHomeomorphAll qpos qinj qaff qface).surjective ⟨y, hy⟩
-      refine ⟨x.1, x.2, ?_⟩
-      rw [show F x.1 =
-        (S.repositionHomeomorphAll qpos qinj qaff qface x).1 by
-          simp [F, PlaneComplex.repositionMap, x.2]]
+      refine ⟨x.val, x.property, ?_⟩
+      rw [show F x.val =
+        (S.repositionHomeomorphAll qpos qinj qaff qface x).val by
+          simp [F, PlaneComplex.repositionMap, x.property]]
       exact congrArg Subtype.val hx
   · calc
       F (planePoint 0 0) = F (S.position v0) := congrArg F hSpos0.symm

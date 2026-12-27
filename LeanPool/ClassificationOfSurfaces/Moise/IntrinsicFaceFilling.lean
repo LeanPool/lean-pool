@@ -80,11 +80,11 @@ intrinsic one-skeleton point.  The equality is pointwise because both restrictio
 global graph replacement map. -/
 theorem facePLFilling_eq_of_boundaryLift_eq
     {t u : K.Face} {p q : StandardFaceBoundary}
-    (hpq : (K.faceBoundaryLift t p).1 = (K.faceBoundaryLift u q).1) :
-    (K.facePLFilling (hcont := hcont) (hinj := hinj) (D := D) (C := C) t).map p.1 =
-      (K.facePLFilling (hcont := hcont) (hinj := hinj) (D := D) (C := C) u).map q.1 := by
-  rw [(K.facePLFilling t).eqOn_boundary p.2,
-    (K.facePLFilling u).eqOn_boundary q.2,
+    (hpq : (K.faceBoundaryLift t p).val = (K.faceBoundaryLift u q).val) :
+    (K.facePLFilling (hcont := hcont) (hinj := hinj) (D := D) (C := C) t).map p.val =
+      (K.facePLFilling (hcont := hcont) (hinj := hinj) (D := D) (C := C) u).map q.val := by
+  rw [(K.facePLFilling t).eqOn_boundary p.property,
+    (K.facePLFilling u).eqOn_boundary q.property,
     K.faceBoundaryMap_apply t p, K.faceBoundaryMap_apply u q, hpq]
 
 end IntrinsicTwoComplex

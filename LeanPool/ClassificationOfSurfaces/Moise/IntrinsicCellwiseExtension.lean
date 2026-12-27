@@ -38,12 +38,12 @@ namespace FacePLFilling
 noncomputable def intrinsicMap {t : K.Face} (F : K.FacePLFilling
     (hcont := hcont) (hinj := hinj) (D := D) (C := C) t) :
     K.ClosedFace t → Plane :=
-  fun x ↦ F.map (K.facePlaneHomeomorph t x).1
+  fun x ↦ F.map (K.facePlaneHomeomorph t x).val
 
 theorem continuous_intrinsicMap {t : K.Face} (F : K.FacePLFilling
     (hcont := hcont) (hinj := hinj) (D := D) (C := C) t) :
     Continuous F.intrinsicMap := by
-  have hF : Continuous (fun p : standardFaceRegion ↦ F.map p.1) :=
+  have hF : Continuous (fun p : standardFaceRegion ↦ F.map p.val) :=
     continuousOn_iff_continuous_domRestrict.mp F.continuousOn
   exact hF.comp (K.facePlaneHomeomorph t).continuous
 
@@ -53,7 +53,7 @@ theorem injective_intrinsicMap {t : K.Face} (F : K.FacePLFilling
   intro x y hxy
   apply (K.facePlaneHomeomorph t).injective
   apply Subtype.ext
-  apply F.injectiveOn (K.facePlaneHomeomorph t x).2 (K.facePlaneHomeomorph t y).2
+  apply F.injectiveOn (K.facePlaneHomeomorph t x).property (K.facePlaneHomeomorph t y).property
   exact hxy
 
 theorem range_intrinsicMap {t : K.Face} (F : K.FacePLFilling
@@ -65,11 +65,11 @@ theorem range_intrinsicMap {t : K.Face} (F : K.FacePLFilling
   ext y
   constructor
   · rintro ⟨x, rfl⟩
-    exact ⟨(K.facePlaneHomeomorph t x).1, (K.facePlaneHomeomorph t x).2, rfl⟩
+    exact ⟨(K.facePlaneHomeomorph t x).val, (K.facePlaneHomeomorph t x).property, rfl⟩
   · rintro ⟨p, hp, rfl⟩
     let q : standardFaceRegion := ⟨p, hp⟩
     exact ⟨(K.facePlaneHomeomorph t).symm q, by
-      change F.map (K.facePlaneHomeomorph t ((K.facePlaneHomeomorph t).symm q)).1 = F.map p
+      change F.map (K.facePlaneHomeomorph t ((K.facePlaneHomeomorph t).symm q)).val = F.map p
       rw [(K.facePlaneHomeomorph t).apply_symm_apply]⟩
 
 /-- The relative interior of a filled intrinsic face maps to the bounded complementary region. -/
@@ -102,28 +102,28 @@ end FacePLFilling
 
 private theorem exists_edge_between_small_carriers
     (t : K.Face) {s : Finset K.Vertex} (hsCard : s.card ≤ 2)
-    {x : K.realization} (hxt : x ∈ K.faceCarrier t.1)
+    {x : K.realization} (hxt : x ∈ K.faceCarrier t.val)
     (hxs : x ∈ K.faceCarrier s) :
-    ∃ e : K.Edge, t.1 ∩ s ⊆ e.1 ∧ e.1 ⊆ t.1 ∧ x ∈ K.faceCarrier e.1 := by
+    ∃ e : K.Edge, t.val ∩ s ⊆ e.val ∧ e.val ⊆ t.val ∧ x ∈ K.faceCarrier e.val := by
   classical
-  have hxInter : x ∈ K.faceCarrier (t.1 ∩ s) := by
+  have hxInter : x ∈ K.faceCarrier (t.val ∩ s) := by
     rw [← K.faceCarrier_inter]
     exact ⟨hxt, hxs⟩
-  have hInterNonempty : (t.1 ∩ s).Nonempty := by
+  have hInterNonempty : (t.val ∩ s).Nonempty := by
     by_contra h
-    have hempty : t.1 ∩ s = ∅ := Finset.not_nonempty_iff_eq_empty.mp h
+    have hempty : t.val ∩ s = ∅ := Finset.not_nonempty_iff_eq_empty.mp h
     rw [hempty, K.faceCarrier_empty] at hxInter
     exact hxInter
-  have hInterCard : (t.1 ∩ s).card ≤ 2 :=
+  have hInterCard : (t.val ∩ s).card ≤ 2 :=
     (Finset.card_le_card Finset.inter_subset_right).trans hsCard
-  have hTwoLe : 2 ≤ t.1.card := by
-    rw [K.faces_card t.1 t.2]
+  have hTwoLe : 2 ≤ t.val.card := by
+    rw [K.faces_card t.val t.property]
     norm_num
   obtain ⟨e, hInterE, hEt, hEcard⟩ :=
     Finset.exists_subsuperset_card_eq Finset.inter_subset_left hInterCard hTwoLe
   have heEdges : e ∈ K.edges := by
     apply Finset.mem_biUnion.mpr
-    exact ⟨t.1, t.2, Finset.mem_powersetCard.mpr ⟨hEt, hEcard⟩⟩
+    exact ⟨t.val, t.property, Finset.mem_powersetCard.mpr ⟨hEt, hEcard⟩⟩
   let E : K.Edge := ⟨e, heEdges⟩
   refine ⟨E, hInterE, hEt, ?_⟩
   intro v hvE
@@ -135,24 +135,24 @@ private theorem exists_edge_between_small_carriers
 that face's three intrinsic edges. -/
 theorem exists_faceEdge_of_mem_small_carrier
     (t : K.Face) {s : Finset K.Vertex} (hsCard : s.card ≤ 2)
-    {x : K.realization} (hxt : x ∈ K.faceCarrier t.1)
+    {x : K.realization} (hxt : x ∈ K.faceCarrier t.val)
     (hxs : x ∈ K.faceCarrier s) :
-    ∃ i : ZMod 3, x ∈ K.faceCarrier (K.faceEdge t i).1 := by
+    ∃ i : ZMod 3, x ∈ K.faceCarrier (K.faceEdge t i).val := by
   obtain ⟨e, -, het, hxe⟩ := K.exists_edge_between_small_carriers t hsCard hxt hxs
   obtain ⟨i, hi⟩ := K.exists_faceEdge_eq_of_subset t e het
   exact ⟨i, by simpa only [hi] using hxe⟩
 
 private theorem faceChart_mem_frontier_of_mem_small_carrier
     (t : K.Face) {s : Finset K.Vertex} (hsCard : s.card ≤ 2)
-    {x : K.realization} (hxt : x ∈ K.faceCarrier t.1)
+    {x : K.realization} (hxt : x ∈ K.faceCarrier t.val)
     (hxs : x ∈ K.faceCarrier s) :
-    (K.facePlaneHomeomorph t ⟨x, hxt⟩).1 ∈ frontier standardFaceRegion := by
+    (K.facePlaneHomeomorph t ⟨x, hxt⟩).val ∈ frontier standardFaceRegion := by
   obtain ⟨i, hxi⟩ := K.exists_faceEdge_of_mem_small_carrier t hsCard hxt hxs
-  have hpSide : (K.facePlaneHomeomorph t ⟨x, hxt⟩).1 ∈
+  have hpSide : (K.facePlaneHomeomorph t ⟨x, hxt⟩).val ∈
       standardTriangleCircle.edgeSegment i := by
     rw [← K.facePlaneHomeomorph_image_edge t i]
     exact ⟨⟨x, hxt⟩, hxi, rfl⟩
-  have hpCarrier : (K.facePlaneHomeomorph t ⟨x, hxt⟩).1 ∈
+  have hpCarrier : (K.facePlaneHomeomorph t ⟨x, hxt⟩).val ∈
       standardTriangleCircle.carrier :=
     Set.mem_iUnion.mpr ⟨i, hpSide⟩
   rw [standardTriangleCircle_carrier] at hpCarrier
@@ -162,27 +162,27 @@ private theorem faceChart_mem_frontier_of_mem_small_carrier
 triangle frontier. -/
 theorem faceChart_mem_frontier_of_mem_distinct_faces
     {t u : K.Face} (htu : t ≠ u) {x : K.realization}
-    (hxt : x ∈ K.faceCarrier t.1) (hxu : x ∈ K.faceCarrier u.1) :
-    (K.facePlaneHomeomorph t ⟨x, hxt⟩).1 ∈ frontier standardFaceRegion := by
+    (hxt : x ∈ K.faceCarrier t.val) (hxu : x ∈ K.faceCarrier u.val) :
+    (K.facePlaneHomeomorph t ⟨x, hxt⟩).val ∈ frontier standardFaceRegion := by
   classical
-  have hInterCard : (t.1 ∩ u.1).card ≤ 2 := by
+  have hInterCard : (t.val ∩ u.val).card ≤ 2 := by
     by_contra h
-    have hge : 3 ≤ (t.1 ∩ u.1).card := by omega
-    have hle : (t.1 ∩ u.1).card ≤ 3 := by
-      simpa only [K.faces_card t.1 t.2] using
-        Finset.card_le_card (Finset.inter_subset_left : t.1 ∩ u.1 ⊆ t.1)
-    have hcard : (t.1 ∩ u.1).card = 3 := by omega
-    have hinterT : t.1 ∩ u.1 = t.1 :=
+    have hge : 3 ≤ (t.val ∩ u.val).card := by omega
+    have hle : (t.val ∩ u.val).card ≤ 3 := by
+      simpa only [K.faces_card t.val t.property] using
+        Finset.card_le_card (Finset.inter_subset_left : t.val ∩ u.val ⊆ t.val)
+    have hcard : (t.val ∩ u.val).card = 3 := by omega
+    have hinterT : t.val ∩ u.val = t.val :=
       Finset.eq_of_subset_of_card_le Finset.inter_subset_left (by
-        rw [K.faces_card t.1 t.2, hcard])
-    have htuSub : t.1 ⊆ u.1 := by
+        rw [K.faces_card t.val t.property, hcard])
+    have htuSub : t.val ⊆ u.val := by
       rw [← hinterT]
       exact Finset.inter_subset_right
-    have htuEq : t.1 = u.1 :=
+    have htuEq : t.val = u.val :=
       Finset.eq_of_subset_of_card_le htuSub (by
-        rw [K.faces_card t.1 t.2, K.faces_card u.1 u.2])
+        rw [K.faces_card t.val t.property, K.faces_card u.val u.property])
     exact htu (Subtype.ext htuEq)
-  have hxInter : x ∈ K.faceCarrier (t.1 ∩ u.1) := by
+  have hxInter : x ∈ K.faceCarrier (t.val ∩ u.val) := by
     rw [← K.faceCarrier_inter]
     exact ⟨hxt, hxu⟩
   exact K.faceChart_mem_frontier_of_mem_small_carrier t hInterCard hxt hxInter
@@ -190,19 +190,19 @@ theorem faceChart_mem_frontier_of_mem_distinct_faces
 /-- A point shared by distinct maximal intrinsic faces belongs to the global one-skeleton. -/
 theorem mem_oneSkeleton_of_mem_distinct_faces
     {t u : K.Face} (htu : t ≠ u) {x : K.realization}
-    (hxt : x ∈ K.faceCarrier t.1) (hxu : x ∈ K.faceCarrier u.1) :
+    (hxt : x ∈ K.faceCarrier t.val) (hxu : x ∈ K.faceCarrier u.val) :
     x ∈ K.oneSkeleton := by
   have hp := K.faceChart_mem_frontier_of_mem_distinct_faces htu hxt hxu
-  have hpCarrier : (K.facePlaneHomeomorph t ⟨x, hxt⟩).1 ∈
+  have hpCarrier : (K.facePlaneHomeomorph t ⟨x, hxt⟩).val ∈
       standardTriangleCircle.carrier := by
     rw [standardTriangleCircle_carrier]
     simpa only [standardFaceRegion, standardTrianglePlaneComplex_support] using hp
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hpCarrier
   have hxi := K.facePlaneHomeomorph_symm_mem_edge t i hi
   have heq : ((K.facePlaneHomeomorph t).symm
-      ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).1,
-        standardTrianglePlaneComplex.isCompact_support.isClosed.frontier_subset hp⟩).1 = x := by
-    rw [show (⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).1,
+      ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).val,
+        standardTrianglePlaneComplex.isCompact_support.isClosed.frontier_subset hp⟩).val = x := by
+    rw [show (⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).val,
         standardTrianglePlaneComplex.isCompact_support.isClosed.frontier_subset hp⟩ :
       standardFaceRegion) = K.facePlaneHomeomorph t ⟨x, hxt⟩ by rfl,
       (K.facePlaneHomeomorph t).symm_apply_apply]
@@ -210,31 +210,31 @@ theorem mem_oneSkeleton_of_mem_distinct_faces
 
 /-- Lifting the standard coordinate of an intrinsic boundary point recovers that point. -/
 theorem faceBoundaryLift_facePlaneHomeomorph
-    (t : K.Face) {x : K.realization} (hxt : x ∈ K.faceCarrier t.1)
-    (hp : (K.facePlaneHomeomorph t ⟨x, hxt⟩).1 ∈ frontier standardFaceRegion) :
+    (t : K.Face) {x : K.realization} (hxt : x ∈ K.faceCarrier t.val)
+    (hp : (K.facePlaneHomeomorph t ⟨x, hxt⟩).val ∈ frontier standardFaceRegion) :
     (K.faceBoundaryLift t
-      ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).1, hp⟩).1 = x := by
+      ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).val, hp⟩).val = x := by
   change ((K.facePlaneHomeomorph t).symm
-    ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).1, _⟩).1 = x
+    ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).val, _⟩).val = x
   have hsubtype :
-      (⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).1,
+      (⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).val,
           standardFaceBoundary_mem_region
-            ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).1, hp⟩⟩ :
+            ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).val, hp⟩⟩ :
         standardFaceRegion) = K.facePlaneHomeomorph t ⟨x, hxt⟩ := by
     rfl
   rw [hsubtype, (K.facePlaneHomeomorph t).symm_apply_apply]
 
 theorem faceBoundaryLift_mem_faceCarrier (t : K.Face) (p : StandardFaceBoundary) :
-    (K.faceBoundaryLift t p).1 ∈ K.faceCarrier t.1 := by
+    (K.faceBoundaryLift t p).val ∈ K.faceCarrier t.val := by
   change ((K.facePlaneHomeomorph t).symm
-    ⟨p.1, standardFaceBoundary_mem_region p⟩).1 ∈ K.faceCarrier t.1
+    ⟨p.val, standardFaceBoundary_mem_region p⟩).val ∈ K.faceCarrier t.val
   exact ((K.facePlaneHomeomorph t).symm
-    ⟨p.1, standardFaceBoundary_mem_region p⟩).2
+    ⟨p.val, standardFaceBoundary_mem_region p⟩).property
 
 /-- The transported fillings of two faces agree at every point of their overlap. -/
 theorem facePLFilling_intrinsicMap_eq
     (t u : K.Face) {x : K.realization}
-    (hxt : x ∈ K.faceCarrier t.1) (hxu : x ∈ K.faceCarrier u.1) :
+    (hxt : x ∈ K.faceCarrier t.val) (hxu : x ∈ K.faceCarrier u.val) :
     (K.facePLFilling (hcont := hcont) (hinj := hinj) (D := D) (C := C) t).intrinsicMap
         ⟨x, hxt⟩ =
       (K.facePLFilling (hcont := hcont) (hinj := hinj) (D := D) (C := C) u).intrinsicMap
@@ -243,22 +243,22 @@ theorem facePLFilling_intrinsicMap_eq
   · subst u
     rfl
   let p : StandardFaceBoundary :=
-    ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).1,
+    ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).val,
       K.faceChart_mem_frontier_of_mem_distinct_faces htu hxt hxu⟩
   let q : StandardFaceBoundary :=
-    ⟨(K.facePlaneHomeomorph u ⟨x, hxu⟩).1,
+    ⟨(K.facePlaneHomeomorph u ⟨x, hxu⟩).val,
       K.faceChart_mem_frontier_of_mem_distinct_faces (Ne.symm htu) hxu hxt⟩
   apply K.facePLFilling_eq_of_boundaryLift_eq (t := t) (u := u) (p := p) (q := q)
-  rw [K.faceBoundaryLift_facePlaneHomeomorph t hxt p.2,
-    K.faceBoundaryLift_facePlaneHomeomorph u hxu q.2]
+  rw [K.faceBoundaryLift_facePlaneHomeomorph t hxt p.property,
+    K.faceBoundaryLift_facePlaneHomeomorph u hxu q.property]
 
 /-- A chosen maximal face containing a point of the canonical realization. -/
 noncomputable def containingFace (x : K.realization) : K.Face :=
-  ⟨Classical.choose x.2.2, (Classical.choose_spec x.2.2).1⟩
+  ⟨Classical.choose x.property.2, (Classical.choose_spec x.property.2).1⟩
 
 theorem mem_faceCarrier_containingFace (x : K.realization) :
-    x ∈ K.faceCarrier (K.containingFace x).1 :=
-  (Classical.choose_spec x.2.2).2
+    x ∈ K.faceCarrier (K.containingFace x).val :=
+  (Classical.choose_spec x.property.2).2
 
 /-- The finite family of intrinsic face fillings, glued into one map. -/
 noncomputable def cellwisePLFillingMap (x : K.realization) : Plane :=
@@ -268,7 +268,7 @@ noncomputable def cellwisePLFillingMap (x : K.realization) : Plane :=
 
 /-- The glued map restricts to the chosen certified filling on every maximal face. -/
 theorem cellwisePLFillingMap_eqOn_face (t : K.Face) (x : K.realization)
-    (hxt : x ∈ K.faceCarrier t.1) :
+    (hxt : x ∈ K.faceCarrier t.val) :
     K.cellwisePLFillingMap (hcont := hcont) (hinj := hinj) (D := D) (C := C) x =
       (K.facePLFilling
         (hcont := hcont) (hinj := hinj) (D := D) (C := C) t).intrinsicMap ⟨x, hxt⟩ := by
@@ -279,9 +279,9 @@ theorem cellwisePLFillingMap_eqOn_face (t : K.Face) (x : K.realization)
 theorem continuous_cellwisePLFillingMap :
     Continuous (K.cellwisePLFillingMap
       (hcont := hcont) (hinj := hinj) (D := D) (C := C)) := by
-  let carriers : K.Face → Set K.realization := fun t ↦ K.faceCarrier t.1
+  let carriers : K.Face → Set K.realization := fun t ↦ K.faceCarrier t.val
   have hfinite : LocallyFinite carriers := locallyFinite_of_finite carriers
-  have hclosed : ∀ t : K.Face, IsClosed (carriers t) := fun t ↦ K.faceCarrier_closed t.1
+  have hclosed : ∀ t : K.Face, IsClosed (carriers t) := fun t ↦ K.faceCarrier_closed t.val
   have hlocal : ∀ t : K.Face,
       ContinuousOn (K.cellwisePLFillingMap
         (hcont := hcont) (hinj := hinj) (D := D) (C := C)) (carriers t) := by
@@ -291,7 +291,7 @@ theorem continuous_cellwisePLFillingMap :
       (hcont := hcont) (hinj := hinj) (D := D) (C := C) t).continuous_intrinsicMap
     convert hF using 1
     funext x
-    exact K.cellwisePLFillingMap_eqOn_face t x.1 x.2
+    exact K.cellwisePLFillingMap_eqOn_face t x.val x.property
   exact hfinite.continuous K.realization_eq_iUnion_faceCarrier.symm hclosed hlocal
 
 /-- On the global intrinsic one-skeleton, the cellwise filling is exactly the previously
@@ -302,14 +302,14 @@ theorem cellwisePLFillingMap_eq_graphReplacement
       K.graphReplacementMap hcont hinj D C x := by
   obtain ⟨e, hxe⟩ := hx
   let t := K.containingFace x
-  have hxt : x ∈ K.faceCarrier t.1 := K.mem_faceCarrier_containingFace x
-  have hp : (K.facePlaneHomeomorph t ⟨x, hxt⟩).1 ∈ frontier standardFaceRegion :=
+  have hxt : x ∈ K.faceCarrier t.val := K.mem_faceCarrier_containingFace x
+  have hp : (K.facePlaneHomeomorph t ⟨x, hxt⟩).val ∈ frontier standardFaceRegion :=
     K.faceChart_mem_frontier_of_mem_small_carrier t
-      (by rw [K.card_of_mem_edges e.2]) hxt hxe
+      (by rw [K.card_of_mem_edges e.property]) hxt hxe
   rw [K.cellwisePLFillingMap_eqOn_face t x hxt]
-  change (K.facePLFilling t).map (K.facePlaneHomeomorph t ⟨x, hxt⟩).1 = _
+  change (K.facePLFilling t).map (K.facePlaneHomeomorph t ⟨x, hxt⟩).val = _
   rw [(K.facePLFilling t).eqOn_boundary hp, K.faceBoundaryMap_apply t
-    ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).1, hp⟩,
+    ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).val, hp⟩,
     K.faceBoundaryLift_facePlaneHomeomorph t hxt hp]
 
 /-- The original embedding written in the standard coordinates of one intrinsic face.  Values
@@ -317,45 +317,45 @@ outside the standard closed triangle are irrelevant. -/
 noncomputable def faceOriginalMap (t : K.Face) (p : Plane) : Plane := by
   classical
   exact if hp : p ∈ standardFaceRegion then
-    h ((K.facePlaneHomeomorph t).symm ⟨p, hp⟩).1
+    h ((K.facePlaneHomeomorph t).symm ⟨p, hp⟩).val
   else 0
 
 @[simp] theorem faceOriginalMap_apply (t : K.Face) (p : standardFaceRegion) :
-    K.faceOriginalMap (h := h) t p.1 =
-      h ((K.facePlaneHomeomorph t).symm p).1 := by
-  simp [faceOriginalMap, p.2]
+    K.faceOriginalMap (h := h) t p.val =
+      h ((K.facePlaneHomeomorph t).symm p).val := by
+  simp [faceOriginalMap, p.property]
 
 theorem continuousOn_faceOriginalMap (hcont : Continuous h) (t : K.Face) :
     ContinuousOn (K.faceOriginalMap (h := h) t) standardFaceRegion := by
   rw [continuousOn_iff_continuous_domRestrict]
   convert hcont.comp
-    (continuous_subtype_val.comp (K.facePlaneHomeomorph t).symm.continuous) using 1
+    (continuous_subtypeVal.comp (K.facePlaneHomeomorph t).symm.continuous) using 1
   funext p
   exact K.faceOriginalMap_apply t p
 
 theorem faceOriginalMap_mem_face_image (t : K.Face) (p : standardFaceRegion) :
-    K.faceOriginalMap (h := h) t p.1 ∈ h '' K.faceCarrier t.1 := by
-  refine ⟨((K.facePlaneHomeomorph t).symm p).1,
-    ((K.facePlaneHomeomorph t).symm p).2, ?_⟩
+    K.faceOriginalMap (h := h) t p.val ∈ h '' K.faceCarrier t.val := by
+  refine ⟨((K.facePlaneHomeomorph t).symm p).val,
+    ((K.facePlaneHomeomorph t).symm p).property, ?_⟩
   exact (K.faceOriginalMap_apply t p).symm
 
 /-- A one-skeleton point lying in a face has a standard coordinate on that face's frontier. -/
 theorem faceChart_mem_frontier_of_mem_oneSkeleton
-    (t : K.Face) {x : K.realization} (hxt : x ∈ K.faceCarrier t.1)
+    (t : K.Face) {x : K.realization} (hxt : x ∈ K.faceCarrier t.val)
     (hx : x ∈ K.oneSkeleton) :
-    (K.facePlaneHomeomorph t ⟨x, hxt⟩).1 ∈ frontier standardFaceRegion := by
+    (K.facePlaneHomeomorph t ⟨x, hxt⟩).val ∈ frontier standardFaceRegion := by
   obtain ⟨e, hxe⟩ := hx
   exact K.faceChart_mem_frontier_of_mem_small_carrier t
-    (by rw [K.card_of_mem_edges e.2]) hxt hxe
+    (by rw [K.card_of_mem_edges e.property]) hxt hxe
 
 /-- Conversely, the inverse face chart takes the standard frontier into the global
 one-skeleton. -/
 theorem mem_oneSkeleton_of_faceChart_mem_frontier
-    (t : K.Face) {x : K.realization} (hxt : x ∈ K.faceCarrier t.1)
-    (hp : (K.facePlaneHomeomorph t ⟨x, hxt⟩).1 ∈ frontier standardFaceRegion) :
+    (t : K.Face) {x : K.realization} (hxt : x ∈ K.faceCarrier t.val)
+    (hp : (K.facePlaneHomeomorph t ⟨x, hxt⟩).val ∈ frontier standardFaceRegion) :
     x ∈ K.oneSkeleton := by
-  let p : StandardFaceBoundary := ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).1, hp⟩
-  have hlift := (K.faceBoundaryLift t p).2
+  let p : StandardFaceBoundary := ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).val, hp⟩
+  have hlift := (K.faceBoundaryLift t p).property
   rw [K.faceBoundaryLift_facePlaneHomeomorph t hxt hp] at hlift
   exact hlift
 
@@ -370,7 +370,7 @@ def FaceFillingsGraphAvoidInteriors : Prop :=
 
 /-- The finite vertex-side condition used to establish graph-side compatibility. -/
 def FaceFillingsVerticesAvoidClosedRegions : Prop :=
-  ∀ (t : K.Face) (v : K.UsedVertex), v.1 ∉ t.1 →
+  ∀ (t : K.Face) (v : K.UsedVertex), v.val ∉ t.val →
     h (K.vertexPoint v) ∉
       (K.facePolygonalCircle
         (hcont := hcont) (hinj := hinj) (D := D) (C := C) t).closedRegion
@@ -380,33 +380,33 @@ maximal face and every used vertex not belonging to that face. -/
 theorem exists_uniform_vertex_face_separation
     (hcont : Continuous h) (hinj : Function.Injective h) :
     ∃ r : ℝ, 0 < r ∧
-      ∀ (t : K.Face) (v : K.UsedVertex), v.1 ∉ t.1 →
+      ∀ (t : K.Face) (v : K.UsedVertex), v.val ∉ t.val →
         Disjoint (Metric.closedBall (h (K.vertexPoint v)) r)
-          (Metric.cthickening r (h '' K.faceCarrier t.1)) := by
+          (Metric.cthickening r (h '' K.faceCarrier t.val)) := by
   classical
   let I := Option (K.Face × K.UsedVertex)
   let P : I → ℝ → Prop
     | none, _ => True
     | some (t, v), r =>
-        v.1 ∈ t.1 ∨
+        v.val ∈ t.val ∨
           Disjoint (Metric.closedBall (h (K.vertexPoint v)) r)
-            (Metric.cthickening r (h '' K.faceCarrier t.1))
+            (Metric.cthickening r (h '' K.faceCarrier t.val))
   have hlocal : ∀ i : I, ∃ ε : ℝ, 0 < ε ∧
       ∀ r : ℝ, 0 < r → r < ε → P i r := by
     intro i
     rcases i with _ | ⟨t, v⟩
     · exact ⟨1, by norm_num, fun _ _ _ ↦ trivial⟩
-    · by_cases hvt : v.1 ∈ t.1
+    · by_cases hvt : v.val ∈ t.val
       · exact ⟨1, by norm_num, fun _ _ _ ↦ Or.inl hvt⟩
       · have hdisjoint : Disjoint ({h (K.vertexPoint v)} : Set Plane)
-            (h '' K.faceCarrier t.1) := by
+            (h '' K.faceCarrier t.val) := by
           rw [Set.disjoint_singleton_left]
           rintro ⟨x, hxt, hvx⟩
           have hxv : x = K.vertexPoint v := hinj hvx
           rw [hxv] at hxt
-          exact hvt ((K.vertexPoint_mem_faceCarrier_iff v t.1).mp hxt)
-        have hcompact : IsCompact (h '' K.faceCarrier t.1) :=
-          (K.faceCarrier_closed t.1).isCompact.image hcont
+          exact hvt ((K.vertexPoint_mem_faceCarrier_iff v t.val).mp hxt)
+        have hcompact : IsCompact (h '' K.faceCarrier t.val) :=
+          (K.faceCarrier_closed t.val).isCompact.image hcont
         obtain ⟨ε, hε, hthick⟩ := hdisjoint.exists_thickenings
           isCompact_singleton hcompact.isClosed
         refine ⟨ε, hε, fun r hr hrε ↦ Or.inr ?_⟩
@@ -428,9 +428,9 @@ theorem exists_uniform_vertex_face_separation
 unbounded side of every replacement polygon. -/
 theorem faceFillingsVerticesAvoidClosedRegions_of_close
     {r : ℝ} (hr : 0 < r)
-    (hsep : ∀ (t : K.Face) (v : K.UsedVertex), v.1 ∉ t.1 →
+    (hsep : ∀ (t : K.Face) (v : K.UsedVertex), v.val ∉ t.val →
       Disjoint (Metric.closedBall (h (K.vertexPoint v)) r)
-        (Metric.cthickening r (h '' K.faceCarrier t.1)))
+        (Metric.cthickening r (h '' K.faceCarrier t.val)))
     (hclose : ∀ x ∈ K.oneSkeleton,
       dist (K.graphReplacementMap hcont hinj D C x) (h x) < r) :
     K.FaceFillingsVerticesAvoidClosedRegions
@@ -446,16 +446,16 @@ theorem faceFillingsVerticesAvoidClosedRegions_of_close
   have hbclose : ∀ p ∈ frontier standardFaceRegion, dist (b p) (hface p) < r := by
     intro p hp
     let q : StandardFaceBoundary := ⟨p, hp⟩
-    have hq := hclose (K.faceBoundaryLift t q).1 (K.faceBoundaryLift t q).2
+    have hq := hclose (K.faceBoundaryLift t q).val (K.faceBoundaryLift t q).property
     rw [← K.faceBoundaryMap_apply t q] at hq
-    have horiginal : hface p = h (K.faceBoundaryLift t q).1 := by
+    have horiginal : hface p = h (K.faceBoundaryLift t q).val := by
       change K.faceOriginalMap (h := h) t p = _
       rw [K.faceOriginalMap_apply t
         ⟨p, standardFaceBoundary_mem_region q⟩]
       rfl
     change dist (K.faceBoundaryMap t p) (K.faceOriginalMap (h := h) t p) < r
     have horiginal' : K.faceOriginalMap (h := h) t p =
-        h (K.faceBoundaryLift t q).1 := horiginal
+        h (K.faceBoundaryLift t q).val := horiginal
     rw [horiginal']
     exact hq
   obtain ⟨F, hFcont, hFeq, hFclose⟩ :=
@@ -466,9 +466,9 @@ theorem faceFillingsVerticesAvoidClosedRegions_of_close
     have hvBall : h (K.vertexPoint v) ∈
         Metric.closedBall (h (K.vertexPoint v)) r :=
       Metric.mem_closedBall_self hr.le
-    have hFthick : F p ∈ Metric.cthickening r (h '' K.faceCarrier t.1) := by
+    have hFthick : F p ∈ Metric.cthickening r (h '' K.faceCarrier t.val) := by
       apply Metric.mem_cthickening_of_dist_le (F p) (hface p) r
-        (h '' K.faceCarrier t.1)
+        (h '' K.faceCarrier t.val)
       · exact K.faceOriginalMap_mem_face_image t ⟨p, hp⟩
       · exact hFclose p hp
     exact Set.disjoint_left.mp (hsep t v hvt) hvBall (hFp ▸ hFthick)
@@ -492,7 +492,7 @@ theorem facePolygonalCircle_carrier_subset_graphReplacement (t : K.Face) :
   rw [← K.faceBoundaryMap_image_polygon t] at hy
   obtain ⟨p, hp, rfl⟩ := hy
   let q : StandardFaceBoundary := ⟨p, hp⟩
-  exact ⟨(K.faceBoundaryLift t q).1, (K.faceBoundaryLift t q).2,
+  exact ⟨(K.faceBoundaryLift t q).val, (K.faceBoundaryLift t q).property,
     (K.faceBoundaryMap_apply t q).symm⟩
 
 /-- A replacement-graph point can lie on the polygon of a face only when its intrinsic source
@@ -503,31 +503,31 @@ theorem mem_faceCarrier_of_graphReplacement_mem_facePolygonalCircle
     (himage : K.graphReplacementMap hcont hinj D C x ∈
       (K.facePolygonalCircle
         (hcont := hcont) (hinj := hinj) (D := D) (C := C) t).carrier) :
-    x ∈ K.faceCarrier t.1 := by
+    x ∈ K.faceCarrier t.val := by
   rw [← K.faceBoundaryMap_image_polygon t] at himage
   obtain ⟨p, hp, hpEq⟩ := himage
   let q : StandardFaceBoundary := ⟨p, hp⟩
   have hgraphEq : K.graphReplacementMap hcont hinj D C x =
-      K.graphReplacementMap hcont hinj D C (K.faceBoundaryLift t q).1 := by
+      K.graphReplacementMap hcont hinj D C (K.faceBoundaryLift t q).val := by
     rw [← K.faceBoundaryMap_apply t q]
     exact hpEq.symm
   have hxEq := K.graphReplacementMap_injectiveOn_oneSkeleton hcont hinj D C
-    hx (K.faceBoundaryLift t q).2 hgraphEq
+    hx (K.faceBoundaryLift t q).property hgraphEq
   rw [hxEq]
   exact K.faceBoundaryLift_mem_faceCarrier t q
 
 /-- A point of a face which lies on the one-skeleton maps to that face's polygonal boundary. -/
 theorem graphReplacement_mem_facePolygonalCircle
-    (t : K.Face) {x : K.realization} (hxt : x ∈ K.faceCarrier t.1)
+    (t : K.Face) {x : K.realization} (hxt : x ∈ K.faceCarrier t.val)
     (hx : x ∈ K.oneSkeleton) :
     K.graphReplacementMap hcont hinj D C x ∈
       (K.facePolygonalCircle
         (hcont := hcont) (hinj := hinj) (D := D) (C := C) t).carrier := by
   have hp := K.faceChart_mem_frontier_of_mem_oneSkeleton t hxt hx
   rw [← K.faceBoundaryMap_image_polygon t]
-  refine ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).1, hp, ?_⟩
+  refine ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).val, hp, ?_⟩
   rw [K.faceBoundaryMap_apply t
-    ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).1, hp⟩,
+    ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).val, hp⟩,
     K.faceBoundaryLift_facePlaneHomeomorph t hxt hp]
 
 /-- Vertex avoidance places every vertex not incident to a face in the unbounded component of
@@ -535,7 +535,7 @@ that face's replacement polygon. -/
 theorem graphReplacement_vertex_mem_exterior
     (hvertices : K.FaceFillingsVerticesAvoidClosedRegions
       (hcont := hcont) (hinj := hinj) (D := D) (C := C))
-    (t : K.Face) (v : K.UsedVertex) (hvt : v.1 ∉ t.1) :
+    (t : K.Face) (v : K.UsedVertex) (hvt : v.val ∉ t.val) :
     K.graphReplacementMap hcont hinj D C (K.vertexPoint v) ∈
       (K.facePolygonalCircle
         (hcont := hcont) (hinj := hinj) (D := D) (C := C) t).exteriorRegion := by
@@ -573,8 +573,8 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
   rw [Set.disjoint_left]
   rintro _ ⟨x, hxOne, rfl⟩ hxInterior
   obtain ⟨e, hxe⟩ := hxOne
-  by_cases het : e.1 ⊆ t.1
-  · have hxt : x ∈ K.faceCarrier t.1 := by
+  by_cases het : e.val ⊆ t.val
+  · have hxt : x ∈ K.faceCarrier t.val := by
       intro v hvt
       exact hxe v (fun hve ↦ hvt (het hve))
     exact Set.disjoint_left.mp hinteriorCarrier hxInterior
@@ -584,7 +584,7 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
   let z1 : I := ⟨1, by simp only [Set.mem_Icc, zero_le_one, Std.le_refl, and_self, I]⟩
   let gpath : I → Plane := fun s ↦
     K.graphReplacementMap hcont hinj D C (K.edgePath e s)
-  have hpathCarrier (s : I) : K.edgePath e s ∈ K.faceCarrier e.1 := by
+  have hpathCarrier (s : I) : K.edgePath e s ∈ K.faceCarrier e.val := by
     rw [← K.range_edgePath e]
     exact ⟨s, rfl⟩
   have hpathOne (s : I) : K.edgePath e s ∈ K.oneSkeleton :=
@@ -594,7 +594,7 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
     simpa only [gpath, Function.comp_def] using
       hgraph.comp_continuous (K.continuous_edgePath e) hpathCarrier
   have hoffCarrier {A : Set I}
-      (houtside : ∀ s ∈ A, K.edgePath e s ∉ K.faceCarrier t.1) :
+      (houtside : ∀ s ∈ A, K.edgePath e s ∉ K.faceCarrier t.val) :
       Set.MapsTo gpath A J.carrierᶜ := by
     intro s hs hcarrier
     exact houtside s hs
@@ -602,17 +602,17 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
         (hpathOne s) hcarrier)
   let r : I := K.edgeParameter e x hxe
   have hxPath : K.edgePath e r = x := K.edgePath_edgeParameter e x hxe
-  have hsharedImpossible (hxt : x ∈ K.faceCarrier t.1) : False := by
+  have hsharedImpossible (hxt : x ∈ K.faceCarrier t.val) : False := by
     exact Set.disjoint_left.mp hinteriorCarrier hxInterior
       (K.graphReplacement_mem_facePolygonalCircle t hxt ⟨e, hxe⟩)
-  by_cases hfirst : K.edgeFirst e ∈ t.1
-  · have hsecond : K.edgeSecond e ∉ t.1 := by
+  by_cases hfirst : K.edgeFirst e ∈ t.val
+  · have hsecond : K.edgeSecond e ∉ t.val := by
       intro hsecond
       apply het
       rw [K.edge_eq_pair e]
       exact Finset.insert_subset_iff.mpr
         ⟨hfirst, Finset.singleton_subset_iff.mpr hsecond⟩
-    by_cases hr0 : r.1 = 0
+    by_cases hr0 : r.val = 0
     · apply hsharedImpossible
       have hxFirst : x = K.edgeFirstPoint e := by
         calc
@@ -620,14 +620,14 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
           _ = K.edgePath e z0 := by congr 1; exact Subtype.ext hr0
           _ = K.edgeFirstPoint e := K.edgePath_zero e
       rw [hxFirst, ← K.vertexPoint_edgeFirstUsed e]
-      exact (K.vertexPoint_mem_faceCarrier_iff (K.edgeFirstUsed e) t.1).mpr hfirst
+      exact (K.vertexPoint_mem_faceCarrier_iff (K.edgeFirstUsed e) t.val).mpr hfirst
     · let A : Set I := Set.Ioc z0 z1
       have hApreconnected : IsPreconnected A := isPreconnected_Ioc
-      have hAoutside : ∀ s ∈ A, K.edgePath e s ∉ K.faceCarrier t.1 := by
+      have hAoutside : ∀ s ∈ A, K.edgePath e s ∉ K.faceCarrier t.val := by
         intro s hs hsFace
         have hzero := hsFace (K.edgeSecond e) hsecond
         rw [K.edgePath_apply_second] at hzero
-        have hspos : 0 < s.1 := by
+        have hspos : 0 < s.val := by
           exact_mod_cast hs.1
         exact (ne_of_gt hspos) hzero
       have hz1Exterior : gpath z1 ∈ J.exteriorRegion := by
@@ -640,17 +640,17 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
             zero_lt_one, Std.le_refl, and_self, A, z0, z1], hz1Exterior⟩
       have hrA : r ∈ A := by
         constructor
-        · change (0 : ℝ) < r.1
-          exact lt_of_le_of_ne r.2.1 (Ne.symm hr0)
-        · change r.1 ≤ (1 : ℝ)
-          exact r.2.2
+        · change (0 : ℝ) < r.val
+          exact lt_of_le_of_ne r.property.1 (Ne.symm hr0)
+        · change r.val ≤ (1 : ℝ)
+          exact r.property.2
       have hrExterior := hAExterior hrA
       change K.graphReplacementMap hcont hinj D C (K.edgePath e r) ∈
         J.exteriorRegion at hrExterior
       rw [hxPath] at hrExterior
       exact Set.disjoint_left.mp J.disjoint_interior_exterior hxInterior hrExterior
-  · by_cases hsecond : K.edgeSecond e ∈ t.1
-    · by_cases hr1 : r.1 = 1
+  · by_cases hsecond : K.edgeSecond e ∈ t.val
+    · by_cases hr1 : r.val = 1
       · apply hsharedImpossible
         have hxSecond : x = K.edgeSecondPoint e := by
           calc
@@ -658,14 +658,14 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
             _ = K.edgePath e z1 := by congr 1; exact Subtype.ext hr1
             _ = K.edgeSecondPoint e := K.edgePath_one e
         rw [hxSecond, ← K.vertexPoint_edgeSecondUsed e]
-        exact (K.vertexPoint_mem_faceCarrier_iff (K.edgeSecondUsed e) t.1).mpr hsecond
+        exact (K.vertexPoint_mem_faceCarrier_iff (K.edgeSecondUsed e) t.val).mpr hsecond
       · let A : Set I := Set.Ico z0 z1
         have hApreconnected : IsPreconnected A := isPreconnected_Ico
-        have hAoutside : ∀ s ∈ A, K.edgePath e s ∉ K.faceCarrier t.1 := by
+        have hAoutside : ∀ s ∈ A, K.edgePath e s ∉ K.faceCarrier t.val := by
           intro s hs hsFace
           have hzero := hsFace (K.edgeFirst e) hfirst
           rw [K.edgePath_apply_first] at hzero
-          have hslt : s.1 < 1 := by
+          have hslt : s.val < 1 := by
             exact_mod_cast hs.2
           linarith
         have hz0Exterior : gpath z0 ∈ J.exteriorRegion := by
@@ -678,16 +678,16 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
               Set.mem_Ico, Std.le_refl, zero_lt_one, and_self, A, z0, z1], hz0Exterior⟩
         have hrA : r ∈ A := by
           constructor
-          · change (0 : ℝ) ≤ r.1
-            exact r.2.1
-          · change r.1 < (1 : ℝ)
-            exact lt_of_le_of_ne r.2.2 hr1
+          · change (0 : ℝ) ≤ r.val
+            exact r.property.1
+          · change r.val < (1 : ℝ)
+            exact lt_of_le_of_ne r.property.2 hr1
         have hrExterior := hAExterior hrA
         change K.graphReplacementMap hcont hinj D C (K.edgePath e r) ∈
           J.exteriorRegion at hrExterior
         rw [hxPath] at hrExterior
         exact Set.disjoint_left.mp J.disjoint_interior_exterior hxInterior hrExterior
-    · have hAllOutside : ∀ s : I, K.edgePath e s ∉ K.faceCarrier t.1 := by
+    · have hAllOutside : ∀ s : I, K.edgePath e s ∉ K.faceCarrier t.val := by
         intro s hsFace
         have hzeroFirst := hsFace (K.edgeFirst e) hfirst
         have hzeroSecond := hsFace (K.edgeSecond e) hsecond
@@ -712,8 +712,8 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
 the closed ball of radius `η + ρ` about the original value. -/
 theorem cellwisePLFillingMap_dist_le
     {η ρ : ℝ}
-    (hsmall : ∀ t : K.Face, ∀ x ∈ K.faceCarrier t.1,
-      ∀ y ∈ K.faceCarrier t.1, dist (h x) (h y) < η)
+    (hsmall : ∀ t : K.Face, ∀ x ∈ K.faceCarrier t.val,
+      ∀ y ∈ K.faceCarrier t.val, dist (h x) (h y) < η)
     (hclose : ∀ x ∈ K.oneSkeleton,
       dist (K.graphReplacementMap hcont hinj D C x) (h x) < ρ)
     (x : K.realization) :
@@ -724,15 +724,15 @@ theorem cellwisePLFillingMap_dist_le
     (hcont := hcont) (hinj := hinj) (D := D) (C := C) t
   let J := K.facePolygonalCircle
     (hcont := hcont) (hinj := hinj) (D := D) (C := C) t
-  have hxt : x ∈ K.faceCarrier t.1 := K.mem_faceCarrier_containingFace x
+  have hxt : x ∈ K.faceCarrier t.val := K.mem_faceCarrier_containingFace x
   have hcarrierBall : J.carrier ⊆ Metric.closedBall (h x) (η + ρ) := by
     intro y hy
     rw [← K.faceBoundaryMap_image_polygon t] at hy
     obtain ⟨p, hp, rfl⟩ := hy
     let q : StandardFaceBoundary := ⟨p, hp⟩
-    let z : K.realization := (K.faceBoundaryLift t q).1
-    have hzOne : z ∈ K.oneSkeleton := (K.faceBoundaryLift t q).2
-    have hzFace : z ∈ K.faceCarrier t.1 := K.faceBoundaryLift_mem_faceCarrier t q
+    let z : K.realization := (K.faceBoundaryLift t q).val
+    have hzOne : z ∈ K.oneSkeleton := (K.faceBoundaryLift t q).property
+    have hzFace : z ∈ K.faceCarrier t.val := K.faceBoundaryLift_mem_faceCarrier t q
     have hzClose := hclose z hzOne
     have hxzSmall := hsmall t x hxt z hzFace
     rw [K.faceBoundaryMap_apply t q]
@@ -764,21 +764,21 @@ theorem disjoint_facePolygonalCircle_interiors
       (K.facePolygonalCircle
         (hcont := hcont) (hinj := hinj) (D := D) (C := C) u).interiorRegion := by
   classical
-  have hnotSubset : ¬u.1 ⊆ t.1 := by
+  have hnotSubset : ¬u.val ⊆ t.val := by
     intro hsub
-    have heq : u.1 = t.1 := Finset.eq_of_subset_of_card_le hsub (by
-      rw [K.faces_card u.1 u.2, K.faces_card t.1 t.2])
+    have heq : u.val = t.val := Finset.eq_of_subset_of_card_le hsub (by
+      rw [K.faces_card u.val u.property, K.faces_card t.val t.property])
     exact htu (Subtype.ext heq.symm)
   obtain ⟨w, hwu, hwnt⟩ := Finset.not_subset.mp hnotSubset
-  let v : K.UsedVertex := ⟨w, u.1, u.2, hwu⟩
+  let v : K.UsedVertex := ⟨w, u.val, u.property, hwu⟩
   let x : K.realization := K.vertexPoint v
-  have hxu : x ∈ K.faceCarrier u.1 := (K.vertexPoint_mem_faceCarrier_iff v u.1).mpr hwu
+  have hxu : x ∈ K.faceCarrier u.val := (K.vertexPoint_mem_faceCarrier_iff v u.val).mpr hwu
   have hxOne : x ∈ K.oneSkeleton := by
     obtain ⟨i, hi⟩ := K.exists_faceVertex_eq_of_mem u hwu
     let e : K.Edge := K.faceEdge u i
     apply K.faceCarrier_edge_subset_oneSkeleton e
-    apply (K.vertexPoint_mem_faceCarrier_iff v e.1).mpr
-    change w ∈ (K.faceEdge u i).1
+    apply (K.vertexPoint_mem_faceCarrier_iff v e.val).mpr
+    change w ∈ (K.faceEdge u i).val
     rw [K.faceEdge_val, ← hi]
     simp
   have hpU : K.graphReplacementMap hcont hinj D C x ∈
@@ -786,9 +786,9 @@ theorem disjoint_facePolygonalCircle_interiors
         (hcont := hcont) (hinj := hinj) (D := D) (C := C) u).carrier := by
     have hp := K.faceChart_mem_frontier_of_mem_oneSkeleton u hxu hxOne
     rw [← K.faceBoundaryMap_image_polygon u]
-    refine ⟨(K.facePlaneHomeomorph u ⟨x, hxu⟩).1, hp, ?_⟩
+    refine ⟨(K.facePlaneHomeomorph u ⟨x, hxu⟩).val, hp, ?_⟩
     rw [K.faceBoundaryMap_apply u
-      ⟨(K.facePlaneHomeomorph u ⟨x, hxu⟩).1, hp⟩,
+      ⟨(K.facePlaneHomeomorph u ⟨x, hxu⟩).val, hp⟩,
       K.faceBoundaryLift_facePlaneHomeomorph u hxu hp]
   have hpNotT : K.graphReplacementMap hcont hinj D C x ∉
       (K.facePolygonalCircle
@@ -798,15 +798,15 @@ theorem disjoint_facePolygonalCircle_interiors
     obtain ⟨q, hq, hqEq⟩ := hpT
     let q' : StandardFaceBoundary := ⟨q, hq⟩
     have hgraphEq : K.graphReplacementMap hcont hinj D C x =
-        K.graphReplacementMap hcont hinj D C (K.faceBoundaryLift t q').1 := by
+        K.graphReplacementMap hcont hinj D C (K.faceBoundaryLift t q').val := by
       rw [← K.faceBoundaryMap_apply t q']
       exact hqEq.symm
     have hxLift := K.graphReplacementMap_injectiveOn_oneSkeleton hcont hinj D C
-      hxOne (K.faceBoundaryLift t q').2 hgraphEq
-    have hxt : x ∈ K.faceCarrier t.1 := by
+      hxOne (K.faceBoundaryLift t q').property hgraphEq
+    have hxt : x ∈ K.faceCarrier t.val := by
       rw [hxLift]
       exact K.faceBoundaryLift_mem_faceCarrier t q'
-    exact hwnt ((K.vertexPoint_mem_faceCarrier_iff v t.1).mp hxt)
+    exact hwnt ((K.vertexPoint_mem_faceCarrier_iff v t.val).mp hxt)
   apply (K.facePolygonalCircle t).disjoint_interiorRegion_of_boundary_avoidance
     (K.facePolygonalCircle u)
   · exact (hside u).mono_left (K.facePolygonalCircle_carrier_subset_graphReplacement t)
@@ -831,8 +831,8 @@ theorem injective_cellwisePLFillingMap
     (hcont := hcont) (hinj := hinj) (D := D) (C := C) t
   let Ju := K.facePolygonalCircle
     (hcont := hcont) (hinj := hinj) (D := D) (C := C) u
-  have hxt : x ∈ K.faceCarrier t.1 := K.mem_faceCarrier_containingFace x
-  have hyu : y ∈ K.faceCarrier u.1 := K.mem_faceCarrier_containingFace y
+  have hxt : x ∈ K.faceCarrier t.val := K.mem_faceCarrier_containingFace x
+  have hyu : y ∈ K.faceCarrier u.val := K.mem_faceCarrier_containingFace y
   have hmapX : K.cellwisePLFillingMap
       (hcont := hcont) (hinj := hinj) (D := D) (C := C) x =
       Ft.intrinsicMap ⟨x, hxt⟩ :=
@@ -844,7 +844,7 @@ theorem injective_cellwisePLFillingMap
   have hlocalEq : Ft.intrinsicMap ⟨x, hxt⟩ = Fu.intrinsicMap ⟨y, hyu⟩ :=
     hmapX.symm.trans (hxy.trans hmapY)
   by_cases htu : t = u
-  · have hyt : y ∈ K.faceCarrier t.1 := by
+  · have hyt : y ∈ K.faceCarrier t.val := by
       rw [htu]
       exact hyu
     have hyCompat : Ft.intrinsicMap ⟨y, hyt⟩ =
@@ -853,8 +853,8 @@ theorem injective_cellwisePLFillingMap
     have hlocalEq' : Ft.intrinsicMap ⟨x, hxt⟩ = Ft.intrinsicMap ⟨y, hyt⟩ := by
       exact hlocalEq.trans hyCompat.symm
     exact congrArg Subtype.val (Ft.injective_intrinsicMap hlocalEq')
-  let p : Plane := (K.facePlaneHomeomorph t ⟨x, hxt⟩).1
-  let q : Plane := (K.facePlaneHomeomorph u ⟨y, hyu⟩).1
+  let p : Plane := (K.facePlaneHomeomorph t ⟨x, hxt⟩).val
+  let q : Plane := (K.facePlaneHomeomorph u ⟨y, hyu⟩).val
   have hpqMap : Ft.map p = Fu.map q := hlocalEq
   by_cases hpInt : p ∈ interior standardFaceRegion
   · have hpx : Ft.map p ∈ Jt.interiorRegion := Ft.mapsTo_interiorRegion hpInt
@@ -866,7 +866,7 @@ theorem injective_cellwisePLFillingMap
             exact hqy))
     · have hqFrontier : q ∈ frontier standardFaceRegion := by
         rw [standardTrianglePlaneComplex.isCompact_support.isClosed.frontier_eq]
-        exact ⟨(K.facePlaneHomeomorph u ⟨y, hyu⟩).2, hqInt⟩
+        exact ⟨(K.facePlaneHomeomorph u ⟨y, hyu⟩).property, hqInt⟩
       have hyOne := K.mem_oneSkeleton_of_faceChart_mem_frontier u hyu hqFrontier
       have hqyGraph : Fu.map q ∈
           K.graphReplacementMap hcont hinj D C '' K.oneSkeleton := by
@@ -882,7 +882,7 @@ theorem injective_cellwisePLFillingMap
         (by rw [← hpqMap]; simpa only [Jt] using hpx))
   · have hpFrontier : p ∈ frontier standardFaceRegion := by
       rw [standardTrianglePlaneComplex.isCompact_support.isClosed.frontier_eq]
-      exact ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).2, hpInt⟩
+      exact ⟨(K.facePlaneHomeomorph t ⟨x, hxt⟩).property, hpInt⟩
     have hxOne := K.mem_oneSkeleton_of_faceChart_mem_frontier t hxt hpFrontier
     by_cases hqInt : q ∈ interior standardFaceRegion
     · have hqy : Fu.map q ∈ Ju.interiorRegion := Fu.mapsTo_interiorRegion hqInt
@@ -900,7 +900,7 @@ theorem injective_cellwisePLFillingMap
         (by rw [hpqMap]; simpa only [Ju] using hqy))
     · have hqFrontier : q ∈ frontier standardFaceRegion := by
         rw [standardTrianglePlaneComplex.isCompact_support.isClosed.frontier_eq]
-        exact ⟨(K.facePlaneHomeomorph u ⟨y, hyu⟩).2, hqInt⟩
+        exact ⟨(K.facePlaneHomeomorph u ⟨y, hyu⟩).property, hqInt⟩
       have hyOne := K.mem_oneSkeleton_of_faceChart_mem_frontier u hyu hqFrontier
       apply K.graphReplacementMap_injectiveOn_oneSkeleton hcont hinj D C hxOne hyOne
       rw [← K.cellwisePLFillingMap_eq_graphReplacement hxOne,
@@ -933,7 +933,7 @@ theorem range_cellwisePLFillingMap :
     let t := K.containingFace x
     let F := K.facePLFilling
       (hcont := hcont) (hinj := hinj) (D := D) (C := C) t
-    have hxt : x ∈ K.faceCarrier t.1 := K.mem_faceCarrier_containingFace x
+    have hxt : x ∈ K.faceCarrier t.val := K.mem_faceCarrier_containingFace x
     apply Set.mem_iUnion.mpr
     refine ⟨t, ?_⟩
     rw [K.cellwisePLFillingMap_eqOn_face t x hxt, ← F.range_intrinsicMap]
@@ -944,8 +944,8 @@ theorem range_cellwisePLFillingMap :
       (hcont := hcont) (hinj := hinj) (D := D) (C := C) t
     rw [← F.range_intrinsicMap] at hyt
     obtain ⟨x, rfl⟩ := hyt
-    refine ⟨x.1, ?_⟩
-    exact (K.cellwisePLFillingMap_eqOn_face t x.1 x.2).trans rfl
+    refine ⟨x.val, ?_⟩
+    exact (K.cellwisePLFillingMap_eqOn_face t x.val x.property).trans rfl
 
 /-- The exact image of the coherent cellwise filling carries one conforming pure finite plane
 complex.  The complex is built from a common arrangement of all face-polygon edge lines, rather
@@ -972,7 +972,7 @@ theorem exists_cellwisePLFilling_retriangulation
       (e : L.support ≃ₜ K.realization),
       ∀ p : L.support,
         K.cellwisePLFillingMap
-          (hcont := hcont) (hinj := hinj) (D := D) (C := C) (e p) = p.1 := by
+          (hcont := hcont) (hinj := hinj) (D := D) (C := C) (e p) = p.val := by
   let f := K.cellwisePLFillingMap
     (hcont := hcont) (hinj := hinj) (D := D) (C := C)
   obtain ⟨L, hLsupport, hLpure⟩ := K.exists_cellwisePLFilling_targetComplex
@@ -984,11 +984,11 @@ theorem exists_cellwisePLFilling_retriangulation
     (Homeomorph.setCongr hLsupport).trans ef.symm
   refine ⟨L, hLpure, e, ?_⟩
   intro p
-  have hpRange : p.1 ∈ Set.range f := by
+  have hpRange : p.val ∈ Set.range f := by
     rw [← hLsupport]
-    exact p.2
-  change f (ef.symm ⟨p.1, hpRange⟩) = p.1
-  exact congrArg Subtype.val (ef.apply_symm_apply ⟨p.1, hpRange⟩)
+    exact p.property
+  change f (ef.symm ⟨p.val, hpRange⟩) = p.val
+  exact congrArg Subtype.val (ef.apply_symm_apply ⟨p.val, hpRange⟩)
 
 end IntrinsicTwoComplex
 

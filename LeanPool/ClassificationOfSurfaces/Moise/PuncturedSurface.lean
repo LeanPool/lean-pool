@@ -201,7 +201,7 @@ theorem isConnected_compl_finite_of_locally_pathConnected
   · simpa [hFempty] using
       (isConnected_univ : IsConnected (Set.univ : Set S))
   have hcomplNonempty : Fᶜ.Nonempty := by
-    obtain ⟨p, hpF⟩ := Set.ne_empty_iff_nonempty.mpr hFempty
+    obtain ⟨p, hpF⟩ := Set.ne_empty_iff_nonempty.mp hFempty
     obtain ⟨U, _hUopen, _hpU, hpath⟩ := hlocal p hpF
     obtain ⟨x, _hxU, hxF⟩ := hpath.nonempty
     exact ⟨x, hxF⟩

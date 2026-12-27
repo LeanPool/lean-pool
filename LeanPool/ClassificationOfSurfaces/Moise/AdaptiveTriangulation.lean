@@ -38,11 +38,11 @@ abbrev AdaptiveFanVertex (hU : IsOpen U) :=
 noncomputable def adaptiveFanVertexEmbedding (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) :
     {p // p ∈ K.adaptiveFanFaceVertices U hU f} ↪ K.AdaptiveFanVertex U hU where
-  toFun p := ⟨p.1, f, p.2⟩
+  toFun p := ⟨p.val, f, p.property⟩
   inj' := by
     intro p q hpq
     apply Subtype.ext
-    exact congrArg (fun z : K.AdaptiveFanVertex U hU ↦ z.1) hpq
+    exact congrArg (fun z : K.AdaptiveFanVertex U hU ↦ z.val) hpq
 
 /-- The three vertices of a fan face, now regarded as global used vertices. -/
 noncomputable def adaptiveGlobalFanFaceVertices (hU : IsOpen U)
@@ -53,15 +53,15 @@ noncomputable def adaptiveGlobalFanFaceVertices (hU : IsOpen U)
 theorem mem_adaptiveGlobalFanFaceVertices_iff (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) (v : K.AdaptiveFanVertex U hU) :
     v ∈ K.adaptiveGlobalFanFaceVertices U hU f ↔
-      v.1 ∈ K.adaptiveFanFaceVertices U hU f := by
+      v.val ∈ K.adaptiveFanFaceVertices U hU f := by
   constructor
   · intro hv
     obtain ⟨p, -, hp⟩ := Finset.mem_map.mp hv
-    have hval : p.1 = v.1 := congrArg Subtype.val hp
+    have hval : p.val = v.val := congrArg Subtype.val hp
     rw [← hval]
-    exact p.2
+    exact p.property
   · intro hv
-    let p : {p // p ∈ K.adaptiveFanFaceVertices U hU f} := ⟨v.1, hv⟩
+    let p : {p // p ∈ K.adaptiveFanFaceVertices U hU f} := ⟨v.val, hv⟩
     apply Finset.mem_map.mpr
     refine ⟨p, Finset.mem_attach _ _, ?_⟩
     apply Subtype.ext
@@ -72,10 +72,10 @@ noncomputable def adaptiveFanFaceVertexEquiv (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) :
     {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f} ≃
       {p // p ∈ K.adaptiveFanFaceVertices U hU f} where
-  toFun v := ⟨v.1.1,
-    (K.mem_adaptiveGlobalFanFaceVertices_iff U hU f v.1).mp v.2⟩
-  invFun p := ⟨⟨p.1, ⟨f, p.2⟩⟩,
-    (K.mem_adaptiveGlobalFanFaceVertices_iff U hU f _).mpr p.2⟩
+  toFun v := ⟨v.val.val,
+    (K.mem_adaptiveGlobalFanFaceVertices_iff U hU f v.val).mp v.property⟩
+  invFun p := ⟨⟨p.val, ⟨f, p.property⟩⟩,
+    (K.mem_adaptiveGlobalFanFaceVertices_iff U hU f _).mpr p.property⟩
   left_inv v := by
     apply Subtype.ext
     apply Subtype.ext
@@ -87,7 +87,7 @@ noncomputable def adaptiveFanFaceVertexEquiv (hU : IsOpen U)
 @[simp] theorem adaptiveFanFaceVertexEquiv_apply_val (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (v : {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f}) :
-    (K.adaptiveFanFaceVertexEquiv U hU f v).1 = v.1.1 := rfl
+    (K.adaptiveFanFaceVertexEquiv U hU f v).val = v.val.val := rfl
 
 /-- Relabel a simplex on global used vertices as a simplex on the face's geometric vertices. -/
 noncomputable def adaptiveFanRelabelSimplex (hU : IsOpen U)
@@ -102,11 +102,11 @@ theorem adaptiveFanRelabel_extended_apply (hU : IsOpen U)
     (x : stdSimplex ℝ {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f})
     (v : K.AdaptiveFanVertex U hU) :
     extendFaceCoordinates (K.adaptiveFanFaceVertices U hU f)
-        (K.adaptiveFanRelabelSimplex U hU f x) v.1 =
+        (K.adaptiveFanRelabelSimplex U hU f x) v.val =
       extendFaceCoordinates (K.adaptiveGlobalFanFaceVertices U hU f) x v := by
   classical
   by_cases hv : v ∈ K.adaptiveGlobalFanFaceVertices U hU f
-  · have hp : v.1 ∈ K.adaptiveFanFaceVertices U hU f :=
+  · have hp : v.val ∈ K.adaptiveFanFaceVertices U hU f :=
       (K.mem_adaptiveGlobalFanFaceVertices_iff U hU f v).mp hv
     rw [extendFaceCoordinates_of_mem _ _ hp,
       extendFaceCoordinates_of_mem _ _ hv]
@@ -115,15 +115,15 @@ theorem adaptiveFanRelabel_extended_apply (hU : IsOpen U)
     let q : {q // q ∈ K.adaptiveGlobalFanFaceVertices U hU f} := ⟨v, hv⟩
     have hfilter : Finset.univ.filter
         (fun z : {z // z ∈ K.adaptiveGlobalFanFaceVertices U hU f} ↦
-          K.adaptiveFanFaceVertexEquiv U hU f z = ⟨v.1, hp⟩) = {q} := by
+          K.adaptiveFanFaceVertexEquiv U hU f z = ⟨v.val, hp⟩) = {q} := by
       ext z
       simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
       constructor
       · intro hz
-        have hactual : z.1.1 = q.1.1 := by
+        have hactual : z.val.val = q.val.val := by
           simpa only [K.adaptiveFanFaceVertexEquiv_apply_val U hU f] using
             congrArg
-              (fun w : {p // p ∈ K.adaptiveFanFaceVertices U hU f} ↦ w.1) hz
+              (fun w : {p // p ∈ K.adaptiveFanFaceVertices U hU f} ↦ w.val) hz
         exact Subtype.ext (Subtype.ext hactual)
       · intro hz
         subst z
@@ -131,7 +131,7 @@ theorem adaptiveFanRelabel_extended_apply (hU : IsOpen U)
         rfl
     rw [hfilter]
     simp only [Finset.sum_singleton, q]
-  · have hp : v.1 ∉ K.adaptiveFanFaceVertices U hU f := by
+  · have hp : v.val ∉ K.adaptiveFanFaceVertices U hU f := by
       exact fun hp ↦ hv ((K.mem_adaptiveGlobalFanFaceVertices_iff U hU f v).mpr hp)
     rw [extendFaceCoordinates_of_notMem _ _ hp,
       extendFaceCoordinates_of_notMem _ _ hv]
@@ -152,7 +152,7 @@ theorem adaptiveFanRelabel_extended_eq_iff (hU : IsOpen U)
     funext v
     rw [← K.adaptiveFanRelabel_extended_apply U hU f x v,
       ← K.adaptiveFanRelabel_extended_apply U hU g y v,
-      congrFun h v.1]
+      congrFun h v.val]
   · intro h
     funext p
     by_cases hpf : p ∈ K.adaptiveFanFaceVertices U hU f
@@ -335,11 +335,11 @@ theorem adaptiveGlobalFanFaceVertices_injective (hU : IsOpen U) :
     rw [K.adaptiveFanBasePath_val_eq_lineMap U hU f r,
       K.adaptiveFanBasePath_val_eq_lineMap U hU g r]
     change AffineMap.lineMap
-        (K.adaptiveEdgeIntervalFirst U hU t i a).1
-        (K.adaptiveEdgeIntervalSecond U hU t i a).1 r.1 =
+        (K.adaptiveEdgeIntervalFirst U hU t i a).val
+        (K.adaptiveEdgeIntervalSecond U hU t i a).val r.val =
       AffineMap.lineMap
-        (K.adaptiveEdgeIntervalFirst U hU t j b).1
-        (K.adaptiveEdgeIntervalSecond U hU t j b).1 r.1
+        (K.adaptiveEdgeIntervalFirst U hU t j b).val
+        (K.adaptiveEdgeIntervalSecond U hU t j b).val r.val
     rcases hendpoints with hsame | hswap
     · rw [hsame.1, hsame.2]
     · rw [hswap.1, hswap.2]
@@ -408,9 +408,9 @@ theorem adaptiveLocallyFiniteTriangleComplex_support (hU : IsOpen U) :
     (K.adaptiveLocallyFiniteTriangleComplex U hU).support = Set.univ := by
   apply Set.eq_univ_of_forall
   intro p
-  have hpTiles : p.1 ∈ ⋃ t : K.AdaptiveFace U, K.adaptiveFaceCarrier U t := by
+  have hpTiles : p.val ∈ ⋃ t : K.AdaptiveFace U, K.adaptiveFaceCarrier U t := by
     rw [K.iUnion_adaptiveFaceCarrier U hU]
-    exact p.2
+    exact p.property
   obtain ⟨t, hpt⟩ := Set.mem_iUnion.mp hpTiles
   obtain ⟨i, j, x, hx⟩ :=
     K.exists_adaptiveFanFaceMap_eq_of_mem_adaptiveFaceCarrier U hU t hpt
