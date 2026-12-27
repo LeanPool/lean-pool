@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 
 public import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Algebra.Order.Ring.Pow
 
@@ -39,19 +40,6 @@ theorem mul_nonpos_of_nonneg_of_nonpos
   have h := Rat.mul_nonneg ha (show (0 : Rat) ≤ -b by grind)
   grind
 
-theorem div_pos_of_pos_of_pos
-    {a b : Rat} (ha : 0 < a) (hb : 0 < b) : 0 < a / b := by
-  rw [Rat.lt_div_iff hb]
-  grind
-
-theorem div_nonneg_of_nonneg_of_pos
-    {a b : Rat} (ha : 0 ≤ a) (hb : 0 < b) : 0 ≤ a / b := by
-  by_cases h : a = 0
-  · rw [h]; grind
-  · have := div_pos_of_pos_of_pos
-      (show (0 : Rat) < a by grind) hb
-    grind
-
 theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
   induction n with
   | zero => grind
@@ -59,30 +47,6 @@ theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
     have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
       simp
     rw [h]; grind
-
-theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
-  by_cases hx : x < 1
-  · exact ⟨1, by grind⟩
-  · have h1 : x ≤ (Rat.ceil x : Rat) := Rat.le_ceil
-    have hceil : (0 : Int) ≤ Rat.ceil x := by
-      by_cases hc : 0 ≤ Rat.ceil x
-      · exact hc
-      · have hle : Rat.ceil x ≤ -1 := by omega
-        have h2 : ((Rat.ceil x : Rat)) ≤ ((-1 : Int) : Rat) :=
-          Rat.intCast_le_intCast.mpr hle
-        grind
-    refine ⟨(Rat.ceil x).toNat + 1, ?_⟩
-    have h3 : (((Rat.ceil x).toNat : Rat))
-        = (Rat.ceil x : Rat) := by
-      have hh : (((Rat.ceil x).toNat : Int)) = Rat.ceil x :=
-        Int.toNat_of_nonneg hceil
-      have h4 : (((Rat.ceil x).toNat : Rat))
-          = ((((Rat.ceil x).toNat : Int)) : Rat) := rfl
-      rw [h4, hh]
-    have h5 : ((((Rat.ceil x).toNat + 1 : Nat)) : Rat)
-        = ((Rat.ceil x).toNat : Rat) + 1 := by simp
-    rw [h5, h3]
-    grind
 
 /-! ## Rational absolute value and powers -/
 
@@ -139,157 +103,6 @@ theorem powR_add (a : Rat) (m n : Nat) :
 theorem powR_le_of_le_add {a : Rat} (ha0 : 0 ≤ a)
     (ha1 : a ≤ 1) (m n : Nat) : powR a (m + n) ≤ powR a m :=
   pow_le_pow_of_le_one ha0 ha1 (Nat.le_add_right m n)
-
-theorem bernoulli {x : Rat} (hx : 0 ≤ x) (n : Nat) :
-    1 + n * x ≤ powR (1 + x) n :=
-  one_add_mul_le_pow ((by decide : (-2 : Rat) ≤ 0).trans hx) n
-
-theorem powR_inv {r : Rat} (_hr0 : 0 < r) (n : Nat) :
-    powR (1 / r) n = 1 / powR r n := by
-  simp only [powR, one_div, inv_pow]
-
-theorem powR_decay_bound {r : Rat} (hr0 : 0 < r)
-    (hr1 : r < 1) (n : Nat) :
-    powR r n ≤ 1 / (1 + n * ((1 - r) / r)) := by
-  have hx : (0 : Rat) ≤ (1 - r) / r :=
-    div_nonneg_of_nonneg_of_pos (by grind) hr0
-  have hb := bernoulli hx n
-  have hbase : (1 : Rat) + (1 - r) / r = 1 / r := by grind
-  rw [hbase] at hb
-  rw [powR_inv hr0 n] at hb
-  have hden : (0 : Rat) < 1 + n * ((1 - r) / r) := by
-    have h := Rat.mul_nonneg (nat_cast_nonneg n) hx
-    grind
-  have hp := powR_pos hr0 n
-  have hle : (1 + n * ((1 - r) / r)) * powR r n ≤ 1 := by
-    have h := Rat.mul_le_mul_of_nonneg_right hb
-      (by grind : (0 : Rat) ≤ powR r n)
-    have e1 : 1 / powR r n * powR r n = 1 := by grind
-    grind
-  by_cases hc : powR r n
-      ≤ 1 / (1 + n * ((1 - r) / r))
-  · exact hc
-  · exfalso
-    have hlt : 1 / (1 + n * ((1 - r) / r)) < powR r n := by
-      grind
-    rw [Rat.div_lt_iff hden] at hlt
-    grind
-
-theorem powR_tendsto_zero {r : Rat} (hr0 : 0 ≤ r)
-    (hr1 : r < 1) {eps : Rat} (heps : 0 < eps) :
-    ∃ n : Nat, powR r n < eps := by
-  by_cases hr : r = 0
-  · exact ⟨1, by rw [hr]; grind⟩
-  · have hrpos : 0 < r := by grind
-    obtain ⟨n, hn⟩ := exists_nat_gt
-      ((1 / eps) / ((1 - r) / r))
-    refine ⟨n, ?_⟩
-    have hb := powR_decay_bound hrpos hr1 n
-    have hx : (0 : Rat) < (1 - r) / r :=
-      div_pos_of_pos_of_pos (by grind) hrpos
-    have hgt : 1 / eps < n * ((1 - r) / r) := by
-      rw [Rat.div_lt_iff hx] at hn
-      have h := (Rat.mul_lt_mul_right hx).mpr hn
-      grind
-    have hden : (0 : Rat) < 1 + n * ((1 - r) / r) := by
-      have h := Rat.mul_nonneg (nat_cast_nonneg n)
-        (by grind : (0 : Rat) ≤ (1 - r) / r)
-      grind
-    have hlt : 1 / (1 + n * ((1 - r) / r)) < eps := by
-      rw [Rat.div_lt_iff hden]
-      have h1 : (1 : Rat) / eps < 1 + n * ((1 - r) / r) := by
-        grind
-      rw [Rat.div_lt_iff heps] at h1
-      grind
-    grind
-
-theorem div_lt_div_of_pos {a b c d : Rat} (hb : 0 < b)
-    (hd : 0 < d) : a / b < c / d ↔ a * d < c * b := by
-  rw [Rat.div_lt_iff hb]
-  have e : c / d * b = (c * b) / d := by
-    have hdne : d ≠ 0 := by grind
-    grind
-  rw [e, Rat.lt_div_iff hd]
-
-theorem div_le_div_of_pos {a b c d : Rat} (hb : 0 < b)
-    (hd : 0 < d) : a / b ≤ c / d ↔ a * d ≤ c * b := by
-  constructor
-  · intro h
-    by_cases he : a / b = c / d
-    · have hbne : b ≠ 0 := by grind
-      have hdne : d ≠ 0 := by grind
-      have : a * d = c * b := by grind
-      grind
-    · have hlt : a / b < c / d := by grind
-      have := (div_lt_div_of_pos hb hd).mp hlt
-      grind
-  · intro h
-    by_cases he : a * d = c * b
-    · have hbne : b ≠ 0 := by grind
-      have hdne : d ≠ 0 := by grind
-      have : a / b = c / d := by grind
-      grind
-    · have hlt : a * d < c * b := by grind
-      have := (div_lt_div_of_pos hb hd).mpr hlt
-      grind
-
-theorem neg_div_of_pos {x d : Rat} (hd : 0 < d) :
-    (-x) / d = -(x / d) := by
-  have hne : d ≠ 0 := by grind
-  grind
-
-theorem div_nonpos_of_nonpos_of_pos {a d : Rat}
-    (ha : a ≤ 0) (hd : 0 < d) : a / d ≤ 0 := by
-  have h2 := div_nonneg_of_nonneg_of_pos
-    (show (0 : Rat) ≤ -a by grind) hd
-  rw [neg_div_of_pos hd] at h2
-  grind
-
-theorem le_div_iff_of_pos {a b c : Rat} (hc : 0 < c) :
-    a ≤ b / c ↔ a * c ≤ b := by
-  constructor
-  · intro h
-    by_cases he : a = b / c
-    · have h2 : a * c = b := by
-        rw [he]
-        exact Rat.div_mul_cancel (by grind)
-      grind
-    · have hlt : a < b / c := by grind
-      rw [Rat.lt_div_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a * c = b
-    · have h2 : a = b / c := by
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a * c < b := by grind
-      have h3 := (Rat.lt_div_iff hc).mpr hlt
-      grind
-
-theorem div_le_iff_of_pos {a b c : Rat} (hc : 0 < c) :
-    a / c ≤ b ↔ a ≤ b * c := by
-  constructor
-  · intro h
-    by_cases he : a / c = b
-    · have h2 : a = b * c := by
-        have h3 := congrArg (fun x => x * c) he
-        rw [Rat.div_mul_cancel (by grind : c ≠ 0)] at h3
-        exact h3
-      grind
-    · have hlt : a / c < b := by grind
-      rw [Rat.div_lt_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a = b * c
-    · have h2 : a / c = b := by
-        rw [he]
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a < b * c := by grind
-      have h3 := (Rat.div_lt_iff hc).mpr hlt
-      grind
 
 /-! ## The candidate ruler -/
 
@@ -349,22 +162,22 @@ theorem effRuler_eq_iff {r sigma : Rat} :
 theorem angle_pos {r sigma d : Rat} (hr : 0 < r) (hs : 0 ≤ sigma) (hd : 0 < d) :
     0 < angle r sigma d := by
   unfold angle
-  exact div_pos_of_pos_of_pos (by grind) hd
+  exact div_pos (by grind) hd
 
 theorem angle_nonneg {r sigma d : Rat} (hr : 0 ≤ r) (hs : 0 ≤ sigma) (hd : 0 < d) :
     0 ≤ angle r sigma d := by
   unfold angle
-  exact div_nonneg_of_nonneg_of_pos (by grind) hd
+  exact div_nonneg (by grind) hd.le
 
 theorem sharpAngle_pos {r d : Rat} (hr : 0 < r) (hd : 0 < d) :
     0 < sharpAngle r d := by
   unfold sharpAngle
-  exact div_pos_of_pos_of_pos hr hd
+  exact div_pos hr hd
 
 theorem angle_gt_sharp {r sigma d : Rat} (hs : 0 < sigma) (hd : 0 < d) :
     sharpAngle r d < angle r sigma d := by
   unfold sharpAngle angle
-  apply (div_lt_div_of_pos hd hd).mpr
+  apply (div_lt_div_iff₀ hd hd).mpr
   exact Rat.mul_lt_mul_of_pos_right (by grind) hd
 
 theorem angle_ge_sharp {r sigma d : Rat} (hs : 0 ≤ sigma) (hd : 0 < d) :
@@ -408,20 +221,20 @@ theorem angle_anti_dist {r sigma d1 d2 : Rat} (hr : 0 < r) (hs : 0 ≤ sigma) (h
     d2) :
     angle r sigma d2 < angle r sigma d1 := by
   unfold angle
-  apply (div_lt_div_of_pos (by grind) h1).mpr
+  apply (div_lt_div_iff₀ (by grind) h1).mpr
   have hp := Rat.mul_lt_mul_of_pos_left h (show (0 : Rat) < r + sigma by grind)
   grind
 
 theorem angle_mono_width {r s1 s2 d : Rat} (hd : 0 < d) (h : s1 < s2) :
     angle r s1 d < angle r s2 d := by
   unfold angle
-  apply (div_lt_div_of_pos hd hd).mpr
+  apply (div_lt_div_iff₀ hd hd).mpr
   exact Rat.mul_lt_mul_of_pos_right (by grind) hd
 
 theorem angle_mono_ruler {r1 r2 sigma d : Rat} (hd : 0 < d) (h : r1 < r2) :
     angle r1 sigma d < angle r2 sigma d := by
   unfold angle
-  apply (div_lt_div_of_pos hd hd).mpr
+  apply (div_lt_div_iff₀ hd hd).mpr
   exact Rat.mul_lt_mul_of_pos_right (by grind) hd
 
 theorem angle_eq_iff_width {r s1 s2 d : Rat} (hd : 0 < d) :
@@ -454,14 +267,9 @@ theorem angle_mul_dist {r sigma d : Rat} (hd : 0 < d) :
   unfold angle
   exact Rat.div_mul_cancel (by grind)
 
-theorem angle_ratio_dist {r sigma d1 d2 : Rat} (hr : 0 < r) (hs : 0 ≤ sigma) (h1 : 0 < d1) (h2 : 0
-    < d2) :
+theorem angle_ratio_dist {r sigma d1 d2 : Rat} (hr : 0 < r) (hs : 0 ≤ sigma) :
     angle r sigma d1 / angle r sigma d2 = d2 / d1 := by
-  unfold angle
-  have e1 : d1 ≠ 0 := by grind
-  have e2 : d2 ≠ 0 := by grind
-  have e3 : r + sigma ≠ 0 := by grind
-  grind
+  exact div_div_div_cancel_left₀ d1 d2 (add_pos_of_pos_of_nonneg hr hs).ne'
 
 theorem angle_product_eq {r sigma d1 d2 : Rat} (h1 : 0 < d1) (h2 : 0 < d2) :
     angle r sigma d1 * d1 = angle r sigma d2 * d2 := by
@@ -471,12 +279,10 @@ theorem angle_closure {r sigma d1 d2 d3 : Rat} (hr : 0 < r) (hs : 0 ≤ sigma) (
     < d2) (h3 : 0 < d3) :
     (angle r sigma d1 / angle r sigma d2) * (angle r sigma d2 / angle r sigma d3) * (angle r sigma
       d3 / angle r sigma d1) = 1 := by
-  rw [angle_ratio_dist hr hs h1 h2, angle_ratio_dist hr hs h2 h3,
-    angle_ratio_dist hr hs h3 h1]
-  have e1 : d1 ≠ 0 := by grind
-  have e2 : d2 ≠ 0 := by grind
-  have e3 : d3 ≠ 0 := by grind
-  grind
+  have angle1 := (angle_pos hr hs h1).ne'
+  have angle2 := (angle_pos hr hs h2).ne'
+  have angle3 := (angle_pos hr hs h3).ne'
+  rw [div_mul_div_cancel₀ angle2, div_mul_div_cancel₀ angle3, div_self angle1]
 
 theorem recoveredWidth_angle {r sigma d : Rat} (hd : 0 < d) :
     recoveredWidth r d (angle r sigma d) = sigma := by
@@ -519,7 +325,7 @@ theorem angle_recoveredRuler {sigma d theta : Rat} (hd : 0 < d) :
 theorem inferredDist_pos {r sigma d : Rat} (hr : 0 < r) (hs : 0 ≤ sigma) (hd : 0 < d) :
     0 < inferredDist r sigma d := by
   unfold inferredDist
-  exact div_pos_of_pos_of_pos (Rat.mul_pos hr hd) (by grind)
+  exact div_pos (Rat.mul_pos hr hd) (by grind)
 
 theorem inferredDist_lt {r sigma d : Rat} (hr : 0 < r) (hs : 0 < sigma) (hd : 0 < d) :
     inferredDist r sigma d < d := by
@@ -551,7 +357,7 @@ theorem bias_eq {r sigma d : Rat} (hr : 0 < r) (hs : 0 ≤ sigma) (hd : 0 < d) :
 theorem bias_pos {r sigma : Rat} (hr : 0 < r) (hs : 0 < sigma) :
     0 < biasFrac r sigma := by
   unfold biasFrac
-  exact div_pos_of_pos_of_pos hs (by grind)
+  exact div_pos hs (by grind)
 
 theorem bias_lt_one {r sigma : Rat} (hr : 0 < r) (hs : 0 ≤ sigma) :
     biasFrac r sigma < 1 := by
@@ -561,7 +367,7 @@ theorem bias_lt_one {r sigma : Rat} (hr : 0 < r) (hs : 0 ≤ sigma) :
 theorem bias_mono_width {r s1 s2 : Rat} (hr : 0 < r) (h1 : 0 ≤ s1) (h : s1 < s2) :
     biasFrac r s1 < biasFrac r s2 := by
   unfold biasFrac
-  apply (div_lt_div_of_pos (by grind) (by grind)).mpr
+  apply (div_lt_div_iff₀ (by grind) (by grind)).mpr
   have hp := Rat.mul_lt_mul_of_pos_right h hr
   grind
 
@@ -581,7 +387,7 @@ theorem angle_trade {r sigma d : Rat} :
     angle r sigma d = angle (r + sigma) 0 d := by
   unfold angle; grind
 
-theorem angle_width_eq_ruler {r d : Rat} (_hr : 0 < r) (hd : 0 < d) :
+theorem angle_width_eq_ruler {r d : Rat} (hd : 0 < d) :
     angle r r d = 2 * sharpAngle r d := by
   unfold angle sharpAngle
   have hne : d ≠ 0 := by grind
@@ -604,29 +410,30 @@ theorem ruler_shift {r sigma d : Rat} (hr : 0 < r) (hs : 0 < sigma) (hd : 0 < d)
       sigma d := by
   exact ⟨effRuler_gt hs, angle_gt_sharp hs hd, angle_excess hd,
     angle_frac_excess hr hd, angle_pos hr (by grind) hd⟩
-/-- Main: ordering exact: farther smaller, wider larger, larger ruler larger; equal angles force
-equal width or distance. -/
-theorem angle_ordering {r r2 s1 s2 d d2 : Rat} (hr : 0 < r) (hs1 : 0 ≤ s1) (hd : 0 < d) (hruler : r
-    < r2) (hwidth : s1 < s2) (hdist : d < d2) :
-    angle r s1 d2 < angle r s1 d ∧ angle r s1 d < angle r s2 d ∧ angle r s1 d < angle r2 s1 d ∧
-      (angle r s1 d = angle r s2 d ↔ s1 = s2) ∧ (angle r s1 d = angle r s1 d2 ↔ d = d2) := by
-  exact ⟨angle_anti_dist hr hs1 hd hdist, angle_mono_width hd hwidth,
-    angle_mono_ruler hd hruler, angle_eq_iff_width hd,
-    angle_eq_iff_dist hr hs1 hd (by grind)⟩
+/-- Each angle comparison uses only the conditions on the inputs it compares. -/
+theorem angle_ordering {r r2 s1 s2 d d2 : Rat} (hd : 0 < d) :
+    (0 < r → 0 ≤ s1 → d < d2 → angle r s1 d2 < angle r s1 d) ∧
+      (s1 < s2 → angle r s1 d < angle r s2 d) ∧
+      (r < r2 → angle r s1 d < angle r2 s1 d) ∧
+      (angle r s1 d = angle r s2 d ↔ s1 = s2) ∧
+      (0 < r → 0 ≤ s1 → 0 < d2 → (angle r s1 d = angle r s1 d2 ↔ d = d2)) := by
+  exact ⟨fun hr hs h => angle_anti_dist hr hs hd h, angle_mono_width hd,
+    angle_mono_ruler hd, angle_eq_iff_width hd, fun hr hs => angle_eq_iff_dist hr hs hd⟩
+
 /-- Main: two-distance angle ratio is the inverse distance ratio; width cancels in the ratio but
 not the product. -/
 theorem two_distance_ratio {r sigma d1 d2 : Rat} (hr : 0 < r) (hs : 0 ≤ sigma) (h1 : 0 < d1) (h2 :
     0 < d2) :
     angle r sigma d1 / angle r sigma d2 = d2 / d1 ∧ angle r sigma d1 * d1 = angle r sigma d2 * d2 ∧
       angle r sigma d1 * d1 = r + sigma := by
-  exact ⟨angle_ratio_dist hr hs h1 h2, angle_product_eq h1 h2,
+  exact ⟨angle_ratio_dist hr hs, angle_product_eq h1 h2,
     angle_mul_dist h1⟩
 /-- Main: three-distance angle ratios close to one around any loop. -/
 theorem three_distance_closure {r sigma d1 d2 d3 : Rat} (hr : 0 < r) (hs : 0 ≤ sigma) (h1 : 0 < d1)
     (h2 : 0 < d2) (h3 : 0 < d3) :
     (angle r sigma d1 / angle r sigma d2) * (angle r sigma d2 / angle r sigma d3) * (angle r sigma
       d3 / angle r sigma d1) = 1 ∧ angle r sigma d1 / angle r sigma d3 = d3 / d1 := by
-  exact ⟨angle_closure hr hs h1 h2 h3, angle_ratio_dist hr hs h1 h3⟩
+  exact ⟨angle_closure hr hs h1 h2 h3, angle_ratio_dist hr hs⟩
 /-- Invert one absolute angle given the other model inputs. At fixed ruler length
 and distance, equal angles give equal widths. -/
 theorem width_identification {r sigma d theta : Rat} (hr : 0 < r) (hs : 0 ≤ sigma) (hd : 0 < d) :

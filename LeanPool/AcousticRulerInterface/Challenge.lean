@@ -30,10 +30,12 @@ public theorem ruler_shift_challenge :
   sorry
 
 public theorem angle_ordering_challenge :
-    ∀ {r r2 s1 s2 d d2 : Rat} (_hr : 0 < r) (_hs1 : 0 ≤ s1) (_hd : 0 < d) (_hruler : r
-      < r2) (_hwidth : s1 < s2) (_hdist : d < d2),
-    angle r s1 d2 < angle r s1 d ∧ angle r s1 d < angle r s2 d ∧ angle r s1 d < angle r2 s1 d ∧
-      (angle r s1 d = angle r s2 d ↔ s1 = s2) ∧ (angle r s1 d = angle r s1 d2 ↔ d = d2) :=
+    ∀ {r r2 s1 s2 d d2 : Rat} (_hd : 0 < d),
+    (0 < r → 0 ≤ s1 → d < d2 → angle r s1 d2 < angle r s1 d) ∧
+      (s1 < s2 → angle r s1 d < angle r s2 d) ∧
+      (r < r2 → angle r s1 d < angle r2 s1 d) ∧
+      (angle r s1 d = angle r s2 d ↔ s1 = s2) ∧
+      (0 < r → 0 ≤ s1 → 0 < d2 → (angle r s1 d = angle r s1 d2 ↔ d = d2)) :=
   sorry
 
 public theorem two_distance_ratio_challenge :
@@ -85,7 +87,7 @@ public theorem interval_third_distance_prediction_challenge :
   sorry
 
 public theorem evolution_closed_form_challenge :
-    ∀ {sStar gain s0 r d : Rat} (_hd : 0 < d),
+    ∀ {sStar gain s0 r d : Rat},
     ∀ n : Nat, widthIter sStar gain s0 n - sStar = powR (1 - gain) n * (s0 - sStar) ∧ angle r
       (widthIter sStar gain s0 n) d = (r + sStar) / d + powR (1 - gain) n * (s0 - sStar) / d ∧
       widthIter sStar gain sStar n = sStar :=
@@ -112,10 +114,10 @@ public theorem finite_arrival_obstruction_challenge :
   sorry
 
 public theorem driven_attainment_challenge :
-    ∀ {r d theta sStar gain target : Rat} (_hr : 0 < r) (_hd : 0 < d) (_ht : 0 <
-      theta) (_hG : geomSum (1 - gain) n ≠ 0),
+    ∀ {r d theta sStar gain target : Rat} (_hd : 0 < d)
+      (_hG : geomSum (1 - gain) n ≠ 0),
     angle r (recoveredWidth r d theta) d = theta ∧ (∀ s : Rat, angle r s d = theta → s =
-      recoveredWidth r d theta) ∧ angle r (theta * d - r) d = theta ∧ (∀ x y : Rat, x ≠ sStar → ∃ g
+      recoveredWidth r d theta) ∧ (∀ x y : Rat, x ≠ sStar → ∃ g
       : Rat, x + g * (sStar - x) = y ∧ ∀ g' : Rat, x + g' * (sStar - x) = y → g' = g) ∧ (∃ a : Rat,
       angleAccum r d sStar gain a n = target ∧ ∀ a' : Rat, angleAccum r d sStar gain a' n = target
       → a' = a) :=
@@ -231,4 +233,17 @@ public theorem timed_ruler_width_feasible_iff_challenge :
     0 < timedRuler target gain d0 d1 theta0 theta1 ∧
       0 ≤ timedInitialWidth target gain d0 d1 theta0 theta1 ∧
       0 ≤ theta1 * d1 - timedRuler target gain d0 d1 theta0 theta1 :=
+  sorry
+
+public theorem timed_target_band_feasible_iff_challenge :
+    ∀ {lo hi gain d0 d1 theta0 theta1 : Rat}
+      (_h0 : 0 < d0) (_h1 : 0 < d1) (_hg : 0 < gain) (_hg2 : gain ≤ 2),
+    (∃ target : Rat, lo ≤ target ∧ target ≤ hi ∧ 0 ≤ target ∧
+      ∃! state : Rat × Rat, 0 < state.1 ∧ (∀ n : Nat, 0 ≤ widthIter target gain state.2 n) ∧
+        angle state.1 state.2 d0 = theta0 ∧
+        angle state.1 (widthIter target gain state.2 1) d1 = theta1) ↔
+      let difference := theta1 * d1 - theta0 * d0
+      let offset := difference / gain
+      let lower := max (max lo 0) (max offset (offset - difference))
+      lower ≤ hi ∧ lower < theta0 * d0 + offset :=
   sorry

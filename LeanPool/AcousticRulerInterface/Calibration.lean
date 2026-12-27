@@ -9,8 +9,11 @@ module
 public import LeanPool.AcousticRulerInterface.Evolution
 public import LeanPool.AcousticRulerInterface.Interval
 public import Mathlib.Basic.ExistsUnique
+import LeanPool.ScaleBridge.ThreeFront
 import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Tauto
 
 /-!
@@ -172,14 +175,23 @@ theorem timed_ruler_width_recovery {r x target gain d0 d1 theta0 theta1 : Rat}
   have e1 : theta1 * d1 = r + (x + gain * (target - x)) := by
     have eh := angle_mul_dist (r := r) (sigma := widthIter target gain x 1) h1
     rwa [hnext, widthIter_one] at eh
-  have hstep : (theta1 * d1 - theta0 * d0) / gain = target - x := by
-    apply (div_eq_iff hg).2
-    rw [e0, e1]
-    linarith only [mul_comm gain (target - x)]
-  have hx : x = timedInitialWidth target gain d0 d1 theta0 theta1 := by
-    rw [timedInitialWidth, hstep]
-    linarith
-  exact ⟨hx, by rw [timedRuler, ← hx, recoveredRuler, e0]; linarith⟩
+  have first : ScaleBridge.loadModel x r 1 = theta0 * d0 := by
+    unfold ScaleBridge.loadModel
+    linarith only [e0]
+  have second : ScaleBridge.loadModel x r (1 - gain) = theta1 * d1 - gain * target := by
+    unfold ScaleBridge.loadModel
+    linarith only [e1, mul_comm gain target, mul_comm gain x]
+  have distinct : (1 : Rat) ≠ 1 - gain := by grind
+  obtain ⟨slope, intercept⟩ := ScaleBridge.slope_forced distinct first second
+  have recovered : ScaleBridge.slopeOf 1 (1 - gain) (theta0 * d0)
+      (theta1 * d1 - gain * target) = timedInitialWidth target gain d0 d1 theta0 theta1 := by
+    unfold ScaleBridge.slopeOf timedInitialWidth
+    have denominator : 1 - gain - 1 = -gain := by ring
+    rw [denominator]
+    field_simp [hg]
+    ring
+  exact ⟨slope.trans recovered, by
+    rw [intercept, ScaleBridge.interceptOf, recovered, timedRuler, recoveredRuler, mul_one]⟩
 
 /-- For a nonnegative target and gain in (0, 2], two timed angles at known positive distances
 fit a unique positive ruler with an entirely nonnegative trajectory exactly when the
@@ -222,6 +234,51 @@ theorem timed_ruler_width_feasible_iff {target gain d0 d1 theta0 theta1 : Rat}
     rintro ⟨r', x'⟩ ⟨_, _, hnear', hnext'⟩
     have h := timed_ruler_width_recovery h0 h1 hg.ne' hnear' hnext'
     exact Prod.ext h.2 h.1
+
+/-- With the target width known only to lie in a closed band, the two successive readings
+admit a physical trajectory precisely when the least candidate target lies in the band and
+gives a positive ruler. The lower cutoff enforces nonnegativity of the target and both observed
+widths. -/
+theorem timed_target_band_feasible_iff {lo hi gain d0 d1 theta0 theta1 : Rat}
+    (h0 : 0 < d0) (h1 : 0 < d1) (hg : 0 < gain) (hg2 : gain ≤ 2) :
+    (∃ target : Rat, lo ≤ target ∧ target ≤ hi ∧ 0 ≤ target ∧
+      ∃! state : Rat × Rat, 0 < state.1 ∧ (∀ n : Nat, 0 ≤ widthIter target gain state.2 n) ∧
+        angle state.1 state.2 d0 = theta0 ∧
+        angle state.1 (widthIter target gain state.2 1) d1 = theta1) ↔
+      let difference := theta1 * d1 - theta0 * d0
+      let offset := difference / gain
+      let lower := max (max lo 0) (max offset (offset - difference))
+      lower ≤ hi ∧ lower < theta0 * d0 + offset := by
+  dsimp only
+  let difference := theta1 * d1 - theta0 * d0
+  let offset := difference / gain
+  let lower := max (max lo 0) (max offset (offset - difference))
+  have feasible (target : Rat) (ht : 0 ≤ target) :
+      (∃! state : Rat × Rat, 0 < state.1 ∧ (∀ n : Nat, 0 ≤ widthIter target gain state.2 n) ∧
+        angle state.1 state.2 d0 = theta0 ∧
+        angle state.1 (widthIter target gain state.2 1) d1 = theta1) ↔
+      offset ≤ target ∧ offset - difference ≤ target ∧ target < theta0 * d0 + offset := by
+    rw [timed_ruler_width_feasible_iff h0 h1 hg hg2 ht]
+    change (0 < theta0 * d0 - (target - offset) ∧ 0 ≤ target - offset ∧
+      0 ≤ theta1 * d1 - (theta0 * d0 - (target - offset))) ↔ _
+    dsimp only [difference]
+    constructor
+    · rintro ⟨ruler_pos, initial_nonneg, next_nonneg⟩
+      exact ⟨by linarith, by linarith, by linarith⟩
+    · rintro ⟨initial_bound, next_bound, ruler_bound⟩
+      exact ⟨by linarith, by linarith, by linarith⟩
+  change _ ↔ lower ≤ hi ∧ lower < theta0 * d0 + offset
+  constructor
+  · rintro ⟨target, hlo, hhi, ht, fit⟩
+    obtain ⟨initial_bound, next_bound, ruler_bound⟩ := (feasible target ht).1 fit
+    have least : lower ≤ target := max_le (max_le hlo ht) (max_le initial_bound next_bound)
+    exact ⟨least.trans hhi, least.trans_lt ruler_bound⟩
+  · rintro ⟨hhi, ruler_bound⟩
+    have ht : 0 ≤ lower := (le_max_right lo 0).trans (le_max_left _ _)
+    have initial_bound : offset ≤ lower := (le_max_left _ _).trans (le_max_right _ _)
+    have next_bound : offset - difference ≤ lower := (le_max_right _ _).trans (le_max_right _ _)
+    exact ⟨lower, (le_max_left lo 0).trans (le_max_left _ _), hhi, ht,
+      (feasible lower ht).2 ⟨initial_bound, next_bound, ruler_bound⟩⟩
 
 end
 

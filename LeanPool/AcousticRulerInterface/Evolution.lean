@@ -43,6 +43,10 @@ theorem widthIter_succ (target gain x : Rat) (n : Nat) :
       widthIter target gain x n + gain * (target - widthIter target gain x n) :=
   Function.iterate_succ_apply' _ _ _
 
+theorem stable_factor_abs_lt_one {gain : Rat} (h0 : 0 < gain) (h2 : gain < 2) :
+    absR (1 - gain) < 1 := by
+  exact abs_lt.mpr ⟨by linarith, by linarith⟩
+
 theorem relaxStep_deviation (target gain x : Rat) :
     (x + gain * (target - x)) - target
       = (1 - gain) * (x - target) := by
@@ -194,10 +198,7 @@ theorem angleIter_exact (r d sStar gain s0 : Rat)
       = (r + sStar) / d
         + powR (1 - gain) n * (s0 - sStar) / d := by
   unfold angle
-  rw [widthIter_closed]
-  by_cases hd : d = 0
-  · rw [hd]; grind
-  · grind
+  rw [widthIter_closed, ← add_assoc, add_div]
 
 theorem angleAccum_closed (r d sStar gain s0 : Rat)
     (n : Nat) :
@@ -213,9 +214,8 @@ theorem angleAccum_closed (r d sStar gain s0 : Rat)
     have hcast : (((k + 1 : Nat)) : Rat)
         = (k : Rat) + 1 := by simp
     rw [hcast]
-    by_cases hd : d = 0
-    · rw [hd]; grind
-    · grind
+    simp only [div_eq_mul_inv]
+    ring
 
 theorem angleAccum_gain_zero (r d sStar s0 : Rat)
     (n : Nat) :
@@ -252,7 +252,7 @@ theorem angleAccum_gain_one (r d sStar s0 : Rat)
 
 theorem angleAccum_step_pos {r d sStar gain s0 : Rat}
     (hr : 0 < r) (hd : 0 < d)
-    (_hw : 0 ≤ widthIter sStar gain s0 0) (n : Nat)
+    (n : Nat)
     (hstep : 0 ≤ widthIter sStar gain s0 n) :
     angleAccum r d sStar gain s0 n
       < angleAccum r d sStar gain s0 (n + 1) := by
@@ -262,7 +262,7 @@ theorem angleAccum_step_pos {r d sStar gain s0 : Rat}
 
 /-- Main: width relaxation closed form with exact deviation factor; apparent angle exact every
 step; target fixed. -/
-theorem evolution_closed_form {sStar gain s0 r d : Rat} (_hd : 0 < d) :
+theorem evolution_closed_form {sStar gain s0 r d : Rat} :
     ∀ n : Nat, widthIter sStar gain s0 n - sStar = powR (1 - gain) n * (s0 - sStar) ∧ angle r
       (widthIter sStar gain s0 n) d = (r + sStar) / d + powR (1 - gain) n * (s0 - sStar) / d ∧
       widthIter sStar gain sStar n = sStar := by

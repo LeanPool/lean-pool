@@ -7,10 +7,6 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.AcousticRulerInterface.Basic
-public import LeanPool.AcousticRulerInterface.Interval
-public import LeanPool.AcousticRulerInterface.Evolution
-public import LeanPool.AcousticRulerInterface.Attainment
-public import LeanPool.AcousticRulerInterface.Regimes
 
 /-! # Acoustic ruler interface: obstructions and kill criteria
 
@@ -44,10 +40,8 @@ theorem ratio_no_width : ¬ ∃ f : Rat → Rat,
     (by grind) (by grind)
   have h2 := hf 1 2 1 2 (by grind) (by grind)
     (by grind) (by grind)
-  rw [angle_ratio_dist (by grind) (by grind) (by grind)
-    (by grind)] at h1
-  rw [angle_ratio_dist (by grind) (by grind) (by grind)
-    (by grind)] at h2
+  rw [angle_ratio_dist (r := 1) (sigma := 1) (by decide) (by decide)] at h1
+  rw [angle_ratio_dist (r := 1) (sigma := 2) (by decide) (by decide)] at h2
   grind
 
 theorem single_angle_no_split : ¬ ∃ f : Rat → Rat,
@@ -75,10 +69,9 @@ theorem kill_farther_larger {r sigma d1 d2 : Rat}
   grind
 
 theorem kill_ratio_off {r sigma d1 d2 : Rat}
-    (hr : 0 < r) (hs : 0 ≤ sigma) (h1 : 0 < d1)
-    (h2 : 0 < d2) (hne : d2 / d1 ≠ 1) :
+    (hr : 0 < r) (hs : 0 ≤ sigma) (hne : d2 / d1 ≠ 1) :
     angle r sigma d1 / angle r sigma d2 ≠ 1 := by
-  rw [angle_ratio_dist hr hs h1 h2]
+  rw [angle_ratio_dist hr hs]
   exact hne
 
 theorem kill_closure_off {r sigma d1 d2 d3 : Rat}
@@ -102,15 +95,17 @@ theorem kill_excess_off {r sigma d : Rat}
   have := angle_gt_sharp (r := r) hs hd
   grind
 
-/-- Main: no function of the two-distance ratio returns sigma; no function of a single angle
-returns sigma. -/
+/-- Neither the ratio nor a single angle alone identifies the width across the stated inputs.
+At a known positive distance, `angle_mul_dist` recovers the effective ruler, and `angle_trade`
+shows that different ruler-width decompositions give the same angle at that distance. -/
 theorem ratio_obstruction :
     (¬ ∃ f : Rat → Rat, ∀ r sigma d1 d2 : Rat, 0 < r → 0 ≤ sigma → 0 < d1 → 0 < d2 → f (angle r
       sigma d1 / angle r sigma d2) = sigma) ∧ (¬ ∃ f : Rat → Rat, ∀ r sigma d : Rat, 0 < r → 0 ≤
       sigma → 0 < d → f (angle r sigma d) = sigma) := by
   exact ⟨ratio_no_width, single_angle_no_split⟩
-/-- Main: kill criteria exact: wider smaller, farther larger, reversed bias, no excess, closure off
-one impossible. -/
+/-- At fixed ruler and distance a larger width increases the angle. At fixed positive effective
+ruler a greater positive distance decreases it. Strict excess and strict distance underestimate
+require positive width, and the three positive-distance ratios close to one. -/
 theorem falsification_kill_criteria {r sigma s1 s2 d d1 d2 d3 : Rat} (hr : 0 < r) (hs : 0 < sigma)
     (hd : 0 < d) (h1 : 0 < d1) (h2 : 0 < d2) (h3 : 0 < d3) (hwidth : s1 < s2) (hdist : d1 < d2) :
     ¬ angle r s2 d ≤ angle r s1 d ∧ ¬ angle r sigma d1 ≤ angle r sigma d2 ∧ ¬ d ≤ inferredDist r

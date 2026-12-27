@@ -46,15 +46,18 @@ Main declarations: `LeanPool.AcousticRulerInterface.ruler_shift`,
   `LeanPool.AcousticRulerInterface.physical_third_prediction_tightening`,
   `LeanPool.AcousticRulerInterface.widthIter_physical_iff`,
   `LeanPool.AcousticRulerInterface.timed_ruler_width_recovery`,
-  `LeanPool.AcousticRulerInterface.timed_ruler_width_feasible_iff`
+  `LeanPool.AcousticRulerInterface.timed_ruler_width_feasible_iff`,
+  `LeanPool.AcousticRulerInterface.timed_target_band_feasible_iff`
 Tags: mathematical-physics, interface, falsification
 MSC: 83F05, 85A40
 -/
 
 /-!
 Angle bands at two distances give a clipped width interval and exact predictions
-at a third distance. Timed readings can separate the ruler and initial width when
-the relaxation target and gain are known. Eisenstein et al. report the observed
-acoustic peak as a standard ruler. The candidate width law is a declared model input.
+at a third distance. Readings at steps zero and one at known positive distances separate
+the ruler and initial width when the target is known and gain is nonzero. With gain in
+`(0, 2]`, the target-band criterion selects the least nonnegative target compatible with
+both reconstructed widths and tests that the ruler is positive. Eisenstein et al. report
+the observed acoustic peak as a standard ruler. The width law is a model input.
 [Eisenstein et al. (2005)](https://doi.org/10.1086/466512)
 -/

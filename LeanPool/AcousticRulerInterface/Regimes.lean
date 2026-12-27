@@ -61,39 +61,20 @@ theorem deviation_one_sign {target gain x : Rat}
       grind
     rw [e] at h
     exact h
+  have square_pos := mul_self_pos.mpr (sub_ne_zero.mpr hx)
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro hg
     rw [hdev]
-    have hsq : (0 : Rat)
-        < (x - target) * (x - target) := by
-      have hne : x - target ≠ 0 := by grind
-      by_cases hpos : 0 < x - target
-      · exact Rat.mul_pos hpos hpos
-      · have hneg : x - target < 0 := by grind
-        have h := Rat.mul_pos
-          (show (0 : Rat) < -(x - target) by grind)
-          (show (0 : Rat) < -(x - target) by grind)
-        grind
     have hmul := Rat.mul_pos
-      (show (0 : Rat) < 1 - gain by grind) hsq
+      (show (0 : Rat) < 1 - gain by grind) square_pos
     grind
   · intro hg
     rw [hg]
     exact widthIter_gain_one target x
   · intro hg
     rw [hdev]
-    have hsq : (0 : Rat)
-        < (x - target) * (x - target) := by
-      have hne : x - target ≠ 0 := by grind
-      by_cases hpos : 0 < x - target
-      · exact Rat.mul_pos hpos hpos
-      · have hneg : x - target < 0 := by grind
-        have h := Rat.mul_pos
-          (show (0 : Rat) < -(x - target) by grind)
-          (show (0 : Rat) < -(x - target) by grind)
-        grind
     have hmul := Rat.mul_pos
-      (show (0 : Rat) < gain - 1 by grind) hsq
+      (show (0 : Rat) < gain - 1 by grind) square_pos
     grind
   · intro hg
     rw [hg]
@@ -127,33 +108,17 @@ theorem deviation_shrink_inside {target gain x : Rat}
     absR (widthIter target gain x 1 - target)
       < absR (x - target) := by
   rw [deviation_one_abs]
-  have hfactor : absR (1 - gain) < 1 := by
-    by_cases h : (0 : Rat) ≤ 1 - gain
-    · rw [absR_of_nonneg h]; grind
-    · rw [absR_of_nonpos (by grind)]; grind
+  have hfactor := stable_factor_abs_lt_one h0 h2
   have hpos : 0 < absR (x - target) :=
     absR_pos_of_ne (by grind)
   have hmul := Rat.mul_lt_mul_of_pos_right hfactor
     hpos
   grind
 
-theorem angle_scaling_regime {r sigma d t : Rat}
-    (ht : 0 < t) :
-    angle (t * r) (t * sigma) (t * d) = angle r sigma d :=
-  angle_scaling ht
-
-theorem bias_at_ruler {r : Rat} (hr : 0 < r) :
-    biasFrac r r = 1 / 2 := bias_half hr
-
 theorem bias_saturation {r s1 s2 : Rat}
     (hr : 0 < r) (h1 : 0 ≤ s1) (h : s1 < s2) :
     biasFrac r s1 < biasFrac r s2 ∧ biasFrac r s2 < 1 :=
   ⟨bias_mono_width hr h1 h, bias_lt_one hr (by grind)⟩
-
-theorem angle_double_regime {r d : Rat}
-    (hr : 0 < r) (hd : 0 < d) :
-    angle r r d = 2 * sharpAngle r d :=
-  angle_width_eq_ruler hr hd
 
 /-- The signed one-step deviation freezes at gain zero, vanishes at one, and changes
 sign at two. For a nonzero deviation its magnitude shrinks between zero and one
@@ -175,13 +140,13 @@ theorem gain_regimes {target gain x : Rat} :
       (gain := gain) (x := x) hx hg
     exact h
 /-- Main: joint scaling invariance, width-ruler trade, half bias at width equal ruler, bias
-saturation below one, doubled angle. -/
+strictly below one for positive ruler and width, and doubled angle. -/
 theorem width_scaling_regimes {r sigma d t : Rat} (hr : 0 < r) (hs : 0 < sigma) (hd : 0 < d) (ht :
     0 < t) :
     angle (t * r) (t * sigma) (t * d) = angle r sigma d ∧ angle r sigma d = angle (r + sigma) 0 d ∧
       biasFrac r r = 1 / 2 ∧ biasFrac r sigma < 1 ∧ angle r r d = 2 * sharpAngle r d := by
   exact ⟨angle_scaling ht, angle_trade, bias_half hr,
-    bias_lt_one hr (by grind), angle_width_eq_ruler hr hd⟩
+    bias_lt_one hr (by grind), angle_width_eq_ruler hd⟩
 
 end
 

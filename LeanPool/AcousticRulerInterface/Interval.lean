@@ -26,22 +26,6 @@ theorem interval_width_bounds {r d lo hi theta : Rat} (hd : 0 < d) (hlo : lo ≤
   have h2 := Rat.mul_le_mul_of_nonneg_right hhi (show (0 : Rat) ≤ d by grind)
   grind
 
-theorem interval_width_endpoint_lo {r d lo : Rat} (hd : 0 < d) :
-    recoveredWidth r d lo = lo * d - r ∧ angle r (lo * d - r) d = lo := by
-  constructor
-  · rfl
-  · have h := angle_recoveredWidth (r := r) (d := d) (theta := lo) hd
-    unfold recoveredWidth at h
-    exact h
-
-theorem interval_width_endpoint_hi {r d hi : Rat} (hd : 0 < d) :
-    recoveredWidth r d hi = hi * d - r ∧ angle r (hi * d - r) d = hi := by
-  constructor
-  · rfl
-  · have h := angle_recoveredWidth (r := r) (d := d) (theta := hi) hd
-    unfold recoveredWidth at h
-    exact h
-
 theorem interval_width_span {r d lo hi : Rat} :
     (hi * d - r) - (lo * d - r) = (hi - lo) * d := by
   grind
@@ -51,8 +35,8 @@ theorem interval_angle_of_width_bounds {r d lo hi sigma : Rat} (hd : 0 < d) (hlo
     lo ≤ angle r sigma d ∧ angle r sigma d ≤ hi := by
   unfold angle
   constructor
-  · rw [le_div_iff_of_pos hd]; grind
-  · rw [div_le_iff_of_pos hd]; grind
+  · rw [le_div_iff₀ hd]; grind
+  · rw [div_le_iff₀ hd]; grind
 
 theorem interval_third_between {r sigma d1 d3 lo hi : Rat} (h1 : 0 < d1) (h3 : 0 < d3) (hlo : lo ≤
     angle r sigma d1) (hhi : angle r sigma d1 ≤ hi) :
@@ -62,19 +46,17 @@ theorem interval_third_between {r sigma d1 d3 lo hi : Rat} (h1 : 0 < d1) (h3 : 0
   rw [angle_mul_dist h1] at hm1 hm2
   constructor
   · unfold angle
-    apply (div_le_div_of_pos h3 h3).mpr
+    apply (div_le_div_iff₀ h3 h3).mpr
     have hp := Rat.mul_le_mul_of_nonneg_right hm1 (show (0 : Rat) ≤ d3 by grind)
     grind
   · unfold angle
-    apply (div_le_div_of_pos h3 h3).mpr
+    apply (div_le_div_iff₀ h3 h3).mpr
     have hp := Rat.mul_le_mul_of_nonneg_right hm2 (show (0 : Rat) ≤ d3 by grind)
     grind
 
 theorem interval_prediction_span {d1 d3 lo hi : Rat} :
     hi * d1 / d3 - lo * d1 / d3 = (hi - lo) * d1 / d3 := by
-  by_cases h : d3 = 0
-  · rw [h]; grind
-  · grind
+  rw [← sub_div, sub_mul]
 
 /-- Main: interval angle readout forces width into explicit sharp bounds, endpoints attained, span
 exact. -/
@@ -83,8 +65,8 @@ theorem interval_bounds_sharp {r d lo hi theta : Rat} (hd : 0 < d) (hlo : lo ≤
     lo * d - r ≤ recoveredWidth r d theta ∧ recoveredWidth r d theta ≤ hi * d - r ∧ angle r (lo * d
       - r) d = lo ∧ angle r (hi * d - r) d = hi ∧ (hi * d - r) - (lo * d - r) = (hi - lo) * d := by
   obtain ⟨h1, h2⟩ := interval_width_bounds hd hlo hhi
-  exact ⟨h1, h2, (interval_width_endpoint_lo hd).2,
-    (interval_width_endpoint_hi hd).2, interval_width_span⟩
+  exact ⟨h1, h2, angle_recoveredWidth hd, angle_recoveredWidth hd, interval_width_span⟩
+
 /-- Main: Two interval readouts admit a common signed width exactly when the inverse bands overlap.
 -/
 theorem interval_two_distance_feasibility {r d1 d2 lo1 hi1 lo2 hi2 : Rat} (h1 : 0 < d1) (h2 : 0 <
@@ -99,27 +81,15 @@ theorem interval_two_distance_feasibility {r d1 d2 lo1 hi1 lo2 hi2 : Rat} (h1 : 
     rw [recoveredWidth_angle h2] at y1 y2
     constructor <;> grind
   · rintro ⟨hc1, hc2⟩
-    have hp1 := Rat.mul_le_mul_of_nonneg_right hlo1 (show (0 : Rat) ≤ d1 by grind)
-    have hp2 := Rat.mul_le_mul_of_nonneg_right hlo2 (show (0 : Rat) ≤ d2 by grind)
-    by_cases hle : lo1 * d1 - r ≤ lo2 * d2 - r
-    · refine ⟨lo2 * d2 - r, ?_, ?_, ?_, ?_⟩
-      · exact (interval_angle_of_width_bounds (r := r) (d := d1) (lo := lo1) (hi := hi1) (sigma :=
-        lo2 * d2 - r) h1 hle hc2).1
-      · exact (interval_angle_of_width_bounds (r := r) (d := d1) (lo := lo1) (hi := hi1) (sigma :=
-        lo2 * d2 - r) h1 hle hc2).2
-      · exact (interval_angle_of_width_bounds (r := r) (d := d2) (lo := lo2) (hi := hi2) (sigma :=
-        lo2 * d2 - r) h2 (by grind) (by grind)).1
-      · exact (interval_angle_of_width_bounds (r := r) (d := d2) (lo := lo2) (hi := hi2) (sigma :=
-        lo2 * d2 - r) h2 (by grind) (by grind)).2
-    · refine ⟨lo1 * d1 - r, ?_, ?_, ?_, ?_⟩
-      · exact (interval_angle_of_width_bounds (r := r) (d := d1) (lo := lo1) (hi := hi1) (sigma :=
-        lo1 * d1 - r) h1 (by grind) (by grind)).1
-      · exact (interval_angle_of_width_bounds (r := r) (d := d1) (lo := lo1) (hi := hi1) (sigma :=
-        lo1 * d1 - r) h1 (by grind) (by grind)).2
-      · exact (interval_angle_of_width_bounds (r := r) (d := d2) (lo := lo2) (hi := hi2) (sigma :=
-        lo1 * d1 - r) h2 (by grind) hc1).1
-      · exact (interval_angle_of_width_bounds (r := r) (d := d2) (lo := lo2) (hi := hi2) (sigma :=
-        lo1 * d1 - r) h2 (by grind) hc1).2
+    have hp1 := sub_le_sub_right (mul_le_mul_of_nonneg_right hlo1 h1.le) r
+    have hp2 := sub_le_sub_right (mul_le_mul_of_nonneg_right hlo2 h2.le) r
+    let sigma := max (lo1 * d1 - r) (lo2 * d2 - r)
+    obtain ⟨lower1, upper1⟩ := interval_angle_of_width_bounds (sigma := sigma) h1
+      (le_max_left _ _) (max_le hp1 hc2)
+    obtain ⟨lower2, upper2⟩ := interval_angle_of_width_bounds (sigma := sigma) h2
+      (le_max_right _ _) (max_le hc1 hp2)
+    exact ⟨sigma, lower1, upper1, lower2, upper2⟩
+
 /-- An angle band at one distance scales to a prediction band at the third distance. -/
 theorem interval_third_distance_prediction {r sigma d1 d3 lo hi : Rat} (h1 : 0 < d1) (h3 : 0 < d3)
     (hlo : lo ≤ angle r sigma d1) (hhi : angle r sigma d1 ≤ hi) :
