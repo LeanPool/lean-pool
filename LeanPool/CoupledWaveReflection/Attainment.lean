@@ -1,6 +1,5 @@
 /-
-Copyright (c) 2026 Joe Bolle. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -9,7 +8,7 @@ module
 public import LeanPool.CoupledWaveReflection.Interface
 
 /-! # Attainment: explicit evolved states
-Reflection and transmission are attained, not asserted. A steady two-sided
+The BounceInterface coefficients are attained by the evolution. A steady two-sided
 stream is a fixed point of the coupled step carrying exactly the interface
 outgoing amplitudes. An incident spike starting `n` sites from the interface
 is iterated through the coupled evolution: it arrives after exactly `n` steps,
@@ -18,6 +17,7 @@ amplitude `reflCoeff zL zR * A` at left site `k` together with a transmitted
 spike of amplitude `transCoeff zL zR * A` at right site `k`, with no other
 signal anywhere. A general incident profile attains the same ratios site by
 site. Candidate model only.
+Provenance: mix. Joe Bolle (human) direction, design, and review; Kai (AI) formalization.
 -/
 
 namespace LeanPool.CoupledWaveReflection

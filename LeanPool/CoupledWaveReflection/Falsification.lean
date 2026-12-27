@@ -1,6 +1,5 @@
 /-
-Copyright (c) 2026 Joe Bolle. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -9,14 +8,15 @@ module
 public import LeanPool.CoupledWaveReflection.Attainment
 
 /-! # Falsification kill criteria and capstone
-Each criterion is a contrapositive of a proved statement about the coupled
-evolution, so an observation violating it refutes a named part of the model:
+Each criterion is a contrapositive of a proved statement about the
+specified coupled evolution, so it rules out that behaviour inside
+this model; it is not by itself a physical measurement claim:
 reflected or transmitted energy exceeding incident energy in evolved states, a
 reflection sign contradicting the impedance ordering, no reflection at
-unmatched impedances with nonzero one-sided incidence, a coefficient
-outside its proved range, an outgoing
+unmatched impedances, a coefficient outside its proved range, an outgoing
 signal before the packet could have arrived, or a segment-energy jump unequal
 to the boundary flux. Candidate model only.
+Provenance: mix. Joe Bolle (human) direction, design, and review; Kai (AI) formalization.
 -/
 
 namespace LeanPool.CoupledWaveReflection
@@ -37,7 +37,7 @@ theorem transmitted_energy_not_exceeding {zL zR : Rat}
 
 /-- Wrong-sign reflection kills the claimed ordering: a
 positive incident amplitude reflected positively forces the right medium to be
-higher-impedance, and negative reflection forces lower impedance.
+higher-impedance, and reflected negatively forces it lower-impedance.
 -/
 theorem wrong_sign_kills_ordering {zL zR a : Rat}
     (hL : 0 < zL) (hR : 0 < zR) (ha : 0 < a) : (0 < outL zL zR a 0 → zL < zR)
@@ -109,7 +109,7 @@ theorem energy_jump_kill {zL zR : Rat}
   exact fun h => hjump h.symm
 
 /-! ## Main declarations: falsification and capstone -/
-/-- Main: falsification kill criteria. Reflected or
+/-- Main: model-internal kill criteria. Reflected or
 transmitted energy exceeding incident, wrong-sign reflection against the
 -/
 theorem falsification_kill_criteria :
@@ -139,7 +139,7 @@ theorem falsification_kill_criteria :
     fun s jump hj => energy_jump_kill hL hR s n hj⟩
 
 /-- Main: capstone. The coupled two-medium evolution
-attains reflection and transmission with the derived coefficients, conserves
+attains reflection and transmission at the BounceInterface coefficients, conserves
 -/
 theorem capstone_coupled_wave_reflection :
     ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)

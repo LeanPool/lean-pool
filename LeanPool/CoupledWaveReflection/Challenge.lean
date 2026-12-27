@@ -1,23 +1,25 @@
 /-
-Copyright (c) 2026 Joe Bolle. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
+
+meta import LeanPoolLinters.Challenge
 
 public import LeanPool.CoupledWaveReflection.Attainment
 public import LeanPool.CoupledWaveReflection.Basic
 public import LeanPool.CoupledWaveReflection.Evolution
 public import LeanPool.CoupledWaveReflection.Falsification
 public import LeanPool.CoupledWaveReflection.Interface
-meta import LeanPoolLinters.Challenge
 
 open LeanPool.CoupledWaveReflection
 
+/-! Provenance: mix. Joe Bolle (human) direction, design, and review; Kai (AI) formalization. -/
+
 challenge_pair
 
-public theorem evolution_linear_reversible_challenge :
+theorem evolution_linear_reversible_challenge :
     ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (s u : WaveState) (k : Rat) (t : Nat), evolve zL zR t (addState s u)
           = addState (evolve zL zR t s)
@@ -25,10 +27,9 @@ public theorem evolution_linear_reversible_challenge :
             = scaleState k (evolve zL zR t s)
         ∧ evolve zL zR t zeroState = zeroState
         ∧ invStep zL zR (step zL zR s) = s ∧ step zL zR (invStep zL zR s) = s
-        ∧ invEvolve zL zR t (evolve zL zR t s) = s :=
-  sorry
+        ∧ invEvolve zL zR t (evolve zL zR t s) = s := sorry
 
-public theorem finite_propagation_arrival_challenge :
+theorem finite_propagation_arrival_challenge :
 ∀ {zL zR : Rat} (s : WaveState) {N : Nat}
       (_hs : BoundedSupport s N) (t : Nat),
       BoundedSupport (evolve zL zR t s) (N + t)
@@ -40,10 +41,9 @@ public theorem finite_propagation_arrival_challenge :
             = outR zL zR (s.lr m) (s.rl m)) ∧ ((∀ i, i < t → s.lr i = 0)
             → (∀ i, i < t → s.rl i = 0) → (∀ i, s.ll i = 0)
             → (∀ i, s.rr i = 0) → (∀ i, (evolve zL zR t s).ll i = 0)
-              ∧ ∀ j, (evolve zL zR t s).rr j = 0) :=
-  sorry
+              ∧ ∀ j, (evolve zL zR t s).rr j = 0) := sorry
 
-public theorem segment_energy_balance_challenge :
+theorem segment_energy_balance_challenge :
 ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (s : WaveState) (n : Nat), segEnergy zL zR (step zL zR s) (n + 1)
           - segEnergy zL zR s (n + 1) = (s.lr (n + 1) * s.lr (n + 1)) / zL
@@ -54,10 +54,9 @@ public theorem segment_energy_balance_challenge :
               → segEnergy zL zR (evolve zL zR t s) (n + 1)
                   = segEnergy zL zR s (n + 1))
         ∧ (∀ {N : Nat}, BoundedSupport s N → ∀ k : Nat,
-              segEnergy zL zR s (N + 1 + k) = segEnergy zL zR s (N + 1)) :=
-  sorry
+              segEnergy zL zR s (N + 1 + k) = segEnergy zL zR s (N + 1)) := sorry
 
-public theorem interface_continuity_unique_challenge :
+theorem interface_continuity_unique_challenge :
     ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (a d : Rat) (s : WaveState), a + outL zL zR a d = outR zL zR a d + d
         ∧ (a - outL zL zR a d) / zL = (outR zL zR a d - d) / zR
@@ -65,10 +64,9 @@ public theorem interface_continuity_unique_challenge :
             → b = outL zL zR a d ∧ c = outR zL zR a d)
         ∧ s.lr 0 + (step zL zR s).ll 0 = (step zL zR s).rr 0 + s.rl 0
         ∧ (s.lr 0 - (step zL zR s).ll 0) / zL
-            = ((step zL zR s).rr 0 - s.rl 0) / zR :=
-  sorry
+            = ((step zL zR s).rr 0 - s.rl 0) / zR := sorry
 
-public theorem reflection_transmission_derived_challenge :
+theorem reflection_transmission_derived_challenge :
     ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (a d : Rat), outL zL zR a 0 = reflCoeff zL zR * a
         ∧ outR zL zR a 0 = transCoeff zL zR * a
@@ -77,10 +75,9 @@ public theorem reflection_transmission_derived_challenge :
             = reflCoeff zL zR * a + transCoeffR zL zR * d ∧ outR zL zR a d
             = transCoeff zL zR * a + reflCoeffR zL zR * d
         ∧ transCoeff zL zR = 1 + reflCoeff zL zR
-        ∧ reflCoeffR zL zR = -reflCoeff zL zR :=
-  sorry
+        ∧ reflCoeffR zL zR = -reflCoeff zL zR := sorry
 
-public theorem energy_flux_interface_challenge :
+theorem energy_flux_interface_challenge :
 ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (a d : Rat), (a * a - outL zL zR a d * outL zL zR a d) / zL
           = (outR zL zR a d * outR zL zR a d - d * d) / zR
@@ -89,52 +86,46 @@ public theorem energy_flux_interface_challenge :
         ∧ outL zL zR a 0 * outL zL zR a 0 / zL
             + outR zL zR a 0 * outR zL zR a 0 / zR = a * a / zL
         ∧ outL zL zR a 0 * outL zL zR a 0 / zL ≤ a * a / zL
-        ∧ outR zL zR a 0 * outR zL zR a 0 / zR ≤ a * a / zL :=
-  sorry
+        ∧ outR zL zR a 0 * outR zL zR a 0 / zR ≤ a * a / zL := sorry
 
-public theorem no_reflection_iff_matched_challenge :
+theorem no_reflection_iff_matched_challenge :
     ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (a : Rat), (reflCoeff zL zR = 0 ↔ zL = zR)
         ∧ (transCoeff zL zR = 1 ↔ zL = zR)
         ∧ (outL zL zR a 0 = 0 ∧ a ≠ 0 → zL = zR)
-        ∧ (zL = zR → outL zL zR a 0 = 0 ∧ outR zL zR a 0 = a) :=
-  sorry
+        ∧ (zL = zR → outL zL zR a 0 = 0 ∧ outR zL zR a 0 = a) := sorry
 
-public theorem sign_regimes_challenge :
+theorem sign_regimes_challenge :
 ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR),
       (0 < reflCoeff zL zR ↔ zL < zR) ∧ (reflCoeff zL zR < 0 ↔ zR < zL)
         ∧ -1 < reflCoeff zL zR ∧ reflCoeff zL zR < 1
         ∧ 0 < transCoeff zL zR ∧ transCoeff zL zR < 2
         ∧ (1 < transCoeff zL zR ↔ zL < zR) ∧ (transCoeff zL zR < 1 ↔ zR < zL)
-        ∧ (∀ y : Rat, zR < y → reflCoeff zL zR < reflCoeff zL y) :=
-  sorry
+        ∧ (∀ y : Rat, zR < y → reflCoeff zL zR < reflCoeff zL y) := sorry
 
-public theorem energy_fractions_partition_challenge :
+theorem energy_fractions_partition_challenge :
     ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR),
       reflFrac zL zR + transFrac zL zR = 1
         ∧ 0 ≤ reflFrac zL zR ∧ reflFrac zL zR < 1
         ∧ 0 < transFrac zL zR ∧ transFrac zL zR ≤ 1
-        ∧ (transFrac zL zR = 1 ↔ zL = zR) :=
-  sorry
+        ∧ (transFrac zL zR = 1 ↔ zL = zR) := sorry
 
-public theorem total_reflection_limits_challenge :
+theorem total_reflection_limits_challenge :
 ∀ {zL : Rat} (_hL : 0 < zL) {eps : Rat}
       (_heps : 0 < eps), (∃ T : Nat, ∀ zR : Rat, T < zR →
         1 - eps < reflCoeff zL zR ∧ reflCoeff zL zR < 1
           ∧ transFrac zL zR < eps) ∧ (∃ delta : Rat, 0 < delta ∧ ∀ zR : Rat,
             0 < zR → zR < delta → reflCoeff zL zR < -1 + eps
-                ∧ -1 < reflCoeff zL zR ∧ transCoeff zL zR < eps) :=
-  sorry
+                ∧ -1 < reflCoeff zL zR ∧ transCoeff zL zR < eps) := sorry
 
-public theorem identifiability_ratio_challenge :
+theorem identifiability_ratio_challenge :
 ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR),
       reflCoeff zL zR = (zR / zL - 1) / (zR / zL + 1) ∧ zR / zL
             = (1 + reflCoeff zL zR) / (1 - reflCoeff zL zR) ∧ transCoeff zL zR
             = 2 * (zR / zL) / (zR / zL + 1) ∧ (∀ y : Rat, 0 < y
-            → reflCoeff zL y = reflCoeff zL zR → y = zR) :=
-  sorry
+            → reflCoeff zL y = reflCoeff zL zR → y = zR) := sorry
 
-public theorem steady_mode_attained_challenge :
+theorem steady_mode_attained_challenge :
 ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (a d : Rat) (t i j : Nat), step zL zR (steadyState zL zR a d)
           = steadyState zL zR a d ∧ evolve zL zR t (steadyState zL zR a d)
@@ -145,10 +136,9 @@ public theorem steady_mode_attained_challenge :
         ∧ fluxL zL (steadyState zL zR a d) i
             = fluxR zR (steadyState zL zR a d) j
         ∧ (steadyState zL zR a 0).ll 0 = reflCoeff zL zR * a
-        ∧ (steadyState zL zR a 0).rr 0 = transCoeff zL zR * a :=
-  sorry
+        ∧ (steadyState zL zR a 0).rr 0 = transCoeff zL zR * a := sorry
 
-public theorem packet_reflection_attained_challenge :
+theorem packet_reflection_attained_challenge :
     ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (A : Rat) (n k : Nat), (∀ t, t ≤ n → evolve zL zR t (spikeState A n)
             = spikeState A (n - t)) ∧ evolve zL zR (n + 1 + k) (spikeState A n)
@@ -161,10 +151,9 @@ public theorem packet_reflection_attained_challenge :
               (evolve zL zR (n + 1 + k) (spikeState A n))
               (k + 1) = segEnergy zL zR (spikeState A n) (n + 1) ∧ (A ≠ 0 →
             (evolve zL zR (n + 1) (spikeState A n)).rr 0
-              ≠ 0) :=
-  sorry
+              ≠ 0) := sorry
 
-public theorem falsification_kill_criteria_challenge :
+theorem falsification_kill_criteria_challenge :
     ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (a : Rat) (n t i : Nat), ¬ a * a / zL
           < outL zL zR a 0 * outL zL zR a 0 / zL ∧ ¬ a * a / zL
@@ -180,10 +169,9 @@ public theorem falsification_kill_criteria_challenge :
               - (s.ll n * s.ll n) / zL
               - (s.rr n * s.rr n) / zR → segEnergy zL zR (step zL zR s) (n + 1)
                 - segEnergy zL zR s (n + 1)
-              ≠ jump) :=
-  sorry
+              ≠ jump) := sorry
 
-public theorem capstone_coupled_wave_reflection_challenge :
+theorem capstone_coupled_wave_reflection_challenge :
     ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (A : Rat) (n k : Nat), evolve zL zR (n + 1 + k) (spikeState A n)
           = reflectedState (reflCoeff zL zR * A)
@@ -194,5 +182,4 @@ public theorem capstone_coupled_wave_reflection_challenge :
         ∧ zR / zL = (1 + reflCoeff zL zR) / (1 - reflCoeff zL zR)
         ∧ segEnergy zL zR
               (evolve zL zR (n + 1 + k) (spikeState A n))
-              (k + 1) = segEnergy zL zR (spikeState A n) (n + 1) :=
-  sorry
+              (k + 1) = segEnergy zL zR (spikeState A n) (n + 1) := sorry

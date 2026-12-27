@@ -1,25 +1,44 @@
 /-
-Copyright (c) 2026 Joe Bolle. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
-/-! # Coupled wave reflection: the specified model
+public import LeanPool.BounceInterface.Interface
 
-Site `0` of each half-chain is adjacent to the interface. Each site carries
-right-going and left-going amplitudes (`lr`, `ll` at left and `rr`, `rl`
-at right). Pressure is `r + l`, velocity is `(r - l) / Z`, and signed
-flux is `(r * r - l * l) / Z`.
-
-The model has rational impedances and a one-site shift per time step.
-The mass, stiffness and equal-wave-speed interpretation is background.
-At the interface, pre-step inputs `lr 0` and `rl 0` are paired with the
-post-step outgoing amplitudes when matching pressure and velocity.
-The interface module connects the one-sided case to BounceInterface;
-the evolution and attainment modules follow the outgoing fields in time.
--/
+/-! # Coupled wave reflection: the specified coupled model
+Candidate model only. Claims only what Lean proves.
+Two half-chains meet at an interface; site `0` of each is adjacent
+to it, larger sites farther away. Each site carries right-going
+and left-going characteristic amplitudes (`lr`, `ll` left; `rr`,
+`rl` right), pressure `p = r + l`, `Z * v = r - l`, signed flux
+`(r * r - l * l) / Z`. Media differ in stiffness and mass at equal
+wave speed (one site per step): `sqrt (k / m) = 1` and impedance
+`Z = sqrt (k * m)` give `k = m = Z`. Declared parameters are the
+positive impedances `zL`, `zR`; physical realization remains open,
+and attained sign/ratio identify them against retuning.
+One step shifts bulk amplitudes one site in their direction of
+travel; incoming `a = lr 0`, `d = rl 0` produce outgoing
+`outL zL zR a d`, `outR zL zR a d`, the unique pair matching
+pressure and velocity (interface module). The one-sided
+coefficients are BounceInterface's, proved equal to the attained
+outgoing-to-incident ratios;
+attainment exhibits a steady stream and an iterated packet.
+Reuse, not duplication: the one-sided coefficient algebra is
+imported from `LeanPool.BounceInterface` (`reflect`, `transmit`,
+`reflectedEnergy`, `transmittedEnergy`, `rFromZRatio`); the local
+names below are aliases for those definitions, and the sign, bound,
+energy-fraction, and ratio facts in the interface module are derived
+from BounceInterface theorems. What is new here is only the specified
+two-sided coupled evolution and its attainment theorems. No
+cold-front box, stack, or C19 sector claim is made, and
+LatticeTransport (single chain) is not used.
+Background: Joseph Bolle, Zenodo DOI 10.5281/zenodo.24525538,
+CC BY 4.0, distinct from this Apache-2.0 source by Joe Bolle with
+Kai. Provenance: mix. Joe Bolle (human) direction, design, and review; Kai (AI) formalization.
+C19 foundation is Greg D. Partin's, credited distinctly; not
+a coauthor, no C19 result used. Exact `Rat`; no Mathlib. -/
 
 namespace LeanPool.CoupledWaveReflection
 
@@ -224,31 +243,56 @@ solution of the matching law, not a postulated coefficient. -/
 @[expose] def outR (zL zR a d : Rat) : Rat :=
   (2 * zR * a + (zL - zR) * d) / (zL + zR)
 
-/-- Reflection coefficient for incidence from the left,
-derived in the interface module from the matching law.
+/-- Reflection coefficient for incidence from the left. This is
+exactly BounceInterface's `reflect`, imported and aliased, not a
+second definition of the same algebra; the interface module proves
+the outgoing amplitude is this coefficient times the incident one.
 -/
-@[expose] def reflCoeff (zL zR : Rat) : Rat := (zR - zL) / (zL + zR)
+@[expose] def reflCoeff (zL zR : Rat) : Rat :=
+  LeanPool.BounceInterface.reflect zL zR
 
-/-- Transmission coefficient for incidence from the left. -/
-@[expose] def transCoeff (zL zR : Rat) : Rat := 2 * zR / (zL + zR)
+/-- Transmission coefficient for incidence from the left:
+BounceInterface's `transmit`, aliased. -/
+@[expose] def transCoeff (zL zR : Rat) : Rat :=
+  LeanPool.BounceInterface.transmit zL zR
 
-/-- Reflection coefficient for incidence from the right. -/
-@[expose] def reflCoeffR (zL zR : Rat) : Rat := (zL - zR) / (zL + zR)
+/-- Reflection coefficient for incidence from the right:
+BounceInterface's `reflect` with the sides swapped. -/
+@[expose] def reflCoeffR (zL zR : Rat) : Rat :=
+  LeanPool.BounceInterface.reflect zR zL
 
-/-- Transmission coefficient for incidence from the right. -/
-@[expose] def transCoeffR (zL zR : Rat) : Rat := 2 * zL / (zL + zR)
+/-- Transmission coefficient for incidence from the right:
+BounceInterface's `transmit` with the sides swapped. -/
+@[expose] def transCoeffR (zL zR : Rat) : Rat :=
+  LeanPool.BounceInterface.transmit zR zL
 
 /-- Reflected energy fraction for incidence from the left:
-the squared reflection coefficient, since incident and reflected waves live in
-the same medium.
--/
-@[expose] def reflFrac (zL zR : Rat) : Rat := reflCoeff zL zR * reflCoeff zL zR
+BounceInterface's `reflectedEnergy`, aliased. -/
+@[expose] def reflFrac (zL zR : Rat) : Rat :=
+  LeanPool.BounceInterface.reflectedEnergy zL zR
 
 /-- Transmitted energy fraction for incidence from the left:
-transmitted flux over incident flux.
--/
+BounceInterface's `transmittedEnergy`, aliased. -/
 @[expose] def transFrac (zL zR : Rat) : Rat :=
-  4 * zL * zR / ((zL + zR) * (zL + zR))
+  LeanPool.BounceInterface.transmittedEnergy zL zR
+
+/-- The alias is BounceInterface's reflection coefficient. -/
+theorem reflCoeff_eq_reflect (zL zR : Rat) :
+    reflCoeff zL zR = LeanPool.BounceInterface.reflect zL zR := rfl
+
+/-- The alias is BounceInterface's transmission coefficient. -/
+theorem transCoeff_eq_transmit (zL zR : Rat) :
+    transCoeff zL zR = LeanPool.BounceInterface.transmit zL zR := rfl
+
+/-- The alias is BounceInterface's reflected energy fraction. -/
+theorem reflFrac_eq_reflectedEnergy (zL zR : Rat) :
+    reflFrac zL zR
+      = LeanPool.BounceInterface.reflectedEnergy zL zR := rfl
+
+/-- The alias is BounceInterface's transmitted energy fraction. -/
+theorem transFrac_eq_transmittedEnergy (zL zR : Rat) :
+    transFrac zL zR
+      = LeanPool.BounceInterface.transmittedEnergy zL zR := rfl
 
 theorem outL_zero {zL zR : Rat} (_h : zL + zR ≠ 0) : outL zL zR 0 0 = 0 := by
   simp only [outL]; grind
@@ -276,37 +320,41 @@ theorem outR_scale {zL zR : Rat} (_h : zL + zR ≠ 0)
 
 theorem outL_one_sided {zL zR : Rat} (_h : zL + zR ≠ 0)
     (a : Rat) : outL zL zR a 0 = reflCoeff zL zR * a := by
-  simp only [outL, reflCoeff]; grind
+  simp only [outL, reflCoeff, LeanPool.BounceInterface.reflect]; grind
 
 theorem outR_one_sided {zL zR : Rat} (_h : zL + zR ≠ 0)
     (a : Rat) : outR zL zR a 0 = transCoeff zL zR * a := by
-  simp only [outR, transCoeff]; grind
+  simp only [outR, transCoeff, LeanPool.BounceInterface.transmit]; grind
 
 theorem outL_other_sided {zL zR : Rat} (_h : zL + zR ≠ 0)
     (d : Rat) : outL zL zR 0 d = transCoeffR zL zR * d := by
-  simp only [outL, transCoeffR]; grind
+  simp only [outL, transCoeffR, LeanPool.BounceInterface.transmit]; grind
 
 theorem outR_other_sided {zL zR : Rat} (_h : zL + zR ≠ 0)
     (d : Rat) : outR zL zR 0 d = reflCoeffR zL zR * d := by
-  simp only [outR, reflCoeffR]; grind
+  simp only [outR, reflCoeffR, LeanPool.BounceInterface.reflect]; grind
 
 theorem outL_decompose {zL zR : Rat} (_h : zL + zR ≠ 0)
     (a d : Rat) : outL zL zR a d
       = reflCoeff zL zR * a + transCoeffR zL zR * d := by
-  simp only [outL, reflCoeff, transCoeffR]; grind
+  simp only [outL, reflCoeff, transCoeffR,
+    LeanPool.BounceInterface.reflect,
+    LeanPool.BounceInterface.transmit]; grind
 
 theorem outR_decompose {zL zR : Rat} (_h : zL + zR ≠ 0)
     (a d : Rat) : outR zL zR a d
       = transCoeff zL zR * a + reflCoeffR zL zR * d := by
-  simp only [outR, transCoeff, reflCoeffR]; grind
+  simp only [outR, transCoeff, reflCoeffR,
+    LeanPool.BounceInterface.transmit,
+    LeanPool.BounceInterface.reflect]; grind
 
 theorem reflCoeffR_eq_neg {zL zR : Rat}
-    (_h : zL + zR ≠ 0) : reflCoeffR zL zR = -reflCoeff zL zR := by
-  simp only [reflCoeffR, reflCoeff]; grind
+    (_h : zL + zR ≠ 0) : reflCoeffR zL zR = -reflCoeff zL zR :=
+  LeanPool.BounceInterface.reflect_swap zL zR (by grind)
 
 theorem transCoeff_add_reflCoeff {zL zR : Rat}
-    (_h : zL + zR ≠ 0) : transCoeff zL zR = 1 + reflCoeff zL zR := by
-  simp only [transCoeff, reflCoeff]; grind
+    (_h : zL + zR ≠ 0) : transCoeff zL zR = 1 + reflCoeff zL zR :=
+  LeanPool.BounceInterface.transmit_eq_one_add_reflect zL zR (by grind)
 
 /-- The interface scattering conserves energy: outgoing
 energy flux density sum equals incoming, for every pair of incoming

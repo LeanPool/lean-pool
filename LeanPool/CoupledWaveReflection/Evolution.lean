@@ -1,6 +1,5 @@
 /-
-Copyright (c) 2026 Joe Bolle. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -14,7 +13,8 @@ it; the scattering law is an involution). Incoming amplitudes are
 pure shifts: a packet `n` sites away arrives after exactly `n`
 steps, no outgoing signal before step `n + 1`. Segment energy
 changes by exactly far-edge boundary terms; the interface
-contributes nothing. Candidate model only. -/
+contributes nothing. Candidate model only.
+Provenance: mix. Joe Bolle (human) direction, design, and review; Kai (AI) formalization. -/
 
 namespace LeanPool.CoupledWaveReflection
 
