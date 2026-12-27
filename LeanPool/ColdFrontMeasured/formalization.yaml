@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Measured cold-front bounce: exact interval propagation, sign decisiveness, precision thresholds, attenuation identifiability, and joint falsification"
+  description: >-
+    Exact rational measurement theory for a declared impedance bounce
+    law under published cold-front errors propagated as hard boxes:
+    exact interval images, sign-decisiveness iff criteria, precision
+    thresholds and error-budget allocation, attenuation degeneracy,
+    and joint two-front ordering and falsification.
+  authors: ["Joseph Bolle"]
+  responsible_maintainers: ["Joseph Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.25661461"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Candidate-model gate record. The measurement-theory layer here
+      (exact images, sign criteria, precision, degeneracy, joint
+      constraints) is a declared-model extension beyond this record.
+  - title: "A moving cold front in the intergalactic medium of A3667"
+    authors: ["A. Vikhlinin", "M. Markevitch", "S. S. Murray"]
+    id: "2001ApJ...551..160V"
+    type: "paper"
+    relationship: "formalizes"
+    note: "Density jump 3.9 ± 0.8, temperature drop factor 1.9 ± 0.2, propagated as a hard box, not a posterior."
+  - title: "Cool-core, X-ray cavities and cold front revealed in RXCJ0352.9+1941"
+    authors: ["S. S. Sonkamble", "S. K. Kadam", "Surajit Paul", "M. B. Pandge", "P. K. Pawar", "M. K. Patil"]
+    id: "arXiv:2404.19549"
+    type: "paper"
+    relationship: "formalizes"
+    note: "Density jump 1.37 ± 0.05, temperatures 2.01 ± 0.19 / 3.45 ± 0.50 keV, spectral errors 90 percent confidence, hard box."
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "formalizes"
+    note: "C19 lattice foundation credited to Greg D. Partin, Apache-2.0; derivation of the impedance law from C19 dynamics is not claimed."
+
+classification:
+  msc2020: ["81Q05", "35P25"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Bounce is
+    predicted, not measured; published errors enter only as stated
+    hard boxes with differing confidence levels, not posteriors;
+    attenuation A(t) = 1/(1+t) is a declared rational model, not
+    derived from width or scatter microphysics; derivation of the
+    impedance law from C19 dynamics is not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.ColdFrontMeasured.zOf_image_exact"
+      file: "LeanPool/ColdFrontMeasured/Intervals.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.bounce_image_exact"
+      file: "LeanPool/ColdFrontMeasured/Intervals.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.sign_decisive_pos_iff"
+      file: "LeanPool/ColdFrontMeasured/SignDecisiveness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.sign_decisive_neg_iff"
+      file: "LeanPool/ColdFrontMeasured/SignDecisiveness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.box_trichotomy"
+      file: "LeanPool/ColdFrontMeasured/SignDecisiveness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.a3667_measured_tight"
+      file: "LeanPool/ColdFrontMeasured/Intervals.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.rxcj_measured_tight"
+      file: "LeanPool/ColdFrontMeasured/Intervals.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.rxcj_sign_not_determined"
+      file: "LeanPool/ColdFrontMeasured/SignDecisiveness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.rel_halfwidth_threshold"
+      file: "LeanPool/ColdFrontMeasured/Precision.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.rxcj_precision_threshold"
+      file: "LeanPool/ColdFrontMeasured/Precision.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.allocation_iff"
+      file: "LeanPool/ColdFrontMeasured/Precision.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.a3667_robustness"
+      file: "LeanPool/ColdFrontMeasured/Precision.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.attenuation_degeneracy"
+      file: "LeanPool/ColdFrontMeasured/Attenuation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.rEff_image_exact"
+      file: "LeanPool/ColdFrontMeasured/Attenuation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.measured_57_forces"
+      file: "LeanPool/ColdFrontMeasured/Attenuation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.front_ordering"
+      file: "LeanPool/ColdFrontMeasured/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.capstone_measured_fronts"
+      file: "LeanPool/ColdFrontMeasured/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joseph Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joseph Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared model assumptions. Cold-front
+    intervals use published errors from Vikhlinin et al. 2001 and
+    Sonkamble et al. 2024 propagated as hard boxes, not posteriors,
+    with differing confidence levels stated. The temperature factor q
+    is carried by rational brackets proved from square hypotheses,
+    satisfiable over Rat, never by an exact rational square root.
+    Attenuation A(t) = 1/(1+t) is a declared rational model; the
+    illustrative load 1/12 is declared, not fitted. Overlap with
+    BounceInterface: that project proves the interface law and holds
+    rounded measured-box and scatter extensions; this project proves
+    the measurement theory (exact images, sign iff criteria,
+    precision and allocation thresholds, attenuation degeneracy,
+    joint constraints) with tighter brackets.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with their exact
+    binders and hypotheses. Submission differs from Challenge only in
+    proof terms and imports the core modules directly. Imports lists
+    the root, core modules, and Submission, excluding Challenge.
+
