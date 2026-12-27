@@ -107,25 +107,35 @@ main_declarations:
 main_results:
   - declaration: LeanPool.HubbleInterfaceReadout.discrepancy_inverse_distance
     informal: >-
-      Discrepancy is exactly offset over distance, absolute discrepancy strictly falls with distance, ratio across distances is the inverse distance ratio, sign constant, no constant discrepancy at distinct distances for nonzero offset.
+      Discrepancy equals offset divided by distance. At ordered positive distances,
+      nonzero offset gives strict falloff in absolute discrepancy and the
+      inverse-distance quotient. The sign is consistent across positive distances.
   - declaration: LeanPool.HubbleInterfaceReadout.two_distance_identification
     informal: >-
       Readouts at two distinct positive distances attain exactly one rate-offset pair: recovered pair reproduces both readouts and every reproducing pair equals it. Scope is rational readouts with signed offset; no positivity of rate or offset is assumed, distances are the physical condition.
   - declaration: LeanPool.HubbleInterfaceReadout.three_distance_consistency
     informal: >-
-      A third readout is consistent with some rate-offset pair reproducing all three iff the exact cross condition holds; mismatch falsifies with no refit.
+      At positive distances with the first two distinct, the third readout belongs
+      to a common rate-offset pair exactly when the stated cross identity holds.
   - declaration: LeanPool.HubbleInterfaceReadout.distance_tolerance_threshold
     informal: >-
-      Discrepancy within tolerance iff absolute offset below tolerance times distance; some distance attains it; threshold sharp.
+      At positive distance and positive tolerance, the discrepancy is strictly
+      below tolerance in magnitude exactly when the absolute offset is below
+      tolerance times distance. Some positive distance attains it.
   - declaration: LeanPool.HubbleInterfaceReadout.evolution_closed_form
     informal: >-
       Exact closed forms for offset, discrepancy, apparent rate at every iterate, one-step factor, and total discrepancy summed over first n steps at nonzero gain.
   - declaration: LeanPool.HubbleInterfaceReadout.evolution_distance_ratio_invariant
     informal: >-
-      Distance-weighted discrepancy is the same offset at both distances at every iterate. The invariant is the ratio of the two discrepancies, equal to the inverse distance ratio at every iterate while the offset is nonzero; the apparent-rate difference is offset times the inverse-distance gap and is not invariant, it relaxes with the offset.
+      Distance-weighted discrepancy equals the current offset at both distances.
+      The quotient is the inverse distance ratio while the offset is nonzero.
+      The apparent-rate difference equals the offset times the inverse-distance gap
+      and decays in magnitude for gain strictly between zero and two.
   - declaration: LeanPool.HubbleInterfaceReadout.tolerance_attainment_evolution
     informal: >-
-      Gain strictly between zero and two attains every declared tolerance for discrepancy and offset after finitely many steps.
+      For positive distance and tolerance and gain strictly between zero and two,
+      at a finite step the absolute discrepancy is strictly below tolerance and
+      the absolute offset is strictly below tolerance times distance.
   - declaration: LeanPool.HubbleInterfaceReadout.finite_arrival_obstruction
     informal: >-
       Exact zero discrepancy after positive steps iff gain one or offset zero; unit gain arrives in one step; zero offset never moves.
@@ -134,7 +144,10 @@ main_results:
       A declared drive attains any declared discrepancy target at fixed positive distance, uniquely, with driven apparent rate rate plus target.
   - declaration: LeanPool.HubbleInterfaceReadout.gain_regimes
     informal: >-
-      Exact gain regimes: zero freezes, unit kills, stable shrinks strictly, above one flips sign, two negates with magnitude preserved, above two or below zero grows strictly.
+      Zero gain freezes the discrepancy and unit gain gives immediate zero.
+      For nonzero current discrepancy, stable gains strictly shrink its magnitude,
+      gains above one reverse its sign, gain two preserves magnitude, and gains
+      above two or below zero strictly increase magnitude.
   - declaration: LeanPool.HubbleInterfaceReadout.channel_discrimination
     informal: >-
       Independent channel difference exactly (1-k)u/d, vanishes iff coupling one or offset zero, unit coupling reproduces apparent rate, zero coupling reads declared rate, below unit coupling reads strictly below at positive offset.
@@ -146,17 +159,25 @@ main_results:
       Single distance cannot fix decomposition: different rates and offsets give same apparent rate there and different apparent rates at any second distance.
   - declaration: LeanPool.HubbleInterfaceReadout.falsification_kill_criteria
     informal: >-
-      Kill criteria: sign constant across distances, discrepancy ratio inverse distance ratio, third-distance consistency, stable subcritical strict decay with no sign flip and no finite arrival off zero.
+      The bundle gives cross-distance sign consistency and the quotient with a
+      nonzero offset, third-distance consistency, strict subcritical decay away
+      from zero, preservation of positive sign and no finite arrival off zero.
+      The subcritical sign result also covers negative discrepancy.
   - declaration: LeanPool.HubbleInterfaceReadout.capstone_hubble_interface_readout
     informal: >-
-      Capstone: inverse-distance discrepancy falloff, exact two-distance identification, tolerance attainment at stable gain, channel below apparent rate below unit coupling. Candidate only.
+      For positive offset the bundle gives strict inverse-distance falloff,
+      recovery from the two model readouts, positive-tolerance attainment at the
+      nearer distance, and strict channel ordering below unit coupling.
 
   - declaration: LeanPool.HubbleInterfaceReadout.interval_bounds_sharp
     informal: >-
-      Interval readouts at two positive distances force offset and rate into explicit intervals; both endpoints attained at readout corners, every intermediate offset and rate attained, widths exact in readout widths over inverse-distance gap, and attaining an offset endpoint forces the opposite rate endpoint, so projections are sharp but not independent.
+      At distinct positive distances with ordered bands, rate and offset lie in
+      explicit intervals. Both endpoints and all intermediate values are
+      attainable, and either offset endpoint forces the opposite rate endpoint.
   - declaration: LeanPool.HubbleInterfaceReadout.interval_sign_determination
     informal: >-
-      Offset sign forced positive iff near readout interval strictly above far interval, forced negative iff strictly below, and zero offset feasible iff the intervals overlap; sign decisiveness is interval disjointness.
+      Disjoint bands force an offset of strictly positive or strictly negative
+      sign according to their order. Overlap is equivalent to feasibility of zero.
   - declaration: LeanPool.HubbleInterfaceReadout.interval_third_distance_between
     informal: >-
       Third readout between the distances predicted inside a convex combination of the readout intervals, weights positive summing to one, prediction width the same convex combination and never above any common width bound; third interval feasible iff it overlaps the predicted interval, disjointness falsifies with errors included.
@@ -165,9 +186,9 @@ main_results:
       Third readout beyond the far distance predicted inside an extrapolated interval, near weight negative and far weight above one, prediction width amplified and strictly above the far readout width when either readout width is positive; third interval feasible iff it overlaps the predicted interval.
   - declaration: LeanPool.HubbleInterfaceReadout.interval_separation_uncertainty
     informal: >-
-      For intervals of positive total width, offset uncertainty strictly shrinks with distance
-      separation, the midpoint amplifies it by one plus the distance ratio, and it exceeds every
-      prescribed bound as the second distance approaches the first.
+      When the nearer distance and band widths are fixed and the total width
+      is positive, moving the farther distance outward strictly shrinks offset
+      uncertainty. The midpoint and close-distance bounds quantify amplification.
 
   - declaration: LeanPool.HubbleInterfaceReadout.readout_offset_interval_iff
     informal: >-

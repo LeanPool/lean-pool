@@ -17,8 +17,7 @@ project:
     finite-arrival obstruction, gain regimes, channel
     discrimination, sigma recovery, obstructions, kill criteria.
     Interval-valued readouts: sharp attained rate and offset
-    bounds with exact widths, sign decisiveness from interval
-    disjointness, third-distance prediction intervals with
+    bounds with exact widths, strict positive or negative offset from disjoint bands, third-distance prediction intervals with
     overlap exactly feasibility, separation-governed
     uncertainty unbounded for close readouts of positive total width. The timed
     interval analysis gives exact feasibility and a singleton test for the initial
@@ -38,6 +37,12 @@ sources:
     note: >-
       Joe Bolle led, designed, and reviewed the original model. Kai wrote most of the
       Lean proofs and ported the project. The timed interval analysis is a Lean Pool follow-up.
+  - title: ScaleBridge two-front and three-front affine recovery
+    authors: ["Lean Pool contributors"]
+    id: https://github.com/LeanPool/lean-pool/blob/ede55b0455a05c132cc423ba48e64d36c0958b00/LeanPool/ScaleBridge/ThreeFront.lean
+    type: formalization
+    relationship: background
+    note: The apparent-rate reconstruction specializes the affine model to inverse distance.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"

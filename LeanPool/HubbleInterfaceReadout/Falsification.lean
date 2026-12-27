@@ -8,6 +8,8 @@ module
 
 public import LeanPool.HubbleInterfaceReadout.Regimes
 
+import LeanPool.ScaleBridge.ThreeFront
+
 /-! # Discrimination, sigma, obstructions, kill criteria
 
 Candidate model only. Claims only what Lean proves.
@@ -176,22 +178,30 @@ theorem single_distance_obstruction
       ∧ apparent H1 d u1 = apparent H2 d u2
       ∧ ∀ d2 : Rat, d2 ≠ 0 → d2 ≠ d →
         apparent H1 d2 u1 ≠ apparent H2 d2 u2 := by
-  refine ⟨0, d, 1, 0, by grind, by grind, ?_, ?_⟩
-  · rw [apparent_eq (by grind), apparent_eq (by grind)]
+  have hd0 : d ≠ 0 := by grind
+  obtain ⟨firstRate, hFirst⟩ := ScaleBridge.one_front_underdetermined (1 / d) 1 d
+  obtain ⟨secondRate, hSecond⟩ := ScaleBridge.one_front_underdetermined (1 / d) 1 0
+  have hRates : firstRate ≠ secondRate := by
+    unfold ScaleBridge.loadModel at hFirst hSecond
     grind
-  · intro d2 hd2 hd2d hc
-    rw [apparent_eq hd2, apparent_eq hd2] at hc
+  have hReadout (H u distance : Rat) (hDistance : distance ≠ 0) :
+      apparent H distance u = ScaleBridge.loadModel u H (1 / distance) := by
+    unfold ScaleBridge.loadModel
+    rw [apparent_eq hDistance]
     grind
+  refine ⟨firstRate, d, secondRate, 0, hRates, hd0, ?_, ?_⟩
+  · rw [hReadout _ _ _ hd0, hReadout _ _ _ hd0, hFirst, hSecond]
+  · intro d2 hd2 hd2d heq
+    have hW : (1 : Rat) / d ≠ 1 / d2 := by
+      exact fun h => inv_diff_ne hd0 hd2 (Ne.symm hd2d) (by grind)
+    rw [hReadout _ _ _ hd2, hReadout _ _ _ hd2] at heq
+    have hUnique := ScaleBridge.two_front_unique hW hFirst rfl hSecond heq.symm
+    exact hd0 hUnique.1
 
-/-- Main: kill criteria. Sign of the discrepancy is
-constant across positive distances, its ratio is
-the inverse distance ratio while the offset is
-nonzero, a third readout must satisfy the exact
-consistency condition, and at stable subcritical
-gain the absolute discrepancy strictly decays with
-no sign flip and no finite arrival off zero.
-Mismatch on any one kills the candidate at those
-inputs, with no refit. -/
+/-- At positive distances and nonzero offset, the discrepancy has constant sign across
+distance and its ratio is the inverse-distance ratio. A third readout obeys the exact
+consistency condition. At gain strictly between zero and one, the nonzero discrepancy
+strictly decays in magnitude, and a positive discrepancy stays positive. -/
 theorem falsification_kill_criteria
     {H d1 d2 d3 g u : Rat}
     (h1 : 0 < d1) (h2 : d1 < d2) (h3 : 0 < d3)

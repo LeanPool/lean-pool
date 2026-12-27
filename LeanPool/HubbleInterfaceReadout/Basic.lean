@@ -6,6 +6,11 @@ Authors: Joe Bolle, Kai
 
 module
 
+import LeanPool.ScaleBridge.ThreeFront
+import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Algebra.Order.Ring.Pow
+
 /-! # Hubble interface readout: discrepancy falls as inverse distance
 
 Candidate model only. Claims only what Lean proves.
@@ -43,8 +48,7 @@ distinctly in the card and formalization; Partin is
 not a coauthor and no C19 result is used.
 Background: Joseph Bolle, Zenodo DOI
 10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. Exact `Rat` throughout; no
-square root, floating point, or Mathlib.
+this Apache-2.0 source. All calculations use exact rationals.
 -/
 
 namespace LeanPool.HubbleInterfaceReadout
@@ -53,240 +57,115 @@ public section
 
 /-! ## Rational helpers -/
 
-theorem sq_nonneg (a : Rat) : 0 ≤ a * a := by
-  by_cases h : 0 ≤ a
-  · exact Rat.mul_nonneg h h
-  · have h' : 0 ≤ -a := by grind
-    have h2 := Rat.mul_nonneg h' h'
-    grind
+theorem sq_nonneg (a : Rat) : 0 ≤ a * a :=
+  mul_self_nonneg a
 
 theorem mul_nonpos_of_nonneg_of_nonpos
-    {a b : Rat} (ha : 0 ≤ a) (hb : b ≤ 0) : a * b ≤ 0 := by
-  have h := Rat.mul_nonneg ha (show (0 : Rat) ≤ -b by grind)
-  grind
+    {a b : Rat} (ha : 0 ≤ a) (hb : b ≤ 0) : a * b ≤ 0 :=
+  _root_.mul_nonpos_of_nonneg_of_nonpos ha hb
 
 theorem div_pos_of_pos_of_pos
-    {a b : Rat} (ha : 0 < a) (hb : 0 < b) : 0 < a / b := by
-  rw [Rat.lt_div_iff hb]
-  grind
+    {a b : Rat} (ha : 0 < a) (hb : 0 < b) : 0 < a / b :=
+  div_pos ha hb
 
 theorem div_nonneg_of_nonneg_of_pos
-    {a b : Rat} (ha : 0 ≤ a) (hb : 0 < b) : 0 ≤ a / b := by
-  by_cases h : a = 0
-  · rw [h]; grind
-  · have := div_pos_of_pos_of_pos
-      (show (0 : Rat) < a by grind) hb
-    grind
+    {a b : Rat} (ha : 0 ≤ a) (hb : 0 < b) : 0 ≤ a / b :=
+  div_nonneg ha hb.le
 
-theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [h]; grind
+theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n :=
+  Rat.natCast_nonneg
 
-theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
-  by_cases hx : x < 1
-  · exact ⟨1, by grind⟩
-  · have h1 : x ≤ (Rat.ceil x : Rat) := Rat.le_ceil
-    have hceil : (0 : Int) ≤ Rat.ceil x := by
-      by_cases hc : 0 ≤ Rat.ceil x
-      · exact hc
-      · have hle : Rat.ceil x ≤ -1 := by omega
-        have h2 : ((Rat.ceil x : Rat)) ≤ ((-1 : Int) : Rat) :=
-          Rat.intCast_le_intCast.mpr hle
-        grind
-    refine ⟨(Rat.ceil x).toNat + 1, ?_⟩
-    have h3 : (((Rat.ceil x).toNat : Rat))
-        = (Rat.ceil x : Rat) := by
-      have hh : (((Rat.ceil x).toNat : Int)) = Rat.ceil x :=
-        Int.toNat_of_nonneg hceil
-      have h4 : (((Rat.ceil x).toNat : Rat))
-          = ((((Rat.ceil x).toNat : Int)) : Rat) := rfl
-      rw [h4, hh]
-    have h5 : ((((Rat.ceil x).toNat + 1 : Nat)) : Rat)
-        = ((Rat.ceil x).toNat : Rat) + 1 := by simp
-    rw [h5, h3]
-    grind
+theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n :=
+  _root_.exists_nat_gt x
 
 /-! ## Absolute value and powers -/
 
-/-- Absolute value on `Rat`, by cases on sign. -/
-@[expose] def absR (a : Rat) : Rat :=
-  if 0 ≤ a then a else -a
+/-- The core rational absolute value, under its original project name. -/
+@[expose] def absR (a : Rat) : Rat := a.abs
 
 theorem absR_of_nonneg {a : Rat} (h : 0 ≤ a) :
-    absR a = a := by
-  simp [absR, h]
+    absR a = a :=
+  Rat.abs_of_nonneg h
 
 theorem absR_of_nonpos {a : Rat} (h : a ≤ 0) :
-    absR a = -a := by
-  by_cases h1 : 0 ≤ a
-  · have : a = 0 := by grind
-    rw [this]
-    simp [absR]
-  · simp [absR, h1]
+    absR a = -a :=
+  Rat.abs_of_nonpos h
 
-theorem absR_nonneg (a : Rat) : 0 ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; exact h
-  · rw [absR_of_nonpos (by grind)]; grind
+private theorem absR_eq_abs (a : Rat) : absR a = |a| := by
+  rcases le_total 0 a with h | h
+  · rw [absR_of_nonneg h, abs_of_nonneg h]
+  · rw [absR_of_nonpos h, abs_of_nonpos h]
+
+theorem absR_nonneg (a : Rat) : 0 ≤ absR a :=
+  Rat.abs_nonneg
 
 theorem le_absR (a : Rat) : a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]; grind
+  rw [absR_eq_abs]
+  exact le_abs_self a
 
 theorem neg_le_absR (a : Rat) : -a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]; grind
+  rw [absR_eq_abs]
+  exact neg_le_abs a
 
 theorem absR_pos_of_ne {a : Rat} (h : a ≠ 0) :
-    0 < absR a := by
-  have h1 := absR_nonneg a
-  by_cases h2 : absR a = 0
-  · by_cases h3 : 0 ≤ a
-    · rw [absR_of_nonneg h3] at h2; exact absurd h2 h
-    · rw [absR_of_nonpos (by grind)] at h2
-      exact absurd (by grind : a = 0) h
-  · grind
+    0 < absR a :=
+  Rat.abs_pos_iff.mpr h
 
-theorem absR_eq_zero {a : Rat} : absR a = 0 ↔ a = 0 := by
-  constructor
-  · intro h
-    by_cases h1 : 0 ≤ a
-    · rw [absR_of_nonneg h1] at h; exact h
-    · rw [absR_of_nonpos (by grind)] at h; grind
-  · intro h; rw [h]; simp [absR]
+theorem absR_eq_zero {a : Rat} : absR a = 0 ↔ a = 0 :=
+  Rat.abs_eq_zero_iff
 
-theorem absR_neg (x : Rat) : absR (-x) = absR x := by
-  by_cases h : 0 ≤ x
-  · rw [absR_of_nonpos (by grind), absR_of_nonneg h]
-    grind
-  · rw [absR_of_nonneg (by grind),
-      absR_of_nonpos (by grind)]
+theorem absR_neg (x : Rat) : absR (-x) = absR x :=
+  Rat.abs_neg
 
 theorem absR_mul (a b : Rat) :
     absR (a * b) = absR a * absR b := by
-  by_cases ha : 0 ≤ a <;> by_cases hb : 0 ≤ b
-  · rw [absR_of_nonneg (Rat.mul_nonneg ha hb),
-      absR_of_nonneg ha, absR_of_nonneg hb]
-  · rw [absR_of_nonpos
-        (mul_nonpos_of_nonneg_of_nonpos ha (by grind)),
-      absR_of_nonneg ha, absR_of_nonpos (by grind : b ≤ 0)]
-    grind
-  · have hle : a * b ≤ 0 := by
-      have h := mul_nonpos_of_nonneg_of_nonpos hb
-        (show a ≤ 0 by grind)
-      grind
-    rw [absR_of_nonpos hle, absR_of_nonpos (by grind : a ≤ 0),
-      absR_of_nonneg hb]
-    grind
-  · have h : (0 : Rat) ≤ a * b := by
-      have h1 := Rat.mul_nonneg (show (0 : Rat) ≤ -a by grind)
-        (show (0 : Rat) ≤ -b by grind)
-      grind
-    rw [absR_of_nonneg h, absR_of_nonpos (by grind : a ≤ 0),
-      absR_of_nonpos (by grind : b ≤ 0)]
-    grind
+  simpa only [absR_eq_abs] using abs_mul a b
 
 theorem absR_div_of_pos {a b : Rat} (hb : 0 < b) :
     absR (a / b) = absR a / b := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h,
-      absR_of_nonneg
-        (div_nonneg_of_nonneg_of_pos h hb)]
-  · have hle : a / b ≤ 0 := by
-      by_cases hc : a = 0
-      · rw [hc]; grind
-      · have hpos : 0 < (-a) / b :=
-          div_pos_of_pos_of_pos (by grind) hb
-        grind
-    rw [absR_of_nonpos hle, absR_of_nonpos (by grind)]
-    grind
+  rw [absR_eq_abs, absR_eq_abs, abs_div, abs_of_nonneg hb.le]
 
-/-- Rational power by recursion on the exponent. -/
-@[expose] def powR (a : Rat) : Nat → Rat
-  | 0 => 1
-  | n + 1 => a * powR a n
+/-- Rational exponentiation, under its original project name. -/
+@[expose] def powR (a : Rat) (n : Nat) : Rat := a ^ n
 
-theorem powR_zero (a : Rat) : powR a 0 = 1 := rfl
+theorem powR_eq_pow (a : Rat) (n : Nat) : powR a n = a ^ n := rfl
+
+theorem powR_zero (a : Rat) : powR a 0 = 1 :=
+  Rat.pow_zero a
 
 theorem powR_succ (a : Rat) (n : Nat) :
-    powR a (n + 1) = a * powR a n := rfl
+    powR a (n + 1) = a * powR a n :=
+  (Rat.pow_succ a n).trans (Rat.mul_comm _ _)
 
 theorem powR_nonneg {a : Rat} (ha : 0 ≤ a) (n : Nat) :
-    0 ≤ powR a n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ]; exact Rat.mul_nonneg ha ih
+    0 ≤ powR a n :=
+  Rat.pow_nonneg ha
 
 theorem powR_pos {a : Rat} (ha : 0 < a) (n : Nat) :
-    0 < powR a n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ]; exact Rat.mul_pos ha ih
+    0 < powR a n :=
+  Rat.pow_pos ha
 
 theorem powR_le_one {a : Rat} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
-    (n : Nat) : powR a n ≤ 1 := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ]
-    have h := Rat.mul_le_mul_of_nonneg_left ih ha0
-    grind
+    (n : Nat) : powR a n ≤ 1 :=
+  pow_le_one₀ ha0 ha1
 
 theorem powR_eq_zero_iff {a : Rat} {n : Nat} (hn : 0 < n) :
-    powR a n = 0 ↔ a = 0 := by
-  induction n with
-  | zero => omega
-  | succ k ih =>
-    rw [powR_succ]
-    constructor
-    · intro h
-      cases Rat.mul_eq_zero.mp h with
-      | inl h1 => exact h1
-      | inr h1 =>
-        by_cases hk : k = 0
-        · rw [hk] at h1; grind [powR]
-        · exact (ih (by omega)).mp h1
-    · intro h; rw [h]; grind
+    powR a n = 0 ↔ a = 0 :=
+  pow_eq_zero_iff (Nat.ne_of_gt hn)
 
 theorem absR_powR (a : Rat) (n : Nat) :
     absR (powR a n) = powR (absR a) n := by
-  induction n with
-  | zero => rw [powR_zero, powR_zero, absR_of_nonneg (by grind)]
-  | succ k ih => rw [powR_succ, powR_succ, absR_mul, ih]
+  simpa only [powR_eq_pow, absR_eq_abs] using abs_pow a n
 
 theorem bernoulli {x : Rat} (hx : 0 ≤ x) (n : Nat) :
-    1 + n * x ≤ powR (1 + x) n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ]
-    have hcast : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [hcast]
-    have hnn := nat_cast_nonneg k
-    have h1 := Rat.mul_le_mul_of_nonneg_left ih
-      (show (0 : Rat) ≤ 1 + x by grind)
-    have h2 : (0 : Rat) ≤ k * (x * x) :=
-      Rat.mul_nonneg hnn (sq_nonneg x)
-    have hexp : (1 + x) * (1 + k * x)
-        = 1 + ((k : Rat) + 1) * x + k * (x * x) := by
-      grind
-    grind
+    1 + n * x ≤ powR (1 + x) n :=
+  one_add_mul_le_pow (by grind) n
 
 theorem powR_inv {r : Rat} (hr0 : 0 < r) (n : Nat) :
     powR (1 / r) n = 1 / powR r n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ, powR_succ, ih]
-    have hp := powR_pos hr0 k
-    grind
+  have hPower : r ^ n ≠ 0 := Rat.ne_of_gt (Rat.pow_pos hr0)
+  rw [powR_eq_pow, powR_eq_pow, eq_div_iff hPower, ← mul_pow,
+    one_div_mul_cancel (Rat.ne_of_gt hr0), one_pow]
 
 theorem powR_decay_bound {r : Rat} (hr0 : 0 < r)
     (hr1 : r < 1) (n : Nat) :
@@ -318,31 +197,10 @@ theorem powR_decay_bound {r : Rat} (hr0 : 0 < r)
 theorem powR_tendsto_zero {r : Rat} (hr0 : 0 ≤ r)
     (hr1 : r < 1) {eps : Rat} (heps : 0 < eps) :
     ∃ n : Nat, powR r n < eps := by
-  by_cases hr : r = 0
-  · exact ⟨1, by rw [hr]; grind [powR]⟩
-  · have hrpos : 0 < r := by grind
-    obtain ⟨n, hn⟩ := exists_nat_gt
-      ((1 / eps) / ((1 - r) / r))
-    refine ⟨n, ?_⟩
-    have hb := powR_decay_bound hrpos hr1 n
-    have hx : (0 : Rat) < (1 - r) / r :=
-      div_pos_of_pos_of_pos (by grind) hrpos
-    have hgt : 1 / eps < n * ((1 - r) / r) := by
-      rw [Rat.div_lt_iff hx] at hn
-      have h := (Rat.mul_lt_mul_right hx).mpr hn
-      grind
-    have hden : (0 : Rat) < 1 + n * ((1 - r) / r) := by
-      have h := Rat.mul_nonneg (nat_cast_nonneg n)
-        (by grind : (0 : Rat) ≤ (1 - r) / r)
-      grind
-    have hlt : 1 / (1 + n * ((1 - r) / r)) < eps := by
-      rw [Rat.div_lt_iff hden]
-      have h1 : (1 : Rat) / eps < 1 + n * ((1 - r) / r) := by
-        grind
-      have h2 := (Rat.mul_lt_mul_left heps).mpr h1
-      have e : eps * (1 / eps) = 1 := by grind
-      grind
-    grind
+  have hBase : absR r < 1 := by rwa [absR_of_nonneg hr0]
+  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one heps hBase
+  rw [absR_of_nonneg hr0] at hn
+  exact ⟨n, hn⟩
 
 /-! ## Readout definitions -/
 
@@ -361,12 +219,16 @@ declared rate. -/
 @[expose] def discrepancy (H d u : Rat) : Rat :=
   apparent H d u - H
 
+/-- Inverse-distance separation, positive when the first positive distance is nearer. -/
+abbrev invGap (d1 d2 : Rat) : Rat :=
+  1 / d1 - 1 / d2
+
 /-- Offset recovered from readouts `a1`, `a2` at
 distances `d1`, `d2` by the exact two-distance
 formula. -/
 @[expose] def recoveredOffset
     (d1 d2 a1 a2 : Rat) : Rat :=
-  (a1 - a2) / (1 / d1 - 1 / d2)
+  (a1 - a2) / invGap d1 d2
 
 /-- Rate recovered from readouts `a1`, `a2` at
 distances `d1`, `d2`. -/
@@ -623,13 +485,39 @@ theorem two_distance_identification
         apparent H d1 u = a1 → apparent H d2 u = a2 →
         H = recoveredRate d1 d2 a1 a2
           ∧ u = recoveredOffset d1 d2 a1 a2 := by
-  refine ⟨(apparent_recovered (by grind) (by grind) h12).1,
-    (apparent_recovered (by grind) (by grind) h12).2, ?_⟩
-  intro H u ha hb
-  have hrec := recovered_of_apparent (H := H) (u := u)
-    (by grind) (by grind) h12
-  rw [ha, hb] at hrec
-  exact ⟨hrec.2.symm, hrec.1.symm⟩
+  have hd1 : d1 ≠ 0 := by grind
+  have hd2 : d2 ≠ 0 := by grind
+  have hW : (1 : Rat) / d1 ≠ 1 / d2 := by
+    exact fun h => inv_diff_ne hd1 hd2 h12 (by grind)
+  have hSlope : ScaleBridge.slopeOf (1 / d1) (1 / d2) a1 a2 = recoveredOffset d1 d2 a1 a2 := by
+    unfold ScaleBridge.slopeOf recoveredOffset
+    grind
+  have hIntercept :
+      ScaleBridge.interceptOf (1 / d1) (1 / d2) a1 a2 = recoveredRate d1 d2 a1 a2 := by
+    unfold ScaleBridge.interceptOf recoveredRate
+    rw [hSlope]
+    grind
+  have fit := ScaleBridge.two_front_solve (y₁ := a1) (y₂ := a2) hW
+  rw [hSlope, hIntercept] at fit
+  unfold ScaleBridge.loadModel at fit
+  refine ⟨?_, ?_, ?_⟩
+  · rw [apparent_eq hd1]
+    grind [fit.1]
+  · rw [apparent_eq hd2]
+    grind [fit.2]
+  · intro H u ha hb
+    rw [apparent_eq hd1] at ha
+    rw [apparent_eq hd2] at hb
+    have hA : ScaleBridge.loadModel u H (1 / d1) = a1 := by
+      unfold ScaleBridge.loadModel
+      grind
+    have hB : ScaleBridge.loadModel u H (1 / d2) = a2 := by
+      unfold ScaleBridge.loadModel
+      grind
+    have hForced := ScaleBridge.slope_forced hW hA hB
+    rw [hSlope, hIntercept] at hForced
+    exact ⟨hForced.2, hForced.1⟩
+
 
 theorem three_distance_of_pair {H u d1 d2 d3 : Rat}
     (h1 : d1 ≠ 0) (h2 : d2 ≠ 0) (h3 : d3 ≠ 0) :
@@ -648,30 +536,35 @@ with no refit available. -/
 theorem three_distance_consistency
     {d1 d2 d3 a1 a2 a3 : Rat}
     (h1 : 0 < d1) (h2 : 0 < d2) (h3 : 0 < d3)
-    (h12 : d1 ≠ d2) (h13 : d1 ≠ d3) :
+    (h12 : d1 ≠ d2) :
     (∃ H u : Rat, apparent H d1 u = a1
         ∧ apparent H d2 u = a2
         ∧ apparent H d3 u = a3)
       ↔ (a1 - a2) * (1 / d1 - 1 / d3)
         = (a1 - a3) * (1 / d1 - 1 / d2) := by
-  constructor
-  · rintro ⟨H, u, ha, hb, hc⟩
-    have h := three_distance_of_pair (H := H) (u := u) (d1 := d1) (d2 := d2) (d3 := d3)
-      (by grind) (by grind) (by grind)
-    rw [ha, hb, hc] at h
-    exact h
-  · intro hcond
-    refine ⟨recoveredRate d1 d2 a1 a2,
-      recoveredOffset d1 d2 a1 a2,
-      (apparent_recovered (by grind) (by grind) h12).1,
-      (apparent_recovered (by grind) (by grind) h12).2, ?_⟩
-    rw [apparent_eq (by grind : d3 ≠ 0)]
-    unfold recoveredRate recoveredOffset
-    have hne := inv_diff_ne (by grind : d1 ≠ 0)
-      (by grind : d2 ≠ 0) h12
-    have hne13 := inv_diff_ne (by grind : d1 ≠ 0)
-      (by grind : d3 ≠ 0) h13
+  have hd1 : d1 ≠ 0 := by grind
+  have hd2 : d2 ≠ 0 := by grind
+  have hd3 : d3 ≠ 0 := by grind
+  have hW : (1 : Rat) / d1 ≠ 1 / d2 := by
+    exact fun h => inv_diff_ne hd1 hd2 h12 (by grind)
+  have hFit (H u d : Rat) (hd : d ≠ 0) :
+      apparent H d u = ScaleBridge.loadModel u H (1 / d) := by
+    rw [apparent_eq hd]
+    unfold ScaleBridge.loadModel
     grind
+  have hDet :
+      (a1 - a2) * (1 / d1 - 1 / d3) = (a1 - a3) * (1 / d1 - 1 / d2) ↔
+        (1 / d3 - 1 / d1) * (a2 - a1) = (1 / d2 - 1 / d1) * (a3 - a1) := by
+    constructor <;> intro h <;> grind
+  have equivalence := ScaleBridge.third_front_consistent_iff
+    (W₃ := 1 / d3) (y₁ := a1) (y₂ := a2) (y₃ := a3) hW
+  simp only [hFit _ _ _ hd1, hFit _ _ _ hd2, hFit _ _ _ hd3, hDet]
+  constructor
+  · rintro ⟨H, u, hA, hB, hC⟩
+    exact equivalence.mp ⟨u, H, hA, hB, hC⟩
+  · intro h
+    obtain ⟨u, H, hA, hB, hC⟩ := equivalence.mpr h
+    exact ⟨H, u, hA, hB, hC⟩
 
 /-- Main: at positive distance the discrepancy is
 within a declared tolerance iff the absolute offset
@@ -686,31 +579,27 @@ theorem distance_tolerance_threshold
         ↔ absR u < eps * d))
       ∧ (∃ d : Rat, 0 < d
         ∧ absR (discrepancy H d u) < eps)
-      ∧ ∀ d : Rat, 0 < d → u ≠ 0 →
+      ∧ ∀ d : Rat, 0 < d →
         d ≤ absR u / eps →
         ¬ absR (discrepancy H d u) < eps := by
+  have hEpsNe : eps ≠ 0 := by grind
+  have hCancel (x : Rat) : eps * (x / eps) = x := by grind
   refine ⟨?_, ?_, ?_⟩
   · intro d hd
     rw [abs_discrepancy hd, Rat.div_lt_iff hd]
-  · exact ⟨(absR u + eps) / eps,
-      div_pos_of_pos_of_pos (a := absR u + eps) (b := eps) (by
-        have := absR_nonneg u; grind) heps, by
-      rw [abs_discrepancy
-        (div_pos_of_pos_of_pos (a := absR u + eps) (b := eps) (by
-          have := absR_nonneg u; grind) heps)]
-      rw [Rat.div_lt_iff
-        (div_pos_of_pos_of_pos (a := absR u + eps) (b := eps) (by
-          have := absR_nonneg u; grind) heps)]
-      have h1 : eps * ((absR u + eps) / eps)
-          = absR u + eps := by grind
-      grind⟩
-  · intro d hd hu hle hlt
-    rw [abs_discrepancy hd, Rat.div_lt_iff hd] at hlt
-    have hpos : 0 < absR u := absR_pos_of_ne hu
-    have h3 : eps * d ≤ absR u := by
-      have h4 := Rat.mul_le_mul_of_nonneg_left hle (by grind : (0:Rat) ≤ eps)
-      have e : eps * (absR u / eps) = absR u := by grind
+  · have hNumerator : 0 < absR u + eps := by
+      have := absR_nonneg u
       grind
+    have hDist := div_pos_of_pos_of_pos hNumerator heps
+    refine ⟨_, hDist, ?_⟩
+    rw [abs_discrepancy hDist, Rat.div_lt_iff hDist, hCancel]
+    grind
+  · intro d hd hle hlt
+    rw [abs_discrepancy hd, Rat.div_lt_iff hd] at hlt
+    have hBound := Rat.mul_le_mul_of_nonneg_left hle (show 0 ≤ eps by grind)
+    rw [hCancel] at hBound
     grind
 
 end
+
+end LeanPool.HubbleInterfaceReadout

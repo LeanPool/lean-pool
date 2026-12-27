@@ -95,7 +95,7 @@ theorem abs_discrepancyAt_shrinks {H d g u : Rat}
   grind
 
 theorem discrepancyAt_sign_flip {H d g u : Rat}
-    (hd : d ≠ 0) (_hg : 1 < g) (n : Nat) :
+    (hd : d ≠ 0) (n : Nat) :
     discrepancyAt H d g u (n + 1)
       = - ((g - 1) * discrepancyAt H d g u n) := by
   rw [discrepancyAt_succ hd]
@@ -104,7 +104,7 @@ theorem discrepancyAt_sign_flip {H d g u : Rat}
 
 theorem discrepancyAt_no_flip_subcritical
     {H d g u : Rat} (hd : 0 < d)
-    (_hg0 : 0 ≤ g) (hg1 : g ≤ 1) (n : Nat) :
+    (hg1 : g ≤ 1) (n : Nat) :
     (0 < discrepancyAt H d g u n
       → 0 ≤ discrepancyAt H d g u (n + 1))
       ∧ (discrepancyAt H d g u n < 0
@@ -149,7 +149,7 @@ theorem gain_regimes
     discrepancyAt_unit_gain (by grind) (by omega),
     fun hg0 hg2 hu =>
       abs_discrepancyAt_shrinks hd hg0 hg2 hu,
-    fun hg => discrepancyAt_sign_flip (by grind) hg n,
+    fun _ => discrepancyAt_sign_flip (by grind) n,
     discrepancyAt_two_succ (by grind) n, ?_,
     fun hg hu => abs_discrepancyAt_grows hd
       (abs_factor_gt_one_of_gt_two hg) hu,

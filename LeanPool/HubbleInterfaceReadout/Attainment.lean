@@ -8,6 +8,8 @@ module
 
 public import LeanPool.HubbleInterfaceReadout.Evolution
 
+import Mathlib.Algebra.Order.Archimedean.Basic
+
 /-! # Attainment: tolerance, finite arrival, drive
 
 Candidate model only. Claims only what Lean proves.
@@ -41,13 +43,10 @@ theorem abs_discrepancyAt_le {H d g u : Rat}
     absR (discrepancyAt H d g u n)
       ≤ powR (absR (factor g)) n * (absR u / d) := by
   rw [abs_discrepancyAt hd]
-  have hnn : 0 ≤ powR (absR (factor g)) n :=
-    powR_nonneg (absR_nonneg _) n
   have e : powR (absR (factor g)) n * absR u / d
       = powR (absR (factor g)) n * (absR u / d) := by
     grind
   rw [e]
-  grind
 
 /-- Main: at gain strictly between zero and two,
 the discrepancy and the offset attain every
@@ -59,58 +58,25 @@ theorem tolerance_attainment_evolution
     (heps : 0 < eps) :
     ∃ n : Nat, absR (discrepancyAt H d g u n) < eps
       ∧ absR (offsetAt g u n) < eps * d := by
-  have hfac := factor_abs_lt_one hg0 hg2
-  obtain ⟨n, hn⟩ := powR_tendsto_zero (absR_nonneg _)
-    hfac (show (0 : Rat) < eps * d / (absR u + 1) from
-      div_pos_of_pos_of_pos
-        (Rat.mul_pos heps hd)
-        (by have := absR_nonneg u; grind))
-  refine ⟨n, ?_, ?_⟩
-  · have hle := abs_discrepancyAt_le (H := H) (g := g) (u := u) hd n
-    have hbound : powR (absR (factor g)) n * (absR u / d)
-        < eps := by
-      have h1 : powR (absR (factor g)) n
-          * (absR u + 1) < eps * d := by
-        have h2 := (Rat.mul_lt_mul_right
-          (show (0 : Rat) < absR u + 1 by
-            have := absR_nonneg u; grind)).mpr hn
-        have hne : absR u + 1 ≠ 0 := by
-          have := absR_nonneg u; grind
-        have e : eps * d / (absR u + 1) * (absR u + 1)
-            = eps * d := by grind
-        grind
-      have hnn : 0 ≤ powR (absR (factor g)) n :=
-        powR_nonneg (absR_nonneg _) n
-      have h3 : powR (absR (factor g)) n * absR u
-          ≤ powR (absR (factor g)) n * (absR u + 1) := by
-        have h4 := Rat.mul_le_mul_of_nonneg_left
-          (show absR u ≤ absR u + 1 by grind) hnn
-        grind
-      have h5 : powR (absR (factor g)) n * (absR u / d)
-          = (powR (absR (factor g)) n * absR u) / d := by
-        grind
-      rw [h5, Rat.div_lt_iff hd]
-      grind
+  have hMagnitude := absR_nonneg u
+  have hDenominator : 0 < absR u + 1 := by grind
+  have hThreshold := div_pos_of_pos_of_pos (Rat.mul_pos heps hd) hDenominator
+  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one hThreshold (factor_abs_lt_one hg0 hg2)
+  rw [← powR_eq_pow] at hn
+  have hProduct := (Rat.mul_lt_mul_right hDenominator).mpr hn
+  have hDenNe : absR u + 1 ≠ 0 := by grind
+  have hCancel : eps * d / (absR u + 1) * (absR u + 1) = eps * d := by grind
+  rw [hCancel] at hProduct
+  have hPowerNonneg := powR_nonneg (absR_nonneg (factor g)) n
+  have hWeighted := Rat.mul_le_mul_of_nonneg_left (show absR u ≤ absR u + 1 by grind) hPowerNonneg
+  have hOffset : absR (offsetAt g u n) < eps * d := by
+    rw [abs_offsetAt]
     grind
-  · rw [abs_offsetAt]
-    have h1 : powR (absR (factor g)) n
-        * (absR u + 1) < eps * d := by
-      have h2 := (Rat.mul_lt_mul_right
-        (show (0 : Rat) < absR u + 1 by
-          have := absR_nonneg u; grind)).mpr hn
-      have hne : absR u + 1 ≠ 0 := by
-        have := absR_nonneg u; grind
-      have e : eps * d / (absR u + 1) * (absR u + 1)
-          = eps * d := by grind
-      grind
-    have hnn : 0 ≤ powR (absR (factor g)) n :=
-      powR_nonneg (absR_nonneg _) n
-    have h3 : powR (absR (factor g)) n * absR u
-        ≤ powR (absR (factor g)) n * (absR u + 1) := by
-      have h4 := Rat.mul_le_mul_of_nonneg_left
-        (show absR u ≤ absR u + 1 by grind) hnn
-      grind
-    grind
+  refine ⟨n, ?_, hOffset⟩
+  rw [abs_discrepancyAt hd, Rat.div_lt_iff hd]
+  rw [abs_offsetAt] at hOffset
+  exact hOffset
+
 
 theorem discrepancyAt_unit_gain {H d u : Rat}
     (hd : d ≠ 0) {n : Nat} (hn : 0 < n) :
@@ -177,3 +143,5 @@ theorem driven_offset_attainment
     grind
 
 end
+
+end LeanPool.HubbleInterfaceReadout

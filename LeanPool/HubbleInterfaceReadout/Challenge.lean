@@ -47,8 +47,7 @@ public theorem two_distance_identification_challenge :
           ∧ u = recoveredOffset d1 d2 a1 a2 := sorry
 
 public theorem three_distance_consistency_challenge :
-    ∀ {d1 d2 d3 a1 a2 a3 : Rat} (_h1 : 0 < d1) (_h2 : 0 < d2) (_h3 : 0 < d3) (_h12 : d1 ≠ d2)
-    (_h13 : d1 ≠ d3),
+    ∀ {d1 d2 d3 a1 a2 a3 : Rat} (_h1 : 0 < d1) (_h2 : 0 < d2) (_h3 : 0 < d3) (_h12 : d1 ≠ d2),
     (∃ H u : Rat, apparent H d1 u = a1
         ∧ apparent H d2 u = a2
         ∧ apparent H d3 u = a3)
@@ -62,7 +61,7 @@ public theorem distance_tolerance_threshold_challenge :
         ↔ absR u < eps * d))
       ∧ (∃ d : Rat, 0 < d
         ∧ absR (discrepancy H d u) < eps)
-      ∧ ∀ d : Rat, 0 < d → u ≠ 0 →
+      ∧ ∀ d : Rat, 0 < d →
         d ≤ absR u / eps →
         ¬ absR (discrepancy H d u) < eps := sorry
 

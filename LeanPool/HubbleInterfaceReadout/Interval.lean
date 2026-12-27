@@ -29,11 +29,9 @@ readout corners, every intermediate value is
 attained, and the interval widths are exact
 functions of the readout widths and the inverse-
 distance gap. Attaining an offset endpoint forces
-the opposite rate endpoint, so the two projections
-are sharp but not independent. The offset sign is
-forced exactly when the near and far readout
-intervals are disjoint in the matching order, and
-zero offset is feasible exactly when they overlap.
+the opposite rate endpoint. The offset is forced to be strictly positive or
+strictly negative when the near and far readout intervals are disjoint in
+the corresponding order. Zero offset is feasible exactly when they overlap.
 A third readout between the two distances is
 predicted inside a convex combination of the two
 intervals, with no uncertainty amplification; a
@@ -43,8 +41,8 @@ exceeds the far readout width when either input interval has positive width. In 
 third interval is feasible exactly when it overlaps
 the predicted interval, so disjointness falsifies
 the candidate with errors included, no refit.
-Finally the offset uncertainty strictly shrinks as
-the second distance moves farther out, is amplified
+With the nearer distance and both readout widths fixed, the offset uncertainty
+strictly shrinks as the farther distance moves outward. It is amplified
 by an exact factor at the midpoint distance, and is
 unbounded as the second distance approaches the
 first when the input intervals have positive total width.
@@ -71,29 +69,28 @@ lies in the declared interval there. -/
   lo1 ≤ apparent H d1 u ∧ apparent H d1 u ≤ hi1
     ∧ lo2 ≤ apparent H d2 u ∧ apparent H d2 u ≤ hi2
 
-/-- Inverse-distance gap between the two readout
-distances. Positive when the first distance is the
-nearer one. -/
-@[expose] def invGap (d1 d2 : Rat) : Rat :=
-  1 / d1 - 1 / d2
-
 /-- Lowest offset any feasible pair can carry: near
 readout at its low end, far readout at its high
 end. -/
 @[expose] def offsetLo (d1 d2 lo1 hi2 : Rat) : Rat :=
-  (lo1 - hi2) / invGap d1 d2
+  recoveredOffset d1 d2 lo1 hi2
 
 /-- Highest offset any feasible pair can carry. -/
 @[expose] def offsetHi (d1 d2 hi1 lo2 : Rat) : Rat :=
-  (hi1 - lo2) / invGap d1 d2
+  recoveredOffset d1 d2 hi1 lo2
+
+/-- The common rate formula for interval endpoints. The denominator is totalized,
+so both rate endpoints are zero when the inverse-distance gap is zero. -/
+@[expose] def rateFromReadouts (d1 d2 a1 a2 : Rat) : Rat :=
+  (a2 / d1 - a1 / d2) / invGap d1 d2
 
 /-- Lowest rate any feasible pair can carry. -/
 @[expose] def rateLo (d1 d2 hi1 lo2 : Rat) : Rat :=
-  (lo2 / d1 - hi1 / d2) / invGap d1 d2
+  rateFromReadouts d1 d2 hi1 lo2
 
 /-- Highest rate any feasible pair can carry. -/
 @[expose] def rateHi (d1 d2 lo1 hi2 : Rat) : Rat :=
-  (hi2 / d1 - lo1 / d2) / invGap d1 d2
+  rateFromReadouts d1 d2 lo1 hi2
 
 /-- Weight of the near readout in the apparent rate
 at a third distance, by linear interpolation in
@@ -106,16 +103,20 @@ The two weights sum to one. -/
 @[expose] def weightFar (d1 d2 d3 : Rat) : Rat :=
   (1 / d1 - 1 / d3) / invGap d1 d2
 
+/-- Apparent rate at a third distance predicted by the weighted pair of readings. -/
+@[expose] def weightedReadout (d1 d2 d3 a1 a2 : Rat) : Rat :=
+  weightNear d1 d2 d3 * a1 + weightFar d1 d2 d3 * a2
+
 /-- Predicted low end at a third distance between
 the two readout distances. -/
 @[expose] def predLoBetween
     (d1 d2 d3 lo1 lo2 : Rat) : Rat :=
-  weightNear d1 d2 d3 * lo1 + weightFar d1 d2 d3 * lo2
+  weightedReadout d1 d2 d3 lo1 lo2
 
 /-- Predicted high end between the distances. -/
 @[expose] def predHiBetween
     (d1 d2 d3 hi1 hi2 : Rat) : Rat :=
-  weightNear d1 d2 d3 * hi1 + weightFar d1 d2 d3 * hi2
+  weightedReadout d1 d2 d3 hi1 hi2
 
 /-- Predicted low end at a third distance beyond
 the far readout distance: extrapolation flips the
@@ -123,12 +124,12 @@ near weight negative, so the near high end gives
 the low prediction. -/
 @[expose] def predLoBeyond
     (d1 d2 d3 hi1 lo2 : Rat) : Rat :=
-  weightNear d1 d2 d3 * hi1 + weightFar d1 d2 d3 * lo2
+  weightedReadout d1 d2 d3 hi1 lo2
 
 /-- Predicted high end beyond the far distance. -/
 @[expose] def predHiBeyond
     (d1 d2 d3 lo1 hi2 : Rat) : Rat :=
-  weightNear d1 d2 d3 * lo1 + weightFar d1 d2 d3 * hi2
+  weightedReadout d1 d2 d3 lo1 hi2
 
 /-! ## Helpers -/
 
@@ -208,6 +209,26 @@ theorem div_le_div_same {a b d : Rat}
   have e : b / d * d = b := by grind
   grind
 
+private theorem apparent_convex_combination {d H1 u1 H2 u2 t : Rat} (hd : d ≠ 0) :
+    apparent ((1 - t) * H1 + t * H2) d ((1 - t) * u1 + t * u2) =
+      (1 - t) * apparent H1 d u1 + t * apparent H2 d u2 := by
+  rw [apparent_eq hd, apparent_eq hd, apparent_eq hd]
+  grind
+
+private theorem exists_convex_weight {a b x : Rat} (ha : a ≤ x) (hb : x ≤ b) :
+    ∃ t : Rat, 0 ≤ t ∧ t ≤ 1 ∧ (1 - t) * a + t * b = x := by
+  by_cases eq : a = b
+  · exact ⟨0, by grind, by grind, by grind⟩
+  · let t := (x - a) / (b - a)
+    have width : 0 < b - a := by grind
+    have mulWidth : t * (b - a) = x - a := by
+      dsimp [t]
+      grind
+    refine ⟨t, div_nonneg_of_nonneg_of_pos (by grind) width, ?_, by grind⟩
+    dsimp [t]
+    rw [div_le_iff_pos width]
+    grind
+
 /-- The feasible set is convex: a convex combination
 of two feasible pairs is feasible, because the
 apparent rate is linear in rate and offset. -/
@@ -221,29 +242,22 @@ theorem feasible_convex
       ((1 - t) * H1 + t * H2) ((1 - t) * u1 + t * u2) := by
   obtain ⟨ha1, hb1, hc1, hd1'⟩ := hf1
   obtain ⟨ha2, hb2, hc2, hd2'⟩ := hf2
-  have happ : ∀ d : Rat, d ≠ 0 →
-      apparent ((1 - t) * H1 + t * H2) d
-          ((1 - t) * u1 + t * u2)
-        = (1 - t) * apparent H1 d u1
-          + t * apparent H2 d u2 := by
-    intro d hd
-    rw [apparent_eq hd, apparent_eq hd, apparent_eq hd]
-    grind
+
   have h1t : (0 : Rat) ≤ 1 - t := by grind
   refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [happ d1 hd1]
+  · rw [apparent_convex_combination hd1]
     have x1 := Rat.mul_le_mul_of_nonneg_left ha1 h1t
     have x2 := Rat.mul_le_mul_of_nonneg_left ha2 ht0
     grind
-  · rw [happ d1 hd1]
+  · rw [apparent_convex_combination hd1]
     have x1 := Rat.mul_le_mul_of_nonneg_left hb1 h1t
     have x2 := Rat.mul_le_mul_of_nonneg_left hb2 ht0
     grind
-  · rw [happ d2 hd2]
+  · rw [apparent_convex_combination hd2]
     have x1 := Rat.mul_le_mul_of_nonneg_left hc1 h1t
     have x2 := Rat.mul_le_mul_of_nonneg_left hc2 ht0
     grind
-  · rw [happ d2 hd2]
+  · rw [apparent_convex_combination hd2]
     have x1 := Rat.mul_le_mul_of_nonneg_left hd1' h1t
     have x2 := Rat.mul_le_mul_of_nonneg_left hd2' ht0
     grind
@@ -261,37 +275,25 @@ theorem attain_between_apparent
     ∃ H u : Rat,
       feasibleReadout d1 d2 lo1 hi1 lo2 hi2 H u
         ∧ apparent H d3 u = a := by
-  by_cases heq : apparent H1 d3 u1 = apparent H2 d3 u2
-  · exact ⟨H1, u1, hf1, by grind⟩
-  · have hpos : 0 < apparent H2 d3 u2
-        - apparent H1 d3 u1 := by grind
-    obtain ⟨t, ht⟩ : ∃ t : Rat, t = (a - apparent H1 d3 u1)
-      / (apparent H2 d3 u2 - apparent H1 d3 u1) := ⟨_, rfl⟩
-    have ht0 : 0 ≤ t := by
-      rw [ht]
-      exact div_nonneg_of_nonneg_of_pos (by grind) hpos
-    have ht1 : t ≤ 1 := by
-      rw [ht, div_le_iff_pos hpos]
-      grind
-    refine ⟨(1 - t) * H1 + t * H2,
-      (1 - t) * u1 + t * u2,
-      feasible_convex hd1 hd2 ht0 ht1 hf1 hf2, ?_⟩
-    have happ : apparent ((1 - t) * H1 + t * H2) d3
-          ((1 - t) * u1 + t * u2)
-        = (1 - t) * apparent H1 d3 u1
-          + t * apparent H2 d3 u2 := by
-      rw [apparent_eq hd3, apparent_eq hd3, apparent_eq hd3]
-      grind
-    rw [happ]
-    have htmul : t * (apparent H2 d3 u2
-        - apparent H1 d3 u1)
-        = a - apparent H1 d3 u1 := by
-      rw [ht]
-      grind
-    clear hf1 hf2 hd1 hd2 hd3 ht ht0 ht1 hpos heq
-    grind
+  obtain ⟨t, ht0, ht1, ht⟩ := exists_convex_weight ha1 ha2
+  refine ⟨(1 - t) * H1 + t * H2, (1 - t) * u1 + t * u2,
+    feasible_convex hd1 hd2 ht0 ht1 hf1 hf2, ?_⟩
+  rwa [apparent_convex_combination hd3]
 
 /-! ## Corners and bounds -/
+
+private theorem feasible_recovered_pair {d1 d2 lo1 hi1 lo2 hi2 a1 a2 : Rat}
+    (hd1 : 0 < d1) (hd12 : d1 < d2) (ha1 : lo1 ≤ a1) (hb1 : a1 ≤ hi1)
+    (ha2 : lo2 ≤ a2) (hb2 : a2 ≤ hi2) :
+    feasibleReadout d1 d2 lo1 hi1 lo2 hi2
+        (recoveredRate d1 d2 a1 a2) (recoveredOffset d1 d2 a1 a2) ∧
+      apparent (recoveredRate d1 d2 a1 a2) d1 (recoveredOffset d1 d2 a1 a2) = a1 ∧
+      apparent (recoveredRate d1 d2 a1 a2) d2 (recoveredOffset d1 d2 a1 a2) = a2 := by
+  have readings := apparent_recovered (d1 := d1) (d2 := d2)
+    (a1 := a1) (a2 := a2) (by grind) (by grind) (by grind)
+  refine ⟨?_, readings.1, readings.2⟩
+  rw [feasibleReadout, readings.1, readings.2]
+  exact ⟨ha1, hb1, ha2, hb2⟩
 
 theorem feasible_corner_lo
     {d1 d2 lo1 hi1 lo2 hi2 : Rat}
@@ -303,20 +305,11 @@ theorem feasible_corner_lo
           (offsetLo d1 d2 lo1 hi2) = lo1
       ∧ apparent (rateHi d1 d2 lo1 hi2) d2
           (offsetLo d1 d2 lo1 hi2) = hi2 := by
-  have hg : invGap d1 d2 ≠ 0 :=
-    by have := invGap_pos hd1 hd12; grind
-  have hrate : rateHi d1 d2 lo1 hi2
-      = recoveredRate d1 d2 lo1 hi2 := by
-    rw [recoveredRate_eq (by grind) (by grind) hg]
-    rfl
-  have hoff : offsetLo d1 d2 lo1 hi2
-      = recoveredOffset d1 d2 lo1 hi2 := rfl
-  rw [hrate, hoff]
-  have hrec := apparent_recovered (d1 := d1) (d2 := d2)
-    (a1 := lo1) (a2 := hi2) (by grind) (by grind)
-    (by grind)
-  exact ⟨⟨by grind, by grind, by grind, by grind⟩,
-    hrec.1, hrec.2⟩
+  have gap : invGap d1 d2 ≠ 0 := by have := invGap_pos hd1 hd12; grind
+  have rate : rateHi d1 d2 lo1 hi2 = recoveredRate d1 d2 lo1 hi2 :=
+    (recoveredRate_eq (by grind) (by grind) gap).symm
+  rw [rate]
+  exact feasible_recovered_pair hd1 hd12 (by grind) hw1 hw2 (by grind)
 
 theorem feasible_corner_hi
     {d1 d2 lo1 hi1 lo2 hi2 : Rat}
@@ -328,20 +321,11 @@ theorem feasible_corner_hi
           (offsetHi d1 d2 hi1 lo2) = hi1
       ∧ apparent (rateLo d1 d2 hi1 lo2) d2
           (offsetHi d1 d2 hi1 lo2) = lo2 := by
-  have hg : invGap d1 d2 ≠ 0 :=
-    by have := invGap_pos hd1 hd12; grind
-  have hrate : rateLo d1 d2 hi1 lo2
-      = recoveredRate d1 d2 hi1 lo2 := by
-    rw [recoveredRate_eq (by grind) (by grind) hg]
-    rfl
-  have hoff : offsetHi d1 d2 hi1 lo2
-      = recoveredOffset d1 d2 hi1 lo2 := rfl
-  rw [hrate, hoff]
-  have hrec := apparent_recovered (d1 := d1) (d2 := d2)
-    (a1 := hi1) (a2 := lo2) (by grind) (by grind)
-    (by grind)
-  exact ⟨⟨by grind, by grind, by grind, by grind⟩,
-    hrec.1, hrec.2⟩
+  have gap : invGap d1 d2 ≠ 0 := by have := invGap_pos hd1 hd12; grind
+  have rate : rateLo d1 d2 hi1 lo2 = recoveredRate d1 d2 hi1 lo2 :=
+    (recoveredRate_eq (by grind) (by grind) gap).symm
+  rw [rate]
+  exact feasible_recovered_pair hd1 hd12 hw1 (by grind) (by grind) hw2
 
 theorem bounds_of_feasible
     {d1 d2 lo1 hi1 lo2 hi2 H u : Rat}
@@ -358,38 +342,36 @@ theorem bounds_of_feasible
   have hrate := rate_identity (H := H) (u := u)
     (d1 := d1) (d2 := d2) (by grind) (by grind)
   refine ⟨?_, ?_, ?_, ?_⟩
-  · unfold offsetLo
+  · unfold offsetLo recoveredOffset
     rw [div_le_iff_pos hg]
     grind
-  · unfold offsetHi
+  · unfold offsetHi recoveredOffset
     rw [le_div_iff_pos hg]
     grind
-  · unfold rateLo
+  · unfold rateLo rateFromReadouts
     rw [div_le_iff_pos hg]
     have x1 := div_le_div_same hd1 hc2
     have x2 := div_le_div_same (by grind : 0 < d2) hb1
     grind
-  · unfold rateHi
+  · unfold rateHi rateFromReadouts
     rw [le_div_iff_pos hg]
     have x1 := div_le_div_same hd1 hd2'
     have x2 := div_le_div_same (by grind : 0 < d2) ha1
     grind
 
 theorem offset_width
-    {d1 d2 lo1 hi1 lo2 hi2 : Rat}
-    (_hg : invGap d1 d2 ≠ 0) :
+    {d1 d2 lo1 hi1 lo2 hi2 : Rat} :
     offsetHi d1 d2 hi1 lo2 - offsetLo d1 d2 lo1 hi2
       = ((hi1 - lo1) + (hi2 - lo2)) / invGap d1 d2 := by
-  unfold offsetHi offsetLo
+  unfold offsetHi offsetLo recoveredOffset
   grind
 
 theorem rate_width
-    {d1 d2 lo1 hi1 lo2 hi2 : Rat}
-    (_hg : invGap d1 d2 ≠ 0) :
+    {d1 d2 lo1 hi1 lo2 hi2 : Rat} :
     rateHi d1 d2 lo1 hi2 - rateLo d1 d2 hi1 lo2
       = ((hi2 - lo2) / d1 + (hi1 - lo1) / d2)
         / invGap d1 d2 := by
-  unfold rateHi rateLo
+  unfold rateHi rateLo rateFromReadouts
   grind
 
 /-- Attaining the high offset endpoint forces both
@@ -410,7 +392,7 @@ theorem corner_hi_forced
     (d1 := d1) (d2 := d2) (by grind) (by grind)
   have humul : u * invGap d1 d2 = hi1 - lo2 := by
     rw [hu]
-    unfold offsetHi
+    unfold offsetHi recoveredOffset
     grind
   have hsum : apparent H d1 u - apparent H d2 u
       = hi1 - lo2 := by rw [hdiff]; exact humul
@@ -422,7 +404,7 @@ theorem corner_hi_forced
     grind
   have hHmul : H * invGap d1 d2
       = rateLo d1 d2 hi1 lo2 * invGap d1 d2 := by
-    unfold rateLo
+    unfold rateLo rateFromReadouts
     have e : (lo2 / d1 - hi1 / d2) / invGap d1 d2
         * invGap d1 d2 = lo2 / d1 - hi1 / d2 := by grind
     rw [e]
@@ -447,7 +429,7 @@ theorem corner_lo_forced
     (d1 := d1) (d2 := d2) (by grind) (by grind)
   have humul : u * invGap d1 d2 = lo1 - hi2 := by
     rw [hu]
-    unfold offsetLo
+    unfold offsetLo recoveredOffset
     grind
   have hsum : apparent H d1 u - apparent H d2 u
       = lo1 - hi2 := by rw [hdiff]; exact humul
@@ -459,7 +441,7 @@ theorem corner_lo_forced
     grind
   have hHmul : H * invGap d1 d2
       = rateHi d1 d2 lo1 hi2 * invGap d1 d2 := by
-    unfold rateHi
+    unfold rateHi rateFromReadouts
     have e : (hi2 / d1 - lo1 / d2) / invGap d1 d2
         * invGap d1 d2 = hi2 / d1 - lo1 / d2 := by grind
     rw [e]
@@ -477,8 +459,7 @@ Both endpoints of each are attained at readout
 corners, every intermediate offset and every
 intermediate rate is attained by a feasible pair, the
 widths are exact, and attaining an offset endpoint
-forces the opposite rate endpoint. The bounds are
-sharp, and the projections are not independent. -/
+forces the opposite rate endpoint. -/
 theorem interval_bounds_sharp
     {d1 d2 lo1 hi1 lo2 hi2 : Rat}
     (hd1 : 0 < d1) (hd12 : d1 < d2)
@@ -520,90 +501,26 @@ theorem interval_bounds_sharp
         u = offsetLo d1 d2 lo1 hi2 →
         apparent H d1 u = lo1 ∧ apparent H d2 u = hi2
           ∧ H = rateHi d1 d2 lo1 hi2) := by
-  have hg : invGap d1 d2 ≠ 0 :=
-    by have := invGap_pos hd1 hd12; grind
   have hcornerLo := feasible_corner_lo hd1 hd12 hw1 hw2
   have hcornerHi := feasible_corner_hi hd1 hd12 hw1 hw2
   refine ⟨fun H u hf => bounds_of_feasible hd1 hd12 hf,
     ⟨rateHi d1 d2 lo1 hi2, hcornerLo.1, rfl⟩,
     ⟨rateLo d1 d2 hi1 lo2, hcornerHi.1, rfl⟩,
-    ?_, ?_, offset_width hg, rate_width hg,
+    ?_, ?_, offset_width, rate_width,
     fun H u hf hu => corner_hi_forced hd1 hd12 hf hu,
     fun H u hf hu => corner_lo_forced hd1 hd12 hf hu⟩
   · intro u hu1 hu2
-    by_cases heq : offsetLo d1 d2 lo1 hi2
-        = offsetHi d1 d2 hi1 lo2
-    · exact ⟨rateHi d1 d2 lo1 hi2, by
-        have : u = offsetLo d1 d2 lo1 hi2 := by grind
-        rw [this]
-        exact hcornerLo.1⟩
-    · have hwidth : 0 < offsetHi d1 d2 hi1 lo2
-          - offsetLo d1 d2 lo1 hi2 := by
-        have hb := bounds_of_feasible hd1 hd12
-          hcornerLo.1
-        grind
-      obtain ⟨t, ht⟩ : ∃ t : Rat, t
-          = (u - offsetLo d1 d2 lo1 hi2)
-            / (offsetHi d1 d2 hi1 lo2
-              - offsetLo d1 d2 lo1 hi2) := ⟨_, rfl⟩
-      have ht0 : 0 ≤ t := by
-        rw [ht]
-        exact div_nonneg_of_nonneg_of_pos (by grind)
-          hwidth
-      have ht1 : t ≤ 1 := by
-        rw [ht, div_le_iff_pos hwidth]
-        grind
-      have hfeas := feasible_convex (by grind : d1 ≠ 0)
-        (by grind : d2 ≠ 0) ht0 ht1 hcornerLo.1
-        hcornerHi.1
-      have hu_eq : (1 - t) * offsetLo d1 d2 lo1 hi2
-          + t * offsetHi d1 d2 hi1 lo2 = u := by
-        have htmul : t * (offsetHi d1 d2 hi1 lo2
-            - offsetLo d1 d2 lo1 hi2)
-            = u - offsetLo d1 d2 lo1 hi2 := by
-          rw [ht]
-          grind
-        clear hfeas ht ht0 ht1 hwidth heq
-        grind
-      rw [hu_eq] at hfeas
-      exact ⟨_, hfeas⟩
+    obtain ⟨t, ht0, ht1, ht⟩ := exists_convex_weight hu1 hu2
+    have feasible := feasible_convex (by grind : d1 ≠ 0) (by grind : d2 ≠ 0)
+      ht0 ht1 hcornerLo.1 hcornerHi.1
+    rw [ht] at feasible
+    exact ⟨_, feasible⟩
   · intro H hH1 hH2
-    by_cases heq : rateLo d1 d2 hi1 lo2
-        = rateHi d1 d2 lo1 hi2
-    · exact ⟨offsetHi d1 d2 hi1 lo2, by
-        have : H = rateLo d1 d2 hi1 lo2 := by grind
-        rw [this]
-        exact hcornerHi.1⟩
-    · have hwidth : 0 < rateHi d1 d2 lo1 hi2
-          - rateLo d1 d2 hi1 lo2 := by
-        have hb := bounds_of_feasible hd1 hd12
-          hcornerHi.1
-        grind
-      obtain ⟨t, ht⟩ : ∃ t : Rat, t
-          = (H - rateLo d1 d2 hi1 lo2)
-            / (rateHi d1 d2 lo1 hi2
-              - rateLo d1 d2 hi1 lo2) := ⟨_, rfl⟩
-      have ht0 : 0 ≤ t := by
-        rw [ht]
-        exact div_nonneg_of_nonneg_of_pos (by grind)
-          hwidth
-      have ht1 : t ≤ 1 := by
-        rw [ht, div_le_iff_pos hwidth]
-        grind
-      have hfeas := feasible_convex (by grind : d1 ≠ 0)
-        (by grind : d2 ≠ 0) ht0 ht1 hcornerHi.1
-        hcornerLo.1
-      have hH_eq : (1 - t) * rateLo d1 d2 hi1 lo2
-          + t * rateHi d1 d2 lo1 hi2 = H := by
-        have htmul : t * (rateHi d1 d2 lo1 hi2
-            - rateLo d1 d2 hi1 lo2)
-            = H - rateLo d1 d2 hi1 lo2 := by
-          rw [ht]
-          grind
-        clear hfeas ht ht0 ht1 hwidth heq
-        grind
-      rw [hH_eq] at hfeas
-      exact ⟨_, hfeas⟩
+    obtain ⟨t, ht0, ht1, ht⟩ := exists_convex_weight hH1 hH2
+    have feasible := feasible_convex (by grind : d1 ≠ 0) (by grind : d2 ≠ 0)
+      ht0 ht1 hcornerHi.1 hcornerLo.1
+    rw [ht] at feasible
+    exact ⟨_, feasible⟩
 
 /-! ## Main: sign determination -/
 
@@ -614,13 +531,13 @@ theorem offsetLo_pos_iff
   have hg := invGap_pos hd1 hd12
   constructor
   · intro h
-    unfold offsetLo at h
+    unfold offsetLo recoveredOffset at h
     have h2 := Rat.mul_pos h hg
     have e : (lo1 - hi2) / invGap d1 d2 * invGap d1 d2
         = lo1 - hi2 := by grind
     grind
   · intro h
-    unfold offsetLo
+    unfold offsetLo recoveredOffset
     exact div_pos_of_pos_of_pos (by grind) hg
 
 theorem offsetHi_neg_iff
@@ -633,12 +550,12 @@ theorem offsetHi_neg_iff
     by_cases hc : hi1 < lo2
     · exact hc
     · exfalso
-      unfold offsetHi at h
+      unfold offsetHi recoveredOffset at h
       have hnn : 0 ≤ (hi1 - lo2) / invGap d1 d2 :=
         div_nonneg_of_nonneg_of_pos (by grind) hg
       grind
   · intro h
-    unfold offsetHi
+    unfold offsetHi recoveredOffset
     have hpos : 0 < (lo2 - hi1) / invGap d1 d2 :=
       div_pos_of_pos_of_pos (by grind) hg
     have e : (hi1 - lo2) / invGap d1 d2
@@ -753,6 +670,17 @@ theorem apparent_weighted {H d1 d2 d3 u : Rat}
   unfold weightNear weightFar invGap
   grind
 
+private theorem weighted_readout_attained {d1 d2 d3 lo1 hi1 lo2 hi2 a1 a2 : Rat}
+    (hd1 : 0 < d1) (hd12 : d1 < d2) (hd3 : d3 ≠ 0)
+    (ha1 : lo1 ≤ a1) (hb1 : a1 ≤ hi1) (ha2 : lo2 ≤ a2) (hb2 : a2 ≤ hi2) :
+    ∃ H u, feasibleReadout d1 d2 lo1 hi1 lo2 hi2 H u ∧
+      apparent H d3 u = weightedReadout d1 d2 d3 a1 a2 := by
+  have gap : invGap d1 d2 ≠ 0 := by have := invGap_pos hd1 hd12; grind
+  obtain ⟨feasible, first, second⟩ := feasible_recovered_pair hd1 hd12 ha1 hb1 ha2 hb2
+  refine ⟨_, _, feasible, ?_⟩
+  rw [apparent_weighted (by grind) (by grind) hd3 gap, first, second]
+  rfl
+
 theorem third_feasible_iff
     {d1 d2 d3 lo1 hi1 lo2 hi2 lo3 hi3 predLo predHi
       : Rat}
@@ -855,7 +783,7 @@ theorem interval_third_distance_between
     obtain ⟨ha1, hb1, hc2, hd2'⟩ := hf
     rw [apparent_weighted (by grind) (by grind)
       (by grind) hg]
-    unfold predLoBetween predHiBetween
+    unfold predLoBetween predHiBetween weightedReadout
     constructor
     · have x1 := Rat.mul_le_mul_of_nonneg_left ha1
         (by grind : (0 : Rat) ≤ weightNear d1 d2 d3)
@@ -871,7 +799,7 @@ theorem interval_third_distance_between
         - predLoBetween d1 d2 d3 lo1 lo2
       = weightNear d1 d2 d3 * (hi1 - lo1)
         + weightFar d1 d2 d3 * (hi2 - lo2) := by
-    unfold predHiBetween predLoBetween
+    unfold predHiBetween predLoBetween weightedReadout
     grind
   refine ⟨hwN, hwF, hsum, by grind, by grind, hbounds,
     hwidth, ?_, ?_⟩
@@ -892,30 +820,10 @@ theorem interval_third_distance_between
     grind
   · apply third_feasible_iff (by grind) (by grind)
       (by grind) _ _ hbounds hw3
-    · refine ⟨recoveredRate d1 d2 lo1 lo2,
-        recoveredOffset d1 d2 lo1 lo2, ?_, ?_⟩
-      · have hrec := apparent_recovered (d1 := d1)
-          (d2 := d2) (a1 := lo1) (a2 := lo2)
-          (by grind) (by grind) (by grind)
-        exact ⟨by grind, by grind, by grind, by grind⟩
-      · have hrec := apparent_recovered (d1 := d1)
-          (d2 := d2) (a1 := lo1) (a2 := lo2)
-          (by grind) (by grind) (by grind)
-        rw [apparent_weighted (by grind) (by grind)
-          (by grind) hg, hrec.1, hrec.2]
-        rfl
-    · refine ⟨recoveredRate d1 d2 hi1 hi2,
-        recoveredOffset d1 d2 hi1 hi2, ?_, ?_⟩
-      · have hrec := apparent_recovered (d1 := d1)
-          (d2 := d2) (a1 := hi1) (a2 := hi2)
-          (by grind) (by grind) (by grind)
-        exact ⟨by grind, by grind, by grind, by grind⟩
-      · have hrec := apparent_recovered (d1 := d1)
-          (d2 := d2) (a1 := hi1) (a2 := hi2)
-          (by grind) (by grind) (by grind)
-        rw [apparent_weighted (by grind) (by grind)
-          (by grind) hg, hrec.1, hrec.2]
-        rfl
+    · exact weighted_readout_attained hd1 hd12 (by grind)
+        (by grind : lo1 ≤ lo1) hw1 (by grind : lo2 ≤ lo2) hw2
+    · exact weighted_readout_attained hd1 hd12 (by grind)
+        hw1 (by grind : hi1 ≤ hi1) hw2 (by grind : hi2 ≤ hi2)
 
 /-- Main: a third readout beyond the far distance is
 predicted inside an extrapolated interval. The near
@@ -976,7 +884,7 @@ theorem interval_third_distance_beyond
     obtain ⟨ha1, hb1, hc2, hd2'⟩ := hf
     rw [apparent_weighted (by grind) (by grind)
       (by grind) hg]
-    unfold predLoBeyond predHiBeyond
+    unfold predLoBeyond predHiBeyond weightedReadout
     constructor
     · have x1 := Rat.mul_le_mul_of_nonneg_left hb1
         (show (0 : Rat) ≤ - weightNear d1 d2 d3
@@ -994,7 +902,7 @@ theorem interval_third_distance_beyond
         - predLoBeyond d1 d2 d3 hi1 lo2
       = (- weightNear d1 d2 d3) * (hi1 - lo1)
         + weightFar d1 d2 d3 * (hi2 - lo2) := by
-    unfold predHiBeyond predLoBeyond
+    unfold predHiBeyond predLoBeyond weightedReadout
     grind
   refine ⟨hwN, by grind, hsum, hbounds, hwidth, ?_, ?_⟩
   · intro htot
@@ -1011,18 +919,10 @@ theorem interval_third_distance_beyond
     grind
   · apply third_feasible_iff (by grind) (by grind)
       (by grind) _ _ hbounds hw3
-    · have hcorner := feasible_corner_hi hd1 hd12 hw1 hw2
-      refine ⟨rateLo d1 d2 hi1 lo2,
-        offsetHi d1 d2 hi1 lo2, hcorner.1, ?_⟩
-      rw [apparent_weighted (by grind) (by grind)
-        (by grind) hg, hcorner.2.1, hcorner.2.2]
-      rfl
-    · have hcorner := feasible_corner_lo hd1 hd12 hw1 hw2
-      refine ⟨rateHi d1 d2 lo1 hi2,
-        offsetLo d1 d2 lo1 hi2, hcorner.1, ?_⟩
-      rw [apparent_weighted (by grind) (by grind)
-        (by grind) hg, hcorner.2.1, hcorner.2.2]
-      rfl
+    · exact weighted_readout_attained hd1 hd12 (by grind)
+        hw1 (by grind : hi1 ≤ hi1) (by grind : lo2 ≤ lo2) hw2
+    · exact weighted_readout_attained hd1 hd12 (by grind)
+        (by grind : lo1 ≤ lo1) hw1 hw2 (by grind : hi2 ≤ hi2)
 
 /-! ## Main: separation and uncertainty -/
 

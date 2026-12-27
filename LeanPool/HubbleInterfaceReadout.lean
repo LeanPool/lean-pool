@@ -65,14 +65,13 @@ keeps one sign, is identified exactly by readouts
 at two distinct distances, and is falsified by a
 third readout breaking the exact consistency
 condition. Offset relaxation evolution attains
-every tolerance at stable gain, exact finite arrival
+strictly below each positive tolerance at stable gain, exact finite arrival
 only from zero offset or unit gain, gain regimes
 exact, independent-channel discrimination and
 single-distance and coupling-width obstructions
 proved, kill criteria exact. Interval-valued readouts
-give sharp attained bounds on rate and offset, sign
-decisiveness exactly from interval disjointness, and
-third-distance prediction intervals whose overlap
+give sharp attained bounds on rate and offset, determine a strict offset sign from disjoint
+readout bands, and give third-distance prediction intervals whose overlap
 with a third readout interval is exactly feasibility.
 Background: Joseph
 Bolle, Zenodo DOI 10.5281/zenodo.24525538, CC BY

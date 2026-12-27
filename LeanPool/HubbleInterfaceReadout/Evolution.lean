@@ -8,6 +8,9 @@ module
 
 public import LeanPool.HubbleInterfaceReadout.Basic
 
+import Mathlib.Algebra.Field.GeomSum
+import Mathlib.Algebra.Field.Rat
+
 /-! # Interface offset evolution
 
 Candidate model only. Claims only what Lean proves.
@@ -25,6 +28,8 @@ this way remains open.
 -/
 
 namespace LeanPool.HubbleInterfaceReadout
+
+open scoped BigOperators
 
 public section
 
@@ -55,20 +60,21 @@ theorem sumR_zero (f : Nat → Rat) : sumR f 0 = 0 := rfl
 theorem sumR_succ (f : Nat → Rat) (n : Nat) :
     sumR f (n + 1) = sumR f n + f n := rfl
 
+private theorem sumR_eq_sum_range (f : Nat → Rat) (n : Nat) :
+    sumR f n = ∑ k ∈ Finset.range n, f k := by
+  induction n with
+  | zero => simp only [sumR_zero, Finset.range_zero, Finset.sum_empty]
+  | succ k ih => rw [sumR_succ, ih, Finset.sum_range_succ]
+
 theorem geometric_sum {a : Rat} (ha : a ≠ 1) (n : Nat) :
     sumR (fun k => powR a k) n
       = (1 - powR a n) / (1 - a) := by
-  induction n with
-  | zero => grind [sumR, powR]
-  | succ k ih =>
-    rw [sumR_succ, ih, powR_succ]
-    have h : (1 : Rat) - a ≠ 0 := by grind
-    grind
+  simp only [sumR_eq_sum_range, powR_eq_pow, geom_sum_eq ha]
+  rw [← neg_sub (1 : Rat) (a ^ n), ← neg_sub (1 : Rat) a, neg_div_neg_eq]
 
 theorem offsetAt_zero (g u : Rat) :
     offsetAt g u 0 = u := by
-  unfold offsetAt
-  grind [powR]
+  simp only [offsetAt, powR_zero, Rat.one_mul]
 
 theorem offsetAt_succ (g u : Rat) (n : Nat) :
     offsetAt g u (n + 1)
@@ -129,34 +135,16 @@ theorem abs_discrepancyAt {H d g u : Rat}
 theorem offsetAt_eq_zero_iff {g u : Rat} {n : Nat}
     (hn : 0 < n) :
     offsetAt g u n = 0 ↔ factor g = 0 ∨ u = 0 := by
-  unfold offsetAt
-  constructor
-  · intro h
-    cases Rat.mul_eq_zero.mp h with
-    | inl h1 => exact Or.inl ((powR_eq_zero_iff hn).mp h1)
-    | inr h1 => exact Or.inr h1
-  · rintro (h | h)
-    · rw [(powR_eq_zero_iff hn).mpr h]; grind
-    · rw [h]; grind
+  rw [offsetAt, Rat.mul_eq_zero, powR_eq_zero_iff hn]
 
 theorem discrepancyAt_eq_zero_iff {H d g u : Rat}
     (hd : d ≠ 0) {n : Nat} (hn : 0 < n) :
     discrepancyAt H d g u n = 0
       ↔ factor g = 0 ∨ u = 0 := by
   rw [discrepancyAt_eq hd]
-  constructor
-  · intro h
-    have hnum : powR (factor g) n * u = 0 := by
-      by_cases hc : powR (factor g) n * u = 0
-      · exact hc
-      · have : powR (factor g) n * u / d ≠ 0 := by grind
-        exact absurd h this
-    cases Rat.mul_eq_zero.mp hnum with
-    | inl h1 => exact Or.inl ((powR_eq_zero_iff hn).mp h1)
-    | inr h1 => exact Or.inr h1
-  · rintro (h | h)
-    · rw [(powR_eq_zero_iff hn).mpr h]; grind
-    · rw [h]; grind
+  change offsetAt g u n / d = 0 ↔ _
+  rw [div_eq_zero_iff, or_iff_left hd, offsetAt_eq_zero_iff hn]
+
 
 theorem discrepancyAt_mul_distance {H d g u : Rat}
     (hd : d ≠ 0) (n : Nat) :
@@ -240,3 +228,5 @@ theorem evolution_distance_ratio_invariant
   exact discrepancyAt_ratio (by grind) (by grind) hu
 
 end
+
+end LeanPool.HubbleInterfaceReadout
