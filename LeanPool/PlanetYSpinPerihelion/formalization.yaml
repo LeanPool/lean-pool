@@ -1,0 +1,151 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Planet Y spin axis, rotation speed, and perihelion: what the warp constrains"
+  description: >-
+    Candidate only; no discovery claim; warp not robust. Exact rational
+    formalization of identifiability of spin axis, signed spin rate, and
+    perihelion for the Planet Y candidate: a specified evolution
+    advances phase and spin phase and precesses the axis with exact
+    closed form, the generous readout trajectory (exact mass, semimajor
+    axis, inclination) is blind to every withheld field at every time,
+    Kepler in declared normalized units fixes period squared and mean
+    motion from the semimajor axis alone, perihelion attains the whole
+    interval (0, a] with a minimax lower bound a/2, vis-viva speed is
+    not determined, the antipodal axis shares the readout, every axis
+    direction is attained, and signed spin rate error is unbounded.
+    Declared inputs only from the existing record; no added numbers.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
+    authors: ["Joe Bolle"]
+    id: "https://doi.org/10.5281/zenodo.25661461"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Candidate-model record: reproduction, independent SBDynT-like
+      classification, and stress tests of 2026-12-26, CC BY background
+      record distinct from this Apache-2.0 Lean source. Declared
+      readings (warp confidence 98 and 96 percent, tiers 0.329 to 1.978
+      sigma) are taken as stated; no warp, planet, spin, or perihelion
+      is derived here.
+  - title: "Measuring the Mean Plane of the Distant Kuiper Belt"
+    authors: ["Siraj, Chyba and Tremaine"]
+    id: "https://doi.org/10.1093/mnrasl/slaf091"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      MNRAS 543, L27-L33 (2025), arXiv:2508.14156. Cited for declared
+      inputs only: Planet Y candidate, warp bins and confidences,
+      preferred perturber window 0.06 to 1 Earth masses at 100 to 200
+      AU, inclination at least 10 degrees, and the illustrative
+      simulation example mass 0.1, semimajor axis 130 AU, perihelion 120
+      AU, inclination 10 degrees. No text, table, or code of the paper
+      is reproduced and no result of the paper is restated as proved
+      here.
+  - title: "The Superfluid Bubble Universe"
+    authors: ["Joe Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Main paper, CC BY 4.0 background record distinct from this
+      Apache-2.0 Lean source. Wider programme context only; nothing here
+      formalizes the paper.
+  - title: "C19 lattice programme"
+    authors: ["Greg D. Partin"]
+    id: "C19 (MIT-licensed)"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice context for the wider programme is Greg D. Partin's
+      work, MIT-licensed, credited distinctly. Partin is not a coauthor
+      here, no C19 code is imported or copied, no C19 result is used,
+      and no derivation from C19 is claimed.
+
+classification:
+  msc2020: ["85A04", "62F03"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate only;
+    no discovery claim; warp not robust. Steps, precession rotation, and
+    Kepler and vis-viva normalizations are declared model inputs and
+    unit choices, not data. Perihelion attainment near zero shows the
+    record gives no perihelion bound and is not a claim of physical
+    viability; Neptune scattering and exterior-perihelion stability are
+    extra physics not quantified in the paper and not modeled. Spin axis
+    and rate are entirely unconstrained, including sign, with no
+    detection and no photometry. The classifier behind the declared
+    tiers is SBDynT-like, not official SBDynT, mismatch both ways; the
+    paper is not refuted. No naming right, priority, or discovery is
+    claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.PlanetYSpinPerihelion.evolve_closed_form"
+      file: "LeanPool/PlanetYSpinPerihelion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.step_invertible_phases_never_merge"
+      file: "LeanPool/PlanetYSpinPerihelion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.readout_trajectory_blind"
+      file: "LeanPool/PlanetYSpinPerihelion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.kepler_period_and_mean_motion_window"
+      file: "LeanPool/PlanetYSpinPerihelion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.perihelion_aphelion_bounds"
+      file: "LeanPool/PlanetYSpinPerihelion/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.perihelion_attainment_and_example"
+      file: "LeanPool/PlanetYSpinPerihelion/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.perihelion_minimax_no_predictor"
+      file: "LeanPool/PlanetYSpinPerihelion/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.current_distance_phase_obstruction"
+      file: "LeanPool/PlanetYSpinPerihelion/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.vis_viva_speed_not_determined"
+      file: "LeanPool/PlanetYSpinPerihelion/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.spin_axis_antipodal_no_predictor"
+      file: "LeanPool/PlanetYSpinPerihelion/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.spin_axis_attainment_every_direction"
+      file: "LeanPool/PlanetYSpinPerihelion/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.spin_rate_sign_free_and_phase"
+      file: "LeanPool/PlanetYSpinPerihelion/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.spin_rate_error_unbounded_no_predictor"
+      file: "LeanPool/PlanetYSpinPerihelion/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.declared_record_candidate_only"
+      file: "LeanPool/PlanetYSpinPerihelion/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.falsification_criteria_disjoint_capstone"
+      file: "LeanPool/PlanetYSpinPerihelion/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
