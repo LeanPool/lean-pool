@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -7,22 +8,16 @@ module
 
 public import LeanPool.InterfaceWidthEvolution.Regimes
 
-/-! # Falsification kill criteria and capstone
+/-! # Falsification criteria and capstone
 
-Each kill criterion is a statement about evolved states
-that the specified dynamics makes impossible: a reflected
-peak at or above the sharp peak at positive width, train
-energy above the attenuated bound, wrong-sign reflection
-against the impedance ordering, an outgoing signal before
-the incident stream arrives, an energy jump unequal to
-the storage-plus-dissipation account, steady-state
-attenuation, or an alternating response at the sharp
-amplitude. Observing any of these in a system claimed to
-realize this layer dynamics kills the claim at those
-parameters; the parameters cannot be retuned after the
-fact because the peak ratio identifies `q = k * w`
-exactly. Candidate only; physical realization remains
-open.
+The peak, train-energy, and sign bounds apply to a zero-state incident spike.
+The no-output theorem uses a quiet incident stream and zero initial state.
+The steady comparison is at equilibrium; the alternating comparison is on the
+initialized periodic orbit. The storage and dissipation identity applies to
+every state of the specified update.
+
+The zero-state spike peak determines the input `q = k * w` when the sharp
+reference amplitude is known and nonzero.
 -/
 
 namespace LeanPool.InterfaceWidthEvolution

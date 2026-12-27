@@ -1,34 +1,20 @@
 slug: interface-width-evolution
 
-title: "Finite-width interface evolution: kw reflection attenuation, attained spike train, steady and alternating modes, and identifiability"
+title: "A scalar interface filter: energy balance, spike response, periodic modes, and width identification"
 
 summary: >-
-  Exact rational formalization of a specified finite-width interface
-  layer dynamics. Declared parameters are positive impedances zL, zR,
-  wavenumber k, and width w, entering only through q=k*w. The layer
-  carries one internal amplitude updated each step by the
-  width-weighted average (q*x+a)/(1+q) of its previous value and the
-  incident amplitude; reflected and transmitted outputs are the sharp
-  coefficients, derived from the unique pressure/velocity matching
-  pair, times the new internal amplitude. The evolution is linear and
-  contracting with retention q/(1+q), causal, and exactly energy
-  balanced with stored layer energy and a declared nonnegative
-  dissipation. An incident spike attains a reflected train with peak
-  attenuated by 1/(1+q), amplitude sum equal to the full sharp
-  amplitude, and train energy attenuated by 1/(1+2q) carrying the
-  sharp reflected fraction. A steady stream is attained unattenuated
-  at quantitative rate q/(q+t); an alternating stream attains a
-  periodic orbit attenuated by 1/(1+2q). Sharp law recovered
-  quantitatively as q tends to zero; reflection vanishes
-  quantitatively as q grows; q is identified exactly by the attained
-  peak ratio while k and w separately are not. Distinct from
-  BounceInterface (sharp-interface law, coherent stacks, cold-front
-  boxes) and CoupledWaveReflection (coupled two-medium sharp
-  evolution): this is finite-width layer evolution attainment, with
-  no stack, cold-front box, or C19 sector claim. C19 foundation is
-  Greg D. Partin's construction, credited distinctly, not a coauthor,
-  no C19 result used. Candidate model only; physical realization of
-  the layer dynamics remains open.
+  An exact rational model of a scalar interface filter with declared input q = k*w. Each step
+  averages the previous state x and the incident amplitude a as (q*x+a)/(1+q), then applies the
+  sharp matching coefficients from BounceInterface. The filter is causal and contracts
+  same-stream state differences with retention q/(1+q). The incident flux equals the outgoing
+  flux plus the change in stored layer energy and nonnegative dissipation. A zero-state
+  incident spike attains a reflected peak with factor 1/(1+q), and finite train sums follow
+  exact geometric formulas with energy factor 1/(1+2q). The wide limit sends the zero-state
+  spike peak to zero. The constant stream initialized at equilibrium retains the full sharp
+  output for every q, and the initialized alternating orbit has amplitude factor 1/(1+2q). The
+  attained spike peak and a known nonzero sharp reference amplitude determine q. The no-output
+  result before arrival assumes zero initial state. Whether a physical graded interface
+  realizes this filter remains open.
 
 branch: mathematical physics
 
@@ -43,27 +29,23 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/d1b3f33f587202cc044913599e61b1f7fde03761/LeanPool/InterfaceWidthEvolution
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/interface-width-evolution
+  commit: d1b3f33f587202cc044913599e61b1f7fde03761
   license: Apache-2.0
+
+license: Apache-2.0
 
 status: verified
 
 provenance: mix
 
 provenance_evidence: >-
-  Original Lean formalization by Joe Bolle with Kai (AI);
-  Joe Bolle directed the research, selected the model, and
-  is responsible for the submission, on branch
-  malahydeal/interface-width-evolution of malahydeal/lean-pool.
-  This Apache-2.0 Lean source is distinct from the CC BY 4.0
-  Zenodo background record 10.5281/zenodo.24525538 (main
-  paper) by Joseph Bolle, cited in formalization.yaml. The
-  C19 lattice foundation is Greg D. Partin's work (MIT),
-  credited distinctly there and in the module docs; Partin
-  is not a coauthor of this project and no C19 result is
-  used.
+  The pinned Apache-2.0 Lean source credits Joe Bolle and Kai. The submission identifies
+  Joe Bolle's research direction and model selection, and Kai's Lean assistance. The
+  division of Lean proof writing is awaiting confirmation from the contributor. Joseph
+  Bolle's CC BY 4.0 paper and Greg D. Partin's MIT-licensed C19Core provide background.
+  BounceInterface supplies the sharp coefficients, matching conditions, and flux identities.
 
 main_declarations:
   - LeanPool.InterfaceWidthEvolution.evolution_linear_contraction
@@ -88,57 +70,66 @@ main_results:
       The layer evolution is linear (superposition, scaling, zero fixed) and contracting: same-stream state difference decays by exactly the retention power.
   - declaration: LeanPool.InterfaceWidthEvolution.causality_and_bounds
     informal: >-
-      State depends only on past incident amplitudes; no outgoing signal before arrival; bounded stream gives exact retention-weighted state and reflected bounds.
+      The state depends on incident amplitudes strictly before its time. A quiet input through
+      the current step yields zero outgoing signals from the zero initial state. A bounded
+      stream gives retention-weighted bounds on the state and reflected output.
   - declaration: LeanPool.InterfaceWidthEvolution.energy_balance_storage_dissipation
     informal: >-
       Exact per-step and summed energy balance: incident flux equals outgoing flux plus stored-energy change plus nonnegative dissipation; total outgoing bounded by incident plus initial storage.
   - declaration: LeanPool.InterfaceWidthEvolution.sharp_coefficients_derived
     informal: >-
-      Sharp coefficients derived from the unique pressure/velocity matching pair; zero width recovers the sharp law in one step from any state.
+      The BounceInterface coefficients combine linearly under two-sided incidence and give the
+      unique pressure and flow matching pair. At q = 0 the filter gives the sharp one-sided law
+      in one step from any initial state.
   - declaration: LeanPool.InterfaceWidthEvolution.peak_reflection_attenuation
     informal: >-
-      Incident spike attains reflected train with peak attenuated by 1/(1+q), exact per-step amplitude, strict below sharp peak at positive q.
+      A zero-state incident spike attains peak factor 1/(1+q) and an exact retention-power
+      train. The peak is strictly below the sharp peak for q > 0 and nonzero sharp amplitude.
   - declaration: LeanPool.InterfaceWidthEvolution.train_amplitude_sum_preserved
     informal: >-
-      Reflected and transmitted train amplitude sums equal sharp amplitudes times (1 - retention^n); reflected sum never exceeds sharp amplitude.
+      Finite reflected and transmitted sums for a zero-state spike equal the corresponding
+      sharp amplitudes times (1 - retention^n). The absolute reflected sum is bounded by the
+      absolute sharp amplitude.
   - declaration: LeanPool.InterfaceWidthEvolution.reflected_energy_attenuation
     informal: >-
-      Train outgoing energy equals energyAtten(q)=1/(1+2q) times incident energy times (1-retention^(2n)); reflected part carries the sharp reflected fraction.
+      Outgoing energy over n steps of a zero-state spike equals incident energy times 1/(1+2q)
+      and (1-retention^(2n)). The reflected part carries the sharp reflected fraction.
   - declaration: LeanPool.InterfaceWidthEvolution.steady_mode_attained
     informal: >-
-      Steady stream is a fixed point attained with exact retention-power error and quantitative q/(q+t) rate; no steady attenuation.
+      The constant stream initialized at equilibrium retains the full sharp output at every
+      width. General initial states have exact retention-power error and a quantitative rate.
   - declaration: LeanPool.InterfaceWidthEvolution.oscillatory_mode_attenuated
     informal: >-
-      Alternating stream attains a periodic orbit with reflected amplitude attenuated by 1/(1+2q); general initial state converges by retention power.
+      An alternating stream initialized on the periodic orbit has reflection amplitude
+      attenuated by 1/(1+2q). The deviation from that orbit decays by a retention power for an
+      arbitrary initial state.
   - declaration: LeanPool.InterfaceWidthEvolution.sign_and_range_regimes
     informal: >-
       Reflection sign is sign of impedance jump, |R|<1, transmission in (0,2) exceeding 1 iff stiffening; attenuation strictly decreasing and retention strictly increasing in q; train sign regimes.
   - declaration: LeanPool.InterfaceWidthEvolution.sharp_limit_recovery
     informal: >-
-      Quantitative sharp recovery as q tends to zero: peak error at most q times sharp peak, epsilon form with explicit threshold.
+      The peak of a zero-state incident spike converges quantitatively to the sharp peak as q
+      tends to zero, with an explicit threshold for each error tolerance.
   - declaration: LeanPool.InterfaceWidthEvolution.wide_interface_limit
     informal: >-
-      Quantitative wide-interface vanishing: past explicit thresholds peak, attenuation factors, and 1-retention are below any tolerance.
+      For a zero-state incident spike the reflected peak falls below any positive tolerance
+      beyond an explicit q threshold. The attenuation factors and 1-retention also tend to
+      zero.
   - declaration: LeanPool.InterfaceWidthEvolution.identifiability_kw
     informal: >-
-      q=k*w recovered exactly from attained peak ratio; attenuation and retention injective; evolution depends only on product k*w, so k and w separately not identifiable.
+      With a known nonzero sharp reference amplitude, the signed zero-state spike peak
+      determines q = k*w exactly. The filter depends only on the product of k and w.
   - declaration: LeanPool.InterfaceWidthEvolution.falsification_kill_criteria
     informal: >-
-      Peak or alternating response at sharp amplitude, train energy above bound, wrong sign, early signal, energy jump off account, and steady attenuation are impossible in evolved states.
+      The bounds apply to a zero-state spike, a quiet stream from zero initial state, the
+      equilibrium constant stream, and an alternating stream initialized on its periodic orbit.
+      The theorem also gives the exact energy balance for a single step.
   - declaration: LeanPool.InterfaceWidthEvolution.capstone_interface_width_evolution
     informal: >-
-      Capstone: attenuated peak, preserved train sum, attenuated train energy, unattenuated steady mode, attenuated alternating mode, fraction partition, q identification. Candidate only.
+      Combines the exact zero-state spike peak and finite train sums, the equilibrium constant
+      stream, the initialized alternating orbit, the sharp flux partition, and width recovery
+      from a known nonzero sharp reference amplitude.
 
-# Overlap note: BounceInterface treats a sharp-interface reflection
-# law with coherent stacks and cold-front boxes;
-# CoupledWaveReflection treats coupled two-medium evolution across a
-# sharp interface. This project re-proves none of their mains; its
-# subject is finite-width layer evolution and attained attenuation,
-# with no stack, cold-front box, or C19 sector claim. Credits: C19
-# foundation Greg D. Partin (MIT, distinct, not a coauthor, no C19
-# result used); background Joseph Bolle, Zenodo
-# 10.5281/zenodo.24525538, CC BY 4.0, distinct from this Apache-2.0
-# Lean source.
 tags:
   - mathematical-physics
   - wave-equation
