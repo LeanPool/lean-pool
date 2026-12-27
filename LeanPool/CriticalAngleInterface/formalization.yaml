@@ -1,0 +1,190 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Critical angle interface: width moves the feasibility threshold"
+  description: >-
+    Exact rational candidate formalization. Declared index
+    ratio, scale, width sigma, incident sines, targets,
+    interval bounds, ramp increment, scaling, and tolerance;
+    no added numbers. Known relation: Snell's law in sine
+    form, sharp transmitted sine equals index ratio times
+    incident sine, feasible exactly when it does not exceed
+    one. Candidate width softens the effective ratio,
+    transmitted sine falls below sharp, critical sine rises
+    above sharp, and past the exact elimination width every
+    incident sine transmits, with interval bounds, sine-ramp
+    crossing and accumulation closed forms, driven
+    attainment, obstructions, and kill criteria.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "La Dioptrique"
+    authors: ["Rene Descartes"]
+    id: "Descartes 1637; Snell 1621"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Cited for the qualitative refraction record and the
+      known Snell sine relation only; no measured value is
+      used anywhere in the formalization.
+
+classification:
+  msc2020: ["78A05", "78A10"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Index ratio, scale, width, incident sines,
+    targets, interval bounds, ramp increment, scaling, and
+    tolerance are declared inputs; no values are assigned and
+    no data is invented. The only known relation used is
+    Snell's law in sine form. Whether a physical interface
+    realizes the width remains open; a single transmitted
+    sine cannot split ratio, width, and incident sine, the
+    sine ratio cannot return width, and the critical sine
+    cannot return ratio, all proved as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.CriticalAngleInterface.softening_exact"
+      file: "LeanPool/CriticalAngleInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.feasibility_threshold"
+      file: "LeanPool/CriticalAngleInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.critical_sine_ordering"
+      file: "LeanPool/CriticalAngleInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.elimination_threshold"
+      file: "LeanPool/CriticalAngleInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.ratio_closure_exact"
+      file: "LeanPool/CriticalAngleInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.width_identification"
+      file: "LeanPool/CriticalAngleInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.readout_threshold"
+      file: "LeanPool/CriticalAngleInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.interval_readout_bounds"
+      file: "LeanPool/CriticalAngleInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.interval_width_bounds"
+      file: "LeanPool/CriticalAngleInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.interval_common_width"
+      file: "LeanPool/CriticalAngleInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.evolution_closed_form"
+      file: "LeanPool/CriticalAngleInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.accumulation_exact"
+      file: "LeanPool/CriticalAngleInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.tolerance_attainment"
+      file: "LeanPool/CriticalAngleInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.finite_arrival_obstruction"
+      file: "LeanPool/CriticalAngleInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.driven_attainment"
+      file: "LeanPool/CriticalAngleInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.ratio_regimes"
+      file: "LeanPool/CriticalAngleInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.scaling_regimes"
+      file: "LeanPool/CriticalAngleInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.degeneracy_obstruction"
+      file: "LeanPool/CriticalAngleInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.falsification_kill_criteria"
+      file: "LeanPool/CriticalAngleInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.capstone_critical_angle_interface"
+      file: "LeanPool/CriticalAngleInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT,
+    refraction record cited qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Exact rational arithmetic
+    throughout with no trigonometry, root, or floating
+    point; sines are carried as declared rational inputs and
+    the index ratio is declared, not assigned. The interface
+    width and its softened ratio are the candidate model
+    being tested, not established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.CriticalAngleInterface rather than a namespace.
+    Submission differs from Challenge only in proof terms and
+    underscore-prefixed hypothesis binder names. Imports lists
+    entry, core, and Submission, excluding Challenge, with the
+    canonical generated header. Branch
+    malahydeal/critical-angle-interface.
