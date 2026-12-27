@@ -1,0 +1,205 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Stefan front interface: derived width law flips melt-through"
+  description: >-
+    Exact rational formalization of a candidate phase-change interface front
+    under Stefan heat balance, with the width law derived from the specified
+    balance dynamics rather than stipulated. An interface front at width
+    sigma inside a specimen of size H with declared latent heat L per unit
+    width and declared heat q delivered per step advances by the unique
+    solution of L * x = q; iterating that balance derives exact width after
+    any number of steps, accumulated heat pinned to L times width gained,
+    and melt-through exactly when accumulated heat reaches critical heat L *
+    (H - sigma0). No added numbers: latent heat, delivered heat, specimen
+    size, initial width, targets, interval bounds, scaling, and tolerance
+    are declared inputs; the only known relation used is the Stefan heat
+    balance, with the phase-change record cited qualitatively only, no
+    measured value used, and no DOI asserted. Physically admissible regimes
+    are characterized exactly: positive heat advances and melts through in
+    finite steps, zero heat pins the front forever, negative heat retreats
+    it, and zero latent heat is degenerate, with no balance solution under
+    nonzero heat and every advance a solution under zero heat. Declared
+    front and accumulation dynamics are separate from physical
+    interpretation. Interval readouts force sharp attainable bounds
+    intersected with the feasible heat range, exact arrival is characterized
+    by critical heat, driven targets are attained inside true feasible
+    ranges, and exact kill criteria are proved. C19 foundation is Greg D.
+    Partin's construction, credited distinctly, not a coauthor, no C19
+    result used. Candidate model only; physical realization remains open.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "Stefan phase-change record"
+    authors: []
+    id: "Stefan phase-change record"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Cited for the qualitative phase-change record and the
+      known Stefan heat-balance relation only; no measured
+      value is used anywhere in the formalization and no DOI
+      is asserted for this record.
+
+classification:
+  msc2020: ["80A22", "35R35"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate model
+    only. Latent heat, delivered heat, specimen size, initial width,
+    targets, interval bounds, scaling, and tolerance are declared inputs; no
+    values are assigned and no data is invented. The width law is derived
+    from the specified Stefan heat-balance dynamics and admissible regimes
+    are characterized exactly, not assumed. The only known relation used is
+    the Stefan heat balance; front and accumulation dynamics are declared
+    model dynamics, separate from physical interpretation. Whether a
+    physical interface front realizes the balance remains open; no single
+    readout across systems returns latent heat or width, proved as
+    obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.StefanFrontInterface.front_profile_exact"
+      file: "LeanPool/StefanFrontInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.derived_front_law"
+      file: "LeanPool/StefanFrontInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.threshold_regime_exact"
+      file: "LeanPool/StefanFrontInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.width_flips_meltthrough"
+      file: "LeanPool/StefanFrontInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.cross_readout_consistency"
+      file: "LeanPool/StefanFrontInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.width_identification"
+      file: "LeanPool/StefanFrontInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.interval_readout_bounds"
+      file: "LeanPool/StefanFrontInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.interval_width_bounds"
+      file: "LeanPool/StefanFrontInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.interval_common_width"
+      file: "LeanPool/StefanFrontInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.front_evolution"
+      file: "LeanPool/StefanFrontInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.direction_evolution"
+      file: "LeanPool/StefanFrontInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.accumulation_exact"
+      file: "LeanPool/StefanFrontInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.tolerance_attainment"
+      file: "LeanPool/StefanFrontInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.finite_arrival_obstruction"
+      file: "LeanPool/StefanFrontInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.driven_attainment"
+      file: "LeanPool/StefanFrontInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.admissible_regimes"
+      file: "LeanPool/StefanFrontInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.scaling_regimes"
+      file: "LeanPool/StefanFrontInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.degeneracy_obstruction"
+      file: "LeanPool/StefanFrontInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.falsification_kill_criteria"
+      file: "LeanPool/StefanFrontInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.capstone_stefan_front"
+      file: "LeanPool/StefanFrontInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the submission.
+    Licenses distinct: this source Apache-2.0, Zenodo background
+    CC BY 4.0, C19 foundation MIT, phase-change record cited
+    qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added numbers
+    and no invented data. Exact rational arithmetic throughout,
+    no root and no floating point. The width law is not
+    stipulated by substitution: the Stefan heat balance is
+    specified as dynamics, and advance, closed-form width,
+    pinned heat, and melt-through are derived as theorems,
+    separate from physical interpretation. The interface front
+    in a specimen under the balance is the candidate physical
+    picture being tested, not established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.StefanFrontInterface rather than a namespace.
+    Submission differs from Challenge only in proof terms.
+    Imports lists entry, core, and Submission, excluding
+    Challenge, with the canonical generated header. Branch
+    malahydeal/stefan-front-interface.

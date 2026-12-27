@@ -1,0 +1,264 @@
+/-
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joe Bolle, Kai
+-/
+
+module
+
+public import LeanPool.StefanFrontInterface.Basic
+
+/-! # Stefan front: interval readouts
+
+Interval heat readouts are intersected with the
+feasible heat range before any width bound is
+stated: delivered heat is nonnegative and
+melt-through heat is the specimen cut. Sharp
+attainable bounds, every width between attained,
+and endpoint attainment are proved, never a raw
+inverse outside the feasible range. Candidate
+only, declared inputs only, no added numbers.
+-/
+
+namespace LeanPool.StefanFrontInterface
+
+public section
+
+/-- Width forced by delivered heat t. -/
+@[expose] def widthOfHeat (L s0 t : Rat) : Rat :=
+  s0 + t / L
+
+theorem widthOfHeat_mono {L s0 t1 t2 : Rat} (hL : 0 < L)
+    (h : t1 ≤ t2) :
+    widthOfHeat L s0 t1 ≤ widthOfHeat L s0 t2 := by
+  unfold widthOfHeat
+  have h2 : t1 / L ≤ t2 / L := by
+    rw [div_le_iff_of_pos hL]
+    have h3 : t2 / L * L = t2 := by grind
+    grind
+  grind
+
+theorem widthOfHeat_strictMono {L s0 t1 t2 : Rat}
+    (hL : 0 < L) (h : t1 < t2) :
+    widthOfHeat L s0 t1 < widthOfHeat L s0 t2 := by
+  unfold widthOfHeat
+  have h2 : t1 / L < t2 / L := by
+    rw [div_lt_iff_of_pos hL]
+    have h3 : t2 / L * L = t2 := by grind
+    grind
+  grind
+
+theorem widthOfHeat_zero {L s0 : Rat} :
+    widthOfHeat L s0 0 = s0 := by
+  unfold widthOfHeat; grind
+
+theorem widthOfHeat_crit {L H s0 : Rat} (hL : L ≠ 0) :
+    widthOfHeat L s0 (critHeat L H s0) = H := by
+  unfold widthOfHeat critHeat; grind
+
+theorem recoveredHeat_widthOfHeat {L s0 t : Rat}
+    (hL : L ≠ 0) :
+    recoveredHeat L s0 (widthOfHeat L s0 t) = t := by
+  unfold widthOfHeat
+  exact width_from_heat hL
+
+theorem widthOfHeat_recoveredHeat {L s0 s : Rat}
+    (hL : L ≠ 0) :
+    widthOfHeat L s0 (recoveredHeat L s0 s) = s := by
+  unfold widthOfHeat
+  exact heat_from_width hL
+
+theorem heat_interval_width_bounds {L s0 lo hi t : Rat}
+    (hL : 0 < L) (hlo : lo ≤ t) (hhi : t ≤ hi) :
+    widthOfHeat L s0 lo ≤ widthOfHeat L s0 t
+      ∧ widthOfHeat L s0 t ≤ widthOfHeat L s0 hi :=
+  ⟨widthOfHeat_mono hL hlo, widthOfHeat_mono hL hhi⟩
+
+theorem feasible_heat_width_mem {L H s0 t : Rat}
+    (hL : 0 < L) (h0 : 0 ≤ t)
+    (hc : t ≤ critHeat L H s0) :
+    s0 ≤ widthOfHeat L s0 t
+      ∧ widthOfHeat L s0 t ≤ H := by
+  constructor
+  · have := widthOfHeat_mono (s0 := s0) hL h0
+    rwa [widthOfHeat_zero] at this
+  · have := widthOfHeat_mono (s0 := s0) hL hc
+    rwa [widthOfHeat_crit (ne_zero_of_pos hL)] at this
+
+theorem width_interval_remaining {H a b s : Rat}
+    (ha : a ≤ s) (hb : s ≤ b) :
+    remaining H b ≤ remaining H s
+      ∧ remaining H s ≤ remaining H a := by
+  unfold remaining; constructor <;> grind
+
+theorem width_interval_frac {H a b s : Rat} (hH : 0 < H)
+    (ha : a ≤ s) (hb : s ≤ b) :
+    meltFrac H a ≤ meltFrac H s
+      ∧ meltFrac H s ≤ meltFrac H b := by
+  unfold meltFrac
+  constructor
+  · rw [div_le_iff_of_pos hH]
+    have h3 : s / H * H = s := by grind
+    grind
+  · rw [div_le_iff_of_pos hH]
+    have h3 : b / H * H = b := by grind
+    grind
+
+theorem width_interval_heat {L s0 a b s : Rat}
+    (hL : 0 < L) (ha : a ≤ s) (hb : s ≤ b) :
+    recoveredHeat L s0 a ≤ recoveredHeat L s0 s
+      ∧ recoveredHeat L s0 s ≤ recoveredHeat L s0 b := by
+  unfold recoveredHeat
+  constructor
+  · have := Rat.mul_le_mul_of_nonneg_left
+      (show a - s0 ≤ s - s0 by grind)
+      (show (0 : Rat) ≤ L by grind)
+    exact this
+  · have := Rat.mul_le_mul_of_nonneg_left
+      (show s - s0 ≤ b - s0 by grind)
+      (show (0 : Rat) ≤ L by grind)
+    exact this
+
+-- @main
+theorem interval_readout_bounds {L H s0 lo hi : Rat}
+    (hL : 0 < L) (_hH : 0 < H) (hs0 : s0 ≤ H)
+    (hlohi : lo ≤ hi) (hhi0 : 0 ≤ hi)
+    (hloc : lo ≤ critHeat L H s0) :
+    (∀ t : Rat, lo ≤ t → t ≤ hi → 0 ≤ t
+      → t ≤ critHeat L H s0
+      → max s0 (widthOfHeat L s0 lo)
+          ≤ widthOfHeat L s0 t
+        ∧ widthOfHeat L s0 t
+          ≤ min H (widthOfHeat L s0 hi))
+      ∧ (∃ t : Rat, lo ≤ t ∧ t ≤ hi ∧ 0 ≤ t
+        ∧ t ≤ critHeat L H s0
+        ∧ widthOfHeat L s0 t
+          = max s0 (widthOfHeat L s0 lo))
+      ∧ (∃ t : Rat, lo ≤ t ∧ t ≤ hi ∧ 0 ≤ t
+        ∧ t ≤ critHeat L H s0
+        ∧ widthOfHeat L s0 t
+          = min H (widthOfHeat L s0 hi))
+      ∧ (∀ w : Rat,
+        max s0 (widthOfHeat L s0 lo) ≤ w
+        → w ≤ min H (widthOfHeat L s0 hi)
+        → ∃ t : Rat, lo ≤ t ∧ t ≤ hi ∧ 0 ≤ t
+          ∧ t ≤ critHeat L H s0
+          ∧ widthOfHeat L s0 t = w) := by
+  have hcrit : 0 ≤ critHeat L H s0 := by
+    unfold critHeat
+    exact Rat.mul_nonneg (by grind) (by grind)
+  refine ⟨fun t htlo hthi ht0 htc => ⟨?_, ?_⟩,
+    ⟨max lo 0, ?_, ?_, ?_, ?_, ?_⟩,
+    ⟨min hi (critHeat L H s0), ?_, ?_, ?_, ?_, ?_⟩,
+    fun w hwlo hwhi => ?_⟩
+  · have h1 := widthOfHeat_mono (s0 := s0) hL htlo
+    have h2 := feasible_heat_width_mem hL ht0 htc
+    grind
+  · have h1 := widthOfHeat_mono (s0 := s0) hL hthi
+    have h2 := feasible_heat_width_mem hL ht0 htc
+    grind
+  · grind
+  · grind
+  · grind
+  · grind
+  · by_cases h : lo ≤ 0
+    · have e : max lo 0 = 0 := by grind
+      have e2 : max s0 (widthOfHeat L s0 lo) = s0 := by
+        have hm := widthOfHeat_mono (s0 := s0) hL h
+        rw [widthOfHeat_zero] at hm
+        grind
+      rw [e, e2, widthOfHeat_zero]
+    · have e : max lo 0 = lo := by grind
+      have e2 : max s0 (widthOfHeat L s0 lo)
+          = widthOfHeat L s0 lo := by
+        have hm := widthOfHeat_mono (s0 := s0) hL
+          (show (0 : Rat) ≤ lo by grind)
+        rw [widthOfHeat_zero] at hm
+        grind
+      rw [e, e2]
+  · grind
+  · grind
+  · grind
+  · grind
+  · by_cases h : critHeat L H s0 ≤ hi
+    · have e : min hi (critHeat L H s0)
+          = critHeat L H s0 := by
+        grind
+      have e2 : min H (widthOfHeat L s0 hi) = H := by
+        have hm := widthOfHeat_mono (s0 := s0) hL h
+        rw [widthOfHeat_crit (ne_zero_of_pos hL)] at hm
+        grind
+      rw [e, e2, widthOfHeat_crit (ne_zero_of_pos hL)]
+    · have e : min hi (critHeat L H s0) = hi := by
+        grind
+      have e2 : min H (widthOfHeat L s0 hi)
+          = widthOfHeat L s0 hi := by
+        have hm := widthOfHeat_mono (s0 := s0) hL
+          (show hi ≤ critHeat L H s0 by grind)
+        rw [widthOfHeat_crit (ne_zero_of_pos hL)] at hm
+        grind
+      rw [e, e2]
+  · refine ⟨recoveredHeat L s0 w, ?_, ?_, ?_, ?_,
+      widthOfHeat_recoveredHeat (ne_zero_of_pos hL)⟩
+    · have hw1 : widthOfHeat L s0 lo ≤ w := by grind
+      have hmono : recoveredHeat L s0 (widthOfHeat L s0 lo)
+          ≤ recoveredHeat L s0 w :=
+        (width_interval_heat (s0 := s0) hL hw1
+        (show w ≤ w by grind)).1
+      rwa [recoveredHeat_widthOfHeat (ne_zero_of_pos hL)]
+        at hmono
+    · have hw2 : w ≤ widthOfHeat L s0 hi := by grind
+      have hmono : recoveredHeat L s0 w
+          ≤ recoveredHeat L s0 (widthOfHeat L s0 hi) :=
+        (width_interval_heat (s0 := s0) hL (show w ≤ w by grind)
+        hw2).2
+      rwa [recoveredHeat_widthOfHeat (ne_zero_of_pos hL)]
+        at hmono
+    · have hw1 : s0 ≤ w := by grind
+      unfold recoveredHeat
+      exact Rat.mul_nonneg (by grind) (by grind)
+    · have hw2 : w ≤ H := by grind
+      unfold recoveredHeat critHeat
+      have := Rat.mul_le_mul_of_nonneg_left
+        (show w - s0 ≤ H - s0 by grind)
+        (show (0 : Rat) ≤ L by grind)
+      exact this
+
+-- @main
+theorem interval_width_bounds {L H s0 a b s : Rat}
+    (hL : 0 < L) (hH : 0 < H) (ha : a ≤ s)
+    (hb : s ≤ b) :
+    remaining H b ≤ remaining H s
+      ∧ remaining H s ≤ remaining H a
+      ∧ meltFrac H a ≤ meltFrac H s
+      ∧ meltFrac H s ≤ meltFrac H b
+      ∧ recoveredHeat L s0 a ≤ recoveredHeat L s0 s
+      ∧ recoveredHeat L s0 s ≤ recoveredHeat L s0 b
+      ∧ (b < H → 0 < remaining H s)
+      ∧ (H < a → remaining H s < 0) := by
+  obtain ⟨r1, r2⟩ := width_interval_remaining ha hb
+  obtain ⟨f1, f2⟩ := width_interval_frac hH ha hb
+  obtain ⟨e1, e2⟩ := width_interval_heat hL ha hb
+  exact ⟨r1, r2, f1, f2, e1, e2,
+    fun h => remaining_pos.mpr (by grind),
+    fun h => remaining_neg.mpr (by grind)⟩
+
+-- @main
+theorem interval_common_width {L1 L2 s0 w lo1 hi1
+    lo2 hi2 : Rat} (h1 : 0 < L1) (h2 : 0 < L2)
+    (hw1 : widthOfHeat L1 s0 lo1 ≤ w)
+    (hw2 : w ≤ widthOfHeat L1 s0 hi1)
+    (hw3 : widthOfHeat L2 s0 lo2 ≤ w)
+    (hw4 : w ≤ widthOfHeat L2 s0 hi2) :
+    max (widthOfHeat L1 s0 lo1) (widthOfHeat L2 s0 lo2)
+      ≤ min (widthOfHeat L1 s0 hi1)
+        (widthOfHeat L2 s0 hi2)
+      ∧ ¬ (widthOfHeat L1 s0 hi1
+        < widthOfHeat L2 s0 lo2)
+      ∧ ¬ (widthOfHeat L2 s0 hi2
+        < widthOfHeat L1 s0 lo1)
+      ∧ recoveredHeat L1 s0 w / L1
+        = recoveredHeat L2 s0 w / L2 := by
+  refine ⟨?_, by grind, by grind, ?_⟩
+  · grind
+  · unfold recoveredHeat; grind
