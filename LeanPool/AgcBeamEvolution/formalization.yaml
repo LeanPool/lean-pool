@@ -9,8 +9,8 @@ project:
     flux uses a common integrated flux unit, and sigma is the per-pixel noise RMS in the same flux
     unit. Dilution monotonicity assumes positive initial areas and nonnegative area increments. The
     half-dilution beam-change example is a synthetic instrument scenario. Positive emission detection
-    additionally requires positive flux. The recovery grid values are stipulated in the pinned original
-    Lean revision.
+    additionally requires positive flux. The fixed recovery counts encode finite trials reported in
+    the December 26 support record.
   authors:
   - Joe Bolle
   - Kai
@@ -26,8 +26,8 @@ sources:
   type: original-proof
   relationship: other
   license: Apache-2.0
-  note: Apache-2.0 original Lean revision. The explicitly listed 60-trial cell counts are stipulated
-    input here, separate from the observational paper's mock-visibility study.
+  note: Apache-2.0 original Lean revision. The fixed counts in this source encode the separately archived
+    December 26 trial fractions.
 - title: 'AGC 322753: A dark galaxy candidate detected by ALFALFA and FASHI'
   authors:
   - Marco Monaci
@@ -40,9 +40,19 @@ sources:
   license: unknown
   note: Section 3.1 reports a smaller FAST peak than the Arecibo peak. The beam-shrink calculation
     is a synthetic instrument-change scenario. Section 3.4 describes 25 mass–radius combinations
-    at each of two mass-to-light ratios. The stipulated December 26 counts have no archival reference
-    in the supplied original Lean source.
+    at each of two mass-to-light ratios.
   location: §§3.1 and 3.4
+- title: Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests
+  authors:
+  - Joseph Bolle
+  id: https://doi.org/10.5281/zenodo.25661461
+  type: dataset
+  relationship: other
+  license: CC-BY-4.0
+  note: The December 26 report (04-agc322753.md) describes Legacy DR10 g-band exponential-disc
+    injections at mass-to-light ratio 0.5, with 60 trials per cell. The recovery criterion
+    is signal-to-noise strictly greater than five. The results file (04-agc-results.json) reports finite recovery fractions.
+    The Lean face-on counts reconstruct the four named g-band cells from the fractions and denominator.
 - title: Main paper (background)
   authors:
   - Joe Bolle
@@ -77,8 +87,8 @@ status:
     flux uses a common integrated flux unit, and sigma is the per-pixel noise RMS in the same flux
     unit. Dilution monotonicity assumes positive initial areas and nonnegative area increments. The
     half-dilution beam-change example is a synthetic instrument scenario. Positive emission detection
-    additionally requires positive flux. The recovery grid values are stipulated in the pinned original
-    Lean revision.
+    additionally requires positive flux. The fixed recovery counts encode finite trials reported in
+    the December 26 support record.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:

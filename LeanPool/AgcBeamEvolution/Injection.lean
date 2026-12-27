@@ -24,12 +24,9 @@ exact closed form, and passing the declared recovery
 threshold `5`, carried squared as `25`, is exactly a
 squared-flux inequality against noise and evolved
 total area, with no slack in either direction. The
-declared archival grid completeness values are the
-initial conditions this evolution has to overcome:
-`5 / 6` at radius 2 kpc falling to `1 / 60` at radius
-4 kpc and `0` at radius 6 kpc at the stellar-mass
-limit, face-on. No survey completeness is proved; the
-grid numbers are declared inputs.
+finite trial fractions in the December 26 archive provide a comparison at the
+declared stellar-mass limit. In its face-on cells the fraction is `5 / 6` at radius
+2 kpc, `1 / 60` at radius 4 kpc, and `0` at radius 6 kpc.
 -/
 
 namespace LeanPool.AgcBeamEvolution

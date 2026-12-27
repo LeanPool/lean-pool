@@ -7,7 +7,8 @@ summary: The prescribed rational model advances source area, beam area, and inje
   uses a common integrated flux unit, and sigma is the per-pixel noise RMS in the same flux unit.
   Dilution monotonicity assumes positive initial areas and nonnegative area increments. The half-dilution
   beam-change example is a synthetic instrument scenario. Positive emission detection additionally
-  requires positive flux. The recovery grid values are stipulated in the pinned original Lean revision.
+  requires positive flux. The fixed recovery counts represent finite g-band trials in the December 26
+  support record at https://doi.org/10.5281/zenodo.25661461.
 branch: mathematical physics
 entry_module: LeanPool.AgcBeamEvolution
 authors:

@@ -38,3 +38,9 @@ Main declarations: `LeanPool.AgcBeamEvolution.snr_failure_between`,
 Tags: mathematical-physics, astrophysics, discrete-dynamics, attainment
 MSC: 85A99, 39A99
 -/
+
+/-!
+The [December 26 support record](https://doi.org/10.5281/zenodo.25661461) reports
+the g-band injection fractions used to encode the four 60-trial face-on cells.
+The time-varying beam and flux laws describe the specified rational model.
+-/

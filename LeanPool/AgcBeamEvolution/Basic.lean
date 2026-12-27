@@ -33,10 +33,10 @@ file: Marco Monaci, Duncan A. Forbes, Warrick J. Couch,
 and Jean P. Brodie, "AGC 322753: A dark galaxy candidate
 detected by ALFALFA and FASHI", MNRAS 552(4), stag1874
 (2026), DOI 10.1093/mnras/stag1874, together with the
-2026-12-26 archival reanalysis grid where marked. The
-numbers are declared inputs transcribed from those
-records. Lean proves arithmetic consequences of the
-declared inputs and of the declared rational dynamics.
+[December 26 archival reanalysis](https://doi.org/10.5281/zenodo.25661461).
+The archived g-band fractions in `04-agc-results.json` are encoded using the
+report's 60 trials per cell at an exponential-disc mass-to-light ratio of 0.5.
+Lean proves arithmetic consequences of the declared inputs and rational dynamics.
 Lean does not prove that AGC 322753 is a dark galaxy,
 that it has no stellar counterpart, that any area or
 flux actually evolves by the declared increments, or
@@ -127,31 +127,30 @@ Declared input: Monaci et al. 2026. -/
 Monaci et al. 2026. -/
 @[expose] def dynamicalMassEdgeOn : Rat := 55 / 10 * 10 ^ 9
 
-/-- Recovery signal-to-noise threshold `5` of the
-stipulated injection grid. Declared model input; carried squared as `25` in the theorems. -/
+/-- The archived grid counts recoveries at signal-to-noise strictly greater than `5`.
+The model uses `5` as its cutoff and `25` in the squared comparisons. -/
 @[expose] def snrThreshold : Rat := 5
 
-/-- Trials per stipulated grid cell, 60. -/
+/-- Trials per archived grid cell, 60. -/
 @[expose] def gridTrials : Rat := 60
 
-/-- Stipulated grid recovered count at stellar mass
+/-- Recovered count from the archived fraction at stellar mass
 `5 * 10 ^ 7`, effective radius 2 kpc, face-on: 50 of
-60. Declared model input. -/
+60. -/
 @[expose] def gridRe2M5e7I0 : Rat := 50
 
-/-- Stipulated grid recovered count at stellar mass
+/-- Recovered count from the archived fraction at stellar mass
 `5 * 10 ^ 7`, effective radius 4 kpc, face-on: 1 of
-60. Declared model input. -/
+60. -/
 @[expose] def gridRe4M5e7I0 : Rat := 1
 
-/-- Stipulated grid recovered count at stellar mass
+/-- Recovered count from the archived fraction at stellar mass
 `5 * 10 ^ 7`, effective radius 6 kpc, face-on: 0 of
-60. Declared model input. -/
+60. -/
 @[expose] def gridRe6M5e7I0 : Rat := 0
 
-/-- Stipulated grid recovered count at stellar mass
-`10 ^ 8`, effective radius 6 kpc, face-on: 23 of 60.
-Declared model input. -/
+/-- Recovered count from the archived fraction at stellar mass
+`10 ^ 8`, effective radius 6 kpc, face-on: 23 of 60. -/
 @[expose] def gridRe6M1e8I0 : Rat := 23
 
 /-! ## The specified state and parameters -/
@@ -636,12 +635,10 @@ theorem snr_threshold_sq : snrThreshold ^ 2 = 25 := by
   unfold snrThreshold
   grind
 
-/-- Declared archival grid completeness at the stellar
+/-- The archived finite-trial recovery fraction at the stellar
 mass limit falls from `5 / 6` at radius 2 kpc to
 `1 / 60` at radius 4 kpc to `0` at radius 6 kpc,
-face-on: the radius dependence any evolution of the
-injection margin has to overcome. Declared inputs
-only; no survey completeness is proved. -/
+for the face-on cells. This comparison uses the reported fractions at those settings. -/
 theorem grid_completeness_declared :
     completeness gridRe2M5e7I0 gridTrials = 5 / 6
       ∧ completeness gridRe4M5e7I0 gridTrials = 1 / 60
