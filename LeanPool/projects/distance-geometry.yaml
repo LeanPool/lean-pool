@@ -5,10 +5,10 @@ summary: Develops the basepoint-centered Gram approach to finite Euclidean dista
   factorization of positive-semidefinite matrices; proves that three affinely independent
   centers in Euclidean three-space determine at most two points with prescribed distances;
   and verifies the Cayley--Menger determinant for segments and triangles, including
-  the triangle-area identity underlying Heron's formula. Also settles Euler's problem of
-  finding a triangle from the distances between its circumcenter, its orthocenter and its
-  incenter, with the exact condition of existence (Guinand's theorem and its converse) and
-  the uniqueness of the triangle.
+  the triangle-area identity underlying Heron's formula. For fixed points O, H, and I in a
+  Euclidean plane with H ≠ O, a triangle with circumcenter O, orthocenter H, and incenter I
+  exists exactly when 2 HI² + IO² < HO² < 2 HI² + 2 IO², and its unordered vertex set is unique.
+  The equivalent locus statement gives Guinand's theorem and its converse.
 branch: geometry
 entry_module: LeanPool.DistanceGeometry
 authors:

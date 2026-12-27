@@ -8,9 +8,9 @@ project:
     affinely independent centers in Euclidean three-space determine at most two points
     with prescribed distances; and verifies the Cayley--Menger determinant for segments
     and triangles, including the triangle-area identity underlying Heron's formula.
-    Also settles Euler's problem of finding a triangle from the distances between its
-    circumcenter, its orthocenter and its incenter, with the exact condition of existence
-    and the uniqueness of the triangle.
+    For fixed points O, H, and I in a Euclidean plane with H ≠ O, a triangle with
+    circumcenter O, orthocenter H, and incenter I exists exactly when
+    2 HI² + IO² < HO² < 2 HI² + 2 IO², and its unordered vertex set is unique.
   authors:
   - Egor Lyfar
   - Michel Hua
@@ -51,7 +51,7 @@ related_formalizations:
 - name: Commutator-IO/EulerArchivesProofs
   id: https://github.com/Commutator-IO/EulerArchivesProofs
   relationship: adapts
-  note: Euler/Geometry/E325Guinand.lean, commit 5768dce, for the triangle and its centers.
+  note: Euler/Geometry/E325Guinand.lean, commit 5768dce0ed9e57f3cf6d9ea77fefba89ffe8efc0, for the triangle and its centers.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
