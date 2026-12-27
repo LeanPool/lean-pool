@@ -45,7 +45,7 @@ lemma paper_avStar_coeff_sl3 (s : SpecialLinear.SL3) (u : PaperKernel.AVStar)
   · intro a f
     simp [avStarAction, paperVStarBasis]
   · intro x y hx hy
-    simp only [map_add, hx, hy, Finsupp.add_apply]
+    simp only [map_add, hx, hy, add_apply]
 
 lemma paper_avStar_coeff_exists (u : PaperKernel.AVStar) (hu : u ≠ 0) :
     ∃ i : PaperKernel.SymplecticIndex,
@@ -151,7 +151,7 @@ lemma paperContractRight_basisCoord
   | tmul a b =>
       simp [Module.Basis.coord_apply]
   | add x y hx hy =>
-      simp only [map_add, hx, hy, Finsupp.add_apply]
+      simp only [map_add, hx, hy, add_apply]
 
 lemma paperContractRight_equivariant
     {p : PaperKernel.OrderedBasisIndex} {i j : Fin 3} (hij : i ≠ j)

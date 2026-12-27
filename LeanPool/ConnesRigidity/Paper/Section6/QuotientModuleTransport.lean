@@ -131,7 +131,7 @@ def qSubgroupEquiv : Q ≃* qSubgroup where
   toFun q := ⟨(1, q), by
     apply MonoidHom.mem_ker.mpr
     rfl⟩
-  invFun x := x.1.2
+  invFun x := x.val.2
   left_inv q := rfl
   right_inv x := by
     apply Subtype.ext
@@ -279,18 +279,18 @@ def kernelSubgroupEquiv (action : H →* MulAut N) :
     N ≃* kernelSubgroup action where
   toFun n := ⟨SemidirectProduct.inl n,
     MonoidHom.mem_range.mpr ⟨n, rfl⟩⟩
-  invFun x := x.1.left
+  invFun x := x.val.left
   left_inv n := rfl
   right_inv x := by
     apply Subtype.ext
     apply SemidirectProduct.ext
     · rfl
-    · have hxker : x.1 ∈
+    · have hxker : x.val ∈
           (SemidirectProduct.rightHom (N := N) (G := H)
             (φ := action)).ker := by
           rw [← SemidirectProduct.range_inl_eq_ker_rightHom]
           exact x.property
-      change 1 = x.1.right
+      change 1 = x.val.right
       exact (MonoidHom.mem_ker.mp hxker).symm
   map_mul' x y := by
     apply Subtype.ext
