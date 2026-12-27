@@ -38,11 +38,9 @@ theorem lightBounce_eq_rEff {z1 z2 k sigma : Rat}
     lightBounce z1 z2 k sigma
       = LeanPool.BounceInterface.rEff (z2 / z1)
           (k * sigma) := by
-  unfold lightBounce LeanPool.BounceInterface.rEff
-    LeanPool.BounceInterface.rSharp
-    LeanPool.BounceInterface.reflect
   have hz : z1 ≠ 0 := by grind
-  grind
+  exact congrArg (fun reflection => reflection * LeanPool.BounceInterface.atten (k * sigma))
+    (LeanPool.BounceInterface.bounce_eq_rFromZRatio z2 z1 hz)
 
 theorem lightBounce_zero_width (z1 z2 k : Rat) :
     lightBounce z1 z2 k 0
