@@ -1,0 +1,135 @@
+slug: bubble-nucleation-barrier
+
+title: "Bubble nucleation barrier: critical radius, runaway evolution, and identification in a density-sector ocean"
+
+summary: >-
+  Exact rational formalization of a candidate density-sector
+  bubble nucleating in a superfluid ocean. No added numbers:
+  declared surface coefficient b and volume coefficient a,
+  known classical nucleation relation free energy b R^2 minus
+  a R^3 with geometric factors absorbed into the declared
+  inputs. Critical radius 2b/3a, barrier 4b^3/27a^2, and zero
+  radius b/a fall out; exact factorization proves the barrier
+  is the maximum on nonnegative radius. Specified evolution
+  moves radius by declared step size times growth driver,
+  deviation from critical multiplies by exactly 1+3ah, so
+  supercritical bubbles attain every target and turn free
+  energy negative while subcritical bubbles collapse through
+  zero, exact critical arrival is obstructed, and free energy
+  falls on both sides. Scaling laws, no-barrier regimes, and
+  Laplace pressure threshold are exact. Critical radius plus
+  barrier identify both coefficients; either readout alone
+  cannot, proved as no-function obstructions. C19 foundation
+  is Greg D. Partin's construction, credited distinctly, not
+  a coauthor, no C19 result used. Candidate model only;
+  physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.BubbleNucleationBarrier
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: BubbleNucleationBarrier original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/bubble-nucleation-barrier
+  license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed
+  and selected the model, and reviewed the result; Kai (AI)
+  wrote most of the Lean proofs and carried out the
+  formalization and pool port. Joe Bolle is responsible for
+  the submission, on branch
+  malahydeal/bubble-nucleation-barrier of
+  malahydeal/lean-pool. Licenses distinct: this Lean source
+  Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
+  Partin MIT, credited distinctly, not a coauthor, no C19
+  result used. No added numbers: declared inputs only, all
+  else falls out of the known relations and dynamics.
+
+main_declarations:
+  - LeanPool.BubbleNucleationBarrier.known_nucleation_relations
+  - LeanPool.BubbleNucleationBarrier.barrier_is_maximum_on_nonneg_radius
+  - LeanPool.BubbleNucleationBarrier.radius_sign_regimes
+  - LeanPool.BubbleNucleationBarrier.deviation_evolution_closed_form
+  - LeanPool.BubbleNucleationBarrier.energy_falls_along_evolution
+  - LeanPool.BubbleNucleationBarrier.supercritical_growth_attainment
+  - LeanPool.BubbleNucleationBarrier.subcritical_collapse_attainment
+  - LeanPool.BubbleNucleationBarrier.critical_frozen_and_driven_attainment
+  - LeanPool.BubbleNucleationBarrier.barrier_scaling_laws
+  - LeanPool.BubbleNucleationBarrier.no_barrier_regimes
+  - LeanPool.BubbleNucleationBarrier.laplace_pressure_threshold
+  - LeanPool.BubbleNucleationBarrier.identification_from_critical_and_barrier
+  - LeanPool.BubbleNucleationBarrier.identification_obstructions
+  - LeanPool.BubbleNucleationBarrier.falsification_kill_criteria
+  - LeanPool.BubbleNucleationBarrier.capstone_bubble_nucleation_barrier
+
+main_results:
+  - declaration: LeanPool.BubbleNucleationBarrier.known_nucleation_relations
+    informal: >-
+      Known nucleation relation factored; slope is minus radius times growth; critical radius, zero radius, barrier closed form and positivity fall out with no assigned values.
+  - declaration: LeanPool.BubbleNucleationBarrier.barrier_is_maximum_on_nonneg_radius
+    informal: >-
+      Exact factorization of barrier gap; barrier is maximum on nonnegative radius, attained exactly at critical radius.
+  - declaration: LeanPool.BubbleNucleationBarrier.radius_sign_regimes
+    informal: >-
+      Exact sign regimes for growth, slope, and free energy on each side of critical and zero radii.
+  - declaration: LeanPool.BubbleNucleationBarrier.deviation_evolution_closed_form
+    informal: >-
+      Deviation from critical radius multiplies by exactly 1+3ah per step; closed forms for radius, two-bubble gap, and growth; critical radius unstable.
+  - declaration: LeanPool.BubbleNucleationBarrier.energy_falls_along_evolution
+    informal: >-
+      Free energy falls along evolution on both sides of barrier; radius strictly rises supercritical and falls subcritical.
+  - declaration: LeanPool.BubbleNucleationBarrier.supercritical_growth_attainment
+    informal: >-
+      Supercritical bubble exceeds every declared radius, deviation, and growth target in finite steps; free energy becomes negative.
+  - declaration: LeanPool.BubbleNucleationBarrier.subcritical_collapse_attainment
+    informal: >-
+      Subcritical bubble undershoots every declared target and collapses through zero in finite steps; exact critical arrival obstructed.
+  - declaration: LeanPool.BubbleNucleationBarrier.critical_frozen_and_driven_attainment
+    informal: >-
+      Critical radius and zero step frozen; driven step size, surface, volume, and starting radius attain targets uniquely.
+  - declaration: LeanPool.BubbleNucleationBarrier.barrier_scaling_laws
+    informal: >-
+      Exact scaling laws for critical radius, barrier, zero radius, and free energy under declared coefficient rescaling.
+  - declaration: LeanPool.BubbleNucleationBarrier.no_barrier_regimes
+    informal: >-
+      Nonpositive surface or volume coefficient removes barrier with exact free-energy and growth signs; boundary cases exact.
+  - declaration: LeanPool.BubbleNucleationBarrier.laplace_pressure_threshold
+    informal: >-
+      Laplace pressure positive, strictly falling in radius, exact critical value 3a gamma over b; supercritical exactly pressure below threshold.
+  - declaration: LeanPool.BubbleNucleationBarrier.identification_from_critical_and_barrier
+    informal: >-
+      Critical radius and barrier together identify both coefficients exactly, with recovered-pair attainment and uniqueness.
+  - declaration: LeanPool.BubbleNucleationBarrier.identification_obstructions
+    informal: >-
+      Either readout alone cannot recover the other readout or volume coefficient, proved as no-function obstructions.
+  - declaration: LeanPool.BubbleNucleationBarrier.falsification_kill_criteria
+    informal: >-
+      Kill criteria proved impossible in model: above barrier, wrong step direction, finite critical arrival, wrong energy sign, nonpositive barrier.
+  - declaration: LeanPool.BubbleNucleationBarrier.capstone_bubble_nucleation_barrier
+    informal: >-
+      Capstone: barrier maximum, runaway attainment, collapse, identification, obstruction, Laplace threshold. Candidate only.
+
+tags:
+  - mathematical-physics
+  - nucleation
+  - interface
+  - falsification
+
+msc:
+  - 82B26
+  - 35L05
