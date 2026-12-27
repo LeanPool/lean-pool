@@ -15,13 +15,13 @@ branch: mathematical physics
 entry_module: LeanPool.MidpointSpiralCompanion
 
 authors:
-  - Joe Bolle
+  - Joseph Bolle
   - Kai
 
 source:
   title: Original MidpointSpiralCompanion Lean formalization
   authors:
-    - Joe Bolle
+    - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool/tree/3dca1643ba074ada4759f4f731e3d01339ad31e6/LeanPool/MidpointSpiralCompanion
   github_repo: malahydeal/lean-pool
