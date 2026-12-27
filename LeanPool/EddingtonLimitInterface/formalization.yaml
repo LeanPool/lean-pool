@@ -1,0 +1,193 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Eddington limit interface: width softens gravity, blowout threshold exact, blowout crossed"
+  description: >-
+    Exact rational candidate formalization. Declared luminosity,
+    coefficient, mass, opacity, scale, width sigma, interval bounds,
+    gains, targets, and tolerance; no added numbers. Known relation:
+    Eddington limit luminosity equals declared coefficient times mass
+    over declared opacity, coefficient absorbing known constants and
+    declared not assigned. Candidate effective mass is softened by
+    scale over scale plus sigma, so the limit and margin fall below
+    sharp by exactly the held-back hesitance share, blowout
+    thresholds in opacity and mass are exact, interval readouts
+    force sharp bounds, a critical readout recovers sigma while a
+    single critical opacity cannot split luminosity, mass, and
+    width, with relaxation and accumulation closed forms, tolerance
+    attainment, finite blowout crossing, finite-arrival
+    obstruction, driven attainment, obstructions, and kill
+    criteria.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "The Internal Constitution of the Stars"
+    authors: ["Arthur Stanley Eddington"]
+    id: "https://doi.org/10.1017/cbo9780511600005"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Cited for the qualitative Eddington limit record and the
+      known limit relation only; no measured value from it is
+      used anywhere in the formalization.
+
+classification:
+  msc2020: ["85A15", "76E15"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Luminosity, coefficient, mass, opacity, scale,
+    width, interval bounds, gains, targets, scaling, and tolerance
+    are declared inputs; no values are assigned and no data is
+    invented. The only known relation used is limit luminosity
+    equals declared coefficient times mass over declared opacity.
+    Whether a physical interface realizes the width and its
+    relaxation evolution remains open; a single critical opacity
+    cannot split luminosity, mass, and width and the two-mass ratio
+    cannot return width, all proved as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.EddingtonLimitInterface.softening_exact"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.margin_ordering"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.blowout_threshold_exact"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.crit_ratio_exact"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.width_identification"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.crit_threshold"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.margin_accumulation_exact"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.interval_crit_bounds"
+      file: "LeanPool/EddingtonLimitInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.interval_width_bounds"
+      file: "LeanPool/EddingtonLimitInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.interval_common_width"
+      file: "LeanPool/EddingtonLimitInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.evolution_closed_form"
+      file: "LeanPool/EddingtonLimitInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.deviation_accumulation"
+      file: "LeanPool/EddingtonLimitInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.tolerance_attainment"
+      file: "LeanPool/EddingtonLimitInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.finite_arrival_obstruction"
+      file: "LeanPool/EddingtonLimitInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.driven_attainment"
+      file: "LeanPool/EddingtonLimitInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.gain_regimes"
+      file: "LeanPool/EddingtonLimitInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.width_scaling_regimes"
+      file: "LeanPool/EddingtonLimitInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.degeneracy_obstruction"
+      file: "LeanPool/EddingtonLimitInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.falsification_kill_criteria"
+      file: "LeanPool/EddingtonLimitInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.capstone_eddington_limit_interface"
+      file: "LeanPool/EddingtonLimitInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT,
+    Eddington limit record cited qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Exact rational arithmetic
+    throughout with no root or floating point; the limit
+    coefficient absorbs known constants and is declared, not
+    assigned. The interface width, its relaxation evolution, and
+    accumulated deviation are the candidate model being tested,
+    not established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.EddingtonLimitInterface rather than a
+    namespace. Submission differs from Challenge only in
+    proof terms and underscore-prefixed hypothesis binder
+    names. Imports lists entry, core, and Submission,
+    excluding Challenge, with the canonical generated
+    header. Branch malahydeal/eddington-limit-interface.
