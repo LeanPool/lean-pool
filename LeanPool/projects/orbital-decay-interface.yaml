@@ -1,0 +1,157 @@
+slug: orbital-decay-interface
+
+title: "Orbital decay interface: width slows decay, lifetime rises, quartic exact"
+
+summary: >-
+  Exact rational formalization of a candidate interface width
+  softening the decay rate a binary orbit readout sees. No added
+  numbers: quartic, decay coefficient, scale, width, target
+  lifetime, interval bounds, targets, and tolerance are declared
+  inputs; the only known relations used are linear decay of the
+  fourth power of semimajor axis under gravitational-wave
+  emission, with a declared sharp decay coefficient absorbing
+  known constants, and coalescence lifetime equals quartic over
+  decay rate, with the binary-pulsar orbital-decay record cited
+  qualitatively only and no measured value used. Width lowers
+  decay rate below sharp by exactly coefficient times hesitance,
+  raises lifetime above sharp, and rate times lifetime is
+  exactly the quartic. Lifetime thresholds in width are exact,
+  interval readouts force sharp bounds with endpoints attained,
+  a rate readout recovers sigma exactly while a single rate
+  cannot split coefficient, scale, and width, and accumulated
+  shares are exact. Linear quartic decay and accumulated gap
+  have exact closed forms, coalescence is crossed in finite
+  steps, exact arrival is characterized with a no-arrival
+  witness, and driven targets are attained uniquely. Scaling
+  regimes, obstructions, and exact kill criteria are proved. C19
+  foundation is Greg D. Partin's construction, credited
+  distinctly, not a coauthor, no C19 result used. Candidate
+  model only; physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.OrbitalDecayInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: OrbitalDecayInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/orbital-decay-interface
+  license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most of
+  the Lean proofs and carried out the formalization and pool port. Joe
+  Bolle is responsible for the submission, on branch
+  malahydeal/orbital-decay-interface of malahydeal/lean-pool. Licenses distinct: this
+  Lean source Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
+  MIT, credited distinctly, not a coauthor, no C19 result used;
+  orbital-decay record cited qualitatively only, no measured value
+  used. No added numbers: declared inputs only, all else falls out
+  of the known orbital decay relations and the specified dynamics.
+
+main_declarations:
+  - LeanPool.OrbitalDecayInterface.softening_exact
+  - LeanPool.OrbitalDecayInterface.rate_lifetime_ordering
+  - LeanPool.OrbitalDecayInterface.lifetime_threshold_exact
+  - LeanPool.OrbitalDecayInterface.ratio_closure_exact
+  - LeanPool.OrbitalDecayInterface.width_identification
+  - LeanPool.OrbitalDecayInterface.rate_threshold
+  - LeanPool.OrbitalDecayInterface.accumulation_exact
+  - LeanPool.OrbitalDecayInterface.interval_rate_bounds
+  - LeanPool.OrbitalDecayInterface.interval_width_bounds
+  - LeanPool.OrbitalDecayInterface.interval_common_width
+  - LeanPool.OrbitalDecayInterface.evolution_closed_form
+  - LeanPool.OrbitalDecayInterface.deviation_accumulation
+  - LeanPool.OrbitalDecayInterface.tolerance_attainment
+  - LeanPool.OrbitalDecayInterface.finite_arrival_obstruction
+  - LeanPool.OrbitalDecayInterface.driven_attainment
+  - LeanPool.OrbitalDecayInterface.step_regimes
+  - LeanPool.OrbitalDecayInterface.width_scaling_regimes
+  - LeanPool.OrbitalDecayInterface.degeneracy_obstruction
+  - LeanPool.OrbitalDecayInterface.falsification_kill_criteria
+  - LeanPool.OrbitalDecayInterface.capstone_orbital_decay_interface
+
+main_results:
+  - declaration: LeanPool.OrbitalDecayInterface.softening_exact
+    informal: >-
+      softening and hesitance exact, rate below sharp by coefficient times hesitance, lifetime above sharp, invariant product exact, half-scale values exact.
+  - declaration: LeanPool.OrbitalDecayInterface.rate_lifetime_ordering
+    informal: >-
+      ordering exact: wider slower and longer-lived, larger quartic longer, larger coefficient shorter, equal readouts force equal width.
+  - declaration: LeanPool.OrbitalDecayInterface.lifetime_threshold_exact
+    informal: >-
+      lifetime threshold exact in width; critical width positive past sharp lifetime; lifetime at critical equals target.
+  - declaration: LeanPool.OrbitalDecayInterface.ratio_closure_exact
+    informal: >-
+      two-system ratios exact with width cancelling, three-system closure to one, invariant product exact.
+  - declaration: LeanPool.OrbitalDecayInterface.width_identification
+    informal: >-
+      rate readout recovers sigma and coefficient exactly and uniquely; every positive readout attained.
+  - declaration: LeanPool.OrbitalDecayInterface.rate_threshold
+    informal: >-
+      rate past target iff width past exact recovered threshold; equality attained at threshold.
+  - declaration: LeanPool.OrbitalDecayInterface.accumulation_exact
+    informal: >-
+      accumulated decay and lifetime exact, below and above sharp accumulation, excess shares exact.
+  - declaration: LeanPool.OrbitalDecayInterface.interval_rate_bounds
+    informal: >-
+      interval rate readout forces width into sharp reversed bounds, endpoints attained, span exact.
+  - declaration: LeanPool.OrbitalDecayInterface.interval_width_bounds
+    informal: >-
+      interval width readout forces rate into sharp reversed bounds, endpoints attained, span exact.
+  - declaration: LeanPool.OrbitalDecayInterface.interval_common_width
+    informal: >-
+      two rate intervals at two coefficients share common width; disjoint recovered intervals falsify.
+  - declaration: LeanPool.OrbitalDecayInterface.evolution_closed_form
+    informal: >-
+      linear quartic decay closed forms, gap linear, positivity exactly before lifetime, finite coalescence crossing.
+  - declaration: LeanPool.OrbitalDecayInterface.deviation_accumulation
+    informal: >-
+      accumulated gap exact quadratic; zero width accumulates nothing; accumulation nonnegative.
+  - declaration: LeanPool.OrbitalDecayInterface.tolerance_attainment
+    informal: >-
+      width attains every rate tolerance and lifetime target; quartic eventually below every target.
+  - declaration: LeanPool.OrbitalDecayInterface.finite_arrival_obstruction
+    informal: >-
+      exact arrival at coalescence characterized; arrival not guaranteed, explicit witness.
+  - declaration: LeanPool.OrbitalDecayInterface.driven_attainment
+    informal: >-
+      driven width, coefficient, and quartic targets attained uniquely.
+  - declaration: LeanPool.OrbitalDecayInterface.step_regimes
+    informal: >-
+      step regimes exact: strict decay, zero width sharp, half-scale values, saturation.
+  - declaration: LeanPool.OrbitalDecayInterface.width_scaling_regimes
+    informal: >-
+      joint scaling invariance, hesitance saturation, rate below sharp, lifetime above sharp.
+  - declaration: LeanPool.OrbitalDecayInterface.degeneracy_obstruction
+    informal: >-
+      no function of single rate, single lifetime, or two-coefficient ratio returns width; equal rate hides split.
+  - declaration: LeanPool.OrbitalDecayInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: wider slower, rate below sharp, lifetime above sharp and rising, gap linear, invariant fixed.
+  - declaration: LeanPool.OrbitalDecayInterface.capstone_orbital_decay_interface
+    informal: >-
+      capstone: rate below sharp, lifetime above sharp, invariant exact, width identification, finite crossing. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 83C35
+  - 85A15
