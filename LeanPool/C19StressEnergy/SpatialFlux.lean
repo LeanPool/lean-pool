@@ -5,7 +5,7 @@ Authors: G. D. Partin
 -/
 /-
 Downstream port of gpartin/LeanStressEnergyDerivation at fafdcd9bffcc3a0e0457168619d78bc5fb8c193c.
-The MIT source notice is retained in this repository.
+The MIT source notice is retained in LeanPool/C19StressEnergy.lean.
 -/
 module
 

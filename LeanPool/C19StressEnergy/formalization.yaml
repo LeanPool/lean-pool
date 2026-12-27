@@ -21,7 +21,7 @@ sources:
 - title: LeanStressEnergyDerivation
   id: https://github.com/gpartin/LeanStressEnergyDerivation/tree/fafdcd9bffcc3a0e0457168619d78bc5fb8c193c
   relationship: other
-  note: Upstream owner source at the pinned revision; MIT notice retained in NOTICE.md.
+  note: Upstream owner source at the pinned revision; MIT notice retained in LeanPool/C19StressEnergy.lean.
 related_formalizations:
 - name: C19Core native action and regional energy
   id: https://github.com/LeanPool/lean-pool/tree/b65a360b185d0abe4fce112b5b5e31ebc5ca9733/LeanPool/C19Core
