@@ -3,26 +3,45 @@
 version: "v0.4"
 
 project:
-  name: "Scale bridge: dimensionless ratios, replication, impedance, three-front solve, missing-scale obstruction"
+  name: "Scale identifiability: dimensionless ratios, replication, signed impedance bounce, three-front solve, missing-scale obstruction"
   description: >-
-    Exact rational formalization of scale invariance and its obstruction: ratio-determined dimensionless observables, replication mass-radius-girth laws with conditional carbon anchor, impedance-ratio bounce with k*w attenuation and declared cold-front boxes, three-front identifiability, anchor circularity fence, and trap-mode readout bounds.
+    Original exact rational formalization by Joseph Bolle with Kai (AI assistant) of scale identifiability and its obstruction: ratio-determined dimensionless observables, replication mass-radius-girth laws with conditional carbon anchor, impedance-ratio bounce with k*w attenuation and declared cold-front boxes, three-front identifiability, anchor circularity fence, and trap-mode readout bounds.
   authors: ["Joseph Bolle"]
   responsible_maintainers: ["Joseph Bolle"]
   license: "Apache-2.0"
 
 sources:
-  - title: "Support paper, scale bridge"
+  - title: "The Scale Bridge Problem in the Superfluid Bubble Universe: From Lattice Mass to Physical Mass"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24612245"
     type: "paper"
-    relationship: "formalizes"
+    relationship: "background"
     note: >-
-      Candidate-model record. Declared inputs and scope fences in the
-      project card are part of the formalization claim. Cold-front
-      impedance boxes are declared inputs from the real-error record
-      based on Vikhlinin, Markevitch and Murray 2001 (A3667) and
-      Sonkamble et al. 2024, arXiv:2404.19549 (RXCJ0352.9+1941),
-      propagated as hard boxes, not posteriors.
+      Published CC BY PDF, cited for background and declared inputs
+      only. This original Lean development does not formalize the
+      PDF as a whole, and the PDF license is not the Lean license;
+      the Lean code is Apache-2.0 under the project card.
+  - title: "A Moving Cold Front in the Intergalactic Medium of A3667"
+    authors: ["A. Vikhlinin", "M. Markevitch", "S. S. Murray"]
+    id: "https://doi.org/10.1086/320078"
+    type: "paper"
+    relationship: "uses"
+    note: >-
+      ApJ 551, 160 (2001). The A3667 impedance box
+      z in [2139/1000, 3605/1000] is a declared input; the link
+      from the published density and temperature jumps to that
+      hard box is not proved in Lean. No posterior is claimed.
+  - title: "Cool-core, X-ray cavities and cold front revealed in RXCJ0352.9+1941 cluster by Chandra and GMRT observations"
+    authors: ["S. S. Sonkamble", "S. K. Kadam", "Surajit Paul", "M. B. Pandge", "P. K. Pawar", "M. K. Patil"]
+    id: "arXiv:2404.19549"
+    type: "paper"
+    relationship: "uses"
+    note: >-
+      Sonkamble et al. 2024. The RXCJ0352.9+1941 impedance box
+      z in [896/1000, 1226/1000] is a declared input; the link
+      from the published density and temperature values to that
+      hard box is not proved in Lean. Confidence levels differ
+      between the cold-front sources; no posterior is claimed.
 
 classification:
   msc2020: ["81Q05", "35P25"]
@@ -110,7 +129,8 @@ automation:
         Joseph Bolle directed the research and selected the model.
     - method: "agent"
       tool_setup: >-
-        AI assisted with the Lean formalization, audit, and LeanPool port.
+        Kai (AI assistant) assisted Joseph Bolle with the original
+        Lean formalization, audit, and LeanPool port.
   notes: >-
     Mixed provenance. Joseph Bolle is responsible for the submission.
 
@@ -121,6 +141,9 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: >-
-    Challenge statements restate main declarations with exact binders
-    and hypotheses. Submission differs only in proof terms.
-    Pool-toolchain and linter checks remain for the pool checkout.
+    Challenge and Submission use the same declaration names, the
+    standard challenge_pair command, shared direct imports, and
+    identical explicit forall telescopes; Submission differs only
+    by replacing sorry with a single identifier naming the original
+    theorem. Pool-toolchain and linter checks remain for the pool
+    checkout.

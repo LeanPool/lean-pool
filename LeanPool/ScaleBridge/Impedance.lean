@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
@@ -33,19 +34,32 @@ the bounce unchanged. Rescaling width at fixed carrier moves
 alone does not move `R`; `k*w` does, and the carrier scale is
 exactly what the bridge still owes.
 
-Measured-tie fences: the A3667 impedance box
-`z` in `[2139/1000, 3605/1000]` and the RXCJ0352.9+1941 box
-`z` in `[896/1000, 1226/1000]` are declared inputs from the
-cold-front real-error record (published density and
-temperature jumps propagated as hard boxes; see README).
-Theorems conditional on those boxes say every attenuated
-A3667 bounce is below `57/100`, and the RXCJ0352 sign is not
-determined by its box. No measured reflection is claimed.
+Signed bounce: `rSharp z = (z - 1) / (z + 1)` is signed,
+not an absolute value or reflected energy. For `z > 0` it
+is positive exactly when `z > 1`, negative exactly when
+`z < 1`, and zero exactly when `z = 1`. In particular the
+signed value `rSharp z = 3/100` holds exactly when
+`z = 103/97`; three percent is a condition on the outside
+medium matching the inside impedance to about six percent
+and does not follow from carbon composition alone.
 
-Carbon fence: `R = 3/100` holds exactly when `z = 103/97`.
-Three percent is a condition on the outside medium matching
-the inside impedance to about six percent; it does not follow
-from carbon composition alone.
+Cold-front declared inputs: the A3667 impedance box
+`z` in `[2139/1000, 3605/1000]` and the RXCJ0352.9+1941 box
+`z` in `[896/1000, 1226/1000]` are declared inputs. They are
+not derived or proved in Lean from the cited papers; the
+link from published density and temperature jumps to these
+hard boxes is an input to this module, with differing
+confidence levels in the sources and no posterior claimed.
+Citations: A3667, Vikhlinin, Markevitch and Murray, "A
+Moving Cold Front in the Intergalactic Medium of A3667",
+ApJ 551, 160 (2001), doi:10.1086/320078; RXCJ0352.9+1941,
+Sonkamble et al., "Cool-core, X-ray cavities and cold front
+revealed in RXCJ0352.9+1941 cluster by Chandra and GMRT
+observations", arXiv:2404.19549 (2024). Conditional on the
+declared boxes, every attenuated A3667 signed bounce is
+positive and below `57/100`, while the RXCJ0352.9+1941
+signed bounce lies in `(-7/100, 11/100)` and its sign is
+not determined. No measured reflection is claimed.
 -/
 
 namespace LeanPool.ScaleBridge
@@ -54,7 +68,8 @@ public section
 
 /-! ## Sharp bounce from impedance ratio -/
 
-/-- Sharp-interface bounce from impedance ratio `z`. -/
+/-- Signed sharp-interface bounce from impedance ratio `z`:
+positive for `z > 1`, negative for `0 < z < 1`. -/
 @[expose] def rSharp (z : Rat) : Rat := (z - 1) / (z + 1)
 
 /-- Impedance ratio read back from a bounce value. -/
@@ -517,7 +532,9 @@ theorem a3667_sharp_band {z : Rat}
         grind
       grind
 
-/-- Every attenuated A3667 bounce, at every nonnegative load,
+/-- Every attenuated A3667 signed bounce, conditional on the
+declared impedance box cited in the module header (Vikhlinin,
+Markevitch and Murray 2001), at every nonnegative load,
 is positive and below `57 / 100`. Boundary width and scatter
 cannot raise it to `57 / 100`; a measured coherent bounce at
 or above `57 / 100` falsifies the declared box or the
@@ -550,7 +567,8 @@ theorem measured_57_forces_above_box {z t : Rat}
     grind
   · grind
 
-/-- RXCJ0352.9+1941 over its declared box: bounce in
+/-- RXCJ0352.9+1941 over its declared box, cited in the module
+header (Sonkamble et al. 2024): signed bounce in
 `(-7/100, 11/100)`, reflected energy below `121/10000`, and
 sign not determined — the box endpoints themselves are
 opposite-sign witnesses. An energy measurement decides

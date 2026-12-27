@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
@@ -14,7 +15,14 @@ public import LeanPool.ScaleBridge.ThreeFront
 Candidate only. Claims only what is proved below.
 Lean core only (`Rat`), no Mathlib.
 
-Declared inputs from the scale-bridge record: canonical
+Background only: Joseph Bolle, "The Scale Bridge Problem
+in the Superfluid Bubble Universe: From Lattice Mass to
+Physical Mass", Zenodo DOI 10.5281/zenodo.24612245. That
+published PDF is CC BY; it is cited for background and
+declared inputs only. This original Lean development does
+not formalize the PDF as a whole.
+
+Declared inputs from that background record: canonical
 lattice mass `19` in native units; electron mass
 `511 / 1000` MeV presently an anchor setting the physical
 scale, not an output; sector forms `rA(x) = (511/1000) * x`
