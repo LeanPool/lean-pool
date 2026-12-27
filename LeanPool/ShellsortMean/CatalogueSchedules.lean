@@ -130,6 +130,7 @@ theorem mixture_energy {n : ℕ} (p : RankPlacement n) (g₁ g₂ : ℕ)
     _ ≤ (ε + δ) * Q + fee := by
       nlinarith only [mul_nonneg hp (add_nonneg (mul_nonneg eps Qpos) fee_pos)]
 
+/-- The table of ratio-eight blocks, executed from largest to smallest and ending in gap one. -/
 def eightTable (pick : Choices) : ℕ → PositiveWord
   | 0 => [⟨1, by decide⟩]
   | k + 1 => firstGap (k + 1) :: secondGap (k + 1) :: thirdGap pick (k + 1) :: eightTable pick k
