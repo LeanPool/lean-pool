@@ -1,0 +1,161 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Two coupled carriers: avoided-crossing gap, mixing ratios and weights, transfer amplitude, resonance width, decoupling, identifiability, and falsification thresholds"
+  description: >-
+    Exact rational formalization of a specified two-carrier system (bare
+    levels m+d, m-d, signed coupling g): eigenvalues through the
+    discriminant, avoided-crossing gap floor with equality exactly at
+    resonance, level repulsion, orthogonal mixing ratios, carrier weights,
+    squared transfer amplitude and oscillation bounds, resonance width,
+    decoupling enclosures, gap non-identifiability and joint
+    identifiability, and falsification thresholds. Squared quantities
+    throughout; the discriminant root is a declared rational s.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Main-paper background, CC BY 4.0, distinct from this Apache-2.0 Lean
+      source by Joe Bolle with Kai. The two-carrier system is a specified
+      model in that setting; the spectral, mixing, transfer,
+      identifiability, and falsification layer is a declared-model
+      extension. That any physical carrier pair is this system, and what
+      forces centre m, detuning d, and coupling g, remain open in the record
+      and are not claimed here.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, Apache-2.0,
+      distinct from this project; Partin is not a coauthor here, and
+      derivation of the two-carrier parameters from C19 dynamics is not
+      claimed.
+
+classification:
+  msc2020: ["81Q05", "82B20"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate model
+    only. Parameters m, d, g and the discriminant root s are declared
+    inputs; conclusions hold for any declared root. No square root,
+    trigonometry, or floating point: gap and amplitude are squared
+    quantities and the oscillation factor is a declared rational in [0,1].
+    No readout or gradient content: that is SectorReadout and
+    DensityGradient.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.TwoCarrierMixing.eigenvalues_characterization"
+      file: "LeanPool/TwoCarrierMixing/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.trace_and_product"
+      file: "LeanPool/TwoCarrierMixing/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.root_enclosures"
+      file: "LeanPool/TwoCarrierMixing/Gap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.avoided_crossing_gap"
+      file: "LeanPool/TwoCarrierMixing/Gap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.no_crossing_degeneracy"
+      file: "LeanPool/TwoCarrierMixing/Gap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.level_repulsion"
+      file: "LeanPool/TwoCarrierMixing/Gap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.mixing_ratio_orthogonality"
+      file: "LeanPool/TwoCarrierMixing/Mixing.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.mixing_weights"
+      file: "LeanPool/TwoCarrierMixing/Mixing.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.mixing_ratio_bounds"
+      file: "LeanPool/TwoCarrierMixing/Mixing.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.transfer_amplitude_bounds"
+      file: "LeanPool/TwoCarrierMixing/Transfer.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.transfer_oscillation"
+      file: "LeanPool/TwoCarrierMixing/Transfer.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.resonance_width"
+      file: "LeanPool/TwoCarrierMixing/Transfer.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.decoupling_limits"
+      file: "LeanPool/TwoCarrierMixing/Transfer.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.gap_not_identifiable"
+      file: "LeanPool/TwoCarrierMixing/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.joint_identifiability"
+      file: "LeanPool/TwoCarrierMixing/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.falsification_thresholds"
+      file: "LeanPool/TwoCarrierMixing/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoCarrierMixing.capstone_two_carrier_mixing"
+      file: "LeanPool/TwoCarrierMixing/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) assisted with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared model assumptions. The system is
+    specified, not derived: centre, detuning, and coupling are free rational
+    parameters, and the oscillation factor is a declared squared-sine value
+    rather than a formalized trigonometric function. Signed detuning,
+    coupling, and mixing ratios are signed throughout; gap and amplitude are
+    squared quantities, so every threshold is stated in squared form.
+    Overlap with SectorReadout and DensityGradient: those projects prove
+    readout theory and density-gradient gate theory; this project contains
+    no readout and no gradient and re-proves none of their mains.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with their exact
+    binders and hypotheses. Submission differs from Challenge only in
+    proof terms and imports the core modules directly. Imports lists
+    the root, core modules, and Submission, excluding Challenge. Root
+    module is doc-only.
