@@ -13,7 +13,8 @@ summary: >-
   declared rate plus offset over d, so discrepancy falls in
   exact inverse proportion to distance, keeps one sign, and
   cannot be constant at two distinct distances for nonzero
-  offset. Readouts at two distinct distances identify rate and
+  offset. Exact rational readouts at two distinct positive
+  distances identify the signed rate and
   offset exactly and uniquely; a third readout is consistent
   iff an exact cross condition holds. Offset relaxation
   evolution has exact closed forms, attains every tolerance at
@@ -97,7 +98,7 @@ main_results:
       Exact closed forms for offset, discrepancy, apparent rate at every iterate, one-step factor, and total discrepancy summed over first n steps at nonzero gain.
   - declaration: LeanPool.HubbleInterfaceReadout.evolution_distance_ratio_invariant
     informal: >-
-      Distance-weighted discrepancy is the same offset at both distances at every iterate; apparent difference and discrepancy ratio across distances exact and time-invariant while offset nonzero.
+      Distance-weighted discrepancy is the same evolving offset at both distances at every iterate; the apparent-rate difference is that offset times the reciprocal-distance difference, so it evolves with the offset, while the ratio of the two nonzero discrepancies is the inverse distance ratio at every iterate.
   - declaration: LeanPool.HubbleInterfaceReadout.tolerance_attainment_evolution
     informal: >-
       Gain strictly between zero and two attains every declared tolerance for discrepancy and offset after finitely many steps.
