@@ -15,11 +15,21 @@ summary: >-
   softens the effective ratio, transmitted sine falls below
   sharp, critical sine rises above sharp, and past the exact
   elimination width every incident sine transmits. Interval
-  readouts force sharp bounds with endpoints attained, the
-  sine ramp crosses the critical sine in finite steps with
-  exact accumulation, and driven targets are attained
-  uniquely. Scaling regimes, obstructions, and exact kill
-  criteria are proved. C19 foundation is Greg D. Partin's
+  readouts force sharp attainable width bounds after
+  intersecting the readout interval with the positive
+  feasible range at most the sharp sine, endpoints and every
+  width between attained. The unbounded sine ramp crosses
+  the critical sine in finite steps with a first crossing;
+  bounded samples at sine at most one all transmit when the
+  critical sine is at least one, and can exceed it only when
+  it is below one and the step does not jump over the
+  window. Accumulated transmitted sine is exact and bounded
+  by the step count over feasible samples. A driven width
+  target below the sharp sine is attained by a unique
+  positive width; driven ratio and sine statements are
+  conditional uniqueness only, with no existence claimed.
+  Scaling regimes, obstructions, and exact kill criteria are
+  proved. C19 foundation is Greg D. Partin's
   construction, credited distinctly, not a coauthor, no C19
   result used. Candidate model only; physical realization
   remains open.
@@ -40,11 +50,13 @@ source:
   url: https://github.com/malahydeal/lean-pool
   github_repo: malahydeal/lean-pool
   branch: malahydeal/critical-angle-interface
-  license: Apache-2.0
+  revision: 3c058f0f9e5c3602045ca53e6597c82f2ec34632
+
+license: Apache-2.0
 
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
   AI provenance: Joe Bolle directed the research, designed and
@@ -96,7 +108,7 @@ main_results:
       critical sine at least one iff width past elimination threshold; past it every incident sine transmits, below it grazing sine reflects totally.
   - declaration: LeanPool.CriticalAngleInterface.ratio_closure_exact
     informal: >-
-      transmitted-sine ratio equals incident-sine ratio, three-sine closure to one, difference and margin-difference exact.
+      for positive incident sines only, transmitted-sine ratio equals incident-sine ratio with width cancelling, so the ratio carries no width information; three-sine closure to one, difference and margin-difference exact.
   - declaration: LeanPool.CriticalAngleInterface.width_identification
     informal: >-
       readout recovers width, ratio, and incident sine exactly; width unique from readout.
@@ -105,28 +117,28 @@ main_results:
       transmitted sine below or at target iff width past or at exact threshold; feasibility threshold restated.
   - declaration: LeanPool.CriticalAngleInterface.interval_readout_bounds
     informal: >-
-      interval readout forces width into sharp reversed bounds, endpoints attained, span exact.
+      interval readout forces width into sharp attainable bounds after intersecting the readout interval with the positive feasible range at most the sharp sine; lower bound is the raw inverse endpoint cut off at zero, both endpoints and every width between attained by feasible readouts, span exact in the feasible-endpoint regime.
   - declaration: LeanPool.CriticalAngleInterface.interval_width_bounds
     informal: >-
       interval width forces transmitted sine into sharp reversed bounds, endpoints attained, span exact.
   - declaration: LeanPool.CriticalAngleInterface.interval_common_width
     informal: >-
-      two interval readouts share the common width; disjoint recovered intervals falsify with errors included.
+      two interval readouts share the common width in both sharp attainable intervals, lower bounds cut off at zero; disjoint sharp intervals falsify with errors included.
   - declaration: LeanPool.CriticalAngleInterface.evolution_closed_form
     informal: >-
-      sine ramp closed form, strictly increasing, crosses and stays past critical sine in finite steps, margin sign flips at crossing.
+      unbounded sine ramp closed form, strictly increasing, crosses and stays past critical sine in finite steps with a first crossing, margin sign flips at crossing; bounded samples at sine at most one all transmit when critical sine is at least one, exceed it only when it is below one, attain a bounded exceedance when the step does not jump over the window, and can miss it entirely by jumping over.
   - declaration: LeanPool.CriticalAngleInterface.accumulation_exact
     informal: >-
-      accumulated transmitted sine exact closed form, softening times sharp accumulation, nonnegative, below sharp at positive steps.
+      accumulated transmitted sine exact closed form, softening times sharp accumulation, nonnegative, below sharp at positive steps; bounded by step count when every accumulated sample is feasible, in particular over bounded samples when critical sine is at least one.
   - declaration: LeanPool.CriticalAngleInterface.tolerance_attainment
     informal: >-
-      width attains every transmitted-sine tolerance, margin tolerance, and critical-sine bound; wider reads smaller.
+      some width attains every transmitted-sine tolerance, margin tolerance, and critical-sine bound, existence only with no uniqueness claimed; wider reads smaller.
   - declaration: LeanPool.CriticalAngleInterface.finite_arrival_obstruction
     informal: >-
       exact ramp arrival at critical sine characterized; starting past critical never arrives, margin negative throughout.
   - declaration: LeanPool.CriticalAngleInterface.driven_attainment
     informal: >-
-      driven width target attained uniquely and positively; ratio and sine targets attained uniquely.
+      driven width target below the sharp sine is attained by a unique positive width; ratio and sine driven statements are conditional uniqueness only, any two attaining values equal, with no existence claimed for them.
   - declaration: LeanPool.CriticalAngleInterface.ratio_regimes
     informal: >-
       ratio at most one always transmits, unit ratio sharp critical one, zero width sharp, zero sine margin one, elimination width sign exact.
@@ -141,7 +153,7 @@ main_results:
       kill criteria exact: critical ratio, closure, recovered width constant, margin identity, feasibility and elimination thresholds. Mismatch kills, no refit.
   - declaration: LeanPool.CriticalAngleInterface.capstone_critical_angle_interface
     informal: >-
-      capstone: transmitted sine below sharp, critical above sharp, feasibility iff, width identification, elimination. Candidate only.
+      capstone conjunction of separate facts, not a single equivalence: transmitted sine below sharp, critical above sharp, feasibility iff as its only iff component, width identification, elimination implication, margin identity. Candidate only.
 
 tags:
   - mathematical-physics
