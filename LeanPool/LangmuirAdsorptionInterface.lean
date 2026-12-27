@@ -29,6 +29,9 @@ Main declarations: `LeanPool.LangmuirAdsorptionInterface.coverage_profile_exact`
   `LeanPool.LangmuirAdsorptionInterface.interval_width_bounds`,
   `LeanPool.LangmuirAdsorptionInterface.interval_common_width`,
   `LeanPool.LangmuirAdsorptionInterface.interval_common_width_iff`,
+  `LeanPool.LangmuirAdsorptionInterface.calibrated_load_width_recovery`,
+  `LeanPool.LangmuirAdsorptionInterface.calibrated_load_width_band_iff`,
+  `LeanPool.LangmuirAdsorptionInterface.calibrated_width_band_iff`,
   `LeanPool.LangmuirAdsorptionInterface.displacement_evolution`,
   `LeanPool.LangmuirAdsorptionInterface.crossing_evolution`,
   `LeanPool.LangmuirAdsorptionInterface.accumulation_exact`,
@@ -72,6 +75,10 @@ the original formalization. The [Lean Pool review-response extension][joint-widt
 adds the exact nonnegative-width criterion. Positive width is unique for an
 empty target above its sharp share and below one, or for a positive
 total or species-one target below its sharp share.
+Two empty shares at the same width, before and after a known positive
+increment to the first load, determine the width and the original total
+load. For band data, the same odds calculation yields an exact interval
+for the attenuated total load at each nonnegative width.
 Background: Joseph Bolle, Zenodo DOI
 10.5281/zenodo.24525538, CC BY 4.0, distinct from
 this Apache-2.0 source. C19 foundation is Greg D.

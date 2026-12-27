@@ -20,6 +20,8 @@ their endpoint values. The selectivity ratio stays exact. Two load systems share
 exactly when their inverse readout intervals overlap
 at a nonnegative width. The endpoints of the clipped
 intersection are attained whenever it is nonempty.
+A calibrated increment to one load gives an exact joint recovery criterion for
+width and total load from two empty-share measurements.
 -/
 
 namespace LeanPool.LangmuirAdsorptionInterface
@@ -309,6 +311,193 @@ theorem interval_empty_width_traps
     cover1_antitone_width hH hs1 ha hb h,
     cover2_antitone_width hH hs1 ha hb h⟩
 
-end
+/-! ## Recovery after a calibrated load increment -/
 
+/-- The occupied-to-empty odds associated with an empty share. -/
+@[expose] def emptyOdds (empty : Rat) : Rat :=
+  (1 - empty) / empty
+
+private theorem emptyOdds_le_iff {first second : Rat}
+    (firstPositive : 0 < first) (secondPositive : 0 < second) :
+    emptyOdds first ≤ emptyOdds second ↔ second ≤ first := by
+  unfold emptyOdds
+  rw [div_le_iff_of_pos firstPositive]
+  have rearranged : (1 - second) / second * first = (1 - second) * first / second := by
+    have secondNonzero : second ≠ 0 := by grind
+    grind
+  rw [rearranged, le_div_iff_of_pos secondPositive]
+  grind
+
+private theorem emptyOdds_emptyShare {H sigma a b : Rat} (scalePositive : 0 < H)
+    (widthNonnegative : 0 ≤ sigma) (firstPositive : 0 < a) (secondPositive : 0 < b) :
+    emptyOdds (emptyShare H sigma a b) = soft H sigma * (a + b) := by
+  have denominator := denom_pos_of_nonneg scalePositive widthNonnegative
+    (by grind : 0 ≤ a) (by grind : 0 ≤ b)
+  unfold emptyOdds emptyShare soft
+  have widthSum : 0 < H + sigma := by grind
+  have denominatorNonzero : denom H sigma a b ≠ 0 := by grind
+  have widthSumNonzero : H + sigma ≠ 0 := by grind
+  unfold denom at denominatorNonzero ⊢
+  grind
+
+private theorem emptyShareInBand_iff_odds {H sigma a b low high : Rat}
+    (scalePositive : 0 < H) (widthNonnegative : 0 ≤ sigma)
+    (firstPositive : 0 < a) (secondPositive : 0 < b)
+    (lowPositive : 0 < low) (highPositive : 0 < high) :
+    emptyShareInBand H sigma a b low high ↔
+      emptyOdds high ≤ soft H sigma * (a + b) ∧
+      soft H sigma * (a + b) ≤ emptyOdds low := by
+  have denominator := denom_pos_of_nonneg scalePositive widthNonnegative
+    (by grind : 0 ≤ a) (by grind : 0 ≤ b)
+  have sharePositive : 0 < emptyShare H sigma a b :=
+    div_pos_of_pos_of_pos (by grind : 0 < H + sigma) denominator
+  rw [← emptyOdds_emptyShare scalePositive widthNonnegative firstPositive secondPositive]
+  unfold emptyShareInBand
+  rw [(emptyOdds_le_iff highPositive sharePositive),
+    (emptyOdds_le_iff sharePositive lowPositive), and_comm]
+
+/-- Raise the first load by a known positive increment and measure the empty share again.
+For each nonnegative width the theorem gives exactly the feasible interval of attenuated
+total loads. Every point of the interval is realized by positive loads. -/
+theorem calibrated_load_width_band_iff {H sigma increment total lower upper raisedLower
+    raisedUpper : Rat} (scalePositive : 0 < H) (widthNonnegative : 0 ≤ sigma)
+    (incrementPositive : 0 < increment) (lowerPositive : 0 < lower)
+    (lowerLeUpper : lower ≤ upper) (upperLtOne : upper < 1)
+    (raisedLowerPositive : 0 < raisedLower) (raisedLowerLeUpper : raisedLower ≤ raisedUpper) :
+    let factor := soft H sigma
+    (∃ a b : Rat, 0 < a ∧ 0 < b ∧ a + b = total ∧
+      emptyShareInBand H sigma a b lower upper ∧
+      emptyShareInBand H sigma (a + increment) b raisedLower raisedUpper) ↔
+    max (emptyOdds upper) (emptyOdds raisedUpper - factor * increment) ≤ factor * total ∧
+      factor * total ≤ min (emptyOdds lower) (emptyOdds raisedLower - factor * increment) := by
+  have upperPositive : 0 < upper := by grind
+  have raisedUpperPositive : 0 < raisedUpper := by grind
+  have oddsPositive : 0 < emptyOdds upper :=
+    div_pos_of_pos_of_pos (by grind : 0 < 1 - upper) upperPositive
+  have firstBand {a b : Rat} (firstPositive : 0 < a) (secondPositive : 0 < b) :=
+    emptyShareInBand_iff_odds scalePositive widthNonnegative firstPositive secondPositive
+      lowerPositive upperPositive
+  have raisedBand {a b : Rat} (firstPositive : 0 < a) (secondPositive : 0 < b) :=
+    emptyShareInBand_iff_odds scalePositive widthNonnegative
+      (by grind : 0 < a + increment) secondPositive raisedLowerPositive raisedUpperPositive
+  dsimp only
+  rw [max_le_iff, le_min_iff]
+  constructor
+  · rintro ⟨a, b, ha, hb, totalEq, baselineFits, raisedFits⟩
+    have baselineBounds := (firstBand ha hb).mp baselineFits
+    have raisedBounds := (raisedBand ha hb).mp raisedFits
+    have shifted : soft H sigma * (a + increment + b) =
+        soft H sigma * total + soft H sigma * increment := by rw [← totalEq]; ring
+    rw [totalEq] at baselineBounds
+    rw [shifted] at raisedBounds
+    grind
+  · intro bounds
+    have factorPositive : 0 < soft H sigma :=
+      div_pos_of_pos_of_pos scalePositive (by grind : 0 < H + sigma)
+    have productPositive : 0 < soft H sigma * total := by grind
+    have totalPositive : 0 < total := by
+      by_contra! nonpositive
+      have productNonpositive : soft H sigma * total ≤ 0 := by
+        calc
+          soft H sigma * total ≤ soft H sigma * 0 :=
+            Rat.mul_le_mul_of_nonneg_left nonpositive (by grind)
+          _ = 0 := by simp
+      grind
+    let half := total / 2
+    have halfPositive : 0 < half := div_pos_of_pos_of_pos totalPositive (by decide)
+    have totalEq : half + half = total := by dsimp [half]; ring
+    have shifted : soft H sigma * (half + increment + half) =
+        soft H sigma * total + soft H sigma * increment := by rw [← totalEq]; ring
+    refine ⟨half, half, halfPositive, halfPositive, totalEq, ?_, ?_⟩
+    · apply (firstBand halfPositive halfPositive).mpr
+      rw [totalEq]
+      grind
+    · apply (raisedBand halfPositive halfPositive).mpr
+      rw [shifted]
+      grind
+
+/-- Two exact empty shares separated by a known load increment determine both the width
+and the original total load. The odds difference is positive and bounded by the increment. -/
+theorem calibrated_load_width_recovery {H sigma a b increment : Rat}
+    (scalePositive : 0 < H) (widthNonnegative : 0 ≤ sigma)
+    (firstPositive : 0 < a) (secondPositive : 0 < b) (incrementPositive : 0 < increment) :
+    let baseline := emptyOdds (emptyShare H sigma a b)
+    let change := emptyOdds (emptyShare H sigma (a + increment) b) - baseline
+    0 < change ∧ change ≤ increment ∧
+      sigma = H * (increment / change - 1) ∧ a + b = increment * baseline / change := by
+  dsimp only
+  rw [emptyOdds_emptyShare scalePositive widthNonnegative firstPositive secondPositive,
+    emptyOdds_emptyShare scalePositive widthNonnegative
+      (by grind : 0 < a + increment) secondPositive]
+  have change : soft H sigma * (a + increment + b) - soft H sigma * (a + b) =
+      soft H sigma * increment := by ring
+  rw [change]
+  have denominatorPositive : 0 < H + sigma := by grind
+  have factorPositive : 0 < soft H sigma :=
+    div_pos_of_pos_of_pos scalePositive denominatorPositive
+  have factorLeOne : soft H sigma ≤ 1 := by
+    unfold soft
+    rw [div_le_iff_of_pos denominatorPositive]
+    grind
+  refine ⟨Rat.mul_pos factorPositive incrementPositive, ?_, ?_, ?_⟩
+  · simpa only [one_mul] using
+      Rat.mul_le_mul_of_nonneg_right factorLeOne (by grind : 0 ≤ increment)
+  · unfold soft
+    have denominatorNonzero : H + sigma ≠ 0 := by grind
+    have scaleNonzero : H ≠ 0 := by grind
+    have incrementNonzero : increment ≠ 0 := by grind
+    grind
+  · have factorNonzero : soft H sigma ≠ 0 := by grind
+    have incrementNonzero : increment ≠ 0 := by grind
+    grind
+
+/-- The two measured bands at a known load increment are compatible at a nonnegative
+width precisely when its attenuated increment lies between the two extreme odds gaps. -/
+theorem calibrated_width_band_iff {H sigma increment lower upper raisedLower
+    raisedUpper : Rat} (scalePositive : 0 < H) (widthNonnegative : 0 ≤ sigma)
+    (incrementPositive : 0 < increment) (lowerPositive : 0 < lower)
+    (lowerLeUpper : lower ≤ upper) (upperLtOne : upper < 1)
+    (raisedLowerPositive : 0 < raisedLower) (raisedLowerLeUpper : raisedLower ≤ raisedUpper) :
+    let shift := soft H sigma * increment
+    (∃ a b : Rat, 0 < a ∧ 0 < b ∧ emptyShareInBand H sigma a b lower upper ∧
+      emptyShareInBand H sigma (a + increment) b raisedLower raisedUpper) ↔
+    emptyOdds raisedUpper - emptyOdds lower ≤ shift ∧
+      shift ≤ emptyOdds raisedLower - emptyOdds upper := by
+  let factor := soft H sigma
+  let low := max (emptyOdds upper) (emptyOdds raisedUpper - factor * increment)
+  let high := min (emptyOdds lower) (emptyOdds raisedLower - factor * increment)
+  have joint (total : Rat) :
+      (∃ a b : Rat, 0 < a ∧ 0 < b ∧ a + b = total ∧
+        emptyShareInBand H sigma a b lower upper ∧
+        emptyShareInBand H sigma (a + increment) b raisedLower raisedUpper) ↔
+      low ≤ factor * total ∧ factor * total ≤ high :=
+    calibrated_load_width_band_iff scalePositive widthNonnegative incrementPositive
+      lowerPositive lowerLeUpper upperLtOne raisedLowerPositive raisedLowerLeUpper
+  have factorPositive : 0 < factor :=
+    div_pos_of_pos_of_pos scalePositive (by grind : 0 < H + sigma)
+  have factorNonzero : factor ≠ 0 := by grind
+  have baselineOrder : emptyOdds upper ≤ emptyOdds lower :=
+    (emptyOdds_le_iff (by grind : 0 < upper) lowerPositive).mpr lowerLeUpper
+  have raisedOrder : emptyOdds raisedUpper ≤ emptyOdds raisedLower :=
+    (emptyOdds_le_iff (by grind : 0 < raisedUpper) raisedLowerPositive).mpr
+      raisedLowerLeUpper
+  have overlap : low ≤ high ↔ emptyOdds raisedUpper - emptyOdds lower ≤ factor * increment ∧
+      factor * increment ≤ emptyOdds raisedLower - emptyOdds upper := by
+    dsimp only [low, high]
+    rw [max_le_iff, le_min_iff, le_min_iff]
+    grind
+  change _ ↔ emptyOdds raisedUpper - emptyOdds lower ≤ factor * increment ∧
+    factor * increment ≤ emptyOdds raisedLower - emptyOdds upper
+  rw [← overlap]
+  constructor
+  · rintro ⟨a, b, ha, hb, first, second⟩
+    obtain ⟨lowerBound, upperBound⟩ := (joint (a + b)).mp ⟨a, b, ha, hb, rfl, first, second⟩
+    exact le_trans lowerBound upperBound
+  · intro endpoints
+    have loadAttains : factor * (low / factor) = low := by grind
+    obtain ⟨a, b, ha, hb, -, first, second⟩ := (joint (low / factor)).mpr
+      ⟨by rw [loadAttains], by rwa [loadAttains]⟩
+    exact ⟨a, b, ha, hb, first, second⟩
+
+end
 end LeanPool.LangmuirAdsorptionInterface

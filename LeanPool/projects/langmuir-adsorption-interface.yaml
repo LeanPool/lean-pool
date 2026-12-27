@@ -16,6 +16,10 @@ summary: >-
   when the intersection is nonempty. The project also proves width identification
   at fixed positive scale and loads, attainable target ranges, eventual ramp
   inequalities, and readout obstructions.
+  A known positive increment to one load also permits joint recovery of width
+  and the original total load from two empty shares. For interval measurements,
+  the intersection of the baseline odds band and the shifted raised-load odds
+  band gives exactly the admissible attenuated total loads at each width.
 
 branch: mathematical physics
 
@@ -68,6 +72,9 @@ main_declarations:
   - LeanPool.LangmuirAdsorptionInterface.interval_width_bounds
   - LeanPool.LangmuirAdsorptionInterface.interval_common_width
   - LeanPool.LangmuirAdsorptionInterface.interval_common_width_iff
+  - LeanPool.LangmuirAdsorptionInterface.calibrated_load_width_recovery
+  - LeanPool.LangmuirAdsorptionInterface.calibrated_load_width_band_iff
+  - LeanPool.LangmuirAdsorptionInterface.calibrated_width_band_iff
   - LeanPool.LangmuirAdsorptionInterface.displacement_evolution
   - LeanPool.LangmuirAdsorptionInterface.crossing_evolution
   - LeanPool.LangmuirAdsorptionInterface.accumulation_exact
@@ -118,6 +125,15 @@ main_results:
       exists precisely when the larger lower bound, clipped at zero, is at most the
       smaller upper bound. Both bounds and every width between them are then attained,
       including zero for the sharp boundary.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.calibrated_load_width_recovery
+    informal: >-
+      At known positive scale and positive loads, measure the empty share before and after a known positive increment to the first load at the same nonnegative width. The resulting positive odds difference recovers both the width and the original total load by explicit rational formulas.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.calibrated_load_width_band_iff
+    informal: >-
+      At known positive scale and a fixed nonnegative width, the baseline and raised-load empty-share bands give two intervals for the attenuated total load after shifting the raised-load odds by the calibrated increment times the attenuation. Their overlap is exact: every point is realizable by positive first and second loads.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.calibrated_width_band_iff
+    informal: >-
+      At positive scale and calibrated increment, a nonnegative width fits the two ordered positive empty-share bands precisely when the attenuated increment lies between the two extreme odds gaps. The baseline upper endpoint is below one. The original positive loads are existentially quantified.
   - declaration: LeanPool.LangmuirAdsorptionInterface.displacement_evolution
     informal: >-
       With positive scale, width, initial loads and increment, the load ramp lowers species-two and empty shares at every step while raising species-one and total coverage. Shares sum to one and the selectivity ratio tracks the load ratio.
@@ -132,7 +148,10 @@ main_results:
       For positive scale, width, initial loads and increment, accumulated total coverage advances by that step’s coverage, is monotone, and lies between step count times initial coverage and step count.
   - declaration: LeanPool.LangmuirAdsorptionInterface.tolerance_attainment
     informal: >-
-      every tolerance attained: wide width small total and species one, empty near one; narrow width total near sharp.
+      At positive scale and loads, each positive tolerance gives four separately
+      attained bounds at positive widths: total coverage below tolerance, species-one
+      coverage below tolerance, empty share above one minus tolerance, and total
+      coverage above the sharp total minus tolerance.
   - declaration: LeanPool.LangmuirAdsorptionInterface.finite_arrival_obstruction
     informal: >-
       At positive scale, width and loads, the empty share is nonzero, total coverage differs from one, and species one and species two have nonzero coverage. Species-one, total, and empty shares differ from their sharp counterparts.

@@ -206,6 +206,45 @@ public theorem interval_common_width_iff_challenge :
       emptyShareInBand H sigma c d f1 f2) ↔ lower ≤ upper) :=
   interval_common_width_iff
 
+public theorem calibrated_load_width_recovery_challenge :
+    ∀ {H sigma a b increment : Rat}
+    (_scalePositive : 0 < H) (_widthNonnegative : 0 ≤ sigma)
+    (_firstPositive : 0 < a) (_secondPositive : 0 < b) (_incrementPositive : 0 < increment),
+    let baseline := emptyOdds (emptyShare H sigma a b)
+    let change := emptyOdds (emptyShare H sigma (a + increment) b) - baseline
+    0 < change ∧ change ≤ increment ∧
+      sigma = H * (increment / change - 1) ∧ a + b = increment * baseline / change :=
+  calibrated_load_width_recovery
+
+public theorem calibrated_load_width_band_iff_challenge :
+    ∀ {H sigma increment total lower upper raisedLower
+    raisedUpper : Rat}
+    (_scalePositive : 0 < H) (_widthNonnegative : 0 ≤ sigma)
+    (_incrementPositive : 0 < increment) (_lowerPositive : 0 < lower)
+    (_lowerLeUpper : lower ≤ upper) (_upperLtOne : upper < 1)
+    (_raisedLowerPositive : 0 < raisedLower) (_raisedLowerLeUpper : raisedLower ≤ raisedUpper),
+    let factor := soft H sigma
+    (∃ a b : Rat, 0 < a ∧ 0 < b ∧ a + b = total ∧
+      emptyShareInBand H sigma a b lower upper ∧
+      emptyShareInBand H sigma (a + increment) b raisedLower raisedUpper) ↔
+    max (emptyOdds upper) (emptyOdds raisedUpper - factor * increment) ≤ factor * total ∧
+      factor * total ≤ min (emptyOdds lower) (emptyOdds raisedLower - factor * increment) :=
+  calibrated_load_width_band_iff
+
+public theorem calibrated_width_band_iff_challenge :
+    ∀ {H sigma increment lower upper raisedLower
+    raisedUpper : Rat}
+    (_scalePositive : 0 < H) (_widthNonnegative : 0 ≤ sigma)
+    (_incrementPositive : 0 < increment) (_lowerPositive : 0 < lower)
+    (_lowerLeUpper : lower ≤ upper) (_upperLtOne : upper < 1)
+    (_raisedLowerPositive : 0 < raisedLower) (_raisedLowerLeUpper : raisedLower ≤ raisedUpper),
+    let shift := soft H sigma * increment
+    (∃ a b : Rat, 0 < a ∧ 0 < b ∧ emptyShareInBand H sigma a b lower upper ∧
+      emptyShareInBand H sigma (a + increment) b raisedLower raisedUpper) ↔
+    emptyOdds raisedUpper - emptyOdds lower ≤ shift ∧
+      shift ≤ emptyOdds raisedLower - emptyOdds upper :=
+  calibrated_width_band_iff
+
 public theorem displacement_evolution_challenge :
     ∀ {H sigma a b d : Rat} (_hH : 0 < H)
     (_hs : 0 < sigma) (_ha : 0 < a) (_hb : 0 < b)

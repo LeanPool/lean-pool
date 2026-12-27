@@ -18,6 +18,10 @@ project:
     when the intersection is nonempty. The project also proves width identification
     at fixed positive scale and loads, attainable target ranges, eventual ramp
     inequalities, and readout obstructions.
+    A known positive increment to one load also permits joint recovery of width
+    and the original total load from two empty shares. For interval measurements,
+    the intersection of the baseline odds band and the shifted raised-load odds
+    band gives exactly the admissible attenuated total loads at each width.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -129,6 +133,18 @@ status:
       file: "LeanPool/LangmuirAdsorptionInterface/Interval.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.calibrated_load_width_recovery"
+      file: "LeanPool/LangmuirAdsorptionInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.calibrated_load_width_band_iff"
+      file: "LeanPool/LangmuirAdsorptionInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.calibrated_width_band_iff"
+      file: "LeanPool/LangmuirAdsorptionInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.LangmuirAdsorptionInterface.displacement_evolution"
       file: "LeanPool/LangmuirAdsorptionInterface/Evolution.lean"
       sorry_count: 0
@@ -187,7 +203,9 @@ automation:
     AI provenance: Joe direction/design/review plus Kai
     formalization. Joe Bolle is responsible for the
     submission. The hourly review-response work supplied the joint-width
-    extension recorded separately in sources. Licenses distinct: this source Apache-2.0,
+    extension recorded separately in sources. This follow-up adds
+    the calibrated recovery and joint width-load band proofs. Licenses distinct:
+    this source Apache-2.0,
     the Zenodo background and adsorption reference CC BY 4.0,
     and the C19 foundation MIT.
 
