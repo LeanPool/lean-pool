@@ -1,0 +1,204 @@
+slug: buoyancy-draft-interface
+
+title: "Buoyancy draft interface: derived width law flips float"
+
+summary: >-
+  Exact rational formalization of a candidate layered specimen under
+  Archimedes balance, with the width law derived from mass composition and
+  the specified balance rather than stipulated. A specimen of height H
+  composed of bulk density a over thickness H - sigma and interface density
+  c over width sigma, in fluid of declared density f, satisfies the
+  specified balance f * d = mass; composition and balance derive a unique
+  equilibrium draft, mass and mean density affine in width, a critical width
+  where draft exactly meets specimen height, and a float verdict flip across
+  it while fluid density times draft stays pinned at composed mass. Draft
+  dynamics are driven by the imbalance itself, deriving the fixed point,
+  geometric approach, overshoot, and retreat. No added numbers: densities,
+  height, width, rate, initial draft, targets, interval bounds, scaling, and
+  tolerance are declared inputs; the only known relation used is the
+  buoyancy balance, with the buoyancy record cited qualitatively only, no
+  measured value used, and no DOI asserted. Physically admissible regimes
+  are characterized exactly: heavy interface sinks past critical width,
+  light interface flips the verdict the other way at the same critical
+  width, light-enough layers always float, dense layers never float, sharp
+  and full widths exact, and zero fluid density degenerate with no balance
+  draft at positive mass. Interval draft readouts are intersected with the
+  feasible specimen range, with sharp endpoints and every width between
+  attained. Declared draft, ramp, and accumulation dynamics are separate
+  from physical interpretation. C19 foundation is Greg D. Partin's
+  construction, credited distinctly, not a coauthor, no C19 result used.
+  Candidate model only; physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.BuoyancyDraftInterface
+
+authors:
+  - Joseph Bolle
+  - Kai
+
+source:
+  title: BuoyancyDraftInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joseph Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/buoyancy-draft-interface
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and selected the
+  model, and reviewed the result; Kai (AI) wrote most of the Lean proofs and
+  carried out the formalization and pool port. Joe Bolle is responsible for
+  the submission, on branch malahydeal/buoyancy-draft-interface of
+  malahydeal/lean-pool. Licenses distinct: this Lean source Apache-2.0;
+  background main paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19
+  foundation Greg D. Partin MIT, credited distinctly, not a coauthor, no C19
+  result used; buoyancy record cited qualitatively only, no measured value
+  used and no DOI asserted. No added numbers: declared inputs only. The
+  width law is derived from mass composition and the specified Archimedes
+  balance and imbalance dynamics, not stipulated, and admissible regimes are
+  characterized exactly.
+
+main_declarations:
+  - LeanPool.BuoyancyDraftInterface.buoyancy_profile_exact
+  - LeanPool.BuoyancyDraftInterface.derived_draft_law
+  - LeanPool.BuoyancyDraftInterface.threshold_regime_exact
+  - LeanPool.BuoyancyDraftInterface.width_flips_float
+  - LeanPool.BuoyancyDraftInterface.cross_readout_consistency
+  - LeanPool.BuoyancyDraftInterface.width_identification
+  - LeanPool.BuoyancyDraftInterface.interval_readout_bounds
+  - LeanPool.BuoyancyDraftInterface.interval_width_bounds
+  - LeanPool.BuoyancyDraftInterface.interval_common_width
+  - LeanPool.BuoyancyDraftInterface.draft_evolution
+  - LeanPool.BuoyancyDraftInterface.direction_evolution
+  - LeanPool.BuoyancyDraftInterface.accumulation_exact
+  - LeanPool.BuoyancyDraftInterface.tolerance_attainment
+  - LeanPool.BuoyancyDraftInterface.finite_arrival_obstruction
+  - LeanPool.BuoyancyDraftInterface.driven_attainment
+  - LeanPool.BuoyancyDraftInterface.admissible_regimes
+  - LeanPool.BuoyancyDraftInterface.scaling_regimes
+  - LeanPool.BuoyancyDraftInterface.degeneracy_obstruction
+  - LeanPool.BuoyancyDraftInterface.falsification_kill_criteria
+  - LeanPool.BuoyancyDraftInterface.capstone_buoyancy_draft
+
+main_results:
+  - declaration: LeanPool.BuoyancyDraftInterface.buoyancy_profile_exact
+    informal: >-
+      subcritical profile exact: mass and draft positive, draft below
+      specimen height, freeboard and reserve positive, balance pinned, mean
+      density below fluid, width recovered, imbalance zero at draft,
+      critical width inside specimen.
+  - declaration: LeanPool.BuoyancyDraftInterface.derived_draft_law
+    informal: >-
+      width law derived from mass composition and Archimedes balance: draft
+      is the unique balance solution, mass and mean density affine in width
+      as theorems, imbalance is fluid density times draft gap, step fixed
+      point and geometric factors, width recovered, marginal draft at
+      critical width.
+  - declaration: LeanPool.BuoyancyDraftInterface.threshold_regime_exact
+    informal: >-
+      float regimes exact both directions in draft, reserve, and freeboard
+      against critical width, with marginal draft exactly specimen height.
+  - declaration: LeanPool.BuoyancyDraftInterface.width_flips_float
+    informal: >-
+      heavy interface width flips the float verdict exactly at critical
+      width inside the specimen while fluid density times draft stays pinned
+      at composed mass on both sides.
+  - declaration: LeanPool.BuoyancyDraftInterface.cross_readout_consistency
+    informal: >-
+      two fluids sharing one width: both balances pinned at the same
+      composed mass, width recovered from each draft, denser fluid drafts
+      shallower, reserve difference exact, mean density read from either
+      balance.
+  - declaration: LeanPool.BuoyancyDraftInterface.width_identification
+    informal: >-
+      mass, draft, freeboard, reserve, and mean-density readouts each
+      identify width uniquely inside their domains, and recovered width
+      inverts both ways.
+  - declaration: LeanPool.BuoyancyDraftInterface.interval_readout_bounds
+    informal: >-
+      interval draft readout intersected with the feasible specimen range
+      forces sharp attainable width bounds, endpoints attained inside the
+      interval, and every width between attained by a feasible draft.
+  - declaration: LeanPool.BuoyancyDraftInterface.interval_width_bounds
+    informal: >-
+      width interval traps draft and mass above, reserve and freeboard
+      below, with float verdicts when the whole interval lies on one side of
+      critical width.
+  - declaration: LeanPool.BuoyancyDraftInterface.interval_common_width
+    informal: >-
+      two draft intervals sharing one width have overlapping sharp width
+      bounds trapping that width, and disjointness on either side is
+      excluded.
+  - declaration: LeanPool.BuoyancyDraftInterface.draft_evolution
+    informal: >-
+      draft evolution exact: geometric deviation and imbalance closed forms,
+      fixed point, zero-rate pinning, unit-rate arrival from the first step.
+  - declaration: LeanPool.BuoyancyDraftInterface.direction_evolution
+    informal: >-
+      direction regimes exact: admissible rates keep draft between start and
+      equilibrium from either side, width ramp crosses critical width in
+      finite steps and stays past, overshoot above unit rate, retreat below
+      zero rate.
+  - declaration: LeanPool.BuoyancyDraftInterface.accumulation_exact
+    informal: >-
+      accumulation exact: accumulated draft, accumulated imbalance, and
+      accumulated ramp width closed forms with exact step increments.
+  - declaration: LeanPool.BuoyancyDraftInterface.tolerance_attainment
+    informal: >-
+      every tolerance attained: draft and freeboard above any bound at wide
+      or narrow width, reserve below any bound, narrow positive width
+      drafting within tolerance of sharp; existence only.
+  - declaration: LeanPool.BuoyancyDraftInterface.finite_arrival_obstruction
+    informal: >-
+      exact arrival at equilibrium draft from the first step on iff unit
+      rate or starting at draft; otherwise never arrives; start exact.
+  - declaration: LeanPool.BuoyancyDraftInterface.driven_attainment
+    informal: >-
+      driven draft, mass, reserve, and freeboard targets each attained at a
+      unique width; uniqueness separate from existence.
+  - declaration: LeanPool.BuoyancyDraftInterface.admissible_regimes
+    informal: >-
+      admissible regimes exact: composed mass between bulk and interface
+      extremes, light-enough layers always float, dense layers never float,
+      light interface flips the verdict the other way at the same critical
+      width, sharp and full widths exact, zero fluid density degenerate with
+      no balance draft.
+  - declaration: LeanPool.BuoyancyDraftInterface.scaling_regimes
+    informal: >-
+      scaling exact: joint density scaling leaves draft and critical width
+      invariant, joint size scaling scales mass, draft, and critical width,
+      fluid scaling divides draft.
+  - declaration: LeanPool.BuoyancyDraftInterface.degeneracy_obstruction
+    informal: >-
+      no single draft, mass, or reserve readout across systems returns
+      width, by explicit witness pairs sharing every readout at different
+      widths.
+  - declaration: LeanPool.BuoyancyDraftInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: floating past critical width, sinking below it,
+      nonpositive draft at positive mass, recovered-width mismatch, and
+      disjoint common-width intervals each falsify; mismatch kills, no
+      refit.
+  - declaration: LeanPool.BuoyancyDraftInterface.capstone_buoyancy_draft
+    informal: >-
+      capstone conjunction: floats below critical width, balance pinned,
+      marginal draft at critical width, geometric evolution, unit-rate
+      arrival, width recovered, mean below fluid, degeneracy witness.
+      Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 76B45
+  - 35Q35
