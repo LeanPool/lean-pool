@@ -70,3 +70,13 @@ def observe {n : ℕ} (m : Machine n) (w : List Bool) :=
   (run m (some m.start) w).map m.output
 
 end Multinacci
+
+namespace Multinacci.Late
+
+/-- Count trailing ones, taking the incoming run length as the first argument. -/
+def phase : ℕ → List Bool → ℕ
+  | x, [] => x
+  | _, false :: p => phase 0 p
+  | x, true :: p => phase (x + 1) p
+
+end Multinacci.Late

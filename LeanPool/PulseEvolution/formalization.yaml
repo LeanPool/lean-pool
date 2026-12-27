@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Pulse evolution on a discrete harmonic chain: kick-drift iteration, recoil attainment, finite propagation, and modified-energy invariance"
+  description: >-
+    Rational kick–drift evolution for a finite free-end chain, with momentum conservation,
+    finite propagation, rigid translation, recoil attainment, and modified energy conservation
+    for nonzero site mass.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Pulse evolution on a discrete harmonic chain (original formalization)"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/95d173159c503720ff16eb9af0131a8153ac23d4/LeanPool/PulseEvolution"
+    type: "original-proof"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Original Lean code by Joe Bolle and Kai, submitted with Joe Bolle's
+      permission under Apache-2.0. Joe directed the research and model
+      choice; Kai produced the Lean formalization.
+  - title: "Main paper (background)"
+    authors: ["Joe Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    license: "CC BY 4.0"
+    note: >-
+      Distinct CC BY 4.0 background record. It is not the Apache-2.0 code
+      license, and the evolution/attainment layer here is original to this
+      formalization.
+  - title: "C19Core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/gpartin/C19Core"
+    type: "formalization"
+    relationship: "background"
+    license: "MIT"
+    note: >-
+      Greg D. Partin's MIT-licensed C19 lattice foundation, credited as
+      background only. Partin is not a coauthor; no C19Core code is
+      imported or copied and no C19 result is used.
+
+related_formalizations:
+  - id: "https://github.com/gpartin/C19Core"
+    relationship: "other"
+    note: "MIT-licensed C19Core by Greg D. Partin; background credit only."
+
+classification:
+  msc2020: ["70F99", "65P10"]
+
+status:
+  scope: >-
+    The kick–drift step acts on a finite rational chain with free ends. The exact energy change
+    and modified-energy invariance require nonzero site mass. The recoil threshold concerns
+    the specified impulse at a valid site and positive total mass. The rigid floor equality
+    requires a nonempty chain with positive mass and stiffness. The capstone assumes a
+    site-zero impulse on a nonempty chain with positive site mass and pulse and nonnegative
+    stiffness. PulseRecoil supplies earlier momentum and recoil comparisons, and LatticeTransport
+    supplies a related half-line recurrence.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.PulseEvolution.momentum_evolve_preserved"
+      file: "LeanPool/PulseEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseEvolution.rigid_exact_evolution"
+      file: "LeanPool/PulseEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseEvolution.finite_propagation_impulse"
+      file: "LeanPool/PulseEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseEvolution.step_invertible"
+      file: "LeanPool/PulseEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseEvolution.affine_prestress_end_forces"
+      file: "LeanPool/PulseEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseEvolution.impulse_recoil_attainment"
+      file: "LeanPool/PulseEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseEvolution.attainment_nonunique"
+      file: "LeanPool/PulseEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseEvolution.recoil_attainment_iff"
+      file: "LeanPool/PulseEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseEvolution.driven_recoil_attainment"
+      file: "LeanPool/PulseEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseEvolution.impulse_energy_excess"
+      file: "LeanPool/PulseEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseEvolution.energy_change_exact"
+      file: "LeanPool/PulseEvolution/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseEvolution.modified_energy_evolve_invariant"
+      file: "LeanPool/PulseEvolution/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseEvolution.energy_floor_iff_rigid"
+      file: "LeanPool/PulseEvolution/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseEvolution.recoil_threshold_iff"
+      file: "LeanPool/PulseEvolution/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseEvolution.capstone_pulse_evolution"
+      file: "LeanPool/PulseEvolution/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, selected the declared model, and
+        is responsible for the submission. No substantial human-written
+        Lean proof is claimed.
+    - method: "agent"
+      tool_setup: >-
+        Kai, an AI system, produced the Lean formalization, audit, and
+        LeanPool port under Joe Bolle's direction.
+  notes: >-
+    Provenance is AI, not mix: human direction plus AI Lean
+    formalization. Original code by Joe Bolle and Kai is Apache-2.0 with
+    Joe Bolle's permission; the Zenodo main paper is CC BY 4.0 and
+    C19Core is MIT, both distinct background records.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared model assumptions. Sites are
+    Nat-indexed with a finite chain cutoff giving free ends; masses are
+    uniform; arithmetic is exact over Rat with no Mathlib and no floating
+    point. The evolution is the discrete kick-drift step, not a
+    continuum-time flow, and attainment statements are about evolved
+    states of this specified model only.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Entry module LeanPool.PulseEvolution publicly imports the result
+    modules. Challenge and Submission use open LeanPool.PulseEvolution
+    with explicit forall telescopes, import the core modules directly, and
+    use challenge_pair with public declarations. The variants differ at
+    the proof terms: Challenge sorry per main, Submission a single
+    identifier per main. The Imports aggregate lists
+    the entry, core modules, and Submission, excluding Challenge. Local
+    mirror build on Lean v4.36.0 with warningAsError; real
+    LeanPoolLinters and mk_all were not run locally and are not claimed.

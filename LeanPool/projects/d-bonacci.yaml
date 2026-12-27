@@ -1,12 +1,13 @@
 slug: d-bonacci
-title: State bounds and single-suffix tests for shifted d-bonacci words
-summary: A partial machine reads a binary numeral most significant digit first and outputs the d-bonacci
-  letter at its value plus a shift s. Legal words avoid d consecutive ones. For d ≥ 2 let c(k) sum
-  the first k weights. If s > c(k), the machine needs at least d + (d − 1)(k + 1) states. Correctness
-  only on legal inputs starting with one gives the same feasible sizes as correctness on all padded
-  legal words with rejection of all illegal words. For either input domain, a single common legal
-  suffix can reveal the number of trailing ones in a prefix. There is one such suffix for s < 2^(d
-  − 1) and exactly two otherwise. The classification also gives the minimum length.
+title: State bounds and distinguishing suffixes for shifted d-bonacci words
+summary: A partial machine reads digits most significant first and outputs the d-bonacci letter at
+  the represented position plus a shift s. Legal words avoid d consecutive ones. For d ≥ 2 let c(k)
+  be the sum of the first k weights. If c(k) < s, at least d + (d − 1)(k + 1) states are necessary.
+  Correctness on legal words starting with one gives the same feasible sizes as correctness on all
+  padded legal words with rejection of illegal inputs. On either domain one common legal suffix can
+  identify the number of trailing ones. There is one such test for s < 2^(d − 1) and exactly two otherwise.
+  We determine the minimum test length. For s > 0 the longest suffix that distinguishes some two legal
+  prefixes with the same trailing count has length j given by c(j) < s ≤ c(j + 1).
 branch: automata theory
 entry_module: LeanPool.DBonacciShifts
 authors:
@@ -21,9 +22,10 @@ source:
 license: MIT
 status: verified
 provenance: AI
-provenance_note: OpenAI Codex produced most of the Lean proofs and contributed to mathematical arguments,
-  checks, documentation and this Lean Pool adaptation. DeepSeek Flash and MiMo assisted earlier
-  work in the wider project. No model output is a proof premise.
+provenance_note: OpenAI Codex of the GPT-6 family developed mathematical arguments, produced most
+  of the Lean proofs and helped with checks, documentation and the Lean Pool port. DeepSeek Flash
+  and MiMo V2.6 Flash and Pro assisted earlier investigations and checks in the wider project. No
+  model output is a proof premise.
 main_declarations:
 - Multinacci.logarithmic
 - Multinacci.lower
@@ -36,27 +38,29 @@ main_declarations:
 - Multinacci.Probes.unique_small
 - Multinacci.Probes.exactly_two
 - Multinacci.Probes.width
+- Multinacci.Late.cutoff
+- Multinacci.Late.precise
 main_results:
 - declaration: Multinacci.logarithmic
-  informal: For d ≥ 2 and 2^k ≤ s, a partial machine correct on all legal words and undefined on
-    all illegal words has at least d + (d − 1)(k + 1) states.
+  informal: For d ≥ 2 and 2^k ≤ s, a partial machine correct on all legal words and undefined on all
+    illegal words has at least d + (d − 1)(k + 1) states.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci/MultiGrowth.lean#L101
 - declaration: Multinacci.lower
   informal: For d ≥ 2 and c(k) < s, a partial machine correct on all legal words and undefined on
     all illegal words has at least d + (d − 1)(k + 1) states.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci/MultiGrowth.lean#L90
 - declaration: Multinacci.fibonacci
-  informal: For d = 2 and 2^k ≤ s, a partial machine satisfying the full input specification has
-    at least k + 3 states.
+  informal: For d = 2 and 2^k ≤ s, a partial machine satisfying the full input specification has at
+    least k + 3 states.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci/MultiGrowth.lean#L105
 - declaration: Multinacci.CanonicalPoint.complete
-  informal: For d ≥ 2 and any shift, a machine correct on positive canonical inputs can meet the
-    full specification with the same state set, outputs and zero transitions. Its start may change.
-    Each one transition is kept or deleted.
+  informal: For d ≥ 2 and any shift, a machine correct on positive canonical inputs can meet the full
+    specification with the same state set, outputs and zero transitions. Its start may change. Each
+    one transition is kept or deleted.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/655e9385823f5ac940350f0828510bb4e4028d7c/results/positive-canonical/Phase.lean#L221
 - declaration: Multinacci.CanonicalPoint.same_budget
-  informal: For every d ≥ 2, shift s and size n, there is an n-state machine correct on positive
-    canonical inputs if and only if there is one meeting the full specification.
+  informal: For every d ≥ 2, shift s and size n, there is an n-state machine correct on positive canonical
+    inputs if and only if there is one meeting the full specification.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/655e9385823f5ac940350f0828510bb4e4028d7c/results/positive-canonical/Phase.lean#L243
 - declaration: Multinacci.CanonicalPoint.full_bound
   informal: For d ≥ 2 and c(k) < s, correctness on positive canonical inputs alone requires at least
@@ -68,8 +72,8 @@ main_results:
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/655e9385823f5ac940350f0828510bb4e4028d7c/results/positive-canonical/Phase.lean#L262
 - declaration: Multinacci.Probes.one_probe
   informal: For d ≥ 2, put H = 2^(d − 2). On either domain a suffix w of length r is a test exactly
-    when both conditions hold. It must be legal from every incoming run length. Its value plus s
-    must equal c(r), with c(r) + H also allowed for r ≥ d − 1.
+    when both conditions hold. It must be legal from every incoming run length. Its value plus s must
+    equal c(r), with c(r) + H also allowed for r ≥ d − 1.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes/OneProbe.lean#L91
 - declaration: Multinacci.Probes.unique_small
   informal: For d ≥ 2 and s < 2^(d − 1), each domain admits exactly one suffix recovering the phase
@@ -77,13 +81,24 @@ main_results:
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes/ProbeCount.lean#L47
 - declaration: Multinacci.Probes.exactly_two
   informal: For d ≥ 2 and s ≥ 2^(d − 1), the tests on either domain are exactly two distinct words
-    u and v. Their values plus s are c(|u|) and c(|v|) + 2^(d − 2), respectively. The difference
-    |u| − |v| is zero or one and is one precisely when c(|v|) < s.
+    u and v. Their values plus s are c(|u|) and c(|v|) + 2^(d − 2), respectively. The difference |u|
+    − |v| is zero or one and is one precisely when c(|v|) < s.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes/ProbeCount.lean#L56
 - declaration: Multinacci.Probes.width
-  informal: For d ≥ 2, either domain admits a test of length at most l exactly when c(l) ≥ s for
-    s < 2^(d − 1), or c(l) ≥ s − 2^(d − 2) for larger s including equality at the threshold.
+  informal: For d ≥ 2, either domain admits a test of length at most l exactly when c(l) ≥ s for s
+    < 2^(d − 1), or c(l) ≥ s − 2^(d − 2) for larger s including equality at the threshold.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes/ProbeCount.lean#L89
+- declaration: Multinacci.Late.cutoff
+  informal: Let d ≥ 2 and c(j) < s ≤ c(j + 1). For two legal prefixes with equally many trailing ones,
+    every common suffix longer than j gives equal shifted outputs, where an illegal extension has
+    undefined output. Some such pair has different outputs after a suffix of length j.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/a2ecd828cee1056b0a303c5a78b7cdd9d0d0f26b/results/late/Late.lean#L121
+- declaration: Multinacci.Late.precise
+  informal: For d ≥ 2 and s > 0 there is a unique j satisfying c(j) < s ≤ c(j + 1). For any two legal
+    prefixes with equally many trailing ones, every common suffix longer than j gives equal
+    shifted outputs, including the undefined case. At length j some such pair gives different
+    outputs with both extensions legal. This distinguishing suffix can be empty.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/a2ecd828cee1056b0a303c5a78b7cdd9d0d0f26b/results/late/Precise.lean#L6
 tags:
 - automata-theory
 - state-complexity

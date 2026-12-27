@@ -1,0 +1,219 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Scale identifiability under unit changes, replication, and affine loads"
+  description: >-
+    Exact rational formalization by Joseph Bolle with Kai (AI assistant)
+    of scale identifiability and its obstruction, extended with the
+    criterion for invariant monomials under independent unit changes.
+    Applications cover ratio observables, replication laws, illustrative
+    impedance intervals, affine loads, the fixed anchor and normalized
+    mode readouts.
+  authors: ["Joseph Bolle"]
+  responsible_maintainers: ["Joseph Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "On Physically Similar Systems; Illustrations of the Use of Dimensional Equations"
+    authors: ["Edgar Buckingham"]
+    id: "https://doi.org/10.1103/PhysRev.4.345"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Dimensional-analysis background for the dimension matrix criterion
+      on positive rational monomials.
+  - title: "The Scale Bridge Problem in the Superfluid Bubble Universe: From Lattice Mass to Physical Mass"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24612245"
+    type: "paper"
+    relationship: "background"
+    license: "CC-BY-4.0"
+    note: >-
+      Published paper cited for the model background. The original
+      Lean proofs have their own Apache-2.0 license and pinned source
+      in the project card.
+  - title: "A Moving Cold Front in the Intergalactic Medium of A3667"
+    authors: ["A. Vikhlinin", "M. Markevitch", "S. S. Murray"]
+    id: "https://doi.org/10.1086/320078"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      ApJ 551, 160 (2001). The density and temperature jumps provide
+      observational context for the illustrative A3667 impedance
+      interval z in [2139/1000, 3605/1000].
+  - title: "Cool-core, X-ray cavities and cold front revealed in RXCJ0352.9+1941 cluster by Chandra and GMRT observations"
+    authors: ["S. S. Sonkamble", "S. K. Kadam", "Surajit Paul", "M. B. Pandge", "P. K. Pawar", "M. K. Patil"]
+    id: "arXiv:2404.19549"
+    type: "paper"
+    relationship: "background"
+    location: "Section 4.4"
+    note: >-
+      Sonkamble et al. 2024. The reported density and temperature
+      jumps provide observational context for the illustrative
+      RXCJ0352.9+1941 impedance interval z in [896/1000, 1227/1000].
+      Under the declared conversion z = c * sqrt(T_in / T_out),
+      treating the quoted intervals for density contrast and
+      temperatures as independent gives upper corner
+      1.42 * sqrt(2.20 / 2.95). Exact squared comparisons in
+      rxcj_assumed_upper_square_bounds give the outward upper
+      endpoint 1.227.
+  - title: "The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular Black Holes, and the Dark Sector"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    location: "Appendix H.4"
+    license: "CC-BY-4.0"
+    note: "Source for the two sector mass forms and the declared critical density."
+  - title: "Density-dependent sector masses on Greg Partin's lattice"
+    authors: ["Joseph Bolle"]
+    id: "https://zenodo.org/records/24525372/files/DensitySectors.lean"
+    type: "formalization"
+    relationship: "background"
+    license: "MIT"
+    note: >-
+      Earlier real-valued formalization by Bolle built on Partin's lattice.
+      Anchor independently restates the two sector formulas, positivity,
+      and the sector A lab-density identity over the rationals.
+  - title: "Mathlib quotient identities, Lagrange interpolation, and finite-sum inequalities"
+    id: "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      Density scaling and self-similar attenuation specialize quotient
+      cancellation. Two-front recovery is the two-node affine case of
+      Lagrange interpolation. The normalized fourth-moment bounds
+      specialize the finite-sum Cauchy–Schwarz and positivity inequalities.
+  - title: "Tau Ceti projective geometry and divided differences"
+    id: "https://github.com/TauCetiProject/TauCeti/tree/017645e1e702a05c75900a92601120c608b8fde3/TauCeti/LinearAlgebra"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      The two-coordinate ratio result uses the normalization underlying
+      Projectivization.mk_insertNth_affineChart. The three-front test is
+      affine collinearity via the determinant, as in
+      Projectivization.isCollinear_mk_iff_det_eq_zero. The two-front
+      slope is the first divided difference.
+  - title: "LatticeDiracDerivation physical conversion and scale identifiability"
+    authors: ["Greg Partin"]
+    id: "https://github.com/malahydeal/lean-pool/blob/f22b448c740944d5815696fb8c8117a761ee8dc9/LeanPool/LatticeDiracDerivation/ScaleIdentifiability.lean"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      The lattice model's physical conversion law is 19 times the
+      declared native energy unit and leaves the absolute scale
+      free. ScaleBridge specializes the calibration to the fixed
+      rational electron anchor.
+
+classification:
+  msc2020: ["81Q05", "35P25"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate model only; no lattice density observable, trap-mode derivation, measured reflection, physical width, carbon composition of any real body, or physical scale is claimed. The electron mass 511/1000 MeV is an anchor input. Declared Earth carbon count 3*10^50 is rounded and used only conditionally.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.ScaleBridge.unitMonomial_invariant_iff"
+      file: "LeanPool/ScaleBridge/UnitMonomials.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.homogeneous_zero_determined_by_ratio"
+      file: "LeanPool/ScaleBridge/Dimensionless.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.dimensionless_cannot_recover_scale"
+      file: "LeanPool/ScaleBridge/Dimensionless.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.density_invariant_iff"
+      file: "LeanPool/ScaleBridge/Dimensionless.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.replication_doubling"
+      file: "LeanPool/ScaleBridge/Replication.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.carbon_anchor_conditional"
+      file: "LeanPool/ScaleBridge/Replication.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.mass_per_girth_cube"
+      file: "LeanPool/ScaleBridge/Replication.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.attenKw_self_similar"
+      file: "LeanPool/ScaleBridge/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.attenKw_grow"
+      file: "LeanPool/ScaleBridge/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.three_percent_iff"
+      file: "LeanPool/ScaleBridge/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.a3667_attenuated_below_57"
+      file: "LeanPool/ScaleBridge/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.rxcj_band"
+      file: "LeanPool/ScaleBridge/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.two_front_solve_unique"
+      file: "LeanPool/ScaleBridge/ThreeFront.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.third_front_consistent_iff"
+      file: "LeanPool/ScaleBridge/ThreeFront.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.one_front_underdetermined"
+      file: "LeanPool/ScaleBridge/ThreeFront.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.bridge_characterization"
+      file: "LeanPool/ScaleBridge/Anchor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.ipr_bounds"
+      file: "LeanPool/ScaleBridge/Anchor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.scale_missing_obstruction"
+      file: "LeanPool/ScaleBridge/Anchor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joseph Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI assistant) assisted Joseph Bolle with the original
+        Lean formalization, audit, and LeanPool port.
+    - method: "agent"
+      tool_setup: >-
+        The Lean Pool review response added the unit-monomial
+        criterion and its mass, density, and length example.
+  notes: >-
+    Mixed provenance. Joseph Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    The algebra is rational with abstract shape constants for girth, area, volume, and k*w. The width load (k*w)^2 and attenuation 1/(1+t) are declared model laws. The cold-front bounds assume illustrative rational intervals for the impedance ratio. Sector forms and carbon densities are declared inputs.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge and Submission use the same declaration names, the
+    standard challenge_pair command, shared direct imports, public
+    theorems, and identical explicit forall telescopes. Each
+    Submission proof names the corresponding original theorem.
