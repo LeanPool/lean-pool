@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Scale bridge: dimensionless ratios, replication, impedance, three-front solve, missing-scale obstruction"
+  description: >-
+    Exact rational formalization of scale invariance and its obstruction: ratio-determined dimensionless observables, replication mass-radius-girth laws with conditional carbon anchor, impedance-ratio bounce with k*w attenuation and declared cold-front boxes, three-front identifiability, anchor circularity fence, and trap-mode readout bounds.
+  authors: ["Joseph Bolle"]
+  responsible_maintainers: ["Joseph Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Support paper, scale bridge"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24612245"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Candidate-model record. Declared inputs and scope fences in the
+      project card are part of the formalization claim. Cold-front
+      impedance boxes are declared inputs from the real-error record
+      based on Vikhlinin, Markevitch and Murray 2001 (A3667) and
+      Sonkamble et al. 2024, arXiv:2404.19549 (RXCJ0352.9+1941),
+      propagated as hard boxes, not posteriors.
+
+classification:
+  msc2020: ["81Q05", "35P25"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate model only; no lattice density observable, trap-mode derivation, measured reflection, physical width, carbon composition of any real body, or physical scale is claimed. The electron mass 511/1000 MeV is an anchor input. Declared Earth carbon count 3*10^50 is rounded and used only conditionally.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.ScaleBridge.homogeneous_zero_determined_by_ratio"
+      file: "LeanPool/ScaleBridge/Dimensionless.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.dimensionless_cannot_recover_scale"
+      file: "LeanPool/ScaleBridge/Dimensionless.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.density_invariant_iff"
+      file: "LeanPool/ScaleBridge/Dimensionless.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.replication_doubling"
+      file: "LeanPool/ScaleBridge/Replication.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.carbon_anchor_conditional"
+      file: "LeanPool/ScaleBridge/Replication.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.mass_per_girth_cube"
+      file: "LeanPool/ScaleBridge/Replication.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.attenKw_self_similar"
+      file: "LeanPool/ScaleBridge/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.attenKw_grow"
+      file: "LeanPool/ScaleBridge/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.three_percent_iff"
+      file: "LeanPool/ScaleBridge/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.a3667_attenuated_below_57"
+      file: "LeanPool/ScaleBridge/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.rxcj_band"
+      file: "LeanPool/ScaleBridge/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.two_front_solve_unique"
+      file: "LeanPool/ScaleBridge/ThreeFront.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.third_front_consistent_iff"
+      file: "LeanPool/ScaleBridge/ThreeFront.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.one_front_underdetermined"
+      file: "LeanPool/ScaleBridge/ThreeFront.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.bridge_characterization"
+      file: "LeanPool/ScaleBridge/Anchor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.ipr_bounds"
+      file: "LeanPool/ScaleBridge/Anchor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ScaleBridge.scale_missing_obstruction"
+      file: "LeanPool/ScaleBridge/Anchor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joseph Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joseph Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    Shape constants (girth, area, volume, and the k*w constant) are kept abstract so the algebra stays rational; no irrational constant is evaluated. The width load (k*w)^2 and attenuation 1/(1+t) are declared model laws, not derived from wave dynamics. Cold-front boxes are hard interval inputs with differing confidence levels in the source papers, not posteriors. Sector forms and carbon densities are declared inputs, not derived values.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate main declarations with exact binders
+    and hypotheses. Submission differs only in proof terms.
+    Pool-toolchain and linter checks remain for the pool checkout.
