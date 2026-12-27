@@ -436,7 +436,7 @@ section SylowRigidity
 /-- Equivalence between `V ≃ₗ[K] V` and linearly independent `n`-tuples in `V` when
 `Module.finrank K V = n`. -/
 private noncomputable def linearEquivEquivLinearIndependent {K V : Type*}
-    [Field K] [Fintype K] [AddCommGroup V] [Module K V] [Finite V]
+    [Field K] [AddCommGroup V] [Module K V] [Finite V]
     {n : ℕ} (hn : Module.finrank K V = n) :
     (V ≃ₗ[K] V) ≃ { s : Fin n → V // LinearIndependent K s } :=
   let b₀ : Module.Basis (Fin n) K V := Module.finBasisOfFinrankEq K V hn
