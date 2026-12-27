@@ -38,8 +38,11 @@ public section
 
 /-- Coupled state: relative phase, interface width, normalized density. -/
 structure State where
+  /-- Relative phase of the independent clock, in cycles. -/
   phase : Rat
+  /-- Current interface width in the model's normalized units. -/
   width : Rat
+  /-- Current density relative to the normalized critical density. -/
   density : Rat
 
 /-- The specified coupled evolution step. -/
