@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -353,7 +354,9 @@ theorem finite_arrival_obstruction
     min_lt_K hB hD,
     fun n => energyAt_pos hfac hE n⟩
 
-/-- Main: driven_attainment. -/
+/-- Admissible exact readouts recover a unique positive dispersion for each target.
+A recovered dispersion represents a rational width only when its gap above
+sharp dispersion is a rational square. -/
 theorem driven_attainment
     {K B v p m q : Rat}
     (hK : 0 < K)

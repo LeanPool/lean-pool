@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -7,54 +8,16 @@ module
 
 /-! # Toomre disk interface: unstable band
 
-Known relation, stated plainly: for a thin
-rotating disk with declared epicyclic frequency
-squared `K`, declared gravity coupling `B`
-absorbing the surface-density factor in
-`2 * pi * G * Sigma`, declared sharp dispersion
-speed `v`, and declared wavenumber magnitude
-`k`, the Safronov-Toomre dispersion relation is
-`omega^2 = K - B * k + v^2 * k^2`. Rotation
-stabilizes long waves, dispersion stabilizes
-short waves, and gravity can destabilize only a
-finite intermediate band. The disk record is
-cited qualitatively only; no measured value is
-used anywhere, and no DOI is asserted for it in
-this package. Candidate: an interface of width
-`sigma` adds in quadrature to the dispersion,
-so the disk reads the effective dispersion
-squared `D = v^2 + sigma^2`. Width then moves
-the fastest-growing wavenumber, shrinks the
-unstable band, and past an exact Pythagorean
-threshold removes the instability entirely,
-with marginal stability attained at finite
-width. The finite band, the quadrature
-threshold, and the cross-readout agreement
-between peak wavenumber, minimum frequency
-squared, and squared Toomre parameter are the
-discriminator. Distinct from JeansCollapse
-(no rotation, no long-wave stabilization, no
-finite band), GalaxyRotationMirage (rotation
-curve readout), and PreparedStability (sector
-energy convexity): here width is read from
-where the dispersion minimum sits and how far
-below zero it falls. Interval feasibility is
-built in from the start.
+The local axisymmetric dispersion law for a razor-thin gaseous disk is
+`omega^2 = K - B * k + v^2 * k^2` for nonnegative wavenumber magnitude.
+The epicyclic term is `K`, and the gravity coefficient `B` absorbs
+`2 * pi * G * Sigma`. Paardekooper and Johansen review this relation
+and the Toomre threshold in [Giant Planet Formation and Migration](https://doi.org/10.1007/s11214-018-0472-y).
 
-Candidate model only. Claims only what Lean
-proves. No added numbers: every quantity is a
-declared input variable or falls out of the
-known dispersion relation and the specified
-dynamics. No values are assigned and no data is
-invented. Greg D. Partin's C19 foundation is
-credited distinctly in the card and
-formalization; Partin is not a coauthor and no
-C19 result is used. Background: Joseph Bolle,
-Zenodo DOI 10.5281/zenodo.24525538, CC BY 4.0,
-distinct from this Apache-2.0 source. Exact
-`Rat` throughout; squared frequencies and
-squared speeds are carried directly, no root
-and no floating point.
+The candidate width `sigma` changes the effective dispersion squared to
+`D = v^2 + sigma^2`. A positive dispersion can fit the readouts, while a
+rational width requires the gap `D - v^2` to be a rational square.
+Marginality at the critical width squared is conditional on that realization.
 -/
 
 namespace LeanPool.ToomreDiskInterface

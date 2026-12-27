@@ -5,36 +5,26 @@ version: "v0.4"
 project:
   name: "Toomre disk interface: finite unstable band and width elimination"
   description: >-
-    Exact rational formalization of a candidate disk
-    interface of width sigma adding in quadrature to
-    sharp dispersion. No added numbers: epicyclic
-    term, gravity coupling, sharp dispersion, width,
-    wavenumber, targets, interval bounds, ramp
-    increment, step, scaling, and tolerance are
-    declared inputs; the only known relation used is
-    the Safronov-Toomre disk dispersion relation,
-    with the disk record cited qualitatively only, no
-    measured value used, and no DOI asserted.
-    Rotation stabilizes long waves, dispersion
-    stabilizes short waves, gravity destabilizes
-    only a finite intermediate band, and width past
-    an exact Pythagorean threshold eliminates
-    instability with marginal stability attained at
-    finite width. Peak, minimum, and squared Toomre
-    readouts must agree on one dispersion, interval
-    readouts force sharp bounds, ramps cross
-    stability in finite steps, modal energy grows
-    or decays by signed drive, tolerance and driven
-    targets are attained, and exact kill criteria
-    are proved. C19 foundation is Greg D. Partin's
-    construction, credited distinctly, not a
-    coauthor, no C19 result used. Candidate model
-    only; physical realization remains open.
+    The local axisymmetric dispersion law for a razor-thin gaseous disk gives a
+    minimum squared frequency and a finite unstable band. A candidate interface
+    adds its squared width to the sharp dispersion squared. Peak wavenumber,
+    minimum frequency squared and squared Toomre readout bands determine joint
+    linear constraints on positive dispersion. A fitted dispersion comes from a
+    rational width exactly when its difference from sharp dispersion squared is
+    a rational square. This applies to interval endpoints and marginality.
+    A rising dispersion ramp determines a time-dependent signed drive. A
+    separate constant-drive recurrence gives modal energy growth and decay.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: "Original ToomreDiskInterface Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/3e6fbc65db74b2cc6dd034409e3fef79bb413358/LeanPool/ToomreDiskInterface"
+    type: "software"
+    relationship: "adapts"
+    license: "Apache-2.0"
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -53,36 +43,41 @@ sources:
       C19 lattice foundation credited to Greg D. Partin, MIT,
       distinct from this project; Partin is not a coauthor,
       no C19 result is used.
-  - title: "Safronov-Toomre disk dispersion relation"
-    authors: []
-    id: "disk record"
+  - title: "Giant Planet Formation and Migration"
+    authors: ["Sijme-Jan Paardekooper", "Anders Johansen"]
+    id: "https://doi.org/10.1007/s11214-018-0472-y"
     type: "paper"
     relationship: "background"
     note: >-
-      Cited for the qualitative disk record and the known
-      dispersion relation only; no measured value is
-      used anywhere in the formalization and no DOI is
-      asserted for this record.
+      Equations (25)–(28) give the local axisymmetric dispersion relation and Toomre
+      criterion for a razor-thin gaseous disk. The candidate quadrature-width term is
+      separately introduced in this formalization.
 
 classification:
   msc2020: ["85A15", "76E05"]
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate
-    model only. Epicyclic term, gravity coupling, sharp
-    dispersion, width, wavenumber, targets, interval bounds,
-    ramp increment, step, scaling, and tolerance are declared
-    inputs; no values are assigned and no data is invented. The
-    only known relation used is the Safronov-Toomre dispersion
-    relation. Whether a physical interface realizes the width
-    remains open; a single peak, minimum, or squared Toomre
-    readout cannot return width squared, proved as
-    obstructions.
+    The constants and bands are prescribed in a rational model. Positive dispersion
+    fits and realizations by nonnegative rational widths have distinct conditions.
+    The independent constant-drive energy law and the signed drive along the
+    dispersion ramp are separate model quantities.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
+    - declaration: "LeanPool.ToomreDiskInterface.joint_disk_readouts_iff_constraints"
+      file: "LeanPool/ToomreDiskInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ToomreDiskInterface.joint_width_feasibility_iff"
+      file: "LeanPool/ToomreDiskInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ToomreDiskInterface.joint_width_endpoint_iff"
+      file: "LeanPool/ToomreDiskInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.ToomreDiskInterface.disk_profile_exact"
       file: "LeanPool/ToomreDiskInterface/Basic.lean"
       sorry_count: 0
@@ -174,12 +169,13 @@ automation:
       tool_setup: >-
         Kai (AI) wrote most of the Lean proofs and carried out
         the formalization, audit, and LeanPool port.
+    - method: "agent"
+      tool_setup: Codex formalized joint readout and rational-width feasibility.
   notes: >-
     AI provenance: Joe direction/design/review plus Kai
     formalization. Joe Bolle is responsible for the
     submission. Licenses distinct: this source Apache-2.0,
-    Zenodo background CC BY 4.0, C19 foundation MIT,
-    disk record cited qualitatively only.
+    Zenodo background CC BY 4.0 and C19 foundation MIT.
 
 fidelity:
   divergences: >-
@@ -191,13 +187,7 @@ fidelity:
     established physics.
 
 review:
-  status: "agent-reviewed"
+  status: "self-assessed"
   notes: >-
-    Challenge statements restate the main declarations as pi
-    types with exact binders, under open
-    LeanPool.ToomreDiskInterface rather than a namespace.
-    Submission differs from Challenge only in proof terms
-    and underscore-prefixed hypothesis binder names.
-    Imports lists entry, core, and Submission, excluding
-    Challenge, with the canonical generated header. Branch
-    malahydeal/toomre-disk-interface.
+    The challenge and submission export the same public theorem types.
+    The generated aggregate includes the submission.

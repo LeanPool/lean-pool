@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -13,40 +14,49 @@ public import LeanPool.ToomreDiskInterface.Interval
 public import LeanPool.ToomreDiskInterface.Regimes
 
 /-!
-# ToomreDiskInterface
+# Toomre disk interface: finite unstable band and width elimination
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known disk
-dispersion relation and the specified dynamics.
+Source: url:https://github.com/malahydeal/lean-pool/tree/3e6fbc65db74b2cc6dd034409e3fef79bb413358/LeanPool/ToomreDiskInterface
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.ToomreDiskInterface.joint_disk_readouts_iff_constraints`,
+  `LeanPool.ToomreDiskInterface.joint_width_feasibility_iff`,
+  `LeanPool.ToomreDiskInterface.joint_width_endpoint_iff`,
+  `LeanPool.ToomreDiskInterface.disk_profile_exact`,
+  `LeanPool.ToomreDiskInterface.dispersion_minimum`,
+  `LeanPool.ToomreDiskInterface.stability_threshold`, `LeanPool.ToomreDiskInterface.unstable_band`,
+  `LeanPool.ToomreDiskInterface.monotonicity_readouts`,
+  `LeanPool.ToomreDiskInterface.cross_readout_consistency`,
+  `LeanPool.ToomreDiskInterface.width_elimination`,
+  `LeanPool.ToomreDiskInterface.interval_peak_bounds`,
+  `LeanPool.ToomreDiskInterface.interval_min_bounds`,
+  `LeanPool.ToomreDiskInterface.interval_common_width`,
+  `LeanPool.ToomreDiskInterface.evolution_closed_form`,
+  `LeanPool.ToomreDiskInterface.accumulation_bounds`,
+  `LeanPool.ToomreDiskInterface.tolerance_attainment`,
+  `LeanPool.ToomreDiskInterface.finite_arrival_obstruction`,
+  `LeanPool.ToomreDiskInterface.driven_attainment`, `LeanPool.ToomreDiskInterface.disk_regimes`,
+  `LeanPool.ToomreDiskInterface.scaling_regimes`,
+  `LeanPool.ToomreDiskInterface.degeneracy_obstruction`,
+  `LeanPool.ToomreDiskInterface.falsification_kill_criteria`,
+  `LeanPool.ToomreDiskInterface.capstone_toomre_disk_interface`
+Tags: mathematical-physics, interface, falsification
+MSC: 85A15, 76E05
+-/
 
-Known relation: the Safronov-Toomre dispersion
-relation for a rotating disk, squared frequency
-equal to epicyclic term minus gravity coupling
-times wavenumber plus dispersion squared times
-wavenumber squared, with instability exactly
-below squared Toomre parameter one; the disk
-record is cited qualitatively only with no
-measured value used and no DOI asserted.
-Candidate: the disk interface has width sigma
-adding in quadrature to sharp dispersion.
-Rotation stabilizes long waves, dispersion
-stabilizes short waves, gravity destabilizes
-only a finite intermediate band, width moves
-the fastest-growing wavenumber, shrinks the
-band, and past an exact Pythagorean threshold
-eliminates instability with marginal stability
-attained at finite width. Peak, minimum, and
-squared Toomre readouts must agree on one
-dispersion, interval readouts force sharp
-bounds, ramps cross stability in finite steps,
-modal energy grows or decays by signed drive,
-tolerance and driven targets are attained, and
-exact kill criteria are proved. Background:
-Joseph Bolle, Zenodo DOI 10.5281/zenodo.24525538,
-CC BY 4.0, distinct from this Apache-2.0 source.
-C19 foundation is Greg D. Partin's construction,
-credited distinctly; not a coauthor, no C19
-result used. Physical realization remains open.
+/-!
+## Model and scope
+
+The local axisymmetric dispersion law for a razor-thin gaseous disk,
+reviewed by Paardekooper and Johansen, supplies the classical minimum
+and Toomre threshold. The candidate interface width changes the effective
+dispersion squared by its square.
+
+The joint readout bands impose linear constraints on positive dispersion.
+An endpoint or marginal dispersion represents a physical width in the
+rational model when the corresponding gap from the sharp dispersion
+squared is a rational square. The dispersion ramp produces a varying
+drive. The modal energy recurrence uses a separate constant drive.
+
+[Giant Planet Formation and Migration](https://doi.org/10.1007/s11214-018-0472-y)
 -/

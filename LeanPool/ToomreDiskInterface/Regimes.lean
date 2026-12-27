@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -11,12 +12,12 @@ public import LeanPool.ToomreDiskInterface.Attainment
 
 Zero width recovers the sharp disk, width equal
 to sharp dispersion halves the peak wavenumber
-and doubles squared Toomre parameter, marginal
-width attains exact stability boundary, large
-width bounds trap every readout, and length and
-velocity rescalings leave squared Toomre
-parameter invariant. Candidate model only;
-declared inputs only.
+and doubles the squared Toomre parameter. The
+critical dispersion gives the marginal boundary.
+Width realizes that dispersion when its gap from
+sharp dispersion squared is a rational square.
+Large widths bound all three readouts. Length and
+velocity rescaling preserve the squared Toomre parameter.
 -/
 
 namespace LeanPool.ToomreDiskInterface

@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -11,7 +12,8 @@ public import LeanPool.ToomreDiskInterface.Basic
 
 Interval peak-wavenumber and minimum-frequency
 readouts force sharp dispersion bounds with
-endpoints attained. Two disks sharing one
+endpoints attained in dispersion space. A nonnegative rational width realizes a
+fit precisely when the dispersion gap is a rational square. Two disks sharing one
 interface width have overlapping recovered
 width-squared intervals; disjoint intervals
 falsify the common width with errors included.
@@ -368,3 +370,166 @@ theorem interval_common_width
   exact disjoint_width_intervals_falsify
     hB1 hB2 hv1 hv2 hlo1 hlo2
     h1lo h1hi h2lo h2hi hdisj
+
+/-- Closed bands for the peak wavenumber, minimum squared frequency, and squared
+Toomre parameter, respectively. -/
+structure DiskReadoutBands where
+  /-- Lower peak wavenumber. -/
+  peakLower : Rat
+  /-- Upper peak wavenumber. -/
+  peakUpper : Rat
+  /-- Lower minimum squared frequency. -/
+  minimumLower : Rat
+  /-- Upper minimum squared frequency. -/
+  minimumUpper : Rat
+  /-- Lower squared Toomre parameter. -/
+  toomreLower : Rat
+  /-- Upper squared Toomre parameter. -/
+  toomreUpper : Rat
+
+/-- One dispersion fits all three closed readout bands. -/
+@[expose] def fitsDiskReadouts (K B D : Rat) (bands : DiskReadoutBands) : Prop :=
+  bands.peakLower ≤ peakK B D ∧ peakK B D ≤ bands.peakUpper ∧
+    bands.minimumLower ≤ minOmegaSq K B D ∧ minOmegaSq K B D ≤ bands.minimumUpper ∧
+    bands.toomreLower ≤ qSq K B D ∧ qSq K B D ≤ bands.toomreUpper
+
+/-- The six linear inequalities on positive dispersion obtained by clearing
+the readout denominators. -/
+@[expose] def diskReadoutConstraints (K B D : Rat) (bands : DiskReadoutBands) : Prop :=
+  2 * bands.peakLower * D ≤ B ∧ B ≤ 2 * bands.peakUpper * D ∧
+    B * B ≤ 4 * (K - bands.minimumLower) * D ∧
+    4 * (K - bands.minimumUpper) * D ≤ B * B ∧
+    bands.toomreLower * (B * B) ≤ 4 * K * D ∧
+    4 * K * D ≤ bands.toomreUpper * (B * B)
+
+/-- For positive dispersion and gravity coupling, joint readout feasibility
+is exactly the six linear constraints, even for bands extending beyond the
+range of an individual readout. -/
+theorem joint_disk_readouts_iff_constraints {K B D : Rat} (hB : 0 < B) (hD : 0 < D)
+    (bands : DiskReadoutBands) :
+    fitsDiskReadouts K B D bands ↔ diskReadoutConstraints K B D bands := by
+  have hPeak : 0 < 2 * D := by grind
+  have hMinimum : 0 < 4 * D := by grind
+  have hToomre := sq_pos_of_ne (by grind : B ≠ 0)
+  have hLower : bands.minimumLower ≤ K - B * B / (4 * D) ↔
+      B * B / (4 * D) ≤ K - bands.minimumLower := by grind
+  have hUpper : K - B * B / (4 * D) ≤ bands.minimumUpper ↔
+      K - bands.minimumUpper ≤ B * B / (4 * D) := by grind
+  unfold fitsDiskReadouts diskReadoutConstraints peakK minOmegaSq qSq
+  rw [hLower, hUpper, le_div_iff_of_pos hPeak, div_le_iff_of_pos hPeak,
+    div_le_iff_of_pos hMinimum, le_div_iff_of_pos hMinimum,
+    le_div_iff_of_pos hToomre, div_le_iff_of_pos hToomre]
+  grind
+
+/-- A dispersion comes from a nonnegative rational width exactly when its
+gap from the sharp dispersion squared is a rational square. -/
+theorem rational_width_realization_iff (v D : Rat) :
+    (∃ sigma : Rat, 0 ≤ sigma ∧ dispSq v sigma = D) ↔
+      ∃ root : Rat, root * root = D - v * v := by
+  constructor
+  · rintro ⟨sigma, -, hD⟩
+    exact ⟨sigma, by unfold dispSq at hD; grind⟩
+  · rintro ⟨root, hRoot⟩
+    refine ⟨root.abs, Rat.abs_nonneg, ?_⟩
+    unfold dispSq
+    by_cases h : 0 ≤ root
+    · rw [Rat.abs_of_nonneg h]
+      grind
+    · rw [Rat.abs_of_nonpos (by grind : root ≤ 0)]
+      grind
+
+/-- A single width fits all three bands exactly when the joint constraints
+admit a positive dispersion whose gap from the sharp dispersion squared is
+a rational square. -/
+theorem joint_width_feasibility_iff {K B v : Rat} (hB : 0 < B) (bands : DiskReadoutBands) :
+    (∃ sigma : Rat, 0 ≤ sigma ∧ 0 < dispSq v sigma ∧ fitsDiskReadouts K B (dispSq v sigma) bands) ↔
+      ∃ D : Rat, 0 < D ∧ diskReadoutConstraints K B D bands ∧
+        ∃ root : Rat, root * root = D - v * v := by
+  constructor
+  · rintro ⟨sigma, hWidth, hD, hFits⟩
+    exact ⟨dispSq v sigma, hD, (joint_disk_readouts_iff_constraints hB hD bands).mp hFits,
+      (rational_width_realization_iff v (dispSq v sigma)).mp ⟨sigma, hWidth, rfl⟩⟩
+  · rintro ⟨D, hD, hConstraints, hRoot⟩
+    obtain ⟨sigma, hWidth, hRealize⟩ := (rational_width_realization_iff v D).mpr hRoot
+    refine ⟨sigma, hWidth, ?_, ?_⟩
+    · rwa [hRealize]
+    · rw [hRealize]
+      exact (joint_disk_readouts_iff_constraints hB hD bands).mpr hConstraints
+
+/-- Lower endpoint of the joint dispersion interval when the inverse bounds
+have positive denominators. -/
+@[expose] def jointDispersionLower (K B : Rat) (bands : DiskReadoutBands) : Rat :=
+  max (max (recoveredDispSqPeak B bands.peakUpper) (recoveredDispSqMin K B bands.minimumLower))
+    (bands.toomreLower * (B * B) / (4 * K))
+
+/-- Upper endpoint of the joint dispersion interval when the inverse bounds
+have positive denominators. -/
+@[expose] def jointDispersionUpper (K B : Rat) (bands : DiskReadoutBands) : Rat :=
+  min (min (recoveredDispSqPeak B bands.peakLower) (recoveredDispSqMin K B bands.minimumUpper))
+    (bands.toomreUpper * (B * B) / (4 * K))
+
+private theorem max_le_iff_rat (a b c : Rat) : max a b ≤ c ↔ a ≤ c ∧ b ≤ c := by
+  rw [Rat.max_def]
+  split <;> grind
+
+private theorem le_min_iff_rat (a b c : Rat) : a ≤ min b c ↔ a ≤ b ∧ a ≤ c := by
+  rw [Rat.min_def]
+  split <;> grind
+
+/-- With positive peak endpoints and minimum endpoints below `K`, the
+intersection of the three inverse bands is exactly the displayed interval. -/
+theorem joint_dispersion_interval_iff {K B D : Rat}
+    (hK : 0 < K) (hB : 0 < B) (hD : 0 < D) (bands : DiskReadoutBands)
+    (hpLow : 0 < bands.peakLower) (hpHigh : 0 < bands.peakUpper)
+    (hmLow : bands.minimumLower < K) (hmHigh : bands.minimumUpper < K) :
+    fitsDiskReadouts K B D bands ↔
+      jointDispersionLower K B bands ≤ D ∧ D ≤ jointDispersionUpper K B bands := by
+  have hpL : 0 < 2 * bands.peakLower := by grind
+  have hpH : 0 < 2 * bands.peakUpper := by grind
+  have hmL : 0 < 4 * (K - bands.minimumLower) := by grind
+  have hmH : 0 < 4 * (K - bands.minimumUpper) := by grind
+  have hq : 0 < 4 * K := by grind
+  rw [joint_disk_readouts_iff_constraints hB hD]
+  unfold diskReadoutConstraints jointDispersionLower jointDispersionUpper
+    recoveredDispSqPeak recoveredDispSqMin
+  rw [max_le_iff_rat, max_le_iff_rat, le_min_iff_rat, le_min_iff_rat,
+    div_le_iff_of_pos hpH, div_le_iff_of_pos hmL, div_le_iff_of_pos hq,
+    le_div_iff_of_pos hpL, le_div_iff_of_pos hmH, le_div_iff_of_pos hq]
+  grind
+
+/-- Either endpoint of the joint dispersion interval is realized by a
+nonnegative rational width exactly when the intersection is nonempty and the
+selected endpoint minus the sharp dispersion squared is a rational square. -/
+theorem joint_width_endpoint_iff {K B v endpoint : Rat} (hK : 0 < K) (hB : 0 < B)
+    (bands : DiskReadoutBands) (hpLow : 0 < bands.peakLower) (hpHigh : 0 < bands.peakUpper)
+    (hmLow : bands.minimumLower < K) (hmHigh : bands.minimumUpper < K)
+    (hEndpoint : endpoint = jointDispersionLower K B bands ∨
+      endpoint = jointDispersionUpper K B bands) :
+    (∃ sigma : Rat, 0 ≤ sigma ∧ 0 < dispSq v sigma ∧ dispSq v sigma = endpoint ∧
+      fitsDiskReadouts K B (dispSq v sigma) bands) ↔
+      jointDispersionLower K B bands ≤ jointDispersionUpper K B bands ∧
+        ∃ root : Rat, root * root = endpoint - v * v := by
+  have hAtEndpoint : jointDispersionLower K B bands ≤ endpoint ∧
+      endpoint ≤ jointDispersionUpper K B bands ↔
+        jointDispersionLower K B bands ≤ jointDispersionUpper K B bands := by
+    rcases hEndpoint with h | h <;> rw [h] <;> grind
+  constructor
+  · rintro ⟨sigma, hWidth, hD, hRealize, hFits⟩
+    rw [hRealize] at hD hFits
+    have hInterval :=
+      (joint_dispersion_interval_iff hK hB hD bands hpLow hpHigh hmLow hmHigh).mp hFits
+    exact ⟨hAtEndpoint.mp hInterval, (rational_width_realization_iff v endpoint).mp
+      ⟨sigma, hWidth, hRealize⟩⟩
+  · rintro ⟨hNonempty, hRoot⟩
+    have hInterval := hAtEndpoint.mpr hNonempty
+    have hLower : 0 < jointDispersionLower K B bands := by
+      have hPeak := recoveredDispSqPeak_pos hB hpHigh
+      unfold jointDispersionLower
+      rw [Rat.max_def, Rat.max_def]
+      split <;> split <;> grind
+    have hD : 0 < endpoint := by grind
+    obtain ⟨sigma, hWidth, hRealize⟩ := (rational_width_realization_iff v endpoint).mpr hRoot
+    refine ⟨sigma, hWidth, ?_, hRealize, ?_⟩
+    · rwa [hRealize]
+    · rw [hRealize]
+      exact (joint_dispersion_interval_iff hK hB hD bands hpLow hpHigh hmLow hmHigh).mpr hInterval

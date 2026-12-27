@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -9,15 +10,11 @@ public import LeanPool.ToomreDiskInterface.Interval
 
 /-! # Toomre disk interface: evolution
 
-Specified dynamics: linear ramps in wavenumber
-and in dispersion squared, and modal energy
-multiplied each step by one plus step size
-times signed drive. Unstable drive grows past
-every target, stable drive decays below every
-tolerance, marginal drive is constant, and a
-dispersion ramp crosses marginal stability in
-finite steps and stays stable. Candidate model
-only; declared inputs only.
+A positive dispersion ramp reaches strict stability after finitely many ticks.
+At fixed wavenumber, its signed modal drive changes linearly, and the drive
+sum is quadratic in the tick count. The separate energy model uses an
+independent constant drive. Its energy multiplier is one plus the step
+size times that constant, so the energy and its accumulated sum are geometric.
 -/
 
 namespace LeanPool.ToomreDiskInterface
@@ -451,7 +448,8 @@ theorem accum_drive_dispSq_ramp
 
 /-! ## Evolution mains -/
 
-/-- Main: evolution_closed_form. -/
+/-- The dispersion ramp gives a time-dependent drive and eventual stability.
+Independently, the energy model at constant positive `drv` grows past any target. -/
 theorem evolution_closed_form
     {K B D0 d k0 h drv E0 T : Rat}
     (hK : 0 < K)
@@ -479,7 +477,8 @@ theorem evolution_closed_form
     energyAt_growth_exceeds hh hdrive hE,
     fun n => drive_dispSq_ramp n⟩
 
-/-- Main: accumulation_bounds. -/
+/-- Geometric accumulation for constant-drive energy and the separate arithmetic
+sum of the time-dependent drive along the dispersion ramp. -/
 theorem accumulation_bounds
     {K B D0 d k h drv E0 : Rat}
     (hfac : ampFactor h drv ≠ 1)
