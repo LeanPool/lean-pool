@@ -42,7 +42,11 @@ sources:
     field F is a CI-graph with respect to G = T ⋊ Z. Answered in the affirmative for every finite
     field F and every D ⊆ PG(1, F).
   license: unknown
-related_formalizations: []
+related_formalizations:
+- id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/NumberTheory/PrimitivePrimeDivisors/Zsigmondy.lean
+  relationship: builds-on
+  note: The port uses Tau Ceti’s Bang–Zsigmondy theorem for primitive prime divisors.
+    The base-one definitions and order lemmas connect it to the Sylow argument.
 status:
   scope: The import proves Theorem 1.1 of the source note. Corollary 1.2, which gives an algorithm
     and its running-time bound, appears in the note as an informal result.
@@ -90,4 +94,4 @@ alignment:
     lean: MPY2612Sec1.everyDirectionGraphIsCI
     module: LeanPool.DirectionGraphCI.Main
     status: proved
-acknowledgements: Built on Lean 4 and Mathlib.
+acknowledgements: Built on Lean 4, Mathlib, and Tau Ceti.

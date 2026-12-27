@@ -17,7 +17,8 @@ provenance_evidence: The upstream formalization metadata records Lean proofs gen
   4 Carbon.
 summary: For every finite field F and every set D of projective directions, the graph on F² defined
   by the directions D is a CI-graph for translations and nonzero scalar multiplications. Its proof
-  develops finite-field direction theorems, prime-subfield affineness and Sylow rigidity.
+  develops finite-field direction theorems, prime-subfield affineness and Sylow rigidity,
+  using Tau Ceti’s Bang–Zsigmondy theorem for primitive prime divisors.
 branch: combinatorics
 main_declarations:
 - MPY2612Sec1.everyDirectionGraphIsCI

@@ -10,6 +10,8 @@ public import LeanPool.DirectionGraphCI.ModAffineness
 public import LeanPool.DirectionGraphCI.ModZsigmondy
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 
+import Mathlib.GroupTheory.Sylow
+
 /-! # Sylow rigidity for direction-preserving maps -/
 
 @[expose] public section
