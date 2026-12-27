@@ -1,0 +1,159 @@
+slug: blackbody-interface
+
+title: "Blackbody interface: flux and peak cross-readout invariant"
+
+summary: >-
+  Exact rational formalization of a candidate interface width
+  in blackbody flux and peak wavelength readouts. No added
+  numbers: flux coefficient, peak coefficient, temperature,
+  scale, width, targets, interval bounds, ramp increment,
+  scaling, and tolerance are declared inputs; the only known
+  relations used are flux equals coefficient times fourth
+  power of temperature and peak wavelength times temperature
+  equals coefficient, with the blackbody record
+  (Stefan-Boltzmann flux law and Wien displacement law)
+  cited qualitatively only, no measured value used, and no
+  DOI asserted. Width softens effective temperature, flux
+  falls below sharp by the fourth power of the softening
+  share while peak rises above sharp by its reciprocal, and
+  flux times fourth power of peak is exactly the flux
+  coefficient times fourth power of the peak coefficient,
+  independent of temperature, scale, and width. Interval
+  readouts force sharp bounds with endpoints attained, the
+  temperature ramp crosses every flux and peak target in
+  finite steps with exact accumulation and no invariant
+  drift, tolerance and driven targets are attained, and
+  exact arrival at zero effective temperature is
+  obstructed. Scaling regimes, obstructions, and exact
+  kill criteria are proved. C19 foundation is Greg D.
+  Partin's construction, credited distinctly, not a coauthor,
+  no C19 result used. Candidate model only; physical
+  realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.BlackbodyInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: BlackbodyInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/blackbody-interface
+  license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most of
+  the Lean proofs and carried out the formalization and pool port. Joe
+  Bolle is responsible for the submission, on branch
+  malahydeal/blackbody-interface of malahydeal/lean-pool. Licenses distinct: this
+  Lean source Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
+  MIT, credited distinctly, not a coauthor, no C19 result used;
+  blackbody record cited qualitatively only, no measured value
+  used and no DOI asserted. No added numbers: declared inputs only, all else falls out
+  of the known blackbody relations and the specified dynamics.
+
+main_declarations:
+  - LeanPool.BlackbodyInterface.softening_exact
+  - LeanPool.BlackbodyInterface.flux_exact
+  - LeanPool.BlackbodyInterface.peak_exact
+  - LeanPool.BlackbodyInterface.cross_readout_invariant
+  - LeanPool.BlackbodyInterface.readout_ordering
+  - LeanPool.BlackbodyInterface.width_identification
+  - LeanPool.BlackbodyInterface.readout_threshold
+  - LeanPool.BlackbodyInterface.interval_readout_bounds
+  - LeanPool.BlackbodyInterface.interval_width_bounds
+  - LeanPool.BlackbodyInterface.interval_common_width
+  - LeanPool.BlackbodyInterface.evolution_closed_form
+  - LeanPool.BlackbodyInterface.deviation_accumulation
+  - LeanPool.BlackbodyInterface.tolerance_attainment
+  - LeanPool.BlackbodyInterface.finite_arrival_obstruction
+  - LeanPool.BlackbodyInterface.driven_attainment
+  - LeanPool.BlackbodyInterface.temp_regimes
+  - LeanPool.BlackbodyInterface.width_scaling_regimes
+  - LeanPool.BlackbodyInterface.degeneracy_obstruction
+  - LeanPool.BlackbodyInterface.falsification_kill_criteria
+  - LeanPool.BlackbodyInterface.capstone_blackbody_interface
+
+main_results:
+  - declaration: LeanPool.BlackbodyInterface.softening_exact
+    informal: >-
+      softening and hesitance sum to one, half at width equals scale; effective temperature below sharp by exactly the held-back share.
+  - declaration: LeanPool.BlackbodyInterface.flux_exact
+    informal: >-
+      flux positive and below sharp, ratio exactly fourth power of softening; half width sixteenths flux; deficit exact.
+  - declaration: LeanPool.BlackbodyInterface.peak_exact
+    informal: >-
+      peak positive and above sharp, ratio exactly reciprocal softening; half width doubles peak; peak times effective temperature is the coefficient.
+  - declaration: LeanPool.BlackbodyInterface.cross_readout_invariant
+    informal: >-
+      flux times fourth power of peak is exactly flux coefficient times fourth power of peak coefficient, independent of temperature, scale, and width; mismatched peak readout falsifies.
+  - declaration: LeanPool.BlackbodyInterface.readout_ordering
+    informal: >-
+      wider reads smaller flux, larger peak, smaller effective temperature; equal flux or equal peak forces equal width.
+  - declaration: LeanPool.BlackbodyInterface.width_identification
+    informal: >-
+      recovered width exact from effective temperature and from peak readout; every effective temperature readout up to sharp attained uniquely.
+  - declaration: LeanPool.BlackbodyInterface.readout_threshold
+    informal: >-
+      flux below or at target iff effective temperature below or at recovered value; peak thresholds exact; effective temperature below target iff width past recovered width.
+  - declaration: LeanPool.BlackbodyInterface.interval_readout_bounds
+    informal: >-
+      interval effective temperature readout forces width into sharp reversed bounds, endpoints attained, span exact.
+  - declaration: LeanPool.BlackbodyInterface.interval_width_bounds
+    informal: >-
+      interval width forces flux and peak into sharp bounds, endpoints attained, flux span exact.
+  - declaration: LeanPool.BlackbodyInterface.interval_common_width
+    informal: >-
+      two temperatures sharing one width have recovered width intervals overlapping at that width; disjoint recovered intervals falsify with errors included.
+  - declaration: LeanPool.BlackbodyInterface.evolution_closed_form
+    informal: >-
+      ramp closed forms exact for effective temperature, flux, and peak; flux rises, peak falls, every flux target exceeded and peak target undercut in finite steps.
+  - declaration: LeanPool.BlackbodyInterface.deviation_accumulation
+    informal: >-
+      accumulated effective temperature exact quadratic; accumulated invariant exactly step count times invariant, no drift; accumulated flux nonnegative and monotone.
+  - declaration: LeanPool.BlackbodyInterface.tolerance_attainment
+    informal: >-
+      width attains every effective temperature and flux tolerance and drives peak past every target.
+  - declaration: LeanPool.BlackbodyInterface.finite_arrival_obstruction
+    informal: >-
+      effective temperature and flux never zero at finite width; flux and peak never sharp at positive width.
+  - declaration: LeanPool.BlackbodyInterface.driven_attainment
+    informal: >-
+      driven width, temperature, and coefficient targets attained, width and temperature uniquely.
+  - declaration: LeanPool.BlackbodyInterface.temp_regimes
+    informal: >-
+      zero width exactly sharp, half width halves effective temperature, sixteenths flux, doubles peak; zero temperature exact.
+  - declaration: LeanPool.BlackbodyInterface.width_scaling_regimes
+    informal: >-
+      joint scale-width scaling invariant; temperature scaling linear, quartic, and inverse across readouts; large width softening bound exact.
+  - declaration: LeanPool.BlackbodyInterface.degeneracy_obstruction
+    informal: >-
+      no function of a single flux, peak, or invariant readout returns width or temperature.
+  - declaration: LeanPool.BlackbodyInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: flux ratio, peak ratio, cross invariant, ordering, half-width values. Mismatch kills, no refit.
+  - declaration: LeanPool.BlackbodyInterface.capstone_blackbody_interface
+    informal: >-
+      capstone: cross-readout invariant, width identification from peak, ordering. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 82D10
+  - 85A25
