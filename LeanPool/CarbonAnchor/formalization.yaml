@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Carbon anchor: declared-composition ruler, non-identifiability, impedance thresholds, missing wavelength"
+  description: >-
+    Exact rational formalization of a declared-composition carbon
+    anchor: replication scaling, conditional uniqueness and
+    decoder-impossibility without the density declaration,
+    density-interval propagation, declared Earth-radius
+    consistency, impedance-ratio reflection with the
+    three-percent condition, attenuation load bounds,
+    dimensionless-width invariance, and falsification thresholds.
+  authors: ["Joseph Bolle"]
+  responsible_maintainers: ["Joseph Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid bubble universe, main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Candidate-model record. Declared densities, atom count,
+      radii, proxy ratio interval, and bounce box are declared
+      inputs from the 2026-12-26 carbon gate, recorded in the
+      project card fences. The C19 lattice context for the wider
+      programme is Greg D. Partin's work, with full credit to
+      Greg D. Partin; no C19 result is used or restated here.
+
+classification:
+  msc2020: ["81Q05", "35P25"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Candidate model only; composition is declared, not derived.
+    No real body's carbon composition, outside-medium impedance,
+    measured reflection, carrier wavelength, or physical scale
+    is claimed. Three percent reflection is a conditional
+    statement at impedance ratio 103/97, not derived from
+    carbon. Declared Earth count and radii are rounded inputs
+    used only inside explicit intervals and consistency checks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.CarbonAnchor.carbon_density_order_spread"
+      file: "LeanPool/CarbonAnchor/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.carbon_count_mass_inverse_bounds"
+      file: "LeanPool/CarbonAnchor/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.replication_scaling"
+      file: "LeanPool/CarbonAnchor/Replication.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.density_invariance_characterization"
+      file: "LeanPool/CarbonAnchor/Replication.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.anchor_equal_mass_characterization"
+      file: "LeanPool/CarbonAnchor/Anchor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.anchor_conditional_uniqueness"
+      file: "LeanPool/CarbonAnchor/Anchor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.girth_alone_cannot_fix_mass"
+      file: "LeanPool/CarbonAnchor/Anchor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.mass_alone_cannot_fix_girth"
+      file: "LeanPool/CarbonAnchor/Anchor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.density_interval_radius_bounds"
+      file: "LeanPool/CarbonAnchor/Anchor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.declared_earth_readings_consistent"
+      file: "LeanPool/CarbonAnchor/Anchor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.three_percent_iff"
+      file: "LeanPool/CarbonAnchor/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.proxy_far_above_three_percent"
+      file: "LeanPool/CarbonAnchor/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.attenuation_load_to_three_percent"
+      file: "LeanPool/CarbonAnchor/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.kw_self_similar_and_sharpening"
+      file: "LeanPool/CarbonAnchor/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.lambda_missing_obstruction"
+      file: "LeanPool/CarbonAnchor/Impedance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.falsification_thresholds"
+      file: "LeanPool/CarbonAnchor/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CarbonAnchor.carbon_capstone_fence"
+      file: "LeanPool/CarbonAnchor/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joseph Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joseph Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    Shape constants (girth, area, volume, and the k*w constant)
+    are kept abstract so the algebra stays rational; no
+    irrational constant is evaluated. The width load (k*w)^2 and
+    attenuation 1/(1+t) are declared model laws, not derived
+    from wave dynamics. Carbon densities, Earth count, radii,
+    proxy ratio interval, and bounce box are declared inputs,
+    not derived values. The proxy ratio is recorded as the
+    interval (43, 44) so no square root is evaluated.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate main declarations with exact
+    binders and hypotheses. Submission differs only in proof
+    terms. Pool-toolchain and linter checks remain for the pool
+    checkout.
