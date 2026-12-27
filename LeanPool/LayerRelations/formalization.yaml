@@ -7,6 +7,9 @@ project:
     after every word of a fixed length. A nonempty finite family of edges connecting the states under
     the specified letter action gives a sharp onset bound of m − 2. A binary example on 14 states
     has least positive period 120.
+    A permutation column forces the least positive eventual period to divide its order and
+    gives a subexponential bound on the number of labelled relations. A separate bound assumes
+    a numerical certificate for the least period.
   authors:
   - Ranbaixin
   responsible_maintainers:
@@ -125,6 +128,40 @@ sources:
   relationship: other
   note: The revised source gives all five exact-length theorems. Its eight statement definitions include
     eval and Same, already shared with the substitution development.
+- title: Period costs and permutation columns for coded uniform substitutions
+  type: original-proof
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/752829cd9c26cd2d26ca797dbad7e5b0ee9ed19b/results/layer-checkpoints
+  authors:
+  - Ranbaixin
+  relationship: other
+  note: The seven results on period weights, numerical certificates and permutation columns use
+    the same classification of labelled relations.
+- title: Comparaison des ordres maximaux dans les groupes GL(n, Z) et Sₙ
+  type: paper
+  id: https://doi.org/10.4064/aa96-2-6
+  authors:
+  - Jean-Louis Nicolas
+  relationship: background
+  note: The same totient weight occurs in the study of orders of integral matrices.
+- title: The complexity of computing the period and the exponent of a digraph
+  type: paper
+  id: https://arxiv.org/abs/2408.05762v2
+  authors:
+  - Stefan Kiefer
+  - Andrew Ryzhikov
+  relationship: background
+  note: After Example 1.2, the description of the period by component cycle lengths gives another
+    way to derive divisibility from the pair graph.
+- title: Short alphabets for prescribed periods of coded substitutions and the cost of one-bit comparisons
+  type: paper
+  id: https://aixiv.online/pdf/2612.10256v3
+  authors:
+  - Xiao Yichen
+  relationship: background
+  note: Section 2.2 gives the dilation bound for the same totient weight. In Section 5.2 the
+    proof of Theorem 10 applies Proposition 1 to bound the weight without a permutation column.
+    It gives stronger asymptotics at widths at least two. This port does not formalize that
+    general argument. The original software cites Section 5.1 of version 2.
 automation:
   methods:
   - method: agent
@@ -147,6 +184,8 @@ review:
     They checked the explicit finiteness arguments, exact-width relations, permutation examples,
     solver certificate and the 14-state example. A separate computation gave onset two and least
     positive period 120 for that example. No external peer review is claimed.
+    Independent Codex sessions also reviewed the seven statements in the permutation-column
+    source and their numerical hypotheses.
 fidelity:
   divergences: Level zero means zero substitution steps. Letters keep their labels. The common-return
     argument about terminal states assumes a finite state set. Repetition tests include shift zero
@@ -164,6 +203,12 @@ fidelity:
     is an explicit argument in the position of the original Fintype instance. The cyclic test assumes
     a positive common return and binary outputs. The examples are minimal in the sense that states
     are pairwise distinguishable. No smallest realization of period 120 is asserted.
+    The growth results count distinct labelled relations from depth zero. The permutation
+    argument needs one bijective column. It allows arbitrary coding and requires no start
+    letter. The separate certificate implication permits width zero and assumes a numerical
+    certificate for every least positive eventual period. Natural subtraction truncates at
+    zero. No general construction of certificates or unrestricted asymptotic maximum is
+    asserted.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -192,7 +237,22 @@ status:
     sorry_count: 0
   - declaration: ExactWidth.period_120
     sorry_count: 0
-  notes: The three MIT source snapshots supply twelve statements. The proof library excludes the exercises.
+  - declaration: NP13.weight_dilate
+    sorry_count: 0
+  - declaration: NP13.weight_of_blocks
+    sorry_count: 0
+  - declaration: NP13.subexponential
+    sorry_count: 0
+  - declaration: NP13.layer_subexp_of_blocks
+    sorry_count: 0
+  - declaration: NP13.permuted_period
+    sorry_count: 0
+  - declaration: NP13.permuted_bound
+    sorry_count: 0
+  - declaration: NP13.permuted_subexponential
+    sorry_count: 0
+  notes: Three MIT sources supply the first twelve statements. A fourth supplies the last seven.
+    The proof library excludes the exercises.
     The MIT notice is retained alongside the Apache-2.0 contribution headers. The Palomar entries
     cover individual sources or their revised documentation. They do not certify this combined port.
     No priority claim is made.
@@ -249,3 +309,13 @@ related_formalizations:
 - id: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/GroupTheory/Perm/Cycle/Type.lean
   relationship: builds-on
   note: Equiv.Perm.lcm_cycleType identifies the lcm of cycle lengths with the permutation order.
+- name: Period costs and permutation columns for coded uniform substitutions
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/752829cd9c26cd2d26ca797dbad7e5b0ee9ed19b/results/layer-checkpoints
+  relationship: adapts
+  note: Seven additional statements use the existing classification. The sixteen input modules are
+    shared with the cycles and solver sources.
+- name: Revised exposition of the layer-cycle proofs
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/9d36bdc1b813ad7b08b1f2df49d51a4378a655d6/results/layer-cycles
+  relationship: builds-on
+  note: The earlier adaptation keeps its original source links. This revision retains the challenge
+    and all sixteen implementations, also shared by the permutation-column supplement.

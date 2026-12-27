@@ -7,6 +7,7 @@ module
 
 public import LeanPool.LayerRelations.LayerAlgorithm
 public import LeanPool.LayerRelations.WidthTheorems
+public import LeanPool.LayerRelations.PermGrowth
 meta import LeanPoolLinters.Challenge
 
 /-!
@@ -14,7 +15,8 @@ meta import LeanPoolLinters.Challenge
 
 Seven exercises concern uniform substitutions, their repetition parameters and the finite
 solver. Five further exercises use a connected family of edges in a state machine to bound the
-onset and test periods.
+onset and test periods. The last seven exercises concern the weight of a period,
+numerical certificates and substitutions with a permutation column.
 -/
 
 challenge_pair
@@ -123,3 +125,48 @@ public theorem problem_period_120 :
       (∀ x y, x ≠ y → ∃ w, eval t b x w ≠ eval t b y w) ∧
       ∀ d : ℕ, Period t b d ↔ 120 ∣ d :=
   ExactWidth.period_120
+
+public theorem problem_weight_dilate :
+    ∀ {a n : ℕ} (_ha : 0 < a) (_hn : 0 < n),
+    max 1 (NP13.weight (a * n)) ≤ a * max 1 (NP13.weight n) :=
+  NP13.weight_dilate
+
+public theorem problem_weight_of_blocks :
+    ∀ {n P : ℕ} (_cert : NP13.HasBlocks n P), NP13.weight P ≤ n - 1 :=
+  NP13.weight_of_blocks
+
+public theorem problem_subexponential :
+    ∀ (m : ℕ) (_hm : 0 < m),
+    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ s N : ℕ, 0 < N →
+      s ≤ max 1 (n - 2) * n.choose 2 → NP13.weight N ≤ n - 1 → (s + N) ^ m < 2 ^ n :=
+  NP13.subexponential
+
+public theorem problem_layer_subexp_of_blocks :
+    ∀ (m : ℕ) (_hm : 0 < m),
+    ∃ n₀ : ℕ, ∀ (Q B : Type) [Fintype Q], n₀ ≤ Fintype.card Q →
+      ∀ (k : ℕ) (φ : Q → List Q) (_ : ∀ x, (φ x).length = k) (h : Q → B),
+      (∀ d, NP13.Least φ h d → NP13.HasBlocks (Fintype.card Q) d) →
+        (NP13.R φ h) ^ m < 2 ^ Fintype.card Q :=
+  NP13.layer_subexp_of_blocks
+
+public theorem problem_permuted_period :
+    ∀ {Q B : Type} {k : ℕ} [Fintype Q] (φ : Q → List Q)
+      (u : ∀ x, (φ x).length = k) (h : Q → B) (d : Fin k) (σ : Equiv.Perm Q)
+      (_col : NP13.IsColumn φ u d σ) (P : ℕ) (_least : NP13.Least φ h P),
+    P ∣ orderOf σ ∧ NP13.weight P ≤ Fintype.card Q - 1 :=
+  NP13.permuted_period
+
+public theorem problem_permuted_bound :
+    ∀ {Q B : Type} {k : ℕ} [Fintype Q] (φ : Q → List Q)
+      (u : ∀ x, (φ x).length = k) (h : Q → B) (d : Fin k) (σ : Equiv.Perm Q)
+      (_col : NP13.IsColumn φ u d σ),
+    NP13.R φ h ≤ max 1 (Fintype.card Q - 2) * (Fintype.card Q).choose 2 + orderOf σ :=
+  NP13.permuted_bound
+
+public theorem problem_permuted_subexponential :
+    ∀ (m : ℕ) (_hm : 0 < m),
+    ∃ n₀ : ℕ, ∀ (Q B : Type) [Fintype Q], n₀ ≤ Fintype.card Q →
+      ∀ (k : ℕ) (φ : Q → List Q) (u : ∀ x, (φ x).length = k) (h : Q → B)
+        (d : Fin k) (σ : Equiv.Perm Q), NP13.IsColumn φ u d σ →
+          (NP13.R φ h) ^ m < 2 ^ Fintype.card Q :=
+  NP13.permuted_subexponential
