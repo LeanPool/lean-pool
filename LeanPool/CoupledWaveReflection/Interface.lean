@@ -1,19 +1,21 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
 public import LeanPool.CoupledWaveReflection.Evolution
+import LeanPool.BounceInterface.Interface
 
-/-! # The interface law and its derived coefficients
-Outgoing amplitudes are the unique pair matching pressure and
-velocity across the interface, not postulated coefficients.
-No reflection iff matched; reflection sign is the impedance-jump
-sign; energy fractions partition incident flux; total-reflection
-limits are quantitative; the coefficient identifies the ratio.
-Candidate model only; impedances are declared. -/
+/-! # Matching and scattering at one step
+
+The interface event pairs incoming amplitudes before the step with outgoing
+amplitudes after the step. Its two pressure and velocity equations determine
+the outgoing pair. For one-sided incidence the normalized matching, impedance
+and energy laws come from `LeanPool.BounceInterface.Interface`.
+-/
 
 namespace LeanPool.CoupledWaveReflection
 
@@ -61,12 +63,47 @@ theorem interface_velocity_after_step {zL zR : Rat}
   exact out_velocity_match hL hR _ _
 
 /-! ## Derived coefficients and ratios -/
+
+private theorem reflCoeff_eq_reflect (zL zR : Rat) :
+    reflCoeff zL zR = BounceInterface.reflect zL zR := by
+  simp [reflCoeff, BounceInterface.reflect, BounceInterface.bounce, Rat.add_comm]
+
+private theorem transCoeff_eq_transmit (zL zR : Rat) :
+    transCoeff zL zR = BounceInterface.transmit zL zR := by
+  simp [transCoeff, BounceInterface.transmit, Rat.add_comm]
+
+private theorem left_incident_coefficients {zL zR : Rat}
+    (hL : 0 < zL) (hR : 0 < zR) (a : Rat) :
+    outL zL zR a 0 = reflCoeff zL zR * a ∧
+      outR zL zR a 0 = transCoeff zL zR * a := by
+  have hsum : zL + zR ≠ 0 := by grind
+  have hmatching : BounceInterface.Matching zL zR (outL zL zR 1 0) (outR zL zR 1 0) :=
+    ⟨by simpa only [Rat.add_zero] using out_pressure_match hsum 1 0,
+      by simpa only [Rat.sub_eq_add_neg, Rat.neg_zero, Rat.add_zero]
+        using out_velocity_match hL hR 1 0⟩
+  obtain ⟨reflected, transmitted⟩ := BounceInterface.matching_unique zL zR
+    (by grind) (by grind) (by grind) _ _ hmatching
+  rw [← reflCoeff_eq_reflect] at reflected
+  rw [← transCoeff_eq_transmit] at transmitted
+  constructor
+  · simpa [reflected, Rat.mul_comm] using outL_scale hsum a 1 0
+  · simpa [transmitted, Rat.mul_comm] using outR_scale hsum a 1 0
+
+private theorem right_incident_coefficients {zL zR : Rat}
+    (hL : 0 < zL) (hR : 0 < zR) (d : Rat) :
+    outR zL zR 0 d = reflCoeffR zL zR * d ∧
+      outL zL zR 0 d = transCoeffR zL zR * d := by
+  obtain ⟨reflected, transmitted⟩ := left_incident_coefficients hR hL d
+  constructor
+  · simpa [outL, outR, reflCoeff, reflCoeffR, Rat.add_comm] using reflected
+  · simpa [outL, outR, transCoeff, transCoeffR, Rat.add_comm] using transmitted
+
 /-! ## No reflection iff matched; sign regimes -/
+
 theorem reflCoeff_eq_zero_iff {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) : reflCoeff zL zR = 0 ↔ zL = zR := by
-  have h3 : zL + zR ≠ 0 := by grind
-  simp only [reflCoeff]
-  constructor <;> intro h <;> grind
+  rw [reflCoeff_eq_reflect]
+  exact BounceInterface.reflect_eq_zero_iff zL zR hL hR
 
 theorem transCoeff_eq_one_iff {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) : transCoeff zL zR = 1 ↔ zL = zR := by
@@ -76,42 +113,34 @@ theorem transCoeff_eq_one_iff {zL zR : Rat}
 
 theorem outL_eq_zero_of_matched {z : Rat}
     (hz : 0 < z) (a : Rat) : outL z z a 0 = 0 ∧ outR z z a 0 = a := by
-  have h : z + z ≠ 0 := by grind
-  rw [outL_one_sided h, outR_one_sided h]
-  simp only [reflCoeff, transCoeff]
-  constructor <;> grind
+  obtain ⟨reflected, transmitted⟩ := left_incident_coefficients hz hz a
+  rw [reflCoeff_eq_reflect, BounceInterface.reflect_self, Rat.zero_mul] at reflected
+  rw [transCoeff_eq_transmit, BounceInterface.transmit_self z (by grind),
+    Rat.one_mul] at transmitted
+  exact ⟨reflected, transmitted⟩
 
 theorem reflCoeff_pos_iff {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) : 0 < reflCoeff zL zR ↔ zL < zR := by
-  have hsum : 0 < zL + zR := by grind
-  simp only [reflCoeff]
-  rw [Rat.lt_div_iff hsum]
-  constructor <;> intro h <;> grind
+  rw [reflCoeff_eq_reflect]
+  exact BounceInterface.reflect_pos_iff zL zR hL hR
 
 theorem reflCoeff_neg_iff {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) : reflCoeff zL zR < 0 ↔ zR < zL := by
-  have hsum : 0 < zL + zR := by grind
-  simp only [reflCoeff]
-  rw [Rat.div_lt_iff hsum]
-  constructor <;> intro h <;> grind
+  rw [reflCoeff_eq_reflect]
+  exact BounceInterface.reflect_neg_iff zL zR hL hR
 
 theorem reflCoeff_abs_bounds {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
     -1 < reflCoeff zL zR ∧ reflCoeff zL zR < 1 := by
-  have hsum : 0 < zL + zR := by grind
-  simp only [reflCoeff]
-  constructor
-  · rw [Rat.lt_div_iff hsum]; grind
-  · rw [Rat.div_lt_iff hsum]; grind
+  rw [reflCoeff_eq_reflect]
+  exact BounceInterface.reflect_mem zL zR hL hR
 
 theorem transCoeff_bounds {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
     0 < transCoeff zL zR ∧ transCoeff zL zR < 2 := by
-  have hsum : 0 < zL + zR := by grind
-  simp only [transCoeff]
-  constructor
-  · rw [Rat.lt_div_iff hsum]; grind
-  · rw [Rat.div_lt_iff hsum]; grind
+  rw [transCoeff_eq_transmit]
+  exact ⟨BounceInterface.transmit_pos zL zR hL hR,
+    BounceInterface.transmit_lt_two zL zR hL hR⟩
 
 theorem transCoeff_gt_one_iff {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) : 1 < transCoeff zL zR ↔ zL < zR := by
@@ -128,8 +157,7 @@ theorem transCoeff_lt_one_iff {zL zR : Rat}
   constructor <;> intro h <;> grind
 
 /-- The reflection coefficient is strictly increasing in the
-right impedance at fixed left impedance: stiffer right medium, more positive
-reflection, with no plateau.
+right impedance at fixed left impedance.
 -/
 theorem reflCoeff_strictMono_right {zL y1 y2 : Rat}
     (hL : 0 < zL) (hy1 : 0 < y1) (h : y1 < y2) :
@@ -147,11 +175,19 @@ theorem reflCoeff_strictMono_right {zL y1 y2 : Rat}
   grind
 
 /-! ## Energy fractions partition the incident flux -/
+private theorem reflFrac_eq_reflectedEnergy (zL zR : Rat) :
+    reflFrac zL zR = BounceInterface.reflectedEnergy zL zR := by
+  simp [reflFrac, BounceInterface.reflectedEnergy, reflCoeff_eq_reflect, Rat.pow_succ]
+
+private theorem transFrac_eq_transmittedEnergy (zL zR : Rat) :
+    transFrac zL zR = BounceInterface.transmittedEnergy zL zR := by
+  rw [BounceInterface.transmittedEnergy_eq]
+  simp [transFrac, Rat.pow_succ, Rat.add_comm]
+
 theorem reflFrac_add_transFrac {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) : reflFrac zL zR + transFrac zL zR = 1 := by
-  have h3 : zL + zR ≠ 0 := by grind
-  simp only [reflFrac, transFrac, reflCoeff]
-  grind
+  rw [reflFrac_eq_reflectedEnergy, transFrac_eq_transmittedEnergy]
+  exact BounceInterface.energy_conservation zL zR (by grind) (by grind)
 
 theorem reflFrac_nonneg (zL zR : Rat) : 0 ≤ reflFrac zL zR := sq_nonneg _
 
@@ -188,15 +224,20 @@ theorem transFrac_eq_one_iff {zL zR : Rat}
       simp [reflFrac, hc]
     grind
 
-/-- Flux form of the partition: for one-sided incidence of
-amplitude `a`, reflected flux plus transmitted flux equals incident flux, each
-term signed as a square over impedance.
--/
+/-- One-sided flux partition obtained from the normalized energy fractions. -/
 theorem flux_partition {zL zR : Rat}
-    (hL : 0 < zL) (hR : 0 < zR) (a : Rat) : outL zL zR a 0 * outL zL zR a 0 / zL
-        + outR zL zR a 0 * outR zL zR a 0 / zR = a * a / zL := by
-  have h := scattering_energy hL hR a 0
-  simp at h
+    (hL : 0 < zL) (hR : 0 < zR) (a : Rat) :
+    outL zL zR a 0 * outL zL zR a 0 / zL
+      + outR zL zR a 0 * outR zL zR a 0 / zR = a * a / zL := by
+  obtain ⟨reflected, transmitted⟩ := left_incident_coefficients hL hR a
+  rw [reflected, transmitted]
+  have hsum := reflFrac_add_transFrac hL hR
+  rw [reflFrac_eq_reflectedEnergy, transFrac_eq_transmittedEnergy] at hsum
+  rw [reflCoeff_eq_reflect, transCoeff_eq_transmit]
+  have scaled := congrArg (fun fraction : Rat => fraction * (a * a / zL)) hsum
+  simp only [BounceInterface.reflectedEnergy, BounceInterface.transmittedEnergy,
+    Rat.pow_succ] at scaled
+  have hnonzero : zL ≠ 0 := by grind
   grind
 
 theorem reflected_flux_le_incident {zL zR : Rat}
@@ -328,9 +369,8 @@ theorem reflCoeff_injective_right {zL y1 y2 : Rat}
     · grind
 
 /-! ## Main declarations: interface -/
-/-- Main: the interface outgoing amplitudes are the unique
-pair matching pressure and velocity across the interface, at every step of the
--/
+/-- At the scattering event, pre-step incoming and post-step outgoing
+amplitudes match pressure and velocity. The outgoing pair is unique. -/
 theorem interface_continuity_unique :
     ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (a d : Rat) (s : WaveState), a + outL zL zR a d = outR zL zR a d + d
@@ -361,10 +401,10 @@ theorem reflection_transmission_derived :
         ∧ reflCoeffR zL zR = -reflCoeff zL zR := by
   intro zL zR hL hR a d
   have h : zL + zR ≠ 0 := by grind
-  exact ⟨outL_one_sided h a, outR_one_sided h a,
-    outR_other_sided h d, outL_other_sided h d,
-    outL_decompose h a d, outR_decompose h a d,
-    transCoeff_add_reflCoeff h, reflCoeffR_eq_neg h⟩
+  obtain ⟨leftReflection, leftTransmission⟩ := left_incident_coefficients hL hR a
+  obtain ⟨rightReflection, rightTransmission⟩ := right_incident_coefficients hL hR d
+  exact ⟨leftReflection, leftTransmission, rightReflection, rightTransmission,
+    outL_decompose h a d, outR_decompose h a d, transCoeff_add_reflCoeff h, reflCoeffR_eq_neg h⟩
 
 /-- Main: energy flux through the interface is conserved:
 net flux lost by the left medium equals net flux gained by the right, outgoing
@@ -383,9 +423,8 @@ theorem energy_flux_interface : ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
     flux_partition hL hR a, reflected_flux_le_incident hL hR a,
     transmitted_flux_le_incident hL hR a⟩
 
-/-- Main: no reflection exactly when the impedances are
-matched, and then transmission is the identity; matched media are transparent
--/
+/-- For nonzero one-sided incidence, the reflected amplitude is zero exactly
+when the impedances match. Then the transmitted amplitude is the incident one. -/
 theorem no_reflection_iff_matched :
     ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (a : Rat), (reflCoeff zL zR = 0 ↔ zL = zR)
@@ -405,9 +444,8 @@ theorem no_reflection_iff_matched :
   · subst heq
     exact outL_eq_zero_of_matched hL a
 
-/-- Main: sign regimes and coefficient bounds. Reflection
-is positive exactly when the right medium is stiffer, negative exactly when it
--/
+/-- The reflection sign follows the impedance difference. The coefficients
+also satisfy sharp interval bounds and right-impedance monotonicity. -/
 theorem sign_regimes : ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR),
       (0 < reflCoeff zL zR ↔ zL < zR) ∧ (reflCoeff zL zR < 0 ↔ zR < zL)
         ∧ -1 < reflCoeff zL zR ∧ reflCoeff zL zR < 1

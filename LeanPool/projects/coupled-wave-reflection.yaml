@@ -3,40 +3,24 @@ slug: coupled-wave-reflection
 title: "Coupled two-medium wave reflection: interface matching, attained reflected and transmitted packets, flux conservation, and total-reflection limits"
 
 summary: >-
-  Exact rational formalization of a specified coupled evolution: two
-  half-chains with different stiffness and mass at the same wave speed
-  meet at an interface, declared parameters the positive impedances
-  zL and zR. Each site carries right-going and left-going
-  characteristic amplitudes with pressure p=r+l and Z*v=r-l. The
-  explicit step shifts bulk amplitudes one site in their direction of
-  travel and produces interface outgoing amplitudes as the unique pair
-  matching pressure and velocity across the interface; reflection and
-  transmission coefficients are derived from those attained
-  amplitudes, not postulated. The evolution is linear and reversible
-  with an explicit inverse, support expands at most one site per
-  step, segment energy changes by exactly far-edge boundary terms
-  with the interface contributing nothing, and a steady stream is a
-  fixed point carrying the derived amplitudes. An incident spike
-  starting n sites away arrives after exactly n steps with no earlier
-  outgoing signal, and after n+1+k steps the evolved state is exactly
-  a reflected spike (zR-zL)/(zL+zR)*A and a transmitted spike
-  2*zR/(zL+zR)*A at site k on each side; general profiles attain the
-  same ratios site by site and packet energy is conserved. No
-  reflection iff impedances match; reflection sign is the sign of the
-  impedance jump; energy fractions partition incident flux; rigid and
-  pressure-release total-reflection limits are quantitative; the
-  coefficient identifies the impedance ratio. Distinct from
-  BounceInterface (sharp-interface law, coherent stacks, cold-front
-  boxes) and LatticeTransport (single chain): this is coupled
-  two-medium evolution attainment, with no cold-front box, stack, or
-  C19 sector claim. C19 foundation is Greg D. Partin's construction,
-  credited distinctly, not a coauthor, no C19 result used. Candidate
-  model only; impedances are declared and physical realization is
-  open.
+  Two half-chains with positive rational impedances carry directional
+  amplitudes. Each time step shifts the bulk amplitudes by one site.
+  The interface pairs pre-step incoming and post-step outgoing amplitudes
+  to match pressure and velocity. For one-sided incidence the matching
+  and energy laws reuse BounceInterface. The coupled evolution is linear
+  and reversible with an explicit inverse, and the segment energy balance
+  leaves only far-edge flux terms. A single incoming spike arrives at the
+  interface after exactly n steps; the following steps give the explicit
+  reflected and transmitted spikes. The same scattering ratios hold for
+  general incident profiles. Nonzero one-sided incidence gives zero
+  reflection exactly for matched impedances. The mass, stiffness and
+  equal-wave-speed interpretation is background to the stipulated model.
 
 branch: mathematical physics
 
 entry_module: LeanPool.CoupledWaveReflection
+
+license: Apache-2.0
 
 authors:
   - Joe Bolle
@@ -47,7 +31,8 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/16535624e5a367b17ad7c9af7dd459028123bde0/LeanPool/CoupledWaveReflection
+  commit: 16535624e5a367b17ad7c9af7dd459028123bde0
   github_repo: malahydeal/lean-pool
   branch: malahydeal/coupled-wave-reflection
   license: Apache-2.0
@@ -59,15 +44,13 @@ provenance: mix
 provenance_evidence: >-
   Original Lean formalization by Joe Bolle with Kai (AI);
   Joe Bolle directed the research, selected the model, and
-  is responsible for the submission, on branch
-  malahydeal/coupled-wave-reflection of malahydeal/lean-pool.
+  is responsible for the submission. The original Lean revision is pinned above.
   This Apache-2.0 Lean source is distinct from the CC BY 4.0
   Zenodo background record 10.5281/zenodo.24525538 (main
   paper) by Joseph Bolle, cited in formalization.yaml. The
   C19 lattice foundation is Greg D. Partin's work (MIT),
-  credited distinctly there and in the module docs; Partin
-  is not a coauthor of this project and no C19 result is
-  used.
+  cited there as background. The one-sided matching and energy laws reuse
+  BounceInterface.
 
 main_declarations:
   - LeanPool.CoupledWaveReflection.evolution_linear_reversible
@@ -98,22 +81,22 @@ main_results:
       One step changes segment energy by exactly the far-edge boundary terms, the interface contributing nothing; a segment containing the support conserves energy through iterated evolution.
   - declaration: LeanPool.CoupledWaveReflection.interface_continuity_unique
     informal: >-
-      Interface outgoing amplitudes are the unique pair matching pressure and velocity across the interface, at every step.
+      The unique outgoing pair matches pressure and velocity at the scattering event, pairing the pre-step incoming amplitudes with the post-step outgoing ones.
   - declaration: LeanPool.CoupledWaveReflection.reflection_transmission_derived
     informal: >-
-      Reflection and transmission coefficients derived from the matching law as outgoing-to-incident ratios from either side, with two-sided superposition.
+      The BounceInterface normalized matching law gives the one-sided amplitude ratios in either direction. The two-sided outgoing pair combines those contributions.
   - declaration: LeanPool.CoupledWaveReflection.energy_flux_interface
     informal: >-
-      Net flux lost by the left medium equals net flux gained by the right; outgoing energy equals incoming; reflected plus transmitted flux equals incident, neither exceeding it.
+      Two-sided scattering preserves energy flux. For one-sided incidence the normalized BounceInterface energy law gives the incident flux partition into outgoing fluxes.
   - declaration: LeanPool.CoupledWaveReflection.no_reflection_iff_matched
     informal: >-
-      No reflection exactly when impedances match, and then transmission is the identity.
+      For nonzero one-sided incidence the reflected amplitude is zero exactly when impedances match. At matched impedances the transmitted amplitude equals the incident one.
   - declaration: LeanPool.CoupledWaveReflection.sign_regimes
     informal: >-
-      Reflection positive iff the right medium is stiffer, negative iff softer, always in (-1,1); transmission in (0,2), exceeding 1 iff stiffening; coefficient strictly increasing in right impedance.
+      The reflection sign follows the right-minus-left impedance difference, and its value lies in (-1,1). Pressure transmission lies in (0,2) and exceeds 1 exactly when the right impedance is larger.
   - declaration: LeanPool.CoupledWaveReflection.energy_fractions_partition
     informal: >-
-      Reflected and transmitted energy fractions sum to 1, each in range, full transmission iff matched.
+      The normalized reflected and transmitted energy fractions are the BounceInterface fractions. They sum to one, with transmitted fraction one exactly for matched impedances.
   - declaration: LeanPool.CoupledWaveReflection.total_reflection_limits
     informal: >-
       Rigid limit: reflection above 1-eps and transmitted fraction below eps for large right impedance. Pressure-release limit: reflection below -1+eps and transmission below eps for small right impedance.
@@ -131,17 +114,8 @@ main_results:
       Reflected/transmitted energy exceeding incident, wrong-sign reflection, coefficients out of range, early signal, and energy jumps unequal to boundary flux are impossible in evolved states.
   - declaration: LeanPool.CoupledWaveReflection.capstone_coupled_wave_reflection
     informal: >-
-      Capstone: attained scattering, flux and energy conservation, transparency iff matched, sign regime, and ratio identifiability. Candidate only.
+      The capstone combines attained outgoing packets, flux and energy conservation, the matched-impedance coefficient criterion, sign regimes, and ratio identifiability.
 
-# Overlap note: BounceInterface treats a sharp-interface reflection
-# law with coherent stacks and cold-front boxes; LatticeTransport a
-# single chain. This project re-proves none of their mains; its
-# subject is coupled two-medium evolution attainment, with no
-# cold-front box, stack, or C19 sector claim. Credits: C19
-# foundation Greg D. Partin (MIT, distinct, not a coauthor, no C19
-# result used); background Joseph Bolle, Zenodo
-# 10.5281/zenodo.24525538, CC BY 4.0, distinct from this Apache-2.0
-# Lean source.
 tags:
   - mathematical-physics
   - wave-equation

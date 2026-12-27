@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -12,7 +13,8 @@ Each criterion is a contrapositive of a proved statement about the coupled
 evolution, so an observation violating it refutes a named part of the model:
 reflected or transmitted energy exceeding incident energy in evolved states, a
 reflection sign contradicting the impedance ordering, no reflection at
-unmatched impedances, a coefficient outside its proved range, an outgoing
+unmatched impedances with nonzero one-sided incidence, a coefficient
+outside its proved range, an outgoing
 signal before the packet could have arrived, or a segment-energy jump unequal
 to the boundary flux. Candidate model only.
 -/
@@ -35,7 +37,7 @@ theorem transmitted_energy_not_exceeding {zL zR : Rat}
 
 /-- Wrong-sign reflection kills the claimed ordering: a
 positive incident amplitude reflected positively forces the right medium to be
-stiffer, and reflected negatively forces it softer.
+higher-impedance, and negative reflection forces lower impedance.
 -/
 theorem wrong_sign_kills_ordering {zL zR a : Rat}
     (hL : 0 < zL) (hR : 0 < zR) (ha : 0 < a) : (0 < outL zL zR a 0 → zL < zR)

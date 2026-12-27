@@ -1,34 +1,25 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
-/-! # Coupled wave reflection: the specified coupled model
-Candidate model only. Claims only what Lean proves.
-Two half-chains meet at an interface; site `0` of each is adjacent
-to it, larger sites farther away. Each site carries right-going
-and left-going characteristic amplitudes (`lr`, `ll` left; `rr`,
-`rl` right), pressure `p = r + l`, `Z * v = r - l`, signed flux
-`(r * r - l * l) / Z`. Media differ in stiffness and mass at equal
-wave speed (one site per step): `sqrt (k / m) = 1` and impedance
-`Z = sqrt (k * m)` give `k = m = Z`. Declared parameters are the
-positive impedances `zL`, `zR`; physical realization remains open,
-and attained sign/ratio identify them against retuning.
-One step shifts bulk amplitudes one site in their direction of
-travel; incoming `a = lr 0`, `d = rl 0` produce outgoing
-`outL zL zR a d`, `outR zL zR a d`, the unique pair matching
-pressure and velocity (interface module), not postulated
-coefficients. Coefficients are derived from attained amplitudes;
-attainment exhibits a steady stream and an iterated packet.
-Overlap fence: BounceInterface (sharp-interface law, stacks,
-cold-front boxes) and LatticeTransport (single chain) mains are
-not re-proved; no cold-front box, stack, or C19 sector claim.
-Background: Joseph Bolle, Zenodo DOI 10.5281/zenodo.24525538,
-CC BY 4.0, distinct from this Apache-2.0 source by Joe Bolle with
-Kai. C19 foundation is Greg D. Partin's, credited distinctly; not
-a coauthor, no C19 result used. Exact `Rat`; no Mathlib. -/
+/-! # Coupled wave reflection: the specified model
+
+Site `0` of each half-chain is adjacent to the interface. Each site carries
+right-going and left-going amplitudes (`lr`, `ll` at left and `rr`, `rl`
+at right). Pressure is `r + l`, velocity is `(r - l) / Z`, and signed
+flux is `(r * r - l * l) / Z`.
+
+The model has rational impedances and a one-site shift per time step.
+The mass, stiffness and equal-wave-speed interpretation is background.
+At the interface, pre-step inputs `lr 0` and `rl 0` are paired with the
+post-step outgoing amplitudes when matching pressure and velocity.
+The interface module connects the one-sided case to BounceInterface;
+the evolution and attainment modules follow the outgoing fields in time.
+-/
 
 namespace LeanPool.CoupledWaveReflection
 

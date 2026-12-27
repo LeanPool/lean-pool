@@ -7,8 +7,8 @@ project:
   description: >-
     Exact rational formalization of a specified coupled two-medium
     characteristic evolution: interface outgoing amplitudes as the
-    unique pressure/velocity matching pair, derived reflection and
-    transmission coefficients, reversible finite-speed evolution,
+    unique pressure/velocity matching pair, the one-sided laws
+    from BounceInterface, reversible finite-speed evolution,
     segment energy balance with no interface contribution, steady
     and packet attainment of the scattered amplitudes, sign
     regimes, energy-fraction partition, quantitative
@@ -19,40 +19,51 @@ project:
   license: "Apache-2.0"
 
 sources:
-  - title: "Superfluid Bubble Universe main paper"
+  - title: "CoupledWaveReflection original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/16535624e5a367b17ad7c9af7dd459028123bde0/LeanPool/CoupledWaveReflection"
+    type: "software"
+    license: "Apache-2.0"
+    relationship: "other"
+    note: "Original submitted Lean source."
+  - title: "The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular Black Holes, and the Dark Sector"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
     type: "paper"
-    relationship: "formalizes"
+    license: "CC BY 4.0"
+    relationship: "background"
     note: >-
-      Background record, CC BY 4.0, distinct from this Apache-2.0
-      Lean source by Joe Bolle with Kai. Context only; the coupled
-      evolution and impedances are declared model assumptions here
-      and no main-paper claim is formalized.
-  - title: "c19-core"
+      Background for the physical interpretation of the rational impedances
+      and the one-site shift.
+  - title: "C19Core"
     authors: ["Greg D. Partin"]
-    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
-    type: "paper"
-    relationship: "formalizes"
+    id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
+    type: "software"
+    license: "MIT"
+    relationship: "background"
     note: >-
-      C19 lattice foundation credited to Greg D. Partin, MIT,
-      distinct from this project; Partin is not a coauthor here,
-      no C19 result is used, and derivation of this evolution from
-      C19 dynamics is not claimed.
+      Partin's upstream C19 lattice construction supplies context.
+      The shift and scattering update are stipulated independently.
+  - title: "BounceInterface"
+    authors: ["Joseph Bolle"]
+    id: "https://github.com/LeanPool/lean-pool/blob/16535624e5a367b17ad7c9af7dd459028123bde0/LeanPool/BounceInterface/Interface.lean"
+    type: "software"
+    relationship: "adapts"
+    note: >-
+      Uses the normalized matching, zero-reflection, and energy partition
+      theorems for one-sided incidence. The new theorems concern the
+      two-sided shift/scatter evolution and its attained packets and energy balance.
 
 classification:
   msc2020: ["35L05", "82B20"]
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate
-    model only. Impedances zL and zR are declared positive
-    parameters for media of different stiffness and mass at equal
-    wave speed; whether a physical pair of media realizes this
-    characteristic evolution remains open. Distinct from
-    BounceInterface (sharp-interface law, stacks, cold fronts) and
-    LatticeTransport (single chain); no cold-front box, stack, or
-    C19 sector claim.
+    Two half-chains with positive rational impedances and a one-site shift at
+    each step. The scattering equations pair pre-step incoming with post-step
+    outgoing amplitudes. The mass, stiffness and equal-speed interpretation
+    supplies background. The new results concern two-sided evolution, exact
+    arrival and attained packets, and finite-segment energy balance.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -132,17 +143,11 @@ automation:
 
 fidelity:
   divergences: >-
-    All physical inputs are declared model assumptions. The bulk
-    evolution is the exact characteristic shift at Courant number
-    one in each medium (equal wave speeds, different stiffness
-    and mass through impedance); a medium pair with unequal wave
-    speeds or dispersion is a different model. Interface outgoing
-    amplitudes are characterized by pressure and velocity matching
-    and proved unique, rather than postulated as coefficients.
-    Energies and fluxes are exact rational squares over impedance;
-    no square root is formalized. Overlap with BounceInterface and
-    LatticeTransport is fenced in the module docs; none of their
-    mains is re-proved.
+    Each medium has a direction-dependent one-site shift, and its positive
+    rational impedance determines the pressure and velocity equations for the
+    scattering event. The mass, stiffness and equal-speed interpretation is
+    background. Energies and fluxes use rational squares over impedance.
+    One-sided scattering uses the normalized BounceInterface laws.
 
 review:
   status: "agent-reviewed"
