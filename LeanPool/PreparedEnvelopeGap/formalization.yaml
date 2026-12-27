@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Prepared envelope gap: no rational threshold point, quantitative 1/b^4 gap, integer optimum 274"
+  description: >-
+    The envelope of the compensated C19 site energy compF imported from merged PreparedStability is not attained rationally, quantitatively. The coexistence threshold 3*(y-361)^4=19^8 has no rational solution: fourth powers mod 16 are 0 or 1 and 19^8 is 1 mod 16, so an integer solution forces both entries even and infinite descent excludes it; coexistence densities are irrational. A rational displacement with denominator b misses the threshold equation by at least 1/b^4. The rational envelope line of slope -361/2 lies strictly under the energy at every rational density with exact deficit; the integer optimum is displacement 274, pair 87 and 635, deficit below 1/6 per site; every finite rational chain at mean 361 and nonnegative coupling lies strictly above the envelope; the integer pair beats uniformity exactly below coupling 11347157265/67934252164. C19 action input is Greg D. Partin published model, credited distinctly, not a coauthor, no C19Core theorem imported. Candidate only: preparation existence, full C19 stability, and measured bounce remain open.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "From a lattice to a clock: C19 action"
+    authors: ["Greg D. Partin"]
+    id: "https://emergentphysicslab.com/blog/from-a-lattice-to-a-clock"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 action input: chi0 nineteen, reference density 361
+      through PreparedStability. Greg D. Partin credited
+      distinctly, not a coauthor, no C19Core theorem imported.
+  - title: "PreparedStability"
+    authors: ["Joe Bolle", "Kai"]
+    id: "LeanPool.PreparedStability"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Merged LeanPool project supplying compensated site
+      energy compF and finite-chain energy. Imported directly.
+
+classification:
+  msc2020: ["82B20", "11D72"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate model
+    only. Densities are rational variables; the threshold
+    3*(y-361)^4 = 19^8 has no rational solution by mod-16 descent, the
+    envelope line is strictly below the energy at every rational point,
+    and finite rational chains at mean 361 stay strictly above it.
+    Preparation existence, full C19 dynamical stability, and measured
+    bounce remain open and are not claimed.
+  sorry_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LeanPool.PreparedEnvelopeGap.tilted_profile_identity"
+      file: "LeanPool/PreparedEnvelopeGap/Basic.lean"
+      informal: "tilted profile identity, S0 constant shift only"
+    - declaration: "LeanPool.PreparedEnvelopeGap.envelope_line_deficit"
+      file: "LeanPool/PreparedEnvelopeGap/Basic.lean"
+      informal: "exact envelope deficit identity, positive everywhere"
+    - declaration: "LeanPool.PreparedEnvelopeGap.envelope_line_strict"
+      file: "LeanPool/PreparedEnvelopeGap/Basic.lean"
+      informal: "rational envelope line slope -361/2 strictly under energy at every rational density"
+    - declaration: "LeanPool.PreparedEnvelopeGap.profile_difference_factorization"
+      file: "LeanPool/PreparedEnvelopeGap/Basic.lean"
+      informal: "profile difference factorization, decrease and increase regimes"
+    - declaration: "LeanPool.PreparedEnvelopeGap.fourth_power_mod_sixteen"
+      file: "LeanPool/PreparedEnvelopeGap/Arithmetic.lean"
+      informal: "fourth powers mod sixteen are zero or one, 19^8 is one"
+    - declaration: "LeanPool.PreparedEnvelopeGap.threshold_solution_even"
+      file: "LeanPool/PreparedEnvelopeGap/Arithmetic.lean"
+      informal: "integer threshold solution forces both entries even"
+    - declaration: "LeanPool.PreparedEnvelopeGap.no_integer_threshold"
+      file: "LeanPool/PreparedEnvelopeGap/Arithmetic.lean"
+      informal: "no integer threshold solution, infinite descent"
+    - declaration: "LeanPool.PreparedEnvelopeGap.no_rational_threshold"
+      file: "LeanPool/PreparedEnvelopeGap/Arithmetic.lean"
+      informal: "no rational threshold density, coexistence densities irrational"
+    - declaration: "LeanPool.PreparedEnvelopeGap.integer_threshold_gap"
+      file: "LeanPool/PreparedEnvelopeGap/Arithmetic.lean"
+      informal: "integer threshold gap at least one"
+    - declaration: "LeanPool.PreparedEnvelopeGap.rational_threshold_gap"
+      file: "LeanPool/PreparedEnvelopeGap/Gap.lean"
+      informal: "rational displacement denominator b misses threshold by at least 1/b^4"
+    - declaration: "LeanPool.PreparedEnvelopeGap.integer_displacement_optimum"
+      file: "LeanPool/PreparedEnvelopeGap/Gap.lean"
+      informal: "integer displacement optimum exactly 274 and reflection"
+    - declaration: "LeanPool.PreparedEnvelopeGap.integer_pair_deficit"
+      file: "LeanPool/PreparedEnvelopeGap/Gap.lean"
+      informal: "integer pair 87 and 635 deficit exact below 1/6 per site"
+    - declaration: "LeanPool.PreparedEnvelopeGap.integer_pair_profile"
+      file: "LeanPool/PreparedEnvelopeGap/Gap.lean"
+      informal: "integer pair mean energy exact, beats uniformity pinned amount"
+    - declaration: "LeanPool.PreparedEnvelopeGap.chain_energy_decomposition"
+      file: "LeanPool/PreparedEnvelopeGap/Chain.lean"
+      informal: "chain energy exact decomposition envelope plus deficits plus coupling"
+    - declaration: "LeanPool.PreparedEnvelopeGap.chain_strict_above_envelope"
+      file: "LeanPool/PreparedEnvelopeGap/Chain.lean"
+      informal: "finite rational chains strictly above envelope at nonnegative coupling"
+    - declaration: "LeanPool.PreparedEnvelopeGap.integer_pair_chain_threshold"
+      file: "LeanPool/PreparedEnvelopeGap/Chain.lean"
+      informal: "integer pair beats uniform exactly below coupling 11347157265/67934252164"
+    - declaration: "LeanPool.PreparedEnvelopeGap.uniform_pair_gap"
+      file: "LeanPool/PreparedEnvelopeGap/Chain.lean"
+      informal: "uniform pair gap exact, integer pair deficit below 1/3"
+    - declaration: "LeanPool.PreparedEnvelopeGap.window_sign_change_no_contact"
+      file: "LeanPool/PreparedEnvelopeGap/Falsification.lean"
+      informal: "window sign change without rational contact"
+    - declaration: "LeanPool.PreparedEnvelopeGap.denominator_approximation_limit"
+      file: "LeanPool/PreparedEnvelopeGap/Falsification.lean"
+      informal: "denominator approximation limit exact rate"
+    - declaration: "LeanPool.PreparedEnvelopeGap.capstone_prepared_envelope_gap"
+      file: "LeanPool/PreparedEnvelopeGap/Falsification.lean"
+      informal: "capstone non-attainment quantitative gap integer optimum chain strictness"
+
+automation:
+  manual:
+    - "Joe Bolle: research direction, model design, selection, review, responsible author and submitter"
+  agent:
+    - "Kai (AI): most Lean proofs, formalization, audit, and pool port"
+  note: >-
+    AI provenance, not mix. Greg D. Partin C19 action credited distinctly,
+    not a coauthor. Challenge and Submission are generated restatements,
+    marked non-evidence, identical statements differing only in proof terms.
+
+fidelity:
+  divergences: >-
+    Non-attainment, the quantitative denominator gap, the exact deficit
+    identity, the integer optimum, and chain strictness are derived from
+    the declared compensated C19 site energy imported from
+    PreparedStability. No added numbers: 361 and 19 come from the C19
+    action through PreparedStability; 274, 75241, 61202, and the coupling
+    threshold are derived values proved in Lean. Declared compensation is
+    separate from full C19 dynamics, which remains open. No measured
+    value is used; examples are exact rational arithmetic.
+
+review:
+  status: "agent-reviewed"
+  note: >-
+    Local mirror build with Lean v4.36.0 and warningAsError over entry,
+    five core modules, Submission, and Imports, importing the local
+    PreparedStability Potential and Chain modules; Challenge compiled
+    under a local challenge_pair stub with exactly twenty expected sorry
+    warnings; axiom audit of all twenty mains shows only propext,
+    Classical.choice, Quot.sound. Real LeanPoolLinters, mk_all check,
+    upstream challenge checker, and card schema were not run in a pool
+    checkout. Imports excludes Challenge.
