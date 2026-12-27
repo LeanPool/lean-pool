@@ -78,8 +78,9 @@ main_results:
   informal: The sum of squared-rate samples is step count times target squared rate minus starting deviation
     times a geometric sum. The two-clock difference and the zero and unit gain cases have explicit formulas.
 - declaration: LeanPool.LocalClockInterface.tolerance_attainment
-  informal: Stable gains attain every tolerance for effective depth and squared rate at one common step
-    and stay within tolerance later.
+  informal: For gain strictly between zero and two, every positive tolerance for effective depth
+    and squared rate is met at a common step. The effective-depth error stays below that tolerance
+    at all later steps.
 - declaration: LeanPool.LocalClockInterface.finite_arrival_obstruction
   informal: Exact arrival after positive steps iff unit gain or target start; unit gain one step; target
     start fixed.
@@ -91,10 +92,12 @@ main_results:
 - declaration: LeanPool.LocalClockInterface.gain_regimes
   informal: The first update from an off-target start freezes at gain zero, shrinks without
     reversing deviation below unit positive gain, arrives at unit gain, shrinks with reversal
-    between one and two, negates at two, and grows outside the stable band.
+    between one and two, negates at two, and grows for gains below zero or above two.
 - declaration: LeanPool.LocalClockInterface.width_scaling_regimes
-  informal: Joint scaling invariance, half depth held back at width equal scale, hesitance saturation
-    below one, deficit doubling, horizon regimes exact.
+  informal: For positive scale and nonnegative width, common positive scaling of scale and width
+    preserves the readouts. At width equal to scale, effective depth is halved. Hesitance increases
+    strictly with width and stays below one. Doubling depth doubles the deficit at fixed scale and
+    width. The width threshold separates positive from negative squared rates.
 - declaration: LeanPool.LocalClockInterface.ratio_obstruction
   informal: There is no width recovery function valid for every deficit ratio, and neither width nor
     depth admits a recovery function valid for every uncalibrated squared rate. Joint scaling
