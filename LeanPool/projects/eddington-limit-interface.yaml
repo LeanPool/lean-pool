@@ -1,0 +1,157 @@
+slug: eddington-limit-interface
+
+title: "Eddington limit interface: width softens gravity, blowout threshold exact, blowout crossed"
+
+summary: >-
+  Exact rational formalization of a candidate interface width
+  softening gravity in the Eddington limit. No added numbers:
+  luminosity, coefficient, mass, opacity, scale, width, interval
+  bounds, gains, targets, and tolerance are declared inputs; the
+  only known relation used is limit luminosity equals declared
+  coefficient times mass over declared opacity, coefficient
+  absorbing known constants and declared not assigned, with the
+  Eddington limit record cited qualitatively only and no measured
+  value used. Width lowers the limit and margin below sharp by
+  exactly the held-back hesitance share, blowout thresholds in
+  opacity and mass are exact with critical opacity below sharp
+  and critical mass above sharp, interval readouts force sharp
+  bounds with endpoints attained, a critical readout recovers
+  sigma exactly while a single critical opacity cannot split
+  luminosity, mass, and width, and accumulated margin shares are
+  exact. Luminosity relaxation and accumulated deviation have
+  exact closed forms, attain every tolerance at stable gains,
+  cross a blowout target in finite steps, and arrive exactly only
+  from target or unit gain. Driven attainment, scaling regimes,
+  obstructions, and exact kill criteria are proved. C19 foundation
+  is Greg D. Partin's construction, credited distinctly, not a
+  coauthor, no C19 result used. Candidate model only; physical
+  realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.EddingtonLimitInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: EddingtonLimitInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/eddington-limit-interface
+  license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most of
+  the Lean proofs and carried out the formalization and pool port. Joe
+  Bolle is responsible for the submission, on branch
+  malahydeal/eddington-limit-interface of malahydeal/lean-pool.
+  Licenses distinct: this Lean source Apache-2.0; background main
+  paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19 foundation
+  Greg D. Partin MIT, credited distinctly, not a coauthor, no C19
+  result used; Eddington limit record cited qualitatively only, no
+  measured value used. No added numbers: declared inputs only, all
+  else falls out of the known Eddington relation and the specified
+  dynamics.
+
+main_declarations:
+  - LeanPool.EddingtonLimitInterface.softening_exact
+  - LeanPool.EddingtonLimitInterface.margin_ordering
+  - LeanPool.EddingtonLimitInterface.blowout_threshold_exact
+  - LeanPool.EddingtonLimitInterface.crit_ratio_exact
+  - LeanPool.EddingtonLimitInterface.width_identification
+  - LeanPool.EddingtonLimitInterface.crit_threshold
+  - LeanPool.EddingtonLimitInterface.margin_accumulation_exact
+  - LeanPool.EddingtonLimitInterface.interval_crit_bounds
+  - LeanPool.EddingtonLimitInterface.interval_width_bounds
+  - LeanPool.EddingtonLimitInterface.interval_common_width
+  - LeanPool.EddingtonLimitInterface.evolution_closed_form
+  - LeanPool.EddingtonLimitInterface.deviation_accumulation
+  - LeanPool.EddingtonLimitInterface.tolerance_attainment
+  - LeanPool.EddingtonLimitInterface.finite_arrival_obstruction
+  - LeanPool.EddingtonLimitInterface.driven_attainment
+  - LeanPool.EddingtonLimitInterface.gain_regimes
+  - LeanPool.EddingtonLimitInterface.width_scaling_regimes
+  - LeanPool.EddingtonLimitInterface.degeneracy_obstruction
+  - LeanPool.EddingtonLimitInterface.falsification_kill_criteria
+  - LeanPool.EddingtonLimitInterface.capstone_eddington_limit_interface
+
+main_results:
+  - declaration: LeanPool.EddingtonLimitInterface.softening_exact
+    informal: >-
+      softening and hesitance exact, margin below sharp by exact held-back share, half limit at width equal scale.
+  - declaration: LeanPool.EddingtonLimitInterface.margin_ordering
+    informal: >-
+      ordering exact: wider smaller margin, heavier larger, more opaque smaller, equal margin forces equal width.
+  - declaration: LeanPool.EddingtonLimitInterface.blowout_threshold_exact
+    informal: >-
+      blowout threshold exact in opacity and mass; critical opacity below sharp, critical mass above sharp.
+  - declaration: LeanPool.EddingtonLimitInterface.crit_ratio_exact
+    informal: >-
+      critical ratio exact softening, two-mass ratio exact below one, three-mass closure to one.
+  - declaration: LeanPool.EddingtonLimitInterface.width_identification
+    informal: >-
+      critical readout recovers sigma and luminosity exactly and uniquely; every nonzero readout attained.
+  - declaration: LeanPool.EddingtonLimitInterface.crit_threshold
+    informal: >-
+      critical opacity past target iff width below exact threshold; equality attained at threshold.
+  - declaration: LeanPool.EddingtonLimitInterface.margin_accumulation_exact
+    informal: >-
+      accumulated margin exact, below sharp and limit accumulation, held-back share exact.
+  - declaration: LeanPool.EddingtonLimitInterface.interval_crit_bounds
+    informal: >-
+      interval critical readout forces width into sharp bounds, endpoints attained, span exact.
+  - declaration: LeanPool.EddingtonLimitInterface.interval_width_bounds
+    informal: >-
+      interval width readout forces critical opacity into sharp bounds, endpoints attained, span exact.
+  - declaration: LeanPool.EddingtonLimitInterface.interval_common_width
+    informal: >-
+      two critical intervals at two masses share common width; disjoint recovered intervals falsify.
+  - declaration: LeanPool.EddingtonLimitInterface.evolution_closed_form
+    informal: >-
+      luminosity relaxation closed form, margin exact every step, blowout target crossed eventually.
+  - declaration: LeanPool.EddingtonLimitInterface.deviation_accumulation
+    informal: >-
+      accumulated luminosity deviation closed form; frozen gain accumulates linearly.
+  - declaration: LeanPool.EddingtonLimitInterface.tolerance_attainment
+    informal: >-
+      stable gains attain every tolerance for luminosity and margin at one common step and stay later.
+  - declaration: LeanPool.EddingtonLimitInterface.finite_arrival_obstruction
+    informal: >-
+      exact arrival after positive steps iff unit gain or target start.
+  - declaration: LeanPool.EddingtonLimitInterface.driven_attainment
+    informal: >-
+      driven gain, width, and luminosity attain targets uniquely.
+  - declaration: LeanPool.EddingtonLimitInterface.gain_regimes
+    informal: >-
+      exact gain regimes: freeze, unit arrival, negation at two, shrink inside, growth outside.
+  - declaration: LeanPool.EddingtonLimitInterface.width_scaling_regimes
+    informal: >-
+      joint scaling invariance, half limit at width equal scale, hesitance saturation.
+  - declaration: LeanPool.EddingtonLimitInterface.degeneracy_obstruction
+    informal: >-
+      no function of single critical opacity returns width, luminosity, or mass; ratio cannot return width.
+  - declaration: LeanPool.EddingtonLimitInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: wider smaller margin, margin below sharp, hesitance growing, critical opacity below sharp.
+  - declaration: LeanPool.EddingtonLimitInterface.capstone_eddington_limit_interface
+    informal: >-
+      capstone: softening, margin below sharp, threshold sign, width identification, ratio, accumulation share. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 85A15
+  - 76E15
