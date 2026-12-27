@@ -1,0 +1,93 @@
+/-
+Copyright (c) 2026 Lean Pool contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Lean Pool contributors
+-/
+module
+
+public import LeanPool.LinearGroupsZModN.Index
+public import LeanPool.LinearGroupsZModN.Unimodular
+meta import LeanPoolLinters.Challenge
+
+/-! # Main theorem statements -/
+
+challenge_pair
+
+open LeanPool.LinearGroupsZModN Matrix
+
+public theorem problem_card_GL_of_isLocalHom :
+    ∀ {n : Type*} [Fintype n] [DecidableEq n] {R S : Type*} [CommRing R] [CommRing S]
+      [Finite R] (φ : R →+* S) [IsLocalHom φ], Function.Surjective φ →
+      Nat.card (GL n R) =
+        Nat.card (RingHom.ker φ) ^ (Fintype.card n * Fintype.card n) * Nat.card (GL n S) :=
+  sorry
+
+public theorem problem_card_SL_mul_of_isLocalHom :
+    ∀ {n : Type*} [Fintype n] [DecidableEq n] {R S : Type*} [CommRing R] [CommRing S]
+      [Finite R] (φ : R →+* S) [IsLocalHom φ], Function.Surjective φ → ∀ [Nonempty n],
+      Nat.card (SpecialLinearGroup n R) * Nat.card (RingHom.ker φ) =
+        Nat.card (RingHom.ker φ) ^ (Fintype.card n * Fintype.card n) *
+          Nat.card (SpecialLinearGroup n S) :=
+  sorry
+
+public theorem problem_card_GL_zmod_prime_pow :
+    ∀ {n : Type*} [Fintype n] [DecidableEq n] {p e : ℕ} [Fact p.Prime], e ≠ 0 →
+      Nat.card (GL n (ZMod (p ^ e))) =
+        p ^ ((e - 1) * (Fintype.card n * Fintype.card n)) * Nat.card (GL n (ZMod p)) :=
+  sorry
+
+public theorem problem_card_SL_zmod_prime_pow :
+    ∀ {n : Type*} [Fintype n] [DecidableEq n] {p e : ℕ} [Fact p.Prime] [Nonempty n], e ≠ 0 →
+      Nat.card (SpecialLinearGroup n (ZMod (p ^ e))) =
+        p ^ ((e - 1) * (Fintype.card n * Fintype.card n - 1)) *
+          Nat.card (SpecialLinearGroup n (ZMod p)) :=
+  sorry
+
+public theorem problem_card_GL_zmod :
+    ∀ {n N : ℕ}, N ≠ 0 →
+      (Nat.card (GL (Fin n) (ZMod N)) : ℚ) =
+        (N : ℚ) ^ (n * n) * ∏ p ∈ N.primeFactors, ∏ i ∈ Finset.Icc 1 n, (1 - ((p : ℚ) ^ i)⁻¹) :=
+  sorry
+
+public theorem problem_card_SL_zmod :
+    ∀ {n N : ℕ} [NeZero n], N ≠ 0 →
+      (Nat.card (SpecialLinearGroup (Fin n) (ZMod N)) : ℚ) =
+        (N : ℚ) ^ (n * n - 1) *
+          ∏ p ∈ N.primeFactors, ∏ i ∈ Finset.Icc 2 n, (1 - ((p : ℚ) ^ i)⁻¹) :=
+  sorry
+
+public theorem problem_card_SL_two_zmod :
+    ∀ {N : ℕ}, N ≠ 0 →
+      (Nat.card (SpecialLinearGroup (Fin 2) (ZMod N)) : ℚ) =
+        (N : ℚ) ^ 3 * ∏ p ∈ N.primeFactors, (1 - ((p : ℚ) ^ 2)⁻¹) :=
+  sorry
+
+public theorem problem_map_intCast_surjective :
+    ∀ (N : ℕ) (ι : Type*) [Fintype ι] [DecidableEq ι],
+      Function.Surjective (SpecialLinearGroup.map (n := ι) (Int.castRingHom (ZMod N))) :=
+  sorry
+
+public theorem problem_index_principalCongruenceSubgroup_eq :
+    ∀ {n N : ℕ} [NeZero n], N ≠ 0 →
+      ((SpecialLinearGroup.map (n := Fin n) (Int.castRingHom (ZMod N))).ker.index : ℚ) =
+        (N : ℚ) ^ (n * n - 1) *
+          ∏ p ∈ N.primeFactors, ∏ i ∈ Finset.Icc 2 n, (1 - ((p : ℚ) ^ i)⁻¹) :=
+  sorry
+
+public theorem problem_index_Gamma_eq :
+    ∀ {N : ℕ}, N ≠ 0 →
+      ((CongruenceSubgroup.Gamma N).index : ℚ) =
+        (N : ℚ) ^ 3 * ∏ p ∈ N.primeFactors, (1 - ((p : ℚ) ^ 2)⁻¹) :=
+  sorry
+
+public theorem problem_card_isUnimodular_zmod :
+    ∀ {n N : ℕ}, N ≠ 0 →
+      (Nat.card {v : Fin n → ZMod N // Module.IsUnimodular (ZMod N) v} : ℚ) =
+        (N : ℚ) ^ n * ∏ p ∈ N.primeFactors, (1 - ((p : ℚ) ^ n)⁻¹) :=
+  sorry
+
+public theorem problem_exists_col_eq_of_isUnimodular :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {N : ℕ}, N ≠ 0 → ∀ {s j : ι}, j ≠ s →
+      ∀ {c : ι → ZMod N}, Module.IsUnimodular (ZMod N) c →
+        ∃ γ : SpecialLinearGroup ι ℤ, ∀ i, (((γ : Matrix ι ι ℤ) i s : ℤ) : ZMod N) = c i :=
+  sorry
