@@ -1,9 +1,9 @@
 slug: prepared-envelope-gap
 
-title: "Prepared envelope gap: no rational threshold point, quantitative 1/b^4 gap, integer optimum 274"
+title: "Prepared lower-bound gap: no rational threshold point, quantitative 1/b^4 residual, integer tilted minimizers ±274"
 
 summary: >-
-  The envelope of the compensated C19 site energy compF imported from merged PreparedStability is not attained rationally, quantitatively. The coexistence threshold 3*(y-361)^4=19^8 has no rational solution: fourth powers mod 16 are 0 or 1 and 19^8 is 1 mod 16, so an integer solution forces both entries even and infinite descent excludes it; coexistence densities are irrational. A rational displacement with denominator b misses the threshold equation by at least 1/b^4. The rational envelope line of slope -361/2 lies strictly under the energy at every rational density with exact deficit; the integer optimum is displacement 274, pair 87 and 635, deficit below 1/6 per site; every finite rational chain at mean 361 and nonnegative coupling lies strictly above the envelope; the integer pair beats uniformity exactly below coupling 11347157265/67934252164. C19 action input is Greg D. Partin published model, credited distinctly, not a coauthor, no C19Core theorem imported. Candidate only: preparation existence, full C19 stability, and measured bounce remain open.
+  No rational threshold point for the compensated C19 site energy compF imported from merged PreparedStability. The coexistence threshold 3*(y-361)^4=19^8 has no rational solution: fourth powers mod 16 are 0 or 1 and 19^8 is 1 mod 16, so an integer solution forces both entries even and infinite descent excludes it; coexistence densities are irrational. A rational displacement with denominator b misses the quartic threshold equation by residual at least 1/b^4, a residual bound, not an energy gap. The rational affine line of slope -361/2 stated here is a strict lower bound only, not the envelope, and no optimal bound is claimed: raised by 61202/(4*19^8) it still lies strictly below the energy at every rational density with exact deficit. The integer minimizers of the tilted uncoupled profile are exactly ±274, pair 87 and 635, deficit to the stated line below 1/6 per site. Every finite rational chain at mean 361 and nonnegative coupling lies strictly above the raised line. The coupled pair at arbitrary displacement beats uniformity exactly below kappaCrit 361 d from merged PreparedStability, with the 87, 635 specialization below coupling 11347157265/67934252164; no optimum at nonzero coupling is claimed. C19 action input is Greg D. Partin published model, credited distinctly, not a coauthor, no C19Core theorem imported. Candidate only: preparation existence, full C19 stability, and measured bounce remain open.
 
 branch: mathematical physics
 
@@ -21,6 +21,7 @@ source:
   url: https://github.com/malahydeal/lean-pool
   github_repo: malahydeal/lean-pool
   branch: malahydeal/prepared-envelope-gap
+  revision: 77202a1ddbd0a05938b20285d005cb3d25d317e3
 
 license: Apache-2.0
 
@@ -43,8 +44,8 @@ provenance_evidence: >-
 
 main_declarations:
   - LeanPool.PreparedEnvelopeGap.tilted_profile_identity
-  - LeanPool.PreparedEnvelopeGap.envelope_line_deficit
-  - LeanPool.PreparedEnvelopeGap.envelope_line_strict
+  - LeanPool.PreparedEnvelopeGap.lower_bound_line_deficit
+  - LeanPool.PreparedEnvelopeGap.lower_bound_line_strict
   - LeanPool.PreparedEnvelopeGap.profile_difference_factorization
   - LeanPool.PreparedEnvelopeGap.fourth_power_mod_sixteen
   - LeanPool.PreparedEnvelopeGap.threshold_solution_even
@@ -52,27 +53,27 @@ main_declarations:
   - LeanPool.PreparedEnvelopeGap.no_rational_threshold
   - LeanPool.PreparedEnvelopeGap.integer_threshold_gap
   - LeanPool.PreparedEnvelopeGap.rational_threshold_gap
-  - LeanPool.PreparedEnvelopeGap.integer_displacement_optimum
+  - LeanPool.PreparedEnvelopeGap.integer_tilted_minimizers
   - LeanPool.PreparedEnvelopeGap.integer_pair_deficit
   - LeanPool.PreparedEnvelopeGap.integer_pair_profile
   - LeanPool.PreparedEnvelopeGap.chain_energy_decomposition
-  - LeanPool.PreparedEnvelopeGap.chain_strict_above_envelope
-  - LeanPool.PreparedEnvelopeGap.integer_pair_chain_threshold
+  - LeanPool.PreparedEnvelopeGap.chain_strict_above_lower_bound
+  - LeanPool.PreparedEnvelopeGap.coupled_pair_displacement_threshold
   - LeanPool.PreparedEnvelopeGap.uniform_pair_gap
   - LeanPool.PreparedEnvelopeGap.window_sign_change_no_contact
   - LeanPool.PreparedEnvelopeGap.denominator_approximation_limit
-  - LeanPool.PreparedEnvelopeGap.capstone_prepared_envelope_gap
+  - LeanPool.PreparedEnvelopeGap.capstone_prepared_lower_bound_gap
 
 main_results:
   - declaration: LeanPool.PreparedEnvelopeGap.tilted_profile_identity
     informal: >-
       tilted profile identity, S0 constant shift only.
-  - declaration: LeanPool.PreparedEnvelopeGap.envelope_line_deficit
+  - declaration: LeanPool.PreparedEnvelopeGap.lower_bound_line_deficit
     informal: >-
-      exact envelope deficit identity, positive everywhere.
-  - declaration: LeanPool.PreparedEnvelopeGap.envelope_line_strict
+      exact deficit identity to the stated strict lower-bound line.
+  - declaration: LeanPool.PreparedEnvelopeGap.lower_bound_line_strict
     informal: >-
-      rational envelope line slope -361/2 strictly under energy at every rational density.
+      stated line is a strict lower bound, not the envelope: raised by 61202/(4*19^8) still strictly below energy.
   - declaration: LeanPool.PreparedEnvelopeGap.profile_difference_factorization
     informal: >-
       profile difference factorization, decrease and increase regimes.
@@ -93,43 +94,43 @@ main_results:
       integer threshold gap at least one.
   - declaration: LeanPool.PreparedEnvelopeGap.rational_threshold_gap
     informal: >-
-      rational displacement denominator b misses threshold by at least 1/b^4.
-  - declaration: LeanPool.PreparedEnvelopeGap.integer_displacement_optimum
+      rational displacement denominator b misses quartic threshold equation by residual at least 1/b^4.
+  - declaration: LeanPool.PreparedEnvelopeGap.integer_tilted_minimizers
     informal: >-
-      integer displacement optimum exactly 274 and reflection.
+      ±274 are exactly the integer minimizers of the tilted uncoupled profile.
   - declaration: LeanPool.PreparedEnvelopeGap.integer_pair_deficit
     informal: >-
-      integer pair 87 and 635 deficit exact below 1/6 per site.
+      integer pair 87 and 635 deficit to stated lower-bound line exact below 1/6 per site.
   - declaration: LeanPool.PreparedEnvelopeGap.integer_pair_profile
     informal: >-
       integer pair mean energy exact, beats uniformity pinned amount.
   - declaration: LeanPool.PreparedEnvelopeGap.chain_energy_decomposition
     informal: >-
-      chain energy exact decomposition envelope plus deficits plus coupling.
-  - declaration: LeanPool.PreparedEnvelopeGap.chain_strict_above_envelope
+      chain energy exact decomposition stated lower-bound line plus deficits plus coupling.
+  - declaration: LeanPool.PreparedEnvelopeGap.chain_strict_above_lower_bound
     informal: >-
-      finite rational chains strictly above envelope at nonnegative coupling.
-  - declaration: LeanPool.PreparedEnvelopeGap.integer_pair_chain_threshold
+      finite rational chains strictly above stated line raised by 61202/(4*19^8) per site at nonnegative coupling.
+  - declaration: LeanPool.PreparedEnvelopeGap.coupled_pair_displacement_threshold
     informal: >-
-      integer pair beats uniform exactly below coupling 11347157265/67934252164.
+      coupled pair arbitrary displacement via PreparedStability coupledDelta and kappaCrit, 274 specialization exact.
   - declaration: LeanPool.PreparedEnvelopeGap.uniform_pair_gap
     informal: >-
-      uniform pair gap exact, integer pair deficit below 1/3.
+      uniform pair gap to stated lower-bound line exact, integer pair deficit below 1/3.
   - declaration: LeanPool.PreparedEnvelopeGap.window_sign_change_no_contact
     informal: >-
       window sign change without rational contact.
   - declaration: LeanPool.PreparedEnvelopeGap.denominator_approximation_limit
     informal: >-
-      denominator approximation limit exact rate.
-  - declaration: LeanPool.PreparedEnvelopeGap.capstone_prepared_envelope_gap
+      denominator approximation limit for quartic threshold residual exact rate.
+  - declaration: LeanPool.PreparedEnvelopeGap.capstone_prepared_lower_bound_gap
     informal: >-
-      capstone non-attainment quantitative gap integer optimum chain strictness.
+      capstone conjunction: no rational threshold, residual gap, ±274 tilted minimizers, raised strict lower bound, arbitrary-displacement coupled threshold.
 
 tags:
   - c19
   - prepared-background
   - coexistence
-  - envelope
+  - lower-bound
   - non-attainment
   - candidate-model
 
