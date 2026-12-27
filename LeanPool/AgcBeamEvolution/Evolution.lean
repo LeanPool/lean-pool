@@ -119,7 +119,7 @@ theorem evolve_src (p : BeamParams) (s : BeamState)
     (evolve p s t).src = s.src + (t : Rat) * p.srcStep := by
   induction t with
   | zero =>
-    show s.src = s.src + ((0 : Nat) : Rat) * p.srcStep
+    change s.src = s.src + ((0 : Nat) : Rat) * p.srcStep
     grind
   | succ t ih =>
     rw [evolve_succ, stepState_src, ih]
@@ -132,7 +132,7 @@ theorem evolve_beam (p : BeamParams) (s : BeamState)
       s.beam + (t : Rat) * p.beamStep := by
   induction t with
   | zero =>
-    show s.beam = s.beam + ((0 : Nat) : Rat) * p.beamStep
+    change s.beam = s.beam + ((0 : Nat) : Rat) * p.beamStep
     grind
   | succ t ih =>
     rw [evolve_succ, stepState_beam, ih]
@@ -145,7 +145,7 @@ theorem evolve_flux (p : BeamParams) (s : BeamState)
       s.flux + (t : Rat) * p.fluxStep := by
   induction t with
   | zero =>
-    show s.flux = s.flux + ((0 : Nat) : Rat) * p.fluxStep
+    change s.flux = s.flux + ((0 : Nat) : Rat) * p.fluxStep
     grind
   | succ t ih =>
     rw [evolve_succ, stepState_flux, ih]
@@ -309,21 +309,21 @@ theorem evolve_scale (k : Rat) (p : BeamParams)
       scaleState k (evolve p s t) := by
   apply state_ext
   · rw [evolve_src]
-    show (scaleState k s).src
+    change (scaleState k s).src
         + (t : Rat) * (scaleParams k p).srcStep
       = k * (evolve p s t).src
     rw [evolve_src]
     unfold scaleState scaleParams
     grind
   · rw [evolve_beam]
-    show (scaleState k s).beam
+    change (scaleState k s).beam
         + (t : Rat) * (scaleParams k p).beamStep
       = k * (evolve p s t).beam
     rw [evolve_beam]
     unfold scaleState scaleParams
     grind
   · rw [evolve_flux]
-    show (scaleState k s).flux
+    change (scaleState k s).flux
         + (t : Rat) * (scaleParams k p).fluxStep
       = k * (evolve p s t).flux
     rw [evolve_flux]

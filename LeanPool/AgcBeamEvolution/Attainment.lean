@@ -72,7 +72,7 @@ theorem dilution_attainment_zero {p : BeamParams}
     (harea : totalArea s ≠ 0) :
     dilution (evolve p s 0) = r ↔
       (1 - r) * s.src = r * s.beam := by
-  show dilution s = r ↔ _
+  change dilution s = r ↔ _
   exact dilution_eq_iff harea
 
 /-- Attainment persists under zero cross drift: a
@@ -154,7 +154,7 @@ theorem driven_dilution_attainment {p : BeamParams}
           / (1 - r) - s.src) / (t : Rat))) s t).src
       = r * (s.beam + (t : Rat) * p.beamStep) / (1 - r) := by
     rw [evolve_src]
-    show s.src + (t : Rat)
+    change s.src + (t : Rat)
         * ((r * (s.beam + (t : Rat) * p.beamStep)
             / (1 - r) - s.src) / (t : Rat)) = _
     grind
@@ -222,7 +222,7 @@ theorem driven_beam_attainment {p : BeamParams}
           - s.beam) / (t : Rat))) s t).beam
       = (1 - r) * (s.src + (t : Rat) * p.srcStep) / r := by
     rw [evolve_beam]
-    show s.beam + (t : Rat)
+    change s.beam + (t : Rat)
         * (((1 - r) * (s.src + (t : Rat) * p.srcStep) / r
             - s.beam) / (t : Rat)) = _
     grind
@@ -310,11 +310,11 @@ theorem attainment_nonunique {p : BeamParams}
           ≠ (evolve p s t).src := by
   refine ⟨dilution_evolve_scale (by grind) p t harea, ?_, ?_⟩
   · rw [evolve_scale]
-    show (scaleState 2 (evolve p s t)).src = _
+    change (scaleState 2 (evolve p s t)).src = _
     unfold scaleState
     grind
   · rw [evolve_scale]
-    show (scaleState 2 (evolve p s t)).src
+    change (scaleState 2 (evolve p s t)).src
       ≠ (evolve p s t).src
     unfold scaleState
     grind
@@ -371,14 +371,14 @@ theorem driven_flux_attainment {p : BeamParams}
   constructor
   · refine ⟨(target - s.flux) / (t : Rat), rfl, ?_⟩
     rw [evolve_flux]
-    show s.flux + (t : Rat)
+    change s.flux + (t : Rat)
         * ((target - s.flux) / (t : Rat)) = target
     grind
   · intro c mtarget
     refine ⟨(mtarget - margin c s) / (t : Rat)
       + c * (p.srcStep + p.beamStep), rfl, ?_⟩
     rw [evolve_margin]
-    show margin c s + (t : Rat)
+    change margin c s + (t : Rat)
         * (((mtarget - margin c s) / (t : Rat)
             + c * (p.srcStep + p.beamStep))
           - c * (p.srcStep + p.beamStep)) = mtarget
@@ -396,7 +396,7 @@ theorem driven_area_attainment {p : BeamParams}
   refine ⟨(target - totalArea s) / (t : Rat)
     - p.beamStep, ?_⟩
   rw [evolve_totalArea]
-  show totalArea s + (t : Rat)
+  change totalArea s + (t : Rat)
       * (((target - totalArea s) / (t : Rat)
           - p.beamStep) + p.beamStep) = target
   grind

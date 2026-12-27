@@ -128,32 +128,30 @@ Monaci et al. 2026. -/
 @[expose] def dynamicalMassEdgeOn : Rat := 55 / 10 * 10 ^ 9
 
 /-- Recovery signal-to-noise threshold `5` of the
-archival injection grid. Declared input, 2026-12-26
-reanalysis; carried squared as `25` in the theorems. -/
+stipulated injection grid. Declared model input; carried squared as `25` in the theorems. -/
 @[expose] def snrThreshold : Rat := 5
 
-/-- Trials per archival grid cell, 60. Declared input,
-2026-12-26 reanalysis. -/
+/-- Trials per stipulated grid cell, 60. -/
 @[expose] def gridTrials : Rat := 60
 
-/-- Archival grid recovered count at stellar mass
+/-- Stipulated grid recovered count at stellar mass
 `5 * 10 ^ 7`, effective radius 2 kpc, face-on: 50 of
-60. Declared input, 2026-12-26 reanalysis. -/
+60. Declared model input. -/
 @[expose] def gridRe2M5e7I0 : Rat := 50
 
-/-- Archival grid recovered count at stellar mass
+/-- Stipulated grid recovered count at stellar mass
 `5 * 10 ^ 7`, effective radius 4 kpc, face-on: 1 of
-60. Declared input, 2026-12-26 reanalysis. -/
+60. Declared model input. -/
 @[expose] def gridRe4M5e7I0 : Rat := 1
 
-/-- Archival grid recovered count at stellar mass
+/-- Stipulated grid recovered count at stellar mass
 `5 * 10 ^ 7`, effective radius 6 kpc, face-on: 0 of
-60. Declared input, 2026-12-26 reanalysis. -/
+60. Declared model input. -/
 @[expose] def gridRe6M5e7I0 : Rat := 0
 
-/-- Archival grid recovered count at stellar mass
+/-- Stipulated grid recovered count at stellar mass
 `10 ^ 8`, effective radius 6 kpc, face-on: 23 of 60.
-Declared input, 2026-12-26 reanalysis. -/
+Declared model input. -/
 @[expose] def gridRe6M1e8I0 : Rat := 23
 
 /-! ## The specified state and parameters -/
@@ -209,16 +207,14 @@ Evolution module. -/
     Rat :=
   p.srcStep * s.beam - p.beamStep * s.src
 
-/-- Injection margin at declared threshold coefficient
-`c`: injected flux minus `c` times total area. The
-declared recovery cut at coefficient `c` is passed
-exactly when the margin is nonnegative. -/
+/-- Linear recovery margin with `c` in integrated flux per pixel area.
+Both areas are measured in pixel areas on the same fixed pixel grid. -/
 @[expose] def margin (c : Rat) (s : BeamState) : Rat :=
   s.flux - c * totalArea s
 
-/-- Signal-to-noise squared at declared per-area noise
-`sigma`: flux squared over noise squared times total
-area. Carried squared so no square root is evaluated. -/
+/-- Squared signal-to-noise on a fixed pixel-area scale.
+Here `sigma` is the RMS noise of one independent pixel, in the same flux unit
+as the integrated flux. Positive-emission detection also requires positive flux. -/
 @[expose] def snrSq (sigma : Rat) (s : BeamState) : Rat :=
   s.flux ^ 2 / (sigma ^ 2 * totalArea s)
 

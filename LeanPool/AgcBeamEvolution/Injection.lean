@@ -236,7 +236,7 @@ theorem injection_margin_evolution {c : Rat}
     have h := nonrecovery_persists hdrift
       (Nat.zero_le t) (s := s) (p := p) (c := c)
     apply h
-    show margin c (evolve p s 0) < 0
+    change margin c (evolve p s 0) < 0
     exact h0
 
 /-! ## Completeness as an evolving fraction -/

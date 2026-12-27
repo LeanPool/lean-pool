@@ -1,185 +1,115 @@
 slug: agc-beam-evolution
-
-title: "AGC beam evolution: iterated dilution and injection dynamics, attainment, driven construction, and sharp falsification thresholds for a dark-galaxy candidate"
-
-summary: >-
-  Exact rational evolution and attainment theory for the beam-dilution and injection-
-  recovery observables of AGC 322753, the dark-galaxy candidate of Monaci, Forbes,
-  Couch, and Brodie (MNRAS 552(4), stag1874, 2026), under a specified affine dynamics
-  over Rat: a state carries source area, beam area, and injected flux, and one step adds
-  three declared increments, iterated. The subject is evolution and attainment, not
-  static identities: the evolved state has an exact closed form; the cross drift
-  srcStep*beam - beamStep*src is invariant and its sign fixes dilution direction for the
-  whole history, with the exact one-step dilution difference given by the invariant over
-  successive total areas; the step is invertible with explicit inverse; evolved dilution
-  attains a declared target exactly on one linear equation, half dilution exactly at
-  equal evolved areas, and an exhibited source increment drives attainment of any target
-  other than 1 after any prescribed positive number of steps; attainment is not unique,
-  since the doubled history attains the same dilution at every step from a different
-  state; exhibited flux increments attain any prescribed flux or injection margin; the
-  margin evolves affinely with recovery exactly on a linear inequality in step count;
-  the evolved signal-to-noise-squared threshold 25 is a sharp squared-flux inequality;
-  dilution thresholds are sharp iff statements; endpoint attainments 0 and 1 never occur
-  at positive areas. Increments are declared scenario inputs and observational numbers
-  are declared inputs cited to Monaci et al. 2026 or the 2026-12-26 archival grid.
-  Background main paper Zenodo DOI 10.5281/zenodo.24525538 is CC BY 4.0, distinct from
-  this Apache-2.0 Lean source by Joe Bolle and Kai; Greg D. Partin's C19/c19-core is
-  MIT-licensed, credited distinctly as background only, not a coauthor, and no C19
-  result is used. Candidate only, not a confirmed dark galaxy.
-
+title: Beam dilution and the squared-SNR failure interval in an affine model
+summary: The prescribed rational model advances source area, beam area, and injected flux by constant
+  increments. For nonzero noise and positive total areas, failure at both ends of a time window implies
+  failure of the squared signal-to-noise criterion throughout the window. A separate linear margin
+  can pass where the squared-SNR criterion fails. Areas use a fixed pixel-area normalization, flux
+  uses a common integrated flux unit, and sigma is the per-pixel noise RMS in the same flux unit.
+  Dilution monotonicity assumes positive initial areas and nonnegative area increments. The half-dilution
+  beam-change example is a synthetic instrument scenario. Positive emission detection additionally
+  requires positive flux. The recovery grid values are stipulated in the pinned original Lean revision.
 branch: mathematical physics
-
 entry_module: LeanPool.AgcBeamEvolution
-
 authors:
-  - Joe Bolle
-  - Kai
-
+- Joe Bolle
+- Kai
 source:
   title: AgcBeamEvolution original Lean formalization by Joe Bolle with Kai
   authors:
-    - Joe Bolle
-    - Kai
-  doi: 10.5281/zenodo.24525538
-  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/agc-beam-evolution
+  - Joe Bolle
+  - Kai
+  url: https://github.com/malahydeal/lean-pool/tree/a9ac7d673e0f61744eb3b29e1546861c274bf61f/LeanPool/AgcBeamEvolution
   github_repo: malahydeal/lean-pool
-  deposit_license: CC BY 4.0
-
+  commit: a9ac7d673e0f61744eb3b29e1546861c274bf61f
+  license: Apache-2.0
 license: Apache-2.0
-
 status: verified
-
 provenance: AI
-
-provenance_evidence: >-
-  Joe Bolle directed the research, selected the declared model, and is responsible for
-  the submission. Kai, an AI system, produced the Lean formalization and LeanPool port;
-  no substantial human-written Lean proof is claimed, so provenance is AI rather than
-  mix. The Lean code is original work by Joe Bolle and Kai, submitted with Joe Bolle's
-  permission under Apache-2.0. The background main paper, Zenodo DOI
-  10.5281/zenodo.24525538, is CC BY 4.0, a distinct record and not the code license.
-  Greg D. Partin's C19/c19-core is MIT-licensed and credited as background only; Partin
-  is not a coauthor, no C19 code is imported or copied, and no C19 result is used.
-  Observational inputs are declared values cited to Monaci et al. 2026 and the
-  2026-12-26 archival reanalysis; no source text is reproduced.
-
+provenance_evidence: The contributor credits Joe Bolle with research direction and model choice and
+  credits Kai, an AI system, with the Lean proofs and port.
 main_declarations:
-  - LeanPool.AgcBeamEvolution.evolve_closed_form
-  - LeanPool.AgcBeamEvolution.cross_invariant_evolve
-  - LeanPool.AgcBeamEvolution.dilution_step_difference
-  - LeanPool.AgcBeamEvolution.dilution_evolve_monotone
-  - LeanPool.AgcBeamEvolution.step_invertible
-  - LeanPool.AgcBeamEvolution.dilution_attainment_iff
-  - LeanPool.AgcBeamEvolution.driven_dilution_attainment
-  - LeanPool.AgcBeamEvolution.attainment_nonunique
-  - LeanPool.AgcBeamEvolution.half_dilution_attainment
-  - LeanPool.AgcBeamEvolution.driven_flux_attainment
-  - LeanPool.AgcBeamEvolution.injection_margin_evolution
-  - LeanPool.AgcBeamEvolution.snr_threshold_evolve_iff
-  - LeanPool.AgcBeamEvolution.dilution_threshold_iff
-  - LeanPool.AgcBeamEvolution.impossible_attainments
-  - LeanPool.AgcBeamEvolution.capstone_beam_evolution
-
+- LeanPool.AgcBeamEvolution.snr_failure_between
+- LeanPool.AgcBeamEvolution.margin_and_snr_disagree
+- LeanPool.AgcBeamEvolution.evolve_closed_form
+- LeanPool.AgcBeamEvolution.cross_invariant_evolve
+- LeanPool.AgcBeamEvolution.dilution_step_difference
+- LeanPool.AgcBeamEvolution.dilution_evolve_monotone
+- LeanPool.AgcBeamEvolution.step_invertible
+- LeanPool.AgcBeamEvolution.dilution_attainment_iff
+- LeanPool.AgcBeamEvolution.driven_dilution_attainment
+- LeanPool.AgcBeamEvolution.attainment_nonunique
+- LeanPool.AgcBeamEvolution.half_dilution_attainment
+- LeanPool.AgcBeamEvolution.driven_flux_attainment
+- LeanPool.AgcBeamEvolution.injection_margin_evolution
+- LeanPool.AgcBeamEvolution.snr_threshold_evolve_iff
+- LeanPool.AgcBeamEvolution.dilution_threshold_iff
+- LeanPool.AgcBeamEvolution.impossible_attainments
+- LeanPool.AgcBeamEvolution.capstone_beam_evolution
 main_results:
-
-  - declaration: LeanPool.AgcBeamEvolution.evolve_closed_form
-    informal: >-
-      The evolved state in closed form: after t steps source area, beam area, and
-      injected flux are each initial value plus t times the declared increment, with
-      matching affine formulas for total area and every injection margin.
-
-  - declaration: LeanPool.AgcBeamEvolution.cross_invariant_evolve
-    informal: >-
-      The cross drift srcStep*beam - beamStep*src is invariant through every evolution
-      step and at every evolved state.
-
-  - declaration: LeanPool.AgcBeamEvolution.dilution_step_difference
-    informal: >-
-      Exact one-step dilution difference: the invariant cross drift over the product of
-      successive total areas, so dilution rises, falls, or holds exactly as the cross
-      drift is positive, negative, or zero.
-
-  - declaration: LeanPool.AgcBeamEvolution.dilution_evolve_monotone
-    informal: >-
-      Dilution direction through the whole evolution is fixed by the invariant cross
-      drift: monotone nondecreasing, nonincreasing, or exactly constant, with strict
-      movement under strict cross drift; dilution never reverses course.
-
-  - declaration: LeanPool.AgcBeamEvolution.step_invertible
-    informal: >-
-      The affine step has an explicit two-sided inverse with no parameter hypotheses, so
-      evolution loses no information.
-
-  - declaration: LeanPool.AgcBeamEvolution.dilution_attainment_iff
-    informal: >-
-      Evolved dilution attains a declared target r if and only if (1-r)*(src +
-      t*srcStep) = r*(beam + t*beamStep), one explicit linear equation.
-
-  - declaration: LeanPool.AgcBeamEvolution.driven_dilution_attainment
-    informal: >-
-      Driven attainment by explicit construction: the exhibited source increment
-      (r*(beam + t*beamStep)/(1-r) - src)/t attains dilution exactly r after any
-      prescribed positive number of steps, for r other than 1.
-
-  - declaration: LeanPool.AgcBeamEvolution.attainment_nonunique
-    informal: >-
-      Attainment is not unique: the doubled history attains the same dilution at every
-      step as the original while its evolved source area is twice as large and genuinely
-      different.
-
-  - declaration: LeanPool.AgcBeamEvolution.half_dilution_attainment
-    informal: >-
-      Half dilution is attained exactly at equal evolved source and beam areas, and an
-      explicit source increment forces it after any prescribed positive number of steps.
-
-  - declaration: LeanPool.AgcBeamEvolution.driven_flux_attainment
-    informal: >-
-      Driven flux attainment by explicit construction: exhibited flux increments attain
-      any prescribed injected flux and any prescribed injection margin after any
-      prescribed positive number of steps.
-
-  - declaration: LeanPool.AgcBeamEvolution.injection_margin_evolution
-    informal: >-
-      Injection margin evolution: exact affine formula, monotone in the direction of the
-      per-step drift, recovery exactly on a linear inequality in step count, and non-
-      recovery persists under nonpositive drift from a negative start.
-
-  - declaration: LeanPool.AgcBeamEvolution.snr_threshold_evolve_iff
-    informal: >-
-      Sharp evolved recovery threshold: signal-to-noise squared at least 25, and
-      strictly above 25, exactly on the matching squared-flux inequalities against noise
-      and evolved total area in closed form.
-
-  - declaration: LeanPool.AgcBeamEvolution.dilution_threshold_iff
-    informal: >-
-      Sharp falsification thresholds for evolved dilution: at least, above, and at most
-      a declared target exactly on explicit linear inequalities with no slack.
-
-  - declaration: LeanPool.AgcBeamEvolution.impossible_attainments
-    informal: >-
-      Impossible attainments: evolved dilution at positive areas is strictly between 0
-      and 1, never attains either endpoint, a positive peak is strictly dimmed, and
-      under strict cross drift dilution never returns to its initial value.
-
-  - declaration: LeanPool.AgcBeamEvolution.capstone_beam_evolution
-    informal: >-
-      Capstone: closed form, cross-drift invariance and direction, attainment iff, sharp
-      threshold, affine margin, driven construction, and endpoint impossibility, with
-      the candidate fence. Candidate only.
-
-# Overlap note: AgcDarkGalaxy proves static identifiability for the same
-# candidate without a specified dynamics, iterated state, or attainment
-# theorem; PulseEvolution proves evolution and attainment for a discrete
-# harmonic chain. This project is the iterated affine evolution of source
-# area, beam area, and injected flux for the AGC candidate, with cross
-# drift invariance, driven attainment, and sharp evolved thresholds. It
-# re-proves none of their mains.
+- declaration: LeanPool.AgcBeamEvolution.snr_failure_between
+  informal: For nonzero noise and positive total areas at the endpoints, a strict squared-SNR failure
+    at both endpoints forces failure at every intervening step.
+- declaration: LeanPool.AgcBeamEvolution.margin_and_snr_disagree
+  informal: At unit total area and unit noise, modeled flux two passes the linear margin at coefficient
+    one and fails the squared-SNR cut at threshold five.
+- declaration: LeanPool.AgcBeamEvolution.evolve_closed_form
+  informal: 'The evolved state in closed form: after t steps source area, beam area, and injected
+    flux are each initial value plus t times the declared increment, with matching affine formulas
+    for total area and every injection margin.'
+- declaration: LeanPool.AgcBeamEvolution.cross_invariant_evolve
+  informal: The cross drift srcStep*beam - beamStep*src is invariant through every evolution step
+    and at every evolved state.
+- declaration: LeanPool.AgcBeamEvolution.dilution_step_difference
+  informal: 'Exact one-step dilution difference: the invariant cross drift over the product of successive
+    total areas, so dilution rises, falls, or holds exactly as the cross drift is positive, negative,
+    or zero.'
+- declaration: LeanPool.AgcBeamEvolution.dilution_evolve_monotone
+  informal: With positive initial areas and nonnegative area increments, the invariant cross drift
+    determines whether dilution rises, falls or stays constant.
+- declaration: LeanPool.AgcBeamEvolution.step_invertible
+  informal: The affine step has an explicit two-sided inverse with no parameter hypotheses, so evolution
+    loses no information.
+- declaration: LeanPool.AgcBeamEvolution.dilution_attainment_iff
+  informal: Evolved dilution attains a declared target r if and only if (1-r)*(src + t*srcStep) =
+    r*(beam + t*beamStep), one explicit linear equation.
+- declaration: LeanPool.AgcBeamEvolution.driven_dilution_attainment
+  informal: For a positive step count, target r unequal to one, and nonzero final beam area, the
+    explicitly chosen source increment attains r. Positive evolved areas restrict physical model
+    dilution to (0, 1).
+- declaration: LeanPool.AgcBeamEvolution.attainment_nonunique
+  informal: 'Attainment is not unique: the doubled history attains the same dilution at every step
+    as the original while its evolved source area is twice as large and genuinely different.'
+- declaration: LeanPool.AgcBeamEvolution.half_dilution_attainment
+  informal: Half dilution occurs at equal evolved source and beam areas when total area is nonzero.
+    The explicit source increment gives a synthetic construction.
+- declaration: LeanPool.AgcBeamEvolution.driven_flux_attainment
+  informal: 'Driven flux attainment by explicit construction: exhibited flux increments attain any
+    prescribed injected flux and any prescribed injection margin after any prescribed positive number
+    of steps.'
+- declaration: LeanPool.AgcBeamEvolution.injection_margin_evolution
+  informal: In the separate linear cut, the coefficient is flux per pixel area. The margin is affine
+    in time, with an exact step-count inequality for nonnegativity and persistent failure when its
+    drift is nonpositive from a negative start.
+- declaration: LeanPool.AgcBeamEvolution.snr_threshold_evolve_iff
+  informal: For nonzero per-pixel noise and positive evolved total area, the weak and strict squared
+    cuts correspond to the matching squared-flux bounds. A positive emission interpretation additionally
+    assumes positive flux.
+- declaration: LeanPool.AgcBeamEvolution.dilution_threshold_iff
+  informal: 'Sharp falsification thresholds for evolved dilution: at least, above, and at most a
+    declared target exactly on explicit linear inequalities with no slack.'
+- declaration: LeanPool.AgcBeamEvolution.impossible_attainments
+  informal: 'Impossible attainments: evolved dilution at positive areas is strictly between 0 and
+    1, never attains either endpoint, a positive peak is strictly dimmed, and under strict cross
+    drift dilution never returns to its initial value.'
+- declaration: LeanPool.AgcBeamEvolution.capstone_beam_evolution
+  informal: 'Capstone: closed form, cross-drift invariance and direction, attainment iff, sharp threshold,
+    affine margin, driven construction, and endpoint impossibility, with the candidate fence. Candidate
+    only.'
 tags:
-  - mathematical-physics
-  - astrophysics
-  - discrete-dynamics
-  - attainment
-
+- mathematical-physics
+- astrophysics
+- discrete-dynamics
+- attainment
 msc:
-  - "85A99"
-  - "39A99"
+- 85A99
+- 39A99

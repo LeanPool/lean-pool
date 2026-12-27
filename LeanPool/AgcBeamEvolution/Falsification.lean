@@ -172,8 +172,8 @@ observed under the Arecibo beam area proxy `49 / 4`,
 has dilution `36 / 85`; one declared beam-shrink step
 of `-13 / 4`, exactly the declared area-proxy
 difference, brings the beam to the FAST proxy and
-attains half dilution exactly. Scenario arithmetic on
-declared inputs; no observation is claimed. -/
+attains half dilution exactly. This is a synthetic instrument change. Monaci et al. §3.1 report a smaller
+FAST peak than the Arecibo peak. -/
 theorem concrete_beam_witness :
     dilution ⟨fastBeamArea, areciboBeamArea, 0⟩ = 36 / 85
       ∧ (evolve ⟨0, -(13 / 4), 0⟩

@@ -6,11 +6,14 @@ Authors: Joe Bolle, Kai
 
 module
 
+meta import LeanPoolLinters.Challenge
+
 public import LeanPool.AgcBeamEvolution.Attainment
 public import LeanPool.AgcBeamEvolution.Basic
 public import LeanPool.AgcBeamEvolution.Evolution
 public import LeanPool.AgcBeamEvolution.Falsification
 public import LeanPool.AgcBeamEvolution.Injection
+public import LeanPool.AgcBeamEvolution.RecoveryWindow
 
 /-! # AGC beam evolution exercises
 
@@ -19,8 +22,20 @@ with its full quantified type. -/
 
 open LeanPool.AgcBeamEvolution
 
+challenge_pair
 
-theorem problem_evolve_closed_form : ∀ (p : BeamParams) (s : BeamState) (t : Nat),
+public theorem problem_snr_failure_between :
+    ∀ {sigma cut : Rat}, sigma ≠ 0 →
+      ∀ (p : BeamParams) (s : BeamState) {i j k : Nat}, i ≤ j → j ≤ k →
+      0 < totalArea (evolve p s i) → 0 < totalArea (evolve p s k) →
+      snrSq sigma (evolve p s i) < cut → snrSq sigma (evolve p s k) < cut →
+      snrSq sigma (evolve p s j) < cut := snr_failure_between
+
+public theorem problem_margin_and_snr_disagree :
+    let s : BeamState := ⟨1 / 2, 1 / 2, 2⟩
+    0 ≤ margin 1 s ∧ snrSq 1 s < snrThreshold ^ 2 := margin_and_snr_disagree
+
+public theorem problem_evolve_closed_form : ∀ (p : BeamParams) (s : BeamState) (t : Nat),
     (evolve p s t).src = s.src + (t : Rat) * p.srcStep
       ∧ (evolve p s t).beam
           = s.beam + (t : Rat) * p.beamStep
@@ -36,12 +51,12 @@ theorem problem_evolve_closed_form : ∀ (p : BeamParams) (s : BeamState) (t : N
                 - c * (p.srcStep + p.beamStep)) :=
   evolve_closed_form
 
-theorem problem_cross_invariant_evolve : ∀ (p : BeamParams) (s : BeamState) (t : Nat),
+public theorem problem_cross_invariant_evolve : ∀ (p : BeamParams) (s : BeamState) (t : Nat),
     crossDrift p (evolve p s t) = crossDrift p s
       ∧ crossDrift p (stepState p s) = crossDrift p s :=
   cross_invariant_evolve
 
-theorem problem_dilution_step_difference : ∀ {p : BeamParams} {s : BeamState}
+public theorem problem_dilution_step_difference : ∀ {p : BeamParams} {s : BeamState}
     (_hsrc : 0 < s.src) (_hbeam : 0 < s.beam)
     (_hu : 0 ≤ p.srcStep) (_hv : 0 ≤ p.beamStep),
     dilution (stepState p s) - dilution s =
@@ -55,7 +70,7 @@ theorem problem_dilution_step_difference : ∀ {p : BeamParams} {s : BeamState}
           dilution (stepState p s) = dilution s) :=
   dilution_step_difference
 
-theorem problem_dilution_evolve_monotone : ∀ {p : BeamParams} {s : BeamState}
+public theorem problem_dilution_evolve_monotone : ∀ {p : BeamParams} {s : BeamState}
     (_hsrc : 0 < s.src) (_hbeam : 0 < s.beam)
     (_hu : 0 ≤ p.srcStep) (_hv : 0 ≤ p.beamStep),
     (0 ≤ crossDrift p s → ∀ {t t' : Nat}, t ≤ t' →
@@ -72,19 +87,19 @@ theorem problem_dilution_evolve_monotone : ∀ {p : BeamParams} {s : BeamState}
           dilution (evolve p s t) < dilution s) :=
   dilution_evolve_monotone
 
-theorem problem_step_invertible : ∀ (p : BeamParams) (s : BeamState),
+public theorem problem_step_invertible : ∀ (p : BeamParams) (s : BeamState),
     stepState p (invStepState p s) = s
       ∧ invStepState p (stepState p s) = s :=
   step_invertible
 
-theorem problem_dilution_attainment_iff : ∀ {p : BeamParams} {s : BeamState} {r : Rat}
+public theorem problem_dilution_attainment_iff : ∀ {p : BeamParams} {s : BeamState} {r : Rat}
     {t : Nat} (_harea : totalArea (evolve p s t) ≠ 0),
     dilution (evolve p s t) = r ↔
       (1 - r) * (s.src + (t : Rat) * p.srcStep)
         = r * (s.beam + (t : Rat) * p.beamStep) :=
   dilution_attainment_iff
 
-theorem problem_driven_dilution_attainment : ∀ {p : BeamParams} {s : BeamState} {r : Rat}
+public theorem problem_driven_dilution_attainment : ∀ {p : BeamParams} {s : BeamState} {r : Rat}
     {t : Nat} (_ht : (t : Rat) ≠ 0) (_hr : r ≠ 1)
     (_hbeam : s.beam + (t : Rat) * p.beamStep ≠ 0),
     ∃ u : Rat,
@@ -93,7 +108,7 @@ theorem problem_driven_dilution_attainment : ∀ {p : BeamParams} {s : BeamState
       ∧ dilution (evolve (withSrcStep p u) s t) = r :=
   driven_dilution_attainment
 
-theorem problem_attainment_nonunique : ∀ {p : BeamParams} {s : BeamState} (t : Nat)
+public theorem problem_attainment_nonunique : ∀ {p : BeamParams} {s : BeamState} (t : Nat)
     (_harea : totalArea (evolve p s t) ≠ 0)
     (_hsrc : (evolve p s t).src ≠ 0),
     dilution (evolve (scaleParams 2 p) (scaleState 2 s) t)
@@ -104,7 +119,7 @@ theorem problem_attainment_nonunique : ∀ {p : BeamParams} {s : BeamState} (t :
           ≠ (evolve p s t).src :=
   attainment_nonunique
 
-theorem problem_half_dilution_attainment : ∀ {p : BeamParams} {s : BeamState} {t : Nat}
+public theorem problem_half_dilution_attainment : ∀ {p : BeamParams} {s : BeamState} {t : Nat}
     (_harea : totalArea (evolve p s t) ≠ 0),
     (dilution (evolve p s t) = 1 / 2 ↔
       s.src + (t : Rat) * p.srcStep
@@ -116,7 +131,7 @@ theorem problem_half_dilution_attainment : ∀ {p : BeamParams} {s : BeamState} 
             = 1 / 2) :=
   half_dilution_attainment
 
-theorem problem_driven_flux_attainment : ∀ {p : BeamParams} {s : BeamState}
+public theorem problem_driven_flux_attainment : ∀ {p : BeamParams} {s : BeamState}
     {target : Rat} {t : Nat} (_ht : (t : Rat) ≠ 0),
     (∃ g : Rat,
       g = (target - s.flux) / (t : Rat)
@@ -128,7 +143,7 @@ theorem problem_driven_flux_attainment : ∀ {p : BeamParams} {s : BeamState}
             = mtarget :=
   driven_flux_attainment
 
-theorem problem_injection_margin_evolution : ∀ {c : Rat} {p : BeamParams} {s : BeamState},
+public theorem problem_injection_margin_evolution : ∀ {c : Rat} {p : BeamParams} {s : BeamState},
     (∀ t : Nat, margin c (evolve p s t)
       = margin c s
         + (t : Rat)
@@ -147,7 +162,7 @@ theorem problem_injection_margin_evolution : ∀ {c : Rat} {p : BeamParams} {s :
         ∀ t : Nat, margin c (evolve p s t) < 0) :=
   injection_margin_evolution
 
-theorem problem_snr_threshold_evolve_iff : ∀ {sigma : Rat} {p : BeamParams}
+public theorem problem_snr_threshold_evolve_iff : ∀ {sigma : Rat} {p : BeamParams}
     {s : BeamState} {t : Nat} (_hsigma : sigma ≠ 0)
     (_harea : 0 < totalArea (evolve p s t)),
     (25 ≤ snrSq sigma (evolve p s t) ↔
@@ -162,7 +177,7 @@ theorem problem_snr_threshold_evolve_iff : ∀ {sigma : Rat} {p : BeamParams}
         < (s.flux + (t : Rat) * p.fluxStep) ^ 2) :=
   snr_threshold_evolve_iff
 
-theorem problem_dilution_threshold_iff : ∀ {p : BeamParams} {s : BeamState} {r : Rat}
+public theorem problem_dilution_threshold_iff : ∀ {p : BeamParams} {s : BeamState} {r : Rat}
     {t : Nat} (_harea : 0 < totalArea (evolve p s t)),
     (r ≤ dilution (evolve p s t) ↔
       r * (s.beam + (t : Rat) * p.beamStep)
@@ -175,7 +190,7 @@ theorem problem_dilution_threshold_iff : ∀ {p : BeamParams} {s : BeamState} {r
         ≤ r * (s.beam + (t : Rat) * p.beamStep)) :=
   dilution_threshold_iff
 
-theorem problem_impossible_attainments : ∀ {p : BeamParams} {s : BeamState} {peak : Rat}
+public theorem problem_impossible_attainments : ∀ {p : BeamParams} {s : BeamState} {peak : Rat}
     (_hsrc : 0 < s.src) (_hbeam : 0 < s.beam)
     (_hu : 0 ≤ p.srcStep) (_hv : 0 ≤ p.beamStep)
     (_hpeak : 0 < peak) (t : Nat),
@@ -189,7 +204,7 @@ theorem problem_impossible_attainments : ∀ {p : BeamParams} {s : BeamState} {p
           dilution (evolve p s t) ≠ dilution s) :=
   impossible_attainments
 
-theorem problem_capstone_beam_evolution : ∀ {p : BeamParams} {s : BeamState} {r : Rat}
+public theorem problem_capstone_beam_evolution : ∀ {p : BeamParams} {s : BeamState} {r : Rat}
     (_hsrc : 0 < s.src) (_hbeam : 0 < s.beam)
     (_hu : 0 ≤ p.srcStep) (_hv : 0 ≤ p.beamStep)
     (t : Nat),
