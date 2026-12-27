@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -31,11 +32,16 @@ interface of width sigma, so the effective ratio is
 softened, the transmitted sine falls below sharp,
 the critical sine rises above sharp, and past the
 exact elimination width every incident sine
-transmits. Interval readouts force sharp bounds,
-the sine ramp crosses the critical sine in finite
-steps with exact accumulation, driven targets are
-attained uniquely, and exact kill criteria are
-proved.
+transmits. Interval readouts force sharp attainable
+bounds after intersecting with the feasible readout
+range. The unbounded sine ramp crosses the critical
+sine in finite steps; bounded samples at sine at
+most one all transmit when the critical sine is at
+least one, and can exceed it only below one without
+jumping over the window. A driven width target is
+attained uniquely; ratio and sine driven statements
+are conditional uniqueness only. Exact kill criteria
+are proved.
 Background: Joseph Bolle, Zenodo DOI
 10.5281/zenodo.24525538, CC BY 4.0, distinct from
 this Apache-2.0 source. C19 foundation is Greg D.
