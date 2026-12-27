@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Cluster collision offset: lensing centroid, dragged gas, separation attainment, and identification in a density-sector ocean"
+  description: >-
+    Exact rational candidate formalization. Declared sector
+    mass M, gas mass m, sector speed v, gas speed u, and
+    retention q; no added numbers and no measured value
+    used. Known relations: centroid is the mass-weighted
+    average of component positions, collisionless component
+    keeps declared speed, dragged gas keeps declared
+    retention fraction each step. Offset equals mass
+    fraction times separation, offset ratio equals mass
+    ratio, separation and offset attain every declared
+    target while gas stays below its stopping distance,
+    mass-dominance boundary is exact, two offsets identify
+    ratio and fraction, and one readout alone cannot,
+    proved as no-function obstructions.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+
+classification:
+  msc2020: ["85A05", "35L05"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Candidate model only. Sector mass, gas mass, speeds,
+    retention, positions, and targets are declared inputs;
+    no values are assigned, no measured cluster value is
+    used, and no data is invented. Whether a physical
+    density sector realizes this collision dynamics
+    remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.ClusterCollisionOffset.known_centroid_relations"
+      file: "LeanPool/ClusterCollisionOffset/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ClusterCollisionOffset.offset_sign_regimes"
+      file: "LeanPool/ClusterCollisionOffset/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ClusterCollisionOffset.evolution_closed_forms"
+      file: "LeanPool/ClusterCollisionOffset/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ClusterCollisionOffset.offset_evolution"
+      file: "LeanPool/ClusterCollisionOffset/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ClusterCollisionOffset.separation_attainment"
+      file: "LeanPool/ClusterCollisionOffset/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ClusterCollisionOffset.stopping_distance_attainment"
+      file: "LeanPool/ClusterCollisionOffset/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ClusterCollisionOffset.driven_attainment"
+      file: "LeanPool/ClusterCollisionOffset/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ClusterCollisionOffset.mass_dominance_regimes"
+      file: "LeanPool/ClusterCollisionOffset/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ClusterCollisionOffset.drag_regimes"
+      file: "LeanPool/ClusterCollisionOffset/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ClusterCollisionOffset.speed_regimes"
+      file: "LeanPool/ClusterCollisionOffset/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ClusterCollisionOffset.eventual_separation_growth"
+      file: "LeanPool/ClusterCollisionOffset/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ClusterCollisionOffset.identification_from_two_offsets"
+      file: "LeanPool/ClusterCollisionOffset/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ClusterCollisionOffset.identification_obstructions"
+      file: "LeanPool/ClusterCollisionOffset/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ClusterCollisionOffset.falsification_kill_criteria"
+      file: "LeanPool/ClusterCollisionOffset/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ClusterCollisionOffset.capstone_cluster_collision_offset"
+      file: "LeanPool/ClusterCollisionOffset/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented or measured data. Known
+    relations are the mass-weighted centroid, constant
+    collisionless speed, and geometric retention of the
+    dragged component speed. The specified step dynamics
+    is the candidate being tested, not established physics.
+    Exact rational arithmetic; no square root.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.ClusterCollisionOffset rather than a
+    namespace. Submission differs from Challenge only in
+    proof terms. Imports lists entry, core, and Submission,
+    excluding Challenge. Branch
+    malahydeal/cluster-collision-offset.
