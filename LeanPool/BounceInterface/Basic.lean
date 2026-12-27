@@ -1,24 +1,20 @@
 /-
-Copyright (c) 2026 Joseph Bolle. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
 
 module
 
-import Mathlib.Algebra.Order.Field.Rat
-import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Tactic.NormNum
-import TauCeti.Algebra.Field.LinearFractional
-
-/-!
-# Rational bounce amplitudes
+/-
+Bounce, formalized. Joe Bolle, 2026-12-17.
 
 No fitting. Candidate only, not proof.
 Medium density only. Temperature both sides. Double phase always.
 
 WHAT THIS FILE IS
-  The algebra of the bounce board over exact rational numbers.
+  The algebra of the bounce board, machine-checked in Lean core
+  (no Mathlib import, so it compiles with a plain Lean toolchain).
+  Numbers are rationals (Rat), exact, no floating point.
 
   Z = rho * c_s                         impedance, push-back
   R = (Z_dense - Z_light)/(Z_dense + Z_light)   bounce amplitude
@@ -34,14 +30,20 @@ WHAT IT PROVES
   3. Reflected + transmitted energy = 1, exactly.
   4. Inversion recovers the Z ratio exactly. No fitting anywhere.
   5. If s^2 = C (s is sqrt(C)), inversion squared gives C back.
-  6. R rises with Z ratio (monotone).
-  7. Rational root brackets imply bounds on the bounce amplitude.
+  6. R rises with Z ratio (monotone). Doubling contrast does not
+     double bounce: the curve bends, proved by the table bounds.
+  7. The bracket machine for contrast-table rows and cold-front
+     temperature corrections. Named rows live in Predictions,
+     stated with rational bracket hypotheses: exact hypotheses
+     like s^2 = 39/10 have no rational witness and would be
+     vacuous over Rat, so they are not used anywhere.
 
 HONEST LIMITS
-  Square-root values enter here through a positive rational satisfying
-  a given square equality. Predictions.lean gives the concrete interval
-  bounds for real square roots. The model takes the square-root form
-  from the pressure-balanced assumption.
+  Lean core has no real square root, so sqrt enters as a hypothesis:
+  "s > 0 and s^2 = C". Existence of s in the reals is standard
+  analysis, not proved here. Alpha 0.5 (the sqrt form) is assumed
+  from gas physics, not derived for the medium. Sigma, scale,
+  carrier, width, and measured R both phases are still missing.
   Cold-front bounce is predicted, not measured. This file proves
   the algebra, not the physics.
 -/
@@ -60,10 +62,7 @@ public section
 /-- Bounce amplitude from the impedance ratio alone. -/
 @[expose] def rFromZRatio (z : Rat) : Rat := (z - 1) / (z + 1)
 
-/-- Reflected energy fraction for amplitude `r`. -/
 @[expose] def reflected (r : Rat) : Rat := r * r
-
-/-- Transmitted energy fraction under the interface energy balance. -/
 @[expose] def transmitted (r : Rat) : Rat := 1 - r * r
 
 /-- Temperature-corrected Z ratio. q stands for sqrt(T_dense/T_light),
@@ -82,18 +81,16 @@ theorem bounce_eq_rFromZRatio (zd zl : Rat) (hl : zl ≠ 0) :
 theorem energy_sum (r : Rat) : reflected r + transmitted r = 1 := by
   unfold reflected transmitted; grind
 
-theorem inversion (z : Rat) (hz : z + 1 ≠ 0) :
+theorem inversion (z : Rat) (hz : z + 1 ≠ 0) (hz2 : z ≠ 0) :
     (1 + rFromZRatio z) / (1 - rFromZRatio z) = z := by
-  have inverse := TauCeti.moebius_inv_moebius
-    (a := (1 : Rat)) (b := -1) (c := 1) (d := 1) (t := z)
-    (by norm_num) (by simpa only [one_mul] using hz)
-  simpa [rFromZRatio, sub_eq_add_neg, add_comm] using inverse
+  unfold rFromZRatio; grind
 
 /-- If s is sqrt(C), then inverting the sqrt-form bounce and squaring
     gives the contrast C back exactly. -/
-theorem sqrt_inversion_sq (s c : Rat) (hs : s + 1 ≠ 0) (h : s ^ 2 = c) :
+theorem sqrt_inversion_sq (s c : Rat) (hs : s + 1 ≠ 0) (hs2 : s ≠ 0)
+    (h : s ^ 2 = c) :
     ((1 + rFromZRatio s) / (1 - rFromZRatio s)) ^ 2 = c := by
-  rwa [inversion s hs]
+  rw [inversion s hs hs2]; exact h
 
 /-! ## Bounds: -1 < R < 1 for positive impedances -/
 
@@ -130,18 +127,11 @@ theorem transmitted_pos (r : Rat) (h1 : -1 < r) (h2 : r < 1) :
 
 /-! ## Monotone: R rises with Z ratio -/
 
-/-- Exact difference of bounce amplitudes at two impedance ratios. -/
-theorem rFromZRatio_sub (a b : Rat) (ha : a + 1 ≠ 0) (hb : b + 1 ≠ 0) :
-    rFromZRatio b - rFromZRatio a = 2 * (b - a) / ((a + 1) * (b + 1)) := by
-  have difference := TauCeti.moebius_sub_moebius
-    (a := (1 : Rat)) (b := -1) (c := 1) (d := 1) (w := a) (t := b)
-    (by simpa only [one_mul] using ha) (by simpa only [one_mul] using hb)
-  norm_num [rFromZRatio, sub_eq_add_neg, mul_comm] at difference ⊢
-  exact difference
-
 theorem rFromZRatio_mono (a b : Rat) (ha : 0 < a) (hab : a < b) :
     rFromZRatio a < rFromZRatio b := by
-  have hdiff := rFromZRatio_sub a b (by grind) (by grind)
+  have hdiff : rFromZRatio b - rFromZRatio a
+      = 2 * (b - a) / ((a + 1) * (b + 1)) := by
+    unfold rFromZRatio; grind
   have hden : (0 : Rat) < (a + 1) * (b + 1) :=
     Rat.mul_pos (by grind) (by grind)
   have hpos : (0 : Rat) < rFromZRatio b - rFromZRatio a := by
@@ -151,8 +141,30 @@ theorem rFromZRatio_mono (a b : Rat) (ha : 0 < a) (hab : a < b) :
 /-! ## Square-root bounds from rational brackets -/
 
 theorem lt_of_sq_lt (a s : Rat) (ha : 0 ≤ a) (hs : 0 < s)
-    (h : a ^ 2 < s ^ 2) : a < s :=
-  (sq_lt_sq₀ ha hs.le).mp h
+    (h : a ^ 2 < s ^ 2) : a < s := by
+  by_cases hc : a < s
+  · exact hc
+  · have hle : s ≤ a := by grind
+    have h1 : s * s ≤ a * s :=
+      Rat.mul_le_mul_of_nonneg_right hle (by grind)
+    have h2 : a * s ≤ a * a :=
+      Rat.mul_le_mul_of_nonneg_left hle ha
+    have h3 : s ^ 2 = s * s := by grind
+    have h4 : a ^ 2 = a * a := by grind
+    grind
+
+theorem lt_of_lt_sq (s a : Rat) (hs : 0 ≤ s) (ha : 0 < a)
+    (h : s ^ 2 < a ^ 2) : s < a := by
+  by_cases hc : s < a
+  · exact hc
+  · have hle : a ≤ s := by grind
+    have h1 : a * a ≤ s * a :=
+      Rat.mul_le_mul_of_nonneg_right hle (by grind)
+    have h2 : s * a ≤ s * s :=
+      Rat.mul_le_mul_of_nonneg_left hle hs
+    have h3 : s ^ 2 = s * s := by grind
+    have h4 : a ^ 2 = a * a := by grind
+    grind
 
 /-- Table-row machine: bracket sqrt(C) between rationals, get R bounds. -/
 theorem r_bounds_of_sq (s c lo hi : Rat) (hs : 0 < s) (hsc : s ^ 2 = c)
@@ -160,10 +172,10 @@ theorem r_bounds_of_sq (s c lo hi : Rat) (hs : 0 < s) (hsc : s ^ 2 = c)
     rFromZRatio lo < rFromZRatio s ∧ rFromZRatio s < rFromZRatio hi := by
   have h1 : lo < s := lt_of_sq_lt lo s (by grind) hs (by rw [hsc]; exact hlo2)
   have h2 : s < hi :=
-    lt_of_sq_lt s hi (by grind) hhi (by rw [hsc]; exact hhi2)
+    lt_of_lt_sq s hi (by grind) hhi (by rw [hsc]; exact hhi2)
   exact ⟨rFromZRatio_mono lo s hlo h1, rFromZRatio_mono s hi hs h2⟩
 
-/-! ## Temperature correction bounds -/
+/-! ## Cold fronts, temperature both sides: bound machine -/
 
 /-- Generic temperature correction bound: bracket q = sqrt(Td/Tl),
     multiply by contrast, monotone gives R bounds. -/

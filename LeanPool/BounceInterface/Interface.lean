@@ -1,13 +1,11 @@
 /-
-Copyright (c) 2026 Joseph Bolle. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
 
 module
 
 public import LeanPool.BounceInterface.Basic
-import Mathlib.Algebra.Order.Field.Rat
 
 /-!
 # Interface matching: where the bounce coefficient comes from
@@ -48,7 +46,7 @@ structure Matching (z1 z2 r t : Rat) : Prop where
 /-- Reflection coefficient forced by matching, region 1 to region 2.
     Note the order: incident side first. `bounce zDense zLight` in
     Basic is this with dense as region 2. -/
-@[expose] def reflect (z1 z2 : Rat) : Rat := bounce z2 z1
+@[expose] def reflect (z1 z2 : Rat) : Rat := (z2 - z1) / (z2 + z1)
 
 /-- Transmission (pressure) coefficient forced by matching. -/
 @[expose] def transmit (z1 z2 : Rat) : Rat := 2 * z2 / (z2 + z1)
@@ -58,7 +56,7 @@ structure Matching (z1 z2 r t : Rat) : Prop where
 theorem matching_of_reflect_transmit (z1 z2 : Rat)
     (h1 : z1 ≠ 0) (h2 : z2 ≠ 0) (hsum : z2 + z1 ≠ 0) :
     Matching z1 z2 (reflect z1 z2) (transmit z1 z2) := by
-  constructor <;> unfold reflect bounce transmit <;> grind
+  constructor <;> unfold reflect transmit <;> grind
 
 /-- Any pair satisfying matching must be the derived pair.
     Uniqueness half: the coefficient is forced, not chosen. -/
@@ -67,7 +65,7 @@ theorem eq_reflect_of_matching (z1 z2 r t : Rat)
     (hm : Matching z1 z2 r t) :
     r = reflect z1 z2 ∧ t = transmit z1 z2 := by
   obtain ⟨hp, hf⟩ := hm
-  unfold reflect bounce transmit
+  unfold reflect transmit
   constructor <;> grind
 
 /-- Headline: matching determines the bounce uniquely. -/
@@ -80,11 +78,12 @@ theorem matching_unique (z1 z2 : Rat)
 /-- Relation to Basic.bounce: reflecting off the dense region from
     the light side is exactly the board's bounce amplitude. -/
 theorem reflect_eq_bounce (zLight zDense : Rat) :
-    reflect zLight zDense = bounce zDense zLight := rfl
+    reflect zLight zDense = bounce zDense zLight := by
+  unfold reflect bounce; grind
 
 /-- Equal impedance: no bounce, full pressure transmission. -/
-theorem reflect_self (z : Rat) : reflect z z = 0 := by
-  unfold reflect bounce; grind
+theorem reflect_self (z : Rat) (_hz : z ≠ 0) : reflect z z = 0 := by
+  unfold reflect; grind
 
 theorem transmit_self (z : Rat) (hz : z ≠ 0) : transmit z z = 1 := by
   unfold transmit; grind
@@ -92,12 +91,9 @@ theorem transmit_self (z : Rat) (hz : z ≠ 0) : transmit z z = 1 := by
 /-- Sign inversion: swapping the regions negates the reflection.
     Going dense-to-light flips the reflected phase; light-to-dense
     does not. This is the phase-inversion readout. -/
-theorem reflect_swap_eq_neg (z1 z2 : Rat) : reflect z2 z1 = -reflect z1 z2 := by
-  unfold reflect bounce; grind
-
 theorem reflect_swap (z1 z2 : Rat) (_hsum : z2 + z1 ≠ 0) :
-    reflect z2 z1 = -reflect z1 z2 :=
-  reflect_swap_eq_neg z1 z2
+    reflect z2 z1 = -reflect z1 z2 := by
+  unfold reflect; grind
 
 /-- Transmission amplitudes in the two directions sum to 2. -/
 theorem transmit_add_transmit_swap (z1 z2 : Rat) (hsum : z2 + z1 ≠ 0) :
@@ -107,24 +103,24 @@ theorem transmit_add_transmit_swap (z1 z2 : Rat) (hsum : z2 + z1 ≠ 0) :
 /-- Pressure transmission is `1 + r`, directly from matching. -/
 theorem transmit_eq_one_add_reflect (z1 z2 : Rat) (hsum : z2 + z1 ≠ 0) :
     transmit z1 z2 = 1 + reflect z1 z2 := by
-  unfold transmit reflect bounce; grind
+  unfold transmit reflect; grind
 
 /-- Sign of the bounce is the sign of the impedance step. -/
 theorem reflect_pos_iff (z1 z2 : Rat) (h1 : 0 < z1) (h2 : 0 < z2) :
     0 < reflect z1 z2 ↔ z1 < z2 := by
-  unfold reflect bounce
+  unfold reflect
   rw [Rat.lt_div_iff (by grind : (0 : Rat) < z2 + z1)]
   constructor <;> intro h <;> grind
 
 theorem reflect_neg_iff (z1 z2 : Rat) (h1 : 0 < z1) (h2 : 0 < z2) :
     reflect z1 z2 < 0 ↔ z2 < z1 := by
-  unfold reflect bounce
+  unfold reflect
   rw [Rat.div_lt_iff (by grind : (0 : Rat) < z2 + z1)]
   constructor <;> intro h <;> grind
 
 theorem reflect_eq_zero_iff (z1 z2 : Rat) (h1 : 0 < z1) (h2 : 0 < z2) :
     reflect z1 z2 = 0 ↔ z1 = z2 := by
-  unfold reflect bounce
+  unfold reflect
   constructor
   · intro h
     have : z2 - z1 = 0 := by grind
@@ -171,38 +167,35 @@ theorem transmit_pos (z1 z2 : Rat) (h1 : 0 < z1) (h2 : 0 < z2) :
   (z1 / z2) * transmit z1 z2 ^ 2
 
 /-- Closed form of the transmitted energy fraction. -/
-theorem transmittedEnergy_eq (z1 z2 : Rat) :
+theorem transmittedEnergy_eq (z1 z2 : Rat)
+    (h2 : z2 ≠ 0) (hsum : z2 + z1 ≠ 0) :
     transmittedEnergy z1 z2 = 4 * z1 * z2 / (z2 + z1) ^ 2 := by
-  unfold transmittedEnergy transmit
-  by_cases hz : z2 = 0
-  · subst z2
-    simp
-  by_cases hsum : z2 + z1 = 0
-  · simp [hsum]
-  grind
+  unfold transmittedEnergy transmit; grind
 
-/-- The declared interface energy fractions sum to one when their common
-impedance denominator is nonzero. -/
-theorem energy_conservation_of_sum_ne_zero (z1 z2 : Rat) (hsum : z2 + z1 ≠ 0) :
-    reflectedEnergy z1 z2 + transmittedEnergy z1 z2 = 1 := by
-  rw [transmittedEnergy_eq]
-  unfold reflectedEnergy reflect bounce
-  grind
-
+/-- Headline energy theorem: reflected plus transmitted energy is
+    exactly the incident energy. No loss, no gain, at a passive
+    sharp interface. -/
 theorem energy_conservation (z1 z2 : Rat)
-    (_h2 : z2 ≠ 0) (hsum : z2 + z1 ≠ 0) :
-    reflectedEnergy z1 z2 + transmittedEnergy z1 z2 = 1 :=
-  energy_conservation_of_sum_ne_zero z1 z2 hsum
+    (h2 : z2 ≠ 0) (hsum : z2 + z1 ≠ 0) :
+    reflectedEnergy z1 z2 + transmittedEnergy z1 z2 = 1 := by
+  unfold reflectedEnergy transmittedEnergy reflect transmit; grind
 
 /-- Both energy fractions lie in [0, 1] for positive impedances,
     and the transmitted fraction is strictly positive: some energy
     always gets through a finite-impedance interface. -/
-theorem reflectedEnergy_nonneg (z1 z2 : Rat) : 0 ≤ reflectedEnergy z1 z2 :=
-  sq_nonneg _
+theorem reflectedEnergy_nonneg (z1 z2 : Rat) :
+    0 ≤ reflectedEnergy z1 z2 := by
+  unfold reflectedEnergy
+  by_cases h : 0 ≤ reflect z1 z2
+  · have : reflect z1 z2 ^ 2 = reflect z1 z2 * reflect z1 z2 := by grind
+    rw [this]; exact Rat.mul_nonneg h h
+  · have h' : reflect z1 z2 ≤ 0 := by grind
+    have : reflect z1 z2 ^ 2 = (-reflect z1 z2) * (-reflect z1 z2) := by grind
+    rw [this]; exact Rat.mul_nonneg (by grind) (by grind)
 
 theorem transmittedEnergy_pos (z1 z2 : Rat) (h1 : 0 < z1) (h2 : 0 < z2) :
     0 < transmittedEnergy z1 z2 := by
-  rw [transmittedEnergy_eq]
+  rw [transmittedEnergy_eq z1 z2 (by grind) (by grind)]
   rw [Rat.lt_div_iff (by
     have hsq : (z2 + z1) ^ 2 = (z2 + z1) * (z2 + z1) := by grind
     rw [hsq]; exact Rat.mul_pos (by grind) (by grind))]
@@ -212,20 +205,22 @@ theorem transmittedEnergy_pos (z1 z2 : Rat) (h1 : 0 < z1) (h2 : 0 < z2) :
 
 theorem reflectedEnergy_lt_one (z1 z2 : Rat) (h1 : 0 < z1) (h2 : 0 < z2) :
     reflectedEnergy z1 z2 < 1 := by
-  have hsum := energy_conservation_of_sum_ne_zero z1 z2 (by grind)
+  have hsum := energy_conservation z1 z2 (by grind) (by grind)
   have hpos := transmittedEnergy_pos z1 z2 h1 h2
   grind
 
 /-- Energy split is direction-symmetric: swapping regions keeps
     both energy fractions, only the reflected phase flips. -/
-theorem reflectedEnergy_swap (z1 z2 : Rat) :
+theorem reflectedEnergy_swap (z1 z2 : Rat) (hsum : z2 + z1 ≠ 0) :
     reflectedEnergy z2 z1 = reflectedEnergy z1 z2 := by
   unfold reflectedEnergy
-  rw [reflect_swap_eq_neg]; grind
+  rw [reflect_swap z1 z2 hsum]; grind
 
-theorem transmittedEnergy_swap (z1 z2 : Rat) :
+theorem transmittedEnergy_swap (z1 z2 : Rat)
+    (h1 : z1 ≠ 0) (h2 : z2 ≠ 0) (hsum : z2 + z1 ≠ 0) :
     transmittedEnergy z2 z1 = transmittedEnergy z1 z2 := by
-  rw [transmittedEnergy_eq, transmittedEnergy_eq]
+  rw [transmittedEnergy_eq z2 z1 h1 (by grind),
+    transmittedEnergy_eq z1 z2 h2 hsum]
   grind
 
 /-- Obstruction: a single interface cannot reflect everything.
@@ -241,7 +236,18 @@ theorem no_total_reflection (z1 z2 : Rat) (h1 : 0 < z1) (h2 : 0 < z2) :
 theorem no_invisible_step (z1 z2 : Rat) (h1 : 0 < z1) (h2 : 0 < z2)
     (h : reflectedEnergy z1 z2 = 0) : z1 = z2 := by
   unfold reflectedEnergy at h
-  have hr : reflect z1 z2 = 0 := by grind
+  have hr : reflect z1 z2 = 0 := by
+    by_cases hc : reflect z1 z2 = 0
+    · exact hc
+    · have hsq : reflect z1 z2 ^ 2 = reflect z1 z2 * reflect z1 z2 := by grind
+      have hpos : (0 : Rat) < reflect z1 z2 * reflect z1 z2 := by
+        by_cases hs : 0 < reflect z1 z2
+        · exact Rat.mul_pos hs hs
+        · have hs' : reflect z1 z2 < 0 := by grind
+          have he : reflect z1 z2 * reflect z1 z2
+              = (-reflect z1 z2) * (-reflect z1 z2) := by grind
+          rw [he]; exact Rat.mul_pos (by grind) (by grind)
+      grind
   exact (reflect_eq_zero_iff z1 z2 h1 h2).mp hr
 
 /-! ## Rational order helpers (core Lean has only strict div lemmas) -/

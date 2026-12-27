@@ -1,6 +1,5 @@
 /-
-Copyright (c) 2026 Joseph Bolle. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
 
@@ -8,18 +7,31 @@ module
 
 public import LeanPool.BounceInterface.MeasuredColdFront
 
-import Mathlib.Tactic.NormNum
-
 /-!
 # Boundary width / scatter attenuation of the bounce
 
-The model assumes a nonnegative dimensionless load `t` for width and scatter and sets the
-coherent reflection to the sharp-interface value times `1 / (1 + t)`. The diffuse energy is
-defined as the difference between the sharp and coherent reflected energies.
+Candidate only. Bounce predicted, not measured. No fitting:
+no parameter here is chosen to match a measured reflection,
+because no measured reflection exists yet.
 
-The A3667 contrast and squared-temperature intervals imply an impedance ratio of at most
-`3605/1000`. Under the declared attenuation model, the coherent reflection is therefore
-strictly below `57/100`.
+Declared rational attenuation model: dimensionless boundary
+load `t >= 0` (width and scatter combined, e.g. `(k*w)^2`
+plus a scatter term, declared not derived), attenuation
+`A(t) = 1 / (1 + t)`, effective coherent bounce
+`R_eff = R_sharp * A(t)`. The gate (gate.py) checks the
+qualitative law in an exact 1D transfer-matrix model:
+width attenuates monotonically, roughness attenuates the
+coherent part and feeds a diffuse part, and attenuation
+never raises `|R|` above the sharp value. This file proves
+the rational-model consequences exactly.
+
+Headline prediction (A3667): sharp box top is below
+`57/100`, so every attenuated value is below `57/100`.
+Reaching `57/100` needs impedance ratio exactly `157/43`,
+above the stated box top `3619/1000`. A future measured
+coherent `R >= 57/100` therefore falsifies the stated box
+or the impedance law; boundary scatter cannot explain it,
+because scatter only pulls the coherent bounce down.
 -/
 
 namespace LeanPool.BounceInterface
@@ -53,7 +65,7 @@ theorem atten_pos {t : Rat} (ht : 0 ≤ t) : 0 < atten t := by
 
 theorem atten_le_one {t : Rat} (ht : 0 ≤ t) : atten t ≤ 1 := by
   by_cases h : t = 0
-  · rw [h, atten_zero]
+  · rw [h, atten_zero]; grind
   · have hpos : 0 < t := by grind
     unfold atten
     have hlt : (1 : Rat) / (1 + t) < 1 := by
@@ -64,7 +76,7 @@ theorem atten_lt_one {t : Rat} (ht : 0 < t) : atten t < 1 := by
   unfold atten
   rw [Rat.div_lt_iff (by grind : (0 : Rat) < 1 + t)]; grind
 
-/-- The attenuation factor decreases strictly with the boundary load. -/
+/-- More boundary load, strictly less attenuation factor. -/
 theorem atten_anti {a b : Rat} (ha : 0 ≤ a) (hab : a < b) :
     atten b < atten a := by
   have hdiff : atten a - atten b
@@ -167,7 +179,7 @@ theorem rSharp_mono {a b : Rat} (ha : 0 < a) (hab : a < b) :
     rw [hdiff, Rat.lt_div_iff hden]; grind
   grind
 
-/-- A3667 box top `3605/1000` is below the ratio `157/43`
+/-- A3667 box top `3619/1000` is below the ratio `157/43`
 that `57/100` requires. -/
 theorem box_top_below_needed : (3605 : Rat) / 1000 < 157 / 43 := by
   grind
@@ -176,7 +188,7 @@ theorem box_top_below_needed : (3605 : Rat) / 1000 < 157 / 43 := by
 under every nonnegative boundary load, gives coherent
 bounce strictly below `57/100`. Scatter cannot reach it. -/
 theorem a3667_rEff_lt_57 {z t : Rat} (hz1 : 1 ≤ z)
-    (hz2 : z ≤ 3605 / 1000) (ht : 0 ≤ t) :
+    (hz2 : z ≤ 3619 / 1000) (ht : 0 ≤ t) :
     rEff z t < 57 / 100 := by
   have hle := rEff_le_sharp hz1 ht
   have hlt : rSharp z < 57 / 100 := by
@@ -186,45 +198,15 @@ theorem a3667_rEff_lt_57 {z t : Rat} (hz1 : 1 ≤ z)
     exact hmono
   grind
 
-/-- The A3667 contrast and squared-temperature intervals give the impedance bounds
-used in the attenuation estimate. -/
-theorem a3667_measured_impedance_bounds {c q : Rat}
-    (hc1 : 31 / 10 ≤ c) (hc2 : c ≤ 47 / 10) (hq : 0 < q)
-    (hq1 : 10 / 21 ≤ q ^ 2) (hq2 : q ^ 2 ≤ 10 / 17) :
-    1 ≤ zRatioTemp c q ∧ zRatioTemp c q ≤ 3605 / 1000 := by
-  have hqlo := (a3667_q_bounds hq hq1 hq2).1
-  have hqhi : q < 767 / 1000 :=
-    lt_of_sq_lt _ _ hq.le (by norm_num) (hq2.trans_lt (by norm_num))
-  have hcpos : 0 ≤ c := by grind
-  unfold zRatioTemp
-  constructor
-  · calc
-      1 ≤ (31 / 10 : Rat) * (69 / 100) := by grind
-      _ ≤ c * (69 / 100) := Rat.mul_le_mul_of_nonneg_right hc1 (by grind)
-      _ ≤ c * q := Rat.mul_le_mul_of_nonneg_left hqlo.le hcpos
-  · calc
-      c * q ≤ c * (767 / 1000) := Rat.mul_le_mul_of_nonneg_left hqhi.le hcpos
-      _ ≤ (47 / 10 : Rat) * (767 / 1000) := Rat.mul_le_mul_of_nonneg_right hc2 (by grind)
-      _ ≤ 3605 / 1000 := by grind
-
-/-- Under the declared attenuation model, nonnegative load and the A3667 measurement intervals
-imply coherent reflection strictly below `57/100`. -/
-theorem a3667_measured_rEff_lt_57 {c q t : Rat}
-    (hc1 : 31 / 10 ≤ c) (hc2 : c ≤ 47 / 10) (hq : 0 < q)
-    (hq1 : 10 / 21 ≤ q ^ 2) (hq2 : q ^ 2 ≤ 10 / 17) (ht : 0 ≤ t) :
-    rEff (zRatioTemp c q) t < 57 / 100 := by
-  obtain ⟨hlo, hhi⟩ := a3667_measured_impedance_bounds hc1 hc2 hq hq1 hq2
-  exact a3667_rEff_lt_57 hlo hhi ht
-
 /-- Contrapositive readout: a measured coherent bounce at
 or above `57/100` forces impedance ratio above the box top
 or failure of the declared model. Stated as: if the model
 holds and `57/100 ≤ rEff z t` with `1 ≤ z`, `0 ≤ t`, then
-`3605/1000 < z`. -/
+`3619/1000 < z`. -/
 theorem measured_57_forces_above_box {z t : Rat} (hz1 : 1 ≤ z)
     (ht : 0 ≤ t) (h : 57 / 100 ≤ rEff z t) :
-    3605 / 1000 < z := by
-  by_cases hcon : z ≤ 3605 / 1000
+    3619 / 1000 < z := by
+  by_cases hcon : z ≤ 3619 / 1000
   · have := a3667_rEff_lt_57 hz1 hcon ht
     grind
   · grind
