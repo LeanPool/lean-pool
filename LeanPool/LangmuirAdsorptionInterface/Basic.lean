@@ -12,11 +12,11 @@ Langmuir adsorption two species with dimensionless
 loads `a` and `b` (affinity times pressure each)
 cover fractions `a / (1 + a + b)` and
 `b / (1 + a + b)` of a surface, leaving the empty
-share `1 / (1 + a + b)`. The adsorption record is
-cited qualitatively only; no measured value is used
-anywhere, and no DOI is asserted for it in this
-package. Candidate: an interface of width `sigma`
-against a scale `H` softens both affinities by the
+share `1 / (1 + a + b)`. Haseeb et al. give the normalized
+relation in equations 5 and 7 of
+[their paper](https://doi.org/10.1021/acs.analchem.4c04663).
+In the candidate width model, a width `sigma` against a
+scale `H` softens both affinities by the
 share `H / (H + sigma)`, so coverage reads
 `H * a / ((H + sigma) + H * (a + b))` and likewise
 for the second species, with empty share

@@ -14,9 +14,9 @@ A species-one load ramp raises species-one coverage
 and total coverage, lowers the empty share, and
 displaces species two off the surface step by step
 even though its own load never changes. A width
-ramp crosses half coverage in finite steps and
-stays past; a load ramp crosses back. Accumulated
-total coverage is trapped between step count times
+ramp eventually keeps total coverage strictly below one-half.
+A load ramp eventually keeps total coverage strictly above one-half.
+Accumulated total coverage is trapped between step count times
 the first total and step count itself.
 -/
 

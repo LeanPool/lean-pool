@@ -18,10 +18,10 @@ open LeanPool.LangmuirAdsorptionInterface
 
 challenge_pair
 
-theorem coverage_profile_exact_challenge :
+public theorem coverage_profile_exact_challenge :
     ∀ {H sigma a b : Rat}
     (_hH : 0 < H) (_hs : 0 < sigma) (_ha : 0 < a)
-    (_hb : 0 < b) ,
+    (_hb : 0 < b),
     0 < cover1 H sigma a b
       ∧ cover1 H sigma a b < 1
       ∧ 0 < cover2 H sigma a b
@@ -38,12 +38,12 @@ theorem coverage_profile_exact_challenge :
       ∧ cover1 H sigma a b < sharp1 a b
       ∧ totalCover H sigma a b < sharpTotal a b
       ∧ sharpEmpty a b < emptyShare H sigma a b :=
-  fun _hH _hs _ha _hb => coverage_profile_exact _hH _hs _ha _hb
+  coverage_profile_exact
 
-theorem half_coverage_threshold_challenge :
+public theorem half_coverage_threshold_challenge :
     ∀ {H sigma a b : Rat}
     (_hH : 0 < H) (_hs : 0 < sigma) (_ha : 0 < a)
-    (_hb : 0 < b) ,
+    (_hb : 0 < b),
     (totalCover H sigma a b = 1 / 2
       ↔ sigma = H * (a + b - 1))
       ∧ (totalCover H sigma a b < 1 / 2
@@ -56,12 +56,12 @@ theorem half_coverage_threshold_challenge :
         ↔ a = b)
       ∧ (cover1 H sigma a b < cover2 H sigma a b
         ↔ a < b) :=
-  fun _hH _hs _ha _hb => half_coverage_threshold _hH _hs _ha _hb
+  half_coverage_threshold
 
-theorem selectivity_exact_challenge :
+public theorem selectivity_exact_challenge :
     ∀ {H sigma a b : Rat}
     (_hH : 0 < H) (_hs : 0 < sigma) (_ha : 0 < a)
-    (_hb : 0 < b) ,
+    (_hb : 0 < b),
     cover1 H sigma a b / cover2 H sigma a b
         = selectivity a b
       ∧ (∀ s2 : Rat, 0 < s2 →
@@ -73,11 +73,11 @@ theorem selectivity_exact_challenge :
           = b / (a + b)
       ∧ (cover1 H sigma a b < cover2 H sigma a b
           ↔ a < b) :=
-  fun _hH _hs _ha _hb => selectivity_exact _hH _hs _ha _hb
+  selectivity_exact
 
-theorem cross_readout_consistency_challenge :
+public theorem cross_readout_consistency_challenge :
     ∀ {H sigma a b : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
-    (_ha : 0 < a) (_hb : 0 < b) ,
+    (_ha : 0 < a) (_hb : 0 < b),
     recWidth H (a + b) (emptyShare H sigma a b)
         = sigma
       ∧ recSoft (a + b) (emptyShare H sigma a b)
@@ -91,11 +91,11 @@ theorem cross_readout_consistency_challenge :
           = H * a / (H + sigma)
       ∧ cover2 H sigma a b / emptyShare H sigma a b
           = H * b / (H + sigma) :=
-  fun _hH _hs _ha _hb => cross_readout_consistency _hH _hs _ha _hb
+  cross_readout_consistency
 
-theorem width_identification_challenge :
+public theorem width_identification_challenge :
     ∀ {H a b : Rat}
-    (_hH : 0 < H) (_ha : 0 < a) (_hb : 0 < b) ,
+    (_hH : 0 < H) (_ha : 0 < a) (_hb : 0 < b),
     (∀ s1 s2 : Rat, 0 < s1 → 0 < s2 →
       emptyShare H s1 a b = emptyShare H s2 a b
         → s1 = s2)
@@ -113,12 +113,12 @@ theorem width_identification_challenge :
       ∧ (∀ s1 s2 : Rat, 0 < s1 → s1 < s2 →
           emptyShare H s1 a b
             < emptyShare H s2 a b) :=
-  fun _hH _ha _hb => width_identification _hH _ha _hb
+  width_identification
 
-theorem monotonicity_exact_challenge :
+public theorem monotonicity_exact_challenge :
     ∀ {H sigma a b : Rat}
     (_hH : 0 < H) (_hs : 0 < sigma) (_ha : 0 < a)
-    (_hb : 0 < b) ,
+    (_hb : 0 < b),
     (∀ H2 : Rat, H < H2 →
       totalCover H sigma a b
         < totalCover H2 sigma a b)
@@ -137,15 +137,15 @@ theorem monotonicity_exact_challenge :
       ∧ (∀ a2 : Rat, a < a2 →
           emptyShare H sigma a2 b
             < emptyShare H sigma a b) :=
-  fun _hH _hs _ha _hb => monotonicity_exact _hH _hs _ha _hb
+  monotonicity_exact
 
-theorem interval_readout_bounds_challenge :
+public theorem interval_readout_bounds_challenge :
     ∀ {H sigma a b e1 e2 : Rat} (_hH : 0 < H)
     (_hs : 0 < sigma) (_ha : 0 < a) (_hb : 0 < b)
     (_he1 : sharpEmpty a b < e1)
     (_hlo : e1 ≤ emptyShare H sigma a b)
     (_hhi : emptyShare H sigma a b ≤ e2)
-    (_he2 : e2 < 1) ,
+    (_he2 : e2 < 1),
     recWidth H (a + b) e1 ≤ sigma
       ∧ sigma ≤ recWidth H (a + b) e2
       ∧ recWidth H (a + b) e2
@@ -156,11 +156,11 @@ theorem interval_readout_bounds_challenge :
           = e1
       ∧ emptyShare H (recWidth H (a + b) e2) a b
           = e2 :=
-  fun _hH _hs _ha _hb _he1 _hlo _hhi _he2 => interval_readout_bounds _hH _hs _ha _hb _he1 _hlo _hhi _he2
+  interval_readout_bounds
 
-theorem interval_width_bounds_challenge :
+public theorem interval_width_bounds_challenge :
     ∀ {H s1 s2 a b : Rat} (_hH : 0 < H) (_hs1 : 0 < s1)
-    (_ha : 0 < a) (_hb : 0 < b) (_h : s1 ≤ s2) ,
+    (_ha : 0 < a) (_hb : 0 < b) (_h : s1 ≤ s2),
     (∀ s : Rat, s1 ≤ s → s ≤ s2 →
       cover1 H s2 a b ≤ cover1 H s a b
         ∧ cover1 H s a b ≤ cover1 H s1 a b
@@ -172,19 +172,18 @@ theorem interval_width_bounds_challenge :
         ∧ emptyShare H s a b ≤ emptyShare H s2 a b
         ∧ cover1 H s a b / cover2 H s a b
             = selectivity a b) :=
-  fun _hH _hs1 _ha _hb __h => interval_width_bounds _hH _hs1 _ha _hb __h
+  interval_width_bounds
 
-theorem interval_common_width_challenge :
+public theorem interval_common_width_challenge :
     ∀ {H sigma a b c d e1 e2 f1 f2 : Rat} (_hH : 0 < H)
-    (_hs : 0 < sigma) (_ha : 0 < a) (_hb : 0 < b)
+    (_hs : 0 ≤ sigma) (_ha : 0 < a) (_hb : 0 < b)
     (_hc : 0 < c) (_hd : 0 < d)
-    (_he1 : 0 < e1) (_hf1 : 0 < f1)
     (_hlo : e1 ≤ emptyShare H sigma a b)
     (_hhi : emptyShare H sigma a b ≤ e2)
     (_he2 : e2 < 1)
     (_glo : f1 ≤ emptyShare H sigma c d)
     (_ghi : emptyShare H sigma c d ≤ f2)
-    (_hf2 : f2 < 1) ,
+    (_hf2 : f2 < 1),
     ¬ recWidth H (a + b) e2
         < recWidth H (c + d) f1
       ∧ ¬ recWidth H (c + d) f2
@@ -193,12 +192,24 @@ theorem interval_common_width_challenge :
       ∧ sigma ≤ recWidth H (a + b) e2
       ∧ recWidth H (c + d) f1 ≤ sigma
       ∧ sigma ≤ recWidth H (c + d) f2 :=
-  fun _hH _hs _ha _hb _hc _hd _he1 _hf1 _hlo _hhi _he2 _glo _ghi _hf2 => interval_common_width _hH _hs _ha _hb _hc _hd _he1 _hf1 _hlo _hhi _he2 _glo _ghi _hf2
+  interval_common_width
 
-theorem displacement_evolution_challenge :
+public theorem interval_common_width_iff_challenge :
+    ∀ {H a b c d e1 e2 f1 f2 : Rat}
+      (_hH : 0 < H) (_ha : 0 < a) (_hb : 0 < b) (_hc : 0 < c) (_hd : 0 < d)
+      (_he1 : e1 < 1) (_he2 : e2 < 1) (_hf1 : f1 < 1) (_hf2 : f2 < 1),
+    let lower := max 0 (max (recWidth H (a + b) e1) (recWidth H (c + d) f1))
+    let upper := min (recWidth H (a + b) e2) (recWidth H (c + d) f2)
+    (∀ sigma : Rat, (0 ≤ sigma ∧ emptyShareInBand H sigma a b e1 e2 ∧
+      emptyShareInBand H sigma c d f1 f2) ↔ (lower ≤ sigma ∧ sigma ≤ upper)) ∧
+    ((∃ sigma : Rat, 0 ≤ sigma ∧ emptyShareInBand H sigma a b e1 e2 ∧
+      emptyShareInBand H sigma c d f1 f2) ↔ lower ≤ upper) :=
+  interval_common_width_iff
+
+public theorem displacement_evolution_challenge :
     ∀ {H sigma a b d : Rat} (_hH : 0 < H)
     (_hs : 0 < sigma) (_ha : 0 < a) (_hb : 0 < b)
-    (_hd : 0 < d) ,
+    (_hd : 0 < d),
     (∀ n : Nat,
       cover2 H sigma (loadRamp a d (n + 1)) b
           < cover2 H sigma (loadRamp a d n) b
@@ -226,12 +237,12 @@ theorem displacement_evolution_challenge :
             ∧ cover1 H sigma (loadRamp a d n) b
                 / cover2 H sigma (loadRamp a d n) b
                 = loadRamp a d n / b) :=
-  fun _hH _hs _ha _hb _hd => displacement_evolution _hH _hs _ha _hb _hd
+  displacement_evolution
 
-theorem crossing_evolution_challenge :
+public theorem crossing_evolution_challenge :
     ∀ {H sigma a b d : Rat} (_hH : 0 < H)
     (_hs : 0 < sigma) (_ha : 0 < a) (_hb : 0 < b)
-    (_hd : 0 < d) ,
+    (_hd : 0 < d),
     (∃ n : Nat,
       totalCover H (widthRamp sigma d n) a b < 1 / 2
         ∧ ∀ m : Nat, n ≤ m →
@@ -248,12 +259,12 @@ theorem crossing_evolution_challenge :
       ∧ (∀ eps : Rat, 0 < eps → ∃ n : Nat,
           cover2 H sigma (loadRamp a d n) b
             < eps) :=
-  fun _hH _hs _ha _hb _hd => crossing_evolution _hH _hs _ha _hb _hd
+  crossing_evolution
 
-theorem accumulation_exact_challenge :
+public theorem accumulation_exact_challenge :
     ∀ {H sigma a b d : Rat}
     (_hH : 0 < H) (_hs : 0 < sigma) (_ha : 0 < a)
-    (_hb : 0 < b) (_hd : 0 < d) ,
+    (_hb : 0 < b) (_hd : 0 < d),
     (∀ n : Nat,
       accumTotal H sigma a b d (n + 1)
         = accumTotal H sigma a b d n
@@ -267,11 +278,11 @@ theorem accumulation_exact_challenge :
           accumTotal H sigma a b d n
             ≤ accumTotal H sigma a b d (n + 1))
       ∧ accumTotal H sigma a b d 0 = 0 :=
-  fun _hH _hs _ha _hb _hd => accumulation_exact _hH _hs _ha _hb _hd
+  accumulation_exact
 
-theorem tolerance_attainment_challenge :
+public theorem tolerance_attainment_challenge :
     ∀ {H a b : Rat}
-    (_hH : 0 < H) (_ha : 0 < a) (_hb : 0 < b) ,
+    (_hH : 0 < H) (_ha : 0 < a) (_hb : 0 < b),
     (∀ eps : Rat, 0 < eps → ∃ s : Rat, 0 < s
       ∧ totalCover H s a b < eps)
       ∧ (∀ eps : Rat, 0 < eps → ∃ s : Rat, 0 < s
@@ -281,11 +292,11 @@ theorem tolerance_attainment_challenge :
       ∧ (∀ eps : Rat, 0 < eps → ∃ s : Rat, 0 < s
           ∧ sharpTotal a b - eps
               < totalCover H s a b) :=
-  fun _hH _ha _hb => tolerance_attainment _hH _ha _hb
+  tolerance_attainment
 
-theorem finite_arrival_obstruction_challenge :
+public theorem finite_arrival_obstruction_challenge :
     ∀ {H sigma a b : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
-    (_ha : 0 < a) (_hb : 0 < b) ,
+    (_ha : 0 < a) (_hb : 0 < b),
     emptyShare H sigma a b ≠ 0
       ∧ totalCover H sigma a b ≠ 1
       ∧ cover1 H sigma a b ≠ sharp1 a b
@@ -293,11 +304,11 @@ theorem finite_arrival_obstruction_challenge :
       ∧ emptyShare H sigma a b ≠ sharpEmpty a b
       ∧ cover1 H sigma a b ≠ 0
       ∧ cover2 H sigma a b ≠ 0 :=
-  fun _hH _hs _ha _hb => finite_arrival_obstruction _hH _hs _ha _hb
+  finite_arrival_obstruction
 
-theorem driven_attainment_challenge :
+public theorem driven_attainment_challenge :
     ∀ {H a b : Rat}
-    (_hH : 0 < H) (_ha : 0 < a) (_hb : 0 < b) ,
+    (_hH : 0 < H) (_ha : 0 < a) (_hb : 0 < b),
     (∀ t : Rat, 0 < t → t < sharpTotal a b →
       ∃ s : Rat, 0 < s ∧ totalCover H s a b = t
         ∧ ∀ s2 : Rat, 0 < s2 →
@@ -310,11 +321,11 @@ theorem driven_attainment_challenge :
           ∃ s : Rat, 0 < s ∧ cover1 H s a b = t
             ∧ ∀ s2 : Rat, 0 < s2 →
                 cover1 H s2 a b = t → s2 = s) :=
-  fun _hH _ha _hb => driven_attainment _hH _ha _hb
+  driven_attainment
 
-theorem width_regimes_challenge :
+public theorem width_regimes_challenge :
     ∀ {H a b : Rat} (_hH : 0 < H)
-    (_ha : 0 < a) (_hb : 0 < b) ,
+    (_ha : 0 < a) (_hb : 0 < b),
     (cover1 H 0 a b = sharp1 a b
       ∧ emptyShare H 0 a b = sharpEmpty a b
       ∧ totalCover H 0 a b = sharpTotal a b
@@ -331,12 +342,12 @@ theorem width_regimes_challenge :
       ∧ (∀ sigma : Rat, 0 < sigma →
           totalCover H sigma a b
             < H * (a + b) / sigma) :=
-  fun _hH _ha _hb => width_regimes _hH _ha _hb
+  width_regimes
 
-theorem scaling_regimes_challenge :
+public theorem scaling_regimes_challenge :
     ∀ {H sigma a b : Rat}
     (_hH : 0 < H) (_hs : 0 < sigma) (_ha : 0 < a)
-    (_hb : 0 < b) ,
+    (_hb : 0 < b),
     (∀ c : Rat, 0 < c →
       cover1 (c * H) (c * sigma) a b
           = cover1 H sigma a b
@@ -353,11 +364,11 @@ theorem scaling_regimes_challenge :
       ∧ (∀ L e c : Rat,
           recWidth (c * H) L e
             = c * recWidth H L e) :=
-  fun _hH _hs _ha _hb => scaling_regimes _hH _hs _ha _hb
+  scaling_regimes
 
-theorem degeneracy_obstruction_challenge :
+public theorem degeneracy_obstruction_challenge :
     ∀ {H a b : Rat}
-    (_hH : 0 < H) (_ha : 0 < a) (_hb : 0 < b) ,
+    (_hH : 0 < H) (_ha : 0 < a) (_hb : 0 < b),
     (¬ ∃ f : Rat → Rat, ∀ sigma : Rat, 0 < sigma →
         f (cover1 H sigma a b
           / cover2 H sigma a b) = sigma)
@@ -367,11 +378,11 @@ theorem degeneracy_obstruction_challenge :
       ∧ (¬ ∃ f : Rat → Rat, ∀ H sigma a b : Rat,
           0 < H → 0 < sigma → 0 < a → 0 < b →
           f (emptyShare H sigma a b) = sigma) :=
-  fun _hH _ha _hb => degeneracy_obstruction _hH _ha _hb
+  degeneracy_obstruction
 
-theorem falsification_kill_criteria_challenge :
+public theorem falsification_kill_criteria_challenge :
     ∀ {H sigma a b : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
-    (_ha : 0 < a) (_hb : 0 < b) ,
+    (_ha : 0 < a) (_hb : 0 < b),
     (cover1 H sigma a b + cover2 H sigma a b
         + emptyShare H sigma a b = 1)
       ∧ (cover1 H sigma a b / cover2 H sigma a b
@@ -386,11 +397,11 @@ theorem falsification_kill_criteria_challenge :
       ∧ (∀ e : Rat, emptyShare H sigma a b = e →
           sharpEmpty a b < e → e < 1 →
           recWidth H (a + b) e = sigma) :=
-  fun _hH _hs _ha _hb => falsification_kill_criteria _hH _hs _ha _hb
+  falsification_kill_criteria
 
-theorem capstone_langmuir_adsorption_interface_challenge :
+public theorem capstone_langmuir_adsorption_interface_challenge :
     ∀ {H sigma a b : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
-    (_ha : 0 < a) (_hb : 0 < b) ,
+    (_ha : 0 < a) (_hb : 0 < b),
     (cover1 H sigma a b + cover2 H sigma a b
         + emptyShare H sigma a b = 1
       ∧ cover1 H sigma a b / cover2 H sigma a b
@@ -410,4 +421,4 @@ theorem capstone_langmuir_adsorption_interface_challenge :
             ∧ totalCover H s a b = t
             ∧ ∀ s2 : Rat, 0 < s2 →
                 totalCover H s2 a b = t → s2 = s) :=
-  fun _hH _hs _ha _hb => capstone_langmuir_adsorption_interface _hH _hs _ha _hb
+  capstone_langmuir_adsorption_interface

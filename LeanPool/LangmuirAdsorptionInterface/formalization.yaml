@@ -5,36 +5,30 @@ version: "v0.4"
 project:
   name: "Langmuir adsorption interface: width-softened competitive coverage"
   description: >-
-    Exact rational formalization of a candidate
-    interface width softening both affinities in
-    competitive Langmuir adsorption. No added numbers:
-    scale, width, loads, targets, interval bounds,
-    ramp increments, scaling, and tolerance are
-    declared inputs; the only known relation used is
-    two species with dimensionless loads a and b
-    covering a over 1 plus a plus b and b over 1 plus
-    a plus b with empty share 1 over 1 plus a plus b,
-    with the adsorption record cited qualitatively
-    only, no measured value used, and no DOI
-    asserted. Width sigma against scale H softens
-    both affinities by scale over scale plus sigma,
-    so total coverage falls below sharp and empty
-    share rises while selectivity stays exactly a
-    over b; half coverage holds exactly at sigma
-    equals scale times total load minus one, and
-    raising one load displaces the other species.
-    Interval readouts force sharp bounds, targets
-    are attained uniquely, exact sharp arrival is
-    obstructed, and exact kill criteria are proved.
-    C19 foundation is Greg D. Partin's construction,
-    credited distinctly, not a coauthor, no C19
-    result used. Candidate model only; physical
-    realization remains open.
+    An exact rational candidate model for two-component competitive Langmuir
+    adsorption. The sharp coverage shares are a/(1+a+b) and b/(1+a+b), with empty
+    share 1/(1+a+b). The model multiplies both affinities by H/(H+sigma),
+    where H is a positive scale and sigma is the nonnegative width. At positive
+    width this lowers coverage and raises the empty share, with selectivity a/b.
+    Half coverage occurs at width H times the total load minus H. Increasing one
+    load displaces the other species. For two empty-share readout bands with
+    endpoints below one, all common nonnegative widths form the intersection of
+    their inverse width intervals clipped to zero. The bounds are attained exactly
+    when the intersection is nonempty. The project also proves width identification
+    at fixed positive scale and loads, attainable target ranges, eventual ramp
+    inequalities, and readout obstructions.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: "LangmuirAdsorptionInterface original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/868882862f5f16b862a3fe22f91b521090a2f1f9/LeanPool/LangmuirAdsorptionInterface"
+    type: "original-proof"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: "Immutable source for the submitted Lean model and proofs."
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -53,16 +47,17 @@ sources:
       C19 lattice foundation credited to Greg D. Partin, MIT,
       distinct from this project; Partin is not a coauthor,
       no C19 result is used.
-  - title: "Competitive Langmuir adsorption record"
-    authors: []
-    id: "Competitive Langmuir adsorption record"
+  - title: "Introducing the Adsorption Energy Distribution Calculation for Two-Component Competitive Adsorption Isotherm Data"
+    authors: ["Abdul Haseeb", "Yosief Wondmagegne", "Miguel X Fernandes", "Jörgen Samuelsson"]
+    id: "https://doi.org/10.1021/acs.analchem.4c04663"
     type: "paper"
     relationship: "background"
+    license: "CC-BY-4.0"
     note: >-
-      Cited for the qualitative adsorption record and the
-      known competitive coverage relation only; no
-      measured value is used anywhere in the formalization
-      and no DOI is asserted for this record.
+      Analytical Chemistry 97 (2025), 1966–1971, equations 5 and 7. The normalized
+      competitive relation gives the occupied shares, and subtracting their sum from
+      one gives the empty share. Multiplying both loads by H/(H+sigma) is the
+      Lean model's width assumption. No experimental measurements are imported.
 
 classification:
   msc2020: ["82B20", "82C20"]
@@ -114,6 +109,10 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.LangmuirAdsorptionInterface.interval_common_width"
+      file: "LeanPool/LangmuirAdsorptionInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.interval_common_width_iff"
       file: "LeanPool/LangmuirAdsorptionInterface/Interval.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -175,8 +174,8 @@ automation:
     AI provenance: Joe direction/design/review plus Kai
     formalization. Joe Bolle is responsible for the
     submission. Licenses distinct: this source Apache-2.0,
-    Zenodo background CC BY 4.0, C19 foundation MIT,
-    adsorption record cited qualitatively only.
+    the Zenodo background and adsorption reference CC BY 4.0,
+    and the C19 foundation MIT.
 
 fidelity:
   divergences: >-
@@ -192,8 +191,9 @@ review:
     Challenge statements restate the main declarations as pi
     types with exact binders, under open
     LeanPool.LangmuirAdsorptionInterface rather than a
-    namespace. Submission differs from Challenge only in
-    proof terms and underscore-prefixed hypothesis binder
-    names. Imports lists entry, core, and Submission,
+    namespace. Both files use identical hypothesis binders
+    and public theorem declarations. Submission names the
+    implementing theorem in place of each Challenge proof.
+    Imports lists entry, core, and Submission,
     excluding Challenge, with the canonical generated
     header. Branch malahydeal/langmuir-adsorption-interface.

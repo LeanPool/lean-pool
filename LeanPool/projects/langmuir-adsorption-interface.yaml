@@ -3,31 +3,18 @@ slug: langmuir-adsorption-interface
 title: "Langmuir adsorption interface: width-softened competitive coverage"
 
 summary: >-
-  Exact rational formalization of a candidate
-    interface width softening both affinities in
-    competitive Langmuir adsorption. No added numbers:
-    scale, width, loads, targets, interval bounds,
-    ramp increments, scaling, and tolerance are
-    declared inputs; the only known relation used is
-    two species with dimensionless loads a and b
-    covering a over 1 plus a plus b and b over 1 plus
-    a plus b with empty share 1 over 1 plus a plus b,
-    with the adsorption record cited qualitatively
-    only, no measured value used, and no DOI
-    asserted. Width sigma against scale H softens
-    both affinities by scale over scale plus sigma,
-    so total coverage falls below sharp and empty
-    share rises while selectivity stays exactly a
-    over b; half coverage holds exactly at sigma
-    equals scale times total load minus one, and
-    raising one load displaces the other species.
-    Interval readouts force sharp bounds, targets
-    are attained uniquely, exact sharp arrival is
-    obstructed, and exact kill criteria are proved.
-    C19 foundation is Greg D. Partin's construction,
-    credited distinctly, not a coauthor, no C19
-    result used. Candidate model only; physical
-    realization remains open.
+  An exact rational candidate model for two-component competitive Langmuir
+  adsorption. The sharp coverage shares are a/(1+a+b) and b/(1+a+b), with empty
+  share 1/(1+a+b). The model multiplies both affinities by H/(H+sigma),
+  where H is a positive scale and sigma is the nonnegative width. At positive
+  width this lowers coverage and raises the empty share, with selectivity a/b.
+  Half coverage occurs at width H times the total load minus H. Increasing one
+  load displaces the other species. For two empty-share readout bands with
+  endpoints below one, all common nonnegative widths form the intersection of
+  their inverse width intervals clipped to zero. The bounds are attained exactly
+  when the intersection is nonempty. The project also proves width identification
+  at fixed positive scale and loads, attainable target ranges, eventual ramp
+  inequalities, and readout obstructions.
 
 branch: mathematical physics
 
@@ -42,9 +29,9 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/868882862f5f16b862a3fe22f91b521090a2f1f9/LeanPool/LangmuirAdsorptionInterface
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/langmuir-adsorption-interface
+  commit: 868882862f5f16b862a3fe22f91b521090a2f1f9
   license: Apache-2.0
 
 license: Apache-2.0
@@ -61,9 +48,9 @@ provenance_evidence: >-
   Lean source Apache-2.0; background main paper Zenodo DOI
   10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
   MIT, credited distinctly, not a coauthor, no C19 result used;
-  adsorption record cited qualitatively only, no measured value
-  used and no DOI asserted. No added numbers: declared inputs only, all else falls out
-  of the known competitive Langmuir relation and the specified dynamics.
+  Haseeb et al. give the normalized competitive Langmuir relation in equations 5 and 7.
+  The common width attenuation is the candidate assumption. The Lean model uses declared
+  inputs and no experimental measurements from the paper.
 
 main_declarations:
   - LeanPool.LangmuirAdsorptionInterface.coverage_profile_exact
@@ -75,6 +62,7 @@ main_declarations:
   - LeanPool.LangmuirAdsorptionInterface.interval_readout_bounds
   - LeanPool.LangmuirAdsorptionInterface.interval_width_bounds
   - LeanPool.LangmuirAdsorptionInterface.interval_common_width
+  - LeanPool.LangmuirAdsorptionInterface.interval_common_width_iff
   - LeanPool.LangmuirAdsorptionInterface.displacement_evolution
   - LeanPool.LangmuirAdsorptionInterface.crossing_evolution
   - LeanPool.LangmuirAdsorptionInterface.accumulation_exact
@@ -102,7 +90,8 @@ main_results:
       empty readout recovers width, softening, and total load; total and species over empty exact.
   - declaration: LeanPool.LangmuirAdsorptionInterface.width_identification
     informal: >-
-      empty, total, and species one readouts each identify width; wider width lowers coverage and raises empty share.
+      For fixed positive scale and positive loads, each empty, total, or species-one
+      readout identifies positive width. Greater width lowers coverage and raises empty share.
   - declaration: LeanPool.LangmuirAdsorptionInterface.monotonicity_exact
     informal: >-
       larger scale raises total and lowers empty; raising one load raises it, displaces the other, raises total, lowers empty.
@@ -114,13 +103,24 @@ main_results:
       width interval traps every share between endpoint values while selectivity ratio stays exact.
   - declaration: LeanPool.LangmuirAdsorptionInterface.interval_common_width
     informal: >-
-      two load systems sharing one width have overlapping recovered intervals containing the width; disjoint impossible.
+      Two load systems sharing a nonnegative width have inverse readout intervals
+      containing that width, so disjoint inverse intervals are impossible.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.interval_common_width_iff
+    informal: >-
+      For positive scale and loads, and band endpoints below one, the exact set of
+      common widths is the inverse-interval intersection clipped below at zero. A width
+      exists precisely when the larger lower bound, clipped at zero, is at most the
+      smaller upper bound. Both bounds and every width between them are then attained,
+      including zero for the sharp boundary.
   - declaration: LeanPool.LangmuirAdsorptionInterface.displacement_evolution
     informal: >-
       load ramp displaces species two step by step, raises species one and total, lowers empty, shares sum to one, ratio tracks ramp.
   - declaration: LeanPool.LangmuirAdsorptionInterface.crossing_evolution
     informal: >-
-      width ramp crosses half coverage and stays below; load ramp crosses half, species one exceeds any target below one, species two below any tolerance.
+      The width ramp eventually has total coverage strictly below one-half and stays
+      there. The load ramp eventually has total coverage strictly above one-half and
+      stays there. Species-one coverage eventually exceeds each target below one,
+      and species-two coverage eventually falls below each positive tolerance.
   - declaration: LeanPool.LangmuirAdsorptionInterface.accumulation_exact
     informal: >-
       accumulated total coverage increment exact, bounded between step count times initial total and step count, monotone.
@@ -132,7 +132,10 @@ main_results:
       empty zero, total one, and sharp shares obstructed at every positive width.
   - declaration: LeanPool.LangmuirAdsorptionInterface.driven_attainment
     informal: >-
-      driven total, empty, and species one targets below sharp attained at unique positive width.
+      At fixed positive scale and loads, a total or species-one target strictly between
+      zero and its sharp share is attained at a unique positive width. The empty-share
+      target is attained at a unique positive width when strictly above its sharp value
+      and below one.
   - declaration: LeanPool.LangmuirAdsorptionInterface.width_regimes
     informal: >-
       zero width exactly sharp; width equal scale halves softening over two plus load; single species sums to one; large width bound.

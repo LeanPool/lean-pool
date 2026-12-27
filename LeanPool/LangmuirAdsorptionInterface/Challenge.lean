@@ -18,10 +18,10 @@ open LeanPool.LangmuirAdsorptionInterface
 
 challenge_pair
 
-theorem coverage_profile_exact_challenge :
+public theorem coverage_profile_exact_challenge :
     ∀ {H sigma a b : Rat}
-    (hH : 0 < H) (hs : 0 < sigma) (ha : 0 < a)
-    (hb : 0 < b) ,
+    (_hH : 0 < H) (_hs : 0 < sigma) (_ha : 0 < a)
+    (_hb : 0 < b),
     0 < cover1 H sigma a b
       ∧ cover1 H sigma a b < 1
       ∧ 0 < cover2 H sigma a b
@@ -37,13 +37,13 @@ theorem coverage_profile_exact_challenge :
             + cover2 H sigma a b
       ∧ cover1 H sigma a b < sharp1 a b
       ∧ totalCover H sigma a b < sharpTotal a b
-      ∧ sharpEmpty a b < emptyShare H sigma a b := by
+      ∧ sharpEmpty a b < emptyShare H sigma a b :=
   sorry
 
-theorem half_coverage_threshold_challenge :
+public theorem half_coverage_threshold_challenge :
     ∀ {H sigma a b : Rat}
-    (hH : 0 < H) (hs : 0 < sigma) (ha : 0 < a)
-    (hb : 0 < b) ,
+    (_hH : 0 < H) (_hs : 0 < sigma) (_ha : 0 < a)
+    (_hb : 0 < b),
     (totalCover H sigma a b = 1 / 2
       ↔ sigma = H * (a + b - 1))
       ∧ (totalCover H sigma a b < 1 / 2
@@ -55,13 +55,13 @@ theorem half_coverage_threshold_challenge :
       ∧ (cover1 H sigma a b = cover2 H sigma a b
         ↔ a = b)
       ∧ (cover1 H sigma a b < cover2 H sigma a b
-        ↔ a < b) := by
+        ↔ a < b) :=
   sorry
 
-theorem selectivity_exact_challenge :
+public theorem selectivity_exact_challenge :
     ∀ {H sigma a b : Rat}
-    (hH : 0 < H) (hs : 0 < sigma) (ha : 0 < a)
-    (hb : 0 < b) ,
+    (_hH : 0 < H) (_hs : 0 < sigma) (_ha : 0 < a)
+    (_hb : 0 < b),
     cover1 H sigma a b / cover2 H sigma a b
         = selectivity a b
       ∧ (∀ s2 : Rat, 0 < s2 →
@@ -72,12 +72,12 @@ theorem selectivity_exact_challenge :
       ∧ cover2 H sigma a b / totalCover H sigma a b
           = b / (a + b)
       ∧ (cover1 H sigma a b < cover2 H sigma a b
-          ↔ a < b) := by
+          ↔ a < b) :=
   sorry
 
-theorem cross_readout_consistency_challenge :
-    ∀ {H sigma a b : Rat} (hH : 0 < H) (hs : 0 < sigma)
-    (ha : 0 < a) (hb : 0 < b) ,
+public theorem cross_readout_consistency_challenge :
+    ∀ {H sigma a b : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
+    (_ha : 0 < a) (_hb : 0 < b),
     recWidth H (a + b) (emptyShare H sigma a b)
         = sigma
       ∧ recSoft (a + b) (emptyShare H sigma a b)
@@ -90,12 +90,12 @@ theorem cross_readout_consistency_challenge :
       ∧ cover1 H sigma a b / emptyShare H sigma a b
           = H * a / (H + sigma)
       ∧ cover2 H sigma a b / emptyShare H sigma a b
-          = H * b / (H + sigma) := by
+          = H * b / (H + sigma) :=
   sorry
 
-theorem width_identification_challenge :
+public theorem width_identification_challenge :
     ∀ {H a b : Rat}
-    (hH : 0 < H) (ha : 0 < a) (hb : 0 < b) ,
+    (_hH : 0 < H) (_ha : 0 < a) (_hb : 0 < b),
     (∀ s1 s2 : Rat, 0 < s1 → 0 < s2 →
       emptyShare H s1 a b = emptyShare H s2 a b
         → s1 = s2)
@@ -112,13 +112,13 @@ theorem width_identification_challenge :
             < totalCover H s1 a b)
       ∧ (∀ s1 s2 : Rat, 0 < s1 → s1 < s2 →
           emptyShare H s1 a b
-            < emptyShare H s2 a b) := by
+            < emptyShare H s2 a b) :=
   sorry
 
-theorem monotonicity_exact_challenge :
+public theorem monotonicity_exact_challenge :
     ∀ {H sigma a b : Rat}
-    (hH : 0 < H) (hs : 0 < sigma) (ha : 0 < a)
-    (hb : 0 < b) ,
+    (_hH : 0 < H) (_hs : 0 < sigma) (_ha : 0 < a)
+    (_hb : 0 < b),
     (∀ H2 : Rat, H < H2 →
       totalCover H sigma a b
         < totalCover H2 sigma a b)
@@ -136,16 +136,16 @@ theorem monotonicity_exact_challenge :
             < totalCover H sigma a2 b)
       ∧ (∀ a2 : Rat, a < a2 →
           emptyShare H sigma a2 b
-            < emptyShare H sigma a b) := by
+            < emptyShare H sigma a b) :=
   sorry
 
-theorem interval_readout_bounds_challenge :
-    ∀ {H sigma a b e1 e2 : Rat} (hH : 0 < H)
-    (hs : 0 < sigma) (ha : 0 < a) (hb : 0 < b)
-    (he1 : sharpEmpty a b < e1)
-    (hlo : e1 ≤ emptyShare H sigma a b)
-    (hhi : emptyShare H sigma a b ≤ e2)
-    (he2 : e2 < 1) ,
+public theorem interval_readout_bounds_challenge :
+    ∀ {H sigma a b e1 e2 : Rat} (_hH : 0 < H)
+    (_hs : 0 < sigma) (_ha : 0 < a) (_hb : 0 < b)
+    (_he1 : sharpEmpty a b < e1)
+    (_hlo : e1 ≤ emptyShare H sigma a b)
+    (_hhi : emptyShare H sigma a b ≤ e2)
+    (_he2 : e2 < 1),
     recWidth H (a + b) e1 ≤ sigma
       ∧ sigma ≤ recWidth H (a + b) e2
       ∧ recWidth H (a + b) e2
@@ -155,12 +155,12 @@ theorem interval_readout_bounds_challenge :
       ∧ emptyShare H (recWidth H (a + b) e1) a b
           = e1
       ∧ emptyShare H (recWidth H (a + b) e2) a b
-          = e2 := by
+          = e2 :=
   sorry
 
-theorem interval_width_bounds_challenge :
-    ∀ {H s1 s2 a b : Rat} (hH : 0 < H) (hs1 : 0 < s1)
-    (ha : 0 < a) (hb : 0 < b) (_h : s1 ≤ s2) ,
+public theorem interval_width_bounds_challenge :
+    ∀ {H s1 s2 a b : Rat} (_hH : 0 < H) (_hs1 : 0 < s1)
+    (_ha : 0 < a) (_hb : 0 < b) (_h : s1 ≤ s2),
     (∀ s : Rat, s1 ≤ s → s ≤ s2 →
       cover1 H s2 a b ≤ cover1 H s a b
         ∧ cover1 H s a b ≤ cover1 H s1 a b
@@ -171,20 +171,19 @@ theorem interval_width_bounds_challenge :
         ∧ emptyShare H s1 a b ≤ emptyShare H s a b
         ∧ emptyShare H s a b ≤ emptyShare H s2 a b
         ∧ cover1 H s a b / cover2 H s a b
-            = selectivity a b) := by
+            = selectivity a b) :=
   sorry
 
-theorem interval_common_width_challenge :
-    ∀ {H sigma a b c d e1 e2 f1 f2 : Rat} (hH : 0 < H)
-    (hs : 0 < sigma) (ha : 0 < a) (hb : 0 < b)
-    (hc : 0 < c) (hd : 0 < d)
-    (he1 : 0 < e1) (hf1 : 0 < f1)
-    (hlo : e1 ≤ emptyShare H sigma a b)
-    (hhi : emptyShare H sigma a b ≤ e2)
-    (he2 : e2 < 1)
-    (glo : f1 ≤ emptyShare H sigma c d)
-    (ghi : emptyShare H sigma c d ≤ f2)
-    (hf2 : f2 < 1) ,
+public theorem interval_common_width_challenge :
+    ∀ {H sigma a b c d e1 e2 f1 f2 : Rat} (_hH : 0 < H)
+    (_hs : 0 ≤ sigma) (_ha : 0 < a) (_hb : 0 < b)
+    (_hc : 0 < c) (_hd : 0 < d)
+    (_hlo : e1 ≤ emptyShare H sigma a b)
+    (_hhi : emptyShare H sigma a b ≤ e2)
+    (_he2 : e2 < 1)
+    (_glo : f1 ≤ emptyShare H sigma c d)
+    (_ghi : emptyShare H sigma c d ≤ f2)
+    (_hf2 : f2 < 1),
     ¬ recWidth H (a + b) e2
         < recWidth H (c + d) f1
       ∧ ¬ recWidth H (c + d) f2
@@ -192,13 +191,25 @@ theorem interval_common_width_challenge :
       ∧ recWidth H (a + b) e1 ≤ sigma
       ∧ sigma ≤ recWidth H (a + b) e2
       ∧ recWidth H (c + d) f1 ≤ sigma
-      ∧ sigma ≤ recWidth H (c + d) f2 := by
+      ∧ sigma ≤ recWidth H (c + d) f2 :=
   sorry
 
-theorem displacement_evolution_challenge :
-    ∀ {H sigma a b d : Rat} (hH : 0 < H)
-    (hs : 0 < sigma) (ha : 0 < a) (hb : 0 < b)
-    (hd : 0 < d) ,
+public theorem interval_common_width_iff_challenge :
+    ∀ {H a b c d e1 e2 f1 f2 : Rat}
+      (_hH : 0 < H) (_ha : 0 < a) (_hb : 0 < b) (_hc : 0 < c) (_hd : 0 < d)
+      (_he1 : e1 < 1) (_he2 : e2 < 1) (_hf1 : f1 < 1) (_hf2 : f2 < 1),
+    let lower := max 0 (max (recWidth H (a + b) e1) (recWidth H (c + d) f1))
+    let upper := min (recWidth H (a + b) e2) (recWidth H (c + d) f2)
+    (∀ sigma : Rat, (0 ≤ sigma ∧ emptyShareInBand H sigma a b e1 e2 ∧
+      emptyShareInBand H sigma c d f1 f2) ↔ (lower ≤ sigma ∧ sigma ≤ upper)) ∧
+    ((∃ sigma : Rat, 0 ≤ sigma ∧ emptyShareInBand H sigma a b e1 e2 ∧
+      emptyShareInBand H sigma c d f1 f2) ↔ lower ≤ upper) :=
+  sorry
+
+public theorem displacement_evolution_challenge :
+    ∀ {H sigma a b d : Rat} (_hH : 0 < H)
+    (_hs : 0 < sigma) (_ha : 0 < a) (_hb : 0 < b)
+    (_hd : 0 < d),
     (∀ n : Nat,
       cover2 H sigma (loadRamp a d (n + 1)) b
           < cover2 H sigma (loadRamp a d n) b
@@ -225,13 +236,13 @@ theorem displacement_evolution_challenge :
             = 1
             ∧ cover1 H sigma (loadRamp a d n) b
                 / cover2 H sigma (loadRamp a d n) b
-                = loadRamp a d n / b) := by
+                = loadRamp a d n / b) :=
   sorry
 
-theorem crossing_evolution_challenge :
-    ∀ {H sigma a b d : Rat} (hH : 0 < H)
-    (hs : 0 < sigma) (ha : 0 < a) (hb : 0 < b)
-    (hd : 0 < d) ,
+public theorem crossing_evolution_challenge :
+    ∀ {H sigma a b d : Rat} (_hH : 0 < H)
+    (_hs : 0 < sigma) (_ha : 0 < a) (_hb : 0 < b)
+    (_hd : 0 < d),
     (∃ n : Nat,
       totalCover H (widthRamp sigma d n) a b < 1 / 2
         ∧ ∀ m : Nat, n ≤ m →
@@ -247,13 +258,13 @@ theorem crossing_evolution_challenge :
           t < cover1 H sigma (loadRamp a d n) b)
       ∧ (∀ eps : Rat, 0 < eps → ∃ n : Nat,
           cover2 H sigma (loadRamp a d n) b
-            < eps) := by
+            < eps) :=
   sorry
 
-theorem accumulation_exact_challenge :
+public theorem accumulation_exact_challenge :
     ∀ {H sigma a b d : Rat}
-    (hH : 0 < H) (hs : 0 < sigma) (ha : 0 < a)
-    (hb : 0 < b) (hd : 0 < d) ,
+    (_hH : 0 < H) (_hs : 0 < sigma) (_ha : 0 < a)
+    (_hb : 0 < b) (_hd : 0 < d),
     (∀ n : Nat,
       accumTotal H sigma a b d (n + 1)
         = accumTotal H sigma a b d n
@@ -266,12 +277,12 @@ theorem accumulation_exact_challenge :
       ∧ (∀ n : Nat,
           accumTotal H sigma a b d n
             ≤ accumTotal H sigma a b d (n + 1))
-      ∧ accumTotal H sigma a b d 0 = 0 := by
+      ∧ accumTotal H sigma a b d 0 = 0 :=
   sorry
 
-theorem tolerance_attainment_challenge :
+public theorem tolerance_attainment_challenge :
     ∀ {H a b : Rat}
-    (hH : 0 < H) (ha : 0 < a) (hb : 0 < b) ,
+    (_hH : 0 < H) (_ha : 0 < a) (_hb : 0 < b),
     (∀ eps : Rat, 0 < eps → ∃ s : Rat, 0 < s
       ∧ totalCover H s a b < eps)
       ∧ (∀ eps : Rat, 0 < eps → ∃ s : Rat, 0 < s
@@ -280,24 +291,24 @@ theorem tolerance_attainment_challenge :
           ∧ 1 - eps < emptyShare H s a b)
       ∧ (∀ eps : Rat, 0 < eps → ∃ s : Rat, 0 < s
           ∧ sharpTotal a b - eps
-              < totalCover H s a b) := by
+              < totalCover H s a b) :=
   sorry
 
-theorem finite_arrival_obstruction_challenge :
-    ∀ {H sigma a b : Rat} (hH : 0 < H) (hs : 0 < sigma)
-    (ha : 0 < a) (hb : 0 < b) ,
+public theorem finite_arrival_obstruction_challenge :
+    ∀ {H sigma a b : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
+    (_ha : 0 < a) (_hb : 0 < b),
     emptyShare H sigma a b ≠ 0
       ∧ totalCover H sigma a b ≠ 1
       ∧ cover1 H sigma a b ≠ sharp1 a b
       ∧ totalCover H sigma a b ≠ sharpTotal a b
       ∧ emptyShare H sigma a b ≠ sharpEmpty a b
       ∧ cover1 H sigma a b ≠ 0
-      ∧ cover2 H sigma a b ≠ 0 := by
+      ∧ cover2 H sigma a b ≠ 0 :=
   sorry
 
-theorem driven_attainment_challenge :
+public theorem driven_attainment_challenge :
     ∀ {H a b : Rat}
-    (hH : 0 < H) (ha : 0 < a) (hb : 0 < b) ,
+    (_hH : 0 < H) (_ha : 0 < a) (_hb : 0 < b),
     (∀ t : Rat, 0 < t → t < sharpTotal a b →
       ∃ s : Rat, 0 < s ∧ totalCover H s a b = t
         ∧ ∀ s2 : Rat, 0 < s2 →
@@ -309,12 +320,12 @@ theorem driven_attainment_challenge :
       ∧ (∀ t : Rat, 0 < t → t < sharp1 a b →
           ∃ s : Rat, 0 < s ∧ cover1 H s a b = t
             ∧ ∀ s2 : Rat, 0 < s2 →
-                cover1 H s2 a b = t → s2 = s) := by
+                cover1 H s2 a b = t → s2 = s) :=
   sorry
 
-theorem width_regimes_challenge :
-    ∀ {H a b : Rat} (hH : 0 < H)
-    (ha : 0 < a) (hb : 0 < b) ,
+public theorem width_regimes_challenge :
+    ∀ {H a b : Rat} (_hH : 0 < H)
+    (_ha : 0 < a) (_hb : 0 < b),
     (cover1 H 0 a b = sharp1 a b
       ∧ emptyShare H 0 a b = sharpEmpty a b
       ∧ totalCover H 0 a b = sharpTotal a b
@@ -330,13 +341,13 @@ theorem width_regimes_challenge :
                 + emptyShare H sigma a 0 = 1)
       ∧ (∀ sigma : Rat, 0 < sigma →
           totalCover H sigma a b
-            < H * (a + b) / sigma) := by
+            < H * (a + b) / sigma) :=
   sorry
 
-theorem scaling_regimes_challenge :
+public theorem scaling_regimes_challenge :
     ∀ {H sigma a b : Rat}
-    (hH : 0 < H) (hs : 0 < sigma) (ha : 0 < a)
-    (hb : 0 < b) ,
+    (_hH : 0 < H) (_hs : 0 < sigma) (_ha : 0 < a)
+    (_hb : 0 < b),
     (∀ c : Rat, 0 < c →
       cover1 (c * H) (c * sigma) a b
           = cover1 H sigma a b
@@ -352,12 +363,12 @@ theorem scaling_regimes_challenge :
             = selectivity a b)
       ∧ (∀ L e c : Rat,
           recWidth (c * H) L e
-            = c * recWidth H L e) := by
+            = c * recWidth H L e) :=
   sorry
 
-theorem degeneracy_obstruction_challenge :
+public theorem degeneracy_obstruction_challenge :
     ∀ {H a b : Rat}
-    (hH : 0 < H) (ha : 0 < a) (hb : 0 < b) ,
+    (_hH : 0 < H) (_ha : 0 < a) (_hb : 0 < b),
     (¬ ∃ f : Rat → Rat, ∀ sigma : Rat, 0 < sigma →
         f (cover1 H sigma a b
           / cover2 H sigma a b) = sigma)
@@ -366,12 +377,12 @@ theorem degeneracy_obstruction_challenge :
           f (cover1 H sigma a b) = sigma)
       ∧ (¬ ∃ f : Rat → Rat, ∀ H sigma a b : Rat,
           0 < H → 0 < sigma → 0 < a → 0 < b →
-          f (emptyShare H sigma a b) = sigma) := by
+          f (emptyShare H sigma a b) = sigma) :=
   sorry
 
-theorem falsification_kill_criteria_challenge :
-    ∀ {H sigma a b : Rat} (hH : 0 < H) (hs : 0 < sigma)
-    (ha : 0 < a) (hb : 0 < b) ,
+public theorem falsification_kill_criteria_challenge :
+    ∀ {H sigma a b : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
+    (_ha : 0 < a) (_hb : 0 < b),
     (cover1 H sigma a b + cover2 H sigma a b
         + emptyShare H sigma a b = 1)
       ∧ (cover1 H sigma a b / cover2 H sigma a b
@@ -385,12 +396,12 @@ theorem falsification_kill_criteria_challenge :
           ↔ sigma = H * (a + b - 1))
       ∧ (∀ e : Rat, emptyShare H sigma a b = e →
           sharpEmpty a b < e → e < 1 →
-          recWidth H (a + b) e = sigma) := by
+          recWidth H (a + b) e = sigma) :=
   sorry
 
-theorem capstone_langmuir_adsorption_interface_challenge :
-    ∀ {H sigma a b : Rat} (hH : 0 < H) (hs : 0 < sigma)
-    (ha : 0 < a) (hb : 0 < b) ,
+public theorem capstone_langmuir_adsorption_interface_challenge :
+    ∀ {H sigma a b : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
+    (_ha : 0 < a) (_hb : 0 < b),
     (cover1 H sigma a b + cover2 H sigma a b
         + emptyShare H sigma a b = 1
       ∧ cover1 H sigma a b / cover2 H sigma a b
@@ -409,5 +420,5 @@ theorem capstone_langmuir_adsorption_interface_challenge :
           ∃ s : Rat, 0 < s
             ∧ totalCover H s a b = t
             ∧ ∀ s2 : Rat, 0 < s2 →
-                totalCover H s2 a b = t → s2 = s) := by
+                totalCover H s2 a b = t → s2 = s) :=
   sorry

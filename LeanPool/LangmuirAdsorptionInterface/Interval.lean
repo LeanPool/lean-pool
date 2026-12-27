@@ -14,9 +14,10 @@ width bounds with endpoints attained and exact span.
 A width interval traps both coverages, the total,
 and the empty share between endpoint values, while
 the selectivity ratio stays exact across the whole
-interval. Two systems sharing one width have
-overlapping recovered intervals; disjoint intervals
-falsify with errors included.
+interval. Two load systems share a nonnegative width
+exactly when their inverse readout intervals overlap
+at a nonnegative width. The endpoints of the clipped
+intersection are attained whenever it is nonempty.
 -/
 
 namespace LeanPool.LangmuirAdsorptionInterface
@@ -178,11 +179,90 @@ theorem interval_width_bounds
     emptyShare_le_of_le_width hH hspos ha hb hshi,
     cover_ratio_eq_selectivity hH hspos ha hb⟩
 
+/-- The measured empty share lies in the closed readout band. -/
+@[expose] def emptyShareInBand (H sigma a b low high : Rat) : Prop :=
+  low ≤ emptyShare H sigma a b ∧ emptyShare H sigma a b ≤ high
+
+private theorem emptyShare_width_order {H sigma a b e : Rat}
+    (hH : 0 < H) (hwidth : 0 ≤ sigma) (ha : 0 < a) (hb : 0 < b) (he : e < 1) :
+    (e ≤ emptyShare H sigma a b ↔ recWidth H (a + b) e ≤ sigma) ∧
+    (emptyShare H sigma a b ≤ e ↔ sigma ≤ recWidth H (a + b) e) := by
+  have denominator := denom_pos_of_nonneg hH hwidth (by grind : 0 ≤ a) (by grind : 0 ≤ b)
+  have emptyDenominator : 0 < 1 - e := by grind
+  have recovered : (H + recWidth H (a + b) e) * (1 - e) = H * e * (a + b) := by
+    unfold recWidth
+    have nonzero : 1 - e ≠ 0 := by grind
+    grind
+  have order (u v : Rat) : u ≤ v ↔ (H + u) * (1 - e) ≤ (H + v) * (1 - e) := by
+    constructor
+    · intro less
+      exact Rat.mul_le_mul_of_nonneg_right (by grind) (by grind : 0 ≤ 1 - e)
+    · intro shifted
+      by_cases less : u ≤ v
+      · exact less
+      · have contrary : (H + v) * (1 - e) < (H + u) * (1 - e) :=
+          Rat.mul_lt_mul_of_pos_right (by grind) emptyDenominator
+        grind
+  constructor
+  · unfold emptyShare
+    rw [le_div_iff_of_pos denominator, order (recWidth H (a + b) e) sigma, recovered]
+    unfold denom
+    constructor <;> intro bound <;> grind
+  · unfold emptyShare
+    rw [div_le_iff_of_pos denominator, order sigma (recWidth H (a + b) e), recovered]
+    unfold denom
+    constructor <;> intro bound <;> grind
+
+private theorem emptyShareInBand_iff_width {H sigma a b low high : Rat}
+    (hH : 0 < H) (hwidth : 0 ≤ sigma) (ha : 0 < a) (hb : 0 < b)
+    (hlow : low < 1) (hhigh : high < 1) :
+    emptyShareInBand H sigma a b low high ↔
+      recWidth H (a + b) low ≤ sigma ∧ sigma ≤ recWidth H (a + b) high := by
+  simp only [emptyShareInBand, (emptyShare_width_order hH hwidth ha hb hlow).1,
+    (emptyShare_width_order hH hwidth ha hb hhigh).2]
+
+/-- The admissible widths are precisely the intersection of the two inverse
+width intervals with the nonnegative half-line. A common width exists exactly
+when the resulting lower endpoint is at most the upper endpoint. -/
+theorem interval_common_width_iff {H a b c d e1 e2 f1 f2 : Rat}
+    (hH : 0 < H) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
+    (he1 : e1 < 1) (he2 : e2 < 1) (hf1 : f1 < 1) (hf2 : f2 < 1) :
+    let lower := max 0 (max (recWidth H (a + b) e1) (recWidth H (c + d) f1))
+    let upper := min (recWidth H (a + b) e2) (recWidth H (c + d) f2)
+    (∀ sigma : Rat, (0 ≤ sigma ∧ emptyShareInBand H sigma a b e1 e2 ∧
+      emptyShareInBand H sigma c d f1 f2) ↔ (lower ≤ sigma ∧ sigma ≤ upper)) ∧
+    ((∃ sigma : Rat, 0 ≤ sigma ∧ emptyShareInBand H sigma a b e1 e2 ∧
+      emptyShareInBand H sigma c d f1 f2) ↔ lower ≤ upper) := by
+  intro lower upper
+  have exactBounds (sigma : Rat) :
+      (0 ≤ sigma ∧ emptyShareInBand H sigma a b e1 e2 ∧
+        emptyShareInBand H sigma c d f1 f2) ↔ (lower ≤ sigma ∧ sigma ≤ upper) := by
+    constructor
+    · rintro ⟨nonnegative, first, second⟩
+      rw [emptyShareInBand_iff_width hH nonnegative ha hb he1 he2] at first
+      rw [emptyShareInBand_iff_width hH nonnegative hc hd hf1 hf2] at second
+      dsimp [lower, upper]
+      grind
+    · rintro ⟨lowerBound, upperBound⟩
+      dsimp [lower, upper] at lowerBound upperBound
+      have nonnegative : 0 ≤ sigma := by grind
+      refine ⟨nonnegative, ?_, ?_⟩
+      · rw [emptyShareInBand_iff_width hH nonnegative ha hb he1 he2]
+        grind
+      · rw [emptyShareInBand_iff_width hH nonnegative hc hd hf1 hf2]
+        grind
+  refine ⟨exactBounds, ?_⟩
+  constructor
+  · rintro ⟨sigma, fits⟩
+    have bounds := (exactBounds sigma).mp fits
+    grind
+  · intro compatible
+    exact ⟨lower, (exactBounds lower).mpr ⟨by grind, compatible⟩⟩
+
 theorem interval_common_width
     {H sigma a b c d e1 e2 f1 f2 : Rat} (hH : 0 < H)
-    (hs : 0 < sigma) (ha : 0 < a) (hb : 0 < b)
+    (hs : 0 ≤ sigma) (ha : 0 < a) (hb : 0 < b)
     (hc : 0 < c) (hd : 0 < d)
-    (he1 : 0 < e1) (hf1 : 0 < f1)
     (hlo : e1 ≤ emptyShare H sigma a b)
     (hhi : emptyShare H sigma a b ≤ e2)
     (he2 : e2 < 1)
@@ -197,33 +277,11 @@ theorem interval_common_width
       ∧ sigma ≤ recWidth H (a + b) e2
       ∧ recWidth H (c + d) f1 ≤ sigma
       ∧ sigma ≤ recWidth H (c + d) f2 := by
-  have hrec1 := recWidth_emptyShare hH hs ha hb
-  have hrec2 := recWidth_emptyShare hH hs hc hd
-  have hempty1_lt : emptyShare H sigma a b < 1 :=
-    emptyShare_lt_one hH hs ha hb
-  have hempty1_pos : 0 < emptyShare H sigma a b :=
-    emptyShare_pos hH hs ha hb
-  have hempty2_lt : emptyShare H sigma c d < 1 :=
-    emptyShare_lt_one hH hs hc hd
-  have hempty2_pos : 0 < emptyShare H sigma c d :=
-    emptyShare_pos hH hs hc hd
-  have hb1 : recWidth H (a + b) e1 ≤ sigma := by
-    have hle := recWidth_le_of_le (L := a + b) hH (by grind) he1
-      hlo hempty1_lt
-    grind
-  have hb2 : sigma ≤ recWidth H (a + b) e2 := by
-    have hle := recWidth_le_of_le (L := a + b) hH (by grind)
-      hempty1_pos hhi he2
-    grind
-  have hb3 : recWidth H (c + d) f1 ≤ sigma := by
-    have hle := recWidth_le_of_le (L := c + d) hH (by grind) hf1
-      glo hempty2_lt
-    grind
-  have hb4 : sigma ≤ recWidth H (c + d) f2 := by
-    have hle := recWidth_le_of_le (L := c + d) hH (by grind)
-      hempty2_pos ghi hf2
-    grind
-  exact ⟨by grind, by grind, hb1, hb2, hb3, hb4⟩
+  have first := (emptyShareInBand_iff_width hH hs ha hb
+    (by grind : e1 < 1) he2).mp ⟨hlo, hhi⟩
+  have second := (emptyShareInBand_iff_width hH hs hc hd
+    (by grind : f1 < 1) hf2).mp ⟨glo, ghi⟩
+  exact ⟨by grind, by grind, first.1, first.2, second.1, second.2⟩
 
 theorem interval_total_readout_bounds
     {H sigma a b t1 t2 : Rat} (hH : 0 < H)
