@@ -41,7 +41,7 @@ summary: >-
 
 branch: mathematical physics
 
-entry_module: LeanPool.SectorReadout.Imports
+entry_module: LeanPool.SectorReadout
 
 license: Apache-2.0
 
@@ -52,7 +52,8 @@ source:
   title: SectorReadout
   authors:
     - Joe Bolle
-  github_repo: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/sector-readout/LeanPool/SectorReadout
 
 status: verified
 
