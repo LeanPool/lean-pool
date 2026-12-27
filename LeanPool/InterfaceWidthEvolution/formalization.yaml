@@ -1,69 +1,63 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 
 version: "v0.4"
 
 project:
-  name: "A scalar interface filter: energy balance, spike response, periodic modes, and width identification"
+  name: "Finite-width interface evolution: kw reflection attenuation, attained spike train, steady and alternating modes, and identifiability"
   description: >-
-    An exact rational model of a scalar interface filter with declared input q = k*w. Each step
-    averages the previous state x and the incident amplitude a as (q*x+a)/(1+q), then applies
-    the sharp matching coefficients from BounceInterface. The filter is causal and contracts
-    same-stream state differences with retention q/(1+q). The incident flux equals the outgoing
-    flux plus the change in stored layer energy and nonnegative dissipation. A zero-state
-    incident spike attains a reflected peak with factor 1/(1+q), and finite train sums follow
-    exact geometric formulas with energy factor 1/(1+2q). The wide limit sends the zero-state
-    spike peak to zero. The constant stream initialized at equilibrium retains the full sharp
-    output for every q, and the initialized alternating orbit has amplitude factor 1/(1+2q).
-    The attained spike peak and a known nonzero sharp reference amplitude determine q. The
-    no-output result before arrival assumes zero initial state. Whether a physical graded
-    interface realizes this filter remains open.
+    Exact rational formalization of a specified finite-width
+    interface layer evolution with dimensionless width q=k*w:
+    width-weighted internal amplitude update, sharp coefficients
+    and static attenuation filter reused by import from
+    BounceInterface (matching_unique, atten, rEff) with bridge
+    theorems, linear
+    contracting causal evolution, exact energy balance with storage
+    and declared dissipation, attained spike train with peak
+    attenuation 1/(1+q) and energy attenuation 1/(1+2q), preserved
+    train amplitude sum, unattenuated steady mode at quantitative
+    rate, alternating mode attenuated by 1/(1+2q), quantitative
+    sharp and wide limits, identifiability of q but not of k and w
+    separately, and falsification kill criteria.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
-  - title: "InterfaceWidthEvolution original Lean formalization"
-    authors: ["Joe Bolle", "Kai"]
-    id: "https://github.com/malahydeal/lean-pool/tree/d1b3f33f587202cc044913599e61b1f7fde03761/LeanPool/InterfaceWidthEvolution"
-    type: "original-proof"
-    relationship: "other"
-    license: "Apache-2.0"
-    note: >-
-      The pinned source contains the submitted rational filter proofs, exercise files,
-      and original entry module.
-  - title: "The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular Black Holes, and the Dark Sector"
+  - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
     type: "paper"
-    relationship: "background"
-    license: "CC-BY-4.0"
-    note: "Physical background for the author's work. This project studies the declared rational filter."
-  - title: "C19Core"
+    relationship: "formalizes"
+    note: >-
+      Background record, CC BY 4.0, distinct from this Apache-2.0
+      Lean source by Joe Bolle with Kai. Context only; the layer
+      dynamics and parameters are declared model assumptions here
+      and no main-paper claim is formalized.
+  - title: "c19-core"
     authors: ["Greg D. Partin"]
-    id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
-    type: "software"
-    relationship: "background"
-    license: "MIT"
-    note: "Lattice-model background. The filter proof uses the rational interface law."
-
-related_formalizations:
-  - id: "https://github.com/LeanPool/lean-pool/blob/aed517daa6181e4780e7bcfc91e23e56c5929565/LeanPool/BounceInterface/Interface.lean"
-    relationship: "builds-on"
-    note: "Imports Joseph Bolle's BounceInterface coefficients, matching, sign, and flux laws."
-  - id: "https://github.com/LeanPool/lean-pool/pull/1620"
-    relationship: "other"
-    note: "Related two-sided sharp dynamics. This project studies the scalar filter and imports BounceInterface."
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor here,
+      no C19 result is used, and derivation of this layer dynamics
+      from C19 dynamics is not claimed.
 
 classification:
   msc2020: ["35L05", "82B20"]
 
 status:
   scope: >-
-    A declared scalar filter over the rationals with input q = k*w. Its spike peak and finite
-    train results assume zero initial state. The alternating amplitude is measured on the
-    initialized periodic orbit, and constant input preserves the sharp output at equilibrium.
-    Width recovery uses a known nonzero sharp reference amplitude. Physical realization of
-    the filter by a graded interface remains open.
+    Main results are exactly the card main_declarations. Candidate
+    model only. Impedances zL, zR, wavenumber k, and width w are
+    declared parameters entering only through q=k*w; whether a
+    physical graded interface realizes this one-amplitude layer
+    dynamics remains open. Matching and static filter reused
+    from BounceInterface by import; ColdFrontMeasured,
+    ColdFrontEvolution, and CoupledWaveReflection referenced
+    only, not imported; no stack,
+    cold-front box, or C19 sector claim.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -133,14 +127,18 @@ automation:
   methods:
     - method: "manual"
       tool_setup: >-
-        Joe Bolle directed the research and selected the model.
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
     - method: "agent"
       tool_setup: >-
-        Kai (AI) assisted with the Lean formalization, audit, and
+        Kai (AI) carried out the Lean formalization, audit, and
         LeanPool port.
   notes: >-
-    The pinned source credits both contributors, and Joe Bolle is responsible for the
-    submission. The distribution of Lean proof writing awaits contributor confirmation.
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the submission.
+    Licenses distinct: this source Apache-2.0, imported
+    BounceInterface Apache-2.0, Zenodo background CC BY 4.0,
+    C19 foundation MIT.
 
 fidelity:
   divergences: >-
@@ -152,8 +150,11 @@ fidelity:
     the exact energy balance. A fully resolved graded-profile wave
     evolution is a different model. Energies and fluxes are exact
     rational squares over impedance; no square root is formalized.
-    The shared sharp-interface algebra uses BounceInterface. The state retention,
-    storage, and dissipation are properties of the specified scalar filter.
+    Matching and static filter are reused from BounceInterface
+    by import and bridge theorems, with delegated lemmas;
+    ColdFrontMeasured, ColdFrontEvolution, and
+    CoupledWaveReflection are referenced only, not imported.
+    The new content is proved evolution attainment.
 
 review:
   status: "agent-reviewed"

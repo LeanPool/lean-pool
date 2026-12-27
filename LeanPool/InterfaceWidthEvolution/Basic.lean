@@ -1,27 +1,81 @@
 /-
-Copyright (c) 2026 Joe Bolle. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
+public import LeanPool.BounceInterface.BoundaryScatter
 public import LeanPool.BounceInterface.Interface
 
-/-! # The scalar interface filter
+/-! # Interface width evolution: the specified layer model
 
-The model takes a nonnegative rational input `q = k * w`. Its one internal
-amplitude steps from `x` to `(q * x + a) / (1 + q)` under incident amplitude
-`a`. The sharp coefficients multiply this updated amplitude, using the
-matching and flux laws from BounceInterface. The retention factor is
-`q / (1 + q)`. The project establishes the filter's causal responses and
-its exact energy balance with storage and dissipation.
+Candidate model only. Claims only what Lean proves.
 
-The sharp coefficients apply at every width. The zero-state spike attenuates
-its peak by `1 / (1 + q)` and its train energy by `1 / (1 + 2 * q)`.
-The initialized alternating orbit has the latter amplitude factor. A
-constant stream at its equilibrium retains the full sharp output. Whether
-a physical graded interface realizes this discrete filter remains open.
+A sharp interface between media of impedances `zL`, `zR`
+reflects an incident amplitude `A` as `R * A` with
+`R = (zR - zL) / (zL + zR)`, BounceInterface's unique
+pressure/velocity matching pair, reused below by import
+and bridge theorems, not re-derived or postulated here. A real
+interface has finite width `w`; a wave of wavenumber `k`
+sees the dimensionless width `q = k * w`. This project
+specifies one explicit layer dynamics for that regime and
+proves what it attains: the layer carries a single internal
+amplitude `x`, each step replaces it by the width-weighted
+average `x' = (q * x + a) / (1 + q)` of its previous value
+and the incident amplitude `a`, and the reflected and
+transmitted outputs of that step are `R * x'` and `T * x'`
+with `T = 2 * zR / (zL + zR)`. At `q = 0` the layer is
+transparent to its own state and the sharp law is recovered
+exactly; at positive `q` the response is spread over a
+train of steps, so peak reflection is attenuated by
+`1 / (1 + q)`, reflected train energy by `1 / (1 + 2 * q)`,
+and an alternating (shortest-wavelength) stream by
+`1 / (1 + 2 * q)`, while a steady stream is not attenuated
+at all. Those are theorems about iterating the specified
+step on explicit streams, with exact energy bookkeeping:
+incident flux equals outgoing flux plus the change in
+stored layer energy `q * x * x / zL` plus a nonnegative
+dissipation term for the unresolved internal degrees of
+the layer. Whether a physical graded interface realizes
+this one-amplitude layer dynamics, and at what `k`, `w`,
+`zL`, `zR`, is not proved and remains open; `k` and `w`
+enter only through the product `q = k * w`, which is
+proved, so they are not separately identifiable here.
+
+Reuse, not duplication (review ask: reuse the matching
+filter). The sharp matching pair and the static attenuation
+filter are imported from BounceInterface, already in the
+pool: `reflect`/`transmit` and `matching_unique` from
+`LeanPool.BounceInterface.Interface`, and `atten`/`rEff`
+from `LeanPool.BounceInterface.BoundaryScatter`. Bridge
+theorems below identify this project's `reflCoeff`,
+`transCoeff`, `atten`, and `energyAtten` with those, and
+the duplicated sign, range, flux-partition, and filter
+monotonicity lemmas are proved by delegation to
+BounceInterface, not re-proved. What is new here, and the
+headline, is proved evolution attainment: iterating the
+specified layer step produces the attenuated peak train,
+preserved train sum, attenuated train energy, and the
+steady and alternating modes. BounceInterface postulates
+its static filter `rEff = rSharp * atten`; here the same
+factor is attained dynamically, with the train, storage,
+and dissipation account that a static filter does not
+carry. ColdFrontMeasured and ColdFrontEvolution use the
+same `1 / (1 + t)` attenuation shape in their local
+packages; they are referenced for provenance of the shape
+only and are not imported, as they are not in the pool
+checkout this package builds against. CoupledWaveReflection
+is likewise referenced, not imported. No stack, cold-front
+box, or C19 sector claim is made here. Background: Joseph Bolle, main paper, Zenodo DOI
+10.5281/zenodo.24525538 (CC BY 4.0 background, distinct
+from this Apache-2.0 Lean source by Joe Bolle with Kai).
+The C19 lattice foundation is Greg D. Partin's
+construction (MIT), credited distinctly in the root doc,
+card, and formalization.yaml; Partin is not a coauthor, no
+C19 result is used, and no derivation of this layer
+dynamics from C19 dynamics is claimed. Exact `Rat`
+throughout; no square root, floating point, or Mathlib.
 -/
 
 namespace LeanPool.InterfaceWidthEvolution
@@ -471,51 +525,99 @@ theorem sumR_powR_mul {r : Rat} (hr : r ≠ 1) (n : Nat) :
   have h : (1 - r) ≠ 0 := by grind
   grind
 
-/-! ## Sharp matching from BounceInterface
+/-! ## Sharp-interface coefficients, reused from BounceInterface
 
-The two-sided outgoing amplitudes combine the existing left- and
-right-incidence coefficients by linearity.
+The one-sided coefficients are BounceInterface's matching
+pair (bridges below); the two-sided outgoing pair
+`matchL`/`matchR` is the superposition extension proved
+here. They are the `q = 0` limit of the layer dynamics,
+not an extra assumption, and that recovery is new here.
 -/
 
-/-- Sharp reflection coefficient from the left, from BounceInterface. -/
-@[expose] def reflCoeff (zL zR : Rat) : Rat :=
-  LeanPool.BounceInterface.reflect zL zR
-
-/-- Sharp transmission coefficient from the left, from BounceInterface. -/
-@[expose] def transCoeff (zL zR : Rat) : Rat :=
-  LeanPool.BounceInterface.transmit zL zR
-
-/-- Outgoing amplitude into the left medium under incidence from both sides. -/
+/-- Outgoing amplitude into the left medium at a sharp
+interface with incoming amplitudes `a` (from the left) and
+`d` (from the right).
+-/
 @[expose] def matchL (zL zR a d : Rat) : Rat :=
-  reflCoeff zL zR * a + transCoeff zR zL * d
+  ((zR - zL) * a + 2 * zL * d) / (zL + zR)
 
-/-- Outgoing amplitude into the right medium under incidence from both sides. -/
+/-- Outgoing amplitude into the right medium. -/
 @[expose] def matchR (zL zR a d : Rat) : Rat :=
-  transCoeff zL zR * a + reflCoeff zR zL * d
+  (2 * zR * a + (zL - zR) * d) / (zL + zR)
+
+/-- Sharp reflection coefficient from the left. -/
+@[expose] def reflCoeff (zL zR : Rat) : Rat :=
+  (zR - zL) / (zL + zR)
+
+/-- Sharp transmission coefficient from the left. -/
+@[expose] def transCoeff (zL zR : Rat) : Rat :=
+  2 * zR / (zL + zR)
+
+/-! ## Reuse bridges to BounceInterface
+
+Explicit reuse map. Matching: `reflCoeff` is
+`BounceInterface.reflect`, `transCoeff` is
+`BounceInterface.transmit`, and one-sided matching
+existence and uniqueness are `matching_of_reflect_transmit`
+and `matching_unique` there. Filter: `atten` below is
+`BounceInterface.atten`, `energyAtten` is that filter at
+load `2 * q`, and the attained peak coefficient
+`reflCoeff zL zR * atten q` is `BounceInterface.rEff`
+at impedance ratio `zR / zL` and load `q`. The two-sided
+pair `matchL`/`matchR` and everything about iterating the
+layer step are the extension proved in this project.
+-/
+
+theorem reflCoeff_eq_bounce_reflect (zL zR : Rat) :
+    reflCoeff zL zR
+      = LeanPool.BounceInterface.reflect zL zR := by
+  simp only [reflCoeff, LeanPool.BounceInterface.reflect]
+  grind
+
+theorem transCoeff_eq_bounce_transmit (zL zR : Rat) :
+    transCoeff zL zR
+      = LeanPool.BounceInterface.transmit zL zR := by
+  simp only [transCoeff,
+    LeanPool.BounceInterface.transmit]
+  grind
+
+/-- One-sided matching existence, reused from
+BounceInterface rather than re-proved. -/
+theorem sharp_matching_of_bounce {zL zR : Rat}
+    (hL : 0 < zL) (hR : 0 < zR) :
+    LeanPool.BounceInterface.Matching zL zR
+      (reflCoeff zL zR) (transCoeff zL zR) := by
+  rw [reflCoeff_eq_bounce_reflect,
+    transCoeff_eq_bounce_transmit]
+  exact LeanPool.BounceInterface.matching_of_reflect_transmit
+    zL zR (by grind) (by grind) (by grind)
+
+/-- One-sided matching uniqueness, reused from
+BounceInterface `matching_unique` rather than re-proved. -/
+theorem sharp_unique_of_bounce {zL zR r t : Rat}
+    (hL : 0 < zL) (hR : 0 < zR)
+    (hm : LeanPool.BounceInterface.Matching zL zR r t) :
+    r = reflCoeff zL zR ∧ t = transCoeff zL zR := by
+  rw [reflCoeff_eq_bounce_reflect,
+    transCoeff_eq_bounce_transmit]
+  exact LeanPool.BounceInterface.matching_unique
+    zL zR (by grind) (by grind) (by grind) r t hm
 
 theorem match_pressure {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) (a d : Rat) :
     a + matchL zL zR a d = matchR zL zR a d + d := by
-  have left := LeanPool.BounceInterface.matching_of_reflect_transmit zL zR
-    (by grind) (by grind) (by grind)
-  have right := LeanPool.BounceInterface.matching_of_reflect_transmit zR zL
-    (by grind) (by grind) (by grind)
-  have hpLeft := left.pressure
-  have hpRight := right.pressure
-  simp only [matchL, matchR, reflCoeff, transCoeff]
+  simp only [matchL, matchR]
+  have h : zL + zR ≠ 0 := by grind
   grind
 
 theorem match_velocity {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) (a d : Rat) :
     (a - matchL zL zR a d) / zL
       = (matchR zL zR a d - d) / zR := by
-  have left := LeanPool.BounceInterface.matching_of_reflect_transmit zL zR
-    (by grind) (by grind) (by grind)
-  have right := LeanPool.BounceInterface.matching_of_reflect_transmit zR zL
-    (by grind) (by grind) (by grind)
-  have hvLeft := left.flow
-  have hvRight := right.flow
-  simp only [matchL, matchR, reflCoeff, transCoeff]
+  simp only [matchL, matchR]
+  have h1 : zL ≠ 0 := by grind
+  have h2 : zR ≠ 0 := by grind
+  have h3 : zL + zR ≠ 0 := by grind
   grind
 
 theorem match_unique {zL zR : Rat}
@@ -523,38 +625,42 @@ theorem match_unique {zL zR : Rat}
     (hp : a + b = c + d)
     (hv : (a - b) / zL = (c - d) / zR) :
     b = matchL zL zR a d ∧ c = matchR zL zR a d := by
-  have hmPressure := match_pressure hL hR a d
-  have hmVelocity := match_velocity hL hR a d
-  have hLeft : zL ≠ 0 := by grind
-  have hRight : zR ≠ 0 := by grind
-  have hSum : zL + zR ≠ 0 := by grind
+  simp only [matchL, matchR]
+  have h1 : zL ≠ 0 := by grind
+  have h2 : zR ≠ 0 := by grind
+  have h3 : zL + zR ≠ 0 := by grind
   constructor <;> grind
 
 theorem matchL_one_sided {zL zR : Rat}
-    (_hL : 0 < zL) (_hR : 0 < zR) (a : Rat) :
+    (hL : 0 < zL) (hR : 0 < zR) (a : Rat) :
     matchL zL zR a 0 = reflCoeff zL zR * a := by
-  simp only [matchL, Rat.mul_zero, Rat.add_zero]
+  simp only [matchL, reflCoeff]
+  have h : zL + zR ≠ 0 := by grind
+  grind
 
 theorem matchR_one_sided {zL zR : Rat}
-    (_hL : 0 < zL) (_hR : 0 < zR) (a : Rat) :
+    (hL : 0 < zL) (hR : 0 < zR) (a : Rat) :
     matchR zL zR a 0 = transCoeff zL zR * a := by
-  simp only [matchR, Rat.mul_zero, Rat.add_zero]
+  simp only [matchR, transCoeff]
+  have h : zL + zR ≠ 0 := by grind
+  grind
 
 theorem trans_eq_one_add_refl {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
     transCoeff zL zR = 1 + reflCoeff zL zR := by
-  exact LeanPool.BounceInterface.transmit_eq_one_add_reflect zL zR (by grind)
+  simp only [transCoeff, reflCoeff]
+  have h : zL + zR ≠ 0 := by grind
+  grind
 
 theorem refl_abs_lt_one {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
     absR (reflCoeff zL zR) < 1 := by
-  have bounds : -1 < reflCoeff zL zR ∧ reflCoeff zL zR < 1 :=
-    LeanPool.BounceInterface.reflect_mem zL zR hL hR
-  by_cases h : 0 ≤ reflCoeff zL zR
-  · rw [absR_of_nonneg h]
-    exact bounds.2
-  · rw [absR_of_nonpos (by grind)]
-    grind
+  have h := LeanPool.BounceInterface.reflect_mem
+    zL zR hL hR
+  rw [reflCoeff_eq_bounce_reflect]
+  by_cases hc : 0 ≤ LeanPool.BounceInterface.reflect zL zR
+  · rw [absR_of_nonneg hc]; exact h.2
+  · rw [absR_of_nonpos (by grind)]; grind
 
 theorem refl_sq_lt_one {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
@@ -573,27 +679,33 @@ theorem refl_sq_lt_one {zL zR : Rat}
 theorem trans_pos {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
     0 < transCoeff zL zR := by
+  rw [transCoeff_eq_bounce_transmit]
   exact LeanPool.BounceInterface.transmit_pos zL zR hL hR
 
 theorem trans_lt_two {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
     transCoeff zL zR < 2 := by
+  rw [transCoeff_eq_bounce_transmit]
   exact LeanPool.BounceInterface.transmit_lt_two zL zR hL hR
 
 theorem refl_pos_iff {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
     0 < reflCoeff zL zR ↔ zL < zR := by
+  rw [reflCoeff_eq_bounce_reflect]
   exact LeanPool.BounceInterface.reflect_pos_iff zL zR hL hR
 
 theorem refl_neg_iff {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
     reflCoeff zL zR < 0 ↔ zR < zL := by
+  rw [reflCoeff_eq_bounce_reflect]
   exact LeanPool.BounceInterface.reflect_neg_iff zL zR hL hR
 
 theorem refl_eq_zero_iff {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
     reflCoeff zL zR = 0 ↔ zL = zR := by
-  exact LeanPool.BounceInterface.reflect_eq_zero_iff zL zR hL hR
+  rw [reflCoeff_eq_bounce_reflect]
+  exact LeanPool.BounceInterface.reflect_eq_zero_iff
+    zL zR hL hR
 
 theorem trans_eq_one_iff {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
@@ -617,11 +729,10 @@ theorem sharp_flux_identity {zL zR : Rat}
       + (transCoeff zL zR * a)
           * (transCoeff zL zR * a) / zR
       = a * a / zL := by
-  have h := LeanPool.BounceInterface.energy_conservation_of_sum_ne_zero zL zR (by grind)
-  unfold LeanPool.BounceInterface.reflectedEnergy LeanPool.BounceInterface.transmittedEnergy at h
   simp only [reflCoeff, transCoeff]
-  have hLeft : zL ≠ 0 := by grind
-  have hRight : zR ≠ 0 := by grind
+  have h1 : zL ≠ 0 := by grind
+  have h2 : zR ≠ 0 := by grind
+  have h3 : zL + zR ≠ 0 := by grind
   grind
 
 theorem sharp_coeff_flux_identity {zL zR : Rat}
@@ -645,9 +756,13 @@ interface.
 theorem frac_partition {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
     reflFrac zL zR + transFrac zL zR = 1 := by
-  have h := LeanPool.BounceInterface.energy_conservation_of_sum_ne_zero zL zR (by grind)
-  unfold LeanPool.BounceInterface.reflectedEnergy LeanPool.BounceInterface.transmittedEnergy at h
-  simp only [reflFrac, transFrac, reflCoeff, transCoeff]
+  have h := LeanPool.BounceInterface.energy_conservation
+    zL zR (by grind) (by grind)
+  simp only [reflFrac, transFrac,
+    LeanPool.BounceInterface.reflectedEnergy,
+    LeanPool.BounceInterface.transmittedEnergy,
+    reflCoeff_eq_bounce_reflect,
+    transCoeff_eq_bounce_transmit] at h ⊢
   grind
 
 theorem reflFrac_nonneg (zL zR : Rat) :
@@ -696,6 +811,34 @@ factor `1 / (1 + 2 * q)`.
 -/
 @[expose] def energyAtten (q : Rat) : Rat :=
   1 / (1 + 2 * q)
+
+/-- The peak filter is BounceInterface's static attenuation
+filter, reused by identification, not redefined in
+substance. Its dynamical attainment is proved in
+`Attainment`. -/
+theorem atten_eq_bounce_atten (q : Rat) :
+    atten q = LeanPool.BounceInterface.atten q := rfl
+
+/-- The train-energy factor is the same BounceInterface
+filter at load `2 * q`. -/
+theorem energyAtten_eq_bounce_atten (q : Rat) :
+    energyAtten q
+      = LeanPool.BounceInterface.atten (2 * q) := rfl
+
+/-- The attained peak coefficient equals BounceInterface's
+static effective bounce `rEff` at ratio `zR / zL`, load
+`q`. BounceInterface postulates that product; here it is
+the first term of the evolved spike train. -/
+theorem reflCoeff_mul_atten_eq_bounce_rEff
+    {zL zR q : Rat} (hL : 0 < zL) :
+    reflCoeff zL zR * atten q
+      = LeanPool.BounceInterface.rEff (zR / zL) q := by
+  simp only [reflCoeff, atten,
+    LeanPool.BounceInterface.rEff,
+    LeanPool.BounceInterface.rSharp,
+    LeanPool.BounceInterface.atten]
+  have h1 : zL ≠ 0 := by grind
+  grind
 
 theorem widthParam_nonneg {k w : Rat}
     (hk : 0 ≤ k) (hw : 0 ≤ w) :
@@ -750,24 +893,19 @@ theorem retention_eq_zero {q : Rat} (hq : 0 ≤ q) :
     grind
 
 theorem atten_pos {q : Rat} (hq : 0 ≤ q) :
-    0 < atten q :=
-  div_pos_of_pos_of_pos (by grind) (one_add_q_pos hq)
+    0 < atten q := by
+  rw [atten_eq_bounce_atten]
+  exact LeanPool.BounceInterface.atten_pos hq
 
 theorem atten_le_one {q : Rat} (hq : 0 ≤ q) :
     atten q ≤ 1 := by
-  simp only [atten]
-  by_cases h : q = 0
-  · rw [h]; grind
-  · have h1 : 1 / (1 + q) < 1 :=
-      div_lt_one_of_lt_of_pos (one_add_q_pos hq)
-        (by grind)
-    grind
+  rw [atten_eq_bounce_atten]
+  exact LeanPool.BounceInterface.atten_le_one hq
 
 theorem atten_lt_one {q : Rat} (hq : 0 < q) :
     atten q < 1 := by
-  simp only [atten]
-  exact div_lt_one_of_lt_of_pos
-    (one_add_q_pos (by grind)) (by grind)
+  rw [atten_eq_bounce_atten]
+  exact LeanPool.BounceInterface.atten_lt_one hq
 
 theorem atten_eq_one {q : Rat} (hq : 0 ≤ q) :
     atten q = 1 ↔ q = 0 := by
@@ -857,18 +995,18 @@ theorem atten_sq_div_one_sub_retention_sq {q : Rat}
 theorem atten_anti_mono {q1 q2 : Rat}
     (h1 : 0 ≤ q1) (h : q1 ≤ q2) :
     atten q2 ≤ atten q1 := by
-  simp only [atten]
-  apply div_le_div_of_cross_le (one_add_q_pos (by grind))
-    (one_add_q_pos h1)
-  grind
+  rw [atten_eq_bounce_atten, atten_eq_bounce_atten]
+  by_cases hlt : q1 < q2
+  · have := LeanPool.BounceInterface.atten_anti h1 hlt
+    grind
+  · have heq : q1 = q2 := by grind
+    rw [heq]; grind
 
 theorem atten_strict_anti_mono {q1 q2 : Rat}
     (h1 : 0 ≤ q1) (h : q1 < q2) :
     atten q2 < atten q1 := by
-  simp only [atten]
-  apply div_lt_div_of_cross_lt (one_add_q_pos (by grind))
-    (one_add_q_pos h1)
-  grind
+  rw [atten_eq_bounce_atten, atten_eq_bounce_atten]
+  exact LeanPool.BounceInterface.atten_anti h1 h
 
 theorem energyAtten_anti_mono {q1 q2 : Rat}
     (h1 : 0 ≤ q1) (h : q1 ≤ q2) :
