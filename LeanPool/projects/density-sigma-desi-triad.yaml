@@ -1,0 +1,161 @@
+slug: density-sigma-desi-triad
+
+title: "Density sigma DESI triad: three channels evolve to one width"
+
+summary: >-
+  The model advances three rational width estimates by a shared gain. Its mean is invariant,
+  signed displacements scale by 1 − 3g, and variance is the sum of squared displacements.
+  Gains 0 ≤ g ≤ 1/2 preserve all nonnegative triads. The active pair keeps its own mean during
+  dropout and reveals no information about the frozen estimate. For 0 < g ≤ 1/2, positive load
+  and nonnegative initial estimates, the final density and sigma readouts and the first
+  density readout after rejoin recover the frozen estimate. At positive load and nonnegative
+  inputs, the density and sigma readouts invert on [0, 1), and the candidate reciprocal beat
+  readout inverts on (0, 1]. The DESI Collaboration provides survey context.
+
+branch: mathematical physics
+
+entry_module: LeanPool.DensitySigmaDesiTriad
+
+authors:
+  - Joseph Bolle
+  - Kai
+
+source:
+  title: DensitySigmaDesiTriad original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joseph Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool/tree/2ba5f8043c468186f2a510a0bbbaa133176c528c/LeanPool/DensitySigmaDesiTriad
+  commit: 2ba5f8043c468186f2a510a0bbbaa133176c528c
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/density-sigma-desi-triad
+  license: Apache-2.0
+
+license: Apache-2.0
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote
+  most of the Lean proofs and carried out the formalization
+  and pool port. Joe Bolle is responsible for the submission,
+  on branch malahydeal/density-sigma-desi-triad of
+  malahydeal/lean-pool. Licenses distinct: this Lean source
+  Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
+  Partin MIT, credited distinctly, not a coauthor, no C19
+  result used. No added numbers: declared inputs only.
+  Vasily Ilin and Codex contributed the Lean Pool nonnegativity and dropout extension.
+
+main_declarations:
+  - LeanPool.DensitySigmaDesiTriad.channel_readouts_and_inversion
+  - LeanPool.DensitySigmaDesiTriad.beat_timing_readout
+  - LeanPool.DensitySigmaDesiTriad.coupled_step_mutual_effect
+  - LeanPool.DensitySigmaDesiTriad.mean_invariant_deviation_evolution
+  - LeanPool.DensitySigmaDesiTriad.closed_form_evolution
+  - LeanPool.DensitySigmaDesiTriad.variance_dissipation
+  - LeanPool.DensitySigmaDesiTriad.consensus_attainment
+  - LeanPool.DensitySigmaDesiTriad.finite_arrival_characterization
+  - LeanPool.DensitySigmaDesiTriad.driven_attainment
+  - LeanPool.DensitySigmaDesiTriad.critical_and_unstable_regimes
+  - LeanPool.DensitySigmaDesiTriad.dropout_channel_bias
+  - LeanPool.DensitySigmaDesiTriad.cross_channel_prediction
+  - LeanPool.DensitySigmaDesiTriad.drop_one_obstruction
+  - LeanPool.DensitySigmaDesiTriad.falsification_kill_criteria
+  - LeanPool.DensitySigmaDesiTriad.capstone_density_sigma_desi_triad
+
+  - LeanPool.DensitySigmaDesiTriad.nonnegative_evolution_iff
+  - LeanPool.DensitySigmaDesiTriad.dropout_target_offset
+  - LeanPool.DensitySigmaDesiTriad.dropout_target_attainment
+  - LeanPool.DensitySigmaDesiTriad.dropout_observation_gap
+  - LeanPool.DensitySigmaDesiTriad.dropout_rejoin_recovers_beat
+
+main_results:
+  - declaration: LeanPool.DensitySigmaDesiTriad.channel_readouts_and_inversion
+    informal: >-
+      For positive load and nonnegative input estimates, density and sigma readouts invert on
+      [0, 1), vanish exactly at zero width, and the loaded sigma formula is the density
+      readout at the scaled width.
+  - declaration: LeanPool.DensitySigmaDesiTriad.beat_timing_readout
+    informal: >-
+      On nonnegative timing ratios the candidate reciprocal beat readout decreases strictly,
+      has inverse on (0, 1], and equals one exactly at zero.
+  - declaration: LeanPool.DensitySigmaDesiTriad.coupled_step_mutual_effect
+    informal: >-
+      At positive gain each signed displacement equals 3g times the mean minus the current
+      estimate. A channel stays fixed exactly at the mean, and an initially disagreeing triad
+      moves in at least two channels.
+  - declaration: LeanPool.DensitySigmaDesiTriad.mean_invariant_deviation_evolution
+    informal: >-
+      Consensus exact invariant; every deviation multiplied by exactly 1-3g per step.
+  - declaration: LeanPool.DensitySigmaDesiTriad.closed_form_evolution
+    informal: >-
+      Exact closed forms for all three estimates around consensus at every time.
+  - declaration: LeanPool.DensitySigmaDesiTriad.variance_dissipation
+    informal: >-
+      The sum of the three squared deviations from the mean scales by (1 − 3g)² per step. It
+      is nonnegative and vanishes exactly when the estimates agree.
+  - declaration: LeanPool.DensitySigmaDesiTriad.consensus_attainment
+    informal: >-
+      For signed rational estimates and 0 < g < 2/3, every channel comes within every positive tolerance of consensus. The deviation factor has absolute value below one.
+  - declaration: LeanPool.DensitySigmaDesiTriad.finite_arrival_characterization
+    informal: >-
+      An initially disagreeing triad attains consensus exactly at a positive tick when the
+      gain is one third. An initially agreeing triad stays at consensus.
+  - declaration: LeanPool.DensitySigmaDesiTriad.driven_attainment
+    informal: >-
+      Common drive shifts consensus exactly, deviations unchanged, unique drive attains any target in one step.
+  - declaration: LeanPool.DensitySigmaDesiTriad.critical_and_unstable_regimes
+    informal: >-
+      Gain one third gives consensus in one step. Above one third the deviation factor is
+      negative. At two thirds variance is preserved, and above two thirds variance grows
+      strictly for an initially disagreeing triad.
+  - declaration: LeanPool.DensitySigmaDesiTriad.dropout_channel_bias
+    informal: >-
+      The frozen beat estimate stays fixed. The active estimates keep their pair mean, and their difference scales by 1 − 2g each step. Full agreement requires the frozen estimate to equal the pair mean.
+  - declaration: LeanPool.DensitySigmaDesiTriad.cross_channel_prediction
+    informal: >-
+      At positive load and scale and nonnegative consensus, all three readouts invert to that
+      consensus, and the width is consensus times scale.
+  - declaration: LeanPool.DensitySigmaDesiTriad.drop_one_obstruction
+    informal: >-
+      Dropping any channel leaves consensus unchanged iff dropped equals mean of other two; one channel alone cannot fix consensus.
+  - declaration: LeanPool.DensitySigmaDesiTriad.falsification_kill_criteria
+    informal: >-
+      For 0 < g < 2/3, variance drops strictly from an initially disagreeing triad. The mean
+      is invariant, gains at most one third preserve the deviation sign, and finite arrival
+      from disagreement requires critical gain and a positive tick. Positive load and
+      nonnegative consensus give the three evolved readout inverses.
+  - declaration: LeanPool.DensitySigmaDesiTriad.capstone_density_sigma_desi_triad
+    informal: >-
+      For positive load, scale, consensus and tolerance and 0 < g < 2/3, the bundle gives
+      signed displacements, the mean and variance laws, the density closed form, tolerance
+      attainment, readout inverses, the beat-channel dropout identity, and positive width.
+
+  - declaration: LeanPool.DensitySigmaDesiTriad.nonnegative_evolution_iff
+    informal: >-
+      Every nonnegative triad remains nonnegative at every step exactly for 0 ≤ g ≤ 1/2.
+  - declaration: LeanPool.DensitySigmaDesiTriad.dropout_target_offset
+    informal: >-
+      The pair target is its invariant mean. Its offset from the original triad mean is one third of the difference between that pair mean and the frozen estimate.
+  - declaration: LeanPool.DensitySigmaDesiTriad.dropout_target_attainment
+    informal: >-
+      For 0 < g < 1, both signed active estimates approach their pair target within every positive tolerance.
+  - declaration: LeanPool.DensitySigmaDesiTriad.dropout_observation_gap
+    informal: >-
+      Both active observations are independent of the frozen estimate throughout dropout. On the first rejoin step the difference in density estimates is the gain times the difference between frozen estimates.
+  - declaration: LeanPool.DensitySigmaDesiTriad.dropout_rejoin_recovers_beat
+    informal: >-
+      For 0 < g ≤ 1/2, a positive load and a nonnegative initial triad, the final dropout density and sigma readouts and the first rejoin density readout recover the frozen beat estimate.
+
+tags:
+  - mathematical-physics
+  - interface
+  - feedback
+  - falsification
+
+msc:
+  - 85A05
+  - 37N10
