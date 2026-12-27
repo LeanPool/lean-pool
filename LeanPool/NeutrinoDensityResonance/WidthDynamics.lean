@@ -205,7 +205,7 @@ theorem ramp_bracket_overshoot_negative {A0 d : Rat}
   grind
 
 theorem anti_resonates_of_neg_vacuum {D c A : Rat}
-    (_hA : 0 < A) (hvac : D * c = -A) :
+    (hvac : D * c = -A) :
     detuning D c (antiPotential A) = 0 := by
   rw [anti_detuning, hvac]
   grind
@@ -225,8 +225,7 @@ theorem width_constrained_jump_dynamics {D s sigma delta
       ∧ (widthJump D s sigma delta ≤ 1 / 4
         ↔ sigmaStar D s delta ≤ sigma)
       ∧ popIter (widthJump D s sigma delta) p0 n
-        = 1 / 2 + powR
-            (1 - 2 * widthJump D s sigma delta) n
+        = 1 / 2 + (1 - 2 * widthJump D s sigma delta) ^ n
             * (p0 - 1 / 2)
       ∧ popIter (widthJump D s sigma delta) p0 n
           + popIter (widthJump D s sigma delta)
@@ -234,14 +233,14 @@ theorem width_constrained_jump_dynamics {D s sigma delta
       ∧ 0 ≤ popIter (widthJump D s sigma delta) p0 n
       ∧ popIter (widthJump D s sigma delta) p0 n ≤ 1
       ∧ (∃ m : Nat,
-          absR (popIter (widthJump D s sigma delta)
+          Rat.abs (popIter (widthJump D s sigma delta)
             p0 m - 1 / 2) < eps)
       ∧ (∀ m : Nat, 0 < m
           → popIter (widthJump D s sigma delta) p0 m
             ≠ 1 / 2)
-      ∧ absR (popIter (widthJump D s sigma delta)
+      ∧ Rat.abs (popIter (widthJump D s sigma delta)
             p0 (n + 1) - 1 / 2)
-          < absR (popIter (widthJump D s sigma delta)
+          < Rat.abs (popIter (widthJump D s sigma delta)
             p0 n - 1 / 2) := by
   have hJ0 := widthJump_pos hD hs hsig hdel
   have hJ1 := widthJump_lt_half hD hs hsig hdel
@@ -254,7 +253,7 @@ theorem width_constrained_jump_dynamics {D s sigma delta
     popIter_conservation _ p0 n,
     hmem.1, hmem.2,
     survival_tolerance hJ0 hJ1 heps,
-    fun m hm => survival_never_exact hp (by grind) hm,
+    fun m _ => survival_never_exact (n := m) hp (by grind),
     popIter_offset_strict_shrink hJ0 hJ1 hp n⟩
 
 theorem pair_relaxation_identification {D s sigma1 sigma2
@@ -287,7 +286,7 @@ theorem pair_relaxation_identification {D s sigma1 sigma2
 
 theorem physical_input_scope {D c s k A gap p target A0 d
     rho : Rat} {n : Nat}
-    (hD : 0 < D) (hc : 0 < c) (hs : 0 < s)
+    (hs : 0 < s)
     (hgap : 0 < gap)
     (hgapSq : gap * gap = gapSq D c s A)
     (hk : k ≠ 0) (hp : p < 1 / 2) :
@@ -312,24 +311,20 @@ theorem physical_input_scope {D c s k A gap p target A0 d
           → rampPotential A0 d (n + 1) < 0)
       ∧ (∀ A' : Rat, 0 < A' → D * c = -A'
           → detuning D c (antiPotential A') = 0)
-      ∧ (∀ A' : Rat, 0 < A'
+      ∧ (∀ A' : Rat, 0 < D * c → 0 < A'
           → detuning D c (antiPotential A') ≠ 0) := by
   refine ⟨hs, potential_from_cosM (by grind),
-    cosM_sq hgapSq (by grind),
+    cosM_sq hgapSq,
     fun gap' hg' hA => cosM_negative_gap_flips hg' hA,
-    fun h => by
-      unfold matterPotential resonanceDensity
-        resonancePotential at *
-      grind,
+    (density_at_resonance_iff hk).mp,
     density_recovery_needs_coupling.1,
     density_recovery_needs_coupling.2,
     driven_jump_example,
     by grind,
     driven_jump_admissible_iff hp,
     fun h => ramp_bracket_overshoot_negative h,
-    fun A' hA' hvac => anti_resonates_of_neg_vacuum
-      hA' hvac,
-    fun A' hA' => anti_no_resonance hD hc hA'⟩
+    fun A' _ hvac => anti_resonates_of_neg_vacuum hvac,
+    fun A' hvac hA' => by rw [anti_detuning]; grind⟩
 /-- Apply the width-dependent jump at the current step of the supplied profile. -/
 @[expose] def widthPopulation (D s delta : Rat) (width : Nat → Rat) (p0 : Rat) :
     Nat → Rat
@@ -359,54 +354,78 @@ private theorem width_population_offset_step {D s delta ceiling : Rat} {width : 
     {p0 : Rat} (splitting : 0 < D) (mixing : 0 < s) (change_pos : 0 < delta)
     (lower : ∀ n, sigmaStar D s delta ≤ width n) (upper : ∀ n, width n ≤ ceiling)
     (n : Nat) :
-    absR (widthPopulation D s delta width p0 (n + 1) - 1 / 2) ≤
+    Rat.abs (widthPopulation D s delta width p0 (n + 1) - 1 / 2) ≤
       (1 - 2 * widthJump D s ceiling delta) *
-        absR (widthPopulation D s delta width p0 n - 1 / 2) := by
+        Rat.abs (widthPopulation D s delta width p0 n - 1 / 2) := by
   obtain ⟨_, jump_floor, jump_quarter⟩ :=
     width_jump_bounds splitting mixing change_pos (lower n) (upper n)
-  rw [widthPopulation, popStep_offset, absR_mul, absR_of_nonneg (by grind : 0 ≤
+  rw [widthPopulation, popStep_offset, rat_abs_mul, Rat.abs_of_nonneg (by grind : 0 ≤
     1 - 2 * widthJump D s (width n) delta)]
-  exact Rat.mul_le_mul_of_nonneg_right (by grind) (absR_nonneg _)
+  exact Rat.mul_le_mul_of_nonneg_right (by grind) Rat.abs_nonneg
 
-/-- Away from the equal split, every width-constrained step strictly lowers
-the population error. -/
-theorem width_population_strict_decay {D s delta ceiling p0 : Rat} {width : Nat → Rat}
+/-- At a positive width, a step strictly lowers any nonzero population error. -/
+theorem width_population_strict_decay {D s delta p0 : Rat} {width : Nat → Rat}
     (splitting : 0 < D) (mixing : 0 < s) (change_pos : 0 < delta)
-    (lower : ∀ n, sigmaStar D s delta ≤ width n) (upper : ∀ n, width n ≤ ceiling)
-    (n : Nat) (off_split : widthPopulation D s delta width p0 n ≠ 1 / 2) :
-    absR (widthPopulation D s delta width p0 (n + 1) - 1 / 2) <
-      absR (widthPopulation D s delta width p0 n - 1 / 2) := by
-  have jump_pos := (width_jump_bounds splitting mixing change_pos (lower 0) (upper 0)).1
-  have positive : 0 < absR (widthPopulation D s delta width p0 n - 1 / 2) := by
-    have nonneg := absR_nonneg (widthPopulation D s delta width p0 n - 1 / 2)
-    have nonzero : absR (widthPopulation D s delta width p0 n - 1 / 2) ≠ 0 := by
-      intro zero
-      have := absR_eq_zero.mp zero
-      grind
+    (n : Nat) (width_pos : 0 < width n) (off_split : widthPopulation D s delta width p0 n ≠ 1 / 2) :
+    Rat.abs (widthPopulation D s delta width p0 (n + 1) - 1 / 2) <
+      Rat.abs (widthPopulation D s delta width p0 n - 1 / 2) := by
+  have jump_pos := widthJump_pos splitting mixing width_pos change_pos
+  have jump_lt := widthJump_lt_half splitting mixing width_pos change_pos
+  have error_pos : 0 < Rat.abs (widthPopulation D s delta width p0 n - 1 / 2) :=
+    Rat.abs_pos_iff.mpr (by grind)
+  have rate_lt : 1 - 2 * widthJump D s (width n) delta < 1 := by grind
+  rw [widthPopulation, popStep_offset, rat_abs_mul, Rat.abs_of_nonneg (by grind : 0 ≤
+    1 - 2 * widthJump D s (width n) delta)]
+  simpa only [Rat.one_mul] using Rat.mul_lt_mul_of_pos_right rate_lt error_pos
+
+/-- The centered population after a varying-width schedule is the initial
+offset multiplied by the exact product of the stepwise factors. -/
+theorem width_population_offset_product (D s delta : Rat) (width : Nat → Rat) (p0 : Rat) (n : Nat) :
+    widthPopulation D s delta width p0 n - 1 / 2 =
+      ((List.range n).foldl
+        (fun product i => product * (1 - 2 * widthJump D s (width i) delta)) 1) *
+        (p0 - 1 / 2) := by
+  induction n with
+  | zero => simp [widthPopulation]
+  | succ n ih =>
+    rw [widthPopulation, popStep_offset, ih, List.range_succ, List.foldl_append]
+    simp only [List.foldl_cons, List.foldl_nil]
     grind
-  have factor_lt : 1 - 2 * widthJump D s ceiling delta < 1 := by grind
-  have strict := (Rat.mul_lt_mul_right positive).mpr factor_lt
-  rw [Rat.one_mul] at strict
-  have next := width_population_offset_step (p0 := p0) splitting mixing change_pos lower upper n
-  grind
 
 /-- The population's distance to the equal split obeys a uniform geometric
 bound determined by the ceiling on the interface width. -/
 theorem width_population_geometric_decay {D s delta ceiling : Rat} {width : Nat → Rat} (p0 : Rat)
     (splitting : 0 < D) (mixing : 0 < s) (change_pos : 0 < delta)
     (lower : ∀ n, sigmaStar D s delta ≤ width n) (upper : ∀ n, width n ≤ ceiling) (n : Nat) :
-    absR (widthPopulation D s delta width p0 n - 1 / 2) ≤
-      powR (1 - 2 * widthJump D s ceiling delta) n * absR (p0 - 1 / 2) := by
+    Rat.abs (widthPopulation D s delta width p0 n - 1 / 2) ≤
+      (1 - 2 * widthJump D s ceiling delta) ^ n * Rat.abs (p0 - 1 / 2) := by
   have bounds := width_jump_bounds splitting mixing change_pos (lower 0) (upper 0)
   have rate_nonneg : 0 ≤ 1 - 2 * widthJump D s ceiling delta := by grind
   induction n with
   | zero =>
-    rw [widthPopulation, powR_zero, Rat.one_mul]
+    rw [widthPopulation, Rat.pow_zero, Rat.one_mul]
     exact Rat.le_refl
   | succ n ih =>
     have step := width_population_offset_step (p0 := p0) splitting mixing change_pos lower upper n
-    rw [powR_succ, Rat.mul_assoc]
-    exact Rat.le_trans step (Rat.mul_le_mul_of_nonneg_left ih rate_nonneg)
+    have prior := Rat.mul_le_mul_of_nonneg_left ih rate_nonneg
+    rw [Rat.pow_succ, Rat.mul_comm ((1 - 2 * widthJump D s ceiling delta) ^ n)
+      (1 - 2 * widthJump D s ceiling delta), Rat.mul_assoc]
+    exact Rat.le_trans step prior
+
+/-- The constant schedule at the ceiling attains the uniform error bound. -/
+theorem width_population_ceiling_exact {D s delta ceiling : Rat} (p0 : Rat)
+    (splitting : 0 < D) (mixing : 0 < s) (change_pos : 0 < delta)
+    (threshold : sigmaStar D s delta ≤ ceiling) (n : Nat) :
+    Rat.abs (widthPopulation D s delta (fun _ => ceiling) p0 n - 1 / 2) =
+      (1 - 2 * widthJump D s ceiling delta) ^ n * Rat.abs (p0 - 1 / 2) := by
+  have step_eq : widthPopulation D s delta (fun _ => ceiling) p0 n =
+      popIter (widthJump D s ceiling delta) p0 n := by
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [widthPopulation, popIter_succ, ih]
+  have quarter := (width_jump_bounds splitting mixing change_pos threshold (Rat.le_refl)).2.2
+  rw [step_eq, popIter_abs_offset, Rat.abs_of_nonneg
+    (by grind : 0 ≤ 1 - 2 * widthJump D s ceiling delta)]
 
 /-- The width-dependent trajectory stays in the population interval and
 eventually remains within every positive tolerance of the equal split. -/
@@ -416,7 +435,7 @@ theorem width_population_physical_convergence {D s delta ceiling p0 : Rat} {widt
     (initial_nonneg : 0 ≤ p0) (initial_le_one : p0 ≤ 1) :
     (∀ n, 0 ≤ widthPopulation D s delta width p0 n ∧ widthPopulation D s delta width p0 n ≤ 1) ∧
       (∀ tolerance : Rat, 0 < tolerance → ∃ start : Nat, ∀ n, start ≤ n →
-        absR (widthPopulation D s delta width p0 n - 1 / 2) < tolerance) := by
+        Rat.abs (widthPopulation D s delta width p0 n - 1 / 2) < tolerance) := by
   constructor
   · intro n
     induction n with
@@ -429,16 +448,16 @@ theorem width_population_physical_convergence {D s delta ceiling p0 : Rat} {widt
     have bounds := width_jump_bounds splitting mixing change_pos (lower 0) (upper 0)
     have rate_nonneg : 0 ≤ rate := by dsimp [rate]; grind
     have rate_lt_one : rate < 1 := by dsimp [rate]; grind
-    obtain ⟨start, enough⟩ := powR_tendsto_zero rate_nonneg rate_lt_one tolerance_pos
-    have initial_error : absR (p0 - 1 / 2) ≤ 1 := by
+    obtain ⟨start, enough⟩ := rat_pow_tendsto_zero rate_nonneg rate_lt_one tolerance_pos
+    have initial_error : Rat.abs (p0 - 1 / 2) ≤ 1 := by
       by_cases above : 0 ≤ p0 - 1 / 2
-      · rw [absR_of_nonneg above]
+      · rw [Rat.abs_of_nonneg above]
         grind
-      · rw [absR_of_nonpos (by grind)]
+      · rw [Rat.abs_of_nonpos (by grind)]
         grind
     have first := width_population_geometric_decay p0 splitting mixing change_pos lower upper start
-    have first_lt : absR (widthPopulation D s delta width p0 start - 1 / 2) < tolerance := by
-      have product := Rat.mul_le_mul_of_nonneg_left initial_error (powR_nonneg rate_nonneg start)
+    have first_lt : Rat.abs (widthPopulation D s delta width p0 start - 1 / 2) < tolerance := by
+      have product := Rat.mul_le_mul_of_nonneg_left initial_error (Rat.pow_nonneg (n := start) rate_nonneg)
       rw [Rat.mul_one] at product
       have bounded := Rat.le_trans first product
       grind
@@ -451,7 +470,7 @@ theorem width_population_physical_convergence {D s delta ceiling p0 : Rat} {widt
       have next := width_population_offset_step (p0 := p0) splitting mixing change_pos lower upper
         (start + extra)
       have shrinks := Rat.mul_le_mul_of_nonneg_right (Rat.le_of_lt rate_lt_one)
-        (absR_nonneg (widthPopulation D s delta width p0 (start + extra) - 1 / 2))
+        (Rat.abs_nonneg (x := widthPopulation D s delta width p0 (start + extra) - 1 / 2))
       rw [Rat.one_mul] at shrinks
       have bounded := Rat.le_trans next shrinks
       grind

@@ -40,8 +40,6 @@ theorem ramp_eventually_below {A0 d x : Rat}
   refine ⟨n, ?_⟩
   unfold rampPotential
   rw [Rat.div_lt_iff hd] at hn
-  have hmul := (Rat.mul_lt_mul_right hd).mpr hn
-  have he : (A0 - x) / d * d = A0 - x := by grind
   grind
 
 theorem ramp_eventually_le {A0 d x : Rat}
@@ -118,22 +116,11 @@ theorem driven_step_unique {D c A0 d : Rat}
     d = A0 - resonancePotential D c := by
   unfold rampPotential at h; grind
 
-theorem driven_density_attains {D c k : Rat}
-    (hk : k ≠ 0) :
-    matterPotential k (resonanceDensity D c k)
-      = resonancePotential D c :=
-  resonanceDensity_potential hk
-
 theorem driven_density_unique {D c k rho : Rat}
-    (hk : 0 < k)
+    (hk : k ≠ 0)
     (h : matterPotential k rho = resonancePotential D c) :
     rho = resonanceDensity D c k :=
   (density_at_resonance_iff hk).mp h
-
-theorem driven_sigma_attains {D s delta : Rat}
-    (hD : 0 < D) (hs : 0 < s) (hdel : 0 < delta) :
-    adiabaticGamma D s (sigmaStar D s delta) delta = 1 :=
-  gamma_at_sigmaStar hD hs hdel
 
 theorem driven_sigma_unique {D s sigma delta : Rat}
     (hD : 0 < D) (hs : 0 < s) (hdel : 0 < delta)
@@ -161,8 +148,6 @@ theorem sigmaIter_eventually_ge {sigma0 d x : Rat}
   refine ⟨n, ?_⟩
   unfold sigmaIter
   rw [Rat.div_lt_iff hd] at hn
-  have hmul := (Rat.mul_lt_mul_right hd).mpr hn
-  have he : (x - sigma0) / d * d = x - sigma0 := by grind
   grind
 
 theorem gamma_eventually_ge_one {D s sigma0 d delta : Rat}
@@ -181,9 +166,9 @@ theorem gamma_eventually_gt {D s sigma0 d delta x : Rat}
       x < adiabaticGamma D s (sigmaIter sigma0 d n) delta := by
   obtain ⟨m, hm⟩ := sigmaIter_eventually_ge
     (sigma0 := sigma0) (d := d)
-    (x := sigmaStar D s delta * (absR x + 1)) hd
+    (x := sigmaStar D s delta * (Rat.abs x + 1)) hd
   refine ⟨m, ?_⟩
-  have hgamma2 : absR x + 1 ≤ adiabaticGamma D s
+  have hgamma2 : Rat.abs x + 1 ≤ adiabaticGamma D s
       (sigmaIter sigma0 d m) delta := by
     unfold adiabaticGamma sigmaStar at *
     have hpos : 0 < (D * s) * (D * s) :=
@@ -192,62 +177,61 @@ theorem gamma_eventually_gt {D s sigma0 d delta x : Rat}
     have hmul := Rat.mul_le_mul_of_nonneg_left hm
       (by grind : (0 : Rat) ≤ (D * s) * (D * s))
     have he : (D * s) * (D * s)
-        * (delta / ((D * s) * (D * s)) * (absR x + 1))
-        = delta * (absR x + 1) := by
+        * (delta / ((D * s) * (D * s)) * (Rat.abs x + 1))
+        = delta * (Rat.abs x + 1) := by
       have hne : (D * s) * (D * s) ≠ 0 := by grind
       grind
     grind
-  have hx := le_absR x
+  have hx := le_rat_abs x
   grind
 
 theorem survival_tolerance {J p0 eps : Rat}
     (hJ0 : 0 < J) (hJ1 : J < 1 / 2) (heps : 0 < eps) :
-    ∃ n : Nat, absR (popIter J p0 n - 1 / 2) < eps := by
+    ∃ n : Nat, Rat.abs (popIter J p0 n - 1 / 2) < eps := by
   by_cases hp : p0 = 1 / 2
-  · exact ⟨0, by rw [popIter_zero, hp]; grind [absR]⟩
-  · have hfac0 : 0 ≤ absR (1 - 2 * J) := absR_nonneg _
-    have hfac1 : absR (1 - 2 * J) < 1 := by
-      rw [absR_of_nonneg (by grind)]; grind
-    have hoff : 0 < absR (p0 - 1 / 2) := by
-      have hne : absR (p0 - 1 / 2) ≠ 0 := by
+  · exact ⟨0, by rw [popIter_zero, hp]; grind [Rat.abs]⟩
+  · have hfac0 : 0 ≤ Rat.abs (1 - 2 * J) := Rat.abs_nonneg
+    have hfac1 : Rat.abs (1 - 2 * J) < 1 := by
+      rw [Rat.abs_of_nonneg (by grind)]; grind
+    have hoff : 0 < Rat.abs (p0 - 1 / 2) := by
+      have hne : Rat.abs (p0 - 1 / 2) ≠ 0 := by
         intro hc
-        have := absR_eq_zero.mp hc
+        have := Rat.abs_eq_zero_iff.mp hc
         grind
-      have := absR_nonneg (p0 - 1 / 2)
+      have := Rat.abs_nonneg (x := p0 - 1 / 2)
       grind
-    obtain ⟨n, hn⟩ := powR_tendsto_zero hfac0 hfac1
-      (eps := eps / absR (p0 - 1 / 2))
+    obtain ⟨n, hn⟩ := rat_pow_tendsto_zero hfac0 hfac1
+      (eps := eps / Rat.abs (p0 - 1 / 2))
       (div_pos_of_pos_of_pos heps hoff)
     refine ⟨n, ?_⟩
     rw [popIter_abs_offset]
     have hmul := (Rat.mul_lt_mul_right hoff).mpr hn
-    have he : eps / absR (p0 - 1 / 2)
-        * absR (p0 - 1 / 2) = eps := by grind
+    have he : eps / Rat.abs (p0 - 1 / 2)
+        * Rat.abs (p0 - 1 / 2) = eps := by grind
     grind
 
 theorem survival_finite_exact_forces {J p0 : Rat}
-    {n : Nat} (_hn : 0 < n)
+    {n : Nat}
     (h : popIter J p0 n = 1 / 2) :
     p0 = 1 / 2 ∨ J = 1 / 2 := by
   have hoff := popIter_offset J p0 n
   rw [h] at hoff
-  have h1 : powR (1 - 2 * J) n * (p0 - 1 / 2) = 0 := by
+  have h1 : (1 - 2 * J) ^ n * (p0 - 1 / 2) = 0 := by
     grind
   cases Rat.mul_eq_zero.mp h1 with
   | inl h2 =>
     right
     by_cases hJ : (1 : Rat) - 2 * J = 0
     · grind
-    · exact absurd h2 (powR_ne_zero hJ n)
+    · exact absurd h2 (rat_pow_ne_zero hJ n)
   | inr h2 =>
     left; grind
 
 theorem survival_never_exact {J p0 : Rat}
-    (hp : p0 ≠ 1 / 2) (hJ : J ≠ 1 / 2) {n : Nat}
-    (hn : 0 < n) :
+    (hp : p0 ≠ 1 / 2) (hJ : J ≠ 1 / 2) {n : Nat} :
     popIter J p0 n ≠ 1 / 2 := by
   intro h
-  cases survival_finite_exact_forces hn h with
+  cases survival_finite_exact_forces h with
   | inl h1 => exact hp h1
   | inr h1 => exact hJ h1
 
@@ -327,9 +311,9 @@ theorem driven_attainment {D c s k A0 p target delta : Rat}
           → J = (target - p) / (1 - 2 * p)) := by
   refine ⟨driven_step_attains,
     fun d hd => driven_step_unique hd,
-    driven_density_attains (by grind),
-    fun rho hr => driven_density_unique hk hr,
-    driven_sigma_attains hD hs hdel,
+    resonanceDensity_potential (by grind),
+    fun rho hr => driven_density_unique (by grind) hr,
+    gamma_at_sigmaStar hD hs hdel,
     fun sigma hsig => driven_sigma_unique hD hs hdel hsig,
     driven_jump_attains hp,
     fun J hJ => driven_jump_unique hp hJ⟩
@@ -337,10 +321,10 @@ theorem driven_attainment {D c s k A0 p target delta : Rat}
 theorem survival_attainment {J p0 eps : Rat}
     (hJ0 : 0 < J) (hJ1 : J < 1 / 2) (heps : 0 < eps)
     (hp : p0 ≠ 1 / 2) :
-    (∃ n : Nat, absR (popIter J p0 n - 1 / 2) < eps)
+    (∃ n : Nat, Rat.abs (popIter J p0 n - 1 / 2) < eps)
       ∧ (∀ n : Nat, 0 < n → popIter J p0 n ≠ 1 / 2)
-      ∧ (∀ n : Nat, absR (popIter J p0 (n + 1) - 1 / 2)
-          < absR (popIter J p0 n - 1 / 2)) := by
+      ∧ (∀ n : Nat, Rat.abs (popIter J p0 (n + 1) - 1 / 2)
+          < Rat.abs (popIter J p0 n - 1 / 2)) := by
   refine ⟨survival_tolerance hJ0 hJ1 heps,
-    fun n hn => survival_never_exact hp (by grind) hn,
+    fun n _ => survival_never_exact (n := n) hp (by grind),
     fun n => popIter_offset_strict_shrink hJ0 hJ1 hp n⟩

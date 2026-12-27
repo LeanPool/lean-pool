@@ -40,7 +40,7 @@ public section
 
 /-- Density ramp at declared density step. -/
 @[expose] def rampDensity (rho0 d : Rat) (n : Nat) : Rat :=
-  rho0 - n * d
+  rampPotential rho0 d n
 
 /-- One population step at declared jump fraction. -/
 @[expose] def popStep (J p : Rat) : Rat :=
@@ -89,27 +89,24 @@ theorem rampPotential_le_start {A0 d : Rat}
     (hd : 0 ≤ d) (n : Nat) :
     rampPotential A0 d n ≤ A0 := by
   unfold rampPotential
-  have h := Rat.mul_nonneg (nat_cast_nonneg n) hd
+  have h := Rat.mul_nonneg (Rat.natCast_nonneg (a := n)) hd
   grind
 
 theorem rampPotential_lt_start {A0 d : Rat}
     (hd : 0 < d) {n : Nat} (hn : 0 < n) :
     rampPotential A0 d n < A0 := by
   unfold rampPotential
-  have h := Rat.mul_pos (nat_cast_pos hn) hd
+  have h := Rat.mul_pos (Rat.natCast_pos.mpr hn) hd
   grind
 
 theorem rampDensity_zero (rho0 d : Rat) :
     rampDensity rho0 d 0 = rho0 := by
-  unfold rampDensity; grind
+  exact rampPotential_zero rho0 d
 
 theorem rampDensity_succ (rho0 d : Rat) (n : Nat) :
     rampDensity rho0 d (n + 1)
       = rampDensity rho0 d n - d := by
-  unfold rampDensity
-  have hcast : (((n + 1 : Nat)) : Rat) = (n : Rat) + 1 := by
-    simp
-  rw [hcast]; grind
+  exact rampPotential_succ rho0 d n
 
 theorem ramp_potential_of_density (k rho0 d : Rat)
     (n : Nat) :
@@ -214,20 +211,34 @@ theorem popIter_succ (J p0 : Rat) (n : Nat) :
     popIter J p0 (n + 1) = popStep J (popIter J p0 n) :=
   rfl
 
+/-- Iterating the jump on complementary populations is the pooled relaxation. -/
+theorem popIter_relax (J p0 : Rat) (n : Nat) :
+    (popIter J p0 n, 1 - popIter J p0 n) = PreparedStability.relaxIter (2 * J) n (p0, 1 - p0) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [popIter_succ, PreparedStability.relaxIter_succ, ← ih]
+    exact popStep_relax J (popIter J p0 n)
+
+private theorem geomPow_eq_pow (r : Rat) (n : Nat) :
+    PreparedStability.geomPow r n = r ^ n := by
+  induction n with
+  | zero => rw [PreparedStability.geomPow_zero, Rat.pow_zero]
+  | succ n ih => rw [PreparedStability.geomPow_succ, Rat.pow_succ, ih, Rat.mul_comm]
+
 theorem popIter_closed (J p0 : Rat) (n : Nat) :
     popIter J p0 n
-      = 1 / 2 + powR (1 - 2 * J) n * (p0 - 1 / 2) := by
-  induction n with
-  | zero => grind [popIter, powR]
-  | succ k ih =>
-    have h := popStep_offset J (popIter J p0 k)
-    rw [ih] at h
-    rw [popIter_succ, powR_succ]
-    grind
+      = 1 / 2 + (1 - 2 * J) ^ n * (p0 - 1 / 2) := by
+  have bridge := congrArg Prod.fst (popIter_relax J p0 n)
+  have pooled := PreparedStability.relaxIter_fst (2 * J) p0 (1 - p0) n
+  rw [geomPow_eq_pow] at pooled
+  change popIter J p0 n = (PreparedStability.relaxIter (2 * J) n (p0, 1 - p0)).1 at bridge
+  rw [bridge, pooled]
+  grind
 
 theorem popIter_offset (J p0 : Rat) (n : Nat) :
     popIter J p0 n - 1 / 2
-      = powR (1 - 2 * J) n * (p0 - 1 / 2) := by
+      = (1 - 2 * J) ^ n * (p0 - 1 / 2) := by
   rw [popIter_closed]; grind
 
 theorem popIter_complement (J p0 : Rat) (n : Nat) :
@@ -244,12 +255,9 @@ theorem popIter_at_half (J : Rat) (n : Nat) :
 
 theorem popIter_zero_jump (p0 : Rat) (n : Nat) :
     popIter 0 p0 n = p0 := by
-  rw [popIter_closed]
-  have h : powR (1 - 2 * (0 : Rat)) n = 1 := by
-    induction n with
-    | zero => grind [powR]
-    | succ k ih => rw [powR_succ, ih]; grind
-  rw [h]; grind
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [popIter_succ, popStep_at_zero_jump, ih]
 
 theorem popIter_half_jump {p0 : Rat} {n : Nat}
     (hn : 0 < n) :
@@ -260,28 +268,28 @@ theorem popIter_half_jump {p0 : Rat} {n : Nat}
     rw [popIter_succ, popStep_at_half_jump]
 
 theorem popIter_abs_offset (J p0 : Rat) (n : Nat) :
-    absR (popIter J p0 n - 1 / 2)
-      = powR (absR (1 - 2 * J)) n * absR (p0 - 1 / 2) := by
-  rw [popIter_offset, absR_mul, powR_abs]
+    Rat.abs (popIter J p0 n - 1 / 2)
+      = (Rat.abs (1 - 2 * J)) ^ n * Rat.abs (p0 - 1 / 2) := by
+  rw [popIter_offset, rat_abs_mul, rat_abs_pow]
 
 theorem popIter_offset_strict_shrink {J p0 : Rat}
     (hJ0 : 0 < J) (hJ1 : J < 1 / 2) (hp : p0 ≠ 1 / 2)
     (n : Nat) :
-    absR (popIter J p0 (n + 1) - 1 / 2)
-      < absR (popIter J p0 n - 1 / 2) := by
-  rw [popIter_abs_offset, popIter_abs_offset, powR_succ]
-  have hfac : 0 < absR (1 - 2 * J) := by
-    rw [absR_of_nonneg (by grind)]; grind
-  have hfac1 : absR (1 - 2 * J) < 1 := by
-    rw [absR_of_nonneg (by grind)]; grind
-  have hpos : 0 < powR (absR (1 - 2 * J)) n
-      * absR (p0 - 1 / 2) := by
-    apply Rat.mul_pos (powR_pos hfac n)
-    have hne : absR (p0 - 1 / 2) ≠ 0 := by
+    Rat.abs (popIter J p0 (n + 1) - 1 / 2)
+      < Rat.abs (popIter J p0 n - 1 / 2) := by
+  rw [popIter_abs_offset, popIter_abs_offset, Rat.pow_succ]
+  have hfac : 0 < Rat.abs (1 - 2 * J) := by
+    rw [Rat.abs_of_nonneg (by grind)]; grind
+  have hfac1 : Rat.abs (1 - 2 * J) < 1 := by
+    rw [Rat.abs_of_nonneg (by grind)]; grind
+  have hpos : 0 < (Rat.abs (1 - 2 * J)) ^ n
+      * Rat.abs (p0 - 1 / 2) := by
+    apply Rat.mul_pos (Rat.pow_pos (n := n) hfac)
+    have hne : Rat.abs (p0 - 1 / 2) ≠ 0 := by
       intro hc
-      have := absR_eq_zero.mp hc
+      have := Rat.abs_eq_zero_iff.mp hc
       grind
-    have := absR_nonneg (p0 - 1 / 2)
+    have := Rat.abs_nonneg (x := p0 - 1 / 2)
     grind
   have hmul := (Rat.mul_lt_mul_right hpos).mpr hfac1
   grind
@@ -307,7 +315,7 @@ theorem sigmaIter_pos {sigma0 d : Rat}
     (h0 : 0 < sigma0) (hd : 0 ≤ d) (n : Nat) :
     0 < sigmaIter sigma0 d n := by
   unfold sigmaIter
-  have h := Rat.mul_nonneg (nat_cast_nonneg n) hd
+  have h := Rat.mul_nonneg (Rat.natCast_nonneg (a := n)) hd
   grind
 
 theorem sigmaIter_add (sigma0 d : Rat) (m n : Nat) :
@@ -382,12 +390,12 @@ theorem density_ramp_evolution {D c s A0 d : Rat}
 theorem population_jump_evolution {J p0 : Rat} (n : Nat) :
     popIter J p0 0 = p0
       ∧ popIter J p0 n
-        = 1 / 2 + powR (1 - 2 * J) n * (p0 - 1 / 2)
+        = 1 / 2 + (1 - 2 * J) ^ n * (p0 - 1 / 2)
       ∧ popIter J p0 n + popIter J (1 - p0) n = 1
       ∧ popIter J (1 / 2) n = 1 / 2
       ∧ popIter 0 p0 n = p0
-      ∧ absR (popIter J p0 n - 1 / 2)
-        = powR (absR (1 - 2 * J)) n * absR (p0 - 1 / 2) := by
+      ∧ Rat.abs (popIter J p0 n - 1 / 2)
+        = (Rat.abs (1 - 2 * J)) ^ n * Rat.abs (p0 - 1 / 2) := by
   refine ⟨popIter_zero J p0,
     popIter_closed J p0 n,
     popIter_conservation J p0 n,

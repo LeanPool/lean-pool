@@ -7,7 +7,6 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.NeutrinoDensityResonance.Basic
-public import LeanPool.NeutrinoDensityResonance.Evolution
 
 /-! # Regimes: sign, side obstruction, identification,
 width comparison
@@ -132,7 +131,7 @@ theorem matter_density_from_signed_cosine {D c s k rho gap : Rat}
       cosM D c (matterPotential k rho) gap * cosM D c (matterPotential k rho) gap =
         cosSqM D c s (matterPotential k rho) := by
   have gap_ne : gap ≠ 0 := by grind
-  refine ⟨?_, cosM_sq gap_square gap_ne⟩
+  refine ⟨?_, cosM_sq gap_square⟩
   rw [← density_from_cosM (D := D) (c := c) gap_ne]
   unfold matterPotential
   grind
@@ -161,13 +160,6 @@ theorem anti_density_no_resonance {D c k rho : Rat}
       ≠ 0 :=
   anti_no_resonance hD hc (matterPotential_pos hk hrho)
 
-theorem width_comparison_gamma {D s sigma1 sigma2 delta : Rat}
-    (hD : 0 < D) (hs : 0 < s) (hdel : 0 < delta)
-    (h : sigma1 < sigma2) :
-    adiabaticGamma D s sigma1 delta
-      < adiabaticGamma D s sigma2 delta :=
-  gamma_mono_sigma hD hs hdel h
-
 theorem width_comparison_jump {D s sigma1 sigma2 delta : Rat}
     (hD : 0 < D) (hs : 0 < s) (h1 : 0 < sigma1)
     (hdel : 0 < delta) (h : sigma1 < sigma2) :
@@ -176,13 +168,6 @@ theorem width_comparison_jump {D s sigma1 sigma2 delta : Rat}
   apply jumpBound_antitone
   · have hg := gamma_pos hD hs h1 hdel; grind
   · exact gamma_mono_sigma hD hs hdel h
-
-theorem delta_comparison_gamma {D s sigma delta1 delta2 : Rat}
-    (hD : 0 < D) (hs : 0 < s) (hsig : 0 < sigma)
-    (hd1 : 0 < delta1) (h : delta1 < delta2) :
-    adiabaticGamma D s sigma delta2
-      < adiabaticGamma D s sigma delta1 :=
-  gamma_mono_delta hD hs hsig hd1 h
 
 theorem delta_comparison_jump {D s sigma delta1 delta2 : Rat}
     (hD : 0 < D) (hs : 0 < s) (hsig : 0 < sigma)
@@ -208,43 +193,20 @@ theorem gamma_regimes {D s sigma delta : Rat}
         → adiabaticGamma D s sigma delta = 1
           ∧ jumpBound (adiabaticGamma D s sigma delta)
             = 1 / 2) := by
-  have hg := gamma_pos hD hs hsig hdel
-  refine ⟨fun h => ⟨(gamma_lt_one_iff hD hs hdel).mpr h, ?_⟩,
-    fun h => ⟨?_, ?_⟩,
-    fun h => ⟨(gamma_eq_one_iff hD hs hdel).mpr h, ?_⟩⟩
-  · have hlt := (gamma_lt_one_iff hD hs hdel).mpr h
-    have := jumpBound_antitone (g1 := adiabaticGamma
-      D s sigma delta) (g2 := 1) (by grind) hlt
-    rw [jumpBound_at_one] at this
-    exact this
-  · have h1 := gamma_mono_sigma hD hs hdel h
-    rw [gamma_at_sigmaStar hD hs hdel] at h1
-    exact h1
-  · have hge : sigmaStar D s delta ≤ sigma := by grind
-    have hle := (jumpBound_le_half_iff (by grind :
-      (0 : Rat) ≤ adiabaticGamma D s sigma delta)).mpr
-      ((gamma_ge_one_iff hD hs hdel).mpr hge)
-    by_cases he : jumpBound (adiabaticGamma D s sigma delta)
-        = 1 / 2
-    · exfalso
-      have hgamma : adiabaticGamma D s sigma delta = 1 := by
-        by_cases hg1 : adiabaticGamma D s sigma delta = 1
-        · exact hg1
-        · exfalso
-          have hgt : 1 < adiabaticGamma D s sigma delta := by
-            have h1 := gamma_mono_sigma hD hs hdel h
-            rw [gamma_at_sigmaStar hD hs hdel] at h1
-            exact h1
-          have := jumpBound_antitone (g1 := (1 : Rat))
-            (g2 := adiabaticGamma D s sigma delta)
-            (by grind) hgt
-          rw [jumpBound_at_one] at this
-          grind
-      have := (gamma_eq_one_iff hD hs hdel).mp hgamma
-      grind
-    · grind
-  · rw [(gamma_eq_one_iff hD hs hdel).mpr h,
-      jumpBound_at_one]
+  refine ⟨?_, ?_, ?_⟩
+  · intro h
+    have hlt := (gamma_lt_one_iff hD hs hdel).mpr h
+    have hgamma := gamma_pos hD hs hsig hdel
+    refine ⟨hlt, ?_⟩
+    simpa only [jumpBound_at_one] using jumpBound_antitone (by grind) hlt
+  · intro h
+    have hgt := gamma_mono_sigma hD hs hdel h
+    rw [gamma_at_sigmaStar hD hs hdel] at hgt
+    refine ⟨hgt, ?_⟩
+    simpa only [jumpBound_at_one] using jumpBound_antitone (by decide) hgt
+  · intro h
+    rw [(gamma_eq_one_iff hD hs hdel).mpr h, jumpBound_at_one]
+    exact ⟨rfl, rfl⟩
 
 theorem sinSqM_far_bound {D c s A : Rat}
     (hD : 0 < D) (hs : 0 < s)
@@ -293,7 +255,6 @@ theorem antineutrino_sign_obstruction {D c s k rho A : Rat}
     sinSqM_at_resonance hD hs⟩
 
 theorem resonance_side_obstruction {D c s A : Rat}
-    (hD : 0 < D) (hs : 0 < s)
     (h : A ≠ resonancePotential D c) :
     sinSqM D c s (2 * resonancePotential D c - A)
         = sinSqM D c s A
@@ -309,8 +270,6 @@ theorem resonance_side_obstruction {D c s A : Rat}
             = 2 * resonancePotential D c - A)
       ∧ (¬ ∃ f : Rat → Rat,
           ∀ x : Rat, f (sinSqM D c s x) = x) := by
-  have _hD := hD
-  have _hs := hs
   refine ⟨sinSqM_mirror D c s A,
     gapSq_mirror D c s A,
     mirror_distinct h,
@@ -318,7 +277,7 @@ theorem resonance_side_obstruction {D c s A : Rat}
     side_obstruction_sinSqM h⟩
 
 theorem density_identification_from_cos {D c s A gap : Rat}
-    (hD : 0 < D) (hs : 0 < s) (hgap : 0 < gap)
+    (hgap : 0 < gap)
     (hgapSq : gap * gap = gapSq D c s A) :
     A = resonancePotential D c - cosM D c A gap * gap
       ∧ cosM D c A gap * cosM D c A gap = cosSqM D c s A
@@ -327,10 +286,8 @@ theorem density_identification_from_cos {D c s A gap : Rat}
       ∧ (resonancePotential D c < A → cosM D c A gap < 0)
       ∧ cosM D c (2 * resonancePotential D c - A) gap
         = -cosM D c A gap := by
-  have _hD := hD
-  have _hs := hs
   refine ⟨potential_from_cosM (by grind),
-    cosM_sq hgapSq (by grind),
+    cosM_sq hgapSq,
     cosM_eq_zero_iff (by grind),
     fun h => cosM_sign_below hgap h,
     fun h => cosM_sign_above hgap h,

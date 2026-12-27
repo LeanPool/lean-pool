@@ -42,7 +42,10 @@ Main declarations: `LeanPool.NeutrinoDensityResonance.known_msw_relations`,
   `LeanPool.NeutrinoDensityResonance.width_jump_bounds`,
   `LeanPool.NeutrinoDensityResonance.width_population_strict_decay`,
   `LeanPool.NeutrinoDensityResonance.width_population_geometric_decay`,
-  `LeanPool.NeutrinoDensityResonance.width_population_physical_convergence`
+  `LeanPool.NeutrinoDensityResonance.width_population_physical_convergence`,
+  `LeanPool.NeutrinoDensityResonance.driven_jump_admissible_iff`,
+  `LeanPool.NeutrinoDensityResonance.width_population_offset_product`,
+  `LeanPool.NeutrinoDensityResonance.width_population_ceiling_exact`
 Tags: mathematical-physics, neutrino, interface, falsification
 MSC: 81V35, 85A05
 -/
@@ -50,15 +53,17 @@ MSC: 81V35, 85A05
 /-!
 ## Mathematical overview
 
-Exact rational matter-mixing relations and a candidate population model. With positive vacuum
-term and positive matter potential, reversing the matter-potential sign prevents antineutrino
-resonance. Signed cosine recovers potential given a positive rational gap with the prescribed
-square. Density recovery also requires known nonzero coupling. The algebraic ramp can overshoot
-and the unrestricted driven jump can leave the admissible interval. The model selects half the
-width score as the jump. Fixed positive width gives exact contraction. Widths varying between
-the threshold and a finite ceiling preserve populations in the unit interval and give uniform
-geometric convergence. The Particle Data Group supplies the conventional matter-mixing
-relations.
+Exact rational matter-mixing relations and a candidate population model. With positive
+vacuum scale and mixing input, maximal mixing occurs exactly at resonance. Positive vacuum
+term and matter potential exclude antineutrino resonance after the potential changes sign.
+Signed cosine recovers the potential from a supplied positive rational gap with the prescribed
+square, and density recovery requires known nonzero coupling. The algebraic ramp can overshoot;
+from below one half, the model jump is admissible exactly for targets in the closed interval
+from the initial population to one half. The jump is half the width score. With positive vacuum
+scale, mixing input and potential change, the width schedule gives an exact product of step
+factors. Widths between the threshold and a finite ceiling give a uniform geometric
+bound attained by the constant ceiling schedule. The Particle Data Group supplies the
+conventional matter-mixing relations.
 
 The conventional gap, mixing and sign formulas are credited to Section 14.5 of the Particle Data Group
 neutrino review, equations (14.58) and (14.60)–(14.63). Joseph Bolle’s background paper is archived

@@ -69,16 +69,10 @@ theorem kill_ramp_rising {A0 d : Rat} (hd : 0 < d)
 theorem kill_offset_growing {J p0 : Rat}
     (hJ0 : 0 < J) (hJ1 : J < 1 / 2) (hp : p0 ≠ 1 / 2)
     (n : Nat) :
-    ¬ absR (popIter J p0 n - 1 / 2)
-      ≤ absR (popIter J p0 (n + 1) - 1 / 2) := by
+    ¬ Rat.abs (popIter J p0 n - 1 / 2)
+      ≤ Rat.abs (popIter J p0 (n + 1) - 1 / 2) := by
   have h := popIter_offset_strict_shrink hJ0 hJ1 hp n
   grind
-
-theorem kill_finite_exact_arrival {J p0 : Rat}
-    (hp : p0 ≠ 1 / 2) (hJ : J ≠ 1 / 2) {n : Nat}
-    (hn : 0 < n) :
-    popIter J p0 n ≠ 1 / 2 :=
-  survival_never_exact hp hJ hn
 
 theorem kill_wider_less_adiabatic {D s sigma1 sigma2 delta : Rat}
     (hD : 0 < D) (hs : 0 < s) (hdel : 0 < delta)
@@ -97,12 +91,6 @@ theorem kill_jump_rising_with_width
   have hlt := width_comparison_jump hD hs h1 hdel h
   grind
 
-theorem kill_side_recovery {D c s A : Rat}
-    (h : A ≠ resonancePotential D c) :
-    ¬ ∃ f : Rat → Rat,
-      ∀ x : Rat, f (sinSqM D c s x) = x :=
-  side_obstruction_sinSqM h
-
 /-! ## Main results: falsification and capstone -/
 
 theorem falsification_kill_criteria {D c s A A0 d J p0
@@ -118,8 +106,8 @@ theorem falsification_kill_criteria {D c s A A0 d J p0
       ∧ antiPotential A ≠ resonancePotential D c
       ∧ (¬ rampPotential A0 d n
           ≤ rampPotential A0 d (n + 1))
-      ∧ (¬ absR (popIter J p0 n - 1 / 2)
-          ≤ absR (popIter J p0 (n + 1) - 1 / 2))
+      ∧ (¬ Rat.abs (popIter J p0 n - 1 / 2)
+          ≤ Rat.abs (popIter J p0 (n + 1) - 1 / 2))
       ∧ (∀ m : Nat, 0 < m → popIter J p0 m ≠ 1 / 2)
       ∧ (¬ adiabaticGamma D s sigma2 delta
           ≤ adiabaticGamma D s sigma1 delta)
@@ -133,18 +121,17 @@ theorem falsification_kill_criteria {D c s A A0 d J p0
     kill_antineutrino_resonance hD hc hA,
     kill_ramp_rising hd n,
     kill_offset_growing hJ0 hJ1 hp n,
-    fun m hm => kill_finite_exact_arrival hp
-      (by grind) hm,
+    fun m _ => survival_never_exact (n := m) hp (by grind),
     kill_wider_less_adiabatic hD hs hdel hsigma,
     kill_jump_rising_with_width hD hs h1 hdel hsigma,
-    kill_side_recovery hoff⟩
+    side_obstruction_sinSqM hoff⟩
 
 theorem capstone_neutrino_density_resonance {D c s k A0 d
     J p0 sigma delta eps : Rat}
     (hD : 0 < D) (hc : 0 < c) (hs : 0 < s) (hk : 0 < k)
     (hd : 0 < d) (hstart : resonancePotential D c < A0)
     (hJ0 : 0 < J) (hJ1 : J < 1 / 2) (hp : p0 ≠ 1 / 2)
-    (hsigma : 0 < sigma) (hdel : 0 < delta)
+    (hdel : 0 < delta)
     (heps : 0 < eps) :
     sinSqM D c s (resonancePotential D c) = 1
       ∧ matterPotential k (resonanceDensity D c k)
@@ -157,21 +144,20 @@ theorem capstone_neutrino_density_resonance {D c s k A0 d
           → detuning D c (antiPotential A) ≠ 0
             ∧ sinSqM D c s (antiPotential A)
               < sinSqM D c s A)
-      ∧ (∃ n : Nat, absR (popIter J p0 n - 1 / 2) < eps)
+      ∧ (∃ n : Nat, Rat.abs (popIter J p0 n - 1 / 2) < eps)
       ∧ (∀ n : Nat, 0 < n → popIter J p0 n ≠ 1 / 2)
       ∧ adiabaticGamma D s (sigmaStar D s delta) delta = 1
       ∧ (1 ≤ adiabaticGamma D s sigma delta
         ↔ sigmaStar D s delta ≤ sigma)
       ∧ (¬ ∃ f : Rat → Rat,
           ∀ x : Rat, f (sinSqM D c s x) = x) := by
-  have _hsigma_pos := hsigma
   refine ⟨sinSqM_at_resonance hD hs,
     resonanceDensity_potential (by grind),
     ramp_crossing_bracket hd hstart,
     fun A hA => ⟨anti_no_resonance hD hc hA,
       anti_sinSqM_lt hD hc hs hA⟩,
     survival_tolerance hJ0 hJ1 heps,
-    fun n hn => survival_never_exact hp (by grind) hn,
+    fun n _ => survival_never_exact (n := n) hp (by grind),
     gamma_at_sigmaStar hD hs hdel,
     gamma_ge_one_iff hD hs hdel,
     side_obstruction_sinSqM (by grind :

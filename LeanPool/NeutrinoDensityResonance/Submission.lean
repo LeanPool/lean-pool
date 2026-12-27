@@ -22,7 +22,7 @@ challenge_pair
 public theorem known_msw_relations_challenge :
     ∀ {D c s k rho A : Rat}
     (_hD : 0 < D) (_hc : 0 < c) (_hs : 0 < s) (_hk : 0 < k)
-    (_hrho : 0 < rho) (_hA : 0 < A),
+    (_hrho : 0 < rho),
       matterPotential k (resonanceDensity D c k)
         = resonancePotential D c
       ∧ 0 < resonanceDensity D c k
@@ -94,12 +94,12 @@ public theorem population_jump_evolution_challenge :
     ∀ {J p0 : Rat} (n : Nat),
       popIter J p0 0 = p0
       ∧ popIter J p0 n
-        = 1 / 2 + powR (1 - 2 * J) n * (p0 - 1 / 2)
+        = 1 / 2 + (1 - 2 * J) ^ n * (p0 - 1 / 2)
       ∧ popIter J p0 n + popIter J (1 - p0) n = 1
       ∧ popIter J (1 / 2) n = 1 / 2
       ∧ popIter 0 p0 n = p0
-      ∧ absR (popIter J p0 n - 1 / 2)
-        = powR (absR (1 - 2 * J)) n * absR (p0 - 1 / 2) := population_jump_evolution
+      ∧ Rat.abs (popIter J p0 n - 1 / 2)
+        = (Rat.abs (1 - 2 * J)) ^ n * Rat.abs (p0 - 1 / 2) := population_jump_evolution
 
 public theorem width_gamma_evolution_challenge :
     ∀ {D s sigma0 d delta : Rat}
@@ -166,10 +166,10 @@ public theorem survival_attainment_challenge :
     ∀ {J p0 eps : Rat}
     (_hJ0 : 0 < J) (_hJ1 : J < 1 / 2) (_heps : 0 < eps)
     (_hp : p0 ≠ 1 / 2),
-      (∃ n : Nat, absR (popIter J p0 n - 1 / 2) < eps)
+      (∃ n : Nat, Rat.abs (popIter J p0 n - 1 / 2) < eps)
       ∧ (∀ n : Nat, 0 < n → popIter J p0 n ≠ 1 / 2)
-      ∧ (∀ n : Nat, absR (popIter J p0 (n + 1) - 1 / 2)
-          < absR (popIter J p0 n - 1 / 2)) := survival_attainment
+      ∧ (∀ n : Nat, Rat.abs (popIter J p0 (n + 1) - 1 / 2)
+          < Rat.abs (popIter J p0 n - 1 / 2)) := survival_attainment
 
 public theorem antineutrino_sign_obstruction_challenge :
     ∀ {D c s k rho A : Rat}
@@ -185,7 +185,6 @@ public theorem antineutrino_sign_obstruction_challenge :
 
 public theorem resonance_side_obstruction_challenge :
     ∀ {D c s A : Rat}
-    (_hD : 0 < D) (_hs : 0 < s)
     (_h : A ≠ resonancePotential D c),
       sinSqM D c s (2 * resonancePotential D c - A)
         = sinSqM D c s A
@@ -204,7 +203,7 @@ public theorem resonance_side_obstruction_challenge :
 
 public theorem density_identification_from_cos_challenge :
     ∀ {D c s A gap : Rat}
-    (_hD : 0 < D) (_hs : 0 < s) (_hgap : 0 < gap)
+    (_hgap : 0 < gap)
     (_hgapSq : gap * gap = gapSq D c s A),
       A = resonancePotential D c - cosM D c A gap * gap
       ∧ cosM D c A gap * cosM D c A gap = cosSqM D c s A
@@ -242,8 +241,8 @@ public theorem falsification_kill_criteria_challenge :
       ∧ antiPotential A ≠ resonancePotential D c
       ∧ (¬ rampPotential A0 d n
           ≤ rampPotential A0 d (n + 1))
-      ∧ (¬ absR (popIter J p0 n - 1 / 2)
-          ≤ absR (popIter J p0 (n + 1) - 1 / 2))
+      ∧ (¬ Rat.abs (popIter J p0 n - 1 / 2)
+          ≤ Rat.abs (popIter J p0 (n + 1) - 1 / 2))
       ∧ (∀ m : Nat, 0 < m → popIter J p0 m ≠ 1 / 2)
       ∧ (¬ adiabaticGamma D s sigma2 delta
           ≤ adiabaticGamma D s sigma1 delta)
@@ -258,7 +257,7 @@ public theorem capstone_neutrino_density_resonance_challenge :
     (_hD : 0 < D) (_hc : 0 < c) (_hs : 0 < s) (_hk : 0 < k)
     (_hd : 0 < d) (_hstart : resonancePotential D c < A0)
     (_hJ0 : 0 < J) (_hJ1 : J < 1 / 2) (_hp : p0 ≠ 1 / 2)
-    (_hsigma : 0 < sigma) (_hdel : 0 < delta)
+    (_hdel : 0 < delta)
     (_heps : 0 < eps),
       sinSqM D c s (resonancePotential D c) = 1
       ∧ matterPotential k (resonanceDensity D c k)
@@ -271,7 +270,7 @@ public theorem capstone_neutrino_density_resonance_challenge :
           → detuning D c (antiPotential A) ≠ 0
             ∧ sinSqM D c s (antiPotential A)
               < sinSqM D c s A)
-      ∧ (∃ n : Nat, absR (popIter J p0 n - 1 / 2) < eps)
+      ∧ (∃ n : Nat, Rat.abs (popIter J p0 n - 1 / 2) < eps)
       ∧ (∀ n : Nat, 0 < n → popIter J p0 n ≠ 1 / 2)
       ∧ adiabaticGamma D s (sigmaStar D s delta) delta = 1
       ∧ (1 ≤ adiabaticGamma D s sigma delta
@@ -293,8 +292,7 @@ public theorem width_constrained_jump_dynamics_challenge :
       ∧ (widthJump D s sigma delta ≤ 1 / 4
         ↔ sigmaStar D s delta ≤ sigma)
       ∧ popIter (widthJump D s sigma delta) p0 n
-        = 1 / 2 + powR
-            (1 - 2 * widthJump D s sigma delta) n
+        = 1 / 2 + (1 - 2 * widthJump D s sigma delta) ^ n
             * (p0 - 1 / 2)
       ∧ popIter (widthJump D s sigma delta) p0 n
           + popIter (widthJump D s sigma delta)
@@ -302,14 +300,14 @@ public theorem width_constrained_jump_dynamics_challenge :
       ∧ 0 ≤ popIter (widthJump D s sigma delta) p0 n
       ∧ popIter (widthJump D s sigma delta) p0 n ≤ 1
       ∧ (∃ m : Nat,
-          absR (popIter (widthJump D s sigma delta)
+          Rat.abs (popIter (widthJump D s sigma delta)
             p0 m - 1 / 2) < eps)
       ∧ (∀ m : Nat, 0 < m
           → popIter (widthJump D s sigma delta) p0 m
             ≠ 1 / 2)
-      ∧ absR (popIter (widthJump D s sigma delta)
+      ∧ Rat.abs (popIter (widthJump D s sigma delta)
             p0 (n + 1) - 1 / 2)
-          < absR (popIter (widthJump D s sigma delta)
+          < Rat.abs (popIter (widthJump D s sigma delta)
             p0 n - 1 / 2) := width_constrained_jump_dynamics
 
 public theorem pair_relaxation_identification_challenge :
@@ -338,7 +336,7 @@ public theorem pair_relaxation_identification_challenge :
 public theorem physical_input_scope_challenge :
     ∀ {D c s k A gap p target A0 d
     rho : Rat} {n : Nat}
-    (_hD : 0 < D) (_hc : 0 < c) (_hs : 0 < s)
+    (_hs : 0 < s)
     (_hgap : 0 < gap)
     (_hgapSq : gap * gap = gapSq D c s A)
     (_hk : k ≠ 0) (_hp : p < 1 / 2),
@@ -363,7 +361,7 @@ public theorem physical_input_scope_challenge :
           → rampPotential A0 d (n + 1) < 0)
       ∧ (∀ A' : Rat, 0 < A' → D * c = -A'
           → detuning D c (antiPotential A') = 0)
-      ∧ (∀ A' : Rat, 0 < A'
+      ∧ (∀ A' : Rat, 0 < D * c → 0 < A'
           → detuning D c (antiPotential A') ≠ 0) := physical_input_scope
 
 /-- Exercise for `ramp_crossing_nonnegative`. -/
@@ -397,12 +395,11 @@ public theorem width_jump_bounds_challenge :
 
 /-- Exercise for `width_population_strict_decay`. -/
 public theorem width_population_strict_decay_challenge :
-    ∀ {D s delta ceiling p0 : Rat} {width : Nat → Rat}
+    ∀ {D s delta p0 : Rat} {width : Nat → Rat}
     (_splitting : 0 < D) (_mixing : 0 < s) (_change_pos : 0 < delta)
-    (_lower : ∀ n, sigmaStar D s delta ≤ width n) (_upper : ∀ n, width n ≤ ceiling)
-    (n : Nat) (_off_split : widthPopulation D s delta width p0 n ≠ 1 / 2),
-    absR (widthPopulation D s delta width p0 (n + 1) - 1 / 2) <
-      absR (widthPopulation D s delta width p0 n - 1 / 2) :=
+    (n : Nat) (_width_pos : 0 < width n) (_off_split : widthPopulation D s delta width p0 n ≠ 1 / 2),
+    Rat.abs (widthPopulation D s delta width p0 (n + 1) - 1 / 2) <
+      Rat.abs (widthPopulation D s delta width p0 n - 1 / 2) :=
   width_population_strict_decay
 
 /-- Exercise for `width_population_geometric_decay`. -/
@@ -410,8 +407,8 @@ public theorem width_population_geometric_decay_challenge :
     ∀ {D s delta ceiling : Rat} {width : Nat → Rat} (p0 : Rat)
     (_splitting : 0 < D) (_mixing : 0 < s) (_change_pos : 0 < delta)
     (_lower : ∀ n, sigmaStar D s delta ≤ width n) (_upper : ∀ n, width n ≤ ceiling) (n : Nat),
-    absR (widthPopulation D s delta width p0 n - 1 / 2) ≤
-      powR (1 - 2 * widthJump D s ceiling delta) n * absR (p0 - 1 / 2) :=
+    Rat.abs (widthPopulation D s delta width p0 n - 1 / 2) ≤
+      (1 - 2 * widthJump D s ceiling delta) ^ n * Rat.abs (p0 - 1 / 2) :=
   width_population_geometric_decay
 
 /-- Exercise for `width_population_physical_convergence`. -/
@@ -422,5 +419,27 @@ public theorem width_population_physical_convergence_challenge :
     (_initial_nonneg : 0 ≤ p0) (_initial_le_one : p0 ≤ 1),
     (∀ n, 0 ≤ widthPopulation D s delta width p0 n ∧ widthPopulation D s delta width p0 n ≤ 1) ∧
       (∀ tolerance : Rat, 0 < tolerance → ∃ start : Nat, ∀ n, start ≤ n →
-        absR (widthPopulation D s delta width p0 n - 1 / 2) < tolerance) :=
+        Rat.abs (widthPopulation D s delta width p0 n - 1 / 2) < tolerance) :=
   width_population_physical_convergence
+
+public theorem driven_jump_admissible_iff_challenge :
+    ∀ {p target : Rat} (_hp : p < 1 / 2),
+    (0 ≤ (target - p) / (1 - 2 * p) ∧ (target - p) / (1 - 2 * p) ≤ 1 / 2)
+      ↔ p ≤ target ∧ target ≤ 1 / 2 :=
+  driven_jump_admissible_iff
+
+public theorem width_population_offset_product_challenge :
+    ∀ (D s delta : Rat) (width : Nat → Rat) (p0 : Rat) (n : Nat),
+    widthPopulation D s delta width p0 n - 1 / 2 =
+      ((List.range n).foldl
+        (fun product i => product * (1 - 2 * widthJump D s (width i) delta)) 1) *
+        (p0 - 1 / 2) :=
+  width_population_offset_product
+
+public theorem width_population_ceiling_exact_challenge :
+    ∀ {D s delta ceiling : Rat} (p0 : Rat)
+    (_splitting : 0 < D) (_mixing : 0 < s) (_change_pos : 0 < delta)
+    (_threshold : sigmaStar D s delta ≤ ceiling) (n : Nat),
+    Rat.abs (widthPopulation D s delta (fun _ => ceiling) p0 n - 1 / 2) =
+      (1 - 2 * widthJump D s ceiling delta) ^ n * Rat.abs (p0 - 1 / 2) :=
+  width_population_ceiling_exact
