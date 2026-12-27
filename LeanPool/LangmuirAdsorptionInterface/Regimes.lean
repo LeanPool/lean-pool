@@ -6,7 +6,6 @@ Authors: Joe Bolle, Kai
 
 module
 public import LeanPool.LangmuirAdsorptionInterface.Basic
-public import LeanPool.LangmuirAdsorptionInterface.Evolution
 
 /-! # Langmuir adsorption interface: regimes
 
@@ -26,31 +25,25 @@ namespace LeanPool.LangmuirAdsorptionInterface
 
 public section
 
-theorem zero_width_sharp {H a b : Rat} (hH : 0 < H)
-    (ha : 0 < a) (hb : 0 < b) :
+theorem zero_width_sharp {H a b : Rat} (hH : 0 < H) :
     cover1 H 0 a b = sharp1 a b
       ∧ cover2 H 0 a b = sharp2 a b
       ∧ emptyShare H 0 a b = sharpEmpty a b
       ∧ totalCover H 0 a b = sharpTotal a b
       ∧ soft H 0 = 1 := by
-  have _ := ha
-  have _ := hb
   unfold cover1 cover2 emptyShare totalCover sharp1
     sharp2 sharpEmpty sharpTotal soft denom
   have hne : H ≠ 0 := by grind
   refine ⟨by grind, by grind, by grind, by grind,
     by grind⟩
 
-theorem width_eq_scale {H a b : Rat} (hH : 0 < H)
-    (ha : 0 < a) (hb : 0 < b) :
+theorem width_eq_scale {H a b : Rat} (hH : 0 < H) :
     soft H H = 1 / 2
       ∧ cover1 H H a b = a / (2 + a + b)
       ∧ cover2 H H a b = b / (2 + a + b)
       ∧ emptyShare H H a b = 2 / (2 + a + b)
       ∧ totalCover H H a b
           = (a + b) / (2 + a + b) := by
-  have _ := ha
-  have _ := hb
   unfold soft cover1 cover2 emptyShare totalCover
     denom
   have hne : H ≠ 0 := by grind
@@ -134,8 +127,8 @@ theorem width_regimes {H a b : Rat} (hH : 0 < H)
       ∧ (∀ sigma : Rat, 0 < sigma →
           totalCover H sigma a b
             < H * (a + b) / sigma) := by
-  have h0 := zero_width_sharp hH ha hb
-  have hH2 := width_eq_scale hH ha hb
+  have h0 := zero_width_sharp (a := a) (b := b) hH
+  have hH2 := width_eq_scale (a := a) (b := b) hH
   exact ⟨⟨h0.1, h0.2.2.1, h0.2.2.2.1, h0.2.2.2.2⟩,
     ⟨hH2.1, hH2.2.1, hH2.2.2.2.1, hH2.2.2.2.2⟩,
     fun sigma hs =>

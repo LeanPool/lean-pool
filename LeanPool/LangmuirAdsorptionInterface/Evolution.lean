@@ -6,7 +6,6 @@ Authors: Joe Bolle, Kai
 
 module
 public import LeanPool.LangmuirAdsorptionInterface.Basic
-public import LeanPool.LangmuirAdsorptionInterface.Interval
 
 /-! # Langmuir adsorption interface: evolution
 
@@ -24,60 +23,41 @@ namespace LeanPool.LangmuirAdsorptionInterface
 
 public section
 
-theorem loadRamp_pos {a d : Rat} (ha : 0 < a)
-    (hd : 0 < d) (n : Nat) :
-    0 < loadRamp a d n := by
-  unfold loadRamp
-  have h1 : (0:Rat) ≤ n := nat_cast_nonneg n
-  have h2 : 0 ≤ (n : Rat) * d :=
-    Rat.mul_nonneg h1 (by grind)
+private theorem affineRamp_pos {initial increment : Rat} (hstart : 0 < initial)
+    (hincrement : 0 < increment) (n : Nat) : 0 < affineRamp initial increment n := by
+  unfold affineRamp
+  have hnonnegative : 0 ≤ (n : Rat) * increment :=
+    Rat.mul_nonneg Rat.natCast_nonneg (by grind)
   grind
 
-theorem widthRamp_pos {s d : Rat} (hs : 0 < s)
-    (hd : 0 < d) (n : Nat) :
-    0 < widthRamp s d n := by
-  unfold widthRamp
-  have h1 : (0:Rat) ≤ n := nat_cast_nonneg n
-  have h2 : 0 ≤ (n : Rat) * d :=
-    Rat.mul_nonneg h1 (by grind)
+theorem loadRamp_pos {a d : Rat} (ha : 0 < a) (hd : 0 < d) (n : Nat) :
+    0 < loadRamp a d n := affineRamp_pos ha hd n
+
+theorem widthRamp_pos {s d : Rat} (hs : 0 < s) (hd : 0 < d) (n : Nat) :
+    0 < widthRamp s d n := affineRamp_pos hs hd n
+
+private theorem affineRamp_succ (initial increment : Rat) (n : Nat) :
+    affineRamp initial increment (n + 1) = affineRamp initial increment n + increment := by
+  unfold affineRamp
+  have h : (((n + 1 : Nat)) : Rat) = (n : Rat) + 1 := by simp
+  rw [h]
   grind
 
 theorem loadRamp_succ (a d : Rat) (n : Nat) :
-    loadRamp a d (n + 1) = loadRamp a d n + d := by
-  unfold loadRamp
-  have h : (((n + 1 : Nat)) : Rat) = (n : Rat) + 1 := by
-    simp
-  rw [h]
-  grind
+    loadRamp a d (n + 1) = loadRamp a d n + d := affineRamp_succ a d n
 
 theorem widthRamp_succ (s d : Rat) (n : Nat) :
-    widthRamp s d (n + 1) = widthRamp s d n + d := by
-  unfold widthRamp
-  have h : (((n + 1 : Nat)) : Rat) = (n : Rat) + 1 := by
-    simp
-  rw [h]
+    widthRamp s d (n + 1) = widthRamp s d n + d := affineRamp_succ s d n
+
+private theorem affineRamp_mono {initial increment : Rat} (hincrement : 0 < increment)
+    {m n : Nat} (h : m ≤ n) : affineRamp initial increment m ≤ affineRamp initial increment n := by
+  unfold affineRamp
+  have cast_le : (m : Rat) ≤ n := Rat.natCast_le_natCast.mpr h
+  have mul_le := Rat.mul_le_mul_of_nonneg_right cast_le (by grind : 0 ≤ increment)
   grind
 
-theorem loadRamp_mono {a d : Rat} (hd : 0 < d)
-    {m n : Nat} (h : m ≤ n) :
-    loadRamp a d m ≤ loadRamp a d n := by
-  unfold loadRamp
-  have h1 : (m : Rat) ≤ n := by
-    induction n with
-    | zero =>
-      have : m = 0 := by omega
-      rw [this]; grind
-    | succ k ih =>
-      by_cases hm : m ≤ k
-      · have h2 := ih hm
-        have h3 : (((k + 1 : Nat)) : Rat)
-            = (k : Rat) + 1 := by simp
-        rw [h3]; grind
-      · have : m = k + 1 := by omega
-        rw [this]; grind
-  have h2 : (m : Rat) * d ≤ (n : Rat) * d :=
-    Rat.mul_le_mul_of_nonneg_right h1 (by grind)
-  grind
+theorem loadRamp_mono {a d : Rat} (hd : 0 < d) {m n : Nat} (h : m ≤ n) :
+    loadRamp a d m ≤ loadRamp a d n := affineRamp_mono hd h
 
 theorem cover1_le_of_le_load {H sigma a1 a2 b : Rat}
     (hH : 0 < H) (hs : 0 < sigma) (ha1 : 0 < a1)
@@ -187,7 +167,7 @@ theorem width_ramp_crosses_half
   obtain ⟨n, hn⟩ := exists_nat_gt
     ((H * (a + b - 1) - s) / d)
   have hwidth : H * (a + b - 1) < widthRamp s d n := by
-    unfold widthRamp
+    unfold widthRamp affineRamp
     rw [div_lt_iff_of_pos hd] at hn
     grind
   refine ⟨n, ?_, ?_⟩
@@ -195,7 +175,7 @@ theorem width_ramp_crosses_half
       (widthRamp_pos hs hd n) ha hb).mpr hwidth
   · intro m hmn
     have hle : widthRamp s d n ≤ widthRamp s d m :=
-      loadRamp_mono hd hmn
+      affineRamp_mono hd hmn
     exact (total_lt_half_iff hH
       (widthRamp_pos hs hd m) ha hb).mpr (by grind)
 
@@ -211,7 +191,7 @@ theorem load_ramp_crosses_half
   obtain ⟨n, hn⟩ := exists_nat_gt
     ((sigma / H + 1 - b - a) / d)
   have hload : sigma < H * (loadRamp a d n + b - 1) := by
-    unfold loadRamp
+    unfold loadRamp affineRamp
     rw [div_lt_iff_of_pos hd] at hn
     have h1 : sigma / H * H = sigma := by
       have hne : H ≠ 0 := by grind
@@ -240,36 +220,30 @@ theorem load_ramp_cover1_exceeds
     (hd : 0 < d) (ht : t < 1) :
     ∃ n : Nat,
       t < cover1 H sigma (loadRamp a d n) b := by
-  by_cases ht0 : t ≤ 0
-  · exact ⟨0, by
-      have h1 := cover1_pos hH hs ha hb
-      unfold loadRamp
-      simp
-      grind⟩
-  · obtain ⟨n, hn⟩ := exists_nat_gt
-      ((t * (H + sigma + H * b)
-        / (H * (1 - t)) - a) / d)
-    refine ⟨n, ?_⟩
-    have hpos := loadRamp_pos ha hd n
-    unfold cover1 denom
-    have hdpos := denom_pos hH hs hpos hb
-    unfold denom at hdpos
-    rw [lt_div_iff_of_pos hdpos]
-    unfold loadRamp at *
-    rw [div_lt_iff_of_pos hd] at hn
-    have h1 : t * (H + sigma + H * b)
-        / (H * (1 - t)) * (H * (1 - t))
-        = t * (H + sigma + H * b) := by
-      have hne : H * (1 - t) ≠ 0 :=
-        mul_ne_zero_of_ne (by grind) (by grind)
-      grind
-    have h2 : 0 < H * (1 - t) :=
-      Rat.mul_pos hH (by grind)
-    have h3 : 0 < H * (1 - t) * ((n : Rat) * d
-        - (t * (H + sigma + H * b)
-          / (H * (1 - t)) - a)) :=
-      Rat.mul_pos h2 (by grind)
+  obtain ⟨n, hn⟩ := exists_nat_gt
+    ((t * (H + sigma + H * b)
+      / (H * (1 - t)) - a) / d)
+  refine ⟨n, ?_⟩
+  have hpos := loadRamp_pos ha hd n
+  unfold cover1 denom
+  have hdpos := denom_pos hH hs hpos hb
+  unfold denom at hdpos
+  rw [lt_div_iff_of_pos hdpos]
+  unfold loadRamp affineRamp at *
+  rw [div_lt_iff_of_pos hd] at hn
+  have h1 : t * (H + sigma + H * b)
+      / (H * (1 - t)) * (H * (1 - t))
+      = t * (H + sigma + H * b) := by
+    have hne : H * (1 - t) ≠ 0 :=
+      mul_ne_zero_of_ne (by grind) (by grind)
     grind
+  have h2 : 0 < H * (1 - t) :=
+    Rat.mul_pos hH (by grind)
+  have h3 : 0 < H * (1 - t) * ((n : Rat) * d
+      - (t * (H + sigma + H * b)
+        / (H * (1 - t)) - a)) :=
+    Rat.mul_pos h2 (by grind)
+  grind
 
 theorem load_ramp_cover2_below
     {H sigma a b d eps : Rat} (hH : 0 < H)
@@ -286,7 +260,7 @@ theorem load_ramp_cover2_below
   have hdpos := denom_pos hH hs hpos hb
   unfold denom at hdpos
   rw [div_lt_iff_of_pos hdpos]
-  unfold loadRamp at *
+  unfold loadRamp affineRamp at *
   rw [div_lt_iff_of_pos
     (Rat.mul_pos hH hd)] at hn
   have h1 : H * b / eps * eps = H * b := by
@@ -348,7 +322,7 @@ theorem accumTotal_bounds {H sigma a b d : Rat}
         totalCover H sigma a b
           ≤ totalCover H sigma (loadRamp a d k) b := by
       have hle : a ≤ loadRamp a d k := by
-        unfold loadRamp
+        unfold loadRamp affineRamp
         have h1 : (0:Rat) ≤ k := nat_cast_nonneg k
         have h2 : 0 ≤ (k : Rat) * d :=
           Rat.mul_nonneg h1 (by grind)

@@ -160,7 +160,7 @@ public theorem interval_readout_bounds_challenge :
 
 public theorem interval_width_bounds_challenge :
     ∀ {H s1 s2 a b : Rat} (_hH : 0 < H) (_hs1 : 0 < s1)
-    (_ha : 0 < a) (_hb : 0 < b) (_h : s1 ≤ s2),
+    (_ha : 0 < a) (_hb : 0 < b),
     (∀ s : Rat, s1 ≤ s → s ≤ s2 →
       cover1 H s2 a b ≤ cover1 H s a b
         ∧ cover1 H s a b ≤ cover1 H s1 a b
@@ -395,7 +395,6 @@ public theorem falsification_kill_criteria_challenge :
       ∧ ((totalCover H sigma a b = 1 / 2)
           ↔ sigma = H * (a + b - 1))
       ∧ (∀ e : Rat, emptyShare H sigma a b = e →
-          sharpEmpty a b < e → e < 1 →
           recWidth H (a + b) e = sigma) :=
   falsification_kill_criteria
 

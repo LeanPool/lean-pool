@@ -8,7 +8,8 @@ summary: >-
   share 1/(1+a+b). The model multiplies both affinities by H/(H+sigma),
   where H is a positive scale and sigma is the nonnegative width. At positive
   width this lowers coverage and raises the empty share, with selectivity a/b.
-  Half coverage occurs at width H times the total load minus H. Increasing one
+  Half coverage occurs at width H * (a + b - 1). This width is positive when
+  a + b > 1 and is zero when a + b = 1. Increasing one
   load displaces the other species. For two empty-share readout bands with
   endpoints below one, all common nonnegative widths form the intersection of
   their inverse width intervals clipped to zero. The bounds are attained exactly
@@ -25,7 +26,7 @@ authors:
   - Kai
 
 source:
-  title: LangmuirAdsorptionInterface original Lean formalization by Joe Bolle with Kai
+  title: LangmuirAdsorptionInterface original positive-width formalization by Joseph Bolle with Kai
   authors:
     - Joseph Bolle
     - Kai
@@ -50,7 +51,11 @@ provenance_evidence: >-
   MIT, credited distinctly, not a coauthor, no C19 result used;
   Haseeb et al. give the normalized competitive Langmuir relation in equations 5 and 7.
   The common width attenuation is the candidate assumption. The Lean model uses declared
-  inputs and no experimental measurements from the paper.
+  inputs and no experimental measurements from the paper. The cited original
+  revision contains the positive-width necessary bounds. The Lean Pool hourly
+  review-response work extended those bounds to nonnegative widths and added the
+  joint feasibility equivalence in the follow-up published by Vasily Ilin at
+  df73f28edad6bc8f5e372858e202b538dfff2bde.
 
 main_declarations:
   - LeanPool.LangmuirAdsorptionInterface.coverage_profile_exact
@@ -78,29 +83,30 @@ main_declarations:
 main_results:
   - declaration: LeanPool.LangmuirAdsorptionInterface.coverage_profile_exact
     informal: >-
-      shares in unit interval summing to one, each species below sharp, total below sharp total, empty above sharp empty.
+      At positive scale, width and loads, all three shares are strictly between zero and one and sum to one. Species-one and total coverage are below their sharp values, and the empty share is above its sharp value.
   - declaration: LeanPool.LangmuirAdsorptionInterface.half_coverage_threshold
     informal: >-
-      half total and half empty exactly at width scale times total load minus one; ordering and load comparison iffs exact.
+      For positive scale, width and loads, half total coverage and half empty share each occur exactly at width H * (a + b - 1). A positive half-coverage width requires a + b > 1. Total load equal to one gives the zero-width boundary. The same theorem compares coverage and empty share to one-half.
   - declaration: LeanPool.LangmuirAdsorptionInterface.selectivity_exact
     informal: >-
-      coverage ratio exactly load ratio at every width; species shares of total exact; ordering iff load ordering.
+      At fixed positive scale and loads, the coverage ratio equals the load ratio at every positive width. Each species share of the covered area is its share of total load, and coverage order agrees with load order.
   - declaration: LeanPool.LangmuirAdsorptionInterface.cross_readout_consistency
     informal: >-
-      empty readout recovers width, softening, and total load; total and species over empty exact.
+      At positive scale, width and loads, the empty readout recovers width when the scale and total load are known, softening when total load is known, and total load when scale and width are known. The total-to-empty and species-to-empty ratios are exact.
   - declaration: LeanPool.LangmuirAdsorptionInterface.width_identification
     informal: >-
       For fixed positive scale and positive loads, each empty, total, or species-one
-      readout identifies positive width. Greater width lowers coverage and raises empty share.
+      readout identifies positive width. Increasing positive width lowers species-one
+      and total coverage and raises the empty share.
   - declaration: LeanPool.LangmuirAdsorptionInterface.monotonicity_exact
     informal: >-
-      larger scale raises total and lowers empty; raising one load raises it, displaces the other, raises total, lowers empty.
+      At positive scale, width and loads, a larger scale raises total coverage and lowers the empty share. Increasing the first load raises its own coverage and total coverage, displaces species two, and lowers the empty share.
   - declaration: LeanPool.LangmuirAdsorptionInterface.interval_readout_bounds
     informal: >-
-      interval empty readout forces sharp recovered width bounds, span exact, endpoints attained.
+      At positive scale, width and loads, if the lower readout bound strictly exceeds the sharp empty share and the upper bound is below one, the inverse endpoints bound the width. Both inverse endpoints attain their specified readouts and the span is exact.
   - declaration: LeanPool.LangmuirAdsorptionInterface.interval_width_bounds
     informal: >-
-      width interval traps every share between endpoint values while selectivity ratio stays exact.
+      At positive scale and loads, any width lying between the endpoints of a width interval with positive lower endpoint has both coverage shares, total coverage, and the empty share bounded by their endpoint values. The selectivity ratio stays exact.
   - declaration: LeanPool.LangmuirAdsorptionInterface.interval_common_width
     informal: >-
       Two load systems sharing a nonnegative width have inverse readout intervals
@@ -114,22 +120,22 @@ main_results:
       including zero for the sharp boundary.
   - declaration: LeanPool.LangmuirAdsorptionInterface.displacement_evolution
     informal: >-
-      load ramp displaces species two step by step, raises species one and total, lowers empty, shares sum to one, ratio tracks ramp.
+      With positive scale, width, initial loads and increment, the load ramp lowers species-two and empty shares at every step while raising species-one and total coverage. Shares sum to one and the selectivity ratio tracks the load ratio.
   - declaration: LeanPool.LangmuirAdsorptionInterface.crossing_evolution
     informal: >-
-      The width ramp eventually has total coverage strictly below one-half and stays
+      For positive scale, initial width, loads and increment, the width ramp eventually has total coverage strictly below one-half and stays
       there. The load ramp eventually has total coverage strictly above one-half and
       stays there. Species-one coverage eventually exceeds each target below one,
       and species-two coverage eventually falls below each positive tolerance.
   - declaration: LeanPool.LangmuirAdsorptionInterface.accumulation_exact
     informal: >-
-      accumulated total coverage increment exact, bounded between step count times initial total and step count, monotone.
+      For positive scale, width, initial loads and increment, accumulated total coverage advances by that step’s coverage, is monotone, and lies between step count times initial coverage and step count.
   - declaration: LeanPool.LangmuirAdsorptionInterface.tolerance_attainment
     informal: >-
       every tolerance attained: wide width small total and species one, empty near one; narrow width total near sharp.
   - declaration: LeanPool.LangmuirAdsorptionInterface.finite_arrival_obstruction
     informal: >-
-      empty zero, total one, and sharp shares obstructed at every positive width.
+      At positive scale, width and loads, the empty share is nonzero, total coverage differs from one, and species one and species two have nonzero coverage. Species-one, total, and empty shares differ from their sharp counterparts.
   - declaration: LeanPool.LangmuirAdsorptionInterface.driven_attainment
     informal: >-
       At fixed positive scale and loads, a total or species-one target strictly between
@@ -138,16 +144,16 @@ main_results:
       and below one.
   - declaration: LeanPool.LangmuirAdsorptionInterface.width_regimes
     informal: >-
-      zero width exactly sharp; width equal scale halves softening over two plus load; single species sums to one; large width bound.
+      At positive scale and loads, the bundle gives sharp species-one, empty and total shares at width zero, and formulas for those shares at width equal to scale, where softening is one-half. It also gives single-species normalization and an upper bound on total coverage for positive width.
   - declaration: LeanPool.LangmuirAdsorptionInterface.scaling_regimes
     informal: >-
-      joint scale-width scaling leaves every share invariant; affinity-pressure rescaling leaves load invariant; recovered width scales.
+      At positive scale, width and loads, positive joint scale-width scaling leaves species-one, empty and total shares and the softening factor invariant. Affinity-pressure rescaling preserves load, equal positive scaling of the loads preserves selectivity, and recovered width scales with the reference scale.
   - declaration: LeanPool.LangmuirAdsorptionInterface.degeneracy_obstruction
     informal: >-
       no function of ratio alone, species one alone, or empty share alone across systems returns width.
   - declaration: LeanPool.LangmuirAdsorptionInterface.falsification_kill_criteria
     informal: >-
-      kill criteria exact: shares sum to one, ratio load ratio, total below sharp, displacement strict, half threshold, recovery exact.
+      At positive scale, width and loads, shares sum to one, the coverage ratio equals the load ratio, total coverage is below sharp, and displacement is strict for positive increments. Half coverage has the exact width threshold, and the empty-share equality suffices to recover width.
   - declaration: LeanPool.LangmuirAdsorptionInterface.capstone_langmuir_adsorption_interface
     informal: >-
       capstone: profile, half threshold, displacement, ratio degeneracy, driven attainment. Candidate only.

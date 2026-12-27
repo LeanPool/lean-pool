@@ -61,13 +61,16 @@ give the normalized competitive law in equations 5 and 7
 of [their paper](https://doi.org/10.1021/acs.analchem.4c04663).
 The candidate model multiplies both affinities by
 H / (H + sigma), so total coverage falls below
-sharp and empty share rises, while the selectivity
-ratio stays exactly a / b at every width. Half
-coverage holds exactly at sigma = H (a + b - 1).
-Raising one load displaces the other species.
-Two empty-share readout bands with endpoints below one admit exactly the
-nonnegative widths in their inverse-interval intersection. Positive width is
-unique for an empty target above its sharp share and below one, or for a positive
+sharp and empty share rises at positive width. With positive scale and loads,
+the selectivity ratio is `a / b` at every positive width. Half coverage occurs
+at `sigma = H * (a + b - 1)`. The width is positive for `a + b > 1`, with
+`a + b = 1` giving the zero-width boundary. Raising one load displaces the
+other species. For fixed positive scale and loads, two empty-share bands
+with endpoints below one admit exactly the nonnegative widths in their
+inverse-interval intersection. The earlier positive-width bounds came from
+the original formalization. The [Lean Pool review-response extension][joint-width]
+adds the exact nonnegative-width criterion. Positive width is unique for an
+empty target above its sharp share and below one, or for a positive
 total or species-one target below its sharp share.
 Background: Joseph Bolle, Zenodo DOI
 10.5281/zenodo.24525538, CC BY 4.0, distinct from
@@ -75,4 +78,6 @@ this Apache-2.0 source. C19 foundation is Greg D.
 Partin's construction, credited distinctly; not a
 coauthor, no C19 result used. Physical realization
 remains open.
+
+[joint-width]: https://github.com/malahydeal/lean-pool/blob/df73f28edad6bc8f5e372858e202b538dfff2bde/LeanPool/LangmuirAdsorptionInterface/Interval.lean#L224-L285
 -/

@@ -6,7 +6,6 @@ Authors: Joe Bolle, Kai
 
 module
 public import LeanPool.LangmuirAdsorptionInterface.Attainment
-public import LeanPool.LangmuirAdsorptionInterface.Interval
 public import LeanPool.LangmuirAdsorptionInterface.Regimes
 
 /-! # Langmuir adsorption interface: falsification
@@ -114,7 +113,6 @@ theorem falsification_kill_criteria
       ∧ ((totalCover H sigma a b = 1 / 2)
           ↔ sigma = H * (a + b - 1))
       ∧ (∀ e : Rat, emptyShare H sigma a b = e →
-          sharpEmpty a b < e → e < 1 →
           recWidth H (a + b) e = sigma) := by
   have hhalf := half_coverage_threshold hH hs ha hb
   have hratio : cover1 H sigma a b
@@ -127,9 +125,7 @@ theorem falsification_kill_criteria
     empty_gt_sharpEmpty hH hs ha hb,
     fun d hd =>
       cover2_antitone_load hH hs ha hb (by grind),
-    hhalf.1, fun e he he1 he2 => ?_⟩
-  have _ := he1
-  have _ := he2
+    hhalf.1, fun e he => ?_⟩
   rw [← he]
   exact recWidth_emptyShare hH hs ha hb
 

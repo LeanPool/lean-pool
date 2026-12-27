@@ -6,15 +6,17 @@ Authors: Joe Bolle, Kai
 
 module
 public import LeanPool.LangmuirAdsorptionInterface.Basic
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Tactic.Ring
+import TauCeti.Algebra.Field.LinearFractional
 
 /-! # Langmuir adsorption interface: interval readouts
 
-Interval empty-share readouts force sharp recovered
-width bounds with endpoints attained and exact span.
-A width interval traps both coverages, the total,
-and the empty share between endpoint values, while
-the selectivity ratio stays exact across the whole
-interval. Two load systems share a nonnegative width
+An empty-share interval strictly above the sharp value and below one
+has sharp inverse bounds with attained endpoints and exact span.
+For positive scale and loads, a width interval with a positive lower
+endpoint bounds the two coverages, total coverage and empty share by
+their endpoint values. The selectivity ratio stays exact. Two load systems share a nonnegative width
 exactly when their inverse readout intervals overlap
 at a nonnegative width. The endpoints of the clipped
 intersection are attained whenever it is nonempty.
@@ -28,19 +30,22 @@ theorem recWidth_span {H L e1 e2 : Rat}
     (he1 : e1 < 1) (he2 : e2 < 1) :
     recWidth H L e2 - recWidth H L e1
       = H * L * (e2 - e1) / ((1 - e1) * (1 - e2)) := by
-  unfold recWidth
-  have h1 : (1 - e1) ≠ 0 := by grind
-  have h2 : (1 - e2) ≠ 0 := by grind
-  grind
+  have fraction (e : Rat) (he : e < 1) :
+      recWidth H L e = (H * (L + 1) * e + (-H)) / ((-1) * e + 1) := by
+    have denominator : 1 - e ≠ 0 := by grind
+    unfold recWidth
+    grind
+  have difference := TauCeti.moebius_sub_moebius (a := H * (L + 1)) (b := -H)
+    (c := (-1 : Rat)) (d := 1) (w := e1) (t := e2) (by grind) (by grind)
+  rw [fraction e2 he2, fraction e1 he1, difference]
+  congr 1 <;> ring
 
 theorem recWidth_le_of_le {H L e1 e2 : Rat}
-    (hH : 0 < H) (hL : 0 < L) (he1 : 0 < e1)
-    (h : e1 ≤ e2) (he2 : e2 < 1) :
+    (hH : 0 < H) (hL : 0 < L) (h : e1 ≤ e2) (he2 : e2 < 1) :
     recWidth H L e1 ≤ recWidth H L e2 := by
   by_cases he : e1 = e2
-  · rw [he]; grind
-  · have hlt := recWidth_mono_readout hH hL he1
-      (by grind) he2
+  · rw [he]
+  · have hlt := recWidth_mono_readout (e1 := e1) hH hL (by grind) he2
     grind
 
 theorem emptyShare_recWidth {H a b e : Rat}
@@ -73,7 +78,7 @@ theorem cover1_le_of_le_width {H s1 s2 a b : Rat}
     (hb : 0 < b) (h : s1 ≤ s2) :
     cover1 H s2 a b ≤ cover1 H s1 a b := by
   by_cases he : s1 = s2
-  · rw [he]; grind
+  · rw [he]
   · have hlt := cover1_antitone_width (s2 := s2) hH hs1 ha hb
       (by grind)
     grind
@@ -83,7 +88,7 @@ theorem cover2_le_of_le_width {H s1 s2 a b : Rat}
     (hb : 0 < b) (h : s1 ≤ s2) :
     cover2 H s2 a b ≤ cover2 H s1 a b := by
   by_cases he : s1 = s2
-  · rw [he]; grind
+  · rw [he]
   · have hlt := cover2_antitone_width (s2 := s2) hH hs1 ha hb
       (by grind)
     grind
@@ -93,7 +98,7 @@ theorem totalCover_le_of_le_width
     (ha : 0 < a) (hb : 0 < b) (h : s1 ≤ s2) :
     totalCover H s2 a b ≤ totalCover H s1 a b := by
   by_cases he : s1 = s2
-  · rw [he]; grind
+  · rw [he]
   · have hlt := totalCover_antitone_width (s2 := s2) hH hs1
       ha hb (by grind)
     grind
@@ -103,7 +108,7 @@ theorem emptyShare_le_of_le_width
     (ha : 0 < a) (hb : 0 < b) (h : s1 ≤ s2) :
     emptyShare H s1 a b ≤ emptyShare H s2 a b := by
   by_cases he : s1 = s2
-  · rw [he]; grind
+  · rw [he]
   · have hlt := emptyShare_mono_width (s2 := s2) hH hs1 ha hb
       (by grind)
     grind
@@ -126,15 +131,7 @@ theorem interval_readout_bounds
       ∧ emptyShare H (recWidth H (a + b) e2) a b
           = e2 := by
   have hrec := recWidth_emptyShare hH hs ha hb
-  have he0 : 0 < e1 := by
-    unfold sharpEmpty at he1
-    have h1 : (0:Rat) < 1 / (1 + a + b) :=
-      div_pos_of_pos_of_pos (by grind) (by grind)
-    grind
-  have hempty_lt : emptyShare H sigma a b < 1 :=
-    emptyShare_lt_one hH hs ha hb
-  have hempty_pos : 0 < emptyShare H sigma a b :=
-    emptyShare_pos hH hs ha hb
+  have hempty_lt : emptyShare H sigma a b < 1 := emptyShare_lt_one hH hs ha hb
   have hspan := recWidth_span (H := H) (L := a + b)
     (show e1 < 1 by grind) he2
   have hend1 := emptyShare_recWidth hH ha hb he1
@@ -146,16 +143,14 @@ theorem interval_readout_bounds
         empty_gt_sharpEmpty hH hs ha hb
       grind) he2
   refine ⟨?_, ?_, hspan, hend1.2, hend2.2⟩
-  · have hle := recWidth_le_of_le (L := a + b) hH (by grind) he0
-      hlo hempty_lt
+  · have hle := recWidth_le_of_le (L := a + b) hH (by grind) hlo hempty_lt
     grind
-  · have hle := recWidth_le_of_le (L := a + b) hH (by grind)
-      hempty_pos hhi he2
+  · have hle := recWidth_le_of_le (L := a + b) hH (by grind) hhi he2
     grind
 
 theorem interval_width_bounds
     {H s1 s2 a b : Rat} (hH : 0 < H) (hs1 : 0 < s1)
-    (ha : 0 < a) (hb : 0 < b) (_h : s1 ≤ s2) :
+    (ha : 0 < a) (hb : 0 < b) :
     (∀ s : Rat, s1 ≤ s → s ≤ s2 →
       cover1 H s2 a b ≤ cover1 H s a b
         ∧ cover1 H s a b ≤ cover1 H s1 a b
@@ -288,24 +283,19 @@ theorem interval_total_readout_bounds
     (hs : 0 < sigma) (ha : 0 < a) (hb : 0 < b)
     (ht1 : 0 < t1)
     (hlo : t1 ≤ totalCover H sigma a b)
-    (hhi : totalCover H sigma a b ≤ t2)
-    (ht2 : t2 < 1) :
+    (hhi : totalCover H sigma a b ≤ t2) :
     recWidth H (a + b) (1 - t2) ≤ sigma
       ∧ sigma ≤ recWidth H (a + b) (1 - t1) := by
   have hsum := total_add_empty_eq_one hH hs ha hb
   have hrec := recWidth_emptyShare hH hs ha hb
-  have hempty_pos : 0 < emptyShare H sigma a b :=
-    emptyShare_pos hH hs ha hb
   have hempty_lt : emptyShare H sigma a b < 1 :=
     emptyShare_lt_one hH hs ha hb
-  constructor
-  · have hle := recWidth_le_of_le (L := a + b) hH (by grind)
-      (by grind : (0:Rat) < 1 - t2)
-      (by grind) hempty_lt
-    grind
-  · have hle := recWidth_le_of_le (L := a + b) (e2 := 1 - t1) hH (by grind)
-      hempty_pos (by grind) (by grind)
-    grind
+  have lower : 1 - t2 ≤ emptyShare H sigma a b := by grind
+  have upper : emptyShare H sigma a b ≤ 1 - t1 := by grind
+  have load_pos : 0 < a + b := by grind
+  rw [← hrec]
+  exact ⟨recWidth_le_of_le hH load_pos lower hempty_lt,
+    recWidth_le_of_le hH load_pos upper (by grind)⟩
 
 theorem interval_empty_width_traps
     {H s1 s2 a b : Rat} (hH : 0 < H) (hs1 : 0 < s1)
@@ -318,3 +308,7 @@ theorem interval_empty_width_traps
     totalCover_antitone_width hH hs1 ha hb h,
     cover1_antitone_width hH hs1 ha hb h,
     cover2_antitone_width hH hs1 ha hb h⟩
+
+end
+
+end LeanPool.LangmuirAdsorptionInterface

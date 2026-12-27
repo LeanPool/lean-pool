@@ -5,6 +5,9 @@ Authors: Joe Bolle, Kai
 -/
 
 module
+
+import LeanPool.ScaleBridge.Dimensionless
+
 /-! # Langmuir adsorption interface: coverage profile
 
 Known relation, stated plainly: in competitive
@@ -23,11 +26,10 @@ for the second species, with empty share
 `(H + sigma) / ((H + sigma) + H * (a + b))`. Then
 total coverage is suppressed below sharp and the
 empty share rises, but the selectivity ratio of the
-two coverages is exactly `a / b` at every width:
-width hides from the ratio and shows in the total.
-Half coverage sits exactly at width
-`H * (a + b - 1)`, and raising one load displaces
-the other species off the surface. That preserved
+two coverages is exactly `a / b` for positive scale, width and loads.
+Half coverage sits exactly at width `H * (a + b - 1)`, which is
+positive when `a + b > 1`. Total load one gives the zero-width
+boundary. Raising one load displaces the other species off the surface. That preserved
 ratio with suppressed total, plus displacement, is
 the discriminator. Distinct from TwoCarrierMixing
 (coupled carrier eigenvalues), InterfaceWidthEvolution
@@ -55,27 +57,11 @@ namespace LeanPool.LangmuirAdsorptionInterface
 public section
 /-! ## Rational helpers -/
 
-theorem sq_nonneg (a : Rat) : 0 ≤ a * a := by
-  by_cases h : 0 ≤ a
-  · exact Rat.mul_nonneg h h
-  · have h2 : 0 ≤ -a := by grind
-    have h3 := Rat.mul_nonneg h2 h2
-    grind
-
 theorem div_pos_of_pos_of_pos
     {a b : Rat} (ha : 0 < a) (hb : 0 < b) :
     0 < a / b := by
   rw [Rat.lt_div_iff hb]
   grind
-
-theorem div_nonneg_of_nonneg_of_pos
-    {a b : Rat} (ha : 0 ≤ a) (hb : 0 < b) :
-    0 ≤ a / b := by
-  by_cases h : a = 0
-  · rw [h]; grind
-  · have hpos := div_pos_of_pos_of_pos
-      (show (0 : Rat) < a by grind) hb
-    grind
 
 theorem div_lt_iff_of_pos {a b c : Rat} (hc : 0 < c) :
     a / c < b ↔ a < b * c := by
@@ -87,51 +73,11 @@ theorem lt_div_iff_of_pos {a b c : Rat} (hc : 0 < c) :
 
 theorem div_le_iff_of_pos {a b c : Rat} (hc : 0 < c) :
     a / c ≤ b ↔ a ≤ b * c := by
-  constructor
-  · intro h
-    by_cases he : a / c = b
-    · have h2 : a = b * c := by
-        have h3 := congrArg (fun x => x * c) he
-        rw [Rat.div_mul_cancel (by grind : c ≠ 0)] at h3
-        exact h3
-      grind
-    · have hlt : a / c < b := by grind
-      rw [Rat.div_lt_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a = b * c
-    · have h2 : a / c = b := by
-        rw [he]
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a < b * c := by grind
-      have h3 := (Rat.div_lt_iff hc).mpr hlt
-      grind
+  simpa only [Rat.not_lt] using not_congr (Rat.lt_div_iff (a := b) (b := a) hc)
 
 theorem le_div_iff_of_pos {a b c : Rat} (hc : 0 < c) :
     a ≤ b / c ↔ a * c ≤ b := by
-  constructor
-  · intro h
-    by_cases he : a = b / c
-    · have h2 : a * c = b := by
-        rw [he]
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a < b / c := by grind
-      rw [Rat.lt_div_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a * c = b
-    · have h2 : a = b / c := by
-        rw [← he]
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a * c < b := by grind
-      have h3 := (Rat.lt_div_iff hc).mpr hlt
-      grind
+  simpa only [Rat.not_lt] using not_congr (Rat.div_lt_iff (a := b) (b := c) (c := a) hc)
 
 theorem div_lt_div_of_pos {a b c d : Rat} (hb : 0 < b)
     (hd : 0 < d) : a / b < c / d ↔ a * d < c * b := by
@@ -141,32 +87,7 @@ theorem div_lt_div_of_pos {a b c d : Rat} (hb : 0 < b)
     grind
   rw [e, Rat.lt_div_iff hd]
 
-theorem div_le_div_of_pos {a b c d : Rat} (hb : 0 < b)
-    (hd : 0 < d) : a / b ≤ c / d ↔ a * d ≤ c * b := by
-  rw [div_le_iff_of_pos hb]
-  have e : c / d * b = (c * b) / d := by
-    have hdne : d ≠ 0 := by grind
-    grind
-  rw [e, le_div_iff_of_pos hd]
-
-theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [h]; grind
-
-theorem nat_cast_pos {n : Nat} (hn : 0 < n) :
-    (0 : Rat) < n := by
-  induction n with
-  | zero => omega
-  | succ k _ =>
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [h]
-    have hnn := nat_cast_nonneg k
-    grind
+theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := Rat.natCast_nonneg
 
 theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
   by_cases hx : x < 1
@@ -207,40 +128,6 @@ theorem mul_le_mul_of_nonneg_rat {a b c d : Rat}
   have e2 : b * c ≤ b * d :=
     Rat.mul_le_mul_of_nonneg_left h2 (by grind)
   grind
-
-theorem mul_lt_mul_of_pos_rat {a b c d : Rat}
-    (h1 : a < b) (h2 : c ≤ d) (ha : 0 ≤ a)
-    (hc : 0 < c) : a * c < b * d := by
-  have e1 : a * c < b * c :=
-    Rat.mul_lt_mul_of_pos_right h1 hc
-  have e2 : b * c ≤ b * d :=
-    Rat.mul_le_mul_of_nonneg_left h2 (by grind)
-  grind
-
-theorem pow_pos_rat {a : Rat} (ha : 0 < a) (n : Nat) :
-    0 < a ^ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h := Rat.mul_pos ih ha
-    grind
-
-theorem pow_nonneg_rat {a : Rat} (ha : 0 ≤ a)
-    (n : Nat) : 0 ≤ a ^ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h := Rat.mul_nonneg ih ha
-    grind
-
-theorem pow_succ_rat (a : Rat) (n : Nat) :
-    a ^ (n + 1) = a ^ n * a := by grind
-
-theorem pow_one_rat (n : Nat) : (1 : Rat) ^ n = 1 := by
-  induction n with
-  | zero => grind
-  | succ k ih => grind
-
 
 /-! ## Candidate definitions -/
 
@@ -320,17 +207,14 @@ readout `e` at scale `H` and width `sigma`. -/
 @[expose] def recLoad (H sigma e : Rat) : Rat :=
   (1 - e) * (H + sigma) / (e * H)
 
-/-- Width ramp: start plus one declared increment
-per step. -/
-@[expose] def widthRamp (s0 d : Rat) (n : Nat) :
-    Rat :=
-  s0 + n * d
+/-- The affine ramp used for either separation width or species load. -/
+@[expose] def affineRamp (initial increment : Rat) (n : Nat) : Rat := initial + n * increment
 
-/-- Load ramp: start plus one declared increment
-per step. -/
-@[expose] def loadRamp (a0 d : Rat) (n : Nat) :
-    Rat :=
-  a0 + n * d
+/-- Interface width after `n` increments. -/
+@[expose] def widthRamp := affineRamp
+
+/-- Species-one load after `n` increments. -/
+@[expose] def loadRamp := affineRamp
 
 /-- Accumulated total coverage over the first `n`
 steps of a species-one load ramp. -/
@@ -682,30 +566,11 @@ theorem cover1_eq_cover2_iff {H sigma a b : Rat}
   constructor <;> intro h <;> grind
 
 theorem cover1_lt_cover2_iff {H sigma a b : Rat}
-    (hH : 0 < H) (hs : 0 < sigma) (ha : 0 < a)
-    (hb : 0 < b) :
-    cover1 H sigma a b < cover2 H sigma a b
-      ↔ a < b := by
-  unfold cover1 cover2 denom
+    (hH : 0 < H) (hs : 0 < sigma) (ha : 0 < a) (hb : 0 < b) :
+    cover1 H sigma a b < cover2 H sigma a b ↔ a < b := by
   have hd := denom_pos hH hs ha hb
-  unfold denom at hd
-  rw [div_lt_div_of_pos hd hd]
-  constructor <;> intro h
-  · by_cases hc : a < b
-    · exact hc
-    · exfalso
-      have h1 : H * b * ((H + sigma) + H * (a + b))
-          ≤ H * a * ((H + sigma) + H * (a + b)) := by
-        apply Rat.mul_le_mul_of_nonneg_right _ (by grind)
-        have h2 : H * b ≤ H * a :=
-          Rat.mul_le_mul_of_nonneg_left (by grind)
-            (by grind)
-        grind
-      grind
-  · have h1 : H * a < H * b :=
-      Rat.mul_lt_mul_of_pos_left h hH
-    have h2 := Rat.mul_lt_mul_of_pos_right h1 hd
-    grind
+  unfold cover1 cover2
+  rw [div_lt_div_of_pos hd hd, Rat.mul_lt_mul_right hd, Rat.mul_lt_mul_left hH]
 
 theorem half_coverage_threshold {H sigma a b : Rat}
     (hH : 0 < H) (hs : 0 < sigma) (ha : 0 < a)
@@ -734,10 +599,14 @@ theorem cover_ratio_eq_selectivity
     (ha : 0 < a) (hb : 0 < b) :
     cover1 H sigma a b / cover2 H sigma a b
       = selectivity a b := by
-  unfold cover1 cover2 selectivity denom
   have hd := denom_pos hH hs ha hb
-  unfold denom at hd
-  grind
+  have factor : 0 < H / denom H sigma a b := div_pos_of_pos_of_pos hH hd
+  have rescale (x : Rat) : H * x / denom H sigma a b = (H / denom H sigma a b) * x := by
+    grind
+  unfold cover1 cover2 selectivity
+  rw [rescale a, rescale b]
+  exact ScaleBridge.ratio_scale_invariant (by grind : H / denom H sigma a b ≠ 0)
+    (by grind : b ≠ 0)
 
 theorem cover_ratio_width_independent
     {H s1 s2 a b : Rat} (hH : 0 < H) (hs1 : 0 < s1)
@@ -1097,8 +966,7 @@ theorem emptyShare_antitone_load
   grind
 
 theorem recWidth_mono_readout {H L e1 e2 : Rat}
-    (hH : 0 < H) (hL : 0 < L) (_he1 : 0 < e1)
-    (h : e1 < e2) (he2 : e2 < 1) :
+    (hH : 0 < H) (hL : 0 < L) (h : e1 < e2) (he2 : e2 < 1) :
     recWidth H L e1 < recWidth H L e2 := by
   unfold recWidth
   have h1 : e1 * L / (1 - e1) < e2 * L / (1 - e2) := by
