@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Photon coherence companion: finite spectral and rank bounds beside the Wigner negativity coherence floor proposal"
+  description: >-
+    Exact rational finite analogue companion to Fierthraix's
+    coherence floor proposal: mass-one purity bounds and equality
+    case, linear-sum coherence floor with flat extremal packet,
+    spectral cap bound, rank truncation gap accounting and
+    effective-rank floor, coherence budget monotonicity and
+    extension obstruction, convexity under interpolation between
+    packets, and identifiability counterexamples with falsification
+    readings.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Wigner negativity coherence floor (LeanPool issue #1550, extensions #1546 and #1548)"
+    authors: ["Fierthraix"]
+    id: "https://github.com/LeanPool/lean-pool/issues/1550"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Original proposal by Fierthraix, credited as the source of
+      the question. This package is a companion finite analogue;
+      it does not formalize the proposal as a whole and does not
+      state or claim Fierthraix's Photon.all_budgets or
+      Photon.sharp_rank results.
+  - title: "photon-coherence-floor v1.0.0"
+    authors: ["Fierthraix"]
+    id: "https://github.com/Fierthraix/photon-coherence-floor"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background repository by Fierthraix, MIT licensed, prepared
+      with OpenAI Codex for Fierthraix. Cited for background and
+      credit only; no code is copied from it, and the companion
+      Lean development is original and Apache-2.0.
+
+classification:
+  msc2020: ["81Q05", "81V80"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. All
+    statements are about finite rational packets read on their first
+    n modes. No Wigner function, density operator, Hilbert space,
+    continuum limit, optimal rank approximation, or measured photon
+    data is formalized, and no physical coherence floor is claimed.
+    Fierthraix's original budget and sharp-rank theorems are neither
+    restated nor claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.PhotonCoherenceCompanion.spectral_cap_purity_le"
+      file: "LeanPool/PhotonCoherenceCompanion/Spectral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PhotonCoherenceCompanion.mass_one_purity_le_one"
+      file: "LeanPool/PhotonCoherenceCompanion/Spectral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PhotonCoherenceCompanion.mass_one_purity_eq_one_iff"
+      file: "LeanPool/PhotonCoherenceCompanion/Spectral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PhotonCoherenceCompanion.coherence_floor_of_linear_sum"
+      file: "LeanPool/PhotonCoherenceCompanion/Spectral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PhotonCoherenceCompanion.purity_floor_mass_one"
+      file: "LeanPool/PhotonCoherenceCompanion/Spectral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PhotonCoherenceCompanion.equal_packet_equality_floor"
+      file: "LeanPool/PhotonCoherenceCompanion/Spectral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PhotonCoherenceCompanion.rank_truncation_gap_eq_tail"
+      file: "LeanPool/PhotonCoherenceCompanion/Rank.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PhotonCoherenceCompanion.truncation_gap_pos_iff"
+      file: "LeanPool/PhotonCoherenceCompanion/Rank.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PhotonCoherenceCompanion.truncation_gap_antitone"
+      file: "LeanPool/PhotonCoherenceCompanion/Rank.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PhotonCoherenceCompanion.rank_capture_floor"
+      file: "LeanPool/PhotonCoherenceCompanion/Rank.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PhotonCoherenceCompanion.budget_monotone"
+      file: "LeanPool/PhotonCoherenceCompanion/Rank.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PhotonCoherenceCompanion.budget_extension_obstruction"
+      file: "LeanPool/PhotonCoherenceCompanion/Rank.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PhotonCoherenceCompanion.interpolation_coherence_convex"
+      file: "LeanPool/PhotonCoherenceCompanion/Interpolation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PhotonCoherenceCompanion.identifiability_counterexample"
+      file: "LeanPool/PhotonCoherenceCompanion/Identifiability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PhotonCoherenceCompanion.capstone_finite_coherence_floor"
+      file: "LeanPool/PhotonCoherenceCompanion/Identifiability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the
+        finite companion scope beside Fierthraix's proposal.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI assistant) assisted with the Lean
+        formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Fierthraix is the original proposer
+    and is credited as background; Joe Bolle is the
+    responsible author of this companion.
+
+fidelity:
+  divergences: >-
+    The finite packet model is an analogue, not a formalization of a
+    Wigner function or density operator: modes are the first n
+    entries of a rational function, truncation keeps the first r
+    modes in declared order rather than an optimal rank-r
+    approximation, budgets bound squared coherence sums, and floors
+    are stated without division as S*S <= n*Q and 1 <= n*purity so
+    every statement is exact over Rat. The link from the finite
+    analogue to any physical coherence floor is background
+    motivation only and is not proved.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with
+    explicit types and a forall telescope. Submission differs
+    from Challenge only in proof terms, each a single
+    identifier naming the original theorem. Pool-toolchain
+    and linter checks remain for the pool checkout if not run
+    locally.
