@@ -128,7 +128,7 @@ def boundedSqrt (x : ℚInterval) (n : ℕ) (b : ℕ) (hb : 0 < b) : ℚInterval
     · trans Real.sqrt (x.fst)
       · apply boundedSqrt_le_rsqrt _ _ _ hb
       · apply Real.sqrt_le_sqrt
-        exact_mod_cast x.2
+        exact_mod_cast x.fst_le_snd
     · apply rsqrt_le_boundedSqrt _ _ _ hb
     ⟩
 

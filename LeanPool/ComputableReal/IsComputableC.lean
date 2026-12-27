@@ -37,7 +37,7 @@ open ComplexConjugate
 /-- Turns one `IsComputableℂ` into another one, given a proof that they're equal. This is directly
 analogous to `decidable_of_iff`, as a way to avoid `Eq.rec` on data-carrying instances. -/
 @[reducible] def liftEq {x y : ℂ} (h : x = y) [hx : IsComputableℂ x] : IsComputableℂ y :=
-  ⟨hx.1.liftEq (congrArg _ h), hx.2.liftEq (congrArg _ h)⟩
+  ⟨hx.re.liftEq (congrArg _ h), hx.im.liftEq (congrArg _ h)⟩
 
 variable (x y : ℂ) [hx : IsComputableℂ x] [hy : IsComputableℂ y]
 
@@ -80,16 +80,16 @@ instance instComputableOfNatAtLeastTwo (n : ℕ) [n.AtLeastTwo] : IsComputable�
   ⟨inferInstanceAs (IsComputable n), inferInstanceAs (IsComputable 0)⟩
 
 instance instComputableNeg : IsComputableℂ (-x) :=
-  ⟨let _ := hx.1; inferInstanceAs (IsComputable (-x.re)),
-  let _ := hx.2; inferInstanceAs (IsComputable (-x.im))⟩
+  ⟨let _ := hx.re; inferInstanceAs (IsComputable (-x.re)),
+  let _ := hx.im; inferInstanceAs (IsComputable (-x.im))⟩
 
 instance instComputableAdd : IsComputableℂ (x + y) :=
-  ⟨let _ := hx.1; let _ := hy.1; inferInstanceAs (IsComputable (x.re + y.re)),
-  let _ := hx.2; let _ := hy.2; inferInstanceAs (IsComputable (x.im + y.im))⟩
+  ⟨let _ := hx.re; let _ := hy.re; inferInstanceAs (IsComputable (x.re + y.re)),
+  let _ := hx.im; let _ := hy.im; inferInstanceAs (IsComputable (x.im + y.im))⟩
 
 instance instComputableSub : IsComputableℂ (x - y) :=
-  ⟨let _ := hx.1; let _ := hy.1; inferInstanceAs (IsComputable (x.re - y.re)),
-  let _ := hx.2; let _ := hy.2; inferInstanceAs (IsComputable (x.im - y.im))⟩
+  ⟨let _ := hx.re; let _ := hy.re; inferInstanceAs (IsComputable (x.re - y.re)),
+  let _ := hx.im; let _ := hy.im; inferInstanceAs (IsComputable (x.im - y.im))⟩
 
 /-
 TODO: Multiplication uses each component, twice; this means that long product expressions
@@ -100,10 +100,10 @@ TODO: Multiplication uses each component, twice; this means that long product ex
 -/
 @[inline]
 instance instComputableMul : IsComputableℂ (x * y) :=
-  let _ := hx.1;
-  let _ := hy.1;
-  let _ := hx.2;
-  let _ := hy.2;
+  let _ := hx.re;
+  let _ := hy.re;
+  let _ := hx.im;
+  let _ := hy.im;
   ⟨IsComputable.liftEq (Complex.mul_re x y).symm inferInstance,
    IsComputable.liftEq (Complex.mul_im x y).symm inferInstance⟩
 
@@ -126,11 +126,11 @@ noncomputable instance instComputableNormSq : IsComputable (Complex.normSq x) :=
     inferInstance
 
 instance instComputableStar : IsComputableℂ (conj x) :=
-  ⟨hx.1, let _ := hx.2; inferInstanceAs (IsComputable (-x.im))⟩
+  ⟨hx.re, let _ := hx.im; inferInstanceAs (IsComputable (-x.im))⟩
 
 noncomputable instance instComputableInv : IsComputableℂ (x⁻¹) :=
-  ⟨let _ := hx.1; .liftEq (Complex.inv_re x).symm inferInstance,
-  let _ := hx.2; .liftEq (Complex.inv_im x).symm inferInstance⟩
+  ⟨let _ := hx.re; .liftEq (Complex.inv_re x).symm inferInstance,
+  let _ := hx.im; .liftEq (Complex.inv_im x).symm inferInstance⟩
 
 noncomputable instance instComputableDiv : IsComputableℂ (x / y) :=
   inferInstanceAs (IsComputableℂ (_ * _))
@@ -141,8 +141,8 @@ noncomputable instance instComputableZPow (z : ℤ) : IsComputableℂ (x ^ z) :=
     (fun a ↦ inferInstanceAs (IsComputableℂ (x ^ a.succ)⁻¹))
 
 noncomputable instance instComputableNSMul (n : ℕ) : IsComputableℂ (n • x) :=
-   ⟨let _ := hx.1; .liftEq (Complex.re_nsmul n x).symm inferInstance,
-  let _ := hx.2; .liftEq (Complex.im_nsmul n x).symm inferInstance⟩
+   ⟨let _ := hx.re; .liftEq (Complex.re_nsmul n x).symm inferInstance,
+  let _ := hx.im; .liftEq (Complex.im_nsmul n x).symm inferInstance⟩
 
 --Need it to pick the right instance for the smul. Probably a better way to do this
 attribute [-instance] Complex.instNormedAddCommGroup in
@@ -150,8 +150,8 @@ attribute [-instance] Complex.instNormedField in
 attribute [-instance] Complex.instDenselyNormedField in
 attribute [-instance] Complex.instRCLike in
 noncomputable instance instComputableZSMul (z : ℤ) : IsComputableℂ (z • x) :=
-   ⟨let _ := hx.1; .liftEq (Complex.re_zsmul z x).symm inferInstance,
-  let _ := hx.2; .liftEq (Complex.im_zsmul z x).symm inferInstance⟩
+   ⟨let _ := hx.re; .liftEq (Complex.re_zsmul z x).symm inferInstance,
+  let _ := hx.im; .liftEq (Complex.im_zsmul z x).symm inferInstance⟩
 
 --TODO: Can't find a way to make this computable (it really wants to use Complex.instField)
 noncomputable instance instComputableQSMul (q : ℚ) : IsComputableℂ (q • x) :=
