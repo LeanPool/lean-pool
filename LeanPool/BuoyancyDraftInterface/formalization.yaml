@@ -79,13 +79,13 @@ sources:
       pair and accumulation uses geometric sums of geomPow.
   - title: "BuoyancyDraftInterface original Lean source"
     authors: ["Joseph Bolle", "Kai"]
-    id: "PR1694_HEAD_REVISION"
+    id: "ba8c222dfc8c38cd323565927279d381cbc0761c"
     type: "paper"
     relationship: "background"
     note: >-
       Original Apache-2.0 Lean source on branch
       malahydeal/buoyancy-draft-interface. Replace
-      PR1694_HEAD_REVISION with the full immutable reviewed
+      ba8c222dfc8c38cd323565927279d381cbc0761c with the full immutable reviewed
       PR head hash before upload; do not upload placeholder.
 
 classification:
@@ -228,7 +228,7 @@ review:
     identical statements and binders outside proof terms,
     Challenge proofs bare sorry, Submission proofs single core
     identifiers. Direction regimes each carry their own gain
-    hypothesis. Source pin placeholder PR1694_HEAD_REVISION
+    hypothesis. Source pin placeholder ba8c222dfc8c38cd323565927279d381cbc0761c
     in card and this manifest; replace before upload.
     Imports lists entry, core, and Submission, excluding
     Challenge, with the canonical generated header. Branch
