@@ -8,7 +8,6 @@ module
 
 public import LeanPool.LostPlanetBreakup.Basic
 public import LeanPool.LostPlanetBreakup.Evolution
-public import LeanPool.LostPlanetBreakup.Attainment
 
 /-! # Solar quantities and readout identifiability
 
@@ -35,22 +34,6 @@ theorem flux_ratio_gt_one {L a b : Rat} (hL : 0 < L)
     1 < solarFlux L a / solarFlux L b := by
   have hlt := solarFlux_anti hL ha hab
   have hpos := solarFlux_pos hL (by grind : 0 < b)
-  rw [Rat.lt_div_iff hpos]
-  grind
-
-theorem tide_ratio_gt_one {G M R a b : Rat} (hG : 0 < G)
-    (hM : 0 < M) (hR : 0 < R) (ha : 0 < a) (hab : a < b) :
-    1 < solarTide G M R a / solarTide G M R b := by
-  have hlt := solarTide_anti hG hM hR ha hab
-  have hpos := solarTide_pos hG hM hR (by grind : 0 < b)
-  rw [Rat.lt_div_iff hpos]
-  grind
-
-theorem gravity_ratio_gt_one {G M a b : Rat} (hG : 0 < G)
-    (hM : 0 < M) (ha : 0 < a) (hab : a < b) :
-    1 < solarGravity G M a / solarGravity G M b := by
-  have hlt := solarGravity_anti hG hM ha hab
-  have hpos := solarGravity_pos hG hM (by grind : 0 < b)
   rw [Rat.lt_div_iff hpos]
   grind
 
@@ -95,29 +78,6 @@ theorem sigma_eq_of_margin {g H sigma s : Rat}
 
 /-! ## Mains: regimes -/
 
-/-- Compare the specified gravity, flux, and tide at two positive distances. -/
-theorem comet_channel_sign_distinction
-    {g G M L R H sigma s x q a b : Rat} (hG : 0 < G)
-    (hM : 0 < M) (hL : 0 < L) (hR : 0 < R) (ha : 0 < a)
-    (hab : a < b) (t : Nat) :
-    solarFlux L b < solarFlux L a
-      ∧ solarTide G M R b < solarTide G M R a
-      ∧ solarGravity G M b < solarGravity G M a
-      ∧ 1 < solarFlux L a / solarFlux L b
-      ∧ 1 < solarTide G M R a / solarTide G M R b
-      ∧ 1 < solarGravity G M a / solarGravity G M b
-      ∧ tidalMargin g G M R a < tidalMargin g G M R b
-      ∧ readout g H sigma s x q t
-          = readout g H sigma s x q t := by
-  exact ⟨solarFlux_anti hL ha hab,
-    solarTide_anti hG hM hR ha hab,
-    solarGravity_anti hG hM ha hab,
-    flux_ratio_gt_one hL ha hab,
-    tide_ratio_gt_one hG hM hR ha hab,
-    gravity_ratio_gt_one hG hM ha hab,
-    tidalMargin_mono hG hM hR ha hab,
-    rfl⟩
-
 /-- The observation map at a specified distance, with all other inputs fixed.
 The width margin and retained mass have no distance dependence. -/
 @[expose] def distanceReadout (g H sigma s x q : Rat) (t : Nat) (_distance : Rat) : Rat × Rat :=
@@ -136,14 +96,6 @@ theorem positive_distance_identifiability_obstruction
   rintro ⟨f, hf⟩
   apply hne
   exact (hf a ha).symm.trans (hf b hb)
-
-theorem distance_identifiability_obstruction
-    (g H sigma s x q : Rat) (t : Nat) :
-    ¬ ∃ f : Rat × Rat → Rat,
-        ∀ a : Rat, f (readout g H sigma s x q t) = a := by
-  rintro ⟨f, hf⟩
-  exact (positive_distance_identifiability_obstruction g H sigma s x q t
-    (a := 1) (b := 2) (by grind) (by grind) (by grind)).2 ⟨f, fun a _ => hf a⟩
 
 /-- With known positive gravity and scale, effective gravity recovers the nonnegative width.
 The margin inversion also uses fixed stress. Equal readouts of each kind identify equal

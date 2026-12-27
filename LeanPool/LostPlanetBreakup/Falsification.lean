@@ -31,7 +31,7 @@ theorem falsification_kill_criteria
     (hM : 0 < M) (hL : 0 < L) (hR : 0 < R) (hH : 0 < H)
     (hs : 0 ≤ sigma) (hstress : 0 < s) (hx : 0 < x)
     (hq0 : 0 < q) (hq1 : q < 1) (ha : 0 < a) (hab : a < b)
-    (t : Nat) (ht : 0 < t) :
+    (t : Nat) :
     ¬ (0 < tidalMargin g G M R a
         ∧ tidalMargin g G M R b ≤ 0)
       ∧ ¬ (sigma < sigmaStar g H s
@@ -58,12 +58,7 @@ theorem falsification_kill_criteria
   have hintact := intact_strict_step hx hq0 hq1 t
   have hshed := shed_mono_step (by grind : 0 ≤ x)
     (by grind : 0 ≤ q) (by grind : q ≤ 1) t
-  have hzero : intact x q t ≠ 0 := by
-    intro hz
-    have h := (intact_eq_zero_iff ht).mp hz
-    cases h with
-    | inl h1 => grind
-    | inr h1 => grind
+  have hzero := Rat.ne_of_gt (intact_pos hx hq0 t)
   have hpiece := pieceMass_strict_step hx t
   have hflux := solarFlux_anti hL ha hab
   refine ⟨fun h => by grind, fun h => by
@@ -82,7 +77,7 @@ theorem capstone_lost_planet_breakup
     (hH : 0 < H) (hs0 : 0 ≤ s0) (hd : 0 < d)
     (hstress : 0 < s) (hx : 0 < x) (hq0 : 0 < q)
     (hq1 : q < 1) (ha : 0 < a) (hab : a < b)
-    (heps : 0 < eps) (t : Nat) (ht : 0 < t) :
+    (heps : 0 < eps) (t : Nat) :
     solarTide G M R b < solarTide G M R a
       ∧ solarFlux L b < solarFlux L a
       ∧ tidalMargin g G M R a < tidalMargin g G M R b
@@ -97,12 +92,7 @@ theorem capstone_lost_planet_breakup
       ∧ s0 = H * (g / (margin g H s0 s + s) - 1)
       ∧ ¬ ∃ f : Rat × Rat → Rat,
           ∀ dist : Rat, 0 < dist → f (distanceReadout g H s0 s x q t dist) = dist := by
-  have hzero : intact x q t ≠ 0 := by
-    intro hz
-    have h := (intact_eq_zero_iff ht).mp hz
-    cases h with
-    | inl h1 => grind
-    | inr h1 => grind
+  have hzero := Rat.ne_of_gt (intact_pos hx hq0 t)
   exact ⟨solarTide_anti hG hM hR ha hab,
     solarFlux_anti hL ha hab,
     tidalMargin_mono hG hM hR ha hab,

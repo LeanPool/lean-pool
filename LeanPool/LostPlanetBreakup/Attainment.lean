@@ -8,6 +8,7 @@ module
 
 public import LeanPool.LostPlanetBreakup.Basic
 public import LeanPool.LostPlanetBreakup.Evolution
+import Mathlib.Algebra.Order.Field.Rat
 
 /-! # Attainment and onset of shedding
 
@@ -53,12 +54,7 @@ theorem no_breakup_zero_drift {g H s0 s : Rat}
     (hle : s0 ≤ sigmaStar g H s) (t : Nat) :
     0 ≤ margin g H (sigmaAt s0 0 t) s := by
   rw [sigmaAt_zero_drift]
-  by_cases h : s0 = sigmaStar g H s
-  · have := (margin_zero_iff hH hs0 hstress).mpr h
-    grind
-  · have := (margin_pos_iff hH hs0 hstress).mpr
-      (show s0 < sigmaStar g H s by grind)
-    grind
+  exact le_of_not_gt fun h => (not_lt_of_ge hle) ((margin_neg_iff hH hs0 hstress).1 h)
 
 theorem intact_eventually_lt {x q eps : Rat} (hx : 0 < x)
     (hq0 : 0 ≤ q) (hq1 : q < 1) (heps : 0 < eps) :
@@ -96,7 +92,7 @@ theorem intact_eq_zero_iff {x q : Rat} {t : Nat}
 theorem pieceMass_eq (M : Rat) (t : Nat) :
     pieceMass M t = M * powR (1 / 2) t := by
   unfold pieceMass fragCount
-  rw [powR_inv (by grind : (0 : Rat) < 2) t]
+  rw [powR_inv 2 t]
   have h : powR (2 : Rat) t ≠ 0 := powR_ne_zero (by grind) t
   grind
 
@@ -135,12 +131,12 @@ theorem driven_retention {x target : Rat} (hx : 0 < x)
   · exact div_le_one_of_le_of_pos hx ht1
   · unfold intact
     have h : x ≠ 0 := by grind
-    grind [powR]
+    grind
   · intro q' h
     unfold intact at h
     have h1 : q' = target / x := by
       have hx' : x ≠ 0 := by grind
-      grind [powR]
+      grind
     exact h1
 
 theorem driven_push {a target : Rat} (ha : 0 < a)
@@ -150,11 +146,11 @@ theorem driven_push {a target : Rat} (ha : 0 < a)
   refine ⟨target / a, div_pos_of_pos_of_pos ht ha, ?_, ?_⟩
   · unfold pushA
     have h : a ≠ 0 := by grind
-    grind [powR]
+    grind
   · intro p' h
     unfold pushA at h
     have ha' : a ≠ 0 := by grind
-    grind [powR]
+    grind
 
 theorem intact_strict_mono_retention {x q1 q2 : Rat}
     (hx : 0 < x) (hq1 : 0 < q1) (h12 : q1 < q2)
@@ -187,23 +183,19 @@ theorem breakup_attainment
       ∧ (∃ t : Nat, intact x q t < eps)
       ∧ (∃ t : Nat, x - shed x q t < eps)
       ∧ (∃ t : Nat, pieceMass M t < eps)
-      ∧ (∀ t : Nat, 0 < t → intact x q t ≠ 0) := by
+      ∧ (∀ t : Nat, intact x q t ≠ 0) := by
   refine ⟨sigmaAt_eventually_gt hd,
     margin_eventually_neg hH hs0 hd hstress,
     fun hle t => no_breakup_zero_drift hH hs0 hstress hle t,
     intact_eventually_lt hx (by grind) hq1 heps,
     shed_eventually_close hx (by grind) hq1 heps,
     pieceMass_eventually_lt hM heps,
-    fun t ht hzero => ?_⟩
-  have h := (intact_eq_zero_iff ht).mp hzero
-  cases h with
-  | inl h1 => grind
-  | inr h1 => grind
+    fun t => Rat.ne_of_gt (intact_pos hx hq0 t)⟩
 
-/-- Under the declared negative-margin rule, shedding starts only after crossing
-the width threshold. Every subsequent step applies retention, exactly. -/
+/-- The declared negative-margin rule applies retention at every step above the
+width threshold. Positive drift keeps the width above the threshold once reached. -/
 theorem threshold_linked_shedding
-    {g H s0 d s x q : Rat} (hg : 0 < g) (hH : 0 < H) (hs0 : 0 ≤ s0)
+    {g H s0 d s x q : Rat} (hH : 0 < H) (hs0 : 0 ≤ s0)
     (hd : 0 < d) (hstress : 0 < s) (hx : 0 < x) (hq0 : 0 < q) (hq1 : q < 1) :
     let marginAt := fun t => margin g H (sigmaAt s0 d t) s
     (∀ t : Nat, thresholdShed x q marginAt t + thresholdIntact x q marginAt t = x
@@ -218,26 +210,23 @@ theorem threshold_linked_shedding
     ∧ (∀ eps : Rat, 0 < eps → ∃ t : Nat, thresholdIntact x q marginAt t < eps) := by
   dsimp only
   let marginAt := fun t => margin g H (sigmaAt s0 d t) s
-  obtain ⟨start, hstart⟩ := margin_eventually_neg hH hs0 hd hstress
+  obtain ⟨start, hstart⟩ := sigmaAt_eventually_gt (s0 := s0) (thr := sigmaStar g H s) hd
+  have hwidth (t : Nat) : 0 ≤ sigmaAt s0 d t :=
+    Rat.le_trans hs0 (sigmaAt_ge (Rat.le_of_lt hd) t)
   have hmargin (n : Nat) : marginAt (start + n) < 0 := by
-    induction n with
-    | zero => exact hstart
-    | succ n ih =>
-      have := margin_sigmaAt_anti (s := s) hg hH hs0 hd (start + n)
-      change marginAt (start + n + 1) < 0
-      dsimp only [marginAt] at ih ⊢
-      grind
+    apply (margin_neg_iff hH (hwidth _) hstress).2
+    rw [sigmaAt_add]
+    exact hstart.trans_le (sigmaAt_ge hd.le n)
   have hdecay (n : Nat) :
       thresholdIntact x q marginAt (start + n) =
         intact (thresholdIntact x q marginAt start) q n := by
     unfold thresholdIntact
     rw [negativeMarginSteps_add_of_neg hmargin, intact_add]
-  refine ⟨?_, ?_, ⟨start, hstart, hdecay⟩, ?_⟩
+  refine ⟨?_, ?_, ⟨start, hmargin 0, hdecay⟩, ?_⟩
   · intro t
     refine ⟨shed_add_intact x q _, intact_pos hx hq0 _, ?_⟩
-    have hwidth : 0 ≤ sigmaAt s0 d t := Rat.le_trans hs0 (sigmaAt_ge (Rat.le_of_lt hd) t)
     exact (thresholdShed_increases_iff hx hq0 hq1 marginAt t).trans
-      (margin_neg_iff hH hwidth hstress)
+      (margin_neg_iff hH (hwidth t) hstress)
   · intro hbelow t
     unfold thresholdShed
     rw [negativeMarginSteps_eq_zero (no_breakup_zero_drift hH hs0 hstress hbelow) t]

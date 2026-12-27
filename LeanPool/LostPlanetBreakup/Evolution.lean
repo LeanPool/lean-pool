@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.LostPlanetBreakup.Basic
+import Mathlib.Tactic.Ring
 
 /-! # Prescribed distance, width, and mass evolutions
 
@@ -52,7 +53,7 @@ total mass `M`. -/
   M / fragCount t
 
 theorem pushA_zero (a p : Rat) : pushA a p 0 = a := by
-  unfold pushA; grind [powR]
+  unfold pushA; grind
 
 theorem pushA_succ (a p : Rat) (t : Nat) :
     pushA a p (t + 1) = p * pushA a p t := by
@@ -86,32 +87,22 @@ theorem pushA_strict_step {a p : Rat} (ha : 0 < a)
   have h1 := (Rat.mul_lt_mul_right hpos).mpr hp
   grind
 
-theorem solarGravity_push {G M a p : Rat} (ha : a ≠ 0)
-    (hp : p ≠ 0) (t : Nat) :
+theorem solarGravity_push {G M a p : Rat} (t : Nat) :
     solarGravity G M (pushA a p t)
       = solarGravity G M a / powR (p * p) t := by
-  unfold solarGravity pushA
-  rw [powR_mul_base]
-  have h1 : powR p t ≠ 0 := powR_ne_zero hp t
-  grind
+  simp only [solarGravity, pushA, powR_mul_base, Rat.div_def, Rat.inv_mul_rev]
+  ring
 
-theorem solarFlux_push {L a p : Rat} (ha : a ≠ 0)
-    (hp : p ≠ 0) (t : Nat) :
-    solarFlux L (pushA a p t)
-      = solarFlux L a / powR (p * p) t := by
-  unfold solarFlux pushA
-  rw [powR_mul_base]
-  have h1 : powR p t ≠ 0 := powR_ne_zero hp t
-  grind
+theorem solarFlux_push {L a p : Rat} (t : Nat) :
+    solarFlux L (pushA a p t) = solarFlux L a / powR (p * p) t := by
+  simp only [solarFlux, pushA, powR_mul_base, Rat.div_def, Rat.inv_mul_rev]
+  ring
 
-theorem solarTide_push {G M R a p : Rat} (ha : a ≠ 0)
-    (hp : p ≠ 0) (t : Nat) :
+theorem solarTide_push {G M R a p : Rat} (t : Nat) :
     solarTide G M R (pushA a p t)
       = solarTide G M R a / powR (p * p * p) t := by
-  unfold solarTide pushA
-  rw [powR_mul_base, powR_mul_base]
-  have h1 : powR p t ≠ 0 := powR_ne_zero hp t
-  grind
+  simp only [solarTide, pushA, powR_mul_base, Rat.div_def, Rat.inv_mul_rev]
+  ring
 
 theorem tidalMargin_push_mono {g G M R a p : Rat}
     (hG : 0 < G) (hM : 0 < M) (hR : 0 < R) (ha : 0 < a)
@@ -164,7 +155,7 @@ theorem margin_sigmaAt_anti {g H s0 d s : Rat}
     (sigmaAt_strict_step hd t)
 
 theorem intact_zero (x q : Rat) : intact x q 0 = x := by
-  unfold intact; grind [powR]
+  unfold intact; grind
 
 theorem intact_succ (x q : Rat) (t : Nat) :
     intact x q (t + 1) = q * intact x q t := by
@@ -229,7 +220,7 @@ theorem shed_sum (x q : Rat) (t : Nat) :
     sumR (fun k => (1 - q) * intact x q k) t
       = shed x q t := by
   induction t with
-  | zero => unfold shed intact; grind [sumR, powR]
+  | zero => unfold shed intact; grind [sumR]
   | succ k ih =>
     rw [sumR_succ, ih]
     have h := shed_step_amount x q k
@@ -289,7 +280,7 @@ theorem thresholdShed_increases_iff {x q : Rat} (hx : 0 < x) (hq0 : 0 < q)
 theorem fragCount_zero : fragCount 0 = 1 := rfl
 
 theorem fragCount_succ (t : Nat) :
-    fragCount (t + 1) = 2 * fragCount t := rfl
+    fragCount (t + 1) = 2 * fragCount t := powR_succ 2 t
 
 theorem fragCount_pos (t : Nat) : 0 < fragCount t :=
   powR_pos (by grind) t
@@ -298,7 +289,7 @@ theorem fragCount_ge_one (t : Nat) : 1 ≤ fragCount t :=
   powR_ge_one (by grind) t
 
 theorem pieceMass_zero (M : Rat) : pieceMass M 0 = M := by
-  unfold pieceMass fragCount; grind [powR]
+  unfold pieceMass fragCount; grind
 
 theorem pieceMass_succ (M : Rat) (t : Nat) :
     pieceMass M (t + 1) = pieceMass M t / 2 := by
@@ -370,9 +361,9 @@ theorem push_out_evolution
   exact ⟨pushA_zero a p, pushA_succ a p t,
     pushA_ge ha (by grind) t,
     pushA_strict_step ha hp t,
-    solarGravity_push (by grind) (by grind) t,
-    solarFlux_push (by grind) (by grind) t,
-    solarTide_push (by grind) (by grind) t,
+    solarGravity_push t,
+    solarFlux_push t,
+    solarTide_push t,
     tidalMargin_push_mono hG hM hR ha hp t⟩
 
 /-- Main declaration: hesitance drift evolution. Width

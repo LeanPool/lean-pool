@@ -121,7 +121,7 @@ public theorem fragment_cascade_conservation_challenge :
       ∧ fragCount t * pieceMass M t = M := sorry
 
 public theorem threshold_linked_shedding_challenge :
-    ∀ {g H s0 d s x q : Rat} (_hg : 0 < g) (_hH : 0 < H) (_hs0 : 0 ≤ s0)
+    ∀ {g H s0 d s x q : Rat} (_hH : 0 < H) (_hs0 : 0 ≤ s0)
     (_hd : 0 < d) (_hstress : 0 < s) (_hx : 0 < x) (_hq0 : 0 < q) (_hq1 : q < 1),
     let marginAt := fun t => margin g H (sigmaAt s0 d t) s
     (∀ t : Nat, thresholdShed x q marginAt t + thresholdIntact x q marginAt t = x
@@ -179,7 +179,7 @@ public theorem falsification_kill_criteria_challenge :
     ∀ {g G M L R H sigma s x q a b : Rat} (_hG : 0 < G) (_hM : 0 < M) (_hL : 0 < L) (_hR : 0 < R)
       (_hH : 0 < H) (_hs : 0 ≤ sigma) (_hstress : 0 < s) (_hx : 0 < x) (_hq0 : 0 < q) (_hq1 :
         q < 1)
-      (_ha : 0 < a) (_hab : a < b) (t : Nat) (_ht : 0 < t),
+      (_ha : 0 < a) (_hab : a < b) (t : Nat),
       ¬ (0 < tidalMargin g G M R a
         ∧ tidalMargin g G M R b ≤ 0)
       ∧ ¬ (sigma < sigmaStar g H s
@@ -199,8 +199,7 @@ public theorem falsification_kill_criteria_challenge :
 public theorem capstone_lost_planet_breakup_challenge :
     ∀ {g G M L R H s0 d s x q a b eps : Rat} (_hg : 0 < g) (_hG : 0 < G) (_hM : 0 < M) (_hL : 0 <
       L) (_hR : 0 < R) (_hH : 0 < H) (_hs0 : 0 ≤ s0) (_hd : 0 < d) (_hstress : 0 < s) (_hx : 0 < x)
-      (_hq0 : 0 < q) (_hq1 : q < 1) (_ha : 0 < a) (_hab : a < b) (_heps : 0 < eps) (t : Nat) (_ht :
-      0 < t),
+      (_hq0 : 0 < q) (_hq1 : q < 1) (_ha : 0 < a) (_hab : a < b) (_heps : 0 < eps) (t : Nat),
       solarTide G M R b < solarTide G M R a
       ∧ solarFlux L b < solarFlux L a
       ∧ tidalMargin g G M R a < tidalMargin g G M R b

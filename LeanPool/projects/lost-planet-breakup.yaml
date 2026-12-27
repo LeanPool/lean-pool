@@ -11,7 +11,7 @@ summary: >-
   throughout the prescribed multiplicative push-out. With the gravity constant and radius
   fixed, two pairs at a known positive additive shift have an exact consistency test and
   recover the initial distance, luminosity and solar mass when compatible. Separately, the
-  prescribed width margin has threshold H*(g-s)/s for positive gravity, scale and stress and
+  prescribed width margin has threshold H*(g-s)/s for positive scale and stress and
   nonnegative width. With positive width drift and starting mass, and retention strictly
   between zero and one, negative-margin steps increase shed mass and preserve the total.
   Intact mass has a geometric tail after the threshold. Zero drift from at or below the
@@ -75,7 +75,7 @@ main_declarations:
 main_results:
   - declaration: LeanPool.LostPlanetBreakup.threshold_linked_shedding
     informal: >-
-      With positive gravity, scale and stress, nonnegative initial
+      With positive scale and stress, nonnegative initial
       width, positive drift and initial mass, and retention strictly
       between zero and one, shed mass increases exactly on the steps
       whose width exceeds the threshold. Intact and shed mass sum to

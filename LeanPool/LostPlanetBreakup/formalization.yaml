@@ -13,7 +13,7 @@ project:
     readouts throughout the prescribed multiplicative push-out. With the gravity constant and
     radius fixed, two pairs at a known positive additive shift have an exact consistency test
     and recover the initial distance, luminosity and solar mass when compatible. Separately,
-    the prescribed width margin has threshold H*(g-s)/s for positive gravity, scale and stress
+    the prescribed width margin has threshold H*(g-s)/s for positive scale and stress
     and nonnegative width. With positive width drift and starting mass, and retention strictly
     between zero and one, negative-margin steps increase shed mass and preserve the total.
     Intact mass has a geometric tail after the threshold. Zero drift from at or below the
