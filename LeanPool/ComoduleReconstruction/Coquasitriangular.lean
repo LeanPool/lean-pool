@@ -347,17 +347,17 @@ finite-dimensional `H`-comodules, by `β_{M,N}(m ⊗ n) = ∑ r(m₁ ⊗ n₁) n
 noncomputable def braidedCategoryEquiv :
     {r : WithConv (H ⊗[k] H →ₗ[k] k) // IsCoquasitriangular r} ≃
       BraidedCategory (FGComoduleCat.{u, u, u} k H) where
-  toFun r := toBraidedCategory r.2
+  toFun r := toBraidedCategory r.property
   invFun B := ⟨braidingForm B, isCoquasitriangular_braidingForm B⟩
   left_inv r := Subtype.ext <| (twistedFlip_eq_iff _ _).mp fun M N =>
-    (braidingMap_eq (toBraidedCategory r.2) M N).symm
+    (braidingMap_eq (toBraidedCategory r.property) M N).symm
   right_inv B := braidedCategory_ext fun M N => hom_ext_toLinearMap (braidingMap_eq B M N).symm
 
 /-- The braiding of a coquasitriangular form `r` is `m ⊗ n ↦ ∑ r(m₁ ⊗ n₁) n₀ ⊗ m₀`. -/
 theorem braidedCategoryEquiv_braiding
     (r : {r : WithConv (H ⊗[k] H →ₗ[k] k) // IsCoquasitriangular r})
     (M N : FGComoduleCat.{u, u, u} k H) :
-    ((braidedCategoryEquiv r).braiding M N).hom.hom.toLinearMap = twistedFlip M N r.1 := rfl
+    ((braidedCategoryEquiv r).braiding M N).hom.hom.toLinearMap = twistedFlip M N r.val := rfl
 
 /-- **Braidings come from coquasitriangular forms.** Every braiding of the monoidal category of
 finite-dimensional `H`-comodules is `m ⊗ n ↦ ∑ r(m₁ ⊗ n₁) n₀ ⊗ m₀` for a unique form `r` on `H ⊗ H`,
@@ -386,7 +386,7 @@ theorem braiding_symmetric_iff
     (r : {r : WithConv (H ⊗[k] H →ₗ[k] k) // IsCoquasitriangular r}) :
     (∀ M N : FGComoduleCat.{u, u, u} k H,
       ((braidedCategoryEquiv r).braiding M N).hom ≫ ((braidedCategoryEquiv r).braiding N M).hom =
-        𝟙 (M ⊗ N)) ↔ swapForm r.1 * r.1 = 1 := by
+        𝟙 (M ⊗ N)) ↔ swapForm r.val * r.val = 1 := by
   rw [← twistedFlip_invol_iff]
   refine forall_congr' fun M => forall_congr' fun N => ⟨fun h t => ?_, fun h => ?_⟩
   · exact LinearMap.congr_fun (congrArg (fun h : M ⊗ N ⟶ M ⊗ N => h.hom.toLinearMap) h) t

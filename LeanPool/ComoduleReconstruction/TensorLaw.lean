@@ -63,7 +63,7 @@ noncomputable def tensorLawEquiv : (C ⊗[k] C →ₗc[k] C) ≃ TensorLaw k C :
   naturalCoactionEquiv₂
 
 theorem tensorLawEquiv_family (μ : C ⊗[k] C →ₗc[k] C) (M N : FGComoduleCat.{u, v, v} k C) :
-    (tensorLawEquiv μ).family.1 M N = externalCoactAlong M N μ.toLinearMap := rfl
+    (tensorLawEquiv μ).family.val M N = externalCoactAlong M N μ.toLinearMap := rfl
 
 /-- **Tensor products of comodules, elementary form.** Let `ρ_{M,N}` be a comodule structure on the
 space `M ⊗ N` for all finite-dimensional comodules `M` and `N`, such that the tensor product of two
@@ -81,7 +81,8 @@ theorem existsUnique_tensorLaw
       counit := fun M N => @lTensor_counit_coact k C (M ⊗[k] N) _ _ _ _ _ _ (ρ M N) }
   have hL : ∀ M N : FGComoduleCat.{u, v, v} k C,
       (ρ M N).coact = externalCoactAlong M N (tensorLawEquiv.symm L).toLinearMap := fun M N =>
-    (congrArg (fun L' : TensorLaw k C => L'.family.1 M N) (tensorLawEquiv.apply_symm_apply L)).symm
+    (congrArg (fun L' : TensorLaw k C => L'.family.val M N)
+      (tensorLawEquiv.apply_symm_apply L)).symm
   refine ⟨tensorLawEquiv.symm L, hL, fun μ hμ => CoalgHom.linearMapOfClass_injective ?_⟩
   exact (externalCoactAlong_eq_iff _ _).mp fun M N => (hμ M N).symm.trans (hL M N)
 
@@ -264,11 +265,11 @@ structure IsTensorFamily (η : NaturalFamily k H A) : Prop where
   /-- Compatibility with tensor products. -/
   tensor : ∀ (M N : FGComoduleCat.{u, v, v} k H) (m : M) (n : N),
     letI := Comodule.tensor k H M N
-    η.1 (FGComoduleCat.of (M ⊗[k] N)) (m ⊗ₜ[k] n) =
-      tensorCombine (C := A) (η.1 M m ⊗ₜ η.1 N n)
+    η.val (FGComoduleCat.of (M ⊗[k] N)) (m ⊗ₜ[k] n) =
+      tensorCombine (C := A) (η.val M m ⊗ₜ η.val N n)
   /-- Compatibility with coinvariant vectors. -/
   unit : ∀ (M : FGComoduleCat.{u, v, v} k H) (m : M),
-    coact (R := k) (C := H) m = m ⊗ₜ (1 : H) → η.1 M m = m ⊗ₜ (1 : A)
+    coact (R := k) (C := H) m = m ⊗ₜ (1 : H) → η.val M m = m ⊗ₜ (1 : A)
 
 /-- Combining two contractions multiplies the values in `A`. -/
 theorem tensorCombine_coactAlong (s : H →ₗ[k] A) (M N : Type*) [AddCommMonoid M] [Module k M]
@@ -344,14 +345,14 @@ noncomputable def tensorFamilyEquiv :
   toFun f := ⟨naturalFamilyEquiv f.toLinearMap,
     (isTensorFamily_iff _).mpr ⟨map_mul f, map_one f⟩⟩
   invFun η :=
-    have h := (isTensorFamily_iff (naturalFamilyEquiv.symm η.1)).mp
-      (by rw [LinearEquiv.apply_symm_apply]; exact η.2)
-    AlgHom.ofLinearMap (naturalFamilyEquiv.symm η.1) h.2 h.1
+    have h := (isTensorFamily_iff (naturalFamilyEquiv.symm η.val)).mp
+      (by rw [LinearEquiv.apply_symm_apply]; exact η.property)
+    AlgHom.ofLinearMap (naturalFamilyEquiv.symm η.val) h.2 h.1
   left_inv f := AlgHom.toLinearMap_injective (naturalFamilyEquiv.symm_apply_apply f.toLinearMap)
-  right_inv η := Subtype.ext (naturalFamilyEquiv.apply_symm_apply η.1)
+  right_inv η := Subtype.ext (naturalFamilyEquiv.apply_symm_apply η.val)
 
 theorem tensorFamilyEquiv_coe (f : H →ₐ[k] A) (M : FGComoduleCat.{u, v, v} k H) :
-    (tensorFamilyEquiv f).1.1 M = coactAlong M f.toLinearMap := rfl
+    (tensorFamilyEquiv f).val.val M = coactAlong M f.toLinearMap := rfl
 
 end Bialgebra
 

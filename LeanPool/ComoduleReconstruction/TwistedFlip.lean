@@ -243,7 +243,8 @@ theorem existsUnique_twistedFlip
       (TensorProduct.comm k N M).toLinearMap ∘ₗ ψ M N, fun M M' N N' f g m n => by
         have h := hψ f g (m ⊗ₜ n)
         rw [TensorProduct.map_tmul] at h
-        simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, h, TensorProduct.rid_symm_apply,
+        simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, h,
+          TensorProduct.rid_symm_apply,
           LinearMap.rTensor_tmul]
         rw [TensorProduct.map_comm]⟩
   have hη : ∀ M N, ψ M N = twistedFlip M N (toConv (naturalFamilyEquiv₂.symm η)) := fun M N =>
