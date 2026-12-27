@@ -1,0 +1,195 @@
+slug: stefan-front-interface
+
+title: "Stefan front interface: derived width law flips melt-through"
+
+summary: >-
+  Exact rational formalization of a candidate phase-change interface front
+  under Stefan heat balance, with the width law derived from the specified
+  balance dynamics rather than stipulated. An interface front at width sigma
+  inside a specimen of size H with declared latent heat L per unit width and
+  declared heat q delivered per step advances by the unique solution of L *
+  x = q; iterating that balance derives exact width after any number of
+  steps, accumulated heat pinned to L times width gained, and melt-through
+  exactly when accumulated heat reaches critical heat L * (H - sigma0). No
+  added numbers: latent heat, delivered heat, specimen size, initial width,
+  targets, interval bounds, scaling, and tolerance are declared inputs; the
+  only known relation used is the Stefan heat balance, with the phase-change
+  record cited qualitatively only, no measured value used, and no DOI
+  asserted. Physically admissible regimes are characterized exactly:
+  positive heat advances and melts through in finite steps, zero heat pins
+  the front forever, negative heat retreats it, and zero latent heat is
+  degenerate, with no balance solution under nonzero heat and every advance
+  a solution under zero heat. Declared front and accumulation dynamics are
+  separate from physical interpretation. Interval readouts force sharp
+  attainable bounds intersected with the feasible heat range, exact arrival
+  is characterized by critical heat, driven targets are attained inside true
+  feasible ranges, and exact kill criteria are proved. C19 foundation is
+  Greg D. Partin's construction, credited distinctly, not a coauthor, no C19
+  result used. Candidate model only; physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.StefanFrontInterface
+
+authors:
+  - Joseph Bolle
+  - Kai
+
+source:
+  title: StefanFrontInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joseph Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/stefan-front-interface
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and selected the
+  model, and reviewed the result; Kai (AI) wrote most of the Lean proofs and
+  carried out the formalization and pool port. Joe Bolle is responsible for
+  the submission, on branch malahydeal/stefan-front-interface of
+  malahydeal/lean-pool. Licenses distinct: this Lean source Apache-2.0;
+  background main paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19
+  foundation Greg D. Partin MIT, credited distinctly, not a coauthor, no C19
+  result used; phase-change record cited qualitatively only, no measured
+  value used and no DOI asserted. No added numbers: declared inputs only.
+  The width law is derived from the specified Stefan heat-balance dynamics,
+  not stipulated, and admissible regimes are characterized exactly.
+
+main_declarations:
+  - LeanPool.StefanFrontInterface.front_profile_exact
+  - LeanPool.StefanFrontInterface.derived_front_law
+  - LeanPool.StefanFrontInterface.threshold_regime_exact
+  - LeanPool.StefanFrontInterface.width_flips_meltthrough
+  - LeanPool.StefanFrontInterface.cross_readout_consistency
+  - LeanPool.StefanFrontInterface.width_identification
+  - LeanPool.StefanFrontInterface.interval_readout_bounds
+  - LeanPool.StefanFrontInterface.interval_width_bounds
+  - LeanPool.StefanFrontInterface.interval_common_width
+  - LeanPool.StefanFrontInterface.front_evolution
+  - LeanPool.StefanFrontInterface.direction_evolution
+  - LeanPool.StefanFrontInterface.accumulation_exact
+  - LeanPool.StefanFrontInterface.tolerance_attainment
+  - LeanPool.StefanFrontInterface.finite_arrival_obstruction
+  - LeanPool.StefanFrontInterface.driven_attainment
+  - LeanPool.StefanFrontInterface.admissible_regimes
+  - LeanPool.StefanFrontInterface.scaling_regimes
+  - LeanPool.StefanFrontInterface.degeneracy_obstruction
+  - LeanPool.StefanFrontInterface.falsification_kill_criteria
+  - LeanPool.StefanFrontInterface.capstone_stefan_front
+
+main_results:
+  - declaration: LeanPool.StefanFrontInterface.front_profile_exact
+    informal: >-
+      subcritical profile exact: advance and critical heat positive,
+      remaining positive, melted fraction below one, pinned balance and
+      fraction relations, first step exact.
+  - declaration: LeanPool.StefanFrontInterface.derived_front_law
+    informal: >-
+      width law derived from the Stefan balance: advance is the unique
+      balance solution, step heat pinned, fraction plus remaining share
+      pinned at one, heat and width invert each other.
+  - declaration: LeanPool.StefanFrontInterface.threshold_regime_exact
+    informal: >-
+      melt-through regimes exact both directions: width below, at, or past
+      specimen size iff fraction below, at, or above one and remaining
+      positive, zero, or negative.
+  - declaration: LeanPool.StefanFrontInterface.width_flips_meltthrough
+    informal: >-
+      width flips the melt-through verdict exactly at specimen size while
+      recovered heat crosses critical heat and the marginal state has
+      fraction one and zero remaining.
+  - declaration: LeanPool.StefanFrontInterface.cross_readout_consistency
+    informal: >-
+      two latent heats sharing delivered heat: both balances pinned to same
+      heat, latent heat recovered from each advance, larger latent heat
+      advances less, critical heat per latent heat agrees.
+  - declaration: LeanPool.StefanFrontInterface.width_identification
+    informal: >-
+      recovered heat, melted fraction, and advance readouts identify width
+      and latent heat uniquely inside their domains.
+  - declaration: LeanPool.StefanFrontInterface.interval_readout_bounds
+    informal: >-
+      interval heat readout intersected with feasible range forces sharp
+      attainable width bounds cut at initial width and specimen size,
+      endpoints and every width between attained.
+  - declaration: LeanPool.StefanFrontInterface.interval_width_bounds
+    informal: >-
+      width interval traps remaining, melted fraction, and recovered heat on
+      monotone sides, with sign verdicts outside specimen size.
+  - declaration: LeanPool.StefanFrontInterface.interval_common_width
+    informal: >-
+      two systems sharing one width have overlapping recovered intervals,
+      disjointness excluded, and recovered heat per latent heat agrees.
+  - declaration: LeanPool.StefanFrontInterface.front_evolution
+    informal: >-
+      front evolution exact: closed form from iterated balance, pinned heat
+      at every step, strict advance, finite-step melt-through staying
+      melted, heat below critical before crossing.
+  - declaration: LeanPool.StefanFrontInterface.direction_evolution
+    informal: >-
+      direction regimes exact: zero heat pins forever, negative heat
+      retreats below any bound, nonpositive heat never melts through from
+      below, positive heat melts through.
+  - declaration: LeanPool.StefanFrontInterface.accumulation_exact
+    informal: >-
+      accumulation exact: accumulated heat, accumulated widths with
+      triangular closed form, pinned heat-width relation, exact step
+      increments.
+  - declaration: LeanPool.StefanFrontInterface.tolerance_attainment
+    informal: >-
+      every tolerance attained in finite steps: width above any bound,
+      remaining below any tolerance, heat above any bound, advance below any
+      tolerance at large latent heat; existence only.
+  - declaration: LeanPool.StefanFrontInterface.finite_arrival_obstruction
+    informal: >-
+      exact arrival at specimen size iff accumulated heat equals critical
+      heat; zero advance iff zero heat; fraction one and zero remaining
+      exactly at specimen size; pinned front never arrives from below.
+  - declaration: LeanPool.StefanFrontInterface.driven_attainment
+    informal: >-
+      driven width, fraction, remaining, and advance targets attained inside
+      true feasible ranges with uniqueness separate; critical heat drives
+      width exactly to specimen size.
+  - declaration: LeanPool.StefanFrontInterface.admissible_regimes
+    informal: >-
+      admissible regimes exact: advance sign by heat sign, zero latent heat
+      degenerate with no solution under nonzero heat and every advance a
+      solution under zero heat, melt-through exactly in advancing regime.
+  - declaration: LeanPool.StefanFrontInterface.scaling_regimes
+    informal: >-
+      scaling exact: joint latent and heat scaling leaves advance and front
+      invariant, heat and latent scaling laws, joint length scaling leaves
+      fraction invariant, half and double latent heat.
+  - declaration: LeanPool.StefanFrontInterface.degeneracy_obstruction
+    informal: >-
+      no single advance, fraction, recovered heat, or critical heat readout
+      across systems returns latent heat or width, by explicit witness pairs
+      and joint scaling invariance.
+  - declaration: LeanPool.StefanFrontInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: advance under nonpositive heat, melt-through
+      below critical heat, fraction above one below specimen size, recovered
+      mismatch, pinned relation, pinned front.
+  - declaration: LeanPool.StefanFrontInterface.capstone_stefan_front
+    informal: >-
+      capstone conjunction: derived advance as unique balance solution,
+      pinned heat at every step, subcritical start, finite melt-through,
+      critical heat arrival, scaling invariance, degeneracy witness.
+      Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 80A22
+  - 35R35
