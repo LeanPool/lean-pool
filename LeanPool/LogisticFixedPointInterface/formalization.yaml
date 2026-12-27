@@ -1,0 +1,196 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Logistic fixed-point interface: width stabilizes, then extinguishes"
+  description: >-
+    Exact rational formalization of a candidate interface width
+    softening the logistic-map parameter. No added numbers: sharp
+    parameter, scale, width, targets, interval bounds, ramp starts
+    and steps, scaling, tolerance, and basin data are declared
+    inputs; the only known relation used is the logistic map with
+    fixed points zero and one minus one over r, multiplier two
+    minus r, stable window one below r below three, extinction
+    side below one, period-doubling side above three, and
+    invariant unit interval up to parameter four, with the
+    logistic record cited qualitatively only, no measured value
+    used, and no DOI asserted. The candidate effective parameter
+    is sharp parameter times scale over scale plus width, so for
+    sharp parameter above three width first stabilizes then
+    extinguishes, crossing three at width scale times parameter
+    minus three over three and one at the wider width scale times
+    parameter minus one. Interval readouts force sharp attainable
+    bounds after intersecting with the feasible range, orbits
+    decay or exit as the regime dictates, ramps cross both
+    critical widths in finite steps, every tolerance is attained,
+    exact finite arrival is obstructed, and exact kill criteria
+    are proved. C19 foundation is Greg D. Partin's construction,
+    credited distinctly, not a coauthor, no C19 result used.
+    Candidate model only; physical realization remains open.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this Apache-2.0
+      Lean source by Joe Bolle with Kai. Context only; no main-
+      paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor, no C19
+      result is used.
+  - title: "Logistic map record"
+    authors: []
+    id: "Logistic map record"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Cited for the qualitative logistic record and the known
+      logistic fixed-point relation only; no measured value is
+      used anywhere in the formalization and no DOI is asserted
+      for this record.
+
+classification:
+  msc2020: ["37E05", "92D25"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Sharp parameter, scale, width, targets, interval
+    bounds, ramp starts and steps, scaling, tolerance, and basin
+    data are declared inputs; no values are assigned and no data
+    is invented. The only known relation used is the logistic
+    map. Whether a physical interface realizes the softened
+    parameter remains open; no single readout across systems
+    returns width, proved as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.LogisticFixedPointInterface.logistic_profile_exact"
+      file: "LeanPool/LogisticFixedPointInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.regime_exact"
+      file: "LeanPool/LogisticFixedPointInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.width_stabilizes_then_extinguishes"
+      file: "LeanPool/LogisticFixedPointInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.cross_readout_consistency"
+      file: "LeanPool/LogisticFixedPointInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.width_identification"
+      file: "LeanPool/LogisticFixedPointInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.monotonicity_exact"
+      file: "LeanPool/LogisticFixedPointInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.interval_readout_bounds"
+      file: "LeanPool/LogisticFixedPointInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.interval_width_bounds"
+      file: "LeanPool/LogisticFixedPointInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.interval_common_width"
+      file: "LeanPool/LogisticFixedPointInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.orbit_evolution_exact"
+      file: "LeanPool/LogisticFixedPointInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.width_ramp_evolution"
+      file: "LeanPool/LogisticFixedPointInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.invariant_and_accumulation"
+      file: "LeanPool/LogisticFixedPointInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.tolerance_attainment"
+      file: "LeanPool/LogisticFixedPointInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.finite_arrival_obstruction"
+      file: "LeanPool/LogisticFixedPointInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.driven_attainment"
+      file: "LeanPool/LogisticFixedPointInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.width_regimes"
+      file: "LeanPool/LogisticFixedPointInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.scaling_regimes"
+      file: "LeanPool/LogisticFixedPointInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.degeneracy_obstruction"
+      file: "LeanPool/LogisticFixedPointInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.falsification_kill_criteria"
+      file: "LeanPool/LogisticFixedPointInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.capstone_logistic_fixed_point_interface"
+      file: "LeanPool/LogisticFixedPointInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the submission.
+    Licenses distinct: this source Apache-2.0, Zenodo background CC
+    BY 4.0, C19 foundation MIT, logistic record cited
+    qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added numbers and
+    no invented data. Exact rational arithmetic throughout, no root
+    and no floating point. The softened parameter is the candidate
+    model being tested, not established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi types
+    with exact binders, under open
+    LeanPool.LogisticFixedPointInterface rather than a namespace.
+    Submission differs from Challenge only in proof terms. Imports
+    lists entry, core, and Submission, excluding Challenge, with
+    the canonical generated header. Branch
+    malahydeal/logistic-fixed-point-interface.
