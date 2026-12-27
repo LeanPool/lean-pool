@@ -1,0 +1,171 @@
+slug: wigner-mass-companion
+
+title: "Finite Fock-truncation companion to fixed Wigner mass: parity-proxy tradeoffs, infimum versus attainment, and mixtures"
+
+summary: >-
+  Original exact-rational finite model built as a companion to
+  LeanPool issue #1546 (Fierthraix's wigner-mass-energy v1.0.0
+  proposal, MIT, OpenAI Codex for Fierthraix), copying no code and
+  claiming none of its theorems. A truncated Fock distribution is
+  nonnegative rational weights below a cutoff, with total mass, mean
+  photon number, and a parity proxy (even weight minus odd weight)
+  clearly defined as a finite diagonal model, not the Wigner function
+  and not its absolute integral. The absolute proxy never exceeds the
+  mass, so no normalized truncation presents a proxy above one; odd
+  weight is at most the mean, so parity deficit c costs mean at least
+  (1 + c)/2, attained exactly at level one; a negative proxy needs
+  mean above 1/2, the strict sign flip has infimum 1/2 with no
+  minimum, and deficit above one is infeasible; even levels are
+  invisible to the proxy; truncation tails obey an exact Markov bound
+  and budget the proxy error; scaling leaves normalized ratios
+  invariant; mixtures interpolate mass, mean, and proxy linearly
+  between endpoints. The context named in issue #1546, a pure
+  energy-bounded restriction of Arnhem et al., Eqs. (130)-(132), with
+  the unrestricted conjecture refuted using mixed states, is
+  background only and is not formalized. This Lean development is
+  original work by Joe Bolle with Kai (AI assistant) as companion
+  only, Apache-2.0; Joe Bolle is the responsible author.
+
+branch: mathematical physics
+
+entry_module: LeanPool.WignerMassCompanion.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: Original WignerMassCompanion Lean formalization
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+
+license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean by Joe Bolle and Kai (AI assistant) as
+  companion only: Joe Bolle directed the work and is the
+  responsible author; Kai assisted with the Lean
+  formalization, audit, and LeanPool port. Background
+  sources, credited and not relicensed: LeanPool issue
+  #1546 and Fierthraix/wigner-mass-energy v1.0.0 (MIT;
+  OpenAI Codex developed that argument and formalization
+  for Fierthraix), and Arnhem et al., Eqs. (130)-(132), as
+  cited in issue #1546. No code is copied from the
+  original repository and none of its theorems is claimed
+  here.
+
+main_declarations:
+  - LeanPool.WignerMassCompanion.abs_parity_le_mass
+  - LeanPool.WignerMassCompanion.oddWeight_le_mean
+  - LeanPool.WignerMassCompanion.origin_proxy_cannot_reach_mass_above_one
+  - LeanPool.WignerMassCompanion.negative_parity_requires_mean_gt_half
+  - LeanPool.WignerMassCompanion.parity_deficit_tradeoff
+  - LeanPool.WignerMassCompanion.deficit_bound_attained_level_one
+  - LeanPool.WignerMassCompanion.even_level_parity_blind
+  - LeanPool.WignerMassCompanion.tail_markov_bound
+  - LeanPool.WignerMassCompanion.truncation_parity_error_le_tail
+  - LeanPool.WignerMassCompanion.scaling_ratios_invariant
+  - LeanPool.WignerMassCompanion.mixture_linearity
+  - LeanPool.WignerMassCompanion.mixture_between_endpoints
+  - LeanPool.WignerMassCompanion.infimum_epsilon_characterization
+  - LeanPool.WignerMassCompanion.negative_parity_infimum_not_attained
+  - LeanPool.WignerMassCompanion.capstone_finite_proxy_limits
+
+main_results:
+  - declaration: LeanPool.WignerMassCompanion.abs_parity_le_mass
+    informal: >-
+      The absolute parity proxy never exceeds the mass: for nonnegative
+      truncated weights, |even - odd| is at most even + odd. The origin
+      proxy is bounded by construction, unlike the true absolute Wigner
+      mass.
+  - declaration: LeanPool.WignerMassCompanion.oddWeight_le_mean
+    informal: >-
+      Odd weight is at most the mean photon number, since every odd
+      level carries at least one photon. Negative parity in the diagonal
+      model must be paid for in energy.
+  - declaration: LeanPool.WignerMassCompanion.origin_proxy_cannot_reach_mass_above_one
+    informal: >-
+      For every target M > 1, every normalized truncation has absolute
+      parity proxy strictly below M. Identifying the origin proxy with
+      absolute Wigner mass is falsified inside the finite model at every
+      M > 1.
+  - declaration: LeanPool.WignerMassCompanion.negative_parity_requires_mean_gt_half
+    informal: >-
+      A negative parity proxy requires mean photon number strictly above
+      1/2. The Wigner-origin sign of a diagonal distribution cannot flip
+      at small energy.
+  - declaration: LeanPool.WignerMassCompanion.parity_deficit_tradeoff
+    informal: >-
+      Fixed parity deficit costs exact mean: proxy at most -c forces
+      mean photon number at least (1 + c)/2. Arbitrarily small mean at
+      fixed deficit is impossible in the diagonal finite model.
+  - declaration: LeanPool.WignerMassCompanion.deficit_bound_attained_level_one
+    informal: >-
+      The deficit bound is attained at level one: excited weight (1 +
+      c)/2 gives normalized weights with proxy exactly -c and mean
+      exactly (1 + c)/2, for c in [0, 1].
+  - declaration: LeanPool.WignerMassCompanion.even_level_parity_blind
+    informal: >-
+      Even levels are invisible to the proxy: a two-level distribution
+      on an even level has proxy exactly one at every excited weight,
+      while its mean grows with the level.
+  - declaration: LeanPool.WignerMassCompanion.tail_markov_bound
+    informal: >-
+      Markov tail bound: m times the weight in levels at or above m is
+      at most the mean photon number. Small mean forces a light tail at
+      every level.
+  - declaration: LeanPool.WignerMassCompanion.truncation_parity_error_le_tail
+    informal: >-
+      Discarding the tail moves the parity proxy by at most the
+      discarded weight: truncation error is exactly budgeted by tail
+      mass, with no hidden constants.
+  - declaration: LeanPool.WignerMassCompanion.scaling_ratios_invariant
+    informal: >-
+      Scaling all weights by any nonzero constant leaves mean per unit
+      mass and parity per unit mass unchanged. Normalization is a choice
+      of units, not physics.
+  - declaration: LeanPool.WignerMassCompanion.mixture_linearity
+    informal: >-
+      Mass, mean photon number, and parity proxy of a convex mixture are
+      simultaneously the same convex combinations of the endpoint
+      values. Diagonal mixing is interpolation, never amplification.
+  - declaration: LeanPool.WignerMassCompanion.mixture_between_endpoints
+    informal: >-
+      The mean and the parity proxy of a mixture each lie between the
+      endpoint values, in whichever order the endpoints come. Mixing
+      cannot beat the better endpoint.
+  - declaration: LeanPool.WignerMassCompanion.infimum_epsilon_characterization
+    informal: >-
+      A rational L is the infimum of a set exactly when it is a lower
+      bound and elements of the set come within every positive epsilon
+      above it. The epsilon condition is the content; no completeness is
+      invoked.
+  - declaration: LeanPool.WignerMassCompanion.negative_parity_infimum_not_attained
+    informal: >-
+      The strict sign flip has infimum mean 1/2 and no minimum: every
+      negative-proxy distribution has mean above 1/2, and level-one
+      distributions approach 1/2. Nonattainment here is caused by
+      strictness alone, in the proxy model only.
+  - declaration: LeanPool.WignerMassCompanion.capstone_finite_proxy_limits
+    informal: >-
+      Capstone: proxy below every M > 1, deficit tradeoff with
+      attainment, strict sign-flip infimum without minimum, exact
+      falsification threshold at mean 1/10, Markov tail bound, and
+      mixture linearity, in one statement about the finite diagonal
+      proxy.
+
+tags:
+  - mathematical-physics
+  - quantum-optics
+  - identifiability
+
+msc:
+  - 81Q05
+  - 81P45
