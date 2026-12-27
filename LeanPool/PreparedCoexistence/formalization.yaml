@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Prepared coexistence: common tangents exactly reflected at threshold, coupling 1/6"
+  description: >-
+    Exact rational characterization of common tangents of the compensated C19 site energy compF imported from merged PreparedStability. Equal tangent slopes and tangent-equals-secant are two quartic conditions in shifted densities; their difference factors as (u-v)*(u+v)*(2u^2+uv+2v^2), forcing any rational common-tangent pair to reflect about 361 at threshold 3*(x-361)^4=19^8, with common slope -361/2 and densities strictly between 86 and 87 and between 635 and 636. A rational line of coexistence slope lies under the energy everywhere and within 1/4 at coexistence densities; the equal mixture beats uniformity by (x-361)^2/6; on a two-site chain the pair wins exactly below coupling 1/6. C19 action input is Greg D. Partin published model, credited distinctly, not a coauthor, no C19Core theorem imported. Candidate only: preparation existence, full C19 stability, and measured bounce remain open.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "From a lattice to a clock: C19 action"
+    authors: ["Greg D. Partin"]
+    id: "https://emergentphysicslab.com/blog/from-a-lattice-to-a-clock"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 action input: chi0 nineteen, reference density 361
+      through PreparedStability. Greg D. Partin credited
+      distinctly, not a coauthor, no C19Core theorem imported.
+  - title: "PreparedStability"
+    authors: ["Joe Bolle", "Kai"]
+    id: "LeanPool.PreparedStability"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Merged LeanPool project supplying compensated site
+      energy compF and finite-chain energy. Imported directly.
+
+classification:
+  msc2020: ["82B20", "82B26"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate model
+    only. Densities are rational variables; common tangents are
+    characterized exactly as reflected pairs at threshold
+    3*(x-361)^4 = 19^8, with density windows (86,87) and (635,636).
+    Rational attainment of the threshold is not claimed either way.
+    Preparation existence, full C19 dynamical stability, and measured
+    bounce remain open and are not claimed.
+  sorry_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LeanPool.PreparedCoexistence.slope_difference_factorization"
+      file: "LeanPool/PreparedCoexistence/Basic.lean"
+      informal: "slope difference factorization through symmetric slope quartic"
+    - declaration: "LeanPool.PreparedCoexistence.secant_slope_exact"
+      file: "LeanPool/PreparedCoexistence/Basic.lean"
+      informal: "secant slope exact form, S0 cancellation, symmetry"
+    - declaration: "LeanPool.PreparedCoexistence.tangent_secant_difference_factorization"
+      file: "LeanPool/PreparedCoexistence/Basic.lean"
+      informal: "tangent minus secant factorized at both endpoints"
+    - declaration: "LeanPool.PreparedCoexistence.coexistence_key_factorization"
+      file: "LeanPool/PreparedCoexistence/Basic.lean"
+      informal: "key factorization tangent quartic minus three slope quartic equals (u-v)(u+v)(2u^2+uv+2v^2)"
+    - declaration: "LeanPool.PreparedCoexistence.quadratic_form_positive"
+      file: "LeanPool/PreparedCoexistence/Basic.lean"
+      informal: "quadratic factor sum of squares, positive away from origin"
+    - declaration: "LeanPool.PreparedCoexistence.equal_slopes_iff"
+      file: "LeanPool/PreparedCoexistence/Characterization.lean"
+      informal: "equal tangent slopes iff three times slope quartic equals 19^8"
+    - declaration: "LeanPool.PreparedCoexistence.tangent_eq_secant_iff"
+      file: "LeanPool/PreparedCoexistence/Characterization.lean"
+      informal: "tangent equals secant iff tangent quartic equals 19^8"
+    - declaration: "LeanPool.PreparedCoexistence.common_tangent_reflected"
+      file: "LeanPool/PreparedCoexistence/Characterization.lean"
+      informal: "common tangent forces reflection x+y=722, no non-reflected pair"
+    - declaration: "LeanPool.PreparedCoexistence.common_tangent_threshold"
+      file: "LeanPool/PreparedCoexistence/Characterization.lean"
+      informal: "common tangent densities at threshold 3*(x-361)^4=19^8 both sides"
+    - declaration: "LeanPool.PreparedCoexistence.common_tangent_slope_value"
+      file: "LeanPool/PreparedCoexistence/Characterization.lean"
+      informal: "common slope forced to -361/2, tangent and secant"
+    - declaration: "LeanPool.PreparedCoexistence.reflected_threshold_is_common"
+      file: "LeanPool/PreparedCoexistence/Characterization.lean"
+      informal: "reflected threshold pair is a common tangent, converse"
+    - declaration: "LeanPool.PreparedCoexistence.common_tangent_iff"
+      file: "LeanPool/PreparedCoexistence/Characterization.lean"
+      informal: "full characterization reflected pair at threshold"
+    - declaration: "LeanPool.PreparedCoexistence.coexistence_density_windows"
+      file: "LeanPool/PreparedCoexistence/Windows.lean"
+      informal: "densities strictly between 86 and 87 and between 635 and 636"
+    - declaration: "LeanPool.PreparedCoexistence.coexistence_square_bounds"
+      file: "LeanPool/PreparedCoexistence/Windows.lean"
+      informal: "squared displacement pinned between 75240 and 75241 both sides"
+    - declaration: "LeanPool.PreparedCoexistence.slope_line_identity"
+      file: "LeanPool/PreparedCoexistence/Line.lean"
+      informal: "tilted profile identity, S0 constant shift only"
+    - declaration: "LeanPool.PreparedCoexistence.slope_line_global_lower_bound"
+      file: "LeanPool/PreparedCoexistence/Line.lean"
+      informal: "rational line slope -361/2 under energy everywhere, exact deficit"
+    - declaration: "LeanPool.PreparedCoexistence.slope_line_near_sharp_at_coexistence"
+      file: "LeanPool/PreparedCoexistence/Line.lean"
+      informal: "gap positive below 1/4 at both coexistence densities"
+    - declaration: "LeanPool.PreparedCoexistence.mixture_beats_uniform_exact"
+      file: "LeanPool/PreparedCoexistence/Line.lean"
+      informal: "equal mixture beats uniform by (x-361)^2/6 pinned window"
+    - declaration: "LeanPool.PreparedCoexistence.two_site_coupling_threshold"
+      file: "LeanPool/PreparedCoexistence/Falsification.lean"
+      informal: "two-site pair wins iff kappa<1/6 ties at equality loses above"
+    - declaration: "LeanPool.PreparedCoexistence.capstone_prepared_coexistence"
+      file: "LeanPool/PreparedCoexistence/Falsification.lean"
+      informal: "capstone characterization windows slope line mixture coupling threshold"
+
+automation:
+  manual:
+    - "Joe Bolle: research direction, model design, selection, review, responsible author and submitter"
+  agent:
+    - "Kai (AI): most Lean proofs, formalization, audit, and pool port"
+  note: >-
+    AI provenance, not mix. Greg D. Partin C19 action credited distinctly,
+    not a coauthor. Challenge and Submission are generated restatements,
+    marked non-evidence, identical statements differing only in proof terms.
+
+fidelity:
+  divergences: >-
+    The quartic factorizations, reflection obstruction, density windows,
+    supporting line, mixture gain, and coupling threshold are derived from
+    the declared compensated C19 site energy imported from
+    PreparedStability. No added numbers: 361 and 19 come from the C19
+    action through PreparedStability; 274, 275, 75240, and 75241 are
+    derived integer bounds proved in Lean. Declared compensation is
+    separate from full C19 dynamics, which remains open. No measured
+    value is used; examples are exact rational arithmetic.
+
+review:
+  status: "agent-reviewed"
+  note: >-
+    Local mirror build with Lean v4.36.0 and warningAsError over entry,
+    five core modules, Submission, and Imports, importing the local
+    PreparedStability Potential and Chain modules; Challenge compiled
+    under a local challenge_pair stub with exactly twenty expected sorry
+    warnings; axiom audit of all twenty mains shows only propext,
+    Classical.choice, Quot.sound. Real LeanPoolLinters, mk_all check,
+    upstream challenge checker, and card schema were not run in a pool
+    checkout. Imports excludes Challenge.
