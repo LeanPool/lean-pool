@@ -43,6 +43,13 @@ public theorem problem_bond_projection :
         directedBondPower g q v e :=
   sorry
 
+public theorem problem_parallel_flux_unique :
+    ∀ (n : C19Neighbor) (P coeff : ℝ),
+      (∑ a : Fin 3, (c19Coord a n : ℝ) *
+        (coeff * (c19Coord a n : ℝ))) = P →
+      coeff = P / directionLengthSq n :=
+  sorry
+
 public theorem problem_finite_domain :
     ∀ {Site : Type} [Fintype Site] (g : C19Lattice Site) (h : ℝ)
       (n : ℕ) (region : Site → Prop)

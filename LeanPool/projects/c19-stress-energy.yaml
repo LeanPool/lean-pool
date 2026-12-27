@@ -28,6 +28,7 @@ main_declarations:
 - StressEnergy.energyMoment_hasDerivAt
 - StressEnergy.centered_energy_moment_balance
 - StressEnergy.directedEnergyFlux_projection
+- StressEnergy.parallel_flux_unique
 - StressEnergy.c19_pair_finite_domain
 - StressEnergy.c19_energy_finite_domain
 - StressEnergy.c19_cone_has_bounded_path
@@ -38,6 +39,8 @@ main_results:
   informal: The centered native update has the same energy-moment balance with its exact nonlinear work defect.
 - declaration: StressEnergy.directedEnergyFlux_projection
   informal: The face- and edge-normalized C19 vector flux projects to the action-derived directed bond power.
+- declaration: StressEnergy.parallel_flux_unique
+  informal: The C19 bond-power projection uniquely fixes the coefficient of a vector flux parallel to that bond.
 - declaration: StressEnergy.c19_pair_finite_domain
   informal: Agreement on an n-hop C19 halo forces both native fields to agree on the target region after n synchronous updates.
 - declaration: StressEnergy.c19_energy_finite_domain

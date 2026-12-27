@@ -48,8 +48,8 @@ Authors: G. D. Partin
 Status: verified
 Main declarations: `StressEnergy.energyMoment_hasDerivAt`,
   `StressEnergy.centered_energy_moment_balance`, `StressEnergy.directedEnergyFlux_projection`,
-  `StressEnergy.c19_pair_finite_domain`, `StressEnergy.c19_energy_finite_domain`,
-  `StressEnergy.c19_cone_has_bounded_path`
+  `StressEnergy.parallel_flux_unique`, `StressEnergy.c19_pair_finite_domain`,
+  `StressEnergy.c19_energy_finite_domain`, `StressEnergy.c19_cone_has_bounded_path`
 Tags: mathematical-physics, conservation-laws, lattice-field-theory
 MSC: 37K05, 70H15
 -/
