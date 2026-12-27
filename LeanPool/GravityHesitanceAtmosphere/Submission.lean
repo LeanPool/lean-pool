@@ -14,12 +14,14 @@ public import LeanPool.GravityHesitanceAtmosphere.Evolution
 public import LeanPool.GravityHesitanceAtmosphere.Falsification
 public import LeanPool.GravityHesitanceAtmosphere.Regimes
 
+/-! # Gravity hesitance and atmosphere exercises -/
+
 open LeanPool.GravityHesitanceAtmosphere
 
 challenge_pair
 
 public theorem scale_height_jeans_escape_relations_challenge :
-    ∀ {G M m T R : Rat} (hG : 0 < G) (hM : 0 < M) (hm : 0 < m) (hT : 0 < T) (hR : 0 < R),
+    ∀ {G M m T R : Rat} (_ : 0 < G) (_ : 0 < M) (_ : 0 < m) (_ : 0 < T) (_ : 0 < R),
       jeansParam G M m T R
         = R / scaleHeight T m (surfaceGravity G M R)
       ∧ escapeSq G M R
@@ -29,7 +31,7 @@ public theorem scale_height_jeans_escape_relations_challenge :
       ∧ 0 < scaleHeight T m (surfaceGravity G M R) := scale_height_jeans_escape_relations
 
 public theorem hesitance_mass_difference_challenge :
-    ∀ {H sigma M : Rat} (hH : 0 < H) (hs : 0 ≤ sigma) (hM : 0 < M),
+    ∀ {H sigma M : Rat} (_ : 0 < H) (_ : 0 ≤ sigma) (_ : 0 < M),
       massIn H sigma M = yStar H sigma * M
       ∧ massDiff H sigma M = delta H sigma * M
       ∧ massDiff H sigma M / massIn H sigma M
@@ -40,7 +42,7 @@ public theorem hesitance_mass_difference_challenge :
       ∧ effHeight H sigma = H / yStar H sigma := hesitance_mass_difference
 
 public theorem gravity_relaxation_evolution_challenge :
-    ∀ {H sigma y0 y1 y2 : Rat} (hH : 0 < H) (hs : 0 ≤ sigma) (t : Nat),
+    ∀ {H sigma y0 y1 y2 : Rat} (_ : 0 < H) (_ : 0 ≤ sigma) (t : Nat),
       stepY H sigma (yStar H sigma) = yStar H sigma
       ∧ evolveY H sigma y0 t
         = yStar H sigma + powR (delta H sigma) t
@@ -54,8 +56,8 @@ public theorem gravity_relaxation_evolution_challenge :
         ≤ absR (y0 - yStar H sigma) := gravity_relaxation_evolution
 
 public theorem atmosphere_column_evolution_challenge :
-    ∀ {H sigma e0 s c0 : Rat} (hH : 0 < H) (hs : 0 ≤ sigma) (he0 : 0 < e0) (he1 : e0 ≤ 1)
-      (hsrc : 0 ≤ s) (hc0 : 0 ≤ c0) (t : Nat),
+    ∀ {H sigma e0 s c0 : Rat} (_ : 0 < H) (_ : 0 ≤ sigma) (_ : 0 < e0) (_ : e0 ≤ 1)
+      (_ : 0 ≤ s) (_ : 0 ≤ c0) (t : Nat),
       stepC H sigma e0 s (columnStar H sigma e0 s)
         = columnStar H sigma e0 s
       ∧ columnStar H sigma e0 s
@@ -71,7 +73,7 @@ public theorem atmosphere_column_evolution_challenge :
         = c0 + t * s := atmosphere_column_evolution
 
 public theorem gravity_attainment_and_obstruction_challenge :
-    ∀ {H sigma y0 eps : Rat} (hH : 0 < H) (hs : 0 < sigma) (heps : 0 < eps) {t : Nat} (ht : 0 < t),
+    ∀ {H sigma y0 eps : Rat} (_ : 0 < H) (_ : 0 < sigma) (_ : 0 < eps) {t : Nat} (_ : 0 < t),
       (evolveY H sigma y0 t = yStar H sigma
         ↔ y0 = yStar H sigma)
       ∧ (∃ n : Nat,
@@ -83,8 +85,8 @@ public theorem gravity_attainment_and_obstruction_challenge :
             = target) := gravity_attainment_and_obstruction
 
 public theorem atmosphere_attainment_challenge :
-    ∀ {H sigma e0 s c0 eps : Rat} (hH : 0 < H) (hs : 0 ≤ sigma) (he0 : 0 < e0) (he1 : e0 ≤ 1)
-      (hr : 0 < retention H sigma e0) (heps : 0 < eps) {t : Nat} (ht : 0 < t),
+    ∀ {H sigma e0 s c0 eps : Rat} (_ : 0 < H) (_ : 0 ≤ sigma) (_ : 0 < e0) (_ : e0 ≤ 1)
+      (_ : 0 < retention H sigma e0) (_ : 0 < eps) {t : Nat} (_ : 0 < t),
       (evolveC H sigma e0 s c0 t
         = columnStar H sigma e0 s
       ↔ c0 = columnStar H sigma e0 s)
@@ -98,8 +100,8 @@ public theorem atmosphere_attainment_challenge :
                 → src' = src) := atmosphere_attainment
 
 public theorem retention_comparison_challenge :
-    ∀ {H s1 s2 e0 s c0 : Rat} (hH : 0 < H) (h1 : 0 ≤ s1) (h12 : s1 < s2) (he0 : 0 < e0)
-      (he1 : e0 ≤ 1) (hsrc : 0 < s) (hc0 : 0 < c0) {t : Nat} (ht : 0 < t),
+    ∀ {H s1 s2 e0 s c0 : Rat} (_ : 0 < H) (_ : 0 ≤ s1) (_ : s1 < s2) (_ : 0 < e0)
+      (_ : e0 ≤ 1) (_ : 0 < s) (_ : 0 < c0) {t : Nat} (_ : 0 < t),
       escapeFrac H s2 e0 < escapeFrac H s1 e0
       ∧ retention H s1 e0 < retention H s2 e0
       ∧ columnStar H s1 e0 s < columnStar H s2 e0 s
@@ -107,7 +109,7 @@ public theorem retention_comparison_challenge :
         < evolveC H s2 e0 0 c0 t := retention_comparison
 
 public theorem layer_profile_column_challenge :
-    ∀ {H sigma rho0 : Rat} (hH : 0 < H) (hs : 0 < sigma) (hr : 0 ≤ rho0) (n : Nat),
+    ∀ {H sigma rho0 : Rat} (_ : 0 < H) (_ : 0 < sigma) (_ : 0 ≤ rho0) (n : Nat),
       sumR (layerDensity H sigma rho0) n
         = rho0 * (effHeight H sigma / sigma)
           * (1 - powR (yStar H sigma) n)
@@ -116,8 +118,8 @@ public theorem layer_profile_column_challenge :
       ∧ (∀ k : Nat, 0 ≤ layerDensity H sigma rho0 k) := layer_profile_column
 
 public theorem light_bounce_attenuation_challenge :
-    ∀ {z1 z2 k sigma : Rat} (h1 : 0 < z1) (h2 : 0 < z2) (hk : 0 < k) (hs : 0 < sigma)
-      (hne : z1 ≠ z2),
+    ∀ {z1 z2 k sigma : Rat} (_ : 0 < z1) (_ : 0 < z2) (_ : 0 < k) (_ : 0 < sigma)
+      (_ : z1 ≠ z2),
       lightBounce z1 z2 k sigma
         = LeanPool.BounceInterface.rEff (z2 / z1)
             (k * sigma)
@@ -134,8 +136,8 @@ public theorem light_bounce_attenuation_challenge :
           * LeanPool.BounceInterface.rSharp (z2 / z1) := light_bounce_attenuation
 
 public theorem light_bounce_identifies_sigma_challenge :
-    ∀ {z1 z2 k s1 s2 : Rat} (h1 : 0 < z1) (h2 : 0 < z2) (hne : z1 ≠ z2) (hk : 0 < k)
-      (hs1 : 0 ≤ s1) (hs2 : 0 ≤ s2) (hz : z1 < z2),
+    ∀ {z1 z2 k s1 s2 : Rat} (_ : 0 < z1) (_ : 0 < z2) (_ : z1 ≠ z2) (_ : 0 < k)
+      (_ : 0 ≤ s1) (_ : 0 ≤ s2) (_ : z1 < z2),
       s1 = (LeanPool.BounceInterface.reflect z1 z2
         / lightBounce z1 z2 k s1 - 1) / k
       ∧ (lightBounce z1 z2 k s1
@@ -145,8 +147,8 @@ public theorem light_bounce_identifies_sigma_challenge :
             < lightBounce z1 z2 k s1) := light_bounce_identifies_sigma
 
 public theorem two_wavenumber_identification_challenge :
-    ∀ {z1 z2 k1 k2 sigma : Rat} (h1 : 0 < z1) (h2 : 0 < z2) (hne : z1 ≠ z2) (hk1 : 0 < k1)
-      (hk2 : 0 < k2) (hk : k1 ≠ k2) (hs : 0 ≤ sigma),
+    ∀ {z1 z2 k1 k2 sigma : Rat} (_ : 0 < z1) (_ : 0 < z2) (_ : z1 ≠ z2) (_ : 0 < k1)
+      (_ : 0 < k2) (_ : k1 ≠ k2) (_ : 0 ≤ sigma),
       lightBounce z1 z2 k1 sigma
         / lightBounce z1 z2 k2 sigma
       = (1 + k2 * sigma) / (1 + k1 * sigma)
@@ -156,9 +158,9 @@ public theorem two_wavenumber_identification_challenge :
             / lightBounce z1 z2 k2 sigma * k1 - k2) := two_wavenumber_identification
 
 public theorem cross_channel_consistency_challenge :
-    ∀ {H z1 z2 k sigma M sOpt sGrav : Rat} (hH : 0 < H) (hs : 0 ≤ sigma) (hM : 0 < M)
-      (h1 : 0 < z1) (h2 : 0 < z2) (hne : z1 ≠ z2) (hk : 0 < k) (hOpt : 0 ≤ sOpt)
-      (hGrav : 0 ≤ sGrav),
+    ∀ {H z1 z2 k sigma M sOpt sGrav : Rat} (_ : 0 < H) (_ : 0 ≤ sigma) (_ : 0 < M)
+      (_ : 0 < z1) (_ : 0 < z2) (_ : z1 ≠ z2) (_ : 0 < k) (_ : 0 ≤ sOpt)
+      (_ : 0 ≤ sGrav),
       massDiff H sigma M
         = delta H
             ((LeanPool.BounceInterface.reflect z1 z2
@@ -174,9 +176,9 @@ public theorem sigma_obstruction_from_gravity_alone_challenge :
             (jeansParam G M m T R) (escapeSq G M R) = width := sigma_obstruction_from_gravity_alone
 
 public theorem falsification_kill_criteria_challenge :
-    ∀ {H sigma e0 s M z1 z2 k y0 : Rat} (hH : 0 < H) (hs : 0 < sigma) (he0 : 0 < e0)
-      (hsrc : 0 < s) (hM : 0 < M) (h1 : 0 < z1) (h2 : 0 < z2) (hk : 0 < k)
-      (hne : z1 ≠ z2) {t : Nat} (ht : 0 < t),
+    ∀ {H sigma e0 s M z1 z2 k y0 : Rat} (_ : 0 < H) (_ : 0 < sigma) (_ : 0 < e0)
+      (_ : 0 < s) (_ : 0 < M) (_ : 0 < z1) (_ : 0 < z2) (_ : 0 < k)
+      (_ : z1 ≠ z2) {t : Nat} (_ : 0 < t),
       (evolveY H sigma y0 t = yStar H sigma
         → y0 = yStar H sigma)
       ∧ escapeFrac H sigma e0 < e0
@@ -187,8 +189,8 @@ public theorem falsification_kill_criteria_challenge :
       ∧ s / e0 < columnStar H sigma e0 s := falsification_kill_criteria
 
 public theorem capstone_gravity_hesitance_atmosphere_challenge :
-    ∀ {H sigma e0 s M z1 z2 k G m T R : Rat} (hH : 0 < H) (hs : 0 < sigma) (he0 : 0 < e0)
-      (hM : 0 < M) (h1 : 0 < z1) (h2 : 0 < z2) (hk : 0 < k) (hne : z1 ≠ z2),
+    ∀ {H sigma e0 s M z1 z2 k G m T R : Rat} (_ : 0 < H) (_ : 0 < sigma) (_ : 0 < e0)
+      (_ : 0 < M) (_ : 0 < z1) (_ : 0 < z2) (_ : 0 < k) (_ : z1 ≠ z2),
       columnStar H sigma e0 s
         = s / e0 * (1 + sigma / H)
       ∧ escapeFrac H sigma e0 < e0
