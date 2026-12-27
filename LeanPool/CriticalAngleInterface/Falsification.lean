@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -15,7 +16,10 @@ width; the critical sine cannot return ratio. Kill
 criteria are exact: critical ratio, ratio closure,
 recovered width constant across sines, margin
 identity, feasibility threshold, elimination.
-Mismatch kills, no refit.
+Mismatch kills, no refit. The capstone is a
+conjunction of separate facts, not a single
+equivalence; only its feasibility component is an
+iff.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: declared inputs only.

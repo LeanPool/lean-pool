@@ -14,9 +14,13 @@ project:
     one. Candidate width softens the effective ratio,
     transmitted sine falls below sharp, critical sine rises
     above sharp, and past the exact elimination width every
-    incident sine transmits, with interval bounds, sine-ramp
-    crossing and accumulation closed forms, driven
-    attainment, obstructions, and kill criteria.
+    incident sine transmits, with sharp attainable interval
+    bounds from intersecting the readout interval with the
+    feasible range, unbounded sine-ramp crossing with
+    bounded-sample characterization, accumulation closed
+    forms scoped to feasible samples, driven width attainment
+    with conditional uniqueness only for ratio and sine,
+    obstructions, and kill criteria.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -182,9 +186,10 @@ review:
   notes: >-
     Challenge statements restate the main declarations as pi
     types with exact binders, under open
-    LeanPool.CriticalAngleInterface rather than a namespace.
-    Submission differs from Challenge only in proof terms and
-    underscore-prefixed hypothesis binder names. Imports lists
+    LeanPool.CriticalAngleInterface rather than a namespace,
+    in a public section with public theorems. Submission is
+    byte-for-byte identical to Challenge except each proof
+    term, sorry versus the single main identifier. Imports lists
     entry, core, and Submission, excluding Challenge, with the
     canonical generated header. Branch
     malahydeal/critical-angle-interface.

@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -9,10 +10,15 @@ public import LeanPool.CriticalAngleInterface.Evolution
 
 /-! # Critical angle interface: attainment
 
-Width attains every transmitted-sine tolerance and
-every critical-sine bound, exact ramp arrival at the
-critical sine is characterized, and driven width,
-ratio, and sine targets are attained uniquely.
+Some width attains every transmitted-sine tolerance
+and every critical-sine bound (existence, not
+uniqueness), exact ramp arrival at the critical sine
+is characterized, and a driven width target below
+the sharp sine is attained by a unique positive
+width. For ratio and sine the driven statement is
+conditional uniqueness only: any two values attaining
+the same target are equal; no existence is claimed
+for them.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: declared inputs only.

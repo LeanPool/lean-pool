@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -10,10 +11,20 @@ public import LeanPool.CriticalAngleInterface.Basic
 /-! # Critical angle interface: sine ramp evolution
 
 The incident sine ramps by a declared increment per
-step; it crosses the critical sine in finite steps
-and stays past it, the margin sign flips at the
-crossing, and accumulated transmitted sine has an
-exact closed form below the sharp accumulation.
+step. The unbounded ramp crosses the critical sine
+in finite steps and stays past it, with a first
+crossing step; that crossing is a statement about
+the ramp, not about physical samples. A physical
+sample has sine at most one: if the critical sine
+is at least one, every allowed sample transmits and
+no bounded sample exceeds the threshold; a bounded
+sample can exceed it only when the critical sine is
+below one, and then only if the step does not jump
+over the whole window between critical sine and
+one. Accumulated transmitted sine has an exact
+closed form below the sharp accumulation, and is
+bounded by the step count when every accumulated
+sample is feasible.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: declared inputs only.
@@ -164,6 +175,97 @@ theorem rampSum_nonneg {r H sigma s0 delta : Rat}
     have h2 := transSine_nonneg hr hH hs hramp
     grind
 
+theorem ramp_mono_of_le {s0 delta : Rat} (hd : 0 < delta)
+    {m n : Nat} (h : m ≤ n) :
+    ramp s0 delta m ≤ ramp s0 delta n := by
+  rw [ramp_closed, ramp_closed]
+  have hcast : (m : Rat) ≤ n := nat_cast_le_of_le h
+  have h2 := Rat.mul_le_mul_of_nonneg_right hcast
+    (by grind : (0 : Rat) ≤ delta)
+  grind
+
+theorem ramp_first_crossing_aux {s0 delta Y : Rat}
+    (hd : 0 < delta) :
+    ∀ N : Nat, Y < ramp s0 delta N
+      → ∃ n : Nat, Y < ramp s0 delta n
+        ∧ ∀ m : Nat, m < n → ramp s0 delta m ≤ Y := by
+  intro N
+  induction N with
+  | zero =>
+    intro hN
+    exact ⟨0, hN, fun m hm => by omega⟩
+  | succ k ih =>
+    intro hN
+    by_cases hk : Y < ramp s0 delta k
+    · exact ih hk
+    · refine ⟨k + 1, hN, fun m hm => ?_⟩
+      have hmk : m ≤ k := by omega
+      have hmono : ramp s0 delta m ≤ ramp s0 delta k :=
+        ramp_mono_of_le hd hmk
+      grind
+
+theorem ramp_first_crossing {s0 delta Y : Rat}
+    (hd : 0 < delta) :
+    ∃ n : Nat, Y < ramp s0 delta n
+      ∧ ∀ m : Nat, m < n → ramp s0 delta m ≤ Y := by
+  obtain ⟨N, hN⟩ := ramp_crosses (s0 := s0) (Y := Y) hd
+  exact ramp_first_crossing_aux hd N hN
+
+theorem ramp_bounded_exceed_of_small_step
+    {s0 delta Y : Rat} (hd : 0 < delta)
+    (_hY : Y < 1) (hstep : delta ≤ 1 - Y)
+    (hstart : s0 ≤ 1) :
+    ∃ n : Nat, ramp s0 delta n ≤ 1
+      ∧ Y < ramp s0 delta n := by
+  obtain ⟨n, hn, hfirst⟩ :=
+    ramp_first_crossing (s0 := s0) (Y := Y) hd
+  refine ⟨n, ?_, hn⟩
+  match n with
+  | 0 => exact hstart
+  | k + 1 =>
+    have hk : ramp s0 delta k ≤ Y := hfirst k (by omega)
+    rw [ramp_succ]
+    grind
+
+theorem ramp_jump_over_obstruction :
+    ∀ n : Nat, ¬ (ramp 0 2 n ≤ 1
+      ∧ (1 : Rat) / 2 < ramp 0 2 n) := by
+  intro n h
+  match n with
+  | 0 =>
+    rw [ramp_zero] at h
+    grind
+  | k + 1 =>
+    rw [ramp_closed] at h
+    have hcast : (1 : Rat) ≤ ((k + 1 : Nat) : Rat) :=
+      nat_cast_le_of_le (show 1 ≤ k + 1 by omega)
+    grind
+
+theorem rampSum_le_of_feasible {r H sigma s0 delta : Rat}
+    (hr : 0 < r) (hH : 0 < H) (hs : 0 ≤ sigma) :
+    ∀ n : Nat,
+      (∀ k : Nat, k < n
+        → ramp s0 delta k ≤ critSine r H sigma)
+      → rampSum r H sigma s0 delta n ≤ (n : Rat) := by
+  intro n
+  induction n with
+  | zero =>
+    intro _
+    rw [rampSum_zero]
+    grind
+  | succ k ih =>
+    intro hfeas
+    rw [rampSum_succ]
+    have hk := ih (fun j hj => hfeas j (by omega))
+    have hterm : transSine r H sigma (ramp s0 delta k)
+        ≤ 1 := by
+      rw [feasible_iff hr hH hs]
+      exact hfeas k (by omega)
+    have hcast : (((k + 1 : Nat)) : Rat)
+        = (k : Rat) + 1 := by simp
+    rw [hcast]
+    grind
+
 theorem evolution_closed_form {r H sigma s0 delta : Rat}
     (hr : 0 < r) (hH : 0 < H) (hs : 0 ≤ sigma)
     (hd : 0 < delta) :
@@ -173,10 +275,39 @@ theorem evolution_closed_form {r H sigma s0 delta : Rat}
       ∧ (∃ N : Nat, ∀ n : Nat, N ≤ n
           → critSine r H sigma < ramp s0 delta n)
       ∧ (∀ n : Nat, margin r H sigma (ramp s0 delta n) < 0
-          ↔ critSine r H sigma < ramp s0 delta n) := by
+          ↔ critSine r H sigma < ramp s0 delta n)
+      ∧ (∃ n : Nat, critSine r H sigma < ramp s0 delta n
+          ∧ ∀ m : Nat, m < n
+            → ramp s0 delta m ≤ critSine r H sigma)
+      ∧ (1 ≤ critSine r H sigma
+          → ∀ n : Nat, ramp s0 delta n ≤ 1
+            → 0 ≤ margin r H sigma (ramp s0 delta n))
+      ∧ (∀ n : Nat, ramp s0 delta n ≤ 1
+          → critSine r H sigma < ramp s0 delta n
+          → critSine r H sigma < 1
+            ∧ margin r H sigma (ramp s0 delta n) < 0)
+      ∧ (critSine r H sigma < 1
+          → delta ≤ 1 - critSine r H sigma
+          → s0 ≤ 1
+          → ∃ n : Nat, ramp s0 delta n ≤ 1
+            ∧ critSine r H sigma < ramp s0 delta n)
+      ∧ (∀ n : Nat, ¬ (ramp 0 2 n ≤ 1
+          ∧ (1 : Rat) / 2 < ramp 0 2 n)) := by
   refine ⟨ramp_closed s0 delta, ramp_mono_step hd,
     ramp_crosses hd, ramp_crosses_stays hd,
-    fun n => (ramp_margin_sign hr hH hs n).2⟩
+    fun n => (ramp_margin_sign hr hH hs n).2,
+    ramp_first_crossing hd, ?_, ?_,
+    fun hcrit hstep hstart =>
+      ramp_bounded_exceed_of_small_step hd hcrit hstep
+        hstart,
+    ramp_jump_over_obstruction⟩
+  · intro hcrit n hn
+    rw [margin_nonneg_iff hr hH hs]
+    grind
+  · intro n hn hexceed
+    refine ⟨by grind, ?_⟩
+    rw [(ramp_margin_sign hr hH hs n).2]
+    exact hexceed
 
 theorem accumulation_exact {r H sigma s0 delta : Rat}
     (hr : 0 < r) (hH : 0 < H) (hs : 0 < sigma)
@@ -191,11 +322,25 @@ theorem accumulation_exact {r H sigma s0 delta : Rat}
       ∧ (∀ n : Nat, 0 < n
           → rampSum r H sigma s0 delta n
             < rampSum r H 0 s0 delta n)
-      ∧ rampSum r H sigma s0 delta 0 = 0 := by
+      ∧ rampSum r H sigma s0 delta 0 = 0
+      ∧ (∀ n : Nat,
+          (∀ k : Nat, k < n
+            → ramp s0 delta k ≤ critSine r H sigma)
+          → rampSum r H sigma s0 delta n ≤ (n : Rat))
+      ∧ (1 ≤ critSine r H sigma
+          → ∀ n : Nat,
+            (∀ k : Nat, k < n → ramp s0 delta k ≤ 1)
+            → rampSum r H sigma s0 delta n ≤ (n : Rat)) := by
   refine ⟨rampSum_closed r H sigma s0 delta,
     rampSum_soft_mul_sharp r H sigma s0 delta,
     fun n => rampSum_nonneg hr hH (by grind) (by grind) hd n,
-    ?_, rampSum_zero r H sigma s0 delta⟩
+    ?_, rampSum_zero r H sigma s0 delta,
+    rampSum_le_of_feasible hr hH (by grind),
+    fun hcrit n hbounded =>
+      rampSum_le_of_feasible hr hH (by grind) n
+        (fun k hk => by
+          have := hbounded k hk
+          grind)⟩
   intro n hn
   have hsharp : 0 < rampSum r H 0 s0 delta n := by
     have hclosed := rampSum_closed r H 0 s0 delta n
