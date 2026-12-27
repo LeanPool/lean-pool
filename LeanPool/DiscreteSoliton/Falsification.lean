@@ -32,10 +32,9 @@ theorem falsification_criteria :
       ∧ (∀ C gamma mu u v : Rat, 0 < C -> 0 < gamma ->
           u ≠ v -> u + v ≠ 0 ->
           dimerEq C gamma mu u v -> 2 * C < mu)
-      ∧ (∀ C gamma A B : Rat, B ≠ 0 ->
-          sq A = 2 * sq B ->
-          hamSite gamma A < hamBond C gamma B ->
-          gamma * sq B < -2 * C)
+      ∧ (∀ C gamma weight : Rat, 0 < weight ->
+          siteWeightEnergy gamma (2 * weight) < bondWeightEnergy C gamma weight ->
+          gamma * weight < -2 * C)
       ∧ (∀ C gamma mu1 mu2 : Rat, gamma ≠ 0 ->
           0 < gamma -> mu1 < mu2 ->
           branchNorm C gamma mu1
@@ -50,31 +49,19 @@ theorem falsification_criteria :
   · intro C gamma mu u v hC hg huv hsum h
     exact ((asymmetric_dimer_characterization
       huv hsum h).2.2.2.2 hC hg).2.2
-  · intro C gamma A B hB hnorm hlt
-    by_cases hle : gamma * sq B < -2 * C
-    · exact hle
-    · exfalso
-      have h := peierls_pinning_difference
-        (C := C) (gamma := gamma) hB hnorm
-      have hiff := h.2.2.1
-      have hge : -2 * C ≤ gamma * sq B := by grind
-      have hbond : hamBond C gamma B
-          ≤ hamSite gamma A := by
-        by_cases hb : hamBond C gamma B
-            < hamSite gamma A
-        · exact Rat.le_of_lt hb
-        · have heq := h.2.2.2
-          by_cases hgamma_eq : gamma * sq B = -2 * C
-          · have hsite := heq.2 hgamma_eq
-            grind
-          · exfalso
-            exact hb (hiff.2 (by grind))
+  · intro C gamma weight hWeight hlt
+    have hDifference := (prescribed_profile_energy_difference
+      (C := C) (gamma := gamma) hWeight).1
+    by_cases hCut : gamma * weight < -2 * C
+    · exact hCut
+    · have hFactor : 0 ≤ C + gamma * weight / 2 := by grind
+      have hNonneg := Rat.mul_nonneg (Rat.le_of_lt hWeight) hFactor
       grind
   · intro C gamma mu1 mu2 hg hgpos hmu
     exact (stability_slope_criterion hg).2.1 hgpos hmu
 
 /-- Combined identities and bounds with their dimer, geometric-profile,
-per-site contraction, and equal-weight hypotheses. -/
+per-site contraction, and equal total squared weight for positive profile weights. -/
 theorem capstone_discrete_soliton :
     (∀ C gamma mu A : Rat, A ≠ 0 ->
         dimerEq C gamma mu A A ->
@@ -100,10 +87,9 @@ theorem capstone_discrete_soliton :
           mu * normSq2 u v
             = 2 * hamDimer C gamma u v
               + (gamma / 2) * quartic2 u v)
-      ∧ (∀ C gamma A B : Rat, B ≠ 0 ->
-          sq A = 2 * sq B ->
-          hamSite gamma A - hamBond C gamma B
-            = sq B * (C + gamma * sq B / 2))
+      ∧ (∀ C gamma weight : Rat, 0 < weight ->
+          siteWeightEnergy gamma (2 * weight) - bondWeightEnergy C gamma weight
+            = weight * (C + gamma * weight / 2))
       ∧ (∀ C gamma mu1 mu2 : Rat, gamma ≠ 0 ->
           gamma * (branchNorm C gamma mu2
             - branchNorm C gamma mu1)
@@ -125,9 +111,8 @@ theorem capstone_discrete_soliton :
     exact (tail_decay_induction hq0 hq1 hstep).2.2 N
   · intro C gamma mu u v h
     exact (norm_energy_identity_dimer h).2.1
-  · intro C gamma A B hB hnorm
-    exact (peierls_pinning_difference
-      (C := C) (gamma := gamma) hB hnorm).1
+  · intro C gamma weight hWeight
+    exact (prescribed_profile_energy_difference (C := C) (gamma := gamma) hWeight).1
   · intro C gamma mu1 mu2 hg
     exact (stability_slope_criterion hg).1
 
