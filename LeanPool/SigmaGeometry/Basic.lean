@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 SigmaGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
@@ -64,14 +65,8 @@ theorem div_le_of_le_mul {a b c : Rat} (hc : 0 < c)
   exact h2
 
 theorem div_lt_of_lt_mul {a b c : Rat} (hc : 0 < c)
-    (h : a < b * c) : a / c < b := by
-  have hinv : (0 : Rat) < c⁻¹ := Rat.inv_pos.mpr hc
-  have h2 := Rat.mul_lt_mul_of_pos_right h hinv
-  have h3 : (b * c) * c⁻¹ = b := by
-    rw [Rat.mul_assoc, Rat.mul_inv_cancel c (by grind), Rat.mul_one]
-  rw [h3] at h2
-  rw [Rat.div_def]
-  exact h2
+    (h : a < b * c) : a / c < b :=
+  (Rat.div_lt_iff hc).mpr h
 
 theorem le_div_of_mul_le {a b c : Rat} (hc : 0 < c)
     (h : a * c ≤ b) : a ≤ b / c := by
@@ -84,14 +79,8 @@ theorem le_div_of_mul_le {a b c : Rat} (hc : 0 < c)
   exact h2
 
 theorem lt_div_of_mul_lt {a b c : Rat} (hc : 0 < c)
-    (h : a * c < b) : a < b / c := by
-  have hinv : (0 : Rat) < c⁻¹ := Rat.inv_pos.mpr hc
-  have h2 := Rat.mul_lt_mul_of_pos_right h hinv
-  have h3 : (a * c) * c⁻¹ = a := by
-    rw [Rat.mul_assoc, Rat.mul_inv_cancel c (by grind), Rat.mul_one]
-  rw [h3] at h2
-  rw [Rat.div_def]
-  exact h2
+    (h : a * c < b) : a < b / c :=
+  (Rat.lt_div_iff hc).mpr h
 
 /-- A ratio equals a target exactly when the numerator is the target
 times the denominator. This is the uniqueness engine for every
@@ -145,18 +134,16 @@ theorem sq_le_sq_of_nonneg {a b : Rat} (ha : 0 ≤ a) (h : a ≤ b) :
 /-- Converse: for nonnegative `a`, `a^2 ≤ b^2` forces `a ≤ b` when
 `b` is also nonnegative. Together with the previous lemma this makes
 squared bounds and length bounds interchangeable. -/
-theorem le_of_sq_le_sq_nonneg {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b)
+theorem le_of_sq_le_sq_nonneg {a b : Rat} (hb : 0 ≤ b)
     (h : a * a ≤ b * b) : a ≤ b := by
-  have _ha := ha
   by_cases hab : a ≤ b
   · exact hab
   · exfalso
     have hlt : b * b < a * a := sq_lt_sq_of_nonneg hb (by grind)
     grind
 
-theorem lt_of_sq_lt_sq_nonneg {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b)
+theorem lt_of_sq_lt_sq_nonneg {a b : Rat} (hb : 0 ≤ b)
     (h : a * a < b * b) : a < b := by
-  have _ha := ha
   by_cases hab : a < b
   · exact hab
   · exfalso
@@ -169,8 +156,8 @@ length, if derived at all, has no sign or branch ambiguity. -/
 theorem eq_of_sq_eq_sq_nonneg {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (h : a * a = b * b) : a = b :=
   Rat.le_antisymm
-    (le_of_sq_le_sq_nonneg ha hb (by rw [h]; grind))
-    (le_of_sq_le_sq_nonneg hb ha (by rw [h]; grind))
+    (le_of_sq_le_sq_nonneg hb (by rw [h]; grind))
+    (le_of_sq_le_sq_nonneg ha (by rw [h]; grind))
 
 /-- Product bounds from factor bounds, all factors nonnegative.
 Used to turn healing-length and spacing intervals into width

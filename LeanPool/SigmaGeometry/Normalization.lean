@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 SigmaGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
@@ -6,6 +7,8 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.SigmaGeometry.Geometry
+import Mathlib.Algebra.Field.Rat
+import TauCeti.Algebra.Field.LinearFractional
 
 /-!
 # Sigma geometry: weighted versus site-count normalization
@@ -98,74 +101,43 @@ of "site-count normalization is the un-derived step": using the
 count denominator for a weighted numerator is legitimate exactly in
 the equal-mean case, which the shell on record is not. -/
 
-theorem weighted_eq_count_iff_mean {w a W n : Rat}
-    (ha : 0 < a) (hW : 0 < W) (hn : 0 < n) :
-    weightedShare w a W = countShare a n ↔ w = W / n := by
+private theorem shares_as_products {w a W n : Rat} (hW : 0 < W) :
+    weightedShare w a W = (a / W) * w ∧ countShare a n = (a / W) * (W / n) := by
   unfold weightedShare countShare
+  constructor <;> grind
+
+theorem weighted_eq_count_iff_mean {w a W n : Rat}
+    (ha : 0 < a) (hW : 0 < W) (_hn : 0 < n) :
+    weightedShare w a W = countShare a n ↔ w = W / n := by
+  have hShares := shares_as_products (w := w) (a := a) (n := n) hW
+  have hFactor := div_pos_of_pos ha hW
+  rw [hShares.1, hShares.2]
   constructor
-  · intro h
-    have hc := cross_of_div_eq_div (by grind) (by grind) h
-    have : w * n = W := by
-      have h2 : (w * a) * n = a * W := hc
-      grind
+  · intro hEqual
     grind
-  · intro h
-    apply div_eq_div_of_cross (by grind) (by grind)
-    have h2 : w * n = W := by grind
-    grind
+  · intro hEqual
+    rw [hEqual]
 
 theorem weighted_lt_count_iff {w a W n : Rat}
-    (ha : 0 < a) (hW : 0 < W) (hn : 0 < n) :
+    (ha : 0 < a) (hW : 0 < W) :
     weightedShare w a W < countShare a n ↔ w < W / n := by
-  unfold weightedShare countShare
-  constructor
-  · intro h
-    have hc := cross_of_div_lt_div hW hn h
-    apply lt_div_of_mul_lt hn
-    have e : w * a * n = a * (w * n) := by grind
-    rw [e] at hc
-    exact (Rat.mul_lt_mul_left ha).mp hc
-  · intro h
-    apply div_lt_div_of_cross hW hn
-    have h2 : w * n < W := by
-      have := Rat.mul_lt_mul_of_pos_right h hn
-      have e : W / n * n = W := by grind
-      rw [e] at this
-      exact this
-    have h3 := Rat.mul_lt_mul_of_pos_left h2 ha
-    have e1 : a * (w * n) = w * a * n := by grind
-    rw [e1] at h3
-    exact h3
+  have hShares := shares_as_products (w := w) (a := a) (n := n) hW
+  rw [hShares.1, hShares.2]
+  exact Rat.mul_lt_mul_left (div_pos_of_pos ha hW)
 
 theorem weighted_gt_count_iff {w a W n : Rat}
-    (ha : 0 < a) (hW : 0 < W) (hn : 0 < n) :
+    (ha : 0 < a) (hW : 0 < W) :
     countShare a n < weightedShare w a W ↔ W / n < w := by
-  unfold weightedShare countShare
-  constructor
-  · intro h
-    have hc := cross_of_div_lt_div hn hW h
-    rw [Rat.div_lt_iff hn]
-    have e : w * a * n = a * (w * n) := by grind
-    rw [e] at hc
-    exact (Rat.mul_lt_mul_left ha).mp hc
-  · intro h
-    apply div_lt_div_of_cross hn hW
-    have h2 : W < w * n := by
-      have := Rat.mul_lt_mul_of_pos_right h hn
-      have e : W / n * n = W := by grind
-      rw [e] at this
-      exact this
-    have h3 := Rat.mul_lt_mul_of_pos_left h2 ha
-    have e1 : a * (w * n) = w * a * n := by grind
-    rw [e1] at h3
-    exact h3
+  have hShares := shares_as_products (w := w) (a := a) (n := n) hW
+  rw [hShares.1, hShares.2]
+  exact Rat.mul_lt_mul_left (div_pos_of_pos ha hW)
 
 /-- Instance on record: face weight `2` exceeds mean weight
 `24 / 19`, so weighted share `1 / 2` exceeds count share `6 / 19`.
 The gap is forced by the weights, not a rounding artifact. -/
 theorem record_weighted_gt_count :
     countShare 6 19 < weightedShare 2 6 24 := by
-  rw [weighted_gt_count_iff (by grind) (by grind) (by grind)]
+  rw [weighted_gt_count_iff (by grind) (by grind)]
   grind
 
 theorem record_shares_values :
@@ -388,28 +360,27 @@ a common rescaling such as `(12, 38)`; the mixed pairings
 `(6, 24)` and `(12, 19)` give different numbers, ordered around
 the candidate. -/
 
-theorem denominator_unique {E D t : Rat} (hE : E ≠ 0) (ht : t ≠ 0)
+theorem denominator_unique {E D t : Rat} (ht : t ≠ 0)
     (h : E / D = t) : D = E / t := by
   have hD : D ≠ 0 := by
     intro hD
     rw [hD] at h
-    have h0 : E / (0 : Rat) = 0 := by simp [Rat.div_def]
+    have h0 : E / (0 : Rat) = 0 := by simp
     rw [h0] at h
     exact ht h.symm
   have hc : E = t * D := (div_eq_iff_mul_eq hD).mp h
-  have hE' := hE
   apply Eq.symm
   rw [div_eq_iff_mul_eq ht]
   grind
 
 theorem denominator_for_weighted_numerator {D : Rat}
     (h : (12 : Rat) / D = 6 / 19) : D = 38 := by
-  have := denominator_unique (by grind) (by grind) h
+  have := denominator_unique (by grind) h
   grind
 
 theorem denominator_for_count_numerator {D : Rat}
     (h : (6 : Rat) / D = 6 / 19) : D = 19 := by
-  have := denominator_unique (by grind) (by grind) h
+  have := denominator_unique (by grind) h
   grind
 
 theorem scaled_pair_recovers_candidate :
@@ -456,12 +427,16 @@ theorem interpShare_denominator_pos {s : Rat} (hs : 0 ≤ s) :
 theorem interpShare_strictMono {s₁ s₂ : Rat}
     (h1 : 0 ≤ s₁) (h : s₁ < s₂) :
     interpShare s₁ < interpShare s₂ := by
+  have hLeft := interpShare_denominator_pos h1
+  have hRight := interpShare_denominator_pos (by grind : 0 ≤ s₂)
+  have hDifference := TauCeti.moebius_sub_moebius
+    (a := (6 : Rat)) (b := 6) (c := 5) (d := 19) (w := s₁) (t := s₂)
+    (by grind) (by grind)
+  have hPositive : 0 < (84 * (s₂ - s₁)) / ((5 * s₂ + 19) * (5 * s₁ + 19)) := by
+    apply div_pos_of_pos
+    · apply Rat.mul_pos (by grind) (by grind)
+    · exact Rat.mul_pos (by grind) (by grind)
   unfold interpShare
-  apply div_lt_div_of_cross
-    (interpShare_denominator_pos h1)
-    (interpShare_denominator_pos (by grind))
-  have key : (84 : Rat) * s₁ < 84 * s₂ :=
-    Rat.mul_lt_mul_of_pos_left h (by grind)
   grind
 
 theorem interpShare_eq_candidate_iff {s : Rat} (hs : 0 ≤ s) :

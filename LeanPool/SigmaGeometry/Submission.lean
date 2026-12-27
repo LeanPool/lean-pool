@@ -1,10 +1,12 @@
 /-
+Copyright (c) 2026 SigmaGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
+public import LeanPool.SigmaGeometry.ShellAction
 meta import LeanPoolLinters.Challenge
 
 public import LeanPool.SigmaGeometry.Basic
@@ -20,15 +22,14 @@ open LeanPool.SigmaGeometry
 
 challenge_pair
 
+public theorem shell_action_normalization_challenge :
+    ∀ {x y z : Rat}, x ^ 2 + y ^ 2 + z ^ 2 ≠ 0 →
+      shellQuadratic faceDirs x y z / shellQuadratic shellDirs x y z = 1 / 3 ∧
+      shellQuadratic shellDirs x y z / (361 * (x ^ 2 + y ^ 2 + z ^ 2)) = tangentRatio :=
+  _root_.LeanPool.SigmaGeometry.shell_action_normalization
+
 public theorem gap_factor_challenge :
     xiSqCandidate / tangentRatio = 19 / 2 := gap_factor
-
-public theorem face_count_fraction_eq_candidate_challenge :
-    (faceDirs.length : Rat) / siteDirs.length = xiSqCandidate := face_count_fraction_eq_candidate
-
-public theorem weighted_face_share_challenge :
-    sumOver shellWeight faceDirs / sumOver shellWeight siteDirs
-      = 1 / 2 := weighted_face_share
 
 public theorem weighted_eq_count_iff_mean_challenge :
     ∀ {w a W n : Rat}, 0 < a → 0 < W → 0 < n →

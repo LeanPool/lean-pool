@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 SigmaGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
@@ -8,21 +9,12 @@ module
 public import LeanPool.SigmaGeometry.Basic
 
 /-!
-# Sigma geometry: the 19-site shell count
+# C19 shell counts, weights, and directional quadratic energies
 
-The live route to the candidate `xi^2 = 6 / 19` is a count: `6` face
-neighbours among `19` sites. This module makes that count explicit and
-machine-checked. The site set is the centre plus the face shell
-(squared norm `1`, six directions: three axes times two signs) plus
-the edge shell (squared norm `2`, twelve directions: three choices of
-the zero coordinate times four sign pairs). The eight corners of the
-`3 x 3 x 3` cube (squared norm `3`) are excluded, and `19 = 27 - 8`.
-
-Fence: exhibiting the count does not derive the candidate. The action
-weights the face shell by `2` per site and the edge shell by `1`, so
-the weighted face share is `12 / 24 = 1 / 2`, not `6 / 19`. Which
-normalization the energy uses is the un-derived step, characterized
-in `Normalization.lean`. Nothing here derives sigma.
+The six face and twelve edge offsets use the weights two and one, respectively,
+from Greg D. Partin's C19 stencil. The site count and total stencil weight give
+different normalizations. The directional form below applies those weights
+to the squared increments of a linear profile and separates its face contribution.
 -/
 
 namespace LeanPool.SigmaGeometry
@@ -303,20 +295,11 @@ theorem shellWeight_le_two (v : Vec) : shellWeight v ≤ 2 := by
     simp only [h1, h2, ↓reduceIte] <;> grind
 
 /-- Sum of a rational-valued function over a list of sites. -/
-@[expose] def sumOver (f : Vec → Rat) : List Vec → Rat
-  | [] => 0
-  | v :: vs => f v + sumOver f vs
-
-theorem sumOver_nil (f : Vec → Rat) : sumOver f [] = 0 := rfl
-
-theorem sumOver_cons (f : Vec → Rat) (v : Vec) (vs : List Vec) :
-    sumOver f (v :: vs) = f v + sumOver f vs := rfl
+@[expose] def sumOver (f : Vec → Rat) (xs : List Vec) : Rat := (xs.map f).sum
 
 theorem sumOver_append (f : Vec → Rat) (xs ys : List Vec) :
     sumOver f (xs ++ ys) = sumOver f xs + sumOver f ys := by
-  induction xs with
-  | nil => simp only [List.nil_append, sumOver]; grind
-  | cons v vs ih => simp only [List.cons_append, sumOver, ih]; grind
+  simp [sumOver, List.sum_append]
 
 /-- A constant summand sums to count times constant. -/
 theorem sumOver_const (c : Rat) (xs : List Vec) :
@@ -324,37 +307,15 @@ theorem sumOver_const (c : Rat) (xs : List Vec) :
   induction xs with
   | nil => simp [sumOver]
   | cons v vs ih =>
-    simp [sumOver, ih, List.length_cons]
+    change c + sumOver (fun _ => c) vs = ((v :: vs).length : Rat) * c
+    rw [ih, List.length_cons]
     grind
 
 /-- Pointwise-equal summands have equal sums on the same list. -/
 theorem sumOver_congr {f g : Vec → Rat} {xs : List Vec}
     (h : ∀ v ∈ xs, f v = g v) : sumOver f xs = sumOver g xs := by
-  induction xs with
-  | nil => rfl
-  | cons v vs ih =>
-    simp only [sumOver]
-    rw [h v (by simp), ih (fun w hw => h w (by simp [hw]))]
-
-theorem sumOver_nonneg {f : Vec → Rat} {xs : List Vec}
-    (h : ∀ v ∈ xs, 0 ≤ f v) : 0 ≤ sumOver f xs := by
-  induction xs with
-  | nil => simp [sumOver]
-  | cons v vs ih =>
-    simp only [sumOver]
-    have h1 := h v (by simp)
-    have h2 := ih (fun w hw => h w (by simp [hw]))
-    grind
-
-theorem sumOver_le_sumOver {f g : Vec → Rat} {xs : List Vec}
-    (h : ∀ v ∈ xs, f v ≤ g v) : sumOver f xs ≤ sumOver g xs := by
-  induction xs with
-  | nil => simp [sumOver]
-  | cons v vs ih =>
-    simp only [sumOver]
-    have h1 := h v (by simp)
-    have h2 := ih (fun w hw => h w (by simp [hw]))
-    grind
+  unfold sumOver
+  rw [List.map_congr_left h]
 
 /-- Weighted face sum: `6` sites at weight `2` give `12`, the face
 weighted sum on record. -/
@@ -380,7 +341,8 @@ theorem shell_weight_sum : sumOver shellWeight shellDirs = 24 := by
 nothing. This `24`, not the site count `19`, is the denominator the
 weighted normalization uses. -/
 theorem site_weight_sum : sumOver shellWeight siteDirs = 24 := by
-  simp only [siteDirs, sumOver, shellWeight_centre, shell_weight_sum]
+  change shellWeight (0, 0, 0) + sumOver shellWeight shellDirs = 24
+  rw [shellWeight_centre, shell_weight_sum]
   grind
 
 /-- Weighted face share is `12 / 24 = 1 / 2`. -/
@@ -411,6 +373,7 @@ theorem mean_site_weight :
 theorem mean_weight_between_shell_weights :
     (1 : Rat) < 24 / 19 ∧ (24 : Rat) / 19 < 2 := by
   constructor <;> grind
+
 
 end
 

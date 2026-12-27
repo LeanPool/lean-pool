@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 SigmaGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
@@ -6,6 +7,8 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.SigmaGeometry.Normalization
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Field.Rat
 
 /-!
 # Sigma geometry: the universal sector obstruction
@@ -34,17 +37,23 @@ namespace LeanPool.SigmaGeometry
 
 public section
 
-/-- Universal bound: the sector healing ratio never exceeds the
-tangent ratio `12 / 361`, at any density and any `p ≥ 0`. -/
+theorem compensated_ratio_le_tangent (rho S0 : Rat)
+    (hr : 0 < rho) (hS : rho ≤ S0) :
+    (12 * rho / 361) / S0 ≤ 12 / 361 := by
+  have hNumerator : (0 : Rat) ≤ 12 * rho / 361 := by
+    apply div_nonneg_of_nonneg
+    · exact Rat.mul_nonneg (by grind) hr.le
+    · grind
+  calc
+    (12 * rho / 361) / S0 ≤ (12 * rho / 361) / rho :=
+      div_le_div_of_nonneg_left hNumerator hr hS
+    _ = 12 / 361 := by grind
+
+/-- At positive density and nonnegative pressure the sector ratio is at most 12/361. -/
 theorem sector_ratio_le_tangent (rho p : Rat)
     (hr : 0 < rho) (hp : 0 ≤ p) :
-    sectorRatio rho p ≤ tangentRatio := by
-  unfold sectorRatio tangentRatio
-  apply div_le_of_le_mul (by grind : (0 : Rat) < rho + p)
-  have h : (12 / 361 : Rat) * rho ≤ (12 / 361) * (rho + p) := by
-    apply Rat.mul_le_mul_of_nonneg_left _ (by grind)
-    grind
-  grind
+    sectorRatio rho p ≤ tangentRatio :=
+  compensated_ratio_le_tangent rho (rho + p) hr (by grind)
 
 /-- Equality case: the bound is attained exactly at `p = 0`. Any
 positive pressure-like term pushes the ratio strictly below the
@@ -129,14 +138,6 @@ With a compensated denominator `S0 ≥ rho`, the same bound holds.
 Reaching the candidate would need `rho / S0 = 19 / 2 > 1`, which
 compensation forbids. -/
 
-theorem compensated_ratio_le_tangent (rho S0 : Rat)
-    (hr : 0 < rho) (hS : rho ≤ S0) :
-    (12 * rho / 361) / S0 ≤ 12 / 361 := by
-  apply div_le_of_le_mul (by grind : (0 : Rat) < S0)
-  have h : (12 / 361 : Rat) * rho ≤ (12 / 361) * S0 :=
-    Rat.mul_le_mul_of_nonneg_left hS (by grind)
-  grind
-
 theorem compensated_ratio_lt_candidate (rho S0 : Rat)
     (hr : 0 < rho) (hS : rho ≤ S0) :
     (12 * rho / 361) / S0 < 6 / 19 := by
@@ -151,10 +152,9 @@ theorem compensated_candidate_needs_nine_half :
 `rho / S0 = 19 / 2`; combined with `rho ≤ S0` this is impossible.
 Stated as the exact implication a claimed derivation must defeat. -/
 theorem compensated_eq_candidate_implies {rho S0 : Rat}
-    (hr : 0 < rho) (hS0 : 0 < S0)
+    (hS0 : 0 < S0)
     (h : (12 * rho / 361) / S0 = 6 / 19) :
     rho / S0 = 19 / 2 := by
-  have _hr := hr
   have hc : 12 * rho / 361 = (6 / 19) * S0 :=
     (div_eq_iff_mul_eq (by grind)).mp h
   apply div_eq_div_of_cross (by grind) (by grind)
@@ -162,14 +162,8 @@ theorem compensated_eq_candidate_implies {rho S0 : Rat}
 
 theorem compensated_eq_candidate_impossible {rho S0 : Rat}
     (hr : 0 < rho) (hS : rho ≤ S0) :
-    (12 * rho / 361) / S0 ≠ 6 / 19 := by
-  intro h
-  have hneed := compensated_eq_candidate_implies hr (by grind) h
-  have hle : rho / S0 ≤ 1 := by
-    apply div_le_of_le_mul (by grind)
-    grind
-  rw [hneed] at hle
-  grind
+    (12 * rho / 361) / S0 ≠ 6 / 19 :=
+  (compensated_ratio_lt_candidate rho S0 hr hS).ne
 
 /-! ## Forced stiffness and mass-squared thresholds
 

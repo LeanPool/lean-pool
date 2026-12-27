@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 SigmaGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
@@ -6,32 +7,18 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.SigmaGeometry.Obstruction
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Push
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 /-!
-# Sigma geometry: real healing-length enclosures and conditional sigma
+# Real healing-length enclosures and conditional sigma readout
 
-Healing lengths are real numbers, not rationals: no rational squares
-to `6 / 19` or to `12 / 361`, so rational hypotheses of the form
-`xi * xi = 6 / 19` are vacuous and are not used anywhere in this
-project. The candidate and tangent healing lengths are
-`Real.sqrt (6 / 19)` and `Real.sqrt (12 / 361)`, enclosed between
-explicit rationals by squaring the endpoints.
-
-Sigma is conditional only. The scaled readout `855 * xi` gives a
-sigma interval only under the identification of `xi` with the
-candidate (or tangent) real healing length and the declared
-coefficient convention. Nothing here derives `xi`, and nothing here
-derives sigma: the derived sector healing length is the tangent one,
-and its conditional sigma readout is strictly smaller.
-
-Fence: continuum `xi` and the discrete decay length on record are
-different numbers, separated below. A derivation must say which
-one it produces.
+Exact endpoint squares enclose the real candidate and tangent roots under
+the declared model. Scaling transfers the enclosures to the readouts. Their
+physical interpretation depends on identifying a healing length with the
+appropriate root and adopting the stated scaling coefficient.
 -/
 
 namespace LeanPool.SigmaGeometry
@@ -43,13 +30,23 @@ Declared candidate, not derived. -/
 @[expose] noncomputable def xiCandidateReal : ℝ := Real.sqrt (6 / 19)
 
 /-- Tangent (sector) healing length as a real number:
-`sqrt (12 / 361)`. This is the length the sector ratio earns. -/
+`sqrt (12 / 361)`. This is the root of the tangent ratio. -/
 @[expose] noncomputable def xiTangentReal : ℝ := Real.sqrt (12 / 361)
 
 /-- Conditional sigma readout over the reals, in units of `10^-12`
 under the declared coefficient convention: `855 * xi`, meaningful
 only once a healing length `xi` is supplied and identified. -/
-@[expose] def sigmaScaledReal (xi : ℝ) : ℝ := 855 * xi
+@[expose] noncomputable def sigmaScaledReal (xi : ℝ) : ℝ := 855 * xi
+
+/-- Real healing length for the declared candidate ratio. -/
+noncomputable abbrev candidateHealingLength : ℝ := xiCandidateReal
+/-- Real healing length for the declared tangent ratio. -/
+noncomputable abbrev tangentHealingLength : ℝ := xiTangentReal
+/-- Readout at the given healing length under the declared scale. -/
+noncomputable abbrev sigmaReadout (xi : ℝ) : ℝ := sigmaScaledReal xi
+
+private theorem sigmaScaledReal_strictMono : StrictMono sigmaScaledReal :=
+  fun _ _ h => mul_lt_mul_of_pos_left h (by norm_num)
 
 /-! ## Endpoint square certificates (rational, non-vacuous) -/
 
@@ -87,29 +84,18 @@ theorem tangent_xi_bounds_sq_fine :
 
 /-! ## Real sqrt enclosures -/
 
-/-- Real enclosure of the candidate healing length:
-`5619 / 10000 < sqrt (6 / 19) < 5620 / 10000`. -/
-theorem xiCandidateReal_bounds :
-    5619 / 10000 < xiCandidateReal
-      ∧ xiCandidateReal < 5620 / 10000 := by
-  unfold xiCandidateReal
-  constructor
-  · rw [Real.lt_sqrt (by norm_num)]
-    norm_num
-  · rw [Real.sqrt_lt' (by norm_num)]
-    norm_num
+private theorem sqrt_interval {lo value hi : ℝ}
+    (hlo : 0 ≤ lo) (hhi : 0 < hi) (hLower : lo ^ 2 < value) (hUpper : value < hi ^ 2) :
+    lo < Real.sqrt value ∧ Real.sqrt value < hi :=
+  ⟨(Real.lt_sqrt hlo).mpr hLower, (Real.sqrt_lt' hhi).mpr hUpper⟩
 
-/-- Real enclosure of the tangent healing length:
-`1823 / 10000 < sqrt (12 / 361) < 1824 / 10000`. -/
+theorem xiCandidateReal_bounds :
+    5619 / 10000 < xiCandidateReal ∧ xiCandidateReal < 5620 / 10000 :=
+  sqrt_interval (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
 theorem xiTangentReal_bounds :
-    1823 / 10000 < xiTangentReal
-      ∧ xiTangentReal < 1824 / 10000 := by
-  unfold xiTangentReal
-  constructor
-  · rw [Real.lt_sqrt (by norm_num)]
-    norm_num
-  · rw [Real.sqrt_lt' (by norm_num)]
-    norm_num
+    1823 / 10000 < xiTangentReal ∧ xiTangentReal < 1824 / 10000 :=
+  sqrt_interval (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Both real healing-length enclosures together: candidate
 `sqrt (6 / 19)` in `(5619 / 10000, 5620 / 10000)` and tangent
@@ -153,32 +139,21 @@ determined by its square, so candidate and tangent lengths cannot
 be confused by a branch choice. -/
 theorem healing_length_unique_real {xi eta : ℝ}
     (hxi : 0 ≤ xi) (heta : 0 ≤ eta)
-    (h : xi ^ 2 = eta ^ 2) : xi = eta := by
-  have h1 : xi ≤ eta := by
-    by_contra hle
-    push Not at hle
-    have hsq : eta ^ 2 < xi ^ 2 :=
-      pow_lt_pow_left₀ hle heta (by norm_num : (2 : ℕ) ≠ 0)
-    linarith
-  have h2 : eta ≤ xi := by
-    by_contra hle
-    push Not at hle
-    have hsq : xi ^ 2 < eta ^ 2 :=
-      pow_lt_pow_left₀ hle hxi (by norm_num : (2 : ℕ) ≠ 0)
-    linarith
-  linarith
+    (h : xi ^ 2 = eta ^ 2) : xi = eta :=
+  (pow_left_inj₀ hxi heta (by decide : (2 : ℕ) ≠ 0)).mp h
+
+theorem healing_length_ratio : xiCandidateReal / xiTangentReal = Real.sqrt (19 / 2) := by
+  unfold xiCandidateReal xiTangentReal
+  rw [← Real.sqrt_div (by norm_num)]
+  norm_num
 
 /-- Length-ratio enclosure over the reals: `sqrt (19 / 2)`, the
 candidate-to-tangent length ratio, lies between `308 / 100` and
 `309 / 100`. -/
 theorem length_ratio_real_bounds :
     308 / 100 < Real.sqrt (19 / 2)
-      ∧ Real.sqrt (19 / 2) < 309 / 100 := by
-  constructor
-  · rw [Real.lt_sqrt (by norm_num)]
-    norm_num
-  · rw [Real.sqrt_lt' (by norm_num)]
-    norm_num
+      ∧ Real.sqrt (19 / 2) < 309 / 100 :=
+  sqrt_interval (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Definition fence: the discrete decay length on record,
 `0.6240377321266803`, is separated from the continuum candidate
@@ -216,16 +191,9 @@ theorem sigma_conditional_sector_below_candidate {xiT xiC : ℝ}
   subst hC
   obtain ⟨hT1, hT2⟩ := xiTangentReal_bounds
   obtain ⟨hC1, hC2⟩ := xiCandidateReal_bounds
-  have hlt : xiTangentReal < xiCandidateReal :=
-    xiTangentReal_lt_xiCandidateReal
-  unfold sigmaScaledReal
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-    first
-      | exact mul_lt_mul_of_pos_left hlt (by norm_num)
-      | exact mul_lt_mul_of_pos_left hT1 (by norm_num)
-      | exact mul_lt_mul_of_pos_left hT2 (by norm_num)
-      | exact mul_lt_mul_of_pos_left hC1 (by norm_num)
-      | exact mul_lt_mul_of_pos_left hC2 (by norm_num)
+  exact ⟨sigmaScaledReal_strictMono xiTangentReal_lt_xiCandidateReal,
+    sigmaScaledReal_strictMono hT1, sigmaScaledReal_strictMono hT2,
+    sigmaScaledReal_strictMono hC1, sigmaScaledReal_strictMono hC2⟩
 
 /-- Conditional candidate sigma interval, as a corollary: only
 under the identification `xi = sqrt (6 / 19)`. -/
@@ -297,6 +265,120 @@ theorem xi_gt_candidate_iff_sq_real {xi : ℝ} (hxi : 0 < xi) :
     xiCandidateReal < xi ↔ 6 / 19 < xi ^ 2 := by
   unfold xiCandidateReal
   exact Real.sqrt_lt' hxi
+
+/-! ## Enclosures from supplied real squares -/
+
+private theorem interval_of_square_eq {lo xi hi value : ℝ}
+    (hxi : 0 ≤ xi) (h : xi * xi = value) (hlo : 0 ≤ lo) (hhi : 0 ≤ hi)
+    (hLower : lo ^ 2 < value) (hUpper : value < hi ^ 2) :
+    lo < xi ∧ xi < hi := by
+  have hSquare : xi ^ 2 = value := by simpa only [pow_two] using h
+  exact ⟨(sq_lt_sq₀ hlo hxi).mp (by rwa [hSquare]),
+    (sq_lt_sq₀ hxi hhi).mp (by rwa [hSquare])⟩
+
+theorem xi_bounds_of_sq_eq {xi : ℝ} (hxi : 0 ≤ xi)
+    (h : xi * xi = (xiSqCandidate : ℝ)) :
+    5619 / 10000 < xi ∧ xi < 5620 / 10000 :=
+  interval_of_square_eq hxi h (by norm_num) (by norm_num)
+    (by norm_num [xiSqCandidate]) (by norm_num [xiSqCandidate])
+
+theorem tangent_xi_bounds_of_sq_eq {xi : ℝ} (hxi : 0 ≤ xi)
+    (h : xi * xi = (tangentRatio : ℝ)) :
+    1823 / 10000 < xi ∧ xi < 1824 / 10000 :=
+  interval_of_square_eq hxi h (by norm_num) (by norm_num)
+    (by norm_num [tangentRatio]) (by norm_num [tangentRatio])
+
+theorem healing_length_unique {xi eta : Rat}
+    (hxi : 0 ≤ xi) (heta : 0 ≤ eta)
+    (h : xi * xi = eta * eta) : xi = eta :=
+  eq_of_sq_eq_sq_nonneg hxi heta h
+
+theorem tangent_xi_lt_candidate_xi {xiT xiC : ℝ}
+    (hT : 0 ≤ xiT) (hC : 0 ≤ xiC)
+    (hTeq : xiT * xiT = (tangentRatio : ℝ))
+    (hCeq : xiC * xiC = (xiSqCandidate : ℝ)) :
+    xiT < xiC := by
+  have hGap : (1824 / 10000 : ℝ) < 5619 / 10000 := by norm_num
+  exact (tangent_xi_bounds_of_sq_eq hT hTeq).2.trans
+    (hGap.trans (xi_bounds_of_sq_eq hC hCeq).1)
+
+theorem length_ratio_bounds_sq :
+    (308 / 100 : Rat) * (308 / 100) < 19 / 2
+      ∧ (19 : Rat) / 2 < (309 / 100) * (309 / 100) := by
+  constructor <;> grind
+
+theorem length_ratio_bounds {ratio : ℝ} (hRatio : 0 ≤ ratio)
+    (h : ratio * ratio = 19 / 2) :
+    308 / 100 < ratio ∧ ratio < 309 / 100 :=
+  interval_of_square_eq hRatio h (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem discrete_above_candidate_xi {xi : ℝ} (hxi : 0 ≤ xi)
+    (h : xi * xi = (xiSqCandidate : ℝ)) :
+    xi < 6240 / 10000 :=
+  (xi_bounds_of_sq_eq hxi h).2.trans (by norm_num)
+
+theorem sigma_interval_of_xi_bounds {xi : ℝ}
+    (h1 : 5619 / 10000 < xi) (h2 : xi < 5620 / 10000) :
+    855 * (5619 / 10000) < sigmaReadout xi
+      ∧ sigmaReadout xi < 855 * (5620 / 10000) :=
+  ⟨sigmaScaledReal_strictMono h1, sigmaScaledReal_strictMono h2⟩
+
+theorem sigma_candidate_interval {xi : ℝ} (hxi : 0 ≤ xi)
+    (h : xi * xi = (xiSqCandidate : ℝ)) :
+    855 * (5619 / 10000) < sigmaReadout xi
+      ∧ sigmaReadout xi < 855 * (5620 / 10000) := by
+  obtain ⟨h1, h2⟩ := xi_bounds_of_sq_eq hxi h
+  exact sigma_interval_of_xi_bounds h1 h2
+
+theorem sigma_tangent_interval {xi : ℝ} (hxi : 0 ≤ xi)
+    (h : xi * xi = (tangentRatio : ℝ)) :
+    855 * (1823 / 10000) < sigmaReadout xi
+      ∧ sigmaReadout xi < 855 * (1824 / 10000) := by
+  obtain ⟨h1, h2⟩ := tangent_xi_bounds_of_sq_eq hxi h
+  exact ⟨sigmaScaledReal_strictMono h1, sigmaScaledReal_strictMono h2⟩
+
+theorem sigma_intervals_disjoint :
+    855 * (1824 / 10000 : Rat) < 855 * (5619 / 10000) := by grind
+
+theorem xi_of_sigmaScaled {xi eta : Rat}
+    (h : sigmaScaled xi = sigmaScaled eta) : xi = eta :=
+  sigmaScaled_injective h
+
+theorem xi_lt_candidate_iff_sq {xi eta : ℝ}
+    (hxi : 0 ≤ xi) (heta : 0 ≤ eta)
+    (hetaSq : eta * eta = (xiSqCandidate : ℝ)) :
+    xi < eta ↔ xi * xi < (xiSqCandidate : ℝ) := by
+  simpa only [pow_two, hetaSq] using (sq_lt_sq₀ hxi heta).symm
+
+theorem xi_gt_candidate_iff_sq {xi eta : ℝ}
+    (hxi : 0 ≤ xi) (heta : 0 ≤ eta)
+    (hetaSq : eta * eta = (xiSqCandidate : ℝ)) :
+    eta < xi ↔ (xiSqCandidate : ℝ) < xi * xi := by
+  simpa only [pow_two, hetaSq] using (sq_lt_sq₀ heta hxi).symm
+
+theorem candidate_healing_length_bounds :
+    5619 / 10000 < candidateHealingLength ∧ candidateHealingLength < 5620 / 10000 :=
+  xiCandidateReal_bounds
+
+theorem tangent_healing_length_bounds :
+    1823 / 10000 < tangentHealingLength ∧ tangentHealingLength < 1824 / 10000 :=
+  xiTangentReal_bounds
+
+theorem sigma_sector_below_candidate :
+    sigmaReadout tangentHealingLength < sigmaReadout candidateHealingLength :=
+  (sigma_conditional_sector_below_candidate rfl rfl).1
+
+theorem healing_width_bounds {xi a : ℝ}
+    (hxi1 : 5619 / 10000 < xi) (hxi2 : xi < 5620 / 10000)
+    (ha1 : 128 / 100 < a) (ha2 : a < 129 / 100) :
+    (5619 / 10000) * (128 / 100) < xi * a ∧ xi * a < (5620 / 10000) * (129 / 100) :=
+  healing_width_bounds_real hxi1 hxi2 ha1 ha2
+
+theorem healing_width_lt_spacing {xi a : ℝ} (hxi : xi < 1) (ha : 0 < a) : xi * a < a :=
+  healing_width_lt_spacing_real hxi ha
+
+theorem healing_width_pos {xi a : ℝ} (hxi : 0 < xi) (ha : 0 < a) : 0 < xi * a :=
+  healing_width_pos_real hxi ha
 
 end
 

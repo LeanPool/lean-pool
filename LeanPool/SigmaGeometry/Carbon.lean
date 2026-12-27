@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 SigmaGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
@@ -7,31 +8,20 @@ module
 
 public import LeanPool.SigmaGeometry.Healing
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Push
+import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Field.Rat
+import TauCeti.Algebra.Field.LinearFractional
+import TauCeti.LinearAlgebra.AffineSpace.AffineMap
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 /-!
-# Sigma geometry: the carbon link, conditional only
+# Conditional carbon spacing and signed reflection
 
-Sigma might lead to carbon, in the following limited sense. A
-carbon anchor fixes an inside mass and density; one carbon mass per
-cell at the stated medium density gives a candidate cell spacing
-near `1.28` metres, and the candidate healing width against that
-spacing is then a product of two intervals. Reflection `R = 0.03`
-would require outside impedance ratio `z = 103 / 97`, which sigma
-alone does not set.
-
-Fences, all load-bearing: carbon does not derive `xi`, `xi` does not
-derive carbon composition, and using the spacing as a physical
-lattice spacing needs independent scale evidence or it is
-numerology. Every result here is conditional arithmetic. Sigma is
-not derived in this project. The spacing is a real cube root,
-`(20975 / 10000) ^ (1 / 3 : ℝ)`: no rational cubes to
-`20975 / 10000`, so rational spacing hypotheses were vacuous and
-are removed. Reflection `rSharp` is signed: its sign and its
-three-percent value are characterized for signed impedance ratio,
-not only for positive ratio.
+The real cube root of the stipulated one-carbon-per-cell volume gives the
+candidate spacing. The signed reflection amplitude is a linear fractional
+function of the impedance ratio. The separate affine-width calculation
+identifies the coefficients of a fit to two prescribed data pairs.
 -/
 
 namespace LeanPool.SigmaGeometry
@@ -45,47 +35,33 @@ public section
 theorem carbon_r003_z : rSharp (103 / 97) = 3 / 100 := by
   unfold rSharp; grind
 
-/-- Conversely, positive `z` with `R = 3 / 100` forces
-`z = 103 / 97`: the impedance condition is unique, so a measured
-reflection near three percent is a sharp claim about the outside
-medium, not a fit. -/
-theorem z_of_rSharp_3pct {z : Rat} (hz : 0 < z)
-    (h : rSharp z = 3 / 100) : z = 103 / 97 := by
-  unfold rSharp at h
-  have hc : z - 1 = (3 / 100) * (z + 1) :=
-    (div_eq_iff_mul_eq (by grind)).mp h
-  grind
-
-theorem rSharp_eq_3pct_iff {z : Rat} (hz : 0 < z) :
-    rSharp z = 3 / 100 ↔ z = 103 / 97 := by
-  constructor
-  · exact z_of_rSharp_3pct hz
-  · intro h
-    rw [h]
-    exact carbon_r003_z
-
-/-- Signed three-percent characterization: for every signed
-impedance ratio `z` (no positivity hypothesis; at `z = -1` the
-rational reflection value is `0`, not `3 / 100`), reflection
-`3 / 100` holds exactly at `z = 103 / 97`. -/
+/-- The signed amplitude +3/100 corresponds to impedance ratio 103/97.
+At the pole z = -1 the totalized rational value is zero. -/
 theorem rSharp_signed_eq_3pct_iff {z : Rat} :
     rSharp z = 3 / 100 ↔ z = 103 / 97 := by
   by_cases hz : z = -1
   · subst hz
     norm_num [rSharp]
-  · have hden : z + 1 ≠ 0 := by
-      intro h
-      apply hz
-      grind
-    constructor
+  · constructor
     · intro h
-      unfold rSharp at h
-      have hc : z - 1 = (3 / 100) * (z + 1) :=
-        (div_eq_iff_mul_eq hden).mp h
-      grind
-    · intro h
-      rw [h]
+      have inverse := TauCeti.moebius_inv_moebius
+        (a := (1 : Rat)) (b := -1) (c := 1) (d := 1) (t := z)
+        (by norm_num) (by simp only [one_mul]; grind)
+      have hForm : (1 * z + (-1)) / (1 * z + 1) = rSharp z := by
+        simp only [rSharp, one_mul, sub_eq_add_neg]
+      rw [hForm, h] at inverse
+      norm_num at inverse
+      exact inverse.symm
+    · rintro rfl
       exact carbon_r003_z
+
+theorem z_of_rSharp_3pct {z : Rat} (_hz : 0 < z)
+    (h : rSharp z = 3 / 100) : z = 103 / 97 :=
+  rSharp_signed_eq_3pct_iff.mp h
+
+theorem rSharp_eq_3pct_iff {z : Rat} (_hz : 0 < z) :
+    rSharp z = 3 / 100 ↔ z = 103 / 97 :=
+  rSharp_signed_eq_3pct_iff
 
 /-- Signed reflection sign, for `z > -1` so the denominator
 `z + 1` is positive: reflection is positive exactly above matched
@@ -259,34 +235,37 @@ theorem carbonSpacingReal_pos : 0 < carbonSpacingReal := by
     norm_num at hc
   · exact lt_of_le_of_ne hnn (fun h => h0 h.symm)
 
-/-- Real cube-root spacing enclosure: the conditional
-one-carbon-per-cell spacing `(20975 / 10000) ^ (1 / 3 : ℝ)` lies
-between `128 / 100` and `129 / 100`. Conditional on the
-one-carbon-per-cell reading; the spacing is a candidate, not a
-derived lattice, and needs independent scale evidence. -/
+theorem carbon_spacing_bounds_of_cube_eq {a : ℝ} (ha : 0 ≤ a)
+    (h : a ^ 3 = 20975 / 10000) :
+    128 / 100 < a ∧ a < 129 / 100 := by
+  constructor
+  · have hLower : (0 : ℝ) ≤ 128 / 100 := by positivity
+    apply (pow_lt_pow_iff_left₀ hLower ha (by decide : (3 : ℕ) ≠ 0)).mp
+    rw [h]
+    norm_num
+  · have hUpper : (0 : ℝ) ≤ 129 / 100 := by positivity
+    apply (pow_lt_pow_iff_left₀ ha hUpper (by decide : (3 : ℕ) ≠ 0)).mp
+    rw [h]
+    norm_num
+
+theorem carbonSpacingReal_bounds :
+    128 / 100 < carbonSpacingReal ∧ carbonSpacingReal < 129 / 100 :=
+  carbon_spacing_bounds_of_cube_eq carbonSpacingReal_nonneg carbonSpacingReal_cube
+
+/-- Cube-root enclosure for the stipulated one-carbon-per-cell volume. -/
 theorem carbon_spacing_cbrt_bounds :
     128 / 100 < (20975 / 10000 : ℝ) ^ ((1 : ℝ) / 3)
-      ∧ (20975 / 10000 : ℝ) ^ ((1 : ℝ) / 3) < 129 / 100 := by
-  have hc := carbonSpacingReal_cube
-  have hnn := carbonSpacingReal_nonneg
-  unfold carbonSpacingReal at hc hnn
-  constructor
-  · by_contra h
-    push Not at h
-    have hle := pow_le_pow_left₀ hnn h 3
-    rw [hc] at hle
-    norm_num at hle
-  · by_contra h
-    push Not at h
-    have hle := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 129 / 100) h 3
-    rw [hc] at hle
-    norm_num at hle
+      ∧ (20975 / 10000 : ℝ) ^ ((1 : ℝ) / 3) < 129 / 100 :=
+  carbonSpacingReal_bounds
 
-/-- The same enclosure stated for the named spacing. -/
-theorem carbonSpacingReal_bounds :
-    128 / 100 < carbonSpacingReal
-      ∧ carbonSpacingReal < 129 / 100 :=
-  carbon_spacing_cbrt_bounds
+/-- Model spacing at the stipulated one-carbon-per-cell volume. -/
+noncomputable abbrev carbonSpacing : ℝ := carbonSpacingReal
+
+theorem carbon_spacing_cube : carbonSpacing ^ 3 = 20975 / 10000 :=
+  carbonSpacingReal_cube
+
+theorem carbon_spacing_bounds : 128 / 100 < carbonSpacing ∧ carbonSpacing < 129 / 100 :=
+  carbonSpacingReal_bounds
 
 /-- Cube-law replication: doubling radius at fixed density
 multiplies volume, hence atom count and mass, by eight. -/
@@ -335,11 +314,13 @@ sharp-reflection box: `R` in `[0.36, 0.57]` with
 `R / (1 + t) = 0.03` forces load `t` in `[11, 18]`. Large; carbon
 alone does not supply it. -/
 theorem load_to_3pct_bounds {r t : Rat}
-    (hr1 : 36 / 100 ≤ r) (hr2 : r ≤ 57 / 100) (ht : 0 ≤ t)
+    (hr1 : 36 / 100 ≤ r) (hr2 : r ≤ 57 / 100)
     (h : r / (1 + t) = 3 / 100) : 11 ≤ t ∧ t ≤ 18 := by
-  have hc : r = (3 / 100) * (1 + t) :=
-    (div_eq_iff_mul_eq (by grind)).mp h
-  have _ht := ht
+  have hDenominator : 1 + t ≠ 0 := by
+    intro hZero
+    rw [hZero] at h
+    norm_num at h
+  have hc := (div_eq_iff_mul_eq hDenominator).mp h
   constructor <;> grind
 
 /-- Self-similar downscale invariance, exact form: if the
@@ -349,30 +330,26 @@ reflection; `kw` does, and carbon does not fix the carrier scale. -/
 theorem self_similar_invariant (A : Rat → Rat) {kw1 kw2 : Rat}
     (h : kw1 = kw2) : A kw1 = A kw2 := by rw [h]
 
-/-! ## Two-front identifiability
+/-! ## Affine width–load fit
 
-Two fronts with distinct physical widths determine scale and sigma
-uniquely from load equations `y = a * W + b`; a third front then
-predicts rather than fits. Real data gap on record: no measured
-reflection and no physical widths yet, so this is design, not a
-measurement. -/
+Two prescribed width–load pairs with distinct widths fix the slope
+and intercept of any affine model fitting both pairs. -/
 
 theorem two_front_unique {a b a' b' W1 W2 y1 y2 : Rat}
     (hW : W1 ≠ W2)
     (h1 : a * W1 + b = y1) (h2 : a * W2 + b = y2)
     (h1' : a' * W1 + b' = y1) (h2' : a' * W2 + b' = y2) :
     a = a' ∧ b = b' := by
-  have hdiff : (a - a') * (W1 - W2) = 0 := by grind
-  have ha : a = a' := by
-    by_cases hcase : a - a' = 0
-    · grind
-    · exfalso
-      have := Rat.mul_eq_zero.mp hdiff
-      rcases this with h0 | h0
-      · exact hcase h0
-      · exact hW (by grind)
-  refine ⟨ha, ?_⟩
-  grind
+  let f : Rat →ᵃ[Rat] Rat := a • AffineMap.id Rat Rat + AffineMap.const Rat Rat b
+  let g : Rat →ᵃ[Rat] Rat := a' • AffineMap.id Rat Rat + AffineMap.const Rat Rat b'
+  have hAffine : f = g := AffineMap.ext_of_ne hW
+    (by simp [f, g, smul_eq_mul, h1, h1'])
+    (by simp [f, g, smul_eq_mul, h2, h2'])
+  have hZero : b = b' := by
+    simpa [f, g, smul_eq_mul] using congrArg (fun map : Rat →ᵃ[Rat] Rat => map 0) hAffine
+  have hOne : a + b = a' + b' := by
+    simpa [f, g, smul_eq_mul] using congrArg (fun map : Rat →ᵃ[Rat] Rat => map 1) hAffine
+  exact ⟨by grind, hZero⟩
 
 theorem two_front_slope {a b W1 W2 y1 y2 : Rat} (hW : W1 ≠ W2)
     (h1 : a * W1 + b = y1) (h2 : a * W2 + b = y2) :
@@ -392,6 +369,21 @@ theorem third_front_predicted {a b W1 W2 W3 y1 y2 : Rat}
   rw [ha]
   have hne : (W1 - W2 : Rat) ≠ 0 := by grind
   grind
+
+theorem carbon_healing_width_bounds {xi a : ℝ}
+    (hxi : 0 ≤ xi) (hxiSq : xi * xi = (xiSqCandidate : ℝ))
+    (ha : 0 ≤ a) (haCube : a ^ 3 = 20975 / 10000) :
+    (5619 / 10000) * (128 / 100) < xi * a
+      ∧ xi * a < (5620 / 10000) * (129 / 100) := by
+  obtain ⟨hxi1, hxi2⟩ := xi_bounds_of_sq_eq hxi hxiSq
+  obtain ⟨ha1, ha2⟩ := carbon_spacing_bounds_of_cube_eq ha haCube
+  exact healing_width_bounds hxi1 hxi2 ha1 ha2
+
+theorem carbon_width_below_spacing {xi a : ℝ}
+    (hxi : 0 ≤ xi) (hxiSq : xi * xi = (xiSqCandidate : ℝ))
+    (ha : 0 < a) : xi * a < a := by
+  have hb := (xi_bounds_of_sq_eq hxi hxiSq).2
+  exact healing_width_lt_spacing (hb.trans (by norm_num)) ha
 
 end
 

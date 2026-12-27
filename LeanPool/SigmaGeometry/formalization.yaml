@@ -3,40 +3,33 @@
 version: "v0.4"
 
 project:
-  name: "Sigma geometry count, weighted-versus-site normalization obstruction, sector healing bound, and conditional carbon spacing"
+  name: "Sigma shell quadratic form, normalization, and conditional length bounds"
   description: >-
-    Exact rational formalization of the declared candidate xi^2 = 6/19,
-    the 19-site shell count, the weighted-versus-site normalization
-    characterization, the universal sector obstruction K/S <= 12/361,
-    forced stiffness/mass/softening thresholds, conditional healing
-    and sigma bounds, and the conditional carbon spacing and
-    impedance link. Sigma is not derived.
+    The declared C19 weights define a finite quadratic action on affine
+    profiles. Its normalization, conditional sector bounds, real root
+    enclosures, signed reflection, and affine fit are formalized.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
-  - title: "Original SigmaGeometry formalization (malahydeal/lean-pool)"
-    authors: ["Joe Bolle", "Kai"]
-    id: "https://github.com/malahydeal/lean-pool/tree/malahydeal/sigma-geometry"
+  - title: "Original SigmaGeometry Lean development"
+    authors: ["Joseph Bolle"]
+    id: "https://github.com/malahydeal/lean-pool/tree/86d423305d3a38ef6d9e1106945791cb2205d11a/LeanPool/SigmaGeometry"
     type: "original-proof"
-    relationship: "other"
+    relationship: "adapts"
     license: "Apache-2.0"
-    note: >-
-      Original Lean code by Joe Bolle and Kai, Apache-2.0, source
-      repository malahydeal/lean-pool, branch
-      malahydeal/sigma-geometry. Declared inputs and scope fences in
-      the project card are part of the formalization claim.
-  - title: "Superfluid bubble universe, main paper"
-    authors: ["Joe Bolle"]
+  - title: >-
+      The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity,
+      Non-Singular Black Holes, and the Dark Sector
+    authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
     type: "paper"
     relationship: "background"
-    license: "CC BY 4.0"
+    license: "CC-BY-4.0"
     note: >-
-      CC BY 4.0 background record for the candidate model, distinct
-      from the Apache-2.0 Lean code license. Sigma is not derived
-      there or here.
+      The candidate ratio 6/19, readout scale and carbon volume are
+      stipulated inputs to the SigmaGeometry model.
   - title: "C19Core"
     authors: ["Greg D. Partin"]
     id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
@@ -44,33 +37,41 @@ sources:
     relationship: "background"
     license: "MIT"
     note: >-
-      Greg D. Partin's MIT-licensed C19 / c19-core work, credited as
-      background only and distinct from this Apache-2.0 code. Not
-      coauthorship; no C19 code is imported or copied.
+      Partin's C19 formalization supplies the earlier stencil, total weight
+      and tangent coefficients. LeanDiracDerivation's C19Geometry and
+      V2/C19Fourier give the corresponding stencil and weight sum.
+  - title: "LeanDiracDerivation"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/gpartin/LeanDiracDerivation/tree/34502e7041091572052b1dd19b264bc129746d79"
+    type: "formalization"
+    relationship: "background"
+    license: "MIT"
+  - title: "Tau Ceti linear-fractional and affine-map lemmas"
+    id: "https://github.com/TauCetiProject/TauCeti/tree/aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
+    type: "formalization"
+    relationship: "adapts"
+    note: >-
+      The interpolation and reflection calculations use linear-fractional
+      lemmas. The fit uniqueness uses the library's affine-map extensionality.
 
 classification:
   msc2020: ["81Q05", "82B20"]
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate
-    xi^2 = 6/19 is declared, not derived; site-count normalization is
-    the un-derived step; sigma is not derived; carbon spacing and
-    impedance are conditional and need independent scale evidence.
+    The finite quadratic action uses the declared stencil and stipulated
+    mass-squared 361. Sector, readout and spacing results concern the stated
+    model. The two-front result uniquely identifies affine fit coefficients.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
+    - declaration: "LeanPool.SigmaGeometry.shell_action_normalization"
+      file: "LeanPool/SigmaGeometry/ShellAction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.SigmaGeometry.gap_factor"
       file: "LeanPool/SigmaGeometry/Basic.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SigmaGeometry.face_count_fraction_eq_candidate"
-      file: "LeanPool/SigmaGeometry/Geometry.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SigmaGeometry.weighted_face_share"
-      file: "LeanPool/SigmaGeometry/Geometry.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.SigmaGeometry.weighted_eq_count_iff_mean"
@@ -139,23 +140,18 @@ automation:
       tool_setup: >-
         Kai assisted with the Lean formalization, audit, and LeanPool port.
   notes: >-
-    Mixed provenance. Joe Bolle is responsible for the submission.
+    The contributor names Joe Bolle and Kai. The original Lean proof-writing
+    contributions await author confirmation.
 
 fidelity:
   divergences: >-
-    Sigma values are readout intervals in the stated scaled convention
-    conditional on a healing-length identification; no sigma value is
-    derived. Healing lengths are real sqrt enclosures and carbon
-    spacing is a real cube-root enclosure, conditional on the
-    one-carbon-per-cell volume ratio 20975/10000; no vacuous rational
-    length hypothesis is used. The discrete decay length and
-    continuum xi are kept distinct.
+    The continuum candidate and discrete decay length are distinct model quantities.
+    The chosen real roots give the candidate and tangent length enclosures and
+    the stipulated carbon spacing. Physical identification requires evidence
+    for the applicable model inputs.
 
 review:
   status: "agent-reviewed"
   notes: >-
-    Challenge statements restate the main declarations with explicit
-    forall telescopes after the colon. Submission differs from
-    Challenge only in proof terms, each a single identifier naming
-    the original theorem. Pool-toolchain and linter checks remain for the pool
-    checkout if not run locally.
+    The challenge and submission use identical explicit statements with one
+    theorem identifier per checked proof.
