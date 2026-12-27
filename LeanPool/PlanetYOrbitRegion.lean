@@ -11,33 +11,14 @@ public import LeanPool.PlanetYOrbitRegion.Basic
 public import LeanPool.PlanetYOrbitRegion.Evolution
 public import LeanPool.PlanetYOrbitRegion.Falsification
 public import LeanPool.PlanetYOrbitRegion.Obstruction
-public import LeanPool.PlanetYOrbitRegion.PhaseObservations
 
 /-!
-# Planet Y orbit region: phase inference from two projections
+# Planet Y orbit region: coordinate obstruction and ring attainment
 
-Source: url:https://github.com/malahydeal/lean-pool/tree/3ca0bc71197db3ea28c19cc2b8948c62198d0025/LeanPool/PlanetYOrbitRegion
+Source: doi:10.5281/zenodo.25661461, url:https://github.com/malahydeal/lean-pool/tree/malahydeal/planet-y-orbit-region
 Authors: Joe Bolle, Kai
 Status: verified
-Main declarations: `LeanPool.PlanetYOrbitRegion.phase_samples_identify_initial`,
-  `LeanPool.PlanetYOrbitRegion.phase_samples_feasible_iff`,
-  `LeanPool.PlanetYOrbitRegion.singular_phase_samples_fiber`,
-  `LeanPool.PlanetYOrbitRegion.evolve_closed_form`,
-  `LeanPool.PlanetYOrbitRegion.coordinate_evolve_and_norm`,
-  `LeanPool.PlanetYOrbitRegion.readout_trajectory_phase_blind`,
-  `LeanPool.PlanetYOrbitRegion.antipodal_separation_preserved`,
-  `LeanPool.PlanetYOrbitRegion.no_coordinate_predictor_from_exact_readout`,
-  `LeanPool.PlanetYOrbitRegion.predictor_minimax_lower_bound`,
-  `LeanPool.PlanetYOrbitRegion.ring_attainment`,
-  `LeanPool.PlanetYOrbitRegion.orbit_region_characterization`,
-  `LeanPool.PlanetYOrbitRegion.driven_coordinate_attainment`,
-  `LeanPool.PlanetYOrbitRegion.tilt_attainment_only_from_forced`,
-  `LeanPool.PlanetYOrbitRegion.window_nonidentifiability`,
-  `LeanPool.PlanetYOrbitRegion.phase_resolving_datum_necessary`,
-  `LeanPool.PlanetYOrbitRegion.step_invertible`,
-  `LeanPool.PlanetYOrbitRegion.declared_record_not_a_point`,
-  `LeanPool.PlanetYOrbitRegion.falsification_criteria_disjoint_and_declared`,
-  `LeanPool.PlanetYOrbitRegion.capstone_planet_y_orbit_region`
+Main declarations: `LeanPool.PlanetYOrbitRegion.evolve_closed_form`, `LeanPool.PlanetYOrbitRegion.coordinate_evolve_and_norm`, `LeanPool.PlanetYOrbitRegion.readout_trajectory_phase_blind`, `LeanPool.PlanetYOrbitRegion.antipodal_separation_preserved`, `LeanPool.PlanetYOrbitRegion.no_coordinate_predictor_from_exact_readout`, `LeanPool.PlanetYOrbitRegion.predictor_minimax_lower_bound`, `LeanPool.PlanetYOrbitRegion.ring_attainment`, `LeanPool.PlanetYOrbitRegion.orbit_region_characterization`, `LeanPool.PlanetYOrbitRegion.driven_coordinate_attainment`, `LeanPool.PlanetYOrbitRegion.window_nonidentifiability`, `LeanPool.PlanetYOrbitRegion.phase_resolving_datum_necessary`, `LeanPool.PlanetYOrbitRegion.step_invertible`, `LeanPool.PlanetYOrbitRegion.declared_record_not_a_point`, `LeanPool.PlanetYOrbitRegion.falsification_criteria_disjoint_and_declared`, `LeanPool.PlanetYOrbitRegion.capstone_planet_y_orbit_region`
 Tags: mathematical-physics, planetary-science, discrete-dynamics, attainment, identifiability
 MSC: 85A04, 62F03
 -/
@@ -45,36 +26,85 @@ MSC: 85A04, 62F03
 /-!
 ## Overview
 
-This rational circular-orbit model is motivated by the Planet Y candidate.
-It adopts 100 to 200 AU as a circular radius window and 0.06 to 1 Earth masses
-as a mass window. The forced tilt, rotations, retention, and phase are
-declared model inputs. Phase evolves separately from the exact readout of
-tilt, radius, and mass. Tilt deviation contracts when the tilt rotation is
-unit and the retention magnitude is less than one.
+Candidate only. No discovery claim. The warp is not
+robust. Claims only what Lean proves. No added
+numbers: declared inputs are the existing Planet Y
+record, and every other number is derived.
 
-Two extra measurements of the same orbital-plane projection, normalized by
-the known radius, can recover the initial phase at a nonsingular sampling lag.
-The reconstructed vector must have rational coordinates and unit norm. At a
-singular lag, the later projection must agree with the intervening rotation.
-The remaining candidates come from the two reflected rational unit completions
-of the first projection.
+The question: is a coordinate prediction for the
+hypothetical Planet Y defensible from the warp
+record, or only an orbit region? The record gives a
+plane (reproduced inclination `13.28` degrees, node
+`117.94` degrees, `2.714` sigma on the paper sample;
+every independent SBDynT-like tier below the `2`
+sigma floor) and a perturber window (mass `0.06` to
+`1` Earth masses, radius `100` to `200` AU,
+inclination at least `10` degrees), from Siraj,
+Chyba and Tremaine (2025), arXiv:2508.14156,
+doi:10.1093/mnrasl/slaf091, and the 2026-12-26
+reproduction and stress test. It gives no orbital
+phase.
 
-Antipodal phases have identical readout trajectories and opposite coordinates.
-For any point prediction, at least one antipodal alternative is at squared
-distance at least the squared radius. The coordinate lies in the
-orbital-plane basis. For each rational radius in the window, all rational
-unit directions are attained. At the forced tilt the attainable rational
-vectors are exactly those whose squared norm is the square of a rational
-radius in the window. These results concern the specified model and do not
-infer a sky region or orbital elements from the observations.
+Headline content: a specified evolution rotates the
+phase while the tilt deviation precesses and
+contracts, with exact closed form; the readout
+trajectory (exact tilt, radius, and mass) is
+phase-blind at every time; antipodal states keep
+identical readouts, opposite coordinates, and exact
+separation under evolution; no function of the exact
+readout is the coordinate on every valid state;
+every point prediction misses one antipodal
+alternative by at least the squared declared minimum
+radius; the whole ring at every window radius and
+mass is attained, the forced-plane region is exactly
+the window annulus, and any target direction is
+attained at any prescribed time by explicit initial
+phase; radius and mass are window quantities from
+the warp alone; a phase-resolving datum is necessary
+for any coordinate claim; defensible and killed
+criteria are disjoint and the declared record, at
+candidate-level significance with every tier below
+the floor and no phase datum, supports the region
+and not a point.
 
-The significance inequalities check supplied inputs, including 1.19 sigma
-for the 80–400 AU any-clone non-librating tier.
-[Joe Bolle's stress-test table](https://zenodo.org/records/25661461/files/03-planet-y.md?download=1)
+## Fences
 
-Siraj, Chyba and Tremaine
-(2025), arXiv:2508.14156, supplies background for the window. Bolle's main paper
-(Zenodo DOI 10.5281/zenodo.24525538) and Greg D. Partin's MIT-licensed C19Core
-supply separate background. This development studies phase identifiability,
-alongside the warp-plane and classifier results in the related Planet Y work.
+Retention, rotations, and the forced plane are
+declared model inputs, not derived constants and not
+observations. The orbit is circular in the model;
+eccentricity, argument of perihelion, and mean
+anomaly are absent from the known record and would
+only widen the region, so the circular case is the
+strong form of the obstruction. Coordinates are in
+the orbital-plane basis; linear projection to sky
+coordinates maps antipodes to antipodes. The
+classifier behind the declared tiers is SBDynT-like,
+not official SBDynT, mismatch both ways; nothing
+here refutes the paper. Official SBDynT plus Rubin
+growth decides the warp; only a detection decides
+the coordinate. No naming right, priority, or
+discovery is asserted.
+
+Background: Joe Bolle, Planet Y stress-test record,
+Zenodo DOI 10.5281/zenodo.25661461 (CC BY background
+record, distinct from this Apache-2.0 Lean source), and
+main paper, Zenodo DOI 10.5281/zenodo.24525538
+(CC BY 4.0 background record, distinct from this
+Apache-2.0 Lean source by Joe Bolle and Kai). The
+wider programme's C19 lattice foundation is Greg D.
+Partin's construction (c19-core, MIT-licensed),
+credited distinctly; Partin is not a coauthor here,
+no C19 code is imported or copied, no C19 result is
+used, and no derivation from C19 is claimed.
+
+Overlap fence. PlanetYWarp proves the static record
+and PlanetYWarpEvolution proves significance
+accumulation and classifier filtering. This project
+re-proves none of their mains. Its object is
+identifiability of position under phase rotation at
+fixed plane: phase-blind readout trajectories,
+antipodal separation preserved, non-existence of a
+coordinate predictor, minimax lower bound, ring and
+annulus attainment, and necessity of a
+phase-resolving datum.
 -/
