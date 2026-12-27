@@ -7,6 +7,7 @@ module -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 
+public import LeanPool.PreparedStability
 public import LeanPool.PreparedStability.Chain
 public import LeanPool.PreparedStability.Dynamics
 public import LeanPool.PreparedStability.Hessian
@@ -14,3 +15,4 @@ public import LeanPool.PreparedStability.Interface
 public import LeanPool.PreparedStability.Obstruction
 public import LeanPool.PreparedStability.PhaseSeparation
 public import LeanPool.PreparedStability.Potential
+public import LeanPool.PreparedStability.Submission
