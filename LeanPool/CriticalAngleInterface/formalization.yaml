@@ -5,25 +5,22 @@ version: "v0.4"
 project:
   name: "Critical angle interface: width moves the feasibility threshold"
   description: >-
-    Exact rational candidate formalization. Declared index
-    ratio, scale, width sigma, incident sines, targets,
-    interval bounds, ramp increment, scaling, and tolerance;
-    no added numbers. Known relation: Snell's law in sine
-    form, sharp transmitted sine equals index ratio times
-    incident sine, feasible exactly when it does not exceed
-    one. Candidate width softens the effective ratio,
-    transmitted sine falls below sharp, critical sine rises
-    above sharp, and past the exact elimination width every
-    incident sine transmits, with sharp attainable interval
-    bounds from clipping algebraic bands at the sharp sine.
-    Physical bands additionally cap at one and admit a shared
-    width precisely when the clipped bands are nonempty and
-    the inverse width intervals overlap. A bounded strict
-    crossing exists exactly when the first strict crossing
-    sample lies at or below one. Accumulation closed
-    forms scoped to feasible samples, driven width attainment
-    with conditional uniqueness only for ratio and sine,
-    obstructions, and kill criteria.
+    Exact rational candidate model for refraction with a width-dependent effective index ratio.
+    Snell's sine relation fixes the sharp readout. At positive ratio, scale, width, and incident
+    sine, the modeled transmitted sine is strictly below the sharp readout. The critical sine
+    increases with width. When the critical sine reaches one, every physical incident sine
+    transmits in the model. Algebraic attainment at the critical sine is a physical sample
+    when that threshold is at most one.
+
+    Single-band inversion uses a positive lower readout and clips the upper readout at the
+    sharp sine. For two physical readout bands with positive lower endpoints, the Lean Pool
+    follow-up proves exact common-width feasibility after capping each upper endpoint at the
+    sharp sine and one. The bounded ramp criterion for a positive increment is exact when
+    the first strict crossing is at most one. For a strictly positive target below the
+    sharp sine, a unique positive width attains the target with the other parameters fixed.
+    Ratio and incident-sine recovery are separate conditional uniqueness results.
+    A separate margin-feedback ramp has an exact geometric margin and approaches
+    a physical critical sine from below at subunit positive effective gain.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -35,7 +32,38 @@ sources:
     type: "original-proof"
     relationship: "other"
     license: "Apache-2.0"
-    note: "Pinned original Lean source, including the submitted proof and exercise modules."
+    note: >-
+      The original proof and exercise baseline. Its automation record credits Joseph Bolle
+      with direction, model selection and review, and Kai with writing most original Lean proofs.
+  - title: "Contributor revision after initial review"
+    id: "https://github.com/malahydeal/lean-pool/tree/8fe0db0ec7c41ddbe64cbfb5aecc350b5bd5a688/LeanPool/CriticalAngleInterface"
+    type: "formalization"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Contributor revision supplying the updated algebraic readout and ramp statements.
+  - title: "Lean Pool physical-band and bounded-ramp review follow-up"
+    id: "https://github.com/malahydeal/lean-pool/commit/e8736fa983fd4fd63180bb3341855e8d9535ed58"
+    type: "formalization"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      The hourly review-response worker added interval_common_physical_width and
+      ramp_bounded_crossing_iff_first, with their exercise pairs.
+  - title: "ColdFrontMeasured coherent-bounce interval and attenuation inverse"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "https://github.com/LeanPool/lean-pool/blob/ede55b0455a05c132cc423ba48e64d36c0958b00/LeanPool/ColdFrontMeasured/Attenuation.lean"
+    type: "formalization"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "The single-band bounds specialize rEff_image_exact by rescaling the load."
+  - title: "ScaleBridge attenuation load recovery"
+    authors: ["Joseph Bolle"]
+    id: "https://github.com/LeanPool/lean-pool/blob/ede55b0455a05c132cc423ba48e64d36c0958b00/LeanPool/ScaleBridge/Impedance.lean#L374"
+    type: "formalization"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "The width inverse specializes observedLoad_of_attenuation with load width divided by scale."
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -73,8 +101,8 @@ status:
     model only. Index ratio, scale, width, incident sines,
     targets, interval bounds, ramp increment, scaling, and
     tolerance are declared inputs; no values are assigned and
-    no data is invented. The only known relation used is
-    Snell's law in sine form. Whether a physical interface
+    no observational data is introduced. Snell's relation fixes the sharp readout. The
+    single-band formulas reuse pooled attenuation lemmas. Whether a physical interface
     realizes the width remains open; a single transmitted
     sine cannot split ratio, width, and incident sine, the
     sine ratio cannot return width, and the critical sine
@@ -171,6 +199,14 @@ status:
       file: "LeanPool/CriticalAngleInterface/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.marginRamp_margin"
+      file: "LeanPool/CriticalAngleInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.marginRamp_feasible_and_attains_tolerance"
+      file: "LeanPool/CriticalAngleInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:
@@ -183,11 +219,13 @@ automation:
         Kai (AI) wrote most of the Lean proofs and carried out
         the formalization, audit, and LeanPool port.
   notes: >-
-    AI provenance: Joe direction/design/review plus Kai
-    formalization. Joe Bolle is responsible for the
-    submission. Licenses distinct: this source Apache-2.0,
-    Zenodo background CC BY 4.0, C19 foundation MIT,
-    refraction record cited qualitatively only.
+    Joseph Bolle directed the research, selected the model, and reviewed the original work.
+    The pinned original manifest records Kai as the author of most original Lean proofs and
+    credits Kai with the port. The contributor's review update is recorded at 8fe0db0ec7c4.
+    The Lean Pool hourly review response at e8736fa983fd added the two-band physical width
+    test and bounded ramp crossing, with their exercise pairs. The current follow-up adapts
+    the existing pooled attenuation proofs to the readout model. Codex supplied the
+    margin-feedback proofs in this Lean Pool review round.
 
 fidelity:
   divergences: >-

@@ -7,6 +7,9 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.CriticalAngleInterface.Basic
+import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-! # Critical angle interface: sine ramp evolution
 
@@ -42,24 +45,6 @@ public section
 theorem ramp_zero (s0 delta : Rat) : ramp s0 delta 0 = s0 :=
   rfl
 
-theorem nat_cast_le_of_le {m n : Nat} (h : m ≤ n) :
-    (m : Rat) ≤ n := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
-  have hcast : (((m + k : Nat)) : Rat)
-      = (m : Rat) + (k : Rat) := by simp
-  rw [hcast]
-  have hk := nat_cast_nonneg k
-  grind
-
-theorem nat_cast_pos_of_pos {n : Nat} (h : 0 < n) :
-    (0 : Rat) < n := by
-  obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
-  have hcast : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-    simp
-  rw [hcast]
-  have hk := nat_cast_nonneg k
-  grind
-
 theorem ramp_succ (s0 delta : Rat) (n : Nat) :
     ramp s0 delta (n + 1) = ramp s0 delta n + delta := rfl
 
@@ -74,11 +59,6 @@ theorem ramp_closed (s0 delta : Rat) (n : Nat) :
     rw [h]
     grind
 
-theorem ramp_step_diff (s0 delta : Rat) (n : Nat) :
-    ramp s0 delta (n + 1) - ramp s0 delta n = delta := by
-  rw [ramp_succ]
-  grind
-
 theorem ramp_mono_step {s0 delta : Rat} (hd : 0 < delta)
     (n : Nat) : ramp s0 delta n < ramp s0 delta (n + 1) := by
   rw [ramp_succ]
@@ -89,8 +69,7 @@ theorem ramp_crosses {s0 delta Y : Rat} (hd : 0 < delta) :
   obtain ⟨n, hn⟩ := exists_nat_gt ((Y - s0) / delta)
   refine ⟨n, ?_⟩
   rw [ramp_closed]
-  rw [div_lt_iff_of_pos hd] at hn
-  have hcast : (0:Rat) ≤ n := nat_cast_nonneg n
+  rw [Rat.div_lt_iff hd] at hn
   grind
 
 theorem ramp_crosses_stays {s0 delta Y : Rat}
@@ -99,7 +78,7 @@ theorem ramp_crosses_stays {s0 delta Y : Rat}
   obtain ⟨N, hN⟩ := ramp_crosses (s0 := s0) (Y := Y) hd
   refine ⟨N, fun n hn => ?_⟩
   rw [ramp_closed] at hN ⊢
-  have hcast : (N : Rat) ≤ n := nat_cast_le_of_le hn
+  have hcast : (N : Rat) ≤ n := Rat.natCast_le_natCast.mpr hn
   have h2 := Rat.mul_le_mul_of_nonneg_right hcast
     (by grind : (0:Rat) ≤ delta)
   grind
@@ -170,7 +149,7 @@ theorem rampSum_nonneg {r H sigma s0 delta : Rat}
     have hramp : 0 ≤ ramp s0 delta k := by
       rw [ramp_closed]
       have h1 : 0 ≤ (k : Rat) * delta :=
-        Rat.mul_nonneg (nat_cast_nonneg k) hd
+        Rat.mul_nonneg ((show (0 : Rat) ≤ (k : Rat) from Rat.natCast_nonneg)) hd
       grind
     have h2 := transSine_nonneg hr hH hs hramp
     grind
@@ -179,7 +158,7 @@ theorem ramp_mono_of_le {s0 delta : Rat} (hd : 0 < delta)
     {m n : Nat} (h : m ≤ n) :
     ramp s0 delta m ≤ ramp s0 delta n := by
   rw [ramp_closed, ramp_closed]
-  have hcast : (m : Rat) ≤ n := nat_cast_le_of_le h
+  have hcast : (m : Rat) ≤ n := Rat.natCast_le_natCast.mpr h
   have h2 := Rat.mul_le_mul_of_nonneg_right hcast
     (by grind : (0 : Rat) ≤ delta)
   grind
@@ -235,7 +214,7 @@ theorem ramp_bounded_crossing_iff_first {s0 delta threshold : Rat} (hd : 0 < del
 
 theorem ramp_bounded_exceed_of_small_step
     {s0 delta Y : Rat} (hd : 0 < delta)
-    (_hY : Y < 1) (hstep : delta ≤ 1 - Y)
+    (hstep : delta ≤ 1 - Y)
     (hstart : s0 ≤ 1) :
     ∃ n : Nat, ramp s0 delta n ≤ 1
       ∧ Y < ramp s0 delta n := by
@@ -260,7 +239,7 @@ theorem ramp_jump_over_obstruction :
   | k + 1 =>
     rw [ramp_closed] at h
     have hcast : (1 : Rat) ≤ ((k + 1 : Nat) : Rat) :=
-      nat_cast_le_of_le (show 1 ≤ k + 1 by omega)
+      Rat.natCast_le_natCast.mpr (show 1 ≤ k + 1 by omega)
     grind
 
 theorem rampSum_le_of_feasible {r H sigma s0 delta : Rat}
@@ -319,8 +298,8 @@ theorem evolution_closed_form {r H sigma s0 delta : Rat}
     ramp_crosses hd, ramp_crosses_stays hd,
     fun n => (ramp_margin_sign hr hH hs n).2,
     ramp_first_crossing hd, ?_, ?_,
-    fun hcrit hstep hstart =>
-      ramp_bounded_exceed_of_small_step hd hcrit hstep
+    fun _ hstep hstart =>
+      ramp_bounded_exceed_of_small_step hd hstep
         hstart,
     ramp_jump_over_obstruction⟩
   · intro hcrit n hn
@@ -369,25 +348,15 @@ theorem accumulation_exact {r H sigma s0 delta : Rat}
     rw [show effRatio r H 0 = r by
       simp only [effRatio, soft_zero_width hH]
       grind] at hclosed
-    have hcast : (0:Rat) < n := nat_cast_pos_of_pos hn
+    have hcast : (0:Rat) < n := Rat.natCast_pos.mpr hn
     have hterm : 0 < 2 * (n : Rat) * s0 := by
       apply Rat.mul_pos _ h0
       apply Rat.mul_pos _ hcast
       grind
-    have hterm2 : 0 ≤ delta * (n : Rat) * ((n : Rat) - 1) := by
-      by_cases h1 : (1:Rat) ≤ n
-      · exact Rat.mul_nonneg
-          (Rat.mul_nonneg hd (by grind)) (by grind)
-      · have hn1 : n = 1 := by
-          have h2 : n < 2 := by
-            by_cases hc : n < 2
-            · exact hc
-            · have hge : (2:Rat) ≤ n :=
-                nat_cast_le_of_le (show 2 ≤ n by omega)
-              grind
-          omega
-        rw [hn1]
-        grind
+    have hsteps : ((1 : Nat) : Rat) ≤ (n : Rat) := Rat.natCast_le_natCast.mpr hn
+    have hn_nonneg : (0 : Rat) ≤ (n : Rat) := Rat.natCast_nonneg
+    have hterm2 : 0 ≤ delta * (n : Rat) * ((n : Rat) - 1) :=
+      Rat.mul_nonneg (Rat.mul_nonneg hd hn_nonneg) (by grind)
     have hprod : 0 < r * (2 * (n : Rat) * s0
         + delta * (n : Rat) * ((n : Rat) - 1)) :=
       Rat.mul_pos hr (by grind)
@@ -396,3 +365,63 @@ theorem accumulation_exact {r H sigma s0 delta : Rat}
   have h2 := Rat.mul_lt_mul_of_pos_right hsoft hsharp
   rw [rampSum_soft_mul_sharp]
   grind
+
+/-- Adjust the next incident sine using the current transmitted-sine margin. -/
+@[expose] def marginRamp (r H sigma gain s0 : Rat) : Nat → Rat
+  | 0 => s0
+  | n + 1 => marginRamp r H sigma gain s0 n
+      + gain * margin r H sigma (marginRamp r H sigma gain s0 n)
+
+/-- Feedback scales the margin by a fixed factor at each step. -/
+theorem marginRamp_margin (r H sigma gain s0 : Rat) (n : Nat) :
+    margin r H sigma (marginRamp r H sigma gain s0 n) =
+      (1 - gain * effRatio r H sigma) ^ n * margin r H sigma s0 := by
+  induction n with
+  | zero => simp [marginRamp]
+  | succ n ih =>
+    let sample := marginRamp r H sigma gain s0 n
+    have step : margin r H sigma (sample + gain * margin r H sigma sample) =
+        (1 - gain * effRatio r H sigma) * margin r H sigma sample := by
+      simp only [margin, transSine]
+      ring
+    change margin r H sigma (sample + gain * margin r H sigma sample) = _
+    rw [step]
+    dsimp only [sample]
+    rw [ih, pow_succ', mul_assoc]
+
+/-- With gain scaled by the effective ratio in (0, 1), the feedback ramp stays physical
+below a physical critical threshold and reaches every strictly positive margin tolerance. -/
+theorem marginRamp_feasible_and_attains_tolerance {r H sigma gain s0 eps : Rat}
+    (hr : 0 < r) (hH : 0 < H) (hs : 0 ≤ sigma)
+    (gain_pos : 0 < gain * effRatio r H sigma) (gain_lt : gain * effRatio r H sigma < 1)
+    (start_nonneg : 0 ≤ s0) (start_below : s0 < critSine r H sigma)
+    (physical : critSine r H sigma ≤ 1) (eps_pos : 0 < eps) :
+    (∀ n : Nat, 0 ≤ marginRamp r H sigma gain s0 n ∧
+      marginRamp r H sigma gain s0 n < critSine r H sigma ∧
+      marginRamp r H sigma gain s0 n ≤ 1)
+      ∧ (∀ n : Nat, marginRamp r H sigma gain s0 n < marginRamp r H sigma gain s0 (n + 1))
+      ∧ (∃ n : Nat, margin r H sigma (marginRamp r H sigma gain s0 n) < eps) := by
+  have initial_pos : 0 < margin r H sigma s0 :=
+    sub_pos.mpr ((feasible_lt_iff hr hH hs).mpr start_below)
+  have step_pos : 0 < gain := pos_of_mul_pos_left gain_pos (effRatio_pos hr hH hs).le
+  have margin_pos (n : Nat) : 0 < margin r H sigma (marginRamp r H sigma gain s0 n) := by
+    rw [marginRamp_margin]
+    exact mul_pos (pow_pos (sub_pos.mpr gain_lt) n) initial_pos
+  have increases (n : Nat) :
+      marginRamp r H sigma gain s0 n < marginRamp r H sigma gain s0 (n + 1) :=
+    lt_add_of_pos_right _ (mul_pos step_pos (margin_pos n))
+  have nonneg (n : Nat) : 0 ≤ marginRamp r H sigma gain s0 n := by
+    induction n with
+    | zero => exact start_nonneg
+    | succ n ih => exact ih.trans (increases n).le
+  have below (n : Nat) : marginRamp r H sigma gain s0 n < critSine r H sigma :=
+    (feasible_lt_iff hr hH hs).mp (sub_pos.mp (margin_pos n))
+  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (div_pos eps_pos initial_pos)
+    (show 1 - gain * effRatio r H sigma < 1 by linarith)
+  refine ⟨fun n => ⟨nonneg n, below n, (below n).le.trans physical⟩, increases, n, ?_⟩
+  rw [marginRamp_margin]
+  exact (lt_div_iff₀ initial_pos).mp hn
+
+end
+
+end LeanPool.CriticalAngleInterface

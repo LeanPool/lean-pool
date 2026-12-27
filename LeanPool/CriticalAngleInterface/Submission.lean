@@ -49,7 +49,7 @@ public theorem critical_sine_ordering_challenge :
     sharpCrit r < critSine r H sigma ∧
       critSine r H s1 < critSine r H s2 ∧
       critSine r2 H sigma < critSine r H sigma ∧
-      (critSine r H s1 = critSine r H s2 → s1 = s2) ∧
+      (∀ a b : Rat, critSine r H a = critSine r H b → a = b) ∧
       critSine r H sigma / sharpCrit r = (H + sigma) / H :=
   critical_sine_ordering
 
@@ -270,3 +270,22 @@ public theorem capstone_critical_angle_interface_challenge :
       (elimWidth H r ≤ sigma → transSine r H sigma s ≤ 1) ∧
       margin r H sigma s = sharpMargin r s + r * s * hes H sigma :=
   capstone_critical_angle_interface
+
+public theorem marginRamp_margin_challenge :
+    ∀ (r H sigma gain s0 : Rat) (n : Nat),
+      margin r H sigma (marginRamp r H sigma gain s0 n) =
+        (1 - gain * effRatio r H sigma) ^ n * margin r H sigma s0 :=
+  marginRamp_margin
+
+public theorem marginRamp_feasible_and_attains_tolerance_challenge :
+    ∀ {r H sigma gain s0 eps : Rat}
+      (_hr : 0 < r) (_hH : 0 < H) (_hs : 0 ≤ sigma)
+      (_gain_pos : 0 < gain * effRatio r H sigma) (_gain_lt : gain * effRatio r H sigma < 1)
+      (_start_nonneg : 0 ≤ s0) (_start_below : s0 < critSine r H sigma)
+      (_physical : critSine r H sigma ≤ 1) (_eps_pos : 0 < eps),
+    (∀ n : Nat, 0 ≤ marginRamp r H sigma gain s0 n ∧
+      marginRamp r H sigma gain s0 n < critSine r H sigma ∧
+      marginRamp r H sigma gain s0 n ≤ 1)
+      ∧ (∀ n : Nat, marginRamp r H sigma gain s0 n < marginRamp r H sigma gain s0 (n + 1))
+      ∧ (∃ n : Nat, margin r H sigma (marginRamp r H sigma gain s0 n) < eps) :=
+  marginRamp_feasible_and_attains_tolerance

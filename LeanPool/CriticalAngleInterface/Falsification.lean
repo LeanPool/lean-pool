@@ -16,10 +16,8 @@ width; the critical sine cannot return ratio. Kill
 criteria are exact: critical ratio, ratio closure,
 recovered width constant across sines, margin
 identity, feasibility threshold, elimination.
-Mismatch kills, no refit. The capstone is a
-conjunction of separate facts, not a single
-equivalence; only its feasibility component is an
-iff.
+These identities are necessary for the same model parameters. The capstone
+combines strict comparisons, recovery, and a feasibility equivalence.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: declared inputs only.
@@ -47,16 +45,15 @@ theorem degeneracy_obstruction :
           → f (critSine r H sigma) = r)
       ∧ transSine 2 1 0 (1 / 4)
           = transSine 2 1 1 (1 / 2) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+  have heq : transSine 2 1 0 (1 / 4) = transSine 2 1 1 (1 / 2) := by
+    rw [transSine_eq, transSine_eq]
+    grind
+  refine ⟨?_, ?_, ?_, heq⟩
   · rintro ⟨f, hf⟩
     have h1 := hf 2 1 0 (1 / 4) (by grind) (by grind)
       (by grind) (by grind)
     have h2 := hf 2 1 1 (1 / 2) (by grind) (by grind)
       (by grind) (by grind)
-    have heq : transSine 2 1 0 (1 / 4)
-        = transSine 2 1 1 (1 / 2) := by
-      rw [transSine_eq, transSine_eq]
-      grind
     rw [heq] at h1
     grind
   · rintro ⟨f, hf⟩
@@ -82,8 +79,6 @@ theorem degeneracy_obstruction :
       grind
     rw [heq] at h1
     grind
-  · rw [transSine_eq, transSine_eq]
-    grind
 
 theorem falsification_kill_criteria {r H sigma s1 s2 s3 : Rat}
     (hr : 0 < r) (hH : 0 < H) (hs : 0 < sigma)
@@ -104,9 +99,9 @@ theorem falsification_kill_criteria {r H sigma s1 s2 s3 : Rat}
       ∧ sharpCrit r < critSine r H sigma := by
   refine ⟨critSine_ratio_sharp hr hH,
     transSine_closure hr hH (by grind) h1 h2 h3, ?_,
-    margin_exact hr hH (by grind),
+    margin_exact hH (by grind),
     feasible_iff hr hH (by grind),
-    elim_iff hr hH (by grind),
+    elim_iff hr hH,
     critSine_gt_sharp hr hH hs⟩
   rw [recoveredWidth_at hr hH (by grind) h1,
     recoveredWidth_at hr hH (by grind) h2]
@@ -130,4 +125,8 @@ theorem capstone_critical_angle_interface
     recoveredWidth_at (by grind) hH (by grind) hsin,
     fun h => all_transmit_of_elim (by grind) hH
       (by grind) h hsin1,
-    margin_exact (by grind) hH (by grind)⟩
+    margin_exact hH (by grind)⟩
+
+end
+
+end LeanPool.CriticalAngleInterface

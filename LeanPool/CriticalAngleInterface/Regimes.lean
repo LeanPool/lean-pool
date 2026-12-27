@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.CriticalAngleInterface.Basic
+import Mathlib.Algebra.Order.Field.Rat
 
 /-! # Critical angle interface: regimes and scaling
 
@@ -53,7 +54,7 @@ theorem ratio_regimes {r H sigma s : Rat} (hr : 0 < r)
       have h := critSine_ge_sharp hr hH hs
       simp only [sharpCrit] at h
       have h2 : (1:Rat) ≤ 1 / r := by
-        rw [le_div_iff_of_pos hr]
+        rw [le_div_iff₀ hr]
         grind
       grind
     exact (feasible_iff hr hH hs).mpr (by grind)
@@ -65,7 +66,7 @@ theorem ratio_regimes {r H sigma s : Rat} (hr : 0 < r)
     grind
   · intro h
     simp only [sharpCrit]
-    rw [div_lt_iff_of_pos hr]
+    rw [Rat.div_lt_iff hr]
     grind
 
 theorem scaling_regimes {r H sigma s lam : Rat}
@@ -95,3 +96,7 @@ theorem scaling_regimes {r H sigma s lam : Rat}
     grind
   · simp only [elimWidth]
     grind
+
+end
+
+end LeanPool.CriticalAngleInterface

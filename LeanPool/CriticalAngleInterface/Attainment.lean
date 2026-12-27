@@ -10,12 +10,10 @@ public import LeanPool.CriticalAngleInterface.Evolution
 
 /-! # Critical angle interface: attainment
 
-Some width attains every transmitted-sine tolerance
-and every critical-sine bound (existence, not
-uniqueness), exact ramp arrival at the critical sine
-is characterized, and a driven width target below
-the sharp sine is attained by a unique positive
-width. For ratio and sine the driven statement is
+Each positive tolerance and rational critical-sine bound has its own width witness.
+A strictly increasing ramp that starts above critical cannot return to it. A driven
+readout strictly between zero and the sharp sine is attained by a unique positive width.
+For ratio and sine the driven statement is
 conditional uniqueness only: any two values attaining
 the same target are equal; no existence is claimed
 for them.
@@ -34,37 +32,34 @@ namespace LeanPool.CriticalAngleInterface
 public section
 
 theorem exists_width_trans_lt {r H s eps : Rat}
-    (_hr : 0 < r) (hH : 0 < H) (_hsin : 0 < s)
-    (he : 0 < eps) :
+    (hH : 0 < H) (he : 0 < eps) :
     ∃ sigma : Rat, 0 ≤ sigma
       ∧ transSine r H sigma s < eps := by
   obtain ⟨n, hn⟩ := exists_nat_gt (r * H * s / eps)
-  refine ⟨(n : Rat), nat_cast_nonneg n, ?_⟩
+  refine ⟨(n : Rat), (show (0 : Rat) ≤ (n : Rat) from Rat.natCast_nonneg), ?_⟩
   rw [transSine_eq,
-    div_lt_iff_of_pos (by
-      have hcast := nat_cast_nonneg n
+    Rat.div_lt_iff (by
+      have hcast := (show (0 : Rat) ≤ (n : Rat) from Rat.natCast_nonneg)
       grind : (0:Rat) < H + n)]
-  rw [div_lt_iff_of_pos he] at hn
+  rw [Rat.div_lt_iff he] at hn
   have hprod : 0 < eps * H := Rat.mul_pos he hH
   grind
 
 theorem exists_width_margin_gt {r H s eps : Rat}
-    (hr : 0 < r) (hH : 0 < H) (hsin : 0 < s)
-    (he : 0 < eps) :
+    (hH : 0 < H) (he : 0 < eps) :
     ∃ sigma : Rat, 0 ≤ sigma
       ∧ 1 - eps < margin r H sigma s := by
   obtain ⟨sigma, hs, hlt⟩ :=
-    exists_width_trans_lt hr hH hsin he
+    exists_width_trans_lt (r := r) (s := s) hH he
   exact ⟨sigma, hs, by simp only [margin]; grind⟩
 
 theorem exists_width_crit_gt {r H Y : Rat} (hr : 0 < r)
     (hH : 0 < H) :
     ∃ sigma : Rat, 0 ≤ sigma ∧ Y < critSine r H sigma := by
   obtain ⟨n, hn⟩ := exists_nat_gt (Y * (r * H))
-  refine ⟨(n : Rat), nat_cast_nonneg n, ?_⟩
+  refine ⟨(n : Rat), (show (0 : Rat) ≤ (n : Rat) from Rat.natCast_nonneg), ?_⟩
   simp only [critSine]
   rw [Rat.lt_div_iff (Rat.mul_pos hr hH)]
-  have hcast := nat_cast_nonneg n
   grind
 
 theorem tolerance_attainment {r H s eps Y : Rat}
@@ -78,8 +73,8 @@ theorem tolerance_attainment {r H s eps Y : Rat}
           ∧ Y < critSine r H sigma)
       ∧ (∀ s1 s2 : Rat, 0 ≤ s1 → s1 < s2
           → transSine r H s2 s < transSine r H s1 s) := by
-  refine ⟨exists_width_trans_lt hr hH hsin he,
-    exists_width_margin_gt hr hH hsin he,
+  refine ⟨exists_width_trans_lt hH he,
+    exists_width_margin_gt hH he,
     exists_width_crit_gt hr hH,
     fun s1 s2 h1 h12 =>
       transSine_anti_width hr hH h1 h12 hsin⟩
@@ -93,22 +88,18 @@ theorem finite_arrival_obstruction {r H sigma s0 delta : Rat}
       ∧ ramp s0 delta 0 = s0
       ∧ (∀ n : Nat, ramp s0 delta n < ramp s0 delta (n + 1))
       ∧ (∀ n : Nat, margin r H sigma (ramp s0 delta n) < 0) := by
-  refine ⟨fun n => by rw [ramp_closed]; constructor <;> intro h <;> grind,
-    ?_, ramp_zero s0 delta, ramp_mono_step hd, ?_⟩
-  · intro n heq
-    rw [ramp_closed] at heq
-    have hcast := nat_cast_nonneg n
-    have hprod : 0 ≤ (n : Rat) * delta :=
-      Rat.mul_nonneg hcast (by grind)
+  have above (n : Nat) : critSine r H sigma < ramp s0 delta n := by
+    have monotone := ramp_mono_of_le (s0 := s0) hd (Nat.zero_le n)
+    rw [ramp_zero] at monotone
     grind
-  · intro n
-    have hsign := (ramp_margin_sign hr hH hs (s0 := s0)
-      (delta := delta) n).2
-    rw [hsign, ramp_closed]
-    have hcast := nat_cast_nonneg n
-    have hprod : 0 ≤ (n : Rat) * delta :=
-      Rat.mul_nonneg hcast (by grind)
+  have nonarrival (n : Nat) : ramp s0 delta n ≠ critSine r H sigma := by
+    have strict := above n
     grind
+  refine ⟨?_, nonarrival, ramp_zero s0 delta, ramp_mono_step hd,
+    fun n => (ramp_margin_sign hr hH hs n).2.mpr (above n)⟩
+  intro n
+  rw [ramp_closed]
+  constructor <;> intro equal <;> grind
 
 theorem driven_attainment {r H sigma s Y : Rat}
     (hr : 0 < r) (hH : 0 < H) (hs : 0 ≤ sigma)
@@ -136,9 +127,13 @@ theorem driven_attainment {r H sigma s Y : Rat}
       hsin hY).mpr rfl
     exact h
   · intro x y hx hy hxY hyY
-    exact width_unique_of_readout hr hH hx hy hsin
+    exact transSine_eq_width hr hH hx hy hsin
       (by rw [hxY, hyY])
   · intro a b ha hb
     exact transSine_eq_ratio hH hs hsin (by rw [ha, hb])
   · intro a b ha hb
     exact transSine_eq_sine hr hH hs (by rw [ha, hb])
+
+end
+
+end LeanPool.CriticalAngleInterface

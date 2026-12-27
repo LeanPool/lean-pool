@@ -6,6 +6,11 @@ Authors: Joe Bolle, Kai
 
 module
 
+import LeanPool.ScaleBridge.Impedance
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+
 /-! # Critical angle interface: width moves the feasibility threshold
 
 Known relation, stated plainly: Snell's law at a
@@ -52,39 +57,6 @@ namespace LeanPool.CriticalAngleInterface
 
 public section
 
-theorem sq_nonneg (a : Rat) : 0 ≤ a * a := by
-  by_cases h : 0 ≤ a
-  · exact Rat.mul_nonneg h h
-  · have h' : 0 ≤ -a := by grind
-    have h2 := Rat.mul_nonneg h' h'
-    grind
-
-theorem mul_nonpos_of_nonneg_of_nonpos
-    {a b : Rat} (ha : 0 ≤ a) (hb : b ≤ 0) : a * b ≤ 0 := by
-  have h := Rat.mul_nonneg ha (show (0 : Rat) ≤ -b by grind)
-  grind
-
-theorem div_pos_of_pos_of_pos
-    {a b : Rat} (ha : 0 < a) (hb : 0 < b) : 0 < a / b := by
-  rw [Rat.lt_div_iff hb]
-  grind
-
-theorem div_nonneg_of_nonneg_of_pos
-    {a b : Rat} (ha : 0 ≤ a) (hb : 0 < b) : 0 ≤ a / b := by
-  by_cases h : a = 0
-  · rw [h]; grind
-  · have := div_pos_of_pos_of_pos
-      (show (0 : Rat) < a by grind) hb
-    grind
-
-theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [h]; grind
-
 theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
   by_cases hx : x < 1
   · exact ⟨1, by grind⟩
@@ -108,400 +80,6 @@ theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
         = ((Rat.ceil x).toNat : Rat) + 1 := by simp
     rw [h5, h3]
     grind
-
-/-! ## Absolute value and powers -/
-
-
-/-- Absolute value on `Rat`, by cases on sign. -/
-@[expose] def absR (a : Rat) : Rat :=
-  if 0 ≤ a then a else -a
-
-theorem absR_of_nonneg {a : Rat} (h : 0 ≤ a) :
-    absR a = a := by
-  simp [absR, h]
-
-theorem absR_of_nonpos {a : Rat} (h : a ≤ 0) :
-    absR a = -a := by
-  by_cases h1 : 0 ≤ a
-  · have : a = 0 := by grind
-    rw [this]
-    simp [absR]
-  · simp [absR, h1]
-
-theorem absR_nonneg (a : Rat) : 0 ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; exact h
-  · rw [absR_of_nonpos (by grind)]; grind
-
-theorem le_absR (a : Rat) : a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]; grind
-
-theorem neg_le_absR (a : Rat) : -a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]; grind
-
-theorem absR_pos_of_ne {a : Rat} (h : a ≠ 0) :
-    0 < absR a := by
-  have h1 := absR_nonneg a
-  by_cases h2 : absR a = 0
-  · by_cases h3 : 0 ≤ a
-    · rw [absR_of_nonneg h3] at h2; exact absurd h2 h
-    · rw [absR_of_nonpos (by grind)] at h2
-      exact absurd (by grind : a = 0) h
-  · grind
-
-theorem absR_eq_zero {a : Rat} : absR a = 0 ↔ a = 0 := by
-  constructor
-  · intro h
-    by_cases h1 : 0 ≤ a
-    · rw [absR_of_nonneg h1] at h; exact h
-    · rw [absR_of_nonpos (by grind)] at h; grind
-  · intro h; rw [h]; simp [absR]
-
-theorem absR_neg (x : Rat) : absR (-x) = absR x := by
-  by_cases h : 0 ≤ x
-  · rw [absR_of_nonpos (by grind), absR_of_nonneg h]
-    grind
-  · rw [absR_of_nonneg (by grind),
-      absR_of_nonpos (by grind)]
-
-theorem absR_mul (a b : Rat) :
-    absR (a * b) = absR a * absR b := by
-  by_cases ha : 0 ≤ a <;> by_cases hb : 0 ≤ b
-  · rw [absR_of_nonneg (Rat.mul_nonneg ha hb),
-      absR_of_nonneg ha, absR_of_nonneg hb]
-  · rw [absR_of_nonpos
-        (mul_nonpos_of_nonneg_of_nonpos ha (by grind)),
-      absR_of_nonneg ha, absR_of_nonpos (by grind : b ≤ 0)]
-    grind
-  · have hle : a * b ≤ 0 := by
-      have h := mul_nonpos_of_nonneg_of_nonpos hb
-        (show a ≤ 0 by grind)
-      grind
-    rw [absR_of_nonpos hle, absR_of_nonpos (by grind : a ≤ 0),
-      absR_of_nonneg hb]
-    grind
-  · have h : (0 : Rat) ≤ a * b := by
-      have h1 := Rat.mul_nonneg (show (0 : Rat) ≤ -a by grind)
-        (show (0 : Rat) ≤ -b by grind)
-      grind
-    rw [absR_of_nonneg h, absR_of_nonpos (by grind : a ≤ 0),
-      absR_of_nonpos (by grind : b ≤ 0)]
-    grind
-
-/-- Rational power by recursion on the exponent. -/
-@[expose] def powR (a : Rat) : Nat → Rat
-  | 0 => 1
-  | n + 1 => a * powR a n
-
-theorem powR_zero (a : Rat) : powR a 0 = 1 := rfl
-
-theorem powR_succ (a : Rat) (n : Nat) :
-    powR a (n + 1) = a * powR a n := rfl
-
-theorem powR_nonneg {a : Rat} (ha : 0 ≤ a) (n : Nat) :
-    0 ≤ powR a n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ]; exact Rat.mul_nonneg ha ih
-
-theorem powR_pos {a : Rat} (ha : 0 < a) (n : Nat) :
-    0 < powR a n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ]; exact Rat.mul_pos ha ih
-
-theorem powR_le_one {a : Rat} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
-    (n : Nat) : powR a n ≤ 1 := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ]
-    have h := Rat.mul_le_mul_of_nonneg_left ih ha0
-    grind
-
-theorem powR_eq_zero_iff {a : Rat} {n : Nat} (hn : 0 < n) :
-    powR a n = 0 ↔ a = 0 := by
-  induction n with
-  | zero => omega
-  | succ k ih =>
-    rw [powR_succ]
-    constructor
-    · intro h
-      cases Rat.mul_eq_zero.mp h with
-      | inl h1 => exact h1
-      | inr h1 =>
-        by_cases hk : k = 0
-        · rw [hk] at h1; grind [powR]
-        · exact (ih (by omega)).mp h1
-    · intro h; rw [h]; grind
-
-theorem absR_powR (a : Rat) (n : Nat) :
-    absR (powR a n) = powR (absR a) n := by
-  induction n with
-  | zero => rw [powR_zero, powR_zero, absR_of_nonneg (by grind)]
-  | succ k ih => rw [powR_succ, powR_succ, absR_mul, ih]
-
-theorem powR_add (a : Rat) (m n : Nat) :
-    powR a (m + n) = powR a m * powR a n := by
-  induction m with
-  | zero => grind [powR]
-  | succ k ih =>
-    have h : k + 1 + n = (k + n) + 1 := by omega
-    rw [h, powR_succ, powR_succ, ih]
-    grind
-
-theorem powR_le_of_le_add {a : Rat} (ha0 : 0 ≤ a)
-    (ha1 : a ≤ 1) (m n : Nat) :
-    powR a (m + n) ≤ powR a m := by
-  rw [powR_add]
-  have h1 := powR_nonneg ha0 m
-  have h2 := powR_le_one ha0 ha1 n
-  have h3 := Rat.mul_le_mul_of_nonneg_left h2 h1
-  grind
-
-theorem bernoulli {x : Rat} (hx : 0 ≤ x) (n : Nat) :
-    1 + n * x ≤ powR (1 + x) n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ]
-    have hcast : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [hcast]
-    have hnn := nat_cast_nonneg k
-    have h1 := Rat.mul_le_mul_of_nonneg_left ih
-      (show (0 : Rat) ≤ 1 + x by grind)
-    have h2 : (0 : Rat) ≤ k * (x * x) :=
-      Rat.mul_nonneg hnn (sq_nonneg x)
-    have hexp : (1 + x) * (1 + k * x)
-        = 1 + ((k : Rat) + 1) * x + k * (x * x) := by
-      grind
-    grind
-
-theorem powR_inv {r : Rat} (hr0 : 0 < r) (n : Nat) :
-    powR (1 / r) n = 1 / powR r n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ, powR_succ, ih]
-    have hp := powR_pos hr0 k
-    grind
-
-theorem powR_decay_bound {r : Rat} (hr0 : 0 < r)
-    (hr1 : r < 1) (n : Nat) :
-    powR r n ≤ 1 / (1 + n * ((1 - r) / r)) := by
-  have hx : (0 : Rat) ≤ (1 - r) / r :=
-    div_nonneg_of_nonneg_of_pos (by grind) hr0
-  have hb := bernoulli hx n
-  have hbase : (1 : Rat) + (1 - r) / r = 1 / r := by grind
-  rw [hbase] at hb
-  rw [powR_inv hr0 n] at hb
-  have hden : (0 : Rat) < 1 + n * ((1 - r) / r) := by
-    have h := Rat.mul_nonneg (nat_cast_nonneg n) hx
-    grind
-  have hp := powR_pos hr0 n
-  have hle : (1 + n * ((1 - r) / r)) * powR r n ≤ 1 := by
-    have h := Rat.mul_le_mul_of_nonneg_right hb
-      (by grind : (0 : Rat) ≤ powR r n)
-    have e1 : 1 / powR r n * powR r n = 1 := by grind
-    grind
-  by_cases hc : powR r n
-      ≤ 1 / (1 + n * ((1 - r) / r))
-  · exact hc
-  · exfalso
-    have hlt : 1 / (1 + n * ((1 - r) / r)) < powR r n := by
-      grind
-    rw [Rat.div_lt_iff hden] at hlt
-    grind
-
-theorem powR_tendsto_zero {r : Rat} (hr0 : 0 ≤ r)
-    (hr1 : r < 1) {eps : Rat} (heps : 0 < eps) :
-    ∃ n : Nat, powR r n < eps := by
-  by_cases hM : r = 0
-  · exact ⟨1, by rw [hM]; grind [powR]⟩
-  · have hrpos : 0 < r := by grind
-    obtain ⟨n, hn⟩ := exists_nat_gt
-      ((1 / eps) / ((1 - r) / r))
-    refine ⟨n, ?_⟩
-    have hb := powR_decay_bound hrpos hr1 n
-    have hx : (0 : Rat) < (1 - r) / r :=
-      div_pos_of_pos_of_pos (by grind) hrpos
-    have hgt : 1 / eps < n * ((1 - r) / r) := by
-      rw [Rat.div_lt_iff hx] at hn
-      have h := (Rat.mul_lt_mul_right hx).mpr hn
-      grind
-    have hden : (0 : Rat) < 1 + n * ((1 - r) / r) := by
-      have h := Rat.mul_nonneg (nat_cast_nonneg n)
-        (by grind : (0 : Rat) ≤ (1 - r) / r)
-      grind
-    have hlt : 1 / (1 + n * ((1 - r) / r)) < eps := by
-      rw [Rat.div_lt_iff hden]
-      have h1 : (1 : Rat) / eps < 1 + n * ((1 - r) / r) := by
-        grind
-      rw [Rat.div_lt_iff heps] at h1
-      grind
-    grind
-
-
-theorem div_lt_div_of_pos {a b c d : Rat} (hb : 0 < b)
-    (hd : 0 < d) : a / b < c / d ↔ a * d < c * b := by
-  rw [Rat.div_lt_iff hb]
-  have e : c / d * b = (c * b) / d := by
-    have hdne : d ≠ 0 := by grind
-    grind
-  rw [e, Rat.lt_div_iff hd]
-
-theorem div_le_div_of_pos {a b c d : Rat} (hb : 0 < b)
-    (hd : 0 < d) : a / b ≤ c / d ↔ a * d ≤ c * b := by
-  constructor
-  · intro h
-    by_cases he : a / b = c / d
-    · have hbne : b ≠ 0 := by grind
-      have hdne : d ≠ 0 := by grind
-      have : a * d = c * b := by grind
-      grind
-    · have hlt : a / b < c / d := by grind
-      have := (div_lt_div_of_pos hb hd).mp hlt
-      grind
-  · intro h
-    by_cases he : a * d = c * b
-    · have hbne : b ≠ 0 := by grind
-      have hdne : d ≠ 0 := by grind
-      have : a / b = c / d := by grind
-      grind
-    · have hlt : a * d < c * b := by grind
-      have := (div_lt_div_of_pos hb hd).mpr hlt
-      grind
-
-
-theorem neg_div_of_pos {x d : Rat} (hd : 0 < d) :
-    (-x) / d = -(x / d) := by
-  have hne : d ≠ 0 := by grind
-  grind
-
-theorem div_nonpos_of_nonpos_of_pos {a d : Rat}
-    (ha : a ≤ 0) (hd : 0 < d) : a / d ≤ 0 := by
-  have h2 := div_nonneg_of_nonneg_of_pos
-    (show (0 : Rat) ≤ -a by grind) hd
-  rw [neg_div_of_pos hd] at h2
-  grind
-
-theorem le_div_iff_of_pos {a b c : Rat} (hc : 0 < c) :
-    a ≤ b / c ↔ a * c ≤ b := by
-  constructor
-  · intro h
-    by_cases he : a = b / c
-    · have h2 : a * c = b := by
-        rw [he]
-        exact Rat.div_mul_cancel (by grind)
-      grind
-    · have hlt : a < b / c := by grind
-      rw [Rat.lt_div_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a * c = b
-    · have h2 : a = b / c := by
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a * c < b := by grind
-      have h3 := (Rat.lt_div_iff hc).mpr hlt
-      grind
-
-theorem div_le_iff_of_pos {a b c : Rat} (hc : 0 < c) :
-    a / c ≤ b ↔ a ≤ b * c := by
-  constructor
-  · intro h
-    by_cases he : a / c = b
-    · have h2 : a = b * c := by
-        have h3 := congrArg (fun x => x * c) he
-        rw [Rat.div_mul_cancel (by grind : c ≠ 0)] at h3
-        exact h3
-      grind
-    · have hlt : a / c < b := by grind
-      rw [Rat.div_lt_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a = b * c
-    · have h2 : a / c = b := by
-        rw [he]
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a < b * c := by grind
-      have h3 := (Rat.div_lt_iff hc).mpr hlt
-      grind
-
-
-
-/-! ## Square helpers -/
-
-theorem absR_add_le (a b : Rat) :
-    absR (a + b) ≤ absR a + absR b := by
-  by_cases ha : 0 ≤ a <;> by_cases hb : 0 ≤ b
-  · rw [absR_of_nonneg ha, absR_of_nonneg hb,
-      absR_of_nonneg (show (0 : Rat) ≤ a + b by grind)]
-    grind
-  · rw [absR_of_nonneg ha,
-      absR_of_nonpos (a := b) (by grind)]
-    by_cases hab : 0 ≤ a + b
-    · rw [absR_of_nonneg hab]; grind
-    · rw [absR_of_nonpos (a := a + b) (by grind)]; grind
-  · rw [absR_of_nonpos (a := a) (by grind),
-      absR_of_nonneg hb]
-    by_cases hab : 0 ≤ a + b
-    · rw [absR_of_nonneg hab]; grind
-    · rw [absR_of_nonpos (a := a + b) (by grind)]; grind
-  · rw [absR_of_nonpos (a := a) (by grind),
-      absR_of_nonpos (a := b) (by grind),
-      absR_of_nonpos (a := a + b) (by grind)]
-    grind
-
-theorem sq_pos_of_pos {a : Rat} (ha : 0 < a) :
-    0 < a * a :=
-  Rat.mul_pos ha ha
-
-theorem sq_lt_sq {a b : Rat} (ha : 0 ≤ a)
-    (h : a < b) : a * a < b * b := by
-  have h1 : a * a ≤ a * b :=
-    Rat.mul_le_mul_of_nonneg_left (by grind) ha
-  have h2 : a * b < b * b :=
-    Rat.mul_lt_mul_of_pos_right h (by grind)
-  grind
-
-theorem sq_le_sq {a b : Rat} (ha : 0 ≤ a)
-    (h : a ≤ b) : a * a ≤ b * b := by
-  by_cases he : a = b
-  · rw [he]; grind
-  · have := sq_lt_sq ha (show a < b by grind)
-    grind
-
-theorem sq_eq_of_pos {a b : Rat} (ha : 0 < a)
-    (hb : 0 < b) (h : a * a = b * b) : a = b := by
-  by_cases hlt : a < b
-  · have := sq_lt_sq (by grind) hlt; grind
-  · by_cases hgt : b < a
-    · have := sq_lt_sq (by grind) hgt; grind
-    · grind
-
-theorem one_lt_sq {a : Rat} (h : 1 < a) :
-    1 < a * a := by
-  have := sq_lt_sq (show (0 : Rat) ≤ 1 by grind) h
-  grind
-
-theorem sq_lt_one {a : Rat} (ha : 0 ≤ a)
-    (h : a < 1) : a * a < 1 := by
-  have := sq_lt_sq ha h
-  grind
-
-theorem div_lt_iff_of_pos {a b c : Rat} (hc : 0 < c) :
-    a / c < b ↔ a < b * c := by
-  rw [Rat.div_lt_iff hc]
-
 
 /-! ## Candidate definitions -/
 
@@ -576,10 +154,6 @@ theorem soft_def (H sigma : Rat) :
 theorem hes_def (H sigma : Rat) :
     hes H sigma = sigma / (H + sigma) := rfl
 
-theorem transSine_def (r H sigma s : Rat) :
-    transSine r H sigma s
-      = effRatio r H sigma * s := rfl
-
 theorem transSine_eq (r H sigma s : Rat) :
     transSine r H sigma s = r * H * s / (H + sigma) := by
   simp only [transSine, effRatio, soft]
@@ -588,16 +162,16 @@ theorem transSine_eq (r H sigma s : Rat) :
 theorem soft_pos {H sigma : Rat} (hH : 0 < H)
     (hs : 0 ≤ sigma) : 0 < soft H sigma := by
   rw [soft_def]
-  exact div_pos_of_pos_of_pos hH (by grind)
+  exact div_pos hH (by grind)
 
 theorem soft_le_one {H sigma : Rat} (hH : 0 < H)
     (hs : 0 ≤ sigma) : soft H sigma ≤ 1 := by
-  rw [soft_def, div_le_iff_of_pos (by grind : (0:Rat) < H + sigma)]
+  rw [soft_def, div_le_iff₀ (by grind : (0:Rat) < H + sigma)]
   grind
 
 theorem soft_lt_one {H sigma : Rat} (hH : 0 < H)
     (hs : 0 < sigma) : soft H sigma < 1 := by
-  rw [soft_def, div_lt_iff_of_pos (by grind : (0:Rat) < H + sigma)]
+  rw [soft_def, Rat.div_lt_iff (by grind : (0:Rat) < H + sigma)]
   grind
 
 theorem soft_add_hes {H sigma : Rat} (hH : 0 < H)
@@ -609,11 +183,11 @@ theorem soft_add_hes {H sigma : Rat} (hH : 0 < H)
 theorem hes_pos {H sigma : Rat} (hH : 0 < H)
     (hs : 0 < sigma) : 0 < hes H sigma := by
   rw [hes_def]
-  exact div_pos_of_pos_of_pos hs (by grind)
+  exact div_pos hs (by grind)
 
 theorem hes_lt_one {H sigma : Rat} (hH : 0 < H)
     (hs : 0 ≤ sigma) : hes H sigma < 1 := by
-  rw [hes_def, div_lt_iff_of_pos (by grind : (0:Rat) < H + sigma)]
+  rw [hes_def, Rat.div_lt_iff (by grind : (0:Rat) < H + sigma)]
   grind
 
 theorem soft_half {H : Rat} (hH : 0 < H) :
@@ -694,21 +268,11 @@ theorem margin_gt_sharp {r H sigma s : Rat} (hr : 0 < r)
   simp only [margin, sharpMargin, sharpSine] at *
   grind
 
-theorem margin_exact {r H sigma s : Rat} (_hr : 0 < r)
-    (hH : 0 < H) (hs : 0 ≤ sigma) :
+theorem margin_exact {r H sigma s : Rat} (hH : 0 < H) (hs : 0 ≤ sigma) :
     margin r H sigma s
       = sharpMargin r s + r * s * hes H sigma := by
   have hne : H + sigma ≠ 0 := by grind
   simp only [margin, sharpMargin, hes, transSine_eq]
-  grind
-
-theorem transSine_mono_sine {r H sigma s1 s2 : Rat}
-    (hr : 0 < r) (hH : 0 < H) (hs : 0 ≤ sigma)
-    (h : s1 < s2) :
-    transSine r H sigma s1 < transSine r H sigma s2 := by
-  have hpos := effRatio_pos hr hH hs
-  have h2 := Rat.mul_lt_mul_of_pos_left h hpos
-  simp only [transSine]
   grind
 
 theorem transSine_mono_ratio {r1 r2 H sigma s : Rat}
@@ -727,7 +291,7 @@ theorem transSine_anti_width {r H s1 s2 s : Rat}
     (h : s1 < s2) (hsin : 0 < s) :
     transSine r H s2 s < transSine r H s1 s := by
   rw [transSine_eq, transSine_eq,
-    div_lt_div_of_pos (by grind) (by grind)]
+    div_lt_div_iff₀ (by grind) (by grind)]
   have hnum : 0 < r * H * s := by
     apply Rat.mul_pos (Rat.mul_pos hr hH) hsin
   have h2 := Rat.mul_lt_mul_of_pos_left
@@ -774,7 +338,7 @@ theorem critSine_pos {r H sigma : Rat} (hr : 0 < r)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     0 < critSine r H sigma := by
   simp only [critSine]
-  exact div_pos_of_pos_of_pos (by grind)
+  exact div_pos (by grind)
     (Rat.mul_pos hr hH)
 
 theorem transSine_at_crit {r H sigma : Rat} (hr : 0 < r)
@@ -790,15 +354,15 @@ theorem transSine_at_crit {r H sigma : Rat} (hr : 0 < r)
 theorem feasible_iff {r H sigma s : Rat} (hr : 0 < r)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     transSine r H sigma s ≤ 1 ↔ s ≤ critSine r H sigma := by
-  rw [transSine_eq, div_le_iff_of_pos (by grind : (0:Rat) < H + sigma)]
+  rw [transSine_eq, div_le_iff₀ (by grind : (0:Rat) < H + sigma)]
   simp only [critSine]
-  rw [le_div_iff_of_pos (Rat.mul_pos hr hH)]
+  rw [le_div_iff₀ (Rat.mul_pos hr hH)]
   constructor <;> intro h <;> grind
 
 theorem feasible_lt_iff {r H sigma s : Rat} (hr : 0 < r)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     transSine r H sigma s < 1 ↔ s < critSine r H sigma := by
-  rw [transSine_eq, div_lt_iff_of_pos (by grind : (0:Rat) < H + sigma)]
+  rw [transSine_eq, Rat.div_lt_iff (by grind : (0:Rat) < H + sigma)]
   simp only [critSine]
   rw [Rat.lt_div_iff (Rat.mul_pos hr hH)]
   constructor <;> intro h <;> grind
@@ -806,19 +370,8 @@ theorem feasible_lt_iff {r H sigma s : Rat} (hr : 0 < r)
 theorem feasible_eq_iff {r H sigma s : Rat} (hr : 0 < r)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     transSine r H sigma s = 1 ↔ s = critSine r H sigma := by
-  constructor
-  · intro h
-    by_cases hlt : s < critSine r H sigma
-    · have := (feasible_lt_iff hr hH hs).mpr hlt
-      grind
-    · by_cases hgt : critSine r H sigma < s
-      · have hle : transSine r H sigma s ≤ 1 := by grind
-        have := (feasible_iff hr hH hs).mp hle
-        grind
-      · grind
-  · intro h
-    rw [h]
-    exact transSine_at_crit hr hH hs
+  rw [← transSine_at_crit hr hH hs]
+  exact ⟨transSine_eq_sine hr hH hs, congrArg (transSine r H sigma)⟩
 
 theorem margin_nonneg_iff {r H sigma s : Rat} (hr : 0 < r)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
@@ -831,7 +384,7 @@ theorem critSine_gt_sharp {r H sigma : Rat} (hr : 0 < r)
     (hH : 0 < H) (hs : 0 < sigma) :
     sharpCrit r < critSine r H sigma := by
   simp only [sharpCrit, critSine]
-  rw [div_lt_div_of_pos hr (Rat.mul_pos hr hH)]
+  rw [div_lt_div_iff₀ hr (Rat.mul_pos hr hH)]
   have h2 : 0 < r * sigma := Rat.mul_pos hr hs
   grind
 
@@ -851,7 +404,7 @@ theorem critSine_mono_width {r H s1 s2 : Rat} (hr : 0 < r)
     (hH : 0 < H) (h : s1 < s2) :
     critSine r H s1 < critSine r H s2 := by
   simp only [critSine]
-  rw [div_lt_div_of_pos (Rat.mul_pos hr hH)
+  rw [div_lt_div_iff₀ (Rat.mul_pos hr hH)
     (Rat.mul_pos hr hH)]
   have hpos : 0 < r * H := Rat.mul_pos hr hH
   have h2 := Rat.mul_lt_mul_of_pos_right
@@ -863,7 +416,7 @@ theorem critSine_anti_ratio {r1 r2 H sigma : Rat}
     (h : r1 < r2) :
     critSine r2 H sigma < critSine r1 H sigma := by
   simp only [critSine]
-  rw [div_lt_div_of_pos (Rat.mul_pos (by grind : (0:Rat) < r2) hH)
+  rw [div_lt_div_iff₀ (Rat.mul_pos (by grind : (0:Rat) < r2) hH)
     (Rat.mul_pos h1 hH)]
   have hnum : 0 < H + sigma := by grind
   have h2 : r1 * H < r2 * H :=
@@ -893,16 +446,16 @@ theorem critSine_ratio_sharp {r H sigma : Rat} (hr : 0 < r)
 /-! ## Elimination threshold -/
 
 theorem elim_iff {r H sigma : Rat} (hr : 0 < r)
-    (hH : 0 < H) (_hs : 0 ≤ sigma) :
+    (hH : 0 < H) :
     1 ≤ critSine r H sigma ↔ elimWidth H r ≤ sigma := by
   simp only [critSine, elimWidth]
-  rw [le_div_iff_of_pos (Rat.mul_pos hr hH)]
+  rw [le_div_iff₀ (Rat.mul_pos hr hH)]
   constructor <;> intro h <;> grind
 
 theorem elim_lt_iff {r H sigma : Rat} (hr : 0 < r)
-    (hH : 0 < H) (hs : 0 ≤ sigma) :
+    (hH : 0 < H) :
     critSine r H sigma < 1 ↔ sigma < elimWidth H r := by
-  have h := elim_iff hr hH hs
+  have h := elim_iff (sigma := sigma) hr hH
   constructor <;> intro hh <;> grind
 
 theorem all_transmit_of_elim {r H sigma s : Rat}
@@ -910,7 +463,7 @@ theorem all_transmit_of_elim {r H sigma s : Rat}
     (helim : elimWidth H r ≤ sigma) (hsin : s ≤ 1) :
     transSine r H sigma s ≤ 1 := by
   have hcrit : (1:Rat) ≤ critSine r H sigma :=
-    (elim_iff hr hH hs).mpr helim
+    (elim_iff hr hH).mpr helim
   exact (feasible_iff hr hH hs).mpr (by grind)
 
 theorem exists_reflect_of_below_elim {r H sigma : Rat}
@@ -918,7 +471,7 @@ theorem exists_reflect_of_below_elim {r H sigma : Rat}
     (hbelow : sigma < elimWidth H r) :
     1 < transSine r H sigma 1 := by
   have hcrit : critSine r H sigma < 1 :=
-    (elim_lt_iff hr hH hs).mpr hbelow
+    (elim_lt_iff hr hH).mpr hbelow
   by_cases hle : transSine r H sigma 1 ≤ 1
   · have h2 := (feasible_iff hr hH hs).mp hle
     grind
@@ -977,19 +530,40 @@ theorem transSine_diff_exact (r H sigma s1 s2 : Rat) :
 
 /-! ## Identification -/
 
+/-- Express the readout at a larger width using its dimensionless increment over
+the effective scale at the reference width. -/
+theorem transSine_shifted_load {r H base x s : Rat}
+    (hH : 0 < H) (hbase : 0 ≤ base) (hx : base ≤ x) :
+    transSine r H x s =
+      transSine r H base s / (1 + (x - base) / (H + base)) := by
+  have base_ne : H + base ≠ 0 := by grind
+  have x_ne : H + x ≠ 0 := by grind
+  have denominator : 1 + (x - base) / (H + base) = (H + x) / (H + base) := by
+    field_simp [base_ne]
+    ring
+  rw [denominator, transSine_eq, transSine_eq]
+  field_simp [base_ne, x_ne]
+
 theorem recoveredWidth_at {r H sigma s : Rat} (hr : 0 < r)
     (hH : 0 < H) (hs : 0 ≤ sigma) (hsin : 0 < s) :
     recoveredWidth r H s (transSine r H sigma s) = sigma := by
-  rw [transSine_eq]
-  simp only [recoveredWidth]
-  have h1 : r * H * s ≠ 0 := by
-    have hpos := Rat.mul_pos (Rat.mul_pos hr hH) hsin
+  have sharp : transSine r H 0 s = r * s := by
+    simp [transSine, effRatio, soft_zero_width hH]
+  have normalized : transSine r H sigma s = (r * s) / (1 + sigma / H) := by
+    simpa only [sharp, sub_zero, add_zero] using
+      transSine_shifted_load (r := r) (s := s) hH le_rfl hs
+  have denominator : 1 + sigma / H ≠ 0 := by
+    have nonnegative := div_nonneg hs hH.le
     grind
-  have h2 : H + sigma ≠ 0 := by grind
-  grind
+  have response : r * s / (1 + sigma / H) ≠ 0 := by
+    rw [← normalized]
+    exact (transSine_pos hr hH hs hsin).ne'
+  have load := ScaleBridge.observedLoad_of_attenuation denominator response
+  rw [← normalized] at load
+  change H * ScaleBridge.observedLoad (r * s) (transSine r H sigma s) = sigma
+  rw [load, mul_comm, div_mul_cancel₀ _ hH.ne']
 
-theorem recoveredRatio_at {r H sigma s : Rat} (_hr : 0 < r)
-    (hH : 0 < H) (hs : 0 ≤ sigma) (hsin : 0 < s) :
+theorem recoveredRatio_at {r H sigma s : Rat} (hH : 0 < H) (hs : 0 ≤ sigma) (hsin : 0 < s) :
     recoveredRatio H sigma s (transSine r H sigma s) = r := by
   rw [transSine_eq]
   simp only [recoveredRatio]
@@ -1010,37 +584,24 @@ theorem recoveredSine_at {r H sigma s : Rat} (hr : 0 < r)
   have h2 : H + sigma ≠ 0 := by grind
   grind
 
-theorem width_unique_of_readout {r H s1 s2 s : Rat}
-    (hr : 0 < r) (hH : 0 < H) (h1 : 0 ≤ s1)
-    (h2 : 0 ≤ s2) (hsin : 0 < s)
-    (h : transSine r H s1 s = transSine r H s2 s) :
-    s1 = s2 :=
-  transSine_eq_width hr hH h1 h2 hsin h
-
 /-! ## Readout threshold in width -/
 
 theorem transSine_lt_iff_width {r H sigma s Y : Rat}
-    (_hr : 0 < r) (hH : 0 < H) (hs : 0 ≤ sigma)
-    (_hsin : 0 < s) (hY : 0 < Y) :
-    transSine r H sigma s < Y
-      ↔ H * (r * s / Y - 1) < sigma := by
-  rw [transSine_eq,
-    div_lt_iff_of_pos (by grind : (0:Rat) < H + sigma)]
+    (hH : 0 < H) (hs : 0 ≤ sigma) (hY : 0 < Y) :
+    transSine r H sigma s < Y ↔ H * (r * s / Y - 1) < sigma := by
+  have shared : H * (r * s / Y) = r * H * s / Y := by
+    rw [mul_div_assoc]
+    ring
+  rw [transSine_eq, Rat.div_lt_iff (by grind : (0 : Rat) < H + sigma)]
   constructor
   · intro h
-    have h2 : r * H * s / Y < H + sigma := by
-      rw [div_lt_iff_of_pos hY]
-      grind
-    have h3 : H * (r * s / Y) = r * H * s / Y := by
-      have hY' : Y ≠ 0 := by grind
+    have bound : r * H * s / Y < H + sigma := by
+      rw [Rat.div_lt_iff hY]
       grind
     grind
   · intro h
-    have h3 : H * (r * s / Y) = r * H * s / Y := by
-      have hY' : Y ≠ 0 := by grind
-      grind
-    have h2 : r * H * s / Y < H + sigma := by grind
-    rw [div_lt_iff_of_pos hY] at h2
+    have bound : r * H * s / Y < H + sigma := by grind
+    rw [Rat.div_lt_iff hY] at bound
     grind
 
 theorem transSine_eq_iff_width {r H sigma s Y : Rat}
@@ -1088,7 +649,7 @@ theorem softening_exact {r H sigma s : Rat} (hr : 0 < r)
     effRatio_lt hr hH hs,
     transSine_lt_sharp hr hH hs hsin,
     margin_gt_sharp hr hH hs hsin,
-    margin_exact hr hH (by grind)⟩
+    margin_exact hH (by grind)⟩
 
 theorem feasibility_threshold {r H sigma s : Rat}
     (hr : 0 < r) (hH : 0 < H) (hs : 0 ≤ sigma) :
@@ -1113,13 +674,13 @@ theorem critical_sine_ordering {r H sigma s1 s2 r2 : Rat}
     sharpCrit r < critSine r H sigma
       ∧ critSine r H s1 < critSine r H s2
       ∧ critSine r2 H sigma < critSine r H sigma
-      ∧ (critSine r H s1 = critSine r H s2 → s1 = s2)
+      ∧ (∀ a b : Rat, critSine r H a = critSine r H b → a = b)
       ∧ critSine r H sigma / sharpCrit r
           = (H + sigma) / H := by
   refine ⟨critSine_gt_sharp hr hH hs,
     critSine_mono_width hr hH h12,
     critSine_anti_ratio hr hH (by grind) hr2,
-    critSine_eq_width hr hH,
+    fun _ _ => critSine_eq_width hr hH,
     critSine_ratio_sharp hr hH⟩
 
 theorem elimination_threshold {r H sigma s : Rat}
@@ -1132,8 +693,8 @@ theorem elimination_threshold {r H sigma s : Rat}
           → transSine r H sigma s ≤ 1)
       ∧ (sigma < elimWidth H r
           → 1 < transSine r H sigma 1) := by
-  refine ⟨elim_iff (by grind) hH hs,
-    elim_lt_iff (by grind) hH hs, elimWidth_pos hH hr,
+  refine ⟨elim_iff (by grind) hH,
+    elim_lt_iff (by grind) hH, elimWidth_pos hH hr,
     fun h => all_transmit_of_elim (by grind) hH hs h hsin,
     fun h => exists_reflect_of_below_elim (by grind) hH hs h⟩
 
@@ -1168,10 +729,10 @@ theorem width_identification {r H sigma s : Rat}
           → transSine r H x s = transSine r H y s
           → x = y) := by
   refine ⟨recoveredWidth_at hr hH hs hsin,
-    recoveredRatio_at hr hH hs hsin,
+    recoveredRatio_at hH hs hsin,
     recoveredSine_at hr hH hs,
     fun x y hx hy h =>
-      width_unique_of_readout hr hH hx hy hsin h⟩
+      transSine_eq_width hr hH hx hy hsin h⟩
 
 theorem readout_threshold {r H sigma s Y : Rat}
     (hr : 0 < r) (hH : 0 < H) (hs : 0 ≤ sigma)
@@ -1182,6 +743,10 @@ theorem readout_threshold {r H sigma s Y : Rat}
           ↔ sigma = H * (r * s / Y - 1))
       ∧ (transSine r H sigma s ≤ 1
           ↔ s ≤ critSine r H sigma) := by
-  refine ⟨transSine_lt_iff_width hr hH hs hsin hY,
+  refine ⟨transSine_lt_iff_width hH hs hY,
     transSine_eq_iff_width hr hH hs hsin hY,
     feasible_iff hr hH hs⟩
+
+end
+
+end LeanPool.CriticalAngleInterface

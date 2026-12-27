@@ -40,44 +40,26 @@ Main declarations: `LeanPool.CriticalAngleInterface.softening_exact`,
   `LeanPool.CriticalAngleInterface.scaling_regimes`,
   `LeanPool.CriticalAngleInterface.degeneracy_obstruction`,
   `LeanPool.CriticalAngleInterface.falsification_kill_criteria`,
-  `LeanPool.CriticalAngleInterface.capstone_critical_angle_interface`
+  `LeanPool.CriticalAngleInterface.capstone_critical_angle_interface`,
+  `LeanPool.CriticalAngleInterface.marginRamp_margin`,
+  `LeanPool.CriticalAngleInterface.marginRamp_feasible_and_attains_tolerance`
 Tags: mathematical-physics, interface, falsification
 MSC: 78A05, 78A10
 -/
 
 /-!
-# CriticalAngleInterface
+The [original Lean baseline](https://github.com/malahydeal/lean-pool/tree/3c058f0f9e5c3602045ca53e6597c82f2ec34632/LeanPool/CriticalAngleInterface)
+records Joseph Bolle's research direction and Kai's original Lean proof work. The
+[Lean Pool follow-up](https://github.com/malahydeal/lean-pool/commit/e8736fa983fd4fd63180bb3341855e8d9535ed58)
+adds the two-band feasibility test and the exact bounded first-crossing criterion.
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known Snell
-relation and the specified dynamics.
-
-Known relation: Snell's law in sine form, sharp
-transmitted sine is index ratio times incident sine,
-feasible exactly when it does not exceed one; the
-refraction record (Snell 1621; Descartes 1637) is
-cited qualitatively only with no measured value
-used. Candidate: the sector is read through an
-interface of width sigma, so the effective ratio is
-softened, the transmitted sine falls below sharp,
-the critical sine rises above sharp, and past the
-exact elimination width every incident sine
-transmits. Algebraic readout bands are clipped at the sharp
-sine. Physical transmitted-sine bands are also clipped at
-one, and two bands admit a common width exactly when both
-clipped bands are nonempty and their inverse intervals
-overlap. A positive-step ramp has a strict crossing at a
-sine at most one exactly when the first strict crossing
-sample is itself at most one. A driven width target is
-attained uniquely; ratio and sine driven statements
-are conditional uniqueness only. Exact kill criteria
-are proved.
-Background: Joseph Bolle, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. C19 foundation is Greg D.
-Partin's construction, credited distinctly; not a
-coauthor, no C19 result used. Physical realization
-remains open.
+The rational model softens the sharp Snell readout. Single-band width bounds reuse the
+pooled coherent-bounce interval image, and the width inverse rescales the pooled load
+inverse. Two physical readout bands with positive lower endpoints share a width exactly
+when the bands capped at the sharp sine and one stay nonempty and their inverse intervals
+overlap. For a positive increment the ramp has a strict crossing at or below one exactly
+when its first strict crossing is at or below one. With fixed ratio, scale and positive
+incident sine, every target strictly between zero and the sharp sine yields a unique
+positive width. A separate ramp driven by the current margin has an exact
+geometric margin and stays below a physical critical sine at positive subunit effective gain.
 -/
