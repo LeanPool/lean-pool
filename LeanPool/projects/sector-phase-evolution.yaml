@@ -1,153 +1,99 @@
 slug: sector-phase-evolution
 
-title: "Finite-sector mean coupling, critical attainment, and the sharp variance band"
+title: "Sector phase evolution: finite-family attainment beyond PreparedStability two-sector relaxation, driven critical-mean attainment, and variance non-growth band"
 
 summary: >-
-  A declared finite family of rational densities evolves by moving each coordinate
-  a fixed fraction toward the common mean. At two sectors, the update and all
-  iterates project to the shared PreparedStability relaxation. For every count
-  at least two, squared-deviation sum never increases for all states exactly
-  when the coupling lies in [0, 2]. Necessity already holds among states of
-  critical mean, using two split coordinates and all other coordinates at the
-  centre. With at most one sector the squared-deviation sum vanishes for every
-  state. A uniform constant drive can attain the critical mean at any coupling
-  in a prescribed positive number of steps. Unit coupling also uniformly
-  prepares the driven state. The sign and overshoot results assume critical
-  initial mean, with the overshoot and amplification clauses starting above
-  critical and applying for one step.
+  Exact rational formalization of a specified finite sector system (declared sector count, coupling, and critical density over Rat) under an iterated mean-coupling step, consolidated with PreparedStability (PR #1590): at two sectors this evolution is proved equal to PreparedStability's relaxIter, so its two-sector mean preservation, (1-coupling)^n deviation scaling, band non-growth, unit equalization, and fixed uniform states are reused by reference, not re-proved or re-advertised. The explicit evolved-density formula is the standard averaging projection (mean component fixed, zero-mean component scaled by 1-coupling) and is auxiliary, not a main. What is added is the finite-family layer for an arbitrary declared sector count: uniform and prepared attainment if-and-only-if characterisations with the initial mean as absolute obstruction; unique one-step preparation coupling; a constant uniform drive that attains the critical mean for any coupling, with a uniformly prepared state only under unit coupling, and the exact driven-preparedness characterisation; finite-family variance non-growth inside the coupling band [0,2], whose sharpness necessity is a two-sector statement with that hypothesis visible; phase-sign regimes assuming the initial mean equals the critical density, with overshoot and amplification stated as one step from above critical; and a falsification no-go bundle. Sector count, coupling, and critical density are declared inputs. Candidate model only; no physical observation is claimed.
 
 branch: mathematical physics
 
-entry_module: LeanPool.SectorPhaseEvolution
+entry_module: LeanPool.SectorPhaseEvolution.Imports
 
 authors:
   - Joe Bolle
   - Kai
 
 source:
-  title: SectorPhaseEvolution original Lean formalization
+  title: SectorPhaseEvolution original Lean formalization by Joe Bolle with Kai
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool/tree/e6c369ec20a1735ee9fb2e2dc121eda9293fa312/LeanPool/SectorPhaseEvolution
+  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/sector-phase-evolution
   github_repo: malahydeal/lean-pool
-  commit: e6c369ec20a1735ee9fb2e2dc121eda9293fa312
+  license: Apache-2.0
 
 license: Apache-2.0
 
 status: verified
 
-provenance: AI
+provenance: ai
 
 provenance_evidence: >-
-  Joe Bolle directed the research, selected the model, and is responsible
-  for the submission. Kai produced the original Lean formalization and
-  Codex proved the finite-family extensions. The original statement credits
-  Joe Bolle and Kai and identifies the Lean proof work as AI.
+  Joe Bolle directed the research, designed and selected the declared model, reviewed the results, and is responsible for the submission; Kai, an AI system, produced the Lean formalization and LeanPool port under that direction and review. Provenance is therefore mix. The original Lean source by Joe Bolle and Kai is Apache-2.0, pinned separately below; the background main paper, Zenodo DOI 10.5281/zenodo.24525538, is CC BY 4.0 and is not the code license. Greg D. Partin's C19/c19-core is MIT-licensed, credited as background only; Partin is not a coauthor, no C19 code is imported or copied, and no C19 result is used.
 
 main_declarations:
-  - LeanPool.SectorPhaseEvolution.mean_evolve_preserved
-  - LeanPool.SectorPhaseEvolution.explicit_sector_evolution
-  - LeanPool.SectorPhaseEvolution.variance_evolve_exact
+  - LeanPool.SectorPhaseEvolution.two_sector_evolve_eq_prepared_relaxIter
   - LeanPool.SectorPhaseEvolution.uniform_attainment_iff
   - LeanPool.SectorPhaseEvolution.prepared_attainment_iff
   - LeanPool.SectorPhaseEvolution.one_step_attainment_characterised
   - LeanPool.SectorPhaseEvolution.driven_prepared_attainment
-  - LeanPool.SectorPhaseEvolution.attainment_nonunique
-  - LeanPool.SectorPhaseEvolution.prepared_state_stable
+  - LeanPool.SectorPhaseEvolution.driven_prepared_iff
+  - LeanPool.SectorPhaseEvolution.variance_evolve_le_of_band
   - LeanPool.SectorPhaseEvolution.stability_band_iff
-  - LeanPool.SectorPhaseEvolution.strict_contraction_interior
   - LeanPool.SectorPhaseEvolution.phase_sign_and_overshoot
-  - LeanPool.SectorPhaseEvolution.split_sector_witness
   - LeanPool.SectorPhaseEvolution.falsification_no_go
-  - LeanPool.SectorPhaseEvolution.capstone_sector_phase_evolution
-  - LeanPool.SectorPhaseEvolution.evolve_two_eq_relaxIter
-  - LeanPool.SectorPhaseEvolution.variance_split_of_two_le
-  - LeanPool.SectorPhaseEvolution.critical_mean_variance_band_iff
-  - LeanPool.SectorPhaseEvolution.variance_band_all_counts
 
 main_results:
 
-  - declaration: LeanPool.SectorPhaseEvolution.mean_evolve_preserved
+  - declaration: LeanPool.SectorPhaseEvolution.two_sector_evolve_eq_prepared_relaxIter
     informal: >-
-      The common sector mean is preserved through any number of mean-coupling evolution steps, for every initial state: the coupling redistributes density between sectors and creates or destroys none.
-
-  - declaration: LeanPool.SectorPhaseEvolution.explicit_sector_evolution
-    informal: >-
-      Explicit evolution: after t steps every sector density is the initial mean plus the initial deviation rescaled by the factor 1-coupling raised to t, with mean and deviation formulas stated alongside.
-
-  - declaration: LeanPool.SectorPhaseEvolution.variance_evolve_exact
-    informal: >-
-      Exact variance evolution: the sector variance after t steps is the initial variance rescaled by the square of the factor power, and one step rescales it by the squared factor, with no stability hypothesis.
+      Consolidation bridge: at two sectors (hypothesis in the statement) the finite-family evolution is exactly PreparedStability's relaxIter, so PreparedStability's two-sector mean preservation, (1-coupling)^n deviation scaling, band non-growth, unit equalization, and fixed uniform states apply by reference and are not re-proved or re-advertised here.
 
   - declaration: LeanPool.SectorPhaseEvolution.uniform_attainment_iff
     informal: >-
-      Uniform attainment characterised exactly: the evolved state is uniform iff the factor power is zero or the initial state was already uniform; no gradual finite-time arrival from a split state at other couplings.
+      Finite-family uniform attainment characterised exactly for an arbitrary declared sector count: the evolved state is uniform on the declared sectors iff the factor power is zero or the initial state was already uniform; no gradual finite-time arrival from a split state at other couplings.
 
   - declaration: LeanPool.SectorPhaseEvolution.prepared_attainment_iff
     informal: >-
-      Prepared attainment characterised exactly: the evolved state is the prepared critical state iff the initial mean is the critical density and either the factor power vanishes or the initial state was uniform.
+      Finite-family prepared attainment characterised exactly: the evolved state is uniformly at the critical density iff the initial mean is the critical density and either the factor power vanishes or the initial state was uniform. A wrong initial mean is an absolute obstruction.
 
   - declaration: LeanPool.SectorPhaseEvolution.one_step_attainment_characterised
     informal: >-
-      Unit coupling attains the prepared state in one step from every critical-mean state, and unit coupling is necessary for one-step uniform attainment from any genuinely split state.
+      Unit coupling attains the prepared state in one step from every critical-mean finite-family state, and unit coupling is necessary for one-step uniform attainment from any genuinely split state.
 
   - declaration: LeanPool.SectorPhaseEvolution.driven_prepared_attainment
     informal: >-
-      Driven attainment by explicit construction: the constant uniform deposit g = (critical - mean)/t drives the mean exactly to critical in any prescribed positive number of steps, variance evolves by the exact factor square, and at unit coupling the driven state is exactly prepared.
+      Driven attainment with conclusions distinguished: for any prescribed positive step count and any coupling, the explicit constant uniform deposit g=(critical-mean)/t attains the critical mean exactly and variance evolves by the exact factor square; a uniformly prepared state is obtained only under unit coupling.
 
-  - declaration: LeanPool.SectorPhaseEvolution.attainment_nonunique
+  - declaration: LeanPool.SectorPhaseEvolution.driven_prepared_iff
     informal: >-
-      Attainment is not unique: at unit coupling with two sectors, the prepared state and a genuinely split state both evolve to the prepared state in one step while initial densities and variances differ.
+      Driven preparedness characterised: the driven state is uniformly prepared iff the drive brings the mean to critical and (factor power vanishes or the initial state was uniform), so fixing the mean alone does not prepare a split state.
 
-  - declaration: LeanPool.SectorPhaseEvolution.prepared_state_stable
+  - declaration: LeanPool.SectorPhaseEvolution.variance_evolve_le_of_band
     informal: >-
-      In [0, 2], variance does not increase along the evolution from critical-mean data. Every sector deviation is bounded by its initial magnitude. The uniform prepared state is fixed.
+      Finite-family variance non-growth: for an arbitrary declared sector count, coupling in [0,2] makes the unnormalized sector variance after any number of steps no larger than initially. Variance non-growth for the stated dynamics only.
 
   - declaration: LeanPool.SectorPhaseEvolution.stability_band_iff
     informal: >-
-      Sharp stability band: with two sectors, variance never increases in one step for every state iff the coupling lies in [0,2], necessity witnessed by the explicit split state.
-
-  - declaration: LeanPool.SectorPhaseEvolution.strict_contraction_interior
-    informal: >-
-      Strict contraction at every interior coupling 0<coupling<2: every split state has strictly smaller variance after one step and after any positive number of steps.
+      Sharp variance-non-growth band with the two-sector hypothesis visible in the statement: at exactly two sectors, one-step variance never increases for every state iff coupling lies in [0,2]. Necessity specialises to two sectors; finite-family sufficiency is variance_evolve_le_of_band.
 
   - declaration: LeanPool.SectorPhaseEvolution.phase_sign_and_overshoot
     informal: >-
-      At critical initial mean, coupling in [0, 1] preserves the initial side of critical density. Coupling above 1 sends a sector initially above critical below it in one step. Negative coupling sends such a sector further above critical in one step.
-
-  - declaration: LeanPool.SectorPhaseEvolution.split_sector_witness
-    informal: >-
-      Two-sector split witness computed exactly through the evolution: mean critical, densities critical plus/minus factor-power times amplitude, variance the squared factor power times 2*d*d, prepared attainment iff factor power zero or amplitude zero.
+      Phase-sign regimes under the visible hypothesis that the initial mean equals the critical density: coupling in [0,1] never crosses the critical density at any step count; the overshoot (coupling above 1) and amplification (negative coupling) clauses are one step from strictly above critical.
 
   - declaration: LeanPool.SectorPhaseEvolution.falsification_no_go
     informal: >-
-      Falsification no-go bundle: wrong-mean prepared attainment, variance increase in the band, critical-density crossing at coupling in [0,1], finite-time uniform attainment from split at coupling other than 1, and split variance non-growth outside the band are all impossible under the stated hypotheses.
+      Falsification no-go bundle for the finite family: wrong-mean prepared attainment, variance increase inside the [0,2] non-growth band, critical-density crossing at coupling in [0,1] from critical mean, finite-time uniform attainment from split at coupling other than 1, and (two-sector clause, hypothesis visible) split variance non-growth outside the band are all impossible under the stated hypotheses.
 
-  - declaration: LeanPool.SectorPhaseEvolution.capstone_sector_phase_evolution
-    informal: >-
-      Capstone: at critical mean inside the stability band, mean preservation, explicit sector formula, exact variance rescaling and nonincrease, sign preservation at coupling at most 1, prepared attainment characterisation, and prepared-state fixedness. Candidate model only.
-
-  - declaration: LeanPool.SectorPhaseEvolution.evolve_two_eq_relaxIter
-    informal: >-
-      With exactly two sectors, the two projected coordinates agree at every step with
-      the shared PreparedStability relaxation iterator.
-
-  - declaration: LeanPool.SectorPhaseEvolution.variance_split_of_two_le
-    informal: >-
-      At every count at least two, putting all extra sectors at the centre leaves the
-      split witness squared-deviation sum equal to twice the squared split amplitude.
-
-  - declaration: LeanPool.SectorPhaseEvolution.critical_mean_variance_band_iff
-    informal: >-
-      For every count at least two, variance never grows in one step for all initial
-      states of critical mean exactly when the coupling is in [0, 2].
-
-  - declaration: LeanPool.SectorPhaseEvolution.variance_band_all_counts
-    informal: >-
-      At any sector count, one-step variance non-growth for all states holds exactly
-      when there is at most one sector or the coupling is in [0, 2].
-
+# Consolidation note: PreparedStability (PR #1590) already defines the
+# two-sector update (relaxStep/relaxIter) and proves mean preservation,
+# (1-coupling)^n deviation scaling, band non-growth, unit equalization,
+# and fixed uniform states. PreparedBridge identifies this project's
+# two-sector evolution with relaxIter; those claims are referenced, not
+# re-advertised. The explicit formula is the standard averaging
+# projection and is auxiliary. Mains are the finite-family attainment,
+# driven, variance-non-growth, phase-sign, and falsification layer;
+# band sharpness necessity is two-sector and says so in its statement.
 tags:
   - mathematical-physics
   - discrete-dynamics
