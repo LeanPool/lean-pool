@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "DESI two-frequency oscillation readout: beat correction, chi-squared drift and penalty thresholds, identifiability, and falsification bands"
+  description: >-
+    Exact rational formalization of the declared DESI
+    two-frequency oscillation readout: modulation bounds, beat
+    arithmetic and sensitivity, chi-squared ordering, drift and
+    penalty thresholds, identifiability, and falsification
+    bands, with chosen-fit fences as headline results.
+  authors: ["Joseph Bolle"]
+  responsible_maintainers: ["Joseph Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "DESI Prediction Note for the Superfluid Bubble Universe"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24614099"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Candidate-model prediction note. Declared fit inputs and
+      scope fences in the project card are part of the claim.
+  - title: "DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints"
+    authors: ["DESI Collaboration"]
+    id: "https://arxiv.org/abs/2503.14738"
+    type: "paper"
+    relationship: "uses"
+    note: >-
+      Source of the BAO measurements behind the stated H(z)
+      points. No data are entered in Lean; stated fit values
+      are declared inputs.
+  - title: "The Superfluid Bubble Universe"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "uses"
+    note: >-
+      Wider candidate model. Nothing in this project derives
+      amplitudes or periods from it.
+
+classification:
+  msc2020: ["85A40", "62F10"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Amplitudes, periods, phases, and chi-squared values are
+    chosen-fit inputs declared as stated, not derived; the
+    exact beat from rounded periods is 23.04 Gyr, not the
+    stated 22.9 Gyr, and chi-squared drift between stated
+    versions is recorded. No claim the oscillation is real.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.DesiOscillation.declared_factor_bounds"
+      file: "LeanPool/DesiOscillation/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.span_under_half_period"
+      file: "LeanPool/DesiOscillation/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.beatPeriod_interval"
+      file: "LeanPool/DesiOscillation/Beat.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.beat_stated_correction"
+      file: "LeanPool/DesiOscillation/Beat.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.beat_rounding_box"
+      file: "LeanPool/DesiOscillation/Beat.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.beatPeriod_short_shift_bound"
+      file: "LeanPool/DesiOscillation/Beat.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.beat_spread_across_fits"
+      file: "LeanPool/DesiOscillation/Beat.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.chi2Pairs_perturb_bound"
+      file: "LeanPool/DesiOscillation/ChiSquared.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.chi2Pairs_separation_bound"
+      file: "LeanPool/DesiOscillation/ChiSquared.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.chi2_ordering_drift_robust"
+      file: "LeanPool/DesiOscillation/ChiSquared.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.penalty_threshold_one_frequency"
+      file: "LeanPool/DesiOscillation/ChiSquared.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.aic_reversal"
+      file: "LeanPool/DesiOscillation/ChiSquared.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.two_epoch_unique_iff"
+      file: "LeanPool/DesiOscillation/Identifiability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.recovery_error_bound"
+      file: "LeanPool/DesiOscillation/Identifiability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.aliasing_at_samples"
+      file: "LeanPool/DesiOscillation/Identifiability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.period1_band_min_width"
+      file: "LeanPool/DesiOscillation/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiOscillation.desi_capstone_fence"
+      file: "LeanPool/DesiOscillation/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joseph Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joseph Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All statements are exact rational algebra. Sine values are
+    abstract rationals in [-1, 1]; no trigonometry is
+    formalized, so source phase conventions are not checked.
+    Chi-squared values are stated fit results, not recomputed
+    from data. Pi enters only through bracket hypotheses.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with
+    their exact binders and hypotheses. Submission differs from
+    Challenge only in proof terms. Pool-toolchain and linter
+    checks remain for the pool checkout if not run locally.
