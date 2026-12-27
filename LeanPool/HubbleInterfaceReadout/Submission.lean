@@ -1,6 +1,7 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -18,7 +19,7 @@ open LeanPool.HubbleInterfaceReadout
 challenge_pair
 
 theorem discrepancy_inverse_distance_challenge :
-    ∀ {H d1 d2 u : Rat} (h1 : 0 < d1) (h2 : d1 < d2) (hu : u ≠ 0),
+    ∀ {H d1 d2 u : Rat} (_h1 : 0 < d1) (_h2 : d1 < d2) (_hu : u ≠ 0),
     discrepancy H d1 u = u / d1
       ∧ discrepancy H d2 u = u / d2
       ∧ absR (discrepancy H d1 u) = absR u / d1
@@ -31,7 +32,7 @@ theorem discrepancy_inverse_distance_challenge :
         ↔ 0 < discrepancy H d2 u) := discrepancy_inverse_distance
 
 theorem two_distance_identification_challenge :
-    ∀ {d1 d2 a1 a2 : Rat} (h1 : 0 < d1) (h2 : 0 < d2) (h12 : d1 ≠ d2),
+    ∀ {d1 d2 a1 a2 : Rat} (_h1 : 0 < d1) (_h2 : 0 < d2) (_h12 : d1 ≠ d2),
     apparent (recoveredRate d1 d2 a1 a2) d1
         (recoveredOffset d1 d2 a1 a2) = a1
       ∧ apparent (recoveredRate d1 d2 a1 a2) d2
@@ -42,7 +43,7 @@ theorem two_distance_identification_challenge :
           ∧ u = recoveredOffset d1 d2 a1 a2 := two_distance_identification
 
 theorem three_distance_consistency_challenge :
-    ∀ {d1 d2 d3 a1 a2 a3 : Rat} (h1 : 0 < d1) (h2 : 0 < d2) (h3 : 0 < d3) (h12 : d1 ≠ d2) (h13 : d1 ≠ d3),
+    ∀ {d1 d2 d3 a1 a2 a3 : Rat} (_h1 : 0 < d1) (_h2 : 0 < d2) (_h3 : 0 < d3) (_h12 : d1 ≠ d2) (_h13 : d1 ≠ d3),
     (∃ H u : Rat, apparent H d1 u = a1
         ∧ apparent H d2 u = a2
         ∧ apparent H d3 u = a3)
@@ -50,7 +51,7 @@ theorem three_distance_consistency_challenge :
         = (a1 - a3) * (1 / d1 - 1 / d2) := three_distance_consistency
 
 theorem distance_tolerance_threshold_challenge :
-    ∀ {H u eps : Rat} (heps : 0 < eps),
+    ∀ {H u eps : Rat} (_heps : 0 < eps),
     (∀ d : Rat, 0 < d →
       (absR (discrepancy H d u) < eps
         ↔ absR u < eps * d))
@@ -61,7 +62,7 @@ theorem distance_tolerance_threshold_challenge :
         ¬ absR (discrepancy H d u) < eps := distance_tolerance_threshold
 
 theorem evolution_closed_form_challenge :
-    ∀ {H d g u : Rat} (hd : d ≠ 0) (hg : g ≠ 0) (n : Nat),
+    ∀ {H d g u : Rat} (_hd : d ≠ 0) (_hg : g ≠ 0) (n : Nat),
     offsetAt g u n = powR (factor g) n * u
       ∧ discrepancyAt H d g u n
         = powR (factor g) n * u / d
@@ -73,7 +74,7 @@ theorem evolution_closed_form_challenge :
         = u / d * ((1 - powR (factor g) n) / g) := evolution_closed_form
 
 theorem evolution_distance_ratio_invariant_challenge :
-    ∀ {H d1 d2 g u : Rat} (h1 : 0 < d1) (h2 : 0 < d2) (n : Nat),
+    ∀ {H d1 d2 g u : Rat} (_h1 : 0 < d1) (_h2 : 0 < d2) (n : Nat),
     d1 * discrepancyAt H d1 g u n = offsetAt g u n
       ∧ d2 * discrepancyAt H d2 g u n = offsetAt g u n
       ∧ apparentAt H d1 g u n - apparentAt H d2 g u n
@@ -83,12 +84,12 @@ theorem evolution_distance_ratio_invariant_challenge :
             / discrepancyAt H d1 g u n = d1 / d2) := evolution_distance_ratio_invariant
 
 theorem tolerance_attainment_evolution_challenge :
-    ∀ {H d g u eps : Rat} (hd : 0 < d) (hg0 : 0 < g) (hg2 : g < 2) (heps : 0 < eps),
+    ∀ {H d g u eps : Rat} (_hd : 0 < d) (_hg0 : 0 < g) (_hg2 : g < 2) (_heps : 0 < eps),
     ∃ n : Nat, absR (discrepancyAt H d g u n) < eps
       ∧ absR (offsetAt g u n) < eps * d := tolerance_attainment_evolution
 
 theorem finite_arrival_obstruction_challenge :
-    ∀ {H d g u : Rat} (hd : 0 < d),
+    ∀ {H d g u : Rat} (_hd : 0 < d),
     (∀ n : Nat, 0 < n →
       (discrepancyAt H d g u n = 0 ↔ g = 1 ∨ u = 0))
       ∧ discrepancyAt H d 1 u 1 = 0
@@ -97,14 +98,14 @@ theorem finite_arrival_obstruction_challenge :
         discrepancyAt H d g u n ≠ 0) := finite_arrival_obstruction
 
 theorem driven_offset_attainment_challenge :
-    ∀ {H d u t : Rat} (hd : 0 < d),
+    ∀ {H d u t : Rat} (_hd : 0 < d),
     discrepancy H d (u + (t * d - u)) = t
       ∧ apparent H d (u + (t * d - u)) = H + t
       ∧ ∀ s : Rat, discrepancy H d (u + s) = t
         → s = t * d - u := driven_offset_attainment
 
 theorem gain_regimes_challenge :
-    ∀ {H d g u : Rat} (hd : 0 < d) (n : Nat),
+    ∀ {H d g u : Rat} (_hd : 0 < d) (n : Nat),
     (∀ m : Nat, discrepancyAt H d 0 u m
         = discrepancy H d u)
       ∧ discrepancyAt H d 1 u 1 = 0
@@ -126,7 +127,7 @@ theorem gain_regimes_challenge :
           < absR (discrepancyAt H d g u (n + 1))) := gain_regimes
 
 theorem channel_discrimination_challenge :
-    ∀ {H d u k : Rat} (hd : 0 < d),
+    ∀ {H d u k : Rat} (_hd : 0 < d),
     apparent H d u - apparentChannel H d u k
         = (1 - k) * u / d
       ∧ (apparent H d u - apparentChannel H d u k = 0
@@ -137,7 +138,7 @@ theorem channel_discrimination_challenge :
         apparentChannel H d u k < apparent H d u) := channel_discrimination
 
 theorem sigma_identification_challenge :
-    ∀ {H d1 d2 c sigma : Rat} (h1 : 0 < d1) (h2 : 0 < d2) (h12 : d1 ≠ d2) (hc : c ≠ 0),
+    ∀ {H d1 d2 c sigma : Rat} (_h1 : 0 < d1) (_h2 : 0 < d2) (_h12 : d1 ≠ d2) (_hc : c ≠ 0),
     recoveredOffset d1 d2 (apparent H d1 (c * sigma))
         (apparent H d2 (c * sigma)) / c = sigma
       ∧ (sigma = 0 ↔ apparent H d1 (c * sigma)
@@ -147,14 +148,14 @@ theorem sigma_identification_challenge :
           = apparent H d1 (c * sigma) := sigma_identification
 
 theorem single_distance_obstruction_challenge :
-    ∀ {d : Rat} (hd : 0 < d),
+    ∀ {d : Rat} (_hd : 0 < d),
     ∃ H1 u1 H2 u2 : Rat, H1 ≠ H2 ∧ u1 ≠ u2
       ∧ apparent H1 d u1 = apparent H2 d u2
       ∧ ∀ d2 : Rat, d2 ≠ 0 → d2 ≠ d →
         apparent H1 d2 u1 ≠ apparent H2 d2 u2 := single_distance_obstruction
 
 theorem falsification_kill_criteria_challenge :
-    ∀ {H d1 d2 d3 g u : Rat} (h1 : 0 < d1) (h2 : d1 < d2) (h3 : 0 < d3) (hg0 : 0 < g) (hg1 : g < 1) (hu : u ≠ 0) (n : Nat),
+    ∀ {H d1 d2 d3 g u : Rat} (_h1 : 0 < d1) (_h2 : d1 < d2) (_h3 : 0 < d3) (_hg0 : 0 < g) (_hg1 : g < 1) (_hu : u ≠ 0) (n : Nat),
     (0 < discrepancy H d1 u
         ↔ 0 < discrepancy H d2 u)
       ∧ discrepancy H d2 u / discrepancy H d1 u
@@ -170,7 +171,7 @@ theorem falsification_kill_criteria_challenge :
       ∧ discrepancyAt H d1 g u (n + 1) ≠ 0 := falsification_kill_criteria
 
 theorem capstone_hubble_interface_readout_challenge :
-    ∀ {H d1 d2 g u k eps : Rat} (h1 : 0 < d1) (h2 : d1 < d2) (hg0 : 0 < g) (hg2 : g < 2) (hu : 0 < u) (hk : k < 1) (heps : 0 < eps),
+    ∀ {H d1 d2 g u k eps : Rat} (_h1 : 0 < d1) (_h2 : d1 < d2) (_hg0 : 0 < g) (_hg2 : g < 2) (_hu : 0 < u) (_hk : k < 1) (_heps : 0 < eps),
     absR (discrepancy H d2 u)
         < absR (discrepancy H d1 u)
       ∧ recoveredOffset d1 d2 (apparent H d1 u)
