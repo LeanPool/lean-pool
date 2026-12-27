@@ -16,10 +16,12 @@ summary: >-
   when the intersection is nonempty. The project also proves width identification
   at fixed positive scale and loads, attainable target ranges, eventual ramp
   inequalities, and readout obstructions.
-  A known positive increment to one load also permits joint recovery of width
-  and the original total load from two empty shares. For interval measurements,
-  the intersection of the baseline odds band and the shifted raised-load odds
-  band gives exactly the admissible attenuated total loads at each width.
+  At known positive scale and with positive loads, a positive increment to one
+  load permits joint recovery of the nonnegative width and the original total
+  load from two empty shares. For ordered bands with positive endpoints and
+  baseline upper endpoint below one, the intersection of the baseline odds
+  band and shifted raised-load odds band gives exactly the admissible
+  attenuated total loads at each nonnegative width.
 
 branch: mathematical physics
 
@@ -130,7 +132,10 @@ main_results:
       At known positive scale and positive loads, measure the empty share before and after a known positive increment to the first load at the same nonnegative width. The resulting positive odds difference recovers both the width and the original total load by explicit rational formulas.
   - declaration: LeanPool.LangmuirAdsorptionInterface.calibrated_load_width_band_iff
     informal: >-
-      At known positive scale and a fixed nonnegative width, the baseline and raised-load empty-share bands give two intervals for the attenuated total load after shifting the raised-load odds by the calibrated increment times the attenuation. Their overlap is exact: every point is realizable by positive first and second loads.
+      At positive scale and a fixed nonnegative width, take a positive increment and two ordered empty-share
+      bands with positive endpoints and baseline upper endpoint below one. The baseline odds band and the
+      raised-load odds band shifted by the attenuated increment intersect in exactly the feasible attenuated
+      total loads. Every point is realized by positive first and second loads.
   - declaration: LeanPool.LangmuirAdsorptionInterface.calibrated_width_band_iff
     informal: >-
       At positive scale and calibrated increment, a nonnegative width fits the two ordered positive empty-share bands precisely when the attenuated increment lies between the two extreme odds gaps. The baseline upper endpoint is below one. The original positive loads are existentially quantified.

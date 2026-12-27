@@ -75,10 +75,11 @@ the original formalization. The [Lean Pool review-response extension][joint-widt
 adds the exact nonnegative-width criterion. Positive width is unique for an
 empty target above its sharp share and below one, or for a positive
 total or species-one target below its sharp share.
-Two empty shares at the same width, before and after a known positive
-increment to the first load, determine the width and the original total
-load. For band data, the same odds calculation yields an exact interval
-for the attenuated total load at each nonnegative width.
+At a known positive scale with positive loads, two empty shares before and
+after a known positive increment to the first load determine the nonnegative
+width and the original total load. For ordered readout bands with positive
+endpoints and baseline upper endpoint below one, the shifted odds bands
+give exactly the feasible attenuated total loads at each nonnegative width.
 Background: Joseph Bolle, Zenodo DOI
 10.5281/zenodo.24525538, CC BY 4.0, distinct from
 this Apache-2.0 source. C19 foundation is Greg D.

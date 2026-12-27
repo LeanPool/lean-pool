@@ -18,10 +18,12 @@ project:
     when the intersection is nonempty. The project also proves width identification
     at fixed positive scale and loads, attainable target ranges, eventual ramp
     inequalities, and readout obstructions.
-    A known positive increment to one load also permits joint recovery of width
-    and the original total load from two empty shares. For interval measurements,
-    the intersection of the baseline odds band and the shifted raised-load odds
-    band gives exactly the admissible attenuated total loads at each width.
+    At known positive scale and with positive loads, a positive increment to one
+    load permits joint recovery of the nonnegative width and the original total
+    load from two empty shares. For ordered bands with positive endpoints and
+    baseline upper endpoint below one, the intersection of the baseline odds
+    band and shifted raised-load odds band gives exactly the admissible
+    attenuated total loads at each nonnegative width.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"

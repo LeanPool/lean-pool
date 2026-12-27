@@ -356,9 +356,9 @@ private theorem emptyShareInBand_iff_odds {H sigma a b low high : Rat}
   rw [(emptyOdds_le_iff highPositive sharePositive),
     (emptyOdds_le_iff sharePositive lowPositive), and_comm]
 
-/-- Raise the first load by a known positive increment and measure the empty share again.
-For each nonnegative width the theorem gives exactly the feasible interval of attenuated
-total loads. Every point of the interval is realized by positive loads. -/
+/-- For ordered positive readout bands with baseline upper endpoint below one, at positive
+scale and increment and nonnegative width, the shifted odds bands give exactly the feasible
+attenuated total loads. Every point is realized by positive loads. -/
 theorem calibrated_load_width_band_iff {H sigma increment total lower upper raisedLower
     raisedUpper : Rat} (scalePositive : 0 < H) (widthNonnegative : 0 ≤ sigma)
     (incrementPositive : 0 < increment) (lowerPositive : 0 < lower)
@@ -416,8 +416,8 @@ theorem calibrated_load_width_band_iff {H sigma increment total lower upper rais
       rw [shifted]
       grind
 
-/-- Two exact empty shares separated by a known load increment determine both the width
-and the original total load. The odds difference is positive and bounded by the increment. -/
+/-- With positive scale and loads, two shares measured across a known positive increment
+determine width and total load. The positive odds difference is at most the increment. -/
 theorem calibrated_load_width_recovery {H sigma a b increment : Rat}
     (scalePositive : 0 < H) (widthNonnegative : 0 ≤ sigma)
     (firstPositive : 0 < a) (secondPositive : 0 < b) (incrementPositive : 0 < increment) :
@@ -451,8 +451,8 @@ theorem calibrated_load_width_recovery {H sigma a b increment : Rat}
     have incrementNonzero : increment ≠ 0 := by grind
     grind
 
-/-- The two measured bands at a known load increment are compatible at a nonnegative
-width precisely when its attenuated increment lies between the two extreme odds gaps. -/
+/-- At positive scale and increment, ordered positive bands with baseline upper endpoint below
+one fit a nonnegative width exactly when its attenuated increment lies between the odds gaps. -/
 theorem calibrated_width_band_iff {H sigma increment lower upper raisedLower
     raisedUpper : Rat} (scalePositive : 0 < H) (widthNonnegative : 0 ≤ sigma)
     (incrementPositive : 0 < increment) (lowerPositive : 0 < lower)
