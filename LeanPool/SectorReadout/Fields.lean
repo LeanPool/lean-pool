@@ -1,6 +1,7 @@
 /-
+Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Authors: Joe Bolle
 -/
 
 module
@@ -18,8 +19,10 @@ finite chain the total, fluctuation sum, and interface
 (coupling) sum of a channel profile are exact scalar multiples
 of the density profile's. Those three scalings are what the
 coupled-energy transport in `CoupledReadout` consumes. The
-`0.511` calibration is declared. Source: Joseph Bolle,
-https://doi.org/10.5281/zenodo.25661461 (Apache-2.0).
+`0.511` calibration is declared. Background only: Joe Bolle,
+https://doi.org/10.5281/zenodo.25661461 (CC BY). This Lean
+formalization is original work by Joe Bolle
+with Kai AI assistance, released under Apache-2.0.
 -/
 
 namespace LeanPool.SectorReadout

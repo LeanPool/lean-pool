@@ -1,6 +1,7 @@
 /-
+Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Authors: Joe Bolle
 -/
 
 module
@@ -26,9 +27,11 @@ gradient term, stiffness gradient, compensation sign, stability
 boundary, coupled decomposition): its headlines are overdetermined
 triple-channel consistency, exact interval precision, chain readout
 scaling, and coupled minimizers transported into readout
-coordinates. Source: Joseph Bolle, Density-Gradient and Bounce
-Gate Tests, Planet Y and AGC 322753 Stress Tests,
-https://doi.org/10.5281/zenodo.25661461 (Apache-2.0).
+coordinates. Background only: Joe Bolle, Density-Gradient and
+Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests,
+https://doi.org/10.5281/zenodo.25661461 (CC BY). This Lean
+formalization is original work by Joe Bolle with Kai AI
+assistance, released under Apache-2.0.
 -/
 
 namespace LeanPool.SectorReadout

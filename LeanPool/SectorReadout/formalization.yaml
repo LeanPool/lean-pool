@@ -7,21 +7,23 @@ project:
   description: >-
     Exact rational formalization of overdetermined sector readout
     consistency, interval precision, chain readout scaling, and
-    coupled-energy transport into readout coordinates for a
+    coupled-energy transport into heavy-sector coordinates for a
     declared density-coupled model.
-  authors: ["Joseph Bolle"]
-  responsible_maintainers: ["Joseph Bolle"]
+  authors: ["Joe Bolle"]
+  responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
   - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
-    authors: ["Joseph Bolle"]
+    authors: ["Joe Bolle"]
     id: "https://doi.org/10.5281/zenodo.25661461"
     type: "paper"
-    relationship: "formalizes"
+    relationship: "background"
     note: >-
-      Candidate-model gate record. Declared inputs and scope fences
-      in the project card are part of the formalization claim.
+      CC BY, background only; not the formalized source. The Lean
+      formalization is original work by Joe Bolle with Kai AI
+      assistance, Apache-2.0, at
+      https://github.com/malahydeal/lean-pool.
 
 classification:
   msc2020: ["81Q05", "35P25"]
@@ -32,7 +34,11 @@ status:
     calibration, mass forms, stiffness form, and kappa coupling
     are declared, not derived; no measured tie and no derivation
     from a C19 action is claimed. No DensityGradient main is
-    restated.
+    restated. Energy transport is in heavy-sector coordinates;
+    fixed-mean minimization requires both nonnegative curvature
+    and nonnegative coupling (supporting-line version:
+    nonnegative coupling); the phase threshold is for a nonzero
+    two-site split of a declared quadratic well.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -102,12 +108,15 @@ automation:
   methods:
     - method: "manual"
       tool_setup: >-
-        Joseph Bolle directed the research and selected the model.
+        Joe Bolle is the original author; he directed the research
+        and selected the model.
     - method: "agent"
       tool_setup: >-
-        AI assisted with the Lean formalization, audit, and LeanPool port.
+        Kai AI assistance with the Lean formalization, audit, and
+        LeanPool port.
   notes: >-
-    Mixed provenance. Joseph Bolle is responsible for the submission.
+    Mixed provenance: original authorship Joe Bolle with Kai AI
+    assistance. Joe Bolle is responsible for the submission.
 
 fidelity:
   divergences: >-
@@ -120,7 +129,11 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: >-
-    Challenge statements restate the main declarations with their
-    exact binders and hypotheses. Submission differs from
-    Challenge only in proof terms. Pool-toolchain and linter
-    checks remain for the pool checkout if not run locally.
+    Challenge statements restate the main declarations with all
+    arguments in an explicit forall telescope after the colon;
+    Submission differs from Challenge only in proof terms, each a
+    single identifier naming the original theorem. Both share the
+    same direct imports (CoupledReadout and Intervals), not the
+    generated Imports index, which includes Submission and leaves
+    Challenge out. Pool-toolchain and linter checks remain for
+    the pool checkout if not run locally.

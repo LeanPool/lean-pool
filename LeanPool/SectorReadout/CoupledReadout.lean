@@ -1,6 +1,7 @@
 /-
+Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Authors: Joe Bolle
 -/
 
 module
@@ -26,9 +27,15 @@ the splitting threshold therefore transport with explicit
 effective curvature and coupling, and their signs are unchanged.
 This is not a restatement of a density-coordinate decomposition
 main: the headlines are the transport identities and the
-readout-coordinate minimizer/threshold statements. Source:
-Joseph Bolle, https://doi.org/10.5281/zenodo.25661461
-(Apache-2.0).
+readout-coordinate minimizer/threshold statements. The main
+transport, minimizer, and threshold results are in heavy-sector
+coordinates: at fixed mean the constant heavy-mass profile
+minimizes when both curvature and coupling are nonnegative, and
+the threshold statement concerns a nonzero two-site split of a
+declared quadratic well. Background only: Joe Bolle,
+https://doi.org/10.5281/zenodo.25661461 (CC BY). This Lean
+formalization is original work by Joe Bolle
+with Kai AI assistance, released under Apache-2.0.
 -/
 
 namespace LeanPool.SectorReadout
@@ -267,7 +274,8 @@ theorem map_sectorA_replicate (n : Nat) (m : Rat) :
 
 /-- **Readout-coordinate minimizer.** At fixed total density
 (equivalently fixed total heavy mass, by `Fields` scaling), with
-nonnegative curvature and declared coupling, the constant
+both nonnegative curvature and nonnegative declared coupling,
+the constant
 heavy-mass profile minimizes the transported coupled energy
 among heavy-mass readouts of fixed-mean density profiles. -/
 theorem constant_readout_profile_minimizes
@@ -426,8 +434,9 @@ theorem effective_threshold_scale (a kappa : Rat) :
       = (1000 / 511) ^ 2 * (a + 2 * kappa) := by
   simp [curvatureA, kappaA] <;> grind
 
-/-- **Phase threshold is readout-invariant.** For nonzero split
-`delta`, splitting lowers transported energy if and only if
+/-- **Phase threshold is readout-invariant.** For a declared
+quadratic well and a nonzero two-site split `delta`, splitting
+the constant heavy-mass pair lowers transported energy iff
 `curvatureA a + 2 * kappaA kappa < 0`, if and only if
 `a + 2 * kappa < 0` in density coordinates. The exact threshold
 `kappa = -a/2` transports to `kappaA kappa = -curvatureA a / 2`;

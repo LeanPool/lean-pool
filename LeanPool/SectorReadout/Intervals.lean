@@ -1,6 +1,7 @@
 /-
+Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Authors: Joe Bolle
 -/
 
 module
@@ -21,8 +22,10 @@ bound. Tolerance consistency between two channels is bounded by
 the triangle inequality through the consistency line of
 `Inversion`. The `0.511` calibration is declared, so every
 `511` factor below is a declared-input consequence, not a
-measured error bar. Source: Joseph Bolle,
-https://doi.org/10.5281/zenodo.25661461 (Apache-2.0).
+measured error bar. Background only: Joe Bolle,
+https://doi.org/10.5281/zenodo.25661461 (CC BY). This Lean
+formalization is original work by Joe Bolle
+with Kai AI assistance, released under Apache-2.0.
 -/
 
 namespace LeanPool.SectorReadout

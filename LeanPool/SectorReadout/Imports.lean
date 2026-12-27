@@ -1,6 +1,7 @@
 /-
+Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Authors: Joe Bolle
 -/
 
 module -- shake: keep-all --deprecated_module: ignore
@@ -12,3 +13,4 @@ public import LeanPool.SectorReadout.CoupledReadout
 public import LeanPool.SectorReadout.Fields
 public import LeanPool.SectorReadout.Intervals
 public import LeanPool.SectorReadout.Inversion
+public import LeanPool.SectorReadout.Submission
