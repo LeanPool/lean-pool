@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A counterexample to Lee's conjecture on apex hypergraphs
+  description: >-
+    Establishes matching uniform extremal bounds for cones over the 4-uniform
+    loose triangle, computes its Sidorenko exponent, and proves weighted moment,
+    supersaturation and affine Bézout results used in the construction.
+  authors:
+    - Bernardo Quintero
+  license: Apache-2.0
+classification:
+  msc2020:
+    - '05C65'
+    - '05C35'
+    - '14G15'
+sources:
+  - title: A counterexample to Lee's conjecture on apex hypergraphs
+    id: https://doi.org/10.5281/zenodo.25505126
+    authors:
+      - Bernardo Quintero
+    relationship: formalizes
+    note: The import covers the main upper and lower bounds, moment inequality and base exponent.
+  - title: On Sidorenko exponents of hypergraphs
+    id: https://arxiv.org/abs/2509.08680v2
+    authors:
+      - Hyunwoo Lee
+    location: Conjecture 6.4
+    relationship: background
+  - title: Random algebraic constructions for extremal and Ramsey problems
+    id: https://arxiv.org/abs/2510.07997v3
+    authors:
+      - Q. Chen
+      - H. Liu
+      - Y. Yang
+      - K. Ye
+    location: Conjecture 1.2
+    relationship: background
+  - title: Sidorenko hypergraphs and random Turán numbers
+    id: https://arxiv.org/abs/2309.12873v2
+    authors:
+      - Jiaxi Nie
+      - Sam Spiro
+    location: Corollary 1.10
+    relationship: independently-proves
+    note: Establishes the Sidorenko exponent of the 4-uniform loose triangle.
+  - title: Smaller exponential thresholds for Zarankiewicz, Turán and multicolour Ramsey numbers
+    id: https://doi.org/10.5281/zenodo.25502630
+    authors:
+      - Bernardo Quintero
+    relationship: adapts
+    note: The algebraic lower-bound modules adapt the author's affine degree arguments.
+related_formalizations:
+  - name: The upstream apex hypergraph development
+    id: https://github.com/king-tero/lee-apex-counterexample/tree/0835e7ee4d57a80a2fed60a350712e9dda9475bb
+    relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: Apex.finite_bound
+    - declaration: Apex.lower
+    - declaration: Apex.counterexample
+    - declaration: Apex.fractional
+    - declaration: Apex.sidorenko_cone
+    - declaration: Apex.supersaturation
+    - declaration: Apex.sidorenko_exact
+    - declaration: Thresholds.Bezout.affine_bezout
+automation:
+  methods:
+    - method: agent
+  notes: >-
+    Bernardo Quintero directed the research and performed final review.
+    The source discloses AI use in the Lean formalization and its verification.
+review:
+  status: unreviewed
+  notes: The upstream paper reports replay with multiple independent kernels.
