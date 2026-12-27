@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Defect bound state in a specified harmonic chain: existence condition on defect strength, sign regimes, band exclusion, and exponential localization"
+  description: >-
+    Exact rational formalization of a specified half-line harmonic chain
+    with one defect site: eigenvalue characterization of the geometric
+    ansatz, existence iff strong defect in the pure on-site case, sign
+    regimes, band exclusion, stiffness-only characterization, uniqueness,
+    normalization and tail sums in closed form, mean-position localization
+    bound, defect weight and inverse participation ratio, falsification
+    criteria, and anti-fitting.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Main-paper background, CC BY 4.0, distinct from this Apache-2.0 Lean
+      source by Joe Bolle with Kai. Context only: the chain, defect, and
+      parameters a, d, s, t are declared model inputs in this project, not
+      derived from the main paper, a continuum limit, or measured data, and
+      no physical identification of the mode is claimed.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, Apache-2.0,
+      distinct from this project; Partin is not a coauthor here, and
+      derivation of the chain or defect from C19 dynamics is not claimed.
+
+classification:
+  msc2020: ["81Q10", "82B20"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate model
+    only. The half-line chain, defect site, and parameters a, d, s, t are
+    declared inputs; finite-chain effects, disorder, longer-range
+    coupling, and complex amplitudes are outside the specified model. No
+    xi, sigma, healing-length, sector-readout, or density-channel content:
+    that is SigmaGeometry and SectorReadout.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.DefectBoundState.geometric_sum_closed"
+      file: "LeanPool/DefectBoundState/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.bulk_ansatz_iff"
+      file: "LeanPool/DefectBoundState/Eigen.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.defect_ansatz_iff"
+      file: "LeanPool/DefectBoundState/Eigen.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.bound_mode_characterization"
+      file: "LeanPool/DefectBoundState/Eigen.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.no_bound_in_band"
+      file: "LeanPool/DefectBoundState/Eigen.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.pure_onsite_explicit"
+      file: "LeanPool/DefectBoundState/Existence.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.pure_onsite_existence_iff"
+      file: "LeanPool/DefectBoundState/Existence.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.sign_regimes"
+      file: "LeanPool/DefectBoundState/Existence.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.no_bound_weak_defect"
+      file: "LeanPool/DefectBoundState/Existence.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.pure_onsite_uniqueness"
+      file: "LeanPool/DefectBoundState/Existence.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.stiffness_only_characterization"
+      file: "LeanPool/DefectBoundState/Existence.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.normalization_total"
+      file: "LeanPool/DefectBoundState/Localization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.energy_tail_suppression"
+      file: "LeanPool/DefectBoundState/Localization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.localization_mean_bound"
+      file: "LeanPool/DefectBoundState/Localization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.defect_weight_ipr"
+      file: "LeanPool/DefectBoundState/Localization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.falsification_kill_criteria"
+      file: "LeanPool/DefectBoundState/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DefectBoundState.capstone_defect_bound_state"
+      file: "LeanPool/DefectBoundState/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) assisted with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared model assumptions. The chain is the
+    infinite half-line with nearest-neighbour coupling and real rational
+    amplitudes; the defect is one site with changed on-site term and bond
+    stiffness. Nothing derives a, d, s, or t from the superfluid bubble
+    model or from data, and anti-fitting is proved: some defect strength
+    explains any observed decay rate, so d must be fixed independently.
+    Signed amplitudes are signed throughout. Overlap with SigmaGeometry
+    and SectorReadout: those projects prove healing-length sector geometry
+    and sector readout transport; this project contains no xi, sigma,
+    healing-length identification, sector readout, or density channel and
+    re-proves none of their mains.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with their exact
+    binders and hypotheses. Submission differs from Challenge only in
+    proof terms (single identifier) and imports the core modules directly.
+    Imports lists the root, core modules, and Submission, excluding
+    Challenge. Root module is doc-only.
