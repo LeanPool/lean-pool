@@ -85,8 +85,9 @@ main_results:
       dispersion squared is a rational square.
   - declaration: LeanPool.ToomreDiskInterface.joint_width_endpoint_iff
     informal: >-
-      For positive peak endpoints and minimum endpoints below the epicyclic term, either
-      endpoint of the joint dispersion interval comes from a nonnegative rational width
+      With positive epicyclic term and gravity coupling, positive peak endpoints, and
+      minimum endpoints below the epicyclic term, either endpoint of the joint interval
+      comes from a nonnegative rational width
       exactly when the interval is nonempty and that endpoint minus sharp dispersion
       squared is a rational square.
   - declaration: LeanPool.ToomreDiskInterface.disk_profile_exact
@@ -103,19 +104,25 @@ main_results:
       finite unstable band exact, unstable wavenumbers trapped between rotation and dispersion bounds.
   - declaration: LeanPool.ToomreDiskInterface.monotonicity_readouts
     informal: >-
-      dispersion, gravity, and rotation monotonicity with exact gaps.
+      At fixed gravity and rotation, increasing squared dispersion changes squared
+      frequency and its minimum by the stated exact gaps. The peak and peak growth
+      decrease and the squared Toomre parameter increases under the stated positivity
+      conditions.
   - declaration: LeanPool.ToomreDiskInterface.cross_readout_consistency
     informal: >-
-      peak, minimum, and squared Toomre readouts recover one dispersion; band roots sum and product exact.
+      For positive epicyclic term, gravity coupling, and dispersion squared, and two
+      distinct rational roots, the inverse readouts and width recovery agree with
+      the same dispersion. The two roots have the stated sum and product.
   - declaration: LeanPool.ToomreDiskInterface.width_elimination
     informal: >-
       Width beyond the critical squared value gives strict stability. A width at the threshold is marginal when that squared width is realizable.
   - declaration: LeanPool.ToomreDiskInterface.interval_peak_bounds
     informal: >-
-      A positive peak band gives exact dispersion endpoints and span. A physical rational width at either endpoint requires a rational-square gap from sharp dispersion.
+      A positive peak band gives exact inverse squared-dispersion endpoints and their span.
   - declaration: LeanPool.ToomreDiskInterface.interval_min_bounds
     informal: >-
-      For minimum readout endpoints below the epicyclic term, the dispersion endpoints and span are exact. Width attainment requires a rational-square gap.
+      For minimum readout endpoints below the epicyclic term, the inverse squared-dispersion
+      endpoints and their span are exact.
   - declaration: LeanPool.ToomreDiskInterface.interval_common_width
     informal: >-
       two disks sharing one width have overlapping recovered width-squared intervals; disjoint intervals falsify.
@@ -124,16 +131,26 @@ main_results:
       A positive dispersion ramp reaches strict stability after finitely many steps and gives a linearly varying drive. Independently, positive constant drive and step size amplify positive energy past every target.
   - declaration: LeanPool.ToomreDiskInterface.accumulation_bounds
     informal: >-
-      The constant-drive energy sum has a geometric closed form and count lower bound. The accumulated dispersion-ramp drive is a separate arithmetic sum, quadratic in the tick count.
+      With multiplier strictly greater than one and nonnegative initial energy, the constant-drive
+      sum has a geometric closed form and a count lower bound. The dispersion-ramp drive
+      sum is a separate arithmetic sum, quadratic in the tick count.
   - declaration: LeanPool.ToomreDiskInterface.tolerance_attainment
     informal: >-
-      Large widths attain the stated stability and dispersion-readout bounds. A separate constant positive drive makes positive initial energy grow past any target.
+      Separate nonnegative rational increments to squared dispersion attain the stability,
+      minimum, peak, and growth bounds. The common target lies below the epicyclic
+      term. With positive step, drive, and initial energy, some iterate exceeds that
+      target. The separate energyAt_growth_exceeds theorem allows any energy target.
   - declaration: LeanPool.ToomreDiskInterface.finite_arrival_obstruction
     informal: >-
-      exact marginality only at critical width squared, impossible when sharp disk already strictly stable; peak never zero, energy never zero.
+      If the sharp disk is strictly stable, no width produces marginality and the peak
+      stays nonzero. All finite-time energies are positive when the multiplier and
+      initial energy are positive. marginal_iff_widthSq gives the general threshold identity.
   - declaration: LeanPool.ToomreDiskInterface.driven_attainment
     informal: >-
-      Admissible exact peak, minimum and squared Toomre targets each determine a unique positive dispersion. Rational-width realization also requires a rational-square gap above sharp dispersion.
+      Admissible exact peak, minimum, and squared Toomre targets determine their unique
+      squared dispersions and the nonnegativity of each dispersion gap. The square
+      test for a rational width is proved by rational_width_realization_iff and used
+      for joint endpoints in joint_width_endpoint_iff.
   - declaration: LeanPool.ToomreDiskInterface.disk_regimes
     informal: >-
       zero width sharp, width equal dispersion halves peak and doubles squared Toomre, marginal and large-width bounds exact.
@@ -142,10 +159,15 @@ main_results:
       length and velocity rescalings exact, squared Toomre parameter invariant under both.
   - declaration: LeanPool.ToomreDiskInterface.degeneracy_obstruction
     informal: >-
-      peak, minimum, and squared Toomre readouts alone cannot return width squared; width sign and zero wavenumber blind.
+      When gravity coupling may vary, each of the three individual readouts can agree
+      for unequal effective squared dispersions. The peak uses a different pair
+      from the minimum and squared Toomre witnesses. Width sign is invisible, and
+      the zero-wavenumber frequency is independent of dispersion.
   - declaration: LeanPool.ToomreDiskInterface.falsification_kill_criteria
     informal: >-
-      kill criteria exact: stable but unstable, minimum claim, readout mismatch, band sign, energy ratio.
+      The criteria test stability, lower-bound violations, inverse-readout mismatch,
+      and the band sign. The energy identity gives the one-step multiplicative update,
+      including when the current energy is zero.
   - declaration: LeanPool.ToomreDiskInterface.capstone_toomre_disk_interface
     informal: >-
       capstone: complete square, threshold, width elimination window, cross-readout recovery. Candidate only.

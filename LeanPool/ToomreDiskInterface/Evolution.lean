@@ -6,7 +6,7 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.ToomreDiskInterface.Interval
+public import LeanPool.ToomreDiskInterface.Basic
 
 /-! # Toomre disk interface: evolution
 
@@ -49,16 +49,6 @@ starting at step zero. -/
   | n + 1 => accumLinear x0 step n
       + (x0 + n * step)
 
-theorem nat_cast_mono {m n : Nat} (h : m ≤ n) :
-    (m : Rat) ≤ n := by
-  obtain ⟨t, ht⟩ := Nat.le.dest h
-  rw [← ht]
-  have hnn := nat_cast_nonneg t
-  have e : (((m + t : Nat)) : Rat)
-      = (m : Rat) + t := by simp
-  rw [e]
-  grind
-
 theorem ramp_zero (x0 d : Rat) :
     ramp x0 d 0 = x0 := by
   unfold ramp; grind
@@ -74,7 +64,7 @@ theorem ramp_mono {x0 d : Rat} (hd : 0 ≤ d)
     {m n : Nat} (h : m ≤ n) :
     ramp x0 d m ≤ ramp x0 d n := by
   unfold ramp
-  have hcast := nat_cast_mono h
+  have hcast := Rat.natCast_le_natCast.mpr h
   have hmul := Rat.mul_le_mul_of_nonneg_right
     hcast hd
   grind
@@ -88,7 +78,7 @@ theorem ramp_exceeds {x0 d T : Rat} (hd : 0 < d) :
   obtain ⟨n, hn⟩ := exists_nat_gt ((T - x0) / d)
   refine ⟨n, ?_⟩
   unfold ramp
-  have h := (div_lt_iff_of_pos hd).mp hn
+  have h := (Rat.div_lt_iff hd).mp hn
   grind
 
 theorem ramp_eventually_above {x0 d T : Rat}
@@ -135,8 +125,8 @@ theorem dispSq_ramp_eventually_stable
     have hc := critDispSq_pos hK hB
     grind
   have hq : 1 < qSq K B (ramp D0 d n) :=
-    (qSq_gt_one_iff hK hB hD).mpr hcrit
-  exact ⟨hq, (strict_stable_all_iff hK hB hD).mpr hq⟩
+    (qSq_gt_one_iff hK hB).mpr hcrit
+  exact ⟨hq, (strict_stable_all_iff (K := K) hB hD).mpr hq⟩
 
 theorem dispSq_ramp_peak_below
     {B D0 d eps : Rat}
@@ -152,8 +142,8 @@ theorem dispSq_ramp_peak_below
       div_pos_of_pos_of_pos hB (by grind)
     grind
   unfold peakK
-  rw [div_lt_iff_of_pos (by grind : (0:Rat) < 2 * ramp D0 d n)]
-  have h := (div_lt_iff_of_pos
+  rw [Rat.div_lt_iff (by grind : (0:Rat) < 2 * ramp D0 d n)]
+  have h := (Rat.div_lt_iff
     (show (0:Rat) < 2 * eps by grind)).mp hgt
   grind
 
@@ -173,8 +163,8 @@ theorem dispSq_ramp_min_above
     grind
   unfold minOmegaSq
   have hfrac : B * B / (4 * ramp D0 d n) < K - T := by
-    rw [div_lt_iff_of_pos (by grind)]
-    have h := (div_lt_iff_of_pos
+    rw [Rat.div_lt_iff (by grind)]
+    have h := (Rat.div_lt_iff
       (show (0:Rat) < 4 * (K - T) by grind)).mp hgt
     grind
   grind
@@ -215,7 +205,7 @@ theorem omegaSq_ramp_eventually_above
       < D * (ramp k0 d n - peakK B D - 1) := by
     have hgt : (B + (T - K) * (T - K) + 1) / D
         < ramp k0 d n - peakK B D - 1 := by grind
-    have h := (div_lt_iff_of_pos hD).mp hgt
+    have h := (Rat.div_lt_iff hD).mp hgt
     grind
   have hexpand : D * (ramp k0 d n - peakK B D - 1)
       = D * ramp k0 d n - D * peakK B D - D := by
@@ -228,15 +218,9 @@ theorem omegaSq_ramp_eventually_above
     · have hs2 := sq_nonneg (T - K)
       grind
     · grind
-  have hgap : T - K < D * ramp k0 d n - B := by
-    have hp := peakK_pos hB hD
-    have hDpeak : 0 < D * peakK B D :=
-      Rat.mul_pos hD hp
-    grind
+  have hDpeak := Rat.mul_pos hD (peakK_pos hB hD)
+  have hgap : T - K < D * ramp k0 d n - B := by grind
   have hgap_pos : 0 < D * ramp k0 d n - B := by
-    have hp := peakK_pos hB hD
-    have hDpeak : 0 < D * peakK B D :=
-      Rat.mul_pos hD hp
     have hs2 := sq_nonneg (T - K)
     grind
   have hprod : T - K
@@ -264,7 +248,7 @@ theorem energyAt_nonneg {h drive E0 : Rat}
     (hfac : 0 ≤ ampFactor h drive) (hE : 0 ≤ E0)
     (n : Nat) : 0 ≤ energyAt h drive E0 n := by
   unfold energyAt
-  exact Rat.mul_nonneg (pow_nonneg_of_nonneg hfac n) hE
+  exact Rat.mul_nonneg (Rat.pow_nonneg (n := n) hfac) hE
 
 theorem energyAt_step_mono {h drive E0 : Rat}
     (hfac : 1 ≤ ampFactor h drive) (hE : 0 ≤ E0)
@@ -291,10 +275,10 @@ theorem energyAt_growth_exceeds {h drive E0 T : Rat}
 theorem energyAt_decay_below {h drive E0 eps : Rat}
     (hfac0 : 0 ≤ ampFactor h drive)
     (hfac1 : ampFactor h drive < 1)
-    (hE : 0 ≤ E0) (heps : 0 < eps) :
+    (heps : 0 < eps) :
     ∃ n : Nat, energyAt h drive E0 n < eps := by
   obtain ⟨n, hn⟩ := exists_pow_mul_lt
-    hfac0 hfac1 hE heps
+    hfac0 hfac1 heps
   exact ⟨n, hn⟩
 
 theorem energyAt_marginal (h E0 : Rat) (n : Nat) :
@@ -324,7 +308,7 @@ theorem pow_le_one_of_nonneg_le_one {r : Rat}
   | succ k ih =>
     have e : r ^ (k + 1) = r ^ k * r := by grind
     rw [e]
-    have hnn := pow_nonneg_of_nonneg h0 k
+    have hnn := Rat.pow_nonneg (n := k) h0
     have h := Rat.mul_le_mul_of_nonneg_left h1 hnn
     grind
 
@@ -381,7 +365,7 @@ theorem accumEnergy_ge_count {h drive E0 : Rat}
         have e : (1 + (ampFactor h drive - 1)) ^ k
             = ampFactor h drive ^ k := by grind
         rw [e] at hb
-        have hnn := nat_cast_nonneg k
+        have hnn := Rat.natCast_nonneg (a := k)
         have hprod : 0 ≤ (k : Rat)
             * (ampFactor h drive - 1) :=
           Rat.mul_nonneg hnn (by grind)
@@ -434,7 +418,7 @@ theorem drive_dispSq_ramp {K B D0 d k : Rat}
     (n : Nat) :
     drive K B (ramp D0 d n) k
       = drive K B D0 k - n * (d * k * k) := by
-  unfold drive ramp
+  unfold drive omegaSq ramp
   grind
 
 theorem accum_drive_dispSq_ramp

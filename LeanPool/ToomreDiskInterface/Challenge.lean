@@ -24,8 +24,7 @@ public theorem disk_profile_exact_challenge :
     (_hK : 0 < K)
     (_hB : 0 < B)
     (_hv : 0 < v)
-    (_hs : 0 ≤ sigma)
-    (_hk : 0 ≤ k),
+   ,
     dispSq v sigma = v * v + sigma * sigma
       ∧ v * v ≤ dispSq v sigma
       ∧ 0 < dispSq v sigma
@@ -41,7 +40,6 @@ public theorem disk_profile_exact_challenge :
 
 public theorem dispersion_minimum_challenge :
     ∀ {K B D k : Rat}
-    (_hK : 0 < K)
     (_hB : 0 < B)
     (_hD : 0 < D),
     0 < peakK B D
@@ -136,8 +134,7 @@ public theorem width_elimination_challenge :
     ∀ {K B v sigma : Rat}
     (_hK : 0 < K)
     (_hB : 0 < B)
-    (_hv : 0 < v)
-    (_hs : 0 ≤ sigma),
+    (_hv : 0 < v),
     (1 ≤ qSq K B (dispSq v sigma)
       ↔ critWidthSq K B v ≤ sigma * sigma)
       ∧ (1 < qSq K B (dispSq v sigma)
@@ -298,8 +295,7 @@ public theorem driven_attainment_challenge :
     (_hK : 0 < K)
     (_hB : 0 < B)
     (_hp : 0 < p)
-    (_hm : m < K)
-    (_hq : 0 < q),
+    (_hm : m < K),
     peakK B (recoveredDispSqPeak B p) = p
       ∧ minOmegaSq K B (recoveredDispSqMin K B m) = m
       ∧ qSq K B (q * B * B / (4 * K)) = q
@@ -342,7 +338,6 @@ public theorem disk_regimes_challenge :
 public theorem scaling_regimes_challenge :
     ∀ {K B D k lam s : Rat}
     (_hB : 0 < B)
-    (_hD : 0 < D)
     (_hlam : lam ≠ 0)
     (_hs : s ≠ 0),
     omegaSq (K / (lam * lam)) (B / lam) D (k / lam)
@@ -377,7 +372,6 @@ public theorem degeneracy_obstruction_challenge :
 
 public theorem falsification_kill_criteria_challenge :
     ∀ {K B v sigma k m h drv E0 : Rat}
-    (_hK : 0 < K)
     (_hB : 0 < B)
     (_hv : 0 < v)
     (_hq : 1 ≤ qSq K B (dispSq v sigma))
@@ -400,8 +394,7 @@ public theorem capstone_toomre_disk_interface_challenge :
     ∀ {K B v sigma k : Rat}
     (_hK : 0 < K)
     (_hB : 0 < B)
-    (_hv : 0 < v)
-    (_hs : 0 ≤ sigma),
+    (_hv : 0 < v),
     omegaSq K B (dispSq v sigma) k
         = minOmegaSq K B (dispSq v sigma)
           + dispSq v sigma

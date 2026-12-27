@@ -6,7 +6,7 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.ToomreDiskInterface.Attainment
+public import LeanPool.ToomreDiskInterface.Basic
 
 /-! # Toomre disk interface: regimes
 
@@ -39,15 +39,13 @@ theorem peak_width_eq_disp {B v : Rat}
   unfold peakK dispSq
   grind
 
-theorem qSq_width_eq_disp {K B v : Rat}
-    (_hB : B ≠ 0) :
+theorem qSq_width_eq_disp {K B v : Rat} :
     qSq K B (dispSq v v)
       = 2 * qSq K B (v * v) := by
   unfold qSq dispSq
   grind
 
-theorem min_width_eq_disp {K B v : Rat}
-    (_hv : v ≠ 0) :
+theorem min_width_eq_disp {K B v : Rat} :
     minOmegaSq K B (dispSq v v)
       = K - B * B / (8 * (v * v)) := by
   unfold minOmegaSq dispSq
@@ -74,17 +72,13 @@ theorem marginal_regime {K B : Rat}
   refine ⟨hq, hmin, ?_, ?_⟩
   · rw [omegaSq_peak (by grind : critDispSq K B ≠ 0)]
     exact hmin
-  · exact (stable_all_iff hK hB hD).mpr (by grind)
+  · exact (stable_all_iff (K := K) hB hD).mpr (by grind)
 
 theorem large_width_peak_bound {B v sigma : Rat}
     (hB : 0 < B) (hs : sigma ≠ 0) :
     peakK B (dispSq v sigma)
       ≤ B / (2 * (sigma * sigma)) := by
   have hss : 0 < sigma * sigma := sq_pos_of_ne hs
-  have hD : 0 < dispSq v sigma := by
-    unfold dispSq
-    have hv := sq_nonneg v
-    grind
   unfold peakK dispSq
   have hv := sq_nonneg v
   rw [div_le_div_of_pos
@@ -97,14 +91,10 @@ theorem large_width_peak_bound {B v sigma : Rat}
   grind
 
 theorem large_width_min_bound {K B v sigma : Rat}
-    (_hB : 0 < B) (hs : sigma ≠ 0) :
+    (hs : sigma ≠ 0) :
     K - B * B / (4 * (sigma * sigma))
       ≤ minOmegaSq K B (dispSq v sigma) := by
   have hss : 0 < sigma * sigma := sq_pos_of_ne hs
-  have hD : 0 < dispSq v sigma := by
-    unfold dispSq
-    have hv := sq_nonneg v
-    grind
   unfold minOmegaSq dispSq
   have hfrac : B * B / (4 * (v * v + sigma * sigma))
       ≤ B * B / (4 * (sigma * sigma)) := by
@@ -139,28 +129,25 @@ theorem large_width_qSq_bound {K B v sigma : Rat}
     hBB
   grind
 
-theorem length_scaling_omega {K B D k lam : Rat}
-    (hlam : lam ≠ 0) :
+theorem length_scaling_omega {K B D k lam : Rat} :
     omegaSq (K / (lam * lam)) (B / lam) D (k / lam)
       = omegaSq K B D k / (lam * lam) := by
   unfold omegaSq
   grind
 
-theorem length_scaling_peak {B D lam : Rat}
-    (_hlam : lam ≠ 0) :
+theorem length_scaling_peak {B D lam : Rat} :
     peakK (B / lam) D = peakK B D / lam := by
   unfold peakK
   grind
 
-theorem length_scaling_min {K B D lam : Rat}
-    (_hlam : lam ≠ 0) :
+theorem length_scaling_min {K B D lam : Rat} :
     minOmegaSq (K / (lam * lam)) (B / lam) D
       = minOmegaSq K B D / (lam * lam) := by
   unfold minOmegaSq
   grind
 
 theorem length_scaling_qSq {K B D lam : Rat}
-    (_hlam : lam ≠ 0) (hB : B ≠ 0) :
+    (_hlam : lam ≠ 0) :
     qSq (K / (lam * lam)) (B / lam) D
       = qSq K B D := by
   unfold qSq
@@ -173,13 +160,13 @@ theorem velocity_scaling_omega {K B D k s : Rat} :
   grind
 
 theorem velocity_scaling_peak {B D s : Rat}
-    (hs : s ≠ 0) (hD : D ≠ 0) :
+    (hs : s ≠ 0) :
     peakK (s * s * B) (s * s * D) = peakK B D := by
   unfold peakK
   grind
 
 theorem velocity_scaling_min {K B D s : Rat}
-    (hs : s ≠ 0) (hD : D ≠ 0) :
+    (hs : s ≠ 0) :
     minOmegaSq (s * s * K) (s * s * B) (s * s * D)
       = s * s * minOmegaSq K B D := by
   unfold minOmegaSq
@@ -236,18 +223,17 @@ theorem disk_regimes
   exact ⟨dispSq_zero_width v,
     dispSq_width_eq_disp v,
     peak_width_eq_disp (by grind),
-    qSq_width_eq_disp (by grind),
-    min_width_eq_disp (by grind),
+    qSq_width_eq_disp,
+    min_width_eq_disp,
     hmarg.1, hmarg.2.1,
     large_width_peak_bound hB hs,
-    large_width_min_bound hB hs,
+    large_width_min_bound hs,
     large_width_qSq_bound hK hB⟩
 
 /-- Main: scaling_regimes. -/
 theorem scaling_regimes
     {K B D k lam s : Rat}
     (hB : 0 < B)
-    (hD : 0 < D)
     (hlam : lam ≠ 0)
     (hs : s ≠ 0)
     :
@@ -267,11 +253,11 @@ theorem scaling_regimes
           = s * s * minOmegaSq K B D
       ∧ qSq (s * s * K) (s * s * B) (s * s * D)
           = qSq K B D := by
-  exact ⟨length_scaling_omega hlam,
-    length_scaling_peak hlam,
-    length_scaling_min hlam,
-    length_scaling_qSq hlam (by grind),
+  exact ⟨length_scaling_omega,
+    length_scaling_peak,
+    length_scaling_min,
+    length_scaling_qSq hlam,
     velocity_scaling_omega,
-    velocity_scaling_peak hs (by grind),
-    velocity_scaling_min hs (by grind),
+    velocity_scaling_peak hs,
+    velocity_scaling_min hs,
     velocity_scaling_qSq hs (by grind)⟩

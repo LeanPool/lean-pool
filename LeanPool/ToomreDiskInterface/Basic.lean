@@ -41,16 +41,6 @@ theorem sq_pos_of_ne {a : Rat} (ha : a ≠ 0) :
     have h3 := Rat.mul_pos h2 h2
     grind
 
-theorem mul_pos_of_pos_of_pos
-    {a b : Rat} (ha : 0 < a) (hb : 0 < b) :
-    0 < a * b :=
-  Rat.mul_pos ha hb
-
-theorem mul_nonneg_of_nonneg_of_nonneg
-    {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    0 ≤ a * b :=
-  Rat.mul_nonneg ha hb
-
 theorem div_pos_of_pos_of_pos
     {a b : Rat} (ha : 0 < a) (hb : 0 < b) :
     0 < a / b := by
@@ -66,61 +56,15 @@ theorem div_nonneg_of_nonneg_of_pos
       (show (0 : Rat) < a by grind) hb
     grind
 
-theorem div_lt_iff_of_pos {a b c : Rat}
-    (hc : 0 < c) : a / c < b ↔ a < b * c := by
-  rw [Rat.div_lt_iff hc]
-
-theorem lt_div_iff_of_pos {a b c : Rat}
-    (hc : 0 < c) : a < b / c ↔ a * c < b := by
-  rw [Rat.lt_div_iff hc]
-
 theorem div_le_iff_of_pos {a b c : Rat}
     (hc : 0 < c) : a / c ≤ b ↔ a ≤ b * c := by
-  constructor
-  · intro h
-    by_cases he : a / c = b
-    · have h2 : a = b * c := by
-        have h3 := congrArg (fun x => x * c) he
-        rw [Rat.div_mul_cancel
-          (by grind : c ≠ 0)] at h3
-        exact h3
-      grind
-    · have hlt : a / c < b := by grind
-      rw [Rat.div_lt_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a = b * c
-    · have h2 : a / c = b := by
-        rw [he]
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a < b * c := by grind
-      have h3 := (Rat.div_lt_iff hc).mpr hlt
-      grind
+  have h := Rat.lt_div_iff (a := b) (b := a) hc
+  grind
 
 theorem le_div_iff_of_pos {a b c : Rat}
     (hc : 0 < c) : a ≤ b / c ↔ a * c ≤ b := by
-  constructor
-  · intro h
-    by_cases he : a = b / c
-    · have h2 : a * c = b := by
-        rw [he]
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a < b / c := by grind
-      rw [Rat.lt_div_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a * c = b
-    · have h2 : a = b / c := by
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a * c < b := by grind
-      have h3 := (Rat.lt_div_iff hc).mpr hlt
-      grind
+  have h := Rat.div_lt_iff (a := b) (c := a) hc
+  grind
 
 theorem div_lt_div_of_pos {a b c d : Rat}
     (hb : 0 < b) (hd : 0 < d) :
@@ -164,26 +108,6 @@ theorem sq_lt_sq_of_nonneg {a b : Rat}
         (show (0 : Rat) ≤ b by grind)
     grind
 
-theorem nat_cast_nonneg (n : Nat) :
-    (0 : Rat) ≤ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h : (((k + 1 : Nat)) : Rat)
-        = (k : Rat) + 1 := by simp
-    rw [h]; grind
-
-theorem nat_cast_pos {n : Nat} (hn : 0 < n) :
-    (0 : Rat) < n := by
-  induction n with
-  | zero => omega
-  | succ k _ =>
-    have h : (((k + 1 : Nat)) : Rat)
-        = (k : Rat) + 1 := by simp
-    rw [h]
-    have hnn := nat_cast_nonneg k
-    grind
-
 theorem exists_nat_gt (x : Rat) :
     ∃ n : Nat, x < n := by
   by_cases hx : x < 1
@@ -211,24 +135,6 @@ theorem exists_nat_gt (x : Rat) :
     rw [h5, h3]
     grind
 
-theorem pow_nonneg_of_nonneg {r : Rat}
-    (hr : 0 ≤ r) (n : Nat) : 0 ≤ r ^ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have e : r ^ (k + 1) = r ^ k * r := by grind
-    rw [e]
-    exact Rat.mul_nonneg ih hr
-
-theorem pow_pos_of_pos {r : Rat}
-    (hr : 0 < r) (n : Nat) : 0 < r ^ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have e : r ^ (k + 1) = r ^ k * r := by grind
-    rw [e]
-    exact Rat.mul_pos ih hr
-
 theorem pow_mul_base (a b : Rat) (n : Nat) :
     (a * b) ^ n = a ^ n * b ^ n := by
   induction n with
@@ -250,7 +156,7 @@ theorem bernoulli {x : Rat} (hx : 0 ≤ x)
         = (1 + x) ^ k * (1 + x) := by grind
     have hcast : (((k + 1 : Nat)) : Rat)
         = (k : Rat) + 1 := by simp
-    have hnn := nat_cast_nonneg k
+    have hnn := Rat.natCast_nonneg (a := k)
     have hprod : 0 ≤ (k : Rat) * x * x := by
       have h1 := Rat.mul_nonneg hnn hx
       exact Rat.mul_nonneg h1 hx
@@ -272,9 +178,8 @@ theorem exists_pow_mul_gt {r E0 T : Rat}
   have hb := bernoulli hx n
   have e : (1 + (r - 1)) ^ n = r ^ n := by grind
   rw [e] at hb
-  have hnpos : (0 : Rat) ≤ n := nat_cast_nonneg n
   have hgt : T / E0 < (n : Rat) * (r - 1) := by
-    have h := (div_lt_iff_of_pos
+    have h := (Rat.div_lt_iff
       (show (0 : Rat) < r - 1 by grind)).mp hn
     grind
   have h1 : T / E0 < r ^ n := by grind
@@ -285,20 +190,20 @@ theorem exists_pow_mul_gt {r E0 T : Rat}
 
 theorem exists_pow_mul_lt {r E0 eps : Rat}
     (hr0 : 0 ≤ r) (hr1 : r < 1)
-    (hE : 0 ≤ E0) (heps : 0 < eps) :
+    (heps : 0 < eps) :
     ∃ n : Nat, r ^ n * E0 < eps := by
-  by_cases hE0 : E0 = 0
-  · exact ⟨0, by rw [hE0]; grind⟩
+  by_cases hE0 : E0 ≤ 0
+  · exact ⟨0, by grind⟩
   · have hEpos : 0 < E0 := by grind
     by_cases hr0' : r = 0
     · exact ⟨1, by rw [hr0']; grind⟩
     · have hrpos : 0 < r := by grind
       have hinv : 1 < 1 / r := by
-        rw [lt_div_iff_of_pos hrpos]
+        rw [Rat.lt_div_iff hrpos]
         grind
       obtain ⟨n, hn⟩ := exists_pow_mul_gt hinv heps
       refine ⟨n, ?_⟩
-      have hpowpos := pow_pos_of_pos hrpos n
+      have hpowpos := Rat.pow_pos (n := n) hrpos
       have hprod : r ^ n * (1 / r) ^ n = 1 := by
         have e1 : r ^ n * (1 / r) ^ n
             = (r * (1 / r)) ^ n := by
@@ -343,12 +248,12 @@ and wavenumber magnitude `k`. -/
 
 /-- Peak growth squared: negative minimum. -/
 @[expose] def growthSq (K B D : Rat) : Rat :=
-  B * B / (4 * D) - K
+  -minOmegaSq K B D
 
 /-- Signed modal drive: negative squared
 frequency. Positive drive is unstable. -/
 @[expose] def drive (K B D k : Rat) : Rat :=
-  B * k - K - D * k * k
+  -omegaSq K B D k
 
 /-- Dispersion discriminant. -/
 @[expose] def disc (K B D : Rat) : Rat :=
@@ -438,8 +343,7 @@ theorem omegaSq_zero (K B D : Rat) :
   unfold omegaSq; grind
 
 theorem drive_eq_neg_omegaSq (K B D k : Rat) :
-    drive K B D k = -omegaSq K B D k := by
-  unfold drive omegaSq; grind
+    drive K B D k = -omegaSq K B D k := rfl
 
 theorem omegaSq_complete_square
     {K B D k : Rat} (hD : D ≠ 0) :
@@ -494,8 +398,7 @@ theorem minOmegaSq_eq (K B D : Rat) :
     minOmegaSq K B D = K - B * B / (4 * D) := rfl
 
 theorem growthSq_eq_neg_min (K B D : Rat) :
-    growthSq K B D = -minOmegaSq K B D := by
-  unfold growthSq minOmegaSq; grind
+    growthSq K B D = -minOmegaSq K B D := rfl
 
 theorem drive_peak {K B D : Rat} (hD : D ≠ 0) :
     drive K B D (peakK B D) = growthSq K B D := by
@@ -503,12 +406,12 @@ theorem drive_peak {K B D : Rat} (hD : D ≠ 0) :
     growthSq_eq_neg_min]
 
 theorem omegaSq_long_wave {K B D k : Rat}
-    (_hK : 0 < K) (hB : 0 < B) (hD : 0 ≤ D)
-    (_hk0 : 0 ≤ k) (hk : k < K / B) :
+    (hB : 0 < B) (hD : 0 ≤ D)
+    (hk : k < K / B) :
     0 < omegaSq K B D k := by
   unfold omegaSq
   have h1 : B * k < K := by
-    have h := (lt_div_iff_of_pos hB).mp hk
+    have h := (Rat.lt_div_iff hB).mp hk
     grind
   have h2 : 0 ≤ D * k * k := by
     have hs := sq_nonneg k
@@ -543,15 +446,15 @@ theorem qSq_pos {K B D : Rat}
     grind) (sq_pos_of_ne (by grind : B ≠ 0))
 
 theorem minOmegaSq_eq_qSq {K B D : Rat}
-    (hK : K ≠ 0) (hB : B ≠ 0) (_hD : D ≠ 0) :
+    (hK : K ≠ 0) (hB : B ≠ 0) :
     minOmegaSq K B D = K - K / qSq K B D := by
   unfold minOmegaSq qSq
   grind
 
 theorem growthSq_eq_qSq {K B D : Rat}
-    (hK : K ≠ 0) (hB : B ≠ 0) (_hD : D ≠ 0) :
+    (hK : K ≠ 0) (hB : B ≠ 0) :
     growthSq K B D = K / qSq K B D - K := by
-  unfold growthSq qSq
+  unfold growthSq minOmegaSq qSq
   grind
 
 theorem disc_eq_qSq {K B D : Rat} (_hB : B ≠ 0) :
@@ -567,7 +470,7 @@ theorem critDispSq_pos {K B : Rat}
     (sq_pos_of_ne (by grind : B ≠ 0)) (by grind)
 
 theorem qSq_ge_one_iff {K B D : Rat}
-    (hK : 0 < K) (hB : 0 < B) (_hD : 0 < D) :
+    (hK : 0 < K) (hB : 0 < B) :
     1 ≤ qSq K B D ↔ critDispSq K B ≤ D := by
   unfold qSq critDispSq
   constructor
@@ -584,41 +487,30 @@ theorem qSq_ge_one_iff {K B D : Rat}
     grind
 
 theorem qSq_gt_one_iff {K B D : Rat}
-    (hK : 0 < K) (hB : 0 < B) (_hD : 0 < D) :
+    (hK : 0 < K) (hB : 0 < B) :
     1 < qSq K B D ↔ critDispSq K B < D := by
   unfold qSq critDispSq
   constructor
   · intro h
-    rw [lt_div_iff_of_pos
+    rw [Rat.lt_div_iff
       (sq_pos_of_ne (by grind : B ≠ 0))] at h
-    rw [div_lt_iff_of_pos (by grind : (0:Rat) < 4 * K)]
+    rw [Rat.div_lt_iff (by grind : (0:Rat) < 4 * K)]
     grind
   · intro h
-    rw [div_lt_iff_of_pos
+    rw [Rat.div_lt_iff
       (by grind : (0:Rat) < 4 * K)] at h
-    rw [lt_div_iff_of_pos
+    rw [Rat.lt_div_iff
       (sq_pos_of_ne (by grind : B ≠ 0))]
     grind
 
 theorem qSq_lt_one_iff {K B D : Rat}
-    (hK : 0 < K) (hB : 0 < B) (hD : 0 < D) :
+    (hK : 0 < K) (hB : 0 < B) :
     qSq K B D < 1 ↔ D < critDispSq K B := by
-  constructor
-  · intro h
-    by_cases hc : D < critDispSq K B
-    · exact hc
-    · have hge := (qSq_ge_one_iff hK hB hD).mpr
-        (by grind)
-      grind
-  · intro h
-    by_cases hq : qSq K B D < 1
-    · exact hq
-    · have hge := (qSq_ge_one_iff hK hB hD).mp
-        (by grind)
-      grind
+  have threshold := qSq_ge_one_iff (D := D) hK hB
+  grind
 
 theorem minOmegaSq_nonneg_iff {K B D : Rat}
-    (_hK : 0 < K) (hB : 0 < B) (hD : 0 < D) :
+    (hB : 0 < B) (hD : 0 < D) :
     0 ≤ minOmegaSq K B D ↔ 1 ≤ qSq K B D := by
   unfold minOmegaSq qSq
   constructor
@@ -639,45 +531,34 @@ theorem minOmegaSq_nonneg_iff {K B D : Rat}
     grind
 
 theorem minOmegaSq_pos_iff {K B D : Rat}
-    (_hK : 0 < K) (hB : 0 < B) (hD : 0 < D) :
+    (hB : 0 < B) (hD : 0 < D) :
     0 < minOmegaSq K B D ↔ 1 < qSq K B D := by
   unfold minOmegaSq qSq
   constructor
   · intro h
-    rw [lt_div_iff_of_pos
+    rw [Rat.lt_div_iff
       (sq_pos_of_ne (by grind : B ≠ 0))]
     have h2 : B * B / (4 * D) < K := by grind
-    rw [div_lt_iff_of_pos (by grind : (0:Rat) < 4 * D)]
+    rw [Rat.div_lt_iff (by grind : (0:Rat) < 4 * D)]
       at h2
     grind
   · intro h
-    rw [lt_div_iff_of_pos
+    rw [Rat.lt_div_iff
       (sq_pos_of_ne (by grind : B ≠ 0))] at h
     have h2 : B * B < K * (4 * D) := by grind
     have h3 : B * B / (4 * D) < K :=
-      (div_lt_iff_of_pos
+      (Rat.div_lt_iff
         (by grind : (0:Rat) < 4 * D)).mpr h2
     grind
 
 theorem minOmegaSq_neg_iff {K B D : Rat}
-    (hK : 0 < K) (hB : 0 < B) (hD : 0 < D) :
+    (hB : 0 < B) (hD : 0 < D) :
     minOmegaSq K B D < 0 ↔ qSq K B D < 1 := by
-  constructor
-  · intro h
-    by_cases hq : qSq K B D < 1
-    · exact hq
-    · have hge := (minOmegaSq_nonneg_iff hK hB hD).mpr
-        (by grind)
-      grind
-  · intro h
-    by_cases hm : minOmegaSq K B D < 0
-    · exact hm
-    · have hge := (minOmegaSq_nonneg_iff hK hB hD).mp
-        (by grind)
-      grind
+  have threshold := minOmegaSq_nonneg_iff (K := K) hB hD
+  grind
 
 theorem stable_all_iff {K B D : Rat}
-    (hK : 0 < K) (hB : 0 < B) (hD : 0 < D) :
+    (hB : 0 < B) (hD : 0 < D) :
     (∀ k : Rat, 0 ≤ k → 0 ≤ omegaSq K B D k)
       ↔ 1 ≤ qSq K B D := by
   constructor
@@ -685,15 +566,15 @@ theorem stable_all_iff {K B D : Rat}
     have hp := peakK_pos hB hD
     have hmin := h (peakK B D) (by grind)
     rw [omegaSq_peak (by grind : D ≠ 0)] at hmin
-    exact (minOmegaSq_nonneg_iff hK hB hD).mp hmin
+    exact (minOmegaSq_nonneg_iff hB hD).mp hmin
   · intro h k _
-    have hmin := (minOmegaSq_nonneg_iff hK hB hD).mpr h
+    have hmin := (minOmegaSq_nonneg_iff hB hD).mpr h
     have hle : minOmegaSq K B D ≤ omegaSq K B D k :=
       minOmegaSq_le_omegaSq hD
     grind
 
 theorem strict_stable_all_iff {K B D : Rat}
-    (hK : 0 < K) (hB : 0 < B) (hD : 0 < D) :
+    (hB : 0 < B) (hD : 0 < D) :
     (∀ k : Rat, 0 ≤ k → 0 < omegaSq K B D k)
       ↔ 1 < qSq K B D := by
   constructor
@@ -701,15 +582,15 @@ theorem strict_stable_all_iff {K B D : Rat}
     have hp := peakK_pos hB hD
     have hmin := h (peakK B D) (by grind)
     rw [omegaSq_peak (by grind : D ≠ 0)] at hmin
-    exact (minOmegaSq_pos_iff hK hB hD).mp hmin
+    exact (minOmegaSq_pos_iff hB hD).mp hmin
   · intro h k _
-    have hmin := (minOmegaSq_pos_iff hK hB hD).mpr h
+    have hmin := (minOmegaSq_pos_iff hB hD).mpr h
     have hle : minOmegaSq K B D ≤ omegaSq K B D k :=
       minOmegaSq_le_omegaSq hD
     grind
 
 theorem unstable_exists_iff {K B D : Rat}
-    (hK : 0 < K) (hB : 0 < B) (hD : 0 < D) :
+    (hB : 0 < B) (hD : 0 < D) :
     (∃ k : Rat, 0 ≤ k ∧ omegaSq K B D k < 0)
       ↔ qSq K B D < 1 := by
   constructor
@@ -718,12 +599,12 @@ theorem unstable_exists_iff {K B D : Rat}
     have hmin : minOmegaSq K B D ≤ omegaSq K B D k :=
       minOmegaSq_le_omegaSq hD
     have : minOmegaSq K B D < 0 := by grind
-    exact (minOmegaSq_neg_iff hK hB hD).mp this
+    exact (minOmegaSq_neg_iff (K := K) hB hD).mp this
   · intro h
     refine ⟨peakK B D, by
       have hp := peakK_pos hB hD; grind, ?_⟩
     rw [omegaSq_peak (by grind : D ≠ 0)]
-    exact (minOmegaSq_neg_iff hK hB hD).mpr h
+    exact (minOmegaSq_neg_iff (K := K) hB hD).mpr h
 
 theorem omegaSq_band_form {K B D k : Rat}
     (hD : D ≠ 0) :
@@ -738,102 +619,41 @@ theorem omegaSq_neg_iff_band {K B D k : Rat}
     omegaSq K B D k < 0
       ↔ (k - peakK B D) * (k - peakK B D)
         < bandHalfSq K B D := by
-  rw [omegaSq_band_form (by grind : D ≠ 0)]
-  constructor
-  · intro h
-    by_cases hc : (k - peakK B D)
-        * (k - peakK B D) < bandHalfSq K B D
-    · exact hc
-    · have hge : 0 ≤ (k - peakK B D)
-          * (k - peakK B D) - bandHalfSq K B D := by
-        grind
-      have := Rat.mul_nonneg
-        (show (0:Rat) ≤ D by grind) hge
-      grind
-  · intro h
-    have hneg : (k - peakK B D)
-        * (k - peakK B D) - bandHalfSq K B D < 0 := by
-      grind
-    have := Rat.mul_pos hD
-      (show (0:Rat) < -((
-        (k - peakK B D) * (k - peakK B D)
-        - bandHalfSq K B D)) by grind)
-    grind
+  rw [omegaSq_band_form (by grind : D ≠ 0), Rat.mul_neg_iff_of_pos_left hD]
+  grind
 
 theorem omegaSq_zero_iff_band {K B D k : Rat}
     (hD : 0 < D) :
     omegaSq K B D k = 0
       ↔ (k - peakK B D) * (k - peakK B D)
         = bandHalfSq K B D := by
-  rw [omegaSq_band_form (by grind : D ≠ 0)]
-  constructor
-  · intro h
-    by_cases hc : (k - peakK B D)
-        * (k - peakK B D) = bandHalfSq K B D
-    · exact hc
-    · have hne : (k - peakK B D)
-          * (k - peakK B D) - bandHalfSq K B D ≠ 0 := by
-        grind
-      have hprod : D * ((k - peakK B D)
-          * (k - peakK B D)
-          - bandHalfSq K B D) ≠ 0 := by
-        intro hz
-        by_cases hD0 : D = 0
-        · grind
-        · have : (k - peakK B D)
-              * (k - peakK B D)
-              - bandHalfSq K B D = 0 := by
-            have h2 := congrArg (fun x => x / D) hz
-            grind
-          grind
-      grind
-  · intro h
-    grind
+  rw [omegaSq_band_form (by grind : D ≠ 0), Rat.mul_eq_zero]
+  grind
 
 theorem omegaSq_pos_iff_band {K B D k : Rat}
     (hD : 0 < D) :
     0 < omegaSq K B D k
       ↔ bandHalfSq K B D
         < (k - peakK B D) * (k - peakK B D) := by
-  constructor
-  · intro h
-    by_cases hc : bandHalfSq K B D
-        < (k - peakK B D) * (k - peakK B D)
-    · exact hc
-    · by_cases he : (k - peakK B D)
-          * (k - peakK B D) = bandHalfSq K B D
-      · have hz := (omegaSq_zero_iff_band hD).mpr he
-        grind
-      · have hneg := (omegaSq_neg_iff_band hD).mpr
-          (show (k - peakK B D) * (k - peakK B D)
-            < bandHalfSq K B D by grind)
-        grind
-  · intro h
-    by_cases hc : 0 < omegaSq K B D k
-    · exact hc
-    · by_cases hz : omegaSq K B D k = 0
-      · have he := (omegaSq_zero_iff_band hD).mp hz
-        grind
-      · have hneg : omegaSq K B D k < 0 := by grind
-        have hb := (omegaSq_neg_iff_band hD).mp hneg
-        grind
+  rw [omegaSq_band_form (by grind : D ≠ 0), Rat.mul_pos_iff_of_pos_left hD]
+  grind
 
 theorem bandHalfSq_pos_iff {K B D : Rat}
-    (_hK : 0 < K) (hB : 0 < B) (hD : 0 < D) :
+    (hB : 0 < B) (hD : 0 < D) :
     0 < bandHalfSq K B D ↔ qSq K B D < 1 := by
   unfold bandHalfSq disc qSq
   constructor
   · intro h
-    rw [lt_div_iff_of_pos (by
+    rw [Rat.lt_div_iff (by
       have hs := sq_pos_of_ne (by grind : D ≠ 0)
       grind)] at h
-    rw [div_lt_iff_of_pos
+    rw [Rat.div_lt_iff
       (sq_pos_of_ne (by grind : B ≠ 0))]
     grind
   · intro h
-    rw [div_lt_iff_of_pos
+    rw [Rat.div_lt_iff
       (sq_pos_of_ne (by grind : B ≠ 0))] at h
-    rw [lt_div_iff_of_pos (by
+    rw [Rat.lt_div_iff (by
       have hs := sq_pos_of_ne (by grind : D ≠ 0)
       grind)]
     grind
@@ -844,14 +664,14 @@ theorem unstable_k_bounds {K B D k : Rat}
     K / B < k ∧ k < B / D := by
   unfold omegaSq at hk
   constructor
-  · rw [div_lt_iff_of_pos hB]
+  · rw [Rat.div_lt_iff hB]
     have h2 : 0 ≤ D * k * k := by
       have hs := sq_nonneg k
       have := Rat.mul_nonneg
         (show (0:Rat) ≤ D by grind) hs
       grind
     grind
-  · rw [lt_div_iff_of_pos hD]
+  · rw [Rat.lt_div_iff hD]
     by_cases hk0 : 0 < k
     · have h1 : D * k * k < B * k := by grind
       by_cases hc : k * D < B
@@ -1057,72 +877,40 @@ theorem band_roots_sum_product {K B D r1 r2 : Rat}
     (h2 : omegaSq K B D r2 = 0) (hne : r1 ≠ r2) :
     r1 + r2 = B / D ∧ r1 * r2 = K / D := by
   unfold omegaSq at h1 h2
-  constructor
-  · by_cases hc : r1 + r2 = B / D
-    · exact hc
-    · have hfactor : (r1 - r2)
-          * (D * (r1 + r2) - B) = 0 := by grind
-      have hdiff : r1 - r2 ≠ 0 := by grind
-      have hsecond : D * (r1 + r2) - B = 0 := by
-        by_cases hz : D * (r1 + r2) - B = 0
-        · exact hz
-        · have hprod : (r1 - r2)
-              * (D * (r1 + r2) - B) ≠ 0 := by
-            intro hzz
-            have h3 := congrArg
-              (fun x => x / (r1 - r2)) hzz
-            grind
-          grind
-      have : r1 + r2 = B / D := by grind
-      grind
-  · have hsum : r1 + r2 = B / D := by
-      by_cases hc : r1 + r2 = B / D
-      · exact hc
-      · have hfactor : (r1 - r2)
-            * (D * (r1 + r2) - B) = 0 := by grind
-        have hdiff : r1 - r2 ≠ 0 := by grind
-        have hsecond : D * (r1 + r2) - B = 0 := by
-          by_cases hz : D * (r1 + r2) - B = 0
-          · exact hz
-          · have hprod : (r1 - r2)
-                * (D * (r1 + r2) - B) ≠ 0 := by
-              intro hzz
-              have h3 := congrArg
-                (fun x => x / (r1 - r2)) hzz
-              grind
-            grind
-        have : r1 + r2 = B / D := by grind
-        grind
-    have hB : B = D * (r1 + r2) := by grind
-    rw [hB] at h1
-    have : D * (r1 * r2) = K := by grind
+  have hfactor : (r1 - r2) * (D * (r1 + r2) - B) = 0 := by grind
+  have hsum : D * (r1 + r2) = B := by
+    rw [Rat.mul_eq_zero] at hfactor
     grind
+  have hproduct : D * (r1 * r2) = K := by
+    rw [← hsum] at h1
+    grind
+  exact ⟨by grind, by grind⟩
 
 theorem width_elimination_iff {K B v sigma : Rat}
     (hK : 0 < K) (hB : 0 < B)
-    (hD : 0 < dispSq v sigma) :
+    :
     1 ≤ qSq K B (dispSq v sigma)
       ↔ critWidthSq K B v ≤ sigma * sigma := by
-  rw [qSq_ge_one_iff hK hB hD]
+  rw [qSq_ge_one_iff hK hB]
   unfold critWidthSq dispSq
   constructor <;> intro h <;> grind
 
 theorem width_strict_stability_iff
     {K B v sigma : Rat}
     (hK : 0 < K) (hB : 0 < B)
-    (hD : 0 < dispSq v sigma) :
+    :
     1 < qSq K B (dispSq v sigma)
       ↔ critWidthSq K B v < sigma * sigma := by
-  rw [qSq_gt_one_iff hK hB hD]
+  rw [qSq_gt_one_iff hK hB]
   unfold critWidthSq dispSq
   constructor <;> intro h <;> grind
 
 theorem width_unstable_iff {K B v sigma : Rat}
     (hK : 0 < K) (hB : 0 < B)
-    (hD : 0 < dispSq v sigma) :
+    :
     qSq K B (dispSq v sigma) < 1
       ↔ sigma * sigma < critWidthSq K B v := by
-  rw [qSq_lt_one_iff hK hB hD]
+  rw [qSq_lt_one_iff hK hB]
   unfold critWidthSq dispSq
   constructor <;> intro h <;> grind
 
@@ -1139,25 +927,25 @@ theorem marginal_at_critical_width
           0 ≤ omegaSq K B (dispSq v sigma) k := by
   have hge : critWidthSq K B v ≤ sigma * sigma := by
     grind
-  have hqge := (width_elimination_iff hK hB hD).mpr hge
+  have hqge := (width_elimination_iff hK hB).mpr hge
   have hnotlt : ¬ 1 < qSq K B (dispSq v sigma) := by
     intro hlt
-    have := (width_strict_stability_iff hK hB hD).mp hlt
+    have := (width_strict_stability_iff hK hB).mp hlt
     grind
   have hq : qSq K B (dispSq v sigma) = 1 := by grind
   have hmin : minOmegaSq K B (dispSq v sigma) = 0 := by
-    have hge2 := (minOmegaSq_nonneg_iff hK hB hD).mpr
+    have hge2 := (minOmegaSq_nonneg_iff (K := K) hB hD).mpr
       (by grind)
     have hnotpos :
         ¬ 0 < minOmegaSq K B (dispSq v sigma) := by
       intro hp
-      have := (minOmegaSq_pos_iff hK hB hD).mp hp
+      have := (minOmegaSq_pos_iff hB hD).mp hp
       grind
     grind
   refine ⟨hq, hmin, ?_, ?_⟩
   · rw [omegaSq_peak (by grind : dispSq v sigma ≠ 0)]
     exact hmin
-  · exact (stable_all_iff hK hB hD).mpr (by grind)
+  · exact (stable_all_iff (K := K) hB hD).mpr (by grind)
 
 theorem critWidthSq_pos_of_sharp_unstable
     {K B v : Rat} (hK : 0 < K) (hB : 0 < B)
@@ -1165,7 +953,7 @@ theorem critWidthSq_pos_of_sharp_unstable
     (hsharp : qSq K B (v * v) < 1) :
     0 < critWidthSq K B v := by
   have hD : 0 < v * v := sq_pos_of_ne (by grind)
-  have hlt := (qSq_lt_one_iff hK hB hD).mp hsharp
+  have hlt := (qSq_lt_one_iff hK hB).mp hsharp
   unfold critWidthSq
   grind
 
@@ -1177,8 +965,6 @@ theorem disk_profile_exact
     (hK : 0 < K)
     (hB : 0 < B)
     (hv : 0 < v)
-    (_hs : 0 ≤ sigma)
-    (hk : 0 ≤ k)
     :
     dispSq v sigma = v * v + sigma * sigma
       ∧ v * v ≤ dispSq v sigma
@@ -1198,15 +984,13 @@ theorem disk_profile_exact
     omegaSq_zero K B _, drive_eq_neg_omegaSq K B _ k,
     rfl, ?_, ?_⟩
   · intro hkle
-    exact omegaSq_long_wave hK hB
-      (by grind) hk hkle
+    exact omegaSq_long_wave hB (by grind) hkle
   · intro hkge
     exact omegaSq_short_wave hK hB hD hkge
 
 /-- Main: dispersion_minimum. -/
 theorem dispersion_minimum
     {K B D k : Rat}
-    (_hK : 0 < K)
     (hB : 0 < B)
     (hD : 0 < D)
     :
@@ -1250,15 +1034,15 @@ theorem stability_threshold
           ↔ 1 < qSq K B D)
       ∧ ((∃ k : Rat, 0 ≤ k ∧ omegaSq K B D k < 0)
           ↔ qSq K B D < 1) := by
-  exact ⟨qSq_ge_one_iff hK hB hD,
-    qSq_gt_one_iff hK hB hD,
-    qSq_lt_one_iff hK hB hD,
-    minOmegaSq_nonneg_iff hK hB hD,
-    minOmegaSq_pos_iff hK hB hD,
-    minOmegaSq_neg_iff hK hB hD,
-    stable_all_iff hK hB hD,
-    strict_stable_all_iff hK hB hD,
-    unstable_exists_iff hK hB hD⟩
+  exact ⟨qSq_ge_one_iff hK hB,
+    qSq_gt_one_iff hK hB,
+    qSq_lt_one_iff hK hB,
+    minOmegaSq_nonneg_iff hB hD,
+    minOmegaSq_pos_iff hB hD,
+    minOmegaSq_neg_iff (K := K) hB hD,
+    stable_all_iff (K := K) hB hD,
+    strict_stable_all_iff (K := K) hB hD,
+    unstable_exists_iff (K := K) hB hD⟩
 
 /-- Main: unstable_band. -/
 theorem unstable_band
@@ -1284,7 +1068,7 @@ theorem unstable_band
   exact ⟨omegaSq_neg_iff_band hD,
     omegaSq_zero_iff_band hD,
     omegaSq_pos_iff_band hD,
-    bandHalfSq_pos_iff hK hB hD,
+    bandHalfSq_pos_iff hB hD,
     fun hk => unstable_k_bounds hK hB hD hk,
     omegaSq_band_form (by grind)⟩
 
@@ -1342,10 +1126,8 @@ theorem cross_readout_consistency
     recoveredDispSqMin_min (by grind) (by grind),
     ?_, peak_min_relation (by grind),
     qSq_peak_relation (by grind) (by grind),
-    minOmegaSq_eq_qSq (by grind) (by grind)
-      (by grind),
-    growthSq_eq_qSq (by grind) (by grind)
-      (by grind),
+    minOmegaSq_eq_qSq (by grind) (by grind),
+    growthSq_eq_qSq (by grind) (by grind),
     hroots.1, hroots.2⟩
   rw [hDeq]
   exact recoveredWidthSq_dispSq v sigma
@@ -1356,7 +1138,6 @@ theorem width_elimination
     (hK : 0 < K)
     (hB : 0 < B)
     (hv : 0 < v)
-    (_hs : 0 ≤ sigma)
     :
     (1 ≤ qSq K B (dispSq v sigma)
       ↔ critWidthSq K B v ≤ sigma * sigma)
@@ -1373,9 +1154,9 @@ theorem width_elimination
           0 < critWidthSq K B v) := by
   have hD : 0 < dispSq v sigma :=
     dispSq_pos_of_v_ne (by grind)
-  refine ⟨width_elimination_iff hK hB hD,
-    width_strict_stability_iff hK hB hD,
-    width_unstable_iff hK hB hD, ?_, ?_⟩
+  refine ⟨width_elimination_iff hK hB,
+    width_strict_stability_iff hK hB,
+    width_unstable_iff hK hB, ?_, ?_⟩
   · intro hcrit
     have h := marginal_at_critical_width
       hK hB hD hcrit

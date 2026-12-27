@@ -10,7 +10,7 @@ public import LeanPool.ToomreDiskInterface.Evolution
 
 /-! # Toomre disk interface: attainment
 
-Tolerance attainment by width, exact marginal
+Tolerance attainment by increments to squared dispersion, exact marginal
 attainment only at the critical width squared,
 finite-arrival obstructions, and driven
 attainment of declared peak, minimum, and
@@ -29,38 +29,15 @@ theorem exists_widthSq_stable {K B v : Rat}
       ∧ 1 ≤ qSq K B (v * v + w)
       ∧ ∀ k : Rat, 0 ≤ k →
           0 ≤ omegaSq K B (v * v + w) k := by
-  by_cases hc : critDispSq K B ≤ v * v
-  · refine ⟨0, by grind, ?_, ?_⟩
-    · have hD : 0 < v * v + 0 := by
-        have := sq_pos_of_ne (show v ≠ 0 by grind)
-        grind
-      exact (qSq_ge_one_iff hK hB hD).mpr
-        (show critDispSq K B ≤ v * v + 0 by grind)
-    · have hD : 0 < v * v + 0 := by
-        have := sq_pos_of_ne (show v ≠ 0 by grind)
-        grind
-      have hq : 1 ≤ qSq K B (v * v + 0) :=
-        (qSq_ge_one_iff hK hB hD).mpr
-          (show critDispSq K B ≤ v * v + 0 by grind)
-      exact (stable_all_iff hK hB hD).mpr hq
-  · refine ⟨critDispSq K B - v * v, by grind, ?_, ?_⟩
-    · have hD : 0 < v * v
-          + (critDispSq K B - v * v) := by
-        have := critDispSq_pos hK hB
-        grind
-      exact (qSq_ge_one_iff hK hB hD).mpr
-        (show critDispSq K B
-          ≤ v * v + (critDispSq K B - v * v) by grind)
-    · have hD : 0 < v * v
-          + (critDispSq K B - v * v) := by
-        have := critDispSq_pos hK hB
-        grind
-      have hq : 1 ≤ qSq K B
-          (v * v + (critDispSq K B - v * v)) :=
-        (qSq_ge_one_iff hK hB hD).mpr
-          (show critDispSq K B
-            ≤ v * v + (critDispSq K B - v * v) by grind)
-      exact (stable_all_iff hK hB hD).mpr hq
+  let increment := max 0 (critDispSq K B - v * v)
+  have hn : 0 ≤ increment := by grind
+  have hD : 0 < v * v + increment := by
+    have hsharp := Rat.mul_pos hv hv
+    grind
+  have hcrit : critDispSq K B ≤ v * v + increment := by
+    grind
+  have hq := (qSq_ge_one_iff hK hB).2 hcrit
+  exact ⟨increment, hn, hq, (stable_all_iff (K := K) hB hD).2 hq⟩
 
 theorem exists_widthSq_min_above {K B v T : Rat}
     (hB : 0 < B) (hT : T < K) :
@@ -80,7 +57,7 @@ theorem exists_widthSq_min_above {K B v T : Rat}
     have hfrac : B * B
           / (4 * (v * v + (B * B / (4 * (K - T)) + 1)))
         < K - T := by
-      rw [div_lt_iff_of_pos (by grind)]
+      rw [Rat.div_lt_iff (by grind)]
       have hgt : B * B / (4 * (K - T))
           < v * v + (B * B / (4 * (K - T)) + 1) := by
         have hs := sq_nonneg v
@@ -88,7 +65,7 @@ theorem exists_widthSq_min_above {K B v T : Rat}
         · rw [hv]; grind
         · have hp := sq_pos_of_ne hv
           grind
-      have h := (div_lt_iff_of_pos
+      have h := (Rat.div_lt_iff
         (show (0:Rat) < 4 * (K - T) by grind)).mp hgt
       grind
     grind
@@ -108,14 +85,14 @@ theorem exists_widthSq_peak_below {B v eps : Rat}
       have hs := sq_nonneg v
       grind
     unfold peakK
-    rw [div_lt_iff_of_pos (by grind)]
+    rw [Rat.div_lt_iff (by grind)]
     have hgt : B / (2 * eps)
         < v * v + (B / (2 * eps) + 1) := by
       by_cases hv : v = 0
       · rw [hv]; grind
       · have hp := sq_pos_of_ne hv
         grind
-    have h := (div_lt_iff_of_pos
+    have h := (Rat.div_lt_iff
       (show (0:Rat) < 2 * eps by grind)).mp hgt
     grind
 
@@ -133,18 +110,18 @@ theorem exists_widthSq_growth_below {K B v eps : Rat}
           (sq_pos_of_ne (by grind : B ≠ 0)) (by grind)
       have hs := sq_nonneg v
       grind
-    unfold growthSq
+    unfold growthSq minOmegaSq
     have hfrac : B * B
           / (4 * (v * v + (B * B / (4 * (K + eps)) + 1)))
         < K + eps := by
-      rw [div_lt_iff_of_pos (by grind)]
+      rw [Rat.div_lt_iff (by grind)]
       have hgt : B * B / (4 * (K + eps))
           < v * v + (B * B / (4 * (K + eps)) + 1) := by
         by_cases hv : v = 0
         · rw [hv]; grind
         · have hp := sq_pos_of_ne hv
           grind
-      have h := (div_lt_iff_of_pos
+      have h := (Rat.div_lt_iff
         (show (0:Rat) < 4 * (K + eps) by grind)).mp hgt
       grind
     grind
@@ -158,11 +135,11 @@ theorem marginal_iff_widthSq {K B v sigma : Rat}
   constructor
   · intro hq
     have hge : critDispSq K B ≤ dispSq v sigma :=
-      (qSq_ge_one_iff hK hB hD).mp (by grind)
+      (qSq_ge_one_iff hK hB).mp (by grind)
     have hle : dispSq v sigma ≤ critDispSq K B := by
       by_cases hc : critDispSq K B < dispSq v sigma
       · have hgt : 1 < qSq K B (dispSq v sigma) :=
-          (qSq_gt_one_iff hK hB hD).mpr hc
+          (qSq_gt_one_iff hK hB).mpr hc
         grind
       · grind
     unfold critWidthSq
@@ -187,7 +164,7 @@ theorem no_marginal_of_sharp_strict {K B v : Rat}
           qSq K B (dispSq v sigma) ≠ 1 := by
   have hD : 0 < v * v := sq_pos_of_ne (by grind)
   have hcrit : critDispSq K B < v * v :=
-    (qSq_gt_one_iff hK hB hD).mp hsharp
+    (qSq_gt_one_iff hK hB).mp hsharp
   constructor
   · unfold critWidthSq; grind
   · intro sigma hq
@@ -215,7 +192,7 @@ theorem energyAt_pos {h drv E0 : Rat}
     (hfac : 0 < ampFactor h drv) (hE : 0 < E0)
     (n : Nat) : 0 < energyAt h drv E0 n := by
   unfold energyAt
-  exact Rat.mul_pos (pow_pos_of_pos hfac n) hE
+  exact Rat.mul_pos (Rat.pow_pos (n := n) hfac) hE
 
 theorem driven_dispSq {v Dstar : Rat}
     (hD : v * v < Dstar) :
@@ -248,10 +225,6 @@ theorem driven_min {K B v m : Rat}
           ↔ v * v ≤ recoveredDispSqMin K B m)
       ∧ ∀ D : Rat, 0 < D → minOmegaSq K B D = m →
           D = recoveredDispSqMin K B m := by
-  have hD : 0 < recoveredDispSqMin K B m := by
-    unfold recoveredDispSqMin
-    exact div_pos_of_pos_of_pos
-      (sq_pos_of_ne (by grind : B ≠ 0)) (by grind)
   refine ⟨?_, by grind, ?_⟩
   · have hBB : B * B ≠ 0 := by
       have hp := sq_pos_of_ne (show B ≠ 0 by grind)
@@ -279,7 +252,7 @@ theorem div_eq_iff_of_pos {a b c : Rat}
 
 
 theorem driven_qSq {K B v q : Rat}
-    (hK : 0 < K) (hB : 0 < B) (_hq : 0 < q) :
+    (hK : 0 < K) (hB : 0 < B) :
     qSq K B (q * B * B / (4 * K)) = q
       ∧ (0 ≤ q * B * B / (4 * K) - v * v
           ↔ v * v ≤ q * B * B / (4 * K))
@@ -363,7 +336,6 @@ theorem driven_attainment
     (hB : 0 < B)
     (hp : 0 < p)
     (hm : m < K)
-    (hq : 0 < q)
     :
     peakK B (recoveredDispSqPeak B p) = p
       ∧ minOmegaSq K B (recoveredDispSqMin K B m) = m
@@ -382,7 +354,7 @@ theorem driven_attainment
           D = q * B * B / (4 * K)) := by
   have hpeak := driven_peak hB hp (v := v)
   have hmin := driven_min hB hm (v := v)
-  have hqSq := driven_qSq hK hB hq (v := v)
+  have hqSq := driven_qSq hK hB (v := v) (q := q)
   exact ⟨hpeak.1, hmin.1, hqSq.1,
     hpeak.2.1, hmin.2.1, hqSq.2.1,
     hpeak.2.2, hmin.2.2, hqSq.2.2⟩

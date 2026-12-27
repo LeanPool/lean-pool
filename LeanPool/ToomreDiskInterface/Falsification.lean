@@ -6,7 +6,8 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.ToomreDiskInterface.Regimes
+public import LeanPool.ToomreDiskInterface.Evolution
+public import LeanPool.ToomreDiskInterface.Interval
 
 /-! # Toomre disk interface: falsification
 
@@ -65,11 +66,11 @@ theorem zero_wavenumber_blind {K B D1 D2 : Rat} :
   unfold omegaSq; grind
 
 theorem kill_stable_but_unstable {K B D k : Rat}
-    (hK : 0 < K) (hB : 0 < B) (hD : 0 < D)
+    (hB : 0 < B) (hD : 0 < D)
     (hq : 1 ≤ qSq K B D) :
     ¬ omegaSq K B D k < 0 := by
   intro hneg
-  have hstable := (stable_all_iff hK hB hD).mpr hq
+  have hstable := (stable_all_iff (K := K) hB hD).mpr hq
   have hk : 0 ≤ k ∨ k < 0 := by grind
   rcases hk with hk | hk
   · have h := hstable k hk
@@ -78,7 +79,7 @@ theorem kill_stable_but_unstable {K B D k : Rat}
         ≤ omegaSq K B D k :=
       minOmegaSq_le_omegaSq hD
     have hmin_nonneg : 0 ≤ minOmegaSq K B D :=
-      (minOmegaSq_nonneg_iff hK hB hD).mpr hq
+      (minOmegaSq_nonneg_iff hB hD).mpr hq
     grind
 
 theorem kill_min_claim {K B D k m : Rat}
@@ -105,17 +106,10 @@ theorem kill_width_above_critical
   have hD : 0 < dispSq v sigma :=
     dispSq_pos_of_v_ne (by grind)
   have hq : 1 ≤ qSq K B (dispSq v sigma) := by
-    apply (qSq_ge_one_iff hK hB hD).mpr
+    apply (qSq_ge_one_iff hK hB).mpr
     unfold dispSq critWidthSq at *
     grind
-  exact kill_stable_but_unstable hK hB hD hq
-
-theorem kill_unstable_outside_bounds
-    {K B D k : Rat}
-    (hK : 0 < K) (hB : 0 < B) (hD : 0 < D)
-    (hneg : omegaSq K B D k < 0) :
-    K / B < k ∧ k < B / D := by
-  exact unstable_k_bounds hK hB hD hneg
+  exact kill_stable_but_unstable hB hD hq
 
 theorem kill_band_sign_mismatch {K B D k : Rat}
     (hD : 0 < D) :
@@ -127,30 +121,6 @@ theorem kill_band_sign_mismatch {K B D k : Rat}
           < (k - peakK B D) * (k - peakK B D)) := by
   exact ⟨omegaSq_neg_iff_band hD,
     omegaSq_pos_iff_band hD⟩
-
-theorem kill_energy_ratio {h drv E0 : Rat}
-    (n : Nat) :
-    energyAt h drv E0 (n + 1)
-      = ampFactor h drv * energyAt h drv E0 n := by
-  exact energyAt_succ h drv E0 n
-
-theorem kill_common_width_disjoint
-    {B1 B2 v1 v2 sigma lo1 hi1 lo2 hi2 : Rat}
-    (hB1 : 0 < B1) (hB2 : 0 < B2)
-    (hv1 : 0 < v1) (hv2 : 0 < v2)
-    (hlo1 : 0 < lo1) (hlo2 : 0 < lo2)
-    (h1lo : lo1 ≤ peakK B1 (dispSq v1 sigma))
-    (h1hi : peakK B1 (dispSq v1 sigma) ≤ hi1)
-    (h2lo : lo2 ≤ peakK B2 (dispSq v2 sigma))
-    (h2hi : peakK B2 (dispSq v2 sigma) ≤ hi2) :
-    ¬ (recoveredWidthSqPeak B1 v1 lo1
-          < recoveredWidthSqPeak B2 v2 hi2
-        ∨ recoveredWidthSqPeak B2 v2 lo2
-          < recoveredWidthSqPeak B1 v1 hi1) := by
-  intro hdisj
-  exact disjoint_width_intervals_falsify
-    hB1 hB2 hv1 hv2 hlo1 hlo2
-    h1lo h1hi h2lo h2hi hdisj
 
 /-! ## Falsification mains -/
 
@@ -177,7 +147,6 @@ theorem degeneracy_obstruction
 /-- Main: falsification_kill_criteria. -/
 theorem falsification_kill_criteria
     {K B v sigma k m h drv E0 : Rat}
-    (hK : 0 < K)
     (hB : 0 < B)
     (hv : 0 < v)
     (hq : 1 ≤ qSq K B (dispSq v sigma))
@@ -198,11 +167,11 @@ theorem falsification_kill_criteria
           = ampFactor h drv * energyAt h drv E0 n := by
   have hD : 0 < dispSq v sigma :=
     dispSq_pos_of_v_ne (by grind)
-  exact ⟨kill_stable_but_unstable hK hB hD hq,
+  exact ⟨kill_stable_but_unstable hB hD hq,
     kill_min_claim hD hm,
     kill_peak_min_mismatch hB hD,
     (kill_band_sign_mismatch hD).1,
-    kill_energy_ratio n⟩
+    energyAt_succ h drv E0 n⟩
 
 /-- Main: capstone_toomre_disk_interface. -/
 theorem capstone_toomre_disk_interface
@@ -210,7 +179,6 @@ theorem capstone_toomre_disk_interface
     (hK : 0 < K)
     (hB : 0 < B)
     (hv : 0 < v)
-    (_hs : 0 ≤ sigma)
     :
     omegaSq K B (dispSq v sigma) k
         = minOmegaSq K B (dispSq v sigma)
@@ -241,24 +209,24 @@ theorem capstone_toomre_disk_interface
             0 ≤ omegaSq K B (dispSq v sigma) j := by
     constructor
     · intro hw
-      have hq := (width_elimination_iff hK hB hD).mpr hw
-      exact (stable_all_iff hK hB hD).mpr hq
+      have hq := (width_elimination_iff hK hB).mpr hw
+      exact (stable_all_iff (K := K) hB hD).mpr hq
     · intro hstable
-      have hq := (stable_all_iff hK hB hD).mp hstable
-      exact (width_elimination_iff hK hB hD).mp hq
+      have hq := (stable_all_iff (K := K) hB hD).mp hstable
+      exact (width_elimination_iff hK hB).mp hq
   have hunstable_iff :
       sigma * sigma < critWidthSq K B v
         ↔ ∃ j : Rat, 0 ≤ j ∧
             omegaSq K B (dispSq v sigma) j < 0 := by
     constructor
     · intro hw
-      have hq := (width_unstable_iff hK hB hD).mpr hw
-      exact (unstable_exists_iff hK hB hD).mpr hq
+      have hq := (width_unstable_iff hK hB).mpr hw
+      exact (unstable_exists_iff (K := K) hB hD).mpr hq
     · intro hex
-      have hq := (unstable_exists_iff hK hB hD).mp hex
-      exact (width_unstable_iff hK hB hD).mp hq
+      have hq := (unstable_exists_iff (K := K) hB hD).mp hex
+      exact (width_unstable_iff hK hB).mp hq
   exact ⟨omegaSq_complete_square (by grind),
-    qSq_ge_one_iff hK hB hD,
+    qSq_ge_one_iff hK hB,
     hstable_iff, hunstable_iff,
     recoveredDispSqPeak_peak (by grind) (by grind),
     recoveredDispSqMin_min (by grind) (by grind),

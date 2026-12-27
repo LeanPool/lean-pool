@@ -27,7 +27,7 @@ public section
 /-- Width squared recovered from a peak readout. -/
 @[expose] def recoveredWidthSqPeak
     (B v p : Rat) : Rat :=
-  recoveredDispSqPeak B p - v * v
+  recoveredWidthSq (recoveredDispSqPeak B p) v
 
 theorem recoveredDispSqPeak_pos {B p : Rat}
     (hB : 0 < B) (hp : 0 < p) :
@@ -86,7 +86,7 @@ theorem dispSq_bounds_of_peak_interval
     exact h
 
 theorem peak_interval_endpoints_attained
-    {B lo hi : Rat} (_hlo : 0 < lo) (hhi : lo ≤ hi) :
+    {B lo hi : Rat} (hhi : lo ≤ hi) :
     (∃ p : Rat, lo ≤ p ∧ p ≤ hi
       ∧ recoveredDispSqPeak B p
         = recoveredDispSqPeak B hi)
@@ -182,7 +182,7 @@ theorem widthSq_bounds_of_peak_interval
     dispSq_pos_of_v_ne (by grind)
   have h := dispSq_bounds_of_peak_interval
     hB hD hlo hlo_le hhi_le
-  unfold recoveredWidthSqPeak dispSq at *
+  unfold recoveredWidthSqPeak recoveredWidthSq dispSq at *
   constructor <;> grind
 
 theorem readout_bounds_of_widthSq_interval
@@ -200,7 +200,6 @@ theorem readout_bounds_of_widthSq_interval
       ∧ qSq K B (v * v + lo) ≤ qSq K B D
       ∧ qSq K B D ≤ qSq K B (v * v + hi) := by
   have hD : 0 < D := by grind
-  have hhiD : 0 < v * v + hi := by grind
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · by_cases he : D = v * v + hi
     · rw [he]
@@ -293,8 +292,7 @@ theorem interval_peak_bounds
   have hbounds := dispSq_bounds_of_peak_interval
     hB hD hlo hlo_le hhi_le
   have hhi : lo ≤ hi := by grind
-  have hend := @peak_interval_endpoints_attained B lo hi
-    hlo hhi
+  have hend := @peak_interval_endpoints_attained B lo hi hhi
   refine ⟨hbounds.1, hbounds.2, ?_, hend.1, hend.2⟩
   exact recoveredDispSqPeak_span
     (by grind) (by grind)
