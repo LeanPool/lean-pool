@@ -64,7 +64,9 @@ provenance_evidence: >-
   Kai wrote most of the Lean proofs. Joe Bolle provided the research
   direction, design, and review and is responsible for the submission.
   The original Apache-2.0 Lean source is pinned. The paper and C19Core
-  provide background, and the one-sided coefficient laws reuse BounceInterface.
+  provide context. The paper gives qualitative scattering background.
+  The rational impedances and one-site shift are choices of this model.
+  The one-sided coefficient laws reuse BounceInterface.
 
 main_declarations:
   - LeanPool.CoupledWaveReflection.evolution_linear_reversible
@@ -89,10 +91,15 @@ main_results:
       The coupled evolution is linear and reversible: superposition and scaling through iterated steps, zero fixed, explicit inverse step and inverse evolution.
   - declaration: LeanPool.CoupledWaveReflection.finite_propagation_arrival
     informal: >-
-      Support expands at most one site per step; incoming fields are pure shifts; outgoing fields carry exactly the interface output of the incoming amplitudes from the corresponding site; no outgoing signal before arrival.
+      Support advances at most one site per step. The incoming fields shift
+      toward the interface and the outgoing fields carry its output from
+      the corresponding incident site. Both outgoing fields are zero at
+      step t if they start at zero and both incoming fields vanish below t.
   - declaration: LeanPool.CoupledWaveReflection.segment_energy_balance
     informal: >-
-      One step changes segment energy by exactly the far-edge boundary terms, the interface contributing nothing; a segment containing the support conserves energy through iterated evolution.
+      At positive impedances the change in segment energy is the signed
+      far-edge flux. If the initial support is within sites 0 through N
+      and N + t <= n, the segment through site n conserves energy through t steps.
   - declaration: LeanPool.CoupledWaveReflection.interface_continuity_unique
     informal: >-
       At each scattering event, the incoming amplitudes determine the unique outgoing pair matching pressure and velocity. The step matches pre-step incoming values with post-step outgoing values.
@@ -122,10 +129,19 @@ main_results:
       Steady two-sided stream is a fixed point of the coupled evolution with continuous pressure, velocity, and flux, carrying the derived amplitudes.
   - declaration: LeanPool.CoupledWaveReflection.packet_reflection_attained
     informal: >-
-      Incident spike translates without outgoing signal until arrival, then the evolved state is exactly the reflected and transmitted spikes; general profiles attain the same ratios; packet energy conserved.
+      At positive impedances the single left-incident spike becomes the
+      reflected and transmitted spikes and their combined segment energy
+      equals the incident segment energy. For a general left-incident
+      profile the theorem gives the reflected and transmitted amplitudes
+      site by site.
   - declaration: LeanPool.CoupledWaveReflection.falsification_kill_criteria
     informal: >-
-      Inside the specified model only: reflected/transmitted energy exceeding incident, wrong-sign reflection, coefficients out of range, early signal, and energy jumps unequal to boundary flux are impossible in evolved states. Not a physical measurement claim.
+      At positive impedances neither one-sided output energy exceeds the
+      incident energy. For positive left incidence, the sign of the
+      reflected amplitude determines the impedance ordering. The reflection
+      coefficient is strictly below one and the transmission coefficient
+      is positive. For a left spike at site n, both outgoing fields are zero
+      at every step t <= n. Segment energy changes by the stated boundary flux.
   - declaration: LeanPool.CoupledWaveReflection.capstone_coupled_wave_reflection
     informal: >-
       Capstone: attained scattering, flux and energy conservation, a zero reflection coefficient exactly at matched impedances, sign regime, and ratio identifiability. Candidate only.

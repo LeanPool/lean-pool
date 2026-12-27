@@ -6,7 +6,7 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.CoupledWaveReflection.Evolution
+public import LeanPool.CoupledWaveReflection.Basic
 
 /-! # The interface law and the attained BounceInterface coefficients
 Outgoing amplitudes are the unique pair matching pressure and
@@ -84,7 +84,7 @@ theorem transCoeff_eq_one_iff {zL zR : Rat}
 theorem outL_eq_zero_of_matched {z : Rat}
     (hz : 0 < z) (a : Rat) : outL z z a 0 = 0 ∧ outR z z a 0 = a := by
   have h : z + z ≠ 0 := by grind
-  rw [outL_one_sided h, outR_one_sided h]
+  rw [outL_one_sided, outR_one_sided]
   have hr : reflCoeff z z = 0 :=
     LeanPool.BounceInterface.reflect_self z
   have ht : transCoeff z z = 1 :=
@@ -280,9 +280,6 @@ theorem rigid_limit {zL : Rat} (hL : 0 < zL)
     have hprod : 0 < (eps * zR - (2 * zL + 4 * zL)) * (zL + zR) :=
       Rat.mul_pos (by grind) hsum
     have hprod2 := Rat.mul_pos hL hR
-    have hid : eps * ((zL + zR) * (zL + zR))
-        = eps * zR * (zL + zR) + eps * zL * (zL + zR) := by
-      grind
     have hpos2 : 0 < eps * zL * (zL + zR) :=
       Rat.mul_pos (Rat.mul_pos heps hL) hsum
     have hsq := sq_nonneg zL
@@ -388,10 +385,10 @@ theorem reflection_transmission_derived :
         ∧ reflCoeffR zL zR = -reflCoeff zL zR := by
   intro zL zR hL hR a d
   have h : zL + zR ≠ 0 := by grind
-  exact ⟨outL_one_sided h a, outR_one_sided h a,
-    outR_other_sided h d, outL_other_sided h d,
-    outL_decompose h a d, outR_decompose h a d,
-    transCoeff_add_reflCoeff h, reflCoeffR_eq_neg h⟩
+  exact ⟨outL_one_sided a, outR_one_sided a,
+    outR_other_sided d, outL_other_sided d,
+    outL_decompose a d, outR_decompose a d,
+    transCoeff_add_reflCoeff h, reflCoeffR_eq_neg⟩
 
 /-- Main: energy flux through the interface is conserved:
 net flux lost by the left medium equals net flux gained by the right, outgoing
@@ -423,7 +420,7 @@ theorem no_reflection_iff_matched :
   have h : zL + zR ≠ 0 := by grind
   refine ⟨reflCoeff_eq_zero_iff hL hR,
     transCoeff_eq_one_iff hL hR, fun ⟨h0, ha⟩ => ?_, fun heq => ?_⟩
-  · rw [outL_one_sided h] at h0
+  · rw [outL_one_sided] at h0
     have hc : reflCoeff zL zR = 0 := by
       cases Rat.mul_eq_zero.mp h0 with
       | inl h1 => exact h1

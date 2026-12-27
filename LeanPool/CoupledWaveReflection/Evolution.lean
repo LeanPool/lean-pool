@@ -88,31 +88,31 @@ theorem invEvolve_evolve {zL zR : Rat}
 
 /-! ## Superposition through iterated evolution -/
 theorem evolve_zeroState {zL zR : Rat}
-    (h : zL + zR ≠ 0) : ∀ t : Nat, evolve zL zR t zeroState = zeroState := by
+    : ∀ t : Nat, evolve zL zR t zeroState = zeroState := by
   intro t
   induction t with
   | zero => rfl
   | succ t ih =>
-    rw [evolve_succ, ih, step_zeroState h]
+    rw [evolve_succ, ih, step_zeroState]
 
 theorem evolve_addState {zL zR : Rat}
-    (h : zL + zR ≠ 0) (s u : WaveState) : ∀ t : Nat,
+    (s u : WaveState) : ∀ t : Nat,
       evolve zL zR t (addState s u) = addState (evolve zL zR t s)
             (evolve zL zR t u) := by
   intro t
   induction t with
   | zero => rfl
   | succ t ih =>
-    rw [evolve_succ, ih, step_addState h, evolve_succ, evolve_succ]
+    rw [evolve_succ, ih, step_addState, evolve_succ, evolve_succ]
 
 theorem evolve_scaleState {zL zR : Rat}
-    (h : zL + zR ≠ 0) (k : Rat) (s : WaveState) : ∀ t : Nat,
+    (k : Rat) (s : WaveState) : ∀ t : Nat,
       evolve zL zR t (scaleState k s) = scaleState k (evolve zL zR t s) := by
   intro t
   induction t with
   | zero => rfl
   | succ t ih =>
-    rw [evolve_succ, ih, step_scaleState h, evolve_succ]
+    rw [evolve_succ, ih, step_scaleState, evolve_succ]
 
 /-! ## Explicit field formulas under evolution
 Incoming fields are pure shifts toward the interface. Outgoing fields are
@@ -211,8 +211,7 @@ theorem step_bounded {zL zR : Rat} {s : WaveState}
     {N : Nat} (hs : BoundedSupport s N) :
     BoundedSupport (step zL zR s) (N + 1) := by
   intro i hi
-  obtain ⟨a1, a2, a3, a4⟩ := hs i (by omega)
-  obtain ⟨b1, _, b3, b4⟩ := hs (i + 1) (by omega)
+  obtain ⟨b1, _, _, b4⟩ := hs (i + 1) (by omega)
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [step_lr]; exact b1
   · cases i with
@@ -277,6 +276,23 @@ terms cancel by `scattering_energy`: the interface neither creates nor
 destroys energy, at every step of the evolution.
 -/
 
+private theorem shifted_segment_sum
+    (incoming outgoing shifted : Nat → Rat) (n : Nat)
+    (hshift : ∀ i, shifted (i + 1) = outgoing i) :
+    segSum (fun i => incoming (i + 1) + shifted i) (n + 1)
+      = segSum (fun i => incoming i + outgoing i) (n + 1)
+        + incoming (n + 1) - outgoing n + (shifted 0 - incoming 0) := by
+  have hcons : segSum shifted (n + 1) = shifted 0 + segSum outgoing n := by
+    rw [← segSum_cons]
+    apply congrArg (fun f => segSum f (n + 1))
+    funext i
+    cases i with
+    | zero => rfl
+    | succ i => exact hshift i
+  rw [segSum_add, segSum_add, segSum_shift, hcons,
+    segSum_succ incoming (n + 1), segSum_succ outgoing n]
+  grind
+
 theorem segEnergy_step {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) (s : WaveState)
     (n : Nat) : segEnergy zL zR (step zL zR s) (n + 1)
@@ -285,115 +301,19 @@ theorem segEnergy_step {zL zR : Rat}
         - (s.ll n * s.ll n) / zL
         - (s.rr n * s.rr n) / zR := by
   have hscat := scattering_energy hL hR (s.lr 0) (s.rl 0)
-  have hL' : zL ≠ 0 := by grind
-  have hR' : zR ≠ 0 := by grind
-  -- Left segment sum after the step.
-  have hleft : segSum (densityL zL (step zL zR s)) (n + 1)
-      = segSum (densityL zL s) (n + 1) + (s.lr (n + 1) * s.lr (n + 1)) / zL
-        - (s.ll n * s.ll n) / zL + (outL zL zR (s.lr 0) (s.rl 0)
-            * outL zL zR (s.lr 0) (s.rl 0)
-            - s.lr 0 * s.lr 0) / zL := by
-    have hsplit : ∀ i : Nat, densityL zL (step zL zR s) i
-          = (s.lr (i + 1) * s.lr (i + 1)) / zL + ((step zL zR s).ll i
-                * (step zL zR s).ll i) / zL := by
-      intro i
-      simp only [densityL, step_lr]
-      grind
-    rw [show segSum (densityL zL (step zL zR s)) (n + 1) = segSum (fun i =>
-            (s.lr (i + 1) * s.lr (i + 1)) / zL + ((step zL zR s).ll i
-                  * (step zL zR s).ll i) / zL) (n + 1)
-        from congrArg (fun f => segSum f (n + 1))
-          (funext hsplit)]
-    rw [segSum_add]
-    have hshift : segSum
-          (fun i => (s.lr (i + 1) * s.lr (i + 1)) / zL)
-          (n + 1) = segSum (fun i => (s.lr i * s.lr i) / zL) (n + 1 + 1)
-          - (s.lr 0 * s.lr 0) / zL :=
-      segSum_shift (fun i => (s.lr i * s.lr i) / zL) (n + 1)
-    have hcons : segSum
-          (fun i => ((step zL zR s).ll i * (step zL zR s).ll i) / zL) (n + 1)
-        = (outL zL zR (s.lr 0) (s.rl 0) * outL zL zR (s.lr 0) (s.rl 0)) / zL
-            + segSum (fun i => (s.ll i * s.ll i) / zL) n := by
-      have h := segSum_cons
-        ((outL zL zR (s.lr 0) (s.rl 0) * outL zL zR (s.lr 0) (s.rl 0)) / zL)
-        (fun i => (s.ll i * s.ll i) / zL) n
-      rw [← h]
-      apply congrArg (fun f => segSum f (n + 1))
-      funext i
-      cases i with
-      | zero => rw [step_ll_zero]
-      | succ i => rw [step_ll_succ]
-    have hold : segSum (densityL zL s) (n + 1)
-        = segSum (fun i => (s.lr i * s.lr i) / zL) (n + 1)
-          + segSum (fun i => (s.ll i * s.ll i) / zL)
-              (n + 1) := by
-      rw [← segSum_add]
-      apply congrArg (fun f => segSum f (n + 1))
-      funext i
-      simp only [densityL]
-      grind
-    have hexp1 : segSum (fun i => (s.lr i * s.lr i) / zL)
-          (n + 1 + 1) = segSum (fun i => (s.lr i * s.lr i) / zL) (n + 1)
-          + (s.lr (n + 1) * s.lr (n + 1)) / zL := segSum_succ _ (n + 1)
-    have hexp2 : segSum (fun i => (s.ll i * s.ll i) / zL)
-          (n + 1) = segSum (fun i => (s.ll i * s.ll i) / zL) n
-          + (s.ll n * s.ll n) / zL := segSum_succ _ n
-    rw [hshift, hcons, hold, hexp1, hexp2]
-    grind
-  have hright : segSum (densityR zR (step zL zR s)) (n + 1)
-      = segSum (densityR zR s) (n + 1) + (s.rl (n + 1) * s.rl (n + 1)) / zR
-        - (s.rr n * s.rr n) / zR + (outR zL zR (s.lr 0) (s.rl 0)
-            * outR zL zR (s.lr 0) (s.rl 0)
-            - s.rl 0 * s.rl 0) / zR := by
-    have hsplit : ∀ j : Nat, densityR zR (step zL zR s) j
-          = (s.rl (j + 1) * s.rl (j + 1)) / zR + ((step zL zR s).rr j
-                * (step zL zR s).rr j) / zR := by
-      intro j
-      simp only [densityR, step_rl]
-      grind
-    rw [show segSum (densityR zR (step zL zR s)) (n + 1) = segSum (fun j =>
-            (s.rl (j + 1) * s.rl (j + 1)) / zR + ((step zL zR s).rr j
-                  * (step zL zR s).rr j) / zR) (n + 1)
-        from congrArg (fun f => segSum f (n + 1))
-          (funext hsplit)]
-    rw [segSum_add]
-    have hshift : segSum
-          (fun j => (s.rl (j + 1) * s.rl (j + 1)) / zR)
-          (n + 1) = segSum (fun j => (s.rl j * s.rl j) / zR) (n + 1 + 1)
-          - (s.rl 0 * s.rl 0) / zR :=
-      segSum_shift (fun j => (s.rl j * s.rl j) / zR) (n + 1)
-    have hcons : segSum
-          (fun j => ((step zL zR s).rr j * (step zL zR s).rr j) / zR) (n + 1)
-        = (outR zL zR (s.lr 0) (s.rl 0) * outR zL zR (s.lr 0) (s.rl 0)) / zR
-            + segSum (fun j => (s.rr j * s.rr j) / zR) n := by
-      have h := segSum_cons
-        ((outR zL zR (s.lr 0) (s.rl 0) * outR zL zR (s.lr 0) (s.rl 0)) / zR)
-        (fun j => (s.rr j * s.rr j) / zR) n
-      rw [← h]
-      apply congrArg (fun f => segSum f (n + 1))
-      funext j
-      cases j with
-      | zero => rw [step_rr_zero]
-      | succ j => rw [step_rr_succ]
-    have hold : segSum (densityR zR s) (n + 1)
-        = segSum (fun j => (s.rl j * s.rl j) / zR) (n + 1)
-          + segSum (fun j => (s.rr j * s.rr j) / zR)
-              (n + 1) := by
-      rw [← segSum_add]
-      apply congrArg (fun f => segSum f (n + 1))
-      funext j
-      simp only [densityR]
-      grind
-    have hexp1 : segSum (fun j => (s.rl j * s.rl j) / zR)
-          (n + 1 + 1) = segSum (fun j => (s.rl j * s.rl j) / zR) (n + 1)
-          + (s.rl (n + 1) * s.rl (n + 1)) / zR := segSum_succ _ (n + 1)
-    have hexp2 : segSum (fun j => (s.rr j * s.rr j) / zR)
-          (n + 1) = segSum (fun j => (s.rr j * s.rr j) / zR) n
-          + (s.rr n * s.rr n) / zR := segSum_succ _ n
-    rw [hshift, hcons, hold, hexp1, hexp2]
-    grind
-  simp only [segEnergy]
-  rw [hleft, hright]
+  have left := shifted_segment_sum
+    (fun i => s.lr i * s.lr i / zL) (fun i => s.ll i * s.ll i / zL)
+    (fun i => (step zL zR s).ll i * (step zL zR s).ll i / zL) n
+    (fun i => by rw [step_ll_succ])
+  have right := shifted_segment_sum
+    (fun i => s.rl i * s.rl i / zR) (fun i => s.rr i * s.rr i / zR)
+    (fun i => (step zL zR s).rr i * (step zL zR s).rr i / zR) n
+    (fun i => by rw [step_rr_succ])
+  simp only [step_ll_zero, Rat.div_def, Rat.add_comm] at left
+  simp only [step_rr_zero, Rat.div_def, Rat.add_comm] at right
+  unfold segEnergy densityL densityR
+  simp only [step_lr, step_rl, Rat.div_def, Rat.add_mul, Rat.add_comm]
+  rw [left, right]
   grind
 
 /-- Zero boundary terms give exact conservation for the
@@ -474,8 +394,8 @@ theorem evolution_linear_reversible :
         ∧ invEvolve zL zR t (evolve zL zR t s) = s := by
   intro zL zR hL hR s u k t
   have hsum : zL + zR ≠ 0 := by grind
-  exact ⟨evolve_addState hsum s u t, evolve_scaleState hsum k s t,
-    evolve_zeroState hsum t, invStep_step hL hR s, step_invStep hL hR s,
+  exact ⟨evolve_addState s u t, evolve_scaleState k s t,
+    evolve_zeroState t, invStep_step hL hR s, step_invStep hL hR s,
     invEvolve_evolve hL hR s t⟩
 
 /-- Main: finite propagation and arrival. Support expands

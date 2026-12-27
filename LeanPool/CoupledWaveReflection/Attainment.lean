@@ -6,6 +6,7 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import LeanPool.CoupledWaveReflection.Evolution
 public import LeanPool.CoupledWaveReflection.Interface
 
 /-! # Attainment: explicit evolved states
@@ -27,7 +28,7 @@ public section
 
 /-! ## Steady stream attainment -/
 theorem step_steadyState {zL zR : Rat}
-    (_h : zL + zR ≠ 0) (a d : Rat) : step zL zR (steadyState zL zR a d)
+    (a d : Rat) : step zL zR (steadyState zL zR a d)
       = steadyState zL zR a d := by
   apply WaveState.ext_fields <;> intro i
   · rfl
@@ -40,13 +41,13 @@ theorem step_steadyState {zL zR : Rat}
   · rfl
 
 theorem evolve_steadyState {zL zR : Rat}
-    (h : zL + zR ≠ 0) (a d : Rat) : ∀ t : Nat,
+    (a d : Rat) : ∀ t : Nat,
       evolve zL zR t (steadyState zL zR a d) = steadyState zL zR a d := by
   intro t
   induction t with
   | zero => rfl
   | succ t ih =>
-    rw [evolve_succ, ih, step_steadyState h]
+    rw [evolve_succ, ih, step_steadyState]
 
 theorem steady_pressure {zL zR : Rat}
     (h : zL + zR ≠ 0) (a d : Rat) (i j : Nat) :
@@ -82,7 +83,7 @@ left-going spike `B` at left site `k`, right-going spike `C` at right site
   rl := fun _ => 0
 
 theorem step_spike_succ {zL zR : Rat}
-    (_h : zL + zR ≠ 0) (A : Rat) (n : Nat) :
+    (A : Rat) (n : Nat) :
     step zL zR (spikeState A (n + 1)) = spikeState A n := by
   apply WaveState.ext_fields <;> intro i
   · rw [step_lr]
@@ -109,7 +110,7 @@ theorem step_spike_succ {zL zR : Rat}
   · rfl
 
 theorem step_spike_zero {zL zR : Rat}
-    (h : zL + zR ≠ 0) (A : Rat) : step zL zR (spikeState A 0)
+    (A : Rat) : step zL zR (spikeState A 0)
       = reflectedState (reflCoeff zL zR * A)
           (transCoeff zL zR * A) 0 := by
   apply WaveState.ext_fields <;> intro i
@@ -122,7 +123,7 @@ theorem step_spike_zero {zL zR : Rat}
         simp only [spikeState, deltaAt]; grind
       rw [h1]
       simp only [spikeState, reflectedState, deltaAt]
-      exact outL_one_sided h A
+      exact outL_one_sided A
     | succ i =>
       rw [step_ll_succ]
       simp only [spikeState, reflectedState, deltaAt]; grind
@@ -133,14 +134,14 @@ theorem step_spike_zero {zL zR : Rat}
         simp only [spikeState, deltaAt]; grind
       rw [h1]
       simp only [spikeState, reflectedState, deltaAt]
-      exact outR_one_sided h A
+      exact outR_one_sided A
     | succ i =>
       rw [step_rr_succ]
       simp only [spikeState, reflectedState, deltaAt]; grind
   · rfl
 
 theorem step_reflectedState {zL zR : Rat}
-    (_h : zL + zR ≠ 0) (B C : Rat) (k : Nat) :
+    (B C : Rat) (k : Nat) :
     step zL zR (reflectedState B C k) = reflectedState B C (k + 1) := by
   apply WaveState.ext_fields <;> intro i
   · rfl
@@ -171,7 +172,7 @@ interface, one site per step, with no outgoing signal. Induction on the
 starting distance.
 -/
 theorem evolve_spike_before {zL zR : Rat}
-    (h : zL + zR ≠ 0) (A : Rat) : ∀ n t : Nat, t ≤ n →
+    (A : Rat) : ∀ n t : Nat, t ≤ n →
       evolve zL zR t (spikeState A n) = spikeState A (n - t) := by
   intro n
   induction n with
@@ -191,25 +192,25 @@ theorem evolve_spike_before {zL zR : Rat}
         simp only [evolve_one] at h2
         rw [show 1 + t = t + 1 by omega] at h2
         exact h2
-      rw [h1, step_spike_succ h, ih t (by omega)]
+      rw [h1, step_spike_succ, ih t (by omega)]
       congr 1
       omega
 
 theorem evolve_reflectedState {zL zR : Rat}
-    (h : zL + zR ≠ 0) (B C : Rat) : ∀ k : Nat,
+    (B C : Rat) : ∀ k : Nat,
       evolve zL zR k (reflectedState B C 0) = reflectedState B C k := by
   intro k
   induction k with
   | zero => rfl
   | succ k ih =>
-    rw [evolve_succ, ih, step_reflectedState h]
+    rw [evolve_succ, ih, step_reflectedState]
 
 /-- The attained scattering state: after `n + 1 + k` steps
 the incident spike has become exactly the reflected and transmitted spikes at
 site `k` on each side.
 -/
 theorem evolve_spike_after {zL zR : Rat}
-    (h : zL + zR ≠ 0) (A : Rat) (n k : Nat) :
+    (A : Rat) (n k : Nat) :
     evolve zL zR (n + 1 + k) (spikeState A n)
       = reflectedState (reflCoeff zL zR * A)
           (transCoeff zL zR * A) k := by
@@ -219,10 +220,10 @@ theorem evolve_spike_after {zL zR : Rat}
   have h2 : evolve zL zR (n + 1) (spikeState A n)
       = reflectedState (reflCoeff zL zR * A)
           (transCoeff zL zR * A) 0 := by
-    rw [evolve_succ, evolve_spike_before h A n n (by omega)]
+    rw [evolve_succ, evolve_spike_before A n n (by omega)]
     simp only [Nat.sub_self]
-    exact step_spike_zero h A
-  rw [h1, h2, evolve_reflectedState h]
+    exact step_spike_zero A
+  rw [h1, h2, evolve_reflectedState]
 
 theorem spike_arrival_exact {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) {A : Rat} (hA : A ≠ 0)
@@ -231,11 +232,10 @@ theorem spike_arrival_exact {zL zR : Rat}
       ∧ (evolve zL zR (n + 1) (spikeState A n)).rr 0 = transCoeff zL zR * A
       ∧ (evolve zL zR (n + 1) (spikeState A n)).rr 0 ≠ 0
       ∧ (evolve zL zR (n + 1) (spikeState A n)).ll 0 = reflCoeff zL zR * A := by
-  have h : zL + zR ≠ 0 := by grind
-  have hafter := evolve_spike_after h A n 0
+  have hafter := evolve_spike_after (zL := zL) (zR := zR) A n 0
   simp only [Nat.add_zero] at hafter
   refine ⟨fun t ht => ?_, ?_, ?_, ?_⟩
-  · rw [evolve_spike_before h A n t ht]
+  · rw [evolve_spike_before A n t ht]
     exact ⟨fun i => rfl, fun j => rfl⟩
   · rw [hafter]; simp only [reflectedState, deltaAt]; grind
   · rw [hafter]
@@ -252,7 +252,7 @@ site `i` after `m + 1 + i` steps is the reflection coefficient times the
 profile value that started at site `m`, and likewise for transmission. Every
 -/
 theorem packet_profile_attained {zL zR : Rat}
-    (h : zL + zR ≠ 0) (f : Nat → Rat) (m i : Nat) :
+    (f : Nat → Rat) (m i : Nat) :
     (evolve zL zR (m + 1 + i) (packetState f)).ll i = reflCoeff zL zR * f m
       ∧ (evolve zL zR (m + 1 + i) (packetState f)).rr i
           = transCoeff zL zR * f m := by
@@ -261,17 +261,17 @@ theorem packet_profile_attained {zL zR : Rat}
   · have h1 : (packetState f).lr m = f m := rfl
     have h2 : (packetState f).rl m = 0 := rfl
     rw [h1, h2]
-    exact outL_one_sided h _
+    exact outL_one_sided _
   · have h1 : (packetState f).lr m = f m := rfl
     have h2 : (packetState f).rl m = 0 := rfl
     rw [h1, h2]
-    exact outR_one_sided h _
+    exact outR_one_sided _
 
 theorem matched_packet_transparent {z : Rat}
     (hz : 0 < z) (A : Rat) (n k : Nat) :
     evolve z z (n + 1 + k) (spikeState A n) = reflectedState 0 A k := by
   have h : z + z ≠ 0 := by grind
-  rw [evolve_spike_after h]
+  rw [evolve_spike_after]
   have h1 : reflCoeff z z = 0 := (reflCoeff_eq_zero_iff hz hz).mpr rfl
   have h2 : transCoeff z z = 1 := (transCoeff_eq_one_iff hz hz).mpr rfl
   rw [h1, h2]
@@ -326,9 +326,9 @@ theorem packet_energy_conserved {zL zR : Rat}
         (evolve zL zR (n + 1 + k) (spikeState A n)) (k + 1)
       = segEnergy zL zR (spikeState A n) (n + 1) := by
   have h : zL + zR ≠ 0 := by grind
-  rw [evolve_spike_after h, segEnergy_reflected, segEnergy_spike]
+  rw [evolve_spike_after, segEnergy_reflected, segEnergy_spike]
   have hfp := flux_partition hL hR A
-  rw [outL_one_sided h, outR_one_sided h] at hfp
+  rw [outL_one_sided, outR_one_sided] at hfp
   exact hfp
 
 /-! ## Main declarations: attainment -/
@@ -348,13 +348,13 @@ theorem steady_mode_attained : ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
         ∧ (steadyState zL zR a 0).rr 0 = transCoeff zL zR * a := by
   intro zL zR hL hR a d t i j
   have h : zL + zR ≠ 0 := by grind
-  refine ⟨step_steadyState h a d, evolve_steadyState h a d t,
+  refine ⟨step_steadyState a d, evolve_steadyState a d t,
     steady_pressure h a d i j, steady_velocity hL hR a d i j,
     steady_flux hL hR a d i j, ?_, ?_⟩
   · show outL zL zR a 0 = reflCoeff zL zR * a
-    exact outL_one_sided h a
+    exact outL_one_sided a
   · show outR zL zR a 0 = transCoeff zL zR * a
-    exact outR_one_sided h a
+    exact outR_one_sided a
 
 /-- Main: packet reflection and transmission attained by
 explicit evolved states. The spike translates without outgoing signal until
@@ -375,8 +375,8 @@ theorem packet_reflection_attained :
               ≠ 0) := by
   intro zL zR hL hR A n k
   have h : zL + zR ≠ 0 := by grind
-  exact ⟨fun t ht => evolve_spike_before h A n t ht,
-    evolve_spike_after h A n k, fun f m i => packet_profile_attained h f m i,
+  exact ⟨fun t ht => evolve_spike_before A n t ht,
+    evolve_spike_after A n k, fun f m i => packet_profile_attained f m i,
     packet_energy_conserved hL hR A n k,
     fun hA => (spike_arrival_exact hL hR hA n).2.2.1⟩
 

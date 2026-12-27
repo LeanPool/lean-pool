@@ -36,8 +36,8 @@ sources:
     license: "CC BY 4.0"
     relationship: "background"
     note: >-
-      Background for the physical interpretation of the rational impedances
-      and the one-site shift.
+      Qualitative background on scattering. The rational impedances and
+      the one-site characteristic shift are specified independently in Lean.
   - title: "C19Core"
     authors: ["Greg D. Partin"]
     id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"

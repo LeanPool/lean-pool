@@ -205,13 +205,13 @@ from the interface: `(rr^2 - rl^2) / zR`.
     (j : Nat) : Rat := (s.rr j * s.rr j + s.rl j * s.rl j) / zR
 
 theorem fluxL_eq_pressure_mul_velocity
-    {zL : Rat} (_hz : zL ≠ 0) (s : WaveState) (i : Nat) :
+    {zL : Rat} (s : WaveState) (i : Nat) :
     fluxL zL s i = pressureL s i * velocityL zL s i := by
   simp only [fluxL, pressureL, velocityL]
   grind
 
 theorem fluxR_eq_pressure_mul_velocity
-    {zR : Rat} (_hz : zR ≠ 0) (s : WaveState) (j : Nat) :
+    {zR : Rat} (s : WaveState) (j : Nat) :
     fluxR zR s j = pressureR s j * velocityR zR s j := by
   simp only [fluxR, pressureR, velocityR]
   grind
@@ -295,65 +295,68 @@ theorem transFrac_eq_transmittedEnergy (zL zR : Rat) :
     transFrac zL zR
       = LeanPool.BounceInterface.transmittedEnergy zL zR := rfl
 
-theorem outL_zero {zL zR : Rat} (_h : zL + zR ≠ 0) : outL zL zR 0 0 = 0 := by
+theorem outL_zero {zL zR : Rat} : outL zL zR 0 0 = 0 := by
   simp only [outL]; grind
 
-theorem outR_zero {zL zR : Rat} (_h : zL + zR ≠ 0) : outR zL zR 0 0 = 0 := by
+theorem outR_zero {zL zR : Rat} : outR zL zR 0 0 = 0 := by
   simp only [outR]; grind
 
-theorem outL_add {zL zR : Rat} (_h : zL + zR ≠ 0)
+theorem outL_add {zL zR : Rat}
     (a d a' d' : Rat) : outL zL zR (a + a') (d + d')
       = outL zL zR a d + outL zL zR a' d' := by
   simp only [outL]; grind
 
-theorem outR_add {zL zR : Rat} (_h : zL + zR ≠ 0)
+theorem outR_add {zL zR : Rat}
     (a d a' d' : Rat) : outR zL zR (a + a') (d + d')
       = outR zL zR a d + outR zL zR a' d' := by
   simp only [outR]; grind
 
-theorem outL_scale {zL zR : Rat} (_h : zL + zR ≠ 0)
+theorem outL_scale {zL zR : Rat}
     (k a d : Rat) : outL zL zR (k * a) (k * d) = k * outL zL zR a d := by
   simp only [outL]; grind
 
-theorem outR_scale {zL zR : Rat} (_h : zL + zR ≠ 0)
+theorem outR_scale {zL zR : Rat}
     (k a d : Rat) : outR zL zR (k * a) (k * d) = k * outR zL zR a d := by
   simp only [outR]; grind
 
-theorem outL_one_sided {zL zR : Rat} (_h : zL + zR ≠ 0)
+theorem outL_one_sided {zL zR : Rat}
     (a : Rat) : outL zL zR a 0 = reflCoeff zL zR * a := by
   simp only [outL, reflCoeff, LeanPool.BounceInterface.reflect,
     LeanPool.BounceInterface.bounce]
   grind
 
-theorem outR_one_sided {zL zR : Rat} (_h : zL + zR ≠ 0)
+theorem outR_one_sided {zL zR : Rat}
     (a : Rat) : outR zL zR a 0 = transCoeff zL zR * a := by
   simp only [outR, transCoeff, LeanPool.BounceInterface.transmit]; grind
 
-theorem outL_other_sided {zL zR : Rat} (_h : zL + zR ≠ 0)
+theorem outL_other_sided {zL zR : Rat}
     (d : Rat) : outL zL zR 0 d = transCoeffR zL zR * d := by
   simp only [outL, transCoeffR, LeanPool.BounceInterface.transmit]; grind
 
-theorem outR_other_sided {zL zR : Rat} (_h : zL + zR ≠ 0)
+theorem outR_other_sided {zL zR : Rat}
     (d : Rat) : outR zL zR 0 d = reflCoeffR zL zR * d := by
   simp only [outR, reflCoeffR, LeanPool.BounceInterface.reflect,
     LeanPool.BounceInterface.bounce]
   grind
 
-theorem outL_decompose {zL zR : Rat} (_h : zL + zR ≠ 0)
+theorem outL_decompose {zL zR : Rat}
     (a d : Rat) : outL zL zR a d
       = reflCoeff zL zR * a + transCoeffR zL zR * d := by
-  simpa only [Rat.add_zero, Rat.zero_add, outL_one_sided _h, outL_other_sided _h] using
-    outL_add _h a 0 0 d
+  simpa only [Rat.add_zero, Rat.zero_add, outL_one_sided, outL_other_sided] using
+    outL_add a 0 0 d
 
-theorem outR_decompose {zL zR : Rat} (_h : zL + zR ≠ 0)
+theorem outR_decompose {zL zR : Rat}
     (a d : Rat) : outR zL zR a d
       = transCoeff zL zR * a + reflCoeffR zL zR * d := by
-  simpa only [Rat.add_zero, Rat.zero_add, outR_one_sided _h, outR_other_sided _h] using
-    outR_add _h a 0 0 d
+  simpa only [Rat.add_zero, Rat.zero_add, outR_one_sided, outR_other_sided] using
+    outR_add a 0 0 d
 
-theorem reflCoeffR_eq_neg {zL zR : Rat}
-    (_h : zL + zR ≠ 0) : reflCoeffR zL zR = -reflCoeff zL zR :=
-  LeanPool.BounceInterface.reflect_swap zL zR (by grind)
+theorem reflCoeffR_eq_neg {zL zR : Rat} : reflCoeffR zL zR = -reflCoeff zL zR := by
+  by_cases h : zL + zR = 0
+  · have hswap : zR + zL = 0 := by grind
+    simp [reflCoeff, reflCoeffR, LeanPool.BounceInterface.reflect,
+      LeanPool.BounceInterface.bounce, h, hswap, Rat.div_def]
+  · exact LeanPool.BounceInterface.reflect_swap zL zR (by grind)
 
 theorem transCoeff_add_reflCoeff {zL zR : Rat}
     (_h : zL + zR ≠ 0) : transCoeff zL zR = 1 + reflCoeff zL zR :=
@@ -466,50 +469,50 @@ theorem evolve_add (zL zR : Rat) (s : WaveState) : ∀ t k : Nat,
     rw [h, evolve_succ, ih, evolve_succ]
 
 theorem step_zeroState {zL zR : Rat}
-    (h : zL + zR ≠ 0) : step zL zR zeroState = zeroState := by
+    : step zL zR zeroState = zeroState := by
   apply WaveState.ext_fields <;> intro i
   · rfl
   · cases i with
     | zero =>
-      simp [step_ll_zero, zeroState, outL_zero h]
+      simp [step_ll_zero, zeroState, outL_zero]
     | succ i => rfl
   · cases i with
     | zero =>
-      simp [step_rr_zero, zeroState, outR_zero h]
+      simp [step_rr_zero, zeroState, outR_zero]
     | succ i => rfl
   · rfl
 
 theorem step_addState {zL zR : Rat}
-    (h : zL + zR ≠ 0) (s t : WaveState) : step zL zR (addState s t)
+    (s t : WaveState) : step zL zR (addState s t)
       = addState (step zL zR s) (step zL zR t) := by
   apply WaveState.ext_fields <;> intro i
   · rfl
   · cases i with
     | zero =>
       simp only [step_ll_zero, addState]
-      exact outL_add h _ _ _ _
+      exact outL_add _ _ _ _
     | succ i => rfl
   · cases i with
     | zero =>
       simp only [step_rr_zero, addState]
-      exact outR_add h _ _ _ _
+      exact outR_add _ _ _ _
     | succ i => rfl
   · rfl
 
 theorem step_scaleState {zL zR : Rat}
-    (h : zL + zR ≠ 0) (k : Rat) (s : WaveState) : step zL zR (scaleState k s)
+    (k : Rat) (s : WaveState) : step zL zR (scaleState k s)
       = scaleState k (step zL zR s) := by
   apply WaveState.ext_fields <;> intro i
   · rfl
   · cases i with
     | zero =>
       simp only [step_ll_zero, scaleState]
-      exact outL_scale h k _ _
+      exact outL_scale k _ _
     | succ i => rfl
   · cases i with
     | zero =>
       simp only [step_rr_zero, scaleState]
-      exact outR_scale h k _ _
+      exact outR_scale k _ _
     | succ i => rfl
   · rfl
 

@@ -43,40 +43,11 @@ higher-impedance, and reflected negatively forces it lower-impedance.
 theorem wrong_sign_kills_ordering {zL zR a : Rat}
     (hL : 0 < zL) (hR : 0 < zR) (ha : 0 < a) : (0 < outL zL zR a 0 → zL < zR)
       ∧ (outL zL zR a 0 < 0 → zR < zL) ∧ (outL zL zR a 0 = 0 → zL = zR) := by
-  have h : zL + zR ≠ 0 := by grind
-  rw [outL_one_sided h]
-  refine ⟨fun hpos => ?_, fun hneg => ?_, fun hzero => ?_⟩
-  · by_cases hle : zL < zR
-    · exact hle
-    · exfalso
-      have hc : reflCoeff zL zR ≤ 0 := by
-        by_cases heq : zL = zR
-        · have h0 := (reflCoeff_eq_zero_iff hL hR).mpr heq
-          grind
-        · have hlt : zR < zL := by grind
-          have h0 := (reflCoeff_neg_iff hL hR).mpr hlt
-          grind
-      have hprod := mul_nonpos_of_nonneg_of_nonpos
-        (show (0:Rat) ≤ a by grind) hc
-      grind
-  · by_cases hle : zR < zL
-    · exact hle
-    · exfalso
-      have hc : 0 ≤ reflCoeff zL zR := by
-        by_cases heq : zL = zR
-        · have h0 := (reflCoeff_eq_zero_iff hL hR).mpr heq
-          grind
-        · have hlt : zL < zR := by grind
-          have h0 := (reflCoeff_pos_iff hL hR).mpr hlt
-          grind
-      have hprod := Rat.mul_nonneg hc
-        (show (0:Rat) ≤ a by grind)
-      grind
-  · have hc : reflCoeff zL zR = 0 := by
-      cases Rat.mul_eq_zero.mp hzero with
-      | inl h1 => exact h1
-      | inr h1 => grind
-    exact (reflCoeff_eq_zero_iff hL hR).mp hc
+  rw [outL_one_sided]
+  exact ⟨fun h => (reflCoeff_pos_iff hL hR).mp ((Rat.mul_pos_iff_of_pos_right ha).mp h),
+    fun h => (reflCoeff_neg_iff hL hR).mp ((Rat.mul_neg_iff_of_pos_right ha).mp h),
+    fun h => (reflCoeff_eq_zero_iff hL hR).mp
+      ((Rat.mul_eq_zero.mp h).resolve_right (by grind))⟩
 
 theorem coefficient_range_kill {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) : ¬ 1 ≤ reflCoeff zL zR
@@ -94,7 +65,7 @@ theorem early_signal_kill {zL zR : Rat}
     (ht : t ≤ n) : (evolve zL zR t (spikeState A n)).ll i = 0
       ∧ (evolve zL zR t (spikeState A n)).rr i = 0 := by
   have h : zL + zR ≠ 0 := by grind
-  rw [evolve_spike_before h A n t ht]
+  rw [evolve_spike_before A n t ht]
   exact ⟨rfl, rfl⟩
 
 theorem energy_jump_kill {zL zR : Rat}
@@ -156,7 +127,7 @@ theorem capstone_coupled_wave_reflection :
               (k + 1) = segEnergy zL zR (spikeState A n) (n + 1) := by
   intro zL zR hL hR A n k
   have h : zL + zR ≠ 0 := by grind
-  exact ⟨evolve_spike_after h A n k, flux_partition hL hR A,
+  exact ⟨evolve_spike_after A n k, flux_partition hL hR A,
     reflFrac_add_transFrac hL hR, reflCoeff_eq_zero_iff hL hR,
     reflCoeff_pos_iff hL hR, ratio_of_reflCoeff hL hR,
     packet_energy_conserved hL hR A n k⟩
