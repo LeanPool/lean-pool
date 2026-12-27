@@ -5,7 +5,13 @@ Authors: Joseph Bolle
 
 module
 
-public import LeanPool.PreparedStability.Imports
+public import LeanPool.PreparedStability.Chain
+public import LeanPool.PreparedStability.Dynamics
+public import LeanPool.PreparedStability.Hessian
+public import LeanPool.PreparedStability.Interface
+public import LeanPool.PreparedStability.Obstruction
+public import LeanPool.PreparedStability.PhaseSeparation
+public import LeanPool.PreparedStability.Potential
 
 namespace LeanPool.PreparedStability
 
