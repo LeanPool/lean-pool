@@ -106,15 +106,16 @@ main_results:
       recovered, higher stress lowers critical width and barrier.
   - declaration: LeanPool.GriffithFlawInterface.width_identification
     informal: >-
-      slope, margin, and critical-stress-squared readouts identify width
-      uniquely; energy does not, widths symmetric around critical width
-      share energy.
+      With positive stress, modulus, and surface energy, slope and margin identify width
+      uniquely. Critical stress squared identifies positive widths, while widths symmetric
+      around the critical width share energy.
   - declaration: LeanPool.GriffithFlawInterface.interval_readout_bounds
     informal: >-
-      Every recovered width within the clipped band is attained. The lower endpoint is attained
-      when a positive width inside the specimen already realizes the band, and the original upper
-      endpoint survives exactly when it is at most H. The specimen boundary is attained when it
-      lies in the inverse interval, which may be empty.
+      Assume positive modulus, surface energy, and specimen size, and a positive ordered
+      readout band realized by a positive width within the specimen. Every width in the clipped
+      inverse band is attained, including its lower endpoint. The original upper endpoint is
+      attained when it is at most H. The specimen boundary is attained when it lies in the
+      inverse interval.
   - declaration: LeanPool.GriffithFlawInterface.interval_width_bounds
     informal: >-
       for a strictly positive lower width, a width interval traps margin, slope, and critical
@@ -150,9 +151,11 @@ main_results:
       positive under the stated hypotheses.
   - declaration: LeanPool.GriffithFlawInterface.driven_attainment
     informal: >-
-      Algebraic targets on nonnegative widths for margin, slope, and energy, and on positive
-      widths for critical stress squared. The energy target requires that the barrier deficit
-      divided by the drive be a rational square with a nonnegative corresponding root.
+      For positive stress, modulus, and surface energy, the targets use nonnegative widths for
+      margin, slope, and energy, and positive widths for critical stress squared. An energy
+      target is attained exactly when a rational displacement has square equal to the barrier
+      deficit divided by the drive and at least one of critical width plus or minus that
+      displacement is nonnegative.
   - declaration: LeanPool.GriffithFlawInterface.admissible_regimes
     informal: >-
       Critical width and the slope sign in the declared quadratic under the stated stress and
@@ -183,8 +186,8 @@ main_results:
       specimen through step n exactly when its closed-form endpoint is positive and at most H.
   - declaration: LeanPool.GriffithFlawInterface.interval_specimen_width_iff
     informal: >-
-      The realized positive widths for a positive ordered readout band form the inverse interval
-      clipped at H.
+      With positive modulus and surface energy, the realized positive widths for a positive
+      ordered readout band form the inverse interval clipped at H. It may be empty.
   - declaration: LeanPool.GriffithFlawInterface.specimen_stress_target_iff
     informal: >-
       For positive modulus, surface energy, and specimen size, a positive critical-stress-squared

@@ -169,8 +169,8 @@ status:
     - declaration: "LeanPool.GriffithFlawInterface.interval_specimen_width_iff"
       file: "LeanPool/GriffithFlawInterface/Interval.lean"
       informal: >-
-        The realized positive widths for a positive ordered readout band form the inverse
-        interval clipped at H.
+        With positive modulus and surface energy, the realized positive widths for a positive
+        ordered readout band form the inverse interval clipped at H. It may be empty.
     - declaration: "LeanPool.GriffithFlawInterface.specimen_stress_target_iff"
       file: "LeanPool/GriffithFlawInterface/Attainment.lean"
       informal: >-
