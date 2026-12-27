@@ -1,0 +1,164 @@
+slug: galaxy-rotation-mirage
+
+title: "Galaxy rotation mirage: sector excess evolution attains a flat curve, apparent mass grows with radius"
+
+summary: >-
+  Exact rational formalization of a candidate density-sector
+  excess behind flat galaxy rotation curves. No added numbers:
+  gravitational parameter, radii, gains, excesses, level, and
+  lensing coupling are declared inputs; the only known relations
+  used are squared circular speed equals enclosed parameter over
+  radius and its Kepler consequences, with the flat-curve record
+  cited qualitatively only. Baryonic squared speed falls outward;
+  flatness holds iff outer sector excess exceeds inner by exactly
+  that falloff. At a flat level apparent enclosed mass grows in
+  exact proportion to radius while baryonic-only apparent mass is
+  constant: the mirage readout. A coupled two-shell evolution
+  multiplies the flatness gap by exactly 1-p-q per step, conserves
+  budget and level at symmetric gains, has exact closed forms,
+  attains flatness and the limit profile within every tolerance at
+  stable gains, and reaches exact flatness in finite steps only
+  from flat or critical gains. Gain regimes, budget obstruction,
+  driven level attainment, lensing below dynamics below unit
+  coupling, unit-coupling and decomposition obstructions, and
+  exact kill criteria are proved. C19 foundation is Greg D.
+  Partin's construction, credited distinctly, not a coauthor, no
+  C19 result used. Candidate model only; physical realization
+  remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.GalaxyRotationMirage
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: GalaxyRotationMirage original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/galaxy-rotation-mirage
+  license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most
+  of the Lean proofs and carried out the formalization and pool
+  port. Joe Bolle is responsible for the submission, on branch
+  malahydeal/galaxy-rotation-mirage of malahydeal/lean-pool.
+  Licenses distinct: this Lean source Apache-2.0; background main
+  paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19
+  foundation Greg D. Partin MIT, credited distinctly, not a
+  coauthor, no C19 result used; flat rotation curve record Rubin,
+  Ford and Thonnard 1980 cited qualitatively only, no measured
+  value used. No added numbers: declared inputs only, all else
+  falls out of the known circular-orbit relation and dynamics.
+
+main_declarations:
+  - LeanPool.GalaxyRotationMirage.baryonic_falloff_flatness_condition
+  - LeanPool.GalaxyRotationMirage.apparent_mass_mirage_growth
+  - LeanPool.GalaxyRotationMirage.flat_profile_attainment_family
+  - LeanPool.GalaxyRotationMirage.sector_positivity_threshold
+  - LeanPool.GalaxyRotationMirage.coupled_step_gap_budget_level
+  - LeanPool.GalaxyRotationMirage.symmetric_budget_level_invariant
+  - LeanPool.GalaxyRotationMirage.closed_form_evolution
+  - LeanPool.GalaxyRotationMirage.flatness_attainment_tolerance
+  - LeanPool.GalaxyRotationMirage.finite_arrival_obstruction
+  - LeanPool.GalaxyRotationMirage.driven_level_attainment
+  - LeanPool.GalaxyRotationMirage.gain_regimes
+  - LeanPool.GalaxyRotationMirage.lensing_discrimination
+  - LeanPool.GalaxyRotationMirage.real_mass_obstruction
+  - LeanPool.GalaxyRotationMirage.falsification_kill_criteria
+  - LeanPool.GalaxyRotationMirage.capstone_galaxy_rotation_mirage
+
+main_results:
+  - declaration: LeanPool.GalaxyRotationMirage.baryonic_falloff_flatness_condition
+    informal: >-
+      Baryonic squared speed falls outward; flatness holds iff outer
+      sector excess exceeds inner by exactly the baryonic falloff, a
+      positive exact amount.
+  - declaration: LeanPool.GalaxyRotationMirage.apparent_mass_mirage_growth
+    informal: >-
+      At a flat level apparent mass grows in exact proportion to radius,
+      while baryonic-only apparent mass is the same M at both radii;
+      period and angular ratios are exact squares.
+  - declaration: LeanPool.GalaxyRotationMirage.flat_profile_attainment_family
+    informal: >-
+      For any finite or infinite shell family the excess profile V minus
+      baryonic term attains the flat level at every shell, is the unique
+      such profile, and grows outward as the baryonic term falls.
+  - declaration: LeanPool.GalaxyRotationMirage.sector_positivity_threshold
+    informal: >-
+      Nonnegative sector excess at both shells iff the flat level reaches
+      the inner baryonic term; flat budget, level, and gap are exact.
+  - declaration: LeanPool.GalaxyRotationMirage.coupled_step_gap_budget_level
+    informal: >-
+      One coupled step multiplies the flatness gap by exactly 1-p-q, moves
+      budget and level by exact amounts, and each shell moves iff its gain
+      and the gap are nonzero.
+  - declaration: LeanPool.GalaxyRotationMirage.symmetric_budget_level_invariant
+    informal: >-
+      Symmetric gains conserve sector budget and mean level exactly at
+      every step while the gap evolves by exact powers of the factor.
+  - declaration: LeanPool.GalaxyRotationMirage.closed_form_evolution
+    informal: >-
+      Exact closed forms for both shells, the gap, and the budget at every
+      iterate, in terms of declared inputs and factor powers.
+  - declaration: LeanPool.GalaxyRotationMirage.flatness_attainment_tolerance
+    informal: >-
+      Stable gains attain flatness and the limit flat profile within every
+      declared tolerance; the limit profile is exactly flat at the limit
+      level.
+  - declaration: LeanPool.GalaxyRotationMirage.finite_arrival_obstruction
+    informal: >-
+      Exact finite-step flatness only from a flat start or critical gain
+      sum; critical gains flatten in one step; a flat start never moves.
+  - declaration: LeanPool.GalaxyRotationMirage.driven_level_attainment
+    informal: >-
+      A common drive preserves the gap, attains any declared level target,
+      is the unique such drive, and moves budget by exactly twice the
+      drive.
+  - declaration: LeanPool.GalaxyRotationMirage.gain_regimes
+    informal: >-
+      Exact gain regimes: sum one flattens in one step, above one flips
+      gap sign, sum two negates the gap, above two grows it strictly, zero
+      gains freeze their shells.
+  - declaration: LeanPool.GalaxyRotationMirage.lensing_discrimination
+    informal: >-
+      Lensing apparent mass is at most dynamical, below it by an exact
+      amount, equal iff coupling is one, baryonic-only at zero coupling,
+      strictly below below one.
+  - declaration: LeanPool.GalaxyRotationMirage.real_mass_obstruction
+    informal: >-
+      Dynamics alone cannot fix the decomposition: different baryonic
+      parameters give the same flat level and dynamical apparent mass with
+      different excesses; unit lensing coupling is identical to real mass.
+  - declaration: LeanPool.GalaxyRotationMirage.falsification_kill_criteria
+    informal: >-
+      Kill criteria: stable subcritical gains strictly decay the gap with
+      no sign flip and no finite arrival off flat; flat apparent mass
+      grows in exact radius proportion. Mismatch kills, no refit.
+  - declaration: LeanPool.GalaxyRotationMirage.capstone_galaxy_rotation_mirage
+    informal: >-
+      Capstone: baryonic falloff, exact gap evolution and tolerance
+      attainment of flatness, apparent-mass growth in radius proportion,
+      and strict lensing below dynamics below unit coupling. Candidate
+      only.
+
+tags:
+  - mathematical-physics
+  - galaxy-rotation
+  - interface
+  - falsification
+
+msc:
+  - 85A05
+  - 85A15
