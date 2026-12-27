@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Dark-port companion: finite core around the detector bound, log-convex closure under mixture and loss, generating discriminants, falsification and identifiability"
+  description: >-
+    Exact rational finite-core companion to the dark-port photon
+    statistics proposal: consequences and sharpness of the detector
+    inequality as a hypothesis, closure of log-convex sequences
+    under mixture, product, affine loss reindexing and stride two,
+    finite generating polynomial derivative identities and
+    discriminant sign, and falsification and identifiability limits.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Dark-port photon statistics and log-convexity under loss (LeanPool issue #1545)"
+    authors: ["Fierthraix"]
+    id: "https://github.com/LeanPool/lean-pool/issues/1545"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Original proposal by Fierthraix, repository
+      Fierthraix/dark-port-log-convexity v1.0.0, MIT, developed with
+      OpenAI Codex for Fierthraix. Background and motivation only:
+      this companion does not formalize the original, copies no code
+      from it, and does not reprove or claim its detector theorem.
+  - title: "Hertz et al. (2026), equation (B8)"
+    authors: ["Hertz et al."]
+    id: "https://doi.org/10.1007/s40509-026-00402-0"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Source equation (B8) for the detector inequality
+      p1^2 <= 2 p0 p2 in the original proposal by Fierthraix
+      (issue #1545). Cited for background and credit only; no result
+      of Hertz et al., DOI 10.1007/s40509-026-00402-0, is formalized
+      or claimed here.
+
+classification:
+  msc2020: ["81Q05", "26D15"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. The detector
+    bound is a rational hypothesis; no Hilbert space, quantum state,
+    trace-norm approximation, limit, or physical claim is proved.
+    Fierthraix (LeanPool issue #1545; Fierthraix/dark-port-log-convexity v1.0.0, MIT, developed with OpenAI Codex for Fierthraix) is the original proposer and Hertz et al. (2026), DOI 10.1007/s40509-026-00402-0, is the source of equation (B8); both are credited in every relevant document. No code is copied from the original repository and its quantum-optical detector theorem is not reproved or claimed. Joe Bolle and Kai are authors of this companion only, Apache-2.0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.DarkPortCompanion.detector_of_logConvex"
+      file: "LeanPool/DarkPortCompanion/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DarkPortCompanion.detector_constant_two_sharp"
+      file: "LeanPool/DarkPortCompanion/Detector.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DarkPortCompanion.detector_zero_forces_middle_zero"
+      file: "LeanPool/DarkPortCompanion/Detector.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DarkPortCompanion.logConvex_add"
+      file: "LeanPool/DarkPortCompanion/Closure.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DarkPortCompanion.logConvex_mix"
+      file: "LeanPool/DarkPortCompanion/Closure.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DarkPortCompanion.logConvex_prod"
+      file: "LeanPool/DarkPortCompanion/Closure.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DarkPortCompanion.logConvex_affine_loss_reindex"
+      file: "LeanPool/DarkPortCompanion/Closure.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DarkPortCompanion.logConvex_stride_two"
+      file: "LeanPool/DarkPortCompanion/Closure.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DarkPortCompanion.quad_deriv_detector_iff"
+      file: "LeanPool/DarkPortCompanion/Generating.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DarkPortCompanion.quad_discriminant_sign"
+      file: "LeanPool/DarkPortCompanion/Generating.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DarkPortCompanion.affine_substitution_preserves_deriv_bound"
+      file: "LeanPool/DarkPortCompanion/Generating.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DarkPortCompanion.derivative_coeff_factor_sharp"
+      file: "LeanPool/DarkPortCompanion/Generating.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DarkPortCompanion.interval_falsification"
+      file: "LeanPool/DarkPortCompanion/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DarkPortCompanion.finite_observations_not_identify_tail"
+      file: "LeanPool/DarkPortCompanion/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DarkPortCompanion.capstone_dark_port_companion"
+      file: "LeanPool/DarkPortCompanion/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the work and selected the finite-core
+        companion scope.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI assistant) assisted with the Lean formalization,
+        audit, and LeanPool port. The original proposal's provenance
+        is OpenAI Codex for Fierthraix, credited separately; that
+        code is MIT and is not copied here.
+  notes: >-
+    Mixed provenance for this companion only. Joe Bolle is the
+    responsible author.
+
+fidelity:
+  divergences: >-
+    All statements are exact rational arithmetic. Log-convexity is
+    the finite coefficient inequality a(n+1)^2 <= a(n) a(n+2);
+    generating polynomials are finite truncations; loss is the
+    coefficient weighting eta^n and affine substitution of the
+    quadratic truncation, with no limit or trace-norm step. The
+    detector bound is assumed where used and never derived from a
+    quantum model.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with explicit
+    types and a forall telescope. Submission differs from Challenge
+    only in proof terms, each a single identifier naming the
+    original theorem. Pool-toolchain and linter checks remain for
+    the pool checkout if not run locally.
