@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -15,7 +16,8 @@ hypothesis is visible: a nearest-neighbour harmonic chain on the half-line of
 sites `n = 0, 1, 2, ...`, with one defect site at `n = 0`. Bulk sites `n + 1`
 have on-site term `a` and coupling (stiffness) `t` to each neighbour. The
 defect site has changed on-site term `a + d`, where `d` is the defect
-strength, and changed bond stiffness `s` to site `1`. A mode of energy `E` and
+strength, and coefficient `s` for site `1`. Site `1` uses the coefficient `t` for
+site `0`, making the boundary rows asymmetric when `s ≠ t`. A mode of energy `E` and
 amplitude profile `u` satisfies, at every bulk site,
 
 `a * u (n+1) - t * (u n + u (n+2)) = E * u (n+1)`,
@@ -37,7 +39,7 @@ localization theory: normalization sum in closed form, energy outside radius
 `N` suppressed by exactly `(r^2) ^ N`, a mean-position (localization length)
 bound `r^2 / (1 - r^2)` from the geometric moment sum, defect-site weight and
 inverse participation ratio, falsification criteria, and anti-fitting: some
-defect strength explains any observed decay rate, so existence alone is no
+defect strength fits each nonzero rational decay rate in `(-1, 1)`, so existence alone is no
 evidence unless `d` is fixed independently.
 
 Background: Joseph Bolle, main paper, Zenodo DOI 10.5281/zenodo.24525538 (CC
@@ -90,14 +92,14 @@ number with both neighbours present. -/
       = E * ansatz A r (n + 1)
 
 /-- Defect eigenvalue equation at site `0`:
-changed on-site term `a + d` and changed bond
-stiffness `s` to site `1`. The pure on-site defect
+changed on-site term `a + d` and coefficient `s` for
+site `1`. The reverse coefficient is `t`. The pure on-site defect
 is `s = t`; the stiffness-only defect is `d = 0`. -/
 @[expose] def defectHolds (a d s E A r : Rat) : Prop :=
   (a + d) * ansatz A r 0 - s * ansatz A r 1
     = E * ansatz A r 0
 
-/-- A bound mode: nonzero amplitude, decay factor
+/-- A rational geometric bound mode: nonzero amplitude, decay factor
 strictly inside `(-1, 1)` so the profile decays
 away from the defect, satisfying the bulk equation
 at every bulk site and the defect equation at

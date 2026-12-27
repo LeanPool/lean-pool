@@ -3,36 +3,25 @@ slug: defect-bound-state
 title: "Defect bound state in a specified harmonic chain: existence condition on defect strength, sign regimes, band exclusion, and exponential localization"
 
 summary: >-
-  Exact rational spectral theory of one specified model: a nearest-neighbour
-  harmonic chain on the half-line n = 0,1,2,... with one defect site at
-  n = 0 (changed on-site term a+d, changed bond stiffness s; bulk on-site
-  a, coupling t > 0), geometric ansatz u n = A*r^n with -1 < r < 1. The
-  bulk equation at every site is equivalent to E = a - t*(r^2+1)/r, the
-  defect equation to E = a + d - s*r, and a bound mode is characterized by
-  the defect relation (t-s)*r^2 + d*r + t = 0. For the pure on-site defect
-  s = t a bound mode exists iff the defect is strong, d < -t or t < d,
-  with forced decay factor r = -t/d and energy E = a + d + t^2/d, unique
-  up to amplitude; repulsive d > t gives alternating decay above the band,
-  attractive d < -t monotone decay below it, a weak defect -t <= d <= t
-  binds nothing with thresholds exactly at the band edges, and no bound
-  mode energy lies in the bulk band [a-2t, a+2t] at any defect parameters.
-  The stiffness-only defect d = 0 binds only for s > 2t, with
-  r^2 = t/(s-t). Localization from geometric sums proved by induction:
-  normalization A^2/(1-r^2) in closed form, energy outside radius N
-  exactly the fraction (r^2)^N with Bernoulli suppression bounds,
-  mean-position localization length at most r^2/(1-r^2) from the moment
-  sum (pure case t^2/(d^2-t^2)), defect-site weight 1-r^2, inverse
-  participation ratio (1-r^2)/(1+r^2). Anti-fitting is a theorem: every
-  decay rate in (-1,1) is fitted by defect strength d = -t/r, so the
-  defect must be fixed independently for existence to count as evidence.
-  Distinct from SigmaGeometry and SectorReadout: no xi, no sigma candidate,
-  no healing-length identification, no sector readout or density channel;
-  the localization length is the mean position of this specified chain
-  mode. Parameters are declared model inputs, not derived; candidate only.
+  The model is a half-line nearest-neighbour recurrence over the rationals.
+  At site 0 the on-site term is a+d and the coefficient for site 1 is s.
+  The reverse coefficient in the row at site 1 is t, the bulk coupling.
+  For rational geometric profiles u(n) = A*r^n with nonzero amplitude and
+  -1 < r < 1, the compatible energies satisfy (t-s)*r^2 + d*r + t = 0.
+  In the pure on-site case s = t and t > 0, a geometric bound mode exists
+  exactly when d < -t or t < d, with r = -t/d and E = a+d+t^2/d.
+  Its decay sign determines the band side. When d = 0, a mode of the
+  asymmetric boundary recurrence requires s > 2t and a nonzero rational
+  r with r^2 = t/(s-t) and |r| < 1. The squared-amplitude normalization
+  and tail fraction are exact, and the finite mean position is bounded
+  by r^2/(1-r^2). Every nonzero rational r in (-1,1) can be fitted by
+  selecting an on-site defect d = -t/r at fixed t > 0.
 
 branch: mathematical physics
 
-entry_module: LeanPool.DefectBoundState.Imports
+entry_module: LeanPool.DefectBoundState
+
+license: Apache-2.0
 
 authors:
   - Joe Bolle
@@ -43,7 +32,7 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/0a6a14c67ffc7f0220c9be2adf6ccb5b71b9fb3f/LeanPool/DefectBoundState
   github_repo: malahydeal/lean-pool
   license: Apache-2.0
 
@@ -90,13 +79,13 @@ main_results:
       For nonzero amplitude and decay factor, the bulk equation at every bulk site of the half-line chain holds iff the energy is the bulk energy a - t*(r^2+1)/r. One scalar equation carries all bulk sites.
   - declaration: LeanPool.DefectBoundState.defect_ansatz_iff
     informal: >-
-      For nonzero amplitude, the defect equation at site 0 (changed on-site a+d, changed bond stiffness s) holds iff the energy is the defect energy a + d - s*r.
+      For nonzero amplitude, the defect equation at site 0 (on-site term a+d and coefficient s for site 1) holds iff the energy is the defect energy a + d - s*r.
   - declaration: LeanPool.DefectBoundState.bound_mode_characterization
     informal: >-
       Bound mode characterization: for nonzero coupling, the geometric ansatz is a bound mode iff amplitude nonzero, decay factor in (-1,1) and nonzero, energy a + d - s*r, and defect relation (t-s)*r^2 + d*r + t = 0.
   - declaration: LeanPool.DefectBoundState.no_bound_in_band
     informal: >-
-      No bound state in the band: for t > 0 every bound mode energy lies strictly outside [a-2t, a+2t], below it for monotone decay r > 0 and above it for alternating decay r < 0, at any defect parameters.
+      For t > 0 every rational geometric bound-mode energy lies strictly outside [a-2t, a+2t], below it for monotone decay r > 0 and above it for alternating decay r < 0, at any defect parameters.
   - declaration: LeanPool.DefectBoundState.pure_onsite_explicit
     informal: >-
       Explicit pure on-site bound mode: for t > 0 and strong defect d < -t or t < d, amplitude 1, decay factor r = -t/d, energy E = a + d + t^2/d is a bound mode.
@@ -111,10 +100,11 @@ main_results:
       No bound mode for a weak defect -t <= d <= t, at any energy, amplitude, or decay factor; thresholds d = t and d = -t sit exactly at the band edges with non-decaying factors r = -1 and r = 1.
   - declaration: LeanPool.DefectBoundState.pure_onsite_uniqueness
     informal: >-
-      Uniqueness: two bound modes of the same pure on-site defect have the same decay factor -t/d and same energy a + d + t^2/d; only amplitude is free. No second bound state.
+      Uniqueness: two bound modes of the same pure on-site defect have the same decay factor -t/d and same energy a + d + t^2/d; only amplitude is free. The amplitude scales the same geometric profile.
   - declaration: LeanPool.DefectBoundState.stiffness_only_characterization
     informal: >-
-      Stiffness-only defect d = 0: a bound mode forces s > 2t with r^2 = t/(s-t) and E = a - s*r; conversely any admissible decay factor satisfying the relation carries a mode; s <= 2t binds nothing.
+      With d = 0 and t > 0, the asymmetric boundary recurrence has a geometric bound mode exactly when
+      there is a nonzero rational r in (-1,1) satisfying r^2 = t/(s-t), with s > 2t. Its energy is a - s*r.
   - declaration: LeanPool.DefectBoundState.normalization_total
     informal: >-
       Normalization sum closed form: energy within radius N plus tail equals total A^2/(1-r^2) at every N, tail fraction exactly (r^2)^N, within fraction 1 - (r^2)^N.
@@ -129,7 +119,7 @@ main_results:
       Defect-site weight exactly 1 - r^2 of total energy; inverse participation ratio exactly (1-r^2)/(1+r^2), strictly between 0 and 1 for a bound mode with r nonzero.
   - declaration: LeanPool.DefectBoundState.falsification_kill_criteria
     informal: >-
-      Kill criteria and anti-fitting: strong defect, out-of-band energy, sign lock, constant ratio, and uniqueness are each necessary; every decay rate in (-1,1) is fitted by defect strength d = -t/r, so localization with d chosen after seeing r is no evidence.
+      Kill criteria and anti-fitting: strong defect, out-of-band energy, sign lock, constant ratio, and uniqueness are each necessary; every nonzero rational decay rate in (-1,1) is fitted by defect strength d = -t/r, so localization with d chosen after seeing r is no evidence.
   - declaration: LeanPool.DefectBoundState.capstone_defect_bound_state
     informal: >-
       Capstone: existence iff strong defect, explicit unique mode on the band side fixed by defect sign, normalization and tail fraction and mean bound, and anti-fitting. Candidate model only; parameters declared, not derived.
@@ -142,7 +132,7 @@ main_results:
 # readout, or density channel: its subject is the spectral theory of one
 # defect in one specified half-line chain, its existence condition, sign
 # regimes, band exclusion, and exponential localization. Credits: C19
-# foundation Greg D. Partin (c19-core, Apache-2.0); background record
+# foundation Greg D. Partin (MIT C19Core and its Lean Pool port); background record
 # Joseph Bolle, Zenodo 10.5281/zenodo.24525538, CC BY 4.0, distinct from
 # this Apache-2.0 Lean source.
 tags:

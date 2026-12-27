@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -13,11 +14,11 @@ public import LeanPool.DefectBoundState.Existence
 public import LeanPool.DefectBoundState.Falsification
 public import LeanPool.DefectBoundState.Localization
 
-namespace LeanPool.DefectBoundState
-
 challenge_pair
 
-theorem geometric_sum_closed_challenge :
+open LeanPool.DefectBoundState
+
+public theorem geometric_sum_closed_challenge :
     ∀ q : Rat, ∀ n : Nat,
       (1 - q) * geomSum q n = 1 - q ^ n
         ∧ (q ≠ 1 →
@@ -30,19 +31,19 @@ theorem geometric_sum_closed_challenge :
               = geomSum q n + q ^ n * geomSum q m) :=
   geometric_sum_closed
 
-theorem bulk_ansatz_iff_challenge :
+public theorem bulk_ansatz_iff_challenge :
     ∀ a t E A r : Rat, A ≠ 0 → r ≠ 0 →
       (bulkHolds a t E A r
         ↔ E = bulkEnergy a t r) :=
   bulk_ansatz_iff
 
-theorem defect_ansatz_iff_challenge :
+public theorem defect_ansatz_iff_challenge :
     ∀ a d s E A r : Rat, A ≠ 0 →
       (defectHolds a d s E A r
         ↔ E = defectEnergy a d s r) :=
   defect_ansatz_iff
 
-theorem bound_mode_characterization_challenge :
+public theorem bound_mode_characterization_challenge :
     ∀ a d s t E A r : Rat, t ≠ 0 →
       (IsBoundMode a d s t E A r
         ↔ A ≠ 0 ∧ -1 < r ∧ r < 1 ∧ r ≠ 0
@@ -50,7 +51,7 @@ theorem bound_mode_characterization_challenge :
           ∧ defectRelation d s t r) :=
   bound_mode_characterization
 
-theorem no_bound_in_band_challenge :
+public theorem no_bound_in_band_challenge :
     ∀ a d s t E A r : Rat, 0 < t →
       IsBoundMode a d s t E A r →
       (E < a - 2 * t ∨ a + 2 * t < E)
@@ -58,7 +59,7 @@ theorem no_bound_in_band_challenge :
         ∧ (r < 0 → a + 2 * t < E) :=
   no_bound_in_band
 
-theorem pure_onsite_explicit_challenge :
+public theorem pure_onsite_explicit_challenge :
     ∀ a d t : Rat, 0 < t → (d < -t ∨ t < d) →
       IsBoundMode a d t t (a + d + t * t / d) 1 (-t / d)
         ∧ defectRelation d t t (-t / d)
@@ -66,13 +67,13 @@ theorem pure_onsite_explicit_challenge :
             = defectEnergy a d t (-t / d) :=
   pure_onsite_explicit
 
-theorem pure_onsite_existence_iff_challenge :
+public theorem pure_onsite_existence_iff_challenge :
     ∀ a d t : Rat, 0 < t →
       ((∃ E A r : Rat, IsBoundMode a d t t E A r)
         ↔ (d < -t ∨ t < d)) :=
   pure_onsite_existence_iff
 
-theorem sign_regimes_challenge :
+public theorem sign_regimes_challenge :
     ∀ a d t E A r : Rat, 0 < t →
       IsBoundMode a d t t E A r →
       (t < d → -1 < r ∧ r < 0 ∧ a + 2 * t < E)
@@ -81,7 +82,7 @@ theorem sign_regimes_challenge :
         ∧ (d < 0 → 0 < r) :=
   sign_regimes
 
-theorem no_bound_weak_defect_challenge :
+public theorem no_bound_weak_defect_challenge :
     ∀ a d t : Rat, 0 < t → -t ≤ d → d ≤ t →
       (¬ ∃ E A r : Rat, IsBoundMode a d t t E A r)
         ∧ (d = t → -t / d = -1
@@ -90,7 +91,7 @@ theorem no_bound_weak_defect_challenge :
             ∧ bulkEnergy a t (-t / d) = a - 2 * t) :=
   no_bound_weak_defect
 
-theorem pure_onsite_uniqueness_challenge :
+public theorem pure_onsite_uniqueness_challenge :
     ∀ a d t E₁ A₁ r₁ E₂ A₂ r₂ : Rat, 0 < t →
       IsBoundMode a d t t E₁ A₁ r₁ →
       IsBoundMode a d t t E₂ A₂ r₂ →
@@ -99,7 +100,7 @@ theorem pure_onsite_uniqueness_challenge :
         ∧ E₁ = a + d + t * t / d  :=
   pure_onsite_uniqueness
 
-theorem stiffness_only_characterization_challenge :
+public theorem stiffness_only_characterization_challenge :
     ∀ a s t : Rat, 0 < t →
       (∀ E A r : Rat, IsBoundMode a 0 s t E A r →
           2 * t < s ∧ r * r = t / (s - t)
@@ -111,7 +112,7 @@ theorem stiffness_only_characterization_challenge :
             ¬ ∃ E A r : Rat, IsBoundMode a 0 s t E A r) :=
   stiffness_only_characterization
 
-theorem normalization_total_challenge :
+public theorem normalization_total_challenge :
     ∀ A r : Rat, A ≠ 0 → -1 < r → r < 1 →
       ∀ N : Nat,
         energyWithin A r N + energyTail A r N
@@ -123,7 +124,7 @@ theorem normalization_total_challenge :
           ∧ 0 < totalEnergy A r  :=
   normalization_total
 
-theorem energy_tail_suppression_challenge :
+public theorem energy_tail_suppression_challenge :
     ∀ A r : Rat, A ≠ 0 → -1 < r → r < 1 → r ≠ 0 →
       ∀ N : Nat,
         energyTail A r N
@@ -137,7 +138,7 @@ theorem energy_tail_suppression_challenge :
               (r * r) ^ N ≤ 1 / ((N : Rat) + 1)) :=
   energy_tail_suppression
 
-theorem localization_mean_bound_challenge :
+public theorem localization_mean_bound_challenge :
     ∀ r : Rat, -1 < r → r < 1 → ∀ N : Nat,
       0 ≤ finiteMean (r * r) (N + 1)
         ∧ finiteMean (r * r) (N + 1)
@@ -147,7 +148,7 @@ theorem localization_mean_bound_challenge :
               = (t * t) / (d * d - t * t)) :=
   localization_mean_bound
 
-theorem defect_weight_ipr_challenge :
+public theorem defect_weight_ipr_challenge :
     ∀ A r : Rat, A ≠ 0 → -1 < r → r < 1 → r ≠ 0 →
       (A * A) / totalEnergy A r = defectWeight r
         ∧ totalFourth A r
@@ -158,7 +159,7 @@ theorem defect_weight_ipr_challenge :
         ∧ ipr r = defectWeight r / (1 + r * r) :=
   defect_weight_ipr
 
-theorem falsification_kill_criteria_challenge :
+public theorem falsification_kill_criteria_challenge :
     ∀ a d t : Rat, 0 < t →
       (∀ E A r : Rat, IsBoundMode a d t t E A r →
           (d < -t ∨ t < d)
@@ -178,7 +179,7 @@ theorem falsification_kill_criteria_challenge :
             r₁ = r₂ ∧ E₁ = E₂) :=
   falsification_kill_criteria
 
-theorem capstone_defect_bound_state_challenge :
+public theorem capstone_defect_bound_state_challenge :
     ∀ a d t : Rat, 0 < t →
       ((∃ E A r : Rat, IsBoundMode a d t t E A r)
           ↔ (d < -t ∨ t < d))
@@ -202,5 +203,3 @@ theorem capstone_defect_bound_state_challenge :
             ∃ d' E : Rat,
               IsBoundMode a d' t t E 1 r ∧ d' = -t / r) :=
   capstone_defect_bound_state
-
-end LeanPool.DefectBoundState

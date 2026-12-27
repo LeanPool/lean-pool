@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -23,7 +24,7 @@ and an alternating decay `r < 0` strictly above it. The band edges
 themselves are exactly the non-decaying factors `r = 1` and `r = -1`.
 
 Declared model inputs throughout: on-site term `a`, defect strength `d`,
-defect bond stiffness `s`, bulk coupling `t`. Nothing here derives them.
+boundary-row coefficient `s`, bulk coupling `t`. Nothing here derives them.
 -/
 
 namespace LeanPool.DefectBoundState

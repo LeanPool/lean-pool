@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -21,7 +22,7 @@ the band, attractive `d < -t` monotone decay below it, and a weak defect
 `-t ≤ d ≤ t` binds nothing, with the threshold cases `d = ±t` sitting
 exactly at the band edges with non-decaying profiles. The stiffness-only
 defect `d = 0` is characterized separately: it binds only when the
-defect bond is more than twice as stiff as the bulk, `s > 2t`.
+boundary coefficient satisfies `s > 2t` and `t / (s - t)` has a rational square root.
 
 Declared model inputs throughout. The defect strength is not derived
 from anything here; the existence condition is a condition on it.
@@ -280,13 +281,11 @@ theorem stiffness_relation_iff {s t r : Rat} :
 
 /-- Main: stiffness-only defect characterization.
 With `d = 0` and `t > 0`, a bound mode forces the
-defect bond more than twice as stiff as the bulk,
-`s > 2t`, with `r^2 = t / (s - t)` and energy
+boundary coefficient to satisfy `s > 2t`, with `r^2 = t / (s - t)` and energy
 `E = a - s * r`; conversely any decay factor in
 `(-1, 1)`, nonzero, satisfying the stiffness
 relation carries a bound mode at that energy. In
-particular `s ≤ 2t` binds nothing: softening or
-mildly stiffening one bond does not localize. -/
+particular `s ≤ 2t` excludes geometric bound modes for these boundary rows. -/
 theorem stiffness_only_characterization :
     ∀ a s t : Rat, 0 < t →
       (∀ E A r : Rat, IsBoundMode a 0 s t E A r →

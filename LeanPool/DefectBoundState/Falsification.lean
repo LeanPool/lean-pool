@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -16,7 +17,7 @@ Kill criteria, each a theorem: a pure on-site bound mode with a weak
 defect `-t ≤ d ≤ t`, with energy in the band, with sign pattern
 mismatched to the defect sign, with non-constant amplitude ratio, or a
 second bound energy at the same defect each refute the specified model.
-Anti-fitting is also a theorem: every decay rate in `(-1, 1)` is
+Anti-fitting is also a theorem: every nonzero rational decay rate in `(-1, 1)` is
 explained by some defect strength `d = -t / r`, so observing
 localization alone is no evidence; the defect strength must be fixed
 independently of the observed decay before existence counts.
@@ -64,8 +65,7 @@ theorem ansatz_ratio_test (A r : Rat) :
 anti-fitting. For `t > 0`: every pure on-site bound
 mode has a strong defect, energy outside the band,
 and sign pattern locked to the defect sign; a weak
-defect binds nothing; and every decay rate in
-`(-1, 1)` is fitted by the defect strength
+defect binds nothing; and every nonzero rational decay rate in `(-1, 1)` is fitted by the defect strength
 `d = -t / r`, so localization by itself, with `d`
 chosen after seeing `r`, is evidence for nothing. -/
 theorem falsification_kill_criteria :
@@ -164,7 +164,7 @@ defect is strong, is then unique with decay factor
 the band on the side fixed by the defect sign,
 normalizes to `A^2 / (1 - r^2)` with tail fraction
 `(r^2)^N` outside radius `N` and mean position at
-most `r^2 / (1 - r^2)`, and every decay rate is
+most `r^2 / (1 - r^2)`, and every nonzero rational decay rate in `(-1, 1)` is
 fitted by some defect strength, so the defect must
 be fixed independently for existence to count as
 evidence. Candidate model only; the parameters are

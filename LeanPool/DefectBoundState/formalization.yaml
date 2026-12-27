@@ -6,7 +6,7 @@ project:
   name: "Defect bound state in a specified harmonic chain: existence condition on defect strength, sign regimes, band exclusion, and exponential localization"
   description: >-
     Exact rational formalization of a specified half-line harmonic chain
-    with one defect site: eigenvalue characterization of the geometric
+    with an asymmetric boundary row for s ≠ t: eigenvalue characterization of the rational geometric
     ansatz, existence iff strong defect in the pure on-site case, sign
     regimes, band exclusion, stiffness-only characterization, uniqueness,
     normalization and tail sums in closed form, mean-position localization
@@ -21,22 +21,22 @@ sources:
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
     type: "paper"
-    relationship: "formalizes"
+    relationship: "background"
     note: >-
       Main-paper background, CC BY 4.0, distinct from this Apache-2.0 Lean
       source by Joe Bolle with Kai. Context only: the chain, defect, and
       parameters a, d, s, t are declared model inputs in this project, not
       derived from the main paper, a continuum limit, or measured data, and
       no physical identification of the mode is claimed.
-  - title: "c19-core"
+  - title: "C19Core"
     authors: ["Greg D. Partin"]
-    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
-    type: "paper"
-    relationship: "formalizes"
+    id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
+    type: "software"
+    relationship: "background"
     note: >-
-      C19 lattice foundation credited to Greg D. Partin, Apache-2.0,
-      distinct from this project; Partin is not a coauthor here, and
-      derivation of the chain or defect from C19 dynamics is not claimed.
+      Greg D. Partin's MIT-licensed C19Core supplies lattice context. See
+      https://github.com/LeanPool/lean-pool/blob/f717ebbe69276d699750e652fbe1a0227409b696/LeanPool/projects/c19-core.yaml
+      for the downstream port. The declared half-line recurrence is a separate model.
 
 classification:
   msc2020: ["81Q10", "82B20"]
@@ -44,7 +44,8 @@ classification:
 status:
   scope: >-
     Main results are exactly the card main_declarations. Candidate model
-    only. The half-line chain, defect site, and parameters a, d, s, t are
+    only. Site 0 uses coefficient s toward site 1, and the reverse coefficient is t.
+    Classification is restricted to rational geometric profiles. The parameters are
     declared inputs; finite-chain effects, disorder, longer-range
     coupling, and complex amplitudes are outside the specified model. No
     xi, sigma, healing-length, sector-readout, or density-channel content:
