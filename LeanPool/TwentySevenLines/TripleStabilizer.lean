@@ -363,7 +363,7 @@ noncomputable abbrev wreathProduct : Subgroup (Equiv.Perm (Fin 3 × Fin 3)) :=
 
 theorem card_wreathProduct_le : Nat.card wreathProduct ≤ 1296 := by
   let action := TauCeti.WreathProduct.imprimitiveToPerm (Equiv.Perm (Fin 3)) (Fin 3) (Fin 3)
-  letI : Finite (TauCeti.WreathProduct (Equiv.Perm (Fin 3)) (Fin 3)) :=
+  let : Finite (TauCeti.WreathProduct (Equiv.Perm (Fin 3)) (Fin 3)) :=
     Finite.of_injective action
       (TauCeti.WreathProduct.imprimitiveToPerm_injective (Equiv.Perm (Fin 3)) (Fin 3) (Fin 3))
   calc
