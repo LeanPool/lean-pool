@@ -1,6 +1,7 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -11,9 +12,14 @@ public import LeanPool.ColdFrontMeasured.Attenuation
 # Joint two-front constraints and falsification
 
 Candidate only; bounce predicted, not measured.
-Hard boxes from Vikhlinin et al. 2001 (A3667) and
-Sonkamble et al. 2024 (RXCJ0352.9+1941, spectral
-errors 90 percent confidence), not posteriors.
+Hard boxes from Vikhlinin et al. 2001
+(arXiv:astro-ph/0008496; A3667) and Sonkamble et al.
+2024 (arXiv:2404.19549; RXCJ0352.9+1941, spectral
+errors 90 percent confidence), not posteriors. Closed
+boxes are outward-rounded supersets; the joint
+rectangle is exact for those rounded boxes only, while
+ordering and falsification bounds cover the
+observational subsets.
 
 Two fronts under one declared law constrain more
 than either alone: their bounce ordering and energy
@@ -75,7 +81,11 @@ theorem front_z_ordering {cA qA cX qX : Rat}
 attainable from the two boxes iff each component lies
 in its corner interval. No joint slack, no hidden
 correlation assumed or needed; the fronts are
-independent boxes under one law. -/
+independent boxes under one law. Exact joint rectangle
+for the closed rounded
+rational boxes. This is not an observational
+attainment claim: rounded `q` endpoints lie outside
+the published squared-ratio intervals. -/
 theorem joint_rectangle_exact {rA rX : Rat} :
     (bounceOf (31 / 10 * (69 / 100)) ≤ rA
       ∧ rA ≤ bounceOf (47 / 10 * (767 / 1000))

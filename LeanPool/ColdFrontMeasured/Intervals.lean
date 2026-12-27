@@ -1,6 +1,7 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -13,9 +14,17 @@ public import LeanPool.ColdFrontMeasured.Basic
 Candidate only; bounce predicted, not measured.
 Published errors enter as hard boxes, not posteriors,
 and confidence levels differ between the two source
-papers (Vikhlinin et al. 2001 for A3667;
-Sonkamble et al. 2024, spectral errors 90 percent
-confidence, for RXCJ0352.9+1941).
+papers (Vikhlinin et al. 2001, arXiv:astro-ph/0008496,
+for A3667; Sonkamble et al. 2024, arXiv:2404.19549,
+spectral errors 90 percent confidence, for
+RXCJ0352.9+1941). Printed centres and errors are exact
+decimal rationals in this model, combined independently
+as symmetric closed intervals; no covariance or
+confidence conversion is claimed. The rational `q`
+endpoints below are rounded outward, so the closed
+boxes are supersets of the observational squared-ratio
+sets. Exactness below is exactness for the rounded
+rational boxes, not observational attainment.
 
 The point of this module is exactness. A hard box for
 contrast and temperature factor maps to an impedance
@@ -339,19 +348,30 @@ theorem energy_interval_pos {r lo hi : Rat}
 
 /-! ## The two fronts: published boxes, tight brackets
 
-A3667 (Vikhlinin, Markevitch & Murray 2001):
-density jump `3.9 ± 0.8`, temperature drop factor
-`1.9 ± 0.2`, so `q^2` in `[10/21, 10/17]` and the
-rational bracket `69/100 < q < 767/1000` (endpoint
-squares straddle the squared interval, checked
-exactly). Bounce in `(362/1000, 566/1000)`.
+A3667 (Vikhlinin, Markevitch & Murray 2001,
+arXiv:astro-ph/0008496): density jump `3.9 ± 0.8`,
+temperature drop factor `1.9 ± 0.2`, so contrast in
+`[31/10, 47/10]`, `q^2` in `[10/21, 10/17]`, and the
+strict rational bracket `69/100 < q < 767/1000`.
+The lower endpoint is rounded down and the upper
+endpoint rounded up: `(69/100)^2 < 10/21` and
+`10/17 < (767/1000)^2`, so neither closed-box `q`
+endpoint is observationally allowed by the published
+squared interval. The exact rounded-box impedance top
+is `47/10 * 767/1000 = 36049/10000`; `3619/1000` is a
+valid but looser upper bound, not the box top.
+Bounce in `(362/1000, 566/1000)` on the superset box.
 
-RXCJ0352.9+1941 (Sonkamble et al. 2024):
-density jump `1.37 ± 0.05`, temperatures
-`2.01 ± 0.19` keV inside, `3.45 ± 0.50` keV outside
-(spectral errors 90 percent confidence), so `q^2` in
-`[182/395, 44/59]` and `678/1000 < q < 864/1000`.
-Bounce in `(-56/1000, 102/1000)`.
+RXCJ0352.9+1941 (Sonkamble et al. 2024,
+arXiv:2404.19549): density jump `1.37 ± 0.05`,
+temperatures `2.01 ± 0.19` keV inside,
+`3.45 ± 0.50` keV outside (spectral errors 90 percent
+confidence), so contrast in `[132/100, 142/100]`,
+`q^2` in `[182/395, 44/59]`, and the strict outward
+bracket `678/1000 < q < 864/1000`; again neither
+closed-box `q` endpoint satisfies the published
+squared interval. Bounce in `(-56/1000, 102/1000)`
+on the superset box.
 
 These brackets are tighter than the rounded
 `(36/100, 57/100)` and `(-7/100, 11/100)` used in the
@@ -370,10 +390,35 @@ theorem rxcj_q_bracket {q : Rat} (hq : 0 < q)
   q_bracket_of_sq hq (by grind) (by grind)
     (by grind) h1 h2 (by grind)
 
-/-- A3667 box derived from the published centre and
-errors, not from chosen endpoints: contrast
-`39/10 ± 8/10`, drop factor `19/10 ± 2/10`,
-`q^2 = 1 / f`. -/
+/-- Rounded-box endpoints are not observational
+endpoints. For A3667, `(69/100)^2` is below the
+published squared-ratio floor `10/21`, so `69/100`
+itself is not allowed by the published interval; the
+upper endpoint square is likewise above `10/17`.
+The same outward rounding holds for RXCJ0352. The
+exact A3667 rounded-box impedance top is
+`36049/10000`, and `3619/1000` is only a looser valid
+upper bound. Closed-box exactness and corner
+attainment therefore describe the rounded rational
+superset, while bounds over it still cover the
+observational subset. -/
+theorem rounded_box_endpoints_not_observational :
+    (69 / 100 : Rat) ^ 2 < 10 / 21
+    ∧ (10 / 17 : Rat) < (767 / 1000) ^ 2
+    ∧ (678 / 1000 : Rat) ^ 2 < 182 / 395
+    ∧ (44 / 59 : Rat) < (864 / 1000) ^ 2
+    ∧ (47 / 10 : Rat) * (767 / 1000) = 36049 / 10000
+    ∧ (36049 / 10000 : Rat) < 3619 / 1000 := by
+  refine ⟨by grind, by grind, by grind, by grind,
+    by grind, by grind⟩
+
+/-- A3667 rounded superset box derived from the
+published centre and errors, not from chosen
+endpoints: contrast `39/10 ± 8/10`, drop factor
+`19/10 ± 2/10`, `q^2 = 1 / f`. The conclusion uses
+the closed outward-rounded `q` bracket; the strict
+bracket in `a3667_q_bracket` is the observational
+statement. -/
 theorem a3667_box_from_published {c q f : Rat}
     (hq : 0 < q) (hqsq : q ^ 2 = 1 / f)
     (hc1 : 39 / 10 - 8 / 10 ≤ c)
@@ -388,12 +433,14 @@ theorem a3667_box_from_published {c q f : Rat}
     (by rw [hqsq]; grind) (by rw [hqsq]; grind)
   refine ⟨by grind, by grind, by grind, by grind⟩
 
-/-- RXCJ0352 box derived from the published centre and
-errors: contrast `137/100 ± 5/100`, inside temperature
+/-- RXCJ0352 rounded superset box derived from the
+published centre and errors: contrast
+`137/100 ± 5/100`, inside temperature
 `201/100 ± 19/100` keV, outside `345/100 ± 50/100`
 keV, `q^2 = T_in / T_out`. Spectral errors are
 90 percent confidence in the source; the box does not
-upgrade them. -/
+upgrade them, and its closed `q` endpoints are
+outward rounding, not observational endpoints. -/
 theorem rxcj_box_from_published {c q tin tout : Rat}
     (hq : 0 < q) (hqsq : q ^ 2 = tin / tout)
     (hc1 : 137 / 100 - 5 / 100 ≤ c)
@@ -412,11 +459,14 @@ theorem rxcj_box_from_published {c q tin tout : Rat}
     (by rw [hqsq]; grind) (by rw [hqsq]; grind)
   refine ⟨by grind, by grind, by grind, by grind⟩
 
-/-- A3667 under published errors, tight form: bounce
-in `(362/1000, 566/1000)`, reflected energy in
+/-- A3667 under published errors, tight form on the
+closed rounded superset box: bounce in
+`(362/1000, 566/1000)`, reflected energy in
 `(131/1000, 321/1000)`, transmitted in
-`(679/1000, 869/1000)`. Conditional on the box;
-bounce predicted, not measured. -/
+`(679/1000, 869/1000)`. The bounds cover the
+observational subset; rounded-box corners are not
+claimed observationally attained. Conditional on the
+box; bounce predicted, not measured. -/
 theorem a3667_measured_tight {c q : Rat}
     (h : InBox (31 / 10) (47 / 10) (69 / 100)
       (767 / 1000) c q) :
@@ -440,11 +490,14 @@ theorem a3667_measured_tight {c q : Rat}
   refine ⟨hr1, hr2, by grind, by grind, by grind,
     by grind⟩
 
-/-- RXCJ0352 under published errors, tight form:
-bounce in `(-56/1000, 102/1000)`, reflected energy
-below `2601/250000`, transmitted above
-`247399/250000`. The sign is not decided (see
-SignDecisiveness); the energy bound is. -/
+/-- RXCJ0352 under published errors, tight form on
+the closed rounded superset box: bounce in
+`(-56/1000, 102/1000)`, reflected energy below
+`2601/250000`, transmitted above `247399/250000`.
+The bounds cover the observational subset; rounded-box
+corners are not claimed observationally attained. The
+sign is not decided (see SignDecisiveness); the energy
+bound is. -/
 theorem rxcj_measured_tight {c q : Rat}
     (h : InBox (132 / 100) (142 / 100) (678 / 1000)
       (864 / 1000) c q) :
@@ -511,24 +564,41 @@ theorem measured_bounce_spread
 
 Centre values are declared inputs for orientation;
 the box statements above are the measurement claims.
-A3667 centre ratio `2722/1000` (sharp bounce about
-`0.463`); RXCJ0352 centre contrast `137/100` with
-`q` bracketed by `(763/1000, 764/1000)` from
-`q^2 = 201/345` (bounce about `0.022`). -/
+A3667 declared gate-centre ratio `2722/1000` (sharp
+bounce about `0.463`) is not derived here from the
+published A3667 centres. For RXCJ0352, the published
+centre contrast is `137/100` and the centre squared
+temperature ratio is `(201/100) / (345/100) =
+201/345`. No rational `q` has `q^2 = 201/345`, so no
+theorem assumes that unsatisfiable rational equation.
+Instead every downstream centre statement assumes the
+certified rational bracket `763/1000 < q < 764/1000`,
+whose endpoint squares straddle `201/345`; the bracket
+is satisfiable over `Rat`, for example by
+`1527/2000`. Centre bounce is about `0.022`. -/
+
+/-- Certified, satisfiable RXCJ0352 centre bracket:
+the endpoint squares straddle the published centre
+squared ratio `201/345`, and a rational point lies
+strictly inside. This replaces any exact rational
+centre equation `q^2 = 201/345`, which is
+unsatisfiable over `Rat`. -/
+theorem rxcj_centre_bracket_certified :
+    (763 / 1000 : Rat) ^ 2 < 201 / 345
+    ∧ (201 / 345 : Rat) < (764 / 1000) ^ 2
+    ∧ ∃ q : Rat, 763 / 1000 < q ∧ q < 764 / 1000 := by
+  refine ⟨by grind, by grind, 1527 / 2000, by grind,
+    by grind⟩
 
 theorem a3667_centre_bounce :
     462 / 1000 < bounceOf (2722 / 1000)
     ∧ bounceOf (2722 / 1000) < 463 / 1000 := by
   constructor <;> unfold bounceOf <;> grind
 
-theorem rxcj_centre_bounce {q : Rat} (hq : 0 < q)
-    (h : q ^ 2 = 201 / 345) :
+theorem rxcj_centre_bounce {q : Rat}
+    (hq1 : 763 / 1000 < q) (hq2 : q < 764 / 1000) :
     21 / 1000 < bounceOf (zOf (137 / 100) q)
     ∧ bounceOf (zOf (137 / 100) q) < 23 / 1000 := by
-  have hq1 : 763 / 1000 < q :=
-    lt_of_sq_lt (by grind) hq (by rw [h]; grind)
-  have hq2 : q < 764 / 1000 :=
-    lt_of_lt_sq (by grind) (by grind) (by rw [h]; grind)
   have hmem := bounce_mem_box (c := 137 / 100) (q := q)
     (clo := 137 / 100) (chi := 137 / 100)
     (qlo := 763 / 1000) (qhi := 764 / 1000)

@@ -1,6 +1,7 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -12,8 +13,12 @@ public import LeanPool.ColdFrontMeasured.SignDecisiveness
 
 Candidate only; bounce predicted, not measured.
 Hard boxes, not posteriors; confidence levels differ
-between Vikhlinin et al. 2001 and Sonkamble et al.
-2024 (90 percent spectral errors), stated not hidden.
+between Vikhlinin et al. 2001 (arXiv:astro-ph/0008496)
+and Sonkamble et al. 2024 (arXiv:2404.19549, 90 percent
+spectral errors), stated not hidden. RXCJ0352 centre
+statements use the certified satisfiable bracket
+`763/1000 < q < 764/1000` around the centre squared
+ratio `201/345`, never an exact rational square root.
 
 How much better must the errors get before a sign
 test decides? Every threshold here is an equivalence
@@ -85,16 +90,14 @@ theorem rel_halfwidth_threshold_neg {z0 delta : Rat}
 /-! ## RXCJ0352: the 4.4 percent scale, sandwiched -/
 
 /-- RXCJ0352 centre ratio bracket: contrast centre
-`137/100`, `q^2 = 201/345`, so `z0` lies between
-`104531/100000` and `104668/100000`. -/
-theorem rxcj_centre_z_bracket {q : Rat} (hq : 0 < q)
-    (h : q ^ 2 = 201 / 345) :
+`137/100` and certified centre bracket
+`763/1000 < q < 764/1000` (endpoint squares straddle
+`201/345`; satisfiable over `Rat`), so `z0` lies
+between `104531/100000` and `104668/100000`. -/
+theorem rxcj_centre_z_bracket {q : Rat}
+    (hq1 : 763 / 1000 < q) (hq2 : q < 764 / 1000) :
     104531 / 100000 < zOf (137 / 100) q
     ∧ zOf (137 / 100) q < 104668 / 100000 := by
-  have hq1 : 763 / 1000 < q :=
-    lt_of_sq_lt (by grind) hq (by rw [h]; grind)
-  have hq2 : q < 764 / 1000 :=
-    lt_of_lt_sq (by grind) (by grind) (by rw [h]; grind)
   unfold zOf
   constructor
   · have m := Rat.mul_lt_mul_of_pos_left hq1
@@ -112,12 +115,12 @@ strictly between, by `rel_halfwidth_threshold`.
 Current published errors are far wider than either:
 the box straddles matching outright. -/
 theorem rxcj_precision_threshold {q : Rat}
-    (hq : 0 < q) (h : q ^ 2 = 201 / 345) :
+    (hq1 : 763 / 1000 < q) (hq2 : q < 764 / 1000) :
     (∀ delta : Rat, delta ≤ 43 / 1000 →
       1 < zOf (137 / 100) q * (1 - delta))
     ∧ (∀ delta : Rat, 45 / 1000 ≤ delta →
       ¬ 1 < zOf (137 / 100) q * (1 - delta)) := by
-  have hb := rxcj_centre_z_bracket hq h
+  have hb := rxcj_centre_z_bracket hq1 hq2
   constructor
   · intro delta hdelta
     have h1 : (1 : Rat) - delta ≥ 957 / 1000 := by grind
@@ -183,13 +186,13 @@ theorem allocation_iff {c0 q0 u v : Rat}
 relative errors of `21/1000` in contrast and
 temperature factor decide the sign; `23/1000` each
 do not. The exact curve is `allocation_iff`. -/
-theorem rxcj_equal_split {q : Rat} (hq : 0 < q)
-    (h : q ^ 2 = 201 / 345) :
+theorem rxcj_equal_split {q : Rat}
+    (hq1 : 763 / 1000 < q) (hq2 : q < 764 / 1000) :
     1 < zOf (137 / 100) q * (1 - 21 / 1000)
         * (1 - 21 / 1000)
     ∧ ¬ 1 < zOf (137 / 100) q * (1 - 23 / 1000)
         * (1 - 23 / 1000) := by
-  have hb := rxcj_centre_z_bracket hq h
+  have hb := rxcj_centre_z_bracket hq1 hq2
   constructor
   · have m := Rat.mul_lt_mul_of_pos_right hb.1
       (by grind : (0 : Rat)
@@ -254,9 +257,11 @@ theorem a3667_clo_threshold {clo chi : Rat}
   rw [decisive_pos_iff_clo hclo (by grind) hc (by grind)]
   constructor <;> intro h <;> grind
 
-/-- A3667 temperature floor could fall from `69/100`
-to anything above `10/31` before the sign is lost,
-with the contrast floor fixed. Exact threshold. -/
+/-- A3667 temperature floor could fall from the
+rounded superset floor `69/100` to anything above
+`10/31` before the sign is lost, with the contrast
+floor fixed. Exact threshold for the rounded box;
+`69/100` itself is below the observational floor. -/
 theorem a3667_qlo_threshold {qlo qhi : Rat}
     (hqlo : 0 < qlo) (hq : qlo ≤ qhi) :
     SignDecisivePos (31 / 10) (47 / 10) qlo qhi
@@ -338,12 +343,12 @@ theorem sign_confirm_of_centre {r rc eps : Rat}
     0 < r := by
   grind
 
-theorem rxcj_sign_confirm {q r : Rat} (hq : 0 < q)
-    (h : q ^ 2 = 201 / 345)
+theorem rxcj_sign_confirm {q r : Rat}
+    (hq1 : 763 / 1000 < q) (hq2 : q < 764 / 1000)
     (hmeas : bounceOf (zOf (137 / 100) q)
       - 21 / 1000 ≤ r) :
     0 < r := by
-  have hc := rxcj_centre_bounce hq h
+  have hc := rxcj_centre_bounce hq1 hq2
   grind
 
 theorem a3667_sign_confirm {r : Rat}

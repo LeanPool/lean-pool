@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 
 version: "v0.4"
 
@@ -6,42 +6,77 @@ project:
   name: "Measured cold-front bounce: exact interval propagation, sign decisiveness, precision thresholds, attenuation identifiability, and joint falsification"
   description: >-
     Exact rational measurement theory for a declared impedance bounce
-    law under published cold-front errors propagated as hard boxes:
-    exact interval images, sign-decisiveness iff criteria, precision
-    thresholds and error-budget allocation, attenuation degeneracy,
-    and joint two-front ordering and falsification.
-  authors: ["Joseph Bolle"]
+    law under published cold-front errors: exact rounded-box interval
+    images, sign-decisiveness iff criteria, precision thresholds and
+    error-budget allocation, attenuation degeneracy, and joint
+    two-front ordering and falsification. Closed rational boxes are
+    outward-rounded supersets of the observational squared-ratio
+    sets; exact attainment is claimed only for the rounded boxes.
+  authors: ["Joseph Bolle", "Kai"]
   responsible_maintainers: ["Joseph Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: "Measured cold-front bounce measurement theory (original formalization)"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/malahydeal/cold-front-measured"
+    type: "original-proof"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Original Lean code by Joseph Bolle and Kai, submitted with
+      Joseph Bolle's permission under Apache-2.0. Joseph directed the
+      research and model choice; Kai produced the Lean formalization.
   - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.25661461"
     type: "paper"
-    relationship: "formalizes"
+    relationship: "background"
+    license: "CC BY"
     note: >-
-      Candidate-model gate record. The measurement-theory layer here
-      (exact images, sign criteria, precision, degeneracy, joint
-      constraints) is a declared-model extension beyond this record.
+      Distinct CC BY deposit and candidate-model gate record, cited
+      as background. It is not the Apache-2.0 code license, and the
+      measurement-theory layer here extends beyond this record.
   - title: "A moving cold front in the intergalactic medium of A3667"
     authors: ["A. Vikhlinin", "M. Markevitch", "S. S. Murray"]
-    id: "2001ApJ...551..160V"
+    id: "arXiv:astro-ph/0008496"
     type: "paper"
-    relationship: "formalizes"
-    note: "Density jump 3.9 ± 0.8, temperature drop factor 1.9 ± 0.2, propagated as a hard box, not a posterior."
+    relationship: "background"
+    note: >-
+      Observational input: density jump 3.9 ± 0.8, temperature drop
+      factor 1.9 ± 0.2 (ApJ 551, 160). Printed values are treated as
+      exact decimals in independent symmetric hard intervals.
   - title: "Cool-core, X-ray cavities and cold front revealed in RXCJ0352.9+1941"
     authors: ["S. S. Sonkamble", "S. K. Kadam", "Surajit Paul", "M. B. Pandge", "P. K. Pawar", "M. K. Patil"]
     id: "arXiv:2404.19549"
     type: "paper"
-    relationship: "formalizes"
-    note: "Density jump 1.37 ± 0.05, temperatures 2.01 ± 0.19 / 3.45 ± 0.50 keV, spectral errors 90 percent confidence, hard box."
-  - title: "c19-core"
+    relationship: "background"
+    note: >-
+      Observational input: density jump 1.37 ± 0.05, temperatures
+      2.01 ± 0.19 / 3.45 ± 0.50 keV, spectral errors 90 percent
+      confidence. Printed values are treated as exact decimals in
+      independent symmetric hard intervals.
+  - title: "C19Core"
     authors: ["Greg D. Partin"]
-    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
-    type: "paper"
-    relationship: "formalizes"
-    note: "C19 lattice foundation credited to Greg D. Partin, Apache-2.0; derivation of the impedance law from C19 dynamics is not claimed."
+    id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
+    type: "formalization"
+    relationship: "background"
+    license: "MIT"
+    note: >-
+      Greg D. Partin's MIT-licensed C19 lattice foundation, credited
+      as background only. No C19Core code is imported or copied, and
+      derivation of the impedance law from C19 dynamics is not claimed.
+
+related_formalizations:
+  - id: "https://github.com/LeanPool/lean-pool/pull/1586"
+    relationship: "other"
+    note: >-
+      BounceInterface companion: interface law with rounded
+      measured-box and scatter extensions. This project adds the
+      measurement-theory layer and tighter rounded brackets.
+  - id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
+    relationship: "other"
+    note: "MIT-licensed C19Core by Greg D. Partin; background credit only."
 
 classification:
   msc2020: ["81Q05", "35P25"]
@@ -49,9 +84,17 @@ classification:
 status:
   scope: >-
     Main results are exactly the card main_declarations. Bounce is
-    predicted, not measured; published errors enter only as stated
-    hard boxes with differing confidence levels, not posteriors;
-    attenuation A(t) = 1/(1+t) is a declared rational model, not
+    predicted, not measured. Published errors enter as independent
+    symmetric hard intervals around exact printed decimals, with
+    differing confidence levels stated and no posterior, covariance,
+    or confidence conversion. Temperature-factor endpoints are
+    rounded outward, so closed rational boxes are supersets of the
+    observational squared-ratio sets; exact image, corner, and
+    rectangle attainment is claimed only for the rounded boxes,
+    while bounds over them cover the observational subsets.
+    RXCJ0352 centre statements assume the certified satisfiable
+    bracket 763/1000 < q < 764/1000, never q^2 = 201/345 over Rat.
+    Attenuation A(t) = 1/(1+t) is a declared rational model, not
     derived from width or scatter microphysics; derivation of the
     impedance law from C19 dynamics is not claimed.
   sorry_count: 0
@@ -86,12 +129,20 @@ status:
       file: "LeanPool/ColdFrontMeasured/Intervals.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.rounded_box_endpoints_not_observational"
+      file: "LeanPool/ColdFrontMeasured/Intervals.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.ColdFrontMeasured.rxcj_sign_not_determined"
       file: "LeanPool/ColdFrontMeasured/SignDecisiveness.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.ColdFrontMeasured.rel_halfwidth_threshold"
       file: "LeanPool/ColdFrontMeasured/Precision.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.ColdFrontMeasured.rxcj_centre_bracket_certified"
+      file: "LeanPool/ColdFrontMeasured/Intervals.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.ColdFrontMeasured.rxcj_precision_threshold"
@@ -131,34 +182,51 @@ automation:
   methods:
     - method: "manual"
       tool_setup: >-
-        Joseph Bolle directed the research and selected the model.
+        Joseph Bolle directed the research, selected the declared
+        model and observational inputs, and is responsible for the
+        submission. No substantial human-written Lean proof is claimed.
     - method: "agent"
       tool_setup: >-
-        AI assisted with the Lean formalization, audit, and LeanPool port.
+        Kai, an AI system, produced the Lean formalization, audit,
+        and LeanPool port under Joseph Bolle's direction.
   notes: >-
-    Mixed provenance. Joseph Bolle is responsible for the submission.
+    Provenance is AI, not mix: human direction plus AI Lean
+    formalization. Original code by Joseph Bolle and Kai is
+    Apache-2.0 with Joseph Bolle's permission; the Zenodo deposit
+    is CC BY and C19Core is MIT, both distinct background records.
 
 fidelity:
   divergences: >-
     All physical inputs are declared model assumptions. Cold-front
-    intervals use published errors from Vikhlinin et al. 2001 and
-    Sonkamble et al. 2024 propagated as hard boxes, not posteriors,
-    with differing confidence levels stated. The temperature factor q
-    is carried by rational brackets proved from square hypotheses,
-    satisfiable over Rat, never by an exact rational square root.
-    Attenuation A(t) = 1/(1+t) is a declared rational model; the
-    illustrative load 1/12 is declared, not fitted. Overlap with
-    BounceInterface: that project proves the interface law and holds
-    rounded measured-box and scatter extensions; this project proves
-    the measurement theory (exact images, sign iff criteria,
-    precision and allocation thresholds, attenuation degeneracy,
-    joint constraints) with tighter brackets.
+    intervals use published errors from Vikhlinin et al. 2001
+    (arXiv:astro-ph/0008496) and Sonkamble et al. 2024
+    (arXiv:2404.19549) as independent symmetric hard intervals
+    around exact printed decimals, not posteriors, with differing
+    confidence levels stated. The temperature factor is real
+    conceptually; Lean uses rational points and outward-rounded
+    brackets. Thus A3667 endpoint 69/100, whose square is below
+    10/21, is not observationally allowed, the exact rounded-box
+    top is 36049/10000, and 3619/1000 is a looser valid upper
+    bound. RXCJ0352 sign witnesses are strict interior points at
+    centre contrast 137/100. RXCJ0352 centre precision, equal-split,
+    sign-confirmation, centre-bounce, and centre-bracket statements
+    assume 763/1000 < q < 764/1000, a certified satisfiable bracket
+    whose endpoint squares straddle 201/345. Attenuation
+    A(t) = 1/(1+t) is a declared rational model; the illustrative
+    load 1/12 is declared, not fitted. Overlap with BounceInterface:
+    that project proves the interface law and holds rounded
+    measured-box and scatter extensions; this project proves the
+    measurement theory with tighter brackets.
 
 review:
   status: "agent-reviewed"
   notes: >-
-    Challenge statements restate the main declarations with their exact
-    binders and hypotheses. Submission differs from Challenge only in
-    proof terms and imports the core modules directly. Imports lists
-    the root, core modules, and Submission, excluding Challenge.
+    Entry module LeanPool.ColdFrontMeasured publicly imports the
+    result modules and carries the regenerated card docstring.
+    Challenge and Submission use the standard challenge_pair
+    command with no namespace or open command; every exercise has
+    its full quantified type after the colon, Challenge proofs are
+    sorry, and each Submission proof is one bare identifier naming
+    the original theorem. The generated Imports aggregate lists the
+    entry, core modules, and Submission, excluding Challenge.
 

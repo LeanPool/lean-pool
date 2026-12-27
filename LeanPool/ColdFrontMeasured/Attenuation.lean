@@ -1,6 +1,7 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -395,14 +396,16 @@ theorem bounceOf_157_43 : bounceOf (157 / 43)
 
 /-- A coherent bounce at or above `57/100`, under any
 attenuation factor in `(0, 1]`, forces impedance
-ratio at least `157/43`, above the A3667 box top
-`3619/1000`. Scatter cannot explain it; scatter only
-pulls down. With a strictly attenuating factor the
-ratio is strictly above `157/43`. -/
+ratio at least `157/43`, above both the exact A3667
+rounded-box top `36049/10000` and the looser valid
+upper bound `3619/1000`. Scatter cannot explain it;
+scatter only pulls down. With a strictly attenuating
+factor the ratio is strictly above `157/43`. -/
 theorem measured_57_forces {z alpha : Rat}
     (hz : 0 < z) (ha0 : 0 < alpha) (ha1 : alpha ≤ 1)
     (h : 57 / 100 ≤ alpha * bounceOf z) :
-    157 / 43 ≤ z ∧ 3619 / 1000 < z
+    157 / 43 ≤ z ∧ 36049 / 10000 < z
+    ∧ 3619 / 1000 < z
     ∧ (alpha < 1 → 157 / 43 < z) := by
   have hrpos : 0 < bounceOf z := by
     by_cases hcon : 0 < bounceOf z
@@ -422,7 +425,7 @@ theorem measured_57_forces {z alpha : Rat}
         (by grind : z < 157 / 43)
       rw [bounceOf_157_43] at hmono
       grind
-  refine ⟨hzge, by grind, fun halt => ?_⟩
+  refine ⟨hzge, by grind, by grind, fun halt => ?_⟩
   by_cases hcon : 157 / 43 < z
   · exact hcon
   · have hzeq : z = 157 / 43 := by grind
@@ -436,8 +439,9 @@ theorem measured_57_forces {z alpha : Rat}
 
 /-- Illustrative declared load: at load `1/12` the
 factor is `12/13` (about the gate's `kw = 1`
-attenuation, declared not derived), and A3667 centre
-coherent bounce lies in `(426/1000, 428/1000)`. -/
+attenuation, declared not derived), and the declared
+A3667 gate-centre coherent bounce lies in
+`(426/1000, 428/1000)`. -/
 theorem a3667_centre_attenuated :
     atten (1 / 12) = 12 / 13
     ∧ 426 / 1000 < rEff (2722 / 1000) (1 / 12)

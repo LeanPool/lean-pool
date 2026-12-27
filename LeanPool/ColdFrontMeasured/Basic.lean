@@ -1,6 +1,7 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -26,21 +27,38 @@ is a declared input, and the content is interval
 propagation, sign decisiveness, precision thresholds,
 attenuation identifiability, and joint two-front
 constraints. The C19 lattice foundation behind the
-declared law is Greg D. Partin's construction
-(c19-core); no derivation of the law from C19 dynamics
+declared law is Greg D. Partin's C19Core construction
+(MIT-licensed, credited as background only; no C19Core
+code is imported or copied here); no derivation of the
+law from C19 dynamics
 is claimed here, and the prepared-background existence
 question stays open there.
 
 Observational inputs, credited where used:
 A3667 (Vikhlinin, Markevitch & Murray 2001,
-ApJ 551, 160) and RXCJ0352.9+1941
-(Sonkamble et al. 2024, arXiv:2404.19549).
-Published errors are propagated as hard boxes:
-conservative interval arithmetic, not a posterior.
-Confidence levels differ between the two papers
-(the RXCJ0352 spectral errors are 90 percent
-confidence); that is stated, not hidden, and every
-claim is conditional on its stated box.
+ApJ 551, 160; arXiv:astro-ph/0008496) and
+RXCJ0352.9+1941 (Sonkamble et al. 2024,
+arXiv:2404.19549).
+
+Published-error model, explicit: the printed centres
+and errors are treated as exact decimal rationals;
+each `centre ± err` becomes the symmetric closed hard
+interval `[centre - err, centre + err]`; inputs are
+combined independently, with no covariance, posterior,
+coverage conversion, or confidence-level conversion.
+Confidence levels differ between the two papers (the
+RXCJ0352 spectral errors are 90 percent confidence);
+that is stated, not hidden. Conceptually
+`q = sqrt(T_dense / T_light)` is real. The Lean model
+uses rational points and outward-rounded rational
+`q` brackets, so each closed rational box is a
+superset of the observational set described by the
+squared-ratio interval. Exact image and attainment
+claims are exact for that rounded rational box only,
+not for the observational subset; containment, sign,
+and bound claims over the superset do apply to the
+observational subset. Every claim is conditional on
+its stated box and the declared law.
 
 This module: the readout map, its sign, monotonicity,
 exact difference and sensitivity formulas, inversion,

@@ -1,6 +1,7 @@
 /-
-Copyright (c) 2026 Joseph Bolle. Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -12,8 +13,13 @@ public import LeanPool.ColdFrontMeasured.Intervals
 
 Candidate only; bounce predicted, not measured.
 Hard boxes from published errors (Vikhlinin et al.
-2001; Sonkamble et al. 2024, spectral errors
-90 percent confidence), not posteriors.
+2001, arXiv:astro-ph/0008496; Sonkamble et al. 2024,
+arXiv:2404.19549, spectral errors 90 percent
+confidence), not posteriors. The closed boxes are
+outward-rounded rational supersets of the observational
+squared-ratio sets; exact corner criteria are for those
+rounded boxes, and decisive bounds cover the
+observational subsets.
 
 A sign test is decisive when every admissible point
 of the box bounces with the same strict sign. Because
@@ -273,14 +279,16 @@ theorem a3667_sign_decisive :
       (by grind) (by grind)).mpr (by grind)
   · grind
 
-/-- RXCJ0352 sign is not determined, with admissible
-interior witnesses of each sign and an exact zero:
-`(132/100, 70/100)` bounces negative,
-`(142/100, 80/100)` bounces positive, and
-`(137/100, 100/137)` sits exactly at matching.
-Witnesses are interior points of the published box,
-not corners, so the conclusion does not depend on
-endpoint conventions. -/
+/-- RXCJ0352 sign is not determined, with strict
+interior witnesses at the single centre contrast
+`137/100`: temperature factor `70/100` bounces
+negative, `80/100` bounces positive, and `100/137`
+sits exactly at matching. Every witness coordinate is
+strictly inside the rounded box, and the three squared
+temperature factors lie inside the published squared
+interval `[182/395, 44/59]`, so the conclusion does
+not depend on rounded endpoints or on varying the
+contrast. -/
 theorem rxcj_sign_not_determined :
     (∃ c q : Rat,
       InBox (132 / 100) (142 / 100) (678 / 1000)
@@ -294,9 +302,9 @@ theorem rxcj_sign_not_determined :
       InBox (132 / 100) (142 / 100) (678 / 1000)
         (864 / 1000) c q
       ∧ bounceOf (zOf c q) = 0) := by
-  refine ⟨⟨132 / 100, 70 / 100, ⟨by grind, by grind,
+  refine ⟨⟨137 / 100, 70 / 100, ⟨by grind, by grind,
       by grind, by grind⟩, by unfold bounceOf zOf; grind⟩,
-    ⟨142 / 100, 80 / 100, ⟨by grind, by grind,
+    ⟨137 / 100, 80 / 100, ⟨by grind, by grind,
       by grind, by grind⟩, by unfold bounceOf zOf; grind⟩,
     ⟨137 / 100, 100 / 137, ⟨by grind, by grind,
       by grind, by grind⟩, by unfold bounceOf zOf; grind⟩⟩
