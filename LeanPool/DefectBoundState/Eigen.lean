@@ -45,15 +45,6 @@ theorem ansatz_succ (A r : Rat) (n : Nat) :
   rw [Rat.pow_succ]
   grind
 
-/-- Constant ratio: each amplitude is exactly `r`
-times the previous one. A measured profile whose
-successive ratios differ is not this ansatz, at any
-parameters; `Falsification` uses this as a kill
-criterion. -/
-theorem ansatz_ratio (A r : Rat) (n : Nat) :
-    ansatz A r (n + 1) = r * ansatz A r n :=
-  ansatz_succ A r n
-
 theorem ansatz_ne_zero {A r : Rat}
     (hA : A ≠ 0) (hr : r ≠ 0) (n : Nat) :
     ansatz A r n ≠ 0 := by
@@ -80,7 +71,7 @@ theorem ansatz_sq (A r : Rat) (n : Nat) :
     ansatz A r n * ansatz A r n
       = (A * A) * (r * r) ^ n := by
   unfold ansatz
-  rw [mul_pow_rat]
+  rw [Lean.Grind.CommSemiring.mul_pow]
   grind
 
 theorem ansatz_sign_flip {A r : Rat} (n : Nat) :
@@ -96,7 +87,7 @@ theorem ansatz_alternating {A r : Rat}
     (hr : r < 0) (n : Nat) :
     ansatz A r (n + 1) * ansatz A r n ≤ 0 := by
   rw [ansatz_succ]
-  have h := mul_nonpos_of_nonpos_of_nonneg
+  have h := Lean.Grind.OrderedRing.mul_nonpos_of_nonpos_of_nonneg
     (show r ≤ 0 by grind)
     (sq_nonneg (ansatz A r n))
   grind
@@ -153,9 +144,8 @@ theorem bulkEnergy_eq_lower_iff {a t r : Rat}
   · intro h
     unfold bulkEnergy at h
     have hsq : (r - 1) * (r - 1) = 0 := by grind
-    rcases (by grind : r - 1 = 0 ∨ r - 1 = 0) with h1 | h1
-    · grind
-    · grind
+    have hzero : r - 1 = 0 := (Rat.mul_eq_zero.mp hsq).elim id id
+    grind
   · intro h
     subst h
     exact bulkEnergy_one a t
@@ -167,9 +157,8 @@ theorem bulkEnergy_eq_upper_iff {a t r : Rat}
   · intro h
     unfold bulkEnergy at h
     have hsq : (r + 1) * (r + 1) = 0 := by grind
-    rcases (by grind : r + 1 = 0 ∨ r + 1 = 0) with h1 | h1
-    · grind
-    · grind
+    have hzero : r + 1 = 0 := (Rat.mul_eq_zero.mp hsq).elim id id
+    grind
   · intro h
     subst h
     exact bulkEnergy_neg_one a t

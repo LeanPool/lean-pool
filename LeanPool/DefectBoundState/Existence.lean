@@ -178,35 +178,21 @@ theorem sign_regimes :
   have hlin : d * r + t = 0 :=
     pure_relation_iff.1 hchar.2.2.2.2.2
   have hband := no_bound_in_band a d t t E A r ht hmode
-  refine ⟨?_, ?_, ?_, ?_⟩
+  have negative_decay (hd : 0 < d) : r < 0 := by
+    by_contra! hr
+    have := Rat.mul_nonneg (Rat.le_of_lt hd) hr
+    grind
+  have positive_decay (hd : d < 0) : 0 < r := by
+    by_contra! hr
+    have := Lean.Grind.OrderedRing.mul_nonneg_of_nonpos_of_nonpos (Rat.le_of_lt hd) hr
+    grind
+  refine ⟨?_, ?_, negative_decay, positive_decay⟩
   · intro hd
-    have hrneg : r < 0 := by
-      by_cases hrpos : 0 ≤ r
-      · have h := Rat.mul_nonneg
-          (show (0 : Rat) ≤ d by grind) hrpos
-        grind
-      · grind
-    exact ⟨hchar.2.1, hrneg, hband.2.2 hrneg⟩
+    have hr := negative_decay (ht.trans hd)
+    exact ⟨hchar.2.1, hr, hband.2.2 hr⟩
   · intro hd
-    have hrpos : 0 < r := by
-      by_cases hrneg : r ≤ 0
-      · have h := mul_nonpos_of_nonpos_of_nonneg
-          (show d ≤ 0 by grind) (show (0 : Rat) ≤ -r by grind)
-        grind
-      · grind
-    exact ⟨hrpos, hchar.2.2.1, hband.2.1 hrpos⟩
-  · intro hd
-    by_cases hrpos : 0 ≤ r
-    · have h := Rat.mul_nonneg
-        (show (0 : Rat) ≤ d by grind) hrpos
-      grind
-    · grind
-  · intro hd
-    by_cases hrneg : r ≤ 0
-    · have h := mul_nonpos_of_nonpos_of_nonneg
-        (show d ≤ 0 by grind) (show (0 : Rat) ≤ -r by grind)
-      grind
-    · grind
+    have hr := positive_decay (by grind)
+    exact ⟨hr, hchar.2.2.1, hband.2.1 hr⟩
 
 /-- Main: no bound mode for a weak defect. If
 `-t ≤ d ≤ t` with `t > 0`, there is no pure
@@ -283,7 +269,7 @@ theorem stiffness_relation_iff {s t r : Rat} :
 With `d = 0` and `t > 0`, a bound mode forces the
 boundary coefficient to satisfy `s > 2t`, with `r^2 = t / (s - t)` and energy
 `E = a - s * r`; conversely any decay factor in
-`(-1, 1)`, nonzero, satisfying the stiffness
+`(-1, 1)` satisfying the stiffness
 relation carries a bound mode at that energy. In
 particular `s ≤ 2t` excludes geometric bound modes for these boundary rows. -/
 theorem stiffness_only_characterization :
@@ -291,7 +277,7 @@ theorem stiffness_only_characterization :
       (∀ E A r : Rat, IsBoundMode a 0 s t E A r →
           2 * t < s ∧ r * r = t / (s - t)
             ∧ E = a - s * r)
-        ∧ (∀ r : Rat, -1 < r → r < 1 → r ≠ 0 →
+        ∧ (∀ r : Rat, -1 < r → r < 1 →
             defectRelation 0 s t r →
             IsBoundMode a 0 s t (a - s * r) 1 r)
         ∧ (s ≤ 2 * t →
@@ -307,12 +293,6 @@ theorem stiffness_only_characterization :
     have hrel : (s - t) * (r * r) = t :=
       stiffness_relation_iff.1 hchar.2.2.2.2.2
     have hsq := sq_lt_one_of_mem hchar.2.1 hchar.2.2.1
-    have hst : t < s := by
-      by_cases hle : s ≤ t
-      · have h := mul_nonpos_of_nonpos_of_nonneg
-          (show s - t ≤ 0 by grind) hsq.1
-        grind
-      · grind
     have hs2 : 2 * t < s := by
       by_cases hle : s ≤ 2 * t
       · have hmul := Rat.mul_le_mul_of_nonneg_right
@@ -332,7 +312,10 @@ theorem stiffness_only_characterization :
       grind
     exact ⟨hs2, hr2, hE⟩
   refine ⟨hforward, ?_, ?_⟩
-  · intro r h1 h2 hr hrel
+  · intro r h1 h2 hrel
+    have hr : r ≠ 0 := by
+      have := stiffness_relation_iff.mp hrel
+      grind
     rw [bound_mode_characterization a 0 s t
       (a - s * r) 1 r (by grind : t ≠ 0)]
     refine ⟨by grind, h1, h2, hr, ?_, hrel⟩

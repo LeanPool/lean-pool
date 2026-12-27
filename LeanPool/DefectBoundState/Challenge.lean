@@ -14,28 +14,11 @@ public import LeanPool.DefectBoundState.Existence
 public import LeanPool.DefectBoundState.Falsification
 public import LeanPool.DefectBoundState.Localization
 
+/-! # Defect bound state exercises -/
+
 challenge_pair
 
 open LeanPool.DefectBoundState
-
-public theorem geometric_sum_closed_challenge :
-    ∀ q : Rat, ∀ n : Nat,
-      (1 - q) * geomSum q n = 1 - q ^ n
-        ∧ (q ≠ 1 →
-            geomSum q n = (1 - q ^ n) / (1 - q))
-        ∧ (0 ≤ q → q < 1 →
-            1 ≤ geomSum q (n + 1)
-              ∧ geomSum q n ≤ 1 / (1 - q))
-        ∧ (∀ m : Nat,
-            geomSum q (n + m)
-              = geomSum q n + q ^ n * geomSum q m) :=
-  sorry
-
-public theorem bulk_ansatz_iff_challenge :
-    ∀ a t E A r : Rat, A ≠ 0 → r ≠ 0 →
-      (bulkHolds a t E A r
-        ↔ E = bulkEnergy a t r) :=
-  sorry
 
 public theorem defect_ansatz_iff_challenge :
     ∀ a d s E A r : Rat, A ≠ 0 →
@@ -105,7 +88,7 @@ public theorem stiffness_only_characterization_challenge :
       (∀ E A r : Rat, IsBoundMode a 0 s t E A r →
           2 * t < s ∧ r * r = t / (s - t)
             ∧ E = a - s * r)
-        ∧ (∀ r : Rat, -1 < r → r < 1 → r ≠ 0 →
+        ∧ (∀ r : Rat, -1 < r → r < 1 →
             defectRelation 0 s t r →
             IsBoundMode a 0 s t (a - s * r) 1 r)
         ∧ (s ≤ 2 * t →
@@ -125,7 +108,7 @@ public theorem normalization_total_challenge :
   sorry
 
 public theorem energy_tail_suppression_challenge :
-    ∀ A r : Rat, A ≠ 0 → -1 < r → r < 1 → r ≠ 0 →
+    ∀ A r : Rat, -1 < r → r < 1 → r ≠ 0 →
       ∀ N : Nat,
         energyTail A r N
             = (r * r) ^ N * totalEnergy A r

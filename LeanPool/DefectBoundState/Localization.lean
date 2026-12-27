@@ -67,7 +67,7 @@ theorem energyTail_nonneg {A r : Rat}
   unfold energyTail
   apply Rat.mul_nonneg (sq_nonneg A)
   exact div_nonneg_of_nonneg
-    (pow_nonneg (sq_nonneg r) N)
+    (Rat.pow_nonneg (n := N) (sq_nonneg r))
     (one_sub_sq_pos_of_mem h1 h2)
 
 /-- Main: normalization sum closed form. At every
@@ -90,27 +90,17 @@ theorem normalization_total :
   intro A r hA h1 h2 N
   have hq := sq_lt_one_of_mem h1 h2
   have hden : (1 : Rat) - r * r ≠ 0 := by grind
-  have hA2 : A * A ≠ 0 := by
-    intro h
-    rcases (by grind : A = 0 ∨ A = 0) with h' | h'
-    · exact hA h'
-    · exact hA h'
+  have hA2 : A * A ≠ 0 := fun h => hA ((Rat.mul_eq_zero.mp h).elim id id)
   have hsum : energyWithin A r N + energyTail A r N
       = totalEnergy A r := by
     unfold energyWithin energyTail totalEnergy
     rw [geomSum_eq_div (by grind : r * r ≠ 1)]
     grind
-  refine ⟨hsum, ?_, ?_, totalEnergy_pos hA h1 h2⟩
-  · unfold energyTail totalEnergy
+  have hpositive := totalEnergy_pos hA h1 h2
+  have htail : energyTail A r N / totalEnergy A r = (r * r) ^ N := by
+    unfold energyTail totalEnergy
     grind
-  · have htot : totalEnergy A r ≠ 0 := by
-      have := totalEnergy_pos hA h1 h2
-      grind
-    have htail : energyTail A r N / totalEnergy A r
-        = (r * r) ^ N := by
-      unfold energyTail totalEnergy
-      grind
-    grind
+  exact ⟨hsum, htail, by grind, hpositive⟩
 
 /-- Normalized amplitude: if `A^2 = 1 - r^2` the
 total energy is exactly `1`. Stated conditionally;
@@ -150,11 +140,6 @@ decay: for `0 < q < 1`,
 at `x = (1 - q) / q`. The tail fraction therefore
 beats every fixed rational threshold at large
 radius, at an explicit rate. -/
-theorem one_pow_rat (N : Nat) : (1 : Rat) ^ N = 1 := by
-  induction N with
-  | zero => grind
-  | succ k ih => rw [Rat.pow_succ, ih]; grind
-
 theorem pow_le_inv_bernoulli {q : Rat}
     (h0 : 0 < q) (h1 : q < 1) (N : Nat) :
     q ^ N ≤ 1 / (1 + (N : Rat) * ((1 - q) / q)) := by
@@ -164,17 +149,17 @@ theorem pow_le_inv_bernoulli {q : Rat}
   have hbase : (1 : Rat) + (1 - q) / q = 1 / q := by
     grind
   rw [hbase] at hbern
-  have hpowpos : 0 < q ^ N := pow_pos_of_pos h0 N
+  have hpowpos : 0 < q ^ N := Rat.pow_pos (n := N) h0
   have hinv : (1 / q) ^ N = 1 / q ^ N := by
     have hmul : q ^ N * (1 / q) ^ N = 1 := by
-      rw [← mul_pow_rat]
+      rw [← Lean.Grind.CommSemiring.mul_pow]
       have hqq : q * (1 / q) = 1 := by grind
-      rw [hqq, one_pow_rat]
+      rw [hqq, Lean.Grind.Semiring.one_pow]
     grind
   rw [hinv] at hbern
   have hden : (0 : Rat)
       < 1 + (N : Rat) * ((1 - q) / q) := by
-    have hnn := natCast_nonneg N
+    have hnn := Rat.natCast_nonneg (a := N)
     have h := Rat.mul_nonneg hnn hx
     grind
   rw [le_div_iff_of_pos hden]
@@ -193,7 +178,7 @@ the Bernoulli bound `1 / (1 + N (1-q)/q)` applies
 when `r ≠ 0`, and for `r^2 ≤ 1 / 2` the tail
 fraction is at most `1 / (N + 1)`. -/
 theorem energy_tail_suppression :
-    ∀ A r : Rat, A ≠ 0 → -1 < r → r < 1 → r ≠ 0 →
+    ∀ A r : Rat, -1 < r → r < 1 → r ≠ 0 →
       ∀ N : Nat,
         energyTail A r N
             = (r * r) ^ N * totalEnergy A r
@@ -204,35 +189,20 @@ theorem energy_tail_suppression :
                 * ((1 - r * r) / (r * r)))
           ∧ (r * r ≤ 1 / 2 →
               (r * r) ^ N ≤ 1 / ((N : Rat) + 1)) := by
-  intro A r hA h1 h2 hr N
+  intro A r h1 h2 hr N
   have hq := sq_lt_one_of_mem h1 h2
   have hqpos : 0 < r * r := sq_pos_of_ne hr
-  have hnorm := normalization_total A r hA h1 h2 N
   refine ⟨?_, energyTail_succ A r N,
     pow_le_inv_bernoulli hqpos hq.2 N, ?_⟩
-  · have htot : totalEnergy A r ≠ 0 := by
-      have := totalEnergy_pos hA h1 h2
-      grind
+  · unfold energyTail totalEnergy
     grind
   · intro hhalf
     have hmono : (r * r) ^ N ≤ (1 / 2 : Rat) ^ N :=
       pow_mono_base hq.1 hhalf N
-    have hbern := bernoulli (show (0 : Rat) ≤ 1 by grind) N
-    have h2N : (N : Rat) + 1 ≤ (2 : Rat) ^ N := by
-      have hbase : (1 : Rat) + 1 = 2 := by grind
-      rw [hbase] at hbern
-      grind
-    have hprod : (1 / 2 : Rat) ^ N * (2 : Rat) ^ N = 1 := by
-      rw [← mul_pow_rat,
-        show (1 / 2 : Rat) * 2 = 1 by grind, one_pow_rat]
-    have hle : (1 / 2 : Rat) ^ N ≤ 1 / ((N : Rat) + 1) := by
-      rw [le_div_iff_of_pos
-        (by have := natCast_nonneg N; grind :
-          (0 : Rat) < (N : Rat) + 1)]
-      have hmul := Rat.mul_le_mul_of_nonneg_left h2N
-        (pow_nonneg (by grind : (0 : Rat) ≤ 1 / 2) N)
-      grind
-    grind
+    have hbound := pow_le_inv_bernoulli (q := 1 / 2) (by grind) (by grind) N
+    have hscale : ((1 : Rat) - 1 / 2) / (1 / 2) = 1 := by grind
+    rw [hscale, Rat.mul_one, Rat.add_comm] at hbound
+    exact hmono.trans hbound
 
 /-- Mean-position bound from the moment sum: for
 `0 ≤ q < 1` and every radius, the finite mean
@@ -250,9 +220,6 @@ theorem finiteMean_le {q : Rat}
   rw [div_le_iff_of_pos hgeom]
   have hkey : (1 - q) * momentSum q (N + 1)
       ≤ q * geomSum q (N + 1) := by
-    have hmul := Rat.mul_le_mul_of_nonneg_right
-      (show (0 : Rat) ≤ 1 - q by grind)
-      (show (0 : Rat) ≤ 1 - q by grind)
     have hform := momentSum_mul_sq q (N + 1)
     have hgeomform := geomSum_mul_one_sub q (N + 1)
     have hdiff : q * ((1 - q) * geomSum q (N + 1))
@@ -266,8 +233,8 @@ theorem finiteMean_le {q : Rat}
         ≤ ((N + 1 : Nat) : Rat) * q ^ (N + 1)
           * (1 - q) := by
       apply Rat.mul_nonneg _ (by grind)
-      exact Rat.mul_nonneg (natCast_nonneg _)
-        (pow_nonneg h0 _)
+      exact Rat.mul_nonneg (Rat.natCast_nonneg (a := _))
+        (Rat.pow_nonneg (n := _) h0)
     by_cases hlt : q * geomSum q (N + 1)
         < (1 - q) * momentSum q (N + 1)
     · have hmul2 := Rat.mul_lt_mul_of_pos_left hlt
@@ -280,7 +247,7 @@ theorem finiteMean_le {q : Rat}
   grind
 
 theorem finiteMean_nonneg {q : Rat}
-    (h0 : 0 ≤ q) (_h1 : q < 1) (N : Nat) :
+    (h0 : 0 ≤ q) (N : Nat) :
     0 ≤ finiteMean q (N + 1) := by
   unfold finiteMean
   apply div_nonneg_of_nonneg
@@ -309,7 +276,7 @@ theorem localization_mean_bound :
               = (t * t) / (d * d - t * t)) := by
   intro r h1 h2 N
   have hq := sq_lt_one_of_mem h1 h2
-  refine ⟨finiteMean_nonneg hq.1 hq.2 N,
+  refine ⟨finiteMean_nonneg hq.1 N,
     finiteMean_le hq.1 hq.2 N, ?_⟩
   intro d t hd hr
   rw [hr]
@@ -334,21 +301,11 @@ theorem defect_weight_ipr :
   intro A r hA h1 h2 hr
   have hq := sq_lt_one_of_mem h1 h2
   have hqpos : 0 < r * r := sq_pos_of_ne hr
-  have hA2 : A * A ≠ 0 := by
-    intro h
-    rcases (by grind : A = 0 ∨ A = 0) with h' | h'
-    · exact hA h'
-    · exact hA h'
+  have hA2 : A * A ≠ 0 := fun h => hA ((Rat.mul_eq_zero.mp h).elim id id)
   have hden1 : (1 : Rat) - r * r ≠ 0 := by grind
   have hden2 : (1 : Rat) + r * r ≠ 0 := by grind
   have hden3 : (1 : Rat) - (r * r) * (r * r) ≠ 0 := by
-    have hlt : (r * r) * (r * r) < 1 := by
-      have h := mul_le_mul_nonneg
-        (show r * r ≤ 1 by grind)
-        (show r * r ≤ r * r by grind) hq.1 hq.1
-      have h2 := Rat.mul_lt_mul_of_pos_left hq.2
-        (show (0 : Rat) < 1 by grind)
-      grind
+    have hlt := Rat.mul_lt_mul_of_pos_left hq.2 hqpos
     grind
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · unfold totalEnergy defectWeight

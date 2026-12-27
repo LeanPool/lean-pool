@@ -3,20 +3,27 @@
 version: "v0.4"
 
 project:
-  name: "Defect bound state in a specified harmonic chain: existence condition on defect strength, sign regimes, band exclusion, and exponential localization"
+  name: "Geometric defect modes in an asymmetric rational harmonic chain"
   description: >-
     Exact rational formalization of a specified half-line harmonic chain
     with an asymmetric boundary row for s ≠ t: eigenvalue characterization of the rational geometric
     ansatz, existence iff strong defect in the pure on-site case, sign
     regimes, band exclusion, stiffness-only characterization, uniqueness,
-    normalization and tail sums in closed form, mean-position localization
-    bound, defect weight and inverse participation ratio, falsification
-    criteria, and anti-fitting.
+    normalization and tail sums in closed form, a finite-prefix mean
+    bound, closed-form defect weight and inverse participation ratio,
+    tests at sites 0, 1 and 2, and inverse fitting. Geometric sum
+    identities and the bulk ansatz reduction support these results.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: "DefectBoundState original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/0a6a14c67ffc7f0220c9be2adf6ccb5b71b9fb3f/LeanPool/DefectBoundState"
+    type: "software"
+    relationship: "other"
+    note: "Original submitted Lean source under Apache-2.0."
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -54,14 +61,6 @@ status:
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
-    - declaration: "LeanPool.DefectBoundState.geometric_sum_closed"
-      file: "LeanPool/DefectBoundState/Basic.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.DefectBoundState.bulk_ansatz_iff"
-      file: "LeanPool/DefectBoundState/Eigen.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.DefectBoundState.defect_ansatz_iff"
       file: "LeanPool/DefectBoundState/Eigen.lean"
       sorry_count: 0
@@ -133,7 +132,8 @@ automation:
         Kai (AI) assisted with the Lean formalization, audit, and
         LeanPool port.
   notes: >-
-    Mixed provenance. Joe Bolle is responsible for the submission.
+    Joe Bolle is responsible for the submission. Confirmation of the
+    division of original Lean proof writing is pending.
 
 fidelity:
   divergences: >-

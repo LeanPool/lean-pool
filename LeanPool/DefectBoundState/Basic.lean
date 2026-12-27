@@ -6,6 +6,11 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.Field.GeomSum
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Algebra.Order.Ring.Pow
+
 /-!
 # Defect bound state: basic definitions
 
@@ -247,19 +252,6 @@ theorem div_nonneg_of_nonneg {a b : Rat}
   · rw [Rat.div_lt_iff hb] at hlt; grind
   · grind
 
-theorem mul_nonpos_of_nonpos_of_nonneg
-    {a b : Rat} (ha : a ≤ 0) (hb : 0 ≤ b) :
-    a * b ≤ 0 := by
-  have h := Rat.mul_nonneg
-    (show (0 : Rat) ≤ -a by grind) hb
-  grind
-
-theorem mul_neg_of_neg_of_pos {a b : Rat}
-    (ha : a < 0) (hb : 0 < b) : a * b < 0 := by
-  have h := Rat.mul_pos
-    (show (0 : Rat) < -a by grind) hb
-  grind
-
 theorem mul_le_mul_nonneg {a b c d : Rat}
     (hab : a ≤ b) (hcd : c ≤ d)
     (ha : 0 ≤ a) (hc : 0 ≤ c) :
@@ -270,12 +262,7 @@ theorem mul_le_mul_nonneg {a b c d : Rat}
   grind
 
 theorem sq_nonneg (a : Rat) : 0 ≤ a * a := by
-  rcases (Rat.le_total (a := 0) (b := a)) with h | h
-  · exact Rat.mul_nonneg h h
-  · have := Rat.mul_nonneg
-      (show (0 : Rat) ≤ -a by grind)
-      (show (0 : Rat) ≤ -a by grind)
-    grind
+  simpa only [pow_two] using (Lean.Grind.OrderedRing.sq_nonneg (a := a))
 
 theorem sq_pos_of_ne {a : Rat} (h : a ≠ 0) :
     0 < a * a := by
@@ -323,53 +310,6 @@ theorem one_sub_sq_pos_of_mem {r : Rat}
   have h := (sq_lt_one_of_mem h1 h2).2
   grind
 
-theorem natCast_nonneg (n : Nat) :
-    (0 : Rat) ≤ (n : Rat) := by
-  induction n with
-  | zero => grind
-  | succ k ih => push_cast; grind
-
-theorem natCast_pos_succ (n : Nat) :
-    (0 : Rat) < ((n + 1 : Nat) : Rat) := by
-  push_cast
-  have := natCast_nonneg n
-  grind
-
-theorem pow_nonneg {q : Rat} (hq : 0 ≤ q) (n : Nat) :
-    0 ≤ q ^ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    rw [Rat.pow_succ]
-    exact Rat.mul_nonneg ih hq
-
-theorem pow_pos_of_pos {q : Rat} (hq : 0 < q)
-    (n : Nat) : 0 < q ^ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    rw [Rat.pow_succ]
-    exact Rat.mul_pos ih hq
-
-theorem mul_pow_rat (a b : Rat) (n : Nat) :
-    (a * b) ^ n = a ^ n * b ^ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_succ, ih]
-    grind
-
-theorem pow_add_rat (a : Rat) (m n : Nat) :
-    a ^ (m + n) = a ^ m * a ^ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h1 : a ^ (m + (k + 1)) = a ^ (m + k) * a := by
-      have : m + (k + 1) = (m + k) + 1 := by grind
-      rw [this, Rat.pow_succ]
-    rw [h1, ih, Rat.pow_succ]
-    grind
-
 theorem pow_le_one_of_mem {q : Rat}
     (h0 : 0 ≤ q) (h1 : q ≤ 1) (n : Nat) :
     q ^ n ≤ 1 := by
@@ -378,7 +318,7 @@ theorem pow_le_one_of_mem {q : Rat}
   | succ k ih =>
     rw [Rat.pow_succ]
     have h := mul_le_mul_nonneg ih h1
-      (pow_nonneg h0 k) h0
+      (Rat.pow_nonneg (n := k) h0) h0
     grind
 
 theorem pow_lt_one_of_mem {q : Rat}
@@ -388,7 +328,7 @@ theorem pow_lt_one_of_mem {q : Rat}
   have hle : q ^ n ≤ 1 :=
     pow_le_one_of_mem h0 (by grind) n
   have h := mul_le_mul_nonneg hle (show q ≤ q by grind)
-    (pow_nonneg h0 n) h0
+    (Rat.pow_nonneg (n := n) h0) h0
   grind
 
 theorem pow_succ_le_of_mem {q : Rat}
@@ -396,7 +336,7 @@ theorem pow_succ_le_of_mem {q : Rat}
     q ^ (n + 1) ≤ q ^ n := by
   rw [Rat.pow_succ]
   have h := Rat.mul_le_mul_of_nonneg_left h1
-    (pow_nonneg h0 n)
+    (Rat.pow_nonneg (n := n) h0)
   grind
 
 theorem pow_succ_lt_of_mem {q : Rat}
@@ -404,7 +344,7 @@ theorem pow_succ_lt_of_mem {q : Rat}
     q ^ (n + 1) < q ^ n := by
   rw [Rat.pow_succ]
   have h := Rat.mul_lt_mul_of_pos_left h1
-    (pow_pos_of_pos h0 n)
+    (Rat.pow_pos (n := n) h0)
   grind
 
 theorem pow_mono_base {q s : Rat}
@@ -415,118 +355,91 @@ theorem pow_mono_base {q s : Rat}
   | succ k ih =>
     rw [Rat.pow_succ, Rat.pow_succ]
     exact mul_le_mul_nonneg ih h
-      (pow_nonneg h0 k) h0
+      (Rat.pow_nonneg (n := k) h0) h0
 
-/-- Bernoulli bound by induction:
-`(1 + x) ^ n ≥ 1 + n * x` for `x ≥ 0`. This is
-the engine of the exponential suppression bound:
-applied at `x = (1 - q) / q` it bounds `q ^ n`
-above by a rational function of `n`. -/
+/-- Bernoulli's bound for a nonnegative increment. -/
 theorem bernoulli {x : Rat} (hx : 0 ≤ x) (n : Nat) :
-    1 + (n : Rat) * x ≤ (1 + x) ^ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    rw [Rat.pow_succ]
-    have hmul := Rat.mul_le_mul_of_nonneg_right ih
-      (show (0 : Rat) ≤ 1 + x by grind)
-    have hnn := natCast_nonneg k
-    have hxx : 0 ≤ (k : Rat) * (x * x) :=
-      Rat.mul_nonneg hnn (sq_nonneg x)
-    have hexpand : (1 + ((k : Rat) + 1) * x)
-        + (k : Rat) * (x * x)
-        = (1 + (k : Rat) * x) * (1 + x) := by grind
-    push_cast
-    grind
+    1 + (n : Rat) * x ≤ (1 + x) ^ n :=
+  one_add_mul_le_pow (by grind) n
 
-/-! ## Geometric sums, proved by induction -/
+/-! ## Geometric sums -/
 
 theorem geomSum_zero (q : Rat) : geomSum q 0 = 0 := rfl
 
 theorem geomSum_succ (q : Rat) (n : Nat) :
     geomSum q (n + 1) = geomSum q n + q ^ n := rfl
 
+private theorem geomSum_eq_sum_range (q : Rat) (n : Nat) :
+    geomSum q n = Finset.sum (Finset.range n) (fun k => q ^ k) := by
+  induction n with
+  | zero => simp [geomSum]
+  | succ n ih => rw [geomSum_succ, Finset.sum_range_succ, ih]
+
 theorem geomSum_one (q : Rat) : geomSum q 1 = 1 := by
-  show geomSum q (0 + 1) = 1
+  change geomSum q (0 + 1) = 1
   rw [geomSum_succ, geomSum_zero]
   grind
 
 theorem geomSum_two (q : Rat) :
     geomSum q 2 = 1 + q := by
-  show geomSum q (1 + 1) = 1 + q
+  change geomSum q (1 + 1) = 1 + q
   rw [geomSum_succ, geomSum_one]
   grind
 
 theorem geomSum_nonneg {q : Rat} (hq : 0 ≤ q)
     (n : Nat) : 0 ≤ geomSum q n := by
   induction n with
-  | zero => rw [geomSum_zero]; grind
+  | zero => rw [geomSum_zero]
   | succ k ih =>
     rw [geomSum_succ]
-    have := pow_nonneg hq k
+    have := Rat.pow_nonneg (n := k) hq
     grind
 
 theorem geomSum_succ_ge_one {q : Rat} (hq : 0 ≤ q)
     (n : Nat) : 1 ≤ geomSum q (n + 1) := by
-  induction n with
-  | zero => rw [geomSum_one]; grind
-  | succ k ih =>
-    rw [geomSum_succ]
-    have := pow_nonneg hq (k + 1)
-    grind
+  rw [geomSum_eq_sum_range]
+  simpa using (Finset.single_le_sum (f := fun k => q ^ k)
+    (fun k _ => Rat.pow_nonneg hq) (Finset.mem_range.mpr (Nat.zero_lt_succ n)))
 
 theorem geomSum_mono_succ {q : Rat} (hq : 0 ≤ q)
     (n : Nat) :
     geomSum q n ≤ geomSum q (n + 1) := by
   rw [geomSum_succ]
-  have := pow_nonneg hq n
+  have := Rat.pow_nonneg (n := n) hq
   grind
 
 theorem geomSum_strictMono_succ {q : Rat}
     (hq : 0 < q) (n : Nat) :
     geomSum q n < geomSum q (n + 1) := by
   rw [geomSum_succ]
-  have := pow_pos_of_pos hq n
+  have := Rat.pow_pos (n := n) hq
   grind
 
-/-- The geometric sum identity in multiplied form,
-`(1 - q) * geomSum q N = 1 - q ^ N`, by induction.
-No division, so it holds at `q = 1` too, where both
-sides vanish. -/
+/-- The multiplied form also applies at `q = 1`. -/
 theorem geomSum_mul_one_sub (q : Rat) (n : Nat) :
     (1 - q) * geomSum q n = 1 - q ^ n := by
-  induction n with
-  | zero => rw [geomSum_zero]; grind
-  | succ k ih =>
-    rw [geomSum_succ, Rat.pow_succ]
-    grind
+  rw [geomSum_eq_sum_range]
+  exact mul_neg_geom_sum q n
 
 theorem geomSum_eq_div {q : Rat} (hq : q ≠ 1)
     (n : Nat) :
     geomSum q n = (1 - q ^ n) / (1 - q) := by
-  have h := geomSum_mul_one_sub q n
-  have hne : (1 : Rat) - q ≠ 0 := by grind
+  rw [geomSum_eq_sum_range, geom_sum_eq hq]
   grind
 
-/-- For `0 ≤ q < 1` every finite geometric sum is
-below the infinite-sum value `1 / (1 - q)`: the
-normalization sum is approached from below, never
-overshot. -/
+/-- A finite geometric sum stays below the infinite-sum value. -/
 theorem geomSum_le_inv {q : Rat}
     (h0 : 0 ≤ q) (h1 : q < 1) (n : Nat) :
     geomSum q n ≤ 1 / (1 - q) := by
-  rw [geomSum_eq_div (by grind : q ≠ 1)]
-  rw [div_le_iff_of_pos (by grind : (0 : Rat) < 1 - q)]
-  have hpow : 0 ≤ q ^ n := pow_nonneg h0 n
-  have h : (1 / (1 - q)) * (1 - q) = 1 := by grind
-  grind
+  simpa only [geomSum_eq_sum_range, Nat.Ico_zero_eq_range, pow_zero] using
+    (geom_sum_Ico_le_of_lt_one (m := 0) (n := n) h0 h1)
 
 theorem geomSum_lt_inv_succ {q : Rat}
     (h0 : 0 < q) (h1 : q < 1) (n : Nat) :
     geomSum q (n + 1) < 1 / (1 - q) := by
   rw [geomSum_eq_div (by grind : q ≠ 1)]
   rw [Rat.div_lt_iff (by grind : (0 : Rat) < 1 - q)]
-  have hpow : 0 < q ^ (n + 1) := pow_pos_of_pos h0 _
+  have hpow : 0 < q ^ (n + 1) := Rat.pow_pos (n := _) h0
   have h : (1 / (1 - q)) * (1 - q) = 1 := by grind
   grind
 
@@ -538,13 +451,9 @@ energy outside radius `N` carries the factor
 theorem geomSum_split (q : Rat) (n m : Nat) :
     geomSum q (n + m)
       = geomSum q n + q ^ n * geomSum q m := by
-  induction m with
-  | zero => rw [geomSum_zero]; grind
-  | succ k ih =>
-    have hidx : n + (k + 1) = (n + k) + 1 := by grind
-    rw [hidx, geomSum_succ, geomSum_succ, ih,
-      pow_add_rat]
-    grind
+  rw [geomSum_eq_sum_range, geomSum_eq_sum_range, geomSum_eq_sum_range,
+    Finset.sum_range_add, Finset.mul_sum]
+  simp only [pow_add]
 
 theorem geomSum_shift_mul (q : Rat) (n : Nat) :
     geomSum q (n + 1) = 1 + q * geomSum q n := by
@@ -554,7 +463,7 @@ theorem geomSum_shift_mul (q : Rat) (n : Nat) :
   rw [hidx] at h
   grind
 
-/-- Main: geometric sum closed form. The multiplied
+/-- Geometric sum closed form. The multiplied
 identity at every `q`, the divided form away from
 `q = 1`, the enclosure `1 ≤ geomSum q (N+1)` and
 `geomSum q N ≤ 1 / (1 - q)` for `0 ≤ q < 1`, and
@@ -592,24 +501,24 @@ theorem momentSum_succ (q : Rat) (n : Nat) :
 
 theorem momentSum_one (q : Rat) :
     momentSum q 1 = 0 := by
-  show momentSum q (0 + 1) = 0
+  change momentSum q (0 + 1) = 0
   rw [momentSum_succ, momentSum_zero]
   grind
 
 theorem momentSum_two (q : Rat) :
     momentSum q 2 = q := by
-  show momentSum q (1 + 1) = q
+  change momentSum q (1 + 1) = q
   rw [momentSum_succ, momentSum_one]
   grind
 
 theorem momentSum_nonneg {q : Rat} (hq : 0 ≤ q)
     (n : Nat) : 0 ≤ momentSum q n := by
   induction n with
-  | zero => rw [momentSum_zero]; grind
+  | zero => rw [momentSum_zero]
   | succ k ih =>
     rw [momentSum_succ]
-    have h1 := natCast_nonneg k
-    have h2 := pow_nonneg hq k
+    have h1 := Rat.natCast_nonneg (a := k)
+    have h2 := Rat.pow_nonneg (n := k) hq
     have h3 := Rat.mul_nonneg h1 h2
     grind
 
@@ -617,8 +526,8 @@ theorem momentSum_mono_succ {q : Rat} (hq : 0 ≤ q)
     (n : Nat) :
     momentSum q n ≤ momentSum q (n + 1) := by
   rw [momentSum_succ]
-  have h := Rat.mul_nonneg (natCast_nonneg n)
-    (pow_nonneg hq n)
+  have h := Rat.mul_nonneg (Rat.natCast_nonneg (a := n))
+    (Rat.pow_nonneg (n := n) hq)
   grind
 
 /-- The moment sum identity in multiplied form:
@@ -650,11 +559,11 @@ theorem momentSum_le {q : Rat}
     Rat.mul_pos (by grind) (by grind)
   rw [le_div_iff_of_pos hden]
   have hformula := momentSum_mul_sq q n
-  have hpow : 0 ≤ q ^ n := pow_nonneg h0 n
+  have hpow : 0 ≤ q ^ n := Rat.pow_nonneg (n := n) h0
   have hcorr : (n : Rat) * q ^ n
       - ((n : Rat) - 1) * q ^ (n + 1) ≥ 0 := by
     rw [Rat.pow_succ]
-    have hnn := natCast_nonneg n
+    have hnn := Rat.natCast_nonneg (a := n)
     have hle : ((n : Rat) - 1) * q ≤ (n : Rat) := by
       have hnq : (n : Rat) * q ≤ (n : Rat) := by
         have h := Rat.mul_le_mul_of_nonneg_left

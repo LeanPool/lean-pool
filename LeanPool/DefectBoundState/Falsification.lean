@@ -65,8 +65,8 @@ theorem ansatz_ratio_test (A r : Rat) :
 anti-fitting. For `t > 0`: every pure on-site bound
 mode has a strong defect, energy outside the band,
 and sign pattern locked to the defect sign; a weak
-defect binds nothing; and every nonzero rational decay rate in `(-1, 1)` is fitted by the defect strength
-`d = -t / r`, so localization by itself, with `d`
+defect binds nothing; every nonzero rational decay rate in `(-1, 1)`
+is fitted by `d = -t / r`, so localization by itself, with `d`
 chosen after seeing `r`, is evidence for nothing. -/
 theorem falsification_kill_criteria :
     ∀ a d t : Rat, 0 < t →
