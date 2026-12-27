@@ -7,18 +7,22 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.EddingtonLimitInterface.Interval
+import LeanPool.ColdFrontMeasured.Attenuation
 public import Mathlib.Algebra.Order.Field.Rat
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.Order
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
 # Physical width recovery from bounded critical-opacity readouts
 
 A nonnegative width realizes positive opacity up to the zero-width reading.
 The inverse image of an opacity interval has its lower width endpoint clipped
-at zero. For a finite nonempty collection of readouts the common physical
-widths form the intersection of the individually recovered intervals.
+at zero. For a nonempty finite family of positive, ordered opacity bands at
+known positive masses and common positive luminosity, coefficient, and scale,
+the common physical widths form the intersection of the recovered intervals.
 -/
 
 namespace LeanPool.EddingtonLimitInterface
@@ -33,7 +37,9 @@ theorem recoveredSigma_nonneg_iff {lum k M H y : Rat}
     le_div_iff₀ (mul_pos hy hlum), one_mul, sharpCritOpacity, le_div_iff₀ hlum]
 
 /-- For fixed positive luminosity, coefficient, mass, and scale, the attainable readouts
-are precisely the positive opacities up to the zero-width opacity. The width is unique. -/
+are precisely the positive opacities up to the zero-width opacity. The width is unique.
+This specializes `LeanPool.ColdFrontMeasured.attenuation_degeneracy` from Measured Cold Front
+(Joseph Bolle and Kai) by rescaling width and opacity. -/
 theorem physical_width_inverse_iff {lum k M H y : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M) (hH : 0 < H) :
     (∃! sigma : Rat, 0 ≤ sigma ∧ critOpacity lum k M H sigma = y) ↔
@@ -42,10 +48,33 @@ theorem physical_width_inverse_iff {lum k M H y : Rat}
   · rintro ⟨sigma, ⟨hs, rfl⟩, _⟩
     exact ⟨critOpacity_pos hlum hk hM hH hs, crit_le_sharp hlum hk hM hH hs⟩
   · rintro ⟨hy, hsharp⟩
-    have hs := (recoveredSigma_nonneg_iff hlum hH hy).2 hsharp
-    have hread := crit_recoveredSigma hlum hk hM hH hy.ne'
-    refine ⟨recoveredSigma lum k M H y, ⟨hs, hread⟩, fun sigma h => ?_⟩
-    exact crit_inj_width hlum hk hM hH h.1 hs (h.2.trans hread.symm)
+    let scale := 2 * sharpCritOpacity lum k M
+    have hscale : 0 < scale := mul_pos (by decide) (sharpCritOpacity_pos hlum hk hM)
+    have hbounce : ColdFrontMeasured.bounceOf 3 = 1 / 2 := by
+      norm_num [ColdFrontMeasured.bounceOf]
+    have readout_eq (width : Rat) (hwidth : 0 ≤ width) :
+        critOpacity lum k M H width = scale * ColdFrontMeasured.rEff 3 (width / H) := by
+      rw [critOpacity_eq_sharp_mul, ColdFrontMeasured.rEff, hbounce]
+      have hsum : 0 < H + width := hH.trans_le (le_add_of_nonneg_right hwidth)
+      have hload := div_nonneg hwidth hH.le
+      have hden : 0 < 1 + width / H := add_pos_of_pos_of_nonneg (by decide) hload
+      unfold scale soft ColdFrontMeasured.atten
+      field_simp [hH.ne', hsum.ne', hden.ne']
+    have hreading : y / scale ≤ ColdFrontMeasured.bounceOf 3 := by
+      rw [hbounce, div_le_iff₀ hscale]
+      simpa [scale, ← mul_assoc] using hsharp
+    obtain ⟨load, hload, hread, hunique⟩ := ColdFrontMeasured.attenuation_degeneracy
+      (z := 3) (y := y / scale) (by decide) (div_pos hy hscale) hreading
+    refine ⟨H * load, ⟨mul_nonneg hH.le hload, ?_⟩, ?_⟩
+    · rw [readout_eq _ (mul_nonneg hH.le hload), mul_comm H load,
+        mul_div_cancel_right₀ _ hH.ne', hread, mul_div_cancel₀ _ hscale.ne']
+    · rintro width ⟨hwidth, hwread⟩
+      have hnormalized : ColdFrontMeasured.rEff 3 (width / H) = y / scale := by
+        apply (eq_div_iff hscale.ne').2
+        rw [mul_comm, ← readout_eq width hwidth, hwread]
+      have heq := hunique (width / H) (div_nonneg hwidth hH.le) hnormalized
+      rw [div_eq_iff hH.ne'] at heq
+      simpa [mul_comm] using heq
 
 /-- The lower endpoint of a feasible physical width interval, clipped at zero. -/
 @[expose] def physicalWidthLower (lum k M H hi : Rat) : Rat :=
@@ -109,7 +138,7 @@ theorem physical_interval_endpoints {lum k M H lo hi : Rat}
   · have hs : recoveredSigma lum k M H hi ≤ 0 :=
       (lt_of_not_ge fun hnonneg => h ((recoveredSigma_nonneg_iff hlum hH hhi).1 hnonneg)).le
     rw [physicalWidthLower, max_eq_left hs, min_eq_right (le_of_lt (lt_of_not_ge h)),
-      critOpacity, effMass_zero_width hH, sharpCritOpacity]
+      critOpacity, limitTerm, effMass_zero_width hH, sharpCritOpacity]
 
 /-- An opacity interval measured at a specified mass. -/
 structure CriticalOpacityWindow where
@@ -139,8 +168,9 @@ coefficient, and scale. -/
   Finset.univ.inf' Finset.univ_nonempty fun i =>
     recoveredSigma lum k (windows i).mass H (windows i).lower
 
-/-- For fixed positive luminosity, coefficient and scale, a width fits all intervals
-at their specified positive masses exactly when it belongs to the common width interval. -/
+/-- For a nonempty finite family of positive, ordered opacity bands at specified positive masses,
+a nonnegative width fits all bands exactly when it belongs to the common width interval.
+The luminosity, coefficient, and scale are common and positive. -/
 theorem physical_common_width_interval_iff {ι : Type*} [Fintype ι] [Nonempty ι]
     (windows : ι → CriticalOpacityWindow) (lum k H sigma : Rat)
     (hlum : 0 < lum) (hk : 0 < k) (hH : 0 < H)
@@ -160,8 +190,10 @@ theorem physical_common_width_interval_iff {ι : Type*} [Fintype ι] [Nonempty �
     exact ⟨((interval i).2 ⟨hlower i, hupper i⟩).1,
       fun j => ((interval j).2 ⟨hlower j, hupper j⟩).2⟩
 
-/-- A shared nonnegative width exists exactly when the greatest clipped lower endpoint
-does not exceed the least upper endpoint. Either endpoint is then a feasible width. -/
+/-- For a nonempty finite family of positive, ordered opacity bands at specified positive masses
+and common positive luminosity, coefficient, and scale, a shared nonnegative width exists exactly
+when the greatest clipped lower endpoint is at most the least upper endpoint. Either endpoint
+is then a feasible width. -/
 theorem physical_common_width_feasible_iff {ι : Type*} [Fintype ι] [Nonempty ι]
     (windows : ι → CriticalOpacityWindow) (lum k H : Rat)
     (hlum : 0 < lum) (hk : 0 < k) (hH : 0 < H)

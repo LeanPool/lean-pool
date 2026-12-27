@@ -7,11 +7,14 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.EddingtonLimitInterface.Basic
-public import LeanPool.EddingtonLimitInterface.Evolution
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Tactic.NormNum
 
 /-! # Eddington limit interface: obstructions and kill criteria
 
-Degeneracies are proved as obstructions, not assumed away: a single critical opacity cannot split luminosity, mass, and width, and the two-mass ratio cannot return width. Kill criteria are exact; mismatch kills, no refit.
+One critical opacity leaves luminosity, mass, and width underdetermined. The two-mass
+ratio also leaves width undetermined. The candidate model gives exact comparisons for
+margin, critical opacity, and the held-back fraction.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: every quantity is a declared
@@ -47,46 +50,40 @@ theorem degeneracy_obstruction :
           = sigma)
     ∧ (∀ lum k op H : Rat,
         margin lum k 2 op H H = margin lum k 1 op H 0) := by
+  have hbase : critOpacity 1 1 1 1 0 = 1 := by
+    norm_num [critOpacity, limitTerm, effMass, soft]
+  have hwidth : critOpacity 1 1 2 1 1 = 1 := by
+    norm_num [critOpacity, limitTerm, effMass, soft]
+  have hlum : critOpacity 2 1 4 1 1 = 1 := by
+    norm_num [critOpacity, limitTerm, effMass, soft]
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rintro ⟨f, hf⟩
     have h1 := hf 1 1 1 1 0 (by grind) (by grind)
       (by grind) (by grind) (by grind)
     have h2 := hf 1 1 2 1 1 (by grind) (by grind)
       (by grind) (by grind) (by grind)
-    have e1 : critOpacity 1 1 1 1 0 = 1 := by
-      unfold critOpacity effMass soft; grind
-    have e2 : critOpacity 1 1 2 1 1 = 1 := by
-      unfold critOpacity effMass soft; grind
-    rw [e1] at h1; rw [e2] at h2; grind
+    rw [hbase] at h1; rw [hwidth] at h2; grind
   · rintro ⟨f, hf⟩
     have h1 := hf 1 1 1 1 0 (by grind) (by grind)
       (by grind) (by grind) (by grind)
     have h2 := hf 2 1 4 1 1 (by grind) (by grind)
       (by grind) (by grind) (by grind)
-    have e1 : critOpacity 1 1 1 1 0 = 1 := by
-      unfold critOpacity effMass soft; grind
-    have e2 : critOpacity 2 1 4 1 1 = 1 := by
-      unfold critOpacity effMass soft; grind
-    rw [e1] at h1; rw [e2] at h2; grind
+    rw [hbase] at h1; rw [hlum] at h2; grind
   · rintro ⟨f, hf⟩
     have h1 := hf 1 1 1 1 0 (by grind) (by grind)
       (by grind) (by grind) (by grind)
     have h2 := hf 1 1 2 1 1 (by grind) (by grind)
       (by grind) (by grind) (by grind)
-    have e1 : critOpacity 1 1 1 1 0 = 1 := by
-      unfold critOpacity effMass soft; grind
-    have e2 : critOpacity 1 1 2 1 1 = 1 := by
-      unfold critOpacity effMass soft; grind
-    rw [e1] at h1; rw [e2] at h2; grind
+    rw [hbase] at h1; rw [hwidth] at h2; grind
   · rintro ⟨f, hf⟩
     have h1 := hf 1 1 1 2 1 0 (by grind) (by grind)
       (by grind) (by grind) (by grind) (by grind)
     have h2 := hf 1 1 1 2 1 1 (by grind) (by grind)
       (by grind) (by grind) (by grind) (by grind)
     have e1 : critOpacity 1 1 1 1 0 / critOpacity 1 1 2 1 0 = 1 / 2 := by
-      unfold critOpacity effMass soft; grind
+      unfold critOpacity limitTerm effMass soft; grind
     have e2 : critOpacity 1 1 1 1 1 / critOpacity 1 1 2 1 1 = 1 / 2 := by
-      unfold critOpacity effMass soft; grind
+      unfold critOpacity limitTerm effMass soft; grind
     rw [e1] at h1; rw [e2] at h2; grind
   · intro lum k op H
     unfold margin limitTerm effMass soft
@@ -95,7 +92,9 @@ theorem degeneracy_obstruction :
     · have e : H + H ≠ 0 := by grind
       grind
 
-/-- Main: kill criteria exact: wider smaller margin, margin below sharp, hesitance growing, critical opacity below sharp and falling with width. -/
+/-- At positive parameters and strictly ordered positive widths, increased width lowers
+margin and critical opacity and raises the held-back fraction. The narrower width already
+puts the margin and critical opacity below their sharp values. -/
 theorem falsification_kill_criteria
     {lum k M op H s1 s2 : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
@@ -112,7 +111,8 @@ theorem falsification_kill_criteria
     critOpacity_lt_sharp hlum hk hM hH h1,
     crit_anti_width hlum hk hM hH (by grind) hwidth⟩
 
-/-- Main: capstone: softening, margin below sharp, threshold sign, width identification, critical ratio, accumulation share. Candidate only. -/
+/-- Collects the candidate softening, margin, sign, width, and ratio statements at positive
+width and positive parameters. Its accumulation clause is the one-step identity. -/
 theorem capstone_eddington_limit_interface
     {lum k M op H sigma r2 : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
@@ -142,7 +142,7 @@ theorem capstone_eddington_limit_interface
     rw [show (1 : Nat) = 0 + 1 from rfl, marginSum_succ,
       marginSum_zero]; grind
   rw [h1]
-  exact margin_sub_sharp (sigma := sigma) hop hH (by grind)
+  exact margin_sub_sharp (sigma := sigma) hH (by grind)
 
 end
 

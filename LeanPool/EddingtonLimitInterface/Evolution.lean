@@ -10,7 +10,9 @@ public import LeanPool.EddingtonLimitInterface.Basic
 
 /-! # Eddington limit interface: luminosity relaxation evolution
 
-Luminosity relaxes toward a declared target at a declared gain; deviation multiplies by exactly `1 - gain` each step, the margin is exact every step, accumulated deviation is a geometric sum, and a blowout target margin is crossed in finite steps.
+Luminosity relaxes toward a declared target at a declared gain. Each step scales the
+luminosity deviation by `1 - gain`. The accumulated deviation is a geometric sum, and
+under the stated assumptions the candidate margin becomes negative in finitely many steps.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: every quantity is a declared
@@ -29,7 +31,8 @@ no root or floating point.
 namespace LeanPool.EddingtonLimitInterface
 
 public section
-/-- Luminosity after n relaxation steps toward target at declared gain, starting from x. -/ @[expose] def lumIter (target gain x : Rat) :
+/-- Luminosity after `n` relaxation steps toward `target` at the declared gain, starting at `x`. -/
+@[expose] def lumIter (target gain x : Rat) :
     Nat → Rat
   | 0 => x
   | n + 1 => lumIter target gain x n
@@ -54,6 +57,9 @@ theorem relaxStep_deviation (target gain x : Rat) :
       = (1 - gain) * (x - target) := by
   grind
 
+/-- The scalar luminosity error has the same geometric factor as the two-site difference in
+`LeanPool.PreparedStability.relaxIter_diff`. The margin statements below apply it to the
+candidate opacity-dependent limit. -/
 theorem lumIter_deviation (target gain x : Rat)
     (n : Nat) :
     lumIter target gain x n - target
@@ -73,6 +79,12 @@ theorem lumIter_closed (target gain x : Rat)
   have h := lumIter_deviation target gain x n
   grind
 
+theorem stable_factor_abs_lt_one {gain : Rat}
+    (h0 : 0 < gain) (h2 : gain < 2) : absR (1 - gain) < 1 := by
+  by_cases h : (0 : Rat) ≤ 1 - gain
+  · rw [absR_of_nonneg h]; grind
+  · rw [absR_of_nonpos (by grind)]; grind
+
 theorem deviation_abs (target gain x : Rat) (n : Nat) :
     absR (lumIter target gain x n - target)
       = powR (absR (1 - gain)) n
@@ -82,20 +94,6 @@ theorem deviation_abs (target gain x : Rat) (n : Nat) :
 theorem lumIter_one (target gain x : Rat) :
     lumIter target gain x 1
       = x + gain * (target - x) := rfl
-
-theorem relaxStep_fixed {target gain x : Rat} :
-    x + gain * (target - x) = x
-      ↔ gain = 0 ∨ x = target := by
-  constructor
-  · intro h
-    have hprod : gain * (target - x) = 0 := by grind
-    cases Rat.mul_eq_zero.mp hprod with
-    | inl h1 => left; exact h1
-    | inr h1 => right; grind
-  · intro h
-    cases h with
-    | inl h1 => rw [h1]; grind
-    | inr h1 => rw [h1]; grind
 
 theorem lumIter_target_fixed (target gain : Rat)
     (n : Nat) :
@@ -125,47 +123,6 @@ theorem geomSum_zero (r : Rat) : geomSum r 0 = 0 := rfl
 theorem geomSum_succ (r : Rat) (n : Nat) :
     geomSum r (n + 1) = geomSum r n + powR r n := rfl
 
-theorem geomSum_closed {r : Rat} (hM : r ≠ 1)
-    (n : Nat) :
-    geomSum r n = (1 - powR r n) / (1 - r) := by
-  induction n with
-  | zero => grind [geomSum, powR]
-  | succ k ih =>
-    rw [geomSum_succ, ih, powR_succ]
-    have hne : (1 : Rat) - r ≠ 0 := by grind
-    grind
-
-theorem geomSum_nonneg {r : Rat} (hM : 0 ≤ r)
-    (n : Nat) : 0 ≤ geomSum r n := by
-  induction n with
-  | zero => grind [geomSum]
-  | succ k ih =>
-    rw [geomSum_succ]
-    have := powR_nonneg hM k
-    grind
-
-theorem geomSum_succ_head (r : Rat) (n : Nat) :
-    geomSum r (n + 1) = 1 + r * geomSum r n := by
-  induction n with
-  | zero => grind [geomSum, powR]
-  | succ k ih =>
-    have hstep : geomSum r (k + 1 + 1)
-        = geomSum r (k + 1) + powR r (k + 1) :=
-      geomSum_succ r (k + 1)
-    rw [hstep, ih, powR_succ]
-    have h2 := geomSum_succ r k
-    grind
-
-theorem geomSum_pos {r : Rat} (hM : 0 ≤ r)
-    {n : Nat} (hn : 0 < n) : 0 < geomSum r n := by
-  cases n with
-  | zero => omega
-  | succ k =>
-    rw [geomSum_succ_head]
-    have h1 := geomSum_nonneg hM k
-    have h2 := Rat.mul_nonneg hM h1
-    grind
-
 theorem geomSum_one (n : Nat) :
     geomSum 1 n = n := by
   induction n with
@@ -175,27 +132,6 @@ theorem geomSum_one (n : Nat) :
     have hcast : (((k + 1 : Nat)) : Rat)
         = (k : Rat) + 1 := by simp
     rw [hcast]
-
-theorem geomSum_zero_base (n : Nat) :
-    geomSum 0 (n + 1) = 1 := by
-  induction n with
-  | zero => grind [geomSum, powR]
-  | succ k ih =>
-    rw [geomSum_succ, ih]
-    have hpow : powR 0 (k + 1) = 0 := by
-      rw [powR_succ]
-      grind
-    rw [hpow]
-    grind
-
-
-theorem powR_mul_self (r : Rat) (n : Nat) :
-    powR (r * r) n = powR r n * powR r n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ, ih, powR_succ]
-    grind
 
 /-- Accumulated width deviation: each step adds the
 current deviation from target. -/
@@ -329,7 +265,8 @@ theorem evolution_closed_form
     fun n => lumIter_target_fixed target gain n,
     fun hc => margin_crossing_eventual h0 h1 hc⟩
 
-/-- Main: accumulated luminosity deviation closed form: initial deviation times geometric sum; frozen gain accumulates linearly. -/
+/-- The accumulated deviation is the initial deviation times a geometric sum.
+For gain zero it grows linearly with the number of steps. -/
 theorem deviation_accumulation {target gain x : Rat} :
     devAccum target gain x 0 = 0
     ∧ (∀ n : Nat, devAccum target gain x (n + 1)

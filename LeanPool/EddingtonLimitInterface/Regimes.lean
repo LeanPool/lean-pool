@@ -59,19 +59,14 @@ theorem deviation_one_sign {target gain x : Rat}
       grind [powR]
     rw [e] at h
     exact h
+  have hsq : 0 < (x - target) * (x - target) := by
+    have hd : x - target ≠ 0 := by grind
+    have hn := sq_nonneg (x - target)
+    have hne : (x - target) * (x - target) ≠ 0 := fun h => hd ((Rat.mul_eq_zero.mp h).elim id id)
+    grind
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro hg
     rw [hdev]
-    have hsq : (0 : Rat)
-        < (x - target) * (x - target) := by
-      have hne : x - target ≠ 0 := by grind
-      by_cases hpos : 0 < x - target
-      · exact Rat.mul_pos hpos hpos
-      · have hneg : x - target < 0 := by grind
-        have h := Rat.mul_pos
-          (show (0 : Rat) < -(x - target) by grind)
-          (show (0 : Rat) < -(x - target) by grind)
-        grind
     have hmul := Rat.mul_pos
       (show (0 : Rat) < 1 - gain by grind) hsq
     grind
@@ -80,16 +75,6 @@ theorem deviation_one_sign {target gain x : Rat}
     exact lumIter_gain_one target x
   · intro hg
     rw [hdev]
-    have hsq : (0 : Rat)
-        < (x - target) * (x - target) := by
-      have hne : x - target ≠ 0 := by grind
-      by_cases hpos : 0 < x - target
-      · exact Rat.mul_pos hpos hpos
-      · have hneg : x - target < 0 := by grind
-        have h := Rat.mul_pos
-          (show (0 : Rat) < -(x - target) by grind)
-          (show (0 : Rat) < -(x - target) by grind)
-        grind
     have hmul := Rat.mul_pos
       (show (0 : Rat) < gain - 1 by grind) hsq
     grind
@@ -125,10 +110,7 @@ theorem deviation_shrink_inside {target gain x : Rat}
     absR (lumIter target gain x 1 - target)
       < absR (x - target) := by
   rw [deviation_one_abs]
-  have hfactor : absR (1 - gain) < 1 := by
-    by_cases h : (0 : Rat) ≤ 1 - gain
-    · rw [absR_of_nonneg h]; grind
-    · rw [absR_of_nonpos (by grind)]; grind
+  have hfactor := stable_factor_abs_lt_one h0 h2
   have hpos : 0 < absR (x - target) :=
     absR_pos_of_ne (by grind)
   have hmul := Rat.mul_lt_mul_of_pos_right hfactor
@@ -138,7 +120,9 @@ theorem deviation_shrink_inside {target gain x : Rat}
 
 
 
-/-- Main: exact gain regimes: freeze, unit arrival, negation at two, shrink inside stable band, growth outside. -/
+/-- Gain zero freezes, gain one reaches the target, and gain two negates the deviation.
+From an off-target start, gain in `(0, 1)` shrinks the one-step deviation and gains below
+zero or above two increase it. -/
 theorem gain_regimes {target gain x : Rat} :
     lumIter target 0 x 1 = x
     ∧ lumIter target 1 x 1 = target
@@ -159,8 +143,7 @@ theorem gain_regimes {target gain x : Rat} :
 
 /-- Main: joint scaling invariance, half limit at width equal scale, hesitance saturation bounds. -/
 theorem width_scaling_regimes {lum k M op H sigma t : Rat}
-    (_hP : 0 < lum) (_hk : 0 < k) (_hr : 0 < M)
-    (_hop : 0 < op) (hH : 0 < H) (hs : 0 < sigma)
+    (hH : 0 < H) (hs : 0 < sigma)
     (ht : 0 < t) :
     soft (t * H) (t * sigma) = soft H sigma
     ∧ hesitance (t * H) (t * sigma) = hesitance H sigma
@@ -170,14 +153,10 @@ theorem width_scaling_regimes {lum k M op H sigma t : Rat}
     ∧ hesitance H sigma < 1
     ∧ soft H sigma < H / sigma := by
   refine ⟨soft_scaling hH (by grind) ht,
-    hesitance_scaling hH (by grind) ht, ?_, ?_,
+    hesitance_scaling hH (by grind) ht, ?_, margin_at_scale hH,
     hesitance_lt_one hH (by grind), ?_⟩
-  · unfold critOpacity effMass
+  · unfold critOpacity limitTerm effMass
     rw [soft_scaling hH (by grind) ht]
-  · unfold margin limitTerm effMass
-    rw [soft_width_eq_scale hH]
-    have e : op ≠ 0 := by grind
-    grind
   · unfold soft
     apply (div_lt_div_of_pos (by grind) hs).mpr
     have := Rat.mul_lt_mul_of_pos_left

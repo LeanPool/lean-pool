@@ -7,6 +7,9 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.EddingtonLimitInterface.Basic
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Tactic.Ring
+import TauCeti.Algebra.Field.LinearFractional
 
 /-! # Eddington limit interface: interval feasibility
 
@@ -56,35 +59,39 @@ theorem recoveredSigma_sub {lum k M H lo hi : Rat}
     recoveredSigma lum k M H lo
         - recoveredSigma lum k M H hi
       = H * k * M / lum * ((hi - lo) / (lo * hi)) := by
-  unfold recoveredSigma
-  have e1 : lum ≠ 0 := by grind
-  have e2 : lo ≠ 0 := by grind
-  have e3 : hi ≠ 0 := by grind
-  grind
+  have difference := TauCeti.moebius_sub_moebius
+    (a := -H) (b := H * k * M / lum) (c := 1) (d := 0)
+    (w := hi) (t := lo) (by simpa using hhi.ne') (by simpa using hlo.ne')
+  have numerator (readout : Rat) : -H * readout + H * k * M / lum =
+      H * k * M / lum - H * readout := by ring
+  simp only [one_mul, add_zero, mul_zero, zero_sub, numerator] at difference
+  rw [recoveredSigma_fraction hlum.ne' hlo.ne', recoveredSigma_fraction hlum.ne' hhi.ne',
+    difference]
+  ring
 
 theorem crit_anti_width_le {lum k M H s1 s2 : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hH : 0 < H) (h1 : 0 ≤ s1) (h : s1 ≤ s2) :
     critOpacity lum k M H s2 ≤ critOpacity lum k M H s1 := by
   by_cases heq : s1 = s2
-  · rw [heq]; grind
+  · rw [heq]
   · have hlt : s1 < s2 := by grind
     have := crit_anti_width (s1 := s1) (s2 := s2) hlum hk hM hH h1 hlt
     grind
 
 theorem crit_sub {lum k M H s1 s2 : Rat}
-    (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hH : 0 < H) (h1 : 0 ≤ s1) (h2 : 0 ≤ s2) :
     critOpacity lum k M H s1 - critOpacity lum k M H s2
       = k * M * H / lum * ((s2 - s1) / ((H + s1) * (H + s2))) := by
-  rw [critOpacity_eq_sharp_mul hk hM hH h1,
-    critOpacity_eq_sharp_mul hk hM hH h2]
-  unfold sharpCritOpacity soft
-  have e1 : lum ≠ 0 := by grind
-  have e2 : H ≠ 0 := by grind
-  have e3 : H + s1 ≠ 0 := by grind
-  have e4 : H + s2 ≠ 0 := by grind
-  grind
+  have hden1 : 0 < s1 + H := add_pos_of_nonneg_of_pos h1 hH
+  have hden2 : 0 < s2 + H := add_pos_of_nonneg_of_pos h2 hH
+  have difference := TauCeti.moebius_sub_moebius
+    (a := 0) (b := H * k * M / lum) (c := 1) (d := H)
+    (w := s2) (t := s1) (by simpa using hden2.ne') (by simpa using hden1.ne')
+  rw [critOpacity_fraction, critOpacity_fraction]
+  simp only [zero_mul, zero_add, one_mul, mul_one, zero_sub] at difference
+  rw [difference, add_comm H s1, add_comm H s2]
+  ring
 
 /-- An opacity interval bounds the width between the algebraic inverses of its endpoints.
 The span is exact for those inverses, which can include negative widths. -/
@@ -116,7 +123,8 @@ theorem interval_crit_bounds {lum k M H sigma lo hi : Rat}
   · have h := recoveredSigma_anti hlum hk hM hH hlo h1
     rw [hrec] at h; exact h
 
-/-- Main: interval width readout forces critical opacity into sharp bounds, endpoints attained, span exact. -/
+/-- A nonnegative width interval gives exact critical-opacity bounds, with attained
+endpoints and an explicit span. -/
 theorem interval_width_bounds {lum k M H lo hi : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hH : 0 < H) (hlo : 0 ≤ lo) (hhi : lo ≤ hi) :
@@ -134,11 +142,13 @@ theorem interval_width_bounds {lum k M H lo hi : Rat}
     fun s hs1 hs2 => ⟨
       crit_anti_width_le hlum hk hM hH (by grind) hs2,
       crit_anti_width_le hlum hk hM hH hlo hs1⟩,
-    crit_sub hlum hk hM hH hlo (by grind),
+    crit_sub hH hlo (by grind),
     ⟨lo, by grind, hhi, rfl⟩,
     ⟨hi, hhi, by grind, rfl⟩⟩
 
-/-- Main: two critical intervals at two masses share the common width; disjoint recovered intervals falsify. -/
+/-- If a nonnegative width fits two opacity intervals with positive lower bounds at known
+positive masses and common positive luminosity, coefficient, and scale, their recovered
+width intervals overlap. -/
 theorem interval_common_width
     {lum k r1 r2 H sigma lo1 hi1 lo2 hi2 : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (h1 : 0 < r1)

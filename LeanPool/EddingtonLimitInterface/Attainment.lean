@@ -11,7 +11,9 @@ public import LeanPool.EddingtonLimitInterface.Evolution
 
 /-! # Eddington limit interface: attainment
 
-Stable gains attain every declared tolerance for luminosity and margin at a common step; exact finite arrival only from the target or unit gain; driven gain, width, and luminosity targets are attained uniquely.
+For gain in `(0, 1]`, both deviations attain any positive tolerance at a common step.
+Exact arrival after positive steps occurs from the target or at unit gain. The algebraic
+readout equations determine the driving gain, width, and luminosity on their stated domains.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: every quantity is a declared
@@ -30,13 +32,6 @@ no root or floating point.
 namespace LeanPool.EddingtonLimitInterface
 
 public section
-theorem stable_factor_abs_lt_one {gain : Rat}
-    (h0 : 0 < gain) (h2 : gain < 2) :
-    absR (1 - gain) < 1 := by
-  by_cases h : (0 : Rat) ≤ 1 - gain
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]; grind
-
 theorem deviation_tolerance {target gain x eps : Rat}
     (h0 : 0 < gain) (h2 : gain < 2) (heps : 0 < eps) :
     ∃ n : Nat,
@@ -88,19 +83,14 @@ theorem margin_deviation_abs
     absR (margin (lumIter target gain x n) k M op H sigma
         - margin target k M op H sigma)
       = absR (lumIter target gain x n - target) := by
-  rw [margin_iter_exact]
-  have hdev : lumIter target gain x n - target
-      = powR (1 - gain) n * (x - target) :=
-    lumIter_deviation target gain x n
-  rw [← hdev]
-  have e : margin target k M op H sigma
-        - (lumIter target gain x n - target)
-        - margin target k M op H sigma
-      = -(lumIter target gain x n - target) := by
-    grind
-  rw [e, absR_neg]
+  unfold margin
+  have hcancel :
+      (limitTerm k M op H sigma - lumIter target gain x n) - (limitTerm k M op H sigma - target) =
+        -(lumIter target gain x n - target) := by grind
+  rw [hcancel, absR_neg]
 
-/-- Main: stable gains attain every tolerance for luminosity and margin at one common step and stay within tolerance later. -/
+/-- For gain in `(0, 1]` and a positive tolerance, both deviations enter that tolerance at
+one common step. The luminosity deviation stays within tolerance at all later steps. -/
 theorem tolerance_attainment
     {k M op H sigma target gain x eps : Rat}
     (h0 : 0 < gain) (h1 : gain ≤ 1)
@@ -118,7 +108,8 @@ theorem tolerance_attainment
   rw [margin_deviation_abs]
   exact hn
 
-/-- Main: exact arrival after positive steps iff unit gain or target start; unit gain arrives in one step. -/
+/-- After a positive number of steps, exact arrival requires unit gain or a target start.
+Unit gain arrives in one step. -/
 theorem finite_arrival_obstruction {target gain x : Rat}
     {n : Nat} (hn : 0 < n) :
     (lumIter target gain x n = target
@@ -154,8 +145,9 @@ theorem finite_arrival_obstruction {target gain x : Rat}
       rw [hx]
       exact lumIter_target_fixed target gain n
 
-/-- A prescribed readout determines the driving gain, width, or luminosity in
-the corresponding algebraic equation. The width and gain here are signed rationals. -/
+/-- At positive luminosity, coefficient, mass, scale, and requested readout, an off-target
+start gives a unique one-step gain. The readout equations also give a unique width at fixed
+luminosity and a unique luminosity at zero width. The width and gain are signed rationals. -/
 theorem driven_attainment {lum k M H target x y : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hH : 0 < H) (hx : x ≠ target) (hy : 0 < y) :
@@ -174,27 +166,26 @@ theorem driven_attainment {lum k M H target x y : Rat}
     intro sigma2 h2
     have e1 : H + sigma2 ≠ 0 := by
       intro hc
-      unfold critOpacity effMass soft at h2
+      unfold critOpacity limitTerm effMass soft at h2
       rw [hc] at h2
       grind
     unfold recoveredSigma
     rw [← h2]
-    unfold critOpacity effMass soft
+    unfold critOpacity limitTerm effMass soft
     have e2 : lum ≠ 0 := by grind
     have e3 : k ≠ 0 := by grind
     have e4 : M ≠ 0 := by grind
     have e5 : H ≠ 0 := by grind
-    have e6 : y ≠ 0 := by grind
     grind
   · refine ⟨k * M / y, ?_, ?_⟩
-    · unfold critOpacity
+    · unfold critOpacity limitTerm
       rw [effMass_zero_width hH]
       have e : k * M ≠ 0 := by
         have := Rat.mul_pos hk hM; grind
       have ey : y ≠ 0 := by grind
       grind
     · intro lum3 h3
-      unfold critOpacity at h3
+      unfold critOpacity limitTerm at h3
       rw [effMass_zero_width hH] at h3
       have e : k * M ≠ 0 := by
         have := Rat.mul_pos hk hM; grind

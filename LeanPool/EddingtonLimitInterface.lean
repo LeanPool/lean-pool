@@ -22,6 +22,7 @@ Authors: Joseph Bolle, Kai
 Status: verified
 Main declarations: `LeanPool.EddingtonLimitInterface.softening_exact`,
   `LeanPool.EddingtonLimitInterface.margin_ordering`,
+  `LeanPool.EddingtonLimitInterface.margin_inj_width`,
   `LeanPool.EddingtonLimitInterface.blowout_threshold_exact`,
   `LeanPool.EddingtonLimitInterface.crit_ratio_exact`,
   `LeanPool.EddingtonLimitInterface.width_identification`,
@@ -52,15 +53,20 @@ MSC: 85A15, 76E15
 /-!
 ## Conventional limit and candidate model
 
-Balancing gravity and radiative acceleration gives the Eddington luminosity
-`4π G M c / κ`. [University of Wyoming lecture notes](https://physics.uwyo.edu/~chip/Classes/ASTR4610/Lec_Gravity.pdf#page=15)
+In spherical accretion the balance of gravity and radiative acceleration gives
+`4π G M c / κ`. Below it, gravity exceeds radiative acceleration in that balance.
+[University of Wyoming lecture notes](https://physics.uwyo.edu/~chip/Classes/ASTR4610/Lec_Gravity.pdf#page=15)
+[Eddington §82](https://archive.org/details/internalconstitu0000unse_n4w5/page/115/mode/1up)
+derives a necessary upper bound on opacity under stellar equilibrium assumptions.
 
 The rational model groups the constants into the declared coefficient `k`.
 It stipulates the width factor `H / (H + sigma)` and the luminosity gain law.
 
-The physical inverse and joint interval results extend the pinned Lean formalization
-by Joe Bolle and Kai. The opacity bounds assume a common positive luminosity,
-coefficient, and scale and use the positive mass of each readout. The luminosity
-iteration has a negative margin at some step if the target margin is negative and
-the gain is positive and at most one.
+The model margin is the stipulated luminosity limit minus actual luminosity.
+The physical single-readout inverse specializes the Measured Cold Front attenuation
+inverse by Joseph Bolle and Kai. The joint interval result extends the pinned Lean
+formalization to a nonempty finite family of positive, ordered opacity bands at
+known positive masses and common positive luminosity, coefficient, and scale.
+The luminosity iteration has a negative model margin at some step if the target
+margin is negative and the gain is positive and at most one.
 -/

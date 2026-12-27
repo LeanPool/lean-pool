@@ -11,8 +11,8 @@ project:
     critical-opacity readout for fixed positive luminosity, coefficient, mass, and scale has a
     unique nonnegative width exactly when it is positive and no greater than the zero-width
     opacity. Clipped inverse intervals give exact physical width bounds. Their intersection
-    decides feasibility for a finite family of positive-mass readouts at common luminosity,
-    coefficient, and scale. Under gain in (0, 1], a negative target margin implies a negative
+    decides feasibility for a nonempty finite family of positive, ordered opacity bands at
+    known positive masses and common positive luminosity, coefficient, and scale. Under gain in (0, 1], a negative target margin implies a negative
     margin at some iterate.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
@@ -27,8 +27,34 @@ sources:
     license: Apache-2.0
     note: >-
       Joe Bolle directed, designed, and reviewed the original model. Kai wrote most of the Lean
-      proofs and ported the project. The physical inverse and common-width criterion are Lean Pool
-      follow-ups.
+      proofs and ported the project. The clipped intervals and common-width criterion are Lean
+      Pool follow-ups.
+  - title: "Measured Cold Front attenuation inverse"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "https://github.com/LeanPool/lean-pool/blob/7b4f9f66d84c7c3b2eb8a181b007b9ac0b164e88/LeanPool/ColdFrontMeasured/Attenuation.lean#L217-L232"
+    type: original-proof
+    relationship: adapts
+    license: Apache-2.0
+    note: >-
+      The physical single-readout proof uses attenuation_degeneracy with width divided by
+      scale and opacity divided by twice the sharp opacity at impedance ratio three.
+      The joint interval criterion combines opacity bands across masses.
+  - title: "Tau Ceti linear fractional difference and inverse formulas"
+    authors: ["The Tau Ceti contributors"]
+    id: "https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/Field/LinearFractional.lean"
+    type: original-proof
+    relationship: adapts
+    license: Apache-2.0
+    note: >-
+      The opacity and inverse-width spans specialize TauCeti.moebius_sub_moebius.
+      Width recovery specializes TauCeti.moebius_inv_moebius.
+  - title: "Prepared Stability two-site geometric relaxation"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "https://github.com/LeanPool/lean-pool/blob/7b4f9f66d84c7c3b2eb8a181b007b9ac0b164e88/LeanPool/PreparedStability/Dynamics.lean#L599-L611"
+    type: original-proof
+    relationship: background
+    license: Apache-2.0
+    note: The same geometric factor scales the difference between the two sites.
   - title: "ASTR 4610: The Maximum Possible Accretion Rate (The Eddington Luminosity)"
     authors: ["University of Wyoming Department of Physics and Astronomy"]
     id: "https://physics.uwyo.edu/~chip/Classes/ASTR4610/Lec_Gravity.pdf#page=15"
@@ -58,13 +84,12 @@ sources:
       no C19 result is used.
   - title: "The Internal Constitution of the Stars"
     authors: ["Arthur Stanley Eddington"]
-    id: "https://doi.org/10.1017/cbo9780511600005"
+    id: "https://archive.org/details/internalconstitu0000unse_n4w5/page/115/mode/1up"
     type: "paper"
     relationship: "background"
     note: >-
-      Cited for the qualitative Eddington limit record and the
-      known limit relation only; no measured value from it is
-      used anywhere in the formalization.
+      Section 82 derives a necessary opacity bound under stellar equilibrium assumptions.
+      The qualitative historical citation supplies no numerical input to the formalization.
 
 classification:
   msc2020: ["85A15", "76E15"]
@@ -90,6 +115,10 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.EddingtonLimitInterface.margin_ordering"
+      file: "LeanPool/EddingtonLimitInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EddingtonLimitInterface.margin_inj_width"
       file: "LeanPool/EddingtonLimitInterface/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]

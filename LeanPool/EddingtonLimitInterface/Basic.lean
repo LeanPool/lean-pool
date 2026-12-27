@@ -6,9 +6,25 @@ Authors: Joe Bolle, Kai
 
 module
 
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import TauCeti.Algebra.Field.LinearFractional
+
 /-! # Eddington limit interface: width softens gravity, blowout threshold exact
 
-Known relation, stated plainly: a bound body stays bound while its luminosity stays below the Eddington limit, the luminosity where outward radiation pressure balances inward gravity; the limit is proportional to mass over opacity, here a declared coefficient `k` absorbing the known constants times mass over declared opacity, coefficient declared, not assigned. The Eddington limit record (Eddington 1926, The Internal Constitution of the Stars, Cambridge University Press, DOI 10.1017/cbo9780511600005) is cited qualitatively only in the card and formalization, no measured value used anywhere. Candidate: mass is the sector and sigma is the interface width, so gravity reads an effective mass softened by `H / (H + sigma)`, the limit and margin fall below sharp by exactly the held-back hesitance share, critical opacity falls below sharp, and critical mass rises above sharp.
+For spherical accretion, the conventional Eddington luminosity is
+`4π G M c / κ`. Below it, gravity exceeds radiative acceleration in
+that force balance. [Wyoming lecture notes](https://physics.uwyo.edu/~chip/Classes/ASTR4610/Lec_Gravity.pdf#page=15)
+
+[Eddington, *The Internal Constitution of the Stars*, §82](https://archive.org/details/internalconstitu0000unse_n4w5/page/115/mode/1up)
+derives a necessary upper bound on opacity under stellar equilibrium assumptions.
+The rational candidate model groups the constants into a declared coefficient `k`
+and stipulates an effective mass with width factor `H / (H + sigma)`. At positive
+width and positive parameters, the candidate margin and critical opacity fall below
+their sharp values, and the critical mass rises above its sharp value.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: every quantity is a declared
@@ -88,147 +104,56 @@ theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
 /-! ## Absolute value and powers -/
 
 
-/-- Absolute value on `Rat`, by cases on sign. -/
-@[expose] def absR (a : Rat) : Rat :=
-  if 0 ≤ a then a else -a
+/-- Rational absolute value, retained as the name used in the exercises. -/
+@[expose] def absR (a : Rat) : Rat := a.abs
 
-theorem absR_of_nonneg {a : Rat} (h : 0 ≤ a) :
-    absR a = a := by
-  simp [absR, h]
-
-theorem absR_of_nonpos {a : Rat} (h : a ≤ 0) :
-    absR a = -a := by
-  by_cases h1 : 0 ≤ a
-  · have : a = 0 := by grind
-    rw [this]
-    simp [absR]
-  · simp [absR, h1]
-
-theorem absR_nonneg (a : Rat) : 0 ≤ absR a := by
+private theorem absR_eq_abs (a : Rat) : absR a = |a| := by
+  unfold absR
   by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; exact h
-  · rw [absR_of_nonpos (by grind)]; grind
+  · rw [Rat.abs_of_nonneg h, abs_of_nonneg h]
+  · have ha : a ≤ 0 := (lt_of_not_ge h).le
+    rw [Rat.abs_of_nonpos ha, abs_of_nonpos ha]
 
-theorem le_absR (a : Rat) : a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]; grind
+theorem absR_of_nonneg {a : Rat} (h : 0 ≤ a) : absR a = a := Rat.abs_of_nonneg h
 
-theorem neg_le_absR (a : Rat) : -a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]; grind
+theorem absR_of_nonpos {a : Rat} (h : a ≤ 0) : absR a = -a := Rat.abs_of_nonpos h
 
-theorem absR_pos_of_ne {a : Rat} (h : a ≠ 0) :
-    0 < absR a := by
-  have h1 := absR_nonneg a
-  by_cases h2 : absR a = 0
-  · by_cases h3 : 0 ≤ a
-    · rw [absR_of_nonneg h3] at h2; exact absurd h2 h
-    · rw [absR_of_nonpos (by grind)] at h2
-      exact absurd (by grind : a = 0) h
-  · grind
+theorem absR_nonneg (a : Rat) : 0 ≤ absR a := Rat.abs_nonneg
 
-theorem absR_eq_zero {a : Rat} : absR a = 0 ↔ a = 0 := by
-  constructor
-  · intro h
-    by_cases h1 : 0 ≤ a
-    · rw [absR_of_nonneg h1] at h; exact h
-    · rw [absR_of_nonpos (by grind)] at h; grind
-  · intro h; rw [h]; simp [absR]
+theorem le_absR (a : Rat) : a ≤ absR a := by simpa only [absR_eq_abs] using le_abs_self a
 
-theorem absR_neg (x : Rat) : absR (-x) = absR x := by
-  by_cases h : 0 ≤ x
-  · rw [absR_of_nonpos (by grind), absR_of_nonneg h]
-    grind
-  · rw [absR_of_nonneg (by grind),
-      absR_of_nonpos (by grind)]
+theorem neg_le_absR (a : Rat) : -a ≤ absR a := by simpa only [absR_eq_abs] using neg_le_abs a
 
-theorem absR_mul (a b : Rat) :
-    absR (a * b) = absR a * absR b := by
-  by_cases ha : 0 ≤ a <;> by_cases hb : 0 ≤ b
-  · rw [absR_of_nonneg (Rat.mul_nonneg ha hb),
-      absR_of_nonneg ha, absR_of_nonneg hb]
-  · rw [absR_of_nonpos
-        (mul_nonpos_of_nonneg_of_nonpos ha (by grind)),
-      absR_of_nonneg ha, absR_of_nonpos (by grind : b ≤ 0)]
-    grind
-  · have hle : a * b ≤ 0 := by
-      have h := mul_nonpos_of_nonneg_of_nonpos hb
-        (show a ≤ 0 by grind)
-      grind
-    rw [absR_of_nonpos hle, absR_of_nonpos (by grind : a ≤ 0),
-      absR_of_nonneg hb]
-    grind
-  · have h : (0 : Rat) ≤ a * b := by
-      have h1 := Rat.mul_nonneg (show (0 : Rat) ≤ -a by grind)
-        (show (0 : Rat) ≤ -b by grind)
-      grind
-    rw [absR_of_nonneg h, absR_of_nonpos (by grind : a ≤ 0),
-      absR_of_nonpos (by grind : b ≤ 0)]
-    grind
+theorem absR_pos_of_ne {a : Rat} (h : a ≠ 0) : 0 < absR a := Rat.abs_pos_iff.mpr h
 
-/-- Rational power by recursion on the exponent. -/
-@[expose] def powR (a : Rat) : Nat → Rat
-  | 0 => 1
-  | n + 1 => a * powR a n
+theorem absR_eq_zero {a : Rat} : absR a = 0 ↔ a = 0 := Rat.abs_eq_zero_iff
 
-theorem powR_zero (a : Rat) : powR a 0 = 1 := rfl
+theorem absR_neg (x : Rat) : absR (-x) = absR x := Rat.abs_neg
 
-theorem powR_succ (a : Rat) (n : Nat) :
-    powR a (n + 1) = a * powR a n := rfl
+theorem absR_mul (a b : Rat) : absR (a * b) = absR a * absR b := by
+  simpa only [absR_eq_abs] using abs_mul a b
 
-theorem powR_nonneg {a : Rat} (ha : 0 ≤ a) (n : Nat) :
-    0 ≤ powR a n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ]; exact Rat.mul_nonneg ha ih
+/-- Natural power on the rationals, retained as the name used in the exercises. -/
+@[expose] def powR (a : Rat) (n : Nat) : Rat := a ^ n
 
-theorem powR_pos {a : Rat} (ha : 0 < a) (n : Nat) :
-    0 < powR a n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ]; exact Rat.mul_pos ha ih
+theorem powR_zero (a : Rat) : powR a 0 = 1 := Rat.pow_zero a
+
+theorem powR_succ (a : Rat) (n : Nat) : powR a (n + 1) = a * powR a n := pow_succ' a n
+
+theorem powR_nonneg {a : Rat} (ha : 0 ≤ a) (n : Nat) : 0 ≤ powR a n := Rat.pow_nonneg ha
+
+theorem powR_pos {a : Rat} (ha : 0 < a) (n : Nat) : 0 < powR a n := Rat.pow_pos ha
 
 theorem powR_le_one {a : Rat} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
-    (n : Nat) : powR a n ≤ 1 := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ]
-    have h := Rat.mul_le_mul_of_nonneg_left ih ha0
-    grind
+    (n : Nat) : powR a n ≤ 1 := pow_le_one₀ ha0 ha1
 
 theorem powR_eq_zero_iff {a : Rat} {n : Nat} (hn : 0 < n) :
-    powR a n = 0 ↔ a = 0 := by
-  induction n with
-  | zero => omega
-  | succ k ih =>
-    rw [powR_succ]
-    constructor
-    · intro h
-      cases Rat.mul_eq_zero.mp h with
-      | inl h1 => exact h1
-      | inr h1 =>
-        by_cases hk : k = 0
-        · rw [hk] at h1; grind [powR]
-        · exact (ih (by omega)).mp h1
-    · intro h; rw [h]; grind
+    powR a n = 0 ↔ a = 0 := pow_eq_zero_iff hn.ne'
 
-theorem absR_powR (a : Rat) (n : Nat) :
-    absR (powR a n) = powR (absR a) n := by
-  induction n with
-  | zero => rw [powR_zero, powR_zero, absR_of_nonneg (by grind)]
-  | succ k ih => rw [powR_succ, powR_succ, absR_mul, ih]
+theorem absR_powR (a : Rat) (n : Nat) : absR (powR a n) = powR (absR a) n := by
+  simpa only [absR_eq_abs, powR] using abs_pow a n
 
-theorem powR_add (a : Rat) (m n : Nat) :
-    powR a (m + n) = powR a m * powR a n := by
-  induction m with
-  | zero => grind [powR]
-  | succ k ih =>
-    have h : k + 1 + n = (k + n) + 1 := by omega
-    rw [h, powR_succ, powR_succ, ih]
-    grind
+theorem powR_add (a : Rat) (m n : Nat) : powR a (m + n) = powR a m * powR a n := pow_add a m n
 
 theorem powR_le_of_le_add {a : Rat} (ha0 : 0 ≤ a)
     (ha1 : a ≤ 1) (m n : Nat) :
@@ -333,26 +258,7 @@ theorem div_lt_div_of_pos {a b c d : Rat} (hb : 0 < b)
 
 theorem div_le_div_of_pos {a b c d : Rat} (hb : 0 < b)
     (hd : 0 < d) : a / b ≤ c / d ↔ a * d ≤ c * b := by
-  constructor
-  · intro h
-    by_cases he : a / b = c / d
-    · have hbne : b ≠ 0 := by grind
-      have hdne : d ≠ 0 := by grind
-      have : a * d = c * b := by grind
-      grind
-    · have hlt : a / b < c / d := by grind
-      have := (div_lt_div_of_pos hb hd).mp hlt
-      grind
-  · intro h
-    by_cases he : a * d = c * b
-    · have hbne : b ≠ 0 := by grind
-      have hdne : d ≠ 0 := by grind
-      have : a / b = c / d := by grind
-      grind
-    · have hlt : a * d < c * b := by grind
-      have := (div_lt_div_of_pos hb hd).mpr hlt
-      grind
-
+  simpa only [not_lt] using not_congr (div_lt_div_of_pos (a := c) (c := a) hd hb)
 
 theorem neg_div_of_pos {x d : Rat} (hd : 0 < d) :
     (-x) / d = -(x / d) := by
@@ -368,74 +274,17 @@ theorem div_nonpos_of_nonpos_of_pos {a d : Rat}
 
 theorem le_div_iff_of_pos {a b c : Rat} (hc : 0 < c) :
     a ≤ b / c ↔ a * c ≤ b := by
-  constructor
-  · intro h
-    by_cases he : a = b / c
-    · have h2 : a * c = b := by
-        rw [he]
-        exact Rat.div_mul_cancel (by grind)
-      grind
-    · have hlt : a < b / c := by grind
-      rw [Rat.lt_div_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a * c = b
-    · have h2 : a = b / c := by
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a * c < b := by grind
-      have h3 := (Rat.lt_div_iff hc).mpr hlt
-      grind
+  simpa only [not_lt] using not_congr (Rat.div_lt_iff (a := b) (c := a) hc)
 
 theorem div_le_iff_of_pos {a b c : Rat} (hc : 0 < c) :
     a / c ≤ b ↔ a ≤ b * c := by
-  constructor
-  · intro h
-    by_cases he : a / c = b
-    · have h2 : a = b * c := by
-        have h3 := congrArg (fun x => x * c) he
-        rw [Rat.div_mul_cancel (by grind : c ≠ 0)] at h3
-        exact h3
-      grind
-    · have hlt : a / c < b := by grind
-      rw [Rat.div_lt_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a = b * c
-    · have h2 : a / c = b := by
-        rw [he]
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a < b * c := by grind
-      have h3 := (Rat.div_lt_iff hc).mpr hlt
-      grind
-
-
+  simpa only [not_lt] using not_congr (Rat.lt_div_iff (a := b) (b := a) hc)
 
 /-! ## Square helpers -/
 
 theorem absR_add_le (a b : Rat) :
     absR (a + b) ≤ absR a + absR b := by
-  by_cases ha : 0 ≤ a <;> by_cases hb : 0 ≤ b
-  · rw [absR_of_nonneg ha, absR_of_nonneg hb,
-      absR_of_nonneg (show (0 : Rat) ≤ a + b by grind)]
-    grind
-  · rw [absR_of_nonneg ha,
-      absR_of_nonpos (a := b) (by grind)]
-    by_cases hab : 0 ≤ a + b
-    · rw [absR_of_nonneg hab]; grind
-    · rw [absR_of_nonpos (a := a + b) (by grind)]; grind
-  · rw [absR_of_nonpos (a := a) (by grind),
-      absR_of_nonneg hb]
-    by_cases hab : 0 ≤ a + b
-    · rw [absR_of_nonneg hab]; grind
-    · rw [absR_of_nonpos (a := a + b) (by grind)]; grind
-  · rw [absR_of_nonpos (a := a) (by grind),
-      absR_of_nonpos (a := b) (by grind),
-      absR_of_nonpos (a := a + b) (by grind)]
-    grind
+  simpa only [absR_eq_abs] using abs_add_le a b
 
 theorem sq_pos_of_pos {a : Rat} (ha : 0 < a) :
     0 < a * a :=
@@ -452,7 +301,7 @@ theorem sq_lt_sq {a b : Rat} (ha : 0 ≤ a)
 theorem sq_le_sq {a b : Rat} (ha : 0 ≤ a)
     (h : a ≤ b) : a * a ≤ b * b := by
   by_cases he : a = b
-  · rw [he]; grind
+  · rw [he]
   · have := sq_lt_sq ha (show a < b by grind)
     grind
 
@@ -497,8 +346,8 @@ proportional to effective mass over opacity. -/
 @[expose] def limitTerm (k M op H sigma : Rat) : Rat :=
   k * effMass M H sigma / op
 
-/-- Bound margin: limit luminosity minus actual luminosity.
-Positive bound, zero critical, negative blowout. -/
+/-- Candidate margin: the model limit minus actual luminosity.
+Its positive, zero, and negative signs denote the model's bound, critical, and blowout regimes. -/
 @[expose] def margin (lum k M op H sigma : Rat) : Rat :=
   limitTerm k M op H sigma - lum
 
@@ -508,7 +357,7 @@ Positive bound, zero critical, negative blowout. -/
 
 /-- Critical opacity where the margin vanishes. -/
 @[expose] def critOpacity (lum k M H sigma : Rat) : Rat :=
-  k * effMass M H sigma / lum
+  limitTerm k M lum H sigma
 
 /-- Sharp critical opacity at zero width. -/
 @[expose] def sharpCritOpacity (lum k M : Rat) : Rat :=
@@ -593,7 +442,7 @@ theorem soft_zero_width {H : Rat} (hH : 0 < H) :
   have e : H ≠ 0 := by grind
   grind
 
-theorem hesitance_zero_width {H : Rat} (_hH : 0 < H) :
+theorem hesitance_zero_width {H : Rat} :
     hesitance H 0 = 0 := by
   unfold hesitance; grind
 
@@ -708,13 +557,14 @@ theorem margin_lt_sharp {lum k M op H sigma : Rat}
   grind
 
 theorem margin_sub_sharp {lum k M op H sigma : Rat}
-    (hop : 0 < op) (hH : 0 < H) (hs : 0 ≤ sigma) :
+    (hH : 0 < H) (hs : 0 ≤ sigma) :
     margin lum k M op H sigma - sharpMargin lum k M op
       = -(k * M / op * hesitance H sigma) := by
-  unfold margin sharpMargin limitTerm effMass
-  have h := soft_add_hesitance hH hs
-  have e : op ≠ 0 := by grind
-  grind
+  have hsoft : soft H sigma = 1 - hesitance H sigma := by
+    have := soft_add_hesitance hH hs
+    grind
+  simp only [margin, sharpMargin, limitTerm, effMass, div_eq_mul_inv, hsoft]
+  ring
 
 theorem margin_zero_width {lum k M op H : Rat} (hH : 0 < H) :
     margin lum k M op H 0 = sharpMargin lum k M op := by
@@ -794,7 +644,7 @@ theorem critOpacity_pos {lum k M H sigma : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     0 < critOpacity lum k M H sigma := by
-  unfold critOpacity
+  unfold critOpacity limitTerm
   exact div_pos_of_pos_of_pos
     (Rat.mul_pos hk (effMass_pos hM hH hs)) hlum
 
@@ -808,31 +658,24 @@ theorem critOpacity_lt_sharp {lum k M H sigma : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hH : 0 < H) (hs : 0 < sigma) :
     critOpacity lum k M H sigma < sharpCritOpacity lum k M := by
-  unfold critOpacity sharpCritOpacity
+  unfold critOpacity limitTerm sharpCritOpacity
   apply (div_lt_div_of_pos hlum hlum).mpr
   have h1 := effMass_lt_mass hM hH hs
   have h2 := Rat.mul_lt_mul_of_pos_left h1 hk
   have h3 := Rat.mul_lt_mul_of_pos_right h2 hlum
   grind
 
-theorem critOpacity_eq_sharp_mul {lum k M H sigma : Rat}
-    (hk : 0 < k) (hM : 0 < M) (hH : 0 < H)
-    (hs : 0 ≤ sigma) :
+theorem critOpacity_eq_sharp_mul {lum k M H sigma : Rat} :
     critOpacity lum k M H sigma
       = sharpCritOpacity lum k M * soft H sigma := by
-  unfold critOpacity sharpCritOpacity effMass
-  have e1 : k ≠ 0 := by grind
-  have e2 : M ≠ 0 := by grind
-  have e3 : H ≠ 0 := by grind
-  have e4 : H + sigma ≠ 0 := by grind
-  grind
+  simp only [critOpacity, limitTerm, sharpCritOpacity, effMass, div_eq_mul_inv]
+  ring
 
 theorem critOpacity_ratio_sharp {lum k M H sigma : Rat}
-    (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
-    (hH : 0 < H) (hs : 0 ≤ sigma) :
+    (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M) :
     critOpacity lum k M H sigma / sharpCritOpacity lum k M
       = soft H sigma := by
-  rw [critOpacity_eq_sharp_mul hk hM hH hs]
+  rw [critOpacity_eq_sharp_mul]
   have e : sharpCritOpacity lum k M ≠ 0 := by
     have := sharpCritOpacity_pos hlum hk hM; grind
   grind
@@ -841,7 +684,7 @@ theorem margin_at_crit {lum k M H sigma : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     margin lum k M (critOpacity lum k M H sigma) H sigma = 0 := by
-  unfold margin limitTerm critOpacity
+  unfold margin critOpacity limitTerm
   have e1 : k * effMass M H sigma ≠ 0 := by
     have := Rat.mul_pos hk (effMass_pos hM hH hs)
     grind
@@ -859,7 +702,7 @@ theorem margin_sign_opacity {lum k M op H sigma : Rat}
       ↔ critOpacity lum k M H sigma < op) := by
   have hpos : 0 < k * effMass M H sigma :=
     Rat.mul_pos hk (effMass_pos hM hH hs)
-  unfold margin limitTerm critOpacity
+  unfold margin critOpacity limitTerm
   have e1 : op ≠ 0 := by grind
   have e2 : lum ≠ 0 := by grind
   constructor
@@ -920,7 +763,7 @@ theorem margin_at_critMass {lum k op H sigma : Rat}
   grind
 
 theorem margin_sign_mass {lum k M op H sigma : Rat}
-    (_hlum : 0 < lum) (hk : 0 < k) (hop : 0 < op)
+    (hk : 0 < k) (hop : 0 < op)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     (0 < margin lum k M op H sigma
       ↔ critMass lum k op H sigma < M)
@@ -980,10 +823,10 @@ theorem crit_two_mass_ratio {lum k r1 r2 H sigma : Rat}
         / critOpacity lum k r2 H sigma < 1 := by
   have e1 : critOpacity lum k r1 H sigma
       = k * r1 * soft H sigma / lum := by
-    unfold critOpacity effMass; grind
+    unfold critOpacity limitTerm effMass; grind
   have e2 : critOpacity lum k r2 H sigma
       = k * r2 * soft H sigma / lum := by
-    unfold critOpacity effMass; grind
+    unfold critOpacity limitTerm effMass; grind
   rw [e1, e2]
   have hsoft := soft_pos hH hs
   have ne1 : lum ≠ 0 := by grind
@@ -991,14 +834,11 @@ theorem crit_two_mass_ratio {lum k r1 r2 H sigma : Rat}
   have ne3 : r1 ≠ 0 := by grind
   have ne4 : r2 ≠ 0 := by grind
   have ne5 : soft H sigma ≠ 0 := by grind
-  constructor
-  · grind
-  · have hratio : (k * r1 * soft H sigma / lum)
-        / (k * r2 * soft H sigma / lum) = r1 / r2 := by
-      grind
-    rw [hratio]
-    rw [Rat.div_lt_iff (by grind : (0:Rat) < r2)]
-    grind
+  have hratio : (k * r1 * soft H sigma / lum) /
+      (k * r2 * soft H sigma / lum) = r1 / r2 := by grind
+  refine ⟨hratio, ?_⟩
+  rw [hratio, Rat.div_lt_iff (by grind : (0 : Rat) < r2)]
+  grind
 
 theorem crit_three_closure {lum k r1 r2 r3 H sigma : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (h1 : 0 < r1)
@@ -1022,8 +862,8 @@ theorem crit_le_sharp {lum k M H sigma : Rat}
     critOpacity lum k M H sigma ≤ sharpCritOpacity lum k M := by
   by_cases h : sigma = 0
   · rw [h]
-    unfold critOpacity sharpCritOpacity
-    rw [effMass_zero_width hH]; grind
+    unfold critOpacity limitTerm sharpCritOpacity
+    rw [effMass_zero_width hH]
   · have := critOpacity_lt_sharp (sigma := sigma) hlum hk hM hH (by grind)
     grind
 
@@ -1031,7 +871,7 @@ theorem crit_anti_width {lum k M H s1 s2 : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hH : 0 < H) (h1 : 0 ≤ s1) (h : s1 < s2) :
     critOpacity lum k M H s2 < critOpacity lum k M H s1 := by
-  unfold critOpacity effMass
+  unfold critOpacity limitTerm effMass
   apply (div_lt_div_of_pos hlum hlum).mpr
   have hsoft := soft_anti_width hH h1 h
   have h2 := Rat.mul_lt_mul_of_pos_left hsoft hM
@@ -1065,24 +905,40 @@ theorem recoveredSigma_le_neg_scale {lum k M H y : Rat}
 
 /-! ## Identification and threshold -/
 
+/-- Critical opacity as a linear fractional function of width. -/
+theorem critOpacity_fraction (lum k M H width : Rat) :
+    critOpacity lum k M H width = (H * k * M / lum) / (width + H) := by
+  unfold critOpacity limitTerm effMass soft
+  rw [add_comm H]
+  ring
+
+/-- Recovered width as a linear fractional function of a nonzero readout. -/
+theorem recoveredSigma_fraction {lum k M H readout : Rat}
+    (hlum : lum ≠ 0) (hreadout : readout ≠ 0) :
+    recoveredSigma lum k M H readout = (H * k * M / lum - H * readout) / readout := by
+  unfold recoveredSigma
+  field_simp [hlum, hreadout]
+
 theorem recoveredSigma_crit {lum k M H sigma : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     recoveredSigma lum k M H (critOpacity lum k M H sigma)
       = sigma := by
-  unfold recoveredSigma critOpacity effMass soft
-  have e1 : lum ≠ 0 := by grind
-  have e2 : k ≠ 0 := by grind
-  have e3 : M ≠ 0 := by grind
-  have e4 : H ≠ 0 := by grind
-  have e5 : H + sigma ≠ 0 := by grind
-  grind
+  have hreadout := critOpacity_pos hlum hk hM hH hs
+  have hcoefficient : 0 < H * k * M / lum := div_pos (mul_pos (mul_pos hH hk) hM) hlum
+  have hpole : 0 < sigma + H := add_pos_of_nonneg_of_pos hs hH
+  have inverse := TauCeti.moebius_inv_moebius (a := 0) (b := H * k * M / lum)
+    (c := 1) (d := H) (t := sigma)
+    (by simpa using hcoefficient.ne') (by simpa using hpole.ne')
+  rw [recoveredSigma_fraction hlum.ne' hreadout.ne', critOpacity_fraction]
+  simpa only [zero_mul, zero_add, one_mul, neg_mul, add_zero, div_neg_eq_neg_div', neg_sub]
+    using inverse
 
 theorem crit_recoveredSigma {lum k M H y : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hH : 0 < H) (hy : y ≠ 0) :
     critOpacity lum k M H (recoveredSigma lum k M H y) = y := by
-  unfold critOpacity effMass soft recoveredSigma
+  unfold critOpacity limitTerm effMass soft recoveredSigma
   have e1 : lum ≠ 0 := by grind
   have e2 : k ≠ 0 := by grind
   have e3 : M ≠ 0 := by grind
@@ -1114,7 +970,7 @@ theorem recoveredLuminosity_crit {lum k M H sigma : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     recoveredLuminosity k M H sigma
         (critOpacity lum k M H sigma) = lum := by
-  unfold recoveredLuminosity critOpacity
+  unfold recoveredLuminosity critOpacity limitTerm
   have e : k * effMass M H sigma ≠ 0 := by
     have := Rat.mul_pos hk (effMass_pos hM hH hs)
     grind
@@ -1138,48 +994,26 @@ theorem crit_gt_target_iff {lum k M H sigma y : Rat}
       ↔ sigma < recoveredSigma lum k M H y)
     ∧ (critOpacity lum k M H sigma = y
       ↔ sigma = recoveredSigma lum k M H y) := by
-  have hy0 : y ≠ 0 := by grind
-  have hrec_eq := crit_recoveredSigma hlum hk hM hH hy0
-  have hrec_nonneg : 0 ≤ recoveredSigma lum k M H y ∨
-      recoveredSigma lum k M H y < 0 := by grind
-  constructor
+  have hsum : 0 < H + sigma := hH.trans_le (le_add_of_nonneg_right hs)
+  have hproduct : 0 < y * lum := mul_pos hy hlum
+  have hopacity : critOpacity lum k M H sigma = k * M * H / (H + sigma) / lum := by
+    unfold critOpacity limitTerm effMass soft
+    ring
+  have hwidth : sigma < recoveredSigma lum k M H y ↔
+      1 + sigma / H < k * M / (y * lum) := by
+    unfold recoveredSigma
+    rw [mul_comm H, ← div_lt_iff₀ hH]
+    constructor <;> intro h <;> linarith
+  have hnormalized : (1 + sigma / H) * (y * lum) = y * lum * (H + sigma) / H := by
+    field_simp [hH.ne']
+  refine ⟨?_, ?_⟩
+  · rw [hopacity, lt_div_iff₀ hlum, lt_div_iff₀ hsum, hwidth, lt_div_iff₀ hproduct,
+      hnormalized, div_lt_iff₀ hH]
   · constructor
     · intro h
-      by_cases hlt : sigma < recoveredSigma lum k M H y
-      · exact hlt
-      · by_cases heq : sigma = recoveredSigma lum k M H y
-        · rw [heq, hrec_eq] at h; grind
-        · have hgt : recoveredSigma lum k M H y < sigma := by
-            grind
-          cases hrec_nonneg with
-          | inl hrn =>
-            have hmono := crit_anti_width hlum hk hM hH hrn hgt
-            rw [hrec_eq] at hmono; grind
-          | inr hrn =>
-            have hle := crit_le_sharp hlum hk hM hH hs
-            have hsharp : sharpCritOpacity lum k M ≤ y := by
-              unfold recoveredSigma at hrn
-              unfold sharpCritOpacity
-              rw [div_le_iff_of_pos hlum]
-              have h1 : k * M / (y * lum) < 1 := by
-                by_cases hc : k * M / (y * lum) < 1
-                · exact hc
-                · have h2 := Rat.mul_le_mul_of_nonneg_left
-                    (show (1 : Rat) ≤ k * M / (y * lum) by grind)
-                    (show (0 : Rat) ≤ H by grind)
-                  grind
-              rw [Rat.div_lt_iff (Rat.mul_pos hy hlum)] at h1
-              grind
-            grind
-    · intro h
-      have hmono := crit_anti_width hlum hk hM hH hs h
-      rw [hrec_eq] at hmono; exact hmono
-  · constructor
-    · intro h
-      have r := recoveredSigma_crit hlum hk hM hH hs
-      rw [h] at r; grind
-    · intro h
-      rw [h]; exact hrec_eq
+      simpa only [h] using (recoveredSigma_crit hlum hk hM hH hs).symm
+    · rintro rfl
+      exact crit_recoveredSigma hlum hk hM hH hy.ne'
 
 theorem marginSum_zero {lum k M op H sigma : Rat} :
     marginSum lum k M op H sigma 0 = 0 := rfl
@@ -1215,9 +1049,18 @@ theorem nat_cast_pos {n : Nat} (hn : 0 < n) :
 
 /-! ## Mains -/
 
-/-- Main: softening and hesitance exact, margin below sharp by exact held-back share, half limit at width equal scale. -/
+/-- When the width equals its positive scale, the candidate luminosity limit is halved. -/
+theorem margin_at_scale {lum k M op H : Rat} (hH : 0 < H) :
+    margin lum k M op H H = k * M / op / 2 - lum := by
+  unfold margin limitTerm effMass
+  rw [soft_width_eq_scale hH]
+  simp only [div_eq_mul_inv]
+  ring
+
+/-- At positive width and positive model parameters, the exact held-back share puts the
+margin below sharp. When width equals scale the candidate luminosity limit is halved. -/
 theorem softening_exact {lum k M op H sigma : Rat}
-    (_hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
+    (hk : 0 < k) (hM : 0 < M)
     (hop : 0 < op) (hH : 0 < H) (hs : 0 < sigma) :
     0 < soft H sigma ∧ soft H sigma < 1
     ∧ 0 < hesitance H sigma ∧ hesitance H sigma < 1
@@ -1231,13 +1074,10 @@ theorem softening_exact {lum k M op H sigma : Rat}
     hesitance_pos hH hs, hesitance_lt_one hH (by grind),
     soft_add_hesitance hH (by grind),
     margin_lt_sharp hk hM hop hH hs,
-    margin_sub_sharp hop hH (by grind), ?_⟩
-  unfold margin limitTerm effMass
-  rw [soft_width_eq_scale hH]
-  have e : op ≠ 0 := by grind
-  grind
+    margin_sub_sharp hH (by grind), margin_at_scale hH⟩
 
-/-- Main: ordering exact: wider smaller margin, heavier larger, more opaque smaller, equal margin forces equal width. -/
+/-- At positive model parameters, a strictly larger nonnegative width lowers the
+margin. Increasing mass raises the margin and increasing opacity lowers it. -/
 theorem margin_ordering {lum k M op H s1 s2 r2 op3 : Rat}
     (hk : 0 < k) (hM : 0 < M) (hop : 0 < op)
     (hH : 0 < H) (h1 : 0 ≤ s1) (hwidth : s1 < s2)
@@ -1256,7 +1096,8 @@ theorem margin_ordering {lum k M op H s1 s2 r2 op3 : Rat}
     margin_anti_opacity hk hM hop hH h1 hop3,
     margin_inj_width hk hM hop hH h1 (by grind)⟩
 
-/-- Main: blowout threshold exact in opacity and mass; width lowers critical opacity below sharp and raises critical mass above sharp. -/
+/-- At positive width and positive model parameters, the candidate margin has exact sign
+thresholds. Critical opacity is below sharp and critical mass is above sharp. -/
 theorem blowout_threshold_exact {lum k M op H sigma : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hop : 0 < op) (hH : 0 < H) (hs : 0 < sigma) :
@@ -1275,14 +1116,15 @@ theorem blowout_threshold_exact {lum k M op H sigma : Rat}
     ∧ margin lum k M (critOpacity lum k M H sigma) H sigma = 0 := by
   have hlen := margin_sign_opacity (op := op) (sigma := sigma)
     hlum hk hM hop hH (by grind)
-  have hden := margin_sign_mass (M := M) (sigma := sigma)
-    hlum hk hop hH (by grind)
+  have hden := margin_sign_mass (lum := lum) (M := M) (sigma := sigma)
+    hk hop hH (by grind)
   exact ⟨hlen.1, hlen.2.1, hlen.2.2, hden.1, hden.2,
     critOpacity_lt_sharp hlum hk hM hH hs,
     critMass_gt_sharp hlum hk hop hH hs,
     margin_at_crit hlum hk hM hH (by grind)⟩
 
-/-- Main: critical ratio exact softening, two-mass ratio exact below one, three-mass closure to one. -/
+/-- Critical opacity divided by sharp opacity is the softening factor. The two-mass
+ratio is below one when the numerator uses the smaller positive mass. -/
 theorem crit_ratio_exact {lum k r1 r2 r3 H sigma : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (h1 : 0 < r1)
     (h2 : r1 < r2) (h3 : 0 < r3) (hH : 0 < H)
@@ -1298,7 +1140,7 @@ theorem crit_ratio_exact {lum k r1 r2 r3 H sigma : Rat}
         * (critOpacity lum k r3 H sigma / critOpacity lum k r1 H sigma)
         = 1 := by
   have hratio := crit_two_mass_ratio hlum hk h1 h2 hH hs
-  exact ⟨critOpacity_ratio_sharp hlum hk h1 hH hs, hratio.1,
+  exact ⟨critOpacity_ratio_sharp hlum hk h1, hratio.1,
     hratio.2,
     crit_three_closure hlum hk h1 (by grind) h3 hH hs⟩
 
@@ -1335,7 +1177,8 @@ theorem crit_threshold {lum k M H sigma y : Rat}
   exact ⟨h.1, h.2,
     crit_recoveredSigma hlum hk hM hH (by grind)⟩
 
-/-- Main: accumulated margin exact, below sharp accumulation, below limit accumulation, held-back share exact. -/
+/-- At fixed state with positive width and positive model parameters, the total is below
+sharp and limit accumulations at every positive step count. The total at step zero is zero. -/
 theorem margin_accumulation_exact {lum k M op H sigma : Rat}
     (hlum : 0 < lum) (hk : 0 < k) (hM : 0 < M)
     (hop : 0 < op) (hH : 0 < H) (hs : 0 < sigma) :
@@ -1369,7 +1212,7 @@ theorem margin_accumulation_exact {lum k M op H sigma : Rat}
       grind
   · rw [marginSum_closed]
     have h := margin_sub_sharp (lum := lum) (k := k)
-      (M := M) (op := op) (sigma := sigma) hop hH (by grind)
+      (M := M) (op := op) (sigma := sigma) hH (by grind)
     grind
 
 end

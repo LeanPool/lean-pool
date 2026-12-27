@@ -24,7 +24,7 @@ challenge_pair
 
 public theorem softening_exact_challenge :
     ∀ {lum k M op H sigma : Rat}
-      (_hlum : 0 < lum) (_hk : 0 < k) (_hM : 0 < M)
+      (_hk : 0 < k) (_hM : 0 < M)
       (_hop : 0 < op) (_hH : 0 < H) (_hs : 0 < sigma),
     0 < soft H sigma ∧ soft H sigma < 1
     ∧ 0 < hesitance H sigma ∧ hesitance H sigma < 1
@@ -49,6 +49,13 @@ public theorem margin_ordering_challenge :
     ∧ (margin lum k M op H s1 = margin lum k M op H s2
         ↔ s1 = s2) :=
   margin_ordering
+
+public theorem margin_inj_width_challenge :
+    ∀ {lum k M op H s1 s2 : Rat}
+      (_hk : 0 < k) (_hM : 0 < M) (_hop : 0 < op)
+      (_hH : 0 < H) (_h1 : 0 ≤ s1) (_h2 : 0 ≤ s2),
+    margin lum k M op H s1 = margin lum k M op H s2 ↔ s1 = s2 :=
+  margin_inj_width
 
 public theorem blowout_threshold_exact_challenge :
     ∀ {lum k M op H sigma : Rat}
@@ -267,9 +274,7 @@ public theorem gain_regimes_challenge :
 
 public theorem width_scaling_regimes_challenge :
     ∀ {lum k M op H sigma t : Rat}
-      (_hP : 0 < lum) (_hk : 0 < k) (_hr : 0 < M)
-      (_hop : 0 < op) (_hH : 0 < H) (_hs : 0 < sigma)
-      (_ht : 0 < t),
+      (_hH : 0 < H) (_hs : 0 < sigma) (_ht : 0 < t),
     soft (t * H) (t * sigma) = soft H sigma
     ∧ hesitance (t * H) (t * sigma) = hesitance H sigma
     ∧ critOpacity lum k M (t * H) (t * sigma)
