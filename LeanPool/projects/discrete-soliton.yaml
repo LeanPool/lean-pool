@@ -1,0 +1,143 @@
+slug: discrete-soliton
+
+title: "Discrete soliton in a specified DNLS model: amplitude-width branches, focusing existence regime, asymmetric pitchfork threshold, tail band exclusion and decay, norm-energy identities, Peierls pinning, and stability slope sign"
+
+summary: >-
+  Exact rational formalization of a specified stationary discrete nonlinear
+  Schrodinger model mu*u(n+1) = -C*(u(n+2)+u n) + gamma*(u(n+1))^3 for real
+  signed amplitudes on a half-line, gamma > 0 focusing in this convention.
+  Symmetric dimer branch gamma*A^2 = mu + C and antisymmetric
+  gamma*A^2 = mu - C split by exactly 2*C; existence of a positive squared
+  amplitude is a sign iff, with defocusing obstructed at mu + C >= 0.
+  Asymmetric dimer solutions are characterized completely
+  (gamma*u*v = -C, gamma*(u^2+v^2) = mu) with focusing pitchfork threshold
+  mu > 2*C. Geometric linear tails obey mu*r = -C*(1+r^2) and decaying
+  tails force mu strictly outside the band [-2*C, 2*C]; no exact geometric
+  nonlinear profile exists. Tail decay propagates by induction with finite
+  norm control (1-q)*norm <= sq (u 0), and the recurrence supplies the step
+  bound with explicit constants. Dimer and finite-window norm-energy
+  identities audit the Hamiltonian; Peierls site-versus-bond pinning at
+  fixed norm differs by exactly sq B*(C + gamma*sq B/2) with defocusing
+  flip threshold gamma*sq B = -2*C; branch norm slope is exactly 2/gamma,
+  the reduced-model stability sign. Distinct from PreparedStability
+  (prepared-state relaxation) and StringModes (linear string modes): no
+  splitting, relaxation iterate, tension, or mode frequency appears here.
+  C19 lattice foundation is Greg D. Partin's construction, credited
+  distinctly; no derivation of DNLS dynamics from C19 is claimed, and
+  whether a physical excitation obeys this equation remains open.
+  Candidate model only.
+
+branch: mathematical physics
+
+entry_module: LeanPool.DiscreteSoliton.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: DiscreteSoliton original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean formalization by Joe Bolle with Kai (AI);
+  Joe Bolle directed the research, selected the model, and
+  is responsible for the submission. This Apache-2.0 Lean
+  source is distinct from the CC BY 4.0 Zenodo background
+  record 10.5281/zenodo.24525538 (main paper) by Joseph
+  Bolle, cited in formalization.yaml. The C19 lattice
+  foundation is Greg D. Partin's work, credited distinctly
+  there and in the module docs; Partin is not a coauthor
+  of this project.
+
+main_declarations:
+  - LeanPool.DiscreteSoliton.amplitude_width_sym
+  - LeanPool.DiscreteSoliton.antisym_branch
+  - LeanPool.DiscreteSoliton.focusing_existence_regime
+  - LeanPool.DiscreteSoliton.asymmetric_dimer_characterization
+  - LeanPool.DiscreteSoliton.geometric_tail_linear
+  - LeanPool.DiscreteSoliton.tail_band_exclusion
+  - LeanPool.DiscreteSoliton.nonlinear_geometric_obstruction
+  - LeanPool.DiscreteSoliton.tail_decay_induction
+  - LeanPool.DiscreteSoliton.recurrence_tail_step_bound
+  - LeanPool.DiscreteSoliton.norm_energy_identity_dimer
+  - LeanPool.DiscreteSoliton.finite_chain_identity
+  - LeanPool.DiscreteSoliton.peierls_pinning_difference
+  - LeanPool.DiscreteSoliton.stability_slope_criterion
+  - LeanPool.DiscreteSoliton.falsification_criteria
+  - LeanPool.DiscreteSoliton.capstone_discrete_soliton
+
+main_results:
+  - declaration: LeanPool.DiscreteSoliton.amplitude_width_sym
+    informal: >-
+      Symmetric dimer amplitude-width relation: nonzero amplitude forces gamma*A^2 = mu + C, squared amplitude exactly (mu+C)/gamma, coupling sensitivity gamma*(s2-s1) = C2-C1.
+  - declaration: LeanPool.DiscreteSoliton.antisym_branch
+    informal: >-
+      Antisymmetric dimer branch gamma*A^2 = mu - C; at fixed amplitude its frequency exceeds the symmetric branch by exactly 2*C.
+  - declaration: LeanPool.DiscreteSoliton.focusing_existence_regime
+    informal: >-
+      Existence regime iff: a positive squared amplitude exists iff gamma and mu+C share a strict sign; focusing needs mu > -C, defocusing with mu + C >= 0 is obstructed for every amplitude.
+  - declaration: LeanPool.DiscreteSoliton.asymmetric_dimer_characterization
+    informal: >-
+      Asymmetric dimer completely characterized: gamma*u*v = -C, gamma*(u^2+v^2) = mu, gamma*(u-v)^2 = mu+2C, gamma*(u+v)^2 = mu-2C; focusing pitchfork threshold mu > 2*C.
+  - declaration: LeanPool.DiscreteSoliton.geometric_tail_linear
+    informal: >-
+      A nonzero geometric profile solves the linear DNLS equation iff mu*r = -C*(1+r^2): tail ratio and frequency determine each other.
+  - declaration: LeanPool.DiscreteSoliton.tail_band_exclusion
+    informal: >-
+      Band exclusion: decaying unstaggered tail 0<r<1 forces mu < -2*C, staggered -1<r<0 forces mu > 2*C; no decaying geometric tail inside the band [-2*C, 2*C].
+  - declaration: LeanPool.DiscreteSoliton.nonlinear_geometric_obstruction
+    informal: >-
+      No exact geometric nonlinear profile when gamma, A, r nonzero and r^2 != 1: two consecutive sites contradict, leaving gamma*A^3*r^4*(1-r^2) = 0.
+  - declaration: LeanPool.DiscreteSoliton.tail_decay_induction
+    informal: >-
+      Geometric tail decay by induction: one-step squared contraction q in [0,1] propagates to every site and finite window, with (1-q)*normUpTo u N <= sq (u 0).
+  - declaration: LeanPool.DiscreteSoliton.recurrence_tail_step_bound
+    informal: >-
+      Recurrence step bound with explicit constants: sq C * sq (u (n+2)) <= 3*(frequency + hopping + cubic contributions), making the contraction hypothesis checkable from the equation.
+  - declaration: LeanPool.DiscreteSoliton.norm_energy_identity_dimer
+    informal: >-
+      Dimer norm-energy identities: mu*N = -2*C*(u*v) + gamma*Q and mu*N = 2*H + (gamma/2)*Q, auditing Hamiltonian factors and bond sign.
+  - declaration: LeanPool.DiscreteSoliton.finite_chain_identity
+    informal: >-
+      Finite-window norm-energy identity on the half-line by induction, boundary bonds explicit, for every window length N.
+  - declaration: LeanPool.DiscreteSoliton.peierls_pinning_difference
+    informal: >-
+      Peierls pinning at fixed norm: site minus bond energy exactly sq B*(C + gamma*sq B/2); bond centre wins focusing, sign flips iff gamma*sq B crosses -2*C.
+  - declaration: LeanPool.DiscreteSoliton.stability_slope_criterion
+    informal: >-
+      Reduced-model stability sign: branch norm slope exactly 2/gamma, norm grows with frequency exactly in the focusing regime (Vakhitov-Kolokolov sign for the dimer reduction, not spectral stability).
+  - declaration: LeanPool.DiscreteSoliton.falsification_criteria
+    informal: >-
+      Kill criteria as exact implications: defocusing branch, exact geometric profile, in-band decaying tail, asymmetric dimer below 2*C, site pinning without defocusing threshold, wrong slope sign.
+  - declaration: LeanPool.DiscreteSoliton.capstone_discrete_soliton
+    informal: >-
+      Capstone combining amplitude-width, existence regime, asymmetric characterization, band exclusion, obstruction, decay control, energy identity, pinning, and slope sign. Candidate model only.
+
+# Overlap note: PreparedStability proves prepared-state stability under
+# splitting and relaxation dynamics; StringModes proves linear string mode
+# frequencies and oscillator energy. This project proves neither and
+# contains no prepared-state splitting, relaxation iterate, string tension,
+# or mode frequency: its subject is the nonlinear stationary DNLS equation,
+# its branches and thresholds, tails, pinning, and slope sign. Credits:
+# C19 foundation Greg D. Partin (c19-core, Apache-2.0); background record
+# Joseph Bolle, Zenodo 10.5281/zenodo.24525538, CC BY 4.0, distinct from
+# this Apache-2.0 Lean source.
+tags:
+  - mathematical-physics
+  - lattice
+  - nonlinear-waves
+  - falsification
+
+msc:
+  - 37K40
+  - 82B20
