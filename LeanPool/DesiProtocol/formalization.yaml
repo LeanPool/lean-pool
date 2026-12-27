@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "DESI fit protocol: unrounded period pinning, split rules, penalty selection, blinded epoch holdout, decide-or-abstain"
+  description: >-
+    Exact rational formalization of the pre-registered fit
+    protocol for a declared two-frequency DESI oscillation fit:
+    three-valued gates, report-resolution pinning requirements,
+    split decision rules and selection bias, penalty selection
+    vacuity and interval abstention zones, blinded epoch
+    holdout, and the combined decide-or-abstain rule. Distinct
+    from the DesiOscillation readout project; no readout result
+    is restated.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "DESI Prediction Note for the Superfluid Bubble Universe"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24614099"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Candidate-model prediction note, CC BY, distinct from this
+      Apache-2.0 code. Declared fit inputs and scope fences in
+      the project card are part of the claim.
+  - title: "DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints"
+    authors: ["DESI Collaboration"]
+    id: "https://arxiv.org/abs/2503.14738"
+    type: "paper"
+    relationship: "uses"
+    note: >-
+      Source of the BAO measurements behind the stated points.
+      No data are entered in Lean; declared values are inputs.
+  - title: "Planck 2018 results. VI. Cosmological parameters"
+    authors: ["Planck Collaboration"]
+    id: "https://arxiv.org/abs/1807.06209"
+    type: "paper"
+    relationship: "uses"
+    note: >-
+      Baseline parameters and sound horizon in the source fit.
+  - title: "The Superfluid Bubble Universe"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "uses"
+    note: >-
+      Wider candidate model, CC BY. Nothing in this project
+      derives periods, amplitudes, or phases from it.
+
+classification:
+  msc2020: ["85A40", "62F10"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Declared periods, point counts, and parameter counts are
+    chosen-fit inputs declared as stated, not derived. On the
+    declared record the protocol abstains. No claim the
+    oscillation is real.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.DesiProtocol.decisionOf_accept_iff"
+      file: "LeanPool/DesiProtocol/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.decisionOf_reject_iff"
+      file: "LeanPool/DesiProtocol/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.decisionOf_abstain_iff"
+      file: "LeanPool/DesiProtocol/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.marginDecision_zone_width"
+      file: "LeanPool/DesiProtocol/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.report_certifies_iff"
+      file: "LeanPool/DesiProtocol/Pinning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.declared_periods_not_pinned"
+      file: "LeanPool/DesiProtocol/Pinning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.eight_point_split_fence"
+      file: "LeanPool/DesiProtocol/Splits.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.best_split_selection_bias"
+      file: "LeanPool/DesiProtocol/Splits.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.posthoc_penalty_vacuity"
+      file: "LeanPool/DesiProtocol/PenaltyProtocol.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.penalty_interval_abstain_zone"
+      file: "LeanPool/DesiProtocol/PenaltyProtocol.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.blinded_verdict_invariance"
+      file: "LeanPool/DesiProtocol/Holdout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.epoch_partition_counts"
+      file: "LeanPool/DesiProtocol/Holdout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.holdout_margin_stability"
+      file: "LeanPool/DesiProtocol/Holdout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.protocol_decision_table"
+      file: "LeanPool/DesiProtocol/Protocol.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.protocol_capstone_fence"
+      file: "LeanPool/DesiProtocol/Protocol.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DesiProtocol.protocol_no_single_fix_decides"
+      file: "LeanPool/DesiProtocol/Protocol.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All statements are exact rational arithmetic and finite
+    combinatorics. Blinding is an abstract map to summaries; no
+    actual collaboration blinding procedure is modeled. Times
+    are abstract natural stamps encoding registration order.
+    No DESI data are entered and no fit is recomputed.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with
+    their exact binders and hypotheses. Submission differs from
+    Challenge only in proof terms, importing core modules
+    directly with qualified names. Pool-toolchain and linter
+    checks remain for the pool checkout if not run locally.
