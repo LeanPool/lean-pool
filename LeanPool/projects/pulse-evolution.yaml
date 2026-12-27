@@ -1,21 +1,22 @@
 slug: pulse-evolution
 
-title: "Pulse evolution on a discrete harmonic chain: iterated symplectic evolution, recoil attainment, finite propagation, and modified-energy invariance"
+title: "Pulse evolution on a discrete harmonic chain: kick-drift iteration, recoil attainment, finite propagation, and modified-energy invariance"
 
 summary: >-
   Exact rational formalization of a specified finite harmonic chain (uniform site mass,
-  nearest-neighbour springs, free ends, all over Rat) under an explicit symplectic kick-drift
+  nearest-neighbour springs, free ends, all over Rat) under an explicit kick-drift
   step, iterated. The subject is evolution and attainment, not identities on arbitrary states:
   total momentum is preserved through any number of steps; rigid translation is an exact
   solution with explicit displacement formula; an impulse deposited at one site with velocity
   -pulse/mass attains centre-of-mass velocity exactly -pulse/M at every step, as does rigid
-  translation, and the two attaining histories differ; attainment holds iff initial momentum
+  translation. With at least two sites and a nonzero pulse, the initial site-1 velocities differ.
+  Attainment holds iff initial momentum
   is -pulse; an explicitly constructed constant driven-end force attains the recoil after any
-  prescribed positive number of steps; disturbances propagate at most one site per step; the
+  prescribed positive number of steps with nonzero mass and step length on a nonempty chain; disturbances propagate at most one site per step; the
   step is invertible with explicit inverse; affine prestress has end forces plus/minus
   stiffness*d; mechanical energy has an exact one-step change formula while the modified
-  energy is conserved exactly through the evolution; the floor P^2/(2*M) is attained exactly
-  by rigid states and the impulse deposit pays exactly sites times that floor; recoil-speed
+  energy is conserved exactly through the evolution. With positive mass and stiffness on a
+  nonempty chain, the floor P^2/(2*M) is attained exactly by rigid states. The impulse deposit pays exactly sites times that floor. Recoil-speed
   thresholds for evolved states are sharp iff statements. Chain, mass, stiffness, step, and
   pulse are declared inputs. Background main paper Zenodo DOI 10.5281/zenodo.24525538 is
   CC BY 4.0, distinct from this Apache-2.0 Lean source by Joe Bolle and Kai; Greg D. Partin's
@@ -35,10 +36,9 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  doi: 10.5281/zenodo.24525538
-  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/pulse-evolution
+  url: https://github.com/malahydeal/lean-pool/tree/95d173159c503720ff16eb9af0131a8153ac23d4/LeanPool/PulseEvolution
   github_repo: malahydeal/lean-pool
-  deposit_license: CC BY 4.0
+  commit: 95d173159c503720ff16eb9af0131a8153ac23d4
 
 license: Apache-2.0
 
@@ -77,7 +77,7 @@ main_results:
 
   - declaration: LeanPool.PulseEvolution.momentum_evolve_preserved
     informal: >-
-      Total momentum of the finite free-end harmonic chain is preserved through any number of symplectic evolution steps, for every initial state, because the site forces telescope to the absent end bonds.
+      Total momentum of the finite free-end harmonic chain is preserved through any number of kick-drift steps, for every initial state, because the site forces telescope to the absent end bonds.
 
   - declaration: LeanPool.PulseEvolution.rigid_exact_evolution
     informal: >-
@@ -101,7 +101,7 @@ main_results:
 
   - declaration: LeanPool.PulseEvolution.attainment_nonunique
     informal: >-
-      Attainment is not unique: with at least two sites and a nonzero pulse, rigid translation and the single-site impulse both evolve at centre-of-mass velocity -pulse/M while their site-1 velocities differ.
+      Attainment is not unique: with at least two sites and a nonzero pulse, rigid translation and the single-site impulse both evolve at centre-of-mass velocity -pulse/M and their initial site-1 velocities differ.
 
   - declaration: LeanPool.PulseEvolution.recoil_attainment_iff
     informal: >-
@@ -109,7 +109,7 @@ main_results:
 
   - declaration: LeanPool.PulseEvolution.driven_recoil_attainment
     informal: >-
-      Driven attainment by explicit construction: the constant end force G = (-pulse - momentum s)/(t*dt) drives any initial state to momentum exactly -pulse and centre-of-mass velocity exactly -pulse/M after t driven steps.
+      For a nonempty chain, nonzero mass and step length, and a positive step count, the constant end force G = (-pulse - momentum s)/(t*dt) drives any initial state to momentum exactly -pulse and centre-of-mass velocity exactly -pulse/M after t driven steps.
 
   - declaration: LeanPool.PulseEvolution.impulse_energy_excess
     informal: >-
@@ -117,7 +117,7 @@ main_results:
 
   - declaration: LeanPool.PulseEvolution.energy_change_exact
     informal: >-
-      Exact one-step mechanical energy change of the symplectic step: (dt^2/2)*stiffness*bondDiffSq of the post-kick velocities minus (dt^2/(2*mass))*forceSq of the pre-step forces.
+      Exact one-step mechanical energy change of the kick-drift step: (dt^2/2)*stiffness*bondDiffSq of the post-kick velocities minus (dt^2/(2*mass))*forceSq of the pre-step forces.
 
   - declaration: LeanPool.PulseEvolution.modified_energy_evolve_invariant
     informal: >-
@@ -145,7 +145,7 @@ main_results:
 tags:
   - mathematical-physics
   - discrete-dynamics
-  - symplectic-integration
+  - kick-drift
   - attainment
 
 msc:

@@ -9,11 +9,11 @@ module
 public import LeanPool.PulseEvolution.Basic
 
 /-!
-# The evolution: one symplectic step, iterated
+# The evolution: one kick-drift step, iterated
 
 Candidate model only. Claims only what Lean proves.
 
-The dynamics is the kick-drift (symplectic Euler) step:
+The dynamics is the kick-drift step:
 velocities are kicked by the bond forces at the current
 -/
 

@@ -110,13 +110,13 @@ have stretch `0` and contribute nothing. -/
 /-- Force-velocity pairing `sum_i F_i * v_i` over the
 chain. Half the step length times this pairing is the
 correction that turns the mechanical energy into the
-exactly conserved modified energy of the symplectic
+exactly conserved modified energy of the kick-drift
 step. -/
 @[expose] def forceWork (p : ChainParams) (s : ChainState) : Rat :=
   sumTo (fun i => forceAt p s i * s.v i) p.sites
 
 /-- Modified energy: mechanical energy plus
-`(dt / 2) * forceWork`. For the symplectic step this,
+`(dt / 2) * forceWork`. For the kick-drift step this,
 not the mechanical energy, is conserved exactly; the
 Energy module proves it through the evolution. -/
 @[expose] def modifiedEnergy (p : ChainParams) (s : ChainState) : Rat :=

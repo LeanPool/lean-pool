@@ -81,7 +81,7 @@ theorem rigid_recoil_attainment {p : ChainParams} (a pulse : Rat) (hM : totalMas
 at least two sites and the pulse is nonzero, the rigid
 state and the single-site impulse state both evolve
 with centre-of-mass velocity exactly `-pulse / M`, yet
-their site-`1` velocities differ at every step zero
+their site-`1` velocities differ at step zero
 (the rigid site moves, the impulse site is at rest), so
 two genuinely different evolved histories attain the
 same recoil. -/

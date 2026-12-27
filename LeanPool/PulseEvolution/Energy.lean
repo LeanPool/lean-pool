@@ -193,7 +193,7 @@ theorem modifiedEnergy_step {p : ChainParams} (s : ChainState) (hm : p.mass ≠ 
 whole evolution. For every step count `t`,
 `modifiedEnergy (evolve p s t) = modifiedEnergy s`
 exactly, with no stability hypothesis on `dt`. This is
-the exact energy statement for the symplectic step;
+the exact energy statement for the kick-drift step;
 the mechanical energy alone moves by the exact formula
 of `energy_change_exact`. -/
 theorem modified_energy_evolve_invariant {p : ChainParams} (s : ChainState) (hm : p.mass ≠ 0) (t

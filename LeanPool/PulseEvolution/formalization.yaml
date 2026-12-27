@@ -3,10 +3,10 @@
 version: "v0.4"
 
 project:
-  name: "Pulse evolution on a discrete harmonic chain: iterated symplectic evolution, recoil attainment, finite propagation, and modified-energy invariance"
+  name: "Pulse evolution on a discrete harmonic chain: kick-drift iteration, recoil attainment, finite propagation, and modified-energy invariance"
   description: >-
     Exact rational evolution and attainment theory for a specified finite
-    harmonic chain under an iterated symplectic kick-drift step: momentum
+    harmonic chain under an iterated kick-drift step: momentum
     preservation through evolution, rigid exact solution, impulse-deposit
     and rigid recoil attainment at every step, attainment iff initial
     momentum, driven-end attainment by explicit force construction, finite
@@ -20,7 +20,7 @@ project:
 sources:
   - title: "Pulse evolution on a discrete harmonic chain (original formalization)"
     authors: ["Joe Bolle", "Kai"]
-    id: "https://github.com/malahydeal/lean-pool/tree/malahydeal/pulse-evolution"
+    id: "https://github.com/malahydeal/lean-pool/tree/95d173159c503720ff16eb9af0131a8153ac23d4/LeanPool/PulseEvolution"
     type: "original-proof"
     relationship: "other"
     license: "Apache-2.0"
@@ -62,15 +62,13 @@ status:
     Main results are exactly the card main_declarations. Candidate model
     only: the finite chain, uniform site mass, stiffness, step length, and
     pulse momentum are declared inputs, not derived constants. The
-    symplectic kick-drift step is the dynamics; mechanical energy is not
+    kick-drift step is the dynamics; mechanical energy is not
     claimed conserved, only the modified energy exactly as proved. No
     continuum limit, dispersion relation, mode spectrum, reflection
-    coefficient, or physical observation is claimed. Overlap: PulseRecoil
-    is segment momentum bookkeeping without displacement evolution or
-    attainment; BounceInterface is the interface law; ColdFrontMeasured
-    its measurement theory; StringModes normal modes. This project is the
-    iterated evolution and attainment layer and re-proves none of their
-    mains.
+    coefficient, or physical observation is claimed. PulseRecoil (#1607) supplies the earlier momentum, kinetic-floor and
+    recoil comparisons. LatticeTransport (#1610) has a related half-line
+    recurrence. The finite free-end update here gives whole-chain modified
+    energy invariance and impulse and driven recoil attainment.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -158,7 +156,7 @@ fidelity:
     All physical inputs are declared model assumptions. Sites are
     Nat-indexed with a finite chain cutoff giving free ends; masses are
     uniform; arithmetic is exact over Rat with no Mathlib and no floating
-    point. The evolution is the discrete symplectic step, not a
+    point. The evolution is the discrete kick-drift step, not a
     continuum-time flow, and attainment statements are about evolved
     states of this specified model only.
 
@@ -168,8 +166,9 @@ review:
     Entry module LeanPool.PulseEvolution publicly imports the result
     modules. Challenge and Submission use open LeanPool.PulseEvolution
     with explicit forall telescopes, import the core modules directly, and
-    are byte-identical except proof terms: Challenge sorry per main,
-    Submission a single identifier per main. The Imports aggregate lists
+    use challenge_pair with public declarations. The variants differ at
+    the proof terms: Challenge sorry per main, Submission a single
+    identifier per main. The Imports aggregate lists
     the entry, core modules, and Submission, excluding Challenge. Local
     mirror build on Lean v4.36.0 with warningAsError; real
     LeanPoolLinters and mk_all were not run locally and are not claimed.
