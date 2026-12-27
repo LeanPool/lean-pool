@@ -70,7 +70,7 @@ lemma Hpolytope_same {H_ : Set (Halfspace E)} (hH_1 hH_2 : H_.Finite) :
   Hpolytope hH_1 = Hpolytope hH_2 := rfl
 
 lemma mem_Hpolytope {H_ : Set (Halfspace E)} (hH_ : H_.Finite) (x : E) :
-  x ∈ Hpolytope hH_ ↔ ∀ Hi, Hi ∈ H_ → Hi.f.1 x ≤ Hi.α := by
+  x ∈ Hpolytope hH_ ↔ ∀ Hi, Hi ∈ H_ → Hi.f.val x ≤ Hi.α := by
   constructor <;> intro h
   · -- 1.
     intro Hi HiH
@@ -105,7 +105,7 @@ lemma empty_Hpolytope [Nontrivial E] :
   have h1 := h (Halfspace.mk f (-1)) (by simp)
   have h2 := h (Halfspace.mk (-f) (-1)) (by simp)
   rw [unitSphereDual_neg, neg_apply, neg_le, neg_neg] at h2
-  change f.1 x ≤ -1 at h1
+  change f.val x ≤ -1 at h1
   linarith
 
 lemma origin_Hpolytope [FiniteDimensional ℝ E] :
@@ -136,7 +136,7 @@ lemma origin_Hpolytope [FiniteDimensional ℝ E] :
       simp_all
 
 lemma hyperplane_Hpolytope : ∀ (f : {f : (StrongDual ℝ E) // norm f = 1}) (c : ℝ),
-  ∃ (H_ : Set (Halfspace E)) (hH_ : H_.Finite), Hpolytope hH_ = {x | f.1 x = c} := by
+  ∃ (H_ : Set (Halfspace E)) (hH_ : H_.Finite), Hpolytope hH_ = {x | f.val x = c} := by
   intro f c
   refine ⟨ {Halfspace.mk f c, Halfspace.mk (-f) (-c)},
     (by simp only [Set.finite_singleton, Set.Finite.insert]) , ?_ ⟩
@@ -148,7 +148,7 @@ lemma hyperplane_Hpolytope : ∀ (f : {f : (StrongDual ℝ E) // norm f = 1}) (c
     have h1 := h (Halfspace.mk f c) (by simp)
     have h2 := h (Halfspace.mk (-f) (-c)) (by simp)
     rw [unitSphereDual_neg, neg_apply, neg_le, neg_neg] at h2
-    change f.1 x ≤ c at h1
+    change f.val x ≤ c at h1
     exact le_antisymm h1 h2
   · -- 2.
     intro h Hi hHi

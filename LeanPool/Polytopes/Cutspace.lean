@@ -32,7 +32,7 @@ lemma Closed_cutSpace (H_ : Set (Halfspace E)) : IsClosed (cutSpace H_) := by
   exact Halfspace_closed Hi_
 
 lemma mem_cutSpace (H_ : Set (Halfspace E)) (x : E) :
-  x ∈ cutSpace H_ ↔ ∀ Hi, Hi ∈ H_ → Hi.f.1 x ≤ Hi.α := by
+  x ∈ cutSpace H_ ↔ ∀ Hi, Hi ∈ H_ → Hi.f.val x ≤ Hi.α := by
   constructor <;> intro h
   · -- 1.
     intro Hi HiH
@@ -64,11 +64,11 @@ lemma empty_cutSpace (h : ∃ x : E, x ≠ 0) : ∃ (H_ : Set (Halfspace E)), cu
   have h1 := h (Halfspace.mk f (-1)) (by simp)
   have h2 := h (Halfspace.mk (-f) (-1)) (by simp)
   rw [unitSphereDual_neg, neg_apply, neg_le, neg_neg] at h2
-  change f.1 x ≤ -1 at h1
+  change f.val x ≤ -1 at h1
   linarith
 
 lemma hyperplane_cutSpace (f : {f : (StrongDual ℝ E) // norm f = 1}) (c : ℝ) :
-  ∃ (H_ : Set (Halfspace E)), cutSpace H_ = {x | f.1 x = c} := by
+  ∃ (H_ : Set (Halfspace E)), cutSpace H_ = {x | f.val x = c} := by
   refine ⟨ {Halfspace.mk f c, Halfspace.mk (-f) (-c)}, ?_ ⟩
   ext x
   rw [mem_cutSpace, Set.mem_ofPred]
@@ -78,7 +78,7 @@ lemma hyperplane_cutSpace (f : {f : (StrongDual ℝ E) // norm f = 1}) (c : ℝ)
     have h1 := h (Halfspace.mk f c) (by simp)
     have h2 := h (Halfspace.mk (-f) (-c)) (by simp)
     rw [unitSphereDual_neg, neg_apply, neg_le, neg_neg] at h2
-    change f.1 x ≤ c at h1
+    change f.val x ≤ c at h1
     exact le_antisymm h1 h2
   · -- 2.
     intro h Hi hHi
@@ -108,14 +108,14 @@ lemma inter_cutSpace (H_1 H_2 : Set (Halfspace E)) :
 /-- The pair of halfspaces whose intersection is the hyperplane orthogonal to `x`. -/
 noncomputable def orthoHyperplane (x : {x : E // x ≠ 0}) : Set (Halfspace E) :=
   { Halfspace.mk (pointDualLin x) 0,
-    Halfspace.mk (pointDualLin ⟨ -x.1, by rw [neg_ne_zero]; exact x.2 ⟩) 0 }
+    Halfspace.mk (pointDualLin ⟨ -x.val, by rw [neg_ne_zero]; exact x.property ⟩) 0 }
 
 lemma orthoHyperplane.Finite (x : {x : E // x ≠ 0}) : (orthoHyperplane x).Finite := by
   unfold orthoHyperplane
   simp only [Set.finite_singleton, Set.Finite.insert]
 
 lemma orthoHyperplane_mem (x : {x : E // x ≠ 0}) :
-    ∀ (y : E), y ∈ cutSpace (orthoHyperplane x) ↔ inner ℝ x.1 y = (0:ℝ) := by
+    ∀ (y : E), y ∈ cutSpace (orthoHyperplane x) ↔ inner ℝ x.val y = (0:ℝ) := by
   intro y
   rw [mem_cutSpace]
   constructor
@@ -125,7 +125,7 @@ lemma orthoHyperplane_mem (x : {x : E // x ≠ 0}) :
     simp only [pointDualLin, ne_eq, map_inv₀, RCLike.conj_to_real, orthoHyperplane,
       Set.mem_singleton_iff, Halfspace.mk.injEq, and_true, Set.mem_insert_iff, true_or,
       forall_true_left, InnerProductSpace.toDual_apply_apply, inner_smul_left] at h1
-    have h2 := h (Halfspace.mk (pointDualLin ⟨ -x.1, by rw [neg_ne_zero]; exact x.2 ⟩) 0)
+    have h2 := h (Halfspace.mk (pointDualLin ⟨ -x.val, by rw [neg_ne_zero]; exact x.property ⟩) 0)
     simp only [pointDualLin, ne_eq, norm_neg, smul_neg, map_inv₀, RCLike.conj_to_real,
       orthoHyperplane, Set.mem_singleton_iff, Halfspace.mk.injEq, Subtype.mk.injEq, and_true,
       Set.mem_insert_iff, or_true, forall_true_left, InnerProductSpace.toDual_apply_apply,
@@ -153,7 +153,7 @@ lemma cutSpace_sUnion_orthoHyperplane (X : Set {x : E // x ≠ 0}) : ∀ (y : E)
   rw [Set.sUnion_eq_iUnion, Set.image_iUnion, Set.sInter_iUnion, Set.mem_iInter]
 
 lemma orthoHyperplanes_mem (X : Set {x : E // x ≠ 0}) :
-    ∀ (y : E), y ∈ cutSpace (⋃₀ (orthoHyperplane '' X)) ↔ ∀ x ∈ X, inner ℝ x.1 y = (0:ℝ) := by
+    ∀ (y : E), y ∈ cutSpace (⋃₀ (orthoHyperplane '' X)) ↔ ∀ x ∈ X, inner ℝ x.val y = (0:ℝ) := by
   intro y
   rw [cutSpace_sUnion_orthoHyperplane]
   constructor

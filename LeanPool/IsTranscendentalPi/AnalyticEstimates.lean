@@ -232,7 +232,7 @@ lemma sum_Gp_asym_lbound
     exact Nat.not_dvd_of_pos_of_lt (Int.natAbs_pos.2 hkcT0)
       (lt_of_lt_of_le (Nat.lt_of_lt_of_le (by omega) hq) hp)
   filter_upwards [hf, hnotdvd] with p hpEq hpLarge
-  rw [sum_cexp_eq n (p : ℕ) T a b c k f p.2.pos hpEq]
+  rw [sum_cexp_eq n (p : ℕ) T a b c k f p.property.pos hpEq]
   let z := -(k * (c ^ (p : ℕ) * T.coeff 0 ^ (p : ℕ))
             + ((p : ℕ) : ℤ) * (k * (c ^ (p : ℕ) * (Gp T (p : ℕ)).coeff 0) + f (p : ℕ)))
   have hz : z ≠ 0 := by
@@ -243,9 +243,9 @@ lemma sum_Gp_asym_lbound
       rw [← eq_neg_iff_add_eq_zero] at hm
       replace hm : (p : ℤ) ∣ k * (c ^ (p : ℕ) * T.coeff 0 ^ (p : ℕ)) := by simp [hm]
       replace hm : (p : ℤ) ∣ k * (c * T.coeff 0) ^ (p : ℕ) := by simpa [mul_pow] using hm
-      rcases Int.Prime.dvd_mul' p.2 hm with hk | hc
+      rcases Int.Prime.dvd_mul' p.property hm with hk | hc
       · exact dvd_mul_of_dvd_left hk (c * T.coeff 0)
-      · exact dvd_mul_of_dvd_right (Int.Prime.dvd_pow' p.2 hc) k
+      · exact dvd_mul_of_dvd_right (Int.Prime.dvd_pow' p.property hc) k
     exact hpLarge hdiv
   calc
     _ = ‖(((((p : ℕ) - 1).factorial : ℤ) * z : ℤ) : ℂ)‖ := by simp [z]

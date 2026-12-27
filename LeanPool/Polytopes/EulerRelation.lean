@@ -362,7 +362,7 @@ theorem exists_halfspaceInter_eq_convexHull {S : Set E} (hS : S.Finite) (hn : S.
     rw [Subsingleton.elim y x]
     exact subset_convexHull ℝ S hx
   · obtain ⟨H, hH, hHS⟩ := MainTheoremOfPolytopes.1 S hS
-    refine ⟨H, hH, fun i ↦ i.1.f.1.toLinearMap, fun i ↦ i.1.α, ?_⟩
+    refine ⟨H, hH, fun i ↦ i.val.f.val.toLinearMap, fun i ↦ i.val.α, ?_⟩
     rw [← Vpolytope_def hS, ← hHS, Hpolytope_def]
     ext x
     simp only [Set.mem_sInter, Set.forall_mem_image, Halfspace_mem]
