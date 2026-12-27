@@ -38,13 +38,13 @@ branch: mathematical physics
 entry_module: LeanPool.CriticalAngleInterface
 
 authors:
-  - Joe Bolle
+  - Joseph Bolle
   - Kai
 
 source:
   title: CriticalAngleInterface original Lean formalization by Joe Bolle with Kai
   authors:
-    - Joe Bolle
+    - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool/tree/3c058f0f9e5c3602045ca53e6597c82f2ec34632/LeanPool/CriticalAngleInterface
   github_repo: malahydeal/lean-pool
