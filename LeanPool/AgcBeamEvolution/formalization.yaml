@@ -1,0 +1,269 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Beam dilution and robust squared-SNR windows in an affine model
+  description: The prescribed rational model advances source area, beam area, and injected flux by
+    constant increments. With a nonnegative squared-SNR cutoff and a positive affine ceiling on
+    noise variance times total area at the candidate step, a candidate whose margin is no larger
+    than its in-window neighbors gives an exact uniform test. Every admissible measurement passes
+    the strict cutoff throughout the window precisely when the cleared margin is positive at that
+    candidate. Noise and area may vary across steps.
+    For fixed nonzero noise and positive total areas, failure at both ends of a time
+    window implies failure of the squared signal-to-noise criterion throughout the window. A separate
+    linear margin can pass where the squared-SNR criterion fails. Areas use a fixed pixel-area normalization,
+    flux uses a common integrated flux unit, and sigma is the per-pixel noise RMS in the same flux
+    unit. Dilution monotonicity assumes positive initial areas and nonnegative area increments. The
+    half-dilution beam-change example is a synthetic instrument scenario. Positive emission detection
+    additionally requires positive flux. The fixed recovery counts encode finite trials reported in
+    the December 26 support record.
+  authors:
+  - Joe Bolle
+  - Kai
+  responsible_maintainers:
+  - Joe Bolle
+  license: Apache-2.0
+sources:
+- title: AGC beam evolution (original formalization)
+  authors:
+  - Joe Bolle
+  - Kai
+  id: https://github.com/malahydeal/lean-pool/tree/a9ac7d673e0f61744eb3b29e1546861c274bf61f/LeanPool/AgcBeamEvolution
+  type: original-proof
+  relationship: other
+  license: Apache-2.0
+  note: This pin records Bolle and Kai's original contributor development. The fixed counts encode
+    the separately archived December 26 trial fractions.
+- title: Fixed-noise RecoveryWindow results from Lean Pool review
+  id: https://github.com/malahydeal/lean-pool/blob/6c63980d4db694ef9381b36bde22ce1e29407d46/LeanPool/AgcBeamEvolution/RecoveryWindow.lean
+  type: formalization
+  relationship: other
+  license: Apache-2.0
+  note: The earlier Lean Pool review response first supplied snr_failure_between and
+    margin_and_snr_disagree at this pin. The current Lean Pool review response adds the
+    robust window criterion.
+- title: AgcDarkGalaxy rational proof library
+  id: https://github.com/LeanPool/lean-pool/blob/ca226f8e02dce51b76197bd74c0cf7b129d83eee/LeanPool/AgcDarkGalaxy/Basic.lean
+  type: formalization
+  relationship: adapts
+  license: Apache-2.0
+  note: The division, unit-fraction, and square helper proofs match the earlier development.
+
+- title: 'AGC 322753: A dark galaxy candidate detected by ALFALFA and FASHI'
+  authors:
+  - Marco Monaci
+  - Duncan A. Forbes
+  - Warrick J. Couch
+  - Jean P. Brodie
+  id: https://doi.org/10.1093/mnras/stag1874
+  type: paper
+  relationship: background
+  license: unknown
+  note: Section 3.1 reports a smaller FAST peak than the Arecibo peak. The beam-shrink calculation
+    is a synthetic instrument-change scenario. Section 3.4 describes 25 mass–radius combinations
+    at each of two mass-to-light ratios.
+  location: §§3.1 and 3.4
+- title: Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests
+  authors:
+  - Joseph Bolle
+  id: https://doi.org/10.5281/zenodo.25661461
+  type: dataset
+  relationship: other
+  license: CC-BY-4.0
+  note: The December 26 report (04-agc322753.md) describes Legacy DR10 g-band exponential-disc
+    injections at mass-to-light ratio 0.5, with 60 trials per cell. The recovery criterion
+    is signal-to-noise strictly greater than five. The results file (04-agc-results.json) reports finite recovery fractions.
+    The Lean face-on counts reconstruct the four named g-band cells from the fractions and denominator.
+- title: Main paper (background)
+  authors:
+  - Joe Bolle
+  id: https://doi.org/10.5281/zenodo.24525538
+  type: paper
+  relationship: background
+  license: CC BY 4.0
+  note: Distinct CC BY 4.0 background record. It is not the Apache-2.0 code license, and the evolution
+    and attainment layer here concerns the prescribed beam-evolution model.
+- title: C19Core
+  authors:
+  - Greg D. Partin
+  id: https://github.com/gpartin/C19Core
+  type: formalization
+  relationship: background
+  license: MIT
+  note: Greg D. Partin's MIT-licensed C19 lattice foundation, credited as background only. Partin
+    is not a coauthor; no C19Core code is imported or copied and no C19 result is used.
+related_formalizations:
+- id: https://github.com/gpartin/C19Core
+  relationship: other
+  note: MIT-licensed C19Core by Greg D. Partin; background credit only.
+classification:
+  msc2020:
+  - 85A99
+  - 39A99
+status:
+  scope: The prescribed rational model advances source area, beam area, and injected flux by constant
+    increments. With a nonnegative squared-SNR cutoff and a positive affine ceiling on noise variance
+    times total area at the candidate step, a candidate whose margin is no larger than its in-window
+    neighbors gives an exact uniform test. Every admissible measurement passes the strict cutoff
+    throughout the window precisely when the cleared margin is positive at that candidate. Noise and
+    area may vary across steps.
+    For fixed nonzero noise and positive total areas, failure at both ends of a time window
+    implies failure of the squared signal-to-noise criterion throughout the window. A separate linear
+    margin can pass where the squared-SNR criterion fails. Areas use a fixed pixel-area normalization,
+    flux uses a common integrated flux unit, and sigma is the per-pixel noise RMS in the same flux
+    unit. Dilution monotonicity assumes positive initial areas and nonnegative area increments. The
+    half-dilution beam-change example is a synthetic instrument scenario. Positive emission detection
+    additionally requires positive flux. The fixed recovery counts encode finite trials reported in
+    the December 26 support record.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: LeanPool.AgcBeamEvolution.robust_snr_window_iff
+    file: LeanPool/AgcBeamEvolution/RecoveryWindow.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.snr_failure_between
+    file: LeanPool/AgcBeamEvolution/RecoveryWindow.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.margin_and_snr_disagree
+    file: LeanPool/AgcBeamEvolution/RecoveryWindow.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.evolve_closed_form
+    file: LeanPool/AgcBeamEvolution/Evolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.cross_invariant_evolve
+    file: LeanPool/AgcBeamEvolution/Evolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.dilution_step_difference
+    file: LeanPool/AgcBeamEvolution/Evolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.dilution_evolve_monotone
+    file: LeanPool/AgcBeamEvolution/Evolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.step_invertible
+    file: LeanPool/AgcBeamEvolution/Evolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.dilution_attainment_iff
+    file: LeanPool/AgcBeamEvolution/Attainment.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.driven_dilution_attainment
+    file: LeanPool/AgcBeamEvolution/Attainment.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.attainment_nonunique
+    file: LeanPool/AgcBeamEvolution/Attainment.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.half_dilution_attainment
+    file: LeanPool/AgcBeamEvolution/Attainment.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.driven_flux_attainment
+    file: LeanPool/AgcBeamEvolution/Attainment.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.injection_margin_evolution
+    file: LeanPool/AgcBeamEvolution/Injection.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.snr_threshold_evolve_iff
+    file: LeanPool/AgcBeamEvolution/Injection.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.dilution_threshold_iff
+    file: LeanPool/AgcBeamEvolution/Falsification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.impossible_attainments
+    file: LeanPool/AgcBeamEvolution/Falsification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcBeamEvolution.capstone_beam_evolution
+    file: LeanPool/AgcBeamEvolution/Falsification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+automation:
+  methods:
+  - method: manual
+    tool_setup: Joe Bolle directed the research, selected the declared model, and is responsible
+      for the submission. No substantial human-written Lean proof is claimed.
+  - method: agent
+    tool_setup: Kai, an AI system, produced the original Lean formalization, audit, and LeanPool port under
+      Joe Bolle's direction.
+  notes: 'Provenance is AI, not mix: human direction plus AI Lean formalization. Original code by
+    Joe Bolle and Kai is Apache-2.0 with Joe Bolle''s permission; the Zenodo main paper is CC BY
+    4.0 and C19Core is MIT, both distinct background records.'
+fidelity:
+  divergences: The affine increments and fixed pixel scale are prescribed. The synthetic half-dilution
+    example uses beam area proxies. The squared-SNR formula uses per-pixel RMS noise for independent
+    pixels. The linear margin uses a separately specified flux per pixel area. The proofs are exact
+    rational calculations, including the interval property for failures of the time-dependent squared
+    cut.
+review:
+  status: under-review
+  notes: Lean Pool PR review and validation.
