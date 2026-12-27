@@ -1,5 +1,4 @@
-/-
-Copyright (c) 2026 Joe Bolle. All rights reserved.
+/- Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
@@ -9,38 +8,51 @@ module
 public import LeanPool.SeriesParallelCompanion.Moments
 
 /-!
-# Defects for leaf moments
+# Series-parallel companion: the cubic obstruction, finite form
 
-The cubic defect `m1 * m3 - m2^2` and variance defect `N * m2 - m1^2` are
-nonnegative for valid networks. The formulas for two or three leaves determine
-when the defects vanish and exclude some proposed moment triples.
+Original finite-core companion by Joe Bolle with Kai,
+Apache-2.0.  Companion to Fierthraix's original proposal
+"Cubic obstruction for power moments of series-parallel
+resistance" (LeanPool issue #1542;
+Fierthraix/series-parallel-power-means, Fierthraix's own
+work): no code or theorem copied, the original theorem is
+not reproved or claimed, Fierthraix is credited as
+original proposer throughout, and this finite defect
+calculus is the companion's own.
+
+The cubic defect `m1 * m3 - m2^2` and variance defect
+`N * m2 - m1^2` are nonnegative for every valid network,
+vanish on equal-leaf chains (attainment), have exact
+two-leaf and three-leaf formulas with equality iff the
+leaves agree, and obstruct moment triples that no network
+realizes.
 -/
 
 namespace LeanPool.SeriesParallelCompanion
 
 public section
 
-/-- Cubic defect: slack in the cubic leaf-moment bound. -/
+/-- Cubic defect: slack in the cubic obstruction. -/
 @[expose] def cubicDefect (n : Network) : Rat := m1 n * m3 n - m2 n * m2 n
 /-- Variance defect: slack in `m1^2 <= N * m2`. -/
 @[expose] def varianceDefect (n : Network) : Rat := (leafCount n : Rat) * m2 n - m1 n * m1 n
 
 theorem cubicDefect_nonneg {n : Network} (h : Valid n) : 0 ≤ cubicDefect n := by
   unfold cubicDefect
-  have h2 := cubic_moment_bound h; grind
+  have h2 := cubic_obstruction h; grind
 theorem varianceDefect_nonneg {n : Network} (h : Valid n) : 0 ≤ varianceDefect n := by
   unfold varianceDefect
   have h1 := m1_sq_le_count_mul_m2 h; grind
 theorem cubicDefect_leaf (r : Rat) : cubicDefect (.leaf r) = 0 := by
   simp [cubicDefect, m1_leaf, m2_leaf, m3_leaf]; grind
 theorem varianceDefect_leaf (r : Rat) : varianceDefect (.leaf r) = 0 := by
-  simp [varianceDefect, m1_leaf, m2_leaf, leafCount_leaf]
+  simp [varianceDefect, m1_leaf, m2_leaf, leafCount_leaf]; grind
 
 /-- The cross term a join adds to the cubic defect. -/
 theorem cubic_cross_nonneg {a b : Network} (ha : Valid a) (hb : Valid b) :
     0 ≤ m1 a * m3 b + m3 a * m1 b - 2 * (m2 a * m2 b) := by
-  have hcross := cauchy_cross (cubic_moment_bound ha)
-    (cubic_moment_bound hb)
+  have hcross := cauchy_cross (cubic_obstruction ha)
+    (cubic_obstruction hb)
     (by have := m2_pos ha; grind) (by have := m2_pos hb; grind)
     (by have := m1_pos ha; grind) (by have := m3_pos ha; grind)
     (by have := m1_pos hb; grind) (by have := m3_pos hb; grind)
@@ -179,7 +191,7 @@ theorem sharp_resistance_bounds_attained : (∃ n : Network, Valid n ∧ resista
   · intro a b h; exact one_div_resistance_series_lt h
 
 /-- Main result: unrealizable moment triples.  No valid
-network has `(m1, m2, m3) = (2, 3, 4)` (cubic moment bound:
+network has `(m1, m2, m3) = (2, 3, 4)` (cubic obstruction:
 `9 > 8`), none has `(1, 2, _)` (`m2 <= m1^2`), and none
 has `(3, 3, 2)` (`9 > 6`). -/
 theorem unrealizable_moment_triples : (¬ ∃ n : Network, Valid n ∧ m1 n = 2 ∧ m2 n = 3 ∧ m3 n = 4)
@@ -187,13 +199,13 @@ theorem unrealizable_moment_triples : (¬ ∃ n : Network, Valid n ∧ m1 n = 2 
       ∧ (¬ ∃ n : Network, Valid n ∧ m1 n = 3 ∧ m2 n = 3 ∧ m3 n = 2) := by
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨n, h, hm1, hm2, hm3⟩
-    have h2 := cubic_moment_bound h
+    have h2 := cubic_obstruction h
     rw [hm1, hm2, hm3] at h2; grind
   · rintro ⟨n, h, hm1, hm2⟩
     have h2 := m2_le_m1_sq h
     rw [hm1, hm2] at h2; grind
   · rintro ⟨n, h, hm1, hm2, hm3⟩
-    have h2 := cubic_moment_bound h
+    have h2 := cubic_obstruction h
     rw [hm1, hm2, hm3] at h2; grind
 
 /-- Boundary and interior of the obstruction are both
@@ -254,7 +266,7 @@ theorem obstruction_ratio_le_one {n : Network} (h : Valid n) :
     (m2 n * m2 n) / (m1 n * m3 n) ≤ 1 := by
   apply div_le_of_le_mul
     (Rat.mul_pos (m1_pos h) (m3_pos h))
-  have h2 := cubic_moment_bound h; grind
+  have h2 := cubic_obstruction h; grind
 
 /-- Scaling scales the cubic defect by the fourth power
 and the variance defect by the square: defect thresholds
