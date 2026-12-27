@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+
+version: "v0.4"
+
+project:
+  name: "AGC beam evolution: iterated dilution and injection dynamics, attainment, driven construction, and sharp falsification thresholds for a dark-galaxy candidate"
+  description: >-
+    Exact rational evolution and attainment theory for a specified affine beam-dilution
+    and injection dynamics for the AGC 322753 dark-galaxy candidate: closed-form evolved
+    state, cross-drift invariance fixing dilution direction, exact dilution step
+    difference, step invertibility, dilution attainment iff a linear equation, driven
+    attainment by explicit increment construction, non-unique attainment histories,
+    half-dilution locus, driven flux and margin attainment, affine margin crossing,
+    sharp signal-to-noise-squared and dilution thresholds, and impossible endpoint
+    attainments.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "AGC beam evolution (original formalization)"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/malahydeal/agc-beam-evolution"
+    type: "original-proof"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Original Lean code by Joe Bolle and Kai, submitted with Joe Bolle's permission
+      under Apache-2.0. Joe directed the research and model choice; Kai produced the
+      Lean formalization.
+  - title: "AGC 322753: A dark galaxy candidate detected by ALFALFA and FASHI"
+    authors: ["Marco Monaci", "Duncan A. Forbes", "Warrick J. Couch", "Jean P. Brodie"]
+    id: "https://doi.org/10.1093/mnras/stag1874"
+    type: "paper"
+    relationship: "background"
+    license: "unknown"
+    note: >-
+      Source of the declared observational inputs only; no source text is reproduced and
+      no result of the paper is formalized. The authors call the object a candidate and
+      do not exclude a tidal origin in principle.
+  - title: "Main paper (background)"
+    authors: ["Joe Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    license: "CC BY 4.0"
+    note: >-
+      Distinct CC BY 4.0 background record. It is not the Apache-2.0 code license, and
+      the evolution and attainment layer here is original to this formalization.
+  - title: "C19Core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/gpartin/C19Core"
+    type: "formalization"
+    relationship: "background"
+    license: "MIT"
+    note: >-
+      Greg D. Partin's MIT-licensed C19 lattice foundation, credited as background only.
+      Partin is not a coauthor; no C19Core code is imported or copied and no C19 result
+      is used.
+
+related_formalizations:
+  - id: "https://github.com/gpartin/C19Core"
+    relationship: "other"
+    note: "MIT-licensed C19Core by Greg D. Partin; background credit only."
+
+classification:
+  msc2020: ["85A99", "39A99"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate only, not a confirmed
+    dark galaxy: increments are declared scenario inputs, observational numbers are
+    declared inputs, dilution is a declared model not a beam pattern, and no
+    counterpart, absence, classification, survey limit, or observation is proved.
+    Overlap: AgcDarkGalaxy is static identifiability without dynamics or attainment;
+    PulseEvolution is chain evolution. This project is the iterated affine evolution and
+    attainment layer for the AGC observables and re-proves none of their mains.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.AgcBeamEvolution.evolve_closed_form"
+      file: "LeanPool/AgcBeamEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcBeamEvolution.cross_invariant_evolve"
+      file: "LeanPool/AgcBeamEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcBeamEvolution.dilution_step_difference"
+      file: "LeanPool/AgcBeamEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcBeamEvolution.dilution_evolve_monotone"
+      file: "LeanPool/AgcBeamEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcBeamEvolution.step_invertible"
+      file: "LeanPool/AgcBeamEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcBeamEvolution.dilution_attainment_iff"
+      file: "LeanPool/AgcBeamEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcBeamEvolution.driven_dilution_attainment"
+      file: "LeanPool/AgcBeamEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcBeamEvolution.attainment_nonunique"
+      file: "LeanPool/AgcBeamEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcBeamEvolution.half_dilution_attainment"
+      file: "LeanPool/AgcBeamEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcBeamEvolution.driven_flux_attainment"
+      file: "LeanPool/AgcBeamEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcBeamEvolution.injection_margin_evolution"
+      file: "LeanPool/AgcBeamEvolution/Injection.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcBeamEvolution.snr_threshold_evolve_iff"
+      file: "LeanPool/AgcBeamEvolution/Injection.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcBeamEvolution.dilution_threshold_iff"
+      file: "LeanPool/AgcBeamEvolution/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcBeamEvolution.impossible_attainments"
+      file: "LeanPool/AgcBeamEvolution/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AgcBeamEvolution.capstone_beam_evolution"
+      file: "LeanPool/AgcBeamEvolution/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, selected the declared model, and is responsible
+        for the submission. No substantial human-written Lean proof is claimed.
+    - method: "agent"
+      tool_setup: >-
+        Kai, an AI system, produced the Lean formalization, audit, and LeanPool port
+        under Joe Bolle's direction.
+  notes: >-
+    Provenance is AI, not mix: human direction plus AI Lean formalization. Original code
+    by Joe Bolle and Kai is Apache-2.0 with Joe Bolle's permission; the Zenodo main
+    paper is CC BY 4.0 and C19Core is MIT, both distinct background records.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared assumptions. Arithmetic is exact over Rat with no
+    Mathlib and no floating point. Areas are proxies and only ratios are used;
+    magnitudes and square roots are never evaluated. The evolution is the discrete
+    affine step with declared increments, not a measured rate or continuum flow, and
+    attainment statements are about evolved states of this specified model only.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Entry module LeanPool.AgcBeamEvolution publicly imports the result modules.
+    Challenge and Submission use open LeanPool.AgcBeamEvolution with explicit forall
+    telescopes, import the core modules directly, and are byte-identical except proof
+    terms: Challenge sorry per main, Submission a single identifier per main. The
+    Imports aggregate lists the entry, core modules, and Submission, excluding
+    Challenge. Local mirror build on Lean v4.36.0 with warningAsError; real
+    LeanPoolLinters and mk_all were not run locally and are not claimed.
