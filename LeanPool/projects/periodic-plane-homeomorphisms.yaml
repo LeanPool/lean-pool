@@ -71,11 +71,12 @@ main_results:
   informal: A finite group which acts faithfully by homeomorphisms on a space homeomorphic to
     the plane is cyclic or dihedral.
 - declaration: LeanPool.PeriodicPlaneHomeomorphisms.exists_prod_zpow_mul_exp
-  informal: On a convex open set, a continuous function without zeros outside of a finite set Z
-    is the product of the powers of w - z, for z in Z, with the winding numbers as exponents,
-    and of an exponential.
+  informal: Let Z be a finite subset of a convex open set U. On U outside Z, a continuous
+    nonvanishing function with prescribed local winding numbers at Z factors as powers of w - z
+    with those exponents times the exponential of a continuous function on U outside Z.
 - declaration: LeanPool.PeriodicPlaneHomeomorphisms.HasWindingNumber.exists_mem_forall_degree_eq
-  informal: The winding numbers of the project are the degrees of loops of Tau Ceti.
+  informal: On circles contained in a suitable set from the winding-number filter, the Tau Ceti
+    degree of the normalized image loop equals the prescribed winding number.
 - declaration: LeanPool.PeriodicPlaneHomeomorphisms.orientationPreserving_eq
   informal: The subgroup of the elements which preserve the orientation does not depend on the
     homeomorphism onto the plane.
