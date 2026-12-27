@@ -1,0 +1,217 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Griffith flaw interface: derived critical width flips growth"
+  description: >-
+    Exact rational formalization of a candidate interface flaw under
+    Griffith energy balance, with the width law derived from the energy
+    landscape rather than stipulated. An interface flaw of width sigma
+    in   a specimen of size H under declared stress s, modulus E, and
+    surface   energy g has reduced energy surface cost twice g sigma
+    against   elastic release s squared over E times sigma squared,
+    prefactor   convention declared openly. Completing the square
+    derives critical   width g E over s squared as unique energy maximum
+    and slope zero,   barrier g squared E over s squared, and pinned
+    relations drive   times critical width equals g and barrier equals g
+    times critical   width. No added numbers: stress, modulus, surface
+    energy, specimen   size, width, orbit fraction, targets, interval
+    bounds, ramp starts   and steps, scaling, and tolerance are declared
+    inputs; the only   known relation used is Griffith energy balance,
+    elastic release   quadratic in crack length against surface cost
+    linear in crack   length, with the fracture record cited
+    qualitatively only, no   measured value used, and no DOI asserted.
+    Physically admissible   regimes are characterized exactly: positive
+    stress and surface   energy flip growth exactly at critical width,
+    zero stress never   flips, zero surface energy is unstable at every
+    positive width,   critical width below specimen size flips inside
+    the specimen, and   critical width at or beyond specimen size means
+    no flip inside it.   Declared crack-orbit and ramp dynamics are
+    separate from physical   interpretation, with geometric deviation
+    and telescoping   accumulation proved. Interval readouts force sharp
+    attainable   bounds intersected with the specimen range, orbits
+    cross every   bound in finite steps, exact finite arrival at
+    critical width is   obstructed, driven energy targets carry an exact
+    rational-square   characterization, and exact kill criteria are
+    proved. C19   foundation is Greg D. Partin's construction, credited
+    distinctly,   not a coauthor, no C19 result used. Candidate model
+    only; physical   realization remains open.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "Griffith fracture record"
+    authors: []
+    id: "Griffith fracture record"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Cited for the qualitative fracture record and the known
+      Griffith energy-balance relation only; no measured value
+      is used anywhere in the formalization and no DOI is
+      asserted for this record.
+
+classification:
+  msc2020: ["74R10", "74A45"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Stress, modulus, surface energy, specimen size,
+    width, orbit fraction, targets, interval bounds, ramp starts
+    and steps, scaling, and tolerance are declared inputs; no
+    values are assigned and no data is invented. The width law is
+    derived from the energy landscape by completing the square
+    under the specified dynamics and admissible regimes are
+    characterized exactly, not assumed. The only known relation
+    used is Griffith energy balance; crack-orbit and ramp
+    dynamics are declared model dynamics, separate from physical
+    interpretation. Whether a physical interface flaw realizes
+    the reduced landscape remains open; no single readout across
+    systems returns width, proved as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.GriffithFlawInterface.flaw_profile_exact"
+      file: "LeanPool/GriffithFlawInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.derived_energy_law"
+      file: "LeanPool/GriffithFlawInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.threshold_regime_exact"
+      file: "LeanPool/GriffithFlawInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.width_flips_growth"
+      file: "LeanPool/GriffithFlawInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.cross_readout_consistency"
+      file: "LeanPool/GriffithFlawInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.width_identification"
+      file: "LeanPool/GriffithFlawInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.interval_readout_bounds"
+      file: "LeanPool/GriffithFlawInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.interval_width_bounds"
+      file: "LeanPool/GriffithFlawInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.interval_common_width"
+      file: "LeanPool/GriffithFlawInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.width_ramp_evolution"
+      file: "LeanPool/GriffithFlawInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.crack_orbit_evolution"
+      file: "LeanPool/GriffithFlawInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.accumulation_exact"
+      file: "LeanPool/GriffithFlawInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.tolerance_attainment"
+      file: "LeanPool/GriffithFlawInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.finite_arrival_obstruction"
+      file: "LeanPool/GriffithFlawInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.driven_attainment"
+      file: "LeanPool/GriffithFlawInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.admissible_regimes"
+      file: "LeanPool/GriffithFlawInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.scaling_regimes"
+      file: "LeanPool/GriffithFlawInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.degeneracy_obstruction"
+      file: "LeanPool/GriffithFlawInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.falsification_kill_criteria"
+      file: "LeanPool/GriffithFlawInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GriffithFlawInterface.capstone_griffith_flaw"
+      file: "LeanPool/GriffithFlawInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the submission.
+    Licenses distinct: this source Apache-2.0, Zenodo background
+    CC BY 4.0, C19 foundation MIT, fracture record cited
+    qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added numbers
+    and no invented data. Exact rational arithmetic throughout,
+    no root and no floating point. The critical width is not
+    stipulated by substitution: the reduced energy landscape is
+    declared openly including its prefactor convention, and
+    critical width, barrier, and slope sign are derived as
+    theorems by completing the square, with crack-orbit dynamics
+    specified as declared model dynamics, separate from physical
+    interpretation. The interface flaw in a specimen under the
+    reduced landscape is the candidate physical picture being
+    tested, not established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.GriffithFlawInterface rather than a namespace.
+    Submission differs from Challenge only in proof terms.
+    Imports lists entry, core, and Submission, excluding
+    Challenge, with the canonical generated header. Branch
+    malahydeal/griffith-flaw-interface.
