@@ -13,7 +13,7 @@ public import LeanPool.LinearGroupsZModN.Index
 public import LeanPool.LinearGroupsZModN.Unimodular
 
 /-!
-# The orders of `GL(n, ℤ/N)` and `SL(n, ℤ/N)`, and strong approximation for `SL(n, ℤ)`
+# The orders of GL(n, Z/N) and SL(n, Z/N) and strong approximation for SL(n, Z)
 
 Source: doi:10.1007/978-0-387-27226-9
 Authors: Michel Hua
@@ -25,11 +25,9 @@ Main declarations: `LeanPool.LinearGroupsZModN.card_GL_of_isLocalHom`,
   `LeanPool.LinearGroupsZModN.card_SL_zmod`, `LeanPool.LinearGroupsZModN.card_SL_two_zmod`,
   `LeanPool.LinearGroupsZModN.map_intCast_surjective`,
   `LeanPool.LinearGroupsZModN.index_principalCongruenceSubgroup_eq`,
-  `LeanPool.LinearGroupsZModN.index_Gamma_eq`,
-  `LeanPool.LinearGroupsZModN.card_isUnimodular_zmod`,
+  `LeanPool.LinearGroupsZModN.index_Gamma_eq`, `LeanPool.LinearGroupsZModN.card_isUnimodular_zmod`,
   `LeanPool.LinearGroupsZModN.exists_col_eq_of_isUnimodular`
-Tags: general-linear-group, special-linear-group, congruence-subgroups, strong-approximation,
-  finite-rings, jordan-totient
+Tags: general-linear-group, special-linear-group, congruence-subgroups, strong-approximation, finite-rings, jordan-totient
 MSC: 20G40, 11F06, 20H05, 11A25
 -/
 
