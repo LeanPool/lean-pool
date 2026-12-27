@@ -1,0 +1,205 @@
+slug: fabry-perot-interface
+
+title: "Fabry-Perot interface: peak pinned, trough rises"
+
+summary: >-
+  Exact rational formalization of a candidate interface width
+  softening the Fabry-Perot coefficient of finesse. No added numbers:
+  sharp coefficient, scale, width, phase load, targets, interval
+  bounds, ramp starts and steps, scaling, and tolerance are declared
+  inputs; the only known relation used is the Airy transmission, one
+  over one plus coefficient times squared sine of half the phase
+  difference, with peak exactly one, trough one over one plus
+  coefficient, and half maximum exactly where coefficient times
+  squared sine equals one, with the Fabry-Perot record cited
+  qualitatively only, no measured value used, and no DOI asserted. The
+  candidate effective coefficient is sharp coefficient times scale
+  over scale plus width, so width cannot touch the peak: resonance
+  stays exactly one at every width while the trough rises, contrast
+  falls, and the half-maximum crossing dies exactly past the critical
+  width scale times coefficient minus one. Interval readouts force
+  sharp attainable bounds after intersecting with the feasible range,
+  ramps cross in finite steps with bounded phase attainment
+  characterized including jump-over, every tolerance is attained,
+  exact finite arrival is obstructed, and exact kill criteria are
+  proved. C19 foundation is Greg D. Partin's construction, credited
+  distinctly, not a coauthor, no C19 result used. Candidate model
+  only; physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.FabryPerotInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: FabryPerotInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/fabry-perot-interface
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most of
+  the Lean proofs and carried out the formalization and pool port. Joe
+  Bolle is responsible for the submission, on branch malahydeal/fabry-
+  perot-interface of malahydeal/lean-pool. Licenses distinct: this
+  Lean source Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
+  MIT, credited distinctly, not a coauthor, no C19 result used; Fabry-
+  Perot record cited qualitatively only, no measured value used and no
+  DOI asserted. No added numbers: declared inputs only, all else falls
+  out of the known Airy relation and the specified dynamics.
+
+main_declarations:
+  - LeanPool.FabryPerotInterface.airy_profile_exact
+  - LeanPool.FabryPerotInterface.peak_trough_regime_exact
+  - LeanPool.FabryPerotInterface.width_raises_trough
+  - LeanPool.FabryPerotInterface.cross_readout_consistency
+  - LeanPool.FabryPerotInterface.width_identification
+  - LeanPool.FabryPerotInterface.monotonicity_exact
+  - LeanPool.FabryPerotInterface.interval_readout_bounds
+  - LeanPool.FabryPerotInterface.interval_width_bounds
+  - LeanPool.FabryPerotInterface.interval_common_width
+  - LeanPool.FabryPerotInterface.width_ramp_evolution
+  - LeanPool.FabryPerotInterface.phase_ramp_evolution
+  - LeanPool.FabryPerotInterface.accumulation_exact
+  - LeanPool.FabryPerotInterface.tolerance_attainment
+  - LeanPool.FabryPerotInterface.finite_arrival_obstruction
+  - LeanPool.FabryPerotInterface.driven_attainment
+  - LeanPool.FabryPerotInterface.width_regimes
+  - LeanPool.FabryPerotInterface.scaling_regimes
+  - LeanPool.FabryPerotInterface.degeneracy_obstruction
+  - LeanPool.FabryPerotInterface.falsification_kill_criteria
+  - LeanPool.FabryPerotInterface.capstone_fabry_perot_interface
+
+main_results:
+  - declaration: LeanPool.FabryPerotInterface.airy_profile_exact
+    informal: >-
+      transmission positive and at most one, peak exactly one,
+      trough and contrast exact, width recovered from trough, half
+      maximum at the half load, reciprocal transmission exact,
+      trough below every phase load.
+  - declaration: LeanPool.FabryPerotInterface.peak_trough_regime_exact
+    informal: >-
+      transmission one exactly at zero phase load, trough below
+      one, half-maximum crossing inside the phase range exactly at
+      or below critical width, trough at or below half exactly
+      there and above half exactly past it.
+  - declaration: LeanPool.FabryPerotInterface.width_raises_trough
+    informal: >-
+      peak pinned equal to sharp, trough rises, contrast falls,
+      effective coefficient below sharp, transmission above sharp
+      at positive phase load.
+  - declaration: LeanPool.FabryPerotInterface.cross_readout_consistency
+    informal: >-
+      two systems sharing one width recover the same width from
+      troughs; two phase loads recover the same width and the same
+      coefficient.
+  - declaration: LeanPool.FabryPerotInterface.width_identification
+    informal: >-
+      width recovered from trough, trough and transmission at
+      recovered width return the readout, recovered width
+      nonnegative exactly at or above sharp, equal transmission or
+      trough at two widths exactly equal widths.
+  - declaration: LeanPool.FabryPerotInterface.monotonicity_exact
+    informal: >-
+      transmission falls with phase load and rises with width,
+      contrast falls with width, half load rises with width,
+      recovered width rises with readout, effective coefficient at
+      most sharp.
+  - declaration: LeanPool.FabryPerotInterface.interval_readout_bounds
+    informal: >-
+      interval trough readout forces sharp recovered-width bounds
+      after intersecting with the feasible range, exact span
+      inside it, lower bound zero below sharp trough, endpoints
+      and every width between attained, true width inside.
+  - declaration: LeanPool.FabryPerotInterface.interval_width_bounds
+    informal: >-
+      width interval traps effective coefficient, trough,
+      contrast, transmission, and half load between explicit
+      endpoint bounds.
+  - declaration: LeanPool.FabryPerotInterface.interval_common_width
+    informal: >-
+      two systems sharing one width have overlapping recovered
+      intervals containing that width; disjointness is excluded
+      with errors included.
+  - declaration: LeanPool.FabryPerotInterface.width_ramp_evolution
+    informal: >-
+      width ramp raises trough and lowers contrast each step with
+      peak pinned, crosses critical width in finite steps and
+      stays past with trough above half, at or below critical
+      width trough at or below half.
+  - declaration: LeanPool.FabryPerotInterface.phase_ramp_evolution
+    informal: >-
+      phase ramp lowers transmission each step, crosses below half
+      maximum in finite steps and stays, never reaches half inside
+      the phase range past critical width, jump-over straddles
+      half exactly, landing attains it, bounded below-half forces
+      width below critical.
+  - declaration: LeanPool.FabryPerotInterface.accumulation_exact
+    informal: >-
+      accumulated reciprocal transmission and accumulated width
+      exact quadratic closed forms, accumulated transmission
+      change telescopes, accumulation and ramp exceed any bound.
+  - declaration: LeanPool.FabryPerotInterface.tolerance_attainment
+    informal: >-
+      every tolerance attained by wide width for trough gap and
+      contrast and by narrow width for coefficient gap, half load
+      exceeds any bound; existence only.
+  - declaration: LeanPool.FabryPerotInterface.finite_arrival_obstruction
+    informal: >-
+      trough and off-peak transmission never reach one, peak
+      exactly one, contrast and effective coefficient never zero,
+      sharp transmission, trough, and contrast attained exactly at
+      zero width.
+  - declaration: LeanPool.FabryPerotInterface.driven_attainment
+    informal: >-
+      driven trough, contrast, half-load, and margin targets
+      attained uniquely inside their true feasible ranges.
+  - declaration: LeanPool.FabryPerotInterface.width_regimes
+    informal: >-
+      zero width sharp, scale width halves coefficient with exact
+      trough contrast and half load, double scale width thirds it,
+      critical width trough exactly half, trough and half load
+      bounded below by sharp values.
+  - declaration: LeanPool.FabryPerotInterface.scaling_regimes
+    informal: >-
+      joint scale-width scaling leaves coefficient and every
+      readout invariant while critical and recovered widths scale;
+      coefficient scaling trades exactly against phase load.
+  - declaration: LeanPool.FabryPerotInterface.degeneracy_obstruction
+    informal: >-
+      no single peak, trough, contrast, or half-load readout
+      across systems returns width, by explicit witness pairs.
+  - declaration: LeanPool.FabryPerotInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: peak off one, trough below sharp or at
+      or above one, half crossing past critical width, third-phase
+      mismatch, disjoint recovered intervals.
+  - declaration: LeanPool.FabryPerotInterface.capstone_fabry_perot_interface
+    informal: >-
+      capstone conjunction: peak pinned, trough rises, contrast
+      falls, transmission above sharp, half crossing exactly at or
+      below critical width, width recovered from trough, peak
+      degeneracy. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 78A45
+  - 35Q60
