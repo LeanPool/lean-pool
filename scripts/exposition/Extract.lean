@@ -502,16 +502,17 @@ def surgeryEdits (stx : Syntax) (cmdEnd : String.Pos.Raw) : Array (Nat × Nat ×
               sorried := sorried.push (s.byteIdx, e.byteIdx, "sorry")
     return sorried
 
-/-- Every identifier in `stx` paired with its start byte position. -/
-partial def collectIdentsWithPos (stx : Syntax) : Array (String × Nat) := Id.run do
-  let mut acc : Array (String × Nat) := #[]
+/-- Reference candidates and their start bytes, excluding declaration binders. -/
+partial def collectIdentsWithPos (stx : Syntax) : Array (Name × Nat) := Id.run do
+  let mut acc : Array (Name × Nat) := #[]
   let mut worklist : Array Syntax := #[stx]
   while !worklist.isEmpty do
     let s := worklist.back!
     worklist := worklist.pop
+    if s.getKind == ``Parser.Command.declId then continue
     if s.isIdent then
       if let some pos := s.getPos? then
-        acc := acc.push (s.getId.toString, pos.byteIdx)
+        acc := acc.push (s.getId, pos.byteIdx)
     for a in s.getArgs do
       worklist := worklist.push a
   return acc
@@ -542,11 +543,12 @@ lose references that only exist syntactically — `simp only [name]` lists,
 tactic arguments, reducible definitions inlined during elaboration — so the
 builder needs this closure for commands whose bodies are kept. -/
 def syntacticDeps (env : Environment) (stx : Syntax) (self : Array Name)
-    (exposedByLast : Std.HashMap String (Array Name))
-    (visibleModules : NameSet) : Array Name := Id.run do
+    (exposedByLast : Std.HashMap String (List Name)) (visibleModules : NameSet)
+    (scope : Command.Scope) (localPositions : Std.HashMap Name Nat)
+    (commandStart : Nat) : Array Name := Id.run do
   -- Scan only the parts that survive surgery: a theorem's proof is replaced
   -- by `sorry`, so identifiers at or past its `declVal` don't contribute.
-  let mut idents : Array String := #[]
+  let mut idents : Array Name := #[]
   for node in declarationNodes stx do
     let pairs := collectIdentsWithPos node
     match (if isTheoremDecl node then
@@ -556,9 +558,20 @@ def syntacticDeps (env : Environment) (stx : Syntax) (self : Array Name)
       idents := idents
         ++ (pairs.filter (fun (_, pos) => pos < valStart.byteIdx)).map (·.1)
   let mut acc : NameSet := {}
-  for ident in idents do
+  for identifier in idents do
+    -- A preceding declaration in this namespace has Lean's lexical priority.
+    -- Retain the suffix search for wrapped commands and other unresolved references.
+    if stx.getKind == ``Parser.Command.declaration && identifier.isAtomic then
+      let localName := scope.currNamespace ++ identifier
+      if (localPositions[localName]?).any (· < commandStart) &&
+          Lean.ResolveName.resolveGlobalName env scope.opts scope.currNamespace scope.openDecls identifier ==
+            [(localName, [])] then
+        unless self.contains localName do
+          acc := acc.insert localName
+        continue
+    let ident := identifier.toString
     let lastComponent := (ident.splitOn ".").getLastD ident
-    for candidate in exposedByLast.getD lastComponent #[] do
+    for candidate in exposedByLast.getD lastComponent [] do
       if self.contains candidate then continue
       let visible := match env.getModuleIdxFor? candidate with
         | some idx => visibleModules.contains env.header.moduleNames[idx.toNat]!
@@ -587,8 +600,9 @@ declarations merely fail as already declared, while `private` declarations get
 fresh internal names and may execute their proof terms again. Context commands
 must still be elaborated so later commands see local notation, namespaces,
 variables, options, and sections exactly as the original source did. -/
-partial def parseCommands (declarationPositions : Array Nat) :
-    Frontend.FrontendM Unit := do
+partial def parseCommands (declarationPositions : Array Nat)
+    (parsed : Array (Syntax × Command.Scope) := #[]) :
+    Frontend.FrontendM (Array (Syntax × Command.Scope)) := do
   Frontend.updateCmdPos
   let cmdState ← Frontend.getCommandState
   let inputCtx ← Frontend.getInputContext
@@ -602,13 +616,14 @@ partial def parseCommands (declarationPositions : Array Nat) :
   }
   let (stx, nextParserState, messages) :=
     Parser.parseCommand inputCtx parserContext parserState cmdState.messages
-  modify fun state => { state with commands := state.commands.push stx }
+  let parsed := parsed.push (stx, scope)
   Frontend.setParserState nextParserState
   Frontend.setMessages messages
   unless containsDeclaration declarationPositions stx && !isNotationCmdKind stx.getKind do
     Frontend.elabCommandAtFrontend stx
-  unless Parser.isTerminalCommand stx do
-    parseCommands declarationPositions
+  if Parser.isTerminalCommand stx then
+    return parsed
+  parseCommands declarationPositions parsed
 
 /-- Processes one module source: classifies each command and emits the JSON
 entry list. `declPos` maps range-start byte indices to exposed declaration
@@ -620,7 +635,7 @@ def processFile (env : Environment) (source : String) (filePath : String)
     (declarationPositions : Array Nat) (declPos : Std.HashMap Nat (Array Name))
     (notationKindsAt : Std.HashMap Nat Name)
     (notationDeps : Std.HashMap Name (Array Name)) (allNotationKinds : NameSet)
-    (exposedByLast : Std.HashMap String (Array Name)) (visibleModules : NameSet) :
+    (exposedByLast : Std.HashMap String (List Name)) (visibleModules : NameSet) :
     IO (Array Json) := do
   let inputCtx := Parser.mkInputContext source filePath
   let (_, parserState, messages) ← Parser.parseHeader inputCtx
@@ -630,10 +645,12 @@ def processFile (env : Environment) (source : String) (filePath : String)
     parserState
     cmdPos := parserState.pos
   }
-  let (_, s) ← (parseCommands declarationPositions).run { inputCtx } |>.run initialState
+  let (commands, _) ← (parseCommands declarationPositions).run { inputCtx } |>.run initialState
+  let localPositions := declPos.fold (init := ({} : Std.HashMap Name Nat)) fun positions pos names =>
+    names.foldl (fun positions name => positions.insert name pos) positions
   let mut entries : Array Json := #[]
   let mut nsPrefixStack : Array Name := #[Name.anonymous]
-  for stx in s.commands do
+  for (stx, scope) in commands do
     if stx.getKind == ``Parser.Module.header then continue
     let some cmdStart := stx.getPos? | continue
     let some cmdEnd := stx.getTailPos? | continue
@@ -652,6 +669,7 @@ def processFile (env : Environment) (source : String) (filePath : String)
       let used := (collectSyntaxKinds stx).toArray.map normalizeKind
         |>.filter allNotationKinds.contains
       let sd := syntacticDeps env stx declNames exposedByLast visibleModules
+        scope localPositions cmdStart.byteIdx
       entries := entries.push <| Json.mkObj <| [
         ("t", Json.str "d"),
         ("s", Json.num cmdStart.byteIdx),
@@ -722,10 +740,10 @@ def emitCommands (outPath : System.FilePath) (exposed : NameSet) (names : Array 
   let allNotationKinds : NameSet :=
     notationKinds.foldl (init := {}) fun acc (n, _, _) => acc.insert n
   -- Index exposed names by last component for the syntactic-deps scan.
-  let exposedByLast : Std.HashMap String (Array Name) :=
+  let exposedByLast : Std.HashMap String (List Name) :=
     exposed.toArray.foldl (init := {}) fun acc name =>
       let key := name.components.getLastD name |>.toString
-      acc.insert key ((acc.getD key #[]).push name)
+      acc.insert key (name :: acc.getD key [])
   -- Group exposed declarations and notation kinds by module.
   let mut declsByModule : Std.HashMap Name (Array Name) := {}
   for name in names do

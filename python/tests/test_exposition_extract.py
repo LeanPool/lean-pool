@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import shutil
 import subprocess
 import sys
 import time
@@ -451,3 +453,62 @@ def test_missing_public_artifact_keeps_extraction_configuration_fallback(
     _run(repository)
     (repository / BUILD_CONFIGURATION).write_text("changed options\n")
     assert [item.cached for item in _run(repository)] == [True, False]
+
+
+@pytest.mark.skipif(shutil.which("lean") is None, reason="Lean is required")
+def test_command_references_prioritize_the_current_namespace(tmp_path: Path) -> None:
+    """Repeated certificate names should contribute only the local target."""
+    root = Path(__file__).resolve().parents[2]
+    prefix = Path(
+        subprocess.check_output(["lean", "--print-prefix"], cwd=root, text=True).strip()
+    )
+    lean = prefix / "bin/lean"
+    environment = {
+        **os.environ,
+        "LEAN_PATH": str(tmp_path),
+        "LEAN_SYSROOT": str(prefix),
+    }
+    source = tmp_path / "LeanPool/Certificate.lean"
+    source.parent.mkdir()
+    source.write_text(
+        "namespace Certificate.One\n"
+        "def rows : Nat := 1\n"
+        "theorem checked : rows = 1 := rfl\n"
+        "end Certificate.One\n"
+        "namespace Certificate.Two\n"
+        "def rows : Nat := 2\n"
+        "theorem checked : rows = 2 := rfl\n"
+        "end Certificate.Two\n"
+        "open Certificate.One in\n"
+        "theorem wrapped : rows = 1 := rfl\n"
+    )
+    subprocess.run(
+        [lean, "-o", source.with_suffix(".olean"), source.relative_to(tmp_path)],
+        cwd=tmp_path,
+        env=environment,
+        check=True,
+    )
+    subprocess.run(
+        [
+            lean,
+            "--run",
+            root / "scripts/exposition/Extract.lean",
+            "declarations.jsonl",
+            "commands.jsonl",
+            "LeanPool.Certificate",
+        ],
+        cwd=tmp_path,
+        env=environment,
+        check=True,
+    )
+    commands = json.loads((tmp_path / "commands.jsonl").read_text())["c"]
+    references = {
+        name: set(command.get("sd", []))
+        for command in commands
+        if command["t"] == "d"
+        for name in command["n"]
+    }
+    assert references["Certificate.One.checked"] == {"Certificate.One.rows"}
+    assert references["Certificate.Two.checked"] == {"Certificate.Two.rows"}
+    assert not references["Certificate.One.rows"]
+    assert "Certificate.One.rows" in references["wrapped"]
