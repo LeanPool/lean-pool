@@ -17,7 +17,7 @@ public import LeanPool.SectorReadout.Inversion
 # Sector readout identifiability, exact interval precision, and coupled minimizers in readout coordinates
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/b4beb915159838d370f4de680dbc3b8afe5e19df/LeanPool/SectorReadout
-Authors: Joe Bolle
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.SectorReadout.constant_readout_minimizes_all_lengths_iff`,
   `LeanPool.SectorReadout.triple_consistent_iff`,
