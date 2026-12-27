@@ -1,0 +1,140 @@
+slug: lost-planet-breakup
+
+title: "Lost planet breakup: distance stabilizes, hesitance width threshold, shedding and fragment cascade"
+
+summary: >-
+  Exact rational formalization of Joe Bolle's lost-planet
+  candidate, tested by sign with declared inputs only and
+  no added numbers. Solar gravity, solar tide, and solar
+  flux fall as distance grows while self-gravity and
+  escape speed contain no distance, so distance alone
+  stabilizes: lack of the sun's gravity cannot break the
+  body, and a tide-bound body pushed farther out stays
+  bound with strictly larger margin. The surviving
+  breakup channel is gravity hesitance at the body's own
+  boundary, effective self-gravity scaled by H/(H+sigma)
+  against declared internal stress, with margin positive,
+  zero, or negative exactly as width is below, at, or
+  above the threshold H*(g-s)/s that falls out of the
+  relations. Specified push-out, width-drift, shedding,
+  and fragment-cascade evolutions have exact closed
+  forms, mass conservation, tolerance attainment, driven
+  attainment, and a finite-arrival obstruction: complete
+  breakup is asymptotic at positive retention. Flux and
+  tide rise inward, so inward-rising activity carries the
+  comet-channel sign opposite to far-loss breakup; margin
+  identifies width exactly while breakup readout cannot
+  identify distance. C19 foundation is Greg D. Partin's
+  construction, credited distinctly, not a coauthor, no
+  C19 result used. Candidate model only; whether any
+  comet or meteor is a dead planet fragment is not
+  claimed and physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.LostPlanetBreakup
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: LostPlanetBreakup original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/lost-planet-breakup
+  license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed
+  and selected the model, and reviewed the result; Kai (AI)
+  wrote most of the Lean proofs and carried out the
+  formalization and pool port. Joe Bolle is responsible for
+  the submission, on branch malahydeal/lost-planet-breakup
+  of malahydeal/lean-pool. Licenses distinct: this Lean
+  source Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
+  Partin MIT, credited distinctly, not a coauthor, no C19
+  result used. No added numbers: declared inputs only, all
+  else falls out of the known relations and dynamics.
+
+main_declarations:
+  - LeanPool.LostPlanetBreakup.known_distance_relations
+  - LeanPool.LostPlanetBreakup.distance_alone_stabilizes
+  - LeanPool.LostPlanetBreakup.hesitance_breakup_threshold
+  - LeanPool.LostPlanetBreakup.push_out_evolution
+  - LeanPool.LostPlanetBreakup.sigma_drift_evolution
+  - LeanPool.LostPlanetBreakup.intact_mass_shedding_evolution
+  - LeanPool.LostPlanetBreakup.fragment_cascade_conservation
+  - LeanPool.LostPlanetBreakup.breakup_attainment
+  - LeanPool.LostPlanetBreakup.driven_attainment
+  - LeanPool.LostPlanetBreakup.retention_comparison
+  - LeanPool.LostPlanetBreakup.comet_channel_sign_distinction
+  - LeanPool.LostPlanetBreakup.distance_identifiability_obstruction
+  - LeanPool.LostPlanetBreakup.sigma_identification_from_margin
+  - LeanPool.LostPlanetBreakup.falsification_kill_criteria
+  - LeanPool.LostPlanetBreakup.capstone_lost_planet_breakup
+
+main_results:
+  - declaration: LeanPool.LostPlanetBreakup.known_distance_relations
+    informal: >-
+      Known relations fall out: tide is twice radius-over-distance times solar gravity, escape squared is twice self-gravity times radius, exact inverse-square and inverse-cube distance ratios, all positive on positive inputs.
+  - declaration: LeanPool.LostPlanetBreakup.distance_alone_stabilizes
+    informal: >-
+      Distance alone stabilizes: farther out solar gravity, tide, and flux are strictly smaller and tidal margin strictly larger; tide-bound near stays bound far. Lack of the sun's gravity does not break the body.
+  - declaration: LeanPool.LostPlanetBreakup.hesitance_breakup_threshold
+    informal: >-
+      Breakup is a width threshold: margin exact threshold form, sign positive zero negative exactly as width below at above sigmaStar, threshold positive iff stress below self-gravity.
+  - declaration: LeanPool.LostPlanetBreakup.push_out_evolution
+    informal: >-
+      Push-out evolution: distance multiplies by declared push factor, gravity and flux fall by squared push power, tide by cubed, tidal margin strictly rises each step.
+  - declaration: LeanPool.LostPlanetBreakup.sigma_drift_evolution
+    informal: >-
+      Width drift evolution: width grows by declared drift, composes over split counts, margin strictly falls each step. No distance occurs.
+  - declaration: LeanPool.LostPlanetBreakup.intact_mass_shedding_evolution
+    informal: >-
+      Shedding evolution: intact is retention power times start, strictly falls, shed accounts exactly step by step and in total, shed plus intact conserved.
+  - declaration: LeanPool.LostPlanetBreakup.fragment_cascade_conservation
+    informal: >-
+      Fragment cascade: count doubles, piece mass halves and strictly shrinks, count times piece mass equals declared total at every step.
+  - declaration: LeanPool.LostPlanetBreakup.breakup_attainment
+    informal: >-
+      Positive drift crosses threshold and margin goes negative in finite steps; zero drift from below never breaks; intact and piece attain every tolerance; finite complete breakup impossible at positive retention.
+  - declaration: LeanPool.LostPlanetBreakup.driven_attainment
+    informal: >-
+      Driven targets attained in one step uniquely: width by drift, intact mass by retention in range, distance by positive push factor.
+  - declaration: LeanPool.LostPlanetBreakup.retention_comparison
+    informal: >-
+      Larger retention keeps strictly more intact and sheds strictly less; larger width gives strictly smaller effective gravity and margin.
+  - declaration: LeanPool.LostPlanetBreakup.comet_channel_sign_distinction
+    informal: >-
+      Comet sign distinction: flux tide gravity rise inward with ratios above one and tidal margin falls inward, while hesitance readout is distance-free. Opposite signs, different channels.
+  - declaration: LeanPool.LostPlanetBreakup.distance_identifiability_obstruction
+    informal: >-
+      No function of margin-and-intact readout returns every distance; breakup alone cannot identify how far out the body was.
+  - declaration: LeanPool.LostPlanetBreakup.sigma_identification_from_margin
+    informal: >-
+      Width recovered exactly from effective gravity and from margin by inversion; equal margins or effective gravities imply equal widths.
+  - declaration: LeanPool.LostPlanetBreakup.falsification_kill_criteria
+    informal: >-
+      Kill criteria are proved impossibilities: distance-alone breakup, wrong-side margin sign, intact rising, shed falling, finite complete breakup, nonconserved fragments, growing pieces, outward-rising flux, distance from readout.
+  - declaration: LeanPool.LostPlanetBreakup.capstone_lost_planet_breakup
+    informal: >-
+      Capstone: far planet protected from sun, breakup is width threshold crossing attained by drift, shedding conserves and is asymptotic, comet sign opposite, margin identifies width not distance. Candidate only.
+
+tags:
+  - mathematical-physics
+  - celestial-mechanics
+  - interface
+  - falsification
+
+msc:
+  - 85A05
+  - 70F15
