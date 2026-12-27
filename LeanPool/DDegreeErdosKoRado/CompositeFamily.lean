@@ -8,9 +8,8 @@ module
 public import LeanPool.DDegreeErdosKoRado.Defs
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Finset.Sum
 public import Mathlib.Logic.Equiv.Fin.Basic
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
 
 /-! # Intersecting families built from two auxiliary set systems -/
 
@@ -23,62 +22,22 @@ namespace HuangZhang240714091
 lemma setDegree_powersetCard_univ {n k : ℕ} (S : Finset (Fin n)) (hSk : S.card ≤ k) :
     setDegree ((Finset.univ : Finset (Fin n)).powersetCard k) S =
       Nat.choose (n - S.card) (k - S.card) := by
-  unfold setDegree
-  let U : Finset (Fin n) := Finset.univ \ S
-  have hU_card : U.card = n - S.card := by
-    dsimp only [U]
-    rw [Finset.card_sdiff, Finset.inter_univ, Finset.card_fin]
-  rw [← hU_card, ← Finset.card_powersetCard (k - S.card) U]
-  symm
-  refine Finset.card_bij (fun B _ ↦ S ∪ B) ?_ ?_ ?_
-  · intro B hB
-    rw [Finset.mem_powersetCard] at hB
-    rcases hB with ⟨hBU, hBcard⟩
-    have hdisj : Disjoint S B :=
-      Finset.disjoint_of_subset_right hBU Finset.disjoint_sdiff
-    rw [Finset.mem_filter, Finset.mem_powersetCard]
-    refine ⟨⟨Finset.subset_univ _, ?_⟩, Finset.subset_union_left⟩
-    rw [Finset.card_union_of_disjoint hdisj, hBcard]
-    omega
-  · intro B₁ hB₁ B₂ hB₂ heq
-    rw [Finset.mem_powersetCard] at hB₁ hB₂
-    have hd₁ : Disjoint B₁ S :=
-      (Finset.disjoint_of_subset_right hB₁.1 Finset.disjoint_sdiff).symm
-    have hd₂ : Disjoint B₂ S :=
-      (Finset.disjoint_of_subset_right hB₂.1 Finset.disjoint_sdiff).symm
-    have hsdiff : (S ∪ B₁) \ S = (S ∪ B₂) \ S := congrArg (fun X ↦ X \ S) heq
-    rwa [Finset.union_comm S B₁, Finset.union_sdiff_cancel_right hd₁,
-      Finset.union_comm S B₂, Finset.union_sdiff_cancel_right hd₂] at hsdiff
-  · intro T hT
-    rw [Finset.mem_filter, Finset.mem_powersetCard] at hT
-    rcases hT with ⟨⟨_, hTcard⟩, hST⟩
-    refine ⟨T \ S, ?_, Finset.union_sdiff_of_subset hST⟩
-    rw [Finset.mem_powersetCard]
-    refine ⟨Finset.sdiff_subset_sdiff (Finset.subset_univ T) (Finset.Subset.refl S), ?_⟩
-    rw [Finset.card_sdiff, Finset.inter_eq_left.mpr hST, hTcard]
+  rw [setDegree, Finset.card_filter_powersetCard_subset _ _ _ (Finset.subset_univ _) hSk,
+    Finset.card_fin]
 
 /-! ### Embeddings and layers of the composite family `F(𝒟, 𝒢)` -/
 
 /-- Embed a pair of finite sets into the finite sets of the disjoint sum. -/
-def disjSumEmb {α β : Type*} : Finset α × Finset β ↪ Finset (α ⊕ β) where
-  toFun p := p.1.disjSum p.2
-  inj' p₁ p₂ h := by
-    rcases p₁ with ⟨s₁, t₁⟩
-    rcases p₂ with ⟨s₂, t₂⟩
-    have h1 : (s₁.disjSum t₁).toLeft = (s₂.disjSum t₂).toLeft := congrArg Finset.toLeft h
-    have h2 : (s₁.disjSum t₁).toRight = (s₂.disjSum t₂).toRight := congrArg Finset.toRight h
-    rw [Finset.toLeft_disjSum, Finset.toLeft_disjSum] at h1
-    rw [Finset.toRight_disjSum, Finset.toRight_disjSum] at h2
-    exact Prod.ext h1 h2
+def disjSumEmb {α β : Type*} : Finset α × Finset β ↪ Finset (α ⊕ β) :=
+  Finset.sumEquiv.symm.toEquiv.toEmbedding
 
 @[simp]
 lemma disjSumEmb_apply {α β : Type*} (p : Finset α × Finset β) :
     disjSumEmb p = p.1.disjSum p.2 := rfl
 
 /-- Transport a subset of the disjoint ground sets to the combined ground set. -/
-def liftSet {m : ℕ} : Finset (Fin (2 * m) ⊕ Fin 3) ↪ Finset (Fin (2 * m + 3)) where
-  toFun A := A.map finSumFinEquiv.toEmbedding
-  inj' _ _ h := Finset.map_injective finSumFinEquiv.toEmbedding h
+def liftSet {m : ℕ} : Finset (Fin (2 * m) ⊕ Fin 3) ↪ Finset (Fin (2 * m + 3)) :=
+  (finSumFinEquiv.finsetCongr).toEmbedding
 
 @[simp]
 lemma liftSet_apply {m : ℕ} (A : Finset (Fin (2 * m) ⊕ Fin 3)) :
@@ -144,39 +103,15 @@ lemma setDegree_union_of_disjoint {n : ℕ} {F₁ F₂ : Finset (Finset (Fin n))
 
 lemma disjSum_subset_disjSum_iff {α β : Type*} {s₁ s₂ : Finset α} {t₁ t₂ : Finset β} :
     s₁.disjSum t₁ ⊆ s₂.disjSum t₂ ↔ s₁ ⊆ s₂ ∧ t₁ ⊆ t₂ := by
-  constructor
-  · intro h
-    refine ⟨fun x hx ↦ ?_, fun y hy ↦ ?_⟩
-    · exact Finset.inl_mem_disjSum.mp (h (Finset.inl_mem_disjSum.mpr hx))
-    · exact Finset.inr_mem_disjSum.mp (h (Finset.inr_mem_disjSum.mpr hy))
-  · rintro ⟨hs, ht⟩ z hz
-    rcases z with x | y
-    · exact Finset.inl_mem_disjSum.mpr (hs (Finset.inl_mem_disjSum.mp hz))
-    · exact Finset.inr_mem_disjSum.mpr (ht (Finset.inr_mem_disjSum.mp hz))
+  rw [Finset.subset_disjSum, Finset.toLeft_disjSum, Finset.toRight_disjSum]
 
 lemma map_symm_liftSet {m : ℕ} (U : Finset (Fin (2 * m) ⊕ Fin 3)) :
-    (liftSet U).map finSumFinEquiv.symm.toEmbedding = U := by
-  rw [liftSet_apply]
-  ext u
-  simp only [Finset.mem_map, Equiv.toEmbedding_apply]
-  constructor
-  · rintro ⟨_, ⟨v, hv, rfl⟩, h⟩
-    have hvu : v = u := by simpa using h
-    exact hvu ▸ hv
-  · intro hu
-    exact ⟨finSumFinEquiv u, ⟨u, hu, rfl⟩, finSumFinEquiv.symm_apply_apply u⟩
+    (liftSet U).map finSumFinEquiv.symm.toEmbedding = U :=
+  finSumFinEquiv.finsetCongr.symm_apply_apply U
 
 lemma liftSet_map_symm {m : ℕ} (S : Finset (Fin (2 * m + 3))) :
-    liftSet (S.map finSumFinEquiv.symm.toEmbedding) = S := by
-  rw [liftSet_apply]
-  ext z
-  simp only [Finset.mem_map, Equiv.toEmbedding_apply]
-  constructor
-  · rintro ⟨_, ⟨w, hw, rfl⟩, h⟩
-    have hwz : w = z := by simpa using h
-    exact hwz ▸ hw
-  · intro hz
-    exact ⟨finSumFinEquiv.symm z, ⟨z, hz, rfl⟩, finSumFinEquiv.apply_symm_apply z⟩
+    liftSet (S.map finSumFinEquiv.symm.toEmbedding) = S :=
+  finSumFinEquiv.finsetCongr.apply_symm_apply S
 
 lemma setDegree_compLayer {m : ℕ} (H : Finset (Finset (Fin (2 * m)))) (r : ℕ)
     (S : Finset (Fin (2 * m + 3))) :
@@ -185,44 +120,14 @@ lemma setDegree_compLayer {m : ℕ} (H : Finset (Finset (Fin (2 * m)))) (r : ℕ
       setDegree H S₀.toLeft *
         setDegree ((Finset.univ : Finset (Fin 3)).powersetCard r) S₀.toRight := by
   intro S₀
-  unfold setDegree
-  have hS_eq : liftSet S₀ = S := liftSet_map_symm S
-  rw [← Finset.card_product]
-  refine Finset.card_bij
-    (fun A _ ↦ ((A.map finSumFinEquiv.symm.toEmbedding).toLeft,
-      (A.map finSumFinEquiv.symm.toEmbedding).toRight)) ?_ ?_ ?_
-  · intro A hA
-    rw [Finset.mem_filter] at hA
-    rcases hA with ⟨hA_mem, hSA⟩
-    rcases mem_compLayer.mp hA_mem with ⟨E, hE, B, hB, rfl⟩
-    have hmap := map_symm_liftSet (E.disjSum B)
-    have hsub₀ : S₀ ⊆ E.disjSum B := by
-      intro u hu
-      have hmem : finSumFinEquiv u ∈ liftSet (E.disjSum B) := by
-        apply hSA
-        rw [← hS_eq, liftSet_apply]
-        exact Finset.mem_map_of_mem _ hu
-      rw [liftSet_apply, Finset.mem_map_equiv] at hmem
-      simpa using hmem
-    rw [← Finset.toLeft_disjSum_toRight (u := S₀), disjSum_subset_disjSum_iff] at hsub₀
-    rw [hmap, Finset.toLeft_disjSum, Finset.toRight_disjSum, Finset.mem_product,
-      Finset.mem_filter, Finset.mem_filter]
-    exact ⟨⟨hE, hsub₀.1⟩, ⟨hB, hsub₀.2⟩⟩
-  · intro A₁ _ A₂ _ heq
-    have h1 := congrArg (fun p : Finset (Fin (2 * m)) × Finset (Fin 3) ↦ p.1.disjSum p.2) heq
-    simp only [Finset.toLeft_disjSum_toRight] at h1
-    exact Finset.map_injective finSumFinEquiv.symm.toEmbedding h1
-  · rintro ⟨E, B⟩ hEB
-    rw [Finset.mem_product, Finset.mem_filter, Finset.mem_filter] at hEB
-    rcases hEB with ⟨⟨hE, hSE⟩, ⟨hB, hSB⟩⟩
-    refine ⟨liftSet (E.disjSum B), ?_, ?_⟩
-    · rw [Finset.mem_filter]
-      refine ⟨mem_compLayer.mpr ⟨E, hE, B, hB, rfl⟩, ?_⟩
-      rw [← hS_eq, ← Finset.toLeft_disjSum_toRight (u := S₀), liftSet_apply, liftSet_apply]
-      intro z hz
-      rcases Finset.mem_map.mp hz with ⟨u, hu, rfl⟩
-      exact Finset.mem_map_of_mem _ ((disjSum_subset_disjSum_iff.mpr ⟨hSE, hSB⟩) hu)
-    · rw [map_symm_liftSet, Finset.toLeft_disjSum, Finset.toRight_disjSum]
+  unfold setDegree compLayer
+  rw [Finset.filter_map, Finset.card_map, Finset.filter_map, Finset.card_map,
+    ← Finset.card_product, ← Finset.filter_product]
+  congr 1
+  apply Finset.filter_congr
+  intro p _
+  rw [Function.comp_apply, Function.comp_apply, disjSumEmb_apply, ← liftSet_map_symm S]
+  exact Finset.map_subset_map.trans Finset.subset_disjSum
 
 /-! ### Finite `Fin 3` degree and intersection facts -/
 
@@ -278,7 +183,7 @@ lemma liftSet_inter_nonempty {m : ℕ} {A₁ A₂ : Finset (Fin (2 * m))} {B₁ 
     · rw [liftSet_apply]
       exact Finset.mem_map_of_mem _ (Finset.inr_mem_disjSum.mpr hy.2)
 
-lemma inter_nonempty_of_complement_free {m : ℕ} (hm : 1 ≤ m)
+lemma inter_nonempty_of_complement_free {m : ℕ}
     {D : Finset (Finset (Fin (2 * m)))} (hD_unif : IsUniform m D)
     (hC2 : ∀ A ∈ D, Aᶜ ∉ D) {A₁ A₂ : Finset (Fin (2 * m))} (h₁ : A₁ ∈ D) (h₂ : A₂ ∈ D) :
     (A₁ ∩ A₂).Nonempty := by
@@ -297,60 +202,56 @@ lemma inter_nonempty_of_complement_free {m : ℕ} (hm : 1 ≤ m)
   have heq : A₂ = A₁ᶜ := Finset.eq_of_subset_of_card_le hsub (by omega)
   exact hC2 A₁ h₁ (heq ▸ h₂)
 
-lemma isIntersecting_compositeFamily {m : ℕ} (hm : 1 ≤ m)
+lemma isIntersecting_compositeFamily {m : ℕ}
     {D G : Finset (Finset (Fin (2 * m)))}
     (hD_unif : IsUniform m D)
     (hC1 : ∀ E ∈ G, ∀ A ∈ D, (E ∩ A).Nonempty)
     (hC2 : ∀ A ∈ D, Aᶜ ∉ D) :
     IsIntersecting (compositeFamily D G) := by
-  intro M₁ M₂ hM₁ hM₂
-  unfold compositeFamily at hM₁ hM₂
-  rcases Finset.mem_union.mp hM₁ with h₁ | h₁
-  · rcases mem_compLayer.mp h₁ with ⟨A₁, hA₁, B₁, hB₁, rfl⟩
-    rw [Finset.mem_powersetCard] at hB₁
-    rcases Finset.mem_union.mp hM₂ with h₂ | h₂
-    · rcases mem_compLayer.mp h₂ with ⟨A₂, hA₂, B₂, _, rfl⟩
-      exact liftSet_inter_nonempty
-        (Or.inl (inter_nonempty_of_complement_free hm hD_unif hC2 hA₁ hA₂))
-    · rcases Finset.mem_union.mp h₂ with h₂ | h₂
-      · rcases mem_compLayer.mp h₂ with ⟨A₂, hA₂, B₂, _, rfl⟩
-        have hinter : (A₁ ∩ A₂).Nonempty := by
-          rw [Finset.inter_comm]
-          exact hC1 A₂ hA₂ A₁ hA₁
-        exact liftSet_inter_nonempty (Or.inl hinter)
-      · rcases mem_compLayer.mp h₂ with ⟨A₂, _, B₂, hB₂, rfl⟩
-        rw [Finset.mem_powersetCard] at hB₂
-        exact liftSet_inter_nonempty (Or.inr (fin3_inter_card_three B₁ B₂ (by omega) hB₂.2))
-  · rcases Finset.mem_union.mp h₁ with h₁ | h₁
-    · rcases mem_compLayer.mp h₁ with ⟨A₁, hA₁, B₁, hB₁, rfl⟩
-      rw [Finset.mem_powersetCard] at hB₁
-      rcases Finset.mem_union.mp hM₂ with h₂ | h₂
-      · rcases mem_compLayer.mp h₂ with ⟨A₂, hA₂, B₂, _, rfl⟩
-        exact liftSet_inter_nonempty (Or.inl (hC1 A₁ hA₁ A₂ hA₂))
-      · rcases Finset.mem_union.mp h₂ with h₂ | h₂
-        · rcases mem_compLayer.mp h₂ with ⟨A₂, _, B₂, hB₂, rfl⟩
-          rw [Finset.mem_powersetCard] at hB₂
-          exact liftSet_inter_nonempty (Or.inr (fin3_inter_card_two B₁ B₂ hB₁.2 hB₂.2))
-        · rcases mem_compLayer.mp h₂ with ⟨A₂, _, B₂, hB₂, rfl⟩
-          rw [Finset.mem_powersetCard] at hB₂
-          exact liftSet_inter_nonempty (Or.inr (fin3_inter_card_three B₁ B₂ (by omega) hB₂.2))
-    · rcases mem_compLayer.mp h₁ with ⟨A₁, _, B₁, hB₁, rfl⟩
-      rw [Finset.mem_powersetCard] at hB₁
-      have hsymm : ∀ B₂ : Finset (Fin 3), 1 ≤ B₂.card → (B₁ ∩ B₂).Nonempty := by
-        intro B₂ hB₂
-        rw [Finset.inter_comm]
-        exact fin3_inter_card_three B₂ B₁ hB₂ hB₁.2
-      rcases Finset.mem_union.mp hM₂ with h₂ | h₂
-      · rcases mem_compLayer.mp h₂ with ⟨A₂, _, B₂, hB₂, rfl⟩
-        rw [Finset.mem_powersetCard] at hB₂
-        exact liftSet_inter_nonempty (Or.inr (hsymm B₂ (by omega)))
-      · rcases Finset.mem_union.mp h₂ with h₂ | h₂
-        · rcases mem_compLayer.mp h₂ with ⟨A₂, _, B₂, hB₂, rfl⟩
-          rw [Finset.mem_powersetCard] at hB₂
-          exact liftSet_inter_nonempty (Or.inr (hsymm B₂ (by omega)))
-        · rcases mem_compLayer.mp h₂ with ⟨A₂, _, B₂, hB₂, rfl⟩
-          rw [Finset.mem_powersetCard] at hB₂
-          exact liftSet_inter_nonempty (Or.inr (hsymm B₂ (by omega)))
+  let H₃ := (Finset.univ : Finset (Fin (2 * m))).powersetCard (m - 2)
+  have layer {H : Finset (Finset (Fin (2 * m)))} {r : ℕ} {A : Finset (Fin (2 * m + 3))}
+      (hr : 1 ≤ r) (hA : A ∈ compLayer H r) :
+      ∃ (E : Finset (Fin (2 * m))) (B : Finset (Fin 3)),
+        1 ≤ B.card ∧ A = liftSet (E.disjSum B) := by
+    obtain ⟨E, _, B, hB, rfl⟩ := mem_compLayer.mp hA
+    exact ⟨E, B, (Finset.mem_powersetCard.mp hB).2.symm ▸ hr, rfl⟩
+  have inter_top {A B : Finset (Fin (2 * m + 3))} (hA : A ∈ compositeFamily D G)
+      (hB : B ∈ compLayer H₃ 3) : (A ∩ B).Nonempty := by
+    obtain ⟨E₁, B₁, hB₁, rfl⟩ : ∃ (E : Finset (Fin (2 * m))) (T : Finset (Fin 3)),
+        1 ≤ T.card ∧ A = liftSet (E.disjSum T) := by
+      simp only [compositeFamily, Finset.mem_union] at hA
+      rcases hA with hA | hA | hA
+      · exact layer (by decide) hA
+      · exact layer (by decide) hA
+      · exact layer (by decide) hA
+    obtain ⟨E₂, _, B₂, hB₂, rfl⟩ := mem_compLayer.mp hB
+    exact liftSet_inter_nonempty
+      (Or.inr (fin3_inter_card_three B₁ B₂ hB₁ (Finset.mem_powersetCard.mp hB₂).2))
+  have inter_mixed {A B : Finset (Fin (2 * m + 3))}
+      (hA : A ∈ compLayer G 2) (hB : B ∈ compLayer D 1) : (A ∩ B).Nonempty := by
+    obtain ⟨E₁, hE₁, _, _, rfl⟩ := mem_compLayer.mp hA
+    obtain ⟨E₂, hE₂, _, _, rfl⟩ := mem_compLayer.mp hB
+    exact liftSet_inter_nonempty (Or.inl (hC1 E₁ hE₁ E₂ hE₂))
+  intro A B hA hB
+  by_cases hTopA : A ∈ compLayer H₃ 3
+  · rw [Finset.inter_comm]
+    exact inter_top hB hTopA
+  by_cases hTopB : B ∈ compLayer H₃ 3
+  · exact inter_top hA hTopB
+  change A ∈ compLayer D 1 ∪ (compLayer G 2 ∪ compLayer H₃ 3) at hA
+  change B ∈ compLayer D 1 ∪ (compLayer G 2 ∪ compLayer H₃ 3) at hB
+  simp only [Finset.mem_union, hTopA, hTopB, or_false] at hA hB
+  rcases hA with hA | hA <;> rcases hB with hB | hB
+  · obtain ⟨E₁, hE₁, _, _, rfl⟩ := mem_compLayer.mp hA
+    obtain ⟨E₂, hE₂, _, _, rfl⟩ := mem_compLayer.mp hB
+    exact liftSet_inter_nonempty (Or.inl (inter_nonempty_of_complement_free hD_unif hC2 hE₁ hE₂))
+  · rw [Finset.inter_comm]
+    exact inter_mixed hB hA
+  · exact inter_mixed hA hB
+  · obtain ⟨_, _, B₁, hB₁, rfl⟩ := mem_compLayer.mp hA
+    obtain ⟨_, _, B₂, hB₂, rfl⟩ := mem_compLayer.mp hB
+    exact liftSet_inter_nonempty (Or.inr (fin3_inter_card_two B₁ B₂
+      (Finset.mem_powersetCard.mp hB₁).2 (Finset.mem_powersetCard.mp hB₂).2))
 
 /-! ### Double-counting step for `j = 1` and Proposition 1 -/
 
@@ -417,7 +318,7 @@ theorem compositeFamily_counterexample {m t₀ : ℕ} (hm : 4 ≤ m)
       IsUniform (m - 2) ((Finset.univ : Finset (Fin (2 * m))).powersetCard (m - 2)) := by
     intro A hA
     exact (Finset.mem_powersetCard.mp hA).2
-  refine ⟨?_, isIntersecting_compositeFamily (by omega) hD_unif hC1 hC2, ?_⟩
+  refine ⟨?_, isIntersecting_compositeFamily hD_unif hC1 hC2, ?_⟩
   · exact isUniform_union (isUniform_compLayer hD_unif (by omega))
       (isUniform_union (isUniform_compLayer hG_unif (by omega))
         (isUniform_compLayer htop_unif (by omega)))

@@ -12,6 +12,8 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Tactic.FieldSimp
 
+import LeanPool.ProbabilisticMethod.LocalLemma
+
 /-! # A finite-product form of the Lovász local lemma -/
 
 @[expose] public section
@@ -415,115 +417,43 @@ lemma lll_general
     (hprob : ∀ i, prob (A i) ≤ x * (1 - x) ^ D) :
     ∃ ω : (v : V) → α v, ∀ i : I, ¬ A i ω := by
   classical
-  let G : Finset I → ((v : V) → α v) → Prop := fun J ω ↦ ∀ j ∈ J, ¬ A j ω
-  have hstep : ∀ (J : Finset I) (j : I),
-      prob (fun ω ↦ A j ω ∧ G J ω) ≤ x * prob (G J) →
-      (1 - x) * prob (G J) ≤ prob (G (insert j J)) := by
-    intro J j hbound
-    have hiff : ∀ ω, G (insert j J) ω ↔ ¬ A j ω ∧ G J ω := by
-      intro ω
-      simp [G, Finset.forall_mem_insert]
-    rw [prob_congr hiff]
-    have hadd := prob_and_add_prob_not_and (A j) (G J)
-    linarith
-  have hpeel : ∀ (K J₂ : Finset I), Disjoint K J₂ →
-      (∀ (K' : Finset I) (j : I), K' ⊂ K → j ∉ K' ∪ J₂ →
-        prob (fun ω ↦ A j ω ∧ G (K' ∪ J₂) ω) ≤ x * prob (G (K' ∪ J₂))) →
-      (1 - x) ^ K.card * prob (G J₂) ≤ prob (G (K ∪ J₂)) := by
-    intro K
-    induction K using Finset.induction_on with
-    | empty =>
-        intro J₂ _ _
-        simp
-    | @insert j K hjK ih =>
-        intro J₂ hdisj hih
-        rw [Finset.disjoint_insert_left] at hdisj
-        rcases hdisj with ⟨hjJ₂, hdisjK⟩
-        have hssub : K ⊂ insert j K := Finset.ssubset_insert hjK
-        have hrec := ih J₂ hdisjK (fun K' j' hK' hj' ↦ hih K' j' (hK'.trans hssub) hj')
-        have hj_not_mem : j ∉ K ∪ J₂ := by
-          rw [Finset.mem_union]
-          exact not_or.mpr ⟨hjK, hjJ₂⟩
-        have htop := hstep (K ∪ J₂) j (hih K j hssub hj_not_mem)
-        have hins : insert j K ∪ J₂ = insert j (K ∪ J₂) := Finset.insert_union j K J₂
-        rw [hins, Finset.card_insert_of_notMem hjK, pow_succ']
-        have hmul : (1 - x) * ((1 - x) ^ K.card * prob (G J₂)) ≤
-            (1 - x) * prob (G (K ∪ J₂)) :=
-          mul_le_mul_of_nonneg_left hrec (by linarith)
-        linarith
-  have hmain : ∀ m : ℕ, ∀ J : Finset I, J.card = m → ∀ i : I, i ∉ J →
-      prob (fun ω ↦ A i ω ∧ G J ω) ≤ x * prob (G J) := by
-    intro m
-    induction m using Nat.strong_induction_on with
-    | ind m ih =>
-        intro J hJcard i hiJ
-        let J₁ := J.filter (fun j ↦ ¬ Disjoint (S i) (S j))
-        let J₂ := J.filter (fun j ↦ Disjoint (S i) (S j))
-        have hJ_union : J₁ ∪ J₂ = J := by
-          ext j
-          simp only [J₁, J₂, Finset.mem_union, Finset.mem_filter]
-          by_cases h : Disjoint (S i) (S j) <;> simp [h]
-        have hJ_disj : Disjoint J₁ J₂ :=
-          (Finset.disjoint_filter_filter_not J J (fun j ↦ Disjoint (S i) (S j))).symm
-        have hJ₁_le : J₁.card ≤ D := by
-          have hdeg_i := hdeg i
-          rw [countPred_eq_filter_card] at hdeg_i
-          have hsub : J₁ ⊆ Finset.univ.filter (fun j : I ↦ j ≠ i ∧ ¬ Disjoint (S i) (S j)) := by
-            intro j hj
-            rw [Finset.mem_filter] at hj ⊢
-            exact ⟨Finset.mem_univ j, ⟨fun hji ↦ hiJ (hji ▸ hj.1), hj.2⟩⟩
-          exact (Finset.card_le_card hsub).trans hdeg_i
-        have hle_J₂ : prob (fun ω ↦ A i ω ∧ G J ω) ≤ prob (fun ω ↦ A i ω ∧ G J₂ ω) := by
-          refine prob_mono fun ω hω ↦ ⟨hω.1, fun j hj ↦ hω.2 j (Finset.mem_of_mem_filter j hj)⟩
-        have hdisj_biUnion : Disjoint (S i) (J₂.biUnion S) := by
-          rw [Finset.disjoint_biUnion_right]
-          intro j hj
-          exact (Finset.mem_filter.mp hj).2
-        have hindep : prob (fun ω ↦ A i ω ∧ G J₂ ω) = prob (A i) * prob (G J₂) :=
-          prob_and_of_disjoint (hdep i) (dependsOnlyOn_forall_not hdep J₂) hdisj_biUnion
-        have hpeel_J₁ : (1 - x) ^ J₁.card * prob (G J₂) ≤ prob (G (J₁ ∪ J₂)) := by
-          refine hpeel J₁ J₂ hJ_disj fun K' j hK' hj ↦ ?_
-          have hcard_lt : (K' ∪ J₂).card < m := by
-            rw [← hJcard, ← hJ_union]
-            apply Finset.card_lt_card
-            rw [Finset.ssubset_iff_subset_ne]
-            refine ⟨Finset.union_subset_union_left hK'.subset, ?_⟩
-            obtain ⟨z, hzJ₁, hzK'⟩ := Finset.exists_of_ssubset hK'
-            intro heq
-            have hz : z ∈ K' ∪ J₂ := heq ▸ Finset.mem_union_left J₂ hzJ₁
-            rcases Finset.mem_union.mp hz with hz1 | hz2
-            · exact hzK' hz1
-            · exact Finset.disjoint_left.mp hJ_disj hzJ₁ hz2
-          exact ih (K' ∪ J₂).card hcard_lt (K' ∪ J₂) rfl j hj
-        rw [hJ_union] at hpeel_J₁
-        have hpow_le : (1 - x) ^ D ≤ (1 - x) ^ J₁.card :=
-          pow_le_pow_of_le_one (by linarith) (by linarith) hJ₁_le
-        calc
-          prob (fun ω ↦ A i ω ∧ G J ω)
-              ≤ prob (A i) * prob (G J₂) := hle_J₂.trans hindep.le
-          _ ≤ (x * (1 - x) ^ D) * prob (G J₂) :=
-              mul_le_mul_of_nonneg_right (hprob i) (prob_nonneg _)
-          _ = x * ((1 - x) ^ D * prob (G J₂)) := by ring
-          _ ≤ x * ((1 - x) ^ J₁.card * prob (G J₂)) :=
-              mul_le_mul_of_nonneg_left
-                (mul_le_mul_of_nonneg_right hpow_le (prob_nonneg _)) hx0
-          _ ≤ x * prob (G J) := mul_le_mul_of_nonneg_left hpeel_J₁ hx0
-  have hall := hpeel Finset.univ ∅ (Finset.disjoint_empty_right Finset.univ)
-    (fun K' j _ hj ↦ hmain (K' ∪ ∅).card (K' ∪ ∅) rfl j hj)
-  rw [Finset.union_empty] at hall
-  have hG_empty : prob (G ∅) = 1 := by
-    rw [prob_congr (E₂ := fun _ ↦ True) (fun ω ↦ by simp [G]), prob_true]
-  rw [hG_empty, mul_one] at hall
-  have hpos : (0 : ℚ) < prob (G Finset.univ) :=
-    lt_of_lt_of_le (pow_pos (by linarith) _) hall
-  unfold prob at hpos
-  have hcard_pos : 0 < countPred (G Finset.univ) := by
-    by_contra h0
-    have hzero : countPred (G Finset.univ) = 0 := by omega
-    rw [hzero, Nat.cast_zero, zero_div] at hpos
-    exact lt_irrefl 0 hpos
-  obtain ⟨ω, hω⟩ := countPred_pos_iff.mp hcard_pos
-  exact ⟨ω, fun i ↦ hω i (Finset.mem_univ i)⟩
+  let samples : Finset ((v : V) → α v) := Finset.univ
+  let weight : ((v : V) → α v) → ℝ := fun _ ↦ (samples.card : ℝ)⁻¹
+  let neighbors (i : I) := Finset.univ.filter (fun j ↦ j ≠ i ∧ ¬ Disjoint (S i) (S j))
+  have weight_nonneg : ∀ ω ∈ samples, 0 ≤ weight ω := by
+    intro ω _
+    exact inv_nonneg.mpr (Nat.cast_nonneg _)
+  have sample_count_ne_zero : (samples.card : ℝ) ≠ 0 := by
+    have : 0 < Fintype.card ((v : V) → α v) := Fintype.card_pos
+    exact_mod_cast this.ne'
+  have weight_sum : ∑ ω ∈ samples, weight ω = 1 := by
+    rw [Finset.sum_const, nsmul_eq_mul, mul_inv_cancel₀ sample_count_ne_zero]
+  have uniform_probability (P : ((v : V) → α v) → Prop) [DecidablePred P] :
+      samples.weightProb weight P = (prob P : ℝ) := by
+    rw [Finset.weightProb, Finset.sum_const, nsmul_eq_mul, prob, countPred_eq_filter_card]
+    push_cast
+    exact (div_eq_mul_inv _ _).symm
+  have independent : Finset.LopsidedWeights samples weight Finset.univ A neighbors := by
+    intro i _ J _ hdisj hiJ
+    have hcoords : Disjoint (S i) (J.biUnion S) := by
+      rw [Finset.disjoint_biUnion_right]
+      intro j hj
+      by_contra hoverlap
+      exact Finset.disjoint_left.mp hdisj hj (Finset.mem_filter.mpr
+        ⟨Finset.mem_univ j, fun h ↦ hiJ (h ▸ hj), hoverlap⟩)
+    rw [uniform_probability, uniform_probability, uniform_probability, ← Rat.cast_mul]
+    exact_mod_cast (prob_and_of_disjoint (hdep i) (dependsOnlyOn_forall_not hdep J) hcoords).le
+  obtain ⟨ω, -, hav⟩ :=
+    Finset.exists_mem_forall_not_of_weight_lll weight_nonneg weight_sum independent
+      (x := fun _ ↦ (x : ℝ)) (fun _ ↦ by exact_mod_cast hx0)
+      (fun _ ↦ by exact_mod_cast hx1) (fun i _ ↦ by
+        rw [uniform_probability, Finset.prod_const]
+        have hcard := hdeg i
+        rw [countPred_eq_filter_card] at hcard
+        have hle := (hprob i).trans (mul_le_mul_of_nonneg_left
+          (pow_le_pow_of_le_one (sub_nonneg.mpr hx1.le) (sub_le_self _ hx0) hcard) hx0)
+        exact_mod_cast hle)
+  exact ⟨ω, fun i ↦ hav i (Finset.mem_univ i)⟩
 
 theorem lovasz_local_lemma
     {V I : Type*} {α : V → Type*}

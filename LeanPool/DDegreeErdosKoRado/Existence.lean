@@ -92,74 +92,52 @@ lemma card_nonforbidden_supersets_ge {m L : ℕ} (hm : 1 ≤ m)
 
 /-! ### Coordinate probability helpers on `V → Fin (Q + 1)` and `V → Bool` -/
 
+private lemma prob_restrict {V α : Type*} [Fintype V] [DecidableEq V]
+    [Fintype α] [Nonempty α] (U : Finset V) (P : (↥U → α) → Prop) (a : α) :
+    prob (fun ω : V → α ↦ P (U.restrict ω)) =
+      (countPred P : ℚ) / (Fintype.card α : ℚ) ^ U.card := by
+  have hdep : DependsOnlyOn U (fun ω : V → α ↦ P (U.restrict ω)) := by
+    intro ω₁ ω₂ hω
+    have hrestrict : U.restrict ω₁ = U.restrict ω₂ := funext fun v ↦ hω v.val v.property
+    change P (U.restrict ω₁) ↔ P (U.restrict ω₂)
+    rw [hrestrict]
+  rw [prob_eq_subtype U _ hdep (fun _ ↦ a)]
+  congr 2
+  congr 1
+  funext f
+  congr 1
+  funext v
+  simp [Finset.restrict, Equiv.piEquivPiSubtypeProd_symm_apply, v.property]
+
+private lemma prob_forall_mem {V α : Type*} [Fintype V] [DecidableEq V] [Fintype α]
+    [Nonempty α] (U : Finset V) (values : Finset α) (a : α) :
+    prob (fun ω : V → α ↦ ∀ v ∈ U, ω v ∈ values) =
+      ((values.card : ℚ) / Fintype.card α) ^ U.card := by
+  classical
+  let allowed : (↥U → α) → Prop := fun f ↦ ∀ v, f v ∈ values
+  have hevent : (fun ω : V → α ↦ ∀ v ∈ U, ω v ∈ values) =
+      fun ω ↦ allowed (U.restrict ω) := by
+    funext ω
+    exact propext ⟨fun h v ↦ h v.val v.property, fun h v hv ↦ h ⟨v, hv⟩⟩
+  have hcount : countPred allowed = values.card ^ U.card := by
+    rw [countPred_eq_filter_card]
+    have hfilter : Finset.univ.filter allowed = Fintype.piFinset (fun _ : ↥U ↦ values) := by
+      ext f
+      simp [allowed, Fintype.mem_piFinset]
+    simp [hfilter, Fintype.card_piFinset]
+  rw [hevent, prob_restrict U allowed a, hcount, Nat.cast_pow, div_pow]
+
 lemma prob_forall_ne_zero {V : Type*} [Fintype V] [DecidableEq V] (U : Finset V) (Q : ℕ) :
     prob (fun ω : V → Fin (Q + 1) ↦ ∀ v ∈ U, ω v ≠ 0) = ((Q : ℚ) / ((Q : ℚ) + 1)) ^ U.card := by
-  have hdep : DependsOnlyOn U (fun ω : V → Fin (Q + 1) ↦ ∀ v ∈ U, ω v ≠ 0) := by
-    intro ω₁ ω₂ hω
-    exact forall_congr' fun v ↦ imp_congr_right fun hv ↦ by rw [hω v hv]
-  rw [prob_eq_subtype U _ hdep (fun _ ↦ 0), Fintype.card_fin]
-  have hcnt :
-      countPred (fun f : {v // v ∈ U} → Fin (Q + 1) ↦
-        ∀ v ∈ U,
-          (Equiv.piEquivPiSubtypeProd (· ∈ U) (fun _ : V ↦ Fin (Q + 1))).symm
-            (f, ((Equiv.piEquivPiSubtypeProd (· ∈ U) (fun _ : V ↦ Fin (Q + 1)))
-              (fun _ ↦ 0)).2) v ≠ 0) = Q ^ U.card := by
-    rw [countPred_eq_filter_card]
-    have hflt :
-        (Finset.univ.filter (fun f : {v // v ∈ U} → Fin (Q + 1) ↦
-          ∀ v ∈ U,
-            (Equiv.piEquivPiSubtypeProd (· ∈ U) (fun _ : V ↦ Fin (Q + 1))).symm
-              (f, ((Equiv.piEquivPiSubtypeProd (· ∈ U) (fun _ : V ↦ Fin (Q + 1)))
-                (fun _ ↦ 0)).2) v ≠ 0)) =
-          Fintype.piFinset
-            (fun _ : {v // v ∈ U} ↦ (Finset.univ : Finset (Fin (Q + 1))).erase 0) := by
-      ext f
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fintype.mem_piFinset,
-        Finset.mem_erase, ne_eq, and_true]
-      constructor
-      · intro hf ⟨v, hv⟩
-        have h := hf v hv
-        simpa [Equiv.piEquivPiSubtypeProd_symm_apply, hv] using h
-      · intro hf v hv
-        have h := hf ⟨v, hv⟩
-        simpa [Equiv.piEquivPiSubtypeProd_symm_apply, hv] using h
-    rw [hflt, Fintype.card_piFinset]
-    have herase : ((Finset.univ : Finset (Fin (Q + 1))).erase 0).card = Q := by
-      rw [Finset.card_erase_of_mem (Finset.mem_univ 0), Finset.card_fin]
-      omega
-    simp [herase]
-  rw [hcnt, Nat.cast_pow, Nat.cast_add, Nat.cast_one, div_pow]
+  have hcard : ((Finset.univ : Finset (Fin (Q + 1))).erase 0).card = Q := by
+    rw [Finset.card_erase_of_mem (Finset.mem_univ 0), Finset.card_fin]
+    omega
+  simpa [Finset.mem_erase, hcard] using
+    prob_forall_mem U ((Finset.univ : Finset (Fin (Q + 1))).erase 0) 0
 
 lemma prob_forall_eq_zero {V : Type*} [Fintype V] [DecidableEq V] (T : Finset V) (Q : ℕ) :
     prob (fun ω : V → Fin (Q + 1) ↦ ∀ v ∈ T, ω v = 0) = 1 / ((Q : ℚ) + 1) ^ T.card := by
-  have hdep : DependsOnlyOn T (fun ω : V → Fin (Q + 1) ↦ ∀ v ∈ T, ω v = 0) := by
-    intro ω₁ ω₂ hω
-    exact forall_congr' fun v ↦ imp_congr_right fun hv ↦ by rw [hω v hv]
-  rw [prob_eq_subtype T _ hdep (fun _ ↦ 0), Fintype.card_fin]
-  have hcnt :
-      countPred (fun f : {v // v ∈ T} → Fin (Q + 1) ↦
-        ∀ v ∈ T,
-          (Equiv.piEquivPiSubtypeProd (· ∈ T) (fun _ : V ↦ Fin (Q + 1))).symm
-            (f, ((Equiv.piEquivPiSubtypeProd (· ∈ T) (fun _ : V ↦ Fin (Q + 1)))
-              (fun _ ↦ 0)).2) v = 0) = 1 := by
-    rw [countPred_eq_filter_card]
-    have hflt :
-        (Finset.univ.filter (fun f : {v // v ∈ T} → Fin (Q + 1) ↦
-          ∀ v ∈ T,
-            (Equiv.piEquivPiSubtypeProd (· ∈ T) (fun _ : V ↦ Fin (Q + 1))).symm
-              (f, ((Equiv.piEquivPiSubtypeProd (· ∈ T) (fun _ : V ↦ Fin (Q + 1)))
-                (fun _ ↦ 0)).2) v = 0)) = {fun _ ↦ 0} := by
-      ext f
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton, funext_iff]
-      constructor
-      · intro hf ⟨v, hv⟩
-        have h := hf v hv
-        simpa [Equiv.piEquivPiSubtypeProd_symm_apply, hv] using h
-      · intro hf v hv
-        have h := hf ⟨v, hv⟩
-        simpa [Equiv.piEquivPiSubtypeProd_symm_apply, hv] using h
-    rw [hflt, Finset.card_singleton]
-  rw [hcnt, Nat.cast_one, Nat.cast_add, Nat.cast_one]
+  simpa [div_pow] using prob_forall_mem T ({0} : Finset (Fin (Q + 1))) 0
 
 lemma prob_card_filter_eq_zero_ge {V : Type*} [Fintype V] [DecidableEq V]
     (U : Finset V) (Q k : ℕ) :
@@ -214,12 +192,6 @@ lemma prob_bool_hits_lt {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W]
       rw [hω (emb w) (Finset.mem_map_of_mem emb (Finset.mem_univ w))]
     rw [hflt]
   refine ⟨hdep, ?_⟩
-  have hU_card : U.card = Fintype.card W := by
-    dsimp only [U]
-    rw [Finset.card_map, Finset.card_univ]
-  rw [prob_eq_subtype U E hdep (fun _ ↦ false), Fintype.card_bool, hU_card]
-  congr 1
-  rw [countPred_eq_filter_card]
   let eUW : W ≃ {v // v ∈ U} := Equiv.ofBijective
     (fun w ↦ ⟨emb w, Finset.mem_map_of_mem emb (Finset.mem_univ w)⟩)
     ⟨fun w₁ w₂ h ↦ emb.injective (Subtype.ext_iff.mp h), fun ⟨v, hv⟩ ↦ by
@@ -239,29 +211,25 @@ lemma prob_bool_hits_lt {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W]
         cases h w <;> rfl
       right_inv := fun T ↦ by ext w; simp }
   let ψ : ({v // v ∈ U} → Bool) ≃ Finset W := e1.trans (e2.trans e3)
-  have hψ_apply : ∀ f : {v // v ∈ U} → Bool,
-      ψ f = Finset.univ.filter (fun w : W ↦
-        (Equiv.piEquivPiSubtypeProd (· ∈ U) (fun _ : V ↦ Bool)).symm
-          (f, ((Equiv.piEquivPiSubtypeProd (· ∈ U) (fun _ : V ↦ Bool))
-            (fun _ ↦ false)).2) (emb w) = b w) := by
-    intro f
+  let hits : (↥U → Bool) → Finset W :=
+    fun f ↦ Finset.univ.filter (fun w ↦ f (eUW w) = b w)
+  change prob (fun ω : V → Bool ↦ (hits (U.restrict ω)).card < t) = _
+  have hU_card : U.card = Fintype.card W := by
+    dsimp only [U]
+    rw [Finset.card_map, Finset.card_univ]
+  rw [prob_restrict U (fun f ↦ (hits f).card < t) false, Fintype.card_bool, hU_card]
+  congr 1
+  rw [countPred_eq_filter_card]
+  have hψ_apply (f : ↥U → Bool) : ψ f = hits f := by
     ext w
-    have hmem : emb w ∈ U := Finset.mem_map_of_mem emb (Finset.mem_univ w)
-    simp only [ψ, Equiv.trans_apply, e1, e2, e3, Equiv.arrowCongr_apply, Equiv.symm_symm,
-      Equiv.coe_fn_mk, Function.comp_apply, Equiv.refl_apply, Finset.mem_filter,
-      Finset.mem_univ, true_and, flipBool_eq_true_iff,
-      Equiv.piEquivPiSubtypeProd_symm_apply, hmem, ↓reduceDIte]
-    rfl
+    simp [ψ, e1, e2, e3, hits, Equiv.arrowCongr_apply, flipBool_eq_true_iff]
   have hmap_eq :
-      (Finset.univ.filter (fun f : {v // v ∈ U} → Bool ↦
-        E ((Equiv.piEquivPiSubtypeProd (· ∈ U) (fun _ : V ↦ Bool)).symm
-          (f, ((Equiv.piEquivPiSubtypeProd (· ∈ U) (fun _ : V ↦ Bool))
-            (fun _ ↦ false)).2)))).map ψ.toEmbedding =
+      (Finset.univ.filter (fun f : ↥U → Bool ↦ (hits f).card < t)).map ψ.toEmbedding =
         (Finset.range t).biUnion (fun i ↦ (Finset.univ : Finset W).powersetCard i) := by
     ext T
     simp only [Finset.mem_map, Finset.mem_filter, Finset.mem_univ, true_and,
       Equiv.toEmbedding_apply, Finset.mem_biUnion, Finset.mem_range, Finset.mem_powersetCard,
-      Finset.subset_univ, E]
+      Finset.subset_univ]
     constructor
     · rintro ⟨f, hf, rfl⟩
       rw [← hψ_apply f] at hf
@@ -271,10 +239,7 @@ lemma prob_bool_hits_lt {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W]
       rw [← hψ_apply (ψ.symm T), ψ.apply_symm_apply T, hTcard]
       exact hi
   have hcard_eq :
-      (Finset.univ.filter (fun f : {v // v ∈ U} → Bool ↦
-        E ((Equiv.piEquivPiSubtypeProd (· ∈ U) (fun _ : V ↦ Bool)).symm
-          (f, ((Equiv.piEquivPiSubtypeProd (· ∈ U) (fun _ : V ↦ Bool))
-            (fun _ ↦ false)).2)))).card =
+      (Finset.univ.filter (fun f : ↥U → Bool ↦ (hits f).card < t)).card =
         ∑ i ∈ Finset.range t, (Fintype.card W).choose i := by
     rw [← Finset.card_map ψ.toEmbedding, hmap_eq, Finset.card_biUnion]
     · refine Finset.sum_congr rfl fun i _ ↦ ?_
@@ -676,6 +641,23 @@ lemma toV₂_cases {m : ℕ} (z₀ : Fin (2 * m)) (A : Finset (Fin (2 * m))) (hA
   · exact Or.inl rfl
   · exact Or.inr rfl
 
+private lemma toV₂_eq_iff {m : ℕ} {z₀ : Fin (2 * m)} {A : Finset (Fin (2 * m))}
+    (hA : A.card = m) (v : V₂ m z₀) :
+    toV₂ z₀ A hA = v ↔ A = v.val ∨ A = v.valᶜ := by
+  have hv : z₀ ∈ v.val := (Finset.mem_filter.mp v.property).2
+  constructor
+  · rintro rfl
+    rcases toV₂_cases z₀ A hA with h | h
+    · exact Or.inl h.symm
+    · exact Or.inr (by rw [h, compl_compl])
+  · rintro (rfl | rfl) <;> apply Subtype.ext <;> simp [toV₂, Finset.mem_compl, hv]
+
+private lemma toV₂_eq_toV₂ {m : ℕ} {z₀ : Fin (2 * m)} {A B : Finset (Fin (2 * m))}
+    {hA : A.card = m} {hB : B.card = m} (heq : toV₂ z₀ A hA = toV₂ z₀ B hB) :
+    A = B ∨ A = Bᶜ := by
+  rcases (toV₂_eq_iff hA _).mp heq with h | h <;>
+    rcases toV₂_cases z₀ B hB with hB' | hB' <;> rw [hB'] at h <;> simp_all
+
 lemma mem_D_of_coin {m : ℕ} {z₀ : Fin (2 * m)} {G : Finset (Finset (Fin (2 * m)))}
     {ω : V₂ m z₀ → Bool} (A : Finset (Fin (2 * m))) (hA : A.card = m) (hnot : ¬ Forbidden G A)
     (hcoin : ω (toV₂ z₀ A hA) = decide (z₀ ∈ A)) :
@@ -723,35 +705,23 @@ theorem exists_colouring_D (m L t₀ : ℕ) (hm : m = 2000) (hL : L = 150) (ht�
     have hx_not : x.1 ∉ e.1 := (Finset.mem_sdiff.mp (Finset.mem_filter.mp (hW_sub e x.2)).1).2
     rw [Finset.card_insert_of_notMem hx_not, (Finset.mem_powersetCard.mp e.2).2]
     omega
+  have hnot_mem (e : I₂ m) (x : {x // x ∈ W_E e}) : x.val ∉ e.val :=
+    (Finset.mem_sdiff.mp (Finset.mem_filter.mp (hW_sub e x.property)).1).2
+  have hinsert (e : I₂ m) : Function.Injective
+      (fun x : {x // x ∈ W_E e} ↦ insert x.val e.val) :=
+    fun x _ heq ↦ Subtype.ext ((Finset.insert_inj (hnot_mem e x)).mp heq)
   let emb_E : ∀ e : I₂ m, {x // x ∈ W_E e} ↪ V₂ m z₀ := fun e ↦
-    { toFun := fun x ↦ toV₂ z₀ (insert x.1 e.1) (hins_card e x)
+    { toFun := fun x ↦ toV₂ z₀ (insert x.val e.val) (hins_card e x)
       inj' := by
         intro x₁ x₂ heq
-        have hx₁_not : x₁.1 ∉ e.1 :=
-          (Finset.mem_sdiff.mp (Finset.mem_filter.mp (hW_sub e x₁.2)).1).2
-        have he_pos : 0 < e.1.card := by
-          have hc := (Finset.mem_powersetCard.mp e.2).2
-          omega
-        obtain ⟨z, hz⟩ := Finset.card_pos.mp he_pos
-        have hv_eq : (toV₂ z₀ (insert x₁.1 e.1) (hins_card e x₁)).1 =
-            (toV₂ z₀ (insert x₂.1 e.1) (hins_card e x₂)).1 := congrArg Subtype.val heq
-        have h_ins_eq : insert x₁.1 e.1 = insert x₂.1 e.1 := by
-          rcases toV₂_cases z₀ (insert x₁.1 e.1) (hins_card e x₁) with h1 | h1 <;>
-            rcases toV₂_cases z₀ (insert x₂.1 e.1) (hins_card e x₂) with h2 | h2
-          · rw [← h1, hv_eq, h2]
-          · exfalso
-            have hz1 : z ∈ insert x₁.1 e.1 := Finset.mem_insert_of_mem hz
-            have hz2 : z ∈ (insert x₂.1 e.1)ᶜ := by rw [← h2, ← hv_eq, h1]; exact hz1
-            exact Finset.mem_compl.mp hz2 (Finset.mem_insert_of_mem hz)
-          · exfalso
-            have hz2 : z ∈ insert x₂.1 e.1 := Finset.mem_insert_of_mem hz
-            have hz1 : z ∈ (insert x₁.1 e.1)ᶜ := by rw [← h1, hv_eq, h2]; exact hz2
-            exact Finset.mem_compl.mp hz1 (Finset.mem_insert_of_mem hz)
-          · exact compl_injective (by rw [← h1, hv_eq, h2])
-        have hx₁_mem : x₁.1 ∈ insert x₂.1 e.1 := h_ins_eq ▸ Finset.mem_insert_self x₁.1 e.1
-        rcases Finset.mem_insert.mp hx₁_mem with hxeq | hxe
-        · exact Subtype.ext hxeq
-        · exact absurd hxe hx₁_not }
+        rcases toV₂_eq_toV₂ heq with hinsert_eq | hcompl
+        · exact hinsert e hinsert_eq
+        · have he_pos : 0 < e.val.card := by
+            have hc := (Finset.mem_powersetCard.mp e.property).2
+            omega
+          obtain ⟨z, hz⟩ := Finset.card_pos.mp he_pos
+          have hz₁ : z ∈ insert x₁.val e.val := Finset.mem_insert_of_mem hz
+          exact False.elim (Finset.mem_compl.mp (hcompl ▸ hz₁) (Finset.mem_insert_of_mem hz)) }
   let S₂ : I₂ m → Finset (V₂ m z₀) := fun e ↦ Finset.univ.map (emb_E e)
   let bad₂ : I₂ m → (V₂ m z₀ → Bool) → Prop := fun e ω ↦
     (Finset.univ.filter (fun x : {x // x ∈ W_E e} ↦
@@ -786,20 +756,13 @@ theorem exists_colouring_D (m L t₀ : ℕ) (hm : m = 2000) (hL : L = 150) (ht�
         have hx_not : x.1 ∉ e'.1 :=
           (Finset.mem_sdiff.mp (Finset.mem_filter.mp (hW_sub e' x.2)).1).2
         have herase : (insert x.1 e'.1).erase x.1 = e'.1 := Finset.erase_insert hx_not
-        have hv_val : (toV₂ z₀ (insert x.1 e'.1) (hins_card e' x)).1 = v.1 :=
-          congrArg Subtype.val hxv
-        rcases toV₂_cases z₀ (insert x.1 e'.1) (hins_card e' x) with h1 | h1
-        · have hins_v : insert x.1 e'.1 = v.1 := h1.symm.trans hv_val
-          apply Finset.mem_union_left
-          refine Finset.mem_image.mpr ⟨x.1, ?_, ?_⟩
-          · rw [← hins_v]; exact Finset.mem_insert_self x.1 e'.1
-          · rw [← hins_v, herase]; rfl
-        · have hins_vc : insert x.1 e'.1 = v.1ᶜ :=
-            compl_injective (by rw [compl_compl, ← h1, hv_val])
-          apply Finset.mem_union_right
-          refine Finset.mem_image.mpr ⟨x.1, ?_, ?_⟩
-          · rw [← hins_vc]; exact Finset.mem_insert_self x.1 e'.1
-          · rw [← hins_vc, herase]; rfl
+        rcases (toV₂_eq_iff (hins_card e' x) v).mp hxv with hins_v | hins_vc
+        · apply Finset.mem_union_left
+          exact Finset.mem_image.mpr ⟨x.val, hins_v ▸ Finset.mem_insert_self _ _, by
+            rw [← hins_v, herase]; rfl⟩
+        · apply Finset.mem_union_right
+          exact Finset.mem_image.mpr ⟨x.val, hins_vc ▸ Finset.mem_insert_self _ _, by
+            rw [← hins_vc, herase]; rfl⟩
       calc
         (Finset.univ.filter (fun e' : I₂ m ↦ v ∈ S₂ e')).card
             = ((Finset.univ.filter (fun e' : I₂ m ↦ v ∈ S₂ e')).map
@@ -833,21 +796,19 @@ theorem exists_colouring_D (m L t₀ : ℕ) (hm : m = 2000) (hL : L = 150) (ht�
     unfold colouredFamily at hAD hAcD
     rcases Finset.mem_biUnion.mp hAD with ⟨v₁, _, hv₁⟩
     rcases Finset.mem_biUnion.mp hAcD with ⟨v₂, _, hv₂⟩
-    have hv₁_0 : z₀ ∈ v₁.1 := (Finset.mem_filter.mp v₁.2).2
-    have hv₂_0 : z₀ ∈ v₂.1 := (Finset.mem_filter.mp v₂.2).2
-    have hcan₁ : (if z₀ ∈ A then A else Aᶜ) = v₁.1 := by
+    have hA : A.card = m := by
+      have hv_card := (Finset.mem_powersetCard.mp (Finset.mem_filter.mp v₁.property).1).2
       rcases (mem_pickSet_cases hv₁).1 with rfl | rfl
-      · simp [hv₁_0]
-      · have hnot : z₀ ∉ v₁.1ᶜ := by rw [Finset.mem_compl]; exact not_not.mpr hv₁_0
-        simp [hnot]
-    have hcan₂ : (if z₀ ∈ A then A else Aᶜ) = v₂.1 := by
+      · exact hv_card
+      · rw [Finset.card_compl, Fintype.card_fin, hv_card]
+        omega
+    have hrep₁ := (toV₂_eq_iff hA v₁).mpr (mem_pickSet_cases hv₁).1
+    have hrep₂ : toV₂ z₀ A hA = v₂ := by
+      apply (toV₂_eq_iff hA v₂).mpr
       rcases (mem_pickSet_cases hv₂).1 with h | h
-      · have hA : A = v₂.1ᶜ := compl_injective (by rw [compl_compl, h])
-        have hnot : z₀ ∉ v₂.1ᶜ := by rw [Finset.mem_compl]; exact not_not.mpr hv₂_0
-        rw [hA]; simp [hnot]
-      · have hA : A = v₂.1 := compl_injective h
-        rw [hA]; simp [hv₂_0]
-    have hv_eq : v₁ = v₂ := Subtype.ext (hcan₁.symm.trans hcan₂)
+      · exact Or.inr (compl_injective (by simpa using h))
+      · exact Or.inl (compl_injective h)
+    have hv_eq := hrep₁.symm.trans hrep₂
     rw [← hv_eq] at hv₂
     have heq_Ac : A = Aᶜ := Finset.card_le_one.mp (card_pickSet_le_one G ω v₁) A hv₁ Aᶜ hv₂
     by_cases h0 : z₀ ∈ A
@@ -864,17 +825,8 @@ theorem exists_colouring_D (m L t₀ : ℕ) (hm : m = 2000) (hL : L = 150) (ht�
     have hge : t₀ ≤ hits.card := by
       dsimp only [hits]
       omega
-    have hinj_ins : Function.Injective (fun x : {x // x ∈ W_E e} ↦ insert x.1 e.1) := by
-      intro x₁ x₂ heq
-      dsimp only at heq
-      have hx₁_not : x₁.1 ∉ e.1 :=
-        (Finset.mem_sdiff.mp (Finset.mem_filter.mp (hW_sub e x₁.2)).1).2
-      have hx₁_mem : x₁.1 ∈ insert x₂.1 e.1 := heq ▸ Finset.mem_insert_self x₁.1 e.1
-      rcases Finset.mem_insert.mp hx₁_mem with hxeq | hxe
-      · exact Subtype.ext hxeq
-      · exact absurd hxe hx₁_not
     have hsub_deg :
-        hits.map ⟨fun x : {x // x ∈ W_E e} ↦ insert x.1 e.1, hinj_ins⟩ ⊆
+        hits.map ⟨fun x : {x // x ∈ W_E e} ↦ insert x.val e.val, hinsert e⟩ ⊆
           (colouredFamily G ω).filter (fun A ↦ E ⊆ A) := by
       intro A hA
       rcases Finset.mem_map.mp hA with ⟨x, hx_hits, rfl⟩
@@ -886,7 +838,7 @@ theorem exists_colouring_D (m L t₀ : ℕ) (hm : m = 2000) (hL : L = 150) (ht�
     unfold setDegree
     calc
       t₀ ≤ hits.card := hge
-      _ = (hits.map ⟨fun x : {x // x ∈ W_E e} ↦ insert x.1 e.1, hinj_ins⟩).card :=
+      _ = (hits.map ⟨fun x : {x // x ∈ W_E e} ↦ insert x.val e.val, hinsert e⟩).card :=
           (Finset.card_map _).symm
       _ ≤ ((colouredFamily G ω).filter (fun A ↦ E ⊆ A)).card := Finset.card_le_card hsub_deg
 
