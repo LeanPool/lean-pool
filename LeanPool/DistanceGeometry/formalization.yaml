@@ -8,14 +8,19 @@ project:
     affinely independent centers in Euclidean three-space determine at most two points
     with prescribed distances; and verifies the Cayley--Menger determinant for segments
     and triangles, including the triangle-area identity underlying Heron's formula.
+    Also settles Euler's problem of finding a triangle from the distances between its
+    circumcenter, its orthocenter and its incenter, with the exact condition of existence
+    and the uniqueness of the triangle.
   authors:
   - Egor Lyfar
+  - Michel Hua
   license: Apache-2.0
 classification:
   msc2020:
   - 51K05
   - 52C99
   - 15A18
+  - 51M04
 sources:
 - title: Remarks to Maurice Fréchet's article Sur la définition axiomatique d'une
     classe d'espace distanciés vectoriellement applicable sur l'espace de Hilbert
@@ -23,10 +28,25 @@ sources:
   relationship: formalizes
   authors:
   - Isaac Jacob Schoenberg
+- title: Solutio facilis problematum quorundam geometricorum difficillimorum (E325)
+  id: https://scholarlycommons.pacific.edu/euler-works/325/
+  relationship: formalizes
+  authors:
+  - Leonhard Euler
+  note: Section 31. The third condition of Euler is not needed; the theorem has the first two.
+- title: Euler lines, tritangent centers, and their triangles
+  id: https://www.jstor.org/stable/2322671
+  relationship: background
+  authors:
+  - Andrew P. Guinand
 related_formalizations:
 - name: lyfar/distance-geometry-lean
   id: https://github.com/lyfar/distance-geometry-lean
   relationship: adapts
+- name: Commutator-IO/EulerArchivesProofs
+  id: https://github.com/Commutator-IO/EulerArchivesProofs
+  relationship: adapts
+  note: Euler/Geometry/E325Guinand.lean, commit 5768dce, for the triangle and its centers.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -35,6 +55,9 @@ status:
   - declaration: DistanceGeometry.trilateration_le_two
   - declaration: DistanceGeometry.encard_setOf_forall_dist_eq_le_two
   - declaration: DistanceGeometry.cayleyMenger_det_heron
+  - declaration: DistanceGeometry.exists_triangle_circumcenter_orthocenter_incenter_iff
+  - declaration: DistanceGeometry.range_points_eq_of_centers_eq
+  - declaration: DistanceGeometry.exists_triangle_iff_mem_orthocentroidal
 automation:
   methods:
   - method: other
