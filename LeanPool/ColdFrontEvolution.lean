@@ -1,6 +1,5 @@
 /-
-Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -8,48 +7,47 @@ module
 
 public import LeanPool.ColdFrontEvolution.Attainment
 public import LeanPool.ColdFrontEvolution.Basic
-public import LeanPool.ColdFrontEvolution.Evolution
-public import LeanPool.ColdFrontEvolution.Interface
 public import LeanPool.ColdFrontEvolution.Measured
 
 /-!
-# Cold-front reflection on a rational lattice: packet attainment and observational witnesses
+# ColdFrontEvolution
 
-Source: url:https://github.com/malahydeal/lean-pool/tree/42681c437098c5e6e80459059515fe42d8863606/LeanPool/ColdFrontEvolution
-Authors: Joe Bolle, Kai
-Status: verified
-Main declarations: `LeanPool.ColdFrontEvolution.interface_matching_unique`,
-  `LeanPool.ColdFrontEvolution.evolve_outgoing`, `LeanPool.ColdFrontEvolution.no_early_signal`,
-  `LeanPool.ColdFrontEvolution.invEvolve_evolve`, `LeanPool.ColdFrontEvolution.segmentEnergy_step`,
-  `LeanPool.ColdFrontEvolution.packet_reflection_attainment`,
-  `LeanPool.ColdFrontEvolution.packet_energy_split`,
-  `LeanPool.ColdFrontEvolution.steady_stream_attainment`,
-  `LeanPool.ColdFrontEvolution.target_reflection_attainment`,
-  `LeanPool.ColdFrontEvolution.reflection_sign_attainment`,
-  `LeanPool.ColdFrontEvolution.a3667_evolved_window`,
-  `LeanPool.ColdFrontEvolution.rxcj_evolved_sign_open`,
-  `LeanPool.ColdFrontEvolution.evolved_front_ordering`,
-  `LeanPool.ColdFrontEvolution.falsification_thresholds_sharp`,
-  `LeanPool.ColdFrontEvolution.capstone_cold_front_evolution`
-Tags: mathematical-physics, scattering, discrete-dynamics, attainment, interval-arithmetic
-MSC: 81Q05, 35P25
--/
+Original Lean formalization by Joe Bolle with Kai, Apache-2.0.
+Candidate model only. Claims only what Lean proves.
+Bounce is predicted, not measured.
 
-/-! ## Model and scope
+Cold-front evolution as a specialization, not a second
+dynamics: `CoupledWaveReflection` at left impedance `1`
+and right impedance `c * q` (density contrast `c` times
+declared rational factor `q`), reusing its matching,
+propagation, reversibility, segment balance, packet and
+steady-state results, and the landed `BounceInterface`
+cold-front intervals for A3667 and RXCJ0352.9+1941.
+The additional content is the contrast-factor
+parameterization, the prescribed dense-side amplitude
+attaining a target (including exact cancellation), sign
+and ordering of attained packets, explicit RXCJ0352
+temperature pairs in the input intervals with negative,
+zero, and positive evolved signs, and sharp
+falsification thresholds.
 
-The light and dense fields shift one site per step in their respective lattice
-coordinates. Sharp matching uses the existing BounceInterface laws at
-`z = c * q`. In an acoustic interpretation `Z = ρv` gives `q` as the
-wave-speed ratio. The temperature-based model assumes `q ^ 2` is the
-temperature ratio. Physical speeds additionally depend on how lattice sites
-and steps are measured.
+Acoustic reading: `Z = rho * v`, so the factor
+multiplying density contrast is the speed ratio; with
+`v` proportional to `sqrt T`, `q ^ 2` is the dense to
+light temperature ratio, carried as a stated hypothesis.
+Propagation takes equal one-site steps in the lattice
+coordinates on both half-chains; that discrete
+assumption is separate from physical wave speeds and
+needs side-dependent physical spacing or rescaling
+under the acoustic reading. No physical realization,
+continuum limit, or dispersion is claimed.
 
-The measured-box results concern the reflected ratio of an attained unit
-packet. The rounded boxes contain rational observational points. The three
-RXCJ0352 signed outcomes also have exact rational input temperature pairs
-strictly inside the published intervals. The dense-side input for any
-prescribed outgoing light-side target is stated as a steady-stream corollary.
-
-The project is conditional on the rational update. Its realization by an
-observed cold front remains open.
+Overlap fence: CoupledWaveReflection is the generic
+two-medium dynamics and BounceInterface the
+sharp-interface law with cold-front boxes; neither
+main is re-proved here. Background: Joseph Bolle,
+Zenodo DOI 10.5281/zenodo.24525538, CC BY 4.0, distinct
+from this Apache-2.0 source. C19 foundation is Greg D.
+Partin's construction, credited distinctly; not a
+coauthor, no C19 result used.
 -/
