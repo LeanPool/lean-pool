@@ -362,7 +362,7 @@ theorem truncatedTrial_sub_geometricTrial_apply {μ : ℝ} (hμ0 : 0 ≤ μ) (h�
     (N n : ℕ) :
     ((truncatedTrial μ N - geometricTrial hμ0 hμ1 : DomainLimitationSpace) : ℕ → ℝ) n
       = if n < N then 0 else -(μ ^ n) := by
-  rw [lp.coeFn_sub]
+  rw [FunLike.coe_sub]
   by_cases hn : n < N <;>
     simp [hn, truncatedTrial_apply, geometricTrial_apply, truncatedTrialSequence]
 

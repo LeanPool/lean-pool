@@ -736,7 +736,8 @@ theorem isFormalAdjoint_specRestrict :
   have hsym : A.IsFormalAdjoint A := by
     have h := _root_.LinearPMap.adjoint_isFormalAdjoint (T := A) hA.dense_domain
     rwa [_root_.LinearPMap.isSelfAdjoint_def.mp hA] at h
-  have := hsym ⟨((x : specRange hA B hB) : H), x.property⟩ ⟨((y : specRange hA B hB) : H), y.property⟩
+  have := hsym ⟨((x : specRange hA B hB) : H), x.property⟩
+    ⟨((y : specRange hA B hB) : H), y.property⟩
   simpa only [Submodule.coe_inner, specRestrict_apply] using this
 
 /-- Every vector of the spectral range is a resolvent image *inside* the

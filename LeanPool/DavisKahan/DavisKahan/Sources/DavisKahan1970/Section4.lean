@@ -156,19 +156,19 @@ theorem proposition4_1_compact_orthonormalVectors_complex
       (TauCeti.ApproximationNumber.approximationNumber_gramOperator_complex T n)
   let e : {n : ℕ // 0 < TauCeti.principalSineSequence U V n} ≃
       {n : ℕ // 0 < A.approximationNumber n} :=
-    { toFun := fun n => ⟨n, by rw [hseq]; nlinarith [n.2]⟩
+    { toFun := fun n => ⟨n, by rw [hseq]; nlinarith [n.property]⟩
       invFun := fun n => ⟨n, by
-        have hn := n.2
+        have hn := n.property
         rw [hseq] at hn
         nlinarith [TauCeti.principalSineSequence_nonneg U V n]⟩
       left_inv := fun n => Subtype.ext rfl
       right_inv := fun n => Subtype.ext rfl }
   let v : {n : ℕ // 0 < TauCeti.principalSineSequence U V n} → U := fun n =>
-    TauCeti.positiveApproximationEigenvector hAc hAs hApos (e n) (e n).2
+    TauCeti.positiveApproximationEigenvector hAc hAs hApos (e n) (e n).property
   have hvon : Orthonormal ℂ v := by
     change Orthonormal ℂ
       ((fun n : {n : ℕ // 0 < A.approximationNumber n} =>
-        TauCeti.positiveApproximationEigenvector hAc hAs hApos n n.2) ∘ e)
+        TauCeti.positiveApproximationEigenvector hAc hAs hApos n n.property) ∘ e)
     exact (TauCeti.orthonormal_positiveApproximationEigenvector hAc hAs hApos).comp
       e e.injective
   refine ⟨v, hvon, fun n => ?_⟩
@@ -176,7 +176,7 @@ theorem proposition4_1_compact_orthonormalVectors_complex
   let s : ℝ := TauCeti.principalSineSequence U V n
   have hxnorm : ‖x‖ = 1 := hvon.1 n
   have hAx := TauCeti.apply_positiveApproximationEigenvector hAc hAs hApos
-    (e n) (e n).2
+    (e n) (e n).property
   have hTx : ‖T x‖ = s := by
     have hen : ((e n : {n : ℕ // 0 < A.approximationNumber n}) : ℕ) = (n : ℕ) := rfl
     have hnormsq : ‖T x‖ ^ 2 = s ^ 2 := by
@@ -189,7 +189,7 @@ theorem proposition4_1_compact_orthonormalVectors_complex
             RCLike.re_ofReal_mul, inner_self_eq_norm_sq, hxnorm, one_pow]
           rw [hseq, hen]
           simp only [s, mul_one]
-    nlinarith [norm_nonneg (T x), n.2]
+    nlinarith [norm_nonneg (T x), n.property]
   have hproj : ‖DavisKahan.Section4.sourceCosine U V x‖ =
       Real.cos (TauCeti.principalAngleSequence U V n) := by
     have hpy := V.norm_sq_eq_add_norm_sq_starProjection (x : H)

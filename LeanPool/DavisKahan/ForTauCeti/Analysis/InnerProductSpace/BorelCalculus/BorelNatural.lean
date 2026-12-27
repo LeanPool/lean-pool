@@ -90,7 +90,7 @@ stated for symbols pulled back from `ℂ` without losing any generality. -/
 theorem exists_comp_val_eq {f : spectrum ℂ a → ℂ} (hf : IsBddMeasurable f) :
     ∃ g : ℂ → ℂ, Measurable g ∧ (∀ z, ‖g z‖ ≤ hf.chooseBound) ∧
       ∀ w : spectrum ℂ a, f w = g (w : ℂ) := by
-  have hmeas : MeasurableSet (spectrum ℂ a) := (spectrum.isCompact a).isClosed.measurableSet
+  have hmeas : MeasurableSet (spectrum ℂ a) := (spectrum.isCompact ℂ a).isClosed.measurableSet
   have hemb : MeasurableEmbedding ((↑) : spectrum ℂ a → ℂ) :=
     MeasurableEmbedding.subtypeVal hmeas
   refine ⟨Function.extend Subtype.val f fun _ => 0,

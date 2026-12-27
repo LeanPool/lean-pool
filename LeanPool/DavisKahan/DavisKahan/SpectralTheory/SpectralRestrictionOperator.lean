@@ -76,7 +76,7 @@ theorem selfAdjointSpectralRestriction_inclusion_mem_domain
     (x : (selfAdjointSpectralRestriction A hA B hB).domain) :
     selfAdjointSpectralSubspaceInclusion A hA B hB
         (x : selfAdjointSpectralSubspace A hA B hB) ∈ A.domain :=
-  x.2
+  x.property
 
 /-- The spectral-range inclusion intertwines the restricted closed operator
 with the ambient self-adjoint operator. -/

@@ -83,18 +83,18 @@ theorem semiboundedAbove_reducingRestriction_iff
   · intro h x hx
     have hy : (⟨(x : H), hx⟩ : U) ∈
         (TauCeti.LinearPMap.reducingRestriction B U hred).domain :=
-      (TauCeti.LinearPMap.mem_reducingRestriction_domain_iff B U hred _).mpr x.2
+      (TauCeti.LinearPMap.mem_reducingRestriction_domain_iff B U hred _).mpr x.property
     have := h ⟨⟨(x : H), hx⟩, hy⟩
     rwa [show (TauCeti.LinearPMap.reducingRestriction B U hred ⟨⟨(x : H), hx⟩, hy⟩ : U)
-        = ⟨B ⟨(x : H), x.2⟩, hred.invariant _ hx⟩ from
-          Subtype.ext (TauCeti.LinearPMap.coe_reducingRestriction_apply B U hred _ x.2),
+        = ⟨B ⟨(x : H), x.property⟩, hred.invariant _ hx⟩ from
+          Subtype.ext (TauCeti.LinearPMap.coe_reducingRestriction_apply B U hred _ x.property),
       Submodule.coe_inner] at this
   · intro h y
     have hmem : ((y : U) : H) ∈ B.domain :=
-      (TauCeti.LinearPMap.mem_reducingRestriction_domain_iff B U hred _).mp y.2
-    have := h ⟨((y : U) : H), hmem⟩ (y : U).2
+      (TauCeti.LinearPMap.mem_reducingRestriction_domain_iff B U hred _).mp y.property
+    have := h ⟨((y : U) : H), hmem⟩ (y : U).property
     rwa [show (TauCeti.LinearPMap.reducingRestriction B U hred y : U)
-        = ⟨B ⟨((y : U) : H), hmem⟩, hred.invariant _ (y : U).2⟩ from
+        = ⟨B ⟨((y : U) : H), hmem⟩, hred.invariant _ (y : U).property⟩ from
           Subtype.ext (TauCeti.LinearPMap.coe_reducingRestriction_apply B U hred _ hmem),
       Submodule.coe_inner]
 
@@ -111,18 +111,18 @@ theorem semiboundedBelow_reducingRestriction_iff
   · intro h x hx
     have hy : (⟨(x : H), hx⟩ : U) ∈
         (TauCeti.LinearPMap.reducingRestriction B U hred).domain :=
-      (TauCeti.LinearPMap.mem_reducingRestriction_domain_iff B U hred _).mpr x.2
+      (TauCeti.LinearPMap.mem_reducingRestriction_domain_iff B U hred _).mpr x.property
     have := h ⟨⟨(x : H), hx⟩, hy⟩
     rwa [show (TauCeti.LinearPMap.reducingRestriction B U hred ⟨⟨(x : H), hx⟩, hy⟩ : U)
-        = ⟨B ⟨(x : H), x.2⟩, hred.invariant _ hx⟩ from
-          Subtype.ext (TauCeti.LinearPMap.coe_reducingRestriction_apply B U hred _ x.2),
+        = ⟨B ⟨(x : H), x.property⟩, hred.invariant _ hx⟩ from
+          Subtype.ext (TauCeti.LinearPMap.coe_reducingRestriction_apply B U hred _ x.property),
       Submodule.coe_inner] at this
   · intro h y
     have hmem : ((y : U) : H) ∈ B.domain :=
-      (TauCeti.LinearPMap.mem_reducingRestriction_domain_iff B U hred _).mp y.2
-    have := h ⟨((y : U) : H), hmem⟩ (y : U).2
+      (TauCeti.LinearPMap.mem_reducingRestriction_domain_iff B U hred _).mp y.property
+    have := h ⟨((y : U) : H), hmem⟩ (y : U).property
     rwa [show (TauCeti.LinearPMap.reducingRestriction B U hred y : U)
-        = ⟨B ⟨((y : U) : H), hmem⟩, hred.invariant _ (y : U).2⟩ from
+        = ⟨B ⟨((y : U) : H), hmem⟩, hred.invariant _ (y : U).property⟩ from
           Subtype.ext (TauCeti.LinearPMap.coe_reducingRestriction_apply B U hred _ hmem),
       Submodule.coe_inner]
 
@@ -222,7 +222,7 @@ theorem theorem8_1_upperCompressionRepulsion_ofBlockPlacement_unbounded_complex
       (TauCeti.LinearPMap.reducingRestriction
         (TauCeti.LinearPMap.addBounded A Hop) Q hQred) alpha)
     (x : (TauCeti.LinearPMap.addBounded A Hop).domain) (hx : (x : Hc) ∈ Pᗮ) :
-    RCLike.re ⟪A ⟨(x : Hc), x.2⟩, (x : Hc)⟫_ℂ - alpha * ‖(x : Hc)‖ ^ 2 ≤
+    RCLike.re ⟪A ⟨(x : Hc), x.property⟩, (x : Hc)⟫_ℂ - alpha * ‖(x : Hc)‖ ^ 2 ≤
       RCLike.re ⟪TauCeti.LinearPMap.addBounded A Hop
           ⟨Qᗮ.starProjection (x : Hc), hQred.orthogonalProjection_mem_domain x⟩,
         Qᗮ.starProjection (x : Hc)⟫_ℂ
@@ -238,7 +238,7 @@ theorem theorem8_1_upperCompressionRepulsion_ofBlockPlacement_unbounded_complex
   have hzero : ⟪Hop (x : Hc), (x : Hc)⟫_ℂ = 0 :=
     (Submodule.mem_orthogonal P (x : Hc)).mp hx _ (hHPperp _ hx)
   have hform : RCLike.re ⟪TauCeti.LinearPMap.addBounded A Hop x, (x : Hc)⟫_ℂ
-      = RCLike.re ⟪A ⟨(x : Hc), x.2⟩, (x : Hc)⟫_ℂ := by
+      = RCLike.re ⟪A ⟨(x : Hc), x.property⟩, (x : Hc)⟫_ℂ := by
     rw [TauCeti.LinearPMap.addBounded_apply, inner_add_left, map_add, hzero]
     simp only [map_zero, add_zero]
     rfl
@@ -258,7 +258,7 @@ theorem theorem8_1_lowerCompressionRepulsion_ofBlockPlacement_unbounded_complex
       (TauCeti.LinearPMap.reducingRestriction
         (TauCeti.LinearPMap.addBounded A Hop) Qᗮ hQred.orthogonal) (alpha + delta))
     (x : (TauCeti.LinearPMap.addBounded A Hop).domain) (hx : (x : Hc) ∈ P) :
-    (alpha + delta) * ‖(x : Hc)‖ ^ 2 - RCLike.re ⟪A ⟨(x : Hc), x.2⟩, (x : Hc)⟫_ℂ ≤
+    (alpha + delta) * ‖(x : Hc)‖ ^ 2 - RCLike.re ⟪A ⟨(x : Hc), x.property⟩, (x : Hc)⟫_ℂ ≤
       (alpha + delta) * ‖Q.starProjection (x : Hc)‖ ^ 2
         - RCLike.re ⟪TauCeti.LinearPMap.addBounded A Hop
             ⟨Q.starProjection (x : Hc), hQred.projection_mem_domain x⟩,
@@ -276,7 +276,7 @@ theorem theorem8_1_lowerCompressionRepulsion_ofBlockPlacement_unbounded_complex
       rw [Submodule.orthogonal_orthogonal]; exact hx
     exact (Submodule.mem_orthogonal Pᗮ (x : Hc)).mp hxperp _ (hHP _ hx)
   have hform : RCLike.re ⟪TauCeti.LinearPMap.addBounded A Hop x, (x : Hc)⟫_ℂ
-      = RCLike.re ⟪A ⟨(x : Hc), x.2⟩, (x : Hc)⟫_ℂ := by
+      = RCLike.re ⟪A ⟨(x : Hc), x.property⟩, (x : Hc)⟫_ℂ := by
     rw [TauCeti.LinearPMap.addBounded_apply, inner_add_left, map_add, hzero]
     simp only [map_zero, add_zero]
     rfl
@@ -316,7 +316,7 @@ theorem theorem8_1_upperCompressionRepulsion_sourceExact_unbounded_complex
     (_hQangle : TauCeti.DavisKahanExt.maximalAngle P Q ≤ Real.pi / 4)
     (_hcross : DavisKahan.CrossedDefectsEquivalent P Q)
     (x : (TauCeti.LinearPMap.addBounded A Hop).domain) (hx : (x : Hc) ∈ Pᗮ) :
-    RCLike.re ⟪A ⟨(x : Hc), x.2⟩, (x : Hc)⟫_ℂ - alpha * ‖(x : Hc)‖ ^ 2 ≤
+    RCLike.re ⟪A ⟨(x : Hc), x.property⟩, (x : Hc)⟫_ℂ - alpha * ‖(x : Hc)‖ ^ 2 ≤
       RCLike.re ⟪TauCeti.LinearPMap.addBounded A Hop
           ⟨Qᗮ.starProjection (x : Hc), hQred.orthogonalProjection_mem_domain x⟩,
         Qᗮ.starProjection (x : Hc)⟫_ℂ
@@ -349,7 +349,7 @@ theorem theorem8_1_lowerCompressionRepulsion_sourceExact_unbounded_complex
     (_hQangle : TauCeti.DavisKahanExt.maximalAngle P Q ≤ Real.pi / 4)
     (_hcross : DavisKahan.CrossedDefectsEquivalent P Q)
     (x : (TauCeti.LinearPMap.addBounded A Hop).domain) (hx : (x : Hc) ∈ P) :
-    (alpha + delta) * ‖(x : Hc)‖ ^ 2 - RCLike.re ⟪A ⟨(x : Hc), x.2⟩, (x : Hc)⟫_ℂ ≤
+    (alpha + delta) * ‖(x : Hc)‖ ^ 2 - RCLike.re ⟪A ⟨(x : Hc), x.property⟩, (x : Hc)⟫_ℂ ≤
       (alpha + delta) * ‖Q.starProjection (x : Hc)‖ ^ 2
         - RCLike.re ⟪TauCeti.LinearPMap.addBounded A Hop
             ⟨Q.starProjection (x : Hc), hQred.projection_mem_domain x⟩,
@@ -386,13 +386,13 @@ theorem theorem8_1_exists_branch_withCompression_unbounded_complex
             (alpha + delta) ∧
           TauCeti.DavisKahanExt.maximalAngle P Q ≤ Real.pi / 4) ∧
         (∀ x : (TauCeti.LinearPMap.addBounded A Hop).domain, (x : Hc) ∈ Pᗮ →
-          RCLike.re ⟪A ⟨(x : Hc), x.2⟩, (x : Hc)⟫_ℂ - alpha * ‖(x : Hc)‖ ^ 2 ≤
+          RCLike.re ⟪A ⟨(x : Hc), x.property⟩, (x : Hc)⟫_ℂ - alpha * ‖(x : Hc)‖ ^ 2 ≤
             RCLike.re ⟪TauCeti.LinearPMap.addBounded A Hop
                 ⟨Qᗮ.starProjection (x : Hc), hQred.orthogonalProjection_mem_domain x⟩,
               Qᗮ.starProjection (x : Hc)⟫_ℂ
               - alpha * ‖Qᗮ.starProjection (x : Hc)‖ ^ 2) ∧
         (∀ x : (TauCeti.LinearPMap.addBounded A Hop).domain, (x : Hc) ∈ P →
-          (alpha + delta) * ‖(x : Hc)‖ ^ 2 - RCLike.re ⟪A ⟨(x : Hc), x.2⟩, (x : Hc)⟫_ℂ ≤
+          (alpha + delta) * ‖(x : Hc)‖ ^ 2 - RCLike.re ⟪A ⟨(x : Hc), x.property⟩, (x : Hc)⟫_ℂ ≤
             (alpha + delta) * ‖Q.starProjection (x : Hc)‖ ^ 2
               - RCLike.re ⟪TauCeti.LinearPMap.addBounded A Hop
                   ⟨Q.starProjection (x : Hc), hQred.projection_mem_domain x⟩,
@@ -522,7 +522,7 @@ theorem theorem8_1_upperCompressionRepulsion_ofBlockPlacement_unbounded_real
       (TauCeti.LinearPMap.reducingRestriction
         (TauCeti.LinearPMap.addBounded A Hop) Q hQred) alpha)
     (x : (TauCeti.LinearPMap.addBounded A Hop).domain) (hx : (x : Er) ∈ Pᗮ) :
-    ⟪A ⟨(x : Er), x.2⟩, (x : Er)⟫_ℝ - alpha * ‖(x : Er)‖ ^ 2 ≤
+    ⟪A ⟨(x : Er), x.property⟩, (x : Er)⟫_ℝ - alpha * ‖(x : Er)‖ ^ 2 ≤
       ⟪TauCeti.LinearPMap.addBounded A Hop
           ⟨Qᗮ.starProjection (x : Er), hQred.orthogonalProjection_mem_domain x⟩,
         Qᗮ.starProjection (x : Er)⟫_ℝ
@@ -538,7 +538,7 @@ theorem theorem8_1_upperCompressionRepulsion_ofBlockPlacement_unbounded_real
   have hzero : ⟪Hop (x : Er), (x : Er)⟫_ℝ = 0 :=
     (Submodule.mem_orthogonal P (x : Er)).mp hx _ (hHPperp _ hx)
   have hform : ⟪TauCeti.LinearPMap.addBounded A Hop x, (x : Er)⟫_ℝ
-      = ⟪A ⟨(x : Er), x.2⟩, (x : Er)⟫_ℝ := by
+      = ⟪A ⟨(x : Er), x.property⟩, (x : Er)⟫_ℝ := by
     rw [TauCeti.LinearPMap.addBounded_apply, inner_add_left, hzero]
     simp only [add_zero]
     rfl
@@ -555,7 +555,7 @@ theorem theorem8_1_lowerCompressionRepulsion_ofBlockPlacement_unbounded_real
       (TauCeti.LinearPMap.reducingRestriction
         (TauCeti.LinearPMap.addBounded A Hop) Qᗮ hQred.orthogonal) (alpha + delta))
     (x : (TauCeti.LinearPMap.addBounded A Hop).domain) (hx : (x : Er) ∈ P) :
-    (alpha + delta) * ‖(x : Er)‖ ^ 2 - ⟪A ⟨(x : Er), x.2⟩, (x : Er)⟫_ℝ ≤
+    (alpha + delta) * ‖(x : Er)‖ ^ 2 - ⟪A ⟨(x : Er), x.property⟩, (x : Er)⟫_ℝ ≤
       (alpha + delta) * ‖Q.starProjection (x : Er)‖ ^ 2
         - ⟪TauCeti.LinearPMap.addBounded A Hop
             ⟨Q.starProjection (x : Er), hQred.projection_mem_domain x⟩,
@@ -574,7 +574,7 @@ theorem theorem8_1_lowerCompressionRepulsion_ofBlockPlacement_unbounded_real
       rw [Submodule.orthogonal_orthogonal]; exact hx
     exact (Submodule.mem_orthogonal Pᗮ (x : Er)).mp hxperp _ (hHP _ hx)
   have hform : ⟪TauCeti.LinearPMap.addBounded A Hop x, (x : Er)⟫_ℝ
-      = ⟪A ⟨(x : Er), x.2⟩, (x : Er)⟫_ℝ := by
+      = ⟪A ⟨(x : Er), x.property⟩, (x : Er)⟫_ℝ := by
     rw [TauCeti.LinearPMap.addBounded_apply, inner_add_left, hzero]
     simp only [add_zero]
     rfl
@@ -606,7 +606,7 @@ theorem theorem8_1_upperCompressionRepulsion_sourceExact_unbounded_real
     (_hQangle : TauCeti.DavisKahanExt.maximalAngle P Q ≤ Real.pi / 4)
     (_hcross : DavisKahan.CrossedDefectsEquivalent P Q)
     (x : (TauCeti.LinearPMap.addBounded A Hop).domain) (hx : (x : Er) ∈ Pᗮ) :
-    ⟪A ⟨(x : Er), x.2⟩, (x : Er)⟫_ℝ - alpha * ‖(x : Er)‖ ^ 2 ≤
+    ⟪A ⟨(x : Er), x.property⟩, (x : Er)⟫_ℝ - alpha * ‖(x : Er)‖ ^ 2 ≤
       ⟪TauCeti.LinearPMap.addBounded A Hop
           ⟨Qᗮ.starProjection (x : Er), hQred.orthogonalProjection_mem_domain x⟩,
         Qᗮ.starProjection (x : Er)⟫_ℝ
@@ -637,7 +637,7 @@ theorem theorem8_1_lowerCompressionRepulsion_sourceExact_unbounded_real
     (_hQangle : TauCeti.DavisKahanExt.maximalAngle P Q ≤ Real.pi / 4)
     (_hcross : DavisKahan.CrossedDefectsEquivalent P Q)
     (x : (TauCeti.LinearPMap.addBounded A Hop).domain) (hx : (x : Er) ∈ P) :
-    (alpha + delta) * ‖(x : Er)‖ ^ 2 - ⟪A ⟨(x : Er), x.2⟩, (x : Er)⟫_ℝ ≤
+    (alpha + delta) * ‖(x : Er)‖ ^ 2 - ⟪A ⟨(x : Er), x.property⟩, (x : Er)⟫_ℝ ≤
       (alpha + delta) * ‖Q.starProjection (x : Er)‖ ^ 2
         - ⟪TauCeti.LinearPMap.addBounded A Hop
             ⟨Q.starProjection (x : Er), hQred.projection_mem_domain x⟩,
@@ -670,13 +670,13 @@ theorem theorem8_1_exists_branch_withCompression_unbounded_real
             (alpha + delta) ∧
           TauCeti.DavisKahanExt.maximalAngle P Q ≤ Real.pi / 4) ∧
         (∀ x : (TauCeti.LinearPMap.addBounded A Hop).domain, (x : Er) ∈ Pᗮ →
-          ⟪A ⟨(x : Er), x.2⟩, (x : Er)⟫_ℝ - alpha * ‖(x : Er)‖ ^ 2 ≤
+          ⟪A ⟨(x : Er), x.property⟩, (x : Er)⟫_ℝ - alpha * ‖(x : Er)‖ ^ 2 ≤
             ⟪TauCeti.LinearPMap.addBounded A Hop
                 ⟨Qᗮ.starProjection (x : Er), hQred.orthogonalProjection_mem_domain x⟩,
               Qᗮ.starProjection (x : Er)⟫_ℝ
               - alpha * ‖Qᗮ.starProjection (x : Er)‖ ^ 2) ∧
         (∀ x : (TauCeti.LinearPMap.addBounded A Hop).domain, (x : Er) ∈ P →
-          (alpha + delta) * ‖(x : Er)‖ ^ 2 - ⟪A ⟨(x : Er), x.2⟩, (x : Er)⟫_ℝ ≤
+          (alpha + delta) * ‖(x : Er)‖ ^ 2 - ⟪A ⟨(x : Er), x.property⟩, (x : Er)⟫_ℝ ≤
             (alpha + delta) * ‖Q.starProjection (x : Er)‖ ^ 2
               - ⟪TauCeti.LinearPMap.addBounded A Hop
                   ⟨Q.starProjection (x : Er), hQred.projection_mem_domain x⟩,

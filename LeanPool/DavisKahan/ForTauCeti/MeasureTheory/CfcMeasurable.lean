@@ -99,7 +99,7 @@ theorem measurable_of_iUnion_restrict {Ω A : Type*}
 
 variable {Ω A : Type*} [MeasurableSpace Ω]
   [NormedRing A] [StarRing A] [NormedAlgebra ℝ A] [ContinuousStar A] [CompleteSpace A]
-  [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NormOneClass A]
+  [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [MeasurableSpace A] [BorelSpace A]
 
 /--

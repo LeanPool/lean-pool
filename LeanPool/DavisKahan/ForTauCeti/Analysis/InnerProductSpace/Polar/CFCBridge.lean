@@ -79,8 +79,7 @@ on both sides, which makes it an algebra equivalence. Mathlib has the linear equ
 not this upgrade, and `AlgEquiv.spectrum_eq` across it is what carries eigenvalue facts about
 a `Module.End` over to the `ContinuousLinearMap` the functional calculus is stated for. -/
 noncomputable def endAlgEquivContinuousLinearMap : Module.End ℂ H ≃ₐ[ℂ] (H →L[ℂ] H) :=
-  AlgEquiv.ofLinearEquiv LinearMap.toContinuousLinearMap (by ext x; rfl)
-    (fun f g => by ext x; rfl)
+  AlgEquiv.ofLinearEquiv LinearMap.toContinuousLinearMap (fun f g => by ext x; rfl)
 
 omit [CompleteSpace H] in
 /-- **Each eigenvalue lies in the real spectrum of the bounded operator.**

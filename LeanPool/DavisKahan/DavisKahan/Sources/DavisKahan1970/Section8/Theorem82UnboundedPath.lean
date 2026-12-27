@@ -223,6 +223,20 @@ private theorem continuousOn_unitInterval_of_gap_bound (f : ℝ → ℝ) {gam d 
     _ ≤ |s - t| * gam / d := h1
     _ < ε := h3
 
+private theorem lt_on_unitInterval_of_boundary_exclusion (f : ℝ → ℝ) {threshold : ℝ}
+    (hcont : ContinuousOn f (Set.Icc 0 1)) (hstart : f 0 < threshold)
+    (hstep : ∀ t ∈ Set.Icc (0 : ℝ) 1, f t ≤ threshold → f t < threshold) :
+    ∀ u ∈ Set.Icc (0 : ℝ) 1, f u < threshold := by
+  intro u hu
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hsub : Set.Icc (0 : ℝ) u ⊆ Set.Icc (0 : ℝ) 1 := Set.Icc_subset_Icc le_rfl hu.2
+  have hmem : threshold ∈ Set.Icc (f 0) (f u) := ⟨hstart.le, hcon⟩
+  obtain ⟨t, htmem, hft⟩ := intermediate_value_Icc hu.1 (hcont.mono hsub) hmem
+  have hlt := hstep t (hsub htmem) (le_of_eq hft)
+  rw [hft] at hlt
+  exact lt_irrefl _ hlt
+
 /-- **Davis--Kahan 1970, Theorem 8.2, perturbation alternative, at unbounded
 ambient scope, in its directed form.**
 
@@ -416,24 +430,8 @@ theorem theorem8_2_perturbationHalfGap_unbounded_complex
       rw [not_lt] at hcon
       nlinarith [hstrict, hdelta]
     exact lt_sqrt_two_half_of_mul_lt hlt
-  -- connectedness
-  have hsqrtpos : (0 : ℝ) < Real.sqrt 2 / 2 := by
-    have := Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 2)
-    linarith
-  have hall : ∀ t : ℝ, t ∈ Set.Icc (0 : ℝ) 1 → f t < Real.sqrt 2 / 2 := by
-    intro u hu
-    by_contra hcon
-    rw [not_lt] at hcon
-    have hsub : Set.Icc (0 : ℝ) u ⊆ Set.Icc (0 : ℝ) 1 := Set.Icc_subset_Icc le_rfl hu.2
-    have hcont' : ContinuousOn f (Set.Icc 0 u) := hcont.mono hsub
-    have hmem : Real.sqrt 2 / 2 ∈ Set.Icc (f 0) (f u) := by
-      rw [hf0]
-      exact ⟨hsqrtpos.le, hcon⟩
-    obtain ⟨t, htmem, hft⟩ := intermediate_value_Icc hu.1 hcont' hmem
-    have ht1 : t ∈ Set.Icc (0 : ℝ) 1 := hsub htmem
-    have hlt := hboot t ht1 (le_of_eq hft)
-    rw [hft] at hlt
-    exact lt_irrefl _ hlt
+  have hall := lt_on_unitInterval_of_boundary_exclusion f
+    (threshold := Real.sqrt 2 / 2) hcont (by rw [hf0]; positivity) hboot
   -- transport to the source pair
   have hfixP : (pathBand hA hHop l r 1).starProjection ∘L P.starProjection
       = P.starProjection := by
@@ -562,9 +560,9 @@ theorem theorem8_2_residualHalfGap_unbounded_complex
     refine DavisKahan.reducesSubspace_of_isSelfAdjoint_of_invariant hA'sa
       (fun x => hPred.projection_mem_domain x) ?_
     intro x hx
-    change (A ⟨(x : Hc), x.2⟩ : Hc) + D (x : Hc) ∈ P
+    change (A ⟨(x : Hc), x.property⟩ : Hc) + D (x : Hc) ∈ P
     rw [hDP _ hx, add_zero]
-    exact hPred.invariant ⟨(x : Hc), x.2⟩ hx
+    exact hPred.invariant ⟨(x : Hc), x.property⟩ hx
   have hrestr : TauCeti.LinearPMap.reducingRestriction A P hPred
       = TauCeti.LinearPMap.reducingRestriction (TauCeti.LinearPMap.addBounded A D) P
         hPred' := by
@@ -573,7 +571,7 @@ theorem theorem8_2_residualHalfGap_unbounded_complex
     refine Subtype.ext ?_
     change (A ⟨((x : P) : Hc), y⟩ : Hc)
       = (A ⟨((x : P) : Hc), hxy⟩ : Hc) + D ((x : P) : Hc)
-    rw [hDP ((x : P) : Hc) x.2, add_zero]
+    rw [hDP ((x : P) : Hc) x.property, add_zero]
   have htotal : TauCeti.LinearPMap.addBounded (TauCeti.LinearPMap.addBounded A D) K'
       = TauCeti.LinearPMap.addBounded A Hop := by
     rw [addBounded_addBounded, hDdef]

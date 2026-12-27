@@ -517,7 +517,7 @@ theorem approximationNumber_le_of_spectral_band
     IsStarProjection.one_sub ⟨hidem, hsa⟩
   have hcontr : ∀ x : E₁, ‖x - P x‖ ≤ ‖x‖ := by
     intro x
-    have hle : ‖(1 - P : E₁ →L[𝕜] E₁)‖ ≤ 1 := IsStarProjection.norm_le _ hproj
+    have hle : ‖(1 - P : E₁ →L[𝕜] E₁)‖ ≤ 1 := hproj.norm_le
     calc ‖x - P x‖ = ‖(1 - P : E₁ →L[𝕜] E₁) x‖ := by simp
       _ ≤ ‖(1 - P : E₁ →L[𝕜] E₁)‖ * ‖x‖ := (1 - P : E₁ →L[𝕜] E₁).le_opNorm x
       _ ≤ 1 * ‖x‖ := by gcongr

@@ -79,7 +79,7 @@ theorem eq_bot_of_linearIsometryEquiv {K L : Submodule 𝕜 H} (e : K ≃ₗᵢ[
     (hK : K = ⊥) : L = ⊥ := by
   refine (Submodule.eq_bot_iff L).mpr fun x hx => ?_
   have hzero : e.symm ⟨x, hx⟩ = 0 := by
-    have hmem : ((e.symm ⟨x, hx⟩ : K) : H) ∈ K := (e.symm ⟨x, hx⟩).2
+    have hmem : ((e.symm ⟨x, hx⟩ : K) : H) ∈ K := (e.symm ⟨x, hx⟩).property
     exact Subtype.ext ((Submodule.eq_bot_iff K).mp hK _ hmem)
   have hnorm : ‖(⟨x, hx⟩ : L)‖ = 0 := by
     rw [← e.symm.norm_map ⟨x, hx⟩, hzero, norm_zero]

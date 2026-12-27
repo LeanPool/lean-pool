@@ -288,7 +288,7 @@ Hilbert space, in unrestricted dimension.** -/
 instance instContinuousFunctionalCalculusRealIsSelfAdjoint :
     ContinuousFunctionalCalculus ℝ (E →L[ℝ] E) IsSelfAdjoint where
   predicate_zero := IsSelfAdjoint.zero _
-  compactSpace_spectrum a := isCompact_iff_compactSpace.mp (spectrum.isCompact a)
+  compactSpace_spectrum a := isCompact_iff_compactSpace.mp (spectrum.isCompact ℝ a)
   spectrum_nonempty a ha := by
     have hE : Nontrivial E := nontrivial_of_nontrivial_operator inferInstance
     have hc : Nontrivial (TauCeti.RealComplexification E) :=

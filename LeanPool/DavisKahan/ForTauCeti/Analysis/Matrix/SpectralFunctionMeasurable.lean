@@ -180,15 +180,11 @@ theorem continuous_cfc_on_hermitian (h : ℝ → ℝ) (hh : Continuous h) :
       (gt_mem_nhds (lt_add_one _))
   refine ContinuousAt.cfc (𝕜 := ℝ) (p := IsSelfAdjoint)
     (a := fun B : {B : Matrix (Fin n) (Fin n) 𝕜 // B.IsHermitian} => B.val)
-    (isCompact_closedBall (0 : ℝ)
-      ((‖A.val‖ + 1) * ‖(1 : Matrix (Fin n) (Fin n) 𝕜)‖)) h
+    (isCompact_closedBall (0 : ℝ) (‖A.val‖ + 1)) h
     continuous_subtypeVal.continuousAt ?_ ?_ hh.continuousOn
-  · -- `‖1‖ = 1` needs `NormOneClass`, which fails on the zero matrix algebra `n = 0`;
-    -- the `‖a‖ * ‖1‖` bound holds unconditionally.
-    filter_upwards [hnorm] with B hB
-    refine (spectrum.subset_closedBall_norm B.val).trans
-      (Metric.closedBall_subset_closedBall ?_)
-    exact mul_le_mul_of_nonneg_right hB.le (norm_nonneg _)
+  · filter_upwards [hnorm] with B hB
+    exact (spectrum.subset_closedBall_norm B.val).trans
+      (Metric.closedBall_subset_closedBall hB.le)
   · exact Filter.Eventually.of_forall fun B => B.property.isSelfAdjoint
 
 /-- A continuous real spectral function of a measurable Hermitian matrix is measurable. -/

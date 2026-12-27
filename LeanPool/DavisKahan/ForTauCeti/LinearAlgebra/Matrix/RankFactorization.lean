@@ -110,8 +110,9 @@ namespace TauCeti.Matrix
 open Module (finrank)
 open _root_.Matrix
 
-variable {𝕜 m n : Type*} [Field 𝕜] [Fintype n]
+variable {𝕜 m n : Type*} [Field 𝕜]
 
+variable [Finite n] in
 /--
 **Rank factorization (exact).** Every matrix factors as `M = L * R` with inner
 dimension `Fin M.rank`: `L` lists a basis of the column space of `M` and `R` the
@@ -121,8 +122,9 @@ theorem exists_eq_mul_rank (M : Matrix m n 𝕜) :
     ∃ (L : Matrix m (Fin M.rank) 𝕜) (R : Matrix (Fin M.rank) n 𝕜), M = L * R := by
   -- `Pi.single` below needs `DecidableEq n`, which the statement does not.
   classical
+  let := Fintype.ofFinite n
   -- A basis of the column space, indexed by `Fin M.rank`.
-  have hdim : finrank 𝕜 (LinearMap.range M.mulVecLin) = M.rank := rfl
+  have hdim := M.finrank_range_mulVecLin
   let b : Module.Basis (Fin M.rank) 𝕜 (LinearMap.range M.mulVecLin) :=
     Module.finBasisOfFinrankEq 𝕜 _ hdim
   -- Each column of `M` lies in the column space.
@@ -143,6 +145,7 @@ theorem exists_eq_mul_rank (M : Matrix m n 𝕜) :
   rw [Finset.sum_congr rfl fun k _ => mul_comm ((b k : m → 𝕜) i) (b.repr ⟨_, hcol j⟩ k)]
   exact this.symm
 
+variable [Finite n] in
 /--
 **Rank factorization (padded).** A matrix `M` with `M.rank ≤ r` factors as
 `M = L * R` with `L : Matrix m (Fin r) 𝕜` and `R : Matrix (Fin r) n 𝕜`
@@ -178,6 +181,7 @@ theorem exists_eq_mul_of_rank_le (M : Matrix m n 𝕜) {r : ℕ} (h : M.rank ≤
   simp only [Matrix.of_apply]
   rw [hsum, ← Matrix.mul_apply, ← hM]
 
+variable [Finite n] in
 /--
 **Rank-`r` factorization characterization.** A matrix has rank at most `r` if
 and only if it factors through `Fin r`: `M.rank ≤ r ↔ ∃ L R, M = L * R`.
@@ -205,11 +209,12 @@ theorem injective_mulVecLin_of_rank_eq {L : Matrix m (Fin r) 𝕜} (h : L.rank =
     Function.Injective L.mulVecLin := by
   rw [← LinearMap.ker_eq_bot]
   have hrk := LinearMap.finrank_range_add_finrank_ker L.mulVecLin
-  rw [show finrank 𝕜 (LinearMap.range L.mulVecLin) = r from h,
+  rw [L.finrank_range_mulVecLin, h,
     Module.finrank_pi 𝕜, Fintype.card_fin] at hrk
   have : finrank 𝕜 (LinearMap.ker L.mulVecLin) = 0 := by omega
   exact Submodule.finrank_eq_zero.mp this
 
+variable [Finite n] in
 /-- A factorization at the exact rank forces the left factor to have that rank: it is at most
 `r` because it has `r` columns, and at least `r` because it dominates `M`. -/
 theorem rank_left_factor_eq {M : Matrix m n 𝕜} {L : Matrix m (Fin r) 𝕜}
@@ -219,6 +224,7 @@ theorem rank_left_factor_eq {M : Matrix m n 𝕜} {L : Matrix m (Fin r) 𝕜}
     _ = (L * R).rank := by rw [h]
     _ ≤ L.rank := Matrix.rank_mul_le_left L R
 
+variable [Fintype n] in
 /-- At the exact rank the left factor spans the same column space as `M`. -/
 theorem range_left_factor_eq {M : Matrix m n 𝕜} {L : Matrix m (Fin r) 𝕜}
     {R : Matrix (Fin r) n 𝕜} (hM : M.rank = r) (h : M = L * R) :
@@ -226,11 +232,8 @@ theorem range_left_factor_eq {M : Matrix m n 𝕜} {L : Matrix m (Fin r) 𝕜}
   refine (Submodule.eq_of_le_of_finrank_eq ?_ ?_).symm
   · rw [h, Matrix.mulVecLin_mul]
     exact LinearMap.range_comp_le_range _ _
-  · rw [show finrank 𝕜 (LinearMap.range M.mulVecLin) = M.rank from rfl,
-      show finrank 𝕜 (LinearMap.range L.mulVecLin) = L.rank from rfl, hM,
-      rank_left_factor_eq hM h]
+  · rw [M.finrank_range_mulVecLin, L.finrank_range_mulVecLin, hM, rank_left_factor_eq hM h]
 
-omit [Fintype n] in
 /-- **The lifting step.**  A matrix whose column space sits inside another's factors through
 it. `Fin r → 𝕜` is free, hence projective, so `Module.projective_lifting_property` supplies the
 factor directly. -/
@@ -247,10 +250,9 @@ theorem exists_mul_eq_of_range_le {L L' : Matrix m (Fin r) 𝕜}
       ((ψ x : LinearMap.range L.mulVecLin) : m → 𝕜)) hφ
     simpa using this
   have := congrArg LinearMap.toMatrix' hcomp
-  rwa [← Matrix.toLin'_apply' L, ← Matrix.toLin'_apply' L', LinearMap.toMatrix'_comp,
+  rwa [LinearMap.toMatrix'_comp,
     Matrix.toMatrix'_mulVecLin, Matrix.toMatrix'_mulVecLin] at this
 
-omit [Fintype n] in
 /-- Left cancellation against an injective factor. -/
 theorem eq_of_mul_left_cancel {p : Type*}
     {L : Matrix m (Fin r) 𝕜} (hL : Function.Injective L.mulVecLin)
@@ -262,6 +264,7 @@ theorem eq_of_mul_left_cancel {p : Type*}
     exact congrFun (congrFun hAB row) j
   exact congrFun hcolumn i
 
+variable [Finite n] in
 /-- **Milestone A2 — uniqueness of a rank factorization.**
 
 At the exact rank the two factors are determined up to the obvious `GL` action: `L' = L g`
@@ -276,6 +279,7 @@ theorem exists_units_eq_mul_of_rank_factorization {M : Matrix m n 𝕜} (hM : M.
       L' = L * (g : Matrix (Fin r) (Fin r) 𝕜) ∧
         R' = ((g⁻¹ : (Matrix (Fin r) (Fin r) 𝕜)ˣ) : Matrix (Fin r) (Fin r) 𝕜) * R := by
   classical
+  let := Fintype.ofFinite n
   have hrange : LinearMap.range L'.mulVecLin = LinearMap.range L.mulVecLin := by
     rw [range_left_factor_eq hM h', range_left_factor_eq hM h]
   obtain ⟨G, hG⟩ := exists_mul_eq_of_range_le (L := L) (L' := L') hrange.le

@@ -131,7 +131,7 @@ theorem map_val_diagMeasure_mulLp (F : Lp ℂ 2 ρ) :
       = (⟪F, cfc (fun z : ℂ => ((φ z : ℝ) : ℂ)) (mulLp ρ hg hgC) F⟫_ℂ).re := by
     have hG := integral_diagMeasure_ofReal ha F
       (⟨fun w : spectrum ℂ (mulLp ρ hg hgC) => φ (w : ℂ),
-        φ.continuous.comp continuous_subtype_val⟩ :
+        φ.continuous.comp continuous_subtypeVal⟩ :
         C(spectrum ℂ (mulLp ρ hg hgC), ℝ))
     simp only [ContinuousMap.coe_mk] at hG
     rw [hG, cfc_apply (f := fun z : ℂ => ((φ z : ℝ) : ℂ)) (a := mulLp ρ hg hgC) ha
@@ -162,7 +162,7 @@ theorem map_val_diagMeasure_mulLp (F : Lp ℂ 2 ρ) :
       linear_combination ((φ (g x) : ℂ)) * hz
     rw [hcongr, integral_complex_ofReal, Complex.ofReal_re]
   -- Assemble.
-  rw [integral_map measurable_subtype_coe.aemeasurable φ.continuous.aestronglyMeasurable,
+  rw [integral_map measurable_subtypeVal.aemeasurable φ.continuous.aestronglyMeasurable,
     hleft, hcfc, hinner,
     integral_map hg.aemeasurable φ.continuous.aestronglyMeasurable,
     integral_withDensity_eq_integral_toReal_smul₀ (aemeasurable_enorm_sq ρ F)

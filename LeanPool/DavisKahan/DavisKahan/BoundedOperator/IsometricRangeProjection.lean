@@ -50,7 +50,7 @@ theorem rangeHasOrthogonalProjection
   have hset : ((LinearMap.range X.toLinearMap : Submodule 𝕜 E) : Set E) =
       Set.range X := by
     ext y
-    simp [LinearMap.mem_range]
+    simp
   have hclosed : IsClosed
       ((LinearMap.range X.toLinearMap : Submodule 𝕜 E) : Set E) := by
     rw [hset]
