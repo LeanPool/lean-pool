@@ -21,6 +21,8 @@ source:
   - Fred Diamond
   - Jerry Shurman
   doi: 10.1007/978-0-387-27226-9
+  github_repo: mycaule/lean-pool
+  commit: 39ac58f9de89bcc16444abb395224049c80934bb
 license: Apache-2.0
 status: verified
 provenance: AI
