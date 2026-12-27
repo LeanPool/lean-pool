@@ -13,4 +13,5 @@ public import LeanPool.DensitySigmaBeat.BeatTiming
 public import LeanPool.DensitySigmaBeat.Evolution
 public import LeanPool.DensitySigmaBeat.Falsification
 public import LeanPool.DensitySigmaBeat.Midpoint
+public import LeanPool.DensitySigmaBeat.Orbit
 public import LeanPool.DensitySigmaBeat.Submission

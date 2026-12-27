@@ -22,7 +22,7 @@ on the unit phasor and sector `B` landing on a target `w`, the
 relative phasor at that step is exactly `w`: alignment,
 anti-phase, and every other relative phasor are attained at
 every prescribed step. Attainment is not unique, it is
-characterized exactly by the initial relative phasor, and a
+characterized exactly by back-rotation for positive widths, and a
 single explicit impulse to sector `B` attains any target from
 any initial state with unit sector-`A` power. -/
 
@@ -38,20 +38,14 @@ sector `A` starts at the inverse rotation of `A` and sector
 sectors land exactly on `A` and `B`. -/
 @[expose] def landingState (p : BeatParams) (t : Nat)
     (A B : Phasor) : BeatState :=
-  ⟨rotatePow (-turnA p) t A, rotatePow (-turnB p) t B⟩
+  invEvolve p ⟨A, B⟩ t
 
 /-- Landing data evolves to exactly the chosen phasors at the
 prescribed step. -/
 theorem evolve_landingState (p : BeatParams) (t : Nat)
     (A B : Phasor) :
-    evolve p (landingState p t A B) t = ⟨A, B⟩ := by
-  apply state_ext
-  · rw [evolve_a]
-    change rotatePow (turnA p) t (rotatePow (-turnA p) t A) = A
-    exact rotatePow_cancel_neg _ _ _
-  · rw [evolve_b]
-    change rotatePow (turnB p) t (rotatePow (-turnB p) t B) = B
-    exact rotatePow_cancel_neg _ _ _
+    evolve p (landingState p t A B) t = ⟨A, B⟩ :=
+  evolve_invEvolve p ⟨A, B⟩ t
 
 /-- The relative phasor of landing data at the prescribed step
 is the relative phasor of the landing phasors. -/
@@ -113,7 +107,7 @@ phasor `⟨r, 0⟩` at the same prescribed step: one lands sector
 them on `⟨0, 1⟩` and `⟨0, r⟩`. The relative phasor does not
 determine the state. -/
 theorem attainment_nonunique (p : BeatParams) (t : Nat)
-    {r : Rat} (hr : 0 < r) :
+    {r : Rat} :
     ∃ s₁ s₂ : BeatState, s₁ ≠ s₂
       ∧ relative (evolve p s₁ t) = ⟨r, 0⟩
       ∧ relative (evolve p s₂ t) = ⟨r, 0⟩ := by
@@ -187,27 +181,16 @@ theorem impulse_attainment (p : BeatParams) (s : BeatState)
       ∧ (evolve p ⟨s.a, addPhasor s.b delta⟩ t).b
           = mulPhasor w (rotatePow (turnA p) t s.a)
       ∧ relative (evolve p ⟨s.a, addPhasor s.b delta⟩ t) = w := by
-  refine ⟨impulseDelta p s w t, rfl, ?_, ?_⟩
-  · rw [evolve_b]
-    change rotatePow (turnB p) t
-        (addPhasor s.b (impulseDelta p s w t)) = _
+  have hb : (evolve p ⟨s.a, addPhasor s.b (impulseDelta p s w t)⟩ t).b =
+      mulPhasor w (rotatePow (turnA p) t s.a) := by
+    rw [evolve_b]
+    change rotatePow (turnB p) t (addPhasor s.b (impulseDelta p s w t)) = _
     unfold impulseDelta
     rw [add_sub_cancel, rotatePow_cancel_neg]
-  · have hb : (evolve p ⟨s.a,
-        addPhasor s.b (impulseDelta p s w t)⟩ t).b
-        = mulPhasor w (rotatePow (turnA p) t s.a) := by
-      rw [evolve_b]
-      change rotatePow (turnB p) t
-          (addPhasor s.b (impulseDelta p s w t)) = _
-      unfold impulseDelta
-      rw [add_sub_cancel, rotatePow_cancel_neg]
-    have ha : (evolve p ⟨s.a,
-        addPhasor s.b (impulseDelta p s w t)⟩ t).a
-        = rotatePow (turnA p) t s.a := evolve_a p _ t
-    unfold relative
-    rw [hb, ha, mulPhasor_assoc, mulPhasor_conj_self,
-      rotatePow_normSq, hs]
-    apply phasor_ext <;> simp [mulPhasor]
+  refine ⟨impulseDelta p s w t, rfl, hb, ?_⟩
+  unfold relative
+  rw [hb, evolve_a, mulPhasor_assoc, mulPhasor_conj_self, rotatePow_normSq, hs]
+  apply phasor_ext <;> simp [mulPhasor]
 
 /-- Impulse attainment of alignment: from unit sector-`A`
 power, an explicit impulse lands the sectors in phase with

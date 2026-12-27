@@ -14,6 +14,7 @@ public import LeanPool.DensitySigmaBeat.BeatTiming
 public import LeanPool.DensitySigmaBeat.Evolution
 public import LeanPool.DensitySigmaBeat.Falsification
 public import LeanPool.DensitySigmaBeat.Midpoint
+public import LeanPool.DensitySigmaBeat.Orbit
 
 /-! Exercises for the rational midpoint scheme and the resulting beat dynamics. -/
 
@@ -33,6 +34,20 @@ public theorem relative_evolve_rotation_challenge :
     (s : BeatState) (t : Nat),
     relative (evolve p s t)
       = rotatePow (beatTurn p) t (relative s) := relative_evolve_rotation
+
+public theorem relative_orbit_return_iff_challenge :
+    ∀ {p : BeatParams} (_hA : 0 < p.sigmaA) (_hB : 0 < p.sigmaB)
+      {s : BeatState} (_hs : relative s ≠ zeroPhasor) (n : Nat),
+      relative (evolve p s n) = relative s ↔
+        n = 0 ∨ beatTurn p = 0 ∨ (beatTurn p = 1 ∨ beatTurn p = -1) ∧ 4 ∣ n :=
+  relative_orbit_return_iff
+
+public theorem relative_orbit_injective_challenge :
+    ∀ {p : BeatParams} (_hA : 0 < p.sigmaA) (_hB : 0 < p.sigmaB)
+      {s : BeatState} (_hs : relative s ≠ zeroPhasor) (_h0 : beatTurn p ≠ 0)
+      (_h1 : beatTurn p ≠ 1) (_hneg : beatTurn p ≠ -1),
+      Function.Injective (fun n => relative (evolve p s n)) :=
+  relative_orbit_injective
 
 public theorem sector_power_evolve_preserved_challenge :
     ∀ (p : BeatParams) (s : BeatState) (t : Nat),
@@ -89,7 +104,7 @@ public theorem sigma_design_attainment_challenge :
 
 public theorem beat_threshold_iff_challenge :
     ∀ {p : BeatParams} (q : Rat) (_hA : 0 < p.sigmaA)
-    (_hB : 0 < p.sigmaB) (_hdt : 0 < p.dt)
+    (_hB : 0 < p.sigmaB)
     (_hq : 0 < p.dt + 2 * q * p.sigmaA),
     q ≤ beatTurn p
       ↔ p.sigmaB ≤ p.dt * (2 * p.sigmaA - q * p.dt)
@@ -106,7 +121,7 @@ public theorem alignment_attainment_challenge :
       ∧ sumPower (evolve p s' t) = (1 - r) * (1 - r) := alignment_attainment
 
 public theorem attainment_nonunique_challenge :
-    ∀ (p : BeatParams) (t : Nat) {r : Rat} (_hr : 0 < r),
+    ∀ (p : BeatParams) (t : Nat) {r : Rat},
     ∃ s₁ s₂ : BeatState, s₁ ≠ s₂
       ∧ relative (evolve p s₁ t) = ⟨r, 0⟩
       ∧ relative (evolve p s₂ t) = ⟨r, 0⟩ := attainment_nonunique

@@ -8,6 +8,8 @@ module
 
 public import LeanPool.DensitySigmaBeat.Basic
 public import LeanPool.DensitySigmaBeat.Evolution
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Tactic.Linarith
 
 /-! # Beat timing: the beat turn in the widths, sign,
 thresholds, width design, and quarter-turn timing
@@ -201,38 +203,12 @@ exact unit-circle identity. -/
 theorem cosTurn_mem_interval (s : Rat) :
     -1 ≤ cosTurn s ∧ cosTurn s ≤ 1
       ∧ -1 ≤ sinTurn s ∧ sinTurn s ≤ 1 := by
-  have hid := cos_sq_add_sin_sq s
-  have hc := sq_nonneg (cosTurn s)
-  have hs := sq_nonneg (sinTurn s)
-  have hcle : cosTurn s ≤ 1 := by
-    by_cases h : cosTurn s ≤ 1
-    · exact h
-    · have hprod := Rat.mul_pos
-        (show (0 : Rat) < cosTurn s - 1 by grind)
-        (show (0 : Rat) < cosTurn s + 1 by grind)
-      grind
-  have hcge : -1 ≤ cosTurn s := by
-    by_cases h : -1 ≤ cosTurn s
-    · exact h
-    · have hprod := Rat.mul_pos
-        (show (0 : Rat) < -1 - cosTurn s by grind)
-        (show (0 : Rat) < 1 - cosTurn s by grind)
-      grind
-  have hsle : sinTurn s ≤ 1 := by
-    by_cases h : sinTurn s ≤ 1
-    · exact h
-    · have hprod := Rat.mul_pos
-        (show (0 : Rat) < sinTurn s - 1 by grind)
-        (show (0 : Rat) < sinTurn s + 1 by grind)
-      grind
-  have hsge : -1 ≤ sinTurn s := by
-    by_cases h : -1 ≤ sinTurn s
-    · exact h
-    · have hprod := Rat.mul_pos
-        (show (0 : Rat) < -1 - sinTurn s by grind)
-        (show (0 : Rat) < 1 - sinTurn s by grind)
-      grind
-  exact ⟨hcge, hcle, hsge, hsle⟩
+  have hunit := cos_sq_add_sin_sq s
+  have bounds {x : Rat} (hx : x * x ≤ 1) : -1 ≤ x ∧ x ≤ 1 :=
+    abs_le_of_sq_le_sq' (by simpa only [pow_two, one_mul] using hx) zero_le_one
+  have hc : -1 ≤ cosTurn s ∧ cosTurn s ≤ 1 :=
+    bounds (by nlinarith [sq_nonneg (sinTurn s)])
+  exact ⟨hc.1, hc.2, bounds (by nlinarith [sq_nonneg (cosTurn s)])⟩
 
 /-! ## Monotonicity and the sharp width threshold -/
 
@@ -299,40 +275,15 @@ width of sector `B` is at most the explicit threshold
 No slack in either direction: this is the falsification
 boundary for a claimed beat rate. -/
 theorem beat_threshold_iff {p : BeatParams} (q : Rat)
-    (hA : 0 < p.sigmaA) (hB : 0 < p.sigmaB) (_hdt : 0 < p.dt)
+    (hA : 0 < p.sigmaA) (hB : 0 < p.sigmaB)
     (hq : 0 < p.dt + 2 * q * p.sigmaA) :
     q ≤ beatTurn p
       ↔ p.sigmaB ≤ p.dt * (2 * p.sigmaA - q * p.dt)
           / (2 * (p.dt + 2 * q * p.sigmaA)) := by
   have hden := beat_closed_denom_pos hA hB
   have hfactor : 0 < 2 * (p.dt + 2 * q * p.sigmaA) := by grind
-  rw [beatTurn_closed_form hA hB]
-  constructor
-  · intro h
-    apply le_div_of_mul_le hfactor
-    by_cases hle : p.sigmaB * (2 * (p.dt + 2 * q * p.sigmaA))
-        ≤ p.dt * (2 * p.sigmaA - q * p.dt)
-    · grind
-    · exfalso
-      have hlt : q * (4 * p.sigmaA * p.sigmaB + p.dt * p.dt)
-          > 2 * p.dt * (p.sigmaA - p.sigmaB) := by grind
-      have h2 : 2 * p.dt * (p.sigmaA - p.sigmaB)
-          / (4 * p.sigmaA * p.sigmaB + p.dt * p.dt) < q := by
-        rw [Rat.div_lt_iff hden]; grind
-      grind
-  · intro h
-    have hmul : p.sigmaB * (2 * (p.dt + 2 * q * p.sigmaA))
-        ≤ p.dt * (2 * p.sigmaA - q * p.dt) := by
-      by_cases hle : p.sigmaB * (2 * (p.dt + 2 * q * p.sigmaA))
-          ≤ p.dt * (2 * p.sigmaA - q * p.dt)
-      · exact hle
-      · exfalso
-        have hgt : p.dt * (2 * p.sigmaA - q * p.dt)
-            / (2 * (p.dt + 2 * q * p.sigmaA)) < p.sigmaB := by
-          rw [Rat.div_lt_iff hfactor]; grind
-        grind
-    apply le_div_of_mul_le hden
-    grind
+  rw [beatTurn_closed_form hA hB, le_div_iff₀ hden, le_div_iff₀ hfactor]
+  constructor <;> intro h <;> nlinarith only [h]
 
 /-! ## Width design: attaining a prescribed beat -/
 
@@ -352,33 +303,28 @@ theorem sigma_design_attainment {sigmaA dt q : Rat}
       ∧ sigmaB = dt * (2 * sigmaA - q * dt)
           / (2 * (dt + 2 * q * sigmaA))
       ∧ beatTurn ⟨sigmaA, sigmaB, dt⟩ = q := by
-  refine ⟨dt * (2 * sigmaA - q * dt)
-    / (2 * (dt + 2 * q * sigmaA)), ?_, rfl, ?_⟩
-  · apply div_pos_of_pos
-    · exact Rat.mul_pos hdt h1
-    · grind
-  · have hBpos : 0 < dt * (2 * sigmaA - q * dt)
-        / (2 * (dt + 2 * q * sigmaA)) :=
-      div_pos_of_pos (Rat.mul_pos hdt h1) (by grind)
-    have hBne : dt * (2 * sigmaA - q * dt)
-        / (2 * (dt + 2 * q * sigmaA)) ≠ 0 := by grind
-    have hAne : sigmaA ≠ 0 := by grind
-    have hfactor : (2 : Rat) * (dt + 2 * q * sigmaA) ≠ 0 := by
-      grind
-    change beatTurn ⟨sigmaA,
-      dt * (2 * sigmaA - q * dt) / (2 * (dt + 2 * q * sigmaA)),
-      dt⟩ = q
-    have hdtne : dt ≠ 0 := by grind
-    have hnumne : 2 * sigmaA - q * dt ≠ 0 := by grind
-    have hdenne : 4 * sigmaA
-        * (dt * (2 * sigmaA - q * dt) / (2 * (dt + 2 * q * sigmaA)))
-        + dt * dt ≠ 0 := by
-      have hpos := beat_closed_denom_pos (p := ⟨sigmaA,
-        dt * (2 * sigmaA - q * dt) / (2 * (dt + 2 * q * sigmaA)),
-        dt⟩) hA hBpos
-      grind
-    rw [beatTurn_closed_form hA hBpos]
+  have hBpos : 0 < dt * (2 * sigmaA - q * dt) / (2 * (dt + 2 * q * sigmaA)) :=
+    div_pos_of_pos (Rat.mul_pos hdt h1) (by grind)
+  refine ⟨_, hBpos, rfl, ?_⟩
+  have hBne : dt * (2 * sigmaA - q * dt)
+      / (2 * (dt + 2 * q * sigmaA)) ≠ 0 := by grind
+  have hAne : sigmaA ≠ 0 := by grind
+  have hfactor : (2 : Rat) * (dt + 2 * q * sigmaA) ≠ 0 := by
     grind
+  change beatTurn ⟨sigmaA,
+    dt * (2 * sigmaA - q * dt) / (2 * (dt + 2 * q * sigmaA)),
+    dt⟩ = q
+  have hdtne : dt ≠ 0 := by grind
+  have hnumne : 2 * sigmaA - q * dt ≠ 0 := by grind
+  have hdenne : 4 * sigmaA
+      * (dt * (2 * sigmaA - q * dt) / (2 * (dt + 2 * q * sigmaA)))
+      + dt * dt ≠ 0 := by
+    have hpos := beat_closed_denom_pos (p := ⟨sigmaA,
+      dt * (2 * sigmaA - q * dt) / (2 * (dt + 2 * q * sigmaA)),
+      dt⟩) hA hBpos
+    grind
+  rw [beatTurn_closed_form hA hBpos]
+  grind
 
 /-! ## Quarter-turn beat timing -/
 

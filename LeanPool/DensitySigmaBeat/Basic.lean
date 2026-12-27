@@ -7,6 +7,9 @@ Authors: Joe Bolle, Kai
 module
 
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
+public import TauCeti.Algebra.Ring.CayleyChart
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 /-!
 # Rational width parameters for a two-sector beat
@@ -21,6 +24,8 @@ attainment results concern these prescribed turns.
 namespace LeanPool
 
 namespace DensitySigmaBeat
+
+open scoped QuadraticAlgebra
 
 public section
 
@@ -91,59 +96,13 @@ theorem neg_of_div_neg {a b : Rat} (hb : 0 < b) (h : a / b < 0) :
 
 /-- `a ≤ b / c` from `a * c ≤ b` for positive `c`. -/
 theorem le_div_of_mul_le {a b c : Rat} (hc : 0 < c)
-    (h : a * c ≤ b) : a ≤ b / c := by
-  by_cases hlt : b / c < a
-  · rw [Rat.div_lt_iff hc] at hlt; grind
-  · grind
+    (h : a * c ≤ b) : a ≤ b / c :=
+  (le_div_iff₀ hc).2 h
 
 /-- `a / c ≤ b` from `a ≤ b * c` for positive `c`. -/
 theorem div_le_of_le_mul {a b c : Rat} (hc : 0 < c)
-    (h : a ≤ b * c) : a / c ≤ b := by
-  by_cases hlt : b < a / c
-  · rw [Rat.lt_div_iff hc] at hlt; grind
-  · grind
-
-/-- Cancelling a common denominator: `(X / D) / (Y / D) = X / Y`
-for nonzero `D` and `Y`. This is the step that turns the
-tangent-subtraction algebra into the beat turn. -/
-theorem div_div_cancel (X Y D : Rat) (hD : D ≠ 0) (hY : Y ≠ 0) :
-    (X / D) / (Y / D) = X / Y := by
-  grind
-
-/-- Absolute value on `Rat`, defined directly so no library
-absolute value is needed. -/
-@[expose] def absRat (a : Rat) : Rat :=
-  if 0 ≤ a then a else -a
-
-/-- Absolute value is nonnegative. -/
-theorem absRat_nonneg (a : Rat) : 0 ≤ absRat a := by
-  unfold absRat; split <;> grind
-
-/-- Absolute value of a nonnegative is itself. -/
-theorem absRat_of_nonneg {a : Rat} (h : 0 ≤ a) : absRat a = a := by
-  unfold absRat; rw [ite_eq_left h]
-
-/-- Absolute value of a negative is its negation. -/
-theorem absRat_of_neg {a : Rat} (h : a < 0) : absRat a = -a := by
-  unfold absRat; rw [ite_eq_right (by grind)]
-
-/-- Every rational is at most its absolute value. -/
-theorem le_absRat (a : Rat) : a ≤ absRat a := by
-  by_cases h : 0 ≤ a
-  · rw [absRat_of_nonneg h]
-  · rw [absRat_of_neg (show a < 0 by grind)]; grind
-
-/-- The negation of a rational is at most its absolute value. -/
-theorem neg_le_absRat (a : Rat) : -a ≤ absRat a := by
-  by_cases h : 0 ≤ a
-  · rw [absRat_of_nonneg h]; grind
-  · rw [absRat_of_neg (show a < 0 by grind)]
-
-/-- The square of the absolute value is the square. -/
-theorem absRat_sq (a : Rat) : absRat a * absRat a = a * a := by
-  by_cases h : 0 ≤ a
-  · rw [absRat_of_nonneg h]
-  · rw [absRat_of_neg (show a < 0 by grind)]; grind
+    (h : a ≤ b * c) : a / c ≤ b :=
+  (div_le_iff₀ hc).2 h
 
 /-! ## Phasors
 
@@ -196,13 +155,16 @@ theorem phasor_ext {z w : Phasor} (h1 : z.re = w.re)
 as products so everything stays exact. -/
 @[expose] def normSq (z : Phasor) : Rat := z.re * z.re + z.im * z.im
 
-private def asQuadratic (z : Phasor) : QuadraticAlgebra Rat (-1) 0 := ⟨z.re, z.im⟩
+/-- Interpret a rational phasor in the quadratic algebra with generator squaring to `-1`. -/
+@[expose] def asQuadratic (z : Phasor) : QuadraticAlgebra Rat (-1) 0 := ⟨z.re, z.im⟩
 
-private theorem asQuadratic_injective : Function.Injective asQuadratic := by
+/-- The quadratic coordinates recover the original phasor. -/
+theorem asQuadratic_injective : Function.Injective asQuadratic := by
   intro z w h
   exact phasor_ext (congrArg QuadraticAlgebra.re h) (congrArg QuadraticAlgebra.im h)
 
-private theorem asQuadratic_mul (z w : Phasor) :
+/-- The coordinate map preserves complex multiplication. -/
+theorem asQuadratic_mul (z w : Phasor) :
     asQuadratic (mulPhasor z w) = asQuadratic z * asQuadratic w := by
   ext <;> simp [asQuadratic, mulPhasor, sub_eq_add_neg]
 
@@ -210,7 +172,8 @@ private theorem asQuadratic_conj (z : Phasor) :
     asQuadratic (conjPhasor z) = star (asQuadratic z) := by
   ext <;> simp [asQuadratic, conjPhasor]
 
-private theorem asQuadratic_norm (z : Phasor) :
+/-- The quadratic norm is the sector power. -/
+theorem asQuadratic_norm (z : Phasor) :
     (asQuadratic z).norm = normSq z := by
   simp [QuadraticAlgebra.norm_def, asQuadratic, normSq]
 
@@ -454,15 +417,46 @@ theorem turn_denom_pos (s : Rat) : 0 < 1 + s * s := by
 theorem turn_denom_ne (s : Rat) : 1 + s * s ≠ 0 := by
   have := turn_denom_pos s; grind
 
+/-- The denominator of the Cayley coordinate for the negative imaginary half-turn is a unit. -/
+theorem unitTurn_cayleyDenominator (q : Rat) :
+    IsUnit (1 + (⟨0, -q⟩ : QuadraticAlgebra Rat (-1) 0)) := by
+  rw [QuadraticAlgebra.isUnit_iff_norm_isUnit]
+  have h : (1 + (⟨0, -q⟩ : QuadraticAlgebra Rat (-1) 0)).norm = 1 + q * q := by
+    simp [QuadraticAlgebra.norm_def]
+  exact h.symm ▸ (turn_denom_ne q).isUnit
+
+/-- The exact rational unit turn is Tau Ceti's Cayley coordinate at the negative
+imaginary half-angle parameter. -/
+theorem asQuadratic_unitTurn (q : Rat) :
+    asQuadratic (unitTurn q) =
+      TauCeti.cayleyCoord 1 (⟨0, -q⟩ : QuadraticAlgebra Rat (-1) 0) := by
+  symm
+  apply (TauCeti.cayleyCoord_eq_iff (unitTurn_cayleyDenominator q)).mpr
+  ext <;> simp [asQuadratic, unitTurn, cosTurn, sinTurn] <;>
+    field_simp [turn_denom_ne q] <;> ring
+
+/-- The midpoint Cayley equation for the exact rational turn. -/
+theorem unitTurn_cayleyEquation (q : Rat) :
+    (1 + (⟨0, -q⟩ : QuadraticAlgebra Rat (-1) 0)) * asQuadratic (unitTurn q) =
+      1 - ⟨0, -q⟩ := by
+  rw [mul_comm, asQuadratic_unitTurn]
+  exact ((TauCeti.cayleyCoord_eq_iff (unitTurn_cayleyDenominator q)).mp rfl).symm
+
+/-- The unit turn has power one. The two Cayley factors have equal norm. -/
+theorem unitTurn_normSq (q : Rat) : normSq (unitTurn q) = 1 := by
+  have h := congrArg QuadraticAlgebra.norm (unitTurn_cayleyEquation q)
+  rw [map_mul, asQuadratic_norm] at h
+  have hplus : (1 + (⟨0, -q⟩ : QuadraticAlgebra Rat (-1) 0)).norm = 1 + q * q := by
+    simp [QuadraticAlgebra.norm_def]
+  have hminus : (1 - (⟨0, -q⟩ : QuadraticAlgebra Rat (-1) 0)).norm = 1 + q * q := by
+    simp [QuadraticAlgebra.norm_def]
+  rw [hplus, hminus] at h
+  exact mul_left_cancel₀ (turn_denom_ne q) (by simpa only [mul_one] using h)
+
 /-- Cosine squared plus sine squared is one, exactly. -/
 theorem cos_sq_add_sin_sq (s : Rat) :
-    cosTurn s * cosTurn s + sinTurn s * sinTurn s = 1 := by
-  have h := turn_denom_ne s
-  simp [cosTurn, sinTurn]; grind
-
-/-- The unit turn has power one. -/
-theorem unitTurn_normSq (s : Rat) : normSq (unitTurn s) = 1 := by
-  simp [normSq, unitTurn, cos_sq_add_sin_sq]
+    cosTurn s * cosTurn s + sinTurn s * sinTurn s = 1 :=
+  unitTurn_normSq s
 
 /-- Rotation preserves power, for every turn parameter. -/
 theorem rotateBy_normSq (s : Rat) (z : Phasor) :
@@ -600,6 +594,11 @@ theorem rotateBy_eq_self_iff {s : Rat} {z : Phasor} :
     · exact rotateBy_zero z
     · exact rotateBy_zeroPhasor s
 
+private theorem beatTurn_component_denominator (u v : Rat) (h : 1 + u * v ≠ 0) :
+    1 + ((v - u) / (1 + u * v)) * ((v - u) / (1 + u * v)) =
+      (1 + v * v) * (1 + u * u) / ((1 + u * v) * (1 + u * v)) := by
+  grind
+
 /-- Cosine of the beat turn between turn parameters `u` and
 `v`, in closed form. The denominator identity
 `1 + ((v-u)/(1+u*v))^2 = (1+u*u)(1+v*v)/(1+u*v)^2` is the
@@ -608,23 +607,12 @@ theorem cosTurn_beat (u v : Rat) (h : 1 + u * v ≠ 0) :
     cosTurn ((v - u) / (1 + u * v))
       = ((1 - v * v) * (1 - u * u) + 4 * u * v)
         / ((1 + v * v) * (1 + u * u)) := by
-  have hu := turn_denom_ne u
-  have hv := turn_denom_ne v
-  have h1 : 1 + ((v - u) / (1 + u * v)) * ((v - u) / (1 + u * v))
-      = (1 + u * u) * (1 + v * v) / ((1 + u * v) * (1 + u * v)) := by
-    grind
   have h2 : 1 - ((v - u) / (1 + u * v)) * ((v - u) / (1 + u * v))
       = ((1 - v * v) * (1 - u * u) + 4 * u * v)
         / ((1 + u * v) * (1 + u * v)) := by
     grind
-  have hp1 : (1 + u * v) * (1 + u * v) ≠ 0 :=
-    mul_ne_zero_of_ne h h
-  have hp3 : (1 + u * u) * (1 + v * v) ≠ 0 :=
-    mul_ne_zero_of_ne hu hv
-  simp only [cosTurn]
-  rw [h1, h2, div_div_cancel _ _ _ hp1 hp3,
-    show (1 + v * v) * (1 + u * u) = (1 + u * u) * (1 + v * v) by
-      grind]
+  rw [cosTurn, h2, beatTurn_component_denominator u v h,
+    div_div_div_cancel_right₀ (mul_ne_zero h h)]
 
 /-- Sine of the beat turn between turn parameters `u` and `v`,
 in closed form: the numerator carries the factor `v - u`, so
@@ -633,22 +621,11 @@ theorem sinTurn_beat (u v : Rat) (h : 1 + u * v ≠ 0) :
     sinTurn ((v - u) / (1 + u * v))
       = (2 * (v - u) * (1 + u * v))
         / ((1 + v * v) * (1 + u * u)) := by
-  have hu := turn_denom_ne u
-  have hv := turn_denom_ne v
-  have h1 : 1 + ((v - u) / (1 + u * v)) * ((v - u) / (1 + u * v))
-      = (1 + u * u) * (1 + v * v) / ((1 + u * v) * (1 + u * v)) := by
-    grind
   have hnum : 2 * ((v - u) / (1 + u * v))
       = (2 * (v - u) * (1 + u * v)) / ((1 + u * v) * (1 + u * v)) := by
     grind
-  have hp1 : (1 + u * v) * (1 + u * v) ≠ 0 :=
-    mul_ne_zero_of_ne h h
-  have hp3 : (1 + u * u) * (1 + v * v) ≠ 0 :=
-    mul_ne_zero_of_ne hu hv
-  simp only [sinTurn]
-  rw [h1, hnum, div_div_cancel _ _ _ hp1 hp3,
-    show (1 + v * v) * (1 + u * u) = (1 + u * u) * (1 + v * v) by
-      grind]
+  rw [sinTurn, hnum, beatTurn_component_denominator u v h,
+    div_div_div_cancel_right₀ (mul_ne_zero h h)]
 
 /-- The unit turn of the beat parameter is the second sector's
 unit turn times the conjugate of the first: relative rotation

@@ -227,7 +227,7 @@ theorem capstone_density_sigma_beat {p : BeatParams}
   have hthreshold : p.sigmaB
       ≤ p.dt * (2 * p.sigmaA - beatTurn p * p.dt)
         / (2 * (p.dt + 2 * beatTurn p * p.sigmaA)) :=
-    (beat_threshold_iff (beatTurn p) hA hB hdt hq).mp
+    (beat_threshold_iff (beatTurn p) hA hB hq).mp
       (by grind)
   exact ⟨relative_evolve_rotation hA hB s t, hpowers.1,
     hpowers.2.1, hpowers.2.2.1, hbeat, ⟨s', hrel, hin⟩,
