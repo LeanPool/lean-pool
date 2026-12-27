@@ -1,18 +1,22 @@
 /-
-Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle, Kai
 -/
 
 module
 
 /-! # Buoyancy draft: derived width law from composition and balance
 
-Known relation, stated plainly: a floating specimen displaces fluid
-whose mass balances the specimen mass, so draft depth is set by composed
-mass against fluid density. The buoyancy record is cited qualitatively
-only; no measured value is used anywhere, and no DOI is asserted for it
-in this package.
+Known relation, cited: Archimedes' principle (Archimedes, On Floating
+Bodies, cited qualitatively only; no measured value is used anywhere
+and no DOI is asserted). A floating body displaces fluid whose mass
+balances the body mass. For the constant-cross-section specimen here,
+per unit area, displaced fluid mass at draft d in fluid of density f
+is f * d, and composed specimen mass per unit area is the layer sum
+below; the balance f * d = mass is that Archimedes balance in
+constant-cross-section form, not a new law. The mass and draft
+formulas are its direct consequences.
 
 Candidate physical picture, with the width law derived rather than
 stipulated: a specimen of height H composed of bulk density a over

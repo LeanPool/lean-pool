@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -14,6 +14,7 @@ public import LeanPool.BuoyancyDraftInterface.Interval
 public import LeanPool.BuoyancyDraftInterface.Regimes
 
 open LeanPool.BuoyancyDraftInterface
+open LeanPool.PreparedStability
 
 challenge_pair
 
@@ -69,17 +70,17 @@ public theorem interval_common_width_challenge :
   sorry
 
 public theorem draft_evolution_challenge :
-    ∀ {a c f H sigma lam d0 : Rat} (_hf : f ≠ 0), (∀ n : Nat, draftAt a c f H sigma lam d0 n - draft a c f H sigma = (1 - lam) ^ n * (d0 - draft a c f H sigma)) ∧ (∀ n : Nat, imbalance a c f H sigma (draftAt a c f H sigma lam d0 n) = (1 - lam) ^ n * imbalance a c f H sigma d0) ∧ (∀ n : Nat, draftAt a c f H sigma lam (draft a c f H sigma) n = draft a c f H sigma) ∧ (∀ n : Nat, draftAt a c f H sigma 0 d0 n = d0) ∧ (∀ n : Nat, 1 ≤ n → draftAt a c f H sigma 1 d0 n = draft a c f H sigma) :=
+    ∀ {a c f H sigma lam d0 : Rat} (_hf : f ≠ 0), (∀ n : Nat, draftAt a c f H sigma lam d0 n - draft a c f H sigma = (1 - lam) ^ n * (d0 - draft a c f H sigma)) ∧ (∀ n : Nat, imbalance a c f H sigma (draftAt a c f H sigma lam d0 n) = (1 - lam) ^ n * imbalance a c f H sigma d0) ∧ (∀ n : Nat, draftAt a c f H sigma lam (draft a c f H sigma) n = draft a c f H sigma) ∧ (∀ n : Nat, draftAt a c f H sigma 0 d0 n = d0) ∧ (∀ n : Nat, 1 ≤ n → draftAt a c f H sigma 1 d0 n = draft a c f H sigma) ∧ (∀ n : Nat, draftAt a c f H sigma lam d0 n = (relaxIter lam n (d0, 2 * draft a c f H sigma - d0)).1) ∧ (∀ n : Nat, draftAt a c f H sigma 2 d0 (n + 2) = draftAt a c f H sigma 2 d0 n) ∧ draftAt a c f H sigma 2 d0 1 = 2 * draft a c f H sigma - d0 :=
   by
   sorry
 
 public theorem direction_evolution_challenge :
-    ∀ {a c f H sigma lam d0 s0 delta : Rat} (_hf : 0 < f) (_hca : a < c) (_h0 : 0 ≤ lam) (_h1 : lam ≤ 1) (_hd : 0 < delta), (∀ n : Nat, d0 ≤ draft a c f H sigma → d0 ≤ draftAt a c f H sigma lam d0 n ∧ draftAt a c f H sigma lam d0 n ≤ draft a c f H sigma) ∧ (∀ n : Nat, draft a c f H sigma ≤ d0 → draft a c f H sigma ≤ draftAt a c f H sigma lam d0 n ∧ draftAt a c f H sigma lam d0 n ≤ d0) ∧ (∃ n : Nat, critWidth a c f H < widthRamp s0 delta n) ∧ (∀ m n : Nat, m ≤ n → critWidth a c f H < widthRamp s0 delta m → critWidth a c f H < widthRamp s0 delta n) ∧ (1 < lam → d0 < draft a c f H sigma → draft a c f H sigma < draftStep a c f H sigma lam d0) ∧ (lam < 0 → d0 < draft a c f H sigma → draftStep a c f H sigma lam d0 < d0) :=
+    ∀ {a c f H sigma lam d0 s0 delta : Rat} (_hf : 0 < f) (_hca : a < c) (_hd : 0 < delta), (0 ≤ lam → lam ≤ 1 → ∀ n : Nat, d0 ≤ draft a c f H sigma → d0 ≤ draftAt a c f H sigma lam d0 n ∧ draftAt a c f H sigma lam d0 n ≤ draft a c f H sigma) ∧ (0 ≤ lam → lam ≤ 1 → ∀ n : Nat, draft a c f H sigma ≤ d0 → draft a c f H sigma ≤ draftAt a c f H sigma lam d0 n ∧ draftAt a c f H sigma lam d0 n ≤ d0) ∧ (∃ n : Nat, critWidth a c f H < widthRamp s0 delta n) ∧ (∀ m n : Nat, m ≤ n → critWidth a c f H < widthRamp s0 delta m → critWidth a c f H < widthRamp s0 delta n) ∧ (1 < lam → d0 < draft a c f H sigma → draft a c f H sigma < draftStep a c f H sigma lam d0) ∧ (lam < 0 → d0 < draft a c f H sigma → draftStep a c f H sigma lam d0 < d0) ∧ (∃ n : Nat, critWidth a c f H < widthRamp s0 delta n ∧ H < draft a c f H (widthRamp s0 delta n) ∧ ∀ m : Nat, n ≤ m → H < draft a c f H (widthRamp s0 delta m)) :=
   by
   sorry
 
 public theorem accumulation_exact_challenge :
-    ∀ {a c f H sigma lam d0 s0 delta : Rat} (_hf : f ≠ 0) (_hlam : lam ≠ 0), (∀ n : Nat, accDraft a c f H sigma lam d0 n = n * draft a c f H sigma + (d0 - draft a c f H sigma) * (1 - (1 - lam) ^ n) / lam) ∧ (∀ n : Nat, accImbalance a c f H sigma lam d0 n = imbalance a c f H sigma d0 * (1 - (1 - lam) ^ n) / lam) ∧ (∀ n : Nat, accWidth s0 delta n = n * s0 + delta * ((n : Rat) * ((n : Rat) - 1) / 2)) ∧ (∀ n : Nat, accDraft a c f H sigma lam d0 (n + 1) = accDraft a c f H sigma lam d0 n + draftAt a c f H sigma lam d0 n) :=
+    ∀ {a c f H sigma lam d0 s0 delta : Rat} (_hf : f ≠ 0) (_hlam : lam ≠ 0), (∀ n : Nat, accDraft a c f H sigma lam d0 n = n * draft a c f H sigma + (d0 - draft a c f H sigma) * (1 - (1 - lam) ^ n) / lam) ∧ (∀ n : Nat, accImbalance a c f H sigma lam d0 n = imbalance a c f H sigma d0 * (1 - (1 - lam) ^ n) / lam) ∧ (∀ n : Nat, accWidth s0 delta n = n * s0 + delta * ((n : Rat) * ((n : Rat) - 1) / 2)) ∧ (∀ n : Nat, accDraft a c f H sigma lam d0 (n + 1) = accDraft a c f H sigma lam d0 n + draftAt a c f H sigma lam d0 n) ∧ (∀ n : Nat, geomSum (1 - lam) n = (1 - (1 - lam) ^ n) / lam) ∧ (∀ n : Nat, accDraft a c f H sigma lam d0 n = n * draft a c f H sigma + (d0 - draft a c f H sigma) * geomSum (1 - lam) n) ∧ (∀ n : Nat, accImbalance a c f H sigma lam d0 n = imbalance a c f H sigma d0 * geomSum (1 - lam) n) :=
   by
   sorry
 

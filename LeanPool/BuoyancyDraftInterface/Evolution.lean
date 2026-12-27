@@ -1,16 +1,20 @@
 /-
-Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle, Kai
 -/
 
 module
 
 public import LeanPool.BuoyancyDraftInterface.Basic
+public import LeanPool.PreparedStability.Dynamics
 
 /-! # Buoyancy draft: imbalance-driven evolution
 
-The draft step is driven by the force imbalance itself; geometric
+The draft step is driven by the force imbalance itself. Fixed-width
+draft evolution is the merged PreparedStability affine iteration
+relaxIter on the reflected pair, and accumulation uses geometric sums
+of merged geomPow; the width ramp is a separate evolution. Geometric
 deviation and imbalance closed forms, pinned balance at the fixed point,
 bounds between start and equilibrium at admissible rates, overshoot,
 retreat, accumulation closed forms, and finite-step width-ramp crossing
@@ -20,6 +24,8 @@ added numbers.
 -/
 
 namespace LeanPool.BuoyancyDraftInterface
+
+open LeanPool.PreparedStability
 
 public section
 /-- Draft depth after n imbalance-driven steps. -/
@@ -285,16 +291,167 @@ theorem accDraft_one {a c f H sigma lam d0 : Rat} :
     accDraft a c f H sigma lam d0 1 = d0 := by
   rw [accDraft_succ, draftAt_zero]; grind [accDraft]
 
+
+/-! ## Reuse of merged PreparedStability affine iteration
+
+The fixed-width draft evolution is an affine iteration about the
+Archimedes equilibrium draft. It is exactly the first component of
+the merged PreparedStability `relaxIter` for the reflected pair
+`(d0, 2 * draft a c f H sigma - d0)`, whose mean is the equilibrium
+draft. The width ramp below is a different evolution: width changes
+with step count and no fixed-width draft iteration is claimed for
+it. -/
+
+theorem mul_lt_mul_pos {x y : Rat} (_hx : 0 < x)
+    (_hy : y < 1) : x * y < x := by
+  have := Rat.mul_lt_mul_of_pos_left _hy _hx
+  grind
+
+theorem geomPow_eq_pow (r : Rat) : ∀ n : Nat, geomPow r n = r ^ n
+  | 0 => by rw [geomPow_zero]; grind
+  | n + 1 => by
+      rw [geomPow_succ, geomPow_eq_pow r n]
+      have h : r ^ (n + 1) = r ^ n * r := by grind
+      rw [h]; grind
+
+theorem draftAt_eq_relaxIter {a c f H sigma lam d0 : Rat}
+    (_hf : f ≠ 0) (n : Nat) :
+    draftAt a c f H sigma lam d0 n
+      = (relaxIter lam n
+          (d0, 2 * draft a c f H sigma - d0)).1 := by
+  rw [draftAt_eq _hf n, relaxIter_fst]
+  rw [geomPow_eq_pow]
+  grind
+
+/-- Finite geometric sum of the affine deviation factor. -/
+@[expose] def geomSum (r : Rat) : Nat → Rat
+  | 0 => 0
+  | n + 1 => geomSum r n + geomPow r n
+
+theorem geomSum_closed {lam : Rat} (_hlam : lam ≠ 0) (n : Nat) :
+    geomSum (1 - lam) n = (1 - (1 - lam) ^ n) / lam := by
+  induction n with
+  | zero => unfold geomSum; grind
+  | succ k ih =>
+    unfold geomSum
+    rw [ih, geomPow_eq_pow]
+    have h : (1 - lam) ^ (k + 1) = (1 - lam) ^ k * (1 - lam) := by grind
+    rw [h]; grind
+
+theorem accDraft_geomSum {a c f H sigma lam d0 : Rat}
+    (_hf : f ≠ 0) (_hlam : lam ≠ 0) (n : Nat) :
+    accDraft a c f H sigma lam d0 n
+      = n * draft a c f H sigma
+        + (d0 - draft a c f H sigma) * geomSum (1 - lam) n := by
+  rw [accDraft_closed _hf _hlam n, geomSum_closed _hlam n]; grind
+
+theorem accImbalance_geomSum {a c f H sigma lam d0 : Rat}
+    (_hf : f ≠ 0) (_hlam : lam ≠ 0) (n : Nat) :
+    accImbalance a c f H sigma lam d0 n
+      = imbalance a c f H sigma d0 * geomSum (1 - lam) n := by
+  rw [accImbalance_closed _hf _hlam n, geomSum_closed _hlam n]; grind
+
+/-! ## Gain regimes and the two-cycle
+
+`lam` is the gain. The deviation factor is `1 - lam`:
+contraction without sign change for `0 ≤ lam ≤ 1`, overshoot with
+contraction for `1 < lam < 2`, an exact two-cycle at `lam = 2`, and
+sign-alternating growth for `lam > 2`. Negative gain moves away
+without sign change in the deviation factor. Each regime below
+carries its own gain hypothesis; none is bundled under hypotheses
+that exclude it. -/
+
+theorem gain_two_cycle {a c f H sigma d0 : Rat} (_hf : f ≠ 0)
+    (n : Nat) :
+    draftAt a c f H sigma 2 d0 (n + 2)
+        = draftAt a c f H sigma 2 d0 n ∧
+    draftAt a c f H sigma 2 d0 1
+        = 2 * draft a c f H sigma - d0 := by
+  constructor
+  · rw [draftAt_eq _hf (n + 2), draftAt_eq _hf n]
+    have h : (1 - (2 : Rat)) ^ (n + 2) = (1 - 2) ^ n := by
+      have h1 : (1 - (2 : Rat)) ^ (n + 2)
+          = (1 - 2) ^ n * (1 - 2) ^ 2 := by grind
+      rw [h1]; grind
+    rw [h]
+  · rw [draftAt_eq _hf 1]; grind
+
+theorem gain_two_cycle_distinct {a c f H sigma d0 : Rat}
+    (_hf : f ≠ 0) (_h : d0 ≠ draft a c f H sigma) :
+    draftAt a c f H sigma 2 d0 1 ≠ d0 ∧
+    draftAt a c f H sigma 2 d0 2 = d0 := by
+  obtain ⟨hper, h1⟩ := gain_two_cycle _hf 0
+  constructor
+  · rw [h1]; intro he; apply _h; grind
+  · rw [draftAt_zero] at hper; exact hper
+
+theorem gain_overshoot_contracts {a c f H sigma lam d0 : Rat}
+    (_hf : f ≠ 0) (_h1 : 1 < lam) (_h2 : lam < 2)
+    (_h : d0 < draft a c f H sigma) :
+    draft a c f H sigma < draftAt a c f H sigma lam d0 1 ∧
+    draftAt a c f H sigma lam d0 1 - draft a c f H sigma
+      < draft a c f H sigma - d0 := by
+  rw [draftAt_eq _hf 1]
+  have hprod : 0 < (lam - 1) * (draft a c f H sigma - d0) := by
+    exact mul_pos_rat (by grind) (by grind)
+  have hlt : (lam - 1) * (draft a c f H sigma - d0)
+      < draft a c f H sigma - d0 := by
+    have := mul_lt_mul_pos
+      (show (0:Rat) < draft a c f H sigma - d0 by grind)
+      (show lam - 1 < 1 by grind)
+    grind
+  constructor <;> grind
+
+theorem gain_growth_alternates {a c f H sigma lam d0 : Rat}
+    (_hf : f ≠ 0) (_hlam : 2 < lam)
+    (_h : d0 < draft a c f H sigma) :
+    draft a c f H sigma < draftAt a c f H sigma lam d0 1 ∧
+    draft a c f H sigma - d0
+      < draftAt a c f H sigma lam d0 1 - draft a c f H sigma ∧
+    draftAt a c f H sigma lam d0 2 < draft a c f H sigma := by
+  rw [draftAt_eq _hf 1, draftAt_eq _hf 2]
+  have hprod : 0 < (lam - 1) * (draft a c f H sigma - d0) := by
+    exact mul_pos_rat (by grind) (by grind)
+  have hgt : draft a c f H sigma - d0
+      < (lam - 1) * (draft a c f H sigma - d0) := by
+    have := Rat.mul_lt_mul_of_pos_left
+      (show (1:Rat) < lam - 1 by grind)
+      (show (0:Rat) < draft a c f H sigma - d0 by grind)
+    grind
+  refine ⟨by grind, by grind, ?_⟩
+  have hsq : 0 < (1 - lam) ^ 2 * (draft a c f H sigma - d0) := by
+    have hbase : (0:Rat) < (1 - lam) ^ 2 := by
+      have h1 : (1 - lam) ^ 2 = (lam - 1) * (lam - 1) := by grind
+      rw [h1]; exact mul_pos_rat (by grind) (by grind)
+    exact mul_pos_rat hbase (by grind)
+  grind
+
+/-- Width-ramp evolution, distinct from fixed-width draft
+evolution: as the ramped width crosses critical width, the
+equilibrium draft at that width crosses specimen height. This
+states no transient draft during the ramp. -/
+theorem width_ramp_draft_crossing {a c f H s0 delta : Rat}
+    (_hf : 0 < f) (_hca : a < c) (_hd : 0 < delta) :
+    ∃ n : Nat, critWidth a c f H < widthRamp s0 delta n ∧
+      H < draft a c f H (widthRamp s0 delta n) ∧
+      ∀ m : Nat, n ≤ m → H < draft a c f H (widthRamp s0 delta m) := by
+  obtain ⟨n, hn⟩ := ramp_crossing (s0 := s0) (delta := delta)
+    (t := critWidth a c f H) _hd
+  refine ⟨n, hn, (height_lt_draft_iff _hf _hca).mpr hn, ?_⟩
+  intro m hm
+  exact (height_lt_draft_iff _hf _hca).mpr
+    (ramp_stays_past (by grind : (0:Rat) ≤ delta) hm hn)
+
 /-! ## Main declarations -/
 
 theorem draft_evolution {a c f H sigma lam d0 : Rat} (_hf : f ≠ 0) :
-    (∀ n : Nat, draftAt a c f H sigma lam d0 n - draft a c f H sigma = (1 - lam) ^ n * (d0 - draft a c f H sigma)) ∧ (∀ n : Nat, imbalance a c f H sigma (draftAt a c f H sigma lam d0 n) = (1 - lam) ^ n * imbalance a c f H sigma d0) ∧ (∀ n : Nat, draftAt a c f H sigma lam (draft a c f H sigma) n = draft a c f H sigma) ∧ (∀ n : Nat, draftAt a c f H sigma 0 d0 n = d0) ∧ (∀ n : Nat, 1 ≤ n → draftAt a c f H sigma 1 d0 n = draft a c f H sigma) := by
-  exact ⟨fun n => deviation_closed _hf n, fun n => imbalance_closed _hf n, fun n => draftAt_fixed _hf n, fun n => draftAt_zero_lam a c f H sigma d0 n, fun n hn => draftAt_one_lam _hf hn⟩
+    (∀ n : Nat, draftAt a c f H sigma lam d0 n - draft a c f H sigma = (1 - lam) ^ n * (d0 - draft a c f H sigma)) ∧ (∀ n : Nat, imbalance a c f H sigma (draftAt a c f H sigma lam d0 n) = (1 - lam) ^ n * imbalance a c f H sigma d0) ∧ (∀ n : Nat, draftAt a c f H sigma lam (draft a c f H sigma) n = draft a c f H sigma) ∧ (∀ n : Nat, draftAt a c f H sigma 0 d0 n = d0) ∧ (∀ n : Nat, 1 ≤ n → draftAt a c f H sigma 1 d0 n = draft a c f H sigma) ∧ (∀ n : Nat, draftAt a c f H sigma lam d0 n = (relaxIter lam n (d0, 2 * draft a c f H sigma - d0)).1) ∧ (∀ n : Nat, draftAt a c f H sigma 2 d0 (n + 2) = draftAt a c f H sigma 2 d0 n) ∧ draftAt a c f H sigma 2 d0 1 = 2 * draft a c f H sigma - d0 := by
+  exact ⟨fun n => deviation_closed _hf n, fun n => imbalance_closed _hf n, fun n => draftAt_fixed _hf n, fun n => draftAt_zero_lam a c f H sigma d0 n, fun n hn => draftAt_one_lam _hf hn, fun n => draftAt_eq_relaxIter _hf n, fun n => (gain_two_cycle _hf n).1, (gain_two_cycle _hf 0).2⟩
 
-theorem direction_evolution {a c f H sigma lam d0 s0 delta : Rat} (_hf : 0 < f) (_hca : a < c) (_h0 : 0 ≤ lam) (_h1 : lam ≤ 1) (_hd : 0 < delta) :
-    (∀ n : Nat, d0 ≤ draft a c f H sigma → d0 ≤ draftAt a c f H sigma lam d0 n ∧ draftAt a c f H sigma lam d0 n ≤ draft a c f H sigma) ∧ (∀ n : Nat, draft a c f H sigma ≤ d0 → draft a c f H sigma ≤ draftAt a c f H sigma lam d0 n ∧ draftAt a c f H sigma lam d0 n ≤ d0) ∧ (∃ n : Nat, critWidth a c f H < widthRamp s0 delta n) ∧ (∀ m n : Nat, m ≤ n → critWidth a c f H < widthRamp s0 delta m → critWidth a c f H < widthRamp s0 delta n) ∧ (1 < lam → d0 < draft a c f H sigma → draft a c f H sigma < draftStep a c f H sigma lam d0) ∧ (lam < 0 → d0 < draft a c f H sigma → draftStep a c f H sigma lam d0 < d0) := by
-  exact ⟨fun n hle => draftAt_bounds (ne_zero_of_pos _hf) _h0 _h1 n hle, fun n hle => draftAt_bounds_above (ne_zero_of_pos _hf) _h0 _h1 n hle, ramp_crossing _hd, fun m n h hc => ramp_stays_past (by grind) h hc, fun hlam hlt => step_overshoot (ne_zero_of_pos _hf) hlam hlt, fun hlam hlt => step_away _hf hlam hlt⟩
+theorem direction_evolution {a c f H sigma lam d0 s0 delta : Rat} (_hf : 0 < f) (_hca : a < c) (_hd : 0 < delta) :
+    (0 ≤ lam → lam ≤ 1 → ∀ n : Nat, d0 ≤ draft a c f H sigma → d0 ≤ draftAt a c f H sigma lam d0 n ∧ draftAt a c f H sigma lam d0 n ≤ draft a c f H sigma) ∧ (0 ≤ lam → lam ≤ 1 → ∀ n : Nat, draft a c f H sigma ≤ d0 → draft a c f H sigma ≤ draftAt a c f H sigma lam d0 n ∧ draftAt a c f H sigma lam d0 n ≤ d0) ∧ (∃ n : Nat, critWidth a c f H < widthRamp s0 delta n) ∧ (∀ m n : Nat, m ≤ n → critWidth a c f H < widthRamp s0 delta m → critWidth a c f H < widthRamp s0 delta n) ∧ (1 < lam → d0 < draft a c f H sigma → draft a c f H sigma < draftStep a c f H sigma lam d0) ∧ (lam < 0 → d0 < draft a c f H sigma → draftStep a c f H sigma lam d0 < d0) ∧ (∃ n : Nat, critWidth a c f H < widthRamp s0 delta n ∧ H < draft a c f H (widthRamp s0 delta n) ∧ ∀ m : Nat, n ≤ m → H < draft a c f H (widthRamp s0 delta m)) := by
+  exact ⟨fun h0 h1 n hle => draftAt_bounds (ne_zero_of_pos _hf) h0 h1 n hle, fun h0 h1 n hle => draftAt_bounds_above (ne_zero_of_pos _hf) h0 h1 n hle, ramp_crossing _hd, fun m n h hc => ramp_stays_past (by grind) h hc, fun hlam hlt => step_overshoot (ne_zero_of_pos _hf) hlam hlt, fun hlam hlt => step_away _hf hlam hlt, width_ramp_draft_crossing _hf _hca _hd⟩
 
 theorem accumulation_exact {a c f H sigma lam d0 s0 delta : Rat} (_hf : f ≠ 0) (_hlam : lam ≠ 0) :
-    (∀ n : Nat, accDraft a c f H sigma lam d0 n = n * draft a c f H sigma + (d0 - draft a c f H sigma) * (1 - (1 - lam) ^ n) / lam) ∧ (∀ n : Nat, accImbalance a c f H sigma lam d0 n = imbalance a c f H sigma d0 * (1 - (1 - lam) ^ n) / lam) ∧ (∀ n : Nat, accWidth s0 delta n = n * s0 + delta * ((n : Rat) * ((n : Rat) - 1) / 2)) ∧ (∀ n : Nat, accDraft a c f H sigma lam d0 (n + 1) = accDraft a c f H sigma lam d0 n + draftAt a c f H sigma lam d0 n) := by
-  exact ⟨fun n => accDraft_closed _hf _hlam n, fun n => accImbalance_closed _hf _hlam n, fun n => accWidth_closed s0 delta n, fun n => accDraft_succ a c f H sigma lam d0 n⟩
+    (∀ n : Nat, accDraft a c f H sigma lam d0 n = n * draft a c f H sigma + (d0 - draft a c f H sigma) * (1 - (1 - lam) ^ n) / lam) ∧ (∀ n : Nat, accImbalance a c f H sigma lam d0 n = imbalance a c f H sigma d0 * (1 - (1 - lam) ^ n) / lam) ∧ (∀ n : Nat, accWidth s0 delta n = n * s0 + delta * ((n : Rat) * ((n : Rat) - 1) / 2)) ∧ (∀ n : Nat, accDraft a c f H sigma lam d0 (n + 1) = accDraft a c f H sigma lam d0 n + draftAt a c f H sigma lam d0 n) ∧ (∀ n : Nat, geomSum (1 - lam) n = (1 - (1 - lam) ^ n) / lam) ∧ (∀ n : Nat, accDraft a c f H sigma lam d0 n = n * draft a c f H sigma + (d0 - draft a c f H sigma) * geomSum (1 - lam) n) ∧ (∀ n : Nat, accImbalance a c f H sigma lam d0 n = imbalance a c f H sigma d0 * geomSum (1 - lam) n) := by
+  exact ⟨fun n => accDraft_closed _hf _hlam n, fun n => accImbalance_closed _hf _hlam n, fun n => accWidth_closed s0 delta n, fun n => accDraft_succ a c f H sigma lam d0 n, fun n => geomSum_closed _hlam n, fun n => accDraft_geomSum _hf _hlam n, fun n => accImbalance_geomSum _hf _hlam n⟩

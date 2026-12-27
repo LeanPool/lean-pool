@@ -18,8 +18,10 @@ project:
     deriving the fixed point, geometric approach, overshoot, and retreat. No
     added numbers: densities, height, width, rate, initial draft, targets,
     interval bounds, scaling, and tolerance are declared inputs; the only
-    known relation used is the buoyancy balance, with the buoyancy record
-    cited qualitatively only, no measured value used, and no DOI asserted.
+    known relation used is Archimedes' principle (Archimedes, On Floating
+    Bodies, cited qualitatively only, no measured value, no DOI), in
+    constant-cross-section per-unit-area form f * d = mass. Fixed-width
+    draft evolution reuses merged PreparedStability relaxIter/geomPow.
     Physically admissible regimes are characterized exactly: heavy interface
     sinks past critical width, light interface flips the verdict the other
     way at the same critical width, light-enough layers always float, dense
@@ -31,8 +33,8 @@ project:
     foundation is Greg D. Partin's construction, credited distinctly, not a
     coauthor, no C19 result used. Candidate model only; physical realization
     remains open.
-  authors: ["Joe Bolle", "Kai"]
-  responsible_maintainers: ["Joe Bolle"]
+  authors: ["Joseph Bolle", "Kai"]
+  responsible_maintainers: ["Joseph Bolle"]
   license: "Apache-2.0"
 
 sources:
@@ -43,7 +45,7 @@ sources:
     relationship: "background"
     note: >-
       Background record, CC BY 4.0, distinct from this
-      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      Apache-2.0 Lean source by Joseph Bolle with Kai. Context
       only; no main-paper claim is formalized.
   - title: "c19-core"
     authors: ["Greg D. Partin"]
@@ -54,16 +56,37 @@ sources:
       C19 lattice foundation credited to Greg D. Partin, MIT,
       distinct from this project; Partin is not a coauthor,
       no C19 result is used.
-  - title: "Buoyancy balance record"
-    authors: []
-    id: "Buoyancy balance record"
+  - title: "Archimedes' principle (On Floating Bodies)"
+    authors: ["Archimedes"]
+    id: "Archimedes, On Floating Bodies"
     type: "paper"
     relationship: "background"
     note: >-
-      Cited for the qualitative buoyancy record and the
-      known Archimedes balance relation only; no measured
-      value is used anywhere in the formalization and no DOI
-      is asserted for this record.
+      Cited for Archimedes' principle only: displaced fluid
+      mass balances body mass, here in constant-cross-section
+      per-unit-area form f * d = mass. Qualitative citation;
+      no measured value is used and no DOI is asserted.
+  - title: "PreparedStability"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "LeanPool.PreparedStability"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Merged LeanPool project supplying affine relaxation
+      iteration relaxIter and geometric power geomPow. Its
+      Dynamics module is imported directly; fixed-width draft
+      evolution is identified with relaxIter on the reflected
+      pair and accumulation uses geometric sums of geomPow.
+  - title: "BuoyancyDraftInterface original Lean source"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "PR1694_HEAD_REVISION"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Original Apache-2.0 Lean source on branch
+      malahydeal/buoyancy-draft-interface. Replace
+      PR1694_HEAD_REVISION with the full immutable reviewed
+      PR head hash before upload; do not upload placeholder.
 
 classification:
   msc2020: ["76B45", "35Q35"]
@@ -170,17 +193,17 @@ automation:
   methods:
     - method: "manual"
       tool_setup: >-
-        Joe Bolle directed the research, designed and selected
+        Joseph Bolle directed the research, designed and selected
         the model, and reviewed the result.
     - method: "agent"
       tool_setup: >-
         Kai (AI) wrote most of the Lean proofs and carried out
         the formalization, audit, and LeanPool port.
   notes: >-
-    AI provenance: Joe direction/design/review plus Kai
-    formalization. Joe Bolle is responsible for the submission.
+    AI provenance: Joseph direction/design/review plus Kai
+    formalization. Joseph Bolle is responsible for the submission.
     Licenses distinct: this source Apache-2.0, Zenodo background
-    CC BY 4.0, C19 foundation MIT, buoyancy record cited
+    CC BY 4.0, C19 foundation MIT, Archimedes' principle cited
     qualitatively only.
 
 fidelity:
@@ -200,10 +223,13 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: >-
-    Challenge statements restate the main declarations as pi
-    types with exact binders, under open
-    LeanPool.BuoyancyDraftInterface rather than a namespace.
-    Submission differs from Challenge only in proof terms.
+    Challenge and Submission regenerated in repository format:
+    bare challenge_pair, _challenge names in both files,
+    identical statements and binders outside proof terms,
+    Challenge proofs bare sorry, Submission proofs single core
+    identifiers. Direction regimes each carry their own gain
+    hypothesis. Source pin placeholder PR1694_HEAD_REVISION
+    in card and this manifest; replace before upload.
     Imports lists entry, core, and Submission, excluding
     Challenge, with the canonical generated header. Branch
     malahydeal/buoyancy-draft-interface.
