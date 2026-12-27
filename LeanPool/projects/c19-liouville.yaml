@@ -1,0 +1,45 @@
+slug: c19-liouville
+title: Finite C19 phase-space volume preservation
+summary: The full action-derived two-field C19 position-Verlet map preserves finite-dimensional complex product Lebesgue volume at every finite iterate. A lossless field-coordinate chart connects the theorem to the exact native Psi-chi update, and an invertible staggered-momentum chart gives an equivalent kick-drift result for nonzero step size. This establishes Liouville volume for the discrete update, not canonical symplecticity or exact nonlinear Hamiltonian conservation.
+branch: mathematical physics
+entry_module: LeanPool.C19Liouville
+authors:
+- G. D. Partin
+source:
+  title: LeanLiouvilleDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanLiouvilleDerivation/tree/652e829dad2631bc856b26174b9bb4b204499b77
+  github_repo: gpartin/LeanLiouvilleDerivation
+  commit: 652e829dad2631bc856b26174b9bb4b204499b77
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the project; an AI assistant wrote the Lean formalization and port.
+main_declarations:
+- Liouville.native_step_conjugacy
+- Liouville.nativePairStep_measurePreserving
+- Liouville.c19_pair_volume
+- Liouville.c19_iterate_volume
+- Liouville.nativeStaggeredStep_measurePreserving
+- Liouville.native_staggered_conjugacy
+main_results:
+- declaration: Liouville.native_step_conjugacy
+  informal: The lossless full two-field coordinate chart conjugates the exact native action-derived update to a position-Verlet shear.
+- declaration: Liouville.nativePairStep_measurePreserving
+  informal: On any finite sites and directed bonds, the complete coupled C19 update preserves product complex Lebesgue volume, for any real step size.
+- declaration: Liouville.c19_pair_volume
+  informal: The exact C19 face-and-edge bond geometry inherits one-step volume preservation.
+- declaration: Liouville.c19_iterate_volume
+  informal: The native C19 update preserves volume for every finite number of steps.
+- declaration: Liouville.nativeStaggeredStep_measurePreserving
+  informal: The action-derived kick-drift update preserves the product volume in staggered phase-space coordinates.
+- declaration: Liouville.native_staggered_conjugacy
+  informal: At a nonzero step size, staggered momentum is an invertible coordinate chart conjugating the native two-layer update to kick-drift.
+tags:
+- mathematical-physics
+- dynamical-systems
+- measure-preservation
+msc:
+- 37M25
+- 70H15

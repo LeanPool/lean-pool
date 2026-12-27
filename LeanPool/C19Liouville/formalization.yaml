@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite C19 phase-space volume preservation
+  description: The complete action-derived two-field C19 position-Verlet update preserves finite-dimensional complex product Lebesgue volume for every finite iterate. A lossless coordinate chart and an exact staggered momentum chart connect the abstract shear theorem to the native Psi-chi update. Symplecticity and exact finite-step Hamiltonian conservation are outside this result.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 37M25
+  - 70H15
+sources:
+- title: LeanLiouvilleDerivation
+  id: https://github.com/gpartin/LeanLiouvilleDerivation/tree/652e829dad2631bc856b26174b9bb4b204499b77
+  relationship: other
+  note: Upstream Lean formalization pinned at the source commit.
+related_formalizations:
+- name: gpartin/LeanLiouvilleDerivation
+  id: https://github.com/gpartin/LeanLiouvilleDerivation/tree/652e829dad2631bc856b26174b9bb4b204499b77
+  relationship: adapts
+  note: LeanPool port changes imports and style while preserving theorem statements.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Liouville.native_step_conjugacy
+  - declaration: Liouville.nativePairStep_measurePreserving
+  - declaration: Liouville.c19_pair_volume
+  - declaration: Liouville.c19_iterate_volume
+  - declaration: Liouville.nativeStaggeredStep_measurePreserving
+  - declaration: Liouville.native_staggered_conjugacy
+automation:
+  methods:
+  - method: other
+  notes: G. D. Partin directed the project. An AI assistant wrote the Lean formalization and local port.
+review:
+  status: Local verification
+  notes: Exact finite-volume theorem for the native update. The volume-preserving shear architecture is generic; the C19-specific content is the full action-force measurability and native coordinate conjugacy. No symplectic or exact energy-conservation claim.
