@@ -88,8 +88,7 @@ theorem no_speed_function_returns_radius :
 
 /-! ## Main declarations: falsification -/
 
-theorem degeneracy_obstruction {G sigma r : Rat}
-    (_hG : 0 < G) (_hs : 0 < sigma) (_hr : 0 < r) :
+theorem degeneracy_obstruction {G sigma r : Rat} :
     (¬ ∃ f : Rat → Rat, ∀ G2 s2 r2 : Rat,
       0 < G2 → 0 < s2 → 0 < r2
       → f (speed G2 s2 r2) = s2)
@@ -121,7 +120,7 @@ theorem falsification_kill_criteria
       ∧ ¬ 1 ≤ circFrac sigma r
       ∧ ¬ sharpSpeed G r ≤ speed G sigma r := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · have hle := speed_le_peak hG hs (show (0 : Rat) ≤ r by grind)
+  · have hle := speed_le_peak (r := r) hG hs
     grind
   · intro h
     have heq : speed G sigma r1 = speed G sigma r2 :=
@@ -151,7 +150,7 @@ theorem capstone_vortex_core_interface
         = sigma
       ∧ speed G sigma r < sharpSpeed G r
       ∧ circFrac sigma r < 1 := by
-  exact ⟨speed_le_peak hG hs (show (0 : Rat) ≤ r by grind),
+  exact ⟨speed_le_peak (r := r) hG hs,
     speed_at_peak hs,
     speed_partner hs (by grind),
     recoveredSq_angular hG hs,

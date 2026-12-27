@@ -14,7 +14,7 @@ public import LeanPool.VortexCoreInterface.Interval
 public import LeanPool.VortexCoreInterface.Regimes
 
 /-!
-# Vortex core interface: peak and reciprocal pair
+# Vortex core interface: joint recovery and sampled turnover
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/12f1320558ddefab64c5d0b01817e2f3db0c7e6e/LeanPool/VortexCoreInterface
 Authors: Joseph Bolle, Kai
@@ -30,9 +30,11 @@ Main declarations: `LeanPool.VortexCoreInterface.core_profile_exact`,
   `LeanPool.VortexCoreInterface.interval_common_width`,
   `LeanPool.VortexCoreInterface.angular_readout_attainment_iff`,
   `LeanPool.VortexCoreInterface.joint_angular_bands_feasible`,
+  `LeanPool.VortexCoreInterface.joint_angular_bands_unknown_coefficient`,
   `LeanPool.VortexCoreInterface.evolution_closed_form`,
   `LeanPool.VortexCoreInterface.sampled_speed_comparison`,
   `LeanPool.VortexCoreInterface.sampled_turnover`,
+  `LeanPool.VortexCoreInterface.sampled_peak_localized_under_error`,
   `LeanPool.VortexCoreInterface.phase_accumulation`,
   `LeanPool.VortexCoreInterface.tolerance_attainment`,
   `LeanPool.VortexCoreInterface.finite_arrival_obstruction`,
@@ -50,9 +52,12 @@ MSC: 76B47, 76F10
 The rational normalization of Burnham–Hallock uses circulation 2πG and core radius sigma.
 Its standard continuous velocity reaches a maximum at the core radius. The observation
 results characterize which positive angular bands admit a shared positive rational core
-and which inverse endpoints correspond to a physical width.
+and which inverse endpoints correspond to a physical width. Joint recovery also allows
+the circulation coefficient to vary, giving exact compatible widths and coefficients.
 
 A positive affine ramp can skip the continuous maximum. The product of two consecutive
 radii decides the sign of the sampled speed change. The first pair whose product reaches
 the squared core radius starts at a sampled maximum and ties exactly at the threshold.
+With bounded observation error, the gaps to samples preceding and following the pair
+can certify that the observed peak lies within the pair.
 -/

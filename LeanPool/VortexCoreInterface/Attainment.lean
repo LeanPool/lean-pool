@@ -8,6 +8,11 @@ module
 
 public import LeanPool.VortexCoreInterface.Basic
 
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
 /-! # Vortex core interface: attainment
 
 Wide enough core drives speed, angular rate, and
@@ -29,10 +34,10 @@ namespace LeanPool.VortexCoreInterface
 public section
 
 theorem speed_below_of_wide {G sigma r tol : Rat}
-    (_hG : 0 < G) (hr : 0 < r) (htol : 0 < tol)
+    (hr : 0 < r) (htol : 0 < tol)
     (hwide : G * r / tol < sigma * sigma) :
     speed G sigma r < tol := by
-  show G * r / denom sigma r < tol
+  change G * r / denom sigma r < tol
   rw [div_lt_iff_of_pos (denom_pos_of_radius hr)]
   have h2 : G * r < tol * (sigma * sigma) := by
     have h3 : G * r / tol < sigma * sigma := hwide
@@ -41,92 +46,47 @@ theorem speed_below_of_wide {G sigma r tol : Rat}
   have hrr : 0 ≤ r * r := sq_nonneg r
   have hmul : 0 ≤ tol * (r * r) :=
     Rat.mul_nonneg (by grind) hrr
-  show G * r < tol * (r * r + sigma * sigma)
+  change G * r < tol * (r * r + sigma * sigma)
   grind
+
+private theorem lt_add_one_square {q : Rat} (hq : 0 ≤ q) :
+    q < (q + 1) * (q + 1) := by
+  have h := sq_nonneg q
+  nlinarith
 
 theorem exists_width_speed_below
     {G r tol : Rat} (hG : 0 < G) (hr : 0 < r)
     (htol : 0 < tol) :
-    ∃ sigma : Rat, 0 < sigma
-      ∧ speed G sigma r < tol := by
-  refine ⟨G * r / tol + 1, ?_, ?_⟩
-  · have hpos : 0 < G * r / tol :=
-      div_pos_of_pos_of_pos (Rat.mul_pos hG hr) htol
-    grind
-  · apply speed_below_of_wide hG hr htol
-    have hpos : 0 < G * r / tol :=
-      div_pos_of_pos_of_pos (Rat.mul_pos hG hr) htol
-    have hsq : (G * r / tol + 1) * (G * r / tol + 1)
-        > G * r / tol := by
-      have h1 : G * r / tol + 1 > 1 := by grind
-      have h2 : (G * r / tol + 1) * 1
-          < (G * r / tol + 1) * (G * r / tol + 1) :=
-        Rat.mul_lt_mul_of_pos_left h1 (by grind)
-      grind
-    grind
+    ∃ sigma : Rat, 0 < sigma ∧ speed G sigma r < tol := by
+  let quotient := G * r / tol
+  have hq : 0 ≤ quotient := (div_pos_of_pos_of_pos (Rat.mul_pos hG hr) htol).le
+  exact ⟨quotient + 1, by linarith, speed_below_of_wide hr htol (lt_add_one_square hq)⟩
 
 theorem exists_width_angular_below
     {G r tol : Rat} (hG : 0 < G) (htol : 0 < tol) :
-    ∃ sigma : Rat, 0 < sigma
-      ∧ angular G sigma r < tol := by
-  refine ⟨G / tol + 1, ?_, ?_⟩
-  · have hpos : 0 < G / tol :=
-      div_pos_of_pos_of_pos hG htol
-    grind
-  · have hs : 0 < G / tol + 1 := by
-      have hpos : 0 < G / tol :=
-        div_pos_of_pos_of_pos hG htol
-      grind
-    show G / denom (G / tol + 1) r < tol
-    rw [div_lt_iff_of_pos (denom_pos hs)]
-    have hpos : 0 < G / tol :=
-      div_pos_of_pos_of_pos hG htol
-    have hsq : (G / tol + 1) * (G / tol + 1)
-        > G / tol := by
-      have h1 : G / tol + 1 > 1 := by grind
-      have h2 : (G / tol + 1) * 1
-          < (G / tol + 1) * (G / tol + 1) :=
-        Rat.mul_lt_mul_of_pos_left h1 (by grind)
-      grind
-    have h2 : G < tol * ((G / tol + 1) * (G / tol + 1)) := by
-      have h3 : tol * (G / tol) = G := by
-        have hne : tol ≠ 0 := by grind
-        grind
-      have h4 : tol * (G / tol)
-          < tol * ((G / tol + 1) * (G / tol + 1)) :=
-        Rat.mul_lt_mul_of_pos_left hsq htol
-      grind
-    have hrr : 0 ≤ r * r := sq_nonneg r
-    have hmul : 0 ≤ tol * (r * r) :=
-      Rat.mul_nonneg (by grind) hrr
-    show G < tol * (r * r
-      + (G / tol + 1) * (G / tol + 1))
-    grind
+    ∃ sigma : Rat, 0 < sigma ∧ angular G sigma r < tol := by
+  let quotient := G / tol
+  have hq : 0 ≤ quotient := (div_pos_of_pos_of_pos hG htol).le
+  have hs : 0 < quotient + 1 := by linarith
+  have hwide := lt_add_one_square hq
+  refine ⟨quotient + 1, hs, ?_⟩
+  rw [angular_def, div_lt_iff_of_pos (denom_pos hs), mul_comm tol,
+    ← div_lt_iff_of_pos htol, denom_def]
+  linarith [sq_nonneg r]
 
 theorem exists_width_peak_below
     {G tol : Rat} (hG : 0 < G) (htol : 0 < tol) :
-    ∃ sigma : Rat, 0 < sigma
-      ∧ peakSpeed G sigma < tol := by
-  refine ⟨G / (2 * tol) + 1, ?_, ?_⟩
-  · have hpos : 0 < G / (2 * tol) :=
-      div_pos_of_pos_of_pos hG (by grind)
-    grind
-  · have hs : 0 < G / (2 * tol) + 1 := by
-      have hpos : 0 < G / (2 * tol) :=
-        div_pos_of_pos_of_pos hG (by grind)
-      grind
-    show G / (2 * (G / (2 * tol) + 1)) < tol
-    rw [div_lt_iff_of_pos (by grind :
-      (0 : Rat) < 2 * (G / (2 * tol) + 1))]
-    have h3 : tol * (2 * (G / (2 * tol))) = G := by
-      have hne : tol ≠ 0 := by grind
-      grind
-    have hpos : 0 < G / (2 * tol) :=
-      div_pos_of_pos_of_pos hG (by grind)
-    have h4 : tol * (2 * (G / (2 * tol)))
-        < tol * (2 * (G / (2 * tol) + 1)) :=
-      Rat.mul_lt_mul_of_pos_left (by grind) htol
-    grind
+    ∃ sigma : Rat, 0 < sigma ∧ peakSpeed G sigma < tol := by
+  have hdouble : 0 < 2 * tol := by positivity
+  let quotient := G / (2 * tol)
+  have hq : 0 < quotient := div_pos_of_pos_of_pos hG hdouble
+  have hs : 0 < quotient + 1 := by linarith
+  refine ⟨quotient + 1, hs, ?_⟩
+  have htwo : 0 < 2 * (quotient + 1) := by positivity
+  rw [peakSpeed_def, div_lt_iff_of_pos htwo]
+  have hlt : G < (quotient + 1) * (2 * tol) :=
+    (div_lt_iff_of_pos hdouble).mp (by linarith)
+  linarith only [show (quotient + 1) * (2 * tol) = tol * (2 * (quotient + 1)) by ring, hlt]
 
 theorem driven_coefficient_attains
     {sigma r t : Rat} (hs : 0 < sigma)
@@ -136,7 +96,7 @@ theorem driven_coefficient_attains
   refine ⟨t * denom sigma r / r, ?_, ?_⟩
   · have hd : denom sigma r ≠ 0 := denom_ne_zero hs
     have hrne : r ≠ 0 := by grind
-    show (t * denom sigma r / r) * r / denom sigma r
+    change (t * denom sigma r / r) * r / denom sigma r
         = t
     grind
   · intro G2 h2
@@ -155,7 +115,7 @@ theorem driven_width_peak_attains
   · exact div_pos_of_pos_of_pos hG (by grind)
   · have hGne : G ≠ 0 := by grind
     have htne : t ≠ 0 := by grind
-    show G / (2 * (G / (2 * t))) = t
+    change G / (2 * (G / (2 * t))) = t
     grind
   · intro s2 hs2 h2
     have hGne : G ≠ 0 := by grind
@@ -172,9 +132,8 @@ theorem peak_radius_unique
         → speed G sigma r2 = peakSpeed G sigma
         → r2 = r := by
   refine ⟨sigma, hs, speed_at_peak hs, ?_⟩
-  intro r2 hr2 h2
-  have hiff := (speed_eq_peak_iff hG hs hr2).mp h2
-  exact hiff
+  intro r2 _ h2
+  exact (speed_eq_peak_iff hG hs).mp h2
 
 /-! ## Main declarations: attainment -/
 

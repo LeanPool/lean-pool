@@ -39,7 +39,7 @@ public theorem core_profile_exact_challenge :
 
 public theorem peak_maximum_challenge :
     ∀ {G sigma r : Rat}
-    (_ : 0 < G) (_ : 0 < sigma) (_ : 0 ≤ r),
+    (_ : 0 < G) (_ : 0 < sigma),
     speed G sigma r ≤ peakSpeed G sigma
       ∧ (speed G sigma r = peakSpeed G sigma
         ↔ r = sigma)
@@ -63,7 +63,7 @@ public theorem side_monotonicity_challenge :
 public theorem reciprocal_pair_challenge :
     ∀ {G sigma r1 r2 : Rat}
     (_ : 0 < G) (_ : 0 < sigma)
-    (_ : 0 < r1) (_ : 0 < r2),
+    (_ : 0 < r1),
     (speed G sigma r1 = speed G sigma r2
       ↔ r1 = r2 ∨ r1 * r2 = sigma * sigma)
       ∧ speed G sigma (partner sigma r1)
@@ -88,8 +88,7 @@ public theorem width_identification_challenge :
 
 public theorem readout_threshold_challenge :
     ∀ {G sigma r t : Rat}
-    (_ : 0 < G) (_ : 0 < sigma) (_ : 0 < r)
-    (_ : 0 < t),
+    (_ : 0 < sigma) (_ : 0 < r) (_ : 0 < t),
     (t ≤ angular G sigma r
       ↔ r * r ≤ G / t - sigma * sigma)
       ∧ (1 / 2 ≤ circFrac sigma r ↔ sigma ≤ r)
@@ -99,7 +98,7 @@ public theorem readout_threshold_challenge :
 
 public theorem circulation_fraction_challenge :
     ∀ {G sigma r : Rat}
-    (_ : 0 < G) (_ : 0 < sigma) (_ : 0 < r),
+    (_ : 0 < sigma) (_ : 0 < r),
     r * speed G sigma r = G * circFrac sigma r
       ∧ circFrac sigma r < 1
       ∧ (sigma ≤ r → 1 / 2 ≤ circFrac sigma r)
@@ -177,9 +176,27 @@ public theorem joint_angular_bands_feasible_challenge :
         0 < offset ∧ IsSquare offset)) :=
   joint_angular_bands_feasible
 
+public theorem joint_angular_bands_unknown_coefficient_challenge :
+    ∀ (r₁ r₂ lo₁ hi₁ lo₂ hi₂ : Rat)
+      (_ : 0 ≤ r₁) (_ : r₁ < r₂) (_ : 0 < lo₁) (_ : 0 < lo₂)
+      (_ : lo₁ ≤ hi₁) (_ : lo₂ ≤ hi₂),
+    let lower := max 0 ((lo₂ * (r₂ * r₂) - hi₁ * (r₁ * r₁)) / (hi₁ - lo₂))
+    let upper := (hi₂ * (r₂ * r₂) - lo₁ * (r₁ * r₁)) / (lo₁ - hi₂)
+    (∀ width : Rat, 0 < width →
+      ((∃ G : Rat, 0 < G ∧ (lo₁ ≤ angular G width r₁ ∧ angular G width r₁ ≤ hi₁) ∧
+          (lo₂ ≤ angular G width r₂ ∧ angular G width r₂ ≤ hi₂)) ↔
+        lo₂ < hi₁ ∧ lower ≤ width * width ∧
+          (lo₁ ≤ hi₂ ∨ (hi₂ < lo₁ ∧ width * width ≤ upper)))) ∧
+    ((∃ width G : Rat, 0 < width ∧ 0 < G ∧
+        (lo₁ ≤ angular G width r₁ ∧ angular G width r₁ ≤ hi₁) ∧
+        (lo₂ ≤ angular G width r₂ ∧ angular G width r₂ ≤ hi₂)) ↔
+      lo₂ < hi₁ ∧ (lo₁ ≤ hi₂ ∨
+        (hi₂ < lo₁ ∧ (lower < upper ∨ (lower = upper ∧ 0 < upper ∧ IsSquare upper))))) :=
+  joint_angular_bands_unknown_coefficient
+
 public theorem evolution_closed_form_challenge :
     ∀ {G sigma r0 d r t : Rat} (_ : 0 < G)
-    (_ : 0 < sigma) (_ : 0 < r0) (_ : 0 < d),
+    (_ : 0 < sigma) (_ : 0 < d),
     (∀ n : Nat, phaseSum G sigma r n
       = n * angular G sigma r)
       ∧ (∀ n : Nat, speedSum G sigma r n
@@ -192,7 +209,7 @@ public theorem evolution_closed_form_challenge :
 
 public theorem sampled_speed_comparison_challenge :
     ∀ {G sigma r₀ d : Rat}
-      (_ : 0 < G) (_ : 0 < sigma) (_ : 0 < r₀) (_ : 0 < d) (n : Nat),
+      (_ : 0 < G) (_ : 0 < sigma) (_ : 0 < d) (n : Nat),
     let r₁ := ramp r₀ d n
     let r₂ := ramp r₀ d (n + 1)
     (speed G sigma r₁ < speed G sigma r₂ ↔ r₁ * r₂ < sigma * sigma) ∧
@@ -211,6 +228,17 @@ public theorem sampled_turnover_challenge :
       (∀ n : Nat, k < n → velocity (n + 1) < velocity n) ∧
       (∀ n : Nat, velocity n ≤ velocity k) :=
   sampled_turnover
+
+public theorem sampled_peak_localized_under_error_challenge :
+    ∀ {G sigma r₀ d : Rat} (_ : 0 < G) (_ : 0 < sigma) (_ : 0 < r₀) (_ : 0 < d),
+    let velocity (n : Nat) := speed G sigma (ramp r₀ d n)
+    ∃ k : Nat, (∀ n : Nat, velocity n ≤ velocity k) ∧
+      ∀ (error : Rat) (observed : Nat → Rat),
+        (∀ n : Nat, velocity n - error ≤ observed n ∧ observed n ≤ velocity n + error) →
+        (0 < k → velocity (k - 1) + 2 * error < velocity k) →
+        velocity (k + 2) + 2 * error < velocity k →
+        ∀ n : Nat, n < k ∨ k + 1 < n → observed n < observed k :=
+  sampled_peak_localized_under_error
 
 public theorem phase_accumulation_challenge :
     ∀ {G sigma r1 r2 t : Rat} (_ : 0 < G)
@@ -295,8 +323,7 @@ public theorem scaling_regimes_challenge :
   scaling_regimes
 
 public theorem degeneracy_obstruction_challenge :
-    ∀ {G sigma r : Rat}
-    (_ : 0 < G) (_ : 0 < sigma) (_ : 0 < r),
+    ∀ {G sigma r : Rat},
     (¬ ∃ f : Rat → Rat, ∀ G2 s2 r2 : Rat,
       0 < G2 → 0 < s2 → 0 < r2
       → f (speed G2 s2 r2) = s2)

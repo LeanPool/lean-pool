@@ -3,13 +3,14 @@
 version: "v0.4"
 
 project:
-  name: "Vortex core interface: peak and reciprocal pair"
+  name: "Vortex core interface: joint recovery and sampled turnover"
   description: >-
     Rational Burnham–Hallock tangential velocity with circulation 2πG and
-    its standard continuous peak at the core radius. Positive angular bands
-    have an exact rational-square feasibility criterion. The product of
-    consecutive radii governs the precise sampled turnover on a positive
-    affine radius ramp.
+    its standard continuous peak at the core radius. Two angular bands
+    determine an exact rational-square feasibility criterion for joint
+    circulation and width recovery. On a positive affine radius ramp,
+    sampled turnover localizes the observed peak under a uniform error bound
+    controlled by explicit model gaps.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -48,6 +49,15 @@ sources:
       Equation (5) attributes the model to Burnham and Hallock (1982).
       The circulation coefficient is G = Γ₀/(2π), and sigma is the core radius
       at the standard continuous maximum of tangential velocity.
+  - title: "Tau Ceti Kaplansky difference identity"
+    authors: ["The Tau Ceti contributors"]
+    id: "https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Kaplansky.lean#L141-L149"
+    type: "software"
+    relationship: "background"
+    note: >-
+      The normalized pointwise speed comparisons correspond to the scalar
+      specialization of the difference identity. The rational proofs here
+      use the shared numerator factorization.
 
 classification:
   msc2020: ["76B47", "76F10"]
@@ -56,10 +66,11 @@ status:
   scope: >-
     The tangential velocity law and continuous peak belong to the
     Burnham–Hallock model. The angular observations use positive circulation
-    coefficient and positive readout values. Physical inverse endpoints
-    require positive rational squares. Sampled turnover depends on the
-    product of consecutive positive ramp radii and can occur away from
-    the continuous peak.
+    coefficient and positive readout values. Joint recovery lets the
+    coefficient vary and bounds candidate widths from two positive bands at
+    ordered radii. Physical inverse endpoints require positive rational squares.
+    Sampled turnover can occur away from the continuous peak. Its neighboring
+    speed gaps give a deterministic tolerance for peak localization.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -112,6 +123,10 @@ status:
       file: "LeanPool/VortexCoreInterface/Interval.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VortexCoreInterface.joint_angular_bands_unknown_coefficient"
+      file: "LeanPool/VortexCoreInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.VortexCoreInterface.evolution_closed_form"
       file: "LeanPool/VortexCoreInterface/Evolution.lean"
       sorry_count: 0
@@ -121,6 +136,10 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.VortexCoreInterface.sampled_turnover"
+      file: "LeanPool/VortexCoreInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VortexCoreInterface.sampled_peak_localized_under_error"
       file: "LeanPool/VortexCoreInterface/Evolution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -177,6 +196,8 @@ automation:
     submission. Licenses distinct: this source Apache-2.0,
     Zenodo background CC BY 4.0, C19 foundation MIT,
     the Burnham–Hallock profile is credited via equation (5) of the NASA review.
+    The joint unknown-coefficient theorem and the bounded-error peak
+    localization were added in the Lean Pool review response.
 
 fidelity:
   divergences: >-

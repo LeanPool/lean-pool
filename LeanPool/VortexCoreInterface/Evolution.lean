@@ -10,6 +10,7 @@ public import LeanPool.VortexCoreInterface.Basic
 
 import Mathlib.Data.Nat.Find
 import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Tactic.Linarith
 
 /-! # Vortex core interface: phase and ramp evolution
 
@@ -167,7 +168,7 @@ theorem ramp_speed_falls_outside
 
 theorem speedSum_deviation_peak
     {G sigma r : Rat} (hG : 0 < G)
-    (hs : 0 < sigma) (hr : 0 ≤ r) (n : Nat) :
+    (hs : 0 < sigma) (n : Nat) :
     speedSum G sigma r n
         - n * peakSpeed G sigma
       = n * (speed G sigma r - peakSpeed G sigma)
@@ -177,7 +178,7 @@ theorem speedSum_deviation_peak
   · rw [speedSum_closed]
     grind
   · rw [speedSum_closed]
-    have hle := speed_le_peak hG hs hr
+    have hle := speed_le_peak (r := r) hG hs
     have hnn : (0 : Rat) ≤ n := nat_cast_nonneg n
     exact Rat.mul_le_mul_of_nonneg_left hle hnn
 
@@ -185,7 +186,7 @@ theorem speedSum_deviation_peak
 
 theorem evolution_closed_form
     {G sigma r0 d r t : Rat} (hG : 0 < G)
-    (hs : 0 < sigma) (_hr0 : 0 < r0) (hd : 0 < d) :
+    (hs : 0 < sigma) (hd : 0 < d) :
     (∀ n : Nat, phaseSum G sigma r n
       = n * angular G sigma r)
       ∧ (∀ n : Nat, speedSum G sigma r n
@@ -220,7 +221,7 @@ theorem phase_accumulation
 
 /-- Consecutive samples compare by the product of their radii, even across the core. -/
 theorem sampled_speed_comparison {G sigma r₀ d : Rat}
-    (hG : 0 < G) (hσ : 0 < sigma) (h₀ : 0 < r₀) (hd : 0 < d) (n : Nat) :
+    (hG : 0 < G) (hσ : 0 < sigma) (hd : 0 < d) (n : Nat) :
     let r₁ := ramp r₀ d n
     let r₂ := ramp r₀ d (n + 1)
     (speed G sigma r₁ < speed G sigma r₂ ↔ r₁ * r₂ < sigma * sigma) ∧
@@ -231,21 +232,14 @@ theorem sampled_speed_comparison {G sigma r₀ d : Rat}
     dsimp [r₁, r₂]
     have h := ramp_step r₀ d n
     grind
-  have h1 : 0 < r₁ := by
-    have hn := ramp_mono (r0 := r₀) hd (Nat.zero_le n)
-    have hzero : ramp r₀ d 0 = r₀ := by simp [ramp]
-    rw [hzero] at hn
-    exact h₀.trans_le hn
-  have h2 : 0 < r₂ := by grind
+  have hpositive := Rat.mul_pos hG (sub_pos.mpr hstep)
   have hrise : speed G sigma r₁ < speed G sigma r₂ ↔ r₁ * r₂ < sigma * sigma := by
-    rw [speed_def, speed_def, div_lt_div_of_pos (denom_pos hσ) (denom_pos hσ)]
-    have hdiff := speed_factor_diff (G := G) (sigma := sigma) (r1 := r₁) (r2 := r₂)
-    have hpositive := Rat.mul_pos hG (show 0 < r₂ - r₁ by grind)
-    have horder := Rat.mul_lt_mul_left hpositive (a := 0) (b := sigma * sigma - r₁ * r₂)
+    rw [speed_lt_speed_iff_factor_pos hσ, ← zero_mul (G * (r₂ - r₁))]
+    have hc := Rat.mul_lt_mul_left hpositive (a := 0) (b := sigma * sigma - r₁ * r₂)
     grind
   have htie : speed G sigma r₁ = speed G sigma r₂ ↔ r₁ * r₂ = sigma * sigma := by
-    rw [speed_eq_iff hG hσ h1 h2]
-    exact or_iff_right (by grind)
+    rw [speed_eq_iff (ne_of_gt hG) hσ]
+    exact or_iff_right (ne_of_lt hstep)
   exact ⟨hrise, by grind, htie⟩
 
 /-- The first consecutive pair whose radius product reaches the squared core width
@@ -287,17 +281,17 @@ theorem sampled_turnover {G sigma r₀ d : Rat}
   let k := Nat.find hex
   have hk : sigma * sigma ≤ product k := Nat.find_spec hex
   have hbefore (n : Nat) (hn : n < k) : velocity n < velocity (n + 1) := by
-    apply (sampled_speed_comparison hG hσ h₀ hd n).1.2
+    apply (sampled_speed_comparison hG hσ hd n).1.2
     change product n < sigma * sigma
     by_contra! hn'
     exact (Nat.not_le_of_gt hn) (Nat.find_min' hex hn')
   have hafter (n : Nat) (hn : k < n) : velocity (n + 1) < velocity n :=
-    (sampled_speed_comparison hG hσ h₀ hd n).2.1.2 (hk.trans_lt (hstrict hn))
+    (sampled_speed_comparison hG hσ hd n).2.1.2 (hk.trans_lt (hstrict hn))
   have hstep (n : Nat) (hn : k ≤ n) : velocity (n + 1) ≤ velocity n := by
     rcases Nat.eq_or_lt_of_le hn with he | hlt
     · rw [← he]
       exact le_of_not_gt fun h =>
-        (not_lt_of_ge hk) ((sampled_speed_comparison hG hσ h₀ hd k).1.1 h)
+        (not_lt_of_ge hk) ((sampled_speed_comparison hG hσ hd k).1.1 h)
     · exact (hafter n hlt).le
   have hleft {n m : Nat} (hnm : n ≤ m) (hm : m ≤ k) : velocity n ≤ velocity m := by
     induction m with
@@ -317,8 +311,52 @@ theorem sampled_turnover {G sigma r₀ d : Rat}
       rcases Nat.eq_or_lt_of_le hn with he | hlt
       · rw [he]
       · exact (hstep n (by omega)).trans (ih (by omega))
-  exact ⟨k, hbefore, hstep k le_rfl, (sampled_speed_comparison hG hσ h₀ hd k).2.2,
+  exact ⟨k, hbefore, hstep k le_rfl, (sampled_speed_comparison hG hσ hd k).2.2,
     hafter, fun n => (le_total n k).elim (fun h => hleft h le_rfl) (hright n)⟩
+
+/-- If bounded measurement error is less than half the model gap to the best samples
+outside the turnover pair, every sample outside the pair reads lower than its first
+sample. This includes the boundary case when the ramp starts at its maximum. -/
+theorem sampled_peak_localized_under_error {G sigma r₀ d : Rat}
+    (hG : 0 < G) (hσ : 0 < sigma) (h₀ : 0 < r₀) (hd : 0 < d) :
+    let velocity (n : Nat) := speed G sigma (ramp r₀ d n)
+    ∃ k : Nat, (∀ n : Nat, velocity n ≤ velocity k) ∧
+      ∀ (error : Rat) (observed : Nat → Rat),
+        (∀ n : Nat, velocity n - error ≤ observed n ∧ observed n ≤ velocity n + error) →
+        (0 < k → velocity (k - 1) + 2 * error < velocity k) →
+        velocity (k + 2) + 2 * error < velocity k →
+        ∀ n : Nat, n < k ∨ k + 1 < n → observed n < observed k := by
+  intro velocity
+  obtain ⟨k, hUp, _, _, hDown, hMax⟩ := sampled_turnover hG hσ h₀ hd
+  have hLeft {i j : Nat} (hij : i ≤ j) (hjk : j ≤ k) : velocity i ≤ velocity j := by
+    induction j with
+    | zero =>
+      have hi : i = 0 := by omega
+      simp [hi]
+    | succ j ih =>
+      rcases Nat.eq_or_lt_of_le hij with h | h
+      · rw [h]
+      · exact (ih (by omega) (by omega)).trans (hUp j (by omega)).le
+  have hRight {i j : Nat} (hi : k < i) (hij : i ≤ j) : velocity j ≤ velocity i := by
+    induction j with
+    | zero =>
+      have hi0 : i = 0 := by omega
+      simp [hi0]
+    | succ j ih =>
+      rcases Nat.eq_or_lt_of_le hij with h | h
+      · rw [h]
+      · exact (hDown j (by omega)).le.trans (ih (by omega))
+  refine ⟨k, hMax, fun error observed hErr hPrev hNext n hn => ?_⟩
+  have hGap : velocity n + 2 * error < velocity k := by
+    rcases hn with h | h
+    · have hBound := hLeft (i := n) (j := k - 1) (by omega) (by omega)
+      have hPrev' := hPrev (by omega)
+      linarith
+    · have hBound := hRight (i := k + 2) (j := n) (by omega) (by omega)
+      linarith
+  have hObs := (hErr n).2
+  have hPeak := (hErr k).1
+  linarith
 
 end
 

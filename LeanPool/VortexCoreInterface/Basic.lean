@@ -5,6 +5,7 @@ Authors: Joe Bolle, Kai
 -/
 
 module
+import Mathlib.Algebra.Order.Field.Rat
 
 /-! # Vortex core interface: peak and reciprocal pair
 
@@ -14,7 +15,10 @@ core radius sigma. Ahmad, Proctor, Limon Duparcmeur and Jacob discuss this
 profile in Review of Idealized Aircraft Wake Vortex Models (2014),
 equation (5). The standard continuous maximum is at the core radius.
 The width is interpreted as a candidate interface parameter. The
-observation and sampling theorems give its exact rational scope.
+observation and sampling theorems give its exact rational scope. The scalar
+difference identity `speed_factor_diff` is the numerator form of the
+normalized Kaplansky difference, corresponding on scalars to
+`TauCeti.cfc_kaplanskyFun_sub_cfc_kaplanskyFun`.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: every quantity is a declared
@@ -278,14 +282,14 @@ theorem denom_pos {sigma r : Rat} (hs : 0 < sigma) :
     0 < denom sigma r := by
   have hss : 0 < sigma * sigma := sq_pos_of_pos hs
   have hrr : 0 ≤ r * r := sq_nonneg r
-  show 0 < r * r + sigma * sigma
+  change 0 < r * r + sigma * sigma
   grind
 
 theorem denom_pos_of_radius {sigma r : Rat}
     (hr : 0 < r) : 0 < denom sigma r := by
   have hrr : 0 < r * r := sq_pos_of_pos hr
   have hss : 0 ≤ sigma * sigma := sq_nonneg sigma
-  show 0 < r * r + sigma * sigma
+  change 0 < r * r + sigma * sigma
   grind
 
 theorem denom_ne_zero {sigma r : Rat} (hs : 0 < sigma) :
@@ -307,7 +311,7 @@ theorem speed_nonneg {G sigma r : Rat} (hG : 0 ≤ G)
 
 theorem speed_zero_radius (G sigma : Rat) :
     speed G sigma 0 = 0 := by
-  show G * 0 / denom sigma 0 = 0
+  change G * 0 / denom sigma 0 = 0
   grind
 
 theorem angular_pos {G sigma r : Rat} (hG : 0 < G)
@@ -317,7 +321,7 @@ theorem angular_pos {G sigma r : Rat} (hG : 0 < G)
 theorem speed_eq_radius_mul_angular
     (G sigma r : Rat) :
     speed G sigma r = r * angular G sigma r := by
-  show G * r / denom sigma r
+  change G * r / denom sigma r
       = r * (G / denom sigma r)
   by_cases hd : denom sigma r = 0
   · rw [hd]; grind
@@ -328,21 +332,20 @@ theorem speed_at_peak {G sigma : Rat}
     speed G sigma sigma = peakSpeed G sigma := by
   have hd : denom sigma sigma ≠ 0 := denom_ne_zero hs
   have hsne : sigma ≠ 0 := by grind
-  show G * sigma / (sigma * sigma + sigma * sigma)
+  change G * sigma / (sigma * sigma + sigma * sigma)
       = G / (2 * sigma)
   grind
 
-theorem angular_at_zero {G sigma : Rat}
-    (_hs : 0 < sigma) :
+theorem angular_at_zero {G sigma : Rat} :
     angular G sigma 0 = G / (sigma * sigma) := by
-  show G / (0 * 0 + sigma * sigma)
+  change G / (0 * 0 + sigma * sigma)
       = G / (sigma * sigma)
   grind
 
 theorem circFrac_at_peak {sigma : Rat}
     (hs : 0 < sigma) : circFrac sigma sigma = 1 / 2 := by
   have hd : denom sigma sigma ≠ 0 := denom_ne_zero hs
-  show sigma * sigma / (sigma * sigma + sigma * sigma)
+  change sigma * sigma / (sigma * sigma + sigma * sigma)
       = 1 / 2
   have hss : sigma * sigma ≠ 0 :=
     by have := sq_pos_of_pos hs; grind
@@ -358,30 +361,30 @@ theorem circFrac_lt_one {sigma r : Rat}
     (hs : 0 < sigma) : circFrac sigma r < 1 := by
   rw [circFrac_def, div_lt_iff_of_pos (denom_pos hs)]
   have hss : 0 < sigma * sigma := sq_pos_of_pos hs
-  show r * r < 1 * (r * r + sigma * sigma)
+  change r * r < 1 * (r * r + sigma * sigma)
   grind
 
 theorem radius_mul_speed {G sigma r : Rat} :
     r * speed G sigma r = G * circFrac sigma r := by
   by_cases hd : denom sigma r = 0
-  · show r * (G * r / denom sigma r)
+  · change r * (G * r / denom sigma r)
         = G * (r * r / denom sigma r)
     rw [hd]; grind
-  · show r * (G * r / denom sigma r)
+  · change r * (G * r / denom sigma r)
         = G * (r * r / denom sigma r)
     grind
 
 theorem speed_lt_sharp {G sigma r : Rat}
     (hG : 0 < G) (hs : 0 < sigma) (hr : 0 < r) :
     speed G sigma r < sharpSpeed G r := by
-  show G * r / denom sigma r < G / r
+  change G * r / denom sigma r < G / r
   rw [div_lt_div_of_pos (denom_pos hs) hr]
   have hss : 0 < sigma * sigma := sq_pos_of_pos hs
   have hGr : 0 < G * r := Rat.mul_pos hG hr
   have key : G * r * r < G * denom sigma r := by
     have h1 : G * denom sigma r
         = G * r * r + G * (sigma * sigma) := by
-      show G * (r * r + sigma * sigma)
+      change G * (r * r + sigma * sigma)
           = G * r * r + G * (sigma * sigma)
       grind
     have h2 : 0 < G * (sigma * sigma) :=
@@ -396,7 +399,7 @@ theorem speed_ratio_sharp {G sigma r : Rat}
   have hd : denom sigma r ≠ 0 := denom_ne_zero hs
   have hGne : G ≠ 0 := by grind
   have hrne : r ≠ 0 := by grind
-  show (G * r / denom sigma r) / (G / r)
+  change (G * r / denom sigma r) / (G / r)
       = r * r / denom sigma r
   grind
 
@@ -405,21 +408,13 @@ theorem peak_gap_exact {G sigma r : Rat}
     peakSpeed G sigma - speed G sigma r
       = G * ((r - sigma) * (r - sigma))
         / (2 * sigma * denom sigma r) := by
-  have hd : denom sigma r ≠ 0 := denom_ne_zero hs
-  have hsne : sigma ≠ 0 := by grind
-  have hd2 : r * r + sigma * sigma ≠ 0 := by
-    have hpos : 0 < r * r + sigma * sigma := by
-      have hss : 0 < sigma * sigma := sq_pos_of_pos hs
-      have hrr : 0 ≤ r * r := sq_nonneg r
-      grind
-    grind
-  show G / (2 * sigma) - G * r / (r * r + sigma * sigma)
-      = G * ((r - sigma) * (r - sigma))
-        / (2 * sigma * (r * r + sigma * sigma))
+  have hd : r * r + sigma * sigma ≠ 0 := denom_ne_zero hs
+  have hsne := ne_of_gt hs
+  simp only [peakSpeed_def, speed_def, denom_def]
   grind
 
 theorem speed_le_peak {G sigma r : Rat}
-    (hG : 0 < G) (hs : 0 < sigma) (_hr : 0 ≤ r) :
+    (hG : 0 < G) (hs : 0 < sigma) :
     speed G sigma r ≤ peakSpeed G sigma := by
   have hgap := peak_gap_exact (G := G) (r := r) hs
   have hnum : 0 ≤ G * ((r - sigma) * (r - sigma)) :=
@@ -432,68 +427,43 @@ theorem speed_le_peak {G sigma r : Rat}
   grind
 
 theorem speed_eq_peak_iff {G sigma r : Rat}
-    (hG : 0 < G) (hs : 0 < sigma) (_hr : 0 ≤ r) :
+    (hG : 0 < G) (hs : 0 < sigma) :
     speed G sigma r = peakSpeed G sigma ↔ r = sigma := by
   constructor
-  · intro h
+  · intro heq
+    have hden : 2 * sigma * denom sigma r ≠ 0 :=
+      mul_ne_zero (mul_ne_zero (by decide) (ne_of_gt hs)) (denom_ne_zero hs)
     have hgap := peak_gap_exact (G := G) (r := r) hs
-    have hzero : G * ((r - sigma) * (r - sigma))
-        / (2 * sigma * denom sigma r) = 0 := by grind
-    have hden : 2 * sigma * denom sigma r ≠ 0 := by
-      have hpos : 0 < 2 * sigma * denom sigma r :=
-        Rat.mul_pos (by grind) (denom_pos hs)
-      grind
-    have hnum : G * ((r - sigma) * (r - sigma)) = 0 := by
-      apply Classical.byContradiction
-      intro hne
-      have hfrac : G * ((r - sigma) * (r - sigma))
-          / (2 * sigma * denom sigma r) ≠ 0 := by grind
-      grind
-    have hsq : (r - sigma) * (r - sigma) = 0 := by
-      apply Classical.byContradiction
-      intro hne
-      have : G * ((r - sigma) * (r - sigma)) ≠ 0 := by
-        grind
-      grind
-    apply Classical.byContradiction
-    intro hne
-    have hpos : 0 < (r - sigma) * (r - sigma) := by
-      by_cases hsign : 0 < r - sigma
-      · exact Rat.mul_pos hsign hsign
-      · have hneg : r - sigma < 0 := by grind
-        have h2 : 0 < -(r - sigma) := by grind
-        have h3 := Rat.mul_pos h2 h2
-        grind
-    grind
-  · intro h
-    rw [h]
+    rw [heq, sub_self, eq_comm, div_eq_zero_iff, or_iff_left hden] at hgap
+    have hsquare := (mul_eq_zero.mp hgap).resolve_left (ne_of_gt hG)
+    exact sub_eq_zero.mp ((mul_eq_zero.mp hsquare).elim id id)
+  · rintro rfl
     exact speed_at_peak hs
 
 theorem speed_factor_diff {G sigma r1 r2 : Rat} :
     G * r2 * denom sigma r1 - G * r1 * denom sigma r2
       = G * (r2 - r1) * (sigma * sigma - r1 * r2) := by
-  show G * r2 * (r1 * r1 + sigma * sigma)
+  change G * r2 * (r1 * r1 + sigma * sigma)
       - G * r1 * (r2 * r2 + sigma * sigma)
     = G * (r2 - r1) * (sigma * sigma - r1 * r2)
   grind
 
-theorem speed_lt_speed_of_factor_pos
-    {G sigma r1 r2 : Rat} (_hG : 0 < G) (hs : 0 < sigma)
-    (hfact : 0 < G * (r2 - r1)
-      * (sigma * sigma - r1 * r2)) :
-    speed G sigma r1 < speed G sigma r2 := by
-  show G * r1 / denom sigma r1
-      < G * r2 / denom sigma r2
-  rw [div_lt_div_of_pos (denom_pos hs) (denom_pos hs)]
-  have hdiff := speed_factor_diff
-    (G := G) (sigma := sigma) (r1 := r1) (r2 := r2)
-  grind
+theorem speed_lt_speed_iff_factor_pos {G sigma r1 r2 : Rat} (hs : 0 < sigma) :
+    speed G sigma r1 < speed G sigma r2 ↔
+      0 < G * (r2 - r1) * (sigma * sigma - r1 * r2) := by
+  rw [speed_def, speed_def, div_lt_div_of_pos (denom_pos hs) (denom_pos hs),
+    ← speed_factor_diff, sub_pos]
+
+theorem speed_lt_speed_of_factor_pos {G sigma r1 r2 : Rat} (hs : 0 < sigma)
+    (hfact : 0 < G * (r2 - r1) * (sigma * sigma - r1 * r2)) :
+    speed G sigma r1 < speed G sigma r2 :=
+  (speed_lt_speed_iff_factor_pos hs).mpr hfact
 
 theorem speed_mono_inside {G sigma r1 r2 : Rat}
     (hG : 0 < G) (hs : 0 < sigma) (h1 : 0 < r1)
     (h2 : r1 < r2) (h3 : r2 ≤ sigma) :
     speed G sigma r1 < speed G sigma r2 := by
-  apply speed_lt_speed_of_factor_pos hG hs
+  apply speed_lt_speed_of_factor_pos hs
   have hprod : r1 * r2 < sigma * sigma := by
     have ha : r1 * r2 < sigma * r2 :=
       Rat.mul_lt_mul_of_pos_right (by grind)
@@ -511,7 +481,7 @@ theorem speed_mono_outside {G sigma r1 r2 : Rat}
     speed G sigma r2 < speed G sigma r1 := by
   have hswap := speed_lt_speed_of_factor_pos
     (G := G) (sigma := sigma) (r1 := r2) (r2 := r1)
-    hG hs ?_
+    hs ?_
   · exact hswap
   · have hprod : sigma * sigma < r2 * r1 := by
       have ha : sigma * sigma ≤ r1 * sigma :=
@@ -534,56 +504,20 @@ theorem speed_mono_outside {G sigma r1 r2 : Rat}
 theorem speed_eq_of_product {G sigma r1 r2 : Rat}
     (hs : 0 < sigma) (h : r1 * r2 = sigma * sigma) :
     speed G sigma r1 = speed G sigma r2 := by
-  have hd1 : r1 * r1 + sigma * sigma ≠ 0 := by
-    have hpos : 0 < r1 * r1 + sigma * sigma := by
-      have hss : 0 < sigma * sigma := sq_pos_of_pos hs
-      have hrr : 0 ≤ r1 * r1 := sq_nonneg r1
-      grind
-    grind
-  have hd2 : r2 * r2 + sigma * sigma ≠ 0 := by
-    have hpos : 0 < r2 * r2 + sigma * sigma := by
-      have hss : 0 < sigma * sigma := sq_pos_of_pos hs
-      have hrr : 0 ≤ r2 * r2 := sq_nonneg r2
-      grind
-    grind
-  show G * r1 / (r1 * r1 + sigma * sigma)
-      = G * r2 / (r2 * r2 + sigma * sigma)
-  grind
+  rw [speed_def, speed_def, div_eq_div_iff (denom_ne_zero hs) (denom_ne_zero hs), eq_comm,
+    ← sub_eq_zero, speed_factor_diff, h, sub_self, mul_zero]
 
 theorem speed_eq_iff {G sigma r1 r2 : Rat}
-    (_hG : 0 < G) (hs : 0 < sigma)
-    (_h1 : 0 < r1) (_h2 : 0 < r2) :
+    (hG : G ≠ 0) (hs : 0 < sigma) :
     speed G sigma r1 = speed G sigma r2
       ↔ r1 = r2 ∨ r1 * r2 = sigma * sigma := by
-  constructor
-  · intro h
-    have hfact := speed_factor_diff
-      (G := G) (sigma := sigma) (r1 := r1) (r2 := r2)
-    have hcross : G * r2 * denom sigma r1
-        = G * r1 * denom sigma r2 := by
-      have hd1 : denom sigma r1 ≠ 0 := denom_ne_zero hs
-      have hd2 : denom sigma r2 ≠ 0 := denom_ne_zero hs
-      have he : G * r1 / denom sigma r1
-          = G * r2 / denom sigma r2 := h
-      grind
-    have hzero : G * (r2 - r1)
-        * (sigma * sigma - r1 * r2) = 0 := by grind
-    by_cases hdiff : r2 - r1 = 0
-    · left; grind
-    · right
-      apply Classical.byContradiction
-      intro hne
-      have hprod : G * (r2 - r1)
-          * (sigma * sigma - r1 * r2) ≠ 0 := by grind
-      grind
-  · intro h
-    cases h with
-    | inl he => rw [he]
-    | inr hp => exact speed_eq_of_product hs hp
+  rw [speed_def, speed_def, div_eq_div_iff (denom_ne_zero hs) (denom_ne_zero hs), eq_comm,
+    ← sub_eq_zero, speed_factor_diff, mul_eq_zero, mul_eq_zero]
+  simp [hG, sub_eq_zero, eq_comm]
 
 theorem partner_product {sigma r : Rat} (hr : r ≠ 0) :
     r * partner sigma r = sigma * sigma := by
-  show r * (sigma * sigma / r) = sigma * sigma
+  change r * (sigma * sigma / r) = sigma * sigma
   grind
 
 theorem partner_pos {sigma r : Rat} (hs : 0 < sigma)
@@ -603,7 +537,7 @@ theorem angular_anti_radius {G sigma r1 r2 : Rat}
     (hG : 0 < G) (hs : 0 < sigma)
     (h1 : 0 ≤ r1) (h2 : r1 < r2) :
     angular G sigma r2 < angular G sigma r1 := by
-  show G / denom sigma r2 < G / denom sigma r1
+  change G / denom sigma r2 < G / denom sigma r1
   rw [div_lt_div_of_pos (denom_pos hs) (denom_pos hs)]
   have hsq : r1 * r1 < r2 * r2 := by
     have ha : r1 * r1 ≤ r1 * r2 :=
@@ -613,7 +547,7 @@ theorem angular_anti_radius {G sigma r1 r2 : Rat}
     grind
   have hpos : 0 < G * (r2 * r2 - r1 * r1) :=
     Rat.mul_pos hG (by grind)
-  show G * (r1 * r1 + sigma * sigma)
+  change G * (r1 * r1 + sigma * sigma)
       < G * (r2 * r2 + sigma * sigma)
   grind
 
@@ -634,29 +568,10 @@ theorem angular_eq_iff {G sigma r1 r2 : Rat}
       grind
   · intro h; rw [h]
 
-theorem speed_anti_width {G s1 s2 r : Rat}
-    (hG : 0 < G) (hs1 : 0 < s1) (h : s1 < s2)
-    (hr : 0 < r) :
-    speed G s2 r < speed G s1 r := by
-  show G * r / denom s2 r < G * r / denom s1 r
-  rw [div_lt_div_of_pos (denom_pos (by grind))
-    (denom_pos hs1)]
-  have hsq : s1 * s1 < s2 * s2 := by
-    have ha : s1 * s1 ≤ s1 * s2 :=
-      Rat.mul_le_mul_of_nonneg_left (by grind) (by grind)
-    have hb : s1 * s2 < s2 * s2 :=
-      Rat.mul_lt_mul_of_pos_right h (by grind)
-    grind
-  have hpos : 0 < G * r * (s2 * s2 - s1 * s1) :=
-    Rat.mul_pos (Rat.mul_pos hG hr) (by grind)
-  show G * r * (r * r + s1 * s1)
-      < G * r * (r * r + s2 * s2)
-  grind
-
 theorem angular_anti_width {G s1 s2 r : Rat}
     (hG : 0 < G) (hs1 : 0 < s1) (h : s1 < s2) :
     angular G s2 r < angular G s1 r := by
-  show G / denom s2 r < G / denom s1 r
+  change G / denom s2 r < G / denom s1 r
   rw [div_lt_div_of_pos (denom_pos (by grind))
     (denom_pos hs1)]
   have hsq : s1 * s1 < s2 * s2 := by
@@ -667,18 +582,23 @@ theorem angular_anti_width {G s1 s2 r : Rat}
     grind
   have hpos : 0 < G * (s2 * s2 - s1 * s1) :=
     Rat.mul_pos hG (by grind)
-  show G * (r * r + s1 * s1) < G * (r * r + s2 * s2)
+  change G * (r * r + s1 * s1) < G * (r * r + s2 * s2)
   grind
+
+theorem speed_anti_width {G s1 s2 r : Rat}
+    (hG : 0 < G) (hs1 : 0 < s1) (h : s1 < s2)
+    (hr : 0 < r) :
+    speed G s2 r < speed G s1 r := by
+  rw [speed_eq_radius_mul_angular, speed_eq_radius_mul_angular]
+  exact Rat.mul_lt_mul_of_pos_left (angular_anti_width hG hs1 h) hr
 
 theorem recoveredSq_angular {G sigma r : Rat}
     (hG : 0 < G) (hs : 0 < sigma) :
     recoveredSq G r (angular G sigma r)
       = sigma * sigma := by
-  have hd : denom sigma r ≠ 0 := denom_ne_zero hs
-  have hGne : G ≠ 0 := by grind
-  have hden : denom sigma r = r * r + sigma * sigma := rfl
-  have hd2 : r * r + sigma * sigma ≠ 0 := by grind
-  show G / (G / (r * r + sigma * sigma)) - r * r
+  have hd : r * r + sigma * sigma ≠ 0 := denom_ne_zero hs
+  have hGne := ne_of_gt hG
+  change G / (G / (r * r + sigma * sigma)) - r * r
       = sigma * sigma
   grind
 
@@ -688,13 +608,13 @@ theorem recoveredWidthFromPeak_peak
       = sigma := by
   have hGne : G ≠ 0 := by grind
   have hsne : sigma ≠ 0 := by grind
-  show G / (2 * (G / (2 * sigma))) = sigma
+  change G / (2 * (G / (2 * sigma))) = sigma
   grind
 
 theorem circFrac_half_iff {sigma r : Rat}
     (hs : 0 < sigma) (hr : 0 < r) :
     1 / 2 ≤ circFrac sigma r ↔ sigma ≤ r := by
-  show 1 / 2 ≤ r * r / denom sigma r ↔ sigma ≤ r
+  change 1 / 2 ≤ r * r / denom sigma r ↔ sigma ≤ r
   rw [le_div_iff_of_pos (denom_pos hs)]
   constructor
   · intro h
@@ -717,14 +637,14 @@ theorem circFrac_half_iff {sigma r : Rat}
       have hb : sigma * r ≤ r * r :=
         Rat.mul_le_mul_of_nonneg_right h (by grind)
       grind
-    show 1 / 2 * (r * r + sigma * sigma) ≤ r * r
+    change 1 / 2 * (r * r + sigma * sigma) ≤ r * r
     grind
 
 theorem angular_threshold {G sigma r t : Rat}
-    (_hG : 0 < G) (hs : 0 < sigma) (ht : 0 < t) :
+    (hs : 0 < sigma) (ht : 0 < t) :
     t ≤ angular G sigma r
       ↔ r * r ≤ G / t - sigma * sigma := by
-  show t ≤ G / denom sigma r
+  change t ≤ G / denom sigma r
       ↔ r * r ≤ G / t - sigma * sigma
   rw [le_div_iff_of_pos (denom_pos hs)]
   constructor
@@ -735,14 +655,14 @@ theorem angular_threshold {G sigma r t : Rat}
       grind
     have hden : denom sigma r
         = r * r + sigma * sigma := rfl
-    show r * r ≤ G / t - sigma * sigma
+    change r * r ≤ G / t - sigma * sigma
     grind
   · intro h
     have h3 : denom sigma r ≤ G / t := by
-      show r * r + sigma * sigma ≤ G / t
+      change r * r + sigma * sigma ≤ G / t
       grind
     rw [le_div_iff_of_pos ht] at h3
-    show t * denom sigma r ≤ G
+    change t * denom sigma r ≤ G
     grind
 
 /-! ## Main declarations: profile -/
@@ -765,10 +685,10 @@ theorem core_profile_exact {G sigma r : Rat}
     radius_mul_speed, speed_lt_sharp hG hs hr,
     speed_ratio_sharp hG hs hr, circFrac_at_peak hs,
     circFrac_nonneg hs, circFrac_lt_one hs,
-    angular_at_zero hs⟩
+    angular_at_zero⟩
 
 theorem peak_maximum {G sigma r : Rat}
-    (hG : 0 < G) (hs : 0 < sigma) (hr : 0 ≤ r) :
+    (hG : 0 < G) (hs : 0 < sigma) :
     speed G sigma r ≤ peakSpeed G sigma
       ∧ (speed G sigma r = peakSpeed G sigma
         ↔ r = sigma)
@@ -776,8 +696,8 @@ theorem peak_maximum {G sigma r : Rat}
         = G * ((r - sigma) * (r - sigma))
           / (2 * sigma * denom sigma r)
       ∧ 0 < peakSpeed G sigma := by
-  refine ⟨speed_le_peak hG hs hr,
-    speed_eq_peak_iff hG hs hr, peak_gap_exact hs,
+  refine ⟨speed_le_peak hG hs,
+    speed_eq_peak_iff hG hs, peak_gap_exact hs,
     div_pos_of_pos_of_pos hG (by grind)⟩
 
 theorem side_monotonicity {G sigma r1 r2 : Rat}
@@ -794,14 +714,14 @@ theorem side_monotonicity {G sigma r1 r2 : Rat}
 
 theorem reciprocal_pair {G sigma r1 r2 : Rat}
     (hG : 0 < G) (hs : 0 < sigma)
-    (h1 : 0 < r1) (h2 : 0 < r2) :
+    (h1 : 0 < r1) :
     (speed G sigma r1 = speed G sigma r2
       ↔ r1 = r2 ∨ r1 * r2 = sigma * sigma)
       ∧ speed G sigma (partner sigma r1)
         = speed G sigma r1
       ∧ r1 * partner sigma r1 = sigma * sigma
       ∧ 0 < partner sigma r1 := by
-  refine ⟨speed_eq_iff hG hs h1 h2,
+  refine ⟨speed_eq_iff (ne_of_gt hG) hs,
     speed_partner hs (by grind),
     partner_product (by grind),
     partner_pos hs h1⟩
@@ -844,16 +764,16 @@ theorem width_identification {G sigma r : Rat}
     exact hiff
 
 theorem readout_threshold {G sigma r t : Rat}
-    (hG : 0 < G) (hs : 0 < sigma) (hr : 0 < r)
+    (hs : 0 < sigma) (hr : 0 < r)
     (ht : 0 < t) :
     (t ≤ angular G sigma r
       ↔ r * r ≤ G / t - sigma * sigma)
       ∧ (1 / 2 ≤ circFrac sigma r ↔ sigma ≤ r)
       ∧ (t ≤ peakSpeed G sigma
         ↔ sigma ≤ recoveredWidthFromPeak G t) := by
-  refine ⟨angular_threshold hG hs ht,
+  refine ⟨angular_threshold hs ht,
     circFrac_half_iff hs hr, ?_⟩
-  show t ≤ G / (2 * sigma) ↔ sigma ≤ G / (2 * t)
+  change t ≤ G / (2 * sigma) ↔ sigma ≤ G / (2 * t)
   rw [le_div_iff_of_pos (by grind : (0 : Rat) < 2 * sigma),
     le_div_iff_of_pos (by grind : (0 : Rat) < 2 * t)]
   have hcomm : t * (2 * sigma) = sigma * (2 * t) := by
@@ -867,7 +787,7 @@ theorem readout_threshold {G sigma r t : Rat}
     exact h
 
 theorem circulation_fraction {G sigma r : Rat}
-    (_hG : 0 < G) (hs : 0 < sigma) (hr : 0 < r) :
+    (hs : 0 < sigma) (hr : 0 < r) :
     r * speed G sigma r = G * circFrac sigma r
       ∧ circFrac sigma r < 1
       ∧ (sigma ≤ r → 1 / 2 ≤ circFrac sigma r)
@@ -879,24 +799,17 @@ theorem circulation_fraction {G sigma r : Rat}
     fun h => by
       have hiff := circFrac_half_iff hs hr
       grind, ?_⟩
-  have hd : denom sigma r ≠ 0 := denom_ne_zero hs
-  have hrne : r ≠ 0 := by grind
-  have hsne : sigma ≠ 0 := by grind
-  have hdp : denom sigma (partner sigma r) ≠ 0 :=
-    denom_ne_zero hs
-  show partner sigma r * partner sigma r
+  have hd : r * r + sigma * sigma ≠ 0 := denom_ne_zero hs
+  have hrne := ne_of_gt hr
+  have hsne := ne_of_gt hs
+  have hdp : denom sigma (partner sigma r) ≠ 0 := denom_ne_zero hs
+  change partner sigma r * partner sigma r
         / denom sigma (partner sigma r)
       = 1 - r * r / denom sigma r
-  have hd2 : r * r + sigma * sigma ≠ 0 := by
-    have hpos : 0 < r * r + sigma * sigma := by
-      have hss : 0 < sigma * sigma := sq_pos_of_pos hs
-      have hrr : 0 ≤ r * r := sq_nonneg r
-      grind
-    grind
   have hss : sigma * sigma ≠ 0 := by
     have hpos : 0 < sigma * sigma := sq_pos_of_pos hs
     grind
-  show (sigma * sigma / r) * (sigma * sigma / r)
+  change (sigma * sigma / r) * (sigma * sigma / r)
         / ((sigma * sigma / r) * (sigma * sigma / r)
           + sigma * sigma)
       = 1 - r * r / (r * r + sigma * sigma)

@@ -10,6 +10,8 @@ public import LeanPool.VortexCoreInterface.Basic
 public import Mathlib.Algebra.Group.Even
 
 import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-! # Vortex core interface: interval readouts
 
@@ -45,6 +47,13 @@ theorem recoveredSq_anti_readout
     grind
   grind
 
+private theorem recoveredSq_anti_readout_le {G r a₁ a₂ : Rat} (hG : 0 < G)
+    (ha₁ : 0 < a₁) (h : a₁ ≤ a₂) :
+    recoveredSq G r a₂ ≤ recoveredSq G r a₁ := by
+  rcases lt_or_eq_of_le h with hlt | rfl
+  · exact (recoveredSq_anti_readout hG ha₁ hlt).le
+  · rfl
+
 theorem recoveredSq_bounds_of_angular_interval
     {G sigma r lo hi : Rat} (hG : 0 < G)
     (hs : 0 < sigma) (hlo : 0 < lo)
@@ -52,74 +61,63 @@ theorem recoveredSq_bounds_of_angular_interval
     (h2 : angular G sigma r ≤ hi) :
     recoveredSq G r hi ≤ sigma * sigma
       ∧ sigma * sigma ≤ recoveredSq G r lo := by
-  have hrec := recoveredSq_angular (G := G) (r := r) hG hs
-  constructor
-  · by_cases he : angular G sigma r = hi
-    · rw [← hrec, ← he]
-    · have hlt : angular G sigma r < hi := by grind
-      have hanti : recoveredSq G r hi
-          < recoveredSq G r (angular G sigma r) :=
-        recoveredSq_anti_readout hG
-          (angular_pos hG hs) hlt
-      grind
-  · by_cases he : lo = angular G sigma r
-    · rw [← hrec, ← he]
-    · have hlt : lo < angular G sigma r := by grind
-      have hanti : recoveredSq G r (angular G sigma r)
-          < recoveredSq G r lo :=
-        recoveredSq_anti_readout hG hlo hlt
-      grind
+  rw [← recoveredSq_angular (r := r) hG hs]
+  exact ⟨recoveredSq_anti_readout_le hG (angular_pos hG hs) h2,
+    recoveredSq_anti_readout_le hG hlo h1⟩
 
-/-- Algebraic endpoints of the inverse range. Physical attainment uses a positive square. -/
-theorem recoveredSq_endpoint_attained
-    {G r lo hi : Rat} :
-    recoveredSq G r hi ≤ recoveredSq G r hi
-      ∧ recoveredSq G r lo ≤ recoveredSq G r lo
-      ∧ recoveredSq G r lo - recoveredSq G r hi
-        = G / lo - G / hi := by
-  refine ⟨by grind, by grind, ?_⟩
-  change (G / lo - r * r) - (G / hi - r * r)
-      = G / lo - G / hi
-  grind
+/-- The span between inverse endpoints before imposing rational-square attainment. -/
+theorem recoveredSq_span {G r lo hi : Rat} :
+    recoveredSq G r lo - recoveredSq G r hi = G / lo - G / hi := by
+  simp only [recoveredSq_def]
+  ring
+
+private theorem speed_mono_inside_le {G sigma r₁ r₂ : Rat} (hG : 0 < G)
+    (hs : 0 < sigma) (h₁ : 0 < r₁) (h : r₁ ≤ r₂) (h₂ : r₂ ≤ sigma) :
+    speed G sigma r₁ ≤ speed G sigma r₂ := by
+  rcases lt_or_eq_of_le h with hlt | rfl
+  · exact (speed_mono_inside hG hs h₁ hlt h₂).le
+  · rfl
+
+private theorem speed_mono_outside_le {G sigma r₁ r₂ : Rat} (hG : 0 < G)
+    (hs : 0 < sigma) (h₁ : sigma ≤ r₁) (h : r₁ ≤ r₂) :
+    speed G sigma r₂ ≤ speed G sigma r₁ := by
+  rcases lt_or_eq_of_le h with hlt | rfl
+  · exact (speed_mono_outside hG hs h₁ hlt).le
+  · rfl
 
 theorem speed_mem_inside_interval
     {G sigma lo hi r : Rat} (hG : 0 < G)
     (hs : 0 < sigma) (hlo : 0 < lo)
     (h1 : lo ≤ r) (h2 : r ≤ hi) (h3 : hi ≤ sigma) :
     speed G sigma lo ≤ speed G sigma r
-      ∧ speed G sigma r ≤ speed G sigma hi := by
-  constructor
-  · by_cases he : lo = r
-    · rw [he]
-    · have hlt : lo < r := by grind
-      have hmono := speed_mono_inside hG hs hlo hlt
-        (by grind : r ≤ sigma)
-      grind
-  · by_cases he : r = hi
-    · rw [he]
-    · have hlt : r < hi := by grind
-      have hmono := speed_mono_inside hG hs
-        (by grind : (0 : Rat) < r) hlt h3
-      grind
+      ∧ speed G sigma r ≤ speed G sigma hi :=
+  ⟨speed_mono_inside_le hG hs hlo h1 (h2.trans h3),
+    speed_mono_inside_le hG hs (hlo.trans_le h1) h2 h3⟩
 
 theorem speed_mem_outside_interval
     {G sigma lo hi r : Rat} (hG : 0 < G)
     (hs : 0 < sigma) (hlo : sigma ≤ lo)
     (h1 : lo ≤ r) (h2 : r ≤ hi) :
     speed G sigma hi ≤ speed G sigma r
-      ∧ speed G sigma r ≤ speed G sigma lo := by
-  constructor
-  · by_cases he : r = hi
-    · rw [he]
-    · have hlt : r < hi := by grind
-      have hmono := speed_mono_outside hG hs
-        (by grind : sigma ≤ r) hlt
-      grind
-  · by_cases he : lo = r
-    · rw [he]
-    · have hlt : lo < r := by grind
-      have hmono := speed_mono_outside hG hs hlo hlt
-      grind
+      ∧ speed G sigma r ≤ speed G sigma lo :=
+  ⟨speed_mono_outside_le hG hs (hlo.trans h1) h2,
+    speed_mono_outside_le hG hs hlo h1⟩
+
+private theorem angular_anti_width_le {G s₁ s₂ r : Rat} (hG : 0 < G)
+    (hs₁ : 0 < s₁) (h : s₁ ≤ s₂) :
+    angular G s₂ r ≤ angular G s₁ r := by
+  rcases lt_or_eq_of_le h with hlt | rfl
+  · exact (angular_anti_width hG hs₁ hlt).le
+  · rfl
+
+theorem angular_mem_width_interval
+    {G lo hi sigma r : Rat} (hG : 0 < G)
+    (hlo : 0 < lo) (h1 : lo ≤ sigma)
+    (h2 : sigma ≤ hi) :
+    angular G hi r ≤ angular G sigma r
+      ∧ angular G sigma r ≤ angular G lo r :=
+  ⟨angular_anti_width_le hG (hlo.trans_le h1) h2,
+    angular_anti_width_le hG hlo h1⟩
 
 theorem speed_mem_width_interval
     {G lo hi sigma r : Rat} (hG : 0 < G)
@@ -127,39 +125,9 @@ theorem speed_mem_width_interval
     (h2 : sigma ≤ hi) (hr : 0 < r) :
     speed G hi r ≤ speed G sigma r
       ∧ speed G sigma r ≤ speed G lo r := by
-  constructor
-  · by_cases he : sigma = hi
-    · rw [he]
-    · have hlt : sigma < hi := by grind
-      have hanti := speed_anti_width hG
-        (by grind : (0 : Rat) < sigma) hlt hr
-      grind
-  · by_cases he : lo = sigma
-    · rw [he]
-    · have hlt : lo < sigma := by grind
-      have hanti := speed_anti_width hG hlo hlt hr
-      grind
-
-theorem angular_mem_width_interval
-    {G lo hi sigma r : Rat} (hG : 0 < G)
-    (hlo : 0 < lo) (h1 : lo ≤ sigma)
-    (h2 : sigma ≤ hi) :
-    angular G hi r ≤ angular G sigma r
-      ∧ angular G sigma r ≤ angular G lo r := by
-  constructor
-  · by_cases he : sigma = hi
-    · rw [he]
-    · have hlt : sigma < hi := by grind
-      have hanti : angular G hi r < angular G sigma r :=
-        angular_anti_width hG
-          (by grind : (0 : Rat) < sigma) hlt
-      grind
-  · by_cases he : lo = sigma
-    · rw [he]
-    · have hlt : lo < sigma := by grind
-      have hanti : angular G sigma r < angular G lo r :=
-        angular_anti_width hG hlo hlt
-      grind
+  simp only [speed_eq_radius_mul_angular]
+  rcases angular_mem_width_interval (r := r) hG hlo h1 h2 with ⟨lower, upper⟩
+  exact ⟨mul_le_mul_of_nonneg_left lower hr.le, mul_le_mul_of_nonneg_left upper hr.le⟩
 
 theorem common_width_overlap
     {G sigma r1 r2 lo1 hi1 lo2 hi2 : Rat}
@@ -208,10 +176,7 @@ theorem interval_readout_bounds
         = sigma * sigma := by
   have hb := recoveredSq_bounds_of_angular_interval
     hG hs hlo h1 h2
-  refine ⟨hb.1, hb.2, ?_, recoveredSq_angular hG hs⟩
-  change (G / lo - r * r) - (G / hi - r * r)
-      = G / lo - G / hi
-  grind
+  exact ⟨hb.1, hb.2, recoveredSq_span, recoveredSq_angular hG hs⟩
 
 theorem interval_width_bounds
     {G sigma lo hi r : Rat} (hG : 0 < G)
@@ -379,6 +344,102 @@ theorem joint_angular_bands_feasible (G r₁ r₂ lo₁ hi₁ lo₂ hi₂ : Rat)
       obtain ⟨w, hw, huniq⟩ := (positive_width_iff offset).2 hsq
       have hin := (hb w hw.1).2 ⟨hw.2 ▸ hlo, hw.2 ▸ hhi⟩
       exact ⟨w, ⟨hw.1, hw.2, hin⟩, fun s hs => huniq s ⟨hs.1, hs.2.1⟩⟩
+
+/-- At a positive width, two angular bands constrain the unknown coefficient to the
+intersection of the two scaled bands. Every coefficient in that interval is positive. -/
+theorem angular_coefficient_interval {width G r₁ r₂ lo₁ hi₁ lo₂ hi₂ : Rat}
+    (hw : 0 < width) (hlo₁ : 0 < lo₁) :
+    (0 < G ∧ (lo₁ ≤ angular G width r₁ ∧ angular G width r₁ ≤ hi₁) ∧
+        (lo₂ ≤ angular G width r₂ ∧ angular G width r₂ ≤ hi₂)) ↔
+      max (lo₁ * denom width r₁) (lo₂ * denom width r₂) ≤ G ∧
+        G ≤ min (hi₁ * denom width r₁) (hi₂ * denom width r₂) := by
+  simp only [angular_def, le_div_iff₀ (denom_pos hw), div_le_iff₀ (denom_pos hw),
+    max_le_iff, le_min_iff]
+  have hpositive := mul_pos hlo₁ (denom_pos (r := r₁) hw)
+  grind
+
+/-- Eliminate an unknown positive circulation coefficient from two ordered angular
+observation bands. A band that cannot fall strictly with radius is impossible.
+If the bands overlap in the other direction, no upper width bound is needed.
+For separated bands, the inferred squared-width interval must contain a positive
+rational square. The first clause gives the exact width bounds for any candidate. -/
+theorem joint_angular_bands_unknown_coefficient (r₁ r₂ lo₁ hi₁ lo₂ hi₂ : Rat)
+    (hr₁ : 0 ≤ r₁) (hr : r₁ < r₂) (hlo₁ : 0 < lo₁) (hlo₂ : 0 < lo₂)
+    (hband₁ : lo₁ ≤ hi₁) (hband₂ : lo₂ ≤ hi₂) :
+    let lower := max 0 ((lo₂ * (r₂ * r₂) - hi₁ * (r₁ * r₁)) / (hi₁ - lo₂))
+    let upper := (hi₂ * (r₂ * r₂) - lo₁ * (r₁ * r₁)) / (lo₁ - hi₂)
+    (∀ width : Rat, 0 < width →
+      ((∃ G : Rat, 0 < G ∧ (lo₁ ≤ angular G width r₁ ∧ angular G width r₁ ≤ hi₁) ∧
+          (lo₂ ≤ angular G width r₂ ∧ angular G width r₂ ≤ hi₂)) ↔
+        lo₂ < hi₁ ∧ lower ≤ width * width ∧
+          (lo₁ ≤ hi₂ ∨ (hi₂ < lo₁ ∧ width * width ≤ upper)))) ∧
+    ((∃ width G : Rat, 0 < width ∧ 0 < G ∧
+        (lo₁ ≤ angular G width r₁ ∧ angular G width r₁ ≤ hi₁) ∧
+        (lo₂ ≤ angular G width r₂ ∧ angular G width r₂ ≤ hi₂)) ↔
+      lo₂ < hi₁ ∧ (lo₁ ≤ hi₂ ∨
+        (hi₂ < lo₁ ∧ (lower < upper ∨ (lower = upper ∧ 0 < upper ∧ IsSquare upper))))) := by
+  intro lower upper
+  have hsq : r₁ * r₁ < r₂ * r₂ := mul_self_lt_mul_self hr₁ hr
+  have hWidth (width : Rat) (hw : 0 < width) :
+      (∃ G : Rat, 0 < G ∧ (lo₁ ≤ angular G width r₁ ∧ angular G width r₁ ≤ hi₁) ∧
+          (lo₂ ≤ angular G width r₂ ∧ angular G width r₂ ≤ hi₂)) ↔
+        lo₂ < hi₁ ∧ lower ≤ width * width ∧
+          (lo₁ ≤ hi₂ ∨ (hi₂ < lo₁ ∧ width * width ≤ upper)) := by
+    have hp₁ : 0 < denom width r₁ := denom_pos hw
+    have hp₂ : 0 < denom width r₂ := denom_pos hw
+    have hden : denom width r₁ < denom width r₂ := by
+      simpa only [denom_def, add_lt_add_iff_right] using hsq
+    have h21 : lo₂ * denom width r₂ ≤ hi₁ * denom width r₁ ↔
+        lo₂ < hi₁ ∧ lower ≤ width * width := by
+      constructor
+      · intro h
+        have hlt := (mul_lt_mul_of_pos_left hden hlo₂).trans_le h
+        have hsep : lo₂ < hi₁ := lt_of_mul_lt_mul_right hlt hp₁.le
+        refine ⟨hsep, max_le (sq_nonneg width) ((div_le_iff₀ (sub_pos.mpr hsep)).2 ?_)⟩
+        simp only [denom_def] at h
+        nlinarith only [h]
+      · rintro ⟨hsep, h⟩
+        have hlimit := (div_le_iff₀ (sub_pos.mpr hsep)).1 ((le_max_right _ _).trans h)
+        simp only [denom_def]
+        nlinarith only [hlimit]
+    have h12 : lo₁ * denom width r₁ ≤ hi₂ * denom width r₂ ↔
+        lo₁ ≤ hi₂ ∨ (hi₂ < lo₁ ∧ width * width ≤ upper) := by
+      rcases le_or_gt lo₁ hi₂ with hOverlap | hsep
+      · have hpositive : 0 ≤ hi₂ := (hlo₂.trans_le hband₂).le
+        have h := (mul_le_mul_of_nonneg_right hOverlap hp₁.le).trans
+          (mul_le_mul_of_nonneg_left hden.le hpositive)
+        simp [h, hOverlap]
+      · have hNot := not_le.mpr hsep
+        simp only [hNot, hsep, true_and, false_or, upper, le_div_iff₀ (sub_pos.mpr hsep), denom_def]
+        constructor <;> intro h <;> nlinarith only [h]
+    have hself₁ := mul_le_mul_of_nonneg_right hband₁ hp₁.le
+    have hself₂ := mul_le_mul_of_nonneg_right hband₂ hp₂.le
+    simp only [angular_coefficient_interval hw hlo₁]
+    constructor
+    · rintro ⟨G, hLow, hHigh⟩
+      rcases le_min_iff.mp hHigh with ⟨hHigh₁, hHigh₂⟩
+      obtain ⟨hsep, hLowWidth⟩ := h21.mp ((le_max_right _ _).trans (hLow.trans hHigh₁))
+      exact ⟨hsep, hLowWidth, h12.mp ((le_max_left _ _).trans (hLow.trans hHigh₂))⟩
+    · rintro ⟨hsep, hLowWidth, hUpWidth⟩
+      refine ⟨max _ _, le_rfl, le_min ?_ ?_⟩
+      · exact max_le hself₁ (h21.mpr ⟨hsep, hLowWidth⟩)
+      · exact max_le (h12.mpr hUpWidth) hself₂
+  refine ⟨hWidth, ?_⟩
+  have hLowerZero : 0 ≤ lower := le_max_left _ _
+  constructor
+  · rintro ⟨width, G, hw, hG⟩
+    obtain ⟨hsep, hl, hUpper⟩ := (hWidth width hw).mp ⟨G, hG⟩
+    refine ⟨hsep, hUpper.imp_right ?_⟩
+    rintro ⟨hOrder, hu⟩
+    exact ⟨hOrder, (positive_square_interval_iff hLowerZero).1 ⟨width, hw, hl, hu⟩⟩
+  · rintro ⟨hsep, hOverlap | ⟨hOrder, hSquare⟩⟩
+    · obtain ⟨width, hw, hl, _⟩ := positive_rational_square_between hLowerZero
+        (show lower < lower + 1 by linarith)
+      obtain ⟨G, hG⟩ := (hWidth width hw).mpr ⟨hsep, hl.le, Or.inl hOverlap⟩
+      exact ⟨width, G, hw, hG⟩
+    · obtain ⟨width, hw, hl, hu⟩ := (positive_square_interval_iff hLowerZero).2 hSquare
+      obtain ⟨G, hG⟩ := (hWidth width hw).mpr ⟨hsep, hl, Or.inr ⟨hOrder, hu⟩⟩
+      exact ⟨width, G, hw, hG⟩
 
 end
 
