@@ -15,11 +15,11 @@ public import LeanPool.LocalClockInterface.Regimes
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: concrete pairs below are witnesses
-inside the relations, not physical values. Ratios
-alone cannot return the width, a single squared rate
-cannot return depth or width separately, and every
-kill criterion is a proved impossibility: mismatch
-kills the candidate, no refit. Greg D. Partin's C19
+inside the relations, not physical values. The
+deficit ratio does not recover width universally,
+and an uncalibrated squared rate has no universal
+width or depth inverse. The model rules out the
+listed observations under their stated hypotheses. Greg D. Partin's C19
 foundation is credited distinctly in the card and
 formalization; Partin is not a coauthor and no C19
 result is used. Background: Joseph Bolle, Zenodo DOI
@@ -31,14 +31,10 @@ namespace LeanPool.LocalClockInterface
 
 public section
 
-/-- Main: ratio and single-readout obstructions. No
-function of the deficit ratio returns the width, no
-function of a single squared rate returns the width
-or the depth, and joint scaling of scale and width
-leaves every squared rate unchanged, so no readout
-of rates alone returns the width without the scale.
-Absolute readout identification is the way through,
-proved separately. -/
+/-- No function recovers width from the deficit ratio, or width or depth from
+a single squared rate, for every admissible input. Joint scaling leaves the
+squared rate unchanged. Particular readings can still identify a parameter:
+`rateSq_eq_one_iff` identifies depth zero at squared rate one. -/
 theorem ratio_obstruction :
     (¬ ∃ f : Rat → Rat, ∀ u1 u2 H sigma : Rat,
       0 < u2 → 0 < H → 0 ≤ sigma →
@@ -69,9 +65,10 @@ theorem ratio_obstruction :
   · rintro ⟨f, hf⟩
     have h1 := hf 1 1 1 (by grind) (by grind)
     have h2 := hf 1 2 2 (by grind) (by grind)
-    have e : rateSq 1 1 1 = rateSq 1 2 2 := by
-      unfold rateSq effDepth
-      grind
+    have scaled := rateSq_scaling (u := 1) (t := 2) (H := 1) (sigma := 1)
+      (by grind) (by grind) (by grind)
+    have twice : (2 : Rat) * 1 = 2 := by grind
+    have e : rateSq 1 1 1 = rateSq 1 2 2 := by simpa only [twice] using scaled.symm
     grind
   · rintro ⟨f, hf⟩
     have h1 := hf 2 1 1 (by grind) (by grind)
@@ -130,9 +127,9 @@ theorem kill_phase_sign {a b dStar gain : Rat}
 /-- Main: exact kill criteria. Deeper running faster,
 wider running slower, a deficit ratio off the depth
 ratio, three-clock closure off one, a positive
-squared rate at or below the horizon threshold, and
-the wrong phase ordering are each impossible.
-Mismatch kills, no refit. -/
+squared rate at or below the horizon threshold are each impossible.
+For two clocks at the same target and gain with positive geometric sum,
+the larger starting depth has strictly smaller phase. -/
 theorem falsification_kill_criteria
     {u1 u2 u3 H sigma s2 a b dStar gain : Rat}
     {n : Nat} (hu1 : 0 < u1) (hu2 : 0 < u2)
@@ -161,13 +158,11 @@ theorem falsification_kill_criteria
     fun h => kill_below_threshold hH hs h,
     kill_phase_sign hphase hG⟩
 
-/-- Main: capstone. Width softens the depth and the
-clock runs faster than sharp, deeper runs slower,
-squared redshift softens below sharp, three clocks
-close, an absolute readout identifies the width, the
-horizon threshold is exact, stable gains attain
-every tolerance, and the deficit ratio cannot return the
-width. Candidate only. -/
+/-- Revision of the pinned capstone. The redshift comparison uses a positive
+deeper sharp rate. A separate depth strictly above one has the stated width
+threshold. The absolute deeper squared rate recovers width, and gain one-half
+reaches every positive tolerance from the deeper effective depth toward the
+shallower effective depth. The deficit-ratio obstruction still applies. -/
 theorem capstone_local_clock_interface
     {deep shallow H sigma eps : Rat}
     (hshallow : 0 < shallow)
@@ -197,8 +192,7 @@ theorem capstone_local_clock_interface
   refine ⟨rateSq_gt_sharp (by grind) hH hs,
     rateSq_anti_depth hH (by grind) h,
     redshiftSq_gt_one hH (by grind) h hr,
-    redshiftSq_softened (by grind) (by grind) hH hs h
-      hr hsharp,
+    redshiftSq_softened hH hs h hr hsharp,
     (fun _ hdepth => ⟨Rat.mul_pos hH (by grind), rateSq_pos_iff hH (by grind)⟩),
     recoveredSigma_rateSq (by grind) hH (by grind),
     deviation_tolerance (by grind) (by grind) heps,

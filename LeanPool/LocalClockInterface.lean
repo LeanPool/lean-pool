@@ -40,12 +40,15 @@ MSC: 83C10, 83D05
 -/
 
 /-!
-The candidate rational model computes the squared local rate as one minus effective depth. Its
-width reduces the effective depth by a factor determined by the known scale and width. At
-distinct known depths and a common known positive scale, a measured squared redshift ratio
-determines nonnegative width when the deeper squared rate is positive. The static deficit ratio
-cancels width, and a single squared rate without calibration cannot identify width or depth. For
-stable gain, all evolving squared rates stay positive exactly when the width clears the initial
-depth threshold and the applicable target or first-step condition holds. The accumulated
-quantity sums squared-rate samples. Positive samples give an increasing sum.
+At distinct ordered depths and known positive scale, the squared redshift ratio
+recovers the nonnegative width when the deeper squared rate is positive. At positive
+scale, nonnegative width and gain strictly between zero and two, all squared-rate
+samples are positive exactly when the initial width threshold is cleared and the target
+is at most one for subunit gain or the first updated depth is below one otherwise.
+
+The scalar closed form uses `LeanPool.PreparedStability.relaxIter_fst`, with the second
+coordinate reflected across the target. The capstone revises the pinned theorem,
+whose assumptions put the deeper depth above one while requiring its sharp squared
+rate `1 - deep` to be positive. The revised comparison requires the positive sharp
+rate and states the width threshold for a separate depth above one.
 -/

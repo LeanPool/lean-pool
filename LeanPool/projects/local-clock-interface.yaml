@@ -1,13 +1,10 @@
 slug: local-clock-interface
 title: 'Local clock interface: calibrated redshift and admissible relaxation'
-summary: The candidate rational model computes the squared local rate as one minus effective depth.
-  Its width reduces the effective depth by a factor determined by the known scale and width. At distinct
-  known depths and a common known positive scale, a measured squared redshift ratio determines nonnegative
-  width when the deeper squared rate is positive. The static deficit ratio cancels width, and a single
-  squared rate without calibration cannot identify width or depth. For stable gain, all evolving squared
-  rates stay positive exactly when the width clears the initial depth threshold and the applicable target
-  or first-step condition holds. The accumulated quantity sums squared-rate samples. Positive samples
-  give an increasing sum.
+summary: In this rational model, the squared local rate is one minus effective depth. A squared
+  redshift ratio from two distinct ordered depths recovers nonnegative width at known positive scale
+  when the deeper squared rate is positive. At positive scale, nonnegative width and gain strictly
+  between zero and two, all squared-rate samples are positive exactly when width clears the initial
+  threshold and the applicable target or first-step condition holds.
 branch: mathematical physics
 entry_module: LeanPool.LocalClockInterface
 authors:
@@ -27,7 +24,10 @@ status: verified
 provenance: AI
 provenance_evidence: Joe Bolle directed the research, designed and selected the model, and reviewed
   the result. Kai wrote most of the original Lean proofs and carried out the formalization and port.
-  The calibrated redshift and admissible relaxation theorems are Lean Pool follow-ups.
+  Calibrated redshift recovery and admissible all-time positivity are Lean Pool follow-ups.
+  Scalar relaxation specializes PreparedStability.relaxIter_fst at a mirrored initial pair.
+  The capstone revises the pinned source by assigning the above-one threshold to a separate depth.
+  The original required the deeper depth to exceed one and its sharp squared rate to be positive.
 main_declarations:
 - LeanPool.LocalClockInterface.rate_softening
 - LeanPool.LocalClockInterface.depth_ordering
@@ -55,21 +55,25 @@ main_results:
   informal: At positive depth and scale and positive starting width, greater depth reduces the squared
     rate, greater width raises it, and greater scale reduces it.
 - declaration: LeanPool.LocalClockInterface.redshift_ratio
-  informal: For ordered nonnegative depths, positive scale and width, and positive deeper sharp and
-    effective squared rates, the squared redshift exceeds one and is below the sharp redshift ratio.
-    Swapping sender and receiver gives its reciprocal.
+  informal: At ordered depths, positive scale and width, and positive deeper sharp and effective
+    squared rates, the squared redshift exceeds one and is below the sharp redshift ratio. The
+    swapped ratio is its reciprocal.
 - declaration: LeanPool.LocalClockInterface.three_clock_closure
-  informal: With all three squared rates nonzero, their cyclic ratios multiply to one. The deficits
-    give depth ratios with the common width and scale canceled on their stated nonzero domain.
+  informal: At positive depths and common positive scale, nonnegative common width, and nonzero
+    squared rates, the deficits give depth ratios, and both cyclic products equal one. The cyclic
+    rate identity alone requires only nonzero squared rates by rate_ratio_closure.
 - declaration: LeanPool.LocalClockInterface.width_identification
-  informal: Absolute squared-rate readout identifies width exactly and uniquely at known depth and scale,
-    and depth exactly at known scale and width.
+  informal: At positive known depth and scale, a squared rate below one has a unique admissible
+    width exactly when the recovered width is nonnegative, by rateSq_width_attainable_iff. The
+    separate depth inverse uses a positive known scale and a nonnegative known width.
 - declaration: LeanPool.LocalClockInterface.horizon_threshold
-  informal: Squared rate positive iff width exceeds scale times excess depth, zero at threshold, negative
-    below; sharp clock stops at unit depth, wide interface keeps rate positive past it.
+  informal: At depth strictly above one, positive scale and nonnegative width, the sharp squared
+    rate is negative. The interface squared rate is positive above the width threshold, zero at it
+    and negative below it. The separate sharp boundary is sharpRateSq 1 = 0.
 - declaration: LeanPool.LocalClockInterface.evolution_closed_form
-  informal: Depth relaxation closed form with exact deviation factor, squared rate exact every step,
-    target fixed.
+  informal: Uses PreparedStability.relaxIter_fst with the second initial coordinate reflected across
+    the target. It gives the exact scalar depth deviation and squared rate at each step. An initial
+    depth at the target stays fixed.
 - declaration: LeanPool.LocalClockInterface.phase_accumulation
   informal: The sum of squared-rate samples is step count times target squared rate minus starting deviation
     times a geometric sum. The two-clock difference and the zero and unit gain cases have explicit formulas.
@@ -80,31 +84,43 @@ main_results:
   informal: Exact arrival after positive steps iff unit gain or target start; unit gain one step; target
     start fixed.
 - declaration: LeanPool.LocalClockInterface.driven_attainment
-  informal: Unique width, depth, gain, and starting depth attain squared-rate, one-step, and phase targets.
+  informal: At positive known depth and scale, unique nonnegative width requires a squared-rate
+    target below one and a nonnegative recovered width. Depth recovery uses positive known scale and
+    nonnegative known width. The one-step gain requires an off-target start. The phase inverse
+    requires a nonzero geometric sum.
 - declaration: LeanPool.LocalClockInterface.gain_regimes
-  informal: 'Exact gain regimes: freeze, sign-preserved shrink, unit arrival, sign-flipped shrink, negation
-    at two, growth outside stable band.'
+  informal: The first update from an off-target start freezes at gain zero, shrinks without
+    reversing deviation below unit positive gain, arrives at unit gain, shrinks with reversal
+    between one and two, negates at two, and grows outside the stable band.
 - declaration: LeanPool.LocalClockInterface.width_scaling_regimes
   informal: Joint scaling invariance, half depth held back at width equal scale, hesitance saturation
     below one, deficit doubling, horizon regimes exact.
 - declaration: LeanPool.LocalClockInterface.ratio_obstruction
-  informal: The deficit ratio does not identify width. A single squared rate cannot identify width or
-    depth with the other inputs unknown. Jointly scaling width and scale leaves the rates invariant.
+  informal: There is no width recovery function valid for every deficit ratio, and neither width nor
+    depth admits a recovery function valid for every uncalibrated squared rate. Joint scaling
+    preserves squared rates, as in the ScaleBridge scale obstruction. A squared rate of one
+    identifies depth zero at positive scale and nonnegative width by rateSq_eq_one_iff.
 - declaration: LeanPool.LocalClockInterface.falsification_kill_criteria
-  informal: 'Kill criteria: deeper faster, wider slower, deficit ratio off depth ratio, closure off
-    one, positive rate below threshold, wrong phase ordering impossible.'
+  informal: Deeper running faster, wider running slower, wrong deficit or cyclic ratios, and
+    positive rates at or below the threshold contradict the model under the stated hypotheses. At a
+    common target and gain, the larger starting depth gives strictly smaller phase when the
+    geometric sum is positive.
 - declaration: LeanPool.LocalClockInterface.capstone_local_clock_interface
-  informal: On the positive sharp-rate domain the capstone gives redshift softening, width recovery
-    and tolerance attainment. Separately, any depth greater than one has a positive width threshold,
-    with positivity exactly above it. The final obstruction concerns the deficit ratio.
+  informal: For positive ordered depths, scale and width and positive deeper sharp and effective
+    squared rates, the capstone gives redshift softening and recovers width from the absolute deeper
+    squared rate. At gain one-half, some step reaches every positive tolerance from the deeper
+    effective depth toward the shallower effective depth. The revised capstone gives the width
+    threshold separately for any depth strictly above one and recovers the deficit-ratio
+    obstruction.
 - declaration: LeanPool.LocalClockInterface.widthFromRedshift_eq
   informal: For distinct known ordered depths, common positive scale, nonnegative width and positive
     deeper squared rate, the squared redshift ratio is above one and the given rational formula recovers
     the width.
 - declaration: LeanPool.LocalClockInterface.all_clock_samples_positive_iff
-  informal: At stable gain, all squared-rate samples stay positive exactly when width clears the initial
-    depth threshold and the target depth is at most one for subunit gain, or the first updated depth
-    is below one for gain at least one.
+  informal: At positive scale and nonnegative width, with gain strictly between zero and two, all
+    squared-rate samples stay positive exactly when width exceeds the initial threshold and either
+    the target depth is at most one for gain below one, or the first updated depth is below one for
+    gain at least one.
 tags:
 - mathematical-physics
 - interface

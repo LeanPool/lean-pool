@@ -49,13 +49,6 @@ theorem powR_mul_lt_of_tendsto {r C eps : Rat}
     grind
   grind
 
-theorem stable_factor_abs_lt_one {gain : Rat}
-    (h0 : 0 < gain) (h2 : gain < 2) :
-    absR (1 - gain) < 1 := by
-  by_cases h : (0 : Rat) ≤ 1 - gain
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]; grind
-
 theorem deviation_tolerance {target gain x eps : Rat}
     (h0 : 0 < gain) (h2 : gain < 2) (heps : 0 < eps) :
     ∃ n : Nat,
@@ -183,18 +176,15 @@ theorem driven_phase_unique {dStar gain target : Rat}
     rw [phase_closed] at ha'
     grind
 
-/-- Main: driven attainment is unique. A declared
-width attains any squared-rate target below one at
-known depth and scale, a declared depth attains any
-squared-rate target at known scale and width, a
-declared gain attains any one-step depth target from
-off target, and a declared starting depth attains
-any phase target when the geometric sum is nonzero,
-each uniquely. -/
+/-- For positive known depth and scale, the width inverse below unit squared rate
+is the unique admissible width whenever it is nonnegative. With positive known
+scale and nonnegative width, the depth inverse attains any squared-rate target.
+The one-step gain is unique from an off-target start, and the phase starting
+depth is unique when the geometric sum is nonzero. -/
 theorem driven_attainment
     {u H sigma r target dStar gain : Rat} {n : Nat}
     (hu : 0 < u) (hH : 0 < H) (hs : 0 ≤ sigma)
-    (hr : r < 1) (hpos : 0 ≤ recoveredSigma u H r)
+    (hr : r < 1)
     (hG : geomSum (1 - gain) n ≠ 0) :
     rateSq u H (recoveredSigma u H r) = r
       ∧ (∀ s : Rat, 0 ≤ s → rateSq u H s = r →
@@ -210,15 +200,12 @@ theorem driven_attainment
       ∧ (∃ a : Rat, phase a dStar gain n = target
         ∧ ∀ a' : Rat,
           phase a' dStar gain n = target → a' = a) := by
-  refine ⟨rateSq_recoveredSigma hu hH hr hpos, ?_,
+  have width := width_identification hu hH hr
+  refine ⟨width.1, width.2.1,
     rateSq_recoveredDepth hH hs, ?_,
     fun x y hx => driven_gain_unique hx,
     driven_phase_unique hG⟩
-  · intro s hs' h
-    have h1 := recoveredSigma_rateSq hu hH hs'
-    rw [h] at h1
-    grind
-  · intro v h
-    have h1 := recoveredDepth_rateSq (u := v) hH hs
-    rw [h] at h1
-    grind
+  intro v h
+  have h1 := recoveredDepth_rateSq (u := v) hH hs
+  rw [h] at h1
+  grind

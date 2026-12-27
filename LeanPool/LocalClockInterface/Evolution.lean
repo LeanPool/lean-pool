@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.LocalClockInterface.Basic
+import LeanPool.PreparedStability.Dynamics
 
 /-! # Local clock interface: evolution and phase accumulation
 
@@ -64,24 +65,42 @@ theorem relaxStep_deviation (target gain x : Rat) :
       = (1 - gain) * (x - target) := by
   grind
 
-theorem relaxIter_deviation (target gain x : Rat)
-    (n : Nat) :
-    relaxIter target gain x n - target
-      = powR (1 - gain) n * (x - target) := by
+private theorem geomPow_eq_powR (ratio : Rat) (n : Nat) :
+    PreparedStability.geomPow ratio n = powR ratio n := by
   induction n with
-  | zero => grind [relaxIter, powR]
-  | succ k ih =>
-    rw [relaxIter_succ, powR_succ]
-    have hstep := relaxStep_deviation target gain
-      (relaxIter target gain x k)
-    grind
+  | zero => rw [PreparedStability.geomPow_zero, powR_zero]
+  | succ n ih => rw [PreparedStability.geomPow_succ, powR_succ, ih]
 
-theorem relaxIter_closed (target gain x : Rat)
-    (n : Nat) :
-    relaxIter target gain x n
-      = target + powR (1 - gain) n * (x - target) := by
-  have h := relaxIter_deviation target gain x n
+/-- The scalar relaxation runs on the constant-midpoint pairs of the two-site
+iteration in `PreparedStability`. -/
+private theorem relaxIter_mirror (target gain x : Rat) (n : Nat) :
+    (relaxIter target gain x n, 2 * target - relaxIter target gain x n) =
+      PreparedStability.relaxIter gain n (x, 2 * target - x) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [relaxIter_succ, PreparedStability.relaxIter_succ, ← ih]
+    unfold PreparedStability.relaxStep
+    apply Prod.ext <;> grind
+
+theorem relaxIter_closed (target gain x : Rat) (n : Nat) :
+    relaxIter target gain x n =
+      target + powR (1 - gain) n * (x - target) := by
+  have h := congrArg Prod.fst (relaxIter_mirror target gain x n)
+  rw [PreparedStability.relaxIter_fst, geomPow_eq_powR] at h
   grind
+
+theorem relaxIter_deviation (target gain x : Rat) (n : Nat) :
+    relaxIter target gain x n - target = powR (1 - gain) n * (x - target) := by
+  rw [relaxIter_closed]
+  grind
+
+theorem stable_factor_abs_lt_one {gain : Rat}
+    (h0 : 0 < gain) (h2 : gain < 2) :
+    absR (1 - gain) < 1 := by
+  by_cases h : (0 : Rat) ≤ 1 - gain
+  · rw [absR_of_nonneg h]; grind
+  · rw [absR_of_nonpos (by grind)]; grind
 
 theorem deviation_abs (target gain x : Rat) (n : Nat) :
     absR (relaxIter target gain x n - target)
@@ -303,13 +322,11 @@ theorem geomSum_gain_closed {gain : Rat}
   rw [e] at h
   exact h
 
-/-- Main: coupled evolution closed forms. The
-effective depth relaxes with deviation multiplied by
-exactly the gain factor each step, the squared rate
-is exact every step, and the target is fixed. -/
+/-- The scalar evolution specializes `PreparedStability.relaxIter_fst` to the
+initial coordinate and its reflection across the target. This gives the exact
+depth deviation and squared rate at every step. A start at the target stays fixed. -/
 theorem evolution_closed_form
-    {u H sigma dStar gain : Rat} (_hH : 0 < H)
-    (_hs : 0 ≤ sigma) (n : Nat) :
+    {u H sigma dStar gain : Rat} (n : Nat) :
     relaxIter dStar gain (effDepth u H sigma) n
         = dStar + powR (1 - gain) n
           * (effDepth u H sigma - dStar)

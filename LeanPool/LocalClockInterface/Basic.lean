@@ -35,8 +35,10 @@ a declared interface scale. The hesitance fraction
 the clock runs faster than sharp, deeper still runs
 slower, wider runs faster, the squared redshift
 between two clocks is the ratio of squared rates,
-three clocks close exactly around any loop, an
-absolute squared-rate readout identifies width at known depth and scale.
+three clocks with nonzero squared rates close around the loop, an
+absolute squared-rate readout recovers a nonnegative width at a known
+positive depth and scale when the reading is below one and the recovered
+width is nonnegative.
 The deficit ratio cancels width. A measured squared redshift ratio can
 recover width at two known depths and scale. A wide enough interface
 keeps the squared rate positive past the sharp
@@ -119,26 +121,14 @@ theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
 
 /-! ## Absolute value and powers -/
 
-/-- Absolute value on `Rat`, by cases on sign. -/
-@[expose] def absR (a : Rat) : Rat :=
-  if 0 ≤ a then a else -a
+/-- Absolute value in the project’s original notation. -/
+@[expose] def absR (a : Rat) : Rat := a.abs
 
-theorem absR_of_nonneg {a : Rat} (h : 0 ≤ a) :
-    absR a = a := by
-  simp [absR, h]
+theorem absR_of_nonneg {a : Rat} (h : 0 ≤ a) : absR a = a := Rat.abs_of_nonneg h
 
-theorem absR_of_nonpos {a : Rat} (h : a ≤ 0) :
-    absR a = -a := by
-  by_cases h1 : 0 ≤ a
-  · have : a = 0 := by grind
-    rw [this]
-    simp [absR]
-  · simp [absR, h1]
+theorem absR_of_nonpos {a : Rat} (h : a ≤ 0) : absR a = -a := Rat.abs_of_nonpos h
 
-theorem absR_nonneg (a : Rat) : 0 ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; exact h
-  · rw [absR_of_nonpos (by grind)]; grind
+theorem absR_nonneg (a : Rat) : 0 ≤ absR a := Rat.abs_nonneg
 
 theorem le_absR (a : Rat) : a ≤ absR a := by
   by_cases h : 0 ≤ a
@@ -151,29 +141,11 @@ theorem neg_le_absR (a : Rat) : -a ≤ absR a := by
   · rw [absR_of_nonpos (by grind)]; grind
 
 theorem absR_pos_of_ne {a : Rat} (h : a ≠ 0) :
-    0 < absR a := by
-  have h1 := absR_nonneg a
-  by_cases h2 : absR a = 0
-  · by_cases h3 : 0 ≤ a
-    · rw [absR_of_nonneg h3] at h2; exact absurd h2 h
-    · rw [absR_of_nonpos (by grind)] at h2
-      exact absurd (by grind : a = 0) h
-  · grind
+    0 < absR a := Rat.abs_pos_iff.mpr h
 
-theorem absR_eq_zero {a : Rat} : absR a = 0 ↔ a = 0 := by
-  constructor
-  · intro h
-    by_cases h1 : 0 ≤ a
-    · rw [absR_of_nonneg h1] at h; exact h
-    · rw [absR_of_nonpos (by grind)] at h; grind
-  · intro h; rw [h]; simp [absR]
+theorem absR_eq_zero {a : Rat} : absR a = 0 ↔ a = 0 := Rat.abs_eq_zero_iff
 
-theorem absR_neg (x : Rat) : absR (-x) = absR x := by
-  by_cases h : 0 ≤ x
-  · rw [absR_of_nonpos (by grind), absR_of_nonneg h]
-    grind
-  · rw [absR_of_nonneg (by grind),
-      absR_of_nonpos (by grind)]
+theorem absR_neg (x : Rat) : absR (-x) = absR x := Rat.abs_neg
 
 theorem absR_mul (a b : Rat) :
     absR (a * b) = absR a * absR b := by
@@ -391,28 +363,6 @@ theorem div_lt_div_of_pos {a b c d : Rat} (hb : 0 < b)
     have hdne : d ≠ 0 := by grind
     grind
   rw [e, Rat.lt_div_iff hd]
-
-theorem div_le_div_of_pos {a b c d : Rat} (hb : 0 < b)
-    (hd : 0 < d) : a / b ≤ c / d ↔ a * d ≤ c * b := by
-  constructor
-  · intro h
-    by_cases he : a / b = c / d
-    · have hbne : b ≠ 0 := by grind
-      have hdne : d ≠ 0 := by grind
-      have : a * d = c * b := by grind
-      grind
-    · have hlt : a / b < c / d := by grind
-      have := (div_lt_div_of_pos hb hd).mp hlt
-      grind
-  · intro h
-    by_cases he : a * d = c * b
-    · have hbne : b ≠ 0 := by grind
-      have hdne : d ≠ 0 := by grind
-      have : a / b = c / d := by grind
-      grind
-    · have hlt : a * d < c * b := by grind
-      have := (div_lt_div_of_pos hb hd).mpr hlt
-      grind
 
 theorem hesitance_nonneg {H sigma : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) :
@@ -757,19 +707,15 @@ theorem depth_ordering
       ∧ hesitance H s1 < hesitance H s2
       ∧ hesitance H2 s1 < hesitance H s1
       ∧ (rateSq u1 H s1 = rateSq u2 H s1 ↔ u1 = u2) := by
-  refine ⟨rateSq_anti_depth hH (by grind) hdepth,
+  have hlt := rateSq_anti_depth (sigma := s1) hH (by grind) hdepth
+  refine ⟨hlt,
     rateSq_mono_sigma hu1 hH (by grind) hwidth,
     rateSq_anti_scale hu1 hH hs1 hscale,
     effDepth_mono_depth hH (by grind) hdepth,
     hesitance_mono_sigma hH (by grind) hwidth,
     hesitance_anti_scale hH hs1 hscale, ?_⟩
   constructor
-  · intro h
-    by_cases hne : u1 = u2
-    · exact hne
-    · have hlt := rateSq_anti_depth (H := H)
-        (sigma := s1) hH (by grind) hdepth
-      grind
+  · grind
   · intro h
     rw [h]
 
@@ -814,7 +760,6 @@ theorem redshiftSq_reciprocal
   grind
 
 theorem redshiftSq_softened {deep shallow H sigma : Rat}
-    (_hdeep : 0 < deep) (_hshallow : 0 ≤ shallow)
     (hH : 0 < H) (hs : 0 < sigma)
     (h : shallow < deep)
     (hr : 0 < rateSq deep H sigma)
@@ -851,8 +796,7 @@ ratio of squared rates, above one exactly when the
 sender is deeper, reciprocal under swap, and strictly
 softened below the sharp ratio at positive width. -/
 theorem redshift_ratio
-    {deep shallow H sigma : Rat} (hdeep : 0 < deep)
-    (hshallow : 0 ≤ shallow) (hH : 0 < H)
+    {deep shallow H sigma : Rat} (hH : 0 < H)
     (hs : 0 < sigma) (h : shallow < deep)
     (hr : 0 < rateSq deep H sigma)
     (hsharp : 0 < sharpRateSq deep) :
@@ -868,8 +812,7 @@ theorem redshift_ratio
   refine ⟨rfl,
     redshiftSq_gt_one hH (by grind) h hr,
     redshiftSq_reciprocal (by grind) ?_,
-    redshiftSq_softened hdeep hshallow hH hs h hr
-      hsharp,
+    redshiftSq_softened hH hs h hr hsharp,
     rateSq_anti_depth hH (by grind) h⟩
   have hlt := rateSq_anti_depth hH
     (show (0 : Rat) ≤ sigma by grind) h
@@ -950,8 +893,7 @@ theorem recoveredSigma_rateSq {u H sigma : Rat}
   grind
 
 theorem rateSq_recoveredSigma {u H r : Rat}
-    (hu : 0 < u) (hH : 0 < H) (hr : r < 1)
-    (_hpos : 0 ≤ recoveredSigma u H r) :
+    (hu : 0 < u) (hH : 0 < H) (hr : r < 1) :
     rateSq u H (recoveredSigma u H r) = r := by
   unfold rateSq effDepth recoveredSigma
   have hne : (1 : Rat) - r ≠ 0 := by grind
@@ -981,14 +923,12 @@ theorem rateSq_recoveredDepth {H sigma r : Rat}
   have hHne : H ≠ 0 := by grind
   grind
 
-/-- Main: an absolute squared-rate readout identifies
-the width exactly and uniquely at known depth and
-scale, and identifies the depth exactly and uniquely
-at known scale and width. Ratios alone do not; that
-obstruction is proved separately. -/
+/-- At positive known depth and scale, an absolute squared rate below one determines
+the only possible nonnegative width. The separate depth inverse uses a positive
+scale and a known nonnegative width. -/
 theorem width_identification
     {u H r : Rat} (hu : 0 < u) (hH : 0 < H)
-    (hr : r < 1) (hpos : 0 ≤ recoveredSigma u H r) :
+    (hr : r < 1) :
     rateSq u H (recoveredSigma u H r) = r
       ∧ (∀ sigma : Rat, 0 ≤ sigma →
         rateSq u H sigma = r →
@@ -999,7 +939,7 @@ theorem width_identification
       ∧ (∀ sigma : Rat, 0 ≤ sigma →
         recoveredDepth H sigma (rateSq u H sigma)
           = u) := by
-  refine ⟨rateSq_recoveredSigma hu hH hr hpos, ?_,
+  refine ⟨rateSq_recoveredSigma hu hH hr, ?_,
     fun sigma hs => recoveredSigma_rateSq hu hH hs,
     fun sigma hs => recoveredDepth_rateSq hH hs⟩
   intro sigma hs h
@@ -1007,32 +947,33 @@ theorem width_identification
   rw [h] at h1
   grind
 
+/-- At positive known depth and scale, a supplied squared rate is attainable at
+a nonnegative width exactly when it is below one and its inverse width is nonnegative. -/
+theorem rateSq_width_attainable_iff {u H r : Rat} (hu : 0 < u) (hH : 0 < H) :
+    (∃ sigma : Rat, 0 ≤ sigma ∧ rateSq u H sigma = r) ↔
+      r < 1 ∧ 0 ≤ recoveredSigma u H r := by
+  constructor
+  · rintro ⟨sigma, hs, rfl⟩
+    rw [recoveredSigma_rateSq hu hH hs]
+    exact ⟨rateSq_lt_one hu hH hs, hs⟩
+  · rintro ⟨hr, hs⟩
+    exact ⟨_, hs, rateSq_recoveredSigma hu hH hr⟩
+
 theorem rateSq_pos_iff {u H sigma : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     0 < rateSq u H sigma ↔ H * (u - 1) < sigma := by
   unfold rateSq effDepth
   have hpos : (0 : Rat) < H + sigma := by grind
-  constructor
-  · intro h
-    have h2 : u * H / (H + sigma) < 1 := by grind
-    rw [Rat.div_lt_iff hpos] at h2
-    grind
-  · intro h
-    have h2 : u * H / (H + sigma) < 1 := by
-      rw [Rat.div_lt_iff hpos]
-      grind
-    grind
+  calc
+    0 < 1 - u * H / (H + sigma) ↔ u * H / (H + sigma) < 1 := by grind
+    _ ↔ H * (u - 1) < sigma := by rw [Rat.div_lt_iff hpos]; grind
 
 theorem rateSq_eq_zero_iff {u H sigma : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     rateSq u H sigma = 0 ↔ sigma = H * (u - 1) := by
   unfold rateSq effDepth
   have hne : H + sigma ≠ 0 := by grind
-  constructor
-  · intro h
-    grind
-  · intro h
-    grind
+  constructor <;> intro h <;> grind
 
 theorem rateSq_neg_iff {u H sigma : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) :
@@ -1046,12 +987,10 @@ theorem sharp_stops {u : Rat} (hu : 1 ≤ u) :
   unfold sharpRateSq
   grind
 
-/-- Main: the horizon threshold is exact. The squared
-rate is positive iff the width exceeds scale times
-excess depth, zero exactly at the threshold, and
-negative below it. The sharp clock stops at unit
-depth; a wide enough interface keeps the squared
-rate positive past it. -/
+/-- For depth strictly above one, positive scale and nonnegative width, the
+sharp squared rate is negative. The interface squared rate is positive above the
+width threshold, zero at it and negative below it. The separate boundary value
+is `sharpRateSq 1 = 0`. -/
 theorem horizon_threshold
     {u H sigma : Rat} (hu : 1 < u) (hH : 0 < H)
     (hs : 0 ≤ sigma) :

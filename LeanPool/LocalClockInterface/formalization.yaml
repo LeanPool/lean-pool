@@ -1,14 +1,11 @@
 version: v0.4
 project:
   name: 'Local clock interface: calibrated redshift and admissible relaxation'
-  description: The candidate rational model computes the squared local rate as one minus effective depth.
-    Its width reduces the effective depth by a factor determined by the known scale and width. At distinct
-    known depths and a common known positive scale, a measured squared redshift ratio determines nonnegative
-    width when the deeper squared rate is positive. The static deficit ratio cancels width, and a single
-    squared rate without calibration cannot identify width or depth. For stable gain, all evolving squared
-    rates stay positive exactly when the width clears the initial depth threshold and the applicable
-    target or first-step condition holds. The accumulated quantity sums squared-rate samples. Positive
-    samples give an increasing sum.
+  description: In this rational model, the squared local rate is one minus effective depth. A
+    squared redshift ratio from two distinct ordered depths recovers nonnegative width at known
+    positive scale when the deeper squared rate is positive. At positive scale, nonnegative width
+    and gain strictly between zero and two, all squared-rate samples are positive exactly when width
+    clears the initial threshold and the applicable target or first-step condition holds.
   authors:
   - Joe Bolle
   - Kai
@@ -49,19 +46,23 @@ sources:
   type: software
   relationship: adapts
   note: Original Apache-2.0 Lean source at commit 8c672b8da6559d08bce4f93b119d99aff593b687.
+    The revised capstone separates the above-one threshold depth from the deeper redshift depth,
+    whose sharp squared rate must be positive. The original put both constraints on the same depth.
+- title: PreparedStability scalar relaxation formula
+  id: https://github.com/LeanPool/lean-pool/blob/36d1c517a33106778ab07b5217cfdf771d9ac4cb/LeanPool/PreparedStability/Dynamics.lean#L613
+  type: software
+  relationship: adapts
+  note: Scalar relaxation uses relaxIter_fst with its second initial coordinate reflected across the target.
 classification:
   msc2020:
   - 83C10
   - 83D05
 status:
-  scope: The candidate rational model computes the squared local rate as one minus effective depth.
-    Its width reduces the effective depth by a factor determined by the known scale and width. At distinct
-    known depths and a common known positive scale, a measured squared redshift ratio determines nonnegative
-    width when the deeper squared rate is positive. The static deficit ratio cancels width, and a single
-    squared rate without calibration cannot identify width or depth. For stable gain, all evolving squared
-    rates stay positive exactly when the width clears the initial depth threshold and the applicable
-    target or first-step condition holds. The accumulated quantity sums squared-rate samples. Positive
-    samples give an increasing sum.
+  scope: In this rational model, the squared local rate is one minus effective depth. A squared
+    redshift ratio from two distinct ordered depths recovers nonnegative width at known positive
+    scale when the deeper squared rate is positive. At positive scale, nonnegative width and gain
+    strictly between zero and two, all squared-rate samples are positive exactly when width clears
+    the initial threshold and the applicable target or first-step condition holds.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:

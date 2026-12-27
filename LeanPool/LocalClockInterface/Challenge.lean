@@ -47,8 +47,7 @@ public theorem depth_ordering_challenge :
       ∧ (rateSq u1 H s1 = rateSq u2 H s1 ↔ u1 = u2) := sorry
 
 public theorem redshift_ratio_challenge :
-    ∀ {deep shallow H sigma : Rat} (_hdeep : 0 < deep)
-    (_hshallow : 0 ≤ shallow) (_hH : 0 < H)
+    ∀ {deep shallow H sigma : Rat} (_hH : 0 < H)
     (_hs : 0 < sigma) (_h : shallow < deep)
     (_hr : 0 < rateSq deep H sigma)
     (_hsharp : 0 < sharpRateSq deep),
@@ -85,7 +84,7 @@ public theorem three_clock_closure_challenge :
 
 public theorem width_identification_challenge :
     ∀ {u H r : Rat} (_hu : 0 < u) (_hH : 0 < H)
-    (_hr : r < 1) (_hpos : 0 ≤ recoveredSigma u H r),
+    (_hr : r < 1),
     rateSq u H (recoveredSigma u H r) = r
       ∧ (∀ sigma : Rat, 0 ≤ sigma →
         rateSq u H sigma = r →
@@ -110,8 +109,7 @@ public theorem horizon_threshold_challenge :
       ∧ rateSq u H (H * (u - 1) + H) > 0 := sorry
 
 public theorem evolution_closed_form_challenge :
-    ∀ {u H sigma dStar gain : Rat} (_hH : 0 < H)
-    (_hs : 0 ≤ sigma) (n : Nat),
+    ∀ {u H sigma dStar gain : Rat} (n : Nat),
     relaxIter dStar gain (effDepth u H sigma) n
         = dStar + powR (1 - gain) n
           * (effDepth u H sigma - dStar)
@@ -161,7 +159,7 @@ public theorem finite_arrival_obstruction_challenge :
 public theorem driven_attainment_challenge :
     ∀ {u H sigma r target dStar gain : Rat} {n : Nat}
     (_hu : 0 < u) (_hH : 0 < H) (_hs : 0 ≤ sigma)
-    (_hr : r < 1) (_hpos : 0 ≤ recoveredSigma u H r)
+    (_hr : r < 1)
     (_hG : geomSum (1 - gain) n ≠ 0),
     rateSq u H (recoveredSigma u H r) = r
       ∧ (∀ s : Rat, 0 ≤ s → rateSq u H s = r →

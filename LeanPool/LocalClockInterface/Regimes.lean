@@ -33,11 +33,7 @@ public section
 theorem deviation_one_abs (target gain x : Rat) :
     absR (relaxIter target gain x 1 - target)
       = absR (1 - gain) * absR (x - target) := by
-  have h := deviation_abs target gain x 1
-  have e : powR (absR (1 - gain)) 1
-      = absR (1 - gain) := by grind [powR]
-  rw [e] at h
-  exact h
+  rw [relaxIter_one, relaxStep_deviation, absR_mul]
 
 theorem deviation_one_sign {target gain x : Rat}
     (hx : x ≠ target) :
@@ -52,26 +48,16 @@ theorem deviation_one_sign {target gain x : Rat}
     ∧ (gain = 2 →
       relaxIter target gain x 1 - target
         = -(x - target)) := by
-  have hdev : relaxIter target gain x 1 - target
-      = (1 - gain) * (x - target) := by
-    have h := relaxIter_deviation target gain x 1
-    have e : powR (1 - gain) 1 = 1 - gain := by
-      grind [powR]
-    rw [e] at h
-    exact h
+  have hdev : relaxIter target gain x 1 - target = (1 - gain) * (x - target) := by
+    rw [relaxIter_one, relaxStep_deviation]
+  have hsq : 0 < (x - target) * (x - target) := by
+    have hnonneg := sq_nonneg (x - target)
+    have hne : x - target ≠ 0 := by grind
+    have hproduct : (x - target) * (x - target) ≠ 0 := by grind
+    grind
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro hg
     rw [hdev]
-    have hsq : (0 : Rat)
-        < (x - target) * (x - target) := by
-      have hne : x - target ≠ 0 := by grind
-      by_cases hpos : 0 < x - target
-      · exact Rat.mul_pos hpos hpos
-      · have hneg : x - target < 0 := by grind
-        have h := Rat.mul_pos
-          (show (0 : Rat) < -(x - target) by grind)
-          (show (0 : Rat) < -(x - target) by grind)
-        grind
     have hmul := Rat.mul_pos
       (show (0 : Rat) < 1 - gain by grind) hsq
     grind
@@ -80,16 +66,6 @@ theorem deviation_one_sign {target gain x : Rat}
     exact relaxIter_gain_one target x
   · intro hg
     rw [hdev]
-    have hsq : (0 : Rat)
-        < (x - target) * (x - target) := by
-      have hne : x - target ≠ 0 := by grind
-      by_cases hpos : 0 < x - target
-      · exact Rat.mul_pos hpos hpos
-      · have hneg : x - target < 0 := by grind
-        have h := Rat.mul_pos
-          (show (0 : Rat) < -(x - target) by grind)
-          (show (0 : Rat) < -(x - target) by grind)
-        grind
     have hmul := Rat.mul_pos
       (show (0 : Rat) < gain - 1 by grind) hsq
     grind
@@ -125,18 +101,14 @@ theorem deviation_shrink_inside {target gain x : Rat}
     absR (relaxIter target gain x 1 - target)
       < absR (x - target) := by
   rw [deviation_one_abs]
-  have hfactor : absR (1 - gain) < 1 := by
-    by_cases h : (0 : Rat) ≤ 1 - gain
-    · rw [absR_of_nonneg h]; grind
-    · rw [absR_of_nonpos (by grind)]; grind
+  have hfactor := stable_factor_abs_lt_one h0 h2
   have hpos : 0 < absR (x - target) :=
     absR_pos_of_ne (by grind)
   have hmul := Rat.mul_lt_mul_of_pos_right hfactor
     hpos
   grind
 
-/-- Main: exact gain regimes for the one-step depth
-deviation: freeze at zero gain, sign-preserved shrink
+/-- The first depth update from an off-target start classifies the gain: freeze at zero gain, sign-preserved shrink
 below unit gain, exact arrival at unit gain,
 sign-flipped shrink between one and two, negation at
 two, strict growth outside the stable band. -/
@@ -255,12 +227,9 @@ theorem width_scaling_regimes
         = 2 * effDepth u H sigma
       ∧ (H * (u - 1) < sigma → 0 < rateSq u H sigma)
       ∧ (sigma < H * (u - 1) → rateSq u H sigma < 0) := by
-  refine ⟨hesitance_scaling ht hH hs,
-    effDepth_scaling ht hH hs,
-    rateSq_scaling ht hH hs,
-    hesitance_half hH, effDepth_half_width hH,
-    hesitance_mono_sigma hH hs hwidth,
-    hesitance_lt_one hH (by grind),
-    deficit_double_depth,
-    fun h => (rateSq_pos_iff hH hs).mpr h,
-    fun h => (rateSq_neg_iff hH hs).mpr h⟩
+  have saturation := hesitance_saturation hH hs hwidth
+  have atScale := effDepth_at_scale (u := u) hH
+  have horizon := horizon_regimes (u := u) hH hs
+  exact ⟨hesitance_scaling ht hH hs, effDepth_scaling ht hH hs, rateSq_scaling ht hH hs,
+    atScale.2.2, atScale.1, saturation.1, saturation.2, deficit_double_depth,
+    horizon.1, horizon.2.2.1⟩
