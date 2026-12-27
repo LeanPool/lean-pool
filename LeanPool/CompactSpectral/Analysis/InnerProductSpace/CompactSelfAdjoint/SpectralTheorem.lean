@@ -62,7 +62,7 @@ theorem iSup_eigenspace_orthogonal_eq_bot_of_isCompactOperator_of_isSelfAdjoint
         -- Unfold and compare `iSup`s.
         refine iSup_le ?_
         intro i
-        exact le_trans (le_iSup (fun μ : 𝕜 => t.eigenspace μ) i.1) le_rfl
+        exact le_trans (le_iSup (fun μ : 𝕜 => t.eigenspace μ) i.val) le_rfl
       exact Submodule.orthogonal_le hle hx
     have hTx : T x = 0 := by
       by_contra hTx0

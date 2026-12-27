@@ -45,18 +45,18 @@ lemma largeEigenspace_mem_invtSubmodule_of_isCompactOperator_of_isSelfAdjoint
       finite_set_hasEigenvalue_norm_ge_of_isCompactOperator_of_isSelfAdjoint
         (𝕜 := 𝕜) (E := E) T hT hTc hε
   let : Fintype s.Elem := hsFin.fintype
-  have h_each : ∀ i : s.Elem, t.eigenspace i.1 ∈ t.invtSubmodule := by
+  have h_each : ∀ i : s.Elem, t.eigenspace i.val ∈ t.invtSubmodule := by
     intro i
-    change t.eigenspace i.1 ≤ (t.eigenspace i.1).comap t
+    change t.eigenspace i.val ≤ (t.eigenspace i.val).comap t
     intro x hx
     simp_all
-  have h_sup : (Finset.univ.sup fun i : s.Elem => t.eigenspace i.1) ∈ t.invtSubmodule := by
+  have h_sup : (Finset.univ.sup fun i : s.Elem => t.eigenspace i.val) ∈ t.invtSubmodule := by
     classical
     refine Finset.induction_on (Finset.univ : Finset s.Elem) ?_ ?_
     · simp
     · intro a S ha hS
       simpa [Finset.sup_insert] using Module.End.invtSubmodule.sup_mem (f := t) (h_each a) hS
-  have hU' : (⨆ i : s.Elem, t.eigenspace i.1) ∈ t.invtSubmodule := by
+  have hU' : (⨆ i : s.Elem, t.eigenspace i.val) ∈ t.invtSubmodule := by
     simpa [Finset.sup_univ_eq_iSup] using h_sup
   -- `s.Elem` and `largeEigenspace`'s index subtype are definitionally, but not
   -- syntactically, equal.
@@ -165,7 +165,7 @@ lemma opNorm_sub_comp_largeEigenspaceProjector_le
           have hle : t.eigenspace μ ≤ U := by
             -- `eigenspace μ` is one summand in the defining `iSup`.
             simpa [U, largeEigenspace, t] using
-              (le_iSup (fun i : {μ : 𝕜 // ε ≤ ‖μ‖ ∧ t.HasEigenvalue μ} => t.eigenspace i.1) i0)
+              (le_iSup (fun i : {μ : 𝕜 // ε ≤ ‖μ‖ ∧ t.HasEigenvalue μ} => t.eigenspace i.val) i0)
           exact hle hv_mem
         have hvV : (v : E) ∈ U.orthogonal := v.property
         have hdisj : Disjoint U U.orthogonal := Submodule.orthogonal_disjoint U
