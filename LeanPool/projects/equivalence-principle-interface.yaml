@@ -1,0 +1,139 @@
+slug: equivalence-principle-interface
+
+title: "Equivalence principle interface: composition-dependent fall, Eotvos readout, pair evolution attains targets"
+
+summary: >-
+  Exact rational formalization of a candidate interface-hesitance
+  violation channel for free-fall universality. No added numbers:
+  field, width, scale, couplings, step size, initial separation
+  and relative velocity, targets and bounds are declared inputs;
+  the only known relation used is the Eotvos readout
+  2(a1-a2)/(a1+a2), with the qualitative universality record
+  cited only and no measured value used. Hesitance fraction
+  sigma/(H+sigma) with composition coupling falls at g(1+ch):
+  exact universality exactly at zero width or equal couplings,
+  readout sign exactly coupling ordering, three-body closure
+  with field and width cancelled in ratios, semi-implicit
+  pair-fall evolution with exact closed forms, second-difference
+  curvature, modified-energy invariant, driven attainment of
+  any separation and Eotvos target, eventual exceedance,
+  saturation bounds, product and common-shift obstructions,
+  and exact kill criteria. C19 foundation is Greg D. Partin's
+  construction, credited distinctly, not a coauthor, no C19
+  result used. Candidate model only; physical realization
+  remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.EquivalencePrincipleInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: EquivalencePrincipleInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/equivalence-principle-interface
+  license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most
+  of the Lean proofs and carried out the formalization and pool
+  port. Joe Bolle is responsible for the submission, on branch
+  malahydeal/equivalence-principle-interface of
+  malahydeal/lean-pool. Licenses distinct: this Lean source
+  Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
+  Partin MIT, credited distinctly, not a coauthor, no C19 result
+  used; MICROSCOPE universality record cited qualitatively only,
+  no measured value used. No added numbers: declared inputs
+  only, all else falls out of the known Eotvos relation and
+  dynamics.
+
+main_declarations:
+  - LeanPool.EquivalencePrincipleInterface.eotvos_null_condition
+  - LeanPool.EquivalencePrincipleInterface.hesitance_width_identification
+  - LeanPool.EquivalencePrincipleInterface.eotvos_exact_formula_inversion
+  - LeanPool.EquivalencePrincipleInterface.three_body_closure_ratios
+  - LeanPool.EquivalencePrincipleInterface.pair_step_curvature
+  - LeanPool.EquivalencePrincipleInterface.closed_form_pair_evolution
+  - LeanPool.EquivalencePrincipleInterface.modified_energy_invariant
+  - LeanPool.EquivalencePrincipleInterface.driven_separation_attainment
+  - LeanPool.EquivalencePrincipleInterface.driven_coupling_attainment
+  - LeanPool.EquivalencePrincipleInterface.eventual_separation_exceedance
+  - LeanPool.EquivalencePrincipleInterface.null_fall_attainment
+  - LeanPool.EquivalencePrincipleInterface.width_coupling_regimes
+  - LeanPool.EquivalencePrincipleInterface.eotvos_bound_saturation
+  - LeanPool.EquivalencePrincipleInterface.readout_obstructions
+  - LeanPool.EquivalencePrincipleInterface.falsification_kill_criteria
+  - LeanPool.EquivalencePrincipleInterface.capstone_equivalence_principle_interface
+
+main_results:
+  - declaration: LeanPool.EquivalencePrincipleInterface.eotvos_null_condition
+    informal: >-
+      Exact universality holds exactly at zero width or equal couplings; readout sign is exactly coupling ordering at positive width.
+  - declaration: LeanPool.EquivalencePrincipleInterface.hesitance_width_identification
+    informal: >-
+      Hesitance fraction identifies width exactly, strictly increases in width, saturates below one, and is scale invariant.
+  - declaration: LeanPool.EquivalencePrincipleInterface.eotvos_exact_formula_inversion
+    informal: >-
+      Eotvos readout inverts exactly to hesitance and coupling gap, cancels the field, and is strictly monotone in hesitance.
+  - declaration: LeanPool.EquivalencePrincipleInterface.three_body_closure_ratios
+    informal: >-
+      Differential accelerations add around any triple; their ratio is the coupling-gap ratio with field and width cancelled.
+  - declaration: LeanPool.EquivalencePrincipleInterface.pair_step_curvature
+    informal: >-
+      Fall step gains are exact; separation second difference is tau squared times differential acceleration with exact sign; step invertible.
+  - declaration: LeanPool.EquivalencePrincipleInterface.closed_form_pair_evolution
+    informal: >-
+      Exact closed-form pair evolution at every step, rest and null specializations, step composition.
+  - declaration: LeanPool.EquivalencePrincipleInterface.modified_energy_invariant
+    informal: >-
+      Modified energy conserved exactly; velocity readout identifies differential acceleration from curvature.
+  - declaration: LeanPool.EquivalencePrincipleInterface.driven_separation_attainment
+    informal: >-
+      Unique differential acceleration and unique initial relative velocity attain any separation target at positive step count.
+  - declaration: LeanPool.EquivalencePrincipleInterface.driven_coupling_attainment
+    informal: >-
+      Unique composition coupling attains any separation target; unique hesitance attains any Eotvos target.
+  - declaration: LeanPool.EquivalencePrincipleInterface.eventual_separation_exceedance
+    informal: >-
+      Nonzero differential acceleration eventually exceeds every bound in its direction; null rest never moves.
+  - declaration: LeanPool.EquivalencePrincipleInterface.null_fall_attainment
+    informal: >-
+      Null separation drifts exactly linearly; rest meeting under nonzero differential acceleration only at step zero; deviation exact.
+  - declaration: LeanPool.EquivalencePrincipleInterface.width_coupling_regimes
+    informal: >-
+      Zero width and equal couplings exact universality; width against scale fixes hesitance against one half; readout increasing in width.
+  - declaration: LeanPool.EquivalencePrincipleInterface.eotvos_bound_saturation
+    informal: >-
+      Readout strictly inside unit magnitude at unit couplings, below hesitance-gap and gap-over-sum bounds; differential bounded by field times gap.
+  - declaration: LeanPool.EquivalencePrincipleInterface.readout_obstructions
+    informal: >-
+      Product degeneracy, common-shift blindness of separation, single-body and readout-alone obstructions with witnesses.
+  - declaration: LeanPool.EquivalencePrincipleInterface.falsification_kill_criteria
+    informal: >-
+      Exact kill shapes: null condition, curvature sign, three-body closure, field cancellation, quadratic deviation growth. Mismatch kills, no refit.
+  - declaration: LeanPool.EquivalencePrincipleInterface.capstone_equivalence_principle_interface
+    informal: >-
+      Capstone: zero-width universality, positive readout, closed form, driven attainment, exceedance, saturation, obstruction. Candidate only.
+
+tags:
+  - mathematical-physics
+  - equivalence-principle
+  - interface
+  - falsification
+
+msc:
+  - 83C10
+  - 83D05
