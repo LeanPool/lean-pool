@@ -48,7 +48,7 @@ source:
   url: https://github.com/malahydeal/lean-pool
   github_repo: malahydeal/lean-pool
   branch: malahydeal/buoyancy-draft-interface
-  revision: PR1694_HEAD_REVISION
+  revision: ba8c222dfc8c38cd323565927279d381cbc0761c
 
 license: Apache-2.0
 
@@ -67,7 +67,7 @@ provenance_evidence: >-
   result used; Archimedes' principle cited qualitatively only, no measured
   value used and no DOI asserted. Fixed-width evolution reuses merged
   PreparedStability relaxIter/geomPow. Source revision placeholder
-  PR1694_HEAD_REVISION must be replaced with the full immutable
+  ba8c222dfc8c38cd323565927279d381cbc0761c must be replaced with the full immutable
   reviewed PR #1694 head hash before upload. No added numbers: declared inputs only. The
   width law is derived from mass composition and the specified Archimedes
   balance and imbalance dynamics, not stipulated, and admissible regimes are
