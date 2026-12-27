@@ -2904,7 +2904,7 @@ theorem positiveRealizationInvMap_childGluing
           P cut horientation validP q) =
       positiveChildGluingInvMap
         P cut horientation hl hr validP q := by
-  induction q using Quotient.inductionOn'
+  induction q using Quotient.inductionOn
   case _ x =>
     cases x with
     | inl z =>

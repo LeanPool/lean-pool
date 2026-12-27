@@ -224,13 +224,13 @@ noncomputable def orientedFaceEdge (t : T.Triangle) (i : ZMod 3) :
 
 @[simp] theorem orientedFaceEdge_edge (t : T.Triangle) (i : ZMod 3) :
     (T.orientedFaceEdge t i).edge = T.toIntrinsic.faceEdge t i := by
-  rw [orientedFaceEdge]
+  dsimp only [orientedFaceEdge]
   split_ifs <;> rfl
 
 @[simp] theorem orientedFaceEdge_source (t : T.Triangle) (i : ZMod 3) :
     T.orientedEdgeSource (T.orientedFaceEdge t i) =
       T.toIntrinsic.faceVertex t i := by
-  rw [orientedFaceEdge]
+  dsimp only [orientedFaceEdge]
   split_ifs with h
   · exact h
   · rcases T.toIntrinsic.faceEdge_endpoint_order t i with hforward | hreverse
@@ -240,7 +240,7 @@ noncomputable def orientedFaceEdge (t : T.Triangle) (i : ZMod 3) :
 @[simp] theorem orientedFaceEdge_target (t : T.Triangle) (i : ZMod 3) :
     T.orientedEdgeTarget (T.orientedFaceEdge t i) =
       T.toIntrinsic.faceVertex t (i + 1) := by
-  rw [orientedFaceEdge]
+  dsimp only [orientedFaceEdge]
   split_ifs with h
   · rcases T.toIntrinsic.faceEdge_endpoint_order t i with hforward | hreverse
     · exact hforward.2
@@ -303,7 +303,7 @@ theorem triangleBoundary_get_target (t : T.Triangle)
   exact T.orientedFaceEdge_target _ _
 
 theorem edge_subset_of_mem_triangleBoundary {t : T.Triangle} {oe : OrientedEdge T.Edge}
-    (hoe : oe ∈ T.triangleBoundary t) : oe.edge.1 ⊆ t.1 := by
+    (hoe : oe ∈ T.triangleBoundary t) : oe.edge.val ⊆ t.val := by
   rw [triangleBoundary, List.mem_ofFn'] at hoe
   rcases hoe with ⟨i, rfl⟩
   rw [T.orientedFaceEdge_edge]
@@ -312,7 +312,7 @@ theorem edge_subset_of_mem_triangleBoundary {t : T.Triangle} {oe : OrientedEdge 
 /-- A named geometric edge lies in the underlying triangle-boundary list exactly when it is a
 face of that triangle. -/
 theorem mem_map_edge_triangleBoundary_iff (t : T.Triangle) (e : T.Edge) :
-    e ∈ (T.triangleBoundary t).map OrientedEdge.edge ↔ e.1 ⊆ t.1 := by
+    e ∈ (T.triangleBoundary t).map OrientedEdge.edge ↔ e.val ⊆ t.val := by
   constructor
   · rw [List.mem_map]
     rintro ⟨oe, hoe, rfl⟩
@@ -368,8 +368,8 @@ noncomputable def toFiniteSurfaceTriangulation : FiniteSurfaceTriangulation S wh
   triangleFintype := inferInstance
   realization := T.realization
   realizationTop := inferInstance
-  edgeVertices := fun e => e.1
-  triangleVertices := fun t => t.1
+  edgeVertices := fun e => e.val
+  triangleVertices := fun t => t.val
   edgeSource := T.edgeSource
   edgeTarget := T.edgeTarget
   triangleBoundary := T.triangleBoundary
@@ -405,11 +405,11 @@ private theorem boundaryPosition_eq_of_fst_eq_of_edge_eq
 private theorem powersetCard_eq_of_boundary_rotated
     {f g : T.Triangle}
     (hrot : (T.triangleBoundary f).IsRotated (T.triangleBoundary g)) :
-    f.1.powersetCard 2 = g.1.powersetCard 2 := by
+    f.val.powersetCard 2 = g.val.powersetCard 2 := by
   ext e
   constructor
   · intro he
-    let E : T.Edge := ⟨e, T.mem_edges_of_subset_face f.2
+    let E : T.Edge := ⟨e, T.mem_edges_of_subset_face f.property
       (Finset.mem_powersetCard.mp he).1
       (Finset.mem_powersetCard.mp he).2⟩
     have hmemf : E ∈ (T.triangleBoundary f).map OrientedEdge.edge :=
@@ -421,7 +421,7 @@ private theorem powersetCard_eq_of_boundary_rotated
       (T.mem_map_edge_triangleBoundary_iff g E).mp hmemg,
       (Finset.mem_powersetCard.mp he).2⟩
   · intro he
-    let E : T.Edge := ⟨e, T.mem_edges_of_subset_face g.2
+    let E : T.Edge := ⟨e, T.mem_edges_of_subset_face g.property
       (Finset.mem_powersetCard.mp he).1
       (Finset.mem_powersetCard.mp he).2⟩
     have hmemg : E ∈ (T.triangleBoundary g).map OrientedEdge.edge :=
@@ -438,7 +438,7 @@ private theorem faceAdjacent_to_triangleAdjacent
     (hfg : TriangleFamily.FaceAdjacent T.faces f g) :
     T.toFiniteSurfaceTriangulation.TriangleAdjacent f g := by
   rcases hfg with ⟨e, hecard, hef, heg⟩
-  let E : T.Edge := ⟨e, T.mem_edges_of_subset_face f.2 hef hecard⟩
+  let E : T.Edge := ⟨e, T.mem_edges_of_subset_face f.property hef hecard⟩
   have hmemf : E ∈ (T.triangleBoundary f).map OrientedEdge.edge :=
     (T.mem_map_edge_triangleBoundary_iff f E).mpr hef
   have hmemg : E ∈ (T.triangleBoundary g).map OrientedEdge.edge :=
@@ -469,7 +469,7 @@ theorem incidenceCertificate_of_surfaceIncidence
       (by decide) (by simp only [T.triangle_card f, Nat.reduceLeDiff])
       (T.powersetCard_eq_of_boundary_rotated hrot)
   · intro e
-    rcases Finset.mem_biUnion.mp e.2 with ⟨t, ht, hep⟩
+    rcases Finset.mem_biUnion.mp e.property with ⟨t, ht, hep⟩
     let f : T.toFiniteSurfaceTriangulation.Triangle := ⟨t, ht⟩
     have hmem : e ∈
         (T.toFiniteSurfaceTriangulation.triangleBoundary f).map
@@ -499,34 +499,34 @@ theorem incidenceCertificate_of_surfaceIncidence
     have hf₁₂ : o₁.1 ≠ o₂.1 := fun hfaces ↦
       ho₁₂ (T.boundaryPosition_eq_of_fst_eq_of_edge_eq hfaces
         (ho₁.trans ho₂.symm))
-    have hs₀ : e.1 ⊆ o₀.1.1 := by
+    have hs₀ : e.val ⊆ o₀.1.val := by
       rw [← ho₀]
       exact T.edge_subset_of_mem_triangleBoundary
         (List.get_mem (T.triangleBoundary o₀.1) o₀.2)
-    have hs₁ : e.1 ⊆ o₁.1.1 := by
+    have hs₁ : e.val ⊆ o₁.1.val := by
       rw [← ho₁]
       exact T.edge_subset_of_mem_triangleBoundary
         (List.get_mem (T.triangleBoundary o₁.1) o₁.2)
-    have hs₂ : e.1 ⊆ o₂.1.1 := by
+    have hs₂ : e.val ⊆ o₂.1.val := by
       rw [← ho₂]
       exact T.edge_subset_of_mem_triangleBoundary
         (List.get_mem (T.triangleBoundary o₂.1) o₂.2)
-    have hm₀ : o₀.1.1 ∈ T.faces.filter fun t ↦ e.1 ⊆ t :=
-      Finset.mem_filter.mpr ⟨o₀.1.2, hs₀⟩
-    have hm₁ : o₁.1.1 ∈ T.faces.filter fun t ↦ e.1 ⊆ t :=
-      Finset.mem_filter.mpr ⟨o₁.1.2, hs₁⟩
-    have hm₂ : o₂.1.1 ∈ T.faces.filter fun t ↦ e.1 ⊆ t :=
-      Finset.mem_filter.mpr ⟨o₂.1.2, hs₂⟩
-    have hv₀₁ : o₀.1.1 ≠ o₁.1.1 := fun hv ↦ hf₀₁ (Subtype.ext hv)
-    have hv₀₂ : o₀.1.1 ≠ o₂.1.1 := fun hv ↦ hf₀₂ (Subtype.ext hv)
-    have hv₁₂ : o₁.1.1 ≠ o₂.1.1 := fun hv ↦ hf₁₂ (Subtype.ext hv)
-    have hthree : 2 < (T.faces.filter fun t ↦ e.1 ⊆ t).card :=
+    have hm₀ : o₀.1.val ∈ T.faces.filter fun t ↦ e.val ⊆ t :=
+      Finset.mem_filter.mpr ⟨o₀.1.property, hs₀⟩
+    have hm₁ : o₁.1.val ∈ T.faces.filter fun t ↦ e.val ⊆ t :=
+      Finset.mem_filter.mpr ⟨o₁.1.property, hs₁⟩
+    have hm₂ : o₂.1.val ∈ T.faces.filter fun t ↦ e.val ⊆ t :=
+      Finset.mem_filter.mpr ⟨o₂.1.property, hs₂⟩
+    have hv₀₁ : o₀.1.val ≠ o₁.1.val := fun hv ↦ hf₀₁ (Subtype.ext hv)
+    have hv₀₂ : o₀.1.val ≠ o₂.1.val := fun hv ↦ hf₀₂ (Subtype.ext hv)
+    have hv₁₂ : o₁.1.val ≠ o₂.1.val := fun hv ↦ hf₁₂ (Subtype.ext hv)
+    have hthree : 2 < (T.faces.filter fun t ↦ e.val ⊆ t).card :=
       Finset.two_lt_card_iff.mpr
-        ⟨o₀.1.1, o₁.1.1, o₂.1.1, hm₀, hm₁, hm₂,
+        ⟨o₀.1.val, o₁.1.val, o₂.1.val, hm₀, hm₁, hm₂,
           hv₀₁, hv₀₂, hv₁₂⟩
-    have heEdges : e.1 ∈ TriangleFamily.edges T.faces := by
-      exact e.2
-    exact (Nat.not_lt_of_ge (h.edge_valence_le_two e.1 heEdges)) hthree
+    have heEdges : e.val ∈ TriangleFamily.edges T.faces := by
+      exact e.property
+    exact (Nat.not_lt_of_ge (h.edge_valence_le_two e.val heEdges)) hthree
   · intro f g
     apply Relation.ReflTransGen.mono (fun _ _ ↦ T.faceAdjacent_to_triangleAdjacent)
     exact h.dual_connected f g

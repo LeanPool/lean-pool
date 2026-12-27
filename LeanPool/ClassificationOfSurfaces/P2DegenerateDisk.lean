@@ -1134,9 +1134,9 @@ theorem baseChildPairMap_eqvGen_of_eq
 theorem baseChildGluingMap_injective :
     Function.Injective baseChildGluingMap := by
   intro q r hqr
-  induction q using Quotient.inductionOn' with
+  induction q using Quotient.inductionOn with
   | _ x =>
-      induction r using Quotient.inductionOn' with
+      induction r using Quotient.inductionOn with
       | _ y =>
           apply Quotient.sound
           apply baseChildPairMap_eqvGen_of_eq

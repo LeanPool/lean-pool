@@ -1372,6 +1372,22 @@ theorem boundaryCount_handlesToCrosscaps {n : ℕ}
         simp [handlesToCrosscaps,
           CompletedBlock.boundaryCount, ih]
 
+private theorem edgePerm_convertPositiveAnchorHandle {n : ℕ}
+    (anchor first second : Fin n) (before after : List (CompletedBlock n)) :
+    ((CompletedBlock.sequenceWord
+      (CompletedBlock.crosscap anchor false :: before ++
+        CompletedBlock.handle first second :: after)).map edgeOfDart).Perm
+      ((CompletedBlock.sequenceWord
+        (CompletedBlock.crosscap anchor false :: before ++
+          CompletedBlock.crosscap second false ::
+          CompletedBlock.crosscap first false :: after)).map edgeOfDart) := by
+  rw [List.perm_iff_count]
+  intro edge
+  simp only [CompletedBlock.sequenceWord_cons, CompletedBlock.sequenceWord_append,
+    CompletedBlock.word, dart, List.map_append, List.map_cons, List.map_nil, edgeOfDart,
+    List.count_append, List.count_cons, List.count_nil]
+  omega
+
 /-- Convert one displayed handle in the presence of a positive anchor crosscap. -/
 theorem exists_convertPositiveAnchorHandle {n : ℕ}
     (anchor first second : Fin n)
@@ -1486,30 +1502,7 @@ theorem exists_convertPositiveAnchorHandle {n : ℕ}
   have hsecondAfter :
       second ∉ afterWord.map edgeOfDart := by
     simpa [afterWord] using hsecondAfterNames
-  have hedgePerm :
-      ((CompletedBlock.sequenceWord
-        (CompletedBlock.crosscap anchor false ::
-          before ++
-            CompletedBlock.handle first second ::
-            after)).map edgeOfDart).Perm
-        ((CompletedBlock.sequenceWord
-          (CompletedBlock.crosscap anchor false ::
-            before ++
-              CompletedBlock.crosscap second false ::
-              CompletedBlock.crosscap first false ::
-              after)).map edgeOfDart) := by
-    rw [List.perm_iff_count]
-    intro edge
-    simp only [
-      CompletedBlock.sequenceWord_cons,
-      CompletedBlock.sequenceWord_append,
-      CompletedBlock.word,
-      dart,
-      List.map_append, List.map_cons,
-      List.map_nil, edgeOfDart,
-      List.count_append, List.count_cons,
-      List.count_nil]
-    omega
+  have hedgePerm := edgePerm_convertPositiveAnchorHandle anchor first second before after
   let validTarget :
       (Dyck.oneFace
         (CompletedBlock.sequenceWord
@@ -2444,27 +2437,10 @@ theorem exists_commuteBoundaryAdjacent {n : ℕ}
           simpa only [boundaryContextWord, List.append_assoc,
             CompletedBlock.sequenceWord_append,
     CompletedBlock.sequenceWord_cons] using validPositiveSource
-        have hraw :
-            NormalizationEquivalent
-              ⟨Dyck.oneFace
-                (boundaryContextWord
-                  (CompletedBlock.sequenceWord before)
-                  (block.word ++
-                    CompletedBlock.sequenceWord after)
-                  carrier hole true holeNegative),
-                validRawSource⟩
-              ⟨Dyck.oneFace
-                (boundaryContextWord
-                  (CompletedBlock.sequenceWord before)
-                  (block.word ++
-                    CompletedBlock.sequenceWord after)
-                  carrier hole false holeNegative),
-                validRawTarget⟩ :=
-          NormalizationEquivalent.ofSignedIso sourceIso
         simpa only [CompletedBlock.sequenceWord_append, CompletedBlock.sequenceWord_cons,
-          boundaryContextWord,
-    List.append_assoc] using
-          hraw
+          boundaryContextWord, List.append_assoc] using
+          (NormalizationEquivalent.ofSignedIso
+            (P := ⟨_, validRawSource⟩) (Q := ⟨_, validRawTarget⟩) sourceIso)
       have htarget :
           NormalizationEquivalent
             ⟨Dyck.oneFace
@@ -2499,28 +2475,12 @@ theorem exists_commuteBoundaryAdjacent {n : ℕ}
           simpa only [boundaryContextWord, List.append_assoc,
             CompletedBlock.sequenceWord_append,
     CompletedBlock.sequenceWord_cons] using validPositiveTarget
-        have hraw :
-            NormalizationEquivalent
-              ⟨Dyck.oneFace
-                (boundaryContextWord
-                  (CompletedBlock.sequenceWord before ++ block.word)
-                  (CompletedBlock.sequenceWord after)
-                  carrier hole false holeNegative),
-                validRawPositive⟩
-              ⟨Dyck.oneFace
-                (boundaryContextWord
-                  (CompletedBlock.sequenceWord before ++ block.word)
-                  (CompletedBlock.sequenceWord after)
-                  carrier hole true holeNegative),
-                validRawNegative⟩ :=
+        simpa only [CompletedBlock.sequenceWord_append, CompletedBlock.sequenceWord_cons,
+          boundaryContextWord, List.append_assoc] using
           (NormalizationEquivalent.ofSignedIso
             (P := ⟨_, validRawNegative⟩)
             (Q := ⟨_, validRawPositive⟩)
             targetIso).symm
-        simpa only [CompletedBlock.sequenceWord_append, CompletedBlock.sequenceWord_cons,
-          boundaryContextWord,
-    List.append_assoc] using
-          hraw
       exact hsource.trans (hpositive.trans htarget)
 
 /-- The duplicate-free block invariant supplies every freshness condition needed by an adjacent

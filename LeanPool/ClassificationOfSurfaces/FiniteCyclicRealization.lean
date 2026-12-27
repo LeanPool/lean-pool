@@ -421,11 +421,11 @@ noncomputable def homeomorph
   invFun := data.invQuotient
   left_inv := by
     intro q
-    induction q using Quotient.inductionOn'
+    induction q using Quotient.inductionOn
     exact data.left_inverse_mk _
   right_inv := by
     intro q
-    induction q using Quotient.inductionOn'
+    induction q using Quotient.inductionOn
     exact data.right_inverse_mk _
   continuous_toFun := data.continuous_toQuotient
   continuous_invFun := data.continuous_invQuotient

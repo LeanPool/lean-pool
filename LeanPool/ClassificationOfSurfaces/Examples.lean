@@ -232,7 +232,7 @@ def oneTriangleTriangulation : FiniteSurfaceTriangulation PUnit where
     | 2 => {2, 0}
   triangleVertices := fun _ => Finset.univ
   edgeSource := fun e => e
-  edgeTarget := fun e => ⟨(e.1 + 1) % 3, Nat.mod_lt _ (by decide)⟩
+  edgeTarget := fun e => ⟨(e.val + 1) % 3, Nat.mod_lt _ (by decide)⟩
   triangleBoundary := fun _ =>
     [OrientedEdge.pos 0, OrientedEdge.pos 1, OrientedEdge.pos 2]
   edgeIsBoundary := fun _ => True
@@ -292,7 +292,7 @@ def reversedSideTriangulation : FiniteSurfaceTriangulation PUnit where
     | 2 => {2, 0}
   triangleVertices := fun _ => Finset.univ
   edgeSource := fun e => e
-  edgeTarget := fun e => ⟨(e.1 + 1) % 3, Nat.mod_lt _ (by decide)⟩
+  edgeTarget := fun e => ⟨(e.val + 1) % 3, Nat.mod_lt _ (by decide)⟩
   triangleBoundary := fun _ =>
     [OrientedEdge.pos 0, OrientedEdge.pos 1, OrientedEdge.neg 2]
   edgeIsBoundary := fun _ => True

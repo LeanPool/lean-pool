@@ -132,7 +132,7 @@ namespace PolygonCell
 noncomputable def closedUnitDiscHomeomorph (m : ℕ) :
     PolygonCell m ≃ₜ ClosedUnitDisc where
   toFun z := ⟨z.val, z.property⟩
-  invFun z := ⟨z.1, z.2⟩
+  invFun z := ⟨z.val, z.property⟩
   left_inv _ := PolygonCell.ext rfl
   right_inv _ := Subtype.ext rfl
   continuous_toFun := PolygonCell.continuous_val.subtype_mk _
