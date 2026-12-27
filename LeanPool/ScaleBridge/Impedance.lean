@@ -45,11 +45,19 @@ and does not follow from carbon composition alone.
 
 Cold-front declared inputs: the A3667 impedance box
 `z` in `[2139/1000, 3605/1000]` and the RXCJ0352.9+1941 box
-`z` in `[896/1000, 1226/1000]` are declared inputs. They are
+`z` in `[896/1000, 1227/1000]` are declared inputs. They are
 not derived or proved in Lean from the cited papers; the
 link from published density and temperature jumps to these
 hard boxes is an input to this module, with differing
 confidence levels in the sources and no posterior claimed.
+The RXCJ upper endpoint is rounded outward: the published
+upper ratio `1.42 * sqrt(2.20 / 2.95) = 1.226277...` exceeds
+`1226/1000`, so `1226/1000` would truncate below it and
+`1227/1000` is used instead. Coverage of that stated ratio
+by the outward endpoint is proved below in
+`rxcj_published_ratio_covered` (squared form, exact over
+`Rat`); identifying the impedance ratio with that published
+expression remains a declared input.
 Citations: A3667, Vikhlinin, Markevitch and Murray, "A
 Moving Cold Front in the Intergalactic Medium of A3667",
 ApJ 551, 160 (2001), doi:10.1086/320078; RXCJ0352.9+1941,
@@ -567,6 +575,37 @@ theorem measured_57_forces_above_box {z t : Rat}
     grind
   · grind
 
+/-- Outward coverage of the published RXCJ0352.9+1941 upper
+ratio: any nonnegative `z` whose square is
+`(142/100)^2 * ((220/100) / (295/100))` — that is,
+`z = 1.42 * sqrt(2.20 / 2.95) = 1.226277...` — lies strictly
+above `1226/1000` and strictly below `1227/1000`. So the
+declared box upper endpoint `1227/1000` covers the published
+ratio, while `1226/1000` would truncate below it. Stated in
+squared form so the proof is exact over `Rat`; identifying
+the impedance ratio with the published expression is the
+declared input, not proved here. -/
+theorem rxcj_published_ratio_covered {z : Rat} (hz : 0 ≤ z)
+    (h : z ^ 2 = (142 / 100) ^ 2 * ((220 / 100) / (295 / 100))) :
+    1226 / 1000 < z ∧ z < 1227 / 1000 := by
+  have hpow : z ^ 2 = z * z := by grind
+  have hnum : (142 / 100 : Rat) ^ 2 * ((220 / 100) / (295 / 100))
+      = 55451 / 36875 := by grind
+  have hzz : z * z = 55451 / 36875 := by grind
+  constructor
+  · by_cases hle : z ≤ 1226 / 1000
+    · have hprod := Rat.mul_nonneg
+        (show (0 : Rat) ≤ 1226 / 1000 - z by grind)
+        (show (0 : Rat) ≤ 1226 / 1000 + z by grind)
+      grind
+    · grind
+  · by_cases hle : 1227 / 1000 ≤ z
+    · have hprod := Rat.mul_nonneg
+        (show (0 : Rat) ≤ z - 1227 / 1000 by grind)
+        (show (0 : Rat) ≤ z + 1227 / 1000 by grind)
+      grind
+    · grind
+
 /-- RXCJ0352.9+1941 over its declared box, cited in the module
 header (Sonkamble et al. 2024): signed bounce in
 `(-7/100, 11/100)`, reflected energy below `121/10000`, and
@@ -574,7 +613,7 @@ sign not determined — the box endpoints themselves are
 opposite-sign witnesses. An energy measurement decides
 something here; a sign measurement is not predicted. -/
 theorem rxcj_band {z : Rat}
-    (h1 : 896 / 1000 ≤ z) (h2 : z ≤ 1226 / 1000) :
+    (h1 : 896 / 1000 ≤ z) (h2 : z ≤ 1227 / 1000) :
     -7 / 100 < rSharp z ∧ rSharp z < 11 / 100
       ∧ rSharp z * rSharp z < 121 / 10000 := by
   have hlo : -7 / 100 < rSharp z := by
@@ -589,13 +628,13 @@ theorem rxcj_band {z : Rat}
         grind
       grind
   have hhi : rSharp z < 11 / 100 := by
-    by_cases h : z = 1226 / 1000
+    by_cases h : z = 1227 / 1000
     · rw [h]
       unfold rSharp
       grind
     · have hmono := rSharp_strict_mono
-        (a := z) (b := 1226 / 1000) (by grind) (by grind)
-      have hend : rSharp (1226 / 1000) < (11 : Rat) / 100 := by
+        (a := z) (b := 1227 / 1000) (by grind) (by grind)
+      have hend : rSharp (1227 / 1000) < (11 : Rat) / 100 := by
         unfold rSharp
         grind
       grind
@@ -605,7 +644,7 @@ theorem rxcj_band {z : Rat}
   grind
 
 theorem rxcj_sign_undetermined :
-    rSharp (896 / 1000) < 0 ∧ 0 < rSharp (1226 / 1000) := by
+    rSharp (896 / 1000) < 0 ∧ 0 < rSharp (1227 / 1000) := by
   constructor <;> unfold rSharp <;> grind
 
 /-- Attenuating an A3667-band sharp bounce down to three

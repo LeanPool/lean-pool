@@ -17,7 +17,7 @@ sources:
     type: "paper"
     relationship: "background"
     note: >-
-      Published CC BY PDF, cited for background and declared inputs
+      Published CC BY 4.0 PDF, cited for background and declared inputs
       only. This original Lean development does not formalize the
       PDF as a whole, and the PDF license is not the Lean license;
       the Lean code is Apache-2.0 under the project card.
@@ -25,7 +25,7 @@ sources:
     authors: ["A. Vikhlinin", "M. Markevitch", "S. S. Murray"]
     id: "https://doi.org/10.1086/320078"
     type: "paper"
-    relationship: "uses"
+    relationship: "background"
     note: >-
       ApJ 551, 160 (2001). The A3667 impedance box
       z in [2139/1000, 3605/1000] is a declared input; the link
@@ -35,13 +35,18 @@ sources:
     authors: ["S. S. Sonkamble", "S. K. Kadam", "Surajit Paul", "M. B. Pandge", "P. K. Pawar", "M. K. Patil"]
     id: "arXiv:2404.19549"
     type: "paper"
-    relationship: "uses"
+    relationship: "background"
     note: >-
       Sonkamble et al. 2024. The RXCJ0352.9+1941 impedance box
-      z in [896/1000, 1226/1000] is a declared input; the link
+      z in [896/1000, 1227/1000] is a declared input; the link
       from the published density and temperature values to that
-      hard box is not proved in Lean. Confidence levels differ
-      between the cold-front sources; no posterior is claimed.
+      hard box is not proved in Lean. The upper endpoint is
+      rounded outward: the published upper ratio
+      1.42*sqrt(2.20/2.95) = 1.226277... exceeds 1226/1000, so
+      1227/1000 is used, and coverage of that stated ratio is
+      proved in Lean (rxcj_published_ratio_covered, squared
+      form). Confidence levels differ between the cold-front
+      sources; no posterior is claimed.
 
 classification:
   msc2020: ["81Q05", "35P25"]
@@ -136,14 +141,22 @@ automation:
 
 fidelity:
   divergences: >-
-    Shape constants (girth, area, volume, and the k*w constant) are kept abstract so the algebra stays rational; no irrational constant is evaluated. The width load (k*w)^2 and attenuation 1/(1+t) are declared model laws, not derived from wave dynamics. Cold-front boxes are hard interval inputs with differing confidence levels in the source papers, not posteriors. Sector forms and carbon densities are declared inputs, not derived values.
+    Shape constants (girth, area, volume, and the k*w constant) are kept abstract so the algebra stays rational; no irrational constant is evaluated. The width load (k*w)^2 and attenuation 1/(1+t) are declared model laws, not derived from wave dynamics. Cold-front boxes are hard interval inputs with differing confidence levels in the source papers, not posteriors; the RXCJ upper endpoint 1227/1000 is rounded outward past the published ratio 1.42*sqrt(2.20/2.95) = 1.226277..., with coverage proved in squared form. Sector forms and carbon densities are declared inputs, not derived values.
 
 review:
   status: "agent-reviewed"
   notes: >-
     Challenge and Submission use the same declaration names, the
-    standard challenge_pair command, shared direct imports, and
-    identical explicit forall telescopes; Submission differs only
-    by replacing sorry with a single identifier naming the original
-    theorem. Pool-toolchain and linter checks remain for the pool
+    standard challenge_pair command followed by
+    open LeanPool.ScaleBridge (no enclosing namespace), shared
+    direct imports, and identical explicit forall telescopes;
+    Submission differs only by replacing sorry with a single
+    qualified identifier naming the original theorem.
+    Both share the same direct imports (the five
+    implementation modules), not the entry module
+    LeanPool.ScaleBridge (which publicly imports those five
+    implementation modules) and not the generated Imports
+    aggregate, which lists the entry, the implementation
+    modules, and Submission, and leaves Challenge out.
+    Pool-toolchain and linter checks remain for the pool
     checkout.

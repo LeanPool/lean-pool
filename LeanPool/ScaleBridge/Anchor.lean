@@ -18,7 +18,7 @@ Lean core only (`Rat`), no Mathlib.
 Background only: Joseph Bolle, "The Scale Bridge Problem
 in the Superfluid Bubble Universe: From Lattice Mass to
 Physical Mass", Zenodo DOI 10.5281/zenodo.24612245. That
-published PDF is CC BY; it is cited for background and
+published PDF is CC BY 4.0; it is cited for background and
 declared inputs only. This original Lean development does
 not formalize the PDF as a whole.
 

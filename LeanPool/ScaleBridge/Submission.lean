@@ -14,9 +14,9 @@ public import LeanPool.ScaleBridge.Impedance
 public import LeanPool.ScaleBridge.Replication
 public import LeanPool.ScaleBridge.ThreeFront
 
-namespace LeanPool.ScaleBridge
-
 challenge_pair
+
+open LeanPool.ScaleBridge
 
 theorem homogeneous_zero_determined_by_ratio :
     ∀ {f : Rat → Rat → Rat} (_hf : Homogeneous 0 f) {x y : Rat} (_hy : y ≠ 0),
@@ -76,7 +76,7 @@ theorem a3667_attenuated_below_57 :
     := LeanPool.ScaleBridge.a3667_attenuated_below_57
 
 theorem rxcj_band :
-    ∀ {z : Rat} (_h1 : 896 / 1000 ≤ z) (_h2 : z ≤ 1226 / 1000),
+    ∀ {z : Rat} (_h1 : 896 / 1000 ≤ z) (_h2 : z ≤ 1227 / 1000),
     -7 / 100 < rSharp z ∧ rSharp z < 11 / 100
       ∧ rSharp z * rSharp z < 121 / 10000
     := LeanPool.ScaleBridge.rxcj_band
@@ -119,5 +119,3 @@ theorem scale_missing_obstruction :
       ∧ girthOf c 1 ≠ girthOf c 2)
     ∧ (∀ a : Rat, latticeMass * (a / latticeMass) = a)
     := LeanPool.ScaleBridge.scale_missing_obstruction
-
-end LeanPool.ScaleBridge
