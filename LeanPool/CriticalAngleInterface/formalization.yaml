@@ -15,9 +15,12 @@ project:
     transmitted sine falls below sharp, critical sine rises
     above sharp, and past the exact elimination width every
     incident sine transmits, with sharp attainable interval
-    bounds from intersecting the readout interval with the
-    feasible range, unbounded sine-ramp crossing with
-    bounded-sample characterization, accumulation closed
+    bounds from clipping algebraic bands at the sharp sine.
+    Physical bands additionally cap at one and admit a shared
+    width precisely when the clipped bands are nonempty and
+    the inverse width intervals overlap. A bounded strict
+    crossing exists exactly when the first strict crossing
+    sample lies at or below one. Accumulation closed
     forms scoped to feasible samples, driven width attainment
     with conditional uniqueness only for ratio and sine,
     obstructions, and kill criteria.
@@ -26,6 +29,13 @@ project:
   license: "Apache-2.0"
 
 sources:
+  - title: "CriticalAngleInterface original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/3c058f0f9e5c3602045ca53e6597c82f2ec34632/LeanPool/CriticalAngleInterface"
+    type: "original-proof"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: "Pinned original Lean source, including the submitted proof and exercise modules."
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -113,7 +123,15 @@ status:
       file: "LeanPool/CriticalAngleInterface/Interval.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.interval_common_physical_width"
+      file: "LeanPool/CriticalAngleInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.CriticalAngleInterface.evolution_closed_form"
+      file: "LeanPool/CriticalAngleInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalAngleInterface.ramp_bounded_crossing_iff_first"
       file: "LeanPool/CriticalAngleInterface/Evolution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]

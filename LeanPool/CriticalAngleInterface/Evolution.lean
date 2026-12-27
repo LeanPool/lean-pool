@@ -211,6 +211,28 @@ theorem ramp_first_crossing {s0 delta Y : Rat}
   obtain ⟨N, hN⟩ := ramp_crosses (s0 := s0) (Y := Y) hd
   exact ramp_first_crossing_aux hd N hN
 
+/-- A positive-step ramp reaches a bounded sample strictly above the threshold exactly
+when its first strict crossing sample is at most one. -/
+theorem ramp_bounded_crossing_iff_first {s0 delta threshold : Rat} (hd : 0 < delta) :
+    ∃ first : Nat, threshold < ramp s0 delta first ∧
+      (∀ earlier : Nat, earlier < first → ramp s0 delta earlier ≤ threshold) ∧
+      ((∃ sample : Nat, ramp s0 delta sample ≤ 1 ∧ threshold < ramp s0 delta sample) ↔
+        ramp s0 delta first ≤ 1) := by
+  obtain ⟨first, crosses, earlierBound⟩ :=
+    ramp_first_crossing (s0 := s0) (Y := threshold) hd
+  refine ⟨first, crosses, earlierBound, ?_⟩
+  constructor
+  · rintro ⟨sample, bounded, exceeds⟩
+    have first_le_sample : first ≤ sample := by
+      by_cases earlier : sample < first
+      · have before := earlierBound sample earlier
+        grind
+      · omega
+    have increasing := ramp_mono_of_le (s0 := s0) hd first_le_sample
+    grind
+  · intro bounded
+    exact ⟨first, bounded, crosses⟩
+
 theorem ramp_bounded_exceed_of_small_step
     {s0 delta Y : Rat} (hd : 0 < delta)
     (_hY : Y < 1) (hstep : delta ≤ 1 - Y)

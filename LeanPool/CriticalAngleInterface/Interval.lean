@@ -10,17 +10,14 @@ public import LeanPool.CriticalAngleInterface.Basic
 
 /-! # Critical angle interface: interval feasibility
 
-A readout at nonnegative width lies in the positive
-feasible range, at most the sharp sine. An interval
-readout therefore forces the width into the sharp
-attainable bounds obtained by intersecting the
-readout interval with that feasible range: the raw
-inverse endpoint is cut off at zero width, both
-endpoints are attained by feasible readouts, and
-every width between them is attained. Two interval
-readouts share the common width in both sharp
-intervals, and disjoint sharp intervals falsify with
-errors included, no refit.
+A readout at nonnegative width lies in the positive algebraic range up to the
+sharp sine. An algebraic interval readout gives sharp width bounds, with zero
+as the lower width when the interval reaches the sharp sine.
+
+A physical transmitted sine must also be at most one. For each band, intersect
+its upper endpoint with both the sharp sine and one before inverting. Two bands
+have a common physical width precisely when both clipped bands are nonempty
+and the resulting width intervals overlap.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: declared inputs only.
@@ -263,3 +260,82 @@ theorem interval_common_width
   have hA := interval_readout_bounds hr hH hs hsin1 hlo1 ha1 ha2
   have hB := interval_readout_bounds hr hH hs hsin2 hlo2 hb1 hb2
   refine ⟨hA.1, hA.2.1, hB.1, hB.2.1, by grind, by grind⟩
+
+/-- Upper endpoint of the readout band after imposing the sharp-sine and unit bounds. -/
+@[expose] def physicalReadoutUpper (r s hi : Rat) : Rat :=
+  min hi (min (r * s) 1)
+
+/-- A nonnegative width fits a physical readout band exactly when it lies between
+the inverses of the clipped upper endpoint and the band's positive lower endpoint. -/
+theorem physical_readout_width_interval {r H s lo hi sigma : Rat}
+    (hr : 0 < r) (hH : 0 < H) (hs : 0 < s) (hlo : 0 < lo) (hw : 0 ≤ sigma) :
+    (lo ≤ transSine r H sigma s ∧ transSine r H sigma s ≤ hi ∧
+      transSine r H sigma s ≤ 1) ↔
+    (lo ≤ physicalReadoutUpper r s hi ∧
+      recoveredWidth r H s (physicalReadoutUpper r s hi) ≤ sigma ∧
+      sigma ≤ recoveredWidth r H s lo) := by
+  have sharp := transSine_le_sharp_of_nonneg hr hH hw hs
+  have lowerCheck : transSine r H sigma s < lo ↔ recoveredWidth r H s lo < sigma :=
+    transSine_lt_iff_width hr hH hw hs hlo
+  have upperChecks (positive : 0 < physicalReadoutUpper r s hi) :
+      transSine r H sigma s ≤ physicalReadoutUpper r s hi ↔
+        recoveredWidth r H s (physicalReadoutUpper r s hi) ≤ sigma := by
+    have strict : transSine r H sigma s < physicalReadoutUpper r s hi ↔
+        recoveredWidth r H s (physicalReadoutUpper r s hi) < sigma :=
+      transSine_lt_iff_width hr hH hw hs positive
+    have equal : transSine r H sigma s = physicalReadoutUpper r s hi ↔
+        sigma = recoveredWidth r H s (physicalReadoutUpper r s hi) :=
+      transSine_eq_iff_width hr hH hw hs positive
+    grind
+  constructor
+  · rintro ⟨lower, upper, unit⟩
+    have bounded : transSine r H sigma s ≤ physicalReadoutUpper r s hi := by
+      unfold physicalReadoutUpper
+      grind
+    have nonempty : lo ≤ physicalReadoutUpper r s hi := by grind
+    exact ⟨nonempty, (upperChecks (by grind)).mp bounded, by grind⟩
+  · rintro ⟨nonempty, lower, upper⟩
+    have bounded := (upperChecks (by grind)).mpr lower
+    unfold physicalReadoutUpper at bounded
+    exact ⟨by grind, by grind, by grind⟩
+
+/-- Two physical readout bands share a width exactly when both clipped bands are
+nonempty and their closed inverse-width intervals overlap. -/
+theorem interval_common_physical_width {r H s1 s2 lo1 hi1 lo2 hi2 : Rat}
+    (hr : 0 < r) (hH : 0 < H) (hs1 : 0 < s1) (hs2 : 0 < s2)
+    (hlo1 : 0 < lo1) (hlo2 : 0 < lo2) :
+    (∃ sigma : Rat, 0 ≤ sigma ∧
+      (lo1 ≤ transSine r H sigma s1 ∧ transSine r H sigma s1 ≤ hi1 ∧
+        transSine r H sigma s1 ≤ 1) ∧
+      (lo2 ≤ transSine r H sigma s2 ∧ transSine r H sigma s2 ≤ hi2 ∧
+        transSine r H sigma s2 ≤ 1)) ↔
+    (lo1 ≤ physicalReadoutUpper r s1 hi1 ∧ lo2 ≤ physicalReadoutUpper r s2 hi2 ∧
+      max (recoveredWidth r H s1 (physicalReadoutUpper r s1 hi1))
+          (recoveredWidth r H s2 (physicalReadoutUpper r s2 hi2)) ≤
+        min (recoveredWidth r H s1 lo1) (recoveredWidth r H s2 lo2)) := by
+  constructor
+  · rintro ⟨sigma, nonnegative, firstBand, secondBand⟩
+    obtain ⟨nonempty1, lower1, upper1⟩ :=
+      (physical_readout_width_interval hr hH hs1 hlo1 nonnegative).mp firstBand
+    obtain ⟨nonempty2, lower2, upper2⟩ :=
+      (physical_readout_width_interval hr hH hs2 hlo2 nonnegative).mp secondBand
+    exact ⟨nonempty1, nonempty2, by grind⟩
+  · rintro ⟨nonempty1, nonempty2, overlap⟩
+    let lower1 := recoveredWidth r H s1 (physicalReadoutUpper r s1 hi1)
+    let lower2 := recoveredWidth r H s2 (physicalReadoutUpper r s2 hi2)
+    have nonnegative1 : 0 ≤ lower1 :=
+      recoveredWidth_nonneg_of_le_sharp hH (by grind) (by
+        unfold physicalReadoutUpper
+        grind)
+    have nonnegative : 0 ≤ max lower1 lower2 := by grind
+    change max lower1 lower2 ≤ min (recoveredWidth r H s1 lo1)
+      (recoveredWidth r H s2 lo2) at overlap
+    refine ⟨max lower1 lower2, nonnegative, ?_, ?_⟩
+    · exact (physical_readout_width_interval hr hH hs1 hlo1 nonnegative).mpr
+        ⟨nonempty1, by grind, by grind⟩
+    · exact (physical_readout_width_interval hr hH hs2 hlo2 nonnegative).mpr
+        ⟨nonempty2, by grind, by grind⟩
+
+end
+
+end LeanPool.CriticalAngleInterface

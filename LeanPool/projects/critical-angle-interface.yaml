@@ -14,16 +14,15 @@ summary: >-
   qualitatively only and no measured value used. Width
   softens the effective ratio, transmitted sine falls below
   sharp, critical sine rises above sharp, and past the exact
-  elimination width every incident sine transmits. Interval
-  readouts force sharp attainable width bounds after
-  intersecting the readout interval with the positive
-  feasible range at most the sharp sine, endpoints and every
-  width between attained. The unbounded sine ramp crosses
-  the critical sine in finite steps with a first crossing;
-  bounded samples at sine at most one all transmit when the
-  critical sine is at least one, and can exceed it only when
-  it is below one and the step does not jump over the
-  window. Accumulated transmitted sine is exact and bounded
+  elimination width every incident sine transmits. An algebraic
+  interval readout gives sharp attainable width bounds after
+  clipping at the sharp sine. For physical transmitted sines,
+  the upper endpoint is also capped at one. Two positive
+  readout bands admit a common nonnegative width precisely
+  when both clipped bands are nonempty and their inverse
+  width intervals overlap. For every positive ramp step,
+  a bounded strict crossing exists exactly when the first
+  strict crossing sample is at most one. Accumulated transmitted sine is exact and bounded
   by the step count over feasible samples. A driven width
   target below the sharp sine is attained by a unique
   positive width; driven ratio and sine statements are
@@ -47,10 +46,10 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/3c058f0f9e5c3602045ca53e6597c82f2ec34632/LeanPool/CriticalAngleInterface
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/critical-angle-interface
-  revision: 3c058f0f9e5c3602045ca53e6597c82f2ec34632
+  commit: 3c058f0f9e5c3602045ca53e6597c82f2ec34632
+  license: Apache-2.0
 
 license: Apache-2.0
 
@@ -82,7 +81,9 @@ main_declarations:
   - LeanPool.CriticalAngleInterface.interval_readout_bounds
   - LeanPool.CriticalAngleInterface.interval_width_bounds
   - LeanPool.CriticalAngleInterface.interval_common_width
+  - LeanPool.CriticalAngleInterface.interval_common_physical_width
   - LeanPool.CriticalAngleInterface.evolution_closed_form
+  - LeanPool.CriticalAngleInterface.ramp_bounded_crossing_iff_first
   - LeanPool.CriticalAngleInterface.accumulation_exact
   - LeanPool.CriticalAngleInterface.tolerance_attainment
   - LeanPool.CriticalAngleInterface.finite_arrival_obstruction
@@ -117,16 +118,28 @@ main_results:
       transmitted sine below or at target iff width past or at exact threshold; feasibility threshold restated.
   - declaration: LeanPool.CriticalAngleInterface.interval_readout_bounds
     informal: >-
-      interval readout forces width into sharp attainable bounds after intersecting the readout interval with the positive feasible range at most the sharp sine; lower bound is the raw inverse endpoint cut off at zero, both endpoints and every width between attained by feasible readouts, span exact in the feasible-endpoint regime.
+      An algebraic interval readout forces width into sharp inverse bounds after clipping
+      at the sharp sine. Both endpoints and every width between them are attained.
   - declaration: LeanPool.CriticalAngleInterface.interval_width_bounds
     informal: >-
       interval width forces transmitted sine into sharp reversed bounds, endpoints attained, span exact.
   - declaration: LeanPool.CriticalAngleInterface.interval_common_width
     informal: >-
-      two interval readouts share the common width in both sharp attainable intervals, lower bounds cut off at zero; disjoint sharp intervals falsify with errors included.
+      A width fitting two algebraic readout bands lies in both inverse intervals,
+      with lower bounds clipped at zero. Disjoint intervals exclude a shared width.
+  - declaration: LeanPool.CriticalAngleInterface.interval_common_physical_width
+    informal: >-
+      At positive index ratio, scale, incident sines and band lower endpoints, a common
+      nonnegative width fits two physical transmitted-sine bands if and only if both
+      bands remain nonempty after capping their upper endpoints at the sharp reading
+      and one, and their inverse width intervals overlap.
   - declaration: LeanPool.CriticalAngleInterface.evolution_closed_form
     informal: >-
       unbounded sine ramp closed form, strictly increasing, crosses and stays past critical sine in finite steps with a first crossing, margin sign flips at crossing; bounded samples at sine at most one all transmit when critical sine is at least one, exceed it only when it is below one, attain a bounded exceedance when the step does not jump over the window, and can miss it entirely by jumping over.
+  - declaration: LeanPool.CriticalAngleInterface.ramp_bounded_crossing_iff_first
+    informal: >-
+      For any positive ramp increment, a sample strictly above the threshold and at most
+      one exists if and only if the first strict crossing sample is itself at most one.
   - declaration: LeanPool.CriticalAngleInterface.accumulation_exact
     informal: >-
       accumulated transmitted sine exact closed form, softening times sharp accumulation, nonnegative, below sharp at positive steps; bounded by step count when every accumulated sample is feasible, in particular over bounded samples when critical sine is at least one.
