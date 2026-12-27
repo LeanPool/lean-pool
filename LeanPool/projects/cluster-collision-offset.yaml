@@ -1,0 +1,134 @@
+slug: cluster-collision-offset
+
+title: "Cluster collision offset: lensing centroid, dragged gas, separation attainment, and identification in a density-sector ocean"
+
+summary: >-
+  Exact rational formalization of a candidate merging-cluster
+  centroid offset. No added numbers and no measured value
+  used: declared sector mass M, gas mass m, sector speed v,
+  gas speed u, and retention q. Known relations: the lensing
+  centroid is the mass-weighted average of component
+  positions, the collisionless sector component keeps its
+  declared speed, and the dragged gas keeps a declared
+  retention fraction of its speed each step. Offset equals
+  mass fraction times separation and the offset ratio equals
+  the mass ratio. Separation, both offsets, and the centroid
+  attain every declared target in finite steps while the gas
+  stays below its stopping distance and attains it within
+  every tolerance. The centroid sits nearer the sector
+  component exactly when sector mass exceeds gas mass. Two
+  offsets identify ratio and fraction; one readout alone
+  cannot, proved as no-function obstructions. C19 foundation
+  is Greg D. Partin's construction, credited distinctly, not
+  a coauthor, no C19 result used. Candidate model only;
+  physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.ClusterCollisionOffset
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: ClusterCollisionOffset original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/cluster-collision-offset
+  license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed
+  and selected the model, and reviewed the result; Kai (AI)
+  wrote most of the Lean proofs and carried out the
+  formalization and pool port. Joe Bolle is responsible for
+  the submission, on branch
+  malahydeal/cluster-collision-offset of
+  malahydeal/lean-pool. Licenses distinct: this Lean source
+  Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
+  Partin MIT, credited distinctly, not a coauthor, no C19
+  result used. No added numbers: declared inputs only, all
+  else falls out of the known relations and dynamics.
+
+main_declarations:
+  - LeanPool.ClusterCollisionOffset.known_centroid_relations
+  - LeanPool.ClusterCollisionOffset.offset_sign_regimes
+  - LeanPool.ClusterCollisionOffset.evolution_closed_forms
+  - LeanPool.ClusterCollisionOffset.offset_evolution
+  - LeanPool.ClusterCollisionOffset.separation_attainment
+  - LeanPool.ClusterCollisionOffset.stopping_distance_attainment
+  - LeanPool.ClusterCollisionOffset.driven_attainment
+  - LeanPool.ClusterCollisionOffset.mass_dominance_regimes
+  - LeanPool.ClusterCollisionOffset.drag_regimes
+  - LeanPool.ClusterCollisionOffset.speed_regimes
+  - LeanPool.ClusterCollisionOffset.eventual_separation_growth
+  - LeanPool.ClusterCollisionOffset.identification_from_two_offsets
+  - LeanPool.ClusterCollisionOffset.identification_obstructions
+  - LeanPool.ClusterCollisionOffset.falsification_kill_criteria
+  - LeanPool.ClusterCollisionOffset.capstone_cluster_collision_offset
+
+main_results:
+  - declaration: LeanPool.ClusterCollisionOffset.known_centroid_relations
+    informal: >-
+      Known centroid relation: offset is mass fraction times separation, offsets sum to separation, offset ratio is mass ratio, centroid strictly between components.
+  - declaration: LeanPool.ClusterCollisionOffset.offset_sign_regimes
+    informal: >-
+      Offset sign regimes exact; nearer-component comparison decided by mass comparison and separation sign.
+  - declaration: LeanPool.ClusterCollisionOffset.evolution_closed_forms
+    informal: >-
+      Specified evolution closed forms: sector linear, gas geometric sum, separation and offset exact, gas below stopping distance, separation nonnegative and nondecreasing from equal starts.
+  - declaration: LeanPool.ClusterCollisionOffset.offset_evolution
+    informal: >-
+      Offset at every step is mass fraction of separation; offsets sum to separation; ratio is mass ratio; offset nonnegative and nondecreasing from equal starts.
+  - declaration: LeanPool.ClusterCollisionOffset.separation_attainment
+    informal: >-
+      Separation, both offsets, and lensing centroid exceed every declared target in finite steps.
+  - declaration: LeanPool.ClusterCollisionOffset.stopping_distance_attainment
+    informal: >-
+      Gas stays at or below stopping distance, attains it within every tolerance, speed falls below every tolerance.
+  - declaration: LeanPool.ClusterCollisionOffset.driven_attainment
+    informal: >-
+      Unique driven speed attains separation or offset target; unique positive sector mass attains declared mass fraction.
+  - declaration: LeanPool.ClusterCollisionOffset.mass_dominance_regimes
+    informal: >-
+      Centroid nearer sector exactly when sector mass exceeds gas mass, nearer gas exactly conversely, equidistant exactly at equal masses; fraction crosses one half at same boundary.
+  - declaration: LeanPool.ClusterCollisionOffset.drag_regimes
+    informal: >-
+      No drag linear separation and no equal-speed offset; full drag stops gas; partial drag stopping bound grows with retention; stronger drag never reduces separation.
+  - declaration: LeanPool.ClusterCollisionOffset.speed_regimes
+    informal: >-
+      Early separation sign is speed comparison; late separation positive under drag; stationary sector never ahead; stationary gas gives linear separation.
+  - declaration: LeanPool.ClusterCollisionOffset.eventual_separation_growth
+    informal: >-
+      Past some step separation strictly increases every step.
+  - declaration: LeanPool.ClusterCollisionOffset.identification_from_two_offsets
+    informal: >-
+      Two offsets identify mass ratio and fraction exactly, with uniqueness at fixed gas mass and separation.
+  - declaration: LeanPool.ClusterCollisionOffset.identification_obstructions
+    informal: >-
+      No function of both offsets returns sector mass; one offset cannot return ratio or fraction; initial offset and one separation readout identify nothing.
+  - declaration: LeanPool.ClusterCollisionOffset.falsification_kill_criteria
+    informal: >-
+      Kill criteria proved impossible: reversed offset, centroid outside interval, offset above separation, wrong ratio, gas above stopping distance.
+  - declaration: LeanPool.ClusterCollisionOffset.capstone_cluster_collision_offset
+    informal: >-
+      Capstone: centroid relations, closed forms, attainment, stopping tolerance, mass boundary, one-readout obstruction. Candidate only.
+
+tags:
+  - mathematical-physics
+  - gravitation
+  - interface
+  - falsification
+
+msc:
+  - 85A05
+  - 35L05
