@@ -1,0 +1,190 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Diffusion width interface: sigma squared is the intercept, slope exact"
+  description: >-
+    Exact rational candidate formalization. Declared coefficient,
+    width sigma, times, targets, interval bounds, step, scaling,
+    and tolerance; no added numbers. Known relation:
+    mean-squared displacement grows linearly in time with a
+    declared sharp coefficient absorbing known constants.
+    Candidate readout carries a constant intercept sigma squared
+    above sharp, fractional excess falls with time, two readouts
+    recover slope and squared width exactly while a single
+    readout cannot split coefficient, width, and time, interval
+    readouts force sharp bounds, with discrete walk and
+    accumulation closed forms, finite target crossing,
+    exact-arrival characterization, driven attainment,
+    obstructions, and kill criteria.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "On the motion of small particles suspended in a stationary liquid as required by the molecular-kinetic theory of heat"
+    authors: ["Albert Einstein"]
+    id: "https://doi.org/10.1002/andp.19053220806"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Cited for the qualitative Brownian-motion record and the
+      known linear mean-squared displacement relation only; no
+      measured value is used anywhere in the formalization.
+
+classification:
+  msc2020: ["60J60", "82C31"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Coefficient, width, times, targets, interval
+    bounds, step, scaling, and tolerance are declared inputs; no
+    values are assigned and no data is invented. The only known
+    relation used is linear growth of mean-squared displacement
+    in time. Whether a physical interface realizes the width
+    remains open; a single readout cannot split coefficient,
+    width, and time, slope and ratio cannot return width, and
+    signed width is invisible, all proved as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.DiffusionWidthInterface.intercept_exact"
+      file: "LeanPool/DiffusionWidthInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.readout_ordering"
+      file: "LeanPool/DiffusionWidthInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.target_time_exact"
+      file: "LeanPool/DiffusionWidthInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.ratio_closure_exact"
+      file: "LeanPool/DiffusionWidthInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.width_identification"
+      file: "LeanPool/DiffusionWidthInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.readout_threshold"
+      file: "LeanPool/DiffusionWidthInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.accumulation_exact"
+      file: "LeanPool/DiffusionWidthInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.interval_readout_bounds"
+      file: "LeanPool/DiffusionWidthInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.interval_width_bounds"
+      file: "LeanPool/DiffusionWidthInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.interval_common_width"
+      file: "LeanPool/DiffusionWidthInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.evolution_closed_form"
+      file: "LeanPool/DiffusionWidthInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.deviation_accumulation"
+      file: "LeanPool/DiffusionWidthInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.tolerance_attainment"
+      file: "LeanPool/DiffusionWidthInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.finite_arrival_obstruction"
+      file: "LeanPool/DiffusionWidthInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.driven_attainment"
+      file: "LeanPool/DiffusionWidthInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.step_regimes"
+      file: "LeanPool/DiffusionWidthInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.width_scaling_regimes"
+      file: "LeanPool/DiffusionWidthInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.degeneracy_obstruction"
+      file: "LeanPool/DiffusionWidthInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.falsification_kill_criteria"
+      file: "LeanPool/DiffusionWidthInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.capstone_diffusion_width_interface"
+      file: "LeanPool/DiffusionWidthInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT,
+    Brownian-motion record cited qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Exact rational arithmetic
+    throughout with no root or floating point; the coefficient
+    absorbs known constants and dimension factor and is
+    declared, not assigned, and squared width is carried so no
+    root is taken. The interface width and its intercept are
+    the candidate model being tested, not established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.DiffusionWidthInterface rather than a namespace.
+    Submission differs from Challenge only in proof terms and
+    underscore-prefixed hypothesis binder names. Imports lists
+    entry, core, and Submission, excluding Challenge, with the
+    canonical generated header. Branch
+    malahydeal/diffusion-width-interface.
