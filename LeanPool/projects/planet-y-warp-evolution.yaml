@@ -1,0 +1,209 @@
+slug: planet-y-warp-evolution
+
+title: "Planet Y warp evolution: specified tilt dynamics, classifier filtering, and attainment of evidence and discovery bars"
+
+summary: >-
+  Candidate only. No discovery claim. The warp is not robust. Exact rational
+  formalization of a specified discrete evolution of a declared Planet Y
+  warp state (tilt vector in a rational chart, deltaLogL accumulator under
+  the declared convention sigma^2 = 2*deltaLogL, sample count): one step
+  precesses and contracts the deviation from a declared forced plane, gains
+  one batch of deltaLogL, and grows the sample. The evolution has an exact
+  closed form, squared distance to the forced plane scales by
+  (retention^2)^t under unit precession, the forced plane is an exact
+  solution, the step is invertible, and strict retention contracts without
+  finite-time arrival. Finite-time attainment of the forced plane holds iff
+  the state started there or retention is zero with a step run; any target
+  tilt and either significance bar exactly are attained by explicit
+  constructions; attainment is not unique. Evidence and discovery attainment
+  are exact covering if-and-only-ifs, discovery implies evidence, bars 8
+  apart in deltaLogL units. On the declared 2026-12-26 record (2.714 sigma,
+  deltaLogL 3.68, n=46) one declared doubling batch attains evidence and not
+  discovery, three attain discovery, conditional on the declared gain.
+  Classifier filtering c^t*sigma never re-attains the candidate floor from
+  below, covering every declared independent tier (1.978 to 0.329 sigma,
+  SBDynT-like classifier, not official SBDynT, mismatch both ways). Revival
+  and kill criteria are disjoint and the declared record meets neither. Lean
+  source Apache-2.0 by Joe Bolle and Kai; Zenodo stress-test record
+  doi:10.5281/zenodo.25661461 Apache-2.0 and main paper
+  doi:10.5281/zenodo.24525538 CC BY 4.0 background, distinct records; Greg
+  D. Partin C19/c19-core MIT credited distinctly as background only, not a
+  coauthor, no C19 result used.
+
+branch: mathematical physics
+
+entry_module: LeanPool.PlanetYWarpEvolution
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
+  authors:
+    - Joe Bolle
+  doi: 10.5281/zenodo.25661461
+  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/planet-y-warp-evolution
+  github_repo: malahydeal/lean-pool
+  deposit_license: Apache-2.0
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  Joe Bolle directed the research, ran the reproduction, classification and
+  stress tests, selected the declared dynamics, and is responsible for the
+  submission. Kai, an AI system, produced the Lean formalization and
+  LeanPool port; no substantial human-written Lean proof is claimed, so
+  provenance is AI rather than mix. The Lean code is original work by Joe
+  Bolle and Kai under Apache-2.0. Declared paper inputs are cited to Siraj,
+  Chyba and Tremaine (2025), arXiv:2508.14156, doi:10.1093/mnrasl/slaf091;
+  no text, table, or code of that paper is reproduced. The main paper Zenodo
+  DOI 10.5281/zenodo.24525538 is CC BY 4.0, a distinct background record and
+  not the code license. Greg D. Partin's C19/c19-core is MIT-licensed and
+  credited as background only; Partin is not a coauthor, no C19 code is
+  imported or copied, and no C19 result is used.
+
+main_declarations:
+  - LeanPool.PlanetYWarpEvolution.evolve_closed_form
+  - LeanPool.PlanetYWarpEvolution.distance_to_forced_scales
+  - LeanPool.PlanetYWarpEvolution.forced_plane_exact_solution
+  - LeanPool.PlanetYWarpEvolution.step_invertible
+  - LeanPool.PlanetYWarpEvolution.contraction_strict_decrease
+  - LeanPool.PlanetYWarpEvolution.finite_time_attainment_iff
+  - LeanPool.PlanetYWarpEvolution.driven_attainment_constructions
+  - LeanPool.PlanetYWarpEvolution.attainment_nonunique
+  - LeanPool.PlanetYWarpEvolution.evidence_attainment_iff
+  - LeanPool.PlanetYWarpEvolution.discovery_attainment_iff
+  - LeanPool.PlanetYWarpEvolution.declared_doubling_attainment
+  - LeanPool.PlanetYWarpEvolution.classifier_filter_closed_form
+  - LeanPool.PlanetYWarpEvolution.classifier_no_reattainment
+  - LeanPool.PlanetYWarpEvolution.falsification_evolution_criteria
+  - LeanPool.PlanetYWarpEvolution.capstone_planet_y_warp_evolution
+
+main_results:
+
+  - declaration: LeanPool.PlanetYWarpEvolution.evolve_closed_form
+    informal: >-
+      Closed form of the specified evolution: after t steps the tilt
+      deviation is the initial deviation precessed t times and scaled by
+      retention^t, the deltaLogL accumulator has gained t batch gains, and
+      the sample has grown by t batches. Exact solution of the declared
+      dynamics; no real plane is asserted.
+
+  - declaration: LeanPool.PlanetYWarpEvolution.distance_to_forced_scales
+    informal: >-
+      With unit precession, squared chart distance to the forced plane
+      scales by exactly (retention^2)^t over t steps for every initial
+      state. Precession moves the deviation around the forced plane; only
+      retention shrinks it.
+
+  - declaration: LeanPool.PlanetYWarpEvolution.forced_plane_exact_solution
+    informal: >-
+      A state starting on the forced plane stays on it at every step while
+      accumulator and sample evolve by the closed forms.
+
+  - declaration: LeanPool.PlanetYWarpEvolution.step_invertible
+    informal: >-
+      For nonzero retention and unit precession the explicit inverse step
+      undoes one specified step and is undone by it, tilt and accumulator
+      unconditionally and sample under the stated batch hypothesis. Distinct
+      initial tilts never merge.
+
+  - declaration: LeanPool.PlanetYWarpEvolution.contraction_strict_decrease
+    informal: >-
+      For unit precession and retention in (0,1), a state off the forced
+      plane moves strictly closer at every step, squared distance stays
+      positive at every finite time, and the one-step ratio is exactly
+      retention^2. Approach is strict; arrival does not happen.
+
+  - declaration: LeanPool.PlanetYWarpEvolution.finite_time_attainment_iff
+    informal: >-
+      With unit precession the evolved tilt equals the forced plane after t
+      steps iff the state started there, or retention is zero and at least
+      one step has run. Nonzero retention off-plane never attains in finite
+      time.
+
+  - declaration: LeanPool.PlanetYWarpEvolution.driven_attainment_constructions
+    informal: >-
+      Explicit constructions: any target tilt attained after any prescribed
+      steps by the un-contracted, un-precessed initial state; explicit batch
+      gains attaining the evidence and discovery bars exactly after any
+      prescribed positive number of batches, differing by exactly 8/t. The
+      gains name what would be needed, not what any survey delivers.
+
+  - declaration: LeanPool.PlanetYWarpEvolution.attainment_nonunique
+    informal: >-
+      The same target tilt is attained at the same time by two initial
+      states whose accumulators differ by exactly 1, and the evidence bar is
+      attained both by the exact gain and by twice it with a different
+      evolved accumulator. Attainment does not fingerprint a history.
+
+  - declaration: LeanPool.PlanetYWarpEvolution.evidence_attainment_iff
+    informal: >-
+      Evidence (3 sigma, deltaLogL 9/2) is attained after t batches iff
+      accumulated gain covers the shortfall; non-positive gain from below
+      never attains; attainment persists under non-negative gain. Declared
+      shortfall exactly 41/50.
+
+  - declaration: LeanPool.PlanetYWarpEvolution.discovery_attainment_iff
+    informal: >-
+      Discovery (5 sigma, deltaLogL 25/2) is attained after t batches iff
+      accumulated gain covers the discovery shortfall; discovery implies
+      evidence; bars differ by exactly 8; declared discovery shortfall
+      441/50, over ten times the evidence shortfall.
+
+  - declaration: LeanPool.PlanetYWarpEvolution.declared_doubling_attainment
+    informal: >-
+      Conditional on the declared doubling gain: declared state candidate-
+      level below evidence; one batch deltaLogL 184/25 attains evidence not
+      discovery, sample 92; two batches 276/25 below discovery, sample 138;
+      three batches 368/25 attains discovery, sample 184. Declared scenario,
+      not a forecast. No discovery claimed.
+
+  - declaration: LeanPool.PlanetYWarpEvolution.classifier_filter_closed_form
+    informal: >-
+      Classifier filtering at declared retention c in [0,1]: after t steps a
+      reading sigma becomes exactly c^t * sigma, never grows, never goes
+      negative, weakly decreases each step, and floor attainment is exactly
+      2 <= c^t * sigma.
+
+  - declaration: LeanPool.PlanetYWarpEvolution.classifier_no_reattainment
+    informal: >-
+      A below-floor reading filtered further at any retention in [0,1] stays
+      below the floor at every later time. Every declared independent tier
+      (1.978, 1.608, 1.156, 0.63, 0.329 sigma) is already below the floor,
+      so none re-attains candidate level under further filtering. Classifier
+      is SBDynT-like, not official SBDynT; mismatch both ways; the paper is
+      not refuted.
+
+  - declaration: LeanPool.PlanetYWarpEvolution.falsification_evolution_criteria
+    informal: >-
+      Declared revival (evidence attained, alignment positive) and kill
+      (accumulator below 1/2) criteria are disjoint; the declared record
+      meets neither; wrong-direction states never revive under the stated
+      hypotheses; killed states stay killed under non-positive gain; every
+      declared tier is below the floor. No non-detection exclusion claimed.
+
+  - declaration: LeanPool.PlanetYWarpEvolution.capstone_planet_y_warp_evolution
+    informal: >-
+      Capstone fence: declared state candidate-level below evidence and
+      discovery; one doubling batch attains evidence not discovery, three
+      attain discovery, conditional on declared gain; declared tiers below
+      floor and never re-attain under filtering; off-plane state with
+      nonzero retention never attains the forced plane in finite time;
+      revival and kill disjoint and declared record meets neither. Candidate
+      only, warp not robust, no discovery, naming, or priority claim.
+
+tags:
+  - mathematical-physics
+  - planetary-science
+  - discrete-dynamics
+  - attainment
+
+msc:
+  - 85A04
+  - 62F03
