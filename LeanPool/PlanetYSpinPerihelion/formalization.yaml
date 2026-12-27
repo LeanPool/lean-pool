@@ -149,3 +149,25 @@ status:
       file: "LeanPool/PlanetYSpinPerihelion/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "ai-generated"
+      tools:
+        - name: "ChatGPT"
+          model: "GPT-5.6 Sol"
+          url: "https://chatgpt.com"
+      scope: >-
+        AI-generated formalization: direction by Joe Bolle, proofs by Kai.
+        Candidate only; no discovery claim, and the warp is not claimed
+        robust. Known data only, with no added numbers. Greg D. Partin is
+        credited distinctly for the wider programme's C19 lattice
+        foundation; he is not a coauthor here, and no C19 code or result
+        is imported, copied, or used.
+review:
+  status: "ai-generated"
+  reviewers: []
+  note: >-
+    AI-generated under Joe Bolle's direction, with proofs by Kai.
+    Candidate only; no discovery claim, and the warp is not claimed
+    robust.
