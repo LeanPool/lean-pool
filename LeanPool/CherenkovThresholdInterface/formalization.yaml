@@ -1,0 +1,214 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Cherenkov threshold interface: width-softened index excess"
+  description: >-
+    A rational candidate model for width-dependent Cherenkov readouts. The optical
+    threshold for a speed fraction beta in (0,1) is beta*n > 1. The model takes
+    n = 1 + e*H/(H+sigma), a softened index with scale H, width sigma and sharp
+    excess e. Above threshold, the emitted Frank–Tamm factor is 1 - 1/(beta*n)^2
+    and the cone cosine squared is 1/(beta*n)^2. At and below threshold the
+    emitted factor is zero and the cone is absent; the signed formulas remain
+    threshold diagnostics. A positive emitted yield identifies width at fixed
+    scale, excess and speed. A widening ramp eventually stops emitting and
+    its cumulative emitted yield then stays constant. The increasing bounded
+    speed ramp eventually emits, while affine speed-ramp sums are algebraic
+    outside the physical speed interval. The project also gives exact threshold
+    and load inversion and interval bounds. At positive scale and with nonnegative
+    layer widths, the residual-free finite-layer balance derives the softened index.
+    With nonnegative independent residual budgets summing to at most H*e, the model
+    gives the exact attainable optical threshold interval.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "CherenkovThresholdInterface original signed-diagnostic Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/ca4675b6989bc7153ccaf55e56466a9c1d3ef2af/LeanPool/CherenkovThresholdInterface"
+    type: "original-proof"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Pinned implementation of the signed-diagnostic model. This port adds the
+      dark and emitting cone and yield clauses in cone_yield_exact, positive
+      emitted-yield identification in width_identification, the emitted plateau
+      in ramp_evolution, the fixed-speed emitted sum in accumulation_exact, and
+      the sharp-medium emission clause in capstone_cherenkov_threshold_interface.
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "Passage of Particles Through Matter"
+    authors: ["D. E. Groom", "S. R. Klein"]
+    id: "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-passage-particles-matter.pdf#page=33"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Particle Data Group, Review of Particle Physics, 2025 update, Section 34.7.1,
+      equations 34.41, 34.43 and 34.44. The optical formulas apply where beta*n exceeds
+      one. The Lean model takes the width-softened index as an additional assumption
+      and omits measured inputs and multiplicative photon-yield factors.
+
+classification:
+  msc2020: ["78A40"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Scale, width, sharp excess, beta, targets, interval
+    bounds, ramp starts and increments, scaling, and tolerance are
+    declared inputs; no values are assigned and no data is invented.
+    The only known relation used is the Cherenkov threshold, cone,
+    and yield factor relation. Whether a physical interface realizes
+    the width-softened index excess remains open; a single readout
+    across systems cannot return width, proved as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.CherenkovThresholdInterface.profile_exact"
+      file: "LeanPool/CherenkovThresholdInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.threshold_regime_exact"
+      file: "LeanPool/CherenkovThresholdInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.width_elimination_exact"
+      file: "LeanPool/CherenkovThresholdInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.cone_yield_exact"
+      file: "LeanPool/CherenkovThresholdInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.cross_readout_consistency"
+      file: "LeanPool/CherenkovThresholdInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.width_identification"
+      file: "LeanPool/CherenkovThresholdInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.monotonicity_exact"
+      file: "LeanPool/CherenkovThresholdInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.interval_readout_bounds"
+      file: "LeanPool/CherenkovThresholdInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.interval_width_bounds"
+      file: "LeanPool/CherenkovThresholdInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.interval_common_width"
+      file: "LeanPool/CherenkovThresholdInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.ramp_evolution"
+      file: "LeanPool/CherenkovThresholdInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.accumulation_exact"
+      file: "LeanPool/CherenkovThresholdInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.tolerance_attainment"
+      file: "LeanPool/CherenkovThresholdInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.finite_arrival_obstruction"
+      file: "LeanPool/CherenkovThresholdInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.driven_attainment"
+      file: "LeanPool/CherenkovThresholdInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.width_regimes"
+      file: "LeanPool/CherenkovThresholdInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.scaling_regimes"
+      file: "LeanPool/CherenkovThresholdInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.degeneracy_obstruction"
+      file: "LeanPool/CherenkovThresholdInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.falsification_kill_criteria"
+      file: "LeanPool/CherenkovThresholdInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.capstone_cherenkov_threshold_interface"
+      file: "LeanPool/CherenkovThresholdInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.layer_balance_zero"
+      file: "LeanPool/CherenkovThresholdInterface/LayerBalance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.layer_excess_range"
+      file: "LeanPool/CherenkovThresholdInterface/LayerBalance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.layer_threshold_range"
+      file: "LeanPool/CherenkovThresholdInterface/LayerBalance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT,
+    the optical reference supplies the conventional law.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Exact rational arithmetic
+    throughout, no root and no floating point. The
+    width-softened index excess is the candidate model being
+    tested, not established physics. The finite-layer transmission balance
+    and independently bounded residuals are additional model assumptions
+    introduced in this port.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.CherenkovThresholdInterface rather than a
+    namespace. The paired files export identical statements with identical
+    binders. Submission replaces each Challenge proof with a theorem identifier. Imports lists entry, core, and Submission,
+    excluding Challenge, with the canonical generated
+    header. Branch malahydeal/cherenkov-threshold-interface.
