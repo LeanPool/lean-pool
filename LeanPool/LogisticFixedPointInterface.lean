@@ -49,11 +49,12 @@ MSC: 37E05, 92D25
 The update uses the classical logistic map studied by Robert M. May
 (DOI 10.1038/261459a0) with a width-dependent effective parameter.
 The frozen results classify the nonzero fixed point, including local
-repulsion above parameter three. The width-ramp result bounds the error
-of the time-dependent orbit relative to its moving fixed point.
+repulsion above parameter three. The width-ramp result keeps an orbit that starts inside a uniformly
+contracting moving tube inside it when the drift fits the contraction margin.
+It bounds the error relative to the moving fixed point.
 For known positive parameters, the interval results give sharp
 width bounds from ordered positive readout bands.
 
 The project card and formalization manifest record the pinned original
-Lean source and the background works.
+Lean source, the reviewed tracking proof, and prior attenuation results.
 -/

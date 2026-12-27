@@ -118,7 +118,7 @@ theorem effR_R_scaling {R H sigma k : Rat}
   grind
 
 theorem scaling_regimes {R H sigma k x : Rat}
-    (_hR : 0 < R) (hH : 0 < H) (hs : 0 ≤ sigma)
+    (hH : 0 < H) (hs : 0 ≤ sigma)
     (hk : 0 < k) :
     effR R (k * H) (k * sigma) = effR R H sigma
       ∧ xStar R (k * H) (k * sigma) = xStar R H sigma

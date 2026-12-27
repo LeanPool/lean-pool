@@ -9,11 +9,12 @@ project:
     with positive R and H and nonnegative width σ. At fixed width, the
     positive fixed point is locally attracting for effective parameter
     between one and three and locally repelling above three. Orbits in
-    [0,1] decay below parameter one. A sampled width ramp may skip the
-    attracting band. On a finite ramp segment with uniform local
-    contraction, the actual time-dependent orbit stays near the moving
-    fixed point when the step drift fits the contraction margin. Its error
-    has a geometric initial term and an explicit drift term. With R and H
+    [0,1] decay below parameter one. At positive ramp step, width samples
+    eventually exceed both thresholds. On a finite ramp
+    segment with uniform local contraction, an orbit starting inside
+    the moving tube remains within it when the step drift fits the
+    contraction margin. Its error has a geometric initial term and an explicit
+    drift term. With R and H
     known, an ordered fixed-point band 0 < lo ≤ hi < 1 with lo at most the
     zero-width fixed point gives sharp nonnegative bounds by affine
     inversion. A width known to produce a readout in that band lies
@@ -30,7 +31,29 @@ sources:
     type: "software"
     relationship: "other"
     license: "Apache-2.0"
-    note: "Original submitted Lean source, pinned at the reviewed revision."
+    note: "Original pre-review Lean source."
+  - title: "Reviewed LogisticFixedPointInterface Lean revision"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/blob/d4cb8c4311ee6ed45b76ffab5297b93520cdf0ab/LeanPool/LogisticFixedPointInterface/Evolution.lean"
+    type: "software"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: "The review revision introducing width_ramp_tracks_fixed_point, proved by Codex."
+  - title: "ColdFrontMeasured attenuation formalization"
+    id: "https://github.com/LeanPool/lean-pool/blob/c3b854b650bec2483ae0636f910387cc20a8a0ad/LeanPool/ColdFrontMeasured/Attenuation.lean"
+    type: "software"
+    relationship: "adapts"
+    note: >-
+      The single-readout width obstruction and unique attainment are
+      derived by rescaling the pooled attenuation results.
+  - title: "Mathlib discrete Grönwall inequality"
+    id: "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/ODE/DiscreteGronwall.lean"
+    type: "software"
+    relationship: "background"
+    note: >-
+      The geometric error estimate is the constant-rate case of
+      discrete_gronwall_prod_general. The logistic proof establishes
+      the moving-tube invariance and computes its per-step drift.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -68,10 +91,10 @@ status:
     model only. Sharp parameter, scale, width, targets, interval
     bounds, ramp starts and steps, scaling, tolerance, and basin
     data are declared inputs; no values are assigned and no data
-    is invented. The only known relation used is the logistic
-    map. Whether a physical interface realizes the softened
-    parameter remains open; no single readout across systems
-    returns width, proved as obstructions.
+    is invented. The classical relation is the logistic map. The
+    width-dependent parameter is a candidate model. The static
+    attainment and identifiability claims reuse pooled attenuation,
+    and the moving-orbit theorem is the dynamic contribution.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

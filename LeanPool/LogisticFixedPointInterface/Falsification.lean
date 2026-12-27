@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 public import LeanPool.LogisticFixedPointInterface.Basic
 public import LeanPool.LogisticFixedPointInterface.Interval
+import LeanPool.ColdFrontMeasured.Attenuation
 
 /-! # Logistic fixed-point interface: degeneracy and kills
 
@@ -18,41 +19,59 @@ point above sharp or at or above one, a multiplier
 below sharp or at or above two, an effective
 parameter above sharp or at or below zero, a
 fixed-point-multiplier pair off the consistency
-relation, a third-system readout mismatch, and
-disjoint recovered intervals each kill the
-candidate with errors included. Mismatch kills, no
-refit. Candidate model only.
+relation, and disjoint recovered intervals each exclude the corresponding
+candidate. A fixed-point readout excludes a supplied candidate width when
+its recovered width differs. The single-readout obstruction is derived
+from `LeanPool.ColdFrontMeasured.attenuation_not_identifiable`.
 -/
 
 namespace LeanPool.LogisticFixedPointInterface
 
 public section
 
+theorem witness_effR_left : effR 4 1 0 = 4 :=
+  effR_zero (by decide)
+
+theorem witness_effR_right : effR 8 1 1 = 4 := by unfold effR; grind
+
 theorem witness_xStar_left : xStar 4 1 0 = 3 / 4 := by
-  rw [xStar_zero (by grind : (0 : Rat) < 1)]
-  unfold sharpFixed; grind
+  rw [xStar_eq, witness_effR_left]
+  grind
 
 theorem witness_xStar_right : xStar 8 1 1 = 3 / 4 := by
-  rw [xStar_eq]
-  have h : effR 8 1 1 = 4 := by
-    unfold effR; grind
-  rw [h]; grind
+  rw [xStar_eq, witness_effR_right]
+  grind
 
 theorem witness_mult_left : multOf 4 1 0 = -2 := by
-  rw [multOf_zero (by grind : (0 : Rat) < 1)]
-  unfold sharpMult; grind
+  unfold multOf
+  rw [witness_effR_left]
+  grind
 
 theorem witness_mult_right : multOf 8 1 1 = -2 := by
   unfold multOf
-  have h : effR 8 1 1 = 4 := by
-    unfold effR; grind
-  rw [h]; grind
+  rw [witness_effR_right]
+  grind
 
-theorem witness_effR_left : effR 4 1 0 = 4 :=
-  effR_zero (by grind)
-
-theorem witness_effR_right : effR 8 1 1 = 4 := by
-  unfold effR; grind
+private theorem no_effR_width_inverse :
+    ¬ ∃ f : Rat → Rat, ∀ R H sigma : Rat,
+      0 < R → 0 < H → 0 ≤ sigma → f (effR R H sigma) = sigma := by
+  rintro ⟨recover, hrecover⟩
+  have hleft : effR (ColdFrontMeasured.bounceOf 2) 1 (1 / 3) =
+      ColdFrontMeasured.rEff 2 (1 / 3) := by
+    unfold effR ColdFrontMeasured.rEff ColdFrontMeasured.atten ColdFrontMeasured.bounceOf
+    grind
+  have hright : effR (ColdFrontMeasured.bounceOf 3) 1 1 =
+      ColdFrontMeasured.rEff 3 1 := by
+    unfold effR ColdFrontMeasured.rEff ColdFrontMeasured.atten ColdFrontMeasured.bounceOf
+    grind
+  obtain ⟨hleftRead, hrightRead, _, hWidth⟩ := ColdFrontMeasured.attenuation_not_identifiable
+  have hleftRecover := hrecover _ 1 (1 / 3) (by unfold ColdFrontMeasured.bounceOf; grind : 0 < ColdFrontMeasured.bounceOf 2)
+    (by decide) (by grind)
+  have hrightRecover := hrecover _ 1 1 (by unfold ColdFrontMeasured.bounceOf; grind : 0 < ColdFrontMeasured.bounceOf 3)
+    (by decide) (by grind)
+  rw [hleft, hleftRead] at hleftRecover
+  rw [hright, hrightRead] at hrightRecover
+  exact hWidth (hleftRecover.symm.trans hrightRecover)
 
 theorem degeneracy_obstruction :
     (¬ ∃ f : Rat → Rat, ∀ R H sigma : Rat,
@@ -64,25 +83,11 @@ theorem degeneracy_obstruction :
       ∧ (¬ ∃ f : Rat → Rat, ∀ R H sigma : Rat,
           0 < R → 0 < H → 0 ≤ sigma →
           f (effR R H sigma) = sigma) := by
-  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩
-  · obtain ⟨f, hf⟩ := h
-    have h0 := hf 4 1 0 (by grind) (by grind) (by grind)
-    have h1 := hf 8 1 1 (by grind) (by grind) (by grind)
-    rw [witness_xStar_left] at h0
-    rw [witness_xStar_right] at h1
-    grind
-  · obtain ⟨f, hf⟩ := h
-    have h0 := hf 4 1 0 (by grind) (by grind) (by grind)
-    have h1 := hf 8 1 1 (by grind) (by grind) (by grind)
-    rw [witness_mult_left] at h0
-    rw [witness_mult_right] at h1
-    grind
-  · obtain ⟨f, hf⟩ := h
-    have h0 := hf 4 1 0 (by grind) (by grind) (by grind)
-    have h1 := hf 8 1 1 (by grind) (by grind) (by grind)
-    rw [witness_effR_left] at h0
-    rw [witness_effR_right] at h1
-    grind
+  refine ⟨?_, ?_, no_effR_width_inverse⟩
+  · rintro ⟨recover, hrecover⟩
+    exact no_effR_width_inverse ⟨fun parameter => recover (fixedPt parameter), hrecover⟩
+  · rintro ⟨recover, hrecover⟩
+    exact no_effR_width_inverse ⟨fun parameter => recover (2 - parameter), hrecover⟩
 
 theorem falsification_kill_criteria {R H sigma : Rat}
     (hR : 0 < R) (hH : 0 < H) (hs : 0 ≤ sigma) :
@@ -144,7 +149,7 @@ theorem capstone_logistic_fixed_point_interface
           ∧ multOf R H sigma < -1)
       ∧ (sigma3 R H < sigma → sigma < sigma1 R H →
           1 < effR R H sigma ∧ effR R H sigma < 3
-            ∧ absRat (multOf R H sigma) < 1
+            ∧ Rat.abs (multOf R H sigma) < 1
             ∧ 0 < xStar R H sigma)
       ∧ (sigma1 R H < sigma → effR R H sigma < 1
           ∧ xStar R H sigma < 0 ∧ 1 < multOf R H sigma)
@@ -155,14 +160,14 @@ theorem capstone_logistic_fixed_point_interface
           f (xStar R' H' sigma') = sigma') := by
   have hR0 : (0 : Rat) < R := by grind
   refine ⟨sigma3_pos hH hR, sigma3_lt_sigma1 hH hR,
-    fun h => ⟨(overstable_iff hR0 hH hs).mpr h,
+    fun h => ⟨(overstable_iff hH hs).mpr h,
       (multOf_lt_neg_one_iff hR0 hH hs).mpr h⟩,
     fun h3 h1 => by
       have hstable := (stable_iff hR0 hH hs).mpr ⟨h3, h1⟩
       exact ⟨hstable.1, hstable.2,
         (absMult_lt_one_iff hR0 hH hs).mpr ⟨h3, h1⟩,
         (xStar_pos_iff hR0 hH hs).mpr h1⟩,
-    fun h => ⟨(extinction_iff hR0 hH hs).mpr h,
+    fun h => ⟨(extinction_iff hH hs).mpr h,
       (xStar_neg_iff hR0 hH hs).mpr h,
       (multOf_gt_one_iff hR0 hH hs).mpr h⟩,
     recSigmaX_xStar hR0 hH hs,

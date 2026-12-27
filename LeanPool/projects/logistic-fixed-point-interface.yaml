@@ -7,11 +7,12 @@ summary: >-
   with positive R and H and nonnegative width σ. At fixed width, the
   positive fixed point is locally attracting for effective parameter
   between one and three and locally repelling above three. Orbits in
-  [0,1] decay below parameter one. A sampled width ramp may skip the
-  attracting band. On a finite ramp segment with uniform local
-  contraction, the actual time-dependent orbit stays near the moving
-  fixed point when the step drift fits the contraction margin. Its error
-  has a geometric initial term and an explicit drift term. With R and H
+  [0,1] decay below parameter one. At positive ramp step, width samples
+  eventually exceed both thresholds. On a finite ramp
+  segment with uniform local contraction, an orbit starting inside
+  the moving tube remains within it when the step drift fits the
+  contraction margin. Its error has a geometric initial term and an explicit
+  drift term. With R and H
   known, an ordered fixed-point band 0 < lo ≤ hi < 1 with lo at most the
   zero-width fixed point gives sharp nonnegative bounds by affine
   inversion. A width known to produce a readout in that band lies
@@ -126,13 +127,14 @@ main_results:
       from the nonzero fixed point above parameter three
   - declaration: LeanPool.LogisticFixedPointInterface.width_ramp_evolution
     informal: >-
-      width samples pass the two ordered thresholds in finite time;
-      the crossings may occur at one step, skipping the stable band
+      at positive ramp step, width samples eventually exceed each
+      threshold and remain above it
   - declaration: LeanPool.LogisticFixedPointInterface.width_ramp_tracks_fixed_point
     informal: >-
-      when each update contracts in a tube and drift fits the contraction
-      margin, the width-driven orbit stays within that tube; its tracking
-      error is bounded by the geometric initial error and accumulated drift
+      if the orbit starts inside the moving tube, each update contracts
+      uniformly, and drift fits the contraction margin, the width-driven
+      orbit remains in the tube. Its tracking error has a geometric
+      initial term and an explicit accumulated drift term
   - declaration: LeanPool.LogisticFixedPointInterface.invariant_and_accumulation
     informal: >-
       unit interval invariant up to parameter four with escape witness
@@ -148,8 +150,9 @@ main_results:
       two at finite width; sharp values exactly at zero width
   - declaration: LeanPool.LogisticFixedPointInterface.driven_attainment
     informal: >-
-      driven parameter, fixed-point, and multiplier targets attained
-      uniquely inside their true feasible ranges
+      given jointly feasible effective-parameter, fixed-point, and
+      multiplier targets with a strictly positive fixed-point target,
+      each readout is attained at a unique nonnegative width
   - declaration: LeanPool.LogisticFixedPointInterface.width_regimes
     informal: >-
       zero width sharp, scale width halves parameter, double scale
@@ -157,18 +160,20 @@ main_results:
   - declaration: LeanPool.LogisticFixedPointInterface.scaling_regimes
     informal: >-
       joint scale-width scaling leaves readouts invariant while
-      critical and recovered widths scale; sharp-parameter scaling
-      exact
+      both critical widths and the width recovered from a fixed-point
+      readout scale. The sharp parameter has a separate scaling law
   - declaration: LeanPool.LogisticFixedPointInterface.degeneracy_obstruction
     informal: >-
       no single fixed-point, multiplier, or parameter readout across
-      systems returns width, by explicit witness pairs
+      systems returns width. The obstruction is derived from the
+      pooled ColdFrontMeasured attenuation collision
   - declaration: LeanPool.LogisticFixedPointInterface.falsification_kill_criteria
     informal: >-
       kill criteria exact: fixed point above sharp or at or above one,
       multiplier below sharp or at or above two, parameter out of
-      range, fixed-point-multiplier mismatch, third-system mismatch,
-      disjoint recovered intervals
+      range, a fixed-point and multiplier inconsistency, and disjoint
+      recovered intervals. A fixed-point readout excludes the supplied
+      candidate width if its recovered width differs
   - declaration: LeanPool.LogisticFixedPointInterface.capstone_logistic_fixed_point_interface
     informal: >-
       capstone conjunction: two critical widths ordered, overstable

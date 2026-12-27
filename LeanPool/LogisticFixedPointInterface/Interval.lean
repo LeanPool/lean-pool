@@ -111,15 +111,14 @@ theorem endpoint_lo_attained {R H lo hi : Rat}
     rw [recSigmaX_eq_mul hR]; grind
 
 theorem endpoint_hi_attained {R H lo hi : Rat}
-    (_hR : 0 < R) (_hH : 0 < H) (hlo : 0 < lo)
+    (hlo : 0 < lo)
     (hle : lo ≤ hi) (hfeas : lo ≤ sharpFixed R) :
     ∃ t : Rat, lo ≤ t ∧ t ≤ hi ∧ 0 < t
       ∧ t ≤ sharpFixed R ∧ recSigmaX R H t = recHi R H lo := by
   exact ⟨lo, by grind, hle, hlo, hfeas, rfl⟩
 
 theorem every_width_between {R H lo hi w : Rat}
-    (hR : 0 < R) (hH : 0 < H) (_hle : lo ≤ hi)
-    (_hfeas : lo ≤ sharpFixed R)
+    (hR : 0 < R) (hH : 0 < H)
     (hw1 : recLo R H hi ≤ w) (hw2 : w ≤ recHi R H lo) :
     ∃ t : Rat, lo ≤ t ∧ t ≤ hi ∧ 0 ≤ w
       ∧ recSigmaX R H t = w ∧ t = xStar R H w := by
@@ -165,9 +164,9 @@ theorem interval_readout_bounds {R H sigma lo hi : Rat}
     fun hhi => span_exact hR hH hhi,
     fun hhi => recLo_eq_zero_of_sharp_lt hR hH hhi,
     endpoint_lo_attained hR hH hlo hle hfeas,
-    endpoint_hi_attained hR hH hlo hle hfeas,
+    endpoint_hi_attained hlo hle hfeas,
     fun w hw1 hw2 =>
-      every_width_between hR hH hle hfeas hw1 hw2,
+      every_width_between hR hH hw1 hw2,
     hfeas, hlo, hhi1⟩
 
 /-! ## Width-interval trapping -/
@@ -185,7 +184,7 @@ theorem interval_width_bounds {R H sigma a b : Rat}
           ∧ multOf R H sigma < -1)
       ∧ (sigma3 R H < a → b < sigma1 R H →
           1 < effR R H sigma ∧ effR R H sigma < 3
-            ∧ absRat (multOf R H sigma) < 1)
+            ∧ Rat.abs (multOf R H sigma) < 1)
       ∧ (sigma1 R H < a → effR R H sigma < 1
           ∧ xStar R H sigma < 0) := by
   have hs : (0 : Rat) ≤ sigma := by grind
@@ -194,14 +193,14 @@ theorem interval_width_bounds {R H sigma a b : Rat}
     multOf_mono hR hH ha h1, multOf_mono hR hH hs h2,
     fun hb => ⟨?_, ?_⟩, fun ha3 hb1 => ?_,
     fun ha1 => ⟨?_, ?_⟩⟩
-  · exact (overstable_iff hR hH hs).mpr (by grind)
+  · exact (overstable_iff hH hs).mpr (by grind)
   · exact (multOf_lt_neg_one_iff hR hH hs).mpr (by grind)
   · have hstable := (stable_iff hR hH hs).mpr
       ⟨by grind, by grind⟩
     have habs := (absMult_lt_one_iff hR hH hs).mpr
       ⟨by grind, by grind⟩
     exact ⟨hstable.1, hstable.2, habs⟩
-  · exact (extinction_iff hR hH hs).mpr (by grind)
+  · exact (extinction_iff hH hs).mpr (by grind)
   · exact (xStar_neg_iff hR hH hs).mpr (by grind)
 
 /-! ## Common width across two systems -/

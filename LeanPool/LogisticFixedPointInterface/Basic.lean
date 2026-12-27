@@ -5,6 +5,10 @@ Authors: Joe Bolle, Kai
 -/
 
 module
+
+import Mathlib.Algebra.Field.Rat
+import TauCeti.Algebra.Field.LinearFractional
+
 /-! # Logistic fixed points at a prescribed width
 
 The classical logistic map `f(x) = r * x * (1 - x)` has fixed points `0`
@@ -53,13 +57,6 @@ theorem div_le_div_of_pos {a b c d : Rat} (hb : 0 < b)
     have hdne : d ≠ 0 := by grind
     grind
   rw [e, le_div_iff_of_pos hd]
-
-theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by simp
-    rw [h]; grind
 
 theorem nat_cast_succ (k : Nat) :
     (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by simp
@@ -121,72 +118,61 @@ theorem mul_lt_mul_of_pos {a b c d : Rat} (ha : 0 < a)
 
 /-! ## Absolute value on rationals -/
 
-/-- Absolute value of a rational, as max of `a` and `-a`. -/
-@[expose] def absRat (a : Rat) : Rat := max a (-a)
+/-- Compatibility name for the core rational absolute value. -/
+abbrev absRat := Rat.abs
 
-theorem absRat_nonneg (a : Rat) : 0 ≤ absRat a := by
-  unfold absRat; grind
+theorem le_absRat (a : Rat) : a ≤ Rat.abs a := by
+  by_cases ha : 0 ≤ a
+  · rw [Rat.abs_of_nonneg ha]
+  · rw [Rat.abs_of_nonpos (by grind : a ≤ 0)]
+    grind
 
-theorem le_absRat (a : Rat) : a ≤ absRat a := by
-  unfold absRat; grind
-
-theorem neg_le_absRat (a : Rat) : -a ≤ absRat a := by
-  unfold absRat; grind
+theorem neg_le_absRat (a : Rat) : -a ≤ Rat.abs a := by
+  simpa using le_absRat (-a)
 
 theorem absRat_le_iff {a b : Rat} :
-    absRat a ≤ b ↔ -b ≤ a ∧ a ≤ b := by
-  unfold absRat
-  constructor <;> intro h <;> grind
+    Rat.abs a ≤ b ↔ -b ≤ a ∧ a ≤ b := by
+  by_cases ha : 0 ≤ a
+  · rw [Rat.abs_of_nonneg ha]
+    grind
+  · rw [Rat.abs_of_nonpos (by grind : a ≤ 0)]
+    grind
 
 theorem absRat_lt_iff {a b : Rat} :
-    absRat a < b ↔ -b < a ∧ a < b := by
-  unfold absRat
-  constructor <;> intro h <;> grind
-
-theorem absRat_of_nonneg {a : Rat} (ha : 0 ≤ a) :
-    absRat a = a := by
-  unfold absRat; grind
-
-theorem absRat_of_nonpos {a : Rat} (ha : a ≤ 0) :
-    absRat a = -a := by
-  unfold absRat; grind
-
-theorem absRat_pos_of_ne {a : Rat} (ha : a ≠ 0) :
-    0 < absRat a := by
-  have h := absRat_nonneg a
-  by_cases he : absRat a = 0
-  · have h1 := le_absRat a
-    have h2 := neg_le_absRat a
+    Rat.abs a < b ↔ -b < a ∧ a < b := by
+  by_cases ha : 0 ≤ a
+  · rw [Rat.abs_of_nonneg ha]
     grind
-  · grind
+  · rw [Rat.abs_of_nonpos (by grind : a ≤ 0)]
+    grind
 
 theorem absRat_mul (a b : Rat) :
-    absRat (a * b) = absRat a * absRat b := by
+    Rat.abs (a * b) = Rat.abs a * Rat.abs b := by
   by_cases ha : 0 ≤ a <;> by_cases hb : 0 ≤ b
-  · rw [absRat_of_nonneg (Rat.mul_nonneg ha hb),
-      absRat_of_nonneg ha, absRat_of_nonneg hb]
+  · rw [Rat.abs_of_nonneg (Rat.mul_nonneg ha hb),
+      Rat.abs_of_nonneg ha, Rat.abs_of_nonneg hb]
   · have h : a * b ≤ 0 := by
       have hh := Rat.mul_nonneg ha (show (0 : Rat) ≤ -b by grind)
       grind
-    rw [absRat_of_nonpos h, absRat_of_nonneg ha,
-      absRat_of_nonpos (by grind : b ≤ 0)]
+    rw [Rat.abs_of_nonpos h, Rat.abs_of_nonneg ha,
+      Rat.abs_of_nonpos (by grind : b ≤ 0)]
     grind
   · have h : a * b ≤ 0 := by
       have hh := Rat.mul_nonneg (show (0 : Rat) ≤ -a by grind) hb
       grind
-    rw [absRat_of_nonpos h, absRat_of_nonpos (by grind : a ≤ 0),
-      absRat_of_nonneg hb]
+    rw [Rat.abs_of_nonpos h, Rat.abs_of_nonpos (by grind : a ≤ 0),
+      Rat.abs_of_nonneg hb]
     grind
   · have h : (0 : Rat) ≤ a * b := by
       have hh := Rat.mul_nonneg (show (0 : Rat) ≤ -a by grind)
         (show (0 : Rat) ≤ -b by grind)
       grind
-    rw [absRat_of_nonneg h, absRat_of_nonpos (by grind : a ≤ 0),
-      absRat_of_nonpos (by grind : b ≤ 0)]
+    rw [Rat.abs_of_nonneg h, Rat.abs_of_nonpos (by grind : a ≤ 0),
+      Rat.abs_of_nonpos (by grind : b ≤ 0)]
     grind
 
 theorem absRat_add_le (a b : Rat) :
-    absRat (a + b) ≤ absRat a + absRat b := by
+    Rat.abs (a + b) ≤ Rat.abs a + Rat.abs b := by
   rw [absRat_le_iff]
   have h1 := le_absRat a
   have h2 := le_absRat b
@@ -195,31 +181,13 @@ theorem absRat_add_le (a b : Rat) :
   constructor <;> grind
 
 theorem absRat_sub_le (a b : Rat) :
-    absRat (a - b) ≤ absRat a + absRat b := by
+    Rat.abs (a - b) ≤ Rat.abs a + Rat.abs b := by
   have e : a - b = a + (-b) := by grind
   rw [e]
   have h := absRat_add_le a (-b)
-  have h2 : absRat (-b) = absRat b := by
-    unfold absRat; grind
-  grind
+  simpa using h
 
 /-! ## Powers -/
-
-theorem pow_nonneg {q : Rat} (hq : 0 ≤ q) (n : Nat) :
-    0 ≤ q ^ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have e : q ^ (k + 1) = q ^ k * q := by grind
-    rw [e]; exact Rat.mul_nonneg ih hq
-
-theorem pow_pos {q : Rat} (hq : 0 < q) (n : Nat) :
-    0 < q ^ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have e : q ^ (k + 1) = q ^ k * q := by grind
-    rw [e]; exact Rat.mul_pos ih hq
 
 theorem pow_le_one {q : Rat} (hq : 0 ≤ q) (hq1 : q ≤ 1)
     (n : Nat) : q ^ n ≤ 1 := by
@@ -232,39 +200,36 @@ theorem pow_le_one {q : Rat} (hq : 0 ≤ q) (hq1 : q ≤ 1)
       Rat.mul_le_mul_of_nonneg_right ih hq
     grind
 
-theorem pow_succ (q : Rat) (k : Nat) :
-    q ^ (k + 1) = q ^ k * q := by grind
-
 theorem bernoulli {d : Rat} (hd : 0 ≤ d) (n : Nat) :
     1 + n * d ≤ (1 + d) ^ n := by
   induction n with
   | zero => grind
   | succ k ih =>
     have hcast := nat_cast_succ k
-    have hpow := pow_succ (1 + d) k
+    have hpow := Rat.pow_succ (1 + d) k
     have hnn : (0 : Rat) ≤ 1 + k * d := by
-      have h := Rat.mul_nonneg (nat_cast_nonneg k) hd
+      have h := Rat.mul_nonneg (Rat.natCast_nonneg (a := k)) hd
       grind
     have hmul : (1 + k * d) * (1 + d)
         ≤ (1 + d) ^ k * (1 + d) :=
       Rat.mul_le_mul_of_nonneg_right ih (by grind)
     have hsq : (0 : Rat) ≤ k * d ^ 2 :=
-      Rat.mul_nonneg (nat_cast_nonneg k) (sq_nonneg d)
+      Rat.mul_nonneg (Rat.natCast_nonneg (a := k)) (sq_nonneg d)
     rw [hcast, hpow]
     grind
 
-theorem pow_mul_le_one {q : Rat} (hq : 0 ≤ q) (_hq1 : q ≤ 1)
+theorem pow_mul_le_one {q : Rat} (hq : 0 ≤ q)
     (n : Nat) : (1 + n * (1 - q)) * q ^ n ≤ 1 := by
   induction n with
   | zero => grind
   | succ k ih =>
     have hcast := nat_cast_succ k
-    have hpow := pow_succ q k
-    have hqpow := pow_nonneg hq k
+    have hpow := Rat.pow_succ q k
+    have hqpow := Rat.pow_nonneg (n := k) hq
     have hfactor : (1 + ((k : Rat) + 1) * (1 - q)) * q
         ≤ 1 + k * (1 - q) := by
       have h1 : (0 : Rat) ≤ k * (1 - q) ^ 2 :=
-        Rat.mul_nonneg (nat_cast_nonneg k) (sq_nonneg (1 - q))
+        Rat.mul_nonneg (Rat.natCast_nonneg (a := k)) (sq_nonneg (1 - q))
       have h2 := sq_nonneg (1 - q)
       grind
     have h3 : (1 + ((k : Rat) + 1) * (1 - q)) * (q ^ k * q)
@@ -289,9 +254,9 @@ theorem pow_lt_eps {q eps : Rat} (hq : 0 ≤ q) (hq1 : q < 1)
         Rat.mul_pos he (by grind)
       have hn2 : (1 : Rat) < n * (eps * (1 - q)) :=
         (Rat.div_lt_iff hprod).mp hn
-      have hclaim := pow_mul_le_one hq (by grind) n
+      have hclaim := pow_mul_le_one hq n
       have hpos : (0 : Rat) ≤ 1 + n * (1 - q) := by
-        have hh := Rat.mul_nonneg (nat_cast_nonneg n)
+        have hh := Rat.mul_nonneg (Rat.natCast_nonneg (a := n))
           (show (0 : Rat) ≤ 1 - q by grind)
         grind
       have hmul : (1 + n * (1 - q)) * eps
@@ -327,7 +292,7 @@ by width `sigma` against scale `H`. -/
 @[expose] def multOf (R H sigma : Rat) : Rat :=
   2 - effR R H sigma
 /-- Sharp nonzero fixed point at zero width. -/
-@[expose] def sharpFixed (R : Rat) : Rat := 1 - 1 / R
+@[expose] def sharpFixed (R : Rat) : Rat := fixedPt R
 /-- Sharp multiplier at zero width. -/
 @[expose] def sharpMult (R : Rat) : Rat := 2 - R
 /-- First critical width: effective parameter three,
@@ -342,13 +307,16 @@ nonzero fixed point at zero, extinction boundary. -/
 /-- Width recovered from a fixed-point readout. -/
 @[expose] def recSigmaX (R H x : Rat) : Rat :=
   H * (R * (1 - x) - 1)
-/-- Width recovered from a multiplier readout. -/
-@[expose] def recSigmaMult (R H m : Rat) : Rat :=
-  H * (R / (2 - m) - 1)
 /-- Parameter recovered from a fixed-point readout. -/
 @[expose] def rOfX (x : Rat) : Rat := 1 / (1 - x)
 /-- Parameter recovered from a multiplier readout. -/
 @[expose] def rOfMult (m : Rat) : Rat := 2 - m
+/-- Width recovered from a multiplier readout. -/
+@[expose] def recSigmaMult (R H m : Rat) : Rat := recSigmaR R H (rOfMult m)
+
+theorem rOfMult_multOf {R H sigma : Rat} :
+    rOfMult (multOf R H sigma) = effR R H sigma := by
+  unfold rOfMult multOf; grind
 
 /-! ## Effective parameter -/
 
@@ -408,7 +376,7 @@ theorem effR_inj {R H a b : Rat} (hR : 0 < R)
     · have h2 := effR_strictAnti hR hH hb (show b < a by grind)
       grind
 
-theorem effR_lt_iff {R H sigma c : Rat} (_hR : 0 < R)
+theorem effR_lt_iff {R H sigma c : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) (hc : 0 < c) :
     effR R H sigma < c ↔ H * (R - c) / c < sigma := by
   unfold effR
@@ -417,7 +385,7 @@ theorem effR_lt_iff {R H sigma c : Rat} (_hR : 0 < R)
   have h := Rat.mul_nonneg (show (0 : Rat) ≤ c by grind) hs
   constructor <;> intro hh <;> grind
 
-theorem effR_gt_iff {R H sigma c : Rat} (_hR : 0 < R)
+theorem effR_gt_iff {R H sigma c : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) (hc : 0 < c) :
     c < effR R H sigma ↔ sigma < H * (R - c) / c := by
   unfold effR
@@ -425,25 +393,25 @@ theorem effR_gt_iff {R H sigma c : Rat} (_hR : 0 < R)
     Rat.lt_div_iff hc]
   constructor <;> intro hh <;> grind
 
-theorem effR_eq_iff {R H sigma c : Rat} (hR : 0 < R)
+theorem effR_eq_iff {R H sigma c : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) (hc : 0 < c) :
     effR R H sigma = c ↔ sigma = H * (R - c) / c := by
-  have hlt := effR_lt_iff hR hH hs hc
-  have hgt := effR_gt_iff hR hH hs hc
+  have hlt := effR_lt_iff (R := R) hH hs hc
+  have hgt := effR_gt_iff (R := R) hH hs hc
   constructor <;> intro hh <;> grind
 
-theorem effR_le_iff {R H sigma c : Rat} (hR : 0 < R)
+theorem effR_le_iff {R H sigma c : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) (hc : 0 < c) :
     effR R H sigma ≤ c ↔ H * (R - c) / c ≤ sigma := by
-  have hlt := effR_lt_iff hR hH hs hc
-  have hgt := effR_gt_iff hR hH hs hc
+  have hlt := effR_lt_iff (R := R) hH hs hc
+  have hgt := effR_gt_iff (R := R) hH hs hc
   constructor <;> intro hh <;> grind
 
-theorem effR_ge_iff {R H sigma c : Rat} (hR : 0 < R)
+theorem effR_ge_iff {R H sigma c : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) (hc : 0 < c) :
     c ≤ effR R H sigma ↔ sigma ≤ H * (R - c) / c := by
-  have hlt := effR_lt_iff hR hH hs hc
-  have hgt := effR_gt_iff hR hH hs hc
+  have hlt := effR_lt_iff (R := R) hH hs hc
+  have hgt := effR_gt_iff (R := R) hH hs hc
   constructor <;> intro hh <;> grind
 
 /-! ## Critical widths and regimes -/
@@ -455,59 +423,59 @@ theorem sigma1_eq {R H : Rat} :
     sigma1 R H = H * (R - 1) / 1 := by
   unfold sigma1; grind
 
-theorem overstable_iff {R H sigma : Rat} (hR : 0 < R)
+theorem overstable_iff {R H sigma : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     3 < effR R H sigma ↔ sigma < sigma3 R H := by
-  have h := effR_gt_iff hR hH hs (show (0 : Rat) < 3 by grind)
+  have h := effR_gt_iff (R := R) hH hs (show (0 : Rat) < 3 by grind)
   unfold sigma3
   exact h
 
-theorem effR_lt_three_iff {R H sigma : Rat} (hR : 0 < R)
+theorem effR_lt_three_iff {R H sigma : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     effR R H sigma < 3 ↔ sigma3 R H < sigma := by
-  have h := effR_lt_iff hR hH hs (show (0 : Rat) < 3 by grind)
+  have h := effR_lt_iff (R := R) hH hs (show (0 : Rat) < 3 by grind)
   unfold sigma3
   exact h
 
-theorem effR_eq_three_iff {R H sigma : Rat} (hR : 0 < R)
+theorem effR_eq_three_iff {R H sigma : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     effR R H sigma = 3 ↔ sigma = sigma3 R H := by
-  have h := effR_eq_iff hR hH hs (show (0 : Rat) < 3 by grind)
+  have h := effR_eq_iff (R := R) hH hs (show (0 : Rat) < 3 by grind)
   unfold sigma3
   exact h
 
-theorem extinction_iff {R H sigma : Rat} (hR : 0 < R)
+theorem extinction_iff {R H sigma : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     effR R H sigma < 1 ↔ sigma1 R H < sigma := by
-  have h := effR_lt_iff hR hH hs (show (0 : Rat) < 1 by grind)
+  have h := effR_lt_iff (R := R) hH hs (show (0 : Rat) < 1 by grind)
   unfold sigma1
   constructor <;> intro hh
   · have := h.mp hh; grind
   · apply h.mpr; grind
 
-theorem effR_gt_one_iff {R H sigma : Rat} (hR : 0 < R)
+theorem effR_gt_one_iff {R H sigma : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     1 < effR R H sigma ↔ sigma < sigma1 R H := by
-  have h := effR_gt_iff hR hH hs (show (0 : Rat) < 1 by grind)
+  have h := effR_gt_iff (R := R) hH hs (show (0 : Rat) < 1 by grind)
   unfold sigma1
   constructor <;> intro hh
   · have := h.mp hh; grind
   · apply h.mpr; grind
 
-theorem effR_eq_one_iff {R H sigma : Rat} (hR : 0 < R)
+theorem effR_eq_one_iff {R H sigma : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     effR R H sigma = 1 ↔ sigma = sigma1 R H := by
-  have h := effR_eq_iff hR hH hs (show (0 : Rat) < 1 by grind)
+  have h := effR_eq_iff (R := R) hH hs (show (0 : Rat) < 1 by grind)
   unfold sigma1
   constructor <;> intro hh
   · have := h.mp hh; grind
   · apply h.mpr; grind
 
-theorem stable_iff {R H sigma : Rat} (hR : 0 < R)
+theorem stable_iff {R H sigma : Rat} (_hR : 0 < R)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     (1 < effR R H sigma ∧ effR R H sigma < 3)
       ↔ sigma3 R H < sigma ∧ sigma < sigma1 R H := by
-  rw [effR_gt_one_iff hR hH hs, effR_lt_three_iff hR hH hs]
+  rw [effR_gt_one_iff hH hs, effR_lt_three_iff hH hs]
   constructor <;> intro hh <;> grind
 
 theorem sigma3_pos {R H : Rat} (hH : 0 < H) (hR : 3 < R) :
@@ -544,17 +512,17 @@ theorem sigma3_lt_sigma1 {R H : Rat} (hH : 0 < H)
   have h := Rat.mul_pos hH (show (0 : Rat) < R - 3 by grind)
   grind
 
-theorem effR_sigma3 {R H : Rat} (hR : 0 < R) (hH : 0 < H)
+theorem effR_sigma3 {R H : Rat} (_hR : 0 < R) (hH : 0 < H)
     (h3 : 3 < R) : effR R H (sigma3 R H) = 3 := by
   have hs : (0 : Rat) ≤ sigma3 R H := by
     have := sigma3_pos hH h3; grind
-  exact (effR_eq_three_iff hR hH hs).mpr rfl
+  exact (effR_eq_three_iff hH hs).mpr rfl
 
-theorem effR_sigma1 {R H : Rat} (hR : 0 < R) (hH : 0 < H)
+theorem effR_sigma1 {R H : Rat} (_hR : 0 < R) (hH : 0 < H)
     (h1 : 1 < R) : effR R H (sigma1 R H) = 1 := by
   have hs : (0 : Rat) ≤ sigma1 R H := by
     have := sigma1_pos hH h1; grind
-  exact (effR_eq_one_iff hR hH hs).mpr rfl
+  exact (effR_eq_one_iff hH hs).mpr rfl
 
 /-! ## Fixed point readout -/
 
@@ -564,7 +532,7 @@ theorem xStar_eq {R H sigma : Rat} :
 theorem xStar_affine {R H sigma : Rat} (hR : 0 < R)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     xStar R H sigma = sharpFixed R - sigma / (R * H) := by
-  unfold xStar fixedPt effR sharpFixed
+  unfold xStar effR sharpFixed fixedPt
   have e1 : H + sigma ≠ 0 := by grind
   have hp := Rat.mul_pos hR hH
   have e2 : R * H ≠ 0 := by grind
@@ -573,7 +541,7 @@ theorem xStar_affine {R H sigma : Rat} (hR : 0 < R)
 
 theorem xStar_zero {R H : Rat} (hH : 0 < H) :
     xStar R H 0 = sharpFixed R := by
-  unfold xStar fixedPt sharpFixed
+  unfold xStar sharpFixed fixedPt
   rw [effR_zero hH]
 
 theorem xStar_le_sharp {R H sigma : Rat} (hR : 0 < R)
@@ -648,7 +616,7 @@ theorem xStar_pos_iff {R H sigma : Rat} (hR : 0 < R)
         rw [Rat.div_lt_iff hpos]; grind
       grind
   rw [h1]
-  exact effR_gt_one_iff hR hH hs
+  exact effR_gt_one_iff hH hs
 
 theorem xStar_eq_zero_iff {R H sigma : Rat} (hR : 0 < R)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
@@ -669,7 +637,7 @@ theorem xStar_eq_zero_iff {R H sigma : Rat} (hR : 0 < R)
           rw [Rat.lt_div_iff hpos2]; grind
         grind
     rw [h1]
-    exact extinction_iff hR hH hs
+    exact extinction_iff hH hs
   constructor <;> intro hh <;> grind
 
 theorem xStar_neg_iff {R H sigma : Rat} (hR : 0 < R)
@@ -689,13 +657,13 @@ theorem xStar_sigma1 {R H : Rat} (hR : 0 < R) (hH : 0 < H)
 
 theorem sharpFixed_lt_one {R : Rat} (hR : 0 < R) :
     sharpFixed R < 1 := by
-  unfold sharpFixed
+  unfold sharpFixed fixedPt
   have h : (0 : Rat) < 1 / R := div_pos_of_pos (by grind) hR
   grind
 
 theorem sharpFixed_pos_iff {R : Rat} (hR : 0 < R) :
     0 < sharpFixed R ↔ 1 < R := by
-  unfold sharpFixed
+  unfold sharpFixed fixedPt
   constructor <;> intro hh
   · by_cases hc : R ≤ 1
     · have hdiv : (1 : Rat) ≤ 1 / R := by
@@ -758,34 +726,34 @@ theorem multOf_inj {R H a b : Rat} (hR : 0 < R)
   have he : effR R H a = effR R H b := by grind
   exact effR_inj hR hH ha hb he
 
-theorem multOf_lt_neg_one_iff {R H sigma : Rat} (hR : 0 < R)
+theorem multOf_lt_neg_one_iff {R H sigma : Rat} (_hR : 0 < R)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     multOf R H sigma < -1 ↔ sigma < sigma3 R H := by
   unfold multOf
-  have h := overstable_iff hR hH hs
+  have h := overstable_iff (R := R) hH hs
   constructor <;> intro hh <;> grind
 
-theorem multOf_eq_neg_one_iff {R H sigma : Rat} (hR : 0 < R)
+theorem multOf_eq_neg_one_iff {R H sigma : Rat} (_hR : 0 < R)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     multOf R H sigma = -1 ↔ sigma = sigma3 R H := by
   unfold multOf
-  have h := effR_eq_three_iff hR hH hs
+  have h := effR_eq_three_iff (R := R) hH hs
   constructor <;> intro hh <;> grind
 
-theorem multOf_gt_one_iff {R H sigma : Rat} (hR : 0 < R)
+theorem multOf_gt_one_iff {R H sigma : Rat} (_hR : 0 < R)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     1 < multOf R H sigma ↔ sigma1 R H < sigma := by
   unfold multOf
-  have h := extinction_iff hR hH hs
+  have h := extinction_iff (R := R) hH hs
   constructor <;> intro hh <;> grind
 
-theorem absMult_lt_one_iff {R H sigma : Rat} (hR : 0 < R)
+theorem absMult_lt_one_iff {R H sigma : Rat} (_hR : 0 < R)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
-    absRat (multOf R H sigma) < 1
+    Rat.abs (multOf R H sigma) < 1
       ↔ sigma3 R H < sigma ∧ sigma < sigma1 R H := by
   rw [absRat_lt_iff]
-  have h1 := effR_lt_three_iff hR hH hs
-  have h2 := effR_gt_one_iff hR hH hs
+  have h1 := effR_lt_three_iff (R := R) hH hs
+  have h2 := effR_gt_one_iff (R := R) hH hs
   unfold multOf
   constructor <;> intro hh <;> grind
 
@@ -848,7 +816,7 @@ theorem logistic_nonneg_on_unit {r x : Rat} (hr : 0 ≤ r)
   exact Rat.mul_nonneg h1 (by grind)
 
 theorem logistic_le_one_of_le_four {r x : Rat} (hr0 : 0 ≤ r)
-    (hr4 : r ≤ 4) (_hx0 : 0 ≤ x) (_hx1 : x ≤ 1) :
+    (hr4 : r ≤ 4) :
     logistic r x ≤ 1 := by
   have h := logistic_le_quarter (r := r) (x := x) hr0
   grind
@@ -858,10 +826,19 @@ theorem logistic_le_one_of_le_four {r x : Rat} (hr0 : 0 ≤ r)
 theorem recSigmaR_effR {R H sigma : Rat} (hR : 0 < R)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     recSigmaR R H (effR R H sigma) = sigma := by
-  unfold recSigmaR effR
-  have e1 : H + sigma ≠ 0 := by grind
-  have hp := Rat.mul_pos hR hH
-  have e2 : R * H ≠ 0 := by grind
+  have hEffective : effR R H sigma ≠ 0 := by
+    have hpos := effR_pos hR hH hs
+    grind
+  have hInverse : (H * effR R H sigma - R * H) / (-effR R H sigma) = sigma := by
+    have hDet : (0 : Rat) * H - (R * H) * 1 ≠ 0 := by
+      have hpos := Rat.mul_pos hR hH
+      grind
+    have hPole : (1 : Rat) * sigma + H ≠ 0 := by grind
+    simpa [effR, add_comm] using
+      TauCeti.moebius_inv_moebius (𝕜 := Rat) (a := 0) (b := R * H) (c := 1)
+        (d := H) (t := sigma) hDet hPole
+  rw [← hInverse]
+  unfold recSigmaR
   grind
 
 theorem effR_recSigmaR {R H t : Rat} (hR : 0 < R)
@@ -878,7 +855,7 @@ theorem effR_recSigmaR {R H t : Rat} (hR : 0 < R)
     grind
   grind
 
-theorem recSigmaR_nonneg_iff {R H t : Rat} (_hR : 0 < R)
+theorem recSigmaR_nonneg_iff {R H t : Rat}
     (hH : 0 < H) (ht : 0 < t) :
     0 ≤ recSigmaR R H t ↔ t ≤ R := by
   unfold recSigmaR
@@ -915,7 +892,7 @@ theorem recSigmaX_xStar {R H sigma : Rat} (hR : 0 < R)
     recSigmaX R H (xStar R H sigma) = sigma := by
   unfold recSigmaX
   rw [xStar_affine hR hH hs]
-  unfold sharpFixed
+  unfold sharpFixed fixedPt
   have hp := Rat.mul_pos hR hH
   have e1 : R * H ≠ 0 := by grind
   have e2 : R ≠ 0 := by grind
@@ -934,7 +911,7 @@ theorem xStar_recSigmaX {R H x : Rat} (hR : 0 < R)
 
 theorem recSigmaX_eq_mul {R H x : Rat} (hR : 0 < R) :
     recSigmaX R H x = H * R * (sharpFixed R - x) := by
-  unfold recSigmaX sharpFixed
+  unfold recSigmaX sharpFixed fixedPt
   have e : R ≠ 0 := by grind
   grind
 
@@ -973,28 +950,24 @@ theorem recSigmaX_anti {R H x y : Rat} (hR : 0 < R)
 theorem recSigmaMult_multOf {R H sigma : Rat} (hR : 0 < R)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
     recSigmaMult R H (multOf R H sigma) = sigma := by
-  unfold recSigmaMult multOf
-  have e : (2 : Rat) - (2 - effR R H sigma)
-      = effR R H sigma := by grind
-  rw [e]
+  unfold recSigmaMult
+  rw [rOfMult_multOf]
   exact recSigmaR_effR hR hH hs
 
 theorem multOf_recSigmaMult {R H m : Rat} (hR : 0 < R)
     (hH : 0 < H) (hm : m < 2) :
     multOf R H (recSigmaMult R H m) = m := by
-  unfold multOf recSigmaMult
+  unfold multOf recSigmaMult rOfMult
   have h := effR_recSigmaR hR hH
     (t := 2 - m) (by grind)
-  unfold recSigmaR at h
   rw [h]; grind
 
-theorem recSigmaMult_nonneg_iff {R H m : Rat} (hR : 0 < R)
+theorem recSigmaMult_nonneg_iff {R H m : Rat}
     (hH : 0 < H) (hm : m < 2) :
     0 ≤ recSigmaMult R H m ↔ sharpMult R ≤ m := by
-  unfold recSigmaMult sharpMult
-  have h := recSigmaR_nonneg_iff hR hH
+  unfold recSigmaMult rOfMult sharpMult
+  have h := recSigmaR_nonneg_iff (R := R) hH
     (t := 2 - m) (by grind)
-  unfold recSigmaR at h
   constructor <;> intro hh
   · have := h.mp hh; grind
   · apply h.mpr; grind
@@ -1002,17 +975,16 @@ theorem recSigmaMult_nonneg_iff {R H m : Rat} (hR : 0 < R)
 theorem recSigmaMult_strictMono {R H m n : Rat} (hR : 0 < R)
     (hH : 0 < H) (hm : m < n) (hn : n < 2) :
     recSigmaMult R H m < recSigmaMult R H n := by
-  unfold recSigmaMult
+  unfold recSigmaMult rOfMult
   have h := recSigmaR_strictAnti hR hH
     (t := 2 - n) (u := 2 - m) (by grind) (by grind)
-  unfold recSigmaR at h
   exact h
 
 theorem xStar_ge_iff_rec {R H w lo : Rat} (hR : 0 < R)
     (hH : 0 < H) (hw : 0 ≤ w) :
     lo ≤ xStar R H w ↔ w ≤ recSigmaX R H lo := by
   rw [xStar_affine hR hH hw]
-  unfold sharpFixed recSigmaX
+  unfold sharpFixed fixedPt recSigmaX
   have hp := Rat.mul_pos hR hH
   have e1 : R * H ≠ 0 := by grind
   have e2 : R ≠ 0 := by grind
@@ -1029,7 +1001,7 @@ theorem xStar_le_iff_rec {R H w hi : Rat} (hR : 0 < R)
     (hH : 0 < H) (hw : 0 ≤ w) :
     xStar R H w ≤ hi ↔ recSigmaX R H hi ≤ w := by
   rw [xStar_affine hR hH hw]
-  unfold sharpFixed recSigmaX
+  unfold sharpFixed fixedPt recSigmaX
   have hp := Rat.mul_pos hR hH
   have e1 : R * H ≠ 0 := by grind
   have e2 : R ≠ 0 := by grind
@@ -1055,10 +1027,8 @@ theorem one_sub_xStar_mul_effR {R H sigma : Rat}
 theorem xStar_mult_relation {R H sigma : Rat}
     (hR : 0 < R) (hH : 0 < H) (hs : 0 ≤ sigma) :
     (1 - xStar R H sigma) * (2 - multOf R H sigma) = 1 := by
-  unfold multOf
-  have e : (2 : Rat) - (2 - effR R H sigma)
-      = effR R H sigma := by grind
-  rw [e]
+  change (1 - xStar R H sigma) * rOfMult (multOf R H sigma) = 1
+  rw [rOfMult_multOf]
   exact one_sub_xStar_mul_effR hR hH hs
 
 theorem rOfX_xStar {R H sigma : Rat} (hR : 0 < R)
@@ -1070,17 +1040,10 @@ theorem rOfX_xStar {R H sigma : Rat} (hR : 0 < R)
   have e : effR R H sigma ≠ 0 := by grind
   grind
 
-theorem rOfMult_multOf {R H sigma : Rat} :
-    rOfMult (multOf R H sigma) = effR R H sigma := by
-  unfold rOfMult multOf; grind
-
-theorem xStar_of_mult {R H sigma : Rat} (_hR : 0 < R)
-    (_hH : 0 < H) (_hs : 0 ≤ sigma) :
+theorem xStar_of_mult {R H sigma : Rat} :
     xStar R H sigma = 1 - 1 / (2 - multOf R H sigma) := by
-  unfold multOf
-  have e : (2 : Rat) - (2 - effR R H sigma)
-      = effR R H sigma := by grind
-  rw [e, xStar_eq]
+  change xStar R H sigma = 1 - 1 / rOfMult (multOf R H sigma)
+  rw [rOfMult_multOf, xStar_eq]
 
 theorem mult_of_xStar {R H sigma : Rat} (hR : 0 < R)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
@@ -1126,7 +1089,7 @@ theorem regime_exact {R H sigma : Rat}
       ∧ (3 < effR R H sigma ↔ sigma < sigma3 R H)
       ∧ (effR R H sigma = 3 ↔ sigma = sigma3 R H)
       ∧ (effR R H sigma = 1 ↔ sigma = sigma1 R H)
-      ∧ (absRat (multOf R H sigma) < 1
+      ∧ (Rat.abs (multOf R H sigma) < 1
         ↔ sigma3 R H < sigma ∧ sigma < sigma1 R H)
       ∧ (multOf R H sigma < -1 ↔ sigma < sigma3 R H)
       ∧ (1 < multOf R H sigma ↔ sigma1 R H < sigma)
@@ -1137,9 +1100,9 @@ theorem regime_exact {R H sigma : Rat}
           ∧ effR R H sigma < 3) ∧ xStar R H sigma ≤ 0)
       ∧ (R ≤ 3 → ¬ 3 < effR R H sigma)
       ∧ (3 < R → 0 < sigma3 R H ∧ sigma3 R H < sigma1 R H) := by
-  refine ⟨stable_iff hR hH hs, extinction_iff hR hH hs,
-    overstable_iff hR hH hs, effR_eq_three_iff hR hH hs,
-    effR_eq_one_iff hR hH hs, absMult_lt_one_iff hR hH hs,
+  refine ⟨stable_iff hR hH hs, extinction_iff hH hs,
+    overstable_iff hH hs, effR_eq_three_iff hH hs,
+    effR_eq_one_iff hH hs, absMult_lt_one_iff hR hH hs,
     multOf_lt_neg_one_iff hR hH hs,
     multOf_gt_one_iff hR hH hs, xStar_pos_iff hR hH hs,
     xStar_eq_zero_iff hR hH hs, xStar_neg_iff hR hH hs,
@@ -1154,7 +1117,7 @@ theorem regime_exact {R H sigma : Rat}
     have h1 := sigma1_nonpos hH hR1
     grind
   · intro hover
-    have h := (overstable_iff hR hH hs).mp hover
+    have h := (overstable_iff hH hs).mp hover
     have h3 := sigma3_nonpos hH hR3
     grind
 
@@ -1169,7 +1132,7 @@ theorem width_stabilizes_then_extinguishes {R H : Rat}
       ∧ (∀ sigma : Rat, sigma3 R H < sigma →
           sigma < sigma1 R H →
           1 < effR R H sigma ∧ effR R H sigma < 3
-            ∧ absRat (multOf R H sigma) < 1
+            ∧ Rat.abs (multOf R H sigma) < 1
             ∧ 0 < xStar R H sigma ∧ xStar R H sigma < 2 / 3)
       ∧ effR R H (sigma1 R H) = 1
       ∧ xStar R H (sigma1 R H) = 0
@@ -1209,7 +1172,7 @@ theorem width_stabilizes_then_extinguishes {R H : Rat}
       ⟨sigma3 R H / 2, by grind, by grind⟩,
       ⟨(sigma3 R H + sigma1 R H) / 2, by grind, by grind⟩,
       ⟨sigma1 R H + H, by grind⟩⟩
-    · exact (overstable_iff hR hH hs).mpr hlt3
+    · exact (overstable_iff hH hs).mpr hlt3
     · exact (multOf_lt_neg_one_iff hR hH hs).mpr hlt3
     · have hs : (0 : Rat) ≤ sigma := by grind
       have hstable := (stable_iff hR hH hs).mpr ⟨hgt3, hlt1⟩
@@ -1223,13 +1186,13 @@ theorem width_stabilizes_then_extinguishes {R H : Rat}
         exact hanti
       exact ⟨hstable.1, hstable.2, habs, hxpos, hxlt⟩
     · have hs : (0 : Rat) ≤ sigma := by grind
-      exact ⟨(extinction_iff hR hH hs).mpr hgt1,
+      exact ⟨(extinction_iff hH hs).mpr hgt1,
         (xStar_neg_iff hR hH hs).mpr hgt1,
         (multOf_gt_one_iff hR hH hs).mpr hgt1⟩
   · refine ⟨sigma3_nonpos hH hR3, sigma1_pos hH hR1,
       fun sigma hs hover => ?_, fun _ hlt => ?_,
       fun he => ?_, fun sigma hgt1 => ?_⟩
-    · have h := (overstable_iff hR hH hs).mp hover
+    · have h := (overstable_iff hH hs).mp hover
       have h3 := sigma3_nonpos hH hR3
       grind
     · rw [effR_zero hH]; exact ⟨by grind, hlt⟩
@@ -1238,7 +1201,7 @@ theorem width_stabilizes_then_extinguishes {R H : Rat}
       exact ⟨he, by grind⟩
     · have hs : (0 : Rat) ≤ sigma := by
         have := sigma1_pos hH hR1; grind
-      exact ⟨(extinction_iff hR hH hs).mpr hgt1,
+      exact ⟨(extinction_iff hH hs).mpr hgt1,
         (xStar_neg_iff hR hH hs).mpr hgt1⟩
   · refine ⟨sigma1_nonpos hH hR1, fun sigma hs => ?_⟩
     have hle : effR R H sigma ≤ 1 := by
@@ -1276,7 +1239,7 @@ theorem cross_readout_consistency {R1 H1 R2 H2 sigma : Rat}
     xStar_mult_relation hR1 hH1 hs,
     xStar_mult_relation hR2 hH2 hs]
   exact ⟨rfl, rfl, rfl, rfl, rfl, rOfX_xStar hR1 hH1 hs,
-    rOfMult_multOf, xStar_of_mult hR1 hH1 hs,
+    rOfMult_multOf, xStar_of_mult,
     mult_of_xStar hR1 hH1 hs⟩
 
 theorem width_identification {R H sigma x t m : Rat}
@@ -1302,8 +1265,8 @@ theorem width_identification {R H sigma x t m : Rat}
     effR_recSigmaR hR hH (by grind),
     recSigmaMult_multOf hR hH hs,
     multOf_recSigmaMult hR hH hm,
-    recSigmaX_nonneg_iff hR hH, recSigmaR_nonneg_iff hR hH ht,
-    recSigmaMult_nonneg_iff hR hH hm,
+    recSigmaX_nonneg_iff hR hH, recSigmaR_nonneg_iff hH ht,
+    recSigmaMult_nonneg_iff hH hm,
     fun a b ha hb => ⟨fun h => xStar_inj hR hH ha hb h,
       fun h => by rw [h]⟩,
     fun a b ha hb => ⟨fun h => multOf_inj hR hH ha hb h,

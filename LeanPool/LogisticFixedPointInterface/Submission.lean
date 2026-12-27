@@ -48,7 +48,7 @@ public theorem regime_exact_challenge :
       ∧ (3 < effR R H sigma ↔ sigma < sigma3 R H)
       ∧ (effR R H sigma = 3 ↔ sigma = sigma3 R H)
       ∧ (effR R H sigma = 1 ↔ sigma = sigma1 R H)
-      ∧ (absRat (multOf R H sigma) < 1
+      ∧ (Rat.abs (multOf R H sigma) < 1
         ↔ sigma3 R H < sigma ∧ sigma < sigma1 R H)
       ∧ (multOf R H sigma < -1 ↔ sigma < sigma3 R H)
       ∧ (1 < multOf R H sigma ↔ sigma1 R H < sigma)
@@ -72,7 +72,7 @@ public theorem width_stabilizes_then_extinguishes_challenge :
       ∧ (∀ sigma : Rat, sigma3 R H < sigma →
           sigma < sigma1 R H →
           1 < effR R H sigma ∧ effR R H sigma < 3
-            ∧ absRat (multOf R H sigma) < 1
+            ∧ Rat.abs (multOf R H sigma) < 1
             ∧ 0 < xStar R H sigma ∧ xStar R H sigma < 2 / 3)
       ∧ effR R H (sigma1 R H) = 1
       ∧ xStar R H (sigma1 R H) = 0
@@ -197,7 +197,7 @@ public theorem interval_width_bounds_challenge :
           ∧ multOf R H sigma < -1)
       ∧ (sigma3 R H < a → b < sigma1 R H →
           1 < effR R H sigma ∧ effR R H sigma < 3
-            ∧ absRat (multOf R H sigma) < 1)
+            ∧ Rat.abs (multOf R H sigma) < 1)
       ∧ (sigma1 R H < a → effR R H sigma < 1
           ∧ xStar R H sigma < 0) := interval_width_bounds
 
@@ -238,28 +238,28 @@ public theorem orbit_evolution_exact_challenge :
               ∃ n : Nat, orbit (effR R H sigma) x0 n ≤ eps))
       ∧ (sigma3 R H < sigma → sigma < sigma1 R H →
           ∀ x0 delta : Rat, 0 ≤ delta →
-            absRat (multOf R H sigma)
+            Rat.abs (multOf R H sigma)
                 + effR R H sigma * delta < 1 →
-            absRat (x0 - xStar R H sigma) ≤ delta →
+            Rat.abs (x0 - xStar R H sigma) ≤ delta →
             (∀ n : Nat,
-              absRat (orbit (effR R H sigma) x0 n
+              Rat.abs (orbit (effR R H sigma) x0 n
                   - xStar R H sigma)
-                ≤ (absRat (multOf R H sigma)
+                ≤ (Rat.abs (multOf R H sigma)
                     + effR R H sigma * delta) ^ n
-                  * absRat (x0 - xStar R H sigma)
-              ∧ absRat (orbit (effR R H sigma) x0 n
+                  * Rat.abs (x0 - xStar R H sigma)
+              ∧ Rat.abs (orbit (effR R H sigma) x0 n
                   - xStar R H sigma) ≤ delta)
             ∧ (∀ eps : Rat, 0 < eps → ∃ n : Nat,
-                absRat (orbit (effR R H sigma) x0 n
+                Rat.abs (orbit (effR R H sigma) x0 n
                   - xStar R H sigma) ≤ eps))
       ∧ (sigma < sigma3 R H → ∀ x0 delta : Rat,
           0 < delta →
           effR R H sigma * delta
             ≤ (effR R H sigma - 3) / 2 →
-          absRat (x0 - xStar R H sigma) ≤ delta →
+          Rat.abs (x0 - xStar R H sigma) ≤ delta →
           x0 ≠ xStar R H sigma →
           ∃ n : Nat, delta
-            < absRat (orbit (effR R H sigma) x0 n
+            < Rat.abs (orbit (effR R H sigma) x0 n
                 - xStar R H sigma))
       ∧ (∀ n : Nat, orbit (effR R H sigma)
             (xStar R H sigma) n = xStar R H sigma) := orbit_evolution_exact
@@ -290,7 +290,7 @@ public theorem width_ramp_evolution_challenge :
           widthRamp s0 d n < sigma1 R H →
           1 < effR R H (widthRamp s0 d n)
             ∧ effR R H (widthRamp s0 d n) < 3
-            ∧ absRat (multOf R H (widthRamp s0 d n)) < 1)
+            ∧ Rat.abs (multOf R H (widthRamp s0 d n)) < 1)
       ∧ (∀ n : Nat, sigma1 R H < widthRamp s0 d n →
           effR R H (widthRamp s0 d n) < 1
             ∧ xStar R H (widthRamp s0 d n) < 0)
@@ -300,13 +300,13 @@ public theorem width_ramp_tracks_fixed_point_challenge :
     ∀ {R H s0 d x0 radius rate : Rat}
     (_hR : 0 < R) (_hH : 0 < H) (_hs0 : 0 ≤ s0) (_hd : 0 ≤ d)
     (_hrate0 : 0 ≤ rate) (_hrate1 : rate < 1)
-    (_hinitial : absRat (x0 - xStar R H s0) ≤ radius)
+    (_hinitial : Rat.abs (x0 - xStar R H s0) ≤ radius)
     (_hdrift : rate * radius + d / (R * H) ≤ radius) (n : Nat)
-    (_hcontract : ∀ k < n, absRat (multOf R H (widthRamp s0 d k)) +
+    (_hcontract : ∀ k < n, Rat.abs (multOf R H (widthRamp s0 d k)) +
       effR R H (widthRamp s0 d k) * radius ≤ rate),
-    absRat (rampOrbit R H s0 d x0 n - xStar R H (widthRamp s0 d n)) ≤ radius ∧
-      absRat (rampOrbit R H s0 d x0 n - xStar R H (widthRamp s0 d n)) ≤
-        rate ^ n * absRat (x0 - xStar R H s0) +
+    Rat.abs (rampOrbit R H s0 d x0 n - xStar R H (widthRamp s0 d n)) ≤ radius ∧
+      Rat.abs (rampOrbit R H s0 d x0 n - xStar R H (widthRamp s0 d n)) ≤
+        rate ^ n * Rat.abs (x0 - xStar R H s0) +
           (1 - rate ^ n) * (d / (R * H) / (1 - rate)) := width_ramp_tracks_fixed_point
 
 public theorem invariant_and_accumulation_challenge :
@@ -338,7 +338,7 @@ public theorem tolerance_attainment_challenge :
     (_hR : 0 < R) (_hH : 0 < H) (_he : 0 < eps) ,
     (∃ sigma : Rat, 0 ≤ sigma ∧ effR R H sigma < eps)
       ∧ (∃ sigma : Rat, 0 ≤ sigma
-          ∧ absRat (multOf R H sigma - 2) < eps)
+          ∧ Rat.abs (multOf R H sigma - 2) < eps)
       ∧ (∃ sigma : Rat, 0 ≤ sigma
           ∧ xStar R H sigma < bound)
       ∧ (∃ sigma : Rat, 0 ≤ sigma
@@ -398,7 +398,7 @@ public theorem width_regimes_challenge :
 
 public theorem scaling_regimes_challenge :
     ∀ {R H sigma k x : Rat}
-    (_hR : 0 < R) (_hH : 0 < H) (_hs : 0 ≤ sigma)
+    (_hH : 0 < H) (_hs : 0 ≤ sigma)
     (_hk : 0 < k) ,
     effR R (k * H) (k * sigma) = effR R H sigma
       ∧ xStar R (k * H) (k * sigma) = xStar R H sigma
@@ -460,7 +460,7 @@ public theorem capstone_logistic_fixed_point_interface_challenge :
           ∧ multOf R H sigma < -1)
       ∧ (sigma3 R H < sigma → sigma < sigma1 R H →
           1 < effR R H sigma ∧ effR R H sigma < 3
-            ∧ absRat (multOf R H sigma) < 1
+            ∧ Rat.abs (multOf R H sigma) < 1
             ∧ 0 < xStar R H sigma)
       ∧ (sigma1 R H < sigma → effR R H sigma < 1
           ∧ xStar R H sigma < 0 ∧ 1 < multOf R H sigma)
