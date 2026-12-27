@@ -3,43 +3,44 @@
 version: "v0.4"
 
 project:
-  name: "Lost planet breakup: distance stabilizes, hesitance width threshold, shedding and fragment cascade"
+  name: "Threshold-gated shedding in a rational tidal and width model"
   description: >-
-    Exact rational candidate formalization. Declared inputs
-    only; no added numbers and no invented data. Solar
-    gravity, tide, and flux fall with distance while
-    self-gravity and escape contain no distance, so
-    distance alone stabilizes and lack of the sun's
-    gravity cannot break the body. Breakup is a gravity
-    hesitance width crossing the exact threshold
-    H*(g-s)/s against declared internal stress. Push-out,
-    width drift, intact-mass shedding, and fragment
-    cascade evolutions are specified with closed forms,
-    conservation, attainment, and finite-arrival
-    obstruction. Inward-rising flux and tide carry the
-    comet-channel sign opposite to far-loss breakup.
-    Margin identifies width exactly; readout cannot
-    identify distance. Whether any comet or meteor is a
-    dead planet fragment is not claimed.
+    The formalization compares prescribed solar gravity, tidal acceleration,
+    and flux at positive distances. With self-gravity and the other inputs
+    fixed, a larger distance increases the modeled tidal margin while the
+    solar quantities decrease. Separately, scaling self-gravity by
+    H/(H+sigma) and subtracting the prescribed stress gives a width
+    threshold H*(g-s)/s for the sign of the width margin. The proposed
+    dynamics applies the fixed retention factor only when that margin
+    is negative. The proof gives a strict increase in shed mass exactly
+    above the width threshold, conservation of total mass, and exact
+    geometric decay after the threshold is crossed by positive drift.
+    Zero drift from at or below the threshold causes no shedding. The
+    separate splitting rule gives exact fragment counts and conserves
+    mass. With the other inputs fixed, distinct positive distances
+    give the same width-margin and retained-mass readout. Neither rule
+    establishes a physical breakup mechanism or links solar flux or tide
+    to comet activity. The C19 lattice of Greg D. Partin is background.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
-  - title: "Superfluid Bubble Universe main paper"
+  - title: "The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular Black Holes, and the Dark Sector"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
     type: "paper"
     relationship: "background"
+    license: "CC-BY-4.0"
     note: >-
-      Background record, CC BY 4.0, distinct from this
-      Apache-2.0 Lean source by Joe Bolle with Kai. Context
-      only; no main-paper claim is formalized.
+      Background record. The separate Apache-2.0 Lean source is pinned at
+      https://github.com/malahydeal/lean-pool/tree/e8b420d448f5470b8053d97972ee117347fddd53/LeanPool/LostPlanetBreakup.
   - title: "c19-core"
     authors: ["Greg D. Partin"]
-    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
-    type: "paper"
+    id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
+    type: "formalization"
     relationship: "background"
+    license: "MIT"
     note: >-
       C19 lattice foundation credited to Greg D. Partin, MIT,
       distinct from this project; Partin is not a coauthor,
@@ -50,18 +51,18 @@ classification:
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations.
-    Candidate model only. All physical quantities are
-    declared inputs; no values are assigned, no Planet Y
-    number is used, and no data is invented. The literal
-    far-from-the-sun breakup reading is obstructed by
-    sign: distance alone stabilizes. The surviving
-    candidate is hesitance width crossing threshold.
-    Physical realization remains open.
+    The rational tidal comparison holds at fixed self-gravity and other
+    inputs. Width drift and the rule applying retention at negative
+    width margin are prescribed. The solar expressions model gravity,
+    tide, and flux and provide no claim about comet activity.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
+    - declaration: "LeanPool.LostPlanetBreakup.threshold_linked_shedding"
+      file: "LeanPool/LostPlanetBreakup/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.LostPlanetBreakup.known_distance_relations"
       file: "LeanPool/LostPlanetBreakup/Basic.lean"
       sorry_count: 0
@@ -90,10 +91,6 @@ status:
       file: "LeanPool/LostPlanetBreakup/Evolution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.LostPlanetBreakup.breakup_attainment"
-      file: "LeanPool/LostPlanetBreakup/Attainment.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.LostPlanetBreakup.driven_attainment"
       file: "LeanPool/LostPlanetBreakup/Attainment.lean"
       sorry_count: 0
@@ -102,11 +99,7 @@ status:
       file: "LeanPool/LostPlanetBreakup/Attainment.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.LostPlanetBreakup.comet_channel_sign_distinction"
-      file: "LeanPool/LostPlanetBreakup/Regimes.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.LostPlanetBreakup.distance_identifiability_obstruction"
+    - declaration: "LeanPool.LostPlanetBreakup.positive_distance_identifiability_obstruction"
       file: "LeanPool/LostPlanetBreakup/Regimes.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -136,7 +129,7 @@ automation:
   notes: >-
     AI provenance: Joe direction/design/review plus Kai
     formalization. Joe Bolle is responsible for the
-    submission. Licenses distinct: this source Apache-2.0,
+    submission. The review follow-up added threshold-gated shedding. Licenses distinct: this source Apache-2.0,
     Zenodo background CC BY 4.0, C19 foundation MIT.
 
 fidelity:
@@ -148,9 +141,8 @@ fidelity:
     their own structural factors. Internal stress lumps
     rotation, pressure, and cohesion as one declared
     input. Hesitance scaling of effective self-gravity,
-    push-out, drift, retention shedding, and two-way
-    fragment splitting are the specified candidate
-    dynamics being tested, not established physics. Exact
+    push-out, drift, negative-margin retention, and two-way
+    fragment splitting are declared model rules. Exact
     rational arithmetic; no square root.
 
 review:

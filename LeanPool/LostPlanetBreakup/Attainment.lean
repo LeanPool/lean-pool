@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -8,17 +9,14 @@ module
 public import LeanPool.LostPlanetBreakup.Basic
 public import LeanPool.LostPlanetBreakup.Evolution
 
-/-! # Attainment and obstruction
+/-! # Attainment and onset of shedding
 
-Candidate model only. Claims only what Lean proves.
-No added numbers. Positive drift attains breakup:
-width crosses any threshold in finite steps and the
-margin goes negative. Zero drift never crosses from
-below. Shedding attains every tolerance but, at
-positive retention, never finishes in finite steps:
-complete breakup is asymptotic in this dynamics, not
-an event at a finite step. Driven choices attain
-declared targets exactly in one step, uniquely. -/
+Positive width drift eventually produces a negative margin. Under the
+prescribed shedding rule, only steps with negative margin apply the
+retention factor. Once the margin is negative it stays negative under
+positive drift, and the previously established geometric bounds apply
+to all later steps.
+-/
 
 namespace LeanPool.LostPlanetBreakup
 
@@ -176,15 +174,7 @@ theorem shed_strict_anti_retention {x q1 q2 : Rat}
 
 /-! ## Mains: attainment -/
 
-/-- Main declaration: breakup attainment and its
-obstructions. Positive drift crosses every threshold
-and makes the margin negative in finite steps; zero
-drift from at or below threshold never breaks; intact
-mass and piece mass attain every positive tolerance;
-shed mass comes within every tolerance of the whole;
-but at positive starting mass and positive retention
-intact mass is never zero at any positive finite step,
-so complete breakup is asymptotic, not finite. -/
+/-- Separate attainment facts for the width, retention, and splitting formulas. -/
 theorem breakup_attainment
     {g H s0 d s x q M eps : Rat} (hH : 0 < H)
     (hs0 : 0 ≤ s0) (hd : 0 < d) (hstress : 0 < s)
@@ -209,6 +199,55 @@ theorem breakup_attainment
   cases h with
   | inl h1 => grind
   | inr h1 => grind
+
+/-- Under the declared negative-margin rule, shedding starts only after crossing
+the width threshold. Every subsequent step applies retention, exactly. -/
+theorem threshold_linked_shedding
+    {g H s0 d s x q : Rat} (hg : 0 < g) (hH : 0 < H) (hs0 : 0 ≤ s0)
+    (hd : 0 < d) (hstress : 0 < s) (hx : 0 < x) (hq0 : 0 < q) (hq1 : q < 1) :
+    let marginAt := fun t => margin g H (sigmaAt s0 d t) s
+    (∀ t : Nat, thresholdShed x q marginAt t + thresholdIntact x q marginAt t = x
+      ∧ 0 < thresholdIntact x q marginAt t
+      ∧ (thresholdShed x q marginAt t < thresholdShed x q marginAt (t + 1)
+        ↔ sigmaStar g H s < sigmaAt s0 d t))
+    ∧ (s0 ≤ sigmaStar g H s → ∀ t : Nat,
+        thresholdShed x q (fun n => margin g H (sigmaAt s0 0 n) s) t = 0)
+    ∧ (∃ start : Nat, marginAt start < 0 ∧ ∀ n : Nat,
+        thresholdIntact x q marginAt (start + n) =
+          intact (thresholdIntact x q marginAt start) q n)
+    ∧ (∀ eps : Rat, 0 < eps → ∃ t : Nat, thresholdIntact x q marginAt t < eps) := by
+  dsimp only
+  let marginAt := fun t => margin g H (sigmaAt s0 d t) s
+  obtain ⟨start, hstart⟩ := margin_eventually_neg hH hs0 hd hstress
+  have hmargin (n : Nat) : marginAt (start + n) < 0 := by
+    induction n with
+    | zero => exact hstart
+    | succ n ih =>
+      have := margin_sigmaAt_anti (s := s) hg hH hs0 hd (start + n)
+      change marginAt (start + n + 1) < 0
+      dsimp only [marginAt] at ih ⊢
+      grind
+  have hdecay (n : Nat) :
+      thresholdIntact x q marginAt (start + n) =
+        intact (thresholdIntact x q marginAt start) q n := by
+    unfold thresholdIntact
+    rw [negativeMarginSteps_add_of_neg hmargin, intact_add]
+  refine ⟨?_, ?_, ⟨start, hstart, hdecay⟩, ?_⟩
+  · intro t
+    refine ⟨shed_add_intact x q _, intact_pos hx hq0 _, ?_⟩
+    have hwidth : 0 ≤ sigmaAt s0 d t := Rat.le_trans hs0 (sigmaAt_ge (Rat.le_of_lt hd) t)
+    exact (thresholdShed_increases_iff hx hq0 hq1 marginAt t).trans
+      (margin_neg_iff hH hwidth hstress)
+  · intro hbelow t
+    unfold thresholdShed
+    rw [negativeMarginSteps_eq_zero (no_breakup_zero_drift hH hs0 hstress hbelow) t]
+    unfold shed
+    rw [intact_zero]
+    grind
+  · intro eps heps
+    have hpositive : 0 < thresholdIntact x q marginAt start := intact_pos hx hq0 _
+    obtain ⟨n, hn⟩ := intact_eventually_lt hpositive (Rat.le_of_lt hq0) hq1 heps
+    exact ⟨start + n, hdecay n ▸ hn⟩
 
 /-- Main declaration: driven attainment. A declared
 width target is attained in one drift step by a unique

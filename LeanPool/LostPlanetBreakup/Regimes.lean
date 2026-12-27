@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -9,17 +10,14 @@ public import LeanPool.LostPlanetBreakup.Basic
 public import LeanPool.LostPlanetBreakup.Evolution
 public import LeanPool.LostPlanetBreakup.Attainment
 
-/-! # Regimes: comet sign, identifiability, sigma recovery
+/-! # Solar quantities and readout identifiability
 
-Candidate model only. Claims only what Lean proves.
-No added numbers. The comet channel and the lost-planet
-channel have opposite distance signs: flux, tide, and
-solar gravity rise inward, while hesitance margin does
-not contain distance at all. Activity rising toward the
-sun therefore cannot be far-loss breakup in this model,
-and breakup readout alone cannot identify distance.
-What the margin does identify is the width `sigma`,
-exactly, by inversion. -/
+For positive distances the prescribed solar quantities increase inward,
+and the modeled tidal margin decreases inward. With the other inputs
+held fixed, the width margin and retained-mass readout are independent
+of distance. Under positive gravity and scale, the margin determines
+width by inversion.
+-/
 
 namespace LeanPool.LostPlanetBreakup
 
@@ -97,16 +95,7 @@ theorem sigma_eq_of_margin {g H sigma s : Rat}
 
 /-! ## Mains: regimes -/
 
-/-- Main declaration: comet channel sign distinction.
-Moving inward, solar flux, tide, and gravity all
-strictly rise, with inward-over-outward ratios strictly
-above one, and the tidal margin strictly falls; the
-hesitance margin and readout are unchanged because
-distance does not occur in them. So inward-rising
-activity and far-loss breakup have opposite signs in
-this model and cannot be the same channel. This does
-not claim comets are or are not dead planet fragments;
-it gives the sign test that separates the channels. -/
+/-- Compare the specified gravity, flux, and tide at two positive distances. -/
 theorem comet_channel_sign_distinction
     {g G M L R H sigma s x q a b : Rat} (hG : 0 < G)
     (hM : 0 < M) (hL : 0 < L) (hR : 0 < R) (ha : 0 < a)
@@ -129,23 +118,32 @@ theorem comet_channel_sign_distinction
     tidalMargin_mono hG hM hR ha hab,
     rfl⟩
 
-/-- Main declaration: distance identifiability
-obstruction. No function of the breakup readout
-(margin and intact mass) returns the distance for
-every distance, because the readout does not contain
-distance: the same readout would have to return two
-different distances. Breakup alone cannot say how far
-out the body was; a distance-resolving datum is
-necessary. -/
+/-- The observation map at a specified distance, with all other inputs fixed.
+The width margin and retained mass have no distance dependence. -/
+@[expose] def distanceReadout (g H sigma s x q : Rat) (t : Nat) (_distance : Rat) : Rat × Rat :=
+  readout g H sigma s x q t
+
+/-- Distinct positive distances yield the same observation when the other inputs
+are fixed, so the observation has no inverse on positive distances. -/
+theorem positive_distance_identifiability_obstruction
+    (g H sigma s x q : Rat) (t : Nat) {a b : Rat}
+    (ha : 0 < a) (hb : 0 < b) (hne : a ≠ b) :
+    distanceReadout g H sigma s x q t a = distanceReadout g H sigma s x q t b
+      ∧ ¬ ∃ f : Rat × Rat → Rat,
+        ∀ distance : Rat, 0 < distance →
+          f (distanceReadout g H sigma s x q t distance) = distance := by
+  refine ⟨rfl, ?_⟩
+  rintro ⟨f, hf⟩
+  apply hne
+  exact (hf a ha).symm.trans (hf b hb)
+
 theorem distance_identifiability_obstruction
     (g H sigma s x q : Rat) (t : Nat) :
     ¬ ∃ f : Rat × Rat → Rat,
         ∀ a : Rat, f (readout g H sigma s x q t) = a := by
-  intro h
-  obtain ⟨f, hf⟩ := h
-  have h0 := hf 0
-  have h1 := hf 1
-  grind
+  rintro ⟨f, hf⟩
+  exact (positive_distance_identifiability_obstruction g H sigma s x q t
+    (a := 1) (b := 2) (by grind) (by grind) (by grind)).2 ⟨f, fun a _ => hf a⟩
 
 /-- Main declaration: sigma identification from margin.
 The width is recovered exactly from effective gravity

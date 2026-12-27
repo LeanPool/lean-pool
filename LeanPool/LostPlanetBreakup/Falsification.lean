@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -10,18 +11,13 @@ public import LeanPool.LostPlanetBreakup.Evolution
 public import LeanPool.LostPlanetBreakup.Attainment
 public import LeanPool.LostPlanetBreakup.Regimes
 
-/-! # Falsification kill criteria and capstone
+/-! # Consistency tests for the prescribed formulas
 
-Candidate model only. Claims only what Lean proves.
-No added numbers. Each kill criterion is a proved
-impossibility in the model, stated so an observation
-matching it kills the candidate with no refit: breakup
-by distance alone, margin sign on the wrong side of
-threshold, intact mass rising without a source, shed
-mass falling, finite complete breakup at positive
-retention, fragment mass not conserved, pieces growing
-under splitting, flux rising outward, or distance
-recovered from breakup readout alone. -/
+The tests concern the tidal margin at fixed inputs, the width margin,
+geometric retention, and the specified fragment cascade. The observed
+pair of width margin and retained mass cannot distinguish positive
+distances when the other inputs are held fixed.
+-/
 
 namespace LeanPool.LostPlanetBreakup
 
@@ -29,16 +25,7 @@ public section
 
 /-! ## Main: kill criteria -/
 
-/-- Main declaration: falsification kill criteria.
-Every listed observation is impossible in the model:
-tide-bound near but tide-unbound far; negative margin
-below threshold or positive margin above it; intact
-mass rising or shed mass falling across a shedding
-step; intact mass zero at a positive finite step from
-positive start and retention; fragment count times
-piece mass different from the total; piece mass rising
-across a split; flux rising outward; distance recovered
-from readout alone. Any one kills the candidate. -/
+/-- Incompatible signs, mass changes, and distance recovery for the specified model. -/
 theorem falsification_kill_criteria
     {g G M L R H sigma s x q a b : Rat} (hG : 0 < G)
     (hM : 0 < M) (hL : 0 < L) (hR : 0 < R) (hH : 0 < H)
@@ -58,7 +45,7 @@ theorem falsification_kill_criteria
       ∧ ¬ pieceMass x t < pieceMass x (t + 1)
       ∧ ¬ solarFlux L a < solarFlux L b
       ∧ ¬ ∃ f : Rat × Rat → Rat,
-          ∀ d : Rat, f (readout g H sigma s x q t) = d := by
+          ∀ d : Rat, 0 < d → f (distanceReadout g H sigma s x q t d) = d := by
   have hmargin : tidalMargin g G M R a
       < tidalMargin g G M R b :=
     tidalMargin_mono hG hM hR ha hab
@@ -85,22 +72,10 @@ theorem falsification_kill_criteria
     fun h => by grind, fun h => by grind, hzero,
     frag_total x t, fun h => by grind,
     fun h => by grind,
-    distance_identifiability_obstruction g H sigma s x q t⟩
+    (positive_distance_identifiability_obstruction g H sigma s x q t
+      ha (by grind : 0 < b) (by grind : a ≠ b)).2⟩
 
-/-- Main declaration: capstone. A lost planet pushed
-farther out is protected from its sun, not broken by
-it: tide, flux, and solar gravity fall and tidal margin
-rises with distance. Breakup in the candidate is a
-hesitance width crossing the exact threshold, attained
-in finite steps under positive drift and never under
-zero drift from below threshold. Shedding conserves
-mass, attains every tolerance, and never finishes in
-finite steps at positive retention. Inward-rising
-activity has the comet-channel sign, opposite to
-far-loss breakup. Margin identifies width exactly and
-readout cannot identify distance. Candidate only;
-whether any comet or meteor is a dead planet fragment
-is not claimed and remains open. -/
+/-- Combined consequences of the tidal, width, retention, and observation formulas. -/
 theorem capstone_lost_planet_breakup
     {g G M L R H s0 d s x q a b eps : Rat} (hg : 0 < g)
     (hG : 0 < G) (hM : 0 < M) (hL : 0 < L) (hR : 0 < R)
@@ -121,7 +96,7 @@ theorem capstone_lost_planet_breakup
       ∧ 1 < solarFlux L a / solarFlux L b
       ∧ s0 = H * (g / (margin g H s0 s + s) - 1)
       ∧ ¬ ∃ f : Rat × Rat → Rat,
-          ∀ dist : Rat, f (readout g H s0 s x q t) = dist := by
+          ∀ dist : Rat, 0 < dist → f (distanceReadout g H s0 s x q t dist) = dist := by
   have hzero : intact x q t ≠ 0 := by
     intro hz
     have h := (intact_eq_zero_iff ht).mp hz
@@ -139,7 +114,8 @@ theorem capstone_lost_planet_breakup
     frag_total x t,
     flux_ratio_gt_one hL ha hab,
     sigma_eq_of_margin hg hH hs0,
-    distance_identifiability_obstruction g H s0 s x q t⟩
+    (positive_distance_identifiability_obstruction g H s0 s x q t
+      ha (by grind : 0 < b) (by grind : a ≠ b)).2⟩
 
 end
 

@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -13,13 +14,15 @@ public import LeanPool.LostPlanetBreakup.Evolution
 public import LeanPool.LostPlanetBreakup.Falsification
 public import LeanPool.LostPlanetBreakup.Regimes
 
-open LeanPool.LostPlanetBreakup
+/-! # Exercises for the prescribed tidal and shedding model -/
 
 challenge_pair
 
+open LeanPool.LostPlanetBreakup
 
-theorem known_distance_relations_challenge :
-    ∀ {G M m L R a b : Rat} (hG : 0 < G) (hM : 0 < M) (hm : 0 < m) (hL : 0 < L) (hR : 0 < R) (ha : 0 < a) (hb : 0 < b),
+public theorem known_distance_relations_challenge :
+    ∀ {G M m L R a b : Rat} (_hG : 0 < G) (_hM : 0 < M) (_hm : 0 < m) (_hL : 0 < L) (_hR : 0 < R)
+      (_ha : 0 < a) (_hb : 0 < b),
       solarTide G M R a
         = 2 * (R / a) * solarGravity G M a
       ∧ escapeSq G m R = 2 * selfGravity G m R * R
@@ -34,8 +37,9 @@ theorem known_distance_relations_challenge :
       ∧ solarTide G M R b / solarTide G M R a
           = (a * a * a) / (b * b * b) := sorry
 
-theorem distance_alone_stabilizes_challenge :
-    ∀ {g G M L R a b : Rat} (hG : 0 < G) (hM : 0 < M) (hL : 0 < L) (hR : 0 < R) (ha : 0 < a) (hab : a < b),
+public theorem distance_alone_stabilizes_challenge :
+    ∀ {g G M L R a b : Rat} (_hG : 0 < G) (_hM : 0 < M) (_hL : 0 < L) (_hR : 0 < R) (_ha : 0 < a)
+      (_hab : a < b),
       solarGravity G M b < solarGravity G M a
       ∧ solarTide G M R b < solarTide G M R a
       ∧ solarFlux L b < solarFlux L a
@@ -45,8 +49,8 @@ theorem distance_alone_stabilizes_challenge :
       ∧ (tidalMargin g G M R b ≤ 0
           → tidalMargin g G M R a < 0) := sorry
 
-theorem hesitance_breakup_threshold_challenge :
-    ∀ {g H sigma s : Rat} (hg : 0 < g) (hH : 0 < H) (hs : 0 ≤ sigma) (hstress : 0 < s),
+public theorem hesitance_breakup_threshold_challenge :
+    ∀ {g H sigma s : Rat} (_hg : 0 < g) (_hH : 0 < H) (_hs : 0 ≤ sigma) (_hstress : 0 < s),
       margin g H sigma s
         = s * (sigmaStar g H s - sigma) / (H + sigma)
       ∧ (0 < margin g H sigma s
@@ -60,8 +64,9 @@ theorem hesitance_breakup_threshold_challenge :
       ∧ effGravity g H sigma ≤ g
       ∧ yStar H sigma + delta H sigma = 1 := sorry
 
-theorem push_out_evolution_challenge :
-    ∀ {g G M L R a p : Rat} (hG : 0 < G) (hM : 0 < M) (hR : 0 < R) (ha : 0 < a) (hp : 1 < p) (t : Nat),
+public theorem push_out_evolution_challenge :
+    ∀ {g G M L R a p : Rat} (_hG : 0 < G) (_hM : 0 < M) (_hR : 0 < R) (_ha : 0 < a) (_hp : 1 < p)
+      (t : Nat),
       pushA a p 0 = a
       ∧ pushA a p (t + 1) = p * pushA a p t
       ∧ a ≤ pushA a p t
@@ -75,8 +80,8 @@ theorem push_out_evolution_challenge :
       ∧ tidalMargin g G M R (pushA a p t)
           < tidalMargin g G M R (pushA a p (t + 1)) := sorry
 
-theorem sigma_drift_evolution_challenge :
-    ∀ {g H s0 d s : Rat} (hg : 0 < g) (hH : 0 < H) (hs0 : 0 ≤ s0) (hd : 0 < d) (t m n : Nat),
+public theorem sigma_drift_evolution_challenge :
+    ∀ {g H s0 d s : Rat} (_hg : 0 < g) (_hH : 0 < H) (_hs0 : 0 ≤ s0) (_hd : 0 < d) (t m n : Nat),
       sigmaAt s0 d 0 = s0
       ∧ sigmaAt s0 d (t + 1) = sigmaAt s0 d t + d
       ∧ s0 ≤ sigmaAt s0 d t
@@ -86,8 +91,8 @@ theorem sigma_drift_evolution_challenge :
       ∧ margin g H (sigmaAt s0 d (t + 1)) s
           < margin g H (sigmaAt s0 d t) s := sorry
 
-theorem intact_mass_shedding_evolution_challenge :
-    ∀ {x q : Rat} (hx : 0 < x) (hq0 : 0 < q) (hq1 : q < 1) (t m n : Nat),
+public theorem intact_mass_shedding_evolution_challenge :
+    ∀ {x q : Rat} (_hx : 0 < x) (_hq0 : 0 < q) (_hq1 : q < 1) (t m n : Nat),
       intact x q 0 = x
       ∧ intact x q (t + 1) = q * intact x q t
       ∧ 0 < intact x q t
@@ -102,8 +107,8 @@ theorem intact_mass_shedding_evolution_challenge :
           = shed x q t
       ∧ intact x q (m + n) = intact (intact x q m) q n := sorry
 
-theorem fragment_cascade_conservation_challenge :
-    ∀ {M : Rat} (hM : 0 < M) (t : Nat),
+public theorem fragment_cascade_conservation_challenge :
+    ∀ {M : Rat} (_hM : 0 < M) (t : Nat),
       fragCount 0 = 1
       ∧ fragCount (t + 1) = 2 * fragCount t
       ∧ 1 ≤ fragCount t
@@ -114,19 +119,25 @@ theorem fragment_cascade_conservation_challenge :
       ∧ pieceMass M (t + 1) < pieceMass M t
       ∧ fragCount t * pieceMass M t = M := sorry
 
-theorem breakup_attainment_challenge :
-    ∀ {g H s0 d s x q M eps : Rat} (hH : 0 < H) (hs0 : 0 ≤ s0) (hd : 0 < d) (hstress : 0 < s) (hx : 0 < x) (hq0 : 0 < q) (hq1 : q < 1) (hM : 0 < M) (heps : 0 < eps),
-      (∃ t : Nat, sigmaStar g H s < sigmaAt s0 d t)
-      ∧ (∃ t : Nat, margin g H (sigmaAt s0 d t) s < 0)
-      ∧ (s0 ≤ sigmaStar g H s
-          → ∀ t : Nat, 0 ≤ margin g H (sigmaAt s0 0 t) s)
-      ∧ (∃ t : Nat, intact x q t < eps)
-      ∧ (∃ t : Nat, x - shed x q t < eps)
-      ∧ (∃ t : Nat, pieceMass M t < eps)
-      ∧ (∀ t : Nat, 0 < t → intact x q t ≠ 0) := sorry
+public theorem threshold_linked_shedding_challenge :
+    ∀ {g H s0 d s x q : Rat} (_hg : 0 < g) (_hH : 0 < H) (_hs0 : 0 ≤ s0)
+    (_hd : 0 < d) (_hstress : 0 < s) (_hx : 0 < x) (_hq0 : 0 < q) (_hq1 : q < 1),
+    let marginAt := fun t => margin g H (sigmaAt s0 d t) s
+    (∀ t : Nat, thresholdShed x q marginAt t + thresholdIntact x q marginAt t = x
+      ∧ 0 < thresholdIntact x q marginAt t
+      ∧ (thresholdShed x q marginAt t < thresholdShed x q marginAt (t + 1)
+        ↔ sigmaStar g H s < sigmaAt s0 d t))
+    ∧ (s0 ≤ sigmaStar g H s → ∀ t : Nat,
+        thresholdShed x q (fun n => margin g H (sigmaAt s0 0 n) s) t = 0)
+    ∧ (∃ start : Nat, marginAt start < 0 ∧ ∀ n : Nat,
+        thresholdIntact x q marginAt (start + n) =
+          intact (thresholdIntact x q marginAt start) q n)
+    ∧ (∀ eps : Rat, 0 < eps → ∃ t : Nat, thresholdIntact x q marginAt t < eps) :=
+  sorry
 
-theorem driven_attainment_challenge :
-    ∀ {s0 sigmaTarget x intactTarget a distTarget : Rat} (hx : 0 < x) (ht0 : 0 ≤ intactTarget) (ht1 : intactTarget ≤ x) (ha : 0 < a) (hdt : 0 < distTarget),
+public theorem driven_attainment_challenge :
+    ∀ {s0 sigmaTarget x intactTarget a distTarget : Rat} (_hx : 0 < x) (_ht0 : 0 ≤ intactTarget)
+      (_ht1 : intactTarget ≤ x) (_ha : 0 < a) (_hdt : 0 < distTarget),
       (∃ d : Rat, sigmaAt s0 d 1 = sigmaTarget
       ∧ ∀ d' : Rat, sigmaAt s0 d' 1 = sigmaTarget → d' = d)
       ∧ (∃ q : Rat, 0 ≤ q ∧ q ≤ 1
@@ -137,32 +148,25 @@ theorem driven_attainment_challenge :
           ∧ ∀ p' : Rat, pushA a p' 1 = distTarget
               → p' = p) := sorry
 
-theorem retention_comparison_challenge :
-    ∀ {g H s1 s2 s x q1 q2 : Rat} (hg : 0 < g) (hH : 0 < H) (hs1 : 0 ≤ s1) (h12s : s1 < s2) (hx : 0 < x) (hq1 : 0 < q1) (h12q : q1 < q2) {t : Nat} (ht : 0 < t),
+public theorem retention_comparison_challenge :
+    ∀ {g H s1 s2 s x q1 q2 : Rat} (_hg : 0 < g) (_hH : 0 < H) (_hs1 : 0 ≤ s1) (_h12s : s1 < s2)
+      (_hx : 0 < x) (_hq1 : 0 < q1) (_h12q : q1 < q2) {t : Nat} (_ht : 0 < t),
       intact x q1 t < intact x q2 t
       ∧ shed x q2 t < shed x q1 t
       ∧ effGravity g H s2 < effGravity g H s1
       ∧ margin g H s2 s < margin g H s1 s := sorry
 
-theorem comet_channel_sign_distinction_challenge :
-    ∀ {g G M L R H sigma s x q a b : Rat} (hG : 0 < G) (hM : 0 < M) (hL : 0 < L) (hR : 0 < R) (ha : 0 < a) (hab : a < b) (t : Nat),
-      solarFlux L b < solarFlux L a
-      ∧ solarTide G M R b < solarTide G M R a
-      ∧ solarGravity G M b < solarGravity G M a
-      ∧ 1 < solarFlux L a / solarFlux L b
-      ∧ 1 < solarTide G M R a / solarTide G M R b
-      ∧ 1 < solarGravity G M a / solarGravity G M b
-      ∧ tidalMargin g G M R a < tidalMargin g G M R b
-      ∧ readout g H sigma s x q t
-          = readout g H sigma s x q t := sorry
+public theorem positive_distance_identifiability_obstruction_challenge :
+    ∀ (g H sigma s x q : Rat) (t : Nat) {a b : Rat}
+    (_ha : 0 < a) (_hb : 0 < b) (_hne : a ≠ b),
+    distanceReadout g H sigma s x q t a = distanceReadout g H sigma s x q t b
+      ∧ ¬ ∃ f : Rat × Rat → Rat,
+        ∀ distance : Rat, 0 < distance → f (distanceReadout g H sigma s x q t distance) =
+          distance := sorry
 
-theorem distance_identifiability_obstruction_challenge :
-    ∀ (g H sigma s x q : Rat) (t : Nat),
-      ¬ ∃ f : Rat × Rat → Rat,
-        ∀ a : Rat, f (readout g H sigma s x q t) = a := sorry
-
-theorem sigma_identification_from_margin_challenge :
-    ∀ {g H sigma s1 s2 s : Rat} (hg : 0 < g) (hH : 0 < H) (hs : 0 ≤ sigma) (hs1 : 0 ≤ s1) (hs2 : 0 ≤ s2),
+public theorem sigma_identification_from_margin_challenge :
+    ∀ {g H sigma s1 s2 s : Rat} (_hg : 0 < g) (_hH : 0 < H) (_hs : 0 ≤ sigma) (_hs1 : 0 ≤ s1) (_hs2
+      : 0 ≤ s2),
       sigma = H * (g / effGravity g H sigma - 1)
       ∧ sigma = H * (g / (margin g H sigma s + s) - 1)
       ∧ (margin g H s1 s = margin g H s2 s → s1 = s2)
@@ -170,8 +174,11 @@ theorem sigma_identification_from_margin_challenge :
           → s1 = s2)
       ∧ (s1 < s2 → margin g H s2 s < margin g H s1 s) := sorry
 
-theorem falsification_kill_criteria_challenge :
-    ∀ {g G M L R H sigma s x q a b : Rat} (hG : 0 < G) (hM : 0 < M) (hL : 0 < L) (hR : 0 < R) (hH : 0 < H) (hs : 0 ≤ sigma) (hstress : 0 < s) (hx : 0 < x) (hq0 : 0 < q) (hq1 : q < 1) (ha : 0 < a) (hab : a < b) (t : Nat) (ht : 0 < t),
+public theorem falsification_kill_criteria_challenge :
+    ∀ {g G M L R H sigma s x q a b : Rat} (_hG : 0 < G) (_hM : 0 < M) (_hL : 0 < L) (_hR : 0 < R)
+      (_hH : 0 < H) (_hs : 0 ≤ sigma) (_hstress : 0 < s) (_hx : 0 < x) (_hq0 : 0 < q) (_hq1 :
+        q < 1)
+      (_ha : 0 < a) (_hab : a < b) (t : Nat) (_ht : 0 < t),
       ¬ (0 < tidalMargin g G M R a
         ∧ tidalMargin g G M R b ≤ 0)
       ∧ ¬ (sigma < sigmaStar g H s
@@ -185,10 +192,14 @@ theorem falsification_kill_criteria_challenge :
       ∧ ¬ pieceMass x t < pieceMass x (t + 1)
       ∧ ¬ solarFlux L a < solarFlux L b
       ∧ ¬ ∃ f : Rat × Rat → Rat,
-          ∀ d : Rat, f (readout g H sigma s x q t) = d := sorry
+          ∀ d : Rat, 0 < d → f (distanceReadout g H sigma s x q t d) = d :=
+            sorry
 
-theorem capstone_lost_planet_breakup_challenge :
-    ∀ {g G M L R H s0 d s x q a b eps : Rat} (hg : 0 < g) (hG : 0 < G) (hM : 0 < M) (hL : 0 < L) (hR : 0 < R) (hH : 0 < H) (hs0 : 0 ≤ s0) (hd : 0 < d) (hstress : 0 < s) (hx : 0 < x) (hq0 : 0 < q) (hq1 : q < 1) (ha : 0 < a) (hab : a < b) (heps : 0 < eps) (t : Nat) (ht : 0 < t),
+public theorem capstone_lost_planet_breakup_challenge :
+    ∀ {g G M L R H s0 d s x q a b eps : Rat} (_hg : 0 < g) (_hG : 0 < G) (_hM : 0 < M) (_hL : 0 <
+      L) (_hR : 0 < R) (_hH : 0 < H) (_hs0 : 0 ≤ s0) (_hd : 0 < d) (_hstress : 0 < s) (_hx : 0 < x)
+      (_hq0 : 0 < q) (_hq1 : q < 1) (_ha : 0 < a) (_hab : a < b) (_heps : 0 < eps) (t : Nat) (_ht :
+      0 < t),
       solarTide G M R b < solarTide G M R a
       ∧ solarFlux L b < solarFlux L a
       ∧ tidalMargin g G M R a < tidalMargin g G M R b
@@ -202,4 +213,5 @@ theorem capstone_lost_planet_breakup_challenge :
       ∧ 1 < solarFlux L a / solarFlux L b
       ∧ s0 = H * (g / (margin g H s0 s + s) - 1)
       ∧ ¬ ∃ f : Rat × Rat → Rat,
-          ∀ dist : Rat, f (readout g H s0 s x q t) = dist := sorry
+          ∀ dist : Rat, 0 < dist → f (distanceReadout g H s0 s x q t dist) = dist :=
+            sorry

@@ -1,69 +1,22 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
-/-! # Lost planet, comet breakup, and gravity hesitance
+/-! # Tidal margin and the width threshold
 
-Candidate model only. Claims only what Lean proves.
-No added numbers: every quantity is a declared input
-variable or falls out of the known relations and the
-specified dynamics. The only numerals are structural
-ones already inside those known relations: the escape
-relation and the tidal relation carry their own factor,
-and fragment splitting is into two pieces per step by
-definition of the specified cascade.
+For the declared inverse-square gravity and flux and inverse-cube tide,
+increasing positive distance with the other inputs fixed decreases these
+three quantities and raises the modeled tidal margin. This compares a
+specified self-gravity term with a tidal term.
 
-Joe's candidate, stated plainly: a planet pushed far
-from its sun becomes a lost, dying body, and comets
-and meteors are such bodies falling apart for lack of
-gravity. This package tests that claim by sign, and
-the sign splits it in two.
-
-What falls out of the known relations: solar gravity,
-solar tide across the body, and solar flux all fall as
-distance grows, while the body's self-gravity and
-escape speed do not contain distance at all. So lack
-of the sun's gravity cannot break the body in this
-model: pushing a bound body farther out strictly
-raises its tidal binding margin. Distance alone
-stabilizes. That is a proved obstruction to the
-literal far-from-the-sun breakup reading, and it also
-separates the comet channel: tidal stress and heating
-rise inward, so activity that rises toward the sun has
-the opposite distance sign from far-loss breakup.
-
-What can break the body in the candidate is gravity
-hesitance at its own boundary: effective self-gravity
-is the declared self-gravity scaled by `H / (H + sigma)`
-for declared cohesion scale `H` and hesitance width
-`sigma`. Against a declared internal stress `s`
-(rotation, pressure, and cohesion lumped as one
-declared input), the binding margin is positive,
-zero, or negative exactly as `sigma` is below, at, or
-above the threshold `H * (g - s) / s`, which falls out
-of the relations and is not assigned. Breakup is
-therefore a width crossing, not a distance crossing,
-and the two channels are distinguishable by their
-distance sign. Whether any physical boundary realizes
-this hesitance, and whether any comet or meteor is a
-dead planet fragment, remains open and is not claimed.
-
-Known relations used as declared inputs: solar gravity
-`G * M / (a * a)`, solar tide across radius `R` as
-`2 * G * M * R / (a * a * a)`, flux `L / (a * a)`,
-self-gravity `G * m / (R * R)`, escape speed squared
-`2 * G * m / R`. No values are assigned to any input;
-in particular no Planet Y distance, mass, or orbit
-number is used. Greg D. Partin's C19 foundation is
-credited distinctly in the card and formalization;
-Partin is not a coauthor and no C19 result is used.
-Background: Joseph Bolle, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from this
-Apache-2.0 Lean source. Exact `Rat` throughout; no
-square root, floating point, or Mathlib.
+The separate width model scales self-gravity by `H / (H + sigma)` and
+subtracts the declared internal stress `s`. Under the stated positivity
+conditions, its margin changes sign at `H * (g - s) / s`. The dynamics
+module uses this sign in a prescribed shedding rule.
 -/
 
 namespace LeanPool.LostPlanetBreakup
@@ -580,7 +533,7 @@ self-gravity `g` scaled by the effective fraction. -/
 
 /-- Binding margin: effective self-gravity minus
 declared internal stress `s`. Positive is bound,
-negative is breakup in the candidate. -/
+a negative value triggers the prescribed shedding rule. -/
 @[expose] def margin (g H sigma s : Rat) : Rat :=
   effGravity g H sigma - s
 
@@ -924,13 +877,9 @@ theorem known_distance_relations
       have h3 : b ≠ 0 := by grind
       grind⟩
 
-/-- Main declaration: distance alone stabilizes. At a
-strictly larger distance solar gravity, solar tide,
-and solar flux are all strictly smaller, the tidal
-binding margin is strictly larger, and a body bound
-against tide at the nearer distance is bound at the
-farther one. Lack of the sun's gravity does not break
-the body in this model; it protects it. -/
+/-- With self-gravity and the other inputs fixed, larger positive distance
+decreases the modeled solar quantities and increases the tidal margin.
+A positive tidal margin stays positive as distance increases. -/
 theorem distance_alone_stabilizes
     {g G M L R a b : Rat} (hG : 0 < G) (hM : 0 < M)
     (hL : 0 < L) (hR : 0 < R) (ha : 0 < a) (hab : a < b) :
@@ -951,8 +900,7 @@ theorem distance_alone_stabilizes
     fun h => by grind,
     fun h => by grind⟩
 
-/-- Main declaration: hesitance breakup is a width
-threshold. The margin has the exact threshold form,
+/-- The width-dependent margin has an exact sign threshold. The margin has the exact threshold form,
 is positive, zero, or negative exactly as the width
 is below, at, or above `sigmaStar`, the threshold is
 positive exactly when internal stress is below

@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -7,20 +8,14 @@ module
 
 public import LeanPool.LostPlanetBreakup.Basic
 
-/-! # Specified evolution: push-out, drift, shedding, cascade
+/-! # Prescribed distance, width, and mass evolutions
 
-Candidate model only. Claims only what Lean proves.
-No added numbers: push factor, drift, retention, and
-all starting values are declared inputs. The dynamics
-is specified, not derived: distance multiplies by a
-declared push factor each step, hesitance width drifts
-by a declared amount each step, intact mass retains a
-declared fraction each step, and the fragment cascade
-splits every piece in two each step by definition.
-What is proved is what those dynamics do exactly:
-closed forms, monotonicity, conservation, and the
-opposite distance signs of the solar channels versus
-the hesitance channel. -/
+Distance multiplies by a declared factor and width changes by a declared
+drift at each step. The geometric mass formula gives the result after a
+specified number of shedding steps. Under the margin-gated rule, only a
+negative-margin step counts. The separate fragment cascade splits each
+piece in two per splitting step.
+-/
 
 namespace LeanPool.LostPlanetBreakup
 
@@ -245,6 +240,52 @@ theorem intact_add (x q : Rat) (m n : Nat) :
   unfold intact
   rw [powR_add]; grind
 
+/-- Number of shedding steps before time `t` under the prescribed rule:
+a step sheds mass exactly when its margin is strictly negative. -/
+@[expose] def negativeMarginSteps (marginAt : Nat → Rat) : Nat → Nat
+  | 0 => 0
+  | t + 1 =>
+    if marginAt t < 0 then negativeMarginSteps marginAt t + 1
+    else negativeMarginSteps marginAt t
+
+/-- Intact mass when retention acts only on negative-margin steps. -/
+@[expose] def thresholdIntact (x q : Rat) (marginAt : Nat → Rat) (t : Nat) : Rat :=
+  intact x q (negativeMarginSteps marginAt t)
+
+/-- Cumulative shed mass under the same negative-margin rule. -/
+@[expose] def thresholdShed (x q : Rat) (marginAt : Nat → Rat) (t : Nat) : Rat :=
+  shed x q (negativeMarginSteps marginAt t)
+
+theorem negativeMarginSteps_eq_zero {marginAt : Nat → Rat}
+    (hmargin : ∀ t, 0 ≤ marginAt t) (t : Nat) :
+    negativeMarginSteps marginAt t = 0 := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    rw [negativeMarginSteps, ite_eq_right (by have := hmargin t; grind), ih]
+
+theorem negativeMarginSteps_add_of_neg {marginAt : Nat → Rat} {start : Nat}
+    (hmargin : ∀ n, marginAt (start + n) < 0) (n : Nat) :
+    negativeMarginSteps marginAt (start + n) = negativeMarginSteps marginAt start + n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    change negativeMarginSteps marginAt (start + n + 1) =
+      negativeMarginSteps marginAt start + n + 1
+    rw [negativeMarginSteps, ite_eq_left (hmargin n), ih]
+
+theorem thresholdShed_increases_iff {x q : Rat} (hx : 0 < x) (hq0 : 0 < q)
+    (hq1 : q < 1) (marginAt : Nat → Rat) (t : Nat) :
+    thresholdShed x q marginAt t < thresholdShed x q marginAt (t + 1) ↔ marginAt t < 0 := by
+  unfold thresholdShed
+  rw [negativeMarginSteps]
+  by_cases h : marginAt t < 0
+  · rw [ite_eq_left h]
+    have := intact_strict_step hx hq0 hq1 (negativeMarginSteps marginAt t)
+    grind [shed]
+  · rw [ite_eq_right h]
+    grind
+
 theorem fragCount_zero : fragCount 0 = 1 := rfl
 
 theorem fragCount_succ (t : Nat) :
@@ -338,8 +379,7 @@ theorem push_out_evolution
 starts at the declared start, grows by the declared
 drift each step, composes over split step counts, and
 the binding margin strictly falls each step at
-positive drift. This is the breakup direction, and it
-contains no distance. -/
+positive drift. The width rule is independent of distance. -/
 theorem sigma_drift_evolution
     {g H s0 d s : Rat} (hg : 0 < g) (hH : 0 < H)
     (hs0 : 0 ≤ s0) (hd : 0 < d) (t m n : Nat) :
@@ -395,8 +435,7 @@ theorem intact_mass_shedding_evolution
 Splitting in two each step doubles the count, halves
 the piece mass, strictly shrinks pieces, and count
 times piece mass is the declared total at every step.
-Breakup redistributes mass; it does not create or
-destroy it in the model. -/
+The prescribed splitting rule conserves total mass. -/
 theorem fragment_cascade_conservation
     {M : Rat} (hM : 0 < M) (t : Nat) :
     fragCount 0 = 1
