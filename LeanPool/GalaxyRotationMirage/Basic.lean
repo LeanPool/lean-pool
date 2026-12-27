@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -46,7 +47,7 @@ not a coauthor and no C19 result is used.
 Background: Joseph Bolle, Zenodo DOI
 10.5281/zenodo.24525538, CC BY 4.0, distinct from
 this Apache-2.0 source. Exact `Rat` throughout; no
-square root, floating point, or Mathlib. Squared
+square root or floating point. Squared
 speeds, squared periods, and squared angular speeds
 are used so every statement is exact.
 -/

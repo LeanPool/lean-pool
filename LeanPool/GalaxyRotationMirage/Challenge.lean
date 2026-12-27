@@ -1,24 +1,30 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
-meta import LeanPoolLinters.Challenge
-
+public import LeanPool.GalaxyRotationMirage.Admissibility
 public import LeanPool.GalaxyRotationMirage.Attainment
 public import LeanPool.GalaxyRotationMirage.Basic
 public import LeanPool.GalaxyRotationMirage.Evolution
 public import LeanPool.GalaxyRotationMirage.Falsification
 public import LeanPool.GalaxyRotationMirage.Regimes
+meta import LeanPoolLinters.Challenge
+
+/-! # GalaxyRotationMirage exercises
+
+Each exercise gives the complete statement of a registered result.
+-/
 
 open LeanPool.GalaxyRotationMirage
 
 challenge_pair
 
-theorem baryonic_falloff_flatness_condition_challenge :
-    ∀ {M r1 r2 : Rat} (hM : 0 < M) (h1 : 0 < r1) (h2 : r1 < r2),
+public theorem baryonic_falloff_flatness_condition_challenge :
+    ∀ {M r1 r2 : Rat} (_ : 0 < M) (_ : 0 < r1) (_ : r1 < r2),
     baryonicSq M r2 < baryonicSq M r1
       ∧ (∀ x y : Rat,
           gap (baryonicSq M r1) (baryonicSq M r2) x y = 0
@@ -28,8 +34,8 @@ theorem baryonic_falloff_flatness_condition_challenge :
       ∧ baryonicSq M r1 - baryonicSq M r2
           = M * (r2 - r1) / (r1 * r2) := sorry
 
-theorem apparent_mass_mirage_growth_challenge :
-    ∀ {M r1 r2 V : Rat} (hM : 0 < M) (h1 : 0 < r1) (h2 : r1 < r2) (hV : 0 < V),
+public theorem apparent_mass_mirage_growth_challenge :
+    ∀ {M r1 r2 V : Rat} (_ : 0 < M) (_ : 0 < r1) (_ : r1 < r2) (_ : 0 < V),
     apparentMass r2 V / apparentMass r1 V = r2 / r1
       ∧ apparentMass r1 V < apparentMass r2 V
       ∧ apparentMass r1 (baryonicSq M r1) = M
@@ -39,7 +45,7 @@ theorem apparent_mass_mirage_growth_challenge :
       ∧ angSq r2 V / angSq r1 V
           = (r1 / r2) * (r1 / r2) := sorry
 
-theorem flat_profile_attainment_family_challenge :
+public theorem flat_profile_attainment_family_challenge :
     ∀ {V : Rat} {b : Nat → Rat},
     (∀ i : Nat, speedSq (b i) (excessFor V (b i)) = V)
       ∧ (∀ x : Nat → Rat,
@@ -48,8 +54,8 @@ theorem flat_profile_attainment_family_challenge :
       ∧ (∀ i j : Nat, b i ≤ b j
           → excessFor V (b j) ≤ excessFor V (b i)) := sorry
 
-theorem sector_positivity_threshold_challenge :
-    ∀ {b1 b2 V : Rat} (h : b2 ≤ b1),
+public theorem sector_positivity_threshold_challenge :
+    ∀ {b1 b2 V : Rat} (_ : b2 ≤ b1),
     ((0 ≤ excessFor V b1 ∧ 0 ≤ excessFor V b2)
         ↔ b1 ≤ V)
       ∧ excessFor V b2 - excessFor V b1 = b1 - b2
@@ -60,7 +66,7 @@ theorem sector_positivity_threshold_challenge :
       ∧ gap b1 b2 (excessFor V b1)
           (excessFor V b2) = 0 := sorry
 
-theorem coupled_step_gap_budget_level_challenge :
+public theorem coupled_step_gap_budget_level_challenge :
     ∀ {p q b1 b2 x y : Rat},
     gap b1 b2 (stepX p b1 b2 x y) (stepY q b1 b2 x y)
         = factor p q * gap b1 b2 x y
@@ -76,8 +82,8 @@ theorem coupled_step_gap_budget_level_challenge :
       ∧ (stepY q b1 b2 x y ≠ y
           ↔ q ≠ 0 ∧ gap b1 b2 x y ≠ 0) := sorry
 
-theorem symmetric_budget_level_invariant_challenge :
-    ∀ {p b1 b2 x y : Rat} (hp : 0 < p),
+public theorem symmetric_budget_level_invariant_challenge :
+    ∀ {p b1 b2 x y : Rat} (_ : 0 < p),
     ∀ n : Nat,
         budget (evolve p p b1 b2 x y n).1
             (evolve p p b1 b2 x y n).2
@@ -89,8 +95,8 @@ theorem symmetric_budget_level_invariant_challenge :
             (evolve p p b1 b2 x y n).2
           = powR (factor p p) n * gap b1 b2 x y := sorry
 
-theorem closed_form_evolution_challenge :
-    ∀ {p q b1 b2 x y : Rat} (h : p + q ≠ 0),
+public theorem closed_form_evolution_challenge :
+    ∀ {p q b1 b2 x y : Rat} (_ : p + q ≠ 0),
     ∀ n : Nat,
         (evolve p q b1 b2 x y n).1
           = x + p * gap b1 b2 x y
@@ -106,8 +112,8 @@ theorem closed_form_evolution_challenge :
           = budget x y + (p - q) * gap b1 b2 x y
               * (1 - powR (factor p q) n) / (p + q) := sorry
 
-theorem flatness_attainment_tolerance_challenge :
-    ∀ {p q b1 b2 x y eps : Rat} (hp : 0 < p) (hq : 0 < q) (hstab : p + q < 2) (heps : 0 < eps),
+public theorem flatness_attainment_tolerance_challenge :
+    ∀ {p q b1 b2 x y eps : Rat} (_ : 0 < p) (_ : 0 < q) (_ : p + q < 2) (_ : 0 < eps),
     (∃ n : Nat,
         absR (gap b1 b2 (evolve p q b1 b2 x y n).1
             (evolve p q b1 b2 x y n).2) < eps
@@ -122,7 +128,7 @@ theorem flatness_attainment_tolerance_challenge :
       ∧ speedSq b2 (limitY p q b1 b2 x y)
           = limitLevel p q b1 b2 x y := sorry
 
-theorem finite_arrival_obstruction_challenge :
+public theorem finite_arrival_obstruction_challenge :
     ∀ {p q b1 b2 x y : Rat} {n : Nat},
     (gap b1 b2 (evolve p q b1 b2 x y n).1
           (evolve p q b1 b2 x y n).2 = 0
@@ -134,7 +140,7 @@ theorem finite_arrival_obstruction_challenge :
       ∧ (gap b1 b2 x y = 0
           → ∀ m : Nat, evolve p q b1 b2 x y m = (x, y)) := sorry
 
-theorem driven_level_attainment_challenge :
+public theorem driven_level_attainment_challenge :
     ∀ {b1 b2 x y target : Rat},
     gap b1 b2 (x + (target - level b1 b2 x y))
           (y + (target - level b1 b2 x y))
@@ -149,8 +155,8 @@ theorem driven_level_attainment_challenge :
         = budget x y
           + 2 * (target - level b1 b2 x y) := sorry
 
-theorem gain_regimes_challenge :
-    ∀ {p q b1 b2 x y : Rat} (hg : gap b1 b2 x y ≠ 0),
+public theorem gain_regimes_challenge :
+    ∀ {p q b1 b2 x y : Rat} (_ : gap b1 b2 x y ≠ 0),
     (p + q = 1
         → gap b1 b2 (evolve p q b1 b2 x y 1).1
             (evolve p q b1 b2 x y 1).2 = 0)
@@ -174,8 +180,8 @@ theorem gain_regimes_challenge :
       ∧ (p = 0 ∧ q = 0 → ∀ n : Nat,
           evolve p q b1 b2 x y n = (x, y)) := sorry
 
-theorem lensing_discrimination_challenge :
-    ∀ {r b x k : Rat} (hr : 0 < r) (hb : 0 ≤ b) (hx : 0 < x) (hk0 : 0 ≤ k) (hk1 : k ≤ 1),
+public theorem lensing_discrimination_challenge :
+    ∀ {r b x k : Rat} (_ : 0 < r) (_ : 0 ≤ b) (_ : 0 < x) (_ : 0 ≤ k) (_ : k ≤ 1),
     lensApparent r b x k ≤ dynApparent r b x
       ∧ dynApparent r b x - lensApparent r b x k
           = r * (1 - k) * x
@@ -185,8 +191,8 @@ theorem lensing_discrimination_challenge :
       ∧ (k < 1
           → lensApparent r b x k < dynApparent r b x) := sorry
 
-theorem real_mass_obstruction_challenge :
-    ∀ {r V M1 M2 : Rat} (hr : 0 < r) (hM : M1 ≠ M2),
+public theorem real_mass_obstruction_challenge :
+    ∀ {r V M1 M2 : Rat} (_ : 0 < r) (_ : M1 ≠ M2),
     speedSq (baryonicSq M1 r)
           (excessFor V (baryonicSq M1 r)) = V
       ∧ speedSq (baryonicSq M2 r)
@@ -200,8 +206,9 @@ theorem real_mass_obstruction_challenge :
       ∧ (∀ b x : Rat,
           lensApparent r b x 1 = dynApparent r b x) := sorry
 
-theorem falsification_kill_criteria_challenge :
-    ∀ {p q b1 b2 x y r1 r2 V : Rat} (hp : 0 < p) (hq : 0 < q) (hsum : p + q < 1) (hg : gap b1 b2 x y ≠ 0) (h1 : 0 < r1) (h2 : r1 < r2) (hV : 0 < V),
+public theorem falsification_kill_criteria_challenge :
+    ∀ {p q b1 b2 x y r1 r2 V : Rat} (_ : 0 < p) (_ : 0 < q) (_ : p + q < 1)
+    (_ : gap b1 b2 x y ≠ 0) (_ : 0 < r1) (_ : r1 < r2) (_ : 0 < V),
     absR (gap b1 b2 (evolve p q b1 b2 x y 1).1
           (evolve p q b1 b2 x y 1).2)
         < absR (gap b1 b2 x y)
@@ -214,8 +221,10 @@ theorem falsification_kill_criteria_challenge :
           = r2 / r1
       ∧ apparentMass r1 V < apparentMass r2 V := sorry
 
-theorem capstone_galaxy_rotation_mirage_challenge :
-    ∀ {M r1 r2 p q x y k eps V : Rat} (hM : 0 < M) (h1 : 0 < r1) (h2 : r1 < r2) (hp : 0 < p) (hq : 0 < q) (hstab : p + q < 2) (heps : 0 < eps) (hV : 0 < V) (hk : k < 1) (hx : 0 < excessFor V (baryonicSq M r2)),
+public theorem capstone_galaxy_rotation_mirage_challenge :
+    ∀ {M r1 r2 p q x y k eps V : Rat} (_ : 0 < M) (_ : 0 < r1) (_ : r1 < r2)
+    (_ : 0 < p) (_ : 0 < q) (_ : p + q < 2) (_ : 0 < eps)
+    (_ : 0 < V) (_ : k < 1) (_ : 0 < excessFor V (baryonicSq M r2)),
     baryonicSq M r2 < baryonicSq M r1
       ∧ (∀ n : Nat,
           gap (baryonicSq M r1) (baryonicSq M r2)
@@ -240,3 +249,22 @@ theorem capstone_galaxy_rotation_mirage_challenge :
           < dynApparent r2 (baryonicSq M r2)
               (excessFor V (baryonicSq M r2)) := sorry
 
+
+public theorem negative_excess_of_limit_below_challenge :
+    ∀ {p q b1 b2 x y : Rat}, 0 < p → 0 < q → p + q < 2 →
+      (limitLevel p q b1 b2 x y < b1 → ∃ n, (evolve p q b1 b2 x y n).1 < 0) ∧
+        (limitLevel p q b1 b2 x y < b2 → ∃ n, (evolve p q b1 b2 x y n).2 < 0) :=
+  sorry
+
+public theorem stable_nonnegative_excess_iff_challenge :
+    ∀ {p q b1 b2 x y : Rat}, 0 < p → 0 < q → p + q < 2 →
+      ((∀ n : Nat, 0 ≤ (evolve p q b1 b2 x y n).1 ∧ 0 ≤ (evolve p q b1 b2 x y n).2) ↔
+        (0 ≤ x ∧ 0 ≤ y) ∧ (0 ≤ stepX p b1 b2 x y ∧ 0 ≤ stepY q b1 b2 x y) ∧
+          (b1 ≤ limitLevel p q b1 b2 x y ∧ b2 ≤ limitLevel p q b1 b2 x y)) :=
+  sorry
+
+public theorem nonoscillatory_nonnegative_excess_iff_challenge :
+    ∀ {p q b1 b2 x y : Rat}, 0 < p → 0 < q → p + q ≤ 1 → 0 ≤ x → 0 ≤ y →
+      ((∀ n : Nat, 0 ≤ (evolve p q b1 b2 x y n).1 ∧ 0 ≤ (evolve p q b1 b2 x y n).2) ↔
+        b1 ≤ limitLevel p q b1 b2 x y ∧ b2 ≤ limitLevel p q b1 b2 x y) :=
+  sorry

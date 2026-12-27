@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -188,7 +189,8 @@ theorem real_mass_obstruction
     fun b x => lensApparent_one r b x⟩
 
 theorem falsification_kill_criteria
-    {p q b1 b2 x y r1 r2 V : Rat} (hp : 0 < p) (hq : 0 < q) (hsum : p + q < 1) (hg : gap b1 b2 x y ≠ 0) (h1 : 0 < r1) (h2 : r1 < r2) (hV : 0 < V) :
+    {p q b1 b2 x y r1 r2 V : Rat} (hp : 0 < p) (hq : 0 < q) (hsum : p + q < 1)
+    (hg : gap b1 b2 x y ≠ 0) (h1 : 0 < r1) (h2 : r1 < r2) (hV : 0 < V) :
     absR (gap b1 b2 (evolve p q b1 b2 x y 1).1
           (evolve p q b1 b2 x y 1).2)
         < absR (gap b1 b2 x y)
@@ -207,7 +209,9 @@ theorem falsification_kill_criteria
     apparentMass_strict_mono_radius hV h2⟩
 
 theorem capstone_galaxy_rotation_mirage
-    {M r1 r2 p q x y k eps V : Rat} (hM : 0 < M) (h1 : 0 < r1) (h2 : r1 < r2) (hp : 0 < p) (hq : 0 < q) (hstab : p + q < 2) (heps : 0 < eps) (hV : 0 < V) (hk : k < 1) (hx : 0 < excessFor V (baryonicSq M r2)) :
+    {M r1 r2 p q x y k eps V : Rat} (hM : 0 < M) (h1 : 0 < r1) (h2 : r1 < r2)
+    (hp : 0 < p) (hq : 0 < q) (hstab : p + q < 2) (heps : 0 < eps)
+    (hV : 0 < V) (hk : k < 1) (hx : 0 < excessFor V (baryonicSq M r2)) :
     baryonicSq M r2 < baryonicSq M r1
       ∧ (∀ n : Nat,
           gap (baryonicSq M r1) (baryonicSq M r2)

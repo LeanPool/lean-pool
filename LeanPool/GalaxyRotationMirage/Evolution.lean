@@ -1,11 +1,13 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
 public import LeanPool.GalaxyRotationMirage.Basic
+public import LeanPool.PreparedStability.Dynamics
 
 /-! # Coupled two-shell sector evolution
 
@@ -191,39 +193,35 @@ theorem evolve_of_gap_zero {p q b1 b2 x y : Rat}
       (p := p) (q := q) hg
     rw [h.1, h.2]
 
+/-- At symmetric gains, the two squared speeds evolve by the shared two-site relaxation. -/
+theorem speedSq_evolve_symmetric_eq_relaxIter (p b1 b2 x y : Rat) (n : Nat) :
+    (speedSq b1 (evolve p p b1 b2 x y n).1, speedSq b2 (evolve p p b1 b2 x y n).2) =
+      PreparedStability.relaxIter (2 * p) n (speedSq b1 x, speedSq b2 y) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [evolve_succ, PreparedStability.relaxIter_succ, ← ih]
+    apply Prod.ext
+    · grind [speedSq, stepX, gap, PreparedStability.relaxStep]
+    · grind [speedSq, stepY, gap, PreparedStability.relaxStep]
+
 theorem budget_evolve_symmetric
     (p b1 b2 x y : Rat) (n : Nat) :
     budget (evolve p p b1 b2 x y n).1
         (evolve p p b1 b2 x y n).2
       = budget x y := by
-  induction n with
-  | zero => rfl
-  | succ k ih =>
-    rw [evolve_succ]
-    simp only []
-    rw [budget_step]
-    have : (p - p) * gap b1 b2
-        (evolve p p b1 b2 x y k).1
-        (evolve p p b1 b2 x y k).2 = 0 := by grind
-    rw [this]
-    grind
+  have hpair := speedSq_evolve_symmetric_eq_relaxIter p b1 b2 x y n
+  have hsum := PreparedStability.relaxIter_sum (2 * p) (speedSq b1 x) (speedSq b2 y) n
+  rw [← hpair] at hsum
+  grind [budget, speedSq]
 
 theorem level_evolve_symmetric
     (p b1 b2 x y : Rat) (n : Nat) :
     level b1 b2 (evolve p p b1 b2 x y n).1
         (evolve p p b1 b2 x y n).2
       = level b1 b2 x y := by
-  induction n with
-  | zero => rfl
-  | succ k ih =>
-    rw [evolve_succ]
-    simp only []
-    rw [level_step]
-    have : (p - p) / 2 * gap b1 b2
-        (evolve p p b1 b2 x y k).1
-        (evolve p p b1 b2 x y k).2 = 0 := by grind
-    rw [this]
-    grind
+  have hbudget := budget_evolve_symmetric p b1 b2 x y n
+  grind [level, budget, speedSq]
 
 theorem evolve_fst_closed {p q b1 b2 x y : Rat}
     (h : p + q ≠ 0) (n : Nat) :

@@ -1,30 +1,20 @@
 slug: galaxy-rotation-mirage
 
-title: "Galaxy rotation mirage: sector excess evolution attains a flat curve, apparent mass grows with radius"
+title: "Galaxy rotation mirage: two-shell relaxation and nonnegative excess"
 
 summary: >-
-  Exact rational formalization of a candidate density-sector
-  excess behind flat galaxy rotation curves. No added numbers:
-  gravitational parameter, radii, gains, excesses, level, and
-  lensing coupling are declared inputs; the only known relations
-  used are squared circular speed equals enclosed parameter over
-  radius and its Kepler consequences, with the flat-curve record
-  cited qualitatively only. Baryonic squared speed falls outward;
-  flatness holds iff outer sector excess exceeds inner by exactly
-  that falloff. At a flat level apparent enclosed mass grows in
-  exact proportion to radius while baryonic-only apparent mass is
-  constant: the mirage readout. A coupled two-shell evolution
-  multiplies the flatness gap by exactly 1-p-q per step, conserves
-  budget and level at symmetric gains, has exact closed forms,
-  attains flatness and the limit profile within every tolerance at
-  stable gains, and reaches exact flatness in finite steps only
-  from flat or critical gains. Gain regimes, budget obstruction,
-  driven level attainment, lensing below dynamics below unit
-  coupling, unit-coupling and decomposition obstructions, and
-  exact kill criteria are proved. C19 foundation is Greg D.
-  Partin's construction, credited distinctly, not a coauthor, no
-  C19 result used. Candidate model only; physical realization
-  remains open.
+  A rational two-shell model studies the dynamics of squared-speed corrections
+  relative to declared baryonic baselines. At positive gains p and q with p + q
+  below 2, the signed flatness gap and both excess errors become arbitrarily
+  small. The entire trajectory stays in the nonnegative excess domain exactly
+  when the initial and first-step excesses are nonnegative and the limiting
+  squared speed reaches both baselines. For gain sum at most one, the plateau
+  condition alone suffices from a nonnegative start. A plateau below either
+  baseline forces a strictly negative excess at a finite step. Symmetric gains
+  use the existing two-site relaxation. At a flat squared-speed level V the
+  readout is defined as r * V. The separate lensing comparison is conditional on
+  the declared lensing coupling. Observed flat rotation curves provide context.
+  Physical realization of the candidate excess model remains open.
 
 branch: mathematical physics
 
@@ -39,28 +29,22 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/0063a33445eac8635179539699c4eb82c61f2c1a/LeanPool/GalaxyRotationMirage
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/galaxy-rotation-mirage
+  commit: 0063a33445eac8635179539699c4eb82c61f2c1a
   license: Apache-2.0
+
+license: Apache-2.0
 
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joe Bolle directed the research, designed and
-  selected the model, and reviewed the result; Kai (AI) wrote most
-  of the Lean proofs and carried out the formalization and pool
-  port. Joe Bolle is responsible for the submission, on branch
-  malahydeal/galaxy-rotation-mirage of malahydeal/lean-pool.
-  Licenses distinct: this Lean source Apache-2.0; background main
-  paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19
-  foundation Greg D. Partin MIT, credited distinctly, not a
-  coauthor, no C19 result used; flat rotation curve record Rubin,
-  Ford and Thonnard 1980 cited qualitatively only, no measured
-  value used. No added numbers: declared inputs only, all else
-  falls out of the known circular-orbit relation and dynamics.
+  Joe Bolle directed the research, designed and selected the model, and reviewed
+  the result. Kai wrote most of the original Lean proofs and carried out the
+  formalization and original port. Codex proved the follow-up admissibility
+  classification. Joe Bolle is responsible for the submission.
 
 main_declarations:
   - LeanPool.GalaxyRotationMirage.baryonic_falloff_flatness_condition
@@ -78,6 +62,9 @@ main_declarations:
   - LeanPool.GalaxyRotationMirage.real_mass_obstruction
   - LeanPool.GalaxyRotationMirage.falsification_kill_criteria
   - LeanPool.GalaxyRotationMirage.capstone_galaxy_rotation_mirage
+  - LeanPool.GalaxyRotationMirage.negative_excess_of_limit_below
+  - LeanPool.GalaxyRotationMirage.stable_nonnegative_excess_iff
+  - LeanPool.GalaxyRotationMirage.nonoscillatory_nonnegative_excess_iff
 
 main_results:
   - declaration: LeanPool.GalaxyRotationMirage.baryonic_falloff_flatness_condition
@@ -87,14 +74,15 @@ main_results:
       positive exact amount.
   - declaration: LeanPool.GalaxyRotationMirage.apparent_mass_mirage_growth
     informal: >-
-      At a flat level apparent mass grows in exact proportion to radius,
-      while baryonic-only apparent mass is the same M at both radii;
-      period and angular ratios are exact squares.
+      With positive ordered radii and positive flat squared-speed level,
+      the apparent-mass ratio is the radius ratio by the readout definition.
+      The baryonic-only readouts agree, and the squared period and angular
+      speed ratios are the stated squares.
   - declaration: LeanPool.GalaxyRotationMirage.flat_profile_attainment_family
     informal: >-
-      For any finite or infinite shell family the excess profile V minus
-      baryonic term attains the flat level at every shell, is the unique
-      such profile, and grows outward as the baryonic term falls.
+      For a natural-number-indexed sequence of shells, the unique pointwise
+      correction for a prescribed flat level V is V minus the local baryonic
+      term. The correction grows as the baseline falls.
   - declaration: LeanPool.GalaxyRotationMirage.sector_positivity_threshold
     informal: >-
       Nonnegative sector excess at both shells iff the flat level reaches
@@ -106,17 +94,18 @@ main_results:
       and the gap are nonzero.
   - declaration: LeanPool.GalaxyRotationMirage.symmetric_budget_level_invariant
     informal: >-
-      Symmetric gains conserve sector budget and mean level exactly at
-      every step while the gap evolves by exact powers of the factor.
+      Symmetric gains specialize the existing two-site relaxation in the
+      squared-speed coordinates and conserve the budget and mean level.
+      The gap evolves by exact powers of the common factor.
   - declaration: LeanPool.GalaxyRotationMirage.closed_form_evolution
     informal: >-
       Exact closed forms for both shells, the gap, and the budget at every
       iterate, in terms of declared inputs and factor powers.
   - declaration: LeanPool.GalaxyRotationMirage.flatness_attainment_tolerance
     informal: >-
-      Stable gains attain flatness and the limit flat profile within every
-      declared tolerance; the limit profile is exactly flat at the limit
-      level.
+      With positive gains of sum below two, the signed gap and both errors
+      relative to the flat limiting profile are smaller than each positive
+      tolerance at a finite step.
   - declaration: LeanPool.GalaxyRotationMirage.finite_arrival_obstruction
     informal: >-
       Exact finite-step flatness only from a flat start or critical gain
@@ -133,25 +122,41 @@ main_results:
       gains freeze their shells.
   - declaration: LeanPool.GalaxyRotationMirage.lensing_discrimination
     informal: >-
-      Lensing apparent mass is at most dynamical, below it by an exact
-      amount, equal iff coupling is one, baryonic-only at zero coupling,
-      strictly below below one.
+      With positive radius and excess, a nonnegative baryonic term, and
+      coupling in [0, 1], the gap between the dynamical and lensing readouts is
+      exactly r * (1 - k) * x. It is strictly positive below unit coupling and
+      vanishes at unit coupling. At zero coupling the lensing readout is
+      baryonic only.
   - declaration: LeanPool.GalaxyRotationMirage.real_mass_obstruction
     informal: >-
       Dynamics alone cannot fix the decomposition: different baryonic
       parameters give the same flat level and dynamical apparent mass with
-      different excesses; unit lensing coupling is identical to real mass.
+      different excesses. At unit coupling the two model readouts agree.
   - declaration: LeanPool.GalaxyRotationMirage.falsification_kill_criteria
     informal: >-
-      Kill criteria: stable subcritical gains strictly decay the gap with
-      no sign flip and no finite arrival off flat; flat apparent mass
-      grows in exact radius proportion. Mismatch kills, no refit.
+      Positive gains of sum below one strictly reduce a nonzero gap without
+      a sign reversal and exclude finite-step flattening. At a positive
+      flat level the model readout is proportional to positive radii.
   - declaration: LeanPool.GalaxyRotationMirage.capstone_galaxy_rotation_mirage
     informal: >-
       Capstone: baryonic falloff, exact gap evolution and tolerance
-      attainment of flatness, apparent-mass growth in radius proportion,
-      and strict lensing below dynamics below unit coupling. Candidate
-      only.
+      attainment of signed flatness, and the proportional radius readout.
+      The strict lensing comparison uses positive outer radius and excess
+      and a coupling below one.
+  - declaration: LeanPool.GalaxyRotationMirage.negative_excess_of_limit_below
+    informal: >-
+      At stable positive gains, a plateau below either baryonic baseline forces the
+      corresponding excess to become strictly negative at a finite step.
+  - declaration: LeanPool.GalaxyRotationMirage.stable_nonnegative_excess_iff
+    informal: >-
+      At positive gains with sum below two, both excesses stay nonnegative at every
+      step exactly when the initial and first-step excesses are nonnegative and
+      the limiting squared speed reaches both baryonic baselines.
+  - declaration: LeanPool.GalaxyRotationMirage.nonoscillatory_nonnegative_excess_iff
+    informal: >-
+      At positive gains with sum at most one and nonnegative initial excesses,
+      nonnegativity at every step is equivalent to the limiting squared speed
+      reaching both baryonic baselines.
 
 tags:
   - mathematical-physics
