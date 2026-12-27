@@ -1,0 +1,159 @@
+slug: vortex-core-interface
+
+title: "Vortex core interface: peak and reciprocal pair"
+
+summary: >-
+  Exact rational formalization of a candidate interface
+  width as a vortex core radius. No added numbers:
+  circulation coefficient, width, radius, targets,
+  interval bounds, ramp increment, scaling, and
+  tolerance are declared inputs; the only known
+  relations used are point-vortex speed as declared
+  coefficient over radius outside the core and speed
+  rising from zero inside a finite core, with the
+  vortex record (Rankine combined vortex and
+  Lamb-Oseen core profiles) cited qualitatively
+  only, no measured value used, and no DOI asserted.
+  Speed is coefficient times radius over radius
+  squared plus width squared, peaks exactly at
+  radius equal to width, rises strictly inside the
+  core, falls strictly outside it, and reads equal
+  speeds at reciprocal radii whose product is width
+  squared. Interval readouts force sharp bounds,
+  tracers shear and a radius ramp turns over at the
+  width, tolerance and driven targets are attained,
+  and exact arrival at the sharp speed is
+  obstructed. Scaling regimes, obstructions, and
+  exact kill criteria are proved. C19 foundation is
+  Greg D. Partin's construction, credited
+  distinctly, not a coauthor, no C19 result used.
+  Candidate model only; physical realization
+  remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.VortexCoreInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: VortexCoreInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/vortex-core-interface
+  license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most of
+  the Lean proofs and carried out the formalization and pool port. Joe
+  Bolle is responsible for the submission, on branch
+  malahydeal/vortex-core-interface of malahydeal/lean-pool. Licenses distinct: this
+  Lean source Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
+  MIT, credited distinctly, not a coauthor, no C19 result used;
+  vortex record cited qualitatively only, no measured value
+  used and no DOI asserted. No added numbers: declared inputs only, all else falls out
+  of the known vortex relations and the specified dynamics.
+
+main_declarations:
+  - LeanPool.VortexCoreInterface.core_profile_exact
+  - LeanPool.VortexCoreInterface.peak_maximum
+  - LeanPool.VortexCoreInterface.side_monotonicity
+  - LeanPool.VortexCoreInterface.reciprocal_pair
+  - LeanPool.VortexCoreInterface.width_identification
+  - LeanPool.VortexCoreInterface.readout_threshold
+  - LeanPool.VortexCoreInterface.circulation_fraction
+  - LeanPool.VortexCoreInterface.interval_readout_bounds
+  - LeanPool.VortexCoreInterface.interval_width_bounds
+  - LeanPool.VortexCoreInterface.interval_common_width
+  - LeanPool.VortexCoreInterface.evolution_closed_form
+  - LeanPool.VortexCoreInterface.phase_accumulation
+  - LeanPool.VortexCoreInterface.tolerance_attainment
+  - LeanPool.VortexCoreInterface.finite_arrival_obstruction
+  - LeanPool.VortexCoreInterface.driven_attainment
+  - LeanPool.VortexCoreInterface.core_regimes
+  - LeanPool.VortexCoreInterface.scaling_regimes
+  - LeanPool.VortexCoreInterface.degeneracy_obstruction
+  - LeanPool.VortexCoreInterface.falsification_kill_criteria
+  - LeanPool.VortexCoreInterface.capstone_vortex_core_interface
+
+main_results:
+  - declaration: LeanPool.VortexCoreInterface.core_profile_exact
+    informal: >-
+      speed positive, zero at centre, peak value at width, radius times angular rate, circulation fraction, below sharp with exact ratio.
+  - declaration: LeanPool.VortexCoreInterface.peak_maximum
+    informal: >-
+      speed at most peak, equality iff radius equals width, exact peak gap.
+  - declaration: LeanPool.VortexCoreInterface.side_monotonicity
+    informal: >-
+      speed rises strictly inside the core and falls strictly outside it; angular rate falls with radius.
+  - declaration: LeanPool.VortexCoreInterface.reciprocal_pair
+    informal: >-
+      equal speeds iff radii equal or product is width squared; partner radius reads equal speed.
+  - declaration: LeanPool.VortexCoreInterface.width_identification
+    informal: >-
+      width squared recovered from angular readout, width from peak readout, positive width unique.
+  - declaration: LeanPool.VortexCoreInterface.readout_threshold
+    informal: >-
+      angular threshold, circulation half threshold, and peak threshold exact both directions.
+  - declaration: LeanPool.VortexCoreInterface.circulation_fraction
+    informal: >-
+      circulation fraction below one, half at width, partner fraction complementary.
+  - declaration: LeanPool.VortexCoreInterface.interval_readout_bounds
+    informal: >-
+      interval angular readout forces sharp recovered width-squared bounds, span exact.
+  - declaration: LeanPool.VortexCoreInterface.interval_width_bounds
+    informal: >-
+      speed trapped between endpoint speeds inside and outside the core and across a width interval.
+  - declaration: LeanPool.VortexCoreInterface.interval_common_width
+    informal: >-
+      two radii sharing one width have overlapping recovered intervals; disjoint intervals falsify.
+  - declaration: LeanPool.VortexCoreInterface.evolution_closed_form
+    informal: >-
+      phase and speed accumulation closed forms, ramp crosses width and phase exceeds target in finite steps.
+  - declaration: LeanPool.VortexCoreInterface.phase_accumulation
+    informal: >-
+      tracer shear closed form, positive, exceeds every target in finite steps.
+  - declaration: LeanPool.VortexCoreInterface.tolerance_attainment
+    informal: >-
+      wide enough core drives speed, angular rate, and peak below every tolerance.
+  - declaration: LeanPool.VortexCoreInterface.finite_arrival_obstruction
+    informal: >-
+      sharp speed, zero angular rate, zero peak, and unit circulation fraction obstructed at finite width.
+  - declaration: LeanPool.VortexCoreInterface.driven_attainment
+    informal: >-
+      driven coefficient and driven width attain targets uniquely; partner and peak radius attained.
+  - declaration: LeanPool.VortexCoreInterface.core_regimes
+    informal: >-
+      zero width exactly sharp; half and double width read four fifths of peak, equal by reciprocal pair.
+  - declaration: LeanPool.VortexCoreInterface.scaling_regimes
+    informal: >-
+      joint scaling leaves speed invariant, radius scaling divides it, large width bounds exact.
+  - declaration: LeanPool.VortexCoreInterface.degeneracy_obstruction
+    informal: >-
+      no function of a single speed or angular readout returns width or radius; width sign invisible.
+  - declaration: LeanPool.VortexCoreInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: peak bound, reciprocal equality, two-sided monotonicity, circulation and sharp bounds.
+  - declaration: LeanPool.VortexCoreInterface.capstone_vortex_core_interface
+    informal: >-
+      capstone: peak bound and location, reciprocal pair, width identification. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 76B47
+  - 76F10
