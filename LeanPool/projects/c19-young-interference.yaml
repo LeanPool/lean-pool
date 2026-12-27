@@ -1,0 +1,44 @@
+slug: c19-young-interference
+title: Local Young interference on the C19 lattice
+summary: The exact centered C19 evolution gives local two-source reinforcement and
+  cancellation on a finite lattice. For prepared outgoing pulses the same update
+  yields a local finite-screen intensity in an ordered weak-launch and refinement
+  limit. The finite-screen prediction approaches the Young fringe law as the
+  screen recedes.
+branch: mathematical physics
+entry_module: LeanPool.C19YoungInterference
+authors:
+- G. D. Partin
+source:
+  title: LeanYoungInterferenceDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanYoungInterferenceDerivation/tree/2c317021fdc68409bb4e099621270bee611c219a
+  github_repo: gpartin/LeanYoungInterferenceDerivation
+  commit: 2c317021fdc68409bb4e099621270bee611c219a
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the research. AI assistants wrote the Lean proofs and port.
+main_declarations:
+- YoungInterference.ScreenWitness.live_controls
+- YoungInterference.OutgoingScreen.screen_family
+- YoungInterference.OutgoingScreen.far_family
+main_results:
+- declaration: YoungInterference.ScreenWitness.live_controls
+  informal: Two prepared separated launches double the single-source signal at the
+    first local detection event. Reversing one launch gives zero there.
+- declaration: YoungInterference.OutgoingScreen.screen_family
+  informal: For each sufficiently large screen distance, take the weak-launch
+    limit at fixed grid size and then refine a fixed geometry. The local window
+    reads the two retarded radial pulses with exact finite-distance phases.
+- declaration: YoungInterference.OutgoingScreen.far_family
+  informal: The separate far-screen limit yields the complementary cosine-squared
+    and sine-squared intensity laws for the two launch signs.
+tags:
+- mathematical-physics
+- lattice-waves
+- wave-optics
+msc:
+- 78A05
+- 65M12
