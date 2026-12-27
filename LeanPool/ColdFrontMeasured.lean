@@ -4,6 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle, Kai
 -/
 
+module
+
+public import LeanPool.ColdFrontMeasured.Attenuation
+public import LeanPool.ColdFrontMeasured.Basic
+public import LeanPool.ColdFrontMeasured.Falsification
+public import LeanPool.ColdFrontMeasured.Intervals
+public import LeanPool.ColdFrontMeasured.Precision
+public import LeanPool.ColdFrontMeasured.SignDecisiveness
+
 /-!
 # Measured cold-front bounce: exact interval propagation, sign decisiveness, precision thresholds, attenuation identifiability, and joint falsification
 
@@ -28,15 +37,6 @@ Main declarations: `LeanPool.ColdFrontMeasured.zOf_image_exact`,
 Tags: mathematical-physics, scattering, interval-arithmetic, identifiability
 MSC: 81Q05, 35P25
 -/
-
-module
-
-public import LeanPool.ColdFrontMeasured.Attenuation
-public import LeanPool.ColdFrontMeasured.Basic
-public import LeanPool.ColdFrontMeasured.Falsification
-public import LeanPool.ColdFrontMeasured.Intervals
-public import LeanPool.ColdFrontMeasured.Precision
-public import LeanPool.ColdFrontMeasured.SignDecisiveness
 
 /-!
 ## Overview
