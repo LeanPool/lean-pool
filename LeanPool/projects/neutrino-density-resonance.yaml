@@ -40,12 +40,12 @@ source:
     - Kai
   url: https://github.com/malahydeal/lean-pool
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/neutrino-density-resonance
+  commit: 0f1b550b4cc4ceefa64ffa3be54352655814b4fc
   license: Apache-2.0
 
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
   AI provenance: Joe Bolle directed the research, designed
