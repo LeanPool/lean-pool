@@ -8,11 +8,12 @@ summary: >-
   advance from the delivered heat. For a varying nonnegative heat schedule,
   the front first reaches or crosses the specimen boundary at step n + 1
   exactly when the cumulative heat crosses the critical threshold at that
-  step. Two observed width bands and bounds on the intervening pulse give
-  an exact feasible interval for the first cumulative heat. For constant
-  positive heat, a front starting at or below the target has a bounded
-  first-crossing overshoot whenever each advance is smaller than the
-  tolerance. Exact arrival requires equality to the critical heat.
+  step. The two observed width bands and the bounds on the intervening
+  pulse admit compatible heat inputs exactly when the inferred interval
+  for the first cumulative heat is nonempty. With constant positive heat
+  and each advance smaller than ε, a front starting at or below the target
+  has a sample where the front minus the target is in [0, ε) and no earlier
+  sample is above the target. Exact arrival requires equality to the critical heat.
   A positive prescribed heat admits a positive latent coefficient for a
   target advance exactly when the advance is positive. The underlying
   interface condition is the Stefan energy balance in Continuum Methods
@@ -137,9 +138,10 @@ main_results:
       increments.
   - declaration: LeanPool.StefanFrontInterface.tolerance_attainment
     informal: >-
-      For positive heat and a front starting at or below the target, the
-      first strict crossing overshoots by less than the tolerance if the
-      advance is smaller than the tolerance. Retreat uses negative heat.
+      With positive latent heat, constant positive input, and an advance smaller
+      than ε, a front starting at or below the target has a sample where the front
+      minus the target is in [0, ε) and no earlier sample is above the target.
+      Retreat uses negative heat.
   - declaration: LeanPool.StefanFrontInterface.finite_arrival_obstruction
     informal: >-
       exact arrival at specimen size iff accumulated heat equals critical
@@ -182,8 +184,8 @@ main_results:
       the step where the cumulative heat first reaches the threshold.
   - declaration: LeanPool.StefanFrontInterface.joint_width_observations
     informal: >-
-      Two width bands with bounded intervening heat give an exact interval
-      of feasible first cumulative heat values.
+      The two width bands admit a nonnegative first heat and a bounded
+      intervening pulse exactly when the inferred first-heat interval is nonempty.
   - declaration: LeanPool.StefanFrontInterface.positive_advance_feasible
     informal: >-
       Positive delivered heat realizes a target with positive latent heat

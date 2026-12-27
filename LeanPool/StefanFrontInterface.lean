@@ -57,12 +57,14 @@ latent coefficient per unit width. Each advance solves `L * advance = q`.
 
 For a varying nonnegative heat schedule, first passage is equivalent to
 crossing the cumulative critical heat threshold at the same step.
-Two width bands and bounds on the intervening pulse determine an exact
-feasible interval for the first cumulative heat.
+The two width bands and the bounds on the intervening pulse admit
+compatible heat inputs exactly when the inferred interval for the first
+cumulative heat is nonempty.
 
-For the constant-input model the first strict crossing from at or below
-the target overshoots by less than the tolerance when each advance is
-smaller than the tolerance. Exact arrival uses equality of cumulative and
+With constant positive heat and each advance smaller than ε, a front
+starting at or below the target has a sample where the front minus the
+target is in [0, ε) and no earlier sample is above the target. Exact arrival
+uses equality of cumulative and
 critical heat. With positive delivered heat, a positive latent coefficient
 can realize precisely the positive advance targets.
 

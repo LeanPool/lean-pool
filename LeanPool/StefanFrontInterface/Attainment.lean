@@ -14,9 +14,9 @@ public import LeanPool.StefanFrontInterface.Interval
 /-!
 # Stefan front attainment
 
-For a positive constant input, the first strict crossing of a target has
-overshoot smaller than the tolerance if the initial front is at or below
-the target and each advance is smaller than the tolerance. Negative input
+With constant positive heat and each advance smaller than ε, a front
+starting at or below the target has a sample where the front minus the
+target is in [0, ε) and no earlier sample is above the target. Negative input
 gives a separate retreat result. Exact arrival corresponds to equality of
 delivered and critical heat. The algebraic inverse formulas have their
 stated nonzero assumptions, and the positive-advance theorem characterizes
