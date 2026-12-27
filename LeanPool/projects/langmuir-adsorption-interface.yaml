@@ -1,0 +1,158 @@
+slug: langmuir-adsorption-interface
+
+title: "Langmuir adsorption interface: width-softened competitive coverage"
+
+summary: >-
+  Exact rational formalization of a candidate
+    interface width softening both affinities in
+    competitive Langmuir adsorption. No added numbers:
+    scale, width, loads, targets, interval bounds,
+    ramp increments, scaling, and tolerance are
+    declared inputs; the only known relation used is
+    two species with dimensionless loads a and b
+    covering a over 1 plus a plus b and b over 1 plus
+    a plus b with empty share 1 over 1 plus a plus b,
+    with the adsorption record cited qualitatively
+    only, no measured value used, and no DOI
+    asserted. Width sigma against scale H softens
+    both affinities by scale over scale plus sigma,
+    so total coverage falls below sharp and empty
+    share rises while selectivity stays exactly a
+    over b; half coverage holds exactly at sigma
+    equals scale times total load minus one, and
+    raising one load displaces the other species.
+    Interval readouts force sharp bounds, targets
+    are attained uniquely, exact sharp arrival is
+    obstructed, and exact kill criteria are proved.
+    C19 foundation is Greg D. Partin's construction,
+    credited distinctly, not a coauthor, no C19
+    result used. Candidate model only; physical
+    realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.LangmuirAdsorptionInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: LangmuirAdsorptionInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/langmuir-adsorption-interface
+  license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most of
+  the Lean proofs and carried out the formalization and pool port. Joe
+  Bolle is responsible for the submission, on branch
+  malahydeal/langmuir-adsorption-interface of malahydeal/lean-pool. Licenses distinct: this
+  Lean source Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
+  MIT, credited distinctly, not a coauthor, no C19 result used;
+  adsorption record cited qualitatively only, no measured value
+  used and no DOI asserted. No added numbers: declared inputs only, all else falls out
+  of the known competitive Langmuir relation and the specified dynamics.
+
+main_declarations:
+  - LeanPool.LangmuirAdsorptionInterface.coverage_profile_exact
+  - LeanPool.LangmuirAdsorptionInterface.half_coverage_threshold
+  - LeanPool.LangmuirAdsorptionInterface.selectivity_exact
+  - LeanPool.LangmuirAdsorptionInterface.cross_readout_consistency
+  - LeanPool.LangmuirAdsorptionInterface.width_identification
+  - LeanPool.LangmuirAdsorptionInterface.monotonicity_exact
+  - LeanPool.LangmuirAdsorptionInterface.interval_readout_bounds
+  - LeanPool.LangmuirAdsorptionInterface.interval_width_bounds
+  - LeanPool.LangmuirAdsorptionInterface.interval_common_width
+  - LeanPool.LangmuirAdsorptionInterface.displacement_evolution
+  - LeanPool.LangmuirAdsorptionInterface.crossing_evolution
+  - LeanPool.LangmuirAdsorptionInterface.accumulation_exact
+  - LeanPool.LangmuirAdsorptionInterface.tolerance_attainment
+  - LeanPool.LangmuirAdsorptionInterface.finite_arrival_obstruction
+  - LeanPool.LangmuirAdsorptionInterface.driven_attainment
+  - LeanPool.LangmuirAdsorptionInterface.width_regimes
+  - LeanPool.LangmuirAdsorptionInterface.scaling_regimes
+  - LeanPool.LangmuirAdsorptionInterface.degeneracy_obstruction
+  - LeanPool.LangmuirAdsorptionInterface.falsification_kill_criteria
+  - LeanPool.LangmuirAdsorptionInterface.capstone_langmuir_adsorption_interface
+
+main_results:
+  - declaration: LeanPool.LangmuirAdsorptionInterface.coverage_profile_exact
+    informal: >-
+      shares in unit interval summing to one, each species below sharp, total below sharp total, empty above sharp empty.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.half_coverage_threshold
+    informal: >-
+      half total and half empty exactly at width scale times total load minus one; ordering and load comparison iffs exact.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.selectivity_exact
+    informal: >-
+      coverage ratio exactly load ratio at every width; species shares of total exact; ordering iff load ordering.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.cross_readout_consistency
+    informal: >-
+      empty readout recovers width, softening, and total load; total and species over empty exact.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.width_identification
+    informal: >-
+      empty, total, and species one readouts each identify width; wider width lowers coverage and raises empty share.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.monotonicity_exact
+    informal: >-
+      larger scale raises total and lowers empty; raising one load raises it, displaces the other, raises total, lowers empty.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.interval_readout_bounds
+    informal: >-
+      interval empty readout forces sharp recovered width bounds, span exact, endpoints attained.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.interval_width_bounds
+    informal: >-
+      width interval traps every share between endpoint values while selectivity ratio stays exact.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.interval_common_width
+    informal: >-
+      two load systems sharing one width have overlapping recovered intervals containing the width; disjoint impossible.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.displacement_evolution
+    informal: >-
+      load ramp displaces species two step by step, raises species one and total, lowers empty, shares sum to one, ratio tracks ramp.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.crossing_evolution
+    informal: >-
+      width ramp crosses half coverage and stays below; load ramp crosses half, species one exceeds any target below one, species two below any tolerance.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.accumulation_exact
+    informal: >-
+      accumulated total coverage increment exact, bounded between step count times initial total and step count, monotone.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.tolerance_attainment
+    informal: >-
+      every tolerance attained: wide width small total and species one, empty near one; narrow width total near sharp.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.finite_arrival_obstruction
+    informal: >-
+      empty zero, total one, and sharp shares obstructed at every positive width.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.driven_attainment
+    informal: >-
+      driven total, empty, and species one targets below sharp attained at unique positive width.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.width_regimes
+    informal: >-
+      zero width exactly sharp; width equal scale halves softening over two plus load; single species sums to one; large width bound.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.scaling_regimes
+    informal: >-
+      joint scale-width scaling leaves every share invariant; affinity-pressure rescaling leaves load invariant; recovered width scales.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.degeneracy_obstruction
+    informal: >-
+      no function of ratio alone, species one alone, or empty share alone across systems returns width.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: shares sum to one, ratio load ratio, total below sharp, displacement strict, half threshold, recovery exact.
+  - declaration: LeanPool.LangmuirAdsorptionInterface.capstone_langmuir_adsorption_interface
+    informal: >-
+      capstone: profile, half threshold, displacement, ratio degeneracy, driven attainment. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 82B20
+  - 82C20
