@@ -1,0 +1,143 @@
+slug: desi-oscillation
+
+title: "DESI two-frequency oscillation readout: beat correction, chi-squared drift and penalty thresholds, identifiability, and falsification bands"
+
+summary: >-
+  Exact rational formalization of a declared two-frequency
+  oscillation readout fitted to DESI DR2 BAO-derived H(z) points,
+  with every fence proved alongside the readout. Declared
+  amplitudes 3.81 and 4.77 percent cap the factor in
+  [0.9142, 1.0858], attained at aligned corners, and the
+  eight-point span is under half either declared period. Beat
+  period is monotone in each period with exact finite-difference
+  sensitivity (about 3.35 in the shorter period, 0.69 in the
+  longer at the declared pair) and exact interval propagation
+  over rounding boxes. Period correction: the exact beat from
+  the stated rounded periods 27.8 and 12.6 Gyr is 8757/380 =
+  23.04 Gyr, not the stated 22.9 Gyr, a gap of exactly 11/76
+  Gyr; 22.9 lies inside the rounding box [22.84, 23.25] and
+  would need unrounded P2 = 12.556 at fixed P1, so unrounded
+  periods must be published to quote it. Across five stated
+  fits P1 spreads 16.73 Gyr, P2 spreads 8.38 Gyr, and implied
+  beats spread over 17 Gyr: periods are not pinned. List
+  chi-squared calculus gives perturbation and separation bounds.
+  Stated chi-squared drift (3.75/5.07/11.39 versus
+  3.78/5.08/11.38) preserves ordering while moving deltas; the
+  gain over one frequency is 1.32 for three extra parameters on
+  eight points, penalized score reverses above penalty 11/25,
+  and at AIC penalty the two-frequency model scores worst, as
+  it does in reduced chi-squared. Five isotropic BAO points
+  alone prefer LCDM and the growth check ties. One epoch never
+  separates the amplitudes (fiber is a line); two epochs do iff
+  the sine determinant is nonzero, with error propagation
+  through its inverse; aliasing at equally spaced samples is
+  exact for any periodic waveform. Any band containing all
+  stated P1 fits has width at least 16.73 Gyr. Amplitudes,
+  periods, phases, and chi-squared values are chosen-fit inputs
+  declared as stated, not derived from bubble dynamics or a C19
+  action (C19 context: Greg D. Partin); sine values are abstract
+  rationals and no data are entered. Candidate model only; no
+  claim the oscillation is real.
+
+branch: mathematical physics
+
+entry_module: LeanPool.DesiOscillation.Imports
+
+authors:
+  - Joseph Bolle
+
+source:
+  title: DESI Prediction Note for the Superfluid Bubble Universe
+  authors:
+    - Joseph Bolle
+  url: https://doi.org/10.5281/zenodo.24614099
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Joseph Bolle directed the research and selected the model. AI
+  assisted with the Lean formalization, audit, and LeanPool port.
+
+main_declarations:
+  - LeanPool.DesiOscillation.declared_factor_bounds
+  - LeanPool.DesiOscillation.span_under_half_period
+  - LeanPool.DesiOscillation.beatPeriod_interval
+  - LeanPool.DesiOscillation.beat_stated_correction
+  - LeanPool.DesiOscillation.beat_rounding_box
+  - LeanPool.DesiOscillation.beatPeriod_short_shift_bound
+  - LeanPool.DesiOscillation.beat_spread_across_fits
+  - LeanPool.DesiOscillation.chi2Pairs_perturb_bound
+  - LeanPool.DesiOscillation.chi2Pairs_separation_bound
+  - LeanPool.DesiOscillation.chi2_ordering_drift_robust
+  - LeanPool.DesiOscillation.penalty_threshold_one_frequency
+  - LeanPool.DesiOscillation.aic_reversal
+  - LeanPool.DesiOscillation.two_epoch_unique_iff
+  - LeanPool.DesiOscillation.recovery_error_bound
+  - LeanPool.DesiOscillation.aliasing_at_samples
+  - LeanPool.DesiOscillation.period1_band_min_width
+  - LeanPool.DesiOscillation.desi_capstone_fence
+
+main_results:
+  - declaration: LeanPool.DesiOscillation.declared_factor_bounds
+    informal: >-
+      Declared amplitudes cap the readout factor in [0.9142, 1.0858] for every sine pair; total modulation at most 8.58 percent.
+  - declaration: LeanPool.DesiOscillation.span_under_half_period
+    informal: >-
+      The eight-point lookback span 5.71 Gyr is under half the shorter declared period and under a quarter of the longer; neither oscillation is observed over half a cycle.
+  - declaration: LeanPool.DesiOscillation.beatPeriod_interval
+    informal: >-
+      Beat period over period boxes is bracketed exactly by the corner beats, by monotonicity in each period.
+  - declaration: LeanPool.DesiOscillation.beat_stated_correction
+    informal: >-
+      Period correction: exact beat from stated rounded periods 27.8 and 12.6 Gyr is 8757/380 = 23.04 Gyr, exceeding the stated 22.9 Gyr by exactly 11/76 Gyr.
+  - declaration: LeanPool.DesiOscillation.beat_rounding_box
+    informal: >-
+      Unrounded periods rounding to 27.8 and 12.6 have beat in [22.84, 23.25]; the stated 22.9 is inside the rounding box but does not reproduce from the rounded values.
+  - declaration: LeanPool.DesiOscillation.beatPeriod_short_shift_bound
+    informal: >-
+      Finite-difference sensitivity bound for the beat in the shorter period, with worst-corner factor; at the declared pair sensitivity is about 3.35.
+  - declaration: LeanPool.DesiOscillation.beat_spread_across_fits
+    informal: >-
+      Implied beat periods across stated fits spread over more than 17 Gyr; no beat period is pinned.
+  - declaration: LeanPool.DesiOscillation.chi2Pairs_perturb_bound
+    informal: >-
+      Residual perturbation bound for list chi-squared, term by term; small stated drift is bounded by residual-level drift.
+  - declaration: LeanPool.DesiOscillation.chi2Pairs_separation_bound
+    informal: >-
+      Squared prediction separation of two models is at most twice the sum of their chi-squared values; distinguishability has an exact price.
+  - declaration: LeanPool.DesiOscillation.chi2_ordering_drift_robust
+    informal: >-
+      Chi-squared ordering survives the recorded drift between stated versions 3.75/5.07/11.39 and 3.78/5.08/11.38, while exact deltas move.
+  - declaration: LeanPool.DesiOscillation.penalty_threshold_one_frequency
+    informal: >-
+      Two-frequency penalized score beats one-frequency iff per-parameter penalty is below 11/25; the gain is 1.32 for three extra parameters on eight points.
+  - declaration: LeanPool.DesiOscillation.aic_reversal
+    informal: >-
+      At AIC penalty 2 the two-frequency model has the worst penalized score of the three, and reduced chi-squared also reverses the raw ordering.
+  - declaration: LeanPool.DesiOscillation.two_epoch_unique_iff
+    informal: >-
+      Two epochs determine both amplitudes uniquely iff the sine-vector determinant is nonzero; one epoch never separates them.
+  - declaration: LeanPool.DesiOscillation.recovery_error_bound
+    informal: >-
+      Readout error propagation through two-epoch amplitude recovery, amplified by the inverse determinant.
+  - declaration: LeanPool.DesiOscillation.aliasing_at_samples
+    informal: >-
+      Frequencies differing by one waveform period per sample spacing are indistinguishable at equally spaced samples, for any periodic waveform.
+  - declaration: LeanPool.DesiOscillation.period1_band_min_width
+    informal: >-
+      Any band containing the DESI-only and H55+BAO stated P1 fits has width at least 16.73 Gyr; a narrow pre-stated band is a genuine prediction excluding current fits.
+  - declaration: LeanPool.DesiOscillation.desi_capstone_fence
+    informal: >-
+      Capstone fence: modulation cap, beat correction, penalty reversal, band-width obstruction, sector non-identifiability, archive subset verdict, and span limit in one statement.
+
+tags:
+  - mathematical-physics
+  - cosmology
+  - identifiability
+
+msc:
+  - 85A40
+  - 62F10
