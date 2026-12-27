@@ -16,6 +16,7 @@ namespace HuangZhang240714091
 
 /-! ### Observation 1: Forbidden supersets under bounded local multiplicity -/
 
+/-- A set is forbidden when it is disjoint from a member of the covering family. -/
 def Forbidden {n : ℕ} (G : Finset (Finset (Fin n))) (A : Finset (Fin n)) : Prop :=
   ∃ B ∈ G, Disjoint B A
 
@@ -184,6 +185,7 @@ lemma prob_card_filter_eq_zero_ge {V : Type*} [Fintype V] [DecidableEq V]
     _ = (U.card.choose k : ℚ) / ((Q : ℚ) + 1) ^ k := by
         rw [Finset.sum_const, Finset.card_powersetCard, nsmul_eq_mul, mul_one_div]
 
+/-- Return true exactly when the input equals the chosen Boolean value. -/
 def flipBool (c x : Bool) : Bool :=
   if c then x else !x
 
@@ -471,20 +473,26 @@ lemma numerical_N4 :
 
 section SymbolicConstruction
 
+/-- The candidate members of the covering family, each of cardinality m - 1. -/
 abbrev V₁ (m : ℕ) :=
   {B : Finset (Fin (2 * m)) // B ∈ (Finset.univ : Finset (Fin (2 * m))).powersetCard (m - 1)}
+/-- Index the events in which an (m - 3)-set is left uncovered. -/
 abbrev I₁A (m : ℕ) :=
   {E₀ : Finset (Fin (2 * m)) // E₀ ∈ (Finset.univ : Finset (Fin (2 * m))).powersetCard (m - 3)}
+/-- Index the events in which an (m + 1)-set contains too many selected members. -/
 abbrev I₁B (m : ℕ) :=
   {P : Finset (Fin (2 * m)) // P ∈ (Finset.univ : Finset (Fin (2 * m))).powersetCard (m + 1)}
 
-def G_of {m Q : ℕ} (ω : V₁ m → Fin (Q + 1)) : Finset (Finset (Fin (2 * m))) :=
+/-- Select the candidate members whose coordinate has value zero. -/
+def coveringFamily {m Q : ℕ} (ω : V₁ m → Fin (Q + 1)) : Finset (Finset (Fin (2 * m))) :=
   (Finset.univ.filter (fun v : V₁ m ↦ ω v = 0)).map ⟨Subtype.val, Subtype.val_injective⟩
 
+/-- List the coordinates on which a covering or multiplicity event depends. -/
 def S₁ (m : ℕ) : I₁A m ⊕ I₁B m → Finset (V₁ m)
   | Sum.inl E₀ => Finset.univ.filter (fun v : V₁ m ↦ E₀.1 ⊆ v.1)
   | Sum.inr P => Finset.univ.filter (fun v : V₁ m ↦ v.1 ⊆ P.1)
 
+/-- The failed covering or multiplicity condition in the first local-lemma application. -/
 def bad₁ (m Q L : ℕ) : I₁A m ⊕ I₁B m → (V₁ m → Fin (Q + 1)) → Prop
   | Sum.inl E₀ => fun ω ↦ ∀ v ∈ S₁ m (Sum.inl E₀), ω v ≠ 0
   | Sum.inr P => fun ω ↦ (L + 1) ≤ ((S₁ m (Sum.inr P)).filter (fun v ↦ ω v = 0)).card
@@ -570,9 +578,9 @@ theorem exists_covering_G (m Q L : ℕ) (hm : m = 2000) (hQ : Q = 59999) (hL : L
       have hmul := mul_le_mul_of_nonneg_left hp (by positivity : (0 : ℚ) ≤ 3 * ((D₁ : ℚ) + 1))
       exact hmul.trans numerical_N2
   obtain ⟨ω, hω⟩ := lovasz_local_lemma (S₁ m) (bad₁ m Q L) hdep D₁ hdeg hprob
-  refine ⟨G_of ω, ?_, ?_, ?_⟩
+  refine ⟨coveringFamily ω, ?_, ?_, ?_⟩
   · intro B hB
-    unfold G_of at hB
+    unfold coveringFamily at hB
     rcases Finset.mem_map.mp hB with ⟨v, _, rfl⟩
     exact (Finset.mem_powersetCard.mp v.2).2
   · intro E₀ hE₀_card
@@ -582,14 +590,14 @@ theorem exists_covering_G (m Q L : ℕ) (hm : m = 2000) (hQ : Q = 59999) (hL : L
     push Not at hgood
     rcases hgood with ⟨v, hvS, hv0⟩
     refine ⟨v.1, ?_, ?_⟩
-    · unfold G_of
+    · unfold coveringFamily
       exact Finset.mem_map.mpr ⟨v, Finset.mem_filter.mpr ⟨Finset.mem_univ v, hv0⟩, rfl⟩
     · exact (Finset.mem_filter.mp hvS).2
   · intro P hP_card
     let p₀ : I₁B m := ⟨P, Finset.mem_powersetCard.mpr ⟨Finset.subset_univ P, hP_card⟩⟩
     have hgood := hω (Sum.inr p₀)
     dsimp only [bad₁] at hgood
-    have hcard_eq : ((G_of ω).filter (· ⊆ P)).card =
+    have hcard_eq : ((coveringFamily ω).filter (· ⊆ P)).card =
         ((S₁ m (Sum.inr p₀)).filter (fun v ↦ ω v = 0)).card := by
       refine Finset.card_bij
         (fun B hB ↦ ⟨B, by
@@ -608,19 +616,23 @@ theorem exists_covering_G (m Q L : ℕ) (hm : m = 2000) (hQ : Q = 59999) (hL : L
         dsimp only [S₁] at hvS
         rw [Finset.mem_filter] at hvS
         refine ⟨v.1, Finset.mem_filter.mpr ⟨?_, hvS.2⟩, Subtype.ext rfl⟩
-        unfold G_of
+        unfold coveringFamily
         exact Finset.mem_map.mpr ⟨v, Finset.mem_filter.mpr ⟨Finset.mem_univ v, hv0⟩, rfl⟩
     omega
 
 /-! ### Lemma 2: Colouring `𝒟` parameterized by symbolic `(m, L, t₀)` -/
 
-def P₀_set (m : ℕ) (z₀ : Fin (2 * m)) : Finset (Finset (Fin (2 * m))) :=
+/-- Choose the representative containing the pivot from each complementary pair. -/
+def pivotFamily (m : ℕ) (z₀ : Fin (2 * m)) : Finset (Finset (Fin (2 * m))) :=
   ((Finset.univ : Finset (Fin (2 * m))).powersetCard m).filter (fun A ↦ z₀ ∈ A)
 
-abbrev V₂ (m : ℕ) (z₀ : Fin (2 * m)) := {A : Finset (Fin (2 * m)) // A ∈ P₀_set m z₀}
+/-- The complementary pairs used as coordinates of the colouring experiment. -/
+abbrev V₂ (m : ℕ) (z₀ : Fin (2 * m)) := {A : Finset (Fin (2 * m)) // A ∈ pivotFamily m z₀}
+/-- Index the (m - 1)-sets whose degrees the colouring must bound from below. -/
 abbrev I₂ (m : ℕ) :=
   {E : Finset (Fin (2 * m)) // E ∈ (Finset.univ : Finset (Fin (2 * m))).powersetCard (m - 1)}
 
+/-- Select an allowed member of a complementary pair, using the coin when both are allowed. -/
 def pickSet {m : ℕ} {z₀ : Fin (2 * m)} (G : Finset (Finset (Fin (2 * m))))
     (ω : V₂ m z₀ → Bool) (v : V₂ m z₀) : Finset (Finset (Fin (2 * m))) :=
   if Forbidden G v.1 then
@@ -628,7 +640,8 @@ def pickSet {m : ℕ} {z₀ : Fin (2 * m)} (G : Finset (Finset (Fin (2 * m))))
   else
     if Forbidden G v.1ᶜ then {v.1} else (if ω v then {v.1} else {v.1ᶜ})
 
-def D_of {m : ℕ} {z₀ : Fin (2 * m)} (G : Finset (Finset (Fin (2 * m))))
+/-- Collect the chosen members of the complementary pairs. -/
+def colouredFamily {m : ℕ} {z₀ : Fin (2 * m)} (G : Finset (Finset (Fin (2 * m))))
     (ω : V₂ m z₀ → Bool) : Finset (Finset (Fin (2 * m))) :=
   Finset.univ.biUnion (pickSet G ω)
 
@@ -648,6 +661,7 @@ lemma card_pickSet_le_one {m : ℕ} {z₀ : Fin (2 * m)} (G : Finset (Finset (Fi
   unfold pickSet
   split_ifs <;> simp
 
+/-- Represent an m-element set by the member of its complementary pair containing the pivot. -/
 def toV₂ {m : ℕ} (z₀ : Fin (2 * m)) (A : Finset (Fin (2 * m))) (hA : A.card = m) : V₂ m z₀ :=
   if h0 : z₀ ∈ A then
     ⟨A, Finset.mem_filter.mpr ⟨Finset.mem_powersetCard.mpr ⟨Finset.subset_univ A, hA⟩, h0⟩⟩
@@ -665,8 +679,8 @@ lemma toV₂_cases {m : ℕ} (z₀ : Fin (2 * m)) (A : Finset (Fin (2 * m))) (hA
 lemma mem_D_of_coin {m : ℕ} {z₀ : Fin (2 * m)} {G : Finset (Finset (Fin (2 * m)))}
     {ω : V₂ m z₀ → Bool} (A : Finset (Fin (2 * m))) (hA : A.card = m) (hnot : ¬ Forbidden G A)
     (hcoin : ω (toV₂ z₀ A hA) = decide (z₀ ∈ A)) :
-    A ∈ D_of G ω := by
-  unfold D_of
+    A ∈ colouredFamily G ω := by
+  unfold colouredFamily
   refine Finset.mem_biUnion.mpr ⟨toV₂ z₀ A hA, Finset.mem_univ _, ?_⟩
   by_cases h0 : z₀ ∈ A
   · have hv : (toV₂ z₀ A hA).1 = A := by simp [toV₂, h0]
@@ -802,9 +816,9 @@ theorem exists_colouring_D (m L t₀ : ℕ) (hm : m = 2000) (hL : L = 150) (ht�
     rw [(hdep_prob e).2, Fintype.card_coe, hW_card e, hMp_val, ht₀]
     exact numerical_N4
   obtain ⟨ω, hω⟩ := lovasz_local_lemma S₂ bad₂ hdep 8004000 hdeg hprob
-  refine ⟨D_of G ω, ?_, ?_, ?_, ?_⟩
+  refine ⟨colouredFamily G ω, ?_, ?_, ?_, ?_⟩
   · intro A hA
-    unfold D_of at hA
+    unfold colouredFamily at hA
     rcases Finset.mem_biUnion.mp hA with ⟨v, _, hvA⟩
     have hv_card : v.1.card = m := (Finset.mem_powersetCard.mp (Finset.mem_filter.mp v.2).1).2
     rcases (mem_pickSet_cases hvA).1 with rfl | rfl
@@ -812,11 +826,11 @@ theorem exists_colouring_D (m L t₀ : ℕ) (hm : m = 2000) (hL : L = 150) (ht�
     · rw [Finset.card_compl, Fintype.card_fin, hv_card]
       omega
   · intro B hBG A hAD
-    unfold D_of at hAD
+    unfold colouredFamily at hAD
     rcases Finset.mem_biUnion.mp hAD with ⟨v, _, hvA⟩
     exact not_forbidden_iff.mp (mem_pickSet_cases hvA).2 B hBG
   · intro A hAD hAcD
-    unfold D_of at hAD hAcD
+    unfold colouredFamily at hAD hAcD
     rcases Finset.mem_biUnion.mp hAD with ⟨v₁, _, hv₁⟩
     rcases Finset.mem_biUnion.mp hAcD with ⟨v₂, _, hv₂⟩
     have hv₁_0 : z₀ ∈ v₁.1 := (Finset.mem_filter.mp v₁.2).2
@@ -861,7 +875,7 @@ theorem exists_colouring_D (m L t₀ : ℕ) (hm : m = 2000) (hL : L = 150) (ht�
       · exact absurd hxe hx₁_not
     have hsub_deg :
         hits.map ⟨fun x : {x // x ∈ W_E e} ↦ insert x.1 e.1, hinj_ins⟩ ⊆
-          (D_of G ω).filter (fun A ↦ E ⊆ A) := by
+          (colouredFamily G ω).filter (fun A ↦ E ⊆ A) := by
       intro A hA
       rcases Finset.mem_map.mp hA with ⟨x, hx_hits, rfl⟩
       rw [Finset.mem_filter] at hx_hits ⊢
@@ -874,7 +888,7 @@ theorem exists_colouring_D (m L t₀ : ℕ) (hm : m = 2000) (hL : L = 150) (ht�
       t₀ ≤ hits.card := hge
       _ = (hits.map ⟨fun x : {x // x ∈ W_E e} ↦ insert x.1 e.1, hinj_ins⟩).card :=
           (Finset.card_map _).symm
-      _ ≤ ((D_of G ω).filter (fun A ↦ E ⊆ A)).card := Finset.card_le_card hsub_deg
+      _ ≤ ((colouredFamily G ω).filter (fun A ↦ E ⊆ A)).card := Finset.card_le_card hsub_deg
 
 end SymbolicConstruction
 

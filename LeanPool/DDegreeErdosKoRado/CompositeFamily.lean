@@ -59,6 +59,7 @@ lemma setDegree_powersetCard_univ {n k : ℕ} (S : Finset (Fin n)) (hSk : S.card
 
 /-! ### Embeddings and layers of the composite family `F(𝒟, 𝒢)` -/
 
+/-- Embed a pair of finite sets into the finite sets of the disjoint sum. -/
 def disjSumEmb {α β : Type*} : Finset α × Finset β ↪ Finset (α ⊕ β) where
   toFun p := p.1.disjSum p.2
   inj' p₁ p₂ h := by
@@ -74,6 +75,7 @@ def disjSumEmb {α β : Type*} : Finset α × Finset β ↪ Finset (α ⊕ β) w
 lemma disjSumEmb_apply {α β : Type*} (p : Finset α × Finset β) :
     disjSumEmb p = p.1.disjSum p.2 := rfl
 
+/-- Transport a subset of the disjoint ground sets to the combined ground set. -/
 def liftSet {m : ℕ} : Finset (Fin (2 * m) ⊕ Fin 3) ↪ Finset (Fin (2 * m + 3)) where
   toFun A := A.map finSumFinEquiv.toEmbedding
   inj' _ _ h := Finset.map_injective finSumFinEquiv.toEmbedding h
@@ -82,10 +84,12 @@ def liftSet {m : ℕ} : Finset (Fin (2 * m) ⊕ Fin 3) ↪ Finset (Fin (2 * m + 
 lemma liftSet_apply {m : ℕ} (A : Finset (Fin (2 * m) ⊕ Fin 3)) :
     liftSet A = A.map finSumFinEquiv.toEmbedding := rfl
 
+/-- Form a layer by adjoining each r-element subset of the three added points. -/
 def compLayer {m : ℕ} (H : Finset (Finset (Fin (2 * m)))) (r : ℕ) :
     Finset (Finset (Fin (2 * m + 3))) :=
   ((H ×ˢ (Finset.univ : Finset (Fin 3)).powersetCard r).map disjSumEmb).map liftSet
 
+/-- Unite the three layers of the intersecting-family construction. -/
 def compositeFamily {m : ℕ} (D G : Finset (Finset (Fin (2 * m)))) :
     Finset (Finset (Fin (2 * m + 3))) :=
   compLayer D 1 ∪

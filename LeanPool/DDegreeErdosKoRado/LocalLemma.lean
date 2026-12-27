@@ -20,6 +20,7 @@ namespace HuangZhang240714091
 
 /-! ### Canonical predicate counting and rational uniform probability on finite types -/
 
+/-- Count the points in a finite sample space that satisfy a predicate. -/
 noncomputable def countPred {Ω : Type*} [Fintype Ω] (E : Ω → Prop) : ℕ :=
   (@Finset.filter Ω E (fun ω ↦ Classical.propDecidable (E ω)) Finset.univ).card
 
@@ -55,6 +56,7 @@ lemma countPred_pos_iff {Ω : Type*} [Fintype Ω] {E : Ω → Prop} :
   · rintro ⟨ω, hω⟩
     exact ⟨ω, Finset.mem_filter.mpr ⟨Finset.mem_univ ω, hω⟩⟩
 
+/-- The probability of an event under the uniform distribution on a finite sample space. -/
 noncomputable def prob {Ω : Type*} [Fintype Ω] (E : Ω → Prop) : ℚ :=
   (countPred E : ℚ) / (Fintype.card Ω : ℚ)
 
@@ -123,6 +125,7 @@ lemma prob_exists_mem_le_sum {Ω ι : Type*} [Fintype Ω] (s : Finset ι) (B : �
 
 /-! ### Coordinate dependence and mutual independence on finite product spaces -/
 
+/-- Agreement on the specified coordinates determines whether the event occurs. -/
 def DependsOnlyOn {V : Type*} {α : V → Type*} (S : Finset V)
     (E : ((v : V) → α v) → Prop) : Prop :=
   ∀ ω₁ ω₂ : (v : V) → α v, (∀ v ∈ S, ω₁ v = ω₂ v) → (E ω₁ ↔ E ω₂)
