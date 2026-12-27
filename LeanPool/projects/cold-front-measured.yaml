@@ -3,32 +3,63 @@ slug: cold-front-measured
 title: "Measured cold-front bounce: exact interval propagation, sign decisiveness, precision thresholds, attenuation identifiability, and joint falsification"
 
 summary: >-
-  Measurement theory for a declared impedance bounce law R = (z-1)/(z+1), z = c*q, applied to published galaxy-cluster cold-front errors propagated as hard boxes, not posteriors. A3667 (Vikhlinin et al. 2001: density jump 3.9 ± 0.8, temperature drop 1.9 ± 0.2) bounces in (362/1000, 566/1000), sign decisive positive. RXCJ0352.9+1941 (Sonkamble et al. 2024: density jump 1.37 ± 0.05, temperatures 2.01 ± 0.19 / 3.45 ± 0.50 keV, spectral errors 90 percent confidence) bounces in (-56/1000, 102/1000), sign not determined with admissible interior witnesses of each sign and zero, reflected energy below 2601/250000. Confidence levels differ between papers, stated not hidden. Product and bounce interval images are exact with no propagation slack, sign decisiveness is an iff corner criterion with a box trichotomy, precision thresholds are exact (RXCJ0352 centre sign needs relative half-width at most 43/1000, 45/1000 does not decide; error budget trades along (1-u)(1-v) z0 > 1; contrast improvement alone cannot decide RXCJ0352 while its temperature bracket stands), attenuation in the declared load model is degenerate (one coherent measurement cannot separate ratio from load) with exact attenuated image, a coherent bounce at or above 57/100 forces ratio at least 157/43 above the A3667 box top under any attenuation, and two-front ordering is decisive with an exact joint rectangle. Bounce predicted, not measured; the impedance law is a declared input whose C19 lattice foundation is Greg D. Partin's construction, and no derivation from C19 dynamics is claimed. Candidate model only.
+  Measurement theory for a declared impedance bounce law R = (z-1)/(z+1), z = c*q, applied to
+  published galaxy-cluster cold-front errors. Printed centres and errors are treated as exact
+  decimal rationals, combined independently as symmetric closed hard intervals with no covariance,
+  posterior, or confidence conversion. A3667 (Vikhlinin et al. 2001, arXiv:astro-ph/0008496:
+  density jump 3.9 ± 0.8, temperature drop 1.9 ± 0.2) and RXCJ0352.9+1941 (Sonkamble et al. 2024,
+  arXiv:2404.19549: density jump 1.37 ± 0.05, temperatures 2.01 ± 0.19 / 3.45 ± 0.50 keV, spectral
+  errors 90 percent confidence) use outward-rounded rational temperature-factor brackets, so the
+  closed boxes are supersets of the observational squared-ratio sets: A3667 endpoint 69/100 is not
+  observationally allowed because its square is below 10/21, the exact rounded-box top is
+  36049/10000, and 3619/1000 is only a looser valid upper bound. Exact product, bounce, and joint-
+  rectangle images are exact for the rounded rational boxes, not observational attainment; bounds,
+  sign decisiveness, ordering, and falsification over the supersets cover the observational
+  subsets. A3667 bounces in (362/1000, 566/1000), sign decisive positive. RXCJ0352 bounces in
+  (-56/1000, 102/1000), sign not determined by strict interior witnesses at centre contrast
+  137/100 with temperature factors 70/100, 80/100, and 100/137, reflected energy below
+  2601/250000. RXCJ0352 centre precision uses the certified satisfiable bracket 763/1000 < q <
+  764/1000 around squared ratio 201/345, never the unsatisfiable rational equation q^2 = 201/345:
+  relative half-width 43/1000 suffices and 45/1000 does not; error budget trades along (1-u)(1-v)
+  z0 > 1. Attenuation in the declared load model is degenerate, with exact attenuated image; a
+  coherent bounce at or above 57/100 forces ratio at least 157/43 under any attenuation. Bounce
+  predicted, not measured; the impedance law is a declared input whose C19 lattice foundation is
+  Greg D. Partin's MIT-licensed C19Core, credited as background only, and no derivation from C19
+  dynamics is claimed. Candidate model only.
 
 branch: mathematical physics
 
-entry_module: LeanPool.ColdFrontMeasured.Imports
+entry_module: LeanPool.ColdFrontMeasured
 
 authors:
   - Joseph Bolle
+  - Kai
 
 source:
   title: Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests
   authors:
     - Joseph Bolle
-  url: https://doi.org/10.5281/zenodo.25661461
-  license: Apache-2.0
+  doi: 10.5281/zenodo.25661461
+  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/cold-front-measured
+  github_repo: malahydeal/lean-pool
+  deposit_license: CC BY
+
+license: Apache-2.0
 
 status: verified
 
-provenance: mix
+provenance: AI
 
 provenance_evidence: >-
-  Joseph Bolle directed the research, selected the model, and wrote the
-  original bounce algebra. AI assisted with the Lean formalization,
-  audit, and LeanPool port. Observational inputs are credited to
-  Vikhlinin et al. 2001 and Sonkamble et al. 2024; the C19 lattice
-  foundation is Greg D. Partin's construction.
+  Joseph Bolle directed the research, selected the declared model and observational inputs, and is
+  responsible for the submission. Kai, an AI system, produced the Lean formalization, audit, and
+  LeanPool port; no substantial human-written Lean proof is claimed, so provenance is AI rather
+  than mix. The Lean code is original work by Joseph Bolle and Kai, submitted with Joseph Bolle's
+  permission under Apache-2.0. The cited Zenodo deposit 10.5281/zenodo.25661461 is CC BY, a
+  distinct background record and not the code license. Greg D. Partin's C19Core is MIT-licensed
+  and credited as background only; no C19Core code is imported or copied and no derivation from
+  C19 dynamics is claimed. Observational inputs are credited to Vikhlinin et al. 2001
+  (arXiv:astro-ph/0008496) and Sonkamble et al. 2024 (arXiv:2404.19549).
 
 main_declarations:
   - LeanPool.ColdFrontMeasured.zOf_image_exact
@@ -38,8 +69,10 @@ main_declarations:
   - LeanPool.ColdFrontMeasured.box_trichotomy
   - LeanPool.ColdFrontMeasured.a3667_measured_tight
   - LeanPool.ColdFrontMeasured.rxcj_measured_tight
+  - LeanPool.ColdFrontMeasured.rounded_box_endpoints_not_observational
   - LeanPool.ColdFrontMeasured.rxcj_sign_not_determined
   - LeanPool.ColdFrontMeasured.rel_halfwidth_threshold
+  - LeanPool.ColdFrontMeasured.rxcj_centre_bracket_certified
   - LeanPool.ColdFrontMeasured.rxcj_precision_threshold
   - LeanPool.ColdFrontMeasured.allocation_iff
   - LeanPool.ColdFrontMeasured.a3667_robustness
@@ -49,67 +82,127 @@ main_declarations:
   - LeanPool.ColdFrontMeasured.front_ordering
   - LeanPool.ColdFrontMeasured.capstone_measured_fronts
 
+
 main_results:
+
   - declaration: LeanPool.ColdFrontMeasured.zOf_image_exact
     informal: >-
-      Every impedance ratio between the corner products clo*qlo and chi*qhi is attained at an admissible point of the contrast-temperature box: the product image is exact, with no propagation slack.
+      Every impedance ratio between the corner products clo*qlo and chi*qhi is attained at an
+      admissible point of the stated rational contrast-temperature box: the product image is exact
+      for that box, with no propagation slack. For the published fronts the box is an outward-
+      rounded superset, so this is not an observational attainment claim.
+
   - declaration: LeanPool.ColdFrontMeasured.bounce_image_exact
     informal: >-
-      The set of bounces from a box is exactly the closed interval between the corner bounces, attained in full via the readout inverse.
+      The set of bounces from a stated rational box is exactly the closed interval between the
+      corner bounces, attained in full via the readout inverse. Exactness is for the rounded
+      rational box, not for the observational subset inside it.
+
   - declaration: LeanPool.ColdFrontMeasured.sign_decisive_pos_iff
     informal: >-
-      A valid box is sign-decisive positive, every admissible point bouncing strictly positive, iff its low corner product exceeds 1.
+      A valid rational box is sign-decisive positive, every admissible point bouncing strictly
+      positive, iff its low corner product exceeds 1.
+
   - declaration: LeanPool.ColdFrontMeasured.sign_decisive_neg_iff
     informal: >-
-      A valid box is sign-decisive negative iff its high corner product is below 1.
+      A valid rational box is sign-decisive negative iff its high corner product is below 1.
+
   - declaration: LeanPool.ColdFrontMeasured.box_trichotomy
     informal: >-
-      Every valid box is decisive positive, decisive negative, or straddling with an admissible zero-bounce point; the corner conditions decide which.
+      Every valid rational box is decisive positive, decisive negative, or straddling with an
+      admissible zero-bounce point; the corner conditions decide which.
+
   - declaration: LeanPool.ColdFrontMeasured.a3667_measured_tight
     informal: >-
-      A3667 under published errors (Vikhlinin et al. 2001, hard box) bounces in (362/1000, 566/1000), reflected energy in (131/1000, 321/1000), transmitted in (679/1000, 869/1000). Conditional on the box; predicted, not measured.
+      A3667 (Vikhlinin et al. 2001, arXiv:astro-ph/0008496) on the closed outward-rounded superset
+      box bounces in (362/1000, 566/1000), reflected energy in (131/1000, 321/1000), transmitted
+      in (679/1000, 869/1000). Bounds cover the observational subset; rounded corners are not
+      observationally attained. Predicted, not measured.
+
   - declaration: LeanPool.ColdFrontMeasured.rxcj_measured_tight
     informal: >-
-      RXCJ0352.9+1941 under published errors (Sonkamble et al. 2024, spectral errors 90 percent confidence, hard box) bounces in (-56/1000, 102/1000), reflected energy below 2601/250000. Conditional on the box.
+      RXCJ0352.9+1941 (Sonkamble et al. 2024, arXiv:2404.19549; spectral errors 90 percent
+      confidence) on the closed outward-rounded superset box bounces in (-56/1000, 102/1000),
+      reflected energy below 2601/250000. Bounds cover the observational subset; rounded corners
+      are not observationally attained.
+
+  - declaration: LeanPool.ColdFrontMeasured.rounded_box_endpoints_not_observational
+    informal: >-
+      The closed-box temperature-factor endpoints are outward rounding, not observational
+      endpoints: for A3667 (69/100)^2 is below the published squared floor 10/21 and (767/1000)^2
+      is above 10/17, and likewise for RXCJ0352. The exact A3667 rounded-box impedance top is
+      36049/10000; 3619/1000 is a valid looser upper bound, not the top.
+
   - declaration: LeanPool.ColdFrontMeasured.rxcj_sign_not_determined
     informal: >-
-      RXCJ0352 sign is not determined: admissible interior points (132/100, 70/100), (142/100, 80/100), and (137/100, 100/137) bounce negative, positive, and exactly zero.
+      RXCJ0352 sign is not determined at the single centre contrast 137/100: strict interior
+      temperature factors 70/100, 80/100, and 100/137 bounce negative, positive, and exactly zero,
+      with squared factors inside the published squared interval.
+
   - declaration: LeanPool.ColdFrontMeasured.rel_halfwidth_threshold
     informal: >-
-      A centre ratio z0 above 1 keeps its relative-half-width interval above matching iff delta is below 1 - 1/z0: the exact sign-precision threshold.
+      A centre ratio z0 above 1 keeps its relative-half-width interval above matching iff delta is
+      below 1 - 1/z0: the exact sign-precision threshold.
+
+  - declaration: LeanPool.ColdFrontMeasured.rxcj_centre_bracket_certified
+    informal: >-
+      Certified satisfiable RXCJ0352 centre bracket: endpoint squares straddle the published
+      centre squared ratio 201/345 and a rational point (1527/2000) lies strictly inside. No
+      theorem assumes the unsatisfiable rational equation q^2 = 201/345.
+
   - declaration: LeanPool.ColdFrontMeasured.rxcj_precision_threshold
     informal: >-
-      RXCJ0352 centre sign needs relative impedance half-width at most 43/1000 to decide positive; 45/1000 does not decide. The exact threshold lies between, about 4.4 percent.
+      For every rational q in the certified centre bracket 763/1000 < q < 764/1000, RXCJ0352
+      centre sign needs relative impedance half-width at most 43/1000 to decide positive; 45/1000
+      does not decide. Hypotheses are satisfiable over Rat.
+
   - declaration: LeanPool.ColdFrontMeasured.allocation_iff
     informal: >-
-      A centred box with relative half-widths u in contrast and v in temperature factor is sign-decisive positive iff (1-u)(1-v) z0 exceeds 1: the exact error-budget trade-off curve.
+      A centred box with relative half-widths u in contrast and v in temperature factor is sign-
+      decisive positive iff (1-u)(1-v) z0 exceeds 1: the exact error-budget trade-off curve.
+
   - declaration: LeanPool.ColdFrontMeasured.a3667_robustness
     informal: >-
-      A3667 low corner 2139/1000 keeps its sign iff relative downward error is below 1139/2139, over half the corner ratio.
+      The A3667 rounded-box low corner 2139/1000 keeps its sign iff relative downward error is
+      below 1139/2139, over half the corner ratio. The corner uses the outward-rounded floor
+      69/100, so this is conservative for the observational subset.
+
   - declaration: LeanPool.ColdFrontMeasured.attenuation_degeneracy
     informal: >-
-      Any positive coherent bounce at or below the sharp bounce is attained at a unique nonnegative boundary load: one coherent measurement cannot separate impedance ratio from load.
+      Any positive coherent bounce at or below the sharp bounce is attained at a unique
+      nonnegative boundary load in the declared attenuation model: one coherent measurement cannot
+      separate impedance ratio from load.
+
   - declaration: LeanPool.ColdFrontMeasured.rEff_image_exact
     informal: >-
-      With ratio in [zlo, zhi], zlo at least 1, and load in [0, T], coherent bounce attains exactly [bounceOf zlo/(1+T), bounceOf zhi] in the declared attenuation model.
+      With ratio in [zlo, zhi], zlo at least 1, and load in [0, T], coherent bounce attains
+      exactly [bounceOf zlo/(1+T), bounceOf zhi] in the declared attenuation model.
+
   - declaration: LeanPool.ColdFrontMeasured.measured_57_forces
     informal: >-
-      A coherent bounce at or above 57/100 under any attenuation factor in (0,1] forces impedance ratio at least 157/43, above the A3667 box top 3619/1000; strictly above under strict attenuation. Scatter cannot explain it.
+      A coherent bounce at or above 57/100 under any attenuation factor in (0,1] forces impedance
+      ratio at least 157/43, above the exact A3667 rounded-box top 36049/10000 and above the
+      looser valid upper bound 3619/1000; strictly above 157/43 under strict attenuation.
+
   - declaration: LeanPool.ColdFrontMeasured.front_ordering
     informal: >-
-      Every admissible A3667 bounce and reflected energy exceeds every admissible RXCJ0352 one, with difference in (260/1000, 622/1000), even though the RXCJ0352 sign is open.
+      Every point of the A3667 rounded superset box bounces and reflects more than every point of
+      the RXCJ0352 rounded superset box, with difference in (260/1000, 622/1000), even though the
+      RXCJ0352 sign is open. Hence the ordering also holds on the observational subsets.
+
   - declaration: LeanPool.ColdFrontMeasured.capstone_measured_fronts
     informal: >-
-      Capstone: A3667 decisive with tight window, RXCJ0352 sign open with tight energy bound, ordering decisive, and 57/100 unreachable under any attenuation on the A3667 box. Candidate only; bounce predicted, not measured.
+      Capstone: A3667 decisive with tight window, RXCJ0352 sign open with tight energy bound,
+      ordering decisive, and 57/100 unreachable under any attenuation on the A3667 rounded
+      superset box. Candidate only; bounce predicted, not measured.
+
 
 # Overlap note: BounceInterface (PR 1586) proves the interface law and
 # contains rounded measured-box and scatter extension modules. This
-# project is the measurement theory: exact interval images, sign
-# iff criteria, precision thresholds, allocation, attenuation
-# degeneracy, and joint two-front constraints, with tighter brackets.
-# Credits: C19 foundation Greg D. Partin (c19-core, Apache-2.0);
-# observational inputs Vikhlinin et al. 2001 ApJ 551, 160 and
-# Sonkamble et al. 2024 arXiv:2404.19549.
+# project is the measurement theory: exact rounded-box images, sign
+# iff criteria, precision and allocation thresholds, attenuation
+# degeneracy, and joint constraints, with tighter brackets and an
+# explicit rounded-superset versus observational distinction.
 tags:
   - mathematical-physics
   - scattering
@@ -117,6 +210,5 @@ tags:
   - identifiability
 
 msc:
-  - 81Q05
-  - 35P25
-
+  - "81Q05"
+  - "35P25"
