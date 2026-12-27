@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -11,6 +12,7 @@ public import LeanPool.LocalClockInterface.Attainment
 public import LeanPool.LocalClockInterface.Basic
 public import LeanPool.LocalClockInterface.Evolution
 public import LeanPool.LocalClockInterface.Falsification
+public import LeanPool.LocalClockInterface.Observations
 public import LeanPool.LocalClockInterface.Regimes
 
 open LeanPool.LocalClockInterface
@@ -18,9 +20,9 @@ open LeanPool.LocalClockInterface
 challenge_pair
 
 
-theorem rate_softening_challenge :
-    ∀ {u H sigma : Rat} (hu : 0 < u) (hH : 0 < H)
-    (hs : 0 < sigma),
+public theorem rate_softening_challenge :
+    ∀ {u H sigma : Rat} (_hu : 0 < u) (_hH : 0 < H)
+    (_hs : 0 < sigma),
     effDepth u H sigma < u
       ∧ sharpRateSq u < rateSq u H sigma
       ∧ rateSq u H sigma - sharpRateSq u
@@ -32,10 +34,10 @@ theorem rate_softening_challenge :
       ∧ hesitance H sigma < 1
       ∧ rateSq u H sigma < 1 := sorry
 
-theorem depth_ordering_challenge :
-    ∀ {u1 u2 H H2 s1 s2 : Rat} (hu1 : 0 < u1)
-    (hH : 0 < H) (hs1 : 0 < s1) (hdepth : u1 < u2)
-    (hwidth : s1 < s2) (hscale : H < H2),
+public theorem depth_ordering_challenge :
+    ∀ {u1 u2 H H2 s1 s2 : Rat} (_hu1 : 0 < u1)
+    (_hH : 0 < H) (_hs1 : 0 < s1) (_hdepth : u1 < u2)
+    (_hwidth : s1 < s2) (_hscale : H < H2),
     rateSq u2 H s1 < rateSq u1 H s1
       ∧ rateSq u1 H s1 < rateSq u1 H s2
       ∧ rateSq u1 H2 s1 < rateSq u1 H s1
@@ -44,12 +46,12 @@ theorem depth_ordering_challenge :
       ∧ hesitance H2 s1 < hesitance H s1
       ∧ (rateSq u1 H s1 = rateSq u2 H s1 ↔ u1 = u2) := sorry
 
-theorem redshift_ratio_challenge :
-    ∀ {deep shallow H sigma : Rat} (hdeep : 0 < deep)
-    (hshallow : 0 ≤ shallow) (hH : 0 < H)
-    (hs : 0 < sigma) (h : shallow < deep)
-    (hr : 0 < rateSq deep H sigma)
-    (hsharp : 0 < sharpRateSq deep),
+public theorem redshift_ratio_challenge :
+    ∀ {deep shallow H sigma : Rat} (_hdeep : 0 < deep)
+    (_hshallow : 0 ≤ shallow) (_hH : 0 < H)
+    (_hs : 0 < sigma) (_h : shallow < deep)
+    (_hr : 0 < rateSq deep H sigma)
+    (_hsharp : 0 < sharpRateSq deep),
     redshiftSq deep shallow H sigma
         = rateSq shallow H sigma
           / rateSq deep H sigma
@@ -60,13 +62,13 @@ theorem redshift_ratio_challenge :
           < sharpRateSq shallow / sharpRateSq deep
       ∧ rateSq deep H sigma < rateSq shallow H sigma := sorry
 
-theorem three_clock_closure_challenge :
-    ∀ {u1 u2 u3 H sigma : Rat} (hu1 : 0 < u1)
-    (hu2 : 0 < u2) (hu3 : 0 < u3) (hH : 0 < H)
-    (hs : 0 ≤ sigma)
-    (h1 : rateSq u1 H sigma ≠ 0)
-    (h2 : rateSq u2 H sigma ≠ 0)
-    (h3 : rateSq u3 H sigma ≠ 0),
+public theorem three_clock_closure_challenge :
+    ∀ {u1 u2 u3 H sigma : Rat} (_hu1 : 0 < u1)
+    (_hu2 : 0 < u2) (_hu3 : 0 < u3) (_hH : 0 < H)
+    (_hs : 0 ≤ sigma)
+    (_h1 : rateSq u1 H sigma ≠ 0)
+    (_h2 : rateSq u2 H sigma ≠ 0)
+    (_h3 : rateSq u3 H sigma ≠ 0),
     redshiftSq u1 u2 H sigma
         * redshiftSq u2 u3 H sigma
         * redshiftSq u3 u1 H sigma = 1
@@ -81,9 +83,9 @@ theorem three_clock_closure_challenge :
         * ((1 - rateSq u3 H sigma)
           / (1 - rateSq u1 H sigma)) = 1 := sorry
 
-theorem width_identification_challenge :
-    ∀ {u H r : Rat} (hu : 0 < u) (hH : 0 < H)
-    (hr : r < 1) (hpos : 0 ≤ recoveredSigma u H r),
+public theorem width_identification_challenge :
+    ∀ {u H r : Rat} (_hu : 0 < u) (_hH : 0 < H)
+    (_hr : r < 1) (_hpos : 0 ≤ recoveredSigma u H r),
     rateSq u H (recoveredSigma u H r) = r
       ∧ (∀ sigma : Rat, 0 ≤ sigma →
         rateSq u H sigma = r →
@@ -95,9 +97,9 @@ theorem width_identification_challenge :
         recoveredDepth H sigma (rateSq u H sigma)
           = u) := sorry
 
-theorem horizon_threshold_challenge :
-    ∀ {u H sigma : Rat} (hu : 1 < u) (hH : 0 < H)
-    (hs : 0 ≤ sigma),
+public theorem horizon_threshold_challenge :
+    ∀ {u H sigma : Rat} (_hu : 1 < u) (_hH : 0 < H)
+    (_hs : 0 ≤ sigma),
     (0 < rateSq u H sigma ↔ H * (u - 1) < sigma)
       ∧ (rateSq u H sigma = 0
         ↔ sigma = H * (u - 1))
@@ -107,7 +109,7 @@ theorem horizon_threshold_challenge :
       ∧ 0 < H * (u - 1)
       ∧ rateSq u H (H * (u - 1) + H) > 0 := sorry
 
-theorem evolution_closed_form_challenge :
+public theorem evolution_closed_form_challenge :
     ∀ {u H sigma dStar gain : Rat} (_hH : 0 < H)
     (_hs : 0 ≤ sigma) (n : Nat),
     relaxIter dStar gain (effDepth u H sigma) n
@@ -124,7 +126,7 @@ theorem evolution_closed_form_challenge :
       ∧ rateSq u H sigma
         = 1 - effDepth u H sigma := sorry
 
-theorem phase_accumulation_challenge :
+public theorem phase_accumulation_challenge :
     ∀ {a b dStar gain : Rat} (n : Nat),
     phase a dStar gain n
         = (n : Rat) * (1 - dStar)
@@ -138,9 +140,9 @@ theorem phase_accumulation_challenge :
         = phase a dStar gain n
           + (1 - relaxIter dStar gain a n) := sorry
 
-theorem tolerance_attainment_challenge :
-    ∀ {dStar gain d0 eps : Rat} (h0 : 0 < gain)
-    (h2 : gain < 2) (heps : 0 < eps),
+public theorem tolerance_attainment_challenge :
+    ∀ {dStar gain d0 eps : Rat} (_h0 : 0 < gain)
+    (_h2 : gain < 2) (_heps : 0 < eps),
     ∃ n : Nat,
       absR (relaxIter dStar gain d0 n - dStar) < eps
       ∧ absR ((1 - relaxIter dStar gain d0 n)
@@ -149,18 +151,18 @@ theorem tolerance_attainment_challenge :
         absR (relaxIter dStar gain d0 (n + m) - dStar)
           < eps := sorry
 
-theorem finite_arrival_obstruction_challenge :
-    ∀ {target gain x : Rat} {n : Nat} (hn : 0 < n),
+public theorem finite_arrival_obstruction_challenge :
+    ∀ {target gain x : Rat} {n : Nat} (_hn : 0 < n),
     (relaxIter target gain x n = target
       ↔ gain = 1 ∨ x = target)
     ∧ relaxIter target 1 x 1 = target
     ∧ relaxIter target gain target n = target := sorry
 
-theorem driven_attainment_challenge :
+public theorem driven_attainment_challenge :
     ∀ {u H sigma r target dStar gain : Rat} {n : Nat}
-    (hu : 0 < u) (hH : 0 < H) (hs : 0 ≤ sigma)
-    (hr : r < 1) (hpos : 0 ≤ recoveredSigma u H r)
-    (hG : geomSum (1 - gain) n ≠ 0),
+    (_hu : 0 < u) (_hH : 0 < H) (_hs : 0 ≤ sigma)
+    (_hr : r < 1) (_hpos : 0 ≤ recoveredSigma u H r)
+    (_hG : geomSum (1 - gain) n ≠ 0),
     rateSq u H (recoveredSigma u H r) = r
       ∧ (∀ s : Rat, 0 ≤ s → rateSq u H s = r →
         s = recoveredSigma u H r)
@@ -176,8 +178,8 @@ theorem driven_attainment_challenge :
         ∧ ∀ a' : Rat,
           phase a' dStar gain n = target → a' = a) := sorry
 
-theorem gain_regimes_challenge :
-    ∀ {target gain x : Rat} (hx : x ≠ target),
+public theorem gain_regimes_challenge :
+    ∀ {target gain x : Rat} (_hx : x ≠ target),
     (gain = 0 → relaxIter target gain x 1 = x)
       ∧ (0 < gain ∧ gain < 1 →
         (relaxIter target gain x 1 - target)
@@ -199,9 +201,9 @@ theorem gain_regimes_challenge :
           < absR (relaxIter target gain x 1
             - target)) := sorry
 
-theorem width_scaling_regimes_challenge :
-    ∀ {u H sigma t s2 : Rat} (hH : 0 < H)
-    (hs : 0 ≤ sigma) (ht : 0 < t) (hwidth : sigma < s2),
+public theorem width_scaling_regimes_challenge :
+    ∀ {u H sigma t s2 : Rat} (_hH : 0 < H)
+    (_hs : 0 ≤ sigma) (_ht : 0 < t) (_hwidth : sigma < s2),
     hesitance (t * H) (t * sigma) = hesitance H sigma
       ∧ effDepth u (t * H) (t * sigma)
         = effDepth u H sigma
@@ -216,7 +218,7 @@ theorem width_scaling_regimes_challenge :
       ∧ (H * (u - 1) < sigma → 0 < rateSq u H sigma)
       ∧ (sigma < H * (u - 1) → rateSq u H sigma < 0) := sorry
 
-theorem ratio_obstruction_challenge :
+public theorem ratio_obstruction_challenge :
     (¬ ∃ f : Rat → Rat, ∀ u1 u2 H sigma : Rat,
       0 < u2 → 0 < H → 0 ≤ sigma →
       f ((1 - rateSq u1 H sigma)
@@ -232,16 +234,16 @@ theorem ratio_obstruction_challenge :
       rateSq u (t * H) (t * sigma)
         = rateSq u H sigma) := sorry
 
-theorem falsification_kill_criteria_challenge :
+public theorem falsification_kill_criteria_challenge :
     ∀ {u1 u2 u3 H sigma s2 a b dStar gain : Rat}
-    {n : Nat} (hu1 : 0 < u1) (hu2 : 0 < u2)
-    (hH : 0 < H) (hs : 0 ≤ sigma)
-    (hdepth : u1 < u2) (hwidth : sigma < s2)
-    (h1 : rateSq u1 H sigma ≠ 0)
-    (h2 : rateSq u2 H sigma ≠ 0)
-    (h3 : rateSq u3 H sigma ≠ 0)
-    (hphase : b < a)
-    (hG : 0 < geomSum (1 - gain) n),
+    {n : Nat} (_hu1 : 0 < u1) (_hu2 : 0 < u2)
+    (_hH : 0 < H) (_hs : 0 ≤ sigma)
+    (_hdepth : u1 < u2) (_hwidth : sigma < s2)
+    (_h1 : rateSq u1 H sigma ≠ 0)
+    (_h2 : rateSq u2 H sigma ≠ 0)
+    (_h3 : rateSq u3 H sigma ≠ 0)
+    (_hphase : b < a)
+    (_hG : 0 < geomSum (1 - gain) n),
     (¬ rateSq u1 H sigma ≤ rateSq u2 H sigma)
       ∧ (¬ rateSq u1 H s2 ≤ rateSq u1 H sigma)
       ∧ (¬ (1 - rateSq u1 H sigma)
@@ -254,21 +256,22 @@ theorem falsification_kill_criteria_challenge :
       ∧ phase a dStar gain n
         < phase b dStar gain n := sorry
 
-theorem capstone_local_clock_interface_challenge :
+public theorem capstone_local_clock_interface_challenge :
     ∀ {deep shallow H sigma eps : Rat}
-    (hdeep : 1 < deep) (hshallow : 0 < shallow)
-    (hH : 0 < H) (hs : 0 < sigma)
-    (h : shallow < deep)
-    (hr : 0 < rateSq deep H sigma)
-    (hsharp : 0 < sharpRateSq deep)
-    (heps : 0 < eps),
+    (_hshallow : 0 < shallow)
+    (_hH : 0 < H) (_hs : 0 < sigma)
+    (_h : shallow < deep)
+    (_hr : 0 < rateSq deep H sigma)
+    (_hsharp : 0 < sharpRateSq deep)
+    (_heps : 0 < eps),
     sharpRateSq deep < rateSq deep H sigma
       ∧ rateSq deep H sigma < rateSq shallow H sigma
       ∧ 1 < redshiftSq deep shallow H sigma
       ∧ redshiftSq deep shallow H sigma
         < sharpRateSq shallow / sharpRateSq deep
-      ∧ (0 < rateSq deep H sigma
-        ↔ H * (deep - 1) < sigma)
+      ∧ (∀ thresholdDepth : Rat, 1 < thresholdDepth →
+        0 < H * (thresholdDepth - 1) ∧
+          (0 < rateSq thresholdDepth H sigma ↔ H * (thresholdDepth - 1) < sigma))
       ∧ recoveredSigma deep H
           (rateSq deep H sigma) = sigma
       ∧ (∃ n : Nat,
@@ -279,3 +282,18 @@ theorem capstone_local_clock_interface_challenge :
         0 < u2 → 0 < H' → 0 ≤ s' →
         f ((1 - rateSq u1 H' s')
           / (1 - rateSq u2 H' s')) = s') := sorry
+
+public theorem widthFromRedshift_eq_challenge :
+    ∀ {deep shallow H sigma ratio : Rat} (_hH : 0 < H)
+      (_hs : 0 ≤ sigma) (_hdepth : shallow < deep) (_hr : 0 < rateSq deep H sigma)
+      (_hread : redshiftSq deep shallow H sigma = ratio),
+    1 < ratio ∧ widthFromRedshift deep shallow H ratio = sigma := sorry
+
+public theorem all_clock_samples_positive_iff_challenge :
+    ∀ {depth H sigma target gain : Rat} (_hH : 0 < H)
+      (_hs : 0 ≤ sigma) (_hg : 0 < gain) (_hg2 : gain < 2),
+    (∀ n : Nat, 0 < 1 - relaxIter target gain (effDepth depth H sigma) n) ↔
+      H * (depth - 1) < sigma ∧
+        if gain < 1 then target ≤ 1
+        else relaxIter target gain (effDepth depth H sigma) 1 < 1 :=
+  sorry

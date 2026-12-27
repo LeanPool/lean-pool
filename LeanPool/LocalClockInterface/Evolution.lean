@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -14,8 +15,8 @@ No added numbers: target depth, gain, starting
 depth, and step counts are declared inputs. The
 effective depth relaxes toward its target at a
 declared gain, the squared rate is exact every step,
-and the accumulated clock phase is a closed form in
-the step count and a geometric sum. Greg D.
+and the accumulated sum of squared-rate samples has a closed form in
+the step count and a geometric sum. Positive samples make the sum increase. Greg D.
 Partin's C19 foundation is credited distinctly in
 the card and formalization; Partin is not a coauthor
 and no C19 result is used. Background: Joseph Bolle,

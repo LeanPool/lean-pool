@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -165,11 +166,11 @@ clock runs faster than sharp, deeper runs slower,
 squared redshift softens below sharp, three clocks
 close, an absolute readout identifies the width, the
 horizon threshold is exact, stable gains attain
-every tolerance, and ratios alone cannot return the
+every tolerance, and the deficit ratio cannot return the
 width. Candidate only. -/
 theorem capstone_local_clock_interface
     {deep shallow H sigma eps : Rat}
-    (hdeep : 1 < deep) (hshallow : 0 < shallow)
+    (hshallow : 0 < shallow)
     (hH : 0 < H) (hs : 0 < sigma)
     (h : shallow < deep)
     (hr : 0 < rateSq deep H sigma)
@@ -180,8 +181,9 @@ theorem capstone_local_clock_interface
       ∧ 1 < redshiftSq deep shallow H sigma
       ∧ redshiftSq deep shallow H sigma
         < sharpRateSq shallow / sharpRateSq deep
-      ∧ (0 < rateSq deep H sigma
-        ↔ H * (deep - 1) < sigma)
+      ∧ (∀ thresholdDepth : Rat, 1 < thresholdDepth →
+        0 < H * (thresholdDepth - 1) ∧
+          (0 < rateSq thresholdDepth H sigma ↔ H * (thresholdDepth - 1) < sigma))
       ∧ recoveredSigma deep H
           (rateSq deep H sigma) = sigma
       ∧ (∃ n : Nat,
@@ -197,7 +199,7 @@ theorem capstone_local_clock_interface
     redshiftSq_gt_one hH (by grind) h hr,
     redshiftSq_softened (by grind) (by grind) hH hs h
       hr hsharp,
-    rateSq_pos_iff hH (by grind),
+    (fun _ hdepth => ⟨Rat.mul_pos hH (by grind), rateSq_pos_iff hH (by grind)⟩),
     recoveredSigma_rateSq (by grind) hH (by grind),
     deviation_tolerance (by grind) (by grind) heps,
     ratio_obstruction.1⟩

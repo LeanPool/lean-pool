@@ -11,5 +11,6 @@ public import LeanPool.LocalClockInterface.Attainment
 public import LeanPool.LocalClockInterface.Basic
 public import LeanPool.LocalClockInterface.Evolution
 public import LeanPool.LocalClockInterface.Falsification
+public import LeanPool.LocalClockInterface.Observations
 public import LeanPool.LocalClockInterface.Regimes
 public import LeanPool.LocalClockInterface.Submission

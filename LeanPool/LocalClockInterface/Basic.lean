@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -35,8 +36,9 @@ the clock runs faster than sharp, deeper still runs
 slower, wider runs faster, the squared redshift
 between two clocks is the ratio of squared rates,
 three clocks close exactly around any loop, an
-absolute rate readout identifies sigma exactly while
-ratios alone cannot, and a wide enough interface
+absolute squared-rate readout identifies width at known depth and scale.
+The deficit ratio cancels width. A measured squared redshift ratio can
+recover width at two known depths and scale. A wide enough interface
 keeps the squared rate positive past the sharp
 stopping depth. Whether any physical interface
 realizes the width remains open; ordering,
@@ -49,7 +51,7 @@ not a coauthor and no C19 result is used.
 Background: Joseph Bolle, Zenodo DOI
 10.5281/zenodo.24525538, CC BY 4.0, distinct from
 this Apache-2.0 source. Exact `Rat` throughout; no
-square root, floating point, or Mathlib.
+square root or floating point.
 -/
 
 namespace LeanPool.LocalClockInterface
@@ -197,27 +199,20 @@ theorem absR_mul (a b : Rat) :
       absR_of_nonpos (by grind : b ≤ 0)]
     grind
 
-/-- Rational power by recursion on the exponent. -/
-@[expose] def powR (a : Rat) : Nat → Rat
-  | 0 => 1
-  | n + 1 => a * powR a n
+/-- Rational exponentiation in the project’s original notation. -/
+@[expose] def powR (a : Rat) (n : Nat) : Rat := a ^ n
 
-theorem powR_zero (a : Rat) : powR a 0 = 1 := rfl
+theorem powR_zero (a : Rat) : powR a 0 = 1 := Rat.pow_zero a
 
 theorem powR_succ (a : Rat) (n : Nat) :
-    powR a (n + 1) = a * powR a n := rfl
+    powR a (n + 1) = a * powR a n := by
+  simpa only [powR, Rat.mul_comm] using Rat.pow_succ a n
 
 theorem powR_nonneg {a : Rat} (ha : 0 ≤ a) (n : Nat) :
-    0 ≤ powR a n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ]; exact Rat.mul_nonneg ha ih
+    0 ≤ powR a n := Rat.pow_nonneg ha
 
 theorem powR_pos {a : Rat} (ha : 0 < a) (n : Nat) :
-    0 < powR a n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ]; exact Rat.mul_pos ha ih
+    0 < powR a n := Rat.pow_pos ha
 
 theorem powR_le_one {a : Rat} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
     (n : Nat) : powR a n ≤ 1 := by
