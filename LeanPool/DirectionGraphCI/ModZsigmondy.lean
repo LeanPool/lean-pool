@@ -112,6 +112,7 @@ section CyclotomicEval
 
 open Finset Polynomial ArithmeticFunction
 
+/-- The absolute value of the `n`th cyclotomic polynomial evaluated at `a`. -/
 noncomputable def cyclotomicEval (n a : ℕ) : ℕ :=
   ((cyclotomic n ℤ).eval (a : ℤ)).natAbs
 

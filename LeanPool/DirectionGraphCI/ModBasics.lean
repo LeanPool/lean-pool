@@ -315,13 +315,15 @@ theorem mem_connSet_pg1Map_iff {F : Type*} [Field F] (L : (F × F) ≃ₗ[F] (F 
     have hLw : L w ≠ 0 := fun hz => hw (L.injective (hz.trans L.map_zero.symm))
     exact ⟨hLw, Projectivization.mk F w hw, hd, pg1Map_mk L w hw⟩
 
-/-- Standard reference points `∞ = [(0, 1)]`, `0 = [(1, 0)]`, `1 = [(1, 1)]` in `PG1 F`. -/
+/-- The point at infinity `[(0, 1)]` in the projective line. -/
 def pInfty (F : Type*) [Field F] : PG1 F :=
   Projectivization.mk F (0, 1) (by simp)
 
+/-- The affine point of slope zero `[(1, 0)]`. -/
 def pZero (F : Type*) [Field F] : PG1 F :=
   Projectivization.mk F (1, 0) (by simp)
 
+/-- The affine point of slope one `[(1, 1)]`. -/
 def pOne (F : Type*) [Field F] : PG1 F :=
   Projectivization.mk F (1, 1) (by simp)
 

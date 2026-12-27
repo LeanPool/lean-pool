@@ -85,7 +85,7 @@ theorem zero_mem_baerSet {F : Type*} [Field F] (K : Subfield F) (z : Fˣ) :
     (0 : F × F) ∈ baerSet K z :=
   ⟨0, ⟨K.zero_mem, K.zero_mem⟩, smul_zero (z : F)⟩
 
-theorem ncard_baerSet {F : Type*} [Field F] [Finite F] (K : Subfield F) (z : Fˣ) :
+theorem ncard_baerSet {F : Type*} [Field F] (K : Subfield F) (z : Fˣ) :
     (baerSet K z).ncard = Nat.card K ^ 2 := by
   have hinj : Function.Injective (fun p : F × F => (z : F) • p) :=
     fun p q heq => by
@@ -256,7 +256,7 @@ theorem exists_linearEquiv_pg1Subfield_three {F : Type*} [Field F] (K : Subfield
 
 /-- Any two Baer sublines `pg1Map L₁ '' pg1Subfield K` and `pg1Map L₂ '' pg1Subfield K`
 sharing at least `3` points are equal! -/
-theorem baer_subline_eq_of_three_inter {F : Type*} [Field F] [Finite F] (K : Subfield F)
+theorem baer_subline_eq_of_three_inter {F : Type*} [Field F] (K : Subfield F)
     (L₁ L₂ : (F × F) ≃ₗ[F] (F × F))
     (h3 : 3 ≤ (pg1Map L₁ '' pg1Subfield K ∩ pg1Map L₂ '' pg1Subfield K).ncard) :
     pg1Map L₁ '' pg1Subfield K = pg1Map L₂ '' pg1Subfield K := by

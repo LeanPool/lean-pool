@@ -76,9 +76,8 @@ theorem twistYLinearEquiv_apply {F : Type*} [Field F] [Finite F] {K : Subfield F
     twistYLinearEquiv hK p = (p.1, p.2 ^ (ringChar F ^ j)) :=
   rfl
 
-/-- Every additive equivalence `M : (F × F) ≃+ (F × F)` over a finite field `F` commutes with
-`ZMod (ringChar F)`-scalars. -/
-theorem addEquiv_map_zmod_smul {F : Type*} [Field F] [Finite F]
+/-- Additive equivalences on `F × F` commute with scalars from `ZMod (ringChar F)`. -/
+theorem addEquiv_map_zmod_smul {F : Type*} [Field F]
     [Algebra (ZMod (ringChar F)) F]
     (M : (F × F) ≃+ (F × F)) (a : ZMod (ringChar F)) (v : F × F) :
     M ((algebraMap (ZMod (ringChar F)) F a) • v) =
