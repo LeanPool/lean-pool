@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Sigma geometry count, weighted-versus-site normalization obstruction, sector healing bound, and conditional carbon spacing"
+  description: >-
+    Exact rational formalization of the declared candidate xi^2 = 6/19,
+    the 19-site shell count, the weighted-versus-site normalization
+    characterization, the universal sector obstruction K/S <= 12/361,
+    forced stiffness/mass/softening thresholds, conditional healing
+    and sigma bounds, and the conditional carbon spacing and
+    impedance link. Sigma is not derived.
+  authors: ["Joseph Bolle"]
+  responsible_maintainers: ["Joseph Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Sigma derivation and carbon anchor gate records (2026-12-26)"
+    authors: ["Joseph Bolle"]
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Candidate-model gate record. Declared inputs and scope fences in
+      the project card are part of the formalization claim. No source
+      URL is asserted for this gate record.
+
+classification:
+  msc2020: ["81Q05", "82B20"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    xi^2 = 6/19 is declared, not derived; site-count normalization is
+    the un-derived step; sigma is not derived; carbon spacing and
+    impedance are conditional and need independent scale evidence.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.SigmaGeometry.gap_factor"
+      file: "LeanPool/SigmaGeometry/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.face_count_fraction_eq_candidate"
+      file: "LeanPool/SigmaGeometry/Geometry.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.weighted_face_share"
+      file: "LeanPool/SigmaGeometry/Geometry.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.weighted_eq_count_iff_mean"
+      file: "LeanPool/SigmaGeometry/Normalization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.twoClass_eq_count_iff"
+      file: "LeanPool/SigmaGeometry/Normalization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.interpShare_eq_candidate_iff"
+      file: "LeanPool/SigmaGeometry/Normalization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.sector_ratio_le_tangent"
+      file: "LeanPool/SigmaGeometry/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.sector_ratio_lt_candidate"
+      file: "LeanPool/SigmaGeometry/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.compensated_eq_candidate_impossible"
+      file: "LeanPool/SigmaGeometry/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.stiffness_forced_iff"
+      file: "LeanPool/SigmaGeometry/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.mass_sq_forced_iff"
+      file: "LeanPool/SigmaGeometry/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.softened_ratio_forced_iff"
+      file: "LeanPool/SigmaGeometry/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.xi_bounds_of_sq_eq"
+      file: "LeanPool/SigmaGeometry/Healing.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.sigma_sector_below_candidate"
+      file: "LeanPool/SigmaGeometry/Healing.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.rSharp_eq_3pct_iff"
+      file: "LeanPool/SigmaGeometry/Carbon.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.carbon_spacing_bounds"
+      file: "LeanPool/SigmaGeometry/Carbon.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SigmaGeometry.two_front_unique"
+      file: "LeanPool/SigmaGeometry/Carbon.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joseph Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joseph Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    Sigma values are readout intervals in the stated scaled convention
+    conditional on a healing length; no sigma value is derived. Carbon
+    spacing bounds are conditional on the one-carbon-per-cell volume
+    ratio 20975/10000. The discrete decay length and continuum xi are
+    kept distinct.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with their exact
+    binders and hypotheses. Submission differs from Challenge only in
+    proof terms. Pool-toolchain and linter checks remain for the pool
+    checkout if not run locally.
