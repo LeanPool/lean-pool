@@ -12,13 +12,16 @@ public import LeanPool.HubbleInterfaceReadout.Attainment
 public import LeanPool.HubbleInterfaceReadout.Basic
 public import LeanPool.HubbleInterfaceReadout.Evolution
 public import LeanPool.HubbleInterfaceReadout.Falsification
+public import LeanPool.HubbleInterfaceReadout.Observations
 public import LeanPool.HubbleInterfaceReadout.Regimes
+
+/-! Exercises for apparent-rate estimates and the relaxing offset model. -/
 
 open LeanPool.HubbleInterfaceReadout
 
 challenge_pair
 
-theorem discrepancy_inverse_distance_challenge :
+public theorem discrepancy_inverse_distance_challenge :
     ∀ {H d1 d2 u : Rat} (_h1 : 0 < d1) (_h2 : d1 < d2) (_hu : u ≠ 0),
     discrepancy H d1 u = u / d1
       ∧ discrepancy H d2 u = u / d2
@@ -31,7 +34,7 @@ theorem discrepancy_inverse_distance_challenge :
       ∧ (0 < discrepancy H d1 u
         ↔ 0 < discrepancy H d2 u) := discrepancy_inverse_distance
 
-theorem two_distance_identification_challenge :
+public theorem two_distance_identification_challenge :
     ∀ {d1 d2 a1 a2 : Rat} (_h1 : 0 < d1) (_h2 : 0 < d2) (_h12 : d1 ≠ d2),
     apparent (recoveredRate d1 d2 a1 a2) d1
         (recoveredOffset d1 d2 a1 a2) = a1
@@ -42,15 +45,16 @@ theorem two_distance_identification_challenge :
         H = recoveredRate d1 d2 a1 a2
           ∧ u = recoveredOffset d1 d2 a1 a2 := two_distance_identification
 
-theorem three_distance_consistency_challenge :
-    ∀ {d1 d2 d3 a1 a2 a3 : Rat} (_h1 : 0 < d1) (_h2 : 0 < d2) (_h3 : 0 < d3) (_h12 : d1 ≠ d2) (_h13 : d1 ≠ d3),
+public theorem three_distance_consistency_challenge :
+    ∀ {d1 d2 d3 a1 a2 a3 : Rat} (_h1 : 0 < d1) (_h2 : 0 < d2) (_h3 : 0 < d3)
+      (_h12 : d1 ≠ d2) (_h13 : d1 ≠ d3),
     (∃ H u : Rat, apparent H d1 u = a1
         ∧ apparent H d2 u = a2
         ∧ apparent H d3 u = a3)
       ↔ (a1 - a2) * (1 / d1 - 1 / d3)
         = (a1 - a3) * (1 / d1 - 1 / d2) := three_distance_consistency
 
-theorem distance_tolerance_threshold_challenge :
+public theorem distance_tolerance_threshold_challenge :
     ∀ {H u eps : Rat} (_heps : 0 < eps),
     (∀ d : Rat, 0 < d →
       (absR (discrepancy H d u) < eps
@@ -61,7 +65,7 @@ theorem distance_tolerance_threshold_challenge :
         d ≤ absR u / eps →
         ¬ absR (discrepancy H d u) < eps := distance_tolerance_threshold
 
-theorem evolution_closed_form_challenge :
+public theorem evolution_closed_form_challenge :
     ∀ {H d g u : Rat} (_hd : d ≠ 0) (_hg : g ≠ 0) (n : Nat),
     offsetAt g u n = powR (factor g) n * u
       ∧ discrepancyAt H d g u n
@@ -73,7 +77,7 @@ theorem evolution_closed_form_challenge :
       ∧ sumR (fun k => discrepancyAt H d g u k) n
         = u / d * ((1 - powR (factor g) n) / g) := evolution_closed_form
 
-theorem evolution_distance_ratio_invariant_challenge :
+public theorem evolution_distance_ratio_invariant_challenge :
     ∀ {H d1 d2 g u : Rat} (_h1 : 0 < d1) (_h2 : 0 < d2) (n : Nat),
     d1 * discrepancyAt H d1 g u n = offsetAt g u n
       ∧ d2 * discrepancyAt H d2 g u n = offsetAt g u n
@@ -83,12 +87,12 @@ theorem evolution_distance_ratio_invariant_challenge :
         discrepancyAt H d2 g u n
             / discrepancyAt H d1 g u n = d1 / d2) := evolution_distance_ratio_invariant
 
-theorem tolerance_attainment_evolution_challenge :
+public theorem tolerance_attainment_evolution_challenge :
     ∀ {H d g u eps : Rat} (_hd : 0 < d) (_hg0 : 0 < g) (_hg2 : g < 2) (_heps : 0 < eps),
     ∃ n : Nat, absR (discrepancyAt H d g u n) < eps
       ∧ absR (offsetAt g u n) < eps * d := tolerance_attainment_evolution
 
-theorem finite_arrival_obstruction_challenge :
+public theorem finite_arrival_obstruction_challenge :
     ∀ {H d g u : Rat} (_hd : 0 < d),
     (∀ n : Nat, 0 < n →
       (discrepancyAt H d g u n = 0 ↔ g = 1 ∨ u = 0))
@@ -97,14 +101,14 @@ theorem finite_arrival_obstruction_challenge :
       ∧ (g ≠ 1 → u ≠ 0 → ∀ n : Nat, 0 < n →
         discrepancyAt H d g u n ≠ 0) := finite_arrival_obstruction
 
-theorem driven_offset_attainment_challenge :
+public theorem driven_offset_attainment_challenge :
     ∀ {H d u t : Rat} (_hd : 0 < d),
     discrepancy H d (u + (t * d - u)) = t
       ∧ apparent H d (u + (t * d - u)) = H + t
       ∧ ∀ s : Rat, discrepancy H d (u + s) = t
         → s = t * d - u := driven_offset_attainment
 
-theorem gain_regimes_challenge :
+public theorem gain_regimes_challenge :
     ∀ {H d g u : Rat} (_hd : 0 < d) (n : Nat),
     (∀ m : Nat, discrepancyAt H d 0 u m
         = discrepancy H d u)
@@ -126,7 +130,7 @@ theorem gain_regimes_challenge :
         absR (discrepancyAt H d g u n)
           < absR (discrepancyAt H d g u (n + 1))) := gain_regimes
 
-theorem channel_discrimination_challenge :
+public theorem channel_discrimination_challenge :
     ∀ {H d u k : Rat} (_hd : 0 < d),
     apparent H d u - apparentChannel H d u k
         = (1 - k) * u / d
@@ -137,7 +141,7 @@ theorem channel_discrimination_challenge :
       ∧ (k < 1 → 0 < u →
         apparentChannel H d u k < apparent H d u) := channel_discrimination
 
-theorem sigma_identification_challenge :
+public theorem sigma_identification_challenge :
     ∀ {H d1 d2 c sigma : Rat} (_h1 : 0 < d1) (_h2 : 0 < d2) (_h12 : d1 ≠ d2) (_hc : c ≠ 0),
     recoveredOffset d1 d2 (apparent H d1 (c * sigma))
         (apparent H d2 (c * sigma)) / c = sigma
@@ -147,15 +151,16 @@ theorem sigma_identification_challenge :
         apparent H d1 ((c * t) * (sigma / t))
           = apparent H d1 (c * sigma) := sigma_identification
 
-theorem single_distance_obstruction_challenge :
+public theorem single_distance_obstruction_challenge :
     ∀ {d : Rat} (_hd : 0 < d),
     ∃ H1 u1 H2 u2 : Rat, H1 ≠ H2 ∧ u1 ≠ u2
       ∧ apparent H1 d u1 = apparent H2 d u2
       ∧ ∀ d2 : Rat, d2 ≠ 0 → d2 ≠ d →
         apparent H1 d2 u1 ≠ apparent H2 d2 u2 := single_distance_obstruction
 
-theorem falsification_kill_criteria_challenge :
-    ∀ {H d1 d2 d3 g u : Rat} (_h1 : 0 < d1) (_h2 : d1 < d2) (_h3 : 0 < d3) (_hg0 : 0 < g) (_hg1 : g < 1) (_hu : u ≠ 0) (n : Nat),
+public theorem falsification_kill_criteria_challenge :
+    ∀ {H d1 d2 d3 g u : Rat} (_h1 : 0 < d1) (_h2 : d1 < d2) (_h3 : 0 < d3)
+      (_hg0 : 0 < g) (_hg1 : g < 1) (_hu : u ≠ 0) (n : Nat),
     (0 < discrepancy H d1 u
         ↔ 0 < discrepancy H d2 u)
       ∧ discrepancy H d2 u / discrepancy H d1 u
@@ -170,8 +175,9 @@ theorem falsification_kill_criteria_challenge :
         → 0 < discrepancyAt H d1 g u (n + 1))
       ∧ discrepancyAt H d1 g u (n + 1) ≠ 0 := falsification_kill_criteria
 
-theorem capstone_hubble_interface_readout_challenge :
-    ∀ {H d1 d2 g u k eps : Rat} (_h1 : 0 < d1) (_h2 : d1 < d2) (_hg0 : 0 < g) (_hg2 : g < 2) (_hu : 0 < u) (_hk : k < 1) (_heps : 0 < eps),
+public theorem capstone_hubble_interface_readout_challenge :
+    ∀ {H d1 d2 g u k eps : Rat} (_h1 : 0 < d1) (_h2 : d1 < d2) (_hg0 : 0 < g)
+      (_hg2 : g < 2) (_hu : 0 < u) (_hk : k < 1) (_heps : 0 < eps),
     absR (discrepancy H d2 u)
         < absR (discrepancy H d1 u)
       ∧ recoveredOffset d1 d2 (apparent H d1 u)
@@ -182,3 +188,37 @@ theorem capstone_hubble_interface_readout_challenge :
         absR (discrepancyAt H d1 g u n) < eps)
       ∧ apparentChannel H d1 u k < apparent H d1 u := capstone_hubble_interface_readout
 
+public theorem readout_offset_interval_iff_challenge :
+    ∀ {ι : Type*} [Fintype ι] (observations : ι → ReadoutInterval)
+      (gain rateLower rateUpper offsetLower offsetUpper offset : Rat)
+      (_hd : ∀ i, (observations i).distance ≠ 0),
+      (offsetLower ≤ offset ∧ offset ≤ offsetUpper ∧
+        FitsAllReadouts observations gain rateLower rateUpper offset) ↔
+      FlatConstraintsConsistent (offsetConstraints observations gain rateLower rateUpper) ∧
+        offsetLowerBound (offsetConstraints observations gain rateLower rateUpper) offsetLower ≤
+          offset ∧
+        offset ≤ offsetUpperBound (offsetConstraints observations gain rateLower rateUpper)
+          offsetUpper :=
+  readout_offset_interval_iff
+
+public theorem readout_joint_feasibility_iff_challenge :
+    ∀ {ι : Type*} [Fintype ι] (observations : ι → ReadoutInterval)
+      (gain rateLower rateUpper offsetLower offsetUpper : Rat)
+      (_hd : ∀ i, (observations i).distance ≠ 0),
+      (∃ offset : Rat, offsetLower ≤ offset ∧ offset ≤ offsetUpper ∧
+        FitsAllReadouts observations gain rateLower rateUpper offset) ↔
+      FlatConstraintsConsistent (offsetConstraints observations gain rateLower rateUpper) ∧
+        offsetLowerBound (offsetConstraints observations gain rateLower rateUpper) offsetLower ≤
+          offsetUpperBound (offsetConstraints observations gain rateLower rateUpper) offsetUpper :=
+  readout_joint_feasibility_iff
+
+public theorem readout_offset_identifiable_iff_challenge :
+    ∀ {ι : Type*} [Fintype ι] (observations : ι → ReadoutInterval)
+      (gain rateLower rateUpper offsetLower offsetUpper : Rat)
+      (_hd : ∀ i, (observations i).distance ≠ 0),
+      (∃! offset : Rat, offsetLower ≤ offset ∧ offset ≤ offsetUpper ∧
+        FitsAllReadouts observations gain rateLower rateUpper offset) ↔
+      FlatConstraintsConsistent (offsetConstraints observations gain rateLower rateUpper) ∧
+        offsetLowerBound (offsetConstraints observations gain rateLower rateUpper) offsetLower =
+          offsetUpperBound (offsetConstraints observations gain rateLower rateUpper) offsetUpper :=
+  readout_offset_identifiable_iff

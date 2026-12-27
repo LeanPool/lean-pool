@@ -1,6 +1,6 @@
 slug: hubble-interface-readout
 
-title: "Hubble interface readout: discrepancy falls as inverse distance, two distances identify rate and offset"
+title: "Hubble interface readout: inverse-distance discrepancy and recovery of rate and offset"
 
 summary: >-
   Exact rational formalization of a candidate interface offset
@@ -16,7 +16,10 @@ summary: >-
   offset. Exact rational readouts at two distinct positive
   distances identify the signed rate and
   offset exactly and uniquely; a third readout is consistent
-  iff an exact cross condition holds. Offset relaxation
+  iff an exact cross condition holds. With known gain and measurements at nonzero distances,
+  the interval observation results determine the entire feasible interval of signed initial
+  offsets under bounds on the common rate and offset, including its exact singleton criterion.
+  Offset relaxation
   evolution has exact closed forms, attains every tolerance at
   stable gain, arrives exactly only from zero offset or unit
   gain, and splits into exact gain regimes. Independent-channel
@@ -40,14 +43,17 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/ad780d50e6772c11162d8048c9e1354bbecccf8f/LeanPool/HubbleInterfaceReadout
   github_repo: malahydeal/lean-pool
   branch: malahydeal/hubble-interface-readout
+  commit: ad780d50e6772c11162d8048c9e1354bbecccf8f
   license: Apache-2.0
+
+license: Apache-2.0
 
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
   AI provenance: Joe Bolle directed the research, designed and
@@ -61,7 +67,8 @@ provenance_evidence: >-
   coauthor, no C19 result used; expansion-rate readout record
   cited qualitatively only, no measured value used. No added
   numbers: declared inputs only, all else falls out of the known
-  Hubble relation and the specified dynamics.
+  Hubble relation and the specified dynamics. The interval observation model is a Lean Pool
+  follow-up to the pinned original formalization.
 
 main_declarations:
   - LeanPool.HubbleInterfaceReadout.discrepancy_inverse_distance
@@ -79,6 +86,9 @@ main_declarations:
   - LeanPool.HubbleInterfaceReadout.single_distance_obstruction
   - LeanPool.HubbleInterfaceReadout.falsification_kill_criteria
   - LeanPool.HubbleInterfaceReadout.capstone_hubble_interface_readout
+  - LeanPool.HubbleInterfaceReadout.readout_offset_interval_iff
+  - LeanPool.HubbleInterfaceReadout.readout_joint_feasibility_iff
+  - LeanPool.HubbleInterfaceReadout.readout_offset_identifiable_iff
 
 main_results:
   - declaration: LeanPool.HubbleInterfaceReadout.discrepancy_inverse_distance
@@ -126,6 +136,21 @@ main_results:
   - declaration: LeanPool.HubbleInterfaceReadout.capstone_hubble_interface_readout
     informal: >-
       Capstone: inverse-distance discrepancy falloff, exact two-distance identification, tolerance attainment at stable gain, channel below apparent rate below unit coupling. Candidate only.
+  - declaration: LeanPool.HubbleInterfaceReadout.readout_offset_interval_iff
+    informal: >-
+      For known relaxation gain and any finite family of rational interval measurements at
+      nonzero distances, the entire feasible range of signed initial offsets under bounds on
+      the common rate and offset is the tightened interval when the equal-sensitivity
+      comparisons are consistent.
+  - declaration: LeanPool.HubbleInterfaceReadout.readout_joint_feasibility_iff
+    informal: >-
+      Bounded rational common rates and initial offsets fit every interval measurement
+      exactly when the tightened offset bounds are ordered and every equal-sensitivity
+      comparison is consistent.
+  - declaration: LeanPool.HubbleInterfaceReadout.readout_offset_identifiable_iff
+    informal: >-
+      The initial offset is uniquely determined by the bounded interval measurements exactly
+      when the compatible tightened offset bounds coincide.
 
 tags:
   - mathematical-physics

@@ -1,9 +1,9 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 
 version: "v0.4"
 
 project:
-  name: "Hubble interface readout: discrepancy falls as inverse distance, two distances identify rate and offset"
+  name: "Hubble interface readout: inverse-distance discrepancy and recovery of rate and offset"
   description: >-
     Exact rational candidate formalization. Declared expansion
     rate, distances, interface offset speed, gain, tolerance,
@@ -16,11 +16,23 @@ project:
     Relaxation evolution closed forms, tolerance attainment,
     finite-arrival obstruction, gain regimes, channel
     discrimination, sigma recovery, obstructions, kill criteria.
+    The interval observation follow-up gives exact feasibility and identification bounds
+    for a common rational rate and a relaxing signed offset. The observations may have
+    different times and nonzero distances.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: HubbleInterfaceReadout original Lean development
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/ad780d50e6772c11162d8048c9e1354bbecccf8f/LeanPool/HubbleInterfaceReadout"
+    type: original-proof
+    relationship: other
+    license: Apache-2.0
+    note: >-
+      Joe Bolle led, designed, and reviewed the original model. Kai wrote most of the
+      Lean proofs and ported the project. The interval observation model is a Lean Pool follow-up.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -146,6 +158,18 @@ status:
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.HubbleInterfaceReadout.capstone_hubble_interface_readout"
       file: "LeanPool/HubbleInterfaceReadout/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.readout_offset_interval_iff"
+      file: "LeanPool/HubbleInterfaceReadout/Observations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.readout_joint_feasibility_iff"
+      file: "LeanPool/HubbleInterfaceReadout/Observations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.readout_offset_identifiable_iff"
+      file: "LeanPool/HubbleInterfaceReadout/Observations.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
 

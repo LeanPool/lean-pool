@@ -10,10 +10,39 @@ public import LeanPool.HubbleInterfaceReadout.Attainment
 public import LeanPool.HubbleInterfaceReadout.Basic
 public import LeanPool.HubbleInterfaceReadout.Evolution
 public import LeanPool.HubbleInterfaceReadout.Falsification
+public import LeanPool.HubbleInterfaceReadout.Observations
 public import LeanPool.HubbleInterfaceReadout.Regimes
 
 /-!
-# HubbleInterfaceReadout
+# Hubble interface readout: inverse-distance discrepancy and recovery of rate and offset
+
+Source: url:https://github.com/malahydeal/lean-pool/tree/ad780d50e6772c11162d8048c9e1354bbecccf8f/LeanPool/HubbleInterfaceReadout
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.HubbleInterfaceReadout.discrepancy_inverse_distance`,
+  `LeanPool.HubbleInterfaceReadout.two_distance_identification`,
+  `LeanPool.HubbleInterfaceReadout.three_distance_consistency`,
+  `LeanPool.HubbleInterfaceReadout.distance_tolerance_threshold`,
+  `LeanPool.HubbleInterfaceReadout.evolution_closed_form`,
+  `LeanPool.HubbleInterfaceReadout.evolution_distance_ratio_invariant`,
+  `LeanPool.HubbleInterfaceReadout.tolerance_attainment_evolution`,
+  `LeanPool.HubbleInterfaceReadout.finite_arrival_obstruction`,
+  `LeanPool.HubbleInterfaceReadout.driven_offset_attainment`,
+  `LeanPool.HubbleInterfaceReadout.gain_regimes`,
+  `LeanPool.HubbleInterfaceReadout.channel_discrimination`,
+  `LeanPool.HubbleInterfaceReadout.sigma_identification`,
+  `LeanPool.HubbleInterfaceReadout.single_distance_obstruction`,
+  `LeanPool.HubbleInterfaceReadout.falsification_kill_criteria`,
+  `LeanPool.HubbleInterfaceReadout.capstone_hubble_interface_readout`,
+  `LeanPool.HubbleInterfaceReadout.readout_offset_interval_iff`,
+  `LeanPool.HubbleInterfaceReadout.readout_joint_feasibility_iff`,
+  `LeanPool.HubbleInterfaceReadout.readout_offset_identifiable_iff`
+Tags: mathematical-physics, cosmology, interface, falsification
+MSC: 85A05, 85A15
+-/
+
+/-!
+## Model and original source
 
 Original Lean formalization by Joe Bolle with Kai,
 Apache-2.0. Candidate model only. Claims only what
