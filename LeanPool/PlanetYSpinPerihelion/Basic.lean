@@ -6,20 +6,23 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Algebra.Order.Group.Unbundled.Abs
+
 /-!
 # Rational spin and perihelion model
 
 The motivating candidate window and warp-confidence values come from Siraj, Chyba and
 Tremaine (2025), §4 and Figure 2, and the separately cited stress-test record.
-The tuple with mass 0.1 Earth masses, semimajor axis 130 AU, perihelion 120 AU, and
-inclination 10 degrees is a constructed model witness. The two cited sources consider
-different examples.
+The model witness uses the published Figure 3 simulation inputs: mass 0.1 Earth masses,
+semimajor axis 130 AU, perihelion 120 AU, and inclination 10 degrees.
 
 The basic readout gives exact rational mass, semimajor axis, and inclination. The
-specified phase step, spin precession, and distance-chart factors are model inputs.
-The chart uses `r = a (1 - e u)` for supplied `u ∈ [-1, 1]`. The extra observation
-in `Observation.lean` gives distances at two specified factors. The orbital phase
-update supplies neither factor. Kepler and vis-viva expressions use normalized units.
+prescribed spin-axis update is linear, and is a rotation for unit coefficients.
+For the rational distance chart `r = a (1 - e u)`, the fixed observation uses
+factors `1/2` and `-1/2`. The evolving observation uses the phase itself as the
+chart factor at sampled ticks. The physical chart applies to factors in `[-1, 1]`.
+Kepler and vis-viva expressions use normalized units.
 
 The model allows perihelia throughout `(0, a]`. It has no exterior-perihelion or
 dynamical-stability constraint. The candidate window remains a separate predicate.
@@ -32,74 +35,6 @@ namespace LeanPool.PlanetYSpinPerihelion
 public section
 
 /-! ## Rational absolute value and squares -/
-
-/-- Absolute value on `Rat`, by cases. -/
-@[expose] def absRat (x : Rat) : Rat :=
-  if 0 ≤ x then x else -x
-
-theorem absRat_of_nonneg {x : Rat} (h : 0 ≤ x) :
-    absRat x = x := by
-  simp [absRat, h]
-
-theorem absRat_of_neg {x : Rat} (h : x < 0) :
-    absRat x = -x := by
-  simp [absRat, show ¬ 0 ≤ x by grind]
-
-theorem absRat_nonneg (x : Rat) : 0 ≤ absRat x := by
-  by_cases h : 0 ≤ x
-  · rw [absRat_of_nonneg h]; exact h
-  · rw [absRat_of_neg (by grind : x < 0)]; grind
-
-theorem le_absRat (x : Rat) : x ≤ absRat x := by
-  by_cases h : 0 ≤ x
-  · rw [absRat_of_nonneg h]; grind
-  · rw [absRat_of_neg (by grind : x < 0)]; grind
-
-theorem neg_le_absRat (x : Rat) : -x ≤ absRat x := by
-  by_cases h : 0 ≤ x
-  · rw [absRat_of_nonneg h]; grind
-  · rw [absRat_of_neg (by grind : x < 0)]; grind
-
-theorem absRat_eq_zero_iff {x : Rat} :
-    absRat x = 0 ↔ x = 0 := by
-  constructor
-  · intro h
-    by_cases hx : 0 ≤ x
-    · rw [absRat_of_nonneg hx] at h; exact h
-    · rw [absRat_of_neg (by grind : x < 0)] at h
-      grind
-  · intro h; rw [h, absRat_of_nonneg (by grind)]
-
-theorem absRat_neg (x : Rat) :
-    absRat (-x) = absRat x := by
-  by_cases h : 0 ≤ x
-  · by_cases hx : x = 0
-    · rw [hx]; grind [absRat_of_nonneg]
-    · rw [absRat_of_nonneg h,
-        absRat_of_neg (by grind : -x < 0)]; grind
-  · rw [absRat_of_neg (by grind : x < 0),
-      absRat_of_nonneg (by grind : 0 ≤ -x)]
-
-theorem absRat_sub_comm (x y : Rat) :
-    absRat (x - y) = absRat (y - x) := by
-  have h : y - x = -(x - y) := by grind
-  rw [h, absRat_neg]
-
-/-- If both signed gaps are below a bound, so is
-the absolute gap. -/
-theorem absRat_sub_lt {x y b : Rat}
-    (h1 : x - y < b) (h2 : y - x < b) :
-    absRat (x - y) < b := by
-  by_cases h : 0 ≤ x - y
-  · rw [absRat_of_nonneg h]; exact h1
-  · rw [absRat_of_neg (by grind : x - y < 0)]
-    grind
-
-/-- If one signed gap reaches a bound, so does
-the absolute gap. -/
-theorem le_absRat_sub_of_le {x y b : Rat}
-    (h : b ≤ x - y) : b ≤ absRat (x - y) := by
-  have := le_absRat (x - y); grind
 
 theorem sq_nonneg (a : Rat) : 0 ≤ a * a := by
   by_cases h : 0 ≤ a
@@ -120,62 +55,13 @@ theorem eq_zero_of_sq_eq_zero {a : Rat}
     (h : a * a = 0) : a = 0 := by
   rcases Rat.mul_eq_zero.mp h with h1 | h1 <;> exact h1
 
-/-- Product of a nonnegative factor with a gap:
-the workhorse for monotone bounds below. -/
-theorem mul_le_mul_of_nonneg {a b c : Rat}
-    (h : a ≤ b) (hc : 0 ≤ c) : a * c ≤ b * c := by
-  have := Rat.mul_nonneg (show (0 : Rat) ≤ b - a by
-    grind) hc
-  grind
-
-theorem mul_le_mul_of_nonneg_left {a b c : Rat}
-    (h : a ≤ b) (hc : 0 ≤ c) : c * a ≤ c * b := by
-  have := Rat.mul_nonneg hc (show (0 : Rat) ≤ b - a by
-    grind)
-  grind
-
-theorem mul_lt_mul_of_pos {a b c : Rat}
-    (h : a < b) (hc : 0 < c) : a * c < b * c := by
-  have := Rat.mul_pos (show (0 : Rat) < b - a by
-    grind) hc
-  grind
-
-theorem inv_pos_of_pos {a : Rat} (ha : 0 < a) :
-    0 < a⁻¹ := by
-  by_cases h : 0 < a⁻¹
-  · exact h
-  · have h1 : (0 : Rat) ≤ -a⁻¹ := by grind
-    have h2 := Rat.mul_nonneg (show (0 : Rat) ≤ a by
-      grind) h1
-    have h3 : a * a⁻¹ = 1 :=
-      Rat.mul_inv_cancel a (by grind)
-    grind
-
-theorem div_pos_of_pos {a b : Rat}
-    (ha : 0 < a) (hb : 0 < b) : 0 < a / b := by
-  have h : a / b = a * b⁻¹ := by grind
-  rw [h]
-  exact Rat.mul_pos ha (inv_pos_of_pos hb)
-
-theorem div_le_one_of_le {a b : Rat}
-    (hb : 0 < b) (h : a ≤ b) : a / b ≤ 1 := by
-  have h1 : a / b ≤ b / b := by
-    have g := mul_le_mul_of_nonneg h
-      (show (0 : Rat) ≤ b⁻¹ by
-        have := inv_pos_of_pos hb; grind)
-    have e1 : a / b = a * b⁻¹ := by grind
-    have e2 : b / b = b * b⁻¹ := by grind
-    rw [e1, e2]; exact g
-  have h2 : b / b = 1 := by grind
-  grind
-
 theorem one_div_lt_one_div_of_lt {r s : Rat}
     (hr : 0 < r) (hs : 0 < s) (h : r < s) :
     1 / s < 1 / r := by
   have e : 1 / r - 1 / s = (s - r) / (r * s) := by
     grind
   have hp : 0 < (s - r) / (r * s) :=
-    div_pos_of_pos (by grind) (Rat.mul_pos hr hs)
+    div_pos (by grind) (Rat.mul_pos hr hs)
   grind
 
 theorem div_lt_div_of_lt {a b c d : Rat}
@@ -184,7 +70,7 @@ theorem div_lt_div_of_lt {a b c d : Rat}
   have e : c / d - a / b = (c * b - a * d) / (b * d) := by
     grind
   have hp : 0 < (c * b - a * d) / (b * d) :=
-    div_pos_of_pos (by grind) (Rat.mul_pos hb hd)
+    div_pos (by grind) (Rat.mul_pos hb hd)
   grind
 
 /-! ## Rational two-vectors: the spin-axis chart
@@ -202,22 +88,13 @@ structure Vec where
   x : Rat
   /-- The second chart coordinate. -/
   y : Rat
-deriving DecidableEq
 
 /-- The zero vector. -/
 @[expose] def vecZero : Vec := ⟨0, 0⟩
 
-/-- Componentwise addition. -/
-@[expose] def vecAdd (u v : Vec) : Vec :=
-  ⟨u.x + v.x, u.y + v.y⟩
-
 /-- Componentwise subtraction. -/
 @[expose] def vecSub (u v : Vec) : Vec :=
   ⟨u.x - v.x, u.y - v.y⟩
-
-/-- Scalar multiple. -/
-@[expose] def vecScale (c : Rat) (u : Vec) : Vec :=
-  ⟨c * u.x, c * u.y⟩
 
 /-- Negation: the antipodal spin axis. -/
 @[expose] def vecNeg (u : Vec) : Vec := ⟨-u.x, -u.y⟩
@@ -225,10 +102,6 @@ deriving DecidableEq
 /-- Squared length. -/
 @[expose] def normSq (u : Vec) : Rat :=
   u.x * u.x + u.y * u.y
-
-/-- Dot product. -/
-@[expose] def dot (u v : Vec) : Rat :=
-  u.x * v.x + u.y * v.y
 
 /-- Squared distance. -/
 @[expose] def distSq (u v : Vec) : Rat :=
@@ -238,21 +111,13 @@ theorem vec_ext {u v : Vec} (hx : u.x = v.x)
     (hy : u.y = v.y) : u = v := by
   cases u; cases v; simp_all
 
-theorem vecAdd_zero (u : Vec) :
-    vecAdd u vecZero = u := by
-  apply vec_ext <;> simp [vecAdd, vecZero] <;> grind
-
 theorem vecSub_self (u : Vec) :
     vecSub u u = vecZero := by
-  apply vec_ext <;> simp [vecSub, vecZero] <;> grind
-
-theorem vecScale_one (u : Vec) :
-    vecScale 1 u = u := by
-  apply vec_ext <;> simp [vecScale] <;> grind
+  apply vec_ext <;> simp [vecSub, vecZero]
 
 theorem vecNeg_neg (u : Vec) :
     vecNeg (vecNeg u) = u := by
-  apply vec_ext <;> simp [vecNeg] <;> grind
+  apply vec_ext <;> simp [vecNeg]
 
 theorem normSq_nonneg (u : Vec) : 0 ≤ normSq u := by
   unfold normSq
@@ -261,7 +126,7 @@ theorem normSq_nonneg (u : Vec) : 0 ≤ normSq u := by
   grind
 
 theorem normSq_zero : normSq vecZero = 0 := by
-  simp [normSq, vecZero]; grind
+  simp [normSq, vecZero]
 
 theorem normSq_eq_zero_iff {u : Vec} :
     normSq u = 0 ↔ u = vecZero := by
@@ -277,19 +142,9 @@ theorem normSq_eq_zero_iff {u : Vec} :
     · simp [vecZero, eq_zero_of_sq_eq_zero hy]
   · intro h; rw [h]; exact normSq_zero
 
-theorem normSq_scale (c : Rat) (u : Vec) :
-    normSq (vecScale c u) = (c * c) * normSq u := by
-  simp [normSq, vecScale]; grind
-
 theorem normSq_neg (u : Vec) :
     normSq (vecNeg u) = normSq u := by
-  simp [normSq, vecNeg]; grind
-
-theorem dot_self (u : Vec) : dot u u = normSq u := rfl
-
-theorem dot_neg (u v : Vec) :
-    dot (vecNeg u) v = -dot u v := by
-  simp [dot, vecNeg]; grind
+  simp [normSq, vecNeg]
 
 theorem distSq_self (u : Vec) : distSq u u = 0 := by
   unfold distSq; rw [vecSub_self]; exact normSq_zero
@@ -325,23 +180,21 @@ theorem vecNeg_ne_self_of_unit {u : Vec}
 
 /-! ## Declared axis precession
 
-Axis precession is a declared rational rotation
-`[[a, -b], [b, a]]`. It is a chart isometry
-exactly when `a * a + b * b = 1`, stated as a
-hypothesis wherever used. The identity rotation
-is the no-precession case. -/
+The spin-axis update uses the rational linear map `[[a, -b], [b, a]]`.
+It is a rotation and chart isometry when `a * a + b * b = 1`. The identity
+is the no-precession case, and zero coefficients collapse all vectors. -/
 
-/-- Rotate by the declared matrix `[[a, -b], [b, a]]`. -/
+/-- Apply the matrix `[[a, -b], [b, a]]`, a rotation for unit coefficients. -/
 @[expose] def rot (a b : Rat) (u : Vec) : Vec :=
   ⟨a * u.x - b * u.y, b * u.x + a * u.y⟩
 
-/-- The transpose rotation, inverse when unit. -/
+/-- The transpose map, inverse for unit coefficients. -/
 @[expose] def rotInv (a b : Rat) (u : Vec) : Vec :=
-  ⟨a * u.x + b * u.y, -b * u.x + a * u.y⟩
+  rot a (-b) u
 
 theorem rot_zero (a b : Rat) :
     rot a b vecZero = vecZero := by
-  apply vec_ext <;> simp [rot, vecZero] <;> grind
+  apply vec_ext <;> simp [rot, vecZero]
 
 theorem rot_neg (a b : Rat) (u : Vec) :
     rot a b (vecNeg u) = vecNeg (rot a b u) := by
@@ -357,8 +210,7 @@ theorem rot_comm (a b c d : Rat) (u : Vec) :
   apply vec_ext <;> simp [rot] <;> grind
 
 theorem rotInv_eq_rot_neg (a b : Rat) (u : Vec) :
-    rotInv a b u = rot a (-b) u := by
-  apply vec_ext <;> simp [rotInv, rot] <;> grind
+    rotInv a b u = rot a (-b) u := rfl
 
 theorem rotInv_rot {a b : Rat}
     (hunit : a * a + b * b = 1) (u : Vec) :
@@ -370,7 +222,7 @@ theorem rot_rotInv {a b : Rat}
     rot a b (rotInv a b u) = u := by
   apply vec_ext <;> simp [rotInv, rot] <;> grind
 
-/-- Iterated declared rotation, by recursion. -/
+/-- Iterate the declared spin-axis map. -/
 @[expose] def rotPow (a b : Rat) : Nat → Vec → Vec
   | 0, u => u
   | t + 1, u => rot a b (rotPow a b t u)
@@ -430,10 +282,10 @@ theorem rotPow_cancel_inv {a b : Rat}
   have h := rotPow_inv_cancel hunit' t u
   rwa [show (- -b) = b by grind] at h
 
-/-! ## Candidate inputs and a constructed witness
+/-! ## Candidate inputs and an illustrative witness
 
 The stated confidence values, preferred window, and classifier tiers are adopted
-inputs. The witness tuple is chosen inside the model and shows the window is nonempty.
+inputs. The tuple from the published Figure 3 supplies a witness in the model window.
 -/
 
 /-- Warp confidence at 80-400 AU, percent: `98`. -/
@@ -474,8 +326,8 @@ degrees: `10`. -/
 /-- Independent moderate tier, sigma: `0.63`. -/
 @[expose] def sigmaModerate : Rat := 63 / 100
 
-/-- Independent any-clone tier, sigma: `1.156`. -/
-@[expose] def sigmaAnyClone : Rat := 289 / 250
+/-- Any-clone non-librating tier for 80–400 AU in the stress test, sigma: `1.19`. -/
+@[expose] def sigmaAnyClone : Rat := 119 / 100
 
 /-- Independent non-librating cc tier, sigma:
 `1.608`. -/
@@ -484,19 +336,19 @@ degrees: `10`. -/
 /-- Independent strict cc tier, sigma: `1.978`. -/
 @[expose] def sigmaStrictCc : Rat := 989 / 500
 
-/-- Constructed witness mass, Earth masses: `0.1`.
+/-- Published Figure 3 mass, Earth masses: `0.1`.
 Illustrative input only, not a constraint. -/
 @[expose] def exampleMass : Rat := 1 / 10
 
-/-- Constructed witness semimajor axis, AU: `130`.
+/-- Published Figure 3 semimajor axis, AU: `130`.
 Illustrative input only, not a constraint. -/
 @[expose] def exampleSemi : Rat := 130
 
-/-- Constructed witness perihelion, AU: `120`.
+/-- Published Figure 3 perihelion, AU: `120`.
 Illustrative input only, not a measurement. -/
 @[expose] def examplePeri : Rat := 120
 
-/-- Constructed witness inclination, degrees: `10`.
+/-- Published Figure 3 inclination, degrees: `10`.
 Illustrative input only, not a constraint. -/
 @[expose] def exampleIncl : Rat := 10
 
@@ -554,7 +406,7 @@ years is asserted anywhere in this package. -/
 alone: no eccentricity, phase, spin, or mass
 enters. -/
 @[expose] def meanMotionSq (a : Rat) : Rat :=
-  1 / (a * a * a)
+  1 / periodSq a
 
 theorem periodSq_pos {a : Rat} (ha : 0 < a) :
     0 < periodSq a := by
@@ -563,13 +415,7 @@ theorem periodSq_pos {a : Rat} (ha : 0 < a) :
 
 theorem meanMotionSq_pos {a : Rat} (ha : 0 < a) :
     0 < meanMotionSq a := by
-  unfold meanMotionSq
-  have h : 0 < a * a * a :=
-    Rat.mul_pos (Rat.mul_pos ha ha) ha
-  have e : (1 : Rat) / (a * a * a) = (a * a * a)⁻¹ := by
-    grind
-  rw [e]
-  exact inv_pos_of_pos h
+  exact one_div_pos.mpr (periodSq_pos ha)
 
 theorem meanMotionSq_mul_periodSq {a : Rat}
     (_ha : a ≠ 0) :
@@ -583,11 +429,11 @@ theorem periodSq_mono {a b : Rat}
   unfold periodSq
   have hb : 0 ≤ b := by grind
   have h1 : a * a ≤ b * b := by
-    have g1 := mul_le_mul_of_nonneg h ha
+    have g1 := mul_le_mul_of_nonneg_right h ha
     have g2 := mul_le_mul_of_nonneg_left h hb
     grind
   have g3 : a * a * a ≤ b * b * a :=
-    mul_le_mul_of_nonneg h1 ha
+    mul_le_mul_of_nonneg_right h1 ha
   have g4 : b * b * a ≤ b * b * b :=
     mul_le_mul_of_nonneg_left h
       (show (0 : Rat) ≤ b * b by
@@ -690,14 +536,14 @@ theorem eccOfPeri_nonneg {a q : Rat}
     (ha : 0 < a) (hq : q ≤ a) :
     0 ≤ eccOfPeri a q := by
   unfold eccOfPeri
-  have h : q / a ≤ 1 := div_le_one_of_le ha hq
+  have h : q / a ≤ 1 := div_le_one_of_le₀ hq ha.le
   grind
 
 theorem eccOfPeri_lt_one {a q : Rat}
     (ha : 0 < a) (hq : 0 < q) :
     eccOfPeri a q < 1 := by
   unfold eccOfPeri
-  have h : 0 < q / a := div_pos_of_pos hq ha
+  have h : 0 < q / a := div_pos hq ha
   grind
 
 theorem perihelion_eccOfPeri {a q : Rat}
@@ -712,7 +558,7 @@ theorem aphelion_eccOfPeri {a q : Rat}
   unfold aphelion eccOfPeri
   grind
 
-/-- Eccentricity of the constructed witness: at semimajor
+/-- Eccentricity of the Figure 3 witness: at semimajor
 axis 130 AU, perihelion 120 AU corresponds to
 eccentricity exactly 1/13. Illustrative input,
 not a measurement. -/
@@ -799,7 +645,7 @@ theorem visViva_aphelion {a e : Rat}
   unfold visViva aphelion
   grind
 
-theorem visViva_circular {a : Rat} (_ha : a ≠ 0) :
+theorem visViva_circular (a : Rat) :
     visViva a a = 1 / a := by
   unfold visViva
   grind

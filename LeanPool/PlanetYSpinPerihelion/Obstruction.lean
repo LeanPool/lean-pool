@@ -41,7 +41,8 @@ This tuple witnesses the model window. -/
 theorem witnessState_valid : Valid witnessState := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
     simp [witnessState, exampleMass, exampleSemi,
-      normSq] <;> grind
+      normSq]
+  grind
 
 theorem witnessState_inWindow :
     InWindow witnessState := by
@@ -50,7 +51,7 @@ theorem witnessState_inWindow :
 
 theorem witnessState_peri :
     statePeri witnessState = examplePeri := by
-  show perihelion exampleSemi (1 / 13) = examplePeri
+  change perihelion exampleSemi (1 / 13) = examplePeri
   exact example_eccentricity.2
 
 /-- Generic predictor obstruction: if two valid
@@ -68,6 +69,15 @@ theorem no_predictor_of_pair {α : Type}
   apply hg
   rw [← hf s hs, ← hf t ht, hr]
 
+private theorem circular_perihelion_ne_half_eccentric {s : State} (hs : Valid s) :
+    statePeri (withEcc s 0) ≠ statePeri (withEcc s (1 / 2)) := by
+  change perihelion s.semi 0 ≠ perihelion s.semi (1 / 2)
+  rw [perihelion_circular]
+  have ha := hs.2.1
+  unfold perihelion
+  intro h
+  grind
+
 /-! ## Perihelion minimax -/
 
 /-- Main 7. Perihelion minimax and no predictor:
@@ -81,13 +91,14 @@ attainment over the whole interval (0, a]: a
 prediction at or below a/2 misses the circular
 alternative, a prediction above 3a/2 misses it
 from the other side, and in between a sufficiently
-eccentric alternative is at least a/2 away. The eccentric alternative is valid in the fixed model. -/
+eccentric alternative is at least a/2 away. The eccentric alternative
+is valid in the fixed model. -/
 theorem perihelion_minimax_no_predictor :
     ∀ (s : State) (_hs : Valid s) (pred : Rat),
       (∃ t : State, Valid t ∧
         readout t = readout s ∧
         (InWindow s → InWindow t) ∧
-        s.semi / 2 ≤ absRat (pred - statePeri t)) ∧
+        s.semi / 2 ≤ |pred - statePeri t|) ∧
       ¬ ∃ f : Readout → Rat,
         ∀ w : State, Valid w →
           f (readout w) = statePeri w := by
@@ -96,20 +107,20 @@ theorem perihelion_minimax_no_predictor :
   obtain ⟨-, ha, -, -, -⟩ := hs0
   constructor
   · by_cases h1 : pred ≤ s.semi / 2
-    · obtain ⟨t, ht, hr, hperi, -, hwin, -, -⟩ :=
-        perihelion_attainment_and_example s hs s.semi
+    · obtain ⟨t, ht, hr, hperi, -, hwin⟩ :=
+        perihelion_attainment s hs s.semi
           ha (by grind)
       refine ⟨t, ht, hr, hwin, ?_⟩
       rw [hperi]
-      have h := neg_le_absRat (pred - s.semi)
+      have h := neg_le_abs (pred - s.semi)
       grind
     · by_cases h2 : 3 * s.semi / 2 < pred
-      · obtain ⟨t, ht, hr, hperi, -, hwin, -, -⟩ :=
-          perihelion_attainment_and_example s hs
+      · obtain ⟨t, ht, hr, hperi, -, hwin⟩ :=
+          perihelion_attainment s hs
             s.semi ha (by grind)
         refine ⟨t, ht, hr, hwin, ?_⟩
         rw [hperi]
-        have h := le_absRat (pred - s.semi)
+        have h := le_abs_self (pred - s.semi)
         grind
       · -- pred in (a/2, 3a/2]: take q = (pred - a/2)/2,
         -- which lies in (0, a] and is at least a/2 away.
@@ -117,12 +128,12 @@ theorem perihelion_minimax_no_predictor :
           grind
         have hqa : (pred - s.semi / 2) / 2 ≤
             s.semi := by grind
-        obtain ⟨t, ht, hr, hperi, -, hwin, -, -⟩ :=
-          perihelion_attainment_and_example s hs
+        obtain ⟨t, ht, hr, hperi, -, hwin⟩ :=
+          perihelion_attainment s hs
             ((pred - s.semi / 2) / 2) hq0 hqa
         refine ⟨t, ht, hr, hwin, ?_⟩
         rw [hperi]
-        have h := le_absRat
+        have h := le_abs_self
           (pred - (pred - s.semi / 2) / 2)
         grind
   · -- Circular versus half-eccentric alternatives.
@@ -131,21 +142,14 @@ theorem perihelion_minimax_no_predictor :
     · exact valid_withEcc hs (by grind) (by grind)
     · exact valid_withEcc hs (by grind) (by grind)
     · rw [readout_withEcc, readout_withEcc]
-    · show perihelion s.semi 0 ≠
-        perihelion s.semi (1 / 2)
-      rw [perihelion_circular]
-      unfold perihelion
-      intro heq
-      have hp := Rat.mul_pos ha (show (0 : Rat) <
-        1 / 2 by grind)
-      grind
+    · exact circular_perihelion_ne_half_eccentric hs
 
 theorem perihelion_predictor_misses_window :
     ∀ (pred : Rat),
       ∃ t : State, Valid t ∧ InWindow t ∧
         readout t = readout witnessState ∧
         exampleSemi / 2 ≤
-          absRat (pred - statePeri t) := by
+          |pred - statePeri t| := by
   intro pred
   obtain ⟨⟨t, ht, hr, hwin, hmiss⟩, -⟩ :=
     perihelion_minimax_no_predictor witnessState
@@ -171,11 +175,10 @@ theorem antipodeAxis_axis_ne {s : State}
 /-- Main 10. Spin axis antipode and no predictor:
 a valid state and its antipodal-axis alternative
 are both valid, share the readout at every time,
-keep exactly opposite spin axes at every time
-under the declared precession, at squared chart
-distance exactly four (the widest separation of
-unit axes), and no function of the exact readout
-is the spin axis on every valid state. -/
+their evolved axis vectors remain negatives of one another.
+For unit coefficients the vectors remain antipodal unit directions at
+squared distance four. No function of the readout recovers the spin axis
+on every valid state. -/
 theorem spin_axis_antipodal_no_predictor :
     ∀ (p : Params) (s : State) (_hs : Valid s)
       (t : Nat),
@@ -225,12 +228,12 @@ theorem spin_rate_error_unbounded_no_predictor :
       (∃ t : State, Valid t ∧
         readout t = readout s ∧
         (InWindow s → InWindow t) ∧
-        bound < absRat (t.spinRate - pred) ∧
+        bound < |t.spinRate - pred| ∧
         pred + bound < t.spinRate) ∧
       (∃ t : State, Valid t ∧
         readout t = readout s ∧
         (InWindow s → InWindow t) ∧
-        bound < absRat (t.spinRate - pred) ∧
+        bound < |t.spinRate - pred| ∧
         t.spinRate < pred - bound) ∧
       ¬ ∃ f : Readout → Rat,
         ∀ w : State, Valid w →
@@ -240,32 +243,32 @@ theorem spin_rate_error_unbounded_no_predictor :
   · refine ⟨withRate s (pred + bound + 1),
       valid_withRate hs _, readout_withRate s _,
       fun hwin => inWindow_withRate hwin _, ?_, ?_⟩
-    · show bound < absRat (pred + bound + 1 - pred)
-      have h := le_absRat (pred + bound + 1 - pred)
+    · change bound < |pred + bound + 1 - pred|
+      have h := le_abs_self (pred + bound + 1 - pred)
       grind
-    · show pred + bound < pred + bound + 1
+    · change pred + bound < pred + bound + 1
       grind
   · refine ⟨withRate s (pred - bound - 1),
       valid_withRate hs _, readout_withRate s _,
       fun hwin => inWindow_withRate hwin _, ?_, ?_⟩
-    · show bound < absRat (pred - bound - 1 - pred)
-      have h := neg_le_absRat (pred - bound - 1 - pred)
+    · change bound < |pred - bound - 1 - pred|
+      have h := neg_le_abs (pred - bound - 1 - pred)
       grind
-    · show pred - bound - 1 < pred - bound
+    · change pred - bound - 1 < pred - bound
       grind
   · apply no_predictor_of_pair State.spinRate
       (s := withRate s 1) (t := withRate s (-1))
     · exact valid_withRate hs 1
     · exact valid_withRate hs (-1)
     · rw [readout_withRate, readout_withRate]
-    · show (1 : Rat) ≠ -1
+    · change (1 : Rat) ≠ -1
       grind
 
 theorem spin_rate_predictor_misses_window :
     ∀ (pred bound : Rat),
       ∃ t : State, Valid t ∧ InWindow t ∧
         readout t = readout witnessState ∧
-        bound < absRat (t.spinRate - pred) := by
+        bound < |t.spinRate - pred| := by
   intro pred bound
   obtain ⟨⟨t, ht, hr, hwin, hmiss, -⟩, -, -⟩ :=
     spin_rate_error_unbounded_no_predictor
@@ -292,18 +295,7 @@ theorem resolving_datum_separates_ecc {α : Type}
     (by grind)) (valid_withEcc hs (by grind)
     (by grind)) (by rw [readout_withEcc,
     readout_withEcc]) hd
-  have hne : statePeri (withEcc s 0) ≠
-      statePeri (withEcc s (1 / 2)) := by
-    show perihelion s.semi 0 ≠
-      perihelion s.semi (1 / 2)
-    rw [perihelion_circular]
-    unfold perihelion
-    intro heq
-    have ha : 0 < s.semi := hs.2.1
-    have hp := Rat.mul_pos ha (show (0 : Rat) <
-      1 / 2 by grind)
-    grind
-  exact hne h
+  exact circular_perihelion_ne_half_eccentric hs h
 
 theorem resolving_datum_separates_axis {α : Type}
     (datum : State → α)

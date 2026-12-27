@@ -7,14 +7,16 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.PlanetYSpinPerihelion.Basic
+import Mathlib.Logic.Function.Iterate
 
 /-!
 # Specified evolution and the three-field readout
 
 The readout returns exact rational mass, semimajor axis, and inclination.
 The state also has eccentricity, orbital and spin phases, the spin axis,
-and its signed spin rate. The fixed orbital-phase increment and rotation
-are prescribed parameters. The distance-chart factor is supplied independently.
+and its signed spin rate. The orbital-phase increment and spin-axis
+linear map are prescribed parameters.
+The evolving distance observation uses the phase at the sampled tick as its chart factor.
 
 Distinct orbital phases remain distinct under a common step. Spin phase
 uses each state's signed spin rate, so different spin phases can agree
@@ -29,15 +31,14 @@ namespace LeanPool.PlanetYSpinPerihelion
 
 public section
 
-/-- The prescribed orbital-phase increment per tick and spin-axis rotation. -/
+/-- The prescribed orbital-phase increment per tick and spin-axis linear map. -/
 structure Params where
   /-- Orbital phase advance per model tick. -/
   phaseStep : Rat
-  /-- Diagonal coefficient of the rational spin-axis rotation. -/
+  /-- Diagonal coefficient of the rational spin-axis map. -/
   axisRotA : Rat
-  /-- Off-diagonal coefficient of the rational spin-axis rotation. -/
+  /-- Off-diagonal coefficient of the rational spin-axis map. -/
   axisRotB : Rat
-deriving DecidableEq
 
 /-- Full state: mass (Earth masses), semimajor
 axis (AU), inclination (degrees), orbital phase
@@ -62,7 +63,6 @@ structure State where
   spinRate : Rat
   /-- Spin phase in chart units. -/
   spinPhase : Rat
-deriving DecidableEq
 
 /-- Generous validity: positive mass and
 semimajor axis, eccentricity in [0, 1), unit spin
@@ -90,7 +90,6 @@ structure Readout where
   semi : Rat
   /-- Observed inclination in degrees. -/
   incl : Rat
-deriving DecidableEq
 
 /-- Readout of a state. -/
 @[expose] def readout (s : State) : Readout :=
@@ -157,10 +156,9 @@ alternative states behind every obstruction. -/
     State :=
   { s with phase := p }
 
-/-- Same state, antipodal spin axis: the exact
-opposite pole, prograde for retrograde. -/
+/-- Same state, with the spin-axis vector negated. -/
 @[expose] def antipodeAxis (s : State) : State :=
-  { s with spinAxis := vecNeg s.spinAxis }
+  withAxis s (vecNeg s.spinAxis)
 
 theorem readout_withEcc (s : State) (e : Rat) :
     readout (withEcc s e) = readout s := rfl
@@ -199,7 +197,7 @@ theorem valid_antipodeAxis {s : State}
     (hs : Valid s) : Valid (antipodeAxis s) := by
   obtain ⟨hm, ha, he0, he1, hx⟩ := hs
   refine ⟨hm, ha, he0, he1, ?_⟩
-  show normSq (vecNeg s.spinAxis) = 1
+  change normSq (vecNeg s.spinAxis) = 1
   rw [normSq_neg]; exact hx
 
 theorem inWindow_withEcc {s : State}
@@ -233,7 +231,7 @@ theorem ecc_withEcc (s : State) (e : Rat) :
 /-- One specified step: phase advances by the
 declared mean-motion step, spin phase advances by
 the signed spin rate, spin axis precesses by the
-declared rotation, all else constant. -/
+declared linear map, with all other fields constant. -/
 @[expose] def stepState (p : Params) (s : State) :
     State :=
   { s with
@@ -367,12 +365,18 @@ theorem evolve_spinAxis (p : Params) (s : State)
     rw [evolve_succ, stepState_spinAxis, ih,
       rotPow_succ]
 
+private theorem evolve_eq_iterate (p : Params) (s : State) (t : Nat) :
+    evolve p s t = (stepState p)^[t] s := by
+  induction t with
+  | zero => rfl
+  | succ t ih => rw [evolve_succ, ih, Function.iterate_succ_apply']
+
 theorem readout_evolve (p : Params) (s : State)
     (t : Nat) :
     readout (evolve p s t) = readout s := by
-  apply readout_ext <;>
-    simp [readout, evolve_mass, evolve_semi,
-      evolve_incl]
+  rw [evolve_eq_iterate]
+  have h : readout ∘ stepState p = readout := funext (readout_stepState p)
+  exact congrFun (Function.iterate_invariant h t) s
 
 theorem valid_evolve {p : Params}
     (hunit : p.axisRotA * p.axisRotA +
@@ -403,9 +407,8 @@ theorem statePeri_evolve (p : Params) (s : State)
 
 /-- Main 1. Closed form of the specified
 evolution: orbital phase advances linearly by the
-declared mean-motion step, spin phase advances
-linearly by the signed spin rate, the spin axis
-precesses by the declared rotation iterated, and
+declared step, spin phase advances linearly by the signed
+spin rate, the axis follows the iterated linear map, and
 mass, semimajor axis, inclination, eccentricity,
 and spin rate are invariant. Exact solution of
 the declared dynamics; no real orbit or spin is
@@ -432,7 +435,7 @@ theorem evolve_closed_form :
 /-! ## Invertibility and preserved distinctions -/
 
 /-- The explicit inverse step: phase and spin
-phase retreat, axis precession undoes itself. -/
+phase retreat. The transpose undoes the axis update for unit coefficients. -/
 @[expose] def invStepState (p : Params)
     (s : State) : State :=
   { s with
@@ -447,8 +450,8 @@ theorem stepState_invStepState {p : Params}
     (s : State) :
     stepState p (invStepState p s) = s := by
   apply state_ext <;>
-    simp [stepState, invStepState] <;>
-    grind [rot_rotInv hunit s.spinAxis]
+    simp [stepState, invStepState]
+  grind [rot_rotInv hunit s.spinAxis]
 
 theorem invStepState_stepState {p : Params}
     (hunit : p.axisRotA * p.axisRotA +
@@ -456,8 +459,8 @@ theorem invStepState_stepState {p : Params}
     (s : State) :
     invStepState p (stepState p s) = s := by
   apply state_ext <;>
-    simp [stepState, invStepState] <;>
-    grind [rotInv_rot hunit s.spinAxis]
+    simp [stepState, invStepState]
+  grind [rotInv_rot hunit s.spinAxis]
 
 theorem evolve_injective {p : Params}
     (hunit : p.axisRotA * p.axisRotA +
@@ -578,8 +581,7 @@ between the derived bounds 100^3 and 200^3. The
 normalization is a unit choice, not data; no
 period in years is asserted. -/
 theorem kepler_period_and_mean_motion_window :
-    ∀ (s t : State) (_hs : Valid s)
-      (_hwin : InWindow s)
+    ∀ (s t : State) (_hwin : InWindow s)
       (_ha : s.semi = t.semi),
       periodSq s.semi = s.semi * s.semi * s.semi ∧
         meanMotionSq s.semi * periodSq s.semi = 1 ∧
@@ -587,9 +589,9 @@ theorem kepler_period_and_mean_motion_window :
         meanMotionSq s.semi = meanMotionSq t.semi ∧
         100 * 100 * 100 ≤ periodSq s.semi ∧
         periodSq s.semi ≤ 200 * 200 * 200 := by
-  intro s t hs hwin ha
-  obtain ⟨-, ha_pos, -, -, -⟩ := hs
+  intro s t hwin ha
   obtain ⟨-, -, h1, h2, -⟩ := hwin
+  have ha_pos := lt_of_lt_of_le semiMin_pos h1
   have hwin' := periodSq_window h1 h2
   refine ⟨rfl, meanMotionSq_mul_periodSq (by grind),
     ?_, ?_, hwin'.1, hwin'.2⟩ <;> rw [ha]

@@ -25,6 +25,36 @@ open LeanPool.PlanetYSpinPerihelion
 
 challenge_pair
 
+public theorem problem_orbit_distance_recovers_perihelion :
+    ∀ (p : Params) (s : State) (first last : Nat),
+      ((last : Rat) - first) * p.phaseStep ≠ 0 →
+      statePeri s = s.semi +
+        (orbitDistance p s last - orbitDistance p s first) /
+          (((last : Rat) - first) * p.phaseStep) :=
+  LeanPool.PlanetYSpinPerihelion.orbit_distance_recovers_perihelion
+
+public theorem problem_orbit_distance_perihelion_stability :
+    ∀ (p : Params) {s t : State} (first last : Nat) {error : Rat},
+      ((last : Rat) - first) * p.phaseStep ≠ 0 → s.semi = t.semi →
+      |orbitDistance p s first - orbitDistance p t first| ≤ error →
+      |orbitDistance p s last - orbitDistance p t last| ≤ error →
+      |statePeri s - statePeri t| ≤ 2 * error / |((last : Rat) - first) * p.phaseStep| :=
+  LeanPool.PlanetYSpinPerihelion.orbit_distance_perihelion_stability
+
+public theorem problem_orbit_distance_identifiability_iff :
+    ∀ (p : Params) (s : State), Valid s → ∀ (first last : Nat),
+      (∀ t u : State, Valid t → Valid u → readout t = readout s → readout u = readout s →
+        orbitDistance p t first = orbitDistance p u first →
+        orbitDistance p t last = orbitDistance p u last → statePeri t = statePeri u) ↔
+        ((last : Rat) - first) * p.phaseStep ≠ 0 :=
+  LeanPool.PlanetYSpinPerihelion.orbit_distance_identifiability_iff
+
+public theorem problem_stationary_orbit_distance_ambiguity :
+    ∀ (p : Params), p.phaseStep = 0 → ∀ (s : State), Valid s →
+      ∃ t u : State, Valid t ∧ Valid u ∧ readout t = readout s ∧ readout u = readout s ∧
+        (∀ tick, orbitDistance p t tick = orbitDistance p u tick) ∧ statePeri t ≠ statePeri u :=
+  LeanPool.PlanetYSpinPerihelion.stationary_orbit_distance_ambiguity
+
 public theorem problem_paired_distance_reconstruction :
     ∀ (s : State),
       s.semi = ((pairedDistance s).1 + (pairedDistance s).2) / 2 ∧
@@ -32,7 +62,7 @@ public theorem problem_paired_distance_reconstruction :
   LeanPool.PlanetYSpinPerihelion.paired_distance_reconstruction
 
 public theorem problem_paired_distance_identifies_perihelion :
-    ∀ {s t : State}, Valid s → pairedDistance s = pairedDistance t →
+    ∀ {s t : State}, s.semi ≠ 0 → pairedDistance s = pairedDistance t →
       s.semi = t.semi ∧ s.ecc = t.ecc ∧ statePeri s = statePeri t :=
   LeanPool.PlanetYSpinPerihelion.paired_distance_identifies_perihelion
 
@@ -94,8 +124,7 @@ public theorem problem_readout_trajectory_blind :
   readout_trajectory_blind
 
 public theorem problem_kepler_period_and_mean_motion_window :
-    ∀ (s t : State) (_hs : Valid s)
-      (_hwin : InWindow s)
+    ∀ (s t : State) (_hwin : InWindow s)
       (_ha : s.semi = t.semi),
       periodSq s.semi = s.semi * s.semi * s.semi ∧
         meanMotionSq s.semi * periodSq s.semi = 1 ∧
@@ -134,7 +163,7 @@ public theorem problem_perihelion_minimax_no_predictor :
       (∃ t : State, Valid t ∧
         readout t = readout s ∧
         (InWindow s → InWindow t) ∧
-        s.semi / 2 ≤ absRat (pred - statePeri t)) ∧
+        s.semi / 2 ≤ |pred - statePeri t|) ∧
       ¬ ∃ f : Readout → Rat,
         ∀ w : State, Valid w →
           f (readout w) = statePeri w :=
@@ -226,12 +255,12 @@ public theorem problem_spin_rate_error_unbounded_no_predictor :
       (∃ t : State, Valid t ∧
         readout t = readout s ∧
         (InWindow s → InWindow t) ∧
-        bound < absRat (t.spinRate - pred) ∧
+        bound < |t.spinRate - pred| ∧
         pred + bound < t.spinRate) ∧
       (∃ t : State, Valid t ∧
         readout t = readout s ∧
         (InWindow s → InWindow t) ∧
-        bound < absRat (t.spinRate - pred) ∧
+        bound < |t.spinRate - pred| ∧
         t.spinRate < pred - bound) ∧
       ¬ ∃ f : Readout → Rat,
         ∀ w : State, Valid w →
@@ -278,7 +307,7 @@ public theorem problem_falsification_criteria_disjoint_capstone :
           InWindow t ∧
           readout t = readout witnessState ∧
           exampleSemi / 2 ≤
-            absRat (pred - statePeri t)) ∧
+            |pred - statePeri t|) ∧
         (∀ t : Nat,
           readout (evolve p (antipodeAxis witnessState)
               t) =
@@ -286,5 +315,5 @@ public theorem problem_falsification_criteria_disjoint_capstone :
         (∀ pred bound : Rat, ∃ t : State, Valid t ∧
           InWindow t ∧
           readout t = readout witnessState ∧
-          bound < absRat (t.spinRate - pred)) :=
+          bound < |t.spinRate - pred|) :=
   falsification_criteria_disjoint_capstone

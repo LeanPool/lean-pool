@@ -5,15 +5,15 @@ version: "v0.4"
 project:
   name: Perihelion reconstruction in a rational Planet Y model
   description: >-
-    The fixed readout supplies exact mass, semimajor axis, and inclination. Its valid
-    alternatives attain each perihelion in (0, a] and give a worst-case error of at
-    least a/2 for any perihelion prediction. A separate observation supplies two
-    model distances at prescribed chart factors 1/2 and -1/2. Their average gives
-    the semimajor axis and (3r₊ - r₋)/2 gives the perihelion, with sharp error
-    factor two. At positive semimajor axis the pair also determines eccentricity.
-    The orbital-phase step and the chart factors are prescribed independently.
-    The constructed tuple (0.1 Earth masses, 130 AU, 120 AU, 10 degrees) witnesses
-    the model window. The capstone takes resolution as an abstract proposition.
+    Two distance observations of the evolving rational orbit recover perihelion
+    when semimajor axis is known and the sampled phases differ. A common distance
+    error ε leads to a perihelion error bound of twice ε divided by the absolute
+    phase separation. At zero phase separation the recovery can fail. The fixed
+    chart samples at 1/2 and -1/2 also determine semimajor axis and perihelion, while
+    the three-field readout alone leaves every perihelion in (0, a] possible. The
+    published Figure 3 tuple (0.1 Earth masses, 130 AU, 120 AU, 10 degrees)
+    witnesses the candidate window. The model distinguishes the perihelion
+    observation from the broader capstone's abstract resolution proposition.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -35,7 +35,8 @@ sources:
       Candidate-model record: reproduction, independent SBDynT-like
       classification, and stress tests of 2026-12-26, CC BY background
       record distinct from this Apache-2.0 Lean source. Declared
-      tiers 0.329 to 1.978 sigma are adopted inputs. Section Secular toy
+      tiers 0.329 to 1.978 sigma are adopted inputs. The 80–400 AU
+      any-clone non-librating row gives 1.19 sigma. Section Secular toy
       simulations uses a 20-degree inclination for its 0.1-Earth-mass,
       130-AU calculation and omits eccentricity.
   - title: "Measuring the Mean Plane of the Distant Kuiper Belt"
@@ -47,9 +48,10 @@ sources:
       MNRAS 543, L27-L33 (2025), arXiv:2508.14156. Cited for declared
       inputs only: Planet Y candidate, warp bins and confidences,
       preferred perturber window 0.06 to 1 Earth masses at 100 to 200
-      AU, and inclination at least 10 degrees. Figure 3 uses mass 1 Earth
-      mass, semimajor axis 160 AU, perihelion 150 AU, and inclination
-      20 degrees. The tuple in the Lean model is a constructed witness.
+      AU, and inclination at least 10 degrees. The published Figure 3
+      uses 0.1 Earth masses, semimajor axis 130 AU, perihelion 120 AU
+      and inclination 10 degrees, supplying the model's illustrative witness.
+      Figure 3 of arXiv v1 instead illustrates a different simulation.
   - title: "The Superfluid Bubble Universe"
     authors: ["Joe Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -76,15 +78,32 @@ classification:
 
 status:
   scope: >-
-    The fixed three-field readout and the augmented two-distance observation
-    are rational models. The chart factors are prescribed independently of
-    orbital phase evolution. The fixed model permits all perihelia in (0, a]
-    and treats resolution as a proposition in its separate capstone. The
-    candidate window has no exterior-perihelion or stability constraint.
+    The evolving rational chart evaluates distance at the sampled orbital phases.
+    Its distance interpretation uses phases in [-1, 1]. The separate fixed chart
+    uses supplied factors 1/2 and -1/2. The model permits all perihelia in (0, a],
+    and the candidate window imposes neither an exterior-perihelion nor a stability
+    constraint. The perihelion identification criterion is specific to these two
+    distance observations. The broader capstone retains its abstract premise.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
+    - declaration: "LeanPool.PlanetYSpinPerihelion.orbit_distance_recovers_perihelion"
+      file: "LeanPool/PlanetYSpinPerihelion/Observation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.orbit_distance_perihelion_stability"
+      file: "LeanPool/PlanetYSpinPerihelion/Observation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.orbit_distance_identifiability_iff"
+      file: "LeanPool/PlanetYSpinPerihelion/Observation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.stationary_orbit_distance_ambiguity"
+      file: "LeanPool/PlanetYSpinPerihelion/Observation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.PlanetYSpinPerihelion.paired_distance_reconstruction"
       file: "LeanPool/PlanetYSpinPerihelion/Observation.lean"
       sorry_count: 0
@@ -169,7 +188,6 @@ automation:
     - method: agent
       tool_setup: Kai wrote the original Lean proofs and ported them to Lean Pool.
     - method: agent
-      tool_setup: Codex formalized the paired-distance results during Lean Pool review.
+      tool_setup: Codex formalized the fixed and evolving distance observations.
 review:
   status: agent-reviewed
-  notes: Source scope and the two-distance observation were checked during Lean Pool PR review.

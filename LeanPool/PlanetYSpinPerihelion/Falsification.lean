@@ -140,7 +140,7 @@ theorem falsification_criteria_disjoint_capstone :
           InWindow t ∧
           readout t = readout witnessState ∧
           exampleSemi / 2 ≤
-            absRat (pred - statePeri t)) ∧
+            |pred - statePeri t|) ∧
         (∀ t : Nat,
           readout (evolve p (antipodeAxis witnessState)
               t) =
@@ -148,7 +148,7 @@ theorem falsification_criteria_disjoint_capstone :
         (∀ pred bound : Rat, ∃ t : State, Valid t ∧
           InWindow t ∧
           readout t = readout witnessState ∧
-          bound < absRat (t.spinRate - pred)) := by
+          bound < |t.spinRate - pred|) := by
   intro p sigma resolved
   refine ⟨?_, killed_of_below_floor,
     killed_of_unresolved, ?_,

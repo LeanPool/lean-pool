@@ -58,6 +58,17 @@ theorem statePeri_le_semi {s : State}
     (hs : Valid s) : statePeri s ≤ s.semi :=
   (perihelion_aphelion_bounds s hs).2.1
 
+/-- Each positive perihelion up to the semimajor axis occurs at the same readout. -/
+theorem perihelion_attainment (s : State) (hs : Valid s) (q : Rat)
+    (hq0 : 0 < q) (hqa : q ≤ s.semi) :
+    ∃ t : State, Valid t ∧ readout t = readout s ∧ statePeri t = q ∧
+      stateAphe t = 2 * s.semi - q ∧ (InWindow s → InWindow t) := by
+  have ha := hs.2.1
+  exact ⟨withEcc s (eccOfPeri s.semi q),
+    valid_withEcc hs (eccOfPeri_nonneg ha hqa) (eccOfPeri_lt_one ha hq0),
+    readout_withEcc s _, perihelion_eccOfPeri (ne_of_gt ha),
+    aphelion_eccOfPeri (ne_of_gt ha), fun hwin => inWindow_withEcc hwin _⟩
+
 /-- Main 6. Perihelion attainment over the whole
 interval: for a valid state with semimajor axis
 `a`, every `q` in (0, a] is the perihelion of a
@@ -66,7 +77,7 @@ the preferred window whenever the base state is),
 with aphelion exactly `2a - q`; in particular
 perihelion arbitrarily close to zero and the
 circular value `a` itself are both attained. The
-constructed witness is one such point: at
+published Figure 3 witness is one such point: at
 semimajor axis 130 AU, perihelion 120 AU is
 attained at derived eccentricity 1/13, an
 illustrative input, not a measurement. Attainment
@@ -83,18 +94,8 @@ theorem perihelion_attainment_and_example :
         perihelion exampleSemi (1 / 13) =
           examplePeri := by
   intro s hs q hq0 hqa
-  have hs0 := hs
-  obtain ⟨-, ha, -, -, -⟩ := hs0
-  refine ⟨withEcc s (eccOfPeri s.semi q),
-    valid_withEcc hs (eccOfPeri_nonneg ha hqa)
-      (eccOfPeri_lt_one ha hq0),
-    readout_withEcc s _,
-    perihelion_eccOfPeri (a := s.semi) (q := q)
-      (by grind),
-    aphelion_eccOfPeri (a := s.semi) (q := q)
-      (by grind),
-    fun hwin => inWindow_withEcc hwin _,
-    example_eccentricity.1, example_eccentricity.2⟩
+  obtain ⟨t, ht, hr, hp, hA, hw⟩ := perihelion_attainment s hs q hq0 hqa
+  exact ⟨t, ht, hr, hp, hA, hw, example_eccentricity.1, example_eccentricity.2⟩
 
 theorem aphelion_attainment {s : State}
     (hs : Valid s) {bigQ : Rat}
@@ -105,8 +106,8 @@ theorem aphelion_attainment {s : State}
   obtain ⟨-, ha, -, -, -⟩ := hs0
   have hq0 : 0 < 2 * s.semi - bigQ := by grind
   have hqa : 2 * s.semi - bigQ ≤ s.semi := by grind
-  obtain ⟨t, ht, hr, -, haph, -, -, -⟩ :=
-    perihelion_attainment_and_example s hs
+  obtain ⟨t, ht, hr, -, haph, -⟩ :=
+    perihelion_attainment s hs
       (2 * s.semi - bigQ) hq0 hqa
   refine ⟨t, ht, hr, ?_⟩
   rw [haph]; grind
@@ -124,6 +125,13 @@ The current distance runs between perihelion and
 aphelion as the chart factor runs over [-1, 1].
 The factor is independently prescribed and absent
 from the three-field readout. -/
+
+private theorem statePeri_lt_stateAphe {s : State} (ha : 0 < s.semi) (he : 0 < s.ecc) :
+    statePeri s < stateAphe s := by
+  change perihelion s.semi s.ecc < aphelion s.semi s.ecc
+  have h := aphelion_sub_perihelion s.semi s.ecc
+  have hp : 0 < 2 * s.semi * s.ecc := mul_pos (mul_pos (by grind) ha) he
+  grind
 
 /-- Main 8. Current distance and phase
 obstruction: in the rational chart the current
@@ -155,10 +163,7 @@ theorem current_distance_phase_obstruction :
     distChart_aphelion s.semi s.ecc, ?_, ?_⟩
   · intro he
     rw [distChart_perihelion, distChart_aphelion]
-    have h := aphelion_sub_perihelion s.semi s.ecc
-    have hp : 0 < 2 * s.semi * s.ecc :=
-      Rat.mul_pos (Rat.mul_pos (by grind) ha) he
-    grind
+    exact statePeri_lt_stateAphe ha he
   · intro he
     rw [he]
     exact distChart_circular s.semi u
@@ -221,21 +226,16 @@ theorem vis_viva_speed_not_determined :
         have h1 : s.semi ≤ stateAphe s :=
           semi_le_aphelion (by grind) he0
         grind)
-    have h := aphelion_sub_perihelion s.semi s.ecc
-    have hp : 0 < 2 * s.semi * s.ecc :=
-      Rat.mul_pos (Rat.mul_pos (by grind) ha) he
-    show statePeri s < stateAphe s
-    unfold statePeri stateAphe
-    grind
+    exact statePeri_lt_stateAphe ha he
   · refine ⟨withEcc s 0, withEcc s (1 / 2),
       valid_withEcc hs (by grind) (by grind),
       valid_withEcc hs (by grind) (by grind),
       readout_withEcc s 0, readout_withEcc s (1 / 2),
       rfl, ?_⟩
-    show visViva s.semi (perihelion s.semi 0) ≠
+    change visViva s.semi (perihelion s.semi 0) ≠
       visViva s.semi (perihelion s.semi (1 / 2))
     rw [perihelion_circular,
-      visViva_circular (by grind)]
+      visViva_circular]
     have hq : perihelion s.semi (1 / 2) = s.semi / 2 := by
       unfold perihelion; grind
     rw [hq]
@@ -244,7 +244,7 @@ theorem vis_viva_speed_not_determined :
     rw [h1]
     intro heq
     have hp : 0 < (1 : Rat) / s.semi :=
-      div_pos_of_pos (by grind) ha
+      div_pos (by grind) ha
     grind
 
 theorem visViva_at_distChart_between {s : State}
@@ -269,14 +269,14 @@ theorem visViva_at_distChart_between {s : State}
   constructor
   · by_cases h : distChart s.semi s.ecc u =
         stateAphe s
-    · rw [h]; grind
+    · rw [h]
     · have hlt : distChart s.semi s.ecc u <
           stateAphe s := by grind
       have := visViva_antitone (_a := s.semi) hpos haphe hlt
       grind
   · by_cases h : statePeri s =
         distChart s.semi s.ecc u
-    · rw [← h]; grind
+    · rw [← h]
     · have hlt : statePeri s <
           distChart s.semi s.ecc u := by grind
       have := visViva_antitone (_a := s.semi) hperi hpos hlt
@@ -341,7 +341,7 @@ theorem spin_rate_sign_free_and_phase :
   refine ⟨withRate s r, withRate s (-r),
     valid_withRate hs r, valid_withRate hs (-r),
     readout_withRate s r, readout_withRate s (-r),
-    rfl, rfl, hr, by show -r < 0; grind,
+    rfl, rfl, hr, by exact neg_neg_of_pos hr,
     fun hwin => ⟨inWindow_withRate hwin r,
       inWindow_withRate hwin (-r)⟩,
     evolve_spinPhase p (withRate s r) t,
