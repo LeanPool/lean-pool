@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle, Kai
 -/
 
 module
@@ -16,7 +16,7 @@ public import LeanPool.CapillaryRiseInterface.Regimes
 /-!
 # CapillaryRiseInterface
 
-Original Lean formalization by Joe Bolle with Kai,
+Original Lean formalization by Joseph Bolle with Kai,
 Apache-2.0. Candidate model only. Claims only what
 Lean proves. No added numbers: every quantity is a
 declared input or falls out of the known capillary
@@ -43,7 +43,7 @@ demand is met by any positive rise, nonpositive
 drive never meets positive demand, and zero width
 is degenerate. Interval readouts are intersected
 with the feasible positive range, including the
-unbounded-width case. Background: Joseph Bolle,
+unbounded-width case only when lo ≤ 0 < hi, separate from bounded 0 < lo readouts. Fixed-width evolution reuses merged PreparedStability relaxIter and geomPow; gain two at lam = 2 is an exact two-cycle. Background: Joseph Bolle,
 Zenodo DOI 10.5281/zenodo.24525538, CC BY 4.0,
 distinct from this Apache-2.0 source. C19
 foundation is Greg D. Partin's construction,
