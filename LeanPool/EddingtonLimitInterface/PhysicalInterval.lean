@@ -24,7 +24,8 @@ at zero. For a nonempty finite family of positive, ordered opacity bands at
 known positive masses and common positive luminosity, coefficient, and scale,
 the common physical widths form the intersection of the recovered intervals.
 When scale is unknown, this fit criterion determines the allowed width-to-scale
-ratios. A positive scale interval then gives sharp attainable width bounds.
+ratios. If the bands have a common fit at unit scale, a positive closed scale
+interval gives sharp attainable width bounds.
 -/
 
 namespace LeanPool.EddingtonLimitInterface

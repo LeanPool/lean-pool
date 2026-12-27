@@ -11,9 +11,10 @@ summary: >-
   opacity. Clipped inverse intervals give exact physical width bounds. Their intersection
   decides feasibility for a nonempty finite family of positive, ordered opacity bands at
   known positive masses. When scale is also unknown, exact readings identify the width-to-scale
-  ratio. The band observations constrain scale and width between two rays, and a positive
-  scale interval gives a sharp attainable interval of widths. Under gain in (0, 1], a negative
-  target margin implies a negative margin at some iterate.
+  ratio. The band observations constrain scale and width between two rays. If the bands have
+  a common fit at unit scale, a positive closed scale interval gives a sharp attainable
+  interval of widths. Under gain in (0, 1], a negative target margin implies a negative
+  margin at some iterate.
 
 branch: mathematical physics
 

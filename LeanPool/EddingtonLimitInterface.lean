@@ -71,8 +71,9 @@ inverse by Joseph Bolle and Kai. The joint interval result extends the pinned Le
 formalization to a nonempty finite family of positive, ordered opacity bands at
 known positive masses and common positive luminosity and coefficient. At unknown
 scale the exact readout identifies the width-to-scale ratio. The jointly feasible
-scale and width pairs lie between the rays given by the unit-scale fits. A positive
-interval for the scale then gives sharp attainable width bounds.
+scale and width pairs lie between the rays given by the unit-scale width bounds.
+If the bands have a common fit at unit scale, a positive closed scale interval
+gives sharp attainable width bounds.
 The luminosity iteration has a negative model margin at some step if the target
 margin is negative and the gain is positive and at most one.
 -/
