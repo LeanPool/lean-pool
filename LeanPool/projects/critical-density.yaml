@@ -1,0 +1,156 @@
+slug: critical-density
+
+title: "Critical density: compensation feasibility, boundary phases, minimal step, and readout identifiability of a declared prepared sector"
+
+summary: >-
+  Exact rational feasibility geometry of a declared prepared
+  sector rho + p = S0 with rho, p nonnegative, where S0 is a
+  declared input and the compensation boundary is rho = S0.
+  Feasible densities are exactly the interval [0, S0] with
+  unique compensation equal to the headroom; the sector is
+  affinely parametrized by occupancy, convex, nested in the
+  declared total, and tolerates perturbations exactly up to
+  the headroom. Densities classify into five exact phases
+  (negative, empty, interior, saturated, infeasible) with a
+  quarter-band occupancy partition inside the sector; these
+  are occupancy thresholds, not matter phases. Inside the
+  sector density and compensation trade one for one; above
+  the boundary the declared total must step by at least the
+  overshoot, the minimal step is exact, and linear loading
+  crosses at one explicit rational time. Over finitely many
+  uncoupled sites, aggregate feasibility, pigeonhole forcing
+  of an infeasible site, and saturation rigidity hold.
+  Occupancy and compensation odds invert exactly inside the
+  sector, while the declared total is not identifiable from
+  density alone or compensation alone (decoder
+  impossibility) and is determined by density plus
+  compensation. In signed-amplitude variables rho = a*a with
+  sign explicit, feasibility is exactly an amplitude bound;
+  boundary amplitudes at totals 177 and 545 are enclosed
+  between consecutive integers and at 361 are exactly 19 in
+  absolute value, with no rational square root claimed.
+  Distinct from DensityGradient (merged PR #1587, sector
+  masses and gradients) and PreparedStability (PR #1590,
+  splitting and Hessian stability, whose threshold near
+  177.56 is a different boundary): this project proves
+  neither masses nor stability, only the feasibility
+  geometry of the compensation boundary. Candidate model
+  only: no value of S0, no prepared-sector existence, and no
+  measured tie is proved. The C19 lattice/action context
+  for the wider programme is Greg D. Partin's work, with
+  full credit to Greg D. Partin; Partin is not a coauthor
+  and no C19 result is used or restated here.
+
+branch: mathematical physics
+
+entry_module: LeanPool.CriticalDensity.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: CriticalDensity original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean formalization by Joe Bolle with Kai (AI);
+  Joe Bolle directed the research, selected the model, and
+  is responsible for the submission. This Apache-2.0 Lean
+  source is distinct from the CC BY 4.0 Zenodo background
+  record 10.5281/zenodo.25661461 by Joseph Bolle, cited in
+  formalization.yaml. The C19 lattice/action context is
+  Greg D. Partin's work, credited distinctly there and in
+  the module docs; Partin is not a coauthor of this
+  project, and no C19 potential or stability result is
+  used or restated here.
+
+main_declarations:
+  - LeanPool.CriticalDensity.feasibility_characterization
+  - LeanPool.CriticalDensity.compensation_unique
+  - LeanPool.CriticalDensity.parametrization
+  - LeanPool.CriticalDensity.convex_prepared
+  - LeanPool.CriticalDensity.nested_sectors
+  - LeanPool.CriticalDensity.perturbation_tolerance
+  - LeanPool.CriticalDensity.phase_classification
+  - LeanPool.CriticalDensity.quarter_band_partition
+  - LeanPool.CriticalDensity.compensation_law
+  - LeanPool.CriticalDensity.minimal_step
+  - LeanPool.CriticalDensity.crossing_time
+  - LeanPool.CriticalDensity.aggregate_feasibility
+  - LeanPool.CriticalDensity.aggregate_saturation_rigidity
+  - LeanPool.CriticalDensity.occupancy_odds_inversion
+  - LeanPool.CriticalDensity.identifiability_fence
+  - LeanPool.CriticalDensity.signed_amplitude_threshold
+  - LeanPool.CriticalDensity.critical_density_capstone
+
+main_results:
+  - declaration: LeanPool.CriticalDensity.feasibility_characterization
+    informal: >-
+      A density admits a prepared pair at declared total S0 exactly when 0 <= rho <= S0; the right endpoint is the compensation boundary. S0 is declared, not derived.
+  - declaration: LeanPool.CriticalDensity.compensation_unique
+    informal: >-
+      Compensation is unique and equals the headroom S0 - rho; no freedom in p once S0 and rho are fixed.
+  - declaration: LeanPool.CriticalDensity.parametrization
+    informal: >-
+      Prepared pairs are exactly (t*S0, (1-t)*S0) for occupancy t in [0,1], converse at S0 > 0.
+  - declaration: LeanPool.CriticalDensity.convex_prepared
+    informal: >-
+      Convex combinations and midpoints of prepared pairs are prepared; midpoint headroom is the average headroom.
+  - declaration: LeanPool.CriticalDensity.nested_sectors
+    informal: >-
+      Raising the declared total keeps feasibility with compensation increased by exactly the raise; lowering it below rho destroys feasibility; same pair forces equal totals.
+  - declaration: LeanPool.CriticalDensity.perturbation_tolerance
+    informal: >-
+      Perturbation tolerance is exactly the headroom: rho + delta stays at or below S0 iff delta <= headroom, maximal increase saturates, larger is infeasible.
+  - declaration: LeanPool.CriticalDensity.phase_classification
+    informal: >-
+      Five exact phases at positive total: negative, empty, interior, saturated, infeasible, each iff its defining inequalities; feasibility is exactly empty, interior, or saturated.
+  - declaration: LeanPool.CriticalDensity.quarter_band_partition
+    informal: >-
+      Feasible densities partition into four quarter bands of the declared total; band membership is exactly occupancy thresholds 1/4, 1/2, 3/4, and half occupancy is density at least headroom. Occupancy thresholds only, no matter-phase claim.
+  - declaration: LeanPool.CriticalDensity.compensation_law
+    informal: >-
+      Shifting delta from compensation to density stays prepared exactly when the new density is nonnegative and delta does not exceed available compensation.
+  - declaration: LeanPool.CriticalDensity.minimal_step
+    informal: >-
+      Above the boundary any admitting total steps up by at least the overshoot rho - S0; T = rho attains it saturated, and prescribed compensation p forces T = rho + p uniquely.
+  - declaration: LeanPool.CriticalDensity.crossing_time
+    informal: >-
+      Linear loading from rho0 < S0 at rate r > 0 crosses the boundary at the single explicit rational time (S0 - rho0)/r, inside before and infeasible after.
+  - declaration: LeanPool.CriticalDensity.aggregate_feasibility
+    informal: >-
+      Sitewise feasible densities total at most n*S0 with nonnegative total compensation; total above n*S0 forces an infeasible site (pigeonhole). No coupling or chain energy.
+  - declaration: LeanPool.CriticalDensity.aggregate_saturation_rigidity
+    informal: >-
+      If every site is at or below the boundary and the total attains n*S0, every site is exactly saturated; aggregate saturation hides no slack site.
+  - declaration: LeanPool.CriticalDensity.occupancy_odds_inversion
+    informal: >-
+      Inside the sector occupancy lies in [0,1), odds are nonnegative, occupancy = odds/(1+odds), rho = S0*odds/(1+odds), odds 1 and below 1 are exactly half occupancy and below. No value at the boundary is claimed.
+  - declaration: LeanPool.CriticalDensity.identifiability_fence
+    informal: >-
+      No decoder recovers the declared total from density alone or compensation alone; density plus compensation determines it, and occupancy plus positive density determines it.
+  - declaration: LeanPool.CriticalDensity.signed_amplitude_threshold
+    informal: >-
+      Signed amplitude a, sign explicit: at square total b*b feasibility is exactly |a| <= b with saturation at equality; boundary amplitudes at totals 177 and 545 are enclosed strictly between 13 and 14 and between 23 and 24; at 361 exactly 19. No rational square root claimed.
+  - declaration: LeanPool.CriticalDensity.critical_density_capstone
+    informal: >-
+      Capstone fence: interval feasibility, unique compensation, minimal step, occupancy/odds inversion, non-identifiability from density alone, and S0 free as a declared input. Candidate only; no S0 value, sector existence, or stability proved.
+
+tags:
+  - mathematical-physics
+  - feasibility
+  - identifiability
+
+msc:
+  - 81Q05
+  - 35P25
