@@ -3,28 +3,16 @@ slug: density-sigma-desi-triad
 title: "Density sigma DESI triad: three channels evolve to one width"
 
 summary: >-
-  Exact rational formalization of a candidate three-channel
-  coupling: density sector, sigma width, and DESI beat timing
-  each estimate the same dimensionless width ratio and are
-  pulled toward one another by a declared gain, evolving to
-  consensus, sigma being consensus times a declared scale.
-  No added numbers: gain, load, scale, and estimates are
-  declared inputs. Every channel moves by exactly 3g times
-  its gap to consensus, consensus is an exact invariant,
-  deviations multiply by exactly 1-3g, closed forms and
-  variance dissipation are exact, stable gain attains
-  consensus within every tolerance, finite arrival is
-  characterized, a common drive attains any target uniquely,
-  gain one third is critical and above two thirds unstable,
-  a frozen dropout channel biases the evolving pair, consensus
-  predicts all three readouts exactly, and dropping any
-  channel moves consensus unless it already equals the mean
-  of the other two. Distinct from two-channel feedback and
-  fixed-width identification packages. C19 foundation is
-  Greg D. Partin's construction, credited distinctly, not a
-  coauthor, no C19 result used. DESI credited for beat timing
-  context only, no data value used. Candidate model only;
-  physical realization remains open.
+  Exact rational analysis of a prescribed three-channel width model. The full step
+  preserves the triad mean and scales signed deviations by 1 − 3g. Signed estimates
+  approach agreement for 0 < g < 2/3. The full step preserves all nonnegative triads
+  exactly for 0 ≤ g ≤ 1/2. During beat-channel dropout, the active pair has its own
+  invariant mean and approaches it for 0 < g < 1. The frozen estimate cannot affect
+  either active channel during dropout. For 0 < g ≤ 1/2, a positive load and nonnegative
+  estimates, the last density and sigma readouts and the first density readout on
+  rejoining recover the frozen beat estimate. The model uses declared inputs.
+  DESI supplies timing context. The C19 construction of Greg D. Partin supplies
+  background context. Physical realization remains open.
 
 branch: mathematical physics
 
@@ -39,14 +27,16 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/2ba5f8043c468186f2a510a0bbbaa133176c528c/LeanPool/DensitySigmaDesiTriad
+  commit: 2ba5f8043c468186f2a510a0bbbaa133176c528c
   github_repo: malahydeal/lean-pool
   branch: malahydeal/density-sigma-desi-triad
   license: Apache-2.0
 
+license: Apache-2.0
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
   AI provenance: Joe Bolle directed the research, designed and
@@ -77,6 +67,12 @@ main_declarations:
   - LeanPool.DensitySigmaDesiTriad.falsification_kill_criteria
   - LeanPool.DensitySigmaDesiTriad.capstone_density_sigma_desi_triad
 
+  - LeanPool.DensitySigmaDesiTriad.nonnegative_evolution_iff
+  - LeanPool.DensitySigmaDesiTriad.dropout_target_offset
+  - LeanPool.DensitySigmaDesiTriad.dropout_target_attainment
+  - LeanPool.DensitySigmaDesiTriad.dropout_observation_gap
+  - LeanPool.DensitySigmaDesiTriad.dropout_rejoin_recovers_beat
+
 main_results:
   - declaration: LeanPool.DensitySigmaDesiTriad.channel_readouts_and_inversion
     informal: >-
@@ -98,7 +94,7 @@ main_results:
       Variance multiplied by exactly (1-3g)^2 per step; pairwise disagreement form; nonnegative; zero iff all agree.
   - declaration: LeanPool.DensitySigmaDesiTriad.consensus_attainment
     informal: >-
-      Stable gain attains consensus within every tolerance for all three channels; deviation factor absolute value below one.
+      For signed rational estimates and 0 < g < 2/3, every channel comes within every positive tolerance of consensus. The deviation factor has absolute value below one.
   - declaration: LeanPool.DensitySigmaDesiTriad.finite_arrival_characterization
     informal: >-
       Exact finite arrival iff prior agreement or critical gain with at least one step.
@@ -110,7 +106,7 @@ main_results:
       Gain one third consensus in one step; above it sign flip; two thirds preserves variance; above it variance grows strictly.
   - declaration: LeanPool.DensitySigmaDesiTriad.dropout_channel_bias
     informal: >-
-      Frozen beat channel never moves, pair mean invariant, difference factor 1-2g, closed forms, full agreement forces frozen channel equals pair mean.
+      The frozen beat estimate stays fixed. The active estimates keep their pair mean, and their difference scales by 1 − 2g each step. Full agreement requires the frozen estimate to equal the pair mean.
   - declaration: LeanPool.DensitySigmaDesiTriad.cross_channel_prediction
     informal: >-
       Consensus predicts all three readouts exactly, each inverts back; sigma consensus times declared scale.
@@ -123,6 +119,22 @@ main_results:
   - declaration: LeanPool.DensitySigmaDesiTriad.capstone_density_sigma_desi_triad
     informal: >-
       Capstone: mutual motion, invariant, closed form, variance, attainment, three readout predictions, drop-one obstruction, positive sigma. Candidate only.
+
+  - declaration: LeanPool.DensitySigmaDesiTriad.nonnegative_evolution_iff
+    informal: >-
+      Every nonnegative triad remains nonnegative at every step exactly for 0 ≤ g ≤ 1/2.
+  - declaration: LeanPool.DensitySigmaDesiTriad.dropout_target_offset
+    informal: >-
+      The pair target is its invariant mean. Its offset from the original triad mean is one third of the difference between that pair mean and the frozen estimate.
+  - declaration: LeanPool.DensitySigmaDesiTriad.dropout_target_attainment
+    informal: >-
+      For 0 < g < 1, both signed active estimates approach their pair target within every positive tolerance.
+  - declaration: LeanPool.DensitySigmaDesiTriad.dropout_observation_gap
+    informal: >-
+      Both active observations are independent of the frozen estimate throughout dropout. On the first rejoin step the difference in density estimates is the gain times the difference between frozen estimates.
+  - declaration: LeanPool.DensitySigmaDesiTriad.dropout_rejoin_recovers_beat
+    informal: >-
+      For 0 < g ≤ 1/2, a positive load and a nonnegative initial triad, the final dropout density and sigma readouts and the first rejoin density readout recover the frozen beat estimate.
 
 tags:
   - mathematical-physics

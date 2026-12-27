@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -21,19 +22,15 @@ sector channel, the sigma width channel read by
 light at declared load, and the DESI beat timing
 channel. The candidate dynamics couples all three:
 each estimate is pulled toward the other two by a
-declared gain, so the triad evolves toward a common
-consensus width ratio, and sigma is that consensus
-times a declared scale. This is distinct from the
-two-channel packages: with three channels the system
-is overdetermined, dropping any one channel moves
-the consensus unless that channel already agrees
-with the mean of the other two, and a frozen
-(dropout) channel biases the pair that keeps
-evolving. Those are the new obstructions proved
-here, with exact evolution, attainment, critical
-and unstable gain regimes, driven attainment,
-cross-channel prediction at consensus, and exact
-falsification kill criteria.
+declared gain. With signed rational estimates and
+gain strictly between zero and two thirds, the triad
+approaches the original mean. A fixed scale converts
+that ratio to sigma width. For nonnegative estimates
+the full step preserves the readout domain for gains
+from zero through one half. During beat-channel
+dropout, the active estimates follow their own pair
+mean. The frozen estimate can be recovered using
+measurements on rejoining.
 
 Channel relations are the known ones, with declared
 inputs only. Density readout at width ratio `x` is

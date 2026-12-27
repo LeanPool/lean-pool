@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -14,12 +15,12 @@ Gain one third is critical: consensus in one step.
 Above one third every nonzero deviation flips sign.
 Gain two thirds preserves deviation magnitude and
 variance. Above two thirds variance grows strictly
-whenever the channels disagree. A dropout channel
-that stops evolving biases the pair that keeps
-evolving: the pair can agree with each other while
-missing the frozen channel, and full agreement is
-attained only if the frozen channel already equals
-the pair mean. No added numbers.
+whenever the channels disagree. During beat-channel
+dropout the remaining pair retains its own mean.
+It approaches this mean for gains strictly between
+zero and one. The frozen estimate is absent from the
+two active updates and becomes observable when the
+full step resumes at positive gain.
 -/
 
 namespace LeanPool.DensitySigmaDesiTriad
@@ -125,7 +126,7 @@ theorem dropoutEvolve_thd (g : Rat) (s : Triad)
   induction n with
   | zero => rfl
   | succ k ih =>
-    show (dropoutStep g (dropoutEvolve g s k)).2.2
+    change (dropoutStep g (dropoutEvolve g s k)).2.2
       = s.2.2
     unfold dropoutStep
     exact ih
@@ -138,27 +139,27 @@ theorem dropout_pair_mean (g : Rat) (s : Triad)
   induction n with
   | zero => rfl
   | succ k ih =>
-    show (dropoutStep g (dropoutEvolve g s k)).1
+    change (dropoutStep g (dropoutEvolve g s k)).1
         + (dropoutStep g (dropoutEvolve g s k)).2.1
       = s.1 + s.2.1
     unfold dropoutStep
     grind
 
-theorem dropout_difference (g : Rat) (s : Triad)
-    (n : Nat) :
-    (dropoutEvolve g s n).1
-        - (dropoutEvolve g s n).2.1
-      = powR (1 - 2 * g) n * (s.1 - s.2.1) := by
-  induction n with
-  | zero => grind [dropoutEvolve, powR]
-  | succ k ih =>
-    show (dropoutStep g (dropoutEvolve g s k)).1
-        - (dropoutStep g (dropoutEvolve g s k)).2.1
-      = powR (1 - 2 * g) (k + 1) * (s.1 - s.2.1)
+theorem dropout_difference (g : Rat) (s : Triad) (n : Nat) :
+    (dropoutEvolve g s n).1 - (dropoutEvolve g s n).2.1 =
+      powR (1 - 2 * g) n * (s.1 - s.2.1) := by
+  have closed : dropoutEvolve g s n = (dropoutStep g)^[n] s := by
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [dropoutEvolve, Function.iterate_succ_apply', ih]
+  have move (state : Triad) :
+      (dropoutStep g state).1 - (dropoutStep g state).2.1 =
+        (1 - 2 * g) * (state.1 - state.2.1) := by
     unfold dropoutStep
-    rw [powR_succ]
-    have h := ih
     grind
+  rw [closed]
+  exact iterate_scaled_projection (dropoutStep g) (fun state => state.1 - state.2.1)
+    (1 - 2 * g) move s n
 
 theorem dropout_fst_closed (g : Rat) (s : Triad)
     (n : Nat) :
@@ -183,8 +184,7 @@ moves, the evolving pair keeps its mean, their
 difference is multiplied by exactly `1 - 2 * g`
 per step with exact closed forms around the pair
 mean, and full three-channel agreement at any time
-forces the frozen channel to equal the pair mean:
-dropout biases the consensus the pair can reach. -/
+forces the frozen channel to equal the pair mean. -/
 theorem dropout_channel_bias
     (g : Rat) (s : Triad) (n : Nat) :
     (dropoutEvolve g s n).2.2 = s.2.2
@@ -224,6 +224,114 @@ theorem dropout_channel_bias
     have hthd := dropoutEvolve_thd g s n
     have hsum := dropout_pair_mean g s n
     exact hne (by grind)
+
+/-- The density and sigma channels evolve toward their own mean during dropout. -/
+@[expose] def dropoutTarget (s : Triad) : Rat := (s.1 + s.2.1) / 2
+
+/-- Dropout keeps the active target fixed. Its offset from the original
+three-channel mean is one third of its difference from the frozen estimate. -/
+theorem dropout_target_offset (g : Rat) (s : Triad) (n : Nat) :
+    dropoutTarget (dropoutEvolve g s n) = dropoutTarget s ∧
+      dropoutTarget s - consensus s = (dropoutTarget s - s.2.2) / 3 ∧
+      (dropoutTarget s = consensus s ↔ s.2.2 = dropoutTarget s) := by
+  have pair := dropout_pair_mean g s n
+  unfold dropoutTarget consensus
+  grind
+
+/-- For gains strictly between zero and one, both active dropout estimates
+get arbitrarily close to the active pair target. -/
+theorem dropout_target_attainment {g tolerance : Rat} (lower : 0 < g) (upper : g < 1)
+    (s : Triad) (positive : 0 < tolerance) :
+    ∃ n : Nat,
+      absR ((dropoutEvolve g s n).1 - dropoutTarget s) < tolerance ∧
+      absR ((dropoutEvolve g s n).2.1 - dropoutTarget s) < tolerance := by
+  let amplitude := absR ((s.1 - s.2.1) / 2)
+  have amplitude_nonneg : 0 ≤ amplitude := absR_nonneg _
+  have scale_pos : 0 < amplitude + 1 := by grind
+  have factor_lt : absR (1 - 2 * g) < 1 := by
+    by_cases h : 0 ≤ 1 - 2 * g
+    · rw [absR_of_nonneg h]
+      grind
+    · rw [absR_of_nonpos (by grind)]
+      grind
+  obtain ⟨n, enough⟩ := powR_tendsto_zero (absR_nonneg _) factor_lt
+    (div_pos_of_pos_of_pos positive scale_pos)
+  have power_nonneg := powR_nonneg (absR_nonneg (1 - 2 * g)) n
+  have bound : powR (absR (1 - 2 * g)) n * amplitude < tolerance := by
+    have product := (Rat.lt_div_iff scale_pos).mp enough
+    grind
+  have first : (dropoutEvolve g s n).1 - dropoutTarget s =
+      powR (1 - 2 * g) n * ((s.1 - s.2.1) / 2) := by
+    rw [dropout_fst_closed]
+    unfold dropoutTarget
+    grind
+  have second : (dropoutEvolve g s n).2.1 - dropoutTarget s =
+      -(powR (1 - 2 * g) n * ((s.1 - s.2.1) / 2)) := by
+    rw [dropout_snd_closed]
+    unfold dropoutTarget
+    grind
+  refine ⟨n, ?_, ?_⟩
+  · rw [first, absR_mul, absR_powR]
+    exact bound
+  · rw [second, absR_neg, absR_mul, absR_powR]
+    exact bound
+
+/-- A dropout run hides the frozen estimate from both active observations.
+After rejoining, its change in the first channel is exactly the gain times
+the difference between possible frozen estimates. -/
+theorem dropout_observation_gap (g x y z w : Rat) (n : Nat) :
+    (dropoutEvolve g (x, y, z) n).1 = (dropoutEvolve g (x, y, w) n).1 ∧
+    (dropoutEvolve g (x, y, z) n).2.1 = (dropoutEvolve g (x, y, w) n).2.1 ∧
+    (step g (dropoutEvolve g (x, y, z) n)).1 -
+      (step g (dropoutEvolve g (x, y, w) n)).1 = g * (z - w) := by
+  have first : (dropoutEvolve g (x, y, z) n).1 = (dropoutEvolve g (x, y, w) n).1 := by
+    rw [dropout_fst_closed, dropout_fst_closed]
+  have second : (dropoutEvolve g (x, y, z) n).2.1 = (dropoutEvolve g (x, y, w) n).2.1 := by
+    rw [dropout_snd_closed, dropout_snd_closed]
+  refine ⟨first, second, ?_⟩
+  unfold step
+  rw [first, second, dropoutEvolve_thd, dropoutEvolve_thd]
+  grind
+
+/-- The value of the frozen beat estimate computed from the two active
+estimates at the end of dropout and the first density estimate on rejoining. -/
+@[expose] def recoverFrozenEstimate (g density sigma nextDensity : Rat) : Rat :=
+  2 * density - sigma + (nextDensity - density) / g
+
+/-- An admissible dropout step preserves the readout domain. -/
+theorem dropout_preserves_nonnegative {g : Rat} (lower : 0 ≤ g) (upper : g ≤ 1)
+    {s : Triad} (nonnegative : NonnegativeTriad s) (n : Nat) :
+    NonnegativeTriad (dropoutEvolve g s n) := by
+  have mix {x y : Rat} (hx : 0 ≤ x) (hy : 0 ≤ y) : 0 ≤ x + g * (y - x) := by
+    have own := Rat.mul_nonneg (show 0 ≤ 1 - g by grind) hx
+    have other := Rat.mul_nonneg lower hy
+    have combined := Rat.add_nonneg own other
+    grind
+  induction n with
+  | zero => exact nonnegative
+  | succ n ih =>
+    obtain ⟨first, second, third⟩ := ih
+    exact ⟨mix first second, mix second first, third⟩
+
+/-- The density and sigma readouts at the end of dropout and the next density
+readout after one full-gain rejoin step recover the frozen beat estimate. This
+requires a positive gain in the nonnegative triad domain and a positive load. -/
+theorem dropout_rejoin_recovers_beat {g load : Rat} (lower : 0 < g) (upper : g ≤ 1 / 2)
+    (load_pos : 0 < load) (s : Triad) (nonnegative : NonnegativeTriad s) (n : Nat) :
+    let last := dropoutEvolve g s n
+    recoverFrozenEstimate g (widthOfMu (mu last.1)) (widthOfEll load (ell load last.2.1))
+      (widthOfMu (mu (step g last).1)) = s.2.2 := by
+  let last := dropoutEvolve g s n
+  have active : NonnegativeTriad last :=
+    dropout_preserves_nonnegative (Rat.le_of_lt lower) (by grind) nonnegative n
+  have joined := step_preserves_nonnegative (Rat.le_of_lt lower) upper active
+  change recoverFrozenEstimate g (widthOfMu (mu last.1)) (widthOfEll load (ell load last.2.1))
+    (widthOfMu (mu (step g last).1)) = s.2.2
+  rw [widthOfMu_mu active.1, widthOfEll_ell load_pos active.2.1, widthOfMu_mu joined.1]
+  have frozen : last.2.2 = s.2.2 := dropoutEvolve_thd g s n
+  unfold recoverFrozenEstimate step
+  grind
+
 
 end
 

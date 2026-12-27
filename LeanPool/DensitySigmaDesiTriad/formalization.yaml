@@ -14,12 +14,22 @@ project:
     variance dissipation, attainment, finite-arrival
     characterization, driven attainment, critical and
     unstable regimes, dropout-channel bias, cross-channel
-    prediction, drop-one obstruction, kill criteria.
+    prediction, drop-one obstruction, kill criteria. The full step
+    preserves nonnegative triads exactly for gains from zero through one half.
+    The active channels retain their pair mean during dropout. Their readouts
+    at the end of dropout and the first density readout on rejoining recover
+    the frozen estimate under the stated nonnegative-domain hypotheses.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: Original DensitySigmaDesiTriad Lean formalization
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/2ba5f8043c468186f2a510a0bbbaa133176c528c/LeanPool/DensitySigmaDesiTriad"
+    type: "original-proof"
+    relationship: "other"
+    license: "Apache-2.0"
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -121,6 +131,27 @@ status:
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.DensitySigmaDesiTriad.capstone_density_sigma_desi_triad"
       file: "LeanPool/DensitySigmaDesiTriad/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+    - declaration: "LeanPool.DensitySigmaDesiTriad.nonnegative_evolution_iff"
+      file: "LeanPool/DensitySigmaDesiTriad/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DensitySigmaDesiTriad.dropout_target_offset"
+      file: "LeanPool/DensitySigmaDesiTriad/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DensitySigmaDesiTriad.dropout_target_attainment"
+      file: "LeanPool/DensitySigmaDesiTriad/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DensitySigmaDesiTriad.dropout_observation_gap"
+      file: "LeanPool/DensitySigmaDesiTriad/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DensitySigmaDesiTriad.dropout_rejoin_recovers_beat"
+      file: "LeanPool/DensitySigmaDesiTriad/Regimes.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
 

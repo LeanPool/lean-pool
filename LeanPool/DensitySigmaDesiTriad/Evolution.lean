@@ -1,11 +1,16 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
 public import LeanPool.DensitySigmaDesiTriad.Basic
+public import Mathlib.Logic.Function.Iterate
+
+import Mathlib.Algebra.Group.Basic
+import Mathlib.Data.Rat.Defs
 
 /-! # Coupled triad evolution
 
@@ -17,7 +22,8 @@ multiplied by exactly `1 - 3 * g` per step, closed
 forms hold at every time, and variance is
 multiplied by exactly `(1 - 3 * g)^2` per step.
 No added numbers: gain and state are declared
-inputs.
+inputs. The signed convergence band and the nonnegative readout domain
+have different gain bounds.
 -/
 
 namespace LeanPool.DensitySigmaDesiTriad
@@ -32,44 +38,110 @@ theorem consensus_evolve (g : Rat) (s : Triad)
   | succ k ih =>
     rw [evolve_succ, consensus_step, ih]
 
-theorem evolve_fst_sub_consensus (g : Rat)
+/-- Every projection scaled by a constant step factor obeys the corresponding
+multiplication iterate. -/
+theorem iterate_scaled_projection (f : Triad → Triad) (projection : Triad → Rat)
+    (ratio : Rat) (commutes : ∀ s, projection (f s) = ratio * projection s)
     (s : Triad) (n : Nat) :
+    projection (f^[n] s) = powR ratio n * projection s := by
+  have semiconj : Function.Semiconj projection f (ratio * ·) := commutes
+  have power : powR ratio n = ratio ^ n := by
+    induction n with
+    | zero => rw [powR_zero, Rat.pow_zero]
+    | succ n ih => rw [powR_succ, Rat.pow_succ, ih]
+  calc
+    projection (f^[n] s) =
+        (ratio * ·)^[n] (projection s) := (semiconj.iterate_right n) s
+    _ = powR ratio n * projection s := by rw [mul_left_iterate_apply, power]
+
+theorem evolve_eq_iterate (g : Rat) (s : Triad) (n : Nat) :
+    evolve g s n = (step g)^[n] s := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [evolve_succ, Function.iterate_succ_apply', ih]
+
+theorem evolve_fst_sub_consensus (g : Rat) (s : Triad) (n : Nat) :
     (evolve g s n).1 - consensus s
       = powR (factor g) n * (s.1 - consensus s) := by
-  induction n with
-  | zero => grind [evolve, powR]
-  | succ k ih =>
-    rw [evolve_succ]
-    have h1 := step_fst_sub_consensus g (evolve g s k)
-    rw [consensus_evolve] at h1
-    rw [h1, ih, powR_succ]
-    grind
+  have move (state : Triad) :
+      (step g state).1 - consensus (step g state) =
+        factor g * (state.1 - consensus state) := by
+    rw [consensus_step]
+    exact step_fst_sub_consensus g state
+  calc
+    (evolve g s n).1 - consensus s =
+        (evolve g s n).1 - consensus (evolve g s n) := by rw [consensus_evolve]
+    _ = powR (factor g) n * (s.1 - consensus s) := by
+      rw [evolve_eq_iterate]
+      exact iterate_scaled_projection (step g) (fun state => state.1 - consensus state)
+        (factor g) move s n
 
-theorem evolve_snd_sub_consensus (g : Rat)
-    (s : Triad) (n : Nat) :
+theorem evolve_snd_sub_consensus (g : Rat) (s : Triad) (n : Nat) :
     (evolve g s n).2.1 - consensus s
       = powR (factor g) n * (s.2.1 - consensus s) := by
-  induction n with
-  | zero => grind [evolve, powR]
-  | succ k ih =>
-    rw [evolve_succ]
-    have h1 := step_snd_sub_consensus g (evolve g s k)
-    rw [consensus_evolve] at h1
-    rw [h1, ih, powR_succ]
-    grind
+  have move (state : Triad) :
+      (step g state).2.1 - consensus (step g state) =
+        factor g * (state.2.1 - consensus state) := by
+    rw [consensus_step]
+    exact step_snd_sub_consensus g state
+  calc
+    (evolve g s n).2.1 - consensus s =
+        (evolve g s n).2.1 - consensus (evolve g s n) := by rw [consensus_evolve]
+    _ = powR (factor g) n * (s.2.1 - consensus s) := by
+      rw [evolve_eq_iterate]
+      exact iterate_scaled_projection (step g) (fun state => state.2.1 - consensus state)
+        (factor g) move s n
 
-theorem evolve_thd_sub_consensus (g : Rat)
-    (s : Triad) (n : Nat) :
+theorem evolve_thd_sub_consensus (g : Rat) (s : Triad) (n : Nat) :
     (evolve g s n).2.2 - consensus s
       = powR (factor g) n * (s.2.2 - consensus s) := by
-  induction n with
-  | zero => grind [evolve, powR]
-  | succ k ih =>
-    rw [evolve_succ]
-    have h1 := step_thd_sub_consensus g (evolve g s k)
-    rw [consensus_evolve] at h1
-    rw [h1, ih, powR_succ]
+  have move (state : Triad) :
+      (step g state).2.2 - consensus (step g state) =
+        factor g * (state.2.2 - consensus state) := by
+    rw [consensus_step]
+    exact step_thd_sub_consensus g state
+  calc
+    (evolve g s n).2.2 - consensus s =
+        (evolve g s n).2.2 - consensus (evolve g s n) := by rw [consensus_evolve]
+    _ = powR (factor g) n * (s.2.2 - consensus s) := by
+      rw [evolve_eq_iterate]
+      exact iterate_scaled_projection (step g) (fun state => state.2.2 - consensus state)
+        (factor g) move s n
+
+/-- The nonnegative domain required by the three readout inversions. -/
+@[expose] def NonnegativeTriad (s : Triad) : Prop :=
+  0 ≤ s.1 ∧ 0 ≤ s.2.1 ∧ 0 ≤ s.2.2
+
+/-- The triad step preserves nonnegative estimates for gains between zero and one half. -/
+theorem step_preserves_nonnegative {g : Rat} (lower : 0 ≤ g) (upper : g ≤ 1 / 2)
+    {s : Triad} (nonnegative : NonnegativeTriad s) :
+    NonnegativeTriad (step g s) := by
+  have diagonal : 0 ≤ 1 - 2 * g := by grind
+  have mix {x y z : Rat} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) :
+      0 ≤ x + g * (y + z - 2 * x) := by
+    have own := Rat.mul_nonneg diagonal hx
+    have others := Rat.mul_nonneg lower (Rat.add_nonneg hy hz)
+    have combined := Rat.add_nonneg own others
     grind
+  obtain ⟨first, second, third⟩ := nonnegative
+  exact ⟨mix first second third, mix second first third, mix third first second⟩
+
+/-- The full evolution preserves the readout domain for every nonnegative triad
+exactly when the gain is between zero and one half. -/
+theorem nonnegative_evolution_iff (g : Rat) :
+    (∀ s : Triad, NonnegativeTriad s → ∀ n : Nat, NonnegativeTriad (evolve g s n)) ↔
+      0 ≤ g ∧ g ≤ 1 / 2 := by
+  constructor
+  · intro preserves
+    have unit := preserves (1, 0, 0) ⟨by decide, by decide, by decide⟩ 1
+    rw [evolve_succ, evolve_zero] at unit
+    change 0 ≤ 1 + g * (0 + 0 - 2 * 1) ∧
+      0 ≤ 0 + g * (1 + 0 - 2 * 0) ∧ 0 ≤ 0 + g * (1 + 0 - 2 * 0) at unit
+    grind
+  · rintro ⟨lower, upper⟩ s nonnegative n
+    induction n with
+    | zero => exact nonnegative
+    | succ n ih => exact step_preserves_nonnegative lower upper ih
 
 theorem variance_step (g : Rat) (s : Triad) :
     variance (step g s)
@@ -79,15 +151,10 @@ theorem variance_step (g : Rat) (s : Triad) :
     step_snd_sub_consensus, step_thd_sub_consensus]
   grind
 
-theorem variance_evolve (g : Rat) (s : Triad)
-    (n : Nat) :
-    variance (evolve g s n)
-      = powR (factor g * factor g) n * variance s := by
-  induction n with
-  | zero => grind [evolve, powR]
-  | succ k ih =>
-    rw [evolve_succ, variance_step, ih, powR_succ]
-    grind
+theorem variance_evolve (g : Rat) (s : Triad) (n : Nat) :
+    variance (evolve g s n) = powR (factor g * factor g) n * variance s := by
+  rw [evolve_eq_iterate]
+  exact iterate_scaled_projection (step g) variance (factor g * factor g) (variance_step g) s n
 
 theorem deviation_sum_zero (s : Triad) :
     (s.1 - consensus s) + (s.2.1 - consensus s)

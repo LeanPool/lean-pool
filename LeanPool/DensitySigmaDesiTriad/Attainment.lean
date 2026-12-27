@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -50,7 +51,7 @@ theorem deviation_abs_le (g : Rat) (s : Triad)
     absR_powR]
   refine ⟨by grind, by grind, by grind⟩
 
-/-- Main: at stable gain `0 < g < 2 / 3` all three
+/-- Main: for signed rational estimates and gain `0 < g < 2 / 3` all three
 channels attain consensus within every declared
 tolerance, and the deviation factor has absolute
 value below one. -/

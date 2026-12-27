@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -94,8 +95,7 @@ unchanged iff the dropped channel already equals
 the mean of the other two; and one channel alone
 cannot fix consensus, since the same density
 estimate with different other channels gives
-different consensus. The triad is overdetermined:
-all three channels carry the result. -/
+different consensus. -/
 theorem drop_one_obstruction (s : Triad) :
     (consensus s = (s.1 + s.2.1) / 2
         ↔ s.2.2 = (s.1 + s.2.1) / 2)
