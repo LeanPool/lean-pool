@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Series-parallel companion: inductive network model, power moments, cubic obstruction defects, attainment, and identifiability"
+  description: >-
+    Exact rational finite-core companion to the series-parallel power
+    moments proposal: an inductive network type with resistance and
+    moments by recursion, moment log-convexity and the cubic
+    obstruction m2^2 <= m1 * m3, exact defect identities, attainment
+    by equal-leaf chains, unrealizable triples, and
+    non-identifiability.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Cubic obstruction for power moments of series-parallel resistance (LeanPool issue #1542)"
+    authors: ["Fierthraix"]
+    id: "https://github.com/LeanPool/lean-pool/issues/1542"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Original proposal by Fierthraix, repository
+      Fierthraix/series-parallel-power-means, which is Fierthraix's own
+      work under its own terms. Background and motivation only: this
+      companion does not formalize the original, copies no code or
+      theorem from it, and does not reprove or claim its cubic
+      obstruction theorem. Framed as companion to #1542, not closing
+      it; consult Fierthraix before submitting, fold-in fallback if a
+      reviewer prefers.
+  - title: "Joe Bolle, Zenodo paper (background)"
+    authors: ["Joe Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      DOI 10.5281/zenodo.24525538, CC BY 4.0. Background only; nothing
+      from it is formalized or claimed here, and its license is
+      distinct from this companion's Apache-2.0.
+  - title: "Greg D. Partin, C19 work (background)"
+    authors: ["Greg D. Partin"]
+    id: "C19"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      MIT-licensed background work by Greg D. Partin, who is not a
+      coauthor of this companion. Nothing from it is formalized or
+      claimed here, and its license is distinct from this companion's
+      Apache-2.0 and from Fierthraix's original repository.
+
+classification:
+  msc2020: ["94C05", "26D15"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. The model is
+    the inductive series-parallel network type over the rationals;
+    moments are sums of leaf powers. No real numbers, limits, analytic
+    power-mean theory, or physical-circuit claim beyond the model is
+    proved, and Fierthraix's original cubic obstruction theorem is not
+    reproved or claimed. Fierthraix is the original proposer of LeanPool issue #1542 (repository Fierthraix/series-parallel-power-means, Fierthraix's own work under its own terms) and is credited throughout; this companion copies no code or theorem from that repository, does not reprove its cubic obstruction theorem, and does not claim it. It is framed as companion to #1542, not as closing it; Fierthraix should be consulted before any submission presenting it as helping #1542, and the modules can fold into the original project if a reviewer prefers. Joe Bolle and Kai are authors of this companion only, Apache-2.0 for this companion code only. Background only, not formalized or claimed: Joe Bolle's Zenodo paper DOI 10.5281/zenodo.24525538 (CC BY 4.0) and Greg D. Partin's C19 work (MIT; Greg D. Partin is not a coauthor). Licenses are distinct.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.SeriesParallelCompanion.resistance_pos"
+      file: "LeanPool/SeriesParallelCompanion/Network.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SeriesParallelCompanion.resistance_le_m1"
+      file: "LeanPool/SeriesParallelCompanion/Network.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SeriesParallelCompanion.one_div_resistance_le_conductanceSum"
+      file: "LeanPool/SeriesParallelCompanion/Network.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SeriesParallelCompanion.dual_resistance"
+      file: "LeanPool/SeriesParallelCompanion/Network.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SeriesParallelCompanion.scale_resistance_moment"
+      file: "LeanPool/SeriesParallelCompanion/Network.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SeriesParallelCompanion.resistance_monotone_operations"
+      file: "LeanPool/SeriesParallelCompanion/Network.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SeriesParallelCompanion.m1_sq_le_count_mul_m2"
+      file: "LeanPool/SeriesParallelCompanion/Moments.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SeriesParallelCompanion.moment_log_convex_cubic_obstruction"
+      file: "LeanPool/SeriesParallelCompanion/Moments.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SeriesParallelCompanion.power_mean_chain"
+      file: "LeanPool/SeriesParallelCompanion/Moments.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SeriesParallelCompanion.two_leaf_obstruction_identity"
+      file: "LeanPool/SeriesParallelCompanion/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SeriesParallelCompanion.equal_leaf_attainment"
+      file: "LeanPool/SeriesParallelCompanion/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SeriesParallelCompanion.sharp_resistance_bounds_attained"
+      file: "LeanPool/SeriesParallelCompanion/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SeriesParallelCompanion.unrealizable_moment_triples"
+      file: "LeanPool/SeriesParallelCompanion/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SeriesParallelCompanion.moments_and_resistance_do_not_identify"
+      file: "LeanPool/SeriesParallelCompanion/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SeriesParallelCompanion.capstone_series_parallel_companion"
+      file: "LeanPool/SeriesParallelCompanion/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the work, approved helping other LeanPool
+        authors on 2026-12-26, and selected the finite-core companion
+        scope.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI assistant) assisted with the Lean formalization, audit,
+        and LeanPool port. Fierthraix's original proposal is credited
+        separately; no code from Fierthraix/series-parallel-power-means
+        is copied here.
+  notes: >-
+    Mixed provenance for this companion only. Joe Bolle is the
+    responsible author.
+
+fidelity:
+  divergences: >-
+    All statements are exact rational arithmetic on the inductive
+    network type. Moments are finite sums of leaf powers; the cubic
+    obstruction is the finite inequality m2^2 <= m1 * m3 and its exact
+    defect identities, not the original proposal's analytic theorem,
+    which is neither reproved nor claimed. Attainment is by explicit
+    equal-leaf chains and two-leaf networks; no limit or infimum is
+    taken.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with explicit
+    types and forall telescopes, using open rather than a namespace.
+    Submission differs from Challenge only in proof terms, each a
+    single identifier naming the original theorem. Real
+    LeanPoolLinters and mk_all were not verified locally; a stub
+    challenge_pair macro was used for local elaboration only.
