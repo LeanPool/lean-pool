@@ -18,6 +18,12 @@ summary: >-
   conventional measurement. Physical realization of the candidate model
   remains open.
 
+  With a uniform positive field ceiling and a measured ratio separated from zero by more than
+  its error budget, the ratio and curvature error bounds control both reconstructed
+  accelerations at each sample. A separate linear restoring-force kick–drift model preserves a
+  quadratic energy and bounds both state coordinates when stiffness is positive and the step
+  size squared times stiffness is below four.
+
 branch: mathematical physics
 
 entry_module: LeanPool.EquivalencePrincipleInterface
@@ -46,7 +52,8 @@ provenance_evidence: >-
   Joe Bolle directed the research, designed and selected the candidate model,
   and reviewed the result. Kai wrote most of the original Lean proofs and
   carried out the formalization and original port. Codex proved the admissible
-  target ranges and simultaneous-readout results. Joe Bolle is responsible
+  target ranges and simultaneous-readout results, the bounded reconstruction
+  error, and the restoring-force stability result. Joe Bolle is responsible
   for the submission.
 
 main_declarations:
@@ -71,6 +78,8 @@ main_declarations:
   - LeanPool.EquivalencePrincipleInterface.physical_readouts_identify_accelerations
   - LeanPool.EquivalencePrincipleInterface.physical_nonzero_readouts_feasible_iff
   - LeanPool.EquivalencePrincipleInterface.physical_zero_readout_feasible_iff
+  - LeanPool.EquivalencePrincipleInterface.physical_readout_reconstruction_error
+  - LeanPool.EquivalencePrincipleInterface.restoring_force_stability
 
 main_results:
   - declaration: LeanPool.EquivalencePrincipleInterface.eotvos_null_condition
@@ -80,25 +89,33 @@ main_results:
       equal couplings. At positive width its sign follows coupling order.
   - declaration: LeanPool.EquivalencePrincipleInterface.hesitance_width_identification
     informal: >-
-      Hesitance fraction identifies width exactly, strictly increases in width, saturates below one, and is scale invariant.
+      At nonnegative width and positive scale, hesitance determines width, strictly increases
+      with width, and lies in [0, 1). Every nonzero common rescaling preserves it. The proof
+      uses the complementary ScaleBridge attenuation at load width divided by scale.
   - declaration: LeanPool.EquivalencePrincipleInterface.eotvos_exact_formula_inversion
     informal: >-
-      The Eötvös ratio has algebraic inverses for hesitance and coupling gap
-      when the relevant denominators are nonzero, is field-scale invariant,
-      and increases with hesitance when c₂ < c₁ and both denominators are positive.
+      The bundle assumes nonzero field and hesitance, an ordered pair c₂ < c₁, and nonzero
+      closed-form and inversion denominators. It gives both algebraic inverses and invariance
+      under nonzero field rescaling. Strict increase in hesitance requires positive denominators
+      at both values.
   - declaration: LeanPool.EquivalencePrincipleInterface.three_body_closure_ratios
     informal: >-
-      Differential accelerations add around any triple; their ratio is the coupling-gap ratio with field and width cancelled.
+      Differential accelerations add around every triple by diffAccel_three_body_add. Their
+      ratio equals the coupling-gap ratio when the field, hesitance, and first-to-third coupling
+      gap are all nonzero.
   - declaration: LeanPool.EquivalencePrincipleInterface.pair_step_curvature
     informal: >-
-      The step is invertible. The second difference of signed relative
-      displacement is tau squared times differential acceleration.
+      For a nonzero step, the bundle gives the second-difference law, its positive sign
+      criterion, and the step left inverse. The two inverse identities and sep_second_diff hold
+      at every step size.
   - declaration: LeanPool.EquivalencePrincipleInterface.closed_form_pair_evolution
     informal: >-
       Exact closed-form pair evolution at every step, rest and null specializations, step composition.
   - declaration: LeanPool.EquivalencePrincipleInterface.modified_energy_invariant
     informal: >-
-      Modified energy conserved exactly; velocity readout identifies differential acceleration from curvature.
+      At nonzero step size the modified energy is conserved, and signed displacement curvature
+      divided by the square of the step size recovers differential acceleration. The velocity-
+      increment result is delta_of_vel_step.
   - declaration: LeanPool.EquivalencePrincipleInterface.driven_separation_attainment
     informal: >-
       With nonzero step size and positive step count, the algebraic drive
@@ -111,19 +128,23 @@ main_results:
       under the stated nonzero factors and denominator conditions.
   - declaration: LeanPool.EquivalencePrincipleInterface.eventual_separation_exceedance
     informal: >-
-      Nonzero differential acceleration eventually exceeds every bound in its direction; null rest never moves.
+      At any nonzero step size, nonzero differential acceleration drives signed displacement
+      beyond each bound in the direction of the acceleration. Null relative rest remains fixed.
   - declaration: LeanPool.EquivalencePrincipleInterface.null_fall_attainment
     informal: >-
-      With zero differential acceleration, signed relative displacement is
-      affine in the step count. Under nonzero differential acceleration and
-      nonzero step size, a rest trajectory meets its initial displacement
-      only at step zero.
+      The bundle assumes positive step size. Null signed displacement is affine for any step
+      size by sepAt_null_closed. At nonzero acceleration and any nonzero step size a rest orbit
+      meets its starting displacement only at step zero by rest_meeting_only_at_start.
   - declaration: LeanPool.EquivalencePrincipleInterface.width_coupling_regimes
     informal: >-
-      Zero width and equal couplings exact universality; width against scale fixes hesitance against one half; readout increasing in width.
+      At positive field and scale and nonnegative width, the bundle compares hesitance with one
+      half. The signed ratio increases with width for fixed c₂ < c₁ and a positive normalized
+      denominator at every nonnegative width.
   - declaration: LeanPool.EquivalencePrincipleInterface.eotvos_bound_saturation
     informal: >-
-      Readout strictly inside unit magnitude at unit couplings, below hesitance-gap and gap-over-sum bounds; differential bounded by field times gap.
+      At positive field, scale, and width and couplings in [0, 1] with c₂ < c₁ and positive sum,
+      the ratio is positive with magnitude below one. Its strict upper bounds are hesitance
+      times the coupling gap and twice the gap divided by the coupling sum.
   - declaration: LeanPool.EquivalencePrincipleInterface.readout_obstructions
     informal: >-
       The differential-acceleration product gives degeneracy, and a common
@@ -131,14 +152,15 @@ main_results:
       single-body and ratio-only obstructions have explicit witnesses.
   - declaration: LeanPool.EquivalencePrincipleInterface.falsification_kill_criteria
     informal: >-
-      The declared model gives the null condition, signed displacement
-      curvature law, three-body closure, field cancellation, and quadratic
-      deviation growth under their respective hypotheses.
+      For a nonzero step, positive field, scale, and width, and positive normalized denominator,
+      positive signed curvature is equivalent to c₂ < c₁. The null criterion in this domain is
+      equality of couplings. The separate eotvos_null_condition includes zero width, and
+      sep_second_diff gives the quantitative curvature.
   - declaration: LeanPool.EquivalencePrincipleInterface.capstone_equivalence_principle_interface
     informal: >-
-      The capstone combines zero-width universality, a positive ratio at
-      ordered couplings with positive width and denominator, signed
-      displacement evolution with its algebraic drive, and saturation.
+      At a nonzero step and positive step count, positive field, scale, and width, and ordered
+      couplings in [0, 1] with positive sum, the bundle gives the signed displacement and
+      algebraic drive, eventual exceedance, and ratio magnitude strictly below one.
   - declaration: LeanPool.EquivalencePrincipleInterface.physical_eotvos_fixed_couplings_iff
     informal: >-
       With positive field and scale and fixed nonnegative couplings, the attainable
@@ -164,6 +186,16 @@ main_results:
       For positive field and scale, a zero Eötvös ratio and a signed displacement
       second difference are feasible together exactly when the second
       difference is zero.
+
+  - declaration: LeanPool.EquivalencePrincipleInterface.physical_readout_reconstruction_error
+    informal: >-
+      Uniform field ceilings, nonzero steps, a certified ratio separation, and ratio and
+      displacement-curvature error budgets give a pointwise absolute-error bound for both
+      reconstructed accelerations.
+  - declaration: LeanPool.EquivalencePrincipleInterface.restoring_force_stability
+    informal: >-
+      Positive stiffness and step size squared times stiffness below four give a conserved
+      quadratic form and explicit uniform bounds on squared displacement and velocity.
 
 tags:
   - mathematical-physics

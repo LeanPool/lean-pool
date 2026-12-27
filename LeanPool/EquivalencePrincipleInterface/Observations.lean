@@ -8,10 +8,10 @@ module
 
 public import LeanPool.EquivalencePrincipleInterface.Attainment
 public import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
@@ -21,7 +21,10 @@ A finite nonnegative interface width at positive scale gives a hesitance in
 the half-open interval [0, 1). The physical coupling range [0, 1] then bounds
 each modeled acceleration. An Eötvös ratio together with a signed displacement
 second difference provides both a feasibility test and an acceleration
-reconstruction when the ratio is nonzero.
+reconstruction when the ratio is nonzero. A measured ratio separated from
+zero by more than its error budget also certifies the nonzero ratio needed
+for the reconstruction. A shared field ceiling lets the error bound apply
+pointwise to samples at different field strengths.
 -/
 
 namespace LeanPool.EquivalencePrincipleInterface
@@ -175,10 +178,6 @@ theorem physical_eotvos_unit_couplings_iff {g H : Rat} (hg : 0 < g) (hH : 0 < H)
         rw [eotvos_swap hg.ne', h, neg_neg]
       exact ⟨sigma, 0, 1, ⟨hsigma, by norm_num, by norm_num⟩, heq⟩
 
-/-- Second difference of three consecutive signed relative displacements. -/
-@[expose] def displacementCurvature (tau delta d0 u0 : Rat) (n : Nat) : Rat :=
-  sepAt tau delta d0 u0 (n + 2) - 2 * sepAt tau delta d0 u0 (n + 1) + sepAt tau delta d0 u0 n
-
 /-- Simultaneous feasibility means one admissible parameter choice realizes both readouts. -/
 @[expose] def FeasiblePairReadouts (g H tau d0 u0 eta curvature : Rat) (n : Nat) : Prop :=
   ∃ sigma c1 c2 : Rat, AdmissiblePair sigma c1 c2 ∧
@@ -221,6 +220,142 @@ theorem physical_readouts_identify_accelerations {g H tau d0 u0 sigma c1 c2 eta 
     linarith only [hratio]
   apply Prod.ext <;> simp only [recoveredAccelerations] <;>
     linarith only [hmean, hdelta]
+
+private theorem divided_error_bound {error denominator separation bound : Rat}
+    (separationPositive : 0 < separation) (separated : separation ≤ |denominator|)
+    (errorBound : |error| ≤ bound) : |error / denominator| ≤ bound / separation := by
+  rw [abs_div]
+  exact (div_le_div_of_nonneg_right errorBound (abs_nonneg _)).trans
+    (div_le_div_of_nonneg_left ((abs_nonneg _).trans errorBound) separationPositive separated)
+
+private theorem reconstructed_mean_error {exactRatio measuredRatio difference measuredDifference
+    mean meanBound ratioError differenceError separation : Rat}
+    (meanTimesRatio : mean * exactRatio = difference) (boundedMean : |mean| ≤ meanBound)
+    (separationPositive : 0 < separation) (separated : separation ≤ |measuredRatio|)
+    (ratioNoise : |measuredRatio - exactRatio| ≤ ratioError)
+    (differenceNoise : |measuredDifference - difference| ≤ differenceError) :
+    |measuredDifference / measuredRatio - mean| ≤
+      differenceError / separation + meanBound * ratioError / separation := by
+  have ratioNonzero : measuredRatio ≠ 0 := abs_pos.mp (separationPositive.trans_le separated)
+  have ratioNumerator : |mean * (exactRatio - measuredRatio)| ≤ meanBound * ratioError := by
+    rw [abs_mul, abs_sub_comm exactRatio measuredRatio]
+    exact mul_le_mul boundedMean ratioNoise (abs_nonneg _) ((abs_nonneg _).trans boundedMean)
+  have differenceForm : measuredDifference / measuredRatio - mean =
+      (measuredDifference - mean * measuredRatio) / measuredRatio := by
+    rw [sub_div, mul_div_cancel_right₀ _ ratioNonzero]
+  have splitNumerator : measuredDifference - mean * measuredRatio =
+      measuredDifference - difference + mean * (exactRatio - measuredRatio) := by
+    rw [← meanTimesRatio]
+    ring
+  rw [differenceForm, splitNumerator, ← add_div]
+  exact divided_error_bound separationPositive separated
+    ((abs_add_le _ _).trans (add_le_add differenceNoise ratioNumerator))
+
+private theorem reconstruction_component_error {exactRatio measuredRatio difference
+    measuredDifference mean meanBound ratioError differenceError separation weight : Rat}
+    (meanTimesRatio : mean * exactRatio = difference) (boundedMean : |mean| ≤ meanBound)
+    (separationPositive : 0 < separation) (separated : separation ≤ |measuredRatio|)
+    (ratioNoise : |measuredRatio - exactRatio| ≤ ratioError)
+    (differenceNoise : |measuredDifference - difference| ≤ differenceError)
+    (unitWeight : |weight| ≤ 1) :
+    |(measuredDifference / measuredRatio + weight * (measuredDifference / 2)) -
+      (mean + weight * (difference / 2))| ≤
+      differenceError * (1 / separation + 1 / 2) + meanBound * ratioError / separation := by
+  have meanError := reconstructed_mean_error meanTimesRatio boundedMean separationPositive
+    separated ratioNoise differenceNoise
+  have halfError : |weight * ((measuredDifference - difference) / 2)| ≤ differenceError / 2 := by
+    rw [abs_mul, abs_div, abs_of_nonneg (by norm_num : (0 : Rat) ≤ 2)]
+    calc
+      _ ≤ 1 * (differenceError / 2) := mul_le_mul unitWeight
+        (div_le_div_of_nonneg_right differenceNoise (by norm_num : (0 : Rat) ≤ 2))
+        (div_nonneg (abs_nonneg _) (by norm_num)) (by norm_num : (0 : Rat) ≤ 1)
+      _ = _ := one_mul _
+  have splitError :
+      (measuredDifference / measuredRatio + weight * (measuredDifference / 2)) -
+        (mean + weight * (difference / 2)) =
+      (measuredDifference / measuredRatio - mean) +
+        weight * ((measuredDifference - difference) / 2) := by
+    rw [sub_div]
+    ring
+  rw [splitError]
+  calc
+    _ ≤ |measuredDifference / measuredRatio - mean| +
+        |weight * ((measuredDifference - difference) / 2)| := abs_add_le _ _
+    _ ≤ differenceError / separation + meanBound * ratioError / separation +
+        differenceError / 2 := add_le_add meanError halfError
+    _ = _ := by ring
+
+/-- The componentwise error bound for an Eötvös ratio and signed curvature measurement. -/
+@[expose] def accelerationReconstructionError
+    (fieldBound tau separation ratioError curvatureError : Rat) : Rat :=
+  curvatureError / (tau * tau) * (1 / separation + 1 / 2) +
+    2 * fieldBound * ratioError / separation
+
+/-- A measured ratio separated from zero by more than its error budget certifies
+both reconstructed accelerations. The field may vary across samples below the
+same field ceiling. Each sample uses its own displacement window and step size. -/
+theorem physical_readout_reconstruction_error
+    {g fieldBound H tau d0 u0 sigma c1 c2 measuredRatio measuredCurvature separation
+      ratioError curvatureError : Rat}
+    (fieldPositive : 0 < g) (fieldCeiling : g ≤ fieldBound) (scalePositive : 0 < H)
+    (stepNonzero : tau ≠ 0) (admissible : AdmissiblePair sigma c1 c2)
+    (ratioBudget : ratioError < separation) (separated : separation ≤ |measuredRatio|)
+    (n : Nat)
+    (ratioNoise : |measuredRatio - eotvos g (hesitance sigma H) c1 c2| ≤ ratioError)
+    (curvatureNoise :
+      |measuredCurvature -
+        displacementCurvature tau (diffAccel g (hesitance sigma H) c1 c2) d0 u0 n| ≤
+        curvatureError) :
+    |(recoveredAccelerations tau measuredRatio measuredCurvature).1 -
+        accel g (hesitance sigma H) c1| ≤
+      accelerationReconstructionError fieldBound tau separation ratioError curvatureError ∧
+    |(recoveredAccelerations tau measuredRatio measuredCurvature).2 -
+        accel g (hesitance sigma H) c2| ≤
+      accelerationReconstructionError fieldBound tau separation ratioError curvatureError := by
+  let exactRatio := eotvos g (hesitance sigma H) c1 c2
+  let exactCurvature := displacementCurvature tau (diffAccel g (hesitance sigma H) c1 c2) d0 u0 n
+  let difference := exactCurvature / (tau * tau)
+  let mean := difference / exactRatio
+  change |measuredRatio - exactRatio| ≤ ratioError at ratioNoise
+  have separationPositive : 0 < separation := ((abs_nonneg _).trans ratioNoise).trans_lt ratioBudget
+  have exactRatioNonzero : exactRatio ≠ 0 := by
+    intro zeroRatio
+    rw [zeroRatio, sub_zero] at ratioNoise
+    exact (not_lt_of_ge (separated.trans ratioNoise)) ratioBudget
+  have exactPair := physical_readouts_identify_accelerations
+    (eta := exactRatio) (curvature := exactCurvature)
+    fieldPositive scalePositive stepNonzero exactRatioNonzero admissible rfl n rfl
+  have firstExact : accel g (hesitance sigma H) c1 = mean + difference / 2 :=
+    congrArg Prod.fst exactPair
+  have secondExact : accel g (hesitance sigma H) c2 = mean - difference / 2 :=
+    congrArg Prod.snd exactPair
+  obtain ⟨width, firstCoupling, secondCoupling⟩ := admissible
+  have firstBounds := physical_accel_bounds fieldPositive (hesitance_nonneg width scalePositive)
+    (hesitance_lt_one width scalePositive) firstCoupling
+  have secondBounds := physical_accel_bounds fieldPositive (hesitance_nonneg width scalePositive)
+    (hesitance_lt_one width scalePositive) secondCoupling
+  have meanBound : |mean| ≤ 2 * fieldBound := by
+    have positive : 0 < mean := by linarith only [fieldPositive, firstBounds.1, secondBounds.1,
+      firstExact, secondExact]
+    rw [abs_of_pos positive]
+    linarith only [fieldCeiling, firstBounds.2, secondBounds.2, firstExact, secondExact]
+  have stepSquarePositive : 0 < tau * tau := mul_self_pos.mpr stepNonzero
+  have differenceNoise : |measuredCurvature / (tau * tau) - difference| ≤
+      curvatureError / (tau * tau) := by
+    change |measuredCurvature / (tau * tau) - exactCurvature / (tau * tau)| ≤ _
+    rw [← sub_div, abs_div, abs_of_pos stepSquarePositive]
+    exact div_le_div_of_nonneg_right curvatureNoise stepSquarePositive.le
+  have meanTimesRatio : mean * exactRatio = difference := div_mul_cancel₀ _ exactRatioNonzero
+  constructor
+  · rw [firstExact]
+    simpa only [recoveredAccelerations, one_mul, accelerationReconstructionError] using
+      reconstruction_component_error meanTimesRatio meanBound separationPositive separated
+        ratioNoise differenceNoise (weight := 1) (by norm_num)
+  · rw [secondExact]
+    simpa only [recoveredAccelerations, neg_one_mul, sub_eq_add_neg,
+        accelerationReconstructionError] using
+      reconstruction_component_error meanTimesRatio meanBound separationPositive separated
+        ratioNoise differenceNoise (weight := -1) (by norm_num)
 
 private theorem realize_acceleration_pair {g H a1 a2 : Rat} (hg : 0 < g) (hH : 0 < H)
     (ha1 : g ≤ a1 ∧ a1 < 2 * g) (ha2 : g ≤ a2 ∧ a2 < 2 * g) :
@@ -280,7 +415,7 @@ theorem physical_nonzero_readouts_feasible_iff {g H tau d0 u0 eta curvature : Ra
       rw [hdelta, h1, h2]
       dsimp [recoveredAccelerations]
       field_simp [htau, heta]; ring
-    · rw [displacementCurvature, sep_second_diff, hdelta]
+    · rw [sep_second_diff, hdelta]
       field_simp [htau]
 
 /-- A zero Eötvös ratio and a signed displacement curvature are feasible together
@@ -298,12 +433,12 @@ theorem physical_zero_readout_feasible_iff {g H tau d0 u0 curvature : Rat}
       (accel g (hesitance sigma H) c1 + accel g (hesitance sigma H) c2) = 0 at hreadout
     have hzero := (div_eq_iff hden.ne').1 hreadout
     have hdelta : diffAccel g (hesitance sigma H) c1 c2 = 0 := by linarith only [hzero]
-    rw [displacementCurvature, sep_second_diff, hdelta, mul_zero] at hcurve
+    rw [sep_second_diff, hdelta, mul_zero] at hcurve
     exact hcurve.symm
   · intro h
     refine ⟨0, 0, 0, ⟨le_rfl, ⟨le_rfl, by norm_num⟩, ⟨le_rfl, by norm_num⟩⟩, ?_, ?_⟩
     · simp [eotvos]
-    · rw [displacementCurvature, sep_second_diff, diffAccel_equal_coupling, mul_zero, h]
+    · rw [sep_second_diff, diffAccel_equal_coupling, mul_zero, h]
 
 end
 

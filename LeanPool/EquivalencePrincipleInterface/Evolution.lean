@@ -103,6 +103,11 @@ signed displacement `d0` and relative velocity `u0`. -/
     Rat :=
   (stateAt tau delta d0 u0 n).1
 
+/-- Second difference of three consecutive signed relative displacements. -/
+@[expose] def displacementCurvature (tau delta d0 u0 : Rat) (n : Nat) : Rat :=
+  sepAt tau delta d0 u0 (n + 2) - 2 * sepAt tau delta d0 u0 (n + 1)
+    + sepAt tau delta d0 u0 n
+
 /-- Relative velocity after `n` fall steps. -/
 @[expose] def velAt (tau delta d0 u0 : Rat) (n : Nat) :
     Rat :=
@@ -156,10 +161,9 @@ theorem sep_step_diff (tau delta d0 u0 : Rat) (n : Nat) :
 
 theorem sep_second_diff (tau delta d0 u0 : Rat)
     (n : Nat) :
-    sepAt tau delta d0 u0 (n + 2)
-      - 2 * sepAt tau delta d0 u0 (n + 1)
-      + sepAt tau delta d0 u0 n
+    displacementCurvature tau delta d0 u0 n
       = tau * tau * delta := by
+  unfold displacementCurvature
   have h1 := sep_step_diff tau delta d0 u0 (n + 1)
   have h2 := sep_step_diff tau delta d0 u0 n
   have h3 := vel_step_diff tau delta d0 u0 (n + 1)
@@ -170,9 +174,7 @@ theorem sep_second_diff (tau delta d0 u0 : Rat)
 theorem sep_second_diff_pos_iff
     {tau delta d0 u0 : Rat} (htau : tau ≠ 0)
     (n : Nat) :
-    0 < sepAt tau delta d0 u0 (n + 2)
-      - 2 * sepAt tau delta d0 u0 (n + 1)
-      + sepAt tau delta d0 u0 n
+    0 < displacementCurvature tau delta d0 u0 n
     ↔ 0 < delta := by
   rw [sep_second_diff]
   constructor
@@ -186,9 +188,7 @@ theorem sep_second_diff_pos_iff
 theorem sep_second_diff_eq_zero_iff
     {tau delta d0 u0 : Rat} (htau : tau ≠ 0)
     (n : Nat) :
-    sepAt tau delta d0 u0 (n + 2)
-      - 2 * sepAt tau delta d0 u0 (n + 1)
-      + sepAt tau delta d0 u0 n = 0
+    displacementCurvature tau delta d0 u0 n = 0
     ↔ delta = 0 := by
   rw [sep_second_diff]
   constructor
@@ -354,9 +354,7 @@ theorem delta_of_vel_step
 theorem delta_of_second_diff
     {tau delta d0 u0 : Rat} (htau : tau ≠ 0)
     (n : Nat) :
-    delta = (sepAt tau delta d0 u0 (n + 2)
-      - 2 * sepAt tau delta d0 u0 (n + 1)
-      + sepAt tau delta d0 u0 n) / (tau * tau) := by
+    delta = (displacementCurvature tau delta d0 u0 n) / (tau * tau) := by
   rw [sep_second_diff]
   grind
 
@@ -433,13 +431,9 @@ theorem pair_step_curvature
     ∧ sepAt tau delta d0 u0 (n + 1)
       - sepAt tau delta d0 u0 n
       = tau * velAt tau delta d0 u0 (n + 1)
-    ∧ sepAt tau delta d0 u0 (n + 2)
-      - 2 * sepAt tau delta d0 u0 (n + 1)
-      + sepAt tau delta d0 u0 n
+    ∧ displacementCurvature tau delta d0 u0 n
       = tau * tau * delta
-    ∧ (0 < sepAt tau delta d0 u0 (n + 2)
-        - 2 * sepAt tau delta d0 u0 (n + 1)
-        + sepAt tau delta d0 u0 n
+    ∧ (0 < displacementCurvature tau delta d0 u0 n
       ↔ 0 < delta)
     ∧ pairStepInv tau delta
         (pairStep tau delta (d0, u0)) = (d0, u0) := by
@@ -478,8 +472,8 @@ theorem closed_form_pair_evolution
 
 /-- Main: exact invariants of the discrete fall.
 Modified energy is conserved at every step and the
-velocity readout identifies the differential
-acceleration exactly. -/
+signed displacement second difference identifies the differential
+acceleration exactly at nonzero step size. -/
 theorem modified_energy_invariant
     {tau delta d0 u0 : Rat} (htau : tau ≠ 0)
     (n : Nat) :
@@ -488,10 +482,85 @@ theorem modified_energy_invariant
     ∧ energyAt tau delta d0 u0 (n + 1)
       = energyAt tau delta d0 u0 n
     ∧ velAt tau delta d0 u0 n - n * tau * delta = u0
-    ∧ delta = (sepAt tau delta d0 u0 (n + 2)
-        - 2 * sepAt tau delta d0 u0 (n + 1)
-        + sepAt tau delta d0 u0 n) / (tau * tau) := by
+    ∧ delta = (displacementCurvature tau delta d0 u0 n) / (tau * tau) := by
   refine ⟨energyAt_invariant tau delta d0 u0 n,
     energyAt_step tau delta d0 u0 n,
     momentum_invariant tau delta d0 u0 n,
     delta_of_second_diff htau n⟩
+
+/-! ## Stability with a linear restoring force
+
+The model declares the acceleration at signed displacement `d` to be
+`-stiffness * d`. Each update changes the relative velocity using this
+current acceleration and then drifts with the updated velocity.
+-/
+
+/-- Kick–drift update for a linear restoring acceleration, with displacement first
+and velocity second. -/
+@[expose] def restoringStep (tau stiffness : Rat) (state : Rat × Rat) : Rat × Rat :=
+  let velocity := state.2 - tau * stiffness * state.1
+  (state.1 + tau * velocity, velocity)
+
+/-- The iterates of the restoring-force update with a fixed stiffness and step size. -/
+@[expose] def restoringOrbit (tau stiffness : Rat) (initial : Rat × Rat) : Nat → Rat × Rat
+  | 0 => initial
+  | n + 1 => restoringStep tau stiffness (restoringOrbit tau stiffness initial n)
+
+/-- The quadratic energy conserved exactly by the restoring kick–drift update. -/
+@[expose] def restoringEnergy (tau stiffness : Rat) (state : Rat × Rat) : Rat :=
+  state.2 ^ 2 + stiffness * state.1 ^ 2 - tau * stiffness * state.1 * state.2
+
+private theorem restoringEnergy_step (tau stiffness : Rat) (state : Rat × Rat) :
+    restoringEnergy tau stiffness (restoringStep tau stiffness state) =
+      restoringEnergy tau stiffness state := by
+  rcases state with ⟨displacement, velocity⟩
+  simp only [restoringEnergy, restoringStep]
+  grind
+
+private theorem restoringEnergy_orbit (tau stiffness : Rat) (initial : Rat × Rat) (n : Nat) :
+    restoringEnergy tau stiffness (restoringOrbit tau stiffness initial n) =
+      restoringEnergy tau stiffness initial := by
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    change restoringEnergy tau stiffness (restoringStep tau stiffness
+      (restoringOrbit tau stiffness initial k)) = _
+    rw [restoringEnergy_step, ih]
+
+private theorem restoringEnergy_controls_state {tau stiffness : Rat}
+    (hstiffness : 0 < stiffness) (state : Rat × Rat) :
+    state.1 ^ 2 * (stiffness * (1 - tau * tau * stiffness / 4)) ≤
+      restoringEnergy tau stiffness state ∧
+    state.2 ^ 2 * (1 - tau * tau * stiffness / 4) ≤ restoringEnergy tau stiffness state := by
+  rcases state with ⟨displacement, velocity⟩
+  simp only [restoringEnergy]
+  constructor
+  · have h := sq_nonneg (velocity - tau * stiffness * displacement / 2)
+    grind
+  · have h := Rat.mul_nonneg (show 0 ≤ stiffness by grind)
+      (sq_nonneg (displacement - tau * velocity / 2))
+    grind
+
+/-- With positive stiffness and `tau² * stiffness < 4`, the restoring-force orbit
+preserves its quadratic energy and both displacement and velocity stay bounded
+at every step by the initial energy and the positive stability margin. -/
+theorem restoring_force_stability {tau stiffness : Rat}
+    (hstiffness : 0 < stiffness) (hstep : tau * tau * stiffness < 4)
+    (initial : Rat × Rat) (n : Nat) :
+    restoringEnergy tau stiffness (restoringOrbit tau stiffness initial n) =
+      restoringEnergy tau stiffness initial ∧
+    (restoringOrbit tau stiffness initial n).1 ^ 2 ≤ restoringEnergy tau stiffness initial /
+      (stiffness * (1 - tau * tau * stiffness / 4)) ∧
+    (restoringOrbit tau stiffness initial n).2 ^ 2 ≤ restoringEnergy tau stiffness initial /
+      (1 - tau * tau * stiffness / 4) := by
+  have hf : 0 < 1 - tau * tau * stiffness / 4 := by grind
+  have hweighted := Rat.mul_pos hstiffness hf
+  have henergy := restoringEnergy_orbit tau stiffness initial n
+  have ⟨hposition, hvelocity⟩ := restoringEnergy_controls_state (tau := tau) hstiffness
+    (restoringOrbit tau stiffness initial n)
+  rw [henergy] at hposition hvelocity
+  refine ⟨henergy, Rat.not_lt.mp ?_, Rat.not_lt.mp ?_⟩
+  · intro hlt
+    exact (Rat.not_lt.mpr hposition) ((Rat.div_lt_iff hweighted).mp hlt)
+  · intro hlt
+    exact (Rat.not_lt.mpr hvelocity) ((Rat.div_lt_iff hf).mp hlt)

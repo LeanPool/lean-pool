@@ -19,6 +19,11 @@ project:
     domain under their denominator conditions. MICROSCOPE is cited for the
     conventional measurement. Physical realization of the candidate model
     remains open.
+    With a uniform positive field ceiling and a measured ratio separated from zero by more than
+    its error budget, the ratio and curvature error bounds control both reconstructed
+    accelerations at each sample. A separate linear restoring-force kick–drift model preserves a
+    quadratic energy and bounds both state coordinates when stiffness is positive and the step
+    size squared times stiffness is below four.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -162,6 +167,17 @@ status:
       file: "LeanPool/EquivalencePrincipleInterface/Observations.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.physical_readout_reconstruction_error"
+      file: "LeanPool/EquivalencePrincipleInterface/Observations.lean"
+      informal: >-
+        Uniform field ceilings, nonzero steps, a certified ratio separation, and ratio and
+        displacement-curvature error budgets give a pointwise absolute-error bound for both
+        reconstructed accelerations.
+    - declaration: "LeanPool.EquivalencePrincipleInterface.restoring_force_stability"
+      file: "LeanPool/EquivalencePrincipleInterface/Evolution.lean"
+      informal: >-
+        Positive stiffness and step size squared times stiffness below four give a conserved
+        quadratic form and explicit uniform bounds on squared displacement and velocity.
 
 automation:
   methods:

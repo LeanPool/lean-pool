@@ -39,7 +39,9 @@ Main declarations: `LeanPool.EquivalencePrincipleInterface.eotvos_null_condition
   `LeanPool.EquivalencePrincipleInterface.physical_eotvos_unit_couplings_iff`,
   `LeanPool.EquivalencePrincipleInterface.physical_readouts_identify_accelerations`,
   `LeanPool.EquivalencePrincipleInterface.physical_nonzero_readouts_feasible_iff`,
-  `LeanPool.EquivalencePrincipleInterface.physical_zero_readout_feasible_iff`
+  `LeanPool.EquivalencePrincipleInterface.physical_zero_readout_feasible_iff`,
+  `LeanPool.EquivalencePrincipleInterface.physical_readout_reconstruction_error`,
+  `LeanPool.EquivalencePrincipleInterface.restoring_force_stability`
 Tags: mathematical-physics, equivalence-principle, interface, falsification
 MSC: 83C10, 83D05
 -/
@@ -62,4 +64,12 @@ The algebraic drive formulas retain their own denominator hypotheses.
 
 Joseph Bolle's Zenodo record (DOI 10.5281/zenodo.24525538, CC BY 4.0) and
 Greg D. Partin's MIT-licensed C19 foundation supply background context.
+-/
+
+/-!
+With a uniform positive field ceiling and a measured ratio separated from zero by more than its
+error budget, the ratio and curvature error bounds control both reconstructed accelerations at
+each sample. A separate linear restoring-force kick–drift model preserves a quadratic energy and
+bounds both state coordinates when stiffness is positive and the step size squared times
+stiffness is below four.
 -/

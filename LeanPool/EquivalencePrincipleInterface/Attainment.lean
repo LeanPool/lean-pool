@@ -30,55 +30,6 @@ namespace LeanPool.EquivalencePrincipleInterface
 
 public section
 
-/-- Absolute value on `Rat`, by cases on sign. -/
-@[expose] def absR (a : Rat) : Rat :=
-  if 0 ≤ a then a else -a
-
-theorem absR_of_nonneg {a : Rat} (h : 0 ≤ a) :
-    absR a = a := by
-  simp [absR, h]
-
-theorem absR_of_nonpos {a : Rat} (h : a ≤ 0) :
-    absR a = -a := by
-  by_cases h1 : 0 ≤ a
-  · have h2 : a = 0 := by grind
-    rw [h2]
-    simp [absR]
-  · simp [absR, h1]
-
-theorem absR_nonneg (a : Rat) : 0 ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; exact h
-  · rw [absR_of_nonpos (by grind)]; grind
-
-theorem le_absR (a : Rat) : a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]; grind
-
-theorem neg_le_absR (a : Rat) : -a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]; grind
-
-theorem absR_eq_zero_iff {a : Rat} :
-    absR a = 0 ↔ a = 0 := by
-  constructor
-  · intro h
-    have h1 := le_absR a
-    have h2 := neg_le_absR a
-    grind
-  · intro h
-    rw [h, absR_of_nonneg (by grind)]
-
-theorem absR_pos_of_ne {a : Rat} (h : a ≠ 0) :
-    0 < absR a := by
-  have h1 := absR_nonneg a
-  have h2 : absR a ≠ 0 := by
-    intro hc
-    exact h (absR_eq_zero_iff.mp hc)
-  grind
-
 /-! ## Driven differential acceleration -/
 
 /-- Unique differential acceleration attaining a
@@ -95,21 +46,7 @@ theorem driveDelta_attains
       = target := by
   rw [sepAt_closed]
   unfold driveDelta
-  have hn' : (n : Rat) ≠ 0 := by
-    have h := nat_cast_nonneg n
-    by_cases hc : (n : Rat) = 0
-    · exfalso
-      have h2 : n = 0 := by
-        by_cases h3 : n = 0
-        · exact h3
-        · exfalso
-          have h4 : (0:Rat) < n := by
-            cases n with
-            | zero => exact absurd rfl h3
-            | succ k => exact nat_cast_pos_succ k
-          grind
-      omega
-    · exact hc
+  have hn' : (n : Rat) ≠ 0 := fun h => (Nat.ne_of_gt hn) (Rat.natCast_eq_zero_iff.mp h)
   have hn1 : ((n : Rat) + 1) ≠ 0 := by
     have h := nat_cast_nonneg n
     grind
@@ -122,20 +59,7 @@ theorem driveDelta_unique
     delta = driveDelta tau d0 u0 target n := by
   rw [sepAt_closed] at h
   unfold driveDelta
-  have hn' : (n : Rat) ≠ 0 := by
-    by_cases hc : (n : Rat) = 0
-    · exfalso
-      have h2 : n = 0 := by
-        by_cases h3 : n = 0
-        · exact h3
-        · exfalso
-          have h4 : (0:Rat) < n := by
-            cases n with
-            | zero => exact absurd rfl h3
-            | succ k => exact nat_cast_pos_succ k
-          grind
-      omega
-    · exact hc
+  have hn' : (n : Rat) ≠ 0 := fun h => (Nat.ne_of_gt hn) (Rat.natCast_eq_zero_iff.mp h)
   have hn1 : ((n : Rat) + 1) ≠ 0 := by
     have h2 := nat_cast_nonneg n
     grind
@@ -223,20 +147,7 @@ theorem driven_velocity_attains
           - tau * tau * delta * (n * (n + 1) / 2))
           / (n * tau)) n = target := by
   rw [sepAt_closed]
-  have hn' : (n : Rat) ≠ 0 := by
-    by_cases hc : (n : Rat) = 0
-    · exfalso
-      have h2 : n = 0 := by
-        by_cases h3 : n = 0
-        · exact h3
-        · exfalso
-          have h4 : (0:Rat) < n := by
-            cases n with
-            | zero => exact absurd rfl h3
-            | succ k => exact nat_cast_pos_succ k
-          grind
-      omega
-    · exact hc
+  have hn' : (n : Rat) ≠ 0 := fun h => (Nat.ne_of_gt hn) (Rat.natCast_eq_zero_iff.mp h)
   grind
 
 theorem driven_velocity_unique
@@ -247,20 +158,7 @@ theorem driven_velocity_unique
       - tau * tau * delta * (n * (n + 1) / 2))
       / (n * tau) := by
   rw [sepAt_closed] at hEq
-  have hn' : (n : Rat) ≠ 0 := by
-    by_cases hc : (n : Rat) = 0
-    · exfalso
-      have h2 : n = 0 := by
-        by_cases h3 : n = 0
-        · exact h3
-        · exfalso
-          have h4 : (0:Rat) < n := by
-            cases n with
-            | zero => exact absurd rfl h3
-            | succ k => exact nat_cast_pos_succ k
-          grind
-      omega
-    · exact hc
+  have hn' : (n : Rat) ≠ 0 := fun h => (Nat.ne_of_gt hn) (Rat.natCast_eq_zero_iff.mp h)
   grind
 
 theorem target_velocity_delta_unique
@@ -269,30 +167,17 @@ theorem target_velocity_delta_unique
     (hEq : velAt tau delta d0 u0 n = target) :
     delta = (target - u0) / (n * tau) := by
   rw [velAt_closed] at hEq
-  have hn' : (n : Rat) ≠ 0 := by
-    by_cases hc : (n : Rat) = 0
-    · exfalso
-      have h2 : n = 0 := by
-        by_cases h3 : n = 0
-        · exact h3
-        · exfalso
-          have h4 : (0:Rat) < n := by
-            cases n with
-            | zero => exact absurd rfl h3
-            | succ k => exact nat_cast_pos_succ k
-          grind
-      omega
-    · exact hc
+  have hn' : (n : Rat) ≠ 0 := fun h => (Nat.ne_of_gt hn) (Rat.natCast_eq_zero_iff.mp h)
   grind
 
 /-! ## Eventual exceedance -/
 
 theorem sepAt_eventually_gt
-    {tau delta d0 u0 : Rat} (htau : 0 < tau)
+    {tau delta d0 u0 : Rat} (htau : tau ≠ 0)
     (hdelta : 0 < delta) (B : Rat) :
     ∃ n : Nat, B < sepAt tau delta d0 u0 n := by
   obtain ⟨n1, hn1⟩ := exists_nat_gt
-    (2 * (absR (tau * u0) + 1) / (tau * tau * delta))
+    (2 * (Rat.abs (tau * u0) + 1) / (tau * tau * delta))
   obtain ⟨n2, hn2⟩ := exists_nat_gt (B - d0)
   refine ⟨n1 + n2 + 1, ?_⟩
   rw [sepAt_closed]
@@ -311,24 +196,26 @@ theorem sepAt_eventually_gt
     grind
   have hnn := nat_cast_nonneg (n1 + n2 + 1)
   have hprod_pos : (0:Rat) < tau * tau * delta :=
-    Rat.mul_pos (Rat.mul_pos htau htau) hdelta
-  have hquad : 2 * (absR (tau * u0) + 1)
+    Rat.mul_pos (sq_pos_of_ne htau) hdelta
+  have hquad : 2 * (Rat.abs (tau * u0) + 1)
       < tau * tau * delta
         * (((n1 + n2 + 1 : Nat) : Rat) + 1) := by
-    have h3 : 2 * (absR (tau * u0) + 1)
+    have h3 : 2 * (Rat.abs (tau * u0) + 1)
         / (tau * tau * delta)
         < ((n1 + n2 + 1 : Nat) : Rat) + 1 := by
       grind
     rw [Rat.div_lt_iff hprod_pos] at h3
     grind
-  have habs := neg_le_absR (tau * u0)
+  have habs : -(tau * u0) ≤ (tau * u0).abs := by
+    unfold Rat.abs
+    split <;> grind
   have hbound : ((n1 + n2 + 1 : Nat) : Rat)
       ≤ tau * tau * delta
         * ((((n1 + n2 + 1 : Nat) : Rat))
           * (((n1 + n2 + 1 : Nat) : Rat) + 1) / 2)
         + ((n1 + n2 + 1 : Nat) : Rat) * tau * u0 := by
     have h4 : ((n1 + n2 + 1 : Nat) : Rat)
-        * (2 * (absR (tau * u0) + 1))
+        * (2 * (Rat.abs (tau * u0) + 1))
         ≤ ((n1 + n2 + 1 : Nat) : Rat)
           * (tau * tau * delta
             * (((n1 + n2 + 1 : Nat) : Rat) + 1)) :=
@@ -339,7 +226,7 @@ theorem sepAt_eventually_gt
   grind
 
 theorem sepAt_eventually_lt
-    {tau delta d0 u0 : Rat} (htau : 0 < tau)
+    {tau delta d0 u0 : Rat} (htau : tau ≠ 0)
     (hdelta : delta < 0) (B : Rat) :
     ∃ n : Nat, sepAt tau delta d0 u0 n < B := by
   obtain ⟨n, hn⟩ := sepAt_eventually_gt
@@ -367,13 +254,13 @@ theorem velAt_eventually_pos
   grind
 
 theorem sepAt_eventually_pos
-    {tau delta d0 u0 : Rat} (htau : 0 < tau)
+    {tau delta d0 u0 : Rat} (htau : tau ≠ 0)
     (hdelta : 0 < delta) :
     ∃ n : Nat, 0 < sepAt tau delta d0 u0 n :=
   sepAt_eventually_gt htau hdelta 0
 
 theorem sepAt_eventually_neg
-    {tau delta d0 u0 : Rat} (htau : 0 < tau)
+    {tau delta d0 u0 : Rat} (htau : tau ≠ 0)
     (hdelta : delta < 0) :
     ∃ n : Nat, sepAt tau delta d0 u0 n < 0 :=
   sepAt_eventually_lt htau hdelta 0
@@ -399,29 +286,15 @@ theorem rest_meeting_only_at_start
     (h : sepAt tau delta d0 0 n = d0) :
     n = 0 := by
   rw [sepAt_rest_closed] at h
-  have hprod : tau * tau * delta
-      * (n * (n + 1) / 2) = 0 := by grind
-  cases Rat.mul_eq_zero.mp hprod with
-  | inl h2 =>
-    exfalso
-    cases Rat.mul_eq_zero.mp h2 with
-    | inl h3 =>
-      cases Rat.mul_eq_zero.mp h3 with
-      | inl h4 => exact htau h4
-      | inr h4 => exact htau h4
-    | inr h3 => exact hdelta h3
-  | inr h2 =>
-    by_cases hn : n = 0
-    · exact hn
-    · exfalso
-      have hn' : (0:Rat) < n := by
-        cases n with
-        | zero => exact absurd rfl hn
-        | succ k => exact nat_cast_pos_succ k
-      have h3 : (0:Rat) < n * (n + 1) / 2 :=
-        div_pos_of_pos_of_pos
-          (Rat.mul_pos hn' (by grind)) (by grind)
-      grind
+  by_cases hn : n = 0
+  · exact hn
+  · exfalso
+    have hn' : 0 < (n : Rat) := Rat.natCast_pos.mpr (Nat.pos_of_ne_zero hn)
+    have htriangular : (0 : Rat) < n * (n + 1) / 2 :=
+      div_pos_of_pos_of_pos (Rat.mul_pos hn' (by grind)) (by grind)
+    have hproduct : tau * tau * delta * (n * (n + 1) / 2) = 0 := by grind
+    simp only [Rat.mul_eq_zero] at hproduct
+    grind
 
 theorem null_drift_eventually_gt
     {tau d0 u0 : Rat} (htau : 0 < tau)
@@ -444,45 +317,24 @@ theorem sep_deviation_from_null
   grind
 
 theorem sep_deviation_bound
-    {tau delta d0 u0 eps : Rat} (htau : 0 ≤ tau)
-    (hdelta : absR delta ≤ eps) (n : Nat) :
-    absR (sepAt tau delta d0 u0 n
-        - sepAt tau 0 d0 u0 n)
+    {tau delta d0 u0 eps : Rat} (hdelta : delta.abs ≤ eps) (n : Nat) :
+    (sepAt tau delta d0 u0 n - sepAt tau 0 d0 u0 n).abs
       ≤ eps * (tau * tau * (n * (n + 1) / 2)) := by
   rw [sep_deviation_from_null]
+  have hn0 := nat_cast_nonneg n
+  have hfactor : (0 : Rat) ≤ tau * tau * (n * (n + 1) / 2) :=
+    Rat.mul_nonneg (sq_nonneg tau)
+      (div_nonneg_of_nonneg_of_pos (Rat.mul_nonneg hn0 (by grind)) (by grind))
+  have hb := Rat.mul_le_mul_of_nonneg_left hdelta hfactor
   by_cases hd : 0 ≤ delta
-  · rw [absR_of_nonneg hd] at hdelta
-    have hnn : (0:Rat)
-        ≤ tau * tau * (n * (n + 1) / 2) := by
-      apply Rat.mul_nonneg
-      · exact Rat.mul_nonneg htau htau
-      · apply div_nonneg_of_nonneg_of_pos _ (by grind)
-        apply Rat.mul_nonneg (nat_cast_nonneg n)
-        have h2 := nat_cast_nonneg n
-        grind
-    have hprod : (0:Rat)
-        ≤ tau * tau * delta * (n * (n + 1) / 2) := by
-      have h2 := Rat.mul_nonneg hnn hd
-      grind
-    rw [absR_of_nonneg hprod]
-    have h3 := Rat.mul_le_mul_of_nonneg_left hdelta hnn
+  · have hprod := Rat.mul_nonneg hfactor hd
+    rw [Rat.abs_of_nonneg hd] at hb
+    rw [Rat.abs_of_nonneg (by grind)]
     grind
   · have hd' : delta ≤ 0 := by grind
-    rw [absR_of_nonpos hd'] at hdelta
-    have hnn : (0:Rat)
-        ≤ tau * tau * (n * (n + 1) / 2) := by
-      apply Rat.mul_nonneg
-      · exact Rat.mul_nonneg htau htau
-      · apply div_nonneg_of_nonneg_of_pos _ (by grind)
-        apply Rat.mul_nonneg (nat_cast_nonneg n)
-        have h2 := nat_cast_nonneg n
-        grind
-    have hprod : tau * tau * delta
-        * (n * (n + 1) / 2) ≤ 0 := by
-      have h2 := mul_nonpos_of_nonneg_of_nonpos hnn hd'
-      grind
-    rw [absR_of_nonpos hprod]
-    have h3 := Rat.mul_le_mul_of_nonneg_left hdelta hnn
+    have hprod := mul_nonpos_of_nonneg_of_nonpos hfactor hd'
+    rw [Rat.abs_of_nonpos hd'] at hb
+    rw [Rat.abs_of_nonpos (by grind)]
     grind
 
 /-! ## Main declarations: attainment -/
@@ -550,11 +402,11 @@ theorem driven_coupling_attainment
     exact driveHesitance_unique hg hden hden' hEq
 
 /-- Main: eventual exceedance. Nonzero differential
-acceleration eventually exceeds every declared bound
-in its own direction; exact universality from rest
+acceleration at nonzero step size eventually exceeds every declared
+bound in its own direction. Exact universality from rest
 never moves and attains no other target. -/
 theorem eventual_separation_exceedance
-    {tau delta d0 u0 : Rat} (htau : 0 < tau) :
+    {tau delta d0 u0 : Rat} (htau : tau ≠ 0) :
     (∀ B : Rat, 0 < delta
       → ∃ n : Nat, B < sepAt tau delta d0 u0 n)
     ∧ (∀ B : Rat, delta < 0

@@ -76,8 +76,8 @@ theorem diffAccel_mono_width
 theorem diffAccel_abs_bound_width
     {g sigma H c1 c2 : Rat} (hg : 0 ≤ g)
     (hH : 0 < H) (hs : 0 ≤ sigma) :
-    absR (diffAccel g (hesitance sigma H) c1 c2)
-      ≤ g * absR (c1 - c2) := by
+    Rat.abs (diffAccel g (hesitance sigma H) c1 c2)
+      ≤ g * Rat.abs (c1 - c2) := by
   rw [diffAccel_eq]
   have hh0 := hesitance_nonneg hs hH
   have hh1 := hesitance_lt_one hs hH
@@ -86,7 +86,7 @@ theorem diffAccel_abs_bound_width
         ≤ g * hesitance sigma H * (c1 - c2) :=
       Rat.mul_nonneg
         (Rat.mul_nonneg hg hh0) hc
-    rw [absR_of_nonneg hprod, absR_of_nonneg hc]
+    rw [Rat.abs_of_nonneg hprod, Rat.abs_of_nonneg hc]
     have h2 : g * hesitance sigma H * (c1 - c2)
         ≤ g * (c1 - c2) := by
       have h3 : hesitance sigma H * (c1 - c2)
@@ -101,7 +101,7 @@ theorem diffAccel_abs_bound_width
         ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos
         (Rat.mul_nonneg hg hh0) hc'
-    rw [absR_of_nonpos hprod, absR_of_nonpos hc']
+    rw [Rat.abs_of_nonpos hprod, Rat.abs_of_nonpos hc']
     have h2 : g * -(c1 - c2)
         - -(g * hesitance sigma H * (c1 - c2))
         = g * (1 - hesitance sigma H) * -(c1 - c2) := by
@@ -190,41 +190,16 @@ theorem field_scale_diff_eotvos
   ⟨diffAccel_field_scale g h c1 c2 t,
     eotvos_field_cancel hg ht⟩
 
-theorem diffAccel_field_ratio_regime
-    {g1 g2 h c1 c2 : Rat} (hg2 : g2 ≠ 0)
-    (hh : h ≠ 0) (hc : c1 ≠ c2) :
-    diffAccel g1 h c1 c2 / diffAccel g2 h c1 c2
-      = g1 / g2 :=
-  diffAccel_field_ratio hg2 hh hc
-
 /-! ## Sign and curvature regimes -/
 
 theorem curvature_sign_regimes
-    {tau delta d0 u0 : Rat} (htau : 0 < tau)
-    (n : Nat) :
-    (0 < delta
-      → 0 < sepAt tau delta d0 u0 (n + 2)
-          - 2 * sepAt tau delta d0 u0 (n + 1)
-          + sepAt tau delta d0 u0 n)
-    ∧ (delta < 0
-      → sepAt tau delta d0 u0 (n + 2)
-          - 2 * sepAt tau delta d0 u0 (n + 1)
-          + sepAt tau delta d0 u0 n < 0)
-    ∧ (delta = 0
-      → sepAt tau delta d0 u0 (n + 2)
-          - 2 * sepAt tau delta d0 u0 (n + 1)
-          + sepAt tau delta d0 u0 n = 0) := by
+    {tau delta d0 u0 : Rat} (htau : tau ≠ 0) (n : Nat) :
+    (0 < delta → 0 < displacementCurvature tau delta d0 u0 n) ∧
+    (delta < 0 → displacementCurvature tau delta d0 u0 n < 0) ∧
+    (delta = 0 → displacementCurvature tau delta d0 u0 n = 0) := by
   rw [sep_second_diff]
-  refine ⟨?_, ?_, ?_⟩
-  · intro hdelta
-    exact Rat.mul_pos
-      (Rat.mul_pos htau htau) hdelta
-  · intro hdelta
-    exact mul_neg_of_pos_of_neg
-      (Rat.mul_pos htau htau) hdelta
-  · intro hdelta
-    rw [hdelta]
-    grind
+  have hsq := sq_pos_of_ne htau
+  exact ⟨Rat.mul_pos hsq, mul_neg_of_pos_of_neg hsq, fun h => by simp [h]⟩
 
 theorem velocity_sign_regimes
     {tau delta d0 u0 : Rat} (htau : 0 < tau)
@@ -252,7 +227,7 @@ theorem eotvos_lt_one_of_unit_couplings
     {g h c1 c2 : Rat} (hg : g ≠ 0)
     (hh0 : 0 ≤ h) (hh1 : h < 1)
     (hc1 : 0 ≤ c1) (hc1' : c1 ≤ 1)
-    (hc2 : 0 ≤ c2) (_hc2' : c2 ≤ 1) :
+    (hc2 : 0 ≤ c2) :
     eotvos g h c1 c2 < 1 := by
   rw [eotvos_formula hg]
   have hden : (0:Rat) < 2 + h * (c1 + c2) := by
@@ -269,11 +244,11 @@ theorem eotvos_lt_one_of_unit_couplings
 theorem eotvos_gt_neg_one_of_unit_couplings
     {g h c1 c2 : Rat} (hg : g ≠ 0)
     (hh0 : 0 ≤ h) (hh1 : h < 1)
-    (hc1 : 0 ≤ c1) (hc1' : c1 ≤ 1)
+    (hc1 : 0 ≤ c1)
     (hc2 : 0 ≤ c2) (hc2' : c2 ≤ 1) :
     -1 < eotvos g h c1 c2 := by
   have hswap := eotvos_lt_one_of_unit_couplings hg
-    hh0 hh1 hc2 hc2' hc1 hc1'
+    hh0 hh1 hc2 hc2' hc1
   rw [eotvos_swap hg] at hswap
   grind
 
@@ -282,15 +257,15 @@ theorem eotvos_abs_lt_one_of_unit_couplings
     (hh0 : 0 ≤ h) (hh1 : h < 1)
     (hc1 : 0 ≤ c1) (hc1' : c1 ≤ 1)
     (hc2 : 0 ≤ c2) (hc2' : c2 ≤ 1) :
-    absR (eotvos g h c1 c2) < 1 := by
+    Rat.abs (eotvos g h c1 c2) < 1 := by
   have h1 := eotvos_lt_one_of_unit_couplings hg
-    hh0 hh1 hc1 hc1' hc2 hc2'
+    hh0 hh1 hc1 hc1' hc2
   have h2 := eotvos_gt_neg_one_of_unit_couplings hg
-    hh0 hh1 hc1 hc1' hc2 hc2'
+    hh0 hh1 hc1 hc2 hc2'
   by_cases hc : 0 ≤ eotvos g h c1 c2
-  · rw [absR_of_nonneg hc]
+  · rw [Rat.abs_of_nonneg hc]
     exact h1
-  · rw [absR_of_nonpos (by grind)]
+  · rw [Rat.abs_of_nonpos (by grind)]
     grind
 
 theorem eotvos_lt_hesitance_gap
@@ -378,13 +353,13 @@ theorem eotvos_bound_saturation
     (hc : c2 < c1) (hsum : 0 < c1 + c2)
     (hc1 : 0 ≤ c1) (hc1' : c1 ≤ 1)
     (hc2 : 0 ≤ c2) (hc2' : c2 ≤ 1) :
-    absR (eotvos g (hesitance sigma H) c1 c2) < 1
+    Rat.abs (eotvos g (hesitance sigma H) c1 c2) < 1
     ∧ eotvos g (hesitance sigma H) c1 c2
       < hesitance sigma H * (c1 - c2)
     ∧ eotvos g (hesitance sigma H) c1 c2
       < 2 * (c1 - c2) / (c1 + c2)
-    ∧ absR (diffAccel g (hesitance sigma H) c1 c2)
-      ≤ g * absR (c1 - c2)
+    ∧ Rat.abs (diffAccel g (hesitance sigma H) c1 c2)
+      ≤ g * Rat.abs (c1 - c2)
     ∧ 0 < eotvos g (hesitance sigma H) c1 c2 := by
   have hg' : g ≠ 0 := by grind
   have hh0 := hesitance_nonneg (sigma := sigma)

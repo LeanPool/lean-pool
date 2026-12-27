@@ -109,20 +109,7 @@ theorem rest_deviation_ratio
         / (sepAt tau delta d0 0 m - d0)
       = (n * (n + 1)) / (m * (m + 1)) := by
   rw [sepAt_rest_closed, sepAt_rest_closed]
-  have hm' : (m : Rat) ≠ 0 := by
-    by_cases hc : (m : Rat) = 0
-    · exfalso
-      have h2 : m = 0 := by
-        by_cases h3 : m = 0
-        · exact h3
-        · exfalso
-          have h4 : (0:Rat) < m := by
-            cases m with
-            | zero => exact absurd rfl h3
-            | succ k => exact nat_cast_pos_succ k
-          grind
-      omega
-    · exact hc
+  have hm' : (m : Rat) ≠ 0 := fun h => (Nat.ne_of_gt hm) (Rat.natCast_eq_zero_iff.mp h)
   have hm1 : ((m : Rat) + 1) ≠ 0 := by
     have h2 := nat_cast_nonneg m
     grind
@@ -138,19 +125,11 @@ theorem kill_null_shape
 
 theorem kill_curvature_shape
     {tau g sigma H c1 c2 d0 u0 : Rat}
-    (htau : 0 < tau) (hg : 0 < g)
+    (htau : tau ≠ 0) (hg : 0 < g)
     (hH : 0 < H) (hs : 0 < sigma) (n : Nat) :
-    0 < sepAt tau
-          (diffAccel g (hesitance sigma H) c1 c2)
-          d0 u0 (n + 2)
-        - 2 * sepAt tau
-            (diffAccel g (hesitance sigma H) c1 c2)
-            d0 u0 (n + 1)
-        + sepAt tau
-            (diffAccel g (hesitance sigma H) c1 c2)
-            d0 u0 n
-    ↔ c2 < c1 := by
-  rw [sep_second_diff_pos_iff (by grind)]
+    0 < displacementCurvature tau (diffAccel g (hesitance sigma H) c1 c2) d0 u0 n
+      ↔ c2 < c1 := by
+  rw [sep_second_diff_pos_iff htau]
   exact diffAccel_pos_iff hg (hesitance_pos hs hH)
 
 theorem kill_field_shape
@@ -209,21 +188,13 @@ field cancellation, and quadratic step growth of the
 deviation from null. Mismatch kills, no refit. -/
 theorem falsification_kill_criteria
     {tau g sigma H c1 c2 c3 d0 u0 : Rat}
-    (htau : 0 < tau) (hg : 0 < g)
+    (htau : tau ≠ 0) (hg : 0 < g)
     (hH : 0 < H) (hs : 0 < sigma)
     (hden : 0 < 2 + hesitance sigma H * (c1 + c2))
     (n : Nat) :
     (eotvos g (hesitance sigma H) c1 c2 = 0
       ↔ sigma = 0 ∨ c1 = c2)
-    ∧ (0 < sepAt tau
-            (diffAccel g (hesitance sigma H) c1 c2)
-            d0 u0 (n + 2)
-          - 2 * sepAt tau
-              (diffAccel g (hesitance sigma H) c1 c2)
-              d0 u0 (n + 1)
-          + sepAt tau
-              (diffAccel g (hesitance sigma H) c1 c2)
-              d0 u0 n
+    ∧ (0 < displacementCurvature tau (diffAccel g (hesitance sigma H) c1 c2) d0 u0 n
       ↔ c2 < c1)
     ∧ diffAccel g (hesitance sigma H) c1 c2
         + diffAccel g (hesitance sigma H) c2 c3
@@ -259,7 +230,7 @@ magnitude at unit couplings, and the product
 obstruction. Candidate only. -/
 theorem capstone_equivalence_principle_interface
     {tau g sigma H c1 c2 d0 u0 target : Rat}
-    (htau : 0 < tau) (hg : 0 < g)
+    (htau : tau ≠ 0) (hg : 0 < g)
     (hH : 0 < H) (hs : 0 < sigma)
     (hc : c2 < c1) (hsum : 0 < c1 + c2)
     (hc1 : 0 ≤ c1) (hc1' : c1 ≤ 1)
@@ -284,7 +255,7 @@ theorem capstone_equivalence_principle_interface
         B < sepAt tau
           (diffAccel g (hesitance sigma H) c1 c2)
           d0 u0 m)
-    ∧ absR (eotvos g (hesitance sigma H) c1 c2) < 1
+    ∧ Rat.abs (eotvos g (hesitance sigma H) c1 c2) < 1
     ∧ diffAccel 2 (1 / 2) 1 0 = diffAccel 1 1 1 0 := by
   have hg' : g ≠ 0 := by grind
   have hh : hesitance sigma H ≠ 0 := by
@@ -298,7 +269,7 @@ theorem capstone_equivalence_principle_interface
       (hesitance_pos hs hH)).mpr hc
   refine ⟨(width_zero_universality g H c1 c2 hg').1,
     ?_, sepAt_closed tau _ d0 u0 n,
-    driven_coupling_attains hg' hh (by grind) hn,
+    driven_coupling_attains hg' hh htau hn,
     ?_,
     (eotvos_bound_saturation hg hH hs hc hsum
       hc1 hc1' hc2 hc2').1,

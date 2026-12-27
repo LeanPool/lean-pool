@@ -6,6 +6,8 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import LeanPool.ScaleBridge.Impedance
+
 /-! # Equivalence principle interface: composition-dependent fall
 
 Candidate model only. Claims only what Lean proves.
@@ -55,8 +57,8 @@ distinctly in the card and formalization; Partin is
 not a coauthor and no C19 result is used.
 Background: Joseph Bolle, Zenodo DOI
 10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. Exact `Rat` throughout; no
-square root, floating point, or Mathlib.
+this Apache-2.0 source. The rational width and normalized-difference
+identities reuse ScaleBridge.
 -/
 
 namespace LeanPool.EquivalencePrincipleInterface
@@ -97,22 +99,12 @@ theorem mul_neg_of_neg_of_pos
   grind
 
 theorem pos_of_mul_pos_left
-    {a b : Rat} (ha : 0 < a) (h : 0 < a * b) : 0 < b := by
-  by_cases hb : 0 < b
-  · exact hb
-  · exfalso
-    have h2 := mul_nonpos_of_nonneg_of_nonpos
-      (show (0 : Rat) ≤ a by grind) (show b ≤ 0 by grind)
-    grind
+    {a b : Rat} (ha : 0 < a) (h : 0 < a * b) : 0 < b :=
+  (Rat.mul_pos_iff_of_pos_left ha).mp h
 
 theorem pos_of_mul_pos_right
-    {a b : Rat} (hb : 0 < b) (h : 0 < a * b) : 0 < a := by
-  by_cases ha : 0 < a
-  · exact ha
-  · exfalso
-    have h2 := mul_nonpos_of_nonneg_of_nonpos
-      (show (0 : Rat) ≤ b by grind) (show a ≤ 0 by grind)
-    grind
+    {a b : Rat} (hb : 0 < b) (h : 0 < a * b) : 0 < a :=
+  (Rat.mul_pos_iff_of_pos_right hb).mp h
 
 theorem div_pos_of_pos_of_pos
     {a b : Rat} (ha : 0 < a) (hb : 0 < b) : 0 < a / b := by
@@ -202,20 +194,10 @@ theorem div_eq_div_iff_pos
         have h6 := (div_lt_div_iff_pos hd hb).mp h5
         grind
 
-theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [h]; grind
+theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := Rat.natCast_nonneg
 
-theorem nat_cast_pos_succ (n : Nat) :
-    (0 : Rat) < ((n + 1 : Nat) : Rat) := by
-  have h : (((n + 1 : Nat)) : Rat) = (n : Rat) + 1 := by
-    simp
-  have h2 := nat_cast_nonneg n
-  grind
+theorem nat_cast_pos_succ (n : Nat) : (0 : Rat) < ((n + 1 : Nat) : Rat) :=
+  Rat.natCast_pos.mpr (Nat.succ_pos n)
 
 theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
   by_cases hx : x < 1
@@ -254,10 +236,21 @@ theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
 theorem hesitance_unfold (sigma H : Rat) :
     hesitance sigma H = sigma / (H + sigma) := rfl
 
+private theorem hesitance_eq_sub_atten {sigma H : Rat} (hH : 0 < H)
+    (hs : 0 ≤ sigma) : hesitance sigma H = 1 - ScaleBridge.atten (sigma / H) := by
+  unfold hesitance ScaleBridge.atten
+  have hn : H ≠ 0 := by grind
+  have hsum : H + sigma ≠ 0 := by grind
+  have hratio : 1 + sigma / H = (H + sigma) / H := by grind
+  rw [hratio]
+  grind
+
 theorem hesitance_nonneg
     {sigma H : Rat} (hs : 0 ≤ sigma) (hH : 0 < H) :
-    0 ≤ hesitance sigma H :=
-  div_nonneg_of_nonneg_of_pos hs (by grind)
+    0 ≤ hesitance sigma H := by
+  rw [hesitance_eq_sub_atten hH hs]
+  have attenuation := ScaleBridge.atten_le_one (div_nonneg_of_nonneg_of_pos hs hH)
+  grind
 
 theorem hesitance_pos
     {sigma H : Rat} (hs : 0 < sigma) (hH : 0 < H) :
@@ -266,8 +259,10 @@ theorem hesitance_pos
 
 theorem hesitance_lt_one
     {sigma H : Rat} (hs : 0 ≤ sigma) (hH : 0 < H) :
-    hesitance sigma H < 1 :=
-  div_lt_one_of_lt_of_pos (by grind) (by grind)
+    hesitance sigma H < 1 := by
+  rw [hesitance_eq_sub_atten hH hs]
+  have attenuation := ScaleBridge.atten_pos (div_nonneg_of_nonneg_of_pos hs hH)
+  grind
 
 theorem hesitance_le_one
     {sigma H : Rat} (hs : 0 ≤ sigma) (hH : 0 < H) :
@@ -314,10 +309,10 @@ theorem hesitance_mono_width
     {s1 s2 H : Rat} (hH : 0 < H)
     (h1 : 0 ≤ s1) (h : s1 < s2) :
     hesitance s1 H < hesitance s2 H := by
-  unfold hesitance
-  rw [div_lt_div_iff_pos (by grind) (by grind)]
-  have hprod : 0 < H * (s2 - s1) :=
-    Rat.mul_pos hH (by grind)
+  rw [hesitance_eq_sub_atten hH h1, hesitance_eq_sub_atten hH (by grind : 0 ≤ s2)]
+  have ratio : s1 / H < s2 / H :=
+    (div_lt_div_iff_pos hH hH).mpr ((Rat.mul_lt_mul_right hH).mpr h)
+  have attenuation := ScaleBridge.atten_strict_anti (div_nonneg_of_nonneg_of_pos h1 hH) ratio
   grind
 
 theorem hesitance_le_mono_width
@@ -349,10 +344,13 @@ theorem width_eq_of_hesitance
     {sigma H : Rat} (hH : 0 < H) (hs : 0 ≤ sigma) :
     sigma = H * hesitance sigma H
       / (1 - hesitance sigma H) := by
-  rw [one_sub_hesitance hH hs]
-  unfold hesitance
-  have hne1 : H + sigma ≠ 0 := by grind
-  have hne2 : H ≠ 0 := by grind
+  have inverse := ScaleBridge.loadOfAtten_atten (div_nonneg_of_nonneg_of_pos hs hH)
+  unfold ScaleBridge.loadOfAtten at inverse
+  have complement : 1 - hesitance sigma H = ScaleBridge.atten (sigma / H) := by
+    rw [hesitance_eq_sub_atten hH hs]
+    grind
+  have hn : H ≠ 0 := by grind
+  rw [complement, hesitance_eq_sub_atten hH hs]
   grind
 
 theorem hesitance_of_width_ratio
@@ -374,7 +372,10 @@ theorem hesitance_scale_invariant
     {sigma H t : Rat} (ht : t ≠ 0) :
     hesitance (t * sigma) (t * H) = hesitance sigma H := by
   unfold hesitance
-  grind
+  rw [show t * H + t * sigma = t * (H + sigma) by grind]
+  by_cases hn : H + sigma = 0
+  · simp [hn, Rat.div_def]
+  · exact ScaleBridge.ratio_scale_invariant ht hn
 
 theorem hesitance_lt_half_iff
     {sigma H : Rat} (hH : 0 < H) (hs : 0 ≤ sigma) :
@@ -678,14 +679,21 @@ theorem eotvos_formula
   unfold eotvos accel
   grind
 
+private theorem eotvos_eq_double_normalized_difference (g h c1 c2 : Rat) :
+    eotvos g h c1 c2 = 2 * ScaleBridge.bounceOfPair (accel g h c1) (accel g h c2) := by
+  unfold eotvos ScaleBridge.bounceOfPair
+  grind
+
 theorem eotvos_field_cancel
     {g h c1 c2 t : Rat} (hg : g ≠ 0) (ht : t ≠ 0) :
     eotvos (t * g) h c1 c2 = eotvos g h c1 c2 := by
-  rw [eotvos_formula (by
-    intro hc
-    cases Rat.mul_eq_zero.mp hc with
-    | inl h2 => exact ht h2
-    | inr h2 => exact hg h2), eotvos_formula hg]
+  by_cases hsum : accel g h c1 + accel g h c2 ≠ 0
+  · have rescale (c : Rat) : accel (t * g) h c = t * accel g h c := by
+      unfold accel
+      grind
+    rw [eotvos_eq_double_normalized_difference, eotvos_eq_double_normalized_difference,
+      rescale c1, rescale c2, ScaleBridge.bounceOfPair_scale_invariant ht hsum]
+  · rw [eotvos_formula (by grind : t * g ≠ 0), eotvos_formula hg]
 
 theorem eotvos_zero_hesitance
     {g c1 c2 : Rat} (hg : g ≠ 0) :

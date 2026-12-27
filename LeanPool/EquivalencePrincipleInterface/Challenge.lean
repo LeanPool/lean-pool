@@ -24,9 +24,9 @@ open LeanPool.EquivalencePrincipleInterface
 challenge_pair
 
 public theorem eotvos_null_condition_challenge :
-    ∀ {g sigma H c1 c2 : Rat} (_ : 0 < g)
-    (_ : 0 < H) (_ : 0 ≤ sigma)
-    (_ : 0 < 2 + hesitance sigma H * (c1 + c2)),
+    ∀ {g sigma H c1 c2 : Rat} (_hg : 0 < g)
+    (_hH : 0 < H) (_hs : 0 ≤ sigma)
+    (_hden : 0 < 2 + hesitance sigma H * (c1 + c2)),
     (eotvos g (hesitance sigma H) c1 c2 = 0
       ↔ sigma = 0 ∨ c1 = c2)
     ∧ (0 < eotvos g (hesitance sigma H) c1 c2
@@ -34,10 +34,11 @@ public theorem eotvos_null_condition_challenge :
     ∧ (eotvos g (hesitance sigma H) c1 c2 < 0
       ↔ 0 < sigma ∧ c1 < c2)
     ∧ diffAccel g (hesitance sigma H) c1 c2
-      = g * hesitance sigma H * (c1 - c2) := sorry
+      = g * hesitance sigma H * (c1 - c2) :=
+  sorry
 
 public theorem hesitance_width_identification_challenge :
-    ∀ {sigma H : Rat} (_ : 0 < H) (_ : 0 ≤ sigma),
+    ∀ {sigma H : Rat} (_hH : 0 < H) (_hs : 0 ≤ sigma),
     0 ≤ hesitance sigma H
     ∧ hesitance sigma H < 1
     ∧ sigma = H * hesitance sigma H
@@ -47,13 +48,14 @@ public theorem hesitance_width_identification_challenge :
     ∧ (∀ t : Rat, t ≠ 0
         → hesitance (t * sigma) (t * H)
           = hesitance sigma H)
-    ∧ (hesitance sigma H = 0 ↔ sigma = 0) := sorry
+    ∧ (hesitance sigma H = 0 ↔ sigma = 0) :=
+  sorry
 
 public theorem eotvos_exact_formula_inversion_challenge :
-    ∀ {g h c1 c2 : Rat} (_ : g ≠ 0) (_ : h ≠ 0)
-    (_ : 2 + h * (c1 + c2) ≠ 0)
-    (_ : c2 < c1)
-    (_ : 2 * (c1 - c2)
+    ∀ {g h c1 c2 : Rat} (_hg : g ≠ 0) (_hh : h ≠ 0)
+    (_hden2 : 2 + h * (c1 + c2) ≠ 0)
+    (_hc : c2 < c1)
+    (_hden : 2 * (c1 - c2)
       - eotvos g h c1 c2 * (c1 + c2) ≠ 0),
     eotvos g h c1 c2
       = 2 * h * (c1 - c2) / (2 + h * (c1 + c2))
@@ -67,11 +69,12 @@ public theorem eotvos_exact_formula_inversion_challenge :
     ∧ (∀ h2 : Rat, h < h2
         → 0 < 2 + h * (c1 + c2)
         → 0 < 2 + h2 * (c1 + c2)
-        → eotvos g h c1 c2 < eotvos g h2 c1 c2) := sorry
+        → eotvos g h c1 c2 < eotvos g h2 c1 c2) :=
+  sorry
 
 public theorem three_body_closure_ratios_challenge :
-    ∀ {g h c1 c2 c3 : Rat} (_ : g ≠ 0) (_ : h ≠ 0)
-    (_ : c1 ≠ c3),
+    ∀ {g h c1 c2 c3 : Rat} (_hg : g ≠ 0) (_hh : h ≠ 0)
+    (_hc : c1 ≠ c3),
     diffAccel g h c1 c2 + diffAccel g h c2 c3
       = diffAccel g h c1 c3
     ∧ diffAccel g h c1 c2 / diffAccel g h c1 c3
@@ -80,26 +83,24 @@ public theorem three_body_closure_ratios_challenge :
       = diffAccel g h c1 c3 * (c1 - c2)
     ∧ (∀ t : Rat,
         diffAccel g h (c1 + t) (c2 + t)
-          = diffAccel g h c1 c2) := sorry
+          = diffAccel g h c1 c2) :=
+  sorry
 
 public theorem pair_step_curvature_challenge :
-    ∀ {tau delta d0 u0 : Rat} (_ : tau ≠ 0)
+    ∀ {tau delta d0 u0 : Rat} (_htau : tau ≠ 0)
     (n : Nat),
     velAt tau delta d0 u0 (n + 1)
       - velAt tau delta d0 u0 n = tau * delta
     ∧ sepAt tau delta d0 u0 (n + 1)
       - sepAt tau delta d0 u0 n
       = tau * velAt tau delta d0 u0 (n + 1)
-    ∧ sepAt tau delta d0 u0 (n + 2)
-      - 2 * sepAt tau delta d0 u0 (n + 1)
-      + sepAt tau delta d0 u0 n
+    ∧ displacementCurvature tau delta d0 u0 n
       = tau * tau * delta
-    ∧ (0 < sepAt tau delta d0 u0 (n + 2)
-        - 2 * sepAt tau delta d0 u0 (n + 1)
-        + sepAt tau delta d0 u0 n
+    ∧ (0 < displacementCurvature tau delta d0 u0 n
       ↔ 0 < delta)
     ∧ pairStepInv tau delta
-        (pairStep tau delta (d0, u0)) = (d0, u0) := sorry
+        (pairStep tau delta (d0, u0)) = (d0, u0) :=
+  sorry
 
 public theorem closed_form_pair_evolution_challenge :
     ∀ (tau delta d0 u0 : Rat) (n : Nat),
@@ -115,23 +116,23 @@ public theorem closed_form_pair_evolution_challenge :
         stateAt tau delta d0 u0 (m + n)
           = stateAt tau delta
               (sepAt tau delta d0 u0 m)
-              (velAt tau delta d0 u0 m) n) := sorry
+              (velAt tau delta d0 u0 m) n) :=
+  sorry
 
 public theorem modified_energy_invariant_challenge :
-    ∀ {tau delta d0 u0 : Rat} (_ : tau ≠ 0)
+    ∀ {tau delta d0 u0 : Rat} (_htau : tau ≠ 0)
     (n : Nat),
     energyAt tau delta d0 u0 n
       = u0 * u0 - 2 * delta * d0
     ∧ energyAt tau delta d0 u0 (n + 1)
       = energyAt tau delta d0 u0 n
     ∧ velAt tau delta d0 u0 n - n * tau * delta = u0
-    ∧ delta = (sepAt tau delta d0 u0 (n + 2)
-        - 2 * sepAt tau delta d0 u0 (n + 1)
-        + sepAt tau delta d0 u0 n) / (tau * tau) := sorry
+    ∧ delta = (displacementCurvature tau delta d0 u0 n) / (tau * tau) :=
+  sorry
 
 public theorem driven_separation_attainment_challenge :
-    ∀ {tau d0 u0 target : Rat} (_ : tau ≠ 0)
-    {n : Nat} (_ : 0 < n),
+    ∀ {tau d0 u0 target : Rat} (_htau : tau ≠ 0)
+    {n : Nat} (_hn : 0 < n),
     sepAt tau (driveDelta tau d0 u0 target n) d0 u0 n
       = target
     ∧ (∀ delta : Rat,
@@ -146,14 +147,15 @@ public theorem driven_separation_attainment_challenge :
         sepAt tau delta d0 u n = target
         → u = (target - d0
             - tau * tau * delta * (n * (n + 1) / 2))
-            / (n * tau)) := sorry
+            / (n * tau)) :=
+  sorry
 
 public theorem driven_coupling_attainment_challenge :
     ∀ {g h tau d0 u0 target c1 c2 eta : Rat}
-    (_ : g ≠ 0) (_ : h ≠ 0) (_ : tau ≠ 0)
-    {n : Nat} (_ : 0 < n)
-    (_ : 2 * (c1 - c2) - eta * (c1 + c2) ≠ 0)
-    (_ : 2 + driveHesitance eta c1 c2 * (c1 + c2)
+    (_hg : g ≠ 0) (_hh : h ≠ 0) (_htau : tau ≠ 0)
+    {n : Nat} (_hn : 0 < n)
+    (_hden : 2 * (c1 - c2) - eta * (c1 + c2) ≠ 0)
+    (_hden2 : 2 + driveHesitance eta c1 c2 * (c1 + c2)
       ≠ 0),
     sepAt tau
         (diffAccel g h
@@ -167,21 +169,23 @@ public theorem driven_coupling_attainment_challenge :
     ∧ eotvos g (driveHesitance eta c1 c2) c1 c2 = eta
     ∧ (∀ h' : Rat, 2 + h' * (c1 + c2) ≠ 0
         → eotvos g h' c1 c2 = eta
-        → h' = driveHesitance eta c1 c2) := sorry
+        → h' = driveHesitance eta c1 c2) :=
+  sorry
 
 public theorem eventual_separation_exceedance_challenge :
-    ∀ {tau delta d0 u0 : Rat} (_ : 0 < tau),
+    ∀ {tau delta d0 u0 : Rat} (_htau : tau ≠ 0),
     (∀ B : Rat, 0 < delta
       → ∃ n : Nat, B < sepAt tau delta d0 u0 n)
     ∧ (∀ B : Rat, delta < 0
       → ∃ n : Nat, sepAt tau delta d0 u0 n < B)
     ∧ (∀ n : Nat, sepAt tau 0 d0 0 n = d0)
     ∧ (∀ target : Rat, target ≠ d0 → ∀ n : Nat,
-        sepAt tau 0 d0 0 n ≠ target) := sorry
+        sepAt tau 0 d0 0 n ≠ target) :=
+  sorry
 
 public theorem null_fall_attainment_challenge :
-    ∀ {tau delta d0 u0 : Rat} (_ : 0 < tau)
-    (_ : delta ≠ 0),
+    ∀ {tau delta d0 u0 : Rat} (_htau : 0 < tau)
+    (_hdelta : delta ≠ 0),
     (∀ n : Nat, sepAt tau 0 d0 u0 n
       = d0 + n * tau * u0)
     ∧ (∀ B : Rat, 0 < u0
@@ -190,12 +194,13 @@ public theorem null_fall_attainment_challenge :
       → n = 0)
     ∧ (∀ n : Nat,
         sepAt tau delta d0 u0 n - sepAt tau 0 d0 u0 n
-          = tau * tau * delta * (n * (n + 1) / 2)) := sorry
+          = tau * tau * delta * (n * (n + 1) / 2)) :=
+  sorry
 
 public theorem width_coupling_regimes_challenge :
-    ∀ {g sigma H c1 c2 : Rat} (_ : 0 < g)
-    (_ : 0 < H) (_ : 0 ≤ sigma) (_ : c2 < c1)
-    (_ : ∀ s : Rat, 0 ≤ s
+    ∀ {g sigma H c1 c2 : Rat} (_hg : 0 < g)
+    (_hH : 0 < H) (_hs : 0 ≤ sigma) (_hc : c2 < c1)
+    (_hb : ∀ s : Rat, 0 ≤ s
       → 0 < 2 + hesitance s H * (c1 + c2)),
     eotvos g (hesitance 0 H) c1 c2 = 0
     ∧ eotvos g (hesitance sigma H) c1 c1 = 0
@@ -206,22 +211,24 @@ public theorem width_coupling_regimes_challenge :
       = 2 * hesitance sigma H * c1
     ∧ (∀ s2 : Rat, sigma < s2
         → eotvos g (hesitance sigma H) c1 c2
-          < eotvos g (hesitance s2 H) c1 c2) := sorry
+          < eotvos g (hesitance s2 H) c1 c2) :=
+  sorry
 
 public theorem eotvos_bound_saturation_challenge :
-    ∀ {g sigma H c1 c2 : Rat} (_ : 0 < g)
-    (_ : 0 < H) (_ : 0 < sigma)
-    (_ : c2 < c1) (_ : 0 < c1 + c2)
-    (_ : 0 ≤ c1) (_ : c1 ≤ 1)
-    (_ : 0 ≤ c2) (_ : c2 ≤ 1),
-    absR (eotvos g (hesitance sigma H) c1 c2) < 1
+    ∀ {g sigma H c1 c2 : Rat} (_hg : 0 < g)
+    (_hH : 0 < H) (_hs : 0 < sigma)
+    (_hc : c2 < c1) (_hsum : 0 < c1 + c2)
+    (_hc1 : 0 ≤ c1) (_hc1' : c1 ≤ 1)
+    (_hc2 : 0 ≤ c2) (_hc2' : c2 ≤ 1),
+    Rat.abs (eotvos g (hesitance sigma H) c1 c2) < 1
     ∧ eotvos g (hesitance sigma H) c1 c2
       < hesitance sigma H * (c1 - c2)
     ∧ eotvos g (hesitance sigma H) c1 c2
       < 2 * (c1 - c2) / (c1 + c2)
-    ∧ absR (diffAccel g (hesitance sigma H) c1 c2)
-      ≤ g * absR (c1 - c2)
-    ∧ 0 < eotvos g (hesitance sigma H) c1 c2 := sorry
+    ∧ Rat.abs (diffAccel g (hesitance sigma H) c1 c2)
+      ≤ g * Rat.abs (c1 - c2)
+    ∧ 0 < eotvos g (hesitance sigma H) c1 c2 :=
+  sorry
 
 public theorem readout_obstructions_challenge :
     ∀ (tau d0 u0 : Rat) (n : Nat),
@@ -235,25 +242,18 @@ public theorem readout_obstructions_challenge :
     ∧ eotvos 1 (1 / 2) 1 0 ≠ eotvos 1 (1 / 2) 2 1
     ∧ accel 2 (1 / 2) 0 = accel 1 (1 / 2) 2
     ∧ eotvos 1 (1 / 2) 1 (-1)
-      = eotvos 1 (1 / 4) 2 (-2) := sorry
+      = eotvos 1 (1 / 4) 2 (-2) :=
+  sorry
 
 public theorem falsification_kill_criteria_challenge :
     ∀ {tau g sigma H c1 c2 c3 d0 u0 : Rat}
-    (_ : 0 < tau) (_ : 0 < g)
-    (_ : 0 < H) (_ : 0 < sigma)
-    (_ : 0 < 2 + hesitance sigma H * (c1 + c2))
+    (_htau : tau ≠ 0) (_hg : 0 < g)
+    (_hH : 0 < H) (_hs : 0 < sigma)
+    (_hden : 0 < 2 + hesitance sigma H * (c1 + c2))
     (n : Nat),
     (eotvos g (hesitance sigma H) c1 c2 = 0
       ↔ sigma = 0 ∨ c1 = c2)
-    ∧ (0 < sepAt tau
-            (diffAccel g (hesitance sigma H) c1 c2)
-            d0 u0 (n + 2)
-          - 2 * sepAt tau
-              (diffAccel g (hesitance sigma H) c1 c2)
-              d0 u0 (n + 1)
-          + sepAt tau
-              (diffAccel g (hesitance sigma H) c1 c2)
-              d0 u0 n
+    ∧ (0 < displacementCurvature tau (diffAccel g (hesitance sigma H) c1 c2) d0 u0 n
       ↔ c2 < c1)
     ∧ diffAccel g (hesitance sigma H) c1 c2
         + diffAccel g (hesitance sigma H) c2 c3
@@ -271,16 +271,17 @@ public theorem falsification_kill_criteria_challenge :
                 (diffAccel g (hesitance sigma H) c1 c2)
                 d0 u0 m
               - sepAt tau 0 d0 u0 m)
-            * (n * (n + 1))) := sorry
+            * (n * (n + 1))) :=
+  sorry
 
 public theorem capstone_equivalence_principle_interface_challenge :
     ∀ {tau g sigma H c1 c2 d0 u0 target : Rat}
-    (_ : 0 < tau) (_ : 0 < g)
-    (_ : 0 < H) (_ : 0 < sigma)
-    (_ : c2 < c1) (_ : 0 < c1 + c2)
-    (_ : 0 ≤ c1) (_ : c1 ≤ 1)
-    (_ : 0 ≤ c2) (_ : c2 ≤ 1)
-    {n : Nat} (_ : 0 < n),
+    (_htau : tau ≠ 0) (_hg : 0 < g)
+    (_hH : 0 < H) (_hs : 0 < sigma)
+    (_hc : c2 < c1) (_hsum : 0 < c1 + c2)
+    (_hc1 : 0 ≤ c1) (_hc1' : c1 ≤ 1)
+    (_hc2 : 0 ≤ c2) (_hc2' : c2 ≤ 1)
+    {n : Nat} (_hn : 0 < n),
     eotvos g (hesitance 0 H) c1 c2 = 0
     ∧ 0 < eotvos g (hesitance sigma H) c1 c2
     ∧ sepAt tau
@@ -300,44 +301,80 @@ public theorem capstone_equivalence_principle_interface_challenge :
         B < sepAt tau
           (diffAccel g (hesitance sigma H) c1 c2)
           d0 u0 m)
-    ∧ absR (eotvos g (hesitance sigma H) c1 c2) < 1
-    ∧ diffAccel 2 (1 / 2) 1 0 = diffAccel 1 1 1 0 := sorry
-
+    ∧ Rat.abs (eotvos g (hesitance sigma H) c1 c2) < 1
+    ∧ diffAccel 2 (1 / 2) 1 0 = diffAccel 1 1 1 0 :=
+  sorry
 
 public theorem physical_eotvos_fixed_couplings_iff_challenge :
-    ∀ {g H c1 c2 : Rat}, 0 < g → 0 < H → 0 ≤ c1 → 0 ≤ c2 → ∀ eta : Rat,
-      ((∃ sigma : Rat, 0 ≤ sigma ∧ eotvos g (hesitance sigma H) c1 c2 = eta) ↔
-        (c1 = c2 ∧ eta = 0) ∨
-          (c2 < c1 ∧ 0 ≤ eta ∧ eta < eotvosWidthLimit c1 c2) ∨
-          (c1 < c2 ∧ eotvosWidthLimit c1 c2 < eta ∧ eta ≤ 0)) :=
+    ∀ {g H c1 c2 : Rat} (_hg : 0 < g) (_hH : 0 < H)
+    (_hc1 : 0 ≤ c1) (_hc2 : 0 ≤ c2) (eta : Rat),
+    (∃ sigma : Rat, 0 ≤ sigma ∧ eotvos g (hesitance sigma H) c1 c2 = eta) ↔
+      (c1 = c2 ∧ eta = 0) ∨
+        (c2 < c1 ∧ 0 ≤ eta ∧ eta < eotvosWidthLimit c1 c2) ∨
+        (c1 < c2 ∧ eotvosWidthLimit c1 c2 < eta ∧ eta ≤ 0) :=
   sorry
 
 public theorem physical_eotvos_unit_couplings_iff_challenge :
-    ∀ {g H : Rat}, 0 < g → 0 < H → ∀ eta : Rat,
-      ((∃ sigma c1 c2 : Rat, AdmissiblePair sigma c1 c2 ∧
-        eotvos g (hesitance sigma H) c1 c2 = eta) ↔
-        -(2 / 3 : Rat) < eta ∧ eta < 2 / 3) :=
+    ∀ {g H : Rat} (_hg : 0 < g) (_hH : 0 < H) (eta : Rat),
+    (∃ sigma c1 c2 : Rat, AdmissiblePair sigma c1 c2 ∧ eotvos g (hesitance sigma H) c1 c2 = eta) ↔
+      -(2 / 3 : Rat) < eta ∧ eta < 2 / 3 :=
   sorry
 
 public theorem physical_readouts_identify_accelerations_challenge :
-    ∀ {g H tau d0 u0 sigma c1 c2 eta curvature : Rat},
-      0 < g → 0 < H → tau ≠ 0 → eta ≠ 0 → AdmissiblePair sigma c1 c2 →
-      eotvos g (hesitance sigma H) c1 c2 = eta → ∀ n : Nat,
-        displacementCurvature tau (diffAccel g (hesitance sigma H) c1 c2) d0 u0 n = curvature →
-          (accel g (hesitance sigma H) c1, accel g (hesitance sigma H) c2) =
-            recoveredAccelerations tau eta curvature :=
+    ∀ {g H tau d0 u0 sigma c1 c2 eta curvature : Rat}
+    (_hg : 0 < g) (_hH : 0 < H) (_htau : tau ≠ 0) (_heta : eta ≠ 0)
+    (_hadm : AdmissiblePair sigma c1 c2) (_hreadout : eotvos g (hesitance sigma H) c1 c2 = eta)
+    (n : Nat)
+    (_hcurve : displacementCurvature tau (diffAccel g (hesitance sigma H) c1 c2) d0 u0 n =
+      curvature),
+    (accel g (hesitance sigma H) c1, accel g (hesitance sigma H) c2) =
+      recoveredAccelerations tau eta curvature :=
   sorry
 
 public theorem physical_nonzero_readouts_feasible_iff_challenge :
-    ∀ {g H tau d0 u0 eta curvature : Rat}, 0 < g → 0 < H → tau ≠ 0 → eta ≠ 0 → ∀ n : Nat,
-      (FeasiblePairReadouts g H tau d0 u0 eta curvature n ↔
-        (g ≤ (recoveredAccelerations tau eta curvature).1 ∧
-          (recoveredAccelerations tau eta curvature).1 < 2 * g) ∧
-        (g ≤ (recoveredAccelerations tau eta curvature).2 ∧
-          (recoveredAccelerations tau eta curvature).2 < 2 * g)) :=
+    ∀ {g H tau d0 u0 eta curvature : Rat}
+    (_hg : 0 < g) (_hH : 0 < H) (_htau : tau ≠ 0) (_heta : eta ≠ 0) (n : Nat),
+    FeasiblePairReadouts g H tau d0 u0 eta curvature n ↔
+      (g ≤ (recoveredAccelerations tau eta curvature).1 ∧
+        (recoveredAccelerations tau eta curvature).1 < 2 * g) ∧
+      (g ≤ (recoveredAccelerations tau eta curvature).2 ∧
+        (recoveredAccelerations tau eta curvature).2 < 2 * g) :=
   sorry
 
 public theorem physical_zero_readout_feasible_iff_challenge :
-    ∀ {g H tau d0 u0 curvature : Rat}, 0 < g → 0 < H → ∀ n : Nat,
-      (FeasiblePairReadouts g H tau d0 u0 0 curvature n ↔ curvature = 0) :=
+    ∀ {g H tau d0 u0 curvature : Rat}
+    (_hg : 0 < g) (_hH : 0 < H) (n : Nat),
+    FeasiblePairReadouts g H tau d0 u0 0 curvature n ↔ curvature = 0 :=
+  sorry
+
+public theorem physical_readout_reconstruction_error_challenge :
+    ∀ {g fieldBound H tau d0 u0 sigma c1 c2 measuredRatio measuredCurvature separation
+      ratioError curvatureError : Rat}
+    (_fieldPositive : 0 < g) (_fieldCeiling : g ≤ fieldBound) (_scalePositive : 0 < H)
+    (_stepNonzero : tau ≠ 0) (_admissible : AdmissiblePair sigma c1 c2)
+    (_ratioBudget : ratioError < separation) (_separated : separation ≤ |measuredRatio|)
+    (n : Nat)
+    (_ratioNoise : |measuredRatio - eotvos g (hesitance sigma H) c1 c2| ≤ ratioError)
+    (_curvatureNoise :
+      |measuredCurvature -
+        displacementCurvature tau (diffAccel g (hesitance sigma H) c1 c2) d0 u0 n| ≤
+        curvatureError),
+    |(recoveredAccelerations tau measuredRatio measuredCurvature).1 -
+        accel g (hesitance sigma H) c1| ≤
+      accelerationReconstructionError fieldBound tau separation ratioError curvatureError ∧
+    |(recoveredAccelerations tau measuredRatio measuredCurvature).2 -
+        accel g (hesitance sigma H) c2| ≤
+      accelerationReconstructionError fieldBound tau separation ratioError curvatureError :=
+  sorry
+
+public theorem restoring_force_stability_challenge :
+    ∀ {tau stiffness : Rat}
+    (_hstiffness : 0 < stiffness) (_hstep : tau * tau * stiffness < 4)
+    (initial : Rat × Rat) (n : Nat),
+    restoringEnergy tau stiffness (restoringOrbit tau stiffness initial n) =
+      restoringEnergy tau stiffness initial ∧
+    (restoringOrbit tau stiffness initial n).1 ^ 2 ≤ restoringEnergy tau stiffness initial /
+      (stiffness * (1 - tau * tau * stiffness / 4)) ∧
+    (restoringOrbit tau stiffness initial n).2 ^ 2 ≤ restoringEnergy tau stiffness initial /
+      (1 - tau * tau * stiffness / 4) :=
   sorry
