@@ -1,0 +1,220 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Fixed-point tracking for a width-driven logistic map"
+  description: >-
+    An exact rational model replaces the logistic parameter by R H / (H + σ),
+    with positive R and H and nonnegative width σ. At fixed width, the
+    positive fixed point is locally attracting for effective parameter
+    between one and three and locally repelling above three. Orbits in
+    [0,1] decay below parameter one. At positive ramp step, width samples
+    eventually exceed both thresholds. On a finite ramp
+    segment with uniform local contraction, an orbit starting inside
+    the moving tube remains within it when the step drift fits the
+    contraction margin. Its error has a geometric initial term and an explicit
+    drift term. With R and H
+    known, an ordered fixed-point band 0 < lo ≤ hi < 1 with lo at most the
+    zero-width fixed point gives sharp nonnegative bounds by affine
+    inversion. A width known to produce a readout in that band lies
+    within those bounds. The logistic map follows Robert M. May's
+    classical analysis. The width dependence is a candidate model.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "LogisticFixedPointInterface original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/faf4b7f8f475cdb10dc16d7cda4e1b8e0793f53c/LeanPool/LogisticFixedPointInterface"
+    type: "software"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: "Original pre-review Lean source."
+  - title: "Reviewed LogisticFixedPointInterface Lean revision"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/blob/d4cb8c4311ee6ed45b76ffab5297b93520cdf0ab/LeanPool/LogisticFixedPointInterface/Evolution.lean"
+    type: "software"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: "The review revision introducing width_ramp_tracks_fixed_point, proved by Codex."
+  - title: "ColdFrontMeasured attenuation formalization"
+    id: "https://github.com/LeanPool/lean-pool/blob/c3b854b650bec2483ae0636f910387cc20a8a0ad/LeanPool/ColdFrontMeasured/Attenuation.lean"
+    type: "software"
+    relationship: "adapts"
+    note: >-
+      The single-readout width obstruction and unique attainment are
+      derived by rescaling the pooled attenuation results.
+  - title: "Mathlib discrete Grönwall inequality"
+    id: "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/ODE/DiscreteGronwall.lean"
+    type: "software"
+    relationship: "background"
+    note: >-
+      The geometric error estimate is the constant-rate case of
+      discrete_gronwall_prod_general. The logistic proof establishes
+      the moving-tube invariance and computes its per-step drift.
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this Apache-2.0
+      Lean source by Joe Bolle with Kai. Context only; no main-
+      paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor, no C19
+      result is used.
+  - title: "Simple mathematical models with very complicated dynamics"
+    authors: ["Robert M. May"]
+    id: "https://doi.org/10.1038/261459a0"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Nature 261 (1976), 459–467. Classical logistic recurrence and
+      fixed-point analysis. The width dependence and orbit tracking
+      estimate concern the candidate model in this project.
+
+classification:
+  msc2020: ["37E05", "92D25"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Sharp parameter, scale, width, targets, interval
+    bounds, ramp starts and steps, scaling, tolerance, and basin
+    data are declared inputs; no values are assigned and no data
+    is invented. The classical relation is the logistic map. The
+    width-dependent parameter is a candidate model. The static
+    attainment and identifiability claims reuse pooled attenuation,
+    and the moving-orbit theorem is the dynamic contribution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.LogisticFixedPointInterface.logistic_profile_exact"
+      file: "LeanPool/LogisticFixedPointInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.regime_exact"
+      file: "LeanPool/LogisticFixedPointInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.width_stabilizes_then_extinguishes"
+      file: "LeanPool/LogisticFixedPointInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.cross_readout_consistency"
+      file: "LeanPool/LogisticFixedPointInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.width_identification"
+      file: "LeanPool/LogisticFixedPointInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.monotonicity_exact"
+      file: "LeanPool/LogisticFixedPointInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.interval_readout_bounds"
+      file: "LeanPool/LogisticFixedPointInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.interval_width_bounds"
+      file: "LeanPool/LogisticFixedPointInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.interval_common_width"
+      file: "LeanPool/LogisticFixedPointInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.orbit_evolution_exact"
+      file: "LeanPool/LogisticFixedPointInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.width_ramp_evolution"
+      file: "LeanPool/LogisticFixedPointInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.width_ramp_tracks_fixed_point"
+      file: "LeanPool/LogisticFixedPointInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.invariant_and_accumulation"
+      file: "LeanPool/LogisticFixedPointInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.tolerance_attainment"
+      file: "LeanPool/LogisticFixedPointInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.finite_arrival_obstruction"
+      file: "LeanPool/LogisticFixedPointInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.driven_attainment"
+      file: "LeanPool/LogisticFixedPointInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.width_regimes"
+      file: "LeanPool/LogisticFixedPointInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.scaling_regimes"
+      file: "LeanPool/LogisticFixedPointInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.degeneracy_obstruction"
+      file: "LeanPool/LogisticFixedPointInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.falsification_kill_criteria"
+      file: "LeanPool/LogisticFixedPointInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LogisticFixedPointInterface.capstone_logistic_fixed_point_interface"
+      file: "LeanPool/LogisticFixedPointInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the submission. Codex
+    contributed the width-ramp tracking theorem during Lean Pool review.
+    Licenses distinct: this source Apache-2.0, Zenodo background CC
+    BY 4.0, and C19 foundation MIT.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added numbers and
+    no invented data. Exact rational arithmetic throughout, no root
+    and no floating point. The softened parameter is the candidate
+    model being tested, not established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi types
+    with exact binders, under open
+    LeanPool.LogisticFixedPointInterface rather than a namespace.
+    Submission differs from Challenge only in proof terms. Imports
+    lists entry, core, and Submission, excluding Challenge, with
+    the canonical generated header. Branch
+    malahydeal/logistic-fixed-point-interface.

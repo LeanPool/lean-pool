@@ -1,0 +1,190 @@
+slug: logistic-fixed-point-interface
+
+title: "Fixed-point tracking for a width-driven logistic map"
+
+summary: >-
+  An exact rational model replaces the logistic parameter by R H / (H + σ),
+  with positive R and H and nonnegative width σ. At fixed width, the
+  positive fixed point is locally attracting for effective parameter
+  between one and three and locally repelling above three. Orbits in
+  [0,1] decay below parameter one. At positive ramp step, width samples
+  eventually exceed both thresholds. On a finite ramp
+  segment with uniform local contraction, an orbit starting inside
+  the moving tube remains within it when the step drift fits the
+  contraction margin. Its error has a geometric initial term and an explicit
+  drift term. With R and H
+  known, an ordered fixed-point band 0 < lo ≤ hi < 1 with lo at most the
+  zero-width fixed point gives sharp nonnegative bounds by affine
+  inversion. A width known to produce a readout in that band lies
+  within those bounds. The logistic map follows Robert M. May's
+  classical analysis. The width dependence is a candidate model.
+
+branch: mathematical physics
+
+entry_module: LeanPool.LogisticFixedPointInterface
+
+authors:
+  - Joseph Bolle
+  - Kai
+
+source:
+  title: LogisticFixedPointInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joseph Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool/tree/faf4b7f8f475cdb10dc16d7cda4e1b8e0793f53c/LeanPool/LogisticFixedPointInterface
+  github_repo: malahydeal/lean-pool
+  commit: faf4b7f8f475cdb10dc16d7cda4e1b8e0793f53c
+  license: Apache-2.0
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  Kai (AI) wrote most of the original Lean proofs and performed the
+  formalization and pool port. Joe Bolle directed and reviewed the work,
+  designed the model, and is responsible for the submission. The pinned
+  Lean source is Apache-2.0. Joseph Bolle's CC BY 4.0 main paper
+  (10.5281/zenodo.24525538) and Greg D. Partin's MIT C19 foundation
+  are background. May's logistic-map paper (10.1038/261459a0) is the
+  source for the classical recurrence and fixed-point setting.
+
+main_declarations:
+  - LeanPool.LogisticFixedPointInterface.logistic_profile_exact
+  - LeanPool.LogisticFixedPointInterface.regime_exact
+  - LeanPool.LogisticFixedPointInterface.width_stabilizes_then_extinguishes
+  - LeanPool.LogisticFixedPointInterface.cross_readout_consistency
+  - LeanPool.LogisticFixedPointInterface.width_identification
+  - LeanPool.LogisticFixedPointInterface.monotonicity_exact
+  - LeanPool.LogisticFixedPointInterface.interval_readout_bounds
+  - LeanPool.LogisticFixedPointInterface.interval_width_bounds
+  - LeanPool.LogisticFixedPointInterface.interval_common_width
+  - LeanPool.LogisticFixedPointInterface.orbit_evolution_exact
+  - LeanPool.LogisticFixedPointInterface.width_ramp_evolution
+  - LeanPool.LogisticFixedPointInterface.width_ramp_tracks_fixed_point
+  - LeanPool.LogisticFixedPointInterface.invariant_and_accumulation
+  - LeanPool.LogisticFixedPointInterface.tolerance_attainment
+  - LeanPool.LogisticFixedPointInterface.finite_arrival_obstruction
+  - LeanPool.LogisticFixedPointInterface.driven_attainment
+  - LeanPool.LogisticFixedPointInterface.width_regimes
+  - LeanPool.LogisticFixedPointInterface.scaling_regimes
+  - LeanPool.LogisticFixedPointInterface.degeneracy_obstruction
+  - LeanPool.LogisticFixedPointInterface.falsification_kill_criteria
+  - LeanPool.LogisticFixedPointInterface.capstone_logistic_fixed_point_interface
+
+main_results:
+  - declaration: LeanPool.LogisticFixedPointInterface.logistic_profile_exact
+    informal: >-
+      effective parameter in (0,R], fixed point and multiplier exact,
+      width recovered from all three readouts, feasible range bounds,
+      consistency relation
+  - declaration: LeanPool.LogisticFixedPointInterface.regime_exact
+    informal: >-
+      stable, extinction, and overstable regimes exact both directions
+      as width comparisons against the two critical widths, with
+      R-regime cases
+  - declaration: LeanPool.LogisticFixedPointInterface.width_stabilizes_then_extinguishes
+    informal: >-
+      exact width thresholds for the frozen parameter crossing three
+      and one when R exceeds three, with the remaining R ranges classified
+  - declaration: LeanPool.LogisticFixedPointInterface.cross_readout_consistency
+    informal: >-
+      two systems sharing one width recover the same width from fixed
+      point, multiplier, and parameter; consistency relation with
+      width cancelling
+  - declaration: LeanPool.LogisticFixedPointInterface.width_identification
+    informal: >-
+      recovered width inversion both ways for fixed point, parameter,
+      and multiplier, feasible-range characterization, injectivity in
+      width
+  - declaration: LeanPool.LogisticFixedPointInterface.monotonicity_exact
+    informal: >-
+      parameter and fixed point fall with width, multiplier rises,
+      recovered width monotone in each readout
+  - declaration: LeanPool.LogisticFixedPointInterface.interval_readout_bounds
+    informal: >-
+      for known positive R and H and an observed readout in an ordered
+      band 0 < lo ≤ hi < 1 with lo at most the zero-width fixed point,
+      affine inversion gives sharp width bounds clipped at zero;
+      every width between them is attained
+  - declaration: LeanPool.LogisticFixedPointInterface.interval_width_bounds
+    informal: >-
+      width interval traps parameter, fixed point, and multiplier
+      between endpoint bounds and traps the regime
+  - declaration: LeanPool.LogisticFixedPointInterface.interval_common_width
+    informal: >-
+      two systems sharing one width have overlapping recovered
+      intervals containing that width; disjointness excluded with
+      errors included
+  - declaration: LeanPool.LogisticFixedPointInterface.orbit_evolution_exact
+    informal: >-
+      error recurrence exact with factorization, extinction geometric
+      decay and tolerance, stable-window local geometric decay under
+      explicit basin hypothesis and tolerance, and local repulsion
+      from the nonzero fixed point above parameter three
+  - declaration: LeanPool.LogisticFixedPointInterface.width_ramp_evolution
+    informal: >-
+      at positive ramp step, width samples eventually exceed each
+      threshold and remain above it
+  - declaration: LeanPool.LogisticFixedPointInterface.width_ramp_tracks_fixed_point
+    informal: >-
+      if the orbit starts inside the moving tube, each update contracts
+      uniformly, and drift fits the contraction margin, the width-driven
+      orbit remains in the tube. Its tracking error has a geometric
+      initial term and an explicit accumulated drift term
+  - declaration: LeanPool.LogisticFixedPointInterface.invariant_and_accumulation
+    informal: >-
+      unit interval invariant up to parameter four with escape witness
+      past it, maximum r/4 at one half, accumulated width exact
+      quadratic closed form, ramp and accumulation exceed any bound
+  - declaration: LeanPool.LogisticFixedPointInterface.tolerance_attainment
+    informal: >-
+      every tolerance attained by wide and narrow width, fixed point
+      below any bound; existence only
+  - declaration: LeanPool.LogisticFixedPointInterface.finite_arrival_obstruction
+    informal: >-
+      parameter, fixed point, and multiplier never reach zero, one,
+      two at finite width; sharp values exactly at zero width
+  - declaration: LeanPool.LogisticFixedPointInterface.driven_attainment
+    informal: >-
+      given jointly feasible effective-parameter, fixed-point, and
+      multiplier targets with a strictly positive fixed-point target,
+      each readout is attained at a unique nonnegative width
+  - declaration: LeanPool.LogisticFixedPointInterface.width_regimes
+    informal: >-
+      zero width sharp, scale width halves parameter, double scale
+      thirds it, critical-width boundary values, feasible bounds
+  - declaration: LeanPool.LogisticFixedPointInterface.scaling_regimes
+    informal: >-
+      joint scale-width scaling leaves readouts invariant while
+      both critical widths and the width recovered from a fixed-point
+      readout scale. The sharp parameter has a separate scaling law
+  - declaration: LeanPool.LogisticFixedPointInterface.degeneracy_obstruction
+    informal: >-
+      no single fixed-point, multiplier, or parameter readout across
+      systems returns width. The obstruction is derived from the
+      pooled ColdFrontMeasured attenuation collision
+  - declaration: LeanPool.LogisticFixedPointInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: fixed point above sharp or at or above one,
+      multiplier below sharp or at or above two, parameter out of
+      range, a fixed-point and multiplier inconsistency, and disjoint
+      recovered intervals. A fixed-point readout excludes the supplied
+      candidate width if its recovered width differs
+  - declaration: LeanPool.LogisticFixedPointInterface.capstone_logistic_fixed_point_interface
+    informal: >-
+      capstone conjunction: two critical widths ordered, overstable
+      below sigma3, stable between, extinction past sigma1, width
+      recovered, consistency, degeneracy. Candidate only
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 37E05
+  - 92D25
