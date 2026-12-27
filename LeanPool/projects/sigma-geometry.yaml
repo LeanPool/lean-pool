@@ -1,48 +1,59 @@
 slug: sigma-geometry
 
-title: Sigma shell counts, normalization obstruction, and conditional length bounds
+title: Sigma geometry count, weighted-versus-site normalization obstruction, sector healing bound, and conditional carbon spacing
 
 summary: >-
-  The 19-site shell has six face sites, giving a site fraction of 6/19.
-  Action weights of two per face and one per edge instead give a weighted
-  face share of 1/2. The general normalization criterion identifies when a
-  class's weight equals the site's mean weight, and the interpolation reaches
-  6/19 only at the site-count endpoint. For positive density and nonnegative
-  pressure, the sector ratio K/S is at most the tangent ratio 12/361.
-  The declared candidate 6/19 is larger by a factor of 19/2, and forcing it
-  gives unique stiffness, mass-squared, and softening thresholds.
-  Exact square comparisons bound the candidate's real healing length and
-  place the tangent readout below the candidate readout under the declared
-  sigma scaling. Under the declared one-carbon-per-cell volume ratio, a
-  certified real cube root lies between 1.28 and 1.29. A signed reflection
-  amplitude of +3% forces impedance ratio 103/97. The model inputs and
-  their physical scale require independent evidence.
+  Sigma is NOT derived. In a declared candidate model, the healing
+  candidate xi^2 = 6/19 sits exactly 19/2 above the tangent ratio
+  12/361. The 19-site shell (centre, 6 face, 12 edge; corners
+  excluded) gives face count fraction 6/19 exactly, while action
+  weights (face 2, edge 1) give weighted face share 12/24 = 1/2.
+  Weighted share equals count share exactly when class weight equals
+  mean site weight; on record face weight 2 exceeds mean 24/19, and
+  interpolation between normalizations reaches 6/19 only at the pure
+  site-count endpoint, which is the single un-derived step. In the
+  polarized sector K = 12 rho/361 over S = rho + p never exceeds
+  12/361 at any density, compensated or not, so the candidate is not
+  the sector healing ratio. Forced thresholds are unique: stiffness
+  114, mass-squared 38, softening 323. Healing-length and sigma
+  readout bounds are conditional on the candidate; derived sector
+  sigma is the smaller tangent value. Carbon link is conditional
+  only: R = 0.03 exactly iff impedance ratio z = 103/97, which sigma
+  alone does not set, and one-carbon-per-cell spacing in (1.28, 1.29)
+  needs independent scale evidence. Candidate model only.
 
 branch: mathematical physics
 
 entry_module: LeanPool.SigmaGeometry
 
-license: Apache-2.0
-
 authors:
-  - Joseph Bolle
+  - Joe Bolle
+  - Kai
 
 source:
-  title: Original SigmaGeometry Lean development
+  title: Original SigmaGeometry formalization (malahydeal/lean-pool)
   authors:
-    - Joseph Bolle
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/sigma-geometry
   github_repo: malahydeal/lean-pool
-  url: https://github.com/malahydeal/lean-pool/tree/86d423305d3a38ef6d9e1106945791cb2205d11a/LeanPool/SigmaGeometry
   license: Apache-2.0
+
+license: Apache-2.0
 
 status: verified
 
 provenance: mix
 
 provenance_evidence: >-
-  Joseph Bolle directed the research and selected the model. AI assisted
-  with the Lean formalization, audit, and LeanPool port. The split of
-  original Lean proof writing awaits author confirmation.
+  Original formalization by Joe Bolle and Kai, Apache-2.0. Joe Bolle
+  directed the research and selected the model; Kai assisted with the
+  Lean formalization, audit, and LeanPool port. License separation:
+  the Lean code is Apache-2.0 original work by Joe Bolle and Kai; the
+  Zenodo main paper (doi:10.5281/zenodo.24525538) is a CC BY 4.0
+  background record, not the code license; Greg D. Partin's C19 /
+  c19-core work is MIT-licensed and credited as background only, not
+  coauthorship, and no C19 code is imported or copied.
 
 main_declarations:
   - LeanPool.SigmaGeometry.gap_factor
@@ -57,10 +68,10 @@ main_declarations:
   - LeanPool.SigmaGeometry.stiffness_forced_iff
   - LeanPool.SigmaGeometry.mass_sq_forced_iff
   - LeanPool.SigmaGeometry.softened_ratio_forced_iff
-  - LeanPool.SigmaGeometry.candidate_healing_length_bounds
-  - LeanPool.SigmaGeometry.sigma_sector_below_candidate
-  - LeanPool.SigmaGeometry.rSharp_eq_3pct_iff
-  - LeanPool.SigmaGeometry.carbon_spacing_bounds
+  - LeanPool.SigmaGeometry.xi_real_enclosures
+  - LeanPool.SigmaGeometry.sigma_conditional_sector_below_candidate
+  - LeanPool.SigmaGeometry.rSharp_signed_eq_3pct_iff
+  - LeanPool.SigmaGeometry.carbon_spacing_cbrt_bounds
   - LeanPool.SigmaGeometry.two_front_unique
 
 main_results:
@@ -88,14 +99,14 @@ main_results:
     informal: 12 over mass-squared equals 6/19 exactly when mass-squared is 38.
   - declaration: LeanPool.SigmaGeometry.softened_ratio_forced_iff
     informal: Softened ratio 12/(361-w) equals 6/19 exactly when w = 323.
-  - declaration: LeanPool.SigmaGeometry.candidate_healing_length_bounds
-    informal: The positive real square root of the declared candidate 6/19 lies between 0.5619 and 0.5620.
-  - declaration: LeanPool.SigmaGeometry.sigma_sector_below_candidate
-    informal: The scaled readout of the real tangent root is strictly below that of the real candidate root.
-  - declaration: LeanPool.SigmaGeometry.rSharp_eq_3pct_iff
-    informal: The signed reflection amplitude equals +3/100 exactly when the positive impedance ratio is 103/97.
-  - declaration: LeanPool.SigmaGeometry.carbon_spacing_bounds
-    informal: The real cube root of the stipulated one-carbon-per-cell volume ratio 20975/10000 lies between 1.28 and 1.29.
+  - declaration: LeanPool.SigmaGeometry.xi_real_enclosures
+    informal: Real enclosures sqrt(6/19) in (5619/10000, 5620/10000) and sqrt(12/361) in (1823/10000, 1824/10000).
+  - declaration: LeanPool.SigmaGeometry.sigma_conditional_sector_below_candidate
+    informal: Conditional on the tangent and candidate healing-length identifications, tangent sigma readout is below candidate sigma readout with disjoint intervals; sigma is not derived.
+  - declaration: LeanPool.SigmaGeometry.rSharp_signed_eq_3pct_iff
+    informal: Signed reflection rSharp z = 3/100 exactly when z = 103/97, for every signed z with no positivity hypothesis.
+  - declaration: LeanPool.SigmaGeometry.carbon_spacing_cbrt_bounds
+    informal: Real cube-root spacing (20975/10000)^(1/3) lies between 128/100 and 129/100, conditional on one carbon per cell.
   - declaration: LeanPool.SigmaGeometry.two_front_unique
     informal: Two fronts with distinct widths determine scale and sigma uniquely.
 
