@@ -1,0 +1,108 @@
+slug: sigma-geometry
+
+title: Sigma geometry count, weighted-versus-site normalization obstruction, sector healing bound, and conditional carbon spacing
+
+summary: >-
+  Sigma is NOT derived. In a declared candidate model, the healing
+  candidate xi^2 = 6/19 sits exactly 19/2 above the tangent ratio
+  12/361. The 19-site shell (centre, 6 face, 12 edge; corners
+  excluded) gives face count fraction 6/19 exactly, while action
+  weights (face 2, edge 1) give weighted face share 12/24 = 1/2.
+  Weighted share equals count share exactly when class weight equals
+  mean site weight; on record face weight 2 exceeds mean 24/19, and
+  interpolation between normalizations reaches 6/19 only at the pure
+  site-count endpoint, which is the single un-derived step. In the
+  polarized sector K = 12 rho/361 over S = rho + p never exceeds
+  12/361 at any density, compensated or not, so the candidate is not
+  the sector healing ratio. Forced thresholds are unique: stiffness
+  114, mass-squared 38, softening 323. Healing-length and sigma
+  readout bounds are conditional on the candidate; derived sector
+  sigma is the smaller tangent value. Carbon link is conditional
+  only: R = 0.03 exactly iff impedance ratio z = 103/97, which sigma
+  alone does not set, and one-carbon-per-cell spacing in (1.28, 1.29)
+  needs independent scale evidence. Candidate model only.
+
+branch: mathematical physics
+
+entry_module: LeanPool.SigmaGeometry.Imports
+
+authors:
+  - Joseph Bolle
+
+source:
+  title: Sigma derivation and carbon anchor gate records (2026-12-26)
+  authors:
+    - Joseph Bolle
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Joseph Bolle directed the research and selected the model. AI assisted
+  with the Lean formalization, audit, and LeanPool port.
+
+main_declarations:
+  - LeanPool.SigmaGeometry.gap_factor
+  - LeanPool.SigmaGeometry.face_count_fraction_eq_candidate
+  - LeanPool.SigmaGeometry.weighted_face_share
+  - LeanPool.SigmaGeometry.weighted_eq_count_iff_mean
+  - LeanPool.SigmaGeometry.twoClass_eq_count_iff
+  - LeanPool.SigmaGeometry.interpShare_eq_candidate_iff
+  - LeanPool.SigmaGeometry.sector_ratio_le_tangent
+  - LeanPool.SigmaGeometry.sector_ratio_lt_candidate
+  - LeanPool.SigmaGeometry.compensated_eq_candidate_impossible
+  - LeanPool.SigmaGeometry.stiffness_forced_iff
+  - LeanPool.SigmaGeometry.mass_sq_forced_iff
+  - LeanPool.SigmaGeometry.softened_ratio_forced_iff
+  - LeanPool.SigmaGeometry.xi_bounds_of_sq_eq
+  - LeanPool.SigmaGeometry.sigma_sector_below_candidate
+  - LeanPool.SigmaGeometry.rSharp_eq_3pct_iff
+  - LeanPool.SigmaGeometry.carbon_spacing_bounds
+  - LeanPool.SigmaGeometry.two_front_unique
+
+main_results:
+  - declaration: LeanPool.SigmaGeometry.gap_factor
+    informal: Candidate xi^2 = 6/19 over tangent ratio 12/361 is exactly 19/2.
+  - declaration: LeanPool.SigmaGeometry.face_count_fraction_eq_candidate
+    informal: Face count fraction 6 face sites among 19 sites equals the declared candidate 6/19.
+  - declaration: LeanPool.SigmaGeometry.weighted_face_share
+    informal: Weighted face share is 12/24 = 1/2, not the count share.
+  - declaration: LeanPool.SigmaGeometry.weighted_eq_count_iff_mean
+    informal: Weighted share equals count share exactly when class weight equals mean site weight W/n.
+  - declaration: LeanPool.SigmaGeometry.twoClass_eq_count_iff
+    informal: Two-class weighted share equals count share exactly when the two class weights are equal.
+  - declaration: LeanPool.SigmaGeometry.interpShare_eq_candidate_iff
+    informal: Interpolated normalization equals 6/19 only at the pure site-count endpoint s = 0.
+  - declaration: LeanPool.SigmaGeometry.sector_ratio_le_tangent
+    informal: Sector healing ratio K/S never exceeds tangent ratio 12/361 at any density with p >= 0.
+  - declaration: LeanPool.SigmaGeometry.sector_ratio_lt_candidate
+    informal: Sector healing ratio is always below candidate 6/19.
+  - declaration: LeanPool.SigmaGeometry.compensated_eq_candidate_impossible
+    informal: Compensated ratio with rho <= S0 cannot equal 6/19; it would need rho/S0 = 19/2.
+  - declaration: LeanPool.SigmaGeometry.stiffness_forced_iff
+    informal: Stiffness over 361 equals 6/19 exactly when stiffness is 114.
+  - declaration: LeanPool.SigmaGeometry.mass_sq_forced_iff
+    informal: 12 over mass-squared equals 6/19 exactly when mass-squared is 38.
+  - declaration: LeanPool.SigmaGeometry.softened_ratio_forced_iff
+    informal: Softened ratio 12/(361-w) equals 6/19 exactly when w = 323.
+  - declaration: LeanPool.SigmaGeometry.xi_bounds_of_sq_eq
+    informal: A nonnegative xi with xi^2 = 6/19 lies between 0.5619 and 0.5620.
+  - declaration: LeanPool.SigmaGeometry.sigma_sector_below_candidate
+    informal: Tangent sigma readout is below candidate sigma readout; intervals are disjoint.
+  - declaration: LeanPool.SigmaGeometry.rSharp_eq_3pct_iff
+    informal: Reflection R = 3/100 exactly when impedance ratio z = 103/97, for positive z.
+  - declaration: LeanPool.SigmaGeometry.carbon_spacing_bounds
+    informal: A nonnegative spacing with cube 20975/10000 lies between 1.28 and 1.29, conditional on one carbon per cell.
+  - declaration: LeanPool.SigmaGeometry.two_front_unique
+    informal: Two fronts with distinct widths determine scale and sigma uniquely.
+
+tags:
+  - mathematical-physics
+  - lattice-geometry
+  - obstruction
+
+msc:
+  - 81Q05
+  - 82B20
