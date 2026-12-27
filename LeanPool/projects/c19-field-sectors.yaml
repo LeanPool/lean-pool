@@ -3,7 +3,9 @@ title: Clock Green function and inverse-distance response on C19
 summary: Establishes a first-order inverse-distance law for a declared magnitude clock on a
   rotating populated family, including refinement at fixed physical points inside a solid ball
   and a separate far-field limit. This is a first-order clock response. Two-body motion is outside
-  its scope. The original joint theorem remains available for the three different preparations.
+  its scope. For one prepared spherical shell, clock differences vanish throughout the cavity
+  in the limit and exterior clock readings agree with an equal-measured-energy point source.
+  The original joint theorem remains available for the three different preparations.
 branch: mathematical physics
 entry_module: LeanPool.C19FieldSectors
 authors:
@@ -25,6 +27,7 @@ main_declarations:
 - LeanEinstein.Stage2.clock_from_measured_energy
 - LeanEinstein.Stage2.massive_ball_clock
 - LeanEinstein.Stage2.measuredWeakSourceResponse
+- LeanEinstein.Stage2.NewtonShell.newton_shell
 main_results:
 - declaration: LeanEinstein.Stage2.clock_from_measured_energy
   informal: A decaying tangent on the admitted rotating family has its magnitude-clock perturbation
@@ -37,6 +40,11 @@ main_results:
     Provides an interface to measured_point_response at each layer. It packages the first-order
     energy and clock derivatives and the far-field inverse-distance limit for the fixed background
     coefficient 12 D / χref.
+- declaration: LeanEinstein.Stage2.NewtonShell.newton_shell
+  informal: >-
+    For a prepared positive uniform shell on the V3.7 weak-source family, all interior
+    differential clock readings tend to zero under refinement. At every exterior
+    detector the limiting clock matches the separately evolved equal-energy point source.
 tags:
 - mathematical-physics
 - discrete-green-function

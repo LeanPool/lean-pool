@@ -10,6 +10,7 @@ public import LeanPool.C19FieldSectors.Stage2.SourceAudit
 public import LeanPool.C19FieldSectors.Stage2.MeasuredBalance
 public import LeanPool.C19FieldSectors.Stage2.ThreeSectors
 public import LeanPool.C19FieldSectors.LegacyStatements
+public import LeanPool.C19FieldSectors.NewtonShell.Theorem
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -53,4 +54,19 @@ public theorem problem_massive_ball_clock :
 
 public theorem problem_measuredWeakSourceResponse :
     ∀ (n : ℕ), LeanEinstein.Stage2.MeasuredWeakSourceResponse n :=
+  sorry
+
+public theorem problem_newton_shell :
+    ∀ (a : ℕ → ℝ),
+      (∀ n, 0 < a n) →
+      Filter.Tendsto a Filter.atTop (nhds 0) →
+      ∀ (t : ℕ) (R : ℝ), 0 < R →
+        (∀ x y : LeanEinstein.Stage2.PhysicalSpace, ‖x‖ < R → ‖y‖ < R →
+          Filter.Tendsto (fun n =>
+            LeanEinstein.Stage2.NewtonShell.readShell R a t n x -
+              LeanEinstein.Stage2.NewtonShell.readShell R a t n y) Filter.atTop (nhds 0)) ∧
+        (∀ y : LeanEinstein.Stage2.PhysicalSpace, R < ‖y‖ →
+          Filter.Tendsto (fun n =>
+            LeanEinstein.Stage2.NewtonShell.readShell R a t n y -
+              LeanEinstein.Stage2.NewtonShell.readPoint a t n y) Filter.atTop (nhds 0)) :=
   sorry
