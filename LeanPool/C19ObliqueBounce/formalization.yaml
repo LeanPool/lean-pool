@@ -146,9 +146,12 @@ status:
       informal: "capstone conjunction: symbol, factorization, flip witness, axial no-flip, prepared witness"
 
 automation:
-  manual:
+  methods:
+    - manual
+    - agent
+  manual_notes:
     - "Joe Bolle: research direction, model design, selection, review, responsible author and submitter"
-  agent:
+  agent_notes:
     - "Kai (AI): most Lean proofs, formalization, audit, and pool port"
   note: >-
     AI provenance, not mix. Greg D. Partin C19 action credited distinctly,
