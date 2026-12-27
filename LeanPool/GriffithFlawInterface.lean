@@ -14,49 +14,50 @@ public import LeanPool.GriffithFlawInterface.Interval
 public import LeanPool.GriffithFlawInterface.Regimes
 
 /-!
-# GriffithFlawInterface
+# Griffith flaw interface: energy slope, admissible histories and interval readouts
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known Griffith
-energy-balance relation and the specified dynamics.
+Source: url:https://github.com/malahydeal/lean-pool/tree/7799e7d0ac7b5f2953d76ff168738583de280e30/LeanPool/GriffithFlawInterface
+Authors: Joseph Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.GriffithFlawInterface.flaw_profile_exact`,
+  `LeanPool.GriffithFlawInterface.derived_energy_law`,
+  `LeanPool.GriffithFlawInterface.threshold_regime_exact`,
+  `LeanPool.GriffithFlawInterface.width_flips_growth`,
+  `LeanPool.GriffithFlawInterface.cross_readout_consistency`,
+  `LeanPool.GriffithFlawInterface.width_identification`,
+  `LeanPool.GriffithFlawInterface.interval_readout_bounds`,
+  `LeanPool.GriffithFlawInterface.interval_width_bounds`,
+  `LeanPool.GriffithFlawInterface.interval_common_width`,
+  `LeanPool.GriffithFlawInterface.width_ramp_evolution`,
+  `LeanPool.GriffithFlawInterface.crack_orbit_evolution`,
+  `LeanPool.GriffithFlawInterface.accumulation_exact`,
+  `LeanPool.GriffithFlawInterface.tolerance_attainment`,
+  `LeanPool.GriffithFlawInterface.finite_arrival_obstruction`,
+  `LeanPool.GriffithFlawInterface.driven_attainment`,
+  `LeanPool.GriffithFlawInterface.admissible_regimes`,
+  `LeanPool.GriffithFlawInterface.scaling_regimes`,
+  `LeanPool.GriffithFlawInterface.degeneracy_obstruction`,
+  `LeanPool.GriffithFlawInterface.falsification_kill_criteria`,
+  `LeanPool.GriffithFlawInterface.capstone_griffith_flaw`,
+  `LeanPool.GriffithFlawInterface.energy_increase_iff`,
+  `LeanPool.GriffithFlawInterface.admissible_crack_history`,
+  `LeanPool.GriffithFlawInterface.interval_specimen_width_iff`,
+  `LeanPool.GriffithFlawInterface.specimen_stress_target_iff`,
+  `LeanPool.GriffithFlawInterface.supercritical_specimen_exit`,
+  `LeanPool.GriffithFlawInterface.subcritical_specimen_exit`
+Tags: mathematical-physics, interface, falsification
+MSC: 74R10, 74A45
+-/
 
-Known relation: total crack energy balances elastic
-release quadratic in crack length against surface
-cost linear in crack length, stable below a critical
-length and unstable past it. The fracture record is
-cited qualitatively only with no measured value used
-and no DOI asserted. Candidate physical picture with
-derived width law: an interface flaw of width sigma
-in a specimen of size H under declared stress s,
-modulus E, and surface energy g, with reduced
-energy landscape declared openly including its
-prefactor convention. Completing the square derives
-critical width g E over s squared as the unique
-energy maximum and slope zero, barrier g squared E
-over s squared, and pinned relations drive times
-critical width equals g and barrier equals g times
-critical width; the width law is proved, not
-stipulated by substitution. Slope verdict flips
-exactly at critical width while the pinned barrier
-relation holds at every stress. Admissible regimes
-are exact: zero stress never flips, zero surface
-energy is unstable at every positive width, critical
-width below specimen size flips inside the specimen,
-and critical width at or beyond specimen size means
-no flip inside it. Declared crack-orbit and ramp
-dynamics are separate from physical interpretation.
-Interval readouts force sharp attainable bounds
-intersected with the specimen range, orbits cross
-every bound in finite steps, exact finite arrival
-at critical width is obstructed, driven energy
-targets carry an exact rational-square
-characterization, and exact kill criteria are
-proved. Background: Joseph Bolle, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. C19 foundation is Greg D.
-Partin's construction, credited distinctly; not a
-coauthor, no C19 result used. Physical realization
-remains open.
+/-!
+The normalized rational quadratic balances surface cost against elastic release, motivated by A.
+A. Griffith. Its critical width is the unique energy maximum and the point where the slope
+changes sign. The finite-width increment has its own exact sign criterion. A stipulated crack
+map is the first coordinate of negative-gain pair relaxation. For an initial width in (0, H],
+the entire history through step n stays in the specimen exactly when the closed-form endpoint
+does. Supercritical extended orbits eventually exceed H, and subcritical extended orbits
+eventually have nonpositive width. The inverse readout interval clips at H, and positive
+critical-stress targets are attainable in the specimen exactly above or at the boundary readout.
+
+[Griffith energy balance](https://doi.org/10.1098/rsta.1921.0006)
 -/

@@ -328,3 +328,27 @@ theorem driven_attainment :
     fun y hy sigma h => ?_⟩
   have hle := energy_le_barrier (g := g) (a := sigma) hs hE
   grind
+
+/-- A positive critical-stress-squared target can be attained by a positive
+width within the specimen precisely when it is at least the boundary readout. -/
+theorem specimen_stress_target_iff :
+    ∀ {E g H r : Rat} (_hE : 0 < E) (_hg : 0 < g) (_hH : 0 < H) (_hr : 0 < r),
+      (∃ w : Rat, 0 < w ∧ w ≤ H ∧ critStressSq E g w = r) ↔
+        critStressSq E g H ≤ r := by
+  intro E g H r hE hg hH hr
+  constructor
+  · rintro ⟨w, hw, hwH, rfl⟩
+    exact div_anti (Rat.mul_pos hg hE) hw hH hwH
+  · intro bound
+    have widthPositive := recSigma_pos hE hg hr
+    have boundaryPositive := critStressSq_pos hE hg hH
+    have widthBound := div_anti (Rat.mul_pos hg hE) boundaryPositive hr bound
+    change recSigma E g r ≤ recSigma E g (critStressSq E g H) at widthBound
+    rw [recSigma_critStressSq hE hg hH] at widthBound
+    exact ⟨recSigma E g r, widthPositive, widthBound, critStressSq_recSigma hE hg hr⟩
+
+end
+
+end GriffithFlawInterface
+
+end LeanPool

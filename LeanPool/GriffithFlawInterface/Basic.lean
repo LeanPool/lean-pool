@@ -7,58 +7,18 @@ Authors: Joe Bolle, Kai
 module
 /-! # Griffith flaw: derived critical width
 
-Known relation, stated plainly: in Griffith fracture
-the total energy of a crack balances elastic energy
-release, quadratic in crack length, against surface
-energy cost, linear in crack length; the crack is
-stable below a critical length and unstable past it.
-The fracture record is cited qualitatively only; no
-measured value is used anywhere, and no DOI is
-asserted for it in this package.
+[A. A. Griffith's energy balance][griffith] motivates balancing elastic
+release against the cost of new surfaces. This model chooses the normalized
+quadratic `2 * g * sigma - (s ^ 2 / E) * sigma ^ 2`, with width `sigma`,
+stress `s`, modulus `E`, and surface energy `g`.
 
-Candidate physical picture, with the width law
-derived rather than stipulated: an interface flaw of
-width sigma in a specimen of size H, under declared
-stress s, modulus E, and surface energy g. The
-reduced energy landscape is declared as a specified
-model, elastic release coefficient s squared over E
-times width squared against twice g times width,
-with the reduced prefactor convention declared
-openly rather than claimed as the exact Griffith
-prefactor. Nothing about the critical width is
-defined into existence: completing the square on
-the landscape forces, as theorems, a unique energy
-maximum at critical width g E over s squared,
-barrier height g squared E over s squared, slope
-sign flipping exactly at the critical width, and
-the pinned relations drive times critical width
-equals g and barrier equals g times critical width
-at every stress. Physically admissible regimes are
-characterized exactly, not assumed: positive stress
-and surface energy give a positive critical width;
-zero stress never flips; zero surface energy is
-unstable at every positive width; a critical width
-at or beyond specimen size H means no flip occurs
-inside the admissible specimen, while a critical
-width below H flips inside it; energy is positive
-exactly between zero and twice critical width and
-negative past it. The pinned barrier relation
-against the flipping slope verdict is the
-discriminator. Crack-orbit and width-ramp dynamics
-in Evolution are declared model dynamics, separate
-from physical interpretation.
+For positive stress, modulus, and surface energy, completing the square gives
+the unique energy maximum at `g * E / s ^ 2`. The slope changes sign there.
+The comparison for a finite positive width increment uses the exact
+energy-increment identity. The specimen size bounds the admissible widths.
+The separate recurrence in Evolution is a model choice.
 
-Candidate model only. Claims only what Lean proves.
-No added numbers: every quantity is a declared input
-variable or falls out of the known energy-balance
-relation and the specified dynamics. No values are
-assigned and no data is invented. Greg D. Partin's
-C19 foundation is credited distinctly in the card
-and formalization; Partin is not a coauthor and no
-C19 result is used. Background: Joseph Bolle,
-Zenodo DOI 10.5281/zenodo.24525538, CC BY 4.0,
-distinct from this Apache-2.0 source. Exact `Rat`
-throughout; no root and no floating point.
+[griffith]: https://doi.org/10.1098/rsta.1921.0006
 -/
 
 namespace LeanPool.GriffithFlawInterface
@@ -225,8 +185,7 @@ unique energy maximum and slope zero. -/
   critWidth s E g - sigma
 
 /-- Energy slope readout at width a: twice surface
-energy minus drive times width. Sign is the growth
-verdict; derived below to flip at critical width. -/
+energy minus drive times width. Its sign tracks the slope; derived below to flip at critical width. -/
 @[expose] def slope (s E g a : Rat) : Rat :=
   2 * (g - drive s E * a)
 
@@ -375,6 +334,16 @@ theorem energy_increment {s E g a d : Rat} :
     energy s E g (a + d) - energy s E g a
       = d * (2 * g - drive s E * (2 * a + d)) := by
   unfold energy; grind
+
+/-- A positive increment uses the finite-step coefficient in the energy balance. -/
+theorem energy_increase_iff :
+    ∀ {s E g a d : Rat}, 0 < d →
+      (energy s E g a < energy s E g (a + d) ↔
+        drive s E * (2 * a + d) < 2 * g) := by
+  intro s E g a d hd
+  have balance := energy_increment (s := s) (E := E) (g := g) (a := a) (d := d)
+  have sign := Rat.mul_pos_iff_of_pos_left (b := 2 * g - drive s E * (2 * a + d)) hd
+  grind
 
 theorem energy_zero_width {s E g : Rat} :
     energy s E g 0 = 0 := by unfold energy; grind
@@ -707,6 +676,7 @@ theorem threshold_regime_exact :
     energy_pos_iff hs hE hg,
     fun h => sigma_critical_iff hs hE hg h⟩
 
+/-- The normalized energy slope changes sign at the critical width. -/
 theorem width_flips_growth :
     ∀ {s E g : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g),

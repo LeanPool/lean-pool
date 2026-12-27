@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.GriffithFlawInterface.Basic
+public import Mathlib.Algebra.Order.Field.Rat
 
 /-! # Interval readouts
 
@@ -109,14 +110,12 @@ theorem energy_mem_below {s E g a b sigma : Rat}
   constructor
   · by_cases he : a = sigma
     · rw [he]
-      grind
     · have h := energy_strictMono_below hs hE
         (show a < sigma by grind)
         (show sigma ≤ critWidth s E g by grind)
       grind
   · by_cases he : sigma = b
     · rw [he]
-      grind
     · have h := energy_strictMono_below hs hE
         (show sigma < b by grind) hb
       grind
@@ -154,7 +153,7 @@ theorem interval_readout_bounds :
         → w ≤ H → ∃ r : Rat, lo ≤ r ∧ r ≤ hi
           ∧ recSigma E g r = w ∧ w ≤ H) ∧
     (∃ r : Rat, lo ≤ r ∧ r ≤ hi ∧ recSigma E g r
-        = recSigma E g hi) ∧
+        = recSigma E g hi ∧ recSigma E g r ≤ H) ∧
     (recSigma E g lo ≤ H → ∃ r : Rat, lo ≤ r ∧ r ≤ hi
         ∧ recSigma E g r = recSigma E g lo) ∧
     (H ≤ recSigma E g lo → recSigma E g hi ≤ H
@@ -162,7 +161,7 @@ theorem interval_readout_bounds :
   intro E g H sigma lo hi hE hg hH hsg hlo hlohi h1 h2 h3
   have hhi : 0 < hi := by grind
   have hb := sigma_bounds_of_readout_mem hE hg hsg hlo h1 h2
-  refine ⟨hb.1, hb.2, h3, ?_, ⟨hi, hlohi, by grind, rfl⟩,
+  refine ⟨hb.1, hb.2, h3, ?_, ⟨hi, hlohi, le_rfl, rfl, hb.1.trans h3⟩,
     fun _ => ⟨lo, by grind, hlohi, rfl⟩, ?_⟩
   · intro w hw1 hw2 hw3
     have hw : 0 < w := by
@@ -174,6 +173,23 @@ theorem interval_readout_bounds :
     obtain ⟨r, hr1, hr2, hr3⟩ :=
       readout_attains_width hE hg hlo hhi hH hH2 hH1
     exact ⟨r, hr1, hr2, hr3⟩
+
+/-- Exact positive widths inside the specimen that can realize the readout band. -/
+theorem interval_specimen_width_iff :
+    ∀ {E g H lo hi w : Rat} (_hE : 0 < E) (_hg : 0 < g) (_hlo : 0 < lo) (_hle : lo ≤ hi),
+      (∃ r : Rat, lo ≤ r ∧ r ≤ hi ∧ recSigma E g r = w ∧ w ≤ H) ↔
+        recSigma E g hi ≤ w ∧ w ≤ min (recSigma E g lo) H := by
+  intro E g H lo hi w hE hg hlo hhi
+  have hiPositive : 0 < hi := hlo.trans_le hhi
+  constructor
+  · rintro ⟨r, hrlo, hrhi, rfl, hwH⟩
+    have bounds := recSigma_mem hE hg hlo hrlo hrhi
+    exact ⟨bounds.1, le_min bounds.2 hwH⟩
+  · rintro ⟨lower, upper⟩
+    have positive := (recSigma_pos hE hg hiPositive).trans_le lower
+    obtain ⟨r, hrlo, hrhi, hw⟩ :=
+      readout_attains_width hE hg hlo hiPositive positive lower (le_min_iff.mp upper).1
+    exact ⟨r, hrlo, hrhi, hw, (le_min_iff.mp upper).2⟩
 
 theorem interval_width_bounds :
     ∀ {s E g a b sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
@@ -218,3 +234,9 @@ theorem interval_common_width :
     hlo2 h1 h2 h3 h4
   exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1,
     h.2.2.2.2.2, fun hc => by grind, fun hc => by grind⟩
+
+end
+
+end GriffithFlawInterface
+
+end LeanPool

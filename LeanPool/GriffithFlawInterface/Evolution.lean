@@ -7,6 +7,10 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.GriffithFlawInterface.Basic
+public import LeanPool.PreparedStability.Dynamics
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Order.Monotone.Basic
 
 /-! # Declared crack dynamics
 
@@ -14,8 +18,9 @@ Specified model dynamics, separate from physical
 interpretation: a crack step moves the flaw width
 away from critical width by a declared fraction of
 its deviation, so the critical width is an unstable
-equilibrium of the declared dynamics, exactly as
-the energy landscape derived in Basic predicts.
+equilibrium of this recurrence. The algebraic orbit
+continues beyond the specimen; admissible histories
+use only positive widths at most the specimen size.
 Deviation grows geometrically, supercritical flaws
 grow and subcritical flaws shrink, neither reaches
 critical width in finite steps from a different
@@ -45,9 +50,8 @@ of its deviation from critical width, away from it. -/
       + crackOrbit lam crit a0 n
 
 /-- Geometric sum of ratio r over the first n terms. -/
-@[expose] def geom (r : Rat) : Nat → Rat
-  | 0 => 0
-  | n + 1 => geom r n + r ^ n
+@[expose] def geom (r : Rat) (n : Nat) : Rat :=
+  (Finset.range n).sum (fun k => r ^ k)
 
 /-- Width ramp from a0 with declared step d. -/
 @[expose] def rampWidth (a0 d : Rat) (n : Nat) : Rat :=
@@ -63,22 +67,34 @@ of its deviation from critical width, away from it. -/
   | 0 => 0
   | n + 1 => tri n + n
 
-theorem orbit_deviation {lam crit a0 : Rat} :
-    ∀ n : Nat, crackOrbit lam crit a0 n - crit
-      = (1 + lam) ^ n * (a0 - crit)
-  | 0 => by grind [crackOrbit]
-  | n + 1 => by
-    have h := orbit_deviation (lam := lam) (crit := crit)
-      (a0 := a0) n
-    simp only [crackOrbit, crackStep]
-    rw [pow_succ_rat]
+private theorem geomPow_eq_pow (r : Rat) (n : Nat) :
+    PreparedStability.geomPow r n = r ^ n := by
+  induction n with
+  | zero => simp [PreparedStability.geomPow_zero]
+  | succ n inductionHypothesis =>
+    rw [PreparedStability.geomPow_succ, inductionHypothesis, pow_succ, mul_comm]
+
+/-- Negative-gain two-site relaxation reproduces the crack orbit on its first site. -/
+theorem crackOrbit_eq_relaxIter (lam crit a0 : Rat) (n : Nat) :
+    crackOrbit lam crit a0 n =
+      (PreparedStability.relaxIter (-lam) n (a0, 2 * crit - a0)).1 := by
+  induction n with
+  | zero => rfl
+  | succ n inductionHypothesis =>
+    have sum := PreparedStability.relaxIter_sum (-lam) a0 (2 * crit - a0) n
+    rw [crackOrbit, inductionHypothesis, PreparedStability.relaxIter_succ,
+      PreparedStability.relaxStep_fst, crackStep]
     grind
 
 theorem orbit_eq {lam crit a0 : Rat} (n : Nat) :
     crackOrbit lam crit a0 n
       = crit + (1 + lam) ^ n * (a0 - crit) := by
-  have h := orbit_deviation (lam := lam) (crit := crit)
-    (a0 := a0) n
+  rw [crackOrbit_eq_relaxIter, PreparedStability.relaxIter_fst, geomPow_eq_pow]
+  grind
+
+theorem orbit_deviation {lam crit a0 : Rat} (n : Nat) :
+    crackOrbit lam crit a0 n - crit = (1 + lam) ^ n * (a0 - crit) := by
+  rw [orbit_eq]
   grind
 
 theorem orbit_ne_crit {lam crit a0 : Rat} (hlam : 0 < lam)
@@ -135,6 +151,29 @@ theorem orbit_at_crit {lam crit : Rat} :
     simp only [crackOrbit, crackStep]
     rw [h]; grind
 
+/-- An initially admissible history stays in the specimen through step `n`
+exactly when its closed-form endpoint lies in the specimen. -/
+theorem admissible_crack_history :
+    ∀ {lam crit a0 H : Rat}, 0 < lam → 0 < a0 → a0 ≤ H → ∀ n : Nat,
+      (∀ k ≤ n, 0 < crackOrbit lam crit a0 k ∧ crackOrbit lam crit a0 k ≤ H) ↔
+        0 < crit + (1 + lam) ^ n * (a0 - crit) ∧
+          crit + (1 + lam) ^ n * (a0 - crit) ≤ H := by
+  intro lam crit a0 H hlam ha0 haH n
+  rw [← orbit_eq (lam := lam) (crit := crit) (a0 := a0) n]
+  refine ⟨fun h => h n le_rfl, ?_⟩
+  intro endpoint k hk
+  rcases lt_trichotomy a0 crit with subcritical | critical | supercritical
+  · have decreases : Antitone (crackOrbit lam crit a0) :=
+      antitone_nat_of_succ_le fun m => (orbit_sub hlam subcritical m).2.le
+    exact ⟨endpoint.1.trans_le (decreases hk),
+      (decreases (Nat.zero_le k)).trans haH⟩
+  · rw [critical, orbit_at_crit]
+    exact ⟨critical ▸ ha0, critical ▸ haH⟩
+  · have increases : Monotone (crackOrbit lam crit a0) :=
+      monotone_nat_of_le_succ fun m => (orbit_super hlam supercritical m).2.le
+    exact ⟨ha0.trans_le (increases (Nat.zero_le k)),
+      (increases hk).trans endpoint.2⟩
+
 theorem orbit_energy {s E g lam a0 : Rat} (hs : 0 < s)
     (hE : 0 < E) (n : Nat) :
     energy s E g (crackOrbit lam (critWidth s E g) a0 n)
@@ -145,25 +184,19 @@ theorem orbit_energy {s E g lam a0 : Rat} (hs : 0 < s)
     (crit := critWidth s E g) (a0 := a0) n
   grind
 
-theorem geom_mul {r : Rat} :
-    ∀ n : Nat, (r - 1) * geom r n = r ^ n - 1
-  | 0 => by grind [geom]
-  | n + 1 => by
-    have h := geom_mul (r := r) n
-    simp only [geom]
-    rw [pow_succ_rat]
-    grind
+theorem geom_mul {r : Rat} (n : Nat) : (r - 1) * geom r n = r ^ n - 1 :=
+  mul_geom_sum r n
 
 theorem accum_orbit_eq {lam crit a0 : Rat} :
     ∀ n : Nat, accumOrbit lam crit a0 n
       = n * crit + (a0 - crit) * geom (1 + lam) n
-  | 0 => by grind [accumOrbit, geom]
+  | 0 => by simp [accumOrbit, geom]
   | n + 1 => by
     have h := accum_orbit_eq (lam := lam) (crit := crit)
       (a0 := a0) n
     have hcast : (((n + 1 : Nat)) : Rat) = (n : Rat) + 1 := by
       simp
-    simp only [accumOrbit, geom]
+    simp only [accumOrbit, geom, Finset.sum_range_succ] at h ⊢
     rw [h, hcast, orbit_eq]
     grind
 
@@ -323,3 +356,9 @@ theorem accumulation_exact :
   exact ⟨fun n => geom_mul n, fun n => accum_orbit_eq n,
     fun n => accum_ramp_eq n, fun n => tri_two n,
     fun n => bernoulli hlam n, fun n => pow_ge_one hlam n⟩
+
+end
+
+end GriffithFlawInterface
+
+end LeanPool

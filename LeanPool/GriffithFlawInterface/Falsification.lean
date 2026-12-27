@@ -12,20 +12,15 @@ public import LeanPool.GriffithFlawInterface.Evolution
 public import LeanPool.GriffithFlawInterface.Interval
 public import LeanPool.GriffithFlawInterface.Regimes
 
-/-! # Degeneracy, kill criteria, capstone
+/-! # Readout obstructions and specimen exit
 
-No single energy, barrier, or critical-stress-squared
-readout across systems returns flaw width, by
-explicit witness pairs sharing the readout at
-different widths; energy does not even identify
-width inside one system, since widths symmetric
-around critical width share energy. Kill criteria
-are exact: energy above barrier, growth verdict
-below critical width, arrest past it, recovered
-mismatch, flip inside a specimen whose critical
-width reaches its size, and growth at zero stress
-each kill the candidate picture with no refit. The
-capstone is a conjunction, stated as such. -/
+Different widths can share the same energy, barrier, or critical-stress-squared
+readout when the model parameters vary. The obstructions below use the
+normalized slope and energy laws. The subcritical capstone concerns those laws
+and the declared orbit below the critical width. Separate exit theorems describe
+when the extended orbit passes the upper specimen boundary or reaches
+nonpositive width.
+-/
 
 namespace LeanPool.GriffithFlawInterface
 
@@ -152,8 +147,6 @@ theorem capstone_griffith_flaw :
     recSigma E g (critStressSq E g sigma) = sigma ∧
     (∀ n : Nat, crackOrbit lam (critWidth s E g) sigma n
         < critWidth s E g) ∧
-    (∀ B : Rat, critWidth s E g < sigma → ∃ n : Nat,
-        B < crackOrbit lam (critWidth s E g) sigma n) ∧
     energy s E g (2 * critWidth s E g - sigma)
       = energy s E g sigma ∧
     (critWidth s E g < H
@@ -167,7 +160,6 @@ theorem capstone_griffith_flaw :
     barrier_eq_g_mul_critWidth hs hE,
     recSigma_critStressSq hE hg hsg,
     fun n => (orbit_sub hlam hlt n).1,
-    fun B h => orbit_exceeds hlam h,
     energy_symm hs hE,
     fun h => (specimen_flip_inside hs hE hg h).1,
     fun h => specimen_no_flip hs hE h⟩
@@ -177,3 +169,30 @@ theorem capstone_griffith_flaw :
     have h2 := (energy_eq_barrier_iff hs hE).mp he
     grind
   · grind
+
+/-- A supercritical extended orbit exits through the upper specimen boundary
+and every subsequent iterate remains above that boundary. -/
+theorem supercritical_specimen_exit :
+    ∀ {lam crit a0 H : Rat}, 0 < lam → crit < a0 →
+      ∃ n : Nat, ∀ k ≥ n, H < crackOrbit lam crit a0 k := by
+  intro lam crit a0 H hlam h0
+  obtain ⟨n, hn⟩ := orbit_exceeds (B := H) hlam h0
+  have increases : Monotone (crackOrbit lam crit a0) :=
+    monotone_nat_of_le_succ fun m => (orbit_super hlam h0 m).2.le
+  exact ⟨n, fun k hk => hn.trans_le (increases hk)⟩
+
+/-- A subcritical extended orbit eventually leaves the positive-width domain. -/
+theorem subcritical_specimen_exit :
+    ∀ {lam crit a0 : Rat}, 0 < lam → a0 < crit →
+      ∃ n : Nat, ∀ k ≥ n, crackOrbit lam crit a0 k ≤ 0 := by
+  intro lam crit a0 hlam h0
+  obtain ⟨n, hn⟩ := orbit_below (eps := 0) hlam h0
+  have decreases : Antitone (crackOrbit lam crit a0) :=
+    antitone_nat_of_succ_le fun m => (orbit_sub hlam h0 m).2.le
+  exact ⟨n, fun k hk => (decreases hk).trans hn.le⟩
+
+end
+
+end GriffithFlawInterface
+
+end LeanPool

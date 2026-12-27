@@ -1,39 +1,17 @@
 slug: griffith-flaw-interface
 
-title: "Griffith flaw interface: derived critical width flips growth"
+title: "Griffith flaw interface: energy slope, admissible histories and interval readouts"
 
 summary: >-
-  Exact rational formalization of a candidate interface flaw under
-  Griffith energy balance, with the width law derived from the energy
-  landscape rather than stipulated. An interface flaw of width sigma in
-  a specimen of size H under declared stress s, modulus E, and surface
-  energy g has reduced energy surface cost twice g sigma against
-  elastic release s squared over E times sigma squared, prefactor
-  convention declared openly. Completing the square derives critical
-  width g E over s squared as unique energy maximum and slope zero,
-  barrier g squared E over s squared, and pinned relations drive   times
-  critical width equals g and barrier equals g times critical   width.
-  No added numbers: stress, modulus, surface energy, specimen   size,
-  width, orbit fraction, targets, interval bounds, ramp starts   and
-  steps, scaling, and tolerance are declared inputs; the only   known
-  relation used is Griffith energy balance, elastic release   quadratic
-  in crack length against surface cost linear in crack   length, with
-  the fracture record cited qualitatively only, no   measured value
-  used, and no DOI asserted. Physically admissible   regimes are
-  characterized exactly: positive stress and surface   energy flip
-  growth exactly at critical width, zero stress never   flips, zero
-  surface energy is unstable at every positive width,   critical width
-  below specimen size flips inside the specimen, and   critical width at
-  or beyond specimen size means no flip inside it.   Declared crack-
-  orbit and ramp dynamics are separate from physical   interpretation,
-  with geometric deviation and telescoping   accumulation proved.
-  Interval readouts force sharp attainable   bounds intersected with the
-  specimen range, orbits cross every   bound in finite steps, exact
-  finite arrival at critical width is   obstructed, driven energy
-  targets carry an exact rational-square   characterization, and exact
-  kill criteria are proved. C19   foundation is Greg D. Partin's
-  construction, credited distinctly,   not a coauthor, no C19 result
-  used. Candidate model only; physical   realization remains open.
+  The normalized rational quadratic balances surface cost against elastic release, motivated by
+  A. A. Griffith. Its critical width is the unique energy maximum and the point where the slope
+  changes sign. The finite-width increment has its own exact sign criterion. A stipulated crack
+  map is the first coordinate of negative-gain pair relaxation. For an initial width in (0, H],
+  the entire history through step n stays in the specimen exactly when the closed-form endpoint
+  does. Supercritical extended orbits eventually exceed H, and subcritical extended orbits
+  eventually have nonpositive width. The inverse readout interval clips at H, and positive
+  critical-stress targets are attainable in the specimen exactly above or at the boundary
+  readout.
 
 branch: mathematical physics
 
@@ -48,7 +26,8 @@ source:
   authors:
     - Joseph Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/7799e7d0ac7b5f2953d76ff168738583de280e30/LeanPool/GriffithFlawInterface
+  revision: 7799e7d0ac7b5f2953d76ff168738583de280e30
   github_repo: malahydeal/lean-pool
   branch: malahydeal/griffith-flaw-interface
 
@@ -59,18 +38,11 @@ status: verified
 provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joe Bolle directed the research, designed and selected
-  the model, and reviewed the result; Kai (AI) wrote most of the Lean
-  proofs and carried out the formalization and pool port. Joe Bolle is
-  responsible for the submission, on branch malahydeal/griffith-flaw-
-  interface of malahydeal/lean-pool. Licenses distinct: this Lean
-  source Apache-2.0; background main paper Zenodo DOI
-  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin MIT,
-  credited distinctly, not a coauthor, no C19 result used; fracture
-  record cited qualitatively only, no measured value used and no DOI
-  asserted. No added numbers: declared inputs only. The width law is
-  derived from the energy landscape by completing the square, not
-  stipulated, and admissible regimes are characterized exactly.
+  Joseph Bolle provided research direction, model design, and review, and is responsible for the
+  submission. Kai wrote most of the original Lean proofs. Codex formalized the specimen history,
+  exit and target characterizations and the bridge to PreparedStability during review response.
+  The Lean source is Apache-2.0. Griffith’s article (https://doi.org/10.1098/rsta.1921.0006)
+  supplies the energy-balance background.
 
 main_declarations:
   - LeanPool.GriffithFlawInterface.flaw_profile_exact
@@ -93,6 +65,12 @@ main_declarations:
   - LeanPool.GriffithFlawInterface.degeneracy_obstruction
   - LeanPool.GriffithFlawInterface.falsification_kill_criteria
   - LeanPool.GriffithFlawInterface.capstone_griffith_flaw
+  - LeanPool.GriffithFlawInterface.energy_increase_iff
+  - LeanPool.GriffithFlawInterface.admissible_crack_history
+  - LeanPool.GriffithFlawInterface.interval_specimen_width_iff
+  - LeanPool.GriffithFlawInterface.specimen_stress_target_iff
+  - LeanPool.GriffithFlawInterface.supercritical_specimen_exit
+  - LeanPool.GriffithFlawInterface.subcritical_specimen_exit
 
 main_results:
   - declaration: LeanPool.GriffithFlawInterface.flaw_profile_exact
@@ -114,9 +92,8 @@ main_results:
       criticality equivalent to critical stress squared.
   - declaration: LeanPool.GriffithFlawInterface.width_flips_growth
     informal: >-
-      width flips growth verdict exactly at critical width: stable
-      below, marginal at it, unstable past it, pinned relations and zero
-      energy at twice critical width.
+      The slope and margin change sign at critical width, where both are zero. The energy
+      vanishes at twice critical width.
   - declaration: LeanPool.GriffithFlawInterface.cross_readout_consistency
     informal: >-
       two stresses sharing one flaw: critical-width and barrier ratios
@@ -129,10 +106,9 @@ main_results:
       share energy.
   - declaration: LeanPool.GriffithFlawInterface.interval_readout_bounds
     informal: >-
-      interval critical-stress-squared readout forces sharp recovered-
-      width bounds intersected with specimen range, every width between
-      attained by feasible readout, endpoints and specimen cut endpoint
-      attained.
+      Every recovered width within the clipped band is attained. The lower endpoint is attained,
+      and the original upper endpoint survives exactly when it is at most H. The specimen
+      boundary is attained when it lies in the inverse interval.
   - declaration: LeanPool.GriffithFlawInterface.interval_width_bounds
     informal: >-
       width interval traps margin, slope, and critical stress squared on
@@ -143,23 +119,20 @@ main_results:
       containing that width; disjointness excluded.
   - declaration: LeanPool.GriffithFlawInterface.width_ramp_evolution
     informal: >-
-      width ramp crosses critical width in finite steps and stays
-      unstable past it, stable before crossing.
+      A positive prescribed ramp crosses the critical width in finitely many steps, with a
+      positive margin before and a negative margin after it.
   - declaration: LeanPool.GriffithFlawInterface.crack_orbit_evolution
     informal: >-
-      declared crack orbit deviation geometric exact, supercritical
-      grows, subcritical shrinks, never reaches critical width in finite
-      steps, energy along orbit exact, critical start fixed.
+      The extended rational orbit has exact geometric deviation and exact energy. Supercritical
+      widths increase, subcritical widths decrease, and the critical width is a fixed point.
   - declaration: LeanPool.GriffithFlawInterface.accumulation_exact
     informal: >-
       geometric sum, accumulated orbit, accumulated ramp, triangular
       identity, Bernoulli bound, and power lower bound exact.
   - declaration: LeanPool.GriffithFlawInterface.tolerance_attainment
     informal: >-
-      every tolerance attained: supercritical orbit exceeds any bound,
-      subcritical orbit falls below any level, stress scaling drives
-      critical width below any positive tolerance or above any bound;
-      existence only.
+      The extended supercritical orbit exceeds every bound, and the extended subcritical orbit
+      falls below every bound. Stress scaling gives the stated tolerances for critical width.
   - declaration: LeanPool.GriffithFlawInterface.finite_arrival_obstruction
     informal: >-
       critical width never reached in finite orbit steps from different
@@ -168,17 +141,13 @@ main_results:
       critical stress squared impossible.
   - declaration: LeanPool.GriffithFlawInterface.driven_attainment
     informal: >-
-      driven margin, critical-stress-squared, and slope targets attained
-      uniquely inside true feasible ranges; driven energy target
-      characterized exactly by rational-square deficit condition; above-
-      barrier energy impossible.
+      Algebraic targets on nonnegative widths for margin, slope, and energy, and on positive
+      widths for critical stress squared. The energy target requires an exact rational-square
+      deficit.
   - declaration: LeanPool.GriffithFlawInterface.admissible_regimes
     informal: >-
-      admissible regimes exact: positive critical width, zero stress
-      never flips, zero surface energy unstable at every positive width,
-      specimen flip inside exactly below specimen size, no flip at or
-      beyond it, energy sign regimes, half-critical energy three
-      quarters barrier.
+      Critical width and the slope sign in the declared quadratic under the stated stress and
+      surface energy hypotheses, with the specimen cutoff and energy sign regimes.
   - declaration: LeanPool.GriffithFlawInterface.scaling_regimes
     informal: >-
       stress, surface, modulus, and length scaling exact; joint stress
@@ -189,15 +158,35 @@ main_results:
       across systems returns width, by explicit witness pairs.
   - declaration: LeanPool.GriffithFlawInterface.falsification_kill_criteria
     informal: >-
-      kill criteria exact: energy above barrier, growth below critical
-      width, arrest past it, recovered mismatch and direction, growth at
-      zero stress, pinned relations, flip inside specimen at or beyond
-      critical width.
+      Energy above the barrier is impossible. The slope changes sign at the critical width, and
+      critical-stress readout recovers a positive width under the stated hypotheses.
   - declaration: LeanPool.GriffithFlawInterface.capstone_griffith_flaw
     informal: >-
-      capstone conjunction: derived critical width stable below it while
-      pinned barrier relation holds, width recovered, orbit stays
-      subcritical, energy symmetry, specimen regimes. Candidate only.
+      Subcritical energy, positive slope and margin, exact inverse readout, energy symmetry, and
+      the geometric orbit below its critical width.
+
+  - declaration: LeanPool.GriffithFlawInterface.energy_increase_iff
+    informal: >-
+      Exact sign criterion for the energy change under a positive width increment.
+  - declaration: LeanPool.GriffithFlawInterface.admissible_crack_history
+    informal: >-
+      An admissible initial history stays within the specimen through n exactly when the closed-
+      form endpoint is positive and at most H.
+  - declaration: LeanPool.GriffithFlawInterface.interval_specimen_width_iff
+    informal: >-
+      The realized positive widths for a positive ordered readout band form the inverse interval
+      clipped at H.
+  - declaration: LeanPool.GriffithFlawInterface.specimen_stress_target_iff
+    informal: >-
+      The positive critical-stress-squared targets attainable in the specimen start at the
+      boundary readout.
+  - declaration: LeanPool.GriffithFlawInterface.supercritical_specimen_exit
+    informal: >-
+      Every supercritical extended orbit with positive gain eventually exceeds H permanently.
+  - declaration: LeanPool.GriffithFlawInterface.subcritical_specimen_exit
+    informal: >-
+      Every subcritical extended orbit with positive gain eventually leaves the positive-width
+      domain permanently.
 
 tags:
   - mathematical-physics

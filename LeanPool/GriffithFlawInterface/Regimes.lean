@@ -8,22 +8,15 @@ module
 
 public import LeanPool.GriffithFlawInterface.Basic
 
-/-! # Admissible regimes and scaling
+/-! # Slope and scaling regimes
 
-Physically admissible regimes are characterized
-exactly. Positive stress and surface energy give a
-positive critical width and a flip. Zero stress
-never flips: slope stays at twice surface energy
-and energy grows linearly. Zero surface energy is
-unstable at every positive width. Against specimen
-size H: critical width below H flips inside the
-specimen, critical width at H is marginal at the
-boundary, and critical width at or beyond H means
-every admissible flaw below H is stable, so no flip
-occurs inside the specimen. Energy is positive
-exactly between zero and twice critical width,
-zero at both ends, negative past twice critical
-width. Scaling regimes are exact. -/
+At positive stress and modulus, the critical width gives the change of slope
+in the normalized energy. At zero stress the slope is constant. At positive
+stress and zero surface energy it is negative for positive widths. When
+the critical width reaches or exceeds the specimen size, the interior has
+positive slope. The energy is positive between zero and twice the critical
+width under the stated positive-parameter hypotheses.
+-/
 
 namespace LeanPool.GriffithFlawInterface
 
@@ -223,3 +216,9 @@ theorem scaling_regimes :
     critWidth_modulus_scale, barrier_modulus_scale,
     drive_stress_scale, margin_length_scale,
     energy_length_scale, critWidth_joint_invariant hk⟩
+
+end
+
+end GriffithFlawInterface
+
+end LeanPool

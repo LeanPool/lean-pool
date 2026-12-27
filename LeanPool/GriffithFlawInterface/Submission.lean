@@ -6,6 +6,8 @@ Authors: Joe Bolle, Kai
 
 module
 
+meta import LeanPoolLinters.Challenge
+
 public import LeanPool.GriffithFlawInterface.Attainment
 public import LeanPool.GriffithFlawInterface.Basic
 public import LeanPool.GriffithFlawInterface.Evolution
@@ -13,15 +15,13 @@ public import LeanPool.GriffithFlawInterface.Falsification
 public import LeanPool.GriffithFlawInterface.Interval
 public import LeanPool.GriffithFlawInterface.Regimes
 
+/-! Exercises for the Griffith flaw interface. -/
+
 open LeanPool.GriffithFlawInterface
 
-public section
+challenge_pair
 
-/-! Submission statements are generated restatements
-of the core mains and non-evidence; they differ from
-Challenge only in proof terms. -/
-
-public theorem flaw_profile_exact_submission :
+public theorem flaw_profile_exact_challenge :
     ∀ {s E g H sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g) (_hH : 0 < H) (_hsg : 0 < sigma)
     (_hlt : sigma < critWidth s E g) (_hH2 : sigma < H),
@@ -33,9 +33,9 @@ public theorem flaw_profile_exact_submission :
     barrier s E g = g * critWidth s E g ∧
     recSigma E g (critStressSq E g sigma) = sigma ∧
     (sigma < s → critWidth s E g < critWidth sigma E g) :=
-  flaw_profile_exact
+  LeanPool.GriffithFlawInterface.flaw_profile_exact
 
-public theorem derived_energy_law_submission :
+public theorem derived_energy_law_challenge :
     ∀ {s E g : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g),
     (∀ a : Rat, energy s E g a
@@ -51,9 +51,9 @@ public theorem derived_energy_law_submission :
         = d * (2 * g - drive s E * (2 * a + d))) ∧
     (∀ a : Rat, slope s E g a
         = 2 * drive s E * (critWidth s E g - a)) :=
-  derived_energy_law
+  LeanPool.GriffithFlawInterface.derived_energy_law
 
-public theorem threshold_regime_exact_submission :
+public theorem threshold_regime_exact_challenge :
     ∀ {s E g sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g) (_hsg : 0 ≤ sigma),
     (0 < slope s E g sigma ↔ sigma < critWidth s E g) ∧
@@ -65,9 +65,9 @@ public theorem threshold_regime_exact_submission :
         ↔ 0 < sigma ∧ sigma < 2 * critWidth s E g) ∧
     (0 < sigma → (sigma = critWidth s E g
         ↔ critStressSq E g sigma = s ^ 2)) :=
-  threshold_regime_exact
+  LeanPool.GriffithFlawInterface.threshold_regime_exact
 
-public theorem width_flips_growth_submission :
+public theorem width_flips_growth_challenge :
     ∀ {s E g : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g),
     (∀ sigma : Rat, sigma < critWidth s E g
@@ -80,9 +80,9 @@ public theorem width_flips_growth_submission :
     barrier s E g = g * critWidth s E g ∧
     energy s E g (critWidth s E g) = barrier s E g ∧
     energy s E g (2 * critWidth s E g) = 0 :=
-  width_flips_growth
+  LeanPool.GriffithFlawInterface.width_flips_growth
 
-public theorem cross_readout_consistency_submission :
+public theorem cross_readout_consistency_challenge :
     ∀ {s t E g sigma : Rat} (_hs : 0 < s) (_ht : 0 < t)
     (_hE : 0 < E) (_hg : 0 < g) (_hsg : 0 < sigma),
     critWidth s E g / critWidth t E g = (t / s) ^ 2 ∧
@@ -95,9 +95,9 @@ public theorem cross_readout_consistency_submission :
         ∧ barrier t E g < barrier s E g) ∧
     (sigma = critWidth s E g
         ↔ critStressSq E g sigma = s ^ 2) :=
-  cross_readout_consistency
+  LeanPool.GriffithFlawInterface.cross_readout_consistency
 
-public theorem width_identification_submission :
+public theorem width_identification_challenge :
     ∀ {s E g : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g),
     (∀ a b : Rat, slope s E g a = slope s E g b → a = b) ∧
@@ -109,9 +109,9 @@ public theorem width_identification_submission :
     energy s E g 0 = energy s E g (2 * critWidth s E g) ∧
     (0 : Rat) ≠ 2 * critWidth s E g ∧
     (∀ a b : Rat, a < b → slope s E g b < slope s E g a) :=
-  width_identification
+  LeanPool.GriffithFlawInterface.width_identification
 
-public theorem interval_readout_bounds_submission :
+public theorem interval_readout_bounds_challenge :
     ∀ {E g H sigma lo hi : Rat} (_hE : 0 < E) (_hg : 0 < g)
     (_hH : 0 < H) (_hsg : 0 < sigma) (_hlo : 0 < lo)
     (_hlohi : lo ≤ hi)
@@ -124,14 +124,14 @@ public theorem interval_readout_bounds_submission :
         → w ≤ H → ∃ r : Rat, lo ≤ r ∧ r ≤ hi
           ∧ recSigma E g r = w ∧ w ≤ H) ∧
     (∃ r : Rat, lo ≤ r ∧ r ≤ hi ∧ recSigma E g r
-        = recSigma E g hi) ∧
+        = recSigma E g hi ∧ recSigma E g r ≤ H) ∧
     (recSigma E g lo ≤ H → ∃ r : Rat, lo ≤ r ∧ r ≤ hi
         ∧ recSigma E g r = recSigma E g lo) ∧
     (H ≤ recSigma E g lo → recSigma E g hi ≤ H
         → ∃ r : Rat, lo ≤ r ∧ r ≤ hi ∧ recSigma E g r = H) :=
-  interval_readout_bounds
+  LeanPool.GriffithFlawInterface.interval_readout_bounds
 
-public theorem interval_width_bounds_submission :
+public theorem interval_width_bounds_challenge :
     ∀ {s E g a b sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g) (_ha : 0 < a) (_h1 : a ≤ sigma)
     (_h2 : sigma ≤ b),
@@ -144,9 +144,9 @@ public theorem interval_width_bounds_submission :
     (b ≤ critWidth s E g → energy s E g a
         ≤ energy s E g sigma
         ∧ energy s E g sigma ≤ energy s E g b) :=
-  interval_width_bounds
+  LeanPool.GriffithFlawInterface.interval_width_bounds
 
-public theorem interval_common_width_submission :
+public theorem interval_common_width_challenge :
     ∀ {E1 g1 E2 g2 sigma lo1 hi1 lo2 hi2 : Rat}
     (_hE1 : 0 < E1) (_hg1 : 0 < g1) (_hE2 : 0 < E2)
     (_hg2 : 0 < g2) (_hsg : 0 < sigma) (_hlo1 : 0 < lo1)
@@ -163,9 +163,9 @@ public theorem interval_common_width_submission :
     sigma ≤ recSigma E2 g2 lo2 ∧
     (recSigma E1 g1 lo1 < recSigma E2 g2 hi2 → False) ∧
     (recSigma E2 g2 lo2 < recSigma E1 g1 hi1 → False) :=
-  interval_common_width
+  LeanPool.GriffithFlawInterface.interval_common_width
 
-public theorem width_ramp_evolution_submission :
+public theorem width_ramp_evolution_challenge :
     ∀ {s E g a0 d : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g) (_hd : 0 < d),
     (∀ n : Nat, rampWidth a0 d n = a0 + n * d) ∧
@@ -178,9 +178,9 @@ public theorem width_ramp_evolution_submission :
         → 0 < slope s E g (rampWidth a0 d n)) ∧
     (∀ n : Nat, rampWidth a0 d n
         < rampWidth a0 d (n + 1)) :=
-  width_ramp_evolution
+  LeanPool.GriffithFlawInterface.width_ramp_evolution
 
-public theorem crack_orbit_evolution_submission :
+public theorem crack_orbit_evolution_challenge :
     ∀ {s E g lam a0 : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g) (_hlam : 0 < lam),
     (∀ n : Nat, crackOrbit lam (critWidth s E g) a0 n
@@ -209,9 +209,9 @@ public theorem crack_orbit_evolution_submission :
           * (a0 - critWidth s E g) ^ 2) ∧
     (∀ n : Nat, crackOrbit lam (critWidth s E g)
         (critWidth s E g) n = critWidth s E g) :=
-  crack_orbit_evolution
+  LeanPool.GriffithFlawInterface.crack_orbit_evolution
 
-public theorem accumulation_exact_submission :
+public theorem accumulation_exact_challenge :
     ∀ {lam crit a0 a d r : Rat} (_hlam : 0 ≤ lam),
     (∀ n : Nat, (r - 1) * geom r n = r ^ n - 1) ∧
     (∀ n : Nat, accumOrbit lam crit a0 n
@@ -220,9 +220,9 @@ public theorem accumulation_exact_submission :
     (∀ n : Nat, 2 * tri n = (n : Rat) * ((n : Rat) - 1)) ∧
     (∀ n : Nat, 1 + n * lam ≤ (1 + lam) ^ n) ∧
     (∀ n : Nat, 1 ≤ (1 + lam) ^ n) :=
-  accumulation_exact
+  LeanPool.GriffithFlawInterface.accumulation_exact
 
-public theorem tolerance_attainment_submission :
+public theorem tolerance_attainment_challenge :
     ∀ {s E g lam a0 : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g) (_hlam : 0 < lam),
     (critWidth s E g < a0 → ∀ B : Rat, ∃ n : Nat,
@@ -233,9 +233,9 @@ public theorem tolerance_attainment_submission :
         ∧ critWidth (n * s) E g < eps) ∧
     (∀ B : Rat, ∃ n : Nat, 0 < n
         ∧ B < critWidth (s / n) E g) :=
-  tolerance_attainment
+  LeanPool.GriffithFlawInterface.tolerance_attainment
 
-public theorem finite_arrival_obstruction_submission :
+public theorem finite_arrival_obstruction_challenge :
     ∀ {s E g lam a0 : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g) (_hlam : 0 < lam),
     (a0 ≠ critWidth s E g → ∀ n : Nat,
@@ -250,9 +250,9 @@ public theorem finite_arrival_obstruction_submission :
     (∀ a : Rat, energy s E g a ≤ barrier s E g) ∧
     (∀ r : Rat, r ≤ 0 → ∀ sigma : Rat, 0 < sigma
         → critStressSq E g sigma ≠ r) :=
-  finite_arrival_obstruction
+  LeanPool.GriffithFlawInterface.finite_arrival_obstruction
 
-public theorem driven_attainment_submission :
+public theorem driven_attainment_challenge :
     ∀ {s E g : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g),
     (∀ t : Rat, t ≤ critWidth s E g → ∃ sigma : Rat,
@@ -272,9 +272,9 @@ public theorem driven_attainment_submission :
             ∨ 0 ≤ critWidth s E g - d)) ∧
     (∀ y : Rat, barrier s E g < y → ∀ sigma : Rat,
         energy s E g sigma ≠ y) :=
-  driven_attainment
+  LeanPool.GriffithFlawInterface.driven_attainment
 
-public theorem admissible_regimes_submission :
+public theorem admissible_regimes_challenge :
     ∀ {s E g H sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g) (_hH : 0 < H) (_hsg : 0 ≤ sigma),
     0 < critWidth s E g ∧
@@ -296,9 +296,9 @@ public theorem admissible_regimes_submission :
         → 0 < energy s E g sigma) ∧
     energy s E g (critWidth s E g / 2)
       = 3 * barrier s E g / 4 :=
-  admissible_regimes
+  LeanPool.GriffithFlawInterface.admissible_regimes
 
-public theorem scaling_regimes_submission :
+public theorem scaling_regimes_challenge :
     ∀ {s E g sigma k : Rat} (_hk : k ≠ 0),
     critWidth (k * s) E g = critWidth s E g / k ^ 2 ∧
     barrier (k * s) E g = barrier s E g / k ^ 2 ∧
@@ -312,9 +312,9 @@ public theorem scaling_regimes_submission :
     energy s E (k * g) (k * sigma)
       = k ^ 2 * energy s E g sigma ∧
     critWidth (k * s) E (k ^ 2 * g) = critWidth s E g :=
-  scaling_regimes
+  LeanPool.GriffithFlawInterface.scaling_regimes
 
-public theorem degeneracy_obstruction_submission :
+public theorem degeneracy_obstruction_challenge :
     (¬ ∃ f : Rat → Rat, ∀ sigma : Rat, 0 ≤ sigma
         → f (energy 1 1 1 sigma) = sigma) ∧
     (¬ ∃ f : Rat → Rat, ∀ s E g sigma : Rat, 0 < s
@@ -323,9 +323,9 @@ public theorem degeneracy_obstruction_submission :
     (¬ ∃ f : Rat → Rat, ∀ E g sigma : Rat, 0 < E
         → 0 < g → 0 < sigma
         → f (critStressSq E g sigma) = sigma) :=
-  degeneracy_obstruction
+  LeanPool.GriffithFlawInterface.degeneracy_obstruction
 
-public theorem falsification_kill_criteria_submission :
+public theorem falsification_kill_criteria_challenge :
     ∀ {s E g H sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g) (_hH : 0 < H) (_hsg : 0 < sigma),
     (∀ y : Rat, barrier s E g < y
@@ -347,9 +347,9 @@ public theorem falsification_kill_criteria_submission :
     drive s E * critWidth s E g = g ∧
     (H ≤ critWidth s E g → ∀ w : Rat, w < H
         → 0 < slope s E g w) :=
-  falsification_kill_criteria
+  LeanPool.GriffithFlawInterface.falsification_kill_criteria
 
-public theorem capstone_griffith_flaw_submission :
+public theorem capstone_griffith_flaw_challenge :
     ∀ {s E g H sigma lam : Rat} (_hs : 0 < s) (_hE : 0 < E)
     (_hg : 0 < g) (_hH : 0 < H) (_hsg : 0 < sigma)
     (_hlt : sigma < critWidth s E g) (_hH2 : sigma < H)
@@ -362,13 +362,45 @@ public theorem capstone_griffith_flaw_submission :
     recSigma E g (critStressSq E g sigma) = sigma ∧
     (∀ n : Nat, crackOrbit lam (critWidth s E g) sigma n
         < critWidth s E g) ∧
-    (∀ B : Rat, critWidth s E g < sigma → ∃ n : Nat,
-        B < crackOrbit lam (critWidth s E g) sigma n) ∧
     energy s E g (2 * critWidth s E g - sigma)
       = energy s E g sigma ∧
     (critWidth s E g < H
         → ∃ w : Rat, w < H ∧ slope s E g w < 0) ∧
     (H ≤ critWidth s E g → ∀ w : Rat, w < H
         → 0 < slope s E g w) :=
-  capstone_griffith_flaw
+  LeanPool.GriffithFlawInterface.capstone_griffith_flaw
 
+public theorem energy_increase_iff_challenge :
+    ∀ {s E g a d : Rat}, 0 < d →
+      (energy s E g a < energy s E g (a + d) ↔
+        drive s E * (2 * a + d) < 2 * g) :=
+  LeanPool.GriffithFlawInterface.energy_increase_iff
+
+public theorem admissible_crack_history_challenge :
+    ∀ {lam crit a0 H : Rat}, 0 < lam → 0 < a0 → a0 ≤ H → ∀ n : Nat,
+      (∀ k ≤ n, 0 < crackOrbit lam crit a0 k ∧ crackOrbit lam crit a0 k ≤ H) ↔
+        0 < crit + (1 + lam) ^ n * (a0 - crit) ∧
+          crit + (1 + lam) ^ n * (a0 - crit) ≤ H :=
+  LeanPool.GriffithFlawInterface.admissible_crack_history
+
+public theorem interval_specimen_width_iff_challenge :
+    ∀ {E g H lo hi w : Rat} (_hE : 0 < E) (_hg : 0 < g) (_hlo : 0 < lo) (_hle : lo ≤ hi),
+      (∃ r : Rat, lo ≤ r ∧ r ≤ hi ∧ recSigma E g r = w ∧ w ≤ H) ↔
+        recSigma E g hi ≤ w ∧ w ≤ min (recSigma E g lo) H :=
+  LeanPool.GriffithFlawInterface.interval_specimen_width_iff
+
+public theorem specimen_stress_target_iff_challenge :
+    ∀ {E g H r : Rat} (_hE : 0 < E) (_hg : 0 < g) (_hH : 0 < H) (_hr : 0 < r),
+      (∃ w : Rat, 0 < w ∧ w ≤ H ∧ critStressSq E g w = r) ↔
+        critStressSq E g H ≤ r :=
+  LeanPool.GriffithFlawInterface.specimen_stress_target_iff
+
+public theorem supercritical_specimen_exit_challenge :
+    ∀ {lam crit a0 H : Rat}, 0 < lam → crit < a0 →
+      ∃ n : Nat, ∀ k ≥ n, H < crackOrbit lam crit a0 k :=
+  LeanPool.GriffithFlawInterface.supercritical_specimen_exit
+
+public theorem subcritical_specimen_exit_challenge :
+    ∀ {lam crit a0 : Rat}, 0 < lam → a0 < crit →
+      ∃ n : Nat, ∀ k ≥ n, crackOrbit lam crit a0 k ≤ 0 :=
+  LeanPool.GriffithFlawInterface.subcritical_specimen_exit

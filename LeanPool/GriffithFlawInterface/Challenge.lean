@@ -15,15 +15,11 @@ public import LeanPool.GriffithFlawInterface.Falsification
 public import LeanPool.GriffithFlawInterface.Interval
 public import LeanPool.GriffithFlawInterface.Regimes
 
+/-! Exercises for the Griffith flaw interface. -/
+
 open LeanPool.GriffithFlawInterface
 
 challenge_pair
-
-public section
-
-/-! Challenge statements are generated restatements of
-the core mains and non-evidence; they differ from
-Submission only in proof terms. -/
 
 public theorem flaw_profile_exact_challenge :
     ∀ {s E g H sigma : Rat} (_hs : 0 < s) (_hE : 0 < E)
@@ -36,7 +32,7 @@ public theorem flaw_profile_exact_challenge :
     drive s E * critWidth s E g = g ∧
     barrier s E g = g * critWidth s E g ∧
     recSigma E g (critStressSq E g sigma) = sigma ∧
-    (sigma < s → critWidth s E g < critWidth sigma E g) := by
+    (sigma < s → critWidth s E g < critWidth sigma E g) :=
   sorry
 
 public theorem derived_energy_law_challenge :
@@ -54,7 +50,7 @@ public theorem derived_energy_law_challenge :
     (∀ a d : Rat, energy s E g (a + d) - energy s E g a
         = d * (2 * g - drive s E * (2 * a + d))) ∧
     (∀ a : Rat, slope s E g a
-        = 2 * drive s E * (critWidth s E g - a)) := by
+        = 2 * drive s E * (critWidth s E g - a)) :=
   sorry
 
 public theorem threshold_regime_exact_challenge :
@@ -68,7 +64,7 @@ public theorem threshold_regime_exact_challenge :
     (0 < energy s E g sigma
         ↔ 0 < sigma ∧ sigma < 2 * critWidth s E g) ∧
     (0 < sigma → (sigma = critWidth s E g
-        ↔ critStressSq E g sigma = s ^ 2)) := by
+        ↔ critStressSq E g sigma = s ^ 2)) :=
   sorry
 
 public theorem width_flips_growth_challenge :
@@ -83,7 +79,7 @@ public theorem width_flips_growth_challenge :
     drive s E * critWidth s E g = g ∧
     barrier s E g = g * critWidth s E g ∧
     energy s E g (critWidth s E g) = barrier s E g ∧
-    energy s E g (2 * critWidth s E g) = 0 := by
+    energy s E g (2 * critWidth s E g) = 0 :=
   sorry
 
 public theorem cross_readout_consistency_challenge :
@@ -98,7 +94,7 @@ public theorem cross_readout_consistency_challenge :
     (s < t → critWidth t E g < critWidth s E g
         ∧ barrier t E g < barrier s E g) ∧
     (sigma = critWidth s E g
-        ↔ critStressSq E g sigma = s ^ 2) := by
+        ↔ critStressSq E g sigma = s ^ 2) :=
   sorry
 
 public theorem width_identification_challenge :
@@ -112,7 +108,7 @@ public theorem width_identification_challenge :
         = energy s E g a) ∧
     energy s E g 0 = energy s E g (2 * critWidth s E g) ∧
     (0 : Rat) ≠ 2 * critWidth s E g ∧
-    (∀ a b : Rat, a < b → slope s E g b < slope s E g a) := by
+    (∀ a b : Rat, a < b → slope s E g b < slope s E g a) :=
   sorry
 
 public theorem interval_readout_bounds_challenge :
@@ -128,11 +124,11 @@ public theorem interval_readout_bounds_challenge :
         → w ≤ H → ∃ r : Rat, lo ≤ r ∧ r ≤ hi
           ∧ recSigma E g r = w ∧ w ≤ H) ∧
     (∃ r : Rat, lo ≤ r ∧ r ≤ hi ∧ recSigma E g r
-        = recSigma E g hi) ∧
+        = recSigma E g hi ∧ recSigma E g r ≤ H) ∧
     (recSigma E g lo ≤ H → ∃ r : Rat, lo ≤ r ∧ r ≤ hi
         ∧ recSigma E g r = recSigma E g lo) ∧
     (H ≤ recSigma E g lo → recSigma E g hi ≤ H
-        → ∃ r : Rat, lo ≤ r ∧ r ≤ hi ∧ recSigma E g r = H) := by
+        → ∃ r : Rat, lo ≤ r ∧ r ≤ hi ∧ recSigma E g r = H) :=
   sorry
 
 public theorem interval_width_bounds_challenge :
@@ -147,7 +143,7 @@ public theorem interval_width_bounds_challenge :
     critStressSq E g sigma ≤ critStressSq E g a ∧
     (b ≤ critWidth s E g → energy s E g a
         ≤ energy s E g sigma
-        ∧ energy s E g sigma ≤ energy s E g b) := by
+        ∧ energy s E g sigma ≤ energy s E g b) :=
   sorry
 
 public theorem interval_common_width_challenge :
@@ -166,7 +162,7 @@ public theorem interval_common_width_challenge :
     recSigma E2 g2 hi2 ≤ sigma ∧
     sigma ≤ recSigma E2 g2 lo2 ∧
     (recSigma E1 g1 lo1 < recSigma E2 g2 hi2 → False) ∧
-    (recSigma E2 g2 lo2 < recSigma E1 g1 hi1 → False) := by
+    (recSigma E2 g2 lo2 < recSigma E1 g1 hi1 → False) :=
   sorry
 
 public theorem width_ramp_evolution_challenge :
@@ -181,7 +177,7 @@ public theorem width_ramp_evolution_challenge :
     (∀ n : Nat, rampWidth a0 d n < critWidth s E g
         → 0 < slope s E g (rampWidth a0 d n)) ∧
     (∀ n : Nat, rampWidth a0 d n
-        < rampWidth a0 d (n + 1)) := by
+        < rampWidth a0 d (n + 1)) :=
   sorry
 
 public theorem crack_orbit_evolution_challenge :
@@ -212,7 +208,7 @@ public theorem crack_orbit_evolution_challenge :
           * ((1 + lam) ^ n) ^ 2
           * (a0 - critWidth s E g) ^ 2) ∧
     (∀ n : Nat, crackOrbit lam (critWidth s E g)
-        (critWidth s E g) n = critWidth s E g) := by
+        (critWidth s E g) n = critWidth s E g) :=
   sorry
 
 public theorem accumulation_exact_challenge :
@@ -223,7 +219,7 @@ public theorem accumulation_exact_challenge :
     (∀ n : Nat, accumRamp a d n = n * a + d * tri n) ∧
     (∀ n : Nat, 2 * tri n = (n : Rat) * ((n : Rat) - 1)) ∧
     (∀ n : Nat, 1 + n * lam ≤ (1 + lam) ^ n) ∧
-    (∀ n : Nat, 1 ≤ (1 + lam) ^ n) := by
+    (∀ n : Nat, 1 ≤ (1 + lam) ^ n) :=
   sorry
 
 public theorem tolerance_attainment_challenge :
@@ -236,7 +232,7 @@ public theorem tolerance_attainment_challenge :
     (∀ eps : Rat, 0 < eps → ∃ n : Nat, 0 < n
         ∧ critWidth (n * s) E g < eps) ∧
     (∀ B : Rat, ∃ n : Nat, 0 < n
-        ∧ B < critWidth (s / n) E g) := by
+        ∧ B < critWidth (s / n) E g) :=
   sorry
 
 public theorem finite_arrival_obstruction_challenge :
@@ -253,7 +249,7 @@ public theorem finite_arrival_obstruction_challenge :
         ↔ a = 0 ∨ a = 2 * critWidth s E g) ∧
     (∀ a : Rat, energy s E g a ≤ barrier s E g) ∧
     (∀ r : Rat, r ≤ 0 → ∀ sigma : Rat, 0 < sigma
-        → critStressSq E g sigma ≠ r) := by
+        → critStressSq E g sigma ≠ r) :=
   sorry
 
 public theorem driven_attainment_challenge :
@@ -275,7 +271,7 @@ public theorem driven_attainment_challenge :
           ∧ (0 ≤ critWidth s E g + d
             ∨ 0 ≤ critWidth s E g - d)) ∧
     (∀ y : Rat, barrier s E g < y → ∀ sigma : Rat,
-        energy s E g sigma ≠ y) := by
+        energy s E g sigma ≠ y) :=
   sorry
 
 public theorem admissible_regimes_challenge :
@@ -299,7 +295,7 @@ public theorem admissible_regimes_challenge :
     (0 < sigma → sigma < 2 * critWidth s E g
         → 0 < energy s E g sigma) ∧
     energy s E g (critWidth s E g / 2)
-      = 3 * barrier s E g / 4 := by
+      = 3 * barrier s E g / 4 :=
   sorry
 
 public theorem scaling_regimes_challenge :
@@ -315,7 +311,7 @@ public theorem scaling_regimes_challenge :
       = k * margin s E g sigma ∧
     energy s E (k * g) (k * sigma)
       = k ^ 2 * energy s E g sigma ∧
-    critWidth (k * s) E (k ^ 2 * g) = critWidth s E g := by
+    critWidth (k * s) E (k ^ 2 * g) = critWidth s E g :=
   sorry
 
 public theorem degeneracy_obstruction_challenge :
@@ -326,7 +322,7 @@ public theorem degeneracy_obstruction_challenge :
         → f (barrier s E g) = sigma) ∧
     (¬ ∃ f : Rat → Rat, ∀ E g sigma : Rat, 0 < E
         → 0 < g → 0 < sigma
-        → f (critStressSq E g sigma) = sigma) := by
+        → f (critStressSq E g sigma) = sigma) :=
   sorry
 
 public theorem falsification_kill_criteria_challenge :
@@ -350,7 +346,7 @@ public theorem falsification_kill_criteria_challenge :
     barrier s E g = g * critWidth s E g ∧
     drive s E * critWidth s E g = g ∧
     (H ≤ critWidth s E g → ∀ w : Rat, w < H
-        → 0 < slope s E g w) := by
+        → 0 < slope s E g w) :=
   sorry
 
 public theorem capstone_griffith_flaw_challenge :
@@ -366,13 +362,45 @@ public theorem capstone_griffith_flaw_challenge :
     recSigma E g (critStressSq E g sigma) = sigma ∧
     (∀ n : Nat, crackOrbit lam (critWidth s E g) sigma n
         < critWidth s E g) ∧
-    (∀ B : Rat, critWidth s E g < sigma → ∃ n : Nat,
-        B < crackOrbit lam (critWidth s E g) sigma n) ∧
     energy s E g (2 * critWidth s E g - sigma)
       = energy s E g sigma ∧
     (critWidth s E g < H
         → ∃ w : Rat, w < H ∧ slope s E g w < 0) ∧
     (H ≤ critWidth s E g → ∀ w : Rat, w < H
-        → 0 < slope s E g w) := by
+        → 0 < slope s E g w) :=
   sorry
 
+public theorem energy_increase_iff_challenge :
+    ∀ {s E g a d : Rat}, 0 < d →
+      (energy s E g a < energy s E g (a + d) ↔
+        drive s E * (2 * a + d) < 2 * g) :=
+  sorry
+
+public theorem admissible_crack_history_challenge :
+    ∀ {lam crit a0 H : Rat}, 0 < lam → 0 < a0 → a0 ≤ H → ∀ n : Nat,
+      (∀ k ≤ n, 0 < crackOrbit lam crit a0 k ∧ crackOrbit lam crit a0 k ≤ H) ↔
+        0 < crit + (1 + lam) ^ n * (a0 - crit) ∧
+          crit + (1 + lam) ^ n * (a0 - crit) ≤ H :=
+  sorry
+
+public theorem interval_specimen_width_iff_challenge :
+    ∀ {E g H lo hi w : Rat} (_hE : 0 < E) (_hg : 0 < g) (_hlo : 0 < lo) (_hle : lo ≤ hi),
+      (∃ r : Rat, lo ≤ r ∧ r ≤ hi ∧ recSigma E g r = w ∧ w ≤ H) ↔
+        recSigma E g hi ≤ w ∧ w ≤ min (recSigma E g lo) H :=
+  sorry
+
+public theorem specimen_stress_target_iff_challenge :
+    ∀ {E g H r : Rat} (_hE : 0 < E) (_hg : 0 < g) (_hH : 0 < H) (_hr : 0 < r),
+      (∃ w : Rat, 0 < w ∧ w ≤ H ∧ critStressSq E g w = r) ↔
+        critStressSq E g H ≤ r :=
+  sorry
+
+public theorem supercritical_specimen_exit_challenge :
+    ∀ {lam crit a0 H : Rat}, 0 < lam → crit < a0 →
+      ∃ n : Nat, ∀ k ≥ n, H < crackOrbit lam crit a0 k :=
+  sorry
+
+public theorem subcritical_specimen_exit_challenge :
+    ∀ {lam crit a0 : Rat}, 0 < lam → a0 < crit →
+      ∃ n : Nat, ∀ k ≥ n, crackOrbit lam crit a0 k ≤ 0 :=
+  sorry
