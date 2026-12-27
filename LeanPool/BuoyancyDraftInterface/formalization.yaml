@@ -5,18 +5,18 @@ version: "v0.4"
 project:
   name: "Buoyancy draft for layered and linearly widening specimens"
   description: >-
-    The constant-cross-section model derives mass and draft from the
-    layered specimen and Archimedes’ balance. It characterizes when the
-    required draft is below, at, or above the specimen height, and when
-    a target draft is achieved by a width between zero and that height.
-    A draft above the specimen height represents displacement that
-    exceeds the specimen’s total volume.
-    For a linearly widening cross-section, the real displaced-mass law
-    has a unique admissible equilibrium depth for loads from zero through
-    the fully submerged displacement. At fixed width the draft orbit
-    uses the PreparedStability affine iteration about the equilibrium.
-    Bounds, overshoot, retreat, and accumulation have their own gain
-    conditions. The unrestricted rational inverses are algebraic.
+    The constant-cross-section model derives mass per unit cross-sectional area
+    and draft from a layered specimen and Archimedes’ balance. Physical target
+    uniqueness assumes positive fluid density and a strictly denser interface.
+    The interval result describes algebraic draft readings and clips recovered
+    widths to the specimen range when the reading is compatible. A draft above
+    specimen height represents displacement beyond the specimen’s total volume.
+    For a linearly widening cross-section, positive base area, gradient and
+    fluid density give a unique admissible equilibrium depth for loads from zero
+    through the fully submerged displacement. At fixed nonzero fluid density the
+    draft orbit uses the PreparedStability affine iteration. Period-two claims
+    exclude equilibrium starts, quotient accumulation forms require nonzero gain,
+    and the unrestricted rational inverses remain algebraic.
   authors: ["Joseph Bolle", "Kai"]
   responsible_maintainers: ["Joseph Bolle"]
   license: "Apache-2.0"
@@ -52,13 +52,13 @@ sources:
     type: "software"
     relationship: "adapts"
     note: "The fixed-width draft evolves by the existing affine iteration about a fixed midpoint."
-  - title: "Original BuoyancyDraftInterface Lean source"
+  - title: "Original contributor BuoyancyDraftInterface Lean source"
     authors: ["Joseph Bolle", "Kai"]
     id: "https://github.com/malahydeal/lean-pool/tree/ba8c222dfc8c38cd323565927279d381cbc0761c"
     type: "software"
     relationship: "adapts"
     license: "Apache-2.0"
-    note: "Original Lean files at the reviewed PR head."
+    note: "Original contributor revision. The admissible-draft theorems and direct PreparedStability integration were added at 9a87d72f89dfe57aca0e9dd6a8296850eaf81519."
 
 classification:
   msc2020: ["76B45", "35Q35"]
