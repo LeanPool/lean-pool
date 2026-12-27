@@ -7,6 +7,8 @@ module
 
 public import LeanPool.DBonacciShifts.Precise
 public import LeanPool.DBonacciShifts.ProbeCount
+public import LeanPool.DBonacciShifts.SmallExact
+public import LeanPool.DBonacciShifts.Weight
 
 /-!
 # State bounds and distinguishing suffixes for shifted d-bonacci words
@@ -18,7 +20,9 @@ Main declarations: `Multinacci.logarithmic`, `Multinacci.lower`, `Multinacci.fib
   `Multinacci.CanonicalPoint.complete`, `Multinacci.CanonicalPoint.same_budget`,
   `Multinacci.CanonicalPoint.full_bound`, `Multinacci.CanonicalPoint.inclusive`,
   `Multinacci.Probes.one_probe`, `Multinacci.Probes.unique_small`, `Multinacci.Probes.exactly_two`,
-  `Multinacci.Probes.width`, `Multinacci.Late.cutoff`, `Multinacci.Late.precise`
+  `Multinacci.Probes.width`, `Multinacci.Late.cutoff`, `Multinacci.Late.precise`,
+  `Multinacci.Dyadic.exact_one`, `Multinacci.Dyadic.exact_two`,
+  `Multinacci.CanonicalPoint.weight_bound`, `Multinacci.CanonicalPoint.tribonacci_weight_bound`
 Tags: automata-theory, state-complexity, d-bonacci, numeration-systems
 MSC: 68Q45, 68R15
 -/
@@ -27,7 +31,9 @@ MSC: 68Q45, 68R15
 The phase of a legal prefix is its number of trailing ones. The test results
 recover this phase from a shifted letter. The cutoff results ask how
 long two prefixes in one phase can still be distinguished. The project card
-links each declaration to the relevant source version.
+links each declaration to the relevant source version. The indexed machines
+attain the state bounds at shifts one and two. The place-value results apply
+the positive-input lower bound at a shift one below a weight.
 -/
 
 /-

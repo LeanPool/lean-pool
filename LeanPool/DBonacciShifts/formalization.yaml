@@ -9,6 +9,9 @@ project:
     can identify the number of trailing ones. There is one such test for s < 2^(d − 1) and exactly
     two otherwise. We determine the minimum test length. For s > 0 the longest suffix that distinguishes
     some two legal prefixes with the same trailing count has length j given by c(j) < s ≤ c(j + 1).
+    Both domains have minima 2d − 1 and 3d − 2 at shifts 1 and 2, respectively.
+    For m ≥ 1 let U_m be the length of the m-th substitution iterate on 0.
+    At shift U_m − 1 the positive domain requires at least d + (d − 1)m live states.
   authors:
   - Ranbaixin
   responsible_maintainers:
@@ -42,13 +45,15 @@ sources:
   type: other
   authors:
   - Zixuan He
-  relationship: background
+  relationship: adapts
   id: https://worldresearchstate.com/research/papers/WRS-P006010/v/1/
   note: The proof of Theorem 1 gives a sufficient same-phase comparison depth for d = 3.
     Section 3 extends that argument and the exact partial machine count to each fixed d ≥ 2.
-    The cited Lean development gives the sharp last distinguishing length and a legal
+    The Lean extension here gives the sharp last distinguishing length and a legal
     witness. The single-suffix tests distinguish different phases. The earlier work DOI
-    is 10.5281/zenodo.25035456.
+    is 10.5281/zenodo.25035456. The raw windows in Sections 1 and 3 also give the
+    upper bounds for shifts one and two with the ordinary factor counts. Page 4
+    lists the values 5 and 7 for d = 3. The Lean machines index the windows directly.
 - title: Some algorithms to compute the conjugates of episturmian morphisms
   type: article
   id: https://www.numdam.org/item/ITA_2003__37_1_85_0.pdf
@@ -94,6 +99,50 @@ sources:
   - Ranbaixin
   note: The earlier source supplies the cutoff proof. The subsequent fixed comparison version adds
     the unique threshold and legal extensions.
+- title: Two exact shifts and a place-value bound for d-bonacci words
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/2fccc19a4596fc4ec72d0cefc23daa53bcc01ca3/results/shift-checkpoints
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: Four statements from SmallExact and Weight. The existing Frame and Triple supply
+    the window invariant. The strict cut bound and input conversion give minimality.
+- title: On non-repetitive complexity of Arnoux–Rauzy words
+  type: paper
+  id: https://arxiv.org/abs/2002.12593
+  authors:
+  - Kateřina Medková
+  - Edita Pelantová
+  - Élise Vandomme
+  relationship: background
+  note: Definition 2 and Example 3 give the ordinary factor count (d − 1)ℓ + 1 for this word.
+    With the raw windows of He at lengths 2 and 3 this suffices for both upper bounds.
+- title: Exact MSD-First State Complexity of Shifts of the Fibonacci Word
+  type: paper
+  id: https://lean.up.railway.app/papers/fib-shift-msd-v1.pdf
+  authors:
+  - Korea Superintelligence Labs
+  relationship: background
+  note: Definition 2.1 allows padding and leaves illegal words unconstrained. Theorem 5.1
+    covers the two Fibonacci values under this convention.
+- title: State complexity of Fibonacci shifts and minimal linear representations
+  type: paper
+  id: https://aixiv.online/pdf/2612.10195v2
+  authors:
+  - Xiao Yichen
+  relationship: background
+  note: Theorem 1 includes both Fibonacci shifts and the one-below-weight endpoints.
+    The same-budget theorem supplies the positive-input comparison.
+- title: State counts near Tribonacci place values – Minimal automata, common recurrences and Hankel determinants
+  type: paper
+  id: https://aixiv.online/pdf/2612.10257v3
+  authors:
+  - Xiao Yichen
+  relationship: background
+  note: Theorem 5 and the preceding small values cover the d = 3 bound under exact
+    rejection. The theorem gives a stronger pointwise estimate for m ≥ 6. The original
+    software cited version 2. The positive-input comparison uses the same-budget theorem.
+    No external estimate is a Lean assumption.
 automation:
   methods:
   - method: agent
@@ -115,9 +164,11 @@ automation:
     Flash and Pro assisted earlier investigations and checks in the wider project. No model output
     is a proof premise. The added proofs use the existing cut lemmas and the parent result on locating
     a positive shift between consecutive cuts. The phase recursion stays in its original namespace.
-    The four snapshots share the same MIT notice. The original comparisons use two names and
+    All five snapshots share the same MIT notice. The original comparisons use two names and
     two recursive presentations of the trailing run. We retain both at the interface and prove
     their pointwise equality. The cutoff uses the existing prefix traversal and window reader.
+    Codex adapted the indexed machines and the place-value application. Earlier DeepSeek work
+    covered input conventions and the canonical argument. MiMo checked statements.
 review:
   status: agent-reviewed
   reviewers:
@@ -126,7 +177,9 @@ review:
     extension against the four original snapshots. They checked finite examples and when an empty
     suffix or an undefined output is possible. A further review traced both corollaries to
     earlier results in this library and checked the source of the sufficient depth in Section 3.
-    No external peer review is claimed.
+    A separate Codex review checked the four added statements against the original
+    comparison and inspected their overlap with earlier work. No external peer review
+    is claimed.
 fidelity:
   divergences: Numerals are read most significant digit first. The full specification includes leading
     zeros and the empty word. Illegal inputs have undefined output. A positive canonical input is
@@ -134,7 +187,10 @@ fidelity:
     suffixes legal after every prefix in their chosen domain. The same-phase results use all legal
     prefixes with no initial-digit restriction. Their universal bound compares optional outputs for
     every longer suffix. The precise result gives two legal extensions at the threshold. This length
-    does not specify the minimum machine size.
+    does not specify the minimum machine size. The two small shifts have exact minima
+    in both domains. Their numerical values also follow from the window construction,
+    factor counts, strict cut bound and input conversion. The two results one below a
+    weight are lower bounds on positive inputs. One specializes the other to d = 3.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -165,7 +221,15 @@ status:
     sorry_count: 0
   - declaration: Multinacci.Late.precise
     sorry_count: 0
-  notes: Thirteen declarations from four source versions. The proof library excludes the exercises.
+  - declaration: Multinacci.Dyadic.exact_one
+    sorry_count: 0
+  - declaration: Multinacci.Dyadic.exact_two
+    sorry_count: 0
+  - declaration: Multinacci.CanonicalPoint.weight_bound
+    sorry_count: 0
+  - declaration: Multinacci.CanonicalPoint.tribonacci_weight_bound
+    sorry_count: 0
+  notes: Seventeen declarations from five source versions. The proof library excludes the exercises.
     The MIT notice is retained alongside Apache-2.0 contribution headers. The Palomar entries
     listed here cover individual source components. They do not certify this combined port.
 related_formalizations:
@@ -208,3 +272,8 @@ related_formalizations:
   relationship: adapts
   note: The earlier source supplies the cutoff proof. The subsequent fixed comparison version adds
     the unique threshold and legal extensions.
+- name: Two exact shifts and a place-value bound for d-bonacci words
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/2fccc19a4596fc4ec72d0cefc23daa53bcc01ca3/results/shift-checkpoints
+  relationship: adapts
+  note: Two exact minima for both input conventions and two place-value corollaries.
+    The four MIT-licensed source modules reuse the existing definitions.
