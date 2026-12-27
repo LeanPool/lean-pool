@@ -137,12 +137,12 @@ automation:
 
 fidelity:
   divergences: >-
-    All physical inputs are declared model assumptions. The chain is the
-    infinite half-line with nearest-neighbour coupling and real rational
-    amplitudes; the defect is one site with changed on-site term and bond
-    stiffness. Nothing derives a, d, s, or t from the superfluid bubble
-    model or from data, and anti-fitting is proved: some defect strength
-    explains any observed decay rate, so d must be fixed independently.
+    The model is a half-line with nearest-neighbour coupling and rational
+    amplitudes. The boundary row at site 0 uses the coefficient s toward
+    site 1, and the reverse row uses t. These directional coefficients and
+    the on-site change d are declared inputs. The inverse-fitting result
+    constructs d for a nonzero rational decay factor in (-1, 1), so testing
+    this geometric profile model requires an independently fixed d.
     Signed amplitudes are signed throughout. Overlap with SigmaGeometry
     and SectorReadout: those projects prove healing-length sector geometry
     and sector readout transport; this project contains no xi, sigma,
