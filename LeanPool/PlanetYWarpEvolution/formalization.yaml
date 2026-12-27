@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Planet Y warp evolution: specified tilt dynamics, classifier filtering, attainment of evidence and discovery bars"
+  description: >-
+    Candidate only; no discovery claim; warp not robust. Exact rational
+    formalization of a specified discrete evolution of a declared warp state
+    and of classifier filtering, with closed forms, contraction without
+    finite-time arrival, explicit attainment constructions, exact evidence
+    and discovery covering criteria, declared doubling arithmetic, below-
+    floor no-reattainment for the declared classifier tiers, and disjoint
+    revival and kill criteria.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
+    authors: ["Joe Bolle"]
+    id: "https://doi.org/10.5281/zenodo.25661461"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Candidate-model record: reproduction, independent SBDynT-like
+      classification, and stress tests of 2026-12-26 (Apache-2.0). Declared
+      paper inputs are cited to Siraj, Chyba and Tremaine (2025), Measuring
+      the Mean Plane of the Distant Kuiper Belt, arXiv:2508.14156, MNRAS
+      543, L27-L33, doi:10.1093/mnrasl/slaf091; that paper is a cited input
+      source only and no text, table, or code of it is reproduced. Main
+      paper Zenodo DOI 10.5281/zenodo.24525538 is CC BY 4.0 background,
+      distinct from this Apache-2.0 Lean source. Greg D. Partin C19/c19-core
+      is MIT-licensed, credited distinctly as background only; Partin is not
+      a coauthor and no C19 result is used.
+
+classification:
+  msc2020: ["85A04", "62F03"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate only; no
+    discovery claim; warp not robust. Retention, precession, forced plane,
+    batch gain, batch size, and filter retention are declared model inputs.
+    Declared readings are rounded record inputs used inside exact
+    enclosures, orderings, and threshold comparisons; no warp, significance,
+    classification, or planet is derived. Doubling arithmetic is conditional
+    on the declared gain. The classifier is SBDynT-like, not official
+    SBDynT; mismatch is a stated fence. No non-detection exclusion, naming
+    right, or priority is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.PlanetYWarpEvolution.evolve_closed_form"
+      file: "LeanPool/PlanetYWarpEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarpEvolution.distance_to_forced_scales"
+      file: "LeanPool/PlanetYWarpEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarpEvolution.forced_plane_exact_solution"
+      file: "LeanPool/PlanetYWarpEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarpEvolution.step_invertible"
+      file: "LeanPool/PlanetYWarpEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarpEvolution.contraction_strict_decrease"
+      file: "LeanPool/PlanetYWarpEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarpEvolution.finite_time_attainment_iff"
+      file: "LeanPool/PlanetYWarpEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarpEvolution.driven_attainment_constructions"
+      file: "LeanPool/PlanetYWarpEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarpEvolution.attainment_nonunique"
+      file: "LeanPool/PlanetYWarpEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarpEvolution.evidence_attainment_iff"
+      file: "LeanPool/PlanetYWarpEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarpEvolution.discovery_attainment_iff"
+      file: "LeanPool/PlanetYWarpEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarpEvolution.declared_doubling_attainment"
+      file: "LeanPool/PlanetYWarpEvolution/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarpEvolution.classifier_filter_closed_form"
+      file: "LeanPool/PlanetYWarpEvolution/Classifier.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarpEvolution.classifier_no_reattainment"
+      file: "LeanPool/PlanetYWarpEvolution/Classifier.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarpEvolution.falsification_evolution_criteria"
+      file: "LeanPool/PlanetYWarpEvolution/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYWarpEvolution.capstone_planet_y_warp_evolution"
+      file: "LeanPool/PlanetYWarpEvolution/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the declared dynamics.
+    - method: "agent"
+      tool_setup: >-
+        AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    Angles are carried in a flat rational tilt chart; no trigonometric,
+    logarithmic, or square-root function is evaluated. Significance bars
+    are carried in deltaLogL units under the declared convention
+    sigma^2 = 2*deltaLogL. The dynamics (precession plus retention,
+    batch accumulation, multiplicative classifier filtering) is a
+    specified declared model, not an n-body or secular integration and
+    not a model of any real classifier; its parameters are inputs.
+    Declared readings are rounded record values checked in exact
+    arithmetic, not recomputed from catalog data.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate main declarations with exact binders
+    and hypotheses. Submission differs only in proof terms.
+    Pool-toolchain and linter checks remain for the pool checkout.
