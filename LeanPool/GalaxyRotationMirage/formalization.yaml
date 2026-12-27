@@ -5,18 +5,15 @@ version: "v0.4"
 project:
   name: "Galaxy rotation mirage: two-shell relaxation and nonnegative excess"
   description: >-
-    A rational two-shell model studies the dynamics of squared-speed corrections
-    relative to declared baryonic baselines. At positive gains p and q with p + q
-    below 2, the signed flatness gap and both excess errors become arbitrarily
-    small. The entire trajectory stays in the nonnegative excess domain exactly
-    when the initial and first-step excesses are nonnegative and the limiting
-    squared speed reaches both baselines. For gain sum at most one, the plateau
-    condition alone suffices from a nonnegative start. A plateau below either
-    baseline forces a strictly negative excess at a finite step. Symmetric gains
-    use the existing two-site relaxation. At a flat squared-speed level V the
-    readout is defined as r * V. The separate lensing comparison is conditional on
-    the declared lensing coupling. Observed flat rotation curves provide context.
-    Physical realization of the candidate excess model remains open.
+    For positive gains with sum below two, the two-shell trajectory has nonnegative excess at
+    every step exactly when both initial and first-step excesses are nonnegative and the
+    limiting squared speed reaches both baryonic baselines. For gain sum at most one, the
+    plateau condition suffices from a nonnegative start. A plateau below either baseline
+    forces a negative excess at a finite step. The closed forms divide by the gain sum, and
+    the positive equal-gain case specializes PreparedStability. The flat squared-speed level
+    in Lean is a model target. Rubin, Ford and Thonnard found that most Sc rotation curves
+    were still rising at the last measured radius. In their sample, flat curves occurred only
+    in the largest galaxies.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -36,6 +33,15 @@ sources:
     license: Apache-2.0
     location: Dynamics.lean, declarations relaxStep and relaxIter_sum.
     note: The symmetric-gain squared speeds use this iterator.
+  - title: "Lean Pool two-shell trajectory admissibility classification"
+    authors: ["Vasily Ilin", "Codex"]
+    id: https://github.com/malahydeal/lean-pool/blob/91d7ced14825f34f74b68408b6f76f15b92e52b3/LeanPool/GalaxyRotationMirage/Admissibility.lean
+    type: formalization
+    relationship: other
+    license: Apache-2.0
+    note: >-
+      The extension proves finite violation below a baseline and the all-step nonnegativity
+      criteria for the stable and nonoscillatory gain ranges.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -60,9 +66,9 @@ sources:
     type: "paper"
     relationship: "background"
     note: >-
-      Astrophysical Journal 238, 471 (1980). Cited for the
-      qualitative flat rotation curve record only; no measured
-      value from it is used anywhere in the formalization.
+      Rubin, Ford and Thonnard found that most Sc rotation curves were still rising at the
+      last measured radius. In their sample, flat curves occurred only in the largest
+      galaxies. Sections IV and VIII. The Lean model uses a prescribed flat target.
 
 classification:
   msc2020: ["85A05", "85A15"]

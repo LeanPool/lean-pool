@@ -22,11 +22,10 @@ the gravitational constant absorbed into the declared
 parameter `M`. Outside the baryonic mass that
 baryonic term falls with radius, so a baryonic-only
 curve falls. The known qualitative observation this
-candidate addresses is that measured galaxy rotation
-curves stay roughly flat far out instead of falling
-that way (Rubin, Ford and Thonnard 1980, ApJ 238,
-471, cited for the qualitative record only; no
-measured value from it is used anywhere here).
+candidate addresses is the lack of a Keplerian drop in measured rotation curves.
+Rubin, Ford and Thonnard found that most Sc rotation curves were still rising at the last
+measured radius. In their sample, flat curves occurred only in the largest galaxies.
+The Lean model treats a flat squared-speed profile as a mathematical target.
 
 Joe's candidate: a density sector contributes an
 excess squared-speed term at each shell. Where the

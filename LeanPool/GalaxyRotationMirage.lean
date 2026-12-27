@@ -42,38 +42,18 @@ MSC: 85A05, 85A15
 -/
 
 /-!
-## Model and observational context
+## Model scope
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known circular
-orbit relation and the specified dynamics.
+For positive gains with sum below two, the two-shell trajectory has nonnegative excess at
+every step exactly when both initial and first-step excesses are nonnegative and the limiting
+squared speed reaches both baryonic baselines. For gain sum at most one, the plateau condition
+suffices from a nonnegative start. A plateau below either baseline forces a negative excess at
+a finite step. The closed forms divide by the gain sum, and the positive equal-gain case
+specializes PreparedStability. The flat squared-speed level in Lean is a model target. Rubin,
+Ford and Thonnard found that most Sc rotation curves were still rising at the last measured
+radius. In their sample, flat curves occurred only in the largest galaxies.
 
-Known relation: squared circular speed is enclosed
-gravitational parameter over radius, so the baryonic
-term falls outward; measured rotation curves staying
-roughly flat instead is the qualitative record
-(Rubin, Ford and Thonnard 1980, cited for that
-record only, no measured value used). Candidate: a
-density sector excess growing outward by the exact
-baryonic falloff holds the curve flat. The readout defines apparent
-enclosed mass as radius times the flat squared speed, so at a positive
-flat level the mass ratio equals the radius ratio.
-
-The positive-gain stable update approaches flatness with signed
-rational corrections. A nonnegative trajectory also requires the
-plateau to reach both baryonic baselines and the initial and first
-samples to lie in the nonnegative domain. At gain sum at most one,
-only the initial sample and plateau need checking.
-
-The lensing model compares two declared readouts. For positive
-radius and excess, nonnegative baseline, and coupling in
-`[0, 1]`, they agree exactly at unit coupling.
-Background: Joseph Bolle, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. C19 foundation is Greg D.
-Partin's construction, credited distinctly; not a
-coauthor, no C19 result used. Physical realization
-remains open.
+Joe Bolle and Kai authored the original Lean baseline. Vasily Ilin and Codex contributed the
+Lean Pool admissibility extension. The observational source is Rubin, Ford and Thonnard, ApJ
+238, 471–487, Sections IV and VIII.
 -/
