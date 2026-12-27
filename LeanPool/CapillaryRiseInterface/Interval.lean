@@ -100,8 +100,7 @@ theorem every_width_between_attained {A lo hi w : Rat}
     have := le_mul_of_div_le hhi _hw1; grind
   · unfold widthOf; grind
 
-theorem interval_endpoint_attained {A lo hi : Rat}
-    (_hA : 0 < A) (_hlo : 0 < lo) (_hlohi : lo ≤ hi) :
+theorem interval_endpoint_attained {A lo hi : Rat} :
     widthOf A hi = A / hi ∧ widthOf A lo = A / lo := by
   unfold widthOf; exact ⟨rfl, rfl⟩
 
@@ -198,7 +197,8 @@ hi ≤ w) (_hw2 : w ≤ A / lo) :
     = A / lo := by
   exact ⟨height_interval_width_bounds _hA _hlo _h1 _h2,
     every_width_between_attained _hA _hlo _hlohi _hw1 _hw2,
-    (interval_endpoint_attained _hA _hlo _hlohi).1, (interval_endpoint_attained _hA _hlo _hlohi).2⟩
+    (interval_endpoint_attained (A := A) (lo := lo) (hi := hi)).1,
+    (interval_endpoint_attained (A := A) (lo := lo) (hi := hi)).2⟩
 
 /-- Unbounded widths occur only in the distinct regime
 where the readout interval reaches nonpositive heights:

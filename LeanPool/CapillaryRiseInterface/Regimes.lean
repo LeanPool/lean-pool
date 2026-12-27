@@ -7,7 +7,6 @@ Authors: Joseph Bolle, Kai
 module
 
 public import LeanPool.CapillaryRiseInterface.Basic
-public import LeanPool.CapillaryRiseInterface.Evolution
 
 /-! # Capillary rise: admissible regimes and scaling
 
@@ -36,6 +35,7 @@ theorem eqHeight_nonpos_drive {A sigma : Rat} (_hA : A ≤ 0)
     (_hs : 0 < sigma) : eqHeight A sigma ≤ 0 := by
   by_cases hA0 : A = 0
   · rw [hA0, eqHeight_zero_drive (ne_zero_of_pos _hs)]
+    exact Rat.le_refl
   · have := eqHeight_neg_drive (show A < 0 by grind) _hs
     grind
 

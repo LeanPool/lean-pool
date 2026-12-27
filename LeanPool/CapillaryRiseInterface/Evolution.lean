@@ -286,17 +286,20 @@ theorem geomSum_closed {lam : Rat} (hlam : lam ≠ 0) (n : Nat) :
   relaxation_sum hlam n
 
 theorem accHeight_geomSum {A sigma lam h0 : Rat}
-    (_hs : sigma ≠ 0) (_hlam : lam ≠ 0) (n : Nat) :
+    (_hs : sigma ≠ 0) (n : Nat) :
     accHeight A sigma lam h0 n
       = n * eqHeight A sigma
         + (h0 - eqHeight A sigma) * geomSum (1 - lam) n := by
-  rw [accHeight_closed _hs _hlam n, geomSum_closed _hlam n]; grind
+  simp only [accHeight, columnAt_eq _hs, geomSum, Finset.sum_add_distrib,
+    Finset.sum_const, Finset.card_range, nsmul_eq_mul, ← Finset.sum_mul]
+  grind
 
 theorem accImbalance_geomSum {A sigma lam h0 : Rat}
-    (_hs : sigma ≠ 0) (_hlam : lam ≠ 0) (n : Nat) :
+    (_hs : sigma ≠ 0) (n : Nat) :
     accImbalance A sigma lam h0 n
       = imbalance A sigma h0 * geomSum (1 - lam) n := by
-  rw [accImbalance_closed _hs _hlam n, geomSum_closed _hlam n]; grind
+  simp only [accImbalance, imbalance_closed _hs, geomSum, ← Finset.sum_mul]
+  grind
 
 /-! ## Gain regimes and the two-cycle
 
@@ -527,8 +530,8 @@ theorem accumulation_exact {A sigma lam h0 : Rat} (_hs : sigma ≠ 0)
     h0 n = imbalance A sigma h0 * geomSum (1 - lam) n) := by
   exact ⟨fun n => accHeight_closed _hs _hlam n, fun n => accImbalance_closed _hs _hlam n,
     fun n => accHeight_succ A sigma lam h0 n, fun n => accImbalance_succ A sigma lam h0 n,
-    fun n => geomSum_closed _hlam n, fun n => accHeight_geomSum _hs _hlam n,
-    fun n => accImbalance_geomSum _hs _hlam n⟩
+    fun n => geomSum_closed _hlam n, fun n => accHeight_geomSum _hs n,
+    fun n => accImbalance_geomSum _hs n⟩
 
 end
 

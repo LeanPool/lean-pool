@@ -6,7 +6,6 @@ Authors: Joseph Bolle, Kai
 
 module
 
-public import LeanPool.CapillaryRiseInterface.Attainment
 public import LeanPool.CapillaryRiseInterface.Basic
 public import LeanPool.CapillaryRiseInterface.Evolution
 public import LeanPool.CapillaryRiseInterface.Interval

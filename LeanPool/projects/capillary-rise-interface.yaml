@@ -84,7 +84,7 @@ main_results:
       width flips the demand verdict exactly at critical width while width times height stays pinned at the drive on both sides.
   - declaration: LeanPool.CapillaryRiseInterface.cross_readout_consistency
     informal: >-
-      two drives sharing one width: taller rise and larger critical width for larger drive, both balances pinned, width recovered from each, recovered drive ratio one.
+      two drives sharing one width: taller rise and larger critical width for larger drive, both balances pinned, width recovered from each, each recovered drive equals its corresponding input drive.
   - declaration: LeanPool.CapillaryRiseInterface.width_identification
     informal: >-
       recovered drive, recovered width, critical width, and balance readouts identify height and width uniquely inside their domains.
@@ -120,10 +120,10 @@ main_results:
       accumulation exact: geometric-sum forms using merged geomPow, closed forms, and exact step increments.
   - declaration: LeanPool.CapillaryRiseInterface.tolerance_attainment
     informal: >-
-      every tolerance attained: height and margin above any bound at narrow width, height below any tolerance at wide width, exact equilibrium in one driven step; existence only.
+      tolerance existence: with positive drive, arbitrary height and margin lower bounds are attained at a positive width, every positive height tolerance is attained, and a nonzero-width column can be placed at equilibrium in one unit-gain step.
   - declaration: LeanPool.CapillaryRiseInterface.finite_arrival_obstruction
     informal: >-
-      exact arrival at equilibrium from the first step on iff unit rate or starting at equilibrium; otherwise never arrives; start exact.
+      for nonzero width, exact arrival at equilibrium from the first step on is equivalent to unit gain or starting at equilibrium; otherwise it never arrives, and the initial state is exact.
   - declaration: LeanPool.CapillaryRiseInterface.driven_attainment
     informal: >-
       driven height and margin targets attained uniquely at positive width inside true feasible ranges, drive target attained; uniqueness separate.
@@ -137,7 +137,7 @@ main_results:
       scaling exact: joint drive-width invariance of height and column step, drive and width scaling laws, critical width scaling, half and double width.
   - declaration: LeanPool.CapillaryRiseInterface.degeneracy_obstruction
     informal: >-
-      no single height, critical-width, or margin readout across systems returns width or drive, by explicit witness pairs.
+      three separate degeneracies hold: height alone and margin alone cannot recover width uniformly, and critical width alone cannot recover drive uniformly, by explicit witness pairs.
   - declaration: LeanPool.CapillaryRiseInterface.falsification_kill_criteria
     informal: >-
       At positive width and demand, positive drive rules out nonpositive equilibrium height,
@@ -145,7 +145,7 @@ main_results:
       disjoint-interval tests exclude inconsistent readouts.
   - declaration: LeanPool.CapillaryRiseInterface.capstone_capillary_rise
     informal: >-
-      capstone conjunction: pinned balance, demand met below critical width, marginal height, geometric evolution, unit-rate arrival, joint scaling invariance, degeneracy witness. Candidate only.
+      capstone conjunction: pinned balance, demand met below critical width, marginal height, geometric evolution, unit-rate arrival, joint-drive-and-width scaling invariance, and a degeneracy witness. Candidate only.
 
 tags:
   - mathematical-physics
