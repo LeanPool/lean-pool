@@ -11,7 +11,6 @@ public import LeanPool.BounceInterface.Bounds
 /-!
 # C19 stiffness derivation for the bounce coefficient
 
-Paper gate first (see bounce-c19-derivation/README.md), then Lean.
 Claims only what is proved here, in exact rational algebra.
 
 C19 input used (Greg Partin's action, as published): fields
@@ -45,15 +44,6 @@ What this file proves:
    `t_i^2 <= k^2 / 4`, the impedance-ratio correction is
    `O(k^2)` with explicit constant, and the bounce differs from
    the board value by at most `k^2 / 2` under stated bounds.
-   Numerical comparison, not used in any proof here: the gate
-   in bounce-c19-derivation (gate.py, results.json; exact
-   harmonic scattering, interface bond arithmetic mean
-   declared, S = 361, K1 = 12, density ratios 1.9 to 12.5,
-   k1 from 0.065 to 0.183) reports max ||R| - board| / k1^2
-   = 0.0234 over that grid. That grid maximum is the only
-   empirical constant cited; figures from other comparisons
-   in the cited record are different quantities. The proved
-   constant 1/2 is deliberately larger and honest.
 
 Not proved: full C19 stationarity or stability of the prepared
 step, interface-bond choice from C19 dynamics, measured bounce,
