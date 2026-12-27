@@ -9,32 +9,12 @@ module
 public import LeanPool.PlanetYSpinPerihelion.Obstruction
 
 /-!
-# Falsification criteria and the declared verdict
+# Declared significance and resolution criteria
 
-Candidate only. No discovery claim. The warp is
-not robust. Claims only what Lean proves.
-
-A defensible claim about spin axis, rotation
-speed, or perihelion needs two ingredients the
-current record does not have: evidence-level warp
-significance and a resolving datum. Detection
-astrometry resolves orbital phase and, over an
-arc, eccentricity and perihelion; photometry, a
-lightcurve, resolves spin period and, with
-geometry, the axis. The warp alone resolves none
-of them, at any significance, because the readout
-trajectory is blind to all of them at every time
-(Main 3) and the alternatives attain their full
-ranges at the identical readout (Mains 6, 11,
-12). On significance the record is not there
-either: warp confidence 98 percent at 80-400 AU
-and 96 percent at 80-200 AU is candidate-level,
-and every independent SBDynT-like tier is below
-the 2 sigma floor. The classifier is not official
-SBDynT, mismatch runs both ways, and nothing here
-refutes the paper; official SBDynT on the current
-catalog plus Rubin growth decides the warp, and
-only a detection decides spin and perihelion.
+The model pairs stated significance thresholds with an abstract proposition
+`resolved`. The capstone derives consequences from that proposition or
+its negation and records three ambiguities in the fixed model readout.
+It contains no astrometric or photometric recovery model.
 -/
 
 namespace LeanPool.PlanetYSpinPerihelion
@@ -43,10 +23,7 @@ public section
 
 /-- A spin/perihelion claim is defensible in this
 package only at evidence-level significance with
-a resolving datum in hand (detection astrometry
-for phase and perihelion, photometry for spin).
-Both clauses are declared criteria, stated before
-any new data. -/
+an assumed resolving datum, represented by a proposition. -/
 @[expose] def SpinPeriDefensible (sigma : Rat)
     (resolved : Prop) : Prop :=
   sigmaEvidence ≤ sigma ∧ resolved
@@ -96,16 +73,13 @@ theorem not_defensible_of_unresolved
 /-- Main 14. The declared record, candidate only:
 warp confidence 96 percent at 80-200 AU below 98
 percent at 80-400 AU, both below certainty; the
-preferred window nonempty with the simulation
-example inside it (mass 0.1, semimajor axis 130
+preferred window nonempty with a constructed
+witness inside it (mass 0.1, semimajor axis 130
 AU, inclination 10 degrees) and its perihelion
-120 AU at derived eccentricity 1/13, illustrative
-input not a measurement; every independent tier
+120 AU at derived eccentricity 1/13; every independent tier
 below the 2 sigma floor; and the minimax,
 antipode, and unbounded-rate guarantees holding
-at the witness readout. Nothing in the record
-names a spin axis, a spin rate, an eccentricity,
-or a perihelion bound. -/
+at the witness readout. -/
 theorem declared_record_candidate_only :
     confNarrow < confWide ∧ confWide < 100 ∧
       massMin ≤ exampleMass ∧
@@ -144,10 +118,7 @@ obstructions stand exactly: perihelion prediction
 misses an identical-readout alternative by at
 least half the semimajor axis, the antipodal axis
 shares the readout at every time, and spin-rate
-error is unbounded in both senses. Detection
-astrometry and photometry can resolve phase,
-perihelion, and spin; the warp alone cannot.
-Candidate only, warp not robust. -/
+error is unbounded in both senses. `resolved` is an input proposition. -/
 theorem falsification_criteria_disjoint_capstone :
     ∀ (p : Params) (sigma : Rat) (resolved : Prop),
       ¬ (SpinPeriDefensible sigma resolved ∧

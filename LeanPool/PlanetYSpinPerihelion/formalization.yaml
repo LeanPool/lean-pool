@@ -3,37 +3,41 @@
 version: "v0.4"
 
 project:
-  name: "Planet Y spin axis, rotation speed, and perihelion: what the warp constrains"
+  name: Perihelion reconstruction in a rational Planet Y model
   description: >-
-    Candidate only; no discovery claim; warp not robust. Exact rational
-    formalization of identifiability of spin axis, signed spin rate, and
-    perihelion for the Planet Y candidate: a specified evolution
-    advances phase and spin phase and precesses the axis with exact
-    closed form, the generous readout trajectory (exact mass, semimajor
-    axis, inclination) is blind to every withheld field at every time,
-    Kepler in declared normalized units fixes period squared and mean
-    motion from the semimajor axis alone, perihelion attains the whole
-    interval (0, a] with a minimax lower bound a/2, vis-viva speed is
-    not determined, the antipodal axis shares the readout, every axis
-    direction is attained, and signed spin rate error is unbounded.
-    Declared inputs only from the existing record; no added numbers.
+    The fixed readout supplies exact mass, semimajor axis, and inclination. Its valid
+    alternatives attain each perihelion in (0, a] and give a worst-case error of at
+    least a/2 for any perihelion prediction. A separate observation supplies two
+    model distances at prescribed chart factors 1/2 and -1/2. Their average gives
+    the semimajor axis and (3r₊ - r₋)/2 gives the perihelion, with sharp error
+    factor two. At positive semimajor axis the pair also determines eccentricity.
+    The orbital-phase step and the chart factors are prescribed independently.
+    The constructed tuple (0.1 Earth masses, 130 AU, 120 AU, 10 degrees) witnesses
+    the model window. The capstone takes resolution as an abstract proposition.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: "Original PlanetYSpinPerihelion Lean development"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/451043a44dd3c87cf74a9b2444c77403649480f4/LeanPool/PlanetYSpinPerihelion"
+    type: "original-proof"
+    relationship: "adapts"
+    license: "Apache-2.0"
   - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
     authors: ["Joe Bolle"]
     id: "https://doi.org/10.5281/zenodo.25661461"
     type: "paper"
     relationship: "background"
+    license: "CC-BY-4.0"
     note: >-
       Candidate-model record: reproduction, independent SBDynT-like
       classification, and stress tests of 2026-12-26, CC BY background
       record distinct from this Apache-2.0 Lean source. Declared
-      readings (warp confidence 98 and 96 percent, tiers 0.329 to 1.978
-      sigma) are taken as stated; no warp, planet, spin, or perihelion
-      is derived here.
+      tiers 0.329 to 1.978 sigma are adopted inputs. Section Secular toy
+      simulations uses a 20-degree inclination for its 0.1-Earth-mass,
+      130-AU calculation and omits eccentricity.
   - title: "Measuring the Mean Plane of the Distant Kuiper Belt"
     authors: ["Siraj, Chyba and Tremaine"]
     id: "https://doi.org/10.1093/mnrasl/slaf091"
@@ -43,11 +47,9 @@ sources:
       MNRAS 543, L27-L33 (2025), arXiv:2508.14156. Cited for declared
       inputs only: Planet Y candidate, warp bins and confidences,
       preferred perturber window 0.06 to 1 Earth masses at 100 to 200
-      AU, inclination at least 10 degrees, and the illustrative
-      simulation example mass 0.1, semimajor axis 130 AU, perihelion 120
-      AU, inclination 10 degrees. No text, table, or code of the paper
-      is reproduced and no result of the paper is restated as proved
-      here.
+      AU, and inclination at least 10 degrees. Figure 3 uses mass 1 Earth
+      mass, semimajor axis 160 AU, perihelion 150 AU, and inclination
+      20 degrees. The tuple in the Lean model is a constructed witness.
   - title: "The Superfluid Bubble Universe"
     authors: ["Joe Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -59,8 +61,9 @@ sources:
       formalizes the paper.
   - title: "C19 lattice programme"
     authors: ["Greg D. Partin"]
-    id: "C19 (MIT-licensed)"
-    type: "paper"
+    id: "https://github.com/gpartin/C19Core"
+    type: "software"
+    license: "MIT"
     relationship: "background"
     note: >-
       C19 lattice context for the wider programme is Greg D. Partin's
@@ -73,22 +76,43 @@ classification:
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate only;
-    no discovery claim; warp not robust. Steps, precession rotation, and
-    Kepler and vis-viva normalizations are declared model inputs and
-    unit choices, not data. Perihelion attainment near zero shows the
-    record gives no perihelion bound and is not a claim of physical
-    viability; Neptune scattering and exterior-perihelion stability are
-    extra physics not quantified in the paper and not modeled. Spin axis
-    and rate are entirely unconstrained, including sign, with no
-    detection and no photometry. The classifier behind the declared
-    tiers is SBDynT-like, not official SBDynT, mismatch both ways; the
-    paper is not refuted. No naming right, priority, or discovery is
-    claimed.
+    The fixed three-field readout and the augmented two-distance observation
+    are rational models. The chart factors are prescribed independently of
+    orbital phase evolution. The fixed model permits all perihelia in (0, a]
+    and treats resolution as a proposition in its separate capstone. The
+    candidate window has no exterior-perihelion or stability constraint.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
+    - declaration: "LeanPool.PlanetYSpinPerihelion.paired_distance_reconstruction"
+      file: "LeanPool/PlanetYSpinPerihelion/Observation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.paired_distance_identifies_perihelion"
+      file: "LeanPool/PlanetYSpinPerihelion/Observation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.paired_distance_perihelion_stability"
+      file: "LeanPool/PlanetYSpinPerihelion/Observation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.paired_distance_perihelion_stability_sharp"
+      file: "LeanPool/PlanetYSpinPerihelion/Observation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.perihelion_minimax_no_predictor"
+      file: "LeanPool/PlanetYSpinPerihelion/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.perihelion_attainment_and_example"
+      file: "LeanPool/PlanetYSpinPerihelion/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYSpinPerihelion.perihelion_aphelion_bounds"
+      file: "LeanPool/PlanetYSpinPerihelion/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.PlanetYSpinPerihelion.evolve_closed_form"
       file: "LeanPool/PlanetYSpinPerihelion/Evolution.lean"
       sorry_count: 0
@@ -103,18 +127,6 @@ status:
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.PlanetYSpinPerihelion.kepler_period_and_mean_motion_window"
       file: "LeanPool/PlanetYSpinPerihelion/Evolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.PlanetYSpinPerihelion.perihelion_aphelion_bounds"
-      file: "LeanPool/PlanetYSpinPerihelion/Attainment.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.PlanetYSpinPerihelion.perihelion_attainment_and_example"
-      file: "LeanPool/PlanetYSpinPerihelion/Attainment.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.PlanetYSpinPerihelion.perihelion_minimax_no_predictor"
-      file: "LeanPool/PlanetYSpinPerihelion/Obstruction.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.PlanetYSpinPerihelion.current_distance_phase_obstruction"
@@ -150,23 +162,14 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
 
-  
 automation:
   methods:
     - method: manual
+      tool_setup: Joe Bolle directed the original research and selected the model.
     - method: agent
-      tool_setup: >-
-        Kai (GPT-5.6 Sol via ChatGPT), directed by Joe Bolle, produced
-        the Lean proofs.
-  notes: >-
-    Candidate only; no discovery claim, and the warp is not claimed
-    robust. Known data only, with no added numbers. Greg D. Partin is
-    credited distinctly for the wider programme's C19 lattice
-    foundation; he is not a coauthor here, and no C19 code or result
-    is imported, copied, or used.
+      tool_setup: Kai wrote the original Lean proofs and ported them to Lean Pool.
+    - method: agent
+      tool_setup: Codex formalized the paired-distance results during Lean Pool review.
 review:
   status: agent-reviewed
-  notes: >-
-    AI-generated under Joe Bolle's direction, with proofs by Kai.
-    Candidate only; no discovery claim, and the warp is not claimed
-    robust.
+  notes: Source scope and the two-distance observation were checked during Lean Pool PR review.

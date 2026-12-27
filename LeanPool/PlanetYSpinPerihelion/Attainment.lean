@@ -9,35 +9,13 @@ module
 public import LeanPool.PlanetYSpinPerihelion.Evolution
 
 /-!
-# Attainment: everything withheld is attained
+# Attainment under the three-field readout
 
-Candidate only. No discovery claim. Claims only
-what Lean proves.
-
-Obstruction alone could leave a loophole: perhaps
-the alternatives that share a readout are exotic
-states outside the preferred window. They are
-not. Every perihelion in (0, a] is attained by a
-valid state with the identical readout, in the
-window whenever the base state is; every unit
-spin axis is attained likewise; prograde and
-retrograde spin rates of any size are attained
-likewise. The attained sets are the full ranges
-the definitions allow, because the record cuts
-none of them down.
-
-Perihelion fence, repeated where it bites:
-attainment near perihelion zero shows the record
-supplies no perihelion bound. It does not claim
-a near-zero perihelion is physically viable.
-Neptune scattering and any exterior-perihelion
-requirement are extra physics the paper does not
-quantify and this package does not model. The
-simulation example (mass 0.1, semimajor axis 130
-AU, perihelion 120 AU, inclination 10 degrees) is
-one attained point among the whole interval,
-illustrative input with derived eccentricity
-1/13, not a measurement and not a constraint.
+At fixed mass, semimajor axis, and inclination, the model admits each
+perihelion in `(0, a]`, each unit spin axis, and every signed spin rate.
+The alternatives stay in the preferred window whenever the starting
+state belongs to it. The constructed witness with semimajor axis
+130 AU and perihelion 120 AU has eccentricity `1/13`.
 -/
 
 namespace LeanPool.PlanetYSpinPerihelion
@@ -52,7 +30,7 @@ in [a, 2a), perihelion plus aphelion is exactly
 2a, aphelion minus perihelion is exactly 2ae, and
 perihelion equals the semimajor axis exactly in
 the circular case. These are the ranges the
-definitions allow; the record narrows neither. -/
+model definitions allow. -/
 theorem perihelion_aphelion_bounds :
     ∀ (s : State) (_hs : Valid s),
       0 < statePeri s ∧ statePeri s ≤ s.semi ∧
@@ -88,13 +66,11 @@ the preferred window whenever the base state is),
 with aphelion exactly `2a - q`; in particular
 perihelion arbitrarily close to zero and the
 circular value `a` itself are both attained. The
-simulation example is one such point: at
+constructed witness is one such point: at
 semimajor axis 130 AU, perihelion 120 AU is
 attained at derived eccentricity 1/13, an
 illustrative input, not a measurement. Attainment
-near zero is a statement about the record giving
-no perihelion bound, not a claim of physical
-viability. -/
+near zero applies to the model's validity predicate. -/
 theorem perihelion_attainment_and_example :
     ∀ (s : State) (_hs : Valid s) (q : Rat)
       (_hq0 : 0 < q) (_hqa : q ≤ s.semi),
@@ -146,10 +122,8 @@ theorem ecc_attainment {s : State} (hs : Valid s)
 
 The current distance runs between perihelion and
 aphelion as the chart factor runs over [-1, 1].
-The record gives no phase, so it gives no chart
-factor, so it does not locate the planet between
-its own perihelion and aphelion, let alone in
-absolute terms. -/
+The factor is independently prescribed and absent
+from the three-field readout. -/
 
 /-- Main 8. Current distance and phase
 obstruction: in the rational chart the current
@@ -159,9 +133,8 @@ endpoints, and for an eccentric valid state the
 two endpoint distances are distinct while the
 readout is one and the same; a circular state
 sits at the semimajor axis for every chart
-factor. Without a phase datum the record does not
-say where between perihelion and aphelion the
-planet is now. -/
+factor. Both endpoint samples use the same
+three-field readout. -/
 theorem current_distance_phase_obstruction :
     ∀ (s : State) (_hs : Valid s) (u : Rat)
       (_hu1 : -1 ≤ u) (_hu2 : u ≤ 1),
@@ -311,8 +284,7 @@ theorem visViva_at_distChart_between {s : State}
 
 /-! ## Spin axis and spin rate attainment
 
-No detection and no photometry: nothing has been
-seen to rotate. Every axis direction and every
+Every unit axis direction and every
 signed rate, prograde or retrograde, is attained
 at the identical readout, in the window whenever
 the base state is. -/
@@ -347,8 +319,7 @@ window whenever the base state is; the spin phase
 then advances by exactly the signed rate per tick
 in closed form, so the two alternatives rotate in
 opposite senses while their readout trajectories
-agree at every time. Sign is unconstrained
-because nothing has been seen to rotate. -/
+agree at every time. -/
 theorem spin_rate_sign_free_and_phase :
     ∀ (p : Params) (s : State) (_hs : Valid s)
       (r : Rat) (_hr : 0 < r) (t : Nat),

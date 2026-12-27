@@ -9,56 +9,33 @@ module
 public import LeanPool.PlanetYSpinPerihelion.Basic
 
 /-!
-# Specified evolution and the generous readout
+# Specified evolution and the three-field readout
 
-Candidate only. No discovery claim. Claims only
-what Lean proves.
+The readout returns exact rational mass, semimajor axis, and inclination.
+The state also has eccentricity, orbital and spin phases, the spin axis,
+and its signed spin rate. The fixed orbital-phase increment and rotation
+are prescribed parameters. The distance-chart factor is supplied independently.
 
-The state carries everything the question asks
-about: mass, semimajor axis, inclination, orbital
-phase, eccentricity, spin axis (unit vector in the
-rational chart), signed spin rate, and spin phase.
-The specified discrete evolution advances orbital
-phase by a declared mean-motion step, advances
-spin phase by the signed spin rate, precesses the
-spin axis by a declared rotation, and holds mass,
-semimajor axis, inclination, eccentricity, and
-spin rate constant. The step and the rotation are
-declared model inputs, not observations; the
-identity rotation is the no-precession case, and
-nothing below depends on the step size.
+Distinct orbital phases remain distinct under a common step. Spin phase
+uses each state's signed spin rate, so different spin phases can agree
+at a later tick when the rates differ. A unit rotation makes full-state
+evolution invertible.
 
-The readout is deliberately generous: exact mass,
-exact semimajor axis, exact inclination. Spin
-axis, spin rate, eccentricity (hence perihelion),
-orbital phase, and spin phase are withheld,
-because the known record withholds them: no
-detection, no photometry, no eccentricity, no
-perihelion bound, no mean anomaly. Every
-obstruction proved from this readout therefore
-applies a fortiori to the actual record, which
-gives a preferred window rather than exact values
-and leaves parameters outside the window possible.
-
-Validity is likewise generous: positive mass and
-semimajor axis, eccentricity in [0, 1), unit spin
-axis. The preferred window (mass 0.06 to 1 Earth
-masses, semimajor axis 100 to 200 AU, inclination
-at least 10 degrees) is a separate predicate, so
-states outside it, including Pluto-mass states,
-remain valid alternatives, as the record allows.
+Valid states have positive mass and semimajor axis, eccentricity in
+`[0, 1)`, and a unit spin axis. The preferred window is a separate predicate.
 -/
 
 namespace LeanPool.PlanetYSpinPerihelion
 
 public section
 
-/-- Declared evolution parameters: the mean-motion
-phase step per tick and the spin-axis precession
-rotation. Declared inputs, not data. -/
+/-- The prescribed orbital-phase increment per tick and spin-axis rotation. -/
 structure Params where
+  /-- Orbital phase advance per model tick. -/
   phaseStep : Rat
+  /-- Diagonal coefficient of the rational spin-axis rotation. -/
   axisRotA : Rat
+  /-- Off-diagonal coefficient of the rational spin-axis rotation. -/
   axisRotB : Rat
 deriving DecidableEq
 
@@ -69,13 +46,21 @@ chart vector), signed spin rate (chart units per
 tick; positive prograde, negative retrograde),
 spin phase. -/
 structure State where
+  /-- Mass in Earth masses. -/
   mass : Rat
+  /-- Semimajor axis in astronomical units. -/
   semi : Rat
+  /-- Inclination in degrees. -/
   incl : Rat
+  /-- Orbital phase in the model's chart units. -/
   phase : Rat
+  /-- Orbital eccentricity. -/
   ecc : Rat
+  /-- Spin axis in the two-coordinate chart. -/
   spinAxis : Vec
+  /-- Signed spin rate in chart units per tick. -/
   spinRate : Rat
+  /-- Spin phase in chart units. -/
   spinPhase : Rat
 deriving DecidableEq
 
@@ -97,12 +82,13 @@ Preferred, not exhaustive. -/
     semiMin ≤ s.semi ∧ s.semi ≤ semiMax ∧
     inclMin ≤ s.incl
 
-/-- The generous warp readout: exact mass, exact
-semimajor axis, exact inclination. Everything the
-question asks about is withheld from it. -/
+/-- The model readout gives exact mass, semimajor axis, and inclination. -/
 structure Readout where
+  /-- Observed mass in Earth masses. -/
   mass : Rat
+  /-- Observed semimajor axis in astronomical units. -/
   semi : Rat
+  /-- Observed inclination in degrees. -/
   incl : Rat
 deriving DecidableEq
 
@@ -443,7 +429,7 @@ theorem evolve_closed_form :
     evolve_semi p s t, evolve_incl p s t,
     evolve_ecc p s t, evolve_spinRate p s t⟩
 
-/-! ## Invertibility: phases never merge -/
+/-! ## Invertibility and preserved distinctions -/
 
 /-- The explicit inverse step: phase and spin
 phase retreat, axis precession undoes itself. -/
@@ -490,14 +476,10 @@ theorem evolve_injective {p : Params}
       rw [evolve_succ, invStepState_stepState hunit]
     rw [← h1, ← h2, h]
 
-/-- Main 2. The step is invertible and phases
-never merge: the explicit inverse undoes one step
-and is undone by it, evolution for any number of
-ticks is injective, and states with distinct
-orbital phases, distinct spin phases, or distinct
-spin rates keep those distinctions at every time.
-Time transports the ambiguity in the withheld
-fields; it does not erase it. -/
+/-- The explicit inverse undoes each unit-rotation step and makes
+full-state evolution injective. Distinct orbital phases and distinct
+spin rates stay distinct. Spin phase advances at each state's own rate,
+so its value can coincide for states with different rates. -/
 theorem step_invertible_phases_never_merge :
     ∀ (p : Params)
       (_hunit : p.axisRotA * p.axisRotA +
@@ -533,9 +515,7 @@ the same mass, semimajor axis, and inclination
 have identical readouts after every number of
 steps, whatever their eccentricity, perihelion,
 orbital phase, spin axis, signed spin rate, or
-spin phase. Watching the generous warp readout
-forever adds no information about any of them in
-this model. -/
+spin phase. All later model readouts equal the initial one. -/
 theorem readout_trajectory_blind :
     ∀ (p : Params) (s t : State)
       (_hm : s.mass = t.mass)

@@ -7,132 +7,24 @@ Authors: Joe Bolle, Kai
 module
 
 /-!
-# Planet Y spin axis, rotation speed, and perihelion
+# Rational spin and perihelion model
 
-Candidate only. No discovery claim. The warp is not
-robust. Claims only what Lean proves. Known data
-only, no added numbers: every declared numerical
-input below is taken from the existing Planet Y
-record, and every other number is derived from
-those by the proofs. Unit normalizations are
-declared where they occur and are unit choices,
-not data.
+The motivating candidate window and warp-confidence values come from Siraj, Chyba and
+Tremaine (2025), §4 and Figure 2, and the separately cited stress-test record.
+The tuple with mass 0.1 Earth masses, semimajor axis 130 AU, perihelion 120 AU, and
+inclination 10 degrees is a constructed model witness. The two cited sources consider
+different examples.
 
-The question of this package is narrow. Planet Y
-is the hypothetical Mercury-to-Earth-mass body at
-100 to 200 AU, inclination at least 10 degrees,
-proposed by Siraj, Chyba and Tremaine (2025),
-arXiv:2508.14156, MNRAS 543, L27-L33,
-doi:10.1093/mnrasl/slaf091, to explain a warped
-mean plane of the distant Kuiper belt. What does
-the known warp data constrain about its spin axis,
-its rotation speed, and its perihelion, the
-closest approach to the Sun?
+The basic readout gives exact rational mass, semimajor axis, and inclination. The
+specified phase step, spin precession, and distance-chart factors are model inputs.
+The chart uses `r = a (1 - e u)` for supplied `u ∈ [-1, 1]`. The extra observation
+in `Observation.lean` gives distances at two specified factors. The orbital phase
+update supplies neither factor. Kepler and vis-viva expressions use normalized units.
 
-The known record, from the paper and the
-2026-12-26 reproduction and stress test: warp at
-80-400 AU at 98 percent confidence and at 80-200
-AU at 96 percent confidence, no warp at 50-80 AU
-or 200-400 AU; preferred perturber mass 0.06 to 1
-Earth masses, semimajor axis 100 to 200 AU,
-inclination at least 10 degrees, with parameters
-outside the preferred window still possible and a
-Pluto-mass perturber not ruled out. Independent
-SBDynT-like classifier tiers all read below the 2
-sigma candidate floor (0.329, 0.63, 1.156, 1.608,
-1.978 sigma), so the warp is not robust; the
-classifier is not official SBDynT and mismatch
-runs both ways, so nothing here refutes the paper.
+The model allows perihelia throughout `(0, a]`. It has no exterior-perihelion or
+dynamical-stability constraint. The candidate window remains a separate predicate.
+The C19 lattice work by Greg D. Partin provides background for the wider programme.
 
-The paper gives no spin axis, no spin period or
-rate, no eccentricity, no perihelion bound, and
-no orbital phase or mean anomaly for Planet Y.
-Its one concrete perturber, mass 0.1 Earth
-masses, semimajor axis 130 AU, perihelion 120 AU,
-inclination 10 degrees, is a simulation example,
-illustrative input to a numerical experiment, not
-a measurement and not a constraint. This package
-makes the resulting identifiability verdict exact.
-The readout is deliberately generous: it hands a
-predictor the exact mass, the exact semimajor
-axis, and the exact inclination. Even then the
-spin axis can point in any direction, including
-the exact opposite; the signed spin rate can be
-anything, prograde or retrograde, with unbounded
-prediction error; and the perihelion can be any
-value in (0, a], so any perihelion prediction
-misses some state with the identical readout by
-at least a/2. What the semimajor axis does fix,
-in declared normalized units, is the orbital
-period squared and hence the mean motion: those
-are functions of the semimajor axis alone. The
-instantaneous speed is not fixed, because it
-depends on the eccentricity and the current
-distance, both withheld.
-
-Fences. The dynamics is a specified discrete
-model over `Rat`: orbital phase advances by a
-declared mean-motion step, spin phase advances by
-the signed spin rate, the spin axis precesses by
-a declared rotation or stays, and mass, semimajor
-axis, eccentricity, and spin rate are constant.
-The steps and rotations are declared inputs, not
-derived constants and not observations. Kepler
-and vis-viva quantities use declared normalized
-units (period squared equals semimajor axis cubed;
-scaled speed squared equals 2/r - 1/a): a unit
-choice that fixes the gravitational parameter to
-one in these units, not a measurement. No
-trigonometry, logarithm, or square root is
-evaluated; the spin axis is a unit vector in a
-rational chart and the current distance is read
-through a rational chart factor in [-1, 1].
-
-Perihelion fence, stated plainly: attainment of
-perihelion values near zero is a statement about
-the record, namely that the record supplies no
-perihelion bound. It is not a claim that a
-near-zero perihelion is physically viable. Real
-dynamical stability, Neptune scattering, and any
-requirement that perihelion stay exterior to the
-known planets are extra physics not quantified
-in the paper, and are not modeled here. Likewise
-spin axis and spin rate are entirely
-unconstrained, including sign, because there is
-no detection and no photometry: nothing has been
-seen to rotate. No planet, warp, spin, or
-perihelion is derived. No naming right, priority,
-or discovery is asserted.
-
-Background: Joe Bolle, Planet Y stress-test
-record, Zenodo DOI 10.5281/zenodo.25661461 (CC BY
-background record, distinct from this Apache-2.0
-Lean source), and main paper, Zenodo DOI
-10.5281/zenodo.24525538 (CC BY 4.0 background
-record, distinct from this Apache-2.0 Lean source
-by Joe Bolle and Kai). The wider programme's C19
-lattice foundation is Greg D. Partin's
-construction (c19-core, MIT-licensed), credited
-distinctly; Partin is not a coauthor here, no C19
-code is imported or copied, no C19 result is
-used, and no derivation from C19 is claimed.
-
-Overlap fence. PlanetYWarp proves the static
-record, PlanetYWarpEvolution proves significance
-accumulation and classifier filtering, and
-PlanetYOrbitRegion proves coordinate
-identifiability and ring attainment. This package
-re-proves none of their mains. Its object is
-identifiability of spin and perihelion: axis
-antipode and attainment, signed-rate freedom with
-unbounded error, perihelion attainment over the
-whole interval (0, a] with a minimax lower bound,
-and the split between mean motion, fixed by the
-semimajor axis, and instantaneous speed, not
-fixed. Different object, different mechanism,
-different kill criterion (detection astrometry
-and photometry resolve phase and spin; the warp
-alone cannot).
 -/
 
 namespace LeanPool.PlanetYSpinPerihelion
@@ -306,7 +198,9 @@ prograde pole. -/
 
 /-- A rational two-vector. -/
 structure Vec where
+  /-- The first chart coordinate. -/
   x : Rat
+  /-- The second chart coordinate. -/
   y : Rat
 deriving DecidableEq
 
@@ -536,12 +430,11 @@ theorem rotPow_cancel_inv {a b : Rat}
   have h := rotPow_inv_cancel hunit' t u
   rwa [show (- -b) = b by grind] at h
 
-/-! ## Declared record inputs
+/-! ## Candidate inputs and a constructed witness
 
-Every constant here is from the existing Planet Y
-record named in the module doc. No added numbers.
-The simulation example constants are labeled as
-such: illustrative input, not a constraint. -/
+The stated confidence values, preferred window, and classifier tiers are adopted
+inputs. The witness tuple is chosen inside the model and shows the window is nonempty.
+-/
 
 /-- Warp confidence at 80-400 AU, percent: `98`. -/
 @[expose] def confWide : Rat := 98
@@ -591,19 +484,19 @@ degrees: `10`. -/
 /-- Independent strict cc tier, sigma: `1.978`. -/
 @[expose] def sigmaStrictCc : Rat := 989 / 500
 
-/-- Simulation example mass, Earth masses: `0.1`.
+/-- Constructed witness mass, Earth masses: `0.1`.
 Illustrative input only, not a constraint. -/
 @[expose] def exampleMass : Rat := 1 / 10
 
-/-- Simulation example semimajor axis, AU: `130`.
+/-- Constructed witness semimajor axis, AU: `130`.
 Illustrative input only, not a constraint. -/
 @[expose] def exampleSemi : Rat := 130
 
-/-- Simulation example perihelion, AU: `120`.
+/-- Constructed witness perihelion, AU: `120`.
 Illustrative input only, not a measurement. -/
 @[expose] def examplePeri : Rat := 120
 
-/-- Simulation example inclination, degrees: `10`.
+/-- Constructed witness inclination, degrees: `10`.
 Illustrative input only, not a constraint. -/
 @[expose] def exampleIncl : Rat := 10
 
@@ -717,9 +610,7 @@ theorem periodSq_window {a : Rat}
 
 For semimajor axis `a` and eccentricity `e` in
 [0, 1): perihelion `q = a (1 - e)`, aphelion
-`Q = a (1 + e)`. The record supplies neither `e`
-nor any bound on `q`; these are definitions and
-their derived ranges, nothing more. -/
+`Q = a (1 + e)`. The three-field readout leaves `e` unspecified. -/
 
 /-- Perihelion distance: `a (1 - e)`. -/
 @[expose] def perihelion (a e : Rat) : Rat :=
@@ -821,7 +712,7 @@ theorem aphelion_eccOfPeri {a q : Rat}
   unfold aphelion eccOfPeri
   grind
 
-/-- The simulation example, derived: at semimajor
+/-- Eccentricity of the constructed witness: at semimajor
 axis 130 AU, perihelion 120 AU corresponds to
 eccentricity exactly 1/13. Illustrative input,
 not a measurement. -/
@@ -835,12 +726,10 @@ theorem example_eccentricity :
 /-! ## Current distance chart and vis-viva
 
 The current heliocentric distance is read through
-a rational chart factor `u` in [-1, 1], standing
-for the cosine of the true anomaly: `r = a (1 -
-e u)`, so `u = 1` is perihelion passage and
-`u = -1` is aphelion passage. No trigonometry is
-evaluated; `u` is chart data the record does not
-supply, exactly as the phase is not supplied.
+a prescribed rational chart factor `u` in [-1, 1],
+with `r = a (1 - e u)`. The factors `1` and `-1`
+give perihelion and aphelion. This factor is an input
+independent of the orbital phase update.
 
 Scaled speed squared, declared normalized units
 (gravitational parameter one): `s = 2 / r - 1 /

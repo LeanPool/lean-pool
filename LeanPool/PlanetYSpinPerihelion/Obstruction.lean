@@ -9,29 +9,13 @@ module
 public import LeanPool.PlanetYSpinPerihelion.Attainment
 
 /-!
-# Obstruction: no predictor from the warp readout
+# Prediction limits of the three-field readout
 
-Candidate only. No discovery claim. Claims only
-what Lean proves.
-
-The readout hands over exact mass, exact
-semimajor axis, and exact inclination, more than
-the record gives. Three exact obstructions
-follow. Perihelion: any prediction misses some
-state with the identical readout by at least half
-the semimajor axis, because perihelion attains
-the whole interval (0, a]. Spin axis: the
-antipodal axis, the exact opposite pole, shares
-the readout at every time and stays exactly
-opposite under precession, so no function of the
-readout is the axis. Spin rate: the signed rate
-is free with unbounded error, since for any
-predicted rate and any bound an alternative with
-the identical readout differs by more, prograde
-or retrograde. These are not statements about
-measurement precision; they are exact
-non-identifiability from a readout that already
-gives more than the warp does.
+The model readout fixes mass, semimajor axis, and inclination. Every
+perihelion prediction misses one valid alternative by at least half
+the semimajor axis. Antipodal spin axes keep the same readout under
+the prescribed evolution, and signed spin-rate errors are unbounded.
+These are statements about the model and its fixed readout.
 -/
 
 namespace LeanPool.PlanetYSpinPerihelion
@@ -39,11 +23,11 @@ namespace LeanPool.PlanetYSpinPerihelion
 public section
 
 /-- A concrete valid in-window witness built from
-the simulation example constants: mass 0.1,
+the constructed witness constants: mass 0.1,
 semimajor axis 130 AU, inclination 10 degrees,
 eccentricity 1/13 (derived from example
 perihelion 120 AU), unit axis, zero spin rate.
-Illustrative point, not a measurement. -/
+This tuple witnesses the model window. -/
 @[expose] def witnessState : State where
   mass := exampleMass
   semi := exampleSemi
@@ -97,10 +81,7 @@ attainment over the whole interval (0, a]: a
 prediction at or below a/2 misses the circular
 alternative, a prediction above 3a/2 misses it
 from the other side, and in between a sufficiently
-eccentric alternative is at least a/2 away. That
-eccentric alternative is a statement about the
-record giving no perihelion bound, not a claim
-that small perihelion is physically viable. -/
+eccentric alternative is at least a/2 away. The eccentric alternative is valid in the fixed model. -/
 theorem perihelion_minimax_no_predictor :
     ∀ (s : State) (_hs : Valid s) (pred : Rat),
       (∃ t : State, Valid t ∧
@@ -194,8 +175,7 @@ keep exactly opposite spin axes at every time
 under the declared precession, at squared chart
 distance exactly four (the widest separation of
 unit axes), and no function of the exact readout
-is the spin axis on every valid state. The warp
-does not distinguish a pole from its opposite. -/
+is the spin axis on every valid state. -/
 theorem spin_axis_antipodal_no_predictor :
     ∀ (p : Params) (s : State) (_hs : Valid s)
       (t : Nat),
@@ -238,9 +218,7 @@ spin rate differing from the prediction by more
 than the bound; the alternative can be taken
 prograde beyond the bound or retrograde beyond
 the bound; and no function of the exact readout
-is the spin rate on every valid state. There is
-no finite error bar on rotation speed from the
-warp, in either sense of rotation. -/
+is the spin rate on every valid state. -/
 theorem spin_rate_error_unbounded_no_predictor :
     ∀ (s : State) (_hs : Valid s)
       (pred bound : Rat),
@@ -300,9 +278,7 @@ theorem spin_rate_predictor_misses_window :
 Any extra datum that, together with the readout,
 determines a withheld quantity must separate the
 alternatives above. A datum that is itself a
-function of the readout cannot. Detection
-astrometry and photometry are the physical
-candidates; the warp plane is not. -/
+function of this readout returns the same value on the alternatives. -/
 
 theorem resolving_datum_separates_ecc {α : Type}
     (datum : State → α)
