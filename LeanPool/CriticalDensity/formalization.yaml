@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Critical density: compensation feasibility of a declared prepared sector"
+  description: >-
+    Exact rational feasibility geometry of the compensation
+    boundary rho = S0 for a declared prepared sector
+    rho + p = S0: interval characterization, parametrization,
+    convexity, nesting, perturbation tolerance, five-phase
+    classification, quarter-band occupancy partition,
+    compensation law, minimal step, exact crossing time,
+    aggregate feasibility and saturation rigidity,
+    occupancy/odds inversion, identifiability fence, and
+    signed-amplitude threshold with integer enclosures.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.25661461"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai.
+      Candidate-model gate record. The declared total S0 is
+      an input throughout; no value of S0 is derived.
+
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "formalizes"
+    note: "C19 lattice/action context credited to Greg D. Partin, Apache-2.0, distinct from this project; Partin is not a coauthor here, and no C19 potential, Hessian, or stability result is used or restated."
+
+classification:
+  msc2020: ["81Q05", "35P25"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Candidate model only. S0 is a declared input; no value
+    of S0, prepared-sector existence, stability, sector
+    mass, or measured tie is claimed. Distinct from
+    DensityGradient (PR #1587) and PreparedStability
+    (PR #1590): feasibility geometry of the compensation
+    boundary only. Boundary amplitudes at non-square
+    totals are integer enclosures, not rational roots.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.CriticalDensity.feasibility_characterization"
+      file: "LeanPool/CriticalDensity/Feasibility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.compensation_unique"
+      file: "LeanPool/CriticalDensity/Feasibility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.parametrization"
+      file: "LeanPool/CriticalDensity/Feasibility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.convex_prepared"
+      file: "LeanPool/CriticalDensity/Feasibility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.nested_sectors"
+      file: "LeanPool/CriticalDensity/Feasibility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.perturbation_tolerance"
+      file: "LeanPool/CriticalDensity/Feasibility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.phase_classification"
+      file: "LeanPool/CriticalDensity/Phases.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.quarter_band_partition"
+      file: "LeanPool/CriticalDensity/Phases.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.compensation_law"
+      file: "LeanPool/CriticalDensity/Stepping.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.minimal_step"
+      file: "LeanPool/CriticalDensity/Stepping.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.crossing_time"
+      file: "LeanPool/CriticalDensity/Stepping.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.aggregate_feasibility"
+      file: "LeanPool/CriticalDensity/Aggregate.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.aggregate_saturation_rigidity"
+      file: "LeanPool/CriticalDensity/Aggregate.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.occupancy_odds_inversion"
+      file: "LeanPool/CriticalDensity/Readout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.identifiability_fence"
+      file: "LeanPool/CriticalDensity/Readout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.signed_amplitude_threshold"
+      file: "LeanPool/CriticalDensity/Readout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CriticalDensity.critical_density_capstone"
+      file: "LeanPool/CriticalDensity/Readout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) assisted with the Lean formalization, audit,
+        and LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All quantities are exact rationals. The declared total
+    S0, densities, and compensations are abstract declared
+    inputs; no physical unit, scale, or measured value is
+    assigned. Quarter bands are occupancy thresholds of
+    the declared total, not matter phases. Signed amplitude
+    keeps the sign explicit; totals 177 and 545 have no
+    rational boundary amplitude claimed, only strict
+    integer enclosures.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate main declarations with
+    exact binders and hypotheses. Submission differs only
+    in proof terms. Pool-toolchain and linter checks remain
+    for the pool checkout.
