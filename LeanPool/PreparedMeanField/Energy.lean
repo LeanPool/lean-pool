@@ -22,20 +22,24 @@ whose quadratic coefficient is half the second derivative
 at the mean times the second deviation moment, plus half the
 coupling times the sum of squared adjacent jumps.
 
-For symmetric profiles (odd deviation moments vanish)
-the energy change factors exactly: scale squared minus
-one, times a bracket built from the even moments. The
-sign of the bracket gives the exact local-energy trichotomy
-when the squared deviation scale is strictly below one.
-In the convex region the bracket is nonnegative and
-averaging dissipates; inside the concave band, at small
-enough deviation, the bracket is negative and averaging
-strictly raises the local energy relative to the initial profile.
+For symmetric profiles (the third and fifth deviation moments
+vanish) the energy change factors exactly: scale squared minus
+one, times a bracket built from the even moments. The sign of
+the bracket gives the exact local-energy trichotomy when the
+squared deviation scale is strictly below one. In the convex
+region the bracket is nonnegative and averaging dissipates,
+with strict decrease under positive curvature and positive
+second moment. Inside the concave band, the displayed
+fourth- and sixth-moment bound makes the bracket negative and
+averaging strictly raises the local energy relative to the
+initial profile.
 At rates `0 < t ≤ 1` and times `n ≥ 1`, the pair at mean `361`
 has greater local energy than its initial value, and the pair
 at mean `177` has lower local energy than its initial value.
 The closed-form orbit tends to the uniform mean in both cases,
-and reaches it in one step at unit rate.
+and reaches it in one step at unit rate. At unit rate and from
+step one onward, local and chain energies equal the uniform
+baseline, coupling energy is zero, and the second moment is zero.
 -/
 
 namespace LeanPool.PreparedMeanField
@@ -192,6 +196,16 @@ theorem symmetric_energy_diff (S0 t : Rat) (xs : List Rat)
   rw [hn, h0, h3, h5]
   grind
 
+private theorem coupling_scaling_eq (kappa t : Rat) (xs : List Rat)
+    (n : Nat) :
+    stabCoupling kappa (mfIter t n xs)
+        = geomPow (1 - t) n * geomPow (1 - t) n
+          * stabCoupling kappa xs := by
+  rw [mfIter_closed_form, stabCoupling_eq,
+    mfJumpSq_map_deviation, stabCoupling_eq]
+  grind
+
+
 /-- The quadratic coefficient of the chain energy is half the second derivative at the mean
 times the second deviation moment plus half the coupling times the sum of squared jumps. -/
 theorem chain_energy_moment_law (S0 kappa t : Rat)
@@ -213,8 +227,8 @@ theorem chain_energy_moment_law (S0 kappa t : Rat)
   have hcoup : stabCoupling kappa (mfIter t n xs)
       = kappa / 2 * (geomPow (1 - t) n * geomPow (1 - t) n
           * mfJumpSq xs) := by
-    rw [mfIter_closed_form, stabCoupling_eq,
-      mfJumpSq_map_deviation]
+    rw [coupling_scaling_eq, stabCoupling_eq]
+    grind
   unfold stabChainEnergy
   rw [hlocal, hcoup]
   grind
@@ -232,9 +246,7 @@ theorem coupling_scaling (kappa t : Rat) (xs : List Rat)
           stabCoupling kappa (mfIter t n xs)
             ≤ stabCoupling kappa xs) := by
   constructor
-  · rw [mfIter_closed_form, stabCoupling_eq,
-      mfJumpSq_map_deviation, stabCoupling_eq]
-    grind
+  · exact coupling_scaling_eq kappa t xs n
   · intro hk h0 h1 hn
     have hscale := geomPow_sq_lt_one h0 h1 hn
     have hcoup : 0 ≤ stabCoupling kappa xs := by
@@ -242,13 +254,7 @@ theorem coupling_scaling (kappa t : Rat) (xs : List Rat)
       have hj := mfJumpSq_nonneg xs
       have hk2 : (0 : Rat) ≤ kappa / 2 := by grind
       exact Rat.mul_nonneg hk2 hj
-    have heq : stabCoupling kappa (mfIter t n xs)
-        = geomPow (1 - t) n * geomPow (1 - t) n
-          * stabCoupling kappa xs := by
-      rw [mfIter_closed_form, stabCoupling_eq,
-        mfJumpSq_map_deviation, stabCoupling_eq]
-      grind
-    rw [heq]
+    rw [coupling_scaling_eq]
     have hmul := Rat.mul_le_mul_of_nonneg_right
       (by grind : geomPow (1 - t) n * geomPow (1 - t) n ≤ 1)
       hcoup

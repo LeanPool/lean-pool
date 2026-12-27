@@ -14,12 +14,22 @@ project:
     gives the exact local energy comparison with the initial profile.
     For 0 < t ≤ 1 and n ≥ 1, the mean-361 iterate has greater local energy
     than its initial pair, and the mean-177 iterate has lower local energy
-    than its initial pair. Both orbits approach the uniform mean, with
-    one-step arrival at unit rate. SectorPhaseEvolution already gives the
-    finite averaging rule, mean conservation, explicit iterates, and variance
-    stability. The two-site case here agrees with PreparedStability, which
-    supplies the energy and incorporates the 361 and 19 inputs from Greg D.
-    Partin's C19 action. The dependencies include Mathlib.
+    than its initial pair. At t = 1 and n ≥ 1, local and chain energies equal
+    the uniform baseline, coupling energy and second moment vanish, and both
+    orbits arrive at the uniform mean. Coupling nonincrease additionally
+    assumes nonnegative coupling, 0 < t ≤ 1, and n ≥ 1. The symmetric local
+    energy results assume vanishing third and fifth deviation moments and
+    squared scale below one. Convex strict decrease assumes positive
+    curvature and positive second moment. Spinodal increase assumes the
+    displayed fourth- and sixth-moment bound. Tolerance attainment assumes
+    0 < t ≤ 1 and positive tolerance. Expansion and strict one-step regime
+    comparisons assume positive initial second moment. SectorPhaseEvolution
+    already gives the finite averaging rule, mean conservation, explicit
+    iterates, and variance stability. The two-site case here agrees with
+    PreparedStability, which supplies the energy and incorporates the 361 and
+    19 inputs from Greg D. Partin's C19 action. The dependencies include
+    Mathlib.
+
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -40,7 +50,8 @@ sources:
     note: >-
       Basic.step is the earlier finite mean-field update. Evolution proves
       conservation of the mean, explicit iterates, and exact variance scaling.
-      The extension here gives the local and chain energy moment laws.
+      PreparedBridge records the two-sector agreement with PreparedStability.
+      The list-facing extension here gives the local and chain energy moment laws.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -82,8 +93,15 @@ status:
     coupling are rational variables; conservation, closed form,
     moment and chain energy laws, symmetric threshold, witnesses,
     fixed points, tolerance, arrival, reflection, and expansion
-    obstruction are exact. Preparation existence, full C19
+    obstruction are exact. Coupling nonincrease requires nonnegative
+    coupling, 0 < t ≤ 1, and n ≥ 1. Symmetric local-energy results
+    require vanishing third and fifth moments and squared scale below
+    one. Convex strict decrease requires positive curvature and second
+    moment, spinodal increase uses its displayed moment bound, tolerance
+    uses positive tolerance, and expansion requires positive initial
+    second moment. Preparation existence, full C19
     dynamical stability, and measured bounce remain open.
+
   sorry_count: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:

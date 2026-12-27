@@ -14,15 +14,15 @@ public import LeanPool.PreparedMeanField.Energy
 Candidate only. Claims only what is proved below.
 
 The rate `t` has exact regimes, read off the deviation
-scale `1 - t`. Inside `0 < t < 2` the second moment
-contracts; at `t = 1` the uniform profile is reached in
-one step; at `t = 2` the profile reflects through its
-mean with period two and invariant second moment and
-coupling; at `t = 0` nothing moves; outside `[0, 2]` the
-second moment grows geometrically and uniformity is
-never approached. Fixed points are exactly the uniform
-profiles, at every nonzero rate. Tolerance attainment
-inside the contraction regime is proved with an exact
+scale `1 - t`. Inside `0 < t < 2` the second moment contracts for a
+nonuniform profile; at `t = 1` the uniform profile is reached
+in one step; at `t = 2` the profile reflects through its mean
+with period two and invariant second moment and coupling; at
+`t = 0` nothing moves; outside `[0, 2]` the second moment grows
+geometrically for a nonuniform profile and uniformity is never
+approached. Fixed points are exactly the uniform profiles, at
+every nonzero rate. Tolerance attainment inside `0 < t ≤ 1`
+for every positive rational tolerance is proved with an exact
 Bernoulli bound, not asserted from a limit.
 -/
 
@@ -264,35 +264,25 @@ theorem finite_arrival_t_one (S0 kappa : Rat) (xs : List Rat)
       ∧ stabCoupling kappa (mfIter 1 n xs) = 0
       ∧ mfMoment 2 (mfMean xs) (mfIter 1 n xs) = 0 := by
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
+  have hg : geomPow (1 - 1 : Rat) (k + 1) = 0 := by
+    rw [geomPow_succ]
+    grind
   have hprofile : mfIter 1 (k + 1) xs
       = xs.map (fun _ => mfMean xs) := by
-    rw [mfIter_closed_form]
-    have hg : geomPow (1 - 1 : Rat) (k + 1) = 0 := by
-      rw [geomPow_succ]
-      grind
-    rw [hg]
+    rw [mfIter_closed_form, hg]
     apply List.map_congr_left
     intro x _
     grind
   refine ⟨hprofile, ?_, ?_, ?_⟩
   · have h := (energy_moment_law S0 1 xs (k + 1)).1
-    have hg : geomPow (1 - 1 : Rat) (k + 1) = 0 := by
-      rw [geomPow_succ]
-      grind
     rw [hg] at h
     grind
   · have h := (coupling_scaling kappa 1 xs (k + 1)).1
-    have hg : geomPow (1 - 1 : Rat) (k + 1) = 0 := by
-      rw [geomPow_succ]
-      grind
     rw [hg] at h
     grind
-  · rw [moment_two_iter]
-    have hg : geomPow (1 - 1 : Rat) (k + 1) = 0 := by
-      rw [geomPow_succ]
-      grind
-    rw [hg]
+  · rw [moment_two_iter, hg]
     grind
+
 
 theorem geomPow_neg_one_period :
     ∀ n : Nat, geomPow (-1 : Rat) (n + 2) = geomPow (-1) n

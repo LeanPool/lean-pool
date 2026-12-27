@@ -9,6 +9,7 @@ module
 public import LeanPool.PreparedStability.Potential
 public import LeanPool.PreparedStability.Chain
 public import LeanPool.PreparedStability.Dynamics
+public import LeanPool.SectorPhaseEvolution.PreparedBridge
 
 /-!
 # Prepared mean-field dynamics: N-site averaging
@@ -33,8 +34,11 @@ every site; on a pair the step is exactly the merged
 two-site `relaxStep`. The earlier `SectorPhaseEvolution`
 formalization gives the same finite mean-field update,
 mean conservation, explicit iterates, and variance stability.
-Here the list formulation supplies the deviation moments and
-bond jumps used by the exact energy laws.
+Its `PreparedBridge` also records the two-sector agreement
+with `PreparedStability`. This module keeps list-facing
+bridges for arbitrary finite profiles and supplies the
+ deviation moments and bond jumps used by the exact energy
+laws.
 
 C19 input is Greg D. Partin's published action, credited
 distinctly; he is not a coauthor and no C19Core theorem
@@ -61,7 +65,8 @@ checked on the empty profile separately. -/
 moves fraction `t` toward the profile mean. Declared
 model dynamics. -/
 @[expose] def mfStep (t : Rat) (xs : List Rat) : List Rat :=
-  xs.map (fun x => x + t * (mfMean xs - x))
+  let m := mfMean xs
+  xs.map (fun x => x + t * (m - x))
 
 /-- Iterated mean-field averaging. -/
 @[expose] def mfIter (t : Rat) : Nat → List Rat → List Rat

@@ -12,12 +12,21 @@ summary: >-
   gives the exact local energy comparison with the initial profile.
   For 0 < t ≤ 1 and n ≥ 1, the mean-361 iterate has greater local energy
   than its initial pair, and the mean-177 iterate has lower local energy
-  than its initial pair. Both orbits approach the uniform mean, with
-  one-step arrival at unit rate. SectorPhaseEvolution already gives the
-  finite averaging rule, mean conservation, explicit iterates, and variance
-  stability. The two-site case here agrees with PreparedStability, which
-  supplies the energy and incorporates the 361 and 19 inputs from Greg D.
-  Partin's C19 action. The dependencies include Mathlib.
+  than its initial pair. At t = 1 and n ≥ 1, local and chain energies equal
+  the uniform baseline, coupling energy and second moment vanish, and both
+  orbits arrive at the uniform mean. Coupling nonincrease additionally
+  assumes nonnegative coupling, 0 < t ≤ 1, and n ≥ 1. The symmetric local
+  energy results assume vanishing third and fifth deviation moments and
+  squared scale below one. Convex strict decrease assumes positive
+  curvature and positive second moment. Spinodal increase assumes the
+  displayed fourth- and sixth-moment bound. Tolerance attainment assumes
+  0 < t ≤ 1 and positive tolerance. Expansion and strict one-step regime
+  comparisons assume positive initial second moment. SectorPhaseEvolution
+  already gives the finite averaging rule, mean conservation, explicit
+  iterates, and variance stability. The two-site case here agrees with
+  PreparedStability, which supplies the energy and incorporates the 361 and
+  19 inputs from Greg D. Partin's C19 action. The dependencies include
+  Mathlib.
 
 branch: mathematical physics
 
@@ -100,17 +109,21 @@ main_results:
       the second deviation moment plus half the coupling times the squared-jump sum.
   - declaration: LeanPool.PreparedMeanField.coupling_scaling
     informal: >-
-      bond energy squared scale contraction nonincrease.
+      bond energy scales by the squared deviation factor at every coupling sign;
+      nonincrease requires kappa ≥ 0, 0 < t ≤ 1, and n ≥ 1.
   - declaration: LeanPool.PreparedMeanField.symmetric_threshold
     informal: >-
       For symmetric profiles with squared deviation scale below one, the bracket sign
       determines the local energy comparison with the initial profile.
   - declaration: LeanPool.PreparedMeanField.convex_dissipation
     informal: >-
-      convex mean symmetric averaging dissipates strict conditions.
+      for symmetric profiles with squared scale below one, nonnegative curvature
+      gives local-energy nonincrease; strict decrease needs positive curvature and
+      positive second moment.
   - declaration: LeanPool.PreparedMeanField.spinodal_antidissipation
     informal: >-
-      small symmetric band profile averaging raises energy.
+      for a symmetric profile with squared scale below one, the displayed
+      fourth- and sixth-moment bound gives strict local-energy increase.
   - declaration: LeanPool.PreparedMeanField.witness_361_antidissipates
     informal: >-
       At 0 < t ≤ 1 and n ≥ 1 the mean-361 iterate has higher local energy than its initial pair.
@@ -122,19 +135,23 @@ main_results:
       fixed exactly zero rate or uniform profile.
   - declaration: LeanPool.PreparedMeanField.contraction_tolerance
     informal: >-
-      second moment below every tolerance finite steps exact formula.
+      for 0 < t ≤ 1 and positive rational tolerance, the second moment falls
+      below the tolerance in finitely many steps with the exact scale formula.
   - declaration: LeanPool.PreparedMeanField.finite_arrival_t_one
     informal: >-
-      unit rate uniform arrival energy coupling moment vanish.
+      at t = 1 and n ≥ 1, the profile is uniform, local and chain energies
+      equal the uniform baseline, and coupling energy and second moment vanish.
   - declaration: LeanPool.PreparedMeanField.reflection_t_two
     informal: >-
       rate two reflection period two moment coupling invariant.
   - declaration: LeanPool.PreparedMeanField.expansion_obstruction
     informal: >-
-      outside rate interval second moment grows never approaches uniform.
+      for a nonuniform profile and t < 0 or 2 < t, the second moment grows
+      and never approaches uniformity.
   - declaration: LeanPool.PreparedMeanField.admissible_regimes
     informal: >-
-      squared scale trichotomy one step moment verdicts.
+      for positive initial second moment, the squared-scale trichotomy gives
+      the strict one-step moment verdicts.
   - declaration: LeanPool.PreparedMeanField.falsification_criteria
     informal: >-
       kill criteria exact contrapositives.
