@@ -1,27 +1,16 @@
 slug: cluster-collision-offset
 
-title: "Cluster collision offset: lensing centroid, dragged gas, separation attainment, and identification in a density-sector ocean"
+title: Separation and drag from samples of a cluster collision model
 
 summary: >-
-  Exact rational formalization of a candidate merging-cluster
-  centroid offset. No added numbers and no measured value
-  used: declared sector mass M, gas mass m, sector speed v,
-  gas speed u, and retention q. Known relations: the lensing
-  centroid is the mass-weighted average of component
-  positions, the collisionless sector component keeps its
-  declared speed, and the dragged gas keeps a declared
-  retention fraction of its speed each step. Offset equals
-  mass fraction times separation and the offset ratio equals
-  the mass ratio. Separation, both offsets, and the centroid
-  attain every declared target in finite steps while the gas
-  stays below its stopping distance and attains it within
-  every tolerance. The centroid sits nearer the sector
-  component exactly when sector mass exceeds gas mass. Two
-  offsets identify ratio and fraction; one readout alone
-  cannot, proved as no-function obstructions. C19 foundation
-  is Greg D. Partin's construction, credited distinctly, not
-  a coauthor, no C19 result used. Candidate model only;
-  physical realization remains open.
+  The model assumes a mass-weighted barycenter, constant sector speed, and geometric
+  per-step gas retention. Both positions start at zero, including for unequal initial
+  speeds. For equal nonnegative initial speeds and retention in [0, 1], separation and
+  the positive-mass gas offset are nondecreasing. For positive sector speed, nonnegative
+  gas speed and retention in [0, 1), separation eventually strictly exceeds every
+  threshold. The gas position is at or below its stopping distance.
+  Three successive signed displacements at ticks one, two and three determine retention
+  and both initial speeds when the stated feasibility inequalities hold.
 
 branch: mathematical physics
 
@@ -32,32 +21,24 @@ authors:
   - Kai
 
 source:
-  title: ClusterCollisionOffset original Lean formalization by Joe Bolle with Kai
+  title: Original ClusterCollisionOffset Lean formalization
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/5e7c8f8fb3def2a354ae9b0c6911cea089ecfe56/LeanPool/ClusterCollisionOffset
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/cluster-collision-offset
-  license: Apache-2.0
+  commit: 5e7c8f8fb3def2a354ae9b0c6911cea089ecfe56
+
+license: Apache-2.0
 
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joe Bolle directed the research, designed
-  and selected the model, and reviewed the result; Kai (AI)
-  wrote most of the Lean proofs and carried out the
-  formalization and pool port. Joe Bolle is responsible for
-  the submission, on branch
-  malahydeal/cluster-collision-offset of
-  malahydeal/lean-pool. Licenses distinct: this Lean source
-  Apache-2.0; background main paper Zenodo DOI
-  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
-  Partin MIT, credited distinctly, not a coauthor, no C19
-  result used. No added numbers: declared inputs only, all
-  else falls out of the known relations and dynamics.
+  Joe Bolle directed the research, designed the model, and reviewed the result. Kai wrote
+  most of the original Lean proofs and carried out the formalization and port. Codex added
+  the observation inverse and feasibility results.
 
 main_declarations:
   - LeanPool.ClusterCollisionOffset.known_centroid_relations
@@ -75,26 +56,28 @@ main_declarations:
   - LeanPool.ClusterCollisionOffset.identification_obstructions
   - LeanPool.ClusterCollisionOffset.falsification_kill_criteria
   - LeanPool.ClusterCollisionOffset.capstone_cluster_collision_offset
+  - LeanPool.ClusterCollisionOffset.separation_samples_inverse
+  - LeanPool.ClusterCollisionOffset.separation_samples_feasible_iff
 
 main_results:
   - declaration: LeanPool.ClusterCollisionOffset.known_centroid_relations
     informal: >-
-      Known centroid relation: offset is mass fraction times separation, offsets sum to separation, offset ratio is mass ratio, centroid strictly between components.
+      For the assumed barycenter, the gas offset is the sector mass fraction times separation. At separated positions with positive masses, the barycenter is strictly between the components and the offset ratio equals the mass ratio.
   - declaration: LeanPool.ClusterCollisionOffset.offset_sign_regimes
     informal: >-
       Offset sign regimes exact; nearer-component comparison decided by mass comparison and separation sign.
   - declaration: LeanPool.ClusterCollisionOffset.evolution_closed_forms
     informal: >-
-      Specified evolution closed forms: sector linear, gas geometric sum, separation and offset exact, gas below stopping distance, separation nonnegative and nondecreasing from equal starts.
+      At equal positive initial speeds and retention in [0, 1), the sector follows linear motion, gas follows a geometric sum bounded above by the stopping distance, and separation is nonnegative and nondecreasing.
   - declaration: LeanPool.ClusterCollisionOffset.offset_evolution
     informal: >-
-      Offset at every step is mass fraction of separation; offsets sum to separation; ratio is mass ratio; offset nonnegative and nondecreasing from equal starts.
+      At equal nonnegative initial speeds, positive masses and retention in [0, 1], the gas offset is nonnegative and nondecreasing. A nonzero separation gives the mass ratio from the two offsets.
   - declaration: LeanPool.ClusterCollisionOffset.separation_attainment
     informal: >-
-      Separation, both offsets, and lensing centroid exceed every declared target in finite steps.
+      For positive masses and sector speed, nonnegative gas speed and retention in [0, 1), separation, both offsets and the barycenter each strictly exceed any given target at some finite step.
   - declaration: LeanPool.ClusterCollisionOffset.stopping_distance_attainment
     informal: >-
-      Gas stays at or below stopping distance, attains it within every tolerance, speed falls below every tolerance.
+      For nonnegative initial gas speed and retention strictly between zero and one, gas stays at or below its stopping distance and approaches it within each positive tolerance. Gas speed falls below each positive tolerance.
   - declaration: LeanPool.ClusterCollisionOffset.driven_attainment
     informal: >-
       Unique driven speed attains separation or offset target; unique positive sector mass attains declared mass fraction.
@@ -115,13 +98,19 @@ main_results:
       Two offsets identify mass ratio and fraction exactly, with uniqueness at fixed gas mass and separation.
   - declaration: LeanPool.ClusterCollisionOffset.identification_obstructions
     informal: >-
-      No function of both offsets returns sector mass; one offset cannot return ratio or fraction; initial offset and one separation readout identify nothing.
+      Both simultaneous offsets leave sector mass undetermined. A single gas offset cannot recover the mass ratio or fraction, and a single separation at tick two cannot recover retention.
   - declaration: LeanPool.ClusterCollisionOffset.falsification_kill_criteria
     informal: >-
       Kill criteria proved impossible: reversed offset, centroid outside interval, offset above separation, wrong ratio, gas above stopping distance.
   - declaration: LeanPool.ClusterCollisionOffset.capstone_cluster_collision_offset
     informal: >-
       Capstone: centroid relations, closed forms, attainment, stopping tolerance, mass boundary, one-readout obstruction. Candidate only.
+  - declaration: LeanPool.ClusterCollisionOffset.separation_samples_inverse
+    informal: >-
+      With positive gas speed and retention below one, the ratio of the first two discrete second differences gives retention. The first second difference gives the initial gas speed, and the first displacement then gives the sector speed.
+  - declaration: LeanPool.ClusterCollisionOffset.separation_samples_feasible_iff
+    informal: >-
+      Three signed displacements have a unique fit with positive initial speeds and 0 ≤ q < 1 exactly when the first second difference is positive, the next is nonnegative and smaller, and the reconstructed sector speed is positive.
 
 tags:
   - mathematical-physics

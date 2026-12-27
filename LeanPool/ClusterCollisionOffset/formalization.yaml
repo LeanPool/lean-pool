@@ -1,32 +1,35 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 
 version: "v0.4"
 
 project:
-  name: "Cluster collision offset: lensing centroid, dragged gas, separation attainment, and identification in a density-sector ocean"
+  name: Separation and drag from samples of a cluster collision model
   description: >-
-    Exact rational candidate formalization. Declared sector
-    mass M, gas mass m, sector speed v, gas speed u, and
-    retention q; no added numbers and no measured value
-    used. Known relations: centroid is the mass-weighted
-    average of component positions, collisionless component
-    keeps declared speed, dragged gas keeps declared
-    retention fraction each step. Offset equals mass
-    fraction times separation, offset ratio equals mass
-    ratio, separation and offset attain every declared
-    target while gas stays below its stopping distance,
-    mass-dominance boundary is exact, two offsets identify
-    ratio and fraction, and one readout alone cannot,
-    proved as no-function obstructions.
+    A rational candidate model assumes a mass-weighted barycenter and a geometric drag law.
+    Separation strictly exceeds any given threshold under the stated speed and retention
+    conditions. Gas remains at or below the stopping distance. Three signed separation
+    samples identify the two initial speeds and retention exactly under a feasibility test.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: Original ClusterCollisionOffset Lean formalization
+    authors: [Joe Bolle, Kai]
+    id: https://github.com/malahydeal/lean-pool/tree/5e7c8f8fb3def2a354ae9b0c6911cea089ecfe56/LeanPool/ClusterCollisionOffset
+    type: software
+    relationship: adapts
+    license: Apache-2.0
+  - title: A direct empirical proof of the existence of dark matter
+    authors: [Douglas Clowe, Maruša Bradač, Anthony H. Gonzalez, Maxim Markevitch, Scott W. Randall, Christine Jones, Dennis Zaritsky]
+    id: arXiv:astro-ph/0608407
+    type: article
+    relationship: background
+    note: Weak-lensing observations locate the mass and gas peaks in 1E0657-558. The rational barycenter and drag update are model assumptions.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
-    type: "paper"
+    type: article
     relationship: "background"
     note: >-
       Background record, CC BY 4.0, distinct from this
@@ -35,7 +38,7 @@ sources:
   - title: "c19-core"
     authors: ["Greg D. Partin"]
     id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
-    type: "paper"
+    type: software
     relationship: "background"
     note: >-
       C19 lattice foundation credited to Greg D. Partin, MIT,
@@ -47,13 +50,10 @@ classification:
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations.
-    Candidate model only. Sector mass, gas mass, speeds,
-    retention, positions, and targets are declared inputs;
-    no values are assigned, no measured cluster value is
-    used, and no data is invented. Whether a physical
-    density sector realizes this collision dynamics
-    remains open.
+    Both positions start at zero. The monotonicity statements use equal initial speeds.
+    The gas stopping bound is non-strict, while unbounded separation is strict exceedance
+    at a finite step. The inverse uses three signed separation samples at known ticks.
+    The model uses an assumed barycenter and declared parameters.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -118,6 +118,10 @@ status:
       file: "LeanPool/ClusterCollisionOffset/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: LeanPool.ClusterCollisionOffset.separation_samples_inverse
+      file: LeanPool/ClusterCollisionOffset/Observation.lean
+    - declaration: LeanPool.ClusterCollisionOffset.separation_samples_feasible_iff
+      file: LeanPool/ClusterCollisionOffset/Observation.lean
 
 automation:
   methods:
@@ -137,13 +141,8 @@ automation:
 
 fidelity:
   divergences: >-
-    All physical inputs are declared variables; no added
-    numbers and no invented or measured data. Known
-    relations are the mass-weighted centroid, constant
-    collisionless speed, and geometric retention of the
-    dragged component speed. The specified step dynamics
-    is the candidate being tested, not established physics.
-    Exact rational arithmetic; no square root.
+    Clowe and collaborators report lensing observations of 1E0657-558. This project supplies
+    a rational candidate barycenter and drag model with synthetic time samples.
 
 review:
   status: "agent-reviewed"
