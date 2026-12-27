@@ -16,7 +16,7 @@ public import LeanPool.AgcBeamEvolution.RecoveryWindow
 /-!
 # Beam dilution and robust squared-SNR windows in an affine model
 
-Source: url:https://github.com/malahydeal/lean-pool/tree/6c63980d4db694ef9381b36bde22ce1e29407d46/LeanPool/AgcBeamEvolution
+Source: url:https://github.com/malahydeal/lean-pool/tree/a9ac7d673e0f61744eb3b29e1546861c274bf61f/LeanPool/AgcBeamEvolution
 Authors: Joseph Bolle, Kai
 Status: verified
 Main declarations: `LeanPool.AgcBeamEvolution.robust_snr_window_iff`,
@@ -44,10 +44,13 @@ MSC: 85A99, 39A99
 The [December 26 support record](https://doi.org/10.5281/zenodo.25661461) reports
 the g-band injection fractions used to encode the four 60-trial face-on cells.
 The time-varying beam and flux laws describe the specified rational model.
-The state-wise strict squared-SNR test has an exact finite-window certificate
-under an affine ceiling on noise variance times area. The original source
-includes the fixed-noise failure window. The earlier [AgcDarkGalaxy proof library]
-supplied division, unit-fraction, and square proofs.
+The strict squared-SNR test has an exact finite-window certificate when the cutoff
+is nonnegative and the affine ceiling on noise variance times total area is positive
+at the candidate step. An [earlier Lean Pool review response] added the fixed-noise
+results `snr_failure_between` and `margin_and_snr_disagree` to the original contributor
+development. The current review response adds the robust certificate.
+The [AgcDarkGalaxy proof library] supplied division, unit-fraction, and square proofs.
 
+[earlier Lean Pool review response]: https://github.com/malahydeal/lean-pool/blob/6c63980d4db694ef9381b36bde22ce1e29407d46/LeanPool/AgcBeamEvolution/RecoveryWindow.lean
 [AgcDarkGalaxy proof library]: https://github.com/LeanPool/lean-pool/blob/ca226f8e02dce51b76197bd74c0cf7b129d83eee/LeanPool/AgcDarkGalaxy/Basic.lean
 -/

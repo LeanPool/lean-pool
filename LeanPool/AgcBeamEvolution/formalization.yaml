@@ -3,11 +3,12 @@ version: v0.4
 project:
   name: Beam dilution and robust squared-SNR windows in an affine model
   description: The prescribed rational model advances source area, beam area, and injected flux by
-    constant increments. For a strict squared-SNR cut and an affine upper bound on noise variance
-    times total area, a candidate step with margin no larger than its in-window neighbors gives an
-    exact uniform test. Every admissible measurement passes throughout the window precisely when the
-    cleared margin is positive at that candidate. Noise and area may vary across steps.
-    For nonzero noise and positive total areas, failure at both ends of a time
+    constant increments. With a nonnegative squared-SNR cutoff and a positive affine ceiling on
+    noise variance times total area at the candidate step, a candidate whose margin is no larger
+    than its in-window neighbors gives an exact uniform test. Every admissible measurement passes
+    the strict cutoff throughout the window precisely when the cleared margin is positive at that
+    candidate. Noise and area may vary across steps.
+    For fixed nonzero noise and positive total areas, failure at both ends of a time
     window implies failure of the squared signal-to-noise criterion throughout the window. A separate
     linear margin can pass where the squared-SNR criterion fails. Areas use a fixed pixel-area normalization,
     flux uses a common integrated flux unit, and sigma is the per-pixel noise RMS in the same flux
@@ -26,13 +27,20 @@ sources:
   authors:
   - Joe Bolle
   - Kai
-  id: https://github.com/malahydeal/lean-pool/tree/6c63980d4db694ef9381b36bde22ce1e29407d46/LeanPool/AgcBeamEvolution
+  id: https://github.com/malahydeal/lean-pool/tree/a9ac7d673e0f61744eb3b29e1546861c274bf61f/LeanPool/AgcBeamEvolution
   type: original-proof
   relationship: other
   license: Apache-2.0
-  note: Immutable source including the two original RecoveryWindow theorems. The fixed counts encode
-    the separately archived December 26 trial fractions. The robust window criterion was added
-    during Lean Pool review.
+  note: This pin records Bolle and Kai's original contributor development. The fixed counts encode
+    the separately archived December 26 trial fractions.
+- title: Fixed-noise RecoveryWindow results from Lean Pool review
+  id: https://github.com/malahydeal/lean-pool/blob/6c63980d4db694ef9381b36bde22ce1e29407d46/LeanPool/AgcBeamEvolution/RecoveryWindow.lean
+  type: formalization
+  relationship: other
+  license: Apache-2.0
+  note: The earlier Lean Pool review response first supplied snr_failure_between and
+    margin_and_snr_disagree at this pin. The current Lean Pool review response adds the
+    robust window criterion.
 - title: AgcDarkGalaxy rational proof library
   id: https://github.com/LeanPool/lean-pool/blob/ca226f8e02dce51b76197bd74c0cf7b129d83eee/LeanPool/AgcDarkGalaxy/Basic.lean
   type: formalization
@@ -93,11 +101,12 @@ classification:
   - 39A99
 status:
   scope: The prescribed rational model advances source area, beam area, and injected flux by constant
-    increments. For a strict squared-SNR cut and an affine upper bound on noise variance times total
-    area, a candidate step with margin no larger than its in-window neighbors gives an exact uniform
-    test. Every admissible measurement passes throughout the window precisely when the cleared
-    margin is positive at that candidate. Noise and area may vary across steps.
-    For nonzero noise and positive total areas, failure at both ends of a time window
+    increments. With a nonnegative squared-SNR cutoff and a positive affine ceiling on noise variance
+    times total area at the candidate step, a candidate whose margin is no larger than its in-window
+    neighbors gives an exact uniform test. Every admissible measurement passes the strict cutoff
+    throughout the window precisely when the cleared margin is positive at that candidate. Noise and
+    area may vary across steps.
+    For fixed nonzero noise and positive total areas, failure at both ends of a time window
     implies failure of the squared signal-to-noise criterion throughout the window. A separate linear
     margin can pass where the squared-SNR criterion fails. Areas use a fixed pixel-area normalization,
     flux uses a common integrated flux unit, and sigma is the per-pixel noise RMS in the same flux
@@ -244,7 +253,7 @@ automation:
     tool_setup: Joe Bolle directed the research, selected the declared model, and is responsible
       for the submission. No substantial human-written Lean proof is claimed.
   - method: agent
-    tool_setup: Kai, an AI system, produced the Lean formalization, audit, and LeanPool port under
+    tool_setup: Kai, an AI system, produced the original Lean formalization, audit, and LeanPool port under
       Joe Bolle's direction.
   notes: 'Provenance is AI, not mix: human direction plus AI Lean formalization. Original code by
     Joe Bolle and Kai is Apache-2.0 with Joe Bolle''s permission; the Zenodo main paper is CC BY
