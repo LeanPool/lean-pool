@@ -8,24 +8,13 @@ module
 
 public import LeanPool.TriangularHankelCompanion.Regimes
 
-/-! # Falsification thresholds and the capstone
+/-! # Determinant tests for the transfer
 
-Original finite-core companion designed, directed, and reviewed by
-Joe Bolle, formalized with Kai (AI assistant), licensed Apache-2.0. Companion to the original
-proposal by Fierthraix (LeanPool issue #1543; Fierthraix/triangular-
-resistor-hankel, OpenAI Codex for Fierthraix): no code copied, the original
-Hankel determinant theorem for triangular resistor grids is not reproved or
-claimed, and Fierthraix is credited as original proposer.  Joe Bolle and Kai
-author this companion only.
-
-The specified grid makes exact, falsifiable predictions: the determinant at
-offset `n` is `(r * s) * (1 - r * s) ^ n` and the `3 x 3` determinant is
-zero.  Interval data that exclude the predicted value exclude the
-parameters, and the threshold is sharp because the predicted value itself is
-always consistent with its own interval.  Conversely, finite Hankel data do
-not identify the grid: the first two moments agree for every grid, one
-evolved determinant value is shared by grids with different products, and
-the swap fiber of `Regimes` shares all Hankel data. -/
+At offset `n` the order-two determinant from initial state `(1, 0)` is
+`(r*s) * (1 - r*s)^n`. Intervals that exclude this value reject a
+parameter pair. At any offset a nonzero order-three determinant excludes
+the unperturbed transfer. Two consecutive order-two determinants recover
+the coupling product when the first is nonzero. -/
 
 namespace LeanPool.TriangularHankelCompanion
 
@@ -34,10 +23,10 @@ public section
 /-! ## Interval falsification -/
 
 /-- Main result 14.  Interval falsification with sharp threshold: if an observed
-determinant value lies in `[L, U]` and the interval excludes the grid's
+determinant value lies in `[L, U]` and the interval excludes the transfer's
 predicted value `(r * s) * (1 - r * s) ^ n` on either side, the observation
-is not this grid's determinant; and the threshold is best possible, since
-the predicted value itself is attained by the grid and is consistent with
+is not this transfer's determinant; and the threshold is best possible, since
+the predicted value itself is attained by the transfer and is consistent with
 every interval containing it. -/
 theorem interval_falsification (r s L U obs : Rat)
     (n : Nat) :
@@ -58,8 +47,8 @@ theorem interval_falsification (r s L U obs : Rat)
     exact ⟨(r * s) * (1 - r * s) ^ n, hL, hU,
       (hankel2_moments_formula r s n).symm⟩
 
-/-- Sign falsification: in the open nonnegative normalized regime a nonpositive observed
-determinant at any offset excludes the parameters, since the grid's
+/-- Sign falsification: in the open specified parameter range a nonpositive observed
+determinant at any offset excludes the parameters, since the transfer's
 determinant is strictly positive there. -/
 theorem sign_falsification {r s obs : Rat}
     (hpos : 0 < r * s) (hlt : r * s < 1) (n : Nat)
@@ -68,7 +57,7 @@ theorem sign_falsification {r s obs : Rat}
   have hdet := hankel2_pos_of_physical hpos hlt n
   grind
 
-/-- A nonzero observed `3 x 3` determinant falsifies the two-channel grid model
+/-- A nonzero observed `3 x 3` determinant falsifies the two-state transfer model
 for every parameter choice and initial state: the model's `3 x 3`
 determinant is identically zero, so the falsification needs no parameter
 fit. -/
@@ -79,9 +68,8 @@ theorem hankel3_nonzero_falsifies {obs : Rat}
   exact hobs
 
 /-- Quantitative version: an observed `3 x 3` determinant bounded away from
-zero, on either side, excludes every two-channel grid; the injected-mode
-formula of `Regimes` then measures the third channel that the data would
-require. -/
+zero, on either side, excludes every two-state transfer; the injected-mode
+formula of `Regimes` treats the specific rate-two injection at offset zero. -/
 theorem hankel3_interval_falsifies {L U obs : Rat}
     (hL : L ≤ obs) (hU : obs ≤ U)
     (hexcl : U < 0 ∨ 0 < L) (r s a b : Rat) (n : Nat) :
@@ -89,11 +77,11 @@ theorem hankel3_interval_falsifies {L U obs : Rat}
   rw [(hankel3_eq_zero r s a b n).1]
   rcases hexcl with h | h <;> grind
 
-/-! ## Finite data do not identify the grid -/
+/-! ## Parameter identifiability -/
 
-/-- The first two moments identify nothing: every grid, whatever its parameters,
+/-- The first two moments identify nothing: every transfer, whatever its parameters,
 has moments `1, 1` at offsets zero and one, while the second moment already
-separates products, as the two explicit grids show. -/
+separates products, as the two explicit parameter pairs show. -/
 theorem first_two_moments_not_identify :
     (∀ r s : Rat, moments r s 0 = 1 ∧ moments r s 1 = 1)
       ∧ moments 1 (1 / 2) 2 = 3 / 2
@@ -105,7 +93,7 @@ theorem first_two_moments_not_identify :
   · rw [moments_two]; grind
   · rw [moments_two, moments_two]; grind
 
-/-- One evolved determinant value does not identify the product: grids with
+/-- One evolved determinant value does not identify the product: parameter pairs with
 products `0` and `1` both have determinant `0` at offset one, with initial
 determinants `0` and `1`.  A single Hankel window, read at the wrong offset,
 is consistent with opposite regimes. -/
@@ -120,19 +108,27 @@ theorem single_window_not_identify :
   · rw [hankel2_moments_zero]; grind
   · rw [hankel2_moments_zero]; grind
 
-/-- Two consecutive determinant values do identify the product whenever the
-first is nonzero, by the ratio law: identifiability is restored exactly
-where the evolution factor can be read off.  This is the positive
-counterpart of the non-identifiability results. -/
+/-- Two consecutive matching determinant windows at any offset determine the
+product whenever the first window is nonzero. At positive offsets a single
+determinant may be ambiguous. -/
+theorem consecutive_windows_identify_product {r s r' s' : Rat} (n : Nat)
+    (hfirst : hankel2 (moments r s) n = hankel2 (moments r' s') n)
+    (hsecond : hankel2 (moments r s) (n + 1) = hankel2 (moments r' s') (n + 1))
+    (hnonzero : hankel2 (moments r s) n ≠ 0) :
+    r * s = r' * s' := by
+  rw [hankel2_moments_evolution, hankel2_moments_evolution, ← hfirst] at hsecond
+  have hfactor := mul_cancel_left hnonzero (by simpa only [mul_comm] using hsecond)
+  exact sub_right_injective hfactor
+
+/-- The consecutive-window criterion specialized to offset zero. -/
 theorem two_windows_identify_product {r s r' s' : Rat}
     (h0 : hankel2 (moments r s) 0
       = hankel2 (moments r' s') 0)
-    (_h1 : hankel2 (moments r s) 1
+    (h1 : hankel2 (moments r s) 1
       = hankel2 (moments r' s') 1)
-    (_hne : hankel2 (moments r s) 0 ≠ 0) :
-    r * s = r' * s' := by
-  rw [hankel2_moments_zero, hankel2_moments_zero] at h0
-  exact h0
+    (hne : hankel2 (moments r s) 0 ≠ 0) :
+    r * s = r' * s' :=
+  consecutive_windows_identify_product 0 h0 h1 hne
 
 /-- Determinant data at all offsets determine the product and nothing more:
 equal products give equal determinants everywhere, and equal initial
@@ -154,11 +150,11 @@ theorem determinant_data_identifies_product_only
 
 /-! ## Capstone -/
 
-/-- Main result 15.  Capstone: the specified triangular grid's moment
+/-- Main result 15.  Capstone: the rational transfer's moment
 recurrence, determinant evolution and closed form, vanishing `3 x 3`
-determinant, physical positivity, vanishing classification, attained sign
-regimes, sharp quarter bound, monotonicity in size and in normalized shunt conductance, swap
-non-identifiability, triangular counts, injected-mode `3 x 3` formula and
+determinant, positivity in `0 < r*s < 1`, vanishing classification, attained sign
+regimes, sharp quarter bound, monotonicity in size and in first coupling, swap
+non-identifiability, arithmetic counts, injected-mode `3 x 3` formula and
 signs, and interval falsification, collected in one statement. Companion to
 Fierthraix's proposal (LeanPool issue #1543); the original theorem there is
 not claimed. -/

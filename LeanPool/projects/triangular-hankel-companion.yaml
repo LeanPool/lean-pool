@@ -1,59 +1,28 @@
 slug: triangular-hankel-companion
 
-title: "Triangular Hankel companion: row-by-row triangular grid moments, Hankel determinant evolution and closed form, attained sign regimes, sharp quarter bound, non-identifiability and falsification"
+title: Hankel determinants and geometric perturbations of two-state rational transfers
 
 summary: >-
-  Original finite-core companion helping Fierthraix, proposer of LeanPool
-  issue #1543 (Fierthraix/triangular-resistor-hankel, OpenAI Codex for
-  Fierthraix), on Hankel determinants of triangular resistor grids. This
-  package does not copy that code, reprove its theorem, or claim it. The
-  original #1543 result is analytic and grid-specific: order-N Hankel
-  determinants of normalized left-edge resistances of an actual
-  unit-resistor triangular grid equal 9^(N(N-1)/2) for at least 8N-2 rows
-  (Evans-Hendel section 13), with no eventual constant-coefficient
-  recurrence for that sequence. Specified here instead is a different,
-  explicit finite model: a dimensionless synchronous two-channel recursion
-  built row by row. With reference resistance R0 (ohms), r = G R0 is
-  normalized shunt conductance (G in siemens), s = R / R0 is normalized
-  series resistance (R in ohms), the state (x, y) is a pair of voltage and
-  current ratios, and each row applies (x, y) |-> (x + s y, r x + y) with
-  both increments computed from the same old state. Grid.lean proves this
-  synchronous update is not the exact sequential series-then-shunt or
-  shunt-then-series composition (the r s cross term is absent) and
-  multiplies the state determinant by 1 - r s, whereas exact sequential
-  steps preserve it; no passive two-port ABCD transfer, Kirchhoff grid
-  reduction, or bridge to the original left-edge resistances is claimed.
-  Moments are the dimensionless voltage-ratio coordinate, so r, s, the
-  product r s = G R, all moments, determinants, and bounds are
-  dimensionless. This is also distinct from the SeriesParallel companion
-  to #1542: no series-parallel network tree, leaf multiset, leaf power
-  moment, effective resistance, or cubic obstruction appears here;
-  "moment" means a boundary voltage-ratio iterate, not a sum of leaf
-  resistance powers. Proved: the moment recurrence;
-  2x2 Hankel determinant evolution by the exact factor 1 - r s per row and
-  closed form (r s) (1 - r s)^n; vanishing 3x3 determinant; positivity for 0 <
-  r s < 1 and a complete vanishing classification; explicit grids attaining
-  positive, zero, and negative regimes; the sharp bound 1/4 for the evolved
-  determinant with equality at r s = 1/2; monotonicity in grid size and in
-  normalized shunt conductance (dual series-resistance statement
-  alongside); non-identifiability, since only the product r s is seen by the
-  moments while current ratios differ between swapped grids; triangular node and
-  edge counts; the exact 3x3 determinant t (r s) (1 - r s)^2 of an injected
-  boundary mode, attaining both signs; and sharp interval falsification
-  thresholds. Exact rational arithmetic in Lean core only: no infinite grid,
-  continuum limit, or physical claim beyond the specified recursion.
-  Fierthraix (LeanPool issue #1543; Fierthraix/triangular-resistor-hankel,
-  developed with OpenAI Codex for Fierthraix) is the original proposer and is
-  credited in every relevant document; the original repository is MIT-licensed
-  background. No code is copied from it and its Hankel determinant theorem for
-  triangular resistor grids is not reproved or claimed. Joe Bolle and Kai are
-  authors of this companion only, Apache-2.0. Companion to #1543, not a claim
-  to close it; Fierthraix should be consulted before any submission presenting
-  this as helping #1543, and if the original port absorbs this scope the
-  modules should be folded in under the original project with credit lines
-  intact rather than competing.
+  The dimensionless synchronous transfer sends (x, y) to (x + s*y, r*x + y).
+  The normalized couplings are r = G*R0 and s = R/R0. An exact comparison
+  with the two sequential compositions gives unequal updates when their
+  respective cross terms are nonzero. The synchronous transfer scales the
+  state determinant by 1 - r*s, while each elementary step preserves it.
+  The first
+  coordinate solves a second-order constant-coefficient recurrence, and the
+  order-two Hankel determinant multiplies by 1 - r*s at each step. For any
+  solution of that recurrence, adding the mode amplitude*rate^n multiplies
+  the order-two determinant by the local amplitude and the square of the
+  characteristic polynomial at rate to give the order-three determinant.
+  At offset zero a nonzero mode is undetected by a nondegenerate block
+  exactly at a characteristic root. Two consecutive nonzero-starting
+  determinant windows identify the product r*s. The 1/4 bound holds from
+  offset one when 0 <= r*s <= 1, with equality at offset one for r*s = 1/2.
+  The distinct grid proposal by Fierthraix studies actual normalized
+  resistances, whose order-three determinant is 729 in the leading block
+  and whose sequence admits no eventual constant-coefficient recurrence.
 
-branch: mathematical physics
+branch: algebra
 
 entry_module: LeanPool.TriangularHankelCompanion
 
@@ -66,39 +35,29 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/triangular-hankel-companion
+  url: https://github.com/malahydeal/lean-pool/tree/dc523ae9720e0567eff9f1dbb0427a4f3d893af1/LeanPool/TriangularHankelCompanion
   github_repo: malahydeal/lean-pool
+  commit: dc523ae9720e0567eff9f1dbb0427a4f3d893af1
 
 license: Apache-2.0
 
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
-  AI provenance for this companion only, stated plainly: Joe Bolle
-  directed the work, designed and selected the finite-core companion
-  scope and its claim fences, and reviewed the result; Kai (AI assistant)
-  carried out the Lean formalization, proof drafting, audit, and LeanPool
-  port under that direction. Joe Bolle is the responsible author. This
-  does not claim Joe Bolle hand-wrote the Lean, and it does not make
-  Fierthraix an author of this companion. Fierthraix (LeanPool issue #1543;
-  Fierthraix/triangular-resistor-hankel, developed with OpenAI Codex for
-  Fierthraix) is the original proposer and is credited in every relevant
-  document; the original repository is MIT-licensed background. No code is
-  copied from it and its Hankel determinant theorem for triangular resistor
-  grids is not reproved or claimed. Joe Bolle and Kai are authors of this
-  companion only, Apache-2.0. Companion to #1543, not a claim to close it;
-  Fierthraix should be consulted before any submission presenting this as
-  helping #1543, and if the original port absorbs this scope the modules
-  should be folded in under the original project with credit lines intact
-  rather than competing.
+  The contributor records that Kai carried out the Lean formalization, proof
+  drafting, audit, and port. Joe Bolle directed the research, designed the
+  model, and reviewed the formalization. Codex added the geometric-mode
+  factorization and rolling-window proof.
 
 main_declarations:
   - LeanPool.TriangularHankelCompanion.moment_recurrence
   - LeanPool.TriangularHankelCompanion.hankel2_evolution
   - LeanPool.TriangularHankelCompanion.hankel2_formula
   - LeanPool.TriangularHankelCompanion.hankel3_eq_zero
+  - LeanPool.TriangularHankelCompanion.hankel3_add_geometric
+  - LeanPool.TriangularHankelCompanion.hankel3_add_geometric_zero_iff
   - LeanPool.TriangularHankelCompanion.hankel2_pos_of_physical
   - LeanPool.TriangularHankelCompanion.hankel2_eq_zero_iff
   - LeanPool.TriangularHankelCompanion.attainment_three_regimes
@@ -106,80 +65,110 @@ main_declarations:
   - LeanPool.TriangularHankelCompanion.moments_monotone_in_size
   - LeanPool.TriangularHankelCompanion.moments_monotone_in_shunt_conductance
   - LeanPool.TriangularHankelCompanion.swap_nonidentifiability
+  - LeanPool.TriangularHankelCompanion.consecutive_windows_identify_product
   - LeanPool.TriangularHankelCompanion.triangular_counts
   - LeanPool.TriangularHankelCompanion.perturbed_hankel3_formula_sign
   - LeanPool.TriangularHankelCompanion.interval_falsification
   - LeanPool.TriangularHankelCompanion.capstone_triangular_hankel_companion
+  - LeanPool.TriangularHankelCompanion.rowStep_ne_shuntStep_seriesStep
+  - LeanPool.TriangularHankelCompanion.rowStep_ne_seriesStep_shuntStep
+  - LeanPool.TriangularHankelCompanion.stateDet_rowStep
 
 main_results:
   - declaration: LeanPool.TriangularHankelCompanion.moment_recurrence
     informal: >-
-      The generated moment sequence obeys m (n+2) = 2 m (n+1) - (1 - r s) m n at
-      every row offset, proved from the row transfer.
+      The first coordinate satisfies m(n+2) = 2*m(n+1) - (1 - r*s)*m(n).
   - declaration: LeanPool.TriangularHankelCompanion.hankel2_evolution
     informal: >-
-      Adding one grid row multiplies the 2x2 Hankel determinant by exactly 1 - r
-      s.
+      One transfer step multiplies the order-two determinant by 1 - r*s.
   - declaration: LeanPool.TriangularHankelCompanion.hankel2_formula
     informal: >-
-      Closed form: determinant s (r a^2 - s b^2) (1 - r s)^n from initial state
-      (a,b), and (r s) (1 - r s)^n for the unit grid.
+      The determinant is s*(r*a^2 - s*b^2)*(1 - r*s)^n from initial coordinates (a,b),
+      and (r*s)*(1 - r*s)^n from (1,0).
   - declaration: LeanPool.TriangularHankelCompanion.hankel3_eq_zero
     informal: >-
-      The 3x3 Hankel determinant vanishes at every offset for every initial state;
-      two channels cannot fill a three-dimensional Hankel block.
+      The unperturbed order-three determinant vanishes at every offset for any initial
+      state.
+  - declaration: LeanPool.TriangularHankelCompanion.hankel3_add_geometric
+    informal: >-
+      For any solution, adding amplitude*rate^n gives an order-three determinant equal
+      to the product of the local amplitude, the order-two determinant, and the squared
+      characteristic polynomial evaluated at rate.
+  - declaration: LeanPool.TriangularHankelCompanion.hankel3_add_geometric_zero_iff
+    informal: >-
+      A nonzero injected mode at offset zero leaves the order-three determinant zero
+      exactly at a characteristic root when the original order-two determinant is
+      nonzero.
   - declaration: LeanPool.TriangularHankelCompanion.hankel2_pos_of_physical
     informal: >-
-      If 0 < r s < 1 the determinant is strictly positive at every offset; the
-      positive regime is attained and persists.
+      For 0 < r*s < 1 the order-two determinant from (1,0) is positive at every offset.
   - declaration: LeanPool.TriangularHankelCompanion.hankel2_eq_zero_iff
     informal: >-
-      Determinant zero exactly when r = 0, s = 0, or r s = 1 with at least one row
-      of evolution.
+      The determinant is zero exactly if r or s is zero, or if r*s = 1 at a positive
+      offset.
   - declaration: LeanPool.TriangularHankelCompanion.attainment_three_regimes
     informal: >-
-      Explicit grids attain positive (1, 1/2), zero (0, 1), and negative (1, -1,
-      signed extension) determinant regimes with exact values.
+      The parameter pairs (1,1/2), (0,1), and (1,-1) attain the positive, zero, and
+      negative regimes.
   - declaration: LeanPool.TriangularHankelCompanion.sharp_quarter_bound
     informal: >-
-      In 0 <= r s <= 1 the evolved determinant is at most 1/4 from one row on,
-      equality at r s = 1/2, no smaller constant; initial determinant exempt and
-      attains 1.
+      For 0 <= r*s <= 1 the evolved determinant is at most 1/4 at offsets at least one.
+      The pair (1,1/2) attains equality at offset one. The initial determinant can
+      attain 1.
   - declaration: LeanPool.TriangularHankelCompanion.moments_monotone_in_size
     informal: >-
-      Nonnegative-normalized-regime moments are monotone in grid size with exact increment s
-      times current; first increment exactly zero.
+      When both couplings are nonnegative, the two coordinates from (1,0) grow
+      monotonically with the step.
   - declaration: LeanPool.TriangularHankelCompanion.moments_monotone_in_shunt_conductance
     informal: >-
-      Raising normalized shunt conductance r = G R0 never lowers any moment
-      or current ratio; first current ratio equals r exactly. Dual
-      normalized series-resistance monotonicity is proved alongside.
+      When both couplings are nonnegative, raising the normalized shunt conductance never lowers
+      either coordinate.
   - declaration: LeanPool.TriangularHankelCompanion.swap_nonidentifiability
     informal: >-
-      Grids (2,3) and (3,2) share every moment and Hankel determinant yet currents
-      differ at row one; Hankel data cannot distinguish them.
+      Swapping (2,3) and (3,2) preserves the first coordinate and its determinants,
+      while the second coordinate differs at step one.
+  - declaration: LeanPool.TriangularHankelCompanion.consecutive_windows_identify_product
+    informal: >-
+      At any offset, equality of two consecutive determinant values identifies r*s if
+      the first value is nonzero.
   - declaration: LeanPool.TriangularHankelCompanion.triangular_counts
     informal: >-
-      Triangular counts: 2 nodes n = n (n+1), edges n = n n, both strictly
-      growing, edges dominate nodes from two rows on.
+      The accumulated row lengths and odd increments separately give triangular and
+      square numbers.
   - declaration: LeanPool.TriangularHankelCompanion.perturbed_hankel3_formula_sign
     informal: >-
-      Injected mode t 2^n gives 3x3 determinant t (r s) (1 - r s)^2 at offset
-      zero, sign of t in the nonnegative normalized regime, attaining 1/8, 0, -1/8.
+      The mode t*2^n adds t*(r*s)*(1 - r*s)^2 at offset zero. When 0 < r*s < 1 the
+      determinant has the sign of t. The explicit examples give 1/8, 0, and -1/8.
   - declaration: LeanPool.TriangularHankelCompanion.interval_falsification
     informal: >-
-      Interval data excluding the predicted determinant exclude the parameters,
-      with sharp threshold since the predicted value is attained.
+      Interval data excluding the predicted determinant exclude the parameters. The
+      predicted determinant satisfies every interval that contains it.
   - declaration: LeanPool.TriangularHankelCompanion.capstone_triangular_hankel_companion
     informal: >-
-      Capstone collecting recurrence, evolution, closed form, vanishing,
-      positivity, classification, attainment, sharp bound, monotonicity, non-
-      identifiability, counts, injected mode, and falsification.
+      Collects the transfer recurrence, determinant evolution and classification,
+      monotonicity, swap ambiguity, arithmetic counters, offset-zero mode test, and
+      interval exclusion.
+
+  - declaration: LeanPool.TriangularHankelCompanion.rowStep_ne_shuntStep_seriesStep
+    informal: >-
+      When r*s*y is nonzero, the synchronous row transfer differs from applying the
+      series step followed by the shunt step.
+
+  - declaration: LeanPool.TriangularHankelCompanion.rowStep_ne_seriesStep_shuntStep
+    informal: >-
+      When s*r*x is nonzero, the synchronous row transfer differs from applying the
+      shunt step followed by the series step.
+
+  - declaration: LeanPool.TriangularHankelCompanion.stateDet_rowStep
+    informal: >-
+      Simultaneously applying the transfer to both columns multiplies their two-state
+      determinant by 1 - r*s.
 
 tags:
-  - mathematical-physics
+  - linear-recurrences
+  - hankel-determinants
   - identifiability
 
 msc:
   - 15A15
-  - 94C05
+  - 39A06

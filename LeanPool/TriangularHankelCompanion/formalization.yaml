@@ -1,174 +1,168 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 
-version: "v0.4"
+version: v0.4
 
 project:
-  name: "Triangular Hankel companion: row-by-row triangular grid moments, Hankel determinant evolution and closed form, attained sign regimes, sharp quarter bound, non-identifiability and falsification"
+  name: Hankel determinants and geometric perturbations of two-state rational transfers
   description: >-
-    Exact rational finite-core companion to the triangular resistor grid Hankel
-    determinant proposal: a specified dimensionless synchronous two-channel
-    recursion (r = G R0 normalized shunt conductance, s = R / R0 normalized
-    series resistance, state coordinates voltage and current ratios), its
-    generated moment sequence, 2x2 and 3x3 Hankel determinants, evolution law
-    and closed form, attained sign regimes, sharp quarter bound, monotonicity,
-    non-identifiability, injected-mode determinant, and falsification
-    thresholds. The synchronous update is proved distinct from exact
-    sequential series/shunt composition; all quantities are dimensionless.
-  authors: ["Joe Bolle", "Kai"]
-  responsible_maintainers: ["Joe Bolle"]
-  license: "Apache-2.0"
+    A rational transfer sends (x, y) to (x + s*y, r*x + y). Its first
+    coordinate solves a second-order constant-coefficient recurrence, and the
+    order-two Hankel determinant multiplies by 1 - r*s at each step. For any
+    solution of that recurrence, adding the mode amplitude*rate^n multiplies
+    the order-two determinant by the local amplitude and the square of the
+    characteristic polynomial at rate to give the order-three determinant.
+    At offset zero a nonzero mode is undetected by a nondegenerate block
+    exactly at a characteristic root. Two consecutive nonzero-starting
+    determinant windows identify the product r*s. The 1/4 bound holds from
+    offset one when 0 <= r*s <= 1, with equality at offset one for r*s = 1/2.
+    The distinct grid proposal by Fierthraix studies actual normalized
+    resistances, whose order-three determinant is 729 in the leading block
+    and whose sequence admits no eventual constant-coefficient recurrence.
+  authors: [Joe Bolle, Kai]
+  responsible_maintainers: [Joe Bolle]
+  license: Apache-2.0
 
 sources:
-  - title: "Hankel determinants of triangular resistor grids (LeanPool issue #1543)"
-    authors: ["Fierthraix"]
-    id: "https://github.com/LeanPool/lean-pool/issues/1543"
-    type: "paper"
-    relationship: "background"
-    note: >-
-      Original proposal by Fierthraix, repository Fierthraix/triangular-resistor-
-      hankel, developed with OpenAI Codex for Fierthraix, MIT-licensed background.
-      The original result is the order-N Hankel determinant
-      9^(N(N-1)/2) of normalized left-edge resistances of an actual
-      unit-resistor triangular grid with at least 8N-2 rows (Evans-Hendel
-      section 13), plus nonrecurrence of that sequence. This companion does
-      not formalize the original, copies no code from it, and does not
-      reprove or claim its Hankel determinant theorem; its order-two
-      synchronous recursion is a different sequence, so its recurrence and
-      vanishing 3x3 determinant do not contradict the original. It is also
-      distinct from the SeriesParallel companion to #1542 (no network tree,
-      leaf power moments, effective resistance, or cubic obstruction).
-      Companion to
-      #1543, not a claim to close it; Fierthraix should be consulted before
-      submission and fold-in under the original project is the fallback if its
-      port absorbs this scope.
+  - title: Original TriangularHankelCompanion Lean formalization
+    authors: [Joe Bolle, Kai]
+    id: https://github.com/malahydeal/lean-pool/tree/dc523ae9720e0567eff9f1dbb0427a4f3d893af1/LeanPool/TriangularHankelCompanion
+    type: software
+    relationship: adapts
+    license: Apache-2.0
+  - title: Hankel determinants for triangular resistor grids
+    authors: [Fierthraix]
+    id: https://github.com/LeanPool/lean-pool/issues/1543
+    type: other
+    relationship: background
+    note: Lean Pool proposal for the triangular resistor grid formalization.
+  - title: Triangular resistor grid Hankel determinants, version 1.0.0
+    authors: [Fierthraix]
+    id: https://github.com/Fierthraix/triangular-resistor-hankel/tree/8f8d16ac949cd9b273ef950b69f880d20288415b
+    type: software
+    relationship: background
+    license: MIT
+    location: GridHankel.lean, declarations TriGrid.single_grid and TriGrid.raw_failure.
+    note: Developed with OpenAI Codex for Fierthraix. The release uses the normalized left-edge resistances of triangular grids.
+  - title: An Infinite 2-Dimensional Array Associated With Electric Circuits
+    authors: [Emily J. Evans, Russell Jay Hendel]
+    id: 10.1080/00150517.2022.12427436
+    type: article
+    relationship: background
+    location: Conjecture 13.1 and Corollary 13.2.
 
 classification:
-  msc2020: ["15A15", "94C05"]
+  msc2020: ["15A15", "39A06"]
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. The model is the
-    specified finite synchronous row recursion over Rat in dimensionless
-    normalized variables (r = G R0, s = R / R0, voltage/current ratios);
-    no infinite grid, continuum limit, exact sequential series/shunt
-    circuit composition, passive two-port transfer, or physical resistor
-    network beyond that recursion is claimed, and signed parameters are a
-    flagged formal extension. Fierthraix
-    (LeanPool issue #1543; Fierthraix/triangular-resistor-hankel, developed with
-    OpenAI Codex for Fierthraix) is the original proposer and is credited in
-    every relevant document; the original repository is MIT-licensed background.
-    No code is copied from it and its Hankel determinant theorem for triangular
-    resistor grids is not reproved or claimed. Joe Bolle and Kai are authors of
-    this companion only, Apache-2.0. Companion to #1543, not a claim to close
-    it; Fierthraix should be consulted before any submission presenting this as
-    helping #1543, and if the original port absorbs this scope the modules
-    should be folded in under the original project with credit lines intact
-    rather than competing.
+    The dimensionless synchronous transfer differs from sequential series/shunt composition
+    under the stated nonzero cross terms. The coordinate sequence comes from iterating the transfer
+    from a specified initial state. The counters sum successive integers
+    or successive odd integers independently of this transfer. The
+    Evans–Hendel grid and Fierthraix's Lean formalization provide background.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  axioms: [propext, Quot.sound, Classical.choice]
   main_results:
-    - declaration: "LeanPool.TriangularHankelCompanion.moment_recurrence"
-      file: "LeanPool/TriangularHankelCompanion/Grid.lean"
+    - declaration: LeanPool.TriangularHankelCompanion.moment_recurrence
+      file: LeanPool/TriangularHankelCompanion/Grid.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.TriangularHankelCompanion.hankel2_evolution"
-      file: "LeanPool/TriangularHankelCompanion/Hankel.lean"
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.hankel2_evolution
+      file: LeanPool/TriangularHankelCompanion/Hankel.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.TriangularHankelCompanion.hankel2_formula"
-      file: "LeanPool/TriangularHankelCompanion/Hankel.lean"
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.hankel2_formula
+      file: LeanPool/TriangularHankelCompanion/Hankel.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.TriangularHankelCompanion.hankel3_eq_zero"
-      file: "LeanPool/TriangularHankelCompanion/Hankel.lean"
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.hankel3_eq_zero
+      file: LeanPool/TriangularHankelCompanion/Hankel.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.TriangularHankelCompanion.hankel2_pos_of_physical"
-      file: "LeanPool/TriangularHankelCompanion/Hankel.lean"
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.hankel3_add_geometric
+      file: LeanPool/TriangularHankelCompanion/Perturbation.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.TriangularHankelCompanion.hankel2_eq_zero_iff"
-      file: "LeanPool/TriangularHankelCompanion/Hankel.lean"
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.hankel3_add_geometric_zero_iff
+      file: LeanPool/TriangularHankelCompanion/Perturbation.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.TriangularHankelCompanion.attainment_three_regimes"
-      file: "LeanPool/TriangularHankelCompanion/Regimes.lean"
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.hankel2_pos_of_physical
+      file: LeanPool/TriangularHankelCompanion/Hankel.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.TriangularHankelCompanion.sharp_quarter_bound"
-      file: "LeanPool/TriangularHankelCompanion/Regimes.lean"
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.hankel2_eq_zero_iff
+      file: LeanPool/TriangularHankelCompanion/Hankel.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.TriangularHankelCompanion.moments_monotone_in_size"
-      file: "LeanPool/TriangularHankelCompanion/Grid.lean"
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.attainment_three_regimes
+      file: LeanPool/TriangularHankelCompanion/Regimes.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.TriangularHankelCompanion.moments_monotone_in_shunt_conductance"
-      file: "LeanPool/TriangularHankelCompanion/Regimes.lean"
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.sharp_quarter_bound
+      file: LeanPool/TriangularHankelCompanion/Regimes.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.TriangularHankelCompanion.swap_nonidentifiability"
-      file: "LeanPool/TriangularHankelCompanion/Regimes.lean"
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.moments_monotone_in_size
+      file: LeanPool/TriangularHankelCompanion/Grid.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.TriangularHankelCompanion.triangular_counts"
-      file: "LeanPool/TriangularHankelCompanion/Grid.lean"
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.moments_monotone_in_shunt_conductance
+      file: LeanPool/TriangularHankelCompanion/Regimes.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.TriangularHankelCompanion.perturbed_hankel3_formula_sign"
-      file: "LeanPool/TriangularHankelCompanion/Regimes.lean"
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.swap_nonidentifiability
+      file: LeanPool/TriangularHankelCompanion/Regimes.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.TriangularHankelCompanion.interval_falsification"
-      file: "LeanPool/TriangularHankelCompanion/Falsification.lean"
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.consecutive_windows_identify_product
+      file: LeanPool/TriangularHankelCompanion/Falsification.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.TriangularHankelCompanion.capstone_triangular_hankel_companion"
-      file: "LeanPool/TriangularHankelCompanion/Falsification.lean"
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.triangular_counts
+      file: LeanPool/TriangularHankelCompanion/Grid.lean
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.perturbed_hankel3_formula_sign
+      file: LeanPool/TriangularHankelCompanion/Regimes.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.interval_falsification
+      file: LeanPool/TriangularHankelCompanion/Falsification.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.capstone_triangular_hankel_companion
+      file: LeanPool/TriangularHankelCompanion/Falsification.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.rowStep_ne_shuntStep_seriesStep
+      file: LeanPool/TriangularHankelCompanion/Grid.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.rowStep_ne_seriesStep_shuntStep
+      file: LeanPool/TriangularHankelCompanion/Grid.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.TriangularHankelCompanion.stateDet_rowStep
+      file: LeanPool/TriangularHankelCompanion/Grid.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
 
 automation:
   methods:
-    - method: "manual"
-      tool_setup: >-
-        Joe Bolle directed the work, designed and selected the
-        finite-core companion scope and claim fences, and reviewed
-        the result; he is the responsible author.
-    - method: "agent"
-      tool_setup: >-
-        Kai (AI assistant) carried out the Lean formalization,
-        proof drafting, audit, and LeanPool port under Joe Bolle's
-        direction. AI provenance in exactly that sense; no claim
-        that Joe Bolle hand-wrote the Lean. The original proposal's provenance
-        is OpenAI Codex for Fierthraix, credited separately; that
-        code is MIT background and is not copied here.
-  notes: >-
-    AI provenance for this companion only. Joe Bolle is the
-    responsible author.
+    - method: manual
+      tool_setup: Joe Bolle directed the research and selected the transfer model.
+    - method: agent
+      tool_setup: Kai assisted with formalization and Codex wrote the follow-up proofs.
+  notes: The contributor credits Kai for the original Lean proof drafting, audit, and port.
 
 fidelity:
   divergences: >-
-    All statements are exact rational arithmetic about the specified
-    finite model: rows added inductively by the synchronous update
-    (x, y) |-> (x + s * y, r * x + y) in dimensionless normalized
-    variables (r = G R0 normalized shunt conductance, s = R / R0
-    normalized series resistance, x and y voltage/current ratios),
-    moments the voltage-ratio coordinate, Hankel determinants the
-    explicit 2x2 and 3x3 determinant forms over Rat. Grid.lean proves
-    the synchronous update differs from exact sequential series/shunt
-    composition by the absent r s cross term and multiplies the state
-    determinant by 1 - r s. This is a companion model, not Fierthraix's
-    triangular resistor grid formalization; no equivalence with the
-    original grid determinant is claimed. Signed parameters are the
-    formal extension used to attain the negative regime and are flagged.
+    The iterated transfer and the normalized resistor-grid sequences have
+    distinct Hankel data. In particular the transfer has a vanishing
+    order-three determinant, while the grid result gives a leading value of 729.
 
 review:
-  status: "agent-reviewed"
-  notes: >-
-    Challenge statements restate the main declarations with explicit
-    types and a forall telescope, opening the companion namespace.
-    Submission differs from Challenge only in proof terms, each a
-    single identifier naming the original theorem. Pool-toolchain
-    and linter checks remain for the pool checkout if not run locally.
+  status: agent-reviewed
+  notes: The exercise pair restates the registered declarations from the Lean source.

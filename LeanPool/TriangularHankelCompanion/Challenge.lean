@@ -15,34 +15,29 @@ public import LeanPool.TriangularHankelCompanion.Hankel
 public import LeanPool.TriangularHankelCompanion.Regimes
 
 /-!
-Companion to the original proposal by Fierthraix (LeanPool issue #1543;
-Fierthraix/triangular-resistor-hankel, OpenAI Codex for Fierthraix). This
-file states the companion's main results only; the original Hankel
-determinant theorem for triangular resistor grids is not claimed, copied,
-or reproved. Authors of the companion only: Joe Bolle (direction, design, review)
-and Kai (formalization), Apache-2.0; Fierthraix is credited as
-original proposer, not as a companion author. All quantities are
-dimensionless normalized ratios (see Grid).
+# Rational Hankel transfer exercises
+
+Statements for the rational recurrence and Hankel identities.
 -/
 
 challenge_pair
 
 open LeanPool.TriangularHankelCompanion
 
-theorem moment_recurrence :
+public theorem moment_recurrence :
     ∀ (r s a b : Rat) (n : Nat),
         momentsFrom r s a b (n + 2)
           = 2 * momentsFrom r s a b (n + 1)
             - (1 - r * s) * momentsFrom r s a b n
     := sorry
 
-theorem hankel2_evolution :
+public theorem hankel2_evolution :
     ∀ (r s a b : Rat) (n : Nat),
         hankel2 (momentsFrom r s a b) (n + 1)
           = (1 - r * s) * hankel2 (momentsFrom r s a b) n
     := sorry
 
-theorem hankel2_formula :
+public theorem hankel2_formula :
     ∀ (r s a b : Rat) (n : Nat),
         hankel2 (momentsFrom r s a b) n
             = s * (r * (a * a) - s * (b * b)) * (1 - r * s) ^ n
@@ -50,25 +45,25 @@ theorem hankel2_formula :
             = (r * s) * (1 - r * s) ^ n
     := sorry
 
-theorem hankel3_eq_zero :
+public theorem hankel3_eq_zero :
     ∀ (r s a b : Rat) (n : Nat),
         hankel3 (momentsFrom r s a b) n = 0
           ∧ hankel3 (moments r s) n = 0
     := sorry
 
-theorem hankel2_pos_of_physical :
+public theorem hankel2_pos_of_physical :
     ∀ {r s : Rat} (_hpos : 0 < r * s) (_hlt : r * s < 1)
         (n : Nat),
         0 < hankel2 (moments r s) n
     := sorry
 
-theorem hankel2_eq_zero_iff :
+public theorem hankel2_eq_zero_iff :
     ∀ (r s : Rat) (n : Nat),
         hankel2 (moments r s) n = 0
           ↔ r = 0 ∨ s = 0 ∨ (r * s = 1 ∧ n ≠ 0)
     := sorry
 
-theorem attainment_three_regimes :
+public theorem attainment_three_regimes :
     (hankel2 (moments 1 (1 / 2)) 0 = 1 / 2
           ∧ ∀ n : Nat, 0 < hankel2 (moments 1 (1 / 2)) n)
         ∧ (∀ n : Nat, hankel2 (moments 0 1) n = 0)
@@ -79,7 +74,7 @@ theorem attainment_three_regimes :
           ∧ hankel3 (moments 1 (-1)) n = 0)
     := sorry
 
-theorem sharp_quarter_bound :
+public theorem sharp_quarter_bound :
     ∀ {r s : Rat} (_h0 : 0 ≤ r * s) (_h1 : r * s ≤ 1)
         (n : Nat),
         hankel2 (moments r s) (n + 1) ≤ 1 / 4
@@ -89,7 +84,7 @@ theorem sharp_quarter_bound :
           ∧ hankel2 (moments 1 1) 0 = 1
     := sorry
 
-theorem moments_monotone_in_size :
+public theorem moments_monotone_in_size :
     ∀ {r s : Rat} (_hr : 0 ≤ r) (_hs : 0 ≤ s) (n : Nat),
         moments r s n ≤ moments r s (n + 1)
           ∧ moments r s (n + 1) - moments r s n
@@ -97,7 +92,7 @@ theorem moments_monotone_in_size :
           ∧ moments r s 1 - moments r s 0 = 0
     := sorry
 
-theorem moments_monotone_in_shunt_conductance :
+public theorem moments_monotone_in_shunt_conductance :
     ∀ {r r' s : Rat} (_hr : 0 ≤ r) (_hle : r ≤ r')
         (_hs : 0 ≤ s) (n : Nat),
         moments r s n ≤ moments r' s n
@@ -105,7 +100,7 @@ theorem moments_monotone_in_shunt_conductance :
           ∧ current r s 1 = r ∧ current r' s 1 = r'
     := sorry
 
-theorem swap_nonidentifiability :
+public theorem swap_nonidentifiability :
     (∀ n : Nat, moments 2 3 n = moments 3 2 n)
           ∧ (∀ n : Nat, hankel2 (moments 2 3) n
               = hankel2 (moments 3 2) n)
@@ -115,7 +110,7 @@ theorem swap_nonidentifiability :
           ∧ current 2 3 1 ≠ current 3 2 1
     := sorry
 
-theorem triangular_counts :
+public theorem triangular_counts :
     ∀ (n : Nat),
         2 * nodes n = n * (n + 1)
           ∧ edges n = n * n
@@ -124,7 +119,7 @@ theorem triangular_counts :
           ∧ (2 ≤ n → nodes n ≤ edges n)
     := sorry
 
-theorem perturbed_hankel3_formula_sign :
+public theorem perturbed_hankel3_formula_sign :
     ∀ (r s t : Rat),
         hankel3 (perturbedMoments r s t) 0
             = t * (r * s) * ((1 - r * s) * (1 - r * s))
@@ -138,7 +133,7 @@ theorem perturbed_hankel3_formula_sign :
             = -1 / 8
     := sorry
 
-theorem interval_falsification :
+public theorem interval_falsification :
     ∀ (r s L U obs : Rat) (n : Nat),
         (L ≤ obs → obs ≤ U →
           (U < (r * s) * (1 - r * s) ^ n
@@ -152,7 +147,7 @@ theorem interval_falsification :
               ∧ v = hankel2 (moments r s) n)
     := sorry
 
-theorem capstone_triangular_hankel_companion :
+public theorem capstone_triangular_hankel_companion :
     (∀ (r s a b : Rat) (n : Nat),
       momentsFrom r s a b (n + 2)
         = 2 * momentsFrom r s a b (n + 1)
@@ -192,3 +187,39 @@ theorem capstone_triangular_hankel_companion :
           ∨ (r * s) * (1 - r * s) ^ n < L) →
         obs ≠ hankel2 (moments r s) n)
     := sorry
+
+public theorem hankel3_add_geometric :
+    ∀ {q : Rat} {m : Nat → Rat},
+      (transferRecurrence q).IsSolution m → ∀ (amplitude rate : Rat) (n : Nat),
+      hankel3 (fun k => m k + amplitude * rate ^ k) n =
+        amplitude * rate ^ n * hankel2 m n * ((transferRecurrence q).charPoly.eval rate) ^ 2 :=
+  sorry
+
+public theorem hankel3_add_geometric_zero_iff :
+    ∀ {q : Rat} {m : Nat → Rat} {amplitude : Rat},
+      (transferRecurrence q).IsSolution m → hankel2 m 0 ≠ 0 → amplitude ≠ 0 → ∀ rate : Rat,
+      hankel3 (fun k => m k + amplitude * rate ^ k) 0 = 0 ↔
+        (transferRecurrence q).charPoly.eval rate = 0 :=
+  sorry
+
+public theorem consecutive_windows_identify_product :
+    ∀ {r s r' s' : Rat} (n : Nat),
+      hankel2 (moments r s) n = hankel2 (moments r' s') n →
+      hankel2 (moments r s) (n + 1) = hankel2 (moments r' s') (n + 1) →
+      hankel2 (moments r s) n ≠ 0 → r * s = r' * s' :=
+  sorry
+
+public theorem rowStep_ne_shuntStep_seriesStep :
+    ∀ {r s : Rat} {p : Rat × Rat},
+      r * s * p.2 ≠ 0 → rowStep r s p ≠ shuntStep r (seriesStep s p) :=
+  sorry
+
+public theorem rowStep_ne_seriesStep_shuntStep :
+    ∀ {r s : Rat} {p : Rat × Rat},
+      s * r * p.1 ≠ 0 → rowStep r s p ≠ seriesStep s (shuntStep r p) :=
+  sorry
+
+public theorem stateDet_rowStep :
+    ∀ (r s : Rat) (p q : Rat × Rat),
+      stateDet (rowStep r s p) (rowStep r s q) = (1 - r * s) * stateDet p q :=
+  sorry

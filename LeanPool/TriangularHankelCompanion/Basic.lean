@@ -6,34 +6,12 @@ Authors: Joe Bolle, Kai
 
 module
 
-/-! # TriangularHankelCompanion: rational toolkit and Hankel vocabulary
+/-! # Rational Hankel determinants
 
-Original finite-core companion designed, directed, and reviewed by
-Joe Bolle, formalized with Kai (AI assistant), licensed Apache-2.0. Claims only what Lean proves
-here.
-
-This package is a companion to, not a formalization of, the original
-proposal by Fierthraix, "Hankel determinants of triangular resistor grids"
-(LeanPool issue #1543; Fierthraix/triangular-resistor-hankel, developed with
-OpenAI Codex for Fierthraix).  No code is copied from that repository, its
-Hankel determinant theorem for triangular resistor grids is not reproved,
-and it is not claimed here. Fierthraix is credited as the original proposer
-throughout; Joe Bolle and Kai are authors of this companion only.
-
-What is specified and studied here is an explicit finite model of our own:
-a dimensionless two-channel synchronous recursion (see `Grid` for the
-units and for the proved distinction from exact sequential series/shunt
-composition).  The state coordinates are voltage and current ratios;
-`r = G * R0` is normalized shunt conductance and `s = R / R0` is
-normalized series resistance, so `r`, `s`, every moment, and every Hankel
-determinant below are dimensionless.  The moment sequence is the
-voltage-ratio coordinate of the iterated state.  Its `2 x 2` and `3 x 3` Hankel
-determinants are the explicit rational determinant forms below (no matrix
-library), and every theorem is about the sequence this grid recursion
-generates, proved by induction on the number of rows. Nothing here is a
-statement about arbitrary rationals alone, and no infinite grid, continuum
-limit, or physical resistor network beyond the specified recursion is
-claimed. -/
+The determinant formulas in this module are for sequences of rational
+numbers. The later modules study them for a two-state linear transfer.
+Fierthraix's triangular resistor grid formalization is background for
+the questions about Hankel rank and recurrences. -/
 
 namespace LeanPool.TriangularHankelCompanion
 
@@ -69,7 +47,7 @@ theorem eq_zero_of_sq_eq_zero {x : Rat} (h : x * x = 0) :
     grind
 
 /-- Product of two nonnegative-box quantities is monotone in both factors; the
-workhorse for comparing grid states. -/
+workhorse for comparing transfer states. -/
 theorem mul_le_mul_nonneg {a b c d : Rat}
     (hab : a ≤ b) (hcd : c ≤ d) (ha : 0 ≤ a) (hc : 0 ≤ c) :
     a * c ≤ b * d := by
@@ -134,7 +112,7 @@ theorem mul_eq_zero_iff {a b : Rat} :
     rcases h with rfl | rfl <;> grind
 
 /-- Cancellation of a nonzero factor in a product equality, needed to identify
-grid parameters from determinant data. -/
+transfer parameters from determinant data. -/
 theorem mul_cancel_left {a b c : Rat} (ha : a ≠ 0)
     (h : a * b = a * c) : b = c := by
   have h2 : b = a⁻¹ * (a * b) := by
@@ -204,7 +182,7 @@ theorem pow_eq_zero_iff {x : Rat} {n : Nat} :
         grind
 
 /-- Powers of a rational in `[0, 1]` stay below one; the determinant of a
-physical grid decays rather than grows. -/
+transfer determinant decays rather than grows. -/
 theorem pow_le_one {x : Rat} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     ∀ n : Nat, x ^ n ≤ 1
   | 0 => by grind
@@ -216,7 +194,7 @@ theorem pow_le_one {x : Rat} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
       grind
 
 /-- Powers of a rational in `[0, 1]` are antitone in the exponent: each added
-grid row shrinks the determinant. -/
+transfer row shrinks the determinant. -/
 theorem pow_antitone {x : Rat} (hx0 : 0 ≤ x) (hx1 : x ≤ 1)
     (n : Nat) : x ^ (n + 1) ≤ x ^ n := by
   have hstep : x ^ (n + 1) = x ^ n * x := by grind
@@ -331,7 +309,7 @@ theorem hankel3_neg (m : Nat → Rat) (n : Nat) :
   grind
 
 /-- The Hankel determinant at a shifted offset is the determinant of the shifted
-sequence; adding grid rows and shifting the moment window are the same
+sequence; adding transfer rows and shifting the moment window are the same
 operation. -/
 theorem hankel2_shift (m : Nat → Rat) (k n : Nat) :
     hankel2 (fun j => m (j + k)) n = hankel2 m (n + k) := by
@@ -351,7 +329,7 @@ theorem hankel3_shift (m : Nat → Rat) (k n : Nat) :
   rw [e1, e2, e3, e4]
 
 /-- A constant moment sequence has vanishing `2 x 2` Hankel determinant at every
-offset: the degenerate grid with no coupling is attained, not just
+offset: the degenerate transfer with no coupling is attained, not just
 approached. -/
 theorem hankel2_const (c : Rat) (n : Nat) :
     hankel2 (fun _ => c) n = 0 := by
@@ -366,7 +344,7 @@ theorem hankel3_const (c : Rat) (n : Nat) :
   grind
 
 /-- A geometric moment sequence has vanishing `2 x 2` Hankel determinant: one
-exponential mode carries no Hankel area, which is why two grid channels are
+exponential mode carries no Hankel area, which is why two transfer channels are
 needed. -/
 theorem hankel2_geometric (c q : Rat) (n : Nat) :
     hankel2 (fun k => c * q ^ k) n = 0 := by

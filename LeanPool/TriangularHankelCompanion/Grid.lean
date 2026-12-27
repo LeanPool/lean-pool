@@ -8,38 +8,16 @@ module
 
 public import LeanPool.TriangularHankelCompanion.Basic
 
-/-! # The specified triangular grid, built row by row
+/-! # Dimensionless synchronous transfer
 
-Original finite-core companion designed, directed, and reviewed by
-Joe Bolle, formalized with Kai (AI assistant), licensed Apache-2.0. Companion to the original
-proposal by Fierthraix (LeanPool issue #1543; Fierthraix/triangular-
-resistor-hankel, OpenAI Codex for Fierthraix): no code copied, the original
-Hankel determinant theorem for triangular resistor grids is not reproved or
-claimed, and Fierthraix is credited as original proposer.  Joe Bolle and Kai
-author this companion only.
-
-The specified model is a dimensionless two-channel recursion, not an exact
-Kirchhoff reduction of a resistor network.  Fix a reference resistance
-`R0` in ohms, a voltage scale `V0`, and a current scale `I0 = V0 / R0`.
-The state `(x, y)` is `(V / V0, I / I0)`, so both coordinates are
-dimensionless ratios.  The parameter `s = R / R0` is a normalized series
-resistance (the unnormalized `R` is in ohms), and `r = G * R0` is a
-normalized shunt conductance (the unnormalized `G` is in siemens); hence
-`r`, `s`, and the coupling product `r * s = G * R` are dimensionless.
-One row applies the synchronous (Jacobi) update
-`(x, y) |-> (x + s * y, r * x + y)`: both increments are computed from the
-same old state.  This is deliberately not the composition of an exact
-series step and an exact shunt step in either order; those compositions
-contain an extra `r * s` diagonal term and preserve the state determinant
-below, while the synchronous update multiplies it by `1 - r * s` (all
-proved in this module).  It is therefore not claimed to be the ABCD
-transfer matrix of a passive reciprocal series-shunt two-port, nor the
-left-edge resistance sequence of Fierthraix's unit-resistor triangular
-grid.  The moment sequence is the dimensionless voltage ratio after `n`
-rows, starting from `(1, 0)`; a general dimensionless initial state
-`(a, b)` is also allowed.  Node and edge counts of the triangular array
-are defined by the same row induction.  Every statement below is about
-this generated sequence and is proved by induction on the row count. -/
+The transfer sends `(x, y)` to `(x + s*y, r*x + y)` with normalized
+couplings `r = G*R₀` and `s = R/R₀` for a reference resistance `R₀`.
+The synchronous transfer differs from the two sequential compositions
+when the relevant cross term is nonzero. Each elementary step preserves
+the state determinant while the synchronous transfer scales it by
+`1 - r*s`. This module treats the synchronous recurrence over the
+rationals. The two arithmetic counters sum successive row lengths and
+successive odd numbers independently of the transfer. -/
 
 namespace LeanPool.TriangularHankelCompanion
 
@@ -521,34 +499,31 @@ theorem moments_strict_growth {r s : Rat} (hr : 0 < r)
     Rat.mul_pos hs hcur
   grind
 
-/-! ## Triangular node and edge counts -/
+/-! ## Triangular and square sums -/
 
-/-- Number of nodes in the triangular array with `n` rows: row `k + 1`
-contributes `k + 1` new nodes. -/
+/-- Sum of row lengths through `n`, with increment `k + 1` at step `k + 1`. -/
 @[expose] def nodes : Nat → Nat
   | 0 => 0
   | n + 1 => nodes n + (n + 1)
 
-/-- Number of edges in the triangular array with `n` rows: row `k + 1`
-contributes `2 * k + 1` new edges (horizontal and diagonal links of the new
-row). -/
+/-- Sum of the first `n` positive odd integers. -/
 @[expose] def edges : Nat → Nat
   | 0 => 0
   | n + 1 => edges n + (2 * n + 1)
 
-/-- Node count at small sizes, by computation. -/
+/-- Row-length sum at small sizes, by computation. -/
 theorem nodes_small :
     nodes 0 = 0 ∧ nodes 1 = 1 ∧ nodes 2 = 3 ∧ nodes 3 = 6
       ∧ nodes 4 = 10 := by
   decide
 
-/-- Edge count at small sizes, by computation. -/
+/-- Odd-integer sum at small sizes, by computation. -/
 theorem edges_small :
     edges 0 = 0 ∧ edges 1 = 1 ∧ edges 2 = 4 ∧ edges 3 = 9
       ∧ edges 4 = 16 := by
   decide
 
-/-- Closed form for the node count, in doubled form to stay inside `Nat`: `2 *
+/-- Closed form for the row-length sum, in doubled form to stay inside `Nat`: `2 *
 nodes n = n * (n + 1)`, the triangular numbers. -/
 theorem nodes_closed_form : ∀ n : Nat,
     2 * nodes n = n * (n + 1)
@@ -558,8 +533,8 @@ theorem nodes_closed_form : ∀ n : Nat,
       unfold nodes
       grind
 
-/-- Closed form for the edge count: `edges n = n * n`, a perfect square at every
-grid size. -/
+/-- Closed form for the odd-integer sum: `edges n = n * n`, a perfect square at every
+step index. -/
 theorem edges_closed_form : ∀ n : Nat, edges n = n * n
   | 0 => by decide
   | n + 1 => by
@@ -567,11 +542,9 @@ theorem edges_closed_form : ∀ n : Nat, edges n = n * n
       unfold edges
       grind
 
-/-- Main result 12.  Triangular counts of the specified grid: doubled node count
-is `n * (n + 1)`, edge count is `n * n`, both counts strictly grow with each
-added row past the first, and edges dominate nodes from two rows on.  The
-grid whose moments are studied is a genuine triangular array, not a path
-graph in disguise. -/
+/-- Main result 12.  Triangular and square sum formulas: doubled row-length sum
+is `n * (n + 1)`, odd-integer sum is `n * n`, both counts strictly grow with each
+step past the first, and the square sum dominates the triangular sum from two rows on. -/
 theorem triangular_counts (n : Nat) :
     2 * nodes n = n * (n + 1)
       ∧ edges n = n * n
@@ -598,7 +571,7 @@ theorem triangular_counts (n : Nat) :
           grind
     omega
 
-/-- Node count is monotone in grid size. -/
+/-- Row-length sum is monotone in step index. -/
 theorem nodes_monotone {m n : Nat} (h : m ≤ n) :
     nodes m ≤ nodes n := by
   have h1 := nodes_closed_form m
@@ -608,32 +581,31 @@ theorem nodes_monotone {m n : Nat} (h : m ≤ n) :
     grind
   grind
 
-/-- Edge count is monotone in grid size. -/
+/-- Odd-integer sum is monotone in step index. -/
 theorem edges_monotone {m n : Nat} (h : m ≤ n) :
     edges m ≤ edges n := by
   rw [edges_closed_form, edges_closed_form]
   exact Nat.mul_le_mul h h
 
-/-- Each added row adds exactly `n + 1` nodes; the row increment is the row
-length of the triangular array. -/
+/-- Each step adds exactly `n + 1`; the row increment is the row
+length of the summation index. -/
 theorem nodes_increment (n : Nat) :
     nodes (n + 1) = nodes n + (n + 1) := by
   grind [nodes]
 
-/-- Each added row adds exactly `2 * n + 1` edges. -/
+/-- Each step adds exactly `2 * n + 1` to the odd-integer sum. -/
 theorem edges_increment (n : Nat) :
     edges (n + 1) = edges n + (2 * n + 1) := by
   grind [edges]
 
-/-- The node count eventually dominates any fixed linear bound: triangular
+/-- The row-length sum eventually dominates any fixed linear bound: triangular
 growth is genuinely quadratic. -/
 theorem nodes_quadratic_lower (n : Nat) :
     n * n ≤ 2 * nodes n := by
   have h := nodes_closed_form n
   grind
 
-/-- The edge-to-node ratio is bounded: `edges n ≤ 2 * nodes n` for `n ≥ 1`, so
-the array stays sparse while it grows. -/
+/-- The ratio of the two sums is bounded: `edges n ≤ 2 * nodes n` for every `n`. -/
 theorem edges_le_two_nodes (n : Nat) :
     edges n ≤ 2 * nodes n := by
   have h1 := nodes_closed_form n
