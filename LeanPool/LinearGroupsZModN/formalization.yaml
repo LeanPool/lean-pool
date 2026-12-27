@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The orders of GL(n, Z/N) and SL(n, Z/N) and strong approximation for SL(n, Z)
+  description: For every matrix size n and every modulus N, the orders of the general and special
+    linear groups over Z/N are computed, |GL(n, Z/N)| = N^(n^2) prod_{p | N}
+    prod_{i=1}^n (1 - p^-i) and |SL(n, Z/N)| = N^(n^2 - 1) prod_{p | N} prod_{i=2}^n (1
+    - p^-i), through a general count along a surjective homomorphism of finite rings
+    that reflects units, the reduction Z/p^e -> Z/p, and the Chinese remainder theorem.
+    Reduction SL(n, Z) -> SL(n, Z/N) is proved surjective for every finite index type,
+    by induction on the size with stable range one for Z/N and elementary integral
+    matrices, so the principal congruence subgroup of level N has index |SL(n, Z/N)|;
+    for n = 2 this gives the classical index N^3 prod_{p | N} (1 - p^-2) of Mathlib's
+    Gamma(N). The unimodular vectors of (Z/N)^n are counted by Jordan's totient N^n
+    prod_{p | N} (1 - p^-n), and each is the reduction of a column of a matrix of SL(n,
+    Z). These results are classical.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20G40
+  - 11F06
+  - 20H05
+  - 11A25
+sources:
+- title: F. Diamond and J. Shurman, A first course in modular forms, Graduate Texts in Mathematics
+    228, Springer (2005)
+  id: https://doi.org/10.1007/978-0-387-27226-9
+  relationship: background
+  note: Section 1.2 and its exercises state that reduction SL(2, Z) -> SL(2, Z/N) is surjective and
+    give the index N^3 prod (1 - p^-2) of Gamma(N). The project proves these for n = 2 and the
+    analogous statements for every matrix size; the statements for general n are classical and
+    are not taken from a numbered statement of the text.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.LinearGroupsZModN.card_GL_of_isLocalHom
+  - declaration: LeanPool.LinearGroupsZModN.card_SL_mul_of_isLocalHom
+  - declaration: LeanPool.LinearGroupsZModN.card_GL_zmod_prime_pow
+  - declaration: LeanPool.LinearGroupsZModN.card_SL_zmod_prime_pow
+  - declaration: LeanPool.LinearGroupsZModN.card_GL_zmod_mul
+  - declaration: LeanPool.LinearGroupsZModN.card_SL_zmod_mul
+  - declaration: LeanPool.LinearGroupsZModN.card_GL_zmod
+  - declaration: LeanPool.LinearGroupsZModN.card_SL_zmod
+  - declaration: LeanPool.LinearGroupsZModN.card_SL_two_zmod
+  - declaration: LeanPool.LinearGroupsZModN.exists_isUnit_add_mul
+  - declaration: LeanPool.LinearGroupsZModN.map_intCast_surjective
+  - declaration: LeanPool.LinearGroupsZModN.index_principalCongruenceSubgroup_eq
+  - declaration: LeanPool.LinearGroupsZModN.index_Gamma_eq
+  - declaration: LeanPool.LinearGroupsZModN.card_isUnimodular_zmod
+  - declaration: LeanPool.LinearGroupsZModN.exists_col_eq_of_isUnimodular
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
