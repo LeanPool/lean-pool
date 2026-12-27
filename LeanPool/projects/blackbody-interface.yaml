@@ -46,7 +46,7 @@ source:
   url: https://github.com/malahydeal/lean-pool
   github_repo: malahydeal/lean-pool
   branch: malahydeal/blackbody-interface
-  license: Apache-2.0
+license: Apache-2.0
 
 status: verified
 
