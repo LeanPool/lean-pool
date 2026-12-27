@@ -13,12 +13,12 @@ project:
 sources:
   - title: "PreparedCoexistence original Lean formalization"
     authors: ["Joseph Bolle", "Kai"]
-    id: "https://github.com/malahydeal/lean-pool/tree/PR1699_HEAD_REVISION"
+    id: "https://github.com/malahydeal/lean-pool/tree/08ac0ec874902b43e10cb289267a17eec32234e2"
     type: "paper"
     relationship: "formalizes"
     notes: >-
       Original Apache-2.0 Lean source pinned to immutable revision
-      PR1699_HEAD_REVISION; parent must replace placeholder with full
+      08ac0ec874902b43e10cb289267a17eec32234e2; parent must replace placeholder with full
       reviewed PR 1699 head hash before upload.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
@@ -134,7 +134,7 @@ automation:
     non-evidence, identical statements differing only proof terms;
     each Submission proof one core identifier no applied arguments.
     Card and manifest pin original Apache-2.0 Lean source to
-    PR1699_HEAD_REVISION placeholder.
+    08ac0ec874902b43e10cb289267a17eec32234e2 placeholder.
 
 fidelity:
   divergences: >-
