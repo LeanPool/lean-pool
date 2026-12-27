@@ -10,6 +10,7 @@ module -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.LightBounceMassFeedback
 public import LeanPool.LightBounceMassFeedback.Attainment
 public import LeanPool.LightBounceMassFeedback.Basic
+public import LeanPool.LightBounceMassFeedback.Challenge
 public import LeanPool.LightBounceMassFeedback.Evolution
 public import LeanPool.LightBounceMassFeedback.Falsification
 public import LeanPool.LightBounceMassFeedback.Regimes
