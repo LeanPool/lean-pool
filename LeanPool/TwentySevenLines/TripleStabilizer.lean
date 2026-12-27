@@ -7,6 +7,7 @@ module
 
 public import LeanPool.TwentySevenLines.RelativePositions
 public import LeanPool.TwentySevenLines.Automorphisms
+public import TauCeti.GroupTheory.Perm.WreathProduct.Basic
 
 /-!
 # The stabiliser of three disjoint trihedral pairs
@@ -357,45 +358,16 @@ theorem eq_one_of_fix_nineDiagonals {g : meetGraph ≃g meetGraph}
 /-- The permutations of `Fin 3 × Fin 3` preserving the partition into the fibres of the first
 projection: the wreath product `𝔖₃ ≀ 𝔖₃`, the group of a nine-element set with a partition into
 three parts of three elements. -/
-def wreathProduct : Subgroup (Equiv.Perm (Fin 3 × Fin 3)) where
-  carrier := {σ | ∃ π : Equiv.Perm (Fin 3), ∀ p, (σ p).1 = π p.1}
-  mul_mem' {a b} ha hb := by
-    obtain ⟨π, hπ⟩ := ha
-    obtain ⟨ρ, hρ⟩ := hb
-    exact ⟨π * ρ, fun p => by rw [Equiv.Perm.mul_apply, hπ, hρ, Equiv.Perm.mul_apply]⟩
-  one_mem' := ⟨1, fun _ => rfl⟩
-  inv_mem' {a} ha := by
-    obtain ⟨π, hπ⟩ := ha
-    refine ⟨π⁻¹, fun p => ?_⟩
-    have e := hπ (a⁻¹ p)
-    rw [show a (a⁻¹ p) = p from a.apply_symm_apply p] at e
-    rw [e]
-    exact (π.symm_apply_apply _).symm
-
-theorem fibre_injective {σ : Equiv.Perm (Fin 3 × Fin 3)} (hσ : σ ∈ wreathProduct) (i : Fin 3) :
-    Injective fun j => (σ (i, j)).2 := fun j l h => by
-  obtain ⟨π, hπ⟩ := hσ
-  have e : σ (i, j) = σ (i, l) := Prod.ext (by rw [hπ, hπ]) h
-  exact congrArg Prod.snd (σ.injective e)
-
-/-- A permutation preserving the partition: the permutation of the parts and those of the
-fibres. -/
-noncomputable def wreathData (σ : wreathProduct) :
-    Equiv.Perm (Fin 3) × (Fin 3 → Equiv.Perm (Fin 3)) :=
-  (Classical.choose σ.property, fun i =>
-    Equiv.ofBijective _ (Finite.injective_iff_bijective.mp (fibre_injective σ.property i)))
-
-theorem wreathData_injective : Injective wreathData := fun σ τ e => by
-  refine Subtype.ext (Equiv.ext fun p => Prod.ext ?_ ?_)
-  · rw [Classical.choose_spec σ.property p, Classical.choose_spec τ.property p]
-    exact congrArg (fun x => x.1 p.1) e
-  · exact congrArg (fun x => x.2 p.1 p.2) e
+noncomputable abbrev wreathProduct : Subgroup (Equiv.Perm (Fin 3 × Fin 3)) :=
+  (TauCeti.WreathProduct.imprimitiveToPerm (Equiv.Perm (Fin 3)) (Fin 3) (Fin 3)).range
 
 theorem card_wreathProduct_le : Nat.card wreathProduct ≤ 1296 := by
-  refine (Nat.card_le_card_of_injective _ wreathData_injective).trans ?_
-  rw [Nat.card_prod, Nat.card_fun, Nat.card_eq_fintype_card (α := Equiv.Perm (Fin 3)),
-    Fintype.card_perm, Nat.card_eq_fintype_card, Fintype.card_fin]
-  decide
+  let action := TauCeti.WreathProduct.imprimitiveToPerm (Equiv.Perm (Fin 3)) (Fin 3) (Fin 3)
+  calc
+    Nat.card wreathProduct ≤ Nat.card (TauCeti.WreathProduct (Equiv.Perm (Fin 3)) (Fin 3)) :=
+      Nat.card_le_card_of_surjective action.rangeRestrict action.rangeRestrict_surjective
+    _ = 1296 := by
+      simp only [TauCeti.WreathProduct.card, Nat.card_perm, Nat.card_fin] <;> decide
 
 /-! ## The action on the nine diagonals -/
 
@@ -472,9 +444,10 @@ theorem diagonalIndex_diagonalAction (g : tripleStabilizer baseTrihedralTriple)
 
 theorem diagonalAction_mem (g : tripleStabilizer baseTrihedralTriple) :
     diagonalAction g ∈ wreathProduct :=
-  ⟨Equiv.ofBijective (pairIndexOf g.val)
-    (Finite.injective_iff_bijective.mp (pairIndexOf_injective g.property)),
-    fun p => diagonalMap_fst g.property p⟩
+  TauCeti.WreathProduct.mem_range_imprimitiveToPerm_iff.mpr
+    ⟨Equiv.ofBijective (pairIndexOf g.val)
+      (Finite.injective_iff_bijective.mp (pairIndexOf_injective g.property)),
+      fun p => diagonalMap_fst g.property p⟩
 
 theorem diagonalAction_injective : Injective diagonalAction := by
   rw [injective_iff_map_eq_one]
