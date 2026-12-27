@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Light bounce and mass difference feedback: coupled channels evolve sigma to consensus"
+  description: >-
+    Rational two-channel feedback with exact interval invariance for physical
+    widths and signed contraction under the gain-sum criterion. Two successive
+    calibrated mass and reflection readings recover the two gains and initial width estimates
+    in the physical regime. A three-reading theorem characterizes all mass-only ambiguity
+    when the first mass increment is nonzero.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "LightBounceMassFeedback original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/0546e6ed96666fada1dcd29412b5871f88ffb95d/LeanPool/LightBounceMassFeedback"
+    type: "software"
+    relationship: "other"
+    note: "Original submitted Apache-2.0 Lean development."
+  - title: "Lean Pool feedback and observation extension"
+    authors: ["Vasily Ilin"]
+    id: "https://github.com/malahydeal/lean-pool/tree/5e5eb9d8856554d9036defd1ce8e963469705d43/LeanPool/LightBounceMassFeedback"
+    type: "software"
+    relationship: "other"
+    note: >-
+      Adds physical interval preservation, both consecutive-reading inverses,
+      and one-way convergence to the original development. The current
+      follow-up characterizes equivalence of complete mass-only records.
+  - title: "PreparedStability symmetric relaxation"
+    id: "https://github.com/LeanPool/lean-pool/blob/c3b854b650bec2483ae0636f910387cc20a8a0ad/LeanPool/PreparedStability/Dynamics.lean#L550-L569"
+    type: "software"
+    relationship: "other"
+    note: >-
+      Its relaxStep with parameter 2a agrees with the update when both gains
+      equal a. The unequal-gain evolution and calibrated recovery are
+      developed here.
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "BounceInterface"
+    authors: ["Joseph Bolle"]
+    id: "https://github.com/LeanPool/lean-pool/blob/c3b854b650bec2483ae0636f910387cc20a8a0ad/LeanPool/BounceInterface/BoundaryScatter.lean#L32-L38"
+    type: "software"
+    relationship: "other"
+    note: >-
+      Sharp reflection, attenuation filter, and effective
+      reflection imported and reused for the light bounce,
+      Apache-2.0, distinct from the CC BY background record.
+  - title: "ColdFrontMeasured load recovery"
+    id: "https://github.com/LeanPool/lean-pool/blob/c3b854b650bec2483ae0636f910387cc20a8a0ad/LeanPool/ColdFrontMeasured/Attenuation.lean#L245-L250"
+    type: "software"
+    relationship: "other"
+    note: "The calibrated amplitude inverse specializes load_recovery to load u times width."
+  - title: "Tau Ceti linear fractional identities"
+    id: "https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/Field/LinearFractional.lean#L108-L115"
+    type: "software"
+    relationship: "other"
+    note: "The forward and inverse fraction maps use moebius_inv_moebius away from their poles."
+
+classification:
+  msc2020: ["85A05", "35L05"]
+
+status:
+  scope: >-
+    Physical widths are nonnegative estimates preserved by gains in [0,1].
+    Positive signed gains with sum below two can contract without preserving
+    nonnegativity. Two consecutive synchronized mass and reflection readings
+    recover both initial estimates and gains for distinct nonnegative starts,
+    gains in [0,1], positive load and outside mass, and impedance ratio above one.
+    Given positive outside mass and mass gain, mass readings at steps zero and
+    one recover the initial optical estimate when both sampled mass estimates
+    are nonnegative. If the first mass estimate changes, three calibrated mass
+    readings determine the whole mass record via the initial mass estimate,
+    first increment, and gain sum. The model prescribes the feedback step.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.LightBounceMassFeedback.channel_maps_and_inversion"
+      file: "LeanPool/LightBounceMassFeedback/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.mass_channel_readout"
+      file: "LeanPool/LightBounceMassFeedback/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.light_bounce_channel_readout"
+      file: "LeanPool/LightBounceMassFeedback/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.coupled_step_mutual_effect"
+      file: "LeanPool/LightBounceMassFeedback/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.invariant_and_difference_evolution"
+      file: "LeanPool/LightBounceMassFeedback/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.closed_form_evolution"
+      file: "LeanPool/LightBounceMassFeedback/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.variance_dissipation"
+      file: "LeanPool/LightBounceMassFeedback/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.consensus_attainment"
+      file: "LeanPool/LightBounceMassFeedback/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.driven_attainment"
+      file: "LeanPool/LightBounceMassFeedback/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.critical_and_unstable_regimes"
+      file: "LeanPool/LightBounceMassFeedback/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.feedback_off_and_one_way"
+      file: "LeanPool/LightBounceMassFeedback/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.cross_channel_prediction"
+      file: "LeanPool/LightBounceMassFeedback/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.one_channel_obstruction"
+      file: "LeanPool/LightBounceMassFeedback/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.mass_record_iff"
+      file: "LeanPool/LightBounceMassFeedback/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.falsification_kill_criteria"
+      file: "LeanPool/LightBounceMassFeedback/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LightBounceMassFeedback.capstone_light_bounce_mass_feedback"
+      file: "LeanPool/LightBounceMassFeedback/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    imported BounceInterface Apache-2.0, Zenodo background
+    CC BY 4.0, C19 foundation MIT.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Channel relations are the
+    hesitance deficit fraction and BounceInterface sharp
+    reflection attenuated at declared load. The coupled
+    feedback step with declared gains is the candidate model
+    being tested, not established physics. Exact rational
+    arithmetic; no square root.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.LightBounceMassFeedback rather than a
+    namespace. Submission differs from Challenge only in
+    proof terms. Imports lists entry, core, and Submission,
+    excluding Challenge. Branch
+    malahydeal/light-bounce-mass-feedback.
