@@ -40,9 +40,10 @@ source:
   authors:
     - Joseph Bolle
   doi: 10.5281/zenodo.25661461
-  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/cold-front-measured
+  url: https://github.com/malahydeal/lean-pool/tree/8125ad7c3a6c54b75df1f287990298f81613b1e7
   github_repo: malahydeal/lean-pool
-  deposit_license: CC BY
+  commit: 8125ad7c3a6c54b75df1f287990298f81613b1e7
+  deposit_license: CC BY 4.0
 
 license: Apache-2.0
 
@@ -55,7 +56,7 @@ provenance_evidence: >-
   responsible for the submission. Kai, an AI system, produced the Lean formalization, audit, and
   LeanPool port; no substantial human-written Lean proof is claimed, so provenance is AI rather
   than mix. The Lean code is original work by Joseph Bolle and Kai, submitted with Joseph Bolle's
-  permission under Apache-2.0. The cited Zenodo deposit 10.5281/zenodo.25661461 is CC BY, a
+  permission under Apache-2.0. The cited Zenodo deposit 10.5281/zenodo.25661461 is CC BY 4.0, a
   distinct background record and not the code license. Greg D. Partin's C19Core is MIT-licensed
   and credited as background only; no C19Core code is imported or copied and no derivation from
   C19 dynamics is claimed. Observational inputs are credited to Vikhlinin et al. 2001
@@ -153,7 +154,7 @@ main_results:
   - declaration: LeanPool.ColdFrontMeasured.rxcj_precision_threshold
     informal: >-
       For every rational q in the certified centre bracket 763/1000 < q < 764/1000, RXCJ0352
-      centre sign needs relative impedance half-width at most 43/1000 to decide positive; 45/1000
+      centre sign is positive at relative impedance half-width 43/1000; 45/1000
       does not decide. Hypotheses are satisfiable over Rat.
 
   - declaration: LeanPool.ColdFrontMeasured.allocation_iff
