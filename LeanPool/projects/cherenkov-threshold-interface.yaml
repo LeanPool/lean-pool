@@ -14,9 +14,10 @@ summary: >-
   its cumulative emitted yield then stays constant. The increasing bounded
   speed ramp eventually emits, while affine speed-ramp sums are algebraic
   outside the physical speed interval. The project also gives exact threshold
-  and load inversion and interval bounds. A finite-layer equilibrium derives the
-  softened index and characterizes all possible thresholds when each layer has
-  independently bounded residual forcing.
+  and load inversion and interval bounds. At positive scale and with nonnegative
+  layer widths, the residual-free finite-layer balance derives the softened index.
+  With nonnegative independent residual budgets summing to at most H*e, the model
+  gives the exact attainable optical threshold interval.
 
 branch: mathematical physics
 

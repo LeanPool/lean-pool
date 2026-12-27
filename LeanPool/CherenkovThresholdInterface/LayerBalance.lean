@@ -14,10 +14,10 @@ import Mathlib.Tactic.Ring
 
 /-! # Finite-layer transmission balance
 
-A scalar equilibrium balances the supply from the sharp medium against
-attenuation in finitely many layers. The per-layer residuals are independently
-bounded. Their total budget gives all possible optical thresholds, including
-both endpoints. The equilibrium is a candidate constitutive model.
+A scalar equilibrium balances sharp supply against attenuation in finitely
+many layers. At positive scale and with nonnegative widths and budgets, the
+threshold interval is exact if the budgets sum to at most H * e. Every point
+is attained by independently bounded residuals. This is a candidate model.
 -/
 
 namespace LeanPool.CherenkovThresholdInterface
@@ -96,9 +96,9 @@ theorem layer_excess_range {ι : Type*} (layers : Finset ι) (width budget : ι 
   constructor <;> intro interval <;> exact
     ⟨by linarith only [interval.1], by linarith only [interval.2]⟩
 
-/-- The inverse of the upper index endpoint is the smallest attainable optical
-threshold, and the inverse of the lower index endpoint is the largest. Every
-intermediate threshold is attained by a layer residual within its budget. -/
+/-- When the total residual budget is at most H * e, the inverse index bounds
+give the exact optical threshold interval. Admissible layer residuals attain
+every threshold in that interval, including both endpoints. -/
 theorem layer_threshold_range {ι : Type*} (layers : Finset ι) (width budget : ι → Rat)
     {H e t : Rat} (hH : 0 < H)
     (hwidth : ∀ i ∈ layers, 0 ≤ width i) (hbudget : ∀ i ∈ layers, 0 ≤ budget i)
