@@ -163,8 +163,11 @@ rates; a negative beam increment models moving to a
 smaller beam, a positive flux increment models deeper
 injection, and so on. -/
 structure BeamParams where
+  /-- Change in source area per step, in pixel areas. -/
   srcStep : Rat
+  /-- Change in beam area per step, in pixel areas. -/
   beamStep : Rat
+  /-- Change in injected flux per step. -/
   fluxStep : Rat
 
 /-- A state of the beam evolution: source area, beam
@@ -172,8 +175,11 @@ area, and injected flux, exact rationals. Areas and
 flux are meaningful at positive values; every theorem
 using them carries that hypothesis explicitly. -/
 structure BeamState where
+  /-- Current source area in pixel areas. -/
   src : Rat
+  /-- Current beam area in pixel areas. -/
   beam : Rat
+  /-- Current total injected flux. -/
   flux : Rat
 
 /-- Closed interval membership, endpoints included. -/
