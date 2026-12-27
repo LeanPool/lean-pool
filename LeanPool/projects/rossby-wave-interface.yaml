@@ -1,0 +1,186 @@
+slug: rossby-wave-interface
+
+title: "Rossby wave interface: width-set group reversal"
+
+summary: >-
+  Exact rational formalization of a candidate
+  spectral interface width broadening the Rossby
+  wave denominator in quadrature. No added
+  numbers: beta gradient, wavenumbers,
+  inverse-square deformation radius, width,
+  targets, interval bounds, ramp increments,
+  scaling, and tolerance are declared inputs; the
+  only known relation used is the barotropic
+  Rossby dispersion relation, frequency minus
+  beta times zonal wavenumber over wavenumber
+  squares plus inverse-square deformation radius,
+  with the Rossby wave record cited qualitatively
+  only, no measured value used, and no DOI
+  asserted. The candidate denominator adds width
+  squared, so phase speed stays westward at every
+  width while group velocity reverses sign
+  exactly at squared width equal to zonal square
+  minus transverse part. Interval readouts force
+  sharp bounds, ramps cross the reversal
+  threshold in finite steps and stay past, every
+  tolerance is attained, exact finite arrival is
+  obstructed, and exact kill criteria are proved.
+  C19 foundation is Greg D. Partin's construction,
+  credited distinctly, not a coauthor, no C19
+  result used. Candidate model only; physical
+  realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.RossbyWaveInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: RossbyWaveInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/rossby-wave-interface
+  license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most of
+  the Lean proofs and carried out the formalization and pool port. Joe
+  Bolle is responsible for the submission, on branch
+  malahydeal/rossby-wave-interface of malahydeal/lean-pool. Licenses distinct: this
+  Lean source Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
+  MIT, credited distinctly, not a coauthor, no C19 result used;
+  Rossby wave record cited qualitatively only, no measured value
+  used and no DOI asserted. No added numbers: declared inputs only, all else falls out
+  of the known Rossby relation and the specified dynamics.
+
+main_declarations:
+  - LeanPool.RossbyWaveInterface.dispersion_profile_exact
+  - LeanPool.RossbyWaveInterface.phase_group_sign_exact
+  - LeanPool.RossbyWaveInterface.group_reversal_threshold
+  - LeanPool.RossbyWaveInterface.cross_readout_consistency
+  - LeanPool.RossbyWaveInterface.width_identification
+  - LeanPool.RossbyWaveInterface.monotonicity_exact
+  - LeanPool.RossbyWaveInterface.interval_readout_bounds
+  - LeanPool.RossbyWaveInterface.interval_width_bounds
+  - LeanPool.RossbyWaveInterface.interval_common_width
+  - LeanPool.RossbyWaveInterface.phase_packet_evolution
+  - LeanPool.RossbyWaveInterface.threshold_crossing_evolution
+  - LeanPool.RossbyWaveInterface.accumulation_exact
+  - LeanPool.RossbyWaveInterface.tolerance_attainment
+  - LeanPool.RossbyWaveInterface.finite_arrival_obstruction
+  - LeanPool.RossbyWaveInterface.driven_attainment
+  - LeanPool.RossbyWaveInterface.width_regimes
+  - LeanPool.RossbyWaveInterface.scaling_regimes
+  - LeanPool.RossbyWaveInterface.degeneracy_obstruction
+  - LeanPool.RossbyWaveInterface.falsification_kill_criteria
+  - LeanPool.RossbyWaveInterface.capstone_rossby_wave_interface
+
+main_results:
+  - declaration: LeanPool.RossbyWaveInterface.dispersion_profile_exact
+    informal: >-
+      phase speed westward, frequency sign, sharp comparison,
+      frequency square bound, group velocity trapped between phase
+      speed and its negation, width and beta recovered.
+  - declaration: LeanPool.RossbyWaveInterface.phase_group_sign_exact
+    informal: >-
+      phase and frequency sign exact; group velocity positive, zero,
+      negative exactly below, at, above squared-width threshold.
+  - declaration: LeanPool.RossbyWaveInterface.group_reversal_threshold
+    informal: >-
+      widths straddling the threshold give eastward then westward
+      group velocity while phase stays westward and rises with
+      width.
+  - declaration: LeanPool.RossbyWaveInterface.cross_readout_consistency
+    informal: >-
+      phase readout recovers squared width and beta; two wavenumbers
+      recover one width with exact identity; beta ratio exact.
+  - declaration: LeanPool.RossbyWaveInterface.width_identification
+    informal: >-
+      phase and frequency readouts identify positive width uniquely;
+      phase rises with width; threshold straddle flips group sign.
+  - declaration: LeanPool.RossbyWaveInterface.monotonicity_exact
+    informal: >-
+      phase speed monotone in width, deformation term, beta, zonal
+      and meridional wavenumber squares; recovered width monotone in
+      readout.
+  - declaration: LeanPool.RossbyWaveInterface.interval_readout_bounds
+    informal: >-
+      interval phase readout forces sharp recovered squared-width
+      bounds, exact span, readout attainment, beta bounds.
+  - declaration: LeanPool.RossbyWaveInterface.interval_width_bounds
+    informal: >-
+      width interval traps phase speed, group velocity, and
+      frequency; group sign uniform past threshold intervals.
+  - declaration: LeanPool.RossbyWaveInterface.interval_common_width
+    informal: >-
+      two wavenumbers sharing one width have overlapping recovered
+      intervals; disjoint intervals impossible.
+  - declaration: LeanPool.RossbyWaveInterface.phase_packet_evolution
+    informal: >-
+      accumulated phase and packet displacement step exact, sign
+      exact, phase past every target in finite steps.
+  - declaration: LeanPool.RossbyWaveInterface.threshold_crossing_evolution
+    informal: >-
+      width ramp crosses reversal threshold in finite steps and
+      group stays westward; wavenumber ramp crosses back eastward;
+      phase stays westward.
+  - declaration: LeanPool.RossbyWaveInterface.accumulation_exact
+    informal: >-
+      beta-ramp accumulated frequency exact quadratic closed form,
+      step exact, sign exact; accumulation additive.
+  - declaration: LeanPool.RossbyWaveInterface.tolerance_attainment
+    informal: >-
+      every tolerance by wide width for phase and group, narrow
+      width for sharp phase, enough steps for accumulated phase.
+  - declaration: LeanPool.RossbyWaveInterface.finite_arrival_obstruction
+    informal: >-
+      zero phase, sharp phase from positive width, and group equal
+      to phase or its negation obstructed; equality cases exact.
+  - declaration: LeanPool.RossbyWaveInterface.driven_attainment
+    informal: >-
+      driven beta, driven deformation term, and driven group-zero
+      targets attained uniquely under exact admissibility.
+  - declaration: LeanPool.RossbyWaveInterface.width_regimes
+    informal: >-
+      zero width sharp, half phase at equal squared width, zero
+      zonal wavenumber, no transverse part, large-width bound, sign
+      symmetries.
+  - declaration: LeanPool.RossbyWaveInterface.scaling_regimes
+    informal: >-
+      joint wavenumber scaling exact for denominator, phase,
+      frequency, group, threshold, transverse part, recovered width.
+  - declaration: LeanPool.RossbyWaveInterface.degeneracy_obstruction
+    informal: >-
+      no single phase, frequency, or group readout across systems
+      returns width or beta; width sign invisible.
+  - declaration: LeanPool.RossbyWaveInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: nonnegative phase, group outside phase
+      trap, frequency sign, group sign against threshold,
+      third-wavenumber mismatch.
+  - declaration: LeanPool.RossbyWaveInterface.capstone_rossby_wave_interface
+    informal: >-
+      capstone: westward phase, width recovery, group reversal
+      threshold, phase trap, ramp crossing, degeneracy. Candidate
+      only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 76U05
+  - 86A10
