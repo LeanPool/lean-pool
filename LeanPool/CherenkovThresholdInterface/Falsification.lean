@@ -6,9 +6,6 @@ Authors: Joe Bolle, Kai
 
 module
 public import LeanPool.CherenkovThresholdInterface.Basic
-public import LeanPool.CherenkovThresholdInterface.Interval
-public import LeanPool.CherenkovThresholdInterface.Evolution
-public import LeanPool.CherenkovThresholdInterface.Attainment
 public import LeanPool.CherenkovThresholdInterface.Regimes
 
 /-! # Cherenkov threshold interface: falsification
@@ -49,6 +46,17 @@ theorem margin_double_scale {H sigma e beta : Rat} :
 
 /-! ## Main results -/
 
+private theorem no_width_recovery {readout : Rat → Rat → Rat} {H sigma : Rat}
+    (hH : 0 < H) (hs : 0 < sigma)
+    (same : readout (2 * H) (2 * sigma) = readout H sigma) :
+    ¬ ∃ recover : Rat → Rat, ∀ scale width : Rat, 0 < scale → 0 < width →
+      recover (readout scale width) = width := by
+  rintro ⟨recover, correct⟩
+  have original := correct H sigma hH hs
+  have doubled := correct (2 * H) (2 * sigma) (by grind) (by grind)
+  rw [same] at doubled
+  grind
+
 theorem degeneracy_obstruction {H sigma e beta : Rat}
     (hH : 0 < H) (hs : 0 < sigma)
     (he : 0 < e) (hb : 0 < beta) :
@@ -66,34 +74,12 @@ theorem degeneracy_obstruction {H sigma e beta : Rat}
     ∧ yieldF (2 * H) (2 * sigma) e beta = yieldF H sigma e beta
     ∧ 0 < thresh H sigma e
     ∧ 0 < load H sigma e beta := by
-  refine ⟨?_, ?_, ?_, ?_, thresh_double_scale,
-    load_double_scale, coneSq_double_scale,
-    yieldF_double_scale, thresh_pos hH (by grind) he,
-    load_pos hH (by grind) he hb⟩
-  · intro hcon
-    obtain ⟨f, hf⟩ := hcon
-    have e1 := hf H sigma hH hs
-    have e2 := hf (2 * H) (2 * sigma) (by grind) (by grind)
-    rw [thresh_double_scale] at e2
-    grind
-  · intro hcon
-    obtain ⟨f, hf⟩ := hcon
-    have e1 := hf H sigma hH hs
-    have e2 := hf (2 * H) (2 * sigma) (by grind) (by grind)
-    rw [load_double_scale] at e2
-    grind
-  · intro hcon
-    obtain ⟨f, hf⟩ := hcon
-    have e1 := hf H sigma hH hs
-    have e2 := hf (2 * H) (2 * sigma) (by grind) (by grind)
-    rw [coneSq_double_scale] at e2
-    grind
-  · intro hcon
-    obtain ⟨f, hf⟩ := hcon
-    have e1 := hf H sigma hH hs
-    have e2 := hf (2 * H) (2 * sigma) (by grind) (by grind)
-    rw [yieldF_double_scale] at e2
-    grind
+  exact ⟨no_width_recovery hH hs (readout := fun H s => thresh H s e) thresh_double_scale,
+    no_width_recovery hH hs (readout := fun H s => load H s e beta) load_double_scale,
+    no_width_recovery hH hs (readout := fun H s => coneSq H s e beta) coneSq_double_scale,
+    no_width_recovery hH hs (readout := fun H s => yieldF H s e beta) yieldF_double_scale,
+    thresh_double_scale, load_double_scale, coneSq_double_scale, yieldF_double_scale,
+    thresh_pos hH (by grind) he, load_pos hH (by grind) he hb⟩
 
 theorem falsification_kill_criteria {H sigma e beta : Rat}
     (hH : 0 < H) (hs : 0 < sigma)
@@ -165,7 +151,7 @@ theorem falsification_kill_criteria {H sigma e beta : Rat}
   · intro hbeta
     by_cases hload : 1 < load H sigma e beta
     · have hlt := (load_gt_one_iff_thresh_lt_beta hH
-        (by grind) he hb).mp hload
+        (by grind) he).mp hload
       grind
     · grind
 
@@ -212,8 +198,8 @@ theorem capstone_cherenkov_threshold_interface {H sigma e beta : Rat}
     sharpConeSq_lt_coneSq hH hs he hb,
     yieldF_lt_sharpYield hH hs he hb,
     coneSq_add_yieldF,
-    sigma_lt_critWidth_iff_load hH hs he hb hb1,
-    critWidth_lt_sigma_iff_load hH hs he hb hb1, ?_,
+    sigma_lt_critWidth_iff_load hH hs hb1,
+    critWidth_lt_sigma_iff_load hH hs hb1, ?_,
     recWidth_thresh hH hs he,
     recWidthLoad_load hH hs he hb,
     yieldF_pos_iff_load hH (by grind) he hb,
@@ -221,7 +207,7 @@ theorem capstone_cherenkov_threshold_interface {H sigma e beta : Rat}
     emitted_readouts_of_dark,
     emitted_readouts_of_emission⟩
   intro hcrit hsharp
-  have hload := (critWidth_lt_sigma_iff_load hH hs he hb hb1).mp hcrit
+  have hload := (critWidth_lt_sigma_iff_load hH hs hb1).mp hcrit
   have dark := emitted_readouts_of_dark (by grind : load H sigma e beta ≤ 1)
   have sharpEmits : 1 < load H 0 e beta := by
     rw [load_zero hH]

@@ -12,5 +12,6 @@ public import LeanPool.CherenkovThresholdInterface.Basic
 public import LeanPool.CherenkovThresholdInterface.Evolution
 public import LeanPool.CherenkovThresholdInterface.Falsification
 public import LeanPool.CherenkovThresholdInterface.Interval
+public import LeanPool.CherenkovThresholdInterface.LayerBalance
 public import LeanPool.CherenkovThresholdInterface.Regimes
 public import LeanPool.CherenkovThresholdInterface.Submission

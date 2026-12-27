@@ -6,13 +6,13 @@ Authors: Joe Bolle, Kai
 
 module
 public import LeanPool.CherenkovThresholdInterface.Basic
-public import LeanPool.CherenkovThresholdInterface.Evolution
 
 /-! # Cherenkov threshold interface: regimes
 
 Zero width gives the sharp medium. Width equal to the scale halves the excess;
-twice the scale reduces it to one third. At the critical width the load is one,
-the signed yield and margin vanish, and the algebraic cone diagnostic is one. Joint scale and
+twice the scale reduces it to one third. When the sharp load exceeds one,
+the positive critical width has unit load and algebraic cone diagnostic and
+zero signed yield and margin. Joint scale and
 width scaling leaves every readout invariant while
 critical and recovered widths scale. Candidate
 model only; no added numbers.
@@ -27,7 +27,7 @@ theorem soft_zero {H : Rat} (hH : 0 < H) :
   have h1 : H ≠ 0 := by grind
   grind
 
-theorem hesitance_zero {H : Rat} (_hH : 0 < H) :
+theorem hesitance_zero {H : Rat} :
     hesitance H 0 = 0 := by
   unfold hesitance
   grind
@@ -129,52 +129,46 @@ theorem thresh_double {H e : Rat} (hH : 0 < H) (he : 0 < e) :
   grind
 
 theorem load_critWidth {H e beta : Rat}
-    (hH : 0 < H) (he : 0 < e) (hb : 0 < beta)
-    (hb1 : beta < 1)
+    (hH : 0 < H) (hb1 : beta < 1)
     (hsharp : 1 < sharpLoad e beta) :
     load H (critWidth H e beta) e beta = 1 := by
   have hcrit : 0 < critWidth H e beta :=
-    (critWidth_pos_iff_sharpLoad hH he hb hb1).mpr hsharp
-  exact (sigma_eq_critWidth_iff_load hH hcrit he hb
-    hb1).mp rfl
+    (critWidth_pos_iff_sharpLoad hH hb1).mpr hsharp
+  exact (sigma_eq_critWidth_iff_load hH hcrit hb1).mp rfl
 
 theorem thresh_critWidth {H e beta : Rat}
-    (hH : 0 < H) (he : 0 < e) (hb : 0 < beta)
-    (hb1 : beta < 1)
+    (hH : 0 < H) (he : 0 < e) (hb1 : beta < 1)
     (hsharp : 1 < sharpLoad e beta) :
     thresh H (critWidth H e beta) e = beta := by
   have hcrit : 0 < critWidth H e beta :=
-    (critWidth_pos_iff_sharpLoad hH he hb hb1).mpr hsharp
-  have hload := load_critWidth hH he hb hb1 hsharp
+    (critWidth_pos_iff_sharpLoad hH hb1).mpr hsharp
+  have hload := load_critWidth hH hb1 hsharp
   have e1 := (load_eq_one_iff_beta_eq_thresh hH
-    (by grind) he hb).mp hload
+    (by grind) he).mp hload
   grind
 
 theorem coneSq_critWidth {H e beta : Rat}
-    (hH : 0 < H) (he : 0 < e) (hb : 0 < beta)
-    (hb1 : beta < 1)
+    (hH : 0 < H) (hb1 : beta < 1)
     (hsharp : 1 < sharpLoad e beta) :
     coneSq H (critWidth H e beta) e beta = 1 := by
   unfold coneSq
-  rw [load_critWidth hH he hb hb1 hsharp]
+  rw [load_critWidth hH hb1 hsharp]
   grind
 
 theorem yieldF_critWidth {H e beta : Rat}
-    (hH : 0 < H) (he : 0 < e) (hb : 0 < beta)
-    (hb1 : beta < 1)
+    (hH : 0 < H) (hb1 : beta < 1)
     (hsharp : 1 < sharpLoad e beta) :
     yieldF H (critWidth H e beta) e beta = 0 := by
   unfold yieldF
-  rw [coneSq_critWidth hH he hb hb1 hsharp]
+  rw [coneSq_critWidth hH hb1 hsharp]
   grind
 
 theorem margin_critWidth {H e beta : Rat}
-    (hH : 0 < H) (he : 0 < e) (hb : 0 < beta)
-    (hb1 : beta < 1)
+    (hH : 0 < H) (hb1 : beta < 1)
     (hsharp : 1 < sharpLoad e beta) :
     margin H (critWidth H e beta) e beta = 0 := by
   unfold margin
-  rw [load_critWidth hH he hb hb1 hsharp]
+  rw [load_critWidth hH hb1 hsharp]
   grind
 
 theorem soft_scale {k H sigma : Rat} (hk : k ≠ 0) :
@@ -247,7 +241,8 @@ theorem margin_scale {k H sigma e beta : Rat}
 
 theorem critWidth_scale (k H e beta : Rat) :
     critWidth (k * H) e beta = k * critWidth H e beta := by
-  unfold critWidth
+  change recWidth (k * H) e beta = k * recWidth H e beta
+  unfold recWidth
   grind
 
 theorem recWidth_scale (k H e t : Rat) :
@@ -265,8 +260,7 @@ theorem recWidthLoad_scale (k H e beta L : Rat) :
 /-! ## Main results -/
 
 theorem width_regimes {H e beta : Rat}
-    (hH : 0 < H) (he : 0 < e)
-    (hb : 0 < beta) (hb1 : beta < 1)
+    (hH : 0 < H) (he : 0 < e) (hb1 : beta < 1)
     (hsharp : 1 < sharpLoad e beta) :
     soft H 0 = 1
     ∧ hesitance H 0 = 0
@@ -286,16 +280,16 @@ theorem width_regimes {H e beta : Rat}
     ∧ coneSq H (critWidth H e beta) e beta = 1
     ∧ yieldF H (critWidth H e beta) e beta = 0
     ∧ margin H (critWidth H e beta) e beta = 0 := by
-  exact ⟨soft_zero hH, hesitance_zero hH, excess_zero hH,
+  exact ⟨soft_zero hH, hesitance_zero, excess_zero hH,
     thresh_zero hH, load_zero hH, yieldF_zero hH,
     soft_half hH, excess_half hH, thresh_half hH he,
     load_half hH, soft_double hH, excess_double hH,
     thresh_double hH he,
-    load_critWidth hH he hb hb1 hsharp,
-    thresh_critWidth hH he hb hb1 hsharp,
-    coneSq_critWidth hH he hb hb1 hsharp,
-    yieldF_critWidth hH he hb hb1 hsharp,
-    margin_critWidth hH he hb hb1 hsharp⟩
+    load_critWidth hH hb1 hsharp,
+    thresh_critWidth hH he hb1 hsharp,
+    coneSq_critWidth hH hb1 hsharp,
+    yieldF_critWidth hH hb1 hsharp,
+    margin_critWidth hH hb1 hsharp⟩
 
 theorem scaling_regimes {k H sigma e beta t L : Rat}
     (hk : 0 < k) (hH : 0 < H)

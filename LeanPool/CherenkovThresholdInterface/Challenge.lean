@@ -13,9 +13,13 @@ public import LeanPool.CherenkovThresholdInterface.Basic
 public import LeanPool.CherenkovThresholdInterface.Evolution
 public import LeanPool.CherenkovThresholdInterface.Falsification
 public import LeanPool.CherenkovThresholdInterface.Interval
+public import LeanPool.CherenkovThresholdInterface.LayerBalance
 public import LeanPool.CherenkovThresholdInterface.Regimes
 
+/-! # Cherenkov threshold interface exercises -/
+
 open LeanPool.CherenkovThresholdInterface
+open scoped BigOperators
 
 challenge_pair
 
@@ -187,8 +191,7 @@ public theorem interval_readout_bounds_challenge :
 
 public theorem interval_width_bounds_challenge :
     ∀ {H s1 s2 e beta : Rat} (_hH : 0 < H) (_hs1 : 0 < s1)
-      (_he : 0 < e) (_hb : 0 < beta)
-      (_h : s1 ≤ s2),
+      (_he : 0 < e) (_hb : 0 < beta),
     (∀ sigma : Rat, s1 ≤ sigma → sigma ≤ s2 → thresh H s1 e ≤ thresh H
       sigma e
     ∧ thresh H sigma e ≤ thresh H s2 e
@@ -323,8 +326,7 @@ public theorem driven_attainment_challenge :
   sorry
 
 public theorem width_regimes_challenge :
-    ∀ {H e beta : Rat} (_hH : 0 < H) (_he : 0 < e)
-      (_hb : 0 < beta) (_hb1 : beta < 1)
+    ∀ {H e beta : Rat} (_hH : 0 < H) (_he : 0 < e) (_hb1 : beta < 1)
       (_hsharp : 1 < sharpLoad e beta),
     soft H 0 = 1
     ∧ hesitance H 0 = 0
@@ -447,4 +449,33 @@ public theorem capstone_cherenkov_threshold_interface_challenge :
     ∧ (1 < load H sigma e beta →
       emittedYield H sigma e beta = yieldF H sigma e beta ∧
       emittedConeSq H sigma e beta = some (coneSq H sigma e beta)) :=
+  sorry
+
+public theorem layer_balance_zero_challenge :
+    ∀ {ι : Type _} {layers : Finset ι} {width : ι → Rat}
+      {H e indexExcess : Rat} (_hH : 0 < H) (_hwidth : ∀ i ∈ layers, 0 ≤ width i),
+    layerBalance layers width (fun _ => 0) H e indexExcess ↔
+      indexExcess = excess H (∑ i ∈ layers, width i) e :=
+  sorry
+
+public theorem layer_excess_range_challenge :
+    ∀ {ι : Type _} (layers : Finset ι) (width budget : ι → Rat)
+      {H e indexExcess : Rat} (_hH : 0 < H)
+      (_hwidth : ∀ i ∈ layers, 0 ≤ width i) (_hbudget : ∀ i ∈ layers, 0 ≤ budget i),
+    (∃ r : ι → Rat, (∀ i ∈ layers, -budget i ≤ r i ∧ r i ≤ budget i) ∧
+      layerBalance layers width r H e indexExcess) ↔
+    (H * e - ∑ i ∈ layers, budget i) / (H + ∑ i ∈ layers, width i) ≤ indexExcess ∧
+      indexExcess ≤ (H * e + ∑ i ∈ layers, budget i) / (H + ∑ i ∈ layers, width i) :=
+  sorry
+
+public theorem layer_threshold_range_challenge :
+    ∀ {ι : Type _} (layers : Finset ι) (width budget : ι → Rat)
+      {H e t : Rat} (_hH : 0 < H)
+      (_hwidth : ∀ i ∈ layers, 0 ≤ width i) (_hbudget : ∀ i ∈ layers, 0 ≤ budget i)
+      (_total_budget : (∑ i ∈ layers, budget i) ≤ H * e),
+    (∃ x : Rat, 0 ≤ x ∧ t = 1 / (1 + x) ∧
+      ∃ r : ι → Rat, (∀ i ∈ layers, -budget i ≤ r i ∧ r i ≤ budget i) ∧
+        layerBalance layers width r H e x) ↔
+    1 / (1 + (H * e + ∑ i ∈ layers, budget i) / (H + ∑ i ∈ layers, width i)) ≤ t ∧
+      t ≤ 1 / (1 + (H * e - ∑ i ∈ layers, budget i) / (H + ∑ i ∈ layers, width i)) :=
   sorry

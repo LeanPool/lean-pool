@@ -6,7 +6,6 @@ Authors: Joe Bolle, Kai
 
 module
 public import LeanPool.CherenkovThresholdInterface.Basic
-public import LeanPool.CherenkovThresholdInterface.Interval
 
 /-! # Cherenkov threshold interface: evolution and sums
 
@@ -53,8 +52,7 @@ theorem betaRamp_zero (b0 : Rat) :
   unfold betaRamp
   grind
 
-theorem betaRamp_step_diff {b0 : Rat} (_hb : b0 < 1)
-    (n : Nat) :
+theorem betaRamp_step_diff {b0 : Rat} (n : Nat) :
     betaRamp b0 (n + 1) - betaRamp b0 n
       = (1 - b0) / (((n : Rat) + 1) * ((n : Rat) + 2)) := by
   unfold betaRamp
@@ -69,7 +67,7 @@ theorem betaRamp_step_diff {b0 : Rat} (_hb : b0 < 1)
 theorem betaRamp_mono_step {b0 : Rat} (hb : b0 < 1)
     (n : Nat) :
     betaRamp b0 n < betaRamp b0 (n + 1) := by
-  have h := betaRamp_step_diff hb n
+  have h := betaRamp_step_diff (b0 := b0) n
   have hpos : 0 < (1 - b0)
       / (((n : Rat) + 1) * ((n : Rat) + 2)) :=
     div_pos_of_pos_of_pos (by grind)
@@ -84,7 +82,7 @@ theorem betaRamp_ne_one {b0 : Rat} (hb : b0 < 1)
   grind
 
 theorem exists_betaRamp_gt {b0 t : Rat}
-    (_hb : b0 < 1) (ht : t < 1) :
+    (ht : t < 1) :
     ∃ N : Nat, ∀ n : Nat, N ≤ n → t < betaRamp b0 n := by
   obtain ⟨N, hN⟩ := exists_nat_gt ((1 - b0) / (1 - t))
   refine ⟨N, ?_⟩
@@ -102,33 +100,24 @@ theorem exists_betaRamp_gt {b0 t : Rat}
     grind
   grind
 
-theorem exists_betaRamp_close_one {b0 eps : Rat}
-    (_hb : b0 < 1) (heps : 0 < eps) :
-    ∃ N : Nat, ∀ n : Nat, N ≤ n
-      → 1 - betaRamp b0 n < eps := by
-  obtain ⟨N, hN⟩ := exists_nat_gt ((1 - b0) / eps)
-  refine ⟨N, ?_⟩
-  intro n hn
-  unfold betaRamp
-  have hcast : (N : Rat) ≤ n := nat_cast_le_of_le hn
-  have hnn := nat_cast_nonneg n
-  have hgt : (1 - b0) / eps < (n : Rat) + 1 := by grind
-  have hlt : (1 - b0) / ((n : Rat) + 1) < eps := by
-    rw [div_lt_iff_of_pos (by grind :
-      (0:Rat) < (n : Rat) + 1)]
-    rw [div_lt_iff_of_pos heps] at hgt
-    have e1 : eps * ((n : Rat) + 1)
-        = ((n : Rat) + 1) * eps := by grind
-    grind
+theorem exists_betaRamp_close_one {b0 eps : Rat} (heps : 0 < eps) :
+    ∃ N : Nat, ∀ n : Nat, N ≤ n → 1 - betaRamp b0 n < eps := by
+  obtain ⟨N, bound⟩ := exists_betaRamp_gt (b0 := b0) (t := 1 - eps) (by grind)
+  refine ⟨N, fun n hn => ?_⟩
+  have := bound n hn
   grind
 
-theorem widthRamp_step (s0 d : Rat) (n : Nat) :
-    widthRamp s0 d (n + 1) - widthRamp s0 d n = d := by
-  unfold widthRamp
+private theorem affineRamp_step (start step : Rat) (n : Nat) :
+    affineRamp start step (n + 1) - affineRamp start step n = step := by
+  unfold affineRamp
   have hcast : (((n + 1 : Nat)) : Rat) = (n : Rat) + 1 := by
     simp
   rw [hcast]
   grind
+
+theorem widthRamp_step (s0 d : Rat) (n : Nat) :
+    widthRamp s0 d (n + 1) - widthRamp s0 d n = d :=
+  affineRamp_step s0 d n
 
 theorem widthRamp_mono_step {s0 d : Rat} (hd : 0 < d)
     (n : Nat) :
@@ -138,7 +127,7 @@ theorem widthRamp_mono_step {s0 d : Rat} (hd : 0 < d)
 
 theorem widthRamp_pos {s0 d : Rat} (hs0 : 0 < s0)
     (hd : 0 < d) (n : Nat) : 0 < widthRamp s0 d n := by
-  unfold widthRamp
+  unfold widthRamp affineRamp
   have hnn := nat_cast_nonneg n
   have hprod : 0 ≤ (n : Rat) * d :=
     Rat.mul_nonneg hnn (by grind)
@@ -150,7 +139,7 @@ theorem exists_widthRamp_gt {s0 d c : Rat}
   obtain ⟨N, hN⟩ := exists_nat_gt ((c - s0) / d)
   refine ⟨N, ?_⟩
   intro n hn
-  unfold widthRamp
+  unfold widthRamp affineRamp
   have hcast : (N : Rat) ≤ n := nat_cast_le_of_le hn
   rw [div_lt_iff_of_pos hd] at hN
   have e1 : (N : Rat) * d ≤ (n : Rat) * d :=
@@ -158,13 +147,8 @@ theorem exists_widthRamp_gt {s0 d c : Rat}
   grind
 
 theorem betaLinRamp_step (b0 d : Rat) (n : Nat) :
-    betaLinRamp b0 d (n + 1) - betaLinRamp b0 d n
-      = d := by
-  unfold betaLinRamp
-  have hcast : (((n + 1 : Nat)) : Rat) = (n : Rat) + 1 := by
-    simp
-  rw [hcast]
-  grind
+    betaLinRamp b0 d (n + 1) - betaLinRamp b0 d n = d :=
+  affineRamp_step b0 d n
 
 theorem accumLoadLin_exact (H sigma e b0 d : Rat)
     (n : Nat) :
@@ -176,7 +160,7 @@ theorem accumLoadLin_exact (H sigma e b0 d : Rat)
   | zero => rw [accumLoadLin_zero]; grind
   | succ k ih =>
     rw [accumLoadLin_succ, ih]
-    unfold load betaLinRamp
+    unfold load betaLinRamp affineRamp
     have hcast : (((k + 1 : Nat)) : Rat)
         = (k : Rat) + 1 := by simp
     rw [hcast]
@@ -193,7 +177,7 @@ theorem accumMarginLin_exact (H sigma e b0 d : Rat)
   | zero => rw [accumMarginLin_zero]; grind
   | succ k ih =>
     rw [accumMarginLin_succ, ih]
-    unfold margin load betaLinRamp
+    unfold margin load betaLinRamp affineRamp
     have hcast : (((k + 1 : Nat)) : Rat)
         = (k : Rat) + 1 := by simp
     rw [hcast]
@@ -302,14 +286,13 @@ theorem ramp_evolution {H sigma e beta b0 s0 d : Rat}
   refine ⟨?_, ?_,
     fun n => betaRamp_mono_step hb01 n,
     fun n => widthRamp_mono_step hd n,
-    fun n => betaRamp_step_diff hb01 n,
+    fun n => betaRamp_step_diff n,
     fun n => widthRamp_step s0 d n⟩
   · have hthresh : thresh H sigma e < 1 :=
       thresh_lt_one hH (by grind) he
-    obtain ⟨N, hN⟩ := exists_betaRamp_gt hb01 hthresh
+    obtain ⟨N, hN⟩ := exists_betaRamp_gt (b0 := b0) hthresh
     refine ⟨N, fun n hn => ?_⟩
-    have emits := (load_gt_one_iff_thresh_lt_beta hH (by grind : 0 ≤ sigma) he
-      (betaRamp_pos hb0 hb01 n)).mpr (hN n hn)
+    have emits := (load_gt_one_iff_thresh_lt_beta hH (by grind : 0 ≤ sigma) he).mpr (hN n hn)
     exact ⟨hN n hn, betaRamp_lt_one hb01 n, emits,
       (emittedYield_pos_iff_load hH (by grind) he (betaRamp_pos hb0 hb01 n)).mpr emits,
       (emitted_readouts_of_emission emits).2⟩
@@ -317,7 +300,7 @@ theorem ramp_evolution {H sigma e beta b0 s0 d : Rat}
       (d := d) (c := critWidth H e beta) hd
     have below (k : Nat) (hk : N ≤ k) : load H (widthRamp s0 d k) e beta < 1 :=
       (critWidth_lt_sigma_iff_load hH
-        (widthRamp_pos hs0 hd k) he hb hb1).mp (hN k hk)
+        (widthRamp_pos hs0 hd k) hb1).mp (hN k hk)
     have dark (k : Nat) (hk : N ≤ k) : load H (widthRamp s0 d k) e beta ≤ 1 := by
       have strict := below k hk
       grind

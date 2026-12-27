@@ -5,6 +5,8 @@ Authors: Joe Bolle, Kai
 -/
 
 module
+import Mathlib.Algebra.Order.Field.Rat
+import TauCeti.Algebra.Field.LinearFractional
 /-! # Cherenkov threshold interface: profile
 
 A speed fraction `beta` in `(0, 1)` in a medium of refractive index `n` emits
@@ -70,51 +72,11 @@ theorem lt_div_iff_of_pos {a b c : Rat} (hc : 0 < c) :
 
 theorem div_le_iff_of_pos {a b c : Rat} (hc : 0 < c) :
     a / c ≤ b ↔ a ≤ b * c := by
-  constructor
-  · intro h
-    by_cases he : a / c = b
-    · have h2 : a = b * c := by
-        have h3 := congrArg (fun x => x * c) he
-        rw [Rat.div_mul_cancel (by grind : c ≠ 0)] at h3
-        exact h3
-      grind
-    · have hlt : a / c < b := by grind
-      rw [Rat.div_lt_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a = b * c
-    · have h2 : a / c = b := by
-        rw [he]
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a < b * c := by grind
-      have h3 := (Rat.div_lt_iff hc).mpr hlt
-      grind
+  simpa only [Rat.not_lt] using not_congr (lt_div_iff_of_pos hc)
 
 theorem le_div_iff_of_pos {a b c : Rat} (hc : 0 < c) :
     a ≤ b / c ↔ a * c ≤ b := by
-  constructor
-  · intro h
-    by_cases he : a = b / c
-    · have h2 : a * c = b := by
-        rw [he]
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a < b / c := by grind
-      rw [Rat.lt_div_iff hc] at hlt
-      grind
-  · intro h
-    by_cases he : a * c = b
-    · have h2 : a = b / c := by
-        rw [← he]
-        have hne : c ≠ 0 := by grind
-        grind
-      grind
-    · have hlt : a * c < b := by grind
-      have h3 := (Rat.lt_div_iff hc).mpr hlt
-      grind
+  simpa only [Rat.not_lt] using not_congr (div_lt_iff_of_pos hc)
 
 theorem div_lt_div_of_pos {a b c d : Rat} (hb : 0 < b)
     (hd : 0 < d) : a / b < c / d ↔ a * d < c * b := by
@@ -178,38 +140,15 @@ theorem sq_eq_of_pos_eq {a b : Rat} (ha : 0 < a)
     · grind
 
 theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [h]; grind
+  exact Rat.natCast_nonneg
 
 theorem nat_cast_pos {n : Nat} (hn : 0 < n) :
     (0 : Rat) < n := by
-  induction n with
-  | zero => omega
-  | succ k _ =>
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [h]
-    have hnn := nat_cast_nonneg k
-    grind
+  exact Rat.natCast_pos.mpr hn
 
 theorem nat_cast_le_of_le {m n : Nat} (h : m ≤ n) :
     (m : Rat) ≤ n := by
-  induction n with
-  | zero =>
-    have : m = 0 := by omega
-    rw [this]; grind
-  | succ k ih =>
-    by_cases hm : m ≤ k
-    · have e1 := ih hm
-      have e2 : (((k + 1 : Nat)) : Rat)
-          = (k : Rat) + 1 := by simp
-      rw [e2]; grind
-    · have : m = k + 1 := by omega
-      rw [this]; grind
+  exact Rat.natCast_le_natCast.mpr h
 
 theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
   by_cases hx : x < 1
@@ -242,23 +181,9 @@ theorem mul_ne_zero_of_ne {x y : Rat}
   rw [h] at h2
   grind
 
-theorem mul_le_mul_of_nonneg_rat {a b c d : Rat}
-    (h1 : a ≤ b) (h2 : c ≤ d) (ha : 0 ≤ a)
-    (hc : 0 ≤ c) : a * c ≤ b * d := by
-  have e1 : a * c ≤ b * c :=
-    Rat.mul_le_mul_of_nonneg_right h1 hc
-  have e2 : b * c ≤ b * d :=
-    Rat.mul_le_mul_of_nonneg_left h2 (by grind)
-  grind
 
-theorem mul_lt_mul_of_pos_rat {a b c d : Rat}
-    (h1 : a < b) (h2 : c ≤ d) (ha : 0 ≤ a)
-    (hc : 0 < c) : a * c < b * d := by
-  have e1 : a * c < b * c :=
-    Rat.mul_lt_mul_of_pos_right h1 hc
-  have e2 : b * c ≤ b * d :=
-    Rat.mul_le_mul_of_nonneg_left h2 (by grind)
-  grind
+
+
 
 /-! ## Candidate definitions -/
 
@@ -314,14 +239,13 @@ radiating. -/
 @[expose] def margin (H sigma e beta : Rat) : Rat :=
   load H sigma e beta - 1
 
-/-- Critical width: past it radiation is killed
-entirely at the declared beta. -/
-@[expose] def critWidth (H e beta : Rat) : Rat :=
-  H * (e * beta / (1 - beta) - 1)
-
 /-- Width recovered from a threshold readout t. -/
 @[expose] def recWidth (H e t : Rat) : Rat :=
   H * (e * t / (1 - t) - 1)
+
+/-- Width at which the threshold equals the declared speed. -/
+@[expose] def critWidth (H e beta : Rat) : Rat :=
+  recWidth H e beta
 
 /-- Width recovered from a load readout. -/
 @[expose] def recWidthLoad (H e beta L : Rat) : Rat :=
@@ -357,15 +281,18 @@ remaining gap by one declared step count share. -/
 @[expose] def betaRamp (b0 : Rat) (n : Nat) : Rat :=
   1 - (1 - b0) / ((n : Rat) + 1)
 
-/-- Width ramp: start plus one declared increment
-per step. -/
+/-- An affine ramp with a fixed increment per step. -/
+@[expose] def affineRamp (start step : Rat) (n : Nat) : Rat :=
+  start + n * step
+
+/-- Width ramp with a fixed increment per step. -/
 @[expose] def widthRamp (s0 d : Rat) (n : Nat) : Rat :=
-  s0 + n * d
+  affineRamp s0 d n
 
 /-- Algebraic affine speed ramp. Only samples in `(0, 1)` represent physical speeds. -/
 @[expose] def betaLinRamp (b0 d : Rat) (n : Nat) :
     Rat :=
-  b0 + n * d
+  affineRamp b0 d n
 
 /-- Algebraic sum of the margins along the affine speed ramp. -/
 @[expose] def accumMarginLin (H sigma e b0 d : Rat) :
@@ -586,11 +513,9 @@ theorem excess_lt_e {H sigma e : Rat} (hH : 0 < H)
     Rat.mul_lt_mul_of_pos_left h he
   grind
 
-theorem excess_eq {H sigma e : Rat} (_hH : 0 < H)
-    (_hs : 0 ≤ sigma) :
+theorem excess_eq {H sigma e : Rat} :
     excess H sigma e = e * H / (H + sigma) := by
   unfold excess soft
-  have h1 : H + sigma ≠ 0 := by grind
   grind
 
 theorem refIndex_gt_one {H sigma e : Rat}
@@ -798,7 +723,7 @@ theorem yieldF_lt_sharpYield {H sigma e beta : Rat}
 
 theorem load_gt_one_iff_thresh_lt_beta
     {H sigma e beta : Rat} (hH : 0 < H)
-    (hs : 0 ≤ sigma) (he : 0 < e) (_hb : 0 < beta) :
+    (hs : 0 ≤ sigma) (he : 0 < e) :
     1 < load H sigma e beta
       ↔ thresh H sigma e < beta := by
   unfold load thresh
@@ -806,7 +731,7 @@ theorem load_gt_one_iff_thresh_lt_beta
 
 theorem load_eq_one_iff_beta_eq_thresh
     {H sigma e beta : Rat} (hH : 0 < H)
-    (hs : 0 ≤ sigma) (he : 0 < e) (_hb : 0 < beta) :
+    (hs : 0 ≤ sigma) (he : 0 < e) :
     load H sigma e beta = 1
       ↔ beta = thresh H sigma e := by
   unfold load thresh
@@ -827,7 +752,7 @@ theorem load_eq_one_iff_beta_eq_thresh
 
 theorem load_lt_one_iff_beta_lt_thresh
     {H sigma e beta : Rat} (hH : 0 < H)
-    (hs : 0 ≤ sigma) (he : 0 < e) (_hb : 0 < beta) :
+    (hs : 0 ≤ sigma) (he : 0 < e) :
     load H sigma e beta < 1
       ↔ beta < thresh H sigma e := by
   unfold load thresh
@@ -852,39 +777,39 @@ theorem margin_neg_iff_load {H sigma e beta : Rat} :
   unfold margin
   constructor <;> intro h <;> grind
 
+theorem coneSq_lt_one_iff_load {H sigma e beta : Rat}
+    (hH : 0 < H) (hs : 0 ≤ sigma) (he : 0 < e)
+    (hb : 0 < beta) :
+    coneSq H sigma e beta < 1
+      ↔ 1 < load H sigma e beta := by
+  unfold coneSq
+  have hl := load_pos hH hs he hb
+  rw [div_lt_iff_of_pos (sq_pos_of_pos hl)]
+  constructor
+  · intro h
+    by_cases hc : 1 < load H sigma e beta
+    · exact hc
+    · have hsq : load H sigma e beta
+          * load H sigma e beta ≤ 1 := by
+        have e1 := sq_le_sq_of_nonneg_le
+          (a := load H sigma e beta) (b := 1)
+          (by grind) (by grind)
+        grind
+      grind
+  · intro h
+    have e1 := sq_lt_sq_of_pos_lt
+      (a := (1 : Rat)) (b := load H sigma e beta)
+      (by grind) h
+    grind
+
 theorem yieldF_pos_iff_load {H sigma e beta : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) (he : 0 < e)
     (hb : 0 < beta) :
     0 < yieldF H sigma e beta
       ↔ 1 < load H sigma e beta := by
-  have hl := load_pos hH hs he hb
-  have key : coneSq H sigma e beta < 1
-      ↔ 1 < load H sigma e beta := by
-    unfold coneSq
-    rw [div_lt_iff_of_pos (sq_pos_of_pos hl)]
-    constructor
-    · intro h
-      by_cases hc : 1 < load H sigma e beta
-      · exact hc
-      · have hsq : load H sigma e beta
-            * load H sigma e beta ≤ 1 := by
-          have e1 := sq_le_sq_of_nonneg_le
-            (a := load H sigma e beta) (b := 1)
-            (by grind) (by grind)
-          grind
-        grind
-    · intro h
-      have e1 := sq_lt_sq_of_pos_lt
-        (a := (1 : Rat)) (b := load H sigma e beta)
-        (by grind) h
-      grind
   unfold yieldF
-  constructor
-  · intro h
-    exact key.mp (by grind)
-  · intro h
-    have hc := key.mpr h
-    grind
+  have cone := coneSq_lt_one_iff_load hH hs he hb
+  grind
 
 theorem emitted_readouts_of_emission {H sigma e beta : Rat}
     (h : 1 < load H sigma e beta) :
@@ -914,7 +839,6 @@ theorem emittedYield_nonneg {H sigma e beta : Rat}
   · have positive := (emittedYield_pos_iff_load hH hs he hb).mpr emits
     grind
   · rw [(emitted_readouts_of_dark (by grind : load H sigma e beta ≤ 1)).1]
-    grind
 
 theorem yieldF_eq_zero_iff_load {H sigma e beta : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) (he : 0 < e)
@@ -951,31 +875,6 @@ theorem yieldF_neg_iff_load {H sigma e beta : Rat}
   have hz := yieldF_eq_zero_iff_load hH hs he hb
   constructor <;> intro h <;> grind
 
-theorem coneSq_lt_one_iff_load {H sigma e beta : Rat}
-    (hH : 0 < H) (hs : 0 ≤ sigma) (he : 0 < e)
-    (hb : 0 < beta) :
-    coneSq H sigma e beta < 1
-      ↔ 1 < load H sigma e beta := by
-  unfold coneSq
-  have hl := load_pos hH hs he hb
-  rw [div_lt_iff_of_pos (sq_pos_of_pos hl)]
-  constructor
-  · intro h
-    by_cases hc : 1 < load H sigma e beta
-    · exact hc
-    · have hsq : load H sigma e beta
-          * load H sigma e beta ≤ 1 := by
-        have e1 := sq_le_sq_of_nonneg_le
-          (a := load H sigma e beta) (b := 1)
-          (by grind) (by grind)
-        grind
-      grind
-  · intro h
-    have e1 := sq_lt_sq_of_pos_lt
-      (a := (1 : Rat)) (b := load H sigma e beta)
-      (by grind) h
-    grind
-
 theorem coneSq_eq_one_iff_load {H sigma e beta : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) (he : 0 < e)
     (hb : 0 < beta) :
@@ -997,63 +896,57 @@ theorem one_lt_coneSq_iff_load {H sigma e beta : Rat}
   have h2 := coneSq_eq_one_iff_load hH hs he hb
   constructor <;> intro h <;> grind
 
+private theorem critical_width_balance {H sigma e beta : Rat}
+    (denominator : 0 < H + sigma) (hbeta : beta < 1) :
+    (H + sigma) * (load H sigma e beta - 1) =
+      (1 - beta) * (critWidth H e beta - sigma) := by
+  rw [critWidth_def]
+  unfold load refIndex
+  rw [excess_eq]
+  have width_nonzero : H + sigma ≠ 0 := by grind
+  have speed_gap_nonzero : 1 - beta ≠ 0 := by grind
+  grind
+
 theorem sigma_lt_critWidth_iff_load
     {H sigma e beta : Rat} (hH : 0 < H)
-    (hs : 0 < sigma) (he : 0 < e) (hb : 0 < beta)
-    (hb1 : beta < 1) :
+    (hs : 0 < sigma) (hb1 : beta < 1) :
     sigma < critWidth H e beta
       ↔ 1 < load H sigma e beta := by
-  rw [load_eq hH (by grind), critWidth_def]
-  rw [lt_div_iff_of_pos (by grind : (0:Rat) < H + sigma)]
-  have key : H * (e * beta / (1 - beta) - 1)
-      = (H * e * beta - H * (1 - beta)) / (1 - beta) := by
-    have h2 : (1 : Rat) - beta ≠ 0 := by grind
-    grind
-  rw [key,
-    lt_div_iff_of_pos (by grind : (0:Rat) < 1 - beta)]
-  have hpos : 0 < e * beta * H :=
-    Rat.mul_pos (Rat.mul_pos he hb) hH
-  constructor <;> intro h <;> grind
+  have balance := critical_width_balance (H := H) (sigma := sigma) (e := e)
+    (by grind) hb1
+  calc
+    sigma < critWidth H e beta ↔ 0 < critWidth H e beta - sigma := by grind
+    _ ↔ 0 < (1 - beta) * (critWidth H e beta - sigma) :=
+      (Rat.mul_pos_iff_of_pos_left (by grind)).symm
+    _ ↔ 0 < (H + sigma) * (load H sigma e beta - 1) := by rw [balance]
+    _ ↔ 0 < load H sigma e beta - 1 := Rat.mul_pos_iff_of_pos_left (by grind)
+    _ ↔ 1 < load H sigma e beta := by grind
 
 theorem sigma_eq_critWidth_iff_load
     {H sigma e beta : Rat} (hH : 0 < H)
-    (hs : 0 < sigma) (he : 0 < e) (hb : 0 < beta)
-    (hb1 : beta < 1) :
+    (hs : 0 < sigma) (hb1 : beta < 1) :
     sigma = critWidth H e beta
       ↔ load H sigma e beta = 1 := by
-  have hlt := sigma_lt_critWidth_iff_load hH hs he hb hb1
-  have hgt : critWidth H e beta < sigma
-      ↔ load H sigma e beta < 1 := by
-    rw [load_eq hH (by grind), critWidth_def]
-    rw [div_lt_iff_of_pos
-      (by grind : (0:Rat) < H + sigma)]
-    have key : H * (e * beta / (1 - beta) - 1)
-        = (H * e * beta - H * (1 - beta))
-          / (1 - beta) := by
-      have h2 : (1 : Rat) - beta ≠ 0 := by grind
-      grind
-    rw [key,
-      div_lt_iff_of_pos (by grind : (0:Rat) < 1 - beta)]
-    have hpos : 0 < e * beta * H :=
-      Rat.mul_pos (Rat.mul_pos he hb) hH
-    constructor <;> intro h <;> grind
-  constructor <;> intro h <;> grind
+  have balance := critical_width_balance (H := H) (sigma := sigma) (e := e)
+    (by grind) hb1
+  have width_nonzero : H + sigma ≠ 0 := by grind
+  have speed_gap_nonzero : 1 - beta ≠ 0 := by grind
+  grind
 
 theorem critWidth_lt_sigma_iff_load
     {H sigma e beta : Rat} (hH : 0 < H)
-    (hs : 0 < sigma) (he : 0 < e) (hb : 0 < beta)
-    (hb1 : beta < 1) :
+    (hs : 0 < sigma) (hb1 : beta < 1) :
     critWidth H e beta < sigma
       ↔ load H sigma e beta < 1 := by
-  have hlt := sigma_lt_critWidth_iff_load hH hs he hb hb1
-  have heq := sigma_eq_critWidth_iff_load hH hs he hb hb1
-  constructor <;> intro h <;> grind
+  have hlt := sigma_lt_critWidth_iff_load (e := e) hH hs hb1
+  have heq := sigma_eq_critWidth_iff_load (e := e) hH hs hb1
+  grind
 
 theorem critWidth_pos_iff_sharpLoad {H e beta : Rat}
-    (hH : 0 < H) (_he : 0 < e) (_hb : 0 < beta)
-    (hb1 : beta < 1) :
+    (hH : 0 < H) (hb1 : beta < 1) :
     0 < critWidth H e beta ↔ 1 < sharpLoad e beta := by
-  unfold critWidth sharpLoad sharpIndex
+  rw [critWidth_def]
+  unfold sharpLoad sharpIndex
   rw [show (0 : Rat) < H * (e * beta / (1 - beta) - 1)
       ↔ 0 < e * beta / (1 - beta) - 1 from by
     constructor
@@ -1076,13 +969,13 @@ theorem critWidth_pos_iff_sharpLoad {H e beta : Rat}
   constructor <;> intro h <;> grind
 
 theorem critWidth_eq_zero_iff_sharpLoad
-    {H e beta : Rat} (hH : 0 < H) (he : 0 < e)
-    (hb : 0 < beta) (hb1 : beta < 1) :
+    {H e beta : Rat} (hH : 0 < H) (hb1 : beta < 1) :
     critWidth H e beta = 0 ↔ sharpLoad e beta = 1 := by
-  have hp := critWidth_pos_iff_sharpLoad hH he hb hb1
+  have hp := critWidth_pos_iff_sharpLoad (e := e) hH hb1
   have hn : critWidth H e beta < 0
       ↔ sharpLoad e beta < 1 := by
-    unfold critWidth sharpLoad sharpIndex
+    rw [critWidth_def]
+    unfold sharpLoad sharpIndex
     have key : H * (e * beta / (1 - beta) - 1)
         = H * (beta * (1 + e) - 1) / (1 - beta) := by
       have h2 : (1 : Rat) - beta ≠ 0 := by grind
@@ -1103,15 +996,14 @@ theorem critWidth_eq_zero_iff_sharpLoad
   constructor <;> intro h <;> grind
 
 theorem critWidth_neg_iff_sharpLoad {H e beta : Rat}
-    (hH : 0 < H) (he : 0 < e) (hb : 0 < beta)
-    (hb1 : beta < 1) :
+    (hH : 0 < H) (hb1 : beta < 1) :
     critWidth H e beta < 0 ↔ sharpLoad e beta < 1 := by
-  have hp := critWidth_pos_iff_sharpLoad hH he hb hb1
-  have hz := critWidth_eq_zero_iff_sharpLoad hH he hb hb1
+  have hp := critWidth_pos_iff_sharpLoad (e := e) hH hb1
+  have hz := critWidth_eq_zero_iff_sharpLoad (e := e) hH hb1
   constructor <;> intro h <;> grind
 
 theorem sharpLoad_gt_one_iff {e beta : Rat}
-    (he : 0 < e) (_hb : 0 < beta) :
+    (he : 0 < e) :
     1 < sharpLoad e beta ↔ sharpThresh e < beta := by
   unfold sharpLoad sharpThresh
   rw [div_lt_iff_of_pos (sharpIndex_pos he)]
@@ -1196,40 +1088,44 @@ theorem margin_eq_form {H sigma e beta : Rat}
 theorem recWidth_thresh {H sigma e : Rat}
     (hH : 0 < H) (hs : 0 < sigma) (he : 0 < e) :
     recWidth H e (thresh H sigma e) = sigma := by
-  unfold recWidth thresh refIndex excess soft
-  have hsoft : 0 < H / (H + sigma) :=
-    div_pos_of_pos_of_pos hH (by grind)
-  have hex : 0 < e * (H / (H + sigma)) :=
-    Rat.mul_pos he hsoft
-  have h1 : H + sigma ≠ 0 := by grind
-  have h2 : (1 : Rat) + e * (H / (H + sigma)) ≠ 0 := by
+  have product_pos : 0 < e * H := Rat.mul_pos he hH
+  have determinant : (1 : Rat) * (H + e * H) - H * 1 ≠ 0 := by grind
+  have denominator : (1 : Rat) * sigma + (H + e * H) ≠ 0 := by grind
+  have inverse := TauCeti.moebius_inv_moebius (t := sigma) determinant denominator
+  have forward : ((1 : Rat) * sigma + H) / (1 * sigma + (H + e * H)) = thresh H sigma e := by
+    rw [thresh_eq hH (by grind) he]
+    congr 1 <;> grind
+  rw [forward] at inverse
+  have domain : 1 - thresh H sigma e ≠ 0 := by
+    have := thresh_lt_one hH (by grind : 0 ≤ sigma) he
     grind
-  have h3 : (1 : Rat)
-      - 1 / (1 + e * (H / (H + sigma))) ≠ 0 := by
-    have hlt : 1 / (1 + e * (H / (H + sigma))) < 1 := by
-      rw [div_lt_iff_of_pos (by grind :
-        (0:Rat) < 1 + e * (H / (H + sigma)))]
-      grind
-    grind
-  grind
+  unfold recWidth
+  calc
+    H * (e * thresh H sigma e / (1 - thresh H sigma e) - 1) =
+      ((H + e * H) * thresh H sigma e - H) / (-1 * thresh H sigma e + 1) := by grind
+    _ = sigma := inverse
 
 theorem recWidthLoad_load {H sigma e beta : Rat}
     (hH : 0 < H) (hs : 0 < sigma) (he : 0 < e)
     (hb : 0 < beta) :
     recWidthLoad H e beta (load H sigma e beta)
       = sigma := by
-  unfold recWidthLoad load refIndex excess soft
-  have hsoft : 0 < H / (H + sigma) :=
-    div_pos_of_pos_of_pos hH (by grind)
-  have hex : 0 < e * (H / (H + sigma)) :=
-    Rat.mul_pos he hsoft
-  have h1 : H + sigma ≠ 0 := by grind
-  have h2 : beta * (1 + e * (H / (H + sigma))) - beta
-      ≠ 0 := by
-    have hp : 0 < beta * (e * (H / (H + sigma))) :=
-      Rat.mul_pos hb hex
+  have product_pos : 0 < beta * (e * H) := Rat.mul_pos hb (Rat.mul_pos he hH)
+  have determinant : beta * H - (beta * (H + e * H)) * 1 ≠ 0 := by grind
+  have denominator : (1 : Rat) * sigma + H ≠ 0 := by grind
+  have inverse := TauCeti.moebius_inv_moebius (t := sigma) determinant denominator
+  have forward : (beta * sigma + beta * (H + e * H)) / (1 * sigma + H) = load H sigma e beta := by
+    rw [load_eq hH (by grind)]
+    congr 1 <;> grind
+  rw [forward] at inverse
+  have domain : load H sigma e beta - beta ≠ 0 := by
+    have := beta_lt_load hH (by grind : 0 ≤ sigma) he hb
     grind
-  grind
+  unfold recWidthLoad
+  calc
+    H * (e * beta / (load H sigma e beta - beta) - 1) =
+      (H * load H sigma e beta - beta * (H + e * H)) / (-1 * load H sigma e beta + beta) := by grind
+    _ = sigma := inverse
 
 theorem thresh_recWidth {H e t : Rat} (hH : 0 < H)
     (he : 0 < e) (ht0 : t ≠ 0) (ht1 : t ≠ 1) :
@@ -1293,8 +1189,7 @@ theorem thresh_eq_beta_div_load {H sigma e beta : Rat}
   grind
 
 theorem load_eq_beta_div_thresh {H sigma e beta : Rat}
-    (hH : 0 < H) (hs : 0 ≤ sigma) (he : 0 < e)
-    (_hb : 0 < beta) :
+    (hH : 0 < H) (hs : 0 ≤ sigma) (he : 0 < e) :
     load H sigma e beta
       = beta / thresh H sigma e := by
   unfold load thresh
@@ -1313,7 +1208,6 @@ theorem load_mul_thresh {H sigma e beta : Rat}
   grind
 
 theorem excess_eq_load_div_beta {H sigma e beta : Rat}
-    (_hH : 0 < H) (_hs : 0 ≤ sigma) (_he : 0 < e)
     (hb : 0 < beta) :
     excess H sigma e
       = load H sigma e beta / beta - 1 := by
@@ -1412,7 +1306,7 @@ theorem recWidth_le_of_le_t {H e t1 t2 : Rat}
     (ht2 : t2 < 1) :
     recWidth H e t1 ≤ recWidth H e t2 := by
   by_cases heq : t1 = t2
-  · rw [heq]; grind
+  · rw [heq]
   · have hlt := recWidth_mono_t hH he
       (show t1 < t2 by grind) ht2
     grind
@@ -1591,13 +1485,13 @@ theorem sigma_eq_of_emittedYield_eq {H s1 s2 e beta : Rat}
     at same
   exact sigma_eq_of_yieldF_eq hH hs1 hs2 he hb same
 
-theorem sigma_eq_of_refIndex_eq {H s1 s2 e beta : Rat}
+theorem sigma_eq_of_refIndex_eq {H s1 s2 e : Rat}
     (hH : 0 < H) (hs1 : 0 < s1) (hs2 : 0 < s2)
-    (he : 0 < e) (hb : 0 < beta)
+    (he : 0 < e)
     (h : refIndex H s1 e = refIndex H s2 e) :
     s1 = s2 := by
-  apply sigma_eq_of_load_eq hH hs1 hs2 he hb
-  unfold load
+  apply sigma_eq_of_thresh_eq hH hs1 hs2 he
+  unfold thresh
   rw [h]
 
 theorem sigma_eq_of_margin_eq {H s1 s2 e beta : Rat}
@@ -1760,16 +1654,16 @@ theorem margin_mono_beta {H sigma e b1 b2 : Rat}
   grind
 
 theorem critWidth_mono_H {H1 H2 e beta : Rat}
-    (h : H1 < H2) (he : 0 < e) (hb : 0 < beta)
+    (h : H1 < H2)
     (hb1 : beta < 1) (hsharp : 1 < sharpLoad e beta) :
     critWidth H1 e beta < critWidth H2 e beta := by
-  unfold critWidth
+  rw [critWidth_def, critWidth_def]
   have hpos : 0 < e * beta / (1 - beta) - 1 := by
     have hH1 : (0 : Rat) < 1 := by grind
-    have hp := (critWidth_pos_iff_sharpLoad hH1 he hb
+    have hp := (critWidth_pos_iff_sharpLoad hH1
       hb1).mpr hsharp
-    unfold critWidth at hp
-    grind
+    rw [critWidth_def, Rat.one_mul] at hp
+    exact hp
   exact Rat.mul_lt_mul_of_pos_right h hpos
 
 
@@ -1839,18 +1733,18 @@ theorem threshold_regime_exact {H sigma e beta : Rat}
     ∧ (0 < critWidth H e beta ↔ 1 < sharpLoad e beta)
     ∧ (critWidth H e beta = 0 ↔ sharpLoad e beta = 1)
     ∧ (critWidth H e beta < 0 ↔ sharpLoad e beta < 1) := by
-  exact ⟨load_gt_one_iff_thresh_lt_beta hH (by grind) he hb,
-    load_eq_one_iff_beta_eq_thresh hH (by grind) he hb,
-    load_lt_one_iff_beta_lt_thresh hH (by grind) he hb,
+  exact ⟨load_gt_one_iff_thresh_lt_beta hH (by grind) he,
+    load_eq_one_iff_beta_eq_thresh hH (by grind) he,
+    load_lt_one_iff_beta_lt_thresh hH (by grind) he,
     margin_pos_iff_load,
     yieldF_pos_iff_load hH (by grind) he hb,
     coneSq_lt_one_iff_load hH (by grind) he hb,
-    sigma_lt_critWidth_iff_load hH hs he hb hb1,
-    sigma_eq_critWidth_iff_load hH hs he hb hb1,
-    critWidth_lt_sigma_iff_load hH hs he hb hb1,
-    critWidth_pos_iff_sharpLoad hH he hb hb1,
-    critWidth_eq_zero_iff_sharpLoad hH he hb hb1,
-    critWidth_neg_iff_sharpLoad hH he hb hb1⟩
+    sigma_lt_critWidth_iff_load hH hs hb1,
+    sigma_eq_critWidth_iff_load hH hs hb1,
+    critWidth_lt_sigma_iff_load hH hs hb1,
+    critWidth_pos_iff_sharpLoad hH hb1,
+    critWidth_eq_zero_iff_sharpLoad hH hb1,
+    critWidth_neg_iff_sharpLoad hH hb1⟩
 
 theorem width_elimination_exact {H sigma e beta : Rat}
     (hH : 0 < H) (hs : 0 < sigma)
@@ -1874,7 +1768,7 @@ theorem width_elimination_exact {H sigma e beta : Rat}
     ∧ coneSq H sigma e beta = thresh H sigma e * thresh H sigma e /
       (beta * beta) := by
   exact ⟨rfl, thresh_eq hH (by grind) he,
-    load_eq hH (by grind), excess_eq hH (by grind),
+    load_eq hH (by grind), excess_eq,
     coneSq_add_yieldF,
     coneSq_mul_load_sq hH (by grind) he hb,
     yieldF_eq_factor hH (by grind) he hb,
@@ -1944,23 +1838,11 @@ theorem cross_readout_consistency {H sigma e beta : Rat}
     recWidthLoad_load hH hs he hb,
     recWidth_eq_recWidthLoad hH hs he hb,
     thresh_eq_beta_div_load hH (by grind) he hb,
-    load_eq_beta_div_thresh hH (by grind) he hb,
-    excess_eq_load_div_beta hH (by grind) he hb,
+    load_eq_beta_div_thresh hH (by grind) he,
+    excess_eq_load_div_beta hb,
     coneSq_eq_thresh_form hH (by grind) he hb, ?_, ?_⟩
-  · have hp0 : thresh H sigma e ≠ 0 := by
-      have hp : 0 < thresh H sigma e :=
-        thresh_pos hH (by grind) he
-      grind
-    have hp1 : thresh H sigma e ≠ 1 := by
-      have hp : thresh H sigma e < 1 :=
-        thresh_lt_one hH (by grind) he
-      grind
-    exact thresh_recWidth hH he hp0 hp1
-  · have hne : load H sigma e beta ≠ beta := by
-      have hp : beta < load H sigma e beta :=
-        beta_lt_load hH (by grind) he hb
-      grind
-    exact load_recWidthLoad hH he hb hne
+  · rw [recWidth_thresh hH hs he]
+  · rw [recWidthLoad_load hH hs he hb]
 
 theorem width_identification {H s1 s2 e beta : Rat}
     (hH : 0 < H) (hs1 : 0 < s1)
@@ -1983,7 +1865,7 @@ theorem width_identification {H s1 s2 e beta : Rat}
     fun h => sigma_eq_of_load_eq hH hs1 hs2 he hb h,
     fun h => sigma_eq_of_coneSq_eq hH hs1 hs2 he hb h,
     fun h => sigma_eq_of_yieldF_eq hH hs1 hs2 he hb h,
-    fun h => sigma_eq_of_refIndex_eq hH hs1 hs2 he hb h,
+    fun h => sigma_eq_of_refIndex_eq hH hs1 hs2 he h,
     fun h => sigma_eq_of_margin_eq hH hs1 hs2 he hb h,
     fun h => thresh_mono_sigma hH hs1 he h,
     fun h => load_antitone_sigma hH hs1 he hb h,
@@ -2027,3 +1909,8 @@ theorem monotonicity_exact {H1 H2 sigma e beta : Rat}
     fun e1 e2 he1 hlt =>
       thresh_antitone_e hH1 (by grind) he1 hlt⟩
 
+end
+
+end CherenkovThresholdInterface
+
+end LeanPool

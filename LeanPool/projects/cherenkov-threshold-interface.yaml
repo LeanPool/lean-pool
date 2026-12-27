@@ -14,7 +14,9 @@ summary: >-
   its cumulative emitted yield then stays constant. The increasing bounded
   speed ramp eventually emits, while affine speed-ramp sums are algebraic
   outside the physical speed interval. The project also gives exact threshold
-  and load inversion and interval bounds.
+  and load inversion and interval bounds. A finite-layer equilibrium derives the
+  softened index and characterizes all possible thresholds when each layer has
+  independently bounded residual forcing.
 
 branch: mathematical physics
 
@@ -25,7 +27,7 @@ authors:
   - Kai
 
 source:
-  title: CherenkovThresholdInterface original Lean formalization by Joe Bolle with Kai
+  title: CherenkovThresholdInterface original signed-diagnostic Lean formalization by Joseph Bolle and Kai
   authors:
     - Joseph Bolle
     - Kai
@@ -48,7 +50,11 @@ provenance_evidence: >-
   10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
   MIT, credited distinctly, not a coauthor, no C19 result used;
   The Particle Data Group review gives the conventional optical threshold, cone angle
-  and yield factor in Section 34.7.1. The width-dependent index is the candidate model
+  and yield factor in Section 34.7.1. The pinned Lean source supplies the signed
+  diagnostics. This port adds the dark and emitting cone and yield clauses in
+  cone_yield_exact, positive emitted-yield identification in width_identification,
+  the emitted plateau in ramp_evolution, the fixed-speed emitted sum in
+  accumulation_exact, and the sharp-medium emission clause in the capstone. The width-dependent index is the candidate model
   assumption. The Lean statements use declared inputs and no measured data.
 
 main_declarations:
@@ -72,6 +78,9 @@ main_declarations:
   - LeanPool.CherenkovThresholdInterface.degeneracy_obstruction
   - LeanPool.CherenkovThresholdInterface.falsification_kill_criteria
   - LeanPool.CherenkovThresholdInterface.capstone_cherenkov_threshold_interface
+  - LeanPool.CherenkovThresholdInterface.layer_balance_zero
+  - LeanPool.CherenkovThresholdInterface.layer_excess_range
+  - LeanPool.CherenkovThresholdInterface.layer_threshold_range
 
 main_results:
   - declaration: LeanPool.CherenkovThresholdInterface.profile_exact
@@ -84,8 +93,8 @@ main_results:
       The signed margin, cone and yield diagnostics characterize strict, equality and dark regimes.
   - declaration: LeanPool.CherenkovThresholdInterface.width_elimination_exact
     informal: >-
-      Closed forms eliminate width from threshold, load, excess and margin. The
-      algebraic cone and signed yield are complementary and recover the corresponding load identities.
+      Explicit rational formulas in the width give threshold, load, excess, and
+      margin. The algebraic cone and signed yield are complementary and recover the load identities.
   - declaration: LeanPool.CherenkovThresholdInterface.cone_yield_exact
     informal: >-
       The algebraic cone and signed yield add to one, with exact sign and unit
@@ -106,16 +115,19 @@ main_results:
       load, and the algebraic cone and yield diagnostics.
   - declaration: LeanPool.CherenkovThresholdInterface.interval_readout_bounds
     informal: >-
-      interval threshold readout forces sharp recovered width bounds,
-      exact span, endpoints attained at nonnegative widths.
+      A threshold interval with lower endpoint at least the sharp threshold and
+      upper endpoint strictly below one gives sharp recovered width bounds with
+      an exact span. Both endpoints are attained at nonnegative widths.
   - declaration: LeanPool.CherenkovThresholdInterface.interval_width_bounds
     informal: >-
-      Width intervals bound threshold, load, and the algebraic cone, yield, margin
-      and refractive index between endpoint values.
+      A width interval with a positive lower endpoint bounds threshold, load,
+      algebraic cone, signed yield, margin, and refractive index between the
+      corresponding endpoint values.
   - declaration: LeanPool.CherenkovThresholdInterface.interval_common_width
     informal: >-
-      two systems sharing one width have overlapping recovered intervals
-      containing the width; disjoint intervals impossible.
+      For two systems sharing a positive width, when both upper threshold
+      endpoints are strictly below one, both recovered intervals contain the
+      width and the intervals overlap.
   - declaration: LeanPool.CherenkovThresholdInterface.ramp_evolution
     informal: >-
       The bounded speed ramp eventually emits with a cone. A widening ramp
@@ -129,22 +141,26 @@ main_results:
       accumulation at and below threshold.
   - declaration: LeanPool.CherenkovThresholdInterface.tolerance_attainment
     informal: >-
-      every tolerance attained by wide width for excess, threshold near
-      one, and load near beta; by narrow width for threshold near sharp;
-      by beta ramp steps closing on one.
+      For positive scale, sharp excess, and tolerance and a speed fraction in
+      (0,1), separate positive widths attain the excess, near-one threshold,
+      load, and near-sharp threshold tolerances. The bounded speed ramp also
+      eventually stays within the tolerance of one.
   - declaration: LeanPool.CherenkovThresholdInterface.finite_arrival_obstruction
     informal: >-
-      The listed threshold, load, signed yield and algebraic cone limits are
-      unattained at positive width. The signed margin vanishes at the critical width.
+      At positive width the threshold differs from one and the sharp threshold,
+      the load differs from the speed, and the signed yield differs from the
+      sharp yield. The algebraic cone stays positive. For speed in (0,1) the
+      signed margin vanishes exactly when the positive width is critical.
   - declaration: LeanPool.CherenkovThresholdInterface.driven_attainment
     informal: >-
-      driven threshold, load, margin, and excess targets in their exact
-      ranges attained at a unique positive width.
+      Each threshold, load, margin, or excess target in its stated range is
+      individually attained at a unique positive width.
   - declaration: LeanPool.CherenkovThresholdInterface.width_regimes
     informal: >-
       Zero width gives the sharp formulas. Width equal to the scale halves the
-      excess, and twice the scale reduces it to one third. Critical width gives the
-      threshold diagnostic values.
+      excess, and twice the scale reduces it to one third. When the sharp load
+      is strictly above one, the positive critical width gives the threshold
+      diagnostic values at a speed fraction in (0,1).
   - declaration: LeanPool.CherenkovThresholdInterface.scaling_regimes
     informal: >-
       Joint scaling of scale and width preserves threshold, load, and the algebraic
@@ -163,6 +179,21 @@ main_results:
       is zero with no cone at and below threshold and takes the optical values above it.
       Past critical width the interface can be dark while the sharp medium still emits.
       Both threshold and load readouts recover width.
+  - declaration: LeanPool.CherenkovThresholdInterface.layer_balance_zero
+    informal: >-
+      For positive source scale and nonnegative layer widths, the residual-free
+      scalar equilibrium gives exactly the softened excess at the total width.
+  - declaration: LeanPool.CherenkovThresholdInterface.layer_excess_range
+    informal: >-
+      Independent symmetric layer budgets give a sharp excess interval whose
+      radius is the total budget divided by the source scale plus the total
+      width. Every excess in the interval is realizable.
+  - declaration: LeanPool.CherenkovThresholdInterface.layer_threshold_range
+    informal: >-
+      When the total budget is at most the sharp supply, the bounds on index
+      excess give an exact optical-threshold interval by reciprocal endpoint
+      reversal. Every threshold in the interval is attained by admissible
+      rational residuals, including both endpoints and the zero-budget case.
 
 tags:
   - mathematical-physics

@@ -16,19 +16,26 @@ project:
     its cumulative emitted yield then stays constant. The increasing bounded
     speed ramp eventually emits, while affine speed-ramp sums are algebraic
     outside the physical speed interval. The project also gives exact threshold
-    and load inversion and interval bounds.
+    and load inversion and interval bounds. A finite-layer equilibrium derives the
+    softened index and characterizes all possible thresholds when each layer has
+    independently bounded residual forcing.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
-  - title: "CherenkovThresholdInterface original Lean formalization"
+  - title: "CherenkovThresholdInterface original signed-diagnostic Lean formalization"
     authors: ["Joe Bolle", "Kai"]
     id: "https://github.com/malahydeal/lean-pool/tree/ca4675b6989bc7153ccaf55e56466a9c1d3ef2af/LeanPool/CherenkovThresholdInterface"
     type: "original-proof"
     relationship: "other"
     license: "Apache-2.0"
-    note: "Immutable original Lean source and proof artifact."
+    note: >-
+      Pinned implementation of the signed-diagnostic model. This port adds the
+      dark and emitting cone and yield clauses in cone_yield_exact, positive
+      emitted-yield identification in width_identification, the emitted plateau
+      in ramp_evolution, the fixed-speed emitted sum in accumulation_exact, and
+      the sharp-medium emission clause in capstone_cherenkov_threshold_interface.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -155,6 +162,18 @@ status:
       file: "LeanPool/CherenkovThresholdInterface/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.layer_balance_zero"
+      file: "LeanPool/CherenkovThresholdInterface/LayerBalance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.layer_excess_range"
+      file: "LeanPool/CherenkovThresholdInterface/LayerBalance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CherenkovThresholdInterface.layer_threshold_range"
+      file: "LeanPool/CherenkovThresholdInterface/LayerBalance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
 automation:
   methods:
     - method: "manual"
@@ -178,7 +197,9 @@ fidelity:
     numbers and no invented data. Exact rational arithmetic
     throughout, no root and no floating point. The
     width-softened index excess is the candidate model being
-    tested, not established physics.
+    tested, not established physics. The finite-layer transmission balance
+    and independently bounded residuals are additional model assumptions
+    introduced in this port.
 
 review:
   status: "agent-reviewed"

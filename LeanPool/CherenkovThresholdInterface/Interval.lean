@@ -6,30 +6,37 @@ Authors: Joe Bolle, Kai
 
 module
 public import LeanPool.CherenkovThresholdInterface.Basic
+import Mathlib.Algebra.Order.Field.Rat
+import TauCeti.Algebra.Field.LinearFractional
 
 /-! # Cherenkov threshold interface: intervals
 
-Interval threshold readouts force sharp recovered
-width bounds with endpoints attained and exact span.
-A width interval traps threshold, load, algebraic cone and signed yield
-diagnostics, and margin between endpoint values. Two systems
-sharing one width have overlapping recovered
-intervals; disjoint intervals falsify with errors
-included. Candidate model only; no added numbers.
+A readout interval with lower endpoint at least the sharp threshold and upper
+endpoint below one gives attained width bounds and an exact span. A width interval
+with positive lower endpoint gives bounds on its readouts. Two systems that
+share a width have overlapping recovered intervals when both upper threshold
+endpoints are below one. The span specializes Tau Ceti's linear-fractional
+difference identity.
 -/
 
 namespace LeanPool.CherenkovThresholdInterface
 
 public section
 theorem recWidth_span {H e t1 t2 : Rat}
-    (_hH : 0 < H) (_he : 0 < e)
     (ht1 : t1 < 1) (ht2 : t2 < 1) :
     recWidth H e t2 - recWidth H e t1
       = H * e * (t2 - t1) / ((1 - t1) * (1 - t2)) := by
+  have first_nonzero : (-1 : Rat) * t1 + 1 ≠ 0 := by grind
+  have second_nonzero : (-1 : Rat) * t2 + 1 ≠ 0 := by grind
+  have span := TauCeti.moebius_sub_moebius
+    (a := e) (b := 0) first_nonzero second_nonzero
   unfold recWidth
-  have h1 : (1 : Rat) - t1 ≠ 0 := by grind
-  have h2 : (1 : Rat) - t2 ≠ 0 := by grind
-  grind
+  have simplified : e * t2 / (1 - t2) - e * t1 / (1 - t1) =
+      e * (t2 - t1) / ((1 - t1) * (1 - t2)) := by grind
+  calc
+    H * (e * t2 / (1 - t2) - 1) - H * (e * t1 / (1 - t1) - 1) =
+      H * (e * t2 / (1 - t2) - e * t1 / (1 - t1)) := by grind
+    _ = H * e * (t2 - t1) / ((1 - t1) * (1 - t2)) := by rw [simplified]; grind
 
 theorem recWidth_le_of_le_thresh {H sigma e t : Rat}
     (hH : 0 < H) (hs : 0 < sigma) (he : 0 < e)
@@ -71,7 +78,7 @@ theorem thresh_le_of_le {H s1 s2 e : Rat}
     (h : s1 ≤ s2) :
     thresh H s1 e ≤ thresh H s2 e := by
   by_cases heq : s1 = s2
-  · rw [heq]; grind
+  · rw [heq]
   · have hlt := thresh_mono_sigma hH hs1 he
       (show s1 < s2 by grind)
     grind
@@ -81,7 +88,7 @@ theorem load_le_of_le {H s1 s2 e beta : Rat}
     (hb : 0 < beta) (h : s1 ≤ s2) :
     load H s2 e beta ≤ load H s1 e beta := by
   by_cases heq : s1 = s2
-  · rw [heq]; grind
+  · rw [heq]
   · have hlt := load_antitone_sigma hH hs1 he hb
       (show s1 < s2 by grind)
     grind
@@ -91,7 +98,7 @@ theorem coneSq_le_of_le {H s1 s2 e beta : Rat}
     (hb : 0 < beta) (h : s1 ≤ s2) :
     coneSq H s1 e beta ≤ coneSq H s2 e beta := by
   by_cases heq : s1 = s2
-  · rw [heq]; grind
+  · rw [heq]
   · have hlt := coneSq_mono_sigma hH hs1 he hb
       (show s1 < s2 by grind)
     grind
@@ -101,7 +108,7 @@ theorem yieldF_le_of_le {H s1 s2 e beta : Rat}
     (hb : 0 < beta) (h : s1 ≤ s2) :
     yieldF H s2 e beta ≤ yieldF H s1 e beta := by
   by_cases heq : s1 = s2
-  · rw [heq]; grind
+  · rw [heq]
   · have hlt := yieldF_antitone_sigma hH hs1 he hb
       (show s1 < s2 by grind)
     grind
@@ -111,7 +118,7 @@ theorem margin_le_of_le {H s1 s2 e beta : Rat}
     (hb : 0 < beta) (h : s1 ≤ s2) :
     margin H s2 e beta ≤ margin H s1 e beta := by
   by_cases heq : s1 = s2
-  · rw [heq]; grind
+  · rw [heq]
   · have hlt := margin_antitone_sigma hH hs1 he hb
       (show s1 < s2 by grind)
     grind
@@ -121,7 +128,7 @@ theorem refIndex_le_of_le {H s1 s2 e : Rat}
     (h : s1 ≤ s2) :
     refIndex H s2 e ≤ refIndex H s1 e := by
   by_cases heq : s1 = s2
-  · rw [heq]; grind
+  · rw [heq]
   · have hlt := refIndex_antitone_sigma hH hs1 he
       (show s1 < s2 by grind)
     grind
@@ -135,7 +142,6 @@ theorem interval_load_readout {H sigma e beta L1 L2 : Rat}
   constructor
   · by_cases heq : load H sigma e beta = L2
     · rw [← heq, recWidthLoad_load hH hs he hb]
-      grind
     · have hbeta : beta < load H sigma e beta :=
         beta_lt_load hH (by grind) he hb
       have hlt := recWidthLoad_antitone_L hH he hb
@@ -144,7 +150,6 @@ theorem interval_load_readout {H sigma e beta L1 L2 : Rat}
       grind
   · by_cases heq : L1 = load H sigma e beta
     · rw [heq, recWidthLoad_load hH hs he hb]
-      grind
     · have hlt := recWidthLoad_antitone_L hH he hb
         (show L1 < load H sigma e beta by grind) hL1
       rw [recWidthLoad_load hH hs he hb] at hlt
@@ -174,7 +179,7 @@ theorem interval_readout_bounds {H sigma e t1 t2 : Rat}
     grind
   refine ⟨recWidth_le_of_le_thresh hH hs he h1,
     le_recWidth_of_thresh_le hH hs he h2 ht2,
-    recWidth_span hH he ht1 ht2, ?_, ?_⟩
+    recWidth_span ht1 ht2, ?_, ?_⟩
   · refine ⟨recWidth H e t1,
       recWidth_nonneg_of_sharp_le hH he hsharp ht1,
       ?_, rfl⟩
@@ -197,8 +202,7 @@ theorem interval_readout_bounds {H sigma e t1 t2 : Rat}
 
 theorem interval_width_bounds {H s1 s2 e beta : Rat}
     (hH : 0 < H) (hs1 : 0 < s1)
-    (he : 0 < e) (hb : 0 < beta)
-    (h : s1 ≤ s2) :
+    (he : 0 < e) (hb : 0 < beta) :
     (∀ sigma : Rat, s1 ≤ sigma → sigma ≤ s2 → thresh H s1 e ≤ thresh H
       sigma e
     ∧ thresh H sigma e ≤ thresh H s2 e
@@ -213,9 +217,6 @@ theorem interval_width_bounds {H s1 s2 e beta : Rat}
     ∧ refIndex H s2 e ≤ refIndex H sigma e
     ∧ refIndex H sigma e ≤ refIndex H s1 e) := by
   intro sigma h1 h2
-  have hs2 : 0 < s2 := by
-    have hle := h
-    grind
   have hsig : 0 < sigma := by grind
   exact ⟨thresh_le_of_le hH hs1 he h1,
     thresh_le_of_le hH hsig he h2,
@@ -249,3 +250,8 @@ theorem interval_common_width {H1 H2 sigma e1 e2 t1 t2 u1 u2 : Rat}
   have e4 := le_recWidth_of_thresh_le hH2 hs he2 h4 hu2
   exact ⟨e1, e2, e3, e4, by grind, by grind⟩
 
+end
+
+end CherenkovThresholdInterface
+
+end LeanPool

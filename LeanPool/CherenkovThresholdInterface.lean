@@ -11,6 +11,7 @@ public import LeanPool.CherenkovThresholdInterface.Basic
 public import LeanPool.CherenkovThresholdInterface.Evolution
 public import LeanPool.CherenkovThresholdInterface.Falsification
 public import LeanPool.CherenkovThresholdInterface.Interval
+public import LeanPool.CherenkovThresholdInterface.LayerBalance
 public import LeanPool.CherenkovThresholdInterface.Regimes
 
 /-!
@@ -38,7 +39,18 @@ Main declarations: `LeanPool.CherenkovThresholdInterface.profile_exact`,
   `LeanPool.CherenkovThresholdInterface.scaling_regimes`,
   `LeanPool.CherenkovThresholdInterface.degeneracy_obstruction`,
   `LeanPool.CherenkovThresholdInterface.falsification_kill_criteria`,
-  `LeanPool.CherenkovThresholdInterface.capstone_cherenkov_threshold_interface`
+  `LeanPool.CherenkovThresholdInterface.capstone_cherenkov_threshold_interface`,
+  `LeanPool.CherenkovThresholdInterface.layer_balance_zero`,
+  `LeanPool.CherenkovThresholdInterface.layer_excess_range`,
+  `LeanPool.CherenkovThresholdInterface.layer_threshold_range`
 Tags: mathematical-physics, interface, falsification
 MSC: 78A40
+-/
+
+/-! ## Scope of the source pin
+
+The pinned Lean development proves the signed diagnostics. This port adds the
+physical emission clauses to `cone_yield_exact`, `width_identification`,
+`ramp_evolution`, `accumulation_exact`, and
+`capstone_cherenkov_threshold_interface`.
 -/

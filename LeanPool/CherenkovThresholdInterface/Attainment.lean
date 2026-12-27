@@ -5,7 +5,7 @@ Authors: Joe Bolle, Kai
 -/
 
 module
-public import LeanPool.CherenkovThresholdInterface.Basic
+public import LeanPool.CherenkovThresholdInterface.Interval
 public import LeanPool.CherenkovThresholdInterface.Evolution
 
 /-! # Cherenkov threshold interface: attainment
@@ -14,10 +14,10 @@ Every tolerance is attained: wide width makes the
 excess and the load gap small and the threshold
 close to one; narrow width makes the threshold
 close to the sharp threshold; the beta ramp closes
-on one. At positive width the listed threshold, load, signed yield and
-algebraic cone limits are unattained. Driven
-threshold, load, margin, and excess targets are
-attained uniquely. Candidate model only.
+on one. At positive width the algebraic cone stays positive, and the threshold,
+load, and signed yield differ from the listed comparison values. Each driven
+threshold, load, margin, or excess target in its stated range is individually
+attained at a unique positive width.
 -/
 
 namespace LeanPool.CherenkovThresholdInterface
@@ -27,27 +27,15 @@ theorem exists_excess_lt {H e eps : Rat}
     (hH : 0 < H) (he : 0 < e) (heps : 0 < eps) :
     ∃ sigma : Rat, 0 < sigma
       ∧ excess H sigma e < eps := by
-  refine ⟨H * e / eps + H, ?_, ?_⟩
-  · have hpos : 0 < H * e / eps :=
-      div_pos_of_pos_of_pos (Rat.mul_pos hH he) heps
-    grind
-  · rw [excess_eq hH (by
-      have hpos : 0 < H * e / eps :=
-        div_pos_of_pos_of_pos (Rat.mul_pos hH he) heps
-      grind)]
-    rw [div_lt_iff_of_pos (by
-      have hpos : 0 < H * e / eps :=
-        div_pos_of_pos_of_pos (Rat.mul_pos hH he) heps
-      grind : (0:Rat) < H + (H * e / eps + H))]
-    have h1 : eps ≠ 0 := by grind
-    have hpos : 0 < eps * H := Rat.mul_pos heps hH
-    have key : eps * (H * e / eps) = H * e := by grind
-    have hexp : eps * (H + (H * e / eps + H))
-        = H * e + eps * H + eps * H := by grind
-    rw [hexp]
-    have hcomm : e * H = H * e := Rat.mul_comm e H
-    rw [hcomm]
-    grind
+  have witness_pos : 0 < H * e / eps := div_pos_of_pos_of_pos (Rat.mul_pos hH he) heps
+  have denominator_pos : 0 < H + (H * e / eps + H) := by grind
+  refine ⟨H * e / eps + H, by grind, ?_⟩
+  rw [excess_eq, div_lt_iff_of_pos denominator_pos]
+  have eps_ne : eps ≠ 0 := by grind
+  have product_pos : 0 < eps * H := Rat.mul_pos heps hH
+  have expanded : eps * (H + (H * e / eps + H)) = H * e + eps * H + eps * H := by grind
+  rw [expanded, Rat.mul_comm e H]
+  grind
 
 theorem exists_thresh_close_one {H e eps : Rat}
     (hH : 0 < H) (he : 0 < e) (heps : 0 < eps) :
@@ -121,9 +109,6 @@ theorem thresh_sub_sharp_lt {H sigma e : Rat}
     (Rat.mul_pos (by
       have hp : 0 < e * H := Rat.mul_pos he hH
       grind) (by grind)) hH]
-  have hp1 : 0 < e * H := Rat.mul_pos he hH
-  have hp2 : 0 < sigma * sigma := Rat.mul_pos hs hs
-  have hp3 : 0 < e * sigma := Rat.mul_pos he hs
   have e1 : (e * sigma) * H
       < sigma * ((H + sigma + e * H) * (1 + e)) := by
     have hexp : sigma * ((H + sigma + e * H) * (1 + e))
@@ -137,28 +122,21 @@ theorem thresh_sub_sharp_lt {H sigma e : Rat}
       Rat.mul_pos
         (Rat.mul_pos (Rat.mul_pos hs he) hH) he
     grind
-  grind
+  exact e1
 
 theorem exists_thresh_close_sharp {H e eps : Rat}
     (hH : 0 < H) (he : 0 < e) (heps : 0 < eps) :
     ∃ sigma : Rat, 0 < sigma
       ∧ sharpThresh e < thresh H sigma e
       ∧ thresh H sigma e < sharpThresh e + eps := by
-  refine ⟨H * eps / 2, ?_, ?_, ?_⟩
-  · have hpos : 0 < H * eps := Rat.mul_pos hH heps
-    grind
-  · exact sharpThresh_lt_thresh hH
-      (by have hpos : 0 < H * eps := Rat.mul_pos hH heps
-          grind) he
-  · have hs : 0 < H * eps / 2 := by
-      have hpos : 0 < H * eps := Rat.mul_pos hH heps
-      grind
-    have h := thresh_sub_sharp_lt hH hs he
-    have hdiv : (H * eps / 2) / H = eps / 2 := by
-      have h1 : H ≠ 0 := by grind
-      grind
-    rw [hdiv] at h
-    grind
+  have product_pos : 0 < H * eps := Rat.mul_pos hH heps
+  have witness_pos : 0 < H * eps / 2 := by grind
+  refine ⟨H * eps / 2, witness_pos, sharpThresh_lt_thresh hH witness_pos he, ?_⟩
+  have bound := thresh_sub_sharp_lt hH witness_pos he
+  have scale_ne : H ≠ 0 := by grind
+  have ratio : (H * eps / 2) / H = eps / 2 := by grind
+  rw [ratio] at bound
+  grind
 
 theorem thresh_ne_one {H sigma e : Rat}
     (hH : 0 < H) (hs : 0 ≤ sigma) (he : 0 < e) :
@@ -285,47 +263,21 @@ theorem driven_excess {H e x : Rat} (hH : 0 < H)
       ∧ excess H sigma e = x
       ∧ ∀ s : Rat, 0 < s → excess H s e = x
           → s = sigma := by
-  refine ⟨H * (e / x - 1), ?_, ?_, ?_⟩
-  · have hlt : 1 < e / x := by
-      rw [lt_div_iff_of_pos h1]
-      grind
-    exact Rat.mul_pos hH (by grind)
-  · unfold excess soft
-    have h1x : x ≠ 0 := by grind
-    have h2d : H + H * (e / x - 1) ≠ 0 := by
-      have heq : H + H * (e / x - 1) = H * e / x := by
-        grind
-      rw [heq]
-      intro hzero
-      have h3 := congrArg (fun y => y * x) hzero
-      rw [Rat.div_mul_cancel h1x] at h3
-      have hp : 0 < H * e := Rat.mul_pos hH he
-      grind
+  let width := H * (e / x - 1)
+  have quotient_gt : 1 < e / x := by
+    rw [lt_div_iff_of_pos h1]
     grind
-  · intro s hs hse
-    have e1 : refIndex H s e
-        = refIndex H (H * (e / x - 1)) e := by
-      unfold refIndex
-      rw [hse]
-      unfold excess soft
-      have h1x : x ≠ 0 := by grind
-      have h2d : H + H * (e / x - 1) ≠ 0 := by
-        have heq : H + H * (e / x - 1) = H * e / x := by
-          grind
-        rw [heq]
-        intro hzero
-        have h3 := congrArg (fun y => y * x) hzero
-        rw [Rat.div_mul_cancel h1x] at h3
-        have hp : 0 < H * e := Rat.mul_pos hH he
-        grind
-      grind
-    have hs2 : 0 < H * (e / x - 1) := by
-      have hlt : 1 < e / x := by
-        rw [lt_div_iff_of_pos h1]
-        grind
-      exact Rat.mul_pos hH (by grind)
-    exact sigma_eq_of_refIndex_eq hH hs hs2 he
-      (by grind : (0:Rat) < 1) e1
+  have width_pos : 0 < width := Rat.mul_pos hH (by grind)
+  have readout : excess H width e = x := by
+    rw [excess_eq]
+    have denominator_pos : 0 < H + width := by grind
+    have denominator_ne : H + width ≠ 0 := by grind
+    have target_ne : x ≠ 0 := by grind
+    dsimp [width] at denominator_ne ⊢
+    grind
+  refine ⟨width, width_pos, readout, fun s hs same => ?_⟩
+  apply sigma_eq_of_refIndex_eq hH hs width_pos he
+  rw [refIndex, refIndex, same, readout]
 
 
 /-! ## Main results -/
@@ -350,7 +302,7 @@ theorem tolerance_attainment {H e beta eps : Rat}
     exists_thresh_close_one hH he heps,
     exists_load_close_beta hH he hb hb1 heps,
     exists_thresh_close_sharp hH he heps,
-    exists_betaRamp_close_one hb1 heps⟩
+    exists_betaRamp_close_one heps⟩
 
 theorem finite_arrival_obstruction {H sigma e beta : Rat}
     (hH : 0 < H) (hs : 0 < sigma)
@@ -379,11 +331,11 @@ theorem finite_arrival_obstruction {H sigma e beta : Rat}
     sharpThresh_lt_thresh hH hs he⟩
   constructor
   · intro h
-    exact (sigma_eq_critWidth_iff_load hH hs he hb hb1).mpr
+    exact (sigma_eq_critWidth_iff_load hH hs hb1).mpr
       (margin_eq_zero_iff_load.mp h)
   · intro h
     exact margin_eq_zero_iff_load.mpr
-      ((sigma_eq_critWidth_iff_load hH hs he hb hb1).mp h)
+      ((sigma_eq_critWidth_iff_load hH hs hb1).mp h)
 
 theorem driven_attainment {H e beta t L m x : Rat}
     (hH : 0 < H) (he : 0 < e)
