@@ -7,6 +7,7 @@ module
 
 public import LeanPool.LayerRelations.LayerAlgorithm
 public import LeanPool.LayerRelations.WidthTheorems
+public import LeanPool.LayerRelations.PermGrowth
 
 /-!
 # Periods of coded blocks and exact-length state relations
@@ -17,7 +18,9 @@ Status: verified
 Main declarations: `NP13.classify`, `NP13.exact_permutation`, `NP13.Paper.original`,
   `NP13.measure_spec`, `NP13.analyse`, `NP13.query_bound`, `NP13.at_certificate_iff`,
   `ExactWidth.uniform_shift`, `ExactWidth.onset_bound`, `ExactWidth.tight`,
-  `ExactWidth.cyclic_test`, `ExactWidth.period_120`
+  `ExactWidth.cyclic_test`, `ExactWidth.period_120`, `NP13.weight_dilate`, `NP13.weight_of_blocks`,
+  `NP13.subexponential`, `NP13.layer_subexp_of_blocks`, `NP13.permuted_period`,
+  `NP13.permuted_bound`, `NP13.permuted_subexponential`
 Tags: automata-theory, uniform-substitutions, combinatorics-on-words, periodicity, state-equivalence
 MSC: 68R15, 68Q45, 05C20
 -/

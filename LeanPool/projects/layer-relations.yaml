@@ -6,6 +6,9 @@ summary: For a uniform substitution on n letters, compare the coded blocks of ea
   after every word of a fixed length. A nonempty finite family of edges connecting the states under
   the specified letter action gives a sharp onset bound of m − 2. A binary example on 14 states has
   least positive period 120.
+  A permutation column forces the least positive eventual period to divide its order and gives
+  a subexponential bound on the number of labelled relations. A separate bound assumes a
+  numerical certificate for the least period.
 branch: automata theory
 entry_module: LeanPool.LayerRelations
 authors:
@@ -36,6 +39,13 @@ main_declarations:
 - ExactWidth.tight
 - ExactWidth.cyclic_test
 - ExactWidth.period_120
+- NP13.weight_dilate
+- NP13.weight_of_blocks
+- NP13.subexponential
+- NP13.layer_subexp_of_blocks
+- NP13.permuted_period
+- NP13.permuted_bound
+- NP13.permuted_subexponential
 main_results:
 - declaration: NP13.classify
   informal: For any finite alphabet of size n, common row length k and letter coding, there are s
@@ -106,6 +116,39 @@ main_results:
     and pairwise distinguishable states whose eventual periods are exactly the natural multiples of
     120, including zero. The least positive period is 120.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/176f0ee3dc47337d934a1363215ab21042bfef7d/results/edge-periods/WidthTheorems.lean#L46
+- declaration: NP13.weight_dilate
+  informal: For positive integers a and N, max(1, w(aN)) ≤ a max(1, w(N)). Here w sums Euler's totients
+    of the maximal prime powers in its argument, omitting only a prime power equal to 2.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/752829cd9c26cd2d26ca797dbad7e5b0ee9ed19b/results/layer-checkpoints/CostMul.lean#L85
+- declaration: NP13.weight_of_blocks
+  informal: For n a natural number, a block certificate for P gives w(P) ≤ max(0, n − 1).
+    It requires positive P dividing the lcm of the block multipliers. Each block contributes a positive integer a times
+    the lcm of a finite set of positive orders. The sum of their totients must be at most a positive
+    rank allowance r. The block budget must cover ar and the total budget is at most max(0, n − 1).
+    Empty lcms equal one.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/752829cd9c26cd2d26ca797dbad7e5b0ee9ed19b/results/layer-checkpoints/CostBlocks.lean#L53
+- declaration: NP13.subexponential
+  informal: For every positive integer m and all sufficiently large n, all natural s and positive
+    N with s ≤ max(1, n − 2) binom(n, 2) and w(N) ≤ max(0, n − 1) satisfy (s + N)^m < 2^n.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/752829cd9c26cd2d26ca797dbad7e5b0ee9ed19b/results/layer-checkpoints/Subexp.lean#L19
+- declaration: NP13.layer_subexp_of_blocks
+  informal: For every positive integer m and all sufficiently large alphabet sizes n, any uniform
+    substitution and coding with a block certificate for each least positive eventual period has
+    R^m < 2^n. Here R counts distinct labelled relations from depth zero. Width zero is allowed.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/752829cd9c26cd2d26ca797dbad7e5b0ee9ed19b/results/layer-checkpoints/CostBlocks.lean#L66
+- declaration: NP13.permuted_period
+  informal: Suppose one column of a uniform substitution on n letters is a permutation σ. For any
+    coding, the least positive eventual period P divides the order of σ and w(P) ≤ max(0, n − 1).
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/752829cd9c26cd2d26ca797dbad7e5b0ee9ed19b/results/layer-checkpoints/PermGrowth.lean#L13
+- declaration: NP13.permuted_bound
+  informal: For such a column σ and any coding, the number R of distinct labelled relations is at
+    most max(1, n − 2) binom(n, 2) plus the order of σ.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/752829cd9c26cd2d26ca797dbad7e5b0ee9ed19b/results/layer-checkpoints/PermGrowth.lean#L25
+- declaration: NP13.permuted_subexponential
+  informal: For every positive integer m and all sufficiently large alphabet sizes n, the number
+    R of distinct labelled relations satisfies R^m < 2^n for every uniform substitution with a permutation
+    column and every coding. This bound requires no block certificate.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/752829cd9c26cd2d26ca797dbad7e5b0ee9ed19b/results/layer-checkpoints/PermGrowth.lean#L31
 tags:
 - automata-theory
 - uniform-substitutions
