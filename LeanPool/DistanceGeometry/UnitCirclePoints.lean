@@ -18,8 +18,8 @@ the angles from `b` to `a`, from `c` to `b` and from `a` to `c` have the same si
 (`DistanceGeometry.chordSine_mul_pos_iff`). Conversely, for `‖σ‖ < 1` and `‖w‖ = 1` the cubic
 `z³ - σz² + w (conj σ) z - w` has three different roots, all on the unit circle
 (`DistanceGeometry.exists_unit_roots`): on the circle the equation says that the continuous function
-`3t - 2 arg (1 - conj σ exp (it))` equals `arg w` modulo `2π`, and this function grows by `6π` in one
-turn.
+`3t - 2 arg (1 - conj σ exp (it))` equals `arg w` modulo `2π`, and this function grows by `6π` in
+one turn.
 
 These facts are used in `LeanPool.DistanceGeometry.TriangleFromCenters`.
 -/
@@ -162,8 +162,8 @@ theorem chordSine_mul_pos_iff {a b c : ℂ} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1
 
 /-! ### The cubic whose three roots are on the unit circle -/
 
-/-- For `‖σ‖ < 1` and `‖w‖ = 1` the roots of `z³ - σz² + w (conj σ) z - w` are three different points of the
-unit circle. -/
+/-- For `‖σ‖ < 1` and `‖w‖ = 1` the roots of `z³ - σz² + w (conj σ) z - w` are three different
+points of the unit circle. -/
 theorem exists_unit_roots {σ w : ℂ} (hσ : ‖σ‖ < 1) (hw : ‖w‖ = 1) :
     ∃ a b c : ℂ, ‖a‖ = 1 ∧ ‖b‖ = 1 ∧ ‖c‖ = 1 ∧ a + b + c = σ ∧
       a * b + b * c + c * a = w * conj σ ∧ a * b * c = w := by

@@ -39,6 +39,11 @@ sources:
   relationship: background
   authors:
   - Andrew P. Guinand
+- title: Location of incenters and Fermat points in variable triangles
+  id: https://arxiv.org/abs/math/0002004
+  relationship: background
+  authors:
+  - Anthony Várilly
 related_formalizations:
 - name: lyfar/distance-geometry-lean
   id: https://github.com/lyfar/distance-geometry-lean

@@ -27,7 +27,9 @@ the conditions `2 HI² + IO² < HO² < 2 HI² + 2 IO²`, and adds a third one, w
 * `DistanceGeometry.exists_triangle_iff_mem_orthocentroidal`: the same condition as a place for `I`,
   the inside of the circle on the diameter from the centroid to the orthocenter, without the
   nine-point center. This is the theorem of A. P. Guinand ("Euler lines, tritangent centers, and
-  their triangles", Amer. Math. Monthly 91 (1984), 290-300) with its converse.
+  their triangles", Amer. Math. Monthly 91 (1984), 290-300) with its converse; A. Várilly
+  ("Location of incenters and Fermat points in variable triangles", Math. Mag. 74 (2001), 123-129)
+  shows by another way that every such point is taken once.
 
 ## The proof
 
