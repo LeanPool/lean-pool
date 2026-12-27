@@ -1,0 +1,183 @@
+slug: boundary-correction
+
+title: "Boundary correction in a density-balance test: correction-term sign, magnitude, vanishing, crossing and dominance regimes, reported-route arithmetic, and anti-fitting"
+
+summary: >-
+  Exact rational characterization of a breakup-bond boundary correction
+  corrected s0 w c = s0 - c*w in a declared density-balance test with target
+  S_c = 190 (S_c = 2*Q1/sum4) and signed miss s - 190. Candidate coefficient
+  3/361 by both declared routes (sixth-moment diagonal excess (1/2)*6/361
+  and xi route (6/19)/38), breakup factor 358/361. Correction sign is
+  opposite c*w in all quadrants, magnitude enclosures are sharp with
+  attained endpoints, the term vanishes iff coefficient or weight vanishes,
+  the coefficient-interval image is exact with no slack, balance has a
+  unique crossing coefficient, fraction t of crossing leaves exactly (1-t)
+  of the signed miss with dominance past t = 2, and breakup-only differs
+  from global rescaling by exactly c*(s0-w). The five reported route values
+  (gravity 152.144241, twist 190.333170, boundary 189.999213114462, angle
+  190.0049361735, combined 189.6717812819) enter as declared reported
+  decimals, not recomputed lattice sums: they order gravity < combined <
+  boundary < 190 < angle < twist, none is exact, the boundary signed miss is
+  under 1/1000 in magnitude and more than 6 times closer than the angle
+  route and 400 times closer than twist, and the two single corrections
+  nearly add (interaction in (0, 1/1000)) so combining them overshoots.
+  Anti-fitting is a theorem: some coefficient always lands exactly on
+  balance, so balance by coefficient choice is no evidence; the exact
+  tolerance interval for the coefficient has width 2*eps/w. Distinct from
+  BounceInterface (PR 1586) and ColdFrontMeasured (PR 1597): no reflection
+  coefficient, impedance ratio, cold front, or attenuation load appears
+  here. C19 lattice foundation is Greg D. Partin's construction, credited
+  distinctly; no derivation from C19 dynamics is claimed, and the action
+  variation forcing 3/361 before the readout is computed remains open.
+  Candidate model only.
+
+branch: mathematical physics
+
+entry_module: LeanPool.BoundaryCorrection.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: BoundaryCorrection original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean formalization by Joe Bolle with Kai (AI);
+  Joe Bolle directed the research, selected the model, and
+  is responsible for the submission. This Apache-2.0 Lean
+  source is distinct from the CC BY 4.0 Zenodo background
+  records 10.5281/zenodo.24760586 (boundary correction test)
+  and 10.5281/zenodo.24525538 (main paper) by Joseph Bolle,
+  cited in formalization.yaml. The C19 lattice foundation
+  is Greg D. Partin's work, credited distinctly there and
+  in the module docs; Partin is not a coauthor of this
+  project.
+
+main_declarations:
+  - LeanPool.BoundaryCorrection.coeff_two_routes
+  - LeanPool.BoundaryCorrection.corrected_miss_eq
+  - LeanPool.BoundaryCorrection.correction_sign
+  - LeanPool.BoundaryCorrection.correction_vanishes_iff
+  - LeanPool.BoundaryCorrection.corrected_image_exact
+  - LeanPool.BoundaryCorrection.crossing_unique
+  - LeanPool.BoundaryCorrection.fractional_regimes
+  - LeanPool.BoundaryCorrection.dominance_threshold
+  - LeanPool.BoundaryCorrection.breakup_vs_global
+  - LeanPool.BoundaryCorrection.reported_ordering
+  - LeanPool.BoundaryCorrection.reported_boundary_closest
+  - LeanPool.BoundaryCorrection.interaction_small
+  - LeanPool.BoundaryCorrection.no_route_exact
+  - LeanPool.BoundaryCorrection.fitting_always_possible
+  - LeanPool.BoundaryCorrection.tolerance_interval_iff
+  - LeanPool.BoundaryCorrection.capstone_boundary_correction
+
+main_results:
+  - declaration: LeanPool.BoundaryCorrection.coeff_two_routes
+    informal: >-
+      Both declared routes give coefficient 3/361 (sixth-moment excess
+      (1/2)*6/361 and xi route (6/19)/38), breakup factor 358/361 in
+      (99/100, 1), coefficient positive and below 1/100.
+  - declaration: LeanPool.BoundaryCorrection.corrected_miss_eq
+    informal: >-
+      Signed miss after correction is the signed miss before minus c*w,
+      exactly; every sign, magnitude, vanishing, and dominance statement
+      reads off this identity.
+  - declaration: LeanPool.BoundaryCorrection.correction_sign
+    informal: >-
+      Signed correction sign in all four quadrants: positive coefficient and
+      positive breakup weight give a negative (downward) correction;
+      flipping either sign flips it.
+  - declaration: LeanPool.BoundaryCorrection.correction_vanishes_iff
+    informal: >-
+      The correction term vanishes iff the coefficient or the breakup weight
+      vanishes; no other cancellation is possible.
+  - declaration: LeanPool.BoundaryCorrection.corrected_image_exact
+    informal: >-
+      Coefficient-interval image is exact: every readout between the
+      endpoint values is attained at some coefficient in the interval, so
+      the enclosure carries no slack.
+  - declaration: LeanPool.BoundaryCorrection.crossing_unique
+    informal: >-
+      Exactly one coefficient balances a given readout at a given nonzero
+      weight: the crossing coefficient (s0-190)/w.
+  - declaration: LeanPool.BoundaryCorrection.fractional_regimes
+    informal: >-
+      Applying fraction t of the crossing coefficient leaves (1-t) of the
+      signed miss: undershoot below t=1, balance at t=1, flipped-but-shrunk
+      in (1,2), equal flip at t=2, dominance past t=2.
+  - declaration: LeanPool.BoundaryCorrection.dominance_threshold
+    informal: >-
+      The flipped corrected miss exceeds the original miss in magnitude iff
+      the coefficient exceeds twice the crossing coefficient; equality at
+      exactly twice.
+  - declaration: LeanPool.BoundaryCorrection.breakup_vs_global
+    informal: >-
+      Breakup-only and global corrections differ by exactly c*(s0-w) and
+      agree iff c=0 or w=s0; the reported value is not a global rescaling.
+  - declaration: LeanPool.BoundaryCorrection.reported_ordering
+    informal: >-
+      Reported ordering gravity < combined < boundary < 190 < angle < twist,
+      boundary within 1/1000 below balance, angle within 5/1000 above, twist
+      above by more than 333/1000. Reported decimals as declared inputs.
+  - declaration: LeanPool.BoundaryCorrection.reported_boundary_closest
+    informal: >-
+      Boundary route is closest reported route: miss magnitude under 1/1000,
+      angle miss more than 6 times larger, twist and combined more than 400
+      times, gravity more than 40000 times.
+  - declaration: LeanPool.BoundaryCorrection.interaction_small
+    informal: >-
+      Near-additivity: combined move differs from the sum of the two single
+      moves by an interaction term in (0, 1/1000), so applying both counts
+      nearly the same move twice and overshoots.
+  - declaration: LeanPool.BoundaryCorrection.no_route_exact
+    informal: >-
+      No reported route is exact: all five reported values differ from
+      balance, gravity/boundary/combined below and twist/angle above,
+      signed.
+  - declaration: LeanPool.BoundaryCorrection.fitting_always_possible
+    informal: >-
+      Anti-fitting: for every readout and nonzero weight some coefficient
+      lands exactly on balance, so balance achieved by choosing the
+      coefficient is evidence for nothing.
+  - declaration: LeanPool.BoundaryCorrection.tolerance_interval_iff
+    informal: >-
+      Exact tolerance interval: corrected signed miss in [-eps, eps] iff
+      coefficient in [(miss s0 - eps)/w, (miss s0 + eps)/w], width exactly
+      2*eps/w.
+  - declaration: LeanPool.BoundaryCorrection.capstone_boundary_correction
+    informal: >-
+      Capstone combining coefficient routes, vanishing, anti-fitting,
+      reported ordering and closeness, non-exactness, and near-additivity.
+      Candidate only; action variation forcing 3/361 remains open.
+
+# Overlap note: BounceInterface (PR 1586) proves the sharp-interface
+# reflection law, stacks, lattice flux, cold-front boxes, and boundary
+# scatter attenuation; ColdFrontMeasured (PR 1597) proves measurement
+# theory for that law. This project proves neither and contains no
+# reflection coefficient, impedance ratio, cold front, or attenuation
+# load: its subject is the correction term in a density-balance test,
+# its crossing/dominance regimes, the reported-route arithmetic, and
+# anti-fitting. Credits: C19 foundation Greg D. Partin (c19-core,
+# Apache-2.0); background records Joseph Bolle, Zenodo
+# 10.5281/zenodo.24760586 and 10.5281/zenodo.24525538, CC BY 4.0,
+# distinct from this Apache-2.0 Lean source.
+tags:
+  - mathematical-physics
+  - lattice
+  - identifiability
+  - falsification
+
+msc:
+  - 82B20
+  - 81Q05
