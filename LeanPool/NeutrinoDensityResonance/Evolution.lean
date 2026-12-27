@@ -1,11 +1,14 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
 public import LeanPool.NeutrinoDensityResonance.Basic
+
+public import LeanPool.PreparedStability.Dynamics
 
 /-! # Specified evolutions: density ramp, population
 jump, width growth
@@ -162,9 +165,17 @@ theorem popStep_eq (J p : Rat) :
     popStep J p = (1 - 2 * J) * p + J := by
   unfold popStep; grind
 
+/-- A population and its complement follow the two-sector relaxation step. -/
+theorem popStep_relax (J p : Rat) :
+    (popStep J p, 1 - popStep J p) = PreparedStability.relaxStep (2 * J) p (1 - p) := by
+  unfold popStep PreparedStability.relaxStep
+  apply Prod.ext <;> grind
+
 theorem popStep_offset (J p : Rat) :
     popStep J p - 1 / 2 = (1 - 2 * J) * (p - 1 / 2) := by
-  unfold popStep; grind
+  have difference := PreparedStability.relaxStep_diff (2 * J) p (1 - p)
+  rw [← popStep_relax] at difference
+  grind
 
 theorem popStep_complement (J p : Rat) :
     1 - popStep J p = popStep J (1 - p) := by

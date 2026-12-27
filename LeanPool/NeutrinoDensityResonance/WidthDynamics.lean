@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -10,79 +11,22 @@ public import LeanPool.NeutrinoDensityResonance.Basic
 public import LeanPool.NeutrinoDensityResonance.Evolution
 public import LeanPool.NeutrinoDensityResonance.Regimes
 
-/-! # Width-constrained jump dynamics and physical scope
+import LeanPool.PreparedStability.Dynamics
 
-Candidate model only. Claims only what Lean proves.
-No added numbers: every quantity is a declared input.
+/-!
+# Width-dependent population dynamics
 
-Reviewer tie-in: `jumpBound` on its own is only a
-score, `1 / (1 + gamma)`. This module ties the width
-law to the population dynamics by specifying the
-admissible jump fraction as half that score,
-`widthJump = jumpBound gamma / 2`. Half is forced by
-the dynamics, not chosen for looks: the population
-step `popStep J p = p + J * (1 - 2 * p)` keeps a
-population fraction inside the unit interval exactly
-in the admissible range `0 ≤ J ≤ 1 / 2`, and the
-width law lands strictly inside that range at every
-positive width. The resulting evolution is a genuine
-dynamics: closed form, complement conservation,
-offset shrinking by the exact factor
-`gamma / (1 + gamma)`, tolerance attainment, no exact
-finite arrival, and wider interface strictly smaller
-jump fraction with strictly slower offset decay.
-At and past the threshold width the jump fraction is
-at most one quarter, exactly.
+The model selects half the reciprocal width score as its jump fraction. For a fixed
+positive width, this choice gives an exact positive contraction factor. When the width
+varies between the adiabatic threshold and a finite ceiling, the jump at that ceiling
+controls a uniform geometric error bound. Populations that start in the unit interval
+stay there and eventually remain within every positive tolerance of the equal split.
 
-The pair form is the proportional-transfer relaxation
-of PreparedStability: one step on the pair
-`(p, 1 - p)` is
-`(p - t * ((p - (1 - p)) / 2), (1 - p) + t * ((p - (1 - p)) / 2))`
-with transfer factor `t = 2 * J`, sum conserved and
-difference multiplied by `1 - t`. That identification
-is proved here in the same formula. It is stated
-locally rather than imported, because
-PreparedStability is not yet merged into the pool and
-importing it would stack this project on an unmerged
-one; when it lands, this pair step is its
-`relaxStep (2 * J)` restricted to complementary
-populations.
-
-Physical-input scope is also proved, not just noted.
-The signed cosine readout needs a supplied positive
-rational gap whose square is the gap squared; with a
-negative supplied gap the sign flips, so positivity
-is load-bearing, and existence of a rational gap is
-a hypothesis, not a theorem of this package.
-Density recovery from a potential needs a known
-nonzero coupling: at zero coupling distinct densities
-give the same potential. The driven jump formula is
-pure algebra and unrestricted: driving `p = 1 / 4` to
-target `1` in one step requires `J = 3 / 2`, outside
-the admissible range; admissibility holds exactly
-when the target lies between the start and the equal
-split. The ramp bracket can overshoot below zero
-potential when the step exceeds the current
-potential, so a physical ramp needs that extra
-hypothesis. The antineutrino obstruction is scoped
-to positive vacuum term and positive matter
-potential: at negative vacuum term the antineutrino
-channel resonates exactly, so the sign hypotheses
-are sharp.
-
-Conventional relations credited directly: the
-two-flavor matter mixing relations used in Basic
-(detuning, gap squared, effective mixing squared,
-matter potential proportional to density, opposite
-sign for antineutrinos) are the standard MSW
-relations as summarized in the Particle Data Group
-review of neutrino oscillations. They are credited
-as conventional physics, not claimed as new. The
-width adiabaticity law, the jump score, its halving
-into an admissible jump fraction, the ramp, and the
-population step are separate candidate model
-assumptions being tested, not conventional results
-and not a derived Landau-Zener probability. -/
+The population and its complement follow PreparedStability's proportional-transfer
+relaxation at twice the jump fraction. Section 14.5 of the Particle Data Group's
+neutrino review supplies the conventional matter-potential sign and mixing relations.
+The width law and jump rule define the candidate population model.
+-/
 
 namespace LeanPool.NeutrinoDensityResonance
 
@@ -192,24 +136,26 @@ theorem popIter_mem_unit {J p0 : Rat}
     rw [popIter_succ]
     exact popStep_mem_unit hJ0 hJ1 ih.1 ih.2
 
+/-- At twice the jump fraction, the pooled relaxation acts on the complementary pair. -/
+theorem pairPopStep_relax (J p : Rat) :
+    pairPopStep J p = PreparedStability.relaxStep (2 * J) p (1 - p) := by
+  rw [← popStep_relax, pairPopStep, popStep_complement]
+
 theorem pairPopStep_relax_form (J p : Rat) :
     pairPopStep J p
       = (p - (2 * J) * ((p - (1 - p)) / 2),
-          (1 - p) + (2 * J) * ((p - (1 - p)) / 2)) := by
-  unfold pairPopStep popStep
-  congr 1 <;> grind
+          (1 - p) + (2 * J) * ((p - (1 - p)) / 2)) :=
+  pairPopStep_relax J p
 
 theorem pairPopStep_sum (J p : Rat) :
     (pairPopStep J p).1 + (pairPopStep J p).2 = 1 := by
-  unfold pairPopStep
-  have h := popStep_complement J p
+  rw [pairPopStep_relax, PreparedStability.relaxStep_sum]
   grind
 
 theorem pairPopStep_diff (J p : Rat) :
     (pairPopStep J p).1 - (pairPopStep J p).2
       = (1 - 2 * J) * (p - (1 - p)) := by
-  unfold pairPopStep popStep
-  grind
+  rw [pairPopStep_relax, PreparedStability.relaxStep_diff]
 
 theorem driven_jump_example :
     (1 - 1 / 4 : Rat) / (1 - 2 * (1 / 4)) = 3 / 2 := by
@@ -384,3 +330,132 @@ theorem physical_input_scope {D c s k A gap p target A0 d
     fun A' hA' hvac => anti_resonates_of_neg_vacuum
       hA' hvac,
     fun A' hA' => anti_no_resonance hD hc hA'⟩
+/-- Apply the width-dependent jump at the current step of the supplied profile. -/
+@[expose] def widthPopulation (D s delta : Rat) (width : Nat → Rat) (p0 : Rat) :
+    Nat → Rat
+  | 0 => p0
+  | n + 1 => popStep (widthJump D s (width n) delta) (widthPopulation D s delta width p0 n)
+
+/-- Bounded widths above the threshold give a positive floor and a
+no-overshoot upper bound on the actual jump fraction. -/
+theorem width_jump_bounds {D s delta sigma ceiling : Rat}
+    (splitting : 0 < D) (mixing : 0 < s) (change_pos : 0 < delta)
+    (threshold : sigmaStar D s delta ≤ sigma) (bounded : sigma ≤ ceiling) :
+    0 < widthJump D s ceiling delta ∧
+      widthJump D s ceiling delta ≤ widthJump D s sigma delta ∧
+      widthJump D s sigma delta ≤ 1 / 4 := by
+  have threshold_pos := sigmaStar_pos splitting mixing change_pos
+  have sigma_pos : 0 < sigma := by grind
+  have ceiling_pos : 0 < ceiling := by grind
+  refine ⟨widthJump_pos splitting mixing ceiling_pos change_pos, ?_,
+    (widthJump_le_quarter_iff splitting mixing sigma_pos change_pos).mpr threshold⟩
+  by_cases equal : sigma = ceiling
+  · rw [equal]
+    exact Rat.le_refl
+  · exact Rat.le_of_lt
+      (widthJump_antitone_sigma splitting mixing sigma_pos change_pos (by grind))
+
+private theorem width_population_offset_step {D s delta ceiling : Rat} {width : Nat → Rat}
+    {p0 : Rat} (splitting : 0 < D) (mixing : 0 < s) (change_pos : 0 < delta)
+    (lower : ∀ n, sigmaStar D s delta ≤ width n) (upper : ∀ n, width n ≤ ceiling)
+    (n : Nat) :
+    absR (widthPopulation D s delta width p0 (n + 1) - 1 / 2) ≤
+      (1 - 2 * widthJump D s ceiling delta) *
+        absR (widthPopulation D s delta width p0 n - 1 / 2) := by
+  obtain ⟨_, jump_floor, jump_quarter⟩ :=
+    width_jump_bounds splitting mixing change_pos (lower n) (upper n)
+  rw [widthPopulation, popStep_offset, absR_mul, absR_of_nonneg (by grind : 0 ≤
+    1 - 2 * widthJump D s (width n) delta)]
+  exact Rat.mul_le_mul_of_nonneg_right (by grind) (absR_nonneg _)
+
+/-- Away from the equal split, every width-constrained step strictly lowers
+the population error. -/
+theorem width_population_strict_decay {D s delta ceiling p0 : Rat} {width : Nat → Rat}
+    (splitting : 0 < D) (mixing : 0 < s) (change_pos : 0 < delta)
+    (lower : ∀ n, sigmaStar D s delta ≤ width n) (upper : ∀ n, width n ≤ ceiling)
+    (n : Nat) (off_split : widthPopulation D s delta width p0 n ≠ 1 / 2) :
+    absR (widthPopulation D s delta width p0 (n + 1) - 1 / 2) <
+      absR (widthPopulation D s delta width p0 n - 1 / 2) := by
+  have jump_pos := (width_jump_bounds splitting mixing change_pos (lower 0) (upper 0)).1
+  have positive : 0 < absR (widthPopulation D s delta width p0 n - 1 / 2) := by
+    have nonneg := absR_nonneg (widthPopulation D s delta width p0 n - 1 / 2)
+    have nonzero : absR (widthPopulation D s delta width p0 n - 1 / 2) ≠ 0 := by
+      intro zero
+      have := absR_eq_zero.mp zero
+      grind
+    grind
+  have factor_lt : 1 - 2 * widthJump D s ceiling delta < 1 := by grind
+  have strict := (Rat.mul_lt_mul_right positive).mpr factor_lt
+  rw [Rat.one_mul] at strict
+  have next := width_population_offset_step (p0 := p0) splitting mixing change_pos lower upper n
+  grind
+
+/-- The population's distance to the equal split obeys a uniform geometric
+bound determined by the ceiling on the interface width. -/
+theorem width_population_geometric_decay {D s delta ceiling : Rat} {width : Nat → Rat} (p0 : Rat)
+    (splitting : 0 < D) (mixing : 0 < s) (change_pos : 0 < delta)
+    (lower : ∀ n, sigmaStar D s delta ≤ width n) (upper : ∀ n, width n ≤ ceiling) (n : Nat) :
+    absR (widthPopulation D s delta width p0 n - 1 / 2) ≤
+      powR (1 - 2 * widthJump D s ceiling delta) n * absR (p0 - 1 / 2) := by
+  have bounds := width_jump_bounds splitting mixing change_pos (lower 0) (upper 0)
+  have rate_nonneg : 0 ≤ 1 - 2 * widthJump D s ceiling delta := by grind
+  induction n with
+  | zero =>
+    rw [widthPopulation, powR_zero, Rat.one_mul]
+    exact Rat.le_refl
+  | succ n ih =>
+    have step := width_population_offset_step (p0 := p0) splitting mixing change_pos lower upper n
+    rw [powR_succ, Rat.mul_assoc]
+    exact Rat.le_trans step (Rat.mul_le_mul_of_nonneg_left ih rate_nonneg)
+
+/-- The width-dependent trajectory stays in the population interval and
+eventually remains within every positive tolerance of the equal split. -/
+theorem width_population_physical_convergence {D s delta ceiling p0 : Rat} {width : Nat → Rat}
+    (splitting : 0 < D) (mixing : 0 < s) (change_pos : 0 < delta)
+    (lower : ∀ n, sigmaStar D s delta ≤ width n) (upper : ∀ n, width n ≤ ceiling)
+    (initial_nonneg : 0 ≤ p0) (initial_le_one : p0 ≤ 1) :
+    (∀ n, 0 ≤ widthPopulation D s delta width p0 n ∧ widthPopulation D s delta width p0 n ≤ 1) ∧
+      (∀ tolerance : Rat, 0 < tolerance → ∃ start : Nat, ∀ n, start ≤ n →
+        absR (widthPopulation D s delta width p0 n - 1 / 2) < tolerance) := by
+  constructor
+  · intro n
+    induction n with
+    | zero => exact ⟨initial_nonneg, initial_le_one⟩
+    | succ n ih =>
+      have bounds := width_jump_bounds splitting mixing change_pos (lower n) (upper n)
+      exact popStep_mem_unit (by grind) (by grind) ih.1 ih.2
+  · intro tolerance tolerance_pos
+    let rate := 1 - 2 * widthJump D s ceiling delta
+    have bounds := width_jump_bounds splitting mixing change_pos (lower 0) (upper 0)
+    have rate_nonneg : 0 ≤ rate := by dsimp [rate]; grind
+    have rate_lt_one : rate < 1 := by dsimp [rate]; grind
+    obtain ⟨start, enough⟩ := powR_tendsto_zero rate_nonneg rate_lt_one tolerance_pos
+    have initial_error : absR (p0 - 1 / 2) ≤ 1 := by
+      by_cases above : 0 ≤ p0 - 1 / 2
+      · rw [absR_of_nonneg above]
+        grind
+      · rw [absR_of_nonpos (by grind)]
+        grind
+    have first := width_population_geometric_decay p0 splitting mixing change_pos lower upper start
+    have first_lt : absR (widthPopulation D s delta width p0 start - 1 / 2) < tolerance := by
+      have product := Rat.mul_le_mul_of_nonneg_left initial_error (powR_nonneg rate_nonneg start)
+      rw [Rat.mul_one] at product
+      have bounded := Rat.le_trans first product
+      grind
+    refine ⟨start, fun n after => ?_⟩
+    obtain ⟨extra, rfl⟩ := Nat.exists_eq_add_of_le after
+    induction extra with
+    | zero => simpa only [Nat.add_zero] using first_lt
+    | succ extra ih =>
+      rw [Nat.add_succ]
+      have next := width_population_offset_step (p0 := p0) splitting mixing change_pos lower upper
+        (start + extra)
+      have shrinks := Rat.mul_le_mul_of_nonneg_right (Rat.le_of_lt rate_lt_one)
+        (absR_nonneg (widthPopulation D s delta width p0 (start + extra) - 1 / 2))
+      rw [Rat.one_mul] at shrinks
+      have bounded := Rat.le_trans next shrinks
+      grind
+
+end
+
+end LeanPool.NeutrinoDensityResonance

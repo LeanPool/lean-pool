@@ -3,33 +3,15 @@ slug: neutrino-density-resonance
 title: "Neutrino density resonance: maximal mixing at exact density, antineutrino sign obstruction, interface width adiabatic threshold"
 
 summary: >-
-  Exact rational candidate formalization. Declared inputs
-  only; no added numbers and no invented data. A neutrino
-  crossing matter runs on Joe Bolle's density and width
-  spine: matter potential proportional to density detunes
-  against a declared vacuum term, mixing is maximal and the
-  gap at its floor exactly at the resonance density that
-  falls out of the known MSW relations, symmetric on both
-  sides so mixing alone cannot resolve the side.
-  Antineutrinos carry the opposite sign and never resonate
-  at positive vacuum term. Candidate interface width governs
-  adiabaticity through the exact threshold width sigmaStar;
-  wider is strictly more adiabatic with strictly smaller
-  jump score, specified at half value as the admissible
-  jump fraction in the population dynamics (pair form is
-  PreparedStability proportional-transfer relaxation,
-  stated locally pending its merge). Conventional
-  two-flavor MSW relations credited to the Particle Data
-  Group review; width and jump rules are separate
-  candidate assumptions. Density ramp, population jump, and width
-  growth evolutions are specified with closed forms,
-  conservation, crossing and tolerance attainment, driven
-  attainment, and finite-arrival obstruction. Physical
-  realization of the width law remains open and is not
-  claimed. C19 foundation is Greg D. Partin's construction,
-  credited distinctly, not a coauthor, no C19 result used.
-  Candidate model only; physical realization of the width
-  law remains open.
+  Exact rational matter-mixing relations and a candidate population model. With positive vacuum
+  term and positive matter potential, reversing the matter-potential sign prevents antineutrino
+  resonance. Signed cosine recovers potential given a positive rational gap with the prescribed
+  square. Density recovery also requires known nonzero coupling. The algebraic ramp can
+  overshoot and the unrestricted driven jump can leave the admissible interval. The model
+  selects half the width score as the jump. Fixed positive width gives exact contraction. Widths
+  varying between the threshold and a finite ceiling preserve populations in the unit interval
+  and give uniform geometric convergence. The Particle Data Group supplies the conventional
+  matter-mixing relations.
 
 branch: mathematical physics
 
@@ -44,12 +26,13 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/0f1b550b4cc4ceefa64ffa3be54352655814b4fc/LeanPool/NeutrinoDensityResonance
   github_repo: malahydeal/lean-pool
   branch: malahydeal/neutrino-density-resonance
-  commit: 0f1b550
+  commit: 0f1b550b4cc4ceefa64ffa3be54352655814b4fc
   license: Apache-2.0
 
+license: Apache-2.0
 status: verified
 
 provenance: AI
@@ -87,6 +70,12 @@ main_declarations:
   - LeanPool.NeutrinoDensityResonance.width_constrained_jump_dynamics
   - LeanPool.NeutrinoDensityResonance.pair_relaxation_identification
   - LeanPool.NeutrinoDensityResonance.physical_input_scope
+  - LeanPool.NeutrinoDensityResonance.ramp_crossing_nonnegative
+  - LeanPool.NeutrinoDensityResonance.matter_density_from_signed_cosine
+  - LeanPool.NeutrinoDensityResonance.width_jump_bounds
+  - LeanPool.NeutrinoDensityResonance.width_population_strict_decay
+  - LeanPool.NeutrinoDensityResonance.width_population_geometric_decay
+  - LeanPool.NeutrinoDensityResonance.width_population_physical_convergence
 
 main_results:
   - declaration: LeanPool.NeutrinoDensityResonance.known_msw_relations
@@ -120,13 +109,15 @@ main_results:
       count and strictly rising, jump bound strictly falling.
   - declaration: LeanPool.NeutrinoDensityResonance.resonance_crossing_attainment
     informal: >-
-      Ramp from above crosses resonance in finite steps with a
-      bracketed sign change; exact resonance iff drop is whole
-      steps; exact hit gives maximal mixing.
+      A positive downward step gives a finite algebraic crossing from above resonance. The
+      bracket can overshoot to negative potential. An exact hit occurs exactly when the drop is
+      a whole number of steps and gives maximal mixing.
   - declaration: LeanPool.NeutrinoDensityResonance.driven_attainment
     informal: >-
-      Driven targets attained uniquely in one step: ramp step,
-      resonance density, threshold width, and jump fraction.
+      The ramp step, resonant density, and threshold width have unique rational solutions under
+      their stated hypotheses. The jump solution is algebraic and may be outside the admissible
+      interval. From a start below one half, it is admissible exactly for targets between the
+      initial population and one half.
   - declaration: LeanPool.NeutrinoDensityResonance.survival_attainment
     informal: >-
       Population offset attains every tolerance and strictly
@@ -134,9 +125,8 @@ main_results:
       steps from off split.
   - declaration: LeanPool.NeutrinoDensityResonance.antineutrino_sign_obstruction
     informal: >-
-      Antineutrino sign obstruction: opposite potential never
-      resonates at positive vacuum term, gap larger, mixing
-      smaller than neutrino channel.
+      With positive vacuum scale, mixing parameters, and matter potential, reversing the
+      potential sign prevents resonance, increases the squared gap, and reduces mixing.
   - declaration: LeanPool.NeutrinoDensityResonance.resonance_side_obstruction
     informal: >-
       Side obstruction: mirror potentials share mixing and gap,
@@ -144,9 +134,8 @@ main_results:
       recovers the potential on both sides.
   - declaration: LeanPool.NeutrinoDensityResonance.density_identification_from_cos
     informal: >-
-      Signed cosine readout resolves the side and recovers the
-      potential exactly; its square is the complementary mixing
-      squared.
+      Given a positive rational gap with the prescribed square, signed cosine resolves the side
+      and recovers the potential. Its square gives the complementary mixing readout.
   - declaration: LeanPool.NeutrinoDensityResonance.width_comparison
     informal: >-
       Wider interface strictly more adiabatic with strictly
@@ -161,36 +150,55 @@ main_results:
       side recovery from mixing.
   - declaration: LeanPool.NeutrinoDensityResonance.capstone_neutrino_density_resonance
     informal: >-
-      Capstone: resonance maximal at exact density, ramp crosses
-      in finite steps, antineutrinos never resonate, survival
-      attains tolerance never exact, width threshold exact, side
-      needs a resolving datum. Candidate only.
+      The capstone combines maximal mixing at resonance, a finite algebraic ramp bracket, the
+      antineutrino sign obstruction for positive vacuum term and matter potential, constant-jump
+      tolerance and non-attainment, the threshold width, and the side obstruction.
 
   - declaration: LeanPool.NeutrinoDensityResonance.width_constrained_jump_dynamics
     informal: >-
-      Width law tied to population dynamics: half the jump
-      score is the admissible jump fraction, strictly inside
-      the unit-interval range, factor gamma over one plus
-      gamma, at most one quarter past threshold width, closed
-      form, conservation, tolerance attainment, no exact
-      finite arrival. Jump score alone is only a score.
+      At fixed positive width, the model selects half the jump score. The contraction factor is
+      gamma divided by one plus gamma. The jump is at most one quarter at or above the threshold
+      width. For the stated starting populations the theorem gives conservation, tolerance
+      attainment, and strict error decay without finite arrival from off the equal split.
   - declaration: LeanPool.NeutrinoDensityResonance.pair_relaxation_identification
     informal: >-
-      Pair population step is PreparedStability proportional
-      transfer relaxation with factor twice the width jump
-      fraction, stated locally to avoid stacking on the
-      unmerged PreparedStability project; wider interface
-      strictly smaller jump fraction, slower offset decay.
+      The complementary pair follows PreparedStability’s relaxation step at twice the jump
+      fraction. A wider positive interface gives a smaller jump fraction and a larger
+      contraction factor.
   - declaration: LeanPool.NeutrinoDensityResonance.physical_input_scope
     informal: >-
-      Physical-input hypotheses sharp: signed cosine needs a
-      supplied positive rational gap with correct square,
-      density recovery needs known nonzero coupling, driven
-      jump is unrestricted algebra (quarter to one needs
-      three halves) admissible exactly for targets between
-      start and equal split, ramp bracket can overshoot
-      negative, antineutrino obstruction scoped to positive
-      vacuum term and positive matter potential.
+      The bundle specifies the signed gap and coupling premises, the exact driven-target
+      interval for starts below one half, possible negative algebraic ramp overshoot, and the
+      dependence of antineutrino resonance on the vacuum-term sign.
+  - declaration: LeanPool.NeutrinoDensityResonance.ramp_crossing_nonnegative
+    informal: >-
+      The finite crossing bracket stays nonnegative when the positive step is at most the
+      resonant potential.
+
+  - declaration: LeanPool.NeutrinoDensityResonance.matter_density_from_signed_cosine
+    informal: >-
+      A supplied positive rational gap with the prescribed square and known nonzero matter
+      coupling give exact density recovery.
+
+  - declaration: LeanPool.NeutrinoDensityResonance.width_jump_bounds
+    informal: >-
+      A width between the adiabatic threshold and a finite ceiling gives a positive jump floor
+      from that ceiling and a jump of at most one quarter.
+
+  - declaration: LeanPool.NeutrinoDensityResonance.width_population_strict_decay
+    informal: >-
+      Each step with a width in the stated range strictly decreases the equal-split error away
+      from the equal split.
+
+  - declaration: LeanPool.NeutrinoDensityResonance.width_population_geometric_decay
+    informal: >-
+      A varying width schedule between the threshold and a fixed ceiling gives a uniform
+      geometric error bound with factor one minus twice the jump at the ceiling.
+
+  - declaration: LeanPool.NeutrinoDensityResonance.width_population_physical_convergence
+    informal: >-
+      Under the same width bounds, a population starting in the unit interval stays there and
+      eventually remains within every positive tolerance of the equal split.
 
 tags:
   - mathematical-physics

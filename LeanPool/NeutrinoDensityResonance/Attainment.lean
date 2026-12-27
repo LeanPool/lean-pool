@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -17,7 +18,9 @@ tolerances are declared inputs.
 The ramp crosses resonance in finite steps from above,
 and the crossing step is bracketed: one step the
 potential is still above resonance, the next it is at
-or below. Exact resonance on the ramp is equivalent
+or below. The algebraic ramp can overshoot to negative potential.
+A positive step at most the resonant potential gives a nonnegative bracket.
+Exact resonance on the ramp is equivalent
 to the declared drop being a whole number of declared
 steps; driven choices attain it in one step uniquely.
 Population offset attains every tolerance when the
@@ -65,6 +68,18 @@ theorem ramp_crossing_bracket {D c A0 d : Rat}
     · obtain ⟨m, hm1, hm2⟩ := ih hk
       exact ⟨m, hm1, hm2⟩
     · exact ⟨k, by grind, hn⟩
+
+/-- If the downward step is at most the resonance potential, both
+points of the finite crossing bracket are in the nonnegative domain. -/
+theorem ramp_crossing_nonnegative {D c A0 d : Rat}
+    (step_pos : 0 < d) (small_step : d ≤ resonancePotential D c)
+    (start_above : resonancePotential D c < A0) :
+    ∃ n : Nat, resonancePotential D c < rampPotential A0 d n ∧
+      0 ≤ rampPotential A0 d (n + 1) ∧ rampPotential A0 d (n + 1) ≤ resonancePotential D c := by
+  obtain ⟨n, before, after⟩ := ramp_crossing_bracket step_pos start_above
+  refine ⟨n, before, ?_, after⟩
+  rw [rampPotential_succ]
+  grind
 
 theorem ramp_crossing_detuning_sign {D c A0 d : Rat}
     (hd : 0 < d) (hstart : resonancePotential D c < A0) :

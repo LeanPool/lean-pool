@@ -5,29 +5,36 @@ version: "v0.4"
 project:
   name: "Neutrino density resonance: maximal mixing at exact density, antineutrino sign obstruction, interface width adiabatic threshold"
   description: >-
-    Exact rational candidate formalization. Declared inputs
-    only; no added numbers and no invented data. A neutrino
-    crossing matter runs on Joe Bolle's density and width
-    spine: matter potential proportional to density detunes
-    against a declared vacuum term, mixing is maximal and the
-    gap at its floor exactly at the resonance density that
-    falls out of the known MSW relations, symmetric on both
-    sides so mixing alone cannot resolve the side.
-    Antineutrinos carry the opposite sign and never resonate
-    at positive vacuum term. Candidate interface width governs
-    adiabaticity through the exact threshold width sigmaStar;
-    wider is strictly more adiabatic with strictly smaller
-    jump bound. Density ramp, population jump, and width
-    growth evolutions are specified with closed forms,
-    conservation, crossing and tolerance attainment, driven
-    attainment, and finite-arrival obstruction. Physical
-    realization of the width law remains open and is not
-    claimed.
+    Exact rational matter-mixing relations and a candidate population model. With positive
+    vacuum term and positive matter potential, reversing the matter-potential sign prevents
+    antineutrino resonance. Signed cosine recovers potential given a positive rational gap with
+    the prescribed square. Density recovery also requires known nonzero coupling. The algebraic
+    ramp can overshoot and the unrestricted driven jump can leave the admissible interval. The
+    model selects half the width score as the jump. Fixed positive width gives exact
+    contraction. Widths varying between the threshold and a finite ceiling preserve populations
+    in the unit interval and give uniform geometric convergence. The Particle Data Group
+    supplies the conventional matter-mixing relations.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: Original NeutrinoDensityResonance Lean formalization
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/0f1b550b4cc4ceefa64ffa3be54352655814b4fc/LeanPool/NeutrinoDensityResonance"
+    type: "original-proof"
+    relationship: "other"
+    license: "Apache-2.0"
+  - title: "Review of Particle Physics: Neutrino Masses, Mixing, and Oscillations"
+    authors: ["M. C. Gonzalez-Garcia", "R. Wendell"]
+    id: "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-neutrino-mixing.pdf#page=12"
+    type: "article"
+    relationship: "background"
+    location: "Section 14.5, equations (14.58) and (14.60)–(14.63), pp. 12–13."
+    note: >-
+      Source for the two-flavor matter gap, mixing angle, resonance,
+      and sign reversal of the matter potential. The width and population
+      jump rules are separate assumptions of the Lean model.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -37,16 +44,6 @@ sources:
       Background record, CC BY 4.0, distinct from this
       Apache-2.0 Lean source by Joe Bolle with Kai. Context
       only; no main-paper claim is formalized.
-  - title: "Particle Data Group review of neutrino oscillations (conventional two-flavor MSW relations)"
-    authors: ["Particle Data Group"]
-    id: "https://pdg.lbl.gov/"
-    type: "paper"
-    relationship: "background"
-    note: >-
-      Conventional two-flavor matter mixing and antineutrino
-      sign relations credited directly, not claimed as new.
-      Width adiabaticity, jump score, and population step
-      are separate candidate model assumptions.
   - title: "c19-core"
     authors: ["Greg D. Partin"]
     id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
@@ -143,6 +140,30 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.NeutrinoDensityResonance.physical_input_scope"
+      file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.ramp_crossing_nonnegative"
+      file: "LeanPool/NeutrinoDensityResonance/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.matter_density_from_signed_cosine"
+      file: "LeanPool/NeutrinoDensityResonance/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.width_jump_bounds"
+      file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.width_population_strict_decay"
+      file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.width_population_geometric_decay"
+      file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.NeutrinoDensityResonance.width_population_physical_convergence"
       file: "LeanPool/NeutrinoDensityResonance/WidthDynamics.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]

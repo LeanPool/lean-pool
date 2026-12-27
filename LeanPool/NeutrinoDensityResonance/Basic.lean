@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -46,8 +47,8 @@ evolution, attainment, and the kill criteria.
 Conventional relations credited directly: the
 two-flavor matter mixing relations below are the
 standard MSW relations as summarized in the Particle
-Data Group review of neutrino oscillations, credited
-as conventional physics, not claimed as new. The
+Data Group review of neutrino oscillations, Section 14.5,
+equations (14.58) and (14.60)–(14.63). The
 width adiabaticity law, jump score, ramp, and
 population step are separate candidate model
 assumptions (see WidthDynamics, where half the jump
