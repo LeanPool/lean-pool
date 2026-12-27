@@ -368,7 +368,7 @@ private theorem exists_frozen_distribution_limit_of_summable_localizer_increment
         simpa [E, a, χ] using hseg
       rw [← localNegSobolevENorm_sq]
       calc
-        localNegSobolevENorm 1 (U n) χ ^ 2 ≤ E ^ 2 := ENNReal.pow_le_pow_left hnormU
+        localNegSobolevENorm 1 (U n) χ ^ 2 ≤ E ^ 2 := pow_le_pow_left hnormU 2
         _ = ENNReal.ofReal (M ^ 2) := by
           calc
             E ^ 2 = ENNReal.ofReal M ^ 2 := by rw [hEof]

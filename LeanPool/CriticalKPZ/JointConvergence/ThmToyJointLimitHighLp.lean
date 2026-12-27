@@ -79,9 +79,8 @@ private theorem ae_eq_of_measure_limits
 private theorem memLp_of_ae_eq_lp
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     {q : ℝ≥0∞} {X : Ω → ℝ} {g : Lp ℝ q P}
-    (hEq : X =ᵐ[P] g) : MemLp X q P := by
-  rw [memLp_iff, eLpNorm_congr_ae hEq]
-  exact Lp.memLp g
+    (hEq : X =ᵐ[P] g) : MemLp X q P :=
+  (memLp_congr_ae hEq).2 (Lp.memLp g)
 
 /-- A summable sequence of successive `Lp` differences gives an `Lp` limit. If the same
 representatives converge in measure to `X`, uniqueness in measure identifies `X` as an `Lp`
@@ -400,7 +399,7 @@ theorem highLp_difference_log_bound
     have hraw' : eLpNorm (f n) (ENNReal.ofReal (2 * q)) P ≤
         ENNReal.ofReal (K * B (δseq (n + N))) := by
       simpa [f, Function.comp_def, δseq] using hraw (δseq (n + N)) hnδ
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr (by linarith : 0 < q))]
     have hqle : ENNReal.ofReal q ≤ ENNReal.ofReal (2 * q) :=
       ENNReal.ofReal_le_ofReal (by linarith)
     exact lt_of_le_of_lt

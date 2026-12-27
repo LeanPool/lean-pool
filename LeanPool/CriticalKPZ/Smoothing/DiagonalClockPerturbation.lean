@@ -114,7 +114,7 @@ private theorem eLpNorm_log_short_mass_le
     simpa [hZflatEq] using hZinv
   have hZinvMem : MemLp (fun ω => (smoothedP2Plane β d u x ω)⁻¹)
       1 disorderLaw := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero one_ne_zero]
     exact hZinvBound.trans_lt ENNReal.ofReal_lt_top
   have hZinvInt : Integrable (fun ω => (smoothedP2Plane β d u x ω)⁻¹)
       disorderLaw := hZinvMem.integrable (by norm_num)
@@ -306,7 +306,7 @@ private theorem eLpNorm_log_short_endpoint_profiles_sub_le
     (fun w hw => hνA w hw) hν0 hν1 f H hf Qflat
     ⟨hflatInt, hflat⟩
   have hYinvMem : MemLp (fun ω => (Y ω)⁻¹) 1 disorderLaw := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero one_ne_zero]
     exact hYinv.trans_lt ENNReal.ofReal_lt_top
   have hYinvInt : Integrable (fun ω => (Y ω)⁻¹) disorderLaw :=
     hYinvMem.integrable (by norm_num)

@@ -31,7 +31,8 @@ theorem lintegral_integratedSwapping_fractionalPotential_row_le {n : ℕ}
     (∫⁻ w : FusedConfiguration β, integratedSwappingKernel α β z w *
       heatPotential ((collisionEmbedding β w) α.val.1 - (collisionEmbedding β w) α.val.2) ^ b) ≤
       fractionalPotentialRowConstant b *
-        heatPotential ((collisionEmbedding α z) β.val.2 - (collisionEmbedding α z) β.val.1) ^ b := by
+        heatPotential ((collisionEmbedding α z) β.val.2 -
+          (collisionEmbedding α z) β.val.1) ^ b := by
   let k : ℝ → FusedConfiguration β → ℝ≥0∞ := fun t w =>
     ENNReal.ofReal (swappingKernel α β t z w)
   let W : FusedConfiguration β → ℝ≥0∞ := fun w =>

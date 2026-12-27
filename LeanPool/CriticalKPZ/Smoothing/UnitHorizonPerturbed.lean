@@ -336,7 +336,7 @@ private theorem eLpNorm_centered_log_diagonal_profile_shift_le
       (Real.log (profileP2Fun β d M (fun w => srwKernel d (w - x)) (fun _ => 1) ω) -
         Real.log (profileP2Fun β u M (fun w => srwKernel u (w - x)) (fun _ => 1) ω)))
       2 disorderLaw := by
-    apply (memLp_iff).2
+    apply (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
     exact (hrawBoundOne.trans_lt ENNReal.ofReal_lt_top)
   have hcenter := eLpNorm_sub_integral_le disorderLaw
     (fun ω => Real.log (profileP2Fun β d M (fun w => srwKernel d (w - x)) f ω) -
@@ -446,7 +446,7 @@ private theorem latticeSmoothingError_diagonal_change_le_of_site
       ENNReal.ofReal B := by
     simpa [Z, center, raw, rawFlat] using hsite (latticePoint M x)
   have hZmem (x : Plane) : MemLp (fun ω => Z ω x) 2 disorderLaw := by
-    apply (memLp_iff).2
+    apply (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
     exact (hZbound x).trans_lt ENNReal.ofReal_lt_top
   have hZsq (x : Plane) : Integrable (fun ω => Z ω x ^ 2) disorderLaw ∧
       (∫ ω, Z ω x ^ 2 ∂disorderLaw) ≤ B ^ 2 :=

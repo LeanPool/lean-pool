@@ -443,7 +443,7 @@ theorem shf_heatPairing_clamp_translation_l1_le (ϑ : ℝ)
       (hFLipschitz.continuous.measurable.aestronglyMeasurable)
   have htest' : Tendsto (fun N => ∫ ω, F (U N ω) ∂disorderLaw) atTop
       (𝓝 (∫ ω, F (V ω) ∂P)) := by
-    simpa only [ProbabilityMeasure.coe_mk, hmapN, hmapLim] using htest
+    simpa only [Measure.coe_toProbabilityMeasure, hmapN, hmapLim] using htest
   have hboundN : ∀ᶠ N : ℕ in atTop,
       ∫ ω, F (U N ω) ∂disorderLaw ≤
         Real.exp R * (‖g‖ * (C * ‖x - x'‖ / Real.sqrt δ)) := by

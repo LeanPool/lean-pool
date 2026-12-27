@@ -77,7 +77,7 @@ theorem blockMass_inv_moment_sub_sq_moment_of (hC6 : BlockMomentsBound)
   have hXmem4' : MemLp X (ENNReal.ofReal (4 : ℝ)) disorderLaw := by
     simpa using hXmem4
   have hGmem : MemLp G (ENNReal.ofReal ((4 : ℝ) / 3)) disorderLaw := by
-    have h := hXmem4'.norm_rpow_div (3 : ENNReal)
+    have h := hXmem4'.norm_rpow_div (q := 3) (Or.inr (by norm_num)) (by norm_num)
     convert h using 1
     · funext ω
       simp [G, X, Real.norm_eq_abs]

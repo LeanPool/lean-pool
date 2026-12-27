@@ -99,10 +99,9 @@ theorem lintegral_inv_le_liminf_of_tendstoInDistribution {Ω' Ω : Type*}
     (hX : TendstoInDistribution X atTop Y μ P) :
     ∫⁻ ω, (ENNReal.ofReal (Y ω))⁻¹ ∂P ≤
       liminf (fun N => ∫⁻ ω, (ENNReal.ofReal (X N ω))⁻¹ ∂(μ N)) atTop := by
-  let νN : ℕ → ProbabilityMeasure ℝ := fun N => ⟨(μ N).map (X N), inferInstance⟩
-  let ν : ProbabilityMeasure ℝ := ⟨P.map Y, inferInstance⟩
-  have hweak : Tendsto νN atTop (𝓝 ν) := by
-    simpa only [νN, ν] using hX.tendsto
+  let νN : ℕ → ProbabilityMeasure ℝ := fun N => ((μ N).map (X N)).toProbabilityMeasure
+  let ν : ProbabilityMeasure ℝ := (P.map Y).toProbabilityMeasure
+  have hweak : Tendsto νN atTop (𝓝 ν) := hX.tendsto
   have hopen : ∀ G, IsOpen G →
       (ν : Measure ℝ) G ≤ atTop.liminf (fun N => (νN N : Measure ℝ) G) := by
     intro G hG
@@ -253,10 +252,9 @@ theorem tendstoInDistribution_log_of_ne_zero {Ω' Ω : Type*} [MeasurableSpace �
     Real.measurable_log.comp_aemeasurable hX.aemeasurable_limit
   apply (tendstoInDistribution_iff_forall_integral_rclike_tendsto ℝ hlogX hlogY).2
   intro F
-  let νN : ℕ → ProbabilityMeasure ℝ := fun N => ⟨(μ N).map (X N), inferInstance⟩
-  let ν : ProbabilityMeasure ℝ := ⟨P.map Y, inferInstance⟩
-  have hweak : Tendsto νN atTop (𝓝 ν) := by
-    simpa only [νN, ν] using hX.tendsto
+  let νN : ℕ → ProbabilityMeasure ℝ := fun N => ((μ N).map (X N)).toProbabilityMeasure
+  let ν : ProbabilityMeasure ℝ := (P.map Y).toProbabilityMeasure
+  have hweak : Tendsto νN atTop (𝓝 ν) := hX.tendsto
   let f : ℝ → ℝ := fun y => F (Real.log y)
   have hfmeas : Measurable f := F.continuous.measurable.comp Real.measurable_log
   have hfintN (N : ℕ) : Integrable f (νN N : Measure ℝ) := by

@@ -60,9 +60,9 @@ theorem ae_memLp_prod_left {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
       ← sq_eLpNorm_two_eq_lintegral_enorm hFm.aestronglyMeasurable]
     exact ENNReal.pow_ne_top hF.eLpNorm_ne_top
   filter_upwards [ae_lt_top hm hfinite] with y hy
-  change eLpNorm (fun x => F (x, y)) 2 ν < ⊤
   have hslice : Measurable (fun x => F (x, y)) :=
     hFm.comp (measurable_id.prodMk measurable_const)
+  apply (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
   rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
     (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hslice.aestronglyMeasurable]
   simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]

@@ -165,10 +165,9 @@ private theorem lintegral_square_le_liminf_of_tendstoInDistribution
     (hX : TendstoInDistribution X atTop Y μ P) :
     ∫⁻ ω, ENNReal.ofReal (Y ω ^ 2) ∂P ≤
       atTop.liminf (fun N => ∫⁻ ω, ENNReal.ofReal (X N ω ^ 2) ∂(μ N)) := by
-  let νN : ℕ → ProbabilityMeasure ℝ := fun N => ⟨(μ N).map (X N), inferInstance⟩
-  let ν : ProbabilityMeasure ℝ := ⟨P.map Y, inferInstance⟩
-  have hweak : Tendsto νN atTop (𝓝 ν) := by
-    simpa only [νN, ν] using hX.tendsto
+  let νN : ℕ → ProbabilityMeasure ℝ := fun N => ((μ N).map (X N)).toProbabilityMeasure
+  let ν : ProbabilityMeasure ℝ := (P.map Y).toProbabilityMeasure
+  have hweak : Tendsto νN atTop (𝓝 ν) := hX.tendsto
   have hopen : ∀ G, IsOpen G → (ν : Measure ℝ) G ≤
       atTop.liminf (fun N => (νN N : Measure ℝ) G) := by
     intro G hG
@@ -184,7 +183,7 @@ private theorem lintegral_square_le_liminf_of_tendstoInDistribution
     lintegral_map' (by fun_prop) (hX.forall_aemeasurable N)
   have hport' : ∫⁻ x, ENNReal.ofReal (x ^ 2) ∂P.map Y ≤
       atTop.liminf (fun N => ∫⁻ x, ENNReal.ofReal (x ^ 2) ∂(μ N).map (X N)) := by
-    simpa only [ν, νN, ProbabilityMeasure.coe_mk] using hport
+    simpa only [ν, νN, Measure.coe_toProbabilityMeasure] using hport
   rw [hmapY] at hport'
   simpa only [hmapN] using hport'
 
@@ -557,17 +556,14 @@ theorem heatStart_sq_integral_le_of (ϑ : ℝ) {Ω : Type u} [MeasurableSpace Ω
     refine ⟨fun N => (hXmeas N).aemeasurable,
       hdistExp.aemeasurable_limit.congr hExpTarget, ?_⟩
     have hmapEq : ∀ᶠ N : ℕ in atTop,
-        (⟨disorderLaw.map (fun ω => Real.exp (Lseq N ω)), inferInstance⟩ :
-          ProbabilityMeasure ℝ) =
-        ⟨disorderLaw.map (Xseq N), inferInstance⟩ := by
+        (disorderLaw.map (fun ω => Real.exp (Lseq N ω))).toProbabilityMeasure =
+          (disorderLaw.map (Xseq N)).toProbabilityMeasure := by
       filter_upwards [hseqExp] with N hN
-      apply Subtype.ext
-      exact Measure.map_congr hN
+      exact (Measure.toProbabilityMeasure_inj _ _).2 (Measure.map_congr hN)
     have hlimEq :
-        (⟨P.map (fun ω => Real.exp (Real.log (Y ω))), inferInstance⟩ :
-          ProbabilityMeasure ℝ) = ⟨P.map Y, inferInstance⟩ := by
-      apply Subtype.ext
-      exact Measure.map_congr hExpTarget
+        (P.map (fun ω => Real.exp (Real.log (Y ω)))).toProbabilityMeasure =
+          (P.map Y).toProbabilityMeasure :=
+      (Measure.toProbabilityMeasure_inj _ _).2 (Measure.map_congr hExpTarget)
     have hweak := hdistExp.tendsto.congr' hmapEq
     rw [hlimEq] at hweak
     exact hweak

@@ -159,10 +159,12 @@ theorem integrableOn_abs_log_sub_le_of_neg_half {Ω : Type*} [MeasurableSpace Ω
   have hIYmem1 : MemLp IY 1 (μ.restrict G) := by
     exact (memLp_one_iff_integrable).2 (by simpa [IY] using hYnegint)
   have hFmem : MemLp F (ENNReal.ofReal 3) (μ.restrict G) := by
-    have h := hDmem1.norm_rpow_div (ENNReal.ofReal ((1 : ℝ) / 3))
+    have h := hDmem1.norm_rpow_div (q := ENNReal.ofReal ((1 : ℝ) / 3))
+      (Or.inl one_ne_zero) ENNReal.ofReal_ne_top
     simpa [F, D, hDnonneg, ENNReal.toReal_ofReal (by norm_num : 0 ≤ (1 : ℝ) / 3)] using h
   have hGXmem : MemLp GX (ENNReal.ofReal ((3 : ℝ) / 2)) (μ.restrict G) := by
-    have h := hIXmem1.norm_rpow_div (ENNReal.ofReal ((2 : ℝ) / 3))
+    have h := hIXmem1.norm_rpow_div (q := ENNReal.ofReal ((2 : ℝ) / 3))
+      (Or.inl one_ne_zero) ENNReal.ofReal_ne_top
     have hq : (ENNReal.ofReal ((2 : ℝ) / 3))⁻¹ = ENNReal.ofReal ((3 : ℝ) / 2) := by
       rw [← ENNReal.ofReal_inv_of_pos (by norm_num : (0 : ℝ) < 2 / 3)]
       norm_num
@@ -175,7 +177,8 @@ theorem integrableOn_abs_log_sub_le_of_neg_half {Ω : Type*} [MeasurableSpace Ω
     rw [heq] at h'
     exact h'
   have hGYmem : MemLp GY (ENNReal.ofReal ((3 : ℝ) / 2)) (μ.restrict G) := by
-    have h := hIYmem1.norm_rpow_div (ENNReal.ofReal ((2 : ℝ) / 3))
+    have h := hIYmem1.norm_rpow_div (q := ENNReal.ofReal ((2 : ℝ) / 3))
+      (Or.inl one_ne_zero) ENNReal.ofReal_ne_top
     have hq : (ENNReal.ofReal ((2 : ℝ) / 3))⁻¹ = ENNReal.ofReal ((3 : ℝ) / 2) := by
       rw [← ENNReal.ofReal_inv_of_pos (by norm_num : (0 : ℝ) < 2 / 3)]
       norm_num
@@ -322,7 +325,8 @@ private theorem integrableOn_rpow_three_eighth_le (G : Set Disorder)
     rw [← ENNReal.ofReal_inv_of_pos (by norm_num : (0 : ℝ) < 3 / 8)]
     norm_num
   have hFmem : MemLp F (ENNReal.ofReal ((8 : ℝ) / 3)) μG := by
-    have h := hEmem.norm_rpow_div (ENNReal.ofReal ((3 : ℝ) / 8))
+    have h := hEmem.norm_rpow_div (q := ENNReal.ofReal ((3 : ℝ) / 8))
+      (Or.inl one_ne_zero) ENNReal.ofReal_ne_top
     have h' : MemLp (fun ω => |E ω| ^ ((3 : ℝ) / 8))
         (ENNReal.ofReal ((8 : ℝ) / 3)) μG := by
       simpa [hq, ENNReal.toReal_ofReal (by norm_num : 0 ≤ (3 : ℝ) / 8)] using h

@@ -56,7 +56,7 @@ private theorem integral_abs_cube_bound {Ω : Type*} [MeasurableSpace Ω]
   let G : Ω → ℝ := fun ω => |X ω| ^ 3
   have hXmem4 : MemLp X (ENNReal.ofReal (4 : ℝ)) μ := by simpa using hX
   have hGmem : MemLp G (ENNReal.ofReal ((4 : ℝ) / 3)) μ := by
-    have h := hXmem4.norm_rpow_div (3 : ENNReal)
+    have h := hXmem4.norm_rpow_div (q := 3) (Or.inr (by norm_num)) (by norm_num)
     convert h using 1
     · funext ω
       simp [G, Real.norm_eq_abs]
@@ -134,7 +134,7 @@ private theorem log_defect_moment_bound_aux {Ω : Type*} [MeasurableSpace Ω]
   have hHbadMem : MemLp Hbad (ENNReal.ofReal ((4 : ℝ) / 3)) μ :=
     memLp_indicator_const _ hbadMeas.nullMeasurableSet (1 : ℝ) (Or.inr (measure_ne_top μ bad))
   have hGbadmem : MemLp Gbad (ENNReal.ofReal 4) μ := by
-    have h := hAinvMem8.norm_rpow_div (2 : ENNReal)
+    have h := hAinvMem8.norm_rpow_div (q := 2) (Or.inr (by norm_num)) (by norm_num)
     have hfun : Gbad = fun ω => ‖Ainv ω‖ ^ ENNReal.toReal (2 : ENNReal) := by
       funext ω
       dsimp [Gbad]

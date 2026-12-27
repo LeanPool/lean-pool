@@ -51,7 +51,7 @@ theorem memLp_integral_finite_right {X Y : Type*} [MeasurableSpace X] [Measurabl
       have h := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (by norm_num : (1 : ℝ≥0∞) ≤ 2) (hmrow x)
       norm_num only [ENNReal.toReal_one, ENNReal.toReal_ofNat] at h
       convert h using 2
-    have hs := pow_le_pow_left' hb 2
+    have hs := pow_le_pow_left hb 2
     rw [mul_pow, hroot, sq_eLpNorm_two_eq_lintegral_enorm (hmrow x), mul_comm] at hs
     exact hs
   have hdouble : (∫⁻ x, ∫⁻ y, ‖f (x, y)‖ₑ ^ (2 : ℕ) ∂ν ∂μ) =
@@ -67,7 +67,8 @@ theorem memLp_integral_finite_right {X Y : Type*} [MeasurableSpace X] [Measurabl
     ne_top_of_le_ne_top (ENNReal.mul_ne_top (measure_ne_top ν Set.univ)
       (ENNReal.pow_ne_top hf.eLpNorm_ne_top)) hbound
   have havg : MemLp (fun x => ∫ y, f (x, y) ∂ν) 2 μ :=
-    ((ENNReal.pow_ne_top_iff.1 hfin).resolve_right (by norm_num : (2 : ℕ) ≠ 0)).lt_top
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
+      ((ENNReal.pow_ne_top_iff.1 hfin).resolve_right (by norm_num : (2 : ℕ) ≠ 0)).lt_top
   refine ⟨havg, ?_, hbound⟩
   have hrowfinite : ∀ᵐ x ∂μ, (∫⁻ y, ‖f (x, y)‖ₑ ^ (2 : ℕ) ∂ν) < ⊤ := by
     apply ae_lt_top ((hfm.eNorm.pow_const (2 : ℕ)).lintegral_prod_right')
@@ -77,7 +78,9 @@ theorem memLp_integral_finite_right {X Y : Type*} [MeasurableSpace X] [Measurabl
   have hrownorm : eLpNorm (fun y => f (x, y)) 2 ν ≠ ⊤ := by
     rw [← sq_eLpNorm_two_eq_lintegral_enorm (hmrow x)] at hx
     exact (ENNReal.pow_ne_top_iff.1 hx.ne).resolve_right (by norm_num : (2 : ℕ) ≠ 0)
-  exact (show MemLp (fun y => f (x, y)) 2 ν from hrownorm.lt_top).integrable (by norm_num)
+  have hrow : MemLp (fun y => f (x, y)) 2 ν :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 hrownorm.lt_top
+  exact hrow.integrable (by norm_num)
 
 end Critical2DKPZ.SHF.Tsai
 

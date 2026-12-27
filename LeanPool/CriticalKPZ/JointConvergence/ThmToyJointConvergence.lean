@@ -511,7 +511,7 @@ theorem eLpNorm_two_le_liminf_of_tendstoInDistribution
       (atTop.liminf (fun N => eLpNorm (Y N) 2 (μ N))) ^ (2 : ℕ) =
         atTop.liminf (fun N => (eLpNorm (Y N) 2 (μ N)) ^ (2 : ℕ)) :=
     Monotone.map_liminf_of_continuousAt
-      (f_incr := fun a b hab => ENNReal.pow_le_pow_left hab)
+      (f_incr := fun a b hab => pow_le_pow_left hab 2)
       (a := fun N => eLpNorm (Y N) 2 (μ N))
       (f_cont := (ENNReal.continuous_pow 2).continuousAt)
   rw [← hmap] at hMoment

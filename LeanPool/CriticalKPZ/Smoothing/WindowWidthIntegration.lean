@@ -157,7 +157,7 @@ theorem latticeSmoothingError_sameStart_width_le_of (β : ℝ) (M k j d : ℕ)
       eLpNorm (fun ω => Z ω x) 2 disorderLaw ≤ ENNReal.ofReal R := by
     simpa [Z, Cj, Cd, νj, νd, F] using hwidth (latticePoint M x)
   have hZmem (x : Plane) : MemLp (fun ω => Z ω x) 2 disorderLaw := by
-    apply (memLp_iff).2
+    apply (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
     exact lt_of_le_of_lt (hZbound x) (by simp)
   have hZsq (x : Plane) : Integrable (fun ω => Z ω x ^ 2) disorderLaw ∧
       (∫ ω, Z ω x ^ 2 ∂disorderLaw) ≤ R ^ 2 :=

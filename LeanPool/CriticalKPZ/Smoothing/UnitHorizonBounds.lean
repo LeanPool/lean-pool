@@ -103,7 +103,7 @@ theorem eLpNorm_integral_centeredGlobal_le (β : ℝ) (m n N : ℕ) (f : Site �
   have hZbound (x : Plane) :
       eLpNorm (fun ω => Z ω x) 2 disorderLaw ≤ ENNReal.ofReal (2 * R) := by
     have hGmem : MemLp (fun ω => G ω (latticePoint N x)) 2 disorderLaw := by
-      apply (memLp_iff).2
+      apply (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
       exact lt_of_le_of_lt (hG (latticePoint N x)) (by simp)
     have hcenter := eLpNorm_sub_integral_le disorderLaw
       (fun ω => F ω (latticePoint N x)) (fun ω => G ω (latticePoint N x)) hGmem
@@ -120,7 +120,7 @@ theorem eLpNorm_integral_centeredGlobal_le (β : ℝ) (m n N : ℕ) (f : Site �
         congr 1
         ring
   have hZmem (x : Plane) : MemLp (fun ω => Z ω x) 2 disorderLaw :=
-    (memLp_iff).2 ((hZbound x).trans_lt ENNReal.ofReal_lt_top)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 ((hZbound x).trans_lt ENNReal.ofReal_lt_top)
   have hZsq (x : Plane) : Integrable (fun ω => Z ω x ^ 2) disorderLaw ∧
       (∫ ω, Z ω x ^ 2 ∂disorderLaw) ≤ (2 * R) ^ 2 :=
     integral_sq_le_of_eLpNorm_le disorderLaw (hZmem x) (2 * R) (by positivity) (hZbound x)

@@ -126,9 +126,6 @@ theorem exists_strictMono_subseq_frozen_distribution_pairings
   let B : ReadoutIndex → ℝ := fun idx =>
     let (k, j, i) := idx
     if i < N k j then M k else 0
-  have hB : ∀ idx, 0 ≤ B idx := by
-    intro ⟨k, j, i⟩
-    by_cases hi : i < N k j <;> simp [B, hi, hM]
   have hcoord : ∀ idx n, |readout n idx| ≤ B idx := by
     intro ⟨k, j, i⟩ n
     by_cases hi : i < N k j
@@ -227,13 +224,8 @@ theorem exists_strictMono_subseq_frozen_distribution_pairings
             ← ENNReal.ofReal_mul (hη j).le,
             ← ENNReal.ofReal_add (hη j).le
               (mul_nonneg (hη j).le (add_nonneg (hM k) (hM k)))]
-    have hφDunit : sobolevNormSq 2 s f ≤ ENNReal.ofReal (Bφ ^ 2) := by
-      simpa [f] using hφnorm
-    have hsubsmul' : ∀ c χ, IsTestFn (compactnessDomain k) χ →
-        (fun θ => F m θ - F n θ) (fun x => c * χ x) =
-          c * (fun θ => F m θ - F n θ) χ := hsubsmul
     have happly := abs_apply_le_negSobolevNorm (D := compactnessDomain k)
-      s Bφ hBφ (fun θ => F m θ - F n θ) hsubsmul' hφD hφDunit
+      s Bφ hBφ (fun θ => F m θ - F n θ) hsubsmul hφD hφnorm
     have hpairENN : ENNReal.ofReal |F m f - F n f| ≤
         ENNReal.ofReal (Bφ * (η j + η j * (M k + M k))) := by
       calc

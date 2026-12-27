@@ -107,6 +107,7 @@ theorem fiberAction_memLp_and_tendsto {X Y : Type*} [MeasurableSpace X] [Measura
       lintegral_prod_symm _ ((hδ j).eNorm.pow_const (2 : ℕ)).aemeasurable]
   refine ⟨?_, ?_⟩
   · intro j
+    apply (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
     exact (eLpNorm_fiberAction_le ν μ (T j) (hTbound j) hFm hF (hTFm j)).trans_lt
       (ENNReal.mul_lt_top hMfin.lt_top hF.eLpNorm_lt_top)
   · have hlim : ∀ᵐ y ∂μ, Tendsto (fun j => R j y) atTop (𝓝 0) := by

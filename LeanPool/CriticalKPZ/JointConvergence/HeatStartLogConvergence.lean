@@ -70,7 +70,7 @@ private theorem tendstoInDistribution_of_approx_of_limit {k : ℕ} {Ω' Ω : Typ
       have hmapLim : (∫ z, F z ∂P.map L) = ∫ ω, F (L ω) ∂P :=
         integral_map hYl.aemeasurable_limit
           (hF.continuous.measurable.aestronglyMeasurable)
-      simpa only [ProbabilityMeasure.coe_mk, hmap, hmapLim] using h
+      simpa only [Measure.coe_toProbabilityMeasure, hmap, hmapLim] using h
     have hclose : ∀ᶠ j in atTop,
         |(∫ ω, F (Yl j ω) ∂P) - ∫ ω, F (L ω) ∂P| < e / 3 := by
       have h := (Metric.tendsto_nhds.mp hYLtest) (e / 3) (by positivity)
@@ -88,7 +88,7 @@ private theorem tendstoInDistribution_of_approx_of_limit {k : ℕ} {Ω' Ω : Typ
           (∫ z, F z ∂P.map (Yl j)) = ∫ ω, F (Yl j ω) ∂P :=
         integral_map (hY j).aemeasurable_limit
           (hF.continuous.measurable.aestronglyMeasurable)
-      simpa only [ProbabilityMeasure.coe_mk, hmapN, hmapLim] using hmap
+      simpa only [Measure.coe_toProbabilityMeasure, hmapN, hmapLim] using hmap
     have hfirst : ∀ᶠ N in atTop,
         |(∫ ω, F (X N ω) ∂(μ N)) - (∫ ω, F (Y j N ω) ∂(μ N))| ≤ (K : ℝ) * η := by
       filter_upwards [hjXY] with N hN
@@ -125,7 +125,7 @@ private theorem tendstoInDistribution_of_approx_of_limit {k : ℕ} {Ω' Ω : Typ
     integral_map (hXm N) (hF.continuous.measurable.aestronglyMeasurable)
   have hmapLim : (∫ z, F z ∂P.map L) = ∫ ω, F (L ω) ∂P :=
     integral_map hLm (hF.continuous.measurable.aestronglyMeasurable)
-  simpa only [ProbabilityMeasure.coe_mk, hmapX, hmapLim] using htest
+  simpa only [Measure.coe_toProbabilityMeasure, hmapX, hmapLim] using htest
 
 /-- The logarithm of the finite-scale polymer profile with heat-start width `δ`. -/
 def heatStartLogProfile (ϑ : ℝ) (N : ℕ) (s T δ : ℝ) (x : Plane)

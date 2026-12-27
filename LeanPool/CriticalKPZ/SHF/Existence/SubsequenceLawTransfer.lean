@@ -216,11 +216,9 @@ theorem isPolymerSubseqLimit_of_fdd_eq {ϑ : ℝ} {D : Set ℝ} {ψ : ℕ → �
       htargetAuxMeas.aemeasurable.congr htargetAuxEq
     have hsourceDist := hZ.2 k s t hTimes φ χ
     refine ⟨hsourceDist.forall_aemeasurable, htargetReadoutMeas, ?_⟩
-    have hprobEq :
-        (⟨P.map sourceLimitReadout, inferInstance⟩ : ProbabilityMeasure (Fin k → ℝ × ℝ)) =
-          ⟨P'.map targetLimitReadout, inferInstance⟩ := by
-      apply Subtype.ext
-      exact hlimitLaw
+    have hprobEq : (P.map sourceLimitReadout).toProbabilityMeasure =
+        (P'.map targetLimitReadout).toProbabilityMeasure :=
+      (Measure.toProbabilityMeasure_inj _ _).2 hlimitLaw
     rw [← hprobEq]
     exact hsourceDist.tendsto
 

@@ -200,9 +200,8 @@ theorem isEhrhardType_log_polymer_heat_pairing (ϑ : ℝ) {s t δ : ℝ}
   constructor
   · filter_upwards [hAint] with ω hInt
     exact ⟨hInt, hApos ω hInt⟩
-  · let ν : ℕ → ProbabilityMeasure ℝ := fun k =>
-      ⟨disorderLaw.map (X k), inferInstance⟩
-    let ν' : ProbabilityMeasure ℝ := ⟨disorderLaw.map Y, inferInstance⟩
+  · let ν : ℕ → ProbabilityMeasure ℝ := fun k => (disorderLaw.map (X k)).toProbabilityMeasure
+    let ν' : ProbabilityMeasure ℝ := (disorderLaw.map Y).toProbabilityMeasure
     have hXmeas (k : ℕ) : AEMeasurable (X k) disorderLaw := by
       exact (Real.measurable_log.comp
         (measurable_truncatedHeatPairing ϑ N hNpos s t δ x h₀ (k + 1) hδ)).aemeasurable
@@ -230,14 +229,13 @@ theorem isEhrhardType_log_polymer_heat_pairing (ϑ : ℝ) {s t δ : ℝ}
       exact (Real.continuousAt_log (ne_of_gt hpos)).tendsto.comp hvalue
     have hdist : TendstoInDistribution X atTop Y (fun _ : ℕ => disorderLaw) disorderLaw :=
       tendstoInDistribution_of_ae_tendsto hXmeas hYmeas hlogTendsto
-    have hweak : Tendsto ν atTop (𝓝 ν') := by
-      simpa only [ν, ν'] using hdist.tendsto
+    have hweak : Tendsto ν atTop (𝓝 ν') := hdist.tendsto
     have hνEhrhard (k : ℕ) : IsEhrhardType (ν k : Measure ℝ) := by
       dsimp only [ν, X]
-      simpa only [ProbabilityMeasure.coe_mk] using
+      simpa only [Measure.coe_toProbabilityMeasure] using
         (hcut (k + 1) (by positivity)).2
     have hlimit := EhrhardGaussian.Provider.ehrhardType_weakClosure ν ν' hweak hνEhrhard
-    simpa only [ν', Y, ProbabilityMeasure.coe_mk, A] using hlimit
+    simpa only [ν', Y, Measure.coe_toProbabilityMeasure, A] using hlimit
 
 end Critical2DKPZ.SHF.Positivity
 

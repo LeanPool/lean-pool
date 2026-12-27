@@ -34,16 +34,13 @@ theorem map_eq_of_tendstoInMeasure_of_map_eq {Ω Ω' ι : Type*}
     (hEq : ∀ n, P.map (X n) = P'.map (Y n)) : P.map F = P'.map G := by
   have h1 := hXF.tendstoInDistribution hX
   have h2 := hYG.tendstoInDistribution hY
-  have hfun : (fun n => (⟨P.map (X n), inferInstance⟩ : ProbabilityMeasure (ι → ℝ))) =
-      fun n => (⟨P'.map (Y n), inferInstance⟩ : ProbabilityMeasure (ι → ℝ)) := by
+  have hfun : (fun n => (P.map (X n)).toProbabilityMeasure) =
+      fun n => (P'.map (Y n)).toProbabilityMeasure := by
     funext n
-    exact Subtype.ext (hEq n)
+    exact (Measure.toProbabilityMeasure_inj _ _).2 (hEq n)
   have hlim := h1.tendsto
   rw [hfun] at hlim
-  have heq : (⟨P.map F, inferInstance⟩ : ProbabilityMeasure (ι → ℝ)) =
-      (⟨P'.map G, inferInstance⟩ : ProbabilityMeasure (ι → ℝ)) :=
-    tendsto_nhds_unique (X := ProbabilityMeasure (ι → ℝ)) hlim h2.tendsto
-  exact congrArg (fun ν : ProbabilityMeasure (ι → ℝ) => (ν : Measure (ι → ℝ))) heq
+  exact (Measure.toProbabilityMeasure_inj _ _).1 (tendsto_nhds_unique hlim h2.tendsto)
 
 end Critical2DKPZ.SHF.Tsai
 

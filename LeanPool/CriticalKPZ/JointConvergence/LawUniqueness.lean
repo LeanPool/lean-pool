@@ -46,15 +46,15 @@ theorem map_eq_of_tendstoInMeasure {k : ℕ} {Ω : Type*} [MeasurableSpace Ω] (
     aemeasurable_limit := hY₀
     tendsto := hYd'.tendsto
   }
-  have hseq : (fun n : ℕ => (⟨P.map (X n), inferInstance⟩ : ProbabilityMeasure (Fin k → ℝ))) =
-      fun n => ⟨P.map (Y n), inferInstance⟩ := by
+  have hseq : (fun n => (P.map (X n)).toProbabilityMeasure) =
+      fun n => (P.map (Y n)).toProbabilityMeasure := by
     funext n
-    exact Subtype.ext (hlaw n)
+    exact (Measure.toProbabilityMeasure_inj _ _).2 (hlaw n)
   have hlimX := hXd.tendsto
   have hlimY := hYd.tendsto
   rw [hseq] at hlimX
   have hlimEq := tendsto_nhds_unique hlimX hlimY
-  exact congrArg ProbabilityMeasure.toMeasure hlimEq
+  exact (Measure.toProbabilityMeasure_inj _ _).1 hlimEq
 
 end Critical2DKPZ.JointConvergence
 

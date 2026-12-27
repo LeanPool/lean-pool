@@ -56,10 +56,10 @@ def locNegSobolevFourierReadout (s : ℝ) (T : LocNegSobolevCarrier s) :
     ℕ → Lp ℂ 2 (Critical2DKPZ.negSobolevFourierMeasure s) := fun n =>
   let f : Plane → ℂ := fun ξ =>
     Critical2DKPZ.localizedFourier T.val.toDistr (localizer n) ξ
-  let hf : MemLp f 2 (Critical2DKPZ.negSobolevFourierMeasure s) := by
-    change Critical2DKPZ.localNegSobolevENorm s T.val.toDistr (localizer n) < ⊤
-    exact (Critical2DKPZ.localNegSobolevENorm_lt_top_iff s T.1.toDistr
-      (localizer n)).2 (T.2 (localizer n))
+  let hf : MemLp f 2 (Critical2DKPZ.negSobolevFourierMeasure s) :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
+      ((Critical2DKPZ.localNegSobolevENorm_lt_top_iff s T.val.toDistr (localizer n)).2
+        (T.property (localizer n)))
   hf.toLp f
 
 /-- The L² distance between two localized Fourier coordinates equals their localized negative
@@ -72,17 +72,7 @@ theorem edist_locNegSobolevFourierReadout (s : ℝ) (T U : LocNegSobolevCarrier 
     Critical2DKPZ.localizedFourier T.val.toDistr (localizer n) ξ
   let fU : Plane → ℂ := fun ξ =>
     Critical2DKPZ.localizedFourier U.val.toDistr (localizer n) ξ
-  have hT : MemLp fT 2 (Critical2DKPZ.negSobolevFourierMeasure s) := by
-    change Critical2DKPZ.localNegSobolevENorm s T.val.toDistr (localizer n) < ⊤
-    exact (Critical2DKPZ.localNegSobolevENorm_lt_top_iff s T.1.toDistr
-      (localizer n)).2 (T.2 (localizer n))
-  have hU : MemLp fU 2 (Critical2DKPZ.negSobolevFourierMeasure s) := by
-    change Critical2DKPZ.localNegSobolevENorm s U.val.toDistr (localizer n) < ⊤
-    exact (Critical2DKPZ.localNegSobolevENorm_lt_top_iff s U.1.toDistr
-      (localizer n)).2 (U.2 (localizer n))
-  rw [show locNegSobolevFourierReadout s T n = hT.toLp fT by rfl,
-    show locNegSobolevFourierReadout s U n = hU.toLp fU by rfl,
-    MeasureTheory.Lp.edist_toLp_toLp]
+  simp only [locNegSobolevFourierReadout, MeasureTheory.Lp.edist_toLp_toLp]
   change eLpNorm (fT - fU) 2 (Critical2DKPZ.negSobolevFourierMeasure s) = _
   have hdiff : fT - fU = fun ξ =>
       Critical2DKPZ.localizedFourier (T.val.toDistr - U.val.toDistr) (localizer n) ξ := by

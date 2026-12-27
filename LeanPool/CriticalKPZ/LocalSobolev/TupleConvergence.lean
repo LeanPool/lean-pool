@@ -32,7 +32,7 @@ namespace Critical2DKPZ.LocalSobolev
 /-- The test-evaluation readout of a finite tuple of local Sobolev carriers. -/
 def locNegSobolevCarrierTupleTestReadout {s : ℝ} {k : ℕ}
     (T : Fin k → Analysis.Sobolev.LocNegSobolevCarrier s) :
-    (Fin k × TestFn) → ℝ := fun p => (T p.1).1.toDistr p.2
+    (Fin k × TestFn) → ℝ := fun p => (T p.1).val.toDistr p.2
 
 /-- Test evaluations are continuous jointly over the finite tuple of carriers. -/
 theorem continuous_locNegSobolevCarrierTupleTestReadout (s : ℝ) {k : ℕ} :
@@ -105,25 +105,25 @@ private theorem tendstoInDistribution_finiteTestReadout_of_htest
     (S : Finset (Fin k × TestFn)) :
     TendstoInDistribution
       (fun (N : ℕ) (ω : Ω') (p : {p : Fin k × TestFn // p ∈ S}) =>
-        F N ω p.1.1 p.1.2) atTop
-      (fun (ω : Ω) (p : {p : Fin k × TestFn // p ∈ S}) => G ω p.1.1 p.1.2) Q P := by
+        F N ω p.val.1 p.val.2) atTop
+      (fun (ω : Ω) (p : {p : Fin k × TestFn // p ∈ S}) => G ω p.val.1 p.val.2) Q P := by
   classical
   let σ : Type := {p : Fin k × TestFn // p ∈ S}
   let instFintypeSigma : Fintype σ := Fintype.ofFinset S (fun _ => Iff.rfl)
   let e : EuclideanSpace ℝ σ ≃L[ℝ] (σ → ℝ) := EuclideanSpace.equiv σ ℝ
   let Xraw : ℕ → Ω' → σ → ℝ := fun (N : ℕ) (ω : Ω') (p : σ) =>
-    F N ω p.1.1 p.1.2
-  let Yraw : Ω → σ → ℝ := fun (ω : Ω) (p : σ) => G ω p.1.1 p.1.2
+    F N ω p.val.1 p.val.2
+  let Yraw : Ω → σ → ℝ := fun (ω : Ω) (p : σ) => G ω p.val.1 p.val.2
   let X : ℕ → Ω' → EuclideanSpace ℝ σ := fun N ω => e.symm (Xraw N ω)
   let Y : Ω → EuclideanSpace ℝ σ := fun ω => e.symm (Yraw ω)
   have hXrawmeas (N : ℕ) : Measurable (Xraw N) := by
     apply measurable_pi_iff.mpr
     intro p
-    exact hmeas N p.1.1 p.1.2
+    exact hmeas N p.val.1 p.val.2
   have hYrawmeas : Measurable Yraw := by
     apply measurable_pi_iff.mpr
     intro p
-    exact hGmeas p.1.1 p.1.2
+    exact hGmeas p.val.1 p.val.2
   have hX : ∀ N, AEMeasurable (X N) (Q N) := by
     intro N
     exact (e.symm.continuous.measurable.comp (hXrawmeas N)).aemeasurable
@@ -134,21 +134,21 @@ private theorem tendstoInDistribution_finiteTestReadout_of_htest
     intro t
     let t' : σ → ℝ := e t
     let ψ : Fin k → TestFn := fun i =>
-      ∑ p, if p.1.1 = i then t' p • p.1.2 else 0
+      ∑ p, if p.val.1 = i then t' p • p.val.2 else 0
     have hEval (N : ℕ) (ω : Ω') (i : Fin k) :
         F N ω i (ψ i) =
-          ∑ p, if p.1.1 = i then t' p * F N ω p.1.1 p.1.2 else 0 := by
+          ∑ p, if p.val.1 = i then t' p * F N ω p.val.1 p.val.2 else 0 := by
       simp only [ψ, map_sum]
       apply Finset.sum_congr rfl
       intro p hp
-      by_cases hpi : p.1.1 = i <;> simp [hpi, smul_eq_mul]
+      by_cases hpi : p.val.1 = i <;> simp [hpi, smul_eq_mul]
     have hEvalG (ω : Ω) (i : Fin k) :
         G ω i (ψ i) =
-          ∑ p, if p.1.1 = i then t' p * G ω p.1.1 p.1.2 else 0 := by
+          ∑ p, if p.val.1 = i then t' p * G ω p.val.1 p.val.2 else 0 := by
       simp only [ψ, map_sum]
       apply Finset.sum_congr rfl
       intro p hp
-      by_cases hpi : p.1.1 = i <;> simp [hpi, smul_eq_mul]
+      by_cases hpi : p.val.1 = i <;> simp [hpi, smul_eq_mul]
     have hsum (N : ℕ) (ω : Ω') :
         (∑ i, F N ω i (ψ i)) = inner ℝ (X N ω) t := by
       rw [PiLp.inner_apply]
@@ -273,49 +273,49 @@ private theorem tendstoInDistribution_locNegSobolevTuple_of_tight
       exact measurableSpace_locNegSobolevCarrierTuple_eq_comap_testReadout
         (s := s) (k := k)
     let Pseq : ℕ → ProbabilityMeasure CarrierTuple := fun N =>
-      ⟨Measure.map (X N) (Q N), inferInstance⟩
-    let Plim : ProbabilityMeasure CarrierTuple := ⟨Measure.map Y P, inferInstance⟩
+      ((Q N).map (X N)).toProbabilityMeasure
+    let Plim : ProbabilityMeasure CarrierTuple := (P.map Y).toProbabilityMeasure
     have hread : ∀ S : Finset (Fin k × TestFn),
         Tendsto (fun N => (Pseq N).map
-          (fun x => fun p : {p : Fin k × TestFn // p ∈ S} => R x p.1)) atTop
-          (𝓝 (Plim.map (fun x => fun p : {p : Fin k × TestFn // p ∈ S} => R x p.1))) := by
+          (fun x => fun p : {p : Fin k × TestFn // p ∈ S} => R x p.val)) atTop
+          (𝓝 (Plim.map (fun x => fun p : {p : Fin k × TestFn // p ∈ S} => R x p.val))) := by
       intro S
       have hfiniteF : TendstoInDistribution
           (fun (N : ℕ) (ω : Ω') (p : {p : Fin k × TestFn // p ∈ S}) =>
-            F N ω p.1.1 p.1.2)
-          atTop (fun (ω : Ω) (p : {p : Fin k × TestFn // p ∈ S}) => G' ω p.1.1 p.1.2) Q P := by
+            F N ω p.val.1 p.val.2)
+          atTop (fun (ω : Ω) (p : {p : Fin k × TestFn // p ∈ S}) => G' ω p.val.1 p.val.2) Q P := by
         exact tendstoInDistribution_finiteTestReadout_of_htest
           P Q F G' hmeas hG'meas htest' S
       have hfiniteCarrier : TendstoInDistribution
-          (fun (N : ℕ) (ω : Ω') (p : {p : Fin k × TestFn // p ∈ S}) => R (X N ω) p.1)
-          atTop (fun (ω : Ω) (p : {p : Fin k × TestFn // p ∈ S}) => R (Y ω) p.1) Q P := by
+          (fun (N : ℕ) (ω : Ω') (p : {p : Fin k × TestFn // p ∈ S}) => R (X N ω) p.val)
+          atTop (fun (ω : Ω) (p : {p : Fin k × TestFn // p ∈ S}) => R (Y ω) p.val) Q P := by
         apply hfiniteF.congr
           (fun N => Filter.Eventually.of_forall fun ω => by
             funext p
-            change F N ω p.1.1 p.1.2 = (X N ω p.1.1).1.toDistr p.1.2
+            change F N ω p.val.1 p.val.2 = (X N ω p.val.1).val.toDistr p.val.2
             rfl)
           (Filter.Eventually.of_forall fun ω => by
             funext p
-            change G' ω p.1.1 p.1.2 = (Y ω p.1.1).1.toDistr p.1.2
+            change G' ω p.val.1 p.val.2 = (Y ω p.val.1).val.toDistr p.val.2
             rfl)
       have hRfiniteMeas : Measurable
-          (fun x : CarrierTuple => fun p : {p : Fin k × TestFn // p ∈ S} => R x p.1) := by
+          (fun x : CarrierTuple => fun p : {p : Fin k × TestFn // p ∈ S} => R x p.val) := by
         apply measurable_pi_iff.mpr
         intro p
-        exact (measurable_pi_iff.mp hRmeas) p.1
+        exact (measurable_pi_iff.mp hRmeas) p.val
       have hmap (N : ℕ) :
-          (Pseq N).map (fun x => fun p : {p : Fin k × TestFn // p ∈ S} => R x p.1) =
-            ⟨Measure.map (fun ω p => R (X N ω) p.1) (Q N), inferInstance⟩ := by
+          (Pseq N).map (fun x => fun p : {p : Fin k × TestFn // p ∈ S} => R x p.val) =
+            ((Q N).map (fun ω p => R (X N ω) p.val)).toProbabilityMeasure := by
         apply Subtype.ext
-        change Measure.map (fun x => fun p : {p : Fin k × TestFn // p ∈ S} => R x p.1)
+        change Measure.map (fun x => fun p : {p : Fin k × TestFn // p ∈ S} => R x p.val)
             (Measure.map (X N) (Q N)) = _
         rw [Measure.map_map hRfiniteMeas (hXmeas N)]
         rfl
       have hmapLim :
-          Plim.map (fun x => fun p : {p : Fin k × TestFn // p ∈ S} => R x p.1) =
-            ⟨Measure.map (fun ω p => R (Y ω) p.1) P, inferInstance⟩ := by
+          Plim.map (fun x => fun p : {p : Fin k × TestFn // p ∈ S} => R x p.val) =
+            (P.map (fun ω p => R (Y ω) p.val)).toProbabilityMeasure := by
         apply Subtype.ext
-        change Measure.map (fun x => fun p : {p : Fin k × TestFn // p ∈ S} => R x p.1)
+        change Measure.map (fun x => fun p : {p : Fin k × TestFn // p ∈ S} => R x p.val)
             (Measure.map Y P) = _
         rw [Measure.map_map hRfiniteMeas hYmeas]
         rfl
@@ -326,7 +326,7 @@ private theorem tendstoInDistribution_locNegSobolevTuple_of_tight
     have hPM := Analysis.Sobolev.tendsto_probabilityMeasure_of_tight_finiteReadoutLaws
       R hRcont hRmeas hRreadout Pseq Plim hPseqTight hread
     exact ⟨fun N => (hXmeas N).aemeasurable, hYmeas.aemeasurable, by
-      simpa [Pseq, Plim] using hPM⟩
+      simpa only [Pseq, Plim] using hPM⟩
   have hsource : ∀ N, (fun ω =>
       Analysis.Sobolev.locNegSobolevCarrierTupleToFrozen s (X N ω)) =ᵐ[Q N]
         (fun ω => toLocNegSobolevTuple s (F N ω)) := by
@@ -381,18 +381,18 @@ theorem tendstoInDistribution_locNegSobolevTuple
     exact (Measure.isProbabilityMeasure_map_iff (hXmeas N).aemeasurable).2 (inferInstance)
   let _ : ∀ N, IsProbabilityMeasure (μ N) := hμprob
   have hE : ∀ (i : Fin k) (m : ℕ), ∃ M : ℝ≥0∞, M ≠ ⊤ ∧ ∀ N : ℕ,
-      ∫⁻ x, localNegSobolevSq (s / 2) (x i).1.toDistr (localizer m) ∂(μ N) ≤ M := by
+      ∫⁻ x, localNegSobolevSq (s / 2) (x i).val.toDistr (localizer m) ∂(μ N) ≤ M := by
     intro i m
     obtain ⟨C, hC⟩ := hbound i (localizer m)
     refine ⟨ENNReal.ofReal C, ENNReal.ofReal_ne_top, fun N => ?_⟩
     have henergy : Measurable (fun x : CarrierTuple =>
-        localNegSobolevSq (s / 2) (x i).1.toDistr (localizer m)) :=
+        localNegSobolevSq (s / 2) (x i).val.toDistr (localizer m)) :=
       (Analysis.Sobolev.measurable_localEnergy_locNegSobolevCarrier s (s / 2)
         (localizer m)).comp (measurable_pi_apply i)
     calc
-      ∫⁻ x, localNegSobolevSq (s / 2) (x i).1.toDistr (localizer m) ∂(μ N)
-          = ∫⁻ ω, localNegSobolevSq (s / 2) ((X N ω) i).1.toDistr (localizer m) ∂(Q N) := by
-            change ∫⁻ x, localNegSobolevSq (s / 2) (x i).1.toDistr (localizer m)
+      ∫⁻ x, localNegSobolevSq (s / 2) (x i).val.toDistr (localizer m) ∂(μ N)
+          = ∫⁻ ω, localNegSobolevSq (s / 2) ((X N ω) i).val.toDistr (localizer m) ∂(Q N) := by
+            change ∫⁻ x, localNegSobolevSq (s / 2) (x i).val.toDistr (localizer m)
                 ∂Measure.map (X N) (Q N) = _
             rw [lintegral_map henergy (hXmeas N)]
       _ ≤ ENNReal.ofReal C := by
