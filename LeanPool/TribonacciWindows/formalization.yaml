@@ -1,8 +1,8 @@
 version: v0.4
 project:
-  name: Window certificates for 39 shifts of the Tribonacci word
+  name: Window certificates for 41 shifts of the Tribonacci word
   description: For the fixed point starting in a of a ↦ ab, b ↦ ac, c ↦ a, we certify the minimum
-    number of live states for shifts 0 through 32, 33, 34, 43, 45, 80 and 82. A partial binary automaton
+    number of live states for shifts 0–34, 43–45 and 80–82. A partial binary automaton
     reads the most significant digit first. It outputs one of a, b and c at the position given by
     the numeral plus the shift. Leading zeros are allowed and the empty word represents zero. Words
     containing 111 have undefined output. No rejecting sink contributes to the count. Each certificate
@@ -48,6 +48,24 @@ sources:
   relationship: adapts
   note: The six-shift package credits this predecessor and retains its proofs. The additional six
     witnesses occur once here.
+- title: Tribonacci place-value shifts
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/AdditionalShifts.lean
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: We adapt only the first two entries of six_additional_shifts, at 44 and 81. These MIT
+    certificates complete the two triples of consecutive shifts. Neither historical Palomar
+    entry cited above covers this pair.
+- title: Rebuild the Tribonacci shift certificates
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/1c81874731edf902a26eaaace619e2756c6a7608/generate.py
+  authors:
+  - Ranbaixin
+  relationship: background
+  note: Set tool to the path of this script. From the Lean Pool root run
+    python3 "$tool" --mode 41 --check LeanPool/TribonacciWindows.
+    The two modes share the original 39 files. The generator is optional and does not enter the proof.
 - title: Exact minimal automata for shifted Tribonacci words
   type: other
   authors:
@@ -56,7 +74,7 @@ sources:
   id: https://worldresearchstate.com/research/papers/WRS-P006010/v/1/
   note: Preprint WRS-P006010-v1, 10 December 2026. Section 1, equations (1) to (4) and Theorem 1
     on pages 2–3 give the general quotient formula for the same partial padded model. Page 4 lists
-    shifts 0 through 8. The other 30 values, including the decrease from 25 to 23 at shifts 13 and
+    shifts 0 through 8. The other 32 values, including the decrease from 25 to 23 at shifts 13 and
     14, follow by evaluation. The Lean proofs verify concrete machines independently. No priority
     is claimed for the counts or the window method.
 - title: State Complexity of Linear Relations and Linear Subsequences of Automatic Sequences
@@ -90,12 +108,12 @@ automation:
     - OpenAI GPT-6 family
     framework: OpenAI Codex
     prompting_notes: The maintainer requested machine-checkable state complexity proofs. Codex developed
-      the source projects and combined the common checker and 39 certificates.
+      the source projects and combined the common checker and 41 certificates.
   - method: other
     framework: Python and Lean (finite computation)
-    prompting_notes: The 39 generated instance files account for 7141 of 7570 lines in the 42 implementation
-      files, counting comments and blank lines. The tables contain 1807 window rows, 65708 window
-      letters and 1147 live states across the 39 machines. Each instance supplies a projection,
+    prompting_notes: The 41 generated instance files account for 8160 of 8589 lines in the 44 implementation
+      files, counting comments and blank lines. The tables contain 2063 window rows, 83333 window
+      letters and 1256 live states across the 41 machines. Each instance supplies a projection,
       access words, suffix tests and a recovery table. The Lean library checks these finite witnesses
       with kernel reduction.
   - method: agent
@@ -114,12 +132,13 @@ review:
   reviewers:
   - OpenAI Codex
   notes: Independent Codex sessions checked the original statements, the padded partial model and
-    the match with He's general quotient formula. They rebuilt all 39 machines and checked the
-    witness data against the two public sources. No human peer review is claimed.
+    the match with He's general quotient formula. They rebuilt all 41 machines and checked the
+    witness data against the three public sources. No human peer review is claimed.
 fidelity:
-  divergences: The semantics and all nine target signatures are retained. The state type is Fin
+  divergences: The semantics and all nine earlier specifications are unchanged. The state type is Fin
     n, with undefined output represented by none. The finite table does not formalize the general
     quotient theorem, an asymptotic growth law or a complexity bound for constructing machines.
+    Two results from the six place-value shifts are exposed separately here, at 44 and 81.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -142,7 +161,11 @@ status:
     sorry_count: 0
   - declaration: Tribonacci.Shift82.exact_count
     sorry_count: 0
-  notes: The proof library excludes the separate exercises. Both MIT packages are adapted under
+  - declaration: Tribonacci.Shift44.exact_count
+    sorry_count: 0
+  - declaration: Tribonacci.Shift81.exact_count
+    sorry_count: 0
+  notes: The proof library excludes the separate exercises. All three MIT sources are adapted under
     Apache-2.0 contribution headers with the MIT notice retained. No claim of mathematical priority
     is made.
 related_formalizations:
@@ -163,3 +186,9 @@ related_formalizations:
   relationship: adapts
   note: The six-shift package credits this predecessor and retains its proofs. The additional six
     witnesses occur once here.
+- name: Tribonacci place-value shifts
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/AdditionalShifts.lean
+  relationship: adapts
+  note: We adapt only the first two entries of six_additional_shifts, at 44 and 81. These MIT
+    certificates complete the two triples of consecutive shifts. Neither historical Palomar
+    entry cited above covers this pair.
