@@ -1,0 +1,124 @@
+slug: string-modes
+
+title: Declared wave-current string modes, spectrum discrimination, tension scaling, and oscillation thresholds
+
+summary: >-
+  Declared model only. String theory is NOT derived and no
+  measured value is used. In scaled units with declared loop
+  length L, wave speed c, angular factor w, action unit h, and
+  density rho, phononic modes omega_n = w*c*n/L have constant
+  spacing equal to the gap, ratio omega_n/omega_1 = n, mass
+  proportional to n, and strictly positive mass-squared: no
+  massless mode and no tachyon on a finite loop, and gaps differ
+  across different lengths. The declared string comparison law
+  M^2 = s*(N-1) cannot agree with the phononic mass-squared law
+  at three consecutive levels for any declared coefficients.
+  Declared effective tension T = rho*c^2 has tension ratio
+  exactly equal to density ratio at fixed speed, so density
+  bands transfer to tension bands unchanged; density contrast
+  at least 101/100 with tension ratio below 101/100 is
+  impossible under the identification. The declared Bogoliubov
+  crossover is d*k = c, equivalently n <= c*L/(d*w) in mode
+  number. Tower energy of the first N modes is
+  h*gap*N*(N+1)/2 with top-mode share 2/(N+1). Oscillator
+  energy is nonnegative at all states iff frequency-squared is
+  nonnegative, and unbounded below on the negative side. Real
+  enclosures separate sqrt(2) from the phononic ratio 3/2.
+  Background: Joe Bolle string paper, Zenodo
+  10.5281/zenodo.24525944 (CC BY), and main paper
+  10.5281/zenodo.24525538 (CC BY), distinct from this
+  Apache-2.0 Lean source. Distinct from SigmaGeometry
+  (PR #1593) and SectorReadout (PR #1592); Greg Partin's C19
+  work is distinct background credit only.
+
+branch: mathematical physics
+
+entry_module: LeanPool.StringModes.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: Original StringModes formalization (malahydeal/lean-pool)
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original formalization by Joe Bolle and Kai. Joe Bolle directed
+  the research and selected the declared model; Kai assisted with
+  the Lean formalization, audit, and LeanPool port. Background
+  papers are Joe Bolle, Zenodo 10.5281/zenodo.24525944 and
+  10.5281/zenodo.24525538, CC BY, distinct from this Apache-2.0
+  source.
+
+main_declarations:
+  - LeanPool.StringModes.modeFreq_spacing
+  - LeanPool.StringModes.modeFreq_ratio
+  - LeanPool.StringModes.modeMassSq_pos
+  - LeanPool.StringModes.gap_ne_of_length_ne
+  - LeanPool.StringModes.three_point_discrimination
+  - LeanPool.StringModes.phononic_dominates_iff
+  - LeanPool.StringModes.phononic_mode_bound
+  - LeanPool.StringModes.tension_ratio_eq_density_ratio
+  - LeanPool.StringModes.tension_band_iff
+  - LeanPool.StringModes.towerEnergy_formula
+  - LeanPool.StringModes.top_mode_share
+  - LeanPool.StringModes.oscEnergy_nonneg_all_iff
+  - LeanPool.StringModes.oscEnergy_unbounded_of_neg
+  - LeanPool.StringModes.ratio_bands_disjoint
+  - LeanPool.StringModes.tension_falsification_band
+  - LeanPool.StringModes.sqrtTwo_enclosure
+  - LeanPool.StringModes.phononic_ratio_above_string_ratio
+
+main_results:
+  - declaration: LeanPool.StringModes.modeFreq_spacing
+    informal: "Phononic mode spacing is constantly the fundamental gap w*c/L."
+  - declaration: LeanPool.StringModes.modeFreq_ratio
+    informal: "Mode frequency ratio omega_n/omega_1 equals n exactly, independent of declared w, c, L."
+  - declaration: LeanPool.StringModes.modeMassSq_pos
+    informal: "No tachyon: declared phononic mass-squared is strictly positive for every positive mode."
+  - declaration: LeanPool.StringModes.gap_ne_of_length_ne
+    informal: "Non-universality: loops of different declared lengths have different gaps."
+  - declaration: LeanPool.StringModes.three_point_discrimination
+    informal: "Phononic mass-squared law and string comparison law cannot agree at three consecutive levels for any declared coefficients."
+  - declaration: LeanPool.StringModes.phononic_dominates_iff
+    informal: "Bogoliubov phononic term dominates iff d*k <= c or k = 0; crossover k = c/d."
+  - declaration: LeanPool.StringModes.phononic_mode_bound
+    informal: "Phononic regime in mode number is exactly n <= c*L/(d*w)."
+  - declaration: LeanPool.StringModes.tension_ratio_eq_density_ratio
+    informal: "Declared tension T = rho*c^2: tension ratio equals density ratio at fixed speed."
+  - declaration: LeanPool.StringModes.tension_band_iff
+    informal: "Density ratio band transfers to tension ratio band with identical endpoints, and conversely."
+  - declaration: LeanPool.StringModes.towerEnergy_formula
+    informal: "First N modes total energy h*gap*N*(N+1)/2, by induction."
+  - declaration: LeanPool.StringModes.top_mode_share
+    informal: "Top mode carries exactly fraction 2/(N+1) of tower energy."
+  - declaration: LeanPool.StringModes.oscEnergy_nonneg_all_iff
+    informal: "Oscillator energy nonnegative at all states iff frequency-squared nonnegative; exact threshold u = 0."
+  - declaration: LeanPool.StringModes.oscEnergy_unbounded_of_neg
+    informal: "Negative frequency-squared: oscillator energy unbounded below, explicit witness for every bound."
+  - declaration: LeanPool.StringModes.ratio_bands_disjoint
+    informal: "Ratio bands within 1 of phononic prediction 2 and free-particle prediction 4 are disjoint."
+  - declaration: LeanPool.StringModes.tension_falsification_band
+    informal: "Density contrast at least 101/100 with tension ratio below 101/100 is impossible under the declared identification."
+  - declaration: LeanPool.StringModes.sqrtTwo_enclosure
+    informal: "Real enclosure sqrt(2) in (1414/1000, 1415/1000), by squaring endpoints."
+  - declaration: LeanPool.StringModes.phononic_ratio_above_string_ratio
+    informal: "Phononic mass ratio 3/2 exceeds string-comparison ratio sqrt(2) by more than 85/1000."
+
+tags:
+  - mathematical-physics
+  - spectrum
+  - obstruction
+
+msc:
+  - 81Q05
+  - 82B20
