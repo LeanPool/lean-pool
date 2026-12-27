@@ -5,15 +5,16 @@ Authors: Ranbaixin
 -/
 module
 
+public import LeanPool.DBonacciShifts.Precise
 public import LeanPool.DBonacciShifts.ProbeCount
 meta import LeanPoolLinters.Challenge
 
 /-!
-# State bounds, canonical inputs and single-suffix tests
+# State bounds and suffix tests for shifted d-bonacci words
 
-The first three statements concern machines that reject illegal inputs. The next four
-consider correctness only on legal inputs starting with one. The last four classify
-individual suffixes that recover the number of trailing ones in a prefix.
+The first seven statements cover machines on padded and positive canonical inputs.
+Four statements describe legal suffixes that separate phases. The last two concern
+distinguishing prefixes with the same number of trailing ones.
 -/
 
 challenge_pair
@@ -98,3 +99,27 @@ public theorem problem_width :
     (∃ w : List Bool, Probe d s pos w ∧ w.length ≤ l) ↔
       (if s < 2 ^ (d - 1) then s else s - 2 ^ (d - 2)) ≤ cut d l :=
   Multinacci.Probes.width
+
+open Multinacci.Late
+
+public theorem problem_cutoff :
+    ∀ (d s j : ℕ) (_hd : 2 ≤ d) (_lo : cut d j < s) (_hi : s ≤ cut d (j + 1)),
+    (∀ p q u : List Bool, legal d 0 p = true → legal d 0 q = true →
+      phase 0 p = phase 0 q → j < u.length →
+      shiftedBy d s (p ++ u) = shiftedBy d s (q ++ u)) ∧
+    (∃ p q u : List Bool, legal d 0 p = true ∧ legal d 0 q = true ∧
+      phase 0 p = phase 0 q ∧ u.length = j ∧
+      shiftedBy d s (p ++ u) ≠ shiftedBy d s (q ++ u)) :=
+  Multinacci.Late.cutoff
+
+public theorem problem_precise :
+    ∀ (d s : ℕ) (_hd : 2 ≤ d) (_hs : 0 < s),
+    ∃! j : ℕ, cut d j < s ∧ s ≤ cut d (j + 1) ∧
+      (∀ p q u : List Bool, legal d 0 p = true → legal d 0 q = true →
+        phase 0 p = phase 0 q → j < u.length →
+        shiftedBy d s (p ++ u) = shiftedBy d s (q ++ u)) ∧
+      (∃ p q u : List Bool, legal d 0 p = true ∧ legal d 0 q = true ∧
+        phase 0 p = phase 0 q ∧ u.length = j ∧
+        legal d 0 (p ++ u) = true ∧ legal d 0 (q ++ u) = true ∧
+        shiftedBy d s (p ++ u) ≠ shiftedBy d s (q ++ u)) :=
+  Multinacci.Late.precise
