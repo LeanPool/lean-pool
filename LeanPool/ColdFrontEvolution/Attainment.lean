@@ -93,8 +93,8 @@ theorem front_evolution_linear_reversible :
         ∧ frontInvEvolve c q t (frontEvolve c q t s) = s := by
   intro c q denominator s u k t
   unfold frontEvolve frontStep frontInvEvolve
-  exact ⟨evolve_addState denominator s u t, evolve_scaleState denominator k s t,
-    evolve_zeroState denominator t, frontInvStep_step denominator s,
+  exact ⟨evolve_addState s u t, evolve_scaleState k s t,
+    evolve_zeroState t, frontInvStep_step denominator s,
     frontStep_invStep denominator s, frontInvEvolve_evolve denominator s t⟩
 
 /-- **Main: finite propagation and exact outgoing
@@ -238,34 +238,8 @@ theorem front_interface_matching_unique :
 
 private theorem frontPacket_after (c q A : Rat) (n k : Nat) :
     frontEvolve c q (n + 1 + k) (spikeState A n) =
-      reflectedState (reflCoeff 1 (c * q) * A) (transCoeff 1 (c * q) * A) k := by
-  unfold frontEvolve
-  by_cases denominator : 1 + c * q ≠ 0
-  · exact evolve_spike_after denominator A n k
-  · have exceptional : c * q = -1 := by grind
-    rw [exceptional]
-    have reflectZero : reflCoeff 1 (-1) = 0 := by
-      simp [reflCoeff, LeanPool.BounceInterface.reflect, LeanPool.BounceInterface.bounce]
-    have transmitZero : transCoeff 1 (-1) = 0 := by
-      simp [transCoeff, LeanPool.BounceInterface.transmit]
-    rw [reflectZero, transmitZero, zero_mul]
-    apply WaveState.ext_fields <;> intro i
-    · rw [evolve_lr]
-      simp [spikeState, reflectedState, deltaAt, show i + (n + 1 + k) ≠ n by omega]
-    · by_cases past : n + 1 + k ≤ i
-      · rw [evolve_ll_of_le _ _ _ past]
-        simp [spikeState, reflectedState, deltaAt]
-      · have time : n + 1 + k = (n + k - i) + 1 + i := by omega
-        rw [time, evolve_ll_outgoing]
-        simp [outL, reflectedState, deltaAt]
-    · by_cases past : n + 1 + k ≤ i
-      · rw [evolve_rr_of_le _ _ _ past]
-        simp [spikeState, reflectedState, deltaAt]
-      · have time : n + 1 + k = (n + k - i) + 1 + i := by omega
-        rw [time, evolve_rr_outgoing]
-        simp [outR, reflectedState, deltaAt]
-    · rw [evolve_rl]
-      rfl
+      reflectedState (reflCoeff 1 (c * q) * A) (transCoeff 1 (c * q) * A) k :=
+  evolve_spike_after A n k
 
 private theorem frontPacket_energy {c q : Rat} (positive : 0 < c * q) (A : Rat) (n k : Nat) :
     let state := frontEvolve c q (n + 1 + k) (spikeState A n)
