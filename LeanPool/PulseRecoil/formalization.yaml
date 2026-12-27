@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Pulse recoil on a discrete harmonic chain: segment momentum balance by telescoping bond forces, free and fixed ends, recoil velocity and energy, Cauchy energy-momentum bound, and falsification thresholds"
+  description: >-
+    Exact rational formalization of a specified discrete harmonic chain with
+    a light-pulse impulse: telescoping segment momentum balance, free-end
+    conservation, fixed-end exchange, recoil velocity, sign, energy and
+    scaling, finite-sum Cauchy energy-momentum bound by induction,
+    excess-energy decomposition, and sharp falsification thresholds.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Main-paper background, CC BY 4.0, distinct from this Apache-2.0 Lean
+      source by Joe Bolle with Kai. Context only: the discrete harmonic
+      chain, the pulse momentum E/c, and every threshold here are declared
+      model inputs, and no main-paper claim is formalized or derived here.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, Apache-2.0,
+      distinct from this project; Partin is not a coauthor here, and
+      derivation of this chain or of recoil from C19 dynamics is not claimed.
+
+classification:
+  msc2020: ["70F10", "82B20"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate model
+    only. The chain, spring stiffness, pulse energy and speed, and
+    thresholds are declared inputs; no physical constant is derived. No
+    reflection law, cold-front, or mode-spectrum content: that is
+    BounceInterface, ColdFrontMeasured, and StringModes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.PulseRecoil.segment_force_telescope"
+      file: "LeanPool/PulseRecoil/Momentum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.segment_momentum_step"
+      file: "LeanPool/PulseRecoil/Momentum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.free_end_conservation"
+      file: "LeanPool/PulseRecoil/Momentum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.iterated_free_end_conservation"
+      file: "LeanPool/PulseRecoil/Momentum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.fixed_end_momentum_exchange"
+      file: "LeanPool/PulseRecoil/Momentum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.momentum_leak_bound"
+      file: "LeanPool/PulseRecoil/Momentum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.recoil_momentum_balance"
+      file: "LeanPool/PulseRecoil/Recoil.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.recoil_velocity_eq"
+      file: "LeanPool/PulseRecoil/Recoil.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.recoil_sign_direction"
+      file: "LeanPool/PulseRecoil/Recoil.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.recoil_energy_eq"
+      file: "LeanPool/PulseRecoil/Recoil.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.recoil_scaling"
+      file: "LeanPool/PulseRecoil/Recoil.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.weighted_cauchy_momentum"
+      file: "LeanPool/PulseRecoil/EnergyBounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.kinetic_energy_lower_bound"
+      file: "LeanPool/PulseRecoil/EnergyBounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.energy_excess_decomposition"
+      file: "LeanPool/PulseRecoil/EnergyBounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.uniform_velocity_equality"
+      file: "LeanPool/PulseRecoil/EnergyBounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.recoil_threshold_iff"
+      file: "LeanPool/PulseRecoil/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PulseRecoil.capstone_pulse_recoil"
+      file: "LeanPool/PulseRecoil/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) assisted with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared model assumptions. The chain is a
+    one-dimensional nearest-neighbour harmonic chain over Rat with explicit
+    momentum steps; continuum limits, dispersion, and mode spectra are not
+    formalized. Pulse momentum E/c is a declared input, not a derived
+    constant. Signed momenta and velocities are signed throughout. Overlap
+    with BounceInterface, ColdFrontMeasured, and StringModes: those projects
+    prove the reflection law, its measurement theory, and normal modes; this
+    project contains no reflection coefficient, impedance ratio, cold front,
+    or mode spectrum and re-proves none of their mains.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with their exact
+    explicit binders and hypotheses. Submission differs from Challenge only
+    in proof terms (single identifier per theorem) and imports the core
+    modules directly. Imports lists the root, core modules, and Submission,
+    excluding Challenge. Root module is doc-only.
