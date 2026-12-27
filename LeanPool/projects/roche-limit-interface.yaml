@@ -1,0 +1,157 @@
+slug: roche-limit-interface
+
+title: "Roche limit interface: cubed threshold and intact window"
+
+summary: >-
+  Exact rational formalization of a candidate interface
+  width softening effective primary density at the
+  Roche limit. No added numbers: coefficient,
+  primary and satellite densities, scale, width,
+  cubed distance, targets, interval bounds, ramp
+  decrement, scaling, and tolerance are declared
+  inputs; the only known relation used is cubed
+  Roche distance proportional to declared coefficient
+  times primary density over satellite density, with
+  the Roche record cited qualitatively only, no
+  measured value used, and no DOI asserted. Width
+  shrinks the cubed limit by exactly scale over
+  scale plus width, a satellite the sharp limit
+  disrupts stays intact past an exact width
+  threshold, and critical satellite density falls
+  by the same factor. Interval readouts force sharp
+  bounds, inspiral crosses the limit in finite
+  steps, tolerance and driven targets are attained,
+  and exact arrival at zero or sharp is obstructed.
+  Scaling regimes, obstructions, and exact kill
+  criteria are proved. C19 foundation is Greg D.
+  Partin's construction, credited distinctly, not a
+  coauthor, no C19 result used. Candidate model
+  only; physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.RocheLimitInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: RocheLimitInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/roche-limit-interface
+  license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most of
+  the Lean proofs and carried out the formalization and pool port. Joe
+  Bolle is responsible for the submission, on branch
+  malahydeal/roche-limit-interface of malahydeal/lean-pool. Licenses distinct: this
+  Lean source Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
+  MIT, credited distinctly, not a coauthor, no C19 result used;
+  Roche record cited qualitatively only, no measured value
+  used and no DOI asserted. No added numbers: declared inputs only, all else falls out
+  of the known Roche relation and the specified dynamics.
+
+main_declarations:
+  - LeanPool.RocheLimitInterface.roche_profile_exact
+  - LeanPool.RocheLimitInterface.disruption_threshold
+  - LeanPool.RocheLimitInterface.width_elimination_threshold
+  - LeanPool.RocheLimitInterface.cross_readout_consistency
+  - LeanPool.RocheLimitInterface.width_identification
+  - LeanPool.RocheLimitInterface.ratio_closure
+  - LeanPool.RocheLimitInterface.monotonicity_exact
+  - LeanPool.RocheLimitInterface.interval_readout_bounds
+  - LeanPool.RocheLimitInterface.interval_width_bounds
+  - LeanPool.RocheLimitInterface.interval_common_width
+  - LeanPool.RocheLimitInterface.evolution_closed_form
+  - LeanPool.RocheLimitInterface.accumulation_exact
+  - LeanPool.RocheLimitInterface.tolerance_attainment
+  - LeanPool.RocheLimitInterface.finite_arrival_obstruction
+  - LeanPool.RocheLimitInterface.driven_attainment
+  - LeanPool.RocheLimitInterface.width_regimes
+  - LeanPool.RocheLimitInterface.scaling_regimes
+  - LeanPool.RocheLimitInterface.degeneracy_obstruction
+  - LeanPool.RocheLimitInterface.falsification_kill_criteria
+  - LeanPool.RocheLimitInterface.capstone_roche_limit_interface
+
+main_results:
+  - declaration: LeanPool.RocheLimitInterface.roche_profile_exact
+    informal: >-
+      cubed Roche distance positive, sharp times softening, below sharp with exact held-back share, ratio and half-width values.
+  - declaration: LeanPool.RocheLimitInterface.disruption_threshold
+    informal: >-
+      margin sign iff cubed distance against cubed Roche distance; intact iff satellite density above critical, disrupted iff below.
+  - declaration: LeanPool.RocheLimitInterface.width_elimination_threshold
+    informal: >-
+      intact iff width past exact threshold; intact window between candidate and sharp limits.
+  - declaration: LeanPool.RocheLimitInterface.cross_readout_consistency
+    informal: >-
+      critical satellite density, critical primary density, recovered softening and width all recover the system at the readout.
+  - declaration: LeanPool.RocheLimitInterface.width_identification
+    informal: >-
+      width recovered from readout, equal readouts force equal width, softening equality iff width equality.
+  - declaration: LeanPool.RocheLimitInterface.ratio_closure
+    informal: >-
+      two-satellite and two-primary ratios exact with width cancelling; three-system closure to one.
+  - declaration: LeanPool.RocheLimitInterface.monotonicity_exact
+    informal: >-
+      cubed Roche distance falls with width and satellite density, rises with primary density and scale.
+  - declaration: LeanPool.RocheLimitInterface.interval_readout_bounds
+    informal: >-
+      interval readout forces sharp recovered width bounds, span exact, endpoint attained at readout.
+  - declaration: LeanPool.RocheLimitInterface.interval_width_bounds
+    informal: >-
+      width interval traps cubed Roche distance between reversed endpoints, span exact.
+  - declaration: LeanPool.RocheLimitInterface.interval_common_width
+    informal: >-
+      two systems sharing one width have overlapping recovered intervals.
+  - declaration: LeanPool.RocheLimitInterface.evolution_closed_form
+    informal: >-
+      inspiral and density ramp closed forms and steps; inspiral crosses limit and density crosses critical in finite steps.
+  - declaration: LeanPool.RocheLimitInterface.accumulation_exact
+    informal: >-
+      accumulated margin exact quadratic closed form; margin eventually negative.
+  - declaration: LeanPool.RocheLimitInterface.tolerance_attainment
+    informal: >-
+      wide enough width drives cubed Roche distance below every tolerance and keeps satellite intact.
+  - declaration: LeanPool.RocheLimitInterface.finite_arrival_obstruction
+    informal: >-
+      zero, sharp, and unit softening obstructed at finite positive width.
+  - declaration: LeanPool.RocheLimitInterface.driven_attainment
+    informal: >-
+      driven width, satellite density, and coefficient attain declared targets.
+  - declaration: LeanPool.RocheLimitInterface.width_regimes
+    informal: >-
+      zero width sharp, half width halves cubed distance, large-width bound exact.
+  - declaration: LeanPool.RocheLimitInterface.scaling_regimes
+    informal: >-
+      joint density and scale-width scaling invariant; coefficient scaling linear.
+  - declaration: LeanPool.RocheLimitInterface.degeneracy_obstruction
+    informal: >-
+      no function of a single readout across systems returns width; scale-width scaling family.
+  - declaration: LeanPool.RocheLimitInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: at or above sharp, intact and disrupted at once, margin sign mismatch, equal readouts different widths.
+  - declaration: LeanPool.RocheLimitInterface.capstone_roche_limit_interface
+    informal: >-
+      capstone: softening factor, below sharp, width threshold, width and critical-density recovery. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 70F15
+  - 85A05
