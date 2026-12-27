@@ -13,9 +13,10 @@ summary: >-
     supporting slope must be the tangent slope. The binodal region is strictly
     outside the spinodal region: bands 87..177 and 545..635 are locally convex
     but globally unsupported, with 177 and 545 reflecting to each other at
-    exact negative gap. In the stable region the constant profile is the
-    unique same-mean finite-chain minimizer at nonnegative coupling,
-    discharging the imported PreparedStability minimizer hypothesis. C19 action
+    exact negative gap. For a rational mean y <= 86 or y >= 636, a finite
+    profile with zero total deviation from y, and nonnegative coupling, the
+    constant profile at the same length is the unique energy minimizer. This
+    discharges the imported PreparedStability supporting-line hypothesis. C19 action
     input is Greg D. Partin published model, credited distinctly, not a
     coauthor, no C19Core theorem imported. Candidate only: preparation
     existence, full C19 stability, and measured bounce remain open.
@@ -33,9 +34,9 @@ source:
   authors:
     - Joseph Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/665f99c6bdd97c1723ae8caac9dca30e88fa3fab/LeanPool/PreparedBinodal
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/prepared-binodal
+  commit: 665f99c6bdd97c1723ae8caac9dca30e88fa3fab
 
 license: Apache-2.0
 
@@ -129,7 +130,8 @@ main_results:
       nonconstant same-mean profile strictly higher energy even at zero coupling.
   - declaration: LeanPool.PreparedBinodal.uniqueness_binodal
     informal: >-
-      tied minimizer in stable region is identically the mean density at nonnegative coupling.
+      at nonnegative coupling and y <= 86 or y >= 636, a same-length profile with zero total deviation
+      from y that ties the constant profile has every site equal to y.
   - declaration: LeanPool.PreparedBinodal.reflected_pair_beats_uniform
     informal: >-
       reflected pair beats uniform 361 profile strictly between endpoints 0 and 722.
@@ -149,6 +151,6 @@ tags:
   - supporting-line
   - candidate-model
 
-msc2020:
+msc:
   - "82B20"
   - "82B26"

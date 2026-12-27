@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -88,7 +89,7 @@ witness instead: the gap there is negative. The supporting
 line fails at `361` as well; only the witness changes. -/
 theorem gap_neg_at_reference (S0 : Rat) :
     tangentGap S0 362 361 < 0 := by
-  unfold tangentGap compF compFp
+  unfold tangentGap compF LeanPool.DensityGradient.compF compFp
   grind
 
 /-! ## Supporting line: sufficiency -/
@@ -244,7 +245,7 @@ contributes. Stated multiplied out to avoid division. -/
 theorem reflected_secant_slope (S0 y : Rat) :
     compF S0 (722 - y) - compF S0 y
       = (-361 / 2) * ((722 - y) - y) := by
-  unfold compF
+  unfold compF LeanPool.DensityGradient.compF
   grind
 
 /-- The tangent slope equals the reflected secant slope

@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -11,7 +12,6 @@ public import LeanPool.PreparedStability.Potential
 # Prepared binodal: tangent gap of the compensated C19 energy
 
 Candidate only. Claims only what is proved below.
-Lean core only, no Mathlib.
 
 The merged `PreparedStability` package proves that a constant
 profile minimizes finite-chain energy under an explicitly
@@ -234,13 +234,13 @@ quotient above plus the compensating quadratic, whose
 tangent remainder is `-(x - y)^2 / 4`. -/
 theorem tangent_gap_identity (S0 x y : Rat) :
     tangentGap S0 x y = (x - y) ^ 2 * gapBracket x y := by
-  unfold tangentGap gapBracket compF compFp
+  unfold tangentGap gapBracket compF LeanPool.DensityGradient.compF compFp
   grind
 
 /-- The gap does not depend on the compensation level. -/
 theorem tangent_gap_s0_cancel (S0 T x y : Rat) :
     tangentGap S0 x y = tangentGap T x y := by
-  unfold tangentGap compF
+  unfold tangentGap compF LeanPool.DensityGradient.compF
   grind
 
 /-- The gap at the tangent point itself is zero. -/
@@ -317,7 +317,7 @@ sign at every `x`, minimized at the reflected point. The
 gap between those two signs is the metastable band. -/
 theorem gapBracket_self (y : Rat) :
     gapBracket y y = compFpp y / 2 := by
-  unfold gapBracket compFpp
+  unfold gapBracket compFpp LeanPool.DensityGradient.compFpp
   grind
 
 /-- Supporting-slope gap in tangent form: replacing the

@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -21,9 +22,10 @@ the reference density `361`, where `362` is the witness.
 Any claim that local convexity (`compFpp y > 0`) implies
 global supporting stability is refuted in the metastable
 bands `87..177` and `545..635`, with exact examples at
-`177` and `545`. Conversely, outside `86..636` the
-supporting line exists and the constant profile is the
-unique same-mean minimizer at nonnegative coupling.
+`177` and `545`. For a rational mean `y ≤ 86` or `y ≥ 636`,
+a profile with zero total deviation from `y`, and
+nonnegative coupling, the constant profile uniquely
+minimizes energy among profiles of the same length.
 
 What would kill this package: a rational density in
 `87..635` with a supporting slope, a density outside with
@@ -126,12 +128,12 @@ that merged `PreparedStability` left unresolved is exactly
 characterized: tangent supporting line at `y` iff
 `19^8 <= 3 * (y - 361)^4`; at integer resolution it holds
 for `y <= 86` or `y >= 636` and fails at every slope for
-`87 <= y <= 635`; the metastable bands are locally convex
-but unsupported; and in the stable region the constant
-profile is the unique same-mean chain minimizer at
-nonnegative coupling. Candidate only: preparation
-existence, full C19 stability, and measured bounce remain
-open. -/
+`87 <= y <= 635`. The metastable bands are locally convex
+and globally unsupported. For `y <= 86` or `y >= 636`,
+nonnegative coupling and zero total deviation from `y`,
+the constant profile uniquely minimizes energy among
+chains of the same length. Preparation existence, full
+C19 stability, and measured bounce remain open. -/
 theorem capstone_prepared_binodal (S0 : Rat) :
     (∀ y : Rat, SupportingAt S0 y
       ↔ 19 ^ 8 ≤ 3 * (y - 361) ^ 4)

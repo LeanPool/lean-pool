@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -232,7 +233,7 @@ theorem reflected_pair_excess (S0 y : Rat) :
     compF S0 y + compF S0 (722 - y) - 2 * compF S0 361
       = (y - 361) ^ 2 * ((y - 361) ^ 4 - 19 ^ 8)
         / (2 * 19 ^ 8) := by
-  unfold compF
+  unfold compF LeanPool.DensityGradient.compF
   grind
 
 /-- Reflected pair beats uniformity at the reference mean
@@ -274,7 +275,7 @@ excess vanishes, since `(361)^4 = 19^8` exactly. -/
 theorem reflected_pair_endpoints (S0 : Rat) :
     compF S0 0 + compF S0 722 = 2 * compF S0 361
     ∧ compF S0 722 + compF S0 0 = 2 * compF S0 361 := by
-  constructor <;> unfold compF <;> grind
+  constructor <;> unfold compF LeanPool.DensityGradient.compF <;> grind
 
 /-- Two-site chain form: the reflected pair as a chain
 profile has mean `361` and, between endpoints, lower local

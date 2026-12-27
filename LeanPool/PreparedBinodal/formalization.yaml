@@ -15,9 +15,10 @@ project:
     supporting slope must be the tangent slope. The binodal region is strictly
     outside the spinodal region: bands 87..177 and 545..635 are locally convex
     but globally unsupported, with 177 and 545 reflecting to each other at
-    exact negative gap. In the stable region the constant profile is the
-    unique same-mean finite-chain minimizer at nonnegative coupling,
-    discharging the imported PreparedStability minimizer hypothesis. C19 action
+    exact negative gap. For a rational mean y <= 86 or y >= 636, a finite
+    profile with zero total deviation from y, and nonnegative coupling, the
+    constant profile at the same length is the unique energy minimizer. This
+    discharges the imported PreparedStability supporting-line hypothesis. C19 action
     input is Greg D. Partin published model, credited distinctly, not a
     coauthor, no C19Core theorem imported. Candidate only: preparation
     existence, full C19 stability, and measured bounce remain open.
@@ -26,6 +27,13 @@ project:
   license: "Apache-2.0"
 
 sources:
+  - title: "Original PreparedBinodal Lean formalization"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/665f99c6bdd97c1723ae8caac9dca30e88fa3fab/LeanPool/PreparedBinodal"
+    type: "formalization"
+    relationship: "adapts"
+    license: "Apache-2.0"
+
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -65,6 +73,8 @@ status:
     only. Densities are rational variables; the supporting-line threshold
     is exact for all rational site densities, with integer regions
     y<=86 or y>=636 stable and 87<=y<=635 unsupported at every slope.
+    The fixed-length chain comparison assumes nonnegative coupling and zero
+    total deviation from a mean y <= 86 or y >= 636.
     Equality at the threshold 3*(y-361)^4 = 19^8 is stated as a bracket
     condition; rational attainment is not claimed either way.
     Preparation existence, full C19 dynamical stability, and measured
@@ -134,14 +144,12 @@ status:
       informal: "capstone: exact iff, integer regions, no slope middle, metastable separation, minimizer and uniqueness"
 
 automation:
-  manual:
-    - "Joe Bolle: research direction, model design, selection, review, responsible author and submitter"
-  agent:
-    - "Kai (AI): most Lean proofs, formalization, audit, and pool port"
-  note: >-
-    AI provenance, not mix. Greg D. Partin C19 action credited distinctly,
-    not a coauthor. Challenge and Submission are generated restatements,
-    marked non-evidence, identical statements differing only in proof terms.
+  methods:
+    - method: "manual"
+      tool_setup: "Joseph Bolle directed the research, designed the model, and reviewed the results."
+    - method: "agent"
+      tool_setup: "Kai wrote most Lean proofs and assisted with auditing and the Lean Pool port."
+  notes: "Joseph Bolle is responsible for the submission."
 
 fidelity:
   divergences: >-
@@ -155,12 +163,4 @@ fidelity:
 
 review:
   status: "agent-reviewed"
-  note: >-
-    Local mirror build with Lean v4.36.0 and warningAsError over entry,
-    five core modules, Submission, and Imports, importing the local
-    PreparedStability Potential and Chain modules; Challenge compiled
-    under a local challenge_pair stub with exactly twenty expected sorry
-    warnings; axiom audit of all twenty mains shows only propext,
-    Classical.choice, Quot.sound. Real LeanPoolLinters, mk_all check,
-    upstream challenge checker, and card schema were not run in a pool
-    checkout. Imports excludes Challenge.
+  notes: "The pool exercise pair restates the twenty registered main results."
