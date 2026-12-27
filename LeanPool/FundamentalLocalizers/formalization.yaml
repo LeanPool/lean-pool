@@ -3,20 +3,24 @@ version: v0.4
 project:
   name: Fundamental localizers, duality, and W-equivalences over a base
   description: Grothendieck's homotopy theory of small categories with respect to a fundamental
-    localizer W, building on the basic localizers of HomotopyTheoryOfCategories. Through the
-    twisted arrow category, a functor is in W exactly when its opposite is, which gives the dual
-    of Quillen's Theorem A and the invariance of asphericity under passage to the opposite
-    category. A functor bijective on connected components whose restrictions to the components
-    are in W is in W. Over a base S, fibrewise, local and colocal W-equivalences are compared;
-    they coincide for proper, resp. smooth, categories over S, and the direct image along a
-    functor S → T preserves local and colocal W-equivalences. Total asphericity with respect to
-    W₀ is the connectedness of products of representables, and B(ℤ/2) is totally W₋₁-aspherical
-    but not totally W∞-aspherical. On the side of localizations, the « emballage » theorem gives
-    an equivalence of localized categories induced by the inclusion of a full subcategory, a
-    functor of path categories induces a fully faithful right adjoint between two localizations,
-    and in a category with weak equivalences and fibrations admitting factorizations the
-    inclusion of the fibrant objects induces an equivalence of localized categories, while weak
-    equivalences between fibrations are stable under base change when W is right proper.
+    localizer W, building on the basic localizers of HomotopyTheoryOfCategories. Through the twisted
+    arrow category, a functor is in W exactly when its opposite is, which gives the dual of Quillen's
+    Theorem A and the invariance of asphericity under passage to the opposite category. A functor
+    bijective on connected components whose restrictions to the components are in W is in W. Over
+    a base S, fibrewise equivalences agree with local equivalences for W-proper maps and
+    with colocal equivalences for W-smooth maps. Direct image along S → T preserves local and
+    colocal W-equivalences. Total W₀-asphericity means nonemptiness together with connectedness
+    of the category of elements of each product of representables. The latter condition also
+    follows from total W-asphericity for W ⊆ W₀. B(ℤ/2) is totally W₋₁-aspherical but not
+    totally W∞-aspherical. On the side of localizations, Grothendieck's « emballage » theorem gives an
+    equivalence of localized categories induced by the inclusion of a full subcategory, a functor of
+    path categories induces a fully faithful right adjoint between two localizations, and in a
+    category with finite products, the fibrant objects give an equivalent localization when W
+    satisfies two-out-of-three, fibrations are closed under composition and pullback, and each
+    morphism factors as a weak equivalence with the left lifting property against fibrations
+    followed by a fibration. A separate base-change theorem uses pullbacks, right properness,
+    pullback stability of fibrations, W–fibration factorization, and composition and
+    postcomposition cancellation for W.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -26,6 +30,13 @@ classification:
   - 18N40
   - 18E35
 sources:
+- title: GrothendieckArchivesProofs CategoryTheory Lean formalization
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/tree/7be685a1013fd858c3273164d5514ccf0cd7908a/Grothendieck/CategoryTheory
+  authors: [Michel Hua]
+  type: software
+  relationship: adapts
+  license: Apache-2.0
+  note: The original Lean proofs in the Folder157 modules are adapted under standard names.
 - title: G. Maltsiniotis, La théorie de l'homotopie de Grothendieck, Astérisque 301 (2005)
   id: https://www.numdam.org/item/AST_2005__301__R1_0/
   relationship: formalizes

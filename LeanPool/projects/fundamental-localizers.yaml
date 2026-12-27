@@ -5,16 +5,20 @@ summary: Grothendieck's homotopy theory of small categories with respect to a fu
   arrow category, a functor is in W exactly when its opposite is, which gives the dual of Quillen's
   Theorem A and the invariance of asphericity under passage to the opposite category. A functor
   bijective on connected components whose restrictions to the components are in W is in W. Over
-  a base S, fibrewise, local and colocal W-equivalences are compared; they coincide for proper,
-  resp. smooth, categories over S, and the direct image along a functor S → T preserves local and
-  colocal W-equivalences. Total asphericity with respect to W₀ is the connectedness of products of
-  representables; this needs W ⊆ W₀, as B(ℤ/2) is totally W₋₁-aspherical but not totally
-  W∞-aspherical. On the side of localizations, Grothendieck's « emballage » theorem gives an
+  a base S, fibrewise equivalences agree with local equivalences for W-proper maps and
+  with colocal equivalences for W-smooth maps. Direct image along S → T preserves local and
+  colocal W-equivalences. Total W₀-asphericity means nonemptiness together with connectedness
+  of the category of elements of each product of representables. The latter condition also
+  follows from total W-asphericity for W ⊆ W₀. B(ℤ/2) is totally W₋₁-aspherical but not
+  totally W∞-aspherical. On the side of localizations, Grothendieck's « emballage » theorem gives an
   equivalence of localized categories induced by the inclusion of a full subcategory, a functor of
   path categories induces a fully faithful right adjoint between two localizations, and in a
-  category with weak equivalences and fibrations admitting factorizations the inclusion of the
-  fibrant objects induces an equivalence of localized categories, while weak equivalences between
-  fibrations are stable under base change when W is right proper.
+  category with finite products, the fibrant objects give an equivalent localization when W
+  satisfies two-out-of-three, fibrations are closed under composition and pullback, and each
+  morphism factors as a weak equivalence with the left lifting property against fibrations
+  followed by a fibration. A separate base-change theorem uses pullbacks, right properness,
+  pullback stability of fibrations, W–fibration factorization, and composition and
+  postcomposition cancellation for W.
 branch: category theory
 entry_module: LeanPool.FundamentalLocalizers
 authors:
@@ -77,8 +81,8 @@ main_results:
   informal: For categories X and Y that are W-smooth over S, a functor from X to Y over S is a
     fibrewise W-equivalence exactly when every induced functor s\X → s\Y is in W.
 - declaration: LeanPool.FundamentalLocalizers.isFiberwiseEquivalence_iff_of_fibration
-  informal: For categories X and Y fibred over S with respect to W, the fibrewise, local and
-    colocal W-equivalences over S coincide, and they lie in W.
+  informal: If X → S and Y → S each satisfy the slice and coslice W-fibration conditions,
+    fibrewise, local and colocal W-equivalences over S coincide, and they lie in W.
 - declaration: LeanPool.FundamentalLocalizers.IsLocalEquivalence.comp
   informal: For a functor g from S to T, a W-equivalence local over S is a W-equivalence local
     over T when the categories over S are regarded as categories over T.
@@ -102,14 +106,15 @@ main_results:
     lifting property with respect to fibrations are equal in the localization of the fibrant
     objects.
 - declaration: LeanPool.FundamentalLocalizers.fibrantObjects_localization_equivalence
-  informal: In a category with weak equivalences and fibrations, stable under composition and
-    base change, in which every map factors as a weak equivalence with the left lifting property
-    with respect to fibrations followed by a fibration, the inclusion of the fibrant objects
-    induces an equivalence of localized categories.
+  informal: In a category with finite products and weak equivalences satisfying two-out-of-three,
+    suppose fibrations are stable under composition and pullback, and each morphism factors
+    as a weak equivalence with the left lifting property against fibrations followed by
+    a fibration. Then the inclusion of fibrant objects induces an equivalence of localizations.
 - declaration: LeanPool.FundamentalLocalizers.BaseChangeCube.mem
-  informal: If weak equivalences are stable under base change along fibrations and every map
-    factors as a weak equivalence followed by a fibration, then the base change of a weak
-    equivalence between fibrations over S along any map S' → S is a weak equivalence.
+  informal: Assume pullbacks, pullback stability for fibrations, and composition and
+    postcomposition cancellation for W. If W is stable under base change along fibrations
+    and each morphism factors as a weak equivalence followed by a fibration, a weak equivalence
+    between fibrations over S remains in W after base change along any map S' → S.
 tags:
 - fundamental-localizers
 - homotopy-theory-of-categories
