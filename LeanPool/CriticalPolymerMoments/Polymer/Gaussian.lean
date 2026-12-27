@@ -90,8 +90,8 @@ theorem memLp_finiteExp {ι : Type*} [Fintype ι] (e : ι → ℕ × Site)
   have hm : AEStronglyMeasurable (finiteExp e c d) disorderLaw :=
     (measurable_finiteExp e c d).aestronglyMeasurable
   by_cases hp0 : p = 0
-  · rw [hp0, memLp_zero_iff_aestronglyMeasurable]
-    exact hm
+  · rw [hp0, memLp_zero_iff]
+    exact ⟨hm, measure_lt_top disorderLaw _⟩
   apply (integrable_norm_rpow_iff hm hp0 hp).mp
   have heq : (fun ω => ‖finiteExp e c d ω‖ ^ p.toReal) =
       finiteExp e (fun i => p.toReal * c i) (p.toReal * d) := by

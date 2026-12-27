@@ -100,7 +100,7 @@ theorem criticalClock_tail_le (B M : ℝ) (hB : 0 < B) (hM : 0 < M) :
     have hn : 0 ≤ cutoffMass (exponentialTilt w (a / (N + 1))) ⌊B * N⌋₊ :=
       Finset.sum_nonneg (fun r _ => exponentialTilt_nonneg hw _ r)
     have h := pow_le_pow_left₀ hn hmass k
-    rw [← Real.exp_nat_mul] at h
+    rw [← Real.exp_natCast_mul] at h
     have he : (k : ℝ) * (-M / Real.log N) = -M * k / Real.log N := by ring
     simpa only [he] using h
   have hfloor : (⌊B * N⌋₊ : ℝ) ≤ B * ((N : ℝ) + 1) :=
@@ -108,12 +108,12 @@ theorem criticalClock_tail_le (B M : ℝ) (hB : 0 < B) (hM : 0 < M) :
   have htime : (a : ℝ) / (N + 1) * ⌊B * N⌋₊ ≤ (a : ℝ) * B := by
     calc
       _ = (a : ℝ) * ((⌊B * N⌋₊ : ℝ) / (N + 1)) := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left ((div_le_iff₀ (by positivity)).2 hfloor) a.2.le
+      _ ≤ _ := mul_le_mul_of_nonneg_left ((div_le_iff₀ (by positivity)).2 hfloor) a.property.le
   change cumulativePower w k ⌊B * N⌋₊ ≤ _
   calc
     _ ≤ Real.exp ((a : ℝ) / (N + 1) * ⌊B * N⌋₊) *
         cutoffMass (exponentialTilt w (a / (N + 1))) ⌊B * N⌋₊ ^ k :=
-      cumulativePower_le_exp_mul_pow hw (div_nonneg a.2.le (by positivity)) _ _
+      cumulativePower_le_exp_mul_pow hw (div_nonneg a.property.le (by positivity)) _ _
     _ ≤ Real.exp ((a : ℝ) * B) * Real.exp (-M * k / Real.log N) :=
       mul_le_mul (Real.exp_le_exp.2 htime) hpow (pow_nonneg
         (Finset.sum_nonneg (fun r _ => exponentialTilt_nonneg hw _ r)) k) (Real.exp_pos _).le

@@ -53,7 +53,7 @@ theorem eventually_abs_wordTerminalTest_le_uniform_of_separated_head
     (w : List (CollisionPair h)) (hw : w.IsChain (· ≠ ·)) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, ∀ n : ℕ, (n : ℝ) ≤ T * N →
       ∀ x : LatticeConfiguration h,
-      (∀ β ∈ w.head?, δ ≤ ‖latticeRepresentative N (x β.1.2 - x β.1.1)‖) →
+      (∀ β ∈ w.head?, δ ≤ ‖latticeRepresentative N (x β.val.2 - x β.val.1)‖) →
       ∀ (Ψ : Configuration h → ℝ) (M : ℝ), 0 ≤ M → (∀ y, |Ψ y| ≤ M) →
         |wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w n x Ψ| ≤ M * C := by
   cases w with
@@ -80,10 +80,10 @@ theorem eventually_abs_wordConsScaledSummand_interior_bound
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, ∀ (n s r : ℕ),
       (n : ℝ) ≤ T * N → a * N ≤ (s : ℝ) → a * N ≤ (r : ℝ) → (r : ℝ) ≤ T * N →
       ∀ x u v : LatticeConfiguration h,
-      u α.1.1 = u α.1.2 → v α.1.1 = v α.1.2 →
-      Even ((r : ℤ) + (v α.1.1 - u α.1.1) 0 + (v α.1.1 - u α.1.1) 1) →
-      ‖siteToPlane (v α.1.1 - u α.1.1)‖ ≤ R * Real.sqrt (N : ℝ) →
-      (∀ β ∈ w.head?, δ ≤ ‖latticeRepresentative N (v β.1.2 - v β.1.1)‖) →
+      u α.val.1 = u α.val.2 → v α.val.1 = v α.val.2 →
+      Even ((r : ℤ) + (v α.val.1 - u α.val.1) 0 + (v α.val.1 - u α.val.1) 1) →
+      ‖siteToPlane (v α.val.1 - u α.val.1)‖ ≤ R * Real.sqrt (N : ℝ) →
+      (∀ β ∈ w.head?, δ ≤ ‖latticeRepresentative N (v β.val.2 - v β.val.1)‖) →
       ∀ (Ψ : Configuration h → ℝ) (M : ℝ), 0 ≤ M → (∀ y, |Ψ y| ≤ M) →
         |wordConsScaledSummand N (criticalBeta ϑ N) α w n s r x u v Ψ| ≤ C * M := by
   obtain ⟨A, hA, hentry⟩ := exists_scaled_wordEntrance_interior_bound (h := h) ha

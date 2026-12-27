@@ -382,6 +382,85 @@ private theorem profileP2Fun_centered_sixth_bound_of_gen
     rw [hpow, Real.rpow_natCast] at hGen
     exact hGen
 
+private theorem flat_profile_localized_and_spread_le {N L : ℕ} {τ R : ℝ}
+    (hτ : 0 < τ) (hR : 0 ≤ R) (hLpos : 0 < L) (hLscale : τ * (N : ℝ) / 2 ≤ L)
+    (φ : Site → ℝ) (A : Finset Site) (hφA : ∀ z ∉ A, φ z = 0)
+    (hφmassFin : ∑ z ∈ A, φ z = 1) (hφnonneg : ∀ z, 0 ≤ φ z)
+    (hA_siteNorm : ∀ z ∈ A, ‖siteToPlane z‖ ≤ Real.sqrt ((N : ℝ) / 2) * (R + 2)) :
+    let c₁ := Real.exp (2 * (R + 2) / Real.sqrt τ)
+    MomentBounds.ExpLocalized 1 c₁ L φ ∧ MomentBounds.profileSpread φ ≤ (L : ℝ) * c₁ := by
+  intro c₁
+  have hLposReal : 0 < (L : ℝ) := by exact_mod_cast hLpos
+  have hrootL : 0 < Real.sqrt (L : ℝ) := Real.sqrt_pos.2 hLposReal
+  have hrootτ : 0 < Real.sqrt τ := Real.sqrt_pos.2 hτ
+  have hrootProduct : Real.sqrt ((N : ℝ) / 2) * Real.sqrt τ ≤ Real.sqrt (L : ℝ) := by
+    calc
+      Real.sqrt ((N : ℝ) / 2) * Real.sqrt τ =
+          Real.sqrt (((N : ℝ) / 2) * τ) := by
+            rw [Real.sqrt_mul (by positivity : 0 ≤ (N : ℝ) / 2)]
+      _ ≤ Real.sqrt (L : ℝ) := Real.sqrt_le_sqrt (by
+        calc
+          ((N : ℝ) / 2) * τ = τ * (N : ℝ) / 2 := by ring
+          _ ≤ L := hLscale)
+  have hrootRatio :
+      Real.sqrt ((N : ℝ) / 2) / Real.sqrt (L : ℝ) ≤ 1 / Real.sqrt τ := by
+    apply (div_le_iff₀ hrootL).2
+    calc
+      Real.sqrt ((N : ℝ) / 2) ≤ Real.sqrt (L : ℝ) / Real.sqrt τ :=
+        (le_div_iff₀ hrootτ).2 hrootProduct
+      _ = (1 / Real.sqrt τ) * Real.sqrt (L : ℝ) := by ring
+  let W : Site → ℝ := fun z => φ z * Real.exp
+    (2 * 1 * ‖siteToPlane z - (0 : Plane)‖ / Real.sqrt (L : ℝ))
+  have hWsupport : ∀ z ∉ A, W z = 0 := by
+    intro z hz
+    simp [W, hφA z hz]
+  have hWsum : HasSum W (∑ z ∈ A, W z) :=
+    hasSum_sum_of_ne_finset_zero (s := A) (f := W) hWsupport
+  have hWbound : ∑ z ∈ A, W z ≤ c₁ := by
+      calc
+        _ ≤ ∑ z ∈ A, φ z * c₁ := by
+          apply Finset.sum_le_sum
+          intro z hz
+          have hratioZ : ‖siteToPlane z‖ / Real.sqrt (L : ℝ) ≤
+              (R + 2) / Real.sqrt τ := by
+            calc
+              _ ≤ (Real.sqrt ((N : ℝ) / 2) * (R + 2)) / Real.sqrt (L : ℝ) :=
+                div_le_div_of_nonneg_right (hA_siteNorm z hz) hrootL.le
+              _ = (R + 2) *
+                  (Real.sqrt ((N : ℝ) / 2) / Real.sqrt (L : ℝ)) := by ring
+              _ ≤ (R + 2) / Real.sqrt τ := by
+                calc
+                  _ ≤ (R + 2) * (1 / Real.sqrt τ) :=
+                    mul_le_mul_of_nonneg_left hrootRatio (by linarith)
+                  _ = _ := by ring
+          have hexp : Real.exp
+              (2 * 1 * ‖siteToPlane z - (0 : Plane)‖ / Real.sqrt (L : ℝ)) ≤ c₁ := by
+            apply Real.exp_le_exp.mpr
+            calc
+              2 * 1 * ‖siteToPlane z - (0 : Plane)‖ / Real.sqrt (L : ℝ) =
+                  2 * (‖siteToPlane z‖ / Real.sqrt (L : ℝ)) := by
+                    simp only [sub_zero]
+                    ring
+              _ ≤ 2 * ((R + 2) / Real.sqrt τ) :=
+                mul_le_mul_of_nonneg_left hratioZ (by norm_num)
+              _ = 2 * (R + 2) / Real.sqrt τ := by ring
+          exact mul_le_mul_of_nonneg_left hexp (hφnonneg z)
+        _ = c₁ := by rw [← Finset.sum_mul, hφmassFin]; ring
+  have hlocal : MomentBounds.ExpLocalized 1 c₁ L φ := by
+    refine ⟨0, hWsum.summable, ?_⟩
+    change (∑' z, W z) ≤ c₁
+    rw [hWsum.tsum_eq]
+    exact hWbound
+  have hspreadBound : MomentBounds.profileSpread φ ≤ (L : ℝ) * c₁ := by
+    have hlocalFinite : ∑ z ∈ A, φ z * Real.exp
+        (2 * 1 * ‖siteToPlane z - (0 : Plane)‖ / Real.sqrt (L : ℝ)) ≤ c₁ := by
+      change (∑ z ∈ A, W z) ≤ c₁
+      exact hWbound
+    have hspread := MomentBounds.profileSpread_le_of_exponential_localization_finiteSupport
+      1 (by norm_num) L hLpos φ A hφA hφnonneg hφmassFin 0 c₁ hlocalFinite
+    simpa using hspread
+  exact ⟨hlocal, hspreadBound⟩
+
 private theorem polymerMeasure_flat_sixth_moment_of_discrete_profile
     (ϑ : ℝ)
     (χ : Plane →C_c ℝ)
@@ -469,74 +548,8 @@ private theorem polymerMeasure_flat_sixth_moment_of_discrete_profile
     c₃ L₀ Cgen hGen N hN hNcellsN s t hNreal a b L hab hLhi hL0 hLposReal hLpos hLscale β
     hβnonneg hsecProd A w φ hcellw0 hφA hφmassFin hφhas hφnonneg hφcellBound hA_siteNorm
   classical
-  have hrootL : 0 < Real.sqrt (L : ℝ) := Real.sqrt_pos.2 hLposReal
-  have hrootτ : 0 < Real.sqrt τ := Real.sqrt_pos.2 hτ
-  have hrootProduct : Real.sqrt ((N : ℝ) / 2) * Real.sqrt τ ≤ Real.sqrt (L : ℝ) := by
-    calc
-      Real.sqrt ((N : ℝ) / 2) * Real.sqrt τ =
-          Real.sqrt (((N : ℝ) / 2) * τ) := by
-            rw [Real.sqrt_mul (by positivity : 0 ≤ (N : ℝ) / 2)]
-      _ ≤ Real.sqrt (L : ℝ) := Real.sqrt_le_sqrt (by
-        calc
-          ((N : ℝ) / 2) * τ = τ * (N : ℝ) / 2 := by ring
-          _ ≤ L := hLscale)
-  have hrootRatio :
-      Real.sqrt ((N : ℝ) / 2) / Real.sqrt (L : ℝ) ≤ 1 / Real.sqrt τ := by
-    apply (div_le_iff₀ hrootL).2
-    calc
-      Real.sqrt ((N : ℝ) / 2) ≤ Real.sqrt (L : ℝ) / Real.sqrt τ :=
-        (le_div_iff₀ hrootτ).2 hrootProduct
-      _ = (1 / Real.sqrt τ) * Real.sqrt (L : ℝ) := by ring
-  let W : Site → ℝ := fun z => φ z * Real.exp
-    (2 * 1 * ‖siteToPlane z - (0 : Plane)‖ / Real.sqrt (L : ℝ))
-  have hWsupport : ∀ z ∉ A, W z = 0 := by
-    intro z hz
-    simp [W, hφA z hz]
-  have hWsum : HasSum W (∑ z ∈ A, W z) :=
-    hasSum_sum_of_ne_finset_zero (s := A) (f := W) hWsupport
-  have hWbound : ∑ z ∈ A, W z ≤ c₁ := by
-      calc
-        _ ≤ ∑ z ∈ A, φ z * c₁ := by
-          apply Finset.sum_le_sum
-          intro z hz
-          have hratioZ : ‖siteToPlane z‖ / Real.sqrt (L : ℝ) ≤
-              (R + 2) / Real.sqrt τ := by
-            calc
-              _ ≤ (Real.sqrt ((N : ℝ) / 2) * (R + 2)) / Real.sqrt (L : ℝ) :=
-                div_le_div_of_nonneg_right (hA_siteNorm z hz) hrootL.le
-              _ = (R + 2) *
-                  (Real.sqrt ((N : ℝ) / 2) / Real.sqrt (L : ℝ)) := by ring
-              _ ≤ (R + 2) / Real.sqrt τ := by
-                calc
-                  _ ≤ (R + 2) * (1 / Real.sqrt τ) :=
-                    mul_le_mul_of_nonneg_left hrootRatio (by linarith)
-                  _ = _ := by ring
-          have hexp : Real.exp
-              (2 * 1 * ‖siteToPlane z - (0 : Plane)‖ / Real.sqrt (L : ℝ)) ≤ c₁ := by
-            apply Real.exp_le_exp.mpr
-            calc
-              2 * 1 * ‖siteToPlane z - (0 : Plane)‖ / Real.sqrt (L : ℝ) =
-                  2 * (‖siteToPlane z‖ / Real.sqrt (L : ℝ)) := by
-                    simp only [sub_zero]
-                    ring
-              _ ≤ 2 * ((R + 2) / Real.sqrt τ) :=
-                mul_le_mul_of_nonneg_left hratioZ (by norm_num)
-              _ = 2 * (R + 2) / Real.sqrt τ := by ring
-          exact mul_le_mul_of_nonneg_left hexp (hφnonneg z)
-        _ = c₁ := by rw [← Finset.sum_mul, hφmassFin]; ring
-  have hlocal : MomentBounds.ExpLocalized 1 c₁ L φ := by
-    refine ⟨0, hWsum.summable, ?_⟩
-    change (∑' z, W z) ≤ c₁
-    rw [hWsum.tsum_eq]
-    exact hWbound
-  have hspreadBound : MomentBounds.profileSpread φ ≤ (L : ℝ) * c₁ := by
-    have hlocalFinite : ∑ z ∈ A, φ z * Real.exp
-        (2 * 1 * ‖siteToPlane z - (0 : Plane)‖ / Real.sqrt (L : ℝ)) ≤ c₁ := by
-      change (∑ z ∈ A, W z) ≤ c₁
-      exact hWbound
-    have hspread := MomentBounds.profileSpread_le_of_exponential_localization_finiteSupport
-      1 (by norm_num) L hLpos φ A hφA hφnonneg hφmassFin 0 c₁ hlocalFinite
-    simpa using hspread
+  obtain ⟨hlocal, hspreadBound⟩ :=
+    flat_profile_localized_and_spread_le hτ hR hLpos hLscale φ A hφA hφmassFin hφnonneg hA_siteNorm
   have hφSqBound : (∑' z, φ z ^ 2) ≤ D / (N : ℝ) := by
     rw [tsum_eq_sum (fun z hz => by simp [hφA z hz])]
     calc

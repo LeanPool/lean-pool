@@ -57,18 +57,18 @@ theorem finite_sum_varianceWeightedHattedPairWordPath_le_operatorCosts
           (hattedFreeReplicaKernel L I J)) f) ≤ cQ * finiteLpNorm s 2 f) :
     (∑ x ∈ Fintype.piFinset (fun _ : Fin h => A),
       ∑ z ∈ Fintype.piFinset (fun _ : Fin h => A),
-        varianceWeightedHattedPairWordPath L lam β ⊥ (List.ofFn w.1) x z) ≤
+        varianceWeightedHattedPairWordPath L lam β ⊥ (List.ofFn w.val) x z) ≤
       d ^ 2 * (cU * sigmaSq β) ^ (n + 1) * cQ ^ n := by
   classical
   let s : Finset (LatticeConfiguration h) := configBox h A
-    (L + (pairWordInteriorKernels L lam β (List.ofFn w.1)).length * L)
+    (L + (pairWordInteriorKernels L lam β (List.ofFn w.val)).length * L)
   let u : ReplicaPartition h → LatticeConfiguration h → ℝ :=
-    fun _ => hattedReplicaBoundaryVector L (pairPartition (w.1 0)) A
+    fun _ => hattedReplicaBoundaryVector L (pairPartition (w.val 0)) A
       (collisionWordSiteIndicator A)
   let v : ReplicaPartition h → LatticeConfiguration h → ℝ :=
     fun _ => hattedReplicaBoundaryVector L
-      (pairWordLastPartition (List.ofFn w.1)) A (collisionWordSiteIndicator A)
-  have hlast : pairWordLastPartition (List.ofFn w.1) ≠
+      (pairWordLastPartition (List.ofFn w.val)) A (collisionWordSiteIndicator A)
+  have hlast : pairWordLastPartition (List.ofFn w.val) ≠
       (⊥ : ReplicaPartition h) := by
     rw [List.ofFn_succ]
     exact collisionWord_lastPartition_ne_bot _ _
@@ -81,11 +81,11 @@ theorem finite_sum_varianceWeightedHattedPairWordPath_le_operatorCosts
     (by
       intro I hI
       simpa [u, replicaExponentialWeight] using
-        hboundary s (pairPartition (w.1 0)) (pairPartition_ne_bot _))
+        hboundary s (pairPartition (w.val 0)) (pairPartition_ne_bot _))
     (by
       intro I hI
       simpa [v, replicaExponentialWeight] using
-        hboundary s (pairWordLastPartition (List.ofFn w.1)) hlast)
+        hboundary s (pairWordLastPartition (List.ofFn w.val)) hlast)
     (by intro I hI f; simpa [ccr25LabelKernel] using hU s I hI f)
     (by intro I J hI hJ hIJ f; simpa [ccr25LabelKernel] using hQ s I J hI hJ hIJ f)
   have hpairEq := finite_sum_hattedPairWordPath_eq_ccr25FiniteWordPairing
@@ -93,11 +93,11 @@ theorem finite_sum_varianceWeightedHattedPairWordPath_le_operatorCosts
   have hfactor :
       (∑ x ∈ Fintype.piFinset (fun _ : Fin h => A),
         ∑ z ∈ Fintype.piFinset (fun _ : Fin h => A),
-          varianceWeightedHattedPairWordPath L lam β ⊥ (List.ofFn w.1) x z) =
+          varianceWeightedHattedPairWordPath L lam β ⊥ (List.ofFn w.val) x z) =
       sigmaSq β ^ (n + 1) *
         (∑ x ∈ Fintype.piFinset (fun _ : Fin h => A),
           ∑ z ∈ Fintype.piFinset (fun _ : Fin h => A),
-            hattedPairWordPath L lam β ⊥ (List.ofFn w.1) x z) := by
+            hattedPairWordPath L lam β ⊥ (List.ofFn w.val) x z) := by
     simp only [varianceWeightedHattedPairWordPath_eq_sigmaSq_pow_mul,
       List.length_ofFn, Finset.mul_sum]
   rw [hfactor, hpairEq]

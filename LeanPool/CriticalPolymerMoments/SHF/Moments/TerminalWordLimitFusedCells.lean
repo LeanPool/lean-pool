@@ -86,7 +86,7 @@ theorem integrable_integral_fusedPairPhaseStep {h N : ℕ} (hN : 0 < N)
   have hcard : Fintype.card I = 2 * (h - 1) := by
     dsimp only [I]
     rw [Fintype.card_sum, Fintype.card_option, card_spectator]
-    have ha := α.2
+    have ha := α.property
     omega
   refine ⟨hcomp ▸ (he.integrable_comp_emb ep.measurableEmbedding).mpr hint, ?_⟩
   have heq := he.integral_comp' H

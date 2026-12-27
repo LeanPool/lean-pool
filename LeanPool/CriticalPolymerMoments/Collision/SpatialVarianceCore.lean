@@ -169,11 +169,7 @@ private theorem rawGaussian_twoRate_sum_bound {a b γ d μ δ₀ : ℝ} {k n : �
   have hrawSummable : Summable (fun x : Site =>
       Real.exp (-a * ‖siteToPlane x‖ ^ 2 / k -
         b * ‖siteToPlane (w - x)‖ ^ 2 / n) * ‖siteToPlane x‖ ^ 2) := by
-    apply hmajor.of_nonneg_of_le
-    · intro x
-      positivity
-    · intro x
-      exact hrawPoint x
+    exact hmajor.of_nonneg_of_le (fun _ => by positivity) hrawPoint
   have hrawSum :
       ∑' x : Site, Real.exp (-a * ‖siteToPlane x‖ ^ 2 / k -
         b * ‖siteToPlane (w - x)‖ ^ 2 / n) * ‖siteToPlane x‖ ^ 2 ≤

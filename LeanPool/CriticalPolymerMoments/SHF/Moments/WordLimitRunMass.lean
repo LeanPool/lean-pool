@@ -25,15 +25,16 @@ theorem pairRunFactor_eq_pairTwo_mul_spectators {h : ℕ} (β : ℝ)
     (α : CollisionPair h) (r : ℕ) (u v : LatticeConfiguration h) :
     collisionWordUndampedPairRunFactor β α r u v =
       collisionWordUndampedPairRunFactor β pairTwo r (pairRestrict α u) (pairRestrict α v) *
-        ∏ i : Spectator α, srwKernel r (v i.1 - u i.1) := by
+        ∏ i : Spectator α, srwKernel r (v i.val - u i.val) := by
   classical
-  have hprod : (∏ i : Fin h, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ)
+  have hprod : (∏ i : Fin h, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ)
       else srwKernel r (v i - u i)) =
-      ∏ i : Spectator α, srwKernel r (v i.1 - u i.1) := by
+      ∏ i : Spectator α, srwKernel r (v i.val - u i.val) := by
     rw [wordLimit_prod_pair_spectators α]
     have hspec (i : Spectator α) :
-        (if i.1 = α.1.1 ∨ i.1 = α.1.2 then (1 : ℝ) else srwKernel r (v i.1 - u i.1)) =
-          srwKernel r (v i.1 - u i.1) := by simp only [i.2.1, i.2.2, or_self, ite_false]
+        (if i.val = α.val.1 ∨ i.val = α.val.2 then (1 : ℝ) else srwKernel r (v i.val - u i.val)) =
+          srwKernel r (v i.val - u i.val) := by
+      simp only [i.property.1, i.property.2, or_self, ite_false]
     simp [Fin.prod_univ_two, hspec]
   simp [collisionWordUndampedPairRunFactor, hprod, pairTwo, pairRestrict, Fin.prod_univ_two]
 
@@ -42,7 +43,7 @@ all spectators contribute unit mass. -/
 theorem tsum_pairRunFactor_eq_renewalMass {h : ℕ} (β : ℝ)
     (α : CollisionPair h) (r : ℕ) (u : LatticeConfiguration h) :
     (∑' v : LatticeConfiguration h, collisionWordUndampedPairRunFactor β α r u v) =
-      if u α.1.1 = u α.1.2 then sigmaSq β * Renewal.renewalMass
+      if u α.val.1 = u α.val.2 then sigmaSq β * Renewal.renewalMass
         (fun k => sigmaSq β * Renewal.returnWeight k) r else 0 := by
   classical
   rw [tsum_eq_sum (s := collisionWordConfigurationEndpointSet r u)]
@@ -51,15 +52,16 @@ theorem tsum_pairRunFactor_eq_renewalMass {h : ℕ} (β : ℝ)
           v) =
         ∑ v ∈ collisionWordConfigurationEndpointSet r u,
           collisionWordUndampedPairRunFactor β pairTwo r (pairRestrict α u) (pairRestrict α v) *
-            ∏ i : Spectator α, srwKernel r (v i.1 - u i.1) :=
+            ∏ i : Spectator α, srwKernel r (v i.val - u i.val) :=
         Finset.sum_congr rfl (fun v _ => pairRunFactor_eq_pairTwo_mul_spectators β α r u v)
     rw [hsum]
     simp only [collisionWordConfigurationEndpointSet]
     rw [wordLimit_sum_pair_spectator_coordinates α (fun i => endpoints (u i) r)
       (fun p => collisionWordUndampedPairRunFactor β pairTwo r (pairRestrict α u) p)
-      (fun i z => srwKernel r (z - u i.1))]
+      (fun i z => srwKernel r (z - u i.val))]
     have hpair :
-        (∑ p ∈ Fintype.piFinset (fun j : Fin 2 => endpoints (u (if j = 0 then α.1.1 else α.1.2)) r),
+        (∑ p ∈ Fintype.piFinset
+            (fun j : Fin 2 => endpoints (u (if j = 0 then α.val.1 else α.val.2)) r),
           collisionWordUndampedPairRunFactor β pairTwo r (pairRestrict α u) p) =
         ∑' p : Fin 2 → Site, collisionWordUndampedPairRunFactor β pairTwo r (pairRestrict α u)
           p := by

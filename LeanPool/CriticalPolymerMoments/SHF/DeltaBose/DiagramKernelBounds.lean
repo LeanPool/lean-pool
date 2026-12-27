@@ -30,14 +30,14 @@ theorem exists_formBound_diagramKernel (n : ℕ) (A : ℝ) :
     ∃ C c rate₀ : ℝ, 0 < C ∧ 0 < c ∧ Real.exp (A + 1) ≤ rate₀ ∧
       ∀ θ : ℝ, θ ≤ A → ∀ rate : ℝ, rate₀ ≤ rate →
         ∀ (m : ℕ) (w : CollisionWord n (m + 1)), ∀ h : ℝ, 0 < h →
-          FormBound volume volume (diagramKernel θ (List.ofFn w.1) h)
+          FormBound volume volume (diagramKernel θ (List.ofFn w.val) h)
             (ENNReal.ofReal (C * Real.exp (rate * h) * min h 1 ^ (-(n : ℝ)) *
               (c / (Real.log rate - A)) ^ m)) := by
   obtain ⟨C, c, rate₀, hC, hc, hrate₀, hdom⟩ :=
     exists_formBound_pathDominatingKernel n A
   refine ⟨C, c, rate₀, hC, hc, hrate₀, ?_⟩
   intro θ hθ rate hrate m w h hh
-  let word : List (CollisionPair n) := List.ofFn w.1
+  let word : List (CollisionPair n) := List.ofFn w.val
   have hlen : word.length = m + 1 := by
     simp [word]
   have hword_ne : word ≠ [] := by
@@ -49,7 +49,7 @@ theorem exists_formBound_diagramKernel (n : ℕ) (A : ℝ) :
     intro i hi
     let i' : Fin (m + 1) := ⟨i, by omega⟩
     let j' : Fin (m + 1) := ⟨i + 1, by omega⟩
-    exact w.2 i' j' (by simp [i', j'])
+    exact w.property i' j' (by simp [i', j'])
   let τ₀ : ℝ := min h 1
   have hτ₀ : 0 < τ₀ := by
     dsimp [τ₀]

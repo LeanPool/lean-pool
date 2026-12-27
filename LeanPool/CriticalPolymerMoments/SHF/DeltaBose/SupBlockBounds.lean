@@ -1153,11 +1153,8 @@ theorem exists_formBound_sup_collision (n : ℕ) (A : ℝ) :
       rw [haSq]
       field_simp
       norm_num
-    have hM : 1 ≤ M := by
-      dsimp [M]
-      have hmNat : 1 ≤ m := Nat.succ_le_of_lt hm
-      have hmRone : 1 ≤ (m : ℝ) := by exact_mod_cast hmNat
-      nlinarith
+    have hmRone : 1 ≤ (m : ℝ) := by exact_mod_cast (Nat.succ_le_of_lt hm)
+    have hM : 1 ≤ M := by dsimp [M]; linarith
     have hscale : (2 / a) ^ 2 ≤ M := by
       calc (2 / a) ^ 2 = 4 / a ^ 2 := by field_simp [ne_of_gt ha]; norm_num
         _ = 16 * (m : ℝ) := by rw [haSq]; field_simp; ring
@@ -1179,15 +1176,12 @@ theorem exists_formBound_sup_collision (n : ℕ) (A : ℝ) :
     have hm_succ : m + 1 = n := by dsimp [m]; omega
     refine ⟨C, rate₀, hCpos, ?_⟩
     intro θ hθ rate hrate τ₀ hτ₀ _hτ₀le α
-    have htmin (t : {t : ℝ // τ₀ ≤ t}) : 0 < t.val := lt_of_lt_of_le hτ₀ t.property
     have hb : 1 ≤ rate - (cscalar + 1) := by
       dsimp [rate₀] at hrate
       nlinarith [hcscalar]
     let b : ℝ := rate - (cscalar + 1)
     let q : ℝ := b / (m : ℝ)
-    have hqLower : 1 / (m : ℝ) ≤ q := by
-      dsimp [q, b]
-      exact div_le_div_of_nonneg_right hb hmR.le
+    have hqLower : 1 / (m : ℝ) ≤ q := div_le_div_of_nonneg_right hb hmR.le
     have hhalf : 1 / (2 * (m : ℝ)) ≤ 1 / (m : ℝ) := by
       field_simp [ne_of_gt hmR]
       norm_num

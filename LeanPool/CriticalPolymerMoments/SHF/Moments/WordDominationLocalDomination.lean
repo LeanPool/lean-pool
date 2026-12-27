@@ -62,7 +62,7 @@ theorem localNonpair_sum_nonneg (β : ℝ) {h : ℕ} (x : Fin h → Site) :
   have he := exp_replicaPotential_eq_pair_add_nonpair β x
   have hle := collisionWordLocalPairPotential_le_exp β x
   change 1 + sigmaSq β * (∑ α : CollisionPair h,
-    if x α.1.1 = x α.1.2 then (1 : ℝ) else 0) ≤ _ at hle
+    if x α.val.1 = x α.val.2 then (1 : ℝ) else 0) ≤ _ at hle
   linarith only [he, hle]
 
 /-- The full local potential is dominated by its free and pair part plus

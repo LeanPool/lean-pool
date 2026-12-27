@@ -27,7 +27,7 @@ attribute [local instance] Classical.propDecidable
 
 private theorem pairPartition_collision_iff {h : ℕ} (α : CollisionPair h)
     (x : LatticeConfiguration h) :
-    IsCollisionConfiguration (pairPartition α) x ↔ x α.1.1 = x α.1.2 := by
+    IsCollisionConfiguration (pairPartition α) x ↔ x α.val.1 = x α.val.2 := by
   constructor
   · intro hx
     exact (isEqualityConfiguration_pair_iff α x).mp hx.1
@@ -36,12 +36,12 @@ private theorem pairPartition_collision_iff {h : ℕ} (α : CollisionPair h)
     intro i j hi hj hnot
     obtain ⟨i', hi'ne, hi'rel⟩ := hi
     obtain ⟨j', hj'ne, hj'rel⟩ := hj
-    have hipair : i = α.1.1 ∨ i = α.1.2 := by
+    have hipair : i = α.val.1 ∨ i = α.val.2 := by
       have hrel := (pairPartition_rel α i i').mp hi'rel
       rcases hrel with hEq | ⟨hleft, _⟩
       · exact (hi'ne hEq.symm).elim
       · exact hleft
-    have hjpair : j = α.1.1 ∨ j = α.1.2 := by
+    have hjpair : j = α.val.1 ∨ j = α.val.2 := by
       have hrel := (pairPartition_rel α j j').mp hj'rel
       rcases hrel with hEq | ⟨hleft, _⟩
       · exact (hj'ne hEq.symm).elim
@@ -52,11 +52,11 @@ private theorem pairPartition_collision_iff {h : ℕ} (α : CollisionPair h)
 
 private theorem pairPartition_representatives_erase {h : ℕ}
     (α : CollisionPair h) :
-    replicaBlockRepresentatives (pairPartition α) = Finset.univ.erase α.1.2 := by
+    replicaBlockRepresentatives (pairPartition α) = Finset.univ.erase α.val.2 := by
   classical
-  let a := α.1.1
-  let b := α.1.2
-  have hab : a < b := α.2
+  let a := α.val.1
+  let b := α.val.2
+  have hab : a < b := α.property
   ext i
   simp only [replicaBlockRepresentatives, Finset.mem_filter,
     Finset.mem_univ, true_and, Finset.mem_erase]
@@ -84,14 +84,14 @@ private theorem pairPartition_representatives_erase {h : ℕ}
 
 private theorem otherBlocksFreeKernel_pairPartition_erase {h : ℕ}
     (α : CollisionPair h) (m : ℕ) (z x : LatticeConfiguration h) :
-    otherBlocksFreeKernel (pairPartition α) α.1.1 m z x =
-      ∏ i ∈ (Finset.univ.erase α.1.2).erase α.1.1,
+    otherBlocksFreeKernel (pairPartition α) α.val.1 m z x =
+      ∏ i ∈ (Finset.univ.erase α.val.2).erase α.val.1,
         srwKernel m (x i - z i) := by
   classical
-  let a := α.1.1
-  let b := α.1.2
+  let a := α.val.1
+  let b := α.val.2
   let R : Finset (Fin h) := (Finset.univ.erase b).erase a
-  have hab : a ≠ b := ne_of_lt α.2
+  have hab : a ≠ b := ne_of_lt α.property
   rw [otherBlocksFreeKernel_pairPartition_eq]
   calc
     (∏ i : Fin h, if i = a ∨ i = b then (1 : ℝ) else srwKernel m (x i - z i)) =
@@ -109,25 +109,25 @@ private theorem otherBlocksFreeKernel_pairPartition_erase {h : ℕ}
 private theorem pairPartition_replicaProduct_eq_erase {h : ℕ}
     (α : CollisionPair h) (f : Fin h → ℝ) :
     (∏ i : {i : Fin h // i ∈ replicaBlockRepresentatives (pairPartition α)},
-      f i.1) = ∏ i ∈ Finset.univ.erase α.1.2, f i := by
+      f i.val) = ∏ i ∈ Finset.univ.erase α.val.2, f i := by
   classical
   let E := {i : Fin h // i ∈ replicaBlockRepresentatives (pairPartition α)}
-  let E' := {i : Fin h // i ∈ Finset.univ.erase α.1.2}
+  let E' := {i : Fin h // i ∈ Finset.univ.erase α.val.2}
   have hreps := pairPartition_representatives_erase α
   let e : E ≃ E' := {
-    toFun := fun i => ⟨i.1, by
-      have hi : i.1 ∈ replicaBlockRepresentatives (pairPartition α) := i.2
+    toFun := fun i => ⟨i.val, by
+      have hi : i.val ∈ replicaBlockRepresentatives (pairPartition α) := i.property
       simpa only [hreps] using hi⟩
-    invFun := fun i => ⟨i.1, by
-      simpa only [hreps] using i.2⟩
+    invFun := fun i => ⟨i.val, by
+      simpa only [hreps] using i.property⟩
     left_inv := by intro i; apply Subtype.ext; rfl
     right_inv := by intro i; apply Subtype.ext; rfl }
   calc
-    (∏ i : E, f i.1) = ∏ i : E', f i.1 := by
-      rw [Fintype.prod_equiv e (fun i : E => f i.1)
-        (fun i : E' => f i.1) (by intro i; rfl)]
-    _ = ∏ i ∈ Finset.univ.erase α.1.2, f i := by
-      rw [← Finset.prod_subtype (Finset.univ.erase α.1.2) (fun i => by simp)
+    (∏ i : E, f i.val) = ∏ i : E', f i.val := by
+      rw [Fintype.prod_equiv e (fun i : E => f i.val)
+        (fun i : E' => f i.val) (by intro i; rfl)]
+    _ = ∏ i ∈ Finset.univ.erase α.val.2, f i := by
+      rw [← Finset.prod_subtype (Finset.univ.erase α.val.2) (fun i => by simp)
         (fun i => f i)]
 
 private theorem spatialRenewal_kernelStep_pairPartition_eq_term
@@ -155,7 +155,7 @@ private theorem spatialRenewal_kernelStep_pairPartition_eq_term
   intro a b I E F y hy
   classical
   let R : Finset (Fin h) := (Finset.univ.erase b).erase a
-  have hab : a ≠ b := ne_of_lt α.2
+  have hab : a ≠ b := ne_of_lt α.property
   have hRprod :
       otherBlocksFreeKernel I a k z y =
         ∏ i ∈ R, srwKernel k (y i - z i) := by
@@ -174,7 +174,7 @@ private theorem spatialRenewal_kernelStep_pairPartition_eq_term
   have hqpair : srwKernel r (x b - y b) = srwKernel r (x a - y a) := by
     rw [hx, hy]
   have hprodRep :
-      (∏ i : E, F i (y i.1)) =
+      (∏ i : E, F i (y i.val)) =
         (Collision.spatialRenewal σ2 k (y a - z a) *
           srwKernel r (x a - y a) ^ 2) *
           ∏ i ∈ R,
@@ -183,11 +183,11 @@ private theorem spatialRenewal_kernelStep_pairPartition_eq_term
       if i = a then
         Collision.spatialRenewal σ2 k (y a - z a) * srwKernel r (x a - y a) ^ 2
       else srwKernel k (y i - z i) * srwKernel r (x i - y i)
-    have hconvert : (∏ i : E, F i (y i.1)) = ∏ i : E, g i.1 := by
+    have hconvert : (∏ i : E, F i (y i.val)) = ∏ i : E, g i.val := by
       apply Finset.prod_congr rfl
       intro i hi
-      by_cases hia : i.1 = a <;> simp [F, g, hia]
-    have hrepProd : (∏ i : E, g i.1) = ∏ i ∈ Finset.univ.erase b, g i := by
+      by_cases hia : i.val = a <;> simp [F, g, hia]
+    have hrepProd : (∏ i : E, g i.val) = ∏ i ∈ Finset.univ.erase b, g i := by
       simpa [I, E] using pairPartition_replicaProduct_eq_erase α g
     have haMem : a ∈ Finset.univ.erase b := by simp [hab]
     have hsplit := Finset.prod_erase_mul (Finset.univ.erase b) g haMem
@@ -221,7 +221,7 @@ private theorem spatialRenewal_kernelStep_pairPartition_eq_term
         ∏ i ∈ R,
           (srwKernel k (y i - z i) * srwKernel r (x i - y i)) := by
             rw [← Finset.prod_mul_distrib]
-    _ = ∏ i : E, F i (y i.1) := hprodRep.symm
+    _ = ∏ i : E, F i (y i.val) := hprodRep.symm
 
 private theorem spatialRenewal_kernelStep_pairPartition_eq_coordProd
     (h : ℕ)
@@ -251,25 +251,25 @@ private theorem spatialRenewal_kernelStep_pairPartition_eq_coordProd
   intro a b I T E F hcoord
   classical
   calc
-    _ = ∏ i : E, if i.1 = a then
+    _ = ∏ i : E, if i.val = a then
           ∑' v : Site,
             Collision.spatialRenewal σ2 k (v - z a) * srwKernel r (x a - v) ^ 2
-        else srwKernel (k + r) (x i.1 - z i.1) := by
+        else srwKernel (k + r) (x i.val - z i.val) := by
           apply Finset.prod_congr rfl
           intro i hi
           exact hcoord i
     _ = _ := by
       let R : Finset (Fin h) := (Finset.univ.erase b).erase a
-      have hab : a ≠ b := ne_of_lt α.2
+      have hab : a ≠ b := ne_of_lt α.property
       let g : Fin h → ℝ := fun i => if i = a then
         ∑' v : Site,
           Collision.spatialRenewal σ2 k (v - z a) * srwKernel r (x a - v) ^ 2
         else srwKernel (k + r) (x i - z i)
       have hrep :
-          (∏ i : E, if i.1 = a then
+          (∏ i : E, if i.val = a then
             ∑' v : Site,
               Collision.spatialRenewal σ2 k (v - z a) * srwKernel r (x a - v) ^ 2
-          else srwKernel (k + r) (x i.1 - z i.1)) =
+          else srwKernel (k + r) (x i.val - z i.val)) =
             ∏ i ∈ Finset.univ.erase b, g i := by
         simpa [I, E, g] using pairPartition_replicaProduct_eq_erase α g
       have hrest :
@@ -293,26 +293,26 @@ private theorem spatialRenewal_kernelStep_pairPartition_eq_coordProd
 the pair renewal convolution and independent spectator convolutions. -/
 theorem spatialRenewal_kernelStep_pairPartition_eq {h : ℕ}
     (α : CollisionPair h) (σ2 : ℝ) (k r : ℕ)
-    (z x : LatticeConfiguration h) (hx : x α.1.1 = x α.1.2) :
+    (z x : LatticeConfiguration h) (hx : x α.val.1 = x α.val.2) :
     (∑' y : LatticeConfiguration h,
-      Collision.spatialRenewal σ2 k (y α.1.1 - z α.1.1) *
-        otherBlocksFreeKernel (pairPartition α) α.1.1 k z y *
+      Collision.spatialRenewal σ2 k (y α.val.1 - z α.val.1) *
+        otherBlocksFreeKernel (pairPartition α) α.val.1 k z y *
         freeReplicaKernel r (pairPartition α) (pairPartition α) y x) =
       (∑' v : Site,
-        Collision.spatialRenewal σ2 k (v - z α.1.1) *
-          srwKernel r (x α.1.1 - v) ^ 2) *
-        otherBlocksFreeKernel (pairPartition α) α.1.1 (k + r) z x := by
+        Collision.spatialRenewal σ2 k (v - z α.val.1) *
+          srwKernel r (x α.val.1 - v) ^ 2) *
+        otherBlocksFreeKernel (pairPartition α) α.val.1 (k + r) z x := by
   classical
-  let a := α.1.1
-  let b := α.1.2
+  let a := α.val.1
+  let b := α.val.2
   let I := pairPartition α
   let T : Fin h → Finset Site := fun i => endpoints (x i) r
   let S : Finset (LatticeConfiguration h) := Fintype.piFinset T
   let E := {i : Fin h // i ∈ replicaBlockRepresentatives I}
   let F : E → Site → ℝ := fun i v =>
-    if i.1 = a then
+    if i.val = a then
       Collision.spatialRenewal σ2 k (v - z a) * srwKernel r (x a - v) ^ 2
-    else srwKernel k (v - z i.1) * srwKernel r (x i.1 - v)
+    else srwKernel k (v - z i.val) * srwKernel r (x i.val - v)
   have hTa : T a = T b := by
     dsimp [T]
     rw [← hx]
@@ -369,16 +369,16 @@ theorem spatialRenewal_kernelStep_pairPartition_eq {h : ℕ}
       Collision.spatialRenewal σ2 k (y a - z a) *
           otherBlocksFreeKernel I a k z y *
             ∏ i : Fin h, srwKernel r (x i - y i) =
-        ∏ i : E, F i (y i.1) :=
+        ∏ i : E, F i (y i.val) :=
      spatialRenewal_kernelStep_pairPartition_eq_term h α σ2 k r z x hx y hy
   have hsumFact :
       (∑ y ∈ S.filter (fun y => y a = y b),
         Collision.spatialRenewal σ2 k (y a - z a) *
           otherBlocksFreeKernel I a k z y *
             ∏ i : Fin h, srwKernel r (x i - y i)) =
-        ∏ i : E, ∑ v ∈ T i.1, F i v := by
+        ∏ i : E, ∑ v ∈ T i.val, F i v := by
     calc
-      _ = ∑ y ∈ S.filter (fun y => y a = y b), ∏ i : E, F i (y i.1) := by
+      _ = ∑ y ∈ S.filter (fun y => y a = y b), ∏ i : E, F i (y i.val) := by
         apply Finset.sum_congr rfl
         intro y hy
         exact hterm y (Finset.mem_filter.mp hy).2
@@ -405,40 +405,40 @@ theorem spatialRenewal_kernelStep_pairPartition_eq {h : ℕ}
       exact Polymer.srwKernel_eq_zero_of_not_mem r (x a) v hv
     simp [hzero]
   have hcoord (i : E) :
-      (∑ v ∈ T i.1, F i v) =
-        if i.1 = a then
+      (∑ v ∈ T i.val, F i v) =
+        if i.val = a then
           ∑' v : Site,
             Collision.spatialRenewal σ2 k (v - z a) * srwKernel r (x a - v) ^ 2
-        else srwKernel (k + r) (x i.1 - z i.1) := by
-    by_cases hia : i.1 = a
+        else srwKernel (k + r) (x i.val - z i.val) := by
+    by_cases hia : i.val = a
     · rcases i with ⟨i, hi⟩
       simp only at hia
       subst i
       simpa [F] using hpairCoord
     · have hconv :
-          (∑ v ∈ T i.1,
-            srwKernel k (v - z i.1) * srwKernel r (x i.1 - v)) =
-            srwKernel (k + r) (x i.1 - z i.1) := by
-        have hsum : (∑ v ∈ T i.1,
-            srwKernel k (v - z i.1) * srwKernel r (x i.1 - v)) =
+          (∑ v ∈ T i.val,
+            srwKernel k (v - z i.val) * srwKernel r (x i.val - v)) =
+            srwKernel (k + r) (x i.val - z i.val) := by
+        have hsum : (∑ v ∈ T i.val,
+            srwKernel k (v - z i.val) * srwKernel r (x i.val - v)) =
             ∑' v : Site,
-              srwKernel k (v - z i.1) * srwKernel r (x i.1 - v) := by
+              srwKernel k (v - z i.val) * srwKernel r (x i.val - v) := by
           symm
           apply tsum_eq_sum
           intro v hv
-          have hzero : srwKernel r (x i.1 - v) = 0 := by
+          have hzero : srwKernel r (x i.val - v) = 0 := by
             rw [Polymer.srwKernel_sub_swap]
-            exact Polymer.srwKernel_eq_zero_of_not_mem r (x i.1) v hv
+            exact Polymer.srwKernel_eq_zero_of_not_mem r (x i.val) v hv
           simp [hzero]
         calc
           _ = ∑' v : Site,
-                srwKernel k (v - z i.1) * srwKernel r (x i.1 - v) := hsum
-          _ = srwKernel (k + r) (x i.1 - z i.1) := by
+                srwKernel k (v - z i.val) * srwKernel r (x i.val - v) := hsum
+          _ = srwKernel (k + r) (x i.val - z i.val) := by
                 symm
-                exact Polymer.srwKernel_convolution k r (z i.1) (x i.1)
+                exact Polymer.srwKernel_convolution k r (z i.val) (x i.val)
       simpa [F, hia] using hconv
   have hcoordProd :
-      (∏ i : E, ∑ v ∈ T i.1, F i v) =
+      (∏ i : E, ∑ v ∈ T i.val, F i v) =
         (∑' v : Site,
           Collision.spatialRenewal σ2 k (v - z a) * srwKernel r (x a - v) ^ 2) *
           otherBlocksFreeKernel I a (k + r) z x :=
@@ -451,7 +451,7 @@ theorem spatialRenewal_kernelStep_pairPartition_eq {h : ℕ}
         Collision.spatialRenewal σ2 k (y a - z a) *
           otherBlocksFreeKernel I a k z y *
             ∏ i : Fin h, srwKernel r (x i - y i) := hsum_filter
-    _ = ∏ i : E, ∑ v ∈ T i.1, F i v := hsumFact
+    _ = ∏ i : E, ∑ v ∈ T i.val, F i v := hsumFact
     _ = _ := hcoordProd
 
 end Critical2DKPZ.SHF.Moments

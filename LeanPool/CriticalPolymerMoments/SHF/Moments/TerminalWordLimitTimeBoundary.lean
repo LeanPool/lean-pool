@@ -280,7 +280,7 @@ private theorem abs_wordFirstBlock_nil_le
     |∑ v ∈ collisionWordConfigurationEndpointSet (s + r) x,
       wordFirstBlockKernel ρ α s r x v *
         wordTerminalTest N (sigmaSq ρ) [] L v Ψ| ≤
-      M * (srwKernel (2 * s) (x α.1.2 - x α.1.1) *
+      M * (srwKernel (2 * s) (x α.val.2 - x α.val.1) *
         (sigmaSq ρ * Renewal.renewalMass
           (fun k => sigmaSq ρ * Renewal.returnWeight k) r)) := by
   calc
@@ -311,14 +311,14 @@ private theorem abs_wordFirstBlock_cons_le_of_tail_potential_bound
     (hL : L ≤ n)
     (hTail : ∀ v : LatticeConfiguration h,
       wordTerminalTest N (sigmaSq ρ) (β :: w) L v (fun _ => 1) ≤
-        D * Real.sqrt (N : ℝ) * wordGapPotential L (v β.1.2 - v β.1.1))
+        D * Real.sqrt (N : ℝ) * wordGapPotential L (v β.val.2 - v β.val.1))
     (hΨ : ∀ y, |Ψ y| ≤ M)
     (hBlock :
       (∑ v ∈ collisionWordConfigurationEndpointSet (s + r) x,
         wordFirstBlockKernel ρ α s r x v *
-          wordGapPotential n (v β.1.2 - v β.1.1)) ≤
+          wordGapPotential n (v β.val.2 - v β.val.1)) ≤
         (A / Real.sqrt ((s : ℝ) + r + 1)) *
-          (srwKernel (2 * s) (x α.1.2 - x α.1.1) *
+          (srwKernel (2 * s) (x α.val.2 - x α.val.1) *
             (sigmaSq ρ * Renewal.renewalMass
               (fun k => sigmaSq ρ * Renewal.returnWeight k) r))) :
     |∑ v ∈ collisionWordConfigurationEndpointSet (s + r) x,
@@ -326,7 +326,7 @@ private theorem abs_wordFirstBlock_cons_le_of_tail_potential_bound
         wordTerminalTest N (sigmaSq ρ) (β :: w) L v Ψ| ≤
       (M * D * Real.sqrt (N : ℝ)) *
         ((A / Real.sqrt ((s : ℝ) + r + 1)) *
-          (srwKernel (2 * s) (x α.1.2 - x α.1.1) *
+          (srwKernel (2 * s) (x α.val.2 - x α.val.1) *
             (sigmaSq ρ * Renewal.renewalMass
               (fun k => sigmaSq ρ * Renewal.returnWeight k) r))) := by
   have hcoef : 0 ≤ M * D * Real.sqrt (N : ℝ) :=
@@ -339,7 +339,7 @@ private theorem abs_wordFirstBlock_cons_le_of_tail_potential_bound
     _ ≤ ∑ v ∈ collisionWordConfigurationEndpointSet (s + r) x,
         (M * D * Real.sqrt (N : ℝ)) *
           (wordFirstBlockKernel ρ α s r x v *
-            wordGapPotential n (v β.1.2 - v β.1.1)) := by
+            wordGapPotential n (v β.val.2 - v β.val.1)) := by
       apply Finset.sum_le_sum
       intro v hv
       rw [abs_mul, abs_of_nonneg (wordFirstBlockKernel_nonneg ρ α s r x v)]
@@ -348,33 +348,33 @@ private theorem abs_wordFirstBlock_cons_le_of_tail_potential_bound
       have htailBound :
           |wordTerminalTest N (sigmaSq ρ) (β :: w) L v Ψ| ≤
             (M * D * Real.sqrt (N : ℝ)) *
-              wordGapPotential n (v β.1.2 - v β.1.1) := by
+              wordGapPotential n (v β.val.2 - v β.val.1) := by
         calc
           _ ≤ M * wordTerminalTest N (sigmaSq ρ) (β :: w) L v (fun _ => 1) :=
             htailMass
           _ ≤ M * (D * Real.sqrt (N : ℝ) *
-              wordGapPotential L (v β.1.2 - v β.1.1)) :=
+              wordGapPotential L (v β.val.2 - v β.val.1)) :=
             mul_le_mul_of_nonneg_left (hTail v) hM
           _ ≤ M * (D * Real.sqrt (N : ℝ) *
-              wordGapPotential n (v β.1.2 - v β.1.1)) := by
+              wordGapPotential n (v β.val.2 - v β.val.1)) := by
             apply mul_le_mul_of_nonneg_left _ hM
             exact mul_le_mul_of_nonneg_left
-              (wordGapPotential_mono_time (v β.1.2 - v β.1.1) hL)
+              (wordGapPotential_mono_time (v β.val.2 - v β.val.1) hL)
               (mul_nonneg hD (Real.sqrt_nonneg _))
           _ = _ := by ring
       calc
         _ ≤ wordFirstBlockKernel ρ α s r x v *
             ((M * D * Real.sqrt (N : ℝ)) *
-              wordGapPotential n (v β.1.2 - v β.1.1)) :=
+              wordGapPotential n (v β.val.2 - v β.val.1)) :=
           mul_le_mul_of_nonneg_left htailBound
             (wordFirstBlockKernel_nonneg ρ α s r x v)
         _ = (M * D * Real.sqrt (N : ℝ)) *
             (wordFirstBlockKernel ρ α s r x v *
-              wordGapPotential n (v β.1.2 - v β.1.1)) := by ring
+              wordGapPotential n (v β.val.2 - v β.val.1)) := by ring
     _ = (M * D * Real.sqrt (N : ℝ)) *
         ∑ v ∈ collisionWordConfigurationEndpointSet (s + r) x,
           wordFirstBlockKernel ρ α s r x v *
-            wordGapPotential n (v β.1.2 - v β.1.1) := by
+            wordGapPotential n (v β.val.2 - v β.val.1) := by
       rw [Finset.mul_sum]
     _ ≤ _ := mul_le_mul_of_nonneg_left hBlock hcoef
 
@@ -708,7 +708,7 @@ private theorem exists_wordFirstBlock_test_time_envelope
           wordFirstBlockKernel (criticalBeta ϑ N) α s r x v *
             wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (n - s - r) v Ψ| ≤
           C * (Real.sqrt (N : ℝ) *
-            (srwKernel (2 * s) (x α.1.2 - x α.1.1) *
+            (srwKernel (2 * s) (x α.val.2 - x α.val.1) *
               (sigmaSq (criticalBeta ϑ N) * Renewal.renewalMass
                 (fun k => sigmaSq (criticalBeta ϑ N) * Renewal.returnWeight k) r) /
               Real.sqrt ((s : ℝ) + r + 1))) := by
@@ -734,14 +734,14 @@ private theorem exists_wordFirstBlock_test_time_envelope
           _ ≤ (M + 1) * (Real.sqrt (T + 1) * Real.sqrt (N : ℝ)) :=
             mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (by positivity)
           _ = _ := by ring
-      have hq : 0 ≤ srwKernel (2 * s) (x α.1.2 - x α.1.1) *
+      have hq : 0 ≤ srwKernel (2 * s) (x α.val.2 - x α.val.1) *
           (sigmaSq (criticalBeta ϑ N) * Renewal.renewalMass
             (fun k => sigmaSq (criticalBeta ϑ N) * Renewal.returnWeight k) r) :=
         mul_nonneg (srwKernel_nonneg _ _) (mul_nonneg (sigmaSq_nonneg _)
           (Renewal.renewalMass_nonneg (fun k => mul_nonneg (sigmaSq_nonneg _)
             (srwKernel_nonneg _ _)) r))
       calc
-        _ ≤ M * (srwKernel (2 * s) (x α.1.2 - x α.1.1) *
+        _ ≤ M * (srwKernel (2 * s) (x α.val.2 - x α.val.1) *
             (sigmaSq (criticalBeta ϑ N) * Renewal.renewalMass
               (fun k => sigmaSq (criticalBeta ϑ N) * Renewal.returnWeight k) r)) :=
           abs_wordFirstBlock_nil_le N (criticalBeta ϑ N) α s r (n - s - r) x Ψ M hΨ
@@ -763,7 +763,7 @@ private theorem exists_wordFirstBlock_test_time_envelope
         mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hDpos.le) hA.le
       have hq : 0 ≤ Real.sqrt (N : ℝ) *
-          (srwKernel (2 * s) (x α.1.2 - x α.1.1) *
+          (srwKernel (2 * s) (x α.val.2 - x α.val.1) *
             (sigmaSq (criticalBeta ϑ N) * Renewal.renewalMass
               (fun k => sigmaSq (criticalBeta ϑ N) * Renewal.returnWeight k) r) /
               Real.sqrt ((s : ℝ) + r + 1)) := by
@@ -775,7 +775,7 @@ private theorem exists_wordFirstBlock_test_time_envelope
       calc
         _ ≤ _ := hb
         _ = (M * D * A) * (Real.sqrt (N : ℝ) *
-            (srwKernel (2 * s) (x α.1.2 - x α.1.1) *
+            (srwKernel (2 * s) (x α.val.2 - x α.val.1) *
               (sigmaSq (criticalBeta ϑ N) * Renewal.renewalMass
                 (fun k => sigmaSq (criticalBeta ϑ N) * Renewal.returnWeight k) r) /
               Real.sqrt ((s : ℝ) + r + 1))) := by ring
@@ -791,7 +791,7 @@ theorem wordFirstLetter_time_boundary_small_of_potentialDomination
     (hn : Tendsto (fun N : ℕ => (nN N : ℝ) / N) atTop (𝓝 τ))
     (xN : ℕ → LatticeConfiguration h) (x : Configuration h)
     (hx : ∀ i, Tendsto (fun N => latticeRepresentative N (xN N i)) atTop (𝓝 (x i)))
-    (hsep : x α.1.1 ≠ x α.1.2)
+    (hsep : x α.val.1 ≠ x α.val.2)
     (Ψ : Configuration h → ℝ) (M : ℝ) (hM : 0 ≤ M) (hΨ : ∀ y, |Ψ y| ≤ M) :
     ∀ ε > 0, ∃ η₀ : ℝ, 0 < η₀ ∧ ∀ η : ℝ, 0 < η → η < η₀ →
       ∀ᶠ N : ℕ in atTop,
@@ -818,18 +818,18 @@ theorem wordFirstLetter_time_boundary_small_of_potentialDomination
       dsimp [c]
       linarith only [hh]
     · exact ((div_lt_iff₀ hNr).mp hnearN.2).le
-  let zN : ℕ → Site := fun N => xN N α.1.2 - xN N α.1.1
-  let δ := ‖x α.1.2 - x α.1.1‖ / 2
+  let zN : ℕ → Site := fun N => xN N α.val.2 - xN N α.val.1
+  let δ := ‖x α.val.2 - x α.val.1‖ / 2
   have hδ : 0 < δ := half_pos
     (norm_pos_iff.mpr (sub_ne_zero.mpr (Ne.symm hsep)))
   have hgap : Tendsto (fun N => latticeRepresentative N (zN N)) atTop
-      (𝓝 (x α.1.2 - x α.1.1)) := by
-    simpa only [zN, latticeRepresentative_sub] using (hx α.1.2).sub (hx α.1.1)
+      (𝓝 (x α.val.2 - x α.val.1)) := by
+    simpa only [zN, latticeRepresentative_sub] using (hx α.val.2).sub (hx α.val.1)
   have hseparated : ∀ᶠ N : ℕ in atTop, δ ≤ ‖latticeRepresentative N (zN N)‖ := by
     filter_upwards [(Metric.tendsto_nhds.mp hgap) δ hδ] with N hclose
-    have hnorm := norm_le_norm_sub_add (x α.1.2 - x α.1.1)
+    have hnorm := norm_le_norm_sub_add (x α.val.2 - x α.val.1)
       (latticeRepresentative N (zN N))
-    have hclose' : ‖(x α.1.2 - x α.1.1) - latticeRepresentative N (zN N)‖ < δ := by
+    have hclose' : ‖(x α.val.2 - x α.val.1) - latticeRepresentative N (zN N)‖ < δ := by
       simpa only [dist_eq_norm, norm_sub_rev] using hclose
     dsimp [δ] at hclose' ⊢
     linarith only [hnorm, hclose']

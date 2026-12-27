@@ -77,9 +77,9 @@ theorem tendsto_dampedReturnSum_sub_overlap (a : {a : ℝ // 0 < a}) :
       (nhds (-(Real.log a + Real.eulerMascheroniConstant) / Real.pi)) := by
   have hpartial : Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, returnError n) atTop
       (nhds (∑' n, returnError n)) := summable_returnError.hasSum.tendsto_sum_nat
-  have hmain := ((tendsto_damped_harmonic_sub_log a a.2).sub
+  have hmain := ((tendsto_damped_harmonic_sub_log a a.property).sub
     Real.tendsto_harmonic_sub_log).const_mul (1 / Real.pi)
-  have herr := (tendsto_tsum_damped_returnError a.2.le).sub hpartial
+  have herr := (tendsto_tsum_damped_returnError a.property.le).sub hpartial
   have h := hmain.add herr
   have heq : (fun N : ℕ => dampedReturnSum a N - replicaOverlap N) = fun N : ℕ =>
       (1 / Real.pi) * ((-Real.log (1 - Real.exp (-a / (N + 1))) - Real.log N) -

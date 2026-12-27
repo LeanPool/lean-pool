@@ -30,7 +30,7 @@ windows. -/
 def WordGeometricDomination (ϑ : ℝ) (h : ℕ) : Prop :=
   ∀ {τ T : ℝ}, 0 < τ → ∀ φ : Fin h → C_c(Plane × Plane, ℝ),
     ∃ C ρ : ℝ, 0 ≤ C ∧ 0 ≤ ρ ∧ ρ < 1 ∧ ∀ᶠ N : ℕ in atTop, ∀ s t : ℝ, 0 ≤ s → τ ≤ t - s → t ≤ T →
-      ∀ m : ℕ, ∑ w : CollisionWord h m, |testedBlockWord ϑ N s t φ (List.ofFn w.1)| ≤ C * ρ ^ m
+      ∀ m : ℕ, ∑ w : CollisionWord h m, |testedBlockWord ϑ N s t φ (List.ofFn w.val)| ≤ C * ρ ^ m
 
 /-- Tested non-pair remainders vanish uniformly on compact time windows bounded away from zero
 duration. -/
@@ -42,8 +42,8 @@ def NonpairRemainderSmall (ϑ : ℝ) (h : ℕ) : Prop :=
 def WordLimits (ϑ : ℝ) (h : ℕ) : Prop :=
   ∀ {s t : ℝ}, 0 ≤ s → s < t → ∀ (sN tN : ℕ → ℝ), Tendsto sN atTop (𝓝 s) → Tendsto tN atTop (𝓝 t) →
     (∀ N, 0 ≤ sN N) → ∀ (φ : Fin h → C_c(Plane × Plane, ℝ)) (m : ℕ) (w : CollisionWord h m),
-      Tendsto (fun N => testedBlockWord ϑ N (sN N) (tN N) φ (List.ofFn w.1)) atTop
+      Tendsto (fun N => testedBlockWord ϑ N (sN N) (tN N) φ (List.ofFn w.val)) atTop
         (𝓝 (∫ x : Configuration h, ∫ y : Configuration h, (∏ i, φ i (x i, y i)) *
-          (diagramKernel (ϑ - Real.eulerMascheroniConstant) (List.ofFn w.1) (t - s) x y).toReal))
+          (diagramKernel (ϑ - Real.eulerMascheroniConstant) (List.ofFn w.val) (t - s) x y).toReal))
 
 end Critical2DKPZ.SHF.Moments

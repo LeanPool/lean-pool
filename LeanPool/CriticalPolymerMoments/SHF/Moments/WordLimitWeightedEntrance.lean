@@ -30,7 +30,7 @@ private theorem square_exp_decay_le_four {u : ℝ} (hu : 0 ≤ u) :
   have hs := mul_self_le_mul_self hv0 hv
   have hid : u ^ 2 * Real.exp (-u) =
       4 * ((u / 2) * Real.exp (-(u / 2))) ^ 2 := by
-    rw [mul_pow, ← Real.exp_nat_mul]
+    rw [mul_pow, ← Real.exp_natCast_mul]
     norm_num only [Nat.cast_ofNat]
     rw [show (2 : ℝ) * (-(u / 2)) = -u by ring]
     ring

@@ -33,7 +33,7 @@ theorem testedBlockWord_geometric_le_of_h_le_one (ϑ : ℝ) {h : ℕ} (hh : h �
     ∃ C ρ : ℝ, 0 ≤ C ∧ 0 ≤ ρ ∧ ρ < 1 ∧
       ∀ᶠ N : ℕ in atTop, ∀ s t : ℝ, 0 ≤ s → τ ≤ t - s → t ≤ T →
         ∀ m : ℕ, ∑ w : CollisionWord h m,
-          |testedBlockWord ϑ N s t φ (List.ofFn w.1)| ≤ C * ρ ^ m := by
+          |testedBlockWord ϑ N s t φ (List.ofFn w.val)| ≤ C * ρ ^ m := by
   have hcases : h = 0 ∨ h = 1 := by omega
   rcases hcases with rfl | rfl
   · exact testedBlockWord_geometric_le_zero_replicas ϑ hτ φ

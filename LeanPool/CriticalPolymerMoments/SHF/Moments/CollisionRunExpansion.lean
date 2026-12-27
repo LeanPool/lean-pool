@@ -55,8 +55,8 @@ def FirstPairIn {h : ℕ} (L : Finset (CollisionPair h))
 def wordSumFrom {h : ℕ} (σ2 : ℝ) (L : Finset (CollisionPair h)) (n : ℕ)
     (x y : Fin h → Site) : ℝ :=
   ∑' m : ℕ, ∑ w : CollisionWord h m,
-    if ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ∈ L then
-      blockWordKernel σ2 (List.ofFn w.1) n x y else 0
+    if ∀ hm : 0 < m, w.val ⟨0, hm⟩ ∈ L then
+      blockWordKernel σ2 (List.ofFn w.val) n x y else 0
 
 private def replicaPathsAppendEquiv (h t m : ℕ) :
     (Fin h → Fin (t + m) → Fin 4) ≃
@@ -452,16 +452,16 @@ theorem card_runEdges_union_shiftEdges {h : ℕ} (α : CollisionPair h) {s r m :
 private noncomputable def collisionWordFirstLetterEquiv (h m : ℕ) :
     CollisionWord h (m + 1) ≃
       Σ α : CollisionPair h,
-        {w : CollisionWord h m // ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ≠ α} where
+        {w : CollisionWord h m // ∀ hm : 0 < m, w.val ⟨0, hm⟩ ≠ α} where
   toFun w := by
-    refine ⟨w.1 ⟨0, by omega⟩,
+    refine ⟨w.val ⟨0, by omega⟩,
       ⟨Critical2DKPZ.SHF.Tsai.collisionWordDropHead w, ?_⟩⟩
     intro hm
-    have hadj := w.2 ⟨0, by omega⟩ (Fin.succ ⟨0, hm⟩) (by simp)
-    change w.1 (Fin.succ ⟨0, hm⟩) ≠ w.1 ⟨0, by omega⟩
+    have hadj := w.property ⟨0, by omega⟩ (Fin.succ ⟨0, hm⟩) (by simp)
+    change w.val (Fin.succ ⟨0, hm⟩) ≠ w.val ⟨0, by omega⟩
     exact hadj.symm
   invFun p :=
-    Critical2DKPZ.SHF.Tsai.collisionWordCons p.1 p.2.1 p.2.2
+    Critical2DKPZ.SHF.Tsai.collisionWordCons p.1 p.2.val p.2.property
   left_inv w := by
     apply Subtype.ext
     funext i
@@ -475,29 +475,29 @@ private noncomputable def collisionWordFirstLetterEquiv (h m : ℕ) :
 /-- Words with a first letter: a letter `α ∈ L`, then a word that does not start with `α`. -/
 theorem sum_collisionWord_succ_firstIn {h : ℕ} (L : Finset (CollisionPair h)) (m : ℕ)
     (G : List (CollisionPair h) → ℝ) :
-    (∑ w : CollisionWord h (m + 1), if w.1 0 ∈ L then G (List.ofFn w.1) else 0) =
+    (∑ w : CollisionWord h (m + 1), if w.val 0 ∈ L then G (List.ofFn w.val) else 0) =
       ∑ α ∈ L, ∑ w : CollisionWord h m,
-        if ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ≠ α then G (α :: List.ofFn w.1) else 0 := by
+        if ∀ hm : 0 < m, w.val ⟨0, hm⟩ ≠ α then G (α :: List.ofFn w.val) else 0 := by
   classical
   let e := collisionWordFirstLetterEquiv h m
   have hinner (α : CollisionPair h) :
       (∑ w : {w : CollisionWord h m //
-          ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ≠ α},
-        if α ∈ L then G (α :: List.ofFn w.1.1) else 0) =
+          ∀ hm : 0 < m, w.val ⟨0, hm⟩ ≠ α},
+        if α ∈ L then G (α :: List.ofFn w.val.val) else 0) =
         if α ∈ L then
           ∑ w : CollisionWord h m,
-            if ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ≠ α then
-              G (α :: List.ofFn w.1) else 0 else 0 := by
+            if ∀ hm : 0 < m, w.val ⟨0, hm⟩ ≠ α then
+              G (α :: List.ofFn w.val) else 0 else 0 := by
     by_cases hα : α ∈ L
     · simp only [hα, ite_true]
       exact Critical2DKPZ.SHF.Tsai.fintype_sum_subtype_eq_sum_ite
         (p := fun w : CollisionWord h m =>
-          ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ≠ α)
-        (f := fun w => G (α :: List.ofFn w.1.1))
+          ∀ hm : 0 < m, w.val ⟨0, hm⟩ ≠ α)
+        (f := fun w => G (α :: List.ofFn w.val.val))
     · simp [hα]
   let f : (Σ α : CollisionPair h,
-      {w : CollisionWord h m // ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ≠ α}) → ℝ := fun p =>
-    if p.1 ∈ L then G (p.1 :: List.ofFn p.2.1.1) else 0
+      {w : CollisionWord h m // ∀ hm : 0 < m, w.val ⟨0, hm⟩ ≠ α}) → ℝ := fun p =>
+    if p.1 ∈ L then G (p.1 :: List.ofFn p.2.val.val) else 0
   calc
     _ = ∑ w : CollisionWord h (m + 1), f (e w) := by
       apply Fintype.sum_congr
@@ -505,12 +505,12 @@ theorem sum_collisionWord_succ_firstIn {h : ℕ} (L : Finset (CollisionPair h)) 
       simp [f, e, collisionWordFirstLetterEquiv,
         Critical2DKPZ.SHF.Tsai.collisionWordDropHead, List.ofFn_succ]
     _ = ∑ p : Σ α : CollisionPair h,
-          {w : CollisionWord h m // ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ≠ α}, f p := e.sum_comp f
+          {w : CollisionWord h m // ∀ hm : 0 < m, w.val ⟨0, hm⟩ ≠ α}, f p := e.sum_comp f
     _ = ∑ α : CollisionPair h,
           (if α ∈ L then
             ∑ w : CollisionWord h m,
-              if ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ≠ α then
-                G (α :: List.ofFn w.1) else 0 else 0) := by
+              if ∀ hm : 0 < m, w.val ⟨0, hm⟩ ≠ α then
+                G (α :: List.ofFn w.val) else 0 else 0) := by
       simp only [f]
       rw [Fintype.sum_sigma]
       apply Fintype.sum_congr
@@ -539,13 +539,13 @@ theorem blockWordKernel_nonneg {h : ℕ} (σ2 : ℝ) (hσ : 0 ≤ σ2) :
       intro u
       apply tsum_nonneg
       intro v
-      have hfirst : 0 ≤ if u α.1.1 = u α.1.2 ∧ v α.1.1 = v α.1.2 then (1 : ℝ) else 0 := by
+      have hfirst : 0 ≤ if u α.val.1 = u α.val.2 ∧ v α.val.1 = v α.val.2 then (1 : ℝ) else 0 := by
         split_ifs <;> norm_num
       have hfree : 0 ≤ ∏ i, Critical2DKPZ.srwKernel s (u i - x i) :=
         Finset.prod_nonneg fun i _ => Critical2DKPZ.srwKernel_nonneg s (u i - x i)
-      have hrenewal : 0 ≤ Collision.spatialRenewal σ2 r (v α.1.1 - u α.1.1) :=
-        Critical2DKPZ.Blocks.spatialRenewal_nonneg hσ r (v α.1.1 - u α.1.1)
-      have hspectator : 0 ≤ ∏ i, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else
+      have hrenewal : 0 ≤ Collision.spatialRenewal σ2 r (v α.val.1 - u α.val.1) :=
+        Critical2DKPZ.Blocks.spatialRenewal_nonneg hσ r (v α.val.1 - u α.val.1)
+      have hspectator : 0 ≤ ∏ i, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else
           Critical2DKPZ.srwKernel r (v i - u i) :=
         Finset.prod_nonneg fun i _ => by
           split_ifs
@@ -647,10 +647,10 @@ theorem collisionSubsetCoefficient_empty_eq_prod_srwKernel (n h : ℕ)
 theorem collisionSubsetCoefficient_singleton_end {h : ℕ} {s : ℕ} (_hs : 1 ≤ s)
     (α : CollisionPair h) (x u : Fin h → Site) :
     collisionSubsetCoefficient s h {(s, α)} x u =
-      (if u α.1.1 = u α.1.2 then (1 : ℝ) else 0) *
+      (if u α.val.1 = u α.val.2 then (1 : ℝ) else 0) *
         ∏ i, srwKernel s (u i - x i) := by
   classical
-  let I : ℝ := if u α.1.1 = u α.1.2 then 1 else 0
+  let I : ℝ := if u α.val.1 = u α.val.2 then 1 else 0
   have hempty : collisionSubsetCoefficient s h ∅ x u =
       ∑ p : Fin h → Fin s → Fin 4,
         ((4 : ℝ)⁻¹ ^ s) ^ h *
@@ -662,17 +662,17 @@ theorem collisionSubsetCoefficient_singleton_end {h : ℕ} {s : ℕ} (_hs : 1 �
         (∏ i, if walkPosition (x i) (p i) s = u i then (1 : ℝ) else 0) =
       I *
         (∏ i, if walkPosition (x i) (p i) s = u i then (1 : ℝ) else 0) := by
-    by_cases h₁ : walkPosition (x α.1.1) (p α.1.1) s = u α.1.1
-    · by_cases h₂ : walkPosition (x α.1.2) (p α.1.2) s = u α.1.2
+    by_cases h₁ : walkPosition (x α.val.1) (p α.val.1) s = u α.val.1
+    · by_cases h₂ : walkPosition (x α.val.2) (p α.val.2) s = u α.val.2
       · simp [edgeIndicator, h₁, h₂, I]
       · have hp :
             (∏ i, if walkPosition (x i) (p i) s = u i then (1 : ℝ) else 0) = 0 :=
-          Finset.prod_eq_zero (Finset.mem_univ α.1.2) (by simp [h₂])
+          Finset.prod_eq_zero (Finset.mem_univ α.val.2) (by simp [h₂])
         rw [hp]
         simp [I, edgeIndicator]
     · have hp :
           (∏ i, if walkPosition (x i) (p i) s = u i then (1 : ℝ) else 0) = 0 :=
-        Finset.prod_eq_zero (Finset.mem_univ α.1.1) (by simp [h₁])
+        Finset.prod_eq_zero (Finset.mem_univ α.val.1) (by simp [h₁])
       rw [hp]
       simp [I]
   have hsum :

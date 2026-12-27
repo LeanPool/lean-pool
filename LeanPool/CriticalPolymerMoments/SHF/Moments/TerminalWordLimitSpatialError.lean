@@ -41,10 +41,10 @@ theorem wordFirstLetter_spatial_error_le_of_integrable_majorant
     |∑' u : LatticeConfiguration h, ∑' v : LatticeConfiguration h,
       (((∏ i, srwKernel s (u i - x i)) * collisionWordUndampedPairRunFactor β α r u v) *
         wordTerminalTest N (sigmaSq β) w (n - s - r) v Ψ) *
-        (1 - χ ((latticeRepresentative N (u α.1.1),
-          fun i : Spectator α => latticeRepresentative N (u i.1)),
-          (latticeRepresentative N (v α.1.1),
-          fun i : Spectator α => latticeRepresentative N (v i.1))))| ≤ ε / (N : ℝ)^2 := by
+        (1 - χ ((latticeRepresentative N (u α.val.1),
+          fun i : Spectator α => latticeRepresentative N (u i.val)),
+          (latticeRepresentative N (v α.val.1),
+          fun i : Spectator α => latticeRepresentative N (v i.val))))| ≤ ε / (N : ℝ)^2 := by
   dsimp only
   let a := wordFusedInitialParityShift n α x
   let d := wordFusedCoordinateRepresentative N α a
@@ -65,10 +65,10 @@ theorem wordFirstLetter_spatial_error_le_of_integrable_majorant
       simpa only [Real.norm_eq_abs] using hb
     exact hb'.trans hsmall
   let S : ℝ := ∑' u : LatticeConfiguration h, ∑' v : LatticeConfiguration h,
-    (1 - χ ((latticeRepresentative N (u α.1.1),
-      fun i : Spectator α => latticeRepresentative N (u i.1)),
-      (latticeRepresentative N (v α.1.1),
-      fun i : Spectator α => latticeRepresentative N (v i.1)))) *
+    (1 - χ ((latticeRepresentative N (u α.val.1),
+      fun i : Spectator α => latticeRepresentative N (u i.val)),
+      (latticeRepresentative N (v α.val.1),
+      fun i : Spectator α => latticeRepresentative N (v i.val)))) *
       (((∏ i, srwKernel s (u i - x i)) * collisionWordUndampedPairRunFactor β α r u v) *
         wordTerminalTest N (sigmaSq β) w (n - s - r) v Ψ)
   have he : (∫ p, F p) = (N : ℝ)^2 * S :=
@@ -77,10 +77,10 @@ theorem wordFirstLetter_spatial_error_le_of_integrable_majorant
   have hS : (∑' u : LatticeConfiguration h, ∑' v : LatticeConfiguration h,
       (((∏ i, srwKernel s (u i - x i)) * collisionWordUndampedPairRunFactor β α r u v) *
         wordTerminalTest N (sigmaSq β) w (n - s - r) v Ψ) *
-        (1 - χ ((latticeRepresentative N (u α.1.1),
-          fun i : Spectator α => latticeRepresentative N (u i.1)),
-          (latticeRepresentative N (v α.1.1),
-          fun i : Spectator α => latticeRepresentative N (v i.1))))) = S := by
+        (1 - χ ((latticeRepresentative N (u α.val.1),
+          fun i : Spectator α => latticeRepresentative N (u i.val)),
+          (latticeRepresentative N (v α.val.1),
+          fun i : Spectator α => latticeRepresentative N (v i.val))))) = S := by
     apply tsum_congr
     intro u
     apply tsum_congr

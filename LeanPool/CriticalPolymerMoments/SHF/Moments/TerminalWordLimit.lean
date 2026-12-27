@@ -39,7 +39,7 @@ theorem tendsto_wordTerminalTest_of_potentialDomination (ϑ : ℝ) {h : ℕ}
     (xN : ℕ → Fin h → Site) (x : Configuration h)
     (hx : ∀ i, Tendsto (fun N => latticeRepresentative N (xN N i)) atTop (𝓝 (x i)))
     (hphase : ∀ i, ∀ᶠ N : ℕ in atTop, Even (xN N i 0 + xN N i 1 + (nN N : ℤ)))
-    (hsep : ∀ α ∈ w.head?, x α.1.1 ≠ x α.1.2)
+    (hsep : ∀ α ∈ w.head?, x α.val.1 ≠ x α.val.2)
     (ψ : Fin h → C_c(Plane, ℝ)) :
     Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (nN N) (xN N)
       (fun y => ∏ i, ψ i (y i))) atTop

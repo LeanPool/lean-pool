@@ -76,7 +76,8 @@ theorem pairTwoFutureSampleProfile_grid (ϑ : ℝ) {N : ℕ} (hN : 0 < N)
   have hNr : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
   have ht : Nat.floor ((N : ℝ) * ((s : ℝ) / N)) = s := by
     rw [mul_div_cancel₀ _ hNr, Nat.floor_natCast]
-  rw [pairTwoFutureSampleProfile, ht, pairTwoFutureSampleSite_representative hN _ hz]
+  dsimp +zetaHave only [pairTwoFutureSampleProfile]
+  rw [ht, pairTwoFutureSampleSite_representative hN _ hz]
   exact congrArg (fun b : ℝ => (N : ℝ)^2 * b)
     (pairTwoFutureTestedTail_remaining (criticalSigmaSq ϑ N) N L s φ x z).symm
 

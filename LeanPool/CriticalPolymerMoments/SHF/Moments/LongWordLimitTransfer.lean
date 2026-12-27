@@ -39,14 +39,14 @@ theorem longWordLimits_of_moving_terminal_limits (ϑ : ℝ) {h : ℕ}
       ∀ (xN : ℕ → Fin h → Site) (x : Configuration h),
       (∀ i, Tendsto (fun N => latticeRepresentative N (xN N i)) atTop (𝓝 (x i))) →
       (∀ i, ∀ᶠ N : ℕ in atTop, Even (xN N i 0 + xN N i 1 + (nN N : ℤ))) →
-      (∀ α ∈ w.head?, x α.1.1 ≠ x α.1.2) → ∀ (ψ : Fin h → C_c(Plane, ℝ)),
+      (∀ α ∈ w.head?, x α.val.1 ≠ x α.val.2) → ∀ (ψ : Fin h → C_c(Plane, ℝ)),
       Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (nN N) (xN N)
         (fun y => ∏ i, ψ i (y i))) atTop
         (𝓝 (∫ y : Configuration h, (∏ i, ψ i (y i)) *
           (diagramKernel (ϑ - Real.eulerMascheroniConstant) w τ x y).toReal))) :
     LongWordLimits ϑ h := by
   intro s t hs hst sN tN hsN htN hsN0 φ m w
-  let W := List.ofFn w.1
+  let W := List.ofFn w.val
   have hWne : W ≠ [] := by
     intro he
     have hh := congrArg List.length he
@@ -57,7 +57,7 @@ theorem longWordLimits_of_moving_terminal_limits (ϑ : ℝ) {h : ℕ}
     rw [← hW]
     apply List.isChain_ofFn.mpr
     intro i hi
-    exact w.2 ⟨i, by omega⟩ ⟨i + 1, hi⟩ rfl
+    exact w.property ⟨i, by omega⟩ ⟨i + 1, hi⟩ rfl
   let nN (N : ℕ) := evenCeil (N * tN N) - evenCeil (N * sN N)
   have hn : Tendsto (fun N : ℕ => (nN N : ℝ) / N) atTop (𝓝 (t - s)) :=
     tendsto_evenCeil_moving_gap_div sN tN hsN htN hs hsN0 hst
@@ -75,7 +75,7 @@ theorem longWordLimits_of_moving_terminal_limits (ϑ : ℝ) {h : ℕ}
         Even (latticePoint N (x i) 0 + latticePoint N (x i) 1 + (nN N : ℤ)) :=
       Filter.Eventually.of_forall fun N =>
         (latticePoint_mem_evenLattice N (x i)).add (by exact_mod_cast heven N)
-    have hsep : ∀ β ∈ (α :: v).head?, x β.1.1 ≠ x β.1.2 := by
+    have hsep : ∀ β ∈ (α :: v).head?, x β.val.1 ≠ x β.val.2 := by
       intro β hβ
       have hb : α = β := by simpa only [List.head?_cons, Option.mem_some_iff] using hβ
       simpa only [← hb] using hx

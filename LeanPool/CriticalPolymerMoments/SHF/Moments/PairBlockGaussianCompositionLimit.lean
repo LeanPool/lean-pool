@@ -226,12 +226,12 @@ theorem gaussianizedBlockIntProbability_l1_eq
       _ = ∑' j : {j : ℤ // j ∉ F}, p j := by
         apply tsum_congr
         intro j
-        have hnot' : ¬ (0 ≤ j.1 ∧ j.1 ≤ (m : ℤ)) := by
-          simpa [F, Finset.mem_Icc] using j.2
-        have hqzero : q j.1 = 0 := by
+        have hnot' : ¬ (0 ≤ j.val ∧ j.val ≤ (m : ℤ)) := by
+          simpa [F, Finset.mem_Icc] using j.property
+        have hqzero : q j.val = 0 := by
           simp [q, gaussianizedBlockIntProbability, hnot']
         rw [hqzero]
-        simp [abs_of_nonneg (hpnonneg j.1)]
+        simp [abs_of_nonneg (hpnonneg j.val)]
       _ = 1 - r := htail
   calc
     _ = (∑ j ∈ F, |q j - p j|) +

@@ -35,7 +35,7 @@ private instance instUniqueCollisionWordZero : Unique (CollisionWord 0 0) where
 private instance collisionWord_zero_succ_isEmpty (m : ℕ) :
     IsEmpty (CollisionWord 0 (m + 1)) := by
   refine ⟨fun w => ?_⟩
-  exact (collisionPair_impossible (by omega) (w.1 0)).elim
+  exact (collisionPair_impossible (by omega) (w.val 0)).elim
 
 /-- With zero replicas, the empty collision word contributes exactly one. -/
 theorem testedBlockWord_empty_of_zero_replicas (ϑ : ℝ) (N : ℕ) (s t : ℝ)
@@ -48,7 +48,7 @@ theorem testedBlockWord_empty_of_zero_replicas (ϑ : ℝ) (N : ℕ) (s t : ℝ)
 theorem sum_abs_testedBlockWord_zero_replicas (ϑ : ℝ) (N : ℕ) (s t : ℝ)
     (m : ℕ) (φ : Fin 0 → C_c(Plane × Plane, ℝ)) :
     (∑ w : CollisionWord 0 m,
-      |testedBlockWord ϑ N s t φ (List.ofFn w.1)|) = if m = 0 then 1 else 0 := by
+      |testedBlockWord ϑ N s t φ (List.ofFn w.val)|) = if m = 0 then 1 else 0 := by
   classical
   cases m with
   | zero =>
@@ -62,7 +62,7 @@ theorem testedBlockWord_geometric_le_zero_replicas (ϑ : ℝ) {τ T : ℝ}
     ∃ C ρ : ℝ, 0 ≤ C ∧ 0 ≤ ρ ∧ ρ < 1 ∧
       ∀ᶠ N : ℕ in atTop, ∀ s t : ℝ, 0 ≤ s → τ ≤ t - s → t ≤ T →
         ∀ m : ℕ, ∑ w : CollisionWord 0 m,
-          |testedBlockWord ϑ N s t φ (List.ofFn w.1)| ≤ C * ρ ^ m := by
+          |testedBlockWord ϑ N s t φ (List.ofFn w.val)| ≤ C * ρ ^ m := by
   refine ⟨1, 0, by norm_num, by norm_num, by norm_num, ?_⟩
   filter_upwards [Filter.Eventually.of_forall (fun _ : ℕ => True.intro)] with N _
   intro s t hs hst ht m

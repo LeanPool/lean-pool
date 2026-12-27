@@ -372,7 +372,6 @@ private theorem exists_formBound_fusedPathDominatingKernel (n : ℕ) (A : ℝ) :
     (rfl : K = 3 * M * q * (4 : ℝ) ^ n) (by
       simp [pathLaplaceFactor, q, M, P]
       ring)
-  have htargetPos : 0 < c / (Real.log rate - A) := div_pos hcpos hgap
   have hδleTarget : pathLaplaceFactor A rate ≤ c / (Real.log rate - A) := by
     change q * (Real.log rate - A)⁻¹ ≤ c * (Real.log rate - A)⁻¹
     exact mul_le_mul_of_nonneg_right hcq (inv_nonneg.mpr hgap.le)
@@ -414,26 +413,13 @@ private theorem exists_formBound_fusedPathDominatingKernel (n : ℕ) (A : ℝ) :
         timeKernelComp volume (causalKernel J) T
       let Tail : FusedConfiguration γ → Configuration n → ℝ≥0∞ :=
         pathDominatingKernel θ rate v (collisionEmbedding γ) (τ₀ / 4)
-      let Inner : FusedConfiguration γ → Configuration n → ℝ≥0∞ := fun z y =>
-        spatialKernelComp volume (supTimeKernel rate (τ₀ / 4) J)
-          (laplaceTimeKernel rate T) z y +
-        spatialKernelComp volume (laplaceTimeKernel rate J) Tail z y
       let factor : ℝ := pathLaplaceFactor A rate
       let targetFactor : ℝ := c / (Real.log rate - A)
       let tauPow : ℝ := τ₀ ^ (-(n : ℝ))
       let d : ℝ≥0∞ := ENNReal.ofReal factor
       have hfactorPos : 0 < factor := by exact hδpos
-      have htargetFactorPos : 0 < targetFactor := htargetPos
       have hfactorle : factor ≤ targetFactor := hδleTarget
-      have hfactorpow (k : ℕ) :
-          factor ^ k ≤ targetFactor ^ k := by
-        exact pow_le_pow_left₀ hfactorPos.le hfactorle k
-      have hfactorstep (k : ℕ) :
-          factor ^ (k + 1) ≤ targetFactor ^ k := by
-        simpa [factor, targetFactor] using pathFactor_step_pow_le hδpos.le hδleOne hδleTarget k
       have hfactorone : factor ≤ 1 := by simpa [factor] using hδleOne
-      have hDpow (k : ℕ) : d ^ k = ENNReal.ofReal (factor ^ k) := by
-        exact (ENNReal.ofReal_pow hfactorPos.le k).symm
       have hI : Measurable I :=
         measurable_freeTimeKernel (measurable_collisionEmbedding β)
           (measurable_collisionEmbedding γ)
@@ -539,18 +525,11 @@ theorem exists_formBound_pathDominatingKernel (n : ℕ) (A : ℝ) :
   have hKpos : 0 < K := by dsimp [K]; positivity
   have hCpos : 0 < C := by dsimp [C]; positivity
   have hcpos : 0 < c := by dsimp [c]; positivity
-  have hRateTail : rateTail ≤ rate₀ := by
-    dsimp [rate₀]
-    exact le_trans (le_max_left _ _) (le_max_left _ _)
-  have hRateCollision : rateCollision ≤ rate₀ := by
-    dsimp [rate₀]
-    exact le_trans (le_max_right _ _) (le_max_left _ _)
-  have hRateOne : 1 ≤ rate₀ := by
-    dsimp [rate₀]
-    exact le_trans (le_max_left _ _) (le_max_right _ _)
-  have hRateStrong : Real.exp (A + K + 1) ≤ rate₀ := by
-    dsimp [rate₀]
-    exact le_trans (le_max_right _ _) (le_max_right _ _)
+  have hRateTail : rateTail ≤ rate₀ := (le_max_left _ _).trans (le_max_left _ _)
+  have hRateCollision : rateCollision ≤ rate₀ := (le_max_right _ _).trans (le_max_left _ _)
+  have hRateOne : 1 ≤ rate₀ := (le_max_left _ _).trans (le_max_right _ _)
+  have hRateStrong : Real.exp (A + K + 1) ≤ rate₀ :=
+    (le_max_right _ _).trans (le_max_right _ _)
   have hRate₀exp : Real.exp (A + 1) ≤ rate₀ :=
     le_trans hRateTailExp hRateTail
   have hCsPart : Cfree * (2 : ℝ) ^ n ≤ C / 3 := by

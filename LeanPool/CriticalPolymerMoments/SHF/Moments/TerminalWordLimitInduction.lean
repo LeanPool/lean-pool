@@ -34,7 +34,7 @@ theorem tendsto_wordTerminalTest_of_consStep (ϑ : ℝ) {h : ℕ}
       ∀ (yN : ℕ → Fin h → Site) (y : Configuration h),
       (∀ i, Tendsto (fun N => latticeRepresentative N (yN N i)) atTop (𝓝 (y i))) →
       (∀ i, ∀ᶠ N : ℕ in atTop, Even (yN N i 0 + yN N i 1 + (kN N : ℤ))) →
-      (∀ β ∈ w.head?, y β.1.1 ≠ y β.1.2) →
+      (∀ β ∈ w.head?, y β.val.1 ≠ y β.val.2) →
       Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (kN N) (yN N)
         (fun z => ∏ i, ψ i (z i))) atTop
         (𝓝 (∫ z : Configuration h, (∏ i, ψ i (z i)) *
@@ -44,7 +44,7 @@ theorem tendsto_wordTerminalTest_of_consStep (ϑ : ℝ) {h : ℕ}
       (xN : ℕ → LatticeConfiguration h) (x : Configuration h)
       (_hx : ∀ i, Tendsto (fun N => latticeRepresentative N (xN N i)) atTop (𝓝 (x i)))
       (_hphase : ∀ i, ∀ᶠ N : ℕ in atTop, Even (xN N i 0 + xN N i 1 + (nN N : ℤ)))
-      (_hsep : x α.1.1 ≠ x α.1.2),
+      (_hsep : x α.val.1 ≠ x α.val.2),
       Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) (α :: w) (nN N) (xN N)
         (fun y => ∏ i, ψ i (y i))) atTop
         (𝓝 (∫ y : Configuration h, (∏ i, ψ i (y i)) *
@@ -55,7 +55,7 @@ theorem tendsto_wordTerminalTest_of_consStep (ϑ : ℝ) {h : ℕ}
     (xN : ℕ → LatticeConfiguration h) (x : Configuration h)
     (_hx : ∀ i, Tendsto (fun N => latticeRepresentative N (xN N i)) atTop (𝓝 (x i)))
     (_hphase : ∀ i, ∀ᶠ N : ℕ in atTop, Even (xN N i 0 + xN N i 1 + (nN N : ℤ)))
-    (_hsep : ∀ α ∈ w.head?, x α.1.1 ≠ x α.1.2),
+    (_hsep : ∀ α ∈ w.head?, x α.val.1 ≠ x α.val.2),
     Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (nN N) (xN N)
       (fun y => ∏ i, ψ i (y i))) atTop
       (𝓝 (∫ y : Configuration h, (∏ i, ψ i (y i)) *

@@ -49,7 +49,7 @@ theorem collisionWord_freeRunDuration_sum_le_hatted
     mul_nonneg (sigmaSq_nonneg β)
       (hattedInteractingReplicaKernelAbs_nonneg L κ β
         (pairPartition α) u v)
-  by_cases hu : u α.1.1 = u α.1.2
+  by_cases hu : u α.val.1 = u α.val.2
   · have hfreeEq (s : ℕ) :
         (∏ i, srwKernel s (u i - x i)) =
           freeReplicaKernel s ⊥ (pairPartition α) x u := by

@@ -119,10 +119,10 @@ noncomputable def tailKernel {n : ℕ} (θ : ℝ) (β : CollisionPair n) (t : �
     β)
     (y : Configuration n) : ℝ≥0∞ :=
   ∑' m : ℕ, ∑ w : CollisionWord n m,
-    if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+    if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
       ∫⁻ u in Set.Ioo 0 t, ∫⁻ z' : FusedConfiguration β, ENNReal.ofReal (collisionKernel β θ u z z')
         *
-        diagramKernel θ (List.ofFn w.1) (t - u) (collisionEmbedding β z') y
+        diagramKernel θ (List.ofFn w.val) (t - u) (collisionEmbedding β z') y
     else 0
 
 /-- One prescribed continuation word in the tail expansion. -/

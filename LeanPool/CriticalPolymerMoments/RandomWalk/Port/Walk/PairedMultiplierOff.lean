@@ -157,7 +157,7 @@ theorem abs_charFn_pow_mul_le_of_outer (hd : 1 ≤ d) {θ : Fin d → ℝ} (hT :
     calc |charFn d θ| ^ n ≤ Real.exp (-c * S) ^ n :=
           pow_le_pow_left₀ (abs_nonneg _) hbase n
       _ = Real.exp (-c * n * S) := by
-          rw [← Real.exp_nat_mul]
+          rw [← Real.exp_natCast_mul]
           congr 1
           ring
   have hone_add : 1 + charFn d θ = (∑ i, (1 - Real.cos (Real.pi - |θ i|))) / d := by

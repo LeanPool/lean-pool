@@ -739,6 +739,31 @@ private theorem ccr25TsumTimedInteractionRunAbs_eq_sum_configBox_of_le
   rw [ccr25TimedInteractionRunAbs_zero_of_not_configBox β I gaps hz hxsmall]
   simp
 
+private theorem ccr25GapRunTimedCodeKernelWord_cons_of_pos {h : ℕ}
+    (β : ℝ) (previous : ReplicaPartition h) (run : CCR25GapRun h)
+    (runs : List (CCR25GapRun h)) (hfirst : 1 ≤ run.firstGap) :
+    ccr25GapRunTimedCodeKernelWord β (ccr25GapRunTimedCodeFrom previous (run :: runs)) =
+      freeReplicaKernel run.firstGap previous run.label ::
+        ccr25TimedInteractionRunAbs β run.label run.internalGapsRev ::
+        ccr25GapRunTimedCodeKernelWord β (ccr25GapRunTimedCodeFrom run.label runs) := by
+  have hfreeCode :
+      ccr25RunDurationKernel 0 β (.free previous run.label) (.free (run.firstGap - 1)) =
+        freeReplicaKernel run.firstGap previous run.label := by
+    change freeReplicaKernel ((run.firstGap - 1) + 1) previous run.label =
+      freeReplicaKernel run.firstGap previous run.label
+    congr 1
+    omega
+  have hinterCode :
+      ccr25RunDurationKernel 0 β (.interacting run.label)
+          (.interacting run.internalGapsRev.sum run.internalGapsRev) =
+        ccr25TimedInteractionRunAbs β run.label run.internalGapsRev := by
+    change (fun z x => Real.exp (-0 * (run.internalGapsRev.sum : ℝ)) *
+      ccr25TimedInteractionRunAbs β run.label run.internalGapsRev z x) = _
+    funext z x
+    simp
+  simp [ccr25GapRunTimedCodeKernelWord, ccr25GapRunTimedCodeKernel,
+    ccr25GapRunTimedCodeFrom, hfreeCode, hinterCode]
+
 /-- A timed maximal-run path whose total remaining duration fits in the
 spatial horizon equals its finite-box timed CCR25 word. The box restriction
 is retained at every intermediate configuration. -/
@@ -919,40 +944,8 @@ theorem ccr25GapRunPathWeight_eq_finiteBox_timedCode {h L : ℕ}
                         |replicaPartitionDisorderMoment β run.label| *
                           ccr25GapRunMomentProduct β runs := by
                       simp [ccr25GapRunMomentProduct]
-                    have hcode : ccr25GapRunTimedCodeKernelWord β
-                        (ccr25GapRunTimedCodeFrom previous (run :: runs)) =
-                        freeReplicaKernel run.firstGap previous run.label ::
-                          ccr25TimedInteractionRunAbs β run.label
-                            run.internalGapsRev ::
-                          ccr25GapRunTimedCodeKernelWord β
-                            (ccr25GapRunTimedCodeFrom run.label runs) := by
-                      have hfreeCode :
-                          ccr25RunDurationKernel 0 β
-                              (.free previous run.label)
-                              (.free (run.firstGap - 1)) =
-                            freeReplicaKernel run.firstGap previous run.label := by
-                        change freeReplicaKernel ((run.firstGap - 1) + 1)
-                            previous run.label =
-                          freeReplicaKernel run.firstGap previous run.label
-                        congr 1
-                        omega
-                      have hinterCode :
-                          ccr25RunDurationKernel 0 β
-                              (.interacting run.label)
-                              (.interacting run.internalGapsRev.sum
-                                run.internalGapsRev) =
-                            ccr25TimedInteractionRunAbs β run.label
-                              run.internalGapsRev := by
-                        change (fun z x =>
-                            Real.exp (-0 * (run.internalGapsRev.sum : ℝ)) *
-                              ccr25TimedInteractionRunAbs β run.label
-                                run.internalGapsRev z x) = _
-                        funext z x
-                        simp
-                      simp [ccr25GapRunTimedCodeKernelWord,
-                        ccr25GapRunTimedCodeKernel,
-                        ccr25GapRunTimedCodeFrom, hfreeCode, hinterCode]
-                    rw [hprod, hcode]
+                    rw [hprod,
+                      ccr25GapRunTimedCodeKernelWord_cons_of_pos β previous run runs hrunpos]
                     simp only [finiteKernelWordApply]
 
 /-- Summing a finitely supported start profile against a full-support run

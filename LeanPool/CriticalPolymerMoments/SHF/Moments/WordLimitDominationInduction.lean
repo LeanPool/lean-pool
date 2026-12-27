@@ -32,7 +32,7 @@ theorem word_mass_domination_of_time_envelope (ϑ : ℝ) {h : ℕ} (hh : h ≤ 4
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, ∀ n : ℕ, (n : ℝ) ≤ T * N →
       ∀ x : Fin h → Site,
       wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) (α :: w) n x (fun _ => 1) ≤
-        C * Real.sqrt (N : ℝ) * wordGapPotential n (x α.1.2 - x α.1.1) := by
+        C * Real.sqrt (N : ℝ) * wordGapPotential n (x α.val.2 - x α.val.1) := by
   obtain ⟨K, hK, hblock⟩ := exists_wordFirstBlock_gapPotential_bound_of_time_envelope A hA htime
   induction w generalizing α with
   | nil =>

@@ -26,7 +26,7 @@ namespace Critical2DKPZ.SHF.Moments
 /-- If a pair is contained in a selected label set, its run factor separates
 into the run on those labels and free transitions on the complementary labels. -/
 theorem pairRunFactor_subset_factor {n : ℕ} (S : Finset (Fin n)) (β : ℝ)
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (r : ℕ) (u v : LatticeConfiguration n) :
     collisionWordUndampedPairRunFactor β α r u v =
       collisionWordUndampedPairRunFactor β (Tsai.collisionPairWithin S α h₁ h₂) r
@@ -38,38 +38,38 @@ theorem pairRunFactor_subset_factor {n : ℕ} (S : Finset (Fin n)) (β : ℝ)
   let a := S.orderEmbOfFin rfl
   let c := Sᶜ.orderEmbOfFin rfl
   let γ := Tsai.collisionPairWithin S α h₁ h₂
-  have hfst : a γ.1.1 = α.1.1 := Tsai.orderEmb_collisionPairWithin_fst S α h₁ h₂
-  have hsnd : a γ.1.2 = α.1.2 := Tsai.orderEmb_collisionPairWithin_snd S α h₁ h₂
-  have hfirst (j : Fin S.card) : a j = α.1.1 ↔ j = γ.1.1 := by
+  have hfst : a γ.val.1 = α.val.1 := Tsai.orderEmb_collisionPairWithin_fst S α h₁ h₂
+  have hsnd : a γ.val.2 = α.val.2 := Tsai.orderEmb_collisionPairWithin_snd S α h₁ h₂
+  have hfirst (j : Fin S.card) : a j = α.val.1 ↔ j = γ.val.1 := by
     constructor
     · intro hj
       exact a.injective (hj.trans hfst.symm)
     · intro hj
       rw [hj, hfst]
-  have hsecond (j : Fin S.card) : a j = α.1.2 ↔ j = γ.1.2 := by
+  have hsecond (j : Fin S.card) : a j = α.val.2 ↔ j = γ.val.2 := by
     constructor
     · intro hj
       exact a.injective (hj.trans hsnd.symm)
     · intro hj
       rw [hj, hsnd]
-  have hcfirst (j : Fin Sᶜ.card) : c j ≠ α.1.1 := by
+  have hcfirst (j : Fin Sᶜ.card) : c j ≠ α.val.1 := by
     intro heq
     have hnot : c j ∉ S := Finset.mem_compl.mp (Sᶜ.orderEmbOfFin_mem rfl j)
     exact hnot (heq.symm ▸ h₁)
-  have hcsecond (j : Fin Sᶜ.card) : c j ≠ α.1.2 := by
+  have hcsecond (j : Fin Sᶜ.card) : c j ≠ α.val.2 := by
     intro heq
     have hnot : c j ∉ S := Finset.mem_compl.mp (Sᶜ.orderEmbOfFin_mem rfl j)
     exact hnot (heq.symm ▸ h₂)
   have hprod :
-      (∏ i : Fin n, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ)
+      (∏ i : Fin n, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ)
         else srwKernel r (v i - u i)) =
-      (∏ j : Fin S.card, if j = γ.1.1 ∨ j = γ.1.2 then (1 : ℝ)
+      (∏ j : Fin S.card, if j = γ.val.1 ∨ j = γ.val.2 then (1 : ℝ)
         else srwKernel r (v (a j) - u (a j))) *
         ∏ j : Fin Sᶜ.card, srwKernel r (v (c j) - u (c j)) := by
     calc
-      _ = (∏ j : Fin S.card, if a j = α.1.1 ∨ a j = α.1.2 then (1 : ℝ)
+      _ = (∏ j : Fin S.card, if a j = α.val.1 ∨ a j = α.val.2 then (1 : ℝ)
           else srwKernel r (v (a j) - u (a j))) *
-          ∏ j : Fin Sᶜ.card, if c j = α.1.1 ∨ c j = α.1.2 then (1 : ℝ)
+          ∏ j : Fin Sᶜ.card, if c j = α.val.1 ∨ c j = α.val.2 then (1 : ℝ)
             else srwKernel r (v (c j) - u (c j)) :=
         Tsai.prod_subset_mul_compl S _
       _ = _ := by

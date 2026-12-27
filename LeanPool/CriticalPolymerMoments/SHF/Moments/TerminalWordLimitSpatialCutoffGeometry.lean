@@ -33,16 +33,16 @@ private theorem continuous_fused_collision_coordinate {h : ℕ} (α : CollisionP
 def wordSpatialSeparatedWindow {h : ℕ} (α : CollisionPair h) (w : List (CollisionPair h))
     (R δ : ℝ) : Set (FusedConfiguration α × FusedConfiguration α) :=
   {p | ‖p‖ ≤ R ∧ ∀ β ∈ w.head?,
-    δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖}
+    δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖}
 
 /-- Separation windows are closed, including for the empty tail word. -/
 theorem isClosed_wordSpatialSeparatedWindow {h : ℕ} (α : CollisionPair h)
     (w : List (CollisionPair h)) (R δ : ℝ) :
     IsClosed (wordSpatialSeparatedWindow α w R δ) := by
   have hc (β : CollisionPair h) : Continuous (fun p : FusedConfiguration α × FusedConfiguration α =>
-      ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖) :=
-    (((continuous_fused_collision_coordinate α β.1.2).comp continuous_snd).sub
-      ((continuous_fused_collision_coordinate α β.1.1).comp continuous_snd)).norm
+      ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖) :=
+    (((continuous_fused_collision_coordinate α β.val.2).comp continuous_snd).sub
+      ((continuous_fused_collision_coordinate α β.val.1).comp continuous_snd)).norm
   have hnorm : Continuous (fun p : FusedConfiguration α × FusedConfiguration α => ‖p‖) :=
     continuous_norm
   have hball : IsClosed {p : FusedConfiguration α × FusedConfiguration α | ‖p‖ ≤ R} :=
@@ -51,7 +51,7 @@ theorem isClosed_wordSpatialSeparatedWindow {h : ℕ} (α : CollisionPair h)
   | nil => simpa [wordSpatialSeparatedWindow] using hball
   | cons β w =>
       have hgap : IsClosed {p : FusedConfiguration α × FusedConfiguration α |
-          δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖} :=
+          δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖} :=
         isClosed_le continuous_const (hc β)
       simpa [wordSpatialSeparatedWindow, Set.ofPred_and] using hball.inter hgap
 
@@ -70,9 +70,9 @@ theorem isCompact_wordSpatialSeparatedWindow {h : ℕ} (α : CollisionPair h)
 theorem ae_wordSpatial_next_gap_pos {h : ℕ} (α : CollisionPair h)
     (w : List (CollisionPair h)) (hw : (α :: w).IsChain (· ≠ ·)) :
     ∀ᵐ p : FusedConfiguration α × FusedConfiguration α,
-      ∀ β ∈ w.head?, 0 < ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖ := by
+      ∀ β ∈ w.head?, 0 < ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖ := by
   have hv : ∀ᵐ v : FusedConfiguration α,
-      ∀ β ∈ w.head?, collisionEmbedding α v β.1.1 ≠ collisionEmbedding α v β.1.2 := by
+      ∀ β ∈ w.head?, collisionEmbedding α v β.val.1 ≠ collisionEmbedding α v β.val.2 := by
     cases w with
     | nil => filter_upwards with v; simp
     | cons β w =>
@@ -108,7 +108,7 @@ theorem exists_wordSpatialSeparatedWindow_integral_compl_small
       Tendsto (fun n => F n p) atTop (𝓝 0) := by
     filter_upwards [ae_wordSpatial_next_gap_pos α w hw] with p hp
     have hsep : ∀ᶠ n : ℕ in atTop, ∀ β ∈ w.head?,
-        δ n ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖ := by
+        δ n ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖ := by
       cases w with
       | nil => exact Eventually.of_forall fun _ => by simp
       | cons β w =>
@@ -179,7 +179,7 @@ theorem exists_wordSpatialCutoff_integral_small
       (∀ p, 0 ≤ χ p ∧ χ p ≤ 1) ∧
       (∃ R δ : ℝ, 0 ≤ R ∧ 0 < δ ∧ ∀ p, χ p ≠ 0 →
         ‖p‖ ≤ R ∧ ∀ β ∈ w.head?,
-          δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖) ∧
+          δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖) ∧
       Integrable (fun p => B p * |1 - χ p|) ∧
       (∫ p, B p * |1 - χ p|) ≤ ε := by
   have : ProperSpace (FusedConfiguration α) := by infer_instance
@@ -191,15 +191,15 @@ theorem exists_wordSpatialCutoff_integral_small
   let K := wordSpatialSeparatedWindow α w R δ
   let U : Set (FusedConfiguration α × FusedConfiguration α) :=
     {p | ∀ β ∈ w.head?, δ / 2 <
-      ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖}
+      ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖}
   have hU : IsOpen U := by
     cases w with
     | nil => simp [U]
     | cons β w =>
         have hc : Continuous (fun p : FusedConfiguration α × FusedConfiguration α =>
-            ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖) :=
-          (((continuous_fused_collision_coordinate α β.1.2).comp continuous_snd).sub
-            ((continuous_fused_collision_coordinate α β.1.1).comp continuous_snd)).norm
+            ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖) :=
+          (((continuous_fused_collision_coordinate α β.val.2).comp continuous_snd).sub
+            ((continuous_fused_collision_coordinate α β.val.1).comp continuous_snd)).norm
         simpa [U] using isOpen_lt continuous_const hc
   have hKU : K ⊆ U := by
     intro p hp β hβ
@@ -279,7 +279,7 @@ theorem exists_wordSpatialCutoff_of_integrable_majorant
       (∀ p, 0 ≤ χ p ∧ χ p ≤ 1) ∧
       (∃ R δ : ℝ, 0 ≤ R ∧ 0 < δ ∧ ∀ p, χ p ≠ 0 →
         ‖p‖ ≤ R ∧ ∀ β ∈ w.head?,
-          δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖) ∧
+          δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖) ∧
       (∀ (N k l : ℕ) (d e : FusedConfiguration α),
         Integrable (fun p : FusedConfiguration α × FusedConfiguration α =>
           B p * |1 - χ (wordFusedPairRepresentative N k l α p + (d, e))|)) ∧

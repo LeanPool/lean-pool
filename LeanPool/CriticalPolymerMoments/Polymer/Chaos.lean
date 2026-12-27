@@ -86,7 +86,7 @@ theorem integral_xi_sq (β : ℝ) (i : ℕ × Site) :
     simp only [sub_eq_add_neg, Real.exp_add]
     have hh : Real.exp ((2 * β) * ω i) * Real.exp (-(β ^ 2)) =
         (Real.exp (β * ω i) * Real.exp (-(β ^ 2 / 2))) ^ 2 := by
-      rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_nat_mul]
+      rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_natCast_mul]
       congr 1
       ring
     rw [hh]

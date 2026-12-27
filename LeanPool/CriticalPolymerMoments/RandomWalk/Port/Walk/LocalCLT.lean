@@ -500,9 +500,6 @@ theorem srwHeat_eq_fourier {d : ℕ} (hd : 1 ≤ d)
             = Complex.exp (Complex.I * Complex.ofReal (θ k * ((x k : ℤ) : ℝ))) := by
           intro k; congr 1; ring
         simp only [mul_comm]
-        have hd' : ((d : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.pos_iff_ne_zero.mp
-            (Nat.lt_of_lt_of_le (by norm_num : (0:ℕ) < 1) hd))
-        rw [mul_div_cancel_left₀ _ hd']
       rw [hI, integral_mul_const]
       exact fourier_final_algebra d hd _
 

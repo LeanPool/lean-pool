@@ -32,14 +32,14 @@ The equality is valid off the pair stratum as well, where both sides vanish. -/
 theorem pairRunFactor_eq_sigmaSq_mul_interactingReplicaKernelAbs
     {h : ℕ} (β : ℝ) (α : CollisionPair h) (r : ℕ)
     (u v : LatticeConfiguration h) :
-    (if u α.1.1 = u α.1.2 ∧ v α.1.1 = v α.1.2 then (1 : ℝ) else 0) *
+    (if u α.val.1 = u α.val.2 ∧ v α.val.1 = v α.val.2 then (1 : ℝ) else 0) *
         sigmaSq β * Collision.spatialRenewal (sigmaSq β) r
-          (v α.1.1 - u α.1.1) *
-        (∏ i : Fin h, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else
+          (v α.val.1 - u α.val.1) *
+        (∏ i : Fin h, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else
           Critical2DKPZ.srwKernel r (v i - u i)) =
       sigmaSq β * interactingReplicaKernelAbs β (pairPartition α) r u v := by
-  by_cases hu : u α.1.1 = u α.1.2
-  · by_cases hv : v α.1.1 = v α.1.2
+  by_cases hu : u α.val.1 = u α.val.2
+  · by_cases hv : v α.val.1 = v α.val.2
     · rw [interactingReplicaKernelAbs_pairPartition_eq_on_strata β α r u v
         hu hv]
       rw [otherBlocksFreeKernel_pairPartition_eq]
@@ -73,19 +73,19 @@ theorem pairRunFactor_laplace_sum_eq_hattedInteracting
     (α : CollisionPair h) (z x : LatticeConfiguration h) :
     (∑ r ∈ Finset.range (L + 1),
       Real.exp (-((lam / (L : ℝ)) * (r : ℝ))) *
-        ((if z α.1.1 = z α.1.2 ∧ x α.1.1 = x α.1.2 then (1 : ℝ) else 0) *
+        ((if z α.val.1 = z α.val.2 ∧ x α.val.1 = x α.val.2 then (1 : ℝ) else 0) *
           sigmaSq β * Collision.spatialRenewal (sigmaSq β) r
-            (x α.1.1 - z α.1.1) *
-          (∏ i : Fin h, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else
+            (x α.val.1 - z α.val.1) *
+          (∏ i : Fin h, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else
             Critical2DKPZ.srwKernel r (x i - z i)))) =
       sigmaSq β * hattedInteractingReplicaKernelAbs L (lam / (L : ℝ)) β
         (pairPartition α) z x := by
   let κ : ℝ := lam / (L : ℝ)
   have hterm (r : ℕ) :
-      (if z α.1.1 = z α.1.2 ∧ x α.1.1 = x α.1.2 then (1 : ℝ) else 0) *
+      (if z α.val.1 = z α.val.2 ∧ x α.val.1 = x α.val.2 then (1 : ℝ) else 0) *
           sigmaSq β * Collision.spatialRenewal (sigmaSq β) r
-            (x α.1.1 - z α.1.1) *
-          (∏ i : Fin h, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else
+            (x α.val.1 - z α.val.1) *
+          (∏ i : Fin h, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else
             Critical2DKPZ.srwKernel r (x i - z i)) =
         sigmaSq β * interactingReplicaKernelAbs β (pairPartition α) r z x :=
     pairRunFactor_eq_sigmaSq_mul_interactingReplicaKernelAbs β α r z x

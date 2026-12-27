@@ -49,7 +49,7 @@ theorem eventually_scaled_wordFirstBlock_gaussian_interior
   refine ⟨AE * AR, c / 3, mul_pos hAE hAR, by positivity, ?_⟩
   filter_upwards [hr, eventually_ge_atTop 1] with N hrun hN
   intro hmesh s r hs hsT hrl hrT x a hx ha k l p q
-  by_cases hpair : a α.1.1 = a α.1.2
+  by_cases hpair : a α.val.1 = a α.val.2
   · have hentry := he hN hmesh s hs hsT x a hx ha k p
     have hrun' := hrun hmesh r hrl hrT k l p q a hpair
     have hE := wordEmbeddingGaussian_antitone α (min_le_left cE cR) p
@@ -72,8 +72,8 @@ theorem eventually_scaled_wordFirstBlock_gaussian_interior
         mul_le_mul_of_nonneg_left (wordEmbeddingGaussian_mul_sub_le α hc.le p q) (mul_pos hAE
           hAR).le
       _ = _ := by ring
-  · have hu : (wordCollisionPhaseSample N k α p + a) α.1.1 ≠
-        (wordCollisionPhaseSample N k α p + a) α.1.2 := by
+  · have hu : (wordCollisionPhaseSample N k α p + a) α.val.1 ≠
+        (wordCollisionPhaseSample N k α p + a) α.val.2 := by
       simp only [Pi.add_apply, wordCollisionPhaseSample_apply,
         collisionEmbedding_pair_left, collisionEmbedding_pair_right]
       exact fun hh => hpair (add_left_cancel hh)

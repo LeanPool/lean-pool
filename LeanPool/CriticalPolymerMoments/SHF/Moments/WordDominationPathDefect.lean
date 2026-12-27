@@ -31,7 +31,7 @@ attribute [local instance] Classical.propDecidable
 /-- The free and single-pair part of one microscopic Gaussian interaction. -/
 def collisionWordLocalPairPotential (β : ℝ) {h : ℕ} (x : Fin h → Site) : ℝ :=
   1 + sigmaSq β * ∑ α : CollisionPair h,
-    if x α.1.1 = x α.1.2 then (1 : ℝ) else 0
+    if x α.val.1 = x α.val.2 then (1 : ℝ) else 0
 
 private theorem collisionWord_prod_fin_positive_eq_prod_Icc (n : ℕ) (f : ℕ → ℝ) :
     (∏ j : Fin n, f (j.val + 1)) = ∏ t ∈ Finset.Icc 1 n, f t := by

@@ -534,7 +534,7 @@ theorem tsum_exp_neg_int_sq_le (b : ℝ) (hb : 0 < b) :
       _ = q * q ^ n := by
         dsimp [q]
         rw [show -b * ((n : ℝ) + 1) = -b + (n : ℝ) * (-b) by ring,
-          Real.exp_add, Real.exp_nat_mul]
+          Real.exp_add, Real.exp_natCast_mul]
   have hpnatSucc (g : ℕ → ℝ) :
       (∑' n : ℕ+, g n) = ∑' n : ℕ, g (n + 1) := by
     simpa using (tsum_pnat_eq_tsum_succ (f := g))

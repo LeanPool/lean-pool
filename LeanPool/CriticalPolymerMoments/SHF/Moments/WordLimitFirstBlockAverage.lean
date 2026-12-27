@@ -24,7 +24,7 @@ namespace Critical2DKPZ.SHF.Moments
 bounds its first-block test by that constant times the scalar block mass. -/
 theorem wordFirstBlockKernel_test_le_of_free_average {h : ℕ}
     (S : Finset (Fin h)) (β : ℝ) (α : CollisionPair h)
-    (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (s r : ℕ) (x : LatticeConfiguration h) (H : LatticeConfiguration h → ℝ) (B : ℝ)
     (hH : ∀ p ∈ collisionWordConfigurationEndpointSet (s + r)
         (fun j => x (S.orderEmbOfFin rfl j)),
@@ -34,7 +34,7 @@ theorem wordFirstBlockKernel_test_le_of_free_average {h : ℕ}
           H ((Tsai.splitFinsetCoordinates S Site).symm (p, q))) ≤ B) :
     (∑ v ∈ collisionWordConfigurationEndpointSet (s + r) x,
       wordFirstBlockKernel β α s r x v * H v) ≤
-      B * (srwKernel (2 * s) (x α.1.2 - x α.1.1) *
+      B * (srwKernel (2 * s) (x α.val.2 - x α.val.1) *
         (sigmaSq β * Renewal.renewalMass
           (fun k => sigmaSq β * Renewal.returnWeight k) r)) := by
   classical

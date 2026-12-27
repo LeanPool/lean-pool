@@ -47,7 +47,7 @@ private theorem collisionWord_pairCollisionLabels_card_le_two {h : ℕ} (α : Co
     · simpa only [collisionPairLabels, Finset.mem_insert, Finset.mem_singleton] using hi
   calc
     _ ≤ (collisionPairLabels α).card := Finset.card_le_card hsub
-    _ = 2 := by simp [collisionPairLabels, ne_of_lt α.2]
+    _ = 2 := by simp [collisionPairLabels, ne_of_lt α.property]
 
 /-- A nonzero active moment with at least three active labels induces a
 non-pair CCR partition. -/

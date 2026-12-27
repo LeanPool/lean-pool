@@ -84,7 +84,7 @@ theorem eventually_abs_wordFirstLetterSpatialIntegrand_le
     (χ : C_c(FusedConfiguration α × FusedConfiguration α, ℝ))
     (hχR : ∀ p, χ p ≠ 0 → ‖p‖ ≤ R)
     (hχsep : ∀ p, χ p ≠ 0 → ∀ β ∈ w.head?,
-      δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖) :
+      δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, ∀ (n s r : ℕ),
       (n : ℝ) ≤ T * N → a * N ≤ (s : ℝ) → a * N ≤ (r : ℝ) → s + r ≤ n →
       ∀ (x : LatticeConfiguration h) (Ψ : Configuration h → ℝ) (M : ℝ),
@@ -101,8 +101,8 @@ theorem eventually_abs_wordFirstLetterSpatialIntegrand_le
   · simp only [wordFirstLetterSpatialIntegrand, q, hq, zero_mul, abs_zero, le_refl]
   have hnorm := hχR q hq
   have hsep : ∀ β ∈ w.head?, δ ≤ ‖latticeRepresentative N
-      (wordCollisionPhaseSample N (n - s - r) α p.2 β.1.2 -
-        wordCollisionPhaseSample N (n - s - r) α p.2 β.1.1)‖ := by
+      (wordCollisionPhaseSample N (n - s - r) α p.2 β.val.2 -
+        wordCollisionPhaseSample N (n - s - r) α p.2 β.val.1)‖ := by
     intro β hβ
     rw [latticeRepresentative_sub, ← collisionEmbedding_wordFusedPhaseRepresentative,
       ← collisionEmbedding_wordFusedPhaseRepresentative]
@@ -111,7 +111,7 @@ theorem eventually_abs_wordFirstLetterSpatialIntegrand_le
     ((norm_fst_le q).trans hnorm) ((norm_snd_le q).trans hnorm)
   have hb' := hb n s r hn hs hr ((Nat.cast_le.mpr (show r ≤ n by omega)).trans hn) x _ _
     (wordCollisionPhaseSample_pair N _ α p.1) (wordCollisionPhaseSample_pair N _ α p.2)
-    (wordCollisionPhaseSample_run_phase N n s r hfit α p.1 p.2 α.1.1) hcenter hsep Ψ M hM hΨ
+    (wordCollisionPhaseSample_run_phase N n s r hfit α p.1 p.2 α.val.1) hcenter hsep Ψ M hM hΨ
   unfold wordFirstLetterSpatialIntegrand
   rw [abs_mul]
   exact (mul_le_mul_of_nonneg_left hb' (abs_nonneg _)).trans_eq (by ring)

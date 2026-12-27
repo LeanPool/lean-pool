@@ -327,12 +327,12 @@ theorem exists_abs_charFn_pow_mul_sub_le (hd : 1 ≤ d) :
   -- difference.
   have hbn : ∀ m : ℕ, b ^ m = Real.exp (-(m : ℝ) * S / (2 * d)) := by
     intro m
-    rw [hb, ← Real.exp_nat_mul]
+    rw [hb, ← Real.exp_natCast_mul]
     congr 1
     ring
   have hMn : ∀ m : ℕ, M ^ m = Real.exp (-c * m * S) := by
     intro m
-    rw [hM, ← Real.exp_nat_mul]
+    rw [hM, ← Real.exp_natCast_mul]
     congr 1
     ring
   have hshift : M ^ (n - 1) ≤ Real.exp (1 / 2) * M ^ n := by

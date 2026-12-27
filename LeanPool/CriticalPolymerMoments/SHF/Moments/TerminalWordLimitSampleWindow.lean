@@ -45,8 +45,8 @@ theorem wordCollisionPhaseSample_center_gap_bound {h N : ℕ} (hN : 0 < N)
     {R : ℝ} (hR : 0 ≤ R)
     (hu : ‖wordFusedPhaseRepresentative N k α u‖ ≤ R)
     (hv : ‖wordFusedPhaseRepresentative N l α v‖ ≤ R) :
-    ‖siteToPlane (wordCollisionPhaseSample N l α v α.1.1 -
-      wordCollisionPhaseSample N k α u α.1.1)‖ ≤ (2 * R) * Real.sqrt (N : ℝ) := by
+    ‖siteToPlane (wordCollisionPhaseSample N l α v α.val.1 -
+      wordCollisionPhaseSample N k α u α.val.1)‖ ≤ (2 * R) * Real.sqrt (N : ℝ) := by
   apply norm_siteToPlane_le_of_representative hN (by positivity)
   rw [latticeRepresentative_sub]
   rw [wordCollisionPhaseSample_apply, wordCollisionPhaseSample_apply]

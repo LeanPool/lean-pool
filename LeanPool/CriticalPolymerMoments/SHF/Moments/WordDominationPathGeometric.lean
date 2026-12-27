@@ -48,7 +48,7 @@ theorem sum_varianceWeightedHattedPairWordPath_le_half_pow
     (∑ w : CollisionWord h (n + 1),
       ∑ x ∈ Fintype.piFinset (fun _ : Fin h => A),
         ∑ z ∈ Fintype.piFinset (fun _ : Fin h => A),
-          varianceWeightedHattedPairWordPath L lam β ⊥ (List.ofFn w.1) x z) ≤
+          varianceWeightedHattedPairWordPath L lam β ⊥ (List.ofFn w.val) x z) ≤
       d ^ 2 * (1 / 2 : ℝ) ^ n := by
   classical
   let P : ℝ := Fintype.card (CollisionPair h)
@@ -66,7 +66,7 @@ theorem sum_varianceWeightedHattedPairWordPath_le_half_pow
       (∑ w : CollisionWord h (n + 1),
         ∑ x ∈ Fintype.piFinset (fun _ : Fin h => A),
           ∑ z ∈ Fintype.piFinset (fun _ : Fin h => A),
-            varianceWeightedHattedPairWordPath L lam β ⊥ (List.ofFn w.1) x z) ≤
+            varianceWeightedHattedPairWordPath L lam β ⊥ (List.ofFn w.val) x z) ≤
         d ^ 2 * a ^ (n + 1) * cQ ^ n := by
     calc
       _ ≤ ∑ _w : CollisionWord h (n + 1), b := by

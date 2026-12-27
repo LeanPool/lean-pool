@@ -840,8 +840,6 @@ theorem abs_centeredMoment_profileP2Fun_le_improved_of_ccr {h : ℕ} (hh : 3 ≤
   let ψ : Site → ℝ := fun z => φ (z + z₀)
   let p : ℝ := q / (q - 1)
   let x : ℝ := K * Polymer.sigmaSq β / (1 - Polymer.sigmaSq β * dampedOverlap (lam / L) L)
-  let r : ℝ := q / (q - 2)
-  let s : ℝ := ((h : ℝ) - 1) / q
   let w (z : Site) := Real.exp (t * ‖siteToPlane (z - z₀)‖ / Real.sqrt L)
   let w0 (z : Site) := Real.exp (t * ‖siteToPlane z‖ / Real.sqrt L)
   let w2 (z : Site) := Real.exp (2 * t * ‖siteToPlane (z - z₀)‖ / Real.sqrt L)
@@ -857,9 +855,6 @@ theorem abs_centeredMoment_profileP2Fun_le_improved_of_ccr {h : ℕ} (hh : 3 ≤
   have hx : 0 ≤ x := by dsimp [x]; exact div_nonneg (mul_nonneg hK.le hσ) hden.le
   have hq1 : 0 < q := by linarith
   have hq2 : 2 < q := by linarith
-  have ha : 0 ≤ 1 - 2 / q := by
-    have hq4 : 2 / q ≤ 1 := (div_le_one hq1).2 (by linarith)
-    linarith
   have hp1 : 1 < p := by
     dsimp [p]
     rw [lt_div_iff₀ (by linarith only [hq] : 0 < q - 1)]
@@ -885,10 +880,6 @@ theorem abs_centeredMoment_profileP2Fun_le_improved_of_ccr {h : ℕ} (hh : 3 ≤
     intro hmem
     apply hz
     exact Finset.mem_image.mpr ⟨z + z₀, hmem, by simp⟩
-  have hmass' : ∑ z ∈ A', ψ z = 1 := by
-    change ∑ z ∈ A.image (fun z => z - z₀), φ (z + z₀) = 1
-    rw [Finset.sum_image hinj]
-    simpa [sub_add_cancel] using hmass
   have hbase := hccr_lam β hσ₀β L htL hdam p q hpq hpqxlt ψ A' (fun z => hφ (z + z₀))
     hA'supp
   have htranslate := centeredMoment_translate_finiteSupport (h := h) β L φ A hφA hmass z₀
@@ -900,11 +891,6 @@ theorem abs_centeredMoment_profileP2Fun_le_improved_of_ccr {h : ℕ} (hh : 3 ≤
     dsimp [ψ]
     congr 1; abel
   have hW : (∑ z ∈ A', ψ z * w0 z) = ∑ z ∈ A, φ z * w z := by
-    rw [hsumImage]
-    apply Finset.sum_congr rfl
-    intro z hz
-    rw [hψshift]
-  have hN : (∑ z ∈ A', ψ z ^ 2) = N := by
     rw [hsumImage]
     apply Finset.sum_congr rfl
     intro z hz
@@ -982,10 +968,6 @@ theorem abs_centeredMoment_profileP2Fun_le_improved_of_ccr {h : ℕ} (hh : 3 ≤
     (fun z => φ z * w z) (fun z => ψ z * w0 z) N S
     (∑ z ∈ A', ψ z * w0 z) hNnonneg hSnonneg hSone hWsum hnormTrans hnormBound'
   have hdenQ : 0 < 1 - 2 * q * x := sub_pos.mpr hsmall
-  have hfracP_nonneg :
-      0 ≤ (p * q * x) ^ ((h : ℝ) / 2) / (1 - p * q * x) :=
-    div_nonneg (Real.rpow_nonneg (mul_nonneg (mul_nonneg (by positivity) hq1.le) hx) _)
-      (sub_nonneg.mpr hpqxlt.le)
   have hcoeff :
       C * ((p * q * x) ^ ((h : ℝ) / 2) / (1 - p * q * x)) ≤
         C * ((2 * q * x) ^ ((h : ℝ) / 2) / (1 - 2 * q * x)) :=

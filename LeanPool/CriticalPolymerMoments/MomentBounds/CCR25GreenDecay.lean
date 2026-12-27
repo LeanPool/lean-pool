@@ -29,7 +29,7 @@ private theorem exp_neg_le_inverse_nat_power {h : ℕ} (hh : 1 ≤ h) {x : ℝ}
     calc
       (1 + x / (h : ℝ)) ^ h ≤ Real.exp (x / (h : ℝ)) ^ h :=
         pow_le_pow_left₀ hbase (by simpa [add_comm] using Real.add_one_le_exp (x / (h : ℝ))) h
-      _ = Real.exp ((h : ℝ) * (x / (h : ℝ))) := by rw [Real.exp_nat_mul]
+      _ = Real.exp ((h : ℝ) * (x / (h : ℝ))) := by rw [Real.exp_natCast_mul]
       _ = Real.exp x := by
         congr 2
         field_simp

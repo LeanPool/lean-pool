@@ -112,6 +112,17 @@ private theorem compactConfigTest_memLp (n : ℕ) (φ : Fin n → C_c(Plane × P
         hφbound i (x i, y i))
     simpa [F, G, hx, hy] using hprodBound
 
+private theorem momentDiagramCoefficient_hasSum_toReal (ϑ : ℝ) (n : ℕ) (h : ℝ)
+    (x y : Configuration n)
+    (hfinite : momentKernel n (ϑ - Real.eulerMascheroniConstant) h x y ≠ ⊤) :
+    HasSum (fun m => (continuousMomentDiagramCoefficient n m ϑ h x y).toReal)
+      (momentKernel n (ϑ - Real.eulerMascheroniConstant) h x y).toReal := by
+  have hsum := momentKernel_eq_tsum_continuousMomentDiagramCoefficient n ϑ h x y
+  have hsumFinite : (∑' m, continuousMomentDiagramCoefficient n m ϑ h x y) ≠ ⊤ := by
+    rwa [← hsum]
+  rw [hsum, ENNReal.tsum_toReal_eq (ne_top_of_tsum_ne_top hsumFinite)]
+  exact ENNReal.hasSum_toReal hsumFinite
+
 private theorem integral_test_momentKernel_eq_tsum (ϑ : ℝ) (n : ℕ) (hn4 : n ≤ 4)
     {h : ℝ} (hh : 0 < h) (φ : Fin n → C_c(Plane × Plane, ℝ)) :
     ∫ x : Configuration n, ∫ y : Configuration n,
@@ -120,7 +131,7 @@ private theorem integral_test_momentKernel_eq_tsum (ϑ : ℝ) (n : ℕ) (hn4 : n
       = ∑' m : ℕ, ∑ w : CollisionWord n m,
         ∫ x : Configuration n, ∫ y : Configuration n,
           (∏ i, φ i (x i, y i)) *
-            (diagramKernel (ϑ - Real.eulerMascheroniConstant) (List.ofFn w.1)
+            (diagramKernel (ϑ - Real.eulerMascheroniConstant) (List.ofFn w.val)
               h x y).toReal := by
   classical
   let θ := ϑ - Real.eulerMascheroniConstant
@@ -153,7 +164,7 @@ private theorem integral_test_momentKernel_eq_tsum (ϑ : ℝ) (n : ℕ) (hn4 : n
     dsimp [coeff, continuousMomentDiagramCoefficient]
     apply Finset.measurable_sum
     intro w hw
-    exact measurable_diagramKernel_comp (List.ofFn w.1)
+    exact measurable_diagramKernel_comp (List.ofFn w.val)
       measurable_const measurable_const measurable_fst measurable_snd
   have htermMeas (m : ℕ) : Measurable (term m) := (hCoeffMeas m).ennreal_toReal
   have hKfinite : ∀ᵐ xy : Configuration n × Configuration n ∂(volume.prod volume),
@@ -166,20 +177,8 @@ private theorem integral_test_momentKernel_eq_tsum (ϑ : ℝ) (n : ℕ) (hn4 : n
   have hcoeffSum (xy : Configuration n × Configuration n)
       (hfinite : momentKernel n θ h xy.1 xy.2 ≠ ⊤) :
       HasSum (fun m => term m xy) (full xy) := by
-    have hsumTop : (∑' m, coeff m xy) ≠ ⊤ := by
-      rw [← momentKernel_eq_tsum_continuousMomentDiagramCoefficient n ϑ h xy.1 xy.2]
-      exact hfinite
-    have hcoeffFinite (m : ℕ) : coeff m xy ≠ ⊤ := by
-      exact ne_top_of_le_ne_top hfinite (hcoeffLe m xy)
-    have hsumReal : (∑' m : ℕ, (coeff m xy).toReal) = full xy := by
-      calc
-        _ = (∑' m : ℕ, coeff m xy).toReal :=
-          (ENNReal.tsum_toReal_eq hcoeffFinite).symm
-        _ = full xy := by
-          dsimp [full, θ]
-          rw [momentKernel_eq_tsum_continuousMomentDiagramCoefficient]
-    rw [← hsumReal]
-    exact ENNReal.hasSum_toReal hsumTop
+    simpa only [term, coeff, full, θ] using
+      momentDiagramCoefficient_hasSum_toReal ϑ n h xy.1 xy.2 hfinite
   have hboundMeas (m : ℕ) : Measurable (bound m) := by
     dsimp [bound]
     exact htestAbs.mul (htermMeas m)
@@ -207,8 +206,7 @@ private theorem integral_test_momentKernel_eq_tsum (ϑ : ℝ) (n : ℕ) (hn4 : n
     dsimp [bound, term]
     rw [tsum_mul_left, hs.tsum_eq]
   have hboundTsumInt : Integrable (fun xy : Configuration n × Configuration n =>
-      ∑' m, bound m xy) (volume.prod volume) := by
-    exact htestKernelInt.congr hboundTsumEq.symm
+      ∑' m, bound m xy) (volume.prod volume) := htestKernelInt.congr hboundTsumEq.symm
   have hboundSummable : ∀ᵐ xy : Configuration n × Configuration n ∂(volume.prod volume),
       Summable (fun m => bound m xy) := by
     filter_upwards [hKfinite] with xy hfinite
@@ -229,62 +227,60 @@ private theorem integral_test_momentKernel_eq_tsum (ϑ : ℝ) (n : ℕ) (hn4 : n
   have hsumIntegral := hasSum_integral_of_dominated_convergence bound htermsAEMeas
     hboundTerms hboundSummable hboundTsumInt hpointwise
   have hwordLe (m : ℕ) (w : CollisionWord n m) (xy : Configuration n × Configuration n) :
-      diagramKernel θ (List.ofFn w.1) h xy.1 xy.2 ≤ coeff m xy := by
-    change diagramKernel (ϑ - Real.eulerMascheroniConstant) (List.ofFn w.1) h xy.1 xy.2 ≤
+      diagramKernel θ (List.ofFn w.val) h xy.1 xy.2 ≤ coeff m xy := by
+    change diagramKernel (ϑ - Real.eulerMascheroniConstant) (List.ofFn w.val) h xy.1 xy.2 ≤
       ∑ w' : CollisionWord n m,
-        diagramKernel (ϑ - Real.eulerMascheroniConstant) (List.ofFn w'.1) h xy.1 xy.2
+        diagramKernel (ϑ - Real.eulerMascheroniConstant) (List.ofFn w'.val) h xy.1 xy.2
     exact Finset.single_le_sum (fun w' hw' => (bot_le :
       (0 : ℝ≥0∞) ≤ diagramKernel (ϑ - Real.eulerMascheroniConstant)
-        (List.ofFn w'.1) h xy.1 xy.2)) (Finset.mem_univ w)
+        (List.ofFn w'.val) h xy.1 xy.2)) (Finset.mem_univ w)
   have hwordIntegrable (m : ℕ) (w : CollisionWord n m) : Integrable
       (fun xy : Configuration n × Configuration n => test xy *
-        (diagramKernel θ (List.ofFn w.1) h xy.1 xy.2).toReal) (volume.prod volume) := by
+        (diagramKernel θ (List.ofFn w.val) h xy.1 xy.2).toReal) (volume.prod volume) := by
     have hwordMeas : Measurable (fun xy : Configuration n × Configuration n =>
-        (diagramKernel θ (List.ofFn w.1) h xy.1 xy.2).toReal) :=
-      (measurable_diagramKernel_comp (List.ofFn w.1)
+        (diagramKernel θ (List.ofFn w.val) h xy.1 xy.2).toReal) :=
+      (measurable_diagramKernel_comp (List.ofFn w.val)
         measurable_const measurable_const measurable_fst measurable_snd).ennreal_toReal
     apply hmajor.mono' ((htestMeas.mul hwordMeas).aestronglyMeasurable)
     filter_upwards [hKfinite] with xy hfinite
-    have hwordle : (diagramKernel θ (List.ofFn w.1) h xy.1 xy.2).toReal ≤ full xy :=
+    have hwordle : (diagramKernel θ (List.ofFn w.val) h xy.1 xy.2).toReal ≤ full xy :=
       ENNReal.toReal_mono hfinite (le_trans (hwordLe m w xy) (hcoeffLe m xy))
-    have hk : 0 ≤ (diagramKernel θ (List.ofFn w.1) h xy.1 xy.2).toReal := ENNReal.toReal_nonneg
-    change |test xy * (diagramKernel θ (List.ofFn w.1) h xy.1 xy.2).toReal| ≤
+    have hk : 0 ≤ (diagramKernel θ (List.ofFn w.val) h xy.1 xy.2).toReal := ENNReal.toReal_nonneg
+    change |test xy * (diagramKernel θ (List.ofFn w.val) h xy.1 xy.2).toReal| ≤
       F xy.1 * full xy * G xy.2
     rw [abs_mul, abs_of_nonneg hk]
     calc
-      |test xy| * (diagramKernel θ (List.ofFn w.1) h xy.1 xy.2).toReal ≤
-          F xy.1 * G xy.2 * (diagramKernel θ (List.ofFn w.1) h xy.1 xy.2).toReal :=
+      |test xy| * (diagramKernel θ (List.ofFn w.val) h xy.1 xy.2).toReal ≤
+          F xy.1 * G xy.2 * (diagramKernel θ (List.ofFn w.val) h xy.1 xy.2).toReal :=
         mul_le_mul_of_nonneg_right (htest xy.1 xy.2) hk
-      _ = F xy.1 * (diagramKernel θ (List.ofFn w.1) h xy.1 xy.2).toReal * G xy.2 := by ring
-      _ = F xy.1 * ((diagramKernel θ (List.ofFn w.1) h xy.1 xy.2).toReal * G xy.2) := by ring
+      _ = F xy.1 * (diagramKernel θ (List.ofFn w.val) h xy.1 xy.2).toReal * G xy.2 := by ring
+      _ = F xy.1 * ((diagramKernel θ (List.ofFn w.val) h xy.1 xy.2).toReal * G xy.2) := by ring
       _ ≤ F xy.1 * (full xy * G xy.2) := by
         exact mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_right hwordle (hGnn xy.2)) (hFnn xy.1)
       _ = F xy.1 * full xy * G xy.2 := by ring
-  have hcoeffFinite (m : ℕ) (xy : Configuration n × Configuration n)
-      (hfinite : momentKernel n θ h xy.1 xy.2 ≠ ⊤) : coeff m xy ≠ ⊤ := by
-    exact ne_of_lt (lt_of_le_of_lt (hcoeffLe m xy) (lt_top_iff_ne_top.mpr hfinite))
   have hcoeffIntegralProd (m : ℕ) :
       ∑ w : CollisionWord n m, ∫ xy : Configuration n × Configuration n,
-        test xy * (diagramKernel θ (List.ofFn w.1) h xy.1 xy.2).toReal ∂(volume.prod volume) =
+        test xy * (diagramKernel θ (List.ofFn w.val) h xy.1 xy.2).toReal ∂(volume.prod volume) =
       ∫ xy : Configuration n × Configuration n, test xy * term m xy ∂(volume.prod volume) := by
     have hcoeffToReal : ∀ᵐ xy : Configuration n × Configuration n ∂(volume.prod volume),
         term m xy = ∑ w : CollisionWord n m,
-          (diagramKernel θ (List.ofFn w.1) h xy.1 xy.2).toReal := by
+          (diagramKernel θ (List.ofFn w.val) h xy.1 xy.2).toReal := by
       filter_upwards [hKfinite] with xy hfinite
       have hwordFinite (w : CollisionWord n m) :
-          diagramKernel θ (List.ofFn w.1) h xy.1 xy.2 ≠ ⊤ := by
+          diagramKernel θ (List.ofFn w.val) h xy.1 xy.2 ≠ ⊤ := by
         have hle := le_trans (hwordLe m w xy) (hcoeffLe m xy)
         exact ne_top_of_le_ne_top hfinite hle
       have hfiniteWords : ∀ w : CollisionWord n m, w ∈ Finset.univ →
-          diagramKernel θ (List.ofFn w.1) h xy.1 xy.2 ≠ ⊤ := by
+          diagramKernel θ (List.ofFn w.val) h xy.1 xy.2 ≠ ⊤ := by
         intro w hw
         exact hwordFinite w
       dsimp [term, coeff, continuousMomentDiagramCoefficient]
       rw [ENNReal.toReal_sum hfiniteWords]
     calc
       _ = ∫ xy : Configuration n × Configuration n, ∑ w : CollisionWord n m,
-          test xy * (diagramKernel θ (List.ofFn w.1) h xy.1 xy.2).toReal ∂(volume.prod volume) := by
+          test xy * (diagramKernel θ (List.ofFn w.val) h xy.1 xy.2).toReal
+          ∂(volume.prod volume) := by
         symm
         exact integral_finsetSum Finset.univ (fun w hw => hwordIntegrable m w)
       _ = ∫ xy : Configuration n × Configuration n, test xy * term m xy
@@ -294,11 +290,12 @@ private theorem integral_test_momentKernel_eq_tsum (ϑ : ℝ) (n : ℕ) (hn4 : n
         rw [hxy, Finset.mul_sum]
   have hcoeffIntegralIter (m : ℕ) :
       ∑ w : CollisionWord n m, ∫ x : Configuration n, ∫ y : Configuration n,
-        test (x, y) * (diagramKernel θ (List.ofFn w.1) h x y).toReal =
+        test (x, y) * (diagramKernel θ (List.ofFn w.val) h x y).toReal =
       ∫ xy : Configuration n × Configuration n, test xy * term m xy ∂(volume.prod volume) := by
     calc
       _ = ∑ w : CollisionWord n m, ∫ xy : Configuration n × Configuration n,
-          test xy * (diagramKernel θ (List.ofFn w.1) h xy.1 xy.2).toReal ∂(volume.prod volume) := by
+          test xy * (diagramKernel θ (List.ofFn w.val) h xy.1 xy.2).toReal
+          ∂(volume.prod volume) := by
         apply Finset.sum_congr rfl
         intro w hw
         symm
@@ -306,7 +303,7 @@ private theorem integral_test_momentKernel_eq_tsum (ϑ : ℝ) (n : ℕ) (hn4 : n
       _ = _ := hcoeffIntegralProd m
   have hsumIntegralWordsIter :
       ∑' m : ℕ, ∑ w : CollisionWord n m, ∫ x : Configuration n, ∫ y : Configuration n,
-        test (x, y) * (diagramKernel θ (List.ofFn w.1) h x y).toReal =
+        test (x, y) * (diagramKernel θ (List.ofFn w.val) h x y).toReal =
       ∫ x : Configuration n, ∫ y : Configuration n, test (x, y) * full (x, y) := by
     calc
       _ = ∑' m : ℕ, ∫ xy : Configuration n × Configuration n,
@@ -343,12 +340,12 @@ theorem rescaledP2P_moment_tendsto_moving_of (ϑ : ℝ) (n : ℕ) (_hn : 1 ≤ n
   let A : ℕ → ℝ := fun N =>
     ∫ ω, ∏ i, (∫ p, φ i p * rescaledP2P ϑ N (sN N) (tN N) p ω) ∂disorderLaw
   let word : ℕ → ℕ → ℝ := fun N m =>
-    ∑ w : CollisionWord n m, testedBlockWord ϑ N (sN N) (tN N) φ (List.ofFn w.1)
+    ∑ w : CollisionWord n m, testedBlockWord ϑ N (sN N) (tN N) φ (List.ofFn w.val)
   let wordLimit : ℕ → ℝ := fun m =>
     ∑ w : CollisionWord n m,
       ∫ x : Configuration n, ∫ y : Configuration n,
         (∏ i, φ i (x i, y i)) *
-          (diagramKernel (ϑ - Real.eulerMascheroniConstant) (List.ofFn w.1)
+          (diagramKernel (ϑ - Real.eulerMascheroniConstant) (List.ofFn w.val)
             (t - s) x y).toReal
   have hτ : 0 < τ := by dsimp [τ]; linarith
   have hτgap : τ < t - s := by dsimp [τ]; linarith
@@ -371,9 +368,9 @@ theorem rescaledP2P_moment_tendsto_moving_of (ϑ : ℝ) (n : ℕ) (_hn : 1 ≤ n
     dsimp [word]
     calc
       ‖∑ w : CollisionWord n m,
-          testedBlockWord ϑ N (sN N) (tN N) φ (List.ofFn w.1)‖ ≤
+          testedBlockWord ϑ N (sN N) (tN N) φ (List.ofFn w.val)‖ ≤
           ∑ w : CollisionWord n m,
-            |testedBlockWord ϑ N (sN N) (tN N) φ (List.ofFn w.1)| := norm_sum_le _ _
+            |testedBlockWord ϑ N (sN N) (tN N) φ (List.ofFn w.val)| := norm_sum_le _ _
       _ ≤ C * ρ ^ m := hD (sN N) (tN N) hN.1 hN.2.1 hN.2.2 m
   have hwordTerm (m : ℕ) : Tendsto (fun N => word N m) atTop (𝓝 (wordLimit m)) := by
     dsimp [word, wordLimit]

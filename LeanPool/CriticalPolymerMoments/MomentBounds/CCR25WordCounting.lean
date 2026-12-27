@@ -66,7 +66,7 @@ theorem ccr25_admissibleWords_card_le_explicit {h n : ℕ} :
     (ccr25AdmissibleWords h n).card ≤ Fintype.card (ReplicaPartition h) ^ (n + 1) :=
       ccr25_admissibleWords_card_le
     _ ≤ (2 ^ (h * h)) ^ (n + 1) :=
-      pow_le_pow_left' (replicaPartition_card_le_two_pow_sq h) _
+      pow_le_pow_left (replicaPartition_card_le_two_pow_sq h) _
     _ = 2 ^ ((h * h) * (n + 1)) := by rw [← pow_mul]
 
 

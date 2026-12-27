@@ -101,16 +101,16 @@ private theorem integral_incoming_mul_collisionKernel {n : ℕ}
     (∫ z : FusedConfiguration α,
       incomingKernel α r z x * collisionKernel α θ q z z') =
       (4 * Real.pi * scalarDensity θ q) *
-        (heatKernel (2 * r) (x α.1.2 - x α.1.1) *
+        (heatKernel (2 * r) (x α.val.2 - x α.val.1) *
           (heatKernel ((r + q) / 2)
-            (z'.1 - (1 / 2 : ℝ) • (x α.1.1 + x α.1.2)) *
-            ∏ i : Spectator α, heatKernel (r + q) (z'.2 i - x i.1))) := by
+            (z'.1 - (1 / 2 : ℝ) • (x α.val.1 + x α.val.2)) *
+            ∏ i : Spectator α, heatKernel (r + q) (z'.2 i - x i.val))) := by
   classical
   let A : Plane → ℝ := fun c =>
-    heatKernel r (c - x α.1.1) * heatKernel r (c - x α.1.2) *
+    heatKernel r (c - x α.val.1) * heatKernel r (c - x α.val.2) *
       heatKernel (q / 2) (z'.1 - c)
   let B : (Spectator α → Plane) → ℝ := fun v =>
-    ∏ i : Spectator α, heatKernel r (v i - x i.1) *
+    ∏ i : Spectator α, heatKernel r (v i - x i.val) *
       heatKernel q (z'.2 i - v i)
   have hpoint (z : FusedConfiguration α) :
       incomingKernel α r z x * collisionKernel α θ q z z' =
@@ -119,15 +119,15 @@ private theorem integral_incoming_mul_collisionKernel {n : ℕ}
     unfold A B collisionKernel
     calc
       _ = (4 * Real.pi * scalarDensity θ q) *
-          ((heatKernel r (z.1 - x α.1.1) * heatKernel r (z.1 - x α.1.2) *
+          ((heatKernel r (z.1 - x α.val.1) * heatKernel r (z.1 - x α.val.2) *
             heatKernel (q / 2) (z'.1 - z.1)) *
-            ((∏ i : Spectator α, heatKernel r (z.2 i - x i.1)) *
+            ((∏ i : Spectator α, heatKernel r (z.2 i - x i.val)) *
               ∏ i : Spectator α, heatKernel q (z'.2 i - z.2 i))) := by ring
       _ = (4 * Real.pi * scalarDensity θ q) *
-          ((heatKernel r (z.1 - x α.1.1) * heatKernel r (z.1 - x α.1.2) *
+          ((heatKernel r (z.1 - x α.val.1) * heatKernel r (z.1 - x α.val.2) *
             heatKernel (q / 2) (z'.1 - z.1)) *
             ∏ i : Spectator α,
-              (heatKernel r (z.2 i - x i.1) * heatKernel q (z'.2 i - z.2 i))) := by
+              (heatKernel r (z.2 i - x i.val) * heatKernel q (z'.2 i - z.2 i))) := by
                 rw [← Finset.prod_mul_distrib]
   calc
     _ = ∫ z : FusedConfiguration α,
@@ -141,26 +141,26 @@ private theorem integral_incoming_mul_collisionKernel {n : ℕ}
           ((∫ c : Plane, A c) * ∫ v : Spectator α → Plane, B v) := by
             rw [Measure.volume_eq_prod, integral_prod_mul]
     _ = (4 * Real.pi * scalarDensity θ q) *
-          (heatKernel (2 * r) (x α.1.2 - x α.1.1) *
+          (heatKernel (2 * r) (x α.val.2 - x α.val.1) *
             (heatKernel ((r + q) / 2)
-              (z'.1 - (1 / 2 : ℝ) • (x α.1.1 + x α.1.2)) *
-              ∏ i : Spectator α, heatKernel (r + q) (z'.2 i - x i.1))) := by
+              (z'.1 - (1 / 2 : ℝ) • (x α.val.1 + x α.val.2)) *
+              ∏ i : Spectator α, heatKernel (r + q) (z'.2 i - x i.val))) := by
             rw [show (∫ c : Plane, A c) =
-              heatKernel (2 * r) (x α.1.2 - x α.1.1) *
+              heatKernel (2 * r) (x α.val.2 - x α.val.1) *
                 heatKernel ((r + q) / 2)
-                  (z'.1 - (1 / 2 : ℝ) • (x α.1.1 + x α.1.2)) by
+                  (z'.1 - (1 / 2 : ℝ) • (x α.val.1 + x α.val.2)) by
                     dsimp [A]
                     exact integral_heatKernel_center_composition hr hq
-                      (x α.1.1) (x α.1.2) z'.1]
+                      (x α.val.1) (x α.val.2) z'.1]
             rw [show (∫ v : Spectator α → Plane, B v) =
-              ∏ i : Spectator α, heatKernel (r + q) (z'.2 i - x i.1) by
+              ∏ i : Spectator α, heatKernel (r + q) (z'.2 i - x i.val) by
                   dsimp [B]
                   rw [integral_fintype_prod_volume_eq_prod
                     (fun i : Spectator α => fun v : Plane =>
-                      heatKernel r (v - x i.1) * heatKernel q (z'.2 i - v))]
+                      heatKernel r (v - x i.val) * heatKernel q (z'.2 i - v))]
                   apply Finset.prod_congr rfl
                   intro i hi
-                  exact integral_heatKernel_shifted_sub hr hq (x i.1) (z'.2 i)]
+                  exact integral_heatKernel_shifted_sub hr hq (x i.val) (z'.2 i)]
             ring
 
 private theorem lintegral_fusedTensor_weight_le {n : ℕ} (α : CollisionPair n)
@@ -214,21 +214,21 @@ private theorem lintegral_fusedTensor_weight_le {n : ℕ} (α : CollisionPair n)
           rw [lintegral_mul_const _ hC, lintegral_heatKernel_sub ha c₀, one_mul]
 
 private theorem pair_eq_of_endpoint_mem {n : ℕ} {α β : CollisionPair n}
-    (h₁ : β.1.1 = α.1.1 ∨ β.1.1 = α.1.2)
-    (h₂ : β.1.2 = α.1.1 ∨ β.1.2 = α.1.2) : β = α := by
+    (h₁ : β.val.1 = α.val.1 ∨ β.val.1 = α.val.2)
+    (h₂ : β.val.2 = α.val.1 ∨ β.val.2 = α.val.2) : β = α := by
   rcases h₁ with h₁ | h₁ <;> rcases h₂ with h₂ | h₂
-  · have hβ := β.2
-    have hα := α.2
+  · have hβ := β.property
+    have hα := α.property
     exfalso
     omega
   · apply Subtype.ext
     exact Prod.ext h₁ h₂
-  · have hβ := β.2
-    have hα := α.2
+  · have hβ := β.property
+    have hα := α.property
     exfalso
     omega
-  · have hβ := β.2
-    have hα := α.2
+  · have hβ := β.property
+    have hα := α.property
     exfalso
     omega
 
@@ -238,15 +238,15 @@ private theorem lintegral_fusedPairPotential_separated_le {n : ℕ}
     (∫⁻ z : FusedConfiguration α,
       (ENNReal.ofReal (heatKernel a (z.1 - c₀)) *
         ∏ i : Spectator α, ENNReal.ofReal (heatKernel b (z.2 i - x i))) *
-        heatPotential ((collisionEmbedding α z) β.1.1 -
-          (collisionEmbedding α z) β.1.2)) ≤ heatPotentialRowBound b := by
+        heatPotential ((collisionEmbedding α z) β.val.1 -
+          (collisionEmbedding α z) β.val.2)) ≤ heatPotentialRowBound b := by
   classical
-  by_cases h₁ : β.1.1 = α.1.1 ∨ β.1.1 = α.1.2
-  · by_cases h₂ : β.1.2 = α.1.1 ∨ β.1.2 = α.1.2
+  by_cases h₁ : β.val.1 = α.val.1 ∨ β.val.1 = α.val.2
+  · by_cases h₂ : β.val.2 = α.val.1 ∨ β.val.2 = α.val.2
     · exact False.elim (hne.symm (pair_eq_of_endpoint_mem (α := α) (β := β) h₁ h₂))
-    · have hout : β.1.2 ≠ α.1.1 ∧ β.1.2 ≠ α.1.2 := by
+    · have hout : β.val.2 ≠ α.val.1 ∧ β.val.2 ≠ α.val.2 := by
         simpa only [not_or] using h₂
-      let j : Spectator α := ⟨β.1.2, hout⟩
+      let j : Spectator α := ⟨β.val.2, hout⟩
       let W : Plane → (Spectator α → Plane) → ℝ≥0∞ := fun c v =>
         heatPotential (c - v j)
       have hW : Measurable (Function.uncurry W) := by
@@ -254,8 +254,8 @@ private theorem lintegral_fusedPairPotential_separated_le {n : ℕ}
         exact measurable_heatPotential.comp
           (measurable_fst.sub ((measurable_pi_apply j).comp measurable_snd))
       have hweight : ∀ c : Plane, ∀ v : Spectator α → Plane,
-          heatPotential ((collisionEmbedding α (c, v)) β.1.1 -
-            (collisionEmbedding α (c, v)) β.1.2) = W c v := by
+          heatPotential ((collisionEmbedding α (c, v)) β.val.1 -
+            (collisionEmbedding α (c, v)) β.val.2) = W c v := by
         intro c v
         rcases h₁ with hleft | hright
         · simp [W, collisionEmbedding, hleft, hout, j]
@@ -273,10 +273,10 @@ private theorem lintegral_fusedPairPotential_separated_le {n : ℕ}
               intro c
               simpa [W, heatPotential_sub_swap] using
                 (lintegral_tensorHeatKernel_mul_shiftedPotential_le hb j x c)
-  · by_cases h₂ : β.1.2 = α.1.1 ∨ β.1.2 = α.1.2
-    · have hout : β.1.1 ≠ α.1.1 ∧ β.1.1 ≠ α.1.2 := by
+  · by_cases h₂ : β.val.2 = α.val.1 ∨ β.val.2 = α.val.2
+    · have hout : β.val.1 ≠ α.val.1 ∧ β.val.1 ≠ α.val.2 := by
         simpa only [not_or] using h₁
-      let i : Spectator α := ⟨β.1.1, hout⟩
+      let i : Spectator α := ⟨β.val.1, hout⟩
       let W : Plane → (Spectator α → Plane) → ℝ≥0∞ := fun c v =>
         heatPotential (v i - c)
       have hW : Measurable (Function.uncurry W) := by
@@ -284,8 +284,8 @@ private theorem lintegral_fusedPairPotential_separated_le {n : ℕ}
         exact measurable_heatPotential.comp
           (((measurable_pi_apply i).comp measurable_snd).sub measurable_fst)
       have hweight : ∀ c : Plane, ∀ v : Spectator α → Plane,
-          heatPotential ((collisionEmbedding α (c, v)) β.1.1 -
-            (collisionEmbedding α (c, v)) β.1.2) = W c v := by
+          heatPotential ((collisionEmbedding α (c, v)) β.val.1 -
+            (collisionEmbedding α (c, v)) β.val.2) = W c v := by
         intro c v
         rcases h₂ with hleft | hright
         · simp [W, collisionEmbedding, hleft, hout, i]
@@ -302,16 +302,16 @@ private theorem lintegral_fusedPairPotential_separated_le {n : ℕ}
               apply lintegral_fusedTensor_weight_le α ha c₀ x W hW
               intro c
               exact lintegral_tensorHeatKernel_mul_shiftedPotential_le hb i x c
-    · have hout₁ : β.1.1 ≠ α.1.1 ∧ β.1.1 ≠ α.1.2 := by
+    · have hout₁ : β.val.1 ≠ α.val.1 ∧ β.val.1 ≠ α.val.2 := by
         simpa only [not_or] using h₁
-      have hout₂ : β.1.2 ≠ α.1.1 ∧ β.1.2 ≠ α.1.2 := by
+      have hout₂ : β.val.2 ≠ α.val.1 ∧ β.val.2 ≠ α.val.2 := by
         simpa only [not_or] using h₂
-      let i : Spectator α := ⟨β.1.1, hout₁⟩
-      let j : Spectator α := ⟨β.1.2, hout₂⟩
+      let i : Spectator α := ⟨β.val.1, hout₁⟩
+      let j : Spectator α := ⟨β.val.2, hout₂⟩
       have hij : i ≠ j := by
         intro he
         have := congrArg Subtype.val he
-        exact (ne_of_lt β.2) this
+        exact (ne_of_lt β.property) this
       let W : Plane → (Spectator α → Plane) → ℝ≥0∞ := fun _ v =>
         heatPotential (v i - v j)
       have hW : Measurable (Function.uncurry W) := by
@@ -320,8 +320,8 @@ private theorem lintegral_fusedPairPotential_separated_le {n : ℕ}
           (((measurable_pi_apply i).comp measurable_snd).sub
             ((measurable_pi_apply j).comp measurable_snd))
       have hweight : ∀ c : Plane, ∀ v : Spectator α → Plane,
-          heatPotential ((collisionEmbedding α (c, v)) β.1.1 -
-            (collisionEmbedding α (c, v)) β.1.2) = W c v := by
+          heatPotential ((collisionEmbedding α (c, v)) β.val.1 -
+            (collisionEmbedding α (c, v)) β.val.2) = W c v := by
         intro c v
         simp [W, collisionEmbedding, hout₁, hout₂, i, j]
       calc
@@ -423,11 +423,11 @@ private theorem lintegral_incoming_mul_collisionKernel {n : ℕ}
       ENNReal.ofReal (incomingKernel α r z x) *
         ENNReal.ofReal (collisionKernel α θ q z z')) =
       ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
-        (ENNReal.ofReal (heatKernel (2 * r) (x α.1.2 - x α.1.1)) *
+        (ENNReal.ofReal (heatKernel (2 * r) (x α.val.2 - x α.val.1)) *
           (ENNReal.ofReal (heatKernel ((r + q) / 2)
-            (z'.1 - (1 / 2 : ℝ) • (x α.1.1 + x α.1.2))) *
+            (z'.1 - (1 / 2 : ℝ) • (x α.val.1 + x α.val.2))) *
             ∏ i : Spectator α, ENNReal.ofReal
-              (heatKernel (r + q) (z'.2 i - x i.1)))) := by
+              (heatKernel (r + q) (z'.2 i - x i.val)))) := by
   have hi := integrable_incoming_mul_collisionKernel α θ hr hq x z'
   have hnonneg : ∀ᵐ z : FusedConfiguration α ∂volume,
       0 ≤ incomingKernel α r z x * collisionKernel α θ q z z' := by
@@ -461,21 +461,21 @@ private theorem lintegral_incoming_collision_potential_le {n : ℕ}
     (∫⁻ z : FusedConfiguration α, ∫⁻ z' : FusedConfiguration α,
       (ENNReal.ofReal (incomingKernel α r z x) *
         ENNReal.ofReal (collisionKernel α θ q z z')) *
-        heatPotential ((collisionEmbedding α z') β.1.1 -
-          (collisionEmbedding α z') β.1.2)) ≤
+        heatPotential ((collisionEmbedding α z') β.val.1 -
+          (collisionEmbedding α z') β.val.2)) ≤
       ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
-        (ENNReal.ofReal (heatKernel (2 * r) (x α.1.2 - x α.1.1)) *
+        (ENNReal.ofReal (heatKernel (2 * r) (x α.val.2 - x α.val.1)) *
           heatPotentialRowBound (r + q)) := by
   let K : FusedConfiguration α × FusedConfiguration α → ℝ≥0∞ := fun p =>
     ENNReal.ofReal (incomingKernel α r p.1 x) *
       ENNReal.ofReal (collisionKernel α θ q p.1 p.2)
   let V : FusedConfiguration α → ℝ≥0∞ := fun z' =>
-    heatPotential ((collisionEmbedding α z') β.1.1 -
-      (collisionEmbedding α z') β.1.2)
+    heatPotential ((collisionEmbedding α z') β.val.1 -
+      (collisionEmbedding α z') β.val.2)
   let H : FusedConfiguration α → ℝ≥0∞ := fun z' =>
     ENNReal.ofReal (heatKernel ((r + q) / 2)
-      (z'.1 - (1 / 2 : ℝ) • (x α.1.1 + x α.1.2))) *
-      ∏ i : Spectator α, ENNReal.ofReal (heatKernel (r + q) (z'.2 i - x i.1))
+      (z'.1 - (1 / 2 : ℝ) • (x α.val.1 + x α.val.2))) *
+      ∏ i : Spectator α, ENNReal.ofReal (heatKernel (r + q) (z'.2 i - x i.val))
   have hKI : Measurable (fun p : FusedConfiguration α × FusedConfiguration α =>
       ENNReal.ofReal (incomingKernel α r p.1 x)) := by
     have hArgs : Measurable (fun p : FusedConfiguration α × FusedConfiguration α =>
@@ -490,24 +490,24 @@ private theorem lintegral_incoming_collision_potential_le {n : ℕ}
   have hV : Measurable V := by
     dsimp [V]
     exact measurable_heatPotential.comp
-      (((measurable_pi_apply β.1.1).comp
+      (((measurable_pi_apply β.val.1).comp
           ((measurable_collisionEmbedding α).comp measurable_id)).sub
-        ((measurable_pi_apply β.1.2).comp
+        ((measurable_pi_apply β.val.2).comp
           ((measurable_collisionEmbedding α).comp measurable_id)))
   have hH : Measurable H := by
     dsimp [H]
     have hc : Measurable (fun z' : FusedConfiguration α =>
         heatKernel ((r + q) / 2)
-          (z'.1 - (1 / 2 : ℝ) • (x α.1.1 + x α.1.2))) := by
+          (z'.1 - (1 / 2 : ℝ) • (x α.val.1 + x α.val.2))) := by
       unfold heatKernel
       fun_prop
     have hs : Measurable (fun z' : FusedConfiguration α =>
         ∏ i : Spectator α, ENNReal.ofReal
-          (heatKernel (r + q) (z'.2 i - x i.1))) := by
+          (heatKernel (r + q) (z'.2 i - x i.val))) := by
       apply Finset.measurable_fun_prod
       intro i hi
       have hm : Measurable (fun z' : FusedConfiguration α =>
-          heatKernel (r + q) (z'.2 i - x i.1)) := by
+          heatKernel (r + q) (z'.2 i - x i.val)) := by
         unfold heatKernel
         fun_prop
       exact hm.ennreal_ofReal
@@ -523,7 +523,7 @@ private theorem lintegral_incoming_collision_potential_le {n : ℕ}
           lintegral_lintegral_swap hW.aemeasurable
     _ = ∫⁻ z' : FusedConfiguration α,
           ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
-            (ENNReal.ofReal (heatKernel (2 * r) (x α.1.2 - x α.1.1)) *
+            (ENNReal.ofReal (heatKernel (2 * r) (x α.val.2 - x α.val.1)) *
               (H z' * V z')) := by
             apply lintegral_congr
             intro z'
@@ -535,36 +535,36 @@ private theorem lintegral_incoming_collision_potential_le {n : ℕ}
                     simp only [V, H]
                     ac_rfl
     _ ≤ ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
-          (ENNReal.ofReal (heatKernel (2 * r) (x α.1.2 - x α.1.1)) *
+          (ENNReal.ofReal (heatKernel (2 * r) (x α.val.2 - x α.val.1)) *
             heatPotentialRowBound (r + q)) := by
             have hrow := lintegral_fusedPairPotential_separated_le α β hne
               (by positivity : 0 < (r + q) / 2) (by linarith : 0 < r + q)
-              ((1 / 2 : ℝ) • (x α.1.1 + x α.1.2)) (fun i => x i.1)
+              ((1 / 2 : ℝ) • (x α.val.1 + x α.val.2)) (fun i => x i.val)
             calc
               _ = (ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
-                    ENNReal.ofReal (heatKernel (2 * r) (x α.1.2 - x α.1.1))) *
+                    ENNReal.ofReal (heatKernel (2 * r) (x α.val.2 - x α.val.1))) *
                     ∫⁻ z' : FusedConfiguration α, H z' * V z' := by
                       calc
                         _ = ∫⁻ z' : FusedConfiguration α,
                               (ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
                                 ENNReal.ofReal (heatKernel (2 * r)
-                                  (x α.1.2 - x α.1.1))) * (H z' * V z') := by
+                                  (x α.val.2 - x α.val.1))) * (H z' * V z') := by
                                 apply lintegral_congr
                                 intro z'
                                 ac_rfl
                         _ = _ := lintegral_const_mul _ (hH.mul (hV.comp measurable_id))
               _ ≤ (ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
-                    ENNReal.ofReal (heatKernel (2 * r) (x α.1.2 - x α.1.1))) *
+                    ENNReal.ofReal (heatKernel (2 * r) (x α.val.2 - x α.val.1))) *
                     heatPotentialRowBound (r + q) := by
                       calc
                         _ = (∫⁻ z' : FusedConfiguration α, H z' * V z') *
                               (ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
                                 ENNReal.ofReal (heatKernel (2 * r)
-                                  (x α.1.2 - x α.1.1))) := by ac_rfl
+                                  (x α.val.2 - x α.val.1))) := by ac_rfl
                         _ ≤ heatPotentialRowBound (r + q) *
                               (ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
                                 ENNReal.ofReal (heatKernel (2 * r)
-                                  (x α.1.2 - x α.1.1))) := mul_le_mul_left hrow _
+                                  (x α.val.2 - x α.val.1))) := mul_le_mul_left hrow _
                         _ = _ := by ac_rfl
               _ = _ := by ac_rfl
 
@@ -927,7 +927,7 @@ private theorem lintegral_incoming_collision_eq {n : ℕ} (α : CollisionPair n)
       ENNReal.ofReal (incomingKernel α r z x) *
         ENNReal.ofReal (collisionKernel α θ q z z')) =
       ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
-        ENNReal.ofReal (heatKernel (2 * r) (x α.1.2 - x α.1.1)) := by
+        ENNReal.ofReal (heatKernel (2 * r) (x α.val.2 - x α.val.1)) := by
   calc
     _ = ∫⁻ z : FusedConfiguration α,
           ENNReal.ofReal (incomingKernel α r z x) *
@@ -983,7 +983,7 @@ private theorem heatPotentialRowBound_pos {t : ℝ} (ht : 0 < t) :
 private theorem exists_singlePathRow_heatPotential_bound {n : ℕ} (θ : ℝ)
     (α : CollisionPair n) {τ : ℝ} (hτ : 0 < τ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {t : ℝ}, 0 < t → t ≤ τ → ∀ x : Configuration n,
-      pathRow θ [α] t x ≤ ENNReal.ofReal C * heatPotential (x α.1.2 - x α.1.1) := by
+      pathRow θ [α] t x ≤ ENNReal.ofReal C * heatPotential (x α.val.2 - x α.val.1) := by
   let D : ℝ≥0∞ := (heatPotentialRowBound τ)⁻¹
   let E : ℝ≥0∞ := continuumTimeFactor θ τ
   let C : ℝ := (D * E).toReal
@@ -1008,7 +1008,7 @@ private theorem exists_singlePathRow_heatPotential_bound {n : ℕ} (θ : ℝ)
   have hbase : pathRow θ [α] t x =
       ∫⁻ r in Ioo (0 : ℝ) t, ∫⁻ q in Ioo (0 : ℝ) (t - r),
         ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
-          ENNReal.ofReal (heatKernel (2 * r) (x α.1.2 - x α.1.1)) := by
+          ENNReal.ofReal (heatKernel (2 * r) (x α.val.2 - x α.val.1)) := by
     rw [pathRow_cons_interval_swapped θ α [] ht x]
     apply lintegral_congr_ae
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
@@ -1019,15 +1019,15 @@ private theorem exists_singlePathRow_heatPotential_bound {n : ℕ} (θ : ℝ)
     exact lintegral_incoming_collision_eq α θ hr.1 hq.1 x
   have htime := lintegral_time_heatPotentialRowBound_le
     (θ := θ) (τ := τ) (t := t) htτ
-    (x α.1.2 - x α.1.1)
+    (x α.val.2 - x α.val.1)
   calc
     pathRow θ [α] t x =
         ∫⁻ r in Ioo (0 : ℝ) t, ∫⁻ q in Ioo (0 : ℝ) (t - r),
           ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
-            ENNReal.ofReal (heatKernel (2 * r) (x α.1.2 - x α.1.1)) := hbase
+            ENNReal.ofReal (heatKernel (2 * r) (x α.val.2 - x α.val.1)) := hbase
     _ ≤ ∫⁻ r in Ioo (0 : ℝ) t, ∫⁻ q in Ioo (0 : ℝ) (t - r),
           D * (ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
-            (ENNReal.ofReal (heatKernel (2 * r) (x α.1.2 - x α.1.1)) *
+            (ENNReal.ofReal (heatKernel (2 * r) (x α.val.2 - x α.val.1)) *
               heatPotentialRowBound (r + q))) := by
             apply lintegral_mono_ae
             filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
@@ -1044,22 +1044,22 @@ private theorem exists_singlePathRow_heatPotential_bound {n : ℕ} (θ : ℝ)
             calc
               _ = ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
                     ENNReal.ofReal (heatKernel (2 * r)
-                      (x α.1.2 - x α.1.1)) * 1 := by simp
+                      (x α.val.2 - x α.val.1)) * 1 := by simp
               _ ≤ ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
                     ENNReal.ofReal (heatKernel (2 * r)
-                      (x α.1.2 - x α.1.1)) *
+                      (x α.val.2 - x α.val.1)) *
                       (D * heatPotentialRowBound (r + q)) :=
                         mul_le_mul' le_rfl hone
               _ = _ := by ac_rfl
     _ = D * ∫⁻ r in Ioo (0 : ℝ) t, ∫⁻ q in Ioo (0 : ℝ) (t - r),
           ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
             (ENNReal.ofReal (heatKernel (2 * r)
-              (x α.1.2 - x α.1.1)) * heatPotentialRowBound (r + q)) := by
+              (x α.val.2 - x α.val.1)) * heatPotentialRowBound (r + q)) := by
             simp_rw [lintegral_const_mul' D _ hDtop]
-    _ ≤ D * (E * heatPotential (x α.1.2 - x α.1.1)) := by
+    _ ≤ D * (E * heatPotential (x α.val.2 - x α.val.1)) := by
             apply mul_le_mul' le_rfl
             simpa only [E, continuumTimeFactor] using htime
-    _ = ENNReal.ofReal C * heatPotential (x α.1.2 - x α.1.1) := by
+    _ = ENNReal.ofReal C * heatPotential (x α.val.2 - x α.val.1) := by
             rw [hC]
             ac_rfl
 
@@ -1068,7 +1068,7 @@ private theorem exists_pathRow_heatPotential_bound {n : ℕ} (θ : ℝ) :
       (α :: w).IsChain (· ≠ ·) → ∀ {τ : ℝ}, 0 < τ →
         ∃ C : ℝ, 0 < C ∧ ∀ {t : ℝ}, 0 < t → t ≤ τ → ∀ x : Configuration n,
           pathRow θ (α :: w) t x ≤
-            ENNReal.ofReal C * heatPotential (x α.1.2 - x α.1.1) := by
+            ENNReal.ofReal C * heatPotential (x α.val.2 - x α.val.1) := by
   intro α w
   induction w generalizing α with
   | nil =>
@@ -1097,8 +1097,8 @@ private theorem exists_pathRow_heatPotential_bound {n : ℕ} (θ : ℝ) :
                 (∫⁻ z : FusedConfiguration α, ∫⁻ z' : FusedConfiguration α,
                   (ENNReal.ofReal (incomingKernel α r z x) *
                     ENNReal.ofReal (collisionKernel α θ q z z')) *
-                    heatPotential ((collisionEmbedding α z') β.1.1 -
-                      (collisionEmbedding α z') β.1.2)) := by
+                    heatPotential ((collisionEmbedding α z') β.val.1 -
+                      (collisionEmbedding α z') β.val.2)) := by
         rw [pathRow_cons_interval_swapped θ α (β :: w) ht x]
         apply lintegral_mono_ae
         filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
@@ -1113,8 +1113,8 @@ private theorem exists_pathRow_heatPotential_bound {n : ℕ} (θ : ℝ) :
                 (∫⁻ z : FusedConfiguration α, ∫⁻ z' : FusedConfiguration α,
                   (ENNReal.ofReal (incomingKernel α r z x) *
                     ENNReal.ofReal (collisionKernel α θ q z z')) *
-                    heatPotential ((collisionEmbedding α z') β.1.1 -
-                      (collisionEmbedding α z') β.1.2)) := by
+                    heatPotential ((collisionEmbedding α z') β.val.1 -
+                      (collisionEmbedding α z') β.val.2)) := by
           have hs : 0 < t - r - q := sub_pos.mpr hq.2
           have hsτ : t - r - q ≤ τ := by
             have hle : t - r - q ≤ t := by nlinarith [hr.1, hq.1]
@@ -1124,31 +1124,31 @@ private theorem exists_pathRow_heatPotential_bound {n : ℕ} (θ : ℝ) :
                   (ENNReal.ofReal (incomingKernel α r z x) *
                     ENNReal.ofReal (collisionKernel α θ q z z')) *
                     (ENNReal.ofReal Ctail *
-                      heatPotential ((collisionEmbedding α z') β.1.1 -
-                        (collisionEmbedding α z') β.1.2)) := by
+                      heatPotential ((collisionEmbedding α z') β.val.1 -
+                        (collisionEmbedding α z') β.val.2)) := by
                   apply lintegral_mono
                   intro z
                   apply lintegral_mono
                   intro z'
                   have htailBound := htail hs hsτ (collisionEmbedding α z')
                   have hpotential := heatPotential_sub_swap
-                    ((collisionEmbedding α z') β.1.2)
-                    ((collisionEmbedding α z') β.1.1)
+                    ((collisionEmbedding α z') β.val.2)
+                    ((collisionEmbedding α z') β.val.1)
                   rw [hpotential] at htailBound
                   exact mul_le_mul' le_rfl htailBound
             _ = ENNReal.ofReal Ctail *
                   (∫⁻ z : FusedConfiguration α, ∫⁻ z' : FusedConfiguration α,
                     (ENNReal.ofReal (incomingKernel α r z x) *
                       ENNReal.ofReal (collisionKernel α θ q z z')) *
-                      heatPotential ((collisionEmbedding α z') β.1.1 -
-                        (collisionEmbedding α z') β.1.2)) := by
+                      heatPotential ((collisionEmbedding α z') β.val.1 -
+                        (collisionEmbedding α z') β.val.2)) := by
                   calc
                     _ = ∫⁻ z : FusedConfiguration α, ∫⁻ z' : FusedConfiguration α,
                           ENNReal.ofReal Ctail *
                             ((ENNReal.ofReal (incomingKernel α r z x) *
                               ENNReal.ofReal (collisionKernel α θ q z z')) *
-                              heatPotential ((collisionEmbedding α z') β.1.1 -
-                                (collisionEmbedding α z') β.1.2)) := by
+                              heatPotential ((collisionEmbedding α z') β.val.1 -
+                                (collisionEmbedding α z') β.val.2)) := by
                             apply lintegral_congr
                             intro z
                             apply lintegral_congr
@@ -1159,8 +1159,8 @@ private theorem exists_pathRow_heatPotential_bound {n : ℕ} (θ : ℝ) :
                             (∫⁻ z' : FusedConfiguration α,
                               (ENNReal.ofReal (incomingKernel α r z x) *
                                 ENNReal.ofReal (collisionKernel α θ q z z')) *
-                                heatPotential ((collisionEmbedding α z') β.1.1 -
-                                  (collisionEmbedding α z') β.1.2)) := by
+                                heatPotential ((collisionEmbedding α z') β.val.1 -
+                                  (collisionEmbedding α z') β.val.2)) := by
                             apply lintegral_congr
                             intro z
                             exact lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
@@ -1170,15 +1170,15 @@ private theorem exists_pathRow_heatPotential_bound {n : ℕ} (θ : ℝ) :
           (∫⁻ z : FusedConfiguration α, ∫⁻ z' : FusedConfiguration α,
             (ENNReal.ofReal (incomingKernel α r z x) *
               ENNReal.ofReal (collisionKernel α θ q z z')) *
-              heatPotential ((collisionEmbedding α z') β.1.1 -
-                (collisionEmbedding α z') β.1.2)) ≤
+              heatPotential ((collisionEmbedding α z') β.val.1 -
+                (collisionEmbedding α z') β.val.2)) ≤
             ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
-              (ENNReal.ofReal (heatKernel (2 * r) (x α.1.2 - x α.1.1)) *
+              (ENNReal.ofReal (heatKernel (2 * r) (x α.val.2 - x α.val.1)) *
                 heatPotentialRowBound (r + q)) := by
         exact lintegral_incoming_collision_potential_le α β hparts.1 θ hr hq x
       have htime := lintegral_time_heatPotentialRowBound_le
         (θ := θ) (τ := τ) (t := t) htτ
-        (x α.1.2 - x α.1.1)
+        (x α.val.2 - x α.val.1)
       calc
         pathRow θ (α :: β :: w) t x ≤
             ∫⁻ r in Ioo (0 : ℝ) t, ∫⁻ q in Ioo (0 : ℝ) (t - r),
@@ -1186,13 +1186,13 @@ private theorem exists_pathRow_heatPotential_bound {n : ℕ} (θ : ℝ) :
                 (∫⁻ z : FusedConfiguration α, ∫⁻ z' : FusedConfiguration α,
                   (ENNReal.ofReal (incomingKernel α r z x) *
                     ENNReal.ofReal (collisionKernel α θ q z z')) *
-                    heatPotential ((collisionEmbedding α z') β.1.1 -
-                      (collisionEmbedding α z') β.1.2)) := hrowPotential
+                    heatPotential ((collisionEmbedding α z') β.val.1 -
+                      (collisionEmbedding α z') β.val.2)) := hrowPotential
         _ ≤ ∫⁻ r in Ioo (0 : ℝ) t, ∫⁻ q in Ioo (0 : ℝ) (t - r),
               ENNReal.ofReal Ctail *
                 (ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
                   (ENNReal.ofReal (heatKernel (2 * r)
-                    (x α.1.2 - x α.1.1)) * heatPotentialRowBound (r + q))) := by
+                    (x α.val.2 - x α.val.1)) * heatPotentialRowBound (r + q))) := by
                 apply lintegral_mono_ae
                 filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
                 apply lintegral_mono_ae
@@ -1202,14 +1202,14 @@ private theorem exists_pathRow_heatPotential_bound {n : ℕ} (θ : ℝ) :
               ∫⁻ r in Ioo (0 : ℝ) t, ∫⁻ q in Ioo (0 : ℝ) (t - r),
                 ENNReal.ofReal (4 * Real.pi * scalarDensity θ q) *
                   (ENNReal.ofReal (heatKernel (2 * r)
-                    (x α.1.2 - x α.1.1)) * heatPotentialRowBound (r + q)) := by
+                    (x α.val.2 - x α.val.1)) * heatPotentialRowBound (r + q)) := by
                 simp_rw [lintegral_const_mul' (ENNReal.ofReal Ctail) _
                   ENNReal.ofReal_ne_top]
         _ ≤ ENNReal.ofReal Ctail *
-              (E * heatPotential (x α.1.2 - x α.1.1)) := by
+              (E * heatPotential (x α.val.2 - x α.val.1)) := by
                 apply mul_le_mul' le_rfl
                 simpa only [E, continuumTimeFactor] using htime
-        _ = ENNReal.ofReal C * heatPotential (x α.1.2 - x α.1.1) := by
+        _ = ENNReal.ofReal C * heatPotential (x α.val.2 - x α.val.1) := by
                 rw [hCENN]
                 ac_rfl
 
@@ -1218,7 +1218,7 @@ theorem exists_lintegral_diagramKernel_row_le_heatPotential
     (hw : (α :: w).IsChain (· ≠ ·)) {τ : ℝ} (hτ : 0 < τ) :
     ∃ C : ℝ, 0 < C ∧ ∀ x : Configuration h,
       (∫⁻ y : Configuration h, diagramKernel θ (α :: w) τ x y) ≤
-        ENNReal.ofReal C * heatPotential (x α.1.2 - x α.1.1) := by
+        ENNReal.ofReal C * heatPotential (x α.val.2 - x α.val.1) := by
   obtain ⟨C, hC, hrow⟩ := exists_pathRow_heatPotential_bound θ α w hw hτ
   refine ⟨C, hC, fun x => ?_⟩
   have hpath := lintegral_diagramKernel_eq_pathTimeKernel θ τ hτ (α :: w)
@@ -1228,6 +1228,6 @@ theorem exists_lintegral_diagramKernel_row_le_heatPotential
     _ = ∫⁻ y : Configuration h,
           pathTimeKernel θ (α :: w) id id (τ, x, y) * 1 := by simpa using hpath
     _ = pathRow θ (α :: w) τ x := by simp [pathRow]
-    _ ≤ ENNReal.ofReal C * heatPotential (x α.1.2 - x α.1.1) := hbound
+    _ ≤ ENNReal.ofReal C * heatPotential (x α.val.2 - x α.val.1) := hbound
 
 end Critical2DKPZ.SHF.Moments

@@ -24,12 +24,12 @@ namespace Critical2DKPZ.SHF.Moments
 /-- Duplicate the center of a lattice collision coordinate vector. -/
 def wordFusedSiteEmbedding {h : ℕ} (α : CollisionPair h)
     (z : Site × (Spectator α → Site)) : LatticeConfiguration h := fun i =>
-  if hi : i = α.1.1 ∨ i = α.1.2 then z.1 else z.2 ⟨i, not_or.mp hi⟩
+  if hi : i = α.val.1 ∨ i = α.val.2 then z.1 else z.2 ⟨i, not_or.mp hi⟩
 
 /-- Read the center and spectators from a lattice configuration. -/
 def wordFusedSiteProjection {h : ℕ} (α : CollisionPair h)
     (u : LatticeConfiguration h) : Site × (Spectator α → Site) :=
-  (u α.1.1, fun i => u i.1)
+  (u α.val.1, fun i => u i.val)
 
 
 /-- Projection is a left inverse of the lattice collision embedding. -/
@@ -39,11 +39,11 @@ theorem wordFusedSiteProjection_embedding {h : ℕ} (α : CollisionPair h)
   apply Prod.ext
   · simp [wordFusedSiteProjection, wordFusedSiteEmbedding]
   · funext i
-    simp [wordFusedSiteProjection, wordFusedSiteEmbedding, i.2.1, i.2.2]
+    simp [wordFusedSiteProjection, wordFusedSiteEmbedding, i.property.1, i.property.2]
 
 /-- On a collision, projection loses no lattice coordinate. -/
 theorem wordFusedSiteEmbedding_projection {h : ℕ} (α : CollisionPair h)
-    (u : LatticeConfiguration h) (hu : u α.1.1 = u α.1.2) :
+    (u : LatticeConfiguration h) (hu : u α.val.1 = u α.val.2) :
     wordFusedSiteEmbedding α (wordFusedSiteProjection α u) = u := by
   funext i
   unfold wordFusedSiteEmbedding wordFusedSiteProjection
@@ -73,11 +73,11 @@ theorem wordFusedSiteEmbedding_sample {h : ℕ} (N k : ℕ) (α : CollisionPair 
 spectators. This uses only the support condition, not summability. -/
 theorem tsum_collision_eq_fusedSites {h : ℕ} (α : CollisionPair h)
     (F : LatticeConfiguration h → ℝ)
-    (hF : ∀ u, u α.1.1 ≠ u α.1.2 → F u = 0) :
+    (hF : ∀ u, u α.val.1 ≠ u α.val.2 → F u = 0) :
     (∑' z : Site × (Spectator α → Site), F (wordFusedSiteEmbedding α z)) = ∑' u, F u := by
   apply (wordFusedSiteEmbedding_injective α).tsum_eq
   intro u hu
-  have hpair : u α.1.1 = u α.1.2 := by
+  have hpair : u α.val.1 = u α.val.2 := by
     by_contra hne
     exact hu (hF u hne)
   exact ⟨wordFusedSiteProjection α u, wordFusedSiteEmbedding_projection α u hpair⟩
@@ -86,8 +86,8 @@ theorem tsum_collision_eq_fusedSites {h : ℕ} (α : CollisionPair h)
 incoming and outgoing free coordinates, in their original order. -/
 theorem tsum_collision_pair_eq_fusedSites {h : ℕ} (α : CollisionPair h)
     (F : LatticeConfiguration h → LatticeConfiguration h → ℝ)
-    (hleft : ∀ u v, u α.1.1 ≠ u α.1.2 → F u v = 0)
-    (hright : ∀ u v, v α.1.1 ≠ v α.1.2 → F u v = 0) :
+    (hleft : ∀ u v, u α.val.1 ≠ u α.val.2 → F u v = 0)
+    (hright : ∀ u v, v α.val.1 ≠ v α.val.2 → F u v = 0) :
     (∑' p : Site × (Spectator α → Site), ∑' q : Site × (Spectator α → Site),
       F (wordFusedSiteEmbedding α p) (wordFusedSiteEmbedding α q)) =
       ∑' u : LatticeConfiguration h, ∑' v : LatticeConfiguration h, F u v := by

@@ -34,13 +34,13 @@ theorem eventually_abs_wordTerminalTest_le_potential
       ∀ (x : Fin h → Site) (Ψ : Configuration h → ℝ) (M : ℝ), 0 ≤ M →
       (∀ y, |Ψ y| ≤ M) →
       |wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) (α :: w) n x Ψ| ≤
-        M * C * Real.sqrt (N : ℝ) * wordGapPotential n (x α.1.2 - x α.1.1) := by
+        M * C * Real.sqrt (N : ℝ) * wordGapPotential n (x α.val.2 - x α.val.1) := by
   obtain ⟨C, hC, hbound⟩ := hD hT α w hw
   refine ⟨C, hC, hbound.mono fun N hN n hn x Ψ M hM hΨ => ?_⟩
   calc
     _ ≤ M * wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) (α :: w) n x (fun _ => 1) :=
       abs_wordTerminalTest_le_mass N (sigmaSq_nonneg _) (α :: w) n x Ψ hΨ
-    _ ≤ M * (C * Real.sqrt (N : ℝ) * wordGapPotential n (x α.1.2 - x α.1.1)) :=
+    _ ≤ M * (C * Real.sqrt (N : ℝ) * wordGapPotential n (x α.val.2 - x α.val.1)) :=
       mul_le_mul_of_nonneg_left (hN n hn x) hM
     _ = _ := by ring
 

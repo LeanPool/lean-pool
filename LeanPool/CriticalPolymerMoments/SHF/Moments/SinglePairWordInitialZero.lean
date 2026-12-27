@@ -52,7 +52,7 @@ theorem pairTwoFutureSampleProfile_zero_of_initial_notSupport
     (x : Fin 2 → Site) (i : Fin 2)
     (hx : x i ∉ ((SHF.Flow.finite_support_cellPairTest N (φ i)).toFinset.image Prod.fst))
     (p : ℝ × Plane) : pairTwoFutureSampleProfile ϑ N L φ x p = 0 := by
-  rw [pairTwoFutureSampleProfile, pairTwoFutureTestedTail_zero_of_initial_notSupport
-    _ _ _ _ φ x i hx, mul_zero]
+  dsimp +zetaHave only [pairTwoFutureSampleProfile]
+  rw [pairTwoFutureTestedTail_zero_of_initial_notSupport _ _ _ _ φ x i hx, mul_zero]
 
 end Critical2DKPZ.SHF.Moments

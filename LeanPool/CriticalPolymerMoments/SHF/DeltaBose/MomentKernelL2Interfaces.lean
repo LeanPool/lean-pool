@@ -36,13 +36,10 @@ theorem momentKernel_L2_form_bounded (n : ℕ) (hn : n ≤ 4) (θ : ℝ)
           F xy.1 * (momentKernel n θ h xy.1 xy.2).toReal * G xy.2
             ∂(volume.prod volume)| ≤
         C * (eLpNorm F 2 volume).toReal * (eLpNorm G 2 volume).toReal := by
-  have hsmall : n ≤ 4 := hn
   obtain ⟨C₀, rate, hC₀, hForm⟩ := exists_formBound_momentKernel n θ
   let D : ℝ≥0∞ := ENNReal.ofReal
     (C₀ * Real.exp (rate * h) * min h 1 ^ (-(n : ℝ)))
-  have hD : D ≠ ⊤ := by
-    dsimp [D]
-    exact ENNReal.ofReal_ne_top
+  have hD : D ≠ ⊤ := ENNReal.ofReal_ne_top
   refine ⟨D.toReal, fun F G hF hG => ?_⟩
   let K : Configuration n → Configuration n → ℝ≥0∞ := fun x y => momentKernel n θ h x y
   let u : Configuration n → ℝ≥0∞ := fun x => ‖F x‖ₑ

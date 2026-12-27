@@ -34,7 +34,7 @@ theorem integrable_tendsto_integral_wordFirstLetterSpatialIntegrand_of_tail
       ∀ (yN : ℕ → Fin h → Site) (y : Configuration h),
       (∀ i, Tendsto (fun N => latticeRepresentative N (yN N i)) atTop (𝓝 (y i))) →
       (∀ i, ∀ᶠ N : ℕ in atTop, Even (yN N i 0 + yN N i 1 + (kN N : ℤ))) →
-      (∀ β ∈ w.head?, y β.1.1 ≠ y β.1.2) →
+      (∀ β ∈ w.head?, y β.val.1 ≠ y β.val.2) →
       Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (kN N) (yN N)
         (fun z => ∏ i, ψ i (z i))) atTop
         (𝓝 (∫ z : Configuration h, (∏ i, ψ i (z i)) *
@@ -48,7 +48,7 @@ theorem integrable_tendsto_integral_wordFirstLetterSpatialIntegrand_of_tail
     (χ : C_c(FusedConfiguration α × FusedConfiguration α, ℝ))
     (hχR : ∀ p, χ p ≠ 0 → ‖p‖ ≤ R)
     (hχsep : ∀ p, χ p ≠ 0 → ∀ β ∈ w.head?,
-      δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖)
+      δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖)
     (M : ℝ) (hM : 0 ≤ M) (hψ : ∀ y : Configuration h, |∏ i, ψ i (y i)| ≤ M)
     : Integrable (wordContinuumFirstLetterSpatialIntegrand (ϑ - Real.eulerMascheroniConstant)
         τ s r α w x (fun y => ∏ i, ψ i (y i)) χ) ∧

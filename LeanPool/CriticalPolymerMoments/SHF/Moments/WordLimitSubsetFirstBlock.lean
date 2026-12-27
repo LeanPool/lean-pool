@@ -23,7 +23,7 @@ namespace Critical2DKPZ.SHF.Moments
 /-- Before summing the entrance and run durations, all labels outside the
 colliding subset already form a single free transition at time `s+r`. -/
 theorem sum_free_run_subset_factor {h : ℕ} (S : Finset (Fin h))
-    (β : ℝ) (α : CollisionPair h) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (β : ℝ) (α : CollisionPair h) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (s r : ℕ) (x v : LatticeConfiguration h) :
     (∑ u ∈ collisionWordConfigurationEndpointSet s x,
       (∏ i, srwKernel s (u i - x i)) * collisionWordUndampedPairRunFactor β α r u v) =

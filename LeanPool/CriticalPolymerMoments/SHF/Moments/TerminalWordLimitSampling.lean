@@ -27,7 +27,7 @@ namespace Critical2DKPZ.SHF.Moments
 spectator once; the two collision coordinates remain identical. -/
 def wordCollisionPhaseSample {h : ℕ} (N k : ℕ) (α : CollisionPair h)
     (z : FusedConfiguration α) : Fin h → Site := fun i =>
-  if hi : i = α.1.1 ∨ i = α.1.2 then pairTwoFutureSampleSite N k z.1
+  if hi : i = α.val.1 ∨ i = α.val.2 then pairTwoFutureSampleSite N k z.1
   else pairTwoFutureSampleSite N k (z.2 ⟨i, not_or.mp hi⟩)
 
 /-- Collision sampling is measurable in the fused center and spectators. -/
@@ -45,7 +45,7 @@ theorem measurable_wordCollisionPhaseSample {h : ℕ} (N k : ℕ) (α : Collisio
 /-- The collision pair is exactly coincident at every lattice scale. -/
 theorem wordCollisionPhaseSample_pair {h : ℕ} (N k : ℕ) (α : CollisionPair h)
     (z : FusedConfiguration α) :
-    wordCollisionPhaseSample N k α z α.1.1 = wordCollisionPhaseSample N k α z α.1.2 := by
+    wordCollisionPhaseSample N k α z α.val.1 = wordCollisionPhaseSample N k α z α.val.2 := by
   simp [wordCollisionPhaseSample]
 
 /-- All sampled collision coordinates have the same terminal phase. -/

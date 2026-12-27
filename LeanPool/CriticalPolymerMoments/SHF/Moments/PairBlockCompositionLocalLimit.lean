@@ -366,9 +366,7 @@ private theorem mixedLongHeadShorterThanTail
     intro k hk
     simpa [Mtail, r, s, C₁, C₂] using hTailBound k hk
   have hAtomTail : ∀ k ∈ Finset.range (ms.sum + 1),
-      |r k| ≤ Ca / Real.sqrt (Mtail : ℝ) := by
-    intro k hk
-    exact hatom ms htailNe htailPositive k hk
+      |r k| ≤ Ca / Real.sqrt (Mtail : ℝ) := hatom ms htailNe htailPositive
   have hprofile := hBlockL1 m (le_trans hmblock (le_trans hm₀cut hmCutm))
   have hL1m :
       ∑ k ∈ Finset.range (m + 1),
@@ -454,9 +452,7 @@ private theorem mixedLongHeadShorterThanTail
         (Real.sqrt (Mtail : ℝ) * Real.sqrt (mCut : ℝ)) := by
     rw [hlenEq]
     ring
-  have hM_eq : M = Mtail := by
-    rw [hM]
-    exact Nat.max_eq_right hmaxLt.le
+  have hM_eq : M = Mtail := hM.trans (Nat.max_eq_right hmaxLt.le)
   have hbound :
       C₁ / (Mtail : ℝ) + C₂ * ((m :: ms).length : ℝ) /
           (Real.sqrt (Mtail : ℝ) * Real.sqrt (mCut : ℝ)) ≤

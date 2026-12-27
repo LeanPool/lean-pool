@@ -166,6 +166,32 @@ private theorem scaledIndex_le_remainder (δ N n S L j : ℝ)
     (hq : 0 < δ * N) (hs : S < (δ / 8) * N) (hls : L + S = n)
     (hj : j < n - (δ / 4) * N) : j ≤ L := by nlinarith
 
+private theorem scaled_pairLaw_eq_short_long_sum (scale : ℝ) (mCut : ℕ)
+    (ms : List ℕ) (j₁ j₂ : ℕ) :
+    let short := ms.filter (fun m => m < mCut)
+    let long := ms.filter (fun m => mCut ≤ m)
+    let A := Finset.range (short.sum + 1)
+    let shortLaw := largeBlockGaussianListLaw mCut short
+    let longLaw := largeBlockGaussianListLaw mCut long
+    short.sum ≤ j₁ → short.sum ≤ j₂ → j₁ ≤ long.sum → j₂ ≤ long.sum →
+    scale * largeBlockGaussianListPairLaw mCut ms j₁ j₂ =
+      ∑ b ∈ A, shortLaw b * (∑ a ∈ A, shortLaw a *
+        (scale * (longLaw (j₁ - a) * longLaw (j₂ - b)))) := by
+  intro short long A shortLaw longLaw hS₁ hS₂ hL₁ hL₂
+  have filterRange (j : ℕ) (hS : short.sum ≤ j) (hL : j ≤ long.sum) :
+      A.filter (fun a => a ≤ j ∧ j - a ≤ long.sum) = A := by
+    ext a
+    simp only [A, Finset.mem_filter, Finset.mem_range]
+    omega
+  have hsplit := largeBlockGaussianListPairLaw_eq_short_long_sum mCut ms j₁ j₂
+  rw [filterRange j₂ hS₂ hL₂, filterRange j₁ hS₁ hL₁] at hsplit
+  rw [hsplit, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  dsimp [shortLaw, longLaw]
+  ring
+
 private theorem largeBlockGaussianListPairLaw_heat_error_from_short_long_split
     (δ : ℝ)
     (R : ℝ)
@@ -252,62 +278,11 @@ private theorem largeBlockGaussianListPairLaw_heat_error_from_short_long_split
   intro mCut short long S L wa wb la lb A B hNreal hSbound hsumSplit hLlower hLupper hsumLS
     hlongLength hmassA hmassB hwa hwb hSL hJ₁S hJ₂S hJ₁L hJ₂L
   classical
-  have hAeq : (Finset.range (S + 1)).filter
-      (fun a => a ≤ j₁ ∧ j₁ - a ≤ L) = A := by
-    ext a
-    simp only [Finset.mem_filter, Finset.mem_range, A]
-    constructor
-    · rintro ⟨ha, _⟩
-      exact ha
-    · intro ha
-      have haS : a ≤ S := Nat.le_of_lt_succ ha
-      exact ⟨ha, ⟨by omega, by omega⟩⟩
-  have hBeq : (Finset.range (S + 1)).filter
-      (fun b => b ≤ j₂ ∧ j₂ - b ≤ L) = B := by
-    ext b
-    simp only [Finset.mem_filter, Finset.mem_range, B]
-    constructor
-    · rintro ⟨hb, _⟩
-      exact hb
-    · intro hb
-      have hbS : b ≤ S := Nat.le_of_lt_succ hb
-      exact ⟨hb, ⟨by omega, by omega⟩⟩
-  have hpairDecomp := largeBlockGaussianListPairLaw_eq_short_long_sum
-    mCut ms j₁ j₂
-  rw [show (ms.filter (fun m => m < mCut)).sum = S by rfl,
-    show (ms.filter (fun m => mCut ≤ m)).sum = L by rfl,
-    hAeq, hBeq] at hpairDecomp
-  have hpairFactor : largeBlockGaussianListPairLaw mCut ms j₁ j₂ =
-      ∑ b ∈ B, wb b * (∑ a ∈ A, wa a *
-        (la (j₁ - a) * lb (j₂ - b))) := by
-    rw [hpairDecomp]
-    apply Finset.sum_congr rfl
-    intro b hb
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro a ha
-    dsimp [wa, wb, la, lb]
-    ring
   have hscaledDecomp :
       (N / 4 : ℝ) * largeBlockGaussianListPairLaw mCut ms j₁ j₂ =
         ∑ b ∈ B, wb b * (∑ a ∈ A, wa a *
-          ((N / 4 : ℝ) * (la (j₁ - a) * lb (j₂ - b)))) := by
-    rw [hpairFactor]
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro b hb
-    calc
-      _ = wb b * ((N / 4 : ℝ) *
-          (∑ a ∈ A, wa a * (la (j₁ - a) * lb (j₂ - b)))) := by ring
-      _ = wb b * (∑ a ∈ A, (N / 4 : ℝ) *
-          (wa a * (la (j₁ - a) * lb (j₂ - b)))) := by rw [Finset.mul_sum]
-      _ = wb b * (∑ a ∈ A, wa a *
-          ((N / 4 : ℝ) * (la (j₁ - a) * lb (j₂ - b)))) := by
-        congr 1
-        apply Finset.sum_congr rfl
-        intro a ha
-        dsimp [wa, wb, la, lb]
-        ring
+          ((N / 4 : ℝ) * (la (j₁ - a) * lb (j₂ - b)))) :=
+    scaled_pairLaw_eq_short_long_sum (N / 4 : ℝ) mCut ms j₁ j₂ hJ₁S hJ₂S hJ₁L hJ₂L
   have hlongNonempty : long ≠ [] := by
     intro h
     simp only [L, h, List.sum_nil, Nat.cast_zero] at hLlower
@@ -445,8 +420,6 @@ theorem eventually_largeBlockGaussianListPairLaw_heat_error_mixedBlocks
   let L : ℕ := long.sum
   let wa : ℕ → ℝ := largeBlockGaussianListLaw mCut short
   let wb : ℕ → ℝ := largeBlockGaussianListLaw mCut short
-  let la : ℕ → ℝ := largeBlockGaussianListLaw mCut long
-  let lb : ℕ → ℝ := largeBlockGaussianListLaw mCut long
   let A := Finset.range (S + 1)
   let B := Finset.range (S + 1)
   have hNpos : 0 < N := by omega
@@ -461,8 +434,7 @@ theorem eventually_largeBlockGaussianListPairLaw_heat_error_mixedBlocks
     have hlenFilter : short.length ≤ ms.length := List.length_filter_le _ _
     dsimp [S, short] at hfilter ⊢
     exact hfilter.trans (Nat.mul_le_mul_right mCut hlenFilter)
-  have hlenR : (ms.length : ℝ) ≤ (spatialLogCutoff N : ℝ) ^ 2 := by
-    exact_mod_cast hlen
+  have hlenR : (ms.length : ℝ) ≤ (spatialLogCutoff N : ℝ) ^ 2 := by exact_mod_cast hlen
   have hSbound : (S : ℝ) ≤ (spatialLogCutoff N : ℝ) ^ 12 := by
     have hSboundR : (S : ℝ) ≤ (ms.length : ℝ) *
         (spatialLogCutoff N : ℝ) ^ 10 := by
@@ -495,33 +467,21 @@ theorem eventually_largeBlockGaussianListPairLaw_heat_error_mixedBlocks
     have hLle : L ≤ ms.sum := by omega
     have hLleR : (L : ℝ) ≤ (ms.sum : ℝ) := by exact_mod_cast hLle
     exact hLleR.trans hnUpper
-  have hsumLS : L + S = ms.sum := hsumSplit
-  have hlongLen : long.length ≤ ms.length := List.length_filter_le _ _
   have hlongLength : long.length ≤ spatialLogCutoff N ^ 2 :=
-    hlongLen.trans hlen
+    (List.length_filter_le _ _).trans hlen
   have hshortMem : ∀ m ∈ short, m < mCut := by
     intro m hm
     exact of_decide_eq_true (List.mem_filter.mp hm).2
-  have hlongMem : ∀ m ∈ long, mCut ≤ m := by
-    intro m hm
-    exact of_decide_eq_true (List.mem_filter.mp hm).2
-  have hshortLaw : ∀ j, wa j = hypergeometricBlockListLaw short j := by
-    intro j
-    exact largeBlockGaussianListLaw_eq_hypergeometric_of_all_lt
-      mCut short hshortMem j
+  have hshortLaw : ∀ j, wa j = hypergeometricBlockListLaw short j :=
+    largeBlockGaussianListLaw_eq_hypergeometric_of_all_lt mCut short hshortMem
   have hmassA : ∑ a ∈ A, wa a = 1 := by
     simpa [A, S, wa, hshortLaw] using hypergeometricBlockListLaw_sum_one short
-  have hmassB : ∑ b ∈ B, wb b = 1 := by
-    simpa [B, S, wb, wa, hshortLaw] using hypergeometricBlockListLaw_sum_one short
+  have hmassB : ∑ b ∈ B, wb b = 1 := hmassA
   have hwa : ∀ a ∈ A, 0 ≤ wa a := by
     intro a ha
     rw [hshortLaw]
     exact hypergeometricBlockListLaw_nonneg short a
-  have hwb : ∀ b ∈ B, 0 ≤ wb b := by
-    intro b hb
-    change 0 ≤ wa b
-    rw [hshortLaw]
-    exact hypergeometricBlockListLaw_nonneg short b
+  have hwb : ∀ b ∈ B, 0 ≤ wb b := hwa
   have hRnonneg : 0 ≤ R := by
     by_contra hR
     have hR' : R < 0 := lt_of_not_ge hR
@@ -621,8 +581,8 @@ theorem eventually_largeBlockGaussianListPairLaw_heat_error_mixedBlocks
       (by positivity) hSL hsumSplitR hidx₂upper
     exact_mod_cast h
   exact largeBlockGaussianListPairLaw_heat_error_from_short_long_split δ R ε hδ hε N hlongN hshiftN
-      ms hpositive hnLower hnUpper z j₁ j₂ h₁ h₂ hz hNreal hSbound hsumSplit hLlower hLupper hsumLS
-      hlongLength hmassA hmassB hwa hwb hSL hJ₁S hJ₂S hJ₁L hJ₂L
+    ms hpositive hnLower hnUpper z j₁ j₂ h₁ h₂ hz hNreal hSbound hsumSplit hLlower hLupper
+    hsumSplit hlongLength hmassA hmassB hwa hwb hSL hJ₁S hJ₂S hJ₁L hJ₂L
 
 end Critical2DKPZ.SHF.Moments
 

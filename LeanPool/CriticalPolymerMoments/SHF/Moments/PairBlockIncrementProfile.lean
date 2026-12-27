@@ -66,7 +66,7 @@ private theorem ctGauss_one_pair_profile (m : ℕ) (hm : 0 < m) (x : ℤ) :
   have hexp :
       Real.exp (-(x : ℝ) ^ 2 / (2 * (m : ℝ))) ^ 2 =
         Real.exp (-(x : ℝ) ^ 2 / (m : ℝ)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     field_simp
     ring

@@ -145,7 +145,7 @@ mass times the cumulative scalar renewal function. -/
 theorem wordTerminalTest_single_one_eq {h : ℕ} (N : ℕ) (β : ℝ)
     (α : CollisionPair h) (n : ℕ) (x : Fin h → Site) :
     wordTerminalTest N (sigmaSq β) [α] n x (fun _ => 1) =
-      ∑ s ∈ Finset.Icc 1 n, srwKernel (2 * s) (x α.1.2 - x α.1.1) *
+      ∑ s ∈ Finset.Icc 1 n, srwKernel (2 * s) (x α.val.2 - x α.val.1) *
         (sigmaSq β * Renewal.renewalFunction
           (fun k => sigmaSq β * Renewal.returnWeight k) (n - s)) := by
   rw [wordTerminalTest_single_one_eq_pair, wordTerminalTest_pairTwo_one_eq]

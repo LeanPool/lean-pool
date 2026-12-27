@@ -79,27 +79,27 @@ theorem eventually_abs_wordTerminalTest_shifted_collisionSample_le_inverse_gap
     (hw : (β :: w).IsChain (· ≠ ·)) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, ∀ n : ℕ, (n : ℝ) ≤ T * N →
       ∀ (k : ℕ) (v : FusedConfiguration α),
-      collisionEmbedding α v β.1.1 ≠ collisionEmbedding α v β.1.2 →
+      collisionEmbedding α v β.val.1 ≠ collisionEmbedding α v β.val.2 →
       ∀ a : LatticeConfiguration h, (∀ i, ‖siteToPlane (a i)‖ ≤ 1) →
       ∀ (Ψ : Configuration h → ℝ) (M : ℝ), 0 ≤ M → (∀ y, |Ψ y| ≤ M) →
         |wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) (β :: w) n
           (wordCollisionPhaseSample N k α v + a) Ψ| ≤
-            M * C / ‖collisionEmbedding α v β.1.2 - collisionEmbedding α v β.1.1‖ := by
+            M * C / ‖collisionEmbedding α v β.val.2 - collisionEmbedding α v β.val.1‖ := by
   obtain ⟨B, hB, hword⟩ := eventually_abs_wordTerminalTest_le_potential ϑ hD hT β w hw
   obtain ⟨K, hK, hpot⟩ := exists_scaled_shifted_sampled_wordGapPotential_le_inverse_dist
   refine ⟨B * K, mul_pos hB hK, ?_⟩
   filter_upwards [hword, eventually_gt_atTop 0] with N hb hN
   intro n hn k v hv a ha Ψ M hM hΨ
-  have hp := hpot hN n k (collisionEmbedding α v β.1.1) (collisionEmbedding α v β.1.2)
-    hv (a β.1.1) (a β.1.2) (ha _) (ha _)
+  have hp := hpot hN n k (collisionEmbedding α v β.val.1) (collisionEmbedding α v β.val.2)
+    hv (a β.val.1) (a β.val.2) (ha _) (ha _)
   have ht := hb n hn (wordCollisionPhaseSample N k α v + a) Ψ M hM hΨ
   simp only [Pi.add_apply, wordCollisionPhaseSample_apply] at ht
   calc
     _ ≤ M * B * (Real.sqrt (N : ℝ) * wordGapPotential n
-        ((pairTwoFutureSampleSite N k (collisionEmbedding α v β.1.2) + a β.1.2) -
-          (pairTwoFutureSampleSite N k (collisionEmbedding α v β.1.1) + a β.1.1))) := by
+        ((pairTwoFutureSampleSite N k (collisionEmbedding α v β.val.2) + a β.val.2) -
+          (pairTwoFutureSampleSite N k (collisionEmbedding α v β.val.1) + a β.val.1))) := by
       simpa only [mul_assoc] using ht
-    _ ≤ M * B * (K / ‖collisionEmbedding α v β.1.2 - collisionEmbedding α v β.1.1‖) :=
+    _ ≤ M * B * (K / ‖collisionEmbedding α v β.val.2 - collisionEmbedding α v β.val.1‖) :=
       mul_le_mul_of_nonneg_left hp (mul_nonneg hM hB.le)
     _ = _ := by ring
 

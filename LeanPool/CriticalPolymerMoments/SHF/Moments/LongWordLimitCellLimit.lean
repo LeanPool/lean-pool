@@ -80,7 +80,7 @@ theorem tendsto_wordCellInitialAction_of_terminal_limit (ϑ : ℝ) {h : ℕ}
     (hD : WordPotentialDomination ϑ h) (α : CollisionPair h) (w : List (CollisionPair h))
     (hw : (α :: w).IsChain (· ≠ ·)) {τ : ℝ} (hτ : 0 < τ) (nN : ℕ → ℕ)
     (hn : Tendsto (fun N : ℕ => (nN N : ℝ) / N) atTop (𝓝 τ))
-    (heven : ∀ N, Even (nN N)) (x : Configuration h) (hsep : x α.1.1 ≠ x α.1.2)
+    (heven : ∀ N, Even (nN N)) (x : Configuration h) (hsep : x α.val.1 ≠ x α.val.2)
     (φ : Fin h → C_c(Plane × Plane, ℝ)) (L : ℝ)
     (hlim : Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N))
       (α :: w) (nN N) (fun i => latticePoint N (x i)) (fun y => ∏ i, φ i (x i, y i)))

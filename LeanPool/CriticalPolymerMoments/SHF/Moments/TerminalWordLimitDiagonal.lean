@@ -99,9 +99,9 @@ needed when moving-start limits are integrated over compact initial tests. -/
 theorem ae_configuration_pair_ne {h : ℕ} (α : CollisionPair h) :
     ∀ᵐ x : Configuration h, x α.val.1 ≠ x α.val.2 := by
   classical
-  let L : Configuration h →ₗ[ℝ] Plane := LinearMap.proj (R := ℝ) (φ := fun _ : Fin h => Plane) α.val.1
-      -
-    LinearMap.proj (R := ℝ) (φ := fun _ : Fin h => Plane) α.val.2
+  let L : Configuration h →ₗ[ℝ] Plane :=
+    LinearMap.proj (R := ℝ) (φ := fun _ : Fin h => Plane) α.val.1 -
+      LinearMap.proj (R := ℝ) (φ := fun _ : Fin h => Plane) α.val.2
   obtain ⟨p, hp⟩ := exists_ne (0 : Plane)
   have hproper : L.ker ≠ ⊤ := by
     intro heq

@@ -283,7 +283,7 @@ private lemma offBound_const_le (hd : 1 ≤ d) (n : ℕ) (hn : 1 ≤ n) :
       have := Real.add_one_le_exp (-(1 / (d : ℝ))); linarith
     calc (1 - 1 / (d : ℝ)) ^ n ≤ (Real.exp (-(1 / (d : ℝ)))) ^ n :=
           pow_le_pow_left₀ h1md0 hbase n
-      _ = Real.exp ((n : ℝ) * (-(1 / (d : ℝ)))) := (Real.exp_nat_mul (-(1 / (d : ℝ))) n).symm
+      _ = Real.exp ((n : ℝ) * (-(1 / (d : ℝ)))) := (Real.exp_natCast_mul n (-(1 / (d : ℝ)))).symm
       _ = Real.exp (-(n : ℝ) / d) := by congr 1; ring
   have hexp2 : Real.exp (-(n : ℝ) / d)
       ≤ (Nat.factorial (d + 1) : ℝ) * ((d : ℝ) / n) ^ (d + 1) := by

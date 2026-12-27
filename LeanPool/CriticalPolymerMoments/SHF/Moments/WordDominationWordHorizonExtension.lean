@@ -26,7 +26,7 @@ attribute [local instance] Classical.propDecidable
 
 private theorem isCollisionConfiguration_pairPartition_iff_for_horizon_extension {h : ℕ}
     (α : CollisionPair h) (x : LatticeConfiguration h) :
-    IsCollisionConfiguration (pairPartition α) x ↔ x α.1.1 = x α.1.2 := by
+    IsCollisionConfiguration (pairPartition α) x ↔ x α.val.1 = x α.val.2 := by
   constructor
   · intro hx
     exact (isEqualityConfiguration_pair_iff α x).mp hx.1
@@ -35,12 +35,12 @@ private theorem isCollisionConfiguration_pairPartition_iff_for_horizon_extension
     intro i j hi hj hnot
     obtain ⟨i', hi'ne, hi'rel⟩ := hi
     obtain ⟨j', hj'ne, hj'rel⟩ := hj
-    have hipair : i = α.1.1 ∨ i = α.1.2 := by
+    have hipair : i = α.val.1 ∨ i = α.val.2 := by
       have hrel := (pairPartition_rel α i i').mp hi'rel
       rcases hrel with hEq | ⟨hleft, _⟩
       · exact (hi'ne hEq.symm).elim
       · exact hleft
-    have hjpair : j = α.1.1 ∨ j = α.1.2 := by
+    have hjpair : j = α.val.1 ∨ j = α.val.2 := by
       have hrel := (pairPartition_rel α j j').mp hj'rel
       rcases hrel with hEq | ⟨hleft, _⟩
       · exact (hj'ne hEq.symm).elim
@@ -285,7 +285,7 @@ private theorem blockWordKernel_positiveHorizonExtension_le_varianceHattedPath_t
                 ∏ i, srwKernel (k + 1) (y i - z i)) ≤
         (A s u * R r u v) *
           (Real.exp (κ * ((n - s - r + K : ℕ) : ℝ)) * F v) := by
-    by_cases hvα : v α.1.1 = v α.1.2
+    by_cases hvα : v α.val.1 = v α.val.2
     · have hpair : IsCollisionConfiguration (pairPartition α) v :=
         (isCollisionConfiguration_pairPartition_iff_for_horizon_extension α v).mpr hvα
       have hind := ih (previous := pairPartition α)

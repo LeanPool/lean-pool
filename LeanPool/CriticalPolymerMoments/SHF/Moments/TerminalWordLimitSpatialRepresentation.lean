@@ -69,12 +69,12 @@ theorem integrable_integral_wordFirstLetterSpatialIntegrand {h N : ℕ} (hN : 0 
         (wordFusedSiteEmbedding α z.2) Ψ ≠ 0 := (mul_ne_zero_iff.mp hne).2
     obtain ⟨hu, hv⟩ := wordConsScaledSummand_nonzero_phases N β α w n s r hfit x _ _ Ψ hx hterm
     refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
-    · simpa only [wordFusedSiteEmbedding, true_or, ↓reduceDIte] using hu α.1.1
+    · simpa only [wordFusedSiteEmbedding, true_or, ↓reduceDIte] using hu α.val.1
     · intro i
-      simpa [wordFusedSiteEmbedding, i.2.1, i.2.2] using hu i.1
-    · simpa only [wordFusedSiteEmbedding, true_or, ↓reduceDIte] using hv α.1.1
+      simpa [wordFusedSiteEmbedding, i.property.1, i.property.2] using hu i.val
+    · simpa only [wordFusedSiteEmbedding, true_or, ↓reduceDIte] using hv α.val.1
     · intro i
-      simpa [wordFusedSiteEmbedding, i.2.1, i.2.2] using hv i.1
+      simpa [wordFusedSiteEmbedding, i.property.1, i.property.2] using hv i.val
   obtain ⟨hint, hi⟩ := integrable_integral_fusedPairPhaseStep hN α (n - s) (n - s - r) S hS G hzero
   have heq : (fun p : FusedConfiguration α × FusedConfiguration α =>
       G (wordFusedPairSiteSample N (n - s) (n - s - r) α p)) =

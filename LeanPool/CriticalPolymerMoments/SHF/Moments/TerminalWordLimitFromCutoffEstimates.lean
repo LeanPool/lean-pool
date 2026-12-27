@@ -36,7 +36,7 @@ theorem tendsto_wordTerminalTest_of_potentialDomination_of_inputs
           (_hn : Tendsto (fun N : ℕ => (nN N : ℝ) / N) atTop (𝓝 τ))
           (xN : ℕ → LatticeConfiguration h) (x : Configuration h)
           (_hx : ∀ i, Tendsto (fun N => latticeRepresentative N (xN N i)) atTop (𝓝 (x i)))
-          (_hsep : x α.1.1 ≠ x α.1.2)
+          (_hsep : x α.val.1 ≠ x α.val.2)
           (Ψ : Configuration h → ℝ) (M : ℝ) (_hM : 0 ≤ M) (_hΨ : ∀ y, |Ψ y| ≤ M),
       ∀ ε > 0, ∃ η₀ : ℝ, 0 < η₀ ∧ ∀ η : ℝ, 0 < η → η < η₀ →
             ∀ᶠ N : ℕ in atTop,
@@ -58,7 +58,7 @@ theorem tendsto_wordTerminalTest_of_potentialDomination_of_inputs
             (∀ p, 0 ≤ χ p ∧ χ p ≤ 1) ∧
             (∃ R δ : ℝ, 0 ≤ R ∧ 0 < δ ∧ ∀ p, χ p ≠ 0 →
               ‖p‖ ≤ R ∧ ∀ β ∈ w.head?,
-                δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖) ∧
+                δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖) ∧
             ∀ᶠ N : ℕ in atTop,
               |∑ s ∈ Finset.Icc 1 (nN N), ∑ r ∈ Finset.range (nN N - s + 1),
                 if η * N ≤ (s : ℝ) ∧ η * N ≤ (r : ℝ) ∧
@@ -67,14 +67,14 @@ theorem tendsto_wordTerminalTest_of_potentialDomination_of_inputs
                     (((∏ i, srwKernel s (u i - xN N i)) *
                       collisionWordUndampedPairRunFactor (criticalBeta ϑ N) α r u v) *
                       wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (nN N - s - r) v Ψ) *
-                    (1 - χ ((latticeRepresentative N (u α.1.1),
-                               fun i : Spectator α => latticeRepresentative N (u i.1)),
-                             (latticeRepresentative N (v α.1.1),
-                               fun i : Spectator α => latticeRepresentative N (v i.1))))
+                    (1 - χ ((latticeRepresentative N (u α.val.1),
+                               fun i : Spectator α => latticeRepresentative N (u i.val)),
+                             (latticeRepresentative N (v α.val.1),
+                               fun i : Spectator α => latticeRepresentative N (v i.val))))
                 else 0| ≤ ε)
     (hContinuumAction : ∀ (θ : ℝ) {h : ℕ} (α : CollisionPair h) (w : List (CollisionPair h))
           (_hw : (α :: w).IsChain (· ≠ ·)) {τ : ℝ} (_hτ : 0 < τ)
-          (x : Configuration h) (_hsep : x α.1.1 ≠ x α.1.2)
+          (x : Configuration h) (_hsep : x α.val.1 ≠ x α.val.2)
           (ψ : Fin h → C_c(Plane, ℝ)),
       let D : Set (ℝ × ℝ) := {q | 0 < q.1 ∧ 0 < q.2 ∧ q.1 + q.2 < τ}
           let A : (ℝ × ℝ) → (FusedConfiguration α × FusedConfiguration α) → ℝ :=
@@ -103,7 +103,7 @@ theorem tendsto_wordTerminalTest_of_potentialDomination_of_inputs
           (_hn : Tendsto (fun N : ℕ => (nN N : ℝ) / N) atTop (𝓝 τ))
           (xN : ℕ → LatticeConfiguration h) (x : Configuration h)
           (_hx : ∀ i, Tendsto (fun N => latticeRepresentative N (xN N i)) atTop (𝓝 (x i)))
-          (_hsep : x α.1.1 ≠ x α.1.2)
+          (_hsep : x α.val.1 ≠ x α.val.2)
           (Ψ : Configuration h → ℝ) (M : ℝ) (_hM : 0 ≤ M) (_hΨ : ∀ y, |Ψ y| ≤ M),
       ∀ ε > 0, ∃ η₀ : ℝ, 0 < η₀ ∧ ∀ η : ℝ, 0 < η → η < η₀ →
             ∀ᶠ N : ℕ in atTop,
@@ -125,7 +125,7 @@ theorem tendsto_wordTerminalTest_of_potentialDomination_of_inputs
             (∀ p, 0 ≤ χ p ∧ χ p ≤ 1) ∧
             (∃ R δ : ℝ, 0 ≤ R ∧ 0 < δ ∧ ∀ p, χ p ≠ 0 →
               ‖p‖ ≤ R ∧ ∀ β ∈ w.head?,
-                δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖) ∧
+                δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖) ∧
             ∀ᶠ N : ℕ in atTop,
               |∑ s ∈ Finset.Icc 1 (nN N), ∑ r ∈ Finset.range (nN N - s + 1),
                 if η * N ≤ (s : ℝ) ∧ η * N ≤ (r : ℝ) ∧
@@ -134,14 +134,14 @@ theorem tendsto_wordTerminalTest_of_potentialDomination_of_inputs
                     (((∏ i, srwKernel s (u i - xN N i)) *
                       collisionWordUndampedPairRunFactor (criticalBeta ϑ N) α r u v) *
                       wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (nN N - s - r) v Ψ) *
-                    (1 - χ ((latticeRepresentative N (u α.1.1),
-                               fun i : Spectator α => latticeRepresentative N (u i.1)),
-                             (latticeRepresentative N (v α.1.1),
-                               fun i : Spectator α => latticeRepresentative N (v i.1))))
+                    (1 - χ ((latticeRepresentative N (u α.val.1),
+                               fun i : Spectator α => latticeRepresentative N (u i.val)),
+                             (latticeRepresentative N (v α.val.1),
+                               fun i : Spectator α => latticeRepresentative N (v i.val))))
                 else 0| ≤ ε)
     (_hContinuumAction : ∀ (θ : ℝ) {h : ℕ} (α : CollisionPair h) (w : List (CollisionPair h))
           (_hw : (α :: w).IsChain (· ≠ ·)) {τ : ℝ} (_hτ : 0 < τ)
-          (x : Configuration h) (_hsep : x α.1.1 ≠ x α.1.2)
+          (x : Configuration h) (_hsep : x α.val.1 ≠ x α.val.2)
           (ψ : Fin h → C_c(Plane, ℝ)),
       let D : Set (ℝ × ℝ) := {q | 0 < q.1 ∧ 0 < q.2 ∧ q.1 + q.2 < τ}
           let A : (ℝ × ℝ) → (FusedConfiguration α × FusedConfiguration α) → ℝ :=
@@ -162,7 +162,7 @@ theorem tendsto_wordTerminalTest_of_potentialDomination_of_inputs
       ∀ (yN : ℕ → Fin h → Site) (y : Configuration h),
       (∀ i, Tendsto (fun N => latticeRepresentative N (yN N i)) atTop (𝓝 (y i))) →
       (∀ i, ∀ᶠ N : ℕ in atTop, Even (yN N i 0 + yN N i 1 + (kN N : ℤ))) →
-      (∀ β ∈ w.head?, y β.1.1 ≠ y β.1.2) →
+      (∀ β ∈ w.head?, y β.val.1 ≠ y β.val.2) →
       Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (kN N) (yN N)
         (fun z => ∏ i, ψ i (z i))) atTop
         (𝓝 (∫ z : Configuration h, (∏ i, ψ i (z i)) *
@@ -172,7 +172,7 @@ theorem tendsto_wordTerminalTest_of_potentialDomination_of_inputs
     (xN : ℕ → LatticeConfiguration h) (x : Configuration h)
     (_hx : ∀ i, Tendsto (fun N => latticeRepresentative N (xN N i)) atTop (𝓝 (x i)))
     (_hphase : ∀ i, ∀ᶠ N : ℕ in atTop, Even (xN N i 0 + xN N i 1 + (nN N : ℤ)))
-    (_hsep : x α.1.1 ≠ x α.1.2),
+    (_hsep : x α.val.1 ≠ x α.val.2),
     Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) (α :: w) (nN N) (xN N)
       (fun y => ∏ i, ψ i (y i))) atTop
       (𝓝 (∫ y : Configuration h, (∏ i, ψ i (y i)) *
@@ -184,7 +184,7 @@ theorem tendsto_wordTerminalTest_of_potentialDomination_of_inputs
     (xN : ℕ → Fin h → Site) (x : Configuration h)
     (hx : ∀ i, Tendsto (fun N => latticeRepresentative N (xN N i)) atTop (𝓝 (x i)))
     (hphase : ∀ i, ∀ᶠ N : ℕ in atTop, Even (xN N i 0 + xN N i 1 + (nN N : ℤ)))
-    (hsep : ∀ α ∈ w.head?, x α.1.1 ≠ x α.1.2)
+    (hsep : ∀ α ∈ w.head?, x α.val.1 ≠ x α.val.2)
     (ψ : Fin h → C_c(Plane, ℝ)) :
     Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (nN N) (xN N)
       (fun y => ∏ i, ψ i (y i))) atTop

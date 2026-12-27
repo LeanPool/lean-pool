@@ -47,15 +47,15 @@ theorem collisionWord_runFactor_zero_of_not_endpoints {h : ℕ}
     (hv : v ∉ collisionWordConfigurationEndpointSet r u) :
     collisionWordUndampedPairRunFactor β α r u v = 0 := by
   by_contra hrun
-  have hcollision : u α.1.1 = u α.1.2 ∧ v α.1.1 = v α.1.2 := by
+  have hcollision : u α.val.1 = u α.val.2 ∧ v α.val.1 = v α.val.2 := by
     by_contra hnot
     apply hrun
     simp [collisionWordUndampedPairRunFactor, hnot]
   have hrenew : Collision.spatialRenewal (sigmaSq β) r
-      (v α.1.1 - u α.1.1) ≠ 0 := by
+      (v α.val.1 - u α.val.1) ≠ 0 := by
     intro hz
     apply hrun
-    have hind : (if u α.1.1 = u α.1.2 ∧ v α.1.1 = v α.1.2
+    have hind : (if u α.val.1 = u α.val.2 ∧ v α.val.1 = v α.val.2
         then (1 : ℝ) else 0) = 1 := by
       simp [hcollision]
     unfold collisionWordUndampedPairRunFactor
@@ -64,17 +64,17 @@ theorem collisionWord_runFactor_zero_of_not_endpoints {h : ℕ}
   apply hv
   apply Fintype.mem_piFinset.mpr
   intro i
-  by_cases hia : i = α.1.1
+  by_cases hia : i = α.val.1
   · subst i
     exact spatialRenewal_nonzero_endpoint hrenew
-  · by_cases hib : i = α.1.2
+  · by_cases hib : i = α.val.2
     · subst i
       simpa [hcollision.1, hcollision.2] using
         (spatialRenewal_nonzero_endpoint hrenew)
     · have hkernel : srwKernel r (v i - u i) ≠ 0 := by
         intro hz
         have hprod :
-            (∏ j : Fin h, if j = α.1.1 ∨ j = α.1.2 then (1 : ℝ)
+            (∏ j : Fin h, if j = α.val.1 ∨ j = α.val.2 then (1 : ℝ)
               else srwKernel r (v j - u j)) = 0 :=
           Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hia, hib, hz])
         apply hrun
@@ -299,11 +299,11 @@ theorem blockWordKernel_cons_terminalExtension_eq
     _ = ∑ z ∈ Z,
           (∑ s ∈ Finset.Icc 1 n, ∑ r ∈ Finset.range (n - s + 1),
             ∑' u : LatticeConfiguration h, ∑' v : LatticeConfiguration h,
-              (if u α.1.1 = u α.1.2 ∧ v α.1.1 = v α.1.2 then (1 : ℝ) else 0) *
+              (if u α.val.1 = u α.val.2 ∧ v α.val.1 = v α.val.2 then (1 : ℝ) else 0) *
                 (∏ i, srwKernel s (u i - x i)) *
                   sigmaSq β * Collision.spatialRenewal (sigmaSq β) r
-                    (v α.1.1 - u α.1.1) *
-                  (∏ i, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ)
+                    (v α.val.1 - u α.val.1) *
+                  (∏ i, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ)
                     else srwKernel r (v i - u i)) *
                   blockWordKernel (sigmaSq β) w (n - s - r) v z) *
             ∏ i, srwKernel k (y i - z i) := by
@@ -321,11 +321,11 @@ theorem blockWordKernel_cons_terminalExtension_eq
       intro r hr
       have hcoeff :
           (∑' u : LatticeConfiguration h, ∑' v : LatticeConfiguration h,
-            (if u α.1.1 = u α.1.2 ∧ v α.1.1 = v α.1.2 then (1 : ℝ) else 0) *
+            (if u α.val.1 = u α.val.2 ∧ v α.val.1 = v α.val.2 then (1 : ℝ) else 0) *
               (∏ i, srwKernel s (u i - x i)) *
                 sigmaSq β * Collision.spatialRenewal (sigmaSq β) r
-                  (v α.1.1 - u α.1.1) *
-                (∏ i, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ)
+                  (v α.val.1 - u α.val.1) *
+                (∏ i, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ)
                   else srwKernel r (v i - u i)) *
                 blockWordKernel (sigmaSq β) w (n - s - r) v z) =
             ∑' u : LatticeConfiguration h, ∑' v : LatticeConfiguration h,

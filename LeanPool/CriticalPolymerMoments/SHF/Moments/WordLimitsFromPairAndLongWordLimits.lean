@@ -35,7 +35,7 @@ theorem wordLimits_of (ϑ : ℝ) (hP : PairTwoWordLimit ϑ) {h : ℕ}
       cases m with
       | zero =>
           simpa only [List.ofFn_succ, List.ofFn_zero] using
-            testedBlockWord_tendsto_single_of ϑ hP (w.1 0) hs hst sN tN hsN htN hsN0 φ
+            testedBlockWord_tendsto_single_of ϑ hP (w.val 0) hs hst sN tN hsN htN hsN0 φ
       | succ m =>
           exact hL hs hst sN tN hsN htN hsN0 φ m w
 

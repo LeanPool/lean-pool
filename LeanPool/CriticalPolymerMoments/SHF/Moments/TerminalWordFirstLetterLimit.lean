@@ -247,7 +247,7 @@ theorem integrable_tendsto_wordFirstLetter_weighted_time_integral_of_tail
       ∀ (yN : ℕ → Fin h → Site) (y : Configuration h),
       (∀ i, Tendsto (fun N => latticeRepresentative N (yN N i)) atTop (𝓝 (y i))) →
       (∀ i, ∀ᶠ N : ℕ in atTop, Even (yN N i 0 + yN N i 1 + (kN N : ℤ))) →
-      (∀ β ∈ w.head?, y β.1.1 ≠ y β.1.2) →
+      (∀ β ∈ w.head?, y β.val.1 ≠ y β.val.2) →
       Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (kN N) (yN N)
         (fun z => ∏ i, ψ i (z i))) atTop
         (𝓝 (∫ z : Configuration h, (∏ i, ψ i (z i)) *
@@ -260,7 +260,7 @@ theorem integrable_tendsto_wordFirstLetter_weighted_time_integral_of_tail
     (χ : C_c(FusedConfiguration α × FusedConfiguration α, ℝ))
     (hχR : ∀ p, χ p ≠ 0 → ‖p‖ ≤ R)
     (hχsep : ∀ p, χ p ≠ 0 → ∀ β ∈ w.head?,
-      δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖)
+      δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖)
     (M : ℝ) (hM : 0 ≤ M) (hψ : ∀ y : Configuration h, |∏ i, ψ i (y i)| ≤ M) :
     IntegrableOn (fun q : ℝ × ℝ => wordConsTimeWeight η q.1 q.2 (τ - q.1 - q.2) *
       ∫ p : FusedConfiguration α × FusedConfiguration α,
@@ -519,11 +519,11 @@ both lower bounds, using the larger radius and smaller positive separation. -/
 theorem exists_wordFusedSpatialCutoff_sup_support {h : ℕ} (α : CollisionPair h)
     (w : List (CollisionPair h)) (χ₀ χ₁ : C_c(FusedConfiguration α × FusedConfiguration α, ℝ))
     (hs₀ : ∃ R δ : ℝ, 0 ≤ R ∧ 0 < δ ∧ ∀ p, χ₀ p ≠ 0 → ‖p‖ ≤ R ∧
-      ∀ β ∈ w.head?, δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖)
+      ∀ β ∈ w.head?, δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖)
     (hs₁ : ∃ R δ : ℝ, 0 ≤ R ∧ 0 < δ ∧ ∀ p, χ₁ p ≠ 0 → ‖p‖ ≤ R ∧
-      ∀ β ∈ w.head?, δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖) :
+      ∀ β ∈ w.head?, δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖) :
     ∃ R δ : ℝ, 0 ≤ R ∧ 0 < δ ∧ ∀ p, (χ₀ ⊔ χ₁) p ≠ 0 → ‖p‖ ≤ R ∧
-      ∀ β ∈ w.head?, δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖ := by
+      ∀ β ∈ w.head?, δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖ := by
   obtain ⟨R₀, δ₀, hR₀, hδ₀, hs₀⟩ := hs₀
   obtain ⟨R₁, δ₁, hR₁, hδ₁, hs₁⟩ := hs₁
   refine ⟨max R₀ R₁, min δ₀ δ₁,
@@ -550,10 +550,10 @@ theorem wordFirstLetterLatticeFunctional_interior_error_eq {h : ℕ} (N : ℕ) (
           ∑' u : LatticeConfiguration h, ∑' v : LatticeConfiguration h,
             (((∏ i, srwKernel s (u i - x i)) * collisionWordUndampedPairRunFactor β α r u v) *
               wordTerminalTest N (sigmaSq β) w (n - s - r) v Ψ) *
-                (1 - χ ((latticeRepresentative N (u α.1.1),
-                  fun i : Spectator α => latticeRepresentative N (u i.1)),
-                    (latticeRepresentative N (v α.1.1),
-                      fun i : Spectator α => latticeRepresentative N (v i.1))))
+                (1 - χ ((latticeRepresentative N (u α.val.1),
+                  fun i : Spectator α => latticeRepresentative N (u i.val)),
+                    (latticeRepresentative N (v α.val.1),
+                      fun i : Spectator α => latticeRepresentative N (v i.val))))
         else 0 := by
   classical
   rw [wordFirstLetterLatticeFunctional_eq_tsum]
@@ -589,7 +589,7 @@ theorem tendsto_wordTerminalTest_cons_of_cutoff_inputs
           (hn : Tendsto (fun N : ℕ => (nN N : ℝ) / N) atTop (𝓝 τ))
           (xN : ℕ → LatticeConfiguration h) (x : Configuration h)
           (hx : ∀ i, Tendsto (fun N => latticeRepresentative N (xN N i)) atTop (𝓝 (x i)))
-          (hsep : x α.1.1 ≠ x α.1.2)
+          (hsep : x α.val.1 ≠ x α.val.2)
           (Ψ : Configuration h → ℝ) (M : ℝ) (hM : 0 ≤ M) (hΨ : ∀ y, |Ψ y| ≤ M),
       ∀ ε > 0, ∃ η₀ : ℝ, 0 < η₀ ∧ ∀ η : ℝ, 0 < η → η < η₀ →
             ∀ᶠ N : ℕ in atTop,
@@ -611,7 +611,7 @@ theorem tendsto_wordTerminalTest_cons_of_cutoff_inputs
             (∀ p, 0 ≤ χ p ∧ χ p ≤ 1) ∧
             (∃ R δ : ℝ, 0 ≤ R ∧ 0 < δ ∧ ∀ p, χ p ≠ 0 →
               ‖p‖ ≤ R ∧ ∀ β ∈ w.head?,
-                δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖) ∧
+                δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖) ∧
             ∀ᶠ N : ℕ in atTop,
               |∑ s ∈ Finset.Icc 1 (nN N), ∑ r ∈ Finset.range (nN N - s + 1),
                 if η * N ≤ (s : ℝ) ∧ η * N ≤ (r : ℝ) ∧
@@ -620,14 +620,14 @@ theorem tendsto_wordTerminalTest_cons_of_cutoff_inputs
                     (((∏ i, srwKernel s (u i - xN N i)) *
                       collisionWordUndampedPairRunFactor (criticalBeta ϑ N) α r u v) *
                       wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (nN N - s - r) v Ψ) *
-                    (1 - χ ((latticeRepresentative N (u α.1.1),
-                               fun i : Spectator α => latticeRepresentative N (u i.1)),
-                             (latticeRepresentative N (v α.1.1),
-                               fun i : Spectator α => latticeRepresentative N (v i.1))))
+                    (1 - χ ((latticeRepresentative N (u α.val.1),
+                               fun i : Spectator α => latticeRepresentative N (u i.val)),
+                             (latticeRepresentative N (v α.val.1),
+                               fun i : Spectator α => latticeRepresentative N (v i.val))))
                 else 0| ≤ ε)
     (hContinuumAction : ∀ (θ : ℝ) {h : ℕ} (α : CollisionPair h) (w : List (CollisionPair h))
           (hw : (α :: w).IsChain (· ≠ ·)) {τ : ℝ} (hτ : 0 < τ)
-          (x : Configuration h) (hsep : x α.1.1 ≠ x α.1.2)
+          (x : Configuration h) (hsep : x α.val.1 ≠ x α.val.2)
           (ψ : Fin h → C_c(Plane, ℝ)),
       let D : Set (ℝ × ℝ) := {q | 0 < q.1 ∧ 0 < q.2 ∧ q.1 + q.2 < τ}
           let A : (ℝ × ℝ) → (FusedConfiguration α × FusedConfiguration α) → ℝ :=
@@ -648,7 +648,7 @@ theorem tendsto_wordTerminalTest_cons_of_cutoff_inputs
       ∀ (yN : ℕ → Fin h → Site) (y : Configuration h),
       (∀ i, Tendsto (fun N => latticeRepresentative N (yN N i)) atTop (𝓝 (y i))) →
       (∀ i, ∀ᶠ N : ℕ in atTop, Even (yN N i 0 + yN N i 1 + (kN N : ℤ))) →
-      (∀ β ∈ w.head?, y β.1.1 ≠ y β.1.2) →
+      (∀ β ∈ w.head?, y β.val.1 ≠ y β.val.2) →
       Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (kN N) (yN N)
         (fun z => ∏ i, ψ i (z i))) atTop
         (𝓝 (∫ z : Configuration h, (∏ i, ψ i (z i)) *
@@ -658,7 +658,7 @@ theorem tendsto_wordTerminalTest_cons_of_cutoff_inputs
     (xN : ℕ → LatticeConfiguration h) (x : Configuration h)
     (hx : ∀ i, Tendsto (fun N => latticeRepresentative N (xN N i)) atTop (𝓝 (x i)))
     (hphase : ∀ i, ∀ᶠ N : ℕ in atTop, Even (xN N i 0 + xN N i 1 + (nN N : ℤ)))
-    (hsep : x α.1.1 ≠ x α.1.2) :
+    (hsep : x α.val.1 ≠ x α.val.2) :
     Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) (α :: w) (nN N) (xN N)
       (fun y => ∏ i, ψ i (y i))) atTop
       (𝓝 (∫ y : Configuration h, (∏ i, ψ i (y i)) *
@@ -725,7 +725,7 @@ theorem tendsto_wordTerminalTest_cons_of_cutoff_inputs
   obtain ⟨R, δ, hR, hδ, hs⟩ := exists_wordFusedSpatialCutoff_sup_support α w χ₀ χ₁ hs₀ hs₁
   have hχR (p) (hp : χ p ≠ 0) : ‖p‖ ≤ R := (hs p hp).1
   have hχsep (p) (hp : χ p ≠ 0) : ∀ β ∈ w.head?,
-      δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖ := (hs p hp).2
+      δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖ := (hs p hp).2
   let L := ∫ q in wordInteriorTimeWindow τ (η / 2),
     wordConsTimeWeight η q.1 q.2 (τ - q.1 - q.2) * ∫ p, χ p * A q p
   have hc : |(∫ z, F z ∂μ) - L| ≤ e := (happrox k hk χ

@@ -33,7 +33,7 @@ private theorem collisionWord_pairLabels_injective {h : ℕ} :
   apply Setoid.ext
   intro i j
   have hmem (k : Fin h) :
-      (k = α.1.1 ∨ k = α.1.2) ↔ (k = β.1.1 ∨ k = β.1.2) := by
+      (k = α.val.1 ∨ k = α.val.2) ↔ (k = β.val.1 ∨ k = β.val.2) := by
     simpa only [collisionPairLabels, Finset.mem_insert, Finset.mem_singleton] using
       Finset.ext_iff.mp he k
   simp only [pairPartition_rel, hmem i, hmem j]
@@ -49,7 +49,7 @@ theorem collisionWord_pairLabels_image_eq_powersetCard_two (h : ℕ) :
     obtain ⟨α, _, rfl⟩ := Finset.mem_image.mp hA
     apply Finset.mem_powersetCard.mpr
     refine ⟨Finset.subset_univ _, ?_⟩
-    simp [collisionPairLabels, ne_of_lt α.2]
+    simp [collisionPairLabels, ne_of_lt α.property]
   · intro hA
     obtain ⟨i, j, hij, hAeq⟩ := Finset.card_eq_two.mp (Finset.mem_powersetCard.mp hA).2
     rcases lt_or_gt_of_ne hij with hlt | hgt
@@ -62,13 +62,13 @@ theorem sum_powersetCard_two_collisionWordLocalVertexMoment (β : ℝ) {h : ℕ}
     (x : Fin h → Site) :
     (∑ A ∈ (Finset.univ : Finset (Fin h)).powersetCard 2,
       collisionWordLocalVertexMoment β x A) =
-      sigmaSq β * ∑ α : CollisionPair h, if x α.1.1 = x α.1.2 then (1 : ℝ) else 0 := by
+      sigmaSq β * ∑ α : CollisionPair h, if x α.val.1 = x α.val.2 then (1 : ℝ) else 0 := by
   classical
   rw [← collisionWord_pairLabels_image_eq_powersetCard_two h,
     Finset.sum_image collisionWord_pairLabels_injective.injOn, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro α hα
-  rw [collisionPairLabels, collisionWordLocalVertexMoment_pair β x _ _ (ne_of_lt α.2)]
+  rw [collisionPairLabels, collisionWordLocalVertexMoment_pair β x _ _ (ne_of_lt α.property)]
   split_ifs <;> ring
 
 /-- Empty, singleton, and pair active sets contribute the free term and the
@@ -77,7 +77,7 @@ theorem sum_small_collisionWordLocalVertexMoment (β : ℝ) {h : ℕ} (x : Fin h
     (∑ A ∈ (Finset.univ : Finset (Fin h)).powerset.filter (fun A => A.card ≤ 2),
       collisionWordLocalVertexMoment β x A) =
       1 + sigmaSq β * ∑ α : CollisionPair h,
-        if x α.1.1 = x α.1.2 then (1 : ℝ) else 0 := by
+        if x α.val.1 = x α.val.2 then (1 : ℝ) else 0 := by
   classical
   let U : Finset (Fin h) := Finset.univ
   have hsets : U.powerset.filter (fun A => A.card ≤ 2) =
@@ -105,7 +105,7 @@ theorem sum_small_collisionWordLocalVertexMoment (β : ℝ) {h : ℕ} (x : Fin h
   simp only [Function.Embedding.coeFn_mk, collisionWordLocalVertexMoment_singleton,
     Finset.sum_const_zero, add_zero]
   rw [show (∑ A ∈ U.powersetCard 2, collisionWordLocalVertexMoment β x A) =
-    sigmaSq β * ∑ α : CollisionPair h, if x α.1.1 = x α.1.2 then (1 : ℝ) else 0 from
+    sigmaSq β * ∑ α : CollisionPair h, if x α.val.1 = x α.val.2 then (1 : ℝ) else 0 from
       sum_powersetCard_two_collisionWordLocalVertexMoment β x]
 
 /-- The local non-pair contribution is the sum over active sets containing at least three labels. -/
@@ -113,7 +113,7 @@ theorem exp_replicaPotential_eq_pair_add_nonpair (β : ℝ) {h : ℕ}
     (x : Fin h → Site) :
     Real.exp (β ^ 2 * replicaPotential x) =
       (1 + sigmaSq β * ∑ α : CollisionPair h,
-        if x α.1.1 = x α.1.2 then (1 : ℝ) else 0) +
+        if x α.val.1 = x α.val.2 then (1 : ℝ) else 0) +
       ∑ A ∈ (Finset.univ : Finset (Fin h)).powerset.filter (fun A => 3 ≤ A.card),
         collisionWordLocalVertexMoment β x A := by
   classical

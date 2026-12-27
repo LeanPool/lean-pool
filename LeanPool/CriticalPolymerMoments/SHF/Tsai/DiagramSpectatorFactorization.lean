@@ -46,97 +46,97 @@ theorem freeKernel_eq_subset_mul_compl {n : ℕ} (S : Finset (Fin n)) (t : ℝ)
 /-- Pull a collision pair contained in a finite label set back to its
 increasing enumeration. -/
 noncomputable def collisionPairWithin {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S) :
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S) :
     CollisionPair S.card := by
   let e := S.orderIsoOfFin rfl
-  have hlt : (⟨α.1.1, h₁⟩ : S) < ⟨α.1.2, h₂⟩ := α.2
-  exact ⟨(e.symm ⟨α.1.1, h₁⟩, e.symm ⟨α.1.2, h₂⟩), e.symm.strictMono hlt⟩
+  have hlt : (⟨α.val.1, h₁⟩ : S) < ⟨α.val.2, h₂⟩ := α.property
+  exact ⟨(e.symm ⟨α.val.1, h₁⟩, e.symm ⟨α.val.2, h₂⟩), e.symm.strictMono hlt⟩
 
 /-- Embed a collision pair in the increasing enumeration of a selected set
 back into the original labels. -/
 noncomputable def collisionPairInto {n : ℕ} (S : Finset (Fin n))
     (γ : CollisionPair S.card) : CollisionPair n := by
   let e := S.orderIsoOfFin rfl
-  refine ⟨((e γ.1.1).1, (e γ.1.2).1), ?_⟩
-  change (e γ.1.1).1 < (e γ.1.2).1
-  exact e.strictMono γ.2
+  refine ⟨((e γ.val.1).val, (e γ.val.2).val), ?_⟩
+  change (e γ.val.1).val < (e γ.val.2).val
+  exact e.strictMono γ.property
 
 /-- Embedding a reduced collision and pulling it back recovers the reduced
 pair. -/
 theorem collisionPairWithin_collisionPairInto {n : ℕ} (S : Finset (Fin n))
     (γ : CollisionPair S.card) :
     collisionPairWithin S (collisionPairInto S γ)
-      ((S.orderIsoOfFin rfl γ.1.1).2)
-      ((S.orderIsoOfFin rfl γ.1.2).2) = γ := by
+      ((S.orderIsoOfFin rfl γ.val.1).property)
+      ((S.orderIsoOfFin rfl γ.val.2).property) = γ := by
   apply Subtype.ext
   apply Prod.ext
   · apply Fin.ext
     change ((S.orderIsoOfFin rfl).symm
-      (S.orderIsoOfFin rfl γ.1.1)).1 = γ.1.1
+      (S.orderIsoOfFin rfl γ.val.1)).val = γ.val.1
     simp
   · apply Fin.ext
     change ((S.orderIsoOfFin rfl).symm
-      (S.orderIsoOfFin rfl γ.1.2)).1 = γ.1.2
+      (S.orderIsoOfFin rfl γ.val.2)).val = γ.val.2
     simp
 
 /-- Re-enumerating a collision pair in its active subset and embedding it back
 recovers the original first label. -/
 theorem orderEmb_collisionPairWithin_fst {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S) :
-    S.orderEmbOfFin rfl (collisionPairWithin S α h₁ h₂).1.1 = α.1.1 := by
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S) :
+    S.orderEmbOfFin rfl (collisionPairWithin S α h₁ h₂).val.1 = α.val.1 := by
   change ((S.orderIsoOfFin rfl)
-    ((S.orderIsoOfFin rfl).symm ⟨α.1.1, h₁⟩)).val = α.1.1
+    ((S.orderIsoOfFin rfl).symm ⟨α.val.1, h₁⟩)).val = α.val.1
   simp
 
 /-- Re-enumerating a collision pair in its active subset and embedding it back
 recovers the original second label. -/
 theorem orderEmb_collisionPairWithin_snd {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S) :
-    S.orderEmbOfFin rfl (collisionPairWithin S α h₁ h₂).1.2 = α.1.2 := by
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S) :
+    S.orderEmbOfFin rfl (collisionPairWithin S α h₁ h₂).val.2 = α.val.2 := by
   change ((S.orderIsoOfFin rfl)
-    ((S.orderIsoOfFin rfl).symm ⟨α.1.2, h₂⟩)).val = α.1.2
+    ((S.orderIsoOfFin rfl).symm ⟨α.val.2, h₂⟩)).val = α.val.2
   simp
 
 /-- Pulling back a collision whose two endpoints lie in `S`, then embedding
 it again, recovers the original pair. -/
 theorem collisionPairInto_collisionPairWithin {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S) :
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S) :
     collisionPairInto S (collisionPairWithin S α h₁ h₂) = α := by
   apply Subtype.ext
-  change (S.orderEmbOfFin rfl (collisionPairWithin S α h₁ h₂).1.1,
-      S.orderEmbOfFin rfl (collisionPairWithin S α h₁ h₂).1.2) = α.1
+  change (S.orderEmbOfFin rfl (collisionPairWithin S α h₁ h₂).val.1,
+      S.orderEmbOfFin rfl (collisionPairWithin S α h₁ h₂).val.2) = α.val
   exact Prod.ext (orderEmb_collisionPairWithin_fst S α h₁ h₂)
     (orderEmb_collisionPairWithin_snd S α h₁ h₂)
 
 /-- Reduced pairs are equivalent to full pairs with both endpoints in the
 selected set. -/
 noncomputable def collisionPairSubsetEquiv {n : ℕ} (S : Finset (Fin n)) :
-    CollisionPair S.card ≃ {α : CollisionPair n // α.1.1 ∈ S ∧ α.1.2 ∈ S} where
+    CollisionPair S.card ≃ {α : CollisionPair n // α.val.1 ∈ S ∧ α.val.2 ∈ S} where
   toFun γ := ⟨collisionPairInto S γ,
-    (S.orderIsoOfFin rfl γ.1.1).2, (S.orderIsoOfFin rfl γ.1.2).2⟩
-  invFun α := collisionPairWithin S α.1 α.2.1 α.2.2
+    (S.orderIsoOfFin rfl γ.val.1).property, (S.orderIsoOfFin rfl γ.val.2).property⟩
+  invFun α := collisionPairWithin S α.val α.property.1 α.property.2
   left_inv γ := by
     simpa using collisionPairWithin_collisionPairInto S γ
   right_inv α := by
     apply Subtype.ext
-    exact collisionPairInto_collisionPairWithin S α.1 α.2.1 α.2.2
+    exact collisionPairInto_collisionPairWithin S α.val α.property.1 α.property.2
 
 /-- A word touches only labels in `S` exactly when every pair in it has both
 endpoints in `S`. -/
 theorem wordSupport_subset_iff {n m : ℕ} (S : Finset (Fin n))
     (w : CollisionWord n m) :
-    wordSupport w.1 ⊆ S ↔ ∀ i : Fin m, (w.1 i).1.1 ∈ S ∧ (w.1 i).1.2 ∈ S := by
+    wordSupport w.val ⊆ S ↔ ∀ i : Fin m, (w.val i).val.1 ∈ S ∧ (w.val i).val.2 ∈ S := by
   constructor
   · intro h i
     constructor
     · apply h
-      change (w.1 i).1.1 ∈
-        Finset.univ.biUnion (fun k => {((w.1 k).1.1), ((w.1 k).1.2)})
+      change (w.val i).val.1 ∈
+        Finset.univ.biUnion (fun k => {((w.val k).val.1), ((w.val k).val.2)})
       apply Finset.mem_biUnion.mpr
       exact ⟨i, Finset.mem_univ _, by simp⟩
     · apply h
-      change (w.1 i).1.2 ∈
-        Finset.univ.biUnion (fun k => {((w.1 k).1.1), ((w.1 k).1.2)})
+      change (w.val i).val.2 ∈
+        Finset.univ.biUnion (fun k => {((w.val k).val.1), ((w.val k).val.2)})
       apply Finset.mem_biUnion.mpr
       exact ⟨i, Finset.mem_univ _, by simp⟩
   · intro h j hj
@@ -151,9 +151,9 @@ theorem wordSupport_subset_iff {n m : ℕ} (S : Finset (Fin n))
 /-- Embed each letter of a reduced collision word into the original labels. -/
 noncomputable def collisionWordInto {n m : ℕ} (S : Finset (Fin n))
     (w : CollisionWord S.card m) : CollisionWord n m := by
-  refine ⟨fun i => collisionPairInto S (w.1 i), ?_⟩
+  refine ⟨fun i => collisionPairInto S (w.val i), ?_⟩
   intro i j hij heq
-  apply w.2 i j hij
+  apply w.property i j hij
   apply (collisionPairSubsetEquiv S).injective
   apply Subtype.ext
   exact heq
@@ -162,88 +162,88 @@ noncomputable def collisionWordInto {n m : ℕ} (S : Finset (Fin n))
 selected labels. -/
 theorem collisionWordInto_support_subset {n m : ℕ} (S : Finset (Fin n))
     (w : CollisionWord S.card m) :
-    wordSupport (collisionWordInto S w).1 ⊆ S := by
+    wordSupport (collisionWordInto S w).val ⊆ S := by
   apply (wordSupport_subset_iff S (collisionWordInto S w)).2
   intro i
-  exact (collisionPairSubsetEquiv S (w.1 i)).2
+  exact (collisionPairSubsetEquiv S (w.val i)).property
 
 /-- Restrict a full collision word supported in `S` to its increasing
 enumeration. -/
 noncomputable def collisionWordWithin {n m : ℕ} (S : Finset (Fin n))
-    (w : CollisionWord n m) (hs : wordSupport w.1 ⊆ S) : CollisionWord S.card m := by
+    (w : CollisionWord n m) (hs : wordSupport w.val ⊆ S) : CollisionWord S.card m := by
   have hletters := (wordSupport_subset_iff S w).mp hs
-  refine ⟨fun i => collisionPairWithin S (w.1 i) (hletters i).1 (hletters i).2, ?_⟩
+  refine ⟨fun i => collisionPairWithin S (w.val i) (hletters i).1 (hletters i).2, ?_⟩
   intro i j hij heq
-  apply w.2 i j hij
+  apply w.property i j hij
   have hp := congrArg (collisionPairInto S) heq
-  rw [collisionPairInto_collisionPairWithin S (w.1 i) (hletters i).1 (hletters i).2,
-    collisionPairInto_collisionPairWithin S (w.1 j) (hletters j).1 (hletters j).2] at hp
+  rw [collisionPairInto_collisionPairWithin S (w.val i) (hletters i).1 (hletters i).2,
+    collisionPairInto_collisionPairWithin S (w.val j) (hletters j).1 (hletters j).2] at hp
   exact hp
 
 /-- Reduced collision words correspond exactly to full words supported in the
 selected labels. -/
 noncomputable def collisionWordSubsetEquiv {n m : ℕ} (S : Finset (Fin n)) :
-    CollisionWord S.card m ≃ {w : CollisionWord n m // wordSupport w.1 ⊆ S} where
+    CollisionWord S.card m ≃ {w : CollisionWord n m // wordSupport w.val ⊆ S} where
   toFun w := ⟨collisionWordInto S w, collisionWordInto_support_subset S w⟩
-  invFun w := collisionWordWithin S w.1 w.2
+  invFun w := collisionWordWithin S w.val w.property
   left_inv w := by
     apply Subtype.ext
     funext i
-    exact collisionPairWithin_collisionPairInto S (w.1 i)
+    exact collisionPairWithin_collisionPairInto S (w.val i)
   right_inv w := by
     apply Subtype.ext
     apply Subtype.ext
     funext i
-    exact collisionPairInto_collisionPairWithin S (w.1.1 i)
-      ((wordSupport_subset_iff S w.1).mp w.2 i).1
-      ((wordSupport_subset_iff S w.1).mp w.2 i).2
+    exact collisionPairInto_collisionPairWithin S (w.val.val i)
+      ((wordSupport_subset_iff S w.val).mp w.property i).1
+      ((wordSupport_subset_iff S w.val).mp w.property i).2
 
 /-- The active spectators of a collision are exactly the spectators of its
 relabelled pair in the selected coordinates. -/
 noncomputable def spectatorWithinEquiv {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S) :
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S) :
     Spectator (collisionPairWithin S α h₁ h₂) ≃
-      {i : Spectator α // i.1 ∈ S} := by
+      {i : Spectator α // i.val ∈ S} := by
   classical
   let e := S.orderIsoOfFin rfl
   refine
     { toFun := fun i =>
-        ⟨⟨(e i.1).1, ⟨?_, ?_⟩⟩, (e i.1).2⟩,
+        ⟨⟨(e i.val).val, ⟨?_, ?_⟩⟩, (e i.val).property⟩,
         invFun := fun i =>
-        ⟨e.symm ⟨i.1.1, i.2⟩, ⟨?_, ?_⟩⟩,
+        ⟨e.symm ⟨i.val.val, i.property⟩, ⟨?_, ?_⟩⟩,
       left_inv := ?_
       right_inv := ?_ }
   · intro h
-    apply i.2.1
+    apply i.property.1
     apply e.injective
     apply Subtype.ext
     calc
-      (e i.1).1 = α.1.1 := h
-      _ = (e (collisionPairWithin S α h₁ h₂).1.1).1 :=
+      (e i.val).val = α.val.1 := h
+      _ = (e (collisionPairWithin S α h₁ h₂).val.1).val :=
         (orderEmb_collisionPairWithin_fst S α h₁ h₂).symm
   · intro h
-    apply i.2.2
+    apply i.property.2
     apply e.injective
     apply Subtype.ext
     calc
-      (e i.1).1 = α.1.2 := h
-      _ = (e (collisionPairWithin S α h₁ h₂).1.2).1 :=
+      (e i.val).val = α.val.2 := h
+      _ = (e (collisionPairWithin S α h₁ h₂).val.2).val :=
         (orderEmb_collisionPairWithin_snd S α h₁ h₂).symm
   · intro h
-    apply i.1.2.1
+    apply i.val.property.1
     calc
-      i.1.1 = (e (e.symm ⟨i.1.1, i.2⟩)).1 := by simp
-      _ = (e (collisionPairWithin S α h₁ h₂).1.1).1 := by rw [h]
-      _ = α.1.1 := orderEmb_collisionPairWithin_fst S α h₁ h₂
+      i.val.val = (e (e.symm ⟨i.val.val, i.property⟩)).val := by simp
+      _ = (e (collisionPairWithin S α h₁ h₂).val.1).val := by rw [h]
+      _ = α.val.1 := orderEmb_collisionPairWithin_fst S α h₁ h₂
   · intro h
-    apply i.1.2.2
+    apply i.val.property.2
     calc
-      i.1.1 = (e (e.symm ⟨i.1.1, i.2⟩)).1 := by simp
-      _ = (e (collisionPairWithin S α h₁ h₂).1.2).1 := by rw [h]
-      _ = α.1.2 := orderEmb_collisionPairWithin_snd S α h₁ h₂
+      i.val.val = (e (e.symm ⟨i.val.val, i.property⟩)).val := by simp
+      _ = (e (collisionPairWithin S α h₁ h₂).val.2).val := by rw [h]
+      _ = α.val.2 := orderEmb_collisionPairWithin_snd S α h₁ h₂
   · intro i
     apply Subtype.ext
-    exact e.symm_apply_apply i.1
+    exact e.symm_apply_apply i.val
   · intro i
     apply Subtype.ext
     apply Subtype.ext
@@ -252,14 +252,14 @@ noncomputable def spectatorWithinEquiv {n : ℕ} (S : Finset (Fin n))
 /-- Spectator labels outside the selected set are exactly its complement
 coordinates. -/
 noncomputable def spectatorOutsideEquiv {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S) :
-    {i : Spectator α // i.1 ∉ S} ≃ Fin Sᶜ.card where
-  toFun i := (Sᶜ.orderIsoOfFin rfl).symm ⟨i.1.1, Finset.mem_compl.mpr i.2⟩
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S) :
+    {i : Spectator α // i.val ∉ S} ≃ Fin Sᶜ.card where
+  toFun i := (Sᶜ.orderIsoOfFin rfl).symm ⟨i.val.val, Finset.mem_compl.mpr i.property⟩
   invFun j :=
-    ⟨⟨(Sᶜ.orderIsoOfFin rfl j).1,
-        ⟨fun h => (Finset.mem_compl.mp (Sᶜ.orderIsoOfFin rfl j).2) (h.symm ▸ h₁),
-          fun h => (Finset.mem_compl.mp (Sᶜ.orderIsoOfFin rfl j).2) (h.symm ▸ h₂)⟩⟩,
-      Finset.mem_compl.mp (Sᶜ.orderIsoOfFin rfl j).2⟩
+    ⟨⟨(Sᶜ.orderIsoOfFin rfl j).val,
+        ⟨fun h => (Finset.mem_compl.mp (Sᶜ.orderIsoOfFin rfl j).property) (h.symm ▸ h₁),
+          fun h => (Finset.mem_compl.mp (Sᶜ.orderIsoOfFin rfl j).property) (h.symm ▸ h₂)⟩⟩,
+      Finset.mem_compl.mp (Sᶜ.orderIsoOfFin rfl j).property⟩
   left_inv i := by
     apply Subtype.ext
     apply Subtype.ext
@@ -271,56 +271,56 @@ noncomputable def spectatorOutsideEquiv {n : ℕ} (S : Finset (Fin n))
 
 /-- The active spectator relabelling preserves the selected label value. -/
 theorem spectatorWithinEquiv_val {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (j : Spectator (collisionPairWithin S α h₁ h₂)) :
-    (spectatorWithinEquiv S α h₁ h₂ j).1.1 = S.orderEmbOfFin rfl j.1 := by
+    (spectatorWithinEquiv S α h₁ h₂ j).val.val = S.orderEmbOfFin rfl j.val := by
   rfl
 
 /-- The external spectator relabelling preserves the complement label value. -/
 theorem spectatorOutsideEquiv_val {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (j : Fin Sᶜ.card) :
-    ((spectatorOutsideEquiv S α h₁ h₂).symm j).1.1 = Sᶜ.orderEmbOfFin rfl j := by
+    ((spectatorOutsideEquiv S α h₁ h₂).symm j).val.val = Sᶜ.orderEmbOfFin rfl j := by
   rfl
 
 /-- Partition the spectator index type into active and external labels. -/
 noncomputable def spectatorPartitionEquiv {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S) :
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S) :
     Spectator α ≃ Spectator (collisionPairWithin S α h₁ h₂) ⊕ Fin Sᶜ.card := by
   classical
-  exact (Equiv.sumCompl (fun i : Spectator α => i.1 ∈ S)).symm.trans
+  exact (Equiv.sumCompl (fun i : Spectator α => i.val ∈ S)).symm.trans
     (Equiv.sumCongr (spectatorWithinEquiv S α h₁ h₂).symm
       (spectatorOutsideEquiv S α h₁ h₂))
 
 /-- The inverse active correspondence sends a reduced spectator to its
 original selected label. -/
 theorem spectatorPartitionEquiv_symm_inl {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (j : Spectator (collisionPairWithin S α h₁ h₂)) :
     (spectatorPartitionEquiv S α h₁ h₂).symm (Sum.inl j) =
-      (spectatorWithinEquiv S α h₁ h₂ j).1 := by
+      (spectatorWithinEquiv S α h₁ h₂ j).val := by
   apply (spectatorPartitionEquiv S α h₁ h₂).injective
   rw [(spectatorPartitionEquiv S α h₁ h₂).apply_symm_apply]
-  have hm : ((spectatorWithinEquiv S α h₁ h₂ j).1).1 ∈ S :=
-    (spectatorWithinEquiv S α h₁ h₂ j).2
+  have hm : ((spectatorWithinEquiv S α h₁ h₂ j).val).val ∈ S :=
+    (spectatorWithinEquiv S α h₁ h₂ j).property
   simp [spectatorPartitionEquiv, Equiv.sumCompl, hm]
 
 /-- The inverse complement correspondence sends an external index to its
 original spectator label. -/
 theorem spectatorPartitionEquiv_symm_inr {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (j : Fin Sᶜ.card) :
     (spectatorPartitionEquiv S α h₁ h₂).symm (Sum.inr j) =
-      ((spectatorOutsideEquiv S α h₁ h₂).symm j).1 := by
+      ((spectatorOutsideEquiv S α h₁ h₂).symm j).val := by
   apply (spectatorPartitionEquiv S α h₁ h₂).injective
   rw [(spectatorPartitionEquiv S α h₁ h₂).apply_symm_apply]
-  have hm : (((spectatorOutsideEquiv S α h₁ h₂).symm j).1).1 ∉ S :=
-    ((spectatorOutsideEquiv S α h₁ h₂).symm j).2
+  have hm : (((spectatorOutsideEquiv S α h₁ h₂).symm j).val).val ∉ S :=
+    ((spectatorOutsideEquiv S α h₁ h₂).symm j).property
   simp [spectatorPartitionEquiv, Equiv.sumCompl, hm]
 
 /-- Products over all spectators split into active and external products. -/
 theorem prod_spectatorPartition {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     {M : Type*} [CommMonoid M] (f : Spectator α → M) :
     (∏ i : Spectator α, f i) =
       (∏ j : Spectator (collisionPairWithin S α h₁ h₂),
@@ -333,7 +333,7 @@ theorem prod_spectatorPartition {n : ℕ} (S : Finset (Fin n))
 /-- Split the fused spectator coordinates into the selected collision's
 spectators and the labels outside the selected set. -/
 noncomputable def spectatorCoordinateSplit {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S) :
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S) :
     (Spectator α → Plane) ≃ᵐ
       (Spectator (collisionPairWithin S α h₁ h₂) → Plane) ×
         (Fin Sᶜ.card → Plane) :=
@@ -346,7 +346,7 @@ noncomputable def spectatorCoordinateSplit {n : ℕ} (S : Finset (Fin n))
 /-- The selected spectator coordinates are evaluated at the inverse active
 index correspondence. -/
 theorem spectatorCoordinateSplit_fst_apply {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (z : Spectator α → Plane) (j : Spectator (collisionPairWithin S α h₁ h₂)) :
     (spectatorCoordinateSplit S α h₁ h₂ z).1 j =
       z ((spectatorPartitionEquiv S α h₁ h₂).symm (Sum.inl j)) := by
@@ -360,7 +360,7 @@ theorem spectatorCoordinateSplit_fst_apply {n : ℕ} (S : Finset (Fin n))
 /-- The external spectator coordinates are evaluated at the inverse
 complement-index correspondence. -/
 theorem spectatorCoordinateSplit_snd_apply {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (z : Spectator α → Plane) (j : Fin Sᶜ.card) :
     (spectatorCoordinateSplit S α h₁ h₂ z).2 j =
       z ((spectatorPartitionEquiv S α h₁ h₂).symm (Sum.inr j)) := by
@@ -373,7 +373,7 @@ theorem spectatorCoordinateSplit_snd_apply {n : ℕ} (S : Finset (Fin n))
 
 /-- The spectator coordinate split preserves the product Lebesgue measure. -/
 theorem measurePreserving_spectatorCoordinateSplit {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S) :
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S) :
     MeasurePreserving (spectatorCoordinateSplit S α h₁ h₂)
       (volume : Measure (Spectator α → Plane))
       ((volume : Measure (Spectator (collisionPairWithin S α h₁ h₂) → Plane)).prod
@@ -393,7 +393,7 @@ theorem measurePreserving_spectatorCoordinateSplit {n : ℕ} (S : Finset (Fin n)
 /-- Split a fused collision configuration into the reduced fused coordinates
 and the coordinates outside the selected set. -/
 noncomputable def fusedCoordinateSplit {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S) :
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S) :
     FusedConfiguration α ≃ᵐ
       FusedConfiguration (collisionPairWithin S α h₁ h₂) ×
         (Fin Sᶜ.card → Plane) :=
@@ -403,17 +403,17 @@ noncomputable def fusedCoordinateSplit {n : ℕ} (S : Finset (Fin n))
 
 /-- The active part of the fused split leaves its center coordinate unchanged. -/
 theorem fusedCoordinateSplit_center {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (z : FusedConfiguration α) :
     (fusedCoordinateSplit S α h₁ h₂ z).1.1 = z.1 := rfl
 
 /-- The active fused spectator coordinates are the values at their original
 selected labels. -/
 theorem fusedCoordinateSplit_active_apply {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (z : FusedConfiguration α) (j : Spectator (collisionPairWithin S α h₁ h₂)) :
     (fusedCoordinateSplit S α h₁ h₂ z).1.2 j =
-      z.2 (spectatorWithinEquiv S α h₁ h₂ j).1 := by
+      z.2 (spectatorWithinEquiv S α h₁ h₂ j).val := by
   change ((z.1, (spectatorCoordinateSplit S α h₁ h₂ z.2).1),
     (spectatorCoordinateSplit S α h₁ h₂ z.2).2).1.2 j = _
   exact spectatorCoordinateSplit_fst_apply S α h₁ h₂ z.2 j
@@ -421,17 +421,17 @@ theorem fusedCoordinateSplit_active_apply {n : ℕ} (S : Finset (Fin n))
 /-- The external fused coordinates are the values at their original
 complement labels. -/
 theorem fusedCoordinateSplit_external_apply {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (z : FusedConfiguration α) (j : Fin Sᶜ.card) :
     (fusedCoordinateSplit S α h₁ h₂ z).2 j =
-      z.2 ((spectatorOutsideEquiv S α h₁ h₂).symm j).1 := by
+      z.2 ((spectatorOutsideEquiv S α h₁ h₂).symm j).val := by
   change ((z.1, (spectatorCoordinateSplit S α h₁ h₂ z.2).1),
     (spectatorCoordinateSplit S α h₁ h₂ z.2).2).2 j = _
   exact spectatorCoordinateSplit_snd_apply S α h₁ h₂ z.2 j
 
 /-- The fused coordinate split preserves product Lebesgue measure. -/
 theorem measurePreserving_fusedCoordinateSplit {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S) :
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S) :
     MeasurePreserving (fusedCoordinateSplit S α h₁ h₂)
       (volume : Measure (FusedConfiguration α))
       ((volume : Measure (FusedConfiguration (collisionPairWithin S α h₁ h₂))).prod
@@ -450,64 +450,64 @@ theorem measurePreserving_fusedCoordinateSplit {n : ℕ} (S : Finset (Fin n))
 /-- On selected labels, a full collision embedding agrees with the reduced
 collision embedding. -/
 theorem collisionEmbedding_subset_active {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (z : FusedConfiguration α) (i : Fin S.card) :
     collisionEmbedding α z (S.orderEmbOfFin rfl i) =
       collisionEmbedding (collisionPairWithin S α h₁ h₂)
         (fusedCoordinateSplit S α h₁ h₂ z).1 i := by
   let γ := collisionPairWithin S α h₁ h₂
   let zS := (fusedCoordinateSplit S α h₁ h₂ z).1
-  by_cases hi₁ : i = γ.1.1
+  by_cases hi₁ : i = γ.val.1
   · subst i
     change collisionEmbedding α z
-        (S.orderEmbOfFin rfl (collisionPairWithin S α h₁ h₂).1.1) =
+        (S.orderEmbOfFin rfl (collisionPairWithin S α h₁ h₂).val.1) =
       collisionEmbedding (collisionPairWithin S α h₁ h₂)
         (fusedCoordinateSplit S α h₁ h₂ z).1
-        (collisionPairWithin S α h₁ h₂).1.1
+        (collisionPairWithin S α h₁ h₂).val.1
     rw [orderEmb_collisionPairWithin_fst]
     simp only [collisionEmbedding_pair_left]
     exact (fusedCoordinateSplit_center S α h₁ h₂ z).symm
-  · by_cases hi₂ : i = γ.1.2
+  · by_cases hi₂ : i = γ.val.2
     · subst i
       change collisionEmbedding α z
-          (S.orderEmbOfFin rfl (collisionPairWithin S α h₁ h₂).1.2) =
+          (S.orderEmbOfFin rfl (collisionPairWithin S α h₁ h₂).val.2) =
         collisionEmbedding (collisionPairWithin S α h₁ h₂)
           (fusedCoordinateSplit S α h₁ h₂ z).1
-          (collisionPairWithin S α h₁ h₂).1.2
+          (collisionPairWithin S α h₁ h₂).val.2
       rw [orderEmb_collisionPairWithin_snd]
       simp only [collisionEmbedding_pair_right]
       exact (fusedCoordinateSplit_center S α h₁ h₂ z).symm
     · let j : Spectator γ := ⟨i, ⟨hi₁, hi₂⟩⟩
       calc
         collisionEmbedding α z (S.orderEmbOfFin rfl i) =
-            collisionEmbedding α z (spectatorWithinEquiv S α h₁ h₂ j).1.1 := by
+            collisionEmbedding α z (spectatorWithinEquiv S α h₁ h₂ j).val.val := by
           rw [spectatorWithinEquiv_val]
-        _ = z.2 (spectatorWithinEquiv S α h₁ h₂ j).1 :=
+        _ = z.2 (spectatorWithinEquiv S α h₁ h₂ j).val :=
           collisionEmbedding_spectator_apply α z _
         _ = zS.2 j := (fusedCoordinateSplit_active_apply S α h₁ h₂ z j).symm
-        _ = collisionEmbedding γ zS j.1 :=
+        _ = collisionEmbedding γ zS j.val :=
           (collisionEmbedding_spectator_apply γ zS j).symm
 
 /-- On labels outside the selected set, a full collision embedding is exactly
 the corresponding external spectator coordinate. -/
 theorem collisionEmbedding_subset_external {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (z : FusedConfiguration α) (i : Fin Sᶜ.card) :
     collisionEmbedding α z (Sᶜ.orderEmbOfFin rfl i) =
       (fusedCoordinateSplit S α h₁ h₂ z).2 i := by
   let j := (spectatorOutsideEquiv S α h₁ h₂).symm i
   calc
     collisionEmbedding α z (Sᶜ.orderEmbOfFin rfl i) =
-        collisionEmbedding α z j.1.1 := by
+        collisionEmbedding α z j.val.val := by
       rw [spectatorOutsideEquiv_val]
-    _ = z.2 j.1 := collisionEmbedding_spectator_apply α z j.1
+    _ = z.2 j.val := collisionEmbedding_spectator_apply α z j.val
     _ = (fusedCoordinateSplit S α h₁ h₂ z).2 i :=
       (fusedCoordinateSplit_external_apply S α h₁ h₂ z i).symm
 
 /-- The incoming trace kernel factors into the reduced active collision and
 the independent external heat strands. -/
 theorem ofReal_incomingKernel_subset_factor {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     {r : ℝ} (hr : 0 < r) (z : FusedConfiguration α) (x : Configuration n) :
     ENNReal.ofReal (incomingKernel α r z x) =
       ENNReal.ofReal (incomingKernel (collisionPairWithin S α h₁ h₂) r
@@ -522,19 +522,19 @@ theorem ofReal_incomingKernel_subset_factor {n : ℕ} (S : Finset (Fin n))
   let zC := (fusedCoordinateSplit S α h₁ h₂ z).2
   let xS : Configuration S.card := fun j => x (S.orderEmbOfFin rfl j)
   have hcenter :
-      (ENNReal.ofReal (heatKernel r (z.1 - x α.1.1)) *
-        ENNReal.ofReal (heatKernel r (z.1 - x α.1.2))) =
-      (ENNReal.ofReal (heatKernel r (zS.1 - xS γ.1.1)) *
-        ENNReal.ofReal (heatKernel r (zS.1 - xS γ.1.2))) := by
+      (ENNReal.ofReal (heatKernel r (z.1 - x α.val.1)) *
+        ENNReal.ofReal (heatKernel r (z.1 - x α.val.2))) =
+      (ENNReal.ofReal (heatKernel r (zS.1 - xS γ.val.1)) *
+        ENNReal.ofReal (heatKernel r (zS.1 - xS γ.val.2))) := by
     simp [γ, zS, xS, fusedCoordinateSplit_center,
       orderEmb_collisionPairWithin_fst, orderEmb_collisionPairWithin_snd]
   have hactive :
       (∏ j : Spectator γ,
-        ENNReal.ofReal (heatKernel r (zS.2 j - xS j.1))) =
+        ENNReal.ofReal (heatKernel r (zS.2 j - xS j.val))) =
       ∏ j : Spectator γ,
         ENNReal.ofReal (heatKernel r
           (z.2 ((spectatorPartitionEquiv S α h₁ h₂).symm (Sum.inl j)) -
-            x ((spectatorPartitionEquiv S α h₁ h₂).symm (Sum.inl j)).1)) := by
+            x ((spectatorPartitionEquiv S α h₁ h₂).symm (Sum.inl j)).val)) := by
     apply Finset.prod_congr rfl
     intro j hj
     simp [γ, zS, xS, fusedCoordinateSplit_active_apply,
@@ -545,7 +545,7 @@ theorem ofReal_incomingKernel_subset_factor {n : ℕ} (S : Finset (Fin n))
       ∏ j : Fin Sᶜ.card,
         ENNReal.ofReal (heatKernel r
           (z.2 ((spectatorPartitionEquiv S α h₁ h₂).symm (Sum.inr j)) -
-            x ((spectatorPartitionEquiv S α h₁ h₂).symm (Sum.inr j)).1)) := by
+            x ((spectatorPartitionEquiv S α h₁ h₂).symm (Sum.inr j)).val)) := by
     apply Finset.prod_congr rfl
     intro j hj
     simp [zC, fusedCoordinateSplit_external_apply,
@@ -553,14 +553,14 @@ theorem ofReal_incomingKernel_subset_factor {n : ℕ} (S : Finset (Fin n))
   rw [Critical2DKPZ.DeltaBose.ofReal_incomingKernel_eq_prod α hr z x,
     Critical2DKPZ.DeltaBose.ofReal_incomingKernel_eq_prod γ hr zS xS,
     prod_spectatorPartition S α h₁ h₂
-      (fun i : Spectator α => ENNReal.ofReal (heatKernel r (z.2 i - x i.1))),
+      (fun i : Spectator α => ENNReal.ofReal (heatKernel r (z.2 i - x i.val))),
     hcenter, hactive, hexternal]
   ac_rfl
 
 /-- A collision block factors into its reduced active block and the external
 heat transition. -/
 theorem collisionKernel_subset_factor {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (θ s : ℝ) (z z' : FusedConfiguration α) :
     collisionKernel α θ s z z' =
       collisionKernel (collisionPairWithin S α h₁ h₂) θ s
@@ -604,7 +604,7 @@ theorem collisionKernel_subset_factor {n : ℕ} (S : Finset (Fin n))
 /-- The `ENNReal` collision factor splits into its active block and external
 heat transitions. -/
 theorem ofReal_collisionKernel_subset_factor {n : ℕ} (S : Finset (Fin n))
-    (α : CollisionPair n) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (α : CollisionPair n) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     {θ s : ℝ} (hs : 0 < s) (z z' : FusedConfiguration α) :
     ENNReal.ofReal (collisionKernel α θ s z z') =
       ENNReal.ofReal (collisionKernel (collisionPairWithin S α h₁ h₂) θ s
@@ -843,7 +843,7 @@ reduced diagram times the free heat kernel on the complement. -/
 theorem diagramKernel_subset_factor_of_forall₂ {n : ℕ} (S : Finset (Fin n))
     (θ : ℝ) (w : List (CollisionPair n)) (wS : List (CollisionPair S.card))
     (hRel : List.Forall₂
-      (fun α γ => ∃ h₁ : α.1.1 ∈ S, ∃ h₂ : α.1.2 ∈ S,
+      (fun α γ => ∃ h₁ : α.val.1 ∈ S, ∃ h₂ : α.val.2 ∈ S,
         γ = collisionPairWithin S α h₁ h₂) w wS) :
     ∀ {t : ℝ}, 0 < t → ∀ x y : Configuration n,
       diagramKernel θ w t x y =
@@ -925,11 +925,6 @@ theorem diagramKernel_subset_factor_of_forall₂ {n : ℕ} (S : Finset (Fin n))
             collisionEmbedding γ (fusedCoordinateSplit S α h₁ h₂ z').1 := by
         funext i
         exact collisionEmbedding_subset_active S α h₁ h₂ z' i
-      have hexternal :
-          (fun i => collisionEmbedding α z' (Sᶜ.orderEmbOfFin rfl i)) =
-            (fusedCoordinateSplit S α h₁ h₂ z').2 := by
-        funext i
-        exact collisionEmbedding_subset_external S α h₁ h₂ z' i
       rw [hactive] at h
       have hprod :
           (∏ i : Fin Sᶜ.card, ENNReal.ofReal
@@ -1067,30 +1062,30 @@ the free heat kernel on the spectator coordinates. -/
 theorem diagramWordSum_subset_factor {n m : ℕ} (S : Finset (Fin n)) (θ : ℝ)
     {t : ℝ} (ht : 0 < t) (x y : Configuration n) :
     (∑ w : CollisionWord n m,
-      if wordSupport w.1 ⊆ S then diagramKernel θ (List.ofFn w.1) t x y else 0) =
+      if wordSupport w.val ⊆ S then diagramKernel θ (List.ofFn w.val) t x y else 0) =
       (∑ w : CollisionWord S.card m,
-        diagramKernel θ (List.ofFn w.1) t
+        diagramKernel θ (List.ofFn w.val) t
           (fun i => x (S.orderEmbOfFin rfl i))
           (fun i => y (S.orderEmbOfFin rfl i))) *
         ∏ i : Fin Sᶜ.card,
           ENNReal.ofReal (heatKernel t
             (y (Sᶜ.orderEmbOfFin rfl i) - x (Sᶜ.orderEmbOfFin rfl i))) := by
   classical
-  let p : CollisionWord n m → Prop := fun w => wordSupport w.1 ⊆ S
+  let p : CollisionWord n m → Prop := fun w => wordSupport w.val ⊆ S
   let f : {w : CollisionWord n m // p w} → ℝ≥0∞ :=
-    fun w => diagramKernel θ (List.ofFn w.1.1) t x y
+    fun w => diagramKernel θ (List.ofFn w.val.val) t x y
   calc
     (∑ w : CollisionWord n m,
-        if wordSupport w.1 ⊆ S then diagramKernel θ (List.ofFn w.1) t x y else 0) =
+        if wordSupport w.val ⊆ S then diagramKernel θ (List.ofFn w.val) t x y else 0) =
       ∑ w : {w : CollisionWord n m // p w}, f w := by
         symm
         simpa [p, f] using fintype_sum_wordSubtype_eq_sum_ite p f
     _ = ∑ w : CollisionWord S.card m,
-        diagramKernel θ (List.ofFn (collisionWordInto S w).1) t x y := by
+        diagramKernel θ (List.ofFn (collisionWordInto S w).val) t x y := by
           symm
           exact (collisionWordSubsetEquiv S).sum_comp f
     _ = (∑ w : CollisionWord S.card m,
-          diagramKernel θ (List.ofFn w.1) t
+          diagramKernel θ (List.ofFn w.val) t
             (fun i => x (S.orderEmbOfFin rfl i))
             (fun i => y (S.orderEmbOfFin rfl i))) *
         ∏ i : Fin Sᶜ.card,
@@ -1101,29 +1096,29 @@ theorem diagramWordSum_subset_factor {n m : ℕ} (S : Finset (Fin n)) (θ : ℝ)
           intro w hw
           let wFull := collisionWordInto S w
           have hRel : List.Forall₂
-              (fun α γ => ∃ h₁ : α.1.1 ∈ S, ∃ h₂ : α.1.2 ∈ S,
+              (fun α γ => ∃ h₁ : α.val.1 ∈ S, ∃ h₂ : α.val.2 ∈ S,
                 γ = collisionPairWithin S α h₁ h₂)
-              (List.ofFn wFull.1) (List.ofFn w.1) := by
+              (List.ofFn wFull.val) (List.ofFn w.val) := by
             apply List.forall₂_iff_get.mpr
             refine ⟨by simp, ?_⟩
             intro i hi₁ hi₂
             have hi : i < m := by simpa using hi₁
             let j : Fin m := ⟨i, hi⟩
-            have hleft : (List.ofFn wFull.1).get ⟨i, hi₁⟩ = wFull.1 j := by
+            have hleft : (List.ofFn wFull.val).get ⟨i, hi₁⟩ = wFull.val j := by
               simp only [List.get_ofFn]
-              exact congrArg wFull.1 (Fin.ext rfl)
-            have hright : (List.ofFn w.1).get ⟨i, hi₂⟩ = w.1 j := by
+              exact congrArg wFull.val (Fin.ext rfl)
+            have hright : (List.ofFn w.val).get ⟨i, hi₂⟩ = w.val j := by
               simp only [List.get_ofFn]
-              exact congrArg w.1 (Fin.ext rfl)
+              exact congrArg w.val (Fin.ext rfl)
             rw [hleft, hright]
-            have hp := (collisionPairSubsetEquiv S (w.1 j)).2
+            have hp := (collisionPairSubsetEquiv S (w.val j)).property
             exact ⟨hp.1, hp.2,
               by
-                change w.1 j =
-                  collisionPairWithin S (collisionPairInto S (w.1 j)) _ _
-                exact (collisionPairWithin_collisionPairInto S (w.1 j)).symm⟩
+                change w.val j =
+                  collisionPairWithin S (collisionPairInto S (w.val j)) _ _
+                exact (collisionPairWithin_collisionPairInto S (w.val j)).symm⟩
           have hfactor := diagramKernel_subset_factor_of_forall₂ S θ
-            (List.ofFn wFull.1) (List.ofFn w.1) hRel ht x y
+            (List.ofFn wFull.val) (List.ofFn w.val) hRel ht x y
           simpa [wFull] using hfactor
 
 /-- The mixed moment block is the sum of all diagrams supported in its active
@@ -1139,8 +1134,8 @@ theorem momentKernel_subset_factor {n : ℕ} (S : Finset (Fin n)) (θ : ℝ)
           (y (Sᶜ.orderEmbOfFin rfl i) - x (Sᶜ.orderEmbOfFin rfl i))) =
       ENNReal.ofReal (freeKernel n t x y) +
         ∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-          if wordSupport w.1 ⊆ S then
-            diagramKernel θ (List.ofFn w.1) t x y else 0 := by
+          if wordSupport w.val ⊆ S then
+            diagramKernel θ (List.ofFn w.val) t x y else 0 := by
   classical
   let C : ℝ≥0∞ := ∏ i : Fin Sᶜ.card,
     ENNReal.ofReal (heatKernel t
@@ -1153,16 +1148,16 @@ theorem momentKernel_subset_factor {n : ℕ} (S : Finset (Fin n)) (θ : ℝ)
       (diagramKernel_nil_subset_factor S θ ht x y).symm
   have hseries :
       (∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-        if wordSupport w.1 ⊆ S then
-          diagramKernel θ (List.ofFn w.1) t x y else 0) =
+        if wordSupport w.val ⊆ S then
+          diagramKernel θ (List.ofFn w.val) t x y else 0) =
         (∑' m : ℕ, ∑ w : CollisionWord S.card (m + 1),
-          diagramKernel θ (List.ofFn w.1) t
+          diagramKernel θ (List.ofFn w.val) t
             (fun i => x (S.orderEmbOfFin rfl i))
             (fun i => y (S.orderEmbOfFin rfl i))) * C := by
     calc
       _ = ∑' m : ℕ,
           (∑ w : CollisionWord S.card (m + 1),
-            diagramKernel θ (List.ofFn w.1) t
+            diagramKernel θ (List.ofFn w.val) t
               (fun i => x (S.orderEmbOfFin rfl i))
               (fun i => y (S.orderEmbOfFin rfl i))) * C := by
             apply tsum_congr
@@ -1175,7 +1170,7 @@ theorem momentKernel_subset_factor {n : ℕ} (S : Finset (Fin n)) (θ : ℝ)
           (fun i => x (S.orderEmbOfFin rfl i))
           (fun i => y (S.orderEmbOfFin rfl i))) +
         ∑' m : ℕ, ∑ w : CollisionWord S.card (m + 1),
-          diagramKernel θ (List.ofFn w.1) t
+          diagramKernel θ (List.ofFn w.val) t
             (fun i => x (S.orderEmbOfFin rfl i))
             (fun i => y (S.orderEmbOfFin rfl i))) * C := by
           rfl

@@ -36,7 +36,7 @@ theorem tendsto_wordConsScaledSummand_sampled_of_tail_of_separated
       ∀ (yN : ℕ → Fin h → Site) (y : Configuration h),
       (∀ i, Tendsto (fun N => latticeRepresentative N (yN N i)) atTop (𝓝 (y i))) →
       (∀ i, ∀ᶠ N : ℕ in atTop, Even (yN N i 0 + yN N i 1 + (kN N : ℤ))) →
-      (∀ β ∈ w.head?, y β.1.1 ≠ y β.1.2) →
+      (∀ β ∈ w.head?, y β.val.1 ≠ y β.val.2) →
       Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (kN N) (yN N)
         (fun z => ∏ i, ψ i (z i))) atTop
         (𝓝 (∫ z : Configuration h, (∏ i, ψ i (z i)) *
@@ -47,7 +47,7 @@ theorem tendsto_wordConsScaledSummand_sampled_of_tail_of_separated
     (hx : ∀ i, Tendsto (fun N => latticeRepresentative N (xN N i)) atTop (𝓝 (x i)))
     (hphase : ∀ i, ∀ᶠ N : ℕ in atTop, Even (xN N i 0 + xN N i 1 + (nN N : ℤ)))
     (u v : FusedConfiguration α)
-    (hvsep : ∀ β ∈ w.head?, collisionEmbedding α v β.1.1 ≠ collisionEmbedding α v β.1.2) :
+    (hvsep : ∀ β ∈ w.head?, collisionEmbedding α v β.val.1 ≠ collisionEmbedding α v β.val.2) :
       Tendsto (fun N => wordConsScaledSummand N (criticalBeta ϑ N) α w (nN N)
         (wordEntranceClock N s) ⌊(N : ℝ) * r⌋₊ (xN N)
         (wordCollisionPhaseSample N (nN N - wordEntranceClock N s) α u)

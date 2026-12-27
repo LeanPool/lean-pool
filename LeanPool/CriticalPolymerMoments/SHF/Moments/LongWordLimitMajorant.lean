@@ -31,9 +31,9 @@ theorem exists_integrable_configuration_inverse_gap_majorant {h : ℕ}
     (α : CollisionPair h) (R : ℝ) (_hR : 0 ≤ R) :
     ∃ B : Configuration h → ℝ, Integrable B ∧ (∀ x, 0 ≤ B x) ∧
       ∀ x, (∀ i, ‖x i‖ ≤ R) →
-        ‖x α.1.2 - x α.1.1‖⁻¹ ≤ B x := by
+        ‖x α.val.2 - x α.val.1‖⁻¹ ≤ B x := by
   cases h with
-  | zero => exact Fin.elim0 α.1.1
+  | zero => exact Fin.elim0 α.val.1
   | succ h =>
     classical
     let K := Metric.closedBall (0 : Plane) (2 * R + 1)
@@ -60,7 +60,7 @@ theorem exists_integrable_configuration_inverse_gap_majorant {h : ℕ}
     have hFm : Measurable F := by
       exact Finset.measurable_prod _ (fun i _ =>
         (measurable_const.indicator measurableSet_closedBall).comp (measurable_pi_apply i))
-    obtain ⟨j, hj⟩ := Fin.exists_succAbove_eq (ne_of_lt α.2)
+    obtain ⟨j, hj⟩ := Fin.exists_succAbove_eq (ne_of_lt α.property)
     let H : Plane × (Fin h → Plane) → ℝ := fun p => g (p.1 - p.2 j) * F p.2
     have hHm : Measurable H :=
       (hgm.comp (measurable_fst.sub ((measurable_pi_apply j).comp measurable_snd))).mul
@@ -77,24 +77,24 @@ theorem exists_integrable_configuration_inverse_gap_majorant {h : ℕ}
           exact integral_sub_right_eq_self (fun x : Plane => ‖g x‖) (y j)
         simp_rw [he]
         exact hF.norm.const_mul _
-    let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (h + 1) => Plane) α.1.2
+    let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (h + 1) => Plane) α.val.2
     have he : MeasurePreserving e := volume_preserving_piFinSuccAbove _ _
     refine ⟨H ∘ e, (he.integrable_comp hH.aestronglyMeasurable).mpr hH, ?_, ?_⟩
     · intro x
       exact mul_nonneg (hg0 _) (Finset.prod_nonneg fun i _ =>
         Set.indicator_nonneg (fun _ _ => by norm_num) _)
     · intro x hx
-      have hgx : x α.1.2 - x α.1.1 ∈ K := by
+      have hgx : x α.val.2 - x α.val.1 ∈ K := by
         rw [Metric.mem_closedBall, dist_zero_right]
-        exact (norm_sub_le _ _).trans (by linarith only [hx α.1.2, hx α.1.1])
-      change ‖x α.1.2 - x α.1.1‖⁻¹ ≤ g (x α.1.2 - x (α.1.2.succAbove j)) *
-        ∏ i, χ (x (α.1.2.succAbove i))
+        exact (norm_sub_le _ _).trans (by linarith only [hx α.val.2, hx α.val.1])
+      change ‖x α.val.2 - x α.val.1‖⁻¹ ≤ g (x α.val.2 - x (α.val.2.succAbove j)) *
+        ∏ i, χ (x (α.val.2.succAbove i))
       rw [hj]
-      have hf : (∏ i : Fin h, χ (x (α.1.2.succAbove i))) = 1 := by
+      have hf : (∏ i : Fin h, χ (x (α.val.2.succAbove i))) = 1 := by
         apply Finset.prod_eq_one
         intro i hi
         exact Set.indicator_of_mem (by simpa only [Metric.mem_closedBall, dist_zero_right]
-          using (hx (α.1.2.succAbove i))) _
+          using (hx (α.val.2.succAbove i))) _
       rw [hf, mul_one]
       exact le_of_eq (Set.indicator_of_mem hgx (fun y : Plane => ‖y‖⁻¹)).symm
 

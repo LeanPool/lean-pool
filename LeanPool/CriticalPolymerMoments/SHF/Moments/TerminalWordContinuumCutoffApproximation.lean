@@ -188,7 +188,7 @@ theorem exists_wordCons_continuum_cutoff_approximation
       (∀ p, 0 ≤ χ₀ p ∧ χ₀ p ≤ 1) ∧
       (∃ R δ : ℝ, 0 ≤ R ∧ 0 < δ ∧ ∀ p, χ₀ p ≠ 0 →
         ‖p‖ ≤ R ∧ ∀ β ∈ w.head?,
-          δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖) ∧
+          δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖) ∧
       ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ χ : C_c(FusedConfiguration α × FusedConfiguration α, ℝ),
         (∀ p, χ₀ p ≤ χ p ∧ χ p ≤ 1) →
         let η : ℝ := 1 / ((n : ℝ) + 1)

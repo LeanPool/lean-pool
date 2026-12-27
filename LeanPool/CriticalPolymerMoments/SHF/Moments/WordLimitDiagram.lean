@@ -42,12 +42,12 @@ theorem diagramKernel_single_eq (θ : ℝ) {h : ℕ} (α : CollisionPair h) (t :
     (x y : Configuration h) :
     diagramKernel θ [α] t x y =
       diagramKernel θ [pairTwo] t (pairRestrict α x) (pairRestrict α y) *
-        ∏ i : Spectator α, ENNReal.ofReal (heatKernel t (y i.1 - x i.1)) := by
+        ∏ i : Spectator α, ENNReal.ofReal (heatKernel t (y i.val - x i.val)) := by
   classical
-  let S : Finset (Fin h) := {α.1.1, α.1.2}
-  have hfst : α.1.1 ∈ S := by simp [S]
-  have hsnd : α.1.2 ∈ S := by simp [S]
-  have hcard : S.card = 2 := by simp [S, ne_of_lt α.2]
+  let S : Finset (Fin h) := {α.val.1, α.val.2}
+  have hfst : α.val.1 ∈ S := by simp [S]
+  have hsnd : α.val.2 ∈ S := by simp [S]
+  have hcard : S.card = 2 := by simp [S, ne_of_lt α.property]
   let γ : CollisionPair S.card := hcard.symm ▸ pairTwo
   have hγ : γ = Critical2DKPZ.SHF.Tsai.collisionPairWithin S α hfst hsnd := by
     have hsub : Subsingleton (CollisionPair S.card) := by
@@ -55,22 +55,22 @@ theorem diagramKernel_single_eq (θ : ℝ) {h : ℕ} (α : CollisionPair h) (t :
       infer_instance
     exact hsub.elim _ _
   have hRel : List.Forall₂
-      (fun β γ' => ∃ h₁ : β.1.1 ∈ S, ∃ h₂ : β.1.2 ∈ S,
+      (fun β γ' => ∃ h₁ : β.val.1 ∈ S, ∃ h₂ : β.val.2 ∈ S,
         γ' = Critical2DKPZ.SHF.Tsai.collisionPairWithin S β h₁ h₂)
       [α] [γ] :=
     List.Forall₂.cons ⟨hfst, hsnd, hγ⟩ List.Forall₂.nil
-  have hmap : (fun j : Fin 2 => if j = 0 then α.1.1 else α.1.2) =
+  have hmap : (fun j : Fin 2 => if j = 0 then α.val.1 else α.val.2) =
       S.orderEmbOfFin hcard := by
     apply Finset.orderEmbOfFin_unique hcard
     · intro j
       fin_cases j <;> simp [S]
     · intro i j hij
-      fin_cases i <;> fin_cases j <;> simp_all [α.2]
-  have hspectOut (i : Spectator α) : i.1 ∉ S := by
-    simp [S, i.2.1, i.2.2]
-  let e₁ : Spectator α ≃ {i : Spectator α // i.1 ∉ S} :=
+      fin_cases i <;> fin_cases j <;> simp_all [α.property]
+  have hspectOut (i : Spectator α) : i.val ∉ S := by
+    simp [S, i.property.1, i.property.2]
+  let e₁ : Spectator α ≃ {i : Spectator α // i.val ∉ S} :=
     { toFun := fun i => ⟨i, hspectOut i⟩
-      invFun := fun i => i.1
+      invFun := fun i => i.val
       left_inv := fun _ => rfl
       right_inv := fun i => by apply Subtype.ext; rfl }
   let e := e₁.trans (Critical2DKPZ.SHF.Tsai.spectatorOutsideEquiv S α hfst hsnd)
@@ -89,12 +89,12 @@ theorem diagramKernel_single_eq (θ : ℝ) {h : ℕ} (α : CollisionPair h) (t :
         _ = _ := by
           rw [← hmap]
           have hx :
-              (fun i : Fin 2 => x (if i = 0 then α.1.1 else α.1.2)) =
+              (fun i : Fin 2 => x (if i = 0 then α.val.1 else α.val.2)) =
                 pairRestrict α x := by
             funext i
             fin_cases i <;> simp [pairRestrict]
           have hy :
-              (fun i : Fin 2 => y (if i = 0 then α.1.1 else α.1.2)) =
+              (fun i : Fin 2 => y (if i = 0 then α.val.1 else α.val.2)) =
                 pairRestrict α y := by
             funext i
             fin_cases i <;> simp [pairRestrict]
@@ -104,17 +104,17 @@ theorem diagramKernel_single_eq (θ : ℝ) {h : ℕ} (α : CollisionPair h) (t :
           ENNReal.ofReal (heatKernel t
             (y (Sᶜ.orderEmbOfFin rfl j) - x (Sᶜ.orderEmbOfFin rfl j)))) =
           ∏ i : Spectator α,
-            ENNReal.ofReal (heatKernel t (y i.1 - x i.1)) := by
+            ENNReal.ofReal (heatKernel t (y i.val - x i.val)) := by
       let f : Fin Sᶜ.card → ℝ≥0∞ := fun j =>
         ENNReal.ofReal (heatKernel t
           (y (Sᶜ.orderEmbOfFin rfl j) - x (Sᶜ.orderEmbOfFin rfl j)))
-      have heval (i : Spectator α) : Sᶜ.orderEmbOfFin rfl (e i) = i.1 := by
+      have heval (i : Spectator α) : Sᶜ.orderEmbOfFin rfl (e i) = i.val := by
         dsimp [e, e₁, Critical2DKPZ.SHF.Tsai.spectatorOutsideEquiv]
         change ((Sᶜ.orderIsoOfFin rfl)
           ((Sᶜ.orderIsoOfFin rfl).symm
-            ⟨i.1, Finset.mem_compl.mpr (hspectOut i)⟩)).1 = i.1
+            ⟨i.val, Finset.mem_compl.mpr (hspectOut i)⟩)).val = i.val
         exact congrArg Subtype.val ((Sᶜ.orderIsoOfFin rfl).apply_symm_apply
-          ⟨i.1, Finset.mem_compl.mpr (hspectOut i)⟩)
+          ⟨i.val, Finset.mem_compl.mpr (hspectOut i)⟩)
       calc
         _ = ∏ i : Spectator α, f (e i) :=
           (Equiv.prod_comp e f).symm

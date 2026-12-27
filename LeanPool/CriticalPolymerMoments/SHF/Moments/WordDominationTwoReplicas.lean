@@ -35,7 +35,7 @@ theorem testedBlockWord_geometric_le_two_replicas (ϑ : ℝ) {τ T : ℝ}
     ∃ C ρ : ℝ, 0 ≤ C ∧ 0 ≤ ρ ∧ ρ < 1 ∧
       ∀ᶠ N : ℕ in atTop, ∀ s t : ℝ, 0 ≤ s → τ ≤ t - s → t ≤ T →
         ∀ m : ℕ, ∑ w : CollisionWord 2 m,
-          |testedBlockWord ϑ N s t φ (List.ofFn w.1)| ≤ C * ρ ^ m := by
+          |testedBlockWord ϑ N s t φ (List.ofFn w.val)| ≤ C * ρ ^ m := by
   obtain ⟨B, hB, hN⟩ := eventually_integral_compactAbs_pairing_product_le
     ϑ (φ 0) (φ 1) hτ
   let ψ : Fin 2 → C_c(Plane × Plane, ℝ) := fun i => compactAbs (φ i)
@@ -45,7 +45,7 @@ theorem testedBlockWord_geometric_le_two_replicas (ϑ : ℝ) {τ T : ℝ}
   intro s t hs hτst ht m
   let F : ℕ → ℝ := fun m =>
     ∑ w : CollisionWord 2 m,
-      testedBlockWord ϑ N s t ψ (List.ofFn w.1)
+      testedBlockWord ϑ N s t ψ (List.ofFn w.val)
   let X : Fin 2 → Disorder → ℝ := fun i ω =>
     ∫ p : Plane × Plane, ψ i p * rescaledP2P ϑ N s t p ω ∂volume
   have hPairBound : ∫ ω, X 0 ω * X 1 ω ∂disorderLaw ≤ B := by
@@ -79,7 +79,7 @@ theorem testedBlockWord_geometric_le_two_replicas (ϑ : ℝ) {τ T : ℝ}
     apply Finset.sum_nonneg
     intro w hw
     exact testedBlockWord_nonneg ϑ N s t ψ
-      (fun i p => by change 0 ≤ |φ i p|; positivity) (List.ofFn w.1)
+      (fun i p => by change 0 ≤ |φ i p|; positivity) (List.ofFn w.val)
   have htotal : F 0 + F 1 ≤ B := by
     rw [← hid']
     exact hPairBound
@@ -87,11 +87,11 @@ theorem testedBlockWord_geometric_le_two_replicas (ϑ : ℝ) {τ T : ℝ}
   have hF1 : F 1 ≤ B := by linarith [hFnonneg 0]
   have htest (m : ℕ) :
       (∑ w : CollisionWord 2 m,
-        |testedBlockWord ϑ N s t φ (List.ofFn w.1)|) ≤ F m := by
+        |testedBlockWord ϑ N s t φ (List.ofFn w.val)|) ≤ F m := by
     dsimp [F]
     apply Finset.sum_le_sum
     intro w hw
-    exact abs_testedBlockWord_le_abs_testedBlockWord ϑ N s t φ (List.ofFn w.1)
+    exact abs_testedBlockWord_le_abs_testedBlockWord ϑ N s t φ (List.ofFn w.val)
   by_cases hm0 : m = 0
   · subst m
     calc
@@ -108,7 +108,7 @@ theorem testedBlockWord_geometric_le_two_replicas (ϑ : ℝ) {τ T : ℝ}
     · have hm2 : 2 ≤ m := by omega
       have hzero :
           (∑ w : CollisionWord 2 m,
-            |testedBlockWord ϑ N s t φ (List.ofFn w.1)|) = 0 := by
+            |testedBlockWord ϑ N s t φ (List.ofFn w.val)|) = 0 := by
         exact collisionWord_sum_eq_zero_of_h_le_two_of_two_le_length
           (h := 2) (m := m) (by omega) hm2 _
       rw [hzero]
@@ -120,7 +120,7 @@ theorem testedBlockWord_geometric_le_of_h_le_two (ϑ : ℝ) {h : ℕ} (hh : h �
     ∃ C ρ : ℝ, 0 ≤ C ∧ 0 ≤ ρ ∧ ρ < 1 ∧
       ∀ᶠ N : ℕ in atTop, ∀ s t : ℝ, 0 ≤ s → τ ≤ t - s → t ≤ T →
         ∀ m : ℕ, ∑ w : CollisionWord h m,
-          |testedBlockWord ϑ N s t φ (List.ofFn w.1)| ≤ C * ρ ^ m := by
+          |testedBlockWord ϑ N s t φ (List.ofFn w.val)| ≤ C * ρ ^ m := by
   have hcases : h = 0 ∨ h = 1 ∨ h = 2 := by omega
   rcases hcases with rfl | rfl | rfl
   · exact testedBlockWord_geometric_le_zero_replicas ϑ hτ φ

@@ -28,22 +28,22 @@ namespace Critical2DKPZ.SHF.Moments
 private def wordLimitPairSpectatorIndexEquiv {h : ℕ} (α : CollisionPair h) :
     Fin 2 ⊕ Spectator α ≃ Fin h where
   toFun
-    | Sum.inl j => if j = 0 then α.1.1 else α.1.2
-    | Sum.inr i => i.1
+    | Sum.inl j => if j = 0 then α.val.1 else α.val.2
+    | Sum.inr i => i.val
   invFun i :=
-    if h₀ : i = α.1.1 then Sum.inl 0
-    else if h₁ : i = α.1.2 then Sum.inl 1
+    if h₀ : i = α.val.1 then Sum.inl 0
+    else if h₁ : i = α.val.2 then Sum.inl 1
     else Sum.inr ⟨i, h₀, h₁⟩
   left_inv := by
     rintro (j | i)
-    · have h21 : α.1.2 ≠ α.1.1 := ne_of_gt α.2
+    · have h21 : α.val.2 ≠ α.val.1 := ne_of_gt α.property
       fin_cases j <;> simp [h21]
-    · simp [i.2.1, i.2.2]
+    · simp [i.property.1, i.property.2]
   right_inv i := by
-    by_cases h₀ : i = α.1.1
+    by_cases h₀ : i = α.val.1
     · simp [h₀]
-    · by_cases h₁ : i = α.1.2
-      · have h21 : α.1.2 ≠ α.1.1 := ne_of_gt α.2
+    · by_cases h₁ : i = α.val.2
+      · have h21 : α.val.2 ≠ α.val.1 := ne_of_gt α.property
         simp [h₁, h21]
       · simp [h₀, h₁]
 
@@ -56,7 +56,7 @@ private noncomputable def wordLimitPairSpectatorConfigEquiv {h : ℕ} (α : Coll
 private theorem wordLimitPairSpectatorConfigEquiv_apply {h : ℕ} (α : CollisionPair h)
     (x : Configuration h) :
     wordLimitPairSpectatorConfigEquiv α x =
-      (pairRestrict α x, fun i : Spectator α => x i.1) := by
+      (pairRestrict α x, fun i : Spectator α => x i.val) := by
   classical
   let e := wordLimitPairSpectatorIndexEquiv α
   change MeasurableEquiv.sumPiEquivProdPi
@@ -154,14 +154,14 @@ private theorem wordLimit_single_diagram_integral_factorization (ϑ : ℝ) {h : 
         (∏ j, (pairRestrict α φ) j (p j, q j)) *
           (diagramKernel (ϑ - Real.eulerMascheroniConstant) [pairTwo] (t - s) p q).toReal) *
         ∏ i : Spectator α, ∫ p : Plane × Plane,
-          φ i.1 p * heatKernel (t - s) (p.2 - p.1) := by
+          φ i.val p * heatKernel (t - s) (p.2 - p.1) := by
   classical
   let θ := ϑ - Real.eulerMascheroniConstant
   let τ := t - s
   let A : Configuration 2 → Configuration 2 → ℝ := fun p q =>
     (∏ j, (pairRestrict α φ) j (p j, q j)) * (diagramKernel θ [pairTwo] τ p q).toReal
   let B : (Spectator α → Plane) → (Spectator α → Plane) → ℝ := fun z w =>
-    ∏ i : Spectator α, φ i.1 (z i, w i) * heatKernel τ (w i - z i)
+    ∏ i : Spectator α, φ i.val (z i, w i) * heatKernel τ (w i - z i)
   have hsplit (x y : Configuration h) :
       (∏ i, φ i (x i, y i)) * (diagramKernel θ [α] τ x y).toReal =
         A (wordLimitPairSpectatorConfigEquiv α x).1 (wordLimitPairSpectatorConfigEquiv α y).1 *
@@ -171,28 +171,28 @@ private theorem wordLimit_single_diagram_integral_factorization (ϑ : ℝ) {h : 
       diagramKernel_single_eq]
     rw [ENNReal.toReal_mul]
     have htoReal (i : Spectator α) :
-        (ENNReal.ofReal (heatKernel τ (y i.1 - x i.1))).toReal =
-          heatKernel τ (y i.1 - x i.1) :=
+        (ENNReal.ofReal (heatKernel τ (y i.val - x i.val))).toReal =
+          heatKernel τ (y i.val - x i.val) :=
       ENNReal.toReal_ofReal (heatKernel_nonneg (sub_nonneg.mpr hst.le) _)
     have htest :
         (∏ i : Fin h, φ i (x i, y i)) =
           (∏ j : Fin 2,
             (pairRestrict α φ) j (pairRestrict α x j, pairRestrict α y j)) *
-            ∏ i : Spectator α, φ i.1 (x i.1, y i.1) := by
+            ∏ i : Spectator α, φ i.val (x i.val, y i.val) := by
       calc
         _ = (∏ j : Fin 2,
-              φ (if j = 0 then α.1.1 else α.1.2)
-                (x (if j = 0 then α.1.1 else α.1.2),
-                  y (if j = 0 then α.1.1 else α.1.2))) *
-              ∏ i : Spectator α, φ i.1 (x i.1, y i.1) :=
+              φ (if j = 0 then α.val.1 else α.val.2)
+                (x (if j = 0 then α.val.1 else α.val.2),
+                  y (if j = 0 then α.val.1 else α.val.2))) *
+              ∏ i : Spectator α, φ i.val (x i.val, y i.val) :=
           wordLimit_prod_pair_spectators α (fun i => φ i (x i, y i))
         _ = _ := by
           congr 1
     have hspec :
-        (∏ i : Spectator α, φ i.1 (x i.1, y i.1)) *
-          ∏ i : Spectator α, heatKernel τ (y i.1 - x i.1) =
+        (∏ i : Spectator α, φ i.val (x i.val, y i.val)) *
+          ∏ i : Spectator α, heatKernel τ (y i.val - x i.val) =
         ∏ i : Spectator α,
-          φ i.1 (x i.1, y i.1) * heatKernel τ (y i.1 - x i.1) := by
+          φ i.val (x i.val, y i.val) * heatKernel τ (y i.val - x i.val) := by
       rw [← Finset.prod_mul_distrib]
     simp only [A, B, htoReal, ENNReal.toReal_prod]
     rw [htest, ← hspec]
@@ -201,27 +201,27 @@ private theorem wordLimit_single_diagram_integral_factorization (ϑ : ℝ) {h : 
       (∫ y : Configuration h,
         (∏ i, φ i (x i, y i)) * (diagramKernel θ [α] τ x y).toReal) =
       (∫ q : Configuration 2, A (pairRestrict α x) q) *
-        ∫ w : Spectator α → Plane, B (fun i => x i.1) w := by
+        ∫ w : Spectator α → Plane, B (fun i => x i.val) w := by
     calc
       _ = ∫ q : Configuration 2 × (Spectator α → Plane),
-          A (pairRestrict α x) q.1 * B (fun i => x i.1) q.2 := by
+          A (pairRestrict α x) q.1 * B (fun i => x i.val) q.2 := by
         calc
           _ = ∫ y : Configuration h,
               A (pairRestrict α x) (wordLimitPairSpectatorConfigEquiv α y).1 *
-                B (fun i => x i.1) (wordLimitPairSpectatorConfigEquiv α y).2 := by
+                B (fun i => x i.val) (wordLimitPairSpectatorConfigEquiv α y).2 := by
               apply integral_congr_ae
               exact Filter.Eventually.of_forall fun y => by
                 simpa only [wordLimitPairSpectatorConfigEquiv_apply] using hsplit x y
           _ = _ :=
             (measurePreserving_wordLimitPairSpectatorConfigEquiv α).integral_comp'
-              (fun q => A (pairRestrict α x) q.1 * B (fun i => x i.1) q.2)
+              (fun q => A (pairRestrict α x) q.1 * B (fun i => x i.val) q.2)
       _ = _ := by
         exact integral_prod_mul (fun q => A (pairRestrict α x) q)
-          (fun w => B (fun i => x i.1) w)
+          (fun w => B (fun i => x i.val) w)
   calc
     _ = ∫ x : Configuration h,
           ((∫ q : Configuration 2, A (pairRestrict α x) q) *
-            ∫ w : Spectator α → Plane, B (fun i => x i.1) w) := by
+            ∫ w : Spectator α → Plane, B (fun i => x i.val) w) := by
       apply integral_congr_ae
       exact Filter.Eventually.of_forall hinner
     _ = (∫ p : Configuration 2, ∫ q : Configuration 2, A p q) *
@@ -247,25 +247,25 @@ private theorem wordLimit_single_diagram_integral_factorization (ϑ : ℝ) {h : 
       dsimp [A, B, θ, τ]
       have hInner (z : Spectator α → Plane) :
           (∫ w : Spectator α → Plane,
-            ∏ i : Spectator α, φ i.1 (z i, w i) *
+            ∏ i : Spectator α, φ i.val (z i, w i) *
               heatKernel (t - s) (w i - z i)) =
             ∏ i : Spectator α, ∫ w : Plane,
-              φ i.1 (z i, w) * heatKernel (t - s) (w - z i) :=
+              φ i.val (z i, w) * heatKernel (t - s) (w - z i) :=
         integral_fintype_prod_volume_eq_prod
-          (fun (i : Spectator α) w => φ i.1 (z i, w) * heatKernel (t - s) (w - z i))
+          (fun (i : Spectator α) w => φ i.val (z i, w) * heatKernel (t - s) (w - z i))
       have hOuter :
           (∫ z : Spectator α → Plane,
             ∏ i : Spectator α, ∫ w : Plane,
-              φ i.1 (z i, w) * heatKernel (t - s) (w - z i)) =
+              φ i.val (z i, w) * heatKernel (t - s) (w - z i)) =
             ∏ i : Spectator α, ∫ z : Plane, ∫ w : Plane,
-              φ i.1 (z, w) * heatKernel (t - s) (w - z) :=
+              φ i.val (z, w) * heatKernel (t - s) (w - z) :=
         integral_fintype_prod_volume_eq_prod
           (fun (i : Spectator α) z => ∫ w : Plane,
-            φ i.1 (z, w) * heatKernel (t - s) (w - z))
+            φ i.val (z, w) * heatKernel (t - s) (w - z))
       rw [show (∫ z : Spectator α → Plane, ∫ w : Spectator α → Plane,
-          ∏ i : Spectator α, φ i.1 (z i, w i) * heatKernel (t - s) (w i - z i)) =
+          ∏ i : Spectator α, φ i.val (z i, w i) * heatKernel (t - s) (w i - z i)) =
           ∫ z : Spectator α → Plane, ∏ i : Spectator α, ∫ w : Plane,
-            φ i.1 (z i, w) * heatKernel (t - s) (w - z i) from by
+            φ i.val (z i, w) * heatKernel (t - s) (w - z i) from by
             apply integral_congr_ae
             exact Filter.Eventually.of_forall hInner]
       rw [hOuter]
@@ -275,7 +275,7 @@ private theorem wordLimit_single_diagram_integral_factorization (ϑ : ℝ) {h : 
             (diagramKernel (ϑ - Real.eulerMascheroniConstant) [pairTwo] (t - s) p q).toReal) * r)
       apply Finset.prod_congr rfl
       intro (i : Spectator α) hi
-      exact wordLimit_planePair_integral (φ i.1)
+      exact wordLimit_planePair_integral (φ i.val)
 
 /-- Every one-letter tested word at arbitrary replica count converges when the two-particle limit
 holds. -/
@@ -290,13 +290,13 @@ theorem testedBlockWord_tendsto_single_of (ϑ : ℝ) (hP : PairTwoWordLimit ϑ) 
   have hpair := hP hs hst sN tN hsN htN hsN0 (pairRestrict α φ)
   have hfree (i : Spectator α) :=
     testedBlockWord_tendsto_nil ϑ hs hst sN tN hsN htN hsN0
-      (fun _ : Fin 1 => φ i.1)
+      (fun _ : Fin 1 => φ i.val)
   have hfreeProd : Tendsto
       (fun N => ∏ i : Spectator α,
-        testedBlockWord ϑ N (sN N) (tN N) (fun _ : Fin 1 => φ i.1) []) atTop
+        testedBlockWord ϑ N (sN N) (tN N) (fun _ : Fin 1 => φ i.val) []) atTop
       (𝓝 (∏ i : Spectator α,
         ∫ x : Configuration 1, ∫ y : Configuration 1,
-          (∏ _ : Fin 1, φ i.1 (x 0, y 0)) *
+          (∏ _ : Fin 1, φ i.val (x 0, y 0)) *
             (diagramKernel (ϑ - Real.eulerMascheroniConstant) [] (t - s) x y).toReal)) := by
     exact tendsto_finsetProd Finset.univ (fun i hi => hfree i)
   have htarget :
@@ -308,7 +308,7 @@ theorem testedBlockWord_tendsto_single_of (ϑ : ℝ) (hP : PairTwoWordLimit ϑ) 
             (diagramKernel (ϑ - Real.eulerMascheroniConstant) [pairTwo] (t - s) x y).toReal) *
           ∏ i : Spectator α,
             ∫ x : Configuration 1, ∫ y : Configuration 1,
-              (∏ _ : Fin 1, φ i.1 (x 0, y 0)) *
+              (∏ _ : Fin 1, φ i.val (x 0, y 0)) *
                 (diagramKernel (ϑ - Real.eulerMascheroniConstant) [] (t - s) x y).toReal := by
     rw [wordLimit_single_diagram_integral_factorization ϑ α hst φ]
     apply congrArg (fun r : ℝ =>
@@ -318,12 +318,12 @@ theorem testedBlockWord_tendsto_single_of (ϑ : ℝ) (hP : PairTwoWordLimit ϑ) 
     apply Finset.prod_congr rfl
     intro (i : Spectator α) hi
     exact (wordLimit_freeTest_integral (ϑ - Real.eulerMascheroniConstant)
-      (sub_pos.mpr hst) (φ i.1)).symm
+      (sub_pos.mpr hst) (φ i.val)).symm
   rw [htarget]
   have hseq : ∀ N, testedBlockWord ϑ N (sN N) (tN N) φ [α] =
       testedBlockWord ϑ N (sN N) (tN N) (pairRestrict α φ) [pairTwo] *
         ∏ i : Spectator α,
-          testedBlockWord ϑ N (sN N) (tN N) (fun _ : Fin 1 => φ i.1) [] := by
+          testedBlockWord ϑ N (sN N) (tN N) (fun _ : Fin 1 => φ i.val) [] := by
     intro N
     exact testedBlockWord_single_eq ϑ N (sN N) (tN N) α φ
   have hmul := hpair.mul hfreeProd

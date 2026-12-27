@@ -63,7 +63,7 @@ theorem wordFirstLetter_spatial_cutoff_small_of_potentialDomination
       (∀ p, 0 ≤ χ p ∧ χ p ≤ 1) ∧
       (∃ R δ : ℝ, 0 ≤ R ∧ 0 < δ ∧ ∀ p, χ p ≠ 0 →
         ‖p‖ ≤ R ∧ ∀ β ∈ w.head?,
-          δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖) ∧
+          δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖) ∧
       ∀ᶠ N : ℕ in atTop,
         |∑ s ∈ Finset.Icc 1 (nN N), ∑ r ∈ Finset.range (nN N - s + 1),
           if η * N ≤ (s : ℝ) ∧ η * N ≤ (r : ℝ) ∧
@@ -72,10 +72,10 @@ theorem wordFirstLetter_spatial_cutoff_small_of_potentialDomination
               (((∏ i, srwKernel s (u i - xN N i)) *
                 collisionWordUndampedPairRunFactor (criticalBeta ϑ N) α r u v) *
                 wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (nN N - s - r) v Ψ) *
-              (1 - χ ((latticeRepresentative N (u α.1.1),
-                         fun i : Spectator α => latticeRepresentative N (u i.1)),
-                       (latticeRepresentative N (v α.1.1),
-                         fun i : Spectator α => latticeRepresentative N (v i.1))))
+              (1 - χ ((latticeRepresentative N (u α.val.1),
+                         fun i : Spectator α => latticeRepresentative N (u i.val)),
+                       (latticeRepresentative N (v α.val.1),
+                         fun i : Spectator α => latticeRepresentative N (v i.val))))
           else 0| ≤ ε := by
   intro ε hε
   obtain ⟨B, hB, hB0, hmajor⟩ := exists_integrable_majorant_wordConsScaledSummand_interior
@@ -97,10 +97,10 @@ theorem wordFirstLetter_spatial_cutoff_small_of_potentialDomination
         (((∏ i, srwKernel s (u i - xN N i)) *
           collisionWordUndampedPairRunFactor (criticalBeta ϑ N) α r u v) *
           wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (nN N - s - r) v Ψ) *
-        (1 - χ ((latticeRepresentative N (u α.1.1),
-          fun i : Spectator α => latticeRepresentative N (u i.1)),
-          (latticeRepresentative N (v α.1.1),
-          fun i : Spectator α => latticeRepresentative N (v i.1))))
+        (1 - χ ((latticeRepresentative N (u α.val.1),
+          fun i : Spectator α => latticeRepresentative N (u i.val)),
+          (latticeRepresentative N (v α.val.1),
+          fun i : Spectator α => latticeRepresentative N (v i.val))))
     else 0
   change |∑ s ∈ Finset.Icc 1 (nN N), ∑ r ∈ Finset.range (nN N - s + 1), F s r| ≤ ε
   have hF (s : ℕ) (hs : s ∈ Finset.Icc 1 (nN N))

@@ -24,9 +24,9 @@ namespace Critical2DKPZ.SHF.Tsai
 
 /-- Prepending a pair preserves admissibility when it differs from the old first pair. -/
 def collisionWordCons {n m : ℕ} (α : CollisionPair n) (w : CollisionWord n m)
-    (hfirst : ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ α) :
+    (hfirst : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ α) :
     CollisionWord n (m + 1) := by
-  refine ⟨Fin.cons α w.1, ?_⟩
+  refine ⟨Fin.cons α w.val, ?_⟩
   intro i j hij
   cases i using Fin.cases with
   | zero =>
@@ -37,7 +37,7 @@ def collisionWordCons {n m : ℕ} (α : CollisionPair n) (w : CollisionWord n m)
           have hm : 0 < m := by have := j.isLt; omega
           have hj0 : j = (⟨0, hm⟩ : Fin m) := Fin.ext (by simpa using hjval)
           subst j
-          change α ≠ w.1 (⟨0, hm⟩ : Fin m)
+          change α ≠ w.val (⟨0, hm⟩ : Fin m)
           exact (hfirst hm).symm
   | succ i =>
       cases j using Fin.cases with
@@ -45,20 +45,20 @@ def collisionWordCons {n m : ℕ} (α : CollisionPair n) (w : CollisionWord n m)
       | succ j =>
           have hij' : i.val + 1 = j.val := by
             simpa [Fin.val_succ] using hij
-          exact w.2 i j hij'
+          exact w.property i j hij'
 
 /-- Removing the first letter of an admissible word leaves an admissible word. -/
 def collisionWordDropHead {n m : ℕ} (w : CollisionWord n (m + 1)) : CollisionWord n m :=
-  ⟨fun i => w.1 i.succ, by
+  ⟨fun i => w.val i.succ, by
     intro i j hij
-    apply w.2 i.succ j.succ
+    apply w.property i.succ j.succ
     simpa [Fin.val_succ] using hij⟩
 
 /-- Split a collision word into its first two letters and its continuation. -/
 noncomputable def collisionWordSplit₂ (n m : ℕ) :
     CollisionWord n (m + 2) ≃
       Σ α : CollisionPair n, Σ β : CollisionPair n,
-        {w : CollisionWord n m // α ≠ β ∧ ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β} := by
+        {w : CollisionWord n m // α ≠ β ∧ ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β} := by
   classical
   refine
     { toFun := ?_
@@ -68,16 +68,16 @@ noncomputable def collisionWordSplit₂ (n m : ℕ) :
   · intro w
     let v := collisionWordDropHead w
     let r := collisionWordDropHead v
-    refine ⟨w.1 ⟨0, by omega⟩, v.1 ⟨0, by omega⟩, r, ?_, ?_⟩
-    · have h := w.2 ⟨0, by omega⟩ ⟨1, by omega⟩ (by simp)
+    refine ⟨w.val ⟨0, by omega⟩, v.val ⟨0, by omega⟩, r, ?_, ?_⟩
+    · have h := w.property ⟨0, by omega⟩ ⟨1, by omega⟩ (by simp)
       exact h
     · intro h
-      have hadj := v.2 ⟨0, by omega⟩ (Fin.succ ⟨0, h⟩) (by simp)
-      change v.1 (Fin.succ ⟨0, h⟩) ≠ v.1 ⟨0, by omega⟩
+      have hadj := v.property ⟨0, by omega⟩ (Fin.succ ⟨0, h⟩) (by simp)
+      change v.val (Fin.succ ⟨0, h⟩) ≠ v.val ⟨0, by omega⟩
       exact hadj.symm
   · rintro ⟨α, β, ⟨w, hαβ, hfirst⟩⟩
     have htail : ∀ h : 0 < m + 1,
-        (collisionWordCons β w hfirst).1 ⟨0, h⟩ ≠ α := by
+        (collisionWordCons β w hfirst).val ⟨0, h⟩ ≠ α := by
       intro h
       change β ≠ α
       exact hαβ.symm
@@ -102,11 +102,11 @@ noncomputable def collisionWordSplit₂ (n m : ℕ) :
 
 /-- Reindex a fixed long-word sum by its first two collision letters. -/
 theorem diagramWordSum_eq_split {n : ℕ} (θ t : ℝ) (x y : Configuration n) (m : ℕ) :
-    (∑ w : CollisionWord n (m + 2), diagramKernel θ (List.ofFn w.1) t x y) =
+    (∑ w : CollisionWord n (m + 2), diagramKernel θ (List.ofFn w.val) t x y) =
       ∑ α : CollisionPair n, ∑ β : CollisionPair n,
         ∑ w : {w : CollisionWord n m //
-            α ≠ β ∧ ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β},
-          diagramKernel θ (α :: β :: List.ofFn w.1.1) t x y := by
+            α ≠ β ∧ ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β},
+          diagramKernel θ (α :: β :: List.ofFn w.val.val) t x y := by
   classical
   rw [← (collisionWordSplit₂ n m).symm.sum_comp]
   simp_rw [Fintype.sum_sigma]
@@ -140,10 +140,10 @@ theorem fintype_sum_subtype_eq_sum_ite {ι M : Type*} [Fintype ι] [AddCommMonoi
 
 /-- The same reindexing as a sum over all continuations with an explicit admissibility indicator. -/
 theorem diagramWordSum_eq_filtered {n : ℕ} (θ t : ℝ) (x y : Configuration n) (m : ℕ) :
-    (∑ w : CollisionWord n (m + 2), diagramKernel θ (List.ofFn w.1) t x y) =
+    (∑ w : CollisionWord n (m + 2), diagramKernel θ (List.ofFn w.val) t x y) =
       ∑ α : CollisionPair n, ∑ β : CollisionPair n, ∑ w : CollisionWord n m,
-        if α ≠ β ∧ (∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β) then
-          diagramKernel θ (α :: β :: List.ofFn w.1) t x y else 0 := by
+        if α ≠ β ∧ (∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β) then
+          diagramKernel θ (α :: β :: List.ofFn w.val) t x y else 0 := by
   classical
   rw [diagramWordSum_eq_split]
   simp_rw [fintype_sum_subtype_eq_sum_ite]
@@ -329,24 +329,24 @@ theorem measurable_tailKernel_apply {n : ℕ} (θ : ℝ) (β : CollisionPair n)
     Measurable (fun p : ℝ × FusedConfiguration β => tailKernel θ β (t - p.1) p.2 y) := by
   change Measurable (fun p : ℝ × FusedConfiguration β =>
     ∑' m : ℕ, ∑ w : CollisionWord n m,
-      if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
-        tailWordKernel θ β (List.ofFn w.1) (t - p.1) p.2 y else 0)
+      if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
+        tailWordKernel θ β (List.ofFn w.val) (t - p.1) p.2 y else 0)
   apply Measurable.tsum
   intro m
   apply Finset.measurable_sum
   intro w hw
-  by_cases h : ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β
+  by_cases h : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β
   · have heq : (fun p : ℝ × FusedConfiguration β =>
-        if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
-          tailWordKernel θ β (List.ofFn w.1) (t - p.1) p.2 y else 0) =
-      fun p => tailWordKernel θ β (List.ofFn w.1) (t - p.1) p.2 y := by
+        if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
+          tailWordKernel θ β (List.ofFn w.val) (t - p.1) p.2 y else 0) =
+      fun p => tailWordKernel θ β (List.ofFn w.val) (t - p.1) p.2 y := by
         funext p
         exact ite_eq_left h
     rw [heq]
-    exact measurable_tailWordKernel_apply θ β (List.ofFn w.1) t y
+    exact measurable_tailWordKernel_apply θ β (List.ofFn w.val) t y
   · have heq : (fun p : ℝ × FusedConfiguration β =>
-        if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
-          tailWordKernel θ β (List.ofFn w.1) (t - p.1) p.2 y else 0) =
+        if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
+          tailWordKernel θ β (List.ofFn w.val) (t - p.1) p.2 y else 0) =
       fun _ => 0 := by
         funext p
         exact ite_eq_right h
@@ -359,9 +359,9 @@ theorem headKernel_mul_tailKernel_eq_tsum {n : ℕ} (θ : ℝ) (α β : Collisio
     (∫⁻ s in Ioo 0 t, ∫⁻ z : FusedConfiguration β,
       headKernel θ α β s x z * tailKernel θ β (t - s) z y) =
       ∑' m : ℕ, ∑ w : CollisionWord n m,
-        if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+        if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
           ∫⁻ s in Ioo 0 t, ∫⁻ z : FusedConfiguration β,
-            headKernel θ α β s x z * tailWordKernel θ β (List.ofFn w.1) (t - s) z y
+            headKernel θ α β s x z * tailWordKernel θ β (List.ofFn w.val) (t - s) z y
         else 0 := by
   let μ : Measure ℝ := volume.restrict (Ioo 0 t)
   let ν : Measure (FusedConfiguration β) := volume
@@ -369,9 +369,9 @@ theorem headKernel_mul_tailKernel_eq_tsum {n : ℕ} (θ : ℝ) (α β : Collisio
     headKernel θ α β p.1 x p.2 * tailKernel θ β (t - p.1) p.2 y
   let term (m : ℕ) (w : CollisionWord n m) :
       ℝ × FusedConfiguration β → ℝ≥0∞ := fun p =>
-    if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+    if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
       headKernel θ α β p.1 x p.2 *
-        tailWordKernel θ β (List.ofFn w.1) (t - p.1) p.2 y else 0
+        tailWordKernel θ β (List.ofFn w.val) (t - p.1) p.2 y else 0
   let block (m : ℕ) : ℝ × FusedConfiguration β → ℝ≥0∞ := fun p =>
     ∑ w : CollisionWord n m, term m w p
   have hhead : Measurable (fun p : ℝ × FusedConfiguration β =>
@@ -381,21 +381,21 @@ theorem headKernel_mul_tailKernel_eq_tsum {n : ℕ} (θ : ℝ) (α β : Collisio
   have hH : Measurable H := hhead.mul htail
   have hterm (m : ℕ) (w : CollisionWord n m) : Measurable (term m w) := by
     dsimp [term]
-    by_cases hg : ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β
+    by_cases hg : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β
     · have heq : (fun p : ℝ × FusedConfiguration β =>
-          if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+          if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
             headKernel θ α β p.1 x p.2 *
-              tailWordKernel θ β (List.ofFn w.1) (t - p.1) p.2 y else 0) =
+              tailWordKernel θ β (List.ofFn w.val) (t - p.1) p.2 y else 0) =
         fun p => headKernel θ α β p.1 x p.2 *
-          tailWordKernel θ β (List.ofFn w.1) (t - p.1) p.2 y := by
+          tailWordKernel θ β (List.ofFn w.val) (t - p.1) p.2 y := by
           funext p
           exact ite_eq_left hg
       rw [heq]
-      exact hhead.mul (measurable_tailWordKernel_apply θ β (List.ofFn w.1) t y)
+      exact hhead.mul (measurable_tailWordKernel_apply θ β (List.ofFn w.val) t y)
     · have heq : (fun p : ℝ × FusedConfiguration β =>
-          if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+          if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
             headKernel θ α β p.1 x p.2 *
-              tailWordKernel θ β (List.ofFn w.1) (t - p.1) p.2 y else 0) =
+              tailWordKernel θ β (List.ofFn w.val) (t - p.1) p.2 y else 0) =
         fun _ => 0 := by
           funext p
           exact ite_eq_right hg
@@ -410,27 +410,27 @@ theorem headKernel_mul_tailKernel_eq_tsum {n : ℕ} (θ : ℝ) (α β : Collisio
     simp only [H, block, term]
     change headKernel θ α β p.1 x p.2 *
         (∑' m : ℕ, ∑ w : CollisionWord n m,
-          if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
-            tailWordKernel θ β (List.ofFn w.1) (t - p.1) p.2 y else 0) = _
+          if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
+            tailWordKernel θ β (List.ofFn w.val) (t - p.1) p.2 y else 0) = _
     rw [← ENNReal.tsum_mul_left]
     apply tsum_congr
     intro m
     calc
       headKernel θ α β p.1 x p.2 *
           (∑ w : CollisionWord n m,
-            if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
-              tailWordKernel θ β (List.ofFn w.1) (t - p.1) p.2 y else 0) =
+            if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
+              tailWordKernel θ β (List.ofFn w.val) (t - p.1) p.2 y else 0) =
         ∑ w : CollisionWord n m, headKernel θ α β p.1 x p.2 *
-          (if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
-            tailWordKernel θ β (List.ofFn w.1) (t - p.1) p.2 y else 0) := by
+          (if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
+            tailWordKernel θ β (List.ofFn w.val) (t - p.1) p.2 y else 0) := by
               rw [Finset.mul_sum]
       _ = ∑ w : CollisionWord n m,
-          if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+          if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
             headKernel θ α β p.1 x p.2 *
-              tailWordKernel θ β (List.ofFn w.1) (t - p.1) p.2 y else 0 := by
+              tailWordKernel θ β (List.ofFn w.val) (t - p.1) p.2 y else 0 := by
             apply Finset.sum_congr rfl
             intro w hw
-            by_cases hg : ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β <;> simp [hg]
+            by_cases hg : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β <;> simp [hg]
   have hprodH :
       (∫⁻ s in Ioo 0 t, ∫⁻ z : FusedConfiguration β, H (s, z)) =
         ∫⁻ p, H p ∂(μ.prod ν) := by
@@ -438,31 +438,31 @@ theorem headKernel_mul_tailKernel_eq_tsum {n : ℕ} (θ : ℝ) (α β : Collisio
     exact (lintegral_prod H hH.aemeasurable).symm
   have htermProd (m : ℕ) (w : CollisionWord n m) :
       (∫⁻ p, term m w p ∂(μ.prod ν)) =
-        if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+        if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
           ∫⁻ s in Ioo 0 t, ∫⁻ z : FusedConfiguration β,
             headKernel θ α β s x z *
-              tailWordKernel θ β (List.ofFn w.1) (t - s) z y
+              tailWordKernel θ β (List.ofFn w.val) (t - s) z y
         else 0 := by
-    by_cases hg : ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β
+    by_cases hg : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β
     · have heq : term m w = (fun p : ℝ × FusedConfiguration β =>
           headKernel θ α β p.1 x p.2 *
-            tailWordKernel θ β (List.ofFn w.1) (t - p.1) p.2 y) := by
+            tailWordKernel θ β (List.ofFn w.val) (t - p.1) p.2 y) := by
         funext p
         simp [term, hg]
       rw [heq]
       calc
         (∫⁻ p, (fun p : ℝ × FusedConfiguration β =>
             headKernel θ α β p.1 x p.2 *
-              tailWordKernel θ β (List.ofFn w.1) (t - p.1) p.2 y) p ∂(μ.prod ν)) =
+              tailWordKernel θ β (List.ofFn w.val) (t - p.1) p.2 y) p ∂(μ.prod ν)) =
             ∫⁻ s in Ioo 0 t, ∫⁻ z : FusedConfiguration β,
               headKernel θ α β s x z *
-                tailWordKernel θ β (List.ofFn w.1) (t - s) z y :=
+                tailWordKernel θ β (List.ofFn w.val) (t - s) z y :=
           lintegral_prod _
-            (hhead.mul (measurable_tailWordKernel_apply θ β (List.ofFn w.1) t y)).aemeasurable
-        _ = if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+            (hhead.mul (measurable_tailWordKernel_apply θ β (List.ofFn w.val) t y)).aemeasurable
+        _ = if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
               ∫⁻ s in Ioo 0 t, ∫⁻ z : FusedConfiguration β,
                 headKernel θ α β s x z *
-                  tailWordKernel θ β (List.ofFn w.1) (t - s) z y
+                  tailWordKernel θ β (List.ofFn w.val) (t - s) z y
             else 0 := (ite_eq_left hg).symm
     · have heq : term m w = (fun _ : ℝ × FusedConfiguration β => 0) := by
         funext p
@@ -481,10 +481,10 @@ theorem headKernel_mul_tailKernel_eq_tsum {n : ℕ} (θ : ℝ) (α β : Collisio
     _ = ∑' m : ℕ, ∫⁻ p, block m p ∂(μ.prod ν) :=
           lintegral_tsum (fun m => (hblock m).aemeasurable)
     _ = ∑' m : ℕ, ∑ w : CollisionWord n m,
-          if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+          if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
             ∫⁻ s in Ioo 0 t, ∫⁻ z : FusedConfiguration β,
               headKernel θ α β s x z *
-                tailWordKernel θ β (List.ofFn w.1) (t - s) z y
+                tailWordKernel θ β (List.ofFn w.val) (t - s) z y
           else 0 := by
             apply tsum_congr
             intro m
@@ -495,10 +495,10 @@ theorem headKernel_mul_tailKernel_eq_tsum {n : ℕ} (θ : ℝ) (α β : Collisio
                     exact lintegral_finsetSum Finset.univ
                       (fun w hw => hterm m w)
               _ = ∑ w : CollisionWord n m,
-                    if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+                    if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
                       ∫⁻ s in Ioo 0 t, ∫⁻ z : FusedConfiguration β,
                         headKernel θ α β s x z *
-                          tailWordKernel θ β (List.ofFn w.1) (t - s) z y
+                          tailWordKernel θ β (List.ofFn w.val) (t - s) z y
                     else 0 := by
                       apply Finset.sum_congr rfl
                       intro w hw
@@ -515,8 +515,8 @@ theorem longWordKernel_eq_sum_head_tail {n : ℕ} (θ : ℝ) {t : ℝ} (ht : 0 <
   classical
   let D : ℕ → CollisionPair n → CollisionPair n → ℝ≥0∞ := fun m α β =>
     ∑ w : CollisionWord n m,
-      if α ≠ β ∧ (∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β) then
-        diagramKernel θ (α :: β :: List.ofFn w.1) t x y else 0
+      if α ≠ β ∧ (∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β) then
+        diagramKernel θ (α :: β :: List.ofFn w.val) t x y else 0
   have hReorder :
       (∑' m : ℕ, ∑ α : CollisionPair n, ∑ β : CollisionPair n, D m α β) =
         ∑ α : CollisionPair n, ∑ β : CollisionPair n, ∑' m : ℕ, D m α β := by
@@ -558,30 +558,30 @@ theorem longWordKernel_eq_sum_head_tail {n : ℕ} (θ : ℝ) {t : ℝ} (ht : 0 <
               (fun α => ∑ β : CollisionPair n, ∑' m : ℕ, D m α β)
   have hword (α β : CollisionPair n) (hαβ : α ≠ β) (m : ℕ) :
       (∑ w : CollisionWord n m,
-        if α ≠ β ∧ (∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β) then
-          diagramKernel θ (α :: β :: List.ofFn w.1) t x y else 0) =
+        if α ≠ β ∧ (∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β) then
+          diagramKernel θ (α :: β :: List.ofFn w.val) t x y else 0) =
       ∑ w : CollisionWord n m,
-        if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+        if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
           ∫⁻ s in Ioo 0 t, ∫⁻ z : FusedConfiguration β,
             headKernel θ α β s x z *
-              tailWordKernel θ β (List.ofFn w.1) (t - s) z y
+              tailWordKernel θ β (List.ofFn w.val) (t - s) z y
         else 0 := by
     apply Finset.sum_congr rfl
     intro w hw
-    by_cases hg : ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β
+    by_cases hg : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β
     · calc
-        (if α ≠ β ∧ (∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β) then
-            diagramKernel θ (α :: β :: List.ofFn w.1) t x y else 0) =
-          diagramKernel θ (α :: β :: List.ofFn w.1) t x y :=
+        (if α ≠ β ∧ (∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β) then
+            diagramKernel θ (α :: β :: List.ofFn w.val) t x y else 0) =
+          diagramKernel θ (α :: β :: List.ofFn w.val) t x y :=
             ite_eq_left (And.intro hαβ hg)
         _ = ∫⁻ s in Ioo 0 t, ∫⁻ z : FusedConfiguration β,
               headKernel θ α β s x z *
-                tailWordKernel θ β (List.ofFn w.1) (t - s) z y :=
-            diagramKernel_cons_cons_eq_head_tail θ α β (List.ofFn w.1) t ht x y
-        _ = if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+                tailWordKernel θ β (List.ofFn w.val) (t - s) z y :=
+            diagramKernel_cons_cons_eq_head_tail θ α β (List.ofFn w.val) t ht x y
+        _ = if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
               ∫⁻ s in Ioo 0 t, ∫⁻ z : FusedConfiguration β,
                 headKernel θ α β s x z *
-                  tailWordKernel θ β (List.ofFn w.1) (t - s) z y
+                  tailWordKernel θ β (List.ofFn w.val) (t - s) z y
             else 0 := (ite_eq_left hg).symm
     · simp [hαβ, hg]
   have hseries (α β : CollisionPair n) :
@@ -594,10 +594,10 @@ theorem longWordKernel_eq_sum_head_tail {n : ℕ} (θ : ℝ) {t : ℝ} (ht : 0 <
     · calc
         (∑' m : ℕ, D m α β) =
             ∑' m : ℕ, ∑ w : CollisionWord n m,
-              if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+              if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
                 ∫⁻ s in Ioo 0 t, ∫⁻ z : FusedConfiguration β,
                   headKernel θ α β s x z *
-                    tailWordKernel θ β (List.ofFn w.1) (t - s) z y
+                    tailWordKernel θ β (List.ofFn w.val) (t - s) z y
               else 0 := by
                 apply tsum_congr
                 intro m
@@ -613,7 +613,7 @@ theorem longWordKernel_eq_sum_head_tail {n : ℕ} (θ : ℝ) {t : ℝ} (ht : 0 <
     longWordKernel n θ t x y =
         ∑' m : ℕ, ∑ α : CollisionPair n, ∑ β : CollisionPair n, D m α β := by
           change ∑' m : ℕ, ∑ w : CollisionWord n (m + 2),
-            diagramKernel θ (List.ofFn w.1) t x y = _
+            diagramKernel θ (List.ofFn w.val) t x y = _
           apply tsum_congr
           intro m
           simpa only [D] using diagramWordSum_eq_filtered θ t x y m

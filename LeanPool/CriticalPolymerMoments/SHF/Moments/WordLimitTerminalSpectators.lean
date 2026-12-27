@@ -29,35 +29,35 @@ theorem wordTerminalTest_single_tensor {h : ℕ} (N : ℕ) (σ : ℝ)
     wordTerminalTest N σ [α] n x (fun y => ∏ i, ψ i (y i)) =
       wordTerminalTest N σ [pairTwo] n (pairRestrict α x)
         (fun y => ∏ j, (pairRestrict α ψ) j (y j)) *
-        ∏ i : Spectator α, ∑ z ∈ endpoints (x i.1) n,
-          srwKernel n (z - x i.1) * ψ i.1 (latticeRepresentative N z) := by
+        ∏ i : Spectator α, ∑ z ∈ endpoints (x i.val) n,
+          srwKernel n (z - x i.val) * ψ i.val (latticeRepresentative N z) := by
   classical
   let D : Fin h → Finset Site := fun i => endpoints (x i) n
   let F : (Fin 2 → Site) → ℝ := fun q =>
     blockWordKernel σ [pairTwo] n (pairRestrict α x) q *
       ∏ j, (pairRestrict α ψ) j (latticeRepresentative N (q j))
   let G : Spectator α → Site → ℝ := fun i z =>
-    srwKernel n (z - x i.1) * ψ i.1 (latticeRepresentative N z)
+    srwKernel n (z - x i.val) * ψ i.val (latticeRepresentative N z)
   have hpoint (y : Fin h → Site) :
       blockWordKernel σ [α] n x y *
           (∏ i, ψ i (latticeRepresentative N (y i))) =
-        F (pairRestrict α y) * ∏ i : Spectator α, G i (y i.1) := by
+        F (pairRestrict α y) * ∏ i : Spectator α, G i (y i.val) := by
     have htest :
         (∏ i, ψ i (latticeRepresentative N (y i))) =
           (∏ j, (pairRestrict α ψ) j (latticeRepresentative N (pairRestrict α y j))) *
-            ∏ i : Spectator α, ψ i.1 (latticeRepresentative N (y i.1)) := by
+            ∏ i : Spectator α, ψ i.val (latticeRepresentative N (y i.val)) := by
       simpa [pairRestrict, Fin.prod_univ_two] using
         wordLimit_prod_pair_spectators α (fun i => ψ i (latticeRepresentative N (y i)))
     rw [blockWordKernel_single_eq, htest]
     simp only [F, G, Finset.prod_mul_distrib]
     ring
   have hD :
-      (fun j : Fin 2 => D (if j = 0 then α.1.1 else α.1.2)) =
+      (fun j : Fin 2 => D (if j = 0 then α.val.1 else α.val.2)) =
         fun j : Fin 2 => endpoints (pairRestrict α x j) n := by
     funext j
     fin_cases j <;> rfl
   have hpair :
-      (∑ q ∈ Fintype.piFinset (fun j : Fin 2 => D (if j = 0 then α.1.1 else α.1.2)),
+      (∑ q ∈ Fintype.piFinset (fun j : Fin 2 => D (if j = 0 then α.val.1 else α.val.2)),
         F q) =
         wordTerminalTest N σ [pairTwo] n (pairRestrict α x)
           (fun y => ∏ j, (pairRestrict α ψ) j (y j)) := by
@@ -68,13 +68,13 @@ theorem wordTerminalTest_single_tensor {h : ℕ} (N : ℕ) (σ : ℝ)
         blockWordKernel σ [α] n x y * ∏ i, ψ i (latticeRepresentative N (y i)) :=
       wordTerminalTest_eq_sum N σ [α] n x _
     _ = ∑ y ∈ Fintype.piFinset D,
-        F (pairRestrict α y) * ∏ i : Spectator α, G i (y i.1) := by
+        F (pairRestrict α y) * ∏ i : Spectator α, G i (y i.val) := by
       apply Finset.sum_congr rfl
       intro y hy
       exact hpoint y
     _ = (∑ q ∈ Fintype.piFinset
-          (fun j : Fin 2 => D (if j = 0 then α.1.1 else α.1.2)), F q) *
-        ∏ i : Spectator α, ∑ z ∈ D i.1, G i z :=
+          (fun j : Fin 2 => D (if j = 0 then α.val.1 else α.val.2)), F q) *
+        ∏ i : Spectator α, ∑ z ∈ D i.val, G i z :=
       wordLimit_sum_pair_spectator_coordinates α D F G
     _ = _ := by rw [hpair]
 

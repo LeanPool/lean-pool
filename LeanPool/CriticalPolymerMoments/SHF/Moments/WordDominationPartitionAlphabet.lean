@@ -68,7 +68,7 @@ theorem sum_pairAlphabet_localAbsPartitionWeight (β : ℝ) {h : ℕ}
     exact pairPartition_ne_bot α he
   have hpair (α : CollisionPair h) :
       collisionWordLocalAbsPartitionWeight β x (pairPartition α) =
-        sigmaSq β * if x α.1.1 = x α.1.2 then (1 : ℝ) else 0 := by
+        sigmaSq β * if x α.val.1 = x α.val.2 then (1 : ℝ) else 0 := by
     have hσ : 0 ≤ sigmaSq β := sigmaSq_nonneg β
     rw [collisionWordLocalAbsPartitionWeight, ite_eq_right (pairPartition_ne_bot α),
       collisionWord_pairPartition_collision_iff, pairPartition_disorderMoment_eq_sigmaSq,

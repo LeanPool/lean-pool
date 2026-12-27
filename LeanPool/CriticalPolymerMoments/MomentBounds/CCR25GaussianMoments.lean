@@ -102,7 +102,7 @@ theorem abs_xi_pow_le_exp_tail (β : ℝ) (i : ℕ × Site) (ω : Disorder)
           simpa [y, mul_assoc] using hxi
     _ = 2 ^ k * |β| ^ k * (y + 1) ^ k *
           Real.exp ((k : ℝ) * (y + 1)) := by
-      rw [mul_pow, mul_pow, mul_pow, ← Real.exp_nat_mul]
+      rw [mul_pow, mul_pow, mul_pow, ← Real.exp_natCast_mul]
     _ ≤ 2 ^ k * |β| ^ k * (Nat.factorial k : ℝ) * Real.exp (y + 1) *
           Real.exp ((k : ℝ) * (y + 1)) := by
       calc

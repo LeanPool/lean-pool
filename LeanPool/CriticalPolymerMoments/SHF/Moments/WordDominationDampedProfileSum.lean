@@ -259,13 +259,14 @@ theorem collisionWord_freeRunDuration_profile_sum_le
     ∑' v : LatticeConfiguration h,
       (sigmaSq β * hattedInteractingReplicaKernelAbs L κ β
         (pairPartition α) u v) * F v
-  have hGnonneg (u : LatticeConfiguration h) : 0 ≤ G u := by
-    apply tsum_nonneg
-    intro v
-    exact mul_nonneg
+  have htermNonneg (u v : LatticeConfiguration h) :
+      0 ≤ (sigmaSq β * hattedInteractingReplicaKernelAbs L κ β (pairPartition α) u v) * F v :=
+    mul_nonneg
       (mul_nonneg hσ
         (hattedInteractingReplicaKernelAbs_nonneg L κ β (pairPartition α) u v))
       (hF v)
+  have hGnonneg (u : LatticeConfiguration h) : 0 ≤ G u :=
+    tsum_nonneg (htermNonneg u)
   have hGsum (u : LatticeConfiguration h) :
       Summable (fun v : LatticeConfiguration h =>
         (sigmaSq β * hattedInteractingReplicaKernelAbs L κ β
@@ -280,13 +281,8 @@ theorem collisionWord_freeRunDuration_profile_sum_le
   have hVle (u : LatticeConfiguration h) :
       (∑ v ∈ V u,
         (sigmaSq β * hattedInteractingReplicaKernelAbs L κ β
-          (pairPartition α) u v) * F v) ≤ G u := by
-    apply (hGsum u).sum_le_tsum (V u)
-    intro v hv
-    exact mul_nonneg
-      (mul_nonneg hσ
-        (hattedInteractingReplicaKernelAbs_nonneg L κ β (pairPartition α) u v))
-      (hF v)
+          (pairPartition α) u v) * F v) ≤ G u :=
+    (hGsum u).sum_le_tsum (V u) (fun v _ => htermNonneg u v)
   have hUle :
       (∑ u ∈ U,
         hattedFreeReplicaKernel L ⊥ (pairPartition α) x u * G u) ≤
@@ -298,12 +294,7 @@ theorem collisionWord_freeRunDuration_profile_sum_le
   calc
     _ = ∑ s ∈ S, ∑ r ∈ Finset.range (n - s + 1),
         ∑' u : LatticeConfiguration h, ∑' v : LatticeConfiguration h,
-          (A s u * R r u v) * E s r * F v := by
-      apply Finset.sum_congr rfl
-      intro s hs
-      apply Finset.sum_congr rfl
-      intro r hr
-      simp only [A, R, E, collisionWordUndampedPairRunFactor]
+          (A s u * R r u v) * E s r * F v := rfl
     _ = ∑ s ∈ S, ∑ r ∈ Finset.range (n - s + 1),
         ∑ u ∈ U, ∑ v ∈ V u, (A s u * R r u v) * E s r * F v := by
       apply Finset.sum_congr rfl
@@ -329,14 +320,7 @@ theorem collisionWord_freeRunDuration_profile_sum_le
             (A s u * R r u v) * E s r * F v) =
           (∑ s ∈ S, ∑ r ∈ Finset.range (n - s + 1),
             (A s u * R r u v) * E s r) * F v := by
-        calc
-          _ = ∑ s ∈ S,
-                ((∑ r ∈ Finset.range (n - s + 1),
-                  (A s u * R r u v) * E s r) * F v) := by
-              apply Finset.sum_congr rfl
-              intro s hs
-              rw [Finset.sum_mul]
-          _ = _ := by rw [Finset.sum_mul]
+        simp_rw [Finset.sum_mul]
       calc
         (∑ s ∈ S, ∑ r ∈ Finset.range (n - s + 1),
           (A s u * R r u v) * E s r * F v) =

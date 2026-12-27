@@ -43,21 +43,21 @@ theorem nonpairPartition_collisionLabels_card_ge_three {h : ℕ}
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩
   have hk : k ∈ ccr25PartitionCollisionLabels I := by
     rcases hkl with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    · exact hmem _ ⟨α.1.2, (ne_of_lt α.2).symm, hα⟩
-    · exact hmem _ ⟨α.1.1, ne_of_lt α.2, I.symm' hα⟩
-  have hb1 : β.1.1 ∈ ccr25PartitionCollisionLabels I :=
-    hmem _ ⟨β.1.2, (ne_of_lt β.2).symm, hβ⟩
-  have hb2 : β.1.2 ∈ ccr25PartitionCollisionLabels I :=
-    hmem _ ⟨β.1.1, ne_of_lt β.2, I.symm' hβ⟩
-  have hkb1 : k ≠ β.1.1 := by
+    · exact hmem _ ⟨α.val.2, (ne_of_lt α.property).symm, hα⟩
+    · exact hmem _ ⟨α.val.1, ne_of_lt α.property, I.symm' hα⟩
+  have hb1 : β.val.1 ∈ ccr25PartitionCollisionLabels I :=
+    hmem _ ⟨β.val.2, (ne_of_lt β.property).symm, hβ⟩
+  have hb2 : β.val.2 ∈ ccr25PartitionCollisionLabels I :=
+    hmem _ ⟨β.val.1, ne_of_lt β.property, I.symm' hβ⟩
+  have hkb1 : k ≠ β.val.1 := by
     intro he
     apply hkout
     simp [collisionPairLabels, he]
-  have hkb2 : k ≠ β.1.2 := by
+  have hkb2 : k ≠ β.val.2 := by
     intro he
     apply hkout
     simp [collisionPairLabels, he]
-  have hsub : ({k, β.1.1, β.1.2} : Finset (Fin h)) ⊆
+  have hsub : ({k, β.val.1, β.val.2} : Finset (Fin h)) ⊆
       ccr25PartitionCollisionLabels I := by
     intro i hi
     simp only [Finset.mem_insert, Finset.mem_singleton] at hi
@@ -65,8 +65,8 @@ theorem nonpairPartition_collisionLabels_card_ge_three {h : ℕ}
     · exact hk
     · exact hb1
     · exact hb2
-  have hcard : ({k, β.1.1, β.1.2} : Finset (Fin h)).card = 3 := by
-    simp [hkb1, hkb2, ne_of_lt β.2]
+  have hcard : ({k, β.val.1, β.val.2} : Finset (Fin h)).card = 3 := by
+    simp [hkb1, hkb2, ne_of_lt β.property]
   rw [← hcard]
   exact Finset.card_le_card hsub
 
