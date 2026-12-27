@@ -41,35 +41,21 @@ Main declarations: `LeanPool.DensitySigmaDesiTriad.channel_readouts_and_inversio
 Tags: mathematical-physics, interface, feedback, falsification
 MSC: 85A05, 37N10
 -/
+
 /-!
 ## Model scope
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known channel
-relations and the specified dynamics.
+The model advances three rational width estimates by a shared gain. Its mean is invariant,
+signed displacements scale by 1 − 3g, and variance is the sum of squared displacements. Gains
+0 ≤ g ≤ 1/2 preserve all nonnegative triads. The active pair keeps its own mean during dropout
+and reveals no information about the frozen estimate. For 0 < g ≤ 1/2, positive load and
+nonnegative initial estimates, the final density and sigma readouts and the first density
+readout after rejoin recover the frozen estimate. At positive load and nonnegative inputs, the
+density and sigma readouts invert on [0, 1), and the candidate reciprocal beat readout inverts
+on (0, 1]. The DESI Collaboration provides survey context.
 
-Density is the sector, sigma is the width, the DESI
-beat is the timing readout. Three channels each
-estimate the same dimensionless width ratio and are
-coupled: each estimate is pulled toward the other
-two by a declared gain. For signed estimates, gains
-strictly between zero and two thirds give convergence
-to consensus. Sigma is consensus times a declared scale. Exact
-invariant, deviation factor `1 - 3 * g`, closed
-forms, variance dissipation, tolerance attainment,
-finite-arrival characterization, driven attainment,
-critical and unstable regimes, a sharp invariant nonnegative domain,
-the active-pair target during dropout, recovery of the frozen estimate
-from readouts across rejoining,
-cross-channel prediction at consensus, drop-one
-obstruction, and falsification kill criteria.
-Background: Joseph Bolle, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. C19 foundation is Greg D.
-Partin's construction, credited distinctly; not a
-coauthor, no C19 result used. DESI credited for
-beat timing context only; no DESI data value used.
-Physical realization remains open.
+The original Apache-2.0 baseline was written by Joe Bolle with Kai. Vasily Ilin and Codex
+contributed the Lean Pool results on nonnegative trajectories, dropout targets and
+frozen-estimate recovery. The background paper is archived at DOI 10.5281/zenodo.24525538.
+Greg D. Partin’s C19 construction supplies separate background context.
 -/

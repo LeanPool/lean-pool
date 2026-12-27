@@ -15,12 +15,10 @@ channel relations and the specified dynamics. No
 values are assigned and no data is invented.
 
 Joe's spine, stated plainly: density is the sector,
-sigma is the width, the DESI beat is the timing
-readout. Three channels each report an estimate of
+sigma is the width, and the candidate beat channel reports a timing ratio. Three channels each report an estimate of
 the same dimensionless width ratio: the density
 sector channel, the sigma width channel read by
-light at declared load, and the DESI beat timing
-channel. The candidate dynamics couples all three:
+light at declared load, and the candidate reciprocal beat channel. The candidate dynamics couples all three:
 each estimate is pulled toward the other two by a
 declared gain. With signed rational estimates and
 gain strictly between zero and two thirds, the triad
@@ -48,9 +46,8 @@ distinctly in the card and formalization; Partin
 is not a coauthor and no C19 result is used.
 Background: Joseph Bolle, Zenodo DOI
 10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. DESI is credited for the
-beat timing context only; no DESI data value is
-used and no fit is claimed.
+this Apache-2.0 source. The DESI Collaboration is credited for survey context.
+The reciprocal beat law is a definition of the candidate model.
 -/
 
 namespace LeanPool.DensitySigmaDesiTriad
@@ -401,8 +398,7 @@ width ratio `y`: the light loss fraction. -/
 @[expose] def ell (u y : Rat) : Rat :=
   (u * y) / (1 + u * y)
 
-/-- DESI beat timing readout at timing ratio `z`:
-the beat period ratio. Decreasing in `z`. -/
+/-- Candidate reciprocal beat readout at timing ratio `z`. -/
 @[expose] def beat (z : Rat) : Rat := 1 / (1 + z)
 
 /-- Width ratio recovered from a density readout. -/

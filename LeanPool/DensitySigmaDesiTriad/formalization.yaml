@@ -5,20 +5,14 @@ version: "v0.4"
 project:
   name: "Density sigma DESI triad: three channels evolve to one width"
   description: >-
-    Exact rational candidate formalization. Declared gain,
-    load, scale, and channel estimates; no added numbers.
-    Density is the sector, sigma is the width, DESI beat
-    is the timing readout. Three channels estimate the
-    same width ratio and are coupled toward consensus.
-    Exact invariant, deviation factor 1-3g, closed forms,
-    variance dissipation, attainment, finite-arrival
-    characterization, driven attainment, critical and
-    unstable regimes, dropout-channel bias, cross-channel
-    prediction, drop-one obstruction, kill criteria. The full step
-    preserves nonnegative triads exactly for gains from zero through one half.
-    The active channels retain their pair mean during dropout. Their readouts
-    at the end of dropout and the first density readout on rejoining recover
-    the frozen estimate under the stated nonnegative-domain hypotheses.
+    The model advances three rational width estimates by a shared gain. Its mean is invariant,
+    signed displacements scale by 1 − 3g, and variance is the sum of squared displacements.
+    Gains 0 ≤ g ≤ 1/2 preserve all nonnegative triads. The active pair keeps its own mean
+    during dropout and reveals no information about the frozen estimate. For 0 < g ≤ 1/2,
+    positive load and nonnegative initial estimates, the final density and sigma readouts and
+    the first density readout after rejoin recover the frozen estimate. At positive load and
+    nonnegative inputs, the density and sigma readouts invert on [0, 1), and the candidate
+    reciprocal beat readout inverts on (0, 1]. The DESI Collaboration provides survey context.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -30,6 +24,15 @@ sources:
     type: "original-proof"
     relationship: "other"
     license: "Apache-2.0"
+  - title: "Lean Pool nonnegative-triad and dropout extension"
+    authors: ["Vasily Ilin", "Codex"]
+    id: https://github.com/malahydeal/lean-pool/blob/c8411a28f7076b3ae4f3aa05a848ebef079afc37/LeanPool/DensitySigmaDesiTriad/Regimes.lean
+    type: formalization
+    relationship: other
+    license: Apache-2.0
+    note: >-
+      The follow-up adds the all-step nonnegativity criterion, both dropout target results,
+      the dropout observation gap, and the rejoin recovery theorem.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -48,14 +51,13 @@ sources:
       C19 lattice foundation credited to Greg D. Partin, MIT,
       distinct from this project; Partin is not a coauthor,
       no C19 result is used.
-  - title: "DESI beat timing context"
+  - title: "DESI survey context"
     authors: ["DESI Collaboration"]
     id: "https://www.desi.lbl.gov/"
     type: "paper"
     relationship: "background"
     note: >-
-      Beat timing context only. No DESI data value is used,
-      no fit is claimed, and no DESI result is formalized.
+      Survey context. The reciprocal beat formula is a candidate model definition.
 
 classification:
   msc2020: ["85A05", "37N10"]
