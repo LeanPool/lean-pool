@@ -6,6 +6,9 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Algebra.Order.Field.Rat
+
 /-!
 # AGC 322753: declared inputs and rational toolkit
 
@@ -108,9 +111,10 @@ separation 290 kpc. Declared input: Monaci et al. 2026. -/
 
 /-! ## Declared injection-grid inputs -/
 
-/-- Paper injection grid: 25 mock galaxies, effective radius
-2 to 6 kpc, stellar mass `10 ^ 7` to `10 ^ 8`, `M/Lg` 0.5 and
-1, Sersic index 1, inclination 60 degrees. A `5 * 10 ^ 7`
+/-- Monaci et al. §3.4 used 25 mass–radius combinations per mass-to-light
+ratio, for 50 combinations at `M/Lg = 0.5` and `M/Lg = 1`. The radii ran
+from 2 to 6 kpc and masses from `10 ^ 7` to `10 ^ 8` solar masses, with
+Sérsic index 1 and inclination 60 degrees. A `5 * 10 ^ 7`
 solar-mass counterpart is visible to effective radius 5 kpc
 at `M/Lg = 0.5` and to 4 kpc at `M/Lg = 1`.
 Declared inputs: Monaci et al. 2026. -/
@@ -269,59 +273,36 @@ theorem div_pos_of {a b : Rat} (ha : 0 < a) (hb : 0 < b) :
   rw [Rat.lt_div_iff hb]
   grind
 
-/-- Cross-multiplication criterion for division order at
-positive denominators: the workhorse for every threshold and
-completeness transport in this project. -/
-theorem div_le_div_of_cross {x y u v : Rat}
-    (hy : 0 < y) (hv : 0 < v) (h : x * v ≤ u * y) :
-    x / y ≤ u / v := by
-  have hdiff : u / v - x / y = (u * y - x * v) / (v * y) := by
-    grind
-  have hnn : 0 ≤ (u * y - x * v) / (v * y) :=
-    div_nonneg_of (by grind) (Rat.mul_pos hv hy)
-  grind
-
-theorem div_lt_div_of_cross_lt {x y u v : Rat}
-    (hy : 0 < y) (hv : 0 < v) (h : x * v < u * y) :
-    x / y < u / v := by
-  have hdiff : u / v - x / y = (u * y - x * v) / (v * y) := by
-    grind
-  have hpos : 0 < (u * y - x * v) / (v * y) :=
-    div_pos_of (by grind) (Rat.mul_pos hv hy)
-  grind
-
-theorem cross_le_of_div_le {x y u v : Rat}
-    (hy : 0 < y) (hv : 0 < v) (h : x / y ≤ u / v) :
-    x * v ≤ u * y := by
-  by_cases hc : x * v ≤ u * y
-  · exact hc
-  · exfalso
-    have hlt : u / v - x / y < 0 := by
-      have hdiff : u / v - x / y = (u * y - x * v) / (v * y) := by
-        grind
-      rw [hdiff, Rat.div_lt_iff (Rat.mul_pos hv hy)]
-      grind
-    grind
-
-theorem cross_lt_of_div_lt {x y u v : Rat}
-    (hy : 0 < y) (hv : 0 < v) (h : x / y < u / v) :
-    x * v < u * y := by
-  by_cases hc : x * v < u * y
-  · exact hc
-  · exfalso
-    have hle : u / v ≤ x / y :=
-      div_le_div_of_cross hv hy (by grind)
-    grind
+/-- Cross-multiplication at two positive denominators. -/
+theorem div_lt_div_iff_pos {x y u v : Rat}
+    (hy : 0 < y) (hv : 0 < v) :
+    x / y < u / v ↔ x * v < u * y :=
+  div_lt_div_iff₀ hy hv
 
 theorem div_le_div_iff_pos {x y u v : Rat}
     (hy : 0 < y) (hv : 0 < v) :
     x / y ≤ u / v ↔ x * v ≤ u * y :=
-  ⟨cross_le_of_div_le hy hv, div_le_div_of_cross hy hv⟩
+  div_le_div_iff₀ hy hv
 
-theorem div_lt_div_iff_pos {x y u v : Rat}
-    (hy : 0 < y) (hv : 0 < v) :
-    x / y < u / v ↔ x * v < u * y :=
-  ⟨cross_lt_of_div_lt hy hv, div_lt_div_of_cross_lt hy hv⟩
+theorem div_le_div_of_cross {x y u v : Rat}
+    (hy : 0 < y) (hv : 0 < v) (h : x * v ≤ u * y) :
+    x / y ≤ u / v :=
+  (div_le_div_iff_pos hy hv).2 h
+
+theorem div_lt_div_of_cross_lt {x y u v : Rat}
+    (hy : 0 < y) (hv : 0 < v) (h : x * v < u * y) :
+    x / y < u / v :=
+  (div_lt_div_iff_pos hy hv).2 h
+
+theorem cross_le_of_div_le {x y u v : Rat}
+    (hy : 0 < y) (hv : 0 < v) (h : x / y ≤ u / v) :
+    x * v ≤ u * y :=
+  (div_le_div_iff_pos hy hv).1 h
+
+theorem cross_lt_of_div_lt {x y u v : Rat}
+    (hy : 0 < y) (hv : 0 < v) (h : x / y < u / v) :
+    x * v < u * y :=
+  (div_lt_div_iff_pos hy hv).1 h
 
 /-- A fraction with numerator between zero and denominator
 lies in the unit interval: the completeness bound. -/
@@ -368,7 +349,7 @@ theorem sq_strictMono {a b : Rat} (ha : 0 ≤ a) (h : a < b) :
   grind
 
 theorem sq_le_of_abs_le {a b : Rat}
-    (h1 : -b ≤ a) (h2 : a ≤ b) (_hb : 0 ≤ b) :
+    (h1 : -b ≤ a) (h2 : a ≤ b) :
     a * a ≤ b * b := by
   by_cases ha : 0 ≤ a
   · exact sq_mono ha h2
@@ -382,7 +363,7 @@ is the abstract core of the completeness error bound; no
 sampling model is asserted by this lemma alone. -/
 theorem variance_factor_le_quarter (p : Rat) :
     p * (1 - p) ≤ 1 / 4 := by
-  have h : 0 ≤ (p - 1 / 2) * (p - 1 / 2) := sq_nonneg _
+  have h := four_mul_le_sq_add p (1 - p)
   grind
 
 theorem variance_factor_eq_quarter :

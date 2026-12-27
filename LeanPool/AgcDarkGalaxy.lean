@@ -6,6 +6,7 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import LeanPool.AgcDarkGalaxy.ApertureIdentification
 public import LeanPool.AgcDarkGalaxy.Basic
 public import LeanPool.AgcDarkGalaxy.BeamAndMass
 public import LeanPool.AgcDarkGalaxy.Falsification
@@ -13,12 +14,14 @@ public import LeanPool.AgcDarkGalaxy.InjectionRecovery
 public import LeanPool.AgcDarkGalaxy.SurfaceBrightness
 
 /-!
-# AGC 322753 model thresholds, decoder non-identifiability, and follow-up geometry
+# AGC 322753 rational brightness cuts and two-aperture identifiability
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/ca226f8e02dce51b76197bd74c0cf7b129d83eee/LeanPool/AgcDarkGalaxy
 Authors: Joe Bolle, Kai
 Status: verified
-Main declarations: `LeanPool.AgcDarkGalaxy.declared_inputs_consistent`,
+Main declarations: `LeanPool.AgcDarkGalaxy.two_apertures_identify`,
+  `LeanPool.AgcDarkGalaxy.projected_threshold_iff`,
+  `LeanPool.AgcDarkGalaxy.declared_inputs_consistent`,
   `LeanPool.AgcDarkGalaxy.surface_brightness_scaling`,
   `LeanPool.AgcDarkGalaxy.detection_threshold_iff`, `LeanPool.AgcDarkGalaxy.sb_nonidentifiability`,
   `LeanPool.AgcDarkGalaxy.inclination_projection_bounds`,
@@ -34,10 +37,4 @@ Main declarations: `LeanPool.AgcDarkGalaxy.declared_inputs_consistent`,
   `LeanPool.AgcDarkGalaxy.followup_scenario_comparisons`
 Tags: mathematical-physics, identifiability, astrophysics
 MSC: 85A99, 62P35
--/
-
-/-! ## AGC 322753 rational model
-
-The implementation develops threshold, scaling, and identifiability results
-for prescribed inputs. Its project aggregate also imports the checked exercises.
 -/

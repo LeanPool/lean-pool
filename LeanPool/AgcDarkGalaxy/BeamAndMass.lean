@@ -6,7 +6,7 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.AgcDarkGalaxy.InjectionRecovery
+public import LeanPool.AgcDarkGalaxy.Basic
 
 /-!
 # Beam dilution, beam geometry, and mass-ratio bounds
@@ -366,7 +366,7 @@ theorem stellar_limit_over_dynamical :
   grind
 
 theorem hi_and_stellar_over_dynamical {star : Rat}
-    (_hstar : 0 ≤ star) (h : star ≤ stellarMassLimit) :
+    (h : star ≤ stellarMassLimit) :
     (hiMass + star) / dynamicalMassEdgeOn ≤ 41 / 110 := by
   have h' : star ≤ 5 * 10 ^ 7 := h
   unfold hiMass dynamicalMassEdgeOn
@@ -407,7 +407,7 @@ H I plus stars at the stellar limit at most `41 / 110` of it, and HI mass
 the dynamical estimate, as the paper notes; edge-on is the
 declared case here. -/
 theorem dynamical_and_relhic_fences {star : Rat}
-    (hstar : 0 ≤ star) (h : star ≤ stellarMassLimit) :
+    (h : star ≤ stellarMassLimit) :
     hiMass / dynamicalMassEdgeOn = 4 / 11
       ∧ stellarMassLimit / dynamicalMassEdgeOn = 1 / 110
       ∧ (hiMass + star) / dynamicalMassEdgeOn ≤ 41 / 110
@@ -415,7 +415,7 @@ theorem dynamical_and_relhic_fences {star : Rat}
       ∧ w50Alfalfa / relhicW50 = 17 / 4
       ∧ hiMass < dynamicalMassEdgeOn := by
   exact ⟨hi_over_dynamical, stellar_limit_over_dynamical,
-    hi_and_stellar_over_dynamical hstar h,
+    hi_and_stellar_over_dynamical h,
     hi_over_relhic_ceiling.1, w50_over_relhic.1,
     dynamical_minus_hi.2⟩
 

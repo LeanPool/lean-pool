@@ -1,148 +1,213 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "AGC 322753 model thresholds, decoder non-identifiability, and follow-up geometry"
-  description: >-
-    Rational model of half-light aperture brightness, decoder collisions,
-    deterministic detection cuts, stipulated recovery fractions, beam geometry,
-    mass comparisons, and localization search-area scaling.
-  authors: ["Joe Bolle", "Kai"]
-  responsible_maintainers: ["Joe Bolle"]
-  license: "Apache-2.0"
-
+  name: AGC 322753 rational brightness cuts and two-aperture identifiability
+  description: The single half-light brightness reading admits equal values at different stellar
+    masses and radii. For a separate rational cumulative-light profile with known positive mass-to-light
+    ratio, two readings at ordered positive apertures uniquely identify stellar mass and squared
+    half-light radius. The projected deterministic cut scales the exact threshold mass by the positive
+    area factor. Monaci et al. supply the astronomical input values and the published mock-visibility
+    examples. The separate aperture readings and recovery counts are stipulated model inputs.
+  authors:
+  - Joe Bolle
+  - Kai
+  responsible_maintainers:
+  - Joe Bolle
+  license: Apache-2.0
 sources:
-  - title: "Original AgcDarkGalaxy Lean development"
-    authors: ["Joe Bolle", "Kai"]
-    id: "https://github.com/malahydeal/lean-pool/tree/ca226f8e02dce51b76197bd74c0cf7b129d83eee/LeanPool/AgcDarkGalaxy"
-    type: "original-proof"
-    relationship: "adapts"
-    license: "Apache-2.0"
-  - title: "AGC 322753: A dark galaxy candidate detected by ALFALFA and FASHI"
-    authors: ["Marco Monaci", "Duncan A. Forbes", "Warrick J. Couch", "Jean P. Brodie"]
-    id: "https://doi.org/10.1093/mnras/stag1874"
-    type: "paper"
-    relationship: "background"
-    license: "CC-BY-4.0"
-    note: >-
-      MNRAS 552(4), stag1874 (2026). The paper supplies the rounded
-      astronomical inputs and its mock-visibility settings. Section 4
-      proposes both spatially resolved H I observations and deeper optical
-      imaging. The December 26 aperture readings and recovery counts are
-      stipulated inputs to the Lean model.
-  - title: "A concise reference to projected Sérsic quantities"
-    authors: ["Alister W. Graham", "Simon P. Driver"]
-    id: "https://ned.ipac.caltech.edu/level5/March05/Graham/Graham2_2.html"
-    location: "Section 2.2"
-    type: "paper"
-    relationship: "background"
-    note: >-
-      The effective radius encloses half the total luminosity. The model
-      incorporates that factor in its brightness coefficient.
-
+- title: Original AgcDarkGalaxy Lean development
+  authors:
+  - Joe Bolle
+  - Kai
+  id: https://github.com/malahydeal/lean-pool/tree/ca226f8e02dce51b76197bd74c0cf7b129d83eee/LeanPool/AgcDarkGalaxy
+  type: original-proof
+  relationship: adapts
+  license: Apache-2.0
+- title: 'AGC 322753: A dark galaxy candidate detected by ALFALFA and FASHI'
+  authors:
+  - Marco Monaci
+  - Duncan A. Forbes
+  - Warrick J. Couch
+  - Jean P. Brodie
+  id: https://doi.org/10.1093/mnras/stag1874
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: Section 3.4 tests 25 mass–radius combinations per mass-to-light ratio and gives two visibility
+    radii at the same injected mass. The 32/25 ratio in Lean instead compares mass thresholds at
+    a common model brightness cut. Section 3.1 uses the projected neighbour separations in a tidal-tail
+    comparison, while the twenty-H I-radius comparison is arithmetic added here. The separate December
+    26 aperture readings and recovery counts are stipulated Lean inputs awaiting an archival reference.
+  location: §§3.1, 3.4 and 4
+- title: A concise reference to projected Sérsic quantities
+  authors:
+  - Alister W. Graham
+  - Simon P. Driver
+  id: https://ned.ipac.caltech.edu/level5/March05/Graham/Graham2_2.html
+  location: Section 2.2
+  type: paper
+  relationship: background
+  note: The effective radius encloses half the total luminosity. The model incorporates that factor
+    in its brightness coefficient.
 classification:
-  msc2020: ["85A99", "62P35"]
-
+  msc2020:
+  - 85A99
+  - 62P35
 status:
-  scope: >-
-    The theorems concern rational model inputs, deterministic cuts,
-    stipulated aperture values and recovered counts, conditional mass ratios,
-    and search geometry. The localization scenario holds for the stipulated
-    search radii under a squared-radius area law.
+  scope: The single half-light brightness reading admits equal values at different stellar masses
+    and radii. For a separate rational cumulative-light profile with known positive mass-to-light
+    ratio, two readings at ordered positive apertures uniquely identify stellar mass and squared
+    half-light radius. The projected deterministic cut scales the exact threshold mass by the positive
+    area factor. Monaci et al. supply the astronomical input values and the published mock-visibility
+    examples. The separate aperture readings and recovery counts are stipulated model inputs.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
   main_results:
-    - declaration: "LeanPool.AgcDarkGalaxy.declared_inputs_consistent"
-      file: "LeanPool/AgcDarkGalaxy/Basic.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.surface_brightness_scaling"
-      file: "LeanPool/AgcDarkGalaxy/SurfaceBrightness.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.detection_threshold_iff"
-      file: "LeanPool/AgcDarkGalaxy/SurfaceBrightness.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.sb_nonidentifiability"
-      file: "LeanPool/AgcDarkGalaxy/SurfaceBrightness.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.inclination_projection_bounds"
-      file: "LeanPool/AgcDarkGalaxy/SurfaceBrightness.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.aperture_snr_scaling"
-      file: "LeanPool/AgcDarkGalaxy/InjectionRecovery.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.completeness_grid_radius_dependence"
-      file: "LeanPool/AgcDarkGalaxy/InjectionRecovery.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.completeness_bounds"
-      file: "LeanPool/AgcDarkGalaxy/InjectionRecovery.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.beam_dilution_bounds"
-      file: "LeanPool/AgcDarkGalaxy/BeamAndMass.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.beam_intersection_geometry"
-      file: "LeanPool/AgcDarkGalaxy/BeamAndMass.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.hi_to_stellar_lower_bound"
-      file: "LeanPool/AgcDarkGalaxy/BeamAndMass.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.dynamical_and_relhic_fences"
-      file: "LeanPool/AgcDarkGalaxy/BeamAndMass.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.pinpoint_search_area_shrink"
-      file: "LeanPool/AgcDarkGalaxy/Falsification.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.deterministic_detection_thresholds"
-      file: "LeanPool/AgcDarkGalaxy/Falsification.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.agc_capstone_fence"
-      file: "LeanPool/AgcDarkGalaxy/Falsification.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.AgcDarkGalaxy.followup_scenario_comparisons"
-      file: "LeanPool/AgcDarkGalaxy/Falsification.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-
+  - declaration: LeanPool.AgcDarkGalaxy.two_apertures_identify
+    file: LeanPool/AgcDarkGalaxy/ApertureIdentification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.projected_threshold_iff
+    file: LeanPool/AgcDarkGalaxy/SurfaceBrightness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.declared_inputs_consistent
+    file: LeanPool/AgcDarkGalaxy/Basic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.surface_brightness_scaling
+    file: LeanPool/AgcDarkGalaxy/SurfaceBrightness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.detection_threshold_iff
+    file: LeanPool/AgcDarkGalaxy/SurfaceBrightness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.sb_nonidentifiability
+    file: LeanPool/AgcDarkGalaxy/SurfaceBrightness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.inclination_projection_bounds
+    file: LeanPool/AgcDarkGalaxy/SurfaceBrightness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.aperture_snr_scaling
+    file: LeanPool/AgcDarkGalaxy/InjectionRecovery.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.completeness_grid_radius_dependence
+    file: LeanPool/AgcDarkGalaxy/InjectionRecovery.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.completeness_bounds
+    file: LeanPool/AgcDarkGalaxy/InjectionRecovery.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.beam_dilution_bounds
+    file: LeanPool/AgcDarkGalaxy/BeamAndMass.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.beam_intersection_geometry
+    file: LeanPool/AgcDarkGalaxy/BeamAndMass.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.hi_to_stellar_lower_bound
+    file: LeanPool/AgcDarkGalaxy/BeamAndMass.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.dynamical_and_relhic_fences
+    file: LeanPool/AgcDarkGalaxy/BeamAndMass.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.pinpoint_search_area_shrink
+    file: LeanPool/AgcDarkGalaxy/Falsification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.deterministic_detection_thresholds
+    file: LeanPool/AgcDarkGalaxy/Falsification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.agc_capstone_fence
+    file: LeanPool/AgcDarkGalaxy/Falsification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LeanPool.AgcDarkGalaxy.followup_scenario_comparisons
+    file: LeanPool/AgcDarkGalaxy/Falsification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
 automation:
   methods:
-    - method: "manual"
-      tool_setup: >-
-        Joe Bolle led the research and selected the model.
-    - method: "agent"
-      tool_setup: >-
-        AI assisted with Lean formalization, audit, and porting.
-  notes: >-
-    The original code credits Joe Bolle and Kai. The original Lean proof-writing
-    split awaits author confirmation.
-
+  - method: manual
+    tool_setup: Joe Bolle led the research and selected the model.
+  - method: agent
+    tool_setup: AI assisted with Lean formalization, audit, and porting.
+  notes: The original code credits Joe Bolle and Kai. The original Lean proof-writing split awaits
+    author confirmation.
 fidelity:
-  divergences: >-
-    The rational brightness coefficient incorporates the half-light factor.
-    Inclination is a stipulated projected-area factor. Beam dilution follows
-    the declared area model, and the 5-arcsecond localization is a stipulated
-    scenario. The aperture readings and recovery counts are stipulated model
-    inputs. Positive-emission recovery adds a positive-flux condition to
-    the squared signal-to-noise magnitude cut.
-
+  divergences: The rational brightness coefficient incorporates the half-light factor. Inclination
+    is a stipulated projected-area factor. Beam dilution follows the declared area model, and the
+    5-arcsecond localization is a stipulated scenario. The aperture readings and recovery counts
+    are stipulated model inputs. Positive-emission recovery adds a positive-flux condition to the
+    squared signal-to-noise magnitude cut.
 review:
-  status: "agent-reviewed"
-  notes: >-
-    Challenge statements restate main declarations with exact
-    binders and hypotheses. Submission differs only in proof
-    terms. Each submission proof names the matching Lean theorem.
+  status: agent-reviewed
+  notes: Challenge statements restate main declarations with exact binders and hypotheses. Submission
+    differs only in proof terms. Each submission proof names the matching Lean theorem.

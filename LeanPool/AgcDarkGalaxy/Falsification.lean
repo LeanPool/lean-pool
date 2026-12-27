@@ -7,6 +7,8 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.AgcDarkGalaxy.BeamAndMass
+public import LeanPool.AgcDarkGalaxy.InjectionRecovery
+public import LeanPool.AgcDarkGalaxy.SurfaceBrightness
 
 /-!
 # Deterministic detection thresholds and follow-up geometry
@@ -113,20 +115,14 @@ theorem detection_above_curve {lim m q k re : Rat}
 and fall below it at the doubled radius. -/
 theorem nondetection_radius_gap {lim q k re m : Rat}
     (hq : 0 < q) (hk : 0 < k) (hre : 0 < re)
-    (_hlim : 0 < lim)
     (hlo : thresholdMass lim q k re ≤ m)
     (hhi : m < thresholdMass lim q k (2 * re)) :
     lim ≤ surfaceBrightness m q k re
       ∧ surfaceBrightness m q k (2 * re) < lim
       ∧ thresholdMass lim q k (2 * re)
         = 4 * thresholdMass lim q k re := by
-  have hquad : thresholdMass lim q k (2 * re)
-      = 4 * thresholdMass lim q k re := by
-    have h := thresholdMass_radius_scaling (s := 2)
-      (lim := lim) (q := q) (k := k) (re := re)
-    grind
   exact ⟨(threshold_le_iff hq hk hre).mpr hlo,
-    (lt_threshold_iff hq hk (by grind)).mpr hhi, hquad⟩
+    (lt_threshold_iff hq hk (by grind)).mpr hhi, thresholdMass_doubling_radius⟩
 
 /-- Three stipulated cells have recovery fractions below one half, and one
 has a fraction above one half. The unrecovered fraction is three fifths
@@ -137,8 +133,8 @@ theorem stipulated_low_completeness :
       ∧ completeness gridRe4M5e7I60 gridTrials < 1 / 2
       ∧ 1 / 2 < completeness gridRe2M5e7I0 gridTrials
       ∧ 1 - completeness gridRe6M1e8I60 gridTrials = 3 / 5 := by
-  unfold completeness gridRe6M1e8I60 gridRe6M1e8I80
-    gridRe4M5e7I60 gridRe2M5e7I0 gridTrials
+  rw [grid_re6_m1e8_fractions.2.1, grid_re6_m1e8_fractions.2.2,
+    grid_re4_m5e7_fractions.2.1, grid_re2_m5e7_fractions.1]
   grind
 
 /-- Magnitude cut at five in squared form, together with the two stipulated
@@ -184,13 +180,8 @@ theorem deterministic_detection_thresholds {lim m q k re flux sigmaPix area : Ra
         ↔ 25 * noiseSq sigmaPix area ≤ flux ^ 2)
       ∧ (PositiveEmissionRecovery flux sigmaPix area
         ↔ 0 < flux ∧ 25 * noiseSq sigmaPix area ≤ flux ^ 2) := by
-  have hquad : thresholdMass lim q k (2 * re)
-      = 4 * thresholdMass lim q k re := by
-    have h := thresholdMass_radius_scaling (s := 2)
-      (lim := lim) (q := q) (k := k) (re := re)
-    grind
   exact ⟨fun h => nondetection_below_threshold hq hk hre h,
-    fun h => detection_above_curve hq hk hre h, hquad,
+    fun h => detection_above_curve hq hk hre h, thresholdMass_doubling_radius,
     stipulated_low_completeness.1,
     (snr_decision_threshold hs ha).1, positive_emission_recovery_iff hs ha⟩
 
@@ -208,18 +199,13 @@ theorem classification_needs_radius {q k : Rat}
       ∧ hiToStellar hiMass 1 / hiToStellar hiMass 9 = 9
       ∧ (9 : Rat) ≠ 1 := by
   refine ⟨?_, ?_, by grind⟩
-  · unfold surfaceBrightness luminosityOf
-    grind
+  · simpa only [mul_one] using same_sb_mass_ratio_nine (m := 1) hq hk
   · unfold hiToStellar hiMass
     grind
 
-/-- A tidal-tail reading and an almost-dark reading are not
-separated by any quantity formalized here: the declared
-neighbour separations exceed twenty HI radii, which is
-arithmetic the paper uses against a tidal origin, while
-the same declared inputs leave the stellar mass anywhere
-below the threshold curve. Both directions are stated so
-neither is oversold. -/
+/-- Monaci et al. §3.1 give the neighbour distances and H I radius.
+Their tidal-tail comparison uses typical lengths up to 150 kpc. The separate
+twenty-radius test below is arithmetic on the paper's input distances. -/
 theorem tidal_vs_dark_not_decided :
     20 < neighbourSep2Kpc / hiRadiusKpc
       ∧ completeness gridRe6M5e7I0 gridTrials = 0
@@ -243,7 +229,7 @@ doubling. Candidate only, not a confirmed dark galaxy:
 every number is conditional on its declared inputs, cited
 to Monaci et al. 2026 or stipulated in the model. -/
 theorem agc_capstone_fence {q k sb src beam lim re star : Rat}
-    (hq : 0 < q) (hk : 0 < k) (_hre : 0 < re)
+    (hq : 0 < q) (hk : 0 < k)
     (hsb : 0 < sb) (hsrc : 0 < src) (hbeam : 0 < beam)
     (hstar : 0 < star) :
     (star ≤ stellarMassLimit → 40 ≤ hiToStellar hiMass star)
@@ -264,18 +250,13 @@ theorem agc_capstone_fence {q k sb src beam lim re star : Rat}
       ∧ hiMass / relhicHiCeiling = 2000 / 3 := by
   have hni := sb_nonidentifiability (q := q) (k := k)
     (by grind) (by grind)
-  have hquad : thresholdMass lim q k (2 * re)
-      = 4 * thresholdMass lim q k re := by
-    have h := thresholdMass_radius_scaling (s := 2)
-      (lim := lim) (q := q) (k := k) (re := re)
-    grind
   exact ⟨fun h => hi_to_stellar_at_least_forty hstar h,
     fun h => hi_to_stellar_weakened_by_radius hstar h,
     hni.2.2.1, hni.2.2.2,
     grid_re2_m5e7_fractions.1, grid_re4_m5e7_fractions.1,
     grid_re6_m5e7_fraction,
     dilutedBrightness_lt hsb hsrc hbeam,
-    pinpoint_shrink_vs_fashi_prior (by grind), hquad,
+    pinpoint_shrink_vs_fashi_prior (by grind), thresholdMass_doubling_radius,
     hi_over_relhic_ceiling.1⟩
 
 /-- Stipulated signed readings, grid fractions, and the square-law

@@ -6,6 +6,7 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import LeanPool.AgcDarkGalaxy.ApertureIdentification
 public import LeanPool.AgcDarkGalaxy.Basic
 public import LeanPool.AgcDarkGalaxy.BeamAndMass
 public import LeanPool.AgcDarkGalaxy.Falsification
@@ -22,6 +23,19 @@ Statements for the registered model results.
 open LeanPool.AgcDarkGalaxy
 
 challenge_pair
+
+public theorem two_apertures_identify_challenge :
+    ∀ {m m' q s s' a b : Rat}, 0 < m → 0 < m' → 0 < q → 0 < s → 0 < s' →
+      0 < a → a < b →
+      enclosedLight (luminosityOf m q) s a = enclosedLight (luminosityOf m' q) s' a →
+      enclosedLight (luminosityOf m q) s b = enclosedLight (luminosityOf m' q) s' b →
+      m = m' ∧ s = s' :=
+  _root_.LeanPool.AgcDarkGalaxy.two_apertures_identify
+
+public theorem projected_threshold_iff_challenge :
+    ∀ {lim m q k re a : Rat}, 0 < q → 0 < k → 0 < re → 0 < a →
+      (lim ≤ surfaceBrightnessProj m q k re a ↔ a * thresholdMass lim q k re ≤ m) :=
+  _root_.LeanPool.AgcDarkGalaxy.projected_threshold_iff
 
 public theorem declared_inputs_consistent_challenge :
     hiMass / stellarMassLimit = 40
@@ -88,7 +102,7 @@ public theorem inclination_projection_bounds_challenge :
   _root_.LeanPool.AgcDarkGalaxy.inclination_projection_bounds
 
 public theorem aperture_snr_scaling_challenge :
-    ∀ {flux sigmaPix area t s : Rat}, sigmaPix ≠ 0 → 0 < area → s ≠ 0 →
+    ∀ {flux sigmaPix area t s : Rat}, sigmaPix ≠ 0 → 0 < area →
       snrSq (s * flux) sigmaPix area
           = s ^ 2 * snrSq flux sigmaPix area
         ∧ snrSq flux sigmaPix (s * area)
@@ -161,7 +175,7 @@ public theorem hi_to_stellar_lower_bound_challenge :
   _root_.LeanPool.AgcDarkGalaxy.hi_to_stellar_lower_bound
 
 public theorem dynamical_and_relhic_fences_challenge :
-    ∀ {star : Rat}, 0 ≤ star → star ≤ stellarMassLimit →
+    ∀ {star : Rat}, star ≤ stellarMassLimit →
       hiMass / dynamicalMassEdgeOn = 4 / 11
         ∧ stellarMassLimit / dynamicalMassEdgeOn = 1 / 110
         ∧ (hiMass + star) / dynamicalMassEdgeOn ≤ 41 / 110
@@ -197,7 +211,7 @@ public theorem deterministic_detection_thresholds_challenge :
   _root_.LeanPool.AgcDarkGalaxy.deterministic_detection_thresholds
 
 public theorem agc_capstone_fence_challenge :
-    ∀ {q k sb src beam lim re star : Rat}, 0 < q → 0 < k → 0 < re → 0 < sb → 0 < src → 0 <
+    ∀ {q k sb src beam lim re star : Rat}, 0 < q → 0 < k → 0 < sb → 0 < src → 0 <
       beam → 0 < star →
       (star ≤ stellarMassLimit → 40 ≤ hiToStellar hiMass star)
         ∧ (star ≤ 4 * stellarMassLimit

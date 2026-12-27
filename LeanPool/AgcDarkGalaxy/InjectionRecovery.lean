@@ -6,7 +6,7 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.AgcDarkGalaxy.SurfaceBrightness
+public import LeanPool.AgcDarkGalaxy.Basic
 
 /-!
 # Aperture signal-to-noise and injection-recovery completeness
@@ -51,15 +51,13 @@ theorem snrSq_flux_scaling {flux sigmaPix area s : Rat} :
   unfold snrSq noiseSq
   grind
 
-theorem snrSq_area_scaling {flux sigmaPix area s : Rat}
-    (hs : s ≠ 0) (harea : area ≠ 0) (hsig : sigmaPix ≠ 0) :
+theorem snrSq_area_scaling {flux sigmaPix area s : Rat} :
     snrSq flux sigmaPix (s * area)
       = snrSq flux sigmaPix area / s := by
   unfold snrSq noiseSq
   grind
 
-theorem snrSq_sigma_scaling {flux sigmaPix area s : Rat}
-    (hs : s ≠ 0) (harea : area ≠ 0) (hsig : sigmaPix ≠ 0) :
+theorem snrSq_sigma_scaling {flux sigmaPix area s : Rat} :
     snrSq flux (s * sigmaPix) area
       = snrSq flux sigmaPix area / s ^ 2 := by
   unfold snrSq noiseSq
@@ -128,24 +126,19 @@ theorem snrSq_anti_area {flux sigmaPix area area' : Rat}
 noise: area quadruples, signal-to-noise squared quarters.
 The aperture shadow of the inverse-square surface
 brightness law. -/
-theorem snrSq_aperture_doubling {flux sigmaPix k r : Rat}
-    (hs : sigmaPix ≠ 0) (hk : k ≠ 0) (hr : r ≠ 0) :
+theorem snrSq_aperture_doubling {flux sigmaPix k r : Rat} :
     snrSq flux sigmaPix (searchArea k (2 * r))
       = snrSq flux sigmaPix (searchArea k r) / 4 := by
   have harea : searchArea k (2 * r) = 4 * searchArea k r := by
     unfold searchArea
     grind
   rw [harea]
-  have h := snrSq_area_scaling (s := 4) (flux := flux)
-    (sigmaPix := sigmaPix) (area := searchArea k r)
-    (by grind) (by unfold searchArea; grind) hs
-  grind
+  exact snrSq_area_scaling
 
 /-- Main declaration: aperture signal-to-noise scaling and
 threshold characterisation, squared form throughout. -/
 theorem aperture_snr_scaling {flux sigmaPix area t s : Rat}
-    (hs : sigmaPix ≠ 0) (ha : 0 < area)
-    (hs' : s ≠ 0) :
+    (hs : sigmaPix ≠ 0) (ha : 0 < area) :
     snrSq (s * flux) sigmaPix area
         = s ^ 2 * snrSq flux sigmaPix area
       ∧ snrSq flux sigmaPix (s * area)
@@ -155,7 +148,7 @@ theorem aperture_snr_scaling {flux sigmaPix area t s : Rat}
       ∧ noiseSq sigmaPix (s * area)
         = s * noiseSq sigmaPix area := by
   exact ⟨snrSq_flux_scaling,
-    snrSq_area_scaling hs' (by grind) hs,
+    snrSq_area_scaling,
     snrSq_threshold_iff hs ha,
     noiseSq_area_scaling⟩
 
@@ -352,8 +345,8 @@ theorem grid_inclination_spread_small :
 grid, exact fractions, with the radius dependence stated as
 the headline. At declared mass `5 * 10 ^ 7` recovery goes
 `5 / 6` to `1 / 60` to `0` as radius goes 2 to 4 to 6 kpc
-face-on; at `10 ^ 8` and radius 6 kpc it remains at most
-`2 / 5`. A completeness or mass-limit number without its
+face-on; at `10 ^ 8` and radius 6 kpc the 60° and 80° cells give
+`2 / 5` and `3 / 10`. A completeness or mass-limit number without its
 radius cell is not a complete statement. Declared grid
 inputs from the 2026-12-26 reanalysis; aperture method. -/
 theorem completeness_grid_radius_dependence :
@@ -367,10 +360,12 @@ theorem completeness_grid_radius_dependence :
       ∧ completeness gridRe4M1e8I0 gridTrials = 5 / 6
       ∧ InInterval 0 1
           (completeness gridRe4M5e7I60 gridTrials) := by
-  unfold completeness gridRe2M5e7I0 gridRe4M5e7I0
-    gridRe6M5e7I0 gridRe6M1e8I60 gridRe6M1e8I80
-    gridRe4M1e8I0 gridRe4M5e7I60 gridTrials InInterval
-  grind
+  refine ⟨grid_re2_m5e7_fractions.1, grid_re4_m5e7_fractions.1,
+    grid_re6_m5e7_fraction, grid_radius_drop_face_on.1,
+    grid_re6_m1e8_fractions.2.1, grid_re6_m1e8_fractions.2.2,
+    grid_re4_m1e8_fractions.1, ?_⟩
+  rw [grid_re4_m5e7_fractions.2.1]
+  exact ⟨by grind, by grind⟩
 
 /-- Main declaration: abstract completeness bounds. Every
 declared cell fraction lies in the unit interval, recovery

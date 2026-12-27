@@ -7,6 +7,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.AgcDarkGalaxy
+public import LeanPool.AgcDarkGalaxy.ApertureIdentification
 public import LeanPool.AgcDarkGalaxy.Basic
 public import LeanPool.AgcDarkGalaxy.BeamAndMass
 public import LeanPool.AgcDarkGalaxy.Falsification

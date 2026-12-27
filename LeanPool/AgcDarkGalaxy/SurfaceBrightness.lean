@@ -7,6 +7,8 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.AgcDarkGalaxy.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
 
 /-!
 # Surface-brightness scaling and detection thresholds
@@ -25,8 +27,7 @@ public section
 
 /-! ## Basic form and positivity -/
 
-theorem surfaceBrightness_eq {m q k re : Rat}
-    (hq : q ≠ 0) (hk : k ≠ 0) (hre : re ≠ 0) :
+theorem surfaceBrightness_eq {m q k re : Rat} :
     surfaceBrightness m q k re = m / (q * k * re ^ 2) := by
   unfold surfaceBrightness luminosityOf
   grind
@@ -39,23 +40,21 @@ theorem surfaceBrightness_half_light (m q apertureCoefficient re : Rat) :
   unfold surfaceBrightness searchArea
   grind
 
+private theorem brightness_denominator_pos {q k re : Rat}
+    (hq : 0 < q) (hk : 0 < k) (hre : 0 < re) : 0 < q * k * re ^ 2 :=
+  mul_pos (mul_pos hq hk) (pow_pos hre 2)
+
 theorem surfaceBrightness_pos {m q k re : Rat}
     (hm : 0 < m) (hq : 0 < q) (hk : 0 < k) (hre : 0 < re) :
     0 < surfaceBrightness m q k re := by
-  rw [surfaceBrightness_eq (by grind) (by grind) (by grind)]
-  apply div_pos_of hm
-  have h1 : (0 : Rat) < re * re := Rat.mul_pos hre hre
-  have h2 := Rat.mul_pos (Rat.mul_pos hq hk) h1
-  grind
+  rw [surfaceBrightness_eq]
+  exact div_pos_of hm (brightness_denominator_pos hq hk hre)
 
 theorem surfaceBrightness_nonneg {m q k re : Rat}
     (hm : 0 ≤ m) (hq : 0 < q) (hk : 0 < k) (hre : 0 < re) :
     0 ≤ surfaceBrightness m q k re := by
-  rw [surfaceBrightness_eq (by grind) (by grind) (by grind)]
-  apply div_nonneg_of hm
-  have h1 : (0 : Rat) < re * re := Rat.mul_pos hre hre
-  have h2 := Rat.mul_pos (Rat.mul_pos hq hk) h1
-  grind
+  rw [surfaceBrightness_eq]
+  exact div_nonneg_of hm (brightness_denominator_pos hq hk hre)
 
 theorem luminosityOf_pos {m q : Rat}
     (hm : 0 < m) (hq : 0 < q) : 0 < luminosityOf m q :=
@@ -66,8 +65,7 @@ theorem luminosityOf_mass_scaling {m q s : Rat} :
   unfold luminosityOf
   grind
 
-theorem luminosityOf_q_scaling {m q s : Rat}
-    (hq : q ≠ 0) (hs : s ≠ 0) :
+theorem luminosityOf_q_scaling {m q s : Rat} :
     luminosityOf m (s * q) = luminosityOf m q / s := by
   unfold luminosityOf
   grind
@@ -80,22 +78,19 @@ theorem surfaceBrightness_mass_scaling {m q k re s : Rat} :
   unfold surfaceBrightness luminosityOf
   grind
 
-theorem surfaceBrightness_q_scaling {m q k re s : Rat}
-    (hq : q ≠ 0) (hs : s ≠ 0) :
+theorem surfaceBrightness_q_scaling {m q k re s : Rat} :
     surfaceBrightness m (s * q) k re
       = surfaceBrightness m q k re / s := by
   unfold surfaceBrightness luminosityOf
   grind
 
-theorem surfaceBrightness_radius_scaling {m q k re s : Rat}
-    (hq : q ≠ 0) (hk : k ≠ 0) (hre : re ≠ 0) (hs : s ≠ 0) :
+theorem surfaceBrightness_radius_scaling {m q k re s : Rat} :
     surfaceBrightness m q k (s * re)
       = surfaceBrightness m q k re / s ^ 2 := by
   unfold surfaceBrightness luminosityOf
   grind
 
-theorem surfaceBrightness_shape_scaling {m q k re s : Rat}
-    (hs : s ≠ 0) :
+theorem surfaceBrightness_shape_scaling {m q k re s : Rat} :
     surfaceBrightness m q (s * k) re
       = surfaceBrightness m q k re / s := by
   unfold surfaceBrightness luminosityOf
@@ -111,13 +106,12 @@ theorem surfaceBrightness_joint_scaling {m q k re s : Rat}
   unfold surfaceBrightness luminosityOf
   grind
 
-theorem surfaceBrightness_doubling_radius {m q k re : Rat}
-    (hq : q ≠ 0) (hk : k ≠ 0) (hre : re ≠ 0) :
+theorem surfaceBrightness_doubling_radius {m q k re : Rat} :
     surfaceBrightness m q k (2 * re)
       = surfaceBrightness m q k re / 4 := by
   have h : surfaceBrightness m q k (2 * re)
       = surfaceBrightness m q k re / 2 ^ 2 :=
-    surfaceBrightness_radius_scaling hq hk hre (by grind)
+    surfaceBrightness_radius_scaling
   grind
 
 theorem surfaceBrightness_doubling_mass {m q k re : Rat} :
@@ -125,11 +119,10 @@ theorem surfaceBrightness_doubling_mass {m q k re : Rat} :
       = 2 * surfaceBrightness m q k re :=
   surfaceBrightness_mass_scaling
 
-theorem surfaceBrightness_doubling_q {m q k re : Rat}
-    (hq : q ≠ 0) :
+theorem surfaceBrightness_doubling_q {m q k re : Rat} :
     surfaceBrightness m (2 * q) k re
       = surfaceBrightness m q k re / 2 :=
-  surfaceBrightness_q_scaling hq (by grind)
+  surfaceBrightness_q_scaling
 
 /-- Main declaration: the three scaling laws together, with
 the joint mass-radius invariance that makes surface
@@ -147,10 +140,10 @@ theorem surface_brightness_scaling {m q k re s : Rat}
       ∧ surfaceBrightness m q k (2 * re)
         = surfaceBrightness m q k re / 4 := by
   refine ⟨surfaceBrightness_mass_scaling,
-    surfaceBrightness_q_scaling hq hs,
-    surfaceBrightness_radius_scaling hq hk hre hs,
+    surfaceBrightness_q_scaling,
+    surfaceBrightness_radius_scaling,
     surfaceBrightness_joint_scaling hq hk hre hs, ?_⟩
-  exact surfaceBrightness_doubling_radius hq hk hre
+  exact surfaceBrightness_doubling_radius
 
 /-! ## Monotonicity -/
 
@@ -158,95 +151,35 @@ theorem surfaceBrightness_mono_mass {m m' q k re : Rat}
     (hq : 0 < q) (hk : 0 < k) (hre : 0 < re) (h : m ≤ m') :
     surfaceBrightness m q k re
       ≤ surfaceBrightness m' q k re := by
-  rw [surfaceBrightness_eq (by grind) (by grind) (by grind),
-    surfaceBrightness_eq (by grind) (by grind) (by grind)]
-  apply div_le_div_of_cross
-  · have h1 : (0 : Rat) < re * re := Rat.mul_pos hre hre
-    have h2 := Rat.mul_pos (Rat.mul_pos hq hk) h1
-    grind
-  · have h1 : (0 : Rat) < re * re := Rat.mul_pos hre hre
-    have h2 := Rat.mul_pos (Rat.mul_pos hq hk) h1
-    grind
-  · have hden : (0 : Rat) ≤ q * k * re ^ 2 := by
-      have h1 : (0 : Rat) < re * re := Rat.mul_pos hre hre
-      have h2 := Rat.mul_pos (Rat.mul_pos hq hk) h1
-      grind
-    exact Rat.mul_le_mul_of_nonneg_right h hden
+  simp only [surfaceBrightness_eq]
+  exact div_le_div_of_nonneg_right h (le_of_lt (brightness_denominator_pos hq hk hre))
 
 theorem surfaceBrightness_strictMono_mass {m m' q k re : Rat}
     (hq : 0 < q) (hk : 0 < k) (hre : 0 < re) (h : m < m') :
     surfaceBrightness m q k re
       < surfaceBrightness m' q k re := by
-  rw [surfaceBrightness_eq (by grind) (by grind) (by grind),
-    surfaceBrightness_eq (by grind) (by grind) (by grind)]
-  apply div_lt_div_of_cross_lt
-  · have h1 : (0 : Rat) < re * re := Rat.mul_pos hre hre
-    have h2 := Rat.mul_pos (Rat.mul_pos hq hk) h1
-    grind
-  · have h1 : (0 : Rat) < re * re := Rat.mul_pos hre hre
-    have h2 := Rat.mul_pos (Rat.mul_pos hq hk) h1
-    grind
-  · have hden : (0 : Rat) < q * k * re ^ 2 := by
-      have h1 : (0 : Rat) < re * re := Rat.mul_pos hre hre
-      have h2 := Rat.mul_pos (Rat.mul_pos hq hk) h1
-      grind
-    have := Rat.mul_lt_mul_of_pos_right h hden
-    grind
+  simp only [surfaceBrightness_eq]
+  exact div_lt_div_of_pos_right h (brightness_denominator_pos hq hk hre)
 
 theorem surfaceBrightness_anti_radius {m q k re re' : Rat}
     (hm : 0 ≤ m) (hq : 0 < q) (hk : 0 < k)
     (hre : 0 < re) (h : re ≤ re') :
     surfaceBrightness m q k re'
       ≤ surfaceBrightness m q k re := by
-  rw [surfaceBrightness_eq (by grind) (by grind) (by grind),
-    surfaceBrightness_eq (by grind) (by grind) (by grind)]
-  apply div_le_div_of_cross
-  · have h1 : (0 : Rat) < re' * re' :=
-      Rat.mul_pos (by grind) (by grind)
-    have h2 := Rat.mul_pos (Rat.mul_pos hq hk) h1
-    grind
-  · have h1 : (0 : Rat) < re * re := Rat.mul_pos hre hre
-    have h2 := Rat.mul_pos (Rat.mul_pos hq hk) h1
-    grind
-  · have hsq : re * re ≤ re' * re' := sq_mono (by grind) h
-    have hqk : (0 : Rat) ≤ q * k :=
-      Rat.mul_nonneg (by grind) (by grind)
-    have h3 := Rat.mul_le_mul_of_nonneg_left hsq hqk
-    have h4 := Rat.mul_le_mul_of_nonneg_right h3 hm
-    have he1 : m * (q * k * re ^ 2)
-        = (q * k * re ^ 2) * m := by grind
-    have he2 : m * (q * k * re' ^ 2)
-        = (q * k * re' ^ 2) * m := by grind
-    grind
+  simp only [surfaceBrightness_eq]
+  apply div_le_div_of_nonneg_left hm (brightness_denominator_pos hq hk hre)
+  exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (le_of_lt hre) h 2)
+    (le_of_lt (mul_pos hq hk))
 
 theorem surfaceBrightness_anti_q {m q q' k re : Rat}
     (hm : 0 ≤ m) (hq : 0 < q) (hk : 0 < k)
     (hre : 0 < re) (h : q ≤ q') :
     surfaceBrightness m q' k re
       ≤ surfaceBrightness m q k re := by
-  rw [surfaceBrightness_eq (by grind) (by grind) (by grind),
-    surfaceBrightness_eq (by grind) (by grind) (by grind)]
-  apply div_le_div_of_cross
-  · have h1 : (0 : Rat) < re * re := Rat.mul_pos hre hre
-    have h2 := Rat.mul_pos (Rat.mul_pos (by grind : (0:Rat) < q') hk) h1
-    grind
-  · have h1 : (0 : Rat) < re * re := Rat.mul_pos hre hre
-    have h2 := Rat.mul_pos (Rat.mul_pos hq hk) h1
-    grind
-  · have h3 : q * k * re ^ 2 ≤ q' * k * re ^ 2 := by
-      have h4 := Rat.mul_le_mul_of_nonneg_right h
-        (by grind : (0 : Rat) ≤ k)
-      have hre2 : (0 : Rat) ≤ re ^ 2 := by
-        have hsq := sq_nonneg re
-        grind
-      have h5 := Rat.mul_le_mul_of_nonneg_right h4 hre2
-      grind
-    have h6 := Rat.mul_le_mul_of_nonneg_right h3 hm
-    have he1 : m * (q * k * re ^ 2)
-        = (q * k * re ^ 2) * m := by grind
-    have he2 : m * (q' * k * re ^ 2)
-        = (q' * k * re ^ 2) * m := by grind
-    grind
+  simp only [surfaceBrightness_eq]
+  apply div_le_div_of_nonneg_left hm (brightness_denominator_pos hq hk hre)
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h (le_of_lt hk))
+    (le_of_lt (pow_pos hre 2))
 
 /-! ## Detection threshold characterisation -/
 
@@ -257,22 +190,8 @@ theorem threshold_le_iff {lim m q k re : Rat}
     (hq : 0 < q) (hk : 0 < k) (hre : 0 < re) :
     lim ≤ surfaceBrightness m q k re
       ↔ thresholdMass lim q k re ≤ m := by
-  have hden : (0 : Rat) < q * k * re ^ 2 := by
-    have h1 : (0 : Rat) < re * re := Rat.mul_pos hre hre
-    have h2 := Rat.mul_pos (Rat.mul_pos hq hk) h1
-    grind
-  rw [surfaceBrightness_eq (by grind) (by grind) (by grind)]
-  constructor
-  · intro h
-    have h' : lim / 1 ≤ m / (q * k * re ^ 2) := by grind
-    have hc := cross_le_of_div_le (by grind) hden h'
-    unfold thresholdMass
-    grind
-  · intro h
-    have h' : lim / 1 ≤ m / (q * k * re ^ 2) :=
-      div_le_div_of_cross (by grind) hden (by
-        unfold thresholdMass at h; grind)
-    grind
+  rw [surfaceBrightness_eq, le_div_iff₀ (brightness_denominator_pos hq hk hre)]
+  simp only [thresholdMass, mul_assoc]
 
 theorem lt_threshold_iff {lim m q k re : Rat}
     (hq : 0 < q) (hk : 0 < k) (hre : 0 < re) :
@@ -300,6 +219,12 @@ theorem thresholdMass_radius_scaling {lim q k re s : Rat} :
       = s ^ 2 * thresholdMass lim q k re := by
   unfold thresholdMass
   grind
+
+/-- Doubling the radius quadruples the threshold at the same aperture coefficient. -/
+theorem thresholdMass_doubling_radius {lim q k re : Rat} :
+    thresholdMass lim q k (2 * re) = 4 * thresholdMass lim q k re := by
+  simpa only [show (2 : Rat) ^ 2 = 4 by norm_num] using
+    thresholdMass_radius_scaling (lim := lim) (q := q) (k := k) (re := re) (s := 2)
 
 theorem thresholdMass_q_scaling {lim q k re s : Rat} :
     thresholdMass lim (s * q) k re
@@ -353,20 +278,14 @@ theorem detection_threshold_iff {lim m q k re : Rat}
   refine ⟨threshold_le_iff hq hk hre,
     lt_threshold_iff hq hk hre, ?_, ?_,
     thresholdMass_at_limit (by grind) (by grind) (by grind)⟩
-  · have h := thresholdMass_radius_scaling (s := 2)
-      (lim := lim) (q := q) (k := k) (re := re)
-    grind
+  · exact thresholdMass_doubling_radius
   · have h := thresholdMass_q_scaling (s := 2)
       (lim := lim) (q := q) (k := k) (re := re)
     grind
 
-/-- Declared-grid consequence: at fixed limit and shape, the
-threshold mass at the paper's `M/Lg = 1` visibility radius
-4 kpc against `M/Lg = 0.5` at 5 kpc is in ratio
-`(1 * 16) / (0.5 * 25) = 32 / 25`. The two declared
-visibility radii are not the same mass threshold; quoting
-either without its `q` misstates the limit by this factor.
-Declared inputs: Monaci et al. 2026. -/
+/-- Toy-model threshold comparison for a common cut and aperture coefficient.
+Monaci et al. §3.4 report visibility at both radii at the same injected stellar mass.
+The ratio of cut thresholds below comes from the declared brightness model. -/
 theorem paper_visibility_threshold_ratio {lim k : Rat}
     (hlim : lim ≠ 0) (hk : k ≠ 0) :
     thresholdMass lim 1 k paperVisibleRadiusOne
@@ -414,10 +333,8 @@ theorem sb_nonidentifiability {q k : Rat}
           f (surfaceBrightness m q k re) = m)
       ∧ (¬ ∃ g : Rat → Rat, ∀ m re : Rat,
           g (surfaceBrightness m q k re) = re) := by
-  have hsb : surfaceBrightness 9 q k 3
-      = surfaceBrightness 1 q k 1 := by
-    unfold surfaceBrightness luminosityOf
-    grind
+  have hsb : surfaceBrightness 9 q k 3 = surfaceBrightness 1 q k 1 := by
+    simpa only [mul_one] using same_sb_mass_ratio_nine (m := 1) hq hk
   refine ⟨hsb, by grind, ?_, ?_⟩
   · rintro ⟨f, hf⟩
     have h1 := hf 9 3
@@ -436,57 +353,16 @@ theorem sb_eq_iff {m m' q k re re' : Rat}
     (hq : 0 < q) (hk : 0 < k) (hre : 0 < re) (hre' : 0 < re') :
     surfaceBrightness m q k re = surfaceBrightness m' q k re'
       ↔ m * re' ^ 2 = m' * re ^ 2 := by
-  rw [surfaceBrightness_eq (by grind) (by grind) (by grind),
-    surfaceBrightness_eq (by grind) (by grind) (by grind)]
-  have hden : (0 : Rat) < q * k * re ^ 2 := by
-    have h1 : (0 : Rat) < re * re := Rat.mul_pos hre hre
-    have h2 := Rat.mul_pos (Rat.mul_pos hq hk) h1
-    grind
-  have hden' : (0 : Rat) < q * k * re' ^ 2 := by
-    have h1 : (0 : Rat) < re' * re' := Rat.mul_pos hre' hre'
-    have h2 := Rat.mul_pos (Rat.mul_pos hq hk) h1
-    grind
+  simp only [surfaceBrightness_eq]
+  rw [div_eq_div_iff (ne_of_gt (brightness_denominator_pos hq hk hre))
+    (ne_of_gt (brightness_denominator_pos hq hk hre'))]
+  have hqk : q * k ≠ 0 := ne_of_gt (mul_pos hq hk)
   constructor
   · intro h
-    have hle1 : m / (q * k * re ^ 2)
-        ≤ m' / (q * k * re' ^ 2) := by grind
-    have hle2 : m' / (q * k * re' ^ 2)
-        ≤ m / (q * k * re ^ 2) := by grind
-    have hc1 := cross_le_of_div_le hden hden' hle1
-    have hc2 := cross_le_of_div_le hden' hden hle2
-    have hqk : (0 : Rat) < q * k := Rat.mul_pos hq hk
-    have hrw1 : (q * k) * (m * re' ^ 2)
-        ≤ (q * k) * (m' * re ^ 2) := by
-      have he1 : (q * k) * (m * re' ^ 2)
-          = m * (q * k * re' ^ 2) := by grind
-      have he2 : (q * k) * (m' * re ^ 2)
-          = m' * (q * k * re ^ 2) := by grind
-      grind
-    have hrw2 : (q * k) * (m' * re ^ 2)
-        ≤ (q * k) * (m * re' ^ 2) := by
-      have he1 : (q * k) * (m' * re ^ 2)
-          = m' * (q * k * re ^ 2) := by grind
-      have he2 : (q * k) * (m * re' ^ 2)
-          = m * (q * k * re' ^ 2) := by grind
-      grind
-    have hle1' := Rat.le_of_mul_le_mul_left hrw1 hqk
-    have hle2' := Rat.le_of_mul_le_mul_left hrw2 hqk
-    grind
+    apply mul_left_cancel₀ hqk
+    linear_combination h
   · intro h
-    have hcross : m * (q * k * re' ^ 2)
-        = m' * (q * k * re ^ 2) := by
-      have he1 : m * (q * k * re' ^ 2)
-          = (q * k) * (m * re' ^ 2) := by grind
-      have he2 : m' * (q * k * re ^ 2)
-          = (q * k) * (m' * re ^ 2) := by grind
-      grind
-    have hle1 : m / (q * k * re ^ 2)
-        ≤ m' / (q * k * re' ^ 2) :=
-      div_le_div_of_cross hden hden' (by grind)
-    have hle2 : m' / (q * k * re' ^ 2)
-        ≤ m / (q * k * re ^ 2) :=
-      div_le_div_of_cross hden' hden (by grind)
-    grind
+    linear_combination (q * k) * h
 
 /-! ## Projection / inclination factor -/
 
@@ -496,8 +372,7 @@ theorem surfaceBrightnessProj_face_on {m q k re : Rat} :
   unfold surfaceBrightnessProj
   grind
 
-theorem surfaceBrightnessProj_scaling {m q k re a s : Rat}
-    (ha : a ≠ 0) (hs : s ≠ 0) :
+theorem surfaceBrightnessProj_scaling {m q k re a s : Rat} :
     surfaceBrightnessProj m q k re (s * a)
       = surfaceBrightnessProj m q k re a / s := by
   unfold surfaceBrightnessProj
@@ -533,18 +408,19 @@ theorem surfaceBrightnessProj_bounds {m q k re a a0 : Rat}
             (by grind : (0 : Rat) ≤ surfaceBrightness m q k re)
           grind)
 
+/-- A positive projected area factor gives the exact mass cutoff in the declared model. -/
+theorem projected_threshold_iff {lim m q k re a : Rat}
+    (hq : 0 < q) (hk : 0 < k) (hre : 0 < re) (ha : 0 < a) :
+    lim ≤ surfaceBrightnessProj m q k re a ↔ a * thresholdMass lim q k re ≤ m := by
+  unfold surfaceBrightnessProj
+  rw [le_div_iff₀ ha, threshold_le_iff hq hk hre]
+  simp only [thresholdMass, mul_comm lim a, mul_assoc]
+
 theorem thresholdMass_proj_scaling {lim q k re a : Rat}
     (hq : 0 < q) (hk : 0 < k) (hre : 0 < re) (ha : 0 < a) :
     lim ≤ surfaceBrightnessProj (a * thresholdMass lim q k re)
         q k re a := by
-  have h1 : surfaceBrightness (a * thresholdMass lim q k re)
-        q k re
-      = a * lim := by
-    rw [surfaceBrightness_mass_scaling,
-      thresholdMass_at_limit (by grind) (by grind) (by grind)]
-  unfold surfaceBrightnessProj
-  rw [h1]
-  grind
+  exact (projected_threshold_iff hq hk hre ha).2 (le_refl _)
 
 /-- Main declaration: projection bounds collected. The
 declared area factor moves the threshold mass by exactly
