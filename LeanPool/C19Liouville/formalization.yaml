@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Finite C19 phase-space volume preservation
-  description: The complete action-derived two-field C19 position-Verlet update preserves finite-dimensional complex product Lebesgue volume for every finite iterate. A lossless coordinate chart and an exact staggered momentum chart connect the abstract shear theorem to the native Psi-chi update. Symplecticity and exact finite-step Hamiltonian conservation are outside this result.
+  name: Finite C19 phase-space volume and symplectic preservation
+  description: The complete action-derived two-field C19 position-Verlet update preserves finite-dimensional complex product Lebesgue volume for every finite iterate. A lossless coordinate chart and an exact staggered momentum chart connect the abstract shear theorem to the native Psi-chi update. The complete native action gradient and symmetric Hessian imply exact one-step and finite-orbit symplecticity. Exact finite-step Hamiltonian conservation is outside this result.
   authors:
   - G. D. Partin
   license: MIT
@@ -12,12 +12,12 @@ classification:
   - 70H15
 sources:
 - title: LeanLiouvilleDerivation
-  id: https://github.com/gpartin/LeanLiouvilleDerivation/tree/652e829dad2631bc856b26174b9bb4b204499b77
+  id: https://github.com/gpartin/LeanLiouvilleDerivation/tree/f7c5745723feca9beef2bed66501a03dfef7900a
   relationship: other
   note: Upstream Lean formalization pinned at the source commit.
 related_formalizations:
 - name: gpartin/LeanLiouvilleDerivation
-  id: https://github.com/gpartin/LeanLiouvilleDerivation/tree/652e829dad2631bc856b26174b9bb4b204499b77
+  id: https://github.com/gpartin/LeanLiouvilleDerivation/tree/f7c5745723feca9beef2bed66501a03dfef7900a
   relationship: adapts
   note: LeanPool port changes imports and style while preserving theorem statements.
 status:
@@ -30,10 +30,15 @@ status:
   - declaration: Liouville.c19_iterate_volume
   - declaration: Liouville.nativeStaggeredStep_measurePreserving
   - declaration: Liouville.native_staggered_conjugacy
+  - declaration: Liouville.coordAcceleration_eq_neg_nativeGradient
+  - declaration: Liouville.nativePairStep_symplectic
+  - declaration: Liouville.nativePairStep_iterate_symplectic
+  - declaration: Liouville.c19_pair_symplectic
+  - declaration: Liouville.c19_iterate_symplectic
 automation:
   methods:
   - method: other
   notes: G. D. Partin directed the project. An AI assistant wrote the Lean formalization and local port.
 review:
   status: Local verification
-  notes: Exact finite-volume theorem for the native update. The volume-preserving shear architecture is generic; the C19-specific content is the full action-force measurability and native coordinate conjugacy. No symplectic or exact energy-conservation claim.
+  notes: Exact finite-volume and symplectic theorems for the same native update. The volume shear is generic; the symplectic result additionally proves the implemented force is the complete action gradient and uses its symmetric mixed variations. No exact nonlinear energy-conservation claim.
