@@ -1,0 +1,138 @@
+slug: gravity-hesitance-atmosphere
+
+title: "Gravitational hesitance atmosphere: mass difference, retention evolution, and light-bounce identification of sigma"
+
+summary: >-
+  Exact rational formalization of a candidate gravitational
+  hesitance boundary of declared width sigma at declared scale
+  height H. No added numbers: every quantity is a declared
+  input or falls out of the known scale-height, surface-gravity,
+  Jeans, escape, and thermal relations and the specified
+  dynamics. Effective gravity fraction relaxes to H/(H+sigma),
+  atmosphere sees effective height H+sigma and equilibrium
+  column scaled by 1+sigma/H, escape fraction is reduced, and
+  reported mass differs from outside mass by the hesitance
+  fraction with difference over reported mass sigma/H. Light
+  bouncing off the same boundary is BounceInterface sharp
+  reflection attenuated across the same width, imported and
+  reused; that electromagnetic channel identifies sigma, as
+  does the mass difference, including by two-wavenumber bounce
+  ratio with no sharp amplitude needed. Scale height, Jeans
+  parameter, and escape speed alone cannot recover sigma,
+  proved as an obstruction. Cross-channel mismatch is a kill
+  criterion, not a refit. C19 foundation is Greg D. Partin's
+  construction, credited distinctly, not a coauthor, no C19
+  result used. Candidate model only; physical realization
+  remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.GravityHesitanceAtmosphere
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: GravityHesitanceAtmosphere original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/gravity-hesitance-atmosphere
+  license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed
+  and selected the model, and reviewed the result; Kai (AI)
+  wrote most of the Lean proofs and carried out the
+  formalization and pool port. Joe Bolle is responsible for
+  the submission, on branch
+  malahydeal/gravity-hesitance-atmosphere of
+  malahydeal/lean-pool. Licenses distinct: this Lean source
+  Apache-2.0; imported BounceInterface Apache-2.0 (Joseph
+  Bolle), reused for sharp reflection and attenuation
+  filter; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
+  Partin MIT, credited distinctly, not a coauthor, no C19
+  result used. No added numbers: declared inputs only, all
+  else falls out of the known relations and dynamics.
+
+main_declarations:
+  - LeanPool.GravityHesitanceAtmosphere.scale_height_jeans_escape_relations
+  - LeanPool.GravityHesitanceAtmosphere.hesitance_mass_difference
+  - LeanPool.GravityHesitanceAtmosphere.gravity_relaxation_evolution
+  - LeanPool.GravityHesitanceAtmosphere.atmosphere_column_evolution
+  - LeanPool.GravityHesitanceAtmosphere.gravity_attainment_and_obstruction
+  - LeanPool.GravityHesitanceAtmosphere.atmosphere_attainment
+  - LeanPool.GravityHesitanceAtmosphere.retention_comparison
+  - LeanPool.GravityHesitanceAtmosphere.layer_profile_column
+  - LeanPool.GravityHesitanceAtmosphere.light_bounce_attenuation
+  - LeanPool.GravityHesitanceAtmosphere.light_bounce_identifies_sigma
+  - LeanPool.GravityHesitanceAtmosphere.two_wavenumber_identification
+  - LeanPool.GravityHesitanceAtmosphere.cross_channel_consistency
+  - LeanPool.GravityHesitanceAtmosphere.sigma_obstruction_from_gravity_alone
+  - LeanPool.GravityHesitanceAtmosphere.falsification_kill_criteria
+  - LeanPool.GravityHesitanceAtmosphere.capstone_gravity_hesitance_atmosphere
+
+main_results:
+  - declaration: LeanPool.GravityHesitanceAtmosphere.scale_height_jeans_escape_relations
+    informal: >-
+      From declared known relations alone Jeans parameter is radius over scale height, escape squared is twice surface gravity times radius, Jeans is escape over twice thermal; sigma does not appear.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.hesitance_mass_difference
+    informal: >-
+      Hesitance is exactly a mass difference: reported mass scaled by effective gravity fraction, difference is hesitance fraction of outside mass, difference over reported mass is sigma/H, sigma recovered from hesitance fraction.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.gravity_relaxation_evolution
+    informal: >-
+      Gravity relaxation fixed point, exact error as hesitance fraction power, contraction between starts.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.atmosphere_column_evolution
+    informal: >-
+      Column equilibrium scaled by 1+sigma/H, exact retention-power error, nonnegativity, exact escape account.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.gravity_attainment_and_obstruction
+    informal: >-
+      Positive width finite-step arrival only from target, every tolerance met, zero width one-step arrival, driven attainment exists.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.atmosphere_attainment
+    informal: >-
+      Equilibrium approached within every tolerance, finite arrival only from equilibrium, unique driven source attains any target in one step.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.retention_comparison
+    informal: >-
+      Wider hesitance strictly lowers escape, raises retention, equilibrium column, and retained column. Hesitance can give atmosphere.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.layer_profile_column
+    informal: >-
+      Exact geometric layer-profile column sum and bound.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.light_bounce_attenuation
+    informal: >-
+      Light bounce is BounceInterface rEff at load k*sigma, sign by impedance jump, magnitude strictly below sharp, coherent plus diffuse energy equals sharp.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.light_bounce_identifies_sigma
+    informal: >-
+      Sigma falls out of sharp over bounced amplitude; distinct widths give distinct bounces; wider bounces less.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.two_wavenumber_identification
+    informal: >-
+      Bounce ratio at two wavenumbers identifies sigma with no sharp amplitude needed.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.cross_channel_consistency
+    informal: >-
+      Optically identified width predicts mass difference exactly; matching channels imply same width, mismatch falsifies.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.sigma_obstruction_from_gravity_alone
+    informal: >-
+      Scale height, Jeans, escape do not contain sigma; no function of them recovers every width.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.falsification_kill_criteria
+    informal: >-
+      Finite arrival, escape at baseline, reported mass at outside mass, bounce at sharp, wrong sign, equilibrium at no-hesitance column are impossible at positive width.
+  - declaration: LeanPool.GravityHesitanceAtmosphere.capstone_gravity_hesitance_atmosphere
+    informal: >-
+      Capstone: atmosphere scaled, escape reduced, mass difference sigma/H, light identifies sigma, gravity alone cannot. Candidate only.
+
+tags:
+  - mathematical-physics
+  - atmosphere
+  - interface
+  - falsification
+
+msc:
+  - 85A05
+  - 35L05
