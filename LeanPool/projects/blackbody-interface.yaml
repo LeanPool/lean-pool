@@ -21,13 +21,13 @@ branch: mathematical physics
 entry_module: LeanPool.BlackbodyInterface
 
 authors:
-  - Joe Bolle
+  - Joseph Bolle
   - Kai
 
 source:
   title: BlackbodyInterface original Lean formalization by Joe Bolle with Kai
   authors:
-    - Joe Bolle
+    - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool/tree/effcaf8a2f26e06e508bf38d6f42c1a742892570/LeanPool/BlackbodyInterface
   github_repo: malahydeal/lean-pool
