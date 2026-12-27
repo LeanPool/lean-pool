@@ -23,8 +23,8 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 # Irrationality of the sum of `1 / (qᵏ - 1)`
 
 For every integer `q ≥ 2` the sum of `1 / (qᵏ - 1)` over `k ≥ 1` is irrational. For `q = 2` this is
-the Erdős–Borwein constant `1 + 1/3 + 1/7 + 1/15 + …`, whose irrationality is due to P. Erdős
-(1948). P. B. Borwein (1992) proved the irrationality for a wider class of series.
+the Erdős–Borwein constant `1 + 1/3 + 1/7 + 1/15 + …`. P. Erdős (1948) proved the
+irrationality for the full integer range `q ≥ 2`. P. B. Borwein (1992) covered a wider class.
 
 The proof uses rational approximations. The function
 `(T - q)⋯(T - qⁿ) / (Tⁿ (T - 1)(q T - 1)⋯(qⁿ T - 1))` is summed over `T = q, q², q³, …`. Its
