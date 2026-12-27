@@ -32,9 +32,7 @@ current ratios.  Both increments use the same old state. -/
 @[expose] def rowStep (r s : Rat) (p : Rat × Rat) : Rat × Rat :=
   (p.1 + s * p.2, r * p.1 + p.2)
 
-/-- Boundary state of the triangular grid after `n` rows, from a general initial
-state `(a, b)`.  Rows are added inductively; this recursion is the specified
-model. -/
+/-- State after `n` synchronous transfer steps from the initial coordinates `(a, b)`. -/
 @[expose] def gridStateFrom (r s a b : Rat) : Nat → Rat × Rat
   | 0 => (a, b)
   | n + 1 => rowStep r s (gridStateFrom r s a b n)
@@ -318,9 +316,7 @@ theorem currentFrom_increment (r s a b : Rat) (n : Nat) :
   have h := currentFrom_succ r s a b n
   grind
 
-/-- Second difference of the moments is `r * s` times the moment itself: the
-sequence is convex exactly in the regime `r * s ≥ 0`, with curvature
-proportional to its own height. -/
+/-- At every offset, the second difference is `r * s` times the moment at that offset. -/
 theorem momentsFrom_second_difference (r s a b : Rat)
     (n : Nat) :
     momentsFrom r s a b (n + 2)
