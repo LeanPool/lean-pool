@@ -1,6 +1,6 @@
 /-
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joe Bolle, Kai
 -/
 
 module
@@ -16,9 +16,15 @@ Lean core only, no Mathlib. Builds on `Potential`:
 
 Declared two-site model: a uniform pair at mean density `y`
 splits to `y + d`, `y - d` (mean preserved exactly). The
-local (uncoupled) energy change is `splitDelta`; a bond
-penalty `kappa * d^2` is added for the coupled pair, giving
-`coupledDelta`. This `kappa * d^2` bond is a declared
+local (uncoupled) energy change is `splitDelta`; the bond
+penalty `2 * kappa * d^2` is added for the coupled pair,
+giving `coupledDelta`. This is the same normalization as
+`Chain`/`Interface`: one bond costs
+`(kappa / 2) * (b - a)^2`, and a split pair has
+`b - a = 2 * d`, hence `(kappa / 2) * (2 * d)^2 =
+2 * kappa * d^2`. It also matches the merged
+DensityGradient chain energy `(kappa / 2)` times the
+adjacent-difference sum. The bond form is a declared
 reduced-model coupling, not derived from full C19; whether
 the full interface bond has this form is an open question.
 
@@ -29,12 +35,12 @@ Headlines, all exact over `Rat`:
   `4970`, `10914`, `15785` respectively; `d = 184` lands
   exactly on the integer convex bounds `177` and `545`.
 * Coupled split beats uniform iff `kappa < kappaCrit y d`,
-  with `kappaCrit 361 d = 1/2 - d^4/(2*19^8)`, e.g.
-  `kappaCrit 361 184` lies between `46/100` and `47/100`.
+  with `kappaCrit 361 d = 1/4 - d^4/(4*19^8)`, e.g.
+  `kappaCrit 361 184` lies between `23/100` and `47/200`.
 * At the clock density `2289/10`, `compFpp` is exactly
   `-24831621806957/67934252164000`; a `d = 100` split gains
   between `2855` and `2856` locally and still beats uniform
-  for any `kappa ≤ 1/4`.
+  for any `kappa ≤ 1/8`.
 * In the convex region (`compFpp y ≥ 0`, in particular
   `y ≤ 177` or `y ≥ 545`) no split beats uniform for any
   `kappa ≥ 0`: phase separation is impossible there in
@@ -82,18 +88,20 @@ local energy. -/
     / (2 * 19 ^ 8)
 
 /-- Coupled split energy change: local change plus the
-declared bond penalty `kappa * d^2`. -/
+declared bond penalty `2 * kappa * d^2`, i.e. the
+`(kappa / 2) * ((y - d) - (y + d))^2` single-bond cost in
+the `Chain`/`Interface` normalization. -/
 @[expose] def coupledDelta (kappa S0 y d : Rat) : Rat :=
-  splitDelta S0 y d + kappa * (d * d)
+  splitDelta S0 y d + 2 * kappa * (d * d)
 
 /-- Critical bond strength: coupled split beats uniform
 exactly below this threshold (for `d ≠ 0`). Defined as a
 polynomial in `d` so it is meaningful also at `d = 0`,
-where it equals `-compFpp y`. -/
+where it equals `-compFpp y / 2`. -/
 @[expose] def kappaCrit (y d : Rat) : Rat :=
-  -compFpp y
+  (-compFpp y
     - (15 * (y - 361) ^ 2 * (d * d) + (d * d) ^ 2)
-      / (2 * 19 ^ 8)
+      / (2 * 19 ^ 8)) / 2
 
 /-- The splitting identity restated for `splitDelta`. -/
 theorem splitDelta_eq (S0 y d : Rat) :
@@ -142,7 +150,7 @@ bond strength. This one identity drives every threshold
 theorem below. -/
 theorem coupledDelta_eq_factor (kappa S0 y d : Rat) :
     coupledDelta kappa S0 y d
-      = (kappa - kappaCrit y d) * (d * d) := by
+      = 2 * (kappa - kappaCrit y d) * (d * d) := by
   unfold coupledDelta kappaCrit
   rw [splitDelta_eq]
   unfold splitRemainder
@@ -260,13 +268,13 @@ theorem splitGain_361 (S0 d : Rat) :
 
 /-- Critical bond strength at mean `361`, exact. -/
 theorem kappaCrit_361 (d : Rat) :
-    kappaCrit 361 d = 1 / 2 - (d * d) ^ 2 / (2 * 19 ^ 8) := by
+    kappaCrit 361 d = 1 / 4 - (d * d) ^ 2 / (4 * 19 ^ 8) := by
   unfold kappaCrit
   rw [compFpp_361]
   grind
 
 theorem kappaCrit_zero_d (y : Rat) :
-    kappaCrit y 0 = -compFpp y := by
+    kappaCrit y 0 = -compFpp y / 2 := by
   unfold kappaCrit
   grind
 
@@ -367,23 +375,23 @@ theorem splitGain_361_ordering (S0 : Rat) :
   constructor <;> grind
 
 /-- Critical bond strengths at the explicit splits,
-exact rational brackets. All are close to `1/2`: the
+exact rational brackets. All are close to `1/4`: the
 sixth-order remainder only shaves a few percent. -/
 theorem kappaCrit_361_100_bounds :
-    49 / 100 < kappaCrit 361 100
-      ∧ kappaCrit 361 100 < 1 / 2 := by
+    49 / 200 < kappaCrit 361 100
+      ∧ kappaCrit 361 100 < 1 / 4 := by
   rw [kappaCrit_361]
   constructor <;> grind
 
 theorem kappaCrit_361_150_bounds :
-    12 / 25 < kappaCrit 361 150
-      ∧ kappaCrit 361 150 < 49 / 100 := by
+    6 / 25 < kappaCrit 361 150
+      ∧ kappaCrit 361 150 < 49 / 200 := by
   rw [kappaCrit_361]
   constructor <;> grind
 
 theorem kappaCrit_361_184_bounds :
-    46 / 100 < kappaCrit 361 184
-      ∧ kappaCrit 361 184 < 47 / 100 := by
+    23 / 100 < kappaCrit 361 184
+      ∧ kappaCrit 361 184 < 47 / 200 := by
   rw [kappaCrit_361]
   constructor <;> grind
 
@@ -406,37 +414,37 @@ theorem splitGain_clock_100_bounds (S0 : Rat) :
   constructor <;> grind
 
 /-- Critical bond strength at the clock density for
-`d = 100`, exact bracket around `0.2855`. -/
+`d = 100`, exact bracket around `0.1428`. -/
 theorem kappaCrit_clock_100_bounds :
-    7 / 25 < kappaCrit (2289 / 10) 100
-      ∧ kappaCrit (2289 / 10) 100 < 29 / 100 := by
+    7 / 50 < kappaCrit (2289 / 10) 100
+      ∧ kappaCrit (2289 / 10) 100 < 29 / 200 := by
   unfold kappaCrit
   simp [compFpp]
   constructor <;> grind
 
 /-- Critical bond strength at the clock density for
-`d = 50`, exact bracket around `0.346`. -/
+`d = 50`, exact bracket around `0.173`. -/
 theorem kappaCrit_clock_50_bounds :
-    17 / 50 < kappaCrit (2289 / 10) 50
-      ∧ kappaCrit (2289 / 10) 50 < 7 / 20 := by
+    17 / 100 < kappaCrit (2289 / 10) 50
+      ∧ kappaCrit (2289 / 10) 50 < 7 / 40 := by
   unfold kappaCrit
   simp [compFpp]
   constructor <;> grind
 
 /-- Clock-density split gain condition: any bond
-`kappa ≤ 1/4` still lets the `d = 100` clock split beat
+`kappa ≤ 1/8` still lets the `d = 100` clock split beat
 uniform. -/
 theorem coupledDelta_clock_100_neg {kappa S0 : Rat}
-    (hk : kappa ≤ 1 / 4) :
+    (hk : kappa ≤ 1 / 8) :
     coupledDelta kappa S0 (2289 / 10) 100 < 0 := by
   rw [coupledDelta_neg_iff (by grind : (100 : Rat) ≠ 0)]
   have hb := kappaCrit_clock_100_bounds
   grind
 
 /-- Narrower clock split, weaker requirement on the bond:
-`kappa ≤ 1/3` suffices at `d = 50`. -/
+`kappa ≤ 1/6` suffices at `d = 50`. -/
 theorem coupledDelta_clock_50_neg {kappa S0 : Rat}
-    (hk : kappa ≤ 1 / 3) :
+    (hk : kappa ≤ 1 / 6) :
     coupledDelta kappa S0 (2289 / 10) 50 < 0 := by
   rw [coupledDelta_neg_iff (by grind : (50 : Rat) ≠ 0)]
   have hb := kappaCrit_clock_50_bounds
@@ -449,7 +457,7 @@ profile, bond included, exactly under the threshold. -/
 theorem two_phase_beats_uniform {kappa S0 d : Rat}
     (hd : d ≠ 0) (hk : kappa < kappaCrit 361 d) :
     compF S0 (361 + d) + compF S0 (361 - d)
-        + kappa * (d * d)
+        + 2 * kappa * (d * d)
       < 2 * compF S0 361 := by
   have h : coupledDelta kappa S0 361 d < 0 :=
     (coupledDelta_neg_iff hd).mpr hk
@@ -457,33 +465,33 @@ theorem two_phase_beats_uniform {kappa S0 d : Rat}
   grind
 
 /-- Explicit: the `211/511` two-phase profile beats
-uniform for any bond `kappa ≤ 2/5`. -/
+uniform for any bond `kappa ≤ 1/5`. -/
 theorem two_phase_150_beats_uniform {kappa S0 : Rat}
-    (hk : kappa ≤ 2 / 5) :
+    (hk : kappa ≤ 1 / 5) :
     compF S0 (361 + 150) + compF S0 (361 - 150)
-        + kappa * (150 * 150)
+        + 2 * kappa * (150 * 150)
       < 2 * compF S0 361 := by
   apply two_phase_beats_uniform (by grind)
   have hb := kappaCrit_361_150_bounds
   grind
 
 /-- Explicit: even the shore-to-shore `177/545` profile
-beats uniform for any bond `kappa ≤ 2/5`. -/
+beats uniform for any bond `kappa ≤ 1/5`. -/
 theorem two_phase_184_beats_uniform {kappa S0 : Rat}
-    (hk : kappa ≤ 2 / 5) :
+    (hk : kappa ≤ 1 / 5) :
     compF S0 (361 + 184) + compF S0 (361 - 184)
-        + kappa * (184 * 184)
+        + 2 * kappa * (184 * 184)
       < 2 * compF S0 361 := by
   apply two_phase_beats_uniform (by grind)
   have hb := kappaCrit_361_184_bounds
   grind
 
 /-- Explicit clock profile: phases `1289/10`, `3289/10`
-beat uniform clock density for any bond `kappa ≤ 1/4`. -/
+beat uniform clock density for any bond `kappa ≤ 1/8`. -/
 theorem clock_profile_beats_uniform {kappa S0 : Rat}
-    (hk : kappa ≤ 1 / 4) :
+    (hk : kappa ≤ 1 / 8) :
     compF S0 (2289 / 10 + 100) + compF S0 (2289 / 10 - 100)
-        + kappa * (100 * 100)
+        + 2 * kappa * (100 * 100)
       < 2 * compF S0 (2289 / 10) := by
   have h : coupledDelta kappa S0 (2289 / 10) 100 < 0 :=
     coupledDelta_clock_100_neg hk
@@ -499,7 +507,7 @@ theorem two_phase_beats_and_feasible {kappa S0 d : Rat}
     (hk : kappa < kappaCrit 361 d)
     (hS : 361 + d ≤ S0) :
     compF S0 (361 + d) + compF S0 (361 - d)
-        + kappa * (d * d)
+        + 2 * kappa * (d * d)
       < 2 * compF S0 361
     ∧ 0 ≤ compensation S0 (361 + d)
     ∧ 0 ≤ compensation S0 (361 - d) := by

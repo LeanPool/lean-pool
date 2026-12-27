@@ -1,13 +1,19 @@
 /-
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joe Bolle, Kai
 -/
 
 module
 
 meta import LeanPoolLinters.Challenge
 
-public import LeanPool.PreparedStability.Imports
+public import LeanPool.PreparedStability.Chain
+public import LeanPool.PreparedStability.Dynamics
+public import LeanPool.PreparedStability.Hessian
+public import LeanPool.PreparedStability.Interface
+public import LeanPool.PreparedStability.Obstruction
+public import LeanPool.PreparedStability.PhaseSeparation
+public import LeanPool.PreparedStability.Potential
 
 namespace LeanPool.PreparedStability
 
@@ -49,8 +55,8 @@ theorem chainQ_le_gershgorin_challenge {a kappa : Rat} (hk : 0 ≤ kappa) (xs : 
 theorem coupledDelta_neg_iff_challenge {kappa S0 y d : Rat} (hd : d ≠ 0) :
     coupledDelta kappa S0 y d < 0 ↔ kappa < kappaCrit y d := sorry
 
-theorem two_phase_184_beats_uniform_challenge {kappa S0 : Rat} (hk : kappa ≤ 2 / 5) :
-    compF S0 (361 + 184) + compF S0 (361 - 184) + kappa * (184 * 184) < 2 * compF S0 361 := sorry
+theorem two_phase_184_beats_uniform_challenge {kappa S0 : Rat} (hk : kappa ≤ 1 / 5) :
+    compF S0 (361 + 184) + compF S0 (361 - 184) + 2 * kappa * (184 * 184) < 2 * compF S0 361 := sorry
 
 theorem common_freq_bracket_challenge {y : Rat} (h : c19w y = y) :
     690 < y ∧ y < 691 := sorry

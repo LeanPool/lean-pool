@@ -6,8 +6,8 @@ project:
   name: "Prepared-background stability of the C19 compensated sector"
   description: >-
     Exact rational formalization of compensated C19 density stability: splitting identity and boundary, finite-chain minimizers, interface ramps, transfer dynamics, Hessian thresholds, phase-separation critical coupling, and common-frequency obstruction.
-  authors: ["Joseph Bolle"]
-  responsible_maintainers: ["Joseph Bolle"]
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
@@ -17,8 +17,15 @@ sources:
     type: "paper"
     relationship: "formalizes"
     note: >-
-      Candidate-model gate record. Declared inputs and scope fences in
+      Background record, CC BY 4.0, distinct from this Apache-2.0 Lean source by Joe Bolle with Kai. Candidate-model gate record. Declared inputs and scope fences in
       the project card are part of the formalization claim.
+
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "formalizes"
+    note: "C19 local potential/action inputs credited to Greg D. Partin, Apache-2.0, distinct from this project; Partin is not a coauthor here, and full C19 dynamical stability is not claimed."
 
 classification:
   msc2020: ["81Q05", "35P25"]
@@ -95,16 +102,16 @@ automation:
   methods:
     - method: "manual"
       tool_setup: >-
-        Joseph Bolle directed the research and selected the model.
+        Joe Bolle directed the research and selected the model.
     - method: "agent"
       tool_setup: >-
-        AI assisted with the Lean formalization, audit, and LeanPool port.
+        Kai (AI) assisted with the Lean formalization, audit, and LeanPool port.
   notes: >-
-    Mixed provenance. Joseph Bolle is responsible for the submission.
+    Mixed provenance. Joe Bolle is responsible for the submission.
 
 fidelity:
   divergences: >-
-    Proved integer stability bounds are y at most 177 and y at least 545; approximate roots 177.56 and 544.44 are not formal main results. Compensation boundary S0 and stability boundary are not identified. Supporting-line existence for the chain minimizer is a stated hypothesis. Common-frequency root existence over Rat is not claimed, only bracket and uniqueness.
+    Proved integer stability bounds are y at most 177 and y at least 545; approximate roots 177.56 and 544.44 are not formal main results. Compensation boundary S0 and stability boundary are not identified. Supporting-line existence for the chain minimizer is a stated hypothesis. Common-frequency aligned rotating ansatz root existence over Rat is not claimed, only bracket (690, 691) and uniqueness. Coupling normalization is aligned: one bond (kappa/2)(b-a)^2, split pair 2 kappa d^2, matching merged DensityGradient PR #1587; 177/545 beats uniform for kappa at most 1/5.
 
 review:
   status: "agent-reviewed"

@@ -1,11 +1,12 @@
 /-
-Copyright (c) 2026 Lean Pool contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Lean Pool contributors
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joe Bolle, Kai
 -/
-module  -- shake: keep-all --deprecated_module: ignore
+
+module -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
+
 public import LeanPool.PreparedStability
 public import LeanPool.PreparedStability.Chain
 public import LeanPool.PreparedStability.Dynamics
