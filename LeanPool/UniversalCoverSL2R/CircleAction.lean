@@ -246,7 +246,8 @@ lemma isCircleLift_one_translation {f : ℝ → ℝ} (hf : Continuous f) (h : Is
     exact hf.sub continuous_id
   exact ⟨n 0, fun t => by rw [hn t, hc.isConst_of_preconnectedSpace t 0]⟩
 
-/-- The action of an invertible matrix lifts to a continuous map with a prescribed value. -/
+/-- The action of an invertible matrix lifts to a continuous map taking `t₀` to `s` when
+`A(exp(2πit₀))` is a positive multiple of `exp(2πis)`. -/
 lemma exists_continuous_isCircleLift {A : Matrix (Fin 2) (Fin 2) ℝ} (hA : A.det ≠ 0) {t₀ s : ℝ}
     (hs : ∃ c : ℝ, 0 < c ∧ matrixAction A (unitExp t₀) = c * unitExp s) :
     ∃ f : ℝ → ℝ, Continuous f ∧ f t₀ = s ∧ IsCircleLift A f := by
@@ -256,8 +257,8 @@ lemma exists_continuous_isCircleLift {A : Matrix (Fin 2) (Fin 2) ℝ} (hA : A.de
     ((circleCover_eq_direction_iff (matrixAction_ne_zero hA (unitExp_ne_zero t₀)) s).2 hs)
   exact ⟨F, F.continuous, h0, (isCircleLift_iff hA F).2 (congrFun h1)⟩
 
-/-- The action of an invertible matrix lifts to a homeomorphism of `ℝ` with a prescribed value
-at one point. -/
+/-- The action of an invertible matrix lifts to a homeomorphism of `ℝ` taking `t₀` to `s` when
+`A(exp(2πit₀))` is a positive multiple of `exp(2πis)`. -/
 lemma exists_homeomorph_isCircleLift {A : Matrix (Fin 2) (Fin 2) ℝ} (hA : A.det ≠ 0) {t₀ s : ℝ}
     (hs : ∃ c : ℝ, 0 < c ∧ matrixAction A (unitExp t₀) = c * unitExp s) :
     ∃ f : ℝ ≃ₜ ℝ, f t₀ = s ∧ IsCircleLift A f := by

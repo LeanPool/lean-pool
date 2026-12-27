@@ -54,8 +54,8 @@ main_results:
   informal: The inclusion of the circle in SL(2, R) as the group of rotations is a homotopy
     equivalence.
 - declaration: LeanPool.UniversalCoverSL2R.exists_lift_zero_eq_iff
-  informal: The values at 0 of the lifts to R of the action of a matrix u of SL(2, R) on the
-    circle, for the covering t -> exp(2 pi i t), are the arguments of the first column of u.
+  informal: A real number t is the value at 0 of a lift of u exactly when exp(2 pi i t) is the
+    unit vector in the direction of the first column of u. Thus t is an angle measured in turns.
 - declaration: LeanPool.UniversalCoverSL2R.nonempty_homeomorph_euclideanSpace
   informal: The group of the pairs of a matrix of SL(2, R) and a lift of its action on the
     circle is homeomorphic to Euclidean 3-space.
@@ -94,8 +94,9 @@ main_results:
 - declaration: LeanPool.UniversalCoverSL2R.isCyclic_of_finite
   informal: Every finite subgroup of SL(2, R) is cyclic.
 - declaration: LeanPool.UniversalCoverSL2R.exists_homeomorph_isCircleLift
-  informal: The action of an invertible real 2 x 2 matrix on the circle lifts to a homeomorphism
-    of R with a prescribed value at one point.
+  informal: For an invertible real 2 x 2 matrix A, its action on the circle of half-lines lifts
+    to a homeomorphism of R taking t₀ to s whenever A(exp(2 pi i t₀)) is a positive multiple of
+    exp(2 pi i s).
 - declaration: LeanPool.UniversalCoverSL2R.continuous_eval
   informal: The covering group acts continuously on R.
 - declaration: LeanPool.UniversalCoverSL2R.strictMono_lift
