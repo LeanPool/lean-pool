@@ -1,0 +1,139 @@
+slug: prepared-ring-topology
+
+title: "Prepared ring topology: closing the chain halves the critical coupling, topology flip interval"
+
+summary: >-
+  Closing the merged PreparedStability open chain into a ring by adding exactly one bond, from the last site back to the first, with the same imported bond law (kappa/2)*(jump)^2, flips the phase-separation verdict at finite size. The equal two-block reflected profile, n sites at 361-d and n sites at 361+d with mean 361, has open excess n*splitDelta S0 361 d + 2*kappa*d^2 over uniform (one interface) and ring excess n*splitDelta S0 361 d + 4*kappa*d^2 (two interfaces). It beats uniform on the open chain exactly when kappa < n*kappaCrit 361 d and on the ring exactly when kappa < n*kappaCrit 361 d/2, ties exact at the thresholds. At the existing witness d=184, kappaCrit 361 184 lies between 23/100 and 47/200 by the merged bounds, so the flip interval [n*kappaCrit/2, n*kappaCrit) is nonempty at every block size: open two-block beats uniform while ring two-block does not. Both critical couplings grow linearly in n and are unbounded; per-site ring interface cost 4*kappa*d^2/(n+n) is exact and epsilon-small for large n; four-site alternating against two-block coarsening differs by exactly 4*kappa*d^2; uniform ring profile minimizes under a supporting line. C19 action input is Greg D. Partin published model, credited distinctly, not a coauthor, no C19Core theorem imported. Candidate only: preparation existence, full C19 stability, and measured bounce remain open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.PreparedRingTopology
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: PreparedRingTopology original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/prepared-ring-topology
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and selected the
+  model, and reviewed the result; Kai (AI) wrote most of the Lean proofs and
+  carried out the formalization and pool port. Joe Bolle is responsible for
+  the submission, on branch malahydeal/prepared-ring-topology of
+  malahydeal/lean-pool. Licenses distinct: this Lean source Apache-2.0;
+  background main paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19
+  action Greg D. Partin published model, credited distinctly, not a
+  coauthor, no C19Core theorem imported; PreparedStability compensated
+  energy, chain energy, bond law, and thresholds are Joe Bolle with Kai,
+  merged in LeanPool. No added numbers: 361 and 19 from the C19 action
+  through PreparedStability, d=184 the existing merged witness. Candidate only.
+
+main_declarations:
+  - LeanPool.PreparedRingTopology.ring_energy_decomposition
+  - LeanPool.PreparedRingTopology.ring_ge_open_eq_iff
+  - LeanPool.PreparedRingTopology.uniform_ring_energy
+  - LeanPool.PreparedRingTopology.split_delta_factor
+  - LeanPool.PreparedRingTopology.two_block_profile_facts
+  - LeanPool.PreparedRingTopology.two_block_open_excess
+  - LeanPool.PreparedRingTopology.two_block_ring_excess
+  - LeanPool.PreparedRingTopology.two_block_interface_count
+  - LeanPool.PreparedRingTopology.open_threshold_trichotomy
+  - LeanPool.PreparedRingTopology.ring_threshold_trichotomy
+  - LeanPool.PreparedRingTopology.topology_flip_interval
+  - LeanPool.PreparedRingTopology.topology_flip_184
+  - LeanPool.PreparedRingTopology.ring_critical_coupling_linear
+  - LeanPool.PreparedRingTopology.per_site_interface_cost
+  - LeanPool.PreparedRingTopology.uniform_ring_minimizer
+  - LeanPool.PreparedRingTopology.four_site_coarsening
+  - LeanPool.PreparedRingTopology.step_ring_energy_general
+  - LeanPool.PreparedRingTopology.admissible_regimes
+  - LeanPool.PreparedRingTopology.falsification_criteria
+  - LeanPool.PreparedRingTopology.capstone_prepared_ring_topology
+
+main_results:
+  - declaration: LeanPool.PreparedRingTopology.ring_energy_decomposition
+    informal: >-
+      ring energy is open chain plus one closing bond, empty singleton pair exact.
+  - declaration: LeanPool.PreparedRingTopology.ring_ge_open_eq_iff
+    informal: >-
+      ring at least open at nonnegative coupling, equality iff zero coupling empty or first equals last.
+  - declaration: LeanPool.PreparedRingTopology.uniform_ring_energy
+    informal: >-
+      uniform profile closing bond zero, ring equals open equals n site energies.
+  - declaration: LeanPool.PreparedRingTopology.split_delta_factor
+    informal: >-
+      splitDelta equals -2 d^2 kappaCrit, derived from merged coupled factor.
+  - declaration: LeanPool.PreparedRingTopology.two_block_profile_facts
+    informal: >-
+      two-block length n+n, mean exactly 361, first and last sites.
+  - declaration: LeanPool.PreparedRingTopology.two_block_open_excess
+    informal: >-
+      open excess n splitDelta plus one interface 2 kappa d^2, factored.
+  - declaration: LeanPool.PreparedRingTopology.two_block_ring_excess
+    informal: >-
+      ring excess n splitDelta plus two interfaces 4 kappa d^2, factored.
+  - declaration: LeanPool.PreparedRingTopology.two_block_interface_count
+    informal: >-
+      interface count exact, ring excess exceeds open by one bond.
+  - declaration: LeanPool.PreparedRingTopology.open_threshold_trichotomy
+    informal: >-
+      open two-block beats uniform iff kappa below n kappaCrit, tie at threshold.
+  - declaration: LeanPool.PreparedRingTopology.ring_threshold_trichotomy
+    informal: >-
+      ring two-block beats uniform iff kappa below n kappaCrit/2, tie at threshold.
+  - declaration: LeanPool.PreparedRingTopology.topology_flip_interval
+    informal: >-
+      nonempty flip interval when kappaCrit positive, open wins ring does not.
+  - declaration: LeanPool.PreparedRingTopology.topology_flip_184
+    informal: >-
+      flip at witness d=184, explicit brackets from merged kappaCrit bounds.
+  - declaration: LeanPool.PreparedRingTopology.ring_critical_coupling_linear
+    informal: >-
+      critical couplings linear in n, exact increments, unbounded.
+  - declaration: LeanPool.PreparedRingTopology.per_site_interface_cost
+    informal: >-
+      per-site ring interface cost exact, epsilon-small for large n.
+  - declaration: LeanPool.PreparedRingTopology.uniform_ring_minimizer
+    informal: >-
+      uniform ring minimizer under supporting line, strict and tied cases.
+  - declaration: LeanPool.PreparedRingTopology.four_site_coarsening
+    informal: >-
+      alternating vs two-block four-site ring difference exactly 4 kappa d^2.
+  - declaration: LeanPool.PreparedRingTopology.step_ring_energy_general
+    informal: >-
+      general step ring energy local plus two bonds, excess forms.
+  - declaration: LeanPool.PreparedRingTopology.admissible_regimes
+    informal: >-
+      d=0 degenerate, kappaCrit nonpositive neither beats, negative coupling out of model.
+  - declaration: LeanPool.PreparedRingTopology.falsification_criteria
+    informal: >-
+      kill criteria as exact contrapositive implications.
+  - declaration: LeanPool.PreparedRingTopology.capstone_prepared_ring_topology
+    informal: >-
+      capstone conjunction topology flip thresholds scaling coarsening.
+
+tags:
+  - c19
+  - prepared-background
+  - ring-topology
+  - phase-separation
+  - interface
+  - finite-size
+  - candidate-model
+
+msc2020:
+  - "82B20"
+  - "82B26"
