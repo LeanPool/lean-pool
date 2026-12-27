@@ -78,13 +78,13 @@ sources:
       pair and accumulation uses geometric sums of geomPow.
   - title: "CapillaryRiseInterface original Lean source"
     authors: ["Joseph Bolle", "Kai"]
-    id: "PR1692_HEAD_REVISION"
+    id: "267daafedb15b483ccee5f63e851a0cf9281648d"
     type: "paper"
     relationship: "background"
     note: >-
       Original Apache-2.0 Lean source on branch
       malahydeal/capillary-rise-interface. Replace
-      PR1692_HEAD_REVISION with the full immutable reviewed
+      267daafedb15b483ccee5f63e851a0cf9281648d with the full immutable reviewed
       PR head hash before upload; do not upload placeholder.
 
 classification:
