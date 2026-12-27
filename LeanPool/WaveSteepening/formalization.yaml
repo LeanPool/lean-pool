@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Wave steepening in a discrete Burgers model: gradient amplification recurrence, finite-time shock enclosure, entropy obstruction, conservation, and rarefaction decay"
+  description: >-
+    Exact rational formalization of a specified discrete Burgers /
+    nonlinear transport model over Rat sites: conservative flux update,
+    exact Riccati gradient step with reciprocal linear decay by induction,
+    finite-time steepening bounds and sharp shock-time enclosure from
+    initial slope, unbounded approach, characteristic crossing with no
+    smooth continuation, entropy selection, boundary-flux conservation
+    over finite segments, rarefaction decay, Euler comparison, and
+    falsification criteria.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Background record, CC BY 4.0, distinct from this Apache-2.0 Lean
+      source by Joe Bolle with Kai. Context for the candidate transport
+      picture only; the discrete Burgers model, gradient recurrence,
+      shock enclosure, entropy and conservation layer are declared-model
+      formalization, and no main-paper claim is proved here.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, Apache-2.0,
+      distinct from this project; Partin is not a coauthor here, and
+      derivation of this transport model from C19 dynamics is not claimed.
+
+classification:
+  msc2020: ["35L65", "35Q53"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate model
+    only. Specified discrete model over Rat sites; no continuum PDE
+    existence, viscosity limit, or measured wave is claimed. The Rat
+    value at the shock time is a convention, fenced as one. No linear
+    transport or reflection-law content: that is LatticeTransport and
+    BounceInterface.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.WaveSteepening.flux_jump_factorization"
+      file: "LeanPool/WaveSteepening/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.grad_step_reciprocal"
+      file: "LeanPool/WaveSteepening/Gradient.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.recip_linear_decay"
+      file: "LeanPool/WaveSteepening/Gradient.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.gradient_amplification_bounds"
+      file: "LeanPool/WaveSteepening/Gradient.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.uniform_slope_euler_update"
+      file: "LeanPool/WaveSteepening/Gradient.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.euler_exact_comparison"
+      file: "LeanPool/WaveSteepening/Gradient.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.rarefaction_decay_no_shock"
+      file: "LeanPool/WaveSteepening/Gradient.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.shock_time_slope_enclosure"
+      file: "LeanPool/WaveSteepening/Shock.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.blowup_unbounded_before_shock"
+      file: "LeanPool/WaveSteepening/Shock.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.characteristic_crossing_order"
+      file: "LeanPool/WaveSteepening/Shock.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.no_smooth_continuation"
+      file: "LeanPool/WaveSteepening/Shock.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.entropy_lax_iff"
+      file: "LeanPool/WaveSteepening/Shock.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.conservation_telescoping"
+      file: "LeanPool/WaveSteepening/Conservation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.conservation_boundary_flux"
+      file: "LeanPool/WaveSteepening/Conservation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.slope_recovery_identifiability"
+      file: "LeanPool/WaveSteepening/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.falsification_kill_criteria"
+      file: "LeanPool/WaveSteepening/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.WaveSteepening.capstone_wave_steepening"
+      file: "LeanPool/WaveSteepening/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) assisted with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All inputs are declared model assumptions. The gradient update is
+    the exact Riccati flow step by definition; the Euler step a uniform
+    site triple undergoes is proved and compared separately, including
+    its sign-flip fence, so discretization and exact flow are never
+    conflated. Signed gradients are signed throughout: compression and
+    rarefaction are opposite regimes with opposite conclusions. Overlap
+    with LatticeTransport and BounceInterface: those projects prove
+    linear transport and the reflection law; this project contains no
+    reflection coefficient, impedance ratio, or linear readout and
+    re-proves none of their mains.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with their exact
+    binders and hypotheses. Submission differs from Challenge only in
+    proof terms and imports the core modules directly. Imports lists
+    the root, core modules, and Submission, excluding Challenge. Root
+    module is doc-only.
