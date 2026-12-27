@@ -1,0 +1,128 @@
+slug: fundamental-localizers
+title: Fundamental localizers, duality, and W-equivalences over a base
+summary: Grothendieck's homotopy theory of small categories with respect to a fundamental
+  localizer W, building on the basic localizers of HomotopyTheoryOfCategories. Through the twisted
+  arrow category, a functor is in W exactly when its opposite is, which gives the dual of Quillen's
+  Theorem A and the invariance of asphericity under passage to the opposite category. A functor
+  bijective on connected components whose restrictions to the components are in W is in W. Over
+  a base S, fibrewise equivalences agree with local equivalences for W-proper maps and
+  with colocal equivalences for W-smooth maps. Direct image along S → T preserves local and
+  colocal W-equivalences. Total W₀-asphericity means nonemptiness together with connectedness
+  of the category of elements of each product of representables. The latter condition also
+  follows from total W-asphericity for W ⊆ W₀. B(ℤ/2) is totally W₋₁-aspherical but not
+  totally W∞-aspherical. On the side of localizations, Grothendieck's « emballage » theorem gives an
+  equivalence of localized categories induced by the inclusion of a full subcategory, a functor of
+  path categories induces a fully faithful right adjoint between two localizations, and in a
+  category with finite products, the fibrant objects give an equivalent localization when W
+  satisfies two-out-of-three, fibrations are closed under composition and pullback, and each
+  morphism factors as a weak equivalence with the left lifting property against fibrations
+  followed by a fibration. A separate base-change theorem uses pullbacks, right properness,
+  pullback stability of fibrations, W–fibration factorization, and composition and
+  postcomposition cancellation for W.
+branch: category theory
+entry_module: LeanPool.FundamentalLocalizers
+authors:
+- Michel Hua
+source:
+  title: G. Maltsiniotis, La théorie de l'homotopie de Grothendieck, Astérisque 301 (2005)
+  url: https://www.numdam.org/item/AST_2005__301__R1_0/
+  github_repo: Commutator-IO/GrothendieckArchivesProofs
+  commit: 7be685a1013fd858c3273164d5514ccf0cd7908a
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.FundamentalLocalizers.mem_iff_op
+- LeanPool.FundamentalLocalizers.mem_of_isCoasphericalFunctor
+- LeanPool.FundamentalLocalizers.isAspherical_op_iff
+- LeanPool.FundamentalLocalizers.mem_of_bijective_of_components
+- LeanPool.FundamentalLocalizers.isTotallyAspherical_W₀_iff
+- LeanPool.FundamentalLocalizers.not_isTotallyAspherical_Winfty_singleObj
+- LeanPool.FundamentalLocalizers.isFiberwiseEquivalence_iff_isLocalEquivalence_of_isProper
+- LeanPool.FundamentalLocalizers.isFiberwiseEquivalence_iff_isColocalEquivalence_of_isSmooth
+- LeanPool.FundamentalLocalizers.IsLocalEquivalence.comp
+- LeanPool.FundamentalLocalizers.IsColocalEquivalence.comp
+- LeanPool.FundamentalLocalizers.emballage
+- LeanPool.FundamentalLocalizers.fibrantObjects_localization_equivalence
+- LeanPool.FundamentalLocalizers.BaseChangeCube.mem
+main_results:
+- declaration: LeanPool.FundamentalLocalizers.mem_iff_op
+  informal: A functor between small categories lies in a fundamental localizer W exactly when its
+    opposite functor does.
+- declaration: LeanPool.FundamentalLocalizers.mem_of_isCoasphericalFunctor
+  informal: Dual of Quillen's Theorem A for a fundamental localizer W; a functor F from A to B all
+    of whose categories b\A under objects of B are W-aspherical lies in W.
+- declaration: LeanPool.FundamentalLocalizers.mem_of_structuredArrow
+  informal: Relative dual Theorem A; for functors v from A to B and w from B to C, if every
+    induced functor c\A → c\B is in W, then v is in W.
+- declaration: LeanPool.FundamentalLocalizers.isAspherical_op_iff
+  informal: A small category is W-aspherical exactly when its opposite category is.
+- declaration: LeanPool.FundamentalLocalizers.isAspherical_of_hasInitial
+  informal: A small category with an initial object is W-aspherical for every fundamental
+    localizer W.
+- declaration: LeanPool.FundamentalLocalizers.mem_of_bijective_of_components
+  informal: A functor that is bijective on connected components and whose restrictions to the
+    connected components lie in a fundamental localizer W lies in W.
+- declaration: LeanPool.FundamentalLocalizers.preLeft_mem
+  informal: For a functor f from X to Y over S lying in W, the induced functor between the comma
+    categories of pairs (x, p(x) → s) lies in W.
+- declaration: LeanPool.FundamentalLocalizers.isAspherical_W₀_iff
+  informal: A small category is W₀-aspherical exactly when it is connected.
+- declaration: LeanPool.FundamentalLocalizers.isTotallyAspherical_W₀_iff
+  informal: A small category is totally W₀-aspherical exactly when it is nonempty and the category
+    of elements of the product of any two representable presheaves is connected.
+- declaration: LeanPool.FundamentalLocalizers.not_WNeg₁_le_W₀
+  informal: The fundamental localizer W₋₁ is not contained in W₀.
+- declaration: LeanPool.FundamentalLocalizers.not_isTotallyAspherical_Winfty_singleObj
+  informal: The one-object category of the group ℤ/2 is not totally W∞-aspherical, although it
+    is totally W₋₁-aspherical.
+- declaration: LeanPool.FundamentalLocalizers.isFiberwiseEquivalence_iff_isLocalEquivalence_of_isProper
+  informal: For categories X and Y that are W-proper over S, a functor from X to Y over S is a
+    fibrewise W-equivalence exactly when every induced functor X/s → Y/s is in W.
+- declaration: LeanPool.FundamentalLocalizers.isFiberwiseEquivalence_iff_isColocalEquivalence_of_isSmooth
+  informal: For categories X and Y that are W-smooth over S, a functor from X to Y over S is a
+    fibrewise W-equivalence exactly when every induced functor s\X → s\Y is in W.
+- declaration: LeanPool.FundamentalLocalizers.isFiberwiseEquivalence_iff_of_fibration
+  informal: If X → S and Y → S each satisfy the slice and coslice W-fibration conditions,
+    fibrewise, local and colocal W-equivalences over S coincide, and they lie in W.
+- declaration: LeanPool.FundamentalLocalizers.IsLocalEquivalence.comp
+  informal: For a functor g from S to T, a W-equivalence local over S is a W-equivalence local
+    over T when the categories over S are regarded as categories over T.
+- declaration: LeanPool.FundamentalLocalizers.IsColocalEquivalence.comp
+  informal: For a functor g from S to T, a W-equivalence colocal over S is a W-equivalence colocal
+    over T when the categories over S are regarded as categories over T.
+- declaration: LeanPool.FundamentalLocalizers.localizedFunctor_quasiInverse
+  informal: Functors compatible with classes of morphisms whose two composites are joined to the
+    identities by natural transformations with components in these classes induce quasi-inverse
+    equivalences of the localized categories.
+- declaration: LeanPool.FundamentalLocalizers.emballage
+  informal: For a full subcategory P of C and an endofunctor of C preserving W, with values in P
+    and joined to the identity by a natural transformation in W, the inclusion of P induces an
+    equivalence of the localized categories.
+- declaration: LeanPool.FundamentalLocalizers.cBar_fullyFaithful
+  informal: For classes V₀ ⊆ V, an endofunctor C sending V into V₀ with a transformation from the
+    identity in V and a common retraction of i_C(X) and C(i_X), the functor A[V₀⁻¹] → A[V⁻¹] has a
+    fully faithful right adjoint induced by C.
+- declaration: LeanPool.FundamentalLocalizers.map_eq_of_llp
+  informal: Two maps of fibrant objects that agree after precomposition with a map having the left
+    lifting property with respect to fibrations are equal in the localization of the fibrant
+    objects.
+- declaration: LeanPool.FundamentalLocalizers.fibrantObjects_localization_equivalence
+  informal: In a category with finite products and weak equivalences satisfying two-out-of-three,
+    suppose fibrations are stable under composition and pullback, and each morphism factors
+    as a weak equivalence with the left lifting property against fibrations followed by
+    a fibration. Then the inclusion of fibrant objects induces an equivalence of localizations.
+- declaration: LeanPool.FundamentalLocalizers.BaseChangeCube.mem
+  informal: Assume pullbacks, pullback stability for fibrations, and composition and
+    postcomposition cancellation for W. If W is stable under base change along fibrations
+    and each morphism factors as a weak equivalence followed by a fibration, a weak equivalence
+    between fibrations over S remains in W after base change along any map S' → S.
+tags:
+- fundamental-localizers
+- homotopy-theory-of-categories
+- quillen-theorem-a
+- localization
+msc:
+- 55U35
+- 18N40
+- 18E35
