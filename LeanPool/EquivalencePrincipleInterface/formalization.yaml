@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Equivalence principle interface: composition-dependent fall, Eotvos readout, pair evolution attains targets"
+  description: >-
+    Exact rational candidate formalization. Declared field, width,
+    scale, couplings, step size, initial separation and relative
+    velocity, targets and bounds; no added numbers. Known Eotvos
+    readout 2(a1-a2)/(a1+a2) for two bodies in the same field,
+    zero exactly at equal accelerations, with the qualitative
+    universality record cited only. Candidate hesitance fraction
+    sigma/(H+sigma) with composition coupling gives exact
+    universality exactly at zero width or equal couplings,
+    differential acceleration and readout sign, three-body
+    closure, field and width scaling, semi-implicit pair-fall
+    evolution with closed forms, curvature and modified-energy
+    invariant, driven attainment, eventual exceedance,
+    saturation bounds, obstructions and kill criteria.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "MICROSCOPE mission: final results of the test of the Equivalence Principle"
+    authors: ["Pierre Touboul", "MICROSCOPE Collaboration"]
+    id: "https://doi.org/10.1103/PhysRevLett.129.121102"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Physical Review Letters 129, 121102 (2022). Cited for the
+      qualitative record only: free-fall universality tests keep
+      returning the Eotvos readout consistent with zero for
+      different compositions. No measured value from it is used
+      anywhere in the formalization.
+
+classification:
+  msc2020: ["83C10", "83D05"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Field, width, scale, couplings, step size,
+    initial separation and relative velocity, targets and bounds
+    are declared inputs; no values are assigned and no data is
+    invented. The known relation used is the Eotvos readout
+    definition in declared dimensionless units. Whether a
+    physical interface realizes this hesitance and coupling
+    remains open; product, common-shift, single-body and
+    readout-alone obstructions are proved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.EquivalencePrincipleInterface.eotvos_null_condition"
+      file: "LeanPool/EquivalencePrincipleInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.hesitance_width_identification"
+      file: "LeanPool/EquivalencePrincipleInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.eotvos_exact_formula_inversion"
+      file: "LeanPool/EquivalencePrincipleInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.three_body_closure_ratios"
+      file: "LeanPool/EquivalencePrincipleInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.pair_step_curvature"
+      file: "LeanPool/EquivalencePrincipleInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.closed_form_pair_evolution"
+      file: "LeanPool/EquivalencePrincipleInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.modified_energy_invariant"
+      file: "LeanPool/EquivalencePrincipleInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.driven_separation_attainment"
+      file: "LeanPool/EquivalencePrincipleInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.driven_coupling_attainment"
+      file: "LeanPool/EquivalencePrincipleInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.eventual_separation_exceedance"
+      file: "LeanPool/EquivalencePrincipleInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.null_fall_attainment"
+      file: "LeanPool/EquivalencePrincipleInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.width_coupling_regimes"
+      file: "LeanPool/EquivalencePrincipleInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.eotvos_bound_saturation"
+      file: "LeanPool/EquivalencePrincipleInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.readout_obstructions"
+      file: "LeanPool/EquivalencePrincipleInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.falsification_kill_criteria"
+      file: "LeanPool/EquivalencePrincipleInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.EquivalencePrincipleInterface.capstone_equivalence_principle_interface"
+      file: "LeanPool/EquivalencePrincipleInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT,
+    universality record cited qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Exact rational arithmetic
+    throughout. The hesitance fraction, composition coupling,
+    and semi-implicit pair-fall steps are the candidate model
+    being tested, not established physics. Concrete pairs in
+    obstruction proofs are witnesses inside the relations,
+    not physical values.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.EquivalencePrincipleInterface rather than a
+    namespace. Submission differs from Challenge only in
+    proof terms. Imports lists entry, core, and Submission,
+    excluding Challenge. Branch
+    malahydeal/equivalence-principle-interface.
