@@ -3,18 +3,18 @@ slug: interface-width-evolution
 title: "Scalar interface filter: energy, spike and periodic responses, and width identification"
 
 summary: >-
-  An exact rational model of a scalar interface filter with declared input q = k*w. Each step
-  averages the previous state x and the incident amplitude a as (q*x+a)/(1+q), then applies the
-  sharp matching coefficients from BounceInterface. The filter is causal and contracts
-  same-stream state differences with retention q/(1+q). The incident flux equals the outgoing
-  flux plus the change in stored layer energy and nonnegative dissipation. A zero-state
-  incident spike attains a reflected peak with factor 1/(1+q), and finite train sums follow
-  exact geometric formulas with energy factor 1/(1+2q). The wide limit sends the zero-state
-  spike peak to zero. The constant stream initialized at equilibrium retains the full sharp
-  output for every q, and the initialized alternating orbit has amplitude factor 1/(1+2q). The
-  attained spike peak and a known nonzero sharp reference amplitude determine q. The no-output
-  result before arrival assumes zero initial state. Whether a physical graded interface
-  realizes this filter remains open.
+  An exact rational interface filter with nonnegative width parameter q = k*w and positive
+  impedances. Each step averages the previous state x and incident amplitude a as
+  (q*x+a)/(1+q), then applies the pooled sharp matching coefficients. For an arbitrary
+  incident stream on a finite observation interval, the impedance-weighted squared error of
+  the outgoing amplitudes from their sharp values equals q/(1+q) times accumulated
+  dissipation. It is bounded by q^2 times the incident first-difference energy, including
+  the initial mismatch. Incident flux balances outgoing flux, the change in stored energy
+  and dissipation. The zero-state spike realizes the known static factor 1/(1+q) at its
+  peak and has an exact finite-train energy formula. The constant equilibrium and
+  initialized alternating orbit have distinct responses. A known nonzero sharp reference
+  and the signed zero-state spike peak determine q. Physical realization by a graded
+  interface remains open.
 
 branch: mathematical physics
 
@@ -44,12 +44,14 @@ provenance_evidence: >-
   The contributor attributes Lean formalization, audit, and porting to Kai and research
   direction, model design, and review to Joe Bolle in PR comment 8112672808. Joseph
   Bolle's CC BY 4.0 paper and Greg D. Partin's MIT-licensed C19Core provide background.
-  BounceInterface supplies the sharp coefficients, matching, flux identities, and static attenuation.
+  BounceInterface supplies the sharp coefficients, flux identities, and static attenuation.
+  CoupledWaveReflection supplies the two-sided sharp matching law.
 
 main_declarations:
   - LeanPool.InterfaceWidthEvolution.evolution_linear_contraction
   - LeanPool.InterfaceWidthEvolution.causality_and_bounds
   - LeanPool.InterfaceWidthEvolution.energy_balance_storage_dissipation
+  - LeanPool.InterfaceWidthEvolution.sharp_output_error_energy
   - LeanPool.InterfaceWidthEvolution.sharp_coefficients_derived
   - LeanPool.InterfaceWidthEvolution.peak_reflection_attenuation
   - LeanPool.InterfaceWidthEvolution.train_amplitude_sum_preserved
@@ -66,19 +68,31 @@ main_declarations:
 main_results:
   - declaration: LeanPool.InterfaceWidthEvolution.evolution_linear_contraction
     informal: >-
-      The layer evolution is linear (superposition, scaling, zero fixed) and contracting: same-stream state difference decays by exactly the retention power.
+      Supporting scalar linearity and same-stream state contraction for nonnegative q, with
+      exact retention-power decay. The recurrence is the one-dimensional case of Tau Ceti's
+      generic discrete state formula in a later revision.
   - declaration: LeanPool.InterfaceWidthEvolution.causality_and_bounds
     informal: >-
-      The state depends on incident amplitudes strictly before its time. A quiet input through
-      the current step yields zero outgoing signals from the zero initial state. A bounded
-      stream gives retention-weighted bounds on the state and reflected output.
+      At positive impedances and nonnegative q, the globally bounded input gives
+      retention-weighted state and reflected-output bounds in the bundle. The standalone
+      evolve_depends_on_past and no_output_before_arrival lemmas give causality and silence
+      from zero initial state without a global bound.
   - declaration: LeanPool.InterfaceWidthEvolution.energy_balance_storage_dissipation
     informal: >-
-      Exact per-step and summed energy balance: incident flux equals outgoing flux plus stored-energy change plus nonnegative dissipation; total outgoing bounded by incident plus initial storage.
+      At positive impedances and nonnegative q, incident flux equals outgoing flux plus
+      stored-energy change plus nonnegative dissipation, at a step and summed over any
+      finite interval. Total outgoing energy is bounded by incident energy plus initial storage.
+  - declaration: LeanPool.InterfaceWidthEvolution.sharp_output_error_energy
+    informal: >-
+      At positive impedances and nonnegative q, for an arbitrary incident stream and
+      initial state, the finite-interval impedance-weighted squared error from the sharp
+      outputs equals the retention factor times cumulative dissipation. The same error is
+      bounded by q squared times the incident first-difference energy, counting the
+      initial incident sample relative to the initial state.
   - declaration: LeanPool.InterfaceWidthEvolution.sharp_coefficients_derived
     informal: >-
-      The BounceInterface coefficients combine linearly under two-sided incidence and give the
-      unique pressure and flow matching pair. At q = 0 the filter gives the sharp one-sided law
+      Reuses the unique two-sided sharp matching pair at positive impedances from
+      CoupledWaveReflection. At q = 0 the filter gives the sharp one-sided law
       in one step from any initial state.
   - declaration: LeanPool.InterfaceWidthEvolution.peak_reflection_attenuation
     informal: >-
@@ -104,7 +118,12 @@ main_results:
       arbitrary initial state.
   - declaration: LeanPool.InterfaceWidthEvolution.sign_and_range_regimes
     informal: >-
-      Reflection sign is sign of impedance jump, |R|<1, transmission in (0,2) exceeding 1 iff stiffening; attenuation strictly decreasing and retention strictly increasing in q; train sign regimes.
+      At positive impedances, reflection has the sign of the impedance jump and absolute
+      value below one. Transmission is in (0,2) and exceeds one for stiffening. Attenuation
+      strictly decreases and retention strictly increases on nonnegative q. For positive q
+      and a positive zero-state spike, the reflected samples have the sharp coefficient's
+      sign. The standalone spike formula reverses that sign for a negative spike at
+      positive q, and reflected_spike_zero_width_succ gives zero after arrival at q = 0.
   - declaration: LeanPool.InterfaceWidthEvolution.sharp_limit_recovery
     informal: >-
       The peak of a zero-state incident spike converges quantitatively to the sharp peak as q
@@ -120,9 +139,11 @@ main_results:
       determines q = k*w exactly. The filter depends only on the product of k and w.
   - declaration: LeanPool.InterfaceWidthEvolution.falsification_kill_criteria
     informal: >-
-      The bounds apply to a zero-state spike, a quiet stream from zero initial state, the
-      equilibrium constant stream, and an alternating stream initialized on its periodic orbit.
-      The theorem also gives the exact energy balance for a single step.
+      The bundle assumes positive impedances, positive q, positive spike amplitude and
+      a nonzero sharp reflected amplitude. It tests the zero-state spike, silence before
+      arrival, single-step energy balance, equilibrium constant response and initialized
+      alternating orbit. At q = 0 the arrival sample is sharp. The standalone
+      no_output_before_arrival and energy_balance_step lemmas include zero width.
   - declaration: LeanPool.InterfaceWidthEvolution.capstone_interface_width_evolution
     informal: >-
       Combines the exact zero-state spike peak and finite train sums, the equilibrium constant

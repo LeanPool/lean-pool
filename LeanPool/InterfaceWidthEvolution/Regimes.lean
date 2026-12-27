@@ -57,7 +57,7 @@ theorem trans_lt_one_iff {zL zR : Rat}
   grind
 
 theorem no_reflection_iff_matched {zL zR q : Rat}
-    (hL : 0 < zL) (hR : 0 < zR) (hq : 0 ≤ q)
+    (hL : 0 < zL) (hR : 0 < zR)
     (A : Rat) (t : Nat) :
     (reflCoeff zL zR = 0 ↔ zL = zR)
       ∧ (zL = zR
@@ -71,81 +71,39 @@ theorem no_reflection_iff_matched {zL zR q : Rat}
       (refl_eq_zero_iff hL hR).mpr h
     have hT1 : transCoeff zL zR = 1 :=
       (trans_eq_one_iff hL hR).mpr h
-    rw [reflected_spike hq, transmitted_spike hq,
+    rw [reflected_spike, transmitted_spike,
       hR0, hT1]
     constructor <;> grind
 
-/-- Quantitative sharp recovery: the peak error at width
-parameter `q` is at most `q` times the sharp peak.
--/
+theorem retention_le_q {q : Rat} (hq : 0 ≤ q) :
+    retention q ≤ q := by
+  calc
+    retention q = q / (1 + q) := rfl
+    _ ≤ q / 1 := (div_le_div_iff₀ (one_add_q_pos hq) zero_lt_one).2 (by
+      have square := mul_self_nonneg q
+      grind)
+    _ = q := div_one q
+
+/-- The spike peak error is at most the width parameter times the sharp peak magnitude. -/
 theorem peak_error_le {zL zR q : Rat}
     (hq : 0 ≤ q) (A : Rat) :
-    absR (reflected zL zR q (spike A) 0 0
+    abs (reflected zL zR q (spike A) 0 0
         - reflCoeff zL zR * A)
-      ≤ q * absR (reflCoeff zL zR * A) := by
-  rw [reflected_spike_peak hq]
-  have e1 : atten q * (reflCoeff zL zR * A)
-        - reflCoeff zL zR * A
-      = -(q / (1 + q)) * (reflCoeff zL zR * A) := by
-    simp only [atten, LeanPool.BounceInterface.atten]
-    have h : (1 + q) ≠ 0 := one_add_q_ne hq
-    grind
-  rw [e1, absR_mul]
-  have h1 : absR (-(q / (1 + q))) = q / (1 + q) := by
-    rw [absR_of_nonpos (by
-      have h2 : 0 ≤ q / (1 + q) :=
-        div_nonneg_of_nonneg_of_pos hq
-          (one_add_q_pos hq)
-      grind)]
-    grind
-  rw [h1]
-  have h2 : q / (1 + q) ≤ q := by
-    by_cases hq0 : q = 0
-    · rw [hq0]; grind
-    · have h3 : q / (1 + q) < q / 1 :=
-        div_lt_div_of_cross_lt (one_add_q_pos hq)
-          (by grind) (by
-            have h4 : 0 < q * q :=
-              Rat.mul_pos (by grind) (by grind)
-            grind)
-      grind
-  have h3 := absR_nonneg (reflCoeff zL zR * A)
-  have h4 : 0 ≤ (q - q / (1 + q))
-      * absR (reflCoeff zL zR * A) :=
-    Rat.mul_nonneg (by grind) h3
-  grind
+      ≤ q * abs (reflCoeff zL zR * A) := by
+  rw [reflected_spike_peak]
+  have unity := retention_add_atten hq
+  have error :
+      atten q * (reflCoeff zL zR * A) - reflCoeff zL zR * A =
+        -retention q * (reflCoeff zL zR * A) := by grind
+  rw [error, abs_mul, abs_neg, abs_of_nonneg (retention_nonneg hq)]
+  exact mul_le_mul_of_nonneg_right (retention_le_q hq) (abs_nonneg _)
 
 theorem energyAtten_error_le {q : Rat} (hq : 0 ≤ q) :
     1 - energyAtten q ≤ 2 * q := by
-  simp only [energyAtten, LeanPool.BounceInterface.atten]
-  have h1 : 1 - 1 / (1 + 2 * q)
-      = (2 * q) / (1 + 2 * q) := by
-    have h : (1 + 2 * q) ≠ 0 := by grind
-    grind
-  rw [h1]
-  by_cases hq0 : q = 0
-  · rw [hq0]; grind
-  · have h2 : (2 * q) / (1 + 2 * q) < (2 * q) / 1 :=
-      div_lt_div_of_cross_lt (by grind) (by grind)
-        (by
-          have h3 : 0 < q := by grind
-          have h4 : 0 < 2 * q * (2 * q) :=
-            Rat.mul_pos (by grind) (by grind)
-          grind)
-    grind
-
-theorem retention_le_q {q : Rat} (hq : 0 ≤ q) :
-    retention q ≤ q := by
-  simp only [retention]
-  by_cases hq0 : q = 0
-  · rw [hq0]; grind
-  · have h1 : q / (1 + q) < q / 1 :=
-      div_lt_div_of_cross_lt (one_add_q_pos hq)
-        (by grind) (by
-          have h2 : 0 < q * q :=
-            Rat.mul_pos (by grind) (by grind)
-          grind)
-    grind
+  have scaled : 0 ≤ 2 * q := by grind
+  change 1 - atten (2 * q) ≤ 2 * q
+  rw [← retention_eq_one_sub_atten scaled]
+  exact retention_le_q scaled
 
 /-- Epsilon form of sharp recovery, with an explicit
 threshold.
@@ -154,46 +112,46 @@ theorem sharp_recovery_eps {zL zR : Rat}
     (A eps : Rat) (heps : 0 < eps) :
     ∃ delta : Rat, 0 < delta ∧ ∀ q : Rat,
       0 ≤ q → q < delta
-      → absR (reflected zL zR q (spike A) 0 0
+      → abs (reflected zL zR q (spike A) 0 0
             - reflCoeff zL zR * A) < eps := by
-  refine ⟨eps / (absR (reflCoeff zL zR * A) + 1),
+  refine ⟨eps / (abs (reflCoeff zL zR * A) + 1),
     div_pos_of_pos_of_pos heps (by
-      have h := absR_nonneg (reflCoeff zL zR * A)
+      have h := abs_nonneg (reflCoeff zL zR * A)
       grind), ?_⟩
   intro q hq hqdelta
   have h1 := peak_error_le (zL := zL) (zR := zR) hq A
-  have h2 : q * absR (reflCoeff zL zR * A) < eps := by
-    by_cases hA : absR (reflCoeff zL zR * A) = 0
+  have h2 : q * abs (reflCoeff zL zR * A) < eps := by
+    by_cases hA : abs (reflCoeff zL zR * A) = 0
     · rw [hA]; grind
-    · have hpos : 0 < absR (reflCoeff zL zR * A) := by
-        have h := absR_nonneg (reflCoeff zL zR * A)
+    · have hpos : 0 < abs (reflCoeff zL zR * A) := by
+        have h := abs_nonneg (reflCoeff zL zR * A)
         grind
-      have h3 : q * absR (reflCoeff zL zR * A)
-          < (eps / (absR (reflCoeff zL zR * A) + 1))
-            * absR (reflCoeff zL zR * A) := by
+      have h3 : q * abs (reflCoeff zL zR * A)
+          < (eps / (abs (reflCoeff zL zR * A) + 1))
+            * abs (reflCoeff zL zR * A) := by
         have h4 : 0 < (eps
-              / (absR (reflCoeff zL zR * A) + 1) - q)
-            * absR (reflCoeff zL zR * A) :=
+              / (abs (reflCoeff zL zR * A) + 1) - q)
+            * abs (reflCoeff zL zR * A) :=
           Rat.mul_pos (by grind) hpos
         grind
       have h4 : (eps
-            / (absR (reflCoeff zL zR * A) + 1))
-          * absR (reflCoeff zL zR * A) < eps := by
+            / (abs (reflCoeff zL zR * A) + 1))
+          * abs (reflCoeff zL zR * A) < eps := by
         have h5 : (eps
-              / (absR (reflCoeff zL zR * A) + 1))
-            * absR (reflCoeff zL zR * A)
-            = eps * (absR (reflCoeff zL zR * A)
-              / (absR (reflCoeff zL zR * A) + 1)) := by
-          have h6 : (absR (reflCoeff zL zR * A) + 1)
+              / (abs (reflCoeff zL zR * A) + 1))
+            * abs (reflCoeff zL zR * A)
+            = eps * (abs (reflCoeff zL zR * A)
+              / (abs (reflCoeff zL zR * A) + 1)) := by
+          have h6 : (abs (reflCoeff zL zR * A) + 1)
               ≠ 0 := by grind
           grind
         rw [h5]
-        have h6 : absR (reflCoeff zL zR * A)
-            / (absR (reflCoeff zL zR * A) + 1) < 1 :=
+        have h6 : abs (reflCoeff zL zR * A)
+            / (abs (reflCoeff zL zR * A) + 1) < 1 :=
           div_lt_one_of_lt_of_pos (by grind) (by grind)
         have h7 : 0 < eps
-            * (1 - absR (reflCoeff zL zR * A)
-              / (absR (reflCoeff zL zR * A) + 1)) :=
+            * (1 - abs (reflCoeff zL zR * A)
+              / (abs (reflCoeff zL zR * A) + 1)) :=
           Rat.mul_pos heps (by grind)
         grind
       grind
@@ -206,43 +164,43 @@ incident spike is below any given tolerance.
 theorem wide_peak_eps {zL zR : Rat}
     (A eps : Rat) (heps : 0 < eps) :
     ∃ Q : Rat, ∀ q : Rat, Q ≤ q
-      → absR (reflected zL zR q (spike A) 0 0) < eps := by
-  refine ⟨absR (reflCoeff zL zR * A) / eps, ?_⟩
+      → abs (reflected zL zR q (spike A) 0 0) < eps := by
+  refine ⟨abs (reflCoeff zL zR * A) / eps, ?_⟩
   intro q hq
   have hq0 : 0 ≤ q := by
-    have h1 : 0 ≤ absR (reflCoeff zL zR * A) / eps :=
+    have h1 : 0 ≤ abs (reflCoeff zL zR * A) / eps :=
       div_nonneg_of_nonneg_of_pos
-        (absR_nonneg _) heps
+        (abs_nonneg _) heps
     grind
-  rw [reflected_spike_peak hq0, absR_mul,
-    absR_of_nonneg
+  rw [reflected_spike_peak, abs_mul,
+    abs_of_nonneg
       (by have h := atten_pos hq0; grind)]
-  by_cases hA : absR (reflCoeff zL zR * A) = 0
+  by_cases hA : abs (reflCoeff zL zR * A) = 0
   · rw [hA]; grind
-  · have hpos : 0 < absR (reflCoeff zL zR * A) := by
-      have h := absR_nonneg (reflCoeff zL zR * A)
+  · have hpos : 0 < abs (reflCoeff zL zR * A) := by
+      have h := abs_nonneg (reflCoeff zL zR * A)
       grind
     have hqpos : 0 < q := by
-      have h1 : 0 < absR (reflCoeff zL zR * A) / eps :=
+      have h1 : 0 < abs (reflCoeff zL zR * A) / eps :=
         div_pos_of_pos_of_pos hpos heps
       grind
-    have h1 : atten q * absR (reflCoeff zL zR * A)
-        < absR (reflCoeff zL zR * A) / q := by
+    have h1 : atten q * abs (reflCoeff zL zR * A)
+        < abs (reflCoeff zL zR * A) / q := by
       simp only [atten, LeanPool.BounceInterface.atten]
       have e1 : 1 / (1 + q)
-            * absR (reflCoeff zL zR * A)
-          = absR (reflCoeff zL zR * A) / (1 + q) := by
+            * abs (reflCoeff zL zR * A)
+          = abs (reflCoeff zL zR * A) / (1 + q) := by
         have h : (1 + q) ≠ 0 := one_add_q_ne hq0
         grind
       rw [e1]
       exact div_lt_div_of_cross_lt
         (one_add_q_pos hq0) hqpos (by
-          have h2 : 0 < absR (reflCoeff zL zR * A) :=
+          have h2 : 0 < abs (reflCoeff zL zR * A) :=
             hpos
           grind)
-    have h2 : absR (reflCoeff zL zR * A) / q ≤ eps := by
+    have h2 : abs (reflCoeff zL zR * A) / q ≤ eps := by
       rw [div_le_iff_mul_le hqpos]
-      have h3 : absR (reflCoeff zL zR * A) / eps ≤ q :=
+      have h3 : abs (reflCoeff zL zR * A) / eps ≤ q :=
         hq
       have h4 := (div_le_iff_mul_le heps).mp h3
       grind
@@ -281,13 +239,12 @@ theorem wide_atten_eps (eps : Rat) (heps : 0 < eps) :
 
 /-! ## Identifiability -/
 
-theorem peak_ratio_eq_atten {zL zR q : Rat}
-    (hq : 0 ≤ q) {A : Rat}
+theorem peak_ratio_eq_atten {zL zR q : Rat} {A : Rat}
     (hA : reflCoeff zL zR * A ≠ 0) :
     reflected zL zR q (spike A) 0 0
         / (reflCoeff zL zR * A)
       = atten q := by
-  rw [reflected_spike_peak hq]
+  rw [reflected_spike_peak]
   grind
 
 theorem q_of_peak_ratio {zL zR q : Rat}
@@ -295,7 +252,7 @@ theorem q_of_peak_ratio {zL zR q : Rat}
     (hA : reflCoeff zL zR * A ≠ 0) :
     1 / (reflected zL zR q (spike A) 0 0
         / (reflCoeff zL zR * A)) - 1 = q := by
-  rw [peak_ratio_eq_atten hq hA]
+  rw [peak_ratio_eq_atten hA]
   exact q_of_atten hq
 
 theorem evolution_depends_only_on_product
@@ -325,7 +282,7 @@ theorem sign_and_range_regimes :
       (t : Nat),
       (0 < reflCoeff zL zR ↔ zL < zR)
         ∧ (reflCoeff zL zR < 0 ↔ zR < zL)
-        ∧ absR (reflCoeff zL zR) < 1
+        ∧ abs (reflCoeff zL zR) < 1
         ∧ 0 < transCoeff zL zR ∧ transCoeff zL zR < 2
         ∧ (1 < transCoeff zL zR ↔ zL < zR)
         ∧ 0 < atten q1 ∧ atten q1 ≤ 1
@@ -352,19 +309,19 @@ theorem sharp_limit_recovery :
       (_heps : 0 < eps),
       reflected zL zR 0 (spike A) 0 0
           = reflCoeff zL zR * A
-        ∧ absR (reflected zL zR q (spike A) 0 0
+        ∧ abs (reflected zL zR q (spike A) 0 0
             - reflCoeff zL zR * A)
-          ≤ q * absR (reflCoeff zL zR * A)
+          ≤ q * abs (reflCoeff zL zR * A)
         ∧ 1 - energyAtten q ≤ 2 * q
         ∧ retention q ≤ q
         ∧ ∃ delta : Rat, 0 < delta ∧ ∀ q' : Rat,
             0 ≤ q' → q' < delta
-            → absR (reflected zL zR q' (spike A) 0 0
+            → abs (reflected zL zR q' (spike A) 0 0
                   - reflCoeff zL zR * A) < eps := by
   intro zL zR q hq A eps heps
   have h0 : reflected zL zR 0 (spike A) 0 0
       = reflCoeff zL zR * A := by
-    rw [reflected_spike_peak (by grind)]
+    rw [reflected_spike_peak]
     simp only [atten, LeanPool.BounceInterface.atten]
     grind
   exact ⟨h0, peak_error_le hq A,
@@ -374,7 +331,7 @@ theorem sharp_limit_recovery :
 theorem wide_interface_limit :
     ∀ {zL zR : Rat} (A eps : Rat) (_heps : 0 < eps),
       (∃ Q : Rat, ∀ q : Rat, Q ≤ q
-        → absR (reflected zL zR q (spike A) 0 0) < eps)
+        → abs (reflected zL zR q (spike A) 0 0) < eps)
         ∧ ∃ Q : Rat, ∀ q : Rat, Q ≤ q
           → atten q < eps ∧ energyAtten q < eps
             ∧ 1 - retention q < eps := by
@@ -403,7 +360,7 @@ theorem identifiability_kw :
         ∧ widthParam 2 3 = widthParam 3 2
         ∧ (2 : Rat) ≠ 3 := by
   intro zL zR q q' k1 w1 k2 w2 hq hq' A hA a x0 t
-  refine ⟨peak_ratio_eq_atten hq hA,
+  refine ⟨peak_ratio_eq_atten hA,
     q_of_peak_ratio hq hA,
     fun h => atten_injective hq hq' h,
     fun h => retention_injective hq hq' h,

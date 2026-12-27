@@ -8,6 +8,8 @@ module
 
 public import LeanPool.InterfaceWidthEvolution.Basic
 
+import Mathlib.Tactic.Ring
+
 /-! # Layer evolution
 
 The specified dynamics: internal amplitude `x`, incident
@@ -81,20 +83,20 @@ theorem evolve_succ (q : Rat) (a : Nat → Rat)
     evolve q a x0 (t + 1)
       = stepLayer q (evolve q a x0 t) (a t) := rfl
 
-theorem stepLayer_eq_retention {q : Rat} (hq : 0 ≤ q)
+theorem stepLayer_eq_retention {q : Rat}
     (x a : Rat) :
     stepLayer q x a
       = retention q * x + atten q * a := by
   simp only [stepLayer, retention, atten, LeanPool.BounceInterface.atten]
-  have h : (1 + q) ≠ 0 := one_add_q_ne hq
-  grind
+  rw [add_div]
+  ring
 
-theorem evolve_succ_retention {q : Rat} (hq : 0 ≤ q)
+theorem evolve_succ_retention {q : Rat}
     (a : Nat → Rat) (x0 : Rat) (t : Nat) :
     evolve q a x0 (t + 1)
       = retention q * evolve q a x0 t
         + atten q * a t := by
-  rw [evolve_succ, stepLayer_eq_retention hq]
+  rw [evolve_succ, stepLayer_eq_retention]
 
 theorem stepLayer_zero_width (x a : Rat) :
     stepLayer 0 x a = a := by
@@ -107,37 +109,33 @@ theorem stepLayer_fixed {q : Rat} (hq : 0 ≤ q) (a : Rat) :
   have h : (1 + q) ≠ 0 := one_add_q_ne hq
   grind
 
-theorem stepLayer_sub {q : Rat} (hq : 0 ≤ q)
+theorem stepLayer_sub {q : Rat}
     (x y a : Rat) :
     stepLayer q x a - stepLayer q y a
       = retention q * (x - y) := by
-  rw [stepLayer_eq_retention hq,
-    stepLayer_eq_retention hq]
-  grind
+  simp only [stepLayer_eq_retention]
+  ring
 
-theorem stepLayer_add {q : Rat} (hq : 0 ≤ q)
+theorem stepLayer_add {q : Rat}
     (x y a b : Rat) :
     stepLayer q (x + y) (a + b)
       = stepLayer q x a + stepLayer q y b := by
-  rw [stepLayer_eq_retention hq,
-    stepLayer_eq_retention hq,
-    stepLayer_eq_retention hq]
-  grind
+  simp only [stepLayer_eq_retention]
+  ring
 
-theorem stepLayer_scale {q : Rat} (hq : 0 ≤ q)
+theorem stepLayer_scale {q : Rat}
     (c x a : Rat) :
     stepLayer q (c * x) (c * a)
       = c * stepLayer q x a := by
-  rw [stepLayer_eq_retention hq,
-    stepLayer_eq_retention hq]
-  grind
+  simp only [stepLayer_eq_retention]
+  ring
 
-theorem stepLayer_zero {q : Rat} (hq : 0 ≤ q) :
+theorem stepLayer_zero {q : Rat} :
     stepLayer q 0 0 = 0 := by
-  rw [stepLayer_eq_retention hq]
+  rw [stepLayer_eq_retention]
   grind
 
-theorem evolve_add {q : Rat} (hq : 0 ≤ q)
+theorem evolve_add {q : Rat}
     (a b : Nat → Rat) (x0 y0 : Rat) (t : Nat) :
     evolve q (fun s => a s + b s) (x0 + y0) t
       = evolve q a x0 t + evolve q b y0 t := by
@@ -145,9 +143,9 @@ theorem evolve_add {q : Rat} (hq : 0 ≤ q)
   | zero => simp only [evolve_zero]
   | succ k ih =>
     rw [evolve_succ, evolve_succ, evolve_succ, ih]
-    exact stepLayer_add hq _ _ _ _
+    exact stepLayer_add _ _ _ _
 
-theorem evolve_scale {q : Rat} (hq : 0 ≤ q)
+theorem evolve_scale {q : Rat}
     (c : Rat) (a : Nat → Rat) (x0 : Rat) (t : Nat) :
     evolve q (fun s => c * a s) (c * x0) t
       = c * evolve q a x0 t := by
@@ -155,23 +153,23 @@ theorem evolve_scale {q : Rat} (hq : 0 ≤ q)
   | zero => simp only [evolve_zero]
   | succ k ih =>
     rw [evolve_succ, evolve_succ, ih]
-    exact stepLayer_scale hq c _ _
+    exact stepLayer_scale c _ _
 
-theorem evolve_zero_stream {q : Rat} (hq : 0 ≤ q)
+theorem evolve_zero_stream {q : Rat}
     (t : Nat) :
     evolve q (fun _ => 0) 0 t = 0 := by
   induction t with
   | zero => simp only [evolve_zero]
   | succ k ih =>
     rw [evolve_succ, ih]
-    exact stepLayer_zero hq
+    exact stepLayer_zero
 
 /-- Same stream, different initial states: the difference
 decays by exactly the retention power. This is the
 contraction that makes steady and oscillatory attainment
 quantitative.
 -/
-theorem evolve_sub_same_stream {q : Rat} (hq : 0 ≤ q)
+theorem evolve_sub_same_stream {q : Rat}
     (a : Nat → Rat) (x0 y0 : Rat) (t : Nat) :
     evolve q a x0 t - evolve q a y0 t
       = powR (retention q) t * (x0 - y0) := by
@@ -180,45 +178,45 @@ theorem evolve_sub_same_stream {q : Rat} (hq : 0 ≤ q)
     simp only [evolve_zero, powR_zero]
     grind
   | succ k ih =>
-    rw [evolve_succ, evolve_succ, stepLayer_sub hq,
+    rw [evolve_succ, evolve_succ, stepLayer_sub,
       ih, powR_succ]
     grind
 
 theorem evolve_abs_sub_same_stream {q : Rat}
     (hq : 0 ≤ q) (a : Nat → Rat) (x0 y0 : Rat)
     (t : Nat) :
-    absR (evolve q a x0 t - evolve q a y0 t)
-      = powR (retention q) t * absR (x0 - y0) := by
-  rw [evolve_sub_same_stream hq, absR_mul,
-    absR_of_nonneg (powR_nonneg (retention_nonneg hq) t)]
+    abs (evolve q a x0 t - evolve q a y0 t)
+      = powR (retention q) t * abs (x0 - y0) := by
+  rw [evolve_sub_same_stream, abs_mul,
+    abs_of_nonneg (pow_nonneg (retention_nonneg hq)  t)]
 
 theorem evolve_contraction_le {q : Rat} (hq : 0 ≤ q)
     (a : Nat → Rat) (x0 y0 : Rat) (t : Nat) :
-    absR (evolve q a x0 t - evolve q a y0 t)
-      ≤ absR (x0 - y0) := by
+    abs (evolve q a x0 t - evolve q a y0 t)
+      ≤ abs (x0 - y0) := by
   rw [evolve_abs_sub_same_stream hq]
   have h1 : powR (retention q) t ≤ 1 :=
     powR_le_one (retention_nonneg hq)
       (by have h := retention_lt_one hq; grind) t
-  have h2 := absR_nonneg (x0 - y0)
+  have h2 := abs_nonneg (x0 - y0)
   have h3 : 0 ≤ (1 - powR (retention q) t)
-      * absR (x0 - y0) :=
+      * abs (x0 - y0) :=
     Rat.mul_nonneg (by grind) h2
   grind
 
 theorem evolve_strict_contraction {q : Rat}
     (hq : 0 ≤ q) (a : Nat → Rat) {x0 y0 : Rat}
     (hxy : x0 ≠ y0) {t : Nat} (ht : 0 < t) :
-    absR (evolve q a x0 t - evolve q a y0 t)
-      < absR (x0 - y0) := by
+    abs (evolve q a x0 t - evolve q a y0 t)
+      < abs (x0 - y0) := by
   rw [evolve_abs_sub_same_stream hq]
   have h1 : powR (retention q) t < 1 :=
     powR_lt_one (retention_nonneg hq)
       (retention_lt_one hq) ht
-  have h2 : 0 < absR (x0 - y0) :=
-    absR_pos_of_ne (by grind)
+  have h2 : 0 < abs (x0 - y0) :=
+    abs_pos.mpr (by grind)
   have h3 : 0 < (1 - powR (retention q) t)
-      * absR (x0 - y0) :=
+      * abs (x0 - y0) :=
     Rat.mul_pos (by grind) h2
   grind
 
@@ -236,24 +234,18 @@ theorem evolve_depends_on_past {q : Rat}
       ih (fun s hs => h s (by omega)),
       h k (by omega)]
 
-theorem evolve_eq_zero_of_quiet {q : Rat} (hq : 0 ≤ q)
+theorem evolve_eq_zero_of_quiet {q : Rat}
     (a : Nat → Rat) (t : Nat)
     (h : ∀ s, s < t → a s = 0) :
-    evolve q a 0 t = 0 := by
-  induction t with
-  | zero => simp only [evolve_zero]
-  | succ k ih =>
-    rw [evolve_succ, ih (fun s hs => h s (by omega)),
-      h k (by omega)]
-    exact stepLayer_zero hq
+    evolve q a 0 t = 0 :=
+  (evolve_depends_on_past a (fun _ => 0) 0 t h).trans (evolve_zero_stream t)
 
-theorem no_output_before_arrival {zL zR q : Rat}
-    (hq : 0 ≤ q) (a : Nat → Rat) (t : Nat)
+theorem no_output_before_arrival {zL zR q : Rat} (a : Nat → Rat) (t : Nat)
     (h : ∀ s, s ≤ t → a s = 0) :
     reflected zL zR q a 0 t = 0
       ∧ transmitted zL zR q a 0 t = 0 := by
   have h1 : evolve q a 0 (t + 1) = 0 :=
-    evolve_eq_zero_of_quiet hq a (t + 1)
+    evolve_eq_zero_of_quiet a (t + 1)
       (fun s hs => h s (by omega))
   simp only [reflected, transmitted, h1]
   constructor <;> grind
@@ -264,37 +256,37 @@ never exceeds the larger of the initial magnitude and the
 stream bound, with the exact retention-power weight.
 -/
 theorem evolve_abs_le {q : Rat} (hq : 0 ≤ q)
-    (a : Nat → Rat) (x0 M : Rat) (_hM : 0 ≤ M)
-    (ha : ∀ s, absR (a s) ≤ M) (t : Nat) :
-    absR (evolve q a x0 t)
-      ≤ powR (retention q) t * absR x0
+    (a : Nat → Rat) (x0 M : Rat)
+    (ha : ∀ s, abs (a s) ≤ M) (t : Nat) :
+    abs (evolve q a x0 t)
+      ≤ powR (retention q) t * abs x0
         + (1 - powR (retention q) t) * M := by
   induction t with
   | zero =>
     simp only [evolve_zero, powR_zero]
     grind
   | succ k ih =>
-    rw [evolve_succ_retention hq]
-    have h1 : absR (retention q * evolve q a x0 k
+    rw [evolve_succ_retention]
+    have h1 : abs (retention q * evolve q a x0 k
         + atten q * a k)
-        ≤ absR (retention q * evolve q a x0 k)
-          + absR (atten q * a k) := absR_add_le _ _
-    rw [absR_mul, absR_mul,
-      absR_of_nonneg (retention_nonneg hq),
-      absR_of_nonneg (show (0 : Rat) ≤ atten q by
+        ≤ abs (retention q * evolve q a x0 k)
+          + abs (atten q * a k) := abs_add_le _ _
+    rw [abs_mul, abs_mul,
+      abs_of_nonneg (retention_nonneg hq),
+      abs_of_nonneg (show (0 : Rat) ≤ atten q by
         have h := atten_pos hq; grind)] at h1
-    have h2 : retention q * absR (evolve q a x0 k)
+    have h2 : retention q * abs (evolve q a x0 k)
         ≤ retention q
-          * (powR (retention q) k * absR x0
+          * (powR (retention q) k * abs x0
             + (1 - powR (retention q) k) * M) := by
       have h3 : 0 ≤ retention q
-          * ((powR (retention q) k * absR x0
+          * ((powR (retention q) k * abs x0
               + (1 - powR (retention q) k) * M)
-            - absR (evolve q a x0 k)) :=
+            - abs (evolve q a x0 k)) :=
         Rat.mul_nonneg (retention_nonneg hq) (by grind)
       grind
-    have h3 : atten q * absR (a k) ≤ atten q * M := by
-      have h4 : 0 ≤ atten q * (M - absR (a k)) :=
+    have h3 : atten q * abs (a k) ≤ atten q * M := by
+      have h4 : 0 ≤ atten q * (M - abs (a k)) :=
         Rat.mul_nonneg (by have h := atten_pos hq; grind)
           (by have h5 := ha k; grind)
       grind
@@ -302,10 +294,10 @@ theorem evolve_abs_le {q : Rat} (hq : 0 ≤ q)
     have h5 : (retention q + atten q) * M = M := by
       rw [h4]; grind
     have h6 : retention q
-          * (powR (retention q) k * absR x0
+          * (powR (retention q) k * abs x0
             + (1 - powR (retention q) k) * M)
           + atten q * M
-        = retention q * powR (retention q) k * absR x0
+        = retention q * powR (retention q) k * abs x0
           + (1 - retention q * powR (retention q) k)
             * M := by
       have e1 : retention q
@@ -319,22 +311,22 @@ theorem evolve_abs_le {q : Rat} (hq : 0 ≤ q)
 
 theorem reflected_abs_le {zL zR q : Rat}
     (hL : 0 < zL) (hR : 0 < zR) (hq : 0 ≤ q)
-    (a : Nat → Rat) (x0 M : Rat) (hM : 0 ≤ M)
-    (ha : ∀ s, absR (a s) ≤ M) (t : Nat) :
-    absR (reflected zL zR q a x0 t)
-      ≤ powR (retention q) (t + 1) * absR x0
+    (a : Nat → Rat) (x0 M : Rat)
+    (ha : ∀ s, abs (a s) ≤ M) (t : Nat) :
+    abs (reflected zL zR q a x0 t)
+      ≤ powR (retention q) (t + 1) * abs x0
         + (1 - powR (retention q) (t + 1)) * M := by
-  have h1 := evolve_abs_le hq a x0 M hM ha (t + 1)
-  have h2 : absR (reflected zL zR q a x0 t)
-      ≤ absR (evolve q a x0 (t + 1)) := by
+  have h1 := evolve_abs_le hq a x0 M ha (t + 1)
+  have h2 : abs (reflected zL zR q a x0 t)
+      ≤ abs (evolve q a x0 (t + 1)) := by
     simp only [reflected]
-    rw [absR_mul]
-    have h3 : absR (reflCoeff zL zR) ≤ 1 := by
+    rw [abs_mul]
+    have h3 : abs (reflCoeff zL zR) ≤ 1 := by
       have h := refl_abs_lt_one hL hR
       grind
-    have h4 := absR_nonneg (evolve q a x0 (t + 1))
-    have h5 : 0 ≤ (1 - absR (reflCoeff zL zR))
-        * absR (evolve q a x0 (t + 1)) :=
+    have h4 := abs_nonneg (evolve q a x0 (t + 1))
+    have h5 : 0 ≤ (1 - abs (reflCoeff zL zR))
+        * abs (evolve q a x0 (t + 1)) :=
       Rat.mul_nonneg (by grind) h4
     grind
   grind
@@ -446,6 +438,78 @@ theorem total_outFlux_le {zL zR q : Rat}
       (fun t => dissipation_nonneg hL hq _ _) n
   grind
 
+/-- Impedance-weighted squared deviation of the reflected and transmitted outputs from the
+instantaneous sharp-interface outputs. -/
+@[expose] def sharpOutputError (zL zR q : Rat) (a : Nat → Rat) (x0 : Rat) (t : Nat) : Rat :=
+  (reflected zL zR q a x0 t - reflCoeff zL zR * a t) ^ 2 / zL +
+    (transmitted zL zR q a x0 t - transCoeff zL zR * a t) ^ 2 / zR
+
+private theorem sharpOutputError_eq_outFlux (zL zR q : Rat) (a : Nat → Rat) (x0 : Rat)
+    (t : Nat) :
+    sharpOutputError zL zR q a x0 t = outFlux zL zR (evolve q a x0 (t + 1) - a t) := by
+  simp only [sharpOutputError, reflected, transmitted, outFlux, pow_two, ← mul_sub]
+
+private theorem sharpOutputError_eq_dissipation {zL zR q : Rat}
+    (hL : 0 < zL) (hR : 0 < zR) (hq : 0 ≤ q) (a : Nat → Rat) (x0 : Rat) (t : Nat) :
+    sharpOutputError zL zR q a x0 t =
+      retention q * dissipation zL q (evolve q a x0 t) (a t) := by
+  rw [sharpOutputError_eq_outFlux, outFlux_eq hL hR, evolve_succ]
+  simp only [retention, dissipation, stepLayer]
+  have positiveWidthDenominator := one_add_q_ne hq
+  have nonzeroLeftImpedance := ne_of_gt hL
+  grind
+
+/-- Incident first differences. The first sample is measured relative to the initial state
+to include any mismatch at the start of the observation. -/
+@[expose] def incidentIncrement (a : Nat → Rat) (x0 : Rat) : Nat → Rat
+  | 0 => a 0 - x0
+  | t + 1 => a (t + 1) - a t
+
+private theorem evolve_increment {q : Rat} (hq : 0 ≤ q)
+    (a : Nat → Rat) (x0 : Rat) (t : Nat) :
+    evolve q a x0 (t + 1) - evolve q a x0 t =
+      evolve q (incidentIncrement a x0) 0 (t + 1) := by
+  induction t with
+  | zero =>
+    simp only [evolve_succ, evolve_zero, incidentIncrement, stepLayer]
+    have denominator := one_add_q_ne hq
+    grind
+  | succ t ih =>
+    change stepLayer q (evolve q a x0 (t + 1)) (a (t + 1)) -
+        stepLayer q (evolve q a x0 t) (a t) =
+      stepLayer q (evolve q (incidentIncrement a x0) 0 (t + 1)) (a (t + 1) - a t)
+    rw [← ih]
+    simp only [stepLayer_eq_retention]
+    ring
+
+private theorem stepLayer_sub_input {q : Rat} (hq : 0 ≤ q) (x a : Rat) :
+    stepLayer q x a - a = -q * (stepLayer q x a - x) := by
+  simp only [stepLayer]
+  have denominator := one_add_q_ne hq
+  grind
+
+/-- On any finite observation interval, the summed squared deviation from the instantaneous
+sharp outputs is the retention factor times the dissipated energy. It is bounded by the
+squared width parameter times the incident first-difference energy. -/
+theorem sharp_output_error_energy {zL zR q : Rat}
+    (hL : 0 < zL) (hR : 0 < zR) (hq : 0 ≤ q) (a : Nat → Rat) (x0 : Rat) (n : Nat) :
+    sumR (sharpOutputError zL zR q a x0) n =
+      retention q * sumR (fun t => dissipation zL q (evolve q a x0 t) (a t)) n ∧
+    sumR (sharpOutputError zL zR q a x0) n ≤
+      q ^ 2 * sumR (fun t => inFlux zL (incidentIncrement a x0 t)) n := by
+  constructor
+  · rw [sumR_ext (sharpOutputError_eq_dissipation hL hR hq a x0), sumR_scale]
+  · have pointwise (t : Nat) :
+        sharpOutputError zL zR q a x0 t =
+          q ^ 2 * outFlux zL zR (evolve q (incidentIncrement a x0) 0 (t + 1)) := by
+      rw [sharpOutputError_eq_outFlux, outFlux_eq hL hR, outFlux_eq hL hR,
+        ← evolve_increment hq, evolve_succ q a x0 t, stepLayer_sub_input hq]
+      ring
+    rw [sumR_ext pointwise, sumR_scale]
+    apply mul_le_mul_of_nonneg_left _ (pow_nonneg hq 2)
+    simpa only [storage, mul_zero, zero_div, add_zero] using
+      total_outFlux_le hL hR hq (incidentIncrement a x0) 0 n
+
 /-- Zero width recovers the sharp law in one step, from
 any internal state: the layer forgets itself.
 -/
@@ -485,39 +549,39 @@ theorem evolution_linear_contraction :
         ∧ evolve q (fun _ => 0) 0 t = 0
         ∧ evolve q a x0 t - evolve q a y0 t
           = powR (retention q) t * (x0 - y0)
-        ∧ absR (evolve q a x0 t - evolve q a y0 t)
-          = powR (retention q) t * absR (x0 - y0)
-        ∧ absR (evolve q a x0 t - evolve q a y0 t)
-          ≤ absR (x0 - y0) := by
+        ∧ abs (evolve q a x0 t - evolve q a y0 t)
+          = powR (retention q) t * abs (x0 - y0)
+        ∧ abs (evolve q a x0 t - evolve q a y0 t)
+          ≤ abs (x0 - y0) := by
   intro q hq a b x0 y0 c t
-  exact ⟨evolve_add hq a b x0 y0 t,
-    evolve_scale hq c a x0 t,
-    evolve_zero_stream hq t,
-    evolve_sub_same_stream hq a x0 y0 t,
+  exact ⟨evolve_add a b x0 y0 t,
+    evolve_scale c a x0 t,
+    evolve_zero_stream t,
+    evolve_sub_same_stream a x0 y0 t,
     evolve_abs_sub_same_stream hq a x0 y0 t,
     evolve_contraction_le hq a x0 y0 t⟩
 
 theorem causality_and_bounds :
     ∀ {zL zR q : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (_hq : 0 ≤ q) (a b : Nat → Rat) (x0 M : Rat)
-      (_hM : 0 ≤ M) (_ha : ∀ s, absR (a s) ≤ M)
+      (_ha : ∀ s, abs (a s) ≤ M)
       (t : Nat),
       ((∀ s, s < t → a s = b s)
           → evolve q a x0 t = evolve q b x0 t)
         ∧ ((∀ s, s ≤ t → a s = 0)
           → reflected zL zR q a 0 t = 0
             ∧ transmitted zL zR q a 0 t = 0)
-        ∧ absR (evolve q a x0 t)
-          ≤ powR (retention q) t * absR x0
+        ∧ abs (evolve q a x0 t)
+          ≤ powR (retention q) t * abs x0
             + (1 - powR (retention q) t) * M
-        ∧ absR (reflected zL zR q a x0 t)
-          ≤ powR (retention q) (t + 1) * absR x0
+        ∧ abs (reflected zL zR q a x0 t)
+          ≤ powR (retention q) (t + 1) * abs x0
             + (1 - powR (retention q) (t + 1)) * M := by
-  intro zL zR q hL hR hq a b x0 M hM ha t
+  intro zL zR q hL hR hq a b x0 M ha t
   exact ⟨fun h => evolve_depends_on_past a b x0 t h,
-    fun h => no_output_before_arrival hq a t h,
-    evolve_abs_le hq a x0 M hM ha t,
-    reflected_abs_le hL hR hq a x0 M hM ha t⟩
+    fun h => no_output_before_arrival a t h,
+    evolve_abs_le hq a x0 M ha t,
+    reflected_abs_le hL hR hq a x0 M ha t⟩
 
 theorem energy_balance_storage_dissipation :
     ∀ {zL zR q : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
@@ -570,8 +634,8 @@ theorem sharp_coefficients_derived :
   exact ⟨match_pressure hL hR a d,
     match_velocity hL hR a d,
     fun b c hp hv => match_unique hL hR a d b c hp hv,
-    matchL_one_sided hL hR a,
-    matchR_one_sided hL hR a,
+    matchL_one_sided a,
+    matchR_one_sided a,
     h0.1, h0.2, trans_eq_one_add_refl hL hR⟩
 
 end

@@ -32,26 +32,26 @@ public theorem evolution_linear_contraction_challenge :
         ∧ evolve q (fun _ => 0) 0 t = 0
         ∧ evolve q a x0 t - evolve q a y0 t
           = powR (retention q) t * (x0 - y0)
-        ∧ absR (evolve q a x0 t - evolve q a y0 t)
-          = powR (retention q) t * absR (x0 - y0)
-        ∧ absR (evolve q a x0 t - evolve q a y0 t)
-          ≤ absR (x0 - y0) := sorry
+        ∧ abs (evolve q a x0 t - evolve q a y0 t)
+          = powR (retention q) t * abs (x0 - y0)
+        ∧ abs (evolve q a x0 t - evolve q a y0 t)
+          ≤ abs (x0 - y0) := sorry
 
 public theorem causality_and_bounds_challenge :
     ∀ {zL zR q : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
       (_hq : 0 ≤ q) (a b : Nat → Rat) (x0 M : Rat)
-      (_hM : 0 ≤ M) (_ha : ∀ s, absR (a s) ≤ M)
+      (_ha : ∀ s, abs (a s) ≤ M)
       (t : Nat),
       ((∀ s, s < t → a s = b s)
           → evolve q a x0 t = evolve q b x0 t)
         ∧ ((∀ s, s ≤ t → a s = 0)
           → reflected zL zR q a 0 t = 0
             ∧ transmitted zL zR q a 0 t = 0)
-        ∧ absR (evolve q a x0 t)
-          ≤ powR (retention q) t * absR x0
+        ∧ abs (evolve q a x0 t)
+          ≤ powR (retention q) t * abs x0
             + (1 - powR (retention q) t) * M
-        ∧ absR (reflected zL zR q a x0 t)
-          ≤ powR (retention q) (t + 1) * absR x0
+        ∧ abs (reflected zL zR q a x0 t)
+          ≤ powR (retention q) (t + 1) * abs x0
             + (1 - powR (retention q) (t + 1)) * M := sorry
 
 public theorem energy_balance_storage_dissipation_challenge :
@@ -76,6 +76,14 @@ public theorem energy_balance_storage_dissipation_challenge :
               (evolve q a x0 (s + 1))) n
           ≤ sumR (fun s => inFlux zL (a s)) n
             + storage zL q x0 := sorry
+
+public theorem sharp_output_error_energy_challenge :
+    ∀ {zL zR q : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
+      (_hq : 0 ≤ q) (a : Nat → Rat) (x0 : Rat) (n : Nat),
+      sumR (sharpOutputError zL zR q a x0) n =
+        retention q * sumR (fun t => dissipation zL q (evolve q a x0 t) (a t)) n ∧
+      sumR (sharpOutputError zL zR q a x0) n ≤
+        q ^ 2 * sumR (fun t => inFlux zL (incidentIncrement a x0 t)) n := sorry
 
 public theorem sharp_coefficients_derived_challenge :
     ∀ {zL zR : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
@@ -104,14 +112,14 @@ public theorem peak_reflection_attenuation_challenge :
           = atten q * (reflCoeff zL zR * A)
         ∧ transmitted zL zR q (spike A) 0 0
           = atten q * (transCoeff zL zR * A)
-        ∧ absR (reflected zL zR q (spike A) 0 t)
+        ∧ abs (reflected zL zR q (spike A) 0 t)
           = atten q * powR (retention q) t
-            * absR (reflCoeff zL zR * A)
-        ∧ absR (reflected zL zR q (spike A) 0 t)
-          ≤ atten q * absR (reflCoeff zL zR * A)
+            * abs (reflCoeff zL zR * A)
+        ∧ abs (reflected zL zR q (spike A) 0 t)
+          ≤ atten q * abs (reflCoeff zL zR * A)
         ∧ (0 < q → reflCoeff zL zR * A ≠ 0
-          → absR (reflected zL zR q (spike A) 0 t)
-            < absR (reflCoeff zL zR * A)) := sorry
+          → abs (reflected zL zR q (spike A) 0 t)
+            < abs (reflCoeff zL zR * A)) := sorry
 
 public theorem train_amplitude_sum_preserved_challenge :
     ∀ {zL zR q : Rat} (_hq : 0 ≤ q) (A : Rat)
@@ -123,9 +131,9 @@ public theorem train_amplitude_sum_preserved_challenge :
               (spike A) 0 t) n
           = transCoeff zL zR * A
             * (1 - powR (retention q) n)
-        ∧ absR (sumR (fun t => reflected zL zR q
+        ∧ abs (sumR (fun t => reflected zL zR q
               (spike A) 0 t) n)
-          ≤ absR (reflCoeff zL zR * A) := sorry
+          ≤ abs (reflCoeff zL zR * A) := sorry
 
 public theorem reflected_energy_attenuation_challenge :
     ∀ {zL zR q : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
@@ -163,10 +171,10 @@ public theorem steady_mode_attained_challenge :
           = reflCoeff zL zR
             * powR (retention q) (t + 1) * (x0 - A)
         ∧ (0 < q
-          → absR (reflected zL zR q (fun _ => A) x0 t
+          → abs (reflected zL zR q (fun _ => A) x0 t
               - reflCoeff zL zR * A)
             ≤ q / (q + (t + 1 : Nat))
-              * absR (reflCoeff zL zR * (x0 - A))) := sorry
+              * abs (reflCoeff zL zR * (x0 - A))) := sorry
 
 public theorem oscillatory_mode_attenuated_challenge :
     ∀ {zL zR q : Rat} (_hq : 0 ≤ q) (A x0 : Rat)
@@ -182,16 +190,16 @@ public theorem oscillatory_mode_attenuated_challenge :
               (altOrbit q A 0) t
           = energyAtten q
             * (reflCoeff zL zR * (altSign t * A))
-        ∧ absR (reflected zL zR q
+        ∧ abs (reflected zL zR q
               (fun s => altSign s * A)
               (altOrbit q A 0) t)
           = energyAtten q
-            * absR (reflCoeff zL zR * A)
+            * abs (reflCoeff zL zR * A)
         ∧ (0 < q → reflCoeff zL zR * A ≠ 0
-          → absR (reflected zL zR q
+          → abs (reflected zL zR q
                 (fun s => altSign s * A)
                 (altOrbit q A 0) t)
-            < absR (reflCoeff zL zR * A)) := sorry
+            < abs (reflCoeff zL zR * A)) := sorry
 
 public theorem sign_and_range_regimes_challenge :
     ∀ {zL zR q1 q2 : Rat} (_hL : 0 < zL) (_hR : 0 < zR)
@@ -199,7 +207,7 @@ public theorem sign_and_range_regimes_challenge :
       (t : Nat),
       (0 < reflCoeff zL zR ↔ zL < zR)
         ∧ (reflCoeff zL zR < 0 ↔ zR < zL)
-        ∧ absR (reflCoeff zL zR) < 1
+        ∧ abs (reflCoeff zL zR) < 1
         ∧ 0 < transCoeff zL zR ∧ transCoeff zL zR < 2
         ∧ (1 < transCoeff zL zR ↔ zL < zR)
         ∧ 0 < atten q1 ∧ atten q1 ≤ 1
@@ -217,20 +225,20 @@ public theorem sharp_limit_recovery_challenge :
       (_heps : 0 < eps),
       reflected zL zR 0 (spike A) 0 0
           = reflCoeff zL zR * A
-        ∧ absR (reflected zL zR q (spike A) 0 0
+        ∧ abs (reflected zL zR q (spike A) 0 0
             - reflCoeff zL zR * A)
-          ≤ q * absR (reflCoeff zL zR * A)
+          ≤ q * abs (reflCoeff zL zR * A)
         ∧ 1 - energyAtten q ≤ 2 * q
         ∧ retention q ≤ q
         ∧ ∃ delta : Rat, 0 < delta ∧ ∀ q' : Rat,
             0 ≤ q' → q' < delta
-            → absR (reflected zL zR q' (spike A) 0 0
+            → abs (reflected zL zR q' (spike A) 0 0
                   - reflCoeff zL zR * A) < eps := sorry
 
 public theorem wide_interface_limit_challenge :
     ∀ {zL zR : Rat} (A eps : Rat) (_heps : 0 < eps),
       (∃ Q : Rat, ∀ q : Rat, Q ≤ q
-        → absR (reflected zL zR q (spike A) 0 0) < eps)
+        → abs (reflected zL zR q (spike A) 0 0) < eps)
         ∧ ∃ Q : Rat, ∀ q : Rat, Q ≤ q
           → atten q < eps ∧ energyAtten q < eps
             ∧ 1 - retention q < eps := sorry
@@ -262,8 +270,8 @@ public theorem falsification_kill_criteria_challenge :
       (_hA : reflCoeff zL zR * A ≠ 0)
       (_hApos : 0 < A) (a : Nat → Rat) (x : Rat)
       (n t : Nat),
-      ¬ absR (reflCoeff zL zR * A)
-          ≤ absR (reflected zL zR q (spike A) 0 t)
+      ¬ abs (reflCoeff zL zR * A)
+          ≤ abs (reflected zL zR q (spike A) 0 t)
         ∧ ¬ energyAtten q * (A * A / zL)
           < sumR (fun s => reflected zL zR q
                 (spike A) 0 s
@@ -285,8 +293,8 @@ public theorem falsification_kill_criteria_challenge :
             + dissipation zL q x (a t)
         ∧ reflected zL zR q (fun _ => A) A t
           = reflCoeff zL zR * A
-        ∧ ¬ absR (reflCoeff zL zR * A)
-          ≤ absR (reflected zL zR q
+        ∧ ¬ abs (reflCoeff zL zR * A)
+          ≤ abs (reflected zL zR q
               (fun s => altSign s * A)
               (altOrbit q A 0) t) := sorry
 
@@ -308,11 +316,11 @@ public theorem capstone_interface_width_evolution_challenge :
           = energyAtten q * (A * A / zL)
             * (1 - powR (retention q * retention q) n)
         ∧ evolve q (fun _ => A) A t = A
-        ∧ absR (reflected zL zR q
+        ∧ abs (reflected zL zR q
               (fun s => altSign s * A)
               (altOrbit q A 0) t)
           = energyAtten q
-            * absR (reflCoeff zL zR * A)
+            * abs (reflCoeff zL zR * A)
         ∧ reflFrac zL zR + transFrac zL zR = 1
         ∧ (reflCoeff zL zR * A ≠ 0
           → 1 / (reflected zL zR q (spike A) 0 0

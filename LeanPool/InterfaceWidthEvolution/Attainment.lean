@@ -8,6 +8,8 @@ module
 
 public import LeanPool.InterfaceWidthEvolution.Evolution
 
+import Mathlib.Tactic.Ring
+
 /-! # Attainment: spike train, steady mode, alternating mode
 
 The attenuation factors are not read off a formula; they
@@ -53,38 +55,11 @@ theorem altSign_sq (t : Nat) :
     rw [altSign_succ]
     grind
 
-theorem altSign_abs (t : Nat) : absR (altSign t) = 1 := by
-  have h1 := altSign_sq t
-  have h2 : absR (altSign t) * absR (altSign t) = 1 := by
-    rw [absR_sq]; exact h1
-  have h3 := absR_nonneg (altSign t)
-  by_cases h4 : absR (altSign t) ≤ 1
-  · by_cases h5 : absR (altSign t) = 1
-    · exact h5
-    · exfalso
-      have h6 : absR (altSign t) * absR (altSign t)
-          < 1 * 1 := by
-        have h7 : 0 < (1 - absR (altSign t))
-            * (1 + absR (altSign t)) :=
-          Rat.mul_pos (by grind) (by grind)
-        grind
-      grind
-  · exfalso
-    have h6 : 1 * 1
-        < absR (altSign t) * absR (altSign t) := by
-      have h7 : 0 < (absR (altSign t) - 1)
-          * (absR (altSign t) + 1) :=
-        Rat.mul_pos (by grind) (by grind)
-      grind
-    grind
-
-theorem sumR_ext {f g : Nat → Rat}
-    (h : ∀ t, f t = g t) (n : Nat) :
-    sumR f n = sumR g n := by
-  induction n with
-  | zero => simp only [sumR_zero]
-  | succ k ih =>
-    rw [sumR_succ, sumR_succ, ih, h k]
+theorem altSign_abs (t : Nat) : abs (altSign t) = 1 := by
+  induction t with
+  | zero => simp [altSign]
+  | succ t ih =>
+    rw [altSign_succ, abs_neg, ih]
 
 /-- Quantitative decay of the retention power: at width
 parameter `q`, after `t` steps the retained fraction is at
@@ -103,7 +78,7 @@ theorem powR_retention_le {q : Rat} (hq : 0 < q)
       grind
     rw [h1]
   | succ k ih =>
-    have hk : (0 : Rat) ≤ k := nat_cast_nonneg k
+    have hk : (0 : Rat) ≤ k := Rat.natCast_nonneg
     have hcast : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
       simp
     rw [powR_succ, hcast]
@@ -135,101 +110,99 @@ theorem powR_retention_le {q : Rat} (hq : 0 < q)
 
 /-! ## Spike attainment -/
 
-theorem evolve_spike {q : Rat} (hq : 0 ≤ q)
+theorem evolve_spike {q : Rat}
     (A : Rat) (t : Nat) :
     evolve q (spike A) 0 (t + 1)
       = atten q * powR (retention q) t * A := by
   induction t with
   | zero =>
-    rw [evolve_succ_retention hq, evolve_zero,
+    rw [evolve_succ_retention, evolve_zero,
       spike_zero, powR_zero]
     grind
   | succ k ih =>
     have h1 : evolve q (spike A) 0 (k + 1 + 1)
         = retention q * evolve q (spike A) 0 (k + 1)
           + atten q * spike A (k + 1) :=
-      evolve_succ_retention hq (spike A) 0 (k + 1)
+      evolve_succ_retention (spike A) 0 (k + 1)
     rw [h1, ih, spike_succ, powR_succ]
     grind
 
-theorem reflected_spike {zL zR q : Rat} (hq : 0 ≤ q)
+theorem reflected_spike {zL zR q : Rat}
     (A : Rat) (t : Nat) :
     reflected zL zR q (spike A) 0 t
       = reflCoeff zL zR * atten q
         * powR (retention q) t * A := by
   simp only [reflected]
-  rw [evolve_spike hq]
+  rw [evolve_spike]
   grind
 
-theorem transmitted_spike {zL zR q : Rat} (hq : 0 ≤ q)
+theorem transmitted_spike {zL zR q : Rat}
     (A : Rat) (t : Nat) :
     transmitted zL zR q (spike A) 0 t
       = transCoeff zL zR * atten q
         * powR (retention q) t * A := by
   simp only [transmitted]
-  rw [evolve_spike hq]
+  rw [evolve_spike]
   grind
 
-theorem reflected_spike_peak {zL zR q : Rat}
-    (hq : 0 ≤ q) (A : Rat) :
+theorem reflected_spike_peak {zL zR q : Rat} (A : Rat) :
     reflected zL zR q (spike A) 0 0
       = atten q * (reflCoeff zL zR * A) := by
-  rw [reflected_spike hq, powR_zero]
+  rw [reflected_spike, powR_zero]
   grind
 
-theorem transmitted_spike_peak {zL zR q : Rat}
-    (hq : 0 ≤ q) (A : Rat) :
+theorem transmitted_spike_peak {zL zR q : Rat} (A : Rat) :
     transmitted zL zR q (spike A) 0 0
       = atten q * (transCoeff zL zR * A) := by
-  rw [transmitted_spike hq, powR_zero]
+  rw [transmitted_spike, powR_zero]
   grind
 
 theorem reflected_spike_abs {zL zR q : Rat}
     (hq : 0 ≤ q) (A : Rat) (t : Nat) :
-    absR (reflected zL zR q (spike A) 0 t)
+    abs (reflected zL zR q (spike A) 0 t)
       = atten q * powR (retention q) t
-        * absR (reflCoeff zL zR * A) := by
-  rw [reflected_spike hq]
+        * abs (reflCoeff zL zR * A) := by
+  rw [reflected_spike]
   have e1 : reflCoeff zL zR * atten q
         * powR (retention q) t * A
       = (atten q * powR (retention q) t)
         * (reflCoeff zL zR * A) := by grind
-  rw [e1, absR_mul,
-    absR_of_nonneg (Rat.mul_nonneg
+  rw [e1, abs_mul,
+    abs_of_nonneg (Rat.mul_nonneg
       (by have h := atten_pos hq; grind)
-      (powR_nonneg (retention_nonneg hq) t))]
+      (pow_nonneg (retention_nonneg hq) t))]
 
 theorem reflected_spike_abs_le_peak {zL zR q : Rat}
     (hq : 0 ≤ q) (A : Rat) (t : Nat) :
-    absR (reflected zL zR q (spike A) 0 t)
-      ≤ atten q * absR (reflCoeff zL zR * A) := by
+    abs (reflected zL zR q (spike A) 0 t)
+      ≤ atten q * abs (reflCoeff zL zR * A) := by
   rw [reflected_spike_abs hq]
   have h1 : powR (retention q) t ≤ 1 :=
     powR_le_one (retention_nonneg hq)
       (by have h := retention_lt_one hq; grind) t
   have h2 : 0 ≤ atten q * (1 - powR (retention q) t)
-      * absR (reflCoeff zL zR * A) :=
+      * abs (reflCoeff zL zR * A) :=
     Rat.mul_nonneg
       (Rat.mul_nonneg
         (by have h := atten_pos hq; grind) (by grind))
-      (absR_nonneg _)
+      (abs_nonneg _)
   grind
 
 theorem reflected_spike_abs_lt_sharp {zL zR q : Rat}
     (hq : 0 < q) {A : Rat}
     (hA : reflCoeff zL zR * A ≠ 0) (t : Nat) :
-    absR (reflected zL zR q (spike A) 0 t)
-      < absR (reflCoeff zL zR * A) := by
-  have h1 : absR (reflected zL zR q (spike A) 0 t)
-      ≤ atten q * absR (reflCoeff zL zR * A) :=
+    abs (reflected zL zR q (spike A) 0 t)
+      < abs (reflCoeff zL zR * A) := by
+  have h1 : abs (reflected zL zR q (spike A) 0 t)
+      ≤ atten q * abs (reflCoeff zL zR * A) :=
     reflected_spike_abs_le_peak (by grind) A t
-  have h2 : atten q * absR (reflCoeff zL zR * A)
-      < absR (reflCoeff zL zR * A) := by
+  have h2 : atten q * abs (reflCoeff zL zR * A)
+      < abs (reflCoeff zL zR * A) := by
     have h3 : 0 < (1 - atten q)
-        * absR (reflCoeff zL zR * A) :=
+        * abs (reflCoeff zL zR * A) :=
       Rat.mul_pos (by
         have h := atten_lt_one hq; grind)
-        (absR_pos_of_ne hA)
+        (abs_pos.mpr hA)
     grind
   grind
 
@@ -239,142 +212,76 @@ theorem reflected_spike_sign {zL zR q : Rat}
       ↔ 0 < reflCoeff zL zR)
     ∧ (reflected zL zR q (spike A) 0 t < 0
       ↔ reflCoeff zL zR < 0) := by
-  rw [reflected_spike (by grind)]
-  have hpos : 0 < atten q * powR (retention q) t * A :=
-    Rat.mul_pos
-      (Rat.mul_pos (atten_pos (by grind))
-        (powR_pos (retention_pos hq) t)) hA
+  rw [reflected_spike]
+  have factorPositive : 0 < atten q * powR (retention q) t * A :=
+    mul_pos (mul_pos (atten_pos hq.le) (pow_pos (retention_pos hq) t)) hA
+  have regroup :
+      reflCoeff zL zR * atten q * powR (retention q) t * A =
+        reflCoeff zL zR * (atten q * powR (retention q) t * A) := by ring
+  rw [regroup]
   constructor
-  · constructor
-    · intro h
-      by_cases hc : 0 < reflCoeff zL zR
-      · exact hc
-      · exfalso
-        have h1 : reflCoeff zL zR * atten q
-            * powR (retention q) t * A ≤ 0 := by
-          have e1 : reflCoeff zL zR * atten q
-                * powR (retention q) t * A
-              = reflCoeff zL zR
-                * (atten q * powR (retention q) t
-                  * A) := by grind
-          rw [e1]
-          have h2 := mul_nonpos_of_nonneg_of_nonpos
-            (by grind : (0 : Rat)
-              ≤ atten q * powR (retention q) t * A)
-            (by grind : reflCoeff zL zR ≤ 0)
-          grind
-        grind
-    · intro h
-      have e1 : reflCoeff zL zR * atten q
-            * powR (retention q) t * A
-          = reflCoeff zL zR
-            * (atten q * powR (retention q) t * A) := by
-        grind
-      rw [e1]
-      exact Rat.mul_pos h hpos
-  · constructor
-    · intro h
-      by_cases hc : reflCoeff zL zR < 0
-      · exact hc
-      · exfalso
-        have h1 : 0 ≤ reflCoeff zL zR * atten q
-            * powR (retention q) t * A := by
-          have e1 : reflCoeff zL zR * atten q
-                * powR (retention q) t * A
-              = reflCoeff zL zR
-                * (atten q * powR (retention q) t
-                  * A) := by grind
-          rw [e1]
-          exact Rat.mul_nonneg (by grind) (by grind)
-        grind
-    · intro h
-      have e1 : reflCoeff zL zR * atten q
-            * powR (retention q) t * A
-          = reflCoeff zL zR
-            * (atten q * powR (retention q) t * A) := by
-        grind
-      rw [e1]
-      have h2 := mul_nonpos_of_nonneg_of_nonpos
-        (by grind : (0 : Rat)
-          ≤ atten q * powR (retention q) t * A)
-        (by grind : reflCoeff zL zR ≤ 0)
-      have h3 : reflCoeff zL zR
-          * (atten q * powR (retention q) t * A)
-          ≠ 0 := by
-        intro hc
-        cases Rat.mul_eq_zero.mp hc with
-        | inl h4 => grind
-        | inr h4 => grind
-      grind
+  · simpa only [zero_mul] using
+      (Rat.mul_lt_mul_right factorPositive : (0 : Rat) * _ < reflCoeff zL zR * _ ↔ _)
+  · simpa only [zero_mul] using
+      (Rat.mul_lt_mul_right factorPositive : reflCoeff zL zR * _ < (0 : Rat) * _ ↔ _)
+
+/-- At zero width only the arrival sample of the reflected spike can be nonzero. -/
+theorem reflected_spike_zero_width_succ (zL zR A : Rat) (t : Nat) :
+    reflected zL zR 0 (spike A) 0 (t + 1) = 0 := by
+  rw [(zero_width_outputs zL zR (spike A) 0 (t + 1)).1, spike_succ, mul_zero]
 
 /-! ## Train sums -/
+
+private theorem spike_state_sum {q : Rat} (hq : 0 ≤ q) (A : Rat) (n : Nat) :
+    sumR (fun t => evolve q (spike A) 0 (t + 1)) n =
+      A * (1 - powR (retention q) n) := by
+  have state (t : Nat) :
+      evolve q (spike A) 0 (t + 1) = (atten q * A) * powR (retention q) t := by
+    rw [evolve_spike]
+    ring
+  rw [sumR_ext state, sumR_scale, sumR_powR (ne_of_lt (retention_lt_one hq)),
+    one_sub_retention hq]
+  have attenuationNonzero := ne_of_gt (atten_pos hq)
+  grind
 
 theorem reflected_train_sum {zL zR q : Rat}
     (hq : 0 ≤ q) (A : Rat) (n : Nat) :
     sumR (fun t => reflected zL zR q (spike A) 0 t) n
       = reflCoeff zL zR * A
         * (1 - powR (retention q) n) := by
-  have h1 : sumR (fun t => reflected zL zR q
-        (spike A) 0 t) n
-      = sumR (fun t => (reflCoeff zL zR * atten q * A)
-          * powR (retention q) t) n := by
-    apply sumR_ext
-    intro t
-    rw [reflected_spike hq]
-    grind
-  rw [h1, sumR_scale,
-    sumR_powR (by
-      have h := retention_lt_one hq; grind) n,
-    one_sub_retention hq]
-  have h2 : atten q ≠ 0 := by
-    have h := atten_pos hq; grind
-  grind
+  simp only [reflected, sumR_scale, spike_state_sum hq, mul_assoc]
 
 theorem transmitted_train_sum {zL zR q : Rat}
     (hq : 0 ≤ q) (A : Rat) (n : Nat) :
     sumR (fun t => transmitted zL zR q (spike A) 0 t) n
       = transCoeff zL zR * A
         * (1 - powR (retention q) n) := by
-  have h1 : sumR (fun t => transmitted zL zR q
-        (spike A) 0 t) n
-      = sumR (fun t => (transCoeff zL zR * atten q * A)
-          * powR (retention q) t) n := by
-    apply sumR_ext
-    intro t
-    rw [transmitted_spike hq]
-    grind
-  rw [h1, sumR_scale,
-    sumR_powR (by
-      have h := retention_lt_one hq; grind) n,
-    one_sub_retention hq]
-  have h2 : atten q ≠ 0 := by
-    have h := atten_pos hq; grind
-  grind
+  simp only [transmitted, sumR_scale, spike_state_sum hq, mul_assoc]
 
 theorem reflected_train_sum_abs_le {zL zR q : Rat}
     (hq : 0 ≤ q) (A : Rat) (n : Nat) :
-    absR (sumR (fun t => reflected zL zR q
+    abs (sumR (fun t => reflected zL zR q
         (spike A) 0 t) n)
-      ≤ absR (reflCoeff zL zR * A) := by
-  rw [reflected_train_sum hq, absR_mul]
-  have h1 : absR (1 - powR (retention q) n) ≤ 1 := by
+      ≤ abs (reflCoeff zL zR * A) := by
+  rw [reflected_train_sum hq, abs_mul]
+  have h1 : abs (1 - powR (retention q) n) ≤ 1 := by
     have h2 : powR (retention q) n ≤ 1 :=
       powR_le_one (retention_nonneg hq)
         (by have h := retention_lt_one hq; grind) n
     have h3 : 0 ≤ powR (retention q) n :=
-      powR_nonneg (retention_nonneg hq) n
-    rw [absR_of_nonneg (by grind)]
+      pow_nonneg (retention_nonneg hq) n
+    rw [abs_of_nonneg (by grind)]
     grind
-  have h4 := absR_nonneg (reflCoeff zL zR * A)
-  have h5 : 0 ≤ (1 - absR (1 - powR (retention q) n))
-      * absR (reflCoeff zL zR * A) :=
+  have h4 := abs_nonneg (reflCoeff zL zR * A)
+  have h5 : 0 ≤ (1 - abs (1 - powR (retention q) n))
+      * abs (reflCoeff zL zR * A) :=
     Rat.mul_nonneg (by grind) h4
   grind
 
 /-! ## Train energy -/
 
 theorem spike_outgoing_energy_step {zL zR q : Rat}
-    (hL : 0 < zL) (hR : 0 < zR) (hq : 0 ≤ q)
+    (hL : 0 < zL) (hR : 0 < zR)
     (A : Rat) (t : Nat) :
     reflected zL zR q (spike A) 0 t
         * reflected zL zR q (spike A) 0 t / zL
@@ -389,12 +296,28 @@ theorem spike_outgoing_energy_step {zL zR q : Rat}
           * transmitted zL zR q (spike A) 0 t / zR
       = outFlux zL zR (evolve q (spike A) 0 (t + 1)) := by
     simp only [reflected, transmitted, outFlux]
-  rw [h1, outFlux_eq hL hR, evolve_spike hq]
+  rw [h1, outFlux_eq hL hR, evolve_spike]
   have h2 : powR (retention q) t
         * powR (retention q) t
       = powR (retention q * retention q) t :=
     powR_sq _ _
   have hz : zL ≠ 0 := by grind
+  grind
+
+private theorem spike_state_energy_sum {zL q : Rat} (hq : 0 ≤ q) (A : Rat) (n : Nat) :
+    sumR (fun t => inFlux zL (evolve q (spike A) 0 (t + 1))) n =
+      energyAtten q * (A * A / zL) * (1 - powR (retention q * retention q) n) := by
+  have state (t : Nat) :
+      inFlux zL (evolve q (spike A) 0 (t + 1)) =
+        (atten q * atten q * (A * A / zL)) * powR (retention q * retention q) t := by
+    simp only [inFlux, evolve_spike, ← powR_sq]
+    ring
+  have retentionSquared : retention q * retention q < 1 := by
+    rw [← pow_two]
+    exact powR_lt_one (retention_nonneg hq) (retention_lt_one hq) (by omega)
+  rw [sumR_ext state, sumR_scale, sumR_powR (ne_of_lt retentionSquared)]
+  have denominator : 1 - retention q * retention q ≠ 0 := by grind
+  have attenuation := atten_sq_div_one_sub_retention_sq hq
   grind
 
 theorem spike_train_energy {zL zR q : Rat}
@@ -406,70 +329,26 @@ theorem spike_train_energy {zL zR q : Rat}
             * transmitted zL zR q (spike A) 0 t / zR) n
       = energyAtten q * (A * A / zL)
         * (1 - powR (retention q * retention q) n) := by
-  have h1 : sumR (fun t => reflected zL zR q
-          (spike A) 0 t
-          * reflected zL zR q (spike A) 0 t / zL
-        + transmitted zL zR q (spike A) 0 t
-            * transmitted zL zR q (spike A) 0 t / zR) n
-      = sumR (fun t => ((atten q * atten q)
-            * (A * A / zL))
-          * powR (retention q * retention q) t) n := by
-    apply sumR_ext
-    intro t
-    rw [spike_outgoing_energy_step hL hR hq]
-    grind
-  have hlam : retention q * retention q ≠ 1 := by
-    have h2 : retention q * retention q < 1 := by
-      have h3 := retention_nonneg hq
-      have h4 := retention_lt_one hq
-      have h5 : 0 < (1 - retention q)
-          * (1 + retention q) :=
-        Rat.mul_pos (by grind) (by grind)
-      grind
-    grind
-  rw [h1, sumR_scale, sumR_powR hlam n]
-  have h6 := atten_sq_div_one_sub_retention_sq hq
-  have h7 : (1 - retention q * retention q) ≠ 0 := by
-    grind
-  grind
+  have pointwise (t : Nat) :
+      reflected zL zR q (spike A) 0 t * reflected zL zR q (spike A) 0 t / zL +
+        transmitted zL zR q (spike A) 0 t * transmitted zL zR q (spike A) 0 t / zR =
+      inFlux zL (evolve q (spike A) 0 (t + 1)) :=
+    outFlux_eq hL hR _
+  rw [sumR_ext pointwise, spike_state_energy_sum hq]
 
-theorem spike_reflected_energy {zL zR q : Rat}
-    (hL : 0 < zL) (_hR : 0 < zR) (hq : 0 ≤ q)
+theorem spike_reflected_energy {zL zR q : Rat} (hq : 0 ≤ q)
     (A : Rat) (n : Nat) :
     sumR (fun t => reflected zL zR q (spike A) 0 t
           * reflected zL zR q (spike A) 0 t / zL) n
       = energyAtten q * reflFrac zL zR * (A * A / zL)
         * (1 - powR (retention q * retention q) n) := by
-  have h1 : sumR (fun t => reflected zL zR q
-          (spike A) 0 t
-          * reflected zL zR q (spike A) 0 t / zL) n
-      = sumR (fun t => ((atten q * atten q)
-            * (reflFrac zL zR * (A * A / zL)))
-          * powR (retention q * retention q) t) n := by
-    apply sumR_ext
-    intro t
-    rw [reflected_spike hq]
-    simp only [reflFrac]
-    have h2 : powR (retention q) t
-          * powR (retention q) t
-        = powR (retention q * retention q) t :=
-      powR_sq _ _
-    have hz : zL ≠ 0 := by grind
-    grind
-  have hlam : retention q * retention q ≠ 1 := by
-    have h2 : retention q * retention q < 1 := by
-      have h3 := retention_nonneg hq
-      have h4 := retention_lt_one hq
-      have h5 : 0 < (1 - retention q)
-          * (1 + retention q) :=
-        Rat.mul_pos (by grind) (by grind)
-      grind
-    grind
-  rw [h1, sumR_scale, sumR_powR hlam n]
-  have h6 := atten_sq_div_one_sub_retention_sq hq
-  have h7 : (1 - retention q * retention q) ≠ 0 := by
-    grind
-  grind
+  have pointwise (t : Nat) :
+      reflected zL zR q (spike A) 0 t * reflected zL zR q (spike A) 0 t / zL =
+      reflFrac zL zR * inFlux zL (evolve q (spike A) 0 (t + 1)) := by
+    simp only [reflected, reflFrac, inFlux]
+    ring
+  rw [sumR_ext pointwise, sumR_scale, spike_state_energy_sum hq]
+  ring
 
 theorem spike_train_energy_le {zL zR q : Rat}
     (hL : 0 < zL) (hR : 0 < zR) (hq : 0 ≤ q)
@@ -480,17 +359,6 @@ theorem spike_train_energy_le {zL zR q : Rat}
             * transmitted zL zR q (spike A) 0 t / zR) n
       ≤ energyAtten q * (A * A / zL) := by
   rw [spike_train_energy hL hR hq]
-  have h1 : powR (retention q * retention q) n ≤ 1 :=
-    powR_le_one
-      (Rat.mul_nonneg (retention_nonneg hq)
-        (retention_nonneg hq))
-      (by
-        have h3 := retention_nonneg hq
-        have h4 := retention_lt_one hq
-        have h5 : 0 ≤ (1 - retention q)
-            * (1 + retention q) :=
-          Rat.mul_nonneg (by grind) (by grind)
-        grind) n
   have h2 : 0 ≤ energyAtten q * (A * A / zL) :=
     Rat.mul_nonneg
       (by have h := energyAtten_pos hq; grind)
@@ -498,7 +366,7 @@ theorem spike_train_energy_le {zL zR q : Rat}
   have h3 : 0 ≤ energyAtten q * (A * A / zL)
       * powR (retention q * retention q) n :=
     Rat.mul_nonneg h2
-      (powR_nonneg
+      (pow_nonneg
         (Rat.mul_nonneg (retention_nonneg hq)
           (retention_nonneg hq)) n)
   grind
@@ -518,7 +386,7 @@ theorem evolve_const {q : Rat} (hq : 0 ≤ q)
     (A x0 : Rat) (t : Nat) :
     evolve q (fun _ => A) x0 t
       = A + powR (retention q) t * (x0 - A) := by
-  have h1 := evolve_sub_same_stream hq (fun _ => A)
+  have h1 := evolve_sub_same_stream (q := q) (fun _ => A)
     x0 A t
   rw [evolve_const_fixed hq] at h1
   grind
@@ -542,23 +410,23 @@ theorem steady_reflected_error {zL zR q : Rat}
 
 theorem steady_error_abs_le {zL zR q : Rat}
     (hq : 0 < q) (A x0 : Rat) (t : Nat) :
-    absR (reflected zL zR q (fun _ => A) x0 t
+    abs (reflected zL zR q (fun _ => A) x0 t
         - reflCoeff zL zR * A)
       ≤ q / (q + (t + 1 : Nat))
-        * absR (reflCoeff zL zR * (x0 - A)) := by
+        * abs (reflCoeff zL zR * (x0 - A)) := by
   rw [steady_reflected_error (by grind)]
   have e1 : reflCoeff zL zR * powR (retention q) (t + 1)
         * (x0 - A)
       = powR (retention q) (t + 1)
         * (reflCoeff zL zR * (x0 - A)) := by grind
-  rw [e1, absR_mul,
-    absR_of_nonneg (powR_nonneg
+  rw [e1, abs_mul,
+    abs_of_nonneg (pow_nonneg
       (retention_nonneg (by grind)) _)]
   have h1 := powR_retention_le hq (t + 1)
-  have h2 := absR_nonneg (reflCoeff zL zR * (x0 - A))
+  have h2 := abs_nonneg (reflCoeff zL zR * (x0 - A))
   have h3 : 0 ≤ (q / (q + ((t + 1 : Nat) : Rat))
       - powR (retention q) (t + 1))
-      * absR (reflCoeff zL zR * (x0 - A)) :=
+      * abs (reflCoeff zL zR * (x0 - A)) :=
     Rat.mul_nonneg (by grind) h2
   grind
 
@@ -596,7 +464,7 @@ theorem evolve_alt_general {q : Rat} (hq : 0 ≤ q)
     evolve q (fun s => altSign s * A) x0 t
       = altOrbit q A t
         + powR (retention q) t * (x0 - altOrbit q A 0) := by
-  have h1 := evolve_sub_same_stream hq
+  have h1 := evolve_sub_same_stream (q := q)
     (fun s => altSign s * A) x0 (altOrbit q A 0) t
   rw [evolve_alt_orbit hq] at h1
   grind
@@ -614,29 +482,29 @@ theorem alt_reflected_orbit {zL zR q : Rat}
 
 theorem alt_reflected_abs {zL zR q : Rat}
     (hq : 0 ≤ q) (A : Rat) (t : Nat) :
-    absR (reflected zL zR q (fun s => altSign s * A)
+    abs (reflected zL zR q (fun s => altSign s * A)
         (altOrbit q A 0) t)
-      = energyAtten q * absR (reflCoeff zL zR * A) := by
-  rw [alt_reflected_orbit hq, absR_mul,
-    absR_of_nonneg
+      = energyAtten q * abs (reflCoeff zL zR * A) := by
+  rw [alt_reflected_orbit hq, abs_mul,
+    abs_of_nonneg
       (by have h := energyAtten_pos hq; grind)]
   have e1 : reflCoeff zL zR * (altSign t * A)
       = altSign t * (reflCoeff zL zR * A) := by grind
-  rw [e1, absR_mul, altSign_abs]
+  rw [e1, abs_mul, altSign_abs]
   grind
 
 theorem alt_reflected_abs_lt_sharp {zL zR q : Rat}
     (hq : 0 < q) {A : Rat}
     (hA : reflCoeff zL zR * A ≠ 0) (t : Nat) :
-    absR (reflected zL zR q (fun s => altSign s * A)
+    abs (reflected zL zR q (fun s => altSign s * A)
         (altOrbit q A 0) t)
-      < absR (reflCoeff zL zR * A) := by
+      < abs (reflCoeff zL zR * A) := by
   rw [alt_reflected_abs (by grind)]
   have h1 : 0 < (1 - energyAtten q)
-      * absR (reflCoeff zL zR * A) :=
+      * abs (reflCoeff zL zR * A) :=
     Rat.mul_pos (by
       have h := energyAtten_lt_one hq; grind)
-      (absR_pos_of_ne hA)
+      (abs_pos.mpr hA)
   grind
 
 /-! ## Main declarations -/
@@ -650,18 +518,18 @@ theorem peak_reflection_attenuation :
           = atten q * (reflCoeff zL zR * A)
         ∧ transmitted zL zR q (spike A) 0 0
           = atten q * (transCoeff zL zR * A)
-        ∧ absR (reflected zL zR q (spike A) 0 t)
+        ∧ abs (reflected zL zR q (spike A) 0 t)
           = atten q * powR (retention q) t
-            * absR (reflCoeff zL zR * A)
-        ∧ absR (reflected zL zR q (spike A) 0 t)
-          ≤ atten q * absR (reflCoeff zL zR * A)
+            * abs (reflCoeff zL zR * A)
+        ∧ abs (reflected zL zR q (spike A) 0 t)
+          ≤ atten q * abs (reflCoeff zL zR * A)
         ∧ (0 < q → reflCoeff zL zR * A ≠ 0
-          → absR (reflected zL zR q (spike A) 0 t)
-            < absR (reflCoeff zL zR * A)) := by
+          → abs (reflected zL zR q (spike A) 0 t)
+            < abs (reflCoeff zL zR * A)) := by
   intro zL zR q hq A t
-  exact ⟨evolve_spike hq A t,
-    reflected_spike_peak hq A,
-    transmitted_spike_peak hq A,
+  exact ⟨evolve_spike A t,
+    reflected_spike_peak A,
+    transmitted_spike_peak A,
     reflected_spike_abs hq A t,
     reflected_spike_abs_le_peak hq A t,
     fun hq' hA => reflected_spike_abs_lt_sharp hq' hA t⟩
@@ -676,9 +544,9 @@ theorem train_amplitude_sum_preserved :
               (spike A) 0 t) n
           = transCoeff zL zR * A
             * (1 - powR (retention q) n)
-        ∧ absR (sumR (fun t => reflected zL zR q
+        ∧ abs (sumR (fun t => reflected zL zR q
               (spike A) 0 t) n)
-          ≤ absR (reflCoeff zL zR * A) := by
+          ≤ abs (reflCoeff zL zR * A) := by
   intro zL zR q hq A n
   exact ⟨reflected_train_sum hq A n,
     transmitted_train_sum hq A n,
@@ -707,7 +575,7 @@ theorem reflected_energy_attenuation :
           ≤ energyAtten q * (A * A / zL) := by
   intro zL zR q hL hR hq A n
   exact ⟨spike_train_energy hL hR hq A n,
-    spike_reflected_energy hL hR hq A n,
+    spike_reflected_energy hq A n,
     spike_train_energy_le hL hR hq A n⟩
 
 theorem steady_mode_attained :
@@ -724,10 +592,10 @@ theorem steady_mode_attained :
           = reflCoeff zL zR
             * powR (retention q) (t + 1) * (x0 - A)
         ∧ (0 < q
-          → absR (reflected zL zR q (fun _ => A) x0 t
+          → abs (reflected zL zR q (fun _ => A) x0 t
               - reflCoeff zL zR * A)
             ≤ q / (q + (t + 1 : Nat))
-              * absR (reflCoeff zL zR * (x0 - A))) := by
+              * abs (reflCoeff zL zR * (x0 - A))) := by
   intro zL zR q hq A x0 t
   exact ⟨stepLayer_fixed hq A,
     evolve_const_fixed hq A t,
@@ -750,16 +618,16 @@ theorem oscillatory_mode_attenuated :
               (altOrbit q A 0) t
           = energyAtten q
             * (reflCoeff zL zR * (altSign t * A))
-        ∧ absR (reflected zL zR q
+        ∧ abs (reflected zL zR q
               (fun s => altSign s * A)
               (altOrbit q A 0) t)
           = energyAtten q
-            * absR (reflCoeff zL zR * A)
+            * abs (reflCoeff zL zR * A)
         ∧ (0 < q → reflCoeff zL zR * A ≠ 0
-          → absR (reflected zL zR q
+          → abs (reflected zL zR q
                 (fun s => altSign s * A)
                 (altOrbit q A 0) t)
-            < absR (reflCoeff zL zR * A)) := by
+            < abs (reflCoeff zL zR * A)) := by
   intro zL zR q hq A x0 t
   exact ⟨evolve_alt_orbit hq A t,
     evolve_alt_general hq A x0 t,

@@ -27,8 +27,8 @@ public section
 theorem peak_exceeding_sharp_kills {zL zR q : Rat}
     (hq : 0 < q) {A : Rat}
     (hA : reflCoeff zL zR * A ≠ 0) (t : Nat) :
-    ¬ absR (reflCoeff zL zR * A)
-      ≤ absR (reflected zL zR q (spike A) 0 t) := by
+    ¬ abs (reflCoeff zL zR * A)
+      ≤ abs (reflected zL zR q (spike A) 0 t) := by
   have h1 := reflected_spike_abs_lt_sharp hq hA t
   grind
 
@@ -72,15 +72,7 @@ theorem wrong_sign_kills {zL zR q : Rat}
       hsign.2.mpr h1
     grind
   · intro h
-    exact ((no_reflection_iff_matched hL hR
-      (by grind) A t).2 h).1
-
-theorem early_signal_kills {zL zR q : Rat}
-    (hq : 0 ≤ q) (a : Nat → Rat) (t : Nat)
-    (h : ∀ s, s ≤ t → a s = 0) :
-    reflected zL zR q a 0 t = 0
-      ∧ transmitted zL zR q a 0 t = 0 :=
-  no_output_before_arrival hq a t h
+    exact ((no_reflection_iff_matched hL hR (q := q) A t).2 h).1
 
 theorem energy_jump_kills {zL zR q : Rat}
     (hL : 0 < zL) (hR : 0 < zR) (hq : 0 ≤ q)
@@ -106,8 +98,8 @@ theorem steady_attenuation_kills {zL zR q : Rat}
 theorem alternating_sharp_kills {zL zR q : Rat}
     (hq : 0 < q) {A : Rat}
     (hA : reflCoeff zL zR * A ≠ 0) (t : Nat) :
-    ¬ absR (reflCoeff zL zR * A)
-      ≤ absR (reflected zL zR q
+    ¬ abs (reflCoeff zL zR * A)
+      ≤ abs (reflected zL zR q
           (fun s => altSign s * A)
           (altOrbit q A 0) t) := by
   have h1 := alt_reflected_abs_lt_sharp hq hA t
@@ -120,8 +112,8 @@ theorem retuning_kills {zL zR q q' : Rat}
       = reflected zL zR q' (spike A) 0 0) :
     q = q' := by
   have h1 : atten q = atten q' := by
-    have e1 := peak_ratio_eq_atten hq hA
-    have e2 := peak_ratio_eq_atten hq' hA
+    have e1 := peak_ratio_eq_atten (q := q) hA
+    have e2 := peak_ratio_eq_atten (q := q') hA
     rw [h] at e1
     grind
   exact atten_injective hq hq' h1
@@ -134,8 +126,8 @@ theorem falsification_kill_criteria :
       (_hA : reflCoeff zL zR * A ≠ 0)
       (_hApos : 0 < A) (a : Nat → Rat) (x : Rat)
       (n t : Nat),
-      ¬ absR (reflCoeff zL zR * A)
-          ≤ absR (reflected zL zR q (spike A) 0 t)
+      ¬ abs (reflCoeff zL zR * A)
+          ≤ abs (reflected zL zR q (spike A) 0 t)
         ∧ ¬ energyAtten q * (A * A / zL)
           < sumR (fun s => reflected zL zR q
                 (spike A) 0 s
@@ -157,8 +149,8 @@ theorem falsification_kill_criteria :
             + dissipation zL q x (a t)
         ∧ reflected zL zR q (fun _ => A) A t
           = reflCoeff zL zR * A
-        ∧ ¬ absR (reflCoeff zL zR * A)
-          ≤ absR (reflected zL zR q
+        ∧ ¬ abs (reflCoeff zL zR * A)
+          ≤ abs (reflected zL zR q
               (fun s => altSign s * A)
               (altOrbit q A 0) t) := by
   intro zL zR q hL hR hq A hA hApos a x n t
@@ -166,7 +158,7 @@ theorem falsification_kill_criteria :
   exact ⟨peak_exceeding_sharp_kills hq hA t,
     train_energy_exceeding_kills hL hR (by grind) A n,
     hsign.1, hsign.2.1,
-    fun h => early_signal_kills (by grind) a t h,
+    fun h => no_output_before_arrival a t h,
     energy_jump_kills hL hR (by grind) x (a t),
     (steady_attenuation_kills (by grind) A t).2,
     alternating_sharp_kills hq hA t⟩
@@ -189,17 +181,17 @@ theorem capstone_interface_width_evolution :
           = energyAtten q * (A * A / zL)
             * (1 - powR (retention q * retention q) n)
         ∧ evolve q (fun _ => A) A t = A
-        ∧ absR (reflected zL zR q
+        ∧ abs (reflected zL zR q
               (fun s => altSign s * A)
               (altOrbit q A 0) t)
           = energyAtten q
-            * absR (reflCoeff zL zR * A)
+            * abs (reflCoeff zL zR * A)
         ∧ reflFrac zL zR + transFrac zL zR = 1
         ∧ (reflCoeff zL zR * A ≠ 0
           → 1 / (reflected zL zR q (spike A) 0 0
               / (reflCoeff zL zR * A)) - 1 = q) := by
   intro zL zR q hL hR hq A n t
-  exact ⟨reflected_spike_peak hq A,
+  exact ⟨reflected_spike_peak A,
     reflected_train_sum hq A n,
     spike_train_energy hL hR hq A n,
     evolve_const_fixed hq A t,

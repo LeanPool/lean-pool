@@ -8,13 +8,18 @@ module
 
 public import LeanPool.BounceInterface.BoundaryScatter
 public import LeanPool.BounceInterface.Interface
+public import LeanPool.CoupledWaveReflection.Interface
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.Field.GeomSum
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Algebra.Order.Ring.Abs
 
 /-! # The scalar interface filter
 
 The model takes a nonnegative rational input `q = k * w`. Its one internal
 amplitude steps from `x` to `(q * x + a) / (1 + q)` under incident amplitude
 `a`. The sharp coefficients multiply this updated amplitude, using the
-matching and flux laws from BounceInterface. The retention factor is
+matching from CoupledWaveReflection and flux laws from BounceInterface. The retention factor is
 `q / (1 + q)`. The project establishes the filter's causal responses and
 its exact energy balance with storage and dissipation.
 
@@ -29,6 +34,8 @@ a physical graded interface realizes this discrete filter remains open.
 namespace LeanPool.InterfaceWidthEvolution
 
 public section
+
+open scoped BigOperators
 
 /-! ## Rational helpers
 
@@ -52,11 +59,6 @@ theorem sq_pos_of_ne {a : Rat} (h : a ≠ 0) : 0 < a * a := by
     cases Rat.mul_eq_zero.mp hc with
     | inl h3 => exact h h3
     | inr h3 => exact h h3
-  grind
-
-theorem mul_nonpos_of_nonneg_of_nonpos
-    {a b : Rat} (ha : 0 ≤ a) (hb : b ≤ 0) : a * b ≤ 0 := by
-  have h := Rat.mul_nonneg ha (show (0 : Rat) ≤ -b by grind)
   grind
 
 theorem div_pos_of_pos_of_pos
@@ -110,370 +112,60 @@ theorem div_lt_div_of_cross_lt {a b c d : Rat}
     (h : a * d < c * b) : a / b < c / d :=
   (div_lt_div_iff_cross hb hd).mpr h
 
-theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [h]; grind
+/-! ## Standard absolute values, powers and finite sums -/
 
-theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
-  by_cases hx : x < 1
-  · exact ⟨1, by grind⟩
-  · have h1 : x ≤ (Rat.ceil x : Rat) := Rat.le_ceil
-    have hceil : (0 : Int) ≤ Rat.ceil x := by
-      by_cases hc : 0 ≤ Rat.ceil x
-      · exact hc
-      · have hle : Rat.ceil x ≤ -1 := by omega
-        have h2 : ((Rat.ceil x : Rat)) ≤ ((-1 : Int) : Rat) :=
-          Rat.intCast_le_intCast.mpr hle
-        grind
-    refine ⟨(Rat.ceil x).toNat + 1, ?_⟩
-    have h3 : (((Rat.ceil x).toNat : Rat))
-        = (Rat.ceil x : Rat) := by
-      have hh : (((Rat.ceil x).toNat : Int)) = Rat.ceil x :=
-        Int.toNat_of_nonneg hceil
-      have h4 : (((Rat.ceil x).toNat : Rat))
-          = ((((Rat.ceil x).toNat : Int)) : Rat) := rfl
-      rw [h4, hh]
-    have h5 : ((((Rat.ceil x).toNat + 1 : Nat)) : Rat)
-        = ((Rat.ceil x).toNat : Rat) + 1 := by simp
-    rw [h5, h3]
-    grind
+/-- The ordinary rational power used for retention over a discrete time interval. -/
+abbrev powR (r : Rat) (n : Nat) : Rat := r ^ n
 
-/-! ## Absolute value -/
-
-/-- Absolute value on `Rat`, by cases on sign. -/
-@[expose] def absR (a : Rat) : Rat :=
-  if 0 ≤ a then a else -a
-
-theorem absR_of_nonneg {a : Rat} (h : 0 ≤ a) :
-    absR a = a := by
-  simp [absR, h]
-
-theorem absR_of_nonpos {a : Rat} (h : a ≤ 0) :
-    absR a = -a := by
-  by_cases h1 : 0 ≤ a
-  · have : a = 0 := by grind
-    rw [this]
-    simp [absR]
-  · simp [absR, h1]
-
-theorem absR_nonneg (a : Rat) : 0 ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; exact h
-  · rw [absR_of_nonpos (by grind)]; grind
-
-theorem absR_pos_of_ne {a : Rat} (h : a ≠ 0) :
-    0 < absR a := by
-  have h1 := absR_nonneg a
-  by_cases h2 : 0 ≤ a
-  · rw [absR_of_nonneg h2]; grind
-  · rw [absR_of_nonpos (by grind)]; grind
-
-theorem le_absR (a : Rat) : a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]
-  · rw [absR_of_nonpos (by grind)]; grind
-
-theorem neg_le_absR (a : Rat) : -a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]
-
-theorem absR_sq (a : Rat) : absR a * absR a = a * a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]
-  · rw [absR_of_nonpos (by grind)]; grind
-
-theorem absR_mul (a b : Rat) :
-    absR (a * b) = absR a * absR b := by
-  by_cases ha : 0 ≤ a <;> by_cases hb : 0 ≤ b
-  · have e1 : absR (a * b) = a * b :=
-      absR_of_nonneg (Rat.mul_nonneg ha hb)
-    rw [e1, absR_of_nonneg ha, absR_of_nonneg hb]
-  · have e1 : absR (a * b) = -(a * b) :=
-      absR_of_nonpos
-        (mul_nonpos_of_nonneg_of_nonpos ha (by grind))
-    rw [e1, absR_of_nonneg ha,
-      absR_of_nonpos (by grind : b ≤ 0)]
-    grind
-  · have hle : a * b ≤ 0 := by
-      have h := mul_nonpos_of_nonneg_of_nonpos hb
-        (show a ≤ 0 by grind)
-      grind
-    have e1 : absR (a * b) = -(a * b) :=
-      absR_of_nonpos hle
-    rw [e1, absR_of_nonpos (by grind : a ≤ 0),
-      absR_of_nonneg hb]
-    grind
-  · have hge : 0 ≤ a * b := by
-      have h := Rat.mul_nonneg
-        (show (0 : Rat) ≤ -a by grind)
-        (show (0 : Rat) ≤ -b by grind)
-      grind
-    have e1 : absR (a * b) = a * b :=
-      absR_of_nonneg hge
-    rw [e1, absR_of_nonpos (by grind : a ≤ 0),
-      absR_of_nonpos (by grind : b ≤ 0)]
-    grind
-
-theorem absR_div_pos {a b : Rat} (hb : 0 < b) :
-    absR (a / b) = absR a / b := by
-  by_cases h : 0 ≤ a
-  · have e1 : absR (a / b) = a / b :=
-      absR_of_nonneg (div_nonneg_of_nonneg_of_pos h hb)
-    rw [e1, absR_of_nonneg h]
-  · have hle : a / b ≤ 0 := by
-      by_cases hc : a / b ≤ 0
-      · exact hc
-      · exfalso
-        have h1 : 0 < a / b := by grind
-        rw [Rat.lt_div_iff hb] at h1
-        grind
-    have e1 : absR (a / b) = -(a / b) :=
-      absR_of_nonpos hle
-    rw [e1, absR_of_nonpos (by grind : a ≤ 0)]
-    have hb' : b ≠ 0 := by grind
-    grind
-
-theorem absR_le_of_sq_le {a b : Rat} (hb : 0 ≤ b)
-    (h : a * a ≤ b * b) : absR a ≤ b := by
-  by_cases h1 : 0 ≤ a
-  · rw [absR_of_nonneg h1]
-    by_cases hc : a ≤ b
-    · exact hc
-    · exfalso
-      have h2 : b < a := by grind
-      have h3 : b * b < a * a := by
-        have h4 : 0 < (a - b) * (a + b) :=
-          Rat.mul_pos (by grind) (by grind)
-        grind
-      grind
-  · rw [absR_of_nonpos (by grind)]
-    by_cases hc : -a ≤ b
-    · exact hc
-    · exfalso
-      have h2 : b < -a := by grind
-      have h3 : b * b < (-a) * (-a) := by
-        have h4 : 0 < (-a - b) * (-a + b) :=
-          Rat.mul_pos (by grind) (by grind)
-        grind
-      grind
-
-theorem sq_le_of_absR_le {a b : Rat} (h : absR a ≤ b) :
-    a * a ≤ b * b := by
-  have hb : 0 ≤ b := by
-    have h1 := absR_nonneg a
-    grind
-  have h1 : absR a * absR a ≤ b * b := by
-    have h2 : 0 ≤ (b - absR a) * (b + absR a) :=
-      Rat.mul_nonneg (by grind)
-        (by have h3 := absR_nonneg a; grind)
-    grind
-  rw [absR_sq] at h1
-  exact h1
-
-theorem absR_add_le (a b : Rat) :
-    absR (a + b) ≤ absR a + absR b := by
-  by_cases h : 0 ≤ a + b
-  · rw [absR_of_nonneg h]
-    have h1 := le_absR a
-    have h2 := le_absR b
-    grind
-  · rw [absR_of_nonpos (by grind)]
-    have h1 := neg_le_absR a
-    have h2 := neg_le_absR b
-    grind
-
-theorem absR_sub_le (a b : Rat) :
-    absR (a - b) ≤ absR a + absR b := by
-  have h := absR_add_le a (-b)
-  have h1 : absR (-b) = absR b := by
-    by_cases hb : 0 ≤ b
-    · have e1 : absR (-b) = -(-b) :=
-        absR_of_nonpos (by grind)
-      rw [e1, absR_of_nonneg hb]
-      grind
-    · have e1 : absR (-b) = -b :=
-        absR_of_nonneg (by grind)
-      rw [e1, absR_of_nonpos (by grind : b ≤ 0)]
-  have e2 : a - b = a + (-b) := by grind
-  rw [e2]
-  grind
-
-/-! ## Powers and finite sums -/
-
-/-- Iterated multiplication, the retention power. -/
-@[expose] def powR (r : Rat) : Nat → Rat
-  | 0 => 1
-  | n + 1 => r * powR r n
-
-theorem powR_zero (r : Rat) : powR r 0 = 1 := rfl
+theorem powR_zero (r : Rat) : powR r 0 = 1 := pow_zero r
 
 theorem powR_succ (r : Rat) (n : Nat) :
-    powR r (n + 1) = r * powR r n := rfl
-
-theorem powR_one (r : Rat) : powR r 1 = r := by
-  simp [powR]
-
-theorem powR_nonneg {r : Rat} (hr : 0 ≤ r) (n : Nat) :
-    0 ≤ powR r n := by
-  induction n with
-  | zero => rw [powR_zero]; grind
-  | succ k ih =>
-    rw [powR_succ]
-    exact Rat.mul_nonneg hr ih
-
-theorem powR_pos {r : Rat} (hr : 0 < r) (n : Nat) :
-    0 < powR r n := by
-  induction n with
-  | zero => rw [powR_zero]; grind
-  | succ k ih =>
-    rw [powR_succ]
-    exact Rat.mul_pos hr ih
+    powR r (n + 1) = r * powR r n :=
+  pow_succ' r n
 
 theorem powR_le_one {r : Rat} (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
-    (n : Nat) : powR r n ≤ 1 := by
-  induction n with
-  | zero => simp [powR]
-  | succ k ih =>
-    rw [powR_succ]
-    have h1 : r * powR r k ≤ 1 * powR r k := by
-      have h2 : 0 ≤ (1 - r) * powR r k :=
-        Rat.mul_nonneg (by grind) (powR_nonneg hr0 k)
-      grind
-    have h3 := powR_nonneg hr0 k
-    grind
+    (n : Nat) : powR r n ≤ 1 :=
+  pow_le_one₀ (n := n) hr0 hr1
 
 theorem powR_lt_one {r : Rat} (hr0 : 0 ≤ r) (hr1 : r < 1)
-    {n : Nat} (hn : 0 < n) : powR r n < 1 := by
-  cases n with
-  | zero => omega
-  | succ k =>
-    rw [powR_succ]
-    have h1 := powR_le_one hr0 (by grind) k
-    have h2 := powR_nonneg hr0 k
-    by_cases hk : powR r k = 0
-    · rw [hk]; grind
-    · have h3 : r * powR r k < 1 * powR r k := by
-        have h4 : 0 < (1 - r) * powR r k :=
-          Rat.mul_pos (by grind) (by grind)
-        grind
-      grind
-
-theorem powR_add (r : Rat) (m n : Nat) :
-    powR r (m + n) = powR r m * powR r n := by
-  induction m with
-  | zero => simp [powR]
-  | succ k ih =>
-    have h : k + 1 + n = (k + n) + 1 := by omega
-    rw [h, powR_succ, ih, powR_succ]
-    grind
-
-theorem powR_mul_base (r s : Rat) (n : Nat) :
-    powR (r * s) n = powR r n * powR s n := by
-  induction n with
-  | zero => simp [powR]
-  | succ k ih =>
-    rw [powR_succ, powR_succ, powR_succ, ih]
-    grind
+    {n : Nat} (hn : 0 < n) : powR r n < 1 :=
+  pow_lt_one₀ hr0 hr1 (Nat.ne_of_gt hn)
 
 theorem powR_sq (r : Rat) (n : Nat) :
-    powR r n * powR r n = powR (r * r) n := by
-  rw [powR_mul_base]
-
-theorem powR_mono_base {r s : Rat} (hr : 0 ≤ r)
-    (h : r ≤ s) (n : Nat) : powR r n ≤ powR s n := by
-  induction n with
-  | zero => simp [powR]
-  | succ k ih =>
-    rw [powR_succ, powR_succ]
-    have h1 : r * powR r k ≤ s * powR r k := by
-      have h2 : 0 ≤ (s - r) * powR r k :=
-        Rat.mul_nonneg (by grind) (powR_nonneg hr k)
-      grind
-    have h3 : s * powR r k ≤ s * powR s k := by
-      have hs : 0 ≤ s := by grind
-      have h4 : 0 ≤ s * (powR s k - powR r k) :=
-        Rat.mul_nonneg hs (by grind)
-      grind
-    grind
+    powR r n * powR r n = powR (r * r) n :=
+  (mul_pow r r n).symm
 
 /-- Finite sum of a stream over the first `n` steps. -/
-@[expose] def sumR (f : Nat → Rat) : Nat → Rat
-  | 0 => 0
-  | n + 1 => sumR f n + f n
+abbrev sumR (f : Nat → Rat) (n : Nat) : Rat := ∑ t ∈ Finset.range n, f t
 
-theorem sumR_zero (f : Nat → Rat) : sumR f 0 = 0 := rfl
+theorem sumR_zero (f : Nat → Rat) : sumR f 0 = 0 :=
+  Finset.sum_range_zero f
 
 theorem sumR_succ (f : Nat → Rat) (n : Nat) :
-    sumR f (n + 1) = sumR f n + f n := rfl
-
-theorem sumR_one (f : Nat → Rat) : sumR f 1 = f 0 := by
-  rw [sumR_succ, sumR_zero]
-  grind
+    sumR f (n + 1) = sumR f n + f n :=
+  Finset.sum_range_succ f n
 
 theorem sumR_nonneg {f : Nat → Rat}
-    (hf : ∀ t, 0 ≤ f t) (n : Nat) : 0 ≤ sumR f n := by
-  induction n with
-  | zero => simp [sumR]
-  | succ k ih =>
-    rw [sumR_succ]
-    have h := hf k
-    grind
-
-theorem sumR_add_fun (f g : Nat → Rat) (n : Nat) :
-    sumR (fun t => f t + g t) n
-      = sumR f n + sumR g n := by
-  induction n with
-  | zero => simp only [sumR_zero]; grind
-  | succ k ih =>
-    rw [sumR_succ, sumR_succ, sumR_succ, ih]
-    grind
+    (hf : ∀ t, 0 ≤ f t) (n : Nat) : 0 ≤ sumR f n :=
+  Finset.sum_nonneg fun t _ => hf t
 
 theorem sumR_scale (c : Rat) (f : Nat → Rat) (n : Nat) :
-    sumR (fun t => c * f t) n = c * sumR f n := by
-  induction n with
-  | zero => simp [sumR]
-  | succ k ih =>
-    rw [sumR_succ, sumR_succ, ih]
-    grind
+    sumR (fun t => c * f t) n = c * sumR f n :=
+  (Finset.mul_sum _ _ _).symm
 
-theorem sumR_const (c : Rat) (n : Nat) :
-    sumR (fun _ => c) n = n * c := by
-  induction n with
-  | zero => simp [sumR]
-  | succ k ih =>
-    rw [sumR_succ, ih]
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [h]
-    grind
+theorem sumR_ext {f g : Nat → Rat}
+    (h : ∀ t, f t = g t) (n : Nat) :
+    sumR f n = sumR g n :=
+  Finset.sum_congr rfl fun t _ => h t
 
-/-- Geometric sum, the train-sum identity. -/
+/-- Geometric sum written with the positive denominator for a retention factor below one. -/
 theorem sumR_powR {r : Rat} (hr : r ≠ 1) (n : Nat) :
     sumR (fun t => powR r t) n
       = (1 - powR r n) / (1 - r) := by
-  induction n with
-  | zero =>
-    rw [sumR_zero, powR_zero]
-    have h : (1 - r) ≠ 0 := by grind
-    grind
-  | succ k ih =>
-    rw [sumR_succ, ih, powR_succ]
-    have h : (1 - r) ≠ 0 := by grind
-    grind
+  have denominator : 1 - r ≠ 0 := by grind
+  exact (eq_div_iff denominator).2 (geom_sum_mul_neg r n)
 
-theorem sumR_powR_mul {r : Rat} (hr : r ≠ 1) (n : Nat) :
-    (1 - r) * sumR (fun t => powR r t) n
-      = 1 - powR r n := by
-  rw [sumR_powR hr n]
-  have h : (1 - r) ≠ 0 := by grind
-  grind
-
-/-! ## Sharp matching from BounceInterface
+/-! ## Sharp matching from the pooled interface laws
 
 The two-sided outgoing amplitudes combine the existing left- and
 right-incidence coefficients by linearity.
@@ -489,77 +181,41 @@ right-incidence coefficients by linearity.
 
 /-- Outgoing amplitude into the left medium under incidence from both sides. -/
 @[expose] def matchL (zL zR a d : Rat) : Rat :=
-  reflCoeff zL zR * a + transCoeff zR zL * d
+  LeanPool.CoupledWaveReflection.outL zL zR a d
 
 /-- Outgoing amplitude into the right medium under incidence from both sides. -/
 @[expose] def matchR (zL zR a d : Rat) : Rat :=
-  transCoeff zL zR * a + reflCoeff zR zL * d
+  LeanPool.CoupledWaveReflection.outR zL zR a d
 
 /-- The filter uses the landed one-sided reflection coefficient. -/
 theorem reflCoeff_eq_bounce_reflect (zL zR : Rat) :
     reflCoeff zL zR = LeanPool.BounceInterface.reflect zL zR := rfl
 
-/-- The filter uses the landed one-sided transmission coefficient. -/
-theorem transCoeff_eq_bounce_transmit (zL zR : Rat) :
-    transCoeff zL zR = LeanPool.BounceInterface.transmit zL zR := rfl
-
-/-- The imported coefficients satisfy the one-sided matching equations. -/
-theorem sharp_matching_of_bounce {zL zR : Rat}
-    (hL : 0 < zL) (hR : 0 < zR) :
-    LeanPool.BounceInterface.Matching zL zR (reflCoeff zL zR) (transCoeff zL zR) :=
-  LeanPool.BounceInterface.matching_of_reflect_transmit zL zR
-    (by grind) (by grind) (by grind)
-
-/-- The one-sided matching conditions determine these coefficients uniquely. -/
-theorem sharp_unique_of_bounce {zL zR r t : Rat}
-    (hL : 0 < zL) (hR : 0 < zR)
-    (hm : LeanPool.BounceInterface.Matching zL zR r t) :
-    r = reflCoeff zL zR ∧ t = transCoeff zL zR :=
-  LeanPool.BounceInterface.matching_unique zL zR
-    (by grind) (by grind) (by grind) r t hm
-
 theorem match_pressure {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) (a d : Rat) :
-    a + matchL zL zR a d = matchR zL zR a d + d := by
-  have left := sharp_matching_of_bounce hL hR
-  have right := sharp_matching_of_bounce hR hL
-  have hpLeft := left.pressure
-  have hpRight := right.pressure
-  simp only [matchL, matchR]
-  grind
+    a + matchL zL zR a d = matchR zL zR a d + d :=
+  LeanPool.CoupledWaveReflection.out_pressure_match (by grind) a d
 
 theorem match_velocity {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) (a d : Rat) :
     (a - matchL zL zR a d) / zL
-      = (matchR zL zR a d - d) / zR := by
-  have left := sharp_matching_of_bounce hL hR
-  have right := sharp_matching_of_bounce hR hL
-  have hvLeft := left.flow
-  have hvRight := right.flow
-  simp only [matchL, matchR]
-  grind
+      = (matchR zL zR a d - d) / zR :=
+  LeanPool.CoupledWaveReflection.out_velocity_match hL hR a d
 
 theorem match_unique {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) (a d b c : Rat)
     (hp : a + b = c + d)
     (hv : (a - b) / zL = (c - d) / zR) :
-    b = matchL zL zR a d ∧ c = matchR zL zR a d := by
-  have hmPressure := match_pressure hL hR a d
-  have hmVelocity := match_velocity hL hR a d
-  have hLeft : zL ≠ 0 := by grind
-  have hRight : zR ≠ 0 := by grind
-  have hSum : zL + zR ≠ 0 := by grind
-  constructor <;> grind
+    b = matchL zL zR a d ∧ c = matchR zL zR a d :=
+  LeanPool.CoupledWaveReflection.out_unique hL hR hp hv
 
-theorem matchL_one_sided {zL zR : Rat}
-    (_hL : 0 < zL) (_hR : 0 < zR) (a : Rat) :
-    matchL zL zR a 0 = reflCoeff zL zR * a := by
-  simp only [matchL, Rat.mul_zero, Rat.add_zero]
+theorem matchL_one_sided {zL zR : Rat} (a : Rat) :
+    matchL zL zR a 0 = reflCoeff zL zR * a :=
+  LeanPool.CoupledWaveReflection.outL_one_sided a
 
-theorem matchR_one_sided {zL zR : Rat}
-    (_hL : 0 < zL) (_hR : 0 < zR) (a : Rat) :
-    matchR zL zR a 0 = transCoeff zL zR * a := by
-  simp only [matchR, Rat.mul_zero, Rat.add_zero]
+theorem matchR_one_sided {zL zR : Rat} (a : Rat) :
+    matchR zL zR a 0 = transCoeff zL zR * a :=
+  LeanPool.CoupledWaveReflection.outR_one_sided a
 
 theorem trans_eq_one_add_refl {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
@@ -568,27 +224,21 @@ theorem trans_eq_one_add_refl {zL zR : Rat}
 
 theorem refl_abs_lt_one {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
-    absR (reflCoeff zL zR) < 1 := by
-  have bounds : -1 < reflCoeff zL zR ∧ reflCoeff zL zR < 1 :=
-    LeanPool.BounceInterface.reflect_mem zL zR hL hR
-  by_cases h : 0 ≤ reflCoeff zL zR
-  · rw [absR_of_nonneg h]
-    exact bounds.2
-  · rw [absR_of_nonpos (by grind)]
-    grind
+    abs (reflCoeff zL zR) < 1 := by
+  exact abs_lt.mpr (LeanPool.BounceInterface.reflect_mem zL zR hL hR)
 
 theorem refl_sq_lt_one {zL zR : Rat}
     (hL : 0 < zL) (hR : 0 < zR) :
     reflCoeff zL zR * reflCoeff zL zR < 1 := by
   have h1 := refl_abs_lt_one hL hR
-  have h2 := absR_nonneg (reflCoeff zL zR)
-  have h3 : absR (reflCoeff zL zR)
-      * absR (reflCoeff zL zR) < 1 * 1 := by
-    have h4 : 0 < (1 - absR (reflCoeff zL zR))
-        * (1 + absR (reflCoeff zL zR)) :=
+  have h2 := abs_nonneg (reflCoeff zL zR)
+  have h3 : abs (reflCoeff zL zR)
+      * abs (reflCoeff zL zR) < 1 * 1 := by
+    have h4 : 0 < (1 - abs (reflCoeff zL zR))
+        * (1 + abs (reflCoeff zL zR)) :=
       Rat.mul_pos (by grind) (by grind)
     grind
-  rw [absR_sq] at h3
+  rw [abs_mul_abs_self] at h3
   grind
 
 theorem trans_pos {zL zR : Rat}
@@ -749,11 +399,9 @@ theorem widthParam_pos {k w : Rat}
     0 < widthParam k w :=
   Rat.mul_pos hk hw
 
-theorem widthParam_eq_zero {k w : Rat}
-    (_hk : 0 ≤ k) (_hw : 0 ≤ w) :
-    widthParam k w = 0 ↔ k = 0 ∨ w = 0 := by
-  simp only [widthParam]
-  exact Rat.mul_eq_zero
+theorem widthParam_eq_zero {k w : Rat} :
+    widthParam k w = 0 ↔ k = 0 ∨ w = 0 :=
+  Rat.mul_eq_zero
 
 theorem one_add_q_pos {q : Rat} (hq : 0 ≤ q) :
     0 < 1 + q := by grind
@@ -820,21 +468,15 @@ theorem atten_eq_one {q : Rat} (hq : 0 ≤ q) :
 
 theorem energyAtten_pos {q : Rat} (hq : 0 ≤ q) :
     0 < energyAtten q :=
-  div_pos_of_pos_of_pos (by grind) (by grind)
+  atten_pos (show 0 ≤ 2 * q from by grind)
 
 theorem energyAtten_le_one {q : Rat} (hq : 0 ≤ q) :
-    energyAtten q ≤ 1 := by
-  simp only [energyAtten, LeanPool.BounceInterface.atten]
-  by_cases h : q = 0
-  · rw [h]; grind
-  · have h1 : 1 / (1 + 2 * q) < 1 :=
-      div_lt_one_of_lt_of_pos (by grind) (by grind)
-    grind
+    energyAtten q ≤ 1 :=
+  atten_le_one (show 0 ≤ 2 * q from by grind)
 
 theorem energyAtten_lt_one {q : Rat} (hq : 0 < q) :
-    energyAtten q < 1 := by
-  simp only [energyAtten, LeanPool.BounceInterface.atten]
-  exact div_lt_one_of_lt_of_pos (by grind) (by grind)
+    energyAtten q < 1 :=
+  atten_lt_one (show 0 < 2 * q from by grind)
 
 theorem energyAtten_le_atten {q : Rat} (hq : 0 ≤ q) :
     energyAtten q ≤ atten q := by
@@ -850,12 +492,6 @@ theorem retention_add_atten {q : Rat} (hq : 0 ≤ q) :
 
 theorem one_sub_retention {q : Rat} (hq : 0 ≤ q) :
     1 - retention q = atten q := by
-  have h := retention_add_atten hq
-  grind
-
-theorem atten_eq_one_sub_retention {q : Rat}
-    (hq : 0 ≤ q) :
-    atten q = 1 - retention q := by
   have h := retention_add_atten hq
   grind
 
@@ -905,10 +541,8 @@ theorem atten_strict_anti_mono {q1 q2 : Rat}
 
 theorem energyAtten_anti_mono {q1 q2 : Rat}
     (h1 : 0 ≤ q1) (h : q1 ≤ q2) :
-    energyAtten q2 ≤ energyAtten q1 := by
-  simp only [energyAtten, LeanPool.BounceInterface.atten]
-  apply div_le_div_of_cross_le (by grind) (by grind)
-  grind
+    energyAtten q2 ≤ energyAtten q1 :=
+  atten_anti_mono (show 0 ≤ 2 * q1 from by grind) (show 2 * q1 ≤ 2 * q2 from by grind)
 
 theorem retention_mono {q1 q2 : Rat}
     (h1 : 0 ≤ q1) (h : q1 ≤ q2) :

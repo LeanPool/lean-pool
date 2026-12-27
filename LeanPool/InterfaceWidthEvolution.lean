@@ -21,6 +21,7 @@ Status: verified
 Main declarations: `LeanPool.InterfaceWidthEvolution.evolution_linear_contraction`,
   `LeanPool.InterfaceWidthEvolution.causality_and_bounds`,
   `LeanPool.InterfaceWidthEvolution.energy_balance_storage_dissipation`,
+  `LeanPool.InterfaceWidthEvolution.sharp_output_error_energy`,
   `LeanPool.InterfaceWidthEvolution.sharp_coefficients_derived`,
   `LeanPool.InterfaceWidthEvolution.peak_reflection_attenuation`,
   `LeanPool.InterfaceWidthEvolution.train_amplitude_sum_preserved`,
@@ -50,9 +51,10 @@ the sharp output for every width. The initialized alternating orbit
 has amplitude factor `1 / (1 + 2 * q)`. Width identification uses the
 zero-state spike and a known nonzero sharp reference amplitude.
 
-CoupledWaveReflection studies related two-sided sharp dynamics. The present
-results concern the scalar filter. Physical realization by a graded interface
-remains open.
+CoupledWaveReflection supplies the two-sided sharp matching used here. For arbitrary
+incident samples, the squared outgoing error from the sharp law equals the retention
+factor times cumulative dissipation and is bounded by the incident first-difference
+energy times the squared width. Physical realization by a graded interface remains open.
 -/
 
 /-! The attained spike peak uses the static BounceInterface attenuation function. -/
