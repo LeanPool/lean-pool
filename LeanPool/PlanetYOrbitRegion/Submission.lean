@@ -13,11 +13,12 @@ public import LeanPool.PlanetYOrbitRegion.Basic
 public import LeanPool.PlanetYOrbitRegion.Evolution
 public import LeanPool.PlanetYOrbitRegion.Falsification
 public import LeanPool.PlanetYOrbitRegion.Obstruction
+public import LeanPool.PlanetYOrbitRegion.PhaseObservations
 
-/-! # Planet Y orbit region submission proofs
+/-! # Planet Y orbit region exercises
 
-Each proof is the single main declaration of the
-project. Candidate only. No discovery claim. -/
+Each exercise gives the complete statement of a registered result.
+-/
 
 open LeanPool.PlanetYOrbitRegion
 
@@ -79,8 +80,8 @@ public theorem problem_no_coordinate_predictor_from_exact_readout :
 
 public theorem problem_predictor_minimax_lower_bound :
     ∀ (s : State) (_hs : Valid s) (p : Vec),
-      (100 * 100 ≤ distSq p (coordinate s) ∨
-        100 * 100 ≤
+      (radiusMin * radiusMin ≤ distSq p (coordinate s) ∨
+        radiusMin * radiusMin ≤
           distSq p (coordinate (antipode s))) ∧
         readout (antipode s) = readout s ∧
         Valid (antipode s) :=
@@ -121,16 +122,25 @@ public theorem problem_driven_coordinate_attainment :
             readout (evolve p ⟨tilt, u, r, m⟩ t) :=
   driven_coordinate_attainment
 
+public theorem problem_tilt_attainment_only_from_forced :
+    ∀ {p : Params}
+      (_htilt : p.tiltRotA * p.tiltRotA + p.tiltRotB * p.tiltRotB = 1)
+      {s : State} {t : Nat},
+      (evolve p s t).tilt = p.forced →
+        s.tilt = p.forced ∨ (p.retention = 0 ∧ 0 < t) :=
+  tilt_attainment_only_from_forced
+
 public theorem problem_window_nonidentifiability :
     ∀ (tilt phase : Vec) (_hphase : normSq phase = 1),
       ∃ s q : State,
         Valid s ∧ Valid q ∧
           s.tilt = tilt ∧ q.tilt = tilt ∧
+          s.phase = phase ∧ q.phase = phase ∧
           warpOnly s = warpOnly q ∧
           s.radius = radiusMin ∧ q.radius = radiusMax ∧
           s.mass = massMin ∧ q.mass = massMax ∧
           distSq (coordinate s) (coordinate q) =
-            100 * 100 :=
+            (radiusMax - radiusMin) ^ 2 :=
   window_nonidentifiability
 
 public theorem problem_phase_resolving_datum_necessary :
@@ -138,8 +148,7 @@ public theorem problem_phase_resolving_datum_necessary :
       (∀ s q : State, Valid s → Valid q →
         readout s = readout q → g s = g q →
         coordinate s = coordinate q) →
-      ∀ s : State, Valid s → s.radius ≠ 0 →
-        g s ≠ g (antipode s) :=
+      ∀ s : State, Valid s → g s ≠ g (antipode s) :=
   phase_resolving_datum_necessary
 
 public theorem problem_step_invertible :
@@ -167,8 +176,8 @@ public theorem problem_declared_record_not_a_point :
       sigmaNonlibCc < sigmaFloor ∧
       sigmaStrictCc < sigmaFloor ∧
       ∀ (s : State), Valid s → ∀ p : Vec,
-        100 * 100 ≤ distSq p (coordinate s) ∨
-          100 * 100 ≤
+        radiusMin * radiusMin ≤ distSq p (coordinate s) ∨
+          radiusMin * radiusMin ≤
             distSq p (coordinate (antipode s)) :=
   declared_record_not_a_point
 
@@ -198,8 +207,8 @@ public theorem problem_capstone_planet_y_orbit_region :
         ∀ s : State, Valid s → f (readout s) =
           coordinate s) ∧
       (∀ (s : State), Valid s → ∀ p : Vec,
-        100 * 100 ≤ distSq p (coordinate s) ∨
-          100 * 100 ≤
+        radiusMin * radiusMin ≤ distSq p (coordinate s) ∨
+          radiusMin * radiusMin ≤
             distSq p (coordinate (antipode s))) ∧
       (∀ (p : Params) (v : Vec),
         (∃ s : State, Valid s ∧ s.tilt = p.forced ∧
@@ -214,3 +223,29 @@ public theorem problem_capstone_planet_y_orbit_region :
         ¬ CoordinateDefensible sigmaReproduction
           phaseResolved) :=
   capstone_planet_y_orbit_region
+
+public theorem problem_phase_samples_identify_initial :
+    ∀ {p : Params} {s : State}, p.phaseRotA * p.phaseRotA + p.phaseRotB * p.phaseRotB = 1 →
+      ∀ {first lag : Nat} {x y : Rat}, (phaseAdvance p lag).y ≠ 0 →
+      PhaseSamples p s first lag x y →
+        s.phase = rotPow p.phaseRotA (-p.phaseRotB) first
+          ⟨x, ((phaseAdvance p lag).x * x - y) / (phaseAdvance p lag).y⟩ :=
+  phase_samples_identify_initial
+
+public theorem problem_phase_samples_feasible_iff :
+    ∀ p : Params, p.phaseRotA * p.phaseRotA + p.phaseRotB * p.phaseRotB = 1 →
+      ∀ r : Readout, radiusMin ≤ r.radius → r.radius ≤ radiusMax →
+      massMin ≤ r.mass → r.mass ≤ massMax → ∀ (first lag : Nat) (x y : Rat),
+        ((∃ s : State, Valid s ∧ readout s = r ∧ PhaseSamples p s first lag x y) ↔
+          if (phaseAdvance p lag).y = 0 then
+            y = (phaseAdvance p lag).x * x ∧ ∃ v : Rat, normSq ⟨x, v⟩ = 1
+          else normSq ⟨x, ((phaseAdvance p lag).x * x - y) / (phaseAdvance p lag).y⟩ = 1) :=
+  phase_samples_feasible_iff
+
+public theorem problem_singular_phase_samples_fiber :
+    ∀ (p : Params) (s : State), p.phaseRotA * p.phaseRotA + p.phaseRotB * p.phaseRotB = 1 →
+      ∀ (first lag : Nat) (x v : Rat), (phaseAdvance p lag).y = 0 → normSq ⟨x, v⟩ = 1 →
+        ((normSq s.phase = 1 ∧ PhaseSamples p s first lag x ((phaseAdvance p lag).x * x)) ↔
+          s.phase = rotPow p.phaseRotA (-p.phaseRotB) first ⟨x, v⟩ ∨
+            s.phase = rotPow p.phaseRotA (-p.phaseRotB) first ⟨x, -v⟩) :=
+  singular_phase_samples_fiber

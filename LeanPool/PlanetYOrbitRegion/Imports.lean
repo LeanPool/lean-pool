@@ -12,4 +12,5 @@ public import LeanPool.PlanetYOrbitRegion.Basic
 public import LeanPool.PlanetYOrbitRegion.Evolution
 public import LeanPool.PlanetYOrbitRegion.Falsification
 public import LeanPool.PlanetYOrbitRegion.Obstruction
+public import LeanPool.PlanetYOrbitRegion.PhaseObservations
 public import LeanPool.PlanetYOrbitRegion.Submission

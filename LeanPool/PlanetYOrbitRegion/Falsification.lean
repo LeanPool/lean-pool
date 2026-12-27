@@ -60,8 +60,8 @@ theorem declared_record_not_a_point :
       sigmaNonlibCc < sigmaFloor ∧
       sigmaStrictCc < sigmaFloor ∧
       ∀ (s : State), Valid s → ∀ p : Vec,
-        100 * 100 ≤ distSq p (coordinate s) ∨
-          100 * 100 ≤
+        radiusMin * radiusMin ≤ distSq p (coordinate s) ∨
+          radiusMin * radiusMin ≤
             distSq p (coordinate (antipode s)) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, fun s hs p =>
@@ -137,8 +137,8 @@ theorem capstone_planet_y_orbit_region :
         ∀ s : State, Valid s → f (readout s) =
           coordinate s) ∧
       (∀ (s : State), Valid s → ∀ p : Vec,
-        100 * 100 ≤ distSq p (coordinate s) ∨
-          100 * 100 ≤
+        radiusMin * radiusMin ≤ distSq p (coordinate s) ∨
+          radiusMin * radiusMin ≤
             distSq p (coordinate (antipode s))) ∧
       (∀ (p : Params) (v : Vec),
         (∃ s : State, Valid s ∧ s.tilt = p.forced ∧

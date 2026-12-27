@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.PlanetYOrbitRegion.Obstruction
+import Mathlib.Algebra.Order.Field.Rat
 
 /-!
 # Attainment of the orbit region
@@ -60,18 +61,16 @@ theorem orbit_region_characterization :
     exact ⟨s.radius, hs.2.1, hs.2.2.1, by
       rw [← hcoord]; exact normSq_coordinate hs⟩
   · rintro ⟨r, hr1, hr2, hnorm⟩
-    have hr0 : r ≠ 0 := by
-      unfold radiusMin at hr1
-      grind
+    have hr0 := ne_of_gt (lt_of_lt_of_le radiusMin_pos hr1)
     refine ⟨⟨p.forced, ⟨v.x / r, v.y / r⟩, r, massMax⟩,
       ⟨?_, hr1, hr2, ?_, ?_⟩, rfl, ?_⟩
-    · show normSq ⟨v.x / r, v.y / r⟩ = 1
+    · change normSq ⟨v.x / r, v.y / r⟩ = 1
       unfold normSq at hnorm ⊢
       simp only []
       grind
     · simp [massMin, massMax]; grind
     · simp [massMax]
-    · show vecScale r ⟨v.x / r, v.y / r⟩ = v
+    · change vecScale r ⟨v.x / r, v.y / r⟩ = v
       apply vec_ext <;> simp [vecScale] <;> grind
 
 /-- Main 9. Driven coordinate attainment: any
@@ -101,14 +100,14 @@ theorem driven_coordinate_attainment :
   refine ⟨⟨tilt,
       rotPow p.phaseRotA (-p.phaseRotB) t u, r, m⟩,
     ⟨?_, hr1, hr2, hm1, hm2⟩, rfl, rfl, rfl, ?_, ?_⟩
-  · show normSq (rotPow p.phaseRotA (-p.phaseRotB)
+  · change normSq (rotPow p.phaseRotA (-p.phaseRotB)
         t u) = 1
     have hunit' : p.phaseRotA * p.phaseRotA +
         (-p.phaseRotB) * (-p.phaseRotB) = 1 := by grind
     rw [normSq_rotPow hunit', hu]
   · unfold coordinate
     rw [evolve_radius, evolve_phase]
-    show vecScale r (rotPow p.phaseRotA p.phaseRotB t
+    change vecScale r (rotPow p.phaseRotA p.phaseRotB t
         (rotPow p.phaseRotA (-p.phaseRotB) t u)) =
       vecScale r u
     rw [rotPow_cancel_inv hphase]
@@ -120,9 +119,7 @@ theorem driven_coordinate_attainment :
 /-- Tilt finite-time attainment, auxiliary: with
 unit tilt precession the evolved tilt equals the
 forced plane after `t` steps only if the state
-started there or retention is zero with a step run.
-The plane settles toward the forced plane without
-naming a phase at any stage. -/
+started there or zero retention acted at a positive time. -/
 theorem tilt_attainment_only_from_forced
     {p : Params}
     (htilt : p.tiltRotA * p.tiltRotA +
@@ -130,51 +127,21 @@ theorem tilt_attainment_only_from_forced
     {s : State} {t : Nat}
     (h : (evolve p s t).tilt = p.forced) :
     s.tilt = p.forced ∨ (p.retention = 0 ∧ 0 < t) := by
+  by_cases hreset : p.retention = 0 ∧ 0 < t
+  · exact Or.inr hreset
+  left
+  have hpower : p.retention ^ t ≠ 0 := by
+    by_cases hr : p.retention = 0
+    · have ht := Nat.eq_zero_of_not_pos (fun ht => hreset ⟨hr, ht⟩)
+      simp [ht]
+    · exact pow_ne_zero t hr
   have hdev : deviation p (evolve p s t) = vecZero := by
-    unfold deviation
-    rw [h, vecSub_self]
-  rw [evolve_deviation] at hdev
-  by_cases hr : p.retention = 0
-  · by_cases ht : 0 < t
-    · exact Or.inr ⟨hr, ht⟩
-    · left
-      have ht0 : t = 0 := by omega
-      subst ht0
-      rw [evolve_zero] at h
-      exact h
-  · left
-    have hpow : powR p.retention t ≠ 0 :=
-      powR_ne_zero hr t
-    have hrot : rotPow p.tiltRotA p.tiltRotB t
-        (deviation p s) = vecZero := by
-      by_cases hne : rotPow p.tiltRotA p.tiltRotB t
-          (deviation p s) = vecZero
-      · exact hne
-      exfalso
-      have hnorm := normSq_rotPow htilt t (deviation p s)
-      have hscale : normSq (vecScale
-          (powR p.retention t)
-          (rotPow p.tiltRotA p.tiltRotB t
-            (deviation p s))) = 0 := by
-        rw [hdev, normSq_zero]
-      rw [normSq_scale] at hscale
-      rcases Rat.mul_eq_zero.mp hscale with h1 | h1
-      · exact hpow (eq_zero_of_sq_eq_zero h1)
-      · exact hne (normSq_eq_zero_iff.mp h1)
-    have hdev0 : deviation p s = vecZero := by
-      have h2 := congrArg
-        (rotPow p.tiltRotA (-p.tiltRotB) t) hrot
-      rw [rotPow_inv_cancel htilt] at h2
-      rw [rotPow_zero_vec] at h2
-      exact h2
-    unfold deviation at hdev0
-    have hx : s.tilt.x - p.forced.x = 0 := by
-      have := congrArg Vec.x hdev0
-      simpa [vecSub, vecZero] using this
-    have hy : s.tilt.y - p.forced.y = 0 := by
-      have := congrArg Vec.y hdev0
-      simpa [vecSub, vecZero] using this
-    apply vec_ext <;> grind
+    rw [deviation, h, vecSub_self]
+  have hscale := congrArg normSq hdev
+  rw [evolve_deviation, normSq_scale, normSq_rotPow htilt, normSq_zero] at hscale
+  rcases Rat.mul_eq_zero.mp hscale with h | h
+  · exact (hpower (eq_zero_of_sq_eq_zero h)).elim
+  · exact distSq_eq_zero_iff.mp h
 
 end
 

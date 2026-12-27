@@ -1,22 +1,19 @@
 slug: planet-y-orbit-region
 
-title: "Planet Y orbit region: coordinate obstruction and ring attainment"
+title: "Planet Y orbit region: phase inference from two projections"
 
 summary: >-
-  In a declared rational circular-orbit model motivated by the Planet Y
-  candidate, phase rotates separately from tilt, radius, and mass. The
-  exact readout omits phase and agrees along antipodal trajectories.
-  No function of that readout gives the coordinate for every valid
-  state. At least one of two antipodal alternatives is at squared
-  distance at least the squared radius from any point prediction.
-  For each rational radius in the declared 100 to 200 AU window,
-  every rational unit direction is attained in the orbital-plane chart.
-  At the forced tilt, the attainable vectors are exactly the rational
-  vectors whose squared norm equals the square of a rational radius in
-  the window. A datum that determines the coordinate together with the
-  readout must separate antipodes. The supplied significance values are
-  inputs to a separate inequality check. The model does not infer a sky
-  region, orbital elements, or a planet from survey data.
+  A declared rational circular-orbit model separates orbital phase from tilt,
+  radius, and mass. The exact readout gives the latter three and is identical
+  along antipodal trajectories. Two extra orbital-plane projections at known
+  times constrain phase. When the intervening unit rotation has nonzero sine,
+  the projections determine the initial phase, and they are feasible exactly
+  when the reconstructed vector has unit norm. At a singular lag, compatibility
+  requires the appropriate signed repetition of the first projection and a
+  rational unit-circle completion. The possible phases are the inverse
+  rotations of the two reflected completions. The orbital-plane result,
+  radius and mass windows, and supplied significance checks concern the
+  declared model. The 80–400 AU any-clone non-librating input is 1.19 sigma.
 
 branch: mathematical physics
 
@@ -45,9 +42,9 @@ provenance: AI
 provenance_evidence: >-
   Joe Bolle directed the research, ran the reproduction, classification
   and stress tests, selected the declared model, and is responsible for
-  the submission. Kai, an AI system, wrote the Lean proofs and produced
-  the LeanPool port; no substantial human-written Lean proof is claimed,
-  so the provenance records AI proof writing. The Lean code is original work by
+  the submission. Kai wrote the original Lean proofs and produced the
+  LeanPool port. Codex proved the two-projection inference and compatibility
+  results. The original Lean code is work by
   Joe Bolle and Kai under Apache-2.0. Declared paper inputs are cited to
   Siraj, Chyba and Tremaine (2025), arXiv:2508.14156,
   doi:10.1093/mnrasl/slaf091; no text, table, or code of that paper is
@@ -59,6 +56,9 @@ provenance_evidence: >-
   used.
 
 main_declarations:
+  - LeanPool.PlanetYOrbitRegion.phase_samples_identify_initial
+  - LeanPool.PlanetYOrbitRegion.phase_samples_feasible_iff
+  - LeanPool.PlanetYOrbitRegion.singular_phase_samples_fiber
   - LeanPool.PlanetYOrbitRegion.evolve_closed_form
   - LeanPool.PlanetYOrbitRegion.coordinate_evolve_and_norm
   - LeanPool.PlanetYOrbitRegion.readout_trajectory_phase_blind
@@ -68,6 +68,7 @@ main_declarations:
   - LeanPool.PlanetYOrbitRegion.ring_attainment
   - LeanPool.PlanetYOrbitRegion.orbit_region_characterization
   - LeanPool.PlanetYOrbitRegion.driven_coordinate_attainment
+  - LeanPool.PlanetYOrbitRegion.tilt_attainment_only_from_forced
   - LeanPool.PlanetYOrbitRegion.window_nonidentifiability
   - LeanPool.PlanetYOrbitRegion.phase_resolving_datum_necessary
   - LeanPool.PlanetYOrbitRegion.step_invertible
@@ -76,6 +77,26 @@ main_declarations:
   - LeanPool.PlanetYOrbitRegion.capstone_planet_y_orbit_region
 
 main_results:
+
+  - declaration: LeanPool.PlanetYOrbitRegion.phase_samples_identify_initial
+    informal: >-
+      Two normalized orbital-plane projections at known times recover the initial
+      phase when the intervening unit rotation has nonzero sine. The initial
+      phase is obtained by undoing the advance to the first sample.
+
+  - declaration: LeanPool.PlanetYOrbitRegion.phase_samples_feasible_iff
+    informal: >-
+      For a prescribed valid tilt, radius, and mass readout, two phase samples
+      are feasible precisely when the reconstructed vector has unit norm at
+      a nonsingular lag. At a singular lag, the rotation fixes the required
+      signed repetition and the first coordinate must have a rational unit
+      completion.
+
+  - declaration: LeanPool.PlanetYOrbitRegion.singular_phase_samples_fiber
+    informal: >-
+      At a singular lag, once a rational unit completion exists, the initial
+      phase must be one of the inverse rotations of that completion and
+      its reflection. Both phases give the prescribed samples.
 
   - declaration: LeanPool.PlanetYOrbitRegion.evolve_closed_form
     informal: >-
@@ -95,8 +116,8 @@ main_results:
     informal: >-
       States with the same tilt, radius, and mass have identical
       readouts after every number of steps, whatever their phases.
-      Watching the warp readout forever adds no phase information in
-      this model.
+      The tilt step is independent of phase, and Mathlib's semiconjugacy
+      theorem carries that property through all iterates.
 
   - declaration: LeanPool.PlanetYOrbitRegion.antipodal_separation_preserved
     informal: >-
@@ -116,8 +137,7 @@ main_results:
     informal: >-
       Every point prediction misses one of two antipodal alternatives,
       both consistent with the same exact readout, by squared distance
-      at least 100*100 in the orbital-plane chart, derived from the
-      declared window end 100 AU.
+      at least the square of the minimum radius in the orbital-plane chart.
 
   - declaration: LeanPool.PlanetYOrbitRegion.ring_attainment
     informal: >-
@@ -138,13 +158,19 @@ main_results:
       the same readout trajectory. Waiting does not select a
       coordinate.
 
+  - declaration: LeanPool.PlanetYOrbitRegion.tilt_attainment_only_from_forced
+    informal: >-
+      Under a unit tilt rotation, an evolution reaches the forced plane at a
+      finite time only when it starts there or zero retention acts at a positive
+      time.
+
   - declaration: LeanPool.PlanetYOrbitRegion.window_nonidentifiability
     informal: >-
-      At the same tilt and phase, window corners radius 100 AU mass
-      0.06 and radius 200 AU mass 1 are both valid with the same warp-
-      only readout and coordinates at squared distance exactly
-      100*100. Radius and mass are window quantities from the warp
-      alone.
+      Both corner states have the supplied tilt and phase. Their radii
+      and masses are 100 AU and 0.06 Earth masses, and 200 AU and 1 Earth
+      mass. Their warp-only readouts agree, and the squared distance
+      between their chart coordinates is the square of the difference
+      between the window's endpoint radii.
 
   - declaration: LeanPool.PlanetYOrbitRegion.phase_resolving_datum_necessary
     informal: >-
@@ -163,8 +189,8 @@ main_results:
       Declared record: inclination 13.28 degrees inside bootstrap
       [10.41,16.75], radius window factor two, reproduction 2.714
       sigma candidate-level below evidence, every independent tier
-      below the 2 sigma floor, and the minimax guarantee for every
-      valid state.
+      below the 2 sigma floor (including the 1.19 any-clone tier), and
+      the minimax guarantee for every valid state.
 
   - declaration: LeanPool.PlanetYOrbitRegion.falsification_criteria_disjoint_and_declared
     informal: >-

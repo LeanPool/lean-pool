@@ -3,15 +3,19 @@
 version: "v0.4"
 
 project:
-  name: "Planet Y orbit region: coordinate obstruction and ring attainment"
+  name: "Planet Y orbit region: phase inference from two projections"
   description: >-
-    A declared rational circular-orbit model motivated by the Planet Y
-    candidate. Phase evolves independently of the exact readout of tilt,
-    radius, and mass. Antipodal states have identical readout trajectories,
-    giving a coordinate obstruction and a squared-radius minimax lower
-    bound. At the forced tilt, attainable rational chart vectors have
-    squared norm equal to the square of a rational radius in the model
-    window. The significance checks use supplied values.
+    A declared rational circular-orbit model separates orbital phase from tilt,
+    radius, and mass. The exact readout gives the latter three and is identical
+    along antipodal trajectories. Two extra orbital-plane projections at known
+    times constrain phase. When the intervening unit rotation has nonzero sine,
+    the projections determine the initial phase, and they are feasible exactly
+    when the reconstructed vector has unit norm. At a singular lag, compatibility
+    requires the appropriate signed repetition of the first projection and a
+    rational unit-circle completion. The possible phases are the inverse
+    rotations of the two reflected completions. The orbital-plane result,
+    radius and mass windows, and supplied significance checks concern the
+    declared model. The 80–400 AU any-clone non-librating input is 1.19 sigma.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -32,9 +36,9 @@ sources:
       Candidate-model record: reproduction, independent SBDynT-like
       classification, and stress tests of 2026-12-26, CC BY background
       record distinct from this Apache-2.0 Lean source. Declared
-      readings (13.28 degrees, 117.94 degrees, 2.714 sigma, tiers
-      0.329 to 1.978 sigma) are taken as stated; no warp or planet is
-      derived here.
+      inputs include 13.28 degrees and 2.714 sigma. The published node is
+      117.94 degrees. The independent any-clone non-librating 80–400 AU
+      tier uses the table's 1.19 sigma value.
   - title: "Measuring the Mean Plane of the Distant Kuiper Belt"
     authors: ["Siraj, Chyba and Tremaine"]
     id: "https://doi.org/10.1093/mnrasl/slaf091"
@@ -80,6 +84,18 @@ status:
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
+    - declaration: "LeanPool.PlanetYOrbitRegion.phase_samples_identify_initial"
+      file: "LeanPool/PlanetYOrbitRegion/PhaseObservations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.phase_samples_feasible_iff"
+      file: "LeanPool/PlanetYOrbitRegion/PhaseObservations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.singular_phase_samples_fiber"
+      file: "LeanPool/PlanetYOrbitRegion/PhaseObservations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.PlanetYOrbitRegion.evolve_closed_form"
       file: "LeanPool/PlanetYOrbitRegion/Evolution.lean"
       sorry_count: 0
@@ -116,6 +132,10 @@ status:
       file: "LeanPool/PlanetYOrbitRegion/Attainment.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.tilt_attainment_only_from_forced"
+      file: "LeanPool/PlanetYOrbitRegion/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.PlanetYOrbitRegion.window_nonidentifiability"
       file: "LeanPool/PlanetYOrbitRegion/Obstruction.lean"
       sorry_count: 0
@@ -143,8 +163,8 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Kai"]
-      notes: "The proofs are Kai's, developed under Joe Bolle's direction; Joe Bolle is the human author. Greg D. Partin is credited distinctly for the wider programme's C19 lattice foundation; Partin is not a coauthor of this submission, no C19 code is imported or copied, no C19 result is used, and no derivation from C19 is claimed. Candidate-only: no discovery claim is made, and the result is an orbit region, not a coordinate prediction."
+      models: ["Kai", "Codex"]
+      notes: "Kai wrote the original proofs under Joe Bolle's direction. Codex proved the two-projection follow-up. Joe Bolle is the human author. Greg D. Partin is credited distinctly for the wider programme's C19 lattice foundation; Partin is not a coauthor of this submission, no C19 code is imported or copied, no C19 result is used, and no derivation from C19 is claimed. Candidate-only: no discovery claim is made, and the result is an orbit region, not a coordinate prediction."
 review:
   status: "self-assessed"
   reviewers: []

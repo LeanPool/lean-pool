@@ -34,29 +34,8 @@ public section
 
 /-! ## Rational powers and squares -/
 
-/-- Exact rational power by recursion on the exponent. -/
-@[expose] def powR (a : Rat) : Nat → Rat
-  | 0 => 1
-  | t + 1 => powR a t * a
-
-theorem powR_zero (a : Rat) : powR a 0 = 1 := rfl
-
-theorem powR_succ (a : Rat) (t : Nat) :
-    powR a (t + 1) = powR a t * a := rfl
-
-theorem powR_one (a : Rat) : powR a 1 = a := by
-  rw [powR_succ, powR_zero]; grind
-
-theorem powR_ne_zero {a : Rat} (ha : a ≠ 0) (t : Nat) :
-    powR a t ≠ 0 := by
-  induction t with
-  | zero => rw [powR_zero]; grind
-  | succ t ih =>
-    rw [powR_succ]
-    intro h
-    rcases Rat.mul_eq_zero.mp h with h1 | h1
-    · exact ih h1
-    · exact ha h1
+/-- Exact rational exponentiation. -/
+abbrev powR (a : Rat) (t : Nat) : Rat := a ^ t
 
 theorem sq_nonneg (a : Rat) : 0 ≤ a * a := by
   by_cases h : 0 ≤ a
@@ -91,7 +70,6 @@ structure Vec where
   x : Rat
   /-- Second coordinate in the chosen basis. -/
   y : Rat
-deriving DecidableEq
 
 /-- The zero vector. -/
 @[expose] def vecZero : Vec := ⟨0, 0⟩
@@ -114,10 +92,6 @@ deriving DecidableEq
 /-- Squared length. -/
 @[expose] def normSq (u : Vec) : Rat :=
   u.x * u.x + u.y * u.y
-
-/-- Dot product. -/
-@[expose] def dot (u v : Vec) : Rat :=
-  u.x * v.x + u.y * v.y
 
 /-- Squared distance. -/
 @[expose] def distSq (u v : Vec) : Rat :=
@@ -144,33 +118,12 @@ theorem vecSub_add_cancel (u v : Vec) :
 theorem vecScale_one (u : Vec) : vecScale 1 u = u := by
   apply vec_ext <;> simp [vecScale] <;> grind
 
-theorem vecScale_zero (u : Vec) :
-    vecScale 0 u = vecZero := by
-  apply vec_ext <;> simp [vecScale, vecZero] <;> grind
-
 theorem vecScale_scale (c d : Rat) (u : Vec) :
     vecScale c (vecScale d u) = vecScale (c * d) u := by
   apply vec_ext <;> simp [vecScale] <;> grind
 
-theorem vecScale_add (c : Rat) (u v : Vec) :
-    vecScale c (vecAdd u v) =
-      vecAdd (vecScale c u) (vecScale c v) := by
-  apply vec_ext <;> simp [vecScale, vecAdd] <;> grind
-
-theorem vecScale_sub (c : Rat) (u v : Vec) :
-    vecScale c (vecSub u v) =
-      vecSub (vecScale c u) (vecScale c v) := by
-  apply vec_ext <;> simp [vecScale, vecSub] <;> grind
-
-theorem vecNeg_neg (u : Vec) : vecNeg (vecNeg u) = u := by
-  apply vec_ext <;> simp [vecNeg] <;> grind
-
 theorem vecScale_neg (c : Rat) (u : Vec) :
     vecScale c (vecNeg u) = vecNeg (vecScale c u) := by
-  apply vec_ext <;> simp [vecScale, vecNeg] <;> grind
-
-theorem vecNeg_scale (c : Rat) (u : Vec) :
-    vecNeg (vecScale c u) = vecScale (-c) u := by
   apply vec_ext <;> simp [vecScale, vecNeg] <;> grind
 
 theorem normSq_nonneg (u : Vec) : 0 ≤ normSq u := by
@@ -204,13 +157,8 @@ theorem normSq_neg (u : Vec) :
     normSq (vecNeg u) = normSq u := by
   simp [normSq, vecNeg]; grind
 
-theorem dot_self (u : Vec) : dot u u = normSq u := rfl
-
 theorem distSq_self (u : Vec) : distSq u u = 0 := by
   unfold distSq; rw [vecSub_self]; exact normSq_zero
-
-theorem distSq_nonneg (u v : Vec) : 0 ≤ distSq u v :=
-  normSq_nonneg _
 
 theorem distSq_eq_zero_iff {u v : Vec} :
     distSq u v = 0 ↔ u = v := by
@@ -227,10 +175,6 @@ theorem distSq_eq_zero_iff {u v : Vec} :
       simpa [vecSub, vecZero] using this
     apply vec_ext <;> grind
   · intro h; rw [h]; exact distSq_self v
-
-theorem distSq_comm (u v : Vec) :
-    distSq u v = distSq v u := by
-  simp [distSq, normSq, vecSub]; grind
 
 /-- Parallelogram identity in the chart: squared
 distances from a prediction to antipodal points sum
@@ -259,20 +203,7 @@ stated as a hypothesis wherever used. -/
 
 /-- The transpose rotation, inverse when unit. -/
 @[expose] def rotInv (a b : Rat) (u : Vec) : Vec :=
-  ⟨a * u.x + b * u.y, -b * u.x + a * u.y⟩
-
-theorem rot_zero (a b : Rat) : rot a b vecZero = vecZero := by
-  apply vec_ext <;> simp [rot, vecZero] <;> grind
-
-theorem rot_add (a b : Rat) (u v : Vec) :
-    rot a b (vecAdd u v) =
-      vecAdd (rot a b u) (rot a b v) := by
-  apply vec_ext <;> simp [rot, vecAdd] <;> grind
-
-theorem rot_sub (a b : Rat) (u v : Vec) :
-    rot a b (vecSub u v) =
-      vecSub (rot a b u) (rot a b v) := by
-  apply vec_ext <;> simp [rot, vecSub] <;> grind
+  rot a (-b) u
 
 theorem rot_scale (a b c : Rat) (u : Vec) :
     rot a b (vecScale c u) = vecScale c (rot a b u) := by
@@ -289,10 +220,6 @@ theorem normSq_rot (a b : Rat) (u : Vec) :
 theorem rot_comm (a b c d : Rat) (u : Vec) :
     rot a b (rot c d u) = rot c d (rot a b u) := by
   apply vec_ext <;> simp [rot] <;> grind
-
-theorem rotInv_eq_rot_neg (a b : Rat) (u : Vec) :
-    rotInv a b u = rot a (-b) u := by
-  apply vec_ext <;> simp [rotInv, rot] <;> grind
 
 theorem rotInv_rot {a b : Rat}
     (hunit : a * a + b * b = 1) (u : Vec) :
@@ -315,41 +242,11 @@ theorem rotPow_zero (a b : Rat) (u : Vec) :
 theorem rotPow_succ (a b : Rat) (t : Nat) (u : Vec) :
     rotPow a b (t + 1) u = rot a b (rotPow a b t u) := rfl
 
-theorem rotPow_zero_vec (a b : Rat) (t : Nat) :
-    rotPow a b t vecZero = vecZero := by
-  induction t with
-  | zero => rfl
-  | succ t ih => rw [rotPow_succ, ih, rot_zero]
-
 theorem rotPow_neg (a b : Rat) (t : Nat) (u : Vec) :
     rotPow a b t (vecNeg u) = vecNeg (rotPow a b t u) := by
   induction t with
   | zero => rfl
   | succ t ih => rw [rotPow_succ, rotPow_succ, ih, rot_neg]
-
-theorem rotPow_scale (a b c : Rat) (t : Nat) (u : Vec) :
-    rotPow a b t (vecScale c u) =
-      vecScale c (rotPow a b t u) := by
-  induction t with
-  | zero => rfl
-  | succ t ih =>
-    rw [rotPow_succ, rotPow_succ, ih, rot_scale]
-
-theorem rotPow_add_vec (a b : Rat) (t : Nat) (u v : Vec) :
-    rotPow a b t (vecAdd u v) =
-      vecAdd (rotPow a b t u) (rotPow a b t v) := by
-  induction t with
-  | zero => rfl
-  | succ t ih =>
-    rw [rotPow_succ, rotPow_succ, rotPow_succ, ih, rot_add]
-
-theorem rotPow_sub_vec (a b : Rat) (t : Nat) (u v : Vec) :
-    rotPow a b t (vecSub u v) =
-      vecSub (rotPow a b t u) (rotPow a b t v) := by
-  induction t with
-  | zero => rfl
-  | succ t ih =>
-    rw [rotPow_succ, rotPow_succ, rotPow_succ, ih, rot_sub]
 
 theorem normSq_rotPow {a b : Rat}
     (hunit : a * a + b * b = 1) (t : Nat) (u : Vec) :
@@ -376,8 +273,8 @@ theorem rotPow_inv_cancel {a b : Rat}
   induction t with
   | zero => rfl
   | succ t ih =>
-    rw [rotPow_succ, rotPow_succ, rotPow_rot_comm,
-      ← rotInv_eq_rot_neg, rotInv_rot hunit, ih]
+    have hcancel (v : Vec) : rot a (-b) (rot a b v) = v := rotInv_rot hunit v
+    rw [rotPow_succ, rotPow_succ, rotPow_rot_comm, hcancel, ih]
 
 theorem rotPow_cancel_inv {a b : Rat}
     (hunit : a * a + b * b = 1) (t : Nat) (u : Vec) :
@@ -394,9 +291,6 @@ record named in the module doc. No added numbers. -/
 /-- Reproduced warp inclination, degrees: `13.28`. -/
 @[expose] def warpInclination : Rat := 332 / 25
 
-/-- Reproduced warp node, degrees: `117.94`. -/
-@[expose] def warpNode : Rat := 5897 / 50
-
 /-- Bootstrap inclination lower end, degrees: `10.41`. -/
 @[expose] def bootstrapLow : Rat := 1041 / 100
 
@@ -405,6 +299,8 @@ record named in the module doc. No added numbers. -/
 
 /-- Preferred perturber radius window, AU: `100`. -/
 @[expose] def radiusMin : Rat := 100
+
+theorem radiusMin_pos : 0 < radiusMin := by decide
 
 /-- Preferred perturber radius window, AU: `200`. -/
 @[expose] def radiusMax : Rat := 200
@@ -433,8 +329,8 @@ record named in the module doc. No added numbers. -/
 /-- Independent moderate tier, sigma: `0.63`. -/
 @[expose] def sigmaModerate : Rat := 63 / 100
 
-/-- Independent any-clone tier, sigma: `1.156`. -/
-@[expose] def sigmaAnyClone : Rat := 289 / 250
+/-- Independent 80–400 AU any-clone non-librating tier, sigma: `1.19`. -/
+@[expose] def sigmaAnyClone : Rat := 119 / 100
 
 /-- Independent non-librating cc tier, sigma: `1.608`. -/
 @[expose] def sigmaNonlibCc : Rat := 201 / 125
