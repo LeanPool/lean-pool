@@ -206,27 +206,6 @@ theorem no_coexistence_outside_windows (S0 x y : Rat)
 
 /-! ## Rational nonattainment -/
 
-/-- Fourth powers mod sixteen are zero or one: the
-classical residues in the modular descent on this equation. -/
-theorem fourth_power_mod_sixteen (a : Nat) :
-    (a ^ 4 % 16 = 0 ∨ a ^ 4 % 16 = 1)
-    ∧ (19 : Nat) ^ 8 % 16 = 1 := by
-  constructor
-  · have h : a % 16 = 0 ∨ a % 16 = 1 ∨ a % 16 = 2
-        ∨ a % 16 = 3 ∨ a % 16 = 4 ∨ a % 16 = 5
-        ∨ a % 16 = 6 ∨ a % 16 = 7 ∨ a % 16 = 8
-        ∨ a % 16 = 9 ∨ a % 16 = 10 ∨ a % 16 = 11
-        ∨ a % 16 = 12 ∨ a % 16 = 13 ∨ a % 16 = 14
-        ∨ a % 16 = 15 := by
-      have hlt := Nat.mod_lt a (by decide : 0 < 16)
-      omega
-    have e : a ^ 4 % 16 = (a % 16) ^ 4 % 16 := by
-      rw [Nat.pow_mod]
-    rw [e]
-    rcases h with h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h <;>
-      rw [h] <;> decide
-  · decide
-
 private theorem factorization_obstruction (a b c : Nat) (hb : b ≠ 0)
     (hc : c ≠ 0) (hc3 : c.factorization 3 = 0) (equality : 3 * a ^ 4 = c * b ^ 4) :
     False := by
