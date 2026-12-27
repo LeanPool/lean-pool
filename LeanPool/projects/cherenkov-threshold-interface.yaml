@@ -21,13 +21,13 @@ branch: mathematical physics
 entry_module: LeanPool.CherenkovThresholdInterface
 
 authors:
-  - Joe Bolle
+  - Joseph Bolle
   - Kai
 
 source:
   title: CherenkovThresholdInterface original Lean formalization by Joe Bolle with Kai
   authors:
-    - Joe Bolle
+    - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool/tree/ca4675b6989bc7153ccaf55e56466a9c1d3ef2af/LeanPool/CherenkovThresholdInterface
   github_repo: malahydeal/lean-pool
