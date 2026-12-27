@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -120,10 +121,10 @@ theorem readout_obstruction
     fun h huv =>
       balance_apparent_asymmetry hx hy hu hv h huv⟩
 
-/-- Falsification kill criteria, stable gain,
-unbalanced start: total never moves, imbalance sign
-never flips, magnitude and energy strictly drop each
-step, exact finite balance forces critical gain,
+/-- Falsification criteria for positive flow rates, gain `0 < g < 1`, and a
+nonzero initial imbalance. Total density stays fixed and imbalance keeps its
+sign. The next step strictly decreases its magnitude and its square divided by
+total flow. Exact finite balance forces critical gain,
 equilibrium density ratio is exactly inverse flow
 ratio, and equilibrium density asymmetry is exactly
 negative flow asymmetry. Any mismatch kills the

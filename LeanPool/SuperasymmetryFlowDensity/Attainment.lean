@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -74,10 +75,9 @@ theorem powR_mul_abs_lt {r c a eps : Rat}
 
 /-! ## Main declarations: attainment -/
 
-/-- Balance attainment: stable gain brings both
-densities within every declared tolerance of
-equilibrium and the imbalance within the same
-tolerance, at some finite time. -/
+/-- For signed densities, positive flow rates, and gain `0 < g < 2`, there is
+a finite time at which both densities and the flux imbalance lie within
+the stated positive tolerance of equilibrium. -/
 theorem balance_attainment
     {g x y u v eps : Rat} (hu : 0 < u) (hv : 0 < v)
     (hg0 : 0 < g) (hg2 : g < 2) (heps : 0 < eps) :

@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -12,7 +13,8 @@ public import LeanPool.SuperasymmetryFlowDensity.Evolution
 Critical gain balances in one step. Above it the
 imbalance flips sign; at twice critical its magnitude
 is preserved; above that it grows strictly. Inside
-the unit gain interval densities stay nonnegative.
+the unit gain interval nonnegative initial densities stay nonnegative
+for positive flow rates.
 Swapping sectors negates every asymmetry and
 commutes with evolution; common scaling preserves
 balance, one-sided flow scaling breaks it. No added

@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -13,13 +14,19 @@ public import LeanPool.SuperasymmetryFlowDensity.Evolution
 public import LeanPool.SuperasymmetryFlowDensity.Falsification
 public import LeanPool.SuperasymmetryFlowDensity.Regimes
 
+public import LeanPool.SuperasymmetryFlowDensity.Transport
+
+/-! Exercises for two-sector flux balance and finite-network transport. -/
+
+open scoped BigOperators
+
 open LeanPool.SuperasymmetryFlowDensity
 
 challenge_pair
 
-theorem balance_characterization_challenge :
-    ∀ {x y u v : Rat} (hx : 0 < x) (hy : 0 < y)
-    (hu : 0 < u) (hv : 0 < v),
+public theorem balance_characterization_challenge :
+    ∀ {x y u v : Rat} (_hx : 0 < x) (_hy : 0 < y)
+    (_hu : 0 < u) (_hv : 0 < v),
   (imbalance x y u v = 0 ↔ x * u = y * v)
     ∧ densAsym x y + flowAsym u v
         = 2 * imbalance x y u v
@@ -34,9 +41,9 @@ theorem balance_characterization_challenge :
     ∧ -1 < densAsym x y ∧ densAsym x y < 1
     ∧ -1 < flowAsym u v ∧ flowAsym u v < 1 := balance_characterization
 
-theorem equilibrium_state_challenge :
-    ∀ {x y u v : Rat} (hx : 0 < x) (hy : 0 < y)
-    (hu : 0 < u) (hv : 0 < v),
+public theorem equilibrium_state_challenge :
+    ∀ {x y u v : Rat} (_hx : 0 < x) (_hy : 0 < y)
+    (_hu : 0 < u) (_hv : 0 < v),
   eqX x y u v + eqY x y u v = x + y
     ∧ imbalance (eqX x y u v) (eqY x y u v) u v
         = 0
@@ -58,8 +65,8 @@ theorem equilibrium_state_challenge :
         → x' = eqX x y u v
           ∧ y' = eqY x y u v) := equilibrium_state
 
-theorem step_transfer_challenge :
-    ∀ {g x y u v : Rat} (hu : 0 < u) (hv : 0 < v),
+public theorem step_transfer_challenge :
+    ∀ {g x y u v : Rat} (_hu : 0 < u) (_hv : 0 < v),
   (step g u v (x, y)).1
       + (step g u v (x, y)).2 = x + y
     ∧ imbalance (step g u v (x, y)).1
@@ -80,8 +87,8 @@ theorem step_transfer_challenge :
     ∧ (imbalance x y u v = 0
         → step g u v (x, y) = (x, y)) := step_transfer
 
-theorem closed_form_evolution_challenge :
-    ∀ {g x y u v : Rat} (hu : 0 < u) (hv : 0 < v)
+public theorem closed_form_evolution_challenge :
+    ∀ {g x y u v : Rat} (_hu : 0 < u) (_hv : 0 < v)
     (n : Nat),
   (evolve g u v (x, y) n).1
       + (evolve g u v (x, y) n).2 = x + y
@@ -101,9 +108,9 @@ theorem closed_form_evolution_challenge :
           (evolve g u v (x, y) n).2 u v
         = eqY x y u v := closed_form_evolution
 
-theorem asymmetry_evolution_challenge :
-    ∀ {g x y u v : Rat} (hx : 0 < x) (hy : 0 < y)
-    (hu : 0 < u) (hv : 0 < v) (n : Nat),
+public theorem asymmetry_evolution_challenge :
+    ∀ {g x y u v : Rat} (_hx : 0 < x) (_hy : 0 < y)
+    (_hu : 0 < u) (_hv : 0 < v) (n : Nat),
   densAsym (evolve g u v (x, y) n).1
       (evolve g u v (x, y) n).2
     + flowAsym u v
@@ -115,8 +122,8 @@ theorem asymmetry_evolution_challenge :
           + powR (1 - g) n
             * (densAsym x y + flowAsym u v) := asymmetry_evolution
 
-theorem dissipation_challenge :
-    ∀ {g x y u v : Rat} (hu : 0 < u) (hv : 0 < v)
+public theorem dissipation_challenge :
+    ∀ {g x y u v : Rat} (_hu : 0 < u) (_hv : 0 < v)
     (n : Nat),
   0 ≤ energy x y u v
     ∧ (energy x y u v = 0
@@ -132,10 +139,10 @@ theorem dissipation_challenge :
         = powR (1 - g) n * powR (1 - g) n
           * energy x y u v := dissipation
 
-theorem balance_attainment_challenge :
-    ∀ {g x y u v eps : Rat} (hu : 0 < u)
-    (hv : 0 < v) (hg0 : 0 < g) (hg2 : g < 2)
-    (heps : 0 < eps),
+public theorem balance_attainment_challenge :
+    ∀ {g x y u v eps : Rat} (_hu : 0 < u)
+    (_hv : 0 < v) (_hg0 : 0 < g) (_hg2 : g < 2)
+    (_heps : 0 < eps),
   ∃ n : Nat,
     absR ((evolve g u v (x, y) n).1
         - eqX x y u v) < eps
@@ -145,8 +152,8 @@ theorem balance_attainment_challenge :
           (evolve g u v (x, y) n).1
           (evolve g u v (x, y) n).2 u v) < eps := balance_attainment
 
-theorem finite_arrival_characterization_challenge :
-    ∀ {g x y u v : Rat} (hu : 0 < u) (hv : 0 < v)
+public theorem finite_arrival_characterization_challenge :
+    ∀ {g x y u v : Rat} (_hu : 0 < u) (_hv : 0 < v)
     (n : Nat),
   (imbalance (evolve g u v (x, y) n).1
       (evolve g u v (x, y) n).2 u v = 0
@@ -155,9 +162,9 @@ theorem finite_arrival_characterization_challenge :
     ∧ ((evolve g u v (x, y) n).1 = eqX x y u v
       ↔ x = eqX x y u v ∨ (g = 1 ∧ n ≠ 0)) := finite_arrival_characterization
 
-theorem driven_attainment_challenge :
+public theorem driven_attainment_challenge :
     ∀ {g x y u v target : Rat}
-    (hu : 0 < u) (hv : 0 < v),
+    (_hu : 0 < u) (_hv : 0 < v),
   (∀ d : Rat,
     (drivenStep g u v d (x, y)).1
         + (drivenStep g u v d (x, y)).2 = x + y
@@ -183,9 +190,9 @@ theorem driven_attainment_challenge :
                 = eqX x y u v
               → d' = d) := driven_attainment
 
-theorem critical_and_unstable_regimes_challenge :
-    ∀ {g x y u v : Rat} (hu : 0 < u) (hv : 0 < v)
-    (hi : imbalance x y u v ≠ 0),
+public theorem critical_and_unstable_regimes_challenge :
+    ∀ {g x y u v : Rat} (_hu : 0 < u) (_hv : 0 < v)
+    (_hi : imbalance x y u v ≠ 0),
   (g = 0 → step g u v (x, y) = (x, y))
     ∧ (0 < g → g < 1
         → 0 < imbalance (step g u v (x, y)).1
@@ -214,10 +221,10 @@ theorem critical_and_unstable_regimes_challenge :
               (step g u v (x, y)).1
               (step g u v (x, y)).2 u v)) := critical_and_unstable_regimes
 
-theorem positivity_and_bounds_challenge :
-    ∀ {g x y u v : Rat} (hu : 0 < u) (hv : 0 < v)
-    (hx : 0 ≤ x) (hy : 0 ≤ y)
-    (hg0 : 0 ≤ g) (hg1 : g ≤ 1) (n : Nat),
+public theorem positivity_and_bounds_challenge :
+    ∀ {g x y u v : Rat} (_hu : 0 < u) (_hv : 0 < v)
+    (_hx : 0 ≤ x) (_hy : 0 ≤ y)
+    (_hg0 : 0 ≤ g) (_hg1 : g ≤ 1) (n : Nat),
   (step g u v (x, y)).1
       = (1 - g) * x + g * eqX x y u v
     ∧ (step g u v (x, y)).2
@@ -230,11 +237,11 @@ theorem positivity_and_bounds_challenge :
     ∧ (evolve g u v (x, y) n).1 ≤ x + y
     ∧ (evolve g u v (x, y) n).2 ≤ x + y := positivity_and_bounds
 
-theorem swap_and_scaling_symmetry_challenge :
+public theorem swap_and_scaling_symmetry_challenge :
     ∀ {g x y u v lam mu : Rat}
-    (hx : 0 < x) (hy : 0 < y)
-    (hu : 0 < u) (hv : 0 < v)
-    (hlam : lam ≠ 0) (hmu : mu ≠ 0) (n : Nat),
+    (_hx : 0 < x) (_hy : 0 < y)
+    (_hu : 0 < u) (_hv : 0 < v)
+    (_hlam : lam ≠ 0) (_hmu : mu ≠ 0) (n : Nat),
   imbalance y x v u = -imbalance x y u v
     ∧ densAsym y x = -densAsym x y
     ∧ flowAsym v u = -flowAsym u v
@@ -261,9 +268,9 @@ theorem swap_and_scaling_symmetry_challenge :
     ∧ (imbalance x y u v = 0 → mu ≠ 1
         → imbalance x y (mu * u) v ≠ 0) := swap_and_scaling_symmetry
 
-theorem readout_obstruction_challenge :
-    ∀ {x y u v : Rat} (hx : 0 < x) (hy : 0 < y)
-    (hu : 0 < u) (hv : 0 < v),
+public theorem readout_obstruction_challenge :
+    ∀ {x y u v : Rat} (_hx : 0 < x) (_hy : 0 < y)
+    (_hu : 0 < u) (_hv : 0 < v),
   (∃ u1 v1 u2 v2 : Rat,
     0 < u1 ∧ 0 < v1 ∧ 0 < u2 ∧ 0 < v2
       ∧ imbalance x y u1 v1 = 0
@@ -275,11 +282,11 @@ theorem readout_obstruction_challenge :
     ∧ (imbalance x x u v = 0 ↔ u = v)
     ∧ (imbalance x y u v = 0 → u ≠ v → x ≠ y) := readout_obstruction
 
-theorem falsification_kill_criteria_challenge :
-    ∀ {g x y u v : Rat} (hx : 0 < x) (hy : 0 < y)
-    (hu : 0 < u) (hv : 0 < v)
-    (hg0 : 0 < g) (hg1 : g < 1)
-    (hi : imbalance x y u v ≠ 0) (n : Nat),
+public theorem falsification_kill_criteria_challenge :
+    ∀ {g x y u v : Rat} (_hx : 0 < x) (_hy : 0 < y)
+    (_hu : 0 < u) (_hv : 0 < v)
+    (_hg0 : 0 < g) (_hg1 : g < 1)
+    (_hi : imbalance x y u v ≠ 0) (n : Nat),
   (evolve g u v (x, y) n).1
       + (evolve g u v (x, y) n).2 = x + y
     ∧ 0 < imbalance (evolve g u v (x, y) n).1
@@ -299,10 +306,10 @@ theorem falsification_kill_criteria_challenge :
         = -flowAsym u v
     ∧ (imbalance x x u v = 0 → u = v) := falsification_kill_criteria
 
-theorem capstone_superasymmetry_challenge :
-    ∀ {g x y u v eps : Rat} (hx : 0 < x)
-    (hy : 0 < y) (hu : 0 < u) (hv : 0 < v)
-    (hg0 : 0 < g) (hg1 : g < 1) (heps : 0 < eps)
+public theorem capstone_superasymmetry_challenge :
+    ∀ {g x y u v eps : Rat} (_hx : 0 < x)
+    (_hy : 0 < y) (_hu : 0 < u) (_hv : 0 < v)
+    (_hg0 : 0 < g) (_hg1 : g < 1) (_heps : 0 < eps)
     (n : Nat),
   (imbalance x y u v = 0
       ↔ densAsym x y = -flowAsym u v)
@@ -331,3 +338,47 @@ theorem capstone_superasymmetry_challenge :
         0 < u1 ∧ 0 < v1 ∧ 0 < u2 ∧ 0 < v2
           ∧ imbalance x y u1 v1 = 0
           ∧ imbalance x y u2 v2 ≠ 0) := capstone_superasymmetry
+
+public theorem flux_transport_conserves_total_challenge :
+    ∀ {Sector : Type*} [Fintype Sector] (gain : Rat) (rate : Sector → Rat)
+    (conductance : Sector → Sector → Rat) (density : Sector → Rat)
+    (_symmetric : ∀ i j, conductance i j = conductance j i),
+    (∑ i, fluxTransportStep gain rate conductance density i) = ∑ i, density i :=
+  flux_transport_conserves_total
+
+public theorem flux_transport_nonnegative_iff_challenge :
+    ∀ {Sector : Type*} [Fintype Sector] {gain : Rat} {rate : Sector → Rat}
+    {conductance : Sector → Sector → Rat} (_gain_nonneg : 0 ≤ gain)
+    (_rate_nonneg : ∀ i, 0 ≤ rate i) (_conductance_nonneg : ∀ i j, 0 ≤ conductance i j)
+    (_loopless : ∀ i, conductance i i = 0),
+    (∀ density : Sector → Rat, (∀ i, 0 ≤ density i) →
+      ∀ i, 0 ≤ fluxTransportStep gain rate conductance density i) ↔
+      ∀ i, gain * rate i * (∑ j, conductance i j) ≤ 1 :=
+  flux_transport_nonnegative_iff
+
+public theorem flux_transport_spreads_positive_challenge :
+    ∀ {Sector : Type*} [Fintype Sector] {gain : Rat} {rate : Sector → Rat}
+    {conductance : Sector → Sector → Rat} {density : Sector → Rat} {i j : Sector}
+    (_gain_pos : 0 < gain) (_rate_nonneg : ∀ k, 0 ≤ rate k)
+    (_conductance_nonneg : ∀ k l, 0 ≤ conductance k l) (_density_nonneg : ∀ k, 0 ≤ density k)
+    (_local_bound : gain * rate i * (∑ k, conductance i k) ≤ 1)
+    (_edge_pos : 0 < conductance i j) (_rate_pos : 0 < rate j) (_density_pos : 0 < density j),
+    0 < fluxTransportStep gain rate conductance density i :=
+  flux_transport_spreads_positive
+
+public theorem flux_transport_two_sectors_challenge :
+    ∀ (gain u v x y : Rat),
+    let rate : Bool → Rat := fun i => if i then v else u
+    let conductance : Bool → Bool → Rat := fun i j => if i = j then 0 else 1 / (u + v)
+    let density : Bool → Rat := fun i => if i then y else x
+    fluxTransportStep gain rate conductance density false = (step gain u v (x, y)).1 ∧
+      fluxTransportStep gain rate conductance density true = (step gain u v (x, y)).2 :=
+  flux_transport_two_sectors
+
+public theorem two_sector_flux_gains_challenge :
+    ∀ (gain u v x y : Rat),
+    u * (step gain u v (x, y)).1 =
+      u * x + (gain * u / (u + v)) * (v * y - u * x) ∧
+    v * (step gain u v (x, y)).2 =
+      v * y + (gain * v / (u + v)) * (u * x - v * y) :=
+  two_sector_flux_gains
