@@ -1,0 +1,37 @@
+slug: d-degree-erdos-ko-rado
+title: A counterexample to the d-degree Erdős–Ko–Rado conjecture
+entry_module: LeanPool.DDegreeErdosKoRado
+authors:
+- Linh V. H. Le
+source:
+  title: The d-degree Erdős–Ko–Rado conjecture fails at n = 2k + 1, d = k - 2
+  url: https://github.com/linh-math-proofs/huang-zhang-2407-14091-c41
+  github_repo: linh-math-proofs/huang-zhang-2407-14091-c41
+  commit: ed73a757816e9f6ed1973fc5c736d8ddf7e6ad11
+  announcement_url: https://github.com/linh-math-proofs/huang-zhang-2407-14091-c41/commit/88694ff2ffaaa2c728356e5c850395c057428339
+  announcement_date: '2026-12-08T03:54:04Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream formalization metadata records AI-assisted Lean proofs using
+  Claude and Gemini.
+summary: The d-degree Erdős–Ko–Rado conjecture of Huang and Zhang fails for n = 4003, k = 2001
+  and d = 1999. Two applications of a finite-product Lovász local lemma produce the set systems
+  used to construct an intersecting family with minimum 1999-degree at least 2004, exceeding the
+  conjectured bound of 2003.
+branch: combinatorics
+main_declarations:
+- HuangZhang240714091.not_dDegreeEKRConjecture
+main_results:
+- declaration: HuangZhang240714091.not_dDegreeEKRConjecture
+  informal: Huang and Zhang’s Conjecture 4.1 is false. The proof uses an intersecting family of
+    2001-subsets of a 4003-element ground set with minimum 1999-degree at least 2004.
+  source_ref: Linh V. H. Le, NOTE.pdf at ed73a757816e9f6ed1973fc5c736d8ddf7e6ad11, Theorem 1,
+    which refutes Conjecture 4.1 of Huang and Zhang, arXiv:2407.14091v1.
+tags:
+- extremal-set-theory
+- intersecting-families
+- probabilistic-method
+msc:
+- 05D05
+- 05C65
