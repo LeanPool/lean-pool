@@ -1,0 +1,154 @@
+slug: diffusion-width-interface
+
+title: "Diffusion width interface: sigma squared is the intercept, slope exact"
+
+summary: >-
+  Exact rational formalization of a candidate interface width
+  in a diffusion readout. No added numbers: coefficient, width,
+  times, targets, interval bounds, step, scaling, and tolerance
+  are declared inputs; the only known relation used is
+  mean-squared displacement grows linearly in time with a
+  declared sharp coefficient absorbing known constants, with
+  the Brownian-motion record (Einstein 1905, DOI
+  10.1002/andp.19053220806) cited qualitatively only and no
+  measured value used. Width adds a constant intercept sigma
+  squared above sharp at every time, fractional excess falls
+  with time, two readouts recover slope and squared width
+  exactly while a single readout cannot split coefficient,
+  width, and time, and interval readouts force sharp bounds
+  with endpoints attained. The discrete walk and its
+  accumulation have exact closed forms, targets are crossed
+  in finite steps, exact arrival is characterized, and driven
+  targets are attained uniquely. Scaling regimes,
+  obstructions, and exact kill criteria are proved. C19
+  foundation is Greg D. Partin's construction, credited
+  distinctly, not a coauthor, no C19 result used. Candidate
+  model only; physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.DiffusionWidthInterface
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: DiffusionWidthInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/diffusion-width-interface
+  license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most of
+  the Lean proofs and carried out the formalization and pool port. Joe
+  Bolle is responsible for the submission, on branch
+  malahydeal/diffusion-width-interface of malahydeal/lean-pool. Licenses distinct: this
+  Lean source Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
+  MIT, credited distinctly, not a coauthor, no C19 result used;
+  Brownian-motion record cited qualitatively only, no measured value
+  used. No added numbers: declared inputs only, all else falls out
+  of the known diffusion relation and the specified dynamics.
+
+main_declarations:
+  - LeanPool.DiffusionWidthInterface.intercept_exact
+  - LeanPool.DiffusionWidthInterface.readout_ordering
+  - LeanPool.DiffusionWidthInterface.target_time_exact
+  - LeanPool.DiffusionWidthInterface.ratio_closure_exact
+  - LeanPool.DiffusionWidthInterface.width_identification
+  - LeanPool.DiffusionWidthInterface.readout_threshold
+  - LeanPool.DiffusionWidthInterface.accumulation_exact
+  - LeanPool.DiffusionWidthInterface.interval_readout_bounds
+  - LeanPool.DiffusionWidthInterface.interval_width_bounds
+  - LeanPool.DiffusionWidthInterface.interval_common_width
+  - LeanPool.DiffusionWidthInterface.evolution_closed_form
+  - LeanPool.DiffusionWidthInterface.deviation_accumulation
+  - LeanPool.DiffusionWidthInterface.tolerance_attainment
+  - LeanPool.DiffusionWidthInterface.finite_arrival_obstruction
+  - LeanPool.DiffusionWidthInterface.driven_attainment
+  - LeanPool.DiffusionWidthInterface.step_regimes
+  - LeanPool.DiffusionWidthInterface.width_scaling_regimes
+  - LeanPool.DiffusionWidthInterface.degeneracy_obstruction
+  - LeanPool.DiffusionWidthInterface.falsification_kill_criteria
+  - LeanPool.DiffusionWidthInterface.capstone_diffusion_width_interface
+
+main_results:
+  - declaration: LeanPool.DiffusionWidthInterface.intercept_exact
+    informal: >-
+      intercept sigma squared exact at zero time and above sharp at every time; readout doubles the intercept when fractional excess is one.
+  - declaration: LeanPool.DiffusionWidthInterface.readout_ordering
+    informal: >-
+      ordering exact: wider, faster coefficient, and later all read larger; equal readouts force equal width.
+  - declaration: LeanPool.DiffusionWidthInterface.target_time_exact
+    informal: >-
+      target time exact: readout below, at, above target iff time below, at, above critical time.
+  - declaration: LeanPool.DiffusionWidthInterface.ratio_closure_exact
+    informal: >-
+      readout ratio above one and softened below sharp time ratio; three-time closure and difference ratio exact, slope and intercept constant across pairs.
+  - declaration: LeanPool.DiffusionWidthInterface.width_identification
+    informal: >-
+      two readouts recover slope and squared width exactly and reconstruct every readout; intercept nonnegative.
+  - declaration: LeanPool.DiffusionWidthInterface.readout_threshold
+    informal: >-
+      readout past target iff squared width past exact threshold; equality at threshold.
+  - declaration: LeanPool.DiffusionWidthInterface.accumulation_exact
+    informal: >-
+      accumulated readout exact quadratic; excess over sharp accumulation is step count times sigma squared.
+  - declaration: LeanPool.DiffusionWidthInterface.interval_readout_bounds
+    informal: >-
+      interval readout forces squared width into sharp bounds, endpoints attained, span exact.
+  - declaration: LeanPool.DiffusionWidthInterface.interval_width_bounds
+    informal: >-
+      interval width forces readout into sharp bounds, endpoints attained, span exact.
+  - declaration: LeanPool.DiffusionWidthInterface.interval_common_width
+    informal: >-
+      two interval readouts share the common squared width; disjoint recovered intervals falsify with errors included.
+  - declaration: LeanPool.DiffusionWidthInterface.evolution_closed_form
+    informal: >-
+      walk closed form exact, strictly increasing, crosses and stays past every target, equals readout on the time grid.
+  - declaration: LeanPool.DiffusionWidthInterface.deviation_accumulation
+    informal: >-
+      accumulated deviation exact and nonnegative; accumulation monotone and above sharp.
+  - declaration: LeanPool.DiffusionWidthInterface.tolerance_attainment
+    informal: >-
+      fractional excess attains every tolerance and readout exceeds every target at large time; excess falls with time.
+  - declaration: LeanPool.DiffusionWidthInterface.finite_arrival_obstruction
+    informal: >-
+      exact arrival characterized; targets below the intercept are never attained.
+  - declaration: LeanPool.DiffusionWidthInterface.driven_attainment
+    informal: >-
+      driven coefficient, time, and width targets attained uniquely.
+  - declaration: LeanPool.DiffusionWidthInterface.step_regimes
+    informal: >-
+      step regimes exact: zero width sharp, zero step frozen at intercept, positive increment strict.
+  - declaration: LeanPool.DiffusionWidthInterface.width_scaling_regimes
+    informal: >-
+      joint coefficient-time scaling invariant; width scaling squares the intercept; fractional excess scales inversely with time.
+  - declaration: LeanPool.DiffusionWidthInterface.degeneracy_obstruction
+    informal: >-
+      no function of a single readout or of slope returns width; signed width invisible; intercept cannot return coefficient.
+  - declaration: LeanPool.DiffusionWidthInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: excess constant, slope and intercept constant, collinearity, nonnegative intercept, softened ratio. Mismatch kills, no refit.
+  - declaration: LeanPool.DiffusionWidthInterface.capstone_diffusion_width_interface
+    informal: >-
+      capstone: readout above sharp, slope and intercept identification, finite crossing. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 60J60
+  - 82C31
