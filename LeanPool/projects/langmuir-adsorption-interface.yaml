@@ -21,13 +21,13 @@ branch: mathematical physics
 entry_module: LeanPool.LangmuirAdsorptionInterface
 
 authors:
-  - Joe Bolle
+  - Joseph Bolle
   - Kai
 
 source:
   title: LangmuirAdsorptionInterface original Lean formalization by Joe Bolle with Kai
   authors:
-    - Joe Bolle
+    - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool/tree/868882862f5f16b862a3fe22f91b521090a2f1f9/LeanPool/LangmuirAdsorptionInterface
   github_repo: malahydeal/lean-pool
