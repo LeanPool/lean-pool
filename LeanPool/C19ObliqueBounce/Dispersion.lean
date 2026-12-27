@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -114,12 +115,14 @@ theorem band_iff (E rho cy cz : Rat)
     have h1 : -transverseB cy cz ≤ transverseA cy cz - E / rho := by
       have := Rat.mul_le_mul_of_nonneg_right hlo
         (by grind : (0 : Rat) ≤ transverseB cy cz)
-      have e : (transverseA cy cz - E / rho) / transverseB cy cz * transverseB cy cz = transverseA cy cz - E / rho := by grind
+      have e : (transverseA cy cz - E / rho) / transverseB cy cz
+          * transverseB cy cz = transverseA cy cz - E / rho := by grind
       grind
     have h2 : transverseA cy cz - E / rho ≤ transverseB cy cz := by
       have := Rat.mul_le_mul_of_nonneg_right hhi
         (by grind : (0 : Rat) ≤ transverseB cy cz)
-      have e : (transverseA cy cz - E / rho) / transverseB cy cz * transverseB cy cz = transverseA cy cz - E / rho := by grind
+      have e : (transverseA cy cz - E / rho) / transverseB cy cz
+          * transverseB cy cz = transverseA cy cz - E / rho := by grind
       grind
     constructor
     · have h3 : transverseA cy cz - transverseB cy cz ≤ E / rho := by grind

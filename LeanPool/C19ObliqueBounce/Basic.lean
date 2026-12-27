@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -22,8 +23,17 @@ C19 input (Greg D. Partin's published action; see
 six face neighbors with weight 2, twelve edge neighbors with
 weight 1, `chi0 = 19`, area force coefficient `2 / 361`, local
 term `S = |Psi|^2 + |chi|^2`. Greg's merged Lorentz work treats
-the uniform-vacuum symbol `D(k) = 2 * sum w (1 - cos (k . n))`
-and its long-wave isotropy. The new content here is different:
+the uniform-vacuum transport symbol
+`LeanDirac.c19TransportSymbol`, whose exact Cartesian-cosine
+form is eight times the six terms
+`(1 - cx) + (1 - cy) + (1 - cz) + (1 - cx * cy)
+  + (1 - cx * cz) + (1 - cy * cz)`
+at `cx = cos kx`, `cy = cos ky`, `cz = cos kz`. This package's
+`symbol` is `Lambda = sum w (1 - cos (k . n))`, exactly half
+that uniform transport symbol; `uniformSymbol` below states
+the Cartesian form in rationals and
+`uniform_symbol_eq_two_symbol` proves the factor. The new
+content here is different:
 the symbol on a *prepared density step* (Joe Bolle's compensated
 background from `BounceInterface`), at oblique transverse mode,
 where the reflection sign is no longer forced by the density
@@ -147,11 +157,35 @@ addition identity, leaving `4 * (1 - cx * cy)` and cyclic. -/
   4 * ((1 - cx * cy) + (1 - cx * cz) + (1 - cy * cz))
 
 /-- Full C19 stencil symbol `Lambda = sum w (1 - cos (k . n))`.
-Greg's Lorentz symbol is `D = 2 * Lambda`; the factor convention
-here matches the `BounceInterface` eigenvalue
+Greg's uniform transport symbol is `D = 2 * Lambda`; the factor
+convention here matches the `BounceInterface` eigenvalue
 `sum w (u_i - u_{i+n}) = Lambda * u` for a plane mode. -/
 @[expose] def symbol (cx cy cz : Rat) : Rat :=
   faceSymbol cx cy cz + edgeSymbol cx cy cz
+
+/-- Uniform-vacuum Cartesian-cosine symbol, in rational cosine
+variables. At `cx = cos kx`, `cy = cos ky`, `cz = cos kz` this
+is the exact Cartesian-cosine form of Greg D. Partin's
+`LeanDirac.c19TransportSymbol` in the merged
+`LatticeDiracDerivation` work: eight times the three face terms
+and three edge-product terms. It is twice this package's
+`symbol`, proved in `uniform_symbol_eq_two_symbol`. -/
+@[expose] def uniformSymbol (cx cy cz : Rat) : Rat :=
+  8 * ((1 - cx) + (1 - cy) + (1 - cz)
+    + (1 - cx * cy) + (1 - cx * cz) + (1 - cy * cz))
+
+/-- Exact factor link to the uniform Cartesian-cosine symbol:
+the uniform transport symbol is twice the package symbol
+`Lambda`, with no convention ambiguity. -/
+theorem uniform_symbol_eq_two_symbol (cx cy cz : Rat) :
+    uniformSymbol cx cy cz = 2 * symbol cx cy cz := by
+  unfold uniformSymbol symbol faceSymbol edgeSymbol; grind
+
+theorem uniform_symbol_eq (cx cy cz : Rat) :
+    uniformSymbol cx cy cz
+      = 8 * (6 - (cx + cy + cz)
+          - (cx * cy + cx * cz + cy * cz)) := by
+  unfold uniformSymbol; grind
 
 /-- One coordinate plane of edge neighbors, derived from the
 cosine addition pair identities carried as hypotheses:
@@ -375,8 +409,9 @@ theorem symbol_of_B_zero (cx cy cz : Rat)
   rw [symbol_affine, hB]; grind
 
 /-- Main 1: exact symbol profile. Neighbor pair sums, closed
-form, axial recovery of the merged eigenvalue count, diagonal
-form, anisotropy identity, and the affine transverse reduction. -/
+form, axial recovery of the merged eigenvalue count, anisotropy
+identity, affine transverse reduction, and the exact factor-two
+link to the uniform Cartesian-cosine transport symbol. -/
 theorem symbol_profile_exact (cx cy cz : Rat) :
     symbol cx cy cz
         = 4 * (6 - (cx + cy + cz)
@@ -387,9 +422,10 @@ theorem symbol_profile_exact (cx cy cz : Rat) :
           - 4 * ((1 - cx) * (1 - cy) + (1 - cx) * (1 - cz)
               + (1 - cy) * (1 - cz))
     ∧ symbol cx cy cz
-        = 4 * (transverseA cy cz - transverseB cy cz * cx) :=
+        = 4 * (transverseA cy cz - transverseB cy cz * cx)
+    ∧ uniformSymbol cx cy cz = 2 * symbol cx cy cz :=
   ⟨symbol_eq cx cy cz, symbol_axial cx, symbol_aniso cx cy cz,
-    symbol_affine cx cy cz⟩
+    symbol_affine cx cy cz, uniform_symbol_eq_two_symbol cx cy cz⟩
 
 end
 

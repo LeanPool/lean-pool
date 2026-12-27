@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -138,15 +139,15 @@ theorem axial_bands_overlap (rho1 rho2 : Rat)
 
 /-- Sign-flip regime is nonempty and open in the energy
 direction at the witness transverse mode: every scaled energy
-in `[11/2, 6]` flips at densities `1` and `11 / 10`, and both
+in `[50 / 9, 6]` flips at densities `1` and `10 / 9`, and both
 sides propagate throughout that interval. The flip is a regime,
 not a tuned point. -/
 theorem sign_flip_regime_interval (E : Rat)
-    (hlo : 11 / 2 ≤ E) (hhi : E ≤ 6) :
-    zSq E (11 / 10) 0 0 < zSq E 1 0 0
+    (hlo : 50 / 9 ≤ E) (hhi : E ≤ 6) :
+    zSq E (10 / 9) 0 0 < zSq E 1 0 0
     ∧ 5 * (1 : Rat) ≤ E ∧ E ≤ 7 * 1
-    ∧ 5 * (11 / 10) ≤ E ∧ E ≤ 7 * (11 / 10) := by
-  have hflip := (sign_flip_zero_transverse_iff E 1 (11 / 10)
+    ∧ 5 * (10 / 9) ≤ E ∧ E ≤ 7 * (10 / 9) := by
+  have hflip := (sign_flip_zero_transverse_iff E 1 (10 / 9)
     (by grind)).mpr (by grind)
   refine ⟨hflip, by grind, by grind, by grind, by grind⟩
 
@@ -166,28 +167,33 @@ theorem falsification_profile_exact :
 /-- Capstone, a conjunction stated as such: exact symbol,
 affine dispersion with exact band, impedance difference
 factorization with sign criterion, axial no-flip, oblique
-sign-flip witness on a prepared step, evanescent and
+sign-flip witness with exact reflection `-1 / 17` on a prepared
+step, uniform Cartesian-cosine factor link, evanescent and
 degenerate obstructions. Candidate only. -/
 theorem capstone_c19_oblique_bounce :
     (∀ cx cy cz, symbol cx cy cz
       = 4 * (transverseA cy cz - transverseB cy cz * cx))
     ∧ (∀ cx, symbol cx 1 1 = 12 * (1 - cx))
+    ∧ (∀ cx cy cz, uniformSymbol cx cy cz = 2 * symbol cx cy cz)
     ∧ (∀ E rho1 rho2 cy cz,
         zSq E rho2 cy cz - zSq E rho1 cy cz
           = (rho2 - rho1) * signBracket E rho1 rho2 cy cz
               / (transverseB cy cz ^ 2))
-    ∧ signBracket 6 1 (11 / 10) 0 0 < 0
-    ∧ zSq 6 (11 / 10) 0 0 < zSq 6 1 0 0
-    ∧ zSq 6 1 1 1 < zSq 6 (11 / 10) 1 1
+    ∧ signBracket 6 1 (10 / 9) 0 0 < 0
+    ∧ zSq 6 (10 / 9) 0 0 < zSq 6 1 0 0
+    ∧ zSq 6 1 1 1 < zSq 6 (10 / 9) 1 1
+    ∧ reflect 1 (8 / 9) = -1 / 17
     ∧ witnessStep.rho1 < witnessStep.rho2
     ∧ witnessStep.rho1 + witnessStep.p1
         = witnessStep.rho2 + witnessStep.p2 := by
   refine ⟨fun cx cy cz => symbol_affine cx cy cz,
     fun cx => symbol_axial cx,
+    fun cx cy cz => uniform_symbol_eq_two_symbol cx cy cz,
     fun E rho1 rho2 cy cz => zSq_diff_bracket E rho1 rho2 cy cz,
     ?_, sign_flip_witness.2.2.2.2.1, axial_same_point_no_flip,
-    ?_, ?_⟩
+    ?_, ?_, ?_⟩
   · rw [signBracket_zero_transverse]; grind
+  · unfold reflect; grind
   · unfold witnessStep; grind
   · unfold witnessStep; grind
 

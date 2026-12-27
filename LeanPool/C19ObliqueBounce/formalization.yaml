@@ -10,19 +10,25 @@ project:
     symbol is derived from face and edge neighbor pair sums, reduced exactly to
     affine form in the normal cosine at fixed transverse mode, giving exact
     polarized dispersion, an exact propagating band, and exact squared
-    impedance. The impedance difference factorizes as density difference times
-    a sign bracket over the squared transverse factor. Axially the bracket is
-    six times scaled energy, so reflection sign always follows density order
-    inside the band, recovering the board. Obliquely the bracket can go
-    negative: at transverse cosines zero, scaled energy six, densities one and
-    eleven tenths on a prepared compensated step, both sides propagate and the
-    denser side has smaller impedance, so reflection sign flips against the
-    density step. Evanescent outside-band and degenerate transverse regimes
-    are proved obstructions. C19 action input is Greg D. Partin published
-    model, credited distinctly, not a coauthor, no C19Core theorem imported.
-    Prepared compensation and matching are from BounceInterface. Candidate
-    only: preparation existence and stability in full C19, interface-bond
-    dynamics, and measured bounce remain open.
+    impedance. The uniform-vacuum Cartesian-cosine transport symbol is linked
+    exactly: uniformSymbol is eight times the six Cartesian terms and equals
+    twice the package symbol Lambda, the factor to Greg D. Partin
+    LeanDirac.c19TransportSymbol stated with no convention ambiguity. The
+    impedance difference factorizes as density difference times a sign bracket
+    over the squared transverse factor. Axially the bracket is six times
+    scaled energy, so reflection sign always follows density order inside the
+    band, recovering the board. Obliquely the bracket can go negative: at
+    transverse cosines zero, scaled energy six, densities one and ten ninths
+    on a prepared compensated step, both sides propagate, squared impedances
+    are one and sixty-four eighty-firsts realized by positive rational
+    impedances one and eight ninths, and reflection is exactly minus one
+    seventeenth, against the density step. Evanescent outside-band and
+    degenerate transverse regimes are proved obstructions. C19 action input
+    is Greg D. Partin published model, credited distinctly, not a coauthor,
+    no C19Core theorem imported as a dependency. Prepared compensation and
+    matching are from BounceInterface. Candidate only: preparation existence
+    and stability in full C19, interface-bond dynamics, and measured bounce
+    remain open.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -54,9 +60,13 @@ sources:
     relationship: "background"
     note: >-
       Uniform-vacuum symbol and long-wave isotropy are Greg
-      D. Partin merged work. This project is the prepared
-      density step at oblique transverse mode, a different
-      regime; finite-mode anisotropy correction is exact here.
+      D. Partin merged work. The uniform Cartesian-cosine
+      transport symbol LeanDirac.c19TransportSymbol is linked
+      exactly: uniformSymbol, eight times the six Cartesian
+      terms, equals twice this package symbol Lambda. This
+      project is the prepared density step at oblique
+      transverse mode, a different regime; finite-mode
+      anisotropy correction is exact here.
   - title: "BounceInterface"
     authors: ["Joe Bolle", "Kai"]
     id: "LeanPool.BounceInterface"
@@ -77,8 +87,11 @@ status:
     densities, transverse cosines in range, and nonzero transverse factor
     are explicit hypotheses wherever used. Cosines are rational variables
     with addition pair identities as hypotheses; no trigonometry is
-    formalized. Impedances are carried by exact squares with positivity
-    hypotheses; no rational square root is asserted. Preparation existence
+    formalized. General impedances are carried by exact squares with
+    positivity hypotheses; no rational square root is asserted for
+    arbitrary parameters. The explicit witness is realizable in rationals:
+    densities 1 and 10/9, squared impedances 1 and 64/81, positive
+    impedances 1 and 8/9, reflection exactly -1/17. Preparation existence
     and stability in full C19, interface-bond dynamics, and measured
     bounce remain open and are not claimed.
   sorry_count: 0
@@ -95,7 +108,7 @@ status:
       informal: "stencil symbol vanishes on cosine cube only at zero mode"
     - declaration: "LeanPool.C19ObliqueBounce.symbol_profile_exact"
       file: "LeanPool/C19ObliqueBounce/Basic.lean"
-      informal: "exact symbol closed form, axial eigenvalue recovery, anisotropy identity, affine transverse reduction"
+      informal: "exact symbol closed form, axial eigenvalue recovery, anisotropy identity, affine transverse reduction, uniform Cartesian-cosine symbol equals twice Lambda"
     - declaration: "LeanPool.C19ObliqueBounce.band_iff"
       file: "LeanPool/C19ObliqueBounce/Dispersion.lean"
       informal: "propagating band exact: forced normal cosine in range iff scaled energy between band endpoints"
@@ -113,7 +126,7 @@ status:
       informal: "axial no-flip: denser side larger squared impedance at positive scaled energy"
     - declaration: "LeanPool.C19ObliqueBounce.sign_flip_witness"
       file: "LeanPool/C19ObliqueBounce/Impedance.lean"
-      informal: "explicit oblique sign-flip witness with exact cosines and squared impedances"
+      informal: "explicit oblique sign-flip witness densities 1 and 10/9, squared impedances 1 and 64/81 realized by impedances 1 and 8/9, reflection exactly -1/17"
     - declaration: "LeanPool.C19ObliqueBounce.zSq_nonneg_iff_band"
       file: "LeanPool/C19ObliqueBounce/Impedance.lean"
       informal: "squared impedance nonnegative exactly inside propagating band"
@@ -125,7 +138,7 @@ status:
       informal: "prepared step reflection sign exactly sign bracket sign, compensation and stiffness ratio"
     - declaration: "LeanPool.C19ObliqueBounce.witness_prepared_flip"
       file: "LeanPool/C19ObliqueBounce/Prepared.lean"
-      informal: "explicit prepared witness step with negative reflection sign against density step"
+      informal: "explicit prepared witness step densities 1 and 10/9, populations 1 and 8/9, reflection exactly -1/17 against density step"
     - declaration: "LeanPool.C19ObliqueBounce.prepared_profile_exact"
       file: "LeanPool/C19ObliqueBounce/Prepared.lean"
       informal: "prepared profile: flip criterion, axial bracket, common S, stiffness ratio"
@@ -143,19 +156,25 @@ status:
       informal: "falsification profile: sign flip, degenerate transverse regime, disjoint bands"
     - declaration: "LeanPool.C19ObliqueBounce.capstone_c19_oblique_bounce"
       file: "LeanPool/C19ObliqueBounce/Falsification.lean"
-      informal: "capstone conjunction: symbol, factorization, flip witness, axial no-flip, prepared witness"
+      informal: "capstone conjunction: symbol, uniform factor link, factorization, flip witness with reflection -1/17, axial no-flip, prepared witness"
 
 automation:
   methods:
-    - method: manual
-      tool_setup:
-        "Joe Bolle: research direction, model design, selection, review, responsible author and submitter"
-    - method: agent
-      tool_setup: "Kai (AI): most Lean proofs, formalization, audit, and pool port"
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
   notes: >-
-    AI provenance, not mix. Greg D. Partin C19 action credited distinctly,
-    not a coauthor. Challenge and Submission are generated restatements,
-    marked non-evidence, identical statements differing only in proof terms.
+    AI provenance, not mix. Joe Bolle is responsible author and
+    submitter. Greg D. Partin C19 action credited distinctly,
+    not a coauthor. Challenge and Submission are generated
+    restatements, marked non-evidence, identical statements
+    differing only in proof terms; each Submission proof is one
+    existing core theorem identifier with no applied arguments.
 
 fidelity:
   divergences: >-
@@ -172,6 +191,10 @@ review:
     five core modules, Submission, and Imports, importing the local
     BounceInterface tree; Challenge compiled under a local challenge_pair
     stub with exactly twenty expected sorry warnings; axiom audit of all
-    twenty mains shows only propext, Classical.choice, Quot.sound. Real
-    LeanPoolLinters, mk_all check, upstream challenge checker, and card
-    schema were not run in a pool checkout. Imports excludes Challenge.
+    twenty mains shows only propext, Classical.choice, Quot.sound.
+    Exercise pairs regenerated in repository format with quantified
+    statements; Submission proofs are single core theorem identifiers.
+    Real LeanPoolLinters, mk_all check, upstream challenge checker, and
+    card schema were not run in a pool checkout. Imports excludes
+    Challenge. Project card source revision is pinned to the original
+    Apache-2.0 Lean revision on the PR branch.

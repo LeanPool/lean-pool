@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -140,7 +141,8 @@ theorem zSq_order_iff (E rho1 rho2 cy cz : Rat)
         · exfalso
           have hle : (rho2 - rho1)
               * signBracket E rho1 rho2 cy cz ≤ 0 := by
-            have h1 := Rat.mul_le_mul_of_nonneg_left (by grind : signBracket E rho1 rho2 cy cz ≤ 0)
+            have h1 := Rat.mul_le_mul_of_nonneg_left
+              (by grind : signBracket E rho1 rho2 cy cz ≤ 0)
               (by grind : (0 : Rat) ≤ rho2 - rho1)
             grind
           grind
@@ -290,26 +292,31 @@ theorem sign_flip_zero_transverse_iff (E rho1 rho2 : Rat)
 
 /-- Explicit sign-flip witness, exact rationals.
 Transverse mode `cy = cz = 0`, scaled energy `E = 6`,
-densities `rho1 = 1 < rho2 = 11 / 10`. Both sides propagate:
-side 1 band `[5, 7]`, side 2 band `[11/2, 77/10]`, and `6` is
-in both. Forced cosines `cx1 = 0`, `cx2 = 6 / 11`. Squared
-impedances `1` and `85 / 100`: the denser side has smaller
-impedance, so reflection sign opposes the density step. -/
+densities `rho1 = 1 < rho2 = 10 / 9`. Both sides propagate:
+side 1 band `[5, 7]`, side 2 band `[50 / 9, 70 / 9]`, and `6`
+is in both. Forced cosines `cx1 = 0`, `cx2 = 3 / 5`. Squared
+impedances `1` and `64 / 81`, realized by the positive rational
+impedances `1` and `8 / 9`; reflection is exactly `-1 / 17`.
+The denser side has smaller impedance, so reflection sign
+opposes the density step. -/
 theorem sign_flip_witness :
     cxOf 6 1 0 0 = 0
-    ∧ cxOf 6 (11 / 10) 0 0 = 6 / 11
+    ∧ cxOf 6 (10 / 9) 0 0 = 3 / 5
     ∧ zSq 6 1 0 0 = 1
-    ∧ zSq 6 (11 / 10) 0 0 = 85 / 100
-    ∧ zSq 6 (11 / 10) 0 0 < zSq 6 1 0 0
-    ∧ (1 : Rat) < 11 / 10 := by
-  unfold cxOf zSq transverseA transverseB
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> grind
+    ∧ zSq 6 (10 / 9) 0 0 = 64 / 81
+    ∧ zSq 6 (10 / 9) 0 0 < zSq 6 1 0 0
+    ∧ (1 : Rat) < 10 / 9
+    ∧ (0 < (1 : Rat) ∧ 0 < (8 / 9 : Rat)
+        ∧ (1 : Rat) ^ 2 = 1 ∧ (8 / 9 : Rat) ^ 2 = 64 / 81
+        ∧ reflect 1 (8 / 9) = -1 / 17) := by
+  unfold cxOf zSq transverseA transverseB reflect
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ⟨?_, ?_, ?_, ?_, ?_⟩⟩ <;> grind
 
 /-- Same densities and energy, axial mode: order follows
 density. The flip is a transverse-mode effect, not a density
 effect. -/
 theorem axial_same_point_no_flip :
-    zSq 6 1 1 1 < zSq 6 (11 / 10) 1 1 := by
+    zSq 6 1 1 1 < zSq 6 (10 / 9) 1 1 := by
   apply zSq_axial_order
   · grind
   · grind

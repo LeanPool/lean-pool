@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -19,9 +20,12 @@ forced by pressure and flow continuity).
 
 Impedances `z1 z2` are carried as positive rationals whose
 squares equal the exact `zSq` values. That is the honest
-rational form: no square root is asserted to exist in `Rat`,
-and every sign conclusion is proved from the squares. Where a
-real impedance exists, these are its sign statements.
+rational form for the general criterion: no square root is
+asserted to exist in `Rat` for arbitrary parameters, and every
+general sign conclusion is proved from the squares. The
+explicit witness below is stronger: its squared impedances
+`1` and `64 / 81` are realized by positive rational impedances
+`1` and `8 / 9`, with reflection exactly `-1 / 17`.
 
 Headline: on a prepared step with `rho1 < rho2`, reflection
 sign at fixed transverse mode and scaled energy is exactly the
@@ -127,18 +131,17 @@ theorem prepared_zero_transverse_flip_iff (P : PreparedStep)
   rw [h.2.2.1, signBracket_zero_transverse]
   constructor <;> intro hh <;> grind
 
-/-- Explicit prepared witness. Densities `1` and `11 / 10`,
-common `S0 = 2` with compensating populations `1` and `9 / 10`,
+/-- Explicit prepared witness. Densities `1` and `10 / 9`,
+common `S0 = 2` with compensating populations `1` and `8 / 9`,
 transverse mode `cy = cz = 0`, scaled energy `E = 6`. Both
-sides propagate, and reflection sign is negative although
-`rho2 > rho1`. Impedances are carried by their squares
-`1` and `85 / 100`; the sign conclusion needs only the squares
-and positivity, stated as hypotheses on `z1 z2`. -/
+sides propagate, and reflection is exactly `-1 / 17` although
+`rho2 > rho1`. Squared impedances `1` and `64 / 81` are
+realized by positive rational impedances `1` and `8 / 9`. -/
 @[expose] def witnessStep : PreparedStep where
   rho1 := 1
-  rho2 := 11 / 10
+  rho2 := 10 / 9
   p1 := 1
-  p2 := 9 / 10
+  p2 := 8 / 9
   s0 := 2
   h1 := by grind
   h2 := by grind
@@ -147,24 +150,16 @@ and positivity, stated as hypotheses on `z1 z2`. -/
   hr1 := by grind
   hr2 := by grind
 
-theorem witness_prepared_flip (z1 z2 : Rat)
-    (hz1 : 0 < z1) (hz2 : 0 < z2)
-    (hsq1 : z1 ^ 2 = 1) (hsq2 : z2 ^ 2 = 85 / 100) :
-    reflect z1 z2 < 0
+theorem witness_prepared_flip :
+    reflect 1 (8 / 9) = -1 / 17
+    ∧ reflect 1 (8 / 9) < 0
+    ∧ (1 : Rat) ^ 2 = zSq 6 witnessStep.rho1 0 0
+    ∧ (8 / 9 : Rat) ^ 2 = zSq 6 witnessStep.rho2 0 0
     ∧ witnessStep.rho1 < witnessStep.rho2
     ∧ witnessStep.rho1 + witnessStep.p1
         = witnessStep.rho2 + witnessStep.p2 := by
-  have h := prepared_zero_transverse_flip_iff witnessStep 6 z1 z2
-    (by unfold witnessStep; grind) hz1 hz2
-    (by rw [hsq1]; unfold witnessStep
-        exact sign_flip_witness.2.2.1.symm)
-    (by rw [hsq2]; unfold witnessStep
-        exact sign_flip_witness.2.2.2.1.symm)
-  refine ⟨?_, ?_, ?_⟩
-  · apply h.mpr
-    unfold witnessStep; grind
-  · unfold witnessStep; grind
-  · unfold witnessStep; grind
+  unfold witnessStep reflect zSq transverseA transverseB
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> grind
 
 /-- Matching pair exists and is unique at the oblique
 impedances, importing the `BounceInterface` matching law. The
