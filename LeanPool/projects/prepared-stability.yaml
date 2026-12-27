@@ -10,16 +10,24 @@ summary: >-
   and negative on the integer band 178 to 544, so uniform density
   is splitting-stable outside the band and explicit splits inside
   it, including 177/545 at mean 361 and the clock density 2289/10,
-  beat uniform below exact critical coupling thresholds. Finite
+  beat uniform below exact critical coupling thresholds
+  in the aligned bond normalization (kappa/2)(b-a)^2 per
+  bond, so a split pair carries 2 kappa d^2, matching the
+  merged DensityGradient PR #1587 chain energy; the
+  177/545 split beats uniform for kappa at most 1/5. Finite
   chains with adjacent coupling admit a constant-profile minimizer
   under a stated supporting-line hypothesis; linear interface ramps
   cut bond coupling by exactly the width; mean-conserved two-site
   transfer dissipates and iterated relaxation is sandwiched when
   midpoint curvature is nonnegative; two-site Hessian positivity is
   exactly a and a+2 kappa nonnegative with a Gershgorin chain
-  bound; and any common-frequency density lies in (690, 691) and
-  is unique, obstructing stationary compensated steps at ordinary
-  densities. Reduced compensated model only: full C19 dynamical
+  bound; and in the common-frequency aligned rotating ansatz
+  any density with c19w y = y lies in (690, 691) and is
+  unique, obstructing stationary compensated steps at
+  ordinary densities. Distinct from merged DensityGradient
+  PR #1587 (sector masses, splitting boundary as one
+  result): this is the stability theory itself. Reduced
+  compensated model only: full C19 dynamical
   stability with phases, area term, and interface bonds, existence
   of a prepared background, and any measured tie are not proved.
   Approximate roots 177.56 and 544.44 are gate numerics, not Lean
@@ -30,13 +38,16 @@ branch: mathematical physics
 entry_module: LeanPool.PreparedStability.Imports
 
 authors:
-  - Joseph Bolle
+  - Joe Bolle
+  - Kai
 
 source:
-  title: Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests
+  title: PreparedStability original Lean formalization by Joe Bolle with Kai
   authors:
-    - Joseph Bolle
-  url: https://doi.org/10.5281/zenodo.25661461
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
   license: Apache-2.0
 
 status: verified
@@ -44,8 +55,14 @@ status: verified
 provenance: mix
 
 provenance_evidence: >-
-  Joseph Bolle directed the research and selected the model. AI assisted
-  with the Lean formalization, audit, and LeanPool port.
+  Original Lean formalization by Joe Bolle with Kai (AI);
+  Joe Bolle directed the research, selected the model, and
+  is responsible for the submission. This Apache-2.0 Lean
+  source is distinct from the CC BY 4.0 Zenodo background
+  record 10.5281/zenodo.25661461 by Joseph Bolle, cited in
+  formalization.yaml. The C19 lattice/action inputs are
+  Greg D. Partin's work, credited distinctly there and in
+  the module docs; Partin is not a coauthor of this project.
 
 main_declarations:
   - LeanPool.PreparedStability.splitting_identity
@@ -100,10 +117,10 @@ main_results:
       For kappa nonnegative, finite-chain quadratic form is at most (a+4 kappa) times sum of squares.
   - declaration: LeanPool.PreparedStability.coupledDelta_neg_iff
     informal: >-
-      For nonzero split d, coupled split beats uniform exactly when kappa is below the stated critical kappaCrit y d.
+      For nonzero split d, coupled split (bond cost 2 kappa d^2, aligned (kappa/2)(b-a)^2 normalization) beats uniform exactly when kappa is below the stated critical kappaCrit y d.
   - declaration: LeanPool.PreparedStability.two_phase_184_beats_uniform
     informal: >-
-      The 177/545 two-phase split of mean 361 beats uniform for kappa at most 2/5.
+      The 177/545 two-phase split of mean 361, with aligned bond cost 2 kappa (184^2), beats uniform for kappa at most 1/5.
   - declaration: LeanPool.PreparedStability.common_freq_bracket
     informal: >-
       Any rational common-frequency density c19w y = y lies strictly between 690 and 691; existence over Rat is not claimed.
