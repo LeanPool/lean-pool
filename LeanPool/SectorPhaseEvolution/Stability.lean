@@ -9,15 +9,22 @@ module
 public import LeanPool.SectorPhaseEvolution.Attainment
 
 /-!
-# Variance and critical-side behavior
+# Sector phase evolution: variance non-growth band
 
-One step rescales the squared-deviation sum by the square of `1 - coupling`.
-In the band `[0, 2]` the sum never increases, and it strictly decreases in
-the interior on nonuniform states. The two-sector split witnesses growth
-outside the band. With critical initial mean, coupling in `[0, 1]` preserves
-the initial side of critical density. A sector initially above critical
-crosses below it in one step when coupling exceeds `1`, and moves farther
-above it in one step when coupling is negative.
+Candidate model only. Claims only what Lean proves.
+
+The band `[0, 2]` is variance non-growth for the stated
+dynamics, nothing stronger. Finite-family sufficiency:
+at any declared sector count, variance after any number
+of steps is no larger than initially inside the band.
+Sharpness necessity is a two-sector statement (hypothesis
+in the statement), witnessed by the split state; the
+two-sector update itself is PreparedStability's, reused
+through PreparedBridge. Phase-sign regimes assume the
+initial mean equals the critical density: inside
+`[0, 1]` no sector crosses critical at any step count,
+while overshoot above `1` and amplification below `0`
+are one step from strictly above critical.
 -/
 
 namespace LeanPool.SectorPhaseEvolution
@@ -63,6 +70,13 @@ theorem variance_step_le_of_band {p : SectorParams}
   have hprod := mul_le_mul_of_nonneg_left hsq hnn
   grind
 
+/-- Main result: finite-family variance non-growth.
+For an arbitrary declared sector count (not only the two
+sectors of PreparedStability), coupling in `[0, 2]`
+makes the unnormalized sector variance after any number
+of steps no larger than initially. This is variance
+non-growth for the stated dynamics, not a claim of
+physical stability. -/
 theorem variance_evolve_le_of_band {p : SectorParams}
     (hn : 0 < p.sectors)
     (hband : 0 ≤ p.coupling ∧ p.coupling ≤ 2)
@@ -103,7 +117,9 @@ theorem absRat_deviation_evolve_le_of_band
   have hprod := mul_le_mul_of_nonneg_left hpow hnn
   grind
 
-/-- Main result: prepared stability. Inside the coupling
+/-- Auxiliary bundle (not a main; fixed uniform states
+and band non-growth at two sectors are PreparedStability's,
+see PreparedBridge): prepared stability. Inside the coupling
 band `[0, 2]` the prepared state evolves to itself at
 every step count, and every perturbation with the
 critical mean has variance no larger after any number of
@@ -132,10 +148,15 @@ theorem prepared_state_stable {p : SectorParams}
   · intro s t i
     exact absRat_deviation_evolve_le_of_band hn hband s t i
 
-/-- Main result: the stability band is sharp. With two
-sectors, the variance never increases in one step, for
-every state, if and only if the coupling lies in
-`[0, 2]`. Necessity is witnessed by the explicit split
+/-- Main result: variance non-growth band, sharp.
+Necessity is a TWO-SECTOR statement and the hypothesis
+`p.sectors = 2` is in the statement: with two sectors,
+variance never increases in one step, for every state,
+if and only if the coupling lies in `[0, 2]` (variance
+non-growth for the stated dynamics, nothing stronger).
+Sufficiency at arbitrary finite sector count is
+`variance_evolve_le_of_band`. Necessity is witnessed by
+the explicit split
 state around the critical density, whose variance is
 exactly `2` and whose stepped variance is exactly twice
 the squared factor. -/
@@ -170,24 +191,8 @@ theorem variance_grows_outside_band {p : SectorParams}
   have hprod := mul_lt_mul_of_pos_left hsq hpos
   grind
 
-theorem variance_preserved_at_band_edges
-    {p : SectorParams} (hn : 0 < p.sectors)
-    (hedge : p.coupling = 0 ∨ p.coupling = 2)
-    (s : SectorState) (t : Nat) :
-    variance p (evolve p s t) = variance p s := by
-  rw [variance_evolve hn s t]
-  have hsq : powR (factor p) t * powR (factor p) t = 1 := by
-    rw [powR_sq]
-    have hbase : factor p * factor p = 1 := by
-      unfold factor
-      rcases hedge with h | h <;> rw [h] <;> grind
-    rw [hbase]
-    induction t with
-    | zero => rw [powR_zero]
-    | succ t ih => rw [powR_succ, ih]; grind
-  rw [hsq]; grind
-
-/-- Main result: strict contraction in the interior of
+/-- Auxiliary (not a main; two-sector contraction is
+PreparedStability's): strict contraction in the interior of
 the band. At every coupling strictly between `0` and
 `2`, every genuinely split state has strictly smaller
 variance after one step and after any positive number
@@ -215,15 +220,6 @@ theorem strict_contraction_interior {p : SectorParams}
     have hprod := mul_lt_mul_of_pos_left hpow hvpos
     grind
 
-theorem variance_evolve_lt_of_interior_succ
-    {p : SectorParams} (hn : 0 < p.sectors)
-    (hint : 0 < p.coupling ∧ p.coupling < 2)
-    {s : SectorState} (hsplit : ¬ UniformOn p s)
-    (t : Nat) :
-    variance p (evolve p s (t + 1)) < variance p s :=
-  (strict_contraction_interior hn hint hsplit
-    (by omega)).2
-
 theorem deviation_sign_evolve_of_factor_nonneg
     {p : SectorParams} (hn : 0 < p.sectors)
     (hfactor : 0 ≤ factor p) (s : SectorState)
@@ -244,14 +240,15 @@ theorem deviation_sign_evolve_of_factor_nonneg
       Rat.mul_nonneg hpow (by grind)
     grind
 
-/-- Main result: phase sign and overshoot. With the
-critical mean, coupling in `[0, 1]` never moves a
-sector across the critical density at any step count;
-coupling above `1` overshoots a sector strictly above
-critical to strictly below critical in one step; and
-negative coupling amplifies a sector strictly above
-critical strictly further above in one step. The three
-regimes are exact and mutually exclusive. -/
+/-- Main result: phase sign and overshoot, hypotheses
+visible: the initial mean equals the critical density
+(`hmean`). Then coupling in `[0, 1]` never moves a
+sector across the critical density at any step count.
+The overshoot and amplification clauses are ONE STEP
+from strictly above critical: coupling above `1`
+overshoots such a sector to strictly below critical in
+one step, and negative coupling amplifies it strictly
+further above in one step. -/
 theorem phase_sign_and_overshoot {p : SectorParams}
     (hn : 0 < p.sectors) {s : SectorState}
     (hmean : mean p s = p.critical) :
@@ -304,19 +301,6 @@ theorem phase_sign_and_overshoot {p : SectorParams}
         < (-p.coupling) * (s.x i - p.critical) :=
       Rat.mul_pos (by grind) (by grind)
     grind
-
-theorem order_evolve_of_factor_nonneg {p : SectorParams}
-    (hn : 0 < p.sectors) (hfactor : 0 ≤ factor p)
-    (s : SectorState) (t : Nat) {i j : Nat}
-    (hij : s.x i ≤ s.x j) :
-    (evolve p s t).x i ≤ (evolve p s t).x j := by
-  have hdiff := evolve_sub_evolve hn s t i j
-  have hpow : 0 ≤ powR (factor p) t :=
-    powR_nonneg hfactor t
-  have hprod : (0 : Rat)
-      ≤ powR (factor p) t * (s.x j - s.x i) :=
-    Rat.mul_nonneg hpow (by grind)
-  grind
 
 end
 

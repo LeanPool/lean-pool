@@ -46,17 +46,13 @@ declared sectors.
 of sectors, the mean-coupling fraction applied at each
 step, and the critical density of the prepared phase. -/
 structure SectorParams where
-  /-- Number of sector coordinates included in the sums. -/
   sectors : Nat
-  /-- Fraction of the mean-to-coordinate gap applied in one step. -/
   coupling : Rat
-  /-- Target density for uniform preparation. -/
   critical : Rat
 
 /-- A state of the sector system: an exact rational
 density at every Nat-indexed sector. -/
 structure SectorState where
-  /-- Densities indexed by sector, with the cutoff supplied by the parameters. -/
   x : Nat → Rat
 
 /-- Sum of `f` over sectors `0 .. n - 1`, by recursion
@@ -154,10 +150,10 @@ Attainment and Stability modules. -/
 
 /-- Two-sector split state around a centre `c`: sector
 `0` at `c + d`, sector `1` at `c - d`, every other
-sector at `c`. For at least two declared sectors its mean is
+sector at `c`. With two declared sectors its mean is
 exactly `c` and its variance is exactly `2 * d * d`; it
 is the explicit witness behind the stability band, the
-non-uniqueness of attainment, and the falsification
+the falsification
 thresholds. -/
 @[expose] def splitState (c d : Rat) : SectorState :=
   ⟨fun i => if i = 0 then c + d else if i = 1 then c - d else c⟩
@@ -256,22 +252,6 @@ theorem sq_lt_one_iff {a : Rat} : a * a < 1 ↔ -1 < a ∧ a < 1 := by
       Rat.mul_pos (by grind) (by grind)
     grind
 
-theorem one_le_sq_iff {a : Rat} :
-    1 ≤ a * a ↔ a ≤ -1 ∨ 1 ≤ a := by
-  constructor
-  · intro h
-    by_cases hc : a ≤ -1 ∨ 1 ≤ a
-    · exact hc
-    · have hlt : a * a < 1 := sq_lt_one_iff.mpr ⟨by grind, by grind⟩
-      grind
-  · intro h
-    rcases h with h | h
-    · have h1 : (0 : Rat) ≤ (-1 - a) * (-1 - a) := sq_nonneg _
-      grind
-    · have h1 : (0 : Rat) ≤ (a - 1) * (a + 1) :=
-        Rat.mul_nonneg (by grind) (by grind)
-      grind
-
 theorem one_lt_sq_iff {a : Rat} :
     1 < a * a ↔ a < -1 ∨ 1 < a := by
   constructor
@@ -347,11 +327,6 @@ theorem absRat_mul (a b : Rat) :
       absRat_of_neg (show b < 0 by grind),
       absRat_of_nonneg hprod]; grind
 
-theorem absRat_sq (a : Rat) : absRat a * absRat a = a * a := by
-  by_cases h : 0 ≤ a
-  · rw [absRat_of_nonneg h]
-  · rw [absRat_of_neg (show a < 0 by grind)]; grind
-
 theorem absRat_le_iff {a b : Rat} (_hb : 0 ≤ b) :
     absRat a ≤ b ↔ -b ≤ a ∧ a ≤ b := by
   constructor
@@ -409,12 +384,6 @@ theorem powR_nonneg {a : Rat} (ha : 0 ≤ a) (t : Nat) :
   | zero => rw [powR_zero]; grind
   | succ t ih => rw [powR_succ]; exact Rat.mul_nonneg ha ih
 
-theorem powR_pos {a : Rat} (ha : 0 < a) (t : Nat) :
-    0 < powR a t := by
-  induction t with
-  | zero => rw [powR_zero]; grind
-  | succ t ih => rw [powR_succ]; exact Rat.mul_pos ha ih
-
 theorem powR_eq_zero_iff {a : Rat} {t : Nat} :
     powR a t = 0 ↔ a = 0 ∧ t ≠ 0 := by
   induction t with
@@ -432,11 +401,6 @@ theorem powR_eq_zero_iff {a : Rat} {t : Nat} :
       · exact ⟨(ih.mp h).1, by omega⟩
     · intro h
       exact Or.inl h.1
-
-theorem powR_ne_zero {a : Rat} (ha : a ≠ 0) (t : Nat) :
-    powR a t ≠ 0 := by
-  intro h
-  exact ha (powR_eq_zero_iff.mp h).1
 
 theorem powR_absRat (a : Rat) (t : Nat) :
     absRat (powR a t) = powR (absRat a) t := by
@@ -558,17 +522,6 @@ theorem sumTo_sq_eq_zero {f : Nat → Rat} {n : Nat}
     (fun j _ => sq_nonneg (f j)) hsum i hi
   exact sq_eq_zero_iff.mp h
 
-theorem sumTo_le {f g : Nat → Rat} {n : Nat}
-    (h : ∀ i : Nat, i < n → f i ≤ g i) :
-    sumTo f n ≤ sumTo g n := by
-  induction n with
-  | zero => simp [sumTo] <;> grind
-  | succ n ih =>
-    rw [sumTo_succ, sumTo_succ]
-    have h1 := ih (fun i hi => h i (by omega))
-    have h2 := h n (by omega)
-    grind
-
 /-! ## First facts about the model quantities -/
 
 theorem deviation_apply (p : SectorParams) (s : SectorState)
@@ -578,15 +531,6 @@ theorem deviation_apply (p : SectorParams) (s : SectorState)
 theorem sectors_cast_ne_zero {p : SectorParams}
     (hn : 0 < p.sectors) : (p.sectors : Rat) ≠ 0 := by
   exact_mod_cast (by omega : p.sectors ≠ 0)
-
-theorem sectors_cast_pos {p : SectorParams}
-    (hn : 0 < p.sectors) : (0 : Rat) < (p.sectors : Rat) := by
-  by_cases h : (0 : Rat) < (p.sectors : Rat)
-  · exact h
-  · have hnn : (0 : Rat) ≤ (p.sectors : Rat) := by
-      exact_mod_cast Nat.zero_le p.sectors
-    have : (p.sectors : Rat) = 0 := by grind
-    exact absurd this (sectors_cast_ne_zero hn)
 
 theorem total_uniform (p : SectorParams) (a : Rat) :
     total p (uniformState a) = (p.sectors : Rat) * a :=
@@ -599,25 +543,12 @@ theorem mean_uniform {p : SectorParams} (hn : 0 < p.sectors)
   have hn' := sectors_cast_ne_zero hn
   grind
 
-theorem mean_prepared {p : SectorParams} (hn : 0 < p.sectors) :
-    mean p (preparedState p) = p.critical :=
-  mean_uniform hn p.critical
-
 theorem total_eq_sectors_mul_mean {p : SectorParams}
     (hn : 0 < p.sectors) (s : SectorState) :
     total p s = (p.sectors : Rat) * mean p s := by
   unfold mean
   have hn' := sectors_cast_ne_zero hn
   grind
-
-theorem sum_deviation_eq_zero {p : SectorParams}
-    (hn : 0 < p.sectors) (s : SectorState) :
-    sumTo (deviation p s) p.sectors = 0 := by
-  have h : sumTo (deviation p s) p.sectors
-      = total p s - (p.sectors : Rat) * mean p s := by
-    unfold deviation total
-    rw [sumTo_sub, sumTo_const]
-  rw [h, total_eq_sectors_mul_mean hn s]; grind
 
 theorem deviation_uniform {p : SectorParams}
     (hn : 0 < p.sectors) (a : Rat) (i : Nat) :
@@ -638,11 +569,6 @@ theorem variance_uniform {p : SectorParams}
   rw [sumTo_congr (g := fun _ => (0 : Rat))
     (fun i _ => by rw [deviation_uniform hn a i]; grind)]
   rw [sumTo_const]; grind
-
-theorem variance_prepared {p : SectorParams}
-    (hn : 0 < p.sectors) :
-    variance p (preparedState p) = 0 :=
-  variance_uniform hn p.critical
 
 theorem variance_eq_zero_iff {p : SectorParams}
     (s : SectorState) :
@@ -672,36 +598,12 @@ theorem variance_pos_iff {p : SectorParams} (s : SectorState) :
     · exact absurd ((variance_eq_zero_iff s).mp hv) h
     · grind
 
-theorem uniformOn_uniform {p : SectorParams}
-    (hn : 0 < p.sectors) (a : Rat) :
-    UniformOn p (uniformState a) := by
-  intro i _
-  show a = mean p (uniformState a)
-  rw [mean_uniform hn a]
-
-theorem preparedOn_prepared (p : SectorParams) :
-    PreparedOn p (preparedState p) := by
-  intro i _
-  rfl
-
 theorem mean_eq_of_preparedOn {p : SectorParams}
     (hn : 0 < p.sectors) {s : SectorState}
     (h : PreparedOn p s) : mean p s = p.critical := by
   have htotal : total p s = (p.sectors : Rat) * p.critical := by
     unfold total
     rw [sumTo_congr (g := fun _ => p.critical) h, sumTo_const]
-  unfold mean
-  rw [htotal]
-  have hn' := sectors_cast_ne_zero hn
-  grind
-
-theorem mean_eq_of_uniformOn_value {p : SectorParams}
-    (hn : 0 < p.sectors) {s : SectorState} {a : Rat}
-    (h : ∀ i : Nat, i < p.sectors → s.x i = a) :
-    mean p s = a := by
-  have htotal : total p s = (p.sectors : Rat) * a := by
-    unfold total
-    rw [sumTo_congr (g := fun _ => a) h, sumTo_const]
   unfold mean
   rw [htotal]
   have hn' := sectors_cast_ne_zero hn
