@@ -1,6 +1,5 @@
 /-
-Copyright (c) 2026 Joe Bolle. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -23,9 +22,7 @@ inverses; superposition and scaling commute with evolution;
 equal widths give no beat at all, the relative phasor frozen
 while both sectors turn together. -/
 
-namespace LeanPool
-
-namespace DensitySigmaBeat
+namespace LeanPool.DensitySigmaBeat
 
 public section
 
@@ -45,7 +42,7 @@ theorem rotatePow_normSq (s : Rat) (t : Nat) (z : Phasor) :
   induction t with
   | zero => rfl
   | succ t ih =>
-    change normSq (rotateBy s (rotatePow s t z)) = normSq z
+    show normSq (rotateBy s (rotatePow s t z)) = normSq z
     rw [rotateBy_normSq, ih]
 
 /-- Iterated rotation distributes over superposition. -/
@@ -55,7 +52,7 @@ theorem rotatePow_add (s : Rat) (t : Nat) (z w : Phasor) :
   induction t with
   | zero => rfl
   | succ t ih =>
-    change rotateBy s (rotatePow s t (addPhasor z w)) = _
+    show rotateBy s (rotatePow s t (addPhasor z w)) = _
     rw [ih, rotateBy_add]
     rfl
 
@@ -66,7 +63,7 @@ theorem rotatePow_scale (s c : Rat) (t : Nat) (z : Phasor) :
   induction t with
   | zero => rfl
   | succ t ih =>
-    change rotateBy s (rotatePow s t (scalePhasor c z)) = _
+    show rotateBy s (rotatePow s t (scalePhasor c z)) = _
     rw [ih, rotateBy_scale]
     rfl
 
@@ -76,7 +73,7 @@ theorem rotatePow_zeroPhasor (s : Rat) (t : Nat) :
   induction t with
   | zero => rfl
   | succ t ih =>
-    change rotateBy s (rotatePow s t zeroPhasor) = zeroPhasor
+    show rotateBy s (rotatePow s t zeroPhasor) = zeroPhasor
     rw [ih, rotateBy_zeroPhasor]
 
 /-- A single rotation commutes with iterated rotation by any
@@ -88,7 +85,7 @@ theorem rotateBy_rotatePow_comm (s u : Rat) (t : Nat)
   induction t with
   | zero => rfl
   | succ t ih =>
-    change rotateBy s (rotateBy u (rotatePow u t z))
+    show rotateBy s (rotateBy u (rotatePow u t z))
         = rotateBy u (rotatePow u t (rotateBy s z))
     rw [rotateBy_comm s u, ih]
 
@@ -100,7 +97,7 @@ theorem rotatePow_add_count (s : Rat) (m n : Nat) (z : Phasor) :
   | zero => simp [rotatePow]
   | succ m ih =>
     rw [show m + 1 + n = (m + n) + 1 by omega]
-    change rotateBy s (rotatePow s (m + n) z) = _
+    show rotateBy s (rotatePow s (m + n) z) = _
     rw [ih]
     rfl
 
@@ -110,7 +107,7 @@ theorem rotatePow_neg_cancel (s : Rat) (t : Nat) (z : Phasor) :
   induction t with
   | zero => rfl
   | succ t ih =>
-    change rotateBy (-s) (rotatePow (-s) t
+    show rotateBy (-s) (rotatePow (-s) t
         (rotateBy s (rotatePow s t z))) = z
     rw [← rotateBy_rotatePow_comm, ih, rotateBy_neg_cancel]
 
@@ -145,7 +142,7 @@ theorem evolve_a (p : BeatParams) (s : BeatState) (t : Nat) :
   induction t with
   | zero => rfl
   | succ t ih =>
-    change rotateBy (turnA p) (evolve p s t).a = _
+    show rotateBy (turnA p) (evolve p s t).a = _
     rw [ih]
     rfl
 
@@ -156,7 +153,7 @@ theorem evolve_b (p : BeatParams) (s : BeatState) (t : Nat) :
   induction t with
   | zero => rfl
   | succ t ih =>
-    change rotateBy (turnB p) (evolve p s t).b = _
+    show rotateBy (turnB p) (evolve p s t).b = _
     rw [ih]
     rfl
 
@@ -233,18 +230,18 @@ theorem sector_power_evolve_preserved (p : BeatParams)
 theorem invStep_step (p : BeatParams) (s : BeatState) :
     invStepState p (stepState p s) = s := by
   apply state_ext
-  · change rotateBy (-turnA p) (rotateBy (turnA p) s.a) = s.a
+  · show rotateBy (-turnA p) (rotateBy (turnA p) s.a) = s.a
     exact rotateBy_neg_cancel _ _
-  · change rotateBy (-turnB p) (rotateBy (turnB p) s.b) = s.b
+  · show rotateBy (-turnB p) (rotateBy (turnB p) s.b) = s.b
     exact rotateBy_neg_cancel _ _
 
 /-- The step undoes the inverse step. -/
 theorem step_invStep (p : BeatParams) (s : BeatState) :
     stepState p (invStepState p s) = s := by
   apply state_ext
-  · change rotateBy (turnA p) (rotateBy (-turnA p) s.a) = s.a
+  · show rotateBy (turnA p) (rotateBy (-turnA p) s.a) = s.a
     exact rotateBy_cancel_neg _ _
-  · change rotateBy (turnB p) (rotateBy (-turnB p) s.b) = s.b
+  · show rotateBy (turnB p) (rotateBy (-turnB p) s.b) = s.b
     exact rotateBy_cancel_neg _ _
 
 /-- Main result: the step is invertible with the explicit
@@ -265,9 +262,9 @@ back through `t` inverse turns. -/
 theorem invEvolve_evolve (p : BeatParams) (s : BeatState)
     (t : Nat) : invEvolve p (evolve p s t) t = s := by
   apply state_ext
-  · change rotatePow (-turnA p) t (evolve p s t).a = s.a
+  · show rotatePow (-turnA p) t (evolve p s t).a = s.a
     rw [evolve_a, rotatePow_neg_cancel]
-  · change rotatePow (-turnB p) t (evolve p s t).b = s.b
+  · show rotatePow (-turnB p) t (evolve p s t).b = s.b
     rw [evolve_b, rotatePow_neg_cancel]
 
 /-- Evolution undoes back-evolution through any step count. -/
@@ -275,10 +272,10 @@ theorem evolve_invEvolve (p : BeatParams) (s : BeatState)
     (t : Nat) : evolve p (invEvolve p s t) t = s := by
   apply state_ext
   · rw [evolve_a]
-    change rotatePow (turnA p) t (rotatePow (-turnA p) t s.a) = s.a
+    show rotatePow (turnA p) t (rotatePow (-turnA p) t s.a) = s.a
     exact rotatePow_cancel_neg _ _ _
   · rw [evolve_b]
-    change rotatePow (turnB p) t (rotatePow (-turnB p) t s.b) = s.b
+    show rotatePow (turnB p) t (rotatePow (-turnB p) t s.b) = s.b
     exact rotatePow_cancel_neg _ _ _
 
 /-- Evolution is injective at every step count: distinct
@@ -319,7 +316,7 @@ theorem relative_evolve_rotation {p : BeatParams}
   induction t with
   | zero => rfl
   | succ t ih =>
-    change relative (stepState p (evolve p s t)) = _
+    show relative (stepState p (evolve p s t)) = _
     rw [relative_step hA hB, ih]
     rfl
 
@@ -393,7 +390,7 @@ theorem equal_width_no_beat {p : BeatParams} (hA : 0 < p.sigmaA)
     induction t with
     | zero => rfl
     | succ t ih =>
-      change rotateBy 0 (rotatePow 0 t (relative s)) = relative s
+      show rotateBy 0 (rotatePow 0 t (relative s)) = relative s
       rw [rotateBy_zero]; exact ih
   refine ⟨hbeat, hrel, ?_, ?_⟩
   · rw [sumPower_eq, sumPower_eq, hrel,
@@ -420,9 +417,9 @@ theorem step_fixed_iff (p : BeatParams) (s : BeatState) :
       rotateBy_eq_self_iff.mp hb⟩
   · rintro ⟨ha, hb⟩
     apply state_ext
-    · change rotateBy (turnA p) s.a = s.a
+    · show rotateBy (turnA p) s.a = s.a
       exact rotateBy_eq_self_iff.mpr ha
-    · change rotateBy (turnB p) s.b = s.b
+    · show rotateBy (turnB p) s.b = s.b
       exact rotateBy_eq_self_iff.mpr hb
 
 /-- With positive widths and positive step duration, both
@@ -443,17 +440,12 @@ theorem step_fixed_eq_zero {p : BeatParams} (hA : 0 < p.sigmaA)
     grind
   have hiff := (step_fixed_iff p s).mp h
   apply state_ext
-  · change s.a = zeroPhasor
+  · show s.a = zeroPhasor
     rcases hiff.1 with h0 | h0
     · exact absurd h0 htA
     · exact h0
-  · change s.b = zeroPhasor
+  · show s.b = zeroPhasor
     rcases hiff.2 with h0 | h0
     · exact absurd h0 htB
     · exact h0
 
-end
-
-end DensitySigmaBeat
-
-end LeanPool

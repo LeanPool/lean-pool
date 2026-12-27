@@ -1,6 +1,5 @@
 /-
-Copyright (c) 2026 Joe Bolle. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -29,9 +28,7 @@ power accounting), because there is no fitted parameter to
 adjust: the widths and step duration are declared inputs and
 every threshold is read off them exactly. -/
 
-namespace LeanPool
-
-namespace DensitySigmaBeat
+namespace LeanPool.DensitySigmaBeat
 
 public section
 
@@ -175,10 +172,11 @@ theorem concrete_witness :
       = ⟨4 / 5, 3 / 5⟩ := by
     rw [relative_evolve_rotation hA hB,
       beatTurn_concrete_third.1]
-    change rotateBy (1 / 3) (relative ⟨⟨1, 0⟩, ⟨1, 0⟩⟩) = _
+    show rotateBy (1 / 3) (relative ⟨⟨1, 0⟩, ⟨1, 0⟩⟩) = _
     have hrel0 : relative (⟨⟨1, 0⟩, ⟨1, 0⟩⟩ : BeatState)
         = ⟨1, 0⟩ := by
       apply phasor_ext <;> simp [relative, mulPhasor, conjPhasor]
+        <;> grind
     rw [hrel0]
     apply phasor_ext <;>
       simp [rotateBy, mulPhasor, unitTurn, cosTurn, sinTurn] <;>
@@ -233,8 +231,3 @@ theorem capstone_density_sigma_beat {p : BeatParams}
     hpowers.2.1, hpowers.2.2.1, hbeat, ⟨s', hrel, hin⟩,
     hthreshold, beatTurn_concrete_quarter⟩
 
-end
-
-end DensitySigmaBeat
-
-end LeanPool
