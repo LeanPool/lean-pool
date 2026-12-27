@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -9,16 +10,11 @@ public import LeanPool.LatticeTransport.Dispersion
 
 /-! # Falsification and capstone
 
-Candidate model only. Claims only what Lean proves.
-
-Each headline result is stated as a kill criterion: an observation that
-would refute the model, the support assumption, or the stable-coupling
-claim, with no wiggle room. A signal beyond the cone, an energy jump not
-equal to the boundary flux, a squared group velocity above one in the band,
-or a positive discriminant inside the band each kill a named part of the
-claim. The coupling itself is identified by the front amplitude, so it
-cannot be retuned after the fact to absorb a failure. Credit fences are in
-`Basic`. -/
+These contrapositives describe which model hypotheses are contradicted by
+a violation of the support, energy balance, rational-expression or abstract
+discriminant bounds. The sharp front identifies the coupling in the
+stipulated spike experiment.
+-/
 
 namespace LeanPool.LatticeTransport
 
@@ -110,12 +106,10 @@ theorem falsification_kill_criteria {c : Rat}
         κ hκ0 hκ4
       grind
 
-/-- Main: capstone. For a stable coupling the model has finite speed one with
-sharp front, exact segment energy balance with nonnegative energy, squared
-group velocity at most `c`, and oscillatory band; outside the stable range
-the checkerboard grows by an explicit factor. Candidate only: whether a
-physical lattice realizes this update, and at what coupling, remains open
-and is exactly what the kill criteria test. -/
+/-- Finite speed, exact energy balance, and the nonnegative-energy and
+nonpositive-discriminant bounds on `[0,1]`. Outside this range the supplied
+coupling admits one growing checkerboard solution. A nonzero coupling
+gives a sharp front. -/
 theorem capstone_lattice_transport {c : Rat}
     {u : Nat → Nat → Rat} (hu : Sol c u)
     {a b : Nat}
@@ -134,10 +128,7 @@ theorem capstone_lattice_transport {c : Rat}
                 disc c κ ≤ 0)
             ∧ (∀ A : Rat, 0 < c → 0 ≤ A → A < 1 →
                 groupVelSq c A ≤ c))
-      ∧ ((c < 0 ∨ 1 < c) →
-          ∃ r : Rat, 1 < r
-            ∧ ∀ t, r ^ t
-                ≤ genSeq (r + 1) 1 1 (t + 1))
+      ∧ ((c < 0 ∨ 1 < c) → CheckerboardGrowth c)
       ∧ (c ≠ 0 → ∀ t,
           evolve c (fun _ => 0) (deltaAt 0) (t + 1) t
             = c ^ t
@@ -155,10 +146,7 @@ theorem capstone_lattice_transport {c : Rat}
     intro A hc0 hA0 hA1
     exact (group_velocity_bound hc0 hstable.2 hA0
       hA1).2.1
-  · intro hc
-    obtain ⟨r, hr, hpow, -⟩ :=
-      checkerboard_growth_outside hc
-    exact ⟨r, hr, hpow⟩
+  · exact checkerboard_amplitude_growth
   · intro hc t
     exact ⟨(front_sharp hc t).1,
       (front_sharp hc t).2.1⟩

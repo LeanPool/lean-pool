@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -9,18 +10,11 @@ public import LeanPool.LatticeTransport.Propagation
 
 /-! # Energy of a finite segment and its flux
 
-Candidate model only. Claims only what Lean proves.
-
-For a segment of `N` sites the leapfrog energy is kinetic energy of the
-signed velocity plus a cross-time bond term. It is not conserved on a finite
-segment in general: it changes by exactly two boundary flux terms, one at
-the mirror origin and one at the right edge. That identity, its zero-flux
-conservation corollaries, and positivity of the energy exactly in the stable
-coupling range are proved here. No infinite sum is used anywhere.
-
-Distinct from BounceInterface lattice flux at an interface and from
-StringModes mode energy: this is segment energy balance for the transport
-update. Credit fences are in `Basic`. -/
+For a segment of `N` sites the leapfrog energy combines a sum of squared
+velocities with cross-time bond products. Its change equals two signed
+flux terms, one at each edge. For `0 ≤ c ≤ 1`, the energy is nonnegative
+and controls the sum of the squared velocities at the two endpoints.
+-/
 
 namespace LeanPool.LatticeTransport
 
@@ -444,10 +438,8 @@ theorem energy_ge_endpoints {c : Rat}
     rw [hgoal, hstep]
     grind
 
-/-- Main: segment energy is nonnegative in the stable range `0 ≤ c ≤ 1`, and in
-fact bounds the endpoint signed velocities. Outside that range positivity
-fails; `Dispersion` proves the matching growth. The energy is a genuine
-Lyapunov quantity exactly where the update is stable. -/
+/-- For `0 ≤ c ≤ 1`, segment energy is nonnegative and bounds one quarter
+of the sum of the squares of the endpoint velocities. -/
 theorem energy_nonneg_stable {c : Rat}
     (hc0 : 0 ≤ c) (hc1 : c ≤ 1)
     (u : Nat → Nat → Rat) (t N : Nat) (hN : 1 ≤ N) :

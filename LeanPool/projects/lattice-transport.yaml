@@ -1,35 +1,30 @@
 slug: lattice-transport
 
-title: "Lattice transport: finite propagation speed, domain of dependence, energy flux, dispersion and stability threshold for a discrete wave equation on Nat sites"
+title: "Lattice transport on the half-line: sharp propagation, energy flux, and checkerboard growth"
 
 summary: >-
-  Exact rational formalization of a specified discrete wave equation on
-  the half-line of Nat sites with mirror boundary at the origin and
-  declared coupling c: u(t+2) = 2u(t+1) - u(t) + c*(neighbours - 2u(t+1)).
-  Existence by explicit update and uniqueness from initial fields,
-  superposition and step reversibility, finite propagation speed by
-  two-step induction (support expands at most one site per step),
-  domain of dependence on the cone |y-x|<=t, a sharp spike front of
-  amplitude c^t, and no superluminal signal. Finite-segment leapfrog
-  energy changes by exactly two signed boundary flux terms, is
-  conserved under zero flux or support strictly inside the segment,
-  and is nonnegative exactly in the stable range by a per-bond square
-  decomposition. Dispersion is algebraic in squared quantities:
-  spatial symbol 2-z-1/z, discriminant c*kappa*(c*kappa-4), squared
-  group velocity c(1-A)/(1-cA) at most c and at most 1, stability for
-  every band symbol kappa in [0,4] iff 0<=c<=1, and explicit
-  checkerboard growth by factor 4c-3 or 1-4c outside that range.
-  Distinct from StringModes (spectrum) and BounceInterface
-  (interface reflection): this is propagation, causality, and energy
-  flux of the transport update. C19 lattice foundation is Greg D.
-  Partin's construction, credited distinctly; Partin is not a
-  coauthor and no derivation from C19 dynamics is claimed. Candidate
-  model only; whether a physical lattice realizes the update, and at
-  what coupling, remains open.
+  Exact rational solutions of a discrete wave equation on the half-line
+  with mirror boundary and declared coupling c. Initial fields give a
+  unique solution, with support advancing at most one site per step and
+  a spike front attaining that speed for c nonzero. The change in
+  finite-segment leapfrog energy equals two signed boundary flux terms.
+  For 0 <= c <= 1 the energy is nonnegative and bounds a weighted sum
+  of squared endpoint velocities. The temporal discriminant is
+  nonpositive for every abstract symbol in [0,4] exactly for 0 <= c <= 1.
+  Nonzero rational spatial factors give symbols outside (0,4), while
+  constant-in-space affine-in-time solutions illustrate the distinction
+  between the discriminant test and boundedness. The rational expression
+  c(1-A)/(1-cA) is positive and at most c and one for 0 < c <= 1 and
+  0 <= A < 1. Outside the discriminant range, one checkerboard solution
+  at the supplied coupling has an exponential lower bound at every
+  site and time. The model draws context from Bolle's paper and Partin's
+  C19 lattice construction.
 
 branch: mathematical physics
 
-entry_module: LeanPool.LatticeTransport.Imports
+entry_module: LeanPool.LatticeTransport
+
+license: Apache-2.0
 
 authors:
   - Joe Bolle
@@ -40,7 +35,8 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/4e1986a23aee798fc899ced5b11ee047e4c9ecc9/LeanPool/LatticeTransport
+  commit: 4e1986a23aee798fc899ced5b11ee047e4c9ecc9
   github_repo: malahydeal/lean-pool
   license: Apache-2.0
 
@@ -49,15 +45,10 @@ status: verified
 provenance: mix
 
 provenance_evidence: >-
-  Original Lean formalization by Joe Bolle with Kai (AI);
-  Joe Bolle directed the research, selected the model, and
-  is responsible for the submission. This Apache-2.0 Lean
-  source is distinct from the CC BY 4.0 Zenodo background
-  record 10.5281/zenodo.24525538 (main paper) by Joseph
-  Bolle, cited in formalization.yaml. The C19 lattice
-  foundation is Greg D. Partin's work, credited distinctly
-  there and in the module docs; Partin is not a coauthor
-  of this project.
+  Original Lean formalization by Joe Bolle with Kai (AI).
+  Joe Bolle directed the research, selected the model, and is responsible
+  for the submission. The submitted Apache-2.0 code is linked above.
+  Bolle's CC BY 4.0 paper and Partin's MIT-licensed C19Core are background.
 
 main_declarations:
   - LeanPool.LatticeTransport.evolve_is_solution
@@ -73,7 +64,7 @@ main_declarations:
   - LeanPool.LatticeTransport.dispersion_relation
   - LeanPool.LatticeTransport.group_velocity_bound
   - LeanPool.LatticeTransport.stability_threshold
-  - LeanPool.LatticeTransport.checkerboard_growth_outside
+  - LeanPool.LatticeTransport.checkerboard_amplitude_growth
   - LeanPool.LatticeTransport.falsification_kill_criteria
   - LeanPool.LatticeTransport.capstone_lattice_transport
 
@@ -107,35 +98,26 @@ main_results:
       Zero flux, flat edges, or support strictly inside the segment each give exact energy conservation for the step.
   - declaration: LeanPool.LatticeTransport.energy_nonneg_stable
     informal: >-
-      Segment energy is nonnegative for 0<=c<=1 and bounds endpoint signed velocities, via a per-bond square decomposition.
+      For 0 <= c <= 1 the segment energy bounds one quarter of the sum of the squared endpoint velocities, via a per-bond square decomposition.
   - declaration: LeanPool.LatticeTransport.dispersion_relation
     informal: >-
-      Spatial symbol values at z=1 and z=-1, symbol formula, discriminant factorization c*kappa*(c*kappa-4), sign condition, no real temporal root inside the band.
+      The symbol takes values 0 and 4 at z = 1 and z = -1. Nonzero rational factors do not realize symbols in (0,4). A negative discriminant rules out a rational temporal root.
   - declaration: LeanPool.LatticeTransport.group_velocity_bound
     informal: >-
-      Squared group velocity c(1-A)/(1-cA) is positive, at most c, at most 1, and equals c at A=0 in the stable range.
+      For 0 < c <= 1 and 0 <= A < 1, the rational expression c(1-A)/(1-cA) is positive, at most c and one, and equals c at A = 0.
   - declaration: LeanPool.LatticeTransport.stability_threshold
     informal: >-
-      Every band symbol kappa in [0,4] has nonpositive discriminant iff 0<=c<=1; checkerboard kappa=4 forces the bound.
-  - declaration: LeanPool.LatticeTransport.checkerboard_growth_outside
+      Every abstract symbol kappa in [0,4] has nonpositive discriminant iff 0 <= c <= 1. The checkerboard symbol kappa = 4 forces both bounds.
+  - declaration: LeanPool.LatticeTransport.checkerboard_amplitude_growth
     informal: >-
-      Outside [0,1] the checkerboard mode grows by explicit factor 4c-3 (c>1) or 1-4c (c<0), amplitude at least r^t.
+      For the supplied coupling outside [0,1], one exact checkerboard solution has squared magnitude at least (r^t)^2 at every site and time t+1, with r > 1. The proof uses r = 4c-3 for c > 1 and r = 1-4c for c < 0.
   - declaration: LeanPool.LatticeTransport.falsification_kill_criteria
     informal: >-
-      Contrapositive kill criteria: signal beyond cone, energy jump unequal to flux, squared group velocity above 1, or positive discriminant in band each refute a named claim.
+      The contrapositives give criteria using support, energy balance, values of the rational expression, and the discriminant on the abstract band.
   - declaration: LeanPool.LatticeTransport.capstone_lattice_transport
     informal: >-
-      Capstone combining finite speed, energy balance, stable-range positivity and group-velocity bound, growth outside, and sharp front. Candidate only.
+      Finite speed, exact energy balance and the nonnegative-energy and nonpositive-discriminant bounds on [0,1], with an exact growing checkerboard solution outside [0,1] and a sharp front for nonzero coupling.
 
-# Overlap note: StringModes treats the spectrum of string modes and
-# BounceInterface the sharp-interface reflection law; this project
-# re-proves none of their mains and contains no mode spectrum,
-# reflection coefficient, or impedance ratio. Its subject is
-# propagation, causality, and energy flux of the discrete transport
-# update. Credits: C19 foundation Greg D. Partin (c19-core,
-# Apache-2.0); background record Joseph Bolle, Zenodo
-# 10.5281/zenodo.24525538, CC BY 4.0, distinct from this Apache-2.0
-# Lean source.
 tags:
   - mathematical-physics
   - lattice

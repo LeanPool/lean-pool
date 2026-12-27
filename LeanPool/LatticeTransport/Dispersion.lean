@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -7,22 +8,19 @@ module
 
 public import LeanPool.LatticeTransport.Energy
 
-/-! # Dispersion, group velocity, stability threshold
+/-! # Rational dispersion identities and checkerboard growth
 
-Candidate model only. Claims only what Lean proves.
+The interior substitution with nonzero rational spatial factor `z` gives the
+symbol `2 - z - 1 / z`. Such a symbol lies outside the open interval `(0, 4)`.
+The abstract test over `κ ∈ [0, 4]` concerns the sign of the temporal
+discriminant. It does not give boundedness of every recurrence solution:
+spatially constant affine-in-time solutions exist at every coupling.
 
-Plane waves are treated algebraically, in squared quantities, over `Rat`: no
-sine, cosine, or square root is formalized. The spatial symbol is `κ = 2 - z
-- 1/z` for a spatial factor `z`; the temporal factor obeys `r^2 - (2 - cκ) r
-+ 1 = 0` with discriminant `(2 - cκ)^2 - 4 = cκ (cκ - 4)`. Writing `A =
-sin^2(k/2)` in `[0, 1]` as a declared algebraic variable, `sin^2(ω/2) = c *
-A` and the group velocity squared is `c (1-A) / (1-cA)`.
-
-The threshold is exact: oscillatory (non-growing) temporal factors for every
-`κ ∈ [0, 4]` iff `0 ≤ c ≤ 1`, matching energy positivity, and outside that
-range the checkerboard mode grows by an explicit factor each step. This is
-dispersion of the transport update, distinct from StringModes spectrum and
-from any interface reflection law. Credit fences are in `Basic`. -/
+The rational expression `c * (1 - A) / (1 - c * A)` is studied on
+`0 < c ≤ 1` and `0 ≤ A < 1`. No dispersion derivative is used.
+Outside the discriminant range a fixed checkerboard solution has an
+exponentially growing magnitude at every site.
+-/
 
 namespace LeanPool.LatticeTransport
 
@@ -36,12 +34,10 @@ sin^2(k/2) ∈ [0, 4]`; here it is exact rational algebra. -/
 /-- Temporal discriminant at symbol `κ`. -/ @[expose] def disc (c κ : Rat) : Rat
 := (2 - c * κ) * (2 - c * κ) - 4
 
-/-- `sin^2(ω/2)` as algebraic quantity: `c * A` where `A = sin^2(k/2)` is
-the declared variable. -/
+/-- Rational frequency parameter `c * A` for the independent variable `A`. -/
 @[expose] def freqSinSq (c A : Rat) : Rat := c * A
 
-/-- Group velocity squared, algebraic form `c (1-A) / (1-cA)`. Carried squared
-throughout; no square root is taken. -/
+/-- Rational expression `c (1-A) / (1-cA)` for an algebraic parameter `A`. -/
 @[expose] def groupVelSq (c A : Rat) : Rat :=
   c * (1 - A) / (1 - c * A)
 
@@ -111,8 +107,7 @@ theorem disc_nonpos_iff (c κ : Rat) :
   · intro ⟨h1, h2⟩
     exact mul_nonpos_of_nonneg_of_nonpos h1 (by grind)
 
-/-- No real temporal factor when the discriminant is negative: the factor is
-genuinely oscillatory, by completing the square. -/
+/-- A negative discriminant rules out rational temporal roots by completing the square. -/
 theorem no_real_root_of_disc_neg {c κ r : Rat}
     (h : disc c κ < 0) :
     r * r - (2 - c * κ) * r + 1 ≠ 0 := by
@@ -139,8 +134,8 @@ theorem temporal_root_product {c κ r s : Rat}
   constructor <;> grind
 
 /-- Interior plane-wave equation: at interior sites the mode `r^t z^x` satisfies
-the update iff the residual vanishes (for `r, z ≠ 0`). At the mirror
-boundary only `z = ±1` modes are exact; that fence is stated, not hidden. -/
+the update iff the residual vanishes (for `r, z ≠ 0`). The constant and
+checkerboard solutions that obey the mirror boundary are treated separately. -/
 theorem interior_mode_equation {c r z : Rat}
     (hr : r ≠ 0) (hz : z ≠ 0) (t x : Nat) :
     (r ^ (t + 2) * z ^ (x + 1)
@@ -176,9 +171,26 @@ theorem interior_mode_equation {c r z : Rat}
   · intro h
     grind
 
-/-- Main: dispersion relation, packaged. Symbol values at the two exact boundary
-modes, symbol formula, discriminant factorization and sign condition, no
-real temporal root inside the band, and reciprocal-root pairing. -/
+/-- The symbol of a nonzero rational spatial factor misses the open band. -/
+theorem spatialSymbol_outside_open_band {z : Rat} (hz : z ≠ 0) :
+    spatialSymbol z ≤ 0 ∨ 4 ≤ spatialSymbol z := by
+  by_cases hpos : 0 < z
+  · left
+    rw [spatialSymbol_eq hz]
+    have hinv := Rat.le_of_lt (Rat.inv_pos.mpr hpos)
+    have h := Rat.mul_nonneg (sq_nonneg (z - 1)) hinv
+    grind [Rat.div_def]
+  · right
+    have hformula : spatialSymbol z - 4 = ((z + 1) * (z + 1)) / (-z) := by
+      unfold spatialSymbol
+      grind
+    have hneg : 0 < -z := by grind
+    have hinv := Rat.le_of_lt (Rat.inv_pos.mpr hneg)
+    have h := Rat.mul_nonneg (sq_nonneg (z + 1)) hinv
+    grind [Rat.div_def]
+
+/-- The symbol formula and boundary values, discriminant tests, and bounds
+on the possible rational spatial symbols. -/
 theorem dispersion_relation (c : Rat) :
     spatialSymbol 1 = 0
       ∧ spatialSymbol (-1) = 4
@@ -189,14 +201,16 @@ theorem dispersion_relation (c : Rat) :
       ∧ (∀ κ : Rat, disc c κ ≤ 0
           ↔ 0 ≤ c * κ ∧ c * κ ≤ 4)
       ∧ (∀ κ r : Rat, disc c κ < 0 →
-          r * r - (2 - c * κ) * r + 1 ≠ 0) := by
+          r * r - (2 - c * κ) * r + 1 ≠ 0)
+      ∧ (∀ z : Rat, z ≠ 0 → spatialSymbol z ≤ 0 ∨ 4 ≤ spatialSymbol z) := by
   refine ⟨spatialSymbol_one, spatialSymbol_neg_one,
     fun z hz => spatialSymbol_eq hz,
     fun κ => disc_eq c κ,
     fun κ => disc_nonpos_iff c κ,
-    fun κ r h => no_real_root_of_disc_neg h⟩
+    fun κ r h => no_real_root_of_disc_neg h,
+    fun _ hz => spatialSymbol_outside_open_band hz⟩
 
-/-! ## Frequency band and group velocity -/
+/-! ## Rational frequency and velocity expressions -/
 theorem freqSinSq_mem {c A : Rat}
     (hc0 : 0 ≤ c) (hc1 : c ≤ 1)
     (hA0 : 0 ≤ A) (hA1 : A ≤ 1) :
@@ -247,10 +261,8 @@ theorem denom_pos {c A : Rat}
             (show (0:Rat) < A by grind)
         grind
 
-/-- Main: group velocity squared bound. In the stable range the squared
-group velocity is at most the coupling, hence at most one site per step
-squared: long waves move fastest, at squared speed `c`, and no wave packet
-outruns the front. -/
+/-- For `0 < c ≤ 1` and `0 ≤ A < 1`, the rational expression is positive
+and bounded by `c` and by one. At `A = 0` it equals `c`. -/
 theorem group_velocity_bound {c A : Rat}
     (hc0 : 0 < c) (hc1 : c ≤ 1)
     (hA0 : 0 ≤ A) (hA1 : A < 1) :
@@ -340,10 +352,8 @@ theorem groupVelSq_anti {c A B : Rat}
   grind
 
 /-! ## Stability threshold and growth outside -/
-/-- Main: stability threshold. Every symbol in the band `[0, 4]` is
-oscillatory or marginal (discriminant nonpositive) iff `0 ≤ c ≤ 1`. The
-checkerboard symbol `κ = 4` alone forces the upper bound; no smaller symbol
-can rescue a coupling above one. -/
+/-- Nonpositive discriminant on the whole abstract band `[0, 4]` is equivalent
+to `0 ≤ c ≤ 1`. The test at `κ = 4` forces both bounds. -/
 theorem stability_threshold (c : Rat) :
     (∀ κ : Rat, 0 ≤ κ → κ ≤ 4 → disc c κ ≤ 0)
       ↔ 0 ≤ c ∧ c ≤ 1 := by
@@ -466,37 +476,73 @@ theorem checkerboard_amplitude_gt {c : Rat}
     rw [halt, alt_succ]
     grind
 
-/-- Main: outside the stable range the checkerboard mode grows without bound, by
-an explicit factor: `4c - 3 > 1` for `c > 1` (alternating sign) and `1 - 4c
-> 1` for `c < 0`. Amplitude at time `t + 1` is at least the factor to the
-`t`. This is the matching instability to energy positivity. -/
-theorem checkerboard_growth_outside {c : Rat}
-    (hc : c < 0 ∨ 1 < c) :
-    ∃ r : Rat, 1 < r
-      ∧ (∀ t, r ^ t
-          ≤ genSeq (r + 1) 1 1 (t + 1))
-      ∧ (∀ t, ∃ s : Rat, (s = 1 ∨ s = -1)
-          ∧ (genSeq (2 - 4 * c) 1 s (t + 1)
-              = alt (t + 1)
-                * genSeq (r + 1) 1 1 (t + 1)
-            ∨ genSeq (2 - 4 * c) 1 s (t + 1)
-              = genSeq (r + 1) 1 1 (t + 1))) := by
+/-- For a coupling outside `[0, 1]`, the growth factor and initial sign can
+be chosen independently of time. -/
+theorem checkerboard_growth_uniform {c : Rat} (hc : c < 0 ∨ 1 < c) :
+    ∃ r s : Rat, 1 < r ∧ (s = 1 ∨ s = -1)
+      ∧ (∀ t, r ^ t ≤ genSeq (r + 1) 1 1 (t + 1))
+      ∧ ∀ t, genSeq (2 - 4 * c) 1 s (t + 1) =
+          alt (t + 1) * genSeq (r + 1) 1 1 (t + 1)
+          ∨ genSeq (2 - 4 * c) 1 s (t + 1) = genSeq (r + 1) 1 1 (t + 1) := by
   cases hc with
   | inl hc =>
-    refine ⟨1 - 4 * c, by grind,
-      genSeq_growth_pow (by grind), ?_⟩
+    refine ⟨1 - 4 * c, 1, by grind, Or.inl rfl, genSeq_growth_pow (by grind), ?_⟩
     intro t
-    refine ⟨1, Or.inl rfl, Or.inr ?_⟩
+    right
     have hcoef : (1 - 4 * c) + 1 = 2 - 4 * c := by grind
     rw [hcoef]
   | inr hc =>
-    refine ⟨4 * c - 3, by grind,
-      genSeq_growth_pow (by grind), ?_⟩
+    refine ⟨4 * c - 3, -1, by grind, Or.inr rfl, genSeq_growth_pow (by grind), ?_⟩
     intro t
-    refine ⟨-1, Or.inr rfl, Or.inl ?_⟩
+    left
     have hcoef : (4 * c - 3) + 1 = 4 * c - 2 := by grind
     rw [hcoef]
     exact checkerboard_amplitude_gt hc (t + 1)
+
+/-- Pointwise form of the checkerboard growth comparison. -/
+theorem checkerboard_growth_outside {c : Rat}
+    (hc : c < 0 ∨ 1 < c) :
+    ∃ r : Rat, 1 < r
+      ∧ (∀ t, r ^ t ≤ genSeq (r + 1) 1 1 (t + 1))
+      ∧ (∀ t, ∃ s : Rat, (s = 1 ∨ s = -1)
+          ∧ (genSeq (2 - 4 * c) 1 s (t + 1)
+              = alt (t + 1) * genSeq (r + 1) 1 1 (t + 1)
+            ∨ genSeq (2 - 4 * c) 1 s (t + 1)
+              = genSeq (r + 1) 1 1 (t + 1))) := by
+  obtain ⟨r, s, hr, hs, hpow, hcompare⟩ := checkerboard_growth_uniform hc
+  exact ⟨r, hr, hpow, fun t => ⟨s, hs, hcompare t⟩⟩
+
+/-- A single exact checkerboard solution for coupling `c` whose squared
+amplitude at time `t + 1` is at least `(r ^ t) ^ 2` at every site. -/
+@[expose] def CheckerboardGrowth (c : Rat) : Prop :=
+  ∃ r s : Rat, 1 < r ∧ (s = 1 ∨ s = -1)
+    ∧ Sol c (fun t x => genSeq (2 - 4 * c) 1 s t * alt x)
+    ∧ (∀ t, r ^ t ≤ genSeq (r + 1) 1 1 (t + 1))
+    ∧ ∀ t x, (r ^ t) ^ 2 ≤ (genSeq (2 - 4 * c) 1 s (t + 1) * alt x) ^ 2
+
+private theorem square_mul_alt (a : Rat) (x : Nat) :
+    (a * alt x) ^ 2 = a ^ 2 := by
+  have h := alt_sq x
+  grind [pow_succ_eq]
+
+/-- The supplied coupling determines a checkerboard solution with uniform
+growth factor `1 - 4c` for `c < 0` or `4c - 3` for `1 < c`. -/
+theorem checkerboard_amplitude_growth {c : Rat} (hc : c < 0 ∨ 1 < c) :
+    CheckerboardGrowth c := by
+  obtain ⟨r, s, hr, hs, hpow, hcompare⟩ := checkerboard_growth_uniform hc
+  refine ⟨r, s, hr, hs, sol_checkerboard c s, hpow, ?_⟩
+  intro t x
+  rw [square_mul_alt]
+  have hrpow : 0 ≤ r ^ t := Rat.pow_nonneg (by grind)
+  have hsquare := mul_le_mul_of_nonneg_both hrpow (hpow t) hrpow (hpow t)
+  have hbound : (r ^ t) ^ 2 ≤ (genSeq (r + 1) 1 1 (t + 1)) ^ 2 := by
+    grind [pow_succ_eq]
+  rcases hcompare t with h | h
+  · rw [h, Rat.mul_comm, square_mul_alt]
+    exact hbound
+  · rw [h]
+    exact hbound
+
 end
 
 end LeanPool.LatticeTransport

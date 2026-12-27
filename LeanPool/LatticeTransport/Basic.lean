@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -25,8 +26,8 @@ field exact modes, and it is stated here rather than hidden.
 Background: Joseph Bolle, main paper, Zenodo DOI 10.5281/zenodo.24525538 (CC
 BY 4.0 background record, distinct from this Apache-2.0 Lean source by Joe
 Bolle with Kai). The lattice foundation context is Greg D. Partin's C19
-construction (c19-core), credited distinctly; Partin is not a coauthor, and
-no derivation of this transport equation from C19 dynamics is claimed.
+construction, published upstream as MIT-licensed C19Core. The Lean Pool
+port is recorded separately in the manifest.
 Whether a physical lattice realizes this equation, and with what coupling,
 is not proved here; `c` is a declared parameter.
 
@@ -34,7 +35,7 @@ Overlap fence. StringModes treats the spectrum of modes of a string;
 BounceInterface treats a sharp-interface reflection law. This project proves
 neither: its subject is propagation and causality (finite speed, domain of
 dependence, sharp front), energy flux across a finite segment, and the
-dispersion and stability threshold of the update itself. No reflection
+algebraic discriminant criterion and growth of the checkerboard solution. No reflection
 coefficient, impedance ratio, or mode spectrum appears here.
 
 All arithmetic is exact over `Rat`; no floating point and no Mathlib. Signed
@@ -422,7 +423,7 @@ theorem genSeq_succ_succ (k a0 a1 : Rat) (t : Nat) :
         - genSeq k a0 a1 t := rfl
 
 /-- Checkerboard mode: amplitude `genSeq (2-4c) 1 s` times `alt x` is an exact
-solution. This is the band-edge mode whose growth decides stability. -/
+solution, with spatial symbol at the endpoint of the abstract band. -/
 theorem sol_checkerboard (c s : Rat) :
     Sol c (fun t x => genSeq (2 - 4 * c) 1 s t * alt x) := by
   intro t x

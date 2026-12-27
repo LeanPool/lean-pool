@@ -1,39 +1,40 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
-
 module
-
-meta import LeanPoolLinters.Challenge
 
 public import LeanPool.LatticeTransport.Basic
 public import LeanPool.LatticeTransport.Dispersion
 public import LeanPool.LatticeTransport.Energy
 public import LeanPool.LatticeTransport.Falsification
 public import LeanPool.LatticeTransport.Propagation
+meta import LeanPoolLinters.Challenge
 
-namespace LeanPool.LatticeTransport
+open LeanPool.LatticeTransport
 
 challenge_pair
 
-theorem evolve_is_solution_challenge :
+public theorem evolve_is_solution_challenge :
     ∀ (c : Rat)
     (u0 u1 : Nat → Rat),
     (∀ x, evolve c u0 u1 0 x = u0 x)
       ∧ (∀ x, evolve c u0 u1 1 x = u1 x)
-      ∧ Sol c (evolve c u0 u1) := sorry
+      ∧ Sol c (evolve c u0 u1) :=
+  sorry
 
-theorem solution_unique_challenge :
+public theorem solution_unique_challenge :
     ∀ {c : Rat}
     {u v : Nat → Nat → Rat}
     (_hu : Sol c u) (_hv : Sol c v)
     (_h0 : ∀ x, u 0 x = v 0 x)
     (_h1 : ∀ x, u 1 x = v 1 x),
-    ∀ t x, u t x = v t x := sorry
+    ∀ t x, u t x = v t x :=
+  sorry
 
-theorem superposition_reversal_challenge :
+public theorem superposition_reversal_challenge :
     ∀ {c : Rat}
     {u v : Nat → Nat → Rat}
     (_hu : Sol c u) (_hv : Sol c v) (k : Rat),
@@ -41,9 +42,10 @@ theorem superposition_reversal_challenge :
       ∧ Sol c (fun t x => k * u t x)
       ∧ Sol c (fun t x => u t x - v t x)
       ∧ ∀ t x, u t x = 2 * u (t + 1) x
-          + c * lap (u (t + 1)) x - u (t + 2) x := sorry
+          + c * lap (u (t + 1)) x - u (t + 2) x :=
+  sorry
 
-theorem finite_speed_challenge :
+public theorem finite_speed_challenge :
     ∀ {c : Rat}
     {u : Nat → Nat → Rat} (_hu : Sol c u) {a b : Nat}
     (_h0r : SupportedRight (u 0) b)
@@ -51,16 +53,18 @@ theorem finite_speed_challenge :
     (_h0l : SupportedLeft (u 0) a)
     (_h1l : SupportedLeft (u 1) a),
     ∀ t x, (b + t < x → u t x = 0)
-      ∧ (x + t < a → u t x = 0) := sorry
+      ∧ (x + t < a → u t x = 0) :=
+  sorry
 
-theorem domain_of_dependence_challenge :
+public theorem domain_of_dependence_challenge :
     ∀ {c : Rat}
     {u v : Nat → Nat → Rat}
     (_hu : Sol c u) (_hv : Sol c v),
     ∀ t x, ConeAgree (u 0) (u 1) (v 0) (v 1) t x →
-      u t x = v t x := sorry
+      u t x = v t x :=
+  sorry
 
-theorem front_sharp_challenge :
+public theorem front_sharp_challenge :
     ∀ {c : Rat} (_hc : c ≠ 0),
     ∀ t, evolve c (fun _ => 0) (deltaAt 0) (t + 1)
         t = c ^ t
@@ -68,9 +72,10 @@ theorem front_sharp_challenge :
           t ≠ 0
       ∧ ∀ x, t < x →
           evolve c (fun _ => 0) (deltaAt 0) (t + 1) x
-            = 0 := sorry
+            = 0 :=
+  sorry
 
-theorem no_superluminal_signal_challenge :
+public theorem no_superluminal_signal_challenge :
     ∀ {c : Rat}
     {u v : Nat → Nat → Rat}
     (_hu : Sol c u) (_hv : Sol c v) {a b : Nat}
@@ -84,16 +89,18 @@ theorem no_superluminal_signal_challenge :
           x ≤ b + t ∧ a ≤ x + t)
       ∧ (∀ t x,
           ConeAgree (u 0) (u 1) (v 0) (v 1) t x →
-          u t x = v t x) := sorry
+          u t x = v t x) :=
+  sorry
 
-theorem energy_flux_identity_challenge :
+public theorem energy_flux_identity_challenge :
     ∀ {c : Rat}
     {u : Nat → Nat → Rat} (_hu : Sol c u)
     (t N : Nat) (_hN : 1 ≤ N),
     energy c u (t + 1) N - energy c u t N
-      = flux c u t N := sorry
+      = flux c u t N :=
+  sorry
 
-theorem energy_conserved_zero_flux_challenge :
+public theorem energy_conserved_zero_flux_challenge :
     ∀ {c : Rat}
     {u : Nat → Nat → Rat} (_hu : Sol c u)
     (t N : Nat) (_hN : 1 ≤ N),
@@ -108,9 +115,10 @@ theorem energy_conserved_zero_flux_challenge :
           SupportedLeft (u 0) a →
           SupportedLeft (u 1) a →
           t + 2 < a → b + t + 3 < N →
-          energy c u (t + 1) N = energy c u t N) := sorry
+          energy c u (t + 1) N = energy c u t N) :=
+  sorry
 
-theorem energy_nonneg_stable_challenge :
+public theorem energy_nonneg_stable_challenge :
     ∀ {c : Rat}
     (_hc0 : 0 ≤ c) (_hc1 : c ≤ 1)
     (u : Nat → Nat → Rat) (t N : Nat) (_hN : 1 ≤ N),
@@ -119,9 +127,10 @@ theorem energy_nonneg_stable_challenge :
             * (u (t + 1) 0 - u t 0)
           + (u (t + 1) (N - 1) - u t (N - 1))
             * (u (t + 1) (N - 1) - u t (N - 1)))
-        ≤ energy c u t N := sorry
+        ≤ energy c u t N :=
+  sorry
 
-theorem dispersion_relation_challenge :
+public theorem dispersion_relation_challenge :
     ∀ (c : Rat),
     spatialSymbol 1 = 0
       ∧ spatialSymbol (-1) = 4
@@ -132,36 +141,31 @@ theorem dispersion_relation_challenge :
       ∧ (∀ κ : Rat, disc c κ ≤ 0
           ↔ 0 ≤ c * κ ∧ c * κ ≤ 4)
       ∧ (∀ κ r : Rat, disc c κ < 0 →
-          r * r - (2 - c * κ) * r + 1 ≠ 0) := sorry
+          r * r - (2 - c * κ) * r + 1 ≠ 0)
+      ∧ (∀ z : Rat, z ≠ 0 → spatialSymbol z ≤ 0 ∨ 4 ≤ spatialSymbol z) :=
+  sorry
 
-theorem group_velocity_bound_challenge :
+public theorem group_velocity_bound_challenge :
     ∀ {c A : Rat}
     (_hc0 : 0 < c) (_hc1 : c ≤ 1)
     (_hA0 : 0 ≤ A) (_hA1 : A < 1),
     0 < groupVelSq c A
       ∧ groupVelSq c A ≤ c
       ∧ groupVelSq c A ≤ 1
-      ∧ groupVelSq c 0 = c := sorry
+      ∧ groupVelSq c 0 = c :=
+  sorry
 
-theorem stability_threshold_challenge :
+public theorem stability_threshold_challenge :
     ∀ (c : Rat),
     (∀ κ : Rat, 0 ≤ κ → κ ≤ 4 → disc c κ ≤ 0)
-      ↔ 0 ≤ c ∧ c ≤ 1 := sorry
+      ↔ 0 ≤ c ∧ c ≤ 1 :=
+  sorry
 
-theorem checkerboard_growth_outside_challenge :
-    ∀ {c : Rat}
-    (_hc : c < 0 ∨ 1 < c),
-    ∃ r : Rat, 1 < r
-      ∧ (∀ t, r ^ t
-          ≤ genSeq (r + 1) 1 1 (t + 1))
-      ∧ (∀ t, ∃ s : Rat, (s = 1 ∨ s = -1)
-          ∧ (genSeq (2 - 4 * c) 1 s (t + 1)
-              = alt (t + 1)
-                * genSeq (r + 1) 1 1 (t + 1)
-            ∨ genSeq (2 - 4 * c) 1 s (t + 1)
-              = genSeq (r + 1) 1 1 (t + 1))) := sorry
+public theorem checkerboard_amplitude_growth_challenge :
+    ∀ {c : Rat}, (c < 0 ∨ 1 < c) → CheckerboardGrowth c :=
+  sorry
 
-theorem falsification_kill_criteria_challenge :
+public theorem falsification_kill_criteria_challenge :
     ∀ {c : Rat}
     {u : Nat → Nat → Rat} {a b t x N : Nat}
     {A κ : Rat},
@@ -178,9 +182,10 @@ theorem falsification_kill_criteria_challenge :
       ∧ (0 ≤ A → A < 1 → 1 < groupVelSq c A →
           ¬(0 < c ∧ c ≤ 1))
       ∧ (0 ≤ κ → κ ≤ 4 → 0 < disc c κ →
-          c < 0 ∨ 1 < c) := sorry
+          c < 0 ∨ 1 < c) :=
+  sorry
 
-theorem capstone_lattice_transport_challenge :
+public theorem capstone_lattice_transport_challenge :
     ∀ {c : Rat}
     {u : Nat → Nat → Rat} (_hu : Sol c u)
     {a b : Nat}
@@ -199,14 +204,10 @@ theorem capstone_lattice_transport_challenge :
                 disc c κ ≤ 0)
             ∧ (∀ A : Rat, 0 < c → 0 ≤ A → A < 1 →
                 groupVelSq c A ≤ c))
-      ∧ ((c < 0 ∨ 1 < c) →
-          ∃ r : Rat, 1 < r
-            ∧ ∀ t, r ^ t
-                ≤ genSeq (r + 1) 1 1 (t + 1))
+      ∧ ((c < 0 ∨ 1 < c) → CheckerboardGrowth c)
       ∧ (c ≠ 0 → ∀ t,
           evolve c (fun _ => 0) (deltaAt 0) (t + 1) t
             = c ^ t
             ∧ evolve c (fun _ => 0) (deltaAt 0)
-                (t + 1) t ≠ 0) := sorry
-
-end LeanPool.LatticeTransport
+                (t + 1) t ≠ 0) :=
+  sorry

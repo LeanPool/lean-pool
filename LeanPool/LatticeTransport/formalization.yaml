@@ -3,55 +3,48 @@
 version: "v0.4"
 
 project:
-  name: "Lattice transport: finite propagation speed, domain of dependence, energy flux, dispersion and stability threshold for a discrete wave equation on Nat sites"
+  name: "Lattice transport on the half-line: sharp propagation, energy flux, and checkerboard growth"
   description: >-
-    Exact rational formalization of a specified discrete wave equation
-    on Nat sites with mirror boundary and declared coupling: existence
-    and uniqueness, finite propagation speed, domain of dependence,
-    sharp front, finite-segment energy flux identity and conservation,
-    energy positivity in the stable range, algebraic dispersion and
-    squared group-velocity bound, stability threshold 0<=c<=1,
-    checkerboard growth outside it, and falsification kill criteria.
+    Exact rational half-line transport with a mirror boundary, a sharp
+    propagation front, finite-segment energy flux, an abstract discriminant
+    criterion, and uniform checkerboard growth at the supplied coupling.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
-  - title: "Superfluid Bubble Universe main paper"
+  - title: "LatticeTransport original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/4e1986a23aee798fc899ced5b11ee047e4c9ecc9/LeanPool/LatticeTransport"
+    relationship: "other"
+    note: "Original submitted Lean source under Apache-2.0."
+  - title: "The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular Black Holes, and the Dark Sector"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
     type: "paper"
-    relationship: "formalizes"
+    relationship: "background"
     note: >-
-      Background record, CC BY 4.0, distinct from this Apache-2.0 Lean
-      source by Joe Bolle with Kai. Context for the candidate lattice
-      picture only; the transport equation, mirror boundary, and
-      coupling are declared model assumptions here, and no main-paper
-      claim is formalized.
-  - title: "c19-core"
+      CC BY 4.0. The record provides context. The rational recurrence,
+      half-line, mirror boundary and coupling are choices of this project.
+  - title: "C19Core"
     authors: ["Greg D. Partin"]
-    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
-    type: "paper"
-    relationship: "formalizes"
+    id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
+    relationship: "background"
     note: >-
-      C19 lattice foundation credited to Greg D. Partin, Apache-2.0,
-      distinct from this project; Partin is not a coauthor here, and
-      derivation of the transport equation from C19 dynamics is not
-      claimed.
+      MIT-licensed upstream C19 lattice construction. The Lean Pool port is
+      documented separately in https://github.com/LeanPool/lean-pool/blob/f717ebbe69276d699750e652fbe1a0227409b696/LeanPool/projects/c19-core.yaml.
+      The half-line recurrence is specified independently of C19Core.
 
 classification:
   msc2020: ["82B20", "35L05"]
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate
-    model only. The coupling c, mirror boundary, and half-line are
-    declared assumptions; whether a physical lattice realizes the
-    update and at what coupling remains open. Plane waves are treated
-    algebraically in squared quantities; no sine, cosine, or square
-    root is formalized, and interior modes are distinguished from the
-    exact boundary modes z=1 and z=-1. No mode spectrum or interface
-    reflection content: that is StringModes and BounceInterface.
+    Rational half-line transport with a stipulated coupling and mirror boundary.
+    Rational spatial-factor substitution is an algebraic identity and the
+    abstract discriminant condition on [0,4] is a separate result.
+    Energy is nonnegative and controls squared endpoint velocities on [0,1].
+    The checkerboard growth theorem supplies one solution at the given coupling.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -108,7 +101,7 @@ status:
       file: "LeanPool/LatticeTransport/Dispersion.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.LatticeTransport.checkerboard_growth_outside"
+    - declaration: "LeanPool.LatticeTransport.checkerboard_amplitude_growth"
       file: "LeanPool/LatticeTransport/Dispersion.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -135,17 +128,11 @@ automation:
 
 fidelity:
   divergences: >-
-    All physical inputs are declared model assumptions. Sites are Nat
-    with an even-reflection mirror boundary at the origin, chosen so
-    constant and checkerboard fields are exact modes; a different
-    boundary would change the boundary flux term and the exact modes.
-    Energy is the leapfrog cross-time segment energy, not a diagonal
-    sum of squares, and its flux terms are signed. Group velocity is
-    carried squared with A = sin^2(k/2) as a declared algebraic
-    variable in [0,1]. Overlap with StringModes (spectrum) and
-    BounceInterface (reflection): this project contains no mode
-    spectrum, reflection coefficient, or impedance ratio and
-    re-proves none of their mains.
+    The even-reflection boundary gives exact constant and checkerboard modes.
+    Energy fluxes carry their signs. The rational expression
+    c(1-A)/(1-cA) uses the independent parameter A; it is not identified with
+    a dispersion derivative here. The nonpositive-discriminant test alone
+    allows repeated roots and does not imply bounded recurrence solutions.
 
 review:
   status: "agent-reviewed"
@@ -154,5 +141,5 @@ review:
     with their exact binders and hypotheses. Submission differs from
     Challenge only in proof terms (single identifier versus sorry)
     and imports the core modules directly. Imports lists the root,
-    core modules, and Submission, excluding Challenge. Root module
-    is doc-only.
+    core modules, and Submission, excluding Challenge. The public entry
+    imports the implementation modules directly.

@@ -1,58 +1,34 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
 
+public import LeanPool.LatticeTransport.Basic
+public import LeanPool.LatticeTransport.Dispersion
+public import LeanPool.LatticeTransport.Energy
+public import LeanPool.LatticeTransport.Falsification
+public import LeanPool.LatticeTransport.Propagation
+
 /-!
-# LatticeTransport
+# Lattice transport on the half-line: sharp propagation, energy flux, and checkerboard growth
 
-Original Lean formalization by Joe Bolle with Kai,
-released under Apache-2.0 as in the file headers.
-Candidate model only. Claims only what Lean proves.
-
-One specified source model: the discrete wave
-equation on `Nat` sites over exact rationals,
-`u (t+2) x = 2 u (t+1) x - u t x
-  + c * (u (t+1) (x+1) + leftNb (u (t+1)) x
-         - 2 u (t+1) x)`,
-with mirror boundary `leftNb u 0 = u 1` at the
-origin and declared coupling `c`. This project
-proves existence and uniqueness of solutions,
-superposition and reversibility, finite propagation
-speed (support expands at most one site per step,
-by two-step induction), domain of dependence, a
-sharp spike front of amplitude `c ^ t`, no
-superluminal signal, exact finite-segment energy
-balance with two boundary flux terms, conservation
-under zero flux, energy positivity in the stable
-range, the algebraic dispersion relation and
-discriminant sign condition, a squared
-group-velocity bound `c (1-A) / (1-cA) ≤ c ≤ 1`,
-the stability threshold `0 ≤ c ≤ 1` for every band
-symbol, explicit checkerboard growth outside that
-range, falsification kill criteria, and a capstone.
-
-Overlap fence. StringModes treats the spectrum of
-string modes; BounceInterface treats a
-sharp-interface reflection law and its flux. This
-project re-proves none of their mains and contains
-no mode spectrum, reflection coefficient, or
-impedance ratio: its subject is propagation,
-causality, and energy flux of the transport update
-itself.
-
-Background record: Joseph Bolle, main paper,
-Zenodo DOI 10.5281/zenodo.24525538, CC BY 4.0,
-distinct from this Apache-2.0 Lean source. The C19
-lattice foundation is Greg D. Partin's construction
-(c19-core), credited distinctly; Partin is not a
-coauthor, and no derivation of this equation from
-C19 dynamics is claimed. Whether a physical lattice
-realizes the update, and at what coupling, remains
-open; the front amplitude identifies `c`, so it
-cannot be retuned to absorb a failure.
-
-Entry point: `LeanPool.LatticeTransport.Imports`.
+Source: url:https://github.com/malahydeal/lean-pool/tree/4e1986a23aee798fc899ced5b11ee047e4c9ecc9/LeanPool/LatticeTransport
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.LatticeTransport.evolve_is_solution`,
+  `LeanPool.LatticeTransport.solution_unique`, `LeanPool.LatticeTransport.superposition_reversal`,
+  `LeanPool.LatticeTransport.finite_speed`, `LeanPool.LatticeTransport.domain_of_dependence`,
+  `LeanPool.LatticeTransport.front_sharp`, `LeanPool.LatticeTransport.no_superluminal_signal`,
+  `LeanPool.LatticeTransport.energy_flux_identity`,
+  `LeanPool.LatticeTransport.energy_conserved_zero_flux`,
+  `LeanPool.LatticeTransport.energy_nonneg_stable`, `LeanPool.LatticeTransport.dispersion_relation`,
+  `LeanPool.LatticeTransport.group_velocity_bound`, `LeanPool.LatticeTransport.stability_threshold`,
+  `LeanPool.LatticeTransport.checkerboard_amplitude_growth`,
+  `LeanPool.LatticeTransport.falsification_kill_criteria`,
+  `LeanPool.LatticeTransport.capstone_lattice_transport`
+Tags: mathematical-physics, lattice, causality, falsification
+MSC: 82B20, 35L05
 -/
