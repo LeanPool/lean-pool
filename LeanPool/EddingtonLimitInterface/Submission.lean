@@ -380,3 +380,38 @@ public theorem physical_common_width_feasible_iff_challenge :
     (∃ sigma : Rat, 0 ≤ sigma ∧ ∀ i, (windows i).Fits lum k H sigma) ↔
       commonWidthLower windows lum k H ≤ commonWidthUpper windows lum k H :=
   physical_common_width_feasible_iff
+
+
+public theorem critOpacity_eq_iff_width_ratio_eq_challenge :
+    ∀ {lum k mass scale₁ scale₂ width₁ width₂ : Rat}
+      (_hlum : 0 < lum) (_hk : 0 < k) (_hmass : 0 < mass)
+      (_hscale₁ : 0 < scale₁) (_hscale₂ : 0 < scale₂)
+      (_hwidth₁ : 0 ≤ width₁) (_hwidth₂ : 0 ≤ width₂),
+    critOpacity lum k mass scale₁ width₁ = critOpacity lum k mass scale₂ width₂ ↔
+      width₁ / scale₁ = width₂ / scale₂ :=
+  critOpacity_eq_iff_width_ratio_eq
+
+public theorem physical_scale_width_fit_iff_challenge :
+    ∀ {ι : Type*} [Fintype ι] [Nonempty ι]
+      (windows : ι → CriticalOpacityWindow) {lum k scale width : Rat}
+      (_hlum : 0 < lum) (_hk : 0 < k) (_hscale : 0 < scale)
+      (_hmass : ∀ i, 0 < (windows i).mass) (_hlower : ∀ i, 0 < (windows i).lower)
+      (_horder : ∀ i, (windows i).lower ≤ (windows i).upper),
+    (0 ≤ width ∧ ∀ i, (windows i).Fits lum k scale width) ↔
+      scale * commonWidthLower windows lum k 1 ≤ width ∧
+        width ≤ scale * commonWidthUpper windows lum k 1 :=
+  physical_scale_width_fit_iff
+
+public theorem physical_width_with_scale_band_iff_challenge :
+    ∀ {ι : Type*} [Fintype ι] [Nonempty ι]
+      (windows : ι → CriticalOpacityWindow) {lum k scaleLower scaleUpper width : Rat}
+      (_hlum : 0 < lum) (_hk : 0 < k)
+      (_hscaleLower : 0 < scaleLower) (_hscaleOrder : scaleLower ≤ scaleUpper)
+      (_hmass : ∀ i, 0 < (windows i).mass) (_hlower : ∀ i, 0 < (windows i).lower)
+      (_horder : ∀ i, (windows i).lower ≤ (windows i).upper)
+      (_hfit : commonWidthLower windows lum k 1 ≤ commonWidthUpper windows lum k 1),
+    (∃ scale ∈ Set.Icc scaleLower scaleUpper,
+      0 ≤ width ∧ ∀ i, (windows i).Fits lum k scale width) ↔
+      width ∈ Set.Icc (scaleLower * commonWidthLower windows lum k 1)
+        (scaleUpper * commonWidthUpper windows lum k 1) :=
+  physical_width_with_scale_band_iff

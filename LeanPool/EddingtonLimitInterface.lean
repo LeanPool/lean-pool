@@ -45,7 +45,10 @@ Main declarations: `LeanPool.EddingtonLimitInterface.softening_exact`,
   `LeanPool.EddingtonLimitInterface.physical_interval_crit_iff`,
   `LeanPool.EddingtonLimitInterface.physical_interval_endpoints`,
   `LeanPool.EddingtonLimitInterface.physical_common_width_interval_iff`,
-  `LeanPool.EddingtonLimitInterface.physical_common_width_feasible_iff`
+  `LeanPool.EddingtonLimitInterface.physical_common_width_feasible_iff`,
+  `LeanPool.EddingtonLimitInterface.critOpacity_eq_iff_width_ratio_eq`,
+  `LeanPool.EddingtonLimitInterface.physical_scale_width_fit_iff`,
+  `LeanPool.EddingtonLimitInterface.physical_width_with_scale_band_iff`
 Tags: mathematical-physics, interface, falsification
 MSC: 85A15, 76E15
 -/
@@ -66,7 +69,10 @@ The model margin is the stipulated luminosity limit minus actual luminosity.
 The physical single-readout inverse specializes the Measured Cold Front attenuation
 inverse by Joseph Bolle and Kai. The joint interval result extends the pinned Lean
 formalization to a nonempty finite family of positive, ordered opacity bands at
-known positive masses and common positive luminosity, coefficient, and scale.
+known positive masses and common positive luminosity and coefficient. At unknown
+scale the exact readout identifies the width-to-scale ratio. The jointly feasible
+scale and width pairs lie between the rays given by the unit-scale fits. A positive
+interval for the scale then gives sharp attainable width bounds.
 The luminosity iteration has a negative model margin at some step if the target
 margin is negative and the gain is positive and at most one.
 -/

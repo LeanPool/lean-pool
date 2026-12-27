@@ -10,8 +10,10 @@ summary: >-
   unique nonnegative width exactly when it is positive and no greater than the zero-width
   opacity. Clipped inverse intervals give exact physical width bounds. Their intersection
   decides feasibility for a nonempty finite family of positive, ordered opacity bands at
-  known positive masses and common positive luminosity, coefficient, and scale. Under gain in (0, 1], a negative target margin implies a negative
-  margin at some iterate.
+  known positive masses. When scale is also unknown, exact readings identify the width-to-scale
+  ratio. The band observations constrain scale and width between two rays, and a positive
+  scale interval gives a sharp attainable interval of widths. Under gain in (0, 1], a negative
+  target margin implies a negative margin at some iterate.
 
 branch: mathematical physics
 
@@ -52,7 +54,8 @@ provenance_evidence: >-
   else falls out of the known Eddington relation and the specified
   dynamics. The Lean Pool follow-up uses the single-readout inverse from Measured Cold
   Front by Joseph Bolle and Kai after rescaling. The clipped intervals and the nonempty
-  finite joint feasibility criterion across masses are Lean Pool follow-ups.
+  finite joint feasibility criterion across masses are Lean Pool follow-ups. The coupled
+  scale and width results also extend the pinned implementation.
 
 main_declarations:
   - LeanPool.EddingtonLimitInterface.softening_exact
@@ -81,6 +84,9 @@ main_declarations:
   - LeanPool.EddingtonLimitInterface.physical_interval_endpoints
   - LeanPool.EddingtonLimitInterface.physical_common_width_interval_iff
   - LeanPool.EddingtonLimitInterface.physical_common_width_feasible_iff
+  - LeanPool.EddingtonLimitInterface.critOpacity_eq_iff_width_ratio_eq
+  - LeanPool.EddingtonLimitInterface.physical_scale_width_fit_iff
+  - LeanPool.EddingtonLimitInterface.physical_width_with_scale_band_iff
 
 main_results:
   - declaration: LeanPool.EddingtonLimitInterface.softening_exact
@@ -203,6 +209,22 @@ main_results:
       masses and common positive luminosity, coefficient, and scale, a shared nonnegative
       width exists exactly when the greatest clipped lower endpoint is at most the least
       upper endpoint.
+  - declaration: LeanPool.EddingtonLimitInterface.critOpacity_eq_iff_width_ratio_eq
+    informal: >-
+      For known positive luminosity, coefficient, and mass, two pairs of positive scale
+      and nonnegative width give equal exact opacities exactly when their width-to-scale
+      ratios are equal.
+  - declaration: LeanPool.EddingtonLimitInterface.physical_scale_width_fit_iff
+    informal: >-
+      For positive scale and a nonempty finite family of positive ordered opacity bands
+      at known positive masses and common positive luminosity and coefficient, the joint fit
+      region lies between the two rays whose slopes are the unit-scale width bounds.
+  - declaration: LeanPool.EddingtonLimitInterface.physical_width_with_scale_band_iff
+    informal: >-
+      If the normalized bands have a common fit and the scale ranges over a positive
+      closed interval, every rational width between the two product endpoints is
+      attainable. Each endpoint is the corresponding scale endpoint times the unit-scale
+      width endpoint.
 
 tags:
   - mathematical-physics

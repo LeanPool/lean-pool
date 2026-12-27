@@ -23,6 +23,8 @@ The inverse image of an opacity interval has its lower width endpoint clipped
 at zero. For a nonempty finite family of positive, ordered opacity bands at
 known positive masses and common positive luminosity, coefficient, and scale,
 the common physical widths form the intersection of the recovered intervals.
+When scale is unknown, this fit criterion determines the allowed width-to-scale
+ratios. A positive scale interval then gives sharp attainable width bounds.
 -/
 
 namespace LeanPool.EddingtonLimitInterface
@@ -209,6 +211,106 @@ theorem physical_common_width_feasible_iff {ι : Type*} [Fintype ι] [Nonempty �
     exact h.1.trans h.2
   · intro h
     exact ⟨_, (interval _).2 ⟨le_rfl, h⟩⟩
+
+/-- A positive scale can be normalized to one by dividing the width by the scale. -/
+theorem critOpacity_normalize_scale {lum k mass scale width : Rat}
+    (hscale : 0 < scale) (hwidth : 0 ≤ width) :
+    critOpacity lum k mass scale width = critOpacity lum k mass 1 (width / scale) := by
+  rw [critOpacity_eq_sharp_mul, critOpacity_eq_sharp_mul]
+  congr 1
+  unfold soft
+  have hsum : 0 < scale + width := add_pos_of_pos_of_nonneg hscale hwidth
+  have hnormalized : 0 < 1 + width / scale :=
+    add_pos_of_pos_of_nonneg one_pos (div_nonneg hwidth hscale.le)
+  field_simp [hscale.ne', hsum.ne', hnormalized.ne']
+
+/-- At known positive luminosity, coefficient, and mass, two pairs of positive
+scale and nonnegative width yield the same exact opacity exactly when their
+width-to-scale ratios agree. -/
+theorem critOpacity_eq_iff_width_ratio_eq {lum k mass scale₁ scale₂ width₁ width₂ : Rat}
+    (hlum : 0 < lum) (hk : 0 < k) (hmass : 0 < mass)
+    (hscale₁ : 0 < scale₁) (hscale₂ : 0 < scale₂)
+    (hwidth₁ : 0 ≤ width₁) (hwidth₂ : 0 ≤ width₂) :
+    critOpacity lum k mass scale₁ width₁ = critOpacity lum k mass scale₂ width₂ ↔
+      width₁ / scale₁ = width₂ / scale₂ := by
+  rw [critOpacity_normalize_scale hscale₁ hwidth₁,
+    critOpacity_normalize_scale hscale₂ hwidth₂]
+  exact ⟨crit_inj_width hlum hk hmass one_pos (div_nonneg hwidth₁ hscale₁.le)
+    (div_nonneg hwidth₂ hscale₂.le), fun h => congrArg (critOpacity lum k mass 1) h⟩
+
+/-- The joint feasible set for unknown positive scale and nonnegative width lies between two
+rays. Their slopes are the common physical width endpoints at scale one. -/
+theorem physical_scale_width_fit_iff {ι : Type*} [Fintype ι] [Nonempty ι]
+    (windows : ι → CriticalOpacityWindow) {lum k scale width : Rat}
+    (hlum : 0 < lum) (hk : 0 < k) (hscale : 0 < scale)
+    (hmass : ∀ i, 0 < (windows i).mass) (hlower : ∀ i, 0 < (windows i).lower)
+    (horder : ∀ i, (windows i).lower ≤ (windows i).upper) :
+    (0 ≤ width ∧ ∀ i, (windows i).Fits lum k scale width) ↔
+      scale * commonWidthLower windows lum k 1 ≤ width ∧
+        width ≤ scale * commonWidthUpper windows lum k 1 := by
+  have hnormalized := physical_common_width_interval_iff windows lum k 1 (width / scale)
+    hlum hk one_pos hmass hlower horder
+  rw [mul_comm scale (commonWidthLower windows lum k 1),
+    mul_comm scale (commonWidthUpper windows lum k 1),
+    ← le_div_iff₀ hscale, ← div_le_iff₀ hscale]
+  constructor
+  · rintro ⟨hwidth, hfit⟩
+    exact hnormalized.1 ⟨div_nonneg hwidth hscale.le, fun i => by
+      simpa only [CriticalOpacityWindow.Fits, critOpacity_normalize_scale hscale hwidth]
+        using hfit i⟩
+  · intro hbounds
+    obtain ⟨hnonneg, hfit⟩ := hnormalized.2 hbounds
+    have hwidth : 0 ≤ width := by simpa only [zero_mul] using (le_div_iff₀ hscale).1 hnonneg
+    exact ⟨hwidth, fun i => by
+      simpa only [CriticalOpacityWindow.Fits, critOpacity_normalize_scale hscale hwidth]
+        using hfit i⟩
+
+private theorem scale_mul_interval_iff {scaleLower scaleUpper ratioLower ratioUpper width : Rat}
+    (hscaleLower : 0 < scaleLower) (hscaleOrder : scaleLower ≤ scaleUpper)
+    (hratioLower : 0 ≤ ratioLower) (hratioOrder : ratioLower ≤ ratioUpper) :
+    (∃ scale ∈ Set.Icc scaleLower scaleUpper,
+      scale * ratioLower ≤ width ∧ width ≤ scale * ratioUpper) ↔
+      width ∈ Set.Icc (scaleLower * ratioLower) (scaleUpper * ratioUpper) := by
+  have hratioUpper := hratioLower.trans hratioOrder
+  constructor
+  · rintro ⟨scale, hscale, hlower, hupper⟩
+    exact ⟨(mul_le_mul_of_nonneg_right hscale.1 hratioLower).trans hlower,
+      hupper.trans (mul_le_mul_of_nonneg_right hscale.2 hratioUpper)⟩
+  · intro hwidth
+    by_cases hfloor : width ≤ scaleLower * ratioUpper
+    · exact ⟨scaleLower, ⟨le_rfl, hscaleOrder⟩, hwidth.1, hfloor⟩
+    · have hratioPos : 0 < ratioUpper :=
+        hratioUpper.lt_of_ne (fun hzero => hfloor (by simpa [← hzero] using hwidth.2))
+      have hupper : width / ratioUpper * ratioUpper = width :=
+        div_mul_cancel₀ _ hratioPos.ne'
+      refine ⟨width / ratioUpper, ⟨(le_div_iff₀ hratioPos).2 (le_of_not_ge hfloor),
+        (div_le_iff₀ hratioPos).2 hwidth.2⟩, ?_, hupper.ge⟩
+      have hscale : 0 ≤ width / ratioUpper :=
+        hscaleLower.le.trans ((le_div_iff₀ hratioPos).2 (le_of_not_ge hfloor))
+      exact (mul_le_mul_of_nonneg_left hratioOrder hscale).trans hupper.le
+
+/-- If the normalized opacity bands admit a common fit, a positive closed scale band gives
+sharp width bounds. Every rational width between the endpoints is realized by some scale in
+the band, including in the zero-width-only case. -/
+theorem physical_width_with_scale_band_iff {ι : Type*} [Fintype ι] [Nonempty ι]
+    (windows : ι → CriticalOpacityWindow) {lum k scaleLower scaleUpper width : Rat}
+    (hlum : 0 < lum) (hk : 0 < k)
+    (hscaleLower : 0 < scaleLower) (hscaleOrder : scaleLower ≤ scaleUpper)
+    (hmass : ∀ i, 0 < (windows i).mass) (hlower : ∀ i, 0 < (windows i).lower)
+    (horder : ∀ i, (windows i).lower ≤ (windows i).upper)
+    (hfit : commonWidthLower windows lum k 1 ≤ commonWidthUpper windows lum k 1) :
+    (∃ scale ∈ Set.Icc scaleLower scaleUpper,
+      0 ≤ width ∧ ∀ i, (windows i).Fits lum k scale width) ↔
+      width ∈ Set.Icc (scaleLower * commonWidthLower windows lum k 1)
+        (scaleUpper * commonWidthUpper windows lum k 1) := by
+  have hlowerNonneg : 0 ≤ commonWidthLower windows lum k 1 := by
+    have hnormalized := (physical_common_width_interval_iff windows lum k 1
+      (commonWidthLower windows lum k 1) hlum hk one_pos hmass hlower horder).2 ⟨le_rfl, hfit⟩
+    exact hnormalized.1
+  rw [← scale_mul_interval_iff hscaleLower hscaleOrder hlowerNonneg hfit]
+  refine exists_congr fun scale => and_congr_right fun hband => ?_
+  exact physical_scale_width_fit_iff windows hlum hk (hscaleLower.trans_le hband.1)
+    hmass hlower horder
 
 end
 
