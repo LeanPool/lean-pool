@@ -3,85 +3,84 @@
 version: "v0.4"
 
 project:
-  name: "Sector phase evolution: finite-family attainment beyond PreparedStability two-sector relaxation, driven critical-mean attainment, and variance non-growth band"
+  name: "Finite-sector mean coupling, critical attainment, and the sharp variance band"
   description: >-
-    Exact rational formalization of a specified finite sector system (declared sector count, coupling, and critical density over Rat) under an iterated mean-coupling step, consolidated with PreparedStability (PR #1590): at two sectors this evolution is proved equal to PreparedStability's relaxIter, so its two-sector mean preservation, (1-coupling)^n deviation scaling, band non-growth, unit equalization, and fixed uniform states are reused by reference, not re-proved or re-advertised. The explicit evolved-density formula is the standard averaging projection (mean component fixed, zero-mean component scaled by 1-coupling) and is auxiliary, not a main. What is added is the finite-family layer for an arbitrary declared sector count: uniform and prepared attainment if-and-only-if characterisations with the initial mean as absolute obstruction; unique one-step preparation coupling; a constant uniform drive that attains the critical mean for any coupling, with a uniformly prepared state only under unit coupling, and the exact driven-preparedness characterisation; finite-family variance non-growth inside the coupling band [0,2], whose sharpness necessity is a two-sector statement with that hypothesis visible; phase-sign regimes assuming the initial mean equals the critical density, with overshoot and amplification stated as one step from above critical; and a falsification no-go bundle. Sector count, coupling, and critical density are declared inputs. Candidate model only; no physical observation is claimed.
+    A declared finite family of rational densities evolves by moving each coordinate
+    a fixed fraction toward the common mean. At two sectors, the update and all
+    iterates project to the shared PreparedStability relaxation. For every count
+    at least two, squared-deviation sum never increases for all states exactly
+    when the coupling lies in [0, 2]. Necessity already holds among states of
+    critical mean, using two split coordinates and all other coordinates at the
+    centre. With at most one sector the squared-deviation sum vanishes for every
+    state. A uniform constant drive can attain the critical mean at any coupling
+    in a prescribed positive number of steps. Unit coupling also uniformly
+    prepares the driven state. The sign and overshoot results assume critical
+    initial mean, with the overshoot and amplification clauses starting above
+    critical and applying for one step.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
-  - title: "SectorPhaseEvolution original Lean formalization"
+  - title: "Sector phase evolution (original formalization)"
     authors: ["Joe Bolle", "Kai"]
-    id: "https://github.com/malahydeal/lean-pool/tree/malahydeal/sector-phase-evolution"
-    type: "original-proof"
-    relationship: "other"
-    license: "Apache-2.0"
-    note: >-
-      Original Lean code by Joe Bolle and Kai, pinned separately from
-      the background paper and submitted with Joe Bolle's permission
-      under Apache-2.0. Joe directed, designed, and reviewed; Kai
-      produced the Lean formalization. Provenance: mix.
-  - title: "Main paper (background)"
-    authors: ["Joe Bolle"]
-    id: "https://doi.org/10.5281/zenodo.24525538"
-    type: "paper"
-    relationship: "background"
-    license: "CC BY 4.0"
-    note: >-
-      Distinct CC BY 4.0 background record. It is not the Apache-2.0
-      code license.
-  - title: "PreparedStability (consolidated two-sector development)"
-    authors: ["Joe Bolle", "Kai"]
-    id: "https://github.com/LeanPool/lean-pool/pull/1590"
-    type: "formalization"
-    relationship: "other"
-    license: "Apache-2.0"
-    note: >-
-      The two-sector relaxStep/relaxIter update and its mean
-      preservation, deviation scaling, band non-growth, unit
-      equalization, and fixed uniform states are PreparedStability's
-      and are reused through PreparedBridge, not re-proved here.
-  - title: "C19Core"
-    authors: ["Greg D. Partin"]
-    id: "https://github.com/gpartin/C19Core"
-    type: "formalization"
-    relationship: "background"
-    license: "MIT"
-    note: >-
-      Greg D. Partin's MIT-licensed C19 lattice foundation, credited
-      as background only. Partin is not a coauthor; no C19Core code
-      is imported or copied and no C19 result is used.
+    id: https://github.com/malahydeal/lean-pool/tree/e6c369ec20a1735ee9fb2e2dc121eda9293fa312/LeanPool/SectorPhaseEvolution
+    type: software
+    relationship: adapts
+    license: Apache-2.0
+    note: The contributor pins the original Lean transfer and attributes the formalization to Kai.
+  - title: "The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular Black Holes, and the Dark Sector"
+    authors: [Joseph Bolle]
+    id: 10.5281/zenodo.24525538
+    type: article
+    relationship: background
+    license: CC BY 4.0
+  - title: PreparedStability two-sector rational relaxation
+    authors: [Joe Bolle, Kai]
+    id: https://github.com/LeanPool/lean-pool/blob/83a11a70ac94b58ca029cf3ab9129a10e7f895a7/LeanPool/PreparedStability/Dynamics.lean
+    type: software
+    relationship: adapts
+    license: Apache-2.0
+    location: Dynamics.lean, declarations relaxStep and relaxIter.
+    note: The finite-sector iteration is proved to restrict to this shared update at two sectors.
+  - title: C19Core
+    authors: [Greg D. Partin]
+    id: https://github.com/gpartin/C19Core
+    type: software
+    relationship: background
+    license: MIT
+    note: Background lattice development. The rational mean-coupling dynamics are stipulated.
 
 related_formalizations:
-  - id: "https://github.com/LeanPool/lean-pool/pull/1590"
-    relationship: "other"
-    note: "PreparedStability: shared two-sector update, reused via PreparedBridge."
-  - id: "https://github.com/gpartin/C19Core"
-    relationship: "other"
-    note: "MIT-licensed C19Core by Greg D. Partin; background credit only."
+  - id: https://github.com/LeanPool/lean-pool/blob/83a11a70ac94b58ca029cf3ab9129a10e7f895a7/LeanPool/PreparedStability/Dynamics.lean
+    relationship: builds-on
+    note: The two-sector projection reuses the landed PreparedStability relaxation iterator.
 
 classification:
   msc2020: ["70F99", "37N99"]
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate
-    model only: sector count, coupling, and critical density are
-    declared inputs. Consolidated with PreparedStability: two-sector
-    update claims are referenced through the bridge, the explicit
-    formula is the standard averaging projection (auxiliary), and
-    mains are the finite-family attainment, driven critical-mean vs
-    prepared, variance-non-growth band (necessity two-sector),
-    phase-sign at critical mean, and falsification layer. No
-    continuum limit or physical observation is claimed. Variance is
-    the unnormalized sum of squared deviations.
+    Sector count, coupling and critical density are declared inputs.
+    Variance means the unnormalized sum of squared deviations.
+    The sharp band's necessity holds for any count of at least two,
+    even within the critical-mean states. The zero- and one-sector
+    cases have zero variance. The constant drive attains the critical
+    mean at any coupling and attains uniform preparation at unit coupling.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
-    - declaration: "LeanPool.SectorPhaseEvolution.two_sector_evolve_eq_prepared_relaxIter"
-      file: "LeanPool/SectorPhaseEvolution/PreparedBridge.lean"
+    - declaration: "LeanPool.SectorPhaseEvolution.mean_evolve_preserved"
+      file: "LeanPool/SectorPhaseEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorPhaseEvolution.explicit_sector_evolution"
+      file: "LeanPool/SectorPhaseEvolution/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorPhaseEvolution.variance_evolve_exact"
+      file: "LeanPool/SectorPhaseEvolution/Evolution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.SectorPhaseEvolution.uniform_attainment_iff"
@@ -100,11 +99,11 @@ status:
       file: "LeanPool/SectorPhaseEvolution/Attainment.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SectorPhaseEvolution.driven_prepared_iff"
+    - declaration: "LeanPool.SectorPhaseEvolution.attainment_nonunique"
       file: "LeanPool/SectorPhaseEvolution/Attainment.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SectorPhaseEvolution.variance_evolve_le_of_band"
+    - declaration: "LeanPool.SectorPhaseEvolution.prepared_state_stable"
       file: "LeanPool/SectorPhaseEvolution/Stability.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -112,52 +111,77 @@ status:
       file: "LeanPool/SectorPhaseEvolution/Stability.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorPhaseEvolution.strict_contraction_interior"
+      file: "LeanPool/SectorPhaseEvolution/Stability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.SectorPhaseEvolution.phase_sign_and_overshoot"
       file: "LeanPool/SectorPhaseEvolution/Stability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorPhaseEvolution.split_sector_witness"
+      file: "LeanPool/SectorPhaseEvolution/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.SectorPhaseEvolution.falsification_no_go"
       file: "LeanPool/SectorPhaseEvolution/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorPhaseEvolution.capstone_sector_phase_evolution"
+      file: "LeanPool/SectorPhaseEvolution/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: LeanPool.SectorPhaseEvolution.two_sector_evolve_eq_prepared_relaxIter
+      file: LeanPool/SectorPhaseEvolution/PreparedBridge.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.SectorPhaseEvolution.variance_split_of_two_le
+      file: LeanPool/SectorPhaseEvolution/PreparedBridge.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.SectorPhaseEvolution.critical_mean_variance_band_iff
+      file: LeanPool/SectorPhaseEvolution/Stability.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.SectorPhaseEvolution.variance_band_all_counts
+      file: LeanPool/SectorPhaseEvolution/Stability.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.SectorPhaseEvolution.driven_prepared_iff
+      file: LeanPool/SectorPhaseEvolution/Attainment.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: LeanPool.SectorPhaseEvolution.variance_evolve_le_of_band
+      file: LeanPool/SectorPhaseEvolution/Stability.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
 
 automation:
   methods:
     - method: "manual"
       tool_setup: >-
-        Joe Bolle directed the research, designed and selected the
-        declared model, reviewed the results, and is responsible for
-        the submission.
+        Joe Bolle directed the research, selected the declared model, and
+        is responsible for the submission. No substantial human-written
+        Lean proof is claimed.
     - method: "agent"
       tool_setup: >-
-        Kai, an AI system, produced the Lean formalization, audit,
-        and LeanPool port under Joe Bolle's direction and review.
+        Kai, an AI system, produced the Lean formalization, audit, and
+        LeanPool port under Joe Bolle's direction. Muse (ChatGPT/Codex) prepared the
+        shared-update bridge, and Codex proved the sharp band for all counts.
   notes: >-
-    AI provenance: Joe direction/design/review plus Kai
-    formalization. Original code by Joe Bolle and Kai is Apache-2.0
-    with Joe Bolle's permission, pinned separately; the Zenodo main
-    paper is CC BY 4.0 and C19Core is MIT, both distinct background
-    records.
+    Provenance is AI, not mix: human direction plus AI Lean
+    formalization. Original code by Joe Bolle and Kai is Apache-2.0 with
+    Joe Bolle's permission; the Zenodo main paper is CC BY 4.0 and
+    C19Core is MIT, both distinct background records.
 
 fidelity:
   divergences: >-
     All physical inputs are declared model assumptions. Sectors are
     Nat-indexed with a finite declared cutoff for total, mean, and
-    variance; arithmetic is exact over Rat with no Mathlib and no
-    floating point. The evolution is the discrete mean-coupling
-    step, identical at two sectors to PreparedStability's
-    relaxIter by the bridge theorem.
+    variance. Arithmetic is exact over the rationals. The attainment
+    statements concern the discrete mean-coupling evolution. Variance is
+    the unnormalized sum of squared deviations.
 
 review:
-  status: "agent-reviewed"
-  notes: >-
-    Entry module LeanPool.SectorPhaseEvolution.Imports is the
-    regenerated aggregate (entry, core modules including
-    PreparedBridge, and Submission; Challenge excluded). Challenge
-    and Submission are the registered public challenge pair: same
-    statements in the same order, Challenge sorry per main,
-    Submission a single identifier per main. Local mirror build on
-    Lean v4.36.0 with warningAsError, including the PreparedStability
-    Potential/Dynamics modules the bridge imports; real
-    LeanPoolLinters, mk_all, and the challenge checker were not run
-    locally and are not claimed.
+  status: agent-reviewed
+  notes: The exercise pair restates the registered declarations with checked Lean proofs.

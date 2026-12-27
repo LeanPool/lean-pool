@@ -15,13 +15,14 @@ Candidate model only. Claims only what Lean proves.
 
 The specified step moves every sector the declared
 coupling fraction of its distance toward the common
-mean. The auxiliary formulas here (mean preservation,
-explicit evolved densities, exact variance rescaling)
-are the standard averaging projection -- mean component
-fixed, zero-mean component scaled by `1 - coupling` --
-whose two-sector form is PreparedStability's; they are
-infrastructure for the finite-family mains, not mains
-themselves. See PreparedBridge for the consolidation.
+mean. This module proves what iteration does: the mean
+is preserved through any number of steps, every evolved
+density is given explicitly by the initial mean plus the
+initial deviation rescaled by the declared factor raised
+to the step count, and the sector variance is rescaled
+by the square of that power, exactly, with no stability
+hypothesis. The driven variant, with a constant uniform
+deposit, is solved explicitly as well.
 -/
 
 namespace LeanPool.SectorPhaseEvolution
@@ -91,6 +92,21 @@ theorem step_uniform {p : SectorParams} (hn : 0 < p.sectors)
     deviation_uniform hn a i]
   grind
 
+theorem step_prepared {p : SectorParams}
+    (hn : 0 < p.sectors) (i : Nat) :
+    (step p (preparedState p)).x i = p.critical :=
+  step_uniform hn p.critical i
+
+theorem step_of_coupling_zero {p : SectorParams}
+    (h : p.coupling = 0) (s : SectorState) (i : Nat) :
+    (step p s).x i = s.x i := by
+  rw [step_apply, h]; grind
+
+theorem step_of_coupling_one {p : SectorParams}
+    (h : p.coupling = 1) (s : SectorState) (i : Nat) :
+    (step p s).x i = mean p s := by
+  rw [step_apply, h]; grind
+
 theorem factor_eq_zero_iff {p : SectorParams} :
     factor p = 0 ↔ p.coupling = 1 := by
   unfold factor
@@ -108,6 +124,26 @@ theorem step_sub_step (p : SectorParams) (s : SectorState)
   unfold factor deviation
   grind
 
+theorem step_order_of_factor_nonneg {p : SectorParams}
+    (h : 0 ≤ factor p) {s : SectorState} {i j : Nat}
+    (hij : s.x i ≤ s.x j) :
+    (step p s).x i ≤ (step p s).x j := by
+  have hdiff := step_sub_step p s i j
+  have hprod : (0 : Rat) ≤ factor p * (s.x j - s.x i) :=
+    Rat.mul_nonneg h (by grind)
+  grind
+
+theorem step_order_flip_of_factor_neg {p : SectorParams}
+    (h : factor p < 0) {s : SectorState} {i j : Nat}
+    (hij : s.x i < s.x j) :
+    (step p s).x j < (step p s).x i := by
+  have hdiff := step_sub_step p s i j
+  have hprod : factor p * (s.x j - s.x i) < 0 := by
+    have := Rat.mul_pos (show (0 : Rat) < -factor p by grind)
+      (show (0 : Rat) < s.x j - s.x i by grind)
+    grind
+  grind
+
 /-! ## Iteration -/
 
 theorem evolve_zero (p : SectorParams) (s : SectorState) :
@@ -117,6 +153,26 @@ theorem evolve_succ (p : SectorParams) (s : SectorState)
     (t : Nat) :
     evolve p s (t + 1) = step p (evolve p s t) := rfl
 
+theorem evolve_one (p : SectorParams) (s : SectorState) :
+    evolve p s 1 = step p s := rfl
+
+theorem evolve_step_comm (p : SectorParams) (s : SectorState)
+    (t : Nat) :
+    evolve p s (t + 1) = evolve p (step p s) t := by
+  induction t generalizing s with
+  | zero => rfl
+  | succ t ih =>
+    rw [evolve_succ, ih, evolve_succ]
+
+theorem evolve_add (p : SectorParams) (s : SectorState)
+    (m n : Nat) :
+    evolve p s (m + n) = evolve p (evolve p s m) n := by
+  induction n with
+  | zero => rw [evolve_zero]; grind
+  | succ n ih =>
+    have e : m + (n + 1) = (m + n) + 1 := by omega
+    rw [e, evolve_succ, ih, evolve_succ]
+
 theorem total_evolve {p : SectorParams} (hn : 0 < p.sectors)
     (s : SectorState) (t : Nat) :
     total p (evolve p s t) = total p s := by
@@ -124,9 +180,7 @@ theorem total_evolve {p : SectorParams} (hn : 0 < p.sectors)
   | zero => rfl
   | succ t ih => rw [evolve_succ, total_step hn, ih]
 
-/-- Auxiliary (not a main; two-sector case is
-PreparedStability's mean preservation, see
-PreparedBridge): the common sector mean is preserved
+/-- Main result: the common sector mean is preserved
 through any number of evolution steps, for every initial
 state. The coupling redistributes density between
 sectors; it creates and destroys none. In particular a
@@ -150,10 +204,7 @@ theorem deviation_evolve {p : SectorParams}
     rw [evolve_succ, deviation_step hn, ih, powR_succ]
     grind
 
-/-- Auxiliary (not a main; this is the standard
-averaging-projection decomposition, mean component fixed
-and zero-mean component scaled, whose two-sector form is
-PreparedStability's): explicit evolution. After `t` steps
+/-- Main result: explicit evolution. After `t` steps
 every sector density is the initial common mean plus
 the initial deviation rescaled by the declared factor
 raised to the step count. This one formula is the
@@ -209,6 +260,21 @@ theorem variance_evolve {p : SectorParams}
       * (deviation p s i * deviation p s i))
     (fun i _ => by rw [deviation_evolve hn s t i]; grind)]
   rw [sumTo_mul_left]
+
+/-- Main result: exact variance evolution. The sector
+variance after `t` steps is the initial variance
+rescaled by the square of the declared factor power,
+with no stability hypothesis on the coupling: inside
+the stability band this is decay, on its boundary it is
+preservation, and outside it is exact growth. -/
+theorem variance_evolve_exact {p : SectorParams}
+    (hn : 0 < p.sectors) (s : SectorState) (t : Nat) :
+    variance p (evolve p s t)
+      = (powR (factor p) t * powR (factor p) t)
+        * variance p s ∧
+    variance p (step p s)
+      = (factor p * factor p) * variance p s :=
+  ⟨variance_evolve hn s t, variance_step hn s⟩
 
 theorem absRat_deviation_evolve {p : SectorParams}
     (hn : 0 < p.sectors) (s : SectorState) (t : Nat)
@@ -308,6 +374,14 @@ theorem variance_evolveDriven {p : SectorParams}
     (fun i _ => by
       rw [deviation_evolveDriven hn g s t i]; grind)]
   rw [sumTo_mul_left]
+
+theorem evolveDriven_zero_drive {p : SectorParams}
+    (hn : 0 < p.sectors) (s : SectorState) (t : Nat)
+    (i : Nat) :
+    (evolveDriven p 0 s t).x i = (evolve p s t).x i := by
+  rw [explicit_driven_evolution hn 0 s t i,
+    (explicit_sector_evolution hn s t i).1]
+  grind
 
 end
 

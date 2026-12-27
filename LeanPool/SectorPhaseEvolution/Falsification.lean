@@ -9,31 +9,20 @@ module
 public import LeanPool.SectorPhaseEvolution.Stability
 
 /-!
-# Sector phase evolution: falsification
+# Exact exclusion conditions for the specified model
 
-Candidate model only. Claims only what Lean proves.
-
-The thresholds are exact within the model, so each one
-is a kill criterion with no fitted parameter to adjust:
-a wrong mean never attains the prepared state, variance
-never increases inside the variance-non-growth band and
-strictly grows on the two-sector split witness outside
-it, no sector crosses the critical density at coupling
-in `[0, 1]` from critical mean, and no
-split state becomes exactly uniform in finite time at
-any coupling other than `1`. A measured violation kills
-a stated assumption of the dynamics — the mean coupling,
-the declared coupling value, or the sector accounting —
-not a parameter fit, because there is none.
+A wrong initial mean obstructs undriven preparation. Variance never grows
+inside the coupling band and grows on the nontrivial two-sector split
+outside it. From critical initial mean, coupling in `[0, 1]` preserves the
+initial side of critical density. An initially nonuniform state cannot
+become uniform in finitely many steps at coupling other than `1`.
 -/
 
 namespace LeanPool.SectorPhaseEvolution
 
 public section
 
-/-- Auxiliary witness (not a main; two-sector evolution
-is PreparedStability's through PreparedBridge): the
-two-sector split witness, computed
+/-- Main result: the two-sector split witness, computed
 exactly through the evolution. A split of amplitude `d`
 around the critical density keeps mean exactly critical,
 evolves to densities `critical ± powR (factor) t * d`,
@@ -53,19 +42,49 @@ theorem split_sector_witness {p : SectorParams}
     (PreparedOn p (evolve p (splitState p.critical d) t)
       ↔ powR (factor p) t = 0 ∨ d = 0) := by
   have hn0 : 0 < p.sectors := by omega
-  refine ⟨mean_split_two hn p.critical d, ?_, ?_, ?_,
+  have hcoords := two_sector_evolve_explicit_from_prepared hn (splitState p.critical d) t
+  rw [splitState_zero, splitState_one] at hcoords
+  have hmean : (p.critical + d + (p.critical - d)) / 2 = p.critical := by grind
+  have hsplit : (p.critical + d - (p.critical - d)) / 2 = d := by grind
+  have hpower : PreparedStability.geomPow (1 - p.coupling) t = powR (factor p) t :=
+    (powR_eq_geomPow _ _).symm
+  rw [hmean, hsplit, hpower] at hcoords
+  exact ⟨mean_split_of_two_le (by omega) p.critical d, hcoords.1, hcoords.2,
+    by rw [variance_evolve hn0, variance_split_of_two_le (by omega)],
     split_prepared_attainment_iff hn d t⟩
-  · have hx := (explicit_sector_evolution hn0
-      (splitState p.critical d) t 0).1
-    rw [mean_split_two hn p.critical d, deviation_apply,
-      splitState_zero, mean_split_two hn p.critical d] at hx
-    rw [hx]; grind
-  · have hx := (explicit_sector_evolution hn0
-      (splitState p.critical d) t 1).1
-    rw [mean_split_two hn p.critical d, deviation_apply,
-      splitState_one, mean_split_two hn p.critical d] at hx
-    rw [hx]; grind
-  · rw [variance_evolve hn0, variance_split_two hn]
+
+theorem variance_halving_threshold_iff {p : SectorParams}
+    (hn : p.sectors = 2) :
+    (∀ s : SectorState,
+      variance p (step p s) ≤ variance p s / 2)
+      ↔ factor p * factor p ≤ 1 / 2 := by
+  have hn0 : 0 < p.sectors := by omega
+  constructor
+  · intro h
+    have hwit := h (splitState p.critical 1)
+    rw [variance_step hn0, variance_split_two hn] at hwit
+    grind
+  · intro hsq s
+    rw [variance_step hn0 s]
+    have hnn := variance_nonneg p s
+    have hprod := mul_le_mul_of_nonneg_left hsq hnn
+    grind
+
+theorem deviation_threshold_iff {p : SectorParams}
+    (hn : 0 < p.sectors) (s : SectorState) (t : Nat)
+    (i : Nat) (eps : Rat) :
+    absRat (deviation p (evolve p s t) i) ≤ eps
+      ↔ powR (absRat (factor p)) t
+          * absRat (deviation p s i) ≤ eps := by
+  rw [absRat_deviation_evolve hn s t i]
+
+theorem variance_threshold_iff {p : SectorParams}
+    (hn : 0 < p.sectors) (s : SectorState) (t : Nat)
+    (eps : Rat) :
+    variance p (evolve p s t) ≤ eps
+      ↔ (powR (factor p) t * powR (factor p) t)
+          * variance p s ≤ eps := by
+  rw [variance_evolve hn s t]
 
 /-- Main result: falsification no-go bundle. Under the
 stated hypotheses each of the following is impossible:
@@ -106,6 +125,88 @@ theorem falsification_no_go {p : SectorParams}
     exact no_uniform_attainment_of_split hn hsplit hκ t
   · intro hn2 hout d hd
     exact variance_grows_outside_band hn2 hout hd
+
+theorem concrete_split_witness :
+    let p : SectorParams := ⟨2, 1 / 2, 10⟩
+    mean p (splitState 10 3) = 10 ∧
+    (evolve p (splitState 10 3) 1).x 0 = 23 / 2 ∧
+    (evolve p (splitState 10 3) 1).x 1 = 17 / 2 ∧
+    variance p (splitState 10 3) = 18 ∧
+    variance p (evolve p (splitState 10 3) 1) = 9 / 2 ∧
+    variance p (evolve p (splitState 10 3) 2) = 9 / 8 ∧
+    ¬ PreparedOn p (evolve p (splitState 10 3) 2) := by
+  intro p
+  have hn : p.sectors = 2 := rfl
+  have hfactor : factor p = 1 / 2 := by
+    unfold factor
+    show 1 - (1 / 2 : Rat) = 1 / 2
+    grind
+  have hwit1 := split_sector_witness hn (d := 3) (t := 1)
+  have hwit2 := split_sector_witness hn (d := 3) (t := 2)
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact hwit1.1
+  · rw [hwit1.2.1, hfactor, powR_one]; grind
+  · rw [hwit1.2.2.1, hfactor, powR_one]; grind
+  · rw [variance_split_two hn]; grind
+  · rw [hwit1.2.2.2.1, hfactor, powR_one]; grind
+  · rw [hwit2.2.2.2.1, hfactor]
+    show (powR (1 / 2 : Rat) 2 * powR (1 / 2 : Rat) 2)
+        * (2 * (3 * 3)) = 9 / 8
+    rw [powR_succ, powR_succ, powR_zero]
+    grind
+  · rw [hwit2.2.2.2.2, hfactor]
+    intro h
+    rcases h with h | h
+    · rw [powR_eq_zero_iff] at h
+      grind
+    · grind
+
+/-- Main result: capstone. For a state at the critical
+mean inside the stability band, the evolution preserves
+the mean, is given explicitly sector by sector, rescales
+the variance by the exact squared factor power and
+never increases it, keeps every sector on its initial
+side of the critical density when the coupling is also
+at most `1`, attains the prepared state exactly under
+the stated characterisation, and leaves the prepared
+state itself fixed. Candidate model only: the sector
+count, coupling, and critical density are declared
+inputs, and no physical observation is claimed. -/
+theorem capstone_sector_phase_evolution {p : SectorParams}
+    (hn : 0 < p.sectors)
+    (hband : 0 ≤ p.coupling ∧ p.coupling ≤ 2)
+    {s : SectorState} (hmean : mean p s = p.critical)
+    (t : Nat) :
+    mean p (evolve p s t) = p.critical ∧
+    (∀ i : Nat, (evolve p s t).x i
+      = p.critical + powR (factor p) t * deviation p s i) ∧
+    variance p (evolve p s t)
+      = (powR (factor p) t * powR (factor p) t)
+        * variance p s ∧
+    variance p (evolve p s t) ≤ variance p s ∧
+    (p.coupling ≤ 1 → ∀ i : Nat,
+      (p.critical ≤ s.x i →
+        p.critical ≤ (evolve p s t).x i) ∧
+      (s.x i ≤ p.critical →
+        (evolve p s t).x i ≤ p.critical)) ∧
+    (PreparedOn p (evolve p s t)
+      ↔ powR (factor p) t = 0 ∨ UniformOn p s) ∧
+    PreparedOn p (evolve p (preparedState p) t) := by
+  refine ⟨?_, ?_, variance_evolve hn s t,
+    variance_evolve_le_of_band hn hband s t, ?_, ?_,
+    (prepared_state_stable hn hband).1 t⟩
+  · rw [mean_evolve_preserved hn s t, hmean]
+  · intro i
+    have hx := (explicit_sector_evolution hn s t i).1
+    rw [hmean] at hx
+    exact hx
+  · intro hκ i
+    exact (phase_sign_and_overshoot hn hmean).1
+      ⟨hband.1, hκ⟩ t i
+  · rw [prepared_attainment_iff hn s t, hmean]
+    constructor
+    · intro h; exact h.2
+    · intro h; exact ⟨rfl, h⟩
 
 end
 

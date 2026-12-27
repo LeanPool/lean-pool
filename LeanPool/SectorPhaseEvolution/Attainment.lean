@@ -6,7 +6,7 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.SectorPhaseEvolution.PreparedBridge
+public import LeanPool.SectorPhaseEvolution.Evolution
 
 /-!
 # Sector phase evolution: attainment
@@ -22,11 +22,10 @@ the critical density: the mean is preserved, so a wrong
 mean is an absolute obstruction, while a right mean with
 unit coupling attains the prepared state in one step
 from every initial state. A constant uniform drive,
-exhibited explicitly, attains the critical mean in any
-prescribed positive number of steps for any coupling;
-a uniformly prepared state needs unit coupling, and
-the driven-preparedness characterisation keeps those
-conclusions distinct.
+exhibited explicitly, repairs a wrong mean in any
+prescribed positive number of steps. Attainment is not
+unique: genuinely different histories attain the same
+prepared state.
 -/
 
 namespace LeanPool.SectorPhaseEvolution
@@ -98,6 +97,16 @@ theorem prepared_attainment_of_coupling_one
   rw [powR_eq_zero_iff]
   exact ⟨factor_of_coupling_one hκ, ht⟩
 
+theorem uniform_attainment_of_coupling_one
+    {p : SectorParams} (hn : 0 < p.sectors)
+    (hκ : p.coupling = 1) (s : SectorState)
+    {t : Nat} (ht : t ≠ 0) :
+    UniformOn p (evolve p s t) := by
+  rw [uniform_attainment_iff hn s t]
+  refine Or.inl ?_
+  rw [powR_eq_zero_iff]
+  exact ⟨factor_of_coupling_one hκ, ht⟩
+
 theorem no_prepared_attainment_of_wrong_mean
     {p : SectorParams} (hn : 0 < p.sectors)
     {s : SectorState} (hmean : mean p s ≠ p.critical)
@@ -145,14 +154,40 @@ theorem one_step_attainment_characterised
       exact factor_eq_zero_iff.mp hpow
     · exact absurd huni0 hsplit
 
-/-- Main result: driven attainment, conclusions kept
-distinct. For any prescribed positive number of steps
-and ANY coupling, the constant uniform deposit
-`g = (critical - mean) / t` attains the critical MEAN
-exactly, and variance evolves by the exact factor
-square. A uniformly PREPARED state is obtained only
-under unit coupling (last clause); critical mean alone
-is not preparedness. -/
+theorem prepared_attainment_persists {p : SectorParams}
+    (hn : 0 < p.sectors) {s : SectorState} {t : Nat}
+    (h : PreparedOn p (evolve p s t)) (k : Nat) :
+    PreparedOn p (evolve p s (t + k)) := by
+  have hmean := ((prepared_attainment_iff hn s t).mp h).1
+  have hdisj := ((prepared_attainment_iff hn s t).mp h).2
+  rw [prepared_attainment_iff hn s (t + k)]
+  refine ⟨hmean, ?_⟩
+  rcases hdisj with hpow | huni
+  · refine Or.inl ?_
+    rw [powR_add, hpow]; grind
+  · exact Or.inr huni
+
+theorem uniform_attainment_persists {p : SectorParams}
+    (hn : 0 < p.sectors) {s : SectorState} {t : Nat}
+    (h : UniformOn p (evolve p s t)) (k : Nat) :
+    UniformOn p (evolve p s (t + k)) := by
+  rcases (uniform_attainment_iff hn s t).mp h
+    with hpow | huni
+  · rw [uniform_attainment_iff hn s (t + k)]
+    refine Or.inl ?_
+    rw [powR_add, hpow]; grind
+  · rw [uniform_attainment_iff hn s (t + k)]
+    exact Or.inr huni
+
+/-- Main result: driven attainment by explicit
+construction. For any prescribed positive number of
+steps, the constant uniform deposit
+`g = (critical - mean) / t` drives the mean exactly to
+the critical density, the variance evolves by the same
+exact factor square as undriven, and at unit coupling
+the driven state is exactly the prepared state. The
+drive repairs the mean obstruction that undriven
+evolution cannot. -/
 theorem driven_prepared_attainment {p : SectorParams}
     (hn : 0 < p.sectors) (s : SectorState) {t : Nat}
     (ht : (t : Rat) ≠ 0) :
@@ -180,12 +215,19 @@ theorem driven_prepared_attainment {p : SectorParams}
     rw [hpow]
     grind
 
-/-- Main result: driven preparedness characterised.
-The driven state is uniformly prepared iff the drive
-brings the mean to critical AND (factor power vanishes
-or the initial state was uniform) -- so a drive that
-only fixes the mean does not by itself prepare a split
-state. -/
+theorem driven_mean_attainment_iff {p : SectorParams}
+    (hn : 0 < p.sectors) (g : Rat) (s : SectorState)
+    {t : Nat} (ht : (t : Rat) ≠ 0) :
+    mean p (evolveDriven p g s t) = p.critical
+      ↔ g = (p.critical - mean p s) / (t : Rat) := by
+  rw [mean_evolveDriven hn]
+  constructor
+  · intro h
+    grind
+  · intro h
+    rw [h]
+    grind
+
 theorem driven_prepared_iff {p : SectorParams}
     (hn : 0 < p.sectors) (g : Rat) (s : SectorState)
     (t : Nat) :
@@ -216,6 +258,35 @@ theorem driven_prepared_iff {p : SectorParams}
     rcases h.2 with hpow | huni
     · rw [hpow]; grind
     · rw [deviation_eq_zero_of_uniformOn huni hi]; grind
+
+/-- Main result: attainment is not unique. At unit
+coupling with two sectors, the prepared state itself
+and a genuinely split state around the critical density
+both evolve to the prepared state in one step, while
+their initial sector densities and variances differ.
+Knowing the attained state does not identify the
+history that attained it. -/
+theorem attainment_nonunique {p : SectorParams}
+    (hn : p.sectors = 2) (hκ : p.coupling = 1)
+    {d : Rat} (hd : d ≠ 0) :
+    PreparedOn p (evolve p (preparedState p) 1) ∧
+    PreparedOn p (evolve p (splitState p.critical d) 1) ∧
+    (splitState p.critical d).x 0
+      ≠ (preparedState p).x 0 ∧
+    variance p (splitState p.critical d)
+      ≠ variance p (preparedState p) := by
+  have hn0 : 0 < p.sectors := by omega
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact prepared_attainment_of_coupling_one hn0 hκ
+      (mean_prepared hn0) (by omega)
+  · exact prepared_attainment_of_coupling_one hn0 hκ
+      (mean_split_two hn p.critical d) (by omega)
+  · rw [splitState_zero]
+    show p.critical + d ≠ p.critical
+    grind
+  · rw [variance_split_two hn, variance_prepared hn0]
+    have hpos := sq_pos_of_ne hd
+    grind
 
 theorem split_prepared_attainment_iff {p : SectorParams}
     (hn : p.sectors = 2) (d : Rat) (t : Nat) :
