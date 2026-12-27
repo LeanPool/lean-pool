@@ -1,0 +1,161 @@
+slug: scale-bridge
+
+title: "Scale identifiability under unit changes, replication, and affine loads"
+
+summary: >-
+  Exact rational scale-identifiability theory for a candidate
+  scale bridge. For independent positive rational changes of base
+  units, the invariant monomials are exactly the integer exponent
+  vectors in the dimension matrix kernel. On pairs with a nonzero
+  second coordinate, ratios determine degree-zero observables. A scale-invariant observable
+  has no decoder that recovers every input across all nonzero
+  scalings. Replication scales girth, area,
+  volume, mass, and atom count by the first, second, and third powers
+  of the factor. For nonzero original mass, volume, and length factor,
+  density is invariant exactly at the cube law. Fixed nonzero density
+  and shape coefficients allow mass to determine girth uniquely
+  (carbon anchor conditional, diamond against amorphous 351/200 at
+  fixed girth); bounce sees only impedance ratio, three percent
+  reflection is exactly ratio 103/97, self-similar rescaling leaves
+  k*w and attenuation unchanged while growing k*w at fixed carrier
+  attenuates strictly more. Illustrative rational impedance intervals
+  yield an A3667 attenuated bounce below 57/100 and admit both signs
+  for RXCJ0352.9+1941. Two fronts of
+  distinct widths determine scale and offset uniquely in the linear
+  load model. When the first two widths differ, a determinant
+  condition characterizes compatibility with a third front. One
+  front leaves the scale undetermined. For the fixed lattice mass
+  of 19 native units and the fixed electron anchor of 511/1000 MeV,
+  calibration from the anchor is an identity, and an independent
+  scale reproduces it exactly at 511/19000. The
+  normalized trap-mode readout lies between 1/n and 1. Candidate
+  model only: no lattice density observable, trap-mode derivation,
+  measured reflection, physical width, or physical scale is proved;
+  the electron mass remains an anchor input and the missing
+  dimensionful scale is stated as a theorem about current inputs.
+  The Lean development is original work by Joseph Bolle with Kai
+  (AI assistant). Joseph Bolle, "The Scale Bridge Problem in the
+  Superfluid Bubble Universe: From Lattice Mass to Physical Mass",
+  Zenodo DOI 10.5281/zenodo.24612245, is a CC BY 4.0 paper cited
+  as model background. Vikhlinin, Markevitch and Murray 2001, ApJ
+  551, 160 and Sonkamble et al. 2024, arXiv:2404.19549, provide
+  observational background for the two illustrative impedance
+  intervals.
+
+branch: mathematical physics
+
+entry_module: LeanPool.ScaleBridge
+
+authors:
+  - Joseph Bolle
+
+source:
+  title: Original ScaleBridge Lean formalization
+  authors:
+    - Joseph Bolle
+  url: https://github.com/malahydeal/lean-pool/tree/10fa81d0614dc3f2bfdfffe7b57282820d1a8c0d/LeanPool/ScaleBridge
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean by Joseph Bolle and Kai (AI assistant): Joseph Bolle
+  directed the research and selected the model; Kai assisted with
+  the Lean formalization, audit, and LeanPool port. Joseph Bolle is
+  the responsible author. The CC BY 4.0 Zenodo PDF at
+  doi:10.5281/zenodo.24612245 is background only and is not the
+  licensed Lean source. The review response added the unit-monomial
+  criterion and its mass, density, and length example.
+
+main_declarations:
+  - LeanPool.ScaleBridge.unitMonomial_invariant_iff
+  - LeanPool.ScaleBridge.homogeneous_zero_determined_by_ratio
+  - LeanPool.ScaleBridge.dimensionless_cannot_recover_scale
+  - LeanPool.ScaleBridge.density_invariant_iff
+  - LeanPool.ScaleBridge.replication_doubling
+  - LeanPool.ScaleBridge.carbon_anchor_conditional
+  - LeanPool.ScaleBridge.mass_per_girth_cube
+  - LeanPool.ScaleBridge.attenKw_self_similar
+  - LeanPool.ScaleBridge.attenKw_grow
+  - LeanPool.ScaleBridge.three_percent_iff
+  - LeanPool.ScaleBridge.a3667_attenuated_below_57
+  - LeanPool.ScaleBridge.rxcj_band
+  - LeanPool.ScaleBridge.two_front_solve_unique
+  - LeanPool.ScaleBridge.third_front_consistent_iff
+  - LeanPool.ScaleBridge.one_front_underdetermined
+  - LeanPool.ScaleBridge.bridge_characterization
+  - LeanPool.ScaleBridge.ipr_bounds
+  - LeanPool.ScaleBridge.scale_missing_obstruction
+
+main_results:
+  - declaration: LeanPool.ScaleBridge.unitMonomial_invariant_iff
+    informal: >-
+      Over positive rationals, an integer-exponent monomial is invariant
+      under every independent rescaling of the base units exactly when
+      its exponent vector is in the kernel of the dimension matrix. The
+      mass divided by density and cubed length is a two-base-unit example.
+  - declaration: LeanPool.ScaleBridge.homogeneous_zero_determined_by_ratio
+    informal: >-
+      On pairs with a nonzero second coordinate, a degree-zero homogeneous observable is determined by their ratio (the rational two-coordinate projective chart).
+  - declaration: LeanPool.ScaleBridge.dimensionless_cannot_recover_scale
+    informal: >-
+      A scale-invariant observable has no decoder that recovers the input uniformly over all nonzero scalings.
+  - declaration: LeanPool.ScaleBridge.density_invariant_iff
+    informal: >-
+      For nonzero original mass, volume, and length factor, density is invariant exactly when the mass factor equals the cube of the length factor.
+  - declaration: LeanPool.ScaleBridge.replication_doubling
+    informal: >-
+      Doubling radius doubles girth, quadruples area, and multiplies mass and atom count by eight, at declared density and shape.
+  - declaration: LeanPool.ScaleBridge.carbon_anchor_conditional
+    informal: >-
+      At a fixed nonzero density and with nonzero volume and girth shape coefficients, equal mass forces equal girth. The theorem gives distinct girths with equal mass at different densities.
+  - declaration: LeanPool.ScaleBridge.mass_per_girth_cube
+    informal: >-
+      At nonzero girth, mass per girth cubed depends only on density and shape coefficients.
+  - declaration: LeanPool.ScaleBridge.attenKw_self_similar
+    informal: >-
+      Self-similar rescaling of boundary width and carrier wavelength leaves k*w, load, attenuation, and bounce unchanged.
+  - declaration: LeanPool.ScaleBridge.attenKw_grow
+    informal: >-
+      Growing dimensionless width k*w by a factor above one strictly attenuates more, whenever k*w is nonzero.
+  - declaration: LeanPool.ScaleBridge.three_percent_iff
+    informal: >-
+      Signed reflection rSharp = 3/100 holds exactly when the impedance ratio is 103/97: a condition on the outside medium, not a consequence of inside composition.
+  - declaration: LeanPool.ScaleBridge.a3667_attenuated_below_57
+    informal: >-
+      For the illustrative A3667 impedance interval and nonnegative load, every attenuated coherent signed bounce is positive and below 57/100.
+  - declaration: LeanPool.ScaleBridge.rxcj_band
+    informal: >-
+      For a rational impedance ratio in the illustrative RXCJ0352.9+1941 interval [896/1000, 1227/1000], signed bounce lies in (-7/100, 11/100) with reflected energy below 121/10000. The interval admits both signs.
+  - declaration: LeanPool.ScaleBridge.two_front_solve_unique
+    informal: >-
+      Two fronts of distinct physical widths determine scale and offset uniquely in the declared linear load model, with explicit formulas.
+  - declaration: LeanPool.ScaleBridge.third_front_consistent_iff
+    informal: >-
+      When the first two widths differ, all three fronts admit a common affine fit exactly when the collinearity determinant vanishes.
+  - declaration: LeanPool.ScaleBridge.one_front_underdetermined
+    informal: >-
+      One front never identifies the scale: every proposed scale admits an offset fitting the single front.
+  - declaration: LeanPool.ScaleBridge.bridge_characterization
+    informal: >-
+      For the fixed lattice mass of 19 native units, a scale s gives the electron anchor of 511/1000 MeV exactly when s = 511/19000.
+  - declaration: LeanPool.ScaleBridge.ipr_bounds
+    informal: >-
+      A normalized finite mode over n sites has inverse-participation readout sum |amp|^4 between 1/n and 1.
+  - declaration: LeanPool.ScaleBridge.scale_missing_obstruction
+    informal: >-
+      Capstone obstruction: dimensionless data cannot recover an absolute quantity, k*w cannot recover absolute width, bounce cannot recover absolute impedance, mass cannot recover girth without declared density, and an anchor-chosen scale returning the anchor is an identity.
+
+tags:
+  - mathematical-physics
+  - scale-invariance
+  - dimensional-analysis
+
+msc:
+  - 81Q05
+  - 35P25
