@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -231,3 +232,9 @@ theorem driven_attainment {G sigma r t : Rat}
     peak_radius_unique hG hs
   exact ⟨⟨G2, hG2, hG2u⟩, ⟨s2, hs2, hs2eq, hs2u⟩,
     speed_partner hs (by grind), ⟨r2, hr2, hr2eq⟩⟩
+
+end
+
+end VortexCoreInterface
+
+end LeanPool

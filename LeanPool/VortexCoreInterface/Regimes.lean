@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -205,3 +206,9 @@ theorem scaling_regimes {G sigma r k : Rat}
     partner_scaling (by grind) (by grind),
     speed_large_width_bound hG hs (by grind),
     angular_large_width_bound hG hs⟩
+
+end
+
+end VortexCoreInterface
+
+end LeanPool

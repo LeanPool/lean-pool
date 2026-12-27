@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -7,32 +8,13 @@ module
 
 /-! # Vortex core interface: peak and reciprocal pair
 
-Known relations, stated plainly: a point vortex
-outside its core has tangential speed given by a
-declared circulation coefficient over radius, and
-inside a finite core the speed rises from zero at
-the centre instead of diverging. The vortex record
-(Rankine combined vortex and Lamb-Oseen core
-profiles) is cited qualitatively only; no measured
-value is used anywhere, and no DOI is asserted for
-it in this package. Candidate: the interface width
-sigma is the core radius, and the speed profile is
-the declared coefficient times radius over radius
-squared plus sigma squared, with the coefficient
-absorbing the known constants and declared, not
-assigned. That profile has an interior peak
-exactly at radius sigma, rises strictly inside the
-core, falls strictly outside it, and gives equal
-speeds at reciprocal radii whose product is sigma
-squared. The peak location, the reciprocal pair,
-and the two-sided monotonicity are the
-discriminator: a sharp point vortex has none of
-them. Distinct from BounceInterface (reflection at
-a density step), CasimirInterfaceGap (boundary
-force), and DiffusionWidthInterface (intercept
-readout): here width is read from where the speed
-turns over. Interval feasibility built in from
-the start.
+The Burnham–Hallock tangential velocity has numerator G times radius and
+denominator radius squared plus sigma squared, with circulation 2πG and
+core radius sigma. Ahmad, Proctor, Limon Duparcmeur and Jacob discuss this
+profile in Review of Idealized Aircraft Wake Vortex Models (2014),
+equation (5). The standard continuous maximum is at the core radius.
+The width is interpreted as a candidate interface parameter. The
+observation and sampling theorems give its exact rational scope.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: every quantity is a declared
@@ -44,9 +26,7 @@ the card and formalization; Partin is not a
 coauthor and no C19 result is used. Background:
 Joseph Bolle, Zenodo DOI 10.5281/zenodo.24525538,
 CC BY 4.0, distinct from this Apache-2.0 source.
-Exact `Rat` throughout; squares are carried as
-repeated multiplication, no root, no pi, and no
-floating point.
+The velocity and angular readout use exact rational arithmetic.
 -/
 
 namespace LeanPool.VortexCoreInterface
@@ -921,3 +901,9 @@ theorem circulation_fraction {G sigma r : Rat}
           + sigma * sigma)
       = 1 - r * r / (r * r + sigma * sigma)
   grind
+
+end
+
+end VortexCoreInterface
+
+end LeanPool

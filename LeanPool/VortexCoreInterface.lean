@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -13,37 +14,45 @@ public import LeanPool.VortexCoreInterface.Interval
 public import LeanPool.VortexCoreInterface.Regimes
 
 /-!
-# VortexCoreInterface
+# Vortex core interface: peak and reciprocal pair
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known vortex
-relations and the specified dynamics.
+Source: url:https://github.com/malahydeal/lean-pool/tree/12f1320558ddefab64c5d0b01817e2f3db0c7e6e/LeanPool/VortexCoreInterface
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.VortexCoreInterface.core_profile_exact`,
+  `LeanPool.VortexCoreInterface.peak_maximum`, `LeanPool.VortexCoreInterface.side_monotonicity`,
+  `LeanPool.VortexCoreInterface.reciprocal_pair`,
+  `LeanPool.VortexCoreInterface.width_identification`,
+  `LeanPool.VortexCoreInterface.readout_threshold`,
+  `LeanPool.VortexCoreInterface.circulation_fraction`,
+  `LeanPool.VortexCoreInterface.interval_readout_bounds`,
+  `LeanPool.VortexCoreInterface.interval_width_bounds`,
+  `LeanPool.VortexCoreInterface.interval_common_width`,
+  `LeanPool.VortexCoreInterface.angular_readout_attainment_iff`,
+  `LeanPool.VortexCoreInterface.joint_angular_bands_feasible`,
+  `LeanPool.VortexCoreInterface.evolution_closed_form`,
+  `LeanPool.VortexCoreInterface.sampled_speed_comparison`,
+  `LeanPool.VortexCoreInterface.sampled_turnover`,
+  `LeanPool.VortexCoreInterface.phase_accumulation`,
+  `LeanPool.VortexCoreInterface.tolerance_attainment`,
+  `LeanPool.VortexCoreInterface.finite_arrival_obstruction`,
+  `LeanPool.VortexCoreInterface.driven_attainment`, `LeanPool.VortexCoreInterface.core_regimes`,
+  `LeanPool.VortexCoreInterface.scaling_regimes`,
+  `LeanPool.VortexCoreInterface.degeneracy_obstruction`,
+  `LeanPool.VortexCoreInterface.falsification_kill_criteria`,
+  `LeanPool.VortexCoreInterface.capstone_vortex_core_interface`
+Tags: mathematical-physics, interface, falsification
+MSC: 76B47, 76F10
+-/
 
-Known relations: a point vortex outside its core
-has tangential speed given by a declared
-circulation coefficient over radius, and inside a
-finite core the speed rises from zero at the centre
-instead of diverging; the vortex record (Rankine
-combined vortex and Lamb-Oseen core profiles) is
-cited qualitatively only with no measured value
-used and no DOI asserted. Candidate: the interface
-width sigma is the core radius and speed is the
-declared coefficient times radius over radius
-squared plus sigma squared. The profile peaks
-exactly at radius sigma, rises strictly inside the
-core, falls strictly outside it, and reads equal
-speeds at reciprocal radii whose product is sigma
-squared. Interval readouts force sharp bounds,
-tracers shear and a radius ramp turns over at the
-width, tolerance and driven targets are attained,
-exact arrival at the sharp speed is obstructed,
-and exact kill criteria are proved.
-Background: Joseph Bolle, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. C19 foundation is Greg D.
-Partin's construction, credited distinctly; not a
-coauthor, no C19 result used. Physical realization
-remains open.
+/-! ## Observations and sampled turnover
+
+The rational normalization of Burnham–Hallock uses circulation 2πG and core radius sigma.
+Its standard continuous velocity reaches a maximum at the core radius. The observation
+results characterize which positive angular bands admit a shared positive rational core
+and which inverse endpoints correspond to a physical width.
+
+A positive affine ramp can skip the continuous maximum. The product of two consecutive
+radii decides the sign of the sampled speed change. The first pair whose product reaches
+the squared core radius starts at a sampled maximum and ties exactly at the threshold.
 -/

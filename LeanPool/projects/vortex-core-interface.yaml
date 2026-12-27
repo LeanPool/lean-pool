@@ -3,36 +3,23 @@ slug: vortex-core-interface
 title: "Vortex core interface: peak and reciprocal pair"
 
 summary: >-
-  Exact rational formalization of a candidate interface
-  width as a vortex core radius. No added numbers:
-  circulation coefficient, width, radius, targets,
-  interval bounds, ramp increment, scaling, and
-  tolerance are declared inputs; the only known
-  relations used are point-vortex speed as declared
-  coefficient over radius outside the core and speed
-  rising from zero inside a finite core, with the
-  vortex record (Rankine combined vortex and
-  Lamb-Oseen core profiles) cited qualitatively
-  only, no measured value used, and no DOI asserted.
-  Speed is coefficient times radius over radius
-  squared plus width squared, peaks exactly at
-  radius equal to width, rises strictly inside the
-  core, falls strictly outside it, and reads equal
-  speeds at reciprocal radii whose product is width
-  squared. Interval readouts force sharp bounds,
-  tracers shear and a radius ramp turns over at the
-  width, tolerance and driven targets are attained,
-  and exact arrival at the sharp speed is
-  obstructed. Scaling regimes, obstructions, and
-  exact kill criteria are proved. C19 foundation is
-  Greg D. Partin's construction, credited
-  distinctly, not a coauthor, no C19 result used.
-  Candidate model only; physical realization
-  remains open.
+  Rational Burnham–Hallock tangential velocity with circulation 2πG and core
+  radius sigma. The standard continuous peak lies at the core radius. See
+  Ahmad et al., Review of Idealized Aircraft Wake Vortex Models, equation (5)
+  (https://ntrs.nasa.gov/api/citations/20140003974/downloads/20140003974.pdf#page=3).
+  Two positive angular bands admit a shared positive rational width when their
+  clipped inverse intersection has positive span or is a singleton at a
+  positive rational square. Each inverse endpoint requires its own positive
+  square test. On a positive affine radius ramp, the product of consecutive
+  radii determines which sampled speed is larger, including on steps that
+  straddle the core. The first pair whose product reaches the squared core
+  radius starts at a sampled maximum.
 
 branch: mathematical physics
 
 entry_module: LeanPool.VortexCoreInterface
+
+license: Apache-2.0
 
 authors:
   - Joe Bolle
@@ -43,9 +30,9 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/12f1320558ddefab64c5d0b01817e2f3db0c7e6e/LeanPool/VortexCoreInterface
+  commit: 12f1320558ddefab64c5d0b01817e2f3db0c7e6e
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/vortex-core-interface
   license: Apache-2.0
 
 status: verified
@@ -53,17 +40,11 @@ status: verified
 provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joe Bolle directed the research, designed and
-  selected the model, and reviewed the result; Kai (AI) wrote most of
-  the Lean proofs and carried out the formalization and pool port. Joe
-  Bolle is responsible for the submission, on branch
-  malahydeal/vortex-core-interface of malahydeal/lean-pool. Licenses distinct: this
-  Lean source Apache-2.0; background main paper Zenodo DOI
-  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
-  MIT, credited distinctly, not a coauthor, no C19 result used;
-  vortex record cited qualitatively only, no measured value
-  used and no DOI asserted. No added numbers: declared inputs only, all else falls out
-  of the known vortex relations and the specified dynamics.
+  Joe Bolle directed the research, selected the model and reviewed the result.
+  Kai (AI) wrote most Lean proofs and carried out the formalization and pool port.
+  The original Lean development is Apache-2.0. Joseph Bolle's paper is CC BY 4.0
+  background. Greg D. Partin's MIT C19 foundation is credited separately.
+  The velocity law is the published Burnham–Hallock profile.
 
 main_declarations:
   - LeanPool.VortexCoreInterface.core_profile_exact
@@ -76,7 +57,11 @@ main_declarations:
   - LeanPool.VortexCoreInterface.interval_readout_bounds
   - LeanPool.VortexCoreInterface.interval_width_bounds
   - LeanPool.VortexCoreInterface.interval_common_width
+  - LeanPool.VortexCoreInterface.angular_readout_attainment_iff
+  - LeanPool.VortexCoreInterface.joint_angular_bands_feasible
   - LeanPool.VortexCoreInterface.evolution_closed_form
+  - LeanPool.VortexCoreInterface.sampled_speed_comparison
+  - LeanPool.VortexCoreInterface.sampled_turnover
   - LeanPool.VortexCoreInterface.phase_accumulation
   - LeanPool.VortexCoreInterface.tolerance_attainment
   - LeanPool.VortexCoreInterface.finite_arrival_obstruction
@@ -93,7 +78,8 @@ main_results:
       speed positive, zero at centre, peak value at width, radius times angular rate, circulation fraction, below sharp with exact ratio.
   - declaration: LeanPool.VortexCoreInterface.peak_maximum
     informal: >-
-      speed at most peak, equality iff radius equals width, exact peak gap.
+      The standard Burnham–Hallock continuous maximum is at the core radius,
+      with its stated exact speed and gap.
   - declaration: LeanPool.VortexCoreInterface.side_monotonicity
     informal: >-
       speed rises strictly inside the core and falls strictly outside it; angular rate falls with radius.
@@ -111,16 +97,35 @@ main_results:
       circulation fraction below one, half at width, partner fraction complementary.
   - declaration: LeanPool.VortexCoreInterface.interval_readout_bounds
     informal: >-
-      interval angular readout forces sharp recovered width-squared bounds, span exact.
+      Positive interval angular readouts bound squared width through the inverse,
+      with exact algebraic span. Endpoints require separate physical attainability tests.
   - declaration: LeanPool.VortexCoreInterface.interval_width_bounds
     informal: >-
       speed trapped between endpoint speeds inside and outside the core and across a width interval.
   - declaration: LeanPool.VortexCoreInterface.interval_common_width
     informal: >-
       two radii sharing one width have overlapping recovered intervals; disjoint intervals falsify.
+  - declaration: LeanPool.VortexCoreInterface.angular_readout_attainment_iff
+    informal: >-
+      At a positive circulation coefficient and positive angular value, a unique positive rational width
+      exists precisely when the inverse offset is a positive rational square.
+  - declaration: LeanPool.VortexCoreInterface.joint_angular_bands_feasible
+    informal: >-
+      Positive bands share a positive rational width when their clipped inverse intersection has
+      positive span or a singleton at a positive rational square. Any offset in the intersection,
+      including an endpoint, is realized exactly when it is a positive square.
   - declaration: LeanPool.VortexCoreInterface.evolution_closed_form
     informal: >-
       phase and speed accumulation closed forms, ramp crosses width and phase exceeds target in finite steps.
+  - declaration: LeanPool.VortexCoreInterface.sampled_speed_comparison
+    informal: >-
+      Consecutive positive affine ramp samples rise, tie, or fall as their radii's product lies below,
+      equals, or lies above the squared core radius. This includes samples straddling the core.
+  - declaration: LeanPool.VortexCoreInterface.sampled_turnover
+    informal: >-
+      The first sample pair whose product reaches the squared core radius starts at a global sampled
+      maximum. All earlier pairs rise and all later pairs fall. The threshold pair ties only at
+      equality of the product and squared radius.
   - declaration: LeanPool.VortexCoreInterface.phase_accumulation
     informal: >-
       tracer shear closed form, positive, exceeds every target in finite steps.

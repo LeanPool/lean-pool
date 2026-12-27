@@ -5,37 +5,22 @@ version: "v0.4"
 project:
   name: "Vortex core interface: peak and reciprocal pair"
   description: >-
-    Exact rational formalization of a candidate interface
-    width as a vortex core radius. No added numbers:
-    circulation coefficient, width, radius, targets,
-    interval bounds, ramp increment, scaling, and
-    tolerance are declared inputs; the only known
-    relations used are point-vortex speed as declared
-    coefficient over radius outside the core and speed
-    rising from zero inside a finite core, with the
-    vortex record (Rankine combined vortex and
-    Lamb-Oseen core profiles) cited qualitatively
-    only, no measured value used, and no DOI asserted.
-    Speed is coefficient times radius over radius
-    squared plus width squared, peaks exactly at
-    radius equal to width, rises strictly inside the
-    core, falls strictly outside it, and reads equal
-    speeds at reciprocal radii whose product is width
-    squared. Interval readouts force sharp bounds,
-    tracers shear and a radius ramp turns over at the
-    width, tolerance and driven targets are attained,
-    and exact arrival at the sharp speed is
-    obstructed. Scaling regimes, obstructions, and
-    exact kill criteria are proved. C19 foundation is
-    Greg D. Partin's construction, credited
-    distinctly, not a coauthor, no C19 result used.
-    Candidate model only; physical realization
-    remains open.
+    Rational Burnham–Hallock tangential velocity with circulation 2πG and
+    its standard continuous peak at the core radius. Positive angular bands
+    have an exact rational-square feasibility criterion. The product of
+    consecutive radii governs the precise sampled turnover on a positive
+    affine radius ramp.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: "VortexCoreInterface original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/12f1320558ddefab64c5d0b01817e2f3db0c7e6e/LeanPool/VortexCoreInterface"
+    type: "software"
+    relationship: "other"
+    note: "Original Apache-2.0 Lean development."
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -54,31 +39,27 @@ sources:
       C19 lattice foundation credited to Greg D. Partin, MIT,
       distinct from this project; Partin is not a coauthor,
       no C19 result is used.
-  - title: "Rankine combined vortex and Lamb-Oseen core profiles"
-    authors: []
-    id: "vortex record"
+  - title: "Review of Idealized Aircraft Wake Vortex Models"
+    authors: ["Nashat N. Ahmad", "Fred H. Proctor", "Fanny M. Limon Duparcmeur", "Don Jacob"]
+    id: "https://ntrs.nasa.gov/api/citations/20140003974/downloads/20140003974.pdf#page=3"
     type: "paper"
-    relationship: "background"
+    relationship: "other"
     note: >-
-      Cited for the qualitative vortex record and the
-      known point-vortex and finite-core relations only; no measured
-      value is used anywhere in the formalization and no
-      DOI is asserted for this record.
+      Equation (5) attributes the model to Burnham and Hallock (1982).
+      The circulation coefficient is G = Γ₀/(2π), and sigma is the core radius
+      at the standard continuous maximum of tangential velocity.
 
 classification:
   msc2020: ["76B47", "76F10"]
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate
-    model only. Circulation coefficient, width, radius, targets,
-    interval bounds, ramp increment, scaling, and tolerance are
-    declared inputs; no values are assigned and no data is
-    invented. The only known relations used are point-vortex
-    speed outside the core and speed rising from zero inside a
-    finite core. Whether a physical interface realizes the width
-    remains open; a single speed or angular readout cannot return
-    width or radius, proved as obstructions.
+    The tangential velocity law and continuous peak belong to the
+    Burnham–Hallock model. The angular observations use positive circulation
+    coefficient and positive readout values. Physical inverse endpoints
+    require positive rational squares. Sampled turnover depends on the
+    product of consecutive positive ramp radii and can occur away from
+    the continuous peak.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -123,7 +104,23 @@ status:
       file: "LeanPool/VortexCoreInterface/Interval.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VortexCoreInterface.angular_readout_attainment_iff"
+      file: "LeanPool/VortexCoreInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VortexCoreInterface.joint_angular_bands_feasible"
+      file: "LeanPool/VortexCoreInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.VortexCoreInterface.evolution_closed_form"
+      file: "LeanPool/VortexCoreInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VortexCoreInterface.sampled_speed_comparison"
+      file: "LeanPool/VortexCoreInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.VortexCoreInterface.sampled_turnover"
       file: "LeanPool/VortexCoreInterface/Evolution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -179,18 +176,14 @@ automation:
     formalization. Joe Bolle is responsible for the
     submission. Licenses distinct: this source Apache-2.0,
     Zenodo background CC BY 4.0, C19 foundation MIT,
-    vortex record cited qualitatively only.
+    the Burnham–Hallock profile is credited via equation (5) of the NASA review.
 
 fidelity:
   divergences: >-
-    All physical inputs are declared variables; no added
-    numbers and no invented data. Exact rational arithmetic
-    throughout with squares carried as repeated
-    multiplication, no root, no pi, and no floating point;
-    the circulation coefficient absorbs the known constants
-    and is declared, not assigned. The core-width speed
-    profile is the candidate model being tested, not
-    established physics.
+    The circulation coefficient absorbs the constant 2π. Physical inputs and
+    observational outputs are rational. Positive-span feasibility uses real
+    square roots and density to exhibit a rational width. Singleton feasibility
+    and endpoint attainment retain the exact positive rational-square test.
 
 review:
   status: "agent-reviewed"
@@ -198,8 +191,7 @@ review:
     Challenge statements restate the main declarations as pi
     types with exact binders, under open
     LeanPool.VortexCoreInterface rather than a namespace.
-    Submission differs from Challenge only in proof terms
-    and underscore-prefixed hypothesis binder names.
+    Both files export the exercises, and their text differs only in proof terms.
     Imports lists entry, core, and Submission, excluding
     Challenge, with the canonical generated header. Branch
     malahydeal/vortex-core-interface.

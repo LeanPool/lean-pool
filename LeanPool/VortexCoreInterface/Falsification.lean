@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -157,3 +158,9 @@ theorem capstone_vortex_core_interface
     recoveredWidthFromPeak_peak hG hs,
     speed_lt_sharp hG hs hr,
     circFrac_lt_one hs⟩
+
+end
+
+end VortexCoreInterface
+
+end LeanPool
