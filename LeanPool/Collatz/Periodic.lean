@@ -101,7 +101,7 @@ theorem shift_periodic_eq_range {p : ℕ} (hp : 1 ≤ p) :
     have h2 := perPt_mul hp a
     exact (hu.mul_left_inj).1 (h2.trans h1.symm)
   · rintro ⟨a, rfl⟩
-    exact perPt_fixed hp a.2
+    exact perPt_fixed hp a.isLt
 
 lemma perPt_injective {p : ℕ} (hp : 1 ≤ p) :
     Function.Injective (fun a : Fin (2 ^ p) => perPt p a) := by

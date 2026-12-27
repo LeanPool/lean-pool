@@ -86,7 +86,7 @@ theorem cycle_identity {n p : ℕ} (hc : IsCycle n p) :
 
 /-- A cycle has at least one odd step. -/
 lemma odds_nonempty {n p : ℕ} (hc : IsCycle n p) : (odds n p).Nonempty := by
-  rw [nonempty_iff_ne_empty]
+  rw [← ne_empty_iff_nonempty]
   intro he
   have h := cycle_identity hc
   rw [he, prod_empty, prod_empty, mul_one] at h

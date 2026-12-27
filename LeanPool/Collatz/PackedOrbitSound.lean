@@ -147,7 +147,9 @@ private theorem vectorStep_spec {f : ℕ → ℕ} (hbound : ∀ i < 434, f i < l
     intro i _
     rcases Nat.mod_two_eq_zero_or_one (f i) with h | h <;>
       simp [parity, h] <;> norm_num [laneBase]
-  rw [vectorStep, hparity, hmask, pack_and hbound hmod, ← pack_mul, ← pack_add, ← pack_add]
+  rw [vectorStep, hparity]
+  dsimp only
+  rw [hmask, pack_and hbound hmod, ← pack_mul, ← pack_add, ← pack_add]
   have hsum : pack 434 (fun i => f i +
       2 * (f i &&& (laneBase - 1) * parity i) + parity i) =
       pack 434 (fun i => 2 * kstepT (f i)) := by

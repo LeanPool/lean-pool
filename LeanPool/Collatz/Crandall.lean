@@ -186,7 +186,7 @@ theorem card_reachesOne_ge_rpow (N : ℕ) (hN : 1 ≤ N) :
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), Real.rpow_def_of_pos (by norm_num)]
     rw [show Real.log 86 * (((d + 1 : ℕ) : ℝ) * (Real.log 2 / Real.log 86)) =
         ((d + 1 : ℕ) : ℝ) * Real.log 2 by field_simp]
-    rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
+    rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)]
   calc (N : ℝ) ^ (Real.log 2 / Real.log 86)
       ≤ ((86 : ℝ) ^ (d + 1)) ^ (Real.log 2 / Real.log 86) :=
         Real.rpow_le_rpow (by positivity) (by exact_mod_cast hhi.le) hc

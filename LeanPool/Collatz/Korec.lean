@@ -170,9 +170,9 @@ lemma korec_real {c : ℝ} (hc : Real.log 3 / Real.log 4 < c) :
     nlinarith
   have hE : (2 : ℝ) ^ (c * t) = Real.exp (Real.log 2 * (c * t)) := Real.rpow_def_of_pos two_pos _
   have e1 : (4 : ℝ) * 3 ^ s = Real.exp (Real.log 4 + s * Real.log 3) := by
-    rw [Real.exp_add, Real.exp_log (by norm_num), Real.exp_nat_mul, Real.exp_log (by norm_num)]
+    rw [Real.exp_add, Real.exp_log (by norm_num), Real.exp_natCast_mul, Real.exp_log (by norm_num)]
   have e2 : (2 : ℝ) * (3 / 2) ^ t = Real.exp (Real.log 2 + t * Real.log (3 / 2)) := by
-    rw [Real.exp_add, Real.exp_log (by norm_num), Real.exp_nat_mul, Real.exp_log (by norm_num)]
+    rw [Real.exp_add, Real.exp_log (by norm_num), Real.exp_natCast_mul, Real.exp_log (by norm_num)]
   have i1 := Real.exp_lt_exp.mpr hA
   have i2 := Real.exp_lt_exp.mpr hB
   rw [← e1, ← hE] at i1
