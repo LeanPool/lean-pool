@@ -1,6 +1,6 @@
 slug: hubble-interface-readout
 
-title: "Hubble interface readout: inverse-distance discrepancy and recovery of rate and offset"
+title: "Hubble interface readout: discrepancy falls as inverse distance, two distances identify rate and offset"
 
 summary: >-
   Exact rational formalization of a candidate interface offset
@@ -13,19 +13,22 @@ summary: >-
   declared rate plus offset over d, so discrepancy falls in
   exact inverse proportion to distance, keeps one sign, and
   cannot be constant at two distinct distances for nonzero
-  offset. Exact rational readouts at two distinct positive
-  distances identify the signed rate and
+  offset. Readouts at two distinct distances identify rate and
   offset exactly and uniquely; a third readout is consistent
-  iff an exact cross condition holds. With known gain and measurements at nonzero distances,
-  the interval observation results determine the entire feasible interval of signed initial
-  offsets under bounds on the common rate and offset, including its exact singleton criterion.
-  Offset relaxation
+  iff an exact cross condition holds. Offset relaxation
   evolution has exact closed forms, attains every tolerance at
   stable gain, arrives exactly only from zero offset or unit
   gain, and splits into exact gain regimes. Independent-channel
   discrimination, sigma recovery at known nonzero coupling,
   single-distance and coupling-width obstructions, and exact
-  kill criteria are proved. C19 foundation is Greg D. Partin's
+  kill criteria are proved. Interval-valued readouts give
+  sharp attained bounds on rate and offset with exact
+  widths, sign decisiveness exactly from interval
+  disjointness, third-distance prediction intervals whose
+  overlap with a third readout interval is exactly
+  feasibility (convex between the distances, amplified
+  beyond the far one), and offset uncertainty that shrinks
+  with separation and is unbounded for close readouts. C19 foundation is Greg D. Partin's
   construction, credited distinctly, not a coauthor, no C19
   result used. Candidate model only; physical realization
   remains open.
@@ -43,17 +46,14 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool/tree/ad780d50e6772c11162d8048c9e1354bbecccf8f/LeanPool/HubbleInterfaceReadout
+  url: https://github.com/malahydeal/lean-pool
   github_repo: malahydeal/lean-pool
   branch: malahydeal/hubble-interface-readout
-  commit: ad780d50e6772c11162d8048c9e1354bbecccf8f
   license: Apache-2.0
-
-license: Apache-2.0
 
 status: verified
 
-provenance: AI
+provenance: ai
 
 provenance_evidence: >-
   AI provenance: Joe Bolle directed the research, designed and
@@ -67,8 +67,7 @@ provenance_evidence: >-
   coauthor, no C19 result used; expansion-rate readout record
   cited qualitatively only, no measured value used. No added
   numbers: declared inputs only, all else falls out of the known
-  Hubble relation and the specified dynamics. The interval observation model is a Lean Pool
-  follow-up to the pinned original formalization.
+  Hubble relation and the specified dynamics.
 
 main_declarations:
   - LeanPool.HubbleInterfaceReadout.discrepancy_inverse_distance
@@ -86,9 +85,11 @@ main_declarations:
   - LeanPool.HubbleInterfaceReadout.single_distance_obstruction
   - LeanPool.HubbleInterfaceReadout.falsification_kill_criteria
   - LeanPool.HubbleInterfaceReadout.capstone_hubble_interface_readout
-  - LeanPool.HubbleInterfaceReadout.readout_offset_interval_iff
-  - LeanPool.HubbleInterfaceReadout.readout_joint_feasibility_iff
-  - LeanPool.HubbleInterfaceReadout.readout_offset_identifiable_iff
+  - LeanPool.HubbleInterfaceReadout.interval_bounds_sharp
+  - LeanPool.HubbleInterfaceReadout.interval_sign_determination
+  - LeanPool.HubbleInterfaceReadout.interval_third_distance_between
+  - LeanPool.HubbleInterfaceReadout.interval_third_distance_beyond
+  - LeanPool.HubbleInterfaceReadout.interval_separation_uncertainty
 
 main_results:
   - declaration: LeanPool.HubbleInterfaceReadout.discrepancy_inverse_distance
@@ -96,7 +97,7 @@ main_results:
       Discrepancy is exactly offset over distance, absolute discrepancy strictly falls with distance, ratio across distances is the inverse distance ratio, sign constant, no constant discrepancy at distinct distances for nonzero offset.
   - declaration: LeanPool.HubbleInterfaceReadout.two_distance_identification
     informal: >-
-      Readouts at two distinct distances attain exactly one rate-offset pair: recovered pair reproduces both readouts and every reproducing pair equals it.
+      Readouts at two distinct positive distances attain exactly one rate-offset pair: recovered pair reproduces both readouts and every reproducing pair equals it. Scope is rational readouts with signed offset; no positivity of rate or offset is assumed, distances are the physical condition.
   - declaration: LeanPool.HubbleInterfaceReadout.three_distance_consistency
     informal: >-
       A third readout is consistent with some rate-offset pair reproducing all three iff the exact cross condition holds; mismatch falsifies with no refit.
@@ -108,7 +109,7 @@ main_results:
       Exact closed forms for offset, discrepancy, apparent rate at every iterate, one-step factor, and total discrepancy summed over first n steps at nonzero gain.
   - declaration: LeanPool.HubbleInterfaceReadout.evolution_distance_ratio_invariant
     informal: >-
-      Distance-weighted discrepancy is the same evolving offset at both distances at every iterate; the apparent-rate difference is that offset times the reciprocal-distance difference, so it evolves with the offset, while the ratio of the two nonzero discrepancies is the inverse distance ratio at every iterate.
+      Distance-weighted discrepancy is the same offset at both distances at every iterate. The invariant is the ratio of the two discrepancies, equal to the inverse distance ratio at every iterate while the offset is nonzero; the apparent-rate difference is offset times the inverse-distance gap and is not invariant, it relaxes with the offset.
   - declaration: LeanPool.HubbleInterfaceReadout.tolerance_attainment_evolution
     informal: >-
       Gain strictly between zero and two attains every declared tolerance for discrepancy and offset after finitely many steps.
@@ -136,21 +137,22 @@ main_results:
   - declaration: LeanPool.HubbleInterfaceReadout.capstone_hubble_interface_readout
     informal: >-
       Capstone: inverse-distance discrepancy falloff, exact two-distance identification, tolerance attainment at stable gain, channel below apparent rate below unit coupling. Candidate only.
-  - declaration: LeanPool.HubbleInterfaceReadout.readout_offset_interval_iff
+
+  - declaration: LeanPool.HubbleInterfaceReadout.interval_bounds_sharp
     informal: >-
-      For known relaxation gain and any finite family of rational interval measurements at
-      nonzero distances, the entire feasible range of signed initial offsets under bounds on
-      the common rate and offset is the tightened interval when the equal-sensitivity
-      comparisons are consistent.
-  - declaration: LeanPool.HubbleInterfaceReadout.readout_joint_feasibility_iff
+      Interval readouts at two positive distances force offset and rate into explicit intervals; both endpoints attained at readout corners, every intermediate offset and rate attained, widths exact in readout widths over inverse-distance gap, and attaining an offset endpoint forces the opposite rate endpoint, so projections are sharp but not independent.
+  - declaration: LeanPool.HubbleInterfaceReadout.interval_sign_determination
     informal: >-
-      Bounded rational common rates and initial offsets fit every interval measurement
-      exactly when the tightened offset bounds are ordered and every equal-sensitivity
-      comparison is consistent.
-  - declaration: LeanPool.HubbleInterfaceReadout.readout_offset_identifiable_iff
+      Offset sign forced positive iff near readout interval strictly above far interval, forced negative iff strictly below, and zero offset feasible iff the intervals overlap; sign decisiveness is interval disjointness.
+  - declaration: LeanPool.HubbleInterfaceReadout.interval_third_distance_between
     informal: >-
-      The initial offset is uniquely determined by the bounded interval measurements exactly
-      when the compatible tightened offset bounds coincide.
+      Third readout between the distances predicted inside a convex combination of the readout intervals, weights positive summing to one, prediction width the same convex combination and never above any common width bound; third interval feasible iff it overlaps the predicted interval, disjointness falsifies with errors included.
+  - declaration: LeanPool.HubbleInterfaceReadout.interval_third_distance_beyond
+    informal: >-
+      Third readout beyond the far distance predicted inside an extrapolated interval, near weight negative and far weight above one, prediction width amplified and strictly above the far readout width when either readout width is positive; third interval feasible iff it overlaps the predicted interval.
+  - declaration: LeanPool.HubbleInterfaceReadout.interval_separation_uncertainty
+    informal: >-
+      Offset uncertainty strictly shrinks as the second readout moves farther out, midpoint distance amplifies it by exact factor 1 plus distance ratio, and it exceeds every declared bound as the second distance approaches the first, so close readouts cannot identify the offset.
 
 tags:
   - mathematical-physics
