@@ -1,0 +1,203 @@
+slug: vortex-core-interface
+
+title: "Vortex core interface: joint recovery and sampled turnover"
+
+summary: >-
+  Rational Burnham–Hallock tangential velocity with circulation 2πG and core
+  radius sigma. Two positive angular bands at ordered radii determine exact
+  bounds on compatible squared widths even when the circulation is unknown.
+  For separated bands the resulting interval must have positive span or be a
+  singleton at a positive rational square. At any compatible width, the
+  circulation lies in the intersection of the two scaled bands. A positive
+  affine radius ramp gives an exact sampled turnover. The observed peak lies
+  in the turnover pair if the model gaps to the immediate outside neighbors
+  exceed twice the uniform error bound. The left gap is needed only when
+  a preceding sample exists. The standard
+  continuous peak is given by the Burnham–Hallock profile in Ahmad et al.,
+  equation (5)
+  (https://ntrs.nasa.gov/api/citations/20140003974/downloads/20140003974.pdf#page=3).
+  The normalized pointwise speed comparisons correspond to the scalar form
+  of Tau Ceti's Kaplansky difference identity
+  (https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Kaplansky.lean#L141-L149).
+
+branch: mathematical physics
+
+entry_module: LeanPool.VortexCoreInterface
+
+license: Apache-2.0
+
+authors:
+  - Joseph Bolle
+  - Kai
+
+source:
+  title: VortexCoreInterface original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joseph Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool/tree/12f1320558ddefab64c5d0b01817e2f3db0c7e6e/LeanPool/VortexCoreInterface
+  commit: 12f1320558ddefab64c5d0b01817e2f3db0c7e6e
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  Joe Bolle directed the research, selected the model and reviewed the result.
+  Kai (AI) wrote most Lean proofs and carried out the formalization and pool port.
+  The original Lean development is Apache-2.0. Joseph Bolle's paper is CC BY 4.0
+  background. Greg D. Partin's MIT C19 foundation is credited separately.
+  The velocity law is the published Burnham–Hallock profile.
+
+main_declarations:
+  - LeanPool.VortexCoreInterface.core_profile_exact
+  - LeanPool.VortexCoreInterface.peak_maximum
+  - LeanPool.VortexCoreInterface.side_monotonicity
+  - LeanPool.VortexCoreInterface.reciprocal_pair
+  - LeanPool.VortexCoreInterface.width_identification
+  - LeanPool.VortexCoreInterface.readout_threshold
+  - LeanPool.VortexCoreInterface.circulation_fraction
+  - LeanPool.VortexCoreInterface.interval_readout_bounds
+  - LeanPool.VortexCoreInterface.interval_width_bounds
+  - LeanPool.VortexCoreInterface.interval_common_width
+  - LeanPool.VortexCoreInterface.angular_readout_attainment_iff
+  - LeanPool.VortexCoreInterface.joint_angular_bands_feasible
+  - LeanPool.VortexCoreInterface.joint_angular_bands_unknown_coefficient
+  - LeanPool.VortexCoreInterface.evolution_closed_form
+  - LeanPool.VortexCoreInterface.sampled_speed_comparison
+  - LeanPool.VortexCoreInterface.sampled_turnover
+  - LeanPool.VortexCoreInterface.sampled_peak_localized_under_error
+  - LeanPool.VortexCoreInterface.phase_accumulation
+  - LeanPool.VortexCoreInterface.tolerance_attainment
+  - LeanPool.VortexCoreInterface.finite_arrival_obstruction
+  - LeanPool.VortexCoreInterface.driven_attainment
+  - LeanPool.VortexCoreInterface.core_regimes
+  - LeanPool.VortexCoreInterface.scaling_regimes
+  - LeanPool.VortexCoreInterface.degeneracy_obstruction
+  - LeanPool.VortexCoreInterface.falsification_kill_criteria
+  - LeanPool.VortexCoreInterface.capstone_vortex_core_interface
+
+main_results:
+  - declaration: LeanPool.VortexCoreInterface.core_profile_exact
+    informal: >-
+      speed positive, zero at centre, peak value at width, radius times angular rate, circulation fraction, below sharp with exact ratio.
+  - declaration: LeanPool.VortexCoreInterface.peak_maximum
+    informal: >-
+      For positive coefficient and core width the standard Burnham–Hallock
+      continuous maximum is at the core radius,
+      with its stated exact speed and gap.
+  - declaration: LeanPool.VortexCoreInterface.side_monotonicity
+    informal: >-
+      speed rises strictly inside the core and falls strictly outside it; angular rate falls with radius.
+  - declaration: LeanPool.VortexCoreInterface.reciprocal_pair
+    informal: >-
+      equal speeds iff radii equal or product is width squared; partner radius reads equal speed.
+  - declaration: LeanPool.VortexCoreInterface.width_identification
+    informal: >-
+      The angular readout recovers squared width for known positive circulation
+      coefficient and positive observation radius. The peak readout recovers
+      width for known positive circulation coefficient. The positive width is unique.
+  - declaration: LeanPool.VortexCoreInterface.readout_threshold
+    informal: >-
+      angular threshold, circulation half threshold, and peak threshold exact both directions.
+  - declaration: LeanPool.VortexCoreInterface.circulation_fraction
+    informal: >-
+      circulation fraction below one, half at width, partner fraction complementary.
+  - declaration: LeanPool.VortexCoreInterface.interval_readout_bounds
+    informal: >-
+      Positive interval angular readouts bound squared width through the inverse,
+      with exact algebraic span. Endpoints require separate physical attainability tests.
+  - declaration: LeanPool.VortexCoreInterface.interval_width_bounds
+    informal: >-
+      At an observation radius in the positive radius interval, speed lies
+      between the endpoint speeds on either side of the core. If the core width
+      also lies in that interval, its endpoint widths bound the speed there.
+  - declaration: LeanPool.VortexCoreInterface.interval_common_width
+    informal: >-
+      two radii sharing one width have overlapping recovered intervals; disjoint intervals falsify.
+  - declaration: LeanPool.VortexCoreInterface.angular_readout_attainment_iff
+    informal: >-
+      At a positive circulation coefficient and positive angular value, a unique positive rational width
+      exists precisely when the inverse offset is a positive rational square.
+  - declaration: LeanPool.VortexCoreInterface.joint_angular_bands_feasible
+    informal: >-
+      Positive bands share a positive rational width when their clipped inverse intersection has
+      positive span or a singleton at a positive rational square. Any offset in the intersection,
+      including an endpoint, is realized exactly when it is a positive square.
+  - declaration: LeanPool.VortexCoreInterface.joint_angular_bands_unknown_coefficient
+    informal: >-
+      For positive ordered angular bands at two increasing nonnegative radii,
+      the second band's lower endpoint must lie strictly below the first
+      band's upper endpoint. The bands give an exact lower bound on squared
+      width and, when separated in the other direction, an upper bound. The
+      bounded interval is feasible precisely for positive span or a singleton
+      at a positive rational square, with no upper bound in the overlapping case.
+  - declaration: LeanPool.VortexCoreInterface.evolution_closed_form
+    informal: >-
+      Phase and speed have closed accumulation formulas. A ramp with positive
+      increment has a sample at or above the width. At a fixed radius and with
+      positive coefficient and width, phase separately exceeds any target.
+  - declaration: LeanPool.VortexCoreInterface.sampled_speed_comparison
+    informal: >-
+      On a ramp with positive increment, consecutive sampled speeds increase,
+      tie, or decrease as the radius product lies below, equals, or exceeds the
+      squared width. This includes samples straddling the core.
+  - declaration: LeanPool.VortexCoreInterface.sampled_turnover
+    informal: >-
+      The first sample pair whose product reaches the squared core radius starts at a global sampled
+      maximum. All earlier pairs rise and all later pairs fall. The threshold pair ties only at
+      equality of the product and squared radius.
+  - declaration: LeanPool.VortexCoreInterface.sampled_peak_localized_under_error
+    informal: >-
+      With positive coefficient, width, initial radius and increment, the
+      observed speed at the first turnover sample beats every sample outside
+      the turnover pair if the model gaps to the immediate outside neighbors
+      exceed twice the uniform error bound. The left gap is required only when
+      there is a preceding sample.
+  - declaration: LeanPool.VortexCoreInterface.phase_accumulation
+    informal: >-
+      tracer shear closed form, positive, exceeds every target in finite steps.
+  - declaration: LeanPool.VortexCoreInterface.tolerance_attainment
+    informal: >-
+      For positive coefficient and observation radius, every positive tolerance
+      admits a positive width that puts speed below it. Angular rate and peak
+      speed each have a separate width witness.
+  - declaration: LeanPool.VortexCoreInterface.finite_arrival_obstruction
+    informal: >-
+      At strictly positive coefficient, observation radius and core width, the
+      speed reaches neither zero nor the sharp speed, angular rate and peak
+      speed stay nonzero, and the circulation fraction cannot equal one.
+  - declaration: LeanPool.VortexCoreInterface.driven_attainment
+    informal: >-
+      driven coefficient and driven width attain targets uniquely; partner and peak radius attained.
+  - declaration: LeanPool.VortexCoreInterface.core_regimes
+    informal: >-
+      zero width exactly sharp; half and double width read four fifths of peak, equal by reciprocal pair.
+  - declaration: LeanPool.VortexCoreInterface.scaling_regimes
+    informal: >-
+      Joint positive scaling of coefficient, width and radius leaves speed
+      invariant. At fixed coefficient, scaling both width and radius by the same
+      positive factor divides speed by that factor. Large-width speed and angular
+      rate have explicit upper bounds.
+  - declaration: LeanPool.VortexCoreInterface.degeneracy_obstruction
+    informal: >-
+      A single speed readout does not identify width or radius across all
+      positive parameter triples. A single angular readout does not identify
+      width. Both readouts are invariant under reversal of the width sign.
+  - declaration: LeanPool.VortexCoreInterface.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: peak bound, reciprocal equality, two-sided monotonicity, circulation and sharp bounds.
+  - declaration: LeanPool.VortexCoreInterface.capstone_vortex_core_interface
+    informal: >-
+      capstone: peak bound and location, reciprocal pair, width identification. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 76B47
+  - 76F10
