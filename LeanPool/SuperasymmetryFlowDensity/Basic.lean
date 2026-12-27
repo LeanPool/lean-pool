@@ -56,13 +56,7 @@ namespace LeanPool.SuperasymmetryFlowDensity
 
 public section
 
-/-! ## Rational helpers
-
-Plain Lean, no Mathlib import, so the package
-compiles with a plain toolchain. Absolute value and
-power are defined by recursion and the few facts
-needed are proved here.
--/
+/-! ## Rational helpers -/
 
 theorem div_pos_of_pos_of_pos
     {a b : Rat} (ha : 0 < a) (hb : 0 < b) :
@@ -78,15 +72,6 @@ theorem div_nonneg_of_nonneg_of_pos
   · have := div_pos_of_pos_of_pos
       (show (0 : Rat) < a by grind) hb
     grind
-
-theorem nat_cast_nonneg (n : Nat) :
-    (0 : Rat) ≤ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h : (((k + 1 : Nat)) : Rat)
-        = (k : Rat) + 1 := by simp
-    rw [h]; grind
 
 theorem exists_nat_gt (x : Rat) :
     ∃ n : Nat, x < n := by
@@ -114,67 +99,32 @@ theorem exists_nat_gt (x : Rat) :
     rw [h4, h3]
     grind
 
-/-- Absolute value on rationals. -/
-@[expose] def absR (x : Rat) : Rat :=
-  if 0 ≤ x then x else -x
-
-theorem absR_of_nonneg {x : Rat} (h : 0 ≤ x) :
-    absR x = x := by
-  unfold absR
-  split <;> grind
-
-theorem absR_of_nonpos {x : Rat} (h : x ≤ 0) :
-    absR x = -x := by
-  unfold absR
-  split <;> grind
-
-theorem absR_nonneg (x : Rat) : 0 ≤ absR x := by
-  unfold absR
-  split <;> grind
-
-theorem absR_pos {x : Rat} (h : x ≠ 0) :
-    0 < absR x := by
-  unfold absR
-  split <;> grind
-
-theorem absR_eq_zero {x : Rat} :
-    absR x = 0 ↔ x = 0 := by
-  unfold absR
-  split <;> grind
-
-theorem absR_neg (x : Rat) : absR (-x) = absR x := by
-  by_cases h : 0 ≤ x
-  · rw [absR_of_nonpos (by grind), absR_of_nonneg h]
-    grind
-  · rw [absR_of_nonneg (by grind),
-      absR_of_nonpos (by grind)]
-
-theorem absR_mul (x y : Rat) :
-    absR (x * y) = absR x * absR y := by
+theorem rat_abs_mul (x y : Rat) :
+    Rat.abs (x * y) = Rat.abs x * Rat.abs y := by
   by_cases hx : 0 ≤ x <;> by_cases hy : 0 ≤ y
-  · have ex : absR x = x := absR_of_nonneg hx
-    have ey : absR y = y := absR_of_nonneg hy
-    have exy : absR (x * y) = x * y :=
-      absR_of_nonneg (Rat.mul_nonneg hx hy)
+  · have ex : Rat.abs x = x := Rat.abs_of_nonneg hx
+    have ey : Rat.abs y = y := Rat.abs_of_nonneg hy
+    have exy : Rat.abs (x * y) = x * y :=
+      Rat.abs_of_nonneg (Rat.mul_nonneg hx hy)
     rw [exy, ex, ey]
   · have hxy : x * y ≤ 0 := by
       have h := Rat.mul_nonneg hx
         (show (0 : Rat) ≤ -y by grind)
       grind
-    have ex : absR x = x := absR_of_nonneg hx
-    have ey : absR y = -y := absR_of_nonpos (by grind)
-    have exy : absR (x * y) = -(x * y) :=
-      absR_of_nonpos hxy
+    have ex : Rat.abs x = x := Rat.abs_of_nonneg hx
+    have ey : Rat.abs y = -y := Rat.abs_of_nonpos (by grind)
+    have exy : Rat.abs (x * y) = -(x * y) :=
+      Rat.abs_of_nonpos hxy
     rw [exy, ex, ey]
     grind
   · have hxy : x * y ≤ 0 := by
       have h := Rat.mul_nonneg
         (show (0 : Rat) ≤ -x by grind) hy
       grind
-    have ex : absR x = -x := absR_of_nonpos (by grind)
-    have ey : absR y = y := absR_of_nonneg hy
-    have exy : absR (x * y) = -(x * y) :=
-      absR_of_nonpos hxy
+    have ex : Rat.abs x = -x := Rat.abs_of_nonpos (by grind)
+    have ey : Rat.abs y = y := Rat.abs_of_nonneg hy
+    have exy : Rat.abs (x * y) = -(x * y) :=
+      Rat.abs_of_nonpos hxy
     rw [exy, ex, ey]
     grind
   · have hxy : 0 ≤ x * y := by
@@ -182,37 +132,11 @@ theorem absR_mul (x y : Rat) :
         (show (0 : Rat) ≤ -x by grind)
         (show (0 : Rat) ≤ -y by grind)
       grind
-    have ex : absR x = -x := absR_of_nonpos (by grind)
-    have ey : absR y = -y := absR_of_nonpos (by grind)
-    have exy : absR (x * y) = x * y :=
-      absR_of_nonneg hxy
+    have ex : Rat.abs x = -x := Rat.abs_of_nonpos (by grind)
+    have ey : Rat.abs y = -y := Rat.abs_of_nonpos (by grind)
+    have exy : Rat.abs (x * y) = x * y :=
+      Rat.abs_of_nonneg hxy
     rw [exy, ex, ey]
-    grind
-
-theorem absR_le_of_sq_le {x y : Rat}
-    (hy : 0 ≤ y) (h : x * x ≤ y * y) :
-    absR x ≤ y := by
-  by_cases hc : absR x ≤ y
-  · exact hc
-  · exfalso
-    have h1 : y < absR x := by grind
-    have habs : 0 < absR x := by
-      have := absR_nonneg x
-      grind
-    have h2a : y * absR x < absR x * absR x :=
-      (Rat.mul_lt_mul_right habs).mpr h1
-    have h2b : y * y ≤ y * absR x :=
-      Rat.mul_le_mul_of_nonneg_left (by grind) hy
-    have h2 : y * y < absR x * absR x := by grind
-    have h3 : absR x * absR x = x * x := by
-      rw [← absR_mul]
-      by_cases hx : 0 ≤ x
-      · rw [absR_of_nonneg (Rat.mul_nonneg hx hx)]
-      · rw [absR_of_nonneg (by
-          have := Rat.mul_nonneg
-            (show (0 : Rat) ≤ -x by grind)
-            (show (0 : Rat) ≤ -x by grind)
-          grind)]
     grind
 
 theorem sq_nonneg (x : Rat) : 0 ≤ x * x := by
@@ -233,144 +157,115 @@ theorem sq_pos {x : Rat} (h : x ≠ 0) :
     · exact h h3
   grind
 
-/-- Power by recursion on the exponent. -/
-@[expose] def powR (r : Rat) : Nat → Rat
-  | 0 => 1
-  | n + 1 => powR r n * r
-
-theorem powR_zero (r : Rat) : powR r 0 = 1 := rfl
-
-theorem powR_succ (r : Rat) (n : Nat) :
-    powR r (n + 1) = powR r n * r := rfl
-
-theorem powR_one (r : Rat) : powR r 1 = r := by
-  grind [powR]
-
-theorem powR_nonneg {r : Rat} (hr : 0 ≤ r)
-    (n : Nat) : 0 ≤ powR r n := by
+theorem rat_pow_ne_zero {r : Rat} (hr : r ≠ 0)
+    (n : Nat) : r ^ n ≠ 0 := by
   induction n with
-  | zero => grind [powR]
+  | zero => grind
   | succ k ih =>
-    rw [powR_succ]
-    exact Rat.mul_nonneg ih hr
-
-theorem powR_pos {r : Rat} (hr : 0 < r)
-    (n : Nat) : 0 < powR r n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ]
-    exact Rat.mul_pos ih hr
-
-theorem powR_ne_zero {r : Rat} (hr : r ≠ 0)
-    (n : Nat) : powR r n ≠ 0 := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ]
+    rw [Rat.pow_succ]
     intro hc
     rcases Rat.mul_eq_zero.mp hc with h1 | h1
     · exact ih h1
     · exact hr h1
 
-theorem powR_eq_zero {r : Rat} {n : Nat}
-    (hn : n ≠ 0) : powR r n = 0 ↔ r = 0 := by
+theorem rat_pow_eq_zero_of_exp_ne_zero {r : Rat} {n : Nat}
+    (hn : n ≠ 0) : r ^ n = 0 ↔ r = 0 := by
   constructor
   · intro h
     by_cases hr : r = 0
     · exact hr
-    · exact absurd h (powR_ne_zero hr n)
+    · exact absurd h (rat_pow_ne_zero hr n)
   · intro h
     cases n with
     | zero => exact absurd rfl hn
-    | succ k => rw [powR_succ, h]; grind
+    | succ k => rw [Rat.pow_succ, h]; grind
 
-theorem absR_powR (r : Rat) (n : Nat) :
-    absR (powR r n) = powR (absR r) n := by
+theorem rat_abs_pow (r : Rat) (n : Nat) :
+    Rat.abs (r ^ n) = (Rat.abs r) ^ n := by
   induction n with
-  | zero => grind [powR, absR]
+  | zero => grind [Rat.abs]
   | succ k ih =>
-    rw [powR_succ, powR_succ, absR_mul, ih]
+    rw [Rat.pow_succ, Rat.pow_succ, rat_abs_mul, ih]
 
-theorem powR_inv {r : Rat} (hr : r ≠ 0) (n : Nat) :
-    powR (1 / r) n = 1 / powR r n := by
+theorem rat_one_div_pow {r : Rat} (hr : r ≠ 0) (n : Nat) :
+    (1 / r) ^ n = 1 / r ^ n := by
   induction n with
-  | zero => grind [powR]
+  | zero => grind
   | succ k ih =>
-    rw [powR_succ, powR_succ, ih]
-    have h1 : powR r k ≠ 0 := by
+    rw [Rat.pow_succ, Rat.pow_succ, ih]
+    have h1 : r ^ k ≠ 0 := by
       by_cases hk : k = 0
-      · rw [hk]; grind [powR]
+      · rw [hk]; grind
       · intro hc
-        exact hr ((powR_eq_zero hk).mp hc)
+        exact hr ((rat_pow_eq_zero_of_exp_ne_zero hk).mp hc)
     grind
 
 theorem bernoulli {x : Rat} (hx : 0 ≤ x) (n : Nat) :
-    1 + n * x ≤ powR (1 + x) n := by
+    1 + n * x ≤ (1 + x) ^ n := by
   induction n with
-  | zero => grind [powR]
+  | zero => grind
   | succ k ih =>
-    rw [powR_succ]
+    rw [Rat.pow_succ]
     have hcast : ((k + 1 : Nat) : Rat)
         = (k : Rat) + 1 := by grind
     rw [hcast]
     have hnn : (0 : Rat) ≤ k := by
-      exact nat_cast_nonneg k
+      exact Rat.natCast_nonneg
     have h1 : (1 + (k : Rat) * x) * (1 + x)
-        ≤ powR (1 + x) k * (1 + x) :=
+        ≤ (1 + x) ^ k * (1 + x) :=
       Rat.mul_le_mul_of_nonneg_right ih (by grind)
     have h2 : (0 : Rat) ≤ (k : Rat) * x * x := by
       have := Rat.mul_nonneg hnn hx
       exact Rat.mul_nonneg this hx
     grind
 
-theorem powR_decay_bound {r : Rat} (hr0 : 0 < r)
+theorem rat_pow_decay_bound {r : Rat} (hr0 : 0 < r)
     (hr1 : r < 1) (n : Nat) :
-    powR r n ≤ 1 / (1 + n * ((1 - r) / r)) := by
+    r ^ n ≤ 1 / (1 + n * ((1 - r) / r)) := by
   have hx : (0 : Rat) ≤ (1 - r) / r :=
     div_nonneg_of_nonneg_of_pos (by grind) hr0
   have hb := bernoulli hx n
   have hbase : (1 : Rat) + (1 - r) / r = 1 / r := by
     grind
   rw [hbase] at hb
-  have hpow : powR (1 / r) n = 1 / powR r n :=
-    powR_inv (by grind) n
+  have hpow : (1 / r) ^ n = 1 / r ^ n :=
+    rat_one_div_pow (by grind) n
   rw [hpow] at hb
   have hden : (0 : Rat) < 1 + n * ((1 - r) / r) := by
-    have hnn : (0 : Rat) ≤ n := nat_cast_nonneg n
+    have hnn : (0 : Rat) ≤ n := Rat.natCast_nonneg
     have h := Rat.mul_nonneg hnn hx
     grind
-  have hle : (1 + n * ((1 - r) / r)) * powR r n ≤ 1 := by
+  have hle : (1 + n * ((1 - r) / r)) * r ^ n ≤ 1 := by
     have h := Rat.mul_le_mul_of_nonneg_right hb
-      (powR_nonneg (show (0 : Rat) ≤ r by grind) n)
-    have hp : powR r n ≠ 0 := by
-      have := powR_pos hr0 n
+      (Rat.pow_nonneg (n := n) (show (0 : Rat) ≤ r by grind))
+    have hp : r ^ n ≠ 0 := by
+      have := Rat.pow_pos (n := n) hr0
       grind
-    have e1 : 1 / powR r n * powR r n = 1 := by grind
+    have e1 : 1 / r ^ n * r ^ n = 1 := by grind
     rw [e1] at h
     exact h
-  by_cases hc : powR r n
+  by_cases hc : r ^ n
       ≤ 1 / (1 + n * ((1 - r) / r))
   · exact hc
   · exfalso
     have hlt : 1 / (1 + n * ((1 - r) / r))
-        < powR r n := by grind
+        < r ^ n := by grind
     rw [Rat.div_lt_iff hden] at hlt
     grind
 
-theorem powR_tendsto_zero {r : Rat} (hr0 : 0 ≤ r)
+theorem rat_pow_eventually_lt {r : Rat} (hr0 : 0 ≤ r)
     (hr1 : r < 1) {eps : Rat} (heps : 0 < eps) :
-    ∃ n : Nat, powR r n < eps := by
+    ∃ n : Nat, r ^ n < eps := by
   by_cases hr : r = 0
-  · exact ⟨1, by rw [hr]; grind [powR]⟩
+  · exact ⟨1, by rw [hr]; grind⟩
   · have hrpos : 0 < r := by grind
     obtain ⟨n, hn⟩ := exists_nat_gt
       ((1 / eps) / ((1 - r) / r))
     refine ⟨n, ?_⟩
-    have hb := powR_decay_bound hrpos hr1 n
+    have hb := rat_pow_decay_bound hrpos hr1 n
     have hx : (0 : Rat) < (1 - r) / r :=
       div_pos_of_pos_of_pos (by grind) hrpos
-    have hnn : (0 : Rat) ≤ n := nat_cast_nonneg n
+    have hnn : (0 : Rat) ≤ n := Rat.natCast_nonneg
     have hgt : 1 / eps < n * ((1 - r) / r) := by
       rw [Rat.div_lt_iff hx] at hn
       have h := (Rat.mul_lt_mul_right hx).mpr hn
@@ -416,8 +311,8 @@ density and the declared flow rates. -/
   (x - y) / (x + y)
 
 /-- Flow asymmetry. -/
-@[expose] def flowAsym (u v : Rat) : Rat :=
-  (u - v) / (u + v)
+abbrev flowAsym (u v : Rat) : Rat :=
+  densAsym u v
 
 /-- Weighted imbalance energy: squared imbalance
 over total flow rate. -/
@@ -434,16 +329,6 @@ theorem imbalance_swap (x y u v : Rat) :
   unfold imbalance
   grind
 
-theorem imbalance_self (x u : Rat) :
-    imbalance x x u u = 0 := by
-  unfold imbalance
-  grind
-
-theorem imbalance_add (x y u v : Rat) :
-    imbalance x y u v + y * v = x * u := by
-  unfold imbalance
-  grind
-
 theorem densAsym_swap (x y : Rat) :
     densAsym y x = -densAsym x y := by
   unfold densAsym
@@ -455,24 +340,7 @@ theorem densAsym_swap (x y : Rat) :
     grind
 
 theorem flowAsym_swap (u v : Rat) :
-    flowAsym v u = -flowAsym u v := by
-  unfold flowAsym
-  by_cases h : u + v = 0
-  · have h2 : v + u = 0 := by grind
-    rw [h, h2]
-    grind
-  · have h2 : v + u ≠ 0 := by grind
-    grind
-
-theorem densAsym_self {x : Rat} (_hx : x ≠ 0) :
-    densAsym x x = 0 := by
-  unfold densAsym
-  grind
-
-theorem flowAsym_self {u : Rat} (_hu : u ≠ 0) :
-    flowAsym u u = 0 := by
-  unfold flowAsym
-  grind
+    flowAsym v u = -flowAsym u v := densAsym_swap u v
 
 /-- The headline identity: density asymmetry plus
 flow asymmetry is exactly twice the imbalance over
@@ -483,7 +351,7 @@ theorem asym_sum_eq {x y u v : Rat}
     densAsym x y + flowAsym u v
       = 2 * imbalance x y u v
         / ((x + y) * (u + v)) := by
-  unfold densAsym flowAsym imbalance
+  unfold flowAsym densAsym imbalance
   grind
 
 theorem balance_iff_asym_cancel {x y u v : Rat}
@@ -532,8 +400,7 @@ theorem equal_density_balance_iff {x u v : Rat}
     grind
 
 theorem balance_density_eq_iff_flow_eq
-    {x y u v : Rat} (_hx : 0 < x) (hy : 0 < y)
-    (_hu : 0 < u) (hv : 0 < v)
+    {x y u v : Rat} (hy : 0 < y) (hv : 0 < v)
     (h : imbalance x y u v = 0) :
     x = y ↔ u = v := by
   unfold imbalance at h
@@ -553,15 +420,9 @@ theorem balance_density_eq_iff_flow_eq
     · exfalso
       grind
 
-theorem balance_apparent_asymmetry
-    {x y u v : Rat} (hx : 0 < x) (hy : 0 < y)
-    (hu : 0 < u) (hv : 0 < v)
+theorem balance_apparent_asymmetry {x y u v : Rat} (hy : 0 < y) (hv : 0 < v)
     (h : imbalance x y u v = 0) (huv : u ≠ v) :
-    x ≠ y := by
-  intro hxy
-  exact huv
-    ((balance_density_eq_iff_flow_eq
-      hx hy hu hv h).mp hxy)
+    x ≠ y := fun hxy => huv ((balance_density_eq_iff_flow_eq hy hv h).mp hxy)
 
 theorem balance_density_order
     {x y u v : Rat} (hx : 0 < x) (hy : 0 < y)
@@ -619,15 +480,13 @@ theorem eqX_add_eqY {x y u v : Rat}
   unfold eqX eqY
   grind
 
-theorem eq_balance {x y u v : Rat}
-    (_huv : u + v ≠ 0) :
+theorem eq_balance {x y u v : Rat} :
     imbalance (eqX x y u v) (eqY x y u v) u v
       = 0 := by
   unfold imbalance eqX eqY
   grind
 
-theorem eqX_sub_eqY {x y u v : Rat}
-    (_huv : u + v ≠ 0) :
+theorem eqX_sub_eqY {x y u v : Rat} :
     eqX x y u v - eqY x y u v
       = (x + y) * (v - u) / (u + v) := by
   unfold eqX eqY
@@ -675,8 +534,7 @@ theorem eq_ratio_inv {x y u v : Rat}
   unfold eqX eqY
   grind
 
-theorem eq_flux {x y u v : Rat}
-    (_huv : u + v ≠ 0) :
+theorem eq_flux {x y u v : Rat} :
     eqX x y u v * u
       = (x + y) * u * v / (u + v) := by
   unfold eqX
@@ -690,7 +548,7 @@ theorem eq_densAsym {x y u v : Rat}
   · rw [eqX_add_eqY huv]
     exact hxy
   · exact huv
-  · exact eq_balance huv
+  · exact eq_balance
 
 /-- Uniqueness: at fixed total density and flow
 rates there is exactly one balanced state. -/
@@ -718,17 +576,6 @@ theorem balance_unique {x y u v x' y' : Rat}
     rw [e2] at e
     exact e
   rw [hbal] at h1 h2
-  constructor <;> grind
-
-theorem eqX_eq_of_balance {x y u v : Rat}
-    (huv : u + v ≠ 0)
-    (h : imbalance x y u v = 0) :
-    eqX x y u v = x ∧ eqY x y u v = y := by
-  have h1 := x_sub_eqX (x := x) (y := y)
-    (u := u) (v := v) huv
-  have h2 := y_sub_eqY (x := x) (y := y)
-    (u := u) (v := v) huv
-  rw [h] at h1 h2
   constructor <;> grind
 
 theorem energy_nonneg {x y u v : Rat}
@@ -776,31 +623,7 @@ theorem densAsym_bounds {x y : Rat}
 
 theorem flowAsym_bounds {u v : Rat}
     (hu : 0 < u) (hv : 0 < v) :
-    -1 < flowAsym u v ∧ flowAsym u v < 1 := by
-  unfold flowAsym
-  constructor
-  · rw [Rat.lt_div_iff (by grind : 0 < u + v)]
-    grind
-  · rw [Rat.div_lt_iff (by grind : 0 < u + v)]
-    grind
-
-theorem densAsym_pos_iff {x y : Rat}
-    (hx : 0 < x) (hy : 0 < y) :
-    0 < densAsym x y ↔ y < x := by
-  unfold densAsym
-  have h := Rat.lt_div_iff
-    (a := 0) (b := x - y) (c := x + y)
-    (by grind : 0 < x + y)
-  grind
-
-theorem flowAsym_pos_iff {u v : Rat}
-    (hu : 0 < u) (hv : 0 < v) :
-    0 < flowAsym u v ↔ v < u := by
-  unfold flowAsym
-  have h := Rat.lt_div_iff
-    (a := 0) (b := u - v) (c := u + v)
-    (by grind : 0 < u + v)
-  grind
+    -1 < flowAsym u v ∧ flowAsym u v < 1 := densAsym_bounds hu hv
 
 /-! ## Main declarations: balance and equilibrium -/
 
@@ -843,10 +666,10 @@ theorem balance_characterization
         (by grind)
   · intro h
     exact balance_density_eq_iff_flow_eq
-      hx hy hu hv h
+      hy hv h
   · intro h huv2
     exact balance_apparent_asymmetry
-      hx hy hu hv h huv2
+      hy hv h huv2
   · intro h
     exact balance_density_order hx hy hu hv h
 
@@ -880,12 +703,12 @@ theorem equilibrium_state
             ∧ y' = eqY x y u v) := by
   have hxy : x + y ≠ 0 := by grind
   have huv : u + v ≠ 0 := by grind
-  refine ⟨eqX_add_eqY huv, eq_balance huv,
+  refine ⟨eqX_add_eqY huv, eq_balance,
     eqX_pos (by grind) hu hv,
     eqY_pos (by grind) hu hv,
     eq_ratio hxy (by grind) huv,
     eq_ratio_inv hxy (by grind) huv,
-    eqX_sub_eqY huv, eq_flux huv,
+    eqX_sub_eqY, eq_flux,
     eq_densAsym hxy huv, x_sub_eqX huv,
     y_sub_eqY huv, ?_⟩
   intro x' y' htot hbal

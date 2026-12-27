@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.SuperasymmetryFlowDensity.Basic
+import LeanPool.PreparedStability.Dynamics
 
 /-! # Transfer evolution toward flux balance
 
@@ -125,24 +126,9 @@ theorem step_snd_eq_self_iff {g x y u v : Rat}
     (huv : u + v ≠ 0) :
     (step g u v (x, y)).2 = y
       ↔ g = 0 ∨ imbalance x y u v = 0 := by
-  unfold step
-  constructor
-  · intro h
-    by_cases hg : g = 0
-    · exact Or.inl hg
-    · right
-      by_cases hi : imbalance x y u v = 0
-      · exact hi
-      · exfalso
-        have hnum :
-            g * imbalance x y u v ≠ 0 := by grind
-        grind
-  · intro h
-    rcases h with hg | hi
-    · rw [hg]
-      grind
-    · rw [hi]
-      grind
+  have hTotal := step_total g u v (x, y)
+  rw [← step_fst_eq_self_iff (g := g) (x := x) (y := y) huv]
+  grind
 
 theorem step_of_balance {g x y u v : Rat}
     (h : imbalance x y u v = 0) :
@@ -151,102 +137,114 @@ theorem step_of_balance {g x y u v : Rat}
   rw [h]
   grind
 
-theorem step_eqX_eq {g x y u v : Rat} :
-    eqX (step g u v (x, y)).1
-        (step g u v (x, y)).2 u v
-      = eqX x y u v := by
-  unfold eqX
-  rw [step_total]
+/-- Translate the unequal-rate equilibrium to the equal-density midpoint. -/
+@[expose] def equilibriumShift (u v : Rat) (s : Rat × Rat) : Rat × Rat :=
+  let offset := eqX s.1 s.2 u v - (s.1 + s.2) / 2
+  (s.1 - offset, s.2 + offset)
 
-theorem step_eqY_eq {g x y u v : Rat} :
-    eqY (step g u v (x, y)).1
-        (step g u v (x, y)).2 u v
-      = eqY x y u v := by
-  unfold eqY
-  rw [step_total]
+private theorem equilibriumShift_sum (u v : Rat) (s : Rat × Rat) :
+    (equilibriumShift u v s).1 + (equilibriumShift u v s).2 = s.1 + s.2 := by
+  unfold equilibriumShift
+  grind
 
-theorem evolve_total (g u v : Rat) (s : Rat × Rat)
-    (n : Nat) :
-    (evolve g u v s n).1 + (evolve g u v s n).2
-      = s.1 + s.2 := by
+private theorem equilibriumShift_half_diff {u v : Rat} (huv : u + v ≠ 0)
+    (s : Rat × Rat) :
+    ((equilibriumShift u v s).1 - (equilibriumShift u v s).2) / 2 =
+      imbalance s.1 s.2 u v / (u + v) := by
+  have h := x_sub_eqX (x := s.1) (y := s.2) (u := u) (v := v) huv
+  unfold equilibriumShift
+  grind
+
+/-- At fixed total density, translating the equilibrium to the midpoint converts
+the two-sector transfer with either equal or unequal rates to the pooled relaxation
+step at the same gain, provided the sum of the flow rates is nonzero. -/
+private theorem equilibriumShift_step {u v : Rat} (huv : u + v ≠ 0) (g : Rat) (s : Rat × Rat) :
+    equilibriumShift u v (step g u v s) =
+      PreparedStability.relaxStep g (equilibriumShift u v s).1 (equilibriumShift u v s).2 := by
+  have hTotal := step_total g u v s
+  apply Prod.ext
+  · rw [PreparedStability.relaxStep_fst, equilibriumShift_half_diff huv]
+    simp only [equilibriumShift]
+    unfold eqX
+    rw [hTotal]
+    unfold step
+    grind
+  · rw [PreparedStability.relaxStep_snd, equilibriumShift_half_diff huv]
+    simp only [equilibriumShift]
+    unfold eqX
+    rw [hTotal]
+    unfold step
+    grind
+
+private theorem equilibriumShift_evolve {g u v : Rat} (huv : u + v ≠ 0)
+    (s : Rat × Rat) (n : Nat) :
+    equilibriumShift u v (evolve g u v s n) =
+      PreparedStability.relaxIter g n (equilibriumShift u v s) := by
   induction n with
   | zero => rfl
   | succ k ih =>
-    rw [evolve_succ, step_total, ih]
+    rw [evolve_succ, equilibriumShift_step huv, ih, PreparedStability.relaxIter_succ]
+
+private theorem geomPow_eq_power (r : Rat) (n : Nat) :
+    PreparedStability.geomPow r n = r ^ n := by
+  induction n with
+  | zero => rw [PreparedStability.geomPow_zero, Rat.pow_zero]
+  | succ k ih => rw [PreparedStability.geomPow_succ, Rat.pow_succ, ih, Rat.mul_comm]
+
+theorem evolve_total (g u v : Rat) (s : Rat × Rat) (n : Nat) :
+    (evolve g u v s n).1 + (evolve g u v s n).2 = s.1 + s.2 := by
+  by_cases huv : u + v = 0
+  · induction n with
+    | zero => rfl
+    | succ k ih => rw [evolve_succ, step_total, ih]
+  · have h := PreparedStability.relaxIter_sum g
+      (equilibriumShift u v s).1 (equilibriumShift u v s).2 n
+    change (PreparedStability.relaxIter g n (equilibriumShift u v s)).1 +
+      (PreparedStability.relaxIter g n (equilibriumShift u v s)).2 =
+        (equilibriumShift u v s).1 + (equilibriumShift u v s).2 at h
+    rw [← equilibriumShift_evolve huv, equilibriumShift_sum, equilibriumShift_sum] at h
+    exact h
 
 theorem evolve_imbalance {g u v : Rat}
     (huv : u + v ≠ 0) (s : Rat × Rat) (n : Nat) :
-    imbalance (evolve g u v s n).1
-        (evolve g u v s n).2 u v
-      = powR (1 - g) n * imbalance s.1 s.2 u v := by
-  induction n with
-  | zero => rw [evolve_zero, powR_zero]; grind
-  | succ k ih =>
-    rw [evolve_succ, step_imbalance huv, ih,
-      powR_succ]
-    grind
+    imbalance (evolve g u v s n).1 (evolve g u v s n).2 u v
+      = (1 - g) ^ n * imbalance s.1 s.2 u v := by
+  have h := PreparedStability.relaxIter_diff g
+    (equilibriumShift u v s).1 (equilibriumShift u v s).2 n
+  change (PreparedStability.relaxIter g n (equilibriumShift u v s)).1 -
+    (PreparedStability.relaxIter g n (equilibriumShift u v s)).2 =
+      PreparedStability.geomPow (1 - g) n *
+        ((equilibriumShift u v s).1 - (equilibriumShift u v s).2) at h
+  rw [← equilibriumShift_evolve huv, geomPow_eq_power] at h
+  have hNew := equilibriumShift_half_diff huv (evolve g u v s n)
+  have hOld := equilibriumShift_half_diff huv s
+  grind
 
 theorem evolve_fst {g x y u v : Rat}
     (huv : u + v ≠ 0) (n : Nat) :
     (evolve g u v (x, y) n).1
-      = eqX x y u v
-        + powR (1 - g) n * (x - eqX x y u v) := by
-  induction n with
-  | zero => rw [evolve_zero, powR_zero]; grind
-  | succ k ih =>
-    have htot : (evolve g u v (x, y) k).1
-        + (evolve g u v (x, y) k).2 = x + y :=
-      evolve_total g u v (x, y) k
-    have heq : eqX (evolve g u v (x, y) k).1
-          (evolve g u v (x, y) k).2 u v
-        = eqX x y u v := by
-      unfold eqX
-      rw [htot]
-    have hstep := step_fst_sub_eqX (g := g)
-      (x := (evolve g u v (x, y) k).1)
-      (y := (evolve g u v (x, y) k).2)
-      (u := u) (v := v) huv
-    rw [heq] at hstep
-    rw [evolve_succ]
-    have hpair :
-        step g u v (evolve g u v (x, y) k)
-          = step g u v
-            ((evolve g u v (x, y) k).1,
-              (evolve g u v (x, y) k).2) := by
-      grind
-    rw [hpair, powR_succ]
-    grind
+      = eqX x y u v + (1 - g) ^ n * (x - eqX x y u v) := by
+  have hImbalance := evolve_imbalance huv (x, y) (g := g) n
+  have hTotal := evolve_total g u v (x, y) n
+  have hNew := x_sub_eqX (u := u) (v := v) (x := (evolve g u v (x, y) n).1)
+    (y := (evolve g u v (x, y) n).2) huv
+  have hOld := x_sub_eqX (u := u) (v := v) (x := x) (y := y) huv
+  unfold eqX at hNew hOld ⊢
+  rw [hTotal, hImbalance] at hNew
+  grind
 
 theorem evolve_snd {g x y u v : Rat}
     (huv : u + v ≠ 0) (n : Nat) :
     (evolve g u v (x, y) n).2
-      = eqY x y u v
-        + powR (1 - g) n * (y - eqY x y u v) := by
-  induction n with
-  | zero => rw [evolve_zero, powR_zero]; grind
-  | succ k ih =>
-    have htot : (evolve g u v (x, y) k).1
-        + (evolve g u v (x, y) k).2 = x + y :=
-      evolve_total g u v (x, y) k
-    have heq : eqY (evolve g u v (x, y) k).1
-          (evolve g u v (x, y) k).2 u v
-        = eqY x y u v := by
-      unfold eqY
-      rw [htot]
-    have hstep := step_snd_sub_eqY (g := g)
-      (x := (evolve g u v (x, y) k).1)
-      (y := (evolve g u v (x, y) k).2)
-      (u := u) (v := v) huv
-    rw [heq] at hstep
-    rw [evolve_succ]
-    have hpair :
-        step g u v (evolve g u v (x, y) k)
-          = step g u v
-            ((evolve g u v (x, y) k).1,
-              (evolve g u v (x, y) k).2) := by
-      grind
-    rw [hpair, powR_succ]
-    grind
+      = eqY x y u v + (1 - g) ^ n * (y - eqY x y u v) := by
+  have hImbalance := evolve_imbalance huv (x, y) (g := g) n
+  have hTotal := evolve_total g u v (x, y) n
+  have hNew := y_sub_eqY (u := u) (v := v) (x := (evolve g u v (x, y) n).1)
+    (y := (evolve g u v (x, y) n).2) huv
+  have hOld := y_sub_eqY (u := u) (v := v) (x := x) (y := y) huv
+  unfold eqY at hNew hOld ⊢
+  rw [hTotal, hImbalance] at hNew
+  grind
 
 theorem evolve_eqX {g x y u v : Rat} (n : Nat) :
     eqX (evolve g u v (x, y) n).1
@@ -268,7 +266,7 @@ theorem evolve_asym_sum {g x y u v : Rat}
     densAsym (evolve g u v (x, y) n).1
         (evolve g u v (x, y) n).2
       + flowAsym u v
-      = powR (1 - g) n
+      = (1 - g) ^ n
         * (densAsym x y + flowAsym u v) := by
   have htot : (evolve g u v (x, y) n).1
       + (evolve g u v (x, y) n).2 = x + y :=
@@ -290,7 +288,7 @@ theorem evolve_densAsym {g x y u v : Rat}
     densAsym (evolve g u v (x, y) n).1
         (evolve g u v (x, y) n).2
       = -flowAsym u v
-        + powR (1 - g) n
+        + (1 - g) ^ n
           * (densAsym x y + flowAsym u v) := by
   have h := evolve_asym_sum (g := g) (x := x)
     (y := y) (u := u) (v := v) hxy huv n
@@ -311,7 +309,7 @@ theorem evolve_energy {g x y u v : Rat}
     (huv : u + v ≠ 0) (n : Nat) :
     energy (evolve g u v (x, y) n).1
         (evolve g u v (x, y) n).2 u v
-      = powR (1 - g) n * powR (1 - g) n
+      = (1 - g) ^ n * (1 - g) ^ n
         * energy x y u v := by
   unfold energy
   have h := evolve_imbalance (g := g) (u := u)
@@ -395,13 +393,13 @@ theorem closed_form_evolution
         + (evolve g u v (x, y) n).2 = x + y
       ∧ imbalance (evolve g u v (x, y) n).1
             (evolve g u v (x, y) n).2 u v
-          = powR (1 - g) n * imbalance x y u v
+          = (1 - g) ^ n * imbalance x y u v
       ∧ (evolve g u v (x, y) n).1
           = eqX x y u v
-            + powR (1 - g) n * (x - eqX x y u v)
+            + (1 - g) ^ n * (x - eqX x y u v)
       ∧ (evolve g u v (x, y) n).2
           = eqY x y u v
-            + powR (1 - g) n * (y - eqY x y u v)
+            + (1 - g) ^ n * (y - eqY x y u v)
       ∧ eqX (evolve g u v (x, y) n).1
             (evolve g u v (x, y) n).2 u v
           = eqX x y u v
@@ -424,12 +422,12 @@ theorem asymmetry_evolution
     densAsym (evolve g u v (x, y) n).1
         (evolve g u v (x, y) n).2
       + flowAsym u v
-      = powR (1 - g) n
+      = (1 - g) ^ n
         * (densAsym x y + flowAsym u v)
       ∧ densAsym (evolve g u v (x, y) n).1
             (evolve g u v (x, y) n).2
           = -flowAsym u v
-            + powR (1 - g) n
+            + (1 - g) ^ n
               * (densAsym x y + flowAsym u v) := by
   have hxy : x + y ≠ 0 := by grind
   have huv : u + v ≠ 0 := by grind
@@ -455,7 +453,7 @@ theorem dissipation
           = (1 - g) * (1 - g) * energy x y u v
       ∧ energy (evolve g u v (x, y) n).1
             (evolve g u v (x, y) n).2 u v
-          = powR (1 - g) n * powR (1 - g) n
+          = (1 - g) ^ n * (1 - g) ^ n
             * energy x y u v := by
   have huv : u + v ≠ 0 := by grind
   exact ⟨energy_nonneg hu hv,

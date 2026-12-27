@@ -27,7 +27,7 @@ public section
 
 theorem step_imbalance_sign_preserved
     {g x y u v : Rat} (huv : u + v ≠ 0)
-    (_hg0 : 0 < g) (hg1 : g < 1)
+    (hg1 : g < 1)
     (hi : imbalance x y u v ≠ 0) :
     0 < imbalance (step g u v (x, y)).1
           (step g u v (x, y)).2 u v
@@ -42,15 +42,15 @@ theorem step_imbalance_abs_shrinks
     {g x y u v : Rat} (huv : u + v ≠ 0)
     (hg0 : 0 < g) (hg1 : g < 1)
     (hi : imbalance x y u v ≠ 0) :
-    absR (imbalance (step g u v (x, y)).1
+    Rat.abs (imbalance (step g u v (x, y)).1
         (step g u v (x, y)).2 u v)
-      < absR (imbalance x y u v) := by
-  rw [step_imbalance huv (x, y), absR_mul]
-  have h1 : absR (1 - g) = 1 - g :=
-    absR_of_nonneg (by grind)
+      < Rat.abs (imbalance x y u v) := by
+  rw [step_imbalance huv (x, y), rat_abs_mul]
+  have h1 : Rat.abs (1 - g) = 1 - g :=
+    Rat.abs_of_nonneg (by grind)
   rw [h1]
-  have h2 : 0 < absR (imbalance x y u v) :=
-    absR_pos hi
+  have h2 : 0 < Rat.abs (imbalance x y u v) :=
+    Rat.abs_pos_iff.mpr hi
   have h3 := (Rat.mul_lt_mul_right h2).mpr
     (show 1 - g < 1 by grind)
   grind
@@ -109,25 +109,18 @@ theorem evolve_nonneg {g x y u v : Rat}
   | zero => exact ⟨hx, hy⟩
   | succ k ih =>
     rw [evolve_succ]
-    have hpair :
-        step g u v (evolve g u v (x, y) k)
-          = step g u v
-            ((evolve g u v (x, y) k).1,
-              (evolve g u v (x, y) k).2) := by
-      grind
-    rw [hpair]
     exact step_nonneg hu hv ih.1 ih.2 hg0 hg1
 
 theorem step_deviation_abs_le {g x y u v : Rat}
     (huv : u + v ≠ 0)
     (hg0 : 0 ≤ g) (hg1 : g ≤ 1) :
-    absR ((step g u v (x, y)).1 - eqX x y u v)
-      ≤ absR (x - eqX x y u v) := by
-  rw [step_fst_sub_eqX huv, absR_mul]
-  have h1 : absR (1 - g) = 1 - g :=
-    absR_of_nonneg (by grind)
+    Rat.abs ((step g u v (x, y)).1 - eqX x y u v)
+      ≤ Rat.abs (x - eqX x y u v) := by
+  rw [step_fst_sub_eqX huv, rat_abs_mul]
+  have h1 : Rat.abs (1 - g) = 1 - g :=
+    Rat.abs_of_nonneg (by grind)
   rw [h1]
-  have h2 := absR_nonneg (x - eqX x y u v)
+  have h2 := Rat.abs_nonneg (x := (x - eqX x y u v))
   have h3 := Rat.mul_le_mul_of_nonneg_right
     (show 1 - g ≤ 1 by grind) h2
   grind
@@ -152,13 +145,6 @@ theorem evolve_swap (g x y u v : Rat) (n : Nat) :
   | zero => rfl
   | succ k ih =>
     rw [evolve_succ, evolve_succ, ih]
-    have hpair :
-        step g u v (evolve g u v (x, y) k)
-          = step g u v
-            ((evolve g u v (x, y) k).1,
-              (evolve g u v (x, y) k).2) := by
-      grind
-    rw [hpair]
     exact step_swap g _ _ u v
 
 theorem imbalance_density_scale
@@ -184,13 +170,9 @@ theorem densAsym_density_scale {lam x y : Rat}
 
 theorem flowAsym_flow_scale {mu u v : Rat}
     (hmu : mu ≠ 0) (huv : u + v ≠ 0) :
-    flowAsym (mu * u) (mu * v)
-      = flowAsym u v := by
-  unfold flowAsym
-  grind
+    flowAsym (mu * u) (mu * v) = flowAsym u v := densAsym_density_scale hmu huv
 
-theorem eqX_density_scale {lam x y u v : Rat}
-    (_huv : u + v ≠ 0) :
+theorem eqX_density_scale {lam x y u v : Rat} :
     eqX (lam * x) (lam * y) u v
       = lam * eqX x y u v := by
   unfold eqX
@@ -224,10 +206,10 @@ theorem critical_and_unstable_regimes
           → 0 < imbalance (step g u v (x, y)).1
                 (step g u v (x, y)).2 u v
               * imbalance x y u v
-            ∧ absR (imbalance
+            ∧ Rat.abs (imbalance
                 (step g u v (x, y)).1
                 (step g u v (x, y)).2 u v)
-              < absR (imbalance x y u v))
+              < Rat.abs (imbalance x y u v))
       ∧ (g = 1
           → imbalance (step g u v (x, y)).1
               (step g u v (x, y)).2 u v = 0
@@ -238,12 +220,12 @@ theorem critical_and_unstable_regimes
                 (step g u v (x, y)).2 u v
               * imbalance x y u v < 0)
       ∧ (g = 2
-          → absR (imbalance (step g u v (x, y)).1
+          → Rat.abs (imbalance (step g u v (x, y)).1
               (step g u v (x, y)).2 u v)
-            = absR (imbalance x y u v))
+            = Rat.abs (imbalance x y u v))
       ∧ (2 < g
-          → absR (imbalance x y u v)
-            < absR (imbalance
+          → Rat.abs (imbalance x y u v)
+            < Rat.abs (imbalance
                 (step g u v (x, y)).1
                 (step g u v (x, y)).2 u v)) := by
   have huv : u + v ≠ 0 := by grind
@@ -254,7 +236,7 @@ theorem critical_and_unstable_regimes
     grind
   · intro hg0 hg1
     exact ⟨step_imbalance_sign_preserved
-        huv hg0 hg1 hi,
+        huv hg1 hi,
       step_imbalance_abs_shrinks huv hg0 hg1 hi⟩
   · intro hg
     rw [hg]
@@ -278,20 +260,20 @@ theorem critical_and_unstable_regimes
       grind
     grind
   · intro hg
-    rw [hg, step_imbalance huv (x, y), absR_mul]
-    have h1 : absR (1 - 2) = 1 := by
-      unfold absR
+    rw [hg, step_imbalance huv (x, y), rat_abs_mul]
+    have h1 : Rat.abs (1 - 2) = 1 := by
+      unfold Rat.abs
       grind
     rw [h1]
     grind
   · intro hg
-    rw [step_imbalance huv (x, y), absR_mul]
-    have h1 : absR (1 - g) = g - 1 := by
-      unfold absR
+    rw [step_imbalance huv (x, y), rat_abs_mul]
+    have h1 : Rat.abs (1 - g) = g - 1 := by
+      unfold Rat.abs
       split <;> grind
     rw [h1]
-    have h2 : 0 < absR (imbalance x y u v) :=
-      absR_pos hi
+    have h2 : 0 < Rat.abs (imbalance x y u v) :=
+      Rat.abs_pos_iff.mpr hi
     have h3 := (Rat.mul_lt_mul_right h2).mpr
       (show 1 < g - 1 by grind)
     grind
@@ -311,9 +293,9 @@ theorem positivity_and_bounds
           = (1 - g) * y + g * eqY x y u v
       ∧ 0 ≤ (evolve g u v (x, y) n).1
       ∧ 0 ≤ (evolve g u v (x, y) n).2
-      ∧ absR ((step g u v (x, y)).1
+      ∧ Rat.abs ((step g u v (x, y)).1
             - eqX x y u v)
-          ≤ absR (x - eqX x y u v)
+          ≤ Rat.abs (x - eqX x y u v)
       ∧ (evolve g u v (x, y) n).1 ≤ x + y
       ∧ (evolve g u v (x, y) n).2 ≤ x + y := by
   have huv : u + v ≠ 0 := by grind
@@ -369,7 +351,7 @@ theorem swap_and_scaling_symmetry
     imbalance_flow_scale mu x y u v, ?_, ?_,
     densAsym_density_scale hlam hxy,
     flowAsym_flow_scale hmu huv,
-    eqX_density_scale huv, ?_⟩
+    eqX_density_scale, ?_⟩
   · rw [imbalance_density_scale]
     constructor
     · intro h

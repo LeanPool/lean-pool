@@ -131,8 +131,8 @@ theorem flux_transport_two_sectors (gain u v x y : Rat) :
   simp [fluxTransportStep, Fintype.univ_bool, step, imbalance, div_eq_mul_inv]
   constructor <;> ring
 
-/-- In flux coordinates each sector takes its own gain towards the other flux.
-The gains are `gain * u / (u + v)` and `gain * v / (u + v)`. -/
+/-- In flux coordinates the update coefficients are `gain * u / (u + v)` and
+`gain * v / (u + v)`. -/
 theorem two_sector_flux_gains (gain u v x y : Rat) :
     u * (step gain u v (x, y)).1 =
       u * x + (gain * u / (u + v)) * (v * y - u * x) ∧
@@ -141,6 +141,24 @@ theorem two_sector_flux_gains (gain u v x y : Rat) :
   unfold step imbalance
   simp only [div_eq_mul_inv]
   constructor <;> ring
+
+/-- Positive flow rates and gain in `(0, 1]` give both flux updates strictly
+interior convex weights. -/
+theorem two_sector_flux_coefficients {gain u v : Rat}
+    (hg : 0 < gain) (hgOne : gain ≤ 1) (hu : 0 < u) (hv : 0 < v) :
+    0 < gain * u / (u + v) ∧ gain * u / (u + v) < 1 ∧
+      0 < gain * v / (u + v) ∧ gain * v / (u + v) < 1 := by
+  have hSum := add_pos hu hv
+  have hFirst : gain * u ≤ u := by
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hgOne hu.le
+  have hSecond : gain * v ≤ v := by
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hgOne hv.le
+  exact ⟨div_pos (mul_pos hg hu) hSum,
+    (Rat.div_lt_iff hSum).mpr (by
+      simpa only [one_mul] using hFirst.trans_lt (lt_add_of_pos_right _ hv)),
+    div_pos (mul_pos hg hv) hSum,
+    (Rat.div_lt_iff hSum).mpr (by
+      simpa only [one_mul] using hSecond.trans_lt (lt_add_of_pos_left _ hu))⟩
 
 end
 

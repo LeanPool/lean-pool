@@ -94,13 +94,13 @@ public theorem closed_form_evolution_challenge :
       + (evolve g u v (x, y) n).2 = x + y
     ∧ imbalance (evolve g u v (x, y) n).1
           (evolve g u v (x, y) n).2 u v
-        = powR (1 - g) n * imbalance x y u v
+        = (1 - g) ^ n * imbalance x y u v
     ∧ (evolve g u v (x, y) n).1
         = eqX x y u v
-          + powR (1 - g) n * (x - eqX x y u v)
+          + (1 - g) ^ n * (x - eqX x y u v)
     ∧ (evolve g u v (x, y) n).2
         = eqY x y u v
-          + powR (1 - g) n * (y - eqY x y u v)
+          + (1 - g) ^ n * (y - eqY x y u v)
     ∧ eqX (evolve g u v (x, y) n).1
           (evolve g u v (x, y) n).2 u v
         = eqX x y u v
@@ -114,12 +114,12 @@ public theorem asymmetry_evolution_challenge :
   densAsym (evolve g u v (x, y) n).1
       (evolve g u v (x, y) n).2
     + flowAsym u v
-    = powR (1 - g) n
+    = (1 - g) ^ n
       * (densAsym x y + flowAsym u v)
     ∧ densAsym (evolve g u v (x, y) n).1
           (evolve g u v (x, y) n).2
         = -flowAsym u v
-          + powR (1 - g) n
+          + (1 - g) ^ n
             * (densAsym x y + flowAsym u v) := asymmetry_evolution
 
 public theorem dissipation_challenge :
@@ -136,7 +136,7 @@ public theorem dissipation_challenge :
         = (1 - g) * (1 - g) * energy x y u v
     ∧ energy (evolve g u v (x, y) n).1
           (evolve g u v (x, y) n).2 u v
-        = powR (1 - g) n * powR (1 - g) n
+        = (1 - g) ^ n * (1 - g) ^ n
           * energy x y u v := dissipation
 
 public theorem balance_attainment_challenge :
@@ -144,11 +144,11 @@ public theorem balance_attainment_challenge :
     (_hv : 0 < v) (_hg0 : 0 < g) (_hg2 : g < 2)
     (_heps : 0 < eps),
   ∃ n : Nat,
-    absR ((evolve g u v (x, y) n).1
+    Rat.abs ((evolve g u v (x, y) n).1
         - eqX x y u v) < eps
-      ∧ absR ((evolve g u v (x, y) n).2
+      ∧ Rat.abs ((evolve g u v (x, y) n).2
           - eqY x y u v) < eps
-      ∧ absR (imbalance
+      ∧ Rat.abs (imbalance
           (evolve g u v (x, y) n).1
           (evolve g u v (x, y) n).2 u v) < eps := balance_attainment
 
@@ -198,10 +198,10 @@ public theorem critical_and_unstable_regimes_challenge :
         → 0 < imbalance (step g u v (x, y)).1
               (step g u v (x, y)).2 u v
             * imbalance x y u v
-          ∧ absR (imbalance
+          ∧ Rat.abs (imbalance
               (step g u v (x, y)).1
               (step g u v (x, y)).2 u v)
-            < absR (imbalance x y u v))
+            < Rat.abs (imbalance x y u v))
     ∧ (g = 1
         → imbalance (step g u v (x, y)).1
             (step g u v (x, y)).2 u v = 0
@@ -212,12 +212,12 @@ public theorem critical_and_unstable_regimes_challenge :
               (step g u v (x, y)).2 u v
             * imbalance x y u v < 0)
     ∧ (g = 2
-        → absR (imbalance (step g u v (x, y)).1
+        → Rat.abs (imbalance (step g u v (x, y)).1
             (step g u v (x, y)).2 u v)
-          = absR (imbalance x y u v))
+          = Rat.abs (imbalance x y u v))
     ∧ (2 < g
-        → absR (imbalance x y u v)
-          < absR (imbalance
+        → Rat.abs (imbalance x y u v)
+          < Rat.abs (imbalance
               (step g u v (x, y)).1
               (step g u v (x, y)).2 u v)) := critical_and_unstable_regimes
 
@@ -231,9 +231,9 @@ public theorem positivity_and_bounds_challenge :
         = (1 - g) * y + g * eqY x y u v
     ∧ 0 ≤ (evolve g u v (x, y) n).1
     ∧ 0 ≤ (evolve g u v (x, y) n).2
-    ∧ absR ((step g u v (x, y)).1
+    ∧ Rat.abs ((step g u v (x, y)).1
           - eqX x y u v)
-        ≤ absR (x - eqX x y u v)
+        ≤ Rat.abs (x - eqX x y u v)
     ∧ (evolve g u v (x, y) n).1 ≤ x + y
     ∧ (evolve g u v (x, y) n).2 ≤ x + y := positivity_and_bounds
 
@@ -292,9 +292,9 @@ public theorem falsification_kill_criteria_challenge :
     ∧ 0 < imbalance (evolve g u v (x, y) n).1
           (evolve g u v (x, y) n).2 u v
         * imbalance x y u v
-    ∧ absR (imbalance (step g u v (x, y)).1
+    ∧ Rat.abs (imbalance (step g u v (x, y)).1
           (step g u v (x, y)).2 u v)
-        < absR (imbalance x y u v)
+        < Rat.abs (imbalance x y u v)
     ∧ energy (step g u v (x, y)).1
           (step g u v (x, y)).2 u v
         < energy x y u v
@@ -319,20 +319,20 @@ public theorem capstone_superasymmetry_challenge :
     ∧ eqX x y u v / eqY x y u v = v / u
     ∧ imbalance (evolve g u v (x, y) n).1
           (evolve g u v (x, y) n).2 u v
-        = powR (1 - g) n * imbalance x y u v
+        = (1 - g) ^ n * imbalance x y u v
     ∧ densAsym (evolve g u v (x, y) n).1
           (evolve g u v (x, y) n).2
         = -flowAsym u v
-          + powR (1 - g) n
+          + (1 - g) ^ n
             * (densAsym x y + flowAsym u v)
     ∧ (∃ m : Nat,
-        absR ((evolve g u v (x, y) m).1
+        Rat.abs ((evolve g u v (x, y) m).1
             - eqX x y u v) < eps
-          ∧ absR ((evolve g u v (x, y) m).2
+          ∧ Rat.abs ((evolve g u v (x, y) m).2
               - eqY x y u v) < eps)
     ∧ energy (evolve g u v (x, y) n).1
           (evolve g u v (x, y) n).2 u v
-        = powR (1 - g) n * powR (1 - g) n
+        = (1 - g) ^ n * (1 - g) ^ n
           * energy x y u v
     ∧ (∃ u1 v1 u2 v2 : Rat,
         0 < u1 ∧ 0 < v1 ∧ 0 < u2 ∧ 0 < v2

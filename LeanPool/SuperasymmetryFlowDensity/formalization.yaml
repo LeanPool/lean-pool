@@ -5,22 +5,16 @@ version: "v0.4"
 project:
   name: "Superasymmetry: symmetry relative to density and flow rate"
   description: >-
-    Exact rational candidate formalization. Declared
-    densities, flow rates, and gain; no added numbers.
-    Superasymmetry is symmetry relative to density and
-    flow rate: balance is equal flux, density asymmetry
-    exactly cancelling flow asymmetry, not equal
-    density. Unique equilibrium at fixed total in exact
-    inverse ratio. Declared-gain transfer conserves
-    total density and multiplies imbalance by exactly
-    1-g. Closed forms, asymmetry evolution, dissipation,
-    attainment, finite-arrival characterization, driven
-    attainment, critical and unstable regimes,
-    positivity, swap and scaling symmetry, readout
-    obstruction, and falsification criteria. The finite conductance-network
-    extension proves total-density conservation, a sharp nonnegative-domain
-    criterion, and positive propagation across an edge. Its two-sector
-    specialization recovers the original update.
+    A finite-network candidate model for exact rational flux transport. With symmetric
+    conductances, the update conserves total density. With nonnegative gain, rates and
+    conductances on a loopless network, it preserves nonnegative states exactly when
+    the local gain times rate times outgoing conductance is at most one at each site.
+    Positive gain and a positive incoming flux contribution give a positive destination
+    density under its local retention bound, with nonnegative inputs. At fixed total,
+    the two-sector specialization uses PreparedStability's relaxation after translating
+    the equilibrium to the midpoint. Its flux coefficients can coincide. For positive
+    rates and 0 < g ≤ 1 each flux moves toward the other when they differ. Signed
+    two-sector densities approach balance for positive rates and 0 < g < 2.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -32,6 +26,15 @@ sources:
     type: "original-proof"
     relationship: "other"
     license: "Apache-2.0"
+  - title: "PreparedStability two-site relaxation"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/LeanPool/lean-pool/blob/ede55b0455a05c132cc423ba48e64d36c0958b00/LeanPool/PreparedStability/Dynamics.lean"
+    type: "software"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: >-
+      The shifted two-sector evolution reuses relaxStep and the sum and difference
+      iteration formulas. The finite conductance-network results are a separate extension.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -47,9 +50,9 @@ sources:
     type: "paper"
     relationship: "background"
     note: >-
-      C19 lattice foundation credited to Greg D. Partin, MIT,
-      distinct from this project; Partin is not a coauthor,
-      no C19 result is used.
+      Greg D. Partin's MIT-licensed C19 lattice work supplies
+      background. The proof reuse here is PreparedStability's
+      rational two-site relaxation.
 
 classification:
   msc2020: ["85A05", "37N10"]
@@ -159,6 +162,10 @@ automation:
       tool_setup: >-
         Kai (AI) wrote most of the Lean proofs and carried out
         the formalization, audit, and LeanPool port.
+    - method: "agent"
+      tool_setup: >-
+        Codex formalized the finite-network extension and the
+        reduction to PreparedStability during Lean Pool review.
   notes: >-
     AI provenance: Joe direction/design/review plus Kai
     formalization. Joe Bolle is responsible for the

@@ -56,15 +56,15 @@ theorem flow_alone_obstruction
 
 theorem evolve_imbalance_sign
     {g x y u v : Rat} (huv : u + v ≠ 0)
-    (_hg0 : 0 < g) (hg1 : g < 1)
+    (hg1 : g < 1)
     (hi : imbalance x y u v ≠ 0) (n : Nat) :
     0 < imbalance (evolve g u v (x, y) n).1
           (evolve g u v (x, y) n).2 u v
         * imbalance x y u v := by
   rw [evolve_imbalance huv (x, y) n]
-  have h1 : 0 < powR (1 - g) n :=
-    powR_pos (by grind) n
-  have h2 : 0 < powR (1 - g) n
+  have h1 : 0 < (1 - g) ^ n :=
+    Rat.pow_pos (n := n) (by grind)
+  have h2 : 0 < (1 - g) ^ n
       * (imbalance x y u v * imbalance x y u v) :=
     Rat.mul_pos h1 (sq_pos hi)
   grind
@@ -119,7 +119,7 @@ theorem readout_obstruction
     flow_alone_obstruction hu hv,
     equal_density_balance_iff (by grind),
     fun h huv =>
-      balance_apparent_asymmetry hx hy hu hv h huv⟩
+      balance_apparent_asymmetry hy hv h huv⟩
 
 /-- Falsification criteria for positive flow rates, gain `0 < g < 1`, and a
 nonzero initial imbalance. Total density stays fixed and imbalance keeps its
@@ -139,9 +139,9 @@ theorem falsification_kill_criteria
       ∧ 0 < imbalance (evolve g u v (x, y) n).1
             (evolve g u v (x, y) n).2 u v
           * imbalance x y u v
-      ∧ absR (imbalance (step g u v (x, y)).1
+      ∧ Rat.abs (imbalance (step g u v (x, y)).1
             (step g u v (x, y)).2 u v)
-          < absR (imbalance x y u v)
+          < Rat.abs (imbalance x y u v)
       ∧ energy (step g u v (x, y)).1
             (step g u v (x, y)).2 u v
           < energy x y u v
@@ -155,7 +155,7 @@ theorem falsification_kill_criteria
   have hxy : x + y ≠ 0 := by grind
   have huv : u + v ≠ 0 := by grind
   refine ⟨evolve_total g u v (x, y) n,
-    evolve_imbalance_sign huv hg0 hg1 hi n,
+    evolve_imbalance_sign huv hg1 hi n,
     step_imbalance_abs_shrinks huv hg0 hg1 hi,
     step_energy_strict_drop hu hv hg0 hg1 hi,
     ?_, eq_ratio hxy (by grind) huv,
@@ -190,20 +190,20 @@ theorem capstone_superasymmetry
       ∧ eqX x y u v / eqY x y u v = v / u
       ∧ imbalance (evolve g u v (x, y) n).1
             (evolve g u v (x, y) n).2 u v
-          = powR (1 - g) n * imbalance x y u v
+          = (1 - g) ^ n * imbalance x y u v
       ∧ densAsym (evolve g u v (x, y) n).1
             (evolve g u v (x, y) n).2
           = -flowAsym u v
-            + powR (1 - g) n
+            + (1 - g) ^ n
               * (densAsym x y + flowAsym u v)
       ∧ (∃ m : Nat,
-          absR ((evolve g u v (x, y) m).1
+          Rat.abs ((evolve g u v (x, y) m).1
               - eqX x y u v) < eps
-            ∧ absR ((evolve g u v (x, y) m).2
+            ∧ Rat.abs ((evolve g u v (x, y) m).2
                 - eqY x y u v) < eps)
       ∧ energy (evolve g u v (x, y) n).1
             (evolve g u v (x, y) n).2 u v
-          = powR (1 - g) n * powR (1 - g) n
+          = (1 - g) ^ n * (1 - g) ^ n
             * energy x y u v
       ∧ (∃ u1 v1 u2 v2 : Rat,
           0 < u1 ∧ 0 < v1 ∧ 0 < u2 ∧ 0 < v2
@@ -213,7 +213,7 @@ theorem capstone_superasymmetry
   have huv : u + v ≠ 0 := by grind
   obtain ⟨m, hm1, hm2, -⟩ := balance_attainment
     hu hv hg0 (by grind) heps
-  refine ⟨?_, eqX_add_eqY huv, eq_balance huv,
+  refine ⟨?_, eqX_add_eqY huv, eq_balance,
     eq_ratio hxy (by grind) huv,
     evolve_imbalance huv (x, y) n,
     evolve_densAsym hxy huv n,

@@ -45,39 +45,21 @@ MSC: 85A05, 37N10
 /-!
 ## Model scope
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known flux
-relation and the specified dynamics.
+The network update transfers density using the difference of neighboring fluxes.
+Symmetric conductances conserve total density. With nonnegative gain, rates, and
+conductances on a loopless network, the outgoing retention bound at every sector
+characterizes preservation of nonnegative densities. Positive gain and a positive
+incoming contribution give positive density at a destination that satisfies its
+retention bound, with nonnegative rates, conductances, and densities.
 
-Superasymmetry is symmetry relative to density and
-flow rate. Two sectors carry densities `x` and `y`
-and flow rates `u` and `v`. The known relation is
-flux: density times flow rate. Balance is equal
-flux, `x * u = y * v`, not equal density. At balance
-the apparent density asymmetry is exactly the
-negative of the flow asymmetry, so unequal densities
-can be the symmetric state and equal densities can
-be the asymmetric one. A declared-gain transfer step
-conserves total density exactly and multiplies the
-flux imbalance by exactly `1 - g` per step. Signed
-densities approach the unique balanced state for
-gain `0 < g < 2` and positive flow rates. With
-nonnegative initial densities, gain `0 ≤ g ≤ 1`
-preserves nonnegativity. The finite-network extension
-uses symmetric conductances to conserve total
-density. Its local outgoing weight determines whether
-every nonnegative density is preserved.
-Exact closed forms, asymmetry evolution, dissipation,
-tolerance attainment, finite-arrival
-characterization, driven attainment, critical and
-unstable gain regimes, positivity, swap and scaling
-symmetry, readout obstruction, and falsification
-kill criteria. Background: Joseph Bolle, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. C19 foundation is Greg D.
-Partin's construction, credited distinctly; not a
-coauthor, no C19 result used. Physical realization
-remains open.
+At fixed total density, the two-sector case becomes PreparedStability's two-site
+relaxation after translating the equal-flux equilibrium to the midpoint. Its sum
+and difference formulas give the exact evolution. The flux coefficients can agree,
+and positive rates with `0 < g ≤ 1` give movement toward the other flux when they
+differ. Signed densities approach equilibrium for positive rates and `0 < g < 2`.
+
+Joe Bolle and Kai authored the original two-sector development. The Lean Pool
+follow-up adds the finite-network results and reuses the PreparedStability formulas.
+The paper and C19 lattice references supply background. The transport law is a
+candidate model with prescribed gain and conductances.
 -/
