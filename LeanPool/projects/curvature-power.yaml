@@ -20,6 +20,9 @@ summary: >-
   end slopes and the same strict curvature sign throughout the interval. On the branch 0 < y < c,
   the rectangular elastica dx = y² dy/√(c⁴ − y⁴) gives E_(−2) = 4(b − a)/c², the least value for
   its end slopes. The extremum comparisons prescribe end slopes and leave the end heights free.
+  When only four equally spaced points on a cycloid are prescribed, uniformly
+  nearby curves through those points can have strictly less radius-power energy
+  for exponent one.
 branch: calculus of variations
 entry_module: LeanPool.CurvaturePower
 authors:

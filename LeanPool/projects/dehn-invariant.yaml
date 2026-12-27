@@ -6,6 +6,8 @@ summary: In real three-space, the set-defined Dehn invariant of a convex
   over such dissections agree. The development constructs tetrahedra
   with a common base, equal altitudes, and equal volumes that fail both
   scissors congruence and equicomplementability.
+  A local cone construction reads the invariant directly from a finite union
+  of convex polytopes with disjoint interiors, including nonconvex unions.
 branch: convex geometry
 entry_module: LeanPool.DehnInvariant
 authors:
