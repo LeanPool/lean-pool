@@ -1,0 +1,149 @@
+slug: wave-steepening
+
+title: "Wave steepening in a discrete Burgers model: gradient amplification recurrence, finite-time shock enclosure, entropy obstruction, conservation, and rarefaction decay"
+
+summary: >-
+  Exact rational formalization of a specified discrete Burgers / nonlinear
+  transport model over Rat sites. Conservative site update loses lam times
+  the Burgers flux difference flux u = u*u/2 across each site; characteristic
+  gradient update is the exact Riccati flow step w/(1+dt*w), whose reciprocal
+  advances by exactly dt per step, proved by induction: 1/gradIter dt n w =
+  1/w + n*dt before the shock. Compression w<0 amplifies past every multiple
+  of its initial gradient, shocks at exact time -1/w sharply enclosed by
+  slope bounds [1/b,1/a] for -b<=w<=-a with attained endpoints, steepens
+  unboundedly on approach, characteristics cross and reverse order, no
+  single-valued smooth profile continues past crossing, and entropy (Lax)
+  selects compression jumps b<(a+b)/2<a only. Segment totals telescope to
+  boundary flux only, conserved exactly under equal boundary flux.
+  Rarefaction w>0 is the opposite sign regime: decay, sign preserved, shock
+  time in the past. Euler slope step of a uniform triple compared with the
+  exact step including its sign-flip fence. Falsification kill criteria and
+  anti-fitting (any shock time fits some slope) are theorems. Distinct from
+  LatticeTransport (linear transport) and BounceInterface (reflection law):
+  no reflection coefficient, impedance ratio, or linear readout here; subject
+  is nonlinear steepening and shock time. C19 foundation is Greg D. Partin's
+  construction, credited distinctly; no derivation from C19 dynamics claimed.
+  Candidate model only; no continuum PDE or measured wave claimed.
+
+branch: mathematical physics
+
+entry_module: LeanPool.WaveSteepening.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: WaveSteepening original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean formalization by Joe Bolle with Kai (AI);
+  Joe Bolle directed the research, selected the model, and
+  is responsible for the submission. This Apache-2.0 Lean
+  source is distinct from the CC BY 4.0 Zenodo background
+  record 10.5281/zenodo.24525538 (main paper) by Joseph
+  Bolle, cited in formalization.yaml. The C19 lattice
+  foundation is Greg D. Partin's work, credited distinctly
+  there and in the module docs; Partin is not a coauthor
+  of this project.
+
+main_declarations:
+  - LeanPool.WaveSteepening.flux_jump_factorization
+  - LeanPool.WaveSteepening.grad_step_reciprocal
+  - LeanPool.WaveSteepening.recip_linear_decay
+  - LeanPool.WaveSteepening.gradient_amplification_bounds
+  - LeanPool.WaveSteepening.uniform_slope_euler_update
+  - LeanPool.WaveSteepening.euler_exact_comparison
+  - LeanPool.WaveSteepening.rarefaction_decay_no_shock
+  - LeanPool.WaveSteepening.shock_time_slope_enclosure
+  - LeanPool.WaveSteepening.blowup_unbounded_before_shock
+  - LeanPool.WaveSteepening.characteristic_crossing_order
+  - LeanPool.WaveSteepening.no_smooth_continuation
+  - LeanPool.WaveSteepening.entropy_lax_iff
+  - LeanPool.WaveSteepening.conservation_telescoping
+  - LeanPool.WaveSteepening.conservation_boundary_flux
+  - LeanPool.WaveSteepening.slope_recovery_identifiability
+  - LeanPool.WaveSteepening.falsification_kill_criteria
+  - LeanPool.WaveSteepening.capstone_wave_steepening
+
+main_results:
+  - declaration: LeanPool.WaveSteepening.flux_jump_factorization
+    informal: >-
+      Flux jump is shock speed times jump exactly, ((a+b)/2)*(b-a), with sign regimes; nonlinearity is entirely the mean-speed factor.
+  - declaration: LeanPool.WaveSteepening.grad_step_reciprocal
+    informal: >-
+      One exact Riccati gradient step advances reciprocal gradient by exactly dt; amplification factor 1/(1+dt*w).
+  - declaration: LeanPool.WaveSteepening.recip_linear_decay
+    informal: >-
+      By induction, before the shock gradIter dt n w = w/(1+n*dt*w) and 1/gradIter = 1/w + n*dt, reciprocal climbing toward 0, gradient negative.
+  - declaration: LeanPool.WaveSteepening.gradient_amplification_bounds
+    informal: >-
+      Sharp steepening bounds: denominator at most 1/m gives at least m-fold steepening; denominator floor d encloses gradient below by w/d; exact amplification ratio.
+  - declaration: LeanPool.WaveSteepening.uniform_slope_euler_update
+    informal: >-
+      Uniform-slope triple under the conservative site update undergoes exactly the Euler Riccati step w-lam*w*w, factor 1-lam*w.
+  - declaration: LeanPool.WaveSteepening.euler_exact_comparison
+    informal: >-
+      Exact step steepens strictly more than Euler in compression by exact gap; Euler flips rarefaction sign past dt*w=1 where exact cannot; inside, Euler decays faster.
+  - declaration: LeanPool.WaveSteepening.rarefaction_decay_no_shock
+    informal: >-
+      Rarefaction w>0 decays, keeps sign, reciprocal grows linearly, denominator never vanishes forward, shock time negative, iterated version included.
+  - declaration: LeanPool.WaveSteepening.shock_time_slope_enclosure
+    informal: >-
+      Slope bracket -b<=w<=-a encloses shock time in [1/b,1/a], endpoints attained; before 1/b no shock, after 1/a profile certainly broken.
+  - declaration: LeanPool.WaveSteepening.blowup_unbounded_before_shock
+    informal: >-
+      For every M some rational time strictly before shockTime w has gradient below -M: unbounded steepening on approach.
+  - declaration: LeanPool.WaveSteepening.characteristic_crossing_order
+    informal: >-
+      Compression characteristics cross at positive crossTime, preserve order before, reverse after; crossing time equals shockTime of the slope.
+  - declaration: LeanPool.WaveSteepening.no_smooth_continuation
+    informal: >-
+      No single-valued profile carries both values through crossing; denominator vanishes at shock, formal profile flips sign after; Rat zero at shock is convention.
+  - declaration: LeanPool.WaveSteepening.entropy_lax_iff
+    informal: >-
+      Lax entropy iff compression b<a with b<shockSpeed<a; rarefaction jump reverses inequalities and is entropy-violating as a shock; Rankine-Hugoniot ratio.
+  - declaration: LeanPool.WaveSteepening.conservation_telescoping
+    informal: >-
+      Segment total after update equals total before minus lam times boundary flux difference; flux and jump sums telescope by induction.
+  - declaration: LeanPool.WaveSteepening.conservation_boundary_flux
+    informal: >-
+      Equal boundary flux or endpoints conserve total; lam nonzero conservation iff boundary fluxes equal; outflux drains, influx raises.
+  - declaration: LeanPool.WaveSteepening.slope_recovery_identifiability
+    informal: >-
+      Slope recovered from shock time and profile, injective, steeper sooner, scaling fence, and anti-fitting: any positive time is some slope's shock time.
+  - declaration: LeanPool.WaveSteepening.falsification_kill_criteria
+    informal: >-
+      Kill criteria as negations: non-amplifying compression, total moving under equal flux, steepening rarefaction, shock outside enclosure, entropy-violating jump, Euler flip misread.
+  - declaration: LeanPool.WaveSteepening.capstone_wave_steepening
+    informal: >-
+      Capstone combining linear reciprocal decay, sharp shock enclosure, unbounded approach, entropy, boundary-flux conservation, rarefaction decay, anti-fitting.
+
+# Overlap note: LatticeTransport proves linear lattice transport and
+# BounceInterface proves the sharp-interface reflection law, stacks, and
+# lattice flux. This project proves neither and contains no reflection
+# coefficient, impedance ratio, or linear transport readout: its subject is
+# nonlinear gradient amplification, shock formation time, entropy
+# obstruction, boundary-flux conservation, and rarefaction decay. Credits:
+# C19 foundation Greg D. Partin (c19-core, Apache-2.0); background record
+# Joseph Bolle, Zenodo 10.5281/zenodo.24525538, CC BY 4.0, distinct from
+# this Apache-2.0 Lean source.
+tags:
+  - mathematical-physics
+  - nonlinear-waves
+  - shock-formation
+  - falsification
+
+msc:
+  - 35L65
+  - 35Q53
