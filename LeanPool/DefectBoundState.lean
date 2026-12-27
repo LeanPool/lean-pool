@@ -16,7 +16,7 @@ public import LeanPool.DefectBoundState.Localization
 # Geometric defect modes in an asymmetric rational harmonic chain
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/0a6a14c67ffc7f0220c9be2adf6ccb5b71b9fb3f/LeanPool/DefectBoundState
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle, Kai
 Status: verified
 Main declarations: `LeanPool.DefectBoundState.defect_ansatz_iff`,
   `LeanPool.DefectBoundState.bound_mode_characterization`,
