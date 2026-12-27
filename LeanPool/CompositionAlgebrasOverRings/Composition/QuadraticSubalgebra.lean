@@ -139,8 +139,8 @@ theorem finite_adjoinElement (u : A) : Module.Finite k (C.adjoinElement u) :=
 theorem adjoinElement_mul_comm (u : A) (x y : C.adjoinElement u) : x * y = y * x := by
   apply Subtype.ext
   change (x : A) * (y : A) = (y : A) * (x : A)
-  obtain ⟨a, b, hx⟩ := (C.mem_adjoinElement_iff u x).mp x.2
-  obtain ⟨c, d, hy⟩ := (C.mem_adjoinElement_iff u y).mp y.2
+  obtain ⟨a, b, hx⟩ := (C.mem_adjoinElement_iff u x).mp x.property
+  obtain ⟨c, d, hy⟩ := (C.mem_adjoinElement_iff u y).mp y.property
   rw [← hx, ← hy]
   simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
   module
@@ -156,9 +156,9 @@ theorem adjoinElement_mul_assoc (u : A) (x y z : C.adjoinElement u) :
     x * y * z = x * (y * z) := by
   apply Subtype.ext
   change ((x : A) * (y : A)) * (z : A) = (x : A) * ((y : A) * (z : A))
-  obtain ⟨a, b, hx⟩ := (C.mem_adjoinElement_iff u x).mp x.2
-  obtain ⟨c, d, hy⟩ := (C.mem_adjoinElement_iff u y).mp y.2
-  obtain ⟨e, f, hz⟩ := (C.mem_adjoinElement_iff u z).mp z.2
+  obtain ⟨a, b, hx⟩ := (C.mem_adjoinElement_iff u x).mp x.property
+  obtain ⟨c, d, hy⟩ := (C.mem_adjoinElement_iff u y).mp y.property
+  obtain ⟨e, f, hz⟩ := (C.mem_adjoinElement_iff u z).mp z.property
   rw [← hx, ← hy, ← hz]
   simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
   rw [C.mul_self_mul_eq_mul_mul_self]
@@ -394,10 +394,10 @@ equivalence `k × k ≃ k[u]`. -/
 noncomputable def quadraticSpanEquiv {u : A} (hdisc : IsUnit (C.elementDiscriminant u)) :
     (k × k) ≃ₗ[k] C.adjoinElement u where
   toFun p := ⟨spanOne k u p, ⟨p, rfl⟩⟩
-  invFun x := x.2.choose
+  invFun x := x.property.choose
   left_inv p := C.quadraticSpan_injective_of_isUnit_discriminant hdisc
     (⟨p, rfl⟩ : spanOne k u p ∈ C.adjoinElement u).choose_spec
-  right_inv x := Subtype.ext x.2.choose_spec
+  right_inv x := Subtype.ext x.property.choose_spec
   map_add' p q := Subtype.ext (map_add (spanOne k u) p q)
   map_smul' a p := Subtype.ext (map_smul (spanOne k u) a p)
 

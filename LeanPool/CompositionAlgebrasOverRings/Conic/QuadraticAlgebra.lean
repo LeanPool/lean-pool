@@ -83,7 +83,8 @@ theorem isUnimodular_one_of_rankAtStalk_ne_zero
   have h1 : (1 : R) ∈ m • (⊤ : Submodule k R) := by
     rw [← hs 1, Finsupp.linearCombination_apply]
     exact Submodule.sum_mem _ fun j _ ↦
-      Submodule.smul_mem_smul (hIm ⟨FunLike.evalLinearMap j ∘ₗ s, rfl⟩) trivial
+      Submodule.smul_mem_smul
+        (hIm ⟨FunLike.evalLinearMap k (R →₀ k) j ∘ₗ s, rfl⟩) trivial
   -- Hence every `x = x · 1` is in `𝔪 R`.
   have htop : (⊤ : Submodule k R) ≤ m • ⊤ := fun x _ ↦ by
     have hx := Submodule.mem_map_of_mem (f := LinearMap.mulLeft k x) h1

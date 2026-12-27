@@ -293,7 +293,7 @@ theorem QuadraticForm.finrank_ker_polarBilin_le_one_of_isAlgClosed
       (LinearMap.ker (QuadraticMap.polarBilin (Q.baseChangeOfProjective K))).subtype) ?_
   intro w hw
   have hmem : (w : K ⊗[F] V) ∈ (Q.baseChangeOfProjective K).radical :=
-    ⟨hw, LinearMap.mem_ker.mp w.2⟩
+    ⟨hw, LinearMap.mem_ker.mp w.property⟩
   rw [hK, Submodule.mem_bot] at hmem
   exact Subtype.ext hmem
 
@@ -482,7 +482,7 @@ theorem QuadraticForm.exists_isometryEquiv_rankOne_prod (Q : QuadraticForm F V)
         QuadraticMap.polar_smul_right, QuadraticMap.polar_comm Q (w : V) u, hpolar,
         smul_zero, zero_add, hwW ⟨y, hy⟩, LinearMap.zero_apply]
     rw [hker] at hall
-    have hbot : (w : V) ∈ (F ∙ u) ⊓ W := Submodule.mem_inf.mpr ⟨hall, w.2⟩
+    have hbot : (w : V) ∈ (F ∙ u) ⊓ W := Submodule.mem_inf.mpr ⟨hall, w.property⟩
     rw [hinf, Submodule.mem_bot] at hbot
     exact Submodule.coe_eq_zero.mp hbot
   · -- The isometry `⟨α⟩ ⊥ Q|W ≃ Q`, via `(a, w) ↦ a • u + w`.
@@ -496,7 +496,7 @@ theorem QuadraticForm.exists_isometryEquiv_rankOne_prod (Q : QuadraticForm F V)
           have : a • u = -(w : V) := by
             rw [eq_neg_iff_add_eq_zero]; simpa [hf, LinearMap.toSpanSingleton_apply] using hzero
           rw [this]
-          exact Submodule.neg_mem _ w.2
+          exact Submodule.neg_mem _ w.property
         rw [hinf, Submodule.mem_bot] at hmem
         have hw : (w : V) = 0 := by
           have := hzero
@@ -543,7 +543,8 @@ theorem QuadraticForm.isGPRRegular_xor_charTwo_rankOne_decomposition (Q : Quadra
   rcases Q.isGPRRegular_xor_finrank_ker_polarBilin_eq_one hnd with
     ⟨hreg, hne⟩ | ⟨hone, hnreg⟩
   · exact Or.inl ⟨hreg, fun h ↦ hne h.1⟩
-  · refine Or.inr ⟨⟨hone, Q.ringChar_eq_two_of_finrank_ker_polarBilin_eq_one hnd.1 hone,
-      Q.exists_isometryEquiv_rankOne_prod hnd.1 hone⟩, hnreg⟩
+  · refine Or.inr ⟨⟨hone,
+      Q.ringChar_eq_two_of_finrank_ker_polarBilin_eq_one hnd.radical_eq_bot hone,
+      Q.exists_isometryEquiv_rankOne_prod hnd.radical_eq_bot hone⟩, hnreg⟩
 
 end Remark

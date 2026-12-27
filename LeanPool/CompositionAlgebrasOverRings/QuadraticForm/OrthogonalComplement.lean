@@ -133,7 +133,7 @@ theorem polarProj_eq_zero {b : M} (hb : b ∈ Q.polarOrthogonal N) : polarProj h
   rw [QuadraticMap.polarBilin_apply_apply, map_zero, LinearMap.zero_apply]
   change polar Q (polarProj hreg b : M) (n : M) = 0
   rw [polar_polarProj hreg b n, QuadraticMap.polar_comm]
-  exact (mem_polarOrthogonal_iff).mp hb n n.2
+  exact (mem_polarOrthogonal_iff).mp hb n n.property
 
 /-- **`M = N ⊕ Nᗮ`.** Addition is a linear equivalence `N × Nᗮ ≃ₗ[R] M` when the restriction of
 `q` to `N` is regular. -/
@@ -146,7 +146,7 @@ noncomputable def orthogonalDecomposition : (N × (Q.polarOrthogonal N)) ≃ₗ[
         linear_combination (norm := module) h
       have hmem : (p.1 : M) - (q.1 : M) ∈ Q.polarOrthogonal N := by
         rw [hz]
-        exact sub_mem (q.2).2 (p.2).2
+        exact sub_mem q.2.property p.2.property
       have h1 : p.1 = q.1 := by
         have hp := polarProj_eq_zero hreg hmem
         rwa [map_sub, polarProj_coe, polarProj_coe, sub_eq_zero] at hp
@@ -170,10 +170,10 @@ theorem comp_orthogonalDecomposition :
       QuadraticMap.prod (Q.comp N.subtype) (Q.comp (Q.polarOrthogonal N).subtype) := by
   refine QuadraticMap.ext fun p ↦ ?_
   have hcross : polar Q (p.1 : M) (p.2 : M) = 0 :=
-    (mem_polarOrthogonal_iff).mp (p.2).2 (p.1 : M) (p.1).2
+    (mem_polarOrthogonal_iff).mp p.2.property (p.1 : M) p.1.property
   have hadd := QuadraticMap.map_add Q (p.1 : M) (p.2 : M)
   rw [hcross, add_zero] at hadd
-  rw [QuadraticMap.comp_apply, LinearEquiv.coe_coe, orthogonalDecomposition_apply, hadd,
+  rw [QuadraticMap.comp_apply, LinearEquiv.coe_toLinearMap, orthogonalDecomposition_apply, hadd,
     QuadraticMap.prod_apply, QuadraticMap.comp_apply, QuadraticMap.comp_apply,
     Submodule.subtype_apply, Submodule.subtype_apply]
 
@@ -291,6 +291,6 @@ theorem eq_top_of_isGPRRegular_of_rankAtStalk_eq [Module.Finite R M] [Module.Pro
     exact congrArg Subtype.val this
   have hxe : x = ((polarProj hreg x : N) : M) := by rw [← sub_eq_zero]; exact hx
   rw [hxe]
-  exact (polarProj hreg x).2
+  exact (polarProj hreg x).property
 
 end QuadraticForm

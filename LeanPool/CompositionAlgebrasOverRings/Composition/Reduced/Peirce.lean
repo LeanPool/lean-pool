@@ -627,7 +627,7 @@ theorem rankAtStalk_offDiagonal_eq_one [Module.Finite k A] [Module.Projective k 
       _ = Module.rankAtStalk (R := k) (X true false) := TauCeti.Module.rankAtStalk_dual _ _
   change Module.rankAtStalk (R := k) (X i (!i)) = 1
   ext p
-  let : Nontrivial k := ⟨⟨0, 1, fun h ↦ p.2.ne_top <|
+  let : Nontrivial k := ⟨⟨0, 1, fun h ↦ p.isPrime.ne_top <|
     (Ideal.eq_top_iff_one p.asIdeal).mpr <| by simpa [h] using p.asIdeal.zero_mem⟩⟩
   have htotal := congrFun
     (Module.rankAtStalk_eq_of_equiv

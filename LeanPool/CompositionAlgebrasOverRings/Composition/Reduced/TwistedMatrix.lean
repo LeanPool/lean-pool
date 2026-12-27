@@ -240,7 +240,7 @@ variable {k L}
 
 @[simp] theorem twistedMatNorm_apply (x : TwistedMat k L) :
     twistedMatNorm k L x = x.1.1 * x.2.1 - x.1.2 x.2.2 := by
-  rw [twistedMatNorm, QuadraticMap.comp_apply, LinearEquiv.coe_coe,
+  rw [twistedMatNorm, QuadraticMap.comp_apply, LinearEquiv.coe_toLinearMap,
     twistedMatDualProdEquiv_apply, QuadraticForm.dualProd_apply, dualProdEquiv_apply]
 
 theorem polar_twistedMatNorm (x y : TwistedMat k L) :

@@ -119,7 +119,7 @@ theorem isGPRRegular_dualProd [Module.Finite R M] [Module.Projective R M] :
       (Module.Dual R M × M) →ₗ[R] Module.Dual R (Module.Dual R M × M)) =
       (dualProdPolarEquiv R M).toLinearMap := by
     refine LinearMap.ext fun x ↦ LinearMap.ext fun y ↦ ?_
-    rw [QuadraticMap.polarBilin_apply_apply, polar_dualProd, LinearEquiv.coe_coe,
+    rw [QuadraticMap.polarBilin_apply_apply, polar_dualProd, LinearEquiv.coe_toLinearMap,
       dualProdPolarEquiv_apply]
   rw [QuadraticForm.IsGPRRegular, h]
   exact (dualProdPolarEquiv R M).bijective
@@ -188,7 +188,7 @@ theorem bijective_toDualProdMap (hq : QuadraticForm.IsGPRRegular q) :
     intro z
     rw [hEq, hs]
     simp only [LinearMap.comp_apply, LinearMap.sub_apply, LinearMap.snd_apply,
-      LinearMap.fst_apply, LinearEquiv.coe_coe]
+      LinearMap.fst_apply, LinearEquiv.coe_toLinearMap]
     exact E.apply_symm_apply _
   constructor
   · intro x y hxy

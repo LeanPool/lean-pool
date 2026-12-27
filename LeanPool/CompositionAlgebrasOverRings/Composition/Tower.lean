@@ -119,8 +119,8 @@ moved between them: the orthogonal-complement API is stated for submodules, the 
 subalgebras. -/
 def toSubmoduleEquiv (B : NonAssocSubalgebra k A) :
     B.toNonUnitalSubalgebra.toSubmodule ≃ₗ[k] B where
-  toFun x := ⟨(x : A), x.2⟩
-  invFun x := ⟨(x : A), x.2⟩
+  toFun x := ⟨(x : A), x.property⟩
+  invFun x := ⟨(x : A), x.property⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   left_inv _ := rfl
@@ -241,7 +241,7 @@ theorem isGPRRegular_restrict_and_rankAtStalk_of_equiv_cay
   have hpull : (C.restrict D).norm.comp e.toLinearMap =
       ((C.restrict B).cay (-C.norm v)).norm := by
     refine QuadraticMap.ext fun p ↦ ?_
-    rw [QuadraticMap.comp_apply, LinearEquiv.coe_coe]
+    rw [QuadraticMap.comp_apply, LinearEquiv.coe_toLinearMap]
     change C.norm ((e p : D) : A) = _
     rw [he p, norm_cayToAlgebra hBv h.isMultiplicative]
   let : Module.Finite k D := Module.Finite.equiv e
@@ -474,7 +474,7 @@ noncomputable def scalarAdjoinZeroLinearEquiv (C : ConicAlgebra k A) :
   left_inv r := by simp
   right_inv x := by
     apply Subtype.ext
-    obtain ⟨r, s, hx⟩ := (C.mem_adjoinElement_iff 0 x).mp x.2
+    obtain ⟨r, s, hx⟩ := (C.mem_adjoinElement_iff 0 x).mp x.property
     change C.unitForm x • (1 : A) = x
     rw [← hx]
     simp [C.unitForm_one]

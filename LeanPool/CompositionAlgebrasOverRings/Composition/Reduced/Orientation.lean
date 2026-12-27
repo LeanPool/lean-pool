@@ -529,13 +529,14 @@ theorem dualOrientationAlternating_orientation
       orientationAlternating_mul_dualOrientationAlternating_apply (P.orientation hM) x f
     have h₂ := P.crossAlternating_mul_crossDualAlternating hM x f
     rw [orientationAlternating_orientation] at h₁
-    simp only [LinearMap.compAlternatingMap_apply, LinearMap.smul_apply, LinearEquiv.coe_coe,
-      orientation_ιMulti, smul_eq_mul, LinearMap.zero_compAlternatingMap,
+    simp only [LinearMap.compAlternatingMap_apply, LinearMap.smul_apply,
+      LinearEquiv.coe_toLinearMap, orientation_ιMulti, smul_eq_mul,
+      LinearMap.zero_compAlternatingMap,
       zero_apply]
     linear_combination h₁ - h₂
   have := LinearMap.congr_fun h ω
-  rwa [LinearMap.smul_apply, LinearEquiv.coe_coe, hω, smul_eq_mul, mul_one, LinearMap.zero_apply,
-    sub_eq_zero] at this
+  rwa [LinearMap.smul_apply, LinearEquiv.coe_toLinearMap, hω, smul_eq_mul,
+    mul_one, LinearMap.zero_apply, sub_eq_zero] at this
 
 /-- **Every vector-product pair comes from an orientation.** On a finite projective module of
 constant rank three, the pair induced (`GPR 22.14`) by the orientation of a pair is the pair

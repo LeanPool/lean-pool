@@ -66,13 +66,14 @@ theorem IsComposition.isGPRRegular_or_finrank_eq_one (h : C.IsComposition.{u, v,
     obtain ⟨u, hu⟩ : ∃ u : P, u ≠ 0 := exists_ne 0
     have hnu : C.norm (u : A) ≠ 0 := by
       intro hnu
-      have hurad : (u : A) ∈ C.norm.radical := ⟨hnu, LinearMap.mem_ker.mp u.2⟩
+      have hurad : (u : A) ∈ C.norm.radical :=
+        ⟨hnu, LinearMap.mem_ker.mp u.property⟩
       rw [h.isGPRNondegenerate, Submodule.mem_bot] at hurad
       exact hu (Subtype.ext hurad)
     let : IsAlternative A := h.isAlternative
     have htu : C.trace (u : A) = 0 := by
       rw [C.trace_apply, QuadraticMap.polar_comm]
-      exact DFunLike.congr_fun (LinearMap.mem_ker.mp u.2) 1
+      exact DFunLike.congr_fun (LinearMap.mem_ker.mp u.property) 1
     have hconj : C.conj (u : A) = u := by
       rw [conj_apply, htu, zero_smul, zero_sub]
       apply neg_eq_iff_add_eq_zero.mpr
@@ -89,7 +90,7 @@ theorem IsComposition.isGPRRegular_or_finrank_eq_one (h : C.IsComposition.{u, v,
         rw [hconj, smul_mul_assoc, IsAlternative.mul_self_mul_right, huu,
           mul_smul_comm, mul_one, inv_smul_smul₀ hnu]
       have huorth : QuadraticMap.polar C.norm (u : A) z = 0 :=
-        DFunLike.congr_fun (LinearMap.mem_ker.mp u.2) z
+        DFunLike.congr_fun (LinearMap.mem_ker.mp u.property) z
       calc
         C.trace x = QuadraticMap.polar C.norm 1 x := C.trace_apply x
         _ = QuadraticMap.polar C.norm (1 * u) z := by

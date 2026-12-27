@@ -75,9 +75,9 @@ def realComplexAlgEquiv : RealComplex ≃ₐ[ℝ] ℂ where
     · change y.2 * x.1 + x.2 * (baseRing ℝ).conj y.1 = _
       rw [Complex.mul_im, baseRing_conj_apply]
       ring
-  commutes' r := by
+  map_smul' r x := by
     refine Complex.ext ?_ ?_ <;>
-      simp [Algebra.algebraMap_eq_smul_one]
+    simp
 
 @[simp] theorem realComplexAlgEquiv_apply (x : RealComplex) :
     realComplexAlgEquiv x = ⟨x.1, x.2⟩ := rfl
@@ -151,12 +151,10 @@ def realQuaternionAlgEquiv : RealQuaternion ≃ₐ[ℝ] ℍ[ℝ] where
   right_inv _ := rfl
   map_add' _ _ := rfl
   map_mul' := toQuaternion_mul
-  commutes' r := by
-    change (⟨(algebraMap ℝ RealQuaternion r).1.1, (algebraMap ℝ RealQuaternion r).1.2,
-      (algebraMap ℝ RealQuaternion r).2.1, (algebraMap ℝ RealQuaternion r).2.2⟩ :
-        ℍ[ℝ, -1, 0, -1]) = algebraMap ℝ ℍ[ℝ, -1, 0, -1] r
-    rw [QuaternionAlgebra.algebraMap_eq, QuaternionAlgebra.mk.injEq]
-    refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [Algebra.algebraMap_eq_smul_one]
+  map_smul' r x := by
+    change (⟨(r • x.1.1), (r • x.1.2), r • x.2.1, r • x.2.2⟩ :
+      ℍ[ℝ, -1, 0, -1]) = r • toQuaternion x
+    rfl
 
 @[simp] theorem realQuaternionAlgEquiv_apply (x : RealQuaternion) :
     realQuaternionAlgEquiv x = ⟨x.1.1, x.1.2, x.2.1, x.2.2⟩ := rfl

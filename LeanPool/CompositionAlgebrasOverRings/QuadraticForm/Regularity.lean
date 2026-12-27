@@ -28,6 +28,7 @@ public import Mathlib.LinearAlgebra.Unimodular
 public import LeanPool.CompositionAlgebrasOverRings.QuadraticForm.BaseChangeProjective
 public import TauCeti.LinearAlgebra.Dual.BaseChange
 public import TauCeti.LinearAlgebra.Dual.Rank
+public import TauCeti.LinearAlgebra.QuadraticForm.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Radical
 
 /-!
@@ -447,7 +448,8 @@ theorem LinearMap.BilinForm.baseChange_eq_comp_dualBaseChange [Module.Projective
   ext a m
   simp only [TensorProduct.AlgebraTensorModule.curry_apply, TensorProduct.curry_apply,
     LinearMap.coe_restrictScalars, LinearMap.BilinForm.baseChange_tmul, mul_one,
-    LinearMap.restrictScalars_comp, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
+    LinearMap.restrictScalars_comp, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+    Function.comp_apply,
     LinearMap.baseChange_tmul]
   have hkey := TauCeti.Module.Dual.baseChangeEvaluation_tmul (R := R) (A := A) 1 1 (B a) m
   simp only [one_mul] at hkey
@@ -1174,11 +1176,6 @@ theorem mem_ker_polarBilin_iff {z : M} :
     z ∈ LinearMap.ker Q.polarBilin ↔ ∀ y, polar Q z y = 0 := by
   simp only [LinearMap.mem_ker, LinearMap.ext_iff, polarBilin_apply_apply, LinearMap.zero_apply]
 
-/-- A quadratic map is additive in an argument from the kernel of its polar form. -/
-theorem map_add_of_mem_ker_polarBilin {a : M} (ha : a ∈ LinearMap.ker Q.polarBilin) (b : M) :
-    Q (a + b) = Q a + Q b := by
-  rw [QuadraticMap.map_add Q, mem_ker_polarBilin_iff.mp ha, add_zero]
-
 /-- If the radical of `Q` vanishes (`GPR`'s non-degeneracy), then `Q` is injective on the kernel
 of its polar form. For `a, b` in that kernel with `Q a = Q b`, the difference `a - b` is in the
 kernel too, and `Q (a - b) = Q a + Q b = 2 • Q a = n(a, a) = 0`, so `a - b` is in the radical.
@@ -1188,7 +1185,8 @@ theorem injOn_ker_polarBilin (hrad : Q.radical = ⊥) :
   intro a ha b hb hab
   have hmem : a - b ∈ Q.radical := by
     refine ⟨?_, LinearMap.mem_ker.mp (Submodule.sub_mem _ ha hb)⟩
-    rw [sub_eq_add_neg, map_add_of_mem_ker_polarBilin ha, QuadraticMap.map_neg, ← hab,
+    rw [sub_eq_add_neg, add_comm a (-b),
+      QuadraticMap.map_add_of_mem_ker_polarBilin Q (-b) ha, QuadraticMap.map_neg, ← hab,
       ← two_nsmul, ← polar_self, mem_ker_polarBilin_iff.mp ha]
   rwa [hrad, Submodule.mem_bot, sub_eq_zero] at hmem
 
