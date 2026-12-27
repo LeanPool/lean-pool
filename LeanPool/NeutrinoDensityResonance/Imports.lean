@@ -10,6 +10,7 @@ module -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.NeutrinoDensityResonance
 public import LeanPool.NeutrinoDensityResonance.Attainment
 public import LeanPool.NeutrinoDensityResonance.Basic
+public import LeanPool.NeutrinoDensityResonance.Challenge
 public import LeanPool.NeutrinoDensityResonance.Evolution
 public import LeanPool.NeutrinoDensityResonance.Falsification
 public import LeanPool.NeutrinoDensityResonance.Regimes
