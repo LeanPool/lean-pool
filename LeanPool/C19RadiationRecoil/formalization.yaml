@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Live-slab recoil and axial momentum balance on a cubic lattice
+  description: A prepared light pulse produces two signed phase-charge displacements on a live slab. The
+    exact C19 planar update gives an axial momentum balance with interface stress and two translation
+    remainders. Matched dark and optical-only controls split the budget into matter, transverse light,
+    and longitudinal regulator contributions. In the first two updates across a five-plane window, the
+    transverse loss exceeds the material gain. The whole-pulse balance after optical clearance remains
+    open.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 78A25
+  - 81T25
+sources:
+- title: LeanRadiationPressureDerivation
+  id: https://github.com/gpartin/LeanRadiationPressureDerivation/tree/82f7d0f0da6f9a3c935c184cb531a795aafa9206
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+- title: LeanStressEnergyDerivation
+  id: https://github.com/gpartin/LeanStressEnergyDerivation/tree/97eb41e3e0cede18c60cba534fc64af2dd7b0d11
+  relationship: other
+  note: Upstream axial momentum proof.
+related_formalizations:
+- name: gpartin/LeanRadiationPressureDerivation
+  id: https://github.com/gpartin/LeanRadiationPressureDerivation/tree/82f7d0f0da6f9a3c935c184cb531a795aafa9206
+  relationship: adapts
+  note: Source revision 82f7d0f0da6f9a3c935c184cb531a795aafa9206.
+- name: gpartin/LeanStressEnergyDerivation
+  id: https://github.com/gpartin/LeanStressEnergyDerivation/tree/97eb41e3e0cede18c60cba534fc64af2dd7b0d11
+  relationship: adapts
+  note: Stage 7 at source revision 97eb41e3e0cede18c60cba534fc64af2dd7b0d11.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: RadiationPressure.recoil_experiment
+  - declaration: RadiationPressure.Wide.first_interval_on_nine
+  - declaration: RadiationPressure.Wide.next_interval_controls
+  - declaration: RadiationPressure.Wide.followup_not_cleared_at_one_percent
+  - declaration: StressEnergy.Momentum.native_ring_momentum_balance
+  - declaration: RadiationPressure.Impulse.matched_impulse_over_window
+  - declaration: RadiationPressure.Impulse.front_impulse_mismatch
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
