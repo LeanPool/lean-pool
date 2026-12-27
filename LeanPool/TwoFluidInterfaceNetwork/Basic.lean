@@ -1,9 +1,13 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
 module
+
+public import LeanPool.BounceInterface.Interface
+import Mathlib.Algebra.Order.Field.Rat
 
 /-! # Two-fluid opposing-interface network
 
@@ -24,10 +28,11 @@ equilibrium sigma, spreading over compression, with
 exact deviation factor, closed forms, tolerance
 attainment, finite-arrival characterization, driven
 attainment, and exact compression regimes. Two
-interfaces form the network gap: collision is
-attainable exactly when the gap is already closed or
-the rear interface is faster, and separating
-interfaces never close. Reflection readout at an
+interfaces form the network gap. A sampled nonpositive
+gap occurs exactly when the initial gap is nonpositive
+or the rear interface is faster. Positive gaps never
+close when the leading interface is at least as fast.
+For positive impedances reflection readout at an
 interface inverts to impedance ratio, transmitted
 energy is exact, and reflected plus transmitted
 equals one. Sigma identification is split honestly:
@@ -434,16 +439,21 @@ difference over total sector density. -/
 /-- Reflection readout at an interface between
 impedances `p` and `q`. -/
 @[expose] def refl (p q : Rat) : Rat :=
-  (q - p) / (q + p)
+  BounceInterface.reflect p q
 
 /-- Impedance ratio recovered from a reflection
 readout. -/
 @[expose] def ratioOfRefl (r : Rat) : Rat :=
   (1 + r) / (1 - r)
 
-/-- Transmitted energy fraction at the interface. -/
+/-- Transmitted energy from pressure and flow matching. When the sum of the impedances
+vanishes, the algebraic readout retains its convention of unit transmission. -/
 @[expose] def transmitted (p q : Rat) : Rat :=
-  1 - refl p q * refl p q
+  if q + p = 0 then 1 else BounceInterface.transmittedEnergy p q
+
+private theorem transmitted_eq_interface {p q : Rat} (hsum : q + p ≠ 0) :
+    transmitted p q = BounceInterface.transmittedEnergy p q :=
+  ite_eq_right hsum
 
 /-- One width step: spreading adds, compression
 removes a declared fraction of current width. -/
@@ -476,13 +486,15 @@ theorem velocity_balanced {p q f : Rat}
   unfold velocity; grind
 
 theorem refl_matched {p : Rat} (_hp : 0 < p) :
-    refl p p = 0 := by
-  unfold refl; grind
+    refl p p = 0 :=
+  BounceInterface.reflect_self p
 
 theorem transmitted_matched {p : Rat} (hp : 0 < p) :
     transmitted p p = 1 := by
-  unfold transmitted
-  rw [refl_matched hp]; grind
+  have hsum : p + p ≠ 0 := (add_pos hp hp).ne'
+  have h := BounceInterface.energy_conservation_of_sum_ne_zero p p hsum
+  rwa [BounceInterface.reflectedEnergy, BounceInterface.reflect_self, zero_pow (by decide),
+    zero_add, ← transmitted_eq_interface hsum] at h
 
 theorem eqWidth_pos {c s : Rat} (hc : 0 < c)
     (hs : 0 < s) : 0 < eqWidth c s := by
@@ -555,31 +567,22 @@ theorem reflection_readout_and_inversion :
           = 4 * p * q / ((p + q) * (p + q))
       ∧ 0 < transmitted p q
       ∧ refl p q * refl p q + transmitted p q = 1 := by
-  intro p q _hp _hq
-  have hsum : (0 : Rat) < p + q := by grind
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · unfold refl
-    rw [Rat.lt_div_iff (by grind : (0:Rat) < q + p)]; grind
-  · unfold refl
-    rw [Rat.div_lt_iff (by grind : (0:Rat) < q + p)]; grind
-  · unfold refl
-    rw [Rat.lt_div_iff (by grind : (0:Rat) < q + p)]; grind
-  · unfold refl
-    constructor <;> intro h <;> grind
-  · unfold ratioOfRefl refl
-    have h1 : q + p ≠ 0 := by grind
-    have h2 : p ≠ 0 := by grind
-    grind
-  · unfold refl; grind
-  · unfold transmitted refl; grind
-  · have htrans : transmitted p q
-        = 4 * p * q / ((p + q) * (p + q)) := by
-      unfold transmitted refl; grind
-    rw [htrans]
-    exact div_pos_of_pos_of_pos (by
-      have h := Rat.mul_pos _hp _hq; grind) (by
-      have h := Rat.mul_pos hsum hsum; grind)
-  · unfold transmitted; grind
+  intro p q hp hq
+  have hsum : q + p ≠ 0 := (add_pos hq hp).ne'
+  have hratio : 0 < q / p := div_pos_of_pos_of_pos hq hp
+  refine ⟨(BounceInterface.reflect_mem p q hp hq).1,
+    (BounceInterface.reflect_mem p q hp hq).2,
+    BounceInterface.reflect_pos_iff p q hp hq,
+    BounceInterface.reflect_eq_zero_iff p q hp hq, ?_,
+    BounceInterface.reflect_swap_eq_neg p q, ?_, ?_, ?_⟩
+  · rw [ratioOfRefl, refl, BounceInterface.reflect_eq_bounce,
+      BounceInterface.bounce_eq_rFromZRatio q p hp.ne']
+    exact BounceInterface.inversion _ (add_pos hratio zero_lt_one).ne' hratio.ne'
+  · rw [transmitted_eq_interface hsum, BounceInterface.transmittedEnergy_eq, pow_two, add_comm q p]
+  · rw [transmitted_eq_interface hsum]
+    exact BounceInterface.transmittedEnergy_pos p q hp hq
+  · rw [transmitted_eq_interface hsum, ← pow_two, refl, ← BounceInterface.reflectedEnergy]
+    exact BounceInterface.energy_conservation_of_sum_ne_zero p q hsum
 
 end
 

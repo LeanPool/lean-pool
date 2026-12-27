@@ -3,34 +3,14 @@ slug: two-fluid-interface-network
 title: "Two-fluid interface network: opposing fluxes, equilibrium sigma"
 
 summary: >-
-  Exact rational formalization of a candidate two-fluid
-  opposing-interface network. Density is the sector,
-  sigma is interface width, opposing carrier fluxes
-  drive each interface: velocity is flux difference
-  over total sector density, still exactly when fluxes
-  balance. Width evolves by spreading against
-  compression and relaxes to equilibrium sigma,
-  spreading over compression, with exact deviation
-  factor 1-c, closed forms, tolerance attainment,
-  finite-arrival characterization, unique driven
-  attainment, and exact compression regimes. Two
-  interfaces form the network gap: collision is
-  attainable exactly when the gap is already closed or
-  the rear interface is faster, and separating
-  interfaces never close. Reflection readout inverts
-  to impedance ratio, transmitted energy is exact, and
-  reflected plus transmitted equals one. Equilibrium
-  width plus one of compression or spreading
-  identifies the other, but scaled pairs give the same
-  sigma, so width alone cannot separate them. No added
-  numbers: densities, fluxes, compression, spreading,
-  widths, positions, and targets are declared inputs.
-  Distinct from two-carrier mixing, coupled wave
-  reflection, and interface width evolution packages.
-  C19 foundation is Greg D. Partin's construction,
-  credited distinctly, not a coauthor, no C19 result
-  used. Candidate model only; physical realization
-  remains open.
+  In this rational two-fluid interface model, opposing fluxes set the signed velocity. The
+  closing speed and initial gap give the first nonpositive sampled gap by taking a natural
+  ceiling. An exact meeting occurs at a sampled tick only if the rational crossing time equals
+  that tick. Width spreads before contact and continues spreading while compressing at and after
+  contact. The exact width formula counts compression updates. For positive initial width,
+  nonnegative spreading, and compression between zero and one with zero excluded, the first
+  deficit from free spreading identifies contact one tick earlier. Positive impedances give
+  BounceInterface's reflection, inversion, and energy split.
 
 branch: mathematical physics
 
@@ -45,26 +25,23 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/41785ba433602b27fe04d8a2695ab233e7242b19/LeanPool/TwoFluidInterfaceNetwork
   github_repo: malahydeal/lean-pool
   branch: malahydeal/two-fluid-interface-network
+  commit: 41785ba433602b27fe04d8a2695ab233e7242b19
   license: Apache-2.0
+
+license: Apache-2.0
 
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joe Bolle directed the research, designed and
-  selected the model, and reviewed the result; Kai (AI) wrote
-  most of the Lean proofs and carried out the formalization
-  and pool port. Joe Bolle is responsible for the submission,
-  on branch malahydeal/two-fluid-interface-network of
-  malahydeal/lean-pool. Licenses distinct: this Lean source
-  Apache-2.0; background main paper Zenodo DOI
-  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
-  Partin MIT, credited distinctly, not a coauthor, no C19
-  result used. No added numbers: declared inputs only.
+  Joe Bolle directed the research, designed and selected the model, and reviewed the results.
+  Kai wrote most of the Lean proofs and ported the original project. Joe Bolle is responsible
+  for the submission. Lean Pool's follow-up adds the contact-triggered width model and reuses
+  BounceInterface's published laws.
 
 main_declarations:
   - LeanPool.TwoFluidInterfaceNetwork.interface_velocity_law
@@ -82,32 +59,30 @@ main_declarations:
   - LeanPool.TwoFluidInterfaceNetwork.sigma_identification_and_obstruction
   - LeanPool.TwoFluidInterfaceNetwork.falsification_kill_criteria
   - LeanPool.TwoFluidInterfaceNetwork.capstone_two_fluid_interface_network
+  - LeanPool.TwoFluidInterfaceNetwork.gap_nonpos_iff_firstContact_le
+  - LeanPool.TwoFluidInterfaceNetwork.gap_eq_zero_iff_crossing_time
+  - LeanPool.TwoFluidInterfaceNetwork.contactWidth_closed_form
+  - LeanPool.TwoFluidInterfaceNetwork.contactWidth_nonneg
+  - LeanPool.TwoFluidInterfaceNetwork.contactWidth_lt_free_spreading_iff
 
 main_results:
   - declaration: LeanPool.TwoFluidInterfaceNetwork.interface_velocity_law
     informal: >-
-      Interface velocity times total density equals flux
-      difference; sign iff flux ordering; zero iff fluxes
-      balance; strictly increasing in incoming flux; swapping
-      sides negates velocity.
+      For positive densities, the signed velocity times total density is the opposing flux
+      difference. Its sign follows flux order, and swapping the sides negates it.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.reflection_readout_and_inversion
     informal: >-
-      Reflection readout strictly between minus one and one,
-      sign iff impedance ordering, zero iff matched, inverts to
-      impedance ratio, antisymmetric under swap, transmitted
-      energy exact and positive, reflected plus transmitted
-      equals one.
+      For positive impedances, BounceInterface gives reflection in (−1, 1), zero at matching, an
+      inverse for the impedance ratio, and the transmitted energy and conservation laws from
+      pressure and flow matching.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.width_step_deviation
     informal: >-
-      Equilibrium width is the exact fixed point; one step
-      multiplies width deviation by exactly 1-c; width change is
-      spreading minus compression times width; still iff at
-      equilibrium.
+      For nonzero compression c, the equilibrium width s/c is the unique fixed point and each
+      step multiplies deviation by 1−c.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.width_closed_form
     informal: >-
-      Exact closed form: width deviation at every time is the
-      deviation factor power times initial deviation, with exact
-      absolute value form.
+      For nonzero compression, signed width deviation follows powers of the deviation factor,
+      with the corresponding absolute-value formula.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.position_evolution_closed_form
     informal: >-
       Interface position closed form x plus n times velocity;
@@ -120,17 +95,16 @@ main_results:
       velocity each step.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.width_equilibrium_attainment
     informal: >-
-      Stable compression attains equilibrium width within every
-      declared tolerance.
+      For signed widths and 0 < c < 2, the deviation eventually falls below any positive
+      tolerance.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.width_finite_arrival_characterization
     informal: >-
-      Exact finite arrival at equilibrium width iff start there,
-      or critical compression one with at least one step.
+      For nonzero compression, exact finite arrival occurs from equilibrium initially or at a
+      positive tick with compression one.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.driven_attainment
     informal: >-
-      Unique spreading drive attains any declared width target
-      in one step; unique incoming flux attains any declared
-      interface velocity.
+      A unique spreading drive attains each signed one-step width target. Positive densities
+      give a unique incoming flux for each specified velocity.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.position_target_attainment
     informal: >-
       Position reaches at or above any target iff already there
@@ -138,33 +112,49 @@ main_results:
       there or velocity negative.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.compression_regimes
     informal: >-
-      Compression regimes exact: one is critical arrival, two
-      preserves deviation magnitude with sign flip, above two or
-      below zero deviation grows, stable range shrinks
-      deviation, above one flips deviation sign.
+      For nonzero compression and an initial signed width away from equilibrium, the theorem
+      gives the magnitude and sign regimes around c = 1 and c = 2.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.gap_collision_regimes
     informal: >-
-      Interface collision attainable iff gap already closed or
-      rear interface faster; separating interfaces never close
-      the gap.
+      A nonpositive sampled gap is attained exactly when the initial gap is nonpositive or the
+      rear interface is faster. With a positive initial gap and a leading interface at least as
+      fast, the gap stays at least its initial value.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.sigma_identification_and_obstruction
     informal: >-
-      Equilibrium sigma identifies spreading from compression
-      and compression from spreading, but scaled compression-
-      spreading pairs give the same sigma, so width alone cannot
-      separate them; reflection identifies impedance ratio.
+      At nonzero compression, equilibrium width identifies spreading. At nonzero equilibrium
+      width it also identifies compression given spreading. Common nonzero scaling preserves
+      equilibrium width. Positive impedances give reflection inversion.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.falsification_kill_criteria
     informal: >-
-      Kill criteria: equilibrium width never moves, stable
-      deviation strictly drops off equilibrium, interface still
-      iff fluxes balance, reflected plus transmitted energy
-      equals one.
+      For 0 < c < 2, the equilibrium is fixed and signed deviations strictly decrease in the
+      stated off-equilibrium regime. Positive density and impedance inputs give the
+      zero-velocity and energy equalities.
   - declaration: LeanPool.TwoFluidInterfaceNetwork.capstone_two_fluid_interface_network
     informal: >-
-      Capstone: flux-difference velocity law, equilibrium sigma
-      attainment, opposing-interface gap evolution at twice
-      velocity, energy split, sigma identification. Candidate
-      only.
+      For positive impedances and densities, 0 < c < 2, and positive tolerance, the capstone
+      combines the velocity law, signed width tolerance attainment, the opposing-interface gap
+      formula, energy conservation, and equilibrium identification.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.gap_nonpos_iff_firstContact_le
+    informal: >-
+      For a strictly faster rear interface, the nonpositive gap samples are precisely the ticks
+      at or above the natural ceiling of the crossing time.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.gap_eq_zero_iff_crossing_time
+    informal: >-
+      For a strictly faster rear interface, exact equality of positions at a sampled tick occurs
+      exactly when the tick equals the rational crossing time.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.contactWidth_closed_form
+    informal: >-
+      For strictly closing interfaces, free spreading operates through the earlier of the
+      observation and contact ticks. The remaining updates apply compression and spreading
+      according to the existing width iterate.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.contactWidth_nonneg
+    informal: >-
+      For 0 ≤ c ≤ 1, nonnegative spreading, and nonnegative initial width, the coupled
+      trajectory has nonnegative width at every tick.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.contactWidth_lt_free_spreading_iff
+    informal: >-
+      Under strictly closing velocities, 0 < c ≤ 1, nonnegative spreading, and positive initial
+      width, the width is below free spreading exactly at ticks after first sampled contact.
 
 tags:
   - mathematical-physics

@@ -1,24 +1,42 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 
 version: "v0.4"
 
 project:
   name: "Two-fluid interface network: opposing fluxes, equilibrium sigma"
   description: >-
-    Exact rational candidate formalization. Declared
-    densities, fluxes, compression, spreading, widths,
-    positions, and targets; no added numbers. Density
-    is the sector, sigma is interface width, opposing
-    fluxes drive each interface. Velocity law, width
-    equilibrium attainment, finite arrival, driven
-    attainment, compression regimes, network gap
-    collision regimes, reflection inversion, sigma
-    identification obstruction, kill criteria.
+    In this rational two-fluid interface model, opposing fluxes set the signed velocity. The
+    closing speed and initial gap give the first nonpositive sampled gap by taking a natural
+    ceiling. An exact meeting occurs at a sampled tick only if the rational crossing time equals
+    that tick. Width spreads before contact and continues spreading while compressing at and
+    after contact. The exact width formula counts compression updates. For positive initial
+    width, nonnegative spreading, and compression between zero and one with zero excluded, the
+    first deficit from free spreading identifies contact one tick earlier. Positive impedances
+    give BounceInterface's reflection, inversion, and energy split.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: TwoFluidInterfaceNetwork original Lean development
+    authors:
+    - Joe Bolle
+    - Kai
+    id: https://github.com/malahydeal/lean-pool/tree/41785ba433602b27fe04d8a2695ab233e7242b19/LeanPool/TwoFluidInterfaceNetwork
+    type: original-proof
+    relationship: other
+    license: Apache-2.0
+    note: Joe Bolle led, designed, and reviewed the original formalization. Kai wrote the Lean proofs
+      and ported the project. The contact-triggered width model is a Lean Pool follow-up.
+  - title: BounceInterface pressure and flow matching
+    authors:
+    - Joseph Bolle
+    id: https://github.com/LeanPool/lean-pool/blob/83d0c930b1c0be6f17392f1865e03ac0c7629adc/LeanPool/BounceInterface/Interface.lean
+    type: formalization
+    relationship: other
+    license: Apache-2.0
+    note: The follow-up imports reflection, impedance-ratio inversion, and conservation of energy
+      from the existing matching law.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -43,13 +61,10 @@ classification:
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations.
-    Candidate model only. Densities, fluxes, compression,
-    spreading, widths, positions, tolerances, and targets
-    are declared inputs; no values are assigned and no data
-    is invented. Whether a physical two-fluid boundary
-    realizes this interface network remains open. Sigma is
-    equilibrium width, spreading over compression.
+    The candidate model assumes prescribed opposing fluxes, densities, spreading, and
+    compression. Compression acts on an update only when the sampled gap at its start is
+    nonpositive. Physical admissibility of this model remains open. The nonnegative width
+    theorem uses nonnegative spreading and initial width and compression in [0, 1].
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -112,6 +127,26 @@ status:
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.TwoFluidInterfaceNetwork.capstone_two_fluid_interface_network"
       file: "LeanPool/TwoFluidInterfaceNetwork/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.gap_nonpos_iff_firstContact_le"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Contact.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.gap_eq_zero_iff_crossing_time"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Contact.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.contactWidth_closed_form"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Contact.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.contactWidth_nonneg"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Contact.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.contactWidth_lt_free_spreading_iff"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Contact.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
 
