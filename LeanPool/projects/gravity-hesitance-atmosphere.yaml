@@ -23,13 +23,13 @@ branch: mathematical physics
 entry_module: LeanPool.GravityHesitanceAtmosphere
 
 authors:
-  - Joe Bolle
+  - Joseph Bolle
   - Kai
 
 source:
   title: GravityHesitanceAtmosphere original Lean formalization by Joe Bolle with Kai
   authors:
-    - Joe Bolle
+    - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool/tree/73b421042c0b18da9802630b919d05252685e86e/LeanPool/GravityHesitanceAtmosphere
   github_repo: malahydeal/lean-pool
