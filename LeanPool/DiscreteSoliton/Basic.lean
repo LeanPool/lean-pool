@@ -235,12 +235,15 @@ forced by differentiating `u^4` to `4 u^3`; the
 identity `mu * N = 2 * H + (gamma / 2) * Q` in
 `Energy` checks the factors against each other. -/
 
+/-- Squared norm of the two amplitudes. -/
 @[expose] def normSq2 (u v : Rat) : Rat :=
   sq u + sq v
 
+/-- Sum of the fourth powers of the two amplitudes. -/
 @[expose] def quartic2 (u v : Rat) : Rat :=
   sq (sq u) + sq (sq v)
 
+/-- Two-site Hamiltonian with a single hopping bond and quartic on-site energy. -/
 @[expose] def hamDimer (C gamma u v : Rat) : Rat :=
   -C * (u * v) + (gamma / 4) * quartic2 u v
 
