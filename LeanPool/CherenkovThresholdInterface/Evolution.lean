@@ -8,16 +8,13 @@ module
 public import LeanPool.CherenkovThresholdInterface.Basic
 public import LeanPool.CherenkovThresholdInterface.Interval
 
-/-! # Cherenkov threshold interface: evolution
+/-! # Cherenkov threshold interface: evolution and sums
 
-A beta ramp toward one crosses the threshold speed
-in finite steps and stays radiating below one. A
-width ramp crosses the critical width in finite
-steps and stays dark. Accumulated margin and load
-over a linear beta ramp have exact quadratic forms,
-and accumulated yield and margin at fixed beta are
-exact step multiples. Candidate model only; ramp
-starts and increments are declared inputs.
+The increasing speed ramp remains below one from a subluminal start and
+eventually emits. The increasing width ramp eventually has zero emitted yield
+and no radiation cone, after which its accumulated emission stays constant.
+The affine speed ramp gives algebraic sums of the load and signed margin;
+physical speed samples must lie in `(0, 1)`.
 -/
 
 namespace LeanPool.CherenkovThresholdInterface
@@ -251,6 +248,31 @@ theorem accumMarginLin_step (H sigma e b0 d : Rat)
   grind
 
 
+theorem accumEmittedConst_exact (H sigma e beta : Rat) (n : Nat) :
+    accumEmittedConst H sigma e beta n = n * emittedYield H sigma e beta := by
+  induction n with
+  | zero => simp [accumEmittedConst]
+  | succ k ih =>
+    change accumEmittedConst H sigma e beta k + emittedYield H sigma e beta =
+      ((k + 1 : Nat) : Rat) * emittedYield H sigma e beta
+    have castSucc : ((k + 1 : Nat) : Rat) = (k : Rat) + 1 := by simp
+    rw [ih, castSucc]
+    grind
+
+private theorem accumEmittedWidth_plateau {H e beta s0 d : Rat} {N n : Nat}
+    (darkAfter : ∀ k : Nat, N ≤ k → load H (widthRamp s0 d k) e beta ≤ 1)
+    (hn : N ≤ n) :
+    accumEmittedWidth H e beta s0 d n = accumEmittedWidth H e beta s0 d N := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
+  clear hn
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    change accumEmittedWidth H e beta s0 d (N + k) +
+      emittedYield H (widthRamp s0 d (N + k)) e beta = accumEmittedWidth H e beta s0 d N
+    rw [ih, (emitted_readouts_of_dark (darkAfter (N + k) (by omega))).1]
+    grind
+
 /-! ## Main results -/
 
 theorem ramp_evolution {H sigma e beta b0 s0 d : Rat}
@@ -261,12 +283,17 @@ theorem ramp_evolution {H sigma e beta b0 s0 d : Rat}
     (hd : 0 < d) :
     (∃ N : Nat, ∀ n : Nat, N ≤ n → thresh H sigma e < betaRamp b0 n
     ∧ betaRamp b0 n < 1
-    ∧ 1 < load H sigma e (betaRamp b0 n))
+    ∧ 1 < load H sigma e (betaRamp b0 n)
+    ∧ 0 < emittedYield H sigma e (betaRamp b0 n)
+    ∧ emittedConeSq H sigma e (betaRamp b0 n) = some (coneSq H sigma e (betaRamp b0 n)))
     ∧ (∃ N : Nat, ∀ n : Nat, N ≤ n → critWidth H e beta < widthRamp s0 d
       n
     ∧ load H (widthRamp s0 d n) e beta < 1
     ∧ yieldF H (widthRamp s0 d n) e beta < 0
-    ∧ margin H (widthRamp s0 d n) e beta < 0)
+    ∧ margin H (widthRamp s0 d n) e beta < 0
+    ∧ emittedYield H (widthRamp s0 d n) e beta = 0
+    ∧ emittedConeSq H (widthRamp s0 d n) e beta = none
+    ∧ accumEmittedWidth H e beta s0 d n = accumEmittedWidth H e beta s0 d N)
     ∧ (∀ n : Nat, betaRamp b0 n < betaRamp b0 (n + 1))
     ∧ (∀ n : Nat, widthRamp s0 d n < widthRamp s0 d (n + 1))
     ∧ (∀ n : Nat, betaRamp b0 (n + 1) - betaRamp b0 n = (1 - b0) / (((n
@@ -280,25 +307,27 @@ theorem ramp_evolution {H sigma e beta b0 s0 d : Rat}
   · have hthresh : thresh H sigma e < 1 :=
       thresh_lt_one hH (by grind) he
     obtain ⟨N, hN⟩ := exists_betaRamp_gt hb01 hthresh
-    refine ⟨N, fun n hn => ⟨hN n hn, betaRamp_lt_one hb01 n,
-      ?_⟩⟩
-    exact (load_gt_one_iff_thresh_lt_beta hH (by grind) he
+    refine ⟨N, fun n hn => ?_⟩
+    have emits := (load_gt_one_iff_thresh_lt_beta hH (by grind : 0 ≤ sigma) he
       (betaRamp_pos hb0 hb01 n)).mpr (hN n hn)
+    exact ⟨hN n hn, betaRamp_lt_one hb01 n, emits,
+      (emittedYield_pos_iff_load hH (by grind) he (betaRamp_pos hb0 hb01 n)).mpr emits,
+      (emitted_readouts_of_emission emits).2⟩
   · obtain ⟨N, hN⟩ := exists_widthRamp_gt (s0 := s0)
       (d := d) (c := critWidth H e beta) hd
-    refine ⟨N, fun n hn => ⟨hN n hn, ?_, ?_, ?_⟩⟩
-    · exact (critWidth_lt_sigma_iff_load hH
-        (widthRamp_pos hs0 hd n) he hb hb1).mp (hN n hn)
-    · have hload : load H (widthRamp s0 d n) e beta < 1 :=
-        (critWidth_lt_sigma_iff_load hH
-          (widthRamp_pos hs0 hd n) he hb hb1).mp (hN n hn)
-      exact (yieldF_neg_iff_load hH
-        (by have hp := widthRamp_pos hs0 hd n; grind)
-        he hb).mpr hload
-    · have hload : load H (widthRamp s0 d n) e beta < 1 :=
-        (critWidth_lt_sigma_iff_load hH
-          (widthRamp_pos hs0 hd n) he hb hb1).mp (hN n hn)
-      exact margin_neg_iff_load.mpr hload
+    have below (k : Nat) (hk : N ≤ k) : load H (widthRamp s0 d k) e beta < 1 :=
+      (critWidth_lt_sigma_iff_load hH
+        (widthRamp_pos hs0 hd k) he hb hb1).mp (hN k hk)
+    have dark (k : Nat) (hk : N ≤ k) : load H (widthRamp s0 d k) e beta ≤ 1 := by
+      have strict := below k hk
+      grind
+    refine ⟨N, fun n hn => ?_⟩
+    have observations := emitted_readouts_of_dark (dark n hn)
+    exact ⟨hN n hn, below n hn,
+      (yieldF_neg_iff_load hH (by have pos := widthRamp_pos hs0 hd n; grind) he hb).mpr
+        (below n hn),
+      margin_neg_iff_load.mpr (below n hn), observations.1, observations.2,
+      accumEmittedWidth_plateau dark hn⟩
 
 theorem accumulation_exact {H sigma e beta b0 d : Rat} {n : Nat}
     (hH : 0 < H) (hs : 0 < sigma)
@@ -316,8 +345,10 @@ theorem accumulation_exact {H sigma e beta b0 d : Rat} {n : Nat}
     ∧ accumMarginLin H sigma e b0 d (n + 1) - accumMarginLin H sigma e
       b0 d n = margin H sigma e (betaLinRamp b0 d n)
     ∧ 0 < coneSq H sigma e beta
-    ∧ yieldF H sigma e beta < 1 := by
-  exact ⟨accumLoadLin_exact H sigma e b0 d n,
+    ∧ yieldF H sigma e beta < 1
+    ∧ accumEmittedConst H sigma e beta n = n * emittedYield H sigma e beta
+    ∧ (load H sigma e beta ≤ 1 → accumEmittedConst H sigma e beta n = 0) := by
+  refine ⟨accumLoadLin_exact H sigma e b0 d n,
     accumMarginLin_exact H sigma e b0 d n,
     accumYieldConst_exact H sigma e beta n,
     accumMarginConst_exact H sigma e beta n,
@@ -325,5 +356,8 @@ theorem accumulation_exact {H sigma e beta b0 d : Rat} {n : Nat}
     accumYieldConst_step H sigma e beta n,
     accumMarginLin_step H sigma e b0 d n,
     coneSq_pos hH (by grind) he hb,
-    yieldF_lt_one hH (by grind) he hb⟩
+    yieldF_lt_one hH (by grind) he hb,
+    accumEmittedConst_exact H sigma e beta n, ?_⟩
+  intro dark
+  rw [accumEmittedConst_exact, (emitted_readouts_of_dark dark).1, Rat.mul_zero]
 

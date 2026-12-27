@@ -14,8 +14,8 @@ Every tolerance is attained: wide width makes the
 excess and the load gap small and the threshold
 close to one; narrow width makes the threshold
 close to the sharp threshold; the beta ramp closes
-on one. Exact finite arrival at the sharp or unit
-limits is obstructed at positive width. Driven
+on one. At positive width the listed threshold, load, signed yield and
+algebraic cone limits are unattained. Driven
 threshold, load, margin, and excess targets are
 attained uniquely. Candidate model only.
 -/

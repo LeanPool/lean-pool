@@ -19,10 +19,10 @@ open LeanPool.CherenkovThresholdInterface
 
 challenge_pair
 
-theorem profile_exact_challenge :
+public theorem profile_exact_challenge :
     ∀ {H sigma e beta : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
       (_he : 0 < e) (_hb : 0 < beta)
-      (_hb1 : beta < 1) ,
+      (_hb1 : beta < 1),
     0 < soft H sigma
     ∧ soft H sigma < 1
     ∧ 0 < hesitance H sigma
@@ -42,12 +42,13 @@ theorem profile_exact_challenge :
     ∧ 0 < coneSq H sigma e beta
     ∧ yieldF H sigma e beta < 1
     ∧ yieldF H sigma e beta < sharpYield e beta
-    ∧ margin H sigma e beta < sharpMargin e beta := profile_exact
+    ∧ margin H sigma e beta < sharpMargin e beta :=
+  profile_exact
 
-theorem threshold_regime_exact_challenge :
+public theorem threshold_regime_exact_challenge :
     ∀ {H sigma e beta : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
       (_he : 0 < e) (_hb : 0 < beta)
-      (_hb1 : beta < 1) ,
+      (_hb1 : beta < 1),
     (1 < load H sigma e beta ↔ thresh H sigma e < beta)
     ∧ (load H sigma e beta = 1 ↔ beta = thresh H sigma e)
     ∧ (load H sigma e beta < 1 ↔ beta < thresh H sigma e)
@@ -59,11 +60,12 @@ theorem threshold_regime_exact_challenge :
     ∧ (critWidth H e beta < sigma ↔ load H sigma e beta < 1)
     ∧ (0 < critWidth H e beta ↔ 1 < sharpLoad e beta)
     ∧ (critWidth H e beta = 0 ↔ sharpLoad e beta = 1)
-    ∧ (critWidth H e beta < 0 ↔ sharpLoad e beta < 1) := threshold_regime_exact
+    ∧ (critWidth H e beta < 0 ↔ sharpLoad e beta < 1) :=
+  threshold_regime_exact
 
-theorem width_elimination_exact_challenge :
+public theorem width_elimination_exact_challenge :
     ∀ {H sigma e beta : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
-      (_he : 0 < e) (_hb : 0 < beta) ,
+      (_he : 0 < e) (_hb : 0 < beta),
     refIndex H sigma e = 1 + excess H sigma e
     ∧ thresh H sigma e = (H + sigma) / (H + sigma + e * H)
     ∧ load H sigma e beta = beta * (H + sigma + e * H) / (H + sigma)
@@ -81,11 +83,12 @@ theorem width_elimination_exact_challenge :
     ∧ margin H sigma e beta = (beta * (H + sigma + e * H) - (H + sigma))
       / (H + sigma)
     ∧ coneSq H sigma e beta = thresh H sigma e * thresh H sigma e /
-      (beta * beta) := width_elimination_exact
+      (beta * beta) :=
+  width_elimination_exact
 
-theorem cone_yield_exact_challenge :
+public theorem cone_yield_exact_challenge :
     ∀ {H sigma e beta : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
-      (_he : 0 < e) (_hb : 0 < beta) ,
+      (_he : 0 < e) (_hb : 0 < beta),
     coneSq H sigma e beta + yieldF H sigma e beta = 1
     ∧ 0 < coneSq H sigma e beta
     ∧ yieldF H sigma e beta < 1
@@ -99,11 +102,17 @@ theorem cone_yield_exact_challenge :
     ∧ yieldF H sigma e beta < sharpYield e beta
     ∧ yieldF H sigma e beta = (load H sigma e beta * load H sigma e beta
       - 1) / (load H sigma e beta * load H sigma e beta)
-    ∧ sharpConeSq e beta + sharpYield e beta = 1 := cone_yield_exact
+    ∧ sharpConeSq e beta + sharpYield e beta = 1
+    ∧ 0 ≤ emittedYield H sigma e beta
+    ∧ (load H sigma e beta ≤ 1 →
+      emittedYield H sigma e beta = 0 ∧ emittedConeSq H sigma e beta = none)
+    ∧ (1 < load H sigma e beta → emittedYield H sigma e beta = yieldF H sigma e beta ∧
+      emittedConeSq H sigma e beta = some (coneSq H sigma e beta)) :=
+  cone_yield_exact
 
-theorem cross_readout_consistency_challenge :
+public theorem cross_readout_consistency_challenge :
     ∀ {H sigma e beta : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
-      (_he : 0 < e) (_hb : 0 < beta) ,
+      (_he : 0 < e) (_hb : 0 < beta),
     recWidth H e (thresh H sigma e) = sigma
     ∧ recWidthLoad H e beta (load H sigma e beta) = sigma
     ∧ recWidth H e (thresh H sigma e) = recWidthLoad H e beta (load H
@@ -115,12 +124,13 @@ theorem cross_readout_consistency_challenge :
       (beta * beta)
     ∧ thresh H (recWidth H e (thresh H sigma e)) e = thresh H sigma e
     ∧ load H (recWidthLoad H e beta (load H sigma e beta)) e beta = load
-      H sigma e beta := cross_readout_consistency
+      H sigma e beta :=
+  cross_readout_consistency
 
-theorem width_identification_challenge :
+public theorem width_identification_challenge :
     ∀ {H s1 s2 e beta : Rat} (_hH : 0 < H) (_hs1 : 0 < s1)
       (_hs2 : 0 < s2) (_he : 0 < e)
-      (_hb : 0 < beta) ,
+      (_hb : 0 < beta),
     (thresh H s1 e = thresh H s2 e → s1 = s2)
     ∧ (load H s1 e beta = load H s2 e beta → s1 = s2)
     ∧ (coneSq H s1 e beta = coneSq H s2 e beta → s1 = s2)
@@ -131,12 +141,15 @@ theorem width_identification_challenge :
     ∧ (s1 < s2 → load H s2 e beta < load H s1 e beta)
     ∧ (s1 < s2 → coneSq H s1 e beta < coneSq H s2 e beta)
     ∧ (s1 < s2 → yieldF H s2 e beta < yieldF H s1 e beta)
-    ∧ (s1 < s2 → margin H s2 e beta < margin H s1 e beta) := width_identification
+    ∧ (s1 < s2 → margin H s2 e beta < margin H s1 e beta)
+    ∧ (0 < emittedYield H s1 e beta →
+      emittedYield H s1 e beta = emittedYield H s2 e beta → s1 = s2) :=
+  width_identification
 
-theorem monotonicity_exact_challenge :
+public theorem monotonicity_exact_challenge :
     ∀ {H1 H2 sigma e beta : Rat} (_hH1 : 0 < H1) (_hs : 0 < sigma)
       (_he : 0 < e) (_hb : 0 < beta)
-      (_h : H1 < H2) ,
+      (_h : H1 < H2),
     soft H1 sigma < soft H2 sigma
     ∧ hesitance H2 sigma < hesitance H1 sigma
     ∧ excess H1 sigma e < excess H2 sigma e
@@ -152,13 +165,14 @@ theorem monotonicity_exact_challenge :
     ∧ (∀ t1 t2 : Rat, t1 < t2 → t2 < 1 → recWidth H1 e t1 < recWidth H1
       e t2)
     ∧ (∀ e1 e2 : Rat, 0 < e1 → e1 < e2 → thresh H1 sigma e2 < thresh H1
-      sigma e1) := monotonicity_exact
+      sigma e1) :=
+  monotonicity_exact
 
-theorem interval_readout_bounds_challenge :
+public theorem interval_readout_bounds_challenge :
     ∀ {H sigma e t1 t2 : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
       (_he : 0 < e) (_hsharp : sharpThresh e ≤ t1)
       (_h1 : t1 ≤ thresh H sigma e) (_h2 : thresh H sigma e ≤ t2)
-      (_ht2 : t2 < 1) ,
+      (_ht2 : t2 < 1),
     recWidth H e t1 ≤ sigma
     ∧ sigma ≤ recWidth H e t2
     ∧ recWidth H e t2 - recWidth H e t1 = H * e * (t2 - t1) / ((1 - t1)
@@ -168,12 +182,13 @@ theorem interval_readout_bounds_challenge :
     ∧ recWidth H e t1 = s)
     ∧ (∃ s : Rat, 0 ≤ s
     ∧ thresh H s e = t2
-    ∧ recWidth H e t2 = s) := interval_readout_bounds
+    ∧ recWidth H e t2 = s) :=
+  interval_readout_bounds
 
-theorem interval_width_bounds_challenge :
+public theorem interval_width_bounds_challenge :
     ∀ {H s1 s2 e beta : Rat} (_hH : 0 < H) (_hs1 : 0 < s1)
       (_he : 0 < e) (_hb : 0 < beta)
-      (_h : s1 ≤ s2) ,
+      (_h : s1 ≤ s2),
     (∀ sigma : Rat, s1 ≤ sigma → sigma ≤ s2 → thresh H s1 e ≤ thresh H
       sigma e
     ∧ thresh H sigma e ≤ thresh H s2 e
@@ -186,45 +201,53 @@ theorem interval_width_bounds_challenge :
     ∧ margin H s2 e beta ≤ margin H sigma e beta
     ∧ margin H sigma e beta ≤ margin H s1 e beta
     ∧ refIndex H s2 e ≤ refIndex H sigma e
-    ∧ refIndex H sigma e ≤ refIndex H s1 e) := interval_width_bounds
+    ∧ refIndex H sigma e ≤ refIndex H s1 e) :=
+  interval_width_bounds
 
-theorem interval_common_width_challenge :
+public theorem interval_common_width_challenge :
     ∀ {H1 H2 sigma e1 e2 t1 t2 u1 u2 : Rat} (_hH1 : 0 < H1) (_hH2 : 0 < H2)
       (_hs : 0 < sigma) (_he1 : 0 < e1)
       (_he2 : 0 < e2) (_h1 : t1 ≤ thresh H1 sigma e1)
       (_h2 : thresh H1 sigma e1 ≤ t2) (_ht2 : t2 < 1)
       (_h3 : u1 ≤ thresh H2 sigma e2) (_h4 : thresh H2 sigma e2 ≤ u2)
-      (_hu2 : u2 < 1) ,
+      (_hu2 : u2 < 1),
     recWidth H1 e1 t1 ≤ sigma
     ∧ sigma ≤ recWidth H1 e1 t2
     ∧ recWidth H2 e2 u1 ≤ sigma
     ∧ sigma ≤ recWidth H2 e2 u2
     ∧ ¬ (recWidth H1 e1 t2 < recWidth H2 e2 u1)
-    ∧ ¬ (recWidth H2 e2 u2 < recWidth H1 e1 t1) := interval_common_width
+    ∧ ¬ (recWidth H2 e2 u2 < recWidth H1 e1 t1) :=
+  interval_common_width
 
-theorem ramp_evolution_challenge :
+public theorem ramp_evolution_challenge :
     ∀ {H sigma e beta b0 s0 d : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
       (_he : 0 < e) (_hb : 0 < beta)
       (_hb1 : beta < 1) (_hb0 : 0 < b0)
       (_hb01 : b0 < 1) (_hs0 : 0 < s0)
-      (_hd : 0 < d) ,
+      (_hd : 0 < d),
     (∃ N : Nat, ∀ n : Nat, N ≤ n → thresh H sigma e < betaRamp b0 n
     ∧ betaRamp b0 n < 1
-    ∧ 1 < load H sigma e (betaRamp b0 n))
+    ∧ 1 < load H sigma e (betaRamp b0 n)
+    ∧ 0 < emittedYield H sigma e (betaRamp b0 n)
+    ∧ emittedConeSq H sigma e (betaRamp b0 n) = some (coneSq H sigma e (betaRamp b0 n)))
     ∧ (∃ N : Nat, ∀ n : Nat, N ≤ n → critWidth H e beta < widthRamp s0 d
       n
     ∧ load H (widthRamp s0 d n) e beta < 1
     ∧ yieldF H (widthRamp s0 d n) e beta < 0
-    ∧ margin H (widthRamp s0 d n) e beta < 0)
+    ∧ margin H (widthRamp s0 d n) e beta < 0
+    ∧ emittedYield H (widthRamp s0 d n) e beta = 0
+    ∧ emittedConeSq H (widthRamp s0 d n) e beta = none
+    ∧ accumEmittedWidth H e beta s0 d n = accumEmittedWidth H e beta s0 d N)
     ∧ (∀ n : Nat, betaRamp b0 n < betaRamp b0 (n + 1))
     ∧ (∀ n : Nat, widthRamp s0 d n < widthRamp s0 d (n + 1))
     ∧ (∀ n : Nat, betaRamp b0 (n + 1) - betaRamp b0 n = (1 - b0) / (((n
       : Rat) + 1) * ((n : Rat) + 2)))
-    ∧ (∀ n : Nat, widthRamp s0 d (n + 1) - widthRamp s0 d n = d) := ramp_evolution
+    ∧ (∀ n : Nat, widthRamp s0 d (n + 1) - widthRamp s0 d n = d) :=
+  ramp_evolution
 
-theorem accumulation_exact_challenge :
+public theorem accumulation_exact_challenge :
     ∀ {H sigma e beta b0 d : Rat} {n : Nat} (_hH : 0 < H) (_hs : 0 < sigma)
-      (_he : 0 < e) (_hb : 0 < beta) ,
+      (_he : 0 < e) (_hb : 0 < beta),
     accumLoadLin H sigma e b0 d n = refIndex H sigma e * ((n : Rat) * b0
       + d * ((n : Rat) * ((n : Rat) - 1) / 2))
     ∧ accumMarginLin H sigma e b0 d n = refIndex H sigma e * ((n : Rat)
@@ -238,12 +261,15 @@ theorem accumulation_exact_challenge :
     ∧ accumMarginLin H sigma e b0 d (n + 1) - accumMarginLin H sigma e
       b0 d n = margin H sigma e (betaLinRamp b0 d n)
     ∧ 0 < coneSq H sigma e beta
-    ∧ yieldF H sigma e beta < 1 := accumulation_exact
+    ∧ yieldF H sigma e beta < 1
+    ∧ accumEmittedConst H sigma e beta n = n * emittedYield H sigma e beta
+    ∧ (load H sigma e beta ≤ 1 → accumEmittedConst H sigma e beta n = 0) :=
+  accumulation_exact
 
-theorem tolerance_attainment_challenge :
+public theorem tolerance_attainment_challenge :
     ∀ {H e beta eps : Rat} (_hH : 0 < H) (_he : 0 < e)
       (_hb : 0 < beta) (_hb1 : beta < 1)
-      (_heps : 0 < eps) ,
+      (_heps : 0 < eps),
     (∃ sigma : Rat, 0 < sigma
     ∧ excess H sigma e < eps)
     ∧ (∃ sigma : Rat, 0 < sigma
@@ -255,12 +281,13 @@ theorem tolerance_attainment_challenge :
     ∧ (∃ sigma : Rat, 0 < sigma
     ∧ sharpThresh e < thresh H sigma e
     ∧ thresh H sigma e < sharpThresh e + eps)
-    ∧ (∃ N : Nat, ∀ n : Nat, N ≤ n → 1 - betaRamp beta n < eps) := tolerance_attainment
+    ∧ (∃ N : Nat, ∀ n : Nat, N ≤ n → 1 - betaRamp beta n < eps) :=
+  tolerance_attainment
 
-theorem finite_arrival_obstruction_challenge :
+public theorem finite_arrival_obstruction_challenge :
     ∀ {H sigma e beta : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
       (_he : 0 < e) (_hb : 0 < beta)
-      (_hb1 : beta < 1) ,
+      (_hb1 : beta < 1),
     thresh H sigma e ≠ 1
     ∧ thresh H sigma e ≠ sharpThresh e
     ∧ load H sigma e beta ≠ beta
@@ -271,15 +298,16 @@ theorem finite_arrival_obstruction_challenge :
     ∧ (∀ n : Nat, betaRamp beta n ≠ 1)
     ∧ (margin H sigma e beta = 0 ↔ sigma = critWidth H e beta)
     ∧ yieldF H sigma e beta < 1
-    ∧ sharpThresh e < thresh H sigma e := finite_arrival_obstruction
+    ∧ sharpThresh e < thresh H sigma e :=
+  finite_arrival_obstruction
 
-theorem driven_attainment_challenge :
+public theorem driven_attainment_challenge :
     ∀ {H e beta t L m x : Rat} (_hH : 0 < H) (_he : 0 < e)
       (_hb : 0 < beta) (_ht1 : sharpThresh e < t)
       (_ht2 : t < 1) (_hL1 : beta < L)
       (_hL2 : L < sharpLoad e beta) (_hm1 : beta - 1 < m)
       (_hm2 : m < sharpMargin e beta) (_hx1 : 0 < x)
-      (_hx2 : x < e) ,
+      (_hx2 : x < e),
     (∃ sigma : Rat, 0 < sigma
     ∧ thresh H sigma e = t
     ∧ ∀ s : Rat, 0 < s → thresh H s e = t → s = sigma)
@@ -291,12 +319,13 @@ theorem driven_attainment_challenge :
     ∧ ∀ s : Rat, 0 < s → margin H s e beta = m → s = sigma)
     ∧ (∃ sigma : Rat, 0 < sigma
     ∧ excess H sigma e = x
-    ∧ ∀ s : Rat, 0 < s → excess H s e = x → s = sigma) := driven_attainment
+    ∧ ∀ s : Rat, 0 < s → excess H s e = x → s = sigma) :=
+  driven_attainment
 
-theorem width_regimes_challenge :
+public theorem width_regimes_challenge :
     ∀ {H e beta : Rat} (_hH : 0 < H) (_he : 0 < e)
       (_hb : 0 < beta) (_hb1 : beta < 1)
-      (_hsharp : 1 < sharpLoad e beta) ,
+      (_hsharp : 1 < sharpLoad e beta),
     soft H 0 = 1
     ∧ hesitance H 0 = 0
     ∧ excess H 0 e = e
@@ -314,12 +343,13 @@ theorem width_regimes_challenge :
     ∧ thresh H (critWidth H e beta) e = beta
     ∧ coneSq H (critWidth H e beta) e beta = 1
     ∧ yieldF H (critWidth H e beta) e beta = 0
-    ∧ margin H (critWidth H e beta) e beta = 0 := width_regimes
+    ∧ margin H (critWidth H e beta) e beta = 0 :=
+  width_regimes
 
-theorem scaling_regimes_challenge :
+public theorem scaling_regimes_challenge :
     ∀ {k H sigma e beta t L : Rat} (_hk : 0 < k) (_hH : 0 < H)
       (_hs : 0 < sigma) (_he : 0 < e)
-      (_hb : 0 < beta) ,
+      (_hb : 0 < beta),
     soft (k * H) (k * sigma) = soft H sigma
     ∧ hesitance (k * H) (k * sigma) = hesitance H sigma
     ∧ excess (k * H) (k * sigma) e = excess H sigma e
@@ -334,11 +364,12 @@ theorem scaling_regimes_challenge :
     ∧ recWidthLoad (k * H) e beta L = k * recWidthLoad H e beta L
     ∧ 0 < thresh (k * H) (k * sigma) e
     ∧ thresh (k * H) (k * sigma) e < 1
-    ∧ 0 < load (k * H) (k * sigma) e beta := scaling_regimes
+    ∧ 0 < load (k * H) (k * sigma) e beta :=
+  scaling_regimes
 
-theorem degeneracy_obstruction_challenge :
+public theorem degeneracy_obstruction_challenge :
     ∀ {H sigma e beta : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
-      (_he : 0 < e) (_hb : 0 < beta) ,
+      (_he : 0 < e) (_hb : 0 < beta),
     (¬ ∃ f : Rat -> Rat, ∀ H' s' : Rat, 0 < H' → 0 < s' → f (thresh H'
       s' e) = s')
     ∧ (¬ ∃ f : Rat -> Rat, ∀ H' s' : Rat, 0 < H' → 0 < s' → f (load H'
@@ -352,11 +383,12 @@ theorem degeneracy_obstruction_challenge :
     ∧ coneSq (2 * H) (2 * sigma) e beta = coneSq H sigma e beta
     ∧ yieldF (2 * H) (2 * sigma) e beta = yieldF H sigma e beta
     ∧ 0 < thresh H sigma e
-    ∧ 0 < load H sigma e beta := degeneracy_obstruction
+    ∧ 0 < load H sigma e beta :=
+  degeneracy_obstruction
 
-theorem falsification_kill_criteria_challenge :
+public theorem falsification_kill_criteria_challenge :
     ∀ {H sigma e beta : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
-      (_he : 0 < e) (_hb : 0 < beta) ,
+      (_he : 0 < e) (_hb : 0 < beta),
     (∀ c y : Rat, c + y ≠ 1 → ¬ ∃ H' s' e' b' : Rat, 0 < H'
     ∧ 0 < s'
     ∧ 0 < e'
@@ -379,12 +411,13 @@ theorem falsification_kill_criteria_challenge :
     ∧ (∀ L : Rat, recWidthLoad H e beta L ≠ sigma → load H sigma e beta
       ≠ L)
     ∧ (load H sigma e beta ≤ 1 → yieldF H sigma e beta ≤ 0)
-    ∧ (beta ≤ thresh H sigma e → load H sigma e beta ≤ 1) := falsification_kill_criteria
+    ∧ (beta ≤ thresh H sigma e → load H sigma e beta ≤ 1) :=
+  falsification_kill_criteria
 
-theorem capstone_cherenkov_threshold_interface_challenge :
+public theorem capstone_cherenkov_threshold_interface_challenge :
     ∀ {H sigma e beta : Rat} (_hH : 0 < H) (_hs : 0 < sigma)
       (_he : 0 < e) (_hb : 0 < beta)
-      (_hb1 : beta < 1) ,
+      (_hb1 : beta < 1),
     0 < soft H sigma
     ∧ soft H sigma < 1
     ∧ soft H sigma + hesitance H sigma = 1
@@ -401,9 +434,17 @@ theorem capstone_cherenkov_threshold_interface_challenge :
     ∧ (critWidth H e beta < sigma ↔ load H sigma e beta < 1)
     ∧ (critWidth H e beta < sigma → 1 < sharpLoad e beta → yieldF H
       sigma e beta < 0
-    ∧ 0 < sharpYield e beta)
+    ∧ 0 < sharpYield e beta
+    ∧ emittedYield H sigma e beta = 0
+    ∧ emittedConeSq H sigma e beta = none
+    ∧ 0 < emittedYield H 0 e beta)
     ∧ recWidth H e (thresh H sigma e) = sigma
     ∧ recWidthLoad H e beta (load H sigma e beta) = sigma
     ∧ (0 < yieldF H sigma e beta ↔ 1 < load H sigma e beta)
-    ∧ margin H sigma e beta < sharpMargin e beta := capstone_cherenkov_threshold_interface
-
+    ∧ margin H sigma e beta < sharpMargin e beta
+    ∧ (load H sigma e beta ≤ 1 →
+      emittedYield H sigma e beta = 0 ∧ emittedConeSq H sigma e beta = none)
+    ∧ (1 < load H sigma e beta →
+      emittedYield H sigma e beta = yieldF H sigma e beta ∧
+      emittedConeSq H sigma e beta = some (coneSq H sigma e beta)) :=
+  capstone_cherenkov_threshold_interface

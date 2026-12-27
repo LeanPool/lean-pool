@@ -7,25 +7,13 @@ Authors: Joe Bolle, Kai
 module
 /-! # Cherenkov threshold interface: profile
 
-Known relation, stated plainly: a charged
-particle radiates in a medium of refractive index
-n exactly when beta * n > 1, where beta is speed
-over light speed, a declared input in (0, 1); the
-cone satisfies cos squared = 1 / (beta * n) squared
-and the Frank-Tamm yield factor is sin squared =
-1 - 1 / (beta * n) squared, with any declared
-coefficient absorbing constants. The Cherenkov
-record is cited qualitatively only; no measured
-value is used anywhere, and no DOI is asserted for
-it in this package. Candidate: a sharp index excess
-e > 0 is declared, and an interface width sigma
-against scale H softens the excess by the soft
-share H / (H + sigma), so the index is
-1 + e * H / (H + sigma). Width raises the threshold
-speed, shrinks cone and yield, and past the exact
-critical width kills radiation entirely while the
-sharp medium still radiates. That exact threshold
-law in the width is the discriminator. Interval
+A speed fraction `beta` in `(0, 1)` in a medium of refractive index `n` emits
+above `beta * n = 1`. The
+[PDG](https://pdg.lbl.gov/2025/reviews/rpp2025-rev-passage-particles-matter.pdf#page=33)
+gives the cosine and Frank–Tamm factor in Section 34.7.1. The model softens the
+index excess by `H / (H + sigma)`. Below and at the threshold the emitted factor
+is zero and there is no radiation cone. The signed yield and algebraic cone
+extend the optical formulas as diagnostics for the threshold. Interval
 feasibility built in from the start.
 
 Candidate model only. Claims only what Lean proves.
@@ -303,16 +291,23 @@ the load exceeds one, by the known relation. -/
 @[expose] def load (H sigma e beta : Rat) : Rat :=
   beta * refIndex H sigma e
 
-/-- Cone readout: cos squared, reciprocal load
-squared, by the known relation. -/
+/-- Algebraic continuation of the squared cone cosine. It describes a physical
+cone only above the emission threshold. -/
 @[expose] def coneSq (H sigma e beta : Rat) : Rat :=
   1 / (load H sigma e beta * load H sigma e beta)
 
-/-- Yield factor: sin squared, one minus cone
-squared, the Frank-Tamm factor up to a declared
-coefficient absorbing constants. -/
+/-- Signed algebraic continuation of the Frank–Tamm yield factor. It is diagnostic
+at or below the emission threshold. -/
 @[expose] def yieldF (H sigma e beta : Rat) : Rat :=
   1 - coneSq H sigma e beta
+
+/-- Emitted Frank–Tamm factor, set to zero at and below threshold. -/
+@[expose] def emittedYield (H sigma e beta : Rat) : Rat :=
+  if 1 < load H sigma e beta then yieldF H sigma e beta else 0
+
+/-- Squared cosine of the radiation cone, defined only above the threshold. -/
+@[expose] def emittedConeSq (H sigma e beta : Rat) : Option Rat :=
+  if 1 < load H sigma e beta then some (coneSq H sigma e beta) else none
 
 /-- Margin: load minus one. Positive exactly when
 radiating. -/
@@ -367,34 +362,41 @@ per step. -/
 @[expose] def widthRamp (s0 d : Rat) (n : Nat) : Rat :=
   s0 + n * d
 
-/-- Linear beta ramp for accumulation: start plus
-one declared increment per step. -/
+/-- Algebraic affine speed ramp. Only samples in `(0, 1)` represent physical speeds. -/
 @[expose] def betaLinRamp (b0 d : Rat) (n : Nat) :
     Rat :=
   b0 + n * d
 
-/-- Accumulated margin over linear beta ramp
-steps. -/
+/-- Algebraic sum of the margins along the affine speed ramp. -/
 @[expose] def accumMarginLin (H sigma e b0 d : Rat) :
     Nat -> Rat
   | 0 => 0
   | n + 1 => accumMarginLin H sigma e b0 d n
       + margin H sigma e (betaLinRamp b0 d n)
 
-/-- Accumulated load over linear beta ramp steps. -/
+/-- Algebraic sum of the loads along the affine speed ramp. -/
 @[expose] def accumLoadLin (H sigma e b0 d : Rat) :
     Nat -> Rat
   | 0 => 0
   | n + 1 => accumLoadLin H sigma e b0 d n
       + load H sigma e (betaLinRamp b0 d n)
 
-/-- Accumulated yield factor at fixed beta over
-steps. -/
+/-- Sum of the signed yield diagnostic at fixed width and speed. -/
 @[expose] def accumYieldConst (H sigma e beta : Rat) :
     Nat -> Rat
   | 0 => 0
   | n + 1 => accumYieldConst H sigma e beta n
       + yieldF H sigma e beta
+
+/-- Accumulated emitted yield at fixed width and speed. -/
+@[expose] def accumEmittedConst (H sigma e beta : Rat) : Nat → Rat
+  | 0 => 0
+  | n + 1 => accumEmittedConst H sigma e beta n + emittedYield H sigma e beta
+
+/-- Accumulated emitted yield at fixed speed along the width ramp. -/
+@[expose] def accumEmittedWidth (H e beta s0 d : Rat) : Nat → Rat
+  | 0 => 0
+  | n + 1 => accumEmittedWidth H e beta s0 d n + emittedYield H (widthRamp s0 d n) e beta
 
 /-- Accumulated margin at fixed beta over steps. -/
 @[expose] def accumMarginConst (H sigma e beta : Rat) :
@@ -882,6 +884,36 @@ theorem yieldF_pos_iff_load {H sigma e beta : Rat}
     exact key.mp (by grind)
   · intro h
     have hc := key.mpr h
+    grind
+
+theorem emitted_readouts_of_emission {H sigma e beta : Rat}
+    (h : 1 < load H sigma e beta) :
+    emittedYield H sigma e beta = yieldF H sigma e beta ∧
+      emittedConeSq H sigma e beta = some (coneSq H sigma e beta) := by
+  simp only [emittedYield, emittedConeSq, ite_eq_left h, and_self]
+
+theorem emitted_readouts_of_dark {H sigma e beta : Rat}
+    (h : load H sigma e beta ≤ 1) :
+    emittedYield H sigma e beta = 0 ∧ emittedConeSq H sigma e beta = none := by
+  have dark : ¬ 1 < load H sigma e beta := by grind
+  simp only [emittedYield, emittedConeSq, ite_eq_right dark, and_self]
+
+theorem emittedYield_pos_iff_load {H sigma e beta : Rat}
+    (hH : 0 < H) (hs : 0 ≤ sigma) (he : 0 < e) (hb : 0 < beta) :
+    0 < emittedYield H sigma e beta ↔ 1 < load H sigma e beta := by
+  by_cases emits : 1 < load H sigma e beta
+  · rw [(emitted_readouts_of_emission emits).1]
+    exact yieldF_pos_iff_load hH hs he hb
+  · rw [(emitted_readouts_of_dark (by grind : load H sigma e beta ≤ 1)).1]
+    grind
+
+theorem emittedYield_nonneg {H sigma e beta : Rat}
+    (hH : 0 < H) (hs : 0 ≤ sigma) (he : 0 < e) (hb : 0 < beta) :
+    0 ≤ emittedYield H sigma e beta := by
+  by_cases emits : 1 < load H sigma e beta
+  · have positive := (emittedYield_pos_iff_load hH hs he hb).mpr emits
+    grind
+  · rw [(emitted_readouts_of_dark (by grind : load H sigma e beta ≤ 1)).1]
     grind
 
 theorem yieldF_eq_zero_iff_load {H sigma e beta : Rat}
@@ -1544,6 +1576,21 @@ theorem sigma_eq_of_yieldF_eq {H s1 s2 e beta : Rat}
   exact sigma_eq_of_coneSq_eq hH hs1 hs2 he hb
     (by grind)
 
+/-- A strictly positive emitted yield identifies width at fixed scale, excess and speed. -/
+theorem sigma_eq_of_emittedYield_eq {H s1 s2 e beta : Rat}
+    (hH : 0 < H) (hs1 : 0 < s1) (hs2 : 0 < s2)
+    (he : 0 < e) (hb : 0 < beta)
+    (observed : 0 < emittedYield H s1 e beta)
+    (same : emittedYield H s1 e beta = emittedYield H s2 e beta) :
+    s1 = s2 := by
+  have other := observed
+  rw [same] at other
+  have emitsFirst := (emittedYield_pos_iff_load hH (by grind : 0 ≤ s1) he hb).mp observed
+  have emitsSecond := (emittedYield_pos_iff_load hH (by grind : 0 ≤ s2) he hb).mp other
+  rw [(emitted_readouts_of_emission emitsFirst).1, (emitted_readouts_of_emission emitsSecond).1]
+    at same
+  exact sigma_eq_of_yieldF_eq hH hs1 hs2 he hb same
+
 theorem sigma_eq_of_refIndex_eq {H s1 s2 e beta : Rat}
     (hH : 0 < H) (hs1 : 0 < s1) (hs2 : 0 < s2)
     (he : 0 < e) (hb : 0 < beta)
@@ -1855,7 +1902,12 @@ theorem cone_yield_exact {H sigma e beta : Rat}
     ∧ yieldF H sigma e beta < sharpYield e beta
     ∧ yieldF H sigma e beta = (load H sigma e beta * load H sigma e beta
       - 1) / (load H sigma e beta * load H sigma e beta)
-    ∧ sharpConeSq e beta + sharpYield e beta = 1 := by
+    ∧ sharpConeSq e beta + sharpYield e beta = 1
+    ∧ 0 ≤ emittedYield H sigma e beta
+    ∧ (load H sigma e beta ≤ 1 →
+      emittedYield H sigma e beta = 0 ∧ emittedConeSq H sigma e beta = none)
+    ∧ (1 < load H sigma e beta → emittedYield H sigma e beta = yieldF H sigma e beta ∧
+      emittedConeSq H sigma e beta = some (coneSq H sigma e beta)) := by
   exact ⟨coneSq_add_yieldF,
     coneSq_pos hH (by grind) he hb,
     yieldF_lt_one hH (by grind) he hb,
@@ -1868,7 +1920,10 @@ theorem cone_yield_exact {H sigma e beta : Rat}
     sharpConeSq_lt_coneSq hH hs he hb,
     yieldF_lt_sharpYield hH hs he hb,
     yieldF_eq_load_form hH (by grind) he hb,
-    sharpConeSq_add_sharpYield⟩
+    sharpConeSq_add_sharpYield,
+    emittedYield_nonneg hH (by grind) he hb,
+    emitted_readouts_of_dark,
+    emitted_readouts_of_emission⟩
 
 theorem cross_readout_consistency {H sigma e beta : Rat}
     (hH : 0 < H) (hs : 0 < sigma)
@@ -1921,7 +1976,9 @@ theorem width_identification {H s1 s2 e beta : Rat}
     ∧ (s1 < s2 → load H s2 e beta < load H s1 e beta)
     ∧ (s1 < s2 → coneSq H s1 e beta < coneSq H s2 e beta)
     ∧ (s1 < s2 → yieldF H s2 e beta < yieldF H s1 e beta)
-    ∧ (s1 < s2 → margin H s2 e beta < margin H s1 e beta) := by
+    ∧ (s1 < s2 → margin H s2 e beta < margin H s1 e beta)
+    ∧ (0 < emittedYield H s1 e beta →
+      emittedYield H s1 e beta = emittedYield H s2 e beta → s1 = s2) := by
   exact ⟨fun h => sigma_eq_of_thresh_eq hH hs1 hs2 he h,
     fun h => sigma_eq_of_load_eq hH hs1 hs2 he hb h,
     fun h => sigma_eq_of_coneSq_eq hH hs1 hs2 he hb h,
@@ -1932,7 +1989,8 @@ theorem width_identification {H s1 s2 e beta : Rat}
     fun h => load_antitone_sigma hH hs1 he hb h,
     fun h => coneSq_mono_sigma hH hs1 he hb h,
     fun h => yieldF_antitone_sigma hH hs1 he hb h,
-    fun h => margin_antitone_sigma hH hs1 he hb h⟩
+    fun h => margin_antitone_sigma hH hs1 he hb h,
+    sigma_eq_of_emittedYield_eq hH hs1 hs2 he hb⟩
 
 theorem monotonicity_exact {H1 H2 sigma e beta : Rat}
     (hH1 : 0 < H1) (hs : 0 < sigma)

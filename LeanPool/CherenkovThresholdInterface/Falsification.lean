@@ -13,14 +13,10 @@ public import LeanPool.CherenkovThresholdInterface.Regimes
 
 /-! # Cherenkov threshold interface: falsification
 
-No function of a single threshold, load, cone, or
-yield readout across systems returns the width, by
-the scaling family. Exact kill criteria: cone plus
-yield not one, load at most one with positive
-yield, threshold at or above one, threshold at or
-below sharp at positive width, recovered width
-mismatch. Mismatch kills, no refit. Capstone
-collects the width threshold law. Candidate only.
+Joint scaling preserves threshold, load, and the algebraic cone and signed
+yield diagnostics across systems, so one such readout cannot determine width.
+The capstone distinguishes the strict radiation regime from the threshold
+and dark regimes. The latter have zero emitted yield and no emission cone.
 -/
 
 namespace LeanPool.CherenkovThresholdInterface
@@ -193,11 +189,19 @@ theorem capstone_cherenkov_threshold_interface {H sigma e beta : Rat}
     ∧ (critWidth H e beta < sigma ↔ load H sigma e beta < 1)
     ∧ (critWidth H e beta < sigma → 1 < sharpLoad e beta → yieldF H
       sigma e beta < 0
-    ∧ 0 < sharpYield e beta)
+    ∧ 0 < sharpYield e beta
+    ∧ emittedYield H sigma e beta = 0
+    ∧ emittedConeSq H sigma e beta = none
+    ∧ 0 < emittedYield H 0 e beta)
     ∧ recWidth H e (thresh H sigma e) = sigma
     ∧ recWidthLoad H e beta (load H sigma e beta) = sigma
     ∧ (0 < yieldF H sigma e beta ↔ 1 < load H sigma e beta)
-    ∧ margin H sigma e beta < sharpMargin e beta := by
+    ∧ margin H sigma e beta < sharpMargin e beta
+    ∧ (load H sigma e beta ≤ 1 →
+      emittedYield H sigma e beta = 0 ∧ emittedConeSq H sigma e beta = none)
+    ∧ (1 < load H sigma e beta →
+      emittedYield H sigma e beta = yieldF H sigma e beta ∧
+      emittedConeSq H sigma e beta = some (coneSq H sigma e beta)) := by
   refine ⟨soft_pos hH (by grind), soft_lt_one hH hs,
     soft_add_hesitance hH (by grind),
     excess_pos hH (by grind) he, excess_lt_e hH hs he,
@@ -213,15 +217,17 @@ theorem capstone_cherenkov_threshold_interface {H sigma e beta : Rat}
     recWidth_thresh hH hs he,
     recWidthLoad_load hH hs he hb,
     yieldF_pos_iff_load hH (by grind) he hb,
-    margin_lt_sharpMargin hH hs he hb⟩
+    margin_lt_sharpMargin hH hs he hb,
+    emitted_readouts_of_dark,
+    emitted_readouts_of_emission⟩
   intro hcrit hsharp
-  constructor
-  · have hload : load H sigma e beta < 1 :=
-      (critWidth_lt_sigma_iff_load hH hs he hb hb1).mp hcrit
-    exact (yieldF_neg_iff_load hH (by grind) he hb).mpr hload
-  · have hpos : 0 < yieldF H 0 e beta :=
-      (yieldF_pos_iff_load hH (by grind) he hb).mpr (by
-        rw [load_zero hH]; exact hsharp)
-    rw [yieldF_zero hH] at hpos
-    exact hpos
+  have hload := (critWidth_lt_sigma_iff_load hH hs he hb hb1).mp hcrit
+  have dark := emitted_readouts_of_dark (by grind : load H sigma e beta ≤ 1)
+  have sharpEmits : 1 < load H 0 e beta := by
+    rw [load_zero hH]
+    exact hsharp
+  have sharpDiagnostic := (yieldF_pos_iff_load hH (by grind) he hb).mpr sharpEmits
+  rw [yieldF_zero hH] at sharpDiagnostic
+  exact ⟨(yieldF_neg_iff_load hH (by grind) he hb).mpr hload, sharpDiagnostic,
+    dark.1, dark.2, (emittedYield_pos_iff_load hH (by grind) he hb).mpr sharpEmits⟩
 

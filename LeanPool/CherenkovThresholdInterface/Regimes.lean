@@ -10,10 +10,9 @@ public import LeanPool.CherenkovThresholdInterface.Evolution
 
 /-! # Cherenkov threshold interface: regimes
 
-Zero width is the sharp medium exactly. Half width
-halves the excess. Double width thirds it. At the
-critical width load, cone, yield, and margin sit
-exactly on the radiation boundary. Joint scale and
+Zero width gives the sharp medium. Width equal to the scale halves the excess;
+twice the scale reduces it to one third. At the critical width the load is one,
+the signed yield and margin vanish, and the algebraic cone diagnostic is one. Joint scale and
 width scaling leaves every readout invariant while
 critical and recovered widths scale. Candidate
 model only; no added numbers.

@@ -11,8 +11,8 @@ public import LeanPool.CherenkovThresholdInterface.Basic
 
 Interval threshold readouts force sharp recovered
 width bounds with endpoints attained and exact span.
-A width interval traps threshold, load, cone, yield,
-and margin between endpoint values. Two systems
+A width interval traps threshold, load, algebraic cone and signed yield
+diagnostics, and margin between endpoint values. Two systems
 sharing one width have overlapping recovered
 intervals; disjoint intervals falsify with errors
 included. Candidate model only; no added numbers.

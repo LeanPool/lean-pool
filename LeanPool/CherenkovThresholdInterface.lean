@@ -15,28 +15,29 @@ public import LeanPool.CherenkovThresholdInterface.Regimes
 
 /-!
 # Cherenkov threshold interface: width-softened index excess
-Source: https://github.com/malahydeal/lean-pool
+
+Source: url:https://github.com/malahydeal/lean-pool/tree/ca4675b6989bc7153ccaf55e56466a9c1d3ef2af/LeanPool/CherenkovThresholdInterface
 Authors: Joe Bolle, Kai
 Status: verified
 Main declarations: `LeanPool.CherenkovThresholdInterface.profile_exact`,
   `LeanPool.CherenkovThresholdInterface.threshold_regime_exact`,
-  `LeanPool.CherenkovThresholdInterface.cone_yield_complement`,
-  `LeanPool.CherenkovThresholdInterface.width_recovery_from_threshold`,
-  `LeanPool.CherenkovThresholdInterface.width_recovery_from_load`,
-  `LeanPool.CherenkovThresholdInterface.kill_criterion`,
-  `LeanPool.CherenkovThresholdInterface.interval_sharp_bounds`,
-  `LeanPool.CherenkovThresholdInterface.width_scaling_law`,
-  `LeanPool.CherenkovThresholdInterface.finite_kill_time`,
-  `LeanPool.CherenkovThresholdInterface.no_finite_exact_arrival`,
-  `LeanPool.CherenkovThresholdInterface.regime_classification`,
-  `LeanPool.CherenkovThresholdInterface.attainment_interval`,
-  `LeanPool.CherenkovThresholdInterface.width_monotone_readouts`,
-  `LeanPool.CherenkovThresholdInterface.evolution_load_dynamics`,
-  `LeanPool.CherenkovThresholdInterface.falsification_criterion`,
-  `LeanPool.CherenkovThresholdInterface.challenge_obstruction`,
-  `LeanPool.CherenkovThresholdInterface.submission_bundle`,
-  `LeanPool.CherenkovThresholdInterface.known_relation_interface`,
-  `LeanPool.CherenkovThresholdInterface.declared_inputs_only`,
+  `LeanPool.CherenkovThresholdInterface.width_elimination_exact`,
+  `LeanPool.CherenkovThresholdInterface.cone_yield_exact`,
+  `LeanPool.CherenkovThresholdInterface.cross_readout_consistency`,
+  `LeanPool.CherenkovThresholdInterface.width_identification`,
+  `LeanPool.CherenkovThresholdInterface.monotonicity_exact`,
+  `LeanPool.CherenkovThresholdInterface.interval_readout_bounds`,
+  `LeanPool.CherenkovThresholdInterface.interval_width_bounds`,
+  `LeanPool.CherenkovThresholdInterface.interval_common_width`,
+  `LeanPool.CherenkovThresholdInterface.ramp_evolution`,
+  `LeanPool.CherenkovThresholdInterface.accumulation_exact`,
+  `LeanPool.CherenkovThresholdInterface.tolerance_attainment`,
+  `LeanPool.CherenkovThresholdInterface.finite_arrival_obstruction`,
+  `LeanPool.CherenkovThresholdInterface.driven_attainment`,
+  `LeanPool.CherenkovThresholdInterface.width_regimes`,
+  `LeanPool.CherenkovThresholdInterface.scaling_regimes`,
+  `LeanPool.CherenkovThresholdInterface.degeneracy_obstruction`,
+  `LeanPool.CherenkovThresholdInterface.falsification_kill_criteria`,
   `LeanPool.CherenkovThresholdInterface.capstone_cherenkov_threshold_interface`
 Tags: mathematical-physics, interface, falsification
 MSC: 78A40
