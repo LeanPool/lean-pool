@@ -16,46 +16,41 @@ public import LeanPool.SeriesParallelCompanion.Falsification
 public import LeanPool.SeriesParallelCompanion.Independence
 
 /-!
-Companion to the original proposal by Fierthraix (LeanPool
-issue #1542; Fierthraix/series-parallel-power-means, the
-original proposer's own repository).  This file states the
-companion's main results only; Fierthraix's original cubic
-obstruction theorem is not claimed.  Authors of the
-companion: Joe Bolle (human direction, design, and
-review) and Kai (AI formalization), Apache-2.0;
-provenance mix, Joe Bolle responsible author.
+# Exercises on series-parallel circuits
+
+This file states the results registered in the project card.
 -/
 
 open LeanPool.SeriesParallelCompanion
 
 challenge_pair
 
-theorem resistance_pos :
+public theorem resistance_pos :
     ∀ {n : Network} (_h : Valid n), 0 < resistance n
     := sorry
 
-theorem resistance_le_m1 :
+public theorem resistance_le_m1 :
     ∀ {n : Network} (_h : Valid n), resistance n ≤ m1 n
     := sorry
 
-theorem one_div_resistance_le_conductanceSum :
+public theorem one_div_resistance_le_conductanceSum :
     ∀ {n : Network} (_h : Valid n),
       1 / resistance n ≤ conductanceSum n
     := sorry
 
-theorem dual_resistance :
+public theorem dual_resistance :
     ∀ {n : Network} (_h : Valid n),
       resistance (dual n) = 1 / resistance n
     := sorry
 
-theorem scale_resistance_moment :
+public theorem scale_resistance_moment :
     ∀ {c : Rat} (_hc : 0 < c) {n : Network} (_h : Valid n)
       (k : Nat),
       resistance (scale c n) = c * resistance n
         ∧ moment k (scale c n) = c ^ k * moment k n
     := sorry
 
-theorem resistance_monotone_operations :
+public theorem resistance_monotone_operations :
     ∀ {a a' b : Network} (_ha : Valid a) (_ha' : Valid a')
       (_hb : Valid b) (_h : resistance a ≤ resistance a'),
       resistance (.series a b) ≤ resistance (.series a' b)
@@ -65,19 +60,19 @@ theorem resistance_monotone_operations :
         ∧ resistance (.parallel a b) < resistance a
     := sorry
 
-theorem m1_sq_le_count_mul_m2 :
+public theorem m1_sq_le_count_mul_m2 :
     ∀ {n : Network} (_h : Valid n),
       m1 n * m1 n ≤ (leafCount n : Rat) * m2 n
     := sorry
 
-theorem moment_log_convex_cubic_obstruction :
+public theorem moment_log_convex_with_cubic :
     ∀ {n : Network} (_h : Valid n) (k : Nat),
       moment (k + 1) n * moment (k + 1) n
           ≤ moment k n * moment (k + 2) n
         ∧ m2 n * m2 n ≤ m1 n * m3 n
     := sorry
 
-theorem power_mean_chain :
+public theorem power_mean_chain :
     ∀ {n : Network} (_h : Valid n),
       m1 n * m1 n * m1 n
           ≤ (leafCount n : Rat) * (leafCount n : Rat) * m3 n
@@ -85,7 +80,7 @@ theorem power_mean_chain :
             ≤ (leafCount n : Rat) * (m3 n * m3 n)
     := sorry
 
-theorem two_leaf_obstruction_identity :
+public theorem two_leaf_obstruction_identity :
     ∀ {r s : Rat} (_hr : 0 < r) (_hs : 0 < s),
       varianceDefect (.series (.leaf r) (.leaf s))
           = (r - s) * (r - s)
@@ -97,7 +92,7 @@ theorem two_leaf_obstruction_identity :
             ↔ r = s)
     := sorry
 
-theorem equal_leaf_attainment :
+public theorem equal_leaf_attainment :
     ∀ {k : Nat} {r : Rat} (_hr : 0 < r),
       Valid (seriesChain k r) ∧ Valid (parallelChain k r)
         ∧ cubicDefect (seriesChain k r) = 0
@@ -111,7 +106,7 @@ theorem equal_leaf_attainment :
             = conductanceSum (parallelChain k r)
     := sorry
 
-theorem sharp_resistance_bounds_attained :
+public theorem sharp_resistance_bounds_attained :
     (∃ n : Network, Valid n ∧ resistance n = m1 n)
       ∧ (∃ n : Network,
           Valid n ∧ 1 / resistance n = conductanceSum n)
@@ -123,7 +118,7 @@ theorem sharp_resistance_bounds_attained :
             < conductanceSum (.series a b))
     := sorry
 
-theorem unrealizable_moment_triples :
+public theorem unrealizable_moment_triples :
     (¬ ∃ n : Network, Valid n ∧ m1 n = 2 ∧ m2 n = 3
         ∧ m3 n = 4)
       ∧ (¬ ∃ n : Network, Valid n ∧ m1 n = 1 ∧ m2 n = 2)
@@ -131,7 +126,7 @@ theorem unrealizable_moment_triples :
           ∧ m3 n = 2)
     := sorry
 
-theorem moments_and_resistance_do_not_identify :
+public theorem moments_and_resistance_do_not_identify :
     (∀ k : Nat,
         moment k (.series (.leaf 1) (.leaf 2))
           = moment k (.parallel (.leaf 1) (.leaf 2)))
@@ -152,7 +147,36 @@ theorem moments_and_resistance_do_not_identify :
           ≠ cubicDefect (.series (.leaf 2) (.leaf 2))
     := sorry
 
-theorem effective_resistance_representation_independence :
+public theorem capstone_series_parallel_companion :
+    ∀ {n : Network} (_h : Valid n),
+      0 < resistance n
+        ∧ resistance n ≤ m1 n
+        ∧ 1 / resistance n ≤ conductanceSum n
+        ∧ resistance (dual n) = 1 / resistance n
+        ∧ m1 n * m1 n ≤ (leafCount n : Rat) * m2 n
+        ∧ m2 n * m2 n ≤ m1 n * m3 n
+        ∧ m1 n * m1 n * m1 n
+            ≤ (leafCount n : Rat) * (leafCount n : Rat) * m3 n
+        ∧ 0 ≤ cubicDefect n
+        ∧ 0 ≤ varianceDefect n
+    := sorry
+
+
+public theorem attachmentResistance_injective :
+    Function.Injective (fun history => resistance (attachmentCircuit history))
+    := sorry
+
+public theorem card_attachmentResistances :
+    ∀ depth : Nat, (attachmentResistances depth).card = 2 ^ depth
+    := sorry
+
+public theorem card_attachmentResistances_gt :
+    ∀ (depth threshold : Nat) (_h : threshold ≤ depth),
+      ((attachmentResistances depth).filter (fun r => (threshold : Rat) < r)).card =
+        2 ^ (depth - threshold)
+    := sorry
+
+public theorem effective_resistance_representation_independence :
     (∀ {a a' b : Network} (_h : resistance a = resistance a'),
         resistance (.series a b) = resistance (.series a' b)
           ∧ resistance (.parallel a b)
@@ -191,7 +215,7 @@ theorem effective_resistance_representation_independence :
           ∧ resistance a ≠ resistance b)
     := sorry
 
-theorem effective_resistance_scale_independence :
+public theorem effective_resistance_scale_independence :
     ∀ {c : Rat} (_hc : 0 < c) {n : Network} (_h : Valid n),
       resistanceRatio (scale c n) = resistanceRatio n
         ∧ conductanceRatio (scale c n) = conductanceRatio n
@@ -205,7 +229,7 @@ theorem effective_resistance_scale_independence :
         ∧ resistance (.leaf 1) ≠ resistance (scale 2 (.leaf 1))
     := sorry
 
-theorem resistance_equality_attainment_characterization :
+public theorem resistance_equality_attainment_characterization :
     (∀ {n : Network} (_h : Valid n),
         (resistance n = m1 n ↔ SeriesOnly n)
           ∧ (1 / resistance n = conductanceSum n
@@ -225,18 +249,3 @@ theorem resistance_equality_attainment_characterization :
             ∧ resistanceRatio (seriesChain k r) = 1
             ∧ conductanceRatio (parallelChain k r) = 1)
     := sorry
-
-theorem capstone_series_parallel_companion :
-    ∀ {n : Network} (_h : Valid n),
-      0 < resistance n
-        ∧ resistance n ≤ m1 n
-        ∧ 1 / resistance n ≤ conductanceSum n
-        ∧ resistance (dual n) = 1 / resistance n
-        ∧ m1 n * m1 n ≤ (leafCount n : Rat) * m2 n
-        ∧ m2 n * m2 n ≤ m1 n * m3 n
-        ∧ m1 n * m1 n * m1 n
-            ≤ (leafCount n : Rat) * (leafCount n : Rat) * m3 n
-        ∧ 0 ≤ cubicDefect n
-        ∧ 0 ≤ varianceDefect n
-    := sorry
-

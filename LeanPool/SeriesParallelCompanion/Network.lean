@@ -1,4 +1,5 @@
-/- Copyright (c) 2026 Joe Bolle. All rights reserved.
+/-
+Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
@@ -8,27 +9,14 @@ module
 public import LeanPool.SeriesParallelCompanion.Basic
 
 /-!
-# Series-parallel companion: the inductive network model
+# Rational series-parallel networks
 
-Original finite-core companion by Joe Bolle with Kai (AI
-assistant), directed by Joe Bolle, licensed Apache-2.0.
-Companion to the original proposal by Fierthraix,
-"Cubic obstruction for power moments of series-parallel
-resistance" (LeanPool issue #1542; repository
-Fierthraix/series-parallel-power-means, Fierthraix's own
-work).  No code or theorem is copied from it, its cubic
-obstruction theorem is not reproved or claimed, and
-Fierthraix is credited as original proposer throughout.
-Joe Bolle and Kai are authors of this companion only.
-
-The specified model: a series-parallel network is an
-inductive type with a leaf resistor, a series node, and a
-parallel node, over the rationals.  Effective resistance,
-leaf count, and power moments are defined by recursion on
-that type, and the theorems are about the type, proved by
-structural induction -- not formulas about arbitrary
-rationals.  A network is valid when every leaf resistance
-is positive.
+The inductive model records positive leaf resistances and the series or parallel operation
+at each internal node. Effective resistance depends on the internal operations, while
+the leaf-power moments depend only on the leaf values. Circuit duality on unit networks
+is Theorem 2.1 of Mehdi Nikopour Deilami and Bohdan Zhelyabovskyy,
+*On the Average Resistance of n-circuits* (arXiv:2410.07261v2).
+The dual defined here also reciprocates the resistance of each nonunit leaf.
 -/
 
 namespace LeanPool.SeriesParallelCompanion
@@ -75,9 +63,7 @@ the sum of `r ^ k` over leaves, by recursion.  Series and -/
 /-- Second moment: sum of squared leaf resistances. -/
 @[expose] def m2 (n : Network) : Rat := moment 2 n
 
-/-- Third moment: sum of cubed leaf resistances.  The
-cubic obstruction of the companion is the relation among
-`m1`, `m2`, and `m3` proved in the moments module. -/
+/-- Third moment: sum of cubed leaf resistances. -/
 @[expose] def m3 (n : Network) : Rat := moment 3 n
 
 /-- The dual network: swap series and parallel nodes and

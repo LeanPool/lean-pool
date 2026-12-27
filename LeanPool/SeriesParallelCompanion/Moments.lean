@@ -1,4 +1,5 @@
-/- Copyright (c) 2026 Joe Bolle. All rights reserved.
+/-
+Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
@@ -8,23 +9,10 @@ module
 public import LeanPool.SeriesParallelCompanion.Network
 
 /-!
-# Series-parallel companion: power moments
+# Inequalities for leaf moments
 
-Original finite-core companion by Joe Bolle with Kai,
-Apache-2.0.  Companion to Fierthraix's original proposal
-"Cubic obstruction for power moments of series-parallel
-resistance" (LeanPool issue #1542;
-Fierthraix/series-parallel-power-means, Fierthraix's own
-work): no code or theorem copied, the original cubic
-obstruction theorem is not reproved or claimed, and
-Fierthraix is credited as original proposer throughout.
-
-Here the moments are sums of leaf powers over the
-inductive network type, and the cubic obstruction appears
-in finite form: the moment sequence of every valid network
-is log-convex, in particular `m2^2 <= m1 * m3`, with the
-power-mean chain as a consequence.  All proofs are
-structural induction through the Cauchy combination lemma.
+The moments sum powers of leaf resistances over one network. Cauchy–Schwarz yields
+log-convexity of this sequence and the corresponding power-mean inequalities.
 -/
 
 namespace LeanPool.SeriesParallelCompanion
@@ -58,73 +46,36 @@ theorem leafCount_cast_parallel (a b : Network) : ((leafCount (.parallel a b) : 
       = (leafCount a : Rat) + (leafCount b : Rat) := by
   rw [leafCount_parallel]; exact_mod_cast rfl
 
-/-- Main result: the moment sequence of a valid network is
-log-convex at every order, and in particular the cubic -/
-theorem moment_log_convex_cubic_obstruction : ∀ {n : Network} (_h : Valid n) (k : Nat),
-      moment (k + 1) n * moment (k + 1) n
-          ≤ moment k n * moment (k + 2) n ∧ m2 n * m2 n ≤ m1 n * m3 n := by
-  intro n
+/-- The leaf-moment sequence of a valid network is log-convex at every order. -/
+theorem moment_log_convex {n : Network} (h : Valid n) (k : Nat) :
+    moment (k + 1) n * moment (k + 1) n ≤ moment k n * moment (k + 2) n := by
   induction n with
   | leaf r =>
-      intro hr k
-      have hr' : 0 < r := hr
-      constructor
-      · simp only [moment_leaf]
-        have e1 : r ^ (k + 1) * r ^ (k + 1)
-            = r ^ ((k + 1) + (k + 1)) := (pow_add_rat r (k + 1) (k + 1)).symm
-        have e2 : r ^ k * r ^ (k + 2) = r ^ (k + (k + 2)) := (pow_add_rat r k (k + 2)).symm
-        have e3 : (k + 1) + (k + 1) = k + (k + 2) := by grind
-        rw [e1, e2, e3]; grind
-      · simp only [m1_leaf, m2_leaf, m3_leaf]; grind
+    simp only [moment_leaf, ← pow_add_rat]
+    have exponent : (k + 1) + (k + 1) = k + (k + 2) := by omega
+    rw [exponent]
   | series a b iha ihb =>
-      intro h k
-      have ha := (iha h.1 k).1
-      have hb := (ihb h.2 k).1
-      constructor
-      · simp only [moment_series]
-        exact cauchy_combine ha hb
-          (moment_nonneg _ h.1) (moment_nonneg _ h.2)
-          (moment_nonneg _ h.1) (moment_nonneg _ h.1)
-          (moment_nonneg _ h.2) (moment_nonneg _ h.2)
-      · have ha2 := (iha h.1 1).2
-        have hb2 := (ihb h.2 1).2
-        simp only [m1_series, m2_series, m3_series]
-        exact cauchy_combine ha2 hb2
-          (by have := m2_pos h.1; grind)
-          (by have := m2_pos h.2; grind)
-          (by have := m1_pos h.1; grind)
-          (by have := m3_pos h.1; grind)
-          (by have := m1_pos h.2; grind)
-          (by have := m3_pos h.2; grind)
+    simp only [moment_series]
+    exact cauchy_combine (iha h.1) (ihb h.2)
+      (moment_nonneg _ h.1) (moment_nonneg _ h.2)
+      (moment_nonneg _ h.1) (moment_nonneg _ h.1)
+      (moment_nonneg _ h.2) (moment_nonneg _ h.2)
   | parallel a b iha ihb =>
-      intro h k
-      have ha := (iha h.1 k).1
-      have hb := (ihb h.2 k).1
-      constructor
-      · simp only [moment_parallel]
-        exact cauchy_combine ha hb
-          (moment_nonneg _ h.1) (moment_nonneg _ h.2)
-          (moment_nonneg _ h.1) (moment_nonneg _ h.1)
-          (moment_nonneg _ h.2) (moment_nonneg _ h.2)
-      · have ha2 := (iha h.1 1).2
-        have hb2 := (ihb h.2 1).2
-        simp only [m1_parallel, m2_parallel, m3_parallel]
-        exact cauchy_combine ha2 hb2
-          (by have := m2_pos h.1; grind)
-          (by have := m2_pos h.2; grind)
-          (by have := m1_pos h.1; grind)
-          (by have := m3_pos h.1; grind)
-          (by have := m1_pos h.2; grind)
-          (by have := m3_pos h.2; grind)
+    simp only [moment_parallel]
+    exact cauchy_combine (iha h.1) (ihb h.2)
+      (moment_nonneg _ h.1) (moment_nonneg _ h.2)
+      (moment_nonneg _ h.1) (moment_nonneg _ h.1)
+      (moment_nonneg _ h.2) (moment_nonneg _ h.2)
 
-/-- The cubic obstruction alone, for direct use. -/
-theorem cubic_obstruction {n : Network} (h : Valid n) : m2 n * m2 n ≤ m1 n * m3 n :=
-  (moment_log_convex_cubic_obstruction h 1).2
+/-- Log-convexity for the first three leaf moments. -/
+theorem cubic_moment_bound {n : Network} (h : Valid n) : m2 n * m2 n ≤ m1 n * m3 n :=
+  moment_log_convex h 1
 
-/-- Log-convexity at a chosen order, for direct use. -/
-theorem moment_log_convex {n : Network} (h : Valid n) (k : Nat) :
-    moment (k + 1) n * moment (k + 1) n
-      ≤ moment k n * moment (k + 2) n := (moment_log_convex_cubic_obstruction h k).1
+/-- Log-convexity at a chosen order, together with its cubic specialization. -/
+theorem moment_log_convex_with_cubic {n : Network} (h : Valid n) (k : Nat) :
+    moment (k + 1) n * moment (k + 1) n ≤ moment k n * moment (k + 2) n ∧
+      m2 n * m2 n ≤ m1 n * m3 n :=
+  ⟨moment_log_convex h k, cubic_moment_bound h⟩
 
 /-- A moment squared is at most the leaf count times the
 double-order moment: Cauchy against the counting measure. -/
@@ -177,7 +128,7 @@ theorem power_mean_chain : ∀ {n : Network} (_h : Valid n), m1 n * m1 n * m1 n
             ≤ (leafCount n : Rat) * (m3 n * m3 n) := by
   intro n h
   have h1 := m1_sq_le_count_mul_m2 h
-  have h2 := cubic_obstruction h
+  have h2 := cubic_moment_bound h
   have hm1 := m1_pos h
   have hm2 := m2_pos h
   have hm3 := m3_pos h
@@ -217,7 +168,7 @@ theorem moment_succ_le_m1_mul : ∀ {n : Network} (_h : Valid n) (k : Nat),
       simp only [moment_leaf, m1_leaf]
       have e : r ^ (k + 1) = r * r ^ k := by
         rw [pow_add_rat r k 1, pow_one_eq]; grind
-      rw [e]; grind
+      rw [e]
   | series a b iha ihb =>
       intro h k
       have ha := iha h.1 k
