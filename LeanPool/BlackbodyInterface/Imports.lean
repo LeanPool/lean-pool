@@ -12,5 +12,6 @@ public import LeanPool.BlackbodyInterface.Basic
 public import LeanPool.BlackbodyInterface.Evolution
 public import LeanPool.BlackbodyInterface.Falsification
 public import LeanPool.BlackbodyInterface.Interval
+public import LeanPool.BlackbodyInterface.JointReadout
 public import LeanPool.BlackbodyInterface.Regimes
 public import LeanPool.BlackbodyInterface.Submission

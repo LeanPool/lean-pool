@@ -1,41 +1,38 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 
 version: "v0.4"
 
 project:
-  name: "Blackbody interface: flux and peak cross-readout invariant"
+  name: "Blackbody interface: joint flux and peak feasibility"
   description: >-
-    Exact rational formalization of a candidate interface width
-    in blackbody flux and peak wavelength readouts. No added
-    numbers: flux coefficient, peak coefficient, temperature,
-    scale, width, targets, interval bounds, ramp increment,
-    scaling, and tolerance are declared inputs; the only known
-    relations used are flux equals coefficient times fourth
-    power of temperature and peak wavelength times temperature
-    equals coefficient, with the blackbody record
-    (Stefan-Boltzmann flux law and Wien displacement law)
-    cited qualitatively only, no measured value used, and no
-    DOI asserted. Width softens effective temperature, flux
-    falls below sharp by the fourth power of the softening
-    share while peak rises above sharp by its reciprocal, and
-    flux times fourth power of peak is exactly the flux
-    coefficient times fourth power of the peak coefficient,
-    independent of temperature, scale, and width. Interval
-    readouts force sharp bounds with endpoints attained, the
-    temperature ramp crosses every flux and peak target in
-    finite steps with exact accumulation and no invariant
-    drift, tolerance and driven targets are attained, and
-    exact arrival at zero effective temperature is
-    obstructed. Scaling regimes, obstructions, and exact
-    kill criteria are proved. C19 foundation is Greg D.
-    Partin's construction, credited distinctly, not a coauthor,
-    no C19 result used. Candidate model only; physical
-    realization remains open.
+    The candidate rational model applies the Stefan–Boltzmann flux law and Wien’s wavelength
+    law at a softened effective temperature. The flux times the fourth power of the peak
+    wavelength equals the flux coefficient times the fourth power of the peak coefficient,
+    including at zero width. With independently calibrated sharp temperature and scale and
+    known coefficients, compatible exact flux and peak readings give a unique physical width.
+    The interval theorems give
+    exact joint feasibility and a direct endpoint test for flux bounds expressed using
+    rational temperature equivalents. For two calibrated temperatures a shared width exists
+    exactly when the recovered physical intervals overlap. Two positive peaks on a ramp with
+    known positive increment, scale, and peak coefficient can uniquely identify the starting
+    temperature and width. Along a ramp with positive initial temperature and increment, fixed
+    positive coefficients and scale and nonnegative width, flux exceeds any prescribed
+    rational target and peak eventually falls below any positive target.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: BlackbodyInterface original Lean development
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/effcaf8a2f26e06e508bf38d6f42c1a742892570/LeanPool/BlackbodyInterface"
+    type: original-proof
+    relationship: other
+    license: Apache-2.0
+    note: >-
+      Joe Bolle directed, designed, and reviewed the original model. Kai wrote most of the
+      proofs and ported the project. The joint feasibility and ramp calibration proofs are
+      Lean Pool follow-ups.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -54,32 +51,27 @@ sources:
       C19 lattice foundation credited to Greg D. Partin, MIT,
       distinct from this project; Partin is not a coauthor,
       no C19 result is used.
-  - title: "Stefan-Boltzmann flux law and Wien displacement law"
-    authors: []
-    id: "blackbody record"
-    type: "paper"
-    relationship: "background"
+  - title: "University Physics Volume 3, §6.1 Blackbody Radiation"
+    authors: ["OpenStax"]
+    id: "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation"
+    type: textbook
+    relationship: background
+    location: "Equations 6.1 and 6.4"
     note: >-
-      Cited for the qualitative blackbody record and the
-      known flux and peak relations only; no measured
-      value is used anywhere in the formalization and no
-      DOI is asserted for this record.
+      The chapter states Wien's peak-wavelength law and Stefan's fourth-power radiation law.
+      Dividing emitted power by surface area yields the flux relation. The candidate width
+      factor and ramp dynamics are declared inputs.
 
 classification:
   msc2020: ["82D10", "85A25"]
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate
-    model only. Flux coefficient, peak coefficient, temperature,
-    scale, width, targets, interval bounds, ramp increment,
-    scaling, and tolerance are declared inputs; no values are
-    assigned and no data is invented. The only known relations
-    used are flux equals coefficient times fourth power of
-    temperature and peak times temperature equals coefficient.
-    Whether a physical interface realizes the width remains
-    open; a single flux, peak, or invariant readout cannot
-    return width or temperature, proved as obstructions.
+    The rational model uses the two conventional blackbody laws at the candidate softened
+    temperature. It assumes positive coefficients, scale and calibrated sharp temperature
+    where stated. The invariant checks consistency of a flux and peak pair, including the
+    zero-width pair. Calibration assumptions for jointly recovering temperature or width are
+    stated in the observation theorems.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -164,6 +156,30 @@ status:
       file: "LeanPool/BlackbodyInterface/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.calibrated_joint_readout_iff"
+      file: "LeanPool/BlackbodyInterface/JointReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.calibrated_joint_windows_iff"
+      file: "LeanPool/BlackbodyInterface/JointReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.calibrated_quartic_flux_windows_iff"
+      file: "LeanPool/BlackbodyInterface/JointReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.calibrated_common_width_feasible_iff"
+      file: "LeanPool/BlackbodyInterface/JointReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.calibrated_ramp_parameters"
+      file: "LeanPool/BlackbodyInterface/JointReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BlackbodyInterface.calibrated_ramp_feasible_iff"
+      file: "LeanPool/BlackbodyInterface/JointReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:
@@ -180,7 +196,7 @@ automation:
     formalization. Joe Bolle is responsible for the
     submission. Licenses distinct: this source Apache-2.0,
     Zenodo background CC BY 4.0, C19 foundation MIT,
-    blackbody record cited qualitatively only.
+    OpenStax supplies the conventional radiation laws.
 
 fidelity:
   divergences: >-
@@ -199,8 +215,7 @@ review:
     Challenge statements restate the main declarations as pi
     types with exact binders, under open
     LeanPool.BlackbodyInterface rather than a namespace.
-    Submission differs from Challenge only in proof terms
-    and underscore-prefixed hypothesis binder names.
+    Submission differs from Challenge only in proof terms.
     Imports lists entry, core, and Submission, excluding
     Challenge, with the canonical generated header. Branch
     malahydeal/blackbody-interface.

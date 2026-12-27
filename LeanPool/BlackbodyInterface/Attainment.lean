@@ -14,8 +14,9 @@ Width attains every effective temperature and flux
 tolerance and drives peak past every target, exact
 arrival at zero effective temperature or sharp
 readouts at positive width is obstructed, and
-driven width, temperature, and coefficient targets
-are attained uniquely.
+the driven width is unique among nonnegative widths at a calibrated
+sharp temperature and scale. The temperature and coefficient formulas
+give witnesses for attaining the prescribed readout.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: tolerances and targets are

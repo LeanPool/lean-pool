@@ -8,46 +8,19 @@ module
 
 /-! # Blackbody interface: flux and peak readouts
 
-Known relations, stated plainly: blackbody flux is
-a declared coefficient times the fourth power of
-temperature, and peak wavelength times temperature
-is a declared coefficient. Both coefficients absorb
-the known constants and are declared, not assigned.
-The blackbody record (Stefan-Boltzmann flux law
-and Wien displacement law) is cited qualitatively
-only; no measured value is used anywhere, and no
-DOI is asserted for it in this package. Candidate:
-the radiating surface is read through an interface
-of width sigma, so the effective temperature is the
-sharp temperature times the softening share scale
-over scale plus sigma. Flux then falls below sharp
-by the fourth power of the softening share while
-peak wavelength rises above sharp by its reciprocal,
-and the two readouts must agree: flux times the
-fourth power of peak wavelength is exactly the flux
-coefficient times the fourth power of the peak
-coefficient, independent of temperature, scale, and
-width. That cross-readout invariant, with flux
-suppressed quartically and peak shifted
-reciprocally, is the discriminator. Distinct from
-HawkingEvaporationInterface (temperature inverse in
-mass), StandardCandleFluxInterface (flux inverse
-square in distance), and AcousticRulerInterface
-(angle inverse in distance): here one effective
-temperature drives two readouts in opposite
-directions and their product invariant must hold.
-Interval feasibility built in from the start.
+The Stefan–Boltzmann law gives flux proportional to the fourth power of temperature.
+Wien's displacement law gives peak wavelength times temperature as a constant.
+[OpenStax, University Physics Volume 3, §6.1](https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation)
 
-Candidate model only. Claims only what Lean proves.
-No added numbers: every quantity is a declared
-input variable or falls out of the known blackbody
-relations and the specified dynamics. No values
-are assigned and no data is invented. Greg D.
-Partin's C19 foundation is credited distinctly in
-the card and formalization; Partin is not a
-coauthor and no C19 result is used. Background:
-Joseph Bolle, Zenodo DOI 10.5281/zenodo.24525538,
-CC BY 4.0, distinct from this Apache-2.0 source.
+The candidate model replaces sharp temperature by its product with the softening
+factor `H / (H + sigma)`. The flux coefficient and peak coefficient are rational
+inputs. The flux times the fourth power of the peak wavelength is constant at
+zero width and at positive widths. It checks whether the flux and peak readings
+agree on one effective temperature.
+
+Joe Bolle and Kai wrote the original Lean formalization. Joseph Bolle's Zenodo DOI
+10.5281/zenodo.24525538 supplies background. The project card and formalization
+credit Greg D. Partin's C19 work separately.
 Exact `Rat` throughout; the fourth power is
 carried as repeated multiplication, no root or
 floating point.

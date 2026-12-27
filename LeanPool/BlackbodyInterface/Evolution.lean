@@ -13,9 +13,10 @@ public import LeanPool.BlackbodyInterface.Basic
 Sharp temperature ramps by one declared increment
 per step. Effective temperature, flux, and peak
 have exact closed forms at every step, flux rises
-and peak falls along the ramp, every flux target
-is exceeded and every peak target is undercut in
-finite steps, accumulated effective temperature
+and peak falls along the ramp. Under positive ramp start and increment,
+positive coefficients and scale, and nonnegative width, each flux target
+is exceeded at a finite step and each positive peak target is undercut at
+a finite step. The accumulated effective temperature
 has an exact quadratic closed form, and the
 accumulated cross-readout invariant is exactly
 step count times the invariant, with no drift.

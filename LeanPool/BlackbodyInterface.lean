@@ -11,44 +11,53 @@ public import LeanPool.BlackbodyInterface.Basic
 public import LeanPool.BlackbodyInterface.Evolution
 public import LeanPool.BlackbodyInterface.Falsification
 public import LeanPool.BlackbodyInterface.Interval
+public import LeanPool.BlackbodyInterface.JointReadout
 public import LeanPool.BlackbodyInterface.Regimes
 
 /-!
-# BlackbodyInterface
+# Blackbody interface: joint flux and peak feasibility
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known blackbody
-relations and the specified dynamics.
+Source: url:https://github.com/malahydeal/lean-pool/tree/effcaf8a2f26e06e508bf38d6f42c1a742892570/LeanPool/BlackbodyInterface
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.BlackbodyInterface.softening_exact`,
+  `LeanPool.BlackbodyInterface.flux_exact`, `LeanPool.BlackbodyInterface.peak_exact`,
+  `LeanPool.BlackbodyInterface.cross_readout_invariant`,
+  `LeanPool.BlackbodyInterface.readout_ordering`,
+  `LeanPool.BlackbodyInterface.width_identification`,
+  `LeanPool.BlackbodyInterface.readout_threshold`,
+  `LeanPool.BlackbodyInterface.interval_readout_bounds`,
+  `LeanPool.BlackbodyInterface.interval_width_bounds`,
+  `LeanPool.BlackbodyInterface.interval_common_width`,
+  `LeanPool.BlackbodyInterface.evolution_closed_form`,
+  `LeanPool.BlackbodyInterface.deviation_accumulation`,
+  `LeanPool.BlackbodyInterface.tolerance_attainment`,
+  `LeanPool.BlackbodyInterface.finite_arrival_obstruction`,
+  `LeanPool.BlackbodyInterface.driven_attainment`, `LeanPool.BlackbodyInterface.temp_regimes`,
+  `LeanPool.BlackbodyInterface.width_scaling_regimes`,
+  `LeanPool.BlackbodyInterface.degeneracy_obstruction`,
+  `LeanPool.BlackbodyInterface.falsification_kill_criteria`,
+  `LeanPool.BlackbodyInterface.capstone_blackbody_interface`,
+  `LeanPool.BlackbodyInterface.calibrated_joint_readout_iff`,
+  `LeanPool.BlackbodyInterface.calibrated_joint_windows_iff`,
+  `LeanPool.BlackbodyInterface.calibrated_quartic_flux_windows_iff`,
+  `LeanPool.BlackbodyInterface.calibrated_common_width_feasible_iff`,
+  `LeanPool.BlackbodyInterface.calibrated_ramp_parameters`,
+  `LeanPool.BlackbodyInterface.calibrated_ramp_feasible_iff`
+Tags: mathematical-physics, interface, falsification
+MSC: 82D10, 85A25
+-/
 
-Known relations: blackbody flux is a declared
-coefficient times the fourth power of temperature,
-and peak wavelength times temperature is a declared
-coefficient; the blackbody record
-(Stefan-Boltzmann flux law and Wien displacement
-law) is cited qualitatively only with no measured
-value used and no DOI asserted. Candidate: an
-interface of width sigma softens effective
-temperature by scale over scale plus sigma, so flux
-falls below sharp by the fourth power of the
-softening share while peak wavelength rises above
-sharp by its reciprocal, and the two readouts must
-agree: flux times the fourth power of peak
-wavelength is exactly the flux coefficient times
-the fourth power of the peak coefficient,
-independent of temperature, scale, and width.
-Interval readouts force sharp bounds, the
-temperature ramp crosses every flux and peak
-target in finite steps with exact accumulation and
-no invariant drift, tolerance and driven targets
-are attained, exact arrival at zero effective
-temperature is obstructed, and exact kill criteria
-are proved.
-Background: Joseph Bolle, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. C19 foundation is Greg D.
-Partin's construction, credited distinctly; not a
-coauthor, no C19 result used. Physical realization
-remains open.
+/-!
+## Conventional laws and candidate model
+
+Wien's displacement law gives inverse-temperature peak wavelength. Stefan's
+law gives emitted power proportional to surface area times the fourth power
+of temperature. [OpenStax, University Physics Volume 3, §6.1](https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation)
+
+The candidate model applies the laws at effective temperature `T * H / (H + sigma)`.
+The flux–peak invariant checks agreement on one effective temperature and holds
+also at zero width. The original witnesses give the same flux and peak pair
+despite different sharp temperatures and widths. Joint feasibility and ramp
+calibration extend the pinned original Lean formalization.
 -/
