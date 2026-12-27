@@ -32,19 +32,20 @@ theorem barrier_eq_b_crit_sq {a b : Rat} (ha : a ≠ 0) :
   simp [critRadius]
   grind
 
-theorem recovered_volume {c G : Rat}
-    (hc : c ≠ 0) (hG : G ≠ 0) :
+theorem recovered_volume {c G : Rat} (hG : G ≠ 0) :
     critRadius (2 * G / (c * c * c)) (3 * G / (c * c))
       = c := by
-  simp [critRadius]
-  grind
+  by_cases hc : c = 0
+  · simp [hc, critRadius] <;> grind
+  · simp [critRadius]; grind
 
-theorem recovered_barrier {c G : Rat}
-    (hc : c ≠ 0) (hG : G ≠ 0) :
+theorem recovered_barrier {c G : Rat} (hc : c ≠ 0) :
     barrier (2 * G / (c * c * c)) (3 * G / (c * c))
       = G := by
-  rw [barrier_formula (by grind)]
-  grind
+  by_cases hG : G = 0
+  · simp [hG, barrier, freeEnergy, critRadius] <;> grind
+  · rw [barrier_formula (by grind)]
+    grind
 
 theorem identification_uniqueness {a b c G : Rat}
     (ha : 0 < a) (hb : 0 < b)
@@ -149,8 +150,8 @@ theorem identification_from_critical_and_barrier
           ∧ b = 3 * G / (c * c))
     ∧ barrier a b
       = b * (critRadius a b * critRadius a b) / 3 := by
-  exact ⟨recovered_volume (by grind) (by grind),
-    recovered_barrier (by grind) (by grind),
+  exact ⟨recovered_volume (by grind),
+    recovered_barrier (by grind),
     fun h1 h2 => identification_uniqueness ha hb h1 h2,
     barrier_eq_b_crit_sq (by grind)⟩
 
@@ -220,11 +221,9 @@ theorem falsification_kill_criteria
       ha hb hh hc
     grind
 
-/-- Main 15: capstone. Barrier maximum, supercritical
-runaway attainment, subcritical collapse, exact
-identification from both readouts, obstruction from
-one readout, and the Laplace threshold. Candidate
-only; physical realization remains open. -/
+/-- A supercritical start has energy strictly below the barrier. The bundle gives
+raw-orbit growth and collapse, the model coefficient formulas, and the pressure
+comparison for the supplied positive subcritical start. -/
 theorem capstone_bubble_nucleation_barrier
     {a b h R S T gamma : Rat} (ha : 0 < a) (hb : 0 < b)
     (hh : 0 < h) (hg : 0 < gamma)
@@ -236,13 +235,8 @@ theorem capstone_bubble_nucleation_barrier
         freeEnergy a b (iter a b h n R) < 0)
     ∧ (∃ n : Nat, iter a b h n S ≤ 0)
     ∧ barrier a b = 4 * (b * b * b) / (27 * (a * a))
-    ∧ (critRadius a b = critRadius a b
-        → barrier a b = barrier a b
-        → a = 2 * barrier a b
-            / (critRadius a b * critRadius a b
-              * critRadius a b)
-          ∧ b = 3 * barrier a b
-            / (critRadius a b * critRadius a b))
+    ∧ (a = 2 * barrier a b / (critRadius a b * critRadius a b * critRadius a b)
+      ∧ b = 3 * barrier a b / (critRadius a b * critRadius a b))
     ∧ (¬ ∃ f : Rat → Rat, ∀ a' b' : Rat,
         0 < a' → 0 < b' → f (critRadius a' b') = a')
     ∧ (critRadius a b < S
@@ -259,7 +253,7 @@ theorem capstone_bubble_nucleation_barrier
       ha hb hh hR,
     subcritical_collapse ha hh hS,
     barrier_formula (by grind),
-    fun h1 h2 => identification_uniqueness ha hb h1 h2,
+    identification_uniqueness ha hb rfl rfl,
     crit_alone_cannot_recover_volume,
     supercritical_iff_laplace_below ha hb hg hSpos,
     subcritical_iff_laplace_above ha hb hg hSpos⟩

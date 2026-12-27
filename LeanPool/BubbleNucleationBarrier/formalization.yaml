@@ -14,7 +14,8 @@ project:
     nonincreasing along every admissible orbit. Each step strictly lowers it at a
     positive radius different from the critical radius. Subcritical starts reach
     zero permanently after finitely many steps, with an exact collapse-time
-    test. Supercritical starts follow the raw orbit and strictly exceed every
+    test. For varying positive steps the exact extinction criterion uses the
+    cumulative product, and the energy descent law still holds. Supercritical starts follow the raw orbit and strictly exceed every
     target at a finite step. The project also studies the Laplace pressure
     threshold and recovers both coefficients from critical radius and energy
     barrier together. Physical realization of the candidate update remains open.
@@ -30,6 +31,12 @@ sources:
     relationship: adapts
     license: Apache-2.0
     note: Source of the stipulated discrete affine radius update.
+  - title: Tau Ceti affine-iteration formula
+    authors: ["Tau Ceti contributors"]
+    id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/RepresentationTheory/Cyclic/Affine.lean#L366
+    type: formalization
+    relationship: background
+    note: AddEquiv.affineEquiv_iterate_apply gives raw affine iteration, with a translation that cancels in orbit differences.
   - title: Heterogeneous bubble nucleation dynamics
     authors: ["Mirko Gallo", "Francesco Magaletti", "Carlo Massimo Casciola"]
     id: https://doi.org/10.1017/jfm.2020.761
@@ -158,6 +165,18 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.BubbleNucleationBarrier.admissible_supercritical_growth"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.scheduled_radius_formula"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.scheduled_extinction_iff"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.scheduled_energy_descent"
       file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]

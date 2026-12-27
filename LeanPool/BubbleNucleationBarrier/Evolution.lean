@@ -69,6 +69,10 @@ theorem iter_eq {a b h : Rat} (ha : a ≠ 0) (R : Rat)
   have h := iter_sub_critRadius (b := b) (h := h) ha R n
   grind
 
+/-- The radius difference is the scalar instance of the affine iterate formula
+`AddEquiv.affineEquiv_iterate_apply` in Tau Ceti's
+`RepresentationTheory.Cyclic.Affine`. Translation cancels in the difference.
+The scalar proof also includes the case where the multiplier is zero. -/
 theorem iter_sub_iter {a b h : Rat} (x y : Rat) :
     ∀ n : Nat,
       iter a b h n y - iter a b h n x
@@ -107,7 +111,7 @@ theorem iter_gt_critRadius {a b h R : Rat}
     (ha : 0 < a) (hh : 0 < h)
     (hc : critRadius a b < R) (n : Nat) :
     critRadius a b < iter a b h n R := by
-  have hpow := powR_pos (factor_pos ha hh) n
+  have hpow := Rat.pow_pos (n := n) (factor_pos ha hh)
   have hd : 0 < R - critRadius a b := by grind
   have hprod : 0 < (1 + 3 * a * h) ^ n
       * (R - critRadius a b) :=
@@ -119,7 +123,7 @@ theorem iter_lt_critRadius {a b h R : Rat}
     (ha : 0 < a) (hh : 0 < h)
     (hc : R < critRadius a b) (n : Nat) :
     iter a b h n R < critRadius a b := by
-  have hpow := powR_pos (factor_pos ha hh) n
+  have hpow := Rat.pow_pos (n := n) (factor_pos ha hh)
   have hd : R - critRadius a b < 0 := by grind
   have hprod : (1 + 3 * a * h) ^ n
       * (R - critRadius a b) < 0 :=
@@ -215,158 +219,16 @@ theorem freeEnergy_eq_barrier_sub {a b R : Rat}
 theorem energy_fall_supercritical_step
     {a b h R : Rat} (ha : 0 < a) (hb : 0 < b)
     (hh : 0 < h) (hc : critRadius a b < R) :
-    freeEnergy a b (step a b h R) < freeEnergy a b R := by
-  have hcpos := critRadius_pos ha hb
-  have hq : 1 < 1 + 3 * a * h := factor_gt_one ha hh
-  have hd : 0 < R - critRadius a b := by grind
-  have hstep := step_sub_critRadius (a := a) (b := b)
-    (h := h) (R := R) (by grind : a ≠ 0)
-  have hqd : R - critRadius a b
-      < (1 + 3 * a * h) * (R - critRadius a b) := by
-    have h1 := Rat.mul_lt_mul_of_pos_right hq hd
-    grind
-  have hsq : (R - critRadius a b) * (R - critRadius a b)
-      < ((1 + 3 * a * h) * (R - critRadius a b))
-        * ((1 + 3 * a * h) * (R - critRadius a b)) := by
-    have h1 : (R - critRadius a b)
-          * (R - critRadius a b)
-        < (R - critRadius a b)
-          * ((1 + 3 * a * h) * (R - critRadius a b)) :=
-      Rat.mul_lt_mul_of_pos_left hqd hd
-    have h2 : (R - critRadius a b)
-          * ((1 + 3 * a * h) * (R - critRadius a b))
-        < ((1 + 3 * a * h) * (R - critRadius a b))
-          * ((1 + 3 * a * h) * (R - critRadius a b)) :=
-      Rat.mul_lt_mul_of_pos_right hqd (by grind)
-    grind
-  have hlin : R + critRadius a b / 2
-      < step a b h R + critRadius a b / 2 := by
-    have := step_gt_of_supercritical ha hh hc
-    grind
-  have hprod : ((R - critRadius a b)
-        * (R - critRadius a b))
-        * (R + critRadius a b / 2)
-      < (((1 + 3 * a * h) * (R - critRadius a b))
-          * ((1 + 3 * a * h) * (R - critRadius a b)))
-        * (step a b h R + critRadius a b / 2) := by
-    have h1 : ((R - critRadius a b)
-          * (R - critRadius a b))
-          * (R + critRadius a b / 2)
-        < (((1 + 3 * a * h) * (R - critRadius a b))
-            * ((1 + 3 * a * h) * (R - critRadius a b)))
-          * (R + critRadius a b / 2) :=
-      Rat.mul_lt_mul_of_pos_right hsq (by grind)
-    have h2 : (((1 + 3 * a * h) * (R - critRadius a b))
-            * ((1 + 3 * a * h) * (R - critRadius a b)))
-          * (R + critRadius a b / 2)
-        < (((1 + 3 * a * h) * (R - critRadius a b))
-            * ((1 + 3 * a * h) * (R - critRadius a b)))
-          * (step a b h R + critRadius a b / 2) :=
-      Rat.mul_lt_mul_of_pos_left hlin (by
-        have hpos : 0 < (1 + 3 * a * h)
-            * (R - critRadius a b) := by grind
-        exact Rat.mul_pos hpos hpos)
-    grind
-  rw [freeEnergy_eq_barrier_sub (a := a) (b := b)
-      (R := R) (by grind : a ≠ 0),
-    freeEnergy_eq_barrier_sub (a := a) (b := b)
-      (R := step a b h R) (by grind : a ≠ 0), hstep]
-  have hscale : a * (((1 + 3 * a * h)
-        * (R - critRadius a b))
-        * ((1 + 3 * a * h) * (R - critRadius a b)))
-        * (step a b h R + critRadius a b / 2)
-      > a * ((R - critRadius a b)
-          * (R - critRadius a b))
-        * (R + critRadius a b / 2) := by
-    have h1 := Rat.mul_lt_mul_of_pos_left hprod ha
-    grind
-  grind
+    freeEnergy a b (step a b h R) < freeEnergy a b R :=
+  freeEnergy_strictAnti_above_crit ha hb (by grind) (step_gt_of_supercritical ha hh hc)
 
 theorem energy_fall_subcritical_step
     {a b h R : Rat} (ha : 0 < a) (hb : 0 < b)
-    (hh : 0 < h) (hR : 0 ≤ R)
-    (hc : R < critRadius a b)
+    (hh : 0 < h) (hc : R < critRadius a b)
     (hstep_nonneg : 0 ≤ step a b h R) :
-    freeEnergy a b (step a b h R) < freeEnergy a b R := by
-  -- Both radii are nonnegative and below the critical
-  -- radius, and the step shrinks the radius.  On this
-  -- side free energy rises with radius, proved by the
-  -- exact difference factorization below.
-  have hcpos := critRadius_pos ha hb
-  have hlt : step a b h R < R :=
-    step_lt_of_subcritical ha hh hc
-  have hdiff : freeEnergy a b R
-        - freeEnergy a b (step a b h R)
-      = (R - step a b h R)
-        * (b * (R + step a b h R)
-          - a * (R * R + R * step a b h R
-            + step a b h R * step a b h R)) := by
-    simp [freeEnergy]; grind
-  have hterm : 0 < b * (R + step a b h R)
-      - a * (R * R + R * step a b h R
-        + step a b h R * step a b h R) := by
-    have hcle : 3 * a * critRadius a b = 2 * b := by
-      simp [critRadius]; grind
-    have h1 : R * R ≤ critRadius a b * R := by
-      have h := Rat.mul_le_mul_of_nonneg_right
-        (show R ≤ critRadius a b by grind) hR
-      grind
-    have h2 : step a b h R * step a b h R
-        ≤ critRadius a b * step a b h R := by
-      have h := Rat.mul_le_mul_of_nonneg_right
-        (show step a b h R ≤ critRadius a b by grind)
-        hstep_nonneg
-      grind
-    have h3 : R * step a b h R
-        ≤ critRadius a b * (R + step a b h R) / 2 := by
-      have hsq := sq_nonneg (R - step a b h R)
-      have h4 : R * step a b h R
-          ≤ (R * R + step a b h R * step a b h R) / 2 := by
-        grind
-      grind
-    have hsum : a * (R * R + R * step a b h R
-          + step a b h R * step a b h R)
-        ≤ a * (critRadius a b * (R + step a b h R)
-          + critRadius a b * (R + step a b h R) / 2) := by
-      have hle : R * R + R * step a b h R
-            + step a b h R * step a b h R
-          ≤ critRadius a b * (R + step a b h R)
-            + critRadius a b * (R + step a b h R) / 2 := by
-        grind
-      have h := Rat.mul_le_mul_of_nonneg_left hle
-        (show (0 : Rat) ≤ a by grind)
-      grind
-    have heq : a * (critRadius a b * (R + step a b h R)
-          + critRadius a b * (R + step a b h R) / 2)
-        = b * (R + step a b h R) := by
-      have h5 : a * critRadius a b = 2 * b / 3 := by
-        simp [critRadius]; grind
-      grind
-    have hstrict : a * (R * R + R * step a b h R
-          + step a b h R * step a b h R)
-        < b * (R + step a b h R) := by
-      by_cases hcase : R = 0
-      · rw [hcase] at hlt
-        grind
-      · have hRpos : 0 < R := by grind
-        have h1s : R * R < critRadius a b * R := by
-          have h := Rat.mul_lt_mul_of_pos_right hc hRpos
-          grind
-        have hsum_strict : R * R + R * step a b h R
-              + step a b h R * step a b h R
-            < critRadius a b * (R + step a b h R)
-              + critRadius a b * (R + step a b h R) / 2 := by
-          grind
-        have hmul := Rat.mul_lt_mul_of_pos_left
-          hsum_strict ha
-        grind
-    grind
-  have hprod : 0 < (R - step a b h R)
-      * (b * (R + step a b h R)
-        - a * (R * R + R * step a b h R
-          + step a b h R * step a b h R)) :=
-    Rat.mul_pos (by grind) hterm
-  grind
+    freeEnergy a b (step a b h R) < freeEnergy a b R :=
+  freeEnergy_strictMono_below_crit ha hb hstep_nonneg (step_lt_of_subcritical ha hh hc)
+    (by grind)
 
 theorem energy_le_barrier_iter {a b h R : Rat}
     (ha : 0 < a) (hb : 0 < b) (hh : 0 < h)
@@ -439,8 +301,8 @@ theorem energy_falls_along_evolution
           < barrier a b) := by
   exact ⟨fun hc =>
       energy_fall_supercritical_step ha hb hh hc,
-    fun hR hc hs =>
-      energy_fall_subcritical_step ha hb hh hR hc hs,
+    fun _ hc hs =>
+      energy_fall_subcritical_step ha hb hh hc hs,
     fun hc =>
       iter_strictMono_succ_supercritical ha hh hc n,
     fun hc =>

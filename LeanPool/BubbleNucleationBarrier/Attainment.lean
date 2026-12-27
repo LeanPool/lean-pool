@@ -8,6 +8,8 @@ module
 
 public import LeanPool.BubbleNucleationBarrier.Evolution
 
+import Mathlib.Algebra.Order.Archimedean.Basic
+
 /-! # Attainment: runaway growth, collapse, driven targets
 
 Supercritical bubbles attain every declared radius
@@ -30,8 +32,7 @@ theorem supercritical_exceeds_target
     ∃ n : Nat, T < iter a b h n R := by
   have hq : 1 < 1 + 3 * a * h := factor_gt_one ha hh
   have hd : 0 < R - critRadius a b := by grind
-  obtain ⟨n, hn⟩ := exists_pow_gt hq
-    ((T - critRadius a b) / (R - critRadius a b))
+  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt ((T - critRadius a b) / (R - critRadius a b)) hq
   refine ⟨n, ?_⟩
   have hmul := Rat.mul_lt_mul_of_pos_right hn hd
   have heq : (T - critRadius a b) / (R - critRadius a b)
@@ -78,8 +79,7 @@ theorem subcritical_below_target
     ∃ n : Nat, iter a b h n R < T := by
   have hq : 1 < 1 + 3 * a * h := factor_gt_one ha hh
   have hd : 0 < critRadius a b - R := by grind
-  obtain ⟨n, hn⟩ := exists_pow_gt hq
-    ((critRadius a b - T) / (critRadius a b - R))
+  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt ((critRadius a b - T) / (critRadius a b - R)) hq
   refine ⟨n, ?_⟩
   have hmul := Rat.mul_lt_mul_of_pos_right hn hd
   have heq : (critRadius a b - T)
@@ -107,7 +107,6 @@ theorem iter_zero_step (a b R : Rat) :
     have ih := iter_zero_step a b R n
     rw [iter_succ, ih]
     simp [step]
-    grind
 
 theorem driven_step_size_attainment
     {a b R T : Rat} (hg : growth a b R ≠ 0) :
@@ -117,7 +116,7 @@ theorem driven_step_size_attainment
   · simp [step]
     grind
   · intro h' heq
-    simp [step] at heq
+    unfold step at heq
     have hprod : h' * growth a b R = T - R := by grind
     grind
 
@@ -244,3 +243,7 @@ theorem critical_frozen_and_driven_attainment
     driven_surface_attainment (by grind),
     driven_volume_attainment hb hT,
     driven_start_attainment (by grind) hq⟩
+
+end
+
+end LeanPool.BubbleNucleationBarrier

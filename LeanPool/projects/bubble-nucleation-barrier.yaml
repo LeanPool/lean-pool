@@ -12,7 +12,8 @@ summary: >-
   nonincreasing along every admissible orbit. Each step strictly lowers it at a
   positive radius different from the critical radius. Subcritical starts reach
   zero permanently after finitely many steps, with an exact collapse-time
-  test. Supercritical starts follow the raw orbit and strictly exceed every
+  test. With varying positive steps, a cumulative product gives the exact
+  extinction criterion, and energy descent still holds. Supercritical starts follow the raw orbit and strictly exceed every
   target at a finite step. The project also studies the Laplace pressure
   threshold and recovers both coefficients from critical radius and energy
   barrier together. Physical realization of the candidate update remains open.
@@ -68,6 +69,9 @@ main_declarations:
   - LeanPool.BubbleNucleationBarrier.admissibleIter_zero_iff
   - LeanPool.BubbleNucleationBarrier.admissible_finite_extinction_iff
   - LeanPool.BubbleNucleationBarrier.admissible_supercritical_growth
+  - LeanPool.BubbleNucleationBarrier.scheduled_radius_formula
+  - LeanPool.BubbleNucleationBarrier.scheduled_extinction_iff
+  - LeanPool.BubbleNucleationBarrier.scheduled_energy_descent
 
 main_results:
   - declaration: LeanPool.BubbleNucleationBarrier.known_nucleation_relations
@@ -80,10 +84,13 @@ main_results:
       Exact factorization of barrier gap; barrier is maximum on nonnegative radius, attained exactly at critical radius.
   - declaration: LeanPool.BubbleNucleationBarrier.radius_sign_regimes
     informal: >-
-      Exact sign regimes for growth, slope, and free energy on each side of critical and zero radii.
+      For positive energy coefficients and positive radius, the signs of growth,
+      slope and free energy are determined by the critical and zero-energy radii.
   - declaration: LeanPool.BubbleNucleationBarrier.deviation_evolution_closed_form
     informal: >-
-      Deviation from critical radius multiplies by exactly 1+3ah per step; closed forms for radius, two-bubble gap, and growth; critical radius unstable.
+      With positive coefficients and fixed positive step, the raw radius deviation,
+      gap and growth scale by powers of 1 + 3ah. This uses the scalar identity behind
+      Tau Ceti's affine-iteration result.
   - declaration: LeanPool.BubbleNucleationBarrier.energy_falls_along_evolution
     informal: >-
       For positive coefficients and step size, a supercritical raw step lowers
@@ -103,13 +110,18 @@ main_results:
       handled by the admissible orbit.
   - declaration: LeanPool.BubbleNucleationBarrier.critical_frozen_and_driven_attainment
     informal: >-
-      Critical radius and zero step frozen; driven step size, surface, volume, and starting radius attain targets uniquely.
+      The critical radius and a zero step give fixed orbits. For positive coefficients,
+      a positive fixed step, positive target and nonzero initial growth, the bundle
+      gives the unique signed step and starting radius for a raw one-step target
+      and the coefficients that make the target critical, under its stated conditions.
   - declaration: LeanPool.BubbleNucleationBarrier.barrier_scaling_laws
     informal: >-
       Exact scaling laws for critical radius, barrier, zero radius, and free energy under declared coefficient rescaling.
   - declaration: LeanPool.BubbleNucleationBarrier.no_barrier_regimes
     informal: >-
-      Nonpositive surface or volume coefficient removes barrier with exact free-energy and growth signs; boundary cases exact.
+      At positive radius, nonpositive surface cost gives negative energy and positive
+      growth with positive volume gain. Nonpositive volume gain gives positive energy
+      and negative growth with positive surface cost.
   - declaration: LeanPool.BubbleNucleationBarrier.laplace_pressure_threshold
     informal: >-
       For positive radius and surface tension, Laplace pressure is positive
@@ -127,10 +139,11 @@ main_results:
       Kill criteria proved impossible in model: above barrier, wrong step direction, finite critical arrival, wrong energy sign, nonpositive barrier.
   - declaration: LeanPool.BubbleNucleationBarrier.capstone_bubble_nucleation_barrier
     informal: >-
-      The cubic barrier is maximal, a supercritical raw orbit strictly
-      exceeds any prescribed target at a finite step, and a subcritical raw
-      orbit reaches a nonpositive radius. The capstone also states the
-      identification and pressure results under its listed hypotheses.
+      A supercritical start has energy strictly below the barrier. The raw
+      supercritical orbit exceeds every target and eventually has negative energy.
+      The raw subcritical orbit reaches a nonpositive radius. The capstone gives
+      coefficient formulas at the model's readouts and compares the specified
+      positive subcritical radius's pressure with critical pressure.
   - declaration: LeanPool.BubbleNucleationBarrier.admissibleIter_eq_max
     informal: >-
       With positive coefficients and step size, clipping at every step agrees
@@ -154,6 +167,21 @@ main_results:
       With positive coefficients and step size, a supercritical start follows
       the raw orbit at every step and strictly exceeds each target at a
       finite step.
+  - declaration: LeanPool.BubbleNucleationBarrier.scheduled_radius_formula
+    informal: >-
+      For positive coefficients and varying positive step sizes, the radius is the
+      nonnegative part of the initial deviation amplified by the product of the
+      step multipliers and shifted by the critical radius.
+  - declaration: LeanPool.BubbleNucleationBarrier.scheduled_extinction_iff
+    informal: >-
+      Under the same conditions, the varying-step orbit has reached zero exactly
+      when the product of its step multipliers amplifies the initial critical-radius
+      deficit to at least the critical radius.
+  - declaration: LeanPool.BubbleNucleationBarrier.scheduled_energy_descent
+    informal: >-
+      Energy is nonincreasing along any positive step schedule. A step strictly
+      lowers energy exactly when the current radius is positive and differs from
+      the critical radius.
 
 tags:
   - mathematical-physics

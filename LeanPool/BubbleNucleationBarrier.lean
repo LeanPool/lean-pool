@@ -38,7 +38,10 @@ Main declarations: `LeanPool.BubbleNucleationBarrier.known_nucleation_relations`
   `LeanPool.BubbleNucleationBarrier.admissible_energy_descent`,
   `LeanPool.BubbleNucleationBarrier.admissibleIter_zero_iff`,
   `LeanPool.BubbleNucleationBarrier.admissible_finite_extinction_iff`,
-  `LeanPool.BubbleNucleationBarrier.admissible_supercritical_growth`
+  `LeanPool.BubbleNucleationBarrier.admissible_supercritical_growth`,
+  `LeanPool.BubbleNucleationBarrier.scheduled_radius_formula`,
+  `LeanPool.BubbleNucleationBarrier.scheduled_extinction_iff`,
+  `LeanPool.BubbleNucleationBarrier.scheduled_energy_descent`
 Tags: mathematical-physics, nucleation, interface, falsification
 MSC: 82B26, 35L05
 -/
@@ -64,4 +67,13 @@ and agreement with the supercritical raw orbit.
 Joseph Bolle's Zenodo record (DOI 10.5281/zenodo.24525538, CC BY 4.0) and
 Greg D. Partin's MIT-licensed C19 foundation are background references.
 The Lean source is Apache-2.0.
+-/
+
+/-!
+## Step schedules
+
+For positive coefficients and a positive step schedule, the clipped radius has an exact
+formula in terms of the cumulative product of the affine multipliers. This gives the
+extinction test and preserves the strict energy descent criterion. The constant-step
+raw orbit is a scalar instance of Tau Ceti's affine-iteration formula.
 -/

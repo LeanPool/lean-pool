@@ -65,15 +65,6 @@ theorem sq_nonneg (a : Rat) : 0 ≤ a * a := by
     have h2 := Rat.mul_nonneg h' h'
     grind
 
-theorem sq_pos_of_ne {a : Rat} (h : a ≠ 0) : 0 < a * a := by
-  have h1 := sq_nonneg a
-  have h2 : a * a ≠ 0 := by
-    intro hc
-    cases Rat.mul_eq_zero.mp hc with
-    | inl h3 => exact h h3
-    | inr h3 => exact h h3
-  grind
-
 theorem mul_nonpos_of_nonneg_of_nonpos
     {a b : Rat} (ha : 0 ≤ a) (hb : b ≤ 0) : a * b ≤ 0 := by
   have h := Rat.mul_nonneg ha (show (0 : Rat) ≤ -b by grind)
@@ -84,75 +75,12 @@ theorem mul_neg_of_pos_of_neg
   have h := Rat.mul_pos ha (show (0 : Rat) < -b by grind)
   grind
 
-theorem mul_neg_of_neg_of_pos
-    {a b : Rat} (ha : a < 0) (hb : 0 < b) : a * b < 0 := by
-  have h := Rat.mul_pos (show (0 : Rat) < -a by grind) hb
-  grind
-
 theorem div_pos_of_pos_of_pos
     {a b : Rat} (ha : 0 < a) (hb : 0 < b) : 0 < a / b := by
   rw [Rat.lt_div_iff hb]
   grind
 
-theorem div_nonneg_of_nonneg_of_pos
-    {a b : Rat} (ha : 0 ≤ a) (hb : 0 < b) : 0 ≤ a / b := by
-  by_cases h : a = 0
-  · rw [h]; grind
-  · have := div_pos_of_pos_of_pos
-      (show (0 : Rat) < a by grind) hb
-    grind
-
-theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [h]; grind
-
-theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
-  by_cases hx : x < 1
-  · exact ⟨1, by grind⟩
-  · have h1 : x ≤ (Rat.ceil x : Rat) := Rat.le_ceil
-    have hceil : (0 : Int) ≤ Rat.ceil x := by
-      by_cases hc : 0 ≤ Rat.ceil x
-      · exact hc
-      · have hle : Rat.ceil x ≤ -1 := by omega
-        have h2 : ((Rat.ceil x : Rat)) ≤ ((-1 : Int) : Rat) :=
-          Rat.intCast_le_intCast.mpr hle
-        grind
-    refine ⟨(Rat.ceil x).toNat + 1, ?_⟩
-    have h3 : (((Rat.ceil x).toNat : Rat))
-        = (Rat.ceil x : Rat) := by
-      have hh : (((Rat.ceil x).toNat : Int)) = Rat.ceil x :=
-        Int.toNat_of_nonneg hceil
-      have h4 : (((Rat.ceil x).toNat : Rat))
-          = ((((Rat.ceil x).toNat : Int)) : Rat) := rfl
-      rw [h4, hh]
-    have h5 : ((((Rat.ceil x).toNat + 1 : Nat)) : Rat)
-        = ((Rat.ceil x).toNat : Rat) + 1 := by simp
-    rw [h5, h3]
-    grind
-
 /-! ## Powers -/
-
-theorem powR_nonneg {x : Rat} (hx : 0 ≤ x) :
-    ∀ n : Nat, 0 ≤ x ^ n
-  | 0 => by grind
-  | n + 1 => by
-    have ih := powR_nonneg hx n
-    have h : x ^ (n + 1) = x ^ n * x := by grind
-    rw [h]
-    exact Rat.mul_nonneg ih hx
-
-theorem powR_pos {x : Rat} (hx : 0 < x) :
-    ∀ n : Nat, 0 < x ^ n
-  | 0 => by grind
-  | n + 1 => by
-    have ih := powR_pos hx n
-    have h : x ^ (n + 1) = x ^ n * x := by grind
-    rw [h]
-    exact Rat.mul_pos ih hx
 
 theorem powR_ne_zero {x : Rat} (hx : x ≠ 0) :
     ∀ n : Nat, x ^ n ≠ 0
@@ -165,50 +93,6 @@ theorem powR_ne_zero {x : Rat} (hx : x ≠ 0) :
     cases Rat.mul_eq_zero.mp hc with
     | inl h3 => exact ih h3
     | inr h3 => exact hx h3
-
-/-- Bernoulli bound: `(1 + t) ^ n ≥ 1 + n * t` for
-nonnegative `t`. Structural; no constant is fitted. -/
-theorem bernoulli {t : Rat} (ht : 0 ≤ t) :
-    ∀ n : Nat, 1 + n * t ≤ (1 + t) ^ n
-  | 0 => by grind
-  | n + 1 => by
-    have ih := bernoulli ht n
-    have hpow : (1 + t) ^ (n + 1) = (1 + t) ^ n * (1 + t) := by
-      grind
-    have hcast : (((n + 1 : Nat)) : Rat) = (n : Rat) + 1 := by
-      simp
-    have hnn := nat_cast_nonneg n
-    have hprod : (0 : Rat) ≤ n * t * t :=
-      Rat.mul_nonneg (Rat.mul_nonneg hnn ht) ht
-    rw [hpow, hcast]
-    have hmul : (1 + n * t) * (1 + t)
-        ≤ (1 + t) ^ n * (1 + t) :=
-      Rat.mul_le_mul_of_nonneg_right ih (by grind)
-    grind
-
-/-- A factor strictly above one eventually exceeds any
-declared bound. This is the attainment engine. -/
-theorem exists_pow_gt {q : Rat} (hq : 1 < q) (bound : Rat) :
-    ∃ n : Nat, bound < q ^ n := by
-  have ht : (0 : Rat) ≤ q - 1 := by grind
-  obtain ⟨n, hn⟩ := exists_nat_gt (bound / (q - 1))
-  refine ⟨n, ?_⟩
-  have hb := bernoulli ht n
-  have hqeq : q = 1 + (q - 1) := by grind
-  have hbound : bound < n * (q - 1) := by
-    have hpos : (0 : Rat) < q - 1 := by grind
-    rw [Rat.div_lt_iff hpos] at hn
-    grind
-  rw [hqeq]
-  grind
-
-theorem powR_strictMono_succ {q : Rat} (hq : 1 < q)
-    (n : Nat) : q ^ n < q ^ (n + 1) := by
-  have hpos := powR_pos (show (0 : Rat) < q by grind) n
-  have h : q ^ (n + 1) = q ^ n * q := by grind
-  rw [h]
-  have := Rat.mul_lt_mul_of_pos_left hq hpos
-  grind
 
 /-! ## Definitions: the known nucleation relation -/
 
@@ -390,33 +274,15 @@ theorem growth_eq {a b R : Rat} (ha : a ≠ 0) :
 
 theorem growth_pos_iff {a b R : Rat} (ha : 0 < a) :
     0 < growth a b R ↔ critRadius a b < R := by
-  rw [growth_eq (by grind : a ≠ 0)]
-  constructor
-  · intro h
-    by_cases hc : critRadius a b < R
-    · exact hc
-    · have hle : R - critRadius a b ≤ 0 := by grind
-      have := mul_nonpos_of_nonneg_of_nonpos
-        (show (0 : Rat) ≤ 3 * a by grind) hle
-      grind
-  · intro h
-    exact Rat.mul_pos (by grind) (by grind)
+  rw [growth_eq (by grind : a ≠ 0), Rat.mul_pos_iff_of_pos_left (by grind : 0 < 3 * a)]
+  grind
 
 theorem growth_neg_iff {a b R : Rat} (ha : 0 < a) :
     growth a b R < 0 ↔ R < critRadius a b := by
-  rw [growth_eq (by grind : a ≠ 0)]
-  constructor
-  · intro h
-    by_cases hc : R < critRadius a b
-    · exact hc
-    · have hge : (0 : Rat) ≤ R - critRadius a b := by grind
-      have := Rat.mul_nonneg
-        (show (0 : Rat) ≤ 3 * a by grind) hge
-      grind
-  · intro h
-    exact mul_neg_of_pos_of_neg (by grind) (by grind)
+  rw [growth_eq (by grind : a ≠ 0), Rat.mul_neg_iff_of_pos_left (by grind : 0 < 3 * a)]
+  grind
 
-theorem growth_eq_zero_iff {a b R : Rat} (ha : 0 < a) :
+theorem growth_eq_zero_iff {a b R : Rat} (ha : a ≠ 0) :
     growth a b R = 0 ↔ R = critRadius a b := by
   rw [growth_eq (by grind : a ≠ 0)]
   constructor
@@ -474,7 +340,7 @@ theorem freeEnergy_neg_of_gt_zeroRadius {a b R : Rat}
   exact mul_neg_of_pos_of_neg hsq hterm
 
 theorem freeEnergy_eq_zero_iff {a b R : Rat}
-    (ha : 0 < a) (hR : R ≠ 0) :
+    (ha : a ≠ 0) (hR : R ≠ 0) :
     freeEnergy a b R = 0 ↔ R = zeroRadius a b := by
   constructor
   · intro h
@@ -572,13 +438,13 @@ theorem radius_sign_regimes
       ∧ (zeroRadius a b < R → freeEnergy a b R < 0)
       ∧ (freeEnergy a b R = 0 ↔ R = zeroRadius a b) := by
   exact ⟨growth_neg_iff ha,
-    growth_eq_zero_iff ha,
+    growth_eq_zero_iff (by grind),
     growth_pos_iff ha,
     fun hc => slope_pos_of_subcritical ha hR hc,
     fun hc => slope_neg_of_supercritical ha hb hc,
     fun hz => freeEnergy_pos_of_lt_zeroRadius ha hR hz,
     fun hz => freeEnergy_neg_of_gt_zeroRadius ha hb hz,
-    freeEnergy_eq_zero_iff ha (by grind)⟩
+    freeEnergy_eq_zero_iff (by grind) (by grind)⟩
 
 /-! ## Further exact values -/
 
@@ -595,7 +461,7 @@ theorem slope_zeroRadius {a b : Rat} (ha : a ≠ 0) :
   simp [slope, zeroRadius]; grind
 
 theorem slope_eq_zero_iff {a b R : Rat}
-    (ha : 0 < a) (hR : R ≠ 0) :
+    (ha : a ≠ 0) (hR : R ≠ 0) :
     slope a b R = 0 ↔ R = critRadius a b := by
   rw [slope_eq_neg_mul_growth]
   constructor

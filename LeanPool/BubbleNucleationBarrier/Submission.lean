@@ -217,13 +217,8 @@ public theorem capstone_bubble_nucleation_barrier_challenge :
         freeEnergy a b (iter a b h n R) < 0)
     ∧ (∃ n : Nat, iter a b h n S ≤ 0)
     ∧ barrier a b = 4 * (b * b * b) / (27 * (a * a))
-    ∧ (critRadius a b = critRadius a b
-        → barrier a b = barrier a b
-        → a = 2 * barrier a b
-            / (critRadius a b * critRadius a b
-              * critRadius a b)
-          ∧ b = 3 * barrier a b
-            / (critRadius a b * critRadius a b))
+    ∧ (a = 2 * barrier a b / (critRadius a b * critRadius a b * critRadius a b)
+      ∧ b = 3 * barrier a b / (critRadius a b * critRadius a b))
     ∧ (¬ ∃ f : Rat → Rat, ∀ a' b' : Rat,
         0 < a' → 0 < b' → f (critRadius a' b') = a')
     ∧ (critRadius a b < S
@@ -263,3 +258,28 @@ public theorem admissible_supercritical_growth_challenge :
       (∀ n : Nat, admissibleIter a b h n R = iter a b h n R) ∧
         ∀ target : Rat, ∃ n : Nat, target < admissibleIter a b h n R :=
   admissible_supercritical_growth
+
+public theorem scheduled_radius_formula_challenge :
+    ∀ {a b R : Rat} {stepSize : Nat → Rat}
+    (_ha : 0 < a) (_hb : 0 < b) (_hSteps : ∀ n, 0 < stepSize n) (n : Nat),
+    scheduledRadius a b stepSize R n =
+      max 0 (critRadius a b + scheduledAmplification a stepSize n * (R - critRadius a b)) :=
+  scheduled_radius_formula
+
+public theorem scheduled_extinction_iff_challenge :
+    ∀ {a b R : Rat} {stepSize : Nat → Rat}
+    (_ha : 0 < a) (_hb : 0 < b) (_hSteps : ∀ n, 0 < stepSize n) (n : Nat),
+    scheduledRadius a b stepSize R n = 0 ↔
+      critRadius a b ≤ scheduledAmplification a stepSize n * (critRadius a b - R) :=
+  scheduled_extinction_iff
+
+public theorem scheduled_energy_descent_challenge :
+    ∀ {a b R : Rat} {stepSize : Nat → Rat}
+    (_ha : 0 < a) (_hb : 0 < b) (_hSteps : ∀ n, 0 < stepSize n),
+    Antitone (fun n => freeEnergy a b (scheduledRadius a b stepSize R n)) ∧
+      ∀ n : Nat,
+        freeEnergy a b (scheduledRadius a b stepSize R (n + 1)) <
+          freeEnergy a b (scheduledRadius a b stepSize R n) ↔
+          0 < scheduledRadius a b stepSize R n ∧
+            scheduledRadius a b stepSize R n ≠ critRadius a b :=
+  scheduled_energy_descent

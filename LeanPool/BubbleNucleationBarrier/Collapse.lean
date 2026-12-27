@@ -175,6 +175,67 @@ theorem admissible_supercritical_growth {a b h R : Rat} (ha : 0 < a)
   obtain ⟨n, hn⟩ := supercritical_exceeds_target ha hh hR target
   exact ⟨n, (hagree n).symm ▸ hn⟩
 
+/-- The product of the affine deviation multipliers at the sampled step sizes. -/
+@[expose] def scheduledAmplification (a : Rat) (stepSize : Nat → Rat) : Nat → Rat
+  | 0 => 1
+  | n + 1 => (1 + 3 * a * stepSize n) * scheduledAmplification a stepSize n
+
+/-- Clip the affine radius update at each sampled step size. -/
+@[expose] def scheduledRadius (a b : Rat) (stepSize : Nat → Rat) (R : Rat) : Nat → Rat
+  | 0 => max 0 R
+  | n + 1 => admissibleStep a b (stepSize n) (scheduledRadius a b stepSize R n)
+
+/-- With positive coefficients and positive steps, the exact clipped radius for a varying
+schedule is the nonnegative part of the corresponding amplified signed radius. -/
+theorem scheduled_radius_formula {a b R : Rat} {stepSize : Nat → Rat}
+    (ha : 0 < a) (hb : 0 < b) (hSteps : ∀ n, 0 < stepSize n) (n : Nat) :
+    scheduledRadius a b stepSize R n =
+      max 0 (critRadius a b + scheduledAmplification a stepSize n * (R - critRadius a b)) := by
+  induction n with
+  | zero => simp [scheduledRadius, scheduledAmplification]
+  | succ n ih =>
+    rw [scheduledRadius, ih, admissibleStep_clip ha hb (hSteps n), scheduledAmplification]
+    congr 1
+    have hStep := step_sub_critRadius (a := a) (b := b) (h := stepSize n)
+      (R := critRadius a b + scheduledAmplification a stepSize n * (R - critRadius a b)) ha.ne'
+    linarith only [show step a b (stepSize n)
+      (critRadius a b + scheduledAmplification a stepSize n * (R - critRadius a b)) -
+        critRadius a b =
+        (1 + 3 * a * stepSize n) * scheduledAmplification a stepSize n * (R - critRadius a b) by
+      rw [hStep]
+      ring]
+
+/-- A varying positive step schedule reaches zero at a sample exactly when the product
+of its multipliers amplifies the initial deficit to at least the critical radius. -/
+theorem scheduled_extinction_iff {a b R : Rat} {stepSize : Nat → Rat}
+    (ha : 0 < a) (hb : 0 < b) (hSteps : ∀ n, 0 < stepSize n) (n : Nat) :
+    scheduledRadius a b stepSize R n = 0 ↔
+      critRadius a b ≤ scheduledAmplification a stepSize n * (critRadius a b - R) := by
+  rw [scheduled_radius_formula ha hb hSteps n, max_eq_left_iff]
+  constructor <;> intro h <;> linarith only [h]
+
+/-- Energy descends at every step of a varying positive schedule unless the current radius
+is already zero or equals the critical radius. -/
+theorem scheduled_energy_descent {a b R : Rat} {stepSize : Nat → Rat}
+    (ha : 0 < a) (hb : 0 < b) (hSteps : ∀ n, 0 < stepSize n) :
+    Antitone (fun n => freeEnergy a b (scheduledRadius a b stepSize R n)) ∧
+      ∀ n : Nat,
+        freeEnergy a b (scheduledRadius a b stepSize R (n + 1)) <
+          freeEnergy a b (scheduledRadius a b stepSize R n) ↔
+          0 < scheduledRadius a b stepSize R n ∧
+            scheduledRadius a b stepSize R n ≠ critRadius a b := by
+  have hNonneg (n : Nat) : 0 ≤ scheduledRadius a b stepSize R n := by
+    rw [scheduled_radius_formula ha hb hSteps]
+    exact le_max_left _ _
+  have hStrict (n : Nat) := admissibleStep_energy_lt_iff ha hb (hSteps n) (hNonneg n)
+  refine ⟨antitone_nat_of_succ_le (fun n => ?_), hStrict⟩
+  rw [scheduledRadius]
+  by_cases hZero : scheduledRadius a b stepSize R n = 0
+  · rw [hZero, admissibleStep_zero hb.le (hSteps n).le]
+  by_cases hCritical : scheduledRadius a b stepSize R n = critRadius a b
+  · rw [hCritical, admissibleStep_critical ha hb]
+  exact ((hStrict n).2 ⟨lt_of_le_of_ne (hNonneg n) (Ne.symm hZero), hCritical⟩).le
+
 end
 
 end LeanPool.BubbleNucleationBarrier
