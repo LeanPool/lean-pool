@@ -1,0 +1,177 @@
+slug: two-fluid-interface-network
+
+title: "Two-fluid interface network: opposing fluxes, equilibrium sigma"
+
+summary: >-
+  Exact rational formalization of a candidate two-fluid
+  opposing-interface network. Density is the sector,
+  sigma is interface width, opposing carrier fluxes
+  drive each interface: velocity is flux difference
+  over total sector density, still exactly when fluxes
+  balance. Width evolves by spreading against
+  compression and relaxes to equilibrium sigma,
+  spreading over compression, with exact deviation
+  factor 1-c, closed forms, tolerance attainment,
+  finite-arrival characterization, unique driven
+  attainment, and exact compression regimes. Two
+  interfaces form the network gap: collision is
+  attainable exactly when the gap is already closed or
+  the rear interface is faster, and separating
+  interfaces never close. Reflection readout inverts
+  to impedance ratio, transmitted energy is exact, and
+  reflected plus transmitted equals one. Equilibrium
+  width plus one of compression or spreading
+  identifies the other, but scaled pairs give the same
+  sigma, so width alone cannot separate them. No added
+  numbers: densities, fluxes, compression, spreading,
+  widths, positions, and targets are declared inputs.
+  Distinct from two-carrier mixing, coupled wave
+  reflection, and interface width evolution packages.
+  C19 foundation is Greg D. Partin's construction,
+  credited distinctly, not a coauthor, no C19 result
+  used. Candidate model only; physical realization
+  remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.TwoFluidInterfaceNetwork
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: TwoFluidInterfaceNetwork original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/two-fluid-interface-network
+  license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote
+  most of the Lean proofs and carried out the formalization
+  and pool port. Joe Bolle is responsible for the submission,
+  on branch malahydeal/two-fluid-interface-network of
+  malahydeal/lean-pool. Licenses distinct: this Lean source
+  Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D.
+  Partin MIT, credited distinctly, not a coauthor, no C19
+  result used. No added numbers: declared inputs only.
+
+main_declarations:
+  - LeanPool.TwoFluidInterfaceNetwork.interface_velocity_law
+  - LeanPool.TwoFluidInterfaceNetwork.reflection_readout_and_inversion
+  - LeanPool.TwoFluidInterfaceNetwork.width_step_deviation
+  - LeanPool.TwoFluidInterfaceNetwork.width_closed_form
+  - LeanPool.TwoFluidInterfaceNetwork.position_evolution_closed_form
+  - LeanPool.TwoFluidInterfaceNetwork.gap_evolution_closed_form
+  - LeanPool.TwoFluidInterfaceNetwork.width_equilibrium_attainment
+  - LeanPool.TwoFluidInterfaceNetwork.width_finite_arrival_characterization
+  - LeanPool.TwoFluidInterfaceNetwork.driven_attainment
+  - LeanPool.TwoFluidInterfaceNetwork.position_target_attainment
+  - LeanPool.TwoFluidInterfaceNetwork.compression_regimes
+  - LeanPool.TwoFluidInterfaceNetwork.gap_collision_regimes
+  - LeanPool.TwoFluidInterfaceNetwork.sigma_identification_and_obstruction
+  - LeanPool.TwoFluidInterfaceNetwork.falsification_kill_criteria
+  - LeanPool.TwoFluidInterfaceNetwork.capstone_two_fluid_interface_network
+
+main_results:
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.interface_velocity_law
+    informal: >-
+      Interface velocity times total density equals flux
+      difference; sign iff flux ordering; zero iff fluxes
+      balance; strictly increasing in incoming flux; swapping
+      sides negates velocity.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.reflection_readout_and_inversion
+    informal: >-
+      Reflection readout strictly between minus one and one,
+      sign iff impedance ordering, zero iff matched, inverts to
+      impedance ratio, antisymmetric under swap, transmitted
+      energy exact and positive, reflected plus transmitted
+      equals one.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.width_step_deviation
+    informal: >-
+      Equilibrium width is the exact fixed point; one step
+      multiplies width deviation by exactly 1-c; width change is
+      spreading minus compression times width; still iff at
+      equilibrium.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.width_closed_form
+    informal: >-
+      Exact closed form: width deviation at every time is the
+      deviation factor power times initial deviation, with exact
+      absolute value form.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.position_evolution_closed_form
+    informal: >-
+      Interface position closed form x plus n times velocity;
+      each step moves exactly velocity; zero velocity never
+      moves.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.gap_evolution_closed_form
+    informal: >-
+      Two-interface gap closed form: initial gap plus n times
+      relative velocity; gap changes by exactly relative
+      velocity each step.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.width_equilibrium_attainment
+    informal: >-
+      Stable compression attains equilibrium width within every
+      declared tolerance.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.width_finite_arrival_characterization
+    informal: >-
+      Exact finite arrival at equilibrium width iff start there,
+      or critical compression one with at least one step.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.driven_attainment
+    informal: >-
+      Unique spreading drive attains any declared width target
+      in one step; unique incoming flux attains any declared
+      interface velocity.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.position_target_attainment
+    informal: >-
+      Position reaches at or above any target iff already there
+      or velocity positive; reaches at or below iff already
+      there or velocity negative.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.compression_regimes
+    informal: >-
+      Compression regimes exact: one is critical arrival, two
+      preserves deviation magnitude with sign flip, above two or
+      below zero deviation grows, stable range shrinks
+      deviation, above one flips deviation sign.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.gap_collision_regimes
+    informal: >-
+      Interface collision attainable iff gap already closed or
+      rear interface faster; separating interfaces never close
+      the gap.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.sigma_identification_and_obstruction
+    informal: >-
+      Equilibrium sigma identifies spreading from compression
+      and compression from spreading, but scaled compression-
+      spreading pairs give the same sigma, so width alone cannot
+      separate them; reflection identifies impedance ratio.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.falsification_kill_criteria
+    informal: >-
+      Kill criteria: equilibrium width never moves, stable
+      deviation strictly drops off equilibrium, interface still
+      iff fluxes balance, reflected plus transmitted energy
+      equals one.
+  - declaration: LeanPool.TwoFluidInterfaceNetwork.capstone_two_fluid_interface_network
+    informal: >-
+      Capstone: flux-difference velocity law, equilibrium sigma
+      attainment, opposing-interface gap evolution at twice
+      velocity, energy split, sigma identification. Candidate
+      only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - two-fluid
+  - falsification
+
+msc:
+  - 85A05
+  - 37N10
