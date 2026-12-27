@@ -34,7 +34,8 @@ Main declarations: `LeanPool.ClusterCollisionOffset.known_centroid_relations`,
   `LeanPool.ClusterCollisionOffset.falsification_kill_criteria`,
   `LeanPool.ClusterCollisionOffset.capstone_cluster_collision_offset`,
   `LeanPool.ClusterCollisionOffset.separation_samples_inverse`,
-  `LeanPool.ClusterCollisionOffset.separation_samples_feasible_iff`
+  `LeanPool.ClusterCollisionOffset.separation_samples_feasible_iff`,
+  `LeanPool.ClusterCollisionOffset.separation_samples_stability`
 Tags: mathematical-physics, gravitation, interface, falsification
 MSC: 85A05, 35L05
 -/
@@ -49,11 +50,14 @@ Under the stated positive sector speed and retention conditions the separation e
 strictly exceeds each target.
 
 The first three signed separations determine retention and both initial speeds under an
-exact feasibility test. A single gas offset leaves the mass ratio and fraction
-undetermined. One separation at tick two also leaves retention undetermined.
+exact feasibility test. The recovered parameters satisfy linear error bounds between
+feasible fits when the reference first second difference and retention gap stay positive
+and the comparison gas speed is bounded. A single gas offset leaves the mass ratio and
+fraction undetermined. One separation at tick two also leaves retention undetermined.
 
-Clowe and collaborators' weak-lensing observations of 1E0657-558 (arXiv:astro-ph/0608407)
-provide observational context. The barycenter relation and drag recurrence are assumptions
+Clowe and collaborators use weak lensing for the projected mass peaks and Chandra
+X-ray imaging for the plasma peaks in 1E0657-558 (arXiv:astro-ph/0608407). The barycenter
+relation and drag recurrence are assumptions
 of the rational model. The original Lean source is credited to Joe Bolle and Kai, and
 Codex added the multiple-sample inverse. Greg D. Partin is credited for the C19 background.
 -/

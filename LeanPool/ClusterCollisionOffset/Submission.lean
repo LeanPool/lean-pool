@@ -15,6 +15,8 @@ public import LeanPool.ClusterCollisionOffset.Falsification
 public import LeanPool.ClusterCollisionOffset.Observation
 public import LeanPool.ClusterCollisionOffset.Regimes
 
+/-! # Cluster collision offset exercises -/
+
 open LeanPool.ClusterCollisionOffset
 
 challenge_pair
@@ -146,7 +148,8 @@ public theorem identification_from_two_offsets_challenge :
               = massFraction M m
             ∧ M = (M / m) * m
             ∧ (∀ M₂ : Rat, 0 < M₂ →
-                offsetGas M₂ m xc xg = offsetGas M m xc xg → M₂ = M) := identification_from_two_offsets
+                offsetGas M₂ m xc xg = offsetGas M m xc xg → M₂ = M) :=
+  identification_from_two_offsets
 
 public theorem identification_obstructions_challenge :
     (¬ ∃ F : Rat → Rat → Rat, ∀ M m xc xg : Rat,
@@ -211,3 +214,15 @@ public theorem separation_samples_feasible_iff_challenge :
       let b := s₃ - 2 * s₂ + s₁
       (∃! parameters : Rat × Rat × Rat, separationSamplesFit s₁ s₂ s₃ parameters) ↔
         0 < a ∧ 0 ≤ b ∧ b < a ∧ 0 < s₁ + a / (1 - b / a) := separation_samples_feasible_iff
+
+public theorem separation_samples_stability_challenge :
+    ∀ {v u q v' u' q' s₁ s₂ s₃ t₁ t₂ t₃ ε differenceFloor retentionGap gasCeiling : Rat},
+      separationSamplesFit s₁ s₂ s₃ (v, u, q) →
+      separationSamplesFit t₁ t₂ t₃ (v', u', q') →
+      0 < differenceFloor → 0 < retentionGap → differenceFloor ≤ s₂ - 2 * s₁ →
+      retentionGap ≤ 1 - q → u' ≤ gasCeiling →
+      |s₁ - t₁| ≤ ε → |s₂ - t₂| ≤ ε → |s₃ - t₃| ≤ ε →
+      |q - q'| ≤ 7 * ε / differenceFloor ∧
+      |u - u'| ≤ (3 * ε + gasCeiling * (7 * ε / differenceFloor)) / retentionGap ∧
+      |v - v'| ≤ ε + (3 * ε + gasCeiling * (7 * ε / differenceFloor)) / retentionGap :=
+  separation_samples_stability

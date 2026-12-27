@@ -7,11 +7,12 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.ClusterCollisionOffset.Regimes
+import Mathlib.Tactic.NormNum
 
 /-! # Identification, obstruction, falsification
 
-Two offsets identify the mass ratio and the mass
-fraction exactly. One offset alone identifies neither
+For positive masses and nonzero separation, two offsets identify the mass ratio
+and sector mass fraction exactly. One offset alone identifies neither
 the masses nor the ratio: scaling the masses, or
 trading mass fraction against separation, leaves a
 single readout unchanged, proved as no-function
@@ -25,12 +26,6 @@ relations, not physical values.
 namespace LeanPool.ClusterCollisionOffset
 
 public section
-
-theorem ratio_from_offsets {M m xc xg : Rat}
-    (hM : 0 < M) (hm : 0 < m)
-    (hsep : separation xc xg ≠ 0) :
-    offsetGas M m xc xg / offsetSector M m xc xg = M / m :=
-  offset_ratio_eq_mass_ratio hM hm hsep
 
 theorem fraction_from_offset_and_separation
     {M m xc xg : Rat} (hM : 0 < M) (hm : 0 < m)
@@ -47,7 +42,7 @@ theorem sector_mass_from_ratio {M m r : Rat}
   grind
 
 theorem gas_mass_from_ratio {M m r : Rat}
-    (_hM : 0 < M) (hr : r = M / m) (hr0 : r ≠ 0) :
+    (hr : r = M / m) (hr0 : r ≠ 0) :
     m = M / r := by
   rw [hr]
   grind
@@ -66,8 +61,7 @@ theorem offset_pair_determines_fraction {M m xc xg : Rat}
     offsetGas M m xc xg
         / (offsetGas M m xc xg + offsetSector M m xc xg)
       = massFraction M m := by
-  have hsum : M + m ≠ 0 := by grind
-  rw [offset_sum_eq_separation hsum]
+  rw [offset_sum_eq_separation]
   exact fraction_from_offset_and_separation hM hm hsep
 
 theorem identification_uniqueness {M₁ M₂ m xc xg : Rat}
@@ -91,14 +85,12 @@ theorem sector_mass_not_identified_by_offsets :
       0 < M → 0 < m → separation xc xg ≠ 0 →
       F (offsetGas M m xc xg) (offsetSector M m xc xg) = M := by
   rintro ⟨F, hF⟩
-  have h1 := hF 1 1 1 0 (by grind) (by grind) (by
-    simp [separation]; grind)
-  have h2 := hF 2 2 1 0 (by grind) (by grind) (by
-    simp [separation]; grind)
+  have h1 := hF 1 1 1 0 (by grind) (by grind) (by simp [separation])
+  have h2 := hF 2 2 1 0 (by grind) (by grind) (by simp [separation])
   have hscale := offset_scale_invariant
     (M := 1) (m := 1) (xc := 1) (xg := 0) (t := 2)
     (by grind) (by grind)
-  simp at hscale
+  simp only [Rat.mul_one] at hscale
   rw [hscale.1, hscale.2] at h2
   grind
 
@@ -110,22 +102,12 @@ theorem ratio_not_identified_by_one_offset :
       0 < M → 0 < m → separation xc xg ≠ 0 →
       F (offsetGas M m xc xg) = M / m := by
   rintro ⟨F, hF⟩
-  have h1 := hF 1 1 2 0 (by grind) (by grind) (by
-    simp [separation]; grind)
-  have h2 := hF 3 1 4 0 (by grind) (by grind) (by
-    simp [separation]; grind)
+  have h1 := hF 1 1 2 0 (by grind) (by grind) (by simp [separation])
   have hoff1 : offsetGas 1 1 2 0 = 1 := by
-    simp [offsetGas, centroid]
-    grind
-  have hoff2 : offsetGas 3 1 4 0 = 3 := by
-    simp [offsetGas, centroid]
-    grind
-  -- offsets differ; use a matched pair instead below
-  have h3 := hF 1 3 4 0 (by grind) (by grind) (by
-    simp [separation]; grind)
+    norm_num [offsetGas, centroid]
+  have h3 := hF 1 3 4 0 (by grind) (by grind) (by simp [separation])
   have hoff3 : offsetGas 1 3 4 0 = 1 := by
-    simp [offsetGas, centroid]
-    grind
+    norm_num [offsetGas, centroid]
   rw [hoff1] at h1
   rw [hoff3] at h3
   grind
@@ -137,20 +119,12 @@ theorem fraction_not_identified_by_one_offset :
       0 < M → 0 < m → separation xc xg ≠ 0 →
       F (offsetGas M m xc xg) = massFraction M m := by
   rintro ⟨F, hF⟩
-  have h1 := hF 1 1 2 0 (by grind) (by grind) (by
-    simp [separation]; grind)
-  have h3 := hF 1 3 4 0 (by grind) (by grind) (by
-    simp [separation]; grind)
-  have hoff1 : offsetGas 1 1 2 0 = 1 := by
-    simp [offsetGas, centroid]
-    grind
-  have hoff3 : offsetGas 1 3 4 0 = 1 := by
-    simp [offsetGas, centroid]
-    grind
-  rw [hoff1] at h1
-  rw [hoff3] at h3
-  simp [massFraction] at h1 h3
-  grind
+  apply ratio_not_identified_by_one_offset
+  refine ⟨fun offset => F offset / (1 - F offset), ?_⟩
+  intro M m xc xg hM hm hsep
+  change F (offsetGas M m xc xg) / (1 - F (offsetGas M m xc xg)) = M / m
+  rw [hF M m xc xg hM hm hsep]
+  exact fraction_identifies_ratio hM hm
 
 /-- At step zero every offset readout is zero whatever
 the masses and speeds, so no function of the initial
@@ -206,7 +180,6 @@ theorem kill_offset_above_separation {M m xc xg : Rat}
     ¬ separation xc xg ≤ offsetGas M m xc xg := by
   have hsum : M + m ≠ 0 := by grind
   rw [offsetGas_eq hsum]
-  have hf0 := massFraction_pos hM hm
   have hf1 := massFraction_lt_one hM hm
   have hs : 0 < separation xc xg := by
     simp [separation]; grind
@@ -262,7 +235,7 @@ theorem identification_from_two_offsets
       ∧ M = (M / m) * m
       ∧ (∀ M₂ : Rat, 0 < M₂ →
           offsetGas M₂ m xc xg = offsetGas M m xc xg → M₂ = M) := by
-  refine ⟨ratio_from_offsets hM hm hsep,
+  refine ⟨offset_ratio_eq_mass_ratio hM hm hsep,
     fraction_from_offset_and_separation hM hm hsep,
     offset_pair_determines_fraction hM hm hsep, by grind, ?_⟩
   intro M₂ hM₂ heq
@@ -362,3 +335,9 @@ theorem capstone_cluster_collision_offset
     simp [separation]; grind
   exact ⟨offsetGas_eq hsum,
     offset_ratio_eq_mass_ratio hM hm hsep'⟩
+
+end
+
+end ClusterCollisionOffset
+
+end LeanPool

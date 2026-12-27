@@ -13,26 +13,11 @@ No added numbers: every quantity is a declared input
 variable or falls out of the known relations and the
 specified dynamics. No values are assigned anywhere.
 
-The spine: two galaxy clusters collide. The known
-observational pattern this package formalizes is the
-centroid offset seen in merging clusters: the
-gravitational-lensing mass centroid sits with the
-collisionless component (galaxies, and in Joe's
-candidate picture the density sector bound to them),
-while the hot gas, slowed by ram pressure, lags
-behind. That offset between lensing centroid and gas
-centroid is a measured phenomenon; no measured value
-is used or claimed here. What is proved is what the
-offset must look like under the known relations, and
-what it can and cannot identify.
-
-Known relations used, with declared inputs only:
-
-* the mass centroid of two components is the
-  mass-weighted average of their positions;
-* a collisionless component keeps its declared speed;
-* a dragged component keeps a declared fraction `q`
-  of its speed each step (ram-pressure retention).
+Clowe et al. locate projected mass peaks through weak-lensing maps and the
+plasma peaks through Chandra X-ray imaging in the Bullet Cluster. This formalization
+uses a separate prescribed two-component rational model. Its assumptions are a
+mass-weighted centroid, a common initial position, constant sector speed, and
+a fixed multiplicative retention factor for the gas at each step.
 
 Declared inputs: sector mass `M`, gas mass `m`,
 sector speed `v`, initial gas speed `u`, retention
@@ -43,8 +28,7 @@ in the card and formalization; Partin is not a
 coauthor and no C19 result is used. Background:
 Joseph Bolle, Zenodo DOI 10.5281/zenodo.24525538,
 CC BY 4.0, distinct from this Apache-2.0 source.
-Exact `Rat` throughout; no square root, floating
-point, or Mathlib.
+The model uses exact rational arithmetic.
 -/
 
 namespace LeanPool.ClusterCollisionOffset
@@ -64,10 +48,6 @@ theorem mul_nonpos_of_nonneg_of_nonpos
     {a b : Rat} (ha : 0 ≤ a) (hb : b ≤ 0) : a * b ≤ 0 := by
   have h := Rat.mul_nonneg ha (show (0 : Rat) ≤ -b by grind)
   grind
-
-theorem mul_pos_of_pos_of_pos
-    {a b : Rat} (ha : 0 < a) (hb : 0 < b) : 0 < a * b :=
-  Rat.mul_pos ha hb
 
 theorem div_pos_of_pos_of_pos
     {a b : Rat} (ha : 0 < a) (hb : 0 < b) : 0 < a / b := by
@@ -158,39 +138,12 @@ theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
 
 /-! ## Powers -/
 
-theorem powR_nonneg {x : Rat} (hx : 0 ≤ x) :
-    ∀ n : Nat, 0 ≤ x ^ n
-  | 0 => by grind
-  | n + 1 => by
-    have ih := powR_nonneg hx n
-    have h : x ^ (n + 1) = x ^ n * x := by grind
-    rw [h]
-    exact Rat.mul_nonneg ih hx
-
-theorem powR_pos {x : Rat} (hx : 0 < x) :
-    ∀ n : Nat, 0 < x ^ n
-  | 0 => by grind
-  | n + 1 => by
-    have ih := powR_pos hx n
-    have h : x ^ (n + 1) = x ^ n * x := by grind
-    rw [h]
-    exact Rat.mul_pos ih hx
-
-theorem powR_one : ∀ n : Nat, (1 : Rat) ^ n = 1
-  | 0 => rfl
-  | n + 1 => by
-    have ih := powR_one n
-    have h : (1 : Rat) ^ (n + 1) = (1 : Rat) ^ n * 1 := by
-      grind
-    rw [h, ih]; grind
-
 theorem powR_le_one {x : Rat} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     ∀ n : Nat, x ^ n ≤ 1
   | 0 => by grind
   | n + 1 => by
     have ih := powR_le_one hx0 hx1 n
-    have hnn := powR_nonneg hx0 n
-    have h : x ^ (n + 1) = x ^ n * x := by grind
+    have h := Rat.pow_succ x n
     rw [h]
     have hmul := Rat.mul_le_mul_of_nonneg_right ih hx0
     grind
@@ -199,9 +152,9 @@ theorem powR_lt_one {x : Rat} (hx0 : 0 < x) (hx1 : x < 1) :
     ∀ {n : Nat}, 0 < n → x ^ n < 1
   | 0, hn => by omega
   | n + 1, _ => by
-    have h : x ^ (n + 1) = x ^ n * x := by grind
+    have h := Rat.pow_succ x n
     have hle := powR_le_one (by grind : (0:Rat) ≤ x) (by grind : x ≤ 1) n
-    have hpos := powR_pos hx0 n
+    have hpos := Rat.pow_pos (n := n) hx0
     rw [h]
     have hmul : x ^ n * x < x ^ n * 1 :=
       Rat.mul_lt_mul_of_pos_left hx1 hpos
@@ -211,74 +164,11 @@ theorem powR_lt_one {x : Rat} (hx0 : 0 < x) (hx1 : x < 1) :
 theorem powR_strictAnti_succ {x : Rat}
     (hx0 : 0 < x) (hx1 : x < 1) (n : Nat) :
     x ^ (n + 1) < x ^ n := by
-  have h : x ^ (n + 1) = x ^ n * x := by grind
-  have hpos := powR_pos hx0 n
+  have h := Rat.pow_succ x n
+  have hpos := Rat.pow_pos (n := n) hx0
   rw [h]
   have hmul : x ^ n * x < x ^ n * 1 :=
     Rat.mul_lt_mul_of_pos_left hx1 hpos
-  grind
-
-/-- Bernoulli bound: `(1 + t) ^ n ≥ 1 + n * t` for
-nonnegative `t`. Structural; no constant is fitted. -/
-theorem bernoulli {t : Rat} (ht : 0 ≤ t) :
-    ∀ n : Nat, 1 + n * t ≤ (1 + t) ^ n
-  | 0 => by grind
-  | n + 1 => by
-    have ih := bernoulli ht n
-    have hpow : (1 + t) ^ (n + 1) = (1 + t) ^ n * (1 + t) := by
-      grind
-    have hcast : (((n + 1 : Nat)) : Rat) = (n : Rat) + 1 := by
-      simp
-    have hnn := nat_cast_nonneg n
-    have hprod : (0 : Rat) ≤ n * t * t :=
-      Rat.mul_nonneg (Rat.mul_nonneg hnn ht) ht
-    rw [hpow, hcast]
-    have hmul : (1 + n * t) * (1 + t)
-        ≤ (1 + t) ^ n * (1 + t) :=
-      Rat.mul_le_mul_of_nonneg_right ih (by grind)
-    grind
-
-/-- A factor strictly above one eventually exceeds any
-declared bound. This is the attainment engine. -/
-theorem exists_pow_gt {q : Rat} (hq : 1 < q) (bound : Rat) :
-    ∃ n : Nat, bound < q ^ n := by
-  have ht : (0 : Rat) ≤ q - 1 := by grind
-  obtain ⟨n, hn⟩ := exists_nat_gt (bound / (q - 1))
-  refine ⟨n, ?_⟩
-  have hb := bernoulli ht n
-  have hqeq : q = 1 + (q - 1) := by grind
-  have hbound : bound < n * (q - 1) := by
-    have hpos : (0 : Rat) < q - 1 := by grind
-    rw [Rat.div_lt_iff hpos] at hn
-    grind
-  rw [hqeq]
-  grind
-
-/-- A retention factor below one eventually falls
-below any declared positive tolerance. -/
-theorem exists_pow_lt {q : Rat} (hq0 : 0 < q) (hq1 : q < 1)
-    {eps : Rat} (heps : 0 < eps) :
-    ∃ n : Nat, q ^ n < eps := by
-  have hinv : 1 < 1 / q := by
-    rw [Rat.lt_div_iff hq0]
-    grind
-  obtain ⟨n, hn⟩ := exists_pow_gt hinv (1 / eps)
-  refine ⟨n, ?_⟩
-  have hpow : (1 / q) ^ n = 1 / q ^ n := by
-    clear hn
-    induction n with
-    | zero => grind
-    | succ k ih =>
-      have h1 : (1 / q) ^ (k + 1) = (1 / q) ^ k * (1 / q) := by
-        grind
-      have h2 : q ^ (k + 1) = q ^ k * q := by grind
-      rw [h1, ih, h2]
-      grind
-  rw [hpow] at hn
-  have hqpos := powR_pos hq0 n
-  rw [Rat.lt_div_iff hqpos] at hn
-  have h2 : q ^ n / eps < 1 := by grind
-  rw [Rat.div_lt_iff heps] at h2
   grind
 
 /-! ## Definitions: the known centroid relation -/
@@ -337,11 +227,9 @@ theorem offsetSector_eq {M m xc xg : Rat}
   grind
 
 theorem offset_sum_eq_separation
-    {M m xc xg : Rat} (hsum : M + m ≠ 0) :
-    offsetGas M m xc xg + offsetSector M m xc xg
-      = separation xc xg := by
-  rw [offsetGas_eq hsum, offsetSector_eq hsum]
-  simp [massFraction]
+    {M m xc xg : Rat} :
+    offsetGas M m xc xg + offsetSector M m xc xg = separation xc xg := by
+  unfold offsetGas offsetSector separation
   grind
 
 theorem massFraction_pos {M m : Rat}
@@ -494,36 +382,33 @@ theorem offset_ratio_eq_mass_ratio
   simp [massFraction]
   grind
 
-theorem offsetGas_gt_offsetSector_iff
-    {M m xc xg : Rat} (hM : 0 < M) (hm : 0 < m)
-    (hsep : 0 < separation xc xg) :
-    offsetSector M m xc xg < offsetGas M m xc xg
-      ↔ m < M := by
-  have hsum : M + m ≠ 0 := by grind
+/-- Multiplying the signed offset difference by the total mass removes the denominator. -/
+theorem scaled_offset_difference {M m xc xg : Rat} (hsum : M + m ≠ 0) :
+    (offsetGas M m xc xg - offsetSector M m xc xg) * (M + m) =
+      (M - m) * separation xc xg := by
   rw [offsetGas_eq hsum, offsetSector_eq hsum]
-  have hpos : (0 : Rat) < M + m := by grind
-  constructor
-  · intro h
-    by_cases hc : m < M
-    · exact hc
-    · exfalso
-      have hfrac : massFraction M m ≤ m / (M + m) := by
-        simp [massFraction]
-        apply div_le_div_of_cross hpos hpos
-        have h1 : M * (M + m) ≤ m * (M + m) :=
-          Rat.mul_le_mul_of_nonneg_right (by grind) (by grind)
-        grind
-      have hmul := Rat.mul_le_mul_of_nonneg_right hfrac
-        (by grind : (0 : Rat) ≤ separation xc xg)
-      grind
-  · intro h
-    have hfrac : m / (M + m) < massFraction M m := by
-      simp [massFraction]
-      apply div_lt_div_of_cross_lt hpos hpos
-      have h1 : m * (M + m) < M * (M + m) :=
-        Rat.mul_lt_mul_of_pos_right h hpos
-      grind
-    exact Rat.mul_lt_mul_of_pos_right hfrac hsep
+  unfold massFraction
+  grind
+
+theorem offset_order_iff {M m xc xg : Rat} (hM : 0 < M) (hm : 0 < m) :
+    (offsetSector M m xc xg < offsetGas M m xc xg ↔ 0 < (M - m) * separation xc xg) ∧
+    (offsetGas M m xc xg < offsetSector M m xc xg ↔ (M - m) * separation xc xg < 0) := by
+  have htotal : 0 < M + m := by grind
+  have hscale := scaled_offset_difference (xc := xc) (xg := xg) (by grind : M + m ≠ 0)
+  have hpos := Rat.mul_lt_mul_right htotal
+    (a := 0) (b := offsetGas M m xc xg - offsetSector M m xc xg)
+  have hneg := Rat.mul_lt_mul_right htotal
+    (a := offsetGas M m xc xg - offsetSector M m xc xg) (b := 0)
+  rw [Rat.zero_mul, hscale] at hpos hneg
+  grind
+
+theorem offsetGas_gt_offsetSector_iff
+    {M m xc xg : Rat} (hM : 0 < M) (hm : 0 < m) (hsep : 0 < separation xc xg) :
+    offsetSector M m xc xg < offsetGas M m xc xg ↔ m < M := by
+  rw [(offset_order_iff hM hm).1]
+  have h := Rat.mul_lt_mul_right hsep (a := 0) (b := M - m)
+  rw [Rat.zero_mul] at h
+  grind
 
 theorem equal_masses_midpoint {M xc xg : Rat} (hM : 0 < M) :
     centroid M M xc xg = (xc + xg) / 2
@@ -591,7 +476,6 @@ theorem fraction_identifies_ratio {M m : Rat}
     (hM : 0 < M) (hm : 0 < m) :
     massFraction M m / (1 - massFraction M m) = M / m := by
   have hsum : M + m ≠ 0 := by grind
-  have hfrac := fraction_sum_eq_one hsum
   simp [massFraction]
   grind
 
@@ -619,7 +503,7 @@ theorem known_centroid_relations
     simp [separation]; grind
   have hbetween := centroid_strict_between hM hm hsep
   exact ⟨offsetGas_eq hsum, offsetSector_eq hsum,
-    offset_sum_eq_separation hsum,
+    offset_sum_eq_separation,
     offset_ratio_eq_mass_ratio hM hm hsep',
     hbetween.1, hbetween.2,
     massFraction_pos hM hm, massFraction_lt_one hM hm⟩
@@ -655,44 +539,19 @@ theorem offset_sign_regimes
         · exact h1
         · grind
     · by_cases hs2 : xc < xg
-      · have hsep : separation xc xg < 0 := by
-          simp [separation]; grind
-        have hsum : M + m ≠ 0 := by grind
-        rw [offsetGas_eq hsum, offsetSector_eq hsum]
-        constructor
-        · intro h
-          refine Or.inr ⟨?_, hs2⟩
-          by_cases hc : M < m
-          · exact hc
-          · exfalso
-            have hpos : (0 : Rat) < M + m := by grind
-            have hfrac : m / (M + m) ≤ massFraction M m := by
-              simp [massFraction]
-              apply div_le_div_of_cross hpos hpos
-              have h1 : m * (M + m) ≤ M * (M + m) :=
-                Rat.mul_le_mul_of_nonneg_right (by grind)
-                  (by grind)
-              grind
-            have hmul : massFraction M m * separation xc xg
-                ≤ (m / (M + m)) * separation xc xg :=
-              mul_le_mul_of_nonpos_right hfrac
-                (by grind : separation xc xg ≤ 0)
-            grind
-        · intro h
-          rcases h with ⟨h1, h2⟩ | ⟨h1, -⟩
-          · grind
-          · have hpos : (0 : Rat) < M + m := by grind
-            have hfrac : massFraction M m < m / (M + m) := by
-              simp [massFraction]
-              apply div_lt_div_of_cross_lt hpos hpos
-              have h3 : M * (M + m) < m * (M + m) :=
-                Rat.mul_lt_mul_of_pos_right h1 hpos
-              grind
-            have hmul := mul_lt_mul_of_neg_right hfrac hsep
-            grind
+      · have hsep : 0 < -separation xc xg := by unfold separation; grind
+        rw [(offset_order_iff hM hm).1]
+        have h := Rat.mul_lt_mul_right hsep (a := M - m) (b := 0)
+        rw [Rat.zero_mul] at h
+        grind
       · have heq : xc = xg := by grind
         have hsum : M + m ≠ 0 := by grind
         rw [offsetGas_eq hsum, offsetSector_eq hsum]
         simp [separation, heq]
         grind
 
+end
+
+end ClusterCollisionOffset
+
+end LeanPool

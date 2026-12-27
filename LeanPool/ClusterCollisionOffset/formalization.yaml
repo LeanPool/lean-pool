@@ -9,6 +9,7 @@ project:
     Separation strictly exceeds any given threshold under the stated speed and retention
     conditions. Gas remains at or below the stopping distance. Three signed separation
     samples identify the two initial speeds and retention exactly under a feasibility test.
+    Positive denominator margins give quantitative stability of the inverse.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
@@ -25,7 +26,16 @@ sources:
     id: arXiv:astro-ph/0608407
     type: article
     relationship: background
-    note: Weak-lensing observations locate the mass and gas peaks in 1E0657-558. The rational barycenter and drag update are model assumptions.
+    note: >-
+      Figure 1 and section 3 distinguish weak-lensing maps of the projected mass
+      peaks from Chandra X-ray imaging of the plasma peaks in 1E0657-558. The rational
+      barycenter and constant geometric retention are assumptions of this project.
+  - title: "Mathlib arithmetic-geometric convergence"
+    id: "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/SpecificLimits/ArithmeticGeometric.lean#L94-L136"
+    type: software
+    relationship: background
+    note: "Gas position and velocity convergence specialize the arithmetic-geometric and power convergence results."
+
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -53,7 +63,9 @@ status:
     Both positions start at zero. The monotonicity statements use equal initial speeds.
     The gas stopping bound is non-strict, while unbounded separation is strict exceedance
     at a finite step. The inverse uses three signed separation samples at known ticks.
-    The model uses an assumed barycenter and declared parameters.
+    The stability bound controls differences between feasible fits with positive reference
+    denominator margins and an upper bound on the comparison gas speed. The model uses
+    an assumed barycenter, constant sector speed and geometric retention.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -122,6 +134,10 @@ status:
       file: LeanPool/ClusterCollisionOffset/Observation.lean
     - declaration: LeanPool.ClusterCollisionOffset.separation_samples_feasible_iff
       file: LeanPool/ClusterCollisionOffset/Observation.lean
+    - declaration: "LeanPool.ClusterCollisionOffset.separation_samples_stability"
+      file: "LeanPool/ClusterCollisionOffset/Observation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:

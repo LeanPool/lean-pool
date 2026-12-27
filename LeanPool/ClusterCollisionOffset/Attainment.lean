@@ -7,6 +7,9 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.ClusterCollisionOffset.Evolution
+public import Mathlib.Topology.Instances.Rat
+
+import Mathlib.Analysis.SpecificLimits.ArithmeticGeometric
 
 /-! # Attainment: separation, offset, stopping, driven
 
@@ -22,6 +25,8 @@ targets uniquely. Candidate only; no added numbers.
 namespace LeanPool.ClusterCollisionOffset
 
 public section
+
+open Filter Topology
 
 theorem sepAt_exceeds_target {v u q : Rat}
     (hv : 0 < v) (hu : 0 ≤ u) (hq0 : 0 ≤ q) (hq1 : q < 1)
@@ -75,41 +80,32 @@ theorem centroidAt_exceeds_target {M m v u q : Rat}
   simp [offsetAt, offsetGas, centroidAt] at hn ⊢
   grind
 
+theorem gasVelocity_tendsto_zero {u q : Rat} (hq0 : 0 ≤ q) (hq1 : q < 1) :
+    Tendsto (gasVel u q) atTop (𝓝 0) := by
+  have h : Tendsto (fun n : Nat => q ^ n * u) atTop (𝓝 (0 : Rat)) := by
+    simpa only [zero_mul] using (tendsto_pow_atTop_nhds_zero_of_lt_one hq0 hq1).mul_const u
+  exact h.congr fun _ => rfl
+
+theorem gasPosition_tendsto_limit {u q : Rat} (hq0 : 0 ≤ q) (hq1 : q < 1) :
+    Tendsto (gasPos u q) atTop (𝓝 (u / (1 - q))) := by
+  refine (tendsto_arithGeom_nhds_of_lt_one (b := u) (u₀ := 0) hq0 hq1).congr ?_
+  intro n
+  rw [arithGeom_zero_eq_mul_div' hq1.ne, gasPos_closed hq1.ne]
+
 theorem gas_gap_below_tolerance {u q : Rat}
-    (hu : 0 ≤ u) (hq0 : 0 < q) (hq1 : q < 1)
+    (_hu : 0 ≤ u) (hq0 : 0 < q) (hq1 : q < 1)
     {eps : Rat} (heps : 0 < eps) :
     ∃ n : Nat, u / (1 - q) - gasPos u q n < eps := by
-  have hq : q ≠ 1 := by grind
-  by_cases hu0 : u = 0
-  · refine ⟨0, ?_⟩
-    rw [gas_limit_gap hq 0, hu0]
-    simp
-    grind
-  · obtain ⟨n, hn⟩ := exists_pow_lt hq0 hq1
-      (show (0:Rat) < eps * (1 - q) / u from
-        div_pos_of_pos_of_pos
-          (Rat.mul_pos heps (by grind)) (by grind))
-    refine ⟨n, ?_⟩
-    rw [gas_limit_gap hq n]
-    rw [Rat.div_lt_iff (by grind : (0:Rat) < 1 - q)]
-    rw [Rat.lt_div_iff (by grind : (0:Rat) < u)] at hn
-    grind
+  have hnear : u / (1 - q) - eps < u / (1 - q) := by grind
+  obtain ⟨n, hn⟩ := ((gasPosition_tendsto_limit hq0.le hq1).eventually
+    (eventually_gt_nhds hnear)).exists
+  exact ⟨n, by grind⟩
 
 theorem gasVel_below_tolerance {u q : Rat}
-    (hu : 0 ≤ u) (hq0 : 0 < q) (hq1 : q < 1)
+    (_hu : 0 ≤ u) (hq0 : 0 < q) (hq1 : q < 1)
     {eps : Rat} (heps : 0 < eps) :
-    ∃ n : Nat, gasVel u q n < eps := by
-  by_cases hu0 : u = 0
-  · refine ⟨0, ?_⟩
-    simp [gasVel, hu0]
-    grind
-  · obtain ⟨n, hn⟩ := exists_pow_lt hq0 hq1
-      (show (0:Rat) < eps / u from
-        div_pos_of_pos_of_pos heps (by grind))
-    refine ⟨n, ?_⟩
-    simp [gasVel]
-    rw [Rat.lt_div_iff (by grind : (0:Rat) < u)] at hn
-    grind
+    ∃ n : Nat, gasVel u q n < eps :=
+  ((gasVelocity_tendsto_zero hq0.le hq1).eventually (eventually_lt_nhds heps)).exists
 
 theorem gasPos_within_tolerance_of_limit {u q : Rat}
     (hu : 0 ≤ u) (hq0 : 0 < q) (hq1 : q < 1)
@@ -117,7 +113,7 @@ theorem gasPos_within_tolerance_of_limit {u q : Rat}
     ∃ n : Nat, gasPos u q n ≤ u / (1 - q)
       ∧ u / (1 - q) - gasPos u q n < eps := by
   obtain ⟨n, hn⟩ := gas_gap_below_tolerance hu hq0 hq1 heps
-  exact ⟨n, gasPos_le_limit hu (by grind) hq1 n, hn⟩
+  exact ⟨n, gasPos_le_limit hu hq0.le hq1 n, hn⟩
 
 theorem driven_speed_attainment {u q T : Rat}
     {n : Nat} (hn : 0 < n) :
@@ -161,7 +157,6 @@ theorem driven_mass_fraction_attainment {m f : Rat}
   · simp [massFraction]
     grind
   · intro M' hM' heq
-    have h1 : M' + m ≠ 0 := by grind
     have h2 : f * m / (1 - f) + m ≠ 0 := by
       have hpos : 0 < f * m / (1 - f) :=
         div_pos_of_pos_of_pos (Rat.mul_pos hf0 hm) (by grind)
@@ -260,3 +255,9 @@ theorem driven_attainment
   ⟨driven_speed_attainment hn,
     driven_offset_speed_attainment hM hm hn,
     driven_mass_fraction_attainment hm hf0 hf1⟩
+
+end
+
+end ClusterCollisionOffset
+
+end LeanPool

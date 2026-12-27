@@ -7,8 +7,11 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.ClusterCollisionOffset.Evolution
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import Mathlib.Basic.ExistsUnique
 import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
@@ -131,6 +134,84 @@ theorem separation_samples_feasible_iff (s₁ s₂ s₃ : Rat) :
     rw [gas] at sector
     change otherV = v at sector
     rw [retention, gas, sector]
+
+/-- Two physically feasible triples with nearby signed observations have nearby recovered
+parameters. The first second difference and the retention gap are bounded below at the
+reference fit, and the comparison gas speed is bounded above. -/
+theorem separation_samples_stability
+    {v u q v' u' q' s₁ s₂ s₃ t₁ t₂ t₃ ε differenceFloor retentionGap gasCeiling : Rat}
+    (fit : separationSamplesFit s₁ s₂ s₃ (v, u, q))
+    (fit' : separationSamplesFit t₁ t₂ t₃ (v', u', q'))
+    (hFloor : 0 < differenceFloor) (hGap : 0 < retentionGap)
+    (hCurvature : differenceFloor ≤ s₂ - 2 * s₁)
+    (hRetention : retentionGap ≤ 1 - q) (hGas : u' ≤ gasCeiling)
+    (h₁ : |s₁ - t₁| ≤ ε) (h₂ : |s₂ - t₂| ≤ ε) (h₃ : |s₃ - t₃| ≤ ε) :
+    |q - q'| ≤ 7 * ε / differenceFloor ∧
+    |u - u'| ≤ (3 * ε + gasCeiling * (7 * ε / differenceFloor)) / retentionGap ∧
+    |v - v'| ≤ ε + (3 * ε + gasCeiling * (7 * ε / differenceFloor)) / retentionGap := by
+  rcases fit with ⟨_, hu, _, hq, at₁, at₂, at₃⟩
+  rcases fit' with ⟨_, hu', hq₀', hq', at₁', at₂', at₃'⟩
+  let a := s₂ - 2 * s₁
+  let a' := t₂ - 2 * t₁
+  let b := s₃ - 2 * s₂ + s₁
+  let b' := t₃ - 2 * t₂ + t₁
+  have ⟨hA, hB⟩ := sampled_accelerations v u q
+  have ⟨hA', hB'⟩ := sampled_accelerations v' u' q'
+  rw [at₁, at₂] at hA
+  rw [at₁', at₂'] at hA'
+  rw [at₁, at₂, at₃] at hB
+  rw [at₁', at₂', at₃'] at hB'
+  change a = (1 - q) * u at hA
+  change a' = (1 - q') * u' at hA'
+  change b = q * ((1 - q) * u) at hB
+  change b' = q' * ((1 - q') * u') at hB'
+  have ha : 0 < a := hFloor.trans_le hCurvature
+  obtain ⟨h₁L, h₁R⟩ := abs_le.1 h₁
+  obtain ⟨h₂L, h₂R⟩ := abs_le.1 h₂
+  obtain ⟨h₃L, h₃R⟩ := abs_le.1 h₃
+  have haBound : |a - a'| ≤ 3 * ε := by
+    refine abs_le.2 ⟨?_, ?_⟩ <;> dsimp [a, a'] <;> linarith
+  have hbBound : |b - b'| ≤ 4 * ε := by
+    refine abs_le.2 ⟨?_, ?_⟩ <;> dsimp [b, b'] <;> linarith
+  have hqSplit : a * (q - q') = (b - b') - q' * (a - a') := by
+    rw [hA, hA', hB, hB']
+    ring
+  have hscaledQ : a * |q - q'| ≤ 7 * ε := by
+    calc
+      a * |q - q'| = |a * (q - q')| := by rw [abs_mul, abs_of_pos ha]
+      _ ≤ |b - b'| + q' * |a - a'| := by
+        rw [hqSplit]
+        simpa only [← sub_eq_add_neg, abs_neg, abs_mul, abs_of_nonneg hq₀'] using
+          (abs_add_le (b - b') (- (q' * (a - a'))))
+      _ ≤ 7 * ε := by
+        have hqBound := mul_le_of_le_one_left (abs_nonneg (a - a')) hq'.le
+        linarith only [hqBound, haBound, hbBound]
+  have hqBound : |q - q'| ≤ 7 * ε / differenceFloor := by
+    apply (le_div_iff₀ hFloor).2
+    rw [mul_comm]
+    exact (mul_le_mul_of_nonneg_right hCurvature (abs_nonneg _)).trans hscaledQ
+  have hGasSplit : (1 - q) * (u - u') = (a - a') + u' * (q - q') := by
+    rw [hA, hA']
+    ring
+  have hscaledGas : (1 - q) * |u - u'| ≤ 3 * ε + gasCeiling * (7 * ε / differenceFloor) := by
+    calc
+      (1 - q) * |u - u'| = |(1 - q) * (u - u')| := by
+        rw [abs_mul, abs_of_pos (hGap.trans_le hRetention)]
+      _ ≤ |a - a'| + u' * |q - q'| := by
+        rw [hGasSplit]
+        simpa only [abs_mul, abs_of_nonneg hu'.le] using (abs_add_le (a - a') (u' * (q - q')))
+      _ ≤ 3 * ε + gasCeiling * (7 * ε / differenceFloor) :=
+        add_le_add haBound (mul_le_mul hGas hqBound (abs_nonneg _) (hu'.le.trans hGas))
+  have hGasBound : |u - u'| ≤ (3 * ε + gasCeiling * (7 * ε / differenceFloor)) / retentionGap := by
+    apply (le_div_iff₀ hGap).2
+    rw [mul_comm]
+    exact (mul_le_mul_of_nonneg_right hRetention (abs_nonneg _)).trans hscaledGas
+  have hSector := (separation_samples_inverse hu hq at₁ at₂ at₃).2.2
+  have hSector' := (separation_samples_inverse hu' hq' at₁' at₂' at₃').2.2
+  have hSectorSplit : v - v' = (s₁ - t₁) + (u - u') := by rw [hSector, hSector']; ring
+  refine ⟨hqBound, hGasBound, ?_⟩
+  rw [hSectorSplit]
+  exact (abs_add_le (s₁ - t₁) (u - u')).trans (add_le_add h₁ hGasBound)
 
 end
 

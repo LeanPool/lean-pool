@@ -81,7 +81,7 @@ theorem gasVel_zero (u q : Rat) : gasVel u q 0 = u := by
 theorem gasVel_succ (u q : Rat) (n : Nat) :
     gasVel u q (n + 1) = q * gasVel u q n := by
   simp [gasVel]
-  have h : q ^ (n + 1) = q ^ n * q := by grind
+  have h := Rat.pow_succ q n
   rw [h]; grind
 
 theorem sepAt_zero (v u q : Rat) : sepAt v u q 0 = 0 := by
@@ -112,7 +112,7 @@ theorem gasPos_closed {u q : Rat} (hq : q ≠ 1) :
     have ih : gasPos u q n = u * (1 - q ^ n) / (1 - q) :=
       gasPos_closed hq n
     rw [gasPos_succ, ih]
-    have h : q ^ (n + 1) = q ^ n * q := by grind
+    have h := Rat.pow_succ q n
     rw [h]
     grind
 
@@ -121,7 +121,7 @@ theorem gasPos_no_drag (u : Rat) (n : Nat) :
   induction n with
   | zero => simp [gasPos]
   | succ k ih =>
-    rw [gasPos_succ, ih, powR_one]
+    rw [gasPos_succ, ih, Lean.Grind.Semiring.one_pow]
     simp
     grind
 
@@ -149,11 +149,11 @@ theorem sepAt_no_drag (v u : Rat) (n : Nat) :
 
 theorem gasVel_nonneg {u q : Rat} (hu : 0 ≤ u) (hq : 0 ≤ q)
     (n : Nat) : 0 ≤ gasVel u q n :=
-  Rat.mul_nonneg (powR_nonneg hq n) hu
+  Rat.mul_nonneg (Rat.pow_nonneg (n := n) hq) hu
 
 theorem gasVel_pos {u q : Rat} (hu : 0 < u) (hq : 0 < q)
     (n : Nat) : 0 < gasVel u q n :=
-  Rat.mul_pos (powR_pos hq n) hu
+  Rat.mul_pos (Rat.pow_pos (n := n) hq) hu
 
 theorem gasVel_le_initial {u q : Rat} (hu : 0 ≤ u)
     (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (n : Nat) :
@@ -194,28 +194,9 @@ theorem gasPos_lt_limit {u q : Rat} (hu : 0 < u)
     (hq0 : 0 < q) (hq1 : q < 1) (n : Nat) :
     gasPos u q n < u / (1 - q) := by
   have hq : q ≠ 1 := by grind
-  rw [gasPos_closed hq n]
-  have hpos : (0 : Rat) < 1 - q := by grind
-  rw [Rat.div_lt_iff hpos]
-  have hpow : 0 ≤ q ^ n := powR_nonneg (by grind) n
-  have h1 : u * (1 - q ^ n) < u := by
-    by_cases hn : n = 0
-    · simp [hn]; grind
-    · have hpowpos : 0 < q ^ n := by
-        by_cases hq0' : q = 0
-        · cases n with
-          | zero => omega
-          | succ k =>
-            have hpow : (0 : Rat) ^ (k + 1) = 0 := by
-              have h : (0 : Rat) ^ (k + 1)
-                  = (0 : Rat) ^ k * 0 := by grind
-              rw [h]; grind
-            rw [hq0', hpow]
-            grind
-        · exact powR_pos (by grind) n
-      have := Rat.mul_pos hu hpowpos
-      grind
-  have h2 : u / (1 - q) * (1 - q) = u := by grind
+  have hgap : 0 < 1 - q := by grind
+  rw [gasPos_closed hq n, Rat.div_lt_iff hgap, Rat.div_mul_cancel (by grind : 1 - q ≠ 0)]
+  have hpower := Rat.mul_pos hu (Rat.pow_pos (n := n) hq0)
   grind
 
 theorem gasPos_le_limit {u q : Rat} (hu : 0 ≤ u)
@@ -267,12 +248,12 @@ theorem offsetSectorAt_eq {M m v u q : Rat}
       = (m / (M + m)) * sepAt v u q n := by
   simp [offsetSectorAt, sepAt, offsetSector_eq hsum]
 
-theorem offsetAt_sum {M m v u q : Rat} (hsum : M + m ≠ 0)
+theorem offsetAt_sum {M m v u q : Rat}
     (n : Nat) :
     offsetAt M m v u q n + offsetSectorAt M m v u q n
       = sepAt v u q n := by
   simp [offsetAt, offsetSectorAt, sepAt,
-    offset_sum_eq_separation hsum]
+    offset_sum_eq_separation]
 
 theorem centroidAt_between {M m v u q : Rat}
     (hM : 0 < M) (hm : 0 < m) (n : Nat)
@@ -344,60 +325,6 @@ theorem sepAt_increment_sign {v u q : Rat} (n : Nat) :
   rw [sepAt_succ]
   constructor <;> constructor <;> intro h <;> grind
 
-theorem sepAt_eventually_mono {v u q : Rat}
-    (hv : 0 < v) (hu : 0 ≤ u) (hq0 : 0 ≤ q) (hq1 : q < 1) :
-    ∃ N : Nat, ∀ n : Nat, N ≤ n →
-      sepAt v u q n < sepAt v u q (n + 1) := by
-  by_cases hu0 : u = 0
-  · refine ⟨0, fun n _ => ?_⟩
-    rw [sepAt_succ, hu0]
-    grind
-  · by_cases hq0' : q = 0
-    · refine ⟨1, fun n hn => ?_⟩
-      rw [sepAt_succ, hq0']
-      have hpow : (0 : Rat) ^ n = 0 := by
-        cases n with
-        | zero => omega
-        | succ k =>
-          have h : (0 : Rat) ^ (k + 1) = (0 : Rat) ^ k * 0 := by
-            grind
-          rw [h]; grind
-      rw [hpow]
-      grind
-    · obtain ⟨N, hN⟩ := exists_pow_lt (by grind : (0:Rat) < q)
-        hq1 (show (0:Rat) < v / u from
-          div_pos_of_pos_of_pos hv (by grind))
-      refine ⟨N, fun n hn => ?_⟩
-      rw [sepAt_succ]
-      have hpow_le : q ^ n ≤ q ^ N := by
-        obtain ⟨k, hk⟩ : ∃ k, n = N + k := ⟨n - N, by omega⟩
-        rw [hk]
-        have hsplit : q ^ (N + k) = q ^ N * q ^ k := by
-          clear hk hn hN
-          induction k with
-          | zero => simp
-          | succ j ih =>
-            have h1 : q ^ (N + (j + 1)) = q ^ (N + j) * q := by
-              have he : N + (j + 1) = (N + j) + 1 := by omega
-              rw [he]; grind
-            rw [h1, ih]
-            have h2 : q ^ (j + 1) = q ^ j * q := by grind
-            rw [h2]; grind
-        rw [hsplit]
-        have hle := powR_le_one hq0 (by grind) k
-        have hnn := powR_nonneg hq0 N
-        have hmul := Rat.mul_le_mul_of_nonneg_left hle hnn
-        grind
-      have hlt : q ^ n * u < v := by
-        have h1 : q ^ n * u ≤ q ^ N * u :=
-          Rat.mul_le_mul_of_nonneg_right hpow_le hu
-        have h2 : q ^ N * u < v := by
-          have h3 : q ^ N < v / u := hN
-          rw [Rat.lt_div_iff (by grind : (0:Rat) < u)] at h3
-          grind
-        grind
-      grind
-
 theorem offsetAt_mono_of_equal_start {M m v q : Rat}
     (hM : 0 < M) (hm : 0 < m) (hv : 0 ≤ v)
     (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (n : Nat) :
@@ -464,9 +391,15 @@ theorem offset_evolution
       ∧ 0 ≤ offsetAt M m v v q n
       ∧ offsetAt M m v v q n ≤ offsetAt M m v v q (n + 1) := by
   have hsum : M + m ≠ 0 := by grind
-  refine ⟨offsetAt_eq hsum n, offsetAt_sum hsum n, ?_,
+  refine ⟨offsetAt_eq hsum n, offsetAt_sum n, ?_,
     offsetAt_nonneg_of_equal_start hM hm hv hq0 hq1 n,
     offsetAt_mono_of_equal_start hM hm hv hq0 hq1 n⟩
   intro hsep
   simp [offsetAt, offsetSectorAt, sepAt] at hsep ⊢
   exact offset_ratio_eq_mass_ratio hM hm hsep
+
+end
+
+end ClusterCollisionOffset
+
+end LeanPool

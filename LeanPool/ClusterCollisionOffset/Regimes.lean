@@ -23,6 +23,8 @@ namespace LeanPool.ClusterCollisionOffset
 
 public section
 
+open Filter Topology
+
 theorem centroid_nearer_sector_iff {M m xc xg : Rat}
     (hM : 0 < M) (hm : 0 < m) (hsep : xg < xc) :
     offsetSector M m xc xg < offsetGas M m xc xg ↔ m < M := by
@@ -33,34 +35,11 @@ theorem centroid_nearer_sector_iff {M m xc xg : Rat}
 theorem centroid_nearer_gas_iff {M m xc xg : Rat}
     (hM : 0 < M) (hm : 0 < m) (hsep : xg < xc) :
     offsetGas M m xc xg < offsetSector M m xc xg ↔ M < m := by
-  have hsum : M + m ≠ 0 := by grind
-  have hs : 0 < separation xc xg := by
-    simp [separation]; grind
-  rw [offsetGas_eq hsum, offsetSector_eq hsum]
-  constructor
-  · intro h
-    by_cases hc : M < m
-    · exact hc
-    · exfalso
-      have hpos : (0 : Rat) < M + m := by grind
-      have hfrac : m / (M + m) ≤ massFraction M m := by
-        simp [massFraction]
-        apply div_le_div_of_cross hpos hpos
-        have h1 : m * (M + m) ≤ M * (M + m) :=
-          Rat.mul_le_mul_of_nonneg_right (by grind) (by grind)
-        grind
-      have hmul := Rat.mul_le_mul_of_nonneg_right hfrac
-        (by grind : (0 : Rat) ≤ separation xc xg)
-      grind
-  · intro h
-    have hpos : (0 : Rat) < M + m := by grind
-    have hfrac : massFraction M m < m / (M + m) := by
-      simp [massFraction]
-      apply div_lt_div_of_cross_lt hpos hpos
-      have h1 : M * (M + m) < m * (M + m) :=
-        Rat.mul_lt_mul_of_pos_right h hpos
-      grind
-    exact Rat.mul_lt_mul_of_pos_right hfrac hs
+  have hsep' : 0 < separation xc xg := by unfold separation; grind
+  rw [(offset_order_iff hM hm).2]
+  have h := Rat.mul_lt_mul_right hsep' (a := M - m) (b := 0)
+  rw [Rat.zero_mul] at h
+  grind
 
 theorem centroid_equidistant_iff {M m xc xg : Rat}
     (hM : 0 < M) (hm : 0 < m) (hsep : xg < xc) :
@@ -84,7 +63,7 @@ theorem centroid_equidistant_iff {M m xc xg : Rat}
 theorem massFraction_gt_half_iff {M m : Rat}
     (_hM : 0 < M) (_hm : 0 < m) :
     1 / 2 < massFraction M m ↔ m < M := by
-  simp [massFraction]
+  unfold massFraction
   constructor
   · intro h
     rw [Rat.lt_div_iff (by grind : (0:Rat) < M + m)] at h
@@ -96,7 +75,7 @@ theorem massFraction_gt_half_iff {M m : Rat}
 theorem massFraction_eq_half_iff {M m : Rat}
     (_hM : 0 < M) (_hm : 0 < m) :
     massFraction M m = 1 / 2 ↔ M = m := by
-  simp [massFraction]
+  unfold massFraction
   constructor
   · intro h
     have hsum : M + m ≠ 0 := by grind
@@ -108,40 +87,8 @@ theorem massFraction_eq_half_iff {M m : Rat}
 theorem offsetAt_gt_sectorAt_iff {M m v q : Rat}
     (hM : 0 < M) (hm : 0 < m) (hv : 0 < v)
     (hq0 : 0 ≤ q) (hq1 : q < 1) {n : Nat} (hn : 1 < n) :
-    offsetSectorAt M m v v q n < offsetAt M m v v q n
-      ↔ m < M := by
-  have hs : 0 < sepAt v v q n :=
-    sepAt_pos_of_equal_start hv hq0 hq1 hn
-  have hsum : M + m ≠ 0 := by grind
-  rw [offsetAt_eq hsum, offsetSectorAt_eq hsum]
-  constructor
-  · intro h
-    by_cases hc : m < M
-    · exact hc
-    · exfalso
-      have hpos : (0 : Rat) < M + m := by grind
-      have hfrac : massFraction M m ≤ m / (M + m) := by
-        simp [massFraction]
-        apply div_le_div_of_cross hpos hpos
-        have h1 : M * (M + m) ≤ m * (M + m) :=
-          Rat.mul_le_mul_of_nonneg_right (by grind) (by grind)
-        grind
-      have hmul := Rat.mul_le_mul_of_nonneg_right hfrac
-        (by grind : (0 : Rat) ≤ sepAt v v q n)
-      grind
-  · intro h
-    have hpos : (0 : Rat) < M + m := by grind
-    have hfrac : m / (M + m) < massFraction M m := by
-      simp [massFraction]
-      apply div_lt_div_of_cross_lt hpos hpos
-      have h1 : m * (M + m) < M * (M + m) :=
-        Rat.mul_lt_mul_of_pos_right h hpos
-      grind
-    exact Rat.mul_lt_mul_of_pos_right hfrac hs
-
-theorem no_drag_sepAt (v u : Rat) (n : Nat) :
-    sepAt v u 1 n = n * (v - u) :=
-  sepAt_no_drag v u n
+    offsetSectorAt M m v v q n < offsetAt M m v v q n ↔ m < M :=
+  offsetGas_gt_offsetSector_iff hM hm (sepAt_pos_of_equal_start hv hq0 hq1 hn)
 
 theorem no_drag_equal_speed (v : Rat) (n : Nat) :
     sepAt v v 1 n = 0 := by
@@ -155,11 +102,9 @@ theorem full_drag_sepAt {v u : Rat} (n : Nat) :
 theorem full_drag_gas_stopped (u : Rat) (n : Nat) :
     gasVel u 0 (n + 1) = 0 := by
   simp [gasVel]
-  have h : (0 : Rat) ^ (n + 1) = (0 : Rat) ^ n * 0 := by grind
-  rw [h]; grind
 
 theorem drag_stopping_distance_mono {u q₁ q₂ : Rat}
-    (hu : 0 < u) (h1 : q₁ < 1) (h2 : q₂ < 1)
+    (hu : 0 < u) (h2 : q₂ < 1)
     (hq : q₁ < q₂) :
     u / (1 - q₁) < u / (1 - q₂) := by
   apply div_lt_div_of_cross_lt (by grind) (by grind)
@@ -172,10 +117,10 @@ theorem powR_mono_base {q₁ q₂ : Rat} (hq : q₁ ≤ q₂)
   | 0 => by simp
   | n + 1 => by
     have ih := powR_mono_base hq hq0 n
-    have h1 : q₁ ^ (n + 1) = q₁ ^ n * q₁ := by grind
-    have h2 : q₂ ^ (n + 1) = q₂ ^ n * q₂ := by grind
+    have h1 := Rat.pow_succ q₁ n
+    have h2 := Rat.pow_succ q₂ n
     rw [h1, h2]
-    have hnn1 := powR_nonneg hq0 n
+    have hnn1 := Rat.pow_nonneg (n := n) hq0
     have hmul1 := Rat.mul_le_mul_of_nonneg_right ih
       (by grind : (0:Rat) ≤ q₂)
     have hmul2 := Rat.mul_le_mul_of_nonneg_left hq hnn1
@@ -227,7 +172,6 @@ theorem gas_stationary_sepAt {v : Rat} (q : Rat) (n : Nat) :
   rcases hq with h | h
   · rw [sepAt_closed h]
     simp
-    grind
   · rw [h, sepAt_no_drag]
     grind
 
@@ -287,7 +231,7 @@ theorem drag_regimes
   refine ⟨sepAt_no_drag v u n, equal_speed_no_drag_no_offset hM hm n,
     full_drag_gas_stopped u n,
     gasPos_le_limit (by grind) hq0 hq1 n,
-    fun q₂ hq hq₂ => drag_stopping_distance_mono hu hq1 hq₂ hq, ?_⟩
+    fun q₂ hq hq₂ => drag_stopping_distance_mono hu hq₂ hq, ?_⟩
   exact sepAt_anti_retention (by grind) hq0 (by grind) n
 
 /-- Main: speed regimes. Early separation sign is the
@@ -311,8 +255,20 @@ separation strictly increases every step, because the
 dragged gas speed falls below the sector speed and
 stays there. -/
 theorem eventual_separation_growth
-    {v u q : Rat} (hv : 0 < v) (hu : 0 ≤ u)
+    {v u q : Rat} (hv : 0 < v) (_hu : 0 ≤ u)
     (hq0 : 0 ≤ q) (hq1 : q < 1) :
     ∃ N : Nat, ∀ n : Nat, N ≤ n →
-      sepAt v u q n < sepAt v u q (n + 1) :=
-  sepAt_eventually_mono hv hu hq0 hq1
+      sepAt v u q n < sepAt v u q (n + 1) := by
+  obtain ⟨N, hN⟩ := eventually_atTop.1
+    ((gasVelocity_tendsto_zero hq0 hq1).eventually (eventually_lt_nhds hv))
+  refine ⟨N, fun n hn => ?_⟩
+  have hn' := hN n hn
+  change q ^ n * u < v at hn'
+  rw [sepAt_succ]
+  grind
+
+end
+
+end ClusterCollisionOffset
+
+end LeanPool
