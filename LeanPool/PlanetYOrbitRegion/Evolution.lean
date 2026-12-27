@@ -33,20 +33,30 @@ public section
 tilt retention, tilt precession rotation, and
 phase advance rotation. All declared inputs. -/
 structure Params where
+  /-- Target tilt of the forced plane. -/
   forced : Vec
+  /-- Factor multiplying the tilt deviation after precession. -/
   retention : Rat
+  /-- Cosine coefficient of the tilt precession rotation. -/
   tiltRotA : Rat
+  /-- Sine coefficient of the tilt precession rotation. -/
   tiltRotB : Rat
+  /-- Cosine coefficient of the orbital phase rotation. -/
   phaseRotA : Rat
+  /-- Sine coefficient of the orbital phase rotation. -/
   phaseRotB : Rat
 deriving DecidableEq
 
 /-- Orbit state: plane tilt, unit phase along the
 orbit, radius in AU, mass in Earth masses. -/
 structure State where
+  /-- Plane tilt in the declared tilt basis. -/
   tilt : Vec
+  /-- Orbital phase vector in the orbital-plane basis. -/
   phase : Vec
+  /-- Orbital radius in astronomical units. -/
   radius : Rat
+  /-- Planet mass in Earth masses. -/
   mass : Rat
 deriving DecidableEq
 
@@ -64,8 +74,11 @@ exact tilt, exact radius, exact mass. Phase is
 the only state component withheld, because phase
 is the component the warp record does not contain. -/
 structure Readout where
+  /-- Exact plane tilt supplied to the predictor. -/
   tilt : Vec
+  /-- Exact orbital radius in astronomical units. -/
   radius : Rat
+  /-- Exact planet mass in Earth masses. -/
   mass : Rat
 deriving DecidableEq
 

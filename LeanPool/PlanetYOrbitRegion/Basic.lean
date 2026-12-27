@@ -87,7 +87,9 @@ evaluated. -/
 
 /-- A rational two-vector. -/
 structure Vec where
+  /-- First coordinate in the chosen basis. -/
   x : Rat
+  /-- Second coordinate in the chosen basis. -/
   y : Rat
 deriving DecidableEq
 
