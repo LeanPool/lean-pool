@@ -25,9 +25,10 @@ Main declarations: `LeanPool.ClassicalEllipticFunctions.deriv_derivWeierstrassP`
   `LeanPool.ClassicalEllipticFunctions.eqOn_weierstrassP_of_periodic`,
   `LeanPool.ClassicalEllipticFunctions.G_recursion`,
   `LeanPool.ClassicalEllipticFunctions.G_mem_adjoin`,
+  `LeanPool.ClassicalEllipticFunctions.hasSum_weierstrassZeta_sub_inv`,
   `LeanPool.ClassicalEllipticFunctions.iteratedDeriv_weierstrassZeta_sub_inv`,
-  `LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add`,
-  `LeanPool.ClassicalEllipticFunctions.quasiPeriod_eq_tsum`,
+  `LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add_int_mul_add`,
+  `LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add_sub_eq_tsum`,
   `LeanPool.ClassicalEllipticFunctions.weierstrassSigma_add`,
   `LeanPool.ClassicalEllipticFunctions.jacobiTheta₁_transformation`,
   `LeanPool.ClassicalEllipticFunctions.jacobi_identity_odd_squares`,
@@ -46,8 +47,10 @@ MSC: 33E05, 11F11, 14H52
 Mathlib defines, for a lattice `L = ℤω₁ + ℤω₂` (`PeriodPair`), the Weierstrass function `℘`, its
 derivative, the Eisenstein sums `G n` and the invariants `g₂`, `g₃`, and proves
 `℘'² = 4℘³ − g₂℘ − g₃`; the `Chudnovsky` project of the pool adds the Weierstrass `ζ` and `σ`
-functions, `ζ' = −℘`, `σ'/σ = ζ`, the quasi-periods `η₁`, `η₂` and Legendre's relation. This
-project proves the classical identities that follow.
+functions, `ζ' = −℘`, `σ'/σ = ζ`, the quasi-periods `η₁`, `η₂` with `ζ(z + ω₁) = ζ(z) + η₁`,
+`ζ(z + ω₂) = ζ(z) + η₂`, and Legendre's relation. This project proves the classical identities
+that follow. It declares no `ζ` or `σ` function and no quasi-period map of its own: its
+statements about `ζ` and `σ` are about those of the `Chudnovsky` project.
 
 * `LeanPool.ClassicalEllipticFunctions.WeierstrassP`: `℘'' = 6℘² − g₂/2`, `℘''' = 12℘℘'`, the
   polynomials `P_n` of degree `n + 1` with `℘^{(2n)} = P_n(℘)` and `℘^{(2n+1)} = ℘'P_n'(℘)`, and
@@ -57,9 +60,12 @@ project proves the classical identities that follow.
   `(m + 4)(m − 1)(m + 6) G_{m+5} = 6 Σ_{i<m} (i + 2)(m + 1 − i) G_{i+3} G_{m+2−i}`, `G₈ = 3G₄²/7`,
   `G₁₀ = 5G₄G₆/11`, and `G_n ∈ ℚ[G₄, G₆]` for `n ≥ 3`;
 * `LeanPool.ClassicalEllipticFunctions.Zeta`: the Laurent expansion
-  `ζ(z) = 1/z − Σ_{k≥1} G_{2k+2} z^{2k+1}`, the quasi-period `η(l)` of every period, additive in
-  `l`, with `ζ(z + l) = ζ(z) + η(l)`, and `η(ω) = 3/ω − ω² Σ'_{a ≠ 0, ω} 1/(a²(a − ω))`;
-* `LeanPool.ClassicalEllipticFunctions.Sigma`: `σ(z + ω) = −e^{η(ω)(z + ω/2)} σ(z)` for every
+  `ζ(z) = 1/z − Σ_{k≥1} G_{2k+2} z^{2k+1}`, as a convergent series for `‖z‖ < r` when `r` is at
+  most the norm of every nonzero period, and the Taylor coefficients of `ζ(z) − 1/z` at `0`;
+  `ζ(z + mω₁ + nω₂) = ζ(z) + mη₁ + nη₂`, so that the quasi-period `η(l) = ζ(z + l) − ζ(z)` of a
+  period `l` does not depend on `z`, is additive in `l`, equals `2ζ(l/2)` when `l/2` is not a
+  period, and `η(ω) = 3/ω − ω² Σ'_{a ≠ 0, ω} 1/(a²(a − ω))`;
+* `LeanPool.ClassicalEllipticFunctions.Sigma`: `σ(z + ω) = −e^{2ζ(ω/2)(z + ω/2)} σ(z)` for every
   period `ω` with `ω/2` not a period;
 * `LeanPool.ClassicalEllipticFunctions.Theta`: Jacobi's odd theta function `θ₁(z | τ)`, its
   periodicity, zeros, sine series and cosine series of its derivative, Jacobi's imaginary

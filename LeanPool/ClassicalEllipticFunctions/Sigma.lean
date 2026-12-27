@@ -18,7 +18,8 @@ odd, vanishing exactly at the periods, with `σ'/σ = ζ`, is that of the `Chudn
 
 * `hasDerivAt_weierstrassSigma`: `σ' = ζσ` off the lattice;
 * `weierstrassSigma_add`: for a period `ω` with `ω/2` not a period,
-  `σ(z + ω) = −e^{η(ω)(z + ω/2)} σ(z)` for every `z`, where `η(ω) = 2ζ(ω/2)` is the quasi-period;
+  `σ(z + ω) = −e^{η(ω)(z + ω/2)} σ(z)` for every `z`, where `η(ω) = 2ζ(ω/2)` is the quasi-period
+  of `ω` (`weierstrassZeta_add_of_half_notMem`);
 * `weierstrassSigma_add_ω₁`, `weierstrassSigma_add_ω₂`, `weierstrassSigma_add_ω₁_add_ω₂`: the
   three cases `ω₁`, `ω₂`, `ω₁ + ω₂`, with `η₁`, `η₂` and `η₁ + η₂`.
 -/
@@ -44,11 +45,12 @@ theorem hasDerivAt_weierstrassSigma {z : ℂ} (hz : z ∉ L.lattice) :
   exact (L.differentiable_weierstrassSigma z).hasDerivAt
 
 /-- **The quasi-periodicity of `σ`.** For a period `ω` with `ω/2` not a period,
-`σ(z + ω) = −e^{η(ω)(z + ω/2)} σ(z)` for every `z`. -/
+`σ(z + ω) = −e^{η(ω)(z + ω/2)} σ(z)` for every `z`, where `η(ω) = 2ζ(ω/2)` is the quasi-period
+of `ω`. -/
 theorem weierstrassSigma_add {ω : ℂ} (hω : ω ∈ L.lattice) (h2 : ω / 2 ∉ L.lattice) (z : ℂ) :
     L.weierstrassSigma (z + ω) =
-      -exp (quasiPeriod L ω * (z + ω / 2)) * L.weierstrassSigma z := by
-  set η := quasiPeriod L ω with hη
+      -exp (2 * L.weierstrassZeta (ω / 2) * (z + ω / 2)) * L.weierstrassSigma z := by
+  set η := 2 * L.weierstrassZeta (ω / 2) with hη
   by_cases hz : z ∈ L.lattice
   · rw [(L.weierstrassSigma_eq_zero_iff _).2 hz,
       (L.weierstrassSigma_eq_zero_iff _).2 (add_mem hz hω), mul_zero]
@@ -64,7 +66,7 @@ theorem weierstrassSigma_add {ω : ℂ} (hω : ω ∈ L.lattice) (h2 : ω / 2 �
     have hC := hasDerivAt_weierstrassSigma L hw
     have := (hA.mul hB).div hC (weierstrassSigma_ne_zero L hw)
     refine this.congr_deriv ?_
-    have e := weierstrassZeta_add L hω hw
+    have e := weierstrassZeta_add_of_half_notMem L hω h2 hw
     rw [← hη] at e
     simp only [id, mul_one, Pi.mul_apply, Pi.neg_apply]
     rw [e]
@@ -89,19 +91,18 @@ theorem weierstrassSigma_add {ω : ℂ} (hω : ω ∈ L.lattice) (h2 : ω / 2 �
 
 /-- `σ(z + ω₁) = −e^{η₁(z + ω₁/2)} σ(z)`. -/
 theorem weierstrassSigma_add_ω₁ (z : ℂ) : L.weierstrassSigma (z + L.ω₁) =
-    -exp (L.eta₁ * (z + L.ω₁ / 2)) * L.weierstrassSigma z := by
-  rw [weierstrassSigma_add L L.ω₁_mem_lattice L.ω₁_div_two_notMem_lattice, quasiPeriod_ω₁]
+    -exp (L.eta₁ * (z + L.ω₁ / 2)) * L.weierstrassSigma z :=
+  weierstrassSigma_add L L.ω₁_mem_lattice L.ω₁_div_two_notMem_lattice z
 
 /-- `σ(z + ω₂) = −e^{η₂(z + ω₂/2)} σ(z)`. -/
 theorem weierstrassSigma_add_ω₂ (z : ℂ) : L.weierstrassSigma (z + L.ω₂) =
-    -exp (L.eta₂ * (z + L.ω₂ / 2)) * L.weierstrassSigma z := by
-  rw [weierstrassSigma_add L L.ω₂_mem_lattice L.ω₂_div_two_notMem_lattice, quasiPeriod_ω₂]
+    -exp (L.eta₂ * (z + L.ω₂ / 2)) * L.weierstrassSigma z :=
+  weierstrassSigma_add L L.ω₂_mem_lattice L.ω₂_div_two_notMem_lattice z
 
 /-- `σ(z + ω₁ + ω₂) = −e^{(η₁ + η₂)(z + (ω₁ + ω₂)/2)} σ(z)`. -/
 theorem weierstrassSigma_add_ω₁_add_ω₂ (z : ℂ) : L.weierstrassSigma (z + (L.ω₁ + L.ω₂)) =
     -exp ((L.eta₁ + L.eta₂) * (z + (L.ω₁ + L.ω₂) / 2)) * L.weierstrassSigma z := by
   rw [weierstrassSigma_add L (add_mem L.ω₁_mem_lattice L.ω₂_mem_lattice)
-    (add_div_two_notMem_lattice L),
-    quasiPeriod_add L L.ω₁_mem_lattice L.ω₂_mem_lattice, quasiPeriod_ω₁, quasiPeriod_ω₂]
+    L.add_div_two_notMem_lattice, two_mul_weierstrassZeta_add_div_two]
 
 end LeanPool.ClassicalEllipticFunctions

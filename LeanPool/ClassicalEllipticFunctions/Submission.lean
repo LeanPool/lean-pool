@@ -47,27 +47,34 @@ public theorem problem_G_mem_adjoin :
     ∀ (L : PeriodPair) {n : ℕ}, 3 ≤ n → L.G n ∈ Algebra.adjoin ℚ ({L.G 4, L.G 6} : Set ℂ) :=
   _root_.LeanPool.ClassicalEllipticFunctions.G_mem_adjoin
 
+public theorem problem_hasSum_weierstrassZeta_sub_inv :
+    ∀ (L : PeriodPair) {r : ℝ}, (∀ l ∈ L.lattice, l ≠ 0 → r ≤ ‖l‖) → ∀ {z : ℂ}, ‖z‖ < r →
+      HasSum (fun k : ℕ => -(L.G (2 * k + 4) * z ^ (2 * k + 3)))
+        (L.weierstrassZeta z - 1 / z) :=
+  _root_.LeanPool.ClassicalEllipticFunctions.hasSum_weierstrassZeta_sub_inv
+
 public theorem problem_iteratedDeriv_weierstrassZeta_sub_inv :
     ∀ (L : PeriodPair) {n : ℕ}, n ≠ 0 →
       iteratedDeriv (n + 1) (fun u => L.weierstrassZeta u - 1 / u) 0 =
         -((n + 1)! * L.G (n + 2)) :=
   _root_.LeanPool.ClassicalEllipticFunctions.iteratedDeriv_weierstrassZeta_sub_inv
 
-public theorem problem_weierstrassZeta_add :
-    ∀ (L : PeriodPair) {l : ℂ}, l ∈ L.lattice → ∀ {z : ℂ}, z ∉ L.lattice →
-      L.weierstrassZeta (z + l) = L.weierstrassZeta z + quasiPeriod L l :=
-  _root_.LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add
+public theorem problem_weierstrassZeta_add_int_mul_add :
+    ∀ (L : PeriodPair) (m n : ℤ) {z : ℂ}, z ∉ L.lattice →
+      L.weierstrassZeta (z + (m * L.ω₁ + n * L.ω₂)) =
+        L.weierstrassZeta z + (m * L.eta₁ + n * L.eta₂) :=
+  _root_.LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add_int_mul_add
 
-public theorem problem_quasiPeriod_eq_tsum :
-    ∀ (L : PeriodPair) {ω : ℂ}, ω ∈ L.lattice → ω ≠ 0 →
-      quasiPeriod L ω = 3 / ω - ω ^ 2 * ∑' l : L.lattice,
+public theorem problem_weierstrassZeta_add_sub_eq_tsum :
+    ∀ (L : PeriodPair) {ω : ℂ}, ω ∈ L.lattice → ω ≠ 0 → ∀ {z : ℂ}, z ∉ L.lattice →
+      L.weierstrassZeta (z + ω) - L.weierstrassZeta z = 3 / ω - ω ^ 2 * ∑' l : L.lattice,
         if l.val = 0 ∨ l.val = ω then 0 else 1 / ((l : ℂ) ^ 2 * (l - ω)) :=
-  _root_.LeanPool.ClassicalEllipticFunctions.quasiPeriod_eq_tsum
+  _root_.LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add_sub_eq_tsum
 
 public theorem problem_weierstrassSigma_add :
     ∀ (L : PeriodPair) {ω : ℂ}, ω ∈ L.lattice → ω / 2 ∉ L.lattice → ∀ (z : ℂ),
       L.weierstrassSigma (z + ω) =
-        -exp (quasiPeriod L ω * (z + ω / 2)) * L.weierstrassSigma z :=
+        -exp (2 * L.weierstrassZeta (ω / 2) * (z + ω / 2)) * L.weierstrassSigma z :=
   _root_.LeanPool.ClassicalEllipticFunctions.weierstrassSigma_add
 
 public theorem problem_jacobiTheta₁_transformation :

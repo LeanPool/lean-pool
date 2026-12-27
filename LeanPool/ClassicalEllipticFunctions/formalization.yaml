@@ -9,10 +9,12 @@ project:
     order 2n + 1 is ℘'P_n'(℘), and it is the only doubly periodic function holomorphic
     off L with ℘(z) − 1/z² → 0 at 0. Comparing Laurent coefficients in the differential
     equation gives the recursion between the Eisenstein sums, G₈ = 3G₄²/7, G₁₀ = 5G₄G₆/11,
-    and G_n ∈ ℚ[G₄, G₆] for n ≥ 3. The Weierstrass ζ function has the expansion 1/z
-    − Σ G_{2k+2} z^{2k+1}, each period l has a quasi-period η(l), additive in l, with
-    ζ(z + l) = ζ(z) + η(l) and η(ω) = 3/ω − ω² Σ' 1/(a²(a − ω)), and σ(z + ω) = −exp(η(ω)(z
-    + ω/2)) σ(z) when ω/2 is not a period. Jacobi's odd theta function θ₁(z | τ) is
+    and G_n ∈ ℚ[G₄, G₆] for n ≥ 3. For the Weierstrass ζ and σ functions of the Chudnovsky
+    project, ζ(z) = 1/z − Σ_{k≥1} G_{2k+2} z^{2k+1} for ‖z‖ less than the norm of every nonzero
+    period, ζ(z + mω₁ + nω₂) = ζ(z) + mη₁ + nη₂, so that the quasi-period η(l) = ζ(z + l) −
+    ζ(z) of a period l does not depend on z, is additive in l, equals 2ζ(l/2) when l/2 is not
+    a period, and η(ω) = 3/ω − ω² Σ' 1/(a²(a − ω)); and σ(z + ω) = −exp(2ζ(ω/2)(z + ω/2)) σ(z)
+    when ω/2 is not a period. Jacobi's odd theta function θ₁(z | τ) is
     odd, quasi-periodic, vanishes on ℤ + ℤτ, has a sine series, and satisfies Jacobi's
     imaginary transformation and the heat equation, as does jacobiTheta₂; differentiating
     the transformation at 0 gives Σ (−1)ⁿ(2n + 1)exp(−π(n + ½)²T) = T^(−3/2) Σ (−1)ⁿ(2n
@@ -56,8 +58,9 @@ related_formalizations:
 - name: Lean Pool, Chudnovsky
   id: https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/chudnovsky.yaml
   relationship: builds-on
-  note: Supplies the Weierstrass ζ and σ functions, ζ' = −℘, σ'/σ = ζ and the quasi-periods η₁,
-    η₂ used here.
+  note: Supplies the Weierstrass ζ and σ functions, ζ' = −℘, σ'/σ = ζ, the quasi-periods η₁, η₂
+    and the quasi-periodicity of ζ in ω₁ and ω₂, from which this project derives that in every
+    period.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -67,9 +70,10 @@ status:
   - declaration: LeanPool.ClassicalEllipticFunctions.eqOn_weierstrassP_of_periodic
   - declaration: LeanPool.ClassicalEllipticFunctions.G_recursion
   - declaration: LeanPool.ClassicalEllipticFunctions.G_mem_adjoin
+  - declaration: LeanPool.ClassicalEllipticFunctions.hasSum_weierstrassZeta_sub_inv
   - declaration: LeanPool.ClassicalEllipticFunctions.iteratedDeriv_weierstrassZeta_sub_inv
-  - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add
-  - declaration: LeanPool.ClassicalEllipticFunctions.quasiPeriod_eq_tsum
+  - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add_int_mul_add
+  - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add_sub_eq_tsum
   - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassSigma_add
   - declaration: LeanPool.ClassicalEllipticFunctions.jacobiTheta₁_transformation
   - declaration: LeanPool.ClassicalEllipticFunctions.jacobi_identity_odd_squares
@@ -82,7 +86,9 @@ status:
   - declaration: LeanPool.ClassicalEllipticFunctions.leadingCoeff_derivPoly
   - declaration: LeanPool.ClassicalEllipticFunctions.G_eight
   - declaration: LeanPool.ClassicalEllipticFunctions.G_ten
-  - declaration: LeanPool.ClassicalEllipticFunctions.quasiPeriod_add
+  - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add_sub_eq_add_sub
+  - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add_add_sub
+  - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassZeta_add_of_half_notMem
   - declaration: LeanPool.ClassicalEllipticFunctions.weierstrassZeta_half_periods_sum
   - declaration: LeanPool.ClassicalEllipticFunctions.jacobiTheta₁_add_mul_τ
   - declaration: LeanPool.ClassicalEllipticFunctions.hasSum_jacobiTheta₁_sin
