@@ -17,7 +17,7 @@ public import LeanPool.TriangularHankelCompanion.Regimes
 # Hankel determinants and geometric perturbations of two-state rational transfers
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/dc523ae9720e0567eff9f1dbb0427a4f3d893af1/LeanPool/TriangularHankelCompanion
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle, Kai
 Status: verified
 Main declarations: `LeanPool.TriangularHankelCompanion.moment_recurrence`,
   `LeanPool.TriangularHankelCompanion.hankel2_evolution`,
