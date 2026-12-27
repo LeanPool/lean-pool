@@ -72,7 +72,8 @@ private theorem notMem_support_zero_of_ne_one {b : Series K}
   intro h0
   obtain ⟨y, hy, hy0⟩ := (b : K⟦ℝ⟧).isPWO_support.exists_gt_of_isSuccLimit_orderType
     (by rwa [← supportOrderType_eq_setOrderType]) h0
-  exact absurd ((HahnSeries.mem_nonpositiveSubring (Γ := ℝ) (R := K)).mp b.2 hy) (not_le.mpr hy0)
+  exact absurd ((HahnSeries.mem_nonpositiveSubring
+    (Γ := ℝ) (R := K)).mp b.property hy) (not_le.mpr hy0)
 
 /-- A representative modulo `J + K` of a series outside `J` whose order type is additively
 principal has at least that order type. Above one the order type is a limit, so the support has no
@@ -84,7 +85,7 @@ private theorem supportOrderType_le_of_sub_mem_nearConstantSubgroup {b c : Serie
     (hbc : b - c ∈ nearConstantSubgroup K) (hc : c ≠ 0) :
     (b : K⟦ℝ⟧).supportOrderType ≤ (c : K⟦ℝ⟧).supportOrderType := by
   have hbsupp : (b : K⟦ℝ⟧).support ⊆ Set.Iic (0 : ℝ) :=
-    (HahnSeries.mem_nonpositiveSubring (Γ := ℝ) (R := K)).mp b.2
+    (HahnSeries.mem_nonpositiveSubring (Γ := ℝ) (R := K)).mp b.property
   rcases eq_or_ne (b : K⟦ℝ⟧).supportOrderType 1 with h1 | h1
   · rw [h1]
     refine Order.one_le_iff_ne_zero.mpr fun h0 ↦ hc ?_

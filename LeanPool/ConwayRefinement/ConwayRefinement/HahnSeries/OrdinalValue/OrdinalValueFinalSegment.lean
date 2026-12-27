@@ -204,11 +204,11 @@ theorem ordinalValue_translatedTruncation_le_orderType_of_isRelUpperSet_supportB
       fun _ hx ↦ (hshifted hx).1.1
   let : WellFoundedLT C := hCPWO.isWF
   let : WellFoundedLT shifted := hshiftedPWO.isWF
-  let f : C → shifted := fun x ↦ ⟨-γ + x.1, x.1, x.2, rfl⟩
+  let f : C → shifted := fun x ↦ ⟨-γ + x.val, x.val, x.property, rfl⟩
   have hf : StrictMono f := by
     intro x y hxy
-    change x.1 < y.1 at hxy
-    change -γ + x.1 < -γ + y.1
+    change x.val < y.val at hxy
+    change -γ + x.val < -γ + y.val
     linarith
   have hsurjective : Function.Surjective f := by
     rintro ⟨_, x, hxC, rfl⟩

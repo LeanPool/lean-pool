@@ -114,8 +114,8 @@ private theorem partial_product_truncation_bound (b c : HahnSeries G R)
     ∀ᶠ γ in 𝓝[<] (0 : G), ∀ t : NatOrdinal.{u}, t < NatOrdinal.of B.val →
       t * V (T (b ^ (m + 1) * c), γ) <
         NatOrdinal.of B.val ^ (m + 1) * NatOrdinal.of B.residualFactor * NatOrdinal.of C.val := by
-  have hb0 : b.cantorBendixsonValue ≠ 0 := by rw [hB]; exact B.2.1.ne_zero
-  have hc0 : c.cantorBendixsonValue ≠ 0 := by rw [hC]; exact C.2.1.ne_zero
+  have hb0 : b.cantorBendixsonValue ≠ 0 := by rw [hB]; exact B.property.1.ne_zero
+  have hc0 : c.cantorBendixsonValue ≠ 0 := by rw [hC]; exact C.property.1.ne_zero
   filter_upwards [hP,
     (b.eventually_value_translated_truncLE_lt hb0).filter_mono nhdsWithin_le_nhds,
     (c.eventually_value_translated_truncLE_lt hc0).filter_mono nhdsWithin_le_nhds,
@@ -127,8 +127,8 @@ private theorem partial_product_truncation_bound (b c : HahnSeries G R)
   let v := NatOrdinal.of B.val
   let w := NatOrdinal.of C.val
   let r := NatOrdinal.of B.residualFactor
-  have hv : 0 < v := pos_iff_ne_zero.mpr B.2.1.ne_zero
-  have hw : 0 < w := pos_iff_ne_zero.mpr C.2.1.ne_zero
+  have hv : 0 < v := pos_iff_ne_zero.mpr B.property.1.ne_zero
+  have hw : 0 < w := pos_iff_ne_zero.mpr C.property.1.ne_zero
   have hr : 0 < r := pos_iff_ne_zero.mpr B.residualFactor_isAdditivelyPrincipal.ne_zero
   have hpows (n : ℕ) : (b ^ n).support ⊆ Iic (0 : G) :=
     (nonpositiveSubring G R).pow_mem hb n
@@ -194,7 +194,7 @@ theorem eventually_cantorBendixsonValue_leibnizPowerRemainder_lt (b c : HahnSeri
       using b.eventually_cantorBendixsonValue_leibnizRemainder_lt c hb hc B C hB hC hp
   | succ m ih =>
     have hQ := partial_product_truncation_bound b c hb hc B C hB hC hp m ih
-    have hb0 : b.cantorBendixsonValue ≠ 0 := by rw [hB]; exact B.2.1.ne_zero
+    have hb0 : b.cantorBendixsonValue ≠ 0 := by rw [hB]; exact B.property.1.ne_zero
     have hcut := (b.eventually_value_translated_truncLE_lt hb0).filter_mono
       (nhdsWithin_le_nhds (s := Iio (0 : G)))
     obtain ⟨η, hη, hηall⟩ := eventually_nhdsLT_iff_exists.mp (hQ.and (ih.and hcut))
@@ -204,8 +204,8 @@ theorem eventually_cantorBendixsonValue_leibnizPowerRemainder_lt (b c : HahnSeri
     let v := NatOrdinal.of B.val
     let w := NatOrdinal.of C.val
     let r := NatOrdinal.of B.residualFactor
-    have hv : 0 < v := pos_iff_ne_zero.mpr B.2.1.ne_zero
-    have hw : 0 < w := pos_iff_ne_zero.mpr C.2.1.ne_zero
+    have hv : 0 < v := pos_iff_ne_zero.mpr B.property.1.ne_zero
+    have hw : 0 < w := pos_iff_ne_zero.mpr C.property.1.ne_zero
     have hr : 0 < r := pos_iff_ne_zero.mpr B.residualFactor_isAdditivelyPrincipal.ne_zero
     have hbound : 0 < v ^ (m + 1) * r * w := mul_pos (mul_pos (pow_pos hv _) hr) hw
     filter_upwards [Ioo_mem_nhdsLT hη] with γ hγ

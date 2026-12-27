@@ -305,13 +305,13 @@ abbrev OmnificInteger := ↥(omnificIntegers : Subring Surreal.{u})
 @[simp]
 theorem IsOmnificInteger.natCast (n : ℕ) :
     IsOmnificInteger (n : Surreal.{u}) :=
-  mem_omnificIntegers.mp (n : OmnificInteger.{u}).2
+  mem_omnificIntegers.mp (n : OmnificInteger.{u}).property
 
 /-- Every integer is an omnific integer. -/
 @[simp]
 theorem IsOmnificInteger.intCast (n : ℤ) :
     IsOmnificInteger (n : Surreal.{u}) :=
-  mem_omnificIntegers.mp (n : OmnificInteger.{u}).2
+  mem_omnificIntegers.mp (n : OmnificInteger.{u}).property
 
 /-- The surreal number `2⁻¹` is not an omnific integer. -/
 theorem two_inv_not_mem_omnificIntegers :

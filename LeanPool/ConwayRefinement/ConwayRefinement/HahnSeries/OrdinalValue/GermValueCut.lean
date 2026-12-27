@@ -43,9 +43,9 @@ variable {K : Type v} [Field K]
 theorem exists_ordinalValue_translatedTruncation_le (b : SeriesWithOrdinalValueAboveOne K) :
     ∃ η < (0 : ℝ), ∀ γ : ℝ, η < γ → γ < 0 →
       ∃ α < b.principalValue.val,
-        (ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ)).val ≤ b.residualValue.val * α := by
+        (ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ)).val ≤ b.residualValue.val * α := by
   obtain ⟨η, hη, hstable⟩ :=
-    exists_forall_later_negativeSupportTail_orderType_eq_ordinalValue b.1 b.2
+    exists_forall_later_negativeSupportTail_orderType_eq_ordinalValue b.val b.property
   obtain ⟨η', hηη', hη'0⟩ := exists_between hη
   have hone : (1 : Ordinal) < b.principalValue.val := by
     simpa using NatOrdinal.val.lt_iff_lt.mpr b.one_lt_principalValue
@@ -54,34 +54,34 @@ theorem exists_ordinalValue_translatedTruncation_le (b : SeriesWithOrdinalValueA
     intro h
     exact b.residualValue_ne_zero (NatOrdinal.val.injective (by simpa using h))
   refine ⟨η', hη'0, fun γ hη'γ hγ ↦ ?_⟩
-  by_cases hne : ((b.1 : K⟦ℝ⟧).support ∩ Set.Ioo η' γ).Nonempty
-  · set C := (b.1 : K⟦ℝ⟧).support ∩ Set.Ioo η' γ with hCdef
-    have hC : IsRelUpperSet C (· ∈ (b.1 : K⟦ℝ⟧).support ∩ Set.Iio γ) := by
+  by_cases hne : ((b.val : K⟦ℝ⟧).support ∩ Set.Ioo η' γ).Nonempty
+  · set C := (b.val : K⟦ℝ⟧).support ∩ Set.Ioo η' γ with hCdef
+    have hC : IsRelUpperSet C (· ∈ (b.val : K⟦ℝ⟧).support ∩ Set.Iio γ) := by
       rintro a ⟨haSupport, haLow, haHigh⟩
       refine ⟨⟨haSupport, haHigh⟩, ?_⟩
       rintro d had ⟨hdSupport, hdHigh⟩
       exact ⟨hdSupport, lt_of_lt_of_le haLow had, hdHigh⟩
     have hbound :=
       ordinalValue_translatedTruncation_le_orderType_of_isRelUpperSet_supportBelow
-        (b.1 : K⟦ℝ⟧) γ hC hne
+        (b.val : K⟦ℝ⟧) γ hC hne
     have htailLUB :=
-      isLUB_negativeSupportTail_zero_of_one_lt_ordinalValue b.1 b.2 hη'0
+      isLUB_negativeSupportTail_zero_of_one_lt_ordinalValue b.val b.property hη'0
     obtain ⟨x, hxTail, hγx, _⟩ := htailLUB.exists_between hγ
-    have htailPWO : (negativeSupportTail b.1 η').IsPWO :=
-      (b.1 : K⟦ℝ⟧).isPWO_support.mono (negativeSupportTail_subset_support b.1 η')
-    have hsub : C ⊆ negativeSupportTail b.1 η' ∩ Set.Iio x := by
+    have htailPWO : (negativeSupportTail b.val η').IsPWO :=
+      (b.val : K⟦ℝ⟧).isPWO_support.mono (negativeSupportTail_subset_support b.val η')
+    have hsub : C ⊆ negativeSupportTail b.val η' ∩ Set.Iio x := by
       rintro y ⟨hySupport, hyLow, hyHigh⟩
       exact ⟨mem_negativeSupportTail_iff.mpr ⟨hySupport, hyLow, hyHigh.trans hγ⟩,
         hyHigh.trans hγx⟩
-    have hlt : ((b.1 : K⟦ℝ⟧).isPWO_support.mono fun _ hx ↦ (hC hx).1.1).orderType <
-        (ordinalValue b.1).val := by
+    have hlt : ((b.val : K⟦ℝ⟧).isPWO_support.mono fun _ hx ↦ (hC hx).1.1).orderType <
+        (ordinalValue b.val).val := by
       calc
-        ((b.1 : K⟦ℝ⟧).isPWO_support.mono fun _ hx ↦ (hC hx).1.1).orderType
-            ≤ (htailPWO.mono (s := negativeSupportTail b.1 η' ∩ Set.Iio x)
+        ((b.val : K⟦ℝ⟧).isPWO_support.mono fun _ hx ↦ (hC hx).1.1).orderType
+            ≤ (htailPWO.mono (s := negativeSupportTail b.val η' ∩ Set.Iio x)
               Set.inter_subset_left).orderType :=
           Set.IsPWO.orderType_mono _ _ hsub
         _ < htailPWO.orderType := htailPWO.orderType_inter_Iio_lt hxTail
-        _ = (ordinalValue b.1).val := hstable η' hηη' hη'0
+        _ = (ordinalValue b.val).val := hstable η' hηη' hη'0
     rw [← b.residualValue_val_mul_principalValue_val] at hlt
     obtain ⟨α, hα, hαlt⟩ :=
       (Ordinal.lt_mul_iff_of_isSuccLimit
@@ -90,9 +90,9 @@ theorem exists_ordinalValue_translatedTruncation_le (b : SeriesWithOrdinalValueA
   · refine ⟨1, hone, ?_⟩
     rw [mul_one]
     rw [Set.not_nonempty_iff_eq_empty] at hne
-    have hmem : translatedTruncation (b.1 : K⟦ℝ⟧) γ ∈ nearConstantSubgroup K := by
+    have hmem : translatedTruncation (b.val : K⟦ℝ⟧) γ ∈ nearConstantSubgroup K := by
       refine mem_nearConstantSubgroup_iff_exists_germ_eq_constant.mpr
-        ⟨(b.1 : K⟦ℝ⟧).coeff γ, ?_⟩
+        ⟨(b.val : K⟦ℝ⟧).coeff γ, ?_⟩
       refine toGerm_eq_toGerm_iff_exists_coeff_eq.mpr
         ⟨η' - γ, by linarith, fun δ hδlow hδ0 ↦ ?_⟩
       rw [coeff_translatedTruncation, ite_eq_left hδ0, HahnSeries.Nonpositive.coe_C]
@@ -100,11 +100,11 @@ theorem exists_ordinalValue_translatedTruncation_le (b : SeriesWithOrdinalValueA
       · simp
       · rw [HahnSeries.C_apply, HahnSeries.coeff_single_of_ne (by linarith : δ ≠ (0 : ℝ))]
         by_contra hcoeff
-        have hmemSupport : γ + δ ∈ (b.1 : K⟦ℝ⟧).support ∩ Set.Ioo η' γ :=
+        have hmemSupport : γ + δ ∈ (b.val : K⟦ℝ⟧).support ∩ Set.Ioo η' γ :=
           ⟨(HahnSeries.mem_support _ _).mpr hcoeff, by linarith, by linarith⟩
         rw [hne] at hmemSupport
         exact hmemSupport
-    have hle : ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ) ≤ 1 :=
+    have hle : ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ) ≤ 1 :=
       le_of_not_gt fun h ↦ (one_lt_ordinalValue_iff.mp h) hmem
     exact (NatOrdinal.val.monotone hle).trans hρ
 

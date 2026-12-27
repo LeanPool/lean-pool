@@ -99,7 +99,7 @@ theorem coe_rvEquivHomogeneous_rv_eq_residueRingHom_finiteSupportResidueEquiv
       rw [hvalue, hxcoe]
       apply HahnSeries.degree_eq_zero.mpr
       refine ⟨?_,
-        (mem_finiteSupportSubring_iff (b : Nonpositive ℝ K)).mp b.2⟩
+        (mem_finiteSupportSubring_iff (b : Nonpositive ℝ K)).mp b.property⟩
       simpa using hb
   have hdiagram :=
     w.coe_rvEquivHomogeneous_rv_eq_residueRingHom_residueMap x hxvalue

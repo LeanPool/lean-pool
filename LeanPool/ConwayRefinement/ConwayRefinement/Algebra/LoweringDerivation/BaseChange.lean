@@ -146,7 +146,7 @@ theorem gradeZeroScalars_baseChange (h0 : GradeZeroScalars 𝒜) :
   obtain ⟨x', rfl⟩ := hx
   induction x' using TensorProduct.inductionOn with
   | tmul e a =>
-    obtain ⟨k, hk⟩ := h0 a a.2
+    obtain ⟨k, hk⟩ := h0 a a.property
     refine ⟨k • e, ?_⟩
     rw [LinearMap.baseChange_tmul, Submodule.subtype_apply, hk,
       Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_eq_smul_one,
@@ -191,7 +191,7 @@ theorem baseChange_induction {α : NatOrdinal} (P : Submodule E (FunAtZeroMinus 
   induction x' using TensorProduct.inductionOn with
   | tmul e a =>
     rw [LinearMap.baseChange_tmul, Submodule.subtype_apply]
-    exact h e a a.2
+    exact h e a a.property
   | add x y hx hy =>
     rw [map_add, map_add]
     exact P.add_mem hx hy
@@ -218,13 +218,13 @@ below (Lean `𝒜 (α.removeNat 1)`). -/
 def derivLinearAt {α : NatOrdinal} (hα : 0 < α.constantCoeff) :
     𝒜 α →ₗ[K] FunAtZeroMinus (𝒜 (α.removeNat 1)) :=
   (funAtZeroMinusSubmoduleEquiv (𝒜 (α.removeNat 1))).symm.toLinearMap.comp
-    ((Δ.comp (𝒜 α).subtype).codRestrict _ fun a ↦ hΔ.mem_lower hα a.2)
+    ((Δ.comp (𝒜 α).subtype).codRestrict _ fun a ↦ hΔ.mem_lower hα a.property)
 
 omit [GradedAlgebra 𝒜] in
 theorem funAtZeroMinusSubmoduleMap_derivLinearAt {α : NatOrdinal} (hα : 0 < α.constantCoeff)
     (a : 𝒜 α) :
     funAtZeroMinusSubmoduleMap _ (hΔ.derivLinearAt hα a) = Δ a := by
-  rw [derivLinearAt, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [derivLinearAt, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     ← coe_funAtZeroMinusSubmoduleEquiv_apply, LinearEquiv.apply_symm_apply]
   rfl
 
@@ -233,7 +233,7 @@ theorem derivLinearAt_injective {α : NatOrdinal} (hα : 0 < α.constantCoeff) :
     Function.Injective (hΔ.derivLinearAt hα) := by
   intro a a' h
   apply Subtype.ext
-  refine sub_eq_zero.mp (hΔ.injective hα ((𝒜 α).sub_mem a.2 a'.2) ?_)
+  refine sub_eq_zero.mp (hΔ.injective hα ((𝒜 α).sub_mem a.property a'.property) ?_)
   rw [map_sub, ← hΔ.funAtZeroMinusSubmoduleMap_derivLinearAt hα,
     ← hΔ.funAtZeroMinusSubmoduleMap_derivLinearAt hα,
     h, sub_self]
@@ -317,13 +317,13 @@ theorem fibreIdeal_baseChange :
           rw [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.tmul_mul_tmul,
             mul_one, one_mul]]
       exact Ideal.mul_mem_left _ _ (Ideal.mem_map_of_mem _
-        (Ideal.subset_span ((mem_idealGEGenerators_iff 𝒜 1 _).mpr ⟨e, hje, a.2⟩)))
+        (Ideal.subset_span ((mem_idealGEGenerators_iff 𝒜 1 _).mpr ⟨e, hje, a.property⟩)))
     | add x y hx hy => rw [map_add]; exact add_mem hx hy
   · intro a ha
     obtain ⟨e, hje, hae⟩ := (mem_idealGEGenerators_iff 𝒜 1 a).mp ha
     refine Ideal.subset_span ((mem_idealGEGenerators_iff _ 1 _).mpr ⟨e, hje, ?_⟩)
-    rw [Algebra.TensorProduct.includeRight_apply]
-    exact Submodule.tmul_mem_baseChange_of_mem 1 hae
+    change (1 : E) ⊗ₜ[K] a ∈ baseChangeGrading E 𝒜 e
+    exact Submodule.tmul_mem_baseChange_of_mem (1 : E) hae
 
 /-- `(E ⊗_K A)/I = E ⊗_K (A/I)`: the quotient of the base change is the base change of the
 quotient. -/

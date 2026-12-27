@@ -141,8 +141,8 @@ theorem homogeneousMk_aeval_of_isWeightedHomogeneous {G : MvPolynomial σ L} {d 
   conv_rhs => rw [as_sum G]
   rw [_root_.map_sum, ← Finset.sum_attach G.support fun e ↦ Φ (monomial e (G.coeff e))]
   refine Finset.sum_congr rfl fun e _ ↦ ?_
-  rw [ν.homogeneousMk_eq_initialForm_of_degree_eq _ (hdeg e.1 e.2)]
-  exact H.initialForm_aeval_monomial e.1 (G.coeff e.1)
+  rw [ν.homogeneousMk_eq_initialForm_of_degree_eq _ (hdeg e.val e.property)]
+  exact H.initialForm_aeval_monomial e.val (G.coeff e.val)
 
 variable [OrderBot M]
 

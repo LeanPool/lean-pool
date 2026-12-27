@@ -115,7 +115,7 @@ theorem completeSpace_tailQuotient
     ⟨equivShrink T (Classical.arbitrary T)⟩
   exact completeSpace_quotient (FiniteArchimedeanClass.tailKernel T)
     (fun i : Shrink.{u} T ↦
-      (FiniteArchimedeanClass.positiveRepresentative ((equivShrink T).symm i).1 : Surreal))
+      (FiniteArchimedeanClass.positiveRepresentative ((equivShrink T).symm i).val : Surreal))
     (fun i ↦ FiniteArchimedeanClass.quotient_positiveRepresentative_pos hT
       ((equivShrink T).symm i))
     (fun _ hx ↦ by

@@ -191,7 +191,7 @@ theorem degreeOf_eq_one
         (τ := τ) hτα'
     rw [← hΘdef] at hmem
     have hempty : IsEmpty {j : ι // j ∈ S.F.vars ∧ wt S.B₀ < wt j} :=
-      ⟨fun j ↦ absurd j.2.2 (not_lt.mpr (S.max j.1 j.2.1))⟩
+      ⟨fun j ↦ absurd j.property.2 (not_lt.mpr (S.max j.val j.property.1))⟩
     rwa [Set.range_eq_empty, Ideal.span_empty, Ideal.mem_bot] at hmem
   have hbound : τ < h + 0 := by simpa only [add_zero] using hτh
   have hh0 : h ≠ 0 := ne_of_gt (zero_le.trans_lt hτh)

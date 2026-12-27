@@ -56,7 +56,7 @@ def TCardSuppLTIntegerPartRingHom
     · rw [show (tx : R⟦G⟧).coeff 0 = (xNP : R⟦G⟧).coeff 0 by
         exact coeff_T_of_mem c xNP (zero_mem _)]
       rw [CardSuppLTTruncationIntegerPart.coe_toNonpositiveRingHom]
-      exact (mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.2 |>.2
+      exact (mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.property |>.2
   map_one' := by
     apply Subtype.ext
     apply Subtype.ext
@@ -233,7 +233,7 @@ theorem dvd_iff_dvd_TCardSuppLTIntegerPart_of_fixed
       ⟨⟨qRaw, hqCard⟩, by
         rw [mem_cardSuppLTTruncationIntegerPart]
         exact ⟨support_subset (q : Nonpositive G R),
-          (mem_truncationIntegerPart (Γ := G) (R := R)).mp q.2⟩⟩
+          (mem_truncationIntegerPart (Γ := G) (R := R)).mp q.property⟩⟩
     refine ⟨qBounded, ?_⟩
     apply Subtype.ext
     apply Subtype.ext
@@ -344,8 +344,8 @@ theorem isPrimal_leadingCardSuppLTFixedIntegerPartElement_iff
             (b₂ : cardSuppLTTruncationIntegerPart (G := G) (R := R) (κ := κ) Z)) by
             exact congrArg _ hprodSource]
       rw [map_mul, hz, mul_zero]
-    have hfix₁ := (mem_cardSuppLTFixedIntegerPartSubring_iff sigma Z _).mp b₁.2
-    have hfix₂ := (mem_cardSuppLTFixedIntegerPartSubring_iff sigma Z _).mp b₂.2
+    have hfix₁ := (mem_cardSuppLTFixedIntegerPartSubring_iff sigma Z _).mp b₁.property
+    have hfix₂ := (mem_cardSuppLTFixedIntegerPartSubring_iff sigma Z _).mp b₂.property
     have hiff₁ := dvd_iff_dvd_TCardSuppLTIntegerPart_of_fixed sigma Z b₁ hb₁Ne hfix₁ x
     have hiff₂ := dvd_iff_dvd_TCardSuppLTIntegerPart_of_fixed sigma Z b₂ hb₂Ne hfix₂ y
     have hmap₁ := map_dvd (cardSuppLTFixedIntegerPartSubring (K := K) (κ := κ) sigma Z).subtype h₁
@@ -388,7 +388,7 @@ theorem isPrimal_leadingCardSuppLTFixedIntegerPartElement_iff
             (G := G) (R := R) (κ := κ) Z) := congrArg t h₁.choose_spec.symm
         _ = (x : cardSuppLTTruncationIntegerPart
             (G := G) (R := R) (κ := κ) Z) :=
-          (mem_cardSuppLTFixedIntegerPartSubring_iff_TCardSuppLT sigma Z _).mp x.2
+          (mem_cardSuppLTFixedIntegerPartSubring_iff_TCardSuppLT sigma Z _).mp x.property
         _ = b₁ * h₁.choose := h₁.choose_spec
     have hq₂Mem : t h₂.choose = h₂.choose := by
       apply mul_left_cancel₀ hb₂Ne
@@ -399,7 +399,7 @@ theorem isPrimal_leadingCardSuppLTFixedIntegerPartElement_iff
             (G := G) (R := R) (κ := κ) Z) := congrArg t h₂.choose_spec.symm
         _ = (y : cardSuppLTTruncationIntegerPart
             (G := G) (R := R) (κ := κ) Z) :=
-          (mem_cardSuppLTFixedIntegerPartSubring_iff_TCardSuppLT sigma Z _).mp y.2
+          (mem_cardSuppLTFixedIntegerPartSubring_iff_TCardSuppLT sigma Z _).mp y.property
         _ = b₂ * h₂.choose := h₂.choose_spec
     refine ⟨⟨b₁, (mem_cardSuppLTFixedIntegerPartSubring_iff_TCardSuppLT sigma Z _).mpr hb₁Mem⟩,
       ⟨b₂, (mem_cardSuppLTFixedIntegerPartSubring_iff_TCardSuppLT sigma Z _).mpr hb₂Mem⟩,

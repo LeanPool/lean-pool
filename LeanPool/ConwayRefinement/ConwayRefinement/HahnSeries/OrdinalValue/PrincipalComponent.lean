@@ -117,7 +117,7 @@ theorem exists_principalComponentMk (α : NatOrdinal) (x : PrincipalComponent K 
   induction x using QuotientAddGroup.induction_on with
   | H b =>
       have hb : ordinalValue (b : Series K) < ω^ (α + 1) :=
-        (mem_ordinalValueDegreeValuation_filtrationLE_iff (b : Series K) α).mp b.2
+        (mem_ordinalValueDegreeValuation_filtrationLE_iff (b : Series K) α).mp b.property
       refine ⟨b, hb, ?_⟩
       rw [show principalComponentMk α b hb =
           w.componentMk α ⟨(b : Series K), _⟩ from rfl,

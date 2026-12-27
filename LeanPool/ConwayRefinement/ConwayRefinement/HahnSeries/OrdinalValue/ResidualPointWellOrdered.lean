@@ -36,7 +36,7 @@ variable {K : Type v} [Field K]
 
 /-- Residual points lie in the closure of the support. -/
 theorem residualPointSet_subset_closure_support (b : SeriesWithOrdinalValueAboveOne K) :
-    residualPointSet b ⊆ closure (b.1 : K⟦ℝ⟧).support := by
+    residualPointSet b ⊆ closure (b.val : K⟦ℝ⟧).support := by
   intro γ hγ
   by_contra hmem
   exact translatedTruncation_not_mem_negativeMonomialIdeal_of_mem_residualPointSet hγ
@@ -45,7 +45,7 @@ theorem residualPointSet_subset_closure_support (b : SeriesWithOrdinalValueAbove
 /-- Berarducci, Remark 6.3: the residual-point set is partially well ordered. -/
 theorem residualPointSet_isPWO (b : SeriesWithOrdinalValueAboveOne K) :
     (residualPointSet b).IsPWO :=
-  (Set.isPWO_closure (b.1 : K⟦ℝ⟧).isPWO_support).mono
+  (Set.isPWO_closure (b.val : K⟦ℝ⟧).isPWO_support).mono
     (residualPointSet_subset_closure_support b)
 
 end Berarducci

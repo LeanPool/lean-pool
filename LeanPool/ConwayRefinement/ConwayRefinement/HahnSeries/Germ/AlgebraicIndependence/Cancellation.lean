@@ -234,7 +234,7 @@ theorem cantorBendixsonValue_pow_mul_eq_of_eventually (b c : HahnSeries G R)
   have hd : d.support ⊆ Iic 0 :=
     (nonpositiveSubring G R).mul_mem ((nonpositiveSubring G R).pow_mem hb _) hc
   have hX := B.power_residual_mul_factorization C hp m
-  have hCpos : 0 < NatOrdinal.of C.val := pos_iff_ne_zero.mpr C.2.1.ne_zero
+  have hCpos : 0 < NatOrdinal.of C.val := pos_iff_ne_zero.mpr C.property.1.ne_zero
   have hXpos : 0 < X := pos_iff_ne_zero.mpr hX.1.ne_zero
   have hZ : X * NatOrdinal.of B.principalFactor =
       NatOrdinal.of B.val ^ (m + 1) * NatOrdinal.of C.val := by
@@ -250,7 +250,7 @@ theorem cantorBendixsonValue_pow_mul_eq_of_eventually (b c : HahnSeries G R)
   have hkey : ∀ᶠ γ in 𝓝[<] (0 : G), V (T b, γ) = NatOrdinal.of B.residualFactor →
       X ≤ V (T d, γ) := by
     have hcut := (c.eventually_value_translated_truncLE_lt
-      (hC ▸ C.2.1.ne_zero)).filter_mono (nhdsWithin_le_nhds (s := Iio (0 : G)))
+      (hC ▸ C.property.1.ne_zero)).filter_mono (nhdsWithin_le_nhds (s := Iio (0 : G)))
     filter_upwards [hyp, b.eventually_cantorBendixsonValue_leibnizPowerRemainder_lt
       c hb hc B C hB hC hp m, hcut, self_mem_nhdsWithin]
       with γ hγ hrem hcut hneg he

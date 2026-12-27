@@ -314,11 +314,11 @@ private instance gradedFractionTensorIsLocalization :
 variable (K) in
 private def fractionTensorFiniteSupportAlgEquiv :
     FractionTensor K ≃ₐ[DegreeGraded K]
-      PrincipalSubringFractionFiniteSupportRing K where
-  toRingEquiv :=
+      PrincipalSubringFractionFiniteSupportRing K :=
+  AlgEquiv.ofCommutes
     (HahnSeries.Nonpositive.finiteSupportScalarTensorEquiv
       (G := ℝ) (K := K) (L := PrincipalSubringFractionField K)).toRingEquiv
-  commutes' _ := rfl
+    (by intro c; rfl)
 
 /-- Finite-support series over `Frac(P̂)` are the localization of the degree-graded ring `RV̂` at
 the nonzero principal graded factors. -/
@@ -342,7 +342,7 @@ theorem principalSubringLocalization_exists_mul_principalDenominator
   obtain ⟨⟨x, s⟩, hs⟩ :=
     IsLocalization.surj (principalSubringDenominators K) z
   obtain ⟨d, hd, hds⟩ :=
-    (mem_principalGradedDenominators_iff (s : DegreeGraded K)).mp s.2
+    (mem_principalGradedDenominators_iff (s : DegreeGraded K)).mp s.property
   refine ⟨x, d, hd, ?_⟩
   rw [hds]
   simpa only [principalSubringLocalization_algebraMap_apply] using hs

@@ -172,7 +172,7 @@ theorem hasSyzygyIntegration {B : Type w} [Finite B] (lam : B → NatOrdinal.{u}
             ((mem_rankLevelSet_iff (p := p b) (α := ρ b)).mp hγ.1).1)
       rw [Set.isPWO_iff_exists_monotone_subseq]
       intro f _
-      obtain ⟨g, hg⟩ := hunion.exists_monotone_subseq fun n ↦ (f n).2
+      obtain ⟨g, hg⟩ := hunion.exists_monotone_subseq fun n ↦ (f n).property
       exact ⟨g, fun i j hij ↦ Subtype.coe_le_coe.mp (hg hij)⟩
     have hnear : ∀ᶠ γ in nhdsWithin (0 : G) (Iio 0), γ ∈ closure S → γ ∈ S := by
       change ∀ᶠ γ in nhdsWithin (0 : G) (Iio 0),

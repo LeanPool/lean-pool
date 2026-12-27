@@ -125,7 +125,7 @@ theorem redistributionLeft_negativeOne_coeff :
         redistributionLeft negativeOne = outsideCoefficient := by
   rw [redistributionLeft, outsideConstant,
     ← HahnSeries.Nonpositive.smul_finiteSupport_eq_scalar_mul,
-    map_smul, Finsupp.smul_apply, extendedBinomial_negativeOne_coeff]
+    map_smul, smul_apply, extendedBinomial_negativeOne_coeff]
   simp
 
 /-- The constant coefficient of the second redistribution factor is the inverse coefficient. -/
@@ -143,7 +143,7 @@ private theorem finiteSupportCoefficients_zero (g : HahnSeries.Nonpositive.expon
         Berarducci.PrincipalSubringFractionField ℚ ↦ f g)
     ((HahnSeries.Nonpositive.finiteSupportCoefficients
       (G := ℝ) (K := Berarducci.PrincipalSubringFractionField ℚ)).map_zero)
-  simpa only [Finsupp.zero_apply] using hmap
+  simpa only [zero_apply] using hmap
 
 /-- The first redistribution factor is nonzero. -/
 theorem redistributionLeft_ne_zero : redistributionLeft ≠ 0 := by

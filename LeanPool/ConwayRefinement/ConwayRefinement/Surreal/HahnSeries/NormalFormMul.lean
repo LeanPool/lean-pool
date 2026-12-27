@@ -34,11 +34,11 @@ public noncomputable section
 namespace SurrealHahnSeries
 
 private theorem ofLex_coe_mul (x y : SurrealHahnSeries) :
-    ofLex (x * y).1 = ofLex x.1 * ofLex y.1 := by
+    ofLex (x * y).val = ofLex x.val * ofLex y.val := by
   with_unfolding_all rfl
 
 private theorem ofLex_coe_single (p : Surreal) (r : ℝ) :
-    ofLex (single p r).1 = HahnSeries.single (OrderDual.toDual p) r := by
+    ofLex (single p r).val = HahnSeries.single (OrderDual.toDual p) r := by
   apply HahnSeries.ext
   funext k
   rw [HahnSeries.coeff_single]
@@ -50,49 +50,49 @@ private theorem ofLex_coe_single (p : Surreal) (r : ℝ) :
     simp [hk, hk']
 
 private theorem mem_support_ofLex_coe_iff (x : SurrealHahnSeries) (k : Surreal) :
-    OrderDual.toDual k ∈ (ofLex x.1).support ↔ k ∈ x.support := by
+    OrderDual.toDual k ∈ (ofLex x.val).support ↔ k ∈ x.support := by
   rfl
 
-private theorem ofLex_coe_zero : ofLex (0 : SurrealHahnSeries).1 = 0 := by
+private theorem ofLex_coe_zero : ofLex (0 : SurrealHahnSeries).val = 0 := by
   with_unfolding_all rfl
 
 private theorem ofLex_coe_ne_zero {x : SurrealHahnSeries} (hx : x ≠ 0) :
-    ofLex x.1 ≠ 0 := by
+    ofLex x.val ≠ 0 := by
   intro hzero
   apply hx
   apply Subtype.ext
   rw [← ofLex_inj, hzero, ofLex_coe_zero]
 
 private theorem ofLex_coe_order_eq_exp_zero {x : SurrealHahnSeries} (hx : x ≠ 0) :
-    (ofLex x.1).order = OrderDual.toDual (x.exp ⟨0, by
+    (ofLex x.val).order = OrderDual.toDual (x.exp ⟨0, by
       change 0 < x.length
       rw [pos_iff_ne_zero, ne_eq, length_eq_zero]
-      exact hx⟩).1 := by
+      exact hx⟩).val := by
   have hlength : 0 < x.length := by
     rw [pos_iff_ne_zero, ne_eq, length_eq_zero]
     exact hx
-  have hxRaw : ofLex x.1 ≠ 0 := ofLex_coe_ne_zero hx
+  have hxRaw : ofLex x.val ≠ 0 := ofLex_coe_ne_zero hx
   apply WithTop.coe_inj.mp
   rw [HahnSeries.order_eq_orderTop_of_ne_zero hxRaw]
   apply HahnSeries.orderTop_eq_of_le
   · rw [mem_support_ofLex_coe_iff]
-    exact (x.exp ⟨0, hlength⟩).2
+    exact (x.exp ⟨0, hlength⟩).property
   · intro k hk
     have hk' : k.ofDual ∈ x.support := by
       simpa using (mem_support_ofLex_coe_iff x k.ofDual).1 (by simpa using hk)
     let j := x.exp.symm ⟨k.ofDual, hk'⟩
     have hj : (⟨0, hlength⟩ : Iio x.length) ≤ j := by
-      change (0 : Ordinal) ≤ j.1
+      change (0 : Ordinal) ≤ j.val
       exact bot_le
     have hexp : x.exp j ≤ x.exp ⟨0, hlength⟩ := x.exp_anti hj
-    change k.ofDual ≤ (x.exp ⟨0, hlength⟩).1
-    change (x.exp j).1 ≤ (x.exp ⟨0, hlength⟩).1 at hexp
+    change k.ofDual ≤ (x.exp ⟨0, hlength⟩).val
+    change (x.exp j).val ≤ (x.exp ⟨0, hlength⟩).val at hexp
     dsimp [j] at hexp
     simpa only [x.exp.apply_symm_apply] using hexp
 
 private theorem ofLex_coe_leadingCoeff_eq_coeffIdx_zero {x : SurrealHahnSeries}
     (hx : x ≠ 0) :
-    (ofLex x.1).leadingCoeff = x.coeffIdx 0 := by
+    (ofLex x.val).leadingCoeff = x.coeffIdx 0 := by
   rw [HahnSeries.leadingCoeff_eq, ofLex_coe_order_eq_exp_zero hx,
     x.coeffIdx_of_lt (by
       rw [pos_iff_ne_zero, ne_eq, length_eq_zero]
@@ -231,18 +231,18 @@ theorem term_zero_mul (x y : SurrealHahnSeries) :
   have hxyLength : 0 < (x * y).length := by
     rw [pos_iff_ne_zero, ne_eq, length_eq_zero]
     exact hxy
-  have hxRaw : ofLex x.1 ≠ 0 := ofLex_coe_ne_zero hx
-  have hyRaw : ofLex y.1 ≠ 0 := ofLex_coe_ne_zero hy
+  have hxRaw : ofLex x.val ≠ 0 := ofLex_coe_ne_zero hx
+  have hyRaw : ofLex y.val ≠ 0 := ofLex_coe_ne_zero hy
   have hleadingNe :
-      (ofLex x.1).leadingCoeff * (ofLex y.1).leadingCoeff ≠ 0 := by
+      (ofLex x.val).leadingCoeff * (ofLex y.val).leadingCoeff ≠ 0 := by
     exact mul_ne_zero (HahnSeries.leadingCoeff_ne_zero.mpr hxRaw)
       (HahnSeries.leadingCoeff_ne_zero.mpr hyRaw)
   have hexp := HahnSeries.order_mul_of_ne_zero hleadingNe
   rw [← ofLex_coe_mul, ofLex_coe_order_eq_exp_zero hxy,
     ofLex_coe_order_eq_exp_zero hx, ofLex_coe_order_eq_exp_zero hy] at hexp
   have hexp' :
-      ((x * y).exp ⟨0, hxyLength⟩).1 =
-        (x.exp ⟨0, hxLength⟩).1 + (y.exp ⟨0, hyLength⟩).1 := by
+      ((x * y).exp ⟨0, hxyLength⟩).val =
+        (x.exp ⟨0, hxLength⟩).val + (y.exp ⟨0, hyLength⟩).val := by
     simpa using congrArg OrderDual.ofDual hexp
   have hcoeff := HahnSeries.leadingCoeff_mul_of_ne_zero hleadingNe
   rw [← ofLex_coe_mul, ofLex_coe_leadingCoeff_eq_coeffIdx_zero hxy,
@@ -277,7 +277,7 @@ theorem leadingTerm_toSurreal_mul (x y : SurrealHahnSeries) :
 theorem exists_add_eq_of_mem_support_mul {x y : SurrealHahnSeries.{u}} {k : Surreal}
     (hk : k ∈ (x * y).support) :
     ∃ p ∈ x.support, ∃ q ∈ y.support, p + q = k := by
-  have hk' : OrderDual.toDual k ∈ (ofLex (x * y).1).support :=
+  have hk' : OrderDual.toDual k ∈ (ofLex (x * y).val).support :=
     (mem_support_ofLex_coe_iff (x * y) k).2 hk
   rw [ofLex_coe_mul] at hk'
   obtain ⟨p, hp, q, hq, hpq⟩ := HahnSeries.support_mul_subset hk'

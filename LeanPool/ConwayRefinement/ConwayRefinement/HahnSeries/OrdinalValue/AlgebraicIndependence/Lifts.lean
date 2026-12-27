@@ -274,7 +274,7 @@ theorem weightedHomogeneousComponent_weightedTotalDegree_ne_zero {F : MvPolynomi
   intro h
   have := congrArg (fun p : MvPolynomial ι K ↦ p.coeff d) h
   rw [coeff_weightedHomogeneousComponent, ite_eq_left (by rw [weightedTotalDegree, hsup]),
-    AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at this
+    AddMonoidAlgebra.coeff_zero, zero_apply] at this
   exact mem_support_iff.mp hd this
 
 /-- Removing the top homogeneous component leaves a polynomial of degree below the top degree. -/
@@ -283,7 +283,7 @@ theorem degreeLT_sub_weightedHomogeneousComponent_weightedTotalDegree (F : MvPol
       (weightedTotalDegree wt F) := by
   classical
   intro d hd
-  rw [mem_support_iff, coeff_sub, coeff_weightedHomogeneousComponent] at hd
+  rw [mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, coeff_weightedHomogeneousComponent] at hd
   split_ifs at hd with hw
   · exact absurd (sub_self _) hd
   · exact lt_of_le_of_ne (le_weightedTotalDegree wt (mem_support_iff.mpr fun h ↦ hd

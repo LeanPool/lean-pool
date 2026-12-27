@@ -104,7 +104,7 @@ theorem eventually_coeff_mul_eq_sum_truncLE (b d : HahnSeries G R) (γ : G) :
       (d.mem_closedSupport q.2).mpr (subset_closure hqd)⟩
   obtain ⟨p, hp, huniq⟩ := hz q' hqz
   symm
-  refine (Finset.sum_eq_single p.1 ?_ ?_).trans (ite_eq_left hp.2)
+  refine (Finset.sum_eq_single p.val ?_ ?_).trans (ite_eq_left hp.2)
   · intro r hr hne
     apply ite_eq_right
     intro hdom
@@ -113,7 +113,8 @@ theorem eventually_coeff_mul_eq_sum_truncLE (b d : HahnSeries G R) (γ : G) :
       ⟨r, hr'.1, hr'.2.1⟩
     exact hne (congrArg Subtype.val (huniq r' ⟨hr'.2.2, hdom⟩))
   · intro hnot
-    exact (hnot ((b.mem_closedSupportAddFiber d γ p.1).mpr ⟨p.2.1, p.2.2, hp.1⟩)).elim
+    exact (hnot ((b.mem_closedSupportAddFiber d γ p.val).mpr
+      ⟨p.property.1, p.property.2, hp.1⟩)).elim
 
 end Semiring
 

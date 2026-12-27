@@ -50,15 +50,15 @@ namespace OmnificInteger
 /-- The nonpositive full Hahn series underlying an omnific integer. -/
 def toNonpositiveHahn (x : OmnificInteger.{u}) :
     HahnSeries.Nonpositive Surrealᵒᵈ ℝ :=
-  ⟨toFullHahnSeries x.1, fun i hi ↦ by
+  ⟨toFullHahnSeries x.val, fun i hi ↦ by
     have hsupport := (isOmnificInteger_iff_normalForm.mp
-      (mem_omnificIntegers.mp x.2)).1
+      (mem_omnificIntegers.mp x.property)).1
     exact hsupport (mem_support_toFullHahnSeries.mp hi)⟩
 
 /-- Coercing the nonpositive Hahn image recovers the full Conway Hahn series. -/
 @[simp]
 theorem coe_toNonpositiveHahn (x : OmnificInteger.{u}) :
-    (x.toNonpositiveHahn : HahnSeries Surrealᵒᵈ ℝ) = toFullHahnSeries x.1 :=
+    (x.toNonpositiveHahn : HahnSeries Surrealᵒᵈ ℝ) = toFullHahnSeries x.val :=
   (rfl)
 
 /-- The nonpositive Hahn image of omnific integers as an additive homomorphism. -/
@@ -70,7 +70,7 @@ def toNonpositiveHahnAddMonoidHom :
     exact toFullHahnSeries_zero
   map_add' x y := by
     apply Subtype.ext
-    exact toFullHahnSeries_add x.1 y.1
+    exact toFullHahnSeries_add x.val y.val
 
 /-- Evaluation of the additive nonpositive Hahn map. -/
 @[simp]
@@ -94,17 +94,17 @@ theorem toNonpositiveHahn_injective :
 theorem toNonpositiveHahn_mul (x y : OmnificInteger.{u}) :
     toNonpositiveHahn (x * y) = toNonpositiveHahn x * toNonpositiveHahn y := by
   apply Subtype.ext
-  exact toFullHahnSeries_mul x.1 y.1
+  exact toFullHahnSeries_mul x.val y.val
 
 /-- The Hahn truncation-integer-part element represented by an omnific integer. -/
 def toTruncationIntegerPart (x : OmnificInteger.{u}) :
     HahnSeries.truncationIntegerPart Surrealᵒᵈ realIntegerSubring :=
   ⟨x.toNonpositiveHahn, by
     rw [HahnSeries.mem_truncationIntegerPart]
-    change (toFullHahnSeries x.1).coeff 0 ∈ realIntegerSubring
+    change (toFullHahnSeries x.val).coeff 0 ∈ realIntegerSubring
     rw [coeff_toFullHahnSeries, mem_realIntegerSubring]
-    change x.1.coeff 0 ∈ Set.range ((↑) : ℤ → ℝ)
-    exact (isOmnificInteger_iff_normalForm.mp (mem_omnificIntegers.mp x.2)).2⟩
+    change x.val.coeff 0 ∈ Set.range ((↑) : ℤ → ℝ)
+    exact (isOmnificInteger_iff_normalForm.mp (mem_omnificIntegers.mp x.property)).2⟩
 
 /-- Coercing the truncation-integer-part image recovers the nonpositive Hahn image. -/
 @[simp]

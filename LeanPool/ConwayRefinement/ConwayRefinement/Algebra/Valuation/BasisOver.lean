@@ -185,8 +185,8 @@ theorem degree_finsupp_sum (f : ι →₀ P) :
     refine hfi₀ (H.independent top (fun i ↦ f i) ?_ i₀ hi₀top)
     rw [← hzero, ← Finset.sum_attach top]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [ν.homogeneousMk_eq_initialForm_of_degree_eq (htopmem i i.2)
-      (by rw [H.degree_coe_mul_beta]; exact (Finset.mem_filter.mp i.2).2),
+    rw [ν.homogeneousMk_eq_initialForm_of_degree_eq (htopmem i i.property)
+      (by rw [H.degree_coe_mul_beta]; exact (Finset.mem_filter.mp i.property).2),
       ν.initialForm_mul]
   have htopdeg : ν (∑ i ∈ top, (f i : R) * β i) = (d : WithBot M) := by
     refine le_antisymm ((ν.mem_filtrationLE_iff _ _).mp htopsum) (not_lt.mp fun hlt ↦ ?_)
@@ -292,7 +292,7 @@ theorem mem_of_forall_exists_sum_initialForm [ν.IsMultiplicative] (hν : ν.IsS
   obtain ⟨a, rfl⟩ := hu
   change (a : R) * 1 ∈ P
   rw [mul_one]
-  exact a.2
+  exact a.property
 
 end Data
 
@@ -507,9 +507,9 @@ theorem homogeneousMk_eq_sum (t : R) (d : M)
     subst h
     rw [H.degreeOverSubalgebraHom_mul_layerClass]
   · rw [ite_eq_right h]
-    refine (ν.degreeOver P).homogeneousMk_eq_zero_of_degree_lt (hmem i i.2) ?_
+    refine (ν.degreeOver P).homogeneousMk_eq_zero_of_degree_lt (hmem i i.property) ?_
     exact lt_of_le_of_lt (H.degreeOver_coe_mul_beta_le (f i) i)
-      (WithBot.coe_lt_coe.mpr (lt_of_le_of_ne (hγ i i.2) h))
+      (WithBot.coe_lt_coe.mpr (lt_of_le_of_ne (hγ i i.property) h))
 
 /-- The classes `[β] i` generate `gr_{ν_P} R` over `P`: every element is a finite sum of products
 `p [β]ᵢ` with `p ∈ P`. -/
@@ -551,11 +551,11 @@ theorem eq_zero_of_sum_degreeOverSubalgebraHom_mul_layerClass_eq_zero (s : Finse
       refine Finset.sum_congr rfl fun k _ ↦ ?_
       rw [Algebra.smul_def, H.basis_apply]
       rfl
-    rw [this, map_sum, Finsupp.finsetSum_apply, Finset.sum_eq_single k₀]
-    · rw [map_smul, Module.Basis.repr_self, Finsupp.smul_apply, Finsupp.single_eq_same,
+    rw [this, map_sum, sum_apply, Finset.sum_eq_single k₀]
+    · rw [map_smul, Module.Basis.repr_self, smul_apply, Finsupp.single_eq_same,
         smul_eq_mul, mul_one]
     · intro k _ hk
-      rw [map_smul, Module.Basis.repr_self, Finsupp.smul_apply, Finsupp.single_eq_of_ne hk.symm,
+      rw [map_smul, Module.Basis.repr_self, smul_apply, Finsupp.single_eq_of_ne hk.symm,
         smul_zero]
     · intro h
       exact absurd (Finset.mem_filter.mpr ⟨hk₀, rfl⟩ : k₀ ∈ s.filter (fun k ↦ γ k = γ k₀)) h
@@ -649,7 +649,7 @@ theorem prime_coe_of_degreeOverGradedRingEquiv
     rw [Ideal.map_span, Set.image_singleton, ← hΘ]
     rfl
   have hmap' : (Ideal.span ({a} : Set P)).map
-      (Algebra.TensorProduct.includeRight : P →ₐ[L'] C ⊗[L'] P) =
+      (Algebra.TensorProduct.includeRightRingHom (A := C) (R := L') : P →+* C ⊗[L'] P) =
         Ideal.span ({1 ⊗ₜ[L'] a} : Set (C ⊗[L'] P)) := by
     rw [Ideal.map_span, Set.image_singleton]
     rfl

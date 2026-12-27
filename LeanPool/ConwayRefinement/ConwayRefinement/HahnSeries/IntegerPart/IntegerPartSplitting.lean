@@ -81,14 +81,14 @@ theorem tauBall_mem_innerIntegerPartSubring
     rw [mem_truncationIntegerPart]
     rw [show (y : R⟦ball K c⟧).coeff 0 = (tauBall c x).coeff 0 by rfl]
     rw [coeff_zero_tauBall]
-    exact (mem_truncationIntegerPart (Γ := G) (R := R)).mp x.2
+    exact (mem_truncationIntegerPart (Γ := G) (R := R)).mp x.property
   · intro b hb
     rw [HahnSeries.mem_support] at hb
     rw [tauBall_coeff] at hb
     change (HahnSeries.coeff
       (((tau (K := K) c (x : Nonpositive G R) : Nonpositive G R) : R⟦G⟧))
         (b : G) ≠ 0) at hb
-    rw [coeff_tau_of_mem c (x : Nonpositive G R) b.2] at hb
+    rw [coeff_tau_of_mem c (x : Nonpositive G R) b.property] at hb
     exact Subtype.coe_le_coe.mp (support_subset (x : Nonpositive G R) hb)
 
 /-- Truncate at a closed Archimedean class and split its exponents into stratum and ball
@@ -192,7 +192,7 @@ def unsplitIntegerPart
       Set.Iic 0) := by
     have hyMem : (yOuter : (R⟦ball K c⟧)⟦u.stratum c⟧).coeff 0 ∈
         innerIntegerPartSubring (K := K) (G := G) c Z :=
-      (mem_truncationIntegerPart (Γ := u.stratum c) (R := R⟦ball K c⟧)).mp y.2
+      (mem_truncationIntegerPart (Γ := u.stratum c) (R := R⟦ball K c⟧)).mp y.property
     obtain ⟨z, hz, hzy⟩ := Subring.mem_map.mp hyMem
     rw [← hzy]
     exact support_subset z
@@ -214,7 +214,7 @@ def unsplitIntegerPart
   have hzCoeff : (z : R⟦G⟧).coeff 0 ∈ Z := by
     have hyMem : (yOuter : (R⟦ball K c⟧)⟦u.stratum c⟧).coeff 0 ∈
         innerIntegerPartSubring (K := K) (G := G) c Z :=
-      (mem_truncationIntegerPart (Γ := u.stratum c) (R := R⟦ball K c⟧)).mp y.2
+      (mem_truncationIntegerPart (Γ := u.stratum c) (R := R⟦ball K c⟧)).mp y.property
     obtain ⟨w, hw, hwy⟩ := Subring.mem_map.mp hyMem
     rw [mem_truncationIntegerPart] at hw
     change (HahnSeries.embDomain (closedBallOrderEmbedding (K := K) c) zClosed).coeff 0 ∈ Z
@@ -241,7 +241,7 @@ def unsplitIntegerPart
     apply HahnSeries.embDomain_of_notMem_range
     exact fun ⟨h, hh⟩ ↦ hg (by
       rw [closedBallOrderEmbedding_apply] at hh
-      exact hh ▸ h.2)
+      exact hh ▸ h.property)
 
 @[simp]
 theorem coe_unsplitIntegerPart
@@ -289,14 +289,14 @@ def splitFixedIntegerPartRingEquiv
     rw [coe_splitFixedIntegerPartRingHom]
     rw [coe_splitTruncation]
     rw [RingEquiv.symm_apply_apply, embDomain_TClosed]
-    exact congrArg Subtype.val ((mem_truncationSubring_iff c (x : Nonpositive G R)).mp x.2)
+    exact congrArg Subtype.val ((mem_truncationSubring_iff c (x : Nonpositive G R)).mp x.property)
   right_inv y := by
     apply Subtype.ext
     rw [coe_splitFixedIntegerPartRingHom]
     apply Subtype.ext
     rw [coe_splitTruncation]
     rw [TClosed_of_fixed c (unsplitIntegerPart u c Z y : Nonpositive G R)
-      ((mem_truncationSubring_iff c _).mp (unsplitIntegerPart u c Z y).2)]
+      ((mem_truncationSubring_iff c _).mp (unsplitIntegerPart u c Z y).property)]
     rw [coe_unsplitIntegerPart]
     change HahnSeries.archimedeanSplitRingEquiv u c
       (HahnSeries.restrictDomain (closedBallOrderEmbedding (K := K) c)

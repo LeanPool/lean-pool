@@ -42,8 +42,8 @@ example (s t : Set ZFSet.GameCode.{u}) [Small.{u} s] [Small.{u} t]
 
 example (s t : Set ZFSet.GameCode.{u}) [Small.{u} s] [Small.{u} t] :
     (ZFSet.GameCode.ofSets s t : ZFSet.{u}) = ZFSet.pair
-      (ZFSet.range fun x : s ↦ (x.1 : ZFSet.{u}))
-      (ZFSet.range fun x : t ↦ (x.1 : ZFSet.{u})) :=
+      (ZFSet.range fun x : s ↦ (x.val : ZFSet.{u}))
+      (ZFSet.range fun x : t ↦ (x.val : ZFSet.{u})) :=
   ZFSet.GameCode.coe_ofSets s t
 
 example : (!{∅ | ∅} : ZFSet.Surreal.{u}) = 0 := by

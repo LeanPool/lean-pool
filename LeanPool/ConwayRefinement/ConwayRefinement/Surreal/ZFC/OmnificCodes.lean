@@ -53,7 +53,7 @@ theorem value_surjective : Function.Surjective (value.{u}) := by
     simp only [c, GameCode.toIGame_ofIGame, _root_.Surreal.out_eq]
   have hb : c.IsOmnificInteger := (GameCode.isOmnificInteger_iff_toSurreal c hc).2 (by
     rw [hval]
-    exact _root_.Surreal.mem_omnificIntegers.1 b.2)
+    exact _root_.Surreal.mem_omnificIntegers.1 b.property)
   exact ⟨⟨c, hb⟩, Subtype.ext hval⟩
 
 /-- Equality of omnific codes means Conway equivalence, not literal code equality. -/

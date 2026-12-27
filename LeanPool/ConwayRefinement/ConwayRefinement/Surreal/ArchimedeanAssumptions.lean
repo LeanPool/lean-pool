@@ -304,7 +304,7 @@ theorem smallSupportCardinal_le_tailSubmodule_cof
   let L : Set Surreal.{u} := {0} ∪
     ((↑) : ↥(FiniteArchimedeanClass.tailSubmodule ℚ T) → Surreal.{u}) '' s
   let R : Set Surreal.{u} := Set.range fun p : T × ℕ ↦
-    ((p.2 + 1 : ℝ)⁻¹) • FiniteArchimedeanClass.positiveRepresentative p.1.1
+    ((p.2 + 1 : ℝ)⁻¹) • FiniteArchimedeanClass.positiveRepresentative p.1.val
   have hLR : ∀ x ∈ L, ∀ y ∈ R, x < y := by
     intro x hx y hy
     obtain rfl | ⟨z, hz, rfl⟩ := hx
@@ -312,47 +312,47 @@ theorem smallSupportCardinal_le_tailSubmodule_cof
       dsimp only
       rw [real_smul_def]
       exact mul_pos (Real.toSurreal_pos_iff.mpr (inv_pos.mpr (by positivity)))
-        (FiniteArchimedeanClass.positiveRepresentative_pos c.1)
+        (FiniteArchimedeanClass.positiveRepresentative_pos c.val)
     · obtain ⟨⟨c, n⟩, rfl⟩ := hy
       by_cases hz0 : (z : Surreal) = 0
       · rw [hz0]
         dsimp only
         rw [real_smul_def]
         exact mul_pos (Real.toSurreal_pos_iff.mpr (inv_pos.mpr (by positivity)))
-          (FiniteArchimedeanClass.positiveRepresentative_pos c.1)
-      obtain ⟨d, hdT, hcd⟩ := hT c.1 c.2
+          (FiniteArchimedeanClass.positiveRepresentative_pos c.val)
+      obtain ⟨d, hdT, hcd⟩ := hT c.val c.property
       have hzTail : (z : Surreal) ∈ FiniteArchimedeanClass.tailKernel T := by
-        exact (FiniteArchimedeanClass.mem_tailSubmodule_iff (K := ℚ)).mp z.2
-      have hdz : d.1 ≤ ArchimedeanClass.mk (z : Surreal) :=
+        exact (FiniteArchimedeanClass.mem_tailSubmodule_iff (K := ℚ)).mp z.property
+      have hdz : d.val ≤ ArchimedeanClass.mk (z : Surreal) :=
         FiniteArchimedeanClass.mem_tailKernel_iff.mp hzTail ⟨d, hdT⟩
-      have hcz : c.1.1 < ArchimedeanClass.mk (z : Surreal) :=
-        (show c.1.1 < d.1 from hcd).trans_le hdz
+      have hcz : c.val.val < ArchimedeanClass.mk (z : Surreal) :=
+        (show c.val.val < d.val from hcd).trans_le hdz
       rcases le_total (z : Surreal) 0 with hzneg | hznonneg
       · dsimp only
         rw [real_smul_def]
         exact hzneg.trans_lt (mul_pos
           (Real.toSurreal_pos_iff.mpr (inv_pos.mpr (by positivity)))
-          (FiniteArchimedeanClass.positiveRepresentative_pos c.1))
+          (FiniteArchimedeanClass.positiveRepresentative_pos c.val))
       · apply ArchimedeanClass.lt_of_mk_lt_mk_of_nonneg
         · dsimp only
           rw [ArchimedeanClass.mk_smul _ (inv_ne_zero (by positivity)),
             FiniteArchimedeanClass.mk_positiveRepresentative]
           exact hcz
         · exact smul_nonneg (inv_nonneg.mpr (by positivity))
-            (FiniteArchimedeanClass.positiveRepresentative_pos c.1).le
+            (FiniteArchimedeanClass.positiveRepresentative_pos c.val).le
   let y : Surreal.{u} := !{L | R}' hLR
   have hypos : 0 < y := Surreal.lt_ofSets_of_mem_left (show 0 ∈ L by simp [L])
   have hyright (c : T) (n : ℕ) :
-      y < ((n + 1 : ℝ)⁻¹) • FiniteArchimedeanClass.positiveRepresentative c.1 :=
+      y < ((n + 1 : ℝ)⁻¹) • FiniteArchimedeanClass.positiveRepresentative c.val :=
     Surreal.ofSets_lt_of_mem_right
-      (show ((n + 1 : ℝ)⁻¹) • FiniteArchimedeanClass.positiveRepresentative c.1 ∈ R by
+      (show ((n + 1 : ℝ)⁻¹) • FiniteArchimedeanClass.positiveRepresentative c.val ∈ R by
         exact Set.mem_range_self (c, n))
   have hyTail : y ∈ FiniteArchimedeanClass.tailSubmodule ℚ T := by
     rw [FiniteArchimedeanClass.mem_tailSubmodule_iff,
       FiniteArchimedeanClass.mem_tailKernel_iff]
     intro c
-    obtain ⟨d, hdT, hcd⟩ := hT c.1 c.2
-    apply (show c.1.1 < d.1 from hcd).le.trans
+    obtain ⟨d, hdT, hcd⟩ := hT c.val c.property
+    apply (show c.val.val < d.val from hcd).le.trans
     rw [← FiniteArchimedeanClass.mk_positiveRepresentative d]
     rw [ArchimedeanClass.mk_le_mk]
     refine ⟨1, ?_⟩

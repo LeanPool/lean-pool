@@ -208,8 +208,8 @@ theorem eventually_cantorBendixsonValue_leibnizRemainder_lt (b d : HahnSeries G 
         b * translate (-γ) (truncLE γ d)).cantorBendixsonValue <
           NatOrdinal.of B.residualFactor * NatOrdinal.of D.val := by
   classical
-  have hb0 : b.cantorBendixsonValue ≠ 0 := by rw [hB]; exact B.2.1.ne_zero
-  have hd0 : d.cantorBendixsonValue ≠ 0 := by rw [hD]; exact D.2.1.ne_zero
+  have hb0 : b.cantorBendixsonValue ≠ 0 := by rw [hB]; exact B.property.1.ne_zero
+  have hd0 : d.cantorBendixsonValue ≠ 0 := by rw [hD]; exact D.property.1.ne_zero
   have hev := (b.eventually_value_translated_truncLE_lt hb0).and
     (d.eventually_value_translated_truncLE_lt hd0)
   obtain ⟨η, hη, hηv⟩ := mem_nhdsLE_iff_exists_Ioc_subset.mp
@@ -222,7 +222,7 @@ theorem eventually_cantorBendixsonValue_leibnizRemainder_lt (b d : HahnSeries G 
   apply cantorBendixsonValue_leibnizRemainder_lt_of_forall b d hb hd hγ.2
     (ρ := (NatOrdinal.of B.residualFactor * NatOrdinal.of D.val).val)
     (show (0 : NatOrdinal) < NatOrdinal.of B.residualFactor * NatOrdinal.of D.val from
-      mul_pos hρB (pos_iff_ne_zero.mpr D.2.1.ne_zero))
+      mul_pos hρB (pos_iff_ne_zero.mpr D.property.1.ne_zero))
   intro x y hγx hx hγy hy _
   have hxv := (hηv ⟨hγ.1.trans hγx, hx.le⟩).1 hx.ne
   have hyv := (hηv ⟨hγ.1.trans hγy, hy.le⟩).2 hy.ne

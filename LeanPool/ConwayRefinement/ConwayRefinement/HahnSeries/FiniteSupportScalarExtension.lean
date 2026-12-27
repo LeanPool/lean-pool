@@ -193,7 +193,7 @@ theorem coefficient_mem_range_of_map_mul_scalar_mem_range
     (fun r : FiniteSupportRing (G := G) (K := L) ↦
       finiteSupportCoefficients r g) hq
   rw [finiteSupportMap_coeff, mul_comm,
-    ← smul_finiteSupport_eq_scalar_mul, map_smul, Finsupp.smul_apply,
+    ← smul_finiteSupport_eq_scalar_mul, map_smul, smul_apply,
     finiteSupportMap_coeff] at hcoeff
   obtain ⟨a, ha⟩ := hK.mul_inv_cancel hg
   refine ⟨a * finiteSupportCoefficients q g, ?_⟩

@@ -68,15 +68,15 @@ theorem approachZero_ordinalValue_eq_omega :
     rw [← coe_approachZeroResidualInput]
     have hprincipal :=
       Berarducci.ordinalValue_isAdditivelyPrincipal_of_one_lt
-        approachZeroResidualInput.2
+        approachZeroResidualInput.property
     have hone : (1 : Ordinal) <
-        (Berarducci.ordinalValue approachZeroResidualInput.1).val :=
-      NatOrdinal.of_lt_iff.mp approachZeroResidualInput.2
+        (Berarducci.ordinalValue approachZeroResidualInput.val).val :=
+      NatOrdinal.of_lt_iff.mp approachZeroResidualInput.property
     exact hprincipal.omega0_le_of_one_lt hone
 
 private theorem approachZero_ordinalValue_isMultiplicativelyPrincipal :
     Ordinal.IsMultiplicativelyPrincipal
-      (Berarducci.ordinalValue approachZeroResidualInput.1).val := by
+      (Berarducci.ordinalValue approachZeroResidualInput.val).val := by
   rw [coe_approachZeroResidualInput, approachZero_ordinalValue_eq_omega]
   simp only [NatOrdinal.val_of]
   simpa [opow_zero, opow_one] using

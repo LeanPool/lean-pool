@@ -115,7 +115,7 @@ theorem selectedExponent_lt_of_isSelected {w : FormalExpression K} {hw : w ≠ 0
 /-- Case 1 of Berarducci, Lemma 9.5: when the selected exponent exceeds one, the selected factor
 of the reduced expression is unchanged. -/
 theorem isSelected_reduced (w : FormalExpression K) (hw : w ≠ 0) (t : FormalExpression K)
-    (ht : ∀ u ∈ t, ordinalValue u.1 < ordinalValue (selected w hw).1)
+    (ht : ∀ u ∈ t, ordinalValue u.val < ordinalValue (selected w hw).val)
     (htp : ∀ u ∈ t, (selected w hw).principalValue ≤ u.principalValue)
     (hk : 1 < selectedExponent w hw) :
     IsSelected (reduced w hw t) (selected w hw) := by
@@ -142,19 +142,19 @@ of whose factors is either of strictly smaller ordinal value than the selected f
 factor of `w` other than that one, has strictly smaller complexity. The selected factor of the
 smaller expression never has to be identified. -/
 theorem complexityLT_of_forall_lt_or_mem {w w' : FormalExpression K} (hw : w ≠ 0) (hw' : w' ≠ 0)
-    (h : ∀ u ∈ w', ordinalValue u.1 < ordinalValue (selected w hw).1 ∨
+    (h : ∀ u ∈ w', ordinalValue u.val < ordinalValue (selected w hw).val ∨
       (u ∈ w ∧ u ≠ selected w hw)) :
     ComplexityLT (complexity w' hw') (complexity w hw) := by
   classical
-  set f : SeriesWithOrdinalValueAboveOne K → Ordinal := fun y ↦ (ordinalValue y.1).val with hf
+  set f : SeriesWithOrdinalValueAboveOne K → Ordinal := fun y ↦ (ordinalValue y.val).val with hf
   set S : Finset (SeriesWithOrdinalValueAboveOne K) := w'.toFinset.filter
-    (fun y ↦ ordinalValue (selected w' hw').1 ≤ ordinalValue y.1) with hS
+    (fun y ↦ ordinalValue (selected w' hw').val ≤ ordinalValue y.val) with hS
   set T : Finset (SeriesWithOrdinalValueAboveOne K) :=
-    w.toFinset.filter (fun y ↦ ordinalValue (selected w hw).1 ≤ ordinalValue y.1) with hT
+    w.toFinset.filter (fun y ↦ ordinalValue (selected w hw).val ≤ ordinalValue y.val) with hT
   have hxT : selected w hw ∈ T :=
     Finset.mem_filter.mpr ⟨Multiset.mem_toFinset.mpr (isSelected_selected w hw).mem, le_rfl⟩
   set R : Finset (SeriesWithOrdinalValueAboveOne K) := T.erase (selected w hw) with hR
-  have hkey : ∀ u ∈ S, u ∉ R → ordinalValue u.1 < ordinalValue (selected w hw).1 := by
+  have hkey : ∀ u ∈ S, u ∉ R → ordinalValue u.val < ordinalValue (selected w hw).val := by
     intro u hu huR
     have humem : u ∈ w' := Multiset.mem_toFinset.mp (Finset.mem_filter.mp hu).1
     rcases h u humem with hlt | ⟨huw, hux⟩
@@ -192,7 +192,7 @@ theorem complexityLT_unselected {w : FormalExpression K} (hw : w ≠ 0)
 factors are only required to have strictly smaller ordinal value and no smaller principal value
 than the selected factor. -/
 theorem complexityLT_reduced (w : FormalExpression K) (hw : w ≠ 0) (t : FormalExpression K)
-    (ht : ∀ u ∈ t, ordinalValue u.1 < ordinalValue (selected w hw).1)
+    (ht : ∀ u ∈ t, ordinalValue u.val < ordinalValue (selected w hw).val)
     (htp : ∀ u ∈ t, (selected w hw).principalValue ≤ u.principalValue)
     (hw₂ : reduced w hw t ≠ 0) :
     ComplexityLT (complexity (reduced w hw t) hw₂) (complexity w hw) := by
@@ -233,7 +233,7 @@ theorem exists_complexityLT_reduced (w : FormalExpression K) (hw : w ≠ 0) :
     ∃ η < (0 : ℝ), ∀ γ : ℝ, η < γ → γ < 0 →
       γ ∈ residualPointSet (FormalExpression.selected w hw) →
       ∀ t : FormalExpression K,
-        (∀ u ∈ t, u.1 = translatedTruncation ((FormalExpression.selected w hw).1 : K⟦ℝ⟧) γ) →
+        (∀ u ∈ t, u.val = translatedTruncation ((FormalExpression.selected w hw).val : K⟦ℝ⟧) γ) →
         ∀ hw₂ : FormalExpression.reduced w hw t ≠ 0,
           FormalExpression.ComplexityLT (FormalExpression.complexity _ hw₂)
             (FormalExpression.complexity w hw) := by

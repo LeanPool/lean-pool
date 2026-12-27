@@ -54,7 +54,7 @@ theorem idealGE_isSeparatedFiltration : IsSeparatedFiltration (idealGE 𝒜) whe
     apply hx
     rw [← DirectSum.sum_support_decompose 𝒜 x]
     refine Finset.sum_eq_zero fun δ hδ ↦ ?_
-    refine eq_zero_of_mem_idealGE_of_constantCoeff_lt 𝒜 (DirectSum.decompose 𝒜 x δ).2
+    refine eq_zero_of_mem_idealGE_of_constantCoeff_lt 𝒜 (DirectSum.decompose 𝒜 x δ).property
       (idealGE_isHomogeneous 𝒜 _ δ hmem) ?_
     exact Nat.lt_succ_of_le (Finset.le_sup (f := fun δ ↦ δ.constantCoeff) hδ)
 
@@ -209,13 +209,13 @@ def gradeInitial (α : NatOrdinal) : 𝒜 α →+ IdealGEGraded 𝒜 :=
   if h : α = (α.constantCoeff : NatOrdinal) then
     { toFun := fun a ↦ idealGEMk 𝒜 α.constantCoeff
         (mem_idealGE_of_mem 𝒜 le_rfl (show (a : R) ∈ 𝒜 (α.constantCoeff : NatOrdinal) from
-          h ▸ a.2))
+          h ▸ a.property))
       map_zero' := idealGEMk_zero 𝒜 _
       map_add' := fun _ _ ↦ idealGEMk_add 𝒜 _ _ _ }
   else 0
 
 theorem gradeInitial_natCast (n : ℕ) (a : 𝒜 (n : NatOrdinal)) :
-    gradeInitial 𝒜 (n : NatOrdinal) a = idealGEMk 𝒜 n (mem_idealGE_of_mem 𝒜 le_rfl a.2) := by
+    gradeInitial 𝒜 (n : NatOrdinal) a = idealGEMk 𝒜 n (mem_idealGE_of_mem 𝒜 le_rfl a.property) := by
   have h : (n : NatOrdinal) = ((n : NatOrdinal).constantCoeff : NatOrdinal) := by
     rw [NatOrdinal.constantCoeff_natCast]
   rw [gradeInitial, dite_eq_left h]
@@ -259,13 +259,13 @@ def finiteDegreeInitialHom : finiteDegreePart 𝒜 →+* IdealGEGraded 𝒜 wher
     refine finiteDegreeSubmodule_induction 𝒜
       (p := fun x _ ↦
         finiteDegreeInitialAdd 𝒜 (x * b) = finiteDegreeInitialAdd 𝒜 x * finiteDegreeInitialAdd 𝒜 b)
-      ?_ ?_ ?_ ((mem_finiteDegreePart_iff 𝒜 _).mp a.2)
+      ?_ ?_ ?_ ((mem_finiteDegreePart_iff 𝒜 _).mp a.property)
     · intro m x hx
       refine finiteDegreeSubmodule_induction 𝒜
         (p := fun y _ ↦
           finiteDegreeInitialAdd 𝒜 (x * y) =
             finiteDegreeInitialAdd 𝒜 x * finiteDegreeInitialAdd 𝒜 y)
-        ?_ ?_ ?_ ((mem_finiteDegreePart_iff 𝒜 _).mp b.2)
+        ?_ ?_ ?_ ((mem_finiteDegreePart_iff 𝒜 _).mp b.property)
       · intro n y hy
         have hxy : x * y ∈ 𝒜 ((m + n : ℕ) : NatOrdinal) := by
           rw [Nat.cast_add]; exact SetLike.mul_mem_graded hx hy
@@ -305,9 +305,9 @@ theorem idealGETensorHom_tmul (a : finiteDegreePart 𝒜) (c : Fibre 𝒜) :
 
 theorem idealGETensorHom_natInclusion_tmul (j : ℕ) (a : 𝒜 (j : NatOrdinal)) (b : R) :
     idealGETensorHom 𝒜 (natInclusion 𝒜 j a ⊗ₜ[E] fibreMap 𝒜 b) =
-      idealGEMk 𝒜 j (Ideal.mul_mem_right b _ (mem_idealGE_of_mem 𝒜 le_rfl a.2)) := by
+      idealGEMk 𝒜 j (Ideal.mul_mem_right b _ (mem_idealGE_of_mem 𝒜 le_rfl a.property)) := by
   rw [idealGETensorHom_tmul, finiteDegreeInitialAlgHom_apply, coe_natInclusion,
-    finiteDegreeInitialAdd_of_mem 𝒜 a.2, fibreInitialAlgHom_fibreMap, ← idealGEMk_mul]
+    finiteDegreeInitialAdd_of_mem 𝒜 a.property, fibreInitialAlgHom_fibreMap, ← idealGEMk_mul]
   exact idealGEMk_congr_index 𝒜 (Nat.add_zero j) _
 
 /-- Tensors in `A_j ⊗ A/I` map to degree `j`, compatibly with `μ_j`. -/
@@ -318,7 +318,7 @@ theorem exists_idealGETensorHom_rTensor_eq (j : ℕ) (T : 𝒜 (j : NatOrdinal) 
   induction T using TensorProduct.inductionOn with
   | tmul a c =>
     obtain ⟨b, rfl⟩ := fibreMap_surjective 𝒜 c
-    exact ⟨(a : R) * b, Ideal.mul_mem_right _ _ (mem_idealGE_of_mem 𝒜 le_rfl a.2),
+    exact ⟨(a : R) * b, Ideal.mul_mem_right _ _ (mem_idealGE_of_mem 𝒜 le_rfl a.property),
       mu_tmul 𝒜 j a b, by rw [LinearMap.rTensor_tmul, idealGETensorHom_natInclusion_tmul]⟩
   | add x y hx hy =>
     obtain ⟨x', hx', hcx, hwx⟩ := hx
@@ -344,7 +344,7 @@ theorem idealGETensorHom_surjective : Function.Surjective (idealGETensorHom 𝒜
     induction c using MaxAddDegree.componentInductionOn with
     | _ x =>
       obtain ⟨u, hu⟩ := exists_idealGETensorHom_eq_idealGEMk 𝒜 (OrderDual.ofDual j)
-        ((mem_filtrationIndex_filtrationLE_iff 𝒜 _ x).mp x.2)
+        ((mem_filtrationIndex_filtrationLE_iff 𝒜 _ x).mp x.property)
       refine ⟨u, hu.trans ?_⟩
       rw [idealGEMk, MaxAddDegree.homogeneousMk_apply]
       rfl

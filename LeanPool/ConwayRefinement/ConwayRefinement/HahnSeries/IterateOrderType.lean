@@ -35,17 +35,17 @@ type of its flattening. -/
 theorem supportOrderType_outer_le_iterateRingEquiv (x : R⟦Γ'⟧⟦Γ⟧) :
     x.supportOrderType ≤ (iterateRingEquiv x).supportOrderType := by
   let inner : ↑x.support → Γ' := fun g ↦ Classical.choose
-    (Function.ne_iff.mp (coeff_fun_eq_zero_iff.not.mpr ((mem_support x g).mp g.2)))
-  have hinner (g : ↑x.support) : (x.coeff g.1).coeff (inner g) ≠ 0 :=
+    (Function.ne_iff.mp (coeff_fun_eq_zero_iff.not.mpr ((mem_support x g).mp g.property)))
+  have hinner (g : ↑x.support) : (x.coeff g.val).coeff (inner g) ≠ 0 :=
     Classical.choose_spec
-      (Function.ne_iff.mp (coeff_fun_eq_zero_iff.not.mpr ((mem_support x g).mp g.2)))
+      (Function.ne_iff.mp (coeff_fun_eq_zero_iff.not.mpr ((mem_support x g).mp g.property)))
   let f : ↑x.support → ↑(iterateRingEquiv x).support := fun g ↦
-    ⟨toLex (g.1, inner g), by
+    ⟨toLex (g.val, inner g), by
       rw [mem_support, iterateRingEquiv_coeff]
       exact hinner g⟩
   have hf : StrictMono f := by
     intro a b hab
-    change toLex (a.1, inner a) < toLex (b.1, inner b)
+    change toLex (a.val, inner a) < toLex (b.val, inner b)
     rw [Prod.Lex.toLex_lt_toLex]
     exact Or.inl hab
   let : WellFoundedLT ↑x.support := x.isPWO_support.isWF

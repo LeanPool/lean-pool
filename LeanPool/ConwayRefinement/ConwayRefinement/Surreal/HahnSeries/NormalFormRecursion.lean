@@ -62,7 +62,7 @@ theorem range_truncIdx_eq_range_trunc (x : SurrealHahnSeries) :
     · rw [trunc_eq_self_iff.2 hx]
       use x.length
       simp
-    · have H : {j : x.support | j.1 ≤ i}.Nonempty := by
+    · have H : {j : x.support | j.val ≤ i}.Nonempty := by
         obtain ⟨j, hj, hj'⟩ := hx
         exact ⟨⟨j, hj⟩, hj'⟩
       obtain ⟨j, hj, hj'⟩ := wellFounded_gt.has_min _ H
@@ -156,12 +156,12 @@ theorem appendSingle_coeff (s : TermSeq) (r : ℝ) (e : Surreal) (hr : r ≠ 0)
         exact lt_of_le_of_ne (Order.lt_add_one_iff.mp hi) h⟩ := rfl
 
 theorem exp_eq_exp_appendSingle (s : TermSeq) (i r e hr he) :
-    s.exp i = (s.appendSingle r e hr he).exp ⟨i.1, by grind⟩ := by
-  rw [appendSingle_exp, dite_eq_right (ne_of_lt i.2)]
+    s.exp i = (s.appendSingle r e hr he).exp ⟨i.val, by grind⟩ := by
+  rw [appendSingle_exp, dite_eq_right (ne_of_lt i.property)]
 
 theorem coeff_eq_coeff_appendSingle (s : TermSeq) (i r e hr he) :
-    s.coeff i = (s.appendSingle r e hr he).coeff ⟨i.1, by grind⟩ := by
-  rw [appendSingle_coeff, dite_eq_right (ne_of_lt i.2)]
+    s.coeff i = (s.appendSingle r e hr he).coeff ⟨i.val, by grind⟩ := by
+  rw [appendSingle_coeff, dite_eq_right (ne_of_lt i.property)]
 
 @[simp, grind =]
 theorem exp_appendSingle_same (s : TermSeq) (r e hr he) :
@@ -181,7 +181,7 @@ theorem coe_appendSingle {s : TermSeq} {r : ℝ} {e : Surreal} (hr : r ≠ 0) (h
   · obtain ⟨j, rfl⟩ := hj
     rw [coeff_add_apply]
     conv_lhs => rw [exp_eq_exp_appendSingle s j r e hr he]
-    rw [coeff_coe, appendSingle_coeff, dite_eq_right (ne_of_lt j.2), coeff_coe,
+    rw [coeff_coe, appendSingle_coeff, dite_eq_right (ne_of_lt j.property), coeff_coe,
       coeff_single_of_ne (ne_of_lt (he j)), add_zero]
   · rw [coeff_add_apply, coeff_coe_of_notMem hj, zero_add]
     obtain rfl | he := eq_or_ne e j
@@ -197,7 +197,7 @@ theorem coe_appendSingle {s : TermSeq} {r : ℝ} {e : Surreal} (hr : r ≠ 0) (h
         refine ⟨⟨k, ?_⟩, hk⟩
         have hk' : ↑k ≤ s.length := by
           rw [← Order.lt_add_one_iff, ← appendSingle_length]
-          exact k.2
+          exact k.property
         exact lt_of_le_of_ne hk' ‹↑k ≠ s.length›
 
 /-- Truncate a `TermSeq` at the i-th term. -/
@@ -360,7 +360,7 @@ theorem length_single_le (i : Surreal) (r : ℝ) : length (.single i r) ≤ 1 :=
   obtain rfl | hr := eq_or_ne r 0 <;> simp_all
 
 private theorem isLeast_support_succ {x : SurrealHahnSeries} {o : Ordinal} (h : x.length = o + 1) :
-    (x.exp ⟨o, by simp_all⟩).1 ∈ lowerBounds x.support := by
+    (x.exp ⟨o, by simp_all⟩).val ∈ lowerBounds x.support := by
   refine fun j hj ↦ ?_
   change _ ≤ ↑(⟨j, hj⟩ : x.support)
   rw [← symm_exp_le_symm_exp_iff, x.exp.symm_apply_apply, ← Subtype.coe_le_coe, ← lt_add_one_iff]
@@ -430,7 +430,7 @@ theorem length_truncIdx_add_single {x : SurrealHahnSeries} (i : Iio x.length) {r
     (x.truncIdx i + single (x.exp i) r).length = i + 1 := by
   rw [length_add_single _ hr, length_truncIdx]
   · grind
-  · rw [truncIdx_of_lt i.2, support_trunc]
+  · rw [truncIdx_of_lt i.property, support_trunc]
     aesop
 
 theorem length_truncIdx_add_single_le {x : SurrealHahnSeries} (i : Iio x.length) (r : ℝ) :

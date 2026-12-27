@@ -74,33 +74,33 @@ theorem exists_germOrdinalValue_convolution_remainder_lt
     (b c : SeriesWithOrdinalValueAboveOne K)
     (hp : b.principalValue ≤ c.principalValue) :
     ∃ η < (0 : ℝ), ∀ γ : ℝ, η < γ → γ < 0 →
-      germOrdinalValue (germAt ((b.1 * c.1 : Series K) : K⟦ℝ⟧) γ
-          - germAt (b.1 : K⟦ℝ⟧) γ * toGerm c.1
-          - toGerm b.1 * germAt (c.1 : K⟦ℝ⟧) γ)
-        < b.residualValue * ordinalValue c.1 := by
+      germOrdinalValue (germAt ((b.val * c.val : Series K) : K⟦ℝ⟧) γ
+          - germAt (b.val : K⟦ℝ⟧) γ * toGerm c.val
+          - toGerm b.val * germAt (c.val : K⟦ℝ⟧) γ)
+        < b.residualValue * ordinalValue c.val := by
   classical
   obtain ⟨ηb, hηb, hcutb⟩ := exists_ordinalValue_translatedTruncation_le b
   obtain ⟨ηc, hηc, hcutc⟩ := exists_ordinalValue_translatedTruncation_le c
   refine ⟨max ηb ηc, max_lt hηb hηc, fun γ hγlow hγ ↦ ?_⟩
   have hηbγ : ηb < γ := (le_max_left ηb ηc).trans_lt hγlow
   have hηcγ : ηc < γ := (le_max_right ηb ηc).trans_lt hγlow
-  have hclosb : closure (b.1 : K⟦ℝ⟧).support ⊆ Set.Iic 0 :=
-    closure_minimal (HahnSeries.Nonpositive.support_subset b.1) isClosed_Iic
-  have hclosc : closure (c.1 : K⟦ℝ⟧).support ⊆ Set.Iic 0 :=
-    closure_minimal (HahnSeries.Nonpositive.support_subset c.1) isClosed_Iic
-  set X : NatOrdinal := b.residualValue * ordinalValue c.1 with hXdef
+  have hclosb : closure (b.val : K⟦ℝ⟧).support ⊆ Set.Iic 0 :=
+    closure_minimal (HahnSeries.Nonpositive.support_subset b.val) isClosed_Iic
+  have hclosc : closure (c.val : K⟦ℝ⟧).support ⊆ Set.Iic 0 :=
+    closure_minimal (HahnSeries.Nonpositive.support_subset c.val) isClosed_Iic
+  set X : NatOrdinal := b.residualValue * ordinalValue c.val with hXdef
   have hρb : (0 : NatOrdinal) < b.residualValue :=
     pos_iff_ne_zero.mpr b.residualValue_ne_zero
   have hρc : (0 : NatOrdinal) < c.residualValue :=
     pos_iff_ne_zero.mpr c.residualValue_ne_zero
-  have hvc : (0 : NatOrdinal) < ordinalValue c.1 := lt_trans zero_lt_one c.2
+  have hvc : (0 : NatOrdinal) < ordinalValue c.val := lt_trans zero_lt_one c.property
   have hXpos : 0 < X := mul_pos hρb hvc
   set f : ℝ → Germ K :=
-    fun β ↦ germAt (b.1 : K⟦ℝ⟧) β * germAt (c.1 : K⟦ℝ⟧) (γ - β) with hfdef
-  set T := convolutionIndex (b.1 : K⟦ℝ⟧) (c.1 : K⟦ℝ⟧) γ with hTdef
-  have hfγ : f γ = germAt (b.1 : K⟦ℝ⟧) γ * toGerm c.1 := by
+    fun β ↦ germAt (b.val : K⟦ℝ⟧) β * germAt (c.val : K⟦ℝ⟧) (γ - β) with hfdef
+  set T := convolutionIndex (b.val : K⟦ℝ⟧) (c.val : K⟦ℝ⟧) γ with hTdef
+  have hfγ : f γ = germAt (b.val : K⟦ℝ⟧) γ * toGerm c.val := by
     simp only [hfdef, sub_self, germAt_apply, translatedTruncation_zero]
-  have hf0 : f 0 = toGerm b.1 * germAt (c.1 : K⟦ℝ⟧) γ := by
+  have hf0 : f 0 = toGerm b.val * germAt (c.val : K⟦ℝ⟧) γ := by
     simp only [hfdef, sub_zero, germAt_apply, translatedTruncation_zero]
   have hfγzero : γ ∉ T → f γ = 0 := by
     intro hmem
@@ -108,7 +108,7 @@ theorem exists_germOrdinalValue_convolution_remainder_lt
     push Not at hmem
     simp only [sub_self] at hmem
     simp only [hfdef, sub_self]
-    by_cases hb : γ ∈ closure (b.1 : K⟦ℝ⟧).support
+    by_cases hb : γ ∈ closure (b.val : K⟦ℝ⟧).support
     · rw [germAt_eq_zero_of_not_mem_closure_support (hmem hb), mul_zero]
     · rw [germAt_eq_zero_of_not_mem_closure_support hb, zero_mul]
   have hf0zero : (0 : ℝ) ∉ T → f 0 = 0 := by
@@ -117,7 +117,7 @@ theorem exists_germOrdinalValue_convolution_remainder_lt
     push Not at hmem
     simp only [sub_zero] at hmem
     simp only [hfdef, sub_zero]
-    by_cases hb : (0 : ℝ) ∈ closure (b.1 : K⟦ℝ⟧).support
+    by_cases hb : (0 : ℝ) ∈ closure (b.val : K⟦ℝ⟧).support
     · rw [germAt_eq_zero_of_not_mem_closure_support (hmem hb), mul_zero]
     · rw [germAt_eq_zero_of_not_mem_closure_support hb, zero_mul]
   have hstep1 : ∑ β ∈ T, f β = f γ + ∑ β ∈ T.erase γ, f β := by
@@ -131,10 +131,10 @@ theorem exists_germOrdinalValue_convolution_remainder_lt
     by_cases hmem : (0 : ℝ) ∈ T.erase γ
     · exact (Finset.add_sum_erase _ f hmem).symm
     · rw [Finset.erase_eq_of_notMem hmem, hf0zero (fun h ↦ hmem (hmem0.mpr h)), zero_add]
-  have hcoe : ((b.1 * c.1 : Series K) : K⟦ℝ⟧) = (b.1 : K⟦ℝ⟧) * (c.1 : K⟦ℝ⟧) := rfl
-  have hrewrite : germAt ((b.1 * c.1 : Series K) : K⟦ℝ⟧) γ
-      - germAt (b.1 : K⟦ℝ⟧) γ * toGerm c.1
-      - toGerm b.1 * germAt (c.1 : K⟦ℝ⟧) γ
+  have hcoe : ((b.val * c.val : Series K) : K⟦ℝ⟧) = (b.val : K⟦ℝ⟧) * (c.val : K⟦ℝ⟧) := rfl
+  have hrewrite : germAt ((b.val * c.val : Series K) : K⟦ℝ⟧) γ
+      - germAt (b.val : K⟦ℝ⟧) γ * toGerm c.val
+      - toGerm b.val * germAt (c.val : K⟦ℝ⟧) γ
       = ∑ β ∈ (T.erase γ).erase 0, f β := by
     rw [hcoe, germAt_mul, ← hTdef, ← hfdef, hstep1, hstep2, ← hfγ, ← hf0]
     abel
@@ -154,15 +154,15 @@ theorem exists_germOrdinalValue_convolution_remainder_lt
   obtain ⟨α₂, hα₂, hα₂le⟩ :=
     hcutc (γ - β) (by linarith) (by linarith)
   have hgerm : germOrdinalValue (f β) ≤
-      ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) β) *
-        ordinalValue (translatedTruncation (c.1 : K⟦ℝ⟧) (γ - β)) := by
+      ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) β) *
+        ordinalValue (translatedTruncation (c.val : K⟦ℝ⟧) (γ - β)) := by
     simpa only [hfdef, germAt_apply, toGerm_apply, germOrdinalValue_mk] using
-      germOrdinalValue_mul_le_naturalMul (germAt (b.1 : K⟦ℝ⟧) β)
-        (germAt (c.1 : K⟦ℝ⟧) (γ - β))
-  have hb₁ : ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) β) ≤
+      germOrdinalValue_mul_le_naturalMul (germAt (b.val : K⟦ℝ⟧) β)
+        (germAt (c.val : K⟦ℝ⟧) (γ - β))
+  have hb₁ : ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) β) ≤
       NatOrdinal.of (b.residualValue.val * α₁) := by
     simpa using NatOrdinal.of.le_iff_le.mpr hα₁le
-  have hc₁ : ordinalValue (translatedTruncation (c.1 : K⟦ℝ⟧) (γ - β)) ≤
+  have hc₁ : ordinalValue (translatedTruncation (c.val : K⟦ℝ⟧) (γ - β)) ≤
       NatOrdinal.of (c.residualValue.val * α₂) := by
     simpa using NatOrdinal.of.le_iff_le.mpr hα₂le
   have hfinal : NatOrdinal.of (b.residualValue.val * α₁) *
@@ -186,10 +186,10 @@ theorem exists_ordinalValue_convolution_remainder_lt
     (hp : b.principalValue ≤ c.principalValue) :
     ∃ η < (0 : ℝ), ∀ γ : ℝ, η < γ → γ < 0 →
       ordinalValue
-          (translatedTruncation (((b.1 * c.1 : Series K) : K⟦ℝ⟧)) γ
-            - translatedTruncation (b.1 : K⟦ℝ⟧) γ * c.1
-            - b.1 * translatedTruncation (c.1 : K⟦ℝ⟧) γ) <
-        b.residualValue * ordinalValue c.1 := by
+          (translatedTruncation (((b.val * c.val : Series K) : K⟦ℝ⟧)) γ
+            - translatedTruncation (b.val : K⟦ℝ⟧) γ * c.val
+            - b.val * translatedTruncation (c.val : K⟦ℝ⟧) γ) <
+        b.residualValue * ordinalValue c.val := by
   obtain ⟨η, hη, hrem⟩ := exists_germOrdinalValue_convolution_remainder_lt b c hp
   refine ⟨η, hη, fun γ hηγ hγ ↦ ?_⟩
   have hrem' := hrem γ hηγ hγ

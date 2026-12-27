@@ -84,7 +84,8 @@ theorem dvd_or_dvd_of_homogeneous_dvd_or_dvd
         exact Nat.add_lt_add_right (card_support_sub_lt A hmne) _
       rcases ih _ hlt _ _ hrest rfl with hrec | hrec
       · refine Or.inl ?_
-        have hx' : x = (x - DirectSum.of A m (x m)) + DirectSum.of A m (x m) := by abel
+        have hx' : x = (x - DirectSum.of A m (x m)) + DirectSum.of A m (x m) :=
+          (sub_add_cancel x (DirectSum.of A m (x m))).symm
         rw [hx']
         exact dvd_add hrec hxm
       · exact Or.inr hrec
@@ -98,7 +99,8 @@ theorem dvd_or_dvd_of_homogeneous_dvd_or_dvd
       rcases ih _ hlt _ _ hrest rfl with hrec | hrec
       · exact Or.inl hrec
       · refine Or.inr ?_
-        have hy' : y = (y - DirectSum.of A p (y p)) + DirectSum.of A p (y p) := by abel
+        have hy' : y = (y - DirectSum.of A p (y p)) + DirectSum.of A p (y p) :=
+          (sub_add_cancel y (DirectSum.of A p (y p))).symm
         rw [hy']
         exact dvd_add hrec hyp
 

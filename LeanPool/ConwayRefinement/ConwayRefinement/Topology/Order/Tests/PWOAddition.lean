@@ -75,13 +75,14 @@ theorem accumulation : (0 : ℝ) ∈ derivedSet (closure (range negRecip)) := by
 
 /-- The proper-map theorem applies to a support with a genuine accumulation point. -/
 theorem proper_add :
-    IsProperMap (fun p : closure (range negRecip) ×ˢ closure (range negRecip) ↦ p.1.1 + p.1.2) :=
+    IsProperMap (fun p : closure (range negRecip) ×ˢ closure (range negRecip) ↦
+      p.val.1 + p.val.2) :=
   negRecip_pwo.closure.isProperMap_add negRecip_pwo.closure isClosed_closure isClosed_closure
 
 /-- The addition fiber is finite although addition is not injective on the support square. -/
 theorem finite_noninjective_fiber :
     let s := closure (range negRecip)
-    let f := fun p : s ×ˢ s ↦ p.1.1 + p.1.2
+    let f := fun p : s ×ˢ s ↦ p.val.1 + p.val.2
     (f ⁻¹' {negRecip 0 + negRecip 1}).Finite ∧ ¬Function.Injective f := by
   dsimp only
   refine ⟨negRecip_pwo.closure.finite_subtype_add_fiber negRecip_pwo.closure _, ?_⟩
@@ -91,12 +92,12 @@ theorem finite_noninjective_fiber :
   let q : closure (range negRecip) ×ˢ closure (range negRecip) :=
     ⟨(negRecip 1, negRecip 0), subset_closure (mem_range_self 1), subset_closure (mem_range_self 0)⟩
   have he : p = q := hinj (by exact add_comm _ _)
-  have hfst : negRecip 0 = negRecip 1 := congrArg (fun p ↦ p.1.1) he
+  have hfst : negRecip 0 = negRecip 1 := congrArg (fun p ↦ p.val.1) he
   exact (negRecip_strictMono (by decide : 0 < 1)).ne hfst
 
 /-- Empty supports are permitted by the proper-map statement. -/
 theorem empty_left : IsProperMap (fun p : (∅ : Set ℝ) ×ˢ closure (range negRecip) ↦
-    p.1.1 + p.1.2) :=
+    p.val.1 + p.val.2) :=
   Set.isPWO_empty.isProperMap_add negRecip_pwo.closure isClosed_empty isClosed_closure
 
 /-- A Hahn series with coefficient one on the negative reciprocal sequence and zero elsewhere. -/
@@ -321,7 +322,7 @@ theorem leibniz_infinite_square :
       Ordinal.one_lt_omega0.trans_le accumulatingSeries_positive_rank.2⟩
   have hρ : 0 < NatOrdinal.of B.residualFactor :=
     pos_iff_ne_zero.mpr B.residualFactor_isAdditivelyPrincipal.ne_zero
-  have hV : 0 < NatOrdinal.of B.val := pos_iff_ne_zero.mpr B.2.1.ne_zero
+  have hV : 0 < NatOrdinal.of B.val := pos_iff_ne_zero.mpr B.property.1.ne_zero
   refine ⟨NatOrdinal.of B.residualFactor * NatOrdinal.of B.val, mul_pos hρ hV, ?_, ?_⟩
   · apply mul_lt_mul_of_pos_right _ hV
     change NatOrdinal.of B.residualFactor < NatOrdinal.of B.val
@@ -428,7 +429,7 @@ theorem power_remainder_infinite_support (m : ℕ) :
       Ordinal.one_lt_omega0.trans_le accumulatingSeries_positive_rank.2⟩
   have hρ : 0 < NatOrdinal.of B.residualFactor :=
     pos_iff_ne_zero.mpr B.residualFactor_isAdditivelyPrincipal.ne_zero
-  have hV : 0 < NatOrdinal.of B.val := pos_iff_ne_zero.mpr B.2.1.ne_zero
+  have hV : 0 < NatOrdinal.of B.val := pos_iff_ne_zero.mpr B.property.1.ne_zero
   have hlt : NatOrdinal.of B.residualFactor < NatOrdinal.of B.val := by
     rw [← B.naturalResidual_mul_naturalPrincipal]
     simpa only [mul_one] using mul_lt_mul_of_pos_left

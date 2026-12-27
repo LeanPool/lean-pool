@@ -90,7 +90,7 @@ theorem exists_le_wpow_le_ordinalValue_translatedTruncation_of_le_supportOrderTy
       simp [and_comm]
     · exact ⟨D, le_rfl, heq.symm⟩
   have hne : D₀.support.Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro h
     have h0 : D₀.supportOrderType = 0 := by
       rw [supportOrderType_eq_setOrderType]
@@ -122,7 +122,7 @@ theorem exists_le_wpow_le_ordinalValue_translatedTruncation_of_le_supportOrderTy
     obtain ⟨y, hy, hθy⟩ := exists_lt_of_lt_csSup hne hθ
     have hpos : (truncGT θ D₀).supportOrderType ≠ 0 := by
       rw [supportOrderType_eq_setOrderType, Ne, Set.IsPWO.orderType_eq_zero, support_truncGT]
-      exact Set.nonempty_iff_ne_empty.mp ⟨y, hy, hθy⟩
+      exact Set.ne_empty_iff_nonempty.mpr ⟨y, hy, hθy⟩
     have hlow : (truncLE θ D₀).supportOrderType < (ω^ ρ).val := by
       by_contra hge
       rw [not_lt] at hge

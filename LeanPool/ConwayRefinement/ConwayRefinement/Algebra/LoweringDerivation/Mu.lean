@@ -176,7 +176,7 @@ theorem map_mem_funAtZeroMinusIdeal_idealGE {j : ℕ} (hj : 1 ≤ j) {H : R} (hH
   obtain ⟨n, c, g, rfl⟩ := Submodule.mem_span_set'.mp hH
   rw [map_sum]
   refine Submodule.sum_mem _ fun i _ ↦ ?_
-  obtain ⟨e, hje, hge⟩ := (mem_idealGEGenerators_iff 𝒜 j (g i)).mp (g i).2
+  obtain ⟨e, hje, hge⟩ := (mem_idealGEGenerators_iff 𝒜 j (g i)).mp (g i).property
   rw [smul_eq_mul, hΔ.map_mul]
   refine Submodule.add_mem _ ?_ ?_
   · exact mul_mem_funAtZeroMinusIdeal_of_const_mem
@@ -197,7 +197,7 @@ variable (𝒜)
 def muMulLeft (j : ℕ) (a : 𝒜 (j : NatOrdinal)) :
     Fibre 𝒜 →ₗ[E] R ⧸ idealGE 𝒜 (j + 1) :=
   (Submodule.mapQ (fibreIdeal 𝒜) (idealGE 𝒜 (j + 1)) (LinearMap.mulLeft R (a : R))
-    fun _ hx ↦ mul_mem_idealGE 𝒜 (mem_idealGE_of_mem 𝒜 le_rfl a.2) hx).restrictScalars E
+    fun _ hx ↦ mul_mem_idealGE 𝒜 (mem_idealGE_of_mem 𝒜 le_rfl a.property) hx).restrictScalars E
 
 omit [GradedAlgebra 𝒜] in
 theorem fibreMap_eq_mk (b : R) : fibreMap 𝒜 b = Submodule.Quotient.mk b := rfl
@@ -279,7 +279,7 @@ theorem exists_mu_eq {j : ℕ} {H : R} (hH : H ∈ idealGE 𝒜 j) :
   classical
   rw [idealGE_eq_span] at hH
   obtain ⟨n, c, g, rfl⟩ := Submodule.mem_span_set'.mp hH
-  choose e hje hge using fun i ↦ (mem_idealGEGenerators_iff 𝒜 j (g i)).mp (g i).2
+  choose e hje hge using fun i ↦ (mem_idealGEGenerators_iff 𝒜 j (g i)).mp (g i).property
   let a : Fin n → 𝒜 (j : NatOrdinal) := fun i ↦
     if h : e i = j then ⟨g i, h ▸ hge i⟩ else 0
   refine ⟨∑ i ∈ Finset.univ.filter (fun i ↦ e i = j), a i ⊗ₜ[E] fibreMap 𝒜 (c i), ?_⟩
@@ -334,9 +334,9 @@ theorem exists_homogeneous_mu_eq {j : ℕ} {α : NatOrdinal} (hj : j ≤ α.cons
   classical
   induction T using TensorProduct.inductionOn with
   | tmul a c =>
-    obtain ⟨b, hb, hbc⟩ := exists_mem_of_mem_fibreGrade 𝒜 c.2
-    refine ⟨(a : R) * b, ?_, Ideal.mul_mem_right _ _ (mem_idealGE_of_mem 𝒜 le_rfl a.2), ?_⟩
-    · have h := SetLike.mul_mem_graded a.2 hb
+    obtain ⟨b, hb, hbc⟩ := exists_mem_of_mem_fibreGrade 𝒜 c.property
+    refine ⟨(a : R) * b, ?_, Ideal.mul_mem_right _ _ (mem_idealGE_of_mem 𝒜 le_rfl a.property), ?_⟩
+    · have h := SetLike.mul_mem_graded a.property hb
       have hsum : (j : NatOrdinal) + α.removeNat j = α := by
         rw [add_comm]
         exact NatOrdinal.removeNat_add_natCast hj
@@ -386,12 +386,12 @@ def derivLinear (j : ℕ) :
     𝒜 ((j + 1 : ℕ) : NatOrdinal) →ₗ[E] FunAtZeroMinus (𝒜 (j : NatOrdinal)) :=
   (funAtZeroMinusSubmoduleEquiv (𝒜 (j : NatOrdinal))).symm.toLinearMap.comp
     ((Δ.comp (𝒜 ((j + 1 : ℕ) : NatOrdinal)).subtype).codRestrict _ fun a ↦ by
-      simpa using hΔ.mem_lower_natCast (j := j + 1) (Nat.le_add_left 1 j) a.2)
+      simpa using hΔ.mem_lower_natCast (j := j + 1) (Nat.le_add_left 1 j) a.property)
 
 omit [GradedAlgebra 𝒜] in
 theorem funAtZeroMinusSubmoduleMap_derivLinear (j : ℕ) (a : 𝒜 ((j + 1 : ℕ) : NatOrdinal)) :
     funAtZeroMinusSubmoduleMap _ (hΔ.derivLinear j a) = Δ a := by
-  rw [derivLinear, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [derivLinear, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     ← coe_funAtZeroMinusSubmoduleEquiv_apply, LinearEquiv.apply_symm_apply]
   rfl
 
@@ -400,7 +400,7 @@ theorem derivLinear_injective (j : ℕ) : Function.Injective (hΔ.derivLinear j)
   intro a a' h
   apply Subtype.ext
   refine sub_eq_zero.mp (hΔ.injective (natCast_constantCoeff_pos (j + 1) (Nat.le_add_left 1 j))
-    ((𝒜 ((j + 1 : ℕ) : NatOrdinal)).sub_mem a.2 a'.2) ?_)
+    ((𝒜 ((j + 1 : ℕ) : NatOrdinal)).sub_mem a.property a'.property) ?_)
   rw [map_sub, ← hΔ.funAtZeroMinusSubmoduleMap_derivLinear j,
     ← hΔ.funAtZeroMinusSubmoduleMap_derivLinear j, h, sub_self]
 
@@ -444,7 +444,7 @@ theorem map_sum_mul_sub_mem_funAtZeroMinusIdeal {ι : Type*} (s : Finset ι) (j 
       funAtZeroMinusIdeal E (idealGE 𝒜 (j + 1)) :=
     Submodule.sum_mem _ fun p _ ↦ by
       rw [mul_comm]
-      exact mul_mem_funAtZeroMinusIdeal_of_const_mem (mem_idealGE_of_mem 𝒜 le_rfl (a p).2) _
+      exact mul_mem_funAtZeroMinusIdeal_of_const_mem (mem_idealGE_of_mem 𝒜 le_rfl (a p).property) _
   have h1 : ∑ p ∈ s, Δ (a p : R) * (b p : FunAtZeroMinus R) =
       ∑ p ∈ s, ((fun γ ↦ (hΔ.derivRep j (a p) γ : R) * b p : ℝ → R) : FunAtZeroMinus R) :=
     Finset.sum_congr rfl fun p _ ↦ by rw [hΔ.map_eq_coe_derivRep j (a p), coe_mul_const]
@@ -493,7 +493,7 @@ theorem mu_injective (h0 : GradeZeroScalars 𝒜) (j : ℕ) : Function.Injective
     obtain ⟨S, rfl⟩ := TensorProduct.exists_finset T
     choose b hb using fun p : 𝒜 ((0 : ℕ) : NatOrdinal) × Fibre 𝒜 ↦ fibreMap_surjective 𝒜 p.2
     choose e he using fun p : 𝒜 ((0 : ℕ) : NatOrdinal) × Fibre 𝒜 ↦
-      h0 p.1 (Nat.cast_zero (R := NatOrdinal) ▸ p.1.2)
+      h0 p.1 (Nat.cast_zero (R := NatOrdinal) ▸ p.1.property)
     have hp : ∀ p : 𝒜 ((0 : ℕ) : NatOrdinal) × Fibre 𝒜, p.1 = e p • gradeZeroOne 𝒜 := fun p ↦
       Subtype.ext (by
         rw [Submodule.coe_smul, coe_gradeZeroOne, ← Algebra.algebraMap_eq_smul_one]

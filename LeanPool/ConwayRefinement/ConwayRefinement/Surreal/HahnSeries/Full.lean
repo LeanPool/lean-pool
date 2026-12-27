@@ -99,13 +99,13 @@ theorem toFullHahnSeries_injective :
     coeff_toHahnSeries] using hcoeff
 
 private theorem toFullHahnSeries_eq_ofLex_toHahnSeries (x : Surreal.{u}) :
-    x.toFullHahnSeries = ofLex x.toHahnSeries.1 := by
+    x.toFullHahnSeries = ofLex x.toHahnSeries.val := by
   ext i
   rw [coeff_toFullHahnSeries, ← coeff_toHahnSeries]
   rfl
 
 private theorem ofLex_coe_mul (x y : SurrealHahnSeries.{u}) :
-    ofLex (x * y).1 = ofLex x.1 * ofLex y.1 := by
+    ofLex (x * y).val = ofLex x.val * ofLex y.val := by
   with_unfolding_all rfl
 
 /-- The full Conway Hahn-series map preserves arbitrary surreal products. -/
@@ -113,11 +113,11 @@ private theorem ofLex_coe_mul (x y : SurrealHahnSeries.{u}) :
 theorem toFullHahnSeries_mul (x y : Surreal.{u}) :
     (x * y).toFullHahnSeries = x.toFullHahnSeries * y.toFullHahnSeries := by
   calc
-    (x * y).toFullHahnSeries = ofLex (x * y).toHahnSeries.1 :=
+    (x * y).toFullHahnSeries = ofLex (x * y).toHahnSeries.val :=
       toFullHahnSeries_eq_ofLex_toHahnSeries (x * y)
-    _ = ofLex (x.toHahnSeries * y.toHahnSeries).1 := by
+    _ = ofLex (x.toHahnSeries * y.toHahnSeries).val := by
       rw [toHahnSeries_mul]
-    _ = ofLex x.toHahnSeries.1 * ofLex y.toHahnSeries.1 :=
+    _ = ofLex x.toHahnSeries.val * ofLex y.toHahnSeries.val :=
       ofLex_coe_mul x.toHahnSeries y.toHahnSeries
     _ = x.toFullHahnSeries * y.toFullHahnSeries := by
       rw [← toFullHahnSeries_eq_ofLex_toHahnSeries,

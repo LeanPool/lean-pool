@@ -161,24 +161,24 @@ theorem length_coe (s : TermSeq) : length s = s.length := by
   exact (relIso s).ordinalType_congr.symm
 
 @[simp, grind =]
-theorem exp_coe (s : TermSeq) (i) : exp s i = s.exp ⟨i, by simpa using i.2⟩ := by
+theorem exp_coe (s : TermSeq) (i) : exp s i = s.exp ⟨i, by simpa using i.property⟩ := by
   let e : (· < · : Iio (length (s : SurrealHahnSeries)) → _) ≃r
       (· > · : support (s : SurrealHahnSeries) → _) :=
     RelIso.ofSurjective
       { toFun := fun j ↦
-          ⟨s.exp ⟨j, by simpa using j.2⟩, by
+          ⟨s.exp ⟨j, by simpa using j.property⟩, by
             rw [support_coe]
-            exact ⟨⟨j, by simpa using j.2⟩, rfl⟩⟩
+            exact ⟨⟨j, by simpa using j.property⟩, rfl⟩⟩
         inj' := fun a b h ↦ by
           apply_fun Subtype.val at h
           have hab :
-              (⟨a, by simpa using a.2⟩ : Iio s.length) =
-                ⟨b, by simpa using b.2⟩ :=
+              (⟨a, by simpa using a.property⟩ : Iio s.length) =
+                ⟨b, by simpa using b.property⟩ :=
             s.exp_strictAnti.injective h
-          exact Subtype.ext (congrArg (fun z : Iio s.length ↦ z.1) hab)
+          exact Subtype.ext (congrArg (fun z : Iio s.length ↦ z.val) hab)
         map_rel_iff' := by
           intro a b
-          change s.exp ⟨a, by simpa using a.2⟩ > s.exp ⟨b, by simpa using b.2⟩ ↔
+          change s.exp ⟨a, by simpa using a.property⟩ > s.exp ⟨b, by simpa using b.property⟩ ↔
             a < b
           constructor
           · intro h
@@ -189,7 +189,7 @@ theorem exp_coe (s : TermSeq) (i) : exp s i = s.exp ⟨i, by simpa using i.2⟩ 
         rintro ⟨j, hj⟩
         rw [support_coe] at hj
         obtain ⟨k, rfl⟩ := hj
-        exact ⟨⟨k, by rw [length_coe]; exact k.2⟩, rfl⟩)
+        exact ⟨⟨k, by rw [length_coe]; exact k.property⟩, rfl⟩)
   have hexp : exp (s : SurrealHahnSeries) = e := Subsingleton.elim _ _
   rw [hexp]
   rfl

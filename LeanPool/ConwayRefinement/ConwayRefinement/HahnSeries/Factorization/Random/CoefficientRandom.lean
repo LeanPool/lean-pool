@@ -126,7 +126,7 @@ theorem IsMutuallyCoefficientRandom.truncationsIndependent {ι : Type} {b : ι �
   let v : P → P → Option (coefficientIndex b) := fun q k ↦
     if h : (j k, γ k + x q) ∈ coefficientIndex b then some ⟨(j k, γ k + x q), h⟩ else none
   have hM : ∀ q k, M q k = (v q k).elim 0 (fun p : coefficientIndex b ↦
-      ((b p.1.1 : Series K) : K⟦ℝ⟧).coeff p.1.2) := by
+      ((b p.val.1 : Series K) : K⟦ℝ⟧).coeff p.val.2) := by
     intro q k
     simp only [M, Matrix.of_apply, v]
     rw [hcoeff q k]

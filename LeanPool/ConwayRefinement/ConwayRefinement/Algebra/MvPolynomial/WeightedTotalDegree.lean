@@ -89,7 +89,7 @@ theorem weightedTotalDegree_sub_weightedHomogeneousComponent_lt (F : MvPolynomia
   · have hs' : AddMonoidAlgebra.coeff (F - G) s ≠ 0 := mem_support_iff.mp hs
     have hsub : AddMonoidAlgebra.coeff (F - G) s =
         if Finsupp.weight w s = d then 0 else AddMonoidAlgebra.coeff F s := by
-      rw [coeff_sub, hG, coeff_weightedHomogeneousComponent]
+      rw [AddMonoidAlgebra.coeff_sub_apply, hG, coeff_weightedHomogeneousComponent]
       split_ifs <;> simp
     have hne : Finsupp.weight w s ≠ d := by
       intro heq
@@ -104,7 +104,8 @@ theorem weightedTotalDegree_sub_weightedHomogeneousComponent_lt (F : MvPolynomia
     have hs' : AddMonoidAlgebra.coeff (F - G) s ≠ 0 := mem_support_iff.mp hs
     have hweight : Finsupp.weight w s = d := by
       rw [← heq, weightedTotalDegree, hsup]
-    rw [coeff_sub, hG, coeff_weightedHomogeneousComponent, ite_eq_left hweight, sub_self] at hs'
+    rw [AddMonoidAlgebra.coeff_sub_apply, hG, coeff_weightedHomogeneousComponent,
+      ite_eq_left hweight, sub_self] at hs'
     exact hs' rfl
 
 end CommRing

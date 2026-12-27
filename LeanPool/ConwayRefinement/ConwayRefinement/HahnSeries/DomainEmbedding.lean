@@ -162,7 +162,7 @@ def mapDomainFiniteSupport (f : G →+ H) (hfi : Function.Injective f)
       rw [mem_finiteSupportSubring_iff]
       change (mapDomain f hfi hf (b : Nonpositive G K) : K⟦H⟧).support.Finite
       rw [support_mapDomain]
-      exact ((mem_finiteSupportSubring_iff (b : Nonpositive G K)).mp b.2).image f)
+      exact ((mem_finiteSupportSubring_iff (b : Nonpositive G K)).mp b.property).image f)
 
 /-- The finite-support exponent-domain map is the restriction of `mapDomain`. -/
 @[simp]

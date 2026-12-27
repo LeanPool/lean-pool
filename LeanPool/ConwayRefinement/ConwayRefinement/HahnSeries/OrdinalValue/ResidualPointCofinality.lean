@@ -161,7 +161,7 @@ private theorem exists_cofinal_final_block_of_orderType_eq_mul
   have hSne : S.Nonempty := ⟨z, hzS⟩
   have hdne : d ≠ 0 := Ordinal.sub_ne_zero_iff_lt.mpr hkType
   have hUne : U.Nonempty := by
-    apply Set.nonempty_iff_ne_empty.mpr
+    apply Set.ne_empty_iff_nonempty.mp
     intro hUempty
     have hzero := hU.orderType_eq_zero.mpr hUempty
     rw [hUType] at hzero
@@ -180,7 +180,7 @@ private theorem exists_cofinal_final_block_of_orderType_eq_mul
   obtain ⟨A, B, hA, hB, hAS, hBS, hAB, hAType, hBType, hSUnion⟩ :=
     (hS.orderType_eq_add_iff (rho * c) rho).mp hSTypeSplit
   have hBne : B.Nonempty := by
-    apply Set.nonempty_iff_ne_empty.mpr
+    apply Set.ne_empty_iff_nonempty.mp
     intro hBempty
     have hzero := hB.orderType_eq_zero.mpr hBempty
     rw [hBType] at hzero
@@ -230,7 +230,7 @@ private theorem ordinalValue_translatedTruncation_eq_of_cofinal_final_block
     rw [hBType]
     exact hrhoLimit
   have hBne : B.Nonempty := by
-    apply Set.nonempty_iff_ne_empty.mpr
+    apply Set.ne_empty_iff_nonempty.mp
     intro hBempty
     have hzero := hB.orderType_eq_zero.mpr hBempty
     rw [hBType] at hzero
@@ -330,9 +330,9 @@ private theorem residualPointSet_isLUB_zero_of_residualValue_eq_one
     (b : SeriesWithOrdinalValueAboveOne K) (hresidual : b.residualValue = 1) :
     IsLUB (residualPointSet b) 0 := by
   obtain ⟨eta, heta, _⟩ :=
-    exists_negativeSupportTail_orderType_eq_ordinalValue b.1 b.2
+    exists_negativeSupportTail_orderType_eq_ordinalValue b.val b.property
   have htailLUB :=
-    isLUB_negativeSupportTail_zero_of_one_lt_ordinalValue b.1 b.2 heta
+    isLUB_negativeSupportTail_zero_of_one_lt_ordinalValue b.val b.property heta
   refine ⟨fun _ hx ↦ (residualPointSet_subset_Iio b hx).le, ?_⟩
   intro a ha
   apply le_of_not_gt
@@ -340,16 +340,16 @@ private theorem residualPointSet_isLUB_zero_of_residualValue_eq_one
   obtain ⟨z, hzTail, haz, _⟩ := htailLUB.exists_between ha0
   have hzTail' := mem_negativeSupportTail_iff.mp hzTail
   obtain ⟨w, hwTail, hzw, _⟩ := htailLUB.exists_between hzTail'.2.2
-  let laterSupport := negativeSupportTail b.1 eta ∩ Set.Ioi z
+  let laterSupport := negativeSupportTail b.val eta ∩ Set.Ioi z
   have hlaterPWO : laterSupport.IsPWO :=
-    (b.1 : K⟦ℝ⟧).isPWO_support.mono fun _ hx ↦
-      negativeSupportTail_subset_support b.1 eta hx.1
+    (b.val : K⟦ℝ⟧).isPWO_support.mono fun _ hx ↦
+      negativeSupportTail_subset_support b.val eta hx.1
   have hwLater : w ∈ laterSupport := ⟨hwTail, hzw⟩
   obtain ⟨y, hyMinimal⟩ := hlaterPWO.exists_minimal ⟨w, hwLater⟩
-  have hyTail : y ∈ negativeSupportTail b.1 eta := hyMinimal.1.1
+  have hyTail : y ∈ negativeSupportTail b.val eta := hyMinimal.1.1
   have hyTail' := mem_negativeSupportTail_iff.mp hyTail
   have hzy : z < y := hyMinimal.1.2
-  have hgap : (b.1 : K⟦ℝ⟧).support ∩ Set.Ioo z y = ∅ := by
+  have hgap : (b.val : K⟦ℝ⟧).support ∩ Set.Ioo z y = ∅ := by
     apply Set.eq_empty_iff_forall_notMem.mpr
     intro x hx
     have hxLater : x ∈ laterSupport := by
@@ -357,8 +357,8 @@ private theorem residualPointSet_isLUB_zero_of_residualValue_eq_one
       apply mem_negativeSupportTail_iff.mpr
       exact ⟨hx.1, hzTail'.2.1.trans hx.2.1, hx.2.2.trans hyTail'.2.2⟩
     exact (not_lt_of_ge (hyMinimal.le hxLater)) hx.2.2
-  have hyValue : ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) y) = 1 :=
-    ordinalValue_translatedTruncation_eq_one_of_isolatedBelow b.1 hyTail'.1 hzy hgap
+  have hyValue : ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) y) = 1 :=
+    ordinalValue_translatedTruncation_eq_one_of_isolatedBelow b.val hyTail'.1 hzy hgap
   have hyResidual : y ∈ residualPointSet b := by
     apply mem_residualPointSet_iff.mpr
     exact ⟨hyTail'.2.2, hyValue.trans hresidual.symm⟩
@@ -368,14 +368,14 @@ private theorem residualPointSet_isLUB_zero_of_one_lt_residualValue
     (b : SeriesWithOrdinalValueAboveOne K) (hresidual : 1 < b.residualValue) :
     IsLUB (residualPointSet b) 0 := by
   obtain ⟨eta, heta, hstable⟩ :=
-    exists_negativeSupportTail_orderType_eq_ordinalValue b.1 b.2
-  let T := negativeSupportTail b.1 eta
+    exists_negativeSupportTail_orderType_eq_ordinalValue b.val b.property
+  let T := negativeSupportTail b.val eta
   let hT : T.IsPWO :=
-    (b.1 : K⟦ℝ⟧).isPWO_support.mono (negativeSupportTail_subset_support b.1 eta)
+    (b.val : K⟦ℝ⟧).isPWO_support.mono (negativeSupportTail_subset_support b.val eta)
   have hT0 : T ⊆ Set.Iio 0 := fun _ hx ↦
     (mem_negativeSupportTail_iff.mp hx).2.2
   have hTLUB : IsLUB T 0 :=
-    isLUB_negativeSupportTail_zero_of_one_lt_ordinalValue b.1 b.2 heta
+    isLUB_negativeSupportTail_zero_of_one_lt_ordinalValue b.val b.property heta
   have hTType : hT.orderType =
       b.residualValue.val * b.principalValue.val :=
     hstable.trans b.residualValue_val_mul_principalValue_val.symm
@@ -394,8 +394,8 @@ private theorem residualPointSet_isLUB_zero_of_one_lt_residualValue
     exists_cofinal_final_block_of_orderType_eq_mul hT hT0 hTLUB
       hresidualPos hprincipalLimit hTType hmax0
   have hgammaValue :
-      ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) gamma) = b.residualValue :=
-    ordinalValue_translatedTruncation_eq_of_cofinal_final_block b.1 b.residualValue
+      ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) gamma) = b.residualValue :=
+    ordinalValue_translatedTruncation_eq_of_cofinal_final_block b.val b.residualValue
       b.residualValue_isAdditivelyPrincipal hresidual hB hBSub hBType hBLUB
         hgamma0 hfinal
   have hgammaResidual : gamma ∈ residualPointSet b :=

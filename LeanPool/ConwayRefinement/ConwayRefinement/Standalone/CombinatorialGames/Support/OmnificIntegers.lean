@@ -37,11 +37,11 @@ namespace ConwayRefinement.Standalone.Oz
 open Order Set
 
 private theorem ofLex_coe_mul (x y : SurrealHahnSeries) :
-    ofLex (x * y).1 = ofLex x.1 * ofLex y.1 := by
+    ofLex (x * y).val = ofLex x.val * ofLex y.val := by
   with_unfolding_all rfl
 
 private theorem ofLex_coe_single (p : Surreal) (r : ℝ) :
-    ofLex (SurrealHahnSeries.single p r).1 =
+    ofLex (SurrealHahnSeries.single p r).val =
       HahnSeries.single (OrderDual.toDual p) r := by
   apply HahnSeries.ext
   funext k
@@ -54,14 +54,14 @@ private theorem ofLex_coe_single (p : Surreal) (r : ℝ) :
     simp [hk, hk']
 
 private theorem mem_support_ofLex_coe_iff (x : SurrealHahnSeries) (k : Surreal) :
-    OrderDual.toDual k ∈ (ofLex x.1).support ↔ k ∈ x.support := by
+    OrderDual.toDual k ∈ (ofLex x.val).support ↔ k ∈ x.support := by
   rfl
 
 private theorem exists_add_eq_of_mem_support_mul
     {x y : SurrealHahnSeries.{u}} {k : Surreal}
     (hk : k ∈ (x * y).support) :
     ∃ p ∈ x.support, ∃ q ∈ y.support, p + q = k := by
-  have hk' : OrderDual.toDual k ∈ (ofLex (x * y).1).support :=
+  have hk' : OrderDual.toDual k ∈ (ofLex (x * y).val).support :=
     (mem_support_ofLex_coe_iff (x * y) k).2 hk
   rw [ofLex_coe_mul] at hk'
   obtain ⟨p, hp, q, hq, hpq⟩ := HahnSeries.support_mul_subset hk'
@@ -207,13 +207,13 @@ abbrev OmnificInteger := ↥(omnificIntegers : Subring SurrealHahnSeries.{u})
 
 /-- The integer coefficient of `ω ^ 0` in an omnific integer's Conway normal form. -/
 def integerConstantCoeff (x : OmnificInteger.{u}) : ℤ :=
-  Classical.choose x.2.2
+  Classical.choose x.property.2
 
 /-- The chosen integer really is the coefficient of `ω ^ 0`. -/
 @[simp]
 theorem coe_integerConstantCoeff (x : OmnificInteger.{u}) :
-    (integerConstantCoeff x : ℝ) = x.1.coeff 0 := by
-  exact Classical.choose_spec x.2.2
+    (integerConstantCoeff x : ℝ) = x.val.coeff 0 := by
+  exact Classical.choose_spec x.property.2
 
 /-- Taking the integer constant coefficient is a ring homomorphism `Oz →+* ℤ`. -/
 def integerConstantCoeffRingHom : OmnificInteger.{u} →+* ℤ where
@@ -225,19 +225,19 @@ def integerConstantCoeffRingHom : OmnificInteger.{u} →+* ℤ where
   map_one' := by
     apply Int.cast_injective (α := ℝ)
     rw [coe_integerConstantCoeff]
-    rw [show (1 : OmnificInteger).1 = (1 : SurrealHahnSeries) by rfl,
+    rw [show (1 : OmnificInteger).val = (1 : SurrealHahnSeries) by rfl,
       one_eq_single_zero]
     simp
   map_add' x y := by
     apply Int.cast_injective (α := ℝ)
     rw [coe_integerConstantCoeff, Int.cast_add, coe_integerConstantCoeff,
       coe_integerConstantCoeff]
-    exact SurrealHahnSeries.coeff_add_apply x.1 y.1 0
+    exact SurrealHahnSeries.coeff_add_apply x.val y.val 0
   map_mul' x y := by
     apply Int.cast_injective (α := ℝ)
     rw [coe_integerConstantCoeff, Int.cast_mul, coe_integerConstantCoeff,
       coe_integerConstantCoeff]
-    exact coeff_zero_mul_of_support_subset_Ici x.2.1 y.2.1
+    exact coeff_zero_mul_of_support_subset_Ici x.property.1 y.property.1
 
 @[simp]
 theorem integerConstantCoeffRingHom_apply (x : OmnificInteger.{u}) :

@@ -54,7 +54,7 @@ namespace GameCode
 def mk (x : ZFSet.{u}) (h : IsGameCode x) : GameCode.{u} := ⟨x, h⟩
 
 /-- The underlying ZFC set of a game code. -/
-def val (x : GameCode.{u}) : ZFSet.{u} := x.val
+def val (x : GameCode.{u}) : ZFSet.{u} := Subtype.val x
 
 instance : Coe GameCode.{u} ZFSet.{u} := ⟨val⟩
 
@@ -62,7 +62,7 @@ instance : Coe GameCode.{u} ZFSet.{u} := ⟨val⟩
 theorem coe_mk (x : ZFSet.{u}) (h : IsGameCode x) : (mk x h : ZFSet.{u}) = x := (rfl)
 
 /-- Every game code satisfies its defining grammar. -/
-theorem isGameCode (x : GameCode.{u}) : IsGameCode (x : ZFSet.{u}) := x.property
+theorem isGameCode (x : GameCode.{u}) : IsGameCode (x : ZFSet.{u}) := Subtype.property x
 
 @[ext]
 theorem ext {x y : GameCode.{u}} (h : (x : ZFSet.{u}) = (y : ZFSet.{u})) : x = y :=
@@ -190,10 +190,12 @@ theorem exists_toZFSet_eq_of_isGameCode {z : ZFSet.{u}} (hz : ZFSet.IsGameCode z
 def zfSetEquiv : IGame.{u} ≃ ZFSet.GameCode.{u} where
   toFun x := ZFSet.GameCode.mk (toZFSet x) (isGameCode_toZFSet x)
   invFun z := Classical.choose (exists_toZFSet_eq_of_isGameCode z.isGameCode)
-  left_inv x := toZFSet_injective
-    (Classical.choose_spec (exists_toZFSet_eq_of_isGameCode (isGameCode_toZFSet x)))
-  right_inv z := ZFSet.GameCode.ext
-    (Classical.choose_spec (exists_toZFSet_eq_of_isGameCode z.isGameCode))
+  left_inv x := by
+    apply toZFSet_injective
+    exact Classical.choose_spec (exists_toZFSet_eq_of_isGameCode (isGameCode_toZFSet x))
+  right_inv z := by
+    apply ZFSet.GameCode.ext
+    exact Classical.choose_spec (exists_toZFSet_eq_of_isGameCode z.isGameCode)
 
 @[simp]
 theorem coe_zfSetEquiv (x : IGame.{u}) : (zfSetEquiv x : ZFSet.{u}) = toZFSet x := (rfl)

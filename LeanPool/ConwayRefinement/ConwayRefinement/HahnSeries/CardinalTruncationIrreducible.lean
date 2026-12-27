@@ -53,7 +53,7 @@ theorem isUnit_of_isUnit_toTruncationIntegerPart
     ⟨⟨(y : HahnSeries.Nonpositive G R), hyCard⟩, by
       rw [HahnSeries.mem_cardSuppLTTruncationIntegerPart]
       exact ⟨HahnSeries.Nonpositive.support_subset (y : HahnSeries.Nonpositive G R),
-        (HahnSeries.mem_truncationIntegerPart (R := R) (Γ := G)).mp y.2⟩⟩
+        (HahnSeries.mem_truncationIntegerPart (R := R) (Γ := G)).mp y.property⟩⟩
   have hyForget : toTruncationIntegerPartRingHom Z yBounded = y := by
     apply Subtype.ext
     apply Subtype.ext

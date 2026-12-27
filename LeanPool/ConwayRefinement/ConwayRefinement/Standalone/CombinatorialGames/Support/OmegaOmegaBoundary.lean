@@ -85,7 +85,7 @@ private theorem omegaPowOmega_le_boundaryType :
   rw [Ordinal.opow_limit Ordinal.omega0_ne_zero Ordinal.isSuccLimit_omega0]
   apply Ordinal.iSup_le
   intro i
-  obtain ⟨n, hn⟩ := Ordinal.lt_omega0.mp i.2
+  obtain ⟨n, hn⟩ := Ordinal.lt_omega0.mp i.property
   rw [hn]
   exact fiber_type_le_boundary n
 
@@ -371,15 +371,15 @@ theorem boundaryNormalForm_length :
     exact boundaryExponentAtIndex_strictAnti hxy
   let eRange : BoundaryIndex ≃o Set.range f := hf.orderIso f
   let eSupport : boundaryNormalForm.support ≃ Set.range f := {
-    toFun x := ⟨OrderDual.toDual x.1, by
-      have hx : x.1 ∈ Set.range boundaryExponentAtIndex := by
+    toFun x := ⟨OrderDual.toDual x.val, by
+      have hx : x.val ∈ Set.range boundaryExponentAtIndex := by
         rw [← boundaryNormalForm_support]
-        exact x.2
+        exact x.property
       obtain ⟨p, hp⟩ := hx
       exact ⟨p, congrArg OrderDual.toDual hp⟩⟩
-    invFun x := ⟨OrderDual.ofDual x.1, by
+    invFun x := ⟨OrderDual.ofDual x.val, by
       rw [boundaryNormalForm_support]
-      obtain ⟨p, hp⟩ := x.2
+      obtain ⟨p, hp⟩ := x.property
       exact ⟨p, congrArg OrderDual.ofDual hp⟩⟩
     left_inv x := Subtype.ext rfl
     right_inv x := Subtype.ext rfl }
@@ -429,23 +429,23 @@ def boundaryOz : Oz.OmnificInteger.{0} :=
       ⟨0, by simpa using boundaryNormalForm_coeff_zero.symm⟩⟩⟩
 
 @[simp]
-theorem boundaryOz_val : boundaryOz.1 = boundaryNormalForm := by
+theorem boundaryOz_val : boundaryOz.val = boundaryNormalForm := by
   rfl
 
 theorem boundaryOz_support :
-    boundaryOz.1.support = Set.range boundaryExponentAtIndex := by
+    boundaryOz.val.support = Set.range boundaryExponentAtIndex := by
   rw [boundaryOz_val, boundaryNormalForm_support]
 
 theorem boundaryOz_coeff_exponent (x : BoundaryIndex) :
-    boundaryOz.1.coeff (boundaryExponentAtIndex x) = 1 := by
+    boundaryOz.val.coeff (boundaryExponentAtIndex x) = 1 := by
   rw [boundaryOz_val, boundaryNormalForm_coeff_exponent]
 
-theorem boundaryOz_coeff_zero : boundaryOz.1.coeff 0 = 0 := by
+theorem boundaryOz_coeff_zero : boundaryOz.val.coeff 0 = 0 := by
   rw [boundaryOz_val, boundaryNormalForm_coeff_zero]
 
 /-- The boundary omnific integer has Conway length exactly `ω ^ ω`. -/
 theorem boundaryOz_length :
-    boundaryOz.1.length = Ordinal.omega0 ^ Ordinal.omega0 := by
+    boundaryOz.val.length = Ordinal.omega0 ^ Ordinal.omega0 := by
   rw [boundaryOz_val, boundaryNormalForm_length]
 
 /-- The boundary omnific integer is not an integer constant. -/
@@ -457,7 +457,7 @@ theorem boundaryOz_not_isOrdinaryInteger :
   let e : Surreal := boundaryExponentAtIndex x
   have he0 : e ≠ 0 := (boundaryExponentAtIndex_pos x).ne'
   have hcoeff := congrArg (fun q : SurrealHahnSeries ↦ q.coeff e) hz
-  have hleft : boundaryOz.1.coeff e = 1 := by
+  have hleft : boundaryOz.val.coeff e = 1 := by
     rw [boundaryOz_val]
     exact boundaryNormalForm_coeff_exponent x
   have hright : (z : SurrealHahnSeries).coeff e = 0 := by
@@ -495,11 +495,11 @@ private theorem lift_omega0_opow_natCast_boundary (n : ℕ) :
 
 private theorem omegaPowOmega_le_lift_boundaryOz_length :
     (Ordinal.omega0 : Ordinal.{1}) ^ (Ordinal.omega0 : Ordinal.{1}) ≤
-      Ordinal.lift.{1, 0} boundaryOz.1.length := by
+      Ordinal.lift.{1, 0} boundaryOz.val.length := by
   rw [Ordinal.opow_limit Ordinal.omega0_ne_zero Ordinal.isSuccLimit_omega0]
   apply Ordinal.iSup_le
   intro i
-  obtain ⟨n, hn⟩ := Ordinal.lt_omega0.mp i.2
+  obtain ⟨n, hn⟩ := Ordinal.lt_omega0.mp i.property
   rw [hn, ← lift_omega0_opow_natCast_boundary]
   rw [Ordinal.lift_le, boundaryOz_length]
   exact Ordinal.opow_le_opow_right Ordinal.omega0_pos

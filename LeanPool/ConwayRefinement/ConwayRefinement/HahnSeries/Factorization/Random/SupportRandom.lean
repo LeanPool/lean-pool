@@ -94,7 +94,7 @@ theorem IsMutuallySupportRandom.truncationsIndependent {ι : Type} {b : ι → S
       rw [Finset.sum_eq_single ⟨k₀, hk₀P⟩]
       · intro k _ hk
         have hkne : (k : κ) ≠ k₀ := fun h ↦ hk (Subtype.ext h)
-        rw [hnone k k.2 hkne, mul_zero]
+        rw [hnone k k.property hkne, mul_zero]
       · intro h
         exact absurd (Finset.mem_univ _) h
     rw [hxR] at hsum'
@@ -135,9 +135,9 @@ theorem IsMutuallySupportRandom.truncationsIndependent {ι : Type} {b : ι → S
     ac_rfl
   -- Evaluate at `β`: the right side must be nonzero there.
   have hpos : 0 < (L.indicatorFinsupp ℚ β + L.indicatorFinsupp ℚ (γ k₁)) ⟨β, hβL⟩ := by
-    rw [Finsupp.add_apply, L.indicatorFinsupp_apply_self hβL]
+    rw [add_apply, L.indicatorFinsupp_apply_self hβL]
     linarith [L.indicatorFinsupp_apply_nonneg (R := ℚ) (γ k₁) ⟨β, hβL⟩]
-  rw [hrelation, Finsupp.add_apply] at hpos
+  rw [hrelation, add_apply] at hpos
   have hγ₀ : L.indicatorFinsupp ℚ (γ k₀) ⟨β, hβL⟩ = 0 := by
     apply L.indicatorFinsupp_apply_of_ne
     intro heq

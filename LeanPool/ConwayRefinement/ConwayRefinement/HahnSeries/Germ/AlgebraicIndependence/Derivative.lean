@@ -201,7 +201,7 @@ theorem cantorBendixsonRank_eq_of_mem_derivative_of_degree_translatedTruncLE_le
     (hr : α.val ≤ (b : HahnSeries G R).cantorBendixsonRank γ)
     (h : ν (translatedTruncLE γ b) ≤ α) :
     (b : HahnSeries G R).cantorBendixsonRank γ = α.val := by
-  have hzero : 0 ∈ (translatedTruncLE γ b : Nonpositive G R).1.closedSupport := by
+  have hzero : 0 ∈ (translatedTruncLE γ b : Nonpositive G R).val.closedSupport := by
     have ht := ((truncLE γ (b : HahnSeries G R)).mem_closedSupport_translate (-γ) γ).mpr
       ((b : HahnSeries G R).mem_closedSupport_truncLE γ |>.mpr hm)
     simpa only [coe_translatedTruncLE, neg_add_cancel] using ht
@@ -209,10 +209,10 @@ theorem cantorBendixsonRank_eq_of_mem_derivative_of_degree_translatedTruncLE_le
     WithBot.coe_le_coe] at h
   have hval := NatOrdinal.of.symm.monotone h
   change NatOrdinal.val
-      (NatOrdinal.of ((translatedTruncLE γ b : Nonpositive G R).1.cantorBendixsonRank 0)) ≤
+      (NatOrdinal.of ((translatedTruncLE γ b : Nonpositive G R).val.cantorBendixsonRank 0)) ≤
     NatOrdinal.val α at hval
   rw [NatOrdinal.val_of] at hval
-  have hsr : ((translatedTruncLE γ b : Nonpositive G R).1).cantorBendixsonRank 0 =
+  have hsr : ((translatedTruncLE γ b : Nonpositive G R).val).cantorBendixsonRank 0 =
       (b : HahnSeries G R).cantorBendixsonRank γ := by
     simpa only [coe_translatedTruncLE] using
       (b : HahnSeries G R).cantorBendixsonRank_translated_truncLE γ

@@ -35,10 +35,10 @@ def cardSuppLTFieldRingEquiv (e : G ≃+o H) :
       CardSuppLTField (G := H) (R := R) (κ := κ) where
   toFun x := ⟨embDomainRingEquiv e x, by
     rw [mem_cardSuppLTSubfield, cardSupp_embDomainRingEquiv]
-    exact x.2⟩
+    exact x.property⟩
   invFun x := ⟨embDomainRingEquiv e.symm x, by
     rw [mem_cardSuppLTSubfield, cardSupp_embDomainRingEquiv]
-    exact x.2⟩
+    exact x.property⟩
   left_inv x := by
     apply Subtype.ext
     ext g
@@ -73,7 +73,7 @@ def cardSuppLTTruncationIntegerPartRingEquiv (e : G ≃+o H) (Z : Subring R) :
       cardSuppLTTruncationIntegerPart (G := H) (R := R) (κ := κ) Z where
   toFun x := ⟨cardSuppLTFieldRingEquiv e x, by
     rw [mem_cardSuppLTTruncationIntegerPart]
-    have hx := (mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.2
+    have hx := (mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.property
     constructor
     · intro h hh
       rw [coe_cardSuppLTFieldRingEquiv, support_embDomainRingEquiv] at hh
@@ -87,7 +87,7 @@ def cardSuppLTTruncationIntegerPartRingEquiv (e : G ≃+o H) (Z : Subring R) :
       exact hx.2⟩
   invFun x := ⟨cardSuppLTFieldRingEquiv e.symm x, by
     rw [mem_cardSuppLTTruncationIntegerPart]
-    have hx := (mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.2
+    have hx := (mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.property
     constructor
     · intro g hg
       rw [coe_cardSuppLTFieldRingEquiv, support_embDomainRingEquiv] at hg
@@ -117,10 +117,10 @@ def cardSuppLTTruncationIntegerPartRingEquiv (e : G ≃+o H) (Z : Subring R) :
     exact houter
   map_mul' x y := by
     apply Subtype.ext
-    exact map_mul (cardSuppLTFieldRingEquiv e) x.1 y.1
+    exact map_mul (cardSuppLTFieldRingEquiv e) x.val y.val
   map_add' x y := by
     apply Subtype.ext
-    exact map_add (cardSuppLTFieldRingEquiv e) x.1 y.1
+    exact map_add (cardSuppLTFieldRingEquiv e) x.val y.val
 
 /-- The bounded integer-part equivalence applies through the bounded field equivalence. -/
 @[simp]

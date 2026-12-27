@@ -103,7 +103,7 @@ namespace CardSuppLTTruncationIntegerPart
 def toNonpositiveRingHom (Z : Subring R) :
     cardSuppLTTruncationIntegerPart (G := G) (R := R) (κ := κ) Z →+*
       Nonpositive G R where
-  toFun x := ⟨x, x.2.1⟩
+  toFun x := ⟨x, x.property.1⟩
   map_one' := rfl
   map_mul' _ _ := rfl
   map_zero' := rfl
@@ -130,14 +130,14 @@ theorem cardSupp_toNonpositiveRingHom_lt (Z : Subring R)
     (x : cardSuppLTTruncationIntegerPart (G := G) (R := R) (κ := κ) Z) :
     (toNonpositiveRingHom Z x : R⟦G⟧).cardSupp < κ := by
   rw [coe_toNonpositiveRingHom]
-  exact (mem_cardSuppLTSubfield (Γ := G) (R := R) (κ := κ)).mp x.1.2
+  exact (mem_cardSuppLTSubfield (Γ := G) (R := R) (κ := κ)).mp x.val.property
 
 /-- Forget the cardinal bound on a bounded truncation-integer-part element. -/
 def toTruncationIntegerPartRingHom (Z : Subring R) :
     cardSuppLTTruncationIntegerPart (G := G) (R := R) (κ := κ) Z →+*
       truncationIntegerPart G Z where
   toFun x := ⟨toNonpositiveRingHom Z x,
-    (mem_truncationIntegerPart (R := R) (Γ := G)).mpr x.2.2⟩
+    (mem_truncationIntegerPart (R := R) (Γ := G)).mpr x.property.2⟩
   map_one' := rfl
   map_mul' _ _ := rfl
   map_zero' := rfl
@@ -190,7 +190,7 @@ theorem fracSubring_cardSuppLTTruncationIntegerPart_eq_top_of_le_cof (Z : Subrin
     intro hs
     have hκcard : κ ≤ #(b : R⟦G⟧).support :=
       (Order.le_cof_iff.mp hcof) _ hs
-    exact (not_lt_of_ge hκcard) b.2
+    exact (not_lt_of_ge hκcard) b.property
   obtain ⟨x, hx⟩ := not_isCofinal_iff.mp hsnot
   let u : G := max x 0
   let d0 : R⟦G⟧ := single (-u) 1
@@ -217,7 +217,7 @@ theorem fracSubring_cardSuppLTTruncationIntegerPart_eq_top_of_le_cof (Z : Subrin
         simp [d, d0, hzero]
   let a0 : R⟦G⟧ := d0 * (b : R⟦G⟧)
   have hacard : a0.cardSupp < κ :=
-    (cardSupp_single_mul_le (b : R⟦G⟧) (-u) (1 : R)).trans_lt b.2
+    (cardSupp_single_mul_le (b : R⟦G⟧) (-u) (1 : R)).trans_lt b.property
   let a : CardSuppLTField (G := G) (R := R) (κ := κ) := ⟨a0, hacard⟩
   have hamem : a ∈ cardSuppLTTruncationIntegerPart (G := G) (R := R) (κ := κ) Z := by
     rw [mem_cardSuppLTTruncationIntegerPart]

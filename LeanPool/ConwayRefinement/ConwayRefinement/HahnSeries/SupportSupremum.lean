@@ -92,7 +92,7 @@ theorem supportSup_eq_coe_iff {x : Nonpositive ℝ R} {a : ℝ} :
   · rintro ⟨hx, ha⟩
     have hx' : (x : R⟦ℝ⟧) ≠ 0 := by simpa using hx
     rw [supportSup_of_ne hx, WithBot.coe_eq_coe]
-    exact ha.csSup_eq (support_nonempty_iff.mpr hx')
+    exact ha.sSup_eq
 
 /-- The support supremum of a nonpositive series is at most zero. -/
 theorem supportSup_le_zero (x : Nonpositive ℝ R) : supportSup x ≤ 0 := by

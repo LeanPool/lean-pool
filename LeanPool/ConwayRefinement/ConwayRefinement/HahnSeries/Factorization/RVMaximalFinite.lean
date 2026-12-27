@@ -278,7 +278,7 @@ theorem finiteSupportHomogeneousClass_dvd_degreeHomogeneousClass_iff
       have hHmem :=
         (MaxAddDegree.mem_homogeneousClasses_iff
           (HahnSeries.Nonpositive.degreeValuation K)
-          (H : DegreeGraded K)).mp H.2
+          (H : DegreeGraded K)).mp H.property
       rcases hHmem with hzero | ⟨β, C, hC⟩
       · have hOfZero : DirectSum.of
             (HahnSeries.Nonpositive.degreeValuation K).Component
@@ -444,7 +444,7 @@ theorem existsUnique_isRVMaximalFiniteSupportDivisor_of_exists_gcd
       apply e.injective
       rw [w.rvEquivHomogeneous_zero]
       exact hzero
-    have hEBmem := (w.mem_homogeneousClasses_iff (e B : w.AssociatedGraded)).mp (e B).2
+    have hEBmem := (w.mem_homogeneousClasses_iff (e B : w.AssociatedGraded)).mp (e B).property
     rcases hEBmem with hzero | ⟨α, C, hC⟩
     · exact (hEB (Subtype.ext hzero)).elim
     · obtain ⟨a, ha, hunique⟩ :=
@@ -486,7 +486,7 @@ theorem isRVMaximalFiniteSupportDivisor_finiteSupport_mul_principal
     rw [HahnSeries.degree_eq_zero]
     exact ⟨hpHahn,
       (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff
-        (p : Series K)).mp p.2⟩
+        (p : Series K)).mp p.property⟩
   have hprodDegree : (((p : Series K) * a : Series K) : K⟦ℝ⟧).degree =
       (α : WithBot NatOrdinal) := by
     rw [HahnSeries.Nonpositive.degree_mul, hpDegree, haDegree, zero_add]

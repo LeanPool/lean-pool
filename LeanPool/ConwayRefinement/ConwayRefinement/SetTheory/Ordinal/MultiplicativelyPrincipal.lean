@@ -396,41 +396,41 @@ private theorem sortedGE_dropLast {l : List Ordinal} (hl : l.SortedGE) :
 
 /-- The final, hence least, factor in the canonical multiplicative factor list. -/
 noncomputable def principalFactor (o : AdditivePrincipalAboveOne) : Ordinal :=
-  o.1.multiplicativePrincipalFactors.getLast
-    (multiplicativePrincipalFactors_ne_nil o.2.1 o.2.2)
+  o.val.multiplicativePrincipalFactors.getLast
+    (multiplicativePrincipalFactors_ne_nil o.property.1 o.property.2)
 
 /-- The ordinary product of all canonical multiplicative factors except the final one. -/
 noncomputable def residualFactor (o : AdditivePrincipalAboveOne) : Ordinal :=
-  o.1.multiplicativePrincipalFactors.dropLast.prod
+  o.val.multiplicativePrincipalFactors.dropLast.prod
 
 /-- The principal factor is the final element of the nonempty canonical factor list. -/
 theorem principalFactor_eq_getLast (o : AdditivePrincipalAboveOne) :
-    o.principalFactor = o.1.multiplicativePrincipalFactors.getLast
-      (multiplicativePrincipalFactors_ne_nil o.2.1 o.2.2) :=
+    o.principalFactor = o.val.multiplicativePrincipalFactors.getLast
+      (multiplicativePrincipalFactors_ne_nil o.property.1 o.property.2) :=
   (rfl)
 
 /-- The residual factor is the ordinary product of the canonical factor list without its final
 element. -/
 theorem residualFactor_eq_dropLast_prod (o : AdditivePrincipalAboveOne) :
-    o.residualFactor = o.1.multiplicativePrincipalFactors.dropLast.prod :=
+    o.residualFactor = o.val.multiplicativePrincipalFactors.dropLast.prod :=
   (rfl)
 
 /-- The ordinary product of the residual and principal factors recovers the original ordinal. -/
 theorem residualFactor_mul_principalFactor (o : AdditivePrincipalAboveOne) :
-    o.residualFactor * o.principalFactor = o.1 := by
-  let hne := multiplicativePrincipalFactors_ne_nil o.2.1 o.2.2
+    o.residualFactor * o.principalFactor = o.val := by
+  let hne := multiplicativePrincipalFactors_ne_nil o.property.1 o.property.2
   calc
     o.residualFactor * o.principalFactor =
-        (o.1.multiplicativePrincipalFactors.dropLast ++
-          [o.1.multiplicativePrincipalFactors.getLast hne]).prod := by
+        (o.val.multiplicativePrincipalFactors.dropLast ++
+          [o.val.multiplicativePrincipalFactors.getLast hne]).prod := by
       simp [residualFactor, principalFactor]
-    _ = o.1.multiplicativePrincipalFactors.prod := by
+    _ = o.val.multiplicativePrincipalFactors.prod := by
       rw [List.dropLast_append_getLast hne]
-    _ = o.1 := multiplicativePrincipalFactors_prod o.2.1
+    _ = o.val := multiplicativePrincipalFactors_prod o.property.1
 
 /-- The principal factor belongs to the canonical factor list. -/
 theorem principalFactor_mem_factors (o : AdditivePrincipalAboveOne) :
-    o.principalFactor ∈ o.1.multiplicativePrincipalFactors := by
+    o.principalFactor ∈ o.val.multiplicativePrincipalFactors := by
   rw [principalFactor]
   exact List.getLast_mem _
 
@@ -456,11 +456,11 @@ theorem one_lt_principalFactor (o : AdditivePrincipalAboveOne) :
 theorem residualFactor_isAdditivelyPrincipal (o : AdditivePrincipalAboveOne) :
     IsAdditivelyPrincipal o.residualFactor := by
   apply isAdditivelyPrincipal_iff.mpr
-  refine ⟨(additivePrincipalTerms (log omega0 o.1)).dropLast.sum, ?_⟩
+  refine ⟨(additivePrincipalTerms (log omega0 o.val)).dropLast.sum, ?_⟩
   have hdrop :
-      ((additivePrincipalTerms (log omega0 o.1)).map (omega0 ^ ·)).dropLast =
-        (additivePrincipalTerms (log omega0 o.1)).dropLast.map (omega0 ^ ·) := by
-    induction additivePrincipalTerms (log omega0 o.1) with
+      ((additivePrincipalTerms (log omega0 o.val)).map (omega0 ^ ·)).dropLast =
+        (additivePrincipalTerms (log omega0 o.val)).dropLast.map (omega0 ^ ·) := by
+    induction additivePrincipalTerms (log omega0 o.val) with
     | nil => rfl
     | cons a l ih => cases l <;> simp_all
   rw [residualFactor, multiplicativePrincipalFactors, hdrop, prod_map_omega0_opow]
@@ -469,37 +469,37 @@ theorem residualFactor_isAdditivelyPrincipal (o : AdditivePrincipalAboveOne) :
 is the ordinal itself. -/
 theorem principalFactor_eq_self_of_isInfiniteMultiplicativelyPrincipal
     (o : AdditivePrincipalAboveOne)
-    (ho : IsInfiniteMultiplicativelyPrincipal o.1) :
-    o.principalFactor = o.1 := by
+    (ho : IsInfiniteMultiplicativelyPrincipal o.val) :
+    o.principalFactor = o.val := by
   rw [principalFactor]
-  let hne := multiplicativePrincipalFactors_ne_nil o.2.1 o.2.2
+  let hne := multiplicativePrincipalFactors_ne_nil o.property.1 o.property.2
   calc
-    o.1.multiplicativePrincipalFactors.getLast hne =
-        [o.1].getLast (by simp) :=
+    o.val.multiplicativePrincipalFactors.getLast hne =
+        [o.val].getLast (by simp) :=
       List.getLast_congr _ _ (multiplicativePrincipalFactors_eq_singleton ho)
-    _ = o.1 := rfl
+    _ = o.val := rfl
 
 /-- If the original ordinal is already infinite multiplicatively principal, its residual factor
 is one, as stipulated in Berarducci, Definition 6.4. -/
 theorem residualFactor_eq_one_of_isInfiniteMultiplicativelyPrincipal
     (o : AdditivePrincipalAboveOne)
-    (ho : IsInfiniteMultiplicativelyPrincipal o.1) :
+    (ho : IsInfiniteMultiplicativelyPrincipal o.val) :
     o.residualFactor = 1 := by
   rw [residualFactor, multiplicativePrincipalFactors_eq_singleton ho]
   rfl
 
 private theorem naturalProd_dropLastFactors_eq_residualFactor
     (o : AdditivePrincipalAboveOne) :
-    (o.1.multiplicativePrincipalFactors.dropLast.map NatOrdinal.of).prod =
+    (o.val.multiplicativePrincipalFactors.dropLast.map NatOrdinal.of).prod =
       NatOrdinal.of o.residualFactor := by
-  let terms := additivePrincipalTerms (log omega0 o.1)
+  let terms := additivePrincipalTerms (log omega0 o.val)
   have hdrop :
       (terms.map (omega0 ^ ·)).dropLast = terms.dropLast.map (omega0 ^ ·) := by
     induction terms with
     | nil => rfl
     | cons a l ih => cases l <;> simp_all
   rw [residualFactor, multiplicativePrincipalFactors, show
-    additivePrincipalTerms (log omega0 o.1) = terms from rfl, hdrop, List.map_map]
+    additivePrincipalTerms (log omega0 o.val) = terms from rfl, hdrop, List.map_map]
   apply naturalProd_factors_eq_of_ordinaryProd
   · intro a ha
     exact isAdditivelyPrincipal_of_mem_additivePrincipalTerms
@@ -510,9 +510,9 @@ private theorem naturalProd_dropLastFactors_eq_residualFactor
 ordinal. -/
 theorem naturalResidual_mul_naturalPrincipal (o : AdditivePrincipalAboveOne) :
     NatOrdinal.of o.residualFactor * NatOrdinal.of o.principalFactor =
-      NatOrdinal.of o.1 := by
-  let factors := o.1.multiplicativePrincipalFactors
-  let hne := multiplicativePrincipalFactors_ne_nil o.2.1 o.2.2
+      NatOrdinal.of o.val := by
+  let factors := o.val.multiplicativePrincipalFactors
+  let hne := multiplicativePrincipalFactors_ne_nil o.property.1 o.property.2
   calc
     NatOrdinal.of o.residualFactor * NatOrdinal.of o.principalFactor =
         (factors.dropLast.map NatOrdinal.of).prod *
@@ -527,29 +527,29 @@ theorem naturalResidual_mul_naturalPrincipal (o : AdditivePrincipalAboveOne) :
           List.dropLast_append_getLast hne]
       rw [hmap]
     _ = NatOrdinal.of factors.prod :=
-      multiplicativePrincipalFactors_naturalProd_eq_of_prod o.1
-    _ = NatOrdinal.of o.1 := by rw [multiplicativePrincipalFactors_prod o.2.1]
+      multiplicativePrincipalFactors_naturalProd_eq_of_prod o.val
+    _ = NatOrdinal.of o.val := by rw [multiplicativePrincipalFactors_prod o.property.1]
 
 /-- The principal factor is the least canonical factor. -/
 theorem principalFactor_le_of_mem_factors (o : AdditivePrincipalAboveOne)
-    {f : Ordinal} (hf : f ∈ o.1.multiplicativePrincipalFactors) :
+    {f : Ordinal} (hf : f ∈ o.val.multiplicativePrincipalFactors) :
     o.principalFactor ≤ f := by
   rw [principalFactor]
   have hpairwise := List.sortedGE_iff_pairwise.mp
-    (multiplicativePrincipalFactors_sortedGE o.1)
+    (multiplicativePrincipalFactors_sortedGE o.val)
   exact hpairwise.rel_getLast hf
 
 /-- The canonical multiplicative factors are the powers of `ω` at the Cantor terms of the
 logarithm. -/
 theorem multiplicativePrincipalFactors_eq (o : AdditivePrincipalAboveOne) :
-    o.1.multiplicativePrincipalFactors =
-      (log omega0 o.1).additivePrincipalTerms.map (omega0 ^ ·) :=
+    o.val.multiplicativePrincipalFactors =
+      (log omega0 o.val).additivePrincipalTerms.map (omega0 ^ ·) :=
   (rfl)
 
 theorem log_principalFactor_le_of_mem_terms (o : AdditivePrincipalAboveOne)
-    {t : Ordinal} (ht : t ∈ (log omega0 o.1).additivePrincipalTerms) :
+    {t : Ordinal} (ht : t ∈ (log omega0 o.val).additivePrincipalTerms) :
     log omega0 o.principalFactor ≤ t := by
-  have hmem : omega0 ^ t ∈ o.1.multiplicativePrincipalFactors := by
+  have hmem : omega0 ^ t ∈ o.val.multiplicativePrincipalFactors := by
     rw [multiplicativePrincipalFactors_eq]
     exact List.mem_map_of_mem ht
   have hle := o.principalFactor_le_of_mem_factors hmem
@@ -559,7 +559,7 @@ theorem log_principalFactor_le_of_mem_terms (o : AdditivePrincipalAboveOne)
   exact (opow_le_opow_iff_right one_lt_omega0).mp hle
 
 theorem log_principalFactor_mem_terms (o : AdditivePrincipalAboveOne) :
-    log omega0 o.principalFactor ∈ (log omega0 o.1).additivePrincipalTerms := by
+    log omega0 o.principalFactor ∈ (log omega0 o.val).additivePrincipalTerms := by
   have hmem := o.principalFactor_mem_factors
   rw [multiplicativePrincipalFactors_eq, List.mem_map] at hmem
   obtain ⟨t, ht, hteq⟩ := hmem
@@ -568,8 +568,8 @@ theorem log_principalFactor_mem_terms (o : AdditivePrincipalAboveOne) :
 
 theorem mem_terms_of_mem_terms_log_residualFactor (o : AdditivePrincipalAboveOne)
     {t : Ordinal} (ht : t ∈ (log omega0 o.residualFactor).additivePrincipalTerms) :
-    t ∈ (log omega0 o.1).additivePrincipalTerms := by
-  set L := (log omega0 o.1).additivePrincipalTerms with hLdef
+    t ∈ (log omega0 o.val).additivePrincipalTerms := by
+  set L := (log omega0 o.val).additivePrincipalTerms with hLdef
   have hdrop : (L.map (omega0 ^ ·)).dropLast = L.dropLast.map (omega0 ^ ·) := by
     induction L with
     | nil => rfl
@@ -592,13 +592,13 @@ theorem mem_terms_of_mem_terms_log_residualFactor (o : AdditivePrincipalAboveOne
 /-- Berarducci, Remark 6.7: the principal factor of the residual factor is at least the principal
 factor itself. -/
 theorem principalFactor_le_principalFactor_of_eq_residualFactor
-    (o r : AdditivePrincipalAboveOne) (hr : r.1 = o.residualFactor) :
+    (o r : AdditivePrincipalAboveOne) (hr : r.val = o.residualFactor) :
     o.principalFactor ≤ r.principalFactor := by
   have hmem := r.principalFactor_mem_factors
   rw [multiplicativePrincipalFactors_eq] at hmem
   obtain ⟨t, ht, hteq⟩ := List.mem_map.mp hmem
   rw [hr] at ht
-  have htO : t ∈ (log omega0 o.1).additivePrincipalTerms :=
+  have htO : t ∈ (log omega0 o.val).additivePrincipalTerms :=
     o.mem_terms_of_mem_terms_log_residualFactor ht
   have hle := o.log_principalFactor_le_of_mem_terms htO
   have hprin : IsAdditivelyPrincipal o.principalFactor :=

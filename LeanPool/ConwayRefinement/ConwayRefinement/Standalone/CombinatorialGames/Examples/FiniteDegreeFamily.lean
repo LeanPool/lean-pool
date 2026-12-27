@@ -25,7 +25,7 @@ open Ordinal
 integer. -/
 def EveryFinitePowerOccurs : Prop :=
   ∀ n : ℕ, ∃ x : Oz.OmnificInteger.{0},
-    x.1.length = (omega0 : Ordinal.{0}) ^ (n : Ordinal.{0}) + 1 ∧ IsPrimal x
+    x.val.length = (omega0 : Ordinal.{0}) ^ (n : Ordinal.{0}) + 1 ∧ IsPrimal x
 
 end ConwayRefinement.Standalone.Oz.FiniteDegreeExamples
 

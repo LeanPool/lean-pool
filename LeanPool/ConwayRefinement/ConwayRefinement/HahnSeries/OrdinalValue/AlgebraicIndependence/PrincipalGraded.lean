@@ -227,7 +227,7 @@ theorem principalFibreIdeal_le_iff (I : Ideal (PrincipalSubring K)) :
     refine h ?_
     have hx0 : (x : PrincipalSubring K) 0 = 0 :=
       (mem_positiveFinitePrincipalIdeal_iff_component_zero x).mp hx
-    have hfin := (mem_principalFiniteDegreePart_iff _).mp x.2
+    have hfin := (mem_principalFiniteDegreePart_iff _).mp x.property
     rw [← DirectSum.sum_support_of (β := PrincipalComponent K) (x : PrincipalSubring K)]
     refine Submodule.sum_mem _ fun α hα ↦ ?_
     have hne : (x : PrincipalSubring K) α ≠ 0 := DFinsupp.mem_support_iff.mp hα
@@ -531,7 +531,7 @@ theorem principalCoordinateFunctional_basis (n : ℕ)
         (principalIndecomposableBasis K n j) = if i = j then 1 else 0 := by
   classical
   rw [principalCoordinateFunctional, Module.Basis.coord_apply]
-  simp [Finsupp.single_apply, eq_comm]
+  simp [Finsupp.single_apply]
 
 variable (K) in
 /-- The minimal system `𝓑` of homogeneous generators of `P̂_{<ω}`, as an index type: an element
@@ -552,10 +552,10 @@ theorem minimalSystemDegree_pos (x : MinimalSystem K) :
 /-- An element `B ∈ 𝓑` as a vector of its component `P_{deg B}`. -/
 noncomputable def minimalSystemComponent (x : MinimalSystem K) :
     PrincipalComponent K (minimalSystemDegree x : NatOrdinal) :=
-  (principalCoordinateBasis K x.1 x.2).1
+  (principalCoordinateBasis K x.1 x.2).val
 
 theorem minimalSystemComponent_eq (x : MinimalSystem K) :
-    minimalSystemComponent x = (principalCoordinateBasis K x.1 x.2).1 :=
+    minimalSystemComponent x = (principalCoordinateBasis K x.1 x.2).val :=
   (rfl)
 
 /-- The class of `B ∈ 𝓑` modulo the decomposables is the corresponding basis vector of
@@ -738,7 +738,7 @@ private theorem finiteDegreeOf_mem_polynomialRange
               A.mul_mem (ih i (by omega) a') (ih j (by omega) b'), ?_⟩
             rw [AlgHom.toLinearMap_apply, Subalgebra.coe_val, Subalgebra.coe_mul,
               coe_finiteDegreeOf, coe_finiteDegreeOf, DirectSum.lof_eq_of, DirectSum.lof_eq_of]
-          obtain ⟨s, hs, hsd⟩ := hN (Submodule.mem_comap.mp d.2)
+          obtain ⟨s, hs, hsd⟩ := hN (Submodule.mem_comap.mp d.property)
           rw [AlgHom.toLinearMap_apply, Subalgebra.coe_val] at hsd
           have hds : finiteDegreeOf K n (d : PrincipalComponent K (n : NatOrdinal)) = s := by
             apply Subtype.ext
@@ -782,7 +782,7 @@ theorem finiteDegreePolynomialEval_surjective :
     ∀ hy : ∀ α, y α ≠ 0 → α < NatOrdinal.of Ordinal.omega0,
       (⟨y, (mem_principalFiniteDegreePart_iff y).mpr hy⟩ : principalFiniteDegreePart K) ∈ A
   have hx : ∀ α, (x : PrincipalSubring K) α ≠ 0 → α < NatOrdinal.of Ordinal.omega0 :=
-    (mem_principalFiniteDegreePart_iff _).mp x.2
+    (mem_principalFiniteDegreePart_iff _).mp x.property
   change (⟨(x : PrincipalSubring K), (mem_principalFiniteDegreePart_iff _).mpr hx⟩ :
     principalFiniteDegreePart K) ∈ A
   refine DFinsupp.induction (p := p) (x : PrincipalSubring K) ?_ ?_ hx

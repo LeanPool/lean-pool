@@ -66,7 +66,7 @@ theorem partLT_eq_zero_of_mem_vars_pderiv {β α : NatOrdinal} {F : MvPolynomial
     exact hid' rfl
   have hid : i ∈ d.support := by
     rw [Finsupp.mem_support_iff] at hid' ⊢
-    rw [Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right hi0.symm, Nat.sub_zero] at hid'
+    rw [Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right hi0, Nat.sub_zero] at hid'
     exact hid'
   -- the parts below `ω^β` of the monomial add up to `α_{<β}`
   have hsum : ∑ j ∈ d.support, d j • NatOrdinal.partLT β (wt j) = NatOrdinal.partLT β α := by
@@ -103,7 +103,7 @@ theorem mem_support_of_eq_add_single_add_single {d m : σ →₀ ℕ} {i u : σ}
     i ∈ m.support ∧ u ∈ m.support := by
   classical
   constructor <;> rw [Finsupp.mem_support_iff, h] <;>
-    simp only [Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.single_apply] <;> omega
+    simp only [add_apply, Finsupp.single_eq_same, Finsupp.single_apply] <;> omega
 
 /-- The rest of a decomposed monomial is determined by the monomial and the two variables. -/
 theorem eq_of_eq_add_single_add_single {d d' m : σ →₀ ℕ} {i u : σ}
@@ -512,7 +512,7 @@ factor it annihilates passes through the Leibniz rule. -/
 theorem pderiv_smul_freeOf (B₀ : σ) (r : freeOf (R := R) B₀) (p : MvPolynomial σ R) :
     pderiv B₀ (r • p) = r • pderiv B₀ p := by
   have hsmul : ∀ q : MvPolynomial σ R, r • q = (r : MvPolynomial σ R) * q := fun _ ↦ rfl
-  rw [hsmul, hsmul, pderiv_mul, mem_freeOf.mp r.2, zero_mul, zero_add]
+  rw [hsmul, hsmul, pderiv_mul, mem_freeOf.mp r.property, zero_mul, zero_add]
 
 /-- Differentiating at a variable, as a map linear over the polynomials free of it. -/
 @[expose]

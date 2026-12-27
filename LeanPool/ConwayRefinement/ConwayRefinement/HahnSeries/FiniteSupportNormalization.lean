@@ -146,7 +146,7 @@ theorem exists_isMonicFiniteSupport_associated
   let support : Set G := ((p : Nonpositive G K) : K⟦G⟧).support
   have hsupportFinite : support.Finite := by
     exact (mem_finiteSupportSubring_iff
-      (G := G) (K := K) (p : Nonpositive G K)).mp p.2
+      (G := G) (K := K) (p : Nonpositive G K)).mp p.property
   have hsupportNonempty : support.Nonempty := by
     rw [HahnSeries.support_nonempty_iff]
     intro hzero

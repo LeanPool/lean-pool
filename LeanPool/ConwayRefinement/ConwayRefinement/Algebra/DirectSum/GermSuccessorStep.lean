@@ -86,7 +86,7 @@ private theorem not_forall_aeval_cofactors_mem_decomposable
       have hahom := ha'hom t ht b β hβ
       have hdeg : β + wt t = wt b := by
         apply add_right_cancel (b := lam b)
-        rw [add_right_comm, hβ, hlam t ht, add_comm, hlam b (hBT b.2)]
+        rw [add_right_comm, hβ, hlam t ht, add_comm, hlam b (hBT b.property)]
       by_cases hβ0 : β = 0
       · -- a scalar coefficient: the difference is `κ' t • V_t(𝓑)`
         subst hβ0
@@ -114,7 +114,7 @@ private theorem not_forall_aeval_cofactors_mem_decomposable
         exact mul_mem_decomposableAt_of_mem_decomposableAt hVt
           (aeval_mem_of_forall_mem hx.mem hahom)
     · have hκ0 : κ' t = 0 := by
-        rw [hκ', ha'0 t ht b h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+        rw [hκ', ha'0 t ht b h, AddMonoidAlgebra.coeff_zero, _root_.zero_apply]
       rw [ha'0 t ht b h, hκ0]
       simp only [map_zero, zero_mul, sub_zero]
       exact zero_mem _
@@ -127,9 +127,9 @@ private theorem not_forall_aeval_cofactors_mem_decomposable
   obtain ⟨f, hf⟩ : ∃ f : ι →₀ K, f = ∑ t ∈ T, Finsupp.single t (κ' t) := ⟨_, rfl⟩
   have hfapply : ∀ i, f i = if i ∈ T then κ' i else 0 := by
     intro i
-    rw [hf, Finsupp.finsetSum_apply]
+    rw [hf, _root_.sum_apply]
     simp only [Finsupp.single_apply]
-    exact Finset.sum_ite_eq' T i κ'
+    simpa only [eq_comm] using Finset.sum_ite_eq' T i κ'
   have hℓeq : Finsupp.linearCombination K x f = aeval x ℓ := by
     rw [hf, map_sum, hℓ, map_sum]
     exact Finset.sum_congr rfl fun t _ ↦ by
@@ -145,21 +145,21 @@ private theorem not_forall_aeval_cofactors_mem_decomposable
         by_cases hβ0 : β = 0
         · subst hβ0
           rw [zero_add] at hβ
-          have := (hlam i hiT).trans (hlam b (hBT b.2)).symm
+          have := (hlam i hiT).trans (hlam b (hBT b.property)).symm
           rw [hβ] at this
           exact add_left_cancel this
         · refine absurd ?_ hi
           rw [hκ']
           exact coeff_zero_eq_zero_of_isWeightedHomogeneous hahom hβ0
       · refine absurd ?_ hi
-        rw [hκ', ha'0 i hiT b h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+        rw [hκ', ha'0 i hiT b h, AddMonoidAlgebra.coeff_zero, _root_.zero_apply]
     · exact absurd rfl hi
   have hfmem : Finsupp.linearCombination K x f ∈ decomposableAt (A) (wt b) := by
     rw [hℓeq]
     exact hℓmem
   have hf0 := hx.independent (wt b) f hfsupp hfmem
   have hfb := congrArg (fun g : ι →₀ K ↦ g b₀) hf0
-  simp only [Finsupp.coe_zero, Pi.zero_apply] at hfb
+  simp only [FunLike.coe_zero, Pi.zero_apply] at hfb
   rw [hfapply, ite_eq_left (hBT hb₀)] at hfb
   have hκ1 : κ' b₀ = 1 := by
     rw [hκ', ← hb, ha'one b, AddMonoidAlgebra.coeff_one_zero]
@@ -266,12 +266,12 @@ private theorem syzygy_entries_mem_decomposable
       eq_neg_of_add_eq_zero_left hG'z
     have h3 : c b = C κ⁻¹ * (C κ * c b) := by
       rw [← mul_assoc, ← C_mul, inv_mul_cancel₀ hκ0, C_1, one_mul]
-    refine hBmin' b b.2 ?_
+    refine hBmin' b b.property ?_
     rw [h3, h2]
     refine Ideal.mul_mem_left _ _ ((Ideal.neg_mem_iff _).mpr (Ideal.sum_mem _ fun b' hb' ↦ ?_))
     refine Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨b', ?_, rfl⟩)
     exact Finset.mem_coe.mpr (Finset.mem_erase.mpr
-      ⟨fun h ↦ (Finset.mem_erase.mp hb').1 (Subtype.ext h), b'.2⟩)
+      ⟨fun h ↦ (Finset.mem_erase.mp hb').1 (Subtype.ext h), b'.property⟩)
   rw [← hρβ]
   exact mul_mem_decomposableAt (A) hρ0 hβ0 haρ hwβ
 
@@ -364,7 +364,7 @@ private theorem exists_homogeneous_evaluated_syzygies
       have hch : ∀ h' : ∃ β, β + lam b = e, Classical.choose h' = β := fun h' ↦
         add_right_cancel ((Classical.choose_spec h').trans hβ.symm)
       rw [hcomp, dite_eq_left h, hch]
-      exact (decompose (A) (w b) β).2
+      exact (decompose (A) (w b) β).property
     · rw [hcomp, dite_eq_right h]
   have hcomp_syz : ∀ σ ∈ L, ∀ e, ∑ b : B, aeval x (c b) * comp (ev σ) e b = 0 := by
     intro σ hσ e
@@ -393,7 +393,7 @@ private theorem exists_homogeneous_evaluated_syzygies
         by_contra hne'
         have h0 := decompose_of_mem_ne (A) hmem hne'
         rw [decompose_of_mem_same (A)
-          (decompose (A) (aeval x (σ b)) (Classical.choose h)).2] at h0
+          (decompose (A) (aeval x (σ b)) (Classical.choose h)).property] at h0
         exact hne h0
       rw [hβ'] at hβ
       rw [decompose_aeval hx.mem, weightedHomogeneousComponent_eq_zero_of_forall_vars
@@ -567,7 +567,7 @@ theorem injectiveAt_of_forall_lt [CharZero K] (hgz : GradeZeroScalars A)
     let := weightedGradedAlgebra K wt
     obtain ⟨a, ha, ha0, hsum⟩ := exists_eq_sum_mul_of_mem_span
       (𝒜 := weightedHomogeneousSubmodule K wt) (q := fun b : ↥B ↦ c b) (c := fun b : ↥B ↦ lam b)
-      (fun b ↦ (mem_weightedHomogeneousSubmodule _ _ _ _).mpr (hchom b (hBT b.2)))
+      (fun b ↦ (mem_weightedHomogeneousSubmodule _ _ _ _).mpr (hchom b (hBT b.property)))
       ((mem_weightedHomogeneousSubmodule _ _ _ _).mpr (hchom t ht)) (hct t ht)
     exact ⟨a, fun b β hβ ↦ (mem_weightedHomogeneousSubmodule _ _ _ _).mp (ha b β hβ), ha0, hsum⟩
   choose! a ha ha0 hsum using hdec
@@ -633,7 +633,7 @@ theorem injectiveAt_of_forall_lt [CharZero K] (hgz : GradeZeroScalars A)
         (isWeightedHomogeneous_X K wt t).add (hV t ht).1
       have hdeg : β + wt t = wt b := by
         apply add_right_cancel (b := lam b)
-        rw [add_right_comm, hβ, hlam t ht, add_comm, hlam b (hBT b.2)]
+        rw [add_right_comm, hβ, hlam t ht, add_comm, hlam b (hBT b.property)]
       rw [← hdeg]
       exact (ha'hom t ht b β hβ).mul hXV
     · rw [ha'0 t ht b h, zero_mul]
@@ -641,7 +641,7 @@ theorem injectiveAt_of_forall_lt [CharZero K] (hgz : GradeZeroScalars A)
   have hu : IsHomogeneousTuple A (fun b : ↥B ↦ lam b) u δ := by
     rw [isHomogeneousTuple_iff]
     intro b
-    have hwl : wt b + lam b = δ := by rw [add_comm]; exact hlam b (hBT b.2)
+    have hwl : wt b + lam b = δ := by rw [add_comm]; exact hlam b (hBT b.property)
     refine ⟨fun β hβ ↦ ?_, fun h ↦ absurd ⟨wt b, hwl⟩ h⟩
     have hβ' : β = wt b := add_right_cancel (hβ.trans hwl.symm)
     rw [hβ', hu']
@@ -654,36 +654,37 @@ theorem injectiveAt_of_forall_lt [CharZero K] (hgz : GradeZeroScalars A)
     obtain ⟨t, ht, hit⟩ := Finset.mem_biUnion.mp (Finset.mem_coe.mp hi)
     exact hcvars t ht i hit
   have hcΛ : ∀ b : ↥B, c b ∈ supported K Λ := fun b ↦ mem_supported.mpr fun i hi ↦
-    Finset.mem_coe.mpr (Finset.mem_biUnion.mpr ⟨b, hBT b.2, hi⟩)
+    Finset.mem_coe.mpr (Finset.mem_biUnion.mpr ⟨b, hBT b.property, hi⟩)
   obtain ⟨L, hL, hLspan⟩ := exists_finset_syzygy_span_supported Λ (fun b : ↥B ↦ c b) hcΛ
   -- evaluations of the generators and their homogeneous components
   obtain ⟨ev, hev⟩ : ∃ ev : (↥B → MvPolynomial ι K) → (↥B → R),
       ∀ σ b, ev σ b = aeval x (σ b) := ⟨fun σ b ↦ aeval x (σ b), fun _ _ ↦ rfl⟩
   obtain ⟨TP, eT, hTPhom, hTPlim, hTPd, hTPsyz, hev_mem⟩ :=
     exists_homogeneous_evaluated_syzygies hx hΔ (fun b : ↥B ↦ lam b) (fun b : ↥B ↦ c b)
-      (fun b ↦ hchom b (hBT b.2)) Λ hΛ L hL ev hev
+      (fun b ↦ hchom b (hBT b.property)) Λ hΛ L hL ev hev
   -- the hypothesis in the degrees below `δ`: evaluation injective below `δ`
   have hbase : ∀ d < δ, d.constantCoeff = 0 → ∀ u' : ↥B → R,
       IsHomogeneousTuple A (fun b : ↥B ↦ lam b) u' d → ∑ b : ↥B, aeval x (c b) * u' b = 0 →
       u' ∈ Submodule.span R (TP : Set (↥B → R)) := by
     intro d hd _ u' hu' hsyz'
     exact evaluated_syzygy_mem_span_of_injective hx hgz (fun b : ↥B ↦ lam b)
-      (fun b : ↥B ↦ c b) (fun b ↦ hchom b (hBT b.2)) L hLspan TP ev hev hev_mem
+      (fun b : ↥B ↦ c b) (fun b ↦ hchom b (hBT b.property)) L hLspan TP ev hev hev_mem
       d (hinj d hd) u' hu' hsyz'
   -- the induction on syzygies
   have huN := mem_span_of_isHomogeneousTuple_of_sum_eq_zero (c := fun b : ↥B ↦ aeval x (c b))
-    (lam := fun b : ↥B ↦ lam b) hΔ (fun b ↦ aeval_mem_of_forall_mem hx.mem (hchom b (hBT b.2)))
-    (fun b ↦ hlamc b (hBT b.2)) (hsyzint (fun b : ↥B ↦ lam b)) TP eT hTPhom hTPd hδ hbase
+    (lam := fun b : ↥B ↦ lam b) hΔ (fun b ↦ aeval_mem_of_forall_mem
+       hx.mem (hchom b (hBT b.property)))
+    (fun b ↦ hlamc b (hBT b.property)) (hsyzint (fun b : ↥B ↦ lam b)) TP eT hTPhom hTPd hδ hbase
     δ le_rfl u hu hsyz
   obtain ⟨a₂, ha₂, hu_eq⟩ := exists_eq_sum_smul_of_mem_span hTPhom hu huN
   -- every `u_b` lies in `(P̂_+)² ∩ P_{deg b}`
   have hudec := syzygy_entries_mem_decomposable hx hgz hδ hinj B c lam
-    (fun b ↦ hlam b (hBT b.2)) (fun b ↦ hlamc b (hBT b.2))
-    (fun b ↦ hlamlt b (hBT b.2)) (fun b ↦ hchom b (hBT b.2)) hBmin'
+    (fun b ↦ hlam b (hBT b.property)) (fun b ↦ hlamc b (hBT b.property))
+    (fun b ↦ hlamlt b (hBT b.property)) (fun b ↦ hchom b (hBT b.property)) hBmin'
     TP eT hTPhom hTPlim hTPsyz u a₂ ha₂ hu_eq
   exact not_forall_aeval_cofactors_mem_decomposable hx hδ T B hBT hBne lam hlam
     (fun t ht ↦ (hmemT t ht).2) V hV a'
-    (fun b ↦ by rw [ha', ite_eq_left b.2, ite_eq_left rfl]) ha'hom ha'0 W hW
+    (fun b ↦ by rw [ha', ite_eq_left b.property, ite_eq_left rfl]) ha'hom ha'0 W hW
     (fun b ↦ by simpa only [hu'] using hudec b)
 
 end OrdinalGraded

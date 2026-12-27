@@ -235,7 +235,7 @@ theorem homogeneous_dvd_iff_associatedGraded_dvd
       rw [hz0, mul_zero] at hz
       exact hyCoe hz
     have hzMem : z ∈ ν.homogeneousClasses :=
-      (ν.mem_homogeneousClasses_of_mul_mem hxCoe hz0 (hz ▸ y.2)).2
+      (ν.mem_homogeneousClasses_of_mul_mem hxCoe hz0 (hz ▸ y.property)).2
     refine ⟨⟨z, hzMem⟩, ?_⟩
     apply Subtype.ext
     exact hz

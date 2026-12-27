@@ -170,7 +170,7 @@ theorem omegaOmega_principal_residual :
       omegaOmegaValue.residualFactor = 1 := by
   have hprincipal : IsInfiniteMultiplicativelyPrincipal (omega0 ^ omega0) := by
     simpa [opow_one] using isInfiniteMultiplicativelyPrincipal_omega0_opow_opow 1
-  have hprincipal' : IsInfiniteMultiplicativelyPrincipal omegaOmegaValue.1 := by
+  have hprincipal' : IsInfiniteMultiplicativelyPrincipal omegaOmegaValue.val := by
     simpa [omegaOmegaValue] using hprincipal
   exact ⟨omegaOmegaValue.principalFactor_eq_self_of_isInfiniteMultiplicativelyPrincipal
       hprincipal',

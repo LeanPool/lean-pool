@@ -59,7 +59,7 @@ private theorem GoodAt.pow {w : Ordinal.{u}} {Y : NatOrdinal.{u}} (hY : GoodAt w
 namespace AdditivePrincipalAboveOne
 private theorem goodAt_value (B : AdditivePrincipalAboveOne.{u}) :
     GoodAt (log omega0 B.principalFactor) (NatOrdinal.of B.val) :=
-  ⟨B.2.1, fun _ ht ↦ B.log_principalFactor_le_of_mem_terms ht⟩
+  ⟨B.property.1, fun _ ht ↦ B.log_principalFactor_le_of_mem_terms ht⟩
 
 private theorem goodAt_residual (B : AdditivePrincipalAboveOne.{u}) :
     GoodAt (log omega0 B.principalFactor) (NatOrdinal.of B.residualFactor) :=
@@ -96,7 +96,7 @@ theorem power_residual_mul_factorization (B C : AdditivePrincipalAboveOne.{u})
         (NatOrdinal.of B.val ^ m * NatOrdinal.of B.residualFactor * NatOrdinal.of C.val).val *
           B.principalFactor := by
   have hC : GoodAt (log omega0 B.principalFactor) (NatOrdinal.of C.val) :=
-    ⟨C.2.1, fun _ ht ↦ (log_mono_right omega0 hp).trans
+    ⟨C.property.1, fun _ ht ↦ (log_mono_right omega0 hp).trans
       (C.log_principalFactor_le_of_mem_terms ht)⟩
   have h := ((B.goodAt_value.pow m).mul B.goodAt_residual).mul hC
   refine ⟨h.1, ?_⟩
@@ -124,7 +124,7 @@ theorem principalFactor_le_of_naturalProd (B C : AdditivePrincipalAboveOne.{u})
     | cons a t ih =>
       rw [Multiset.map_cons, Multiset.prod_cons]
       apply GoodAt.mul
-      · exact ⟨a.2.1, fun z hz ↦
+      · exact ⟨a.property.1, fun z hz ↦
           (log_mono_right omega0 (hl a (Multiset.mem_cons_self a t))).trans
             (a.log_principalFactor_le_of_mem_terms hz)⟩
       · exact ih fun y hy ↦ hl y (Multiset.mem_cons_of_mem hy)

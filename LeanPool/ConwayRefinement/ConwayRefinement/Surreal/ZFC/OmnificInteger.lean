@@ -93,7 +93,7 @@ namespace OmnificInteger
 /-- Evaluate an omnific class value in the library's omnific-integer ring. -/
 def toOmnificInteger (x : OmnificInteger.{u}) : _root_.Surreal.OmnificInteger.{u} :=
   ⟨toSurreal x, _root_.Surreal.mem_omnificIntegers.2
-    ((isOmnificInteger_iff _).1 ((mem_omnificIntegers _).1 x.2))⟩
+    ((isOmnificInteger_iff _).1 ((mem_omnificIntegers _).1 x.property))⟩
 
 @[simp]
 theorem coe_toOmnificInteger (x : OmnificInteger.{u}) :
@@ -104,7 +104,7 @@ def ringEquiv : OmnificInteger.{u} ≃+* _root_.Surreal.OmnificInteger.{u} where
   toFun := toOmnificInteger
   invFun x := ⟨equiv.symm x, (mem_omnificIntegers _).2 ((isOmnificInteger_iff _).2 (by
     simpa only [← equiv_apply, equiv.apply_symm_apply] using
-      (_root_.Surreal.mem_omnificIntegers.1 x.2)))⟩
+      (_root_.Surreal.mem_omnificIntegers.1 x.property)))⟩
   left_inv x := by
     apply Subtype.ext
     change equiv.symm (toSurreal (x : Surreal.{u})) = (x : Surreal.{u})

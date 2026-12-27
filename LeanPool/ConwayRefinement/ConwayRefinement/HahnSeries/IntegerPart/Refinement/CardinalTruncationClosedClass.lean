@@ -37,7 +37,7 @@ def ofNonpositive (x : Nonpositive G L) (hx : (x : L⟦G⟧).cardSupp < κ) :
     CardSuppLTNonpositive (G := G) (L := L) (κ := κ) :=
   ⟨⟨x, (mem_cardSuppLTSubfield (Γ := G) (R := L) (κ := κ)).mpr hx⟩, by
     rw [mem_cardSuppLTTruncationIntegerPart]
-    exact ⟨x.2, Subring.mem_top _⟩⟩
+    exact ⟨x.property, Subring.mem_top _⟩⟩
 
 /-- Forgetting the cardinal-bound package recovers the original nonpositive series. -/
 @[simp]
@@ -79,14 +79,14 @@ def closedClassRestrict (q : FiniteArchimedeanClass G)
   let xN := CardSuppLTTruncationIntegerPart.toNonpositiveRingHom (⊤ : Subring L) x
   let xr := Nonpositive.closedClassRestrict q xN
   have hxcard : (x : L⟦G⟧).cardSupp < κ :=
-    (mem_cardSuppLTSubfield (Γ := G) (R := L) (κ := κ)).mp x.1.2
+    (mem_cardSuppLTSubfield (Γ := G) (R := L) (κ := κ)).mp x.val.property
   have hxNcard : (xN : L⟦G⟧).cardSupp < κ := by
     simpa only [xN, CardSuppLTTruncationIntegerPart.coe_toNonpositiveRingHom] using hxcard
   exact ⟨⟨xr, (mem_cardSuppLTSubfield (Γ := G) (R := L) (κ := κ)).mpr
       ((cardSupp_mono (Nonpositive.support_closedClassRestrict_subset q xN)).trans_lt
         hxNcard)⟩, by
     rw [mem_cardSuppLTTruncationIntegerPart]
-    exact ⟨xr.2, Subring.mem_top _⟩⟩
+    exact ⟨xr.property, Subring.mem_top _⟩⟩
 
 /-- Forgetting the cardinal bound exposes the ordinary closed-class restriction. -/
 @[simp]
@@ -125,7 +125,7 @@ theorem closedClassRestrict_mul (q : FiniteArchimedeanClass G)
 theorem closedClassRestrict_ne_zero_of_mem_image_mk_support
     (q : FiniteArchimedeanClass G)
     (x : CardSuppLTNonpositive (G := G) (L := L) (κ := κ))
-    (hq : q.1 ∈ ArchimedeanClass.mk '' (x : L⟦G⟧).support) :
+    (hq : q.val ∈ ArchimedeanClass.mk '' (x : L⟦G⟧).support) :
     closedClassRestrict q x ≠ 0 := by
   intro hzero
   have hzero' : Nonpositive.closedClassRestrict q
@@ -151,15 +151,15 @@ def closedClassRestrict (S : Subring L) (q : FiniteArchimedeanClass G)
   let xN := toNonpositiveRingHom S x
   let xr := Nonpositive.closedClassRestrict q xN
   have hxcard : (x : L⟦G⟧).cardSupp < κ :=
-    (mem_cardSuppLTSubfield (Γ := G) (R := L) (κ := κ)).mp x.1.2
+    (mem_cardSuppLTSubfield (Γ := G) (R := L) (κ := κ)).mp x.val.property
   have hxNcard : (xN : L⟦G⟧).cardSupp < κ := by
     simpa only [xN, coe_toNonpositiveRingHom] using hxcard
-  have hxmem := (mem_cardSuppLTTruncationIntegerPart (Z := S)).mp x.2
+  have hxmem := (mem_cardSuppLTTruncationIntegerPart (Z := S)).mp x.property
   exact ⟨⟨xr, (mem_cardSuppLTSubfield (Γ := G) (R := L) (κ := κ)).mpr
       ((cardSupp_mono (Nonpositive.support_closedClassRestrict_subset q xN)).trans_lt
         hxNcard)⟩, by
     rw [mem_cardSuppLTTruncationIntegerPart]
-    refine ⟨xr.2, ?_⟩
+    refine ⟨xr.property, ?_⟩
     rw [Nonpositive.closedClassRestrict_coeff, ite_eq_left]
     · simpa only [xN, coe_toNonpositiveRingHom] using hxmem.2
     · exact (FiniteArchimedeanClass.closedBallAddSubgroup q).zero_mem⟩
@@ -188,7 +188,7 @@ theorem toNonpositiveRingHom_closedClassRestrict (S : Subring L)
 theorem closedClassRestrict_ne_zero_of_mem_image_mk_support
     (S : Subring L) (q : FiniteArchimedeanClass G)
     (x : cardSuppLTTruncationIntegerPart (G := G) (R := L) (κ := κ) S)
-    (hq : q.1 ∈ ArchimedeanClass.mk '' (x : L⟦G⟧).support) :
+    (hq : q.val ∈ ArchimedeanClass.mk '' (x : L⟦G⟧).support) :
     closedClassRestrict S q x ≠ 0 := by
   intro hzero
   have hzero' : Nonpositive.closedClassRestrict q (toNonpositiveRingHom S x) = 0 := by
@@ -239,7 +239,7 @@ theorem exists_refinement_closedClassRestrict_of_ambient
     (a b c d : cardSuppLTTruncationIntegerPart
       (G := G) (R := L) (κ := κ) S)
     (haS : IsPrimal (⟨(a : L⟦G⟧).coeff 0,
-      ((mem_cardSuppLTTruncationIntegerPart (Z := S)).mp a.2).2⟩ : S))
+      ((mem_cardSuppLTTruncationIntegerPart (Z := S)).mp a.property).2⟩ : S))
     (hfrac : Subring.fracSubring S = ⊤)
     (ha0 : closedClassRestrict S q a ≠ 0) (habcd : a * b = c * d)
     (e f g h : Nonpositive G L)
@@ -330,7 +330,7 @@ theorem exists_refinement_closedClassRestrict_of_ambient
         cardSuppLTTruncationIntegerPart (G := G) (R := L) (κ := κ) S) :
           L⟦G⟧).coeff 0,
         ((mem_cardSuppLTTruncationIntegerPart (Z := S)).mp
-          (closedClassRestrict S q a).2).2⟩ : S) := by
+          (closedClassRestrict S q a).property).2⟩ : S) := by
     have hcoeff :
         ((closedClassRestrict S q a :
           cardSuppLTTruncationIntegerPart (G := G) (R := L) (κ := κ) S) :

@@ -209,7 +209,7 @@ theorem isLayerMaximalFiniteSupportDivisor_finiteSupport_mul_principal [CharZero
         rw [HahnSeries.Nonpositive.degree_mul, haDegree]
         exact add_le_of_nonpos_left (HahnSeries.degree_le_zero_iff.mpr
           ((HahnSeries.Nonpositive.mem_finiteSupportSubring_iff
-            (p : Series K)).mp p.2))))
+            (p : Series K)).mp p.property))))
       (Associates.mk p) := by
   let C := degreeLayerMk α a haDegree.le
   have hCPrincipal : IsPrincipalDegreeClass α C := by
@@ -234,7 +234,7 @@ theorem isLayerMaximalFiniteSupportDivisor_finiteSupport_mul_principal [CharZero
           rw [HahnSeries.Nonpositive.degree_mul, haDegree]
           exact add_le_of_nonpos_left (HahnSeries.degree_le_zero_iff.mpr
             ((HahnSeries.Nonpositive.mem_finiteSupportSubring_iff
-              (p : Series K)).mp p.2))) := by
+              (p : Series K)).mp p.property))) := by
     rw [principalComponentTensorEquiv_tmul, hxImage]
     exact degreeFiniteSupportResidueEquiv_smul_degreeLayerMk α p a haDegree.le
   apply (isContent_principalComponentTensorEquiv_symm_iff α _ (Associates.mk p)).mp
@@ -327,7 +327,7 @@ theorem isGradedMaximalFiniteSupportDivisor_finiteSupport_mul_principal [CharZer
           rw [HahnSeries.Nonpositive.degree_mul, haDegree]
           exact add_le_of_nonpos_left (HahnSeries.degree_le_zero_iff.mpr
             ((HahnSeries.Nonpositive.mem_finiteSupportSubring_iff
-              (p : Series K)).mp p.2)))))
+              (p : Series K)).mp p.property)))))
       (Associates.mk p) := by
   let C := degreeLayerMk α a haDegree.le
   have hCPrincipal : IsPrincipalDegreeClass α C := by
@@ -361,7 +361,7 @@ theorem isGradedMaximalFiniteSupportDivisor_finiteSupport_mul_principal [CharZer
             rw [HahnSeries.Nonpositive.degree_mul, haDegree]
             exact add_le_of_nonpos_left (HahnSeries.degree_le_zero_iff.mpr
               ((HahnSeries.Nonpositive.mem_finiteSupportSubring_iff
-                (p : Series K)).mp p.2)))) := by
+                (p : Series K)).mp p.property)))) := by
     rw [principalSubringTensorEquiv_tmul, show X =
       DirectSum.of (PrincipalComponent K) α x by rfl,
       principalSubringEmbedding_of, hxImage, mul_comm,

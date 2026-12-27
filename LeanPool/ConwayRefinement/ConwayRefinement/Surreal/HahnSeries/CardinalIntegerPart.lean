@@ -40,20 +40,20 @@ abbrev SmallSupportIntegerPart :=
 
 private def ofSmallSupportHahnSeries
     (b : SmallSupportIntegerPart.{u}) : SurrealHahnSeries.{u} := by
-  let raw : HahnSeries Surrealᵒᵈ ℝ := b.1.1
+  let raw : HahnSeries Surrealᵒᵈ ℝ := b.val.val
   let f : Surreal.{u} → ℝ := fun i ↦ raw.coeff (OrderDual.toDual i)
   have hsmallRaw : Small.{u} raw.support := by
     rw [Cardinal.small_iff_lift_mk_lt_univ, Cardinal.lift_id]
     rw [← Surreal.smallSupportCardinal_eq_univ]
-    exact ((HahnSeries.mem_cardSuppLTSubfield _).mp b.1.2 : raw.cardSupp < _)
+    exact ((HahnSeries.mem_cardSuppLTSubfield _).mp b.val.property : raw.cardSupp < _)
   let e : Function.support f ≃ raw.support := {
-    toFun i := ⟨OrderDual.toDual i.1, by
+    toFun i := ⟨OrderDual.toDual i.val, by
       rw [HahnSeries.mem_support]
-      exact i.2⟩
-    invFun i := ⟨i.1.ofDual, by
-      change raw.coeff (OrderDual.toDual i.1.ofDual) ≠ 0
+      exact i.property⟩
+    invFun i := ⟨i.val.ofDual, by
+      change raw.coeff (OrderDual.toDual i.val.ofDual) ≠ 0
       rw [OrderDual.toDual_ofDual]
-      exact (HahnSeries.mem_support _ _).mp i.2⟩
+      exact (HahnSeries.mem_support _ _).mp i.property⟩
     left_inv i := by apply Subtype.ext; simp
     right_inv i := by apply Subtype.ext; simp
   }
@@ -72,7 +72,7 @@ private def ofSmallSupportSurreal
 private theorem toFullHahnSeries_ofSmallSupportSurreal
     (b : SmallSupportIntegerPart.{u}) :
     (ofSmallSupportSurreal b).toFullHahnSeries =
-      (b.1.1 : HahnSeries Surrealᵒᵈ ℝ) := by
+      (b.val.val : HahnSeries Surrealᵒᵈ ℝ) := by
   ext i
   rw [Surreal.coeff_toFullHahnSeries, ofSmallSupportSurreal,
     SurrealHahnSeries.coeff_toSurreal]
@@ -83,12 +83,12 @@ private theorem toFullHahnSeries_ofSmallSupportSurreal
 def ofSmallSupportIntegerPart
     (b : SmallSupportIntegerPart.{u}) : Surreal.OmnificInteger.{u} :=
   have hb := (HahnSeries.mem_cardSuppLTTruncationIntegerPart
-    (Z := Surreal.realIntegerSubring)).mp b.2
+    (Z := Surreal.realIntegerSubring)).mp b.property
   ⟨ofSmallSupportSurreal b, Surreal.mem_omnificIntegers.mpr
     (Surreal.isOmnificInteger_iff_normalForm.mpr ⟨by
       intro i hi
       have hfull : OrderDual.toDual i ∈
-          (b.1.1 : HahnSeries Surrealᵒᵈ ℝ).support := by
+          (b.val.val : HahnSeries Surrealᵒᵈ ℝ).support := by
         rw [← toFullHahnSeries_ofSmallSupportSurreal]
         exact Surreal.mem_support_toFullHahnSeries.mpr hi
       have hnonpos := hb.1 hfull
@@ -100,7 +100,7 @@ def ofSmallSupportIntegerPart
         (toFullHahnSeries_ofSmallSupportSurreal b)
       rw [Surreal.coeff_toFullHahnSeries] at hcoeff
       have hcoeff' : (ofSmallSupportSurreal b).coeff 0 =
-          (b.1.1 : HahnSeries Surrealᵒᵈ ℝ).coeff 0 := by
+          (b.val.val : HahnSeries Surrealᵒᵈ ℝ).coeff 0 := by
         simpa using hcoeff
       rw [hcoeff']
       exact hb.2⟩)⟩
@@ -108,26 +108,26 @@ def ofSmallSupportIntegerPart
 /-- Put an omnific integer into the universe-bounded Hahn truncation integer part. -/
 def toSmallSupportIntegerPart
     (x : Surreal.OmnificInteger.{u}) : SmallSupportIntegerPart.{u} := by
-  have hsmall : Small.{u} x.1.toFullHahnSeries.support := by
-    let e : x.1.toFullHahnSeries.support ≃ x.1.support := {
-      toFun i := ⟨i.1.ofDual, Surreal.mem_support_toFullHahnSeries.mp i.2⟩
+  have hsmall : Small.{u} x.val.toFullHahnSeries.support := by
+    let e : x.val.toFullHahnSeries.support ≃ x.val.support := {
+      toFun i := ⟨i.val.ofDual, Surreal.mem_support_toFullHahnSeries.mp i.property⟩
       invFun i :=
-        ⟨OrderDual.toDual i.1, Surreal.mem_support_toFullHahnSeries.mpr i.2⟩
+        ⟨OrderDual.toDual i.val, Surreal.mem_support_toFullHahnSeries.mpr i.property⟩
       left_inv i := by apply Subtype.ext; simp
       right_inv i := by apply Subtype.ext; simp
     }
     exact (small_congr e).mpr inferInstance
-  have hcard : x.1.toFullHahnSeries.cardSupp < Surreal.smallSupportCardinal.{u} := by
+  have hcard : x.val.toFullHahnSeries.cardSupp < Surreal.smallSupportCardinal.{u} := by
     rw [HahnSeries.cardSupp, Surreal.smallSupportCardinal_eq_univ]
     simpa only [Cardinal.lift_id] using
       (Cardinal.small_iff_lift_mk_lt_univ.mp hsmall)
-  exact ⟨⟨x.1.toFullHahnSeries, hcard⟩, by
+  exact ⟨⟨x.val.toFullHahnSeries, hcard⟩, by
     rw [HahnSeries.mem_cardSuppLTTruncationIntegerPart]
     constructor
     · intro i hi
-      apply x.toNonpositiveHahn.2
+      apply x.toNonpositiveHahn.property
       simpa only [coe_toNonpositiveHahn] using hi
-    · have hxint := x.toTruncationIntegerPart.2
+    · have hxint := x.toTruncationIntegerPart.property
       rw [HahnSeries.mem_truncationIntegerPart] at hxint
       simpa only [coe_toTruncationIntegerPart, coe_toNonpositiveHahn] using hxint⟩
 
@@ -138,15 +138,15 @@ theorem coe_toSmallSupportIntegerPart
     ((toSmallSupportIntegerPart x :
       HahnSeries.CardSuppLTField (G := Surrealᵒᵈ) (R := ℝ)
         (κ := Surreal.smallSupportCardinal.{u})) : HahnSeries Surrealᵒᵈ ℝ) =
-      x.1.toFullHahnSeries :=
+      x.val.toFullHahnSeries :=
   (rfl)
 
 /-- Recovering a bounded Hahn integer part preserves its underlying full Hahn series. -/
 @[simp]
 theorem toFullHahnSeries_ofSmallSupportIntegerPart
     (b : SmallSupportIntegerPart.{u}) :
-    (ofSmallSupportIntegerPart b).1.toFullHahnSeries =
-      (b.1.1 : HahnSeries Surrealᵒᵈ ℝ) :=
+    (ofSmallSupportIntegerPart b).val.toFullHahnSeries =
+      (b.val.val : HahnSeries Surrealᵒᵈ ℝ) :=
   toFullHahnSeries_ofSmallSupportSurreal b
 
 /-- Recovering the omnific integer after passing to bounded Hahn series is the identity. -/
@@ -157,7 +157,7 @@ theorem ofSmallSupportIntegerPart_toSmallSupportIntegerPart
   apply Subtype.ext
   apply Surreal.toFullHahnSeries_injective
   change (ofSmallSupportSurreal (toSmallSupportIntegerPart x)).toFullHahnSeries =
-    x.1.toFullHahnSeries
+    x.val.toFullHahnSeries
   rw [toFullHahnSeries_ofSmallSupportSurreal]
   rfl
 
@@ -180,7 +180,7 @@ def smallSupportIntegerPartAddEquiv :
   map_add' x y := by
     apply Subtype.ext
     apply Subtype.ext
-    exact Surreal.toFullHahnSeries_add x.1 y.1
+    exact Surreal.toFullHahnSeries_add x.val y.val
 
 /-- Evaluation of the additive Conway/Hahn equivalence. -/
 @[simp]
@@ -197,7 +197,7 @@ def smallSupportIntegerPartRingEquiv :
       intro x y
       apply Subtype.ext
       apply Subtype.ext
-      exact Surreal.toFullHahnSeries_mul x.1 y.1 }
+      exact Surreal.toFullHahnSeries_mul x.val y.val }
 
 /-- Evaluation of the Conway/Hahn ring equivalence. -/
 @[simp]
@@ -243,7 +243,7 @@ theorem coe_toSignedSmallSupportIntegerPart
     ((toSignedSmallSupportIntegerPart x :
       HahnSeries.CardSuppLTField (G := Surreal) (R := ℝ)
         (κ := Surreal.smallSupportCardinal.{u})) : HahnSeries Surreal ℝ) =
-      x.1.toSignedFullHahnSeries := by
+      x.val.toSignedFullHahnSeries := by
   rw [toSignedSmallSupportIntegerPart,
     smallSupportIntegerPartSignedRingEquiv_apply,
     HahnSeries.coe_cardSuppLTTruncationIntegerPartRingEquiv,
@@ -259,7 +259,7 @@ def toSignedNonpositiveHahn (x : Surreal.OmnificInteger.{u}) :
 @[simp]
 theorem coe_toSignedNonpositiveHahn (x : Surreal.OmnificInteger.{u}) :
     (x.toSignedNonpositiveHahn : HahnSeries Surreal ℝ) =
-      x.1.toSignedFullHahnSeries := by
+      x.val.toSignedFullHahnSeries := by
   rw [toSignedNonpositiveHahn,
     HahnSeries.CardSuppLTTruncationIntegerPart.coe_toNonpositiveRingHom,
     coe_toSignedSmallSupportIntegerPart]

@@ -160,11 +160,11 @@ theorem sum_mul_pderiv_monomial_add_single (d : ι →₀ ℕ) (i : ι)
         T i * monomial d 1 := by
   classical
   have hmem : i ∈ (d + Finsupp.single i 1).support := by
-    rw [Finsupp.mem_support_iff, Finsupp.add_apply, Finsupp.single_eq_same]
+    rw [Finsupp.mem_support_iff, add_apply, Finsupp.single_eq_same]
     omega
   have hsub : d.support ⊆ (d + Finsupp.single i 1).support := fun j hj ↦ by
     rw [Finsupp.mem_support_iff] at hj ⊢
-    rw [Finsupp.add_apply]
+    rw [add_apply]
     omega
   simp only [monomial_add_single_one, pderiv_mul, mul_add, Finset.sum_add_distrib]
   congr 1
@@ -377,36 +377,36 @@ theorem exists_pol_translatedTruncLE_aeval
         (α : WithBot NatOrdinal) := fun d hd ↦
     (hmonomialBounds d hd).degree_translatedTruncLE_lt hγ |>.trans_le
       (WithBot.coe_le_coe.mpr (hH d hd))
-  refine ⟨∑ d ∈ H.support.attach, MvPolynomial.C (H.coeff d.1) * E d.1 d.2,
+  refine ⟨∑ d ∈ H.support.attach, MvPolynomial.C (H.coeff d.val) * E d.val d.property,
     ?_, ?_⟩
   · intro d' hd'
     obtain ⟨d, _, hd'd⟩ := Finset.mem_biUnion.mp (support_sum hd')
-    have hd'E : d' ∈ (E d.1 d.2).support := by
+    have hd'E : d' ∈ (E d.val d.property).support := by
       rw [C_mul'] at hd'd
       exact support_smul hd'd
-    obtain ⟨k, hk, hterm⟩ := hE d.1 d.2 d' hd'E
-    exact ⟨d.1, d.2, k, hk, hterm⟩
+    obtain ⟨k, hk, hterm⟩ := hE d.val d.property d' hd'E
+    exact ⟨d.val, d.property, k, hk, hterm⟩
   have hmonomial : ∀ d, monomial d (H.coeff d) =
       MvPolynomial.C (H.coeff d) * monomial d (1 : K) := fun d ↦ by
     rw [C_mul_monomial, mul_one]
   have hleft : σ.pol hx α (translatedTruncLE γ (aeval σ.lift H)) =
       ∑ d ∈ H.support.attach,
-        MvPolynomial.C (H.coeff d.1) *
-          σ.pol hx α (translatedTruncLE γ (aeval σ.lift (monomial d.1 (1 : K)))) := by
+        MvPolynomial.C (H.coeff d.val) *
+          σ.pol hx α (translatedTruncLE γ (aeval σ.lift (monomial d.val (1 : K)))) := by
     conv_lhs => rw [H.as_sum]
     rw [map_sum, map_sum, ← Finset.sum_attach H.support]
     have hterm : ∀ d ∈ H.support.attach,
         translatedTruncLE γ (aeval σ.lift
-          (monomial d.1 (H.coeff d.1))) =
-          H.coeff d.1 • translatedTruncLE γ
-            (aeval σ.lift (monomial d.1 (1 : K))) := by
+          (monomial d.val (H.coeff d.val))) =
+          H.coeff d.val • translatedTruncLE γ
+            (aeval σ.lift (monomial d.val (1 : K))) := by
       intro d _
       rw [hmonomial, map_mul, aeval_C, ← Algebra.smul_def, translatedTruncLE_smul]
     rw [Finset.sum_congr rfl hterm,
       σ.pol_sum hx hinj _ _ (fun d hd ↦ by
-        exact (degree_smul_le _ _).trans_lt (hdegree d.1 d.2))]
+        exact (degree_smul_le _ _).trans_lt (hdegree d.val d.property))]
     refine Finset.sum_congr rfl fun d _ ↦ ?_
-    rw [σ.pol_smul hx hinj _ (hdegree d.1 d.2), C_mul']
+    rw [σ.pol_smul hx hinj _ (hdegree d.val d.property), C_mul']
   rw [hleft]
   have hsub : ∀ d ∈ H.support, d.support ⊆ H.vars := fun d hd j hj ↦
     (mem_vars_iff_mem_support j).mpr ⟨d, hd, hj⟩
@@ -415,29 +415,29 @@ theorem exists_pol_translatedTruncLE_aeval
     rw [pderiv_monomial, Finsupp.notMem_support_iff.mp hj, Nat.cast_zero, mul_zero,
       monomial_zero]
   have hpd : ∀ j, pderiv j H =
-      ∑ d ∈ H.support.attach, MvPolynomial.C (H.coeff d.1) *
-        pderiv j (monomial d.1 1) := fun j ↦ by
+      ∑ d ∈ H.support.attach, MvPolynomial.C (H.coeff d.val) *
+        pderiv j (monomial d.val 1) := fun j ↦ by
     conv_lhs => rw [H.as_sum, map_sum, ← Finset.sum_attach H.support]
     exact Finset.sum_congr rfl fun d _ ↦ by rw [hmonomial, pderiv_C_mul]
   rw [Finset.sum_congr rfl (fun d _ ↦ congrArg
-      (MvPolynomial.C (H.coeff d.1) * ·) (hEq d.1 d.2))]
+      (MvPolynomial.C (H.coeff d.val) * ·) (hEq d.val d.property))]
   simp only [mul_add, Finset.sum_add_distrib]
   congr 1
   simp only [hpd, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun d _ ↦ ?_
-  have heq : ∑ j ∈ d.1.support,
-      σ.pol hx α (translatedTruncLE γ (σ.lift j)) * pderiv j (monomial d.1 1) =
+  have heq : ∑ j ∈ d.val.support,
+      σ.pol hx α (translatedTruncLE γ (σ.lift j)) * pderiv j (monomial d.val 1) =
       ∑ j ∈ H.vars,
-        σ.pol hx α (translatedTruncLE γ (σ.lift j)) * pderiv j (monomial d.1 1) :=
-    Finset.sum_subset (hsub d.1 d.2) fun j _ hj ↦ by
-      rw [hsupp d.1 j hj, mul_zero]
+        σ.pol hx α (translatedTruncLE γ (σ.lift j)) * pderiv j (monomial d.val 1) :=
+    Finset.sum_subset (hsub d.val d.property) fun j _ hj ↦ by
+      rw [hsupp d.val j hj, mul_zero]
   rw [← Finset.mul_sum]
   conv_lhs => rw [heq]
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ ↦ by
     exact mul_left_comm
-      (MvPolynomial.C (H.coeff d.1))
+      (MvPolynomial.C (H.coeff d.val))
       (σ.pol hx α (translatedTruncLE γ (σ.lift j))) _
 
 include hx in
@@ -566,7 +566,7 @@ theorem componentsGE_pol_translatedTruncLE_aeval_pderiv_mem
     componentsGE wt τ
         (σ.pol hx α (translatedTruncLE γ (aeval σ.lift (pderiv v' F)))) ∈
       Ideal.span (Set.range fun j : {j : ι // j ∈ F.vars ∧ wt v' < wt j} ↦
-        pderiv j.1 F) := by
+        pderiv j.val F) := by
   classical
   have hFdeg : ∀ d ∈ F.support, Finsupp.weight wt d ≤ α :=
     fun d hd ↦ (hF (mem_support_iff.mp hd)).le
@@ -610,13 +610,13 @@ theorem componentsGE_pol_translatedTruncLE_aeval_pderiv_mem
     rw [pderiv_eq_zero_of_degreeLT_le hdeg hj', zero_mul]
   rw [hzero, componentsGE_zero, add_zero]
   have hgen : ∀ j : {j : ι // j ∈ F.vars ∧ wt v' < wt j},
-      ∃ c, IsWeightedHomogeneous wt (pderiv j.1 F) c := by
+      ∃ c, IsWeightedHomogeneous wt (pderiv j.val F) c := by
     intro j
-    by_cases h : ∃ β, β + wt j.1 = α
+    by_cases h : ∃ β, β + wt j.val = α
     · obtain ⟨β, hβ⟩ := h
-      exact ⟨β, isWeightedHomogeneous_pderiv wt hF j.1 hβ⟩
+      exact ⟨β, isWeightedHomogeneous_pderiv wt hF j.val hβ⟩
     · exact ⟨0, by
-        rw [pderiv_eq_zero_of_isWeightedHomogeneous wt hF j.1 h]
+        rw [pderiv_eq_zero_of_isWeightedHomogeneous wt hF j.val h]
         exact isWeightedHomogeneous_zero _ _ _⟩
   choose c hc using hgen
   have : Finite {j : ι // j ∈ F.vars ∧ wt v' < wt j} :=

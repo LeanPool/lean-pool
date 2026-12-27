@@ -474,7 +474,8 @@ theorem isPrimal_fracSubring_of_isPrimal_residueSubring {b : A} (hb : π b ∈ S
   obtain ⟨b₁, b₂, ⟨v, hv⟩, ⟨u, hu⟩, hprod⟩ := h key
   have hv' : nrm π (c : A) * algebraMap L A s = (b₁ : A) * v := congrArg Subtype.val hv
   have hu' : nrm π (d : A) = (b₂ : A) * u := congrArg Subtype.val hu
-  refine ⟨⟨(b₁ : A), le_fracSubring b₁.property⟩, ⟨(b₂ : A), le_fracSubring b₂.property⟩, ?_, ?_, ?_⟩
+  refine ⟨⟨(b₁ : A), le_fracSubring b₁.property⟩,
+    ⟨(b₂ : A), le_fracSubring b₂.property⟩, ?_, ?_, ?_⟩
   · refine ⟨⟨(v : A) * algebraMap L A (s⁻¹ * scale π (c : A)), ?_⟩, Subtype.ext ?_⟩
     · rw [mem_residueSubring, map_mul, AlgHom.commutes]
       exact (fracSubring S).mul_mem (le_fracSubring v.property)
@@ -570,10 +571,11 @@ theorem isPrimal_residueSubring_of_isPrimal_pre_fracSubring {b : A} (hb : π b �
   have hzero : π (b₁ : A) = 0 ∨ π (b₂ : A) = 0 :=
     mul_eq_zero.mp (by rw [← map_mul, ← hprod']; exact hb0)
   rcases hzero with h1 | h2
-  · exact eta_rescale hb c.property d.property e.property b₂.property f.property hprod' hcf hdg hefg h1
+  · exact eta_rescale hb c.property d.property e.property b₂.property f.property hprod' hcf hdg
+      hefg h1
   · obtain ⟨B₁, B₂, hd1, hd2, hp⟩ :=
-      eta_rescale hb d.property c.property e.property b₁.property g.property (by rw [hprod']; ac_rfl) hdg hcf
-        (by rw [hefg]; ac_rfl) h2
+      eta_rescale hb d.property c.property e.property b₁.property g.property
+        (by rw [hprod']; ac_rfl) hdg hcf (by rw [hefg]; ac_rfl) h2
     exact ⟨B₂, B₁, hd2, hd1, by rw [hp]; ac_rfl⟩
 
 /-! ### Lemma 9.2.1 -/

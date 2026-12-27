@@ -87,21 +87,21 @@ theorem mul_le_orderType_iUnion_of_isSuccLimit
     exact hl.isSuccPrelimit
   let : NoMaxOrder l.ToType := isSuccPrelimit_type_lt_iff.mp hpre
   let predecessor : successorRange l → l.ToType :=
-    fun i ↦ Classical.choose i.2
+    fun i ↦ Classical.choose i.property
   have successor_predecessor (i : successorRange l) :
-      Order.succ (predecessor i) = i.1 :=
-    Classical.choose_spec i.2
-  have predecessor_lt (i : successorRange l) : predecessor i < i.1 := by
+      Order.succ (predecessor i) = i.val :=
+    Classical.choose_spec i.property
+  have predecessor_lt (i : successorRange l) : predecessor i < i.val := by
     rw [← successor_predecessor i]
     exact Order.lt_succ _
   have block_upper (i : successorRange l) :
-      IsRelUpperSet (separatedBlock B i.1) (· ∈ B i.1) := by
+      IsRelUpperSet (separatedBlock B i.val) (· ∈ B i.val) := by
     intro x hx
     refine ⟨hx.1, fun y hxy hy ↦ ⟨hy, ?_⟩⟩
     intro j hji z hz
     exact (hx.2 j hji z hz).trans_le hxy
   have block_nonempty (i : successorRange l) :
-      (separatedBlock B i.1).Nonempty := by
+      (separatedBlock B i.val).Nonempty := by
     obtain ⟨x, hx, hxabove⟩ := hseparated (predecessor_lt i)
     refine ⟨x, hx, ?_⟩
     intro j hji y hy
@@ -113,41 +113,41 @@ theorem mul_le_orderType_iUnion_of_isSuccLimit
     · obtain ⟨z, hz, hzabove⟩ := hseparated hjlt
       exact (hzabove y hy).trans (hxabove z hz)
   have block_isPWO (i : successorRange l) :
-      (separatedBlock B i.1).IsPWO :=
-    (hB i.1).mono fun _ hx ↦ hx.1
+      (separatedBlock B i.val).IsPWO :=
+    (hB i.val).mono fun _ hx ↦ hx.1
   have block_embedding_exists (i : successorRange l) :
-      Nonempty (ρ.ToType ↪o separatedBlock B i.1) := by
+      Nonempty (ρ.ToType ↪o separatedBlock B i.val) := by
     let hblock := block_isPWO i
-    let : WellFoundedLT (separatedBlock B i.1) := hblock.isWF
-    have hle : typeLT ρ.ToType ≤ typeLT (separatedBlock B i.1) := by
+    let : WellFoundedLT (separatedBlock B i.val) := hblock.isWF
+    have hle : typeLT ρ.ToType ≤ typeLT (separatedBlock B i.val) := by
       calc
         typeLT ρ.ToType = ρ := type_toType ρ
-        _ ≤ hblock.orderType := hfinal i.1 _ (block_upper i) (block_nonempty i)
-        _ = typeLT (separatedBlock B i.1) :=
+        _ ≤ hblock.orderType := hfinal i.val _ (block_upper i) (block_nonempty i)
+        _ = typeLT (separatedBlock B i.val) :=
           hblock.orderType_eq_typeLT_of_orderIso (OrderIso.refl _)
     obtain ⟨e⟩ := Ordinal.type_le_iff'.mp hle
     exact ⟨e.orderEmbeddingOfLTEmbedding⟩
   let blockEmbedding (i : successorRange l) :
-      ρ.ToType ↪o separatedBlock B i.1 :=
+      ρ.ToType ↪o separatedBlock B i.val :=
     Classical.choice (block_embedding_exists i)
   have block_lt_block {i j : successorRange l} (hij : i < j)
-      {x y : α} (hx : x ∈ separatedBlock B i.1)
-      (hy : y ∈ separatedBlock B j.1) : x < y :=
-    hy.2 i.1 hij x hx.1
+      {x y : α} (hx : x ∈ separatedBlock B i.val)
+      (hy : y ∈ separatedBlock B j.val) : x < y :=
+    hy.2 i.val hij x hx.1
   let unionEmbedding : successorRange l ×ₗ ρ.ToType ↪o (⋃ i, B i) :=
     OrderEmbedding.ofStrictMono
       (fun p ↦
         let q := ofLex p
         let x := blockEmbedding q.1 q.2
-        ⟨x.1, Set.mem_iUnion.mpr ⟨q.1.1, x.2.1⟩⟩)
+        ⟨x.val, Set.mem_iUnion.mpr ⟨q.1.val, x.property.1⟩⟩)
       (by
         intro p q hpq
         rw [Prod.Lex.lt_iff] at hpq
         rcases hpq with hpq | ⟨hpq, hpq'⟩
-        · exact block_lt_block hpq (blockEmbedding (ofLex p).1 (ofLex p).2).2
-            (blockEmbedding (ofLex q).1 (ofLex q).2).2
-        · change ((blockEmbedding (ofLex p).1 (ofLex p).2).1 : α) <
-              (blockEmbedding (ofLex q).1 (ofLex q).2).1
+        · exact block_lt_block hpq (blockEmbedding (ofLex p).1 (ofLex p).2).property
+            (blockEmbedding (ofLex q).1 (ofLex q).2).property
+        · change ((blockEmbedding (ofLex p).1 (ofLex p).2).val : α) <
+              (blockEmbedding (ofLex q).1 (ofLex q).2).val
           rw [hpq]
           exact (blockEmbedding (ofLex q).1).strictMono hpq')
   have hdomain : typeLT (successorRange l ×ₗ ρ.ToType) = ρ * l := by

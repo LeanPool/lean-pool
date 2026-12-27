@@ -307,7 +307,7 @@ theorem finiteSupportCoefficients_monomial (g : exponentMonoid G) :
   · have hval : (x : G) ≠ g := by
       intro h
       exact hgx (Subtype.ext h.symm)
-    simp [hgx, hval]
+    rw [ite_eq_right hval, ite_eq_right (fun h ↦ hval (congrArg Subtype.val h))]
 
 /-- The monomials `t^g`, indexed by the nonpositive exponents, form the canonical coefficient
 basis of the finite-support ring. -/

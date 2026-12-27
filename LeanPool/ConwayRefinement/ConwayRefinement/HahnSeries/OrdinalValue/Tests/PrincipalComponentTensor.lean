@@ -83,7 +83,7 @@ theorem approachZeroTwoExponentTensor_ne_zero :
     approachZeroTwoExponentTensor ≠ 0 := by
   intro hzero
   have hcoordinates := approachZeroTwoExponentTensor_coordinates.1
-  rw [hzero, map_zero, Finsupp.zero_apply] at hcoordinates
+  rw [hzero, map_zero, zero_apply] at hcoordinates
   exact approachZeroPrincipalComponent_ne_zero hcoordinates.symm
 
 /-- The public extension-of-scalars equivalence sends the two-exponent fixture to the sum of
@@ -122,7 +122,7 @@ theorem approachZeroTensorNegOne_representative :
             exact (HahnSeries.degree_eq_zero.mpr ⟨by simp,
               (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff _).mp
                 (HahnSeries.Nonpositive.finiteSupportMonomial
-                  (K := ℚ) tensorExponentNegOne).2⟩).le) le_rfl).trans_eq
+                  (K := ℚ) tensorExponentNegOne).property⟩).le) le_rfl).trans_eq
                     (zero_add _)) := by
   exact Berarducci.principalComponentTensorMap_principal_monomial 1 approachZeroNonpositive
     approachZero_isPrincipal

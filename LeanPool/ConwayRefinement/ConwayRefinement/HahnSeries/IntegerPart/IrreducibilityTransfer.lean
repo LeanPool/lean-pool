@@ -58,7 +58,7 @@ private theorem irreducible_truncationIntegerPart_of_irreducible_of_constantCoef
       ⟨C (constantCoeff (d : Nonpositive G R)), by
         rw [mem_truncationIntegerPart]
         simpa [constantCoeff_apply] using
-          (mem_truncationIntegerPart (R := R) (Γ := G)).mp d.2⟩
+          (mem_truncationIntegerPart (R := R) (Γ := G)).mp d.property⟩
     apply isUnit_iff_exists.mpr
     refine ⟨dConstant, ?_⟩
     have hprod : c * dConstant = 1 := by
@@ -80,7 +80,7 @@ private theorem irreducible_truncationIntegerPart_of_irreducible_of_constantCoef
       ⟨C (constantCoeff (c : Nonpositive G R)), by
         rw [mem_truncationIntegerPart]
         simpa [constantCoeff_apply] using
-          (mem_truncationIntegerPart (R := R) (Γ := G)).mp c.2⟩
+          (mem_truncationIntegerPart (R := R) (Γ := G)).mp c.property⟩
     apply isUnit_iff_exists.mpr
     refine ⟨cConstant, ?_⟩
     have hprod : d * cConstant = 1 := by

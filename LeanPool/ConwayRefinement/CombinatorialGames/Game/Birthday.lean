@@ -61,7 +61,7 @@ theorem birthday_le_iff {x : IGame} {o : NatOrdinal} : x.birthday ≤ o ↔
   simpa using lt_birthday_iff.not
 
 theorem birthday_eq_max (x : IGame) : birthday x =
-    max (⨆ y : xᴸ, succ y.1.birthday) (⨆ y : xᴿ, succ y.1.birthday) := by
+    max (⨆ y : xᴸ, succ y.val.birthday) (⨆ y : xᴿ, succ y.val.birthday) := by
   apply eq_of_forall_lt_iff
   simp [lt_birthday_iff, NatOrdinal.lt_iSup_iff]
 
@@ -126,7 +126,7 @@ decreasing_by igame_wf
 
 @[simp]
 theorem birthday_toIGame (o : NatOrdinal) : o.toIGame.birthday = o := by
-  rw [toIGame_def, birthday_ofSets, image_empty, csSup_empty, max_bot_right, image_image]
+  rw [toIGame_def, birthday_ofSets, image_empty, sSup_empty, max_bot_right, image_image]
   conv_rhs => rw [← iSup_succ o, iSup]
   simp_rw [Function.comp_apply, ← image_eq_range]
   congr!
@@ -289,7 +289,7 @@ theorem short_iff_birthday_finite {x : IGame} : x.Short ↔ x.birthday < of .ome
   refine ⟨fun h ↦ ?_, ?_⟩
   · have (p : Player) (y : x.moves p) : ∃ n : ℕ, birthday y = n := by
       rw [← NatOrdinal.lt_omega0, ← short_iff_birthday_finite]
-      exact .of_mem_moves y.2
+      exact .of_mem_moves y.property
     choose f hf using this
     obtain ⟨n, hn⟩ := (finite_iUnion fun p => finite_range (f p)).exists_le
     apply lt_of_le_of_lt _ (NatOrdinal.natCast_lt_omega0 (n + 1))

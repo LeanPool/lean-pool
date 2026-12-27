@@ -49,7 +49,7 @@ theorem coe_decompose_mul_of_left_mem {q : R} {c : NatOrdinal} (hq : q ∈ 𝒜 
     rw [← GradedRing.proj_apply]
     conv_lhs => rw [← sum_support_decompose 𝒜 r, Finset.mul_sum, map_sum]
     have hmem : ∀ β, q * (decompose 𝒜 r β : R) ∈ 𝒜 (c + β) := fun β ↦
-      SetLike.mul_mem_graded hq (decompose 𝒜 r β).2
+      SetLike.mul_mem_graded hq (decompose 𝒜 r β).property
     rw [Finset.sum_eq_single β₀]
     · rw [GradedRing.proj_apply, add_comm]
       exact decompose_of_mem_same 𝒜 (hmem β₀)
@@ -64,7 +64,7 @@ theorem coe_decompose_mul_of_left_mem {q : R} {c : NatOrdinal} (hq : q ∈ 𝒜 
     conv_lhs => rw [← sum_support_decompose 𝒜 r, Finset.mul_sum, map_sum]
     refine Finset.sum_eq_zero fun β _ ↦ ?_
     have hmem : q * (decompose 𝒜 r β : R) ∈ 𝒜 (c + β) :=
-      SetLike.mul_mem_graded hq (decompose 𝒜 r β).2
+      SetLike.mul_mem_graded hq (decompose 𝒜 r β).property
     rw [GradedRing.proj_apply]
     exact decompose_of_mem_ne 𝒜 hmem fun heq ↦ h ⟨β, by rw [add_comm]; exact heq⟩
 
@@ -89,7 +89,7 @@ theorem exists_decompose_eq_sum_mul_of_mem_span {ι : Type w} [Fintype ι] {q : 
       add_right_cancel ((Classical.choose_spec h').trans hβ.symm)
     beta_reduce
     rw [dite_eq_left h, hβ']
-    exact (decompose 𝒜 (r j) β).2
+    exact (decompose 𝒜 (r j) β).property
   · calc (decompose 𝒜 x α : R) = GradedRing.proj 𝒜 α (∑ j, q j * r j) := by
           rw [GradedRing.proj_apply, hr']
       _ = ∑ j, GradedRing.proj 𝒜 α (q j * r j) := map_sum _ _ _

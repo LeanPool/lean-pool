@@ -41,7 +41,7 @@ def cardSuppLTFieldMapDomain (f : G →+ H) (hfi : Function.Injective f)
       CardSuppLTField (G := H) (R := R) (κ := κ) where
   toFun x := ⟨HahnSeries.embDomain (⟨⟨f, hfi⟩, hf _ _⟩ : G ↪o H) x, by
     rw [HahnSeries.mem_cardSuppLTSubfield, HahnSeries.cardSupp_embDomain]
-    exact x.2⟩
+    exact x.property⟩
   map_one' := by
     apply Subtype.ext
     exact map_one (HahnSeries.embDomainRingHom f hfi hf)
@@ -73,7 +73,7 @@ def CardSuppLTTruncationIntegerPart.mapDomain (f : G →+ H)
     (cardSuppLTTruncationIntegerPart (G := G) (R := R) (κ := κ) Z)).codRestrict
       (cardSuppLTTruncationIntegerPart (G := H) (R := R) (κ := κ) Z) (fun x ↦ by
         rw [mem_cardSuppLTTruncationIntegerPart]
-        have hx := (mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.2
+        have hx := (mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.property
         constructor
         · change (HahnSeries.embDomain
             (⟨⟨f, hfi⟩, hf _ _⟩ : G ↪o H) (x : R⟦G⟧)).support ⊆ Set.Iic 0
@@ -112,18 +112,18 @@ def CardSuppLTTruncationIntegerPart.restrictDomain
   have hycard : y.cardSupp < κ := by
     rw [HahnSeries.cardSupp]
     apply (Cardinal.mk_le_of_injective (f := fun g : y.support ↦
-      (⟨f g.1, by
+      (⟨f g.val, by
         rw [HahnSeries.mem_support]
-        have hg := (HahnSeries.mem_support _ _).mp g.2
-        change (x : R⟦H⟧).coeff (e g.1) ≠ 0
+        have hg := (HahnSeries.mem_support _ _).mp g.property
+        change (x : R⟦H⟧).coeff (e g.val) ≠ 0
         simpa only [y, HahnSeries.restrictDomain_coeff] using hg⟩ :
-          (x : R⟦H⟧).support)) ?_).trans_lt x.1.2
+          (x : R⟦H⟧).support)) ?_).trans_lt x.val.property
     intro a b hab
     apply Subtype.ext
     exact hfi (congrArg Subtype.val hab)
   exact ⟨⟨y, hycard⟩, by
     rw [mem_cardSuppLTTruncationIntegerPart]
-    have hx := (mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.2
+    have hx := (mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.property
     constructor
     · intro g hg
       apply (hf g 0).mp
@@ -156,11 +156,11 @@ theorem CardSuppLTTruncationIntegerPart.coeff_zero_convexQuotientSplitRingEquiv
     {K : Type w} [Field K] [Module K H] [Fact κ.IsRegular]
     (P : Submodule K H) [P.toAddSubgroup.IsConvex] (Z : Subring R)
     (x : cardSuppLTTruncationIntegerPart (G := H) (R := R) (κ := κ) Z) :
-    (⟨((cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv P Z x).1.1.coeff 0),
+    (⟨((cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv P Z x).val.val.coeff 0),
       ((mem_cardSuppLTTruncationIntegerPart
         (Z := cardSuppLTTruncationIntegerPart
           (G := P) (R := R) (κ := κ) Z)).mp
-        (cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv P Z x).2).2⟩ :
+        (cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv P Z x).property).2⟩ :
       cardSuppLTTruncationIntegerPart (G := P) (R := R) (κ := κ) Z) =
       CardSuppLTTruncationIntegerPart.restrictDomain
         P.toAddSubgroup.subtype P.toAddSubgroup.subtype_injective (fun _ _ ↦ ⟨fun h ↦ h, fun h ↦
@@ -175,15 +175,15 @@ theorem CardSuppLTTruncationIntegerPart.coeff_zero_convexQuotientSplitRingEquiv
           (R := CardSuppLTField (G := P) (R := R) (κ := κ)) (κ := κ)
           (cardSuppLTTruncationIntegerPart (G := P) (R := R) (κ := κ) Z)) :
             CardSuppLTField (G := H ⧸ P)
-              (R := CardSuppLTField (G := P) (R := R) (κ := κ)) (κ := κ)).1.coeff 0 :
+              (R := CardSuppLTField (G := P) (R := R) (κ := κ)) (κ := κ)).val.coeff 0 :
                 CardSuppLTField (G := P) (R := R) (κ := κ)) : R⟦P⟧) =
         HahnSeries.restrictDomain (submoduleOrderEmbedding P) (x : R⟦H⟧) := by
     rw [coe_cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv]
-    exact coe_coeff_zero_boundedConvexQuotientSplit P x.1
+    exact coe_coeff_zero_boundedConvexQuotientSplit P x.val
   have hp := congrArg (fun z : R⟦P⟧ ↦ z.coeff p) hzero
   rw [HahnSeries.restrictDomain_coeff] at hp ⊢
   change (↑((cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv
-    P Z x).1.1.coeff 0) : R⟦P⟧).coeff p = (x : R⟦H⟧).coeff (p : H)
+    P Z x).val.val.coeff 0) : R⟦P⟧).coeff p = (x : R⟦H⟧).coeff (p : H)
   simpa only [submoduleOrderEmbedding_apply] using hp
 
 @[simp]

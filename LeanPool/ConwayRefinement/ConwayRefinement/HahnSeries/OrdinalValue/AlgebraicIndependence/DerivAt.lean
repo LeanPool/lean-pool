@@ -175,8 +175,8 @@ private def filtrationDerivAt (alpha : NatOrdinal) (halpha : 0 < alpha.constantC
           FunAtZeroMinus (PrincipalComponent K (alpha.removeNat 1)))
     rw [← Filter.Germ.coe_add, Filter.Germ.coe_eq]
     exact eventually_derivAt_add alpha halpha (b : Series K) (c : Series K)
-      ((mem_ordinalValueDegreeValuation_filtrationLE_iff (b : Series K) alpha).mp b.2)
-      ((mem_ordinalValueDegreeValuation_filtrationLE_iff (c : Series K) alpha).mp c.2)
+      ((mem_ordinalValueDegreeValuation_filtrationLE_iff (b : Series K) alpha).mp b.property)
+      ((mem_ordinalValueDegreeValuation_filtrationLE_iff (c : Series K) alpha).mp c.property)
 
 variable (K) in
 /-- A series `u ∈ J_{ω^α}` has `∂(u) = 0` (truncation drop with `β = α⁻`). -/

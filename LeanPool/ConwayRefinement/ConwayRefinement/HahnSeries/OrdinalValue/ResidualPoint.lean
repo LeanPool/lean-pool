@@ -40,13 +40,13 @@ variable {K : Type v} [Field K]
 /-- The set `X(b)` of residual points from Berarducci, Definition 6.6. -/
 def residualPointSet (b : SeriesWithOrdinalValueAboveOne K) : Set ℝ :=
   {γ | γ < 0 ∧
-    ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ) = b.residualValue}
+    ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ) = b.residualValue}
 
 /-- Membership in `X(b)` is the conjunction printed in Berarducci, Definition 6.6. -/
 theorem mem_residualPointSet_iff {b : SeriesWithOrdinalValueAboveOne K} {γ : ℝ} :
     γ ∈ residualPointSet b ↔
       γ < 0 ∧
-        ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ) = b.residualValue :=
+        ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ) = b.residualValue :=
   (Iff.rfl)
 
 /-- Every residual point is strictly negative. -/
@@ -58,7 +58,7 @@ theorem residualPointSet_subset_Iio (b : SeriesWithOrdinalValueAboveOne K) :
 larger than its residual value. -/
 theorem ordinalValue_translatedTruncation_zero_ne_residualValue
     (b : SeriesWithOrdinalValueAboveOne K) :
-    ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) 0) ≠ b.residualValue := by
+    ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) 0) ≠ b.residualValue := by
   rw [translatedTruncation_zero]
   exact ne_of_gt b.residualValue_lt_ordinalValue
 
@@ -68,7 +68,7 @@ characteristic theorem retains Berarducci's strict inequality. -/
 theorem mem_residualPointSet_iff_le_zero
     {b : SeriesWithOrdinalValueAboveOne K} {γ : ℝ} :
     γ ∈ residualPointSet b ↔
-      γ ≤ 0 ∧ ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ) = b.residualValue := by
+      γ ≤ 0 ∧ ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ) = b.residualValue := by
   constructor
   · rintro ⟨hγ, hvalue⟩
     exact ⟨hγ.le, hvalue⟩
@@ -90,7 +90,7 @@ ideal. -/
 theorem translatedTruncation_not_mem_negativeMonomialIdeal_of_mem_residualPointSet
     {b : SeriesWithOrdinalValueAboveOne K} {γ : ℝ}
     (hγ : γ ∈ residualPointSet b) :
-    translatedTruncation (b.1 : K⟦ℝ⟧) γ ∉
+    translatedTruncation (b.val : K⟦ℝ⟧) γ ∉
       HahnSeries.Nonpositive.negativeMonomialIdeal K := by
   intro hmem
   have hzero := ordinalValue_of_mem_negativeMonomialIdeal hmem
@@ -101,12 +101,12 @@ theorem translatedTruncation_not_mem_negativeMonomialIdeal_of_mem_residualPointS
 theorem supportSup_translatedTruncation_eq_zero_of_mem_residualPointSet
     {b : SeriesWithOrdinalValueAboveOne K} {γ : ℝ}
     (hγ : γ ∈ residualPointSet b) :
-    HahnSeries.Nonpositive.supportSup (translatedTruncation (b.1 : K⟦ℝ⟧) γ) = 0 := by
+    HahnSeries.Nonpositive.supportSup (translatedTruncation (b.val : K⟦ℝ⟧) γ) = 0 := by
   apply le_antisymm
   · exact HahnSeries.Nonpositive.supportSup_le_zero _
   · apply le_of_not_gt
     intro hlt
-    have hmem : translatedTruncation (b.1 : K⟦ℝ⟧) γ ∈
+    have hmem : translatedTruncation (b.val : K⟦ℝ⟧) γ ∈
         HahnSeries.Nonpositive.negativeMonomialIdeal K :=
       HahnSeries.Nonpositive.mem_negativeMonomialIdeal_iff_supportSup_lt_zero.mpr hlt
     exact translatedTruncation_not_mem_negativeMonomialIdeal_of_mem_residualPointSet hγ hmem
@@ -115,9 +115,9 @@ theorem supportSup_translatedTruncation_eq_zero_of_mem_residualPointSet
 exponents whose translated truncations have value one. -/
 theorem residualPointSet_eq_setOf_ordinalValue_eq_one_of_isMultiplicativelyPrincipal
     (b : SeriesWithOrdinalValueAboveOne K)
-    (hb : Ordinal.IsMultiplicativelyPrincipal (ordinalValue b.1).val) :
+    (hb : Ordinal.IsMultiplicativelyPrincipal (ordinalValue b.val).val) :
     residualPointSet b =
-      {γ : ℝ | γ < 0 ∧ ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ) = 1} := by
+      {γ : ℝ | γ < 0 ∧ ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ) = 1} := by
   ext γ
   rw [mem_residualPointSet_iff, Set.mem_ofPred_eq,
     b.residualValue_eq_one_of_isMultiplicativelyPrincipal hb]

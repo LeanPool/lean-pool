@@ -54,7 +54,7 @@ variable {a b c d a' b' c' : NatOrdinal.{u}}
 /-! ### Natural addition -/
 
 private def add (a b : NatOrdinal.{u}) : NatOrdinal.{u} :=
-  max (⨆ x : Iio a, succ (add x.1 b)) (⨆ x : Iio b, succ (add a x.1))
+  max (⨆ x : Iio a, succ (add x.val b)) (⨆ x : Iio b, succ (add a x.val))
 termination_by (a, b)
 decreasing_by all_goals cases x; decreasing_tactic
 
@@ -68,7 +68,7 @@ corresponding coefficients in the Cantor normal forms of `a` and `b`. -/
 @[no_expose] noncomputable instance : Add NatOrdinal := ⟨add⟩
 
 theorem add_def (a b : NatOrdinal) :
-    a + b = max (⨆ x : Iio a, succ (x.1 + b)) (⨆ x : Iio b, succ (a + x.1)) := by
+    a + b = max (⨆ x : Iio a, succ (x.val + b)) (⨆ x : Iio b, succ (a + x.val)) := by
   change add .. = _
   rw [add]
   rfl
@@ -99,14 +99,15 @@ private theorem add_comm' (a b : NatOrdinal) : a + b = b + a := by
 termination_by (a, b)
 
 private theorem add_zero' (a : NatOrdinal) : a + 0 = a := by
-  rw [add_def, ciSup_of_empty fun _ : Iio 0 ↦ _, max_bot_right]
+  rw [add_def, iSup_of_empty fun _ : Iio 0 ↦ _, max_bot_right]
   convert iSup_succ a with x
   cases x
   exact add_zero' _
 termination_by a
 
 private theorem iSup_add_of_monotone (f : NatOrdinal.{u} → NatOrdinal.{u}) (h : Monotone f) :
-    ⨆ x : Iio (a + b), f x = max (⨆ a' : Iio a, f (a'.1 + b)) (⨆ b' : Iio b, f (a + b'.1)) := by
+    ⨆ x : Iio (a + b), f x = max (⨆ a' : Iio a, f (a'.val + b))
+      (⨆ b' : Iio b, f (a + b'.val)) := by
   apply (max_le _ _).antisymm'
   · rw [iSup_le_iff]
     rintro ⟨i, hi⟩
@@ -143,7 +144,7 @@ theorem le_add_right : a ≤ a + b := by simp
 @[simp]
 theorem add_eq_zero_iff : a + b = 0 ↔ a = 0 ∧ b = 0 := by
   refine ⟨fun h ↦ ?_, ?_⟩
-  · repeat rw [← le_zero_iff]
+  · repeat rw [← nonpos_iff_eq_zero]
     exact ⟨le_add_right.trans_eq h, le_add_left.trans_eq h⟩
   · simp +contextual
 
@@ -277,7 +278,7 @@ instance : CommMagma NatOrdinal where
   mul_comm := private mul_comm'
 
 private theorem mul_zero' (a : NatOrdinal) : a * 0 = 0 := by
-  rw [← le_zero_iff, mul_le_iff]
+  rw [← nonpos_iff_eq_zero, mul_le_iff]
   simp
 
 instance : MulZeroClass NatOrdinal where

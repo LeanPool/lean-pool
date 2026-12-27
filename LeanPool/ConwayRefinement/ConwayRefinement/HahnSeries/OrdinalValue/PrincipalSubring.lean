@@ -290,7 +290,7 @@ theorem principalComponentToHahnDegreeLayer_isPrincipal
     IsPrincipalDegreeClass α
       (principalComponentToHahnDegreeLayer K α x) := by
   apply (mem_principalDegreeClasses_iff α _).mp
-  exact (principalDegreeClassesEquivPrincipalComponent K α).symm x |>.2
+  exact (principalDegreeClassesEquivPrincipalComponent K α).symm x |>.property
 
 /-- On a principal class of `RV̂`, projection followed by inclusion is the identity. -/
 theorem principalComponentToHahnDegreeLayer_degreeLayerToPrincipalComponent_of_isPrincipal

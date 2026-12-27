@@ -34,12 +34,12 @@ namespace Surreal
 private def fullSupportRelIso (x : Surreal.{u}) :
     Subrel (fun a b : Surrealᵒᵈ ↦ a < b) (· ∈ x.toFullHahnSeries.support) ≃r
       (fun a b : x.toHahnSeries.support ↦ a > b) where
-  toFun i := ⟨i.1.ofDual, by
+  toFun i := ⟨i.val.ofDual, by
     simpa only [support_toHahnSeries] using
-      mem_support_toFullHahnSeries.mp i.2⟩
-  invFun i := ⟨OrderDual.toDual i.1, by
+      mem_support_toFullHahnSeries.mp i.property⟩
+  invFun i := ⟨OrderDual.toDual i.val, by
     apply mem_support_toFullHahnSeries.mpr
-    simpa only [OrderDual.ofDual_toDual, support_toHahnSeries] using i.2⟩
+    simpa only [OrderDual.ofDual_toDual, support_toHahnSeries] using i.property⟩
   left_inv i := by
     apply Subtype.ext
     simp

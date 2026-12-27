@@ -89,7 +89,7 @@ theorem exists_eq_sum_smul_of_mem_span {lam : B → NatOrdinal.{z}} {T : Finset 
       add_right_cancel ((Classical.choose_spec h').trans hρ.symm)
     beta_reduce
     rw [dite_eq_left h, hρ']
-    exact (decompose A (r τ) ρ).2
+    exact (decompose A (r τ) ρ).property
   · funext b
     rw [Finset.sum_apply]
     simp only [Pi.smul_apply, smul_eq_mul]

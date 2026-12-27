@@ -240,7 +240,7 @@ theorem exists_sum_of_mem_decomposableSpan {α : NatOrdinal} {z : PrincipalSubri
       0 < β ∧ 0 < γ ∧ β + γ = α ∧ ordinalValue u < ω^ (β + 1) ∧ ordinalValue w < ω^ (γ + 1) ∧
         (g k : PrincipalSubring K) = gradeClass α (u * w) := by
     intro k
-    obtain ⟨β, γ, x, y, hβ, hγ, hβγ, hz⟩ := (g k).2
+    obtain ⟨β, γ, x, y, hβ, hγ, hβγ, hz⟩ := (g k).property
     obtain ⟨u, hu, rfl⟩ := exists_principalComponentMk β x
     obtain ⟨w, hw, rfl⟩ := exists_principalComponentMk γ y
     refine ⟨β, γ, u, w, hβ, hγ, hβγ, hu, hw, ?_⟩

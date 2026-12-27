@@ -56,7 +56,7 @@ theorem ConstantTermOneFiniteSupport.constantCoeff_eq_one
     (p : ConstantTermOneFiniteSupport (G := G) (K := K)) :
     constantCoeff ((p : FiniteSupportRing (G := G) (K := K)) :
       Nonpositive G K) = 1 :=
-  p.2
+  p.property
 
 /-- A constant-term-one finite-support series is nonzero in the finite-support ring. -/
 theorem ConstantTermOneFiniteSupport.ne_zero

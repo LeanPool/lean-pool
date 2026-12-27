@@ -33,10 +33,10 @@ theorem convolutionRemainder_actualSeries
     (hp : b.principalValue ≤ c.principalValue) :
     ∃ eta < (0 : ℝ), ∀ gamma : ℝ, eta < gamma → gamma < 0 →
       ordinalValue
-          (translatedTruncation (((b.1 * c.1 : Series K) : K⟦ℝ⟧)) gamma
-            - translatedTruncation (b.1 : K⟦ℝ⟧) gamma * c.1
-            - b.1 * translatedTruncation (c.1 : K⟦ℝ⟧) gamma) <
-        b.residualValue * ordinalValue c.1 :=
+          (translatedTruncation (((b.val * c.val : Series K) : K⟦ℝ⟧)) gamma
+            - translatedTruncation (b.val : K⟦ℝ⟧) gamma * c.val
+            - b.val * translatedTruncation (c.val : K⟦ℝ⟧) gamma) <
+        b.residualValue * ordinalValue c.val :=
   exists_ordinalValue_convolution_remainder_lt b c hp
 
 end Tests
