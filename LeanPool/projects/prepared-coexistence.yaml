@@ -21,7 +21,7 @@ source:
   url: https://github.com/malahydeal/lean-pool
   github_repo: malahydeal/lean-pool
   branch: malahydeal/prepared-coexistence
-  revision: PR1699_HEAD_REVISION
+  revision: 08ac0ec874902b43e10cb289267a17eec32234e2
 
 license: Apache-2.0
 
