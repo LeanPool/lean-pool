@@ -14,13 +14,11 @@ public import LeanPool.DesiSigmaDensity.PhaseBeat
 Sigma is a candidate, not derived. Two distinct scaled sigma
 values are declared, `4798/1000` and `1557/1000`, a factor over
 three apart, and the width target scale `719/1000` is declared
-with them. The specified width dynamics are proved for an
-arbitrary positive target, and `sigma_not_derived_fence`
-instantiates the same fixed-point, contraction, invariant, and
-non-attainment properties at both sigma values: the dynamics
-alone cannot select sigma, and no theorem here presents either
-value as derived from the evolution, from DESI timing, or from a
-C19 action.
+with them. The scalar width dynamics hold for any positive fixed
+target. `sigma_not_derived_fence` gives the fixed-point, contraction,
+and non-attainment properties for each proposed sigma when it is
+chosen separately as the target. The scalar dynamics alone cannot
+select sigma.
 
 The density sector is normalized by critical density `1`:
 subcritical below, critical at, supercritical above. Under the

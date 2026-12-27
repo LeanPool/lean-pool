@@ -92,13 +92,11 @@ main_results:
     at the endpoints, and stays below one: the density coupling cannot push the target out of the
     width box.'
 - declaration: LeanPool.DesiSigmaDensity.sector_share_bounds_attained
-  informal: 'Declared sector shares over the density box are bracketed with endpoints attained: first
-    share in [0, 511/500], second share three orders smaller, so the sector split is lopsided by
-    declaration, not by derivation.'
+  informal: 'Both shares attain their stated bounds on the density interval [0, 2]. For density at
+    least one, the second share is less than one thousandth of the first.'
 - declaration: LeanPool.DesiSigmaDensity.sigma_not_derived_fence
-  informal: 'Sigma fence: the specified width dynamics hold for every positive target sigma alike,
-    with both declared sigma candidates as fixed points, so the evolution does not derive or select
-    sigma; sigma remains a candidate input.'
+  informal: The scalar width update accepts any positive fixed target. Each proposed sigma is a
+    fixed point when chosen as that update's target.
 - declaration: LeanPool.DesiSigmaDensity.sigma_band_min_width
   informal: Any band containing both stipulated sigma candidates has width at least 3241/1000 in
     the stated scaled units.
