@@ -3,36 +3,60 @@
 version: "v0.4"
 
 project:
-  name: "Sigma shell counts, normalization obstruction, and conditional length bounds"
+  name: "Sigma geometry count, weighted-versus-site normalization obstruction, sector healing bound, and conditional carbon spacing"
   description: >-
-    Exact shell counts and normalization comparisons, sector bounds and
-    uniqueness thresholds in a declared model. Real square and cube roots
-    instantiate the candidate healing length, tangent length, and carbon
-    spacing, with certified rational enclosures.
-  authors: ["Joseph Bolle"]
-  responsible_maintainers: ["Joseph Bolle"]
+    Exact rational formalization of the declared candidate xi^2 = 6/19,
+    the 19-site shell count, the weighted-versus-site normalization
+    characterization, the universal sector obstruction K/S <= 12/361,
+    forced stiffness/mass/softening thresholds, conditional healing
+    and sigma bounds, and the conditional carbon spacing and
+    impedance link. Sigma is not derived.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
-  - title: "Original SigmaGeometry Lean development"
-    id: "https://github.com/malahydeal/lean-pool/tree/86d423305d3a38ef6d9e1106945791cb2205d11a/LeanPool/SigmaGeometry"
-    authors: ["Joseph Bolle"]
+  - title: "Original SigmaGeometry formalization (malahydeal/lean-pool)"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/malahydeal/sigma-geometry"
     type: "original-proof"
-    relationship: "adapts"
+    relationship: "other"
+    license: "Apache-2.0"
     note: >-
-      The original Apache-2.0 Lean development is pinned here. The healing
-      candidate, readout scale, and carbon volume ratio are declared model
-      inputs.
+      Original Lean code by Joe Bolle and Kai, Apache-2.0, source
+      repository malahydeal/lean-pool, branch
+      malahydeal/sigma-geometry. Declared inputs and scope fences in
+      the project card are part of the formalization claim.
+  - title: "Superfluid bubble universe, main paper"
+    authors: ["Joe Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    license: "CC BY 4.0"
+    note: >-
+      CC BY 4.0 background record for the candidate model, distinct
+      from the Apache-2.0 Lean code license. Sigma is not derived
+      there or here.
+  - title: "C19Core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
+    type: "formalization"
+    relationship: "background"
+    license: "MIT"
+    note: >-
+      Greg D. Partin's MIT-licensed C19 / c19-core work, credited as
+      background only and distinct from this Apache-2.0 code. Not
+      coauthorship; no C19 code is imported or copied.
 
 classification:
   msc2020: ["81Q05", "82B20"]
 
 status:
   scope: >-
-    Card results describe the declared normalization, sector and carbon
-    models. The real roots instantiate the model lengths. Physical
-    identification of the candidate and carbon scale needs independent
-    evidence.
+    Main results are exactly the card main_declarations. Candidate
+    xi^2 = 6/19 is declared, not derived; site-count normalization is
+    the un-derived step; sigma is not derived; carbon spacing and
+    impedance are conditional and need independent scale evidence.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -85,19 +109,19 @@ status:
       file: "LeanPool/SigmaGeometry/Obstruction.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SigmaGeometry.candidate_healing_length_bounds"
+    - declaration: "LeanPool.SigmaGeometry.xi_real_enclosures"
       file: "LeanPool/SigmaGeometry/Healing.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SigmaGeometry.sigma_sector_below_candidate"
+    - declaration: "LeanPool.SigmaGeometry.sigma_conditional_sector_below_candidate"
       file: "LeanPool/SigmaGeometry/Healing.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SigmaGeometry.rSharp_eq_3pct_iff"
+    - declaration: "LeanPool.SigmaGeometry.rSharp_signed_eq_3pct_iff"
       file: "LeanPool/SigmaGeometry/Carbon.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SigmaGeometry.carbon_spacing_bounds"
+    - declaration: "LeanPool.SigmaGeometry.carbon_spacing_cbrt_bounds"
       file: "LeanPool/SigmaGeometry/Carbon.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -110,24 +134,28 @@ automation:
   methods:
     - method: "manual"
       tool_setup: >-
-        Joseph Bolle directed the research and selected the model.
+        Joe Bolle directed the research and selected the model.
     - method: "agent"
       tool_setup: >-
-        AI assisted with the Lean formalization, audit, and LeanPool port.
+        Kai assisted with the Lean formalization, audit, and LeanPool port.
   notes: >-
-    Joseph Bolle is responsible for the submission. The split of original
-    Lean proof writing between people and AI awaits author confirmation.
+    Mixed provenance. Joe Bolle is responsible for the submission.
 
 fidelity:
   divergences: >-
-    The original source states some enclosures using rational exact-root
-    hypotheses. The revised proofs instantiate real roots of the same declared
-    constants and certify their enclosures. The sigma comparison uses the same
-    scaled convention on the real tangent and candidate roots. The spacing
-    remains conditional on the declared one-carbon-per-cell volume ratio.
+    Sigma values are readout intervals in the stated scaled convention
+    conditional on a healing-length identification; no sigma value is
+    derived. Healing lengths are real sqrt enclosures and carbon
+    spacing is a real cube-root enclosure, conditional on the
+    one-carbon-per-cell volume ratio 20975/10000; no vacuous rational
+    length hypothesis is used. The discrete decay length and
+    continuum xi are kept distinct.
 
 review:
   status: "agent-reviewed"
   notes: >-
-    Challenge and submission use the same explicit statements for all card declarations.
-    Each submission proof names its corresponding theorem.
+    Challenge statements restate the main declarations with explicit
+    forall telescopes after the colon. Submission differs from
+    Challenge only in proof terms, each a single identifier naming
+    the original theorem. Pool-toolchain and linter checks remain for the pool
+    checkout if not run locally.

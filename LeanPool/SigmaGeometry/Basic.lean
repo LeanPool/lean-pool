@@ -1,7 +1,6 @@
 /-
-Copyright (c) 2026 Joseph Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle
+Authors: Joe Bolle, Kai
 -/
 
 module
@@ -17,7 +16,11 @@ is the exact arithmetic of the obstruction, of the geometry count
 `6 / 19`, and of the one un-derived step (normalizing by site count
 rather than by weight sum) on which the candidate would have to rest.
 
-All results are exact `Rat` algebra in Lean core, no Mathlib.
+Core ratio results are exact `Rat` algebra. Healing-length and
+spacing enclosures are stated over the reals in `Healing.lean` and
+`Carbon.lean` (`Real.sqrt`, `Real.rpow`), because no rational squares
+to `6 / 19` or `12 / 361` and no rational cubes to `20975 / 10000`:
+the earlier rational-length hypotheses were vacuous and are removed.
 -/
 
 namespace LeanPool.SigmaGeometry
@@ -32,10 +35,11 @@ Not derived in this project. -/
 `361`, i.e. `12 / 361`. This is the ratio the sector action earns. -/
 @[expose] def tangentRatio : Rat := 12 / 361
 
-/-- Sigma readout in scaled units: `sigma = 8.55e-10 * xi` in the
-stated coefficient convention, so `sigmaScaled xi = 855 * xi` is sigma
-in units of `10^-12`. The coefficient is declared; `xi` is the missing
-input, so this definition derives nothing by itself. -/
+/-- Sigma readout in scaled units, conditional only: `sigma = 8.55e-10 * xi`
+in the stated coefficient convention, so `sigmaScaled xi = 855 * xi` is
+sigma in units of `10^-12` IF a healing length `xi` is supplied and
+identified. The coefficient is declared; `xi` is the missing input, so
+this definition derives no sigma value by itself. -/
 @[expose] def sigmaScaled (xi : Rat) : Rat := 855 * xi
 
 /-- Sector healing ratio at density `rho` with pressure-like term `p`:
