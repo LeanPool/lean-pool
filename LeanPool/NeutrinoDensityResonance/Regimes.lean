@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -18,10 +19,11 @@ Below resonance detuning is positive, above it is
 negative, and the mixing readout is symmetric, so no
 function of mixing and gap alone returns the potential
 on both sides: a side-resolving datum is necessary,
-and the signed cosine readout is one, recovering the
-potential exactly. Antineutrinos carry the opposite
-potential sign and, for positive vacuum term, never
-resonate. Wider interface is strictly more adiabatic
+and the signed cosine readout can recover potential when a positive
+rational gap with the prescribed square is supplied. Recovering density
+also requires known nonzero matter coupling. For a positive vacuum term
+and positive matter potential, reversing the potential sign prevents
+antineutrino resonance. Wider interface is strictly more adiabatic
 with strictly smaller jump bound; sharper potential
 change is strictly less. -/
 
@@ -121,6 +123,20 @@ theorem density_from_cosM {D c k A gap : Rat}
   have h := potential_from_cosM (D := D) (c := c)
     (A := A) (gap := gap) hgap
   rw [← h]
+
+/-- Recover the density from signed cosine, a supplied positive rational
+gap with the correct square, and a known nonzero matter coupling. -/
+theorem matter_density_from_signed_cosine {D c s k rho gap : Rat}
+    (coupling : k ≠ 0) (gap_pos : 0 < gap)
+    (gap_square : gap * gap = gapSq D c s (matterPotential k rho)) :
+    rho = (resonancePotential D c - cosM D c (matterPotential k rho) gap * gap) / k ∧
+      cosM D c (matterPotential k rho) gap * cosM D c (matterPotential k rho) gap =
+        cosSqM D c s (matterPotential k rho) := by
+  have gap_ne : gap ≠ 0 := by grind
+  refine ⟨?_, cosM_sq gap_square gap_ne⟩
+  rw [← density_from_cosM (D := D) (c := c) gap_ne]
+  unfold matterPotential
+  grind
 
 theorem anti_regime {D c s A : Rat}
     (hD : 0 < D) (hc : 0 < c) (hs : 0 < s) (hA : 0 < A) :

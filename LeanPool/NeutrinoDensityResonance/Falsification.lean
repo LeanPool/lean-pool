@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -19,8 +20,8 @@ Each kill criterion is a proved impossibility in the
 model. Observing any one of them, under the declared
 inputs, kills the candidate as specified, with no
 refit: mixing above one, maximal mixing off resonance,
-gap below its floor, antineutrino resonance at
-positive vacuum term, potential recovered from mixing
+gap below its floor, antineutrino resonance with
+positive vacuum term and positive matter potential, potential recovered from mixing
 alone on both sides, ramp rising outward, population
 offset growing under a strict jump fraction, exact
 finite arrival at the equal split from off split,

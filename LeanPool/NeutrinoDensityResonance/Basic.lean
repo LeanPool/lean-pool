@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -14,34 +15,18 @@ variable or falls out of the known relations and the
 specified dynamics. No oscillation parameter, density,
 energy, or width value is assigned anywhere.
 
-The spine is Joe's density and width picture tested on
-the one place established physics already runs on it:
-a neutrino crossing matter. The known matter effect
-(MSW) says the effective mixing is governed by a
-detuning between a vacuum term and a matter potential
-proportional to density. At one exact density the
-detuning vanishes, mixing is maximal, and the
-eigenvalue gap is at its floor. Away from that density
-on either side the mixing falls off symmetrically, so
-the mixing readout alone cannot tell which side of
-resonance the neutrino is on. For antineutrinos the
-matter potential carries the opposite sign, so when
-the vacuum term is positive there is no resonance at
-any positive density at all: a sign obstruction, not
-a tuning problem.
+The conventional two-flavor matter mixing and sign conventions are given in
+the Particle Data Group review by M. C. Gonzalez-Garcia and R. Wendell,
+[Neutrino Masses, Mixing, and Oscillations](https://pdg.lbl.gov/2025/reviews/rpp2025-rev-neutrino-mixing.pdf#page=12),
+section 14.5, equations (14.58) and (14.60)–(14.63). For the stated positive
+vacuum term and positive matter potential, the sign reversal prevents
+antineutrino resonance. The gap and mixing magnitude are symmetric about
+the resonant potential.
 
-The candidate addition is the interface width. How
-adiabatically the crossing happens is governed in this
-model by a declared width `sigma` over which the
-potential changes by a declared amount. The
-adiabaticity parameter built from the resonance gap
-and that width crosses one exactly at a width that
-falls out of the relations; wider is strictly more
-adiabatic, and the jump bound falls strictly. Whether
-any physical boundary realizes this width law remains
-open and is not claimed. What is claimed is exactly
-what is proved: resonance, symmetry, sign, threshold,
-evolution, attainment, and the kill criteria.
+The interface-width parameter and reciprocal width score are separate
+candidate model assumptions. In the width-dependent population dynamics
+the score is chosen as the actual jump fraction at each step.
+Physical realization of the width law remains open.
 
 Known relations used as declared inputs: matter
 potential `k * rho` for declared coupling `k` and
@@ -487,8 +472,8 @@ of them. -/
 @[expose] def cosSqM (D c s A : Rat) : Rat :=
   detuning D c A * detuning D c A / gapSq D c s A
 
-/-- Signed cosine readout against a declared gap whose
-square is the gap squared. -/
+/-- Signed cosine readout. Interpreting it as normalized mixing requires a
+supplied positive rational gap whose square is `gapSq`. -/
 @[expose] def cosM (D c A gap : Rat) : Rat :=
   detuning D c A / gap
 
@@ -505,7 +490,7 @@ interface width over declared potential change. -/
 @[expose] def sigmaStar (D s delta : Rat) : Rat :=
   delta / ((D * s) * (D * s))
 
-/-- Candidate jump bound readout from adiabaticity. -/
+/-- Reciprocal width score from the candidate adiabaticity law. -/
 @[expose] def jumpBound (gamma : Rat) : Rat :=
   1 / (1 + gamma)
 
