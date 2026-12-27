@@ -5,7 +5,7 @@ version: "v0.4"
 project:
   name: "Buoyancy draft for layered and linearly widening specimens"
   description: >-
-    The constant-cross-section model derives mass per unit cross-sectional area
+    The constant-cross-section model derives mass and reserve per unit cross-sectional area
     and draft from a layered specimen and Archimedes’ balance. Physical target
     uniqueness assumes positive fluid density and a strictly denser interface.
     The interval result describes algebraic draft readings and clips recovered

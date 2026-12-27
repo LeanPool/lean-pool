@@ -3,7 +3,7 @@ slug: buoyancy-draft-interface
 title: "Buoyancy draft for layered and linearly widening specimens"
 
 summary: >-
-  The constant-cross-section model derives mass per unit cross-sectional area
+  The constant-cross-section model derives mass and reserve per unit cross-sectional area
   and draft from a layered specimen and Archimedes’ balance. Physical target
   uniqueness assumes positive fluid density and a strictly denser interface.
   The interval result describes algebraic draft readings and clips recovered
@@ -76,11 +76,11 @@ main_declarations:
 main_results:
   - declaration: LeanPool.BuoyancyDraftInterface.buoyancy_profile_exact
     informal: >-
-      under positive fluid density and a strictly denser interface, the
-      subcritical profile has positive mass and draft, draft below specimen
-      height, freeboard and reserve positive, balance pinned, mean
-      density below fluid, width recovered, imbalance zero at draft,
-      critical width inside specimen.
+      For positive layer densities and specimen height, with fluid density strictly between the
+      bulk and interface densities, the critical width lies inside the specimen. An in-specimen
+      subcritical width gives positive mass per unit area and draft, positive freeboard and
+      reserve per unit area, mean density below the fluid density, and zero imbalance at draft.
+      The mass readout determines the width.
   - declaration: LeanPool.BuoyancyDraftInterface.derived_draft_law
     informal: >-
       width law derived from mass composition and Archimedes balance: draft
@@ -153,15 +153,16 @@ main_results:
       excludes equilibrium starts.
   - declaration: LeanPool.BuoyancyDraftInterface.driven_attainment
     informal: >-
-      Each algebraic draft, mass, reserve, or freeboard target determines
-      a unique unrestricted rational width.
+      With nonzero fluid density and unequal layer densities, each algebraic draft, mass per unit
+      area, reserve per unit area, or freeboard target determines a unique unrestricted rational
+      width.
   - declaration: LeanPool.BuoyancyDraftInterface.admissible_regimes
     informal: >-
-      admissible regimes exact: composed mass between bulk and interface
-      extremes, light-enough layers always float, dense layers never float,
-      light interface flips the verdict the other way at the same critical
-      width, sharp and full widths exact, zero fluid density degenerate with
-      no balance draft.
+      For positive fluid density and specimen height, a lighter bulk and interface at most as
+      dense as the fluid give positive freeboard while some bulk remains. For positive fluid
+      density and an in-specimen width, when both layers are at least as dense as the fluid the
+      draft is at least the specimen height, with equality allowed. The theorem also covers the
+      light-interface threshold, zero and full widths, and the degenerate zero-fluid case.
   - declaration: LeanPool.BuoyancyDraftInterface.scaling_regimes
     informal: >-
       scaling exact: joint density scaling leaves draft and critical width
@@ -187,9 +188,9 @@ main_results:
       Candidate only.
   - declaration: LeanPool.BuoyancyDraftInterface.physical_draft_target_iff
     informal: >-
-      A target draft is achieved by a unique admissible width exactly
-      when it is between the endpoint draft readings and between zero
-      and specimen height.
+      For positive fluid density and an interface denser than the bulk, a target draft is
+      achieved by a unique admissible width exactly when it lies between both endpoint readings
+      and between zero and the specimen height.
   - declaration: LeanPool.BuoyancyDraftInterface.tapered_equilibrium_iff
     informal: >-
       A specimen with positive, linearly increasing cross-sectional area
