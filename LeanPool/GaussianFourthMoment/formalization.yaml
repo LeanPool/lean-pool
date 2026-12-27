@@ -3,7 +3,7 @@ version: v0.4
 project:
   name: Quantitative fourth moment theorem on Gaussian Wiener chaos
   description: Proves the quantitative fourth moment theorem for an element of a fixed
-    Wiener chaos of an isonormal Gaussian process with unit variance. Its distance
+    Wiener chaos of positive order for an isonormal Gaussian process with unit variance. Its distance
     to the standard normal law, in the Kolmogorov and first Wasserstein distances,
     is bounded by the square root of its fourth moment minus three, with explicit
     constants. The project builds the finite-dimensional and Hilbert-space Malliavin
@@ -18,10 +18,28 @@ classification:
   - 60G15
 sources:
 - title: Lectures on Gaussian approximations with Malliavin calculus
-  relationship: formalizes
+  relationship: adapts
   id: https://doi.org/10.1007/978-3-319-00321-4_1
   authors:
   - Ivan Nourdin
+  note: Inequality (5.61) bounds the Stein-weight discrepancy. Theorem 5.4
+    gives a total variation bound. This project uses Kolmogorov and Wasserstein bounds.
+- title: Stein's method on Wiener chaos
+  relationship: adapts
+  id: https://doi.org/10.1007/s00440-008-0162-x
+  authors:
+  - Ivan Nourdin
+  - Giovanni Peccati
+  note: Theorem 3.1, equations (3.35) and (3.37) of arXiv:0712.2940v5,
+    gives the Wasserstein and Kolmogorov estimates in terms of the Stein weight.
+    The formalization proves a sharper Wasserstein prefactor.
+- title: On Stein factors in Stein's method for normal approximation
+  relationship: background
+  id: https://arxiv.org/abs/2410.05475v2
+  authors:
+  - Robert E. Gaunt
+  note: Equation (1.4) records the Lipschitz-test derivative factor used in the
+    stated Wasserstein bound.
 related_formalizations:
 - name: google-deepmind/formal-papers
   id: https://github.com/google-deepmind/formal-papers
