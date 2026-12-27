@@ -17,7 +17,7 @@ public import LeanPool.VortexCoreInterface.Regimes
 # Vortex core interface: peak and reciprocal pair
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/12f1320558ddefab64c5d0b01817e2f3db0c7e6e/LeanPool/VortexCoreInterface
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle, Kai
 Status: verified
 Main declarations: `LeanPool.VortexCoreInterface.core_profile_exact`,
   `LeanPool.VortexCoreInterface.peak_maximum`, `LeanPool.VortexCoreInterface.side_monotonicity`,
