@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Planet Y orbit region: coordinate obstruction and ring attainment"
+  description: >-
+    Candidate only; no discovery claim; warp not robust. Exact rational
+    formalization of identifiability of position for the Planet Y
+    candidate: a specified evolution rotates orbital phase while tilt
+    deviation precesses and contracts, the exact readout (tilt, radius,
+    mass) trajectory is phase-blind, antipodal states keep identical
+    readouts and opposite coordinates, no coordinate predictor from the
+    readout exists, every point prediction misses an antipodal
+    alternative by at least the squared declared minimum radius, the
+    whole ring and window annulus are attained, and a phase-resolving
+    datum is necessary. Declared inputs only from the existing record;
+    no added numbers.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
+    authors: ["Joe Bolle"]
+    id: "https://doi.org/10.5281/zenodo.25661461"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Candidate-model record: reproduction, independent SBDynT-like
+      classification, and stress tests of 2026-12-26, CC BY background
+      record distinct from this Apache-2.0 Lean source. Declared
+      readings (13.28 degrees, 117.94 degrees, 2.714 sigma, tiers
+      0.329 to 1.978 sigma) are taken as stated; no warp or planet is
+      derived here.
+  - title: "Measuring the Mean Plane of the Distant Kuiper Belt"
+    authors: ["Siraj, Chyba and Tremaine"]
+    id: "https://doi.org/10.1093/mnrasl/slaf091"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      MNRAS 543, L27-L33 (2025), arXiv:2508.14156. Cited for declared
+      inputs only: Planet Y candidate, preferred perturber window 0.06
+      to 1 Earth masses at 100 to 200 AU, inclination at least 10
+      degrees. No text, table, or code of the paper is reproduced and
+      no result of the paper is restated as proved here.
+  - title: "The Superfluid Bubble Universe"
+    authors: ["Joe Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Main paper, CC BY 4.0 background record distinct from this
+      Apache-2.0 Lean source. Wider programme context only; nothing
+      here formalizes the paper.
+  - title: "C19 lattice programme"
+    authors: ["Greg D. Partin"]
+    id: "C19 (MIT-licensed)"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice context for the wider programme is Greg D. Partin's
+      work, MIT-licensed, credited distinctly. Partin is not a
+      coauthor here, no C19 code is imported or copied, no C19 result
+      is used, and no derivation from C19 is claimed.
+
+classification:
+  msc2020: ["85A04", "62F03"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate only;
+    no discovery claim; warp not robust. Retention, rotations, and
+    forced plane are declared model inputs. The orbit is circular in the
+    model; eccentricity, argument of perihelion, and mean anomaly are
+    absent from the known record and would only widen the region.
+    Coordinates are in the orbital-plane basis. The classifier behind
+    the declared tiers is SBDynT-like, not official SBDynT, mismatch
+    both ways; the paper is not refuted. No naming right, priority, or
+    discovery is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.PlanetYOrbitRegion.evolve_closed_form"
+      file: "LeanPool/PlanetYOrbitRegion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.coordinate_evolve_and_norm"
+      file: "LeanPool/PlanetYOrbitRegion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.readout_trajectory_phase_blind"
+      file: "LeanPool/PlanetYOrbitRegion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.antipodal_separation_preserved"
+      file: "LeanPool/PlanetYOrbitRegion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.no_coordinate_predictor_from_exact_readout"
+      file: "LeanPool/PlanetYOrbitRegion/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.predictor_minimax_lower_bound"
+      file: "LeanPool/PlanetYOrbitRegion/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.ring_attainment"
+      file: "LeanPool/PlanetYOrbitRegion/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.orbit_region_characterization"
+      file: "LeanPool/PlanetYOrbitRegion/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.driven_coordinate_attainment"
+      file: "LeanPool/PlanetYOrbitRegion/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.window_nonidentifiability"
+      file: "LeanPool/PlanetYOrbitRegion/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.phase_resolving_datum_necessary"
+      file: "LeanPool/PlanetYOrbitRegion/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.step_invertible"
+      file: "LeanPool/PlanetYOrbitRegion/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.declared_record_not_a_point"
+      file: "LeanPool/PlanetYOrbitRegion/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.falsification_criteria_disjoint_and_declared"
+      file: "LeanPool/PlanetYOrbitRegion/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PlanetYOrbitRegion.capstone_planet_y_orbit_region"
+      file: "LeanPool/PlanetYOrbitRegion/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
