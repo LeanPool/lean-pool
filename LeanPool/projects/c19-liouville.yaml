@@ -45,6 +45,10 @@ main_results:
   informal: Every implemented complex Psi and chi force component is the negative real-coordinate gradient of the full pinned substrate potential.
 - declaration: Liouville.nativePairStep_symplectic
   informal: The Frechet derivative of the actual coupled two-field update preserves the nondegenerate canonical symplectic form at every finite state and step size.
+- declaration: Liouville.nativePairStep_iterate_symplectic
+  informal: Every finite iterate of the full action-derived native update preserves the canonical symplectic form.
+- declaration: Liouville.c19_pair_symplectic
+  informal: The native update with the exact directed C19 geometry preserves the canonical symplectic form in one step.
 - declaration: Liouville.c19_iterate_symplectic
   informal: The exact directed C19 update preserves that form after any finite number of unrestricted steps.
 tags:
