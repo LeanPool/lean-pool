@@ -1,0 +1,157 @@
+slug: defect-bound-state
+
+title: "Defect bound state in a specified harmonic chain: existence condition on defect strength, sign regimes, band exclusion, and exponential localization"
+
+summary: >-
+  Exact rational spectral theory of one specified model: a nearest-neighbour
+  harmonic chain on the half-line n = 0,1,2,... with one defect site at
+  n = 0 (changed on-site term a+d, changed bond stiffness s; bulk on-site
+  a, coupling t > 0), geometric ansatz u n = A*r^n with -1 < r < 1. The
+  bulk equation at every site is equivalent to E = a - t*(r^2+1)/r, the
+  defect equation to E = a + d - s*r, and a bound mode is characterized by
+  the defect relation (t-s)*r^2 + d*r + t = 0. For the pure on-site defect
+  s = t a bound mode exists iff the defect is strong, d < -t or t < d,
+  with forced decay factor r = -t/d and energy E = a + d + t^2/d, unique
+  up to amplitude; repulsive d > t gives alternating decay above the band,
+  attractive d < -t monotone decay below it, a weak defect -t <= d <= t
+  binds nothing with thresholds exactly at the band edges, and no bound
+  mode energy lies in the bulk band [a-2t, a+2t] at any defect parameters.
+  The stiffness-only defect d = 0 binds only for s > 2t, with
+  r^2 = t/(s-t). Localization from geometric sums proved by induction:
+  normalization A^2/(1-r^2) in closed form, energy outside radius N
+  exactly the fraction (r^2)^N with Bernoulli suppression bounds,
+  mean-position localization length at most r^2/(1-r^2) from the moment
+  sum (pure case t^2/(d^2-t^2)), defect-site weight 1-r^2, inverse
+  participation ratio (1-r^2)/(1+r^2). Anti-fitting is a theorem: every
+  decay rate in (-1,1) is fitted by defect strength d = -t/r, so the
+  defect must be fixed independently for existence to count as evidence.
+  Distinct from SigmaGeometry and SectorReadout: no xi, no sigma candidate,
+  no healing-length identification, no sector readout or density channel;
+  the localization length is the mean position of this specified chain
+  mode. Parameters are declared model inputs, not derived; candidate only.
+
+branch: mathematical physics
+
+entry_module: LeanPool.DefectBoundState.Imports
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: DefectBoundState original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean formalization by Joe Bolle with Kai (AI);
+  Joe Bolle directed the research, selected the model, and
+  is responsible for the submission. This Apache-2.0 Lean
+  source is distinct from the CC BY 4.0 Zenodo background
+  record 10.5281/zenodo.24525538 (main paper) by Joseph
+  Bolle, cited in formalization.yaml. The C19 lattice
+  foundation is Greg D. Partin's work, credited distinctly
+  there and in the module docs; Partin is not a coauthor
+  of this project.
+
+main_declarations:
+  - LeanPool.DefectBoundState.geometric_sum_closed
+  - LeanPool.DefectBoundState.bulk_ansatz_iff
+  - LeanPool.DefectBoundState.defect_ansatz_iff
+  - LeanPool.DefectBoundState.bound_mode_characterization
+  - LeanPool.DefectBoundState.no_bound_in_band
+  - LeanPool.DefectBoundState.pure_onsite_explicit
+  - LeanPool.DefectBoundState.pure_onsite_existence_iff
+  - LeanPool.DefectBoundState.sign_regimes
+  - LeanPool.DefectBoundState.no_bound_weak_defect
+  - LeanPool.DefectBoundState.pure_onsite_uniqueness
+  - LeanPool.DefectBoundState.stiffness_only_characterization
+  - LeanPool.DefectBoundState.normalization_total
+  - LeanPool.DefectBoundState.energy_tail_suppression
+  - LeanPool.DefectBoundState.localization_mean_bound
+  - LeanPool.DefectBoundState.defect_weight_ipr
+  - LeanPool.DefectBoundState.falsification_kill_criteria
+  - LeanPool.DefectBoundState.capstone_defect_bound_state
+
+main_results:
+  - declaration: LeanPool.DefectBoundState.geometric_sum_closed
+    informal: >-
+      Geometric sum closed form: (1-q)*geomSum q N = 1 - q^N at every q, divided form away from q = 1, enclosure 1 <= geomSum q (N+1) and geomSum q N <= 1/(1-q) for 0 <= q < 1, and the split at any radius. Proved by induction; every normalization and tail statement reads off this.
+  - declaration: LeanPool.DefectBoundState.bulk_ansatz_iff
+    informal: >-
+      For nonzero amplitude and decay factor, the bulk equation at every bulk site of the half-line chain holds iff the energy is the bulk energy a - t*(r^2+1)/r. One scalar equation carries all bulk sites.
+  - declaration: LeanPool.DefectBoundState.defect_ansatz_iff
+    informal: >-
+      For nonzero amplitude, the defect equation at site 0 (changed on-site a+d, changed bond stiffness s) holds iff the energy is the defect energy a + d - s*r.
+  - declaration: LeanPool.DefectBoundState.bound_mode_characterization
+    informal: >-
+      Bound mode characterization: for nonzero coupling, the geometric ansatz is a bound mode iff amplitude nonzero, decay factor in (-1,1) and nonzero, energy a + d - s*r, and defect relation (t-s)*r^2 + d*r + t = 0.
+  - declaration: LeanPool.DefectBoundState.no_bound_in_band
+    informal: >-
+      No bound state in the band: for t > 0 every bound mode energy lies strictly outside [a-2t, a+2t], below it for monotone decay r > 0 and above it for alternating decay r < 0, at any defect parameters.
+  - declaration: LeanPool.DefectBoundState.pure_onsite_explicit
+    informal: >-
+      Explicit pure on-site bound mode: for t > 0 and strong defect d < -t or t < d, amplitude 1, decay factor r = -t/d, energy E = a + d + t^2/d is a bound mode.
+  - declaration: LeanPool.DefectBoundState.pure_onsite_existence_iff
+    informal: >-
+      Existence condition on defect strength: for t > 0 a pure on-site bound mode exists iff d < -t or t < d. An iff with no slack; weak defects bind nothing.
+  - declaration: LeanPool.DefectBoundState.sign_regimes
+    informal: >-
+      Sign regimes: repulsive d > t gives alternating decay -1 < r < 0 above the band; attractive d < -t gives monotone decay 0 < r < 1 below it; defect sign, profile sign pattern, and band side are locked together.
+  - declaration: LeanPool.DefectBoundState.no_bound_weak_defect
+    informal: >-
+      No bound mode for a weak defect -t <= d <= t, at any energy, amplitude, or decay factor; thresholds d = t and d = -t sit exactly at the band edges with non-decaying factors r = -1 and r = 1.
+  - declaration: LeanPool.DefectBoundState.pure_onsite_uniqueness
+    informal: >-
+      Uniqueness: two bound modes of the same pure on-site defect have the same decay factor -t/d and same energy a + d + t^2/d; only amplitude is free. No second bound state.
+  - declaration: LeanPool.DefectBoundState.stiffness_only_characterization
+    informal: >-
+      Stiffness-only defect d = 0: a bound mode forces s > 2t with r^2 = t/(s-t) and E = a - s*r; conversely any admissible decay factor satisfying the relation carries a mode; s <= 2t binds nothing.
+  - declaration: LeanPool.DefectBoundState.normalization_total
+    informal: >-
+      Normalization sum closed form: energy within radius N plus tail equals total A^2/(1-r^2) at every N, tail fraction exactly (r^2)^N, within fraction 1 - (r^2)^N.
+  - declaration: LeanPool.DefectBoundState.energy_tail_suppression
+    informal: >-
+      Exponential suppression: tail energy is exactly (r^2)^N of total, each extra site multiplies it by r^2, Bernoulli bound 1/(1 + N*(1-q)/q) at q = r^2, and at most 1/(N+1) when r^2 <= 1/2.
+  - declaration: LeanPool.DefectBoundState.localization_mean_bound
+    informal: >-
+      Localization length bound: finite mean position of squared amplitude at every radius is between 0 and r^2/(1-r^2), from the geometric moment sum; in the pure case t^2/(d^2-t^2), blowing up at the existence threshold.
+  - declaration: LeanPool.DefectBoundState.defect_weight_ipr
+    informal: >-
+      Defect-site weight exactly 1 - r^2 of total energy; inverse participation ratio exactly (1-r^2)/(1+r^2), strictly between 0 and 1 for a bound mode with r nonzero.
+  - declaration: LeanPool.DefectBoundState.falsification_kill_criteria
+    informal: >-
+      Kill criteria and anti-fitting: strong defect, out-of-band energy, sign lock, constant ratio, and uniqueness are each necessary; every decay rate in (-1,1) is fitted by defect strength d = -t/r, so localization with d chosen after seeing r is no evidence.
+  - declaration: LeanPool.DefectBoundState.capstone_defect_bound_state
+    informal: >-
+      Capstone: existence iff strong defect, explicit unique mode on the band side fixed by defect sign, normalization and tail fraction and mean bound, and anti-fitting. Candidate model only; parameters declared, not derived.
+
+# Overlap note: SigmaGeometry proves sector-geometry statements about a
+# declared healing-length candidate xi^2 = 6/19 and a carbon spacing link;
+# SectorReadout proves readout inversion and heavy-sector coordinate
+# transport for declared density channels. This project proves neither and
+# contains no xi, sigma candidate, healing-length identification, sector
+# readout, or density channel: its subject is the spectral theory of one
+# defect in one specified half-line chain, its existence condition, sign
+# regimes, band exclusion, and exponential localization. Credits: C19
+# foundation Greg D. Partin (c19-core, Apache-2.0); background record
+# Joseph Bolle, Zenodo 10.5281/zenodo.24525538, CC BY 4.0, distinct from
+# this Apache-2.0 Lean source.
+tags:
+  - mathematical-physics
+  - lattice
+  - spectral-theory
+  - localization
+  - falsification
+
+msc:
+  - 81Q10
+  - 82B20
