@@ -1,0 +1,186 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Acoustic ruler interface: width shifts the standard ruler, interval bounds sharp, absolute readout identifies sigma"
+  description: >-
+    Exact rational candidate formalization. Declared ruler,
+    width sigma, distances, interval bounds, gains, targets,
+    and tolerance; no added numbers. Known standard ruler
+    relation: apparent angle is ruler over distance.
+    Candidate effective ruler is sharp ruler plus sigma, so
+    apparent angle exceeds sharp, two-distance ratios cancel
+    width, interval readouts force sharp width bounds and
+    disjoint intervals falsify, an absolute readout
+    identifies sigma while ratios cannot, and ignoring width
+    biases distance by exactly sigma over ruler plus sigma,
+    with relaxation and accumulation closed forms, tolerance
+    attainment, finite-arrival obstruction, driven
+    attainment, obstructions, and kill criteria.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "Detection of the Baryon Acoustic Peak in the Large-Scale Correlation Function of SDSS Luminous Red Galaxies"
+    authors: ["Daniel J. Eisenstein", "Idit Zehavi", "David W. Hogg"]
+    id: "https://doi.org/10.1086/466512"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Astrophysical Journal 633, 560-574 (2005). Cited for
+      the qualitative measured acoustic peak standard ruler
+      record only; no measured value from it is used anywhere
+      in the formalization.
+
+classification:
+  msc2020: ["83F05", "85A40"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Ruler, width, distances, interval bounds, gains,
+    targets, scaling, and tolerance are declared inputs; no values
+    are assigned and no data is invented. The only known relation
+    used is apparent angle equals ruler over distance. Whether a
+    physical interface realizes the width and its relaxation
+    evolution remains open; ratios alone cannot return the width
+    and a single angle cannot split ruler from width, both proved
+    as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.AcousticRulerInterface.ruler_shift"
+      file: "LeanPool/AcousticRulerInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.angle_ordering"
+      file: "LeanPool/AcousticRulerInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.two_distance_ratio"
+      file: "LeanPool/AcousticRulerInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.three_distance_closure"
+      file: "LeanPool/AcousticRulerInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.width_identification"
+      file: "LeanPool/AcousticRulerInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.distance_bias"
+      file: "LeanPool/AcousticRulerInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.interval_bounds_sharp"
+      file: "LeanPool/AcousticRulerInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.interval_two_distance_feasibility"
+      file: "LeanPool/AcousticRulerInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.interval_third_distance_prediction"
+      file: "LeanPool/AcousticRulerInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.evolution_closed_form"
+      file: "LeanPool/AcousticRulerInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.angle_accumulation"
+      file: "LeanPool/AcousticRulerInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.tolerance_attainment"
+      file: "LeanPool/AcousticRulerInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.finite_arrival_obstruction"
+      file: "LeanPool/AcousticRulerInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.driven_attainment"
+      file: "LeanPool/AcousticRulerInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.gain_regimes"
+      file: "LeanPool/AcousticRulerInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.width_scaling_regimes"
+      file: "LeanPool/AcousticRulerInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.ratio_obstruction"
+      file: "LeanPool/AcousticRulerInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.falsification_kill_criteria"
+      file: "LeanPool/AcousticRulerInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.AcousticRulerInterface.capstone_acoustic_ruler_interface"
+      file: "LeanPool/AcousticRulerInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT,
+    acoustic peak record cited qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Exact rational arithmetic
+    throughout with no root or floating point. The interface
+    width, its relaxation evolution, and angle accumulation
+    are the candidate model being tested, not established
+    physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.AcousticRulerInterface rather than a namespace.
+    Submission differs from Challenge only in proof terms
+    and underscore-prefixed hypothesis binder names.
+    Imports lists entry, core, and Submission, excluding
+    Challenge, with the canonical generated header.
+    Branch malahydeal/acoustic-ruler-interface.
