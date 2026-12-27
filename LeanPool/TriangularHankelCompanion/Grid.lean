@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.TriangularHankelCompanion.Basic
+import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 
 /-! # Dimensionless synchronous transfer
 
@@ -21,9 +22,22 @@ successive odd numbers independently of the transfer. -/
 
 namespace LeanPool.TriangularHankelCompanion
 
+open scoped Matrix
+
 public section
 
 /-! ## The row transfer and the generated state -/
+
+private def transferMatrix (r s : Rat) : Matrix (Fin 2) (Fin 2) Rat :=
+  !![1, s; r, 1]
+
+private theorem transferMatrix_trace (r s : Rat) : (transferMatrix r s).trace = 2 := by
+  norm_num [transferMatrix, Matrix.trace_fin_two_of]
+
+private theorem transferMatrix_det (r s : Rat) : (transferMatrix r s).det = 1 - r * s := by
+  simp [transferMatrix, Matrix.det_fin_two_of, mul_comm]
+
+private def stateCoordinates (p : Rat × Rat) : Fin 2 → Rat := ![p.1, p.2]
 
 /-- One synchronous row update.  Here `r` is the dimensionless normalized
 shunt conductance `G * R0` and `s` is the dimensionless normalized series
@@ -31,6 +45,22 @@ resistance `R / R0`; the state coordinates are dimensionless voltage and
 current ratios.  Both increments use the same old state. -/
 @[expose] def rowStep (r s : Rat) (p : Rat × Rat) : Rat × Rat :=
   (p.1 + s * p.2, r * p.1 + p.2)
+
+private theorem transferMatrix_mulVec (r s : Rat) (p : Rat × Rat) :
+    transferMatrix r s *ᵥ stateCoordinates p = stateCoordinates (rowStep r s p) := by
+  ext i
+  fin_cases i <;>
+    simp [transferMatrix, stateCoordinates, rowStep, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_two, add_comm]
+
+private theorem rowStep_recurrence (r s : Rat) (p : Rat × Rat) (i : Fin 2) :
+    stateCoordinates (rowStep r s (rowStep r s p)) i =
+      2 * stateCoordinates (rowStep r s p) i - (1 - r * s) * stateCoordinates p i := by
+  have equation := Matrix.sq_eq_trace_smul_sub_det_smul_one_fin_two (transferMatrix r s)
+  rw [pow_two, transferMatrix_trace, transferMatrix_det] at equation
+  simpa only [← Matrix.mulVec_mulVec, Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec,
+    transferMatrix_mulVec, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] using
+    congrArg (fun matrix : Matrix (Fin 2) (Fin 2) Rat => (matrix *ᵥ stateCoordinates p) i) equation
 
 /-- State after `n` synchronous transfer steps from the initial coordinates `(a, b)`. -/
 @[expose] def gridStateFrom (r s a b : Rat) : Nat → Rat × Rat
@@ -139,6 +169,12 @@ theorem stateDet_shuntStep (r : Rat) (p q : Rat × Rat) :
     stateDet (shuntStep r p) (shuntStep r q) = stateDet p q := by
   grind [stateDet, shuntStep]
 
+private def stateColumns (p q : Rat × Rat) : Matrix (Fin 2) (Fin 2) Rat :=
+  !![p.1, q.1; p.2, q.2]
+
+private theorem stateColumns_det (p q : Rat × Rat) : (stateColumns p q).det = stateDet p q := by
+  simp [stateColumns, stateDet, Matrix.det_fin_two_of, mul_comm]
+
 /-- The synchronous companion update multiplies the state determinant by
 the dimensionless factor `1 - r * s`.  Thus, when `r * s ≠ 0`, it is not
 a determinant-preserving exact sequential series/shunt transfer; this is
@@ -146,7 +182,12 @@ the algebraic source of the Hankel determinant evolution law. -/
 theorem stateDet_rowStep (r s : Rat) (p q : Rat × Rat) :
     stateDet (rowStep r s p) (rowStep r s q)
       = (1 - r * s) * stateDet p q := by
-  grind [stateDet, rowStep]
+  have columns :
+      transferMatrix r s * stateColumns p q = stateColumns (rowStep r s p) (rowStep r s q) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [transferMatrix, stateColumns, rowStep, Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  rw [← stateColumns_det, ← columns, Matrix.det_mul, transferMatrix_det, stateColumns_det]
 
 /-- Normalized shunt conductance `r = G * R0`: siemens times ohms, hence
 dimensionless.  In Lean both factors are rational numbers; the unit
@@ -279,10 +320,7 @@ theorem moment_recurrence (r s a b : Rat) (n : Nat) :
     momentsFrom r s a b (n + 2)
       = 2 * momentsFrom r s a b (n + 1)
         - (1 - r * s) * momentsFrom r s a b n := by
-  have h1 := momentsFrom_succ r s a b (n + 1)
-  have h2 := currentFrom_succ r s a b n
-  have h3 := momentsFrom_succ r s a b n
-  grind
+  exact rowStep_recurrence r s (gridStateFrom r s a b n) 0
 
 /-- The unit-grid moment recurrence, the form used by the Hankel evolution law. -/
 theorem moments_recurrence (r s : Rat) (n : Nat) :
@@ -297,10 +335,7 @@ theorem current_recurrence (r s a b : Rat) (n : Nat) :
     currentFrom r s a b (n + 2)
       = 2 * currentFrom r s a b (n + 1)
         - (1 - r * s) * currentFrom r s a b n := by
-  have h1 := currentFrom_succ r s a b (n + 1)
-  have h2 := momentsFrom_succ r s a b n
-  have h3 := currentFrom_succ r s a b n
-  grind
+  exact rowStep_recurrence r s (gridStateFrom r s a b n) 1
 
 /-- Increment of the moment sequence: each row adds `s` times the current. -/
 theorem momentsFrom_increment (r s a b : Rat) (n : Nat) :
@@ -358,7 +393,7 @@ theorem gridStateFrom_shift_one (r s a b : Rat) :
       grind [gridStateFrom, rowStep]
   | n + 1 => by
       have ih := gridStateFrom_shift_one r s a b n
-      show rowStep r s (gridStateFrom r s a b (n + 1))
+      change rowStep r s (gridStateFrom r s a b (n + 1))
           = rowStep r s
             (gridStateFrom r s (a + s * b) (r * a + b) n)
       rw [ih]
@@ -433,7 +468,7 @@ theorem moments_monotone_in_size {r s : Rat}
 monotonicity from the initial row. -/
 theorem moments_ge_one {r s : Rat} (hr : 0 ≤ r)
     (hs : 0 ≤ s) : ∀ n : Nat, 1 ≤ moments r s n
-  | 0 => by rw [moments_zero]; grind
+  | 0 => by rw [moments_zero]
   | n + 1 => by
       have ih := moments_ge_one hr hs n
       have hmono := (moments_monotone_in_size hr hs n).1

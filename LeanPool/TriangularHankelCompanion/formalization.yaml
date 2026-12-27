@@ -12,9 +12,10 @@ project:
     the order-two determinant by the local amplitude and the square of the
     characteristic polynomial at rate to give the order-three determinant.
     At offset zero a nonzero mode is undetected by a nondegenerate block
-    exactly at a characteristic root. Two consecutive nonzero-starting
-    determinant windows identify the product r*s. The 1/4 bound holds from
-    offset one when 0 <= r*s <= 1, with equality at offset one for r*s = 1/2.
+    exactly at a characteristic root. Two transfers starting at (1, 0) have
+    the same coupling product if their order-two determinants agree at two successive
+    offsets and the first common value is nonzero. From (1, 0), the 1/4 bound holds
+    at offsets at least one when 0 ≤ r*s ≤ 1, with equality at offset one for r*s = 1/2.
     The distinct grid proposal by Fierthraix studies actual normalized
     resistances, whose order-three determinant is 729 in the leading block
     and whose sequence admits no eventual constant-coefficient recurrence.
@@ -57,9 +58,14 @@ status:
   scope: >-
     The dimensionless synchronous transfer differs from sequential series/shunt composition
     under the stated nonzero cross terms. The coordinate sequence comes from iterating the transfer
-    from a specified initial state. The counters sum successive integers
-    or successive odd integers independently of this transfer. The
-    Evans–Hendel grid and Fierthraix's Lean formalization provide background.
+    from a specified initial state. The quarter bound, vanishing classification, shunt
+    comparison, swap example, rate-two formula, and interval exclusion use (1, 0).
+    The stepwise monotonicity result concerns the first coordinate. The capstone gives
+    the rate-two formula at offset zero, and the separate geometric root theorem
+    handles any rate with a nonzero order-two determinant at offset zero.
+    The recurrence uses Tau Ceti's two-by-two Cayley–Hamilton theorem, and the determinant
+    update uses Mathlib's multiplicativity. The counters are independent of the transfer.
+    The Evans–Hendel grid and Fierthraix's Lean formalization provide background.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Quot.sound, Classical.choice]

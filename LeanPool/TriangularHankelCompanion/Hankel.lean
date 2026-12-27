@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.TriangularHankelCompanion.Grid
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-! # Hankel determinants of the transfer
 
@@ -30,11 +31,17 @@ theorem hankel2_evolution_step {m : Nat → Rat} {q : Rat}
     (h1 : m (n + 2) = 2 * m (n + 1) - q * m n)
     (h2 : m (n + 3) = 2 * m (n + 2) - q * m (n + 1)) :
     hankel2 m (n + 1) = q * hankel2 m n := by
-  rw [hankel2_apply, hankel2_apply]
-  have e1 : n + 1 + 1 = n + 2 := by grind
-  have e2 : n + 1 + 2 = n + 3 := by grind
-  rw [e1, e2, h1, h2]
-  grind
+  let companion : Matrix (Fin 2) (Fin 2) Rat := !![0, 1; -q, 2]
+  let window (k : Nat) : Matrix (Fin 2) (Fin 2) Rat :=
+    !![m k, m (k + 1); m (k + 1), m (k + 2)]
+  have windowDet (k : Nat) : (window k).det = hankel2 m k := by
+    simp [window, Matrix.det_fin_two_of, hankel2_apply]
+  have step : companion * window n = window (n + 1) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [companion, window, Matrix.mul_apply, Fin.sum_univ_two, h1, h2] <;> ring
+  rw [← windowDet, ← step, Matrix.det_mul, windowDet]
+  simp [companion, Matrix.det_fin_two_of]
 
 /-- Closed form from evolution: a recurrence sequence's determinant at offset
 `n` is its initial determinant times `q ^ n`, by induction on the number of
