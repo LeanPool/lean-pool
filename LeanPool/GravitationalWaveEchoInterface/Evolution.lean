@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -9,18 +10,15 @@ public import LeanPool.GravitationalWaveEchoInterface.Basic
 
 /-! # Echo and width evolution, closed forms
 
-Candidate model only. No added numbers: retention,
-gain, target, starting amplitude and width are
-declared inputs. The state pairs echo amplitude,
-multiplied by retention each round trip, with cavity
-width relaxing toward its declared target. Exact
-closed forms at every step. -/
+The state pairs independent rational amplitude and width recurrences. Retention, gain,
+target, starting amplitude and width are inputs. The evolving timing observations are
+developed in `Observation`. -/
 
 namespace LeanPool.GravitationalWaveEchoInterface
 
 public section
 
-/-- Coupled state evolution: amplitude retains by
+/-- Paired state evolution: amplitude retains by
 `R`, width relaxes toward `target` at gain `g`. -/
 @[expose] def evolve (R g target A w : Rat) :
     Nat → Rat × Rat
@@ -166,4 +164,3 @@ theorem coupled_evolution_closed_form (R g target A w : Rat) (n : Nat) :
 theorem finite_arrival_obstruction {A R g target w : Rat} {n : Nat} :
     (echoAmp A R n = 0 ↔ A = 0 ∨ (R = 0 ∧ 0 < n)) ∧ ((evolve R g target A w n).2 = target ↔ w = target ∨ (g = 1 ∧ 0 < n)) :=
   ⟨echoAmp_eq_zero_iff, width_finite_arrival_iff⟩
-

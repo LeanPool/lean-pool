@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -797,4 +798,3 @@ theorem cumulative_energy_bound {E R : Rat} (hE : 0 ≤ E) (hR : absR R < 1) (n 
 theorem identification_channels {A E R L c : Rat} (hA : A ≠ 0) (hE : E ≠ 0) (hc : c ≠ 0) (n : Nat) (hR : R ≠ 0 ∨ n = 0) :
     echoAmp A R (n + 1) / echoAmp A R n = R ∧ echoEnergy E R (n + 1) / echoEnergy E R n = R * R ∧ delay L c * c / 2 = L :=
   ⟨echo_ratio hA n hR, echoEnergy_ratio hE n hR, delay_identifies_width hc⟩
-

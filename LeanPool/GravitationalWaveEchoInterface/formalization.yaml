@@ -1,28 +1,29 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 
 version: "v0.4"
 
 project:
-  name: "Gravitational-wave echo interface: bounce train attains tolerance, delay identifies width, energy cannot read sign"
+  name: Echo timing and reflectivity in a rational cavity model
   description: >-
-    Exact rational candidate formalization. Declared impedances,
-    retention, gain, target, amplitudes, width, and speed; no
-    added numbers. Known relations: impedance-step reflection,
-    reflected plus transmitted energy, round-trip delay, per-trip
-    retention. Coupled echo and width evolution with exact closed
-    forms, tolerance attainment, finite-arrival obstruction,
-    driven attainment, regimes, identification channels,
-    sign and scaling obstructions, kill criteria. No echo
-    detection claimed.
+    A rational cavity model links arrival spacing to the width at each round trip.
+    Under the stated domain hypotheses, successive spacings recover the current width,
+    gain and target. Amplitude ratios recover the reflectivity product, with a concrete
+    ambiguity for individual impedance steps and recovery when one reflectivity is known.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: Original GravitationalWaveEchoInterface Lean formalization
+    authors: [Joe Bolle, Kai]
+    id: https://github.com/malahydeal/lean-pool/tree/8eb421f45c743e59e993c60cac8b5e99f6eab6a5/LeanPool/GravitationalWaveEchoInterface
+    type: software
+    relationship: adapts
+    license: Apache-2.0
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
-    type: "paper"
+    type: article
     relationship: "background"
     note: >-
       Background record, CC BY 4.0, distinct from this
@@ -31,7 +32,7 @@ sources:
   - title: "c19-core"
     authors: ["Greg D. Partin"]
     id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
-    type: "paper"
+    type: software
     relationship: "background"
     note: >-
       C19 lattice foundation credited to Greg D. Partin, MIT,
@@ -43,11 +44,10 @@ classification:
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate
-    model only. All physical inputs are declared variables; no
-    values are assigned and no data is invented. Whether a
-    physical density sector realizes this cavity remains open;
-    no gravitational-wave echo detection is claimed.
+    Each evolving timing observation uses the cavity width at the beginning of the round trip.
+    Nonnegative widths are invariant for gain in [0, 1]. Positive initial and target widths at
+    positive speed give increasing arrivals. Signed width convergence uses the wider stable band.
+    A nonzero earlier amplitude permits the echo ratio. This is a candidate rational model.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -112,6 +112,16 @@ status:
       file: "LeanPool/GravitationalWaveEchoInterface/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: LeanPool.GravitationalWaveEchoInterface.cavityWidth_lower_bound
+      file: LeanPool/GravitationalWaveEchoInterface/Observation.lean
+    - declaration: LeanPool.GravitationalWaveEchoInterface.evolvingArrival_lt_next
+      file: LeanPool/GravitationalWaveEchoInterface/Observation.lean
+    - declaration: LeanPool.GravitationalWaveEchoInterface.echoSpacing_identifies_relaxation
+      file: LeanPool/GravitationalWaveEchoInterface/Observation.lean
+    - declaration: LeanPool.GravitationalWaveEchoInterface.echo_retention_ambiguity
+      file: LeanPool/GravitationalWaveEchoInterface/Observation.lean
+    - declaration: LeanPool.GravitationalWaveEchoInterface.echo_recovers_second_reflectivity
+      file: LeanPool/GravitationalWaveEchoInterface/Observation.lean
 
 automation:
   methods:
@@ -125,17 +135,15 @@ automation:
         the formalization, audit, and LeanPool port.
   notes: >-
     AI provenance: Joe direction/design/review plus Kai
-    formalization. Joe Bolle is responsible for the
+    formalization. Codex added the timing and reflectivity observations. Joe Bolle is responsible for the
     submission. Licenses distinct: this source Apache-2.0,
     Zenodo background CC BY 4.0, C19 foundation MIT.
 
 fidelity:
   divergences: >-
-    All physical inputs are declared variables; no added
-    numbers and no invented data. Exact rational arithmetic
-    throughout. The sector cavity, retention, and width
-    relaxation are the candidate model being tested, not
-    established physics and not an echo detection claim.
+    The evolving arrival law assumes that each round trip uses the current cavity width.
+    The impedance chains in the non-identifiability example are exact rational witnesses.
+    The background paper supplies context for the candidate model.
 
 review:
   status: "agent-reviewed"

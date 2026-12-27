@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -102,4 +103,3 @@ theorem width_frozen_zero_gain (R target A w : Rat)
 theorem retention_gain_regimes {A R target w : Rat} (hA : A ≠ 0) (n : Nat) :
     echoAmp A 0 (n + 1) = 0 ∧ echoAmp A 1 n = A ∧ absR (echoAmp A (-1) n) = absR A ∧ (1 < absR R → absR (echoAmp A R n) < absR (echoAmp A R (n + 1))) ∧ (absR R < 1 → R ≠ 0 ∨ n = 0 → absR (echoAmp A R (n + 1)) < absR (echoAmp A R n)) ∧ (evolve R 1 target A w 1).2 = target ∧ (evolve R 0 target A w n).2 = w :=
   ⟨echo_zero_retention A n, echo_unit_retention A n, echo_neg_unit_abs A n, fun h => echo_growth_step h hA n, fun h hr => echoAmp_abs_decay_step h hA n hr, width_critical_one_step R target A w, width_frozen_zero_gain R target A w n⟩
-

@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -143,4 +144,3 @@ theorem echo_width_attainment_tolerance {A E R g target w eps : Rat} (hR : absR 
 theorem driven_attainment_unique {R A target w : Rat} (hw : w ≠ target) :
     R * A + (target - R * A) = target ∧ (∀ d : Rat, R * A + d = target → d = target - R * A) ∧ widthStep 1 target w = target ∧ (∀ g : Rat, widthStep g target w = target → g = 1) :=
   ⟨driven_amp R A target, fun d h => driven_amp_unique h, by unfold widthStep; grind, fun g h => driven_gain_unique hw h⟩
-

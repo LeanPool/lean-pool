@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -79,4 +80,3 @@ theorem delay_single_echo_obstruction :
 theorem falsification_kill_criteria {p q A R : Rat} (hp : 0 < p) (hq : 0 < q) (hA : A ≠ 0) (n : Nat) :
     absR (reflect p q) < 1 ∧ (absR R < 1 → R ≠ 0 ∨ n = 0 → absR (echoAmp A R (n + 1)) < absR (echoAmp A R n)) ∧ echoEnergy A (-R) n = echoEnergy A R n ∧ (echoAmp A R n = 0 → R = 0 ∧ 0 < n) :=
   ⟨absR_reflect_lt_one hp hq, fun h hr => echoAmp_abs_decay_step h hA n hr, energy_sign_blind A R n, fun h => by have := echoAmp_eq_zero_iff.mp h; cases this with | inl h1 => exact absurd h1 hA | inr h2 => exact h2⟩
-
