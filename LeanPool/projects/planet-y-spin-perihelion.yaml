@@ -1,0 +1,225 @@
+slug: planet-y-spin-perihelion
+
+title: "Planet Y spin axis, rotation speed, and perihelion: what the warp constrains"
+
+summary: >-
+  Candidate only. No discovery claim. The warp is not robust. What does
+  the known Planet Y warp data constrain about spin axis, rotation
+  speed, and perihelion? Exact rational formalization: a specified
+  evolution advances orbital phase by a declared mean-motion step, spin
+  phase by the signed spin rate, and precesses the spin axis, with mass,
+  semimajor axis, inclination, eccentricity, and spin rate invariant and
+  exact closed form. The generous readout trajectory (exact mass,
+  semimajor axis, inclination) is blind at every time to eccentricity,
+  perihelion, phase, spin axis, spin rate, and spin phase. Kepler in
+  declared normalized units fixes period squared and mean motion from
+  the semimajor axis alone, bracketed over the preferred 100 to 200 AU
+  window by derived 100^3 and 200^3. Perihelion attains the whole
+  interval (0, a] at the identical readout and any perihelion prediction
+  misses an alternative by at least a/2; current distance runs between
+  perihelion and aphelion; vis-viva speed squared is (1+e)/q at
+  perihelion and (1-e)/Q at aphelion and instantaneous speed is not
+  determined. The antipodal spin axis shares the readout at every time,
+  every axis direction is attained, and signed spin rate is free
+  prograde or retrograde with unbounded error. On the declared record
+  (warp 98 percent at 80-400 AU, 96 percent at 80-200 AU, none at 50-80
+  or 200-400 AU; preferred mass 0.06 to 1 Earth masses, semimajor axis
+  100 to 200 AU, inclination at least 10 degrees, outside still
+  possible, Pluto-mass not ruled out; simulation example mass 0.1,
+  semimajor axis 130 AU, perihelion 120 AU, inclination 10 degrees
+  illustrative only at derived eccentricity 1/13; independent SBDynT-
+  like tiers 0.329 to 1.978 sigma, all below the 2 sigma floor;
+  classifier not official SBDynT, mismatch both ways) defensible and
+  killed criteria are disjoint and no spin or perihelion claim is
+  defensible. Lean source Apache-2.0 by Joe Bolle and Kai; Zenodo
+  stress-test record doi:10.5281/zenodo.25661461 CC BY and main paper
+  doi:10.5281/zenodo.24525538 CC BY 4.0 background, distinct records;
+  Siraj, Chyba and Tremaine (2025) arXiv:2508.14156 cited for declared
+  inputs only; Greg D. Partin C19/c19-core MIT credited distinctly as
+  background only, not a coauthor, no C19 result used.
+
+branch: mathematical physics
+
+entry_module: LeanPool.PlanetYSpinPerihelion
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
+  authors:
+    - Joe Bolle
+  doi: 10.5281/zenodo.25661461
+  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/planet-y-spin-perihelion
+  github_repo: malahydeal/lean-pool
+  deposit_license: CC BY
+
+license: Apache-2.0
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  Joe Bolle directed the research, ran the reproduction, classification
+  and stress tests, selected the declared model, and is responsible for
+  the submission. Kai, an AI system, wrote the Lean proofs and produced
+  the LeanPool port; no substantial human-written Lean proof is claimed,
+  so provenance is ai rather than mix. The Lean code is original work by
+  Joe Bolle and Kai under Apache-2.0. Declared paper inputs are cited to
+  Siraj, Chyba and Tremaine (2025), arXiv:2508.14156,
+  doi:10.1093/mnrasl/slaf091; no text, table, or code of that paper is
+  reproduced. The Zenodo stress-test record DOI 10.5281/zenodo.25661461
+  is CC BY and the main paper DOI 10.5281/zenodo.24525538 is CC BY 4.0,
+  distinct background records and not the code license. Greg D. Partin's
+  C19/c19-core is MIT-licensed and credited as background only; Partin
+  is not a coauthor, no C19 code is imported or copied, and no C19
+  result is used.
+
+main_declarations:
+  - LeanPool.PlanetYSpinPerihelion.evolve_closed_form
+  - LeanPool.PlanetYSpinPerihelion.step_invertible_phases_never_merge
+  - LeanPool.PlanetYSpinPerihelion.readout_trajectory_blind
+  - LeanPool.PlanetYSpinPerihelion.kepler_period_and_mean_motion_window
+  - LeanPool.PlanetYSpinPerihelion.perihelion_aphelion_bounds
+  - LeanPool.PlanetYSpinPerihelion.perihelion_attainment_and_example
+  - LeanPool.PlanetYSpinPerihelion.perihelion_minimax_no_predictor
+  - LeanPool.PlanetYSpinPerihelion.current_distance_phase_obstruction
+  - LeanPool.PlanetYSpinPerihelion.vis_viva_speed_not_determined
+  - LeanPool.PlanetYSpinPerihelion.spin_axis_antipodal_no_predictor
+  - LeanPool.PlanetYSpinPerihelion.spin_axis_attainment_every_direction
+  - LeanPool.PlanetYSpinPerihelion.spin_rate_sign_free_and_phase
+  - LeanPool.PlanetYSpinPerihelion.spin_rate_error_unbounded_no_predictor
+  - LeanPool.PlanetYSpinPerihelion.declared_record_candidate_only
+  - LeanPool.PlanetYSpinPerihelion.falsification_criteria_disjoint_capstone
+
+main_results:
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.evolve_closed_form
+    informal: >-
+      Closed form of the specified evolution: orbital phase advances by
+      the declared mean-motion step, spin phase by the signed spin rate,
+      spin axis precesses by the declared rotation iterated, mass,
+      semimajor axis, inclination, eccentricity, and spin rate
+      invariant. Exact solution of the declared dynamics; no real orbit
+      or spin asserted.
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.step_invertible_phases_never_merge
+    informal: >-
+      The step is invertible and phases never merge: explicit inverse
+      undoes one step and is undone by it, evolution is injective,
+      distinct orbital phases and spin rates stay distinct at every
+      time. Time transports the ambiguity, it does not erase it.
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.readout_trajectory_blind
+    informal: >-
+      States with the same mass, semimajor axis, and inclination have
+      identical readouts after every number of steps, whatever their
+      eccentricity, perihelion, phase, spin axis, signed spin rate, or
+      spin phase. Watching the generous warp readout forever adds no
+      information about any of them.
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.kepler_period_and_mean_motion_window
+    informal: >-
+      Kepler in declared normalized units (unit choice, not data):
+      period squared equals semimajor axis cubed, mean motion squared is
+      its reciprocal, both determined by the semimajor axis alone, and
+      over the preferred 100 to 200 AU window period squared lies
+      between derived 100^3 and 200^3. No period in years asserted.
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.perihelion_aphelion_bounds
+    informal: >-
+      Perihelion in (0, a], aphelion in [a, 2a), sum exactly 2a,
+      difference exactly 2ae, perihelion equals semimajor axis exactly
+      in the circular case. The record narrows neither range.
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.perihelion_attainment_and_example
+    informal: >-
+      Every perihelion q in (0, a] is attained by a valid state with
+      identical readout, aphelion exactly 2a-q, in the window whenever
+      the base state is. Simulation example perihelion 120 AU at 130 AU
+      is attained at derived eccentricity 1/13, illustrative input not a
+      measurement. Attainment near zero shows the record gives no
+      perihelion bound, not physical viability.
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.perihelion_minimax_no_predictor
+    informal: >-
+      Every predicted perihelion misses some valid identical-readout
+      state by at least a/2, derived from attainment over (0, a], and no
+      function of the exact readout is the perihelion on every valid
+      state.
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.current_distance_phase_obstruction
+    informal: >-
+      Current distance in the rational chart lies between perihelion and
+      aphelion for every chart factor in [-1, 1], attains both
+      endpoints, distinct for eccentric states at one readout; circular
+      states sit at the semimajor axis. Without a phase datum the record
+      does not locate the planet between perihelion and aphelion.
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.vis_viva_speed_not_determined
+    informal: >-
+      Vis-viva in declared normalized units: scaled speed squared
+      (1+e)/q at perihelion and (1-e)/Q at aphelion, perihelion passage
+      strictly faster when eccentric, and instantaneous speed not
+      determined by the readout while mean motion is.
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.spin_axis_antipodal_no_predictor
+    informal: >-
+      Antipodal spin axis: both valid, identical readout at every time,
+      exactly opposite axes at every time under precession, squared
+      chart distance exactly four under unit precession, and no function
+      of the exact readout is the spin axis. The warp does not
+      distinguish a pole from its opposite.
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.spin_axis_attainment_every_direction
+    informal: >-
+      Every unit chart direction is the spin axis of a valid state with
+      identical readout and identical readout trajectory, in the window
+      whenever the base state is. No direction is excluded.
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.spin_rate_sign_free_and_phase
+    informal: >-
+      Prograde and retrograde spin rates of any prescribed size are both
+      attained at the identical readout, spin phase advancing by exactly
+      the signed rate per tick in closed form, readout trajectories
+      agreeing at every time. Sign is unconstrained because nothing has
+      been seen to rotate.
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.spin_rate_error_unbounded_no_predictor
+    informal: >-
+      For any predicted signed rate and any bound, identical-readout
+      alternatives differ by more than the bound in both senses,
+      prograde beyond and retrograde beyond, and no function of the
+      exact readout is the spin rate. No finite error bar on rotation
+      speed from the warp.
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.declared_record_candidate_only
+    informal: >-
+      Declared record: warp confidence 96 percent at 80-200 AU below 98
+      percent at 80-400 AU, preferred window with simulation example
+      inside it at derived eccentricity 1/13, every independent tier
+      below the 2 sigma floor, witness valid and in window. Nothing in
+      the record names spin axis, spin rate, eccentricity, or a
+      perihelion bound.
+
+  - declaration: LeanPool.PlanetYSpinPerihelion.falsification_criteria_disjoint_capstone
+    informal: >-
+      Defensible (evidence significance plus resolving datum) and killed
+      (below floor or no resolving datum) are disjoint; every tier kills
+      regardless of datum; no datum kills at any significance; capstone
+      obstructions at the witness readout. Detection astrometry and
+      photometry can resolve phase, perihelion, and spin; the warp alone
+      cannot. Candidate only, warp not robust.
+
+tags:
+  - mathematical-physics
+  - planetary-science
+  - discrete-dynamics
+  - attainment
+  - identifiability
+
+msc:
+  - 85A04
+  - 62F03
