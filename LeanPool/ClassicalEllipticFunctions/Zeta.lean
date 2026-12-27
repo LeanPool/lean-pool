@@ -63,8 +63,8 @@ private noncomputable def zetaExcept (z : ℂ) : ℂ := ∑' l : L.lattice, zeta
 private theorem weierstrassZeta_eq (z : ℂ) : L.weierstrassZeta z = 1 / z + zetaExcept L z := by
   rw [PeriodPair.weierstrassZeta, zetaExcept]
   congr 1
-  rw [show (∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ)) =
-      ∑' l : ({l | l ≠ 0} : Set L.lattice), weierstrassZetaTerm z (l.1 : ℂ) from rfl,
+  rw [show (∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ)) =
+      ∑' l : ({l | l ≠ 0} : Set L.lattice), weierstrassZetaTerm z (l.val : ℂ) from rfl,
     tsum_subtype (s := {l : L.lattice | l ≠ 0}) (f := fun l => weierstrassZetaTerm z (l : ℂ))]
   congr 1 with l
   simp only [Set.indicator_apply, Set.mem_ofPred_eq, zetaSummand, ne_eq,
@@ -123,7 +123,7 @@ private theorem differentiableOn_zetaExcept :
   refine (differentiableAt_zetaSummand L i ?_).differentiableWithinAt
   by_cases hi : i.val = 0
   · exact .inl hi
-  · exact .inr fun e => hx ⟨e ▸ i.2, e ▸ hi⟩
+  · exact .inr fun e => hx ⟨e ▸ i.property, e ▸ hi⟩
 
 private theorem analyticAt_zetaExcept : AnalyticAt ℂ (zetaExcept L) 0 :=
   (differentiableOn_zetaExcept L).analyticAt (L.compl_lattice_sdiff_singleton_mem_nhds 0)

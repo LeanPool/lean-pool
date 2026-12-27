@@ -168,7 +168,7 @@ theorem jacobiTheta₁_int_add_int_mul (τ : ℂ) (m n : ℤ) : jacobiTheta₁ (
 /-! ### Through `jacobiTheta₂` -/
 
 theorem neg_one_zpow_eq_exp (n : ℤ) : (-1 : ℂ) ^ n = exp (π * I * n) := by
-  rw [mul_comm, exp_int_mul, exp_pi_mul_I]
+  rw [← cpow_intCast, cpow_def_of_ne_zero (neg_ne_zero.mpr one_ne_zero), log_neg_one]
 
 theorem jacobiTheta₁Term_eq (z τ : ℂ) (n : ℤ) :
     jacobiTheta₁Term z τ n = exp (π * I * τ / 4 - π * I * z) *
