@@ -1,0 +1,218 @@
+slug: interface-averaged-selection
+
+title: "Interface-averaged selection: derived width law flips selection"
+
+summary: >-
+  Exact rational formalization of a candidate interface sector in
+  replicator selection, with the width law derived from measure
+  averaging under specified mixing dynamics rather than stipulated.
+  Type one occupies a bulk sector of measure H with fitness a and an
+  interface sector of measure sigma with declared interface fitness c;
+  mixing relaxation conserves total population and drives density to
+  uniform over total measure H plus sigma, and average fitness at
+  uniform density is proved to be H times a plus sigma times c over H
+  plus sigma. No added numbers: sharp fitness, rival fitness,
+  interface fitness, scale, width, mixing rate, initial densities,
+  initial share, targets, interval bounds, ramp starts and steps,
+  scaling, and tolerance are declared inputs; the only known relation
+  used is that discrete replicator share ratio multiplies by fitness
+  ratio each step and selection favors a type exactly while its
+  fitness exceeds the rival, with the replicator and selection record
+  cited qualitatively only, no measured value used, and no DOI
+  asserted. Physically admissible regimes are characterized exactly:
+  in the flip regime c below b below a selection flips exactly past
+  critical width H times a minus b over b minus c, interface fitness
+  at or above the rival never flips, and bulk and interface at or
+  below the rival never win. Mixing and replicator dynamics are
+  declared model dynamics, separate from physical interpretation, with
+  conservation, geometric relaxation, share invariance, exact ratio
+  geometry, and telescoping accumulation proved. Interval readouts
+  force sharp attainable bounds after intersecting with the feasible
+  range, ramps cross in finite steps, every tolerance is attained,
+  exact finite arrival is obstructed, and exact kill criteria are
+  proved, including state average fitness outside the bulk-interface
+  interval. C19 foundation is Greg D. Partin's construction, credited
+  distinctly, not a coauthor, no C19 result used. Candidate model
+  only; physical realization remains open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.InterfaceAveragedSelection
+
+authors:
+  - Joe Bolle
+  - Kai
+
+source:
+  title: InterfaceAveragedSelection original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/interface-averaged-selection
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and selected
+  the model, and reviewed the result; Kai (AI) wrote most of the Lean
+  proofs and carried out the formalization and pool port. Joe Bolle is
+  responsible for the submission, on branch malahydeal/interface-
+  averaged-selection of malahydeal/lean-pool. Licenses distinct: this
+  Lean source Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin MIT,
+  credited distinctly, not a coauthor, no C19 result used; replicator
+  and selection record cited qualitatively only, no measured value
+  used and no DOI asserted. No added numbers: declared inputs only.
+  The width law is derived from measure averaging under specified
+  mixing dynamics, not stipulated, and admissible regimes are
+  characterized exactly.
+
+main_declarations:
+  - LeanPool.InterfaceAveragedSelection.averaged_profile_exact
+  - LeanPool.InterfaceAveragedSelection.selection_regime_exact
+  - LeanPool.InterfaceAveragedSelection.width_flips_selection
+  - LeanPool.InterfaceAveragedSelection.cross_readout_consistency
+  - LeanPool.InterfaceAveragedSelection.width_identification
+  - LeanPool.InterfaceAveragedSelection.monotonicity_exact
+  - LeanPool.InterfaceAveragedSelection.interval_readout_bounds
+  - LeanPool.InterfaceAveragedSelection.interval_width_bounds
+  - LeanPool.InterfaceAveragedSelection.interval_common_width
+  - LeanPool.InterfaceAveragedSelection.width_ramp_evolution
+  - LeanPool.InterfaceAveragedSelection.mixing_and_replicator_evolution
+  - LeanPool.InterfaceAveragedSelection.accumulation_exact
+  - LeanPool.InterfaceAveragedSelection.tolerance_attainment
+  - LeanPool.InterfaceAveragedSelection.finite_arrival_obstruction
+  - LeanPool.InterfaceAveragedSelection.driven_attainment
+  - LeanPool.InterfaceAveragedSelection.admissible_regimes
+  - LeanPool.InterfaceAveragedSelection.scaling_regimes
+  - LeanPool.InterfaceAveragedSelection.degeneracy_obstruction
+  - LeanPool.InterfaceAveragedSelection.falsification_kill_criteria
+  - LeanPool.InterfaceAveragedSelection.capstone_interface_averaged_selection
+
+main_results:
+  - declaration: LeanPool.InterfaceAveragedSelection.averaged_profile_exact
+    informal: >-
+      derived effective fitness formula, between interface and sharp,
+      above rival below critical, ratio and margin positive, balance above
+      one half below sharp, pinned ratio-balance relation, width recovered
+      from all readouts.
+  - declaration: LeanPool.InterfaceAveragedSelection.selection_regime_exact
+    informal: >-
+      selection, neutrality, and exclusion regimes exact both directions
+      as width comparisons against critical width, for effective fitness,
+      ratio, balance, and margins; critical-width positivity exact.
+  - declaration: LeanPool.InterfaceAveragedSelection.width_flips_selection
+    informal: >-
+      width flips selection: favored below critical width, neutral at it,
+      rival favored past it, pinned relation at and past crossing.
+  - declaration: LeanPool.InterfaceAveragedSelection.cross_readout_consistency
+    informal: >-
+      two sharp fitnesses sharing one width recover the same width from
+      effective-fitness and balance readouts; interface-excess ratio and
+      balance difference exact; pinned relation in both systems.
+  - declaration: LeanPool.InterfaceAveragedSelection.width_identification
+    informal: >-
+      effective-fitness and balance readouts identify width uniquely;
+      recovered width inverts all readouts both ways.
+  - declaration: LeanPool.InterfaceAveragedSelection.monotonicity_exact
+    informal: >-
+      effective fitness, ratio, balance, and margin fall with width;
+      effective fitness rises with sharp and interface fitness; recovered
+      width falls with readout; critical width rises with sharp fitness,
+      scale, and interface fitness.
+  - declaration: LeanPool.InterfaceAveragedSelection.interval_readout_bounds
+    informal: >-
+      interval effective-fitness readout forces sharp recovered-width
+      bounds after intersecting with the feasible range above interface
+      fitness and at or below sharp, exact span inside feasible range,
+      every width between attained by a feasible readout, lower endpoint
+      zero attained past sharp.
+  - declaration: LeanPool.InterfaceAveragedSelection.interval_width_bounds
+    informal: >-
+      width interval traps effective fitness, ratio, balance, and margins
+      on their monotone sides.
+  - declaration: LeanPool.InterfaceAveragedSelection.interval_common_width
+    informal: >-
+      two systems sharing one width have overlapping recovered intervals
+      containing that width; disjointness excluded.
+  - declaration: LeanPool.InterfaceAveragedSelection.width_ramp_evolution
+    informal: >-
+      width ramp drops effective fitness and balance, crosses critical
+      width in finite steps and stays in exclusion past it.
+  - declaration: LeanPool.InterfaceAveragedSelection.mixing_and_replicator_evolution
+    informal: >-
+      mixing conserves total population, density difference decays
+      geometrically with exact density closed forms to uniform density,
+      average fitness has exact geometric deviation from derived effective
+      fitness; replicator share invariant in unit interval, ratio and
+      share exact geometric closed forms, direction by regime, neutral
+      share pinned.
+  - declaration: LeanPool.InterfaceAveragedSelection.accumulation_exact
+    informal: >-
+      accumulated share change telescopes, share-ratio accumulation
+      geometric, accumulated mixing deviation geometric, losing and rival
+      share decay bounds, accumulated ramp width exact quadratic closed
+      form.
+  - declaration: LeanPool.InterfaceAveragedSelection.tolerance_attainment
+    informal: >-
+      every tolerance by wide width toward interface fitness, narrow width
+      toward sharp, width below critical toward rival while favored,
+      finite mixing steps toward uniform average, and finite replicator
+      steps driving losing or rival share below it; existence only.
+  - declaration: LeanPool.InterfaceAveragedSelection.finite_arrival_obstruction
+    informal: >-
+      losing share never zero and winning share never one in finite steps,
+      nonuniform mixing average never equals uniform value before full
+      mixing, interface fitness never reached at finite width, sharp
+      exactly at zero width, neutrality exactly at critical width.
+  - declaration: LeanPool.InterfaceAveragedSelection.driven_attainment
+    informal: >-
+      driven effective-fitness, ratio, balance, and width-margin targets
+      attained inside their true feasible ranges, with uniqueness stated
+      separately for each readout.
+  - declaration: LeanPool.InterfaceAveragedSelection.admissible_regimes
+    informal: >-
+      admissible regimes exact: zero width sharp, critical width neutral,
+      scale width averages bulk and interface fitness, double scale width
+      weights interface twice, interface at or above rival never flips,
+      bulk and interface at or below rival never win, effective fitness
+      between interface and sharp.
+  - declaration: LeanPool.InterfaceAveragedSelection.scaling_regimes
+    informal: >-
+      joint scale and width scaling leaves effective fitness, ratio, and
+      balance invariant while critical, recovered, and width-margin widths
+      scale; joint fitness scaling scales effective fitness and leaves
+      ratio, balance, and critical width invariant.
+  - declaration: LeanPool.InterfaceAveragedSelection.degeneracy_obstruction
+    informal: >-
+      no single effective-fitness, ratio, or balance readout across
+      systems returns width, by explicit witness pair sharing all three
+      readouts.
+  - declaration: LeanPool.InterfaceAveragedSelection.falsification_kill_criteria
+    informal: >-
+      kill criteria exact: readout above sharp, ratio above sharp, or
+      balance above sharp gives negative recovered width, readout at or
+      below interface fitness impossible at finite width, selection past
+      critical width impossible, state average outside bulk-interface
+      interval kills averaging picture, disjoint recovered intervals
+      exclude common width.
+  - declaration: LeanPool.InterfaceAveragedSelection.capstone_interface_averaged_selection
+    informal: >-
+      capstone conjunction: derived width law flips selection at exact
+      critical width while pinned relation holds, above-sharp and
+      out-of-interval kills, single-readout degeneracy. Candidate only.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 92D25
+  - 91A22
