@@ -24,13 +24,13 @@ entry_module: LeanPool.DefectBoundState
 license: Apache-2.0
 
 authors:
-  - Joe Bolle
+  - Joseph Bolle
   - Kai
 
 source:
   title: DefectBoundState original Lean formalization by Joe Bolle with Kai
   authors:
-    - Joe Bolle
+    - Joseph Bolle
     - Kai
   url: https://github.com/malahydeal/lean-pool/tree/0a6a14c67ffc7f0220c9be2adf6ccb5b71b9fb3f/LeanPool/DefectBoundState
   commit: 0a6a14c67ffc7f0220c9be2adf6ccb5b71b9fb3f
