@@ -1,0 +1,47 @@
+slug: c19-tunneling
+title: Finite lattice transmission and a static barrier obstruction
+summary: >-
+  For a finite scalar strip with identical exterior leads, the conserved current gives
+  positive transmission and exponential width bounds. The reciprocal two-field planar
+  update gives a separate exact obstruction. Matching a homogeneous outgoing harmonic
+  solution on two adjacent planes forces a nonvanishing static axial regulator to be
+  homogeneous everywhere. Transmission on a single freely evolving barrier history
+  remains open.
+branch: mathematical physics
+entry_module: LeanPool.C19Tunneling
+authors:
+- G. D. Partin
+source:
+  title: LeanTunnelingDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanTunnelingDerivation/tree/f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826
+  github_repo: gpartin/LeanTunnelingDerivation
+  commit: f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the research. AI assistance produced the Lean
+  proofs, verification, and downstream port.
+main_declarations:
+- Tunneling.transmission_pow_bounds
+- Tunneling.row_transmission_bound
+- Tunneling.sharp_lead_obstruction
+main_results:
+- declaration: Tunneling.transmission_pow_bounds
+  informal: The scalar current ratio lies between two positive constants times the
+    same exponential in strip width for identical propagating exterior leads.
+- declaration: Tunneling.row_transmission_bound
+  informal: An ordered scalar strip with uniformly evanescent real rows satisfies
+    an exponential upper bound without a constant interior coefficient.
+- declaration: Tunneling.sharp_lead_obstruction
+  informal: In the static axial harmonic sector, exact agreement on two consecutive
+    planes with the constructed homogeneous populated outgoing lead forces the
+    nonvanishing regulator to equal the lead everywhere.
+tags:
+- mathematical-physics
+- scattering
+- lattice-field-theory
+msc:
+- 81U05
+- 39A21
