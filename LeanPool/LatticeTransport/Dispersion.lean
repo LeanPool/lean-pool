@@ -310,8 +310,8 @@ theorem groupVelSq_lt_c {c A : Rat}
     grind
   grind
 
-/-- Group velocity squared decreases with `A`: short waves are slower. Exact
-secant identity. -/
+/-- Exact secant identity for the algebraic expression `groupVelSq c A`.
+The parameters `A` and `B` are independent waveform inputs here. -/
 theorem groupVelSq_secant {c A B : Rat}
     (hA : 1 - c * A ≠ 0) (hB : 1 - c * B ≠ 0) :
     groupVelSq c B - groupVelSq c A
