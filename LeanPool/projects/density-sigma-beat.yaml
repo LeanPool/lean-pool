@@ -1,109 +1,157 @@
 slug: density-sigma-beat
-title: Implicit midpoint dynamics and exact width laws for a two-sector beat
-summary: The implicit midpoint equations for two prescribed rational skew-linear oscillators have
-  a unique update at nonzero widths. With positive widths their relative phasor evolves by powers
-  of an explicit relative unit turn. At positive step duration, the model gives an exact width threshold
-  and inverts the turn on its attainable range. With beat turn one and a nonzero aligned starting
-  relative phasor, the relative phasor first reaches anti-phase after two steps and repeats after
-  four. Unrestricted targets use an explicitly chosen landing state or an impulse on sector B. The
-  interference identity gives an exact equality condition for the power bound.
+
+title: "Density-sector sigma beat: width-driven sector turns, beat rotation of the relative phasor, timing thresholds, and attainment"
+
+summary: >-
+  Exact rational formalization of a specified two-density-sector model: each sector carries a
+  quadrature density-contrast phasor over Rat and rotates in one step by the rational unit turn
+  whose half-angle tangent is dt/(2*sigma), so a narrower sector turns faster. The relative
+  phasor b*conj a rotates by the beat turn (turnB-turnA)/(1+turnA*turnB) at every step, with
+  closed form 2*dt*(sigmaA-sigmaB)/(4*sigmaA*sigmaB+dt*dt) and exact sign in the widths. Sector,
+  relative, and total powers are preserved; the step is invertible; equal widths give no beat;
+  beat thresholds are sharp width thresholds; an explicit width attains a prescribed beat turn;
+  alignment and anti-phase are attained by explicit initial states at any prescribed step,
+  non-uniquely, characterized exactly, and by an explicit impulse; quarter-turn beat timing is
+  exact with anti-phase at two steps; interference power lies on its exact envelope. Widths and
+  step duration are declared inputs; sigma is not derived. Background main paper Zenodo DOI
+  10.5281/zenodo.24525538 is CC BY 4.0, distinct from this Apache-2.0 Lean source by Joe Bolle
+  and Kai; Greg D. Partin's C19Core is MIT-licensed, credited distinctly as background
+  only, not a coauthor, and no C19 code or result is imported, copied, or used. The nearest
+  C19Core beat-adjacent interface, twoChi_vector_force, expresses a lattice vector force for a
+  prescribed carrier and its squared harmonic; it does not state a width-driven rational
+  relative-phasor beat, so it is referenced for novelty comparison, not duplicated. Candidate
+  model only: exactly the declared-input statements in main_declarations are proved, no
+  physical realization, continuum limit, or derived sigma is claimed.
+
 branch: mathematical physics
+
 entry_module: LeanPool.DensitySigmaBeat
+
 authors:
-- Joe Bolle
-- Kai
-source:
-  title: DensitySigmaBeat original Lean development
-  authors:
   - Joe Bolle
   - Kai
-  url: https://github.com/malahydeal/lean-pool/tree/a44ac0b9d4e4ffffe81237258d4b53d3c9e02707/LeanPool/DensitySigmaBeat
+
+source:
+  title: DensitySigmaBeat original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joe Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/density-sigma-beat/LeanPool/DensitySigmaBeat
   github_repo: malahydeal/lean-pool
-  commit: a44ac0b9d4e4ffffe81237258d4b53d3c9e02707
   license: Apache-2.0
+
 license: Apache-2.0
+
 status: verified
-provenance: AI
-provenance_evidence: The contributor credits Joe Bolle with research direction and model choice and
-  credits Kai, an AI system, with the Lean proofs and port. The repair uses Mathlib's quadratic algebra.
-  Greg D. Partin's C19Core beat evolution provides prior context for the width-specific midpoint
-  model.
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and selected the declared
+  model, reviewed the statements and scope fences, and is responsible for the submission;
+  Kai, an AI system, produced the Lean formalization, audit, and LeanPool port under Joe
+  Bolle's direction and review. The Lean code is original work by Joe Bolle and Kai,
+  submitted with Joe Bolle's permission under Apache-2.0, and the source entry above is
+  that Apache-2.0 Lean source only. The background main paper, Zenodo DOI
+  10.5281/zenodo.24525538, is CC BY 4.0, a distinct background record and not the code
+  license. Greg D. Partin's C19Core is MIT-licensed and credited distinctly as background
+  reference only; Partin is not a coauthor, and no C19 code or result is imported, copied,
+  or used.
+
 main_declarations:
-- LeanPool.DensitySigmaBeat.midpoint_step_iff
-- LeanPool.DensitySigmaBeat.relative_evolve_rotation
-- LeanPool.DensitySigmaBeat.sector_power_evolve_preserved
-- LeanPool.DensitySigmaBeat.step_invertible
-- LeanPool.DensitySigmaBeat.equal_width_no_beat
-- LeanPool.DensitySigmaBeat.beatTurn_closed_form_sign
-- LeanPool.DensitySigmaBeat.quarter_beat_timing
-- LeanPool.DensitySigmaBeat.sigma_design_attainment
-- LeanPool.DensitySigmaBeat.beat_threshold_iff
-- LeanPool.DensitySigmaBeat.alignment_attainment
-- LeanPool.DensitySigmaBeat.attainment_nonunique
-- LeanPool.DensitySigmaBeat.attainment_iff_initial
-- LeanPool.DensitySigmaBeat.impulse_attainment
-- LeanPool.DensitySigmaBeat.interference_power_exact_bounds
-- LeanPool.DensitySigmaBeat.falsification_wrong_sign_no_drift
-- LeanPool.DensitySigmaBeat.capstone_density_sigma_beat
+  - LeanPool.DensitySigmaBeat.relative_evolve_rotation
+  - LeanPool.DensitySigmaBeat.sector_power_evolve_preserved
+  - LeanPool.DensitySigmaBeat.step_invertible
+  - LeanPool.DensitySigmaBeat.equal_width_no_beat
+  - LeanPool.DensitySigmaBeat.beatTurn_closed_form_sign
+  - LeanPool.DensitySigmaBeat.quarter_beat_timing
+  - LeanPool.DensitySigmaBeat.sigma_design_attainment
+  - LeanPool.DensitySigmaBeat.beat_threshold_iff
+  - LeanPool.DensitySigmaBeat.alignment_attainment
+  - LeanPool.DensitySigmaBeat.attainment_nonunique
+  - LeanPool.DensitySigmaBeat.attainment_iff_initial
+  - LeanPool.DensitySigmaBeat.impulse_attainment
+  - LeanPool.DensitySigmaBeat.interference_power_exact_bounds
+  - LeanPool.DensitySigmaBeat.falsification_wrong_sign_no_drift
+  - LeanPool.DensitySigmaBeat.capstone_density_sigma_beat
+
 main_results:
-- declaration: LeanPool.DensitySigmaBeat.midpoint_step_iff
-  informal: For nonzero sector widths, the two rational implicit midpoint equations uniquely specify
-    the model step with half-angle parameters dt/(2*sigma).
-- declaration: LeanPool.DensitySigmaBeat.relative_evolve_rotation
-  informal: For positive widths and any rational step duration, the relative phasor rotates at each
-    step by the prescribed relative unit turn.
-- declaration: LeanPool.DensitySigmaBeat.sector_power_evolve_preserved
-  informal: 'Sector powers, relative power, and total power are preserved through any number of steps
-    for every initial state and parameters: no power drift in either sector or in the beat.'
-- declaration: LeanPool.DensitySigmaBeat.step_invertible
-  informal: The width-driven step is invertible with the explicit inverse step, both ways, with no
-    parameter hypotheses.
-- declaration: LeanPool.DensitySigmaBeat.equal_width_no_beat
-  informal: Equal positive widths freeze the relative phasor and preserve the interference and difference
-    powers at every step.
-- declaration: LeanPool.DensitySigmaBeat.beatTurn_closed_form_sign
-  informal: Positive widths give the closed form and an exact sign test in dt*(sigmaA-sigmaB), with
-    a positive turn for narrower sector B at positive duration.
-- declaration: LeanPool.DensitySigmaBeat.quarter_beat_timing
-  informal: With positive widths, beat turn one, and an initial aligned relative phasor of positive
-    magnitude, the relative phasor first reaches anti-phase at step two, has period four, and changes
-    sign after two steps.
-- declaration: LeanPool.DensitySigmaBeat.sigma_design_attainment
-  informal: At positive initial width and duration, and with both 2*sigmaA-q*dt and dt+2*q*sigmaA
-    positive, the explicit positive width dt*(2*sigmaA-q*dt)/(2*(dt+2*q*sigmaA)) attains turn q.
-- declaration: LeanPool.DensitySigmaBeat.beat_threshold_iff
-  informal: For positive widths and duration and dt+2*q*sigmaA positive, the beat turn is at least
-    q exactly when sector B is at most the explicit width threshold.
-- declaration: LeanPool.DensitySigmaBeat.alignment_attainment
-  informal: For prescribed positive relative magnitude, one can choose an initial state with unit
-    sector-A power to attain alignment or anti-phase at any step. The respective interference powers
-    are (1+r)^2 and (1-r)^2.
-- declaration: LeanPool.DensitySigmaBeat.attainment_nonunique
-  informal: 'Attainment is not unique: two genuinely different initial states attain the same aligned
-    relative phasor at the same prescribed step.'
-- declaration: LeanPool.DensitySigmaBeat.attainment_iff_initial
-  informal: 'Attainment characterized exactly: evolved relative phasor equals target w at step t
-    iff the initial relative phasor is the back-rotated target.'
-- declaration: LeanPool.DensitySigmaBeat.impulse_attainment
-  informal: From unit sector-A power, an explicit impulse on sector B attains any prescribed relative
-    phasor at any step. The impulse can change sector-B amplitude.
-- declaration: LeanPool.DensitySigmaBeat.interference_power_exact_bounds
-  informal: The squared deviation from total power is bounded by four times the sector-power product,
-    with equality exactly when the cross product vanishes. Given fixed rational sector powers, an
-    aligned rational realization need not exist.
-- declaration: LeanPool.DensitySigmaBeat.falsification_wrong_sign_no_drift
-  informal: With positive widths and duration, a narrower sector B produces a positive turn. An initially
-    aligned nonzero relative phasor moves to the leading side on the first step, and the powers are
-    preserved.
-- declaration: LeanPool.DensitySigmaBeat.capstone_density_sigma_beat
-  informal: 'Capstone: beat rotation of the relative phasor, power preservation, forward beat for
-    narrower sector B, explicit alignment attainment, width on its own beat threshold, and concrete
-    quarter-beat parameters. Candidate model only.'
+
+  - declaration: LeanPool.DensitySigmaBeat.relative_evolve_rotation
+    informal: >-
+      Through any number of steps the relative phasor b*conj a is its initial value rotated t times by the beat turn (turnB-turnA)/(1+turnA*turnB): the beat is a fixed-rate rotation of the relative phasor.
+
+  - declaration: LeanPool.DensitySigmaBeat.sector_power_evolve_preserved
+    informal: >-
+      Sector powers, relative power, and total power are preserved through any number of steps for every initial state and parameters: no power drift in either sector or in the beat.
+
+  - declaration: LeanPool.DensitySigmaBeat.step_invertible
+    informal: >-
+      The width-driven step is invertible with the explicit inverse step, both ways, with no parameter hypotheses.
+
+  - declaration: LeanPool.DensitySigmaBeat.equal_width_no_beat
+    informal: >-
+      Equal sector widths give no beat: beat turn zero, relative phasor frozen, interference and difference powers constant while both sectors turn together.
+
+  - declaration: LeanPool.DensitySigmaBeat.beatTurn_closed_form_sign
+    informal: >-
+      Closed form and exact sign of the beat turn in the widths: forward iff dt*(sigmaA-sigmaB) positive, backward iff negative, zero iff dt zero or widths equal.
+
+  - declaration: LeanPool.DensitySigmaBeat.quarter_beat_timing
+    informal: >-
+      Exact quarter-turn beat timing at beat turn 1: quarter ahead at one step, anti-phase at exactly two steps and not before, back at four, period four and anti-period two thereafter.
+
+  - declaration: LeanPool.DensitySigmaBeat.sigma_design_attainment
+    informal: >-
+      Width-design attainment: the explicit positive sector-B width dt*(2*sigmaA-q*dt)/(2*(dt+2*q*sigmaA)) attains any prescribed beat turn q in the attainable range exactly.
+
+  - declaration: LeanPool.DensitySigmaBeat.beat_threshold_iff
+    informal: >-
+      Sharp beat threshold: beat turn at least q iff sector-B width is at most the explicit threshold, with no slack in either direction.
+
+  - declaration: LeanPool.DensitySigmaBeat.alignment_attainment
+    informal: >-
+      Alignment and anti-phase attainment by explicit initial states at any prescribed step and relative magnitude, with interference powers (1+r)^2 and (1-r)^2.
+
+  - declaration: LeanPool.DensitySigmaBeat.attainment_nonunique
+    informal: >-
+      Attainment is not unique: two genuinely different initial states attain the same aligned relative phasor at the same prescribed step.
+
+  - declaration: LeanPool.DensitySigmaBeat.attainment_iff_initial
+    informal: >-
+      Attainment characterized exactly: evolved relative phasor equals target w at step t iff the initial relative phasor is the back-rotated target.
+
+  - declaration: LeanPool.DensitySigmaBeat.impulse_attainment
+    informal: >-
+      Impulse attainment: from unit sector-A power, the single explicit impulse impulseDelta added to sector B attains any target relative phasor at any prescribed step.
+
+  - declaration: LeanPool.DensitySigmaBeat.interference_power_exact_bounds
+    informal: >-
+      Exact interference envelope for evolved states: squared deviation from total power plus four times squared cross product equals four times the sector-power product, with equality at the edge iff cross product zero.
+
+  - declaration: LeanPool.DensitySigmaBeat.falsification_wrong_sign_no_drift
+    informal: >-
+      Wrong-sign beat and drift impossible: narrower sector B with positive step gives strictly positive beat turn and sine, first step moves the relative phasor to the leading side, and all powers are exactly preserved.
+
+  - declaration: LeanPool.DensitySigmaBeat.capstone_density_sigma_beat
+    informal: >-
+      Capstone: beat rotation of the relative phasor, power preservation, forward beat for narrower sector B, explicit alignment attainment, width on its own beat threshold, and concrete quarter-beat parameters. Candidate model only.
+
+# Overlap note: C19Core (Greg D. Partin, MIT) proves lattice action, native update, and
+# carrier-force interfaces including twoChi_vector_force; none states the width-driven
+# rational relative-phasor beat proved here, and pool projects are independent, so C19Core
+# is referenced, not imported. DensityGradient proves density-profile gradient and stability facts without a
+# two-sector quadrature state or beat timing; SigmaGeometry leaves sigma conditional without
+# iterated evolution; SectorReadout is sector readout/inversion, not attainment at a prescribed
+# step; PulseEvolution and CoupledWaveReflection evolve chains, not width-driven density
+# sectors. This project is the two-sector beat evolution, timing, and attainment layer and
+# re-proves none of their mains.
 tags:
-- mathematical-physics
-- discrete-dynamics
-- beat
-- attainment
+  - mathematical-physics
+  - discrete-dynamics
+  - beat
+  - attainment
+
 msc:
-- 70F99
-- 37N99
+  - "70F99"
+  - "37N99"
