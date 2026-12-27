@@ -1,0 +1,208 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Capillary rise interface: derived width law flips demand"
+  description: >-
+    Exact rational formalization of a candidate capillary interface pore
+    under pressure balance, with the width law derived from the specified
+    balance rather than stipulated. An interface pore of width sigma with
+    declared capillary drive A, lumping declared surface, wetting, and
+    gravity inputs into one declared coefficient with no value assigned,
+    satisfies the specified balance sigma * h = A; that balance derives a
+    unique equilibrium height, a critical width where the rise exactly
+    meets a declared demand height, and a verdict flip across it while
+    sigma times height stays pinned at A. Column dynamics are driven by
+    the imbalance A - sigma * h itself, deriving the fixed point,
+    geometric approach, overshoot, and retreat. No added numbers: drive,
+    width, demand, rate, initial height, targets, interval bounds,
+    scaling, and tolerance are declared inputs; the only known relation
+    used is the capillary pressure balance, with the capillary record
+    cited qualitatively only, no measured value used, and no DOI
+    asserted. Physically admissible regimes are characterized exactly:
+    positive drive rises, zero drive gives zero height, negative drive
+    depresses, nonpositive demand is met by any positive rise,
+    nonpositive drive never meets positive demand, zero width is
+    degenerate, and negative width is out of model with algebraic sign
+    stated. Interval height readouts are intersected with the feasible
+    positive range, including unbounded widths when the interval reaches
+    zero height. Declared column, ramp, and accumulation dynamics are
+    separate from physical interpretation. C19 foundation is Greg D.
+    Partin's construction, credited distinctly, not a coauthor, no C19
+    result used. Candidate model only; physical realization remains open.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "Capillary pressure-balance record"
+    authors: []
+    id: "Capillary pressure-balance record"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Cited for the qualitative capillary record and the
+      known pressure-balance relation only; no measured
+      value is used anywhere in the formalization and no DOI
+      is asserted for this record.
+
+classification:
+  msc2020: ["76B45", "35Q35"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate model
+    only. Drive, width, demand, rate, initial height, targets, interval
+    bounds, scaling, and tolerance are declared inputs; no values are
+    assigned and no data is invented. The width law is derived from the
+    specified capillary pressure balance and imbalance dynamics and
+    admissible regimes are characterized exactly, not assumed. The only
+    known relation used is the capillary pressure balance; column, ramp,
+    and accumulation dynamics are declared model dynamics, separate from
+    physical interpretation. Whether a physical interface pore realizes
+    the balance remains open; no single readout across systems returns
+    width or drive, proved as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.CapillaryRiseInterface.capillary_profile_exact"
+      file: "LeanPool/CapillaryRiseInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.derived_height_law"
+      file: "LeanPool/CapillaryRiseInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.threshold_regime_exact"
+      file: "LeanPool/CapillaryRiseInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.width_flips_rise"
+      file: "LeanPool/CapillaryRiseInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.cross_readout_consistency"
+      file: "LeanPool/CapillaryRiseInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.width_identification"
+      file: "LeanPool/CapillaryRiseInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.interval_readout_bounds"
+      file: "LeanPool/CapillaryRiseInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.interval_width_bounds"
+      file: "LeanPool/CapillaryRiseInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.interval_common_width"
+      file: "LeanPool/CapillaryRiseInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.column_evolution"
+      file: "LeanPool/CapillaryRiseInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.direction_evolution"
+      file: "LeanPool/CapillaryRiseInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.accumulation_exact"
+      file: "LeanPool/CapillaryRiseInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.tolerance_attainment"
+      file: "LeanPool/CapillaryRiseInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.finite_arrival_obstruction"
+      file: "LeanPool/CapillaryRiseInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.driven_attainment"
+      file: "LeanPool/CapillaryRiseInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.admissible_regimes"
+      file: "LeanPool/CapillaryRiseInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.scaling_regimes"
+      file: "LeanPool/CapillaryRiseInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.degeneracy_obstruction"
+      file: "LeanPool/CapillaryRiseInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.falsification_kill_criteria"
+      file: "LeanPool/CapillaryRiseInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CapillaryRiseInterface.capstone_capillary_rise"
+      file: "LeanPool/CapillaryRiseInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the submission.
+    Licenses distinct: this source Apache-2.0, Zenodo background
+    CC BY 4.0, C19 foundation MIT, capillary record cited
+    qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added numbers
+    and no invented data. Exact rational arithmetic throughout,
+    no root and no floating point. The width law is not
+    stipulated by substitution: the capillary pressure balance
+    sigma * h = A is specified, equilibrium height and critical
+    width are derived as the unique balance solution and demand
+    crossing, and column dynamics are driven by the imbalance
+    itself, separate from physical interpretation. The interface
+    pore under the balance is the candidate physical picture
+    being tested, not established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.CapillaryRiseInterface rather than a namespace.
+    Submission differs from Challenge only in proof terms.
+    Imports lists entry, core, and Submission, excluding
+    Challenge, with the canonical generated header. Branch
+    malahydeal/capillary-rise-interface.
