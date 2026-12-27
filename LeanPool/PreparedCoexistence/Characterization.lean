@@ -169,14 +169,10 @@ theorem reflected_threshold_is_common (S0 x : Rat)
   have hsec := secant_reflected S0 x hx
   refine ⟨by grind, by grind, by grind⟩
 
-/-- Full characterization of rational common tangents at
-distinct densities: common tangent if and only if the pair
-reflects about `361` and sits at the threshold
-`3 * (x - 361)^4 = 19^8`. Rational attainment of the
-threshold itself is not claimed either way; the
-characterization is exact whether or not a rational pair
-attains it, and the density windows proved next confine
-any attaining pair strictly between consecutive integers. -/
+/-- For distinct rational densities, a common tangent exists exactly when
+the pair reflects about `361` and satisfies `3 * (x - 361)^4 = 19^8`.
+The factorization argument in `Windows.lean` rules out rational attainment
+in `no_rational_common_tangent`. -/
 theorem common_tangent_iff (S0 x y : Rat) (h : x ≠ y) :
     CommonTangent S0 x y
       ↔ x + y = 722 ∧ 3 * (x - 361) ^ 4 = 19 ^ 8 := by
