@@ -18,7 +18,21 @@ public import LeanPool.PlanetYOrbitRegion.Obstruction
 Source: url:https://github.com/malahydeal/lean-pool/tree/3ca0bc71197db3ea28c19cc2b8948c62198d0025/LeanPool/PlanetYOrbitRegion
 Authors: Joe Bolle, Kai
 Status: verified
-Main declarations: `LeanPool.PlanetYOrbitRegion.evolve_closed_form`, `LeanPool.PlanetYOrbitRegion.coordinate_evolve_and_norm`, `LeanPool.PlanetYOrbitRegion.readout_trajectory_phase_blind`, `LeanPool.PlanetYOrbitRegion.antipodal_separation_preserved`, `LeanPool.PlanetYOrbitRegion.no_coordinate_predictor_from_exact_readout`, `LeanPool.PlanetYOrbitRegion.predictor_minimax_lower_bound`, `LeanPool.PlanetYOrbitRegion.ring_attainment`, `LeanPool.PlanetYOrbitRegion.orbit_region_characterization`, `LeanPool.PlanetYOrbitRegion.driven_coordinate_attainment`, `LeanPool.PlanetYOrbitRegion.window_nonidentifiability`, `LeanPool.PlanetYOrbitRegion.phase_resolving_datum_necessary`, `LeanPool.PlanetYOrbitRegion.step_invertible`, `LeanPool.PlanetYOrbitRegion.declared_record_not_a_point`, `LeanPool.PlanetYOrbitRegion.falsification_criteria_disjoint_and_declared`, `LeanPool.PlanetYOrbitRegion.capstone_planet_y_orbit_region`
+Main declarations: `LeanPool.PlanetYOrbitRegion.evolve_closed_form`,
+  `LeanPool.PlanetYOrbitRegion.coordinate_evolve_and_norm`,
+  `LeanPool.PlanetYOrbitRegion.readout_trajectory_phase_blind`,
+  `LeanPool.PlanetYOrbitRegion.antipodal_separation_preserved`,
+  `LeanPool.PlanetYOrbitRegion.no_coordinate_predictor_from_exact_readout`,
+  `LeanPool.PlanetYOrbitRegion.predictor_minimax_lower_bound`,
+  `LeanPool.PlanetYOrbitRegion.ring_attainment`,
+  `LeanPool.PlanetYOrbitRegion.orbit_region_characterization`,
+  `LeanPool.PlanetYOrbitRegion.driven_coordinate_attainment`,
+  `LeanPool.PlanetYOrbitRegion.window_nonidentifiability`,
+  `LeanPool.PlanetYOrbitRegion.phase_resolving_datum_necessary`,
+  `LeanPool.PlanetYOrbitRegion.step_invertible`,
+  `LeanPool.PlanetYOrbitRegion.declared_record_not_a_point`,
+  `LeanPool.PlanetYOrbitRegion.falsification_criteria_disjoint_and_declared`,
+  `LeanPool.PlanetYOrbitRegion.capstone_planet_y_orbit_region`
 Tags: mathematical-physics, planetary-science, discrete-dynamics, attainment, identifiability
 MSC: 85A04, 62F03
 -/
