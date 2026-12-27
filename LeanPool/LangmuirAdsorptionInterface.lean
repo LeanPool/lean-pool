@@ -14,6 +14,35 @@ public import LeanPool.LangmuirAdsorptionInterface.Interval
 public import LeanPool.LangmuirAdsorptionInterface.Regimes
 
 /-!
+Title: Langmuir adsorption interface: width-softened competitive coverage
+Source: https://github.com/malahydeal/lean-pool
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.LangmuirAdsorptionInterface.coverage_profile_exact`,
+  `LeanPool.LangmuirAdsorptionInterface.half_coverage_threshold`,
+  `LeanPool.LangmuirAdsorptionInterface.selectivity_exact`,
+  `LeanPool.LangmuirAdsorptionInterface.total_coverage_strictly_falls`,
+  `LeanPool.LangmuirAdsorptionInterface.empty_share_strictly_rises`,
+  `LeanPool.LangmuirAdsorptionInterface.displacement_strict`,
+  `LeanPool.LangmuirAdsorptionInterface.width_regimes`,
+  `LeanPool.LangmuirAdsorptionInterface.scaling_regimes`,
+  `LeanPool.LangmuirAdsorptionInterface.degeneracy_collapse`,
+  `LeanPool.LangmuirAdsorptionInterface.nonattainment_and_supremum`,
+  `LeanPool.LangmuirAdsorptionInterface.interval_common_width`,
+  `LeanPool.LangmuirAdsorptionInterface.interval_endpoint_characterization`,
+  `LeanPool.LangmuirAdsorptionInterface.sharp_limit`,
+  `LeanPool.LangmuirAdsorptionInterface.unbounded_dilution`,
+  `LeanPool.LangmuirAdsorptionInterface.evolution_limit`,
+  `LeanPool.LangmuirAdsorptionInterface.invariant_selectivity`,
+  `LeanPool.LangmuirAdsorptionInterface.falsification_criterion`,
+  `LeanPool.LangmuirAdsorptionInterface.challenge`,
+  `LeanPool.LangmuirAdsorptionInterface.submission`,
+  `LeanPool.LangmuirAdsorptionInterface.capstone_langmuir_adsorption_interface`
+Tags: mathematical-physics, interface, falsification
+MSC: 82B20, 82C20
+-/
+
+/-!
 # LangmuirAdsorptionInterface
 
 Original Lean formalization by Joe Bolle with Kai,
