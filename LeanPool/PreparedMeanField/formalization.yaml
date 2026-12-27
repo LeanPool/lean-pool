@@ -1,0 +1,162 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Prepared mean-field dynamics: exact moment energy law, spinodal anti-dissipation"
+  description: >-
+    N-site mean-field averaging extension of merged PreparedStability Dynamics: every site moves fraction t toward the profile mean, declared model dynamics separate from full C19. Sum mean length conserved, iterate closed form deviation scale (1-t)^n, pair case exactly merged relaxStep. Local and chain energy of every iterate are exact polynomials in the deviation scale with deviation-moment coefficients, quadratic coefficient compFpp(mean)/2 plus bond coupling. Symmetric profiles have exact bracket sign threshold: convex mean dissipates, small band profile anti-dissipates, witness pair mean 361 gains energy and mean 177 loses it under every contracting step. Fixed points exactly uniform at nonzero rate, tolerance attainment by Bernoulli bound, unit-rate finite arrival, rate-two reflection period two, expansion obstruction outside [0,2]. C19 action Greg D. Partin published model credited distinctly not coauthor no C19Core imported. Candidate only: preparation existence, full C19 stability, measured bounce remain open.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "From a lattice to a clock: C19 action"
+    authors: ["Greg D. Partin"]
+    id: "https://emergentphysicslab.com/blog/from-a-lattice-to-a-clock"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 action input: chi0 nineteen, reference density 361
+      through PreparedStability. Greg D. Partin credited
+      distinctly, not a coauthor, no C19Core theorem imported.
+  - title: "PreparedStability"
+    authors: ["Joe Bolle", "Kai"]
+    id: "LeanPool.PreparedStability"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Merged LeanPool project supplying compensated site
+      energy compF, finite-chain energy, bond coupling, and
+      two-site transfer dynamics. Its Potential, Chain, and
+      Dynamics modules are imported directly; no unmerged
+      package is used.
+
+classification:
+  msc2020: ["82B20", "82B26"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    declared mean-field dynamics only, separate from full C19
+    dynamics and physical interpretation. Densities, rate, and
+    coupling are rational variables; conservation, closed form,
+    moment and chain energy laws, symmetric threshold, witnesses,
+    fixed points, tolerance, arrival, reflection, and expansion
+    obstruction are exact. Preparation existence, full C19
+    dynamical stability, and measured bounce remain open.
+  sorry_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LeanPool.PreparedMeanField.mean_field_profile"
+      file: "LeanPool/PreparedMeanField/Basic.lean"
+      informal: "length sum mean conserved step and iterate empty singleton genuine average"
+    - declaration: "LeanPool.PreparedMeanField.pair_reduction"
+      file: "LeanPool/PreparedMeanField/Basic.lean"
+      informal: "pair step and iterate equal merged relaxStep and relaxIter"
+    - declaration: "LeanPool.PreparedMeanField.iterate_closed_form"
+      file: "LeanPool/PreparedMeanField/Basic.lean"
+      informal: "iterate deviation scale geomPow one minus t unit and zero rate"
+    - declaration: "LeanPool.PreparedMeanField.moment_scaling"
+      file: "LeanPool/PreparedMeanField/Moments.lean"
+      informal: "moments scale exact first moment zero second moment uniform iff"
+    - declaration: "LeanPool.PreparedMeanField.energy_moment_law"
+      file: "LeanPool/PreparedMeanField/Moments.lean"
+      informal: "local energy exact moment polynomial quadratic compFpp over two"
+    - declaration: "LeanPool.PreparedMeanField.chain_energy_moment_law"
+      file: "LeanPool/PreparedMeanField/Energy.lean"
+      informal: "chain energy moment law coupling in quadratic coefficient"
+    - declaration: "LeanPool.PreparedMeanField.coupling_scaling"
+      file: "LeanPool/PreparedMeanField/Energy.lean"
+      informal: "bond energy squared scale contraction nonincrease"
+    - declaration: "LeanPool.PreparedMeanField.symmetric_threshold"
+      file: "LeanPool/PreparedMeanField/Energy.lean"
+      informal: "symmetric bracket sign trichotomy dissipation neutrality anti"
+    - declaration: "LeanPool.PreparedMeanField.convex_dissipation"
+      file: "LeanPool/PreparedMeanField/Energy.lean"
+      informal: "convex mean symmetric averaging dissipates strict conditions"
+    - declaration: "LeanPool.PreparedMeanField.spinodal_antidissipation"
+      file: "LeanPool/PreparedMeanField/Energy.lean"
+      informal: "small symmetric band profile averaging raises energy"
+    - declaration: "LeanPool.PreparedMeanField.witness_361_antidissipates"
+      file: "LeanPool/PreparedMeanField/Energy.lean"
+      informal: "pair mean 361 gains energy every contracting step"
+    - declaration: "LeanPool.PreparedMeanField.witness_177_dissipates"
+      file: "LeanPool/PreparedMeanField/Energy.lean"
+      informal: "pair mean 177 loses energy every contracting step"
+    - declaration: "LeanPool.PreparedMeanField.fixed_point_iff"
+      file: "LeanPool/PreparedMeanField/Regimes.lean"
+      informal: "fixed exactly zero rate or uniform profile"
+    - declaration: "LeanPool.PreparedMeanField.contraction_tolerance"
+      file: "LeanPool/PreparedMeanField/Regimes.lean"
+      informal: "second moment below every tolerance finite steps exact formula"
+    - declaration: "LeanPool.PreparedMeanField.finite_arrival_t_one"
+      file: "LeanPool/PreparedMeanField/Regimes.lean"
+      informal: "unit rate uniform arrival energy coupling moment vanish"
+    - declaration: "LeanPool.PreparedMeanField.reflection_t_two"
+      file: "LeanPool/PreparedMeanField/Regimes.lean"
+      informal: "rate two reflection period two moment coupling invariant"
+    - declaration: "LeanPool.PreparedMeanField.expansion_obstruction"
+      file: "LeanPool/PreparedMeanField/Regimes.lean"
+      informal: "outside rate interval second moment grows never approaches uniform"
+    - declaration: "LeanPool.PreparedMeanField.admissible_regimes"
+      file: "LeanPool/PreparedMeanField/Regimes.lean"
+      informal: "squared scale trichotomy one step moment verdicts"
+    - declaration: "LeanPool.PreparedMeanField.falsification_criteria"
+      file: "LeanPool/PreparedMeanField/Falsification.lean"
+      informal: "kill criteria exact contrapositives"
+    - declaration: "LeanPool.PreparedMeanField.capstone_prepared_mean_field"
+      file: "LeanPool/PreparedMeanField/Falsification.lean"
+      informal: "capstone conjunction conservation laws witnesses regimes"
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance, not mix. Joe Bolle is responsible author and
+    submitter. Greg D. Partin C19 action credited distinctly,
+    not a coauthor. Challenge and Submission are generated
+    restatements, marked non-evidence, identical statements
+    differing only in proof terms; each Submission proof is one
+    existing core theorem identifier with no applied arguments.
+
+fidelity:
+  divergences: >-
+    Mean-field averaging is declared model dynamics: every site
+    moves the same fraction t toward the profile mean. It is not
+    derived from full C19 dynamics and no physical relaxation
+    rate is claimed; the pair case is proved equal to the merged
+    two-site relaxStep. No added numbers: 361 and 19 come from
+    the C19 action through PreparedStability; witness pairs at
+    means 361 and 177 use the merged convexity bounds. No
+    measured value is used; examples are exact rational
+    arithmetic.
+
+review:
+  status: "agent-reviewed"
+  note: >-
+    Local mirror build with Lean v4.36.0 and warningAsError over
+    entry, five core modules, Submission, and Imports, importing
+    the local PreparedStability Potential, Chain, and Dynamics
+    modules; Challenge compiled under a local challenge_pair stub
+    with exactly twenty expected sorry warnings; axiom audit of
+    all twenty mains shows only propext, Classical.choice,
+    Quot.sound. Real LeanPoolLinters, mk_all check, upstream
+    challenge checker, and card schema were not run in a pool
+    checkout. Imports excludes Challenge.
