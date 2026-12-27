@@ -47,6 +47,7 @@ source:
   branch: malahydeal/langmuir-adsorption-interface
   license: Apache-2.0
 
+license: Apache-2.0
 status: verified
 
 provenance: AI
