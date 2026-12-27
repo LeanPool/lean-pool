@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -106,7 +107,6 @@ theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
     grind
 
 /-! ## Absolute value and powers -/
-
 
 /-- Absolute value on `Rat`, by cases on sign. -/
 @[expose] def absR (a : Rat) : Rat :=
@@ -1017,38 +1017,111 @@ theorem nat_cast_pos {n : Nat} (hn : 0 < n) : (0 : Rat) < n := by
       grind
   · grind
 
-
 /-- Main: intercept_exact. -/
 theorem intercept_exact {a sigma t : Rat} (ha : 0 < a) (_ht : 0 < t) (hs : 0 < sigma) :
-    msd a sigma 0 = sigma * sigma ∧ msd a sigma t - sharpMsd a t = excess sigma ∧ sharpMsd a t < msd a sigma t ∧ (∀ t2 : Rat, msd a sigma t2 - sharpMsd a t2 = excess sigma) ∧ msd a sigma ((sigma * sigma) / a) = 2 * (sigma * sigma) ∧ fracExcess a sigma ((sigma * sigma) / a) = 1 := by
-  exact ⟨msd_zero_time a sigma, excess_exact a sigma t, msd_gt_sharp hs, fun t2 => excess_exact a sigma t2, msd_double_at_frac_one ha hs, fracExcess_eq_one ha hs⟩
+    msd a sigma 0 = sigma * sigma ∧
+      msd a sigma t - sharpMsd a t = excess sigma ∧
+      sharpMsd a t < msd a sigma t ∧
+      (∀ t2 : Rat, msd a sigma t2 - sharpMsd a t2 = excess sigma) ∧
+      msd a sigma ((sigma * sigma) / a) = 2 * (sigma * sigma) ∧
+      fracExcess a sigma ((sigma * sigma) / a) = 1 := by
+  exact ⟨msd_zero_time a sigma,
+    excess_exact a sigma t,
+    msd_gt_sharp hs,
+    fun t2 => excess_exact a sigma t2,
+    msd_double_at_frac_one ha hs,
+    fracExcess_eq_one ha hs⟩
 
 /-- Main: readout_ordering. -/
-theorem readout_ordering {a s1 s2 t a2 t2 : Rat} (ha : 0 < a) (ht : 0 < t) (hs1 : 0 ≤ s1) (hs : s1 < s2) (ha2 : a < a2) (ht2 : t < t2) :
-    msd a s1 t < msd a s2 t ∧ msd a s1 t < msd a2 s1 t ∧ msd a s1 t < msd a s1 t2 ∧ (msd a s1 t = msd a s2 t → s1 = s2) ∧ fracExcess a s1 t < fracExcess a s2 t := by
-  exact ⟨msd_mono_width hs1 hs, msd_mono_coeff ht ha2, msd_mono_time ha ht2, fun h => msd_eq_width hs1 (by grind) h, fracExcess_mono_width ha ht hs1 hs⟩
+theorem readout_ordering {a s1 s2 t a2 t2 : Rat} (ha : 0 < a) (ht : 0 < t) (hs1 : 0 ≤ s1) (hs : s1 <
+    s2) (ha2 : a < a2) (ht2 : t < t2) :
+    msd a s1 t < msd a s2 t ∧
+      msd a s1 t < msd a2 s1 t ∧
+      msd a s1 t < msd a s1 t2 ∧
+      (msd a s1 t = msd a s2 t → s1 = s2) ∧
+      fracExcess a s1 t < fracExcess a s2 t := by
+  exact ⟨msd_mono_width hs1 hs,
+    msd_mono_coeff ht ha2,
+    msd_mono_time ha ht2,
+    fun h => msd_eq_width hs1 (by grind) h,
+    fracExcess_mono_width ha ht hs1 hs⟩
 
 /-- Main: target_time_exact. -/
 theorem target_time_exact {a sigma Y : Rat} (ha : 0 < a) (hY : sigma * sigma < Y) :
-    0 < critTime a sigma Y ∧ msd a sigma (critTime a sigma Y) = Y ∧ (∀ t : Rat, msd a sigma t < Y ↔ t < critTime a sigma Y) ∧ (∀ t : Rat, msd a sigma t = Y ↔ t = critTime a sigma Y) ∧ (∀ t : Rat, Y < msd a sigma t ↔ critTime a sigma Y < t) := by
-  exact ⟨critTime_pos ha hY, msd_critTime ha, fun t => msd_lt_iff_time_lt_crit ha, fun t => msd_eq_iff_time_eq_crit ha, fun t => msd_gt_iff_crit_lt_time ha⟩
+    0 < critTime a sigma Y ∧
+      msd a sigma (critTime a sigma Y) = Y ∧
+      (∀ t : Rat, msd a sigma t < Y ↔ t < critTime a sigma Y) ∧
+      (∀ t : Rat, msd a sigma t = Y ↔ t = critTime a sigma Y) ∧
+      (∀ t : Rat, Y < msd a sigma t ↔ critTime a sigma Y < t) := by
+  exact ⟨critTime_pos ha hY,
+    msd_critTime ha,
+    fun t => msd_lt_iff_time_lt_crit ha,
+    fun t => msd_eq_iff_time_eq_crit ha,
+    fun t => msd_gt_iff_crit_lt_time ha⟩
 
 /-- Main: ratio_closure_exact. -/
-theorem ratio_closure_exact {a sigma t1 t2 t3 : Rat} (ha : 0 < a) (hs : 0 < sigma) (h1 : 0 < t1) (h12 : t1 < t2) (h23 : t2 < t3) :
-    1 < msd a sigma t2 / msd a sigma t1 ∧ msd a sigma t2 / msd a sigma t1 < t2 / t1 ∧ (msd a sigma t2 / msd a sigma t1) * (msd a sigma t3 / msd a sigma t2) * (msd a sigma t1 / msd a sigma t3) = 1 ∧ (msd a sigma t3 - msd a sigma t2) / (msd a sigma t2 - msd a sigma t1) = (t3 - t2) / (t2 - t1) ∧ slope (msd a sigma t1) (msd a sigma t2) t1 t2 = slope (msd a sigma t2) (msd a sigma t3) t2 t3 ∧ intercept (msd a sigma t1) (msd a sigma t2) t1 t2 = intercept (msd a sigma t2) (msd a sigma t3) t2 t3 := by
-  exact ⟨ratio_gt_one ha (by grind) h1 h12, ratio_lt_sharp_ratio ha hs h1 h12, ratio_closure ha (by grind) h1 (by grind) (by grind), diff_ratio ha h12 h23, slope_const_pair h12 h23, intercept_const_pair h12 h23⟩
+theorem ratio_closure_exact {a sigma t1 t2 t3 : Rat} (ha : 0 < a) (hs : 0 < sigma) (h1 : 0 < t1)
+    (h12 : t1 < t2) (h23 : t2 < t3) :
+    1 < msd a sigma t2 / msd a sigma t1 ∧
+      msd a sigma t2 / msd a sigma t1 < t2 / t1 ∧
+      (msd a sigma t2 / msd a sigma t1) * (msd a sigma t3 / msd a sigma t2) * (msd a sigma t1 / msd
+        a sigma t3) = 1 ∧
+      (msd a sigma t3 - msd a sigma t2) / (msd a sigma t2 - msd a sigma t1) = (t3 - t2) / (t2 - t1)
+        ∧
+      slope (msd a sigma t1) (msd a sigma t2) t1 t2 = slope (msd a sigma t2) (msd a sigma t3) t2 t3
+        ∧
+      intercept (msd a sigma t1) (msd a sigma t2) t1 t2 = intercept (msd a sigma t2) (msd a sigma
+        t3) t2 t3 := by
+  exact ⟨ratio_gt_one ha (by grind) h1 h12,
+    ratio_lt_sharp_ratio ha hs h1 h12,
+    ratio_closure ha (by grind) h1 (by grind) (by grind),
+    diff_ratio ha h12 h23,
+    slope_const_pair h12 h23,
+    intercept_const_pair h12 h23⟩
 
 /-- Main: width_identification. -/
-theorem width_identification {a sigma t1 t2 : Rat} (_ha : 0 < a) (_hs : 0 ≤ sigma) (h1 : 0 < t1) (h : t1 < t2) :
-    slope (msd a sigma t1) (msd a sigma t2) t1 t2 = a ∧ intercept (msd a sigma t1) (msd a sigma t2) t1 t2 = sigma * sigma ∧ 0 ≤ intercept (msd a sigma t1) (msd a sigma t2) t1 t2 ∧ (∀ t : Rat, intercept (msd a sigma t1) (msd a sigma t2) t1 t2 + slope (msd a sigma t1) (msd a sigma t2) t1 t2 * t = msd a sigma t) ∧ recoveredCoeff sigma t1 (msd a sigma t1) = a := by
-  exact ⟨slope_msd h, intercept_msd h, intercept_nonneg h, fun t => readout_reconstruct h, recoveredCoeff_msd h1⟩
+theorem width_identification {a sigma t1 t2 : Rat} (_ha : 0 < a) (_hs : 0 ≤ sigma) (h1 : 0 < t1) (h
+    : t1 < t2) :
+    slope (msd a sigma t1) (msd a sigma t2) t1 t2 = a ∧
+      intercept (msd a sigma t1) (msd a sigma t2) t1 t2 = sigma * sigma ∧
+      0 ≤ intercept (msd a sigma t1) (msd a sigma t2) t1 t2 ∧
+      (∀ t : Rat, intercept (msd a sigma t1) (msd a sigma t2) t1 t2 + slope (msd a sigma t1) (msd a
+        sigma t2) t1 t2 * t = msd a sigma t) ∧
+      recoveredCoeff sigma t1 (msd a sigma t1) = a := by
+  exact ⟨slope_msd h,
+    intercept_msd h,
+    intercept_nonneg h,
+    fun t => readout_reconstruct h,
+    recoveredCoeff_msd h1⟩
 
 /-- Main: readout_threshold. -/
 theorem readout_threshold {a sigma t Y : Rat} (ha : 0 < a) (_ht : 0 < t) (_hs : 0 ≤ sigma) :
-    (msd a sigma t < Y ↔ sigma * sigma < Y - a * t) ∧ (msd a sigma t = Y ↔ sigma * sigma = Y - a * t) ∧ (Y < msd a sigma t ↔ Y - a * t < sigma * sigma) ∧ (msd a sigma t < Y ↔ t < critTime a sigma Y) := by
-  exact ⟨by unfold msd; constructor <;> intro h <;> grind, by unfold msd; constructor <;> intro h <;> grind, by unfold msd; constructor <;> intro h <;> grind, msd_lt_iff_time_lt_crit ha⟩
+    (msd a sigma t < Y ↔ sigma * sigma < Y - a * t) ∧
+      (msd a sigma t = Y ↔ sigma * sigma = Y - a * t) ∧
+      (Y < msd a sigma t ↔ Y - a * t < sigma * sigma) ∧
+      (msd a sigma t < Y ↔ t < critTime a sigma Y) := by
+  exact ⟨by unfold msd; constructor <;> intro h <;> grind,
+    by unfold msd; constructor <;> intro h <;> grind,
+    by unfold msd; constructor <;> intro h <;> grind,
+    msd_lt_iff_time_lt_crit ha⟩
 
 /-- Main: accumulation_exact. -/
 theorem accumulation_exact {a sigma h : Rat} (_ha : 0 < a) (_hh : 0 < h) (hs : 0 < sigma) :
-    walkSum a sigma h 0 = 0 ∧ (∀ n : Nat, walkSum a sigma h (n + 1) = walkSum a sigma h n + walk a sigma h n) ∧ (∀ n : Nat, 2 * walkSum a sigma h n = 2 * (n : Rat) * (sigma * sigma) + a * h * (n : Rat) * ((n : Rat) - 1)) ∧ (∀ n : Nat, walkSum a sigma h n - walkSum a 0 h n = (n : Rat) * (sigma * sigma)) ∧ (∀ n : Nat, 0 < n → walkSum a 0 h n < walkSum a sigma h n) := by
-  exact ⟨walkSum_zero a sigma h, fun n => walkSum_succ a sigma h n, fun n => walkSum_closed a sigma h n, fun n => walkSum_excess a sigma h n, fun n hn => by have h1 := walkSum_excess a sigma h n; have h2 : 0 < (n : Rat) * (sigma * sigma) := Rat.mul_pos (nat_cast_pos hn) (sq_pos_of_pos hs); grind⟩
+    walkSum a sigma h 0 = 0 ∧
+      (∀ n : Nat, walkSum a sigma h (n + 1) = walkSum a sigma h n + walk a sigma h n) ∧
+      (∀ n : Nat, 2 * walkSum a sigma h n = 2 * (n : Rat) * (sigma * sigma) + a * h * (n : Rat) *
+        ((n : Rat) - 1)) ∧
+      (∀ n : Nat, walkSum a sigma h n - walkSum a 0 h n = (n : Rat) * (sigma * sigma)) ∧
+      (∀ n : Nat, 0 < n → walkSum a 0 h n < walkSum a sigma h n) := by
+  exact ⟨walkSum_zero a sigma h,
+    fun n => walkSum_succ a sigma h n,
+    fun n => walkSum_closed a sigma h n,
+    fun n => walkSum_excess a sigma h n,
+    fun n hn => by have h1 := walkSum_excess a sigma h n; have h2 : 0 < (n : Rat) * (sigma * sigma)
+      := Rat.mul_pos (nat_cast_pos hn) (sq_pos_of_pos hs); grind⟩
+
+end
+
+end DiffusionWidthInterface
+
+end LeanPool

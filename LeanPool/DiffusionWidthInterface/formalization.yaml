@@ -5,24 +5,33 @@ version: "v0.4"
 project:
   name: "Diffusion width interface: sigma squared is the intercept, slope exact"
   description: >-
-    Exact rational candidate formalization. Declared coefficient,
-    width sigma, times, targets, interval bounds, step, scaling,
-    and tolerance; no added numbers. Known relation:
-    mean-squared displacement grows linearly in time with a
-    declared sharp coefficient absorbing known constants.
-    Candidate readout carries a constant intercept sigma squared
-    above sharp, fractional excess falls with time, two readouts
-    recover slope and squared width exactly while a single
-    readout cannot split coefficient, width, and time, interval
-    readouts force sharp bounds, with discrete walk and
-    accumulation closed forms, finite target crossing,
-    exact-arrival characterization, driven attainment,
-    obstructions, and kill criteria.
+    Rational affine diffusion readouts and a candidate squared-width intercept.
+    Exact joint interval feasibility distinguishes positive span from a singleton
+    rational-square offset. Each endpoint requires square realizability.
+    Coefficient and time recovery are direct under the stated hypotheses, and
+    width recovery at a fixed coefficient and time has a rational-square domain.
+    The affine readout is equivalent to the zero-exposure Brownian localization
+    curve under rescaling.
   authors: ["Joe Bolle", "Kai"]
   responsible_maintainers: ["Joe Bolle"]
   license: "Apache-2.0"
 
 sources:
+  - title: "DiffusionWidthInterface original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/28c83e4d4d8b9291884e95dc4c6f38e33cbff01c/LeanPool/DiffusionWidthInterface"
+    type: "software"
+    relationship: "other"
+    note: "Original Apache-2.0 Lean development. This review follow-up adds rational-square feasibility and calibrated localization comparison."
+  - title: "Mean Square Displacement Analysis of Single-Particle Trajectories with Localization Error"
+    authors: ["Xavier Michalet"]
+    id: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3055791/#sec3title"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Section 3.1 and Equations (14), (15), and (24)–(25) give the affine Brownian observation
+      law. At zero exposure, the two-dimensional model has slope 4D and intercept
+      four times the squared localization uncertainty, DOI 10.1103/PhysRevE.82.041914.
   - title: "Superfluid Bubble Universe main paper"
     authors: ["Joseph Bolle"]
     id: "https://doi.org/10.5281/zenodo.24525538"
@@ -56,15 +65,14 @@ classification:
 
 status:
   scope: >-
-    Main results are exactly the card main_declarations. Candidate
-    model only. Coefficient, width, times, targets, interval
-    bounds, step, scaling, and tolerance are declared inputs; no
-    values are assigned and no data is invented. The only known
-    relation used is linear growth of mean-squared displacement
-    in time. Whether a physical interface realizes the width
-    remains open; a single readout cannot split coefficient,
-    width, and time, slope and ratio cannot return width, and
-    signed width is invisible, all proved as obstructions.
+    Candidate rational affine readouts. Two distinct observation times recover
+    slope and the squared-width offset. A positive-span intersection above zero
+    contains a rational square, while a singleton or endpoint requires rational
+    square realizability. With the slope and time fixed, recovering a width at
+    an exact target has that same square condition. A single affine curve cannot
+    discriminate a width intercept from zero-exposure localization error. The
+    formal comparison with an independently fixed localization uncertainty gives
+    a compatibility condition for that calibration only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -109,6 +117,14 @@ status:
       file: "LeanPool/DiffusionWidthInterface/Interval.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.interval_readout_feasible_iff"
+      file: "LeanPool/DiffusionWidthInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.joint_interval_feasibility"
+      file: "LeanPool/DiffusionWidthInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.DiffusionWidthInterface.evolution_closed_form"
       file: "LeanPool/DiffusionWidthInterface/Evolution.lean"
       sorry_count: 0
@@ -145,6 +161,10 @@ status:
       file: "LeanPool/DiffusionWidthInterface/Falsification.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiffusionWidthInterface.localization_observation_equivalence"
+      file: "LeanPool/DiffusionWidthInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.DiffusionWidthInterface.capstone_diffusion_width_interface"
       file: "LeanPool/DiffusionWidthInterface/Falsification.lean"
       sorry_count: 0
@@ -169,13 +189,12 @@ automation:
 
 fidelity:
   divergences: >-
-    All physical inputs are declared variables; no added
-    numbers and no invented data. Exact rational arithmetic
-    throughout with no root or floating point; the coefficient
-    absorbs known constants and dimension factor and is
-    declared, not assigned, and squared width is carried so no
-    root is taken. The interface width and its intercept are
-    the candidate model being tested, not established physics.
+    The candidate assigns the intercept to squared width and takes the coefficient
+    and all inputs as declared rationals. The feasibility proof uses real square
+    roots and density to obtain rational witnesses for positive spans. Neither
+    reported widths nor displacement readouts use floating-point arithmetic.
+    The Brownian comparison treats zero camera exposure and compares affine
+    readouts with the same slope.
 
 review:
   status: "agent-reviewed"
@@ -183,8 +202,7 @@ review:
     Challenge statements restate the main declarations as pi
     types with exact binders, under open
     LeanPool.DiffusionWidthInterface rather than a namespace.
-    Submission differs from Challenge only in proof terms and
-    underscore-prefixed hypothesis binder names. Imports lists
+    Both files export the exercise declarations and differ only in proof terms. Imports lists
     entry, core, and Submission, excluding Challenge, with the
     canonical generated header. Branch
     malahydeal/diffusion-width-interface.

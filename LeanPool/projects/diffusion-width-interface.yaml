@@ -3,31 +3,24 @@ slug: diffusion-width-interface
 title: "Diffusion width interface: sigma squared is the intercept, slope exact"
 
 summary: >-
-  Exact rational formalization of a candidate interface width
-  in a diffusion readout. No added numbers: coefficient, width,
-  times, targets, interval bounds, step, scaling, and tolerance
-  are declared inputs; the only known relation used is
-  mean-squared displacement grows linearly in time with a
-  declared sharp coefficient absorbing known constants, with
-  the Brownian-motion record (Einstein 1905, DOI
-  10.1002/andp.19053220806) cited qualitatively only and no
-  measured value used. Width adds a constant intercept sigma
-  squared above sharp at every time, fractional excess falls
-  with time, two readouts recover slope and squared width
-  exactly while a single readout cannot split coefficient,
-  width, and time, and interval readouts force sharp bounds
-  with endpoints attained. The discrete walk and its
-  accumulation have exact closed forms, targets are crossed
-  in finite steps, exact arrival is characterized, and driven
-  targets are attained uniquely. Scaling regimes,
-  obstructions, and exact kill criteria are proved. C19
-  foundation is Greg D. Partin's construction, credited
-  distinctly, not a coauthor, no C19 result used. Candidate
-  model only; physical realization remains open.
+  Exact rational model of a diffusion readout with an affine slope and
+  squared-width intercept. Two distinct times identify the slope and offset.
+  Translated observation intervals admit a common nonnegative rational width
+  if the offset intersection clipped at zero has positive span or is a singleton
+  at a rational square. An offset in the intersection, including an endpoint,
+  has a unique nonnegative rational width precisely when it is a rational square.
+  A driven coefficient or time is recovered directly under the stated positivity
+  conditions. Width recovery at fixed coefficient and time requires a
+  rational-square target offset. A normalized zero-exposure Brownian localization
+  model has the same readout curve. A mismatch with an independently calibrated
+  localization offset excludes that calibration. The model also gives exact
+  finite-step crossing, accumulation and arrival results.
 
 branch: mathematical physics
 
 entry_module: LeanPool.DiffusionWidthInterface
+
+license: Apache-2.0
 
 authors:
   - Joe Bolle
@@ -38,27 +31,22 @@ source:
   authors:
     - Joe Bolle
     - Kai
-  url: https://github.com/malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/28c83e4d4d8b9291884e95dc4c6f38e33cbff01c/LeanPool/DiffusionWidthInterface
+  commit: 28c83e4d4d8b9291884e95dc4c6f38e33cbff01c
   github_repo: malahydeal/lean-pool
-  branch: malahydeal/diffusion-width-interface
   license: Apache-2.0
 
 status: verified
 
-provenance: ai
+provenance: AI
 
 provenance_evidence: >-
-  AI provenance: Joe Bolle directed the research, designed and
-  selected the model, and reviewed the result; Kai (AI) wrote most of
-  the Lean proofs and carried out the formalization and pool port. Joe
-  Bolle is responsible for the submission, on branch
-  malahydeal/diffusion-width-interface of malahydeal/lean-pool. Licenses distinct: this
-  Lean source Apache-2.0; background main paper Zenodo DOI
-  10.5281/zenodo.24525538 CC BY 4.0; C19 foundation Greg D. Partin
-  MIT, credited distinctly, not a coauthor, no C19 result used;
-  Brownian-motion record cited qualitatively only, no measured value
-  used. No added numbers: declared inputs only, all else falls out
-  of the known diffusion relation and the specified dynamics.
+  Joe Bolle directed the research, developed and selected the model, and reviewed
+  the results. Kai (AI) wrote most of the Lean proofs and carried out the
+  formalization and Lean Pool port. The original Lean development is Apache-2.0.
+  Joseph Bolle's Zenodo paper is CC BY 4.0 background. Greg D. Partin's MIT C19
+  foundation is credited separately. Michalet's zero-exposure Brownian localization
+  model is an independent source for the equivalent affine readout.
 
 main_declarations:
   - LeanPool.DiffusionWidthInterface.intercept_exact
@@ -71,6 +59,8 @@ main_declarations:
   - LeanPool.DiffusionWidthInterface.interval_readout_bounds
   - LeanPool.DiffusionWidthInterface.interval_width_bounds
   - LeanPool.DiffusionWidthInterface.interval_common_width
+  - LeanPool.DiffusionWidthInterface.interval_readout_feasible_iff
+  - LeanPool.DiffusionWidthInterface.joint_interval_feasibility
   - LeanPool.DiffusionWidthInterface.evolution_closed_form
   - LeanPool.DiffusionWidthInterface.deviation_accumulation
   - LeanPool.DiffusionWidthInterface.tolerance_attainment
@@ -80,6 +70,7 @@ main_declarations:
   - LeanPool.DiffusionWidthInterface.width_scaling_regimes
   - LeanPool.DiffusionWidthInterface.degeneracy_obstruction
   - LeanPool.DiffusionWidthInterface.falsification_kill_criteria
+  - LeanPool.DiffusionWidthInterface.localization_observation_equivalence
   - LeanPool.DiffusionWidthInterface.capstone_diffusion_width_interface
 
 main_results:
@@ -106,13 +97,28 @@ main_results:
       accumulated readout exact quadratic; excess over sharp accumulation is step count times sigma squared.
   - declaration: LeanPool.DiffusionWidthInterface.interval_readout_bounds
     informal: >-
-      interval readout forces squared width into sharp bounds, endpoints attained, span exact.
+      A compatible observation bounds squared width by translation of the readout
+      interval. The span is preserved. The algebraically translated endpoints
+      describe readout values, with physical attainment characterized separately.
   - declaration: LeanPool.DiffusionWidthInterface.interval_width_bounds
     informal: >-
-      interval width forces readout into sharp bounds, endpoints attained, span exact.
+      Rational width bounds with a nonnegative lower endpoint yield exact
+      readout bounds and span. The rational width endpoints realize both bounds.
   - declaration: LeanPool.DiffusionWidthInterface.interval_common_width
     informal: >-
-      two interval readouts share the common squared width; disjoint recovered intervals falsify with errors included.
+      A width compatible with two observations has its square in both
+      translated offset intervals. Disjoint intervals exclude a common width.
+  - declaration: LeanPool.DiffusionWidthInterface.interval_readout_feasible_iff
+    informal: >-
+      After clipping the translated lower offset at zero, a single observation
+      interval is feasible when its span is positive or it is a singleton at a
+      rational square.
+  - declaration: LeanPool.DiffusionWidthInterface.joint_interval_feasibility
+    informal: >-
+      The intersection of two translated intervals is feasible for a nonnegative
+      rational width precisely when its nonnegative part has positive span or is a
+      singleton at a rational square. Each offset in the intersection, including
+      each endpoint, is attained by a unique rational width exactly if it is a square.
   - declaration: LeanPool.DiffusionWidthInterface.evolution_closed_form
     informal: >-
       walk closed form exact, strictly increasing, crosses and stays past every target, equals readout on the time grid.
@@ -127,7 +133,10 @@ main_results:
       exact arrival characterized; targets below the intercept are never attained.
   - declaration: LeanPool.DiffusionWidthInterface.driven_attainment
     informal: >-
-      driven coefficient, time, and width targets attained uniquely.
+      A positive observation time and a target above the known intercept
+      give a unique positive coefficient. A positive coefficient gives a unique
+      time for the target. At fixed coefficient and time the target has a unique
+      nonnegative rational width exactly when its offset is a rational square.
   - declaration: LeanPool.DiffusionWidthInterface.step_regimes
     informal: >-
       step regimes exact: zero width sharp, zero step frozen at intercept, positive increment strict.
@@ -140,9 +149,18 @@ main_results:
   - declaration: LeanPool.DiffusionWidthInterface.falsification_kill_criteria
     informal: >-
       kill criteria exact: excess constant, slope and intercept constant, collinearity, nonnegative intercept, softened ratio. Mismatch kills, no refit.
+  - declaration: LeanPool.DiffusionWidthInterface.localization_observation_equivalence
+    informal: >-
+      Rescaling coefficient and width gives exactly Michalet's zero-exposure
+      affine readout. At the same slope, an independently given localization
+      uncertainty is compatible with the whole curve exactly when four times
+      its square equals the fitted offset.
   - declaration: LeanPool.DiffusionWidthInterface.capstone_diffusion_width_interface
     informal: >-
-      capstone: readout above sharp, slope and intercept identification, finite crossing. Candidate only.
+      Positive width raises the readout above sharp. Two distinct times identify
+      slope and squared-width intercept, and the grid walk crosses any target
+      in finitely many steps. At fixed coefficient and first observation time,
+      exact target recovery in nonnegative rational widths requires a square offset.
 
 tags:
   - mathematical-physics

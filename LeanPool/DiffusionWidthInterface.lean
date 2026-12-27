@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -13,34 +14,49 @@ public import LeanPool.DiffusionWidthInterface.Interval
 public import LeanPool.DiffusionWidthInterface.Regimes
 
 /-!
-# DiffusionWidthInterface
+# Diffusion width interface: sigma squared is the intercept, slope exact
 
-Original Lean formalization by Joe Bolle with Kai,
-Apache-2.0. Candidate model only. Claims only what
-Lean proves. No added numbers: every quantity is a
-declared input or falls out of the known diffusion
-relation and the specified dynamics.
+Source: url:https://github.com/malahydeal/lean-pool/tree/28c83e4d4d8b9291884e95dc4c6f38e33cbff01c/LeanPool/DiffusionWidthInterface
+Authors: Joe Bolle, Kai
+Status: verified
+Main declarations: `LeanPool.DiffusionWidthInterface.intercept_exact`,
+  `LeanPool.DiffusionWidthInterface.readout_ordering`,
+  `LeanPool.DiffusionWidthInterface.target_time_exact`,
+  `LeanPool.DiffusionWidthInterface.ratio_closure_exact`,
+  `LeanPool.DiffusionWidthInterface.width_identification`,
+  `LeanPool.DiffusionWidthInterface.readout_threshold`,
+  `LeanPool.DiffusionWidthInterface.accumulation_exact`,
+  `LeanPool.DiffusionWidthInterface.interval_readout_bounds`,
+  `LeanPool.DiffusionWidthInterface.interval_width_bounds`,
+  `LeanPool.DiffusionWidthInterface.interval_common_width`,
+  `LeanPool.DiffusionWidthInterface.interval_readout_feasible_iff`,
+  `LeanPool.DiffusionWidthInterface.joint_interval_feasibility`,
+  `LeanPool.DiffusionWidthInterface.evolution_closed_form`,
+  `LeanPool.DiffusionWidthInterface.deviation_accumulation`,
+  `LeanPool.DiffusionWidthInterface.tolerance_attainment`,
+  `LeanPool.DiffusionWidthInterface.finite_arrival_obstruction`,
+  `LeanPool.DiffusionWidthInterface.driven_attainment`,
+  `LeanPool.DiffusionWidthInterface.step_regimes`,
+  `LeanPool.DiffusionWidthInterface.width_scaling_regimes`,
+  `LeanPool.DiffusionWidthInterface.degeneracy_obstruction`,
+  `LeanPool.DiffusionWidthInterface.falsification_kill_criteria`,
+  `LeanPool.DiffusionWidthInterface.localization_observation_equivalence`,
+  `LeanPool.DiffusionWidthInterface.capstone_diffusion_width_interface`
+Tags: mathematical-physics, interface, falsification
+MSC: 60J60, 82C31
+-/
 
-Known relation: mean-squared displacement grows
-linearly in time with a declared sharp coefficient
-absorbing known constants; the Brownian-motion
-record (Einstein 1905, DOI 10.1002/andp.19053220806)
-is cited qualitatively only with no measured value
-used. Candidate: displacement reads through an
-interface of width sigma, so the readout carries a
-constant intercept sigma squared above sharp, the
-fractional excess falls with time, two readouts
-recover slope and squared width exactly while a
-single readout cannot split coefficient, width, and
-time, interval readouts force sharp bounds, the
-discrete walk and its accumulation have exact closed
-forms, targets are crossed in finite steps, exact
-arrival is characterized, and exact kill criteria
-are proved.
-Background: Joseph Bolle, Zenodo DOI
-10.5281/zenodo.24525538, CC BY 4.0, distinct from
-this Apache-2.0 source. C19 foundation is Greg D.
-Partin's construction, credited distinctly; not a
-coauthor, no C19 result used. Physical realization
-remains open.
+/-! ## Observational scope
+
+Two distinct-time observations identify the affine slope and intercept. The intercept
+is interpreted as squared width in the candidate model. A pair of bounded observations
+admits a common nonnegative rational width when the clipped offset intersection has
+positive span or is a singleton at a rational square. An offset in that intersection,
+including an endpoint, is realized exactly when it is a rational square.
+
+At fixed coefficient and time, an exact target has a nonnegative rational width precisely
+when its offset is a rational square. In the zero-exposure limit, Michalet's two-dimensional
+Brownian localization model gives the same affine curve after rescaling. An independently
+calibrated localization uncertainty with the same slope can be compared with the fitted
+offset. The affine data alone give the shared observable.
 -/

@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -34,7 +35,6 @@ no root or floating point.
 namespace LeanPool.DiffusionWidthInterface
 
 public section
-
 
 theorem walk_step_diff (a sigma h : Rat) (n : Nat) :
     walk a sigma h (n + 1) - walk a sigma h n = a * h := by
@@ -144,13 +144,37 @@ theorem walk_add_steps (a sigma h : Rat) (m n : Nat) :
     simp
   rw [hcast]; grind
 
-
 /-- Main: evolution_closed_form. -/
 theorem evolution_closed_form {a sigma h Y : Rat} (ha : 0 < a) (hh : 0 < h) (_hs : 0 ≤ sigma) :
-    (∀ n : Nat, walk a sigma h n = sigma * sigma + (n : Rat) * (a * h)) ∧ (∀ n : Nat, walk a sigma h n < walk a sigma h (n + 1)) ∧ (∀ n : Nat, sigma * sigma ≤ walk a sigma h n) ∧ (∃ n : Nat, Y < walk a sigma h n) ∧ (∃ N : Nat, ∀ n : Nat, N ≤ n → Y < walk a sigma h n) ∧ (∀ n : Nat, walk a sigma h n = msd a sigma ((n : Rat) * h)) := by
-  exact ⟨fun n => walk_closed a sigma h n, fun n => walk_mono_step ha hh n, fun n => walk_ge_intercept (by grind) (by grind) n, walk_crossing ha hh, walk_eventually_gt ha hh, fun n => walk_eq_msd n⟩
+    (∀ n : Nat, walk a sigma h n = sigma * sigma + (n : Rat) * (a * h)) ∧
+      (∀ n : Nat, walk a sigma h n < walk a sigma h (n + 1)) ∧
+      (∀ n : Nat, sigma * sigma ≤ walk a sigma h n) ∧
+      (∃ n : Nat, Y < walk a sigma h n) ∧
+      (∃ N : Nat, ∀ n : Nat, N ≤ n → Y < walk a sigma h n) ∧
+      (∀ n : Nat, walk a sigma h n = msd a sigma ((n : Rat) * h)) := by
+  exact ⟨fun n => walk_closed a sigma h n,
+    fun n => walk_mono_step ha hh n,
+    fun n => walk_ge_intercept (by grind) (by grind) n,
+    walk_crossing ha hh,
+    walk_eventually_gt ha hh,
+    fun n => walk_eq_msd n⟩
 
 /-- Main: deviation_accumulation. -/
 theorem deviation_accumulation {a sigma h : Rat} (ha : 0 < a) (hh : 0 < h) (hs : 0 < sigma) :
-    (∀ n : Nat, walkSum a sigma h n - walkSum a 0 h n = (n : Rat) * (sigma * sigma)) ∧ (∀ n : Nat, 0 ≤ walkSum a sigma h n) ∧ (∀ n : Nat, walkSum a sigma h n ≤ walkSum a sigma h (n + 1)) ∧ (∀ n : Nat, 0 < n → walkSum a 0 h n < walkSum a sigma h n) ∧ walkSum a sigma h 0 = 0 := by
-  exact ⟨fun n => walkSum_excess a sigma h n, fun n => walkSum_nonneg (by grind) (by grind) n, fun n => walkSum_mono (by grind) (by grind) n, fun n hn => by have h1 := walkSum_excess a sigma h n; have h2 : 0 < (n : Rat) * (sigma * sigma) := Rat.mul_pos (nat_cast_pos hn) (sq_pos_of_pos hs); grind, walkSum_zero a sigma h⟩
+    (∀ n : Nat, walkSum a sigma h n - walkSum a 0 h n = (n : Rat) * (sigma * sigma)) ∧
+      (∀ n : Nat, 0 ≤ walkSum a sigma h n) ∧
+      (∀ n : Nat, walkSum a sigma h n ≤ walkSum a sigma h (n + 1)) ∧
+      (∀ n : Nat, 0 < n → walkSum a 0 h n < walkSum a sigma h n) ∧
+      walkSum a sigma h 0 = 0 := by
+  exact ⟨fun n => walkSum_excess a sigma h n,
+    fun n => walkSum_nonneg (by grind) (by grind) n,
+    fun n => walkSum_mono (by grind) (by grind) n,
+    fun n hn => by have h1 := walkSum_excess a sigma h n; have h2 : 0 < (n : Rat) * (sigma * sigma)
+      := Rat.mul_pos (nat_cast_pos hn) (sq_pos_of_pos hs); grind,
+    walkSum_zero a sigma h⟩
+
+end
+
+end DiffusionWidthInterface
+
+end LeanPool

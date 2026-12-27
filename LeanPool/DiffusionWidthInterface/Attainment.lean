@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -7,14 +8,16 @@ module
 
 public import LeanPool.DiffusionWidthInterface.Basic
 public import LeanPool.DiffusionWidthInterface.Evolution
+public import LeanPool.DiffusionWidthInterface.Interval
 
 /-! # Diffusion width interface: attainment
 
 Fractional excess attains every tolerance at large
 time, the walk crosses every target, exact arrival
-is characterized rather than assumed, and driven
-coefficient, intercept, and time targets are
-attained uniquely.
+is characterized exactly. With a positive time and a target above the known
+intercept, the driven coefficient is positive and unique. With a positive
+coefficient, the driven time is unique. A nonnegative rational width exists
+at fixed coefficient and time exactly when the target offset is a rational square.
 
 Candidate model only. Claims only what Lean proves.
 No added numbers: every quantity is a declared
@@ -33,7 +36,6 @@ no root or floating point.
 namespace LeanPool.DiffusionWidthInterface
 
 public section
-
 
 theorem exists_time_frac_lt {a sigma eps : Rat} (ha : 0 < a)
     (he : 0 < eps) :
@@ -82,10 +84,12 @@ theorem walk_no_arrival_below {a sigma h Y : Rat}
   rw [heq] at h1
   grind
 
-
 /-- Main: tolerance_attainment. -/
 theorem tolerance_attainment {a sigma eps Y : Rat} (ha : 0 < a) (he : 0 < eps) (_hs : 0 ≤ sigma) :
-    (∃ t : Rat, 0 < t ∧ fracExcess a sigma t < eps) ∧ (∃ t : Rat, 0 < t ∧ Y < msd a sigma t) ∧ (∀ t1 t2 : Rat, 0 < t1 → t1 < t2 → 0 < sigma → fracExcess a sigma t2 < fracExcess a sigma t1) := by
+    (∃ t : Rat, 0 < t ∧ fracExcess a sigma t < eps) ∧
+      (∃ t : Rat, 0 < t ∧ Y < msd a sigma t) ∧
+      (∀ t1 t2 : Rat, 0 < t1 → t1 < t2 → 0 < sigma → fracExcess a sigma t2 < fracExcess a sigma t1)
+        := by
   refine ⟨exists_time_frac_lt ha he, ?_, fun t1 t2 h1 h hspos =>
     fracExcess_anti_time ha hspos h1 h⟩
   obtain ⟨n, hn⟩ := exists_nat_gt ((Y - sigma * sigma) / a)
@@ -96,11 +100,37 @@ theorem tolerance_attainment {a sigma eps Y : Rat} (ha : 0 < a) (he : 0 < eps) (
   unfold msd; grind
 
 /-- Main: finite_arrival_obstruction. -/
-theorem finite_arrival_obstruction {a sigma h Y : Rat} (ha : 0 < a) (hh : 0 < h) (_hs : 0 < sigma) (hY : Y < sigma * sigma) :
-    (∀ n : Nat, walk a sigma h n = Y ↔ (n : Rat) * (a * h) = Y - sigma * sigma) ∧ (∀ n : Nat, walk a sigma h n ≠ Y) ∧ walk a sigma h 0 = sigma * sigma ∧ (∀ n : Nat, 0 < n → sigma * sigma < walk a sigma h n) := by
-  exact ⟨fun n => walk_arrival_iff n, fun n => walk_no_arrival_below (by grind) (by grind) hY n, walk_zero a sigma h, fun n hn => by rw [walk_closed]; have h2 : 0 < (n : Rat) * (a * h) := Rat.mul_pos (nat_cast_pos hn) (Rat.mul_pos ha hh); grind⟩
+theorem finite_arrival_obstruction {a sigma h Y : Rat} (ha : 0 < a) (hh : 0 < h) (_hs : 0 < sigma)
+    (hY : Y < sigma * sigma) :
+    (∀ n : Nat, walk a sigma h n = Y ↔ (n : Rat) * (a * h) = Y - sigma * sigma) ∧
+      (∀ n : Nat, walk a sigma h n ≠ Y) ∧
+      walk a sigma h 0 = sigma * sigma ∧
+      (∀ n : Nat, 0 < n → sigma * sigma < walk a sigma h n) := by
+  refine ⟨fun n => walk_arrival_iff n, fun n => walk_no_arrival_below (by grind) (by grind) hY n,
+    walk_zero a sigma h, ?_⟩
+  intro n hn
+  rw [walk_closed]
+  have hstep := Rat.mul_pos (nat_cast_pos hn) (Rat.mul_pos ha hh)
+  grind
 
-/-- Main: driven_attainment. -/
-theorem driven_attainment {a sigma t Y : Rat} (ha : 0 < a) (ht : 0 < t) (_hs : 0 ≤ sigma) (hY : sigma * sigma < Y) :
-    msd (recoveredCoeff sigma t Y) sigma t = Y ∧ 0 < recoveredCoeff sigma t Y ∧ msd a sigma (critTime a sigma Y) = Y ∧ (∀ a1 a2 : Rat, msd a1 sigma t = Y → msd a2 sigma t = Y → a1 = a2) ∧ (∀ t1 t2 : Rat, msd a sigma t1 = Y → msd a sigma t2 = Y → t1 = t2) ∧ (∀ s1 s2 : Rat, 0 ≤ s1 → 0 ≤ s2 → msd a s1 t = Y → msd a s2 t = Y → s1 = s2) := by
-  exact ⟨msd_recoveredCoeff ht, recoveredCoeff_pos ht hY, msd_critTime ha, fun a1 a2 e1 e2 => driven_coeff_unique ht e1 e2, fun t1 t2 e1 e2 => driven_time_unique ha e1 e2, fun s1 s2 h1 h2 e1 e2 => driven_width_unique h1 h2 e1 e2⟩
+/-- The coefficient and time are recovered directly. Width recovery has a square domain. -/
+theorem driven_attainment {a sigma t Y : Rat}
+    (ha : 0 < a) (ht : 0 < t) (_hs : 0 ≤ sigma) (hY : sigma * sigma < Y) :
+    msd (recoveredCoeff sigma t Y) sigma t = Y ∧
+      0 < recoveredCoeff sigma t Y ∧
+      msd a sigma (critTime a sigma Y) = Y ∧
+      (∀ a1 a2 : Rat, msd a1 sigma t = Y → msd a2 sigma t = Y → a1 = a2) ∧
+      (∀ t1 t2 : Rat, msd a sigma t1 = Y → msd a sigma t2 = Y → t1 = t2) ∧
+      (∀ s1 s2 : Rat, 0 ≤ s1 → 0 ≤ s2 → msd a s1 t = Y → msd a s2 t = Y → s1 = s2) ∧
+      ((∃! width : Rat, 0 ≤ width ∧ msd a width t = Y) ↔ IsSquare (Y - a * t)) := by
+  exact ⟨msd_recoveredCoeff ht, recoveredCoeff_pos ht hY, msd_critTime ha,
+    fun _ _ e1 e2 => driven_coeff_unique ht e1 e2,
+    fun _ _ e1 e2 => driven_time_unique ha e1 e2,
+    fun _ _ h1 h2 e1 e2 => driven_width_unique h1 h2 e1 e2,
+    readout_target_realizable_iff a t Y⟩
+
+end
+
+end DiffusionWidthInterface
+
+end LeanPool

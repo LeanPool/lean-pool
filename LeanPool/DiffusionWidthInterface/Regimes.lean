@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Joe Bolle. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joe Bolle, Kai
 -/
 
@@ -33,7 +34,6 @@ no root or floating point.
 namespace LeanPool.DiffusionWidthInterface
 
 public section
-
 
 theorem msd_scaling_coeff_time {a sigma t lam : Rat}
     (hl : lam ≠ 0) :
@@ -83,13 +83,35 @@ theorem msd_time_scaling {a sigma t lam : Rat} :
       = lam * (msd a sigma t - sigma * sigma) := by
   unfold msd; grind
 
-
 /-- Main: step_regimes. -/
 theorem step_regimes {a sigma h : Rat} (ha : 0 < a) (hh : 0 < h) (_hs : 0 < sigma) :
-    (∀ n : Nat, walk a 0 h n = (n : Rat) * (a * h)) ∧ (∀ n : Nat, walk a sigma 0 n = sigma * sigma) ∧ (∀ n : Nat, walk a sigma h n < walk a sigma h (n + 1)) ∧ (∀ n : Nat, walk a sigma h (n + 1) - walk a sigma h n = a * h) ∧ 0 < a * h := by
-  exact ⟨fun n => walk_zero_width a h n, fun n => walk_zero_step a sigma n, fun n => walk_mono_step ha hh n, fun n => walk_step_diff a sigma h n, Rat.mul_pos ha hh⟩
+    (∀ n : Nat, walk a 0 h n = (n : Rat) * (a * h)) ∧
+      (∀ n : Nat, walk a sigma 0 n = sigma * sigma) ∧
+      (∀ n : Nat, walk a sigma h n < walk a sigma h (n + 1)) ∧
+      (∀ n : Nat, walk a sigma h (n + 1) - walk a sigma h n = a * h) ∧
+      0 < a * h := by
+  exact ⟨fun n => walk_zero_width a h n,
+    fun n => walk_zero_step a sigma n,
+    fun n => walk_mono_step ha hh n,
+    fun n => walk_step_diff a sigma h n,
+    Rat.mul_pos ha hh⟩
 
 /-- Main: width_scaling_regimes. -/
-theorem width_scaling_regimes {a sigma t lam h : Rat} (_ha : 0 < a) (_ht : 0 < t) (hs : 0 < sigma) (hl : 0 < lam) :
-    msd (a / lam) sigma (lam * t) = msd a sigma t ∧ excess (lam * sigma) = lam * lam * excess sigma ∧ fracExcess a sigma (lam * t) = fracExcess a sigma t / lam ∧ (∀ n : Nat, walk (a / lam) sigma (lam * h) n = walk a sigma h n) ∧ sharpMsd a t < msd a sigma t := by
-  exact ⟨msd_scaling_coeff_time (by grind), excess_scaling sigma lam, fracExcess_scaling_time hl, fun n => walk_scaling_step (by grind) n, msd_gt_sharp hs⟩
+theorem width_scaling_regimes {a sigma t lam h : Rat} (_ha : 0 < a) (_ht : 0 < t) (hs : 0 < sigma)
+    (hl : 0 < lam) :
+    msd (a / lam) sigma (lam * t) = msd a sigma t ∧
+      excess (lam * sigma) = lam * lam * excess sigma ∧
+      fracExcess a sigma (lam * t) = fracExcess a sigma t / lam ∧
+      (∀ n : Nat, walk (a / lam) sigma (lam * h) n = walk a sigma h n) ∧
+      sharpMsd a t < msd a sigma t := by
+  exact ⟨msd_scaling_coeff_time (by grind),
+    excess_scaling sigma lam,
+    fracExcess_scaling_time hl,
+    fun n => walk_scaling_step (by grind) n,
+    msd_gt_sharp hs⟩
+
+end
+
+end DiffusionWidthInterface
+
+end LeanPool
