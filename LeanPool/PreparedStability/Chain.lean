@@ -451,7 +451,7 @@ energy by the same constant; profile comparisons at
 fixed length are unaffected. -/
 theorem compF_shift (S0 T y : Rat) :
     compF S0 y = compF T y + (S0 * S0 - T * T) / 4 := by
-  unfold compF; grind
+  unfold compF LeanPool.DensityGradient.compF; grind
 
 theorem stabLocal_shift (S0 T : Rat) (xs : List Rat) :
     stabLocal S0 xs

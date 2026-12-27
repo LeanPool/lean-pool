@@ -125,7 +125,7 @@ phases just swap sites. -/
 theorem splitDelta_neg_d (S0 y d : Rat) :
     splitDelta S0 y (-d) = splitDelta S0 y d := by
   rw [splitDelta_eq, splitDelta_eq]
-  unfold splitRemainder splitRem
+  unfold splitRemainder splitRem LeanPool.DensityGradient.splittingRemainder
   grind
 
 /-- Mean density is preserved by the split, exactly. -/
@@ -135,7 +135,7 @@ theorem split_mean_preserved (y d : Rat) :
 theorem splitDelta_zero_d (S0 y : Rat) :
     splitDelta S0 y 0 = 0 := by
   rw [splitDelta_eq]
-  unfold splitRemainder splitRem
+  unfold splitRemainder splitRem LeanPool.DensityGradient.splittingRemainder
   grind
 
 theorem coupledDelta_zero_d (kappa S0 y : Rat) :
@@ -152,7 +152,7 @@ theorem coupledDelta_eq_factor (kappa S0 y d : Rat) :
       = 2 * (kappa - kappaCrit y d) * (d * d) := by
   unfold coupledDelta kappaCrit
   rw [splitDelta_eq]
-  unfold splitRemainder splitRem
+  unfold splitRemainder splitRem LeanPool.DensityGradient.splittingRemainder
   grind
 
 /-- Critical threshold, exact iff: for a genuine split
@@ -255,7 +255,7 @@ theorem splitDelta_361 (S0 d : Rat) :
     splitDelta S0 361 d
       = -(d * d) / 2 + (d * d) ^ 3 / (2 * 19 ^ 8) := by
   rw [splitDelta_eq, compFpp_361]
-  unfold splitRemainder splitRem
+  unfold splitRemainder splitRem LeanPool.DensityGradient.splittingRemainder
   grind
 
 theorem splitGain_361 (S0 d : Rat) :
@@ -400,7 +400,7 @@ theorem kappaCrit_361_184_bounds :
 theorem compFpp_clock_exact :
     compFpp (2289 / 10)
       = -24831621806957 / 67934252164000 := by
-  simp [compFpp] <;> grind
+  simp [compFpp, LeanPool.DensityGradient.compFpp] <;> grind
 
 /-- Local gain of a `d = 100` split at the clock density
 (phases `1289/10` and `3289/10`), exact bracket. -/
@@ -408,8 +408,8 @@ theorem splitGain_clock_100_bounds (S0 : Rat) :
     2855 < splitGain S0 (2289 / 10) 100
       ∧ splitGain S0 (2289 / 10) 100 < 2856 := by
   have hid := splitDelta_eq S0 (2289 / 10) 100
-  unfold splitGain splitRemainder splitRem at *
-  simp [compFpp] at hid
+  unfold splitGain splitRemainder splitRem LeanPool.DensityGradient.splittingRemainder at *
+  simp [compFpp, LeanPool.DensityGradient.compFpp] at hid
   constructor <;> grind
 
 /-- Critical bond strength at the clock density for
@@ -418,7 +418,7 @@ theorem kappaCrit_clock_100_bounds :
     7 / 50 < kappaCrit (2289 / 10) 100
       ∧ kappaCrit (2289 / 10) 100 < 29 / 200 := by
   unfold kappaCrit
-  simp [compFpp]
+  simp [compFpp, LeanPool.DensityGradient.compFpp]
   constructor <;> grind
 
 /-- Critical bond strength at the clock density for
@@ -427,7 +427,7 @@ theorem kappaCrit_clock_50_bounds :
     17 / 100 < kappaCrit (2289 / 10) 50
       ∧ kappaCrit (2289 / 10) 50 < 7 / 40 := by
   unfold kappaCrit
-  simp [compFpp]
+  simp [compFpp, LeanPool.DensityGradient.compFpp]
   constructor <;> grind
 
 /-- Clock-density split gain condition: any bond
@@ -557,7 +557,7 @@ theorem coupledDelta_pos_of_strict_convex
   have hmain := Rat.mul_pos h (sq_pos' hd)
   have hrem := splitting_remainder_nonneg y d
   have hbond := Rat.mul_nonneg hk (sq_nonneg' d)
-  unfold splitRemainder splitRem at *
+  unfold splitRemainder splitRem LeanPool.DensityGradient.splittingRemainder at *
   grind
 
 theorem no_phase_separation_low_strict {kappa S0 y d : Rat}

@@ -6,6 +6,8 @@ Authors: Joe Bolle, Kai
 
 module
 
+public import LeanPool.DensityGradient.Stability
+
 /-!
 # C19 prepared-background stability — potential and splitting
 
@@ -71,87 +73,64 @@ theorem sq_mono' {a b : Rat} (ha : 0 ≤ a) (h : a ≤ b) :
 
 /-- C19 local potential. -/
 @[expose] def c19V (y p : Rat) : Rat :=
-  (y - 361) ^ 6 / (4 * 19 ^ 8) + y * p / 2 + p * p / 4
+  LeanPool.DensityGradient.c19V y p
 
 /-- Compensated site energy, `S = S0` fixed, density `y` alone. -/
 @[expose] def compF (S0 y : Rat) : Rat :=
-  (y - 361) ^ 6 / (4 * 19 ^ 8) + (S0 * S0 - y * y) / 4
+  LeanPool.DensityGradient.compF S0 y
 
 /-- Second derivative of `compF` in `y`. -/
 @[expose] def compFpp (y : Rat) : Rat :=
-  (15 / 2) * (y - 361) ^ 4 / 19 ^ 8 - 1 / 2
+  LeanPool.DensityGradient.compFpp y
 
 /-- Chi restoring coefficient `w(y)` in the chi equation. -/
-@[expose] def c19w (y : Rat) : Rat := 3 * (y - 361) ^ 5 / 19 ^ 8
+@[expose] def c19w (y : Rat) : Rat :=
+  LeanPool.DensityGradient.c19w y
 
 /-- Compensating population `p = S0 - rho`. -/
-@[expose] def compensation (S0 rho : Rat) : Rat := S0 - rho
+@[expose] def compensation (S0 rho : Rat) : Rat :=
+  LeanPool.DensityGradient.compensation S0 rho
 
 theorem c19V_split (y p : Rat) :
     c19V y p = (y - 361) ^ 6 / (4 * 19 ^ 8)
-      + ((y + p) * (y + p) - y * y) / 4 := by
-  simp [c19V] <;> grind
+      + ((y + p) * (y + p) - y * y) / 4 :=
+  LeanPool.DensityGradient.c19V_split y p
 
 /-- Compensation: `V` at `p = S0 - y` is exactly `compF`. -/
 theorem c19V_compensated (S0 y : Rat) :
-    c19V y (S0 - y) = compF S0 y := by
-  simp [c19V, compF] <;> grind
+    c19V y (S0 - y) = compF S0 y :=
+  LeanPool.DensityGradient.c19V_compensated S0 y
 
 /-- Density Hessian determinant of `V` is `compFpp / 2`:
 entries `Vyy = (15/2)(y-361)^4/19^8`, `Vyp = Vpp = 1/2`.
 Same threshold as compensated convexity. -/
 theorem hessian_det_eq (y : Rat) :
     ((15 / 2) * (y - 361) ^ 4 / 19 ^ 8) * (1 / 2) - (1 / 2) * (1 / 2)
-      = compFpp y / 2 := by
-  simp [compFpp] <;> grind
-
-private theorem pow4_mono {a b : Rat} (ha : 0 ≤ a) (h : a ≤ b) :
-    a ^ 4 ≤ b ^ 4 := by
-  have h2 := sq_mono' ha h
-  have h4 := sq_mono' (sq_nonneg' a) h2
-  have e1 : a ^ 4 = (a * a) * (a * a) := by grind
-  have e2 : b ^ 4 = (b * b) * (b * b) := by grind
-  rw [e1, e2]; exact h4
+      = compFpp y / 2 :=
+  LeanPool.DensityGradient.hessian_det_eq y
 
 /-- Convex side, integer bound: `|y-361| >= 184` gives `f'' > 0`.
 `184^4 = 1146228736 > 19^8/15`. -/
 theorem compFpp_pos_of_far {y : Rat}
-    (h : 184 ≤ y - 361 ∨ y - 361 ≤ -184) : 0 < compFpp y := by
-  have h4 : (184 : Rat) ^ 4 ≤ (y - 361) ^ 4 := by
-    rcases h with h | h
-    · exact pow4_mono (by grind) h
-    · have h' : (184 : Rat) ≤ -(y - 361) := by grind
-      have := pow4_mono (by grind : (0 : Rat) ≤ 184) h'
-      grind
-  unfold compFpp
-  grind
+    (h : 184 ≤ y - 361 ∨ y - 361 ≤ -184) : 0 < compFpp y :=
+  LeanPool.DensityGradient.compFpp_pos_of_far h
 
 /-- Concave band, integer bound: `|y-361| <= 183` gives
 `f'' < 0`. `183^4 = 1121513121 < 19^8/15`. -/
 theorem compFpp_neg_of_near {y : Rat}
     (h1 : -183 ≤ y - 361) (h2 : y - 361 ≤ 183) :
-    compFpp y < 0 := by
-  have h4 : (y - 361) ^ 4 ≤ (183 : Rat) ^ 4 := by
-    by_cases hc : 0 ≤ y - 361
-    · exact pow4_mono hc h2
-    · have h' : -(y - 361) ≤ 183 := by grind
-      have hnn : (0 : Rat) ≤ -(y - 361) := by grind
-      have := pow4_mono hnn h'
-      grind
-  unfold compFpp
-  grind
+    compFpp y < 0 :=
+  LeanPool.DensityGradient.compFpp_neg_of_near h1 h2
 
 /-- Low-density stable region: `y <= 177` is convex. -/
 theorem compFpp_pos_low {y : Rat} (h : y ≤ 177) :
-    0 < compFpp y := by
-  apply compFpp_pos_of_far
-  right; grind
+    0 < compFpp y :=
+  LeanPool.DensityGradient.compFpp_pos_low h
 
 /-- High-density stable region: `y >= 545` is convex. -/
 theorem compFpp_pos_high {y : Rat} (h : 545 ≤ y) :
-    0 < compFpp y := by
-  apply compFpp_pos_of_far
-  left; grind
+    0 < compFpp y :=
+  LeanPool.DensityGradient.compFpp_pos_high h
 
 /-- The band between the integer bounds is concave. -/
 theorem compFpp_neg_band {y : Rat} (h1 : 178 ≤ y) (h2 : y ≤ 544) :
@@ -171,8 +150,8 @@ theorem compFpp_neg_clock : compFpp (2289 / 10) < 0 :=
   compFpp_neg_band (by grind) (by grind)
 
 /-- At reference density `f'' = -1/2` exactly. -/
-theorem compFpp_361 : compFpp 361 = -1 / 2 := by
-  simp [compFpp] <;> grind
+theorem compFpp_361 : compFpp 361 = -1 / 2 :=
+  LeanPool.DensityGradient.compFpp_361
 
 /-- Hessian determinant sign follows `f''` sign, low side. -/
 theorem hessian_det_pos_low {y : Rat} (h : y ≤ 177) :
@@ -194,7 +173,7 @@ theorem hessian_det_neg_band {y : Rat} (h1 : 178 ≤ y) (h2 : y ≤ 544) :
 
 /-- Sixth-order remainder at midpoint `y` and half-difference `d`. -/
 @[expose] def splitRem (y d : Rat) : Rat :=
-  (15 * (y - 361) ^ 2 * (d * d) ^ 2 + (d * d) ^ 3) / (2 * 19 ^ 8)
+  LeanPool.DensityGradient.splittingRemainder y d
 
 /-- Splitting identity: two sites `y+d`, `y-d` versus uniform
 `y`. Second-order term is `compFpp y * d^2` plus a
@@ -203,55 +182,20 @@ theorem splitting_identity (S0 y d : Rat) :
     compF S0 (y + d) + compF S0 (y - d) - 2 * compF S0 y
     = compFpp y * (d * d)
       + (15 * (y - 361) ^ 2 * (d * d) ^ 2 + (d * d) ^ 3)
-        / (2 * 19 ^ 8) := by
-  have gen : ∀ N : Rat,
-      ((y + d - 361) ^ 6 / (4 * N) + (S0 * S0 - (y + d) * (y + d)) / 4)
-      + ((y - d - 361) ^ 6 / (4 * N) + (S0 * S0 - (y - d) * (y - d)) / 4)
-      - 2 * ((y - 361) ^ 6 / (4 * N) + (S0 * S0 - y * y) / 4)
-      = ((15 / 2) * (y - 361) ^ 4 / N - 1 / 2) * (d * d)
-        + (15 * (y - 361) ^ 2 * (d * d) ^ 2 + (d * d) ^ 3) / (2 * N) := by
-    intro N; grind
-  unfold compF compFpp
-  exact gen (19 ^ 8)
+        / (2 * 19 ^ 8) :=
+  LeanPool.DensityGradient.splitting_identity S0 y d
 
 /-- Remainder in the splitting identity is nonnegative. -/
 theorem splitting_remainder_nonneg (y d : Rat) :
     0 ≤ (15 * (y - 361) ^ 2 * (d * d) ^ 2 + (d * d) ^ 3)
-      / (2 * 19 ^ 8) := by
-  have h1 : 0 ≤ (y - 361) ^ 2 := by
-    have := sq_nonneg' (y - 361); grind
-  have h2 : 0 ≤ (d * d) ^ 2 := by
-    have := sq_nonneg' (d * d); grind
-  have h3 : 0 ≤ (d * d) ^ 3 := by
-    have hd : 0 ≤ d * d := sq_nonneg' d
-    have hcube : 0 ≤ (d * d) * ((d * d) * (d * d)) :=
-      Rat.mul_nonneg hd (Rat.mul_nonneg hd hd)
-    have e : (d * d) ^ 3 = (d * d) * ((d * d) * (d * d)) := by grind
-    rw [e]; exact hcube
-  have hnum : 0 ≤ 15 * (y - 361) ^ 2 * (d * d) ^ 2 + (d * d) ^ 3 := by
-    apply Rat.add_nonneg _ h3
-    exact Rat.mul_nonneg (Rat.mul_nonneg (by grind) h1) h2
-  have hdiv : ∀ n : Rat, n / (2 * 19 ^ 8) = n * (1 / (2 * 19 ^ 8)) := by
-    intro n; grind
-  rw [hdiv]
-  apply Rat.mul_nonneg hnum
-  grind
+      / (2 * 19 ^ 8) :=
+  LeanPool.DensityGradient.splitting_remainder_nonneg y d
 
 /-- Convex region: splitting never lowers compensated energy,
 exact, all `d`. Uniform density is splitting-stable there. -/
 theorem splitting_stable {S0 y d : Rat} (h : 0 ≤ compFpp y) :
-    2 * compF S0 y ≤ compF S0 (y + d) + compF S0 (y - d) := by
-  have hid := splitting_identity S0 y d
-  have hr := splitting_remainder_nonneg y d
-  have hm : 0 ≤ compFpp y * (d * d) :=
-    Rat.mul_nonneg h (sq_nonneg' d)
-  generalize compF S0 (y + d) = A at hid ⊢
-  generalize compF S0 (y - d) = B at hid ⊢
-  generalize compF S0 y = C at hid ⊢
-  generalize compFpp y * (d * d) = M at hid hm
-  generalize (15 * (y - 361) ^ 2 * (d * d) ^ 2 + (d * d) ^ 3)
-    / (2 * 19 ^ 8) = R at hid hr
-  grind
+    2 * compF S0 y ≤ compF S0 (y + d) + compF S0 (y - d) :=
+  LeanPool.DensityGradient.splitting_stable h
 
 /-- Splitting-stable at every low density `y <= 177`, all `d`. -/
 theorem splitting_stable_low {S0 y d : Rat} (h : y ≤ 177) :
@@ -285,15 +229,8 @@ theorem splitting_unstable {S0 y d : Rat}
 /-! ## Stationary obstruction, common-frequency ansatz -/
 
 /-- `w(y) <= 0` for `y <= 361`. -/
-theorem c19w_nonpos {y : Rat} (h : y ≤ 361) : c19w y ≤ 0 := by
-  have h4 : 0 ≤ (y - 361) ^ 4 := by
-    have := sq_nonneg' ((y - 361) * (y - 361)); grind
-  have h5 : (y - 361) ^ 5 ≤ 0 := by
-    have hneg : 0 ≤ -(y - 361) := by grind
-    have := Rat.mul_nonneg h4 hneg
-    grind
-  unfold c19w
-  grind
+theorem c19w_nonpos {y : Rat} (h : y ≤ 361) : c19w y ≤ 0 :=
+  LeanPool.DensityGradient.c19w_nonpos h
 
 /-- Common-frequency aligned rotating background requires
 `w(y) = y`. Impossible for `0 < y <= 361`: exact stationary
@@ -315,12 +252,12 @@ direction alone. Instability here is density splitting. -/
 theorem c19V_quartic_in_m (y m : Rat) :
     c19V y (m * m)
       = (y - 361) ^ 6 / (4 * 19 ^ 8) + (y / 2) * (m * m)
-        + (m * m) ^ 2 / 4 := by
-  simp [c19V] <;> grind
+        + (m * m) ^ 2 / 4 :=
+  LeanPool.DensityGradient.c19V_quartic_in_m y m
 
 theorem compensation_nonneg_iff {S0 rho : Rat} :
     0 ≤ compensation S0 rho ↔ rho ≤ S0 := by
-  simp [compensation] <;> grind
+  simp [compensation, LeanPool.DensityGradient.compensation] <;> grind
 
 /-- Above `S0` no nonnegative compensation exists: the
 prepared sector cannot exist in this form; `S` must step. -/
@@ -335,13 +272,13 @@ in general; identifying them is not proved and not claimed. -/
 theorem two_boundaries {S0 rho : Rat}
     (hS : rho ≤ S0) (hstab : rho ≤ 177) :
     0 ≤ compensation S0 rho ∧ 0 < compFpp rho :=
-  ⟨compensation_nonneg_iff.mpr hS, compFpp_pos_low hstab⟩
+  LeanPool.DensityGradient.two_boundaries hS hstab
 
 /-- Interface spring cost is nonnegative: a chi amplitude
 step costs energy, exact square form for one bond. -/
 theorem spring_cost_nonneg (a1 a2 : Rat) :
-    0 ≤ (a2 - a1) * (a2 - a1) / 2 := by
-  have := sq_nonneg' (a2 - a1); grind
+    0 ≤ (a2 - a1) * (a2 - a1) / 2 :=
+  LeanPool.DensityGradient.spring_cost_nonneg a1 a2
 
 end
 

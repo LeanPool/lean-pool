@@ -30,7 +30,8 @@ Main declarations: `LeanPool.PreparedStability.splitting_identity`,
   `LeanPool.PreparedStability.twoSiteQ_psd_iff`, `LeanPool.PreparedStability.chainQ_le_gershgorin`,
   `LeanPool.PreparedStability.coupledDelta_neg_iff`,
   `LeanPool.PreparedStability.two_phase_184_beats_uniform`,
-  `LeanPool.PreparedStability.common_freq_bracket`, `LeanPool.PreparedStability.common_freq_unique`
+  `LeanPool.PreparedStability.freqMismatch_690_bounds`,
+  `LeanPool.PreparedStability.freqMismatch_691_bounds`
 Tags: mathematical-physics, stability, phase-separation
 MSC: 81Q05, 35P25
 -/

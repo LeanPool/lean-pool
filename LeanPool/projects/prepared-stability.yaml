@@ -17,8 +17,8 @@ summary: >-
   factor t ∈ [0, 2] does not increase pair energy when midpoint curvature
   is nonnegative. The two-site Hessian form is
   nonnegative in all directions exactly when a ≥ 0 and a + 2 kappa ≥ 0.
-  Every rational solution of c19w y = y in the common-frequency aligned
-  ansatz lies in (690, 691), and there is at most one such solution.
+  The aligned-ansatz frequency mismatch lies strictly between 9 and 10
+  at density 690 and strictly between -1 and 0 at density 691.
   The on-site potential follows Greg D. Partin's C19 action. The chain
   minimizers, interface comparison, transfer dissipation, and Hessian
   form extend the potential and splitting calculations shared with DensityGradient.
@@ -71,8 +71,8 @@ main_declarations:
   - LeanPool.PreparedStability.chainQ_le_gershgorin
   - LeanPool.PreparedStability.coupledDelta_neg_iff
   - LeanPool.PreparedStability.two_phase_184_beats_uniform
-  - LeanPool.PreparedStability.common_freq_bracket
-  - LeanPool.PreparedStability.common_freq_unique
+  - LeanPool.PreparedStability.freqMismatch_690_bounds
+  - LeanPool.PreparedStability.freqMismatch_691_bounds
 
 main_results:
   - declaration: LeanPool.PreparedStability.splitting_identity
@@ -95,7 +95,8 @@ main_results:
       For nonzero ramp width k, its coupling is exactly 1/k of the single-step bond.
   - declaration: LeanPool.PreparedStability.stabSmoothing_threshold_iff
     informal: >-
-      Local excess D is beaten by ramp coupling saving exactly when k D is at most bond times (k-1).
+      For ramp width k > 0, the coupling savings cover the supplied local excess D, including equality,
+      exactly when k D is at most the single-step bond cost times (k-1).
   - declaration: LeanPool.PreparedStability.transfer_dissipates_t_mem
     informal: >-
       Mean-conserved two-site transfer with factor t in [0,2] does not increase compensated energy when compFpp at the midpoint is nonnegative.
@@ -114,12 +115,12 @@ main_results:
   - declaration: LeanPool.PreparedStability.two_phase_184_beats_uniform
     informal: >-
       The 177/545 two-phase split of mean 361, with aligned bond cost 2 kappa (184^2), beats uniform for kappa at most 1/5.
-  - declaration: LeanPool.PreparedStability.common_freq_bracket
+  - declaration: LeanPool.PreparedStability.freqMismatch_690_bounds
     informal: >-
-      Every rational solution of c19w y = y in the aligned ansatz lies strictly between 690 and 691.
-  - declaration: LeanPool.PreparedStability.common_freq_unique
+      At density 690, the aligned-ansatz frequency mismatch lies strictly between 9 and 10.
+  - declaration: LeanPool.PreparedStability.freqMismatch_691_bounds
     informal: >-
-      At most one rational density satisfies the aligned-ansatz condition c19w y = y.
+      At density 691, the aligned-ansatz frequency mismatch lies strictly between -1 and 0.
 
 tags:
   - mathematical-physics

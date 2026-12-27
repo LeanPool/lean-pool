@@ -179,7 +179,7 @@ theorem wSecantFactor_pos {u v : Rat}
 
 theorem c19w_sub_eq (a b : Rat) :
     c19w b - c19w a = (b - a) * wSecantSlope a b := by
-  unfold c19w wSecantSlope wSecantFactor
+  unfold c19w wSecantSlope wSecantFactor LeanPool.DensityGradient.c19w
   grind
 
 /-- Secant slope on the diagonal is the algebraic
@@ -194,7 +194,7 @@ threshold for `c19w y - y` is exactly the compensated
 convexity threshold of `Potential`. -/
 theorem wDeriv_sub_one (y : Rat) :
     wDeriv y - 1 = 2 * compFpp y := by
-  unfold wDeriv compFpp
+  unfold wDeriv compFpp LeanPool.DensityGradient.compFpp
   grind
 
 theorem wDeriv_gt_one_low {y : Rat} (h : y ≤ 177) :
@@ -387,13 +387,13 @@ theorem c19w_injective {a b : Rat}
       grind
 
 theorem c19w_361 : c19w 361 = 0 := by
-  unfold c19w
+  unfold c19w LeanPool.DensityGradient.c19w
   grind
 
 /-- At zero density the restoring coefficient is exactly
 `-1083`, since `361 = 19^2`. -/
 theorem c19w_zero : c19w 0 = -1083 := by
-  unfold c19w
+  unfold c19w LeanPool.DensityGradient.c19w
   grind
 
 theorem c19w_neg_of_lt {y : Rat} (h : y < 361) :
@@ -461,7 +461,7 @@ theorem c19w_eq_zero_iff {y : Rat} :
 
 theorem c19w_177_exact :
     c19w 177 = -632718262272 / 16983563041 := by
-  unfold c19w
+  unfold c19w LeanPool.DensityGradient.c19w
   grind
 
 theorem c19w_177_bounds :
@@ -471,7 +471,7 @@ theorem c19w_177_bounds :
 
 theorem c19w_545_exact :
     c19w 545 = 632718262272 / 16983563041 := by
-  unfold c19w
+  unfold c19w LeanPool.DensityGradient.c19w
   grind
 
 theorem c19w_545_bounds :
@@ -483,7 +483,7 @@ theorem c19w_545_bounds :
 `680` and `681`, still below `690`. -/
 theorem c19w_690_exact :
     c19w 690 = 11563804597947 / 16983563041 := by
-  unfold c19w
+  unfold c19w LeanPool.DensityGradient.c19w
   grind
 
 theorem c19w_690_bounds :
@@ -500,7 +500,7 @@ theorem c19w_690_lt : c19w 690 < 690 := by
 frequency equation straddles between `690` and `691`. -/
 theorem c19w_691_exact :
     c19w 691 = 11740617900000 / 16983563041 := by
-  unfold c19w
+  unfold c19w LeanPool.DensityGradient.c19w
   grind
 
 theorem c19w_691_bounds :
@@ -601,7 +601,7 @@ theorem freqMismatch_691_bounds :
 theorem c19w_clock_exact :
     c19w (2289 / 10)
       = -12068001147331803 / 1698356304100000 := by
-  unfold c19w
+  unfold c19w LeanPool.DensityGradient.c19w
   grind
 
 theorem freqMismatch_clock_bounds :
@@ -634,7 +634,7 @@ theorem freqMismatch_pos_of_le_361 {y : Rat}
       grind
     have hdom : 0 ≤ (361 - y) * ((361 - y) ^ 4 - 19 ^ 8) :=
       Rat.mul_nonneg (by grind) (by grind)
-    unfold freqMismatch c19w
+    unfold freqMismatch c19w LeanPool.DensityGradient.c19w
     grind
 
 /-- Mismatch is positive at every density up to `690`:
@@ -705,7 +705,7 @@ theorem freqMismatch_gt_211 {y : Rat}
   have hlin : 0 ≤ (361 - y)
       * (15 * 184 ^ 4 / 19 ^ 8 - 1) :=
     Rat.mul_nonneg ht (by grind)
-  unfold freqMismatch c19w
+  unfold freqMismatch c19w LeanPool.DensityGradient.c19w
   grind
 
 /-- Pointwise mismatch bound on `(0, 361]`: mismatch is

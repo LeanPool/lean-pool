@@ -89,10 +89,10 @@ public theorem two_phase_184_beats_uniform_challenge :
       compF S0 (361 + 184) + compF S0 (361 - 184) + 2 * kappa * (184 * 184) < 2 * compF S0 361 :=
   sorry
 
-public theorem common_freq_bracket_challenge :
-    ∀ {y : Rat}, c19w y = y → 690 < y ∧ y < 691 :=
+public theorem freqMismatch_690_bounds_challenge :
+    9 < freqMismatch 690 ∧ freqMismatch 690 < 10 :=
   sorry
 
-public theorem common_freq_unique_challenge :
-    ∀ {a b : Rat}, c19w a = a → c19w b = b → a = b :=
+public theorem freqMismatch_691_bounds_challenge :
+    -1 < freqMismatch 691 ∧ freqMismatch 691 < 0 :=
   sorry

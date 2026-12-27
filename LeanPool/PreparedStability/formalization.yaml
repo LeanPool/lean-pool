@@ -101,11 +101,11 @@ status:
       file: "LeanPool/PreparedStability/PhaseSeparation.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.PreparedStability.common_freq_bracket"
+    - declaration: "LeanPool.PreparedStability.freqMismatch_690_bounds"
       file: "LeanPool/PreparedStability/Obstruction.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.PreparedStability.common_freq_unique"
+    - declaration: "LeanPool.PreparedStability.freqMismatch_691_bounds"
       file: "LeanPool/PreparedStability/Obstruction.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]

@@ -57,11 +57,11 @@ theorem splitRem_nonneg (m d : Rat) : 0 ≤ splitRem m d :=
   splitting_remainder_nonneg m d
 
 theorem splitRem_zero_dev (m : Rat) : splitRem m 0 = 0 := by
-  unfold splitRem; grind
+  unfold splitRem LeanPool.DensityGradient.splittingRemainder; grind
 
 theorem splitRem_neg_dev (m d : Rat) :
     splitRem m (-d) = splitRem m d := by
-  unfold splitRem; grind
+  unfold splitRem LeanPool.DensityGradient.splittingRemainder; grind
 
 /-- Remainder numerator is monotone in `u = d * d` on
 `u >= 0`: both `15 * a * u^2` (for `a >= 0`) and `u^3`
@@ -95,7 +95,7 @@ theorem splitRem_mono_of_sq_le {m e d : Rat}
   have ha : 0 ≤ (m - 361) ^ 2 := by
     have := sq_nonneg' (m - 361); grind
   have hnum := rem_num_mono ha (sq_nonneg' e) h
-  unfold splitRem
+  unfold splitRem LeanPool.DensityGradient.splittingRemainder
   have e1 : (e * e) ^ 2 = (e * e) * (e * e) := by grind
   have e2 : (d * d) ^ 2 = (d * d) * (d * d) := by grind
   have e3 : (e * e) ^ 3 = ((e * e) * (e * e)) * (e * e) := by grind
@@ -117,7 +117,7 @@ theorem twoSiteEnergy_eq_midpoint (S0 x y : Rat) :
   have hx : (x + y) / 2 + (x - y) / 2 = x := by grind
   have hy : (x + y) / 2 - (x - y) / 2 = y := by grind
   rw [hx, hy] at hid
-  unfold twoSiteEnergy splitRem
+  unfold twoSiteEnergy splitRem LeanPool.DensityGradient.splittingRemainder
   generalize compF S0 x = A at hid ⊢
   generalize compF S0 y = B at hid ⊢
   generalize compF S0 ((x + y) / 2) = C at hid ⊢
@@ -468,7 +468,7 @@ theorem band_splitting_361 (S0 : Rat) :
   have hid := splitting_identity S0 361 1
   rw [compFpp_361] at hid
   have hr : splitRem 361 1 < 1 / 2 := by
-    unfold splitRem; grind
+    unfold splitRem LeanPool.DensityGradient.splittingRemainder; grind
   have hrem : (15 * (361 - 361) ^ 2 * ((1 : Rat) * 1) ^ 2
         + ((1 : Rat) * 1) ^ 3) / (2 * 19 ^ 8) < 1 / 2 := hr
   unfold twoSiteEnergy
