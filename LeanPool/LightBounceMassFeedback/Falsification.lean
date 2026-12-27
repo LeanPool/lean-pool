@@ -18,15 +18,14 @@ loss at consensus are exact functions of the same
 width, and each channel readout inverts back to that
 width, so a mismatch between the channels at
 consensus kills the model rather than refitting it.
-One channel alone cannot determine consensus: the
-same mass estimate with a different optical estimate,
-or the same estimates at a different gain ratio,
-gives a different consensus. Kill criteria on the
-coupled evolution are exact: disagreement magnitude
-strictly decays in the stable regime, no sign flip
-at or below critical gain sum, the weighted invariant
-never moves, variance strictly drops, and exact
-finite arrival off agreement needs critical gains.
+For positive gains, one mass snapshot leaves the optical estimate and
+weighted consensus ambiguous. With initially distinct estimates, the
+consensus also changes with the gain ratio. Kill criteria on the
+coupled evolution apply to distinct starts and positive gains with sum below two.
+At every positive time the disagreement magnitude is below its initial value.
+Variance drops at the first step. The first step preserves the initial order or
+reaches agreement when the gain sum is at most one. At gain sum one the
+estimates reach consensus in one step and remain there afterward.
 No added numbers: all inputs declared.
 -/
 
@@ -67,13 +66,7 @@ theorem abs_diff_strict_decay {a b p q : Rat}
   have hr := factor_abs_lt_one ha hb hstab
   have hpow : powR (absR (factor a b)) t < 1 :=
     powR_lt_one (absR_nonneg _) hr ht
-  have hpos : 0 < absR (p - q) := by
-    have h1 := absR_nonneg (p - q)
-    have h2 : absR (p - q) ≠ 0 := by
-      intro hc
-      rw [absR_eq_zero] at hc
-      exact hpq (by grind)
-    grind
+  have hpos : 0 < absR (p - q) := abs_pos.2 (sub_ne_zero.2 hpq)
   have h := (Rat.mul_lt_mul_right hpos).mpr hpow
   grind
 
@@ -85,18 +78,8 @@ theorem variance_strict_drop {a b p q : Rat}
       < varOf a b (consensus a b p q) p q := by
   have hab : a + b ≠ 0 := by grind
   rw [varOf_evolve hab 1]
-  simp only [powR, Rat.mul_one]
-  have hvar : 0 < varOf a b (consensus a b p q) p q := by
-    have hnn := varOf_nonneg (by grind : (0:Rat) ≤ a)
-      (by grind : (0:Rat) ≤ b)
-      (c := consensus a b p q) (p := p) (q := q)
-    have hne : varOf a b (consensus a b p q) p q
-        ≠ 0 := by
-      intro hc
-      rw [varOf_eq_zero ha hb] at hc
-      obtain ⟨h1, h2⟩ := hc
-      exact hpq (by grind)
-    grind
+  simp only [powR, pow_one]
+  have hvar := consensus_variance_pos ha hb hpq
   have hf : factor a b * factor a b < 1 :=
     (variance_dissipation (p := p) (q := q) ha hb 1).2.2.2
       ⟨by grind, hstab⟩
@@ -160,12 +143,105 @@ theorem optical_width_from_two_mass_readings {b p q M : Rat}
   rw [massDeficit_over_reported hp hM, massDeficit_over_reported hnext hM, stepP_sub]
   grind
 
+/-- The consecutive changes in the mass estimate form a geometric sequence. -/
+theorem mass_increment (a b p q : Rat) (t : Nat) :
+    (evolve a b p q (t + 1)).1 - (evolve a b p q t).1 =
+      powR (factor a b) t * (b * (q - p)) := by
+  rw [evolve_succ]
+  change stepP b (evolve a b p q t).1 (evolve a b p q t).2 - (evolve a b p q t).1 = _
+  rw [stepP_sub]
+  have h := evolve_diff a b p q t
+  grind
+
+private theorem mass_parameters_of_first_three
+    {a b p q a' b' p' q' : Rat} (hmoved : b * (q - p) ≠ 0)
+    (hsamples : ∀ t : Nat, t < 3 → (evolve a b p q t).1 = (evolve a' b' p' q' t).1) :
+    p = p' ∧ b * (q - p) = b' * (q' - p') ∧ a + b = a' + b' := by
+  have hdelta (t : Nat) (ht : t < 2) :
+      powR (factor a b) t * (b * (q - p)) =
+        powR (factor a' b') t * (b' * (q' - p')) := by
+    rw [← mass_increment, ← mass_increment, hsamples t (by omega),
+      hsamples (t + 1) (by omega)]
+  have hfirst := hsamples 0 (by omega)
+  have hmove : b * (q - p) = b' * (q' - p') := by
+    simpa only [powR_zero, one_mul] using hdelta 0 (by omega)
+  have hfactor : factor a b = factor a' b' := by
+    apply mul_right_cancel₀ hmoved
+    simpa only [powR, pow_one, ← hmove] using hdelta 1 (by omega)
+  exact ⟨hfirst, hmove, by unfold factor at hfactor; grind⟩
+
+private theorem mass_estimates_of_parameters
+    {a b p q a' b' p' q' : Rat} (hstart : p = p')
+    (hmove : b * (q - p) = b' * (q' - p')) (hsum : a + b = a' + b') (t : Nat) :
+    (evolve a b p q t).1 = (evolve a' b' p' q' t).1 := by
+  have hfactor : factor a b = factor a' b' := by unfold factor; grind
+  induction t with
+  | zero => exact hstart
+  | succ k ih =>
+    have h := mass_increment a b p q k
+    rw [hfactor, hmove, ← mass_increment a' b' p' q' k, ih] at h
+    grind
+
+/-- For physical trajectories with a nonzero initial mass change, equality of the first three
+calibrated mass readings, equality of all mass readings, and agreement of the initial mass
+estimate, first increment, and gain sum are equivalent. -/
+theorem mass_record_iff
+    {a b p q a' b' p' q' M : Rat}
+    (ha : 0 ≤ a ∧ a ≤ 1) (hb : 0 ≤ b ∧ b ≤ 1)
+    (ha' : 0 ≤ a' ∧ a' ≤ 1) (hb' : 0 ≤ b' ∧ b' ≤ 1)
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hp' : 0 ≤ p') (hq' : 0 ≤ q')
+    (hM : 0 < M) (hmoved : b * (q - p) ≠ 0) :
+    ((∀ t : Nat, t < 3 →
+        reportedMass (evolve a b p q t).1 M = reportedMass (evolve a' b' p' q' t).1 M) ↔
+      p = p' ∧ b * (q - p) = b' * (q' - p') ∧ a + b = a' + b') ∧
+    ((∀ t : Nat,
+        reportedMass (evolve a b p q t).1 M = reportedMass (evolve a' b' p' q' t).1 M) ↔
+      p = p' ∧ b * (q - p) = b' * (q' - p') ∧ a + b = a' + b') := by
+  have hfwd (hsamples : ∀ t : Nat, t < 3 →
+      reportedMass (evolve a b p q t).1 M = reportedMass (evolve a' b' p' q' t).1 M) :=
+    mass_parameters_of_first_three hmoved fun t ht => by
+      have hlocal := (evolve_preserves_interval ha hb
+        (lo := 0) (hi := max p q) ⟨hp, le_max_left _ _⟩ ⟨hq, le_max_right _ _⟩ t).1.1
+      have hlocal' := (evolve_preserves_interval ha' hb'
+        (lo := 0) (hi := max p' q') ⟨hp', le_max_left _ _⟩ ⟨hq', le_max_right _ _⟩ t).1.1
+      have hd := congrArg (fun reading => (M - reading) / reading) (hsamples t ht)
+      change massDeficit (evolve a b p q t).1 M / reportedMass (evolve a b p q t).1 M =
+        massDeficit (evolve a' b' p' q' t).1 M / reportedMass (evolve a' b' p' q' t).1 M at hd
+      simpa only [massDeficit_over_reported hlocal hM, massDeficit_over_reported hlocal' hM]
+        using hd
+  have hbwd (h : p = p' ∧ b * (q - p) = b' * (q' - p') ∧ a + b = a' + b') (t : Nat) :
+      reportedMass (evolve a b p q t).1 M = reportedMass (evolve a' b' p' q' t).1 M :=
+    congrArg (fun width => reportedMass width M) (mass_estimates_of_parameters h.1 h.2.1 h.2.2 t)
+  exact ⟨⟨hfwd, fun h t _ => hbwd h t⟩, ⟨fun h => hfwd fun t _ => h t, hbwd⟩⟩
+
+/-- A physical mass record stays constant exactly when its first mass estimate does. -/
+theorem mass_record_constant_iff
+    {a b p q M : Rat} (ha : 0 ≤ a ∧ a ≤ 1) (hb : 0 ≤ b ∧ b ≤ 1)
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hM : 0 < M) :
+    (∀ t : Nat, reportedMass (evolve a b p q t).1 M = reportedMass p M) ↔
+      b * (q - p) = 0 := by
+  constructor
+  · intro h
+    have hlocal := (evolve_preserves_interval ha hb
+      (lo := 0) (hi := max p q) ⟨hp, le_max_left _ _⟩ ⟨hq, le_max_right _ _⟩ 1).1.1
+    have hd := congrArg (fun reading => (M - reading) / reading) (h 1)
+    change massDeficit (evolve a b p q 1).1 M / reportedMass (evolve a b p q 1).1 M =
+      massDeficit p M / reportedMass p M at hd
+    rw [massDeficit_over_reported hlocal hM, massDeficit_over_reported hp hM] at hd
+    have hchange := mass_increment a b p q 0
+    rw [hd, evolve_zero, sub_self, powR_zero, one_mul] at hchange
+    exact hchange.symm
+  · intro h t
+    have hpairs := mass_estimates_of_parameters (a := a) (b := b) (p := p) (q := q)
+      (a' := a) (b' := b) (p' := p) (q' := p) rfl (by simpa using h) rfl t
+    rw [hpairs, evolve_of_agree]
+
 /-! ## Main: cross-channel prediction at consensus -/
 
 theorem cross_channel_prediction
     {a b p q z u M H : Rat} (ha : 0 < a) (hb : 0 < b)
     (hz : 1 < z) (hu : 0 < u) (hM : 0 < M)
-    (hH : 0 < H) (hc : 0 ≤ consensus a b p q) :
+    (hc : 0 ≤ consensus a b p q) :
     massDeficit (consensus a b p q) M
       = mu (consensus a b p q) * M
     ∧ bounceAmp z u (consensus a b p q)
@@ -190,7 +266,6 @@ theorem cross_channel_prediction
     ∧ (a ≤ 1 → b ≤ 1 → ∀ lo hi, lo ≤ p → p ≤ hi → lo ≤ q → q ≤ hi →
         ∀ t, (lo ≤ (evolve a b p q t).1 ∧ (evolve a b p q t).1 ≤ hi) ∧
           (lo ≤ (evolve a b p q t).2 ∧ (evolve a b p q t).2 ≤ hi)) := by
-  have _keep : 0 < a ∧ 0 < b ∧ 0 < H := ⟨ha, hb, hH⟩
   have hm := mass_channel_readout hc hM
   have hl := light_bounce_channel_readout hz hu hc
   refine ⟨hm.2.1, hl.1, hm.2.2.2.2.2, hl.2.2.2.2,
@@ -273,7 +348,7 @@ theorem falsification_kill_criteria
     variance_strict_drop ha hb hstab hpq, ?_⟩
   · intro hle hpq' hflip
     by_cases hcrit : a + b = 1
-    · have h1 := critical_one_step (p := p) (q := q) ha hb hcrit
+    · have h1 := critical_one_step (p := p) (q := q) hcrit
       rw [h1] at hflip
       simp only [] at hflip
       grind
@@ -291,8 +366,7 @@ theorem falsification_kill_criteria
 theorem capstone_light_bounce_mass_feedback
     {a b p q z u M H : Rat} (ha : 0 < a) (hb : 0 < b)
     (hstab : a + b < 2) (hpq : p ≠ q)
-    (hz : 1 < z) (hu : 0 < u) (hM : 0 < M)
-    (hH : 0 < H) (hc : 0 < consensus a b p q) :
+    (hu : 0 ≤ u) (hH : 0 < H) (hc : 0 < consensus a b p q) :
     (stepP b p q ≠ p ∧ stepQ a p q ≠ q)
     ∧ (∀ t : Nat,
         a * (evolve a b p q t).1
@@ -315,13 +389,11 @@ theorem capstone_light_bounce_mass_feedback
   have hmut := coupled_step_mutual_effect ha hb hpq
   have hc0 : 0 ≤ consensus a b p q :=
     (Rat.lt_iff_le_and_ne.mp hc).1
-  have hcross := cross_channel_prediction ha hb hz hu
-    hM hH hc0
   refine ⟨⟨hmut.1, hmut.2.1⟩,
     fun t => ⟨evolve_invariant a b p q t,
       evolve_diff a b p q t⟩,
     (consensus_attainment ha hb hstab).1,
-    hcross.1, hcross.2.1, sigmaOf_pos hH hc⟩
+    massDeficit_eq hc0, bounceAmp_loss hu hc0, sigmaOf_pos hH hc⟩
 
 end
 

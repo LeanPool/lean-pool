@@ -7,7 +7,9 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.BounceInterface.BoundaryScatter
-public import LeanPool.BounceInterface.Interface
+import LeanPool.ColdFrontMeasured.Attenuation
+import TauCeti.Algebra.Field.LinearFractional
+import TauCeti.Algebra.Order.Field.Basic
 
 /-! # Light bounce and mass difference feedback on sigma
 
@@ -43,8 +45,10 @@ by `1 / (1 + x)`. The light channel readout at
 declared dimensionless load `u` (wavenumber times `H`)
 is BounceInterface sharp reflection attenuated at load
 `u * x`, imported and reused, not re-derived; its
-loss fraction is `u * x / (1 + u * x)`. Each readout
-inverts exactly to its width ratio.
+loss fraction is `u * x / (1 + u * x)`. The mass reading
+inverts at nonnegative width and positive outside mass.
+The amplitude reading inverts at nonnegative width, positive load,
+and impedance ratio above one.
 
 Feedback step, with declared gains `a` (optical pull
 toward the mass estimate) and `b` (mass pull toward
@@ -59,8 +63,7 @@ in the card and formalization; Partin is not a
 coauthor and no C19 result is used. Background:
 Joseph Bolle, Zenodo DOI 10.5281/zenodo.24525538,
 CC BY 4.0, distinct from this Apache-2.0 source.
-Exact `Rat` throughout; no square root, floating
-point, or Mathlib.
+Exact rational arithmetic throughout.
 -/
 
 namespace LeanPool.LightBounceMassFeedback
@@ -116,14 +119,6 @@ theorem div_le_one_of_le_of_pos
       (show a < b by grind)
     grind
 
-theorem nat_cast_nonneg (n : Nat) : (0 : Rat) ≤ n := by
-  induction n with
-  | zero => grind
-  | succ k ih =>
-    have h : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
-      simp
-    rw [h]; grind
-
 theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
   by_cases hx : x < 1
   · exact ⟨1, by grind⟩
@@ -148,164 +143,59 @@ theorem exists_nat_gt (x : Rat) : ∃ n : Nat, x < n := by
     rw [h5, h3]
     grind
 
-/-! ## Absolute value, powers, sums -/
+/-! ## Absolute value and powers -/
 
-/-- Absolute value on `Rat`, by cases on sign. -/
-@[expose] def absR (a : Rat) : Rat :=
-  if 0 ≤ a then a else -a
+/-- The rational absolute value in the public feedback statements. -/
+@[expose] def absR (a : Rat) : Rat := |a|
 
 theorem absR_of_nonneg {a : Rat} (h : 0 ≤ a) :
-    absR a = a := by
-  simp [absR, h]
+    absR a = a := abs_of_nonneg h
 
 theorem absR_of_nonpos {a : Rat} (h : a ≤ 0) :
-    absR a = -a := by
-  by_cases h1 : 0 ≤ a
-  · have : a = 0 := by grind
-    rw [this]
-    simp [absR]
-  · simp [absR, h1]
+    absR a = -a := abs_of_nonpos h
 
-theorem absR_nonneg (a : Rat) : 0 ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; exact h
-  · rw [absR_of_nonpos (by grind)]; grind
+theorem absR_nonneg (a : Rat) : 0 ≤ absR a := abs_nonneg a
 
-theorem le_absR (a : Rat) : a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]
-  · rw [absR_of_nonpos (by grind)]; grind
+theorem le_absR (a : Rat) : a ≤ absR a := le_abs_self a
 
-theorem neg_le_absR (a : Rat) : -a ≤ absR a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]; grind
-  · rw [absR_of_nonpos (by grind)]
+theorem neg_le_absR (a : Rat) : -a ≤ absR a := neg_le_abs a
 
-theorem absR_sq (a : Rat) : absR a * absR a = a * a := by
-  by_cases h : 0 ≤ a
-  · rw [absR_of_nonneg h]
-  · rw [absR_of_nonpos (by grind)]; grind
+theorem absR_sq (a : Rat) : absR a * absR a = a * a := abs_mul_abs_self a
 
 theorem absR_mul (a b : Rat) :
-    absR (a * b) = absR a * absR b := by
-  by_cases ha : 0 ≤ a <;> by_cases hb : 0 ≤ b
-  · rw [absR_of_nonneg (Rat.mul_nonneg ha hb),
-      absR_of_nonneg ha, absR_of_nonneg hb]
-  · rw [absR_of_nonpos
-        (mul_nonpos_of_nonneg_of_nonpos ha (by grind)),
-      absR_of_nonneg ha, absR_of_nonpos (by grind : b ≤ 0)]
-    grind
-  · have hle : a * b ≤ 0 := by
-      have h := mul_nonpos_of_nonneg_of_nonpos hb
-        (show a ≤ 0 by grind)
-      grind
-    rw [absR_of_nonpos hle, absR_of_nonpos (by grind : a ≤ 0),
-      absR_of_nonneg hb]
-    grind
-  · have h : (0 : Rat) ≤ a * b := by
-      have h1 := Rat.mul_nonneg (show (0 : Rat) ≤ -a by grind)
-        (show (0 : Rat) ≤ -b by grind)
-      grind
-    rw [absR_of_nonneg h, absR_of_nonpos (by grind : a ≤ 0),
-      absR_of_nonpos (by grind : b ≤ 0)]
-    grind
+    absR (a * b) = absR a * absR b := abs_mul a b
 
-theorem absR_eq_zero {a : Rat} : absR a = 0 ↔ a = 0 := by
-  constructor
-  · intro h
-    by_cases h1 : 0 ≤ a
-    · rw [absR_of_nonneg h1] at h; exact h
-    · rw [absR_of_nonpos (by grind)] at h; grind
-  · intro h; rw [h]; simp [absR]
+theorem absR_eq_zero {a : Rat} : absR a = 0 ↔ a = 0 := abs_eq_zero
 
-/-- Rational power by recursion on the exponent. -/
-@[expose] def powR (a : Rat) : Nat → Rat
-  | 0 => 1
-  | n + 1 => a * powR a n
+/-- Rational powers in the public feedback statements. -/
+@[expose] def powR (a : Rat) (n : Nat) : Rat := a ^ n
 
-theorem powR_zero (a : Rat) : powR a 0 = 1 := rfl
+theorem powR_zero (a : Rat) : powR a 0 = 1 := pow_zero a
 
 theorem powR_succ (a : Rat) (n : Nat) :
-    powR a (n + 1) = a * powR a n := rfl
+    powR a (n + 1) = a * powR a n := pow_succ' a n
 
 theorem powR_nonneg {a : Rat} (ha : 0 ≤ a) (n : Nat) :
-    0 ≤ powR a n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ]; exact Rat.mul_nonneg ha ih
+    0 ≤ powR a n := pow_nonneg ha n
 
 theorem powR_pos {a : Rat} (ha : 0 < a) (n : Nat) :
-    0 < powR a n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih => rw [powR_succ]; exact Rat.mul_pos ha ih
+    0 < powR a n := pow_pos ha n
 
 theorem powR_le_one {a : Rat} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
-    (n : Nat) : powR a n ≤ 1 := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ]
-    have h := Rat.mul_le_mul_of_nonneg_left ih ha0
-    grind
+    (n : Nat) : powR a n ≤ 1 := pow_le_one₀ ha0 ha1
 
 theorem powR_lt_one {a : Rat} (ha0 : 0 ≤ a) (ha1 : a < 1)
-    {n : Nat} (hn : 0 < n) : powR a n < 1 := by
-  cases n with
-  | zero => omega
-  | succ k =>
-    rw [powR_succ]
-    have hle := powR_le_one ha0 (by grind) k
-    have hnn := powR_nonneg ha0 k
-    by_cases hk : powR a k = 0
-    · rw [hk]; grind
-    · have hpos : 0 < powR a k := by grind
-      have h := (Rat.mul_lt_mul_right hpos).mpr ha1
-      grind
+    {n : Nat} (hn : 0 < n) : powR a n < 1 := pow_lt_one₀ ha0 ha1 (Nat.ne_of_gt hn)
 
 theorem powR_eq_zero_iff {a : Rat} {n : Nat} (hn : 0 < n) :
-    powR a n = 0 ↔ a = 0 := by
-  induction n with
-  | zero => omega
-  | succ k ih =>
-    rw [powR_succ]
-    constructor
-    · intro h
-      cases Rat.mul_eq_zero.mp h with
-      | inl h1 => exact h1
-      | inr h1 =>
-        by_cases hk : k = 0
-        · rw [hk] at h1; grind [powR]
-        · exact (ih (by omega)).mp h1
-    · intro h; rw [h]; grind
+    powR a n = 0 ↔ a = 0 := pow_eq_zero_iff (Nat.ne_of_gt hn)
 
 theorem powR_mono {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b)
-    (n : Nat) : powR a n ≤ powR b n := by
-  induction n with
-  | zero => grind [powR]
-  | succ k ih =>
-    rw [powR_succ, powR_succ]
-    have hb : 0 ≤ b := by grind
-    have h1 := Rat.mul_le_mul_of_nonneg_left ih ha
-    have h2 := Rat.mul_le_mul_of_nonneg_right hab
-      (powR_nonneg hb k)
-    grind
+    (n : Nat) : powR a n ≤ powR b n := pow_le_pow_left₀ ha hab n
 
 theorem powR_strict_mono {a b : Rat} (ha : 0 < a)
     (hab : a < b) {n : Nat} (hn : 0 < n) :
-    powR a n < powR b n := by
-  induction n with
-  | zero => omega
-  | succ k ih =>
-    rw [powR_succ, powR_succ]
-    by_cases hk : k = 0
-    · rw [hk]; grind [powR]
-    · have hlt := ih (by omega)
-      have hpos := powR_pos ha k
-      have h1 := (Rat.mul_lt_mul_left ha).mpr hlt
-      have h2 := (Rat.mul_lt_mul_right
-        (powR_pos (by grind : 0 < b) k)).mpr hab
-      grind
+    powR a n < powR b n := pow_lt_pow_left₀ hab ha.le (Nat.ne_of_gt hn)
 
 theorem bernoulli {x : Rat} (hx : 0 ≤ x) (n : Nat) :
     1 + n * x ≤ powR (1 + x) n := by
@@ -316,7 +206,7 @@ theorem bernoulli {x : Rat} (hx : 0 ≤ x) (n : Nat) :
     have hcast : (((k + 1 : Nat)) : Rat) = (k : Rat) + 1 := by
       simp
     rw [hcast]
-    have hnn := nat_cast_nonneg k
+    have hnn := Rat.natCast_nonneg (a := k)
     have h1 := Rat.mul_le_mul_of_nonneg_left ih
       (show (0 : Rat) ≤ 1 + x by grind)
     have h2 : (0 : Rat) ≤ k * (x * x) :=
@@ -349,7 +239,7 @@ theorem powR_decay_bound {r : Rat} (hr0 : 0 < r)
     powR_inv hr0 n
   rw [hpow] at hb
   have hden : (0 : Rat) < 1 + n * ((1 - r) / r) := by
-    have hnn := nat_cast_nonneg n
+    have hnn := Rat.natCast_nonneg (a := n)
     have h := Rat.mul_nonneg hnn hx
     grind
   have hp := powR_pos hr0 n
@@ -379,7 +269,7 @@ theorem powR_tendsto_zero {r : Rat} (hr0 : 0 ≤ r)
     have hb := powR_decay_bound hrpos hr1 n
     have hx : (0 : Rat) < (1 - r) / r :=
       div_pos_of_pos_of_pos (by grind) hrpos
-    have hnn := nat_cast_nonneg n
+    have hnn := Rat.natCast_nonneg (a := n)
     have hgt : 1 / eps < n * ((1 - r) / r) := by
       rw [Rat.div_lt_iff hx] at hn
       have h := (Rat.mul_lt_mul_right hx).mpr hn
@@ -397,32 +287,6 @@ theorem powR_tendsto_zero {r : Rat} (hr0 : 0 ≤ r)
       grind
     grind
 
-/-- Finite sum by recursion on the number of terms. -/
-@[expose] def sumR (f : Nat → Rat) : Nat → Rat
-  | 0 => 0
-  | n + 1 => sumR f n + f n
-
-theorem sumR_zero (f : Nat → Rat) : sumR f 0 = 0 := rfl
-
-theorem sumR_succ (f : Nat → Rat) (n : Nat) :
-    sumR f (n + 1) = sumR f n + f n := rfl
-
-theorem geometric_sum {a : Rat} (ha : a ≠ 1) (n : Nat) :
-    sumR (fun k => powR a k) n
-      = (1 - powR a n) / (1 - a) := by
-  induction n with
-  | zero => grind [sumR, powR]
-  | succ k ih =>
-    rw [sumR_succ, ih, powR_succ]
-    have h : (1 : Rat) - a ≠ 0 := by grind
-    grind
-
-theorem sumR_nonneg {f : Nat → Rat}
-    (hf : ∀ k, 0 ≤ f k) (n : Nat) : 0 ≤ sumR f n := by
-  induction n with
-  | zero => grind [sumR]
-  | succ k ih => rw [sumR_succ]; have := hf k; grind
-
 /-! ## The two channel readouts -/
 
 /-- Mass channel readout at width ratio `x`: the
@@ -433,7 +297,7 @@ mass scaled by `1 - mu x`. -/
 /-- Light channel loss fraction at declared load `u`
 and width ratio `x`: the fraction of the sharp bounce
 the boundary width absorbs. -/
-@[expose] def ell (u x : Rat) : Rat := (u * x) / (1 + u * x)
+@[expose] def ell (u x : Rat) : Rat := mu (u * x)
 
 /-- Width ratio recovered from a mass deficit
 fraction. -/
@@ -467,36 +331,28 @@ scale height `H`. -/
 theorem mu_zero : mu 0 = 0 := by unfold mu; grind
 
 theorem ell_zero (u : Rat) : ell u 0 = 0 := by
-  unfold ell; grind
+  simpa [ell] using mu_zero
 
 theorem mu_nonneg {x : Rat} (hx : 0 ≤ x) : 0 ≤ mu x :=
-  div_nonneg_of_nonneg_of_pos hx (by grind)
+  TauCeti.div_one_add_nonneg hx
 
-theorem mu_lt_one {x : Rat} (hx : 0 ≤ x) : mu x < 1 := by
-  unfold mu
-  rw [Rat.div_lt_iff (by grind : (0 : Rat) < 1 + x)]
-  grind
+theorem mu_lt_one {x : Rat} (hx : 0 ≤ x) : mu x < 1 :=
+  TauCeti.div_one_add_lt_one hx
 
 theorem mu_pos {x : Rat} (hx : 0 < x) : 0 < mu x :=
   div_pos_of_pos_of_pos hx (by grind)
 
 theorem ell_nonneg {u x : Rat} (hu : 0 ≤ u)
     (hx : 0 ≤ x) : 0 ≤ ell u x :=
-  div_nonneg_of_nonneg_of_pos
-    (Rat.mul_nonneg hu hx)
-    (by have := Rat.mul_nonneg hu hx; grind)
+  mu_nonneg (Rat.mul_nonneg hu hx)
 
 theorem ell_lt_one {u x : Rat} (hu : 0 ≤ u)
-    (hx : 0 ≤ x) : ell u x < 1 := by
-  unfold ell
-  have h := Rat.mul_nonneg hu hx
-  rw [Rat.div_lt_iff (by grind : (0 : Rat) < 1 + u * x)]
-  grind
+    (hx : 0 ≤ x) : ell u x < 1 :=
+  mu_lt_one (Rat.mul_nonneg hu hx)
 
 theorem ell_pos {u x : Rat} (hu : 0 < u)
     (hx : 0 < x) : 0 < ell u x :=
-  div_pos_of_pos_of_pos (Rat.mul_pos hu hx)
-    (by have := Rat.mul_pos hu hx; grind)
+  mu_pos (Rat.mul_pos hu hx)
 
 theorem one_sub_mu {x : Rat} (hx : 0 ≤ x) :
     1 - mu x = 1 / (1 + x) := by
@@ -504,34 +360,37 @@ theorem one_sub_mu {x : Rat} (hx : 0 ≤ x) :
 
 theorem one_sub_ell {u x : Rat} (hu : 0 ≤ u)
     (hx : 0 ≤ x) :
-    1 - ell u x = 1 / (1 + u * x) := by
-  unfold ell
-  have h := Rat.mul_nonneg hu hx
-  grind
+    1 - ell u x = 1 / (1 + u * x) :=
+  one_sub_mu (Rat.mul_nonneg hu hx)
 
 theorem widthOfMu_mu {x : Rat} (hx : 0 ≤ x) :
     widthOfMu (mu x) = x := by
-  unfold widthOfMu mu; grind
+  have hinv := TauCeti.moebius_inv_moebius
+    (a := (1 : Rat)) (b := 0) (c := 1) (d := 1) (t := x) (by norm_num) (by grind)
+  simpa [widthOfMu, mu, sub_eq_add_neg, add_comm] using hinv
 
-theorem mu_widthOfMu {m : Rat} (_hm0 : 0 ≤ m)
-    (hm1 : m < 1) : mu (widthOfMu m) = m := by
-  unfold mu widthOfMu; grind
+theorem mu_widthOfMu {m : Rat} (hm1 : m < 1) : mu (widthOfMu m) = m := by
+  have hinv := TauCeti.moebius_inv_moebius
+    (a := (1 : Rat)) (b := 0) (c := -1) (d := 1) (t := m) (by norm_num) (by grind)
+  simpa [widthOfMu, mu, sub_eq_add_neg, add_comm] using hinv
 
 theorem widthOfEll_ell {u x : Rat} (hu : 0 < u)
     (hx : 0 ≤ x) : widthOfEll u (ell u x) = x := by
+  have hcancel := widthOfMu_mu (Rat.mul_nonneg hu.le hx)
   unfold widthOfEll ell
-  have h := Rat.mul_nonneg (by grind : (0 : Rat) ≤ u) hx
-  grind
+  rw [show mu (u * x) / (u * (1 - mu (u * x))) = widthOfMu (mu (u * x)) / u by
+    unfold widthOfMu
+    rw [div_div, mul_comm (1 - mu (u * x)) u]]
+  rw [hcancel, mul_comm]
+  exact mul_div_cancel_right₀ x hu.ne'
 
 theorem ell_widthOfEll {u l : Rat} (hu : 0 < u)
-    (_hl0 : 0 ≤ l) (hl1 : l < 1) :
+    (hl1 : l < 1) :
     ell u (widthOfEll u l) = l := by
-  unfold ell widthOfEll
-  have hu' : u ≠ 0 := by grind
-  have hl' : (1 : Rat) - l ≠ 0 := by grind
-  have e : u * (l / (u * (1 - l))) = l / (1 - l) := by
-    grind
-  rw [e]; grind
+  have hload : u * widthOfEll u l = widthOfMu l := by
+    unfold widthOfEll widthOfMu
+    rw [mul_comm u (1 - l), ← div_div, mul_div_cancel₀ _ hu.ne']
+  simpa only [ell, hload] using mu_widthOfMu hl1
 
 theorem mu_strict_mono {x y : Rat} (hx : 0 ≤ x)
     (hxy : x < y) : mu x < mu y := by
@@ -545,65 +404,23 @@ theorem mu_strict_mono {x y : Rat} (hx : 0 ≤ x)
   grind
 
 theorem mu_inj {x y : Rat} (hx : 0 ≤ x) (hy : 0 ≤ y)
-    (h : mu x = mu y) : x = y := by
-  by_cases hc : x = y
-  · exact hc
-  · exfalso
-    cases (Rat.le_total (a := x) (b := y)) with
-    | inl hle =>
-      have hlt : x < y :=
-        Rat.lt_iff_le_and_ne.mpr ⟨hle, hc⟩
-      have := mu_strict_mono hx hlt; grind
-    | inr hle =>
-      have hlt : y < x :=
-        Rat.lt_iff_le_and_ne.mpr
-          ⟨hle, fun he => hc he.symm⟩
-      have := mu_strict_mono hy hlt; grind
+    (h : mu x = mu y) : x = y :=
+  (widthOfMu_mu hx).symm.trans ((congrArg widthOfMu h).trans (widthOfMu_mu hy))
 
 theorem ell_strict_mono {u x y : Rat} (hu : 0 < u)
     (hx : 0 ≤ x) (hxy : x < y) :
-    ell u x < ell u y := by
-  have hdiff : ell u y - ell u x
-      = u * (y - x) / ((1 + u * x) * (1 + u * y)) := by
-    unfold ell
-    have h1 := Rat.mul_nonneg (by grind : (0:Rat) ≤ u) hx
-    have h2 : (0 : Rat) ≤ u * y :=
-      Rat.mul_nonneg (by grind) (by grind)
-    grind
-  have hden : (0 : Rat)
-      < (1 + u * x) * (1 + u * y) := by
-    have h1 := Rat.mul_nonneg (by grind : (0:Rat) ≤ u) hx
-    have h2 : (0 : Rat) ≤ u * y :=
-      Rat.mul_nonneg (by grind) (by grind)
-    exact Rat.mul_pos (by grind) (by grind)
-  have hpos : (0 : Rat) < ell u y - ell u x := by
-    rw [hdiff, Rat.lt_div_iff hden]
-    have := Rat.mul_pos hu (show (0:Rat) < y - x by grind)
-    grind
-  grind
+    ell u x < ell u y :=
+  mu_strict_mono (Rat.mul_nonneg hu.le hx) ((Rat.mul_lt_mul_left hu).2 hxy)
 
 theorem ell_inj {u x y : Rat} (hu : 0 < u)
     (hx : 0 ≤ x) (hy : 0 ≤ y)
-    (h : ell u x = ell u y) : x = y := by
-  by_cases hc : x = y
-  · exact hc
-  · exfalso
-    cases (Rat.le_total (a := x) (b := y)) with
-    | inl hle =>
-      have hlt : x < y :=
-        Rat.lt_iff_le_and_ne.mpr ⟨hle, hc⟩
-      have := ell_strict_mono hu hx hlt; grind
-    | inr hle =>
-      have hlt : y < x :=
-        Rat.lt_iff_le_and_ne.mpr
-          ⟨hle, fun he => hc he.symm⟩
-      have := ell_strict_mono hu hy hlt; grind
+    (h : ell u x = ell u y) : x = y :=
+  (widthOfEll_ell hu hx).symm.trans ((congrArg (widthOfEll u) h).trans (widthOfEll_ell hu hy))
 
 /-- The two readouts are the same shape at different
 declared loads: light loss is mass deficit of the
 loaded width. -/
-theorem ell_eq_mu (u x : Rat) : ell u x = mu (u * x) := by
-  unfold ell mu; grind
+theorem ell_eq_mu (u x : Rat) : ell u x = mu (u * x) := rfl
 
 theorem reportedMass_eq {x M : Rat} (hx : 0 ≤ x) :
     reportedMass x M = (1 - mu x) * M := by
@@ -637,40 +454,20 @@ theorem bounceAmp_abs_lt_sharp {z u x : Rat}
     (hz : 1 < z) (hu : 0 < u) (hx : 0 < x) :
     bounceAmp z u x
       < LeanPool.BounceInterface.rSharp z
-    ∧ 0 < bounceAmp z u x := by
-  have hr : 0 < LeanPool.BounceInterface.rSharp z := by
-    unfold LeanPool.BounceInterface.rSharp
-    rw [Rat.lt_div_iff (by grind : (0 : Rat) < z + 1)]
-    grind
-  have hload : 0 < u * x := Rat.mul_pos hu hx
-  have hlt := LeanPool.BounceInterface.rEff_lt_sharp
-    hz hload
-  have hpos : 0 < bounceAmp z u x := by
-    unfold bounceAmp LeanPool.BounceInterface.rEff
-    exact Rat.mul_pos hr
-      (LeanPool.BounceInterface.atten_pos
-        (by grind))
-  exact ⟨hlt, hpos⟩
+    ∧ 0 < bounceAmp z u x :=
+  ⟨LeanPool.BounceInterface.rEff_lt_sharp hz (Rat.mul_pos hu hx),
+    LeanPool.BounceInterface.rEff_pos hz (Rat.mul_nonneg hu.le hx.le)⟩
 
-theorem width_from_bounce {z u x : Rat} (_hz : 1 < z)
-    (_hu : 0 < u) (_hx : 0 ≤ x) :
+theorem width_from_bounce {z u x : Rat} (hz : 1 < z)
+    (hu : 0 < u) (hx : 0 ≤ x) :
     (LeanPool.BounceInterface.rSharp z
         / bounceAmp z u x - 1) / u = x := by
-  have hr : LeanPool.BounceInterface.rSharp z ≠ 0 := by
-    unfold LeanPool.BounceInterface.rSharp
-    intro hc
-    have hnum : z - 1 = 0 := by
-      by_cases hd : z + 1 = 0
-      · grind
-      · have h2 := congrArg (fun t => t * (z + 1)) hc
-        simp only [Rat.zero_mul] at h2
-        have e : (z - 1) / (z + 1) * (z + 1) = z - 1 := by
-          grind
-        grind
-    grind
-  rw [bounceAmp_eq]
-  have h := Rat.mul_nonneg (by grind : (0:Rat) ≤ u) _hx
-  grind
+  have hpos : 0 < bounceAmp z u x :=
+    LeanPool.BounceInterface.rEff_pos hz (Rat.mul_nonneg hu.le hx)
+  have hload : u * x = LeanPool.BounceInterface.rSharp z / bounceAmp z u x - 1 :=
+    LeanPool.ColdFrontMeasured.load_recovery (z := z) (t := u * x) rfl hpos.ne'
+  rw [← hload, mul_comm]
+  exact mul_div_cancel_right₀ x hu.ne'
 
 theorem sigmaOf_pos {H x : Rat} (hH : 0 < H)
     (hx : 0 < x) : 0 < sigmaOf H x :=
@@ -680,8 +477,8 @@ theorem sigmaOf_pos {H x : Rat} (hH : 0 < H)
 
 theorem channel_maps_and_inversion
     {u x m l : Rat} (hu : 0 < u) (hx : 0 ≤ x)
-    (hm0 : 0 ≤ m) (hm1 : m < 1)
-    (hl0 : 0 ≤ l) (hl1 : l < 1) :
+    (_hm0 : 0 ≤ m) (hm1 : m < 1)
+    (_hl0 : 0 ≤ l) (hl1 : l < 1) :
     0 ≤ mu x ∧ mu x < 1
       ∧ 0 ≤ ell u x ∧ ell u x < 1
       ∧ widthOfMu (mu x) = x
@@ -691,25 +488,13 @@ theorem channel_maps_and_inversion
       ∧ ell u x = mu (u * x)
       ∧ (mu x = 0 ↔ x = 0)
       ∧ (ell u x = 0 ↔ x = 0) := by
-  refine ⟨mu_nonneg hx, mu_lt_one hx,
-    ell_nonneg (by grind) hx, ell_lt_one (by grind) hx,
-    widthOfMu_mu hx, mu_widthOfMu hm0 hm1,
-    widthOfEll_ell hu hx, ell_widthOfEll hu hl0 hl1,
-    ell_eq_mu u x, ?_, ?_⟩
-  · constructor
-    · intro h
-      by_cases hc : x = 0
-      · exact hc
-      · have := mu_pos (show (0:Rat) < x by grind)
-        grind
-    · intro h; rw [h]; exact mu_zero
-  · constructor
-    · intro h
-      by_cases hc : x = 0
-      · exact hc
-      · have := ell_pos hu (show (0:Rat) < x by grind)
-        grind
-    · intro h; rw [h]; exact ell_zero u
+  have hzero : mu x = 0 ↔ x = 0 := TauCeti.div_one_add_eq_zero_iff hx
+  have hloadZero : ell u x = 0 ↔ u * x = 0 :=
+    TauCeti.div_one_add_eq_zero_iff (Rat.mul_nonneg hu.le hx)
+  rw [hloadZero, mul_eq_zero, or_iff_right hu.ne']
+  exact ⟨mu_nonneg hx, mu_lt_one hx, ell_nonneg hu.le hx, ell_lt_one hu.le hx,
+    widthOfMu_mu hx, mu_widthOfMu hm1, widthOfEll_ell hu hx, ell_widthOfEll hu hl1,
+    ell_eq_mu u x, hzero, Iff.rfl⟩
 
 /-! ## Main: mass channel readout -/
 
@@ -775,10 +560,7 @@ theorem light_bounce_channel_readout
     grind
   refine ⟨bounceAmp_loss (by grind) hx,
     width_from_bounce hz hu hx, ?_, ?_, ?_⟩
-  · unfold bounceAmp LeanPool.BounceInterface.rEff
-    exact Rat.mul_pos hr
-      (LeanPool.BounceInterface.atten_pos
-        (Rat.mul_nonneg (by grind) hx))
+  · exact LeanPool.BounceInterface.rEff_pos hz (Rat.mul_nonneg hu.le hx)
   · constructor
     · intro h
       by_cases hc : x = 0

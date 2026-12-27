@@ -192,7 +192,7 @@ public theorem feedback_off_and_one_way_challenge :
 public theorem cross_channel_prediction_challenge :
     ∀ {a b p q z u M H : Rat} (_ : 0 < a) (_ : 0 < b)
       (_ : 1 < z) (_ : 0 < u) (_ : 0 < M)
-      (_ : 0 < H) (_ : 0 ≤ consensus a b p q),
+      (_ : 0 ≤ consensus a b p q),
     massDeficit (consensus a b p q) M
       = mu (consensus a b p q) * M
     ∧ bounceAmp z u (consensus a b p q)
@@ -234,6 +234,19 @@ public theorem one_channel_obstruction_challenge :
           ((massDeficit (stepP b p q) M / reportedMass (stepP b p q) M) -
             (massDeficit p M / reportedMass p M)) / b = q) := one_channel_obstruction
 
+public theorem mass_record_iff_challenge :
+    ∀ {a b p q a' b' p' q' M : Rat},
+      (_ : 0 ≤ a ∧ a ≤ 1) → (_ : 0 ≤ b ∧ b ≤ 1) →
+      (_ : 0 ≤ a' ∧ a' ≤ 1) → (_ : 0 ≤ b' ∧ b' ≤ 1) →
+      (_ : 0 ≤ p) → (_ : 0 ≤ q) → (_ : 0 ≤ p') → (_ : 0 ≤ q') →
+      (_ : 0 < M) → (_ : b * (q - p) ≠ 0) →
+      ((∀ t : Nat, t < 3 →
+          reportedMass (evolve a b p q t).1 M = reportedMass (evolve a' b' p' q' t).1 M) ↔
+        p = p' ∧ b * (q - p) = b' * (q' - p') ∧ a + b = a' + b') ∧
+      ((∀ t : Nat,
+          reportedMass (evolve a b p q t).1 M = reportedMass (evolve a' b' p' q' t).1 M) ↔
+        p = p' ∧ b * (q - p) = b' * (q' - p') ∧ a + b = a' + b') := mass_record_iff
+
 public theorem falsification_kill_criteria_challenge :
     ∀ {a b p q : Rat} (_ : 0 < a) (_ : 0 < b)
       (_ : a + b < 2) (_ : p ≠ q),
@@ -260,8 +273,7 @@ public theorem falsification_kill_criteria_challenge :
 public theorem capstone_light_bounce_mass_feedback_challenge :
     ∀ {a b p q z u M H : Rat} (_ : 0 < a) (_ : 0 < b)
       (_ : a + b < 2) (_ : p ≠ q)
-      (_ : 1 < z) (_ : 0 < u) (_ : 0 < M)
-      (_ : 0 < H) (_ : 0 < consensus a b p q),
+      (_ : 0 ≤ u) (_ : 0 < H) (_ : 0 < consensus a b p q),
     (stepP b p q ≠ p ∧ stepQ a p q ≠ q)
     ∧ (∀ t : Nat,
         a * (evolve a b p q t).1

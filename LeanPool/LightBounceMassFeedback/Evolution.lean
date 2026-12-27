@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.LightBounceMassFeedback.Basic
+public import LeanPool.PreparedStability.Dynamics
 
 /-! # Coupled feedback evolution
 
@@ -19,12 +20,12 @@ falls out of the specified step.
 
 The step is mutual by construction and proved mutual
 in effect: at positive gains with disagreeing
-estimates, both channels move, each toward the other,
-by exactly its gain times the disagreement. The
+estimates, both channels move in the direction of the other,
+by exactly their gain times the signed disagreement. The
 weighted sum `a * p + b * q` is an exact invariant,
 the disagreement is multiplied by exactly `1 - a - b`
-per step, and both estimates have exact closed forms
-around the consensus `(a * p + b * q) / (a + b)`.
+per step. If the gain sum is nonzero, both estimates have exact
+closed forms around the consensus `(a * p + b * q) / (a + b)`.
 Weighted variance around consensus is multiplied by
 exactly `(1 - a - b) * (1 - a - b)` per step.
 -/
@@ -54,11 +55,8 @@ toward, at declared gains `a` and `b`. -/
 @[expose] def factor (a b : Rat) : Rat := 1 - a - b
 
 /-- Coupled evolution of the estimate pair. -/
-@[expose] def evolve (a b p q : Rat) : Nat → Rat × Rat
-  | 0 => (p, q)
-  | t + 1 =>
-    (stepP b (evolve a b p q t).1 (evolve a b p q t).2,
-     stepQ a (evolve a b p q t).1 (evolve a b p q t).2)
+@[expose] def evolve (a b p q : Rat) (t : Nat) : Rat × Rat :=
+  Nat.repeat (fun state => (stepP b state.1 state.2, stepQ a state.1 state.2)) t (p, q)
 
 /-- Weighted variance of the pair around a centre. -/
 @[expose] def varOf (a b c p q : Rat) : Rat :=
@@ -73,6 +71,21 @@ theorem evolve_succ (a b p q : Rat) (t : Nat) :
           (evolve a b p q t).2,
          stepQ a (evolve a b p q t).1
           (evolve a b p q t).2) := rfl
+
+/-- Equal gains give the pooled two-site relaxation with parameter twice the gain. -/
+theorem evolve_equal_gains_eq_relaxIter (a p q : Rat) (t : Nat) :
+    evolve a a p q t = LeanPool.PreparedStability.relaxIter (2 * a) t (p, q) := by
+  induction t with
+  | zero => rfl
+  | succ k ih =>
+    rw [evolve_succ, LeanPool.PreparedStability.relaxIter_succ, ← ih]
+    apply Prod.ext
+    · rw [LeanPool.PreparedStability.relaxStep_fst]
+      simp only [stepP]
+      grind
+    · rw [LeanPool.PreparedStability.relaxStep_snd]
+      simp only [stepQ]
+      grind
 
 theorem stepP_sub (b p q : Rat) :
     stepP b p q - p = b * (q - p) := by
@@ -226,7 +239,7 @@ theorem evolve_diff (a b p q : Rat) (t : Nat) :
     (evolve a b p q t).1 - (evolve a b p q t).2
       = powR (factor a b) t * (p - q) := by
   induction t with
-  | zero => grind [evolve, powR]
+  | zero => simp [evolve_zero, powR_zero]
   | succ k ih =>
     rw [evolve_succ]
     simp only []
@@ -238,7 +251,7 @@ theorem evolve_invariant (a b p q : Rat) (t : Nat) :
       + b * (evolve a b p q t).2
       = a * p + b * q := by
   induction t with
-  | zero => grind [evolve]
+  | zero => simp [evolve_zero]
   | succ k ih =>
     rw [evolve_succ]
     simp only []
@@ -325,28 +338,12 @@ theorem varOf_evolve {a b p q : Rat}
       = powR (factor a b * factor a b) t
         * varOf a b (consensus a b p q) p q := by
   induction t with
-  | zero => grind [evolve, powR]
+  | zero => simp [evolve_zero, powR_zero]
   | succ k ih =>
     rw [evolve_succ]
     simp only []
-    have hstep : varOf a b (consensus a b p q)
-          (stepP b (evolve a b p q k).1
-            (evolve a b p q k).2)
-          (stepQ a (evolve a b p q k).1
-            (evolve a b p q k).2)
-        = factor a b * factor a b
-          * varOf a b (consensus a b p q)
-            (evolve a b p q k).1
-            (evolve a b p q k).2 := by
-      have hc : a * ((evolve a b p q k).1
-            - consensus a b p q)
-          + b * ((evolve a b p q k).2
-            - consensus a b p q) = 0 := by
-        have hinv := evolve_invariant a b p q k
-        unfold consensus
-        grind
-      unfold varOf stepP stepQ factor
-      grind
+    have hstep := varOf_step (p := (evolve a b p q k).1) (q := (evolve a b p q k).2) hab
+    rw [evolve_consensus k] at hstep
     rw [hstep, ih, powR_succ]
     grind
 
@@ -374,6 +371,14 @@ theorem varOf_eq_zero {a b c p q : Rat}
   · intro h
     obtain ⟨h1, h2⟩ := h
     rw [h1, h2]; grind
+
+theorem consensus_variance_pos {a b p q : Rat}
+    (ha : 0 < a) (hb : 0 < b) (hpq : p ≠ q) :
+    0 < varOf a b (consensus a b p q) p q := by
+  refine lt_of_le_of_ne (varOf_nonneg ha.le hb.le) ?_
+  intro h
+  obtain ⟨hp, hq⟩ := (varOf_eq_zero ha hb).1 h.symm
+  exact hpq (hp.trans hq.symm)
 
 /-! ## Main: the step is mutual -/
 

@@ -15,11 +15,9 @@ At positive gains with `a + b < 2` the disagreement
 factor has absolute value below one, both estimates
 attain consensus within every declared tolerance, and
 exact finite-step arrival happens only from agreement
-or at the critical gain sum. A common declared drive
-added to both channels shifts consensus by exactly
-the drive, leaves disagreement evolution unchanged,
-and a unique drive attains any declared consensus
-target in one step. No added numbers: tolerances,
+or at the critical gain sum. If the gain sum is nonzero, a common drive
+shifts post-step weighted consensus by the drive and leaves disagreement
+unchanged. There is a unique drive for each weighted-consensus target. No added numbers: tolerances,
 targets, and drives are declared inputs.
 -/
 
@@ -30,9 +28,10 @@ public section
 theorem absR_powR (r : Rat) (t : Nat) :
     absR (powR r t) = powR (absR r) t := by
   induction t with
-  | zero => grind [powR, absR]
-  | succ k ih =>
-    rw [powR_succ, powR_succ, absR_mul, ih]
+  | zero =>
+    rw [powR_zero, powR_zero]
+    exact absR_of_nonneg (by grind)
+  | succ k ih => rw [powR_succ, powR_succ, absR_mul, ih]
 
 theorem factor_abs_lt_one {a b : Rat}
     (ha : 0 < a) (hb : 0 < b) (hstab : a + b < 2) :
@@ -73,11 +72,7 @@ theorem fst_abs_error {a b p q : Rat}
   grind
 
 theorem absR_neg (x : Rat) : absR (-x) = absR x := by
-  by_cases h : 0 ≤ x
-  · rw [absR_of_nonpos (by grind), absR_of_nonneg h]
-    grind
-  · rw [absR_of_nonneg (by grind),
-      absR_of_nonpos (by grind)]
+  exact abs_neg x
 
 theorem snd_abs_error {a b p q : Rat}
     (ha : 0 < a) (hb : 0 < b) (t : Nat) :
@@ -119,43 +114,12 @@ theorem consensus_tolerance {a b p q : Rat}
   obtain ⟨t, ht⟩ := powR_tendsto_zero
     (absR_nonneg _) hr
     (div_pos_of_pos_of_pos heps hD)
-  refine ⟨t, ?_, ?_⟩
-  · have hle := fst_abs_error (p := p) (q := q) ha hb t
-    have hpow : 0 ≤ powR (absR (factor a b)) t :=
-      powR_nonneg (absR_nonneg _) t
-    have hmul : powR (absR (factor a b)) t
-          * absR (p - q)
-        ≤ powR (absR (factor a b)) t
-          * (absR (p - q) + 1) := by
-      have h := Rat.mul_le_mul_of_nonneg_left
-        (show absR (p - q) ≤ absR (p - q) + 1 by grind)
-        hpow
-      grind
-    have hlt : powR (absR (factor a b)) t
-          * (absR (p - q) + 1) < eps := by
-      have h := (Rat.mul_lt_mul_right hD).mpr ht
-      have e : eps / (absR (p - q) + 1)
-          * (absR (p - q) + 1) = eps := by grind
-      grind
-    grind
-  · have hle := snd_abs_error (p := p) (q := q) ha hb t
-    have hpow : 0 ≤ powR (absR (factor a b)) t :=
-      powR_nonneg (absR_nonneg _) t
-    have hmul : powR (absR (factor a b)) t
-          * absR (p - q)
-        ≤ powR (absR (factor a b)) t
-          * (absR (p - q) + 1) := by
-      have h := Rat.mul_le_mul_of_nonneg_left
-        (show absR (p - q) ≤ absR (p - q) + 1 by grind)
-        hpow
-      grind
-    have hlt : powR (absR (factor a b)) t
-          * (absR (p - q) + 1) < eps := by
-      have h := (Rat.mul_lt_mul_right hD).mpr ht
-      have e : eps / (absR (p - q) + 1)
-          * (absR (p - q) + 1) = eps := by grind
-      grind
-    grind
+  have hpow := powR_nonneg (absR_nonneg (factor a b)) t
+  have hbound : powR (absR (factor a b)) t * absR (p - q) < eps := by
+    have hle := Rat.mul_le_mul_of_nonneg_left
+      (show absR (p - q) ≤ absR (p - q) + 1 by grind) hpow
+    exact hle.trans_lt ((Rat.lt_div_iff hD).1 ht)
+  exact ⟨t, (fst_abs_error ha hb t).trans_lt hbound, (snd_abs_error ha hb t).trans_lt hbound⟩
 
 theorem finite_arrival_iff {a b p q : Rat}
     (ha : 0 < a) (hb : 0 < b) (t : Nat) :

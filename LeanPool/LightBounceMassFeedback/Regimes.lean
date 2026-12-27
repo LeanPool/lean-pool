@@ -11,19 +11,12 @@ public import LeanPool.LightBounceMassFeedback.Attainment
 /-! # Gain regimes: critical, overshoot, unstable,
 one-way, and feedback off
 
-Candidate model only. Claims only what Lean proves.
-The gain sum `a + b` decides the regime, and every
-boundary is exact. Sum one is critical: consensus in
-a single step. Sum above one flips the sign of the
-disagreement every step. Sum two preserves the
-disagreement magnitude exactly while flipping it.
-Sum above two grows the disagreement strictly: the
-feedback is unstable and the channels drive each
-other apart. One gain at zero is one-way coupling:
-the silent channel never moves and the other relaxes
-to it exactly. Both gains at zero is feedback off:
-the pair is frozen and disagreement never resolves.
-No added numbers: gains and estimates are declared.
+At gain sum one, the estimates reach consensus in a single step.
+With distinct initial estimates, a sum above one reverses their order at the first step.
+Sum two preserves the disagreement magnitude, while sum above two increases it.
+When one gain is zero, its estimate is fixed. An active gain strictly between zero and two
+suffices for the moving estimate to approach the fixed one and stay within every
+positive tolerance. When both gains are zero, the initial pair is fixed.
 -/
 
 namespace LeanPool.LightBounceMassFeedback
@@ -36,7 +29,7 @@ theorem factor_eq_zero_iff {a b : Rat} :
   constructor <;> intro h <;> grind
 
 theorem critical_one_step {a b p q : Rat}
-    (_ha : 0 < a) (_hb : 0 < b) (hcrit : a + b = 1) :
+    (hcrit : a + b = 1) :
     evolve a b p q 1
       = (consensus a b p q, consensus a b p q) := by
   have hab : a + b ≠ 0 := by rw [hcrit]; grind
@@ -45,7 +38,7 @@ theorem critical_one_step {a b p q : Rat}
   have h1 := evolve_fst_closed (p := p) (q := q) hab 1
   have h2 := evolve_snd_closed (p := p) (q := q) hab 1
   rw [hf] at h1 h2
-  simp only [powR, Rat.zero_mul, Rat.mul_zero,
+  simp only [pow_one, powR, Rat.zero_mul, Rat.mul_zero,
     Rat.add_zero] at h1 h2
   exact Prod.ext h1 (by grind)
 
@@ -53,7 +46,7 @@ theorem overshoot_sign_flip {a b p q : Rat}
     (hover : 1 < a + b) (hpq : p < q) :
     (evolve a b p q 1).2 < (evolve a b p q 1).1 := by
   have hd := evolve_diff a b p q 1
-  simp only [powR, Rat.mul_one] at hd
+  simp only [powR, pow_one] at hd
   unfold factor at hd
   have hneg : (1 - a - b) * (p - q) > 0 := by
     have h1 : (0 : Rat) < a + b - 1 := by grind
@@ -66,7 +59,7 @@ theorem no_flip_below_critical {a b p q : Rat}
     (hbelow : a + b < 1) (hpq : p < q) :
     (evolve a b p q 1).1 < (evolve a b p q 1).2 := by
   have hd := evolve_diff a b p q 1
-  simp only [powR, Rat.mul_one] at hd
+  simp only [powR, pow_one] at hd
   unfold factor at hd
   have hneg : (1 - a - b) * (p - q) < 0 := by
     have h1 : (0 : Rat) < 1 - a - b := by grind
@@ -88,7 +81,7 @@ theorem boundary_two_preserves {a b p q : Rat}
     rw [absR_of_nonpos (by grind)]; grind
   rw [h1]
   induction t with
-  | zero => grind [powR]
+  | zero => simp [powR]
   | succ k ih => rw [powR_succ]; grind
 
 theorem unstable_grows {a b p q : Rat}
@@ -97,19 +90,13 @@ theorem unstable_grows {a b p q : Rat}
       < absR ((evolve a b p q 1).1
           - (evolve a b p q 1).2) := by
   have hd := evolve_diff a b p q 1
-  simp only [powR, Rat.mul_one] at hd
+  simp only [powR, pow_one] at hd
   rw [hd, absR_mul]
   have hf : 1 < absR (factor a b) := by
     unfold factor
     rw [absR_of_nonpos (by grind)]
     grind
-  have hpos : 0 < absR (p - q) := by
-    have h1 := absR_nonneg (p - q)
-    have h2 : absR (p - q) ≠ 0 := by
-      intro hc
-      rw [absR_eq_zero] at hc
-      exact hpq (by grind)
-    grind
+  have hpos : 0 < absR (p - q) := abs_pos.2 (sub_ne_zero.2 hpq)
   have h := (Rat.mul_lt_mul_right hpos).mpr hf
   grind
 
@@ -121,18 +108,8 @@ theorem unstable_variance_grows {a b p q : Rat}
           (evolve a b p q 1).1 (evolve a b p q 1).2 := by
   have hab : a + b ≠ 0 := by grind
   rw [varOf_evolve hab 1]
-  simp only [powR, Rat.mul_one]
-  have hvar : 0 < varOf a b (consensus a b p q) p q := by
-    have hnn := varOf_nonneg (by grind : (0:Rat) ≤ a)
-      (by grind : (0:Rat) ≤ b)
-      (c := consensus a b p q) (p := p) (q := q)
-    have hne : varOf a b (consensus a b p q) p q
-        ≠ 0 := by
-      intro hc
-      rw [varOf_eq_zero ha hb] at hc
-      obtain ⟨h1, h2⟩ := hc
-      exact hpq (by grind)
-    grind
+  simp only [powR, pow_one]
+  have hvar := consensus_variance_pos ha hb hpq
   have hf : 1 < factor a b * factor a b := by
     unfold factor
     have e : (1 - a - b) * (1 - a - b) - 1
@@ -159,7 +136,7 @@ theorem evolve_fst_of_a_zero (b p q : Rat) (t : Nat) :
     (evolve 0 b p q t).1
       = q + powR (1 - b) t * (p - q) := by
   induction t with
-  | zero => grind [evolve, powR]
+  | zero => simp [evolve_zero, powR_zero]
   | succ k ih =>
     rw [evolve_succ]
     simp only []
@@ -182,7 +159,7 @@ theorem evolve_snd_of_b_zero (a p q : Rat) (t : Nat) :
     (evolve a 0 p q t).2
       = p + powR (1 - a) t * (q - p) := by
   induction t with
-  | zero => grind [evolve, powR]
+  | zero => simp [evolve_zero, powR_zero]
   | succ k ih =>
     rw [evolve_succ]
     simp only []
@@ -282,7 +259,7 @@ theorem critical_and_unstable_regimes
             < varOf a b (consensus a b p q)
                 (evolve a b p q 1).1
                 (evolve a b p q 1).2) := by
-  refine ⟨fun h => critical_one_step ha hb h,
+  refine ⟨fun h => critical_one_step h,
     fun h hpq => overshoot_sign_flip h hpq,
     fun h hpq => no_flip_below_critical h hpq,
     fun h t => boundary_two_preserves h t,
