@@ -41,7 +41,7 @@ sources:
     authors: ["Joseph Bolle"]
     id: "https://github.com/malahydeal/lean-pool"
     type: "software"
-    relationship: "uses"
+    relationship: "other"
     note: >-
       Sharp reflection, attenuation filter, and effective
       reflection imported and reused for the light bounce,
