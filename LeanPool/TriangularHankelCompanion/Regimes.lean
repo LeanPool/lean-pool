@@ -6,29 +6,17 @@ Authors: Joe Bolle, Kai
 
 module
 
-public import LeanPool.TriangularHankelCompanion.Hankel
+public import LeanPool.TriangularHankelCompanion.Perturbation
+import Mathlib.Tactic.Ring
 
-/-! # Regimes, attainment, sharp bounds, and identifiability
+/-! # Sign regimes, bounds, and identifiability
 
-Original finite-core companion by Joe Bolle with Kai (AI assistant),
-directed by Joe Bolle, licensed Apache-2.0. Companion to the original
-proposal by Fierthraix (LeanPool issue #1543; Fierthraix/triangular-
-resistor-hankel, OpenAI Codex for Fierthraix): no code copied, the original
-Hankel determinant theorem for triangular resistor grids is not reproved or
-claimed, and Fierthraix is credited as original proposer.  Joe Bolle and Kai
-author this companion only.
-
-This module is where the regimes are attained, not merely described.
-Explicit grids realize positive, zero, and negative `2 x 2` determinants;
-the decayed determinant after one row of evolution obeys the sharp bound `1
-/ 4` with equality at `r * s = 1 / 2`; moments and currents are monotone in
-series resistance and in shunt conductance; the moment sequence depends only
-on the product `r * s`, so genuinely different grids share every moment and
-every Hankel determinant while their currents differ; and an injected
-boundary mode `t * 2 ^ n` breaks the vanishing of the `3 x 3` determinant by
-the exact amount `t * (r * s) * (1 - r * s) * (1 - r * s)`, attaining both
-signs.  Signed parameters are the formal extension of the model and are
-flagged as such wherever they appear. -/
+For `0 ≤ r*s ≤ 1`, every positive-offset order-two determinant is at most
+`1 / 4`. Equality is attained at offset one when `r*s = 1 / 2`. The
+moment sequence from `(1, 0)` depends only on the product `r*s`, while the
+second coordinate distinguishes some pairs with equal product. At offset
+zero under `0 < r*s < 1`, the order-three determinant of the sequence
+with added mode `t * 2 ^ n` has the sign of `t`. -/
 
 namespace LeanPool.TriangularHankelCompanion
 
@@ -51,11 +39,11 @@ theorem nat_cast_succ (n : Nat) :
 /-! ## Attainment of the three sign regimes -/
 
 /-- Main result 7.  All three sign regimes of the `2 x 2` Hankel determinant are
-attained by explicit grids, with exact values: `(r, s) = (1, 1 / 2)` gives
+attained by explicit parameter pairs, with exact values: `(r, s) = (1, 1 / 2)` gives
 `1 / 2` at offset zero and stays positive; `(0, 1)` gives `0` at every
 offset; `(1, -1)`, in the signed extension, gives `-1` and stays negative.
 The `3 x 3` determinant vanishes for all three.  No regime is only a limit
-of grids. -/
+of parameter pairs. -/
 theorem attainment_three_regimes :
     (hankel2 (moments 1 (1 / 2)) 0 = 1 / 2
       ∧ ∀ n : Nat, 0 < hankel2 (moments 1 (1 / 2)) n)
@@ -81,7 +69,7 @@ theorem attainment_three_regimes :
       (hankel3_eq_zero 0 1 1 0 n).2,
       (hankel3_eq_zero 1 (-1) 1 0 n).2⟩
 
-/-- Every rational value is attained as an initial determinant: the grid `(r, s)
+/-- Every rational value is attained as an initial determinant: the transfer `(r, s)
 = (v, 1)` has initial determinant exactly `v`.  The determinant map is
 surjective onto `Rat`, so no value is excluded a priori. -/
 theorem hankel2_zero_surjective (v : Rat) :
@@ -89,7 +77,7 @@ theorem hankel2_zero_surjective (v : Rat) :
   rw [hankel2_moments_zero]
   grind
 
-/-- Every nonnegative value is attained inside the physical quadrant: `(r, s) =
+/-- Every nonnegative value is attained inside the nonnegative quadrant: `(r, s) =
 (v, 1)` with `v ≥ 0`. -/
 theorem hankel2_zero_surjective_physical {v : Rat}
     (hv : 0 ≤ v) :
@@ -98,14 +86,14 @@ theorem hankel2_zero_surjective_physical {v : Rat}
 
 /-! ## The sharp quarter bound -/
 
-/-- The determinant after one row of evolution is `(r * s) * (1 - r * s)`, the
+/-- The determinant after one step of evolution is `(r * s) * (1 - r * s)`, the
 product whose maximum is the quarter bound. -/
 theorem hankel2_one (r s : Rat) :
     hankel2 (moments r s) 1 = (r * s) * (1 - r * s) := by
   rw [hankel2_moments_formula]
   grind
 
-/-- Main result 8.  Sharp bound: in the closed physical regime `0 ≤ r * s ≤ 1`,
+/-- Main result 8.  Sharp bound: in the closed range `0 ≤ r * s ≤ 1`,
 the determinant at every offset from one row on is at most `1 / 4`; equality
 is attained at `(r, s) = (1, 1 / 2)` at offset one; and no smaller constant
 works.  The initial determinant is exempt, and must be: at `r * s = 1` it
@@ -143,9 +131,8 @@ theorem sharp_quarter_bound {r s : Rat}
   · rw [hankel2_moments_zero]
     grind
 
-/-- Equality case of the quarter bound at offset one: within the physical
-regime, determinant `1 / 4` at offset one holds exactly at the critical
-product `r * s = 1 / 2`. -/
+/-- Equality case of the quarter bound at offset one: the determinant `1 / 4` at offset one
+holds exactly at the critical product `r * s = 1 / 2`. -/
 theorem quarter_equality_iff {r s : Rat}
     (_h0 : 0 ≤ r * s) (_h1 : r * s ≤ 1) :
     hankel2 (moments r s) 1 = 1 / 4 ↔ r * s = 1 / 2 := by
@@ -163,7 +150,7 @@ theorem quarter_equality_iff {r s : Rat}
 /-- The evolved determinant is not monotone in the product `r * s`: it rises to
 `1 / 4` at `r * s = 1 / 2` and falls to `0` at `r * s = 1`.  Any claim that
 larger coupling always means larger determinant is falsified by these two
-attained grids. -/
+attained parameter pairs. -/
 theorem hankel2_one_not_monotone_in_product :
     hankel2 (moments 1 1) 1 < hankel2 (moments 1 (1 / 2)) 1
       ∧ hankel2 (moments 1 1) 1 = 0 := by
@@ -172,9 +159,9 @@ theorem hankel2_one_not_monotone_in_product :
 
 /-! ## Monotonicity in the parameters -/
 
-/-- State monotonicity in series resistance: with `0 ≤ r ≤ r'`, `s ≥ 0`, and
-nonnegative initial state, both boundary coordinates of the `r'` grid
-dominate those of the `r` grid at every row count, by induction on rows. -/
+/-- State monotonicity in first coupling: with `0 ≤ r ≤ r'`, `s ≥ 0`, and
+nonnegative initial state, both boundary coordinates of the `r'` transfer
+dominate those of the `r` transfer at every row count, by induction on rows. -/
 theorem stateFrom_monotone_in_resistance {r r' s a b : Rat}
     (hr : 0 ≤ r) (hle : r ≤ r') (hs : 0 ≤ s)
     (ha : 0 ≤ a) (hb : 0 ≤ b) :
@@ -201,9 +188,9 @@ theorem stateFrom_monotone_in_resistance {r r' s a b : Rat}
       have hnn := stateFrom_nonneg hr hs ha hb (n + 1)
       refine ⟨by grind, by grind, hnn.1, hnn.2⟩
 
-/-- Main result 10.  Monotonicity in resistance: raising the series resistance
-(shunt fixed, physical regime) never lowers any moment or any current, and
-the current at the first row rises strictly and exactly with `r`, so the
+/-- Main result 10.  Monotonicity in first coupling: raising the first coupling
+in the nonnegative quadrant at fixed `s` never lowers any moment or any second coordinate, and
+the second coordinate at the first row rises strictly and exactly with `r`, so the
 monotonicity is attained as strict where it can be. -/
 theorem moments_monotone_in_resistance {r r' s : Rat}
     (hr : 0 ≤ r) (hle : r ≤ r') (hs : 0 ≤ s) (n : Nat) :
@@ -214,7 +201,7 @@ theorem moments_monotone_in_resistance {r r' s : Rat}
     hr hle hs (by grind) (by grind) n
   exact ⟨h.1, h.2.1, current_one r s, current_one r' s⟩
 
-/-- State monotonicity in shunt conductance, the dual statement with the
+/-- State monotonicity in second coupling, the dual statement with the
 channels exchanged. -/
 theorem stateFrom_monotone_in_conductance {r s s' a b : Rat}
     (hs : 0 ≤ s) (hle : s ≤ s') (hr : 0 ≤ r)
@@ -242,7 +229,7 @@ theorem stateFrom_monotone_in_conductance {r s s' a b : Rat}
       have hnn := stateFrom_nonneg hr hs ha hb (n + 1)
       refine ⟨by grind, by grind, hnn.1, hnn.2⟩
 
-/-- Monotonicity in conductance for the unit grid. -/
+/-- Monotonicity in second coupling for the transfer from `(1, 0)`. -/
 theorem moments_monotone_in_conductance {r s s' : Rat}
     (hs : 0 ≤ s) (hle : s ≤ s') (hr : 0 ≤ r) (n : Nat) :
     moments r s n ≤ moments r s' n
@@ -252,7 +239,7 @@ theorem moments_monotone_in_conductance {r s s' : Rat}
   exact ⟨h.1, h.2.1⟩
 
 /-- Determinant monotonicity at offset zero: the initial determinant `r * s` is
-monotone in each parameter in the physical regime, in contrast to the
+monotone in each parameter in the specified parameter range, in contrast to the
 evolved determinant, which is not monotone in the product. -/
 theorem hankel2_zero_monotone {r r' s : Rat}
     (_hr : 0 ≤ r) (hle : r ≤ r') (hs : 0 ≤ s) :
@@ -262,28 +249,24 @@ theorem hankel2_zero_monotone {r r' s : Rat}
 
 /-! ## Non-identifiability: only the product is seen -/
 
-/-- Same product, same moments: if `r * s = r' * s'` the two unit grids have
+/-- Same product, same moments: if `r * s = r' * s'` the two transfer from `(1, 0)`s have
 identical moment sequences.  Proof by two-step induction through the shared
 recurrence and shared initial moments `1, 1`. -/
 theorem moments_eq_of_product_eq {r s r' s' : Rat}
     (h : r * s = r' * s') :
     ∀ n : Nat, moments r s n = moments r' s' n := by
-  have hpair : ∀ n : Nat, moments r s n = moments r' s' n
-      ∧ moments r s (n + 1) = moments r' s' (n + 1) := by
-    intro n
-    induction n with
-    | zero =>
-        refine ⟨?_, ?_⟩
-        · rw [moments_zero, moments_zero]
-        · rw [moments_one, moments_one]
-    | succ k ih =>
-        refine ⟨ih.2, ?_⟩
-        have hrec1 := moments_recurrence r s k
-        have hrec2 := moments_recurrence r' s' k
-        have e1 : k + 2 = k + 1 + 1 := by grind
-        rw [e1]
-        grind
-  exact fun n => (hpair n).1
+  let recurrence := transferRecurrence (1 - r * s)
+  have hleft : recurrence.IsSolution (moments r s) :=
+    (transferRecurrence_isSolution _ _).mpr (moments_recurrence r s)
+  have hright : recurrence.IsSolution (moments r' s') :=
+    (transferRecurrence_isSolution _ _).mpr (by simpa only [h] using moments_recurrence r' s')
+  have heq := (recurrence.eq_iff_eqOn_range_order _ _ hleft hright).mpr (by
+    intro n hn
+    have hn' : n < 2 := Finset.mem_range.mp hn
+    obtain rfl | rfl : n = 0 ∨ n = 1 := by omega
+    · rw [moments_zero, moments_zero]
+    · rw [moments_one, moments_one])
+  exact fun n => congrFun heq n
 
 /-- Swapped parameters give identical moments, the special case `r * s = s * r`
 of product invariance. -/
@@ -291,10 +274,10 @@ theorem moments_swap (r s : Rat) (n : Nat) :
     moments r s n = moments s r n :=
   moments_eq_of_product_eq (by grind) n
 
-/-- Main result 11.  Non-identifiability: the grids `(r, s) = (2, 3)` and `(3,
+/-- Main result 11.  Non-identifiability: the parameter pairs `(r, s) = (2, 3)` and `(3,
 2)` have identical moment sequences and therefore identical `2 x 2` and `3 x
-3` Hankel determinants at every offset, yet they are different grids: their
-currents already differ at the first row (`2` against `3`).  No Hankel data
+3` Hankel determinants at every offset, yet they are different parameter pairs: their
+second coordinates already differ at the first row (`2` against `3`).  No Hankel data
 of the moment sequence, finite or infinite, can distinguish them. -/
 theorem swap_nonidentifiability :
     (∀ n : Nat, moments 2 3 n = moments 3 2 n)
@@ -317,9 +300,9 @@ theorem swap_nonidentifiability :
   · rw [current_one, current_one]
     grind
 
-/-- A third grid with the same moments: `(1, 6)` shares the product `6` with
+/-- A third transfer with the same moments: `(1, 6)` shares the product `6` with
 `(2, 3)` and `(3, 2)`, so the non-identifiability fiber contains at least
-three explicit grids with three different first currents. -/
+three explicit parameter pairs with three different first second coordinates. -/
 theorem product_fiber_three_grids :
     (∀ n : Nat, moments 1 6 n = moments 2 3 n)
       ∧ current 1 6 1 = 1 ∧ current 2 3 1 = 2
@@ -328,7 +311,7 @@ theorem product_fiber_three_grids :
     current_one 1 6, current_one 2 3, current_one 3 2⟩
 
 /-- What the moments do identify is exactly the product: the initial determinant
-recovers `r * s`, and grids with different products have different second
+recovers `r * s`, and parameter pairs with different products have different second
 moments. -/
 theorem product_identified_by_moments {r s r' s' : Rat}
     (h : ∀ n : Nat, moments r s n = moments r' s' n) :
@@ -340,12 +323,12 @@ theorem product_identified_by_moments {r s r' s' : Rat}
 /-! ## Injected boundary mode and the 3 x 3 determinant -/
 
 /-- Moment sequence with an injected boundary mode of amplitude `t` and ratio
-`2`: the specified grid plus a third channel.  This is the minimal extension
+`2`: the specified transfer plus a third channel.  This is the minimal extension
 that can break the vanishing of the `3 x 3` determinant. -/
 @[expose] def perturbedMoments (r s t : Rat) (n : Nat) : Rat :=
   moments r s n + t * 2 ^ n
 
-/-- With no injection the perturbed sequence is the grid sequence itself. -/
+/-- With no injection the perturbed sequence is the transfer sequence itself. -/
 theorem perturbedMoments_zero_amplitude (r s : Rat)
     (n : Nat) :
     perturbedMoments r s 0 n = moments r s n := by
@@ -358,21 +341,15 @@ coupling product, and squared distance from criticality. -/
 theorem hankel3_perturbed_zero (r s t : Rat) :
     hankel3 (perturbedMoments r s t) 0
       = t * (r * s) * ((1 - r * s) * (1 - r * s)) := by
-  rw [hankel3_apply]
-  have hm0 := moments_zero r s
-  have hm1 := moments_one r s
-  have hm2 := moments_two r s
-  have hm3 := moments_three r s
-  have hm4 := moments_four r s
-  unfold perturbedMoments
-  grind
+  rw [show perturbedMoments r s t = (fun k => moments r s k + t * 2 ^ k) from rfl,
+    hankel3_add_geometric
+      ((transferRecurrence_isSolution _ _).mpr (moments_recurrence r s)),
+    hankel2_moments_zero, transferRecurrence_charPoly_eval]
+  ring
 
-/-- Main result 13.  The injected mode attains both signs of the `3 x 3`
-determinant and zero: the exact formula holds for all parameters; in the
-physical regime `0 < r * s < 1` the sign of the determinant is the sign of
-the amplitude `t`; and at `(r, s) = (1, 1/2)` amplitudes `1, 0, -1` attain
-`1 / 8, 0, -1 / 8`.  The unperturbed grid's vanishing is therefore sharp: it
-is destroyed by any nonzero third channel, in either direction. -/
+/-- At offset zero the `t * 2 ^ n` injection gives the stated determinant.
+When `0 < r * s < 1`, its sign is the sign of `t`. At `(r, s) = (1, 1/2)`,
+amplitudes `1, 0, -1` give `1 / 8, 0, -1 / 8`. -/
 theorem perturbed_hankel3_formula_sign (r s t : Rat) :
     hankel3 (perturbedMoments r s t) 0
         = t * (r * s) * ((1 - r * s) * (1 - r * s))
@@ -407,7 +384,7 @@ theorem perturbed_hankel3_formula_sign (r s t : Rat) :
 
 /-- At criticality `r * s = 1` even the injected mode cannot move the `3 x 3`
 determinant at offset zero: the squared factor `(1 - r * s) * (1 - r * s)`
-kills it. Critical grids are blind to this channel at the first window. -/
+kills it. Critical parameter pairs are blind to this channel at the first window. -/
 theorem hankel3_perturbed_critical {r s t : Rat}
     (h : r * s = 1) :
     hankel3 (perturbedMoments r s t) 0 = 0 := by
@@ -423,12 +400,11 @@ theorem hankel3_perturbed_no_coupling {r s t : Rat}
   rw [hankel3_perturbed_zero, h]
   grind
 
-/-! ## Growth bounds tying moments to the triangular array -/
+/-! ## Growth bounds -/
 
-/-- Lower growth bound: in the physical regime the moment after `n + 1` rows is
-at least `1` plus the node count of the `n`-row triangle times `r * s`.  The
-triangular geometry is visible in the moment growth, and the bound is
-attained at `n = 1` and `n = 2`. -/
+/-- Lower growth bound: in the specified parameter range the moment after `n + 1` rows is at
+least `1` plus the row-length sum of the `n`-row triangle times `r * s`. The bound is attained
+at `n = 1` and `n = 2`. -/
 theorem moments_lower_bound_nodes {r s : Rat}
     (hr : 0 ≤ r) (hs : 0 ≤ s) :
     ∀ n : Nat, 1 + (nodes n : Rat) * (r * s)
@@ -456,7 +432,7 @@ theorem moments_lower_bound_nodes {r s : Rat}
       rw [hcast2]
       grind
 
-/-- Current-to-moment comparison: in the physical regime the current after `n`
+/-- Comparison of coordinates: in the specified parameter range the second coordinate after `n`
 rows is at most `n * r` times the moment, cross-multiplied.  The boundary
 ratio is therefore controlled by the row count. -/
 theorem current_le_linear_mul_moments {r s : Rat}

@@ -8,26 +8,12 @@ module
 
 public import LeanPool.TriangularHankelCompanion.Grid
 
-/-! # Hankel determinants of the generated moment sequence
+/-! # Hankel determinants of the transfer
 
-Original finite-core companion by Joe Bolle with Kai (AI assistant),
-directed by Joe Bolle, licensed Apache-2.0. Companion to the original
-proposal by Fierthraix (LeanPool issue #1543; Fierthraix/triangular-
-resistor-hankel, OpenAI Codex for Fierthraix): no code copied, the original
-Hankel determinant theorem for triangular resistor grids is not reproved or
-claimed, and Fierthraix is credited as original proposer.  Joe Bolle and Kai
-author this companion only.
-
-The determinants studied are those of the moment sequence the specified row-
-by-row grid generates.  The mechanism is the moment recurrence proved in
-`Grid`: a sequence obeying `m (n+2) = 2 * m (n+1) - q * m n` has `2 x 2`
-Hankel determinant evolving by the exact factor `q` per added row, and
-vanishing `3 x 3` Hankel determinant at every offset, because two boundary
-channels span only a two-dimensional space of moment windows.  For the grid,
-`q = 1 - r * s` and the initial determinant is computed from the initial
-state, giving a closed form, a complete sign classification, and sharp decay
-in the physical regime.  General-recurrence lemmas are stated only as the
-induction step for the generated sequence. -/
+For a sequence satisfying `m (n+2) = 2*m (n+1) - q*m n`, the order-two
+Hankel determinant evolves by the factor `q` and the order-three
+determinant vanishes. For the transfer, `q = 1 - r*s`. The initial
+state sets the determinant's amplitude and sign. -/
 
 namespace LeanPool.TriangularHankelCompanion
 
@@ -35,7 +21,7 @@ public section
 
 /-! ## Evolution under the moment recurrence -/
 
-/-- Evolution step: if three consecutive moment windows obey the grid recurrence
+/-- Evolution step: if three consecutive moment windows obey the transfer recurrence
 with factor `q`, the `2 x 2` Hankel determinant multiplies by exactly `q`
 when one row is added.  This is the determinant's equation of motion, not a
 static identity. -/
@@ -52,7 +38,7 @@ theorem hankel2_evolution_step {m : Nat → Rat} {q : Rat}
 
 /-- Closed form from evolution: a recurrence sequence's determinant at offset
 `n` is its initial determinant times `q ^ n`, by induction on the number of
-added rows. -/
+steps. -/
 theorem hankel2_closed_form_of_recurrence {m : Nat → Rat}
     {q : Rat}
     (hrec : ∀ n : Nat,
@@ -66,7 +52,7 @@ theorem hankel2_closed_form_of_recurrence {m : Nat → Rat}
       rw [hstep, ih, hpow]
       grind
 
-/-- Vanishing step: three consecutive windows obeying the grid recurrence force
+/-- Vanishing step: three consecutive windows obeying the transfer recurrence force
 the `3 x 3` Hankel determinant to vanish, since the third row of the block
 is a combination of the first two. -/
 theorem hankel3_eq_zero_of_recurrence {m : Nat → Rat}
@@ -78,11 +64,11 @@ theorem hankel3_eq_zero_of_recurrence {m : Nat → Rat}
   rw [hankel3_apply, h1, h2, h3]
   grind
 
-/-! ## Initial determinants of the grid -/
+/-! ## Initial determinants of the transfer -/
 
 /-- Initial `2 x 2` determinant from a general initial state `(a, b)`: `s * (r *
 a * a - s * b * b)`.  The sign is decided by the competition between the
-series channel `r * a * a` and the shunt channel `s * b * b`. -/
+first term `r * a * a` and the second term `s * b * b`. -/
 theorem hankel2_momentsFrom_zero (r s a b : Rat) :
     hankel2 (momentsFrom r s a b) 0
       = s * (r * (a * a) - s * (b * b)) := by
@@ -102,8 +88,8 @@ theorem hankel2_momentsFrom_zero (r s a b : Rat) :
   rw [h0, h1, h2]
   grind
 
-/-- Initial `2 x 2` determinant of the unit grid is exactly `r * s`, the product
-of series resistance and shunt conductance. -/
+/-- Initial `2 x 2` determinant of the transfer from `(1, 0)` is exactly `r * s`, the product
+of first coupling and second coupling. -/
 theorem hankel2_moments_zero (r s : Rat) :
     hankel2 (moments r s) 0 = r * s := by
   have h := hankel2_momentsFrom_zero r s 1 0
@@ -111,7 +97,7 @@ theorem hankel2_moments_zero (r s : Rat) :
       = hankel2 (momentsFrom r s 1 0) 0 from rfl, h]
   grind
 
-/-- Main result 2.  Evolution law for the grid's Hankel determinant: adding one
+/-- Main result 2.  Evolution law for the transfer's Hankel determinant: adding one
 row multiplies the `2 x 2` determinant by exactly `1 - r * s`.  The
 determinant is therefore a dynamical quantity with a proved per-row
 multiplier, decaying, persisting, or alternating according to the regime of
@@ -125,16 +111,16 @@ theorem hankel2_evolution (r s a b : Rat) (n : Nat) :
   rw [e1, e2] at h2
   exact hankel2_evolution_step (moment_recurrence r s a b n) h2
 
-/-- Evolution law for the unit grid. -/
+/-- Evolution law for the transfer from `(1, 0)`. -/
 theorem hankel2_moments_evolution (r s : Rat) (n : Nat) :
     hankel2 (moments r s) (n + 1)
       = (1 - r * s) * hankel2 (moments r s) n :=
   hankel2_evolution r s 1 0 n
 
-/-- Main result 3.  Closed form of the grid's `2 x 2` Hankel determinant at
+/-- Main result 3.  Closed form of the transfer's `2 x 2` Hankel determinant at
 every row offset: `s * (r * a * a - s * b * b) * (1 - r * s) ^ n` from
 initial state `(a, b)`, and in particular `(r * s) * (1 - r * s) ^ n` for
-the unit grid, stated here in the general form with the unit case as the
+the transfer from `(1, 0)`, stated here in the general form with the unit case as the
 second component.  Proved by induction on rows through the evolution law. -/
 theorem hankel2_formula (r s a b : Rat) (n : Nat) :
     hankel2 (momentsFrom r s a b) n
@@ -153,15 +139,15 @@ theorem hankel2_formula (r s a b : Rat) (n : Nat) :
     rw [hankel2_moments_zero] at h
     exact h
 
-/-- Unit-grid closed form, extracted for direct use. -/
+/-- Unit-transfer closed form, extracted for direct use. -/
 theorem hankel2_moments_formula (r s : Rat) (n : Nat) :
     hankel2 (moments r s) n = (r * s) * (1 - r * s) ^ n :=
   (hankel2_formula r s 1 0 n).2
 
 /-- Main result 4.  The `3 x 3` Hankel determinant of the generated moment
-sequence vanishes at every offset and for every initial state: two boundary
+sequence vanishes at every offset and for every initial state: two state
 channels cannot fill a three-dimensional Hankel block.  Zero is attained by
-every grid in the model, and any measured nonzero `3 x 3` determinant
+every transfer in the model, and any measured nonzero `3 x 3` determinant
 falsifies the two-channel model outright. -/
 theorem hankel3_eq_zero (r s a b : Rat) (n : Nat) :
     hankel3 (momentsFrom r s a b) n = 0
@@ -190,8 +176,8 @@ theorem hankel3_eq_zero (r s a b : Rat) (n : Nat) :
 
 /-! ## Sign classification -/
 
-/-- Main result 5.  Positivity in the physical regime: if `0 < r * s < 1` then
-the unit grid's `2 x 2` Hankel determinant is strictly positive at every row
+/-- Main result 5.  Positivity in the specified parameter range: if `0 < r * s < 1` then
+the transfer from `(1, 0)`'s `2 x 2` Hankel determinant is strictly positive at every row
 offset. The positive regime is attained and persists under adding rows; it
 is not a boundary limit. -/
 theorem hankel2_pos_of_physical {r s : Rat}
@@ -200,7 +186,7 @@ theorem hankel2_pos_of_physical {r s : Rat}
   rw [hankel2_moments_formula]
   exact Rat.mul_pos hpos (pow_pos (by grind) n)
 
-/-- Nonnegativity in the closed physical regime `0 ≤ r * s ≤ 1`, including both
+/-- Nonnegativity in the closed range `0 ≤ r*s ≤ 1` `0 ≤ r * s ≤ 1`, including both
 endpoints. -/
 theorem hankel2_nonneg_of_physical {r s : Rat}
     (h0 : 0 ≤ r * s) (h1 : r * s ≤ 1) (n : Nat) :
@@ -208,9 +194,9 @@ theorem hankel2_nonneg_of_physical {r s : Rat}
   rw [hankel2_moments_formula]
   exact Rat.mul_nonneg h0 (pow_nonneg (by grind) n)
 
-/-- Main result 6.  Complete vanishing classification: the unit grid's
+/-- Main result 6.  Complete vanishing classification: the transfer from `(1, 0)`'s
 determinant at offset `n` is zero exactly when `r = 0`, or `s = 0`, or the
-grid sits at the critical product `r * s = 1` with at least one row of
+transfer sits at the critical product `r * s = 1` with at least one row of
 evolution.  No other parameter choice attains zero. -/
 theorem hankel2_eq_zero_iff (r s : Rat) (n : Nat) :
     hankel2 (moments r s) n = 0
@@ -255,7 +241,7 @@ theorem hankel2_critical {r s : Rat} (h : r * s = 1)
     rw [h1]
     grind
 
-/-- With series resistance zero the current never starts: it is zero at every
+/-- With first coupling zero the second coordinate never starts: it is zero at every
 row. -/
 theorem current_eq_zero_of_r_eq_zero (s : Rat) :
     ∀ n : Nat, current 0 s n = 0
@@ -266,7 +252,7 @@ theorem current_eq_zero_of_r_eq_zero (s : Rat) :
       grind
 
 /-- With no coupling (`r = 0` or `s = 0`) the moment sequence is constant `1`
-and every determinant vanishes: the degenerate grid is an attained endpoint
+and every determinant vanishes: the degenerate transfer is an attained endpoint
 of the model. -/
 theorem moments_const_of_no_coupling {r s : Rat}
     (h : r = 0 ∨ s = 0) (n : Nat) :
@@ -288,8 +274,8 @@ theorem moments_const_of_no_coupling {r s : Rat}
 
 /-- Negative regime: if `r * s < 0` (signed extension of the model, one channel
 reversed) the determinant is strictly negative at every offset.  Together
-with the physical and critical cases this exhausts the sign regimes of the
-unit grid below the alternating range. -/
+with the positive-product and critical cases this exhausts the sign regimes of the
+transfer from `(1, 0)` below the alternating range. -/
 theorem hankel2_neg_of_negative_product {r s : Rat}
     (h : r * s < 0) (n : Nat) :
     hankel2 (moments r s) n < 0 := by
@@ -319,8 +305,8 @@ theorem hankel2_alternating {r s : Rat} (h : 1 < r * s)
 
 /-! ## Decay, bounds, and comparison across rows -/
 
-/-- In the closed physical regime the determinant is antitone in grid size: each
-added row shrinks it (or keeps it), by the evolution factor in `[0, 1]`. -/
+/-- In the closed range `0 ≤ r*s ≤ 1` the determinant is antitone in step index: each
+step shrinks it (or keeps it), by the evolution factor in `[0, 1]`. -/
 theorem hankel2_antitone_of_physical {r s : Rat}
     (h0 : 0 ≤ r * s) (h1 : r * s ≤ 1) (n : Nat) :
     hankel2 (moments r s) (n + 1)
@@ -331,7 +317,7 @@ theorem hankel2_antitone_of_physical {r s : Rat}
   have h := Rat.mul_le_mul_of_nonneg_right hle hnn
   grind
 
-/-- Two-sided bound in the closed physical regime: the determinant lies between
+/-- Two-sided bound in the closed range `0 ≤ r*s ≤ 1`: the determinant lies between
 `0` and its initial value `r * s` at every offset. -/
 theorem hankel2_le_initial_of_physical {r s : Rat}
     (h0 : 0 ≤ r * s) (h1 : r * s ≤ 1) (n : Nat) :
@@ -344,7 +330,7 @@ theorem hankel2_le_initial_of_physical {r s : Rat}
   have h := Rat.mul_le_mul_of_nonneg_left hpow h0
   grind
 
-/-- Strict decay in the open physical regime: for `0 < r * s < 1` each added row
+/-- Strict decay in the range `0 < r*s < 1`: for `0 < r * s < 1` each step
 strictly shrinks the positive determinant. -/
 theorem hankel2_strict_decay {r s : Rat}
     (hpos : 0 < r * s) (hlt : r * s < 1) (n : Nat) :
@@ -379,7 +365,7 @@ theorem hankel2_ratio_identifies_product {r s : Rat}
 
 /-- Determinant of a shifted window: the determinant at offset `n + k` is the
 determinant at offset `n` times the evolution factor to the `k`, so windows
-deep inside a large grid are determined by shallow ones. -/
+deep inside a large transfer are determined by shallow ones. -/
 theorem hankel2_shift_formula (r s : Rat) (n k : Nat) :
     hankel2 (moments r s) (n + k)
       = hankel2 (moments r s) n * (1 - r * s) ^ k := by
@@ -398,8 +384,8 @@ theorem hankel2_shift_formula (r s : Rat) (n k : Nat) :
       grind
 
 /-- General-initial-state sign criterion: the initial determinant is positive
-exactly when the series channel dominates, `s * (r * a * a - s * b * b) >
-0`, and this sign then evolves by the same factor as the unit grid. -/
+exactly when the first term dominates, `s * (r * a * a - s * b * b) >
+0`, and this sign then evolves by the same factor as the transfer from `(1, 0)`. -/
 theorem hankel2From_sign_evolution (r s a b : Rat)
     (n : Nat) :
     hankel2 (momentsFrom r s a b) n
@@ -421,10 +407,10 @@ theorem hankel2From_balance_example (n : Nat) :
     hankel2 (momentsFrom 1 1 1 1) n = 0 :=
   hankel2From_zero_of_balance (by grind) n
 
-/-- Explicit shunt-dominated state attaining a negative initial determinant with
+/-- Explicit second-coordinate dominated state attaining a negative initial determinant with
 positive parameters: `r = s = 1`, `a = 0`, `b = 1` gives initial determinant
 `-1`.  Negative determinants therefore occur inside the physical parameter
-quadrant once the initial state is allowed to vary, a regime the unit grid
+quadrant once the initial state is allowed to vary, a regime the transfer from `(1, 0)`
 does not see. -/
 theorem hankel2From_negative_example :
     hankel2 (momentsFrom 1 1 0 1) 0 = -1 := by
@@ -432,7 +418,7 @@ theorem hankel2From_negative_example :
   grind
 
 /-- Explicit series-dominated state attaining a positive initial determinant
-larger than the unit grid's: `r = s = 1`, `a = 2`, `b = 0` gives `4`. -/
+larger than the transfer from `(1, 0)`'s: `r = s = 1`, `a = 2`, `b = 0` gives `4`. -/
 theorem hankel2From_positive_example :
     hankel2 (momentsFrom 1 1 2 0) 0 = 4 := by
   rw [hankel2_momentsFrom_zero]
