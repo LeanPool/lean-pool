@@ -17,7 +17,7 @@ public import LeanPool.AgcDarkGalaxy.SurfaceBrightness
 # AGC 322753 rational brightness cuts and two-aperture identifiability
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/ca226f8e02dce51b76197bd74c0cf7b129d83eee/LeanPool/AgcDarkGalaxy
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle, Kai
 Status: verified
 Main declarations: `LeanPool.AgcDarkGalaxy.two_apertures_identify`,
   `LeanPool.AgcDarkGalaxy.projected_threshold_iff`,
