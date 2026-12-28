@@ -13,17 +13,17 @@ public import LeanPool.PreparedMeanField.Energy
 
 Candidate only. Claims only what is proved below.
 
-The rate `t` has exact regimes, read off the deviation
-scale `1 - t`. Inside `0 < t < 2` the second moment
-contracts; at `t = 1` the uniform profile is reached in
-one step; at `t = 2` the profile reflects through its
-mean with period two and invariant second moment and
-coupling; at `t = 0` nothing moves; outside `[0, 2]` the
-second moment grows geometrically and uniformity is
-never approached. Fixed points are exactly the uniform
-profiles, at every nonzero rate. Tolerance attainment
-inside the contraction regime is proved with an exact
-Bernoulli bound, not asserted from a limit.
+The rate `t` has exact regimes from the deviation scale `1 - t`.
+For a nonuniform initial profile the second moment strictly decreases
+at each update for `0 < t < 2` until the profile is uniform. At `t = 1`
+the profile reaches the uniform mean in one step. At `t = 2` the
+profile reflects through its mean and repeats after two steps, with
+invariant second moment and coupling. At `t = 0` every profile is fixed.
+Outside `[0, 2]` a nonuniform initial profile has geometrically growing
+second moment, bounded below by its positive initial moment. At any
+nonzero rate the fixed points are exactly the uniform profiles.
+For `0 < t ≤ 1` an exact Bernoulli bound gives a finite iterate whose
+second moment is below any positive rational tolerance.
 -/
 
 namespace LeanPool.PreparedMeanField
@@ -146,10 +146,8 @@ theorem fixed_point_iff (t : Rat) (xs : List Rat) :
       rw [hmap]
       exact List.map_id xs
 
-/-- Main 14: tolerance attainment. Inside the
-contraction regime the second moment falls below every
-positive tolerance after finitely many steps, with the
-exact scale formula retained. -/
+/-- Main 14: For `0 < t ≤ 1`, the second moment falls below every positive
+rational tolerance after finitely many steps, with the exact scale formula retained. -/
 theorem contraction_tolerance {t : Rat} (h0 : 0 < t)
     (h1 : t ≤ 1) (xs : List Rat) {eps : Rat} (heps : 0 < eps) :
     ∃ n : Nat,
@@ -361,10 +359,9 @@ theorem reflection_t_two (kappa : Rat) (xs : List Rat)
     intro x _
     grind
 
-/-- Main 17: expansion obstruction. Outside the closed
-rate interval the second moment of a nonuniform profile
-strictly grows at every step and never falls to or below
-its initial value: uniformity is not approached. -/
+/-- Main 17: Outside the closed rate interval, the second moment of a
+nonuniform profile grows strictly at each step and stays at least its
+positive initial value. -/
 theorem expansion_obstruction {t : Rat}
     (ht : t < 0 ∨ 2 < t) (xs : List Rat)
     (hm2 : 0 < mfMoment 2 (mfMean xs) xs) (n : Nat) :

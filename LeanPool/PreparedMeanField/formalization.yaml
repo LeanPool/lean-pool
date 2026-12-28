@@ -110,9 +110,9 @@ status:
     - declaration: "LeanPool.PreparedMeanField.coupling_scaling"
       file: "LeanPool/PreparedMeanField/Energy.lean"
       informal: >-
-        Bond-energy scaling identity holds at either coupling sign. Its
-        nonincrease clause assumes nonnegative coupling, rate greater than
-        zero and at most one, and at least one step.
+        The bond energy after n steps equals its initial value times the
+        squared deviation scale. It is no greater than its initial value
+        when the coupling is nonnegative, 0 < t ≤ 1, and n ≥ 1.
     - declaration: "LeanPool.PreparedMeanField.symmetric_threshold"
       file: "LeanPool/PreparedMeanField/Energy.lean"
       informal: >-
@@ -121,18 +121,19 @@ status:
     - declaration: "LeanPool.PreparedMeanField.convex_dissipation"
       file: "LeanPool/PreparedMeanField/Energy.lean"
       informal: >-
-        For symmetric profiles with vanishing third and fifth deviation moments
-        and squared deviation scale below one, local energy relative to the
-        initial profile is nonincreasing at nonnegative curvature at the mean,
-        and strictly decreases under positive curvature and nonuniformity.
+        When the third and fifth deviation moments vanish, the squared deviation
+        scale is below one, and curvature at the mean is nonnegative, the
+        local energy of the iterate is at most its initial value. The inequality is strict when the curvature and the
+        initial second deviation moment are both positive.
     - declaration: "LeanPool.PreparedMeanField.spinodal_antidissipation"
       file: "LeanPool/PreparedMeanField/Energy.lean"
       informal: >-
-        For symmetric profiles with vanishing third and fifth deviation moments
-        and squared deviation scale below one, the displayed fourth- and
-        sixth-moment bound is sufficient for local energy, relative to the
-        initial profile, to increase. This is a local-energy claim, not a
-        total chain-energy claim.
+        For profiles with zero third and fifth deviation moments (the formal
+        symmetry condition) and squared deviation scale below one, the local
+        energy of the iterate exceeds its initial value if 2*C4*M4 + 3*C6*M6 < -C2*M2.
+        Here Mk is the initial kth deviation moment about the mean,
+        C2 and C4 are the local energy coefficients at that mean, and C6
+        is the constant sixth coefficient.
     - declaration: "LeanPool.PreparedMeanField.witness_361_antidissipates"
       file: "LeanPool/PreparedMeanField/Energy.lean"
       informal: >-
@@ -147,28 +148,32 @@ status:
     - declaration: "LeanPool.PreparedMeanField.contraction_tolerance"
       file: "LeanPool/PreparedMeanField/Regimes.lean"
       informal: >-
-        For rates greater than zero and at most one, the second moment falls
-        below every positive rational tolerance in finitely many steps.
+        For 0 < t ≤ 1 and any positive rational tolerance, some finite
+        iterate has second deviation moment below the tolerance. Its moment
+        equals the initial second deviation moment times the squared
+        deviation scale.
     - declaration: "LeanPool.PreparedMeanField.finite_arrival_t_one"
       file: "LeanPool/PreparedMeanField/Regimes.lean"
       informal: >-
-        At unit rate, from step one onward the profile is uniform, local and
-        chain energies equal the uniform baseline, and the coupling and second
-        moment vanish.
+        For t = 1 and n ≥ 1, every site equals the initial mean. Local
+        energy equals the uniform baseline, the profile length times the
+        compensated site energy at that mean. The coupling energy and the
+        second deviation moment are zero.
     - declaration: "LeanPool.PreparedMeanField.reflection_t_two"
       file: "LeanPool/PreparedMeanField/Regimes.lean"
       informal: "rate two reflection period two moment coupling invariant"
     - declaration: "LeanPool.PreparedMeanField.expansion_obstruction"
       file: "LeanPool/PreparedMeanField/Regimes.lean"
       informal: >-
-        For nonuniform initial profiles, rates outside the closed interval
-        from zero to two make the second moment grow and never approach
-        uniform. Uniform profiles are fixed.
+        If the initial second deviation moment is positive and either
+        t < 0 or 2 < t, the second moment stays at least its initial value
+        and strictly grows at each step. Uniform profiles are fixed.
     - declaration: "LeanPool.PreparedMeanField.admissible_regimes"
       file: "LeanPool/PreparedMeanField/Regimes.lean"
       informal: >-
-        Squared-scale trichotomy, with the strict one-step second-moment
-        comparisons restricted to nonuniform initial profiles.
+        For positive initial second deviation moment, the squared-scale
+        trichotomy gives strict one-step decrease when 0 < t < 2, equality
+        at t = 0 and t = 2, and strict one-step increase when t < 0 or 2 < t.
     - declaration: "LeanPool.PreparedMeanField.falsification_criteria"
       file: "LeanPool/PreparedMeanField/Falsification.lean"
       informal: "kill criteria exact contrapositives"
