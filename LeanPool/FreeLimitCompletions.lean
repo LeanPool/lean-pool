@@ -35,8 +35,17 @@ functor between categories with these limits and colimits which preserves them.
   (`IsFreeCompletion.exists_equivalence`).
 * In particular `A` has a free completion under all small limits and colimits
   (`exists_free_bicompletion`).
-* Every sketch on a small category, with a small set of cones and cocones of types in `D`, has a
-  universal model with small sets of arrows (`exists_isUniversalModel_of_small`).
+* If the shapes of `D` are indexed in `Type (w + 1)`, every sketch on a `w`-small category, with
+  `w`-small families of cones and cocones of types in `D`, has a universal model
+  (`exists_isUniversalModel_of_small`).
+* If `D` is `w`-small, every sketch on an essentially `w`-small category has a `w`-small universal
+  model, for the target categories in a pair of universes fixed in advance
+  (`exists_isUniversalFor_of_isSmall`).
+
+In the first three statements the shapes are `w`-small, the completion or the model has its objects
+in `Type (w + 1)` and its homs in universe `w`, and the universal property is stated for the target
+categories in these two universes. The index of the shapes of `D` is in an arbitrary universe in the
+theorem on free completions, and in `Type (w + 1)` in the theorem on sketches.
 
 For colimits alone, the free completion is the closure of `A` in the category of the presheaves.
 There is no such direct description when limits and colimits are both present, and the proof is
