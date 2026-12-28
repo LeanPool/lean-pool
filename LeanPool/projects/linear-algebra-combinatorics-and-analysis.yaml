@@ -261,7 +261,6 @@ tags:
 - elementary-matrices
 - whitehead-lemma
 - euler
-- partitions
 msc:
 - 15A18
 - 15A15
@@ -276,5 +275,3 @@ msc:
 - 46L10
 - 28A25
 - 06D05
-- 05A17
-- 11P81
