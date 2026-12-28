@@ -22,13 +22,15 @@ source:
   announcement_date: '2026-12-15'
 license: MIT
 status: verified
-provenance: mix
+provenance: AI
 provenance_evidence: >-
-  The classification is provisional pending confirmation of Lean proof authorship.
-  Christian Rolando directed the research and verified the statements. The preprint credits
-  the Gemini-family Antigravity assistant with Lean formalization assistance, including
-  singular-word classification and Euclidean reduction. The division of Lean proof writing
-  remains unconfirmed.
+  The pinned upstream formalization metadata names Christian Rolando as the sole author and
+  maintainer and records AI-assisted research and formalization with OpenAI ChatGPT and Codex.
+  The preprint credits the Gemini-family Antigravity assistant with Lean formalization
+  assistance, including singular-word classification and Euclidean reduction, and credits
+  ChatGPT and Codex with exploration and technical audits. No source or author statement
+  establishes substantial human Lean proof writing, so the card records the AI category
+  supported by the available provenance evidence.
 main_declarations:
   - SturmianEnergy.theorem_T1
   - SturmianEnergy.theorem_T3
