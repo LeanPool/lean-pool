@@ -219,7 +219,8 @@ theorem IsBipartiteWith.exists_isMatching_isVertexCover (h : G.IsBipartiteWith s
   obtain ⟨g, hginj, hgadj⟩ := (Fintype.all_card_le_filter_rel_iff_exists_injective
     (fun (y : {y : t // y ∈ nbr r S}) (x : {x : s // x ∈ S}) ↦ r x.val y.val)).1 (hall_nbr r hSmax)
   obtain ⟨f, hfinj, hfadj⟩ := (Fintype.all_card_le_filter_rel_iff_exists_injective
-    (fun (x : {x : s // x ∉ S}) (y : {y : t // y ∉ nbr r S}) ↦ r x.val y.val)).1 (hall_compl r hSmax)
+    (fun (x : {x : s // x ∉ S}) (y : {y : t // y ∉ nbr r S}) ↦ r x.val y.val)).1
+    (hall_compl r hSmax)
   -- the two matchings, as one family of edges `s(a i, b i)` with `a i ∈ s` and `b i ∈ t`
   let a : {y : t // y ∈ nbr r S} ⊕ {x : s // x ∉ S} → V :=
     Sum.elim (fun y ↦ ((g y).val : V)) (fun x ↦ (x.val : V))
