@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -13,7 +13,7 @@ public import LeanPool.PreparedMeanField.Submission
 # Prepared mean-field dynamics: exact moment energy law, spinodal anti-dissipation
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/ed9a18b7cbaefd9d8ae07074ed999a09b79ac0bc/LeanPool/PreparedMeanField
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.PreparedMeanField.mean_field_profile`,
   `LeanPool.PreparedMeanField.pair_reduction`, `LeanPool.PreparedMeanField.iterate_closed_form`,
