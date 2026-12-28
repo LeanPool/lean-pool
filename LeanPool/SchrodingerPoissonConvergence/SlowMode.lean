@@ -18,9 +18,11 @@ namespace C19SchrodingerPoisson
 open Complex
 noncomputable section
 
+/-- One-step defect of a scalar mode relative to the root `z`. -/
 def frequencyDifference (z : ℂ) (u : ℕ → ℂ) (n : ℕ) : ℂ :=
   u (n + 1) - z * u n
 
+/-- Scalar centered recurrence with temporal roots `z`, `w` and driving source `f`. -/
 def DrivenMode (z w : ℂ) (u f : ℕ → ℂ) : Prop :=
   ∀ n, u (n + 2) = (z + w) * u (n + 1) - u n + f n
 

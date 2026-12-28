@@ -23,10 +23,15 @@ noncomputable section
     force remainders. The weighted estimates concern one spatial profile. -/
 structure StandingSpatialSamples (delta C freq : ℝ) (A : Profile CubicSite) (V : CubicSite → ℝ)
   where
+  /-- Scaled native stencil on the sampled matter profile. -/
   scaledMatter : Profile CubicSite
+  /-- Scaled native stencil on the sampled regulator–matter product. -/
   scaledProduct : Profile CubicSite
+  /-- Scaled native stencil on the sampled regulator profile. -/
   scaledRegulator : Profile CubicSite
+  /-- Sampled continuum Laplacian of the matter comparison profile. -/
   continuumMatter : Profile CubicSite
+  /-- Sampled continuum Laplacian of the regulator comparison profile. -/
   continuumRegulator : Profile CubicSite
   matterStencil : ∀ i, stencil infiniteC19 A i = (delta : ℂ) ^ 4 * scaledMatter i
   productStencil : ∀ i, stencil infiniteC19 (fun j => V j * A j) i = (delta : ℂ) ^ 4 *

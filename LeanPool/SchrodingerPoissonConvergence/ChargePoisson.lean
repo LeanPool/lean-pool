@@ -19,6 +19,7 @@ open LeanDirac Stage1Native.SharedAction
 open LeanGauge.Matter (cross)
 noncomputable section
 
+/-- Regulator reference formed by adding the charge Green response to the vacuum level. -/
 def chargePotential (s : Finset CubicSite) (p : ℕ → Profile CubicSite) (z : ℂ)
     (n : ℕ) (i : CubicSite) : ℝ :=
   19 + finiteSourcePotential s (carrierDensity p z n) i

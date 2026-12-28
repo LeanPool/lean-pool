@@ -21,9 +21,11 @@ open LeanDirac C19Core.CoarseGraining Stage1Native.SharedAction
 open LeanGauge.Matter (cross)
 noncomputable section
 
+/-- Weighted oriented phase pairing on a directed exterior-area bond. -/
 def areaCurrent (a : Profile CubicSite) (i : CubicSite) (d : LeanDirac.C19Neighbor) : ℝ :=
   (2 * LeanDirac.c19Weight d / 361) * cross (a i) (a (infiniteC19.neighbor i d))
 
+/-- Unnormalized matter charge on the time link between layers `n` and `n + 1`. -/
 def linkCharge (p : ℕ → Profile CubicSite) (n : ℕ) (i : CubicSite) : ℝ :=
   cross (p n i) (p (n + 1) i)
 
@@ -172,6 +174,7 @@ theorem live_weak_charge_step (h : ℝ) (p0 c0 p1 c1 : Profile CubicSite)
   have hv := congrArg (fun r : ℝ => (h ^ 2 / 2) * r) (weighted_current_sum s a ha test)
   linear_combination hv
 
+/-- Matter link charge summed over the finite propagation support. -/
 def totalLinkCharge (s0 s1 : Finset CubicSite) (p : ℕ → Profile CubicSite) (n : ℕ) : ℝ :=
   ∑ i ∈ matterSupport s0 s1 n, linkCharge p n i
 
@@ -209,9 +212,11 @@ theorem live_total_link_charge (h : ℝ) {p0 p1 : Profile CubicSite}
     rw [hsum (n + 1) Finset.subset_union_right,
       sub_eq_zero.mp hw, ← hsum n Finset.subset_union_left, ih]
 
+/-- Deviation of two successive matter samples from a single carrier rotation. -/
 def carrierMismatch (p : ℕ → Profile CubicSite) (z : ℂ) (n : ℕ) (i : CubicSite) : ℂ :=
   p (n + 1) i - z * p n i
 
+/-- Link charge divided by the imaginary part of the carrier step. -/
 def carrierDensity (p : ℕ → Profile CubicSite) (z : ℂ) (n : ℕ) (i : CubicSite) : ℝ :=
   linkCharge p n i / z.im
 

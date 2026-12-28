@@ -28,6 +28,7 @@ theorem stencil_im (g : C19Lattice Site) (a : Profile Site) (i : Site) :
     (stencil g a i).im = spring g (fun j => (a j).im) i := by
   simp [spectralRulerForce, spring, Complex.real_smul, Complex.mul_im, Finset.mul_sum, mul_assoc]
 
+/-- Complex Laplacian built from the real and imaginary Hessian traces. -/
 def lapTrace (realHessian imagHessian : Hessian) : ℂ :=
   ⟨C19Core.CoarseGraining.trace realHessian, C19Core.CoarseGraining.trace imagHessian⟩
 

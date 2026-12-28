@@ -23,17 +23,23 @@ variable {Site : Type}
 /-- The real and imaginary parts of a sampled profile have their own Hessians
 and fourth-order spatial remainder bounds. -/
 structure SpatialSample (g : C19Lattice Site) (eps : ℝ) (A : Profile Site) where
+  /-- Hessian samples for the real part of the comparison envelope. -/
   realHessian : Site → Hessian
+  /-- Hessian samples for the imaginary part of the comparison envelope. -/
   imagHessian : Site → Hessian
+  /-- Uniform directional Taylor remainder bound for the real envelope component. -/
   realError : ℝ
+  /-- Uniform directional Taylor remainder bound for the imaginary envelope component. -/
   imagError : ℝ
   reTaylor : SpatialTaylor g eps realError (fun j => (A j).re) realHessian
   imTaylor : SpatialTaylor g eps imagError (fun j => (A j).im) imagHessian
 
+/-- Complex Laplacian obtained by tracing the two sampled Hessians. -/
 def SpatialSample.lap {g : C19Lattice Site} {eps : ℝ} {A : Profile Site}
     (s : SpatialSample g eps A) (i : Site) : ℂ :=
   lapTrace (s.realHessian i) (s.imagHessian i)
 
+/-- Aggregate C19 stencil error from the two component remainders. -/
 def SpatialSample.error {g : C19Lattice Site} {eps : ℝ} {A : Profile Site}
     (s : SpatialSample g eps A) : ℝ :=
   24 * (s.realError + s.imagError)

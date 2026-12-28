@@ -20,14 +20,18 @@ noncomputable section
 
 variable {Site : Type}
 
+/-- A complex scalar component indexed by lattice sites. -/
 abbrev Profile (Site : Type) := Site → ℂ
 
+/-- Native polarized field layer associated with the two scalar profiles. -/
 def layer (p c : Profile Site) : VectorLayer Site :=
   polarizedLayer p c 0
 
+/-- Matter acceleration restricted to the polarized native field sector. -/
 def psiForce (g : C19Lattice Site) (p c : Profile Site) (i : Site) : ℂ :=
   polarizedPsiForce g p c 0 i
 
+/-- Regulator acceleration restricted to the polarized native field sector. -/
 def chiForce (g : C19Lattice Site) (p c : Profile Site) (i : Site) : ℂ :=
   polarizedChiForce g p c 0 i
 
@@ -80,9 +84,11 @@ theorem chiForce_explicit (g : C19Lattice Site) (p c : Profile Site) (i : Site) 
   have hproduct : c * p = fun j => c j * p j := rfl
   simp [chiForce, polarizedChiForce, hproduct, stencil]
 
+/-- Matter profile obtained by multiplying the envelope by the weak-field scale. -/
 def matter (e : ℝ) (A : Profile Site) : Profile Site :=
   fun i => (e : ℂ) * A i
 
+/-- Regulator profile obtained by adding a scaled real deviation to the vacuum level. -/
 def regulator (e : ℝ) (V : Site → ℝ) : Profile Site :=
   fun i => ((19 + e * V i : ℝ) : ℂ)
 

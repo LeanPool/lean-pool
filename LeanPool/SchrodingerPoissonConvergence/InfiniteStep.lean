@@ -21,6 +21,7 @@ open Stage1Native.SharedAction
 open scoped ComplexConjugate
 noncomputable section
 
+/-- Embedding of the two scalar profiles in the native three-component fields. -/
 def infiniteState (p c : Profile CubicSite) : Field :=
   ⟨fun i => ![0, p i, 0], fun i => ![c i, 0, 0]⟩
 

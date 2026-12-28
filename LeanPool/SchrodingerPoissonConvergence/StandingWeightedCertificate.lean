@@ -149,7 +149,7 @@ theorem standing_samples_of_weighted_profile (A V : MacroPoint → ℝ) (freq C 
         (by nlinarith only [mul_nonneg hC (Real.sqrt_nonneg (slowSquaredEnvelope m i)),
           mul_nonneg hDp (Real.sqrt_nonneg (slowSquaredEnvelope m i)),
           mul_nonneg hDc (Real.sqrt_nonneg (slowSquaredEnvelope m i))])
-  refine ⟨standing_samples_of_continuum t E freq ht ht₁ hE A V H.matterSmooth H.regulatorSmooth
+  refine ⟨standingSamplesOfContinuum t E freq ht ht₁ hE A V H.matterSmooth H.regulatorSmooth
     H.matterEq H.regulatorEq ?_ ?_ (fun i => (hMain i).1) (fun i => (hMain i).2)⟩
   · intro i n s hs
     have h := H.fourthMatter (samplePoint m i) n s ((abs_le.mpr hs).trans hm₁)

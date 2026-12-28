@@ -20,6 +20,7 @@ open Filter Set Finset C19Core.CoarseGraining
 open scoped Topology ContDiff
 noncomputable section
 
+/-- Uniform bound on a radial profile times a polynomial in its radius. -/
 def RadialWeight (F : ℝ → ℝ) (p : ℕ) (C : ℝ) : Prop :=
   ∀ s ≥ 0, |F s| * (1 + Real.sqrt s) ^ p ≤ C
 

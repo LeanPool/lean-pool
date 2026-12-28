@@ -20,8 +20,10 @@ open Finset C19Core.CoarseGraining
 open scoped ContDiff
 noncomputable section
 
+/-- Squared Euclidean radius of a continuum comparison point. -/
 def radiusSq (x : MacroPoint) : ℝ := ∑ j, (x j) ^ 2
 
+/-- Cartesian profile defined by evaluating a function of squared radius. -/
 def radialCartesian (U : ℝ → ℝ) (x : MacroPoint) : ℝ := U (radiusSq x)
 
 theorem radius_sq_nonnegative (x : MacroPoint) : 0 ≤ radiusSq x :=
@@ -34,8 +36,10 @@ theorem radial_cartesian_smooth (U : ℝ → ℝ)
   have hR : ContDiff ℝ ∞ radiusSq := by unfold radiusSq; fun_prop
   exact (hU _ (radius_sq_nonnegative x)).comp x hR.contDiffAt
 
+/-- First derivative of squared radius along a straight line. -/
 def lineSlope (x v : MacroPoint) (t : ℝ) : ℝ := 2*∑ j, (x j + t * v j) * v j
 
+/-- Constant second derivative of squared radius along a straight line. -/
 def lineCurvature (v : MacroPoint) : ℝ := 2 * radiusSq v
 
 private theorem line_slope_deriv (x v : MacroPoint) (s : ℝ) :

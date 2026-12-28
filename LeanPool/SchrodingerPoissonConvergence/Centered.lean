@@ -20,13 +20,16 @@ noncomputable section
 
 variable {Site : Type}
 
+/-- Unit matter carrier with the trace and frequency of the native rest update. -/
 structure Carrier (h : ℝ) (z : ℂ) (mu : ℝ) : Prop where
   unit : ‖z‖ = 1
   trace : z + star z = 2 - (h : ℂ) ^ 2 * 361
   skew : z - star z = (h : ℂ) * (-2 * I * (mu : ℂ))
 
+/-- Magnitude of the rest carrier's centered phase rate. -/
 def carrierFrequency (h : ℝ) : ℝ := Real.sqrt (centeredPhaseRateSq h 361)
 
+/-- One native step of the negative-frequency rest carrier used for demodulation. -/
 def carrierStep (h : ℝ) : ℂ := star (harmonicPhaseStep h 361)
 
 theorem carrier_exact (h : ℝ) (hst : 0 ≤ centeredPhaseRateSq h 361) :

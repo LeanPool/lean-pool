@@ -19,8 +19,10 @@ open Finset Filter Stage1Native.SharedAction
 open scoped Topology
 noncomputable section
 
+/-- Sum of the absolute integer coordinates of a lattice site. -/
 def latticeTaxicab (i : CubicSite) : ℝ := ∑ j : Fin 3, ((i j).natAbs : ℝ)
 
+/-- Continuum position of an integer site at the given mesh spacing. -/
 def samplePoint (mesh : ℝ) (i : CubicSite) : Fin 3 → ℝ := fun j => mesh * (i j : ℝ)
 
 theorem latticeTaxicab_nonneg (i : CubicSite) : 0 ≤ latticeTaxicab i :=

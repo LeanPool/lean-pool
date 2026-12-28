@@ -20,6 +20,7 @@ open LeanDirac C19Core.CoarseGraining Complex
 noncomputable section
 variable {Site : Type}
 
+/-- Sitewise multiplication of a profile by a single complex number. -/
 def phaseScale (z : ℂ) (p : Profile Site) : Profile Site := fun i => z * p i
 
 theorem area_phase_covariant (g : C19Lattice Site) (z : ℂ) (p c : Profile Site) (i : Site) :

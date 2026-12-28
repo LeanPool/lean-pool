@@ -19,11 +19,14 @@ namespace C19SchrodingerPoisson
 open Complex Finset LeanDirac C19Core.CoarseGraining Stage1Native.SharedAction Set
 noncomputable section
 
+/-- Sum of the absolute continuum coordinates used in the spatial weights. -/
 def macroTaxicab (x : MacroPoint) : ℝ := ∑ j, |x j|
 
+/-- Trace of the continuum Hessian at one comparison point. -/
 def continuumLap (f : MacroPoint → ℝ) (x : MacroPoint) : ℝ :=
   C19Core.CoarseGraining.trace (macroHessian f x)
 
+/-- Complex-valued embedding of a real continuum profile sampled at each site. -/
 def realSample (mesh : ℝ) (f : MacroPoint → ℝ) : Profile CubicSite :=
   fun i => (f (samplePoint mesh i) : ℂ)
 
@@ -223,7 +226,7 @@ theorem poisson_real_to_complex (L A : ℝ) (h : 12 * L - 19 * A ^ 2 = 0) :
     the stencil fields of the existing reference-defect certificate.
     The remaining inputs are the higher native force bounds on those
     very samples. -/
-def standing_samples_of_continuum (t K freq : ℝ) (ht : 0 < t) (ht₁ : t ≤ 1) (hK : 0 ≤ K)
+def standingSamplesOfContinuum (t K freq : ℝ) (ht : 0 < t) (ht₁ : t ≤ 1) (hK : 0 ≤ K)
     (F V : MacroPoint → ℝ) (hF : ContDiff ℝ 4 F) (hV : ContDiff ℝ 4 V)
     (hSch : ∀ x, 12 * continuumLap F x - 38 * V x * F x + 38 * freq * F x = 0)
     (hPoi : ∀ x, 12 * continuumLap V x - 19 * (F x) ^ 2 = 0)

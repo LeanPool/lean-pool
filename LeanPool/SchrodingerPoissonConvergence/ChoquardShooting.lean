@@ -28,6 +28,7 @@ open Set Filter Metric
 open scoped Topology
 noncomputable section
 
+/-- Radius, matter, its logarithmic rate, potential, and its logarithmic rate. -/
 abbrev ChoquardState := ℝ × ℝ × ℝ × ℝ × ℝ
 
 /-- State derivative in logarithmic radius `t = log r`. -/

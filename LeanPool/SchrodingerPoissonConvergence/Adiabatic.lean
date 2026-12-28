@@ -18,6 +18,7 @@ namespace C19SchrodingerPoisson
 open Complex C19Core.CoarseGraining MeasureTheory Filter
 noncomputable section
 
+/-- Total variation of the first `n` increments of a complex forcing history. -/
 def inputVariation (f : ℕ → ℂ) (n : ℕ) : ℝ :=
   ∑ j ∈ Finset.range n, ‖f (j + 1) - f j‖
 

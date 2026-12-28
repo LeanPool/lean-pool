@@ -18,14 +18,18 @@ namespace C19SchrodingerPoisson
 open LeanDirac C19Core.CoarseGraining Stage1Native.SharedAction
 noncomputable section
 
+/-- Discrete-time history of the polarized matter and regulator profiles. -/
 abbrev History := ℕ → Profile CubicSite × Profile CubicSite
 
+/-- Unnormalized second time difference centered at layer `n + 1`. -/
 def centerDifference (p : ℕ → ℂ) (n : ℕ) : ℂ :=
   p (n + 2) - 2 * p (n + 1) + p n
 
+/-- Linear matter force on the uniform vacuum regulator. -/
 def matterFree (p : Profile CubicSite) (i : CubicSite) : ℂ :=
   stencil infiniteC19 p i - 361 * p i
 
+/-- Regulator force after subtracting its bare spatial stencil. -/
 def regulatorSource (p c : Profile CubicSite) (i : CubicSite) : ℂ :=
   chiForce infiniteC19 p c i - stencil infiniteC19 c i
 
@@ -113,22 +117,27 @@ theorem regulator_source_correction_bound (p c : Profile CubicSite) (i : CubicSi
   change _ ≤ e ^ 3 * (P ^ 2 * C + (19 + C) * W + P * D / 361)
   linarith only [hh, ha, hlocal, hradial, harea]
 
+/-- Difference between the native matter force and its vacuum linear part. -/
 def matterSource (p c : Profile CubicSite) (i : CubicSite) : ℂ :=
   psiForce infiniteC19 p c i - matterFree p i
 
+/-- Residual of a candidate history in the exact centered matter row. -/
 def matterStepDefect (h : ℝ) (p : History) (n : ℕ) (i : CubicSite) : ℂ :=
   centerDifference (fun j => (p j).1 i) n -
     (h : ℂ) ^ 2 * psiForce infiniteC19 (p (n + 1)).1 (p (n + 1)).2 i
 
+/-- Residual of a candidate history in the exact centered regulator row. -/
 def regulatorStepDefect (h : ℝ) (p : History) (n : ℕ) (i : CubicSite) : ℂ :=
   centerDifference (fun j => (p j).2 i) n -
     (h : ℂ) ^ 2 * chiForce infiniteC19 (p (n + 1)).1 (p (n + 1)).2 i
 
+/-- Matter source difference and comparison defect in the error recurrence. -/
 def matterErrorInput (h : ℝ) (live ref : History) (n : ℕ) (i : CubicSite) : ℂ :=
   (h : ℂ) ^ 2 * (matterSource (live (n + 1)).1 (live (n + 1)).2 i -
     matterSource (ref (n + 1)).1 (ref (n + 1)).2 i) -
     matterStepDefect h ref n i
 
+/-- Regulator source difference and comparison defect in the error recurrence. -/
 def regulatorErrorInput (h : ℝ) (live ref : History) (n : ℕ) (i : CubicSite) : ℂ :=
   (h : ℂ) ^ 2 * (regulatorSource (live (n + 1)).1 (live (n + 1)).2 i -
     regulatorSource (ref (n + 1)).1 (ref (n + 1)).2 i) -

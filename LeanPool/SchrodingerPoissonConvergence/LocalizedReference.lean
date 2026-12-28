@@ -49,8 +49,10 @@ end SpatialBound
 def pointCarrier (a : ℝ) (z : ℂ) (n : ℕ) (i : CubicSite) : ℂ :=
   if i = 0 then (a : ℂ) * z ^ n else 0
 
+/-- Reference density supported at the lattice origin with total weight `a ^ 2`. -/
 def pointSource (a : ℝ) (i : CubicSite) : ℝ := if i = 0 then a ^ 2 else 0
 
+/-- Carrier history paired with the static Green response to the origin density. -/
 def pointCarrierReference (a : ℝ) (z : ℂ) : History :=
   poissonReferenceHistory {0} (pointCarrier a z) (fun _ => pointSource a)
 

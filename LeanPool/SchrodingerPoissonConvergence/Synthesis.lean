@@ -19,12 +19,15 @@ open Complex MeasureTheory Filter Stage1Native.SharedAction
 open LeanDirac C19Core.CoarseGraining
 noncomputable section
 
+/-- Cubic lattice character at the scaled momentum `eps • k`. -/
 def fourierPhase (eps : ℝ) (i : CubicSite) (k : Momentum) : ℂ :=
   cubicLatticeCharacter (eps • k) i
 
+/-- Lebesgue measure restricted to the resolved momentum cube. -/
 def spectrumMeasure (eps : ℝ) : Measure Momentum :=
   volume.restrict (frequencyCube eps)
 
+/-- Inverse Fourier superposition of the supplied amplitude on the frequency cube. -/
 def synthesize (eps : ℝ) (f : Momentum → ℂ) (i : CubicSite) : ℂ :=
   ∫ k, fourierPhase eps i k * f k ∂spectrumMeasure eps
 

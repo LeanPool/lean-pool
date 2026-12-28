@@ -19,6 +19,7 @@ namespace C19SchrodingerPoisson
 open Complex LeanDirac C19Core.CoarseGraining Stage1Native.SharedAction
 noncomputable section
 
+/-- Real part of the scalar Hermitian pairing. -/
 def realPair (a b : ℂ) : ℝ := (star a * b).re
 
 theorem realPair_comm (a b : ℂ) : realPair a b = realPair b a := by
@@ -56,14 +57,17 @@ theorem abs_realPair_le (a b : ℂ) : |realPair a b| ≤ ‖a‖ * ‖b‖ := by
   unfold realPair
   exact (Complex.abs_re_le_norm _).trans_eq (by rw [norm_mul, norm_star])
 
+/-- Forward profile difference on one directed C19 bond. -/
 def edgeDifference {S : Type} (g : C19Lattice S) (p : Profile S) (i : S)
     (d : LeanDirac.C19Neighbor) : ℂ :=
   p (g.neighbor i d) - p i
 
+/-- Weighted real pairing of two profile differences on all bonds from a site. -/
 def bondPair {S : Type} (g : C19Lattice S) (p q : Profile S) (i : S) : ℝ :=
   ∑ d : LeanDirac.C19Neighbor, LeanDirac.c19Weight d *
     realPair (edgeDifference g p i d) (edgeDifference g q i d)
 
+/-- Boundary term in summation by parts using the endpoint sum on one bond. -/
 def pairFlux {S : Type} (g : C19Lattice S) (p q : Profile S) (i : S)
     (d : LeanDirac.C19Neighbor) : ℝ :=
   LeanDirac.c19Weight d * realPair (p i + p (g.neighbor i d)) (edgeDifference g q i d)
@@ -128,6 +132,7 @@ private theorem bond_pair_increment {S : Type} (g : C19Lattice S)
   simp [edgeDifference, realPair, Complex.mul_re, Complex.mul_im]
   ring
 
+/-- Three-layer test profile adjusted by the carrier and its conjugate. -/
 def rotatingTest {S : Type} (z : ℂ) (old now next : Profile S) : Profile S :=
   fun i => next i - old i + (star z - z) * now i
 
@@ -164,6 +169,7 @@ theorem aligned_midpoint_error_norm (h mu : ℝ) (hh : 0 ≤ h) (z a b c F : ℂ
       div_le_div_of_nonneg_right (norm_add_le _ _) (by norm_num)
     _ = _ := by rw [norm_mul, hgap]; ring
 
+/-- Carrier-adjusted kinetic energy plus spatial pairing across one time link. -/
 def linkEnergy {S : Type} (g : C19Lattice S) (h : ℝ) (z : ℂ)
     (old now : Profile S) (i : S) : ℝ :=
   normSq (now i - z * old i) / h ^ 2 + bondPair g old now i
@@ -266,6 +272,7 @@ theorem rotating_test_centered_alignment (h : ℝ) (hh : 0 ≤ h)
     _ ≤ ‖(z - 1) * right‖ + ‖(star z - 1) * left‖ := norm_sub_le _ _
     _ = _ := by rw [norm_mul, norm_mul, hnorm, hstar, mul_add]
 
+/-- Carrier-adjusted link energy for a Fourier component with stiffness `K`. -/
 def modalLinkEnergy (h : ℝ) (z : ℂ) (K : ℝ) (a b : ℂ) : ℝ :=
   normSq (b - z * a) / h ^ 2 + K * realPair a b
 

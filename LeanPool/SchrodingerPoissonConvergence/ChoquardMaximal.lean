@@ -22,8 +22,11 @@ noncomputable section
 
 /-- An actual solution on an open interval containing its starting time. -/
 structure ChoquardShotInterval (x : ChoquardState) (t₀ : ℝ) where
+  /-- Lower endpoint of the open logarithmic-time interval. -/
   left : ℝ
+  /-- Upper endpoint of the open logarithmic-time interval. -/
   right : ℝ
+  /-- Solution of the radial shooting system on the interval. -/
   path : ℝ → ChoquardState
   initialTime : t₀ ∈ Ioo left right
   initialState : path t₀ = x
@@ -33,6 +36,7 @@ namespace ChoquardShotInterval
 
 variable {x : ChoquardState} {t₀ : ℝ}
 
+/-- Open interval on which the local shot solves its initial value problem. -/
 def domain (I : ChoquardShotInterval x t₀) : Set ℝ := Ioo I.left I.right
 
 theorem agree (I J : ChoquardShotInterval x t₀) :

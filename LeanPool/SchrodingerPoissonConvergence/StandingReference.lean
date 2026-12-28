@@ -25,6 +25,7 @@ noncomputable section
 def standingReference (w : ℂ) (p c : Profile CubicSite) : History :=
   fun n => (phaseScale (w ^ n) p, c)
 
+/-- Exact native history seeded by two standing-reference layers. -/
 def standingLive (h : ℝ) (w : ℂ) (p c : Profile CubicSite) : History :=
   polarizedHistory h p c (phaseScale w p) c
 
@@ -49,6 +50,7 @@ theorem standing_live_initial_layers (h : ℝ) (w : ℂ) (p c : Profile CubicSit
 def standingMatterResidual (k : ℝ) (p c : Profile CubicSite) (i : CubicSite) : ℂ :=
   -(k : ℂ) * p i - psiForce infiniteC19 p c i
 
+/-- Negative live regulator force on the stationary comparison profiles. -/
 def standingRegulatorResidual (p c : Profile CubicSite) (i : CubicSite) : ℂ :=
   -chiForce infiniteC19 p c i
 

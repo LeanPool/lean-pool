@@ -19,11 +19,14 @@ namespace C19SchrodingerPoisson
 open Filter MeasureTheory Stage1Native Stage1Native.SharedAction
 noncomputable section
 
+/-- Three real components of a Fourier momentum. -/
 abbrev Momentum := Fin 3 → ℝ
 
+/-- Resolved momentum cube with half-width `π / eps`. -/
 def frequencyCube (eps : ℝ) : Set Momentum :=
   {k | ‖k‖ ≤ Real.pi / eps}
 
+/-- C19 spatial Fourier stiffness of the linear regulator row. -/
 def regulatorSymbol (k : Momentum) : ℝ :=
   Stage1Native.V2.c19TransportSymbol k
 

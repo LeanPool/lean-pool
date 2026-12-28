@@ -21,12 +21,15 @@ open Set Filter Finset LeanDirac C19Core.CoarseGraining
 open scoped Topology ContDiff
 noncomputable section
 
+/-- Cartesian matter profile with the standing Schrödinger–Poisson amplitude scaling. -/
 def choquardMatterProfile (a t₀ : ℝ) : MacroPoint → ℝ :=
   radialCartesian (fun s => (6 * Real.sqrt 2 / 19) * (choquardSquaredPath a t₀ s).1)
 
+/-- Cartesian regulator profile shifted to vanish at infinity and rescaled. -/
 def choquardRegulatorProfile (a t₀ L : ℝ) : MacroPoint → ℝ :=
   radialCartesian (fun s => (6 / 19 : ℝ) * ((choquardSquaredPath a t₀ s).2 - L))
 
+/-- Standing slow frequency obtained from the asymptotic radial potential. -/
 def choquardFrequency (L : ℝ) : ℝ := -(6 / 19 : ℝ) * (L - 1)
 
 private theorem coord_le_one (j : Fin 3) (n : C19Neighbor) :

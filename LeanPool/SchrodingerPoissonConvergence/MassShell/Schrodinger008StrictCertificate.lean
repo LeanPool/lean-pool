@@ -25,6 +25,7 @@ namespace SchrodingerFormal
 noncomputable section
 
 
+/-- Mass-shell, quadratic energy, and remainder facts for one free Fourier mode. -/
 structure FreeSchrodingerCertificate
     (chi mass momentum energy : ℝ) : Prop where
   nativeMass : mass = c40NativeRestMass chi
@@ -43,6 +44,7 @@ structure FreeSchrodingerCertificate
     freeSchrodingerFourierSymbol mass momentum
       (schrodingerEnergy mass momentum)
 
+/-- Free-mode certificate required under the mass-shell and positivity hypotheses. -/
 def SchrodingerStage08 : Prop :=
   ∀ (chi mass momentum energy : ℝ),
     mass = c40NativeRestMass chi →
