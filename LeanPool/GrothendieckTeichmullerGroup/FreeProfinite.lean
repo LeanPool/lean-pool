@@ -556,8 +556,9 @@ lemma pow_prime_ne_one (hb : IsFreeProfinite b) {p : ℕ} [hp : Fact p.Prime] {z
   rw [h9] at h2'
   exact one_ne_zero (neg_eq_zero.1 h2'.symm)
 
-/-- Page 495, Théorème 2 b): a free profinite group has no element of finite order other than
-`1`. -/
+/-- Grothendieck, *La Longue Marche*, cote 140-2, archivists' page 495, Théorème 2(b),
+states this torsion result for a finite basis of cardinality at least two. This theorem
+generalizes that conclusion to an arbitrary basis. -/
 theorem eq_one_of_isOfFinOrder (hb : IsFreeProfinite b) {z : π} (hz : IsOfFinOrder z) :
     z = 1 := by
   by_contra h1
