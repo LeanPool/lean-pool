@@ -200,7 +200,8 @@ lemma halfspaceTranslation.injective (x : E) :
 
 lemma frontierHalfspace_Hyperplane {Hi_ : Halfspace E} :
   frontier Hi_ = {x : E | Hi_.f.val x = Hi_.α } := by
-  have := ContinuousLinearMap.frontier_preimage Hi_.f.val (unitSphereDual_surj Hi_.f) (Set.Iic Hi_.α)
+  have := ContinuousLinearMap.frontier_preimage Hi_.f.val (unitSphereDual_surj Hi_.f)
+    (Set.Iic Hi_.α)
   simp only [Set.nonempty_Ioi, frontier_Iic'] at this
   change frontier ( Hi_.f.val ⁻¹' {x | x ≤ Hi_.α}) = Hi_.f.val ⁻¹' {Hi_.α} at this
   rw [Hi_.h, this]; clear this
@@ -227,8 +228,9 @@ lemma Hyperplane_affineClosed (Hi_ : Halfspace E) :
 
 omit [CompleteSpace E] in
 lemma Halfspace.val_raw (p : Subspace ℝ E) (H_' : Halfspace p) :
-  ∃ H_ : Halfspace E, ((∀ (x : { x // x ∈ p }), H_.f.val x = H_'.f.val x) ∧ ‖H_.f.val‖ = ‖H_'.f.val‖) ∧
-    H_.α = H_'.α := by
+  ∃ H_ : Halfspace E,
+    ((∀ (x : { x // x ∈ p }), H_.f.val x = H_'.f.val x) ∧
+      ‖H_.f.val‖ = ‖H_'.f.val‖) ∧ H_.α = H_'.α := by
   rcases H_' with ⟨ ⟨ f, hf ⟩, C ⟩
   choose g hg using exists_extension_norm_eq p f
   exact ⟨ ⟨ ⟨ g, hg.2 ▸ hf ⟩, C ⟩, hg, rfl ⟩
