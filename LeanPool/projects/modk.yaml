@@ -11,7 +11,7 @@ source:
 license: Apache-2.0
 status: verified
 provenance: AI
-entry_module: LeanPool.ModK.Main
+entry_module: LeanPool.ModK
 main_declarations:
 - ModK.modk_chromatic_index_degenerate
 - ModK.modk_sharp
