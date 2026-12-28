@@ -3,8 +3,9 @@ title: Standing Schrödinger–Poisson convergence on a cubic lattice
 summary: >-
   For one nonzero weighted localized standing Schrödinger–Poisson profile,
   two prepared layers of the exact reciprocal two-field centered lattice update
-  suffice to track that solution on every prescribed finite slow-time interval. The uniform rescaled error and the matter phase defect vanish
-  jointly. The regulator evolves freely and the theorem uses the infinite lattice.
+  suffice to track that solution on every prescribed finite slow-time interval.
+  The uniform rescaled error and the matter phase defect vanish jointly. The
+  regulator evolves freely and the theorem uses the infinite lattice.
 branch: mathematical physics
 entry_module: LeanPool.SchrodingerPoissonConvergence
 authors:
