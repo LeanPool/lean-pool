@@ -92,8 +92,10 @@ def tbNodeEquiv (l m r : TTree) : TB (.node l m r) ≃ Unit ⊕ (TB l ⊕ (TB m 
   invFun x := match x with
     | .inl () => TB.root l m r
     | .inr (.inl q) => ⟨0 :: q.val, (cons_mem_branching_node l m r 0 q.val).2 (by simp [tchild])⟩
-    | .inr (.inr (.inl q)) => ⟨1 :: q.val, (cons_mem_branching_node l m r 1 q.val).2 (by simp [tchild])⟩
-    | .inr (.inr (.inr q)) => ⟨2 :: q.val, (cons_mem_branching_node l m r 2 q.val).2 (by simp [tchild])⟩
+    | .inr (.inr (.inl q)) =>
+      ⟨1 :: q.val, (cons_mem_branching_node l m r 1 q.val).2 (by simp [tchild])⟩
+    | .inr (.inr (.inr q)) =>
+      ⟨2 :: q.val, (cons_mem_branching_node l m r 2 q.val).2 (by simp [tchild])⟩
   left_inv p := by
     rcases p with ⟨_ | ⟨i, q⟩, h⟩
     · rfl

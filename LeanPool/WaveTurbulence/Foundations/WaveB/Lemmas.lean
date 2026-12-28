@@ -501,7 +501,8 @@ theorem eq_of_mem_attachNodes {p : ℕ} {u u' : GNode LG.garden.tree} (hu : u �
     simp [hq0]
   have hpar := hu'.2
   simp only [parentLayer, hne', ite_false] at hpar
-  have hdesc : u.IsDesc ⟨(u'.val.1, u'.val.2.dropLast), TTree.dropLast_mem_nodes _ u'.property⟩ := by
+  have hdesc :
+      u.IsDesc ⟨(u'.val.1, u'.val.2.dropLast), TTree.dropLast_mem_nodes _ u'.property⟩ := by
     refine ⟨hj, q.dropLast, ?_⟩
     simp only
     rw [← hq, List.dropLast_append_of_ne_nil hq0]
@@ -693,7 +694,8 @@ theorem summable_kernelK_summand {w d : ℕ} (L γ δ : ℝ) (F : ℕ → Mom d 
             exact hne this.symm
           have hps : LG.garden.sign (LG.garden.pair ℓ).toNode = 1 := by
             have := LG.garden.pair_sign ℓ hne
-            change nodeSign LG.garden.sig (LG.garden.pair ℓ).val = -nodeSign LG.garden.sig ℓ.val at this
+            change nodeSign LG.garden.sig (LG.garden.pair ℓ).val =
+              -nodeSign LG.garden.sig ℓ.val at this
             change nodeSign LG.garden.sig (LG.garden.pair ℓ).val = 1
             rw [this]
             change -LG.garden.sign ℓ.toNode = 1

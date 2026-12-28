@@ -156,7 +156,7 @@ theorem integrable_localizedSlice
     hmp.integrable_comp_emb (sliceEquiv hℓ).measurableEmbedding |>.mpr hbase
   have hm : Continuous (fun p : ℝ × ↥(ℝ ∙ ℓ)ᗮ =>
       f (p.1 • unitVec ℓ + (p.2 : Mom d)) * ψ p.2) :=
-    (hc.comp ((continuous_fst.smul continuous_const).add continuous_snd.subtype_val)).mul
+    (hc.comp ((continuous_fst.smul continuous_const).add continuous_snd.subtypeVal)).mul
       (hψc.comp continuous_snd)
   have hg : Integrable (fun p : ℝ × ↥(ℝ ∙ ℓ)ᗮ =>
       f (p.1 • unitVec ℓ + (p.2 : Mom d)) * ψ p.2) := by

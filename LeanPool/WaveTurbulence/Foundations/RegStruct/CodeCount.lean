@@ -37,12 +37,18 @@ theorem wordSlots_injective {α : Type*} (N : ℕ) : Function.Injective (wordSlo
 /-- Couple-code words of order `2m`, as bounded words. -/
 def boundedCoupleWord (m : ℕ) (Q : {Q : RegCpl // Q.wf = true ∧ Q.size = 2 * m}) :
     {l : List (Fin 11) // l.length ≤ 8 * m + 1} :=
-  ⟨coupleWord Q.val, by have h := coupleWord_length Q.val Q.property.1; rw [Q.property.2] at h; omega⟩
+  ⟨coupleWord Q.val, by
+    have h := coupleWord_length Q.val Q.property.1
+    rw [Q.property.2] at h
+    omega⟩
 
 /-- Tree-code words of order `2m`, as bounded words. -/
 def boundedChainWord (m : ℕ) (X : {X : RegChain // X.wf = true ∧ X.size = 2 * m}) :
     {l : List (Fin 11) // l.length ≤ 8 * m + 1} :=
-  ⟨chainWord X.val, by have h := (chainWord_length X.val X.property.1).1; rw [X.property.2] at h; omega⟩
+  ⟨chainWord X.val, by
+    have h := (chainWord_length X.val X.property.1).1
+    rw [X.property.2] at h
+    omega⟩
 
 theorem boundedCoupleWord_injective (m : ℕ) : Function.Injective (boundedCoupleWord m) := by
   intro Q R h
