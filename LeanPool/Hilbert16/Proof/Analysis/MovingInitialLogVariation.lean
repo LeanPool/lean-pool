@@ -86,6 +86,89 @@ private theorem linear_scalar_ode_solution
     hHe] at hh
   exact hh
 
+private theorem movingLogDiagonalAndOde
+    (nu : ℝ) (Ω : Set (ℝ × ℝ)) (hΩ : IsOpen Ω)
+    (E : ℝ → ℝ → ℝ)
+    (hE : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ ↦ E z.1 z.2) Ω)
+    (J : Set ℝ) (hJ : IsOpen J) (hJsub : J ⊆ Ioo (0 : ℝ) 1)
+    (U : Set (ℝ × ℝ)) (hU : IsOpen U)
+    (hpassage : {z : ℝ × ℝ | z.1 ∈ J ∧ z.2 ∈ Icc z.1 1} ⊆ U)
+    (X : ℝ → ℝ → ℝ)
+    (hX : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ ↦ X z.1 z.2) U)
+    (hdata : ∀ z ∈ U,
+      0 < z.2 ∧ 0 < X z.1 z.2 ∧ (X z.1 z.2, z.2) ∈ Ω ∧
+        HasDerivAt (X z.1) (X z.1 z.2 * (-nu + E (X z.1 z.2) z.2) / z.2) z.2)
+    (hdiag : ∀ s ∈ J, X s s = 1)
+    (hL : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ ↦ Real.log (X z.1 z.2)) U)
+    (hLy : ∀ s y : ℝ, (s,y) ∈ U →
+      HasDerivAt (fun t ↦ Real.log (X s t)) ((-nu + E (X s y) y) / y) y) :
+    let L : ℝ → ℝ → ℝ := fun s y ↦ Real.log (X s y)
+    let Z : ℝ → ℝ → ℝ := fun s y ↦ s * deriv (fun r ↦ L r y) s
+    let B : ℝ → ℝ → ℝ := fun s y ↦ X s y * deriv (fun x ↦ E x y) (X s y) / y
+    (∀ s ∈ J, Z s s = nu - E 1 s) ∧
+      ∀ s y : ℝ, (s,y) ∈ U → HasDerivAt (Z s) (B s y * Z s y) y := by
+  let L : ℝ → ℝ → ℝ := fun s y ↦ Real.log (X s y)
+  let Z : ℝ → ℝ → ℝ := fun s y ↦ s * deriv (fun r ↦ L r y) s
+  let B : ℝ → ℝ → ℝ := fun s y ↦ X s y * deriv (fun x ↦ E x y) (X s y) / y
+  have hZdiag (s : ℝ) (hs : s ∈ J) : Z s s = nu - E 1 s := by
+    have hss : (s,s) ∈ U := hpassage ⟨hs, le_rfl, (hJsub hs).2.le⟩
+    let T := fderiv ℝ (fun z : ℝ × ℝ ↦ L z.1 z.2) (s,s)
+    have hT : HasFDerivAt (fun z : ℝ × ℝ ↦ L z.1 z.2) T (s,s) :=
+      ((hL.contDiffAt (hU.mem_nhds hss)).differentiableAt (by simp)).hasFDerivAt
+    have hd := hT.comp_hasDerivAt (f := fun r : ℝ ↦ (r,r)) s
+      ((hasDerivAt_id s).prodMk (hasDerivAt_id s))
+    have heq : (fun r ↦ L r r) =ᶠ[nhds s] (fun _ ↦ (0 : ℝ)) := by
+      filter_upwards [hJ.mem_nhds hs] with r hr
+      simp [L, hdiag r hr]
+    have hd0 : T (1,1) = 0 :=
+      (hd.congr_of_eventuallyEq heq.symm).unique (hasDerivAt_const s 0)
+    have h1 : T (1,0) = deriv (fun r ↦ L r s) s :=
+      (hT.comp_hasDerivAt (f := fun r : ℝ ↦ (r,s)) s
+        ((hasDerivAt_id s).prodMk (hasDerivAt_const s s))).deriv.symm
+    have h2 : T (0,1) = (-nu + E 1 s) / s := by
+      have hy := (hT.comp_hasDerivAt (f := fun r : ℝ ↦ (s,r)) s
+        ((hasDerivAt_const s s).prodMk (hasDerivAt_id s))).unique (hLy s s hss)
+      simpa only [hdiag s hs] using hy
+    have ht := T.map_add (1,0) (0,1)
+    have ht' : deriv (fun r ↦ L r s) s + (-nu + E 1 s) / s = 0 := by
+      simpa only [Prod.mk_add_mk, add_zero, zero_add, hd0, h1, h2] using ht.symm
+    dsimp [Z]
+    have hs0 := (hJsub hs).1.ne'
+    field_simp [hs0] at ht'
+    linarith
+  have hZode (s y : ℝ) (hsy : (s,y) ∈ U) : HasDerivAt (Z s) (B s y * Z s y) y := by
+    obtain ⟨V, W, hV, hW, hsV, hyW, hVW⟩ := isOpen_prod_iff.mp hU s y hsy
+    have hxs0 := ((hX.contDiffAt (hU.mem_nhds hsy)).differentiableAt
+      (by simp)).hasFDerivAt.comp_hasDerivAt s
+        ((hasDerivAt_id s).prodMk (hasDerivAt_const s y))
+    have hxs : HasDerivAt (fun r ↦ X r y) (deriv (fun r ↦ X r y) s) s :=
+      hxs0.deriv ▸ hxs0
+    have hex0 := ((hE.contDiffAt (hΩ.mem_nhds (hdata (s,y) hsy).2.2.1)).differentiableAt
+      (by simp)).hasFDerivAt.comp_hasDerivAt (X s y)
+        ((hasDerivAt_id (X s y)).prodMk (hasDerivAt_const (X s y) y))
+    have hex : HasDerivAt (fun x ↦ E x y) (deriv (fun x ↦ E x y) (X s y)) (X s y) :=
+      hex0.deriv ▸ hex0
+    let g : ℝ → ℝ → ℝ := fun s y ↦ (-nu + E (X s y) y) / y
+    have hg : HasDerivAt (fun r ↦ g r y)
+        (deriv (fun x ↦ E x y) (X s y) * deriv (fun r ↦ X r y) s / y) s :=
+      ((hex.comp s hxs).const_add (-nu)).div_const y
+    have hm := smoothTimeParameterDerivative V W hV hW L g (hL.mono hVW)
+      (fun r hr t ht ↦ hLy r t (hVW ⟨hr,ht⟩)) s hsV y hyW _ hg.hasFDerivAt
+    have hm1 := hm.clm_apply (hasDerivAt_const y (1 : ℝ))
+    have hm' : HasDerivAt (fun t ↦ deriv (fun r ↦ L r t) s)
+        (deriv (fun x ↦ E x y) (X s y) * deriv (fun r ↦ X r y) s / y) y := by
+      simpa using hm1
+    have hxL : deriv (fun r ↦ X r y) s = X s y * deriv (fun r ↦ L r y) s := by
+      have hh := (hxs.log (hdata (s,y) hsy).2.1.ne').deriv
+      change deriv (fun r ↦ L r y) s = deriv (fun r ↦ X r y) s / X s y at hh
+      rw [hh]
+      field_simp [(hdata (s,y) hsy).2.1.ne']
+    convert hm'.const_mul s using 1
+    dsimp [B,Z]
+    rw [hxL]
+    ring
+  exact ⟨hZdiag, hZode⟩
+
 /-- Exact logarithmic and variational identities for a positive moving-initial passage.
 
 Source: `coord/PROOF_ROUTE.md`, Section 2, item 4; manuscript §2.4, lines 265–267,
@@ -249,63 +332,10 @@ theorem movingInitialLogVariation
     have h := (hdata (s,y) hsy).2.2.2.log (hdata (s,y) hsy).2.1.ne'
     convert h using 1
     field_simp [(hdata (s,y) hsy).2.1.ne']
-  have hZdiag (s : ℝ) (hs : s ∈ J) : Z s s = nu - E 1 s := by
-    have hss : (s,s) ∈ U := hpassage ⟨hs, le_rfl, (hJsub hs).2.le⟩
-    let T := fderiv ℝ (fun z : ℝ × ℝ ↦ L z.1 z.2) (s,s)
-    have hT : HasFDerivAt (fun z : ℝ × ℝ ↦ L z.1 z.2) T (s,s) :=
-      ((hL.contDiffAt (hU.mem_nhds hss)).differentiableAt (by simp)).hasFDerivAt
-    have hd := hT.comp_hasDerivAt (f := fun r : ℝ ↦ (r,r)) s
-      ((hasDerivAt_id s).prodMk (hasDerivAt_id s))
-    have heq : (fun r ↦ L r r) =ᶠ[nhds s] (fun _ ↦ (0 : ℝ)) := by
-      filter_upwards [hJ.mem_nhds hs] with r hr
-      simp [L, hdiag r hr]
-    have hd0 : T (1,1) = 0 :=
-      (hd.congr_of_eventuallyEq heq.symm).unique (hasDerivAt_const s 0)
-    have h1 : T (1,0) = deriv (fun r ↦ L r s) s :=
-      (hT.comp_hasDerivAt (f := fun r : ℝ ↦ (r,s)) s
-        ((hasDerivAt_id s).prodMk (hasDerivAt_const s s))).deriv.symm
-    have h2 : T (0,1) = (-nu + E 1 s) / s := by
-      have hy := (hT.comp_hasDerivAt (f := fun r : ℝ ↦ (s,r)) s
-        ((hasDerivAt_const s s).prodMk (hasDerivAt_id s))).unique (hLy s s hss)
-      simpa only [hdiag s hs] using hy
-    have ht := T.map_add (1,0) (0,1)
-    have ht' : deriv (fun r ↦ L r s) s + (-nu + E 1 s) / s = 0 := by
-      simpa only [Prod.mk_add_mk, add_zero, zero_add, hd0, h1, h2] using ht.symm
-    dsimp [Z]
-    have hs0 := (hJsub hs).1.ne'
-    field_simp [hs0] at ht'
-    linarith
-  have hZode (s y : ℝ) (hsy : (s,y) ∈ U) : HasDerivAt (Z s) (B s y * Z s y) y := by
-    obtain ⟨V, W, hV, hW, hsV, hyW, hVW⟩ := isOpen_prod_iff.mp hU s y hsy
-    have hxs0 := ((hX.contDiffAt (hU.mem_nhds hsy)).differentiableAt
-      (by simp)).hasFDerivAt.comp_hasDerivAt s
-        ((hasDerivAt_id s).prodMk (hasDerivAt_const s y))
-    have hxs : HasDerivAt (fun r ↦ X r y) (deriv (fun r ↦ X r y) s) s :=
-      hxs0.deriv ▸ hxs0
-    have hex0 := ((hE.contDiffAt (hΩ.mem_nhds (hdata (s,y) hsy).2.2.1)).differentiableAt
-      (by simp)).hasFDerivAt.comp_hasDerivAt (X s y)
-        ((hasDerivAt_id (X s y)).prodMk (hasDerivAt_const (X s y) y))
-    have hex : HasDerivAt (fun x ↦ E x y) (deriv (fun x ↦ E x y) (X s y)) (X s y) :=
-      hex0.deriv ▸ hex0
-    let g : ℝ → ℝ → ℝ := fun s y ↦ (-nu + E (X s y) y) / y
-    have hg : HasDerivAt (fun r ↦ g r y)
-        (deriv (fun x ↦ E x y) (X s y) * deriv (fun r ↦ X r y) s / y) s :=
-      ((hex.comp s hxs).const_add (-nu)).div_const y
-    have hm := smoothTimeParameterDerivative V W hV hW L g (hL.mono hVW)
-      (fun r hr t ht ↦ hLy r t (hVW ⟨hr,ht⟩)) s hsV y hyW _ hg.hasFDerivAt
-    have hm1 := hm.clm_apply (hasDerivAt_const y (1 : ℝ))
-    have hm' : HasDerivAt (fun t ↦ deriv (fun r ↦ L r t) s)
-        (deriv (fun x ↦ E x y) (X s y) * deriv (fun r ↦ X r y) s / y) y := by
-      simpa using hm1
-    have hxL : deriv (fun r ↦ X r y) s = X s y * deriv (fun r ↦ L r y) s := by
-      have hh := (hxs.log (hdata (s,y) hsy).2.1.ne').deriv
-      change deriv (fun r ↦ L r y) s = deriv (fun r ↦ X r y) s / X s y at hh
-      rw [hh]
-      field_simp [(hdata (s,y) hsy).2.1.ne']
-    convert hm'.const_mul s using 1
-    dsimp [B,Z]
-    rw [hxL]
-    ring
+  have hvariation : (∀ s ∈ J, Z s s = nu - E 1 s) ∧
+      (∀ s y : ℝ, (s,y) ∈ U → HasDerivAt (Z s) (B s y * Z s y) y) :=
+    movingLogDiagonalAndOde nu Ω hΩ E hE J hJ hJsub U hU hpassage X hX hdata hdiag hL hLy
+  obtain ⟨hZdiag, hZode⟩ := hvariation
   have hcx (s : ℝ) (hs : s ∈ J) : ContinuousOn (X s) (Icc s 1) :=
     hX.continuousOn.comp (continuous_const.prodMk continuous_id).continuousOn
       (fun _ hy ↦ hpassage ⟨hs,hy⟩)

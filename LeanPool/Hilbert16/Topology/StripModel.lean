@@ -254,7 +254,7 @@ theorem stripModel (a b c : ℝ) (r : ℝ → ℝ) (hab : a < b)
       · intro hp
         exact ⟨⟨p, hp.1⟩, hp.2, rfl⟩
     rw [← heq]
-    exact hopenS.isOpenMap_subtype_val _ hopen
+    exact hopenS.isOpenMap_subtypeVal _ hopen
   have hfrontier : frontier U = Γ := by
     rw [hopenU.frontier_eq, hclosureU]
     ext p

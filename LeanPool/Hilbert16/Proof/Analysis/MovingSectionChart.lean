@@ -37,6 +37,45 @@ open scoped ContDiff
 
 namespace Hilbert16
 
+private theorem augmentedDerivativeEquiv
+    {Q : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
+    (D : Q × (ℝ × ℝ) →L[ℝ] Q × (ℝ × ℝ)) (L : Q × ℝ →L[ℝ] ℝ × ℝ) (n : ℝ × ℝ)
+    (hform : ∀ v : Q × (ℝ × ℝ), D v = (v.1, L (v.1, v.2.1) + v.2.2 • n))
+    (hd : (L (0, 1)).1 * n.2 - (L (0, 1)).2 * n.1 ≠ 0) :
+    ∃ A : (Q × (ℝ × ℝ)) ≃L[ℝ] (Q × (ℝ × ℝ)), (A : _ →L[ℝ] _) = D := by
+  let a : ℝ × ℝ := L (0, 1)
+  let Δ : ℝ := a.1 * n.2 - a.2 * n.1
+  change Δ ≠ 0 at hd
+  have hDa (t : ℝ) : L (0, t) = t • a := by
+    change L (0, t) = t • L (0, 1)
+    rw [← map_smul]
+    congr 1
+    simp
+  have hinj : Function.Injective D := by
+    apply D.toLinearMap.ker_eq_bot.mp
+    rw [LinearMap.ker_eq_bot']
+    intro v hv
+    change D v = 0 at hv
+    rw [hform v] at hv
+    have hp : v.1 = 0 := congrArg Prod.fst hv
+    have hz : L (v.1, v.2.1) + v.2.2 • n = 0 :=
+      congrArg Prod.snd hv
+    rw [hp, hDa] at hz
+    have h1 := congrArg Prod.fst hz
+    have h2 := congrArg Prod.snd hz
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd,
+      smul_eq_mul, Prod.fst_zero, Prod.snd_zero] at h1 h2
+    have hy : v.2.1 * Δ = 0 := by
+      dsimp [Δ]
+      linear_combination n.2 * h1 - n.1 * h2
+    have hr : v.2.2 * Δ = 0 := by
+      dsimp [Δ]
+      linear_combination a.1 * h2 - a.2 * h1
+    exact Prod.ext hp (Prod.ext ((mul_eq_zero.mp hy).resolve_right hd)
+      ((mul_eq_zero.mp hr).resolve_right hd))
+  exact ⟨(LinearEquiv.ofInjectiveEndo D.toLinearMap hinj).toContinuousLinearEquiv,
+    by ext v <;> rfl⟩
+
 /-- A smooth moving section, together with a fixed transverse vector, gives jointly
 smooth section and transverse coordinates on a local open image.
 
@@ -175,36 +214,9 @@ theorem movingSectionChart
   have hD (q) (hq : π q ∈ S) : HasFDerivAt H (D q) q :=
     hasFDerivAt_fst.prodMk
       (((hs (π q) hq).comp q π.hasFDerivAt).add (Rr.hasFDerivAt.smul_const n))
-  have hDa (q : Q × (ℝ × ℝ)) (t : ℝ) :
-      fderiv ℝ s (π q) (0, t) = t • a (π q) := by
-    rw [← map_smul]
-    congr 1
-    simp
-  -- A zero determinant is the only obstruction to injectivity of this endomorphism.
   have hE (q) (hd : Δ (π q) ≠ 0) :
-      ∃ A : (Q × (ℝ × ℝ)) ≃L[ℝ] (Q × (ℝ × ℝ)), (A : _ →L[ℝ] _) = D q := by
-    have hinj : Function.Injective (D q) := by
-      apply (D q).toLinearMap.ker_eq_bot.mp
-      rw [LinearMap.ker_eq_bot']
-      intro v hv
-      have hp : v.1 = 0 := congrArg Prod.fst hv
-      have hz : fderiv ℝ s (π q) (v.1, v.2.1) + v.2.2 • n = 0 :=
-        congrArg Prod.snd hv
-      rw [hp, hDa] at hz
-      have h1 := congrArg Prod.fst hz
-      have h2 := congrArg Prod.snd hz
-      simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd,
-        smul_eq_mul, Prod.fst_zero, Prod.snd_zero] at h1 h2
-      have hy : v.2.1 * Δ (π q) = 0 := by
-        dsimp [Δ]
-        linear_combination n.2 * h1 - n.1 * h2
-      have hr : v.2.2 * Δ (π q) = 0 := by
-        dsimp [Δ]
-        linear_combination (a (π q)).1 * h2 - (a (π q)).2 * h1
-      exact Prod.ext hp (Prod.ext ((mul_eq_zero.mp hy).resolve_right hd)
-        ((mul_eq_zero.mp hr).resolve_right hd))
-    exact ⟨(LinearEquiv.ofInjectiveEndo (D q).toLinearMap hinj).toContinuousLinearEquiv,
-      by ext v <;> rfl⟩
+      ∃ A : (Q × (ℝ × ℝ)) ≃L[ℝ] (Q × (ℝ × ℝ)), (A : _ →L[ℝ] _) = D q :=
+    augmentedDerivativeEquiv (D q) (fderiv ℝ s (π q)) n (fun _ ↦ rfl) hd
   have hac : ContinuousOn a S :=
     (hσ.continuousOn_fderiv_of_isOpen hS (by simp)).clm_apply continuousOn_const
   have hΔ : ContinuousOn Δ S := (hac.fst.mul_const _).sub (hac.snd.mul_const _)

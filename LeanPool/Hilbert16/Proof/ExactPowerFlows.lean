@@ -22,6 +22,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Topology.Order.Basic
 
+import Mathlib.Analysis.Calculus.Deriv.Pow
+
 /-!
 # Exact two-segment power flows and their source conjugates
 
