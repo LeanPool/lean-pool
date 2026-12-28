@@ -44,7 +44,7 @@ private theorem assembly_holderENorm_of_norm_bound
     {η : NegExponent} (g : C(Torus3, ℝ)) {R : ℝ}
     (h : ‖toHolderBesov η g‖ ≤ R) :
     holderBesovENorm η g ≤ ENNReal.ofReal R := by
-  have htop : holderBesovENorm η g < ⊤ := holderBesovENorm_lt_top η.2.le g
+  have htop : holderBesovENorm η g < ⊤ := holderBesovENorm_lt_top η.property.le g
   rw [norm_toHolderBesov] at h
   calc
     holderBesovENorm η g = ENNReal.ofReal (holderBesovENorm η g).toReal :=
@@ -390,23 +390,13 @@ private theorem bounded_paths_disagreement_bound
         P (E₁ z.1) + P (E₂ z.2))
       ((𝓝[>] (0 : ℝ)) ×ˢ (𝓝[>] (0 : ℝ)))
       (𝓝 (ENNReal.ofReal q + ENNReal.ofReal q)) := by
-    have hm := hcross (H : ℝ) hH d hd
-    have he1 := h.converges T hT (δ / 2) (by linarith)
-    have he2 := h'.converges T hT (δ / 2) (by linarith)
-    have he1' : Tendsto (fun z : ℝ × ℝ => P (E₁ z.1))
-        ((𝓝[>] (0 : ℝ)) ×ˢ (𝓝[>] (0 : ℝ))) (𝓝 0) :=
-      he1.comp tendsto_fst
-    have he2' : Tendsto (fun z : ℝ × ℝ => P (E₂ z.2))
-        ((𝓝[>] (0 : ℝ)) ×ˢ (𝓝[>] (0 : ℝ))) (𝓝 0) :=
-      he2.comp tendsto_snd
-    have hsum : Tendsto
-        (fun z : ℝ × ℝ => ENNReal.ofReal q +
-          (ENNReal.ofReal q + P (M₁₂ z.1 z.2)))
-        ((𝓝[>] (0 : ℝ)) ×ˢ (𝓝[>] (0 : ℝ)))
-        (𝓝 (ENNReal.ofReal q + (ENNReal.ofReal q + 0))) :=
-      tendsto_const_nhds.add (tendsto_const_nhds.add hm)
-    simpa [M₁₂, E₁, E₂, Function.comp_def, add_assoc] using
-      (hsum.add he1').add he2'
+    have hqconst : Tendsto (fun _ : ℝ × ℝ => ENNReal.ofReal q + ENNReal.ofReal q)
+        ((𝓝[>] (0 : ℝ)) ×ˢ (𝓝[>] (0 : ℝ))) (𝓝 (ENNReal.ofReal q + ENNReal.ofReal q)) :=
+      tendsto_const_nhds
+    have hleft := (hqconst.add (hcross (H : ℝ) hH d hd)).add
+      ((h.converges T hT (δ / 2) (by linarith)).comp tendsto_fst)
+    simpa [M₁₂, E₁, E₂, Function.comp_def] using
+      hleft.add ((h'.converges T hT (δ / 2) (by linarith)).comp tendsto_snd)
   have hbound : ∀ᶠ z : ℝ × ℝ in
       (𝓝[>] (0 : ℝ)) ×ˢ (𝓝[>] (0 : ℝ)),
       P (D T δ ∩ VBound T M) ≤
@@ -572,7 +562,7 @@ theorem assembly_cross_limit_unique
     dsimp [E]
     refine measure_iUnion_null fun q => measure_iUnion_null fun n => ?_
     exact hDzero (q : ℝ) (1 / ((n : ℝ) + 1))
-      (by exact_mod_cast q.2) (by positivity)
+      (by exact_mod_cast q.property) (by positivity)
   have hEq : ∀ {ω : Ω} {t : ℝ}, ω ∉ E → 0 ≤ t →
       ENNReal.ofReal t < τ ω → ENNReal.ofReal t < τ' ω →
       v ω t = v' ω t := by

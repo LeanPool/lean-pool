@@ -84,7 +84,7 @@ theorem phi43_unit_continuousWithinAt (hyp : Phi43NearHyp κ N M CPi CGam CΓ CG
     {noise : CanonicalNoise} {s : ℝ} (S : Phi43RestartSolution N η hyp.real.poly hyp.hT1 noise s)
     {z₀ : ParabolicSpace} (hz₀ : z₀ ∈ timeSlab T) :
     ContinuousWithinAt (fun y => S.U.val y (.old .one)) (timeSlab T) z₀ := by
-  have hk : 0 < κ.1 := κ.2.1
+  have hk : 0 < κ.val := κ.property.1
   have hγ : 0 < gamma κ := by simp only [gamma]; linarith
   have hρ₀ : 0 < timeZeroDist z₀ := Inhomogeneity.timeZeroDist_pos_of_mem_timeSlab hz₀
   obtain ⟨hV, hT⟩ := Submodule.mem_inf.1 (S.U.mem_inf hz₀ hρ₀)

@@ -43,7 +43,7 @@ open Classical in
 def jVecP (M : Model 𝒯 parabolicSemigroup) (h : ParabolicSpace → ℝ) {N' : ℕ}
     (P : PolynomialSector 𝒯 N') (x : ParabolicSpace) (i : ι) : ι → ℝ :=
   ∑ k : PolyIndex N', if polyDeg N' k < 𝒯.deg i + 2 then
-    (jCoeffP M h x i k.1 / multiFactorial k.1) • (Pi.single (P.emb k) 1 : ι → ℝ) else 0
+    (jCoeffP M h x i k.val / multiFactorial k.val) • (Pi.single (P.emb k) 1 : ι → ℝ) else 0
 
 /-- Hairer's `J(x)` [Hai14, (5.11)] for the profile `h`, extended linearly from the basis. -/
 def jMapP (M : Model 𝒯 parabolicSemigroup) (h : ParabolicSpace → ℝ) {N' : ℕ}

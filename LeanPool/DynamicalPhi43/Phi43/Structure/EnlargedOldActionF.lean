@@ -31,7 +31,7 @@ theorem phi43OldGroup_noise_single (κ : Kappa)
       Finsupp.linearEquivFunOnFinite_apply, ne_eq, reduceCtorEq, not_false_eq_true,
       Finsupp.single_eq_of_ne, Pi.single_eq_of_ne, Finsupp.single_eq_same,
       Pi.single_eq_same, Fin.isValue, Finsupp.smul_single, smul_eq_mul, mul_one,
-      Finsupp.coe_add, Pi.add_apply, add_zero, Finsupp.coe_finsetSum, Finset.sum_apply,
+      FunLike.coe_add, Pi.add_apply, add_zero, FunLike.coe_sum, Finset.sum_apply,
       Finset.sum_const_zero, multiply_single, basisProduct, productSymbol, one_smul,
       multiply_add_right, one_mul, multiply_add_left, integratedPsiProductAction]
   rename_i q

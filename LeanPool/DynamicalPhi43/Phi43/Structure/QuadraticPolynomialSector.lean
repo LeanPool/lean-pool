@@ -82,7 +82,7 @@ private theorem poly_coord_zero (g : G) (τ : Symbol)
   all_goals simp only [phi43CoordinateEquiv, basis, structureGroupMap_single,
     structureBasisAction, primitiveAction, one_smul, Finsupp.linearEquivFunOnFinite_apply,
     ne_eq, h1, not_false_eq_true, Finsupp.single_eq_of_ne, Fin.isValue, Finsupp.smul_single,
-    smul_eq_mul, mul_one, smul_add, Finsupp.coe_add, Pi.add_apply, ht, add_zero, hx]
+    smul_eq_mul, mul_one, smul_add, FunLike.coe_add, Pi.add_apply, ht, add_zero, hx]
   induction p using Sym2.inductionOn with
   | _ i j =>
     simp [xMulAction_mk, primitiveAction, multiply_add_left, multiply_add_right,

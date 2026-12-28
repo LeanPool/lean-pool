@@ -123,7 +123,8 @@ theorem norm_fourierCoeffOn_le_of_derivative_chain
   have hchain' := hchain m f hderiv hperiod hinterval
   have hbase := norm_fourierCoeffOn_le_of_intervalIntegrable hab (f := f m) n
   calc
-    ‖AddCircle.fourierCoeffOn hab (f 0) n‖ ≤ A ^ m * ‖AddCircle.fourierCoeffOn hab (f m) n‖ := hchain'
+    ‖AddCircle.fourierCoeffOn hab (f 0) n‖ ≤ A ^ m *
+        ‖AddCircle.fourierCoeffOn hab (f m) n‖ := hchain'
     _ ≤ A ^ m * ((b - a)⁻¹ * ∫ x in a..b, ‖f m x‖) :=
       mul_le_mul_of_nonneg_left hbase (pow_nonneg hA _)
     _ = ((b - a) / (2 * Real.pi * |(n : ℝ)|)) ^ m *

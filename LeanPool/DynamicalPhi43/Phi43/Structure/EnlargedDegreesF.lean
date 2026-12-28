@@ -24,8 +24,8 @@ namespace RegularityStructures.Phi43
 
 theorem phi43PlantSource_degree_gt_gamma (κ : Kappa) (τ : Phi43PlantSource) :
     gamma κ < phi43DegreeF κ (.planted τ) := by
-  have hκ0 := κ.2.1
-  have hκ1 := κ.2.2
+  have hκ0 := κ.property.1
+  have hκ1 := κ.property.2
   cases τ <;> simp only [gamma, phi43DegreeF, Phi43PlantSource.symbol, homogeneity] <;>
     linarith
 

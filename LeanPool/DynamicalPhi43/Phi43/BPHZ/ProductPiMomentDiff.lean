@@ -65,7 +65,7 @@ theorem integrable_tested_iPsiSqPsi {Ω : Type*} {N : ℕ} {κ : Kappa}
 /-- **Two-model difference of `Q_t Π_x I(Ψ²)Ψ (x)`.** -/
 theorem regPi_iPsiSqPsi_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') (κ : Kappa) {κbar θ : ℝ}
-    (hκb : κbar ≤ κ.1 / 2) (hθ : 0 < θ) (hθκ : θ ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    (hκb : κbar ≤ κ.val / 2) (hθ : 0 < θ) (hθκ : θ ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       {Cst Cst' : RenormalisationConstants},
@@ -81,10 +81,10 @@ theorem regPi_iPsiSqPsi_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (F
           ENNReal.ofReal (C * (max ε ε') ^ θ *
             t ^ (((phi43RegularityStructure κ).deg Symbol.iPsiSqPsi + κbar) /
               parabolicSemigroup.order)) ^ q := by
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   obtain ⟨C₀, hC₀, h2⟩ := productISqPsiField_sub_semigroupPeriodised_second_moment_le.{u} N hρ hρ'
-    (θ := θ) (δ := 3 * κ.1) hθ (by linarith) (by linarith) (by linarith)
+    (θ := θ) (δ := 3 * κ.val) hθ (by linarith) (by linarith) (by linarith)
   obtain ⟨A, hA, hAm⟩ := productISqPsiField_sub_semigroupPeriodised_integrable_pow_le.{u} q hq
   refine ⟨max 1 (Real.sqrt A) * Real.sqrt C₀, by positivity, ?_⟩
   intro Ω _ P W ε ε' ξ ξ' Cst Cst' hW hε hε' hξ hξ' hg hg' t ht x
@@ -118,7 +118,7 @@ theorem regPi_iPsiSqPsi_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (F
     (F₂ := fun ω => productISqPsiField N ρ' ε' ξ' (spaceTimeProj x) ω)
     (measurable_productISqPsiField_uncurry N hξ (spaceTimeProj x))
     (measurable_productISqPsiField_uncurry N hξ' (spaceTimeProj x)) ht0 ht1 x hae₁ hae₂ hi₁ hi₂
-    hq hA hC₀ hM (e := 1 - 3 * κ.1 - 2 * θ) ?_ hint hmom (h2 hW hε hε' hξ hξ' ht0 ht1 x)
+    hq hA hC₀ hM (e := 1 - 3 * κ.val - 2 * θ) ?_ hint hmom (h2 hW hε hε' hξ hξ' ht0 ht1 x)
   simp only [homogeneity]
   linarith
 

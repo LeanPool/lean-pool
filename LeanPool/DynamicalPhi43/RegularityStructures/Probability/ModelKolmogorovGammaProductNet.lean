@@ -573,7 +573,7 @@ theorem ofReal_mul_rpow_le_dyadic_scales
   have hmain : ENNReal.ofReal (C * d ^ a * e ^ b) ^ r ≤
       ENNReal.ofReal (C * (A * (1 / (2 : ℝ) ^ N)) ^ a *
         (B * (1 / (2 : ℝ) ^ (N + l))) ^ b) ^ r := by
-    exact pow_le_pow_left (ENNReal.ofReal_le_ofReal hprod)
+    exact pow_le_pow_left (ENNReal.ofReal_le_ofReal hprod) r
   have hrewrite :
       ENNReal.ofReal (C * (A * (1 / (2 : ℝ) ^ N)) ^ a *
         (B * (1 / (2 : ℝ) ^ (N + l))) ^ b) ^ r =

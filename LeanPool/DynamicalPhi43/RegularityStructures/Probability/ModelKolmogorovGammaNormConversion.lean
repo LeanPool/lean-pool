@@ -40,7 +40,7 @@ theorem randomModel_gammaNormOn_moment_le_of_gammaBound
   rw [← ENNReal.coe_toNNReal hBtopω]
   exact pow_le_pow_left
     ((Model.gammaNormOn_le_iff (M := M ω) (γ := γ) (S := S)
-      (B ω).toNNReal).2 hBω)
+      (B ω).toNNReal).2 hBω) p
 
 theorem randomModel_gammaDiffNormOn_moment_le_of_gammaDiffBound
     {ι Ω : Type*} [Fintype ι] [DecidableEq ι]
@@ -59,7 +59,7 @@ theorem randomModel_gammaDiffNormOn_moment_le_of_gammaDiffBound
   rw [← ENNReal.coe_toNNReal hBtopω]
   exact pow_le_pow_left
     ((Model.gammaDiffNormOn_le_iff (M₁ ω) (M₂ ω) γ S
-      (B ω).toNNReal).2 hBω)
+      (B ω).toNNReal).2 hBω) p
 
 end RegularityStructures
 

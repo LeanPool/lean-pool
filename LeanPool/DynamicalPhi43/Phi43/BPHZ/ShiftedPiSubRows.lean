@@ -53,42 +53,42 @@ theorem shiftedPi_sub_noise
     (SA : ShiftedPiSubAtoms.{u} N ρ ρ' κ κbar θ q C1 C2 Ci Cg S1 S2 Si Sg) (B : ℝ) :
     PiShiftSubBound.{u} N ρ ρ' κ κbar θ q .noise B S1 :=
   shiftedPi_sub_of_indep SA (by simp) (by simp)
-    (by simp only [homogeneity, gamma]; linarith [κ.2.1])
+    (by simp only [homogeneity, gamma]; linarith [κ.property.1])
     (fun hf _ _ x y => shiftedPi_shift_noise x hf y) B
 
 theorem shiftedPi_sub_psi
     (SA : ShiftedPiSubAtoms.{u} N ρ ρ' κ κbar θ q C1 C2 Ci Cg S1 S2 Si Sg) (B : ℝ) :
     PiShiftSubBound.{u} N ρ ρ' κ κbar θ q .psi B S1 :=
   shiftedPi_sub_of_indep SA (by simp) (by simp)
-    (by simp only [homogeneity, gamma]; linarith [κ.2.1])
+    (by simp only [homogeneity, gamma]; linarith [κ.property.1])
     (fun hf _ _ x y => shiftedPi_shift_psi x hf y) B
 
 theorem shiftedPi_sub_psiX
     (SA : ShiftedPiSubAtoms.{u} N ρ ρ' κ κbar θ q C1 C2 Ci Cg S1 S2 Si Sg) (k : Fin 3) (B : ℝ) :
     PiShiftSubBound.{u} N ρ ρ' κ κbar θ q (.psiX k) B S1 :=
   shiftedPi_sub_of_indep SA (by simp) (by simp)
-    (by simp only [homogeneity, gamma]; linarith [κ.2.1])
+    (by simp only [homogeneity, gamma]; linarith [κ.property.1])
     (fun hf _ _ x y => shiftedPi_shift_psiX x hf k y) B
 
 theorem shiftedPi_sub_iPsiSq
     (SA : ShiftedPiSubAtoms.{u} N ρ ρ' κ κbar θ q C1 C2 Ci Cg S1 S2 Si Sg) (B : ℝ) :
     PiShiftSubBound.{u} N ρ ρ' κ κbar θ q .iPsiSq B S1 :=
   shiftedPi_sub_of_indep SA (by simp) (by simp)
-    (by simp only [homogeneity, gamma]; linarith [κ.2.1])
+    (by simp only [homogeneity, gamma]; linarith [κ.property.1])
     (fun hf _ _ x y => shiftedPi_shift_iPsiSq x hf y) B
 
 theorem shiftedPi_sub_iPsiPsi
     (SA : ShiftedPiSubAtoms.{u} N ρ ρ' κ κbar θ q C1 C2 Ci Cg S1 S2 Si Sg) (B : ℝ) :
     PiShiftSubBound.{u} N ρ ρ' κ κbar θ q .iPsiPsi B S1 :=
   shiftedPi_sub_of_indep SA (by simp) (by simp)
-    (by simp only [homogeneity, gamma]; linarith [κ.2.1])
+    (by simp only [homogeneity, gamma]; linarith [κ.property.1])
     (fun hf _ _ x y => shiftedPi_shift_iPsiPsi x hf y) B
 
 theorem shiftedPi_sub_iPsiSqPsi
     (SA : ShiftedPiSubAtoms.{u} N ρ ρ' κ κbar θ q C1 C2 Ci Cg S1 S2 Si Sg) (B : ℝ) :
     PiShiftSubBound.{u} N ρ ρ' κ κbar θ q .iPsiSqPsi B S1 :=
   shiftedPi_sub_of_indep SA (by simp) (by simp)
-    (by simp only [homogeneity, gamma]; linarith [κ.2.1])
+    (by simp only [homogeneity, gamma]; linarith [κ.property.1])
     (fun hf _ _ x y => shiftedPi_shift_iPsiSqPsi x hf y) B
 
 end RegularityStructures.Phi43

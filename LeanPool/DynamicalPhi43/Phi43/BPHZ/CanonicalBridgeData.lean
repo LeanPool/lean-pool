@@ -65,8 +65,8 @@ theorem hairerCanonicalData_localPsi_eq (hn : ∀ z, noise.zeta z = ξ ω (space
       fun y => hairerPsiField N ξ ω (spaceTimeProj y) := by
   funext y
   have hpsi : homogeneity κ .psi ≤ 0 := by
-    have := κ.2.1
-    have := κ.2.2
+    have := κ.property.1
+    have := κ.property.2
     simp only [homogeneity]
     linarith
   change CanonicalKernel.convolution (hairerCanonicalKernel N) noise.zeta y -

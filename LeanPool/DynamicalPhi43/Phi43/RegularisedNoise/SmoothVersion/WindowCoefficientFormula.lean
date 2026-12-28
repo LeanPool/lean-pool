@@ -51,7 +51,7 @@ private theorem contDiff_globalWindowFourierMode (L : ℝ) (k : WindowFrequency)
     ContDiff ℝ ∞ (fun p : ℝ × (Fin 3 → ℝ) =>
       globalWindowFourierMode L k (p.1, torusProj p.2)) := by
   unfold globalWindowFourierMode
-  simp only [torusProj, fourier_coe_apply]
+  simp only [torusProj, AddCircle.fourier_coe_apply]
   have hspace : ∀ i : Fin 3, ContDiff ℝ ∞
       (fun p : ℝ × (Fin 3 → ℝ) => (p.2 i : ℂ)) := by
     intro i
@@ -333,7 +333,7 @@ theorem smoothVersion_windowCoefficientAmplitude_decay
     exact smoothVersionWindowCoefficientFormula_eq_amplitude_smul Phi a b k z₀
   have hchar : ‖globalWindowFourierMode (b - a) k z₀‖ = 1 := by
     unfold globalWindowFourierMode
-    simp only [norm_mul, fourier_apply, Circle.norm_coe, norm_prod]
+    simp only [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, norm_prod]
     simp
   calc
     ‖smoothVersionWindowCoefficientAmplitude Phi a b k‖ =

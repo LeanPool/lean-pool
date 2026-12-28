@@ -49,7 +49,8 @@ theorem coord_lt_of_weight_lt {k : Fin 4 →₀ ℕ} (hk : Finsupp.weight parabo
 
 theorem finite_polyIndex (N : ℕ) : Finite (PolyIndex N) := by
   refine Finite.of_injective
-    (fun k : PolyIndex N => fun i : Fin 4 => (⟨k.val i, coord_lt_of_weight_lt k.property i⟩ : Fin N)) ?_
+    (fun (k : PolyIndex N) (i : Fin 4) =>
+      (⟨k.val i, coord_lt_of_weight_lt k.property i⟩ : Fin N)) ?_
   intro a b hab
   refine Subtype.ext (Finsupp.ext fun i => ?_)
   simpa using congrFun hab i
@@ -103,11 +104,11 @@ theorem coeff_toPoly (τ : PolyIndex N → ℝ) (l : Fin 4 →₀ ℕ) :
   · rw [Finset.sum_eq_single ⟨l, h⟩]
     · simp [MvPolynomial.coeff_monomial]
     · intro k _ hk
-      have : k.val ≠ l := fun e => hk (Subtype.ext e)
+      have : l ≠ k.val := fun e => hk (Subtype.ext e.symm)
       simp [MvPolynomial.coeff_monomial, this]
     · simp
   · refine Finset.sum_eq_zero fun k _ => ?_
-    have : k.val ≠ l := fun e => h (e ▸ k.property)
+    have : l ≠ k.val := fun e => h (e.symm ▸ k.property)
     simp [MvPolynomial.coeff_monomial, this]
 
 /-- `ofPoly ∘ toPoly = id`. -/

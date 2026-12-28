@@ -46,16 +46,16 @@ theorem isRealisingP_modelSum_growth (hh : ShellProfile h N) (h₁ : M₁.IsPoly
   poly := isPolyCompatible_modelSum h₁ h₂
   realises x s hs hsV t ht z := by
     rcases s with j | j
-    · have hj : 𝒯.deg j.1 < γ := hs
-      have hVj : (Pi.single j.1 1 : ι → ℝ) ∈ V := (single_mem_sectorSum_iff P _).1 hsV
+    · have hj : 𝒯.deg j.val < γ := hs
+      have hVj : (Pi.single j.val 1 : ι → ℝ) ∈ V := (single_mem_sectorSum_iff P _).1 hsV
       have hg₁ := M₁.polyBounded_realGermP_growth hh G₁ hV hVb hdeg hVj hj x
       have hg₂ := M₂.polyBounded_realGermP_growth hh G₂ hV hVb hdeg hVj hj x
       have hge : realGermP (modelSum (lam := lam) h₁ h₂) h x (Sum.inl j) =
-          fun y => lam⁻¹ * (realGermP M₁ h x j.1 y - realGermP M₂ h x j.1 y) :=
+          fun y => lam⁻¹ * (realGermP M₁ h x j.val y - realGermP M₂ h x j.val y) :=
         funext fun y => realGermP_modelSum_inl_growth hh h₁ h₂ hV hVb G₁ G₂ hdeg j hVj hj x y
       rw [regPi_modelSum_intSum_inl, realRegP_of_pos _ _ _ _ ht, hge,
-        apply_const_mul_sub hg₁ hg₂ _ ht, hreal₁.realises x j.1 hj hVj t ht z,
-        hreal₂.realises x j.1 hj hVj t ht z, realRegP_of_pos _ _ _ _ ht,
+        apply_const_mul_sub hg₁ hg₂ _ ht, hreal₁.realises x j.val hj hVj t ht z,
+        hreal₂.realises x j.val hj hVj t ht z, realRegP_of_pos _ _ _ _ ht,
         realRegP_of_pos _ _ _ _ ht]
     · have hj : 𝒯.deg j < γ := hs
       have hVj : (Pi.single j 1 : ι → ℝ) ∈ V := (single_mem_sectorSum_iff P _).1 hsV

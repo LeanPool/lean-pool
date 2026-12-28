@@ -37,7 +37,7 @@ namespace RegularityStructures.Phi43
 /-- **The `Φ⁴₃` window fixed point on the enlarged structure**, with all structural hypotheses
 discharged; near-pair `Γ`-bounds. -/
 theorem phi43FixedPointF_window_nearOne (κ : Kappa) {η : ℝ} (hη₁ : -2 / 3 < η)
-    (hκη : κ.1 < -1 / 2 - η) {N : ℕ} (hN : 3 ≤ N) {h r : ParabolicSpace → ℝ}
+    (hκη : κ.val < -1 / 2 - η) {N : ℕ} (hN : 3 ≤ N) {h r : ParabolicSpace → ℝ}
     (hp : KernelPair h r N) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧
       ∀ (M : Model (phi43RegularityStructureF κ) parabolicSemigroup)
@@ -75,8 +75,8 @@ theorem phi43FixedPointF_window_nearOne (κ : Kappa) {η : ℝ} (hη₁ : -2 / 3
         ∃! U : M.SlabSpace timeZeroDist phi43SectorV (gamma κ) η (timeSlab T), ‖U‖ ≤ R₀ + 1 ∧
           U = -𝒦 (Model.SlabSpace.cube (phi43ProductF κ) (gamma κ + phi43Alpha κ + phi43Alpha κ)
             (3 * η) U) + v := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   obtain ⟨C₀, hC₀, hspec⟩ := Model.exists_unique_phi4_fixedPoint_causal_win_nearOne
     (𝒯 := phi43RegularityStructureF κ) (phi43ProductF κ) hp (phi43PolynomialSectorF κ)
     phi43XiFreeF (V := phi43SectorV) (W := phi43SectorW) (α := phi43Alpha κ) (γ₀ := gamma κ)

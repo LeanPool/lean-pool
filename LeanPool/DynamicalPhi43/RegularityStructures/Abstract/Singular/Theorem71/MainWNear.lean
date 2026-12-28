@@ -76,7 +76,7 @@ theorem exists_singularBoundOn_kGammaRemG_win_near {𝒯 : RegularityStructure �
           C * ((max 1 CGam * CPi + Fintype.card ι * CI) * max 1 CΓ2) * Cf *
             singularWeight timeZeroDist x ^ (min α η + 2 - 𝒯.deg i)) := by
   classical
-  have hpk : ∀ kk : PolyIndex N', polyDeg N' kk < γ + 2 → (multiDeg kk.1 : ℝ) < γ + 2 :=
+  have hpk : ∀ kk : PolyIndex N', polyDeg N' kk < γ + 2 → (multiDeg kk.val : ℝ) < γ + 2 :=
     fun kk hk => hk
   have Hs : ∀ kk : PolyIndex N', polyDeg N' kk < γ + 2 → ∃ C : ℝ, 0 ≤ C ∧ ∀ (M : Model 𝒯
       parabolicSemigroup) (f : ParabolicSpace → ι → ℝ) (T Cf CPi CGam : ℝ),
@@ -88,7 +88,7 @@ theorem exists_singularBoundOn_kGammaRemG_win_near {𝒯 : RegularityStructure �
         C * (max 1 CGam * CPi) * Cf *
           singularWeight timeZeroDist x ^ (min α η + 2 - polyDeg N' kk) := fun kk hk =>
     exists_abs_kGammaRemG_apply_emb_le_win_near 𝒯 γ η α hdeg hγ hαγ hαη hp P hN kk hk
-      (hni kk.1 (hpk kk hk))
+      (hni kk.val (hpk kk hk))
   have Hi : ∀ kk : PolyIndex N', polyDeg N' kk < γ + 2 → ∃ C : ℝ, 0 ≤ C ∧
       ∀ (M : Model 𝒯 parabolicSemigroup) (f : ParabolicSpace → ι → ℝ)
       (T Cf CPi CGam CI CΓ2 : ℝ),

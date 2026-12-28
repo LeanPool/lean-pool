@@ -69,7 +69,7 @@ theorem continuous_schwartz_multiplier_circle (m : 𝓢(ℝ, ℂ)) {a : ℝ} (ha
     simpa only [F, norm_smul, AddCircle.fourier_norm, mul_one] using h
   apply (∑' k : ℤ, F k).continuous.congr
   intro x
-  rw [← tsum_apply hsum]
+  rw [tsum_apply hsum x]
   exact tsum_congr fun _ => rfl
 
 theorem schwartz_multiplier_kernel_eq_periodise (m : 𝓢(ℝ, ℂ)) {a : ℝ} (ha : 0 < a)

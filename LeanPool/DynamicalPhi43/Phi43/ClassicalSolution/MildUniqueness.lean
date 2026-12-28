@@ -209,39 +209,18 @@ theorem finiteWindow_cubic_classical_sup_stability (c : ℝ) {f f' : SpaceTime �
     simpa [Wn] using (hWspace hs).neg
   have hWntime {s : ℝ} (hs : s ∈ Ioo 0 T) (y : Fin 3 → ℝ) :
       HasDerivAt (fun r => Wn (r, y)) (deriv (fun r => Wn (r, y)) s) s := by
-    have hn := (hWtime hs y).neg
-    change HasDerivAt (fun r => -W (r, y))
-      (deriv (fun r => -W (r, y)) s) s
-    exact hn.congr_deriv hn.deriv.symm
-  have hWnperiod : ∀ (s : ℝ) (i : Fin 3) (y : Fin 3 → ℝ),
-      Wn (s, Function.update y i (y i + 1)) = Wn (s, y) := by
-    intro s i y
-    simp [Wn, hperiod s i y]
-  have hWnzero : ∀ y, Wn (0, y) = 0 := by
-    intro y
-    simp [Wn, hWzero y]
+    have hneg := (hWtime hs y).neg
+    exact hneg.congr_deriv hneg.deriv.symm
+  have hWnperiod (s : ℝ) (i : Fin 3) (y : Fin 3 → ℝ) :
+      Wn (s, Function.update y i (y i + 1)) = Wn (s, y) := by simp [Wn, hperiod]
+  have hWnzero (y : Fin 3 → ℝ) : Wn (0, y) = 0 := by simp [Wn, hWzero]
   have hEqn {s : ℝ} (hs : s ∈ Ioo 0 T) (y : Fin 3 → ℝ) :
       deriv (fun r => Wn (r, y)) s =
         (∑ i, deriv (deriv (fun r => Wn (s, Function.update y i r))) (y i)) -
           q (s, y) * Wn (s, y) + c * Wn (s, y) +
             (f' (s, torusProj y) - f (s, torusProj y)) := by
-    have h := hEq hs y
-    have hder := (hWtime hs y).neg.deriv
-    have hsecondN : ∀ i,
-        deriv (deriv (fun r => Wn (s, Function.update y i r))) (y i) =
-          -deriv (deriv (fun r => W (s, Function.update y i r))) (y i) := by
-      intro i
-      simp [Wn]
-    change deriv (fun r => -W (r, y)) s = _
-    have hder' : deriv (fun r => -W (r, y)) s = -deriv (fun r => W (r, y)) s := by
-      rw [show (fun r => -W (r, y)) = -(fun r => W (r, y)) by
-        funext r; rfl]
-      exact hder
-    rw [hder']
-    simp_rw [hsecondN]
-    simp [Wn]
-    ring_nf at h ⊢
-    linarith
+    simp [Wn, Finset.sum_neg_distrib]
+    linarith only [hEq hs y]
   have hforce_neg : ∀ s ∈ Icc (0 : ℝ) S, ∀ y,
       f' (s, torusProj y) - f (s, torusProj y) ≤ B := by
     intro s hs y

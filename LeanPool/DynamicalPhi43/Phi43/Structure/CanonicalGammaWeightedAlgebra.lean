@@ -29,7 +29,7 @@ theorem gammaWeightedBasis_bound (κ : Kappa) {d A α c : ℝ} (hd : 0 < d) (hA 
   by_cases h : τ = σ
   · subst σ
     simpa [basis] using hc
-  · simp only [basis, smul_apply, Finsupp.single_apply, h, ite_false,
+  · simp only [basis, smul_apply, Finsupp.single_apply, Ne.symm h, ite_false,
       smul_eq_mul, mul_zero, abs_zero]
     exact mul_nonneg hA (Real.rpow_nonneg hd.le _)
 
@@ -92,7 +92,7 @@ theorem gammaWeighted_multiply_bound (κ : Kappa) {d A B α β : ℝ} (hd : 0 < 
               rw [Real.rpow_add hd]
               ring
             _ = _ := by rw [hdeg]; congr 2; ring
-        · simp only [basisProduct, h, basis, Finsupp.single_apply, hρ, ite_false,
+        · simp only [basisProduct, h, basis, Finsupp.single_apply, Ne.symm hρ, ite_false,
             mul_zero, abs_zero]
           exact mul_nonneg (mul_nonneg hA hB) (Real.rpow_nonneg hd.le _)
   rw [multiply_coord]

@@ -58,7 +58,7 @@ theorem hasFDerivAt_pathLift {u : ℝ → C(Torus3, E)} {w : ℝ → C(Torus3, F
     (f₂ := fun t y => ofPartials (w t (torusProj y)))
     (Filter.mem_of_superset hΩ fun v hv => (hdt v.1 hv.1 v.2).hasFDerivAt)
     (Filter.mem_of_superset hΩ fun v hv => hdx v.1 hv.1 v.2)
-    ((ContinuousLinearMap.smulRightL ℝ ℝ E 1).continuous.comp hq).continuousAt
+    ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ E 1).continuous.comp hq).continuousAt
     ((ofPartials.continuous.comp (continuous_pathLift hw)).continuousAt)
   exact h.hasFDerivAt
 

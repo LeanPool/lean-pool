@@ -56,7 +56,7 @@ theorem isLocalOrderGrowth_regPi_single_in (hV : 𝒯.IsSector V)
   have hU := M.isGradedUnipotent_gammaMap y x
   have hτ : M.gammaMap y x (Pi.single i 1) ∈ lowerSubspace 𝒯.deg γ :=
     hU.map_lowerSubspace (single_mem_lowerSubspace hi 1)
-  have hτV : M.gammaMap y x (Pi.single i 1) ∈ V := hV.invariant _ (M.gamma y x).2 _ hVi
+  have hτV : M.gammaMap y x (Pi.single i 1) ∈ V := hV.invariant _ (M.gamma y x).property _ hVi
   have hC1 : 0 ≤ max CGam 1 := le_trans zero_le_one (le_max_right _ _)
   have hC11 : 1 ≤ max CGam 1 := le_max_right _ _
   set d := K.scaleDist y x with hd

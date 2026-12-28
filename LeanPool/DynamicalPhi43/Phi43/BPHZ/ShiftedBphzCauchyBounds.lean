@@ -41,7 +41,7 @@ open RegularityStructures
 theorem bphzModels_cauchy_shifted (hG1 : Phi43.RenormalisedCanonicalModelStatement)
     (hG5 : Phi43.KolmogorovModelNormStatement.{u, 0}) (hG7 : Phi43.NoiseCauchyStatement.{u})
     (hin : ∀ (N : ℕ) (κ : Kappa), ShiftedBphzInputs.{u} N κ) :
-    ∀ (κ : Kappa) (_hκE : κ.1 ∉ Statements.excludedKappa) (N : ℕ) (_hN : 5 ≤ N)
+    ∀ (κ : Kappa) (_hκE : κ.val ∉ Statements.excludedKappa) (N : ℕ) (_hN : 5 ≤ N)
       (ρ ρ' : ParabolicSpace → ℝ) (_hρ : IsMollifier ρ) (_hρ' : IsMollifier ρ')
       (S : Set ParabolicSpace) (_hS : IsCompact S) (p : ℕ) (_hp : 1 ≤ p) (B : ℝ) (_hB : 0 ≤ B),
     ∃ θ C : ℝ, 0 < θ ∧ 0 ≤ C ∧
@@ -65,14 +65,14 @@ theorem bphzModels_cauchy_shifted (hG1 : Phi43.RenormalisedCanonicalModelStateme
         ∫⁻ ω, (Z ε ω).diffNormOn (Z' ε' ω) (gamma κ) S ^ p ∂P ≤
           ENNReal.ofReal (C * (max ε ε' ^ θ + ‖c ε - c' ε'‖) ^ p) := by
   intro κ hκE N hN ρ ρ' hρ hρ' S hS p hp B hB
-  have hk0 : 0 < κ.1 := κ.2.1
-  obtain ⟨κbar, hκbar⟩ : ∃ κbar : ℝ, κbar = κ.1 / 4 := ⟨_, rfl⟩
-  obtain ⟨θ, hθdef⟩ : ∃ θ : ℝ, θ = κ.1 / 4 := ⟨_, rfl⟩
+  have hk0 : 0 < κ.val := κ.property.1
+  obtain ⟨κbar, hκbar⟩ : ∃ κbar : ℝ, κbar = κ.val / 4 := ⟨_, rfl⟩
+  obtain ⟨θ, hθdef⟩ : ∃ θ : ℝ, θ = κ.val / 4 := ⟨_, rfl⟩
   have hκbar0 : 0 < κbar := by rw [hκbar]; positivity
   have hθ0 : 0 < θ := by rw [hθdef]; positivity
-  have hκθ : κbar + θ ≤ κ.1 / 2 := by rw [hκbar, hθdef]; linarith
-  have hκb2 : κbar ≤ κ.1 / 2 := by rw [hκbar]; linarith
-  have hθκ : θ < κ.1 - κbar := by rw [hκbar, hθdef]; linarith
+  have hκθ : κbar + θ ≤ κ.val / 2 := by rw [hκbar, hθdef]; linarith
+  have hκb2 : κbar ≤ κ.val / 2 := by rw [hκbar]; linarith
+  have hθκ : θ < κ.val - κbar := by rw [hκbar, hθdef]; linarith
   obtain ⟨q, hpq, hG5q⟩ := hG5 (phi43RegularityStructure κ) (gamma κ) κbar 1 hκbar0
     zero_le_one piDeterministic gammaFullDeterministic S hS p hp
   have hq : 1 ≤ q := hp.trans hpq

@@ -40,7 +40,7 @@ theorem potential_apply_eq {f : SpaceTime → ℝ} (hf : Continuous f)
   by_cases hr : r < t
   · have hτ : 0 < t - r := by linarith
     rw [indicator_of_mem (show r ∈ Iio t from hr)]
-    simp only [potF, ContinuousMap.smul_apply, smul_eq_mul]
+    simp only [potF, smul_apply, smul_eq_mul]
     rw [PDE.heatOp_eq_heatSemigroup hτ, heatSemigroup_eq_torus_integral hτ, ← integral_const_mul]
     simp only [Prod.mk_sub_mk]
     rw [← integral_sub_left_eq_self (μ := (volume : Measure Torus3)) (fun y : Torus3 =>

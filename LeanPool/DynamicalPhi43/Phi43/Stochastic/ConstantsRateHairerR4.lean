@@ -35,10 +35,10 @@ private theorem exists_lipschitz_annKernel0 (N : ℕ) :
       annKernel0C_eq_zero N (not_le.1 hz)
   obtain ⟨C, hC⟩ := (contDiff_annKernel0C N).lipschitzWith_of_hasCompactSupport hsupport
     (by simp)
-  refine ⟨C, C.2, fun a b => ?_⟩
+  refine ⟨C, C.val_nonneg, fun a b => ?_⟩
   have h1 := hC.dist_le_mul a b
   rw [Real.dist_eq] at h1
-  refine h1.trans (mul_le_mul_of_nonneg_left ?_ C.2)
+  refine h1.trans (mul_le_mul_of_nonneg_left ?_ C.val_nonneg)
   rw [Prod.dist_eq]
   apply max_le
   · rw [Real.dist_eq]

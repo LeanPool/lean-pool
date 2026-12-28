@@ -62,7 +62,6 @@ theorem parabolicGenerator_eq_zero_of_lt {h : ParabolicSpace → ℝ} {lam : ℝ
     fun n => (hev.iteratedFDeriv ℝ n).self_of_nhds
   have h0 : ∀ n, iteratedFDeriv ℝ n (fun _ : ParabolicSpace => (0 : ℝ)) w = 0 := fun n => by
     rw [iteratedFDeriv_fun_zero]
-    rfl
   unfold parabolicGenerator
   rw [h1 2, h1 4, h0 2, h0 4]
   simp
