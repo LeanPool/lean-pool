@@ -1,4 +1,4 @@
-"""Check Lean contributions and content separation for pull requests."""
+"""Check Lean contributions, content separation and significance for pull requests."""
 
 from __future__ import annotations
 
@@ -13,6 +13,13 @@ from pathlib import Path
 from lean_pool.ci_artifacts import github_json
 
 MAINTAINER = "vilin97"
+# The review worker's sticky comment, below its job tag when it has one. The
+# renderer in `review.py` needs packages this check runs without, so a test
+# holds these patterns to what that renderer writes.
+REVIEW_COMMENT = re.compile(r"(?:\[job:[a-z0-9-]+\]\s+)?<!-- lean-pool-llm-review -->")
+SIGNIFICANCE_ROW = re.compile(r"^\| Significance \| [^`|]*`(\w+)` \|", re.MULTILINE)
+REVIEW_PUBLISHERS = {"OWNER", "MEMBER", "COLLABORATOR"}
+COMMENTS_PER_PAGE = 100
 QUEUE_PULL_QUERY = """
 query($owner: String!, $name: String!, $number: Int!) {
   repository(owner: $owner, name: $name) {
@@ -210,8 +217,8 @@ def queue_pull(repository: str, number: int) -> dict | None:
     return (response["data"]["repository"] or {}).get("pullRequest")
 
 
-def queue_author(repository: str, commit: str) -> str:
-    """Require GitHub to associate the signed squash with the named PR."""
+def queue_source(repository: str, commit: str) -> tuple[int, str]:
+    """Return the PR number and author GitHub associates with this signed squash."""
     try:
         squash = github_json(f"repos/{repository}/commits/{commit}")
         subject = squash["commit"]["message"].partition("\n")[0]
@@ -242,7 +249,7 @@ def queue_author(repository: str, commit: str) -> str:
         author = (pull["author"] or {}).get("login")
         if not isinstance(author, str) or not author:
             raise ValueError(f"GitHub does not identify the author of PR #{number[1]}")
-        return author
+        return int(number[1]), author
     except (
         AttributeError,
         KeyError,
@@ -252,6 +259,58 @@ def queue_author(repository: str, commit: str) -> str:
         subprocess.SubprocessError,
     ) as error:
         raise ValueError(f"Cannot attribute queue commit {commit}: {error}") from error
+
+
+def issue_comments(repository: str, number: int) -> list[dict]:
+    """Read every conversation comment on a PR."""
+    comments: list[dict] = []
+    page = 1
+    while True:
+        batch = github_json(
+            f"repos/{repository}/issues/{number}/comments"
+            f"?per_page={COMMENTS_PER_PAGE}&page={page}"
+        )
+        comments.extend(batch)
+        if len(batch) < COMMENTS_PER_PAGE:
+            return comments
+        page += 1
+
+
+def significance_blocked(comments: list[dict]) -> bool:
+    """Whether the newest configured review blocks the PR on significance.
+
+    Anyone can paste the review's marker into a comment, so only one from an
+    account with repository access counts. The maintainer is named as well
+    because GitHub can hide an organization membership from this check's token.
+    A review that did not judge significance, such as a refactor review, blocks
+    nothing.
+    """
+    reviews = [
+        comment
+        for comment in comments
+        if (
+            comment["author_association"] in REVIEW_PUBLISHERS
+            or (comment["user"] or {}).get("login", "").casefold() == MAINTAINER
+        )
+        and REVIEW_COMMENT.match(comment["body"] or "")
+    ]
+    if not reviews:
+        return False
+    newest = max(reviews, key=lambda comment: comment["updated_at"])
+    return "block" in SIGNIFICANCE_ROW.findall(newest["body"])
+
+
+def check_significance(repository: str, number: int) -> None:
+    """Refuse a queued PR whose configured review blocks it on significance.
+
+    This runs only in the merge queue. A review posts without a push, so a
+    result recorded on the PR head would go stale when the verdict changes.
+    """
+    if significance_blocked(issue_comments(repository, number)):
+        raise SystemExit(
+            f"::error::The configured review of PR #{number} blocks it on "
+            "significance. It can merge once a later review passes significance."
+        )
 
 
 def check_changes(
@@ -294,19 +353,18 @@ def main() -> None:
         check_changes(
             files, author=arguments.author, legacy=legacy, base_has_marker=has_marker
         )
+        print("The PR meets the Lean contribution and content separation requirements")
     else:
+        repository = os.environ["GITHUB_REPOSITORY"]
         for commit in queue_commits(root, arguments.base, arguments.head):
             files = changed_files(root, f"{commit}^", commit)
-            author = (
-                ""
-                if contributes_lean(files)
-                else queue_author(os.environ["GITHUB_REPOSITORY"], commit)
-            )
+            number, author = queue_source(repository, commit)
             check_changes(
                 files, author=author, legacy=legacy, base_has_marker=has_marker
             )
+            check_significance(repository, number)
             has_marker = has_marker or CHALLENGE_MIGRATION_MARKER in files
-    print("Every PR meets the Lean contribution and content separation requirements")
+        print("Every PR meets the contribution, separation and significance rules")
 
 
 if __name__ == "__main__":

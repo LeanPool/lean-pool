@@ -63,6 +63,11 @@ There is no third verdict. Generated bulk passes when a stated verifier checks
 it and its maintenance cost is proportionate to the result. Otherwise it is a
 `block`.
 
+A `block` stops the merge until a later review passes this dimension. Say in the
+finding what would clear it: the stronger result the PR would need, or the
+missing verifier or regeneration recipe for generated bulk. If nothing within
+this PR would, say so.
+
 ## Output
 
 Return a single JSON object:

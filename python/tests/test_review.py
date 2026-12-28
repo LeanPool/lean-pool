@@ -776,6 +776,21 @@ def test_rubric_comment_carries_table_facts_and_findings() -> None:
     assert "review-rubrics" in body
 
 
+def test_a_significance_block_says_the_pr_cannot_merge() -> None:
+    """The footer must not call a verdict the merge queue enforces an ask."""
+    from lean_pool.review import render_rubric_comment
+
+    body = render_rubric_comment(
+        [_outcome("faithfulness", "block"), _outcome("significance", "block")],
+        verdict="request_changes",
+        model="gpt-5.6-sol-2026-06-17",
+        reviewed_head_sha="abc123",
+    )
+
+    assert "stops this PR from merging" in body
+    assert "an ask, not a close" not in body
+
+
 def test_rubric_facts_render_a_prior_art_hedge_as_a_hedge() -> None:
     """Prose in already_formalized must not wear the duplicate stop icon."""
     from lean_pool.review import _rubric_facts_table

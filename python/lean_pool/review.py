@@ -1651,7 +1651,12 @@ def render_rubric_comment(
         "on top of [`.github/REVIEW_RULES.md`](../blob/main/.github/REVIEW_RULES.md). "
         "Disagree? Reply on the PR; rules can be updated in a PR of their own._"
     )
-    if verdict == "request_changes":
+    if any(o.spec.key == "significance" and o.verdict == "block" for o in outcomes):
+        lines.append(
+            "_The `block` on significance stops this PR from merging: the merge "
+            "queue rejects it until a later review passes significance._"
+        )
+    elif verdict == "request_changes":
         lines.append(
             "_`request_changes` is an ask, not a close: of the reviewer's past "
             "`request_changes` verdicts, 39% were merged after a human looked. "
