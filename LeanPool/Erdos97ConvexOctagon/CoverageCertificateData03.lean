@@ -13,9 +13,9 @@ public import LeanPool.Erdos97ConvexOctagon.CoverageCertificateChecker
 
 namespace Erdos97Octagon.RawIncidence.StaticDirectCoverage
 
-/-- Coverage claims for branch (2, 15), group 00. -/
-def branchClaims2And15Group00 : Array NodeClaim :=
-  #[⟨4, 8266357303235142942, 36240869366988030, 71058892798188,
+/-- Initial nodes for branch (2, 15), group 00. -/
+def branchClaims2And15Group00Prefix : List NodeClaim :=
+  [⟨4, 8266357303235142942, 36240869366988030, 71058892798188,
       1868, 33554432, 0, 33554432, #[⟨5, [], [785], [], []⟩]⟩,
     ⟨3, 8214565907520382238, 36100131878632702, 70368745240812,
       1241, 21474836480, 0, 4294967296, #[⟨6, [], [339], [0], []⟩]⟩,
@@ -45,7 +45,11 @@ def branchClaims2And15Group00 : Array NodeClaim :=
         ⟨1, [6, 6], [], [], []⟩,
         ⟨3, [6], [], [], []⟩,
         ⟨5, [6, 5], [], [7, 10], []⟩,
-        ⟨6, [], [1038], [], []⟩]⟩,
+        ⟨6, [], [1038], [], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 15), group 00. -/
+def branchClaims2And15Group00 : Array NodeClaim :=
+  (List.append branchClaims2And15Group00Prefix [
     ⟨4, 3726729149428622622, 36240594489081086, 71059966540020,
       1245, 33554432, 0, 33554432, #[⟨5, [], [785], [], []⟩]⟩,
     ⟨3, 3674937753713861918, 36099857000725758, 70369818982644,
@@ -238,11 +242,11 @@ def branchClaims2And15Group00 : Array NodeClaim :=
       1896, 0, 0, 0, #[]⟩,
     ⟨3, 3098477260131886366, 36240731928067310, 36028797021109352,
       1895, 17179869184, 2147500032, 0, #[⟨2, [5], [], [], []⟩,
-        ⟨6, [5], [], [62], []⟩]⟩]
+        ⟨6, [5], [], [62], []⟩]⟩]).toArray
 
-/-- Coverage claims for branch (2, 15), group 01. -/
-def branchClaims2And15Group01 : Array NodeClaim :=
-  #[⟨3, 4107283576662877470, 36240869367020796, 36028797289534568,
+/-- Initial nodes for branch (2, 15), group 01. -/
+def branchClaims2And15Group01Prefix : List NodeClaim :=
+  [⟨3, 4107283576662877470, 36240869367020796, 36028797289534568,
       254, 0, 16384, 0, #[⟨2, [5], [], [], []⟩]⟩,
     ⟨4, 7654149758193853726, 36240869367020796, 36099167644351592,
       1350, 16384, 0, 16384, #[⟨2, [], [915], [], []⟩]⟩,
@@ -314,7 +318,11 @@ def branchClaims2And15Group01 : Array NodeClaim :=
       113, 17448370208, 0, 0, #[⟨1, [], [], [78], []⟩,
         ⟨3, [], [], [79], []⟩,
         ⟨5, [], [], [81], []⟩,
-        ⟨6, [], [], [82], []⟩]⟩,
+        ⟨6, [], [], [82], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 15), group 01. -/
+def branchClaims2And15Group01 : Array NodeClaim :=
+  (List.append branchClaims2And15Group01Prefix [
     ⟨1, 3536413982, 36099993894444268, 36028797018968128,
       1893, 3448915218, 6295625, 1083327506, #[⟨0, [5, 5], [199, 206], [], []⟩,
         ⟨1, [5], [], [61], []⟩,
@@ -508,7 +516,7 @@ def branchClaims2And15Group01 : Array NodeClaim :=
         ⟨2, [], [375], [], []⟩,
         ⟨4, [], [142, 142, 142, 143, 143], [], []⟩,
         ⟨5, [], [417, 144], [], []⟩,
-        ⟨6, [], [417, 145], [], []⟩]⟩]
+        ⟨6, [], [417, 145], [], []⟩]⟩]).toArray
 
 /-- Coverage claims for branch (2, 15), group 02. -/
 def branchClaims2And15Group02 : Array NodeClaim :=
@@ -562,9 +570,9 @@ def branchClaims2And15Group02 : Array NodeClaim :=
 def branchClaims2Row15 : BranchClaims :=
   ⟨#[branchClaims2And15Group00, branchClaims2And15Group01, branchClaims2And15Group02], 135, 134⟩
 
-/-- Coverage claims for branch (2, 17), group 00. -/
-def branchClaims2And17Group00 : Array NodeClaim :=
-  #[⟨3, 7638105575014884638, 212072348024062, 70368744724724,
+/-- Initial nodes for branch (2, 17), group 00. -/
+def branchClaims2And17Group00Prefix : List NodeClaim :=
+  [⟨3, 7638105575014884638, 212072348024062, 70368744724724,
       1528, 25803358208, 0, 25803358208, #[⟨5, [], [855], [], []⟩,
         ⟨6, [], [140, 140], [], []⟩]⟩,
     ⟨4, 8694762637586687262, 212072348056830, 211521502714100,
@@ -586,7 +594,11 @@ def branchClaims2And17Group00 : Array NodeClaim :=
     ⟨3, 7638105845597824286, 36240869366988022, 70369822660720,
       1530, 25803358208, 8, 25803358208, #[⟨0, [5], [], [], []⟩,
         ⟨5, [], [855], [], []⟩,
-        ⟨6, [], [349, 140], [], []⟩]⟩,
+        ⟨6, [], [349, 140], [], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 17), group 00. -/
+def branchClaims2And17Group00 : Array NodeClaim :=
+  (List.append branchClaims2And17Group00Prefix [
     ⟨2, 877577463070, 36240868830108918, 4722800,
       1464, 17448304640, 0, 17179869184, #[⟨5, [], [], [7], []⟩,
         ⟨6, [], [462], [], []⟩]⟩,
@@ -782,11 +794,11 @@ def branchClaims2And17Group00 : Array NodeClaim :=
       1928, 0, 131328, 0, #[⟨1, [5], [], [], []⟩,
         ⟨3, [5], [], [], []⟩]⟩,
     ⟨3, 5980781047215908126, 36240868293270774, 140737503581296,
-      1929, 0, 64, 0, #[⟨1, [5], [], [], []⟩]⟩]
+      1929, 0, 64, 0, #[⟨1, [5], [], [], []⟩]⟩]).toArray
 
-/-- Coverage claims for branch (2, 17), group 01. -/
-def branchClaims2And17Group01 : Array NodeClaim :=
-  #[⟨3, 6413126611443475742, 36240869367012604, 140737771996272,
+/-- Initial nodes for branch (2, 17), group 01. -/
+def branchClaims2And17Group01Prefix : List NodeClaim :=
+  [⟨3, 6413126611443475742, 36240869367012604, 140737771996272,
       1930, 0, 64, 0, #[⟨1, [5], [], [], []⟩]⟩,
     ⟨3, 7638105710088250654, 36240594489113844, 211106784627744,
       1928, 131328, 0, 131328, #[⟨1, [], [127], [], []⟩,
@@ -846,7 +858,11 @@ def branchClaims2And17Group01 : Array NodeClaim :=
     ⟨3, 5404320293503198494, 212072348024062, 211243674130528,
       535, 147464, 0, 147464, #[⟨0, [], [276], [], []⟩,
         ⟨2, [], [127], [], []⟩,
-        ⟨3, [], [127], [], []⟩]⟩,
+        ⟨3, [], [127], [], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 17), group 01. -/
+def branchClaims2And17Group01 : Array NodeClaim :=
+  (List.append branchClaims2And17Group01Prefix [
     ⟨3, 6413126610034189598, 212072348024060, 211518820454512,
       96, 72, 0, 72, #[⟨0, [], [276], [], []⟩,
         ⟨1, [], [621], [], []⟩]⟩,
@@ -1041,15 +1057,15 @@ def branchClaims2And17Group01 : Array NodeClaim :=
         ⟨3, [], [12, 19], [], []⟩,
         ⟨4, [], [7, 7, 7, 16], [43], []⟩,
         ⟨5, [], [24], [70, 83, 100, 108], []⟩,
-        ⟨6, [], [16, 24, 16, 24], [122], []⟩]⟩]
+        ⟨6, [], [16, 24, 16, 24], [122], []⟩]⟩]).toArray
 
 /-- Flat postorder claims for branch (2, 17). -/
 def branchClaims2Row17 : BranchClaims :=
   ⟨#[branchClaims2And17Group00, branchClaims2And17Group01], 124, 123⟩
 
-/-- Coverage claims for branch (2, 18), group 00. -/
-def branchClaims2And18Group00 : Array NodeClaim :=
-  #[⟨4, 7689896970194871582, 36240869366988030, 71058892273908,
+/-- Initial nodes for branch (2, 18), group 00. -/
+def branchClaims2And18Group00Prefix : List NodeClaim :=
+  [⟨4, 7689896970194871582, 36240869366988030, 71058892273908,
       1951, 33554432, 0, 33554432, #[⟨5, [], [785], [], []⟩]⟩,
     ⟨3, 7638105574480110878, 36100131878632702, 70368744716532,
       1467, 25769803776, 0, 8589934592, #[⟨6, [], [347], [0], []⟩]⟩,
@@ -1078,7 +1094,11 @@ def branchClaims2And18Group00 : Array NodeClaim :=
     ⟨2, 997301773598, 36240869358583030, 36099165763145840,
       1470, 3227516929, 0, 3227516929, #[⟨0, [], [142], [], []⟩,
         ⟨4, [], [142, 142], [], []⟩,
-        ⟨6, [], [418, 145], [], []⟩]⟩,
+        ⟨6, [], [418, 145], [], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 18), group 00. -/
+def branchClaims2And18Group00 : Array NodeClaim :=
+  (List.append branchClaims2And18Group00Prefix [
     ⟨1, 869360926, 36100128112131318, 4208,
       1466, 33206308936, 1152385025, 9047113800, #[⟨0, [7], [483], [], []⟩,
         ⟨1, [], [483], [], []⟩,
@@ -1274,11 +1294,11 @@ def branchClaims2And18Group00 : Array NodeClaim :=
     ⟨3, 4107283318764037406, 36100129731181820, 36099166572661872,
       1971, 9126805504, 4096, 9126805504, #[⟨2, [5], [], [], []⟩,
         ⟨5, [], [318], [], []⟩,
-        ⟨6, [], [998], [], []⟩]⟩]
+        ⟨6, [], [998], [], []⟩]⟩]).toArray
 
-/-- Coverage claims for branch (2, 18), group 01. -/
-def branchClaims2And18Group01 : Array NodeClaim :=
-  #[⟨2, 458602145054, 36099992292228340, 36099165767355456,
+/-- Initial nodes for branch (2, 18), group 01. -/
+def branchClaims2And18Group01Prefix : List NodeClaim :=
+  [⟨2, 458602145054, 36099992292228340, 36099165767355456,
       1373, 1073817728, 1024, 1073752064, #[⟨1, [], [], [62], []⟩,
         ⟨2, [5], [150, 378], [], []⟩,
         ⟨3, [], [], [63], []⟩,
@@ -1343,7 +1363,11 @@ def branchClaims2And18Group01 : Array NodeClaim :=
         ⟨1, [], [], [73, 74], []⟩,
         ⟨3, [], [], [76], []⟩,
         ⟨5, [5], [144], [77, 79], []⟩,
-        ⟨6, [], [], [80], []⟩]⟩,
+        ⟨6, [], [], [80], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 18), group 01. -/
+def branchClaims2And18Group01 : Array NodeClaim :=
+  (List.append branchClaims2And18Group01Prefix [
     ⟨1, 3335611678, 36099990681607412, 36028797023159360,
       1967, 2348958992, 4160, 17680, #[⟨0, [], [483], [], []⟩,
         ⟨1, [5], [483], [], []⟩,
@@ -1538,7 +1562,7 @@ def branchClaims2And18Group01 : Array NodeClaim :=
         ⟨2, [], [583], [], []⟩]⟩,
     ⟨2, 458300155166, 36240867219504372, 70918503139392,
       1358, 65664, 0, 65536, #[⟨1, [], [], [126], []⟩,
-        ⟨3, [], [416], [], []⟩]⟩]
+        ⟨3, [], [416], [], []⟩]⟩]).toArray
 
 /-- Coverage claims for branch (2, 18), group 02. -/
 def branchClaims2And18Group02 : Array NodeClaim :=
@@ -1606,9 +1630,9 @@ def branchClaims2And18Group02 : Array NodeClaim :=
 def branchClaims2Row18 : BranchClaims :=
   ⟨#[branchClaims2And18Group00, branchClaims2And18Group01, branchClaims2And18Group02], 140, 139⟩
 
-/-- Coverage claims for branch (2, 23), group 00. -/
-def branchClaims2And23Group00 : Array NodeClaim :=
-  #[⟨2, 702586447134, 211657883712758, 70368745236644,
+/-- Initial nodes for branch (2, 23), group 00. -/
+def branchClaims2And23Group00Prefix : List NodeClaim :=
+  [⟨2, 702586447134, 211657883712758, 70368745236644,
       1249, 131328, 0, 131328, #[⟨1, [], [377], [], []⟩,
         ⟨3, [], [380], [], []⟩]⟩,
     ⟨2, 840025400606, 36099717414321398, 70368745244868,
@@ -1646,7 +1670,11 @@ def branchClaims2And23Group00 : Array NodeClaim :=
         ⟨3, [], [], [3, 5], []⟩,
         ⟨4, [], [], [9], []⟩,
         ⟨5, [], [], [12], []⟩,
-        ⟨6, [], [208, 208], [], []⟩]⟩,
+        ⟨6, [], [208, 208], [], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 23), group 00. -/
+def branchClaims2And23Group00 : Array NodeClaim :=
+  (List.append branchClaims2And23Group00Prefix [
     ⟨2, 840495162654, 36240592333241590, 70368744196320,
       1333, 3229615106, 0, 3229615106, #[⟨0, [], [377], [], []⟩,
         ⟨2, [], [380], [], []⟩,
@@ -1839,11 +1867,11 @@ def branchClaims2And23Group00 : Array NodeClaim :=
     ⟨2, 741727692062, 211797470149732, 211106772039680,
       209, 147464, 0, 16392, #[⟨0, [], [162], [], []⟩,
         ⟨2, [], [162], [], []⟩,
-        ⟨3, [], [], [62], []⟩]⟩]
+        ⟨3, [], [], [62], []⟩]⟩]).toArray
 
-/-- Coverage claims for branch (2, 23), group 01. -/
-def branchClaims2And23Group01 : Array NodeClaim :=
-  #[⟨3, 4107283739328537886, 36240594489113724, 70508066912288,
+/-- Initial nodes for branch (2, 23), group 01. -/
+def branchClaims2And23Group01Prefix : List NodeClaim :=
+  [⟨3, 4107283739328537886, 36240594489113724, 70508066912288,
       1269, 16392, 0, 16392, #[⟨0, [], [600], [], []⟩,
         ⟨2, [], [584], [], []⟩]⟩,
     ⟨2, 879166645534, 36240594489113700, 70369822652416,
@@ -1855,7 +1883,11 @@ def branchClaims2And23Group01 : Array NodeClaim :=
         ⟨2, [7, 7], [749, 35], [], []⟩,
         ⟨3, [], [40], [56, 57], []⟩,
         ⟨5, [], [], [61], []⟩,
-        ⟨6, [], [], [63, 65], []⟩]⟩,
+        ⟨6, [], [], [63, 65], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 23), group 01. -/
+def branchClaims2And23Group01 : Array NodeClaim :=
+  (List.append branchClaims2And23Group01Prefix [
     ⟨2, 703609857310, 36240729772195046, 70368744241184,
       1696, 3221378048, 0, 3221378048, #[⟨2, [], [899, 162, 162], [], []⟩,
         ⟨3, [], [899], [], []⟩,
@@ -2050,15 +2082,15 @@ def branchClaims2And23Group01 : Array NodeClaim :=
         ⟨3, [], [12], [23, 33], []⟩,
         ⟨4, [7, 7], [7], [43], []⟩,
         ⟨5, [], [], [54, 66, 78], []⟩,
-        ⟨6, [], [], [98, 118], []⟩]⟩]
+        ⟨6, [], [], [98, 118], []⟩]⟩]).toArray
 
 /-- Flat postorder claims for branch (2, 23). -/
 def branchClaims2Row23 : BranchClaims :=
   ⟨#[branchClaims2And23Group00, branchClaims2And23Group01], 120, 119⟩
 
-/-- Coverage claims for branch (2, 24), group 00. -/
-def branchClaims2And24Group00 : Array NodeClaim :=
-  #[⟨3, 8214566560353379614, 36240868293278966, 70368745289924,
+/-- Initial nodes for branch (2, 24), group 00. -/
+def branchClaims2And24Group00Prefix : List NodeClaim :=
+  [⟨3, 8214566560353379614, 36240868293278966, 70368745289924,
       1735, 21474902016, 0, 21474902016, #[⟨3, [], [632], [], []⟩,
         ⟨6, [], [1303, 883], [], []⟩]⟩,
     ⟨3, 8646912124580947230, 36240869367020790, 70369550567620,
@@ -2099,7 +2131,11 @@ def branchClaims2And24Group00 : Array NodeClaim :=
       2042, 17717527040, 196992, 0, #[⟨1, [6, 5], [], [7], []⟩,
         ⟨3, [6, 5], [], [8, 9], []⟩,
         ⟨5, [], [], [11], []⟩,
-        ⟨6, [], [], [12], []⟩]⟩,
+        ⟨6, [], [], [12], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 24), group 00. -/
+def branchClaims2And24Group00 : Array NodeClaim :=
+  (List.append branchClaims2And24Group00Prefix [
     ⟨1, 2510972190, 211658957438196, 1050628,
       2040, 31718179456, 2164392192, 31684362368, #[⟨1, [6], [42], [2], []⟩,
         ⟨3, [6], [42, 42], [6], []⟩,
@@ -2295,7 +2331,7 @@ def branchClaims2And24Group00 : Array NodeClaim :=
         ⟨4, [], [45], [], []⟩,
         ⟨6, [], [45, 58, 45, 58], [61], []⟩]⟩,
     ⟨4, 8254254532589675806, 36240868293278958, 211245831092420,
-      919, 0, 0, 0, #[]⟩]
+      919, 0, 0, 0, #[]⟩]).toArray
 
 /-- Coverage claims for branch (2, 24), group 01. -/
 def branchClaims2And24Group01 : Array NodeClaim :=
@@ -2470,9 +2506,9 @@ def branchClaims2And24Group01 : Array NodeClaim :=
 def branchClaims2Row24 : BranchClaims :=
   ⟨#[branchClaims2And24Group00, branchClaims2And24Group01], 110, 109⟩
 
-/-- Coverage claims for branch (2, 25), group 00. -/
-def branchClaims2And25Group00 : Array NodeClaim :=
-  #[⟨4, 8266357818631283998, 36240869367020790, 211795844331684,
+/-- Initial nodes for branch (2, 25), group 00. -/
+def branchClaims2And25Group00Prefix : List NodeClaim :=
+  [⟨4, 8266357818631283998, 36240869367020790, 211795844331684,
       1007, 0, 0, 0, #[]⟩,
     ⟨3, 8214566422916523294, 36240868830149878, 70368745289892,
       1671, 21474836480, 0, 4294967296, #[⟨6, [], [339], [0], []⟩]⟩,
@@ -2511,7 +2547,11 @@ def branchClaims2And25Group00 : Array NodeClaim :=
     ⟨3, 8142508841763497246, 36240868830149876, 70368755747956,
       2084, 17179869184, 0, 0, #[⟨6, [], [], [13], []⟩]⟩,
     ⟨4, 8230610509473932574, 36240869367020796, 70506463165492,
-      2085, 262144, 0, 262144, #[⟨3, [], [100], [], []⟩]⟩,
+      2085, 262144, 0, 262144, #[⟨3, [], [100], [], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 25), group 00. -/
+def branchClaims2And25Group00 : Array NodeClaim :=
+  (List.append branchClaims2And25Group00Prefix [
     ⟨4, 8262135706865526046, 36240869367020796, 211108391615652,
       1672, 65536, 0, 0, #[⟨3, [], [], [], [223]⟩]⟩,
     ⟨3, 8214566435801425182, 36240868830149876, 70368755776516,
@@ -2706,7 +2746,7 @@ def branchClaims2And25Group00 : Array NodeClaim :=
         ⟨2, [6], [162, 162], [], []⟩,
         ⟨3, [], [381], [], []⟩,
         ⟨5, [], [433], [], []⟩,
-        ⟨6, [6], [145, 395, 406, 395], [], []⟩]⟩]
+        ⟨6, [6], [145, 395, 406, 395], [], []⟩]⟩]).toArray
 
 /-- Coverage claims for branch (2, 25), group 01. -/
 def branchClaims2And25Group01 : Array NodeClaim :=
@@ -2890,9 +2930,9 @@ def branchClaims2And25Group01 : Array NodeClaim :=
 def branchClaims2Row25 : BranchClaims :=
   ⟨#[branchClaims2And25Group00, branchClaims2And25Group01], 105, 104⟩
 
-/-- Coverage claims for branch (2, 26), group 00. -/
-def branchClaims2And26Group00 : Array NodeClaim :=
-  #[⟨2, 608332571934, 211520981630190, 70368744714404,
+/-- Initial nodes for branch (2, 26), group 00. -/
+def branchClaims2And26Group00Prefix : List NodeClaim :=
+  [⟨2, 608332571934, 211520981630190, 70368744714404,
       1497, 131136, 0, 131136, #[⟨1, [], [374], [], []⟩,
         ⟨3, [], [738], [], []⟩]⟩,
     ⟨2, 866030609694, 36240319065947374, 70368744190176,
@@ -2944,7 +2984,11 @@ def branchClaims2And26Group00 : Array NodeClaim :=
     ⟨3, 4107283602175321374, 36240318537465086, 70506991079520,
       2120, 16456, 0, 16456, #[⟨0, [], [600], [], []⟩,
         ⟨1, [], [603], [], []⟩,
-        ⟨2, [], [584], [], []⟩]⟩,
+        ⟨2, [], [584], [], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 26), group 00. -/
+def branchClaims2And26Group00 : Array NodeClaim :=
+  (List.append branchClaims2And26Group00Prefix [
     ⟨2, 742013429022, 36240318537465062, 70368746819648,
       1566, 65568, 0, 32, #[⟨1, [], [374], [], []⟩,
         ⟨3, [], [], [11], []⟩]⟩,
@@ -3138,7 +3182,7 @@ def branchClaims2And26Group00 : Array NodeClaim :=
     ⟨4, 3141542957131392286, 36240868293278974, 70371712203816,
       1405, 524288, 0, 524288, #[⟨3, [], [791], [], []⟩]⟩,
     ⟨3, 3098477285694661918, 36240318537464942, 70369296284704,
-      1491, 131072, 0, 0, #[⟨3, [], [], [62], []⟩]⟩]
+      1491, 131072, 0, 0, #[⟨3, [], [], [62], []⟩]⟩]).toArray
 
 /-- Coverage claims for branch (2, 26), group 01. -/
 def branchClaims2And26Group01 : Array NodeClaim :=
@@ -3277,9 +3321,9 @@ def branchClaims2And26Group01 : Array NodeClaim :=
 def branchClaims2Row26 : BranchClaims :=
   ⟨#[branchClaims2And26Group00, branchClaims2And26Group01], 98, 97⟩
 
-/-- Coverage claims for branch (2, 27), group 00. -/
-def branchClaims2And27Group00 : Array NodeClaim :=
-  #[⟨3, 7638105576893998366, 36240594489113838, 70368744765636,
+/-- Initial nodes for branch (2, 27), group 00. -/
+def branchClaims2And27Group00Prefix : List NodeClaim :=
+  [⟨3, 7638105576893998366, 36240594489113838, 70368744765636,
       1761, 25769869312, 0, 25769869312, #[⟨3, [], [603], [], []⟩,
         ⟨6, [], [1297, 140], [], []⟩]⟩,
     ⟨3, 8646911893424989470, 36240869367020782, 70506452127940,
@@ -3307,7 +3351,11 @@ def branchClaims2And27Group00 : Array NodeClaim :=
     ⟨2, 458549781790, 36240592333241574, 70368744241216,
       1757, 3221302272, 0, 3221236736, #[⟨2, [], [145, 150, 150], [], []⟩,
         ⟨3, [], [], [7], []⟩,
-        ⟨6, [], [145, 145], [], []⟩]⟩,
+        ⟨6, [], [145, 145], [], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 27), group 00. -/
+def branchClaims2And27Group00 : Array NodeClaim :=
+  (List.append branchClaims2And27Group00Prefix [
     ⟨4, 7680045481567872286, 36240594489113846, 211656537340100,
       677, 0, 0, 0, #[]⟩,
     ⟨3, 7638105710037984542, 36240594489113830, 211106772088896,
@@ -3501,7 +3549,7 @@ def branchClaims2And27Group00 : Array NodeClaim :=
       1595, 918080, 17448370208, 524288, #[⟨1, [6], [], [57, 59], []⟩,
         ⟨3, [6], [405], [60, 62], []⟩,
         ⟨5, [0], [], [], []⟩,
-        ⟨6, [0], [], [], []⟩]⟩]
+        ⟨6, [0], [], [], []⟩]⟩]).toArray
 
 /-- Coverage claims for branch (2, 27), group 01. -/
 def branchClaims2And27Group01 : Array NodeClaim :=
@@ -3618,9 +3666,9 @@ def branchClaims2And27Group01 : Array NodeClaim :=
 def branchClaims2Row27 : BranchClaims :=
   ⟨#[branchClaims2And27Group00, branchClaims2And27Group01], 90, 89⟩
 
-/-- Coverage claims for branch (2, 28), group 00. -/
-def branchClaims2And28Group00 : Array NodeClaim :=
-  #[⟨4, 7689896972073985310, 36240869367020782, 211658941724836,
+/-- Initial nodes for branch (2, 28), group 00. -/
+def branchClaims2And28Group00Prefix : List NodeClaim :=
+  [⟨4, 7689896972073985310, 36240869367020782, 211658941724836,
       952, 0, 0, 0, #[]⟩,
     ⟨3, 7638105576359224606, 36240731928067310, 70368744765604,
       305, 25769803776, 0, 8589934592, #[⟨6, [], [347], [0], []⟩]⟩,
@@ -3652,7 +3700,11 @@ def branchClaims2And28Group00 : Array NodeClaim :=
         ⟨3, [], [], [7], []⟩,
         ⟨6, [], [145, 145], [], []⟩]⟩,
     ⟨3, 6413126610858435870, 36240731928067326, 141012637356128,
-      1701, 0, 16384, 0, #[⟨2, [5], [], [], []⟩]⟩,
+      1701, 0, 16384, 0, #[⟨2, [5], [], [], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 28), group 00. -/
+def branchClaims2And28Group00 : Array NodeClaim :=
+  (List.append branchClaims2And28Group00Prefix [
     ⟨4, 7681171380939941150, 36240731928067326, 211658943821984,
       2172, 8192, 0, 8192, #[⟨2, [], [793], [], []⟩]⟩,
     ⟨3, 7638105709503210782, 36240731928067302, 211106772088864,
@@ -3847,7 +3899,7 @@ def branchClaims2And28Group00 : Array NodeClaim :=
     ⟨4, 6460695598505026846, 36240731928067324, 211382991649896,
       1348, 16384, 0, 0, #[⟨2, [], [], [], [230]⟩]⟩,
     ⟨4, 6462947398318712094, 36240867219537148, 211932210592880,
-      2184, 4096, 0, 4096, #[⟨2, [], [936], [], []⟩]⟩]
+      2184, 4096, 0, 4096, #[⟨2, [], [936], [], []⟩]⟩]).toArray
 
 /-- Coverage claims for branch (2, 28), group 01. -/
 def branchClaims2And28Group01 : Array NodeClaim :=
@@ -3990,9 +4042,9 @@ def branchClaims2And28Group01 : Array NodeClaim :=
 def branchClaims2Row28 : BranchClaims :=
   ⟨#[branchClaims2And28Group00, branchClaims2And28Group01], 96, 95⟩
 
-/-- Coverage claims for branch (2, 29), group 00. -/
-def branchClaims2And29Group00 : Array NodeClaim :=
-  #[⟨4, 5456111555020219678, 36240594489113854, 211246087960686,
+/-- Initial nodes for branch (2, 29), group 00. -/
+def branchClaims2And29Group00Prefix : List NodeClaim :=
+  [⟨4, 5456111555020219678, 36240594489113854, 211246087960686,
       1498, 8589934592, 0, 8589934592, #[⟨6, [], [356], [], []⟩]⟩,
     ⟨3, 5404320159305458974, 36240044196429054, 70368744732782,
       36, 25769803776, 0, 8589934592, #[⟨6, [], [292], [0], []⟩]⟩,
@@ -4072,7 +4124,11 @@ def branchClaims2And29Group00 : Array NodeClaim :=
       1567, 73764, 0, 8196, #[⟨0, [], [391], [], []⟩,
         ⟨1, [], [], [20], []⟩,
         ⟨2, [], [150], [], []⟩,
-        ⟨3, [], [], [21], []⟩]⟩,
+        ⟨3, [], [], [21], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 29), group 00. -/
+def branchClaims2And29Group00 : Array NodeClaim :=
+  (List.append branchClaims2And29Group00Prefix [
     ⟨1, 1407345950, 36240178405768310, 70368744198208,
       1563, 6597792072, 1049619, 155205960, #[⟨0, [7, 7, 7], [196], [], []⟩,
         ⟨1, [], [196, 196], [], []⟩,
@@ -4266,7 +4322,7 @@ def branchClaims2And29Group00 : Array NodeClaim :=
       1294, 135432, 0, 4104, #[⟨0, [], [433], [], []⟩,
         ⟨1, [], [], [61], []⟩,
         ⟨2, [], [162], [], []⟩,
-        ⟨3, [], [], [62], []⟩]⟩]
+        ⟨3, [], [], [62], []⟩]⟩]).toArray
 
 /-- Coverage claims for branch (2, 29), group 01. -/
 def branchClaims2And29Group01 : Array NodeClaim :=
@@ -4425,9 +4481,9 @@ def branchClaims2And29Group01 : Array NodeClaim :=
 def branchClaims2Row29 : BranchClaims :=
   ⟨#[branchClaims2And29Group00, branchClaims2And29Group01], 103, 102⟩
 
-/-- Coverage claims for branch (2, 30), group 00. -/
-def branchClaims2And30Group00 : Array NodeClaim :=
-  #[⟨2, 728323613982, 212072339643646, 70369549488288,
+/-- Initial nodes for branch (2, 30), group 00. -/
+def branchClaims2And30Group00Prefix : List NodeClaim :=
+  [⟨2, 728323613982, 212072339643646, 70369549488288,
       1804, 4214856, 1, 4214856, #[⟨0, [6], [162], [], []⟩,
         ⟨1, [], [888], [], []⟩,
         ⟨2, [], [738, 162], [], []⟩,
@@ -4453,7 +4509,11 @@ def branchClaims2And30Group00 : Array NodeClaim :=
         ⟨6, [], [501, 501], [], []⟩]⟩,
     ⟨2, 866031002910, 36240319602801902, 70370086355168,
       2207, 27262979, 0, 27262979, #[⟨0, [], [374, 143], [], []⟩,
-        ⟨4, [], [142, 143, 143], [], []⟩]⟩,
+        ⟨4, [], [142, 143, 143], [], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 30), group 00. -/
+def branchClaims2And30Group00 : Array NodeClaim :=
+  (List.append branchClaims2And30Group00Prefix [
     ⟨4, 6029194854288352542, 36240319611206902, 211381931005026,
       2209, 0, 0, 0, #[]⟩,
     ⟨3, 5980781158294119710, 36240317463723254, 70643894768738,
@@ -4648,7 +4708,7 @@ def branchClaims2And30Group00 : Array NodeClaim :=
       1812, 8398980, 2, 8398980, #[⟨0, [5], [150], [], []⟩,
         ⟨1, [], [895], [], []⟩,
         ⟨2, [], [150, 150], [], []⟩,
-        ⟨4, [], [143], [], []⟩]⟩]
+        ⟨4, [], [143], [], []⟩]⟩]).toArray
 
 /-- Coverage claims for branch (2, 30), group 01. -/
 def branchClaims2And30Group01 : Array NodeClaim :=
@@ -4836,14 +4896,18 @@ def branchClaims2And30Group01 : Array NodeClaim :=
     ⟨3, 3098477397028660510, 36240867219537006, 70506992679968,
       1264, 20480, 0, 0, #[⟨2, [], [], [125, 126], []⟩]⟩]
 
-/-- Coverage claims for branch (2, 30), group 02. -/
-def branchClaims2And30Group02 : Array NodeClaim :=
-  #[⟨4, 5451889677306455326, 36240869367020782, 211245554785384,
+/-- Initial nodes for branch (2, 30), group 02. -/
+def branchClaims2And30Group02Prefix : List NodeClaim :=
+  [⟨4, 5451889677306455326, 36240869367020782, 211245554785384,
       1339, 16384, 0, 0, #[⟨2, [], [], [], [160]⟩]⟩,
     ⟨3, 5404320406242354462, 36240867219537006, 70507529559104,
       1338, 294912, 4294989824, 32768, #[⟨2, [7, 5, 5], [], [], []⟩,
         ⟨3, [], [111], [128], []⟩,
-        ⟨6, [0], [], [], []⟩]⟩,
+        ⟨6, [0], [], [], []⟩]⟩]
+
+/-- Coverage claims for branch (2, 30), group 02. -/
+def branchClaims2And30Group02 : Array NodeClaim :=
+  (List.append branchClaims2And30Group02Prefix [
     ⟨2, 853397759262, 36240867219536996, 70506455798784,
       2255, 2144, 0, 2048, #[⟨1, [], [], [127, 129], []⟩,
         ⟨2, [], [150], [], []⟩]⟩,
@@ -5039,7 +5103,7 @@ def branchClaims2And30Group02 : Array NodeClaim :=
     ⟨4, 5451889540437927198, 36240869367020782, 211383005219944,
       879, 256, 0, 256, #[⟨1, [], [555], [], []⟩]⟩,
     ⟨4, 5454141340251612446, 36240867219537150, 212069663116384,
-      2234, 0, 0, 0, #[]⟩]
+      2234, 0, 0, 0, #[]⟩]).toArray
 
 /-- Coverage claims for branch (2, 30), group 03. -/
 def branchClaims2And30Group03 : Array NodeClaim :=
