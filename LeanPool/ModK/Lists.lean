@@ -20,20 +20,18 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.DeriveFintype
 
-
-
-@[expose] public section
 /-!
 # List-choice lemmas for `1 mod k` edge colourings
 
 Lemma 1 and Lemma 2 of "The 1 mod k chromatic index of d-degenerate graphs" (arXiv 2612.35798).
 -/
 
+@[expose] public section
 open Finset
 
 namespace ModK
 
-variable {ι α : Type*} [DecidableEq ι] [DecidableEq α]
+variable {ι α : Type*} [DecidableEq α]
 
 /-- A colour multiplicity is admissible if it is zero or congruent to one modulo `k`. -/
 public def Ok (k m : ℕ) : Prop := m = 0 ∨ m % k = 1
@@ -45,6 +43,7 @@ public lemma hall_branch (k : ℕ) (hk : 2 ≤ k) [Inhabited α] (E : Finset ι)
     (hsize : ∀ u ∈ E, k - 1 ≤ (L u).card)
     (hdef : (E.filter (fun u => (L u).card = k - 1)).card ≤ k - 1) :
     ∃ g : ι → α, (∀ u ∈ E, g u ∈ L u) ∧ Set.InjOn g E := by
+  classical
   have hall : ∀ W : Finset E, W.card ≤ (W.biUnion (fun u => L u.1)).card := by
     intro W
     set N := W.biUnion (fun u => L u.1) with hN
@@ -105,6 +104,7 @@ public lemma weighted (k : ℕ) (hk : 2 ≤ k) [Inhabited α] :
       (∀ u ∈ E, L u ⊆ C) → (∀ u ∈ E, k - 1 ≤ (L u).card) →
       ∑ u ∈ E, (p + 1 - (L u).card) + k * k < k * p + 2 * k →
       ∃ g : ι → α, (∀ u ∈ E, g u ∈ L u) ∧ ∀ a, Ok k (E.filter (fun u => g u = a)).card := by
+  classical
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
@@ -228,7 +228,8 @@ public lemma weighted (k : ℕ) (hk : 2 ≤ k) [Inhabited α] :
     · exact Or.inl h
     · rw [h]; exact ok_one hk
 
-public lemma card_filter_erase (E : Finset ι) {u : ι} (hu : u ∈ E) (P : ι → Prop) [DecidablePred P] :
+public lemma card_filter_erase (E : Finset ι) {u : ι} (hu : u ∈ E) (P : ι → Prop)
+    [DecidableEq ι] [DecidablePred P] :
     (E.filter P).card = (if P u then 1 else 0) + ((E.erase u).filter P).card := by
   rw [card_filter, card_filter]
   exact (add_sum_erase E (fun i => if P i then 1 else 0) hu).symm
@@ -240,6 +241,7 @@ public lemma star (k d : ℕ) (hk : 2 ≤ k) (hd : 1 ≤ d) [Fintype α] [Inhabi
       (∀ u ∈ E, k + d - 1 ≤ (L u).card) →
       ∃ g : ι → α, (∀ u ∈ E, g u ∈ L u) ∧
         ∀ a, Ok k ((if a ∈ A then 1 else 0) + (E.filter (fun u => g u = a)).card) := by
+  classical
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>

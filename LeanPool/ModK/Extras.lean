@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ModK.Sharp
 
-
-@[expose] public section
 /-!
 # Further statements from the paper
 
@@ -20,6 +18,7 @@ public import LeanPool.ModK.Sharp
   cannot be relaxed.
 -/
 
+@[expose] public section
 open Finset
 
 namespace ModK
@@ -35,7 +34,7 @@ public lemma not_ok_of_two_le_of_le {k m : ℕ} (h2 : 2 ≤ m) (hm : m ≤ k) : 
 
 section
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
+variable {V : Type*} [Fintype V]
 
 /-- At a vertex of degree at most `k`, a valid colouring uses pairwise distinct colours. -/
 public lemma proper_of_degree_le (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) {C : Type*}
@@ -43,6 +42,7 @@ public lemma proper_of_degree_le (G : SimpleGraph V) [DecidableRel G.Adj] (k : �
     (hv : ∀ a, Ok k (univ.filter (fun u => G.Adj v u ∧ c s(v, u) = a)).card)
     (hdeg : (univ.filter (fun u => G.Adj v u)).card ≤ k) :
     ∀ u u', G.Adj v u → G.Adj v u' → u ≠ u' → c s(v, u) ≠ c s(v, u') := by
+  classical
   intro u u' hu hu' hne heq
   refine not_ok_of_two_le_of_le ?_ ?_ (hv (c s(v, u)))
   · have hsub : ({u, u'} : Finset V)
@@ -160,9 +160,10 @@ public theorem star_sharp (k : ℕ) (hk : 2 ≤ k) :
 /-- **Remark 1 of the paper.** The strict inequality in the weighted list lemma is sharp: `k`
 identical lists consisting of the same `k - 1` colours have total weight exactly `k (p - k + 2)`
 with `p = k - 1`, and admit no valid choice. -/
-public theorem weighted_sharp {ι α : Type*} [DecidableEq ι] [DecidableEq α] (k : ℕ) (hk : 2 ≤ k)
+public theorem weighted_sharp {ι α : Type*} [DecidableEq α] (k : ℕ) (hk : 2 ≤ k)
     (E : Finset ι) (C : Finset α) (hE : E.card = k) (hC : C.card = k - 1) :
     ¬ ∃ g : ι → α, (∀ u ∈ E, g u ∈ C) ∧ ∀ a, Ok k (E.filter (fun u => g u = a)).card := by
+  classical
   rintro ⟨g, hg, hok⟩
   obtain ⟨x, hx, y, hy, hxy, heq⟩ :=
     exists_ne_map_eq_of_card_lt_of_maps_to (by omega : C.card < E.card) hg

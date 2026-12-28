@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ModK.Lists
 
-
-@[expose] public section
 /-!
 # The `1 mod k` chromatic index of `d`-degenerate graphs
 
@@ -16,11 +14,12 @@ Theorem 1 of arXiv 2612.35798: every `d`-degenerate graph has a `1 mod k` edge c
 `k + 2d - 2` colours.
 -/
 
+@[expose] public section
 open Finset
 
 namespace ModK
 
-variable {V α : Type*} [Fintype V] [DecidableEq V] [DecidableEq α]
+variable {V α : Type*} [Fintype V] [DecidableEq α]
 
 /-- The processing argument: vertices are handled from the last one in the order `r` downwards. -/
 public theorem process (G : SimpleGraph V) [DecidableRel G.Adj] (k d : ℕ) (hk : 2 ≤ k) (hd : 1 ≤ d)
@@ -31,6 +30,7 @@ public theorem process (G : SimpleGraph V) [DecidableRel G.Adj] (k d : ℕ) (hk 
       ∃ c : V → V → α, (∀ x y, c x y = c y x) ∧
         (∀ x ∈ P, ∀ a, Ok k (univ.filter (fun u => G.Adj x u ∧ c x u = a)).card) ∧
         (∀ x ∉ P, ∀ u ∈ P, ∀ w ∈ P, G.Adj x u → G.Adj x w → c x u = c x w → u = w) := by
+  classical
   intro n
   induction n with
   | zero =>
@@ -181,6 +181,7 @@ omit [Fintype V] in
 public lemma exists_order (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ) (hG : IsDegenerate G d) :
     ∀ (n : ℕ) (S : Finset V), S.card = n → ∃ r : V → ℕ, Set.InjOn r S ∧
       ∀ v ∈ S, (S.filter (fun u => G.Adj v u ∧ r v < r u)).card ≤ d := by
+  classical
   intro n
   induction n with
   | zero =>
@@ -225,6 +226,7 @@ public theorem modk_chromatic_index_degenerate (G : SimpleGraph V) [DecidableRel
     ∃ c : Sym2 V → Fin (k + 2 * d - 2), ∀ v a,
       (univ.filter (fun u => G.Adj v u ∧ c s(v, u) = a)).card = 0 ∨
       (univ.filter (fun u => G.Adj v u ∧ c s(v, u) = a)).card % k = 1 := by
+  classical
   have : Inhabited (Fin (k + 2 * d - 2)) := ⟨⟨0, by omega⟩⟩
   obtain ⟨r, hinj, hr⟩ := exists_order G d hG _ univ rfl
   have hinj' : Function.Injective r := fun x y h => hinj (mem_coe.mpr (mem_univ x))

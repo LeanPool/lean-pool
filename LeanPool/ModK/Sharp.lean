@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ModK.Main
 
-
-@[expose] public section
 /-!
 # Sharpness for two-degenerate graphs
 
@@ -16,13 +14,14 @@ Theorem 2 of arXiv 2612.35798, in the form: for every `k ≥ 3` there is a `2`-d
 no `1 mod k` edge colouring using `k + 1` colours.
 -/
 
+@[expose] public section
 open Finset
 
 namespace ModK
 
 section Abstract
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
+variable {V : Type*} [Fintype V]
 
 /-- At a vertex of degree at most three, a valid colouring is proper. -/
 public lemma low_vertex (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) (hk : 3 ≤ k) {C : Type*}
@@ -30,10 +29,12 @@ public lemma low_vertex (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) (hk :
     (hv : ∀ a, Ok k (univ.filter (fun u => G.Adj v u ∧ c s(v, u) = a)).card)
     (hdeg : (univ.filter (fun u => G.Adj v u)).card ≤ 3) :
     ∀ u u', G.Adj v u → G.Adj v u' → u ≠ u' → c s(v, u) ≠ c s(v, u') := by
+  classical
   intro u u' hu hu' hne heq
   have h := hv (c s(v, u))
   have h2 : 2 ≤ (univ.filter (fun z => G.Adj v z ∧ c s(v, z) = c s(v, u))).card := by
-    have hsub : ({u, u'} : Finset V) ⊆ univ.filter (fun z => G.Adj v z ∧ c s(v, z) = c s(v, u)) := by
+    have hsub : ({u, u'} : Finset V) ⊆
+        univ.filter (fun z => G.Adj v z ∧ c s(v, z) = c s(v, u)) := by
       intro z hz
       rcases mem_insert.mp hz with rfl | hz
       · exact mem_filter.mpr ⟨mem_univ _, hu, rfl⟩
@@ -50,7 +51,6 @@ public lemma low_vertex (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) (hk :
     · have hk' : (univ.filter (fun z => G.Adj v z ∧ c s(v, z) = c s(v, u))).card = k := by omega
       rw [hk', Nat.mod_self] at h; omega
 
-omit [DecidableEq V] in
 /-- At a vertex of degree `k + 2`, a valid colouring with `k + 1` colours gives the same colour to
 all edges but one. -/
 public lemma hub_vertex (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ)
@@ -97,7 +97,6 @@ public lemma hub_vertex (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ)
     by_contra hcu
     exact hne ⟨u, mem_filter.mpr ⟨(hNmem u).mpr hu, hcu⟩⟩
 
-omit [DecidableEq V] in
 /-- A graph with a rank function in which every vertex has at most `d` neighbours of rank at
 least its own is `d`-degenerate. -/
 public lemma isDegenerate_of_rank (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ) (r : V → ℕ)

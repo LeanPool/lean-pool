@@ -14,7 +14,7 @@ challenge_pair
 
 open Finset
 
-public theorem problem_modk_chromatic_index_degenerate {V : Type*} [Fintype V] [DecidableEq V]
+public theorem problem_modk_chromatic_index_degenerate {V : Type*} [Fintype V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (k d : ℕ) (hk : 2 ≤ k) (hd : 1 ≤ d)
     (hG : ModK.IsDegenerate G d) :
     ∃ c : Sym2 V → Fin (k + 2 * d - 2), ∀ v a,
@@ -49,7 +49,7 @@ public theorem problem_star_sharp (k : ℕ) (hk : 2 ≤ k) :
         (univ.filter (fun u => (ModK.star1 k).Adj v u ∧ c s(v, u) = a)).card % k = 1 :=
   ModK.star_sharp k hk
 
-public theorem problem_weighted_sharp {ι α : Type*} [DecidableEq ι] [DecidableEq α] (k : ℕ)
+public theorem problem_weighted_sharp {ι α : Type*} [DecidableEq α] (k : ℕ)
     (hk : 2 ≤ k) (E : Finset ι) (C : Finset α) (hE : E.card = k) (hC : C.card = k - 1) :
     ¬ ∃ g : ι → α, (∀ u ∈ E, g u ∈ C) ∧
       ∀ a, ModK.Ok k (E.filter (fun u => g u = a)).card :=
