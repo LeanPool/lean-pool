@@ -5,7 +5,7 @@ Authors: Lean Pool contributors
 -/
 module
 
-public import LeanPool.MohrMascheroni.Minimal
+public import LeanPool.MohrMascheroni.Lattice
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -58,4 +58,9 @@ public theorem problem_isLeast_center :
 
 public theorem problem_isLeast_square :
     ∀ {O A : ℂ}, A ≠ O → IsLeast {n | SquareIn O A n} 5 :=
+  sorry
+
+public theorem problem_six_le_of_constructibleIn_part :
+    ∀ {a b : ℂ}, a ≠ b → ∀ {n : ℕ}, 2 ≤ n → ∀ {m : ℕ},
+      ConstructibleIn {a, b} [] m (a + (b - a) / n) → 6 ≤ m :=
   sorry
