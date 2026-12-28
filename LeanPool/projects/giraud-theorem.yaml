@@ -25,6 +25,7 @@ source:
   - Alexander Grothendieck
   - Jean-Louis Verdier
   doi: 10.1007/BFb0081551
+  github_repo: Commutator-IO/GrothendieckArchivesProofs
 license: Apache-2.0
 status: verified
 provenance: AI
