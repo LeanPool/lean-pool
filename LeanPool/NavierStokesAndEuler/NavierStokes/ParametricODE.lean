@@ -291,11 +291,10 @@ theorem solution_integralEquation (A : Coefficient a b E) (x₀ : E) (f : Curve 
 
 theorem solution_initial (A : Coefficient a b E) (x₀ : E) (f : Curve a b E) :
     solution hab A x₀ f ⟨a, le_rfl, hab⟩ = x₀ := by
-  have h := congrArg (fun u : Curve a b E => u ⟨a, le_rfl, hab⟩)
-    (solution_integralEquation hab A x₀ f)
-  dsimp [constantCurve] at h
-  simp only [integrator_apply, intervalIntegral.integral_same, add_zero] at h
-  exact h
+  rw [solution_integralEquation hab A x₀ f]
+  change x₀ + integrator (E := E) hab (applyCoefficient A (solution hab A x₀ f) + f)
+    ⟨a, le_rfl, hab⟩ = x₀
+  rw [integrator_apply, intervalIntegral.integral_same, add_zero]
 
 /-- Solution extension, given by `x₀ + ∫ s in a..t, extend hab (applyCoefficient A (solution hab
 A x₀ f) + f) s`. -/

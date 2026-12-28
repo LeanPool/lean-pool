@@ -416,13 +416,15 @@ def dx : Plane →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ ℝ
 /-- Dy, given by `ContinuousLinearMap.snd ℝ ℝ ℝ`. -/
 def dy : Plane →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ
 
-/-- Lift X, given by `ContinuousLinearMap.smulRightL ℝ Plane ℂ dx`. -/
-def liftX : ℂ →L[ℝ] (Plane →L[ℝ] ℂ) := ContinuousLinearMap.smulRightL ℝ Plane ℂ dx
-/-- Lift Y, given by `ContinuousLinearMap.smulRightL ℝ Plane ℂ dy`. -/
-def liftY : ℂ →L[ℝ] (Plane →L[ℝ] ℂ) := ContinuousLinearMap.smulRightL ℝ Plane ℂ dy
+/-- Lift X, given by `ContinuousLinearMap.smulRightL ℝ ℝ ℝ Plane ℂ dx`. -/
+def liftX : ℂ →L[ℝ] (Plane →L[ℝ] ℂ) := ContinuousLinearMap.smulRightL ℝ ℝ ℝ Plane ℂ dx
+/-- Lift Y, given by `ContinuousLinearMap.smulRightL ℝ ℝ ℝ Plane ℂ dy`. -/
+def liftY : ℂ →L[ℝ] (Plane →L[ℝ] ℂ) := ContinuousLinearMap.smulRightL ℝ ℝ ℝ Plane ℂ dy
 
-@[simp] theorem liftX_apply (c : ℂ) (x : Plane) : liftX c x = x.1 • c := rfl
-@[simp] theorem liftY_apply (c : ℂ) (x : Plane) : liftY c x = x.2 • c := rfl
+@[simp] theorem liftX_apply (c : ℂ) (x : Plane) : liftX c x = x.1 • c := by
+  simp only [liftX, ContinuousLinearMap.smulRightL_apply_apply, dx, ContinuousLinearMap.coe_fst']
+@[simp] theorem liftY_apply (c : ℂ) (x : Plane) : liftY c x = x.2 • c := by
+  simp only [liftY, ContinuousLinearMap.smulRightL_apply_apply, dy, ContinuousLinearMap.coe_snd']
 
 /-- Phase, given by `liftX (freqX k) + liftY (freqY k)`. -/
 def phase (k : Frequency) : Plane →L[ℝ] ℂ := liftX (freqX k) + liftY (freqY k)
@@ -738,7 +740,8 @@ def torusMode (k : Frequency) : C(Torus, ℂ) where
     ((AddCircle.fourier k.2).continuous.comp continuous_snd)
 
 theorem norm_torusMode (k : Frequency) (z : Torus) : ‖torusMode k z‖ = 1 := by
-  simp only [torusMode, AddCircle.fourier_apply, ContinuousMap.coe_mk, Complex.norm_mul, Circle.norm_coe,
+  simp only [torusMode, AddCircle.fourier_apply, ContinuousMap.coe_mk, Complex.norm_mul,
+    Circle.norm_coe,
       mul_one]
 
 /-- Torus series, given by `∑' k, a k * torusMode k z`. -/
@@ -779,7 +782,8 @@ theorem integral_fourier (n : ℤ) :
       if n = 0 then 1 else 0 := by
   have h := (orthonormal_iff_ite.mp (AddCircle.orthonormal_fourier (T := (1 : ℝ)))) 0 n
   rw [ContinuousMap.inner_toLp] at h
-  simpa only [AddCircle.fourier_apply, eq_comm, zero_smul, AddCircle.toCircle_zero, Circle.coe_one, map_one,
+  simpa only [AddCircle.fourier_apply, eq_comm, zero_smul, AddCircle.toCircle_zero, Circle.coe_one,
+    map_one,
       mul_one] using h
 
 theorem integral_torusMode (k : Frequency) :
@@ -1023,7 +1027,8 @@ def unitCoeff (f : ℝ → ℂ) (n : ℤ) : ℂ :=
 theorem unitCoeff_eq_integral (f : ℝ → ℂ) (n : ℤ) :
     unitCoeff f n = ∫ x in (0 : ℝ)..1, AddCircle.fourier (-n) (x : UnitAddCircle) * f x := by
   have h := AddCircle.fourierCoeffOn_eq_integral f n (show (0 : ℝ) < 1 by norm_num)
-  simpa only [unitCoeff, AddCircle.fourier_apply, neg_smul, AddCircle.fourier_neg', AddCircle.fourier_coe_apply',
+  simpa only [unitCoeff, AddCircle.fourier_apply, neg_smul, AddCircle.fourier_neg',
+    AddCircle.fourier_coe_apply',
       Complex.ofReal_one, div_one, sub_zero, ne_eq, one_ne_zero, not_false_eq_true, div_self,
       smul_eq_mul, one_smul] using h
 
@@ -1035,7 +1040,8 @@ theorem unitCoeff_norm_le {f : ℝ → ℂ} {C : ℝ} (n : ℤ)
     (hb : ∀ x ∈ Icc (0 : ℝ) 1, ‖f x‖ ≤ C) : ‖unitCoeff f n‖ ≤ C := by
   rw [unitCoeff_eq_integral]
   have h := intervalIntegral.norm_integral_le_of_norm_le_const
-    (a := (0 : ℝ)) (b := 1) (C := C) (f := fun x => AddCircle.fourier (-n) (x : UnitAddCircle) * f x)
+    (a := (0 : ℝ)) (b := 1) (C := C)
+    (f := fun x => AddCircle.fourier (-n) (x : UnitAddCircle) * f x)
     (fun x hx => by
       have hx' : x ∈ Icc (0 : ℝ) 1 := by
         simpa only [uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1)] using uIoc_subset_uIcc hx
@@ -1148,7 +1154,8 @@ def kernel (k : Frequency) (z : Plane) : ℂ :=
   AddCircle.fourier (-k.1) (z.1 : UnitAddCircle) * AddCircle.fourier (-k.2) (z.2 : UnitAddCircle)
 
 theorem kernel_continuous (k : Frequency) : Continuous (kernel k) :=
-  (((AddCircle.fourier (-k.1)).continuous.comp (AddCircle.continuous_mk' 1)).comp continuous_fst).mul
+  (((AddCircle.fourier (-k.1)).continuous.comp (AddCircle.continuous_mk' 1)).comp
+    continuous_fst).mul
     (((AddCircle.fourier (-k.2)).continuous.comp (AddCircle.continuous_mk' 1)).comp continuous_snd)
 
 theorem coefficient_eq_doubleIntegral (f : Plane → ℂ) (k : Frequency) :
@@ -1423,7 +1430,7 @@ theorem coefficient_lift_eq_torus (f : C(Torus, ℂ)) (k : Frequency) :
     exact unitCoeff_torusLift (fun x : UnitAddCircle => f (x, (y : UnitAddCircle))) k.1
   rw [hinner, unitCoeff_torusLift
     (fun y : UnitAddCircle => AddCircle.fourierCoeff (fun x : UnitAddCircle => f (x, y)) k.1) k.2]
-  unfold fourierCoeff torusCoefficient
+  unfold AddCircle.fourierCoeff torusCoefficient
   rw [show torusMeasure = (AddCircle.haarAddCircle : Measure UnitAddCircle).prod
     AddCircle.haarAddCircle from rfl,
     integral_prod_symm _ (torusCoefficient_integrable f k)]
@@ -1491,7 +1498,8 @@ theorem series_coefficient_lift (f : C(Torus, ℂ))
 theorem coefficient_zero_eq_mean (f : C(Torus, ℂ)) :
     coefficient (torusLift f) 0 = ∫ z, f z ∂torusMeasure := by
   rw [coefficient_lift_eq_torus]
-  simp only [torusCoefficient, torusMode, neg_zero, Prod.fst_zero, AddCircle.fourier_apply, zero_smul,
+  simp only [torusCoefficient, torusMode, neg_zero, Prod.fst_zero, AddCircle.fourier_apply,
+    zero_smul,
       AddCircle.toCircle_zero, Circle.coe_one, Prod.snd_zero, mul_one, ContinuousMap.coe_mk,
       one_mul]
 
@@ -1563,7 +1571,8 @@ theorem series_coefficient {f : Plane → ℂ} (hf : ContDiff ℝ ∞ f)
 theorem coefficient_zero_eq_integral (f : Plane → ℂ) :
     coefficient f 0 = ∫ y in (0 : ℝ)..1, ∫ x in (0 : ℝ)..1, f (x, y) := by
   rw [coefficient_eq_doubleIntegral]
-  simp only [kernel, Prod.fst_zero, neg_zero, AddCircle.fourier_apply, zero_smul, AddCircle.toCircle_zero,
+  simp only [kernel, Prod.fst_zero, neg_zero, AddCircle.fourier_apply, zero_smul,
+    AddCircle.toCircle_zero,
       Circle.coe_one, Prod.snd_zero, mul_one, one_mul]
 
 /-- The final coefficient bridge to the existing inverse construction. -/

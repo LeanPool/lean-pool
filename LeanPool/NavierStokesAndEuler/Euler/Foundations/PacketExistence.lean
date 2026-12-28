@@ -113,15 +113,18 @@ theorem picard_iterate_bound (x : E) (α β : C(Icc a b, E)) (n : ℕ) :
     apply le_trans (picard_iterate_point_bound t₀ hf hLip x α β n t)
     gcongr
     exact abs_sub_le_max_sub t.property.1 t.property.2 _
-  · have hmax : 0 ≤ max (b - t₀.val) (t₀.val - a) := le_max_of_le_left (sub_nonneg.mpr t₀.property.2)
+  · have hmax : 0 ≤ max (b - t₀.val) (t₀.val - a) :=
+      le_max_of_le_left (sub_nonneg.mpr t₀.property.2)
     positivity
 
 theorem exists_picard_fixed_point (x : E) :
     ∃ α : C(Icc a b, E), IsFixedPt (picardStep t₀ hf x) α := by
-  obtain ⟨n, hn⟩ := FloorSemiring.tendsto_pow_div_factorial_atTop (K * max (b - t₀.val) (t₀.val - a))
+  obtain ⟨n, hn⟩ := FloorSemiring.tendsto_pow_div_factorial_atTop
+      (K * max (b - t₀.val) (t₀.val - a))
     |>.eventually (gt_mem_nhds zero_lt_one) |>.exists
   have hnonneg : (0 : ℝ) ≤ (K * max (b - t₀.val) (t₀.val - a)) ^ n / n ! := by
-    have hmax : 0 ≤ max (b - t₀.val) (t₀.val - a) := le_max_of_le_left (sub_nonneg.mpr t₀.property.2)
+    have hmax : 0 ≤ max (b - t₀.val) (t₀.val - a) :=
+      le_max_of_le_left (sub_nonneg.mpr t₀.property.2)
     positivity
   let C : ℝ≥0 := ⟨(K * max (b - t₀.val) (t₀.val - a)) ^ n / n !, hnonneg⟩
   have hcontract : ContractingWith C ((picardStep t₀ hf x)^[n]) :=

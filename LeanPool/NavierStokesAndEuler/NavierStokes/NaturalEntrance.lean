@@ -8,6 +8,9 @@ module
 
 public import LeanPool.NavierStokesAndEuler.NavierStokes.NaturalProfile
 public import LeanPool.NavierStokesAndEuler.NavierStokes.AxisReference
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Entrance estimates for the actual natural profiles

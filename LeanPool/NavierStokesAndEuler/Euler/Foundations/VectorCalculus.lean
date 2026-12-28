@@ -60,7 +60,7 @@ theorem partialDerivative_comm (f : Space → ℝ) (hf : ContDiff ℝ 2 f)
       fderiv ℝ (fderiv ℝ f) x (EuclideanSpace.single b 1) (EuclideanSpace.single a 1) := by
     unfold partialDerivative
     rw [fderiv_clm_apply hd (differentiableAt_const _)]
-    simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add,
+    simp only [fderiv_fun_const, ContinuousLinearMap.comp_zero, zero_add,
         ContinuousLinearMap.flip_apply]
   rw [he, he]
   exact (hf.contDiffAt.isSymmSndFDerivAt (n := 2) (by simp only [

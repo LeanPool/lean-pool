@@ -164,7 +164,8 @@ theorem volterra_inverse_operator (h : C(Icc (0 : ℝ) T, E)) :
 /-- The actual two-sided Volterra equivalence. -/
 def volterraEquiv : C(Icc (0 : ℝ) T,E) ≃L[ℝ] C(Icc (0 : ℝ) T,E) :=
   ContinuousLinearEquiv.ofContinuousLinearMap (volterraOperator T hT B) U.volterraInverse
-    U.volterra_inverse_operator U.volterra_operator_inverse
+    (ContinuousLinearMap.ext U.volterra_operator_inverse)
+    (ContinuousLinearMap.ext U.volterra_inverse_operator)
 
 end Evolution
 

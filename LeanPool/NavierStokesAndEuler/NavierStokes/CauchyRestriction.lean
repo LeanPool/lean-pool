@@ -119,7 +119,7 @@ theorem continuous_integrand (c : ℂ) {ρ σ : ℝ} (hgap : ρ < σ)
     weight (σ - ρ) p.1 • f ⟨p.2.val + circleMap 0 (σ - ρ) p.1,
       translated_mem c hgap p.2 p.1⟩)
   apply ((continuous_weight (sub_pos.mpr hgap)).comp continuous_fst).smul
-  exact f.continuous.comp ((continuous_snd.subtype_val.add
+  exact f.continuous.comp ((continuous_snd.subtypeVal.add
     ((continuous_circleMap 0 (σ - ρ)).comp continuous_fst)).subtype_mk _)
 
 theorem norm_integrand_le (c : ℂ) {ρ σ : ℝ} (hgap : ρ < σ)

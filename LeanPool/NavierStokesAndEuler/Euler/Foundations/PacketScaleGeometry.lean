@@ -132,7 +132,7 @@ theorem polynomial_exponential_decay_summable
   apply hh.congr
   intro n
   have hj : (0 : ℝ) < (J + n : ℕ) := by exact_mod_cast (show 0 < J + n by omega)
-  simp only [rpow_natCast, e, exp_add, exp_log hC, exp_nat_mul,
+  simp only [rpow_natCast, e, exp_add, exp_log hC, exp_natCast_mul,
     exp_log hj, exp_log (hxp n)]
   ring
 
