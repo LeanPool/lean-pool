@@ -177,7 +177,8 @@ theorem proposition_2_7_sup :
       p.1 ⊔ p.2) :=
   continuous_of_preservesDirectedSup <| by
     intro S hS hSdir
-    simpa only using (UpperScottContinuous.sup (β := D) (d := S) hS hSdir (isLUB_sSup S)).sSup_eq.symm
+    simpa only using
+      (UpperScottContinuous.sup (β := D) (d := S) hS hSdir (isLUB_sSup S)).sSup_eq.symm
 
 theorem meet_preservesDirectedSup (x : D) (hD : IsContinuousLattice D) :
     PreservesDirectedSup (fun z => x ⊓ z) := by

@@ -111,7 +111,8 @@ abbrev Nat' : Type _ := {m : M // m ∈ nats zero succ}
 def subZero : Nat' zero succ := ⟨zero, zero_mem_nats zero succ⟩
 
 /-- The successor of the subtype (well-defined by closure `succ_mem_nats`). -/
-def subSucc (n : Nat' zero succ) : Nat' zero succ := ⟨succ n.val, succ_mem_nats zero succ n.property⟩
+def subSucc (n : Nat' zero succ) : Nat' zero succ :=
+  ⟨succ n.val, succ_mem_nats zero succ n.property⟩
 
 /-- **Exercise 4.22 (Scott 1981, PRG-19).** The carved-out subset `N ⊆ N*`, with
 the inherited

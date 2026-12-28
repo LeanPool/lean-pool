@@ -825,7 +825,8 @@ theorem section_uncurry_rel (h : StrictMap V₀ (strictFun V₁ V₂))
         rw [principal_master_eq_bot hY' rfl,
           show smashPair (V₀.principal hX) V₁.bot = (smash V₀ V₁).bot from
             smashPair_eq_bot_iff.mpr (Or.inr rfl),
-          isStrict_iff_apply_bot.mp (smashUncurryMap h).property, NeighborhoodSystem.mem_bot] at hmem
+          isStrict_iff_apply_bot.mp (smashUncurryMap h).property,
+          NeighborhoodSystem.mem_bot] at hmem
         subst hmem
         rw [sstep_master_eq]
         exact h.val.rel_master hX
