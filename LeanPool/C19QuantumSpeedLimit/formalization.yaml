@@ -4,11 +4,13 @@ project:
   name: The four-tick Mandelstam–Tamm limit on a periodic lattice
   description: The centered linearization of a reciprocal two-field cubic-lattice
     update induces a finite Fourier phase generator. Parseval identifies its overlap
-    with the native spatial matter overlap. Under strict stability of the whole free
-    transverse band, no normalized packet reaches zero overlap in fewer than four
-    ticks. An explicit spectral-edge pair reaches the limit at four ticks for an analytically
-    selected stable step. The formalization also proves the full angle inequality
-    and a fixed-step two-mode resonance law.
+    with the native spatial matter overlap. Under the uniform stability bound
+    h > 0 and 425 h² < 4, a normalized positive-frequency transverse tangent packet
+    has nonzero overlap through tick three. A spectral-edge pair reaches zero overlap
+    at tick four at an analytically selected stable step. The angle bound holds at every
+    tick. The cosine survival bound applies when elapsed time times frequency standard
+    deviation is at most π/2. The formalization also proves a fixed-step two-mode
+    resonance law.
   authors:
   - G. D. Partin
   license: MIT
