@@ -33,7 +33,8 @@ theorem sabMgf_eq (m : ℕ) (θ : ℝ) : sabMgf m θ = Real.cosh (θ / 2) ^ m :=
     Real.exp (θ / 2) / 2 + Real.exp (-(θ / 2)) / 2 by ring, add_pow]
   refine Finset.sum_congr rfl fun k hk => ?_
   have hk' : k ≤ m := by simpa [Nat.lt_succ_iff] using hk
-  rw [sab_natCast, div_pow, div_pow, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, Nat.cast_sub hk']
+  rw [sab_natCast, div_pow, div_pow, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul,
+    Nat.cast_sub hk']
   have h2 : (2 : ℝ) ^ k * 2 ^ (m - k) = 2 ^ m := by rw [← pow_add, Nat.add_sub_cancel' hk']
   have h3 : Real.exp (↑k * (θ / 2)) * Real.exp (((m : ℝ) - k) * -(θ / 2)) =
       Real.exp (θ * ((k : ℝ) - m / 2)) := by

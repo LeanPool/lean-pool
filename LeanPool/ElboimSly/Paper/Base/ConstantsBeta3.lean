@@ -68,7 +68,7 @@ theorem exists_B4a {d : ℕ} (hd : 1 ≤ d) :
     linarith
   have h9 : (3 : ℝ) ^ (2 * d) = 9 ^ d := by rw [pow_mul]; norm_num
   have hE2 : Real.exp (t / 2) ^ 2 = Real.exp t := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   have hE : Real.exp (t / 2) ^ (2 * d) = Real.exp t ^ d := by rw [pow_mul, hE2]
   have hu2d : u ^ (2 * d) ≤ 9 ^ d * (Real.exp t ^ d * (t ^ 2) ^ (2 * d)) := by
     calc u ^ (2 * d) ≤ (3 * (t ^ 2 * Real.exp (t / 2))) ^ (2 * d) :=
@@ -108,7 +108,7 @@ theorem exists_B4a {d : ℕ} (hd : 1 ≤ d) :
     rw [← pow_mul, show 2 * (2 * d) = 4 * d by ring]
     exact pow_le_pow_left₀ ht0 htE _
   have hcomb : Real.exp t ^ d * Real.exp t ^ (4 * d) = Real.exp (5 * d * t) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; push_cast; ring
   have hlog0 : 0 ≤ Real.log (24 * 9 ^ d) := Real.log_nonneg (by
     have : (1 : ℝ) ≤ 9 ^ d := one_le_pow₀ (by norm_num)
     linarith)

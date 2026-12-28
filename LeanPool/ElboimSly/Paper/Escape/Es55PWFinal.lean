@@ -51,8 +51,8 @@ theorem pw_phase_circle {x r : ℝ} {β' : ℕ} (h : cycIntPhase β (cycFloor β
 omit [Fact (0 < β)] in
 theorem pth5_back_eq (n : ℕ) (tn : ℝ) (u : EscV k) (β' i : ℕ) (hlog : 1 < Real.log β)
     (ν : Measure (CycS ℕ (k + 2) β)) :
-    (pth5 n tn u β' i hlog ν (escIstar n (escJ n) + 1)).1 =
-      (envPath ν ((0 : ℕ), escPoint n (escJ n) u i, (β' : ℝ), false)).1 := by
+    (pth5 n tn u β' i hlog ν (escIstar n (escJ n) + 1)).val =
+      (envPath ν ((0 : ℕ), escPoint n (escJ n) u i, (β' : ℝ), false)).val := by
   have h : dat (plan5 n β tn u β' i hlog) ν (escIstar n (escJ n) + 1) =
       (((0 : ℕ), escPoint n (escJ n) u i, (β' : ℝ), false) : CycData ℕ (k + 2)) :=
     ent5_data_back n tn u β' i hlog ν
@@ -138,13 +138,13 @@ theorem pw_det (hj4 : 4 ≤ escJ n) (hi1 : 1 ≤ i) (hiI : i ≤ escIstar n (esc
   set δ : CycData ℕ (k + 2) := ((0 : ℕ), entEnd e0, e0.len.toReal, true) with hδ
   set Pt := envPath Ñ δ with hPt
   have hgÑ : Good (cycSlice δ.copy Ñ) := hÑ δ.copy
-  have hqfn : ∀ s, Pt.1.fn s = envWalk Ñ δ s := fun s => by
+  have hqfn : ∀ s, Pt.val.fn s = envWalk Ñ δ s := fun s => by
     rw [hPt, (envPath_len hgÑ).2, envWalk_of_good hÑ]
-  have hPt0 : Pt.1.fn 0 = entEnd e0 := envPath_zero hgÑ
+  have hPt0 : Pt.val.fn 0 = entEnd e0 := envPath_zero hgÑ
   have hpfrc : ∀ s, ∀ᶠ u' in 𝓝[≥] s,
       (fun s => envWalk Ñ δ s - entEnd e0) u' = (fun s => envWalk Ñ δ s - entEnd e0) s := by
     intro s
-    filter_upwards [Pt.1.rc s] with u' hu'
+    filter_upwards [Pt.val.rc s] with u' hu'
     simp only [← hqfn, hu']
   have hyrc : ∀ s, ∀ᶠ u' in 𝓝[≥] s, y u' = y s := by
     rw [hy]; exact contGlue_rc (Real.toNNReal_pos.2 hβ) hpfrc hqrc
@@ -158,7 +158,7 @@ theorem pw_det (hj4 : 4 ≤ escJ n) (hi1 : 1 ≤ i) (hiI : i ≤ escIstar n (esc
     exact hE3 (s : ℝ) hsβ hst (by simp [h0])
   have hgl := contGlue_lt_treg (Real.toNNReal_pos.2 hβ) (fun s => envWalk Ñ δ s - entEnd e0) q hq0
     (t := tstar.toNNReal) (by rw [← hy]; exact hnz)
-  have hyP : ∀ s : ℝ≥0, (s : ℝ) ≤ tstar → Pt.1.fn s = entEnd e0 + y s := by
+  have hyP : ∀ s : ℝ≥0, (s : ℝ) ≤ tstar → Pt.val.fn s = entEnd e0 + y s := by
     intro s hs
     have h1 : y s = envWalk Ñ δ s - entEnd e0 := by
       rw [hy]; exact hgl.2 s ((Real.le_toNNReal_iff_coe_le htspos.le).2 hs)
@@ -166,13 +166,13 @@ theorem pw_det (hj4 : 4 ≤ escJ n) (hi1 : 1 ≤ i) (hiI : i ≤ escIstar n (esc
   -- PWPath
   have hP : PWPath β j u (entEnd e0) (eB.path.jv a) tstar Pt := by
     refine ⟨fun s hs => ?_, fun s hs1 hs2 => ?_, fun s hs => ?_⟩
-    · have := hE2 (s : ℝ) s.2 hs
+    · have := hE2 (s : ℝ) s.val_nonneg hs
       simp only [Real.toNNReal_coe] at this
       rw [hyP s hs]; exact this
     · have := hE3 (s : ℝ) hs1 hs2
       simp only [Real.toNNReal_coe] at this
       rw [hyP s hs2]; exact this
-    · have := hE4 (s : ℝ) s.2 hs
+    · have := hE4 (s : ℝ) s.val_nonneg hs
       simp only [Real.toNNReal_coe] at this
       rw [hyP s (by linarith)]; exact this
   -- agreement
@@ -197,14 +197,14 @@ theorem pw_det (hj4 : 4 ≤ escJ n) (hi1 : 1 ≤ i) (hiI : i ≤ escIstar n (esc
     · exact h h2
   -- assemble
   have hagree : ∀ s : ℝ≥0, (s : ℝ) < tstar →
-      ElboimSly.cycWalk (copyEnv ν 0) 0 0 (ξ.toReal + s) = Pt.1.fn s := by
+      ElboimSly.cycWalk (copyEnv ν 0) 0 0 (ξ.toReal + s) = Pt.val.fn s := by
     intro s hs
     rw [hcopy, ← hLr]
     have hvc' : ElboimSly.cycWalk (cycSlice 0 ν) 0 0 e0.len.toReal = entEnd e0 := by
       rw [hLr]; exact hvc
     rw [pw_restart hν (by rw [hLr]; exact hξr0) hvc' s, hqfn, hagr s hs]
   have hlim : ∃ l : ℝ, l < tstar ∧ ∀ s : ℝ≥0, l < s → (s : ℝ) < tstar →
-      Pt.1.fn s = eB.path.jv a := by
+      Pt.val.fn s = eB.path.jv a := by
     obtain ⟨hnj⟩ := (⟨hNo⟩ : Nonempty (noJumpRat y tstar))
     obtain ⟨l, -, hl, hls⟩ := (noJumpRat_iff hyrc htspos).1 hnj
     refine ⟨l, hl, fun s hs1 hs2 => ?_⟩
@@ -213,12 +213,12 @@ theorem pw_det (hj4 : 4 ≤ escJ n) (hi1 : 1 ≤ i) (hiI : i ≤ escIstar n (esc
     rw [Real.toNNReal_coe] at this
     rw [this]
     simpa using hE1
-  have hbw : (envPath ν ((0 : ℕ), escPoint n j u i, (β' : ℝ), false)).1.fn r = eB.path.jv a := by
+  have hbw : (envPath ν ((0 : ℕ), escPoint n j u i, (β' : ℝ), false)).val.fn r = eB.path.jv a := by
     rw [← pth5_back_eq n tn u β' i hlog ν, ← ent5_fn n tn u β' i hlog ν _ (s := r)
       (by rw [hlen]; exact ENNReal.coe_toNNReal_le_self)]
     rfl
   have hbQ : ∀ s : ℝ≥0, 0 < s → s ≤ r →
-      (envPath ν ((0 : ℕ), escPoint n j u i, (β' : ℝ), false)).1.left s ∈ escQ j u := by
+      (envPath ν ((0 : ℕ), escPoint n j u i, (β' : ℝ), false)).val.left s ∈ escQ j u := by
     intro s hs hsr
     have hl : (s : ℝ≥0∞) ≤ eB.len := by
       rw [hlen]; exact le_trans (by exact_mod_cast hsr) ENNReal.coe_toNNReal_le_self

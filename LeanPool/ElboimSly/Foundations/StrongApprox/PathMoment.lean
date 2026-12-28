@@ -76,9 +76,9 @@ theorem one_level {m : ℕ} {χ : ℝ → ℕ} (hχ : HasLaw χ (binomial m saha
       nlinarith
     have e2 : Real.exp (6 * theta0 * (√(χ y : ℝ) - √((m : ℝ) / 2)) ^ 2) =
         Real.exp (3 * theta0 * (√(χ y : ℝ) - √((m : ℝ) / 2)) ^ 2) ^ 2 := by
-      rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
     have e3 : Real.exp (1 / 4 * y ^ 2) = Real.exp (1 / 8 * y ^ 2) ^ 2 := by
-      rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
     rw [e1, e2, e3]
     nlinarith [sq_nonneg (Real.exp (3 * theta0 * (√(χ y : ℝ) - √((m : ℝ) / 2)) ^ 2) -
       Real.exp (1 / 8 * y ^ 2))]

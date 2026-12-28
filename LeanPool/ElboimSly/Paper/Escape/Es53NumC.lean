@@ -114,7 +114,7 @@ theorem errD_le (C c : ℝ) (hC : 0 ≤ C) (m₁ n : ℕ) (hc : Real.log 16 + 1 
         linarith
       nlinarith
     have h16 : ((4 : ℝ) ^ m) ^ 2 = Real.exp (m * Real.log 16) := by
-      rw [Real.exp_nat_mul, Real.exp_log (by norm_num), ← pow_mul, mul_comm, pow_mul]; norm_num
+      rw [Real.exp_natCast_mul, Real.exp_log (by norm_num), ← pow_mul, mul_comm, pow_mul]; norm_num
     have hmpos : (0 : ℝ) < m := by
       have : (1 : ℝ) ≤ m₁ := by exact_mod_cast hm
       linarith
@@ -122,7 +122,7 @@ theorem errD_le (C c : ℝ) (hC : 0 ≤ C) (m₁ n : ℕ) (hc : Real.log 16 + 1 
     have : (m : ℝ) * Real.log 16 + -(c * (m : ℝ) ^ 2) ≤ -(1 : ℝ) * m := by nlinarith
     calc C * Real.exp (↑m * Real.log 16 + -(c * (m : ℝ) ^ 2)) ≤ C * Real.exp (-(1 : ℝ) * m) :=
           mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 this) hC
-      _ = C * Real.exp (-1) ^ m := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = C * Real.exp (-1) ^ m := by rw [← Real.exp_natCast_mul]; ring_nf
   refine (Finset.sum_le_sum hterm).trans ?_
   rw [← ENNReal.ofReal_sum_of_nonneg (fun m _ => by positivity)]
   refine ENNReal.ofReal_le_ofReal ?_
@@ -141,7 +141,7 @@ theorem errD_le (C c : ℝ) (hC : 0 ≤ C) (m₁ n : ℕ) (hc : Real.log 16 + 1 
   have : Real.exp (-1) ^ m₁ / (1 - Real.exp (-1)) ≤ 2 * Real.exp (-(m₁ : ℝ)) := by
     rw [div_le_iff₀ (by linarith)]
     have : Real.exp (-1) ^ m₁ = Real.exp (-(m₁ : ℝ)) := by
-      rw [← Real.exp_nat_mul]; ring_nf
+      rw [← Real.exp_natCast_mul]; ring_nf
     rw [this]
     nlinarith [Real.exp_pos (-(m₁ : ℝ))]
   calc C * ∑ m ∈ Finset.Icc m₁ n, Real.exp (-1) ^ m ≤ C * (2 * Real.exp (-(m₁ : ℝ))) :=

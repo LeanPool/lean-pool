@@ -49,7 +49,7 @@ noncomputable def step78Plan (d : ℕ) (β : ℝ) (u : Fin d → ℤ) (q : ℝ) 
 theorem step78Plan_dl_hat (u : Fin d → ℤ) (q : ℝ) (Tn : ℝ≥0) (k : ℕ) (ρ : CycRecN Unit d k)
     (p : CycPath d) (n : ℕ) :
     (step78Plan d β u q Tn).dl k ((step78Plan d β u q Tn).hatRec k ρ p n) =
-      if k = 0 then (Tn : ℝ≥0∞) - p.1.jt n else ⊤ := by
+      if k = 0 then (Tn : ℝ≥0∞) - p.val.jt n else ⊤ := by
   simp [step78Plan, CycPlan.hatRec, CycRec.snoc, CycEntry.len, CycPath.cut]
 
 /-- Walk 1 is stopped at length `t'_n`. -/
@@ -57,12 +57,12 @@ theorem step78Plan_stopLen_zero (u : Fin d → ℤ) (q : ℝ) (Tn : ℝ≥0) (ρ
     (p : CycPath d) : (step78Plan d β u q Tn).stopLen 0 ρ p = Tn := by
   unfold CycPlan.stopLen
   apply le_antisymm
-  · set n := p.1.cnt Tn with hn
-    have hja : p.1.jt n ≤ Tn := (p.1.jt_le_iff n Tn).2 le_rfl
-    have hjb : (Tn : ℝ≥0∞) < p.1.jt (n + 1) := by
+  · set n := p.val.cnt Tn with hn
+    have hja : p.val.jt n ≤ Tn := (p.val.jt_le_iff n Tn).2 le_rfl
+    have hjb : (Tn : ℝ≥0∞) < p.val.jt (n + 1) := by
       by_contra h
       rw [not_lt] at h
-      have := (p.1.jt_le_iff (n + 1) Tn).1 h
+      have := (p.val.jt_le_iff (n + 1) Tn).1 h
       omega
     refine sInf_le (Or.inr ⟨n, lt_of_le_of_lt hja ENNReal.coe_lt_top, ?_, ?_⟩)
     · rw [step78Plan_dl_hat]; simpa using (add_tsub_cancel_of_le hja).symm

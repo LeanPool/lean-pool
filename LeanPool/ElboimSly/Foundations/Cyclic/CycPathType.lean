@@ -125,7 +125,8 @@ theorem CPath.UnitJumps.cut {p : CPath (Fin d → ℤ)} (h : p.UnitJumps) (ℓ :
     exact h s hs1
 
 /-- The truncation `(ℓ, p(· ∧ ℓ))` of a nearest-neighbour path. -/
-noncomputable def CycPath.cut (p : CycPath d) (ℓ : ℝ≥0∞) : CycPath d := ⟨p.1.cut ℓ, p.2.cut ℓ⟩
+noncomputable def CycPath.cut (p : CycPath d) (ℓ : ℝ≥0∞) : CycPath d :=
+  ⟨p.val.cut ℓ, p.property.cut ℓ⟩
 
 end ElboimSly.Cyclic
 

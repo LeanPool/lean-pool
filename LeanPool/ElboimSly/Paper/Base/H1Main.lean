@@ -63,7 +63,7 @@ theorem es8_lemma_8_1 {d : ℕ} (hd : 5 ≤ d) {β : ℝ} [Fact (0 < β)] (hβ :
   have hn1' : Classical.choose (StrongApprox.sa_base_coupling d hd1) ≤ n := by
     unfold es8n1 at hn1; rwa [dite_eq_left hd1] at hn1
   obtain ⟨Ω', mΩ', P', N', B, hPr, hN', hB, hSRW, hcplP⟩ :=
-    Classical.choose_spec (StrongApprox.sa_base_coupling d hd1) n hn1' (T : ℝ) T.2 hTle
+    Classical.choose_spec (StrongApprox.sa_base_coupling d hd1) n hn1' (T : ℝ) T.val_nonneg hTle
   have := hPr
   -- parameters
   set R : ℝ := (n : ℝ) ^ 2 * √(T : ℝ) with hRdef
@@ -195,7 +195,7 @@ theorem es8_lemma_8_1 {d : ℕ} (hd : 5 ≤ d) {β : ℝ} [Fact (0 < β)] (hβ :
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) hvol
     have hn20' : (20 : ℝ) ≤ n := by exact_mod_cast hn20
     have : 1 / (n : ℝ) ≤ 1 / 20 := one_div_le_one_div_of_le (by norm_num) hn20'
-    have hT0 : (0 : ℝ) ≤ T := T.2
+    have hT0 : (0 : ℝ) ≤ T := T.val_nonneg
     nlinarith
   -- transfer
   have hΓ : (1 : ℝ≥0∞) ≤ P' {ω | Z' ω ∈ h1Set β T ((9 / 10 + 1 / (n : ℝ)) * (T : ℝ))} +

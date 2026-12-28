@@ -43,7 +43,8 @@ theorem _root_.ElboimSly.IsStandardBrownianMotion.lintegral_discrete_stopping
         (fun ω => ∫⁻ w, Φ (B (τ ω).toNNReal ω) w ∂(wienerMeasure d)) ω ∂P := by
   have : Countable T := hT.to_subtype
   let S : T → Set Ω := fun a => E ∩ {ω | τ ω = ((a.val : ℝ≥0) : ℝ≥0∞)}
-  have hSm : ∀ a, MeasurableSet (S a) := fun a => bmFiltration_le hB.measurable a.val _ (hE a.val a.property)
+  have hSm : ∀ a, MeasurableSet (S a) :=
+    fun a => bmFiltration_le hB.measurable a.val _ (hE a.val a.property)
   have hSd : Pairwise (Function.onFun Disjoint S) := by
     intro a b hab
     refine Set.disjoint_left.2 fun ω ha hb => hab ?_

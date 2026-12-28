@@ -59,7 +59,7 @@ theorem ae_shiftPath_mem_cycCF {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω
         have : (0 : ℝ) < k := by exact_mod_cast hk
         have hbr : (0 : ℝ) < b := by exact_mod_cast hb
         have : (0 : ℝ) < (k : ℝ) * b := by positivity
-        have h0 : (0 : ℝ) ≤ s₁ := s₁.2
+        have h0 : (0 : ℝ) ≤ s₁ := s₁.val_nonneg
         linarith
       filter_upwards [ae_not_isJump hN hkpos] with ω hω _ using hω
     · exact Filter.Eventually.of_forall fun ω h => absurd h hk
@@ -88,7 +88,7 @@ theorem cyc_hit_couple_driven_regen_e {Ω : Type} [mΩ : MeasurableSpace Ω] {P 
     P (A ∩ {ω | T ω < ⊤} ∩ {ω | drivenRegenFrom b (thetaAt T (canonical d N₀) ω) ∈ Γ}) =
       P (A ∩ {ω | T ω < ⊤}) * P {ω | drivenRegenFrom b (canonical d N₀ ω) ∈ Γ} := by
   have hZ := canonical_isSRW hN₀
-  have hΦ : Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} => drivenRegenFrom b x.1 :=
+  have hΦ : Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} => drivenRegenFrom b x.val :=
     measurable_pi_iff.2 (measurable_drivenRegenFrom_subtype hb)
   obtain ⟨Γ'', hΓ'', hEq⟩ := (MeasurableSpace.measurableSet_comap).1 (hΦ hΓ)
   have key : ∀ y, IsRegPath y → (y ∈ Γ'' ↔ drivenRegenFrom b y ∈ Γ) := fun y hy => by

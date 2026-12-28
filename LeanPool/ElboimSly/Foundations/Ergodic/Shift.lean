@@ -215,14 +215,14 @@ theorem exists_disjoint_edgeShift {F : Set (Edge d)} (hF : F.Finite) :
     refine hF.biUnion fun e _ => ?_
     obtain ⟨e, _⟩ := e
     induction e using Sym2.ind with
-    | h a b => exact (Set.toFinite {a, b}).subset (by intro u hu; simpa [Sym2.mem_iff] using hu)
+    | mk a b => exact (Set.toFinite {a, b}).subset (by intro u hu; simpa [Sym2.mem_iff] using hu)
   obtain ⟨M, hM⟩ := (hfin.image (fun u => ‖u‖)).bddAbove
   refine ⟨2 * M, fun z hz => ?_⟩
   rw [Set.disjoint_left]
   intro e he he'
   have hex : ∀ s : Sym2 (Fin d → ℤ), ∃ u, u ∈ s := fun s => by
     induction s using Sym2.ind with
-    | h a b => exact ⟨a, Sym2.mem_mk_left a b⟩
+    | mk a b => exact ⟨a, Sym2.mem_mk_left a b⟩
   obtain ⟨u, hu⟩ := hex e.val
   have h1 : ‖u‖ ≤ M := hM ⟨u, ⟨e, he, hu⟩, rfl⟩
   have h2 : ‖u + z‖ ≤ M :=

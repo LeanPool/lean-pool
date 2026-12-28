@@ -50,7 +50,7 @@ theorem ofReal_add_le_stepThit {β : ℝ} [Fact (0 < β)] (hd : 1 ≤ d) (hβ1 :
     exists_Ico_const_stepExt hreg.rc s
   have hαt : αx (t : ℝ) = (stepAlpha β x t : ℝ) := by simp [hαx]
   have hrel' : IsRelaxedTimeWrt β wx (αx (t : ℝ)) (t : ℝ) := by simpa [hαx] using hrel
-  have hgt := stepThit_gt_of_relaxed hd hβ1 (α := αx) hrc t.2 hrel'
+  have hgt := stepThit_gt_of_relaxed hd hβ1 (α := αx) hrc t.val_nonneg hrel'
   by_contra hlt
   rw [not_le] at hlt
   obtain ⟨h, hh⟩ : ∃ h, stepThit β wx αx (t : ℝ) = h := ⟨_, rfl⟩
@@ -80,7 +80,7 @@ theorem ofReal_add_le_stepThit {β : ℝ} [Fact (0 < β)] (hd : 1 ≤ d) (hβ1 :
   rw [iInf_lt_iff] at hlt3
   obtain ⟨hs, hslt⟩ := hlt3
   obtain ⟨hts, s', ⟨k, hk⟩, hαs, hs't, hnorm⟩ := hs
-  have hs0 : 0 ≤ s := le_trans t.2 hts.le
+  have hs0 : 0 ≤ s := le_trans t.val_nonneg hts.le
   have hhs : h ≤ ENNReal.ofReal s := by
     rw [← hh]; exact iInf₂_le s ⟨hts, s', ⟨k, hk⟩, hαs, hs't, hnorm⟩
   have hrs : hr ≤ s := by

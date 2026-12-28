@@ -70,7 +70,7 @@ theorem drivenSigma_mono (b : ℝ≥0) (x : ℝ≥0 → Fin d → ℤ) : Monoton
 
 theorem le_pathTreg (b : ℝ≥0) (w : ℝ≥0 → Fin d → ℤ) : (b : ℝ≥0∞) ≤ pathTreg b w := by
   refine le_iInf fun k => ?_
-  have : (1 : ℝ≥0) ≤ k.1 := by exact_mod_cast k.2.1
+  have : (1 : ℝ≥0) ≤ k.val := by exact_mod_cast k.property.1
   exact_mod_cast le_mul_of_one_le_left zero_le this
 
 theorem gluedCount_eq {σ : ℕ → ℝ≥0∞} (hm : Monotone σ) {n : ℕ} {t : ℝ≥0} (h1 : σ n ≤ t)

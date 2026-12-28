@@ -142,8 +142,9 @@ theorem good_singleton (hν : ν ∈ goodSet d) (v : Dir d) {t : ℝ} (ht : 0 < 
   have hs : ∀ i, MeasurableSet (s i) := fun i => measurableSet_rect _ _ measurableSet_Ioc
   have hd : Directed (· ⊇ ·) s := by
     intro i j
-    refine ⟨⟨max i.val j.val, lt_max_of_lt_left i.property.1, by rw [Rat.cast_max]; exact max_lt i.property.2 j.property.2⟩,
-      ?_, ?_⟩
+    refine ⟨⟨max i.val j.val, lt_max_of_lt_left i.property.1, ?_⟩, ?_, ?_⟩
+    · rw [Rat.cast_max]
+      exact max_lt i.property.2 j.property.2
     · exact prod_mono subset_rfl (Ioc_subset_Ioc_left (by exact_mod_cast le_max_left _ _))
     · exact prod_mono subset_rfl (Ioc_subset_Ioc_left (by exact_mod_cast le_max_right _ _))
   have hn : ∀ i, ∃ n : ℕ, ν (s i) = n := fun i =>

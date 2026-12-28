@@ -46,11 +46,11 @@ theorem stepEdge_injective (w : Fin d → ℤ) : Function.Injective (stepEdge w)
 
 theorem exists_stepEdge (w : Fin d → ℤ) (e : Edge d) (he : Edge.Mem w e) :
     ∃ v : Dir d, stepEdge w v = e := by
-  obtain ⟨u, u', hu, hadj⟩ := e.2
-  have hw : w ∈ e.1 := he
+  obtain ⟨u, u', hu, hadj⟩ := e.property
+  have hw : w ∈ e.val := he
   rw [hu, Sym2.mem_iff] at hw
   -- the other endpoint `x` of `e` satisfies `s(w, x) = e` and `‖w - x‖₁ = 1`
-  obtain ⟨x, hx, hxe⟩ : ∃ x : Fin d → ℤ, ∑ i, |w i - x i| = 1 ∧ e.1 = s(w, x) := by
+  obtain ⟨x, hx, hxe⟩ : ∃ x : Fin d → ℤ, ∑ i, |w i - x i| = 1 ∧ e.val = s(w, x) := by
     rcases hw with rfl | rfl
     · exact ⟨u', hadj, hu⟩
     · refine ⟨u, ?_, by rw [hu, Sym2.eq_swap]⟩
@@ -89,7 +89,7 @@ theorem exists_stepEdge (w : Fin d → ℤ) (e : Edge d) (he : Edge.Mem w e) :
         by_cases hd : x j = w j + 1 <;> simp [hd] <;> omega
     · simp [Dir.vec, Pi.single_eq_of_ne hj, hothers j hj]
   refine ⟨(i, decide (x i = w i + 1)), Subtype.ext ?_⟩
-  change s(w, w + Dir.vec (i, decide (x i = w i + 1))) = e.1
+  change s(w, w + Dir.vec (i, decide (x i = w i + 1))) = e.val
   rw [hxe, ← hx']
 
 end ElboimSly.Cyclic

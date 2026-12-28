@@ -71,7 +71,7 @@ theorem regenCount_rlc (ν : ℕ → Measure (RingSpace d β)) {s : ℝ} (hs : 0
 theorem regen_pair_rc {ν : ℕ → Measure (RingSpace d β)} (hg : ∀ k, Good (ν k)) (s : ℝ≥0) :
     (∀ᶠ u : ℝ≥0 in 𝓝[≥] s, regenWalk ν (u : ℝ) = regenWalk ν (s : ℝ)) ∧
       (∀ᶠ u : ℝ≥0 in 𝓝[≥] s, regenStart ν (u : ℝ) = regenStart ν (s : ℝ)) := by
-  have hs : (0 : ℝ) ≤ s := s.2
+  have hs : (0 : ℝ) ≤ s := s.val_nonneg
   obtain ⟨ε₁, hε₁, h₁⟩ := regenWalk_rlc hg hs
   obtain ⟨ε₂, hε₂, h₂⟩ := regenCount_rlc ν hs
   refine ⟨eventually_nhdsGE_of_ico hε₁ h₁, eventually_nhdsGE_of_ico hε₂ fun s' hs' => ?_⟩

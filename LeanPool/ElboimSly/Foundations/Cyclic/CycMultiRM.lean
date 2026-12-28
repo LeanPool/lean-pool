@@ -56,9 +56,9 @@ theorem trunc_envFinal_initial (ν : Measure (CycS I d β)) (s : ℝ≥0) :
     change CycEntry.cut (CycSchemeEnv.dat P ν k, (CycSchemeEnv.pth P ν k).cut
         (sInf (CycSchemeEnv.cand P ν k))) ((s : ℝ≥0∞) - CycSchemeEnv.lam P ν k) = _
     refine Prod.ext rfl (Subtype.ext ?_)
-    change ((CycSchemeEnv.pth P ν k).1.cut (sInf (CycSchemeEnv.cand P ν k))).cut
+    change ((CycSchemeEnv.pth P ν k).val.cut (sInf (CycSchemeEnv.cand P ν k))).cut
         ((s : ℝ≥0∞) - CycSchemeEnv.lam P ν k) =
-      ((envPath ν (CycSchemeEnv.dat P ν k)).1.cut ((s : ℝ≥0∞) - CycSchemeEnv.lam P ν k))
+      ((envPath ν (CycSchemeEnv.dat P ν k)).val.cut ((s : ℝ≥0∞) - CycSchemeEnv.lam P ν k))
     have hlen : (P.E (CycSchemeEnv.rule P ν) k).len = sInf (CycSchemeEnv.cand P ν k) := by
       rw [CycSchemeEnv.E_eq]
       exact CPath.cut_len _ _

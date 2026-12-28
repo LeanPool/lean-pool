@@ -133,22 +133,22 @@ theorem measurableSet_cycMerges (u₁ u₂ : Fin d → ℤ) (q₁ q₂ t' : ℝ)
     MeasurableSet {ν : Measure (RingSpace d β) | Good ν ∧ cycMerges ν u₁ u₂ q₁ q₂ t'} := by
   refine measurableSet_good_and ?_
   let eqs : ℝ → Set (GoodSet d β) :=
-    fun s => {ν | cycWalk ν.1 u₁ q₁ s = cycWalk ν.1 u₂ q₂ (s + (0:ℝ))}
+    fun s => {ν | cycWalk ν.val u₁ q₁ s = cycWalk ν.val u₂ q₂ (s + (0:ℝ))}
   have key : ∀ (δ : ℝ) (s : ℝ), 0 ≤ s → 0 ≤ s + δ →
-      MeasurableSet {ν : GoodSet d β | cycWalk ν.1 u₁ q₁ s = cycWalk ν.1 u₂ q₂ (s + δ)} :=
+      MeasurableSet {ν : GoodSet d β | cycWalk ν.val u₁ q₁ s = cycWalk ν.val u₂ q₂ (s + δ)} :=
     fun δ s h1 h2 =>
       measurableSet_eq_fun (measurable_cycWalk u₁ q₁ h1) (measurable_cycWalk u₂ q₂ h2)
-  have : {ν : GoodSet d β | cycMerges ν.1 u₁ u₂ q₁ q₂ t'} = ⋃ k : ℤ,
+  have : {ν : GoodSet d β | cycMerges ν.val u₁ u₂ q₁ q₂ t'} = ⋃ k : ℤ,
       ({_ν : GoodSet d β | max 0 (-(q₁ - q₂ - k * β)) ≤ min t' (t' - (q₁ - q₂ - k * β))} ∩
         ((⋃ r : ℚ, {ν : GoodSet d β | (r : ℝ) ∈ Ico (max 0 (-(q₁ - q₂ - k * β)))
-            (min t' (t' - (q₁ - q₂ - k * β))) ∧ cycWalk ν.1 u₁ q₁ r =
-              cycWalk ν.1 u₂ q₂ (r + (q₁ - q₂ - k * β))}) ∪
+            (min t' (t' - (q₁ - q₂ - k * β))) ∧ cycWalk ν.val u₁ q₁ r =
+              cycWalk ν.val u₂ q₂ (r + (q₁ - q₂ - k * β))}) ∪
           {ν : GoodSet d β | max 0 (-(q₁ - q₂ - k * β)) ≤ min t' (t' - (q₁ - q₂ - k * β)) ∧
-            cycWalk ν.1 u₁ q₁ (min t' (t' - (q₁ - q₂ - k * β))) =
-            cycWalk ν.1 u₂ q₂ (min t' (t' - (q₁ - q₂ - k * β)) + (q₁ - q₂ - k * β))})) := by
+            cycWalk ν.val u₁ q₁ (min t' (t' - (q₁ - q₂ - k * β))) =
+            cycWalk ν.val u₂ q₂ (min t' (t' - (q₁ - q₂ - k * β)) + (q₁ - q₂ - k * β))})) := by
     ext ν
     simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_union]
-    rw [cycMerges_iff_rational ν.2]
+    rw [cycMerges_iff_rational ν.property]
     constructor
     · rintro ⟨k, hle, h⟩
       exact ⟨k, hle, h.imp id (fun h' => ⟨hle, h'⟩)⟩
@@ -160,14 +160,14 @@ theorem measurableSet_cycMerges (u₁ u₂ : Fin d → ℤ) (q₁ q₂ t' : ℝ)
   refine MeasurableSet.union (MeasurableSet.iUnion fun r => ?_) ?_
   · have hh := measurableSet_and_of (α := GoodSet d β)
       ((r : ℝ) ∈ Ico (max 0 (-δ)) (min t' (t' - δ)))
-      (A := {ν : GoodSet d β | cycWalk ν.1 u₁ q₁ r = cycWalk ν.1 u₂ q₂ (r + δ)}) (fun h =>
+      (A := {ν : GoodSet d β | cycWalk ν.val u₁ q₁ r = cycWalk ν.val u₂ q₂ (r + δ)}) (fun h =>
         key δ r ((le_max_left _ _).trans h.1) (by
           have hLower := (le_max_right 0 (-δ)).trans h.1
           linarith only [hLower]))
     exact hh
   · refine measurableSet_and_of (α := GoodSet d β) (max 0 (-δ) ≤ min t' (t' - δ))
-      (A := {ν | cycWalk ν.1 u₁ q₁ (min t' (t' - δ)) =
-        cycWalk ν.1 u₂ q₂ (min t' (t' - δ) + δ)}) (fun hle => ?_)
+      (A := {ν | cycWalk ν.val u₁ q₁ (min t' (t' - δ)) =
+        cycWalk ν.val u₂ q₂ (min t' (t' - δ) + δ)}) (fun hle => ?_)
     exact key δ _ ((le_max_left _ _).trans hle) (by have := le_max_right 0 (-δ); linarith)
 
 /-- The event `Ω(u₁, u₂, q₁, q₂; t')` is measurable (on `Good`). -/

@@ -70,7 +70,8 @@ lemma measurableSet_hitEvent {m : MeasurableSpace Ω} {a b : ℝ≥0} (hab : a �
   rw [e]
   refine Finset.measurableSet_biUnion _ fun i hi => ?_
   refine MeasurableSet.iInter fun n => MeasurableSet.iUnion fun q => ?_
-  exact measurableSet_lt ((hm _ (hI i hi)).sub (hm _ (q.property.2.trans hab))).norm measurable_const
+  exact measurableSet_lt
+    ((hm _ (hI i hi)).sub (hm _ (q.property.2.trans hab))).norm measurable_const
 
 omit mΩ in
 lemma measurableSet_oscBad {m : MeasurableSpace Ω} {a b : ℝ≥0}

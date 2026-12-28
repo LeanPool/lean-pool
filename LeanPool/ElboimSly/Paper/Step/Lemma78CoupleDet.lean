@@ -41,7 +41,7 @@ theorem step78_envFn_restart {ν : Measure (Unit × RingSpace d β)} (hν : CycG
     (u : Fin d → ℤ) (q : ℝ) (ζ s : ℝ≥0) :
     envFn ν (step78Datum u q (cycSlice () ν) ζ) s = cycWalk (cycSlice () ν) u q ((ζ : ℝ) + s) := by
   rw [step78_envFn_fwd ν _ rfl]
-  exact cycWalk_restart (hν ()) u q ζ.2 s.2
+  exact cycWalk_restart (hν ()) u q ζ.val_nonneg s.val_nonneg
 
 /-- If a point of the region of the restarted walk lies in `R_{t'_n + ζ}`, then one of the
 approach conditions fails. -/
@@ -61,14 +61,14 @@ theorem step78_separation {ν : Measure (Unit × RingSpace d β)} (hν : CycGood
   rintro ⟨s, hs0, hsr, -, h2, h3⟩
   have hsr' : s ≤ r := by
     simpa [CycEntry.len, CycPath.cut] using hsr
-  have hleft : Edge.Mem ((envPath ν δ).1.left s) x.2.1 := by
+  have hleft : Edge.Mem ((envPath ν δ).val.left s) x.2.1 := by
     have := h3
     simp only [CycEntry.path, CycPath.cut] at this
     rwa [CPath.left_cut _ _ hs0 (by exact_mod_cast hsr')] at this
   -- the left limit of the restarted walk
   have hz : ∀ᶠ a : ℝ≥0 in 𝓝[<] s, cycWalk (cycSlice () ν) u q ((ζ : ℝ) + a) =
-      (envPath ν δ).1.left s := by
-    filter_upwards [(envPath ν δ).1.eventually_left hs0] with a ha
+      (envPath ν δ).val.left s := by
+    filter_upwards [(envPath ν δ).val.eventually_left hs0] with a ha
     rw [← ha, (envPath_len (δ := δ) (hν ())).2, hδ, step78_envFn_restart hν]
   obtain ⟨l1, hl1, hz1⟩ := exists_Ioo_of_eventually_left hs0 hz
   have hclock : x.2.2 = (((q + ζ + s : ℝ)) : AddCircle β) := by
@@ -85,7 +85,7 @@ theorem step78_separation {ν : Measure (Unit × RingSpace d β)} (hν : CycGood
     have := hnear ((ζ : ℝ) + a) (by simp) (by
       have : (a : ℝ) < s := by exact_mod_cast has
       have : (s : ℝ) ≤ r := by exact_mod_cast hsr'
-      linarith) (a' : ℝ) ⟨a'.2, by
+      linarith) (a' : ℝ) ⟨a'.val_nonneg, by
         have : (a' : ℝ) < r1 := by exact_mod_cast ha'r
         have : (r1 : ℝ) ≤ Tn := by exact_mod_cast hr1T
         linarith⟩
@@ -103,8 +103,8 @@ theorem step78_separation {ν : Measure (Unit × RingSpace d β)} (hν : CycGood
     have hm1 : m ≤ (s : ℝ) - l1 := min_le_left _ _
     have hm2' : m ≤ (r2 : ℝ) - l2 := min_le_right _ _
     set η : ℝ := m / 2 with hη
-    have hl1n : (0 : ℝ) ≤ l1 := l1.2
-    have hl2n : (0 : ℝ) ≤ l2 := l2.2
+    have hl1n : (0 : ℝ) ≤ l1 := l1.val_nonneg
+    have hl2n : (0 : ℝ) ≤ l2 := l2.val_nonneg
     set a : ℝ≥0 := (s - η : ℝ).toNNReal with hadef
     set b : ℝ≥0 := (r2 - η : ℝ).toNNReal with hbdef
     have haR : (a : ℝ) = s - η := Real.coe_toNNReal _ (by linarith)
@@ -161,13 +161,13 @@ theorem step78_no_close {μ : Measure (RingSpace d β)} (hμ : Good μ) (u : Fin
   have hβ : 0 < β := Fact.out
   have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
   have hkβ : β ≤ k * β := by nlinarith
-  rcases (ζ.2 : (0 : ℝ) ≤ ζ).eq_or_lt with hz | hz
+  rcases (ζ.val_nonneg : (0 : ℝ) ≤ ζ).eq_or_lt with hz | hz
   · have hz' : (ζ : ℝ) = 0 := hz.symm
     have h' := h
     rw [hz', zero_add, cycWalk_zero hμ] at h'
     have := hZ0 hz' k hk h'
     linarith
-  · have hper := cycWalk_periodic_before hμ u q ζ.2 h
+  · have hper := cycWalk_periodic_before hμ u q ζ.val_nonneg h
     set m : ℝ := min (ζ : ℝ) (k * β) with hm
     have hm0 : 0 < m := lt_min hz (by linarith)
     set η : ℝ := m / 2 with hη

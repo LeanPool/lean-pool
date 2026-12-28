@@ -38,7 +38,8 @@ is measurable, as in the source remark. Brownian coupling at a time. -/
     IsProbabilityMeasure Q ∧ Q.map (fun p => p.1.val) = lawW ∧ IsWienerMeasure d (Q.map Prod.snd) ∧
     Q {p | ENNReal.ofReal ε ≤
         ⨆ t : Set.Icc (0 : ℝ≥0) T,
-          ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • p.2 (t : ℝ≥0)‖} ≤ ENNReal.ofReal η
+          ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • p.2 (t : ℝ≥0)‖} ≤
+      ENNReal.ofReal η
 
 end ElboimSly
 

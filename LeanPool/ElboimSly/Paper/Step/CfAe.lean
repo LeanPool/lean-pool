@@ -75,18 +75,18 @@ abbrev RegPaths (d : ℕ) : Type := {x : ℝ≥0 → Fin d → ℤ // IsRegPath 
 
 /-- The bad set, as a subset of regular paths shifted by `a`. -/
 def badShift (d : ℕ) (a b : ℝ≥0) : Set (RegPaths d) :=
-  {x | regCPath (shiftPath x.1 a) (isRegPath_shiftPath x.2 a) ∈ stepBadCF b}
+  {x | regCPath (shiftPath x.val a) (isRegPath_shiftPath x.property a) ∈ stepBadCF b}
 
 theorem measurableSet_badShift (a b : ℝ≥0) : MeasurableSet (badShift d a b) := by
   have hm : Measurable fun x : RegPaths d =>
-      regCPath (shiftPath x.1 a) (isRegPath_shiftPath x.2 a) := by
+      regCPath (shiftPath x.val a) (isRegPath_shiftPath x.property a) := by
     rw [CPath.measurable_iff]
     refine ⟨measurable_const, fun s => ?_⟩
-    change Measurable fun x : RegPaths d => shiftPath x.1 a s
-    have h1 : Measurable fun x : RegPaths d => x.1 (a + s) :=
-      (measurable_pi_apply (a + s)).comp measurable_subtype_coe
-    have h2 : Measurable fun x : RegPaths d => x.1 a :=
-      (measurable_pi_apply a).comp measurable_subtype_coe
+    change Measurable fun x : RegPaths d => shiftPath x.val a s
+    have h1 : Measurable fun x : RegPaths d => x.val (a + s) :=
+      (measurable_pi_apply (a + s)).comp measurable_subtypeVal
+    have h2 : Measurable fun x : RegPaths d => x.val a :=
+      (measurable_pi_apply a).comp measurable_subtypeVal
     exact h1.sub h2
   exact hm (measurableSet_stepBadCF b)
 

@@ -145,7 +145,7 @@ theorem AdaptedCyclic.isStoppingTime_heavyTauBad (h : AdaptedCyclic f W) (hβ : 
 
 /-- The stopping time heavyBad: `w ↦ τ_bad(w)` is measurable. -/
 theorem measurable_heavyTauBad_cycPath (hβ : 0 < β) (htk : 0 ≤ heavyTkPrime d t₀ n) :
-    Measurable (fun p : CycPathSpace d => heavyTauBad d β t₀ n p.1) :=
+    Measurable (fun p : CycPathSpace d => heavyTauBad d β t₀ n p.val) :=
   (adaptedCyclic_cycPathSpace.isStoppingTime_heavyTauBad hβ htk).measurable'
 
 end ElboimSly.Paper

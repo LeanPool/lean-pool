@@ -205,7 +205,9 @@ theorem riemann_error [MeasurableSpace V] [Countable V] [MeasurableSingletonClas
           _ = T := hNh
       have hmem : ∀ x ∈ meshCell h l, 0 ≤ x ∧ x ≤ T := by
         intro x hx
-        refine ⟨le_trans (by rw [← coe_meshPt]; exact (meshPt T m l).val_nonneg) hx.1, hx.2.le.trans hTle⟩
+        refine ⟨le_trans ?_ hx.1, hx.2.le.trans hTle⟩
+        rw [← coe_meshPt]
+        exact (meshPt T m l).val_nonneg
       by_cases hB : g (meshPt T m l) ∈ B
       · have : E ∩ meshCell h l = meshCell h l := by
           ext x

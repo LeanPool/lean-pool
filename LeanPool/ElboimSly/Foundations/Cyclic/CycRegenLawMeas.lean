@@ -55,7 +55,7 @@ theorem sSup_nat_eq_iff (S : Set ℕ) (n : ℕ) :
           exact absurd (hM hm2) (not_le.2 hm1)
     · rw [Set.not_nonempty_iff_eq_empty] at hne
       subst hne
-      simp only [csSup_empty, Nat.bot_eq_zero, mem_empty_iff_false, false_and, false_or]
+      simp only [sSup_empty, Nat.bot_eq_zero, mem_empty_iff_false, false_and, false_or]
       constructor
       · intro h; exact ⟨h.symm, Or.inl fun m => id⟩
       · rintro ⟨h, -⟩; exact h.symm

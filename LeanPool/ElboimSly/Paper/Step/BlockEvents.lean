@@ -84,7 +84,7 @@ theorem sum_filter_fin_le {V : Type*} [AddCommMonoid V] {ℓ : ℕ} (f : ℕ →
   congr 1
   ext m
   simp only [Finset.mem_filter, Finset.mem_range]
-  have := j.2
+  have := j.isLt
   omega
 
 end ElboimSly.Paper.Step

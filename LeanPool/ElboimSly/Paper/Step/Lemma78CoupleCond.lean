@@ -58,7 +58,7 @@ theorem step78_cond_near (ω : Ω) (Z : Ω → WithTop ℝ≥0) (ζ s : ℝ≥0)
   intro s'' h1 h2 s1 hs1
   by_contra hle
   rw [not_lt] at hle
-  have hs0 : 0 ≤ s'' := le_trans ζ.2 h1
+  have hs0 : 0 ≤ s'' := le_trans ζ.val_nonneg h1
   set r : ℝ≥0 := s''.toNNReal with hr
   have hrR : (r : ℝ) = s'' := Real.coe_toNNReal _ hs0
   have hmem : (r : ℝ) ∈ (step78SliceData N u q Tn n ρ).nearSet1 ω := by
@@ -85,7 +85,7 @@ theorem step78_cond_thit (ω : Ω) (Z : Ω → WithTop ℝ≥0) (ζ s : ℝ≥0)
   intro s'' h1 h2 s''' h3 h4 hk
   by_contra hle
   rw [not_lt] at hle
-  have hs0 : 0 ≤ s'' := le_trans ζ.2 h1.le
+  have hs0 : 0 ≤ s'' := le_trans ζ.val_nonneg h1.le
   have hthit : (step78SliceData N u q Tn n ρ).thit Z ω =
       stepThit β ((step78SliceData N u q Tn n ρ).path ω) (fun _ => ((0 : ℝ≥0) : ℝ)) ζ := by
     have hne : Z ω ≠ ⊤ := by rw [hZ]; exact WithTop.coe_ne_top

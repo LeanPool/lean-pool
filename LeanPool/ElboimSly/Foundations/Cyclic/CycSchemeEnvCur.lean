@@ -116,11 +116,11 @@ theorem EnvAt.time {k : ℕ} {r : ℝ≥0} {ρ : CycRec I d} (h : EnvAt P ν k r
 
 omit [Fact (0 < β)] in
 theorem EnvAt.pos {k : ℕ} {r : ℝ≥0} {ρ : CycRec I d} (h : EnvAt P ν k r ρ) (b : Bool) :
-    (CycScheme.cur P (ρ, b)).pos = (pth P ν k).1.fn r := by
+    (CycScheme.cur P (ρ, b)).pos = (pth P ν k).val.fn r := by
   unfold CycEntry.pos
   rw [h.time]
   rw [h.cur]
-  change ((pth P ν k).1.cut (r : ℝ≥0∞)).fn r = _
+  change ((pth P ν k).val.cut (r : ℝ≥0∞)).fn r = _
   rw [CPath.cut_fn]
   simp
 
@@ -131,33 +131,35 @@ theorem EnvAt.data {k : ℕ} {r : ℝ≥0} {ρ : CycRec I d} (h : EnvAt P ν k r
 
 omit [Fact (0 < β)] in
 theorem EnvAt.lastJump {k : ℕ} {r : ℝ≥0} {ρ : CycRec I d} (h : EnvAt P ν k r ρ) (b : Bool) :
-    (CycScheme.cur P (ρ, b)).lastJump = (pth P ν k).1.jt ((pth P ν k).1.cnt r) := by
+    (CycScheme.cur P (ρ, b)).lastJump = (pth P ν k).val.jt ((pth P ν k).val.cnt r) := by
   unfold CycEntry.lastJump
   rw [h.time, h.cur]
-  change ((pth P ν k).1.cut (r : ℝ≥0∞)).jt (((pth P ν k).1.cut (r : ℝ≥0∞)).cnt r) = _
+  change ((pth P ν k).val.cut (r : ℝ≥0∞)).jt (((pth P ν k).val.cut (r : ℝ≥0∞)).cnt r) = _
   rw [cnt_cut_eq _ le_rfl, jt_cut_eq _ le_rfl]
 
 omit [Fact (0 < β)] in
 theorem EnvAt.dlOf_restrict {k : ℕ} {r : ℝ≥0} {ρ : CycRec I d} (h : EnvAt P ν k r ρ) :
-    P.dlOf (CycRec.restrictLast ((pth P ν k).1.jt ((pth P ν k).1.cnt r)).toNNReal ρ) =
-      P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).1.cnt r)) := by
-  have hle : (pth P ν k).1.jt ((pth P ν k).1.cnt r) ≤ r := ((pth P ν k).1.jt_le_iff _ r).2 le_rfl
-  have hfin : (pth P ν k).1.jt ((pth P ν k).1.cnt r) ≠ ⊤ :=
+    P.dlOf (CycRec.restrictLast ((pth P ν k).val.jt ((pth P ν k).val.cnt r)).toNNReal ρ) =
+      P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).val.cnt r)) := by
+  have hle : (pth P ν k).val.jt ((pth P ν k).val.cnt r) ≤ r :=
+    ((pth P ν k).val.jt_le_iff _ r).2 le_rfl
+  have hfin : (pth P ν k).val.jt ((pth P ν k).val.cnt r) ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.coe_ne_top hle
   rw [h.rec_eq, restrictLast_snoc]
   change P.dl k _ = _
   unfold CycPlan.hatRec
   congr 1
   refine congrArg (CycRec.snoc _) (Prod.ext rfl (Subtype.ext ?_))
-  change ((pth P ν k).1.cut (r : ℝ≥0∞)).cut ((((pth P ν k).1.jt ((pth P ν k).1.cnt r)).toNNReal
-    : ℝ≥0) : ℝ≥0∞) = (pth P ν k).1.cut ((pth P ν k).1.jt ((pth P ν k).1.cnt r))
+  change ((pth P ν k).val.cut (r : ℝ≥0∞)).cut
+      ((((pth P ν k).val.jt ((pth P ν k).val.cnt r)).toNNReal : ℝ≥0) : ℝ≥0∞) =
+    (pth P ν k).val.cut ((pth P ν k).val.jt ((pth P ν k).val.cnt r))
   rw [CPath.cut_cut _ (by rw [ENNReal.coe_toNNReal hfin]; exact hle), ENNReal.coe_toNNReal hfin]
 
 omit [Fact (0 < β)] in
 theorem EnvAt.hDl {k : ℕ} {r : ℝ≥0} {ρ : CycRec I d} (h : EnvAt P ν k r ρ) :
     CycScheme.hDl P ρ (CycScheme.cur P (ρ, false)) =
-      (pth P ν k).1.jt ((pth P ν k).1.cnt r) +
-        P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).1.cnt r)) - r := by
+      (pth P ν k).val.jt ((pth P ν k).val.cnt r) +
+        P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).val.cnt r)) - r := by
   unfold CycScheme.hDl
   rw [h.lastJump, h.time, h.dlOf_restrict]
 

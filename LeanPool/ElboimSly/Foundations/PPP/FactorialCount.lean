@@ -7,6 +7,7 @@ module
 
 public import LeanPool.ElboimSly.Foundations.PPP.Factorial
 public import LeanPool.ElboimSly.Foundations.ProbabilityImports
+import Mathlib.Data.Fintype.CardEmbedding
 
 /-!
 # Counting injective tuples

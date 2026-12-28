@@ -192,7 +192,7 @@ theorem poisson_kmt_coupling_aux :
     have hsub : Phi ⁻¹' S ⊆ {ω | ∃ j < 2 ^ L,
         2 * c3 * L + (x - 2 * c3) ≤ |Spart (2 * L) ω.1 (2 ^ L * ω.2.1) ω.2.2 j|} := by
       intro ω ⟨j, hj⟩
-      have hN1 : 1 ≤ N := by have := j.2; omega
+      have hN1 : 1 ≤ N := by have := j.isLt; omega
       have hLpos : 1 ≤ L := by
         by_contra hh
         have : L = 0 := by omega
@@ -215,7 +215,7 @@ theorem poisson_kmt_coupling_aux :
           rw [div_mul_eq_mul_div, le_div_iff₀ hl2]
           nlinarith
         linarith
-      refine ⟨(j : ℕ) + 1, by have := j.2; omega, ?_⟩
+      refine ⟨(j : ℕ) + 1, by have := j.isLt; omega, ?_⟩
       have := sum_filter_eq L N hN ω j
       simp only [hPhi] at hj
       rw [this] at hj

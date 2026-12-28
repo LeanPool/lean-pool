@@ -45,7 +45,7 @@ theorem greedy_separated (S : Finset (Fin d → ℤ)) :
   | ind m ih =>
     by_cases hemp : S = ∅
     · exact ⟨∅, by simp, by simp [hemp] at hS ⊢; omega, by simp⟩
-    obtain ⟨x, hx⟩ := Finset.nonempty_iff_ne_empty.2 hemp
+    obtain ⟨x, hx⟩ := Finset.ne_empty_iff_nonempty.1 hemp
     set R : Finset (Fin d → ℤ) := S.filter fun y => ∀ c, |x c - y c| ≤ 16 with hR
     have hxR : x ∈ R := by simp [hR, hx]
     have hRcard : R.card ≤ 33 ^ d := by
@@ -171,7 +171,7 @@ theorem es6_six_of_blockprob {Pe : Measure Ω} {t₀ : ℝ} {n : ℕ} (hn : 1 �
   have hy0 : 0 ≤ y := by positivity
   have h5 : ((5 ^ (d * (n + 1)) : ℕ) : ℝ) ≤ Real.exp (y / 2) := by
     have : ((5 ^ (d * (n + 1)) : ℕ) : ℝ) = Real.exp (d * ((n : ℝ) + 1) * Real.log 5) := by
-      have h := Real.exp_nat_mul (Real.log 5) (d * (n + 1))
+      have h := Real.exp_natCast_mul (d * (n + 1)) (Real.log 5)
       rw [Real.exp_log (by norm_num)] at h
       push_cast at h ⊢
       rw [h]
@@ -187,7 +187,7 @@ theorem es6_six_of_blockprob {Pe : Measure Ω} {t₀ : ℝ} {n : ℕ} (hn : 1 �
   have ha0 : ((n : ℝ) + 1) / 33 ^ d ≤ a := Nat.le_ceil _
   calc (F.card : ℝ) * Real.exp (-y) ^ a ≤ Real.exp (y / 2) ^ a * Real.exp (-y) ^ a := by gcongr
     _ = Real.exp (-(y / 2 * a)) := by
-        rw [← mul_pow, ← Real.exp_add, ← Real.exp_nat_mul]; congr 1; ring
+        rw [← mul_pow, ← Real.exp_add, ← Real.exp_natCast_mul]; congr 1; ring
     _ ≤ _ := by
         apply Real.exp_le_exp.2
         have h33 : (0 : ℝ) < 33 ^ d := by positivity

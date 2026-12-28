@@ -85,7 +85,8 @@ theorem exists_cycTreg_eq (h : cycTreg ν < ⊤) :
   obtain ⟨hn, h0⟩ := Nat.find_spec hex
   refine ⟨Nat.find hex, hn, h0, le_antisymm (cycTreg_le hn h0) ?_⟩
   refine le_iInf fun k => ENNReal.ofReal_le_ofReal ?_
-  exact mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.find_min' hex ⟨k.property.1, k.property.2⟩) hβ.le
+  exact mul_le_mul_of_nonneg_right
+    (by exact_mod_cast Nat.find_min' hex ⟨k.property.1, k.property.2⟩) hβ.le
 
 /-- Closing (b). -/
 theorem cycWalk_add_treg (hν : Good ν) (h : cycTreg ν < ⊤) (s : ℝ) :

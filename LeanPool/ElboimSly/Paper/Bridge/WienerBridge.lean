@@ -174,12 +174,12 @@ theorem exists_standardBrownianMotion_of_admitsBMCoupling {T : ℝ≥0}
     {lawW : Measure (Set.Icc (0 : ℝ≥0) T → Fin d → ℤ)} {σ ε η : ℝ}
     (h : AdmitsBMCoupling d T lawW σ ε η) :
     ∃ Q : Measure (WalkPath d T × C(ℝ≥0, Fin d → ℝ)), IsProbabilityMeasure Q ∧
-      Q.map (fun p => p.1.1) = lawW ∧
+      Q.map (fun p => p.1.val) = lawW ∧
       IsStandardBrownianMotion d (zeroMod (Prod.snd : WalkPath d T × C(ℝ≥0, Fin d → ℝ) → _)) Q ∧
       (∀ᵐ p ∂Q, ∀ t, zeroMod (Prod.snd : WalkPath d T × C(ℝ≥0, Fin d → ℝ) → _) t p = p.2 t) ∧
       Q {p | ENNReal.ofReal ε ≤
         ⨆ t : Set.Icc (0 : ℝ≥0) T,
-          ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) -
+          ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) -
             σ • zeroMod (Prod.snd : WalkPath d T × C(ℝ≥0, Fin d → ℝ) → _) (t : ℝ≥0) p‖} ≤
         ENNReal.ofReal η := by
   obtain ⟨Q, hQ, hlaw, hW, hbd⟩ := h

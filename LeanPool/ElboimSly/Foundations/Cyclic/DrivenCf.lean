@@ -67,7 +67,7 @@ theorem isJump_of_mem_CDisc (ν : Measure (Dir d × ℝ)) {s : ℝ≥0}
 theorem walkPath_isRegPath (ν : Measure (Dir d × ℝ)) :
     IsRegPath (fun u : ℝ≥0 => walk d ν (u : ℝ)) := by
   refine ⟨fun s => ?_, fun T => ?_⟩
-  · obtain ⟨δ, hδ, h⟩ := exists_const_right (ν := ν) (s : ℝ) s.2
+  · obtain ⟨δ, hδ, h⟩ := exists_const_right (ν := ν) (s : ℝ) s.val_nonneg
     have hs : s < s + δ.toNNReal := lt_add_of_pos_right _ (Real.toNNReal_pos.2 hδ)
     filter_upwards [Ico_mem_nhdsGE hs] with u hu
     apply h
@@ -94,7 +94,7 @@ theorem walkPath_isDriving (ν : Measure (Dir d × ℝ)) :
     have hspos : (0 : ℝ) < s := by exact_mod_cast hs.1
     have hj := jump_mem_dir (ν := ν) (t := (s : ℝ)) hspos
       (L := leftVal (fun u : ℝ≥0 => walk d ν (u : ℝ)) s) hδ (fun u hu => by
-        have hl0 : (0 : ℝ) ≤ l := l.2
+        have hl0 : (0 : ℝ) ≤ l := l.val_nonneg
         have hu0 : 0 ≤ u := by linarith [hu.1]
         have hlu : l < u.toNNReal := by
           rw [← NNReal.coe_lt_coe, Real.coe_toNNReal _ hu0]; linarith [hu.1]
