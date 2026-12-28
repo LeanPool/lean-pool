@@ -1,0 +1,215 @@
+slug: twenty-seven-lines
+title: The combinatorics of the twenty-seven lines on a smooth cubic surface
+summary: The intersection graph of the twenty-seven lines on a smooth cubic surface, the
+  complement of the Schläfli graph, is modelled on Fin 27 by the lines a_i, b_i, c_ij of the
+  blow-up of the plane at six points, and its classical configurations are counted. There are 216
+  pairs of skew lines, 45 tritangent planes, 720 triples of pairwise skew lines, 72 sixes of
+  pairwise skew lines, 36 double-sixes and 120 Steiner trihedral pairs. The graph on the skew
+  triples, two triples adjacent when their union is a six, is a disjoint union of 120 hexagons;
+  opposite and skew-matched triples are the vertices at distance three and two of a hexagon, and
+  the lines in none of the six triples of a hexagon form a trihedral pair, which gives a bijection
+  between the hexagons and the trihedral pairs. The complement of a trihedral pair is the union of
+  exactly two trihedral pairs, so the trihedral pairs fall into 40 partitions of the lines into
+  three. The automorphism group of the graph has order 51840, the order of W(E6), and the
+  stabilisers of a six, of a skew triple and of a trihedral pair have orders 720, 72 and 432.
+  Relative to a trihedral pair, the 120 trihedral pairs split as 1 + 2 + 27 + 54 + 36 according to
+  their intersection with it. The stabiliser of a partition of the lines into three trihedral
+  pairs has order 1296, acts on the nine diagonals of the three pairs as the wreath product of the
+  symmetric group S3 by itself, and has four orbits on the skew triples, of sizes 18, 162, 216 and
+  324. The skew triples fall into 360 pairs of opposite triples, which together with the triangles
+  of skew-matched triples form a cartesian square of coverings of the hexagons. The squares and
+  anti-squares in a trihedral pair are described, and the intersection graph has no induced
+  pentagonal or hexagonal prism but has an induced cube. The finite checks are done by the kernel
+  on one representative and transported by explicit automorphisms.
+branch: combinatorics
+entry_module: LeanPool.TwentySevenLines
+authors:
+- Michel Hua
+source:
+  title: 'GrothendieckArchivesProofs, formalisation of notes by A. Grothendieck, folder 74
+    (the graph of the twenty-seven lines)'
+  url: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/Combinatorics/Folder74Counts.lean
+  github_repo: Commutator-IO/GrothendieckArchivesProofs
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.TwentySevenLines.card_skewPairs
+- LeanPool.TwentySevenLines.card_tritangentPlanes
+- LeanPool.TwentySevenLines.card_skewTriples
+- LeanPool.TwentySevenLines.card_sixes
+- LeanPool.TwentySevenLines.card_doubleSixes
+- LeanPool.TwentySevenLines.card_trihedralPairs
+- LeanPool.TwentySevenLines.component_iso_hexagon
+- LeanPool.TwentySevenLines.card_hexagons
+- LeanPool.TwentySevenLines.hexagon_trihedralPair_correspondence
+- LeanPool.TwentySevenLines.card_trihedralTriples
+- LeanPool.TwentySevenLines.card_automorphisms
+- LeanPool.TwentySevenLines.card_trihedralPairs_by_position
+- LeanPool.TwentySevenLines.card_tripleStabilizer
+- LeanPool.TwentySevenLines.diagonalAction_injective_range
+- LeanPool.TwentySevenLines.card_tripleInvariant
+- LeanPool.TwentySevenLines.card_oppositePairs
+- LeanPool.TwentySevenLines.coverings_cartesian
+- LeanPool.TwentySevenLines.not_exists_prism
+- LeanPool.TwentySevenLines.exists_cube
+main_results:
+- declaration: LeanPool.TwentySevenLines.card_skewPairs
+  informal: There are 216 unordered pairs of skew lines.
+- declaration: LeanPool.TwentySevenLines.degree_eq
+  informal: Every line in the intersection graph of the twenty-seven lines meets ten others.
+- declaration: LeanPool.TwentySevenLines.card_tritangentPlanes
+  informal: There are 45 tritangent planes, that is, 45 triples of pairwise meeting lines.
+- declaration: LeanPool.TwentySevenLines.card_skewTriples
+  informal: There are 720 triples of pairwise skew lines.
+- declaration: LeanPool.TwentySevenLines.card_sixes
+  informal: There are 72 sixes, that is, sets of six pairwise skew lines.
+- declaration: LeanPool.TwentySevenLines.two_sixes
+  informal: Every skew triple lies in exactly two sixes.
+- declaration: LeanPool.TwentySevenLines.card_doubleSixes
+  informal: There are 36 double-sixes, that is, unions of two sets A, A' of six pairwise skew lines
+    such that every line of A is skew to exactly one line of A' and conversely.
+- declaration: LeanPool.TwentySevenLines.card_trihedralPairs
+  informal: There are 120 Steiner trihedral pairs, that is, sets of nine lines that can be arranged
+    in a 3 × 3 array so that two of them meet exactly when they share a row or a column.
+- declaration: LeanPool.TwentySevenLines.component_iso_hexagon
+  informal: In the graph on the 720 skew triples in which two triples are adjacent when they are
+    disjoint and their union is a six, every connected component is isomorphic to the 6-cycle.
+- declaration: LeanPool.TwentySevenLines.card_hexagons
+  informal: The graph of skew triples has 120 connected components.
+- declaration: LeanPool.TwentySevenLines.hexagon_trihedralPair_correspondence
+  informal: For every connected component of the graph of skew triples, the nine lines lying in
+    none of its six triples form a trihedral pair, and this map from the components to the
+    trihedral pairs is a bijection.
+- declaration: LeanPool.TwentySevenLines.card_trihedralTriples
+  informal: There are 40 sets of three pairwise disjoint trihedral pairs, and every trihedral pair
+    lies in exactly one of them.
+- declaration: LeanPool.TwentySevenLines.card_automorphisms
+  informal: The automorphism group of the intersection graph of the twenty-seven lines has order
+    51840.
+- declaration: LeanPool.TwentySevenLines.exists_iso_of_skew
+  informal: The automorphisms of the intersection graph are transitive on ordered pairs of skew
+    lines.
+- declaration: LeanPool.TwentySevenLines.orbit_ordered
+  informal: For skew lines l and m, two lines lie in one orbit of the automorphisms fixing l and m
+    if and only if they are both l, both m, or are both distinct from l and m and
+    meet the same lines among l and m.
+- declaration: LeanPool.TwentySevenLines.card_levelSet
+  informal: For a skew triple τ, the numbers of lines outside τ meeting exactly 0, 1, 2 and 3 lines
+    of τ are 6, 9, 6 and 3.
+- declaration: LeanPool.TwentySevenLines.subset_trihedralPair_iff
+  informal: A skew triple lies in exactly one trihedral pair, formed of the triple and the six
+    lines meeting exactly two of its lines.
+- declaration: LeanPool.TwentySevenLines.doubleSix_containing_iff
+  informal: Every six B lies in exactly one double-six, the union of B and of the six lines
+    meeting exactly five lines of B.
+- declaration: LeanPool.TwentySevenLines.SkewMatched.decomposition_unique
+  informal: In any simple graph, if A and A' are disjoint finite independent sets such that
+    non-adjacency is a bijection between them, then A and A' are the only such decomposition of
+    A ∪ A', up to order, unless A has two elements, in which case there is another one.
+- declaration: LeanPool.TwentySevenLines.opposite_iff_antipodal
+  informal: Two skew triples are opposite, every line of one meeting every line of the other, if
+    and only if they are antipodal vertices of a hexagon of skew triples; every skew triple has
+    exactly one opposite.
+- declaration: LeanPool.TwentySevenLines.skewMatched_iff_distance_two
+  informal: Two skew triples are skew-matched if and only if they are distinct and some skew triple
+    is adjacent to both in the graph of skew triples.
+- declaration: LeanPool.TwentySevenLines.matchedOrEq_triangles
+  informal: Being equal or skew-matched is an equivalence relation on the skew triples, with
+    classes of three triples, 240 classes in all.
+- declaration: LeanPool.TwentySevenLines.skewMatched_iff_subset_trihedralPair
+  informal: Two skew triples are skew-matched if and only if they are disjoint and contained in one
+    trihedral pair.
+- declaration: LeanPool.TwentySevenLines.complement_trihedralPair
+  informal: The eighteen lines outside a trihedral pair contain exactly two trihedral pairs, and
+    these partition them.
+- declaration: LeanPool.TwentySevenLines.card_stabilizer_six
+  informal: The stabiliser of a six in the automorphism group has order 720.
+- declaration: LeanPool.TwentySevenLines.card_stabilizer_skewTriple
+  informal: The stabiliser of a skew triple in the automorphism group has order 72.
+- declaration: LeanPool.TwentySevenLines.card_stabilizer_trihedralPair
+  informal: The stabiliser of a trihedral pair in the automorphism group has order 432.
+- declaration: LeanPool.TwentySevenLines.card_trihedralPairs_by_position
+  informal: Relative to a trihedral pair X, the 120 trihedral pairs consist of X itself, 2 pairs
+    disjoint from X, 27 meeting X in the star of a line (the line with its row and column), 54
+    meeting X in two skew lines and 36 meeting X in a tritangent plane.
+- declaration: LeanPool.TwentySevenLines.trihedralPair_position_cases
+  informal: Every trihedral pair is, relative to a given one X, equal to X, disjoint from it, or
+    meets it in the star of a line, in two skew lines or in a tritangent plane.
+- declaration: LeanPool.TwentySevenLines.card_diagonals
+  informal: A trihedral pair has three diagonals, the unions of a skew triple of its hexagon with
+    the opposite triple.
+- declaration: LeanPool.TwentySevenLines.meet_star_iff
+  informal: The trihedral pairs meeting a trihedral pair X in the star of a line a of X are the
+    three sets formed of that star and of the four lines skew to a in one of the three diagonals
+    of X.
+- declaration: LeanPool.TwentySevenLines.meet_tritangentPlane_of_disjoint
+  informal: A trihedral pair meeting a trihedral pair X in a tritangent plane meets each of the
+    two trihedral pairs disjoint from X in a tritangent plane.
+- declaration: LeanPool.TwentySevenLines.isSquare_iff
+  informal: The sets of four lines of a trihedral pair X each meeting exactly two of the others
+    are the complements in X of the stars of the lines of X.
+- declaration: LeanPool.TwentySevenLines.isAntiSquare_iff
+  informal: The sets of four lines of a trihedral pair X each meeting exactly one of the others
+    are the stars of the lines a of X with a removed.
+- declaration: LeanPool.TwentySevenLines.card_trihedralPairs_containing_antiSquare
+  informal: A star with its centre removed, in a trihedral pair, lies in exactly four trihedral
+    pairs.
+- declaration: LeanPool.TwentySevenLines.smallHexagon
+  informal: If two disjoint skew triples t and u form a hexagon of lines, then t ∪ u lies in a
+    unique trihedral pair X, and the three lines of X outside t ∪ u form a skew triple whose lines
+    correspond to the three diagonals of the hexagon.
+- declaration: LeanPool.TwentySevenLines.exists_iso_trihedralTriple
+  informal: The automorphisms of the intersection graph are transitive on the 40 partitions of
+    the lines into three trihedral pairs.
+- declaration: LeanPool.TwentySevenLines.card_tripleStabilizer
+  informal: The stabiliser of a partition of the lines into three trihedral pairs has order
+    1296.
+- declaration: LeanPool.TwentySevenLines.exists_mem_tripleStabilizer
+  informal: The stabiliser of a partition of the lines into three trihedral pairs is transitive
+    on its three trihedral pairs.
+- declaration: LeanPool.TwentySevenLines.diagonalAction_injective_range
+  informal: The stabiliser of a partition of the lines into three trihedral pairs acts faithfully
+    on the nine diagonals of the three pairs, and its image is the group of the permutations of
+    the nine diagonals preserving their partition by trihedral pair, the wreath product of S3 by
+    S3, of order 1296.
+- declaration: LeanPool.TwentySevenLines.orbit_tripleStabilizer
+  informal: Two skew triples lie in one orbit of the stabiliser of a partition into three
+    trihedral pairs if and only if they have the same invariant, which records how they meet the
+    three pairs.
+- declaration: LeanPool.TwentySevenLines.card_tripleInvariant
+  informal: The stabiliser of a partition of the lines into three trihedral pairs has four orbits
+    on the 720 skew triples, of sizes 18, 162, 216 and 324.
+- declaration: LeanPool.TwentySevenLines.card_skewJoined_by_invariant
+  informal: The two skew triples skew-joined to a skew triple are distributed among the four
+    orbits of the stabiliser of a partition into three trihedral pairs according to a fixed
+    table depending only on the orbit of the triple.
+- declaration: LeanPool.TwentySevenLines.card_skewMatched_by_invariant
+  informal: The two skew triples skew-matched to a skew triple are distributed among the four
+    orbits of the stabiliser of a partition into three trihedral pairs according to the same
+    table as for skew-joined triples.
+- declaration: LeanPool.TwentySevenLines.card_oppositePairs
+  informal: There are 360 pairs of opposite skew triples, and every skew triple lies in exactly
+    one of them.
+- declaration: LeanPool.TwentySevenLines.coverings_cartesian
+  informal: The maps from the skew triples to the pairs of opposite triples and to the triangles
+    of skew-matched triples, and from both to the hexagons, are coverings of degrees 2, 3, 3 and
+    2, and a skew triple is determined by its triangle and its pair of opposite triples, which can
+    be any triangle and pair over the same hexagon.
+- declaration: LeanPool.TwentySevenLines.not_exists_ladder
+  informal: No eight lines meet exactly as the vertices of a ladder with three square cells.
+- declaration: LeanPool.TwentySevenLines.not_exists_prism
+  informal: The intersection graph of the twenty-seven lines has no induced prism over a pentagon
+    or over a hexagon.
+- declaration: LeanPool.TwentySevenLines.exists_cube
+  informal: The intersection graph of the twenty-seven lines has an induced cube.
+tags:
+- cubic-surfaces
+- twenty-seven-lines
+- schlafli-graph
+- double-sixes
+- finite-geometry
+msc:
+- 14J26
+- 14N10
+- 05C25

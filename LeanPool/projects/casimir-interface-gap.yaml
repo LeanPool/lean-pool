@@ -1,0 +1,150 @@
+slug: casimir-interface-gap
+
+title: "Casimir interface gap: spring equilibrium and physical width readouts"
+
+summary: >-
+  For the candidate pressure law k/(d+σ)^4, a spring of stiffness c balances at a
+  real gap d strictly between zero and its rest gap D when k/c equals (D−d)(d+σ)^4.
+  With positive stiffness, rest gap, and load and nonnegative width, the attainable
+  ratios extend through the maximum at (4D−σ)/5 when that gap is positive. Equality
+  at this interior maximum gives a unique equilibrium. Otherwise the load ratio
+  must be strictly below the value at zero gap. The rational inverse uses a
+  positive reference gap and a nonunit root ratio and reuses the pooled
+  attenuation inverse. Three-gap identification also needs a nonnegative
+  recovered width and agreement of the readouts under the pooled affine test. Gap and width relax
+  independently. Signed deviations shrink for gains between zero and two and
+  can alternate above one, while an initial value above target stays above it
+  at gains below one. The parallel-plate power law comes from Casimir's ideal
+  calculation. Lamoreaux's sphere–plate experiment provides qualitative background.
+  The replacement of separation by effective gap is a candidate assumption.
+
+branch: mathematical physics
+
+entry_module: LeanPool.CasimirInterfaceGap
+
+authors:
+  - Joseph Bolle
+  - Kai
+
+source:
+  title: CasimirInterfaceGap original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joseph Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool/tree/eae239765c26ddcb4341bdae77f12eb4d7859e4a/LeanPool/CasimirInterfaceGap
+  commit: eae239765c26ddcb4341bdae77f12eb4d7859e4a
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/casimir-interface-gap
+  license: Apache-2.0
+
+license: Apache-2.0
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote most
+  of the Lean proofs and carried out the formalization and pool
+  port. Joe Bolle is responsible for the submission, on branch
+  malahydeal/casimir-interface-gap of malahydeal/lean-pool.
+  Licenses distinct: this Lean source Apache-2.0; background main
+  paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19
+  foundation Greg D. Partin MIT, credited distinctly, not a
+  coauthor, no C19 result used; Casimir attraction record cited
+  qualitatively only, no measured value used. No added numbers:
+  declared inputs only, all else falls out of the known Casimir
+  relation and the specified dynamics.
+
+main_declarations:
+  - LeanPool.CasimirInterfaceGap.spring_equilibrium_exists_iff
+  - LeanPool.CasimirInterfaceGap.spring_maximum_equilibrium_unique
+  - LeanPool.CasimirInterfaceGap.three_gap_physical_affine_iff
+  - LeanPool.CasimirInterfaceGap.pressure_falloff_suppression
+  - LeanPool.CasimirInterfaceGap.gap_ratio_softening
+  - LeanPool.CasimirInterfaceGap.two_gap_identification
+  - LeanPool.CasimirInterfaceGap.three_gap_consistency
+  - LeanPool.CasimirInterfaceGap.pressure_tolerance_threshold
+  - LeanPool.CasimirInterfaceGap.energy_work_bounds
+  - LeanPool.CasimirInterfaceGap.evolution_closed_form
+  - LeanPool.CasimirInterfaceGap.evolution_total_deviation
+  - LeanPool.CasimirInterfaceGap.tolerance_attainment
+  - LeanPool.CasimirInterfaceGap.finite_arrival_obstruction
+  - LeanPool.CasimirInterfaceGap.driven_attainment
+  - LeanPool.CasimirInterfaceGap.gain_regimes
+  - LeanPool.CasimirInterfaceGap.spring_balance_pullin
+  - LeanPool.CasimirInterfaceGap.width_scaling_regimes
+  - LeanPool.CasimirInterfaceGap.single_gap_obstruction
+  - LeanPool.CasimirInterfaceGap.falsification_kill_criteria
+  - LeanPool.CasimirInterfaceGap.capstone_casimir_interface_gap
+
+main_results:
+  - declaration: LeanPool.CasimirInterfaceGap.spring_equilibrium_exists_iff
+    informal: >-
+      For positive spring stiffness, rest gap, and pressure coefficient and nonnegative width, an equilibrium with gap strictly between zero and rest exists exactly up to the interior turning-gap load, inclusive. If the turning gap is nonpositive, the load-to-stiffness ratio must be strictly below the zero-gap load.
+  - declaration: LeanPool.CasimirInterfaceGap.spring_maximum_equilibrium_unique
+    informal: >-
+      When the turning gap is positive and the load-to-stiffness ratio equals the interior maximum, the physical equilibrium is unique at that turning gap.
+  - declaration: LeanPool.CasimirInterfaceGap.three_gap_physical_affine_iff
+    informal: >-
+      For a positive reference gap, a distinct first pair, and two nonunit root ratios, a common nonnegative width exists exactly when the width recovered from the first pair is nonnegative and the normalized affine observations satisfy the ScaleBridge consistency test.
+  - declaration: LeanPool.CasimirInterfaceGap.pressure_falloff_suppression
+    informal: >-
+      At positive coefficient, width, and reference gap, pressure decreases as the gap increases. At the reference gap, changing zero width to the supplied positive width multiplies the pressure by the fourth power of the bare-to-effective gap ratio, which is strictly below one.
+  - declaration: LeanPool.CasimirInterfaceGap.gap_ratio_softening
+    informal: >-
+      For positive coefficient and width and gaps 0 < d1 < d2, pressure at d1 divided by pressure at d2 is the fourth power of the root readout. This ratio is greater than one and below the corresponding sharp ratio.
+  - declaration: LeanPool.CasimirInterfaceGap.two_gap_identification
+    informal: >-
+      At a positive reference gap, a nonunit root ratio with nonnegative recovered width identifies a unique nonnegative width that reproduces the ratio. The proof uses ColdFrontMeasured's attenuation inverse.
+  - declaration: LeanPool.CasimirInterfaceGap.three_gap_consistency
+    informal: >-
+      For a positive reference gap and two nonunit root ratios, a common nonnegative width exists exactly when the recovered widths agree and are nonnegative.
+  - declaration: LeanPool.CasimirInterfaceGap.pressure_tolerance_threshold
+    informal: >-
+      For a positive gap, positive coefficient and tolerance, and nonnegative width, pressure is strictly below tolerance exactly when the coefficient is less than tolerance times the fourth power of the effective gap. Some positive gap meets any positive tolerance.
+  - declaration: LeanPool.CasimirInterfaceGap.energy_work_bounds
+    informal: >-
+      Energy negative, rising with gap, energy rise bracketed exactly by endpoint pressures times gap change.
+  - declaration: LeanPool.CasimirInterfaceGap.evolution_closed_form
+    informal: >-
+      Independent gap and width iterates give the effective gap and rational pressure quotient at each step. The pressure model applies physically at positive gap and nonnegative width. With equal gains the combined deviation is scaled by one minus that gain.
+  - declaration: LeanPool.CasimirInterfaceGap.evolution_total_deviation
+    informal: >-
+      Total deviation is initial deviation times exact geometric sum, closed in form at nonzero gain.
+  - declaration: LeanPool.CasimirInterfaceGap.tolerance_attainment
+    informal: >-
+      For both gains strictly between zero and two, the gap, width, and effective gap meet each positive tolerance at a common step.
+  - declaration: LeanPool.CasimirInterfaceGap.finite_arrival_obstruction
+    informal: >-
+      Exact arrival after positive steps iff unit gain or target start; unit gain one step; target start fixed.
+  - declaration: LeanPool.CasimirInterfaceGap.driven_attainment
+    informal: >-
+      At a positive gap with nonnegative supplied width and a start away from target, the drive, pressure coefficient, width, and gain equations each have unique rational solutions. The solved width is unrestricted and is negative if the effective-gap target is below the bare gap.
+  - declaration: LeanPool.CasimirInterfaceGap.gain_regimes
+    informal: >-
+      For a nonzero initial deviation, gain zero leaves it fixed, gain one reaches the target, and gains strictly between zero and two shrink its magnitude. Gain two negates it and gains outside [0,2] enlarge its magnitude.
+  - declaration: LeanPool.CasimirInterfaceGap.spring_balance_pullin
+    informal: >-
+      Balance equates spring force and pressure and excludes gaps at or beyond rest. The exact net-force difference across two gaps is governed by their Casimir secant stiffness relative to the spring stiffness.
+  - declaration: LeanPool.CasimirInterfaceGap.width_scaling_regimes
+    informal: >-
+      Joint scaling invariance, width-gap trade, suppression strictly deepens with width, root readout excess exact and falling.
+  - declaration: LeanPool.CasimirInterfaceGap.single_gap_obstruction
+    informal: >-
+      No function of single-gap pressure and gap returns width; pressure ratio across coefficients is coefficient ratio, readout carries no coefficient.
+  - declaration: LeanPool.CasimirInterfaceGap.falsification_kill_criteria
+    informal: >-
+      Under the stated positive-gap and width conditions, the theorem gives suppression, sharp-ratio, three-gap and rest-gap obstructions. With gain less than one, an initial value above target stays above target after the first step.
+  - declaration: LeanPool.CasimirInterfaceGap.capstone_casimir_interface_gap
+    informal: >-
+      For positive width and ordered positive gaps the pressure is below sharp and the root readout is below the sharp ratio. The recovered width reproduces that readout. Gains between zero and two meet both gap and width tolerances at a common step. At or beyond rest the net force is negative under the stated positive stiffness, load, and gap assumptions.
+
+tags:
+  - mathematical-physics
+  - interface
+  - falsification
+
+msc:
+  - 81V10
+  - 82D10

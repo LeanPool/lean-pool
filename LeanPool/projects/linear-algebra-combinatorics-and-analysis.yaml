@@ -34,6 +34,20 @@ summary: A collection of general results centred on linear algebra. For linear m
   and characterises when correction within a span plus a radical is possible. It also proves
   that a lattice with bottom and a well-founded strict order is distributive exactly when every
   sup-irreducible element is sup-prime, extending Mathlib's supPrime_iff_supIrred by the converse.
+  From Mathlib's product for the sine it derives Euler's product for the cosine at every complex
+  number, and from the two products the values of the integrals over (0, ∞) of
+  (cosh(at) − 1)/(t sinh(bt)) and (cosh(at) − 1)/(t (e^(bt) − 1)) for |a| < b.
+  For Mathlib's Bessel function it proves the generating function over the integer orders, and that
+  at a real argument x > 0 the values are strictly decreasing and convex in the order from the
+  order x − 1 on. From these it settles a question of Euler (E136), who took the time of a pulse
+  of sound along a row of L − 1 particles from the first root m of a trigonometric equation and
+  could not find m for L infinite. The root lies between 1 − 3/(2L) and 1 for L ≥ 10, so it tends
+  to 1. The equation is taken from Euler and is not derived from the motion of the particles.
+  From Euler's De partitione numerorum (E191), when n ≥ m(m + 1)/2 the partitions of n into m
+  distinct parts are as many as the partitions of n − m(m + 1)/2 into parts at most m. Below
+  that threshold there are none. The binary partition counts satisfy b(2n + 1) = b(2n) and
+  b(2n + 2) = b(2n + 1) + b(n + 1). In a commutative ring, the finite product of 1 − x^(2^k)
+  over k < K is the sum of (−1)^s(m) xᵐ over m < 2^K, where s(m) is the binary digit sum.
 branch: linear algebra
 entry_module: LeanPool.LinearAlgebraCombinatoricsAndAnalysis
 authors:
@@ -59,6 +73,16 @@ main_declarations:
 - LinearMap.toMatrix_restrict_span_pair_of_rotation
 - LinearMap.apply_gramCorrection_gramCorrection
 - forall_supPrime_iff_inf_sup_le
+- Complex.tendsto_euler_cos_prod
+- Real.integral_cosh_sub_one_div_mul_sinh
+- Real.integral_cosh_sub_one_div_mul_exp_sub_one
+- Complex.hasSum_besselJ_mul_zpow
+- Complex.besselJ_succ_pos_lt
+- EulerSound.firstRoot_mem_Ioo
+- EulerSound.tendsto_firstRoot
+- Nat.Partition.card_filter_card_parts_eq_and_nodup
+- Nat.Partition.card_binaryPartitions_two_mul_add_two
+- Finset.prod_range_one_sub_pow_two_pow
 main_results:
 - declaration: LinearMap.sum_powersetCard_two_prod_singularValues_add_le
   informal: Writing σ₂(T) for the second elementary symmetric function of the n largest
@@ -166,12 +190,77 @@ main_results:
 - declaration: forall_supPrime_iff_inf_sup_le
   informal: A lattice with bottom and a well-founded strict order is distributive if and only
     if every sup-irreducible element is sup-prime.
+- declaration: Complex.tendsto_euler_cos_prod
+  informal: For every complex z the partial products of ∏_{j ≥ 0} (1 − z²/(2j + 1)²) tend to
+    cos(πz/2).
+  source_ref: Classical, due to Euler. Derived here from Mathlib's Complex.tendsto_euler_sin_prod.
+- declaration: Real.integral_cosh_sub_one_div_mul_sinh
+  informal: For real |a| < b, the function (cosh(at) − 1)/(t sinh(bt)) is integrable on (0, ∞)
+    with integral −log cos(πa/(2b)).
+  source_ref: For 0 < a < b and x = e^(−t) this is half of the integral of L. Euler, "Observationes
+    in aliquot theoremata illustrissimi de la Grange" (E587), Opuscula analytica 2 (1785), 16–41,
+    §§ 35–36 (https://scholarlycommons.pacific.edu/euler-works/587/), whose printed value has the
+    opposite sign. The substitution is not formalized here.
+- declaration: Real.integral_cosh_sub_one_div_mul_exp_sub_one
+  informal: For real |a| < b, the function (cosh(at) − 1)/(t (e^(bt) − 1)) is integrable on
+    (0, ∞) with integral −(1/2) log sinc(πa/b), where sinc x = sin x / x and sinc 0 = 1.
+- declaration: Complex.hasSum_besselJ_mul_zpow
+  informal: For all complex x and z with z ≠ 0, the sum of Jₙ(x) zⁿ over the integers n is
+    exp((x/2)(z − 1/z)), where Jₙ is Mathlib's Bessel function of the first kind.
+  source_ref: Classical. NIST Digital Library of Mathematical Functions, 10.12.1
+    (https://dlmf.nist.gov/10.12.E1).
+- declaration: Complex.besselJ_succ_pos_lt
+  informal: For real x > 0 and a natural number n ≥ x − 1, 0 < Jₙ₊₁(x) < Jₙ(x).
+- declaration: Complex.two_mul_besselJ_succ_le
+  informal: For real x > 0 and a natural number n ≥ x − 1, 2 Jₙ₊₁(x) ≤ Jₙ(x) + Jₙ₊₂(x).
+- declaration: EulerSound.hasSum_soundSum
+  informal: For L ≥ 2 let S(m) be the sum over 1 ≤ k < L of
+    (−1)^(k+1) sin²(kπ/L) cos(2Lm sin(kπ/(2L))). Then (2/L) S(m) is the sum over the orders
+    n = 2L, 6L, 10L, … of Jₙ₋₄(2Lm) − 2 Jₙ(2Lm) + Jₙ₊₄(2Lm).
+- declaration: EulerSound.firstRoot_mem_Ioo
+  informal: For L ≥ 10 the equation S(m) = 0 has a least positive root, and it lies strictly
+    between 1 − 3/(2L) and 1.
+  source_ref: The equation is that of L. Euler, "De propagatione pulsuum per medium elasticum"
+    (E136), Novi commentarii academiae scientiarum Petropolitanae 1 (1750), 67–105, § 47
+    (https://scholarlycommons.pacific.edu/euler-works/136/). The bounds are not in Euler.
+- declaration: EulerSound.tendsto_firstRoot
+  informal: The first positive root of Euler's equation tends to 1 as L tends to infinity.
+  source_ref: Contrary to what seemed to Euler, E136, § 56, where the roots for L = 2 and L = 3
+    seem to converge to 5√14/22 = 0.8504…, the value drawn from the observed velocity of sound.
+    The value 1 is that of Newton's theory.
+- declaration: EulerSound.isLeast_soundRoots_two
+  informal: For L = 2 the least positive root is π/(4√2), as Euler finds.
+  source_ref: Euler, E136, § 54.
+- declaration: EulerSound.isLeast_soundRoots_three
+  informal: For L = 3 the least positive root is 2π/(3(1 + √3)), as Euler finds.
+  source_ref: Euler, E136, § 54.
+- declaration: Nat.Partition.card_filter_card_parts_eq_and_nodup
+  informal: For natural numbers n and m with n ≥ m(m + 1)/2, the partitions of n into exactly m
+    distinct parts are as many as the partitions of n − m(m + 1)/2 into parts at most m.
+    There are no such distinct-part partitions when n < m(m + 1)/2.
+  source_ref: L. Euler, "De partitione numerorum" (E191), Novi Commentarii academiae
+    scientiarum Petropolitanae 3 (1750/51, printed 1753), 125–169, §§ 18–19
+    (https://scholarlycommons.pacific.edu/euler-works/191/).
+- declaration: Nat.Partition.card_binaryPartitions_two_mul_add_two
+  informal: Writing b(n) for the number of partitions of n into powers of two, b(2n + 2) =
+    b(2n + 1) + b(n + 1); with Nat.Partition.card_binaryPartitions_two_mul_add_one, b(2n + 1) =
+    b(2n).
+  source_ref: L. Euler, "De partitione numerorum" (E191), Novi Commentarii academiae
+    scientiarum Petropolitanae 3 (1750/51, printed 1753), 125–169, § 50
+    (https://scholarlycommons.pacific.edu/euler-works/191/).
+- declaration: Finset.prod_range_one_sub_pow_two_pow
+  informal: In a commutative ring, the product of 1 − x^(2^k) over k < K is the sum of
+    (−1)^s(m) xᵐ over m < 2^K, where s(m) is the sum of the binary digits of m.
+  source_ref: L. Euler, "De partitione numerorum" (E191), Novi Commentarii academiae
+    scientiarum Petropolitanae 3 (1750/51, printed 1753), 125–169, §§ 51–52
+    (https://scholarlycommons.pacific.edu/euler-works/191/).
 tags:
 - singular-values
 - ky-fan-inequality
 - cauchy-binet
 - elementary-matrices
 - whitehead-lemma
+- euler
 msc:
 - 15A18
 - 15A15

@@ -92,12 +92,12 @@ lemma symmetric_poly_at_roots_eq_poly_of_esymm
   rw [← hQ, MvPolynomial.comp_aeval_apply]
   rw [← MvPolynomial.aeval_algebraMap_apply
     (R := ℤ) (A := R) (B := S)
-    (x := fun i : Fin n => (-1) ^ (i.1 + 1) * B.coeff (n - (i.1 + 1))) (p := Q)]
+    (x := fun i : Fin n => (-1) ^ (i.val + 1) * B.coeff (n - (i.val + 1))) (p := Q)]
   congr with i
-  simpa [tsub_tsub_cancel_of_le (Nat.succ_le_of_lt i.2), ← mul_assoc, ← pow_add] using
-    congrArg (fun z : S => (-1 : S) ^ (i.1 + 1) * z)
+  simpa [tsub_tsub_cancel_of_le (Nat.succ_le_of_lt i.isLt), ← mul_assoc, ← pow_add] using
+    congrArg (fun z : S => (-1 : S) ^ (i.val + 1) * z)
     ((coeff_eq_esymm_of_roots
-      (B := B) (b := a) hmonic hroots (k := n - (i.1 + 1)) (Nat.sub_le _ _)).symm)
+      (B := B) (b := a) hmonic hroots (k := n - (i.val + 1)) (Nat.sub_le _ _)).symm)
 
 /-- If `P` is symmetric, then `P(b₀, …, bₙ₋₁) ∈ R` if `b₀, …, bₙ₋₁` are
 the roots of a monic polynomial over `R`. -/

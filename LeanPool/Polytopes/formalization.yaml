@@ -1,36 +1,82 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: The main theorem of polytopes
+  name: The main theorem of polytopes and Euler's relation
   description: Formalizes the Minkowski–Weyl theorem — the equivalence between V-polytopes
     (convex hulls of finite point sets) and bounded H-polytopes (finite intersections
     of half-spaces) in a finite-dimensional real vector space.
+    The Euler development proves an alternating-dimension identity for finite relatively open
+    convex partitions of nonempty compact convex sets by parallel sections and induction on
+    dimension. It identifies the faces of a bounded intersection of half-spaces with the cells
+    determined by the active constraints. The resulting face count transfers to finite convex
+    hulls and gives V + F = E + 2 for full-dimensional three-polytopes. The pooled KalaiD5
+    development already proves equivalent Euler identities by counting faces by rank.
   authors:
   - Jun Kwon
+  - Michel Hua
   license: Apache-2.0
 classification:
   msc2020:
   - 52B11
+  - 52B05
   - 52A20
 sources:
 - title: Main theorem of polytopes
   id: https://github.com/Jun2M/Main-theorem-of-polytopes
   relationship: other
   note: The Lean Pool card cites the upstream formalization.
+- title: Elementa doctrinae solidorum
+  id: https://scholarlycommons.pacific.edu/euler-works/230/
+  authors:
+  - Leonhard Euler
+  type: article
+  location: E230, Proposition IV
+  relationship: other
+  note: States the formula for every solid with plane faces and leaves the proof open. Only convex
+    polytopes are treated here.
+- title: A short proof of Euler's relation for convex polytopes
+  id: doi:10.4153/CMB-1997-056-4
+  authors:
+  - Jim Lawrence
+  type: article
+  relationship: background
+  note: Statement and history of the relation. The proof here is a different one.
 related_formalizations:
 - name: Jun2M/Main-theorem-of-polytopes
   id: https://github.com/Jun2M/Main-theorem-of-polytopes
   relationship: adapts
+- name: EulerArchivesProofs E230Convex, Euler's formula for convex solids
+  id: https://github.com/Commutator-IO/EulerArchivesProofs/blob/2b2f14c056e229f27d74eb7e96f0d476a21d73f6/Euler/Geometry/E230Convex.lean
+  relationship: adapts
+  note: Source of the slicing proof for bounded intersections of half-spaces. The convex-hull
+    results are derived from that proof in this project.
+- name: Lean Pool KalaiD5
+  id: https://github.com/LeanPool/lean-pool/blob/2d5793614339044e33d2f6db49c74babd3f3c9d3/LeanPool/KalaiD5/Counting/LowDimEuler.lean
+  relationship: independent
+  note: The earlier ranked face count gives the same alternating identity for finite convex hulls
+    and the same three-dimensional formula. The half-space count also follows by compact
+    half-space-to-hull conversion. This project's partition theorem and active-cell face
+    correspondence give a separate proof.
+- name: Euler's Gem
+  id: https://github.com/tangentproofs/eulers-gem/blob/5889bca96d4e1c6c423ca1e2392e15c9e9c56a58/lean/Results.lean
+  relationship: independent
+  note: An earlier independent Lean 4 proof of the same relation, through hyperplane arrangements,
+    after the Isabelle and HOL Light developments. No code is taken from it.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
   - declaration: MainTheoremOfPolytopes
+  - declaration: EulerRelation.sum_neg_one_pow_mul_faceCount_convexHull
+  - declaration: EulerRelation.ncard_extremePoints_add_faceCount_two
+  - declaration: EulerRelation.sum_neg_one_pow_mul_faceCount_halfspaceInter
+  - declaration: EulerRelation.sum_neg_one_pow_finrank_eq_one
   - declaration: Vpolytope_of_Hpolytope
 automation:
   methods:
-  - method: manual
-  notes: Lean Pool records the proofs as human-written.
+  - method: other
+  notes: The main theorem of polytopes is recorded as human-written. The modules EulerCharacteristic
+    and EulerRelation are AI-written.
 review:
   status: 'Lean Pool: verified'
   notes: Status recorded in the Lean Pool project card.

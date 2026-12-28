@@ -17,9 +17,9 @@ source:
   title: LeanBornRuleDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanBornRuleDerivation/tree/08d5120fe813f947bc132ff80fb23327c572aada
+  url: https://github.com/gpartin/LeanBornRuleDerivation/tree/138a68399669ef53b4cddafb681d03114f873922
   github_repo: gpartin/LeanBornRuleDerivation
-  commit: 08d5120fe813f947bc132ff80fb23327c572aada
+  commit: 138a68399669ef53b4cddafb681d03114f873922
 license: MIT
 status: verified
 provenance: AI

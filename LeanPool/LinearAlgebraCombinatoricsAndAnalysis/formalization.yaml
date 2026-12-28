@@ -41,6 +41,19 @@ project:
     for minors (in the pool and Tau Ceti), perfectness of E(n, A) and the Whitehead
     lemma (Tau Ceti), the finite q-binomial theorem (in the pool) and the class-two
     power formula (Tau Ceti); they are not headline claims.
+    Euler's product for the cosine is derived from Mathlib's product for the sine, and
+    the two products give the integrals over (0, ∞) of (cosh(at) − 1)/(t sinh(bt)) and
+    (cosh(at) − 1)/(t (e^(bt) − 1)) for |a| < b.
+    For Mathlib's Bessel function the generating function over the integer orders is proved, and
+    the decrease and convexity in the order from the order x − 1 on at a real argument x > 0.
+    They show that the first root of Euler's equation for a pulse of sound along a row of
+    particles (E136, § 47) lies between 1 − 3/(2L) and 1 for L ≥ 10 and tends to 1.
+    From Euler's De partitione numerorum (E191), when n ≥ m(m + 1)/2 the partitions of n into
+    m distinct parts are as many as the partitions of n − m(m + 1)/2 into parts at most m.
+    Below that threshold there are none. The binary partition counts satisfy b(2n + 1) = b(2n)
+    and b(2n + 2) = b(2n + 1) + b(n + 1). In a commutative ring, the finite product of
+    1 − x^(2^k) over k < K is the sum of (−1)^s(m) xᵐ over m < 2^K, where s(m) is the binary
+    digit sum.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -59,6 +72,11 @@ classification:
   - 46L10
   - 28A25
   - 06D05
+  - 33B10
+  - 26A42
+  - 33C10
+  - 05A17
+  - 11P81
 sources:
 - title: Singular values, minors and elementary matrices, with lemmas in combinatorics
     and analysis
@@ -78,6 +96,28 @@ sources:
   relationship: other
   note: B. Küster, Communications in Mathematics 22 (2014), 141–149, Proposition 2,
     for the analogous shrinking-set example on the circle in the strong operator topology.
+- title: Observationes in aliquot theoremata illustrissimi de la Grange
+  id: https://scholarlycommons.pacific.edu/euler-works/587/
+  relationship: other
+  note: L. Euler (E587), Opuscula analytica 2 (1785), 16–41, §§ 35–36. The integral with sinh
+    is half of Euler's after x = e^(−t); the printed value has the opposite sign.
+- title: De propagatione pulsuum per medium elasticum
+  id: https://scholarlycommons.pacific.edu/euler-works/136/
+  relationship: other
+  note: L. Euler (E136), Novi commentarii academiae scientiarum Petropolitanae 1 (1750), 67–105,
+    §§ 47–56. The equation of § 47 is taken as it stands. Euler could not find its first root
+    for infinitely many particles; the roots for L = 2 and L = 3 seemed to him to converge to
+    0.8504, and the limit proved here is 1.
+- title: 'NIST Digital Library of Mathematical Functions, 10.12: Generating Function and Associated
+    Series'
+  id: https://dlmf.nist.gov/10.12
+  relationship: other
+  note: Formula 10.12.1, for the generating function.
+- title: De partitione numerorum
+  id: https://scholarlycommons.pacific.edu/euler-works/191/
+  relationship: adapts
+  note: L. Euler (E191), Novi Commentarii academiae Petropolitanae 3 (1750/51, printed 1753),
+    125–169, §§ 18–19 and 50–52. The sign series has a finite commutative-ring formulation here.
 related_formalizations:
 - name: mycaule/lean-pool
   id: https://github.com/mycaule/lean-pool
@@ -104,6 +144,21 @@ related_formalizations:
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/7e4b2d8/Literature/Order/Alderliefste2612_02941PrimeStrata.lean
   relationship: adapts
   note: Source for the finite-lattice criterion; the diamond M₃ stays there.
+- name: EulerArchivesProofs E587
+  id: https://github.com/Commutator-IO/EulerArchivesProofs/blob/a6d873a937a65effcbc3908d1e7a8f2d39d63d9c/Euler/Analysis/E587.lean
+  relationship: adapts
+  note: Source for the product for the cosine and the first integral, generalised here to
+    all complex numbers and to |a| < b; the second integral is added.
+- name: EulerArchivesProofs E136
+  id: https://github.com/Commutator-IO/EulerArchivesProofs/blob/4fe3f06e9c5bde518d4990a4f1656019f99eeec0/Euler/Analysis/E136.lean
+  relationship: adapts
+  note: Source for both files on Bessel functions and Euler's equation. The series defined there
+    is replaced by Mathlib's Bessel function, and the generating function holds here for complex
+    arguments.
+- name: EulerArchivesProofs E191
+  id: https://github.com/Commutator-IO/EulerArchivesProofs/blob/6de5702bf49411d82b5d1a04e2098d961c2ae1c0/Euler/Combinatorics/E191.lean
+  relationship: adapts
+  note: Michel Hua's Lean source for the partition counts and the binary digit-sum product.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -135,6 +190,20 @@ status:
   - declaration: LinearMap.apply_gramCorrection_eq_zero
   - declaration: LinearMap.exists_add_apply_eq_zero_iff
   - declaration: forall_supPrime_iff_inf_sup_le
+  - declaration: Complex.tendsto_euler_cos_prod
+  - declaration: Real.integral_cosh_sub_one_div_mul_sinh
+  - declaration: Real.integral_cosh_sub_one_div_mul_exp_sub_one
+  - declaration: Complex.hasSum_besselJ_mul_zpow
+  - declaration: Complex.besselJ_succ_pos_lt
+  - declaration: Complex.two_mul_besselJ_succ_le
+  - declaration: EulerSound.hasSum_soundSum
+  - declaration: EulerSound.firstRoot_mem_Ioo
+  - declaration: EulerSound.tendsto_firstRoot
+  - declaration: EulerSound.isLeast_soundRoots_two
+  - declaration: EulerSound.isLeast_soundRoots_three
+  - declaration: Nat.Partition.card_filter_card_parts_eq_and_nodup
+  - declaration: Nat.Partition.card_binaryPartitions_two_mul_add_two
+  - declaration: Finset.prod_range_one_sub_pow_two_pow
 automation:
   methods:
   - method: other

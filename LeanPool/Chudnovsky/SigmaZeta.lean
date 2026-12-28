@@ -617,11 +617,12 @@ theorem logDeriv_weierstrassSigma (z : ℂ) (hz : z ∉ L.lattice) :
     exact tsum_congr hlogterm
   have hmul : logDeriv L.weierstrassSigma z
       = logDeriv (fun z : ℂ ↦ z) z
-        + logDeriv (fun z ↦
-          ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)) z :=
+        + logDeriv
+          (fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)) z :=
     logDeriv_mul (f := fun z : ℂ ↦ z)
-      (g := fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ))
-      z hz0 hprodne differentiableAt_id (L.differentiable_tprod_weierstrassSigmaTerm z)
+      (g := fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)) z hz0
+      hprodne
+      differentiableAt_id (L.differentiable_tprod_weierstrassSigmaTerm z)
   rw [hmul, hlogP, logDeriv_id', weierstrassZeta]
 
 /-- Each ζ-summand is holomorphic away from the lattice. -/
@@ -722,8 +723,8 @@ theorem deriv_weierstrassZeta (z : ℂ) (hz : z ∉ L.lattice) :
   have hz0 : z ≠ 0 := by rintro rfl; exact hz L.lattice.zero_mem
   have h : HasDerivAt (fun z : ℂ ↦ 1 / z) (-1 / z ^ 2) z := by
     simp only [one_div]; exact (hasDerivAt_id z).inv hz0
-  change deriv
-    (fun z ↦ 1 / z + ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ)) z
+  change
+    deriv (fun z ↦ 1 / z + ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ)) z
     = -L.weierstrassP z
   rw [deriv_fun_add h.differentiableAt (L.differentiableAt_tsum_weierstrassZetaTerm hz), h.deriv,
     L.deriv_tsum_weierstrassZetaTerm hz]

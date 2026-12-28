@@ -1,0 +1,50 @@
+slug: mandelbrot-local-connectivity
+title: Local connectivity of the Mandelbrot set
+summary: >-
+  The Mandelbrot set of the quadratic family is locally connected. The proof
+  develops parameter rays, tuning, renormalization and quasiconformal
+  geometry, and gives both topological and metric formulations of the theorem.
+branch: complex dynamics
+entry_module: LeanPool.MandelbrotLocalConnectivity
+authors:
+- Kaarel Kurik
+source:
+  title: The Mandelbrot set is locally connected, in Lean 4
+  url: https://github.com/KaarelKurik/mandelbrot-mlc/tree/1927e00ddc59c199d6968d699b3ab8f20c5e8296
+  github_repo: KaarelKurik/mandelbrot-mlc
+  commit: 1927e00ddc59c199d6968d699b3ab8f20c5e8296
+  announcement_date: '2026-12-25'
+  announcement_url: https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000167&version=1
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Kurik's upstream README says that Claude agents wrote the formal
+  statements and proofs. Kurik directed the project and decided its scope.
+main_declarations:
+- MLC.mandelbrot_locallyConnected
+- MLC.mandelbrot_locallyConnected_metric
+main_results:
+- declaration: MLC.mandelbrot_locallyConnected
+  informal: >-
+    In its subspace topology from the complex plane, the set of parameters
+    for which the critical orbit of the quadratic polynomial is bounded is
+    locally connected.
+  source_ref: 'https://github.com/KaarelKurik/mandelbrot-mlc/blob/1927e00ddc59c199d6968d699b3ab8f20c5e8296/lean/Challenge.lean#L14-L16'
+- declaration: MLC.mandelbrot_locallyConnected_metric
+  informal: >-
+    Each point of the Mandelbrot set has a connected subset of the set in
+    every disk around it that contains all points of the set sufficiently
+    close to the center.
+  source_ref: 'https://github.com/KaarelKurik/mandelbrot-mlc/blob/1927e00ddc59c199d6968d699b3ab8f20c5e8296/lean/Challenge.lean#L18-L21'
+tags:
+- mandelbrot-set
+- complex-dynamics
+- local-connectivity
+- renormalization
+- quasiconformal-maps
+msc:
+- 37F46
+- 37F25
+- 37F31
+- 30C62

@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Fifty-one group-divisible designs of type 2^t 8^s with blocks of size four
+  description: >-
+    Proves existence for the 51 outstanding design types from Abel, Britz,
+    Bunjamin and Combe and validates the certificates using a sound checker.
+  authors:
+    - Christopher Nelson
+  license: MIT
+classification:
+  msc2020:
+    - '05B05'
+sources:
+  - title: Complete existence spectra for six families of group divisible designs and uniform 4-frames
+    id: https://hexagonmath.org/2612.08592v1
+    authors:
+      - Christopher Nelson
+    relationship: formalizes
+    note: The Lean development proves existence for the 51 designs of type 2^t 8^s in this paper.
+  - title: Group divisible designs with block size 4 where the group sizes are congruent to 2 mod 3
+    id: https://doi.org/10.1016/j.disc.2021.112740
+    authors:
+      - R. Julian R. Abel
+      - Thomas Britz
+      - Yudhistira A. Bunjamin
+      - Diana Combe
+    relationship: background
+    location: Theorem 14
+    note: The paper lists the possible exceptions addressed by the imported development.
+related_formalizations:
+  - name: The upstream formalization of the last 51 cases
+    id: https://github.com/cbnnexus/gdd-block-size-four-2-8-lean/tree/44e5113c76e1033f7d163684d70063157799488e
+    relationship: adapts
+  - name: The proof for groups of two and five
+    id: https://github.com/cbnnexus/gdd-block-size-four-2-5-lean/tree/d3eb35a8188d9ef9e0a3f3164da164e3dc739d16
+    relationship: builds-on
+    note: Upstream adapted the trie verifier from this project.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: Gdd28.exists_all_fifty_one
+    - declaration: Gdd28.certify
+automation:
+  methods:
+    - method: autonomous
+      models:
+        - GPT-6.3 Astra
+        - Gemini 4 Neon
+        - Claude Fable 5.2
+      framework: Multitude
+  notes: >-
+    Christopher Nelson maintains the upstream project. Astra found the designs.
+    Gemini wrote the previous verifier and audited the package. Fable adapted
+    the checker and generated the Lean case modules.
+review:
+  status: agent-reviewed
+  reviewers:
+    - Gemini 4 Neon
+  notes: >-
+    Upstream records an independent agent audit of the definition, the 51
+    pairs and all block lists. Palomar registered the pinned proof on
+    December 24, 2026.

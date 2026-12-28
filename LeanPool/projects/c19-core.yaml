@@ -1,0 +1,69 @@
+slug: c19-core
+title: Reciprocal lattice action and native coarse-graining
+summary: Provides the shared reciprocal two-field lattice action, its first variation and centered
+  update, together with reusable background, bond-current, infinite-dynamics and coarse-graining
+  interfaces. The coarse modules expose native vector-force, consistency, convergence, polarized
+  tangent and two-carrier identities without adding an external field or continuum law.
+branch: mathematical physics
+entry_module: LeanPool.C19Core
+authors:
+- G. D. Partin
+source:
+  title: C19Core
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae
+  github_repo: gpartin/C19Core
+  commit: 08d4e14fc0b26857a08f631224cb58794a5abeae
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the mathematical development; AI assistants assisted with
+  the Lean implementation and downstream port. The source revision and downstream adaptations are
+  recorded explicitly.
+main_declarations:
+- LeanDirac.substrate_action
+- LeanDirac.substrate_action_variation
+- C19Core.CoarseGraining.native_vector_force
+- C19Core.CoarseGraining.native_vector_step
+- C19Core.CoarseGraining.full_spatial_consistency
+- C19Core.CoarseGraining.full_vector_convergence
+- C19Core.CoarseGraining.polarized_native_step_derivative
+- C19Core.CoarseGraining.twoChi_vector_force
+main_results:
+- declaration: LeanDirac.substrate_action
+  informal: Defines the reciprocal two-field lattice action used by downstream derivations.
+- declaration: LeanDirac.substrate_action_variation
+  informal: Derives both native coordinate variations from the same action.
+- declaration: C19Core.CoarseGraining.native_vector_force
+  informal: The vector-channel readout of native acceleration equals the action-derived vector force on the declared C19 geometry.
+- declaration: C19Core.CoarseGraining.native_vector_step
+  informal: The vector-channel centered update is the synchronous native update with the same action-derived force.
+- declaration: C19Core.CoarseGraining.full_spatial_consistency
+  informal: >-
+    For a vector layer of norm at most M and a quantitative channel Taylor remainder with constant
+    Mx against the supplied Hessian data, the C19 vector-force error is bounded by
+    (1 + 2 M / 19^2) 24 Mx ε^4. Both constants are nonnegative.
+- declaration: C19Core.CoarseGraining.full_vector_convergence
+  informal: >-
+    Bounds the vector-layer and backward-velocity error over a finite horizon of the native update.
+    It assumes matching initial layers, reference-layer amplitude at most M - 1 for M ≥ 1, supplied
+    Hessians with a channel Taylor bound, an independent centered-time reference defect bounded by
+    Mt h^2 at each step, a centered stability margin, and 0 < h ≤ 1. The companion full_vector_rate
+    bound is fourth order in ε when h ≤ ε^2 and the elapsed time n h is at most T.
+- declaration: C19Core.CoarseGraining.polarized_native_step_derivative
+  informal: The polarized sector's native centered step admits the proved amplitude tangent.
+- declaration: C19Core.CoarseGraining.twoChi_vector_force
+  informal: >-
+    The two-chi carrier force reduces to native spectral rates for a unit-modulus carrier whose
+    profile and pointwise square are both eigenfunctions of the native stencil.
+tags:
+- lattice-field-theory
+- reciprocal-action
+- cubic-lattice
+- coarse-graining
+- discrete-dynamics
+msc:
+- 39A12
+- 49J40
+- 65M06

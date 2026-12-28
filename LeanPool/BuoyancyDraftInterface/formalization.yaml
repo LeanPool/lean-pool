@@ -1,0 +1,193 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Buoyancy draft for layered and linearly widening specimens"
+  description: >-
+    The constant-cross-section model derives mass and reserve per unit cross-sectional area
+    and draft from a layered specimen and Archimedes’ balance. Physical target
+    uniqueness assumes positive fluid density and a strictly denser interface.
+    The interval result describes algebraic draft readings and clips recovered
+    widths to the specimen range when the reading is compatible. A draft above
+    specimen height represents displacement beyond the specimen’s total volume.
+    For a linearly widening cross-section, positive base area, gradient and
+    fluid density give a unique admissible equilibrium depth for loads from zero
+    through the fully submerged displacement. At fixed nonzero fluid density the
+    draft orbit uses the PreparedStability affine iteration. Period-two claims
+    exclude equilibrium starts, quotient accumulation forms require nonzero gain,
+    and the unrestricted rational inverses remain algebraic.
+  authors: ["Joseph Bolle", "Kai"]
+  responsible_maintainers: ["Joseph Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joseph Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "University Physics Volume 1, §14.4 Archimedes’ Principle and Buoyancy"
+    authors: ["William Moebs", "Samuel J. Ling", "Jeff Sanny"]
+    id: "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy"
+    type: "book"
+    relationship: "background"
+    note: "Source for the equilibrium condition equating specimen weight and displaced fluid weight."
+  - title: "PreparedStability"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "https://github.com/LeanPool/lean-pool/blob/e022ef93dcde4eaa014a0387bbe2e33f992ca517/LeanPool/PreparedStability/Dynamics.lean"
+    type: "software"
+    relationship: "adapts"
+    note: "The fixed-width draft evolves by the existing affine iteration about a fixed midpoint."
+  - title: "Original contributor BuoyancyDraftInterface Lean source"
+    authors: ["Joseph Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/ba8c222dfc8c38cd323565927279d381cbc0761c"
+    type: "software"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "Original contributor revision. The admissible-draft theorems and direct PreparedStability integration were added at 9a87d72f89dfe57aca0e9dd6a8296850eaf81519."
+
+classification:
+  msc2020: ["76B45", "35Q35"]
+
+status:
+  scope: >-
+    The constant-section balance and discrete draft model use exact rational
+    inputs. The linearly widening specimen uses real depth and displaced
+    mass with a specified admissible load range. The evolution theorems
+    describe a fixed-width affine update and a separate prescribed ramp.
+    The unboundedness and unrestricted inverse theorems are algebraic.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.BuoyancyDraftInterface.buoyancy_profile_exact"
+      file: "LeanPool/BuoyancyDraftInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.derived_draft_law"
+      file: "LeanPool/BuoyancyDraftInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.threshold_regime_exact"
+      file: "LeanPool/BuoyancyDraftInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.width_flips_float"
+      file: "LeanPool/BuoyancyDraftInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.cross_readout_consistency"
+      file: "LeanPool/BuoyancyDraftInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.width_identification"
+      file: "LeanPool/BuoyancyDraftInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.interval_readout_bounds"
+      file: "LeanPool/BuoyancyDraftInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.interval_width_bounds"
+      file: "LeanPool/BuoyancyDraftInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.interval_common_width"
+      file: "LeanPool/BuoyancyDraftInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.draft_evolution"
+      file: "LeanPool/BuoyancyDraftInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.direction_evolution"
+      file: "LeanPool/BuoyancyDraftInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.accumulation_exact"
+      file: "LeanPool/BuoyancyDraftInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.tolerance_attainment"
+      file: "LeanPool/BuoyancyDraftInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.finite_arrival_obstruction"
+      file: "LeanPool/BuoyancyDraftInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.driven_attainment"
+      file: "LeanPool/BuoyancyDraftInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.admissible_regimes"
+      file: "LeanPool/BuoyancyDraftInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.scaling_regimes"
+      file: "LeanPool/BuoyancyDraftInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.degeneracy_obstruction"
+      file: "LeanPool/BuoyancyDraftInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.falsification_kill_criteria"
+      file: "LeanPool/BuoyancyDraftInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.capstone_buoyancy_draft"
+      file: "LeanPool/BuoyancyDraftInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.physical_draft_target_iff"
+      file: "LeanPool/BuoyancyDraftInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BuoyancyDraftInterface.tapered_equilibrium_iff"
+      file: "LeanPool/BuoyancyDraftInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joseph Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joseph direction/design/review plus Kai
+    formalization. Joseph Bolle is responsible for the submission.
+    Licenses distinct: this source Apache-2.0, Zenodo background
+    CC BY 4.0, C19 foundation MIT, Archimedes' principle cited
+    qualitatively only.
+
+fidelity:
+  divergences: >-
+    The pressure-independent Archimedes balance is specialized to constant
+    cross-section and to linearly increasing cross-sectional area. Width,
+    densities, load, and update parameters are model inputs.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The challenge and submission share their imports and declarations.
+    The public Lean index exposes the verified submission.

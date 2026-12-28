@@ -65,11 +65,13 @@ SOFTWARE.
 module
 
 public import LeanPool.LatticeDiracDerivation.Metric.OpticalBridge
+public import LeanPool.LatticeDiracDerivation.Metric.OperationalBridge
+public import LeanPool.LatticeDiracDerivation.Metric.Echo
 
 /-!
 # A local optical metric from the C19 lattice symbol
 
-Source: url:https://github.com/gpartin/LeanMetricDerivation/tree/baecb6ed73140d018e817291b609d29e85c48594
+Source: url:https://github.com/gpartin/LeanMetricDerivation/tree/b5a4c73573990c0f0ea0696d0edecbbefc79e327
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanMetric.LocalTensor.opticalMetric`,

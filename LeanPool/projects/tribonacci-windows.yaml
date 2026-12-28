@@ -1,0 +1,109 @@
+slug: tribonacci-windows
+title: Window certificates for 41 shifts of the Tribonacci word
+summary: For the fixed point starting in a of a ↦ ab, b ↦ ac, c ↦ a, we certify the minimum number
+  of live states for shifts 0–34, 43–45 and 80–82. A partial binary automaton
+  reads the most significant digit first. It outputs one of a, b and c at the position given by
+  the numeral plus the shift. Leading zeros are allowed and the empty word represents zero. Words
+  containing 111 have undefined output. No rejecting sink contributes to the count. Each certificate
+  pairs an upper bound from factor windows with a lower bound from reachable states and separating
+  suffixes. The set of shifts is finite and word lengths are unrestricted. The values also follow
+  from Zixuan He’s general quotient formula.
+branch: automata theory
+entry_module: LeanPool.TribonacciWindows
+authors:
+- Ranbaixin
+source:
+  title: Exact state complexity of the first 33 shifts of the Tribonacci word
+  authors:
+  - Ranbaixin
+  url: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/5bd53a7a0236dd1152188a89e456fd9d1bf91b8f
+  github_repo: Ranbaixin/tribonacci-shift-complexity
+  commit: 5bd53a7a0236dd1152188a89e456fd9d1bf91b8f
+license: MIT
+status: verified
+provenance: AI
+provenance_note: OpenAI Codex of the GPT-6 family developed the Lean proofs, finite certificate
+  workflow and this adaptation. The first source describes Python generation of the certificate
+  data. The six-shift source also credits DeepSeek Flash, MiMo V2.6 Flash and MiMo V2.6 Pro for
+  earlier investigations and checks in the wider project. No model output is an axiom. The 41 generated
+  instance files account for 8160 of 8589 lines in the 44 implementation files, counting comments
+  and blank lines. The tables contain 2063 window rows, 83333 window letters and 1256 live states
+  across the 41 machines. Each instance supplies a projection, access words, suffix tests and a
+  recovery table. The Lean library checks these finite witnesses with kernel reduction.
+  Shifts 44 and 81 come from the separate place-value source. The entry module gives commands
+  for regenerating the files and comparing them byte for byte.
+main_declarations:
+- Tribonacci.numeral_weights
+- Tribonacci.exact_first_33
+- Tribonacci.strict_drop
+- Tribonacci.Shift33.exact_count
+- Tribonacci.Shift34.exact_count
+- Tribonacci.Shift43.exact_count
+- Tribonacci.Shift45.exact_count
+- Tribonacci.Shift80.exact_count
+- Tribonacci.Shift82.exact_count
+- Tribonacci.Shift44.exact_count
+- Tribonacci.Shift81.exact_count
+main_results:
+- declaration: Tribonacci.numeral_weights
+  informal: The lengths of the iterated images of a start at 1, 2 and 4. Each subsequent length
+    is the sum of the preceding three. These are the digit weights from right to left.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/5bd53a7a0236dd1152188a89e456fd9d1bf91b8f/Solution.lean#L42
+- declaration: Tribonacci.exact_first_33
+  informal: In order from shift 0 through shift 32, the minimum numbers of live states are 3, 5,
+    7, 8, 10, 12, 14, 15, 17, 19, 20, 21, 22, 25, 23, 26, 26, 29, 28, 31, 31, 33, 35, 36, 37, 35,
+    34, 29, 37, 35, 37, 37, 41. Each bound is attained by a machine correct on every finite binary
+    word.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/5bd53a7a0236dd1152188a89e456fd9d1bf91b8f/Solution.lean#L50
+- declaration: Tribonacci.strict_drop
+  informal: For any exact minimum sizes m at shift 13 and n at shift 14, n is less than m. The corresponding
+    entries in the table are 25 and 23.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/5bd53a7a0236dd1152188a89e456fd9d1bf91b8f/Solution.lean#L92
+- declaration: Tribonacci.Shift33.exact_count
+  informal: At shift 33, a partial binary machine with 37 live states computes the shifted Tribonacci
+    word correctly on all inputs, and every such machine needs at least 37 live states. The rejecting
+    sink is excluded.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/5282d57149639e2db2e5039d5873de0f95c7e12f/results/six-shifts/Instances/Shift33.lean#L123
+- declaration: Tribonacci.Shift34.exact_count
+  informal: At shift 34, a partial binary machine with 44 live states computes the shifted Tribonacci
+    word correctly on all inputs, and every such machine needs at least 44 live states. The rejecting
+    sink is excluded.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/5282d57149639e2db2e5039d5873de0f95c7e12f/results/six-shifts/Instances/Shift34.lean#L125
+- declaration: Tribonacci.Shift43.exact_count
+  informal: At shift 43, a partial binary machine with 55 live states computes the shifted Tribonacci
+    word correctly on all inputs, and every such machine needs at least 55 live states. The rejecting
+    sink is excluded.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/5282d57149639e2db2e5039d5873de0f95c7e12f/results/six-shifts/Instances/Shift43.lean#L143
+- declaration: Tribonacci.Shift45.exact_count
+  informal: At shift 45, a partial binary machine with 55 live states computes the shifted Tribonacci
+    word correctly on all inputs, and every such machine needs at least 55 live states. The rejecting
+    sink is excluded.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/5282d57149639e2db2e5039d5873de0f95c7e12f/results/six-shifts/Instances/Shift45.lean#L147
+- declaration: Tribonacci.Shift80.exact_count
+  informal: At shift 80, a partial binary machine with 78 live states computes the shifted Tribonacci
+    word correctly on all inputs, and every such machine needs at least 78 live states. The rejecting
+    sink is excluded.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/5282d57149639e2db2e5039d5873de0f95c7e12f/results/six-shifts/Instances/Shift80.lean#L217
+- declaration: Tribonacci.Shift82.exact_count
+  informal: At shift 82, a partial binary machine with 60 live states computes the shifted Tribonacci
+    word correctly on all inputs, and every such machine needs at least 60 live states. The rejecting
+    sink is excluded.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/5282d57149639e2db2e5039d5873de0f95c7e12f/results/six-shifts/Instances/Shift82.lean#L221
+- declaration: Tribonacci.Shift44.exact_count
+  informal: At shift 44, a partial binary machine with 44 live states computes the shifted Tribonacci
+    word correctly on all inputs, and every such machine needs at least 44 live states. The rejecting
+    sink is excluded.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/Instances/Shift44.lean#L145
+- declaration: Tribonacci.Shift81.exact_count
+  informal: At shift 81, a partial binary machine with 65 live states computes the shifted Tribonacci
+    word correctly on all inputs, and every such machine needs at least 65 live states. The rejecting
+    sink is excluded.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/Instances/Shift81.lean#L219
+tags:
+- automata
+- automatic-sequences
+- tribonacci
+- state-complexity
+msc:
+- 68Q45
+- 68R15

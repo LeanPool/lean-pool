@@ -34,6 +34,9 @@ public import LeanPool.LatticeDiracDerivation.SubstrateActionVariation
 public import LeanPool.LatticeDiracDerivation.TransverseActionCompatibility
 public import LeanPool.LatticeDiracDerivation.SpectralTails
 public import LeanPool.LatticeDiracDerivation.Metric.Synchronization
+public import LeanPool.LatticeDiracDerivation.Gauge.OperationalCharge
+public import LeanPool.LatticeDiracDerivation.Metric.OperationalBridge
+public import LeanPool.LatticeDiracDerivation.Metric.Echo
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -46,14 +49,6 @@ public theorem problem_complete_dirac_derivation :
 
 public theorem problem_substrate_action_mode_to_free_dirac :
     LeanDirac.SubstrateActionModeToFreeDirac :=
-  sorry
-
-public theorem problem_substrate_action :
-    ∀ {Site : Type}, LeanDirac.SubstrateActionCertificate Site :=
-  sorry
-
-public theorem problem_substrate_action_variation :
-    ∀ {Site : Type}, LeanDirac.SubstrateActionVariationCertificate Site :=
   sorry
 
 public theorem problem_substrate_transverse_action_compatibility :
@@ -417,4 +412,67 @@ public theorem problem_c19_radar :
       ((T n * y n / (T n * e n) / (a n / pitch (a n) (e n) i j k)) ^ 2)),
     Tendsto (fun n => LeanMetric.rangeRatio (Real.sqrt x * (out n + back n) / 2) d)
       atTop (𝓝 (spatial x z)) :=
+  sorry
+
+open scoped BigOperators
+
+public theorem problem_regional_balance :
+    ∀ {S E : Type} [Fintype S] [Fintype E] (region : Finset S) (h : ℝ)
+      (_hh : h ≠ 0) (p s t : State S) (b : E → Bond S)
+      (_step : t = advance h b p s),
+    LeanGauge.Matter.regionalCharge region h s t - LeanGauge.Matter.regionalCharge region h p s =
+      -h * LeanGauge.Matter.regionalFlux region s b :=
+  sorry
+
+public theorem problem_closed_detector_balance :
+    ∀ {S E : Type} [Fintype S] [Fintype E] (h : ℝ)
+      (_hh : h ≠ 0) (p s t : State S) (b : E → Bond S)
+      (_step : t = advance h b p s),
+    (∑ x, LeanGauge.Matter.charge h s t x) = ∑ x, LeanGauge.Matter.charge h p s x :=
+  sorry
+
+public theorem problem_zero_readout_has_zero_boundary :
+    ∀ {S E : Type} [Fintype E] (region : Finset S) (s : State S) (b : E → Bond S)
+      (_hz : ∀ x ∈ region, LeanGauge.Matter.outward s b x = 0),
+    LeanGauge.Matter.regionalFlux region s b = 0 :=
+  sorry
+
+public theorem problem_operational_metric_tensor_eq :
+    ∀ {x f : ℝ} (cal : LeanMetric.OperationalMetricCalibration x f),
+    cal.tensor = metric x f :=
+  sorry
+
+public theorem problem_operational_metric_signature :
+    ∀ {x f : ℝ} (cal : LeanMetric.OperationalMetricCalibration x f),
+    cal.tensor 0 0 < 0 ∧
+      (∀ i, i ≠ 0 → 0 < cal.tensor i i) ∧
+      cal.tensor * dual x f = 1 ∧ dual x f * cal.tensor = 1 :=
+  sorry
+
+public theorem problem_clock_return :
+    ∀ {S : Type} [DecidableEq S] (G : C19Lattice S) (x : S) [Fintype S]
+      (r p h : ℝ) (z : ℂ) (_hp : p ≠ 0) (_hh : h ≠ 0)
+      (_ha : admissible h (LeanMetric.massA r p)) (_hb : admissible h (LeanMetric.massB r p)),
+    let a := LeanMetric.Echo.launch x r p z
+    let b := LeanMetric.Echo.front G x r p h z
+    let c := LeanMetric.Echo.back G x r p h z
+    (∀ i, readClock h (a.psi i 2) (b.psi i 2) = |r| / 19) ∧
+      readClock h (b.psi x 2) (c.psi x 2) = |r| / 19 :=
+  sorry
+
+public theorem problem_twoLegs :
+    ∀ {S : Type} [DecidableEq S] (G : C19Lattice S) (x : S) [Fintype S]
+      (r p h : ℝ) (z : ℂ) (d : C19Neighbor) (_hd : G.neighbor x d ≠ x)
+      (_hr : r ≠ 0) (_hp : p ≠ 0) (_hh : h ≠ 0) (_hz : z ≠ 0)
+      (_ha : admissible h (LeanMetric.massA r p)) (_hb : admissible h (LeanMetric.massB r p)),
+    let a := LeanMetric.Echo.launch x r p z
+    let b := LeanMetric.Echo.front G x r p h z
+    let c := LeanMetric.Echo.back G x r p h z
+    let y := G.neighbor x d
+    advance h (c19Bond G) (LeanMetric.Echo.prior G x r p h z) a = b ∧
+      advance h (c19Bond G) a b = c ∧
+      a.chi y 0 = 0 ∧ b.chi y 0 ≠ 0 ∧ b.chi x 0 = 0 ∧
+      c.chi x 0 + a.chi x 0 ≠ 0 ∧
+      readClock h (a.psi y 2) (b.psi y 2) = |r| / 19 ∧
+      readClock h (b.psi x 2) (c.psi x 2) = |r| / 19 :=
   sorry

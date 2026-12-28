@@ -1,0 +1,233 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Langmuir adsorption interface: width-softened competitive coverage"
+  description: >-
+    An exact rational candidate model for two-component competitive Langmuir
+    adsorption. The sharp coverage shares are a/(1+a+b) and b/(1+a+b), with empty
+    share 1/(1+a+b). The model multiplies both affinities by H/(H+sigma),
+    where H is a positive scale and sigma is the nonnegative width. At positive
+    width this lowers coverage and raises the empty share, with selectivity a/b.
+    Half coverage occurs at width H * (a + b - 1). This width is positive when
+    a + b > 1 and is zero when a + b = 1. Increasing one
+    load displaces the other species. For two empty-share readout bands with
+    endpoints below one, all common nonnegative widths form the intersection of
+    their inverse width intervals clipped to zero. The bounds are attained exactly
+    when the intersection is nonempty. The project also proves width identification
+    at fixed positive scale and loads, attainable target ranges, eventual ramp
+    inequalities, and readout obstructions.
+    At known positive scale and with positive loads, a positive increment to one
+    load permits joint recovery of the nonnegative width and the original total
+    load from two empty shares. For ordered bands with positive endpoints and
+    baseline upper endpoint below one, the intersection of the baseline odds
+    band and shifted raised-load odds band gives exactly the admissible
+    attenuated total loads at each nonnegative width.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "LangmuirAdsorptionInterface original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/868882862f5f16b862a3fe22f91b521090a2f1f9/LeanPool/LangmuirAdsorptionInterface"
+    type: "original-proof"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Original competitive coverage model and positive-width necessary bounds.
+      The exact nonnegative-width criterion was added during Lean Pool review.
+  - title: "Lean Pool follow-up proving the joint nonnegative-width criterion"
+    id: "https://github.com/malahydeal/lean-pool/blob/df73f28edad6bc8f5e372858e202b538dfff2bde/LeanPool/LangmuirAdsorptionInterface/Interval.lean#L224-L285"
+    type: "formalization"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: >-
+      The Lean Pool hourly review-response extended interval_common_width to
+      nonnegative widths and added interval_common_width_iff in the commit
+      published by Vasily Ilin. The earlier pinned contributor revision
+      contains only the positive-width implication.
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "Introducing the Adsorption Energy Distribution Calculation for Two-Component Competitive Adsorption Isotherm Data"
+    authors: ["Abdul Haseeb", "Yosief Wondmagegne", "Miguel X Fernandes", "Jörgen Samuelsson"]
+    id: "https://doi.org/10.1021/acs.analchem.4c04663"
+    type: "paper"
+    relationship: "background"
+    license: "CC-BY-4.0"
+    note: >-
+      Analytical Chemistry 97 (2025), 1966–1971, equations 5 and 7. The normalized
+      competitive relation gives the occupied shares, and subtracting their sum from
+      one gives the empty share. Multiplying both loads by H/(H+sigma) is the
+      Lean model's width assumption. No experimental measurements are imported.
+
+classification:
+  msc2020: ["82B20", "82C20"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Scale, width, loads, targets, interval bounds,
+    ramp increments, scaling, and tolerance are declared inputs; no
+    values are assigned and no data is invented. The only known
+    relation used is competitive Langmuir coverage.
+    Whether a physical interface realizes the width-softened
+    affinities remains open; ratio alone and single readouts
+    across systems cannot return width, proved as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.coverage_profile_exact"
+      file: "LeanPool/LangmuirAdsorptionInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.half_coverage_threshold"
+      file: "LeanPool/LangmuirAdsorptionInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.selectivity_exact"
+      file: "LeanPool/LangmuirAdsorptionInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.cross_readout_consistency"
+      file: "LeanPool/LangmuirAdsorptionInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.width_identification"
+      file: "LeanPool/LangmuirAdsorptionInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.monotonicity_exact"
+      file: "LeanPool/LangmuirAdsorptionInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.interval_readout_bounds"
+      file: "LeanPool/LangmuirAdsorptionInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.interval_width_bounds"
+      file: "LeanPool/LangmuirAdsorptionInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.interval_common_width"
+      file: "LeanPool/LangmuirAdsorptionInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.interval_common_width_iff"
+      file: "LeanPool/LangmuirAdsorptionInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.calibrated_load_width_recovery"
+      file: "LeanPool/LangmuirAdsorptionInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.calibrated_load_width_band_iff"
+      file: "LeanPool/LangmuirAdsorptionInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.calibrated_width_band_iff"
+      file: "LeanPool/LangmuirAdsorptionInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.displacement_evolution"
+      file: "LeanPool/LangmuirAdsorptionInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.crossing_evolution"
+      file: "LeanPool/LangmuirAdsorptionInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.accumulation_exact"
+      file: "LeanPool/LangmuirAdsorptionInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.tolerance_attainment"
+      file: "LeanPool/LangmuirAdsorptionInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.finite_arrival_obstruction"
+      file: "LeanPool/LangmuirAdsorptionInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.driven_attainment"
+      file: "LeanPool/LangmuirAdsorptionInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.width_regimes"
+      file: "LeanPool/LangmuirAdsorptionInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.scaling_regimes"
+      file: "LeanPool/LangmuirAdsorptionInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.degeneracy_obstruction"
+      file: "LeanPool/LangmuirAdsorptionInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.falsification_kill_criteria"
+      file: "LeanPool/LangmuirAdsorptionInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LangmuirAdsorptionInterface.capstone_langmuir_adsorption_interface"
+      file: "LeanPool/LangmuirAdsorptionInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. The hourly review-response work supplied the joint-width
+    extension recorded separately in sources. This follow-up adds
+    the calibrated recovery and joint width-load band proofs. Licenses distinct:
+    this source Apache-2.0,
+    the Zenodo background and adsorption reference CC BY 4.0,
+    and the C19 foundation MIT.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Exact rational arithmetic
+    throughout, no root and no floating point. The width-softened
+    affinities are the candidate model being
+    tested, not established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.LangmuirAdsorptionInterface rather than a
+    namespace. Both files use identical hypothesis binders
+    and public theorem declarations. Submission names the
+    implementing theorem in place of each Challenge proof.
+    Imports lists entry, core, and Submission,
+    excluding Challenge, with the canonical generated
+    header. Branch malahydeal/langmuir-adsorption-interface.

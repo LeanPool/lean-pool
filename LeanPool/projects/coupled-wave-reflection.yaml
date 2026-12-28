@@ -1,0 +1,168 @@
+slug: coupled-wave-reflection
+
+title: "Coupled two-medium characteristic evolution and attained scattering packets"
+
+summary: >-
+  Exact rational formalization of one specified coupled evolution, and
+  nothing more: two half-chains at the same wave speed meet at an
+  interface, declared parameters the positive impedances zL and zR,
+  each site carrying right-going and left-going characteristic
+  amplitudes with pressure p=r+l and Z*v=r-l. The one-sided
+  reflection and transmission coefficients and energy fractions are
+  BounceInterface's reflect, transmit, reflectedEnergy, and
+  transmittedEnergy, imported and aliased, with their sign, bound,
+  partition, and ratio facts derived from BounceInterface theorems;
+  that algebra is reused, not claimed as new. What this project adds
+  is the coupled evolution itself: the explicit step shifts bulk
+  amplitudes one site in their direction of travel and produces
+  interface outgoing amplitudes as the unique pair matching pressure
+  and velocity, proved equal to the BounceInterface coefficients
+  times the incident amplitudes. The evolution is linear and
+  reversible with an explicit inverse, support expands at most one
+  site per step, segment energy changes by exactly far-edge boundary
+  terms with the interface contributing nothing, and a steady stream
+  is a fixed point. An incident spike starting n sites away arrives
+  after exactly n steps with no earlier outgoing signal, and after
+  n+1+k steps the evolved state is exactly the reflected and
+  transmitted spikes at site k on each side; general profiles attain
+  the same ratios site by site and packet energy is conserved.
+  Quantitative threshold statements describe the large- and
+  small-right-impedance regimes at positive impedances only; no
+  infinite or zero impedance state is attained. BounceInterface
+  stacks and cold-front boxes and LatticeTransport are not used; no
+  cold-front box, stack, or C19 sector claim. C19 foundation is
+  Greg D. Partin's construction, credited distinctly, not a
+  coauthor, no C19 result used. Candidate model only; impedances are
+  declared and physical realization is open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.CoupledWaveReflection
+
+authors:
+  - Joseph Bolle
+  - Kai
+
+source:
+  title: CoupledWaveReflection original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joseph Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool/tree/16535624e5a367b17ad7c9af7dd459028123bde0/LeanPool/CoupledWaveReflection
+  commit: 16535624e5a367b17ad7c9af7dd459028123bde0
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/coupled-wave-reflection
+  license: Apache-2.0
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  Kai wrote most of the Lean proofs. Joe Bolle provided the research
+  direction, design, and review and is responsible for the submission.
+  The original Apache-2.0 Lean source is pinned. The paper and C19Core
+  provide context. The paper gives qualitative scattering background.
+  The rational impedances and one-site shift are choices of this model.
+  The one-sided coefficient laws reuse BounceInterface.
+
+main_declarations:
+  - LeanPool.CoupledWaveReflection.evolution_linear_reversible
+  - LeanPool.CoupledWaveReflection.finite_propagation_arrival
+  - LeanPool.CoupledWaveReflection.segment_energy_balance
+  - LeanPool.CoupledWaveReflection.interface_continuity_unique
+  - LeanPool.CoupledWaveReflection.reflection_transmission_derived
+  - LeanPool.CoupledWaveReflection.energy_flux_interface
+  - LeanPool.CoupledWaveReflection.no_reflection_iff_matched
+  - LeanPool.CoupledWaveReflection.sign_regimes
+  - LeanPool.CoupledWaveReflection.energy_fractions_partition
+  - LeanPool.CoupledWaveReflection.total_reflection_limits
+  - LeanPool.CoupledWaveReflection.identifiability_ratio
+  - LeanPool.CoupledWaveReflection.steady_mode_attained
+  - LeanPool.CoupledWaveReflection.packet_reflection_attained
+  - LeanPool.CoupledWaveReflection.falsification_kill_criteria
+  - LeanPool.CoupledWaveReflection.capstone_coupled_wave_reflection
+
+main_results:
+  - declaration: LeanPool.CoupledWaveReflection.evolution_linear_reversible
+    informal: >-
+      The coupled evolution is linear and reversible: superposition and scaling through iterated steps, zero fixed, explicit inverse step and inverse evolution.
+  - declaration: LeanPool.CoupledWaveReflection.finite_propagation_arrival
+    informal: >-
+      Support advances at most one site per step. The incoming fields shift
+      toward the interface and the outgoing fields carry its output from
+      the corresponding incident site. Both outgoing fields are zero at
+      step t if they start at zero and both incoming fields vanish below t.
+  - declaration: LeanPool.CoupledWaveReflection.segment_energy_balance
+    informal: >-
+      At positive impedances the change in segment energy is the signed
+      far-edge flux. If the initial support is within sites 0 through N
+      and N + t <= n, the segment through site n conserves energy through t steps.
+  - declaration: LeanPool.CoupledWaveReflection.interface_continuity_unique
+    informal: >-
+      At each scattering event, the incoming amplitudes determine the unique outgoing pair matching pressure and velocity. The step matches pre-step incoming values with post-step outgoing values.
+  - declaration: LeanPool.CoupledWaveReflection.reflection_transmission_derived
+    informal: >-
+      The BounceInterface reflect/transmit coefficients (imported, aliased) equal the outgoing-to-incident ratios from either side, with two-sided superposition; coefficient algebra is reused, not new.
+  - declaration: LeanPool.CoupledWaveReflection.energy_flux_interface
+    informal: >-
+      In the specified model, net flux lost by the left medium equals net flux gained by the right; outgoing energy equals incoming; reflected plus transmitted flux equals incident, neither exceeding it.
+  - declaration: LeanPool.CoupledWaveReflection.no_reflection_iff_matched
+    informal: >-
+      For nonzero incidence from the left alone, the reflected amplitude vanishes exactly at matched impedances, and the transmitted amplitude then equals the incident amplitude.
+  - declaration: LeanPool.CoupledWaveReflection.sign_regimes
+    informal: >-
+      BounceInterface sign and bound facts applied to attained amplitudes: reflection positive iff zL<zR, negative iff zR<zL, always in (-1,1); transmission in (0,2), exceeding 1 iff zL<zR; coefficient strictly increasing in right impedance.
+  - declaration: LeanPool.CoupledWaveReflection.energy_fractions_partition
+    informal: >-
+      BounceInterface energy fractions (imported) sum to 1, each in range, full transmission iff matched.
+  - declaration: LeanPool.CoupledWaveReflection.total_reflection_limits
+    informal: >-
+      Threshold statements at positive impedances only: reflection above 1-eps and transmitted fraction below eps for sufficiently large right impedance; reflection below -1+eps and transmission below eps for sufficiently small positive right impedance. No infinite or zero impedance state.
+  - declaration: LeanPool.CoupledWaveReflection.identifiability_ratio
+    informal: >-
+      Via BounceInterface ratio algebra: coefficient depends only on the impedance ratio, the ratio is recovered from the coefficient, and at fixed left impedance the coefficient determines the right impedance.
+  - declaration: LeanPool.CoupledWaveReflection.steady_mode_attained
+    informal: >-
+      Steady two-sided stream is a fixed point of the coupled evolution with continuous pressure, velocity, and flux, carrying the derived amplitudes.
+  - declaration: LeanPool.CoupledWaveReflection.packet_reflection_attained
+    informal: >-
+      At positive impedances the single left-incident spike becomes the
+      reflected and transmitted spikes and their combined segment energy
+      equals the incident segment energy. For a general left-incident
+      profile the theorem gives the reflected and transmitted amplitudes
+      site by site.
+  - declaration: LeanPool.CoupledWaveReflection.falsification_kill_criteria
+    informal: >-
+      At positive impedances neither one-sided output energy exceeds the
+      incident energy. For positive left incidence, the sign of the
+      reflected amplitude determines the impedance ordering. The reflection
+      coefficient is strictly below one and the transmission coefficient
+      is positive. For a left spike at site n, both outgoing fields are zero
+      at every step t <= n. Segment energy changes by the stated boundary flux.
+  - declaration: LeanPool.CoupledWaveReflection.capstone_coupled_wave_reflection
+    informal: >-
+      Capstone: attained scattering, flux and energy conservation, a zero reflection coefficient exactly at matched impedances, sign regime, and ratio identifiability. Candidate only.
+
+# Reuse note: BounceInterface coefficient algebra (reflect, transmit,
+# reflectedEnergy, transmittedEnergy, rFromZRatio) is imported and
+# aliased in Basic; sign, bound, energy-fraction, and ratio facts are
+# derived from its theorems. Its stacks and cold-front boxes are not
+# used. LatticeTransport (single chain) is not used. This project's
+# subject is coupled two-medium evolution attainment, with no
+# cold-front box, stack, or C19 sector claim. Credits: C19
+# foundation Greg D. Partin (MIT, distinct, not a coauthor, no C19
+# result used); background Joseph Bolle, Zenodo
+# 10.5281/zenodo.24525538, CC BY 4.0, distinct from this Apache-2.0
+# Lean source.
+tags:
+  - mathematical-physics
+  - wave-equation
+  - interface
+  - falsification
+
+msc:
+  - 35L05
+  - 82B20

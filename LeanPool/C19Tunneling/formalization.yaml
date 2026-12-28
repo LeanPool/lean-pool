@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite lattice transmission and a static barrier obstruction
+  description: >-
+    For a finite scalar strip with identical exterior leads, the conserved current gives
+    positive transmission and exponential width bounds. The reciprocal two-field planar
+    update gives a separate exact obstruction. Matching a homogeneous outgoing harmonic
+    solution on two adjacent planes forces a nonvanishing static axial regulator to be
+    homogeneous everywhere. Transmission on a single freely evolving barrier history
+    remains open.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81U05
+  - 39A21
+sources:
+- title: LeanTunnelingDerivation
+  id: https://github.com/gpartin/LeanTunnelingDerivation/tree/f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826
+  relationship: other
+  note: Exact public source of the downstream formalization.
+related_formalizations:
+- name: gpartin/LeanTunnelingDerivation
+  id: https://github.com/gpartin/LeanTunnelingDerivation/tree/f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826
+  relationship: adapts
+  note: 'Source revision recorded on import: f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Tunneling.transmission_pow_bounds
+  - declaration: Tunneling.row_transmission_bound
+  - declaration: Tunneling.sharp_lead_obstruction
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: agent-reviewed
+  notes: The owner proofs and claim scope were checked before preparing this local port.

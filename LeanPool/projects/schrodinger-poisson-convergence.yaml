@@ -1,0 +1,38 @@
+slug: schrodinger-poisson-convergence
+title: Standing Schrödinger–Poisson convergence on a cubic lattice
+summary: >-
+  For one nonzero weighted localized standing Schrödinger–Poisson profile,
+  two prepared layers of the exact reciprocal two-field centered lattice update
+  suffice to track that solution on every prescribed finite slow-time interval.
+  The uniform rescaled error and the matter phase defect vanish jointly. The
+  regulator evolves freely and the theorem uses the infinite lattice.
+branch: mathematical physics
+entry_module: LeanPool.SchrodingerPoissonConvergence
+authors:
+- G. D. Partin
+source:
+  title: LeanSchrodingerPoissonDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanSchrodingerPoissonDerivation/tree/c3f32afee05230e9efe7eefd585f81a0fec39e6e
+  github_repo: gpartin/LeanSchrodingerPoissonDerivation
+  commit: c3f32afee05230e9efe7eefd585f81a0fec39e6e
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the research. AI assistance produced the Lean proofs and port.
+main_declarations:
+- C19SchrodingerPoisson.choquard_live_slow_time_convergence
+- C19SchrodingerPoisson.standing_uniform_error_tends_to_zero
+main_results:
+- declaration: C19SchrodingerPoisson.choquard_live_slow_time_convergence
+  informal: Both live fields converge uniformly to the same nonzero standing comparison at each fixed slow horizon.
+- declaration: C19SchrodingerPoisson.standing_uniform_error_tends_to_zero
+  informal: The uniform tracking bound and continuum phase correction tend jointly to zero.
+tags:
+- mathematical-physics
+- lattice-field-theory
+- continuum-limit
+msc:
+- 35Q55
+- 35Q40

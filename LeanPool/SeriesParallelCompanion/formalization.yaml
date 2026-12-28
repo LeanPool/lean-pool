@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Effective resistance of sequential series-parallel circuits
+  description: >-
+    Exact counts above natural thresholds up to the attachment depth for sequential unit
+    attachments. The project proves sharp resistance bounds for positive rational networks
+    and applies finite-family Cauchy–Schwarz to their leaf moments.
+  authors:
+    - Joe Bolle
+    - Kai
+  responsible_maintainers:
+    - Joe Bolle
+  license: Apache-2.0
+sources:
+  - title: On the Average Resistance of n-circuits
+    authors:
+      - Mehdi Nikopour Deilami
+      - Bohdan Zhelyabovskyy
+    id: arXiv:2410.07261v2
+    type: preprint
+    relationship: formalizes
+    location: Theorem 2.1, unit-resistor circuit inversion.
+    note: The Lean statement also handles nonunit leaves by taking their reciprocals.
+  - title: Recounting the Rationals
+    authors:
+      - Neil Calkin
+      - Herbert S. Wilf
+    id: 10.1080/00029890.2000.12005205
+    type: article
+    relationship: background
+    location: The binary tree of positive rational fractions.
+    note: Its branches agree with series and parallel unit attachments.
+  - title: A cubic obstruction for series-parallel resistance averages
+    authors:
+      - Fierthraix
+    id: https://github.com/Fierthraix/series-parallel-power-means/tree/1f336064b2b560c4e16e8da671f9f5b079ded2f9
+    type: software
+    relationship: background
+    license: MIT
+    note: >-
+      The MIT v1.0.0 Lean release studies moments of effective resistance over unordered
+      circuits. The sequential-attachment proofs use their own circuit model and finite sets.
+  - title: Original SeriesParallelCompanion Lean formalization
+    authors:
+      - Joe Bolle
+      - Kai
+    id: https://github.com/malahydeal/lean-pool/tree/6a7b64e2a6b961ce4480461255cfb6fee099226d/LeanPool/SeriesParallelCompanion
+    type: original-proof
+    relationship: adapts
+    license: Apache-2.0
+    note: Pinned Apache-2.0 source of the original Lean project.
+classification:
+  msc2020:
+    - 94C05
+    - 26D15
+status:
+  scope: >-
+    The exact tail counts apply to sequential attachments of unit resistors at natural
+    thresholds bounded by the depth. The resistance bounds and duality require positive
+    rational leaves. The leaf-moment inequalities apply finite-family Cauchy–Schwarz.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  main_results:
+    - declaration: LeanPool.SeriesParallelCompanion.attachmentResistance_injective
+      file: LeanPool/SeriesParallelCompanion/Independence.lean
+    - declaration: LeanPool.SeriesParallelCompanion.card_attachmentResistances
+      file: LeanPool/SeriesParallelCompanion/Independence.lean
+    - declaration: LeanPool.SeriesParallelCompanion.card_attachmentResistances_gt
+      file: LeanPool/SeriesParallelCompanion/Independence.lean
+    - declaration: LeanPool.SeriesParallelCompanion.resistance_pos
+      file: LeanPool/SeriesParallelCompanion/Network.lean
+    - declaration: LeanPool.SeriesParallelCompanion.resistance_le_m1
+      file: LeanPool/SeriesParallelCompanion/Network.lean
+    - declaration: LeanPool.SeriesParallelCompanion.one_div_resistance_le_conductanceSum
+      file: LeanPool/SeriesParallelCompanion/Network.lean
+    - declaration: LeanPool.SeriesParallelCompanion.dual_resistance
+      file: LeanPool/SeriesParallelCompanion/Network.lean
+    - declaration: LeanPool.SeriesParallelCompanion.scale_resistance_moment
+      file: LeanPool/SeriesParallelCompanion/Network.lean
+    - declaration: LeanPool.SeriesParallelCompanion.resistance_monotone_operations
+      file: LeanPool/SeriesParallelCompanion/Network.lean
+    - declaration: LeanPool.SeriesParallelCompanion.m1_sq_le_count_mul_m2
+      file: LeanPool/SeriesParallelCompanion/Moments.lean
+    - declaration: LeanPool.SeriesParallelCompanion.moment_log_convex_with_cubic
+      file: LeanPool/SeriesParallelCompanion/Moments.lean
+    - declaration: LeanPool.SeriesParallelCompanion.power_mean_chain
+      file: LeanPool/SeriesParallelCompanion/Moments.lean
+    - declaration: LeanPool.SeriesParallelCompanion.two_leaf_obstruction_identity
+      file: LeanPool/SeriesParallelCompanion/Obstruction.lean
+    - declaration: LeanPool.SeriesParallelCompanion.equal_leaf_attainment
+      file: LeanPool/SeriesParallelCompanion/Obstruction.lean
+    - declaration: LeanPool.SeriesParallelCompanion.sharp_resistance_bounds_attained
+      file: LeanPool/SeriesParallelCompanion/Obstruction.lean
+    - declaration: LeanPool.SeriesParallelCompanion.unrealizable_moment_triples
+      file: LeanPool/SeriesParallelCompanion/Obstruction.lean
+    - declaration: LeanPool.SeriesParallelCompanion.moments_and_resistance_do_not_identify
+      file: LeanPool/SeriesParallelCompanion/Falsification.lean
+    - declaration: LeanPool.SeriesParallelCompanion.capstone_series_parallel_companion
+      file: LeanPool/SeriesParallelCompanion/Falsification.lean
+    - declaration: LeanPool.SeriesParallelCompanion.effective_resistance_representation_independence
+      file: LeanPool/SeriesParallelCompanion/Independence.lean
+    - declaration: LeanPool.SeriesParallelCompanion.effective_resistance_scale_independence
+      file: LeanPool/SeriesParallelCompanion/Independence.lean
+    - declaration: LeanPool.SeriesParallelCompanion.resistance_equality_attainment_characterization
+      file: LeanPool/SeriesParallelCompanion/Independence.lean
+automation:
+  methods:
+    - method: agent
+      tool_setup: Kai assisted with the original Lean development. Codex added the distribution proofs and review fixes.
+  notes: >-
+    The contributor credits Joe Bolle with direction, design, and review and Kai with Lean
+    formalization, auditing, and porting in Lean Pool PR 1623 (comment 8112167383).
+fidelity:
+  divergences: >-
+    Unit attachments yield a Calkin–Wilf circuit family. The tail count concerns its finite levels,
+    and the leaf-moment bounds concern one rational network at a time.
+review:
+  status: agent-reviewed

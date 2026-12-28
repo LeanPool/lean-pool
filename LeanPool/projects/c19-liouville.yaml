@@ -1,0 +1,61 @@
+slug: c19-liouville
+title: Finite C19 phase-space volume and symplectic preservation
+summary: The full action-derived two-field C19 position-Verlet map preserves finite-dimensional complex product Lebesgue volume at every finite iterate. A lossless field-coordinate chart connects the theorem to the exact native Psi-chi update, and the staggered-momentum chart has an explicit inverse for nonzero step size. The native wrapper specializes C19Core's existing zero-source kick–drift theorem. The implemented action force is proved to be the negative gradient of the complete native potential; its symmetric Hessian makes the exact update symplectic at every finite iterate. Exact nonlinear Hamiltonian conservation is not claimed.
+branch: mathematical physics
+entry_module: LeanPool.C19Liouville
+authors:
+- G. D. Partin
+source:
+  title: LeanLiouvilleDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanLiouvilleDerivation/tree/f7c5745723feca9beef2bed66501a03dfef7900a
+  github_repo: gpartin/LeanLiouvilleDerivation
+  commit: f7c5745723feca9beef2bed66501a03dfef7900a
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the project; an AI assistant wrote the Lean formalization and port.
+main_declarations:
+- Liouville.native_step_conjugacy
+- Liouville.nativePairStep_measurePreserving
+- Liouville.c19_pair_volume
+- Liouville.c19_iterate_volume
+- Liouville.nativeStaggeredStep_measurePreserving
+- Liouville.pairToStaggered_staggeredToPair
+- Liouville.coordAcceleration_eq_neg_nativeGradient
+- Liouville.nativePairStep_symplectic
+- Liouville.nativePairStep_iterate_symplectic
+- Liouville.c19_pair_symplectic
+- Liouville.c19_iterate_symplectic
+main_results:
+- declaration: Liouville.native_step_conjugacy
+  informal: The lossless full two-field coordinate chart conjugates the exact native action-derived update to a position-Verlet shear.
+- declaration: Liouville.nativePairStep_measurePreserving
+  informal: On any finite sites and directed bonds, the complete coupled C19 update preserves product complex Lebesgue volume, for any real step size.
+- declaration: Liouville.c19_pair_volume
+  informal: The exact C19 face-and-edge bond geometry inherits one-step volume preservation.
+- declaration: Liouville.c19_iterate_volume
+  informal: The native C19 update preserves volume for every finite number of steps.
+- declaration: Liouville.nativeStaggeredStep_measurePreserving
+  informal: The action-derived kick-drift update preserves the product volume in staggered phase-space coordinates.
+- declaration: Liouville.pairToStaggered_staggeredToPair
+  informal: At a nonzero step size, reconstructing two consecutive configurations from staggered momentum and reading them back recovers the original staggered phase.
+- declaration: Liouville.coordAcceleration_eq_neg_nativeGradient
+  informal: Every implemented complex Psi and chi force component is the negative real-coordinate gradient of the full pinned substrate potential.
+- declaration: Liouville.nativePairStep_symplectic
+  informal: The Frechet derivative of the actual coupled two-field update preserves the nondegenerate canonical symplectic form at every finite state and step size.
+- declaration: Liouville.nativePairStep_iterate_symplectic
+  informal: Every finite iterate of the full action-derived native update preserves the canonical symplectic form.
+- declaration: Liouville.c19_pair_symplectic
+  informal: The native update with the exact directed C19 geometry preserves the canonical symplectic form in one step.
+- declaration: Liouville.c19_iterate_symplectic
+  informal: The exact directed C19 update preserves that form after any finite number of unrestricted steps.
+tags:
+- mathematical-physics
+- dynamical-systems
+- measure-preservation
+- symplectic-geometry
+msc:
+- 37M25
+- 70H15

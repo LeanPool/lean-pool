@@ -8,10 +8,14 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.AeNormSqLeOfInner
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.BesselGeneratingFunction
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.ChoosePrimePowSubOne
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.ContDiffIsMeagreImage
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.CurryR1Space
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.DetPascalMatrix
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.EulerCosineProduct
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.EulerPartitionCounts
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.EulerSoundEquation
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.FugledeKadisonDetCommutative
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.GramCorrection
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MatrixDetFinTwoCauchyBinet

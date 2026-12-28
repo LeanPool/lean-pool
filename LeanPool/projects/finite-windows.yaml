@@ -1,0 +1,99 @@
+slug: finite-windows
+title: Row overlaps and reliable tests for occurrences in finite words
+summary: For a positive number of rows of positive width, a first or last hit yields a longest overlap.
+  This gives a quadratic bound on isolated offsets and a bound on distinct comparison responses for
+  prescribed tables. A second group of results characterizes sets of positions that suffice to test
+  a pattern under a lower bound on its number of occurrences, both for a common test and for a test
+  at one specified start.
+branch: combinatorics on words
+entry_module: LeanPool.FiniteWindows
+authors:
+- Ranbaixin
+source:
+  commit: dc10de79c4f2e589aca7cfc2709cca9898e381b9
+  github_repo: Ranbaixin/tribonacci-shift-complexity
+  title: Longest row overlaps and factor equality at prescribed widths
+  url: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/dc10de79c4f2e589aca7cfc2709cca9898e381b9/results/factor-tables
+  authors:
+  - Ranbaixin
+license: MIT
+status: verified
+provenance: AI
+provenance_note: OpenAI Codex developed the arguments, wrote the Lean proofs and adapted the two sources
+  to Lean Pool. Earlier DeepSeek Flash and MiMo assistance concerned the wider project. No model output
+  serves as a proof premise.
+main_declarations:
+- DiscreteTheory.Rows.extremal_overlap
+- DiscreteTheory.Rows.isolated_bound
+- DiscreteTheory.Rows.cyclic_pulses
+- DiscreteTheory.Rows.all_shifts
+- DiscreteTheory.Rows.response_bound
+- DiscreteTheory.Rows.optimal_mask
+- DiscreteTheory.Rows.weak_mask
+- DiscreteTheory.Rows.fixed_start
+- DiscreteTheory.Rows.optimal_at
+- DiscreteTheory.Rows.optimal_two
+main_results:
+- declaration: DiscreteTheory.Rows.extremal_overlap
+  informal: Let Q > 0. Suppose X has N ≥ 1 rows of width Q and Y has N + 1 such rows. At a first or
+    last hit t in [0,Q], some i < N has a longest suffix-prefix overlap of length Q − t from Yᵢ to
+    Xᵢ or of length t from Xᵢ to Yᵢ₊₁.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/dc10de79c4f2e589aca7cfc2709cca9898e381b9/results/factor-tables/Extremes.lean#L28
+- declaration: DiscreteTheory.Rows.isolated_bound
+  informal: For a table of m row labels and width Q, every finite family of distinct isolated offsets
+    has size at most 4m². Each offset d requires a word of N ≥ 1 rows whose sole hit among starts
+    1 through 2Q − 1 in a word of N + 2 rows is at Q + d. Both words use the table and may vary with
+    d.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/dc10de79c4f2e589aca7cfc2709cca9898e381b9/results/factor-tables/Dictionary.lean#L33
+- declaration: DiscreteTheory.Rows.cyclic_pulses
+  informal: Suppose the pulse positions lie in [0,Q) and their differences cover all residues modulo
+    Q. The binary table of single pulses and one blank row isolates every integer offset d with −Q
+    < d < Q.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/dc10de79c4f2e589aca7cfc2709cca9898e381b9/results/factor-tables/Pulses.lean#L59
+- declaration: DiscreteTheory.Rows.all_shifts
+  informal: For each positive integer b there is a binary table with 2b + 1 labels of width Q = 2b²
+    + 1 that isolates all 4b² + 1 offsets strictly between −Q and Q.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/dc10de79c4f2e589aca7cfc2709cca9898e381b9/results/factor-tables/Pulses.lean#L114
+- declaration: DiscreteTheory.Rows.response_bound
+  informal: Fix R tables of positive widths with a common set of m labels and a common alphabet. Each
+    record gives a row count n ≥ 0 and two sequences of labels. In a table of width Q, compare the
+    expansions at offsets x and y for length nQ + z with 0 ≤ x, y, z < Q. Every finite family of records
+    distinguished by these answers has size at most 6m^14 + m^28 (2 + 4m²)^R. A comparison of length
+    zero always succeeds. A zero row count still allows z > 0 when Q > 1.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/dc10de79c4f2e589aca7cfc2709cca9898e381b9/results/factor-tables/Profiles.lean#L15
+- declaration: DiscreteTheory.Rows.optimal_mask
+  informal: Over an alphabet with at least two letters, consider all patterns of length n with at
+    least K hits among starts 0 through D in a host of length n + D, with K ≥ 2. A common mask is
+    reliable exactly when it contains the first and last max(0, D + 1 − K) positions, clipped to [0,n).
+    The promise is impossible when K > D + 1.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/31485ba5e62dae3602db21609ec5a418151ad12c/results/factor-masks/Masks.lean#L40
+- declaration: DiscreteTheory.Rows.weak_mask
+  informal: Over an alphabet with at least two letters, assume K = 0 or both K = 1 and D ≥ 1. Under
+    a promise of at least K hits among starts 0 through D, a common mask is reliable exactly when
+    it contains every position in [0,n).
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/31485ba5e62dae3602db21609ec5a418151ad12c/results/factor-masks/SingleHit.lean#L13
+- declaration: DiscreteTheory.Rows.fixed_start
+  informal: For any alphabet and any pattern length, if D = 0 and at least one hit is promised, every
+    mask is reliable.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/31485ba5e62dae3602db21609ec5a418151ad12c/results/factor-masks/SingleHit.lean#L48
+- declaration: DiscreteTheory.Rows.optimal_at
+  informal: Fix f in [0,D] and suppose there are at least k + 1 hits, where 2 ≤ k ≤ D. Assume at least
+    two letters are available. A mask works at f exactly when it contains every i in [0,n) satisfying
+    at least one of n ≤ D − k, f + i < D − k or f + i ≥ n + k, and also meets [0,n) if n > D − k,
+    D = 2k, f = k and k is odd.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/31485ba5e62dae3602db21609ec5a418151ad12c/results/factor-masks/AtStart.lean#L38
+- declaration: DiscreteTheory.Rows.optimal_two
+  informal: Assume at least two letters, D ≥ 1, 0 ≤ f ≤ D and at least two hits. A mask works at f
+    exactly when it contains every i in [0,n) satisfying at least one of n ≤ D − 1, f + i < D − 1
+    or f + i ≥ n + 1, and passes the following test if D ≤ n. For each 0 ≤ a < f < b ≤ D, join i to
+    i + f − a modulo b − a at every tested i in [0,n). Every residue must be connected by an undirected
+    path to its translate by f − a.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/31485ba5e62dae3602db21609ec5a418151ad12c/results/factor-masks/TwoStarts.lean#L66
+tags:
+- finite-words
+- pattern-matching
+- periodicity
+- combinatorics-on-words
+msc:
+- 68R15
+- 68Q45

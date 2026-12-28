@@ -1,0 +1,194 @@
+version: v0.4
+project:
+  name: Window certificates for 41 shifts of the Tribonacci word
+  description: For the fixed point starting in a of a ↦ ab, b ↦ ac, c ↦ a, we certify the minimum
+    number of live states for shifts 0–34, 43–45 and 80–82. A partial binary automaton
+    reads the most significant digit first. It outputs one of a, b and c at the position given by
+    the numeral plus the shift. Leading zeros are allowed and the empty word represents zero. Words
+    containing 111 have undefined output. No rejecting sink contributes to the count. Each certificate
+    pairs an upper bound from factor windows with a lower bound from reachable states and separating
+    suffixes. The set of shifts is finite and word lengths are unrestricted. The values also follow
+    from Zixuan He’s general quotient formula.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - cs.FL
+  - math.CO
+  msc2020:
+  - 68Q45
+  - 68R15
+sources:
+- title: Exact state complexity of the first 33 shifts of the Tribonacci word
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/5bd53a7a0236dd1152188a89e456fd9d1bf91b8f
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The first three comparison targets, the common definitions and checker, and the witnesses
+    for shifts 0 through 32 come from this MIT source. Its Palomar entry is https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000104&version=1.
+- title: Six exact live-state counts for shifted Tribonacci words
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/5282d57149639e2db2e5039d5873de0f95c7e12f/results/six-shifts
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The six additional target declarations and witnesses come from this MIT source. The two
+    common definition and checker modules are byte-identical in both originals. This port includes
+    one copy each. The original six-shift proof is registered at
+    https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000205&version=1.
+- title: Earlier Lean development for six Tribonacci shift counts
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/0259b677a5de57d6286339fb32ec231cca207656
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The six-shift package credits this predecessor and retains its proofs. The additional six
+    witnesses occur once here.
+- title: Tribonacci place-value shifts
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/AdditionalShifts.lean
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: We adapt only the first two entries of six_additional_shifts, at 44 and 81. These MIT
+    certificates complete the two triples of consecutive shifts. Neither historical Palomar
+    entry cited above covers this pair.
+- title: Rebuild the Tribonacci shift certificates
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/1c81874731edf902a26eaaace619e2756c6a7608/generate.py
+  authors:
+  - Ranbaixin
+  relationship: background
+  note: Set tool to the path of this script. From the Lean Pool root run
+    python3 "$tool" --mode 41 --check LeanPool/TribonacciWindows.
+    The two modes share the original 39 files. The generator is optional and does not enter the proof.
+- title: Exact minimal automata for shifted Tribonacci words
+  type: other
+  authors:
+  - Zixuan He
+  relationship: background
+  id: https://worldresearchstate.com/research/papers/WRS-P006010/v/1/
+  note: Preprint WRS-P006010-v1, 10 December 2026. Section 1, equations (1) to (4) and Theorem 1
+    on pages 2–3 give the general quotient formula for the same partial padded model. Page 4 lists
+    shifts 0 through 8. The other 32 values, including the decrease from 25 to 23 at shifts 13 and
+    14, follow by evaluation. The Lean proofs verify concrete machines independently. No priority
+    is claimed for the counts or the window method.
+- title: State Complexity of Linear Relations and Linear Subsequences of Automatic Sequences
+  type: thesis
+  authors:
+  - Delaram Moradi
+  relationship: background
+  id: https://uwspace.uwaterloo.ca/items/a27e121a-60a5-4fb0-8eec-6181f51164f1
+  note: Section 4.2, Problem 6 on page 73 motivates the shift problem.
+- title: Complexity of Linear Subsequences of Fibonacci-Automatic Sequences
+  type: article
+  authors:
+  - Delaram Moradi
+  - Narad Rampersad
+  - Jeffrey Shallit
+  relationship: background
+  id: https://arxiv.org/abs/2603.21645v1
+  note: Section 6, Problem 2 on page 24 is broader than these finite instances.
+- title: Mechanical Proofs of Properties of the Tribonacci Word
+  type: article
+  authors:
+  - Hamoon Mousavi
+  - Jeffrey Shallit
+  relationship: background
+  id: https://arxiv.org/abs/1407.5841v2
+  note: Pages 2–3 give the numeration convention and the unshifted generator.
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family
+    framework: OpenAI Codex
+    prompting_notes: The maintainer requested machine-checkable state complexity proofs. Codex developed
+      the source projects and combined the common checker and 41 certificates.
+  - method: other
+    framework: Python and Lean (finite computation)
+    prompting_notes: The 41 generated instance files account for 8160 of 8589 lines in the 44 implementation
+      files, counting comments and blank lines. The tables contain 2063 window rows, 83333 window
+      letters and 1256 live states across the 41 machines. Each instance supplies a projection,
+      access words, suffix tests and a recovery table. The Lean library checks these finite witnesses
+      with kernel reduction.
+  - method: agent
+    models:
+    - DeepSeek Flash
+    - MiMo V2.6 Flash
+    - MiMo V2.6 Pro
+    prompting_notes: Earlier project-level mathematical investigations and checks credited by the
+      six-shift source. The present port uses Codex and deterministic checks.
+  notes: OpenAI Codex of the GPT-6 family developed the Lean proofs, finite certificate workflow
+    and this adaptation. The first source describes Python generation of the certificate data. The
+    six-shift source also credits DeepSeek Flash, MiMo V2.6 Flash and MiMo V2.6 Pro for earlier
+    investigations and checks in the wider project. No model output is an axiom.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Independent Codex sessions checked the original statements, the padded partial model and
+    the match with He's general quotient formula. They rebuilt all 41 machines and checked the
+    witness data against the three public sources. No human peer review is claimed.
+fidelity:
+  divergences: The semantics and all nine earlier specifications are unchanged. The state type is Fin
+    n, with undefined output represented by none. The finite table does not formalize the general
+    quotient theorem, an asymptotic growth law or a complexity bound for constructing machines.
+    Two results from the six place-value shifts are exposed separately here, at 44 and 81.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Tribonacci.numeral_weights
+    sorry_count: 0
+  - declaration: Tribonacci.exact_first_33
+    sorry_count: 0
+  - declaration: Tribonacci.strict_drop
+    sorry_count: 0
+  - declaration: Tribonacci.Shift33.exact_count
+    sorry_count: 0
+  - declaration: Tribonacci.Shift34.exact_count
+    sorry_count: 0
+  - declaration: Tribonacci.Shift43.exact_count
+    sorry_count: 0
+  - declaration: Tribonacci.Shift45.exact_count
+    sorry_count: 0
+  - declaration: Tribonacci.Shift80.exact_count
+    sorry_count: 0
+  - declaration: Tribonacci.Shift82.exact_count
+    sorry_count: 0
+  - declaration: Tribonacci.Shift44.exact_count
+    sorry_count: 0
+  - declaration: Tribonacci.Shift81.exact_count
+    sorry_count: 0
+  notes: The proof library excludes the separate exercises. All three MIT sources are adapted under
+    Apache-2.0 contribution headers with the MIT notice retained. No claim of mathematical priority
+    is made.
+related_formalizations:
+- name: Exact state complexity of the first 33 shifts of the Tribonacci word
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/5bd53a7a0236dd1152188a89e456fd9d1bf91b8f
+  relationship: adapts
+  note: The first three comparison targets, the common definitions and checker, and the witnesses
+    for shifts 0 through 32 come from this MIT source. Its Palomar entry is https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000104&version=1.
+- name: Six exact live-state counts for shifted Tribonacci words
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/5282d57149639e2db2e5039d5873de0f95c7e12f/results/six-shifts
+  relationship: adapts
+  note: The six additional target declarations and witnesses come from this MIT source. The two
+    common definition and checker modules are byte-identical in both originals. This port includes
+    one copy each. The original six-shift proof is registered at
+    https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000205&version=1.
+- name: Earlier Lean development for six Tribonacci shift counts
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/0259b677a5de57d6286339fb32ec231cca207656
+  relationship: adapts
+  note: The six-shift package credits this predecessor and retains its proofs. The additional six
+    witnesses occur once here.
+- name: Tribonacci place-value shifts
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/AdditionalShifts.lean
+  relationship: adapts
+  note: We adapt only the first two entries of six_additional_shifts, at 44 and 81. These MIT
+    certificates complete the two triples of consecutive shifts. Neither historical Palomar
+    entry cited above covers this pair.

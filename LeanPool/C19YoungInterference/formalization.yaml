@@ -1,0 +1,35 @@
+version: v0.4
+project:
+  name: Local Young interference on the C19 lattice
+  description: Local finite-lattice interference and an ordered weak-launch,
+    fixed-screen refinement and far-screen limit for prepared outgoing pulses.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 78A05
+  - 65M12
+sources:
+- title: LeanYoungInterferenceDerivation
+  id: https://github.com/gpartin/LeanYoungInterferenceDerivation/tree/2c317021fdc68409bb4e099621270bee611c219a
+  relationship: other
+  note: Upstream Lean formalization and project-specific scope review.
+- title: Young's Double Slit Experiment
+  id: https://openstax.org/books/college-physics/pages/27-3-youngs-double-slit-experiment
+  relationship: other
+  note: Reference for the standard fringe law and small-angle screen spacing.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: YoungInterference.ScreenWitness.live_controls
+  - declaration: YoungInterference.OutgoingScreen.screen_family
+  - declaration: YoungInterference.OutgoingScreen.far_family
+automation:
+  methods:
+  - method: other
+    notes: G. D. Partin directed the research. AI assistants wrote the Lean proofs and port.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,1076 @@
+version: v0.4
+project:
+  name: Binary codes of lengths 31 and 32 and sharp bounds for three allowed weights
+  description: At minimum distance at least 12, optimal binary linear codes at lengths 31 and 32 have
+    dimensions 10 and 11. Each length has two permutation classes. Zero padding a length-31 optimum
+    and adjoining the all-ones word gives its unique optimal length-32 parent on these coordinates.
+    We determine labelled counts, coordinate groups, weight distributions and covering radii of the
+    optima and their duals. The weight-12 supports of each parent form a 3-(32,12,22) design. Each
+    block meets 60, 255 and 180 other blocks in two, four and six points respectively. Join labelled
+    parents meeting in dimension 10. Each has 496 neighbours of its own permutation type and 31 of
+    the other type. The graph is connected and bipartite. Keeping only edges between different types
+    gives components determined by the core. Each component has 129024 vertices, diameter seven and
+    19998720 automorphisms. Two distinct parents are opposite exactly when their coordinate groups
+    agree on the given labels. In dimension 10 at length 32 with minimum distance at least 12, covering
+    radius is at most 12. Equality is equivalent to containment in an optimal parent. Four-set transversal
+    counts for weight-20 supports distinguish the nine equality classes. Four of these classes are
+    complements to the all-ones line, precisely those with all nonzero weights in {12, 16, 20}. A
+    separate classification in the same dimension and distance range assumes a position missed by
+    every weight-12 word. Twenty code classes give nineteen minimum-support systems up to permutation
+    of all 32 positions. A four-set incidence count distinguishes the systems. Each labelled system
+    admits one or two reconstructions, and just one type admits inequivalent reconstructions. In every
+    dimension-10 code of length 32 with nonzero weights in {12, 16, 20}, we determine the possible
+    dimensions of a subcode and of the span of its weight-12 words. There are 29 pairs in full support
+    and 26 with a zero coordinate. The second spectrum also holds at length 31 in dimension 10 with
+    minimum distance at least 12. For general binary linear codes we give a fourth moment inequality,
+    a cubic divisibility condition for even lengths and explicit exclusions. For u ≥ 3, t = 2^u and
+    n = t(t − 1), the sharp dimension bound with nonzero weights in {(n − t)/2, n/2, (n + t)/2} is
+    3u. A finite-field construction and moment bounds give the exact spectrum 2u < k ≤ 3u for projective
+    codes with all three weights.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - cs.IT
+  - math.CO
+  msc2020:
+  - 94B05
+  - 05B25
+  - 05B05
+sources:
+- title: Optimal binary linear codes of length ≤ 30
+  authors:
+  - D. B. Jaffe
+  id: https://doi.org/10.1016/S0012-365X(99)00135-1
+  type: paper
+  relationship: independently-proves
+  note: The publisher abstract reports the two binary [32,11,12] codes. We have used the abstract
+    for attribution only.
+- title: Minimum lengths for codes with given minimal primal and dual distance
+  authors:
+  - I. Bouyukliev
+  - E. Jacobsson
+  id: https://www.moi.math.bas.bg/oc2009/a4.pdf
+  type: paper
+  relationship: independently-proves
+  note: Page 23 reports the two classes at each length, the parent enumerator, dual distances and
+    transitive automorphism groups. The present proof derives the classifications without a classification
+    table.
+- title: Weight distributions of cosets of two-error-correcting binary BCH codes, extended or not
+  authors:
+  - P. Charpin
+  id: https://doi.org/10.1109/18.333859
+  type: paper
+  relationship: background
+  note: For the exponent-three parent, section III.C and Table V give the corresponding coset counts
+    and spectra. Our orbits concern actual complements in each of two parents.
+- title: The permutation group of affine-invariant extended cyclic codes
+  authors:
+  - T. P. Berger
+  - P. Charpin
+  id: https://doi.org/10.1109/18.556607
+  type: paper
+  relationship: background
+  note: Proposition 5 at binary extension degree five implies the two parent groups agree under the
+    field labelling. We use six-position checks and finite permutation actions.
+- title: Cyclic completely regular codes C₁,₅
+  authors:
+  - J. Rifà
+  - V. Zinoviev
+  id: https://doi.org/10.1007/s10623-026-01860-8
+  type: paper
+  relationship: background
+  note: Theorem 2.5 gives a related multiplier argument for inequivalence after parity extension.
+    Our comparison is on the duals at length 32. Equation (2) and Theorem 1.4 give related packing
+    and radius results for the two cyclic families at odd extension degree. The comparison here starts
+    with all distance-optimal primal codes.
+- title: The [32,10,12] TFCI code
+  authors:
+  - A. E. Brouwer
+  id: https://aeb.win.tue.nl/codes/tfci/tfci.pdf
+  type: paper
+  relationship: background
+  note: Deleting the final generator in the two arrays on page 3 gives examples matching both complement
+    orbits for the exponent-five parent. The TFCI code itself includes the all-ones word.
+- title: On strongly walk regular graphs, triple sum sets and their codes
+  authors:
+  - M. Kiermaier
+  - S. Kurz
+  - P. Solé
+  - M. Stoll
+  - A. Wassermann
+  id: https://doi.org/10.1007/s10623-022-01118-z
+  type: paper
+  relationship: background
+  note: Table 3.1 and Appendix A of arXiv:2012.06160v3 give a full-support spectrum and an example.
+    The table gives a lower bound on the number of classes. The spectrum source also explains how
+    Lemma 3.1(iii) gives the 3u upper bound. The Lean proof uses the paired fourth moment. No priority
+    claim is made.
+- title: Divisible minimal codes
+  authors:
+  - V. Chubenko
+  - S. Kurz
+  id: https://arxiv.org/abs/2312.00885v3
+  type: paper
+  relationship: background
+  note: Page 10 gives representatives of both length-31 types obtained here on deleting the zero position.
+- title: Bounds on the minimum distance of linear codes
+  authors:
+  - M. Grassl
+  id: https://www.codetables.de/
+  type: other
+  relationship: background
+  note: Known bounds for lengths 13, 19 and 32. The proof includes its own shortening argument and
+    attainment at length 19.
+- title: Classification of Optimal Binary Self-Orthogonal Codes
+  authors:
+  - I. Bouyukliev
+  - S. Bouyuklieva
+  - T. A. Gulliver
+  - P. R. J. Östergård
+  id: https://combinatorialpress.com/article/jcmcc/Volume%20059/vol-059-paper%203.pdf
+  type: paper
+  relationship: independently-proves
+  note: Section 19 reports double evenness in length 31. Table 2 includes the two self-orthogonal
+    classes. Here the weight restriction is deduced from distance before applying any classification.
+- title: The Covering Radius of Cyclic Codes of Length up to 31
+  authors:
+  - D. E. Downie
+  - N. J. A. Sloane
+  id: https://neilsloane.com/doc/Me120.pdf
+  type: paper
+  relationship: independently-proves
+  note: Table I includes the distance-twelve cyclic codes and their radius. We characterize the entire
+    last layer without requiring cyclic coordinates. For the covering layers of the length-32 parents
+    this is background. The radius seven entries at length 31 in Table I already give the radius of
+    the parity extensions by a counting lower bound. We prove the distance distribution with checked
+    finite witnesses.
+- title: Automorphism groups of cyclic codes
+  authors:
+  - R. Bienert
+  - B. Klopsch
+  id: https://doi.org/10.1007/s10801-009-0179-y
+  type: paper
+  relationship: background
+  note: Table 2 gives the group type in the relevant cyclic parameters. We prove cyclic realizability
+    and count labelled codes.
+- title: Оптимални кодове за контрол на грешки и оптични комуникации
+  authors:
+  - T. Baicheva
+  id: https://www.math.bas.bg/IMIdocs/ZRASRB/docs/Tsonka_Baycheva_dmn/Tsonka_Baycheva_Diss.pdf
+  type: paper
+  relationship: background
+  note: Appendix, Table 4.1.1, entries 64 to 66. The last entry has distance ten and is excluded.
+    These polynomials are not input data for the proof.
+- title: A Theorem on the Distribution of Weights in a Systematic Code
+  authors:
+  - J. MacWilliams
+  id: https://doi.org/10.1002/j.1538-7305.1963.tb04003.x
+  type: paper
+  relationship: independently-proves
+  note: We prove the binary coefficient identity by character sums and use a version at an arbitrary
+    center.
+- title: New 5-designs
+  authors:
+  - E. F. Assmus
+  - H. F. Mattson
+  id: https://doi.org/10.1016/S0021-9800(69)80115-8
+  type: paper
+  relationship: background
+  note: The Assmus–Mattson theorem applies to the stated minimum-support designs. Here the incidence
+    numbers are proved directly for each specified set.
+- title: A Strengthening of the Assmus-Mattson Theorem
+  authors:
+  - A. R. Calderbank
+  - P. Delsarte
+  - N. J. A. Sloane
+  id: https://neilsloane.com/doc/Me154.pdf
+  type: paper
+  relationship: background
+  note: Theorem 1 records the binary design criterion. No theorem from this paper is imported.
+- title: Infinite families of 2-designs and 3-designs from linear codes
+  authors:
+  - C. Ding
+  - C. Li
+  id: https://arxiv.org/abs/1607.04813v1
+  type: paper
+  relationship: independently-proves
+  note: Theorem 15 and the family at the end of Section 5 cover the minimum-support designs. The proof
+    here derives the local incidence numbers from coordinate kernels.
+- title: The Newton radius and covering radius of some binary and ternary linear codes
+  authors:
+  - T. Baicheva
+  id: https://www.moi.math.bas.bg/~tsonka/nutable.pdf
+  type: paper
+  relationship: background
+  note: Table 1 gives Newton data for the punctured parents. The present counts of six-sets are derived
+    by incidence arguments on the extended codes.
+- title: Optimal Subcodes of Self-Dual Codes and Their Optimum Distance Profiles
+  authors:
+  - F. Freibert
+  - J.-L. Kim
+  id: https://arxiv.org/abs/1203.1527v4
+  type: paper
+  relationship: background
+  note: Section 5.4 gives two parent matrices with a common ten-dimensional subcode. Their intersection
+    exemplifies the shared class.
+- title: Construction and Weight Distributions of Binary Linear Codes Based on Deep Holes
+  authors:
+  - Y. Yang
+  - W. Qiu
+  id: https://doi.org/10.4236/am.2023.1410040
+  type: paper
+  relationship: background
+  note: Theorem 10 and Example 4 concern a construction with the distribution occurring in three of
+    the five classes containing the all-ones word.
+- title: The classification of flats in PG(9,2) which are external to the Grassmannian G1,4,2
+  authors:
+  - R. Shaw
+  - J. G. Maks
+  - N. A. Gordon
+  id: https://doi.org/10.1007/s10623-004-4855-6
+  type: paper
+  relationship: background
+  note: Abstract consulted. External flats are relevant to codes between first- and second-order Reed–Muller
+    codes. No classification assumption is imported.
+- title: On the Error-Correcting Performance of some Binary and Ternary Linear Codes
+  authors:
+  - T. S. Baicheva
+  id: https://doi.org/10.55630/sjc.2007.1.157-170
+  type: paper
+  relationship: background
+  note: Section V reports computations of leader distributions. Table 1 gives both generator polynomials.
+    We prove the geometric description of the penultimate layer.
+- title: The extended codes of some linear codes
+  authors:
+  - Z. Sun
+  - C. Ding
+  - T. Chen
+  id: https://doi.org/10.1016/j.ffa.2024.102401
+  type: paper
+  relationship: background
+  note: Theorems 11, 12, 15 and 17 concern single-coordinate extensions and dual structure. The extension
+    spectra can also be recovered using complete regularity of the dual codes.
+- title: Optimal Subcodes of Second Order Reed-Muller Codes and Maximal Linear Spaces of Bivectors
+    of Maximal Rank
+  authors:
+  - J. Maks
+  - J. Simonis
+  id: https://doi.org/10.1023/A:1008343829143
+  type: paper
+  relationship: background
+  note: Abstract consulted for the two orbits and their geometric interpretation. Here the common
+    affine space is derived intrinsically from the coordinate group.
+- title: Classification of partial spreads in PG(4, 2)
+  authors:
+  - N. A. Gordon
+  - R. Shaw
+  - L. H. Soicher
+  id: https://webspace.maths.qmul.ac.uk/l.h.soicher/partialspreads/PG42new.pdf
+  type: paper
+  relationship: background
+  note: See Section 2.3.1 and the discussion following Theorem 2.1 for the two orbits of external
+    four-flats. The partial-spread graphs use a different adjacency rule.
+- title: New Extremal Ternary Self-Dual Codes
+  authors:
+  - M. Harada
+  id: https://ajc.maths.uq.edu.au/download/17/ocr-ajc-v17-p133.pdf
+  type: paper
+  relationship: background
+  note: Pages 136–137 use extrema of four-point incidences. Here a single frequency suffices for a
+    specific binary family.
+- title: Shortened Linear Codes From APN and PN Functions
+  authors:
+  - C. Xiang
+  - C. Tang
+  - C. Ding
+  id: https://doi.org/10.1109/TIT.2022.3145519
+  type: paper
+  relationship: background
+  note: See Theorem 16 and Examples 17–18 for shortened codes. We retain isolated positions and consider
+    reconstruction from the supports.
+- title: Optimal Linear Codes and Their Hulls
+  authors:
+  - S. Bouyuklieva
+  - M. Dzhumalieva-Stoeva
+  id: https://doi.org/10.3390/math13152491
+  type: paper
+  relationship: background
+  note: See Tables A7 and A8 for earlier counts. The nine-dimensional spans here have effective length
+    30 or 31.
+- title: Optimal linear codes and their hulls (matrix data, version 1)
+  authors:
+  - S. Bouyuklieva
+  - M. Dzhumalieva-Stoeva
+  id: https://zenodo.org/records/15771416
+  type: other
+  relationship: background
+  note: Codes of effective length 31 can be matched to entries of the public table. No archived matrix
+    is distributed or used as a proof input.
+- title: Reconstructing Extended Perfect Binary One-Error-Correcting Codes from Their Minimum Distance
+    Graphs
+  authors:
+  - I. Yu. Mogilnykh
+  - P. R. J. Östergård
+  - O. Pottonen
+  - F. I. Solov'eva
+  id: https://arxiv.org/abs/0810.5633
+  type: paper
+  relationship: background
+  note: A different reconstruction problem involving a minimum distance graph. Here the input is an
+    incidence system on a fixed set of coordinates.
+- title: Quadratic Forms, Generalized Hamming Weights of Codes and Curves with Many Points
+  authors:
+  - G. van der Geer
+  - M. van der Vlugt
+  id: https://doi.org/10.1006/jnth.1996.0086
+  type: paper
+  relationship: background
+  note: Proposition 4.3 for m = 5 gives second generalized weight eighteen in the dual BCH example.
+    A two-dimensional subcode attaining this value has three weight-twelve words.
+- title: Combinatorial t-designs from special functions
+  authors:
+  - C. Ding
+  - C. Tang
+  id: https://doi.org/10.1007/s12095-020-00442-2
+  type: paper
+  relationship: background
+  note: Conjecture 12 concerns generation for a different family containing the all-one word. We do
+    not claim to settle it.
+- title: Generalized Hamming weights for linear codes
+  authors:
+  - V. K. Wei
+  id: https://doi.org/10.1109/18.133259
+  type: paper
+  relationship: background
+  note: The classical statistic minimizes support size at a given dimension. Here the rank is taken
+    inside the subcode at a prescribed weight.
+- title: Power moment identities on weight distributions in error correcting codes
+  authors:
+  - V. Pless
+  id: https://doi.org/10.1016/S0019-9958(63)90189-X
+  type: paper
+  relationship: background
+  note: Classical moment framework. Here the character identities and restriction estimates have internal
+    proofs.
+- title: Sharp dimensions of binary codes of length t(t-1) with three allowed weights
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/5b32b9dbdf925235100af43c76c2f71bd57337f9/results/pair-spectrum
+  type: other
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The sharp maximum and projective dimension spectrum are the two results in ExactRange.
+- title: Dimension and divisibility obstructions for binary central weight sets
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments
+  type: other
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: Six results for binary linear codes. Each of the two moment tests fixes one integer b for
+    all nonzero words. The cubic divisibility test requires even length.
+- title: A paired fourth moment identity and integer bounds for binary codes
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5d33504504a27df0b21a6fa13a81a6261f903bf/results/pair-moment
+  type: other
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The source of the paired fourth moment identity and integer bound used inside the sharp upper
+    bound. The spectrum project contains all four of its source modules. The paired moment is a supporting
+    lemma here.
+- title: Earlier Lean development of the binary code moment bounds
+  type: other
+  relationship: adapts
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/a5aa0a1e43f9f11ff7c0df18ec023b8891d8a46a
+  authors:
+  - Ranbaixin
+  note: The earlier development already contains the fourth moment inequality and the bounds at lengths
+    32 and 40. The central weight project adds cubic divisibility for even lengths, the length 96
+    bound and eleven exclusions.
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family
+    framework: OpenAI Codex
+    prompting_notes: OpenAI Codex developed the classification, counting, duality, covering, graph,
+      symmetry, reconstruction, rank and character-sum arguments. It wrote the Lean proofs, computed
+      and checked the finite witnesses and prepared the documentation and the port. This includes
+      the unordered-pair argument in the shared moment library.
+  - method: agent
+    models:
+    - DeepSeek Flash
+    - MiMo V2.6 Flash
+    - MiMo V2.6 Pro
+    prompting_notes: Historical assistance in the earlier project only. DeepSeek Flash suggested an
+      index-swap parity argument for the shared library. MiMo participated in earlier checks. No answer
+      from a model is a proof input.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Separate Codex sessions reviewed the original statements, arguments and evidence, including
+    orbit counts, distance layers, incidence tables, graph symmetries, reconstruction, subcode ranks
+    and moment bounds. Those reviews apply to the sources. The combined port requires its own validation.
+    No human peer review is claimed.
+fidelity:
+  divergences: All codes are binary linear subspaces unless a general field is specified. Labelled
+    counts count subspaces. Equivalence permits all coordinate permutations, including permutations
+    moving zero or missed positions. The radii at lengths 31 and 32 are 11 and 8 for the optima at
+    minimum distance at least 12, and 3 and 4 for their duals. In dimension 10 at length 32 the four-class,
+    nine-class and twenty-class statements use different hypotheses and need not be disjoint. An extension
+    preserves all 32 positions. In the graph on dimension-11 parents, distances, antipodes and component
+    symmetry counts use only edges between different types. A component symmetry acts as the identity
+    elsewhere. Support systems retain isolated positions. A labelled reconstruction must have exactly
+    the given set of weight-12 words and satisfy the missed-position hypotheses. Its span calculations
+    concern the span of those words. In the rank spectra the zero count is that of the fixed ambient
+    code, and the rank is taken at weight exactly 12, including rank zero for an empty layer. Witnesses
+    need not form a chain. The interval estimate at length 31 instead uses all words of weight below
+    16. Both central moment tests fix a single integer b for all nonzero words. Only the cubic test
+    requires even length. The bounds at lengths 40 and 96 do not assert attainment. For n = t(t −
+    1) the maximum allows zero and repeated columns and missing weights. The strict lower endpoint
+    applies to the projective spectrum with all three weights present. The port replaces the ThreeWeight
+    namespace with LeanPool.ShortBinaryCodes and shares implementations across sources. No external
+    classification or numerical enumeration is a premise.
+status:
+  scope: We classify optimal binary linear codes of lengths 31 and 32 at minimum distance at least
+    12. The maximum dimensions are 10 and 11, with two permutation classes at each length. At length
+    32 in dimension 10 we distinguish three classification problems. Restricting the nonzero weights
+    to {12, 16, 20} gives four classes. Requiring minimum distance at least 12 and covering radius
+    12 gives nine. Requiring minimum distance at least 12 and a coordinate missed by every weight-12
+    word gives twenty classes and nineteen minimum-support systems. We determine how optimal codes
+    intersect and the possible ranks of weight-12 spans in subcodes. Character sums also give dimension
+    bounds at other lengths. For u ≥ 3, t = 2^u and n = t(t − 1), the maximum dimension with nonzero
+    weights in {(n − t)/2, n/2, (n + t)/2} is 3u. For projective codes realizing all three weights,
+    exactly the dimensions 2u < k ≤ 3u occur.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.ShortBinaryCodes.General.square_bound
+    file: LeanPool/ShortBinaryCodes/PairRigidity.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.length32_pair_criterion
+    file: LeanPool/ShortBinaryCodes/PairRigidity.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.optimal
+    file: LeanPool/ShortBinaryCodes/Sharp32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.spectrum
+    file: LeanPool/ShortBinaryCodes/Distribution32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.extension_spec
+    file: LeanPool/ShortBinaryCodes/Complement32Basic.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.selfComplementary
+    file: LeanPool/ShortBinaryCodes/Complement32Count.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.extended_spectrum
+    file: LeanPool/ShortBinaryCodes/Complement32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.complement_iff
+    file: LeanPool/ShortBinaryCodes/Complement32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.two_parents
+    file: LeanPool/ShortBinaryCodes/Four32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.equivalence_criterion
+    file: LeanPool/ShortBinaryCodes/Four32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.four_classes
+    file: LeanPool/ShortBinaryCodes/Four32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.class_size
+    file: LeanPool/ShortBinaryCodes/ClassSize32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Parent32.short_optimal
+    file: LeanPool/ShortBinaryCodes/All32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Parent32.forced
+    file: LeanPool/ShortBinaryCodes/All32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Parent32.optimal_parents
+    file: LeanPool/ShortBinaryCodes/All32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Group32.parent_automorphisms
+    file: LeanPool/ShortBinaryCodes/Complete32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Group32.complement_automorphisms
+    file: LeanPool/ShortBinaryCodes/Complete32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Group32.parent_count
+    file: LeanPool/ShortBinaryCodes/Complete32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Group32.complement_count
+    file: LeanPool/ShortBinaryCodes/Complete32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Group32.same_group
+    file: LeanPool/ShortBinaryCodes/Complete32.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Base31.forced
+    file: LeanPool/ShortBinaryCodes/Force31.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Distance31.optimal
+    file: LeanPool/ShortBinaryCodes/Distance31.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Distance31.profile
+    file: LeanPool/ShortBinaryCodes/Structure31.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Distance31.parent_iff
+    file: LeanPool/ShortBinaryCodes/Structure31.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Distance31.unique_extension
+    file: LeanPool/ShortBinaryCodes/Distance31.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Distance31.labelled_bijection
+    file: LeanPool/ShortBinaryCodes/Distance31.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Distance31.symmetry
+    file: LeanPool/ShortBinaryCodes/Structure31.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Distance31.cyclic_classes
+    file: LeanPool/ShortBinaryCodes/Structure31.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Distance31.labelled_per_class
+    file: LeanPool/ShortBinaryCodes/Structure31.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Distance31.labelled_count
+    file: LeanPool/ShortBinaryCodes/Structure31.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.CyclicMass.per_class
+    file: LeanPool/ShortBinaryCodes/CyclicCount.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.CyclicMass.all_cyclic
+    file: LeanPool/ShortBinaryCodes/CyclicCount.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Distance31.radius
+    file: LeanPool/ShortBinaryCodes/Radius31.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Distance31.deepest_iff
+    file: LeanPool/ShortBinaryCodes/Radius31.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Distance31.outer_distances
+    file: LeanPool/ShortBinaryCodes/Structure31.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Distance31.farthest_count
+    file: LeanPool/ShortBinaryCodes/Radius31.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.macWilliams
+    file: LeanPool/ShortBinaryCodes/DualMacWilliams.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.spectrum31
+    file: LeanPool/ShortBinaryCodes/DualDistance.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.spectrum32
+    file: LeanPool/ShortBinaryCodes/DualDistance.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.dual31
+    file: LeanPool/ShortBinaryCodes/DualDistance.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.dual32
+    file: LeanPool/ShortBinaryCodes/DualDistance.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.design31
+    file: LeanPool/ShortBinaryCodes/DualDesign.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.design32
+    file: LeanPool/ShortBinaryCodes/DualDesign.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.hamming
+    file: LeanPool/ShortBinaryCodes/DualRadius.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.packing31
+    file: LeanPool/ShortBinaryCodes/DualRadius.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.packing32
+    file: LeanPool/ShortBinaryCodes/DualRadius.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.radius31
+    file: LeanPool/ShortBinaryCodes/DualRadius.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.radius32
+    file: LeanPool/ShortBinaryCodes/DualRadius.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Design32.point_design
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Design32.pair_design
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Design32.triple_design
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Design32.intersection_numbers
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Design32.split12_count
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Design32.split16_count
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Design32.split20_count
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Design32.span_minimum
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Mass32.nearest_counts
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Odd32.all_odd
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Deep32.distribution
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Deep32.quotient_counts
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Deep32.deepest
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Deep32.deepest_count
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hit32.joint_count
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hit32.complete
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hit32.spectrum
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hit32.zero_criterion
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.all_hyperplanes
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.cover_bound
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.extendible
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.no_constant
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.one_or_two
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.five_classes
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.nine_classes
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.classification
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.catalogue
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.labelled
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.boundary
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Layers.Peer32.degrees
+    file: LeanPool/ShortBinaryCodes/LayersSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.classification
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.gap_iff
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.positions
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.triple_test
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.mass
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.mass_by_type
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.mass_by_triple
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.weights
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.enumerator
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.radius
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.farthest
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.farthest_count
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.last_pair
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.penultimate
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Missed.layer_count
+    file: LeanPool/ShortBinaryCodes/MissedSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.inhabited_graph
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.swap_criterion
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.within_components
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.connected
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.bipartite
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.core_chart
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.core_size
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.core_weight
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.component_core
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.core_within
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.part_count
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.arcs
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.diameter_bound
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.opposite_vertex
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.opposite_iff
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.opposite_across
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.meet_far
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.reverse_edge
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.symmetry_count
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.coordinate_iff
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.distance_profile
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.second_split
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Geometry.unequal_intersections
+    file: LeanPool/ShortBinaryCodes/GeometrySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.character_test
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.odd_failure
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.criterion
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.recognition
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.strict_cutoff
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.strict_distance
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.span
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.dimension
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.classification
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.scalar_test
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.spectrum
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.realization
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.inequivalent
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.multiplicity
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.parent_count
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.unique_mass
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.ambiguous_mass
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.span_cover
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.deep_iff
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.deep_counts
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.leaders
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.all_leaders
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Recovery.zero_case
+    file: LeanPool/ShortBinaryCodes/RecoverySolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Ranks.projection
+    file: LeanPool/ShortBinaryCodes/RanksSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Ranks.light_multiplicity
+    file: LeanPool/ShortBinaryCodes/RanksSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Ranks.two_moments
+    file: LeanPool/ShortBinaryCodes/RanksSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Ranks.quotient
+    file: LeanPool/ShortBinaryCodes/RanksSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Ranks.generate
+    file: LeanPool/ShortBinaryCodes/RanksSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Ranks.drop_two
+    file: LeanPool/ShortBinaryCodes/RanksSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Ranks.interval31
+    file: LeanPool/ShortBinaryCodes/RanksSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Ranks.gap_at_five
+    file: LeanPool/ShortBinaryCodes/RanksSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Ranks.restrict_rank
+    file: LeanPool/ShortBinaryCodes/RanksSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Ranks.spectrum32
+    file: LeanPool/ShortBinaryCodes/RanksSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Ranks.threshold32
+    file: LeanPool/ShortBinaryCodes/RanksSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Ranks.spectrum31
+    file: LeanPool/ShortBinaryCodes/RanksSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.Ranks.extremal31
+    file: LeanPool/ShortBinaryCodes/RanksSolution.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.dimension_obstruction
+    file: LeanPool/ShortBinaryCodes/Universal.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.cubic_divisibility
+    file: LeanPool/ShortBinaryCodes/Cubic.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.length32
+    file: LeanPool/ShortBinaryCodes/Universal.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.length40
+    file: LeanPool/ShortBinaryCodes/Universal.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.length96
+    file: LeanPool/ShortBinaryCodes/Cubic.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.ruledOut
+    file: LeanPool/ShortBinaryCodes/Vacuity.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Pairs.maximum
+    file: LeanPool/ShortBinaryCodes/ExactRange.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Pairs.spectrum
+    file: LeanPool/ShortBinaryCodes/ExactRange.lean
+    sorry_count: 0
+  notes: The nine Lean 4.35.0 source challenges contribute 20, 28, 30, 15, 23, 23, 13, 6 and 2 targets
+    in order. The 160 declarations are comparison targets, including supporting results and specializations.
+    Five central moment statements reuse Universal and Cubic. The inequality at length 32 already
+    supplies the upper bound for Sharp32.optimal. The paired moment identity supports the sharp dimension
+    bound. Only the exercise file Challenge.lean has intentional holes. The original sources are MIT
+    licensed. The port retains the MIT notice and is contributed under Apache-2.0. The cited registrations
+    apply to their specific sources. No priority claim is made.
+related_formalizations:
+- name: Four equivalence classes of extremal binary three-weight codes of length 32
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24/results/all32
+  relationship: adapts
+  note: Original MIT source at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24. The length-31 source repeats
+    all 69 modules. Shared proofs appear once. We omit CodeSpec and keep only the three general character
+    declarations from Moments, now in Universal.
+- name: Optimal binary linear codes of length 31, their extensions and duals
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/70b018a91c5991613918af09e6b358010a866490/results/short31
+  relationship: adapts
+  note: Original MIT source at 70b018a91c5991613918af09e6b358010a866490. The length-31 source contains
+    the parent classification and the dual results.
+- name: Earlier source of the six central weight results
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/44b33d1e9b5230174a4e00707aad2cefb03b4ff1/results/central-moments
+  relationship: other
+  note: Earlier version of the central moment source. The revised source clarifies the binary hypotheses
+    and the proof outline. All seven Lean files, including the challenge, are byte-identical.
+- id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/e368355d573f711e98a7a564f0bb9a0509056634/results/central-moments
+  relationship: builds-on
+  note: Earlier version of the central weight obstructions. The four-class theorem comes from the
+    separate length 32 classification.
+- id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/a5aa0a1e43f9f11ff7c0df18ec023b8891d8a46a
+  relationship: builds-on
+  note: Earlier moment inequality and bounds at lengths 32 and 40. The central moment source adds
+    cubic divisibility, length 96 and eleven exclusions. The length-32 classification and exhaustion
+    come from a different source.
+- name: A paired fourth moment identity and integer bounds for binary codes
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5d33504504a27df0b21a6fa13a81a6261f903bf/results/pair-moment
+  relationship: builds-on
+  note: The paired fourth moment identity and integer bound support the sharp upper bound. The spectrum
+    source contains all four modules. The classification also uses their common sign character and
+    Universal.
+- id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/07725e890628d3189b0e930a7cffec02674656d8
+  relationship: builds-on
+  note: A sharp dimension bound for binary codes of length 48 with weights 20, 24 and 28. The present
+    project retains the sign character and its orthogonality proof. It does not import the length-48
+    code definitions or bound.
+- id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/a66dafd2b0005ef0cb0522b60a2de4c78d5ffb5c/results/transfer
+  relationship: independent
+  note: Dimension transfer for complementary divisible binary codes. For n = 32, d = 12 and q = 4
+    the earlier existence equivalence applies. We prove the extension and complement properties directly
+    and count all complements and their orbits in each parent. No code is imported from the transfer
+    project.
+- id: https://github.com/Ranbaixin/three-weight-code-involutions/blob/ca3007332d65a8ca0196421b19ac6a4f57dc2481/ComplementTransfer.lean
+  relationship: independent
+  note: Earlier source of the dimension transfer. The same ComplementTransfer.lean as in the preceding
+    project. It assumes the presence of the all-ones word and divisibility on the parent side. Here
+    those conditions also follow from distance at dimension eleven.
+- id: https://github.com/cslib-community/cslib-frontier/blob/4ddd6bddd85bd2d68e9eca7b7c6779dd1e1fdb65/CslibFrontier/Foundations/Data/Code/Krawtchouk.lean
+  relationship: independent
+  note: Cslib Frontier binary Krawtchouk inequalities. Related general inequalities with a different
+    code interface. No source or proof is imported.
+- id: https://github.com/cslib-community/cslib-frontier/blob/4ddd6bddd85bd2d68e9eca7b7c6779dd1e1fdb65/CslibFrontier/Foundations/Data/Code/MacWilliams.lean
+  relationship: independent
+  note: Cslib Frontier has a binary MacWilliams identity. Our binary coefficient and translated identities
+    sum linear characters over k-element coordinate subsets. We use no proof from Cslib.
+- id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/InformationTheory/Coding/Krawtchouk.lean
+  relationship: independent
+  note: The finite-field coefficient identity there specializes to the binary formula here after grouping
+    by weight. We retain the independent binary proof as a step toward translated weight counts and
+    the covering-radius calculations.
+- id: https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/InformationTheory/Hamming.lean
+  relationship: independent
+  note: The relation between distance and the weight of a difference is standard. Our hamming lemma
+    expresses it in the binary code interface, where subtraction is addition, for the covering-radius
+    arguments.
+- name: Extendible binary codes of length 32, their covering layers and their parents
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32
+  relationship: adapts
+  note: Original MIT source at 091ed00cb3a73479eff9cb6dc79dedcc3e699905. Its 69 common modules come
+    from the length-32 classification. This project shares their implementation with the length-31
+    proofs and adds 70 modules on support designs, distance layers and extensions.
+- id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/1c45b29f30202092f922d24073f77bcde37154f9/results/layers32
+  relationship: builds-on
+  note: Historical preflight superseded by the cited length-32 layers release. The 139 solution modules
+    agree. The prior statements differ only by empty lines.
+- name: A missing position in the minimum supports of binary codes of length 32
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32
+  relationship: adapts
+  note: Original MIT source at a698599030e59dee7168becbcb9f56ae8c2a66da. This port shares 96 original
+    modules with the three preceding developments and adds 45 modules on missed coordinates, classification
+    and terminal layers.
+- name: Intersections, antipodes and graph symmetries of binary codes of length 32
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32
+  relationship: adapts
+  note: Original MIT source at 71a6fc80472392de89286a99d0f87ee7c3a3ab7a. The port reuses the common
+    implementation of the 119 dependencies, including the classification and the degree counts. It
+    adds 88 implementation modules on the graph, cores and symmetries.
+- id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/3eb5be06fd4e2ea81170b77931e94f198c2d52e2/results/layers32
+  relationship: builds-on
+  note: The missed-coordinate and graph proofs both cite this earlier version. They respectively share
+    nine and fifty modules of the covering argument in addition to their shared classification modules.
+    The revised version listed above retains these proofs.
+- name: Reconstructing binary codes of length 32 from their minimum supports
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32
+  relationship: adapts
+  note: Original MIT source at db890ac47b84a4d1ed8899e8f895e06d86dad8e1. Of its 219 implementation
+    modules, 113 already occur in the missed-position source and another 48 in the intersection-graph
+    source. This increment adds the remaining 58 modules. All 23 targets are represented here.
+- name: Ranks of weight-twelve spans in subcodes of binary codes of lengths 31 and 32
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32
+  relationship: adapts
+  note: Original MIT source at 25b8b64c79877e19a6fe0eb375bc4f3728d39cf3. Of its 134 proof modules,
+    93 are shared with the missed-coordinate development. The 41 additional modules prove rank bounds
+    and construct subcode witnesses. The spectrum imposes no missed-coordinate condition.
+- name: Palomar registration of all32
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000088&version=1
+  relationship: other
+  note: Covers only the source at commit b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24.
+- name: Palomar registration of short31
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000089&version=1
+  relationship: other
+  note: Covers only the source at commit 70b018a91c5991613918af09e6b358010a866490.
+- name: Dimension and divisibility obstructions for binary central weight sets
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments
+  relationship: adapts
+  note: This MIT source gives the six statements and details the arithmetic of the eleven exclusions.
+    We retain the sign character and its orthogonality proof from the length 48 development.
+- name: Sharp dimensions of binary codes of length t(t-1) with three allowed weights
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/5b32b9dbdf925235100af43c76c2f71bd57337f9/results/pair-spectrum
+  relationship: adapts
+  note: Two statements from the MIT source. Both branches share a single code model, coordinate functional,
+    signed weight and expansion over increasing pairs.
+- name: Palomar registration of layers32
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000153&version=1
+  relationship: other
+  note: Covers only the source at commit 091ed00cb3a73479eff9cb6dc79dedcc3e699905.
+- name: Palomar registration of missed32
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000091&version=1
+  relationship: other
+  note: Covers only the source at commit a698599030e59dee7168becbcb9f56ae8c2a66da.
+- name: Palomar registration of geometry32
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000090&version=1
+  relationship: other
+  note: Covers only the source at commit 71a6fc80472392de89286a99d0f87ee7c3a3ab7a.
+- name: Palomar registration of rank32
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000154&version=1
+  relationship: other
+  note: Covers only the source at commit 25b8b64c79877e19a6fe0eb375bc4f3728d39cf3.

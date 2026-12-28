@@ -1,0 +1,165 @@
+slug: pulse-evolution
+
+title: "Pulse evolution on a discrete harmonic chain: kick-drift iteration, recoil attainment, finite propagation, and modified-energy invariance"
+
+summary: >-
+  Iterated rational kick–drift evolution on a finite free-end harmonic chain preserves total
+  momentum. Uniform translation is exact. With nonzero total mass, the centre-of-mass result is
+  determined by the momentum; an impulse at a valid site with nonzero site mass realizes the
+  prescribed recoil. A driven end realizes it on a nonempty chain with nonzero site mass and
+  time step after any positive step count. The disturbance from a site-zero impulse reaches
+  at most one new site per step. With nonzero site mass, the mechanical-energy change has an
+  exact expression and the modified energy is conserved. On a nonempty chain with positive
+  site mass and stiffness, the rigid configuration exactly attains the energy floor.
+  The exact recoil-speed threshold concerns the prescribed impulse at a valid site and
+  requires positive total mass.
+
+branch: mathematical physics
+
+entry_module: LeanPool.PulseEvolution
+
+authors:
+  - Joseph Bolle
+  - Kai
+
+source:
+  title: PulseEvolution original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joseph Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool/tree/95d173159c503720ff16eb9af0131a8153ac23d4/LeanPool/PulseEvolution
+  github_repo: malahydeal/lean-pool
+  commit: 95d173159c503720ff16eb9af0131a8153ac23d4
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  Joe Bolle directed the research, selected the declared model, and is responsible for the
+  submission. Kai, an AI system, produced the Lean formalization and LeanPool port; no
+  substantial human-written Lean proof is claimed, so provenance is AI rather than mix. The
+  Lean code is original work by Joe Bolle and Kai, submitted with Joe Bolle's permission
+  under Apache-2.0. The background main paper, Zenodo DOI 10.5281/zenodo.24525538, is
+  CC BY 4.0, a distinct record and not the code license. Greg D. Partin's C19/c19-core is
+  MIT-licensed and credited as background only; Partin is not a coauthor, no C19 code is
+  imported or copied, and no C19 result is used.
+
+main_declarations:
+  - LeanPool.PulseEvolution.momentum_evolve_preserved
+  - LeanPool.PulseEvolution.rigid_exact_evolution
+  - LeanPool.PulseEvolution.finite_propagation_impulse
+  - LeanPool.PulseEvolution.step_invertible
+  - LeanPool.PulseEvolution.affine_prestress_end_forces
+  - LeanPool.PulseEvolution.impulse_recoil_attainment
+  - LeanPool.PulseEvolution.attainment_nonunique
+  - LeanPool.PulseEvolution.recoil_attainment_iff
+  - LeanPool.PulseEvolution.driven_recoil_attainment
+  - LeanPool.PulseEvolution.impulse_energy_excess
+  - LeanPool.PulseEvolution.energy_change_exact
+  - LeanPool.PulseEvolution.modified_energy_evolve_invariant
+  - LeanPool.PulseEvolution.energy_floor_iff_rigid
+  - LeanPool.PulseEvolution.recoil_threshold_iff
+  - LeanPool.PulseEvolution.capstone_pulse_evolution
+
+main_results:
+
+  - declaration: LeanPool.PulseEvolution.momentum_evolve_preserved
+    informal: >-
+      Total momentum of the finite free-end harmonic chain is preserved through any number of kick-drift steps, for every initial state, because the site forces telescope to the absent end bonds.
+
+  - declaration: LeanPool.PulseEvolution.rigid_exact_evolution
+    informal: >-
+      For nonzero total mass, rigid translation after t steps has displacement a + t*dt*V and
+      velocity V at every site, with centre-of-mass velocity V.
+
+  - declaration: LeanPool.PulseEvolution.finite_propagation_impulse
+    informal: >-
+      Finite propagation: after t steps from an impulse deposited at site 0, every site past t is still exactly at its initial displacement and exactly at rest; the disturbance front moves at most one site per step.
+
+  - declaration: LeanPool.PulseEvolution.step_invertible
+    informal: >-
+      The kick-drift step has an explicit two-sided inverse, pointwise at every site with no parameter hypotheses, so evolution loses no information.
+
+  - declaration: LeanPool.PulseEvolution.affine_prestress_end_forces
+    informal: >-
+      Affine prestress gives zero force at interior sites and end forces +stiffness*d and
+      -stiffness*d with at least two sites. The left-end velocity changes in one step if there
+      are at least two sites and stiffness*d, dt, and site mass are nonzero.
+
+  - declaration: LeanPool.PulseEvolution.impulse_recoil_attainment
+    informal: >-
+      With nonzero site mass, assigning velocity -pulse/mass to a valid chain site in the
+      constant-displacement initial state yields momentum exactly -pulse and centre-of-mass
+      velocity -pulse/M at every step.
+
+  - declaration: LeanPool.PulseEvolution.attainment_nonunique
+    informal: >-
+      With at least two sites, nonzero site mass, and nonzero pulse, rigid translation and the
+      impulse at site zero both evolve with centre-of-mass velocity -pulse/M, and their initial
+      site-one velocities differ.
+
+  - declaration: LeanPool.PulseEvolution.recoil_attainment_iff
+    informal: >-
+      For nonzero total mass, any evolved initial state has centre-of-mass velocity -pulse/M
+      exactly when its initial momentum is -pulse.
+
+  - declaration: LeanPool.PulseEvolution.driven_recoil_attainment
+    informal: >-
+      For a nonempty chain, nonzero mass and step length, and a positive step count, the constant end force G = (-pulse - momentum s)/(t*dt) drives any initial state to momentum exactly -pulse and centre-of-mass velocity exactly -pulse/M after t driven steps.
+
+  - declaration: LeanPool.PulseEvolution.impulse_energy_excess
+    informal: >-
+      For an impulse at a valid site of a nonempty chain with positive site mass, its kinetic
+      energy is exactly the site count times the recoil floor pulse^2/(2*M). It is strictly above
+      that floor with at least two sites and nonzero pulse.
+
+  - declaration: LeanPool.PulseEvolution.energy_change_exact
+    informal: >-
+      With nonzero site mass, the exact one-step mechanical-energy change is
+      (dt^2/2)*stiffness*bondDiffSq of the post-kick velocities minus (dt^2/(2*mass))*forceSq of
+      the pre-step forces.
+
+  - declaration: LeanPool.PulseEvolution.modified_energy_evolve_invariant
+    informal: >-
+      For nonzero site mass, mechanical energy plus (dt/2) times the force-velocity pairing is
+      exactly conserved for every number of steps and every time step.
+
+  - declaration: LeanPool.PulseEvolution.energy_floor_iff_rigid
+    informal: >-
+      For positive site mass and stiffness and at least one site, total energy equals P^2/(2*M)
+      exactly when all chain site velocities agree with the centre-of-mass velocity and the
+      displacement is flat.
+
+  - declaration: LeanPool.PulseEvolution.recoil_threshold_iff
+    informal: >-
+      For positive total mass, which implies nonzero site mass, deposit the prescribed impulse at
+      a valid chain site. At every step the centre-of-mass velocity is at most -eps exactly when
+      eps*M is at most pulse.
+
+  - declaration: LeanPool.PulseEvolution.capstone_pulse_evolution
+    informal: >-
+      A site-zero impulse on a nonempty chain with positive site mass, nonnegative stiffness, and
+      positive pulse evolves with momentum -pulse and strictly negative centre-of-mass velocity
+      -pulse/M. It has finite propagation, exact modified-energy conservation, and the recoil
+      floor. For arbitrary initial states under these chain assumptions, the recoil occurs
+      exactly when initial momentum is -pulse.
+
+# Overlap note: PulseRecoil proves segment momentum bookkeeping and recoil
+# formulas for a chain without displacement evolution or attainment;
+# BounceInterface proves the interface reflection law, ColdFrontMeasured its
+# measurement theory, StringModes normal modes. This project is the iterated
+# state evolution of the finite chain and recoil attainment of evolved
+# states, with finite propagation, step invertibility, and modified-energy
+# invariance. It re-proves none of their mains.
+tags:
+  - mathematical-physics
+  - discrete-dynamics
+  - kick-drift
+  - attainment
+
+msc:
+  - "70F99"
+  - "65P10"

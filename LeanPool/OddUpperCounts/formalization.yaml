@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Counting set families with odd upper counts"
+  description: >-
+    How many families of subsets of an n-element set have the property that
+    each member is contained in an odd number of members, including itself?
+    We prove in Lean that the base-two logarithm of their number, divided by
+    2^n, converges to log₂(3/2). This answers the asymptotic question posed
+    by Mikhail Tikhomirov in the update to MathOverflow 420184.
+  authors: ["Sinity"]
+  responsible_maintainers: ["Sinity"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A16", "05D05"]
+sources:
+  - title: "Counting set families with odd upper counts"
+    type: original-proof
+    relationship: other
+    id: "https://github.com/Sinity/open-math-agents/commit/196637e3372b7196d9a908702126dd8269d5923c"
+    note: >-
+      The result and proof were developed in this formalization project.
+      The first public version included the Lean proof and its accompanying
+      exposition together. This is the standalone port of that development.
+      The origin label describes how the result was obtained. Global priority
+      is unknown.
+  - title: "Families of sets with parity conditions"
+    type: "web discussion"
+    authors: ["Mikhail Tikhomirov"]
+    id: "https://mathoverflow.net/questions/420184"
+    relationship: background
+    note: "The question and its update supply the counting problem and ask for the limiting constant."
+  - title: "Möbius transforms, coincident Boolean functions and non-coincidence property of Boolean functions"
+    type: paper
+    authors: ["Josef Pieprzyk", "Huaxiong Wang", "Xian-Mo Zhang"]
+    id: "https://doi.org/10.1080/00207160.2010.509428"
+    relationship: background
+    note: "Theorem 18 of the manuscript linked in the question counts the stricter two-way condition."
+  - title: "An inequality for the weights of two families of sets, their unions and intersections"
+    type: paper
+    authors: ["Rudolf Ahlswede", "David E. Daykin"]
+    id: "https://doi.org/10.1007/BF00536201"
+    relationship: background
+    note: "Four functions theorem, available in Mathlib."
+  - title: "Correlation inequalities on some partially ordered sets"
+    type: paper
+    authors: ["C. M. Fortuin", "P. W. Kasteleyn", "J. Ginibre"]
+    id: "https://doi.org/10.1007/BF01651330"
+    relationship: background
+    note: "The proof uses positive association for finite lattice laws."
+  - title: "The influence of variables on Boolean functions"
+    type: paper
+    authors: ["Jeff Kahn", "Gil Kalai", "Nathan Linial"]
+    id: "https://doi.org/10.1109/SFCS.1988.21923"
+    relationship: background
+    note: "Background to the fair-cube influence estimate."
+  - title: "The influence of variables in product spaces"
+    type: paper
+    authors: ["Jean Bourgain", "Jeff Kahn", "Gil Kalai", "Yitzhak Katznelson", "Nathan Linial"]
+    id: "https://doi.org/10.1007/BF02808010"
+    relationship: background
+    note: "Background to the product-space influence estimate."
+  - title: "Influence and sharp-threshold theorems for monotonic measures"
+    type: paper
+    authors: ["Benjamin Graham", "Geoffrey Grimmett"]
+    id: "https://doi.org/10.1214/009117906000000278"
+    relationship: background
+    note: "Conditional sampling and influences for monotonic measures."
+  - title: "Sharp thresholds for the random-cluster and Ising models"
+    type: paper
+    authors: ["Benjamin Graham", "Geoffrey Grimmett"]
+    id: "https://doi.org/10.1214/10-AAP693"
+    relationship: background
+    note: "Compare Theorem 5.1 and equations (5.3) and (5.4). The qualitative estimate used here is proved in Lean."
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/5cda838c8adb3f4ee55f04507e0592c35e8c6a5d/statements/mo-420184.lean"
+    relationship: builds-on
+    note: >-
+      The family definition is due to @zarnab222-dev. The theorem at this
+      revision records the four sample counts for n = 0, 1, 2, 3.
+  - id: "https://github.com/Sinity/open-math-agents/blob/196637e3372b7196d9a908702126dd8269d5923c/proofs/mo-420184.lean"
+    relationship: adapts
+    note: >-
+      Our first public Lean 4.33.1 proof of the limit. Here the statement
+      is explicit, the proof is self-contained over Mathlib, and the
+      challenge is separate from the solution.
+status:
+  scope: >-
+    The exact limit for the one-way condition is proved without extra
+    hypotheses. This does not give an asymptotic equivalent for the
+    unlogged count or settle the motivating descent-set problem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: OMA.solution
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Coordinated agents developed the argument, wrote and integrated
+        Lean proofs, checked statements and prior work, and wrote the exposition.
+        Lean and Mathlib provided continuous machine feedback.
+      prompting_notes: "Seek a full answer to the original question and verify the exact statement in Lean."
+    - method: agent
+      models: ["Anthropic Claude Fable 5.2"]
+      framework: "Claude"
+      tool_setup: "Separate review of an earlier mathematical argument."
+  spend_usd: "Subscription usage, project cost not separately measured."
+  notes: >-
+    Sinity initiated and directed the project, provided
+    the computing environment and required prior-work and formal checks.
+    The mathematics, proof code and prose were generated by AI.
+fidelity:
+  divergences: >-
+    None known relative to the updated MathOverflow question. Fin n
+    relabels the ground set. The source's family of families is F n in
+    Lean, and its size is (F n).card. The finite-example theorem in the
+    original catalogue is a different claim.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Fable 5.2", "OpenAI Codex agents"]
+  notes: >-
+    Agent checks of the argument and statement, plus machine verification.
+    No independent human mathematical review is claimed. Lean checks the
+    formal theorem, not the accompanying prose or the novelty claim.
+alignment:
+  namespace: "OMA"
+  statements:
+    - source: "MathOverflow 420184, update asking for existence and value of c"
+      lean: "OMA.solution"
+      module: "LeanPool.OddUpperCounts.Main"
+      status: proved
+      note: "The count includes the empty family. Each member counts itself."
+acknowledgements: "Mikhail Tikhomirov, @zarnab222-dev, the Lean and Mathlib communities, and Left to Solve."

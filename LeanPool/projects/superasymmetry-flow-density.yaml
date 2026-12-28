@@ -1,0 +1,168 @@
+slug: superasymmetry-flow-density
+
+title: "Superasymmetry: symmetry relative to density and flow rate"
+
+summary: >-
+  A finite-network candidate model for exact rational flux transport. With symmetric
+  conductances, the update conserves total density. With nonnegative gain, rates and
+  conductances on a loopless network, it preserves nonnegative states exactly when
+  the local gain times rate times outgoing conductance is at most one at each site.
+  Positive gain and a positive incoming flux contribution give a positive destination
+  density under its local retention bound, with nonnegative inputs. At fixed total,
+  the two-sector specialization uses PreparedStability's relaxation after translating
+  the equilibrium to the midpoint. Its flux coefficients can coincide. For positive
+  rates and 0 < g ≤ 1 each flux moves toward the other when they differ. Signed
+  two-sector densities approach balance for positive rates and 0 < g < 2.
+
+branch: mathematical physics
+
+entry_module: LeanPool.SuperasymmetryFlowDensity
+
+authors:
+  - Joseph Bolle
+  - Kai
+
+source:
+  title: SuperasymmetryFlowDensity original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joseph Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool/tree/b6fc39054719588b08b5c8b3a46c95f9741deb83/LeanPool/SuperasymmetryFlowDensity
+  commit: b6fc39054719588b08b5c8b3a46c95f9741deb83
+  github_repo: malahydeal/lean-pool
+  branch: malahydeal/superasymmetry-flow-density
+  license: Apache-2.0
+
+license: Apache-2.0
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and
+  selected the model, and reviewed the result; Kai (AI) wrote
+  most of the Lean proofs and carried out the formalization
+  and pool port. Joe Bolle is responsible for the submission,
+  on branch malahydeal/superasymmetry-flow-density of
+  malahydeal/lean-pool. Licenses distinct: this Lean source
+  Apache-2.0; background main paper Zenodo DOI
+  10.5281/zenodo.24525538 CC BY 4.0; the MIT-licensed C19
+  background is Greg D. Partin's work. The Lean Pool extension
+  studies finite-network transport and reuses the PreparedStability
+  two-site relaxation for the two-sector specialization.
+
+main_declarations:
+  - LeanPool.SuperasymmetryFlowDensity.balance_characterization
+  - LeanPool.SuperasymmetryFlowDensity.equilibrium_state
+  - LeanPool.SuperasymmetryFlowDensity.step_transfer
+  - LeanPool.SuperasymmetryFlowDensity.closed_form_evolution
+  - LeanPool.SuperasymmetryFlowDensity.asymmetry_evolution
+  - LeanPool.SuperasymmetryFlowDensity.dissipation
+  - LeanPool.SuperasymmetryFlowDensity.balance_attainment
+  - LeanPool.SuperasymmetryFlowDensity.finite_arrival_characterization
+  - LeanPool.SuperasymmetryFlowDensity.driven_attainment
+  - LeanPool.SuperasymmetryFlowDensity.critical_and_unstable_regimes
+  - LeanPool.SuperasymmetryFlowDensity.positivity_and_bounds
+  - LeanPool.SuperasymmetryFlowDensity.swap_and_scaling_symmetry
+  - LeanPool.SuperasymmetryFlowDensity.readout_obstruction
+  - LeanPool.SuperasymmetryFlowDensity.falsification_kill_criteria
+  - LeanPool.SuperasymmetryFlowDensity.capstone_superasymmetry
+
+  - LeanPool.SuperasymmetryFlowDensity.flux_transport_conserves_total
+  - LeanPool.SuperasymmetryFlowDensity.flux_transport_nonnegative_iff
+  - LeanPool.SuperasymmetryFlowDensity.flux_transport_spreads_positive
+  - LeanPool.SuperasymmetryFlowDensity.flux_transport_two_sectors
+  - LeanPool.SuperasymmetryFlowDensity.two_sector_flux_gains
+
+main_results:
+  - declaration: LeanPool.SuperasymmetryFlowDensity.balance_characterization
+    informal: >-
+      For positive densities and rates, equal flux is equivalent to cancellation of the two
+      asymmetries. Equal densities balance exactly when the rates agree. At balance the
+      slower sector is denser, and both asymmetries have magnitude less than one.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.equilibrium_state
+    informal: >-
+      From positive densities and rates, the same-total equilibrium has positive inverse-ratio
+      densities and is the unique balanced pair. Its density ratio identifies the flow ratio.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.step_transfer
+    informal: >-
+      For positive rates total is conserved and imbalance and equilibrium deviations are scaled
+      by 1 − g. Either density is stationary exactly at zero gain or balance.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.closed_form_evolution
+    informal: >-
+      For positive rates, the pooled two-site sum and difference formulas give the conserved
+      total and the exact evolution of imbalance and both densities about equilibrium.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.asymmetry_evolution
+    informal: >-
+      For positive initial densities and rates, the deviation from negative flow asymmetry is
+      multiplied by (1 − g)^n at time n. It tends to zero for 0 < g < 2.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.dissipation
+    informal: >-
+      Squared flux imbalance divided by total flow is nonnegative for positive flow rates and vanishes at balance. It is multiplied by (1 − g)^2 per step, with an exact closed form.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.balance_attainment
+    informal: >-
+      For signed densities, positive flow rates, and 0 < g < 2, the densities and flux imbalance reach every positive tolerance of equilibrium.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.finite_arrival_characterization
+    informal: >-
+      For positive rates, exact finite arrival occurs precisely when the start was balanced or
+      gain equals one and at least one step has elapsed.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.driven_attainment
+    informal: >-
+      With positive rates the driven step conserves total density. A unique signed drive reaches
+      any given imbalance in one step, with zero target giving equilibrium.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.critical_and_unstable_regimes
+    informal: >-
+      For positive rates and nonzero initial imbalance, zero gain freezes the state. For
+      0 < g < 1 the first step preserves sign and strictly decreases magnitude. Gain one
+      balances in one step. Above one the sign flips, with magnitude unchanged at two
+      and strictly larger above two.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.positivity_and_bounds
+    informal: >-
+      For positive flow rates, nonnegative initial densities, and 0 ≤ g ≤ 1, the step is a convex move toward equilibrium, deviation cannot grow, and both densities remain between zero and the conserved total.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.swap_and_scaling_symmetry
+    informal: >-
+      For positive densities and rates, swapping sectors negates the asymmetries and commutes
+      with evolution. Nonzero common scaling preserves the corresponding asymmetry and
+      balance. At an initially balanced state, a first-rate factor different from one
+      breaks balance.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.readout_obstruction
+    informal: >-
+      For positive densities and rates, either one alone leaves balance undetermined. Equal
+      densities balance precisely when the rates agree.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.falsification_kill_criteria
+    informal: >-
+      With positive initial densities and flow rates, 0 < g < 1, and a nonzero initial flux imbalance, total density stays fixed and imbalance keeps its sign. The first step strictly lowers its magnitude and its square divided by total flow. Finite balance forces critical gain, and the equilibrium ratios are exact.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.capstone_superasymmetry
+    informal: >-
+      For positive densities and rates, 0 < g < 1 and positive tolerance, the capstone gives
+      asymmetry cancellation, a same-total balanced pair at the inverse density ratio,
+      the two equilibrium-deviation formulas, the squared-imbalance factor and joint
+      density attainment. With the given densities alone, balance is undetermined.
+
+  - declaration: LeanPool.SuperasymmetryFlowDensity.flux_transport_conserves_total
+    informal: >-
+      On any finite network with symmetric edge conductances, the prescribed flux-difference transport step conserves total density.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.flux_transport_nonnegative_iff
+    informal: >-
+      With nonnegative gain, rates, and conductances on a loopless finite network, every nonnegative state stays nonnegative exactly when each gain times local rate times total outgoing conductance is at most one.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.flux_transport_spreads_positive
+    informal: >-
+      Under the destination retention bound, a positive gain and incoming edge flux give positive destination density after one step for nonnegative rates, conductances, and densities.
+  - declaration: LeanPool.SuperasymmetryFlowDensity.flux_transport_two_sectors
+    informal: >-
+      The original transfer is the two-vertex network with one undirected edge of conductance 1/(u+v).
+  - declaration: LeanPool.SuperasymmetryFlowDensity.two_sector_flux_gains
+    informal: >-
+      The flux update coefficients are gu/(u+v) and gv/(u+v); they can agree. With positive rates
+      and 0 < g ≤ 1, both coefficients are strictly between zero and one, so each flux
+      moves toward the other when the two differ.
+
+tags:
+  - mathematical-physics
+  - interface
+  - symmetry
+  - falsification
+
+msc:
+  - 85A05
+  - 37N10

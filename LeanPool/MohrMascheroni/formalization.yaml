@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Mohr–Mascheroni theorem and Napoleon's problem
+  description: Every ruler-and-compass constructible point is compass-constructible from the
+    same given points, even with a compass that closes when lifted. The points constructed from
+    0 and 1 form a field closed under square roots of its nonnegative real elements and under
+    the construction steps. The six-circle centre construction exists when its first radius is
+    strictly between half and twice the given radius. The square recipe is verified for points
+    satisfying its intersection conditions. The least number of circles is proved for four
+    problems, by a search that the kernel checks. It is 3 to double a segment, 6 for a midpoint,
+    6 for the centre of a circle and 5 for the inscribed square. A triangular-lattice
+    argument proves a six-circle lower bound for the point at fraction 1/n of a segment
+    with distinct endpoints, for every natural number n ≥ 2.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 51M15
+  - 12F05
+sources:
+- title: Euclides Danicus (G. Mohr, 1672), translated by R. Bianconi
+  relationship: formalizes
+  id: https://arxiv.org/abs/2003.11992
+  note: The theorem. Mohr constructs the intersections one by one; the proof formalized here is
+    another one, by the field of the constructed points.
+- title: Napoleon's problem (Wikipedia)
+  relationship: formalizes
+  id: https://en.wikipedia.org/wiki/Napoleon%27s_problem
+  note: The centre of a given circle, and the division of a circle with a given centre into four
+    equal arcs. The points A, B, C, D, E of napoleon_square are the article's Z, Y, X, V, T, and F
+    is its U or W. The theorem verifies this recipe for points given with the listed intersections.
+    The square in Proposition 11 of Mohr's First Part is a historical parallel, with another
+    construction.
+- title: A Survey of Geometry (H. Eves, revised edition, 1972)
+  relationship: background
+  id: https://www.math.mcgill.ca/alapierre/math228/books/%5BEve72%5D.pdf#page=177
+  note: Theorem 4.1.2 shows how a compass that closes when lifted can carry a distance.
+- title: Una formalització de les construccions geomètriques (E. Tramuns, thesis, Universitat
+    Politècnica de Catalunya, 2012)
+  relationship: background
+  id: https://hdl.handle.net/10803/101399
+  note: Corollary 4.7(b) and Appendix C.1.4, for the field of the points constructed with the
+    compass. Reference given in the review of the pull request.
+- title: Can We Outdo Mascheroni? (W. Fitch Cheney Jr., 1953)
+  relationship: background
+  id: https://files.eric.ed.gov/fulltext/ED175691.pdf#page=31
+  note: Cheney describes three-circle doubling and a five-arc solution of Napoleon's square
+    problem. Lean verifies the upper constructions and proves the lower bounds under its
+    stated drawing model.
+- title: Theorie der geometrischen Konstruktionen (August Adler, 1906)
+  relationship: background
+  id: https://archive.org/details/theoriedergeome01adlegoog
+  note: Section 20, p. 119, Fig. 96 gives the six-circle centre construction. Lean proves a
+    sharp uniform bound for the stated range of input chord lengths.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MohrMascheroni.compassConstructible_iff
+  - declaration: MohrMascheroni.compassConstructible_zero_one_iff
+  - declaration: MohrMascheroni.NapoleonConstruction.eq_center
+  - declaration: MohrMascheroni.exists_napoleon
+  - declaration: MohrMascheroni.napoleon_square
+  - declaration: MohrMascheroni.isLeast_double
+  - declaration: MohrMascheroni.isLeast_midpoint
+  - declaration: MohrMascheroni.isLeast_center
+  - declaration: MohrMascheroni.isLeast_square
+  - declaration: MohrMascheroni.six_le_of_constructibleIn_part
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.6
+  notes: Claude Code generated the Lean proofs. Michel Hua submitted the formalization.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

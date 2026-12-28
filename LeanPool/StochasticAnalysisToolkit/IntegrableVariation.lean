@@ -1,14 +1,14 @@
 /-
-Copyright (c) 2026 Michel Hua. All rights reserved.
+Copyright (c) 2026 C. Vuong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Michel Hua
+Authors: C. Vuong
 -/
 module
 
 public import LeanPool.StochasticAnalysisToolkit.FiniteVariation
 public import Mathlib.Probability.Process.LocalProperty
+import LeanPool.StochasticAnalysisToolkit.TauCetiBackports
 import TauCeti.Probability.Process.Progressive
-import TauCeti.Probability.Process.Stopping
 
 /-!
 # Processes of integrable variation (Jacod 1979, (0.34) and (0.39))
@@ -211,41 +211,6 @@ end Classes
 
 section Stopping
 
-/-- The time change `s ↦ min s c` of a path stopped at `c` is monotone. -/
-private theorem monotone_untopA_min (c : WithTop ℝ≥0) :
-    Monotone fun s : ℝ≥0 ↦ (min (s : WithTop ℝ≥0) c).untopA := by
-  intro s s' hss'
-  cases c with
-  | top => simpa only [min_top_right, WithTop.untopA, WithTop.untopD_coe] using hss'
-  | coe u =>
-    simp only [← WithTop.coe_min, WithTop.untopA, WithTop.untopD_coe]
-    exact min_le_min_right u hss'
-
-/-- A càdlàg path stopped at any random time is càdlàg. Private: Tau Ceti `main` has
-`IsCadlag.stoppedProcess` (`TauCeti/Probability/Process/Stopping.lean`), not yet in the pinned
-revision; after the next Tau Ceti bump, use that one instead. -/
-private theorem isCadlag_stoppedProcess {E : Type*} [TopologicalSpace E] {X : ℝ≥0 → Ω → E}
-    {τ : Ω → WithTop ℝ≥0} {ω : Ω} (hX : IsCadlag (X · ω)) :
-    IsCadlag (stoppedProcess X τ · ω) where
-  isRightContinuous t := (hX.isRightContinuous t).stoppedProcess
-  tendsto_nhdsLT t := by
-    cases hτ : τ ω with
-    | top =>
-      simpa only [stoppedProcess, hτ, min_top_right, WithTop.untopA, WithTop.untopD_coe] using
-        hX.tendsto_nhdsLT t
-    | coe u =>
-      by_cases htu : t ≤ u
-      · obtain ⟨l, hl⟩ := hX.tendsto_nhdsLT t
-        refine ⟨l, hl.congr' ?_⟩
-        filter_upwards [self_mem_nhdsWithin] with s (hs : s < t)
-        refine (stoppedProcess_eq_of_le ?_).symm
-        rw [hτ]
-        exact_mod_cast hs.le.trans htu
-      · refine ⟨X u ω, tendsto_const_nhds.congr' ?_⟩
-        filter_upwards [Ioo_mem_nhdsLT (lt_of_not_ge htu)] with s hs
-        rw [stoppedProcess_eq_of_ge (by rw [hτ]; exact_mod_cast hs.1.le), hτ]
-        rfl
-
 variable {ω : Ω}
 
 /-- A path of locally bounded variation stopped at any random time has locally bounded
@@ -255,7 +220,7 @@ private theorem locallyBoundedVariationOn_stoppedProcess
     LocallyBoundedVariationOn (stoppedProcess A τ · ω) univ := by
   intro a b _ _
   set φ : ℝ≥0 → ℝ≥0 := fun s ↦ (min (s : WithTop ℝ≥0) (τ ω)).untopA
-  have hφ : Monotone φ := monotone_untopA_min (τ ω)
+  have hφ : Monotone φ := TauCetiBackports.WithTop.monotone_untopA_min_coe (τ ω)
   refine ne_top_of_le_ne_top (hA (φ a) (φ b) (mem_univ _) (mem_univ _))
     (eVariationOn.comp_le_of_monotoneOn (A · ω) φ (hφ.monotoneOn _) ?_)
   rintro s ⟨-, hs⟩
@@ -267,7 +232,7 @@ theorem variationProcess_stoppedProcess_le (hA : LocallyBoundedVariationOn (A ·
     (τ : Ω → WithTop ℝ≥0) (t : ℝ≥0) :
     variationProcess (stoppedProcess A τ) t ω ≤ stoppedProcess (variationProcess A) τ t ω := by
   set φ : ℝ≥0 → ℝ≥0 := fun s ↦ (min (s : WithTop ℝ≥0) (τ ω)).untopA
-  have hφ : Monotone φ := monotone_untopA_min (τ ω)
+  have hφ : Monotone φ := TauCetiBackports.WithTop.monotone_untopA_min_coe (τ ω)
   have hφ0 : stoppedProcess A τ 0 ω = A 0 ω := stoppedProcess_eq_of_le (by simp)
   have hfin := hA 0 (φ t) (mem_univ _) (mem_univ _)
   rw [univ_inter] at hfin
@@ -288,7 +253,7 @@ theorem IsFiniteVariationProcess.stoppedProcess (hA : IsFiniteVariationProcess �
   stronglyAdapted :=
     (hA.stronglyAdapted.isStronglyProgressive_of_isRightContinuous fun ω ↦
       (hA.isCadlag ω).isRightContinuous).stronglyAdapted_stoppedProcess hτ
-  isCadlag _ := isCadlag_stoppedProcess (hA.isCadlag _)
+  isCadlag _ := TauCetiBackports.IsCadlag.stoppedProcess (hA.isCadlag _)
   locallyBoundedVariationOn _ :=
     locallyBoundedVariationOn_stoppedProcess (hA.locallyBoundedVariationOn _) τ
 

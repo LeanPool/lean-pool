@@ -4,9 +4,9 @@ project:
   name: Clock Green function and inverse-distance response on C19
   description: Establishes a first-order inverse-distance law for a declared magnitude clock
     on a rotating populated family, including refinement at fixed physical points inside a solid
-    ball and a separate far-field limit. This is a first-order clock response. Two-body motion
-    is outside its scope. The original joint theorem remains available for the three different
-    preparations.
+    ball and a separate far-field limit. The prepared shell extension proves a uniform
+    cavity clock and an equal-energy exterior point comparison in the weak-source refinement.
+    Two-body motion is outside the scope. The original joint theorem remains available.
   authors:
   - G. D. Partin
   license: MIT
@@ -16,9 +16,13 @@ classification:
   - 35J08
 sources:
 - title: LeanGravityDerivation
-  id: https://github.com/gpartin/LeanGravityDerivation/tree/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d
+  id: https://github.com/gpartin/LeanGravityDerivation/tree/f0f80f90db31815833df1a8eba88ffd6688c6ac7
   relationship: other
   note: Primary upstream project. The reviewed Lean Pool port has its own history.
+- title: The Gravitational Potentials Near Various Bodies, Hollow Spherical Shell
+  id: https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Celestial_Mechanics_%28Tatum%29/05%3A_Gravitational_Field_and_Potential/5.08%3A_The_Gravitational_Potentials_Near_Various_Bodies/5.8.08%3A_Hollow_Spherical_Shell
+  relationship: other
+  note: Classical comparison for the continuum shell law.
 related_formalizations:
 - name: gpartin/LeanEinsteinDerivation
   id: https://github.com/gpartin/LeanEinsteinDerivation
@@ -39,6 +43,13 @@ status:
   main_results:
   - declaration: LeanEinstein.Stage2.clock_from_measured_energy
   - declaration: LeanEinstein.Stage2.massive_ball_clock
+  - declaration: LeanEinstein.Stage2.measuredWeakSourceResponse
+    informal: >-
+      Provides an interface to measured_point_response at each layer. It packages the first-order
+      energy and clock derivatives and the far-field inverse-distance limit for the fixed background
+      coefficient 12 D / χref.
+  - declaration: LeanEinstein.Stage2.NewtonShell.newton_shell
+    informal: Prepared exact V3.7 shell and equal-mass point clock comparison in the weak-source limit.
 automation:
   methods:
   - method: other

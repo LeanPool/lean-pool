@@ -9,6 +9,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.C19Maxwell
 public import LeanPool.C19Maxwell.ApprovedLight
 public import LeanPool.C19Maxwell.Balance
+public import LeanPool.C19Maxwell.BalancePackage
 public import LeanPool.C19Maxwell.Carrier
 public import LeanPool.C19Maxwell.CenteredMomentum
 public import LeanPool.C19Maxwell.Corkscrew

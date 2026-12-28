@@ -1,0 +1,49 @@
+slug: four-translations
+title: Four translations between regular polygons
+summary: >-
+  Among pairs of regular polygons with different side counts and the same
+  positive area, only the square and the regular hexagon admit a dissection
+  using at most four distinct translation vectors. Four is the minimum for
+  that pair. Polygons may be positioned independently, and pieces may be
+  disconnected finite unions of closed triangles with disjoint interiors
+  between pieces. The lower bound uses directional boundary invariants and
+  cyclotomic embeddings. The construction uses exact coordinates verified
+  in the Lean kernel.
+branch: discrete geometry
+entry_module: LeanPool.FourTranslations
+authors:
+- k.a.256
+source:
+  title: Four translations between regular polygons
+  url: https://github.com/kanicoro0/regular-polygon-four-translations/tree/78c2bb806cd3a7f0906d1ee198c0c29d89ad4eb8
+  github_repo: kanicoro0/regular-polygon-four-translations
+  commit: 78c2bb806cd3a7f0906d1ee198c0c29d89ad4eb8
+  announcement_url: https://github.com/kanicoro0/regular-polygon-four-translations/commit/ab08a0fa476cb86e1d13fbb16fafc9ede6a0acbe
+  announcement_date: '2026-12-20'
+  scope_url: https://github.com/kanicoro0/regular-polygon-four-translations/tree/78c2bb806cd3a7f0906d1ee198c0c29d89ad4eb8/FourTranslations
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream attribution file identifies k.a.256 as the research coordinator and credits AI systems with most of the Lean formalization.
+main_declarations:
+- FourTranslations.Article.classification
+- FourTranslations.Article.minimum
+main_results:
+- declaration: FourTranslations.Article.classification
+  informal: >-
+    For distinct side counts at least three and equal positive area, a dissection
+    with a budget of at most four translations exists exactly for a square and
+    a regular hexagon in either order with a budget of four.
+  source_ref: Main theorem of Four translations between regular polygons, v1.0.0.
+- declaration: FourTranslations.Article.minimum
+  informal: >-
+    Four is the least translation budget for an equal-area square and regular
+    hexagon in either order.
+  source_ref: Main theorem of Four translations between regular polygons, v1.0.0.
+tags:
+- equidecomposition
+- regular-polygons
+- translation
+msc:
+- 52B45
+- 52C20

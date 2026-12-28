@@ -45,7 +45,7 @@ public import LeanPool.C19ClockBias.ClockTolerance
 /-!
 # Material clock reconstruction and opposite inference errors on a C19 lattice
 
-Source: url:https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/V3/SURPLUS.md
+Source: url:https://github.com/gpartin/LeanDarkMatterDerivation/blob/9591a74ea2794bdb80290d8415365b205df63f48/V3/SURPLUS.md
 Authors: G. D. Partin
 Status: verified
 Main declarations: `Dent.Inference.scalar_read`, `Dent.Inference.material_window`,

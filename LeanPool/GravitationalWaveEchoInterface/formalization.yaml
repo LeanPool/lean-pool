@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+
+version: "v0.4"
+
+project:
+  name: Echo timing and reflectivity in a rational cavity model
+  description: >-
+    In this candidate rational cavity model, round-trip delay uses the evolving width.
+    For positive propagation speed, three measured spacings have an exact realizability
+    test with positive initial and target widths and gain in [0, 1]. Nonconstant spacings
+    determine the gain and target. A constant record determines the initial width and
+    has the exact parameter ambiguity from zero gain or an initial width equal to target.
+    A separate amplitude ratio recovers the reflectivity product when the earlier amplitude
+    is nonzero. The single-interface reflection and energy laws reuse BounceInterface.
+    The scalar geometric recurrences support the cavity observation results.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: Original GravitationalWaveEchoInterface Lean formalization
+    authors: [Joe Bolle, Kai]
+    id: https://github.com/malahydeal/lean-pool/tree/8eb421f45c743e59e993c60cac8b5e99f6eab6a5/LeanPool/GravitationalWaveEchoInterface
+    type: software
+    relationship: adapts
+    license: Apache-2.0
+  - title: BounceInterface reflection and transmission
+    authors: ["Joseph Bolle"]
+    id: https://github.com/LeanPool/lean-pool/blob/ede55b0455a05c132cc423ba48e64d36c0958b00/LeanPool/BounceInterface/Interface.lean
+    type: formalization
+    relationship: background
+    note: The cavity reuses the positive-impedance reflection and energy laws at each interface.
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: article
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: software
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+
+classification:
+  msc2020: ["83C35", "85A05"]
+
+status:
+  scope: >-
+    Each evolving timing observation uses the cavity width at the beginning of the round trip.
+    Nonnegative widths are invariant for gain in [0, 1]. Positive initial and target widths at
+    positive speed give increasing arrivals. Signed width convergence uses the wider stable band.
+    A nonzero earlier amplitude permits the echo ratio. This is a candidate rational model.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.reflection_bounds_sign"
+      file: "LeanPool/GravitationalWaveEchoInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.energy_partition_transmission"
+      file: "LeanPool/GravitationalWaveEchoInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.echo_train_closed_form"
+      file: "LeanPool/GravitationalWaveEchoInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.delay_arrival_identification"
+      file: "LeanPool/GravitationalWaveEchoInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.cavity_retention_bound"
+      file: "LeanPool/GravitationalWaveEchoInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.cumulative_energy_bound"
+      file: "LeanPool/GravitationalWaveEchoInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.coupled_evolution_closed_form"
+      file: "LeanPool/GravitationalWaveEchoInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.echo_width_attainment_tolerance"
+      file: "LeanPool/GravitationalWaveEchoInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.finite_arrival_obstruction"
+      file: "LeanPool/GravitationalWaveEchoInterface/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.driven_attainment_unique"
+      file: "LeanPool/GravitationalWaveEchoInterface/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.retention_gain_regimes"
+      file: "LeanPool/GravitationalWaveEchoInterface/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.identification_channels"
+      file: "LeanPool/GravitationalWaveEchoInterface/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.energy_sign_obstruction"
+      file: "LeanPool/GravitationalWaveEchoInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.delay_single_echo_obstruction"
+      file: "LeanPool/GravitationalWaveEchoInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.falsification_kill_criteria"
+      file: "LeanPool/GravitationalWaveEchoInterface/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: LeanPool.GravitationalWaveEchoInterface.cavityWidth_lower_bound
+      file: LeanPool/GravitationalWaveEchoInterface/Observation.lean
+    - declaration: LeanPool.GravitationalWaveEchoInterface.evolvingArrival_lt_next
+      file: LeanPool/GravitationalWaveEchoInterface/Observation.lean
+    - declaration: LeanPool.GravitationalWaveEchoInterface.echoSpacing_identifies_relaxation
+      file: LeanPool/GravitationalWaveEchoInterface/Observation.lean
+    - declaration: LeanPool.GravitationalWaveEchoInterface.echo_retention_ambiguity
+      file: LeanPool/GravitationalWaveEchoInterface/Observation.lean
+    - declaration: LeanPool.GravitationalWaveEchoInterface.echo_recovers_second_reflectivity
+      file: LeanPool/GravitationalWaveEchoInterface/Observation.lean
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.echo_spacings_feasible_iff"
+      file: "LeanPool/GravitationalWaveEchoInterface/Observation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.GravitationalWaveEchoInterface.constant_echo_spacings_iff"
+      file: "LeanPool/GravitationalWaveEchoInterface/Observation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Codex added the timing and reflectivity observations. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT.
+
+fidelity:
+  divergences: >-
+    The evolving arrival law assumes that each round trip uses the current cavity width.
+    The impedance chains in the non-identifiability example are exact rational witnesses.
+    The background paper supplies context for the candidate model.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.GravitationalWaveEchoInterface rather than a
+    namespace. Submission differs from Challenge only in
+    proof terms. Imports lists entry, core, and Submission,
+    excluding Challenge. Branch
+    malahydeal/gravitational-wave-echo-interface.

@@ -1,0 +1,82 @@
+slug: giraud-theorem
+title: Giraud's theorem
+summary: Giraud's theorem characterizes the categories of sheaves of sets on small sites. A
+  category E with morphisms in Type v satisfies Giraud's axioms if it has finite limits, if it
+  has small coproducts, which are universal and disjoint, if its equivalence relations are
+  universally effective, and if it has a small separating family of objects. It is proved that E
+  satisfies these axioms if and only if it is equivalent to the category of sheaves of sets on a
+  small site, and if and only if it is a reflective full subcategory, with left exact reflection,
+  of the category of presheaves of sets on a small category. For every small separating full
+  subcategory C, the functor from E to the presheaves on C is fully faithful and has a left exact
+  left adjoint; the topology on C is the one of the epimorphic families. The steps of the proof
+  include the facts that a category satisfying the axioms is balanced, that its morphisms can be
+  glued along a small jointly epimorphic family, that the colimits of presheaves of sets are
+  universal, and that the equivalence relations between presheaves are effective. These results
+  are classical.
+branch: category theory
+entry_module: LeanPool.GiraudTheorem
+authors:
+- Michel Hua
+source:
+  title: 'M. Artin, A. Grothendieck, J.-L. Verdier, Théorie des topos et cohomologie étale des
+    schémas, tome 1, Lecture Notes in Mathematics 269, Exposé IV, Théorème 1.2'
+  authors:
+  - Michael Artin
+  - Alexander Grothendieck
+  - Jean-Louis Verdier
+  doi: 10.1007/BFb0081551
+  github_repo: Commutator-IO/GrothendieckArchivesProofs
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.GiraudTheorem.giraudAxioms_iff_exists_sheaf
+- LeanPool.GiraudTheorem.giraudAxioms_iff_exists_presheaf
+- LeanPool.GiraudTheorem.restrictedYoneda_reflective
+- LeanPool.GiraudTheorem.giraudAxioms_of_reflective
+- LeanPool.GiraudTheorem.giraudAxioms_sheaf
+- LeanPool.GiraudTheorem.GiraudAxioms.of_equivalence
+- LeanPool.GiraudTheorem.GiraudAxioms.balanced
+- LeanPool.GiraudTheorem.GiraudAxioms.glue
+- LeanPool.GiraudTheorem.isUniversalColimit_presheaf
+- LeanPool.GiraudTheorem.isPullback_presheaf
+main_results:
+- declaration: LeanPool.GiraudTheorem.giraudAxioms_iff_exists_sheaf
+  informal: A category satisfies Giraud's axioms if and only if it is equivalent to the category
+    of sheaves of sets on a small site.
+- declaration: LeanPool.GiraudTheorem.giraudAxioms_iff_exists_presheaf
+  informal: A category satisfies Giraud's axioms if and only if it admits a fully faithful
+    functor to the category of presheaves of sets on a small category, with a left exact left
+    adjoint.
+- declaration: LeanPool.GiraudTheorem.restrictedYoneda_reflective
+  informal: If E satisfies Giraud's axioms and i from C to E is a fully faithful functor from a
+    small category whose image is separating, the functor X -> Hom(i(-), X) from E to the
+    presheaves on C is fully faithful and has a left exact left adjoint.
+- declaration: LeanPool.GiraudTheorem.giraudAxioms_of_reflective
+  informal: A reflective full subcategory of a category of presheaves of sets on a small category
+    satisfies Giraud's axioms if the reflection is left exact.
+- declaration: LeanPool.GiraudTheorem.giraudAxioms_sheaf
+  informal: The category of sheaves of sets on a small site satisfies Giraud's axioms.
+- declaration: LeanPool.GiraudTheorem.GiraudAxioms.of_equivalence
+  informal: Giraud's axioms pass through an equivalence of categories.
+- declaration: LeanPool.GiraudTheorem.GiraudAxioms.balanced
+  informal: In a category satisfying Giraud's axioms, a monomorphism which is an epimorphism is
+    an isomorphism.
+- declaration: LeanPool.GiraudTheorem.GiraudAxioms.glue
+  informal: In a category satisfying Giraud's axioms, a family of morphisms Y_j -> T which agree
+    on all the common refinements of a small jointly epimorphic family Y_j -> X comes from a
+    morphism X -> T.
+- declaration: LeanPool.GiraudTheorem.isUniversalColimit_presheaf
+  informal: The colimits of presheaves of sets on a small category are universal.
+- declaration: LeanPool.GiraudTheorem.isPullback_presheaf
+  informal: An equivalence relation between presheaves of sets on a small category is the kernel
+    pair of its coequalizer.
+tags:
+- giraud-theorem
+- grothendieck-topoi
+- sheaves
+- equivalence-relations
+msc:
+- 18F10
+- 18B25
+- 18F20

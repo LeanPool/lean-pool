@@ -6,6 +6,8 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.NumberTheoryToolkit.ChebotarevFourierMinors
+public import LeanPool.NumberTheoryToolkit.DiagonalTernaryForms
+public import LeanPool.NumberTheoryToolkit.IrrationalLambertSeries
 public import LeanPool.NumberTheoryToolkit.LegendreSymbolThree
 public import LeanPool.NumberTheoryToolkit.MinpolyTwoCos
 public import LeanPool.NumberTheoryToolkit.OddReciprocalPowers
@@ -162,4 +164,15 @@ public theorem problem_areOppositeBorels_of_cyclicTorus_le_iff_prime.{u_1} :
                     Matrix.GeneralLinearGroup.coordinateFlag π k)
                   (Matrix.GeneralLinearGroup.flagStabilizer V)) ↔
           n.Prime) :=
+  sorry
+
+public theorem problem_forall_exists_ne_zero_sum_mul_sq_eq_zero_iff.{u_1} :
+    ∀ {F : Type u_1} [Field F] [Fintype F],
+      (∀ a b c : F, a ≠ 0 → b ≠ 0 → c ≠ 0 →
+        ∃ x y z : F, x ≠ 0 ∧ y ≠ 0 ∧ z ≠ 0 ∧ a * x ^ 2 + b * y ^ 2 + c * z ^ 2 = 0) ↔
+      Fintype.card F ≠ 2 ∧ Fintype.card F ≠ 3 ∧ Fintype.card F ≠ 5 :=
+  sorry
+
+public theorem problem_irrational_tsum_one_div_pow_sub_one :
+    ∀ {q : ℕ}, 2 ≤ q → Irrational (∑' k : ℕ, 1 / ((q : ℝ) ^ (k + 1) - 1)) :=
   sorry

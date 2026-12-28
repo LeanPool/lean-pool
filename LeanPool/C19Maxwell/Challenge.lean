@@ -8,6 +8,7 @@ module
 public import LeanPool.C19Maxwell.Maxwell
 public import LeanPool.C19Maxwell.Radiation
 public import LeanPool.C19Maxwell.Balance
+public import LeanPool.C19Maxwell.BalancePackage
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -61,4 +62,19 @@ public theorem problem_gap :
       Tendsto (fun e => diagnostic (joined e) n i / e ^ 2 -
         (optical 0 + optical ![-Real.pi / 2, -Real.pi / 2, 0]))
         (𝓝[≠] 0) (𝓝 (51984 / 25)) :=
+  sorry
+
+public theorem problem_prepared_balance_polarization :
+    ∀ {d : LeanEinstein.Wave.V} (f : Frame d) {r : ℝ} (_hr : 0 < r)
+      (a b : ℝ) (_ha : 0 < a) (bound : a ^ 2 + b ^ 2 ≤ 361),
+    let m := polarized f r a b bound
+    Radiation m ∧
+      (∀ θ, 0 ≤ energy m θ ∧
+        energy m θ ^ 2 = 12 * inner3 (momentum m θ) (momentum m θ)) ∧
+      (∀ θ, poynting m θ = scale (Real.sqrt 12 * energy m θ) d) ∧
+      (∀ θ i, inner3 d (stressFlux m i θ) = energy m θ * d i) ∧
+      (∀ θ,
+        inner3 f.x (electric m θ) * inner3 f.y (electric m (θ + Real.pi / 2)) -
+          inner3 f.y (electric m θ) * inner3 f.x (electric m (θ + Real.pi / 2)) =
+            freq (scale r d) ^ 2 * a * b) :=
   sorry

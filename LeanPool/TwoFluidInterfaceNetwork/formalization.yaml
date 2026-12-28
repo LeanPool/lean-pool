@@ -1,0 +1,189 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Two-fluid interface network: opposing fluxes, equilibrium sigma"
+  description: >-
+    In the strictly closing two-interface model the rear interface is faster. The natural
+    ceiling of the rational crossing time is the first nonpositive sampled gap. An exact
+    meeting occurs when that time equals a sampled tick. Width spreads freely until contact.
+    Compression also acts on updates that start at a nonpositive gap. For positive initial
+    width, nonnegative spreading and 0 < c ≤ 1, the first deficit relative to free spreading
+    occurs one tick after first sampled contact. The model uses the affine interface
+    trajectories and BounceInterface’s reflection and energy laws as background.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: TwoFluidInterfaceNetwork original Lean development
+    authors:
+    - Joe Bolle
+    - Kai
+    id: https://github.com/malahydeal/lean-pool/tree/41785ba433602b27fe04d8a2695ab233e7242b19/LeanPool/TwoFluidInterfaceNetwork
+    type: original-proof
+    relationship: other
+    license: Apache-2.0
+    note: Joe Bolle led, designed, and reviewed the original formalization. Kai wrote the Lean proofs
+      and ported the project. The contact-triggered width model is a Lean Pool follow-up.
+  - title: BounceInterface pressure and flow matching
+    authors:
+    - Joseph Bolle
+    id: https://github.com/LeanPool/lean-pool/blob/83d0c930b1c0be6f17392f1865e03ac0c7629adc/LeanPool/BounceInterface/Interface.lean
+    type: formalization
+    relationship: other
+    license: Apache-2.0
+    note: The follow-up imports reflection, impedance-ratio inversion, and conservation of energy
+      from the existing matching law.
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+
+classification:
+  msc2020: ["85A05", "37N10"]
+
+status:
+  scope: >-
+    The single-switch model assumes prescribed opposing fluxes, densities, spreading, and
+    compression. Compression acts on an update only when the sampled gap at its start is
+    nonpositive. The sampled ceiling, width closed form and deficit criterion use strictly
+    closing velocities. Physical admissibility of this model remains open. The nonnegative width
+    theorem uses nonnegative spreading and initial width and compression in [0, 1].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.interface_velocity_law"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.reflection_readout_and_inversion"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.width_step_deviation"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.width_closed_form"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.position_evolution_closed_form"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.gap_evolution_closed_form"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.width_equilibrium_attainment"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.width_finite_arrival_characterization"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.driven_attainment"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.position_target_attainment"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.compression_regimes"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.gap_collision_regimes"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.sigma_identification_and_obstruction"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.falsification_kill_criteria"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.capstone_two_fluid_interface_network"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.gap_nonpos_iff_firstContact_le"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Contact.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.gap_eq_zero_iff_crossing_time"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Contact.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.contactWidth_closed_form"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Contact.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.contactWidth_nonneg"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Contact.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.TwoFluidInterfaceNetwork.contactWidth_lt_free_spreading_iff"
+      file: "LeanPool/TwoFluidInterfaceNetwork/Contact.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Interface velocity is
+    flux difference over total sector density, width step
+    is spreading against compression, reflection is the
+    impedance contrast fraction. The coupled interface
+    network dynamics is the candidate model being tested,
+    not established physics. Exact rational arithmetic;
+    no square root.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.TwoFluidInterfaceNetwork rather than a
+    namespace. Submission differs from Challenge only in
+    proof terms. Imports lists entry, core, and Submission,
+    excluding Challenge. Branch
+    malahydeal/two-fluid-interface-network.

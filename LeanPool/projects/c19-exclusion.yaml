@@ -15,9 +15,9 @@ source:
   title: LeanBellDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanBellDerivation/tree/4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed
+  url: https://github.com/gpartin/LeanBellDerivation/tree/0606079da15cc55592ba8c1b716698874ca17c94
   github_repo: gpartin/LeanBellDerivation
-  commit: 4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed
+  commit: 0606079da15cc55592ba8c1b716698874ca17c94
 license: MIT
 status: verified
 provenance: AI

@@ -35,11 +35,11 @@ theorem brokenLine_isLocalMin {f h g : ℝ} (hf : 0 < f) (hh : 0 < h) (hg : 0 < 
   have hm : (1 / 2 : ℝ) ∈ Icc (0 : ℝ) 1 := by constructor <;> norm_num
   obtain ⟨h1, h2⟩ := hδ _ hm
   have ey : (brokenLine g hf hh).y (1 / 2) = g := by
-    dsimp only [brokenLine]
+    dsimp only [brokenLine, brokenLineY]
     rw [glue_right (by norm_num), glue_left (by norm_num)]
     ring
   have ex : (brokenLine g hf hh).x (1 / 2) = 0 := by
-    dsimp only [brokenLine]
+    dsimp only [brokenLine, brokenLineX]
     rw [glue_right (by norm_num), glue_left (by norm_num)]
   rw [ey] at h1
   rw [ex, sub_zero] at h2
@@ -150,7 +150,7 @@ theorem upperParabola_not_isLocalMin {f h g R : ℝ} (hf : 0 < f) (hh : 0 < h) (
   · rw [H.action, ← hsum] at hle
     linarith [arcAction_lt hd0 H.s₁]
   · refine ⟨by simpa [TwoArcs.path] using hε, ?_⟩
-    dsimp only [TwoArcs.path]
+    dsimp only [TwoArcs.path, joinedArcs]
     rcases lt_or_ge t T with hlt | hlt
     · rw [glue_left hlt]
       have hτ0 : 0 ≤ t / T := div_nonneg ht.1 hT0.le
@@ -292,7 +292,7 @@ theorem tangentParabola_not_isLocalMin {f h g : ℝ} (hf : 0 < f) (hh : 0 < h) (
   · rw [H.action] at hle
     exact absurd hle (not_le.2 (arcAction_add_lt hf hh hT0 hT1 hρ0 hρ))
   · refine ⟨by simpa [TwoArcs.path] using hε, ?_⟩
-    dsimp only [TwoArcs.path]
+    dsimp only [TwoArcs.path, joinedArcs]
     rw [sub_zero t, sub_zero (1 : ℝ), div_one]
     rw [abs_of_pos h1T] at hBT
     have hfh : 0 < (f + h) * (1 - T) := by positivity

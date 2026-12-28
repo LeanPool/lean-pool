@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Every direction graph is a CI-graph with respect to T ⋊ Z
+  description: For every finite field F and every set D of projective directions, the graph on
+    F² defined by the directions D is a CI-graph for translations and nonzero scalar multiplications.
+    Its proof develops finite-field direction theorems, prime-subfield affineness and Sylow rigidity.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+  responsible_maintainers:
+  - Linh V. H. Le
+classification:
+  arxiv:
+  - math.CO
+  - math.GR
+  - cs.CC
+  msc2020:
+  - 05C25
+  - 05C60
+  - 20B25
+sources:
+- title: Every direction graph is a CI-graph with respect to T ⋊ Z
+  authors:
+  - Linh V. H. Le
+  id: url:https://github.com/linh-math-proofs/muzychuk-ponomarenko-yip-2612-04430-sec1
+  type: original-proof
+  location: https://github.com/linh-math-proofs/muzychuk-ponomarenko-yip-2612-04430-sec1/blob/4c7eca7180b5bdc4a9842c22a756a2662cc860bb/NOTE.pdf
+  relationship: other
+  note: Accompanying self-contained mathematical note NOTE.pdf at repository root.
+  license: Apache-2.0
+- title: On isomorphism testing of strongly regular direction graphs
+  authors:
+  - Mikhael Muzychuk
+  - Ilia Ponomarenko
+  - Chi Hoi Yip
+  id: arxiv:2612.04430
+  type: paper
+  location: https://arxiv.org/abs/2612.04430v1
+  relationship: background
+  note: Section 1 (before Theorem 1.3) asks whether every direction graph X(F, D) over a finite
+    field F is a CI-graph with respect to G = T ⋊ Z. Answered in the affirmative for every finite
+    field F and every D ⊆ PG(1, F).
+  license: unknown
+related_formalizations:
+- id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/NumberTheory/PrimitivePrimeDivisors/Zsigmondy.lean
+  relationship: builds-on
+  note: The port uses Tau Ceti’s Bang–Zsigmondy theorem for primitive prime divisors.
+    The base-one definitions and order lemmas connect it to the Sylow argument.
+status:
+  scope: The import proves Theorem 1.1 of the source note. Corollary 1.2, which gives an algorithm
+    and its running-time bound, appears in the note as an informal result.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - propext
+  - Quot.sound
+  main_results:
+  - declaration: MPY2612Sec1.everyDirectionGraphIsCI
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 4 Neon
+    - Gemini 4 Carbon
+    framework: AI-assisted theorem proving and Lean 4 formalization
+    tool_setup: AI-assisted proof search, computational verification, and Lean 4 formalization
+      verified with lake build, leanchecker, and Comparator.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Linux workstation
+    prompting_notes: n/a
+  spend_usd: not tracked
+  notes: AI-assisted mathematical proof search and computational verification using Gemini 4 Neon,
+    and Lean 4 formalization, review, and exposition using Gemini 4 Carbon. Independently verified
+    with lake build, leanchecker, and Comparator (--paranoid) using only standard Lean axioms.
+    The tool and checker descriptions refer to the upstream formalization.
+fidelity:
+  divergences: The import proves Theorem 1.1 of the source note. Corollary 1.2, which gives an
+    algorithm and its running-time bound, appears in the note as an informal result.
+review:
+  status: self-assessed
+  reviewers:
+  - Linh V. H. Le
+  notes: Audited against the source problem statement and checked by Comparator. The review record
+    refers to the upstream formalization.
+alignment:
+  namespace: MPY2612Sec1
+  statements:
+  - source: Linh V. H. Le, NOTE.pdf at 4c7eca7180b5bdc4a9842c22a756a2662cc860bb, Theorem 1.1.
+      The question is posed in arXiv:2612.04430v1, Section 1, before Theorem 1.3.
+    lean: MPY2612Sec1.everyDirectionGraphIsCI
+    module: LeanPool.DirectionGraphCI.Main
+    status: proved
+acknowledgements: Built on Lean 4, Mathlib, and Tau Ceti.

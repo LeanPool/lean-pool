@@ -73,11 +73,12 @@ public import LeanPool.LatticeDiracDerivation.Gauge.Source
 public import LeanPool.LatticeDiracDerivation.Gauge.Split
 public import LeanPool.LatticeDiracDerivation.Gauge.SquareEnergy
 public import LeanPool.LatticeDiracDerivation.Gauge.TimeCharge
+public import LeanPool.LatticeDiracDerivation.Gauge.OperationalCharge
 
 /-!
 # Phase symmetry and source obstructions on the C19 lattice
 
-Source: url:https://github.com/gpartin/LeanGaugeDerivation/tree/f6de20bd2b62e6c4960f279b0f2e3745242ec32e
+Source: url:https://github.com/gpartin/LeanGaugeDerivation/tree/d4588bbd5d59dfad40c7aecd80d2cc08ba37213f
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanGauge.no_section`, `LeanGauge.curved_square`, `LeanGauge.native_overlap`,

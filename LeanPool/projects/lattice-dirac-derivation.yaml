@@ -27,9 +27,9 @@ source:
   title: LeanDiracDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanDiracDerivation/tree/3dea633b9ffa47e35a7635211b951ea493977ada
+  url: https://github.com/gpartin/LeanDiracDerivation/tree/50fb939b16d7092fdbeb38a9e9671ecf05ca2ff2
   github_repo: gpartin/LeanDiracDerivation
-  commit: 3dea633b9ffa47e35a7635211b951ea493977ada
+  commit: 50fb939b16d7092fdbeb38a9e9671ecf05ca2ff2
 license: MIT
 status: verified
 provenance: mix
@@ -42,8 +42,6 @@ provenance_evidence: G. D. Partin directed the mathematical development and revi
 main_declarations:
 - LeanDirac.complete_dirac_derivation
 - LeanDirac.substrate_action_mode_to_free_dirac
-- LeanDirac.substrate_action
-- LeanDirac.substrate_action_variation
 - LeanDirac.substrate_transverse_action_compatibility
 - LeanDirac.periodic_modal_action_hessian
 - LeanDirac.cubical_vector_bivector_isometry
@@ -82,6 +80,9 @@ main_declarations:
 - LeanGauge.Matter.neutral_mismatch
 - LeanGauge.Matter.mismatch_exists
 - LeanGauge.Matter.paired_obstruction
+- LeanGauge.Matter.regional_balance
+- LeanGauge.Matter.closed_detector_balance
+- LeanGauge.Matter.zero_readout_has_zero_boundary
 - LeanMetric.LocalTensor.opticalMetric
 - LeanMetric.LocalTensor.rotatingBackground
 - LeanMetric.LocalTensor.realized
@@ -89,6 +90,10 @@ main_declarations:
 - LeanMetric.LocalTensor.vacuumLimit
 - LeanDirac.positive_packet_convergence
 - LeanMetric.Timing.c19_radar
+- LeanMetric.operational_metric_tensor_eq
+- LeanMetric.operational_metric_signature
+- LeanMetric.Echo.clock_return
+- LeanMetric.Echo.twoLegs
 main_results:
 - declaration: LeanDirac.complete_dirac_derivation
   informal: Packages the production chain from the substrate action and its derived first variation
@@ -98,12 +103,6 @@ main_results:
     half, identifies the native tangent generator and bounds the finite C19 spatial remainder by 40
     times the fourth power of the radius. The continuum generator’s readout gives a vanishing covariant
     free Dirac residual.
-- declaration: LeanDirac.substrate_action
-  informal: Certifies chi0 = 19, kappa = 19, equal relative kinetic weight B = 1, the normalized sixth-power-plus-chi-spring
-    C19 action, and nonnegativity of its Hamiltonian.
-- declaration: LeanDirac.substrate_action_variation
-  informal: Derives directional first variations for every local, area, and chi-spring potential contribution
-    used by the substrate action.
 - declaration: LeanDirac.substrate_transverse_action_compatibility
   informal: Proves that the substrate action and first variation restrict exactly to the audited equal-metric
     tangent on the selected uniform-vacuum transverse family and finite-periodic tangent quotient;
@@ -213,6 +212,16 @@ main_results:
 - declaration: LeanGauge.Matter.paired_obstruction
   informal: Matching the face and phase currents at the same nonzero scale on a state and its conjugate
     forces zero response.
+- declaration: LeanGauge.Matter.regional_balance
+  informal: >-
+    On a native centered update with nonzero time step h, the phase-charge increment in a finite
+    region equals -h times the sum of its outward boundary flux.
+- declaration: LeanGauge.Matter.closed_detector_balance
+  informal: >-
+    Exposes the existing whole-site phase-charge conservation law. On a native update with nonzero
+    time step, the sum over the entire finite site type is preserved.
+- declaration: LeanGauge.Matter.zero_readout_has_zero_boundary
+  informal: Uses the finite-sum identity to show the regional outward flux is zero when every summand is zero.
 - declaration: LeanMetric.LocalTensor.opticalMetric
   informal: For aligned nonzero amplitudes r and p, the transverse action polynomial has roots 0 <
     l < 1 < f. With x = r²/361, the prescribed radius clock and isotropic outer cone determine the
@@ -245,6 +254,25 @@ main_results:
     squared ratio of the clock-calibrated radar range to the baseline tends to the
     spatial coefficient; the unsquared nonnegative ratio tends to its square root.
     Source: [pinned optical Metric radar theorem](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/LeanMetric/Synchronization.lean#L96).
+- declaration: LeanMetric.operational_metric_tensor_eq
+  informal: >-
+    With positive clock and outer-cone coefficients, identifies a supplied symmetric tensor already
+    fitted to those coefficients with the existing optical metric formula.
+- declaration: LeanMetric.operational_metric_signature
+  informal: >-
+    The fitted tensor with positive clock and outer-cone coefficients has Lorentzian signature,
+    with a negative time diagonal and positive spatial diagonals. The optical dual is a two-sided inverse.
+- declaration: LeanMetric.Echo.clock_return
+  informal: >-
+    In the prepared rotating history with both loads admissible and nonzero p and h, the material
+    clock reads |r| / 19 at every site on the launch-to-front interval and at the launch site on the
+    front-to-return interval. This readout also holds at zero launch amplitude z.
+- declaration: LeanMetric.Echo.twoLegs
+  informal: >-
+    Two native updates in the prepared history with both loads admissible, a distinct neighbor, and
+    nonzero r, p, h, and launch amplitude z give a nonzero arrival at the neighbor and a nonzero
+    return contribution at the launch site after removing the known two-layer memory. The material
+    clock reads |r| / 19 on the arrival interval at the neighbor and the return interval at launch.
 tags:
 - mathematical-physics
 - dirac-operator

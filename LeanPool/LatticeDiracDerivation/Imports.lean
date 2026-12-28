@@ -92,6 +92,7 @@ public import LeanPool.LatticeDiracDerivation.Gauge.NativeOverlap
 public import LeanPool.LatticeDiracDerivation.Gauge.Noether
 public import LeanPool.LatticeDiracDerivation.Gauge.Nontrivial
 public import LeanPool.LatticeDiracDerivation.Gauge.Obstruction
+public import LeanPool.LatticeDiracDerivation.Gauge.OperationalCharge
 public import LeanPool.LatticeDiracDerivation.Gauge.Projected
 public import LeanPool.LatticeDiracDerivation.Gauge.SmoothLimit
 public import LeanPool.LatticeDiracDerivation.Gauge.Source
@@ -126,6 +127,7 @@ public import LeanPool.LatticeDiracDerivation.Metric.LocalTensor
 public import LeanPool.LatticeDiracDerivation.Metric.MassSplit
 public import LeanPool.LatticeDiracDerivation.Metric.MaterialClock
 public import LeanPool.LatticeDiracDerivation.Metric.Occupied
+public import LeanPool.LatticeDiracDerivation.Metric.OperationalBridge
 public import LeanPool.LatticeDiracDerivation.Metric.Optical
 public import LeanPool.LatticeDiracDerivation.Metric.OpticalBridge
 public import LeanPool.LatticeDiracDerivation.Metric.OpticalMetric

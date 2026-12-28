@@ -228,9 +228,9 @@ lemma Hyperplane_affineClosed (Hi_ : Halfspace E) :
 
 omit [CompleteSpace E] in
 lemma Halfspace.val_raw (p : Subspace ℝ E) (H_' : Halfspace p) :
-  ∃ H_ : Halfspace E,
-    ((∀ (x : { x // x ∈ p }), H_.f.val x = H_'.f.val x) ∧
-      ‖H_.f.val‖ = ‖H_'.f.val‖) ∧ H_.α = H_'.α := by
+  ∃ H_ : Halfspace E, ((∀ (x : { x // x ∈ p }), H_.f.val x = H_'.f.val x) ∧
+      ‖H_.f.val‖ = ‖H_'.f.val‖) ∧
+    H_.α = H_'.α := by
   rcases H_' with ⟨ ⟨ f, hf ⟩, C ⟩
   choose g hg using exists_extension_norm_eq p f
   exact ⟨ ⟨ ⟨ g, hg.2 ▸ hf ⟩, C ⟩, hg, rfl ⟩

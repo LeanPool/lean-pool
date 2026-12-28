@@ -22,11 +22,11 @@ classification:
   - 35L05
 sources:
 - title: C19 Maxwell waves, summable packets and local balance laws
-  id: https://github.com/gpartin/LeanMaxwellDerivation/tree/880d86a25bf6af6e7746e4ba72f451f371d12b4a
+  id: https://github.com/gpartin/LeanMaxwellDerivation/tree/d955239735a9494d67046ad61108f6151825b402
   relationship: other
   note: Source snapshot for this extension. Earlier ports retain their own provenance.
 - title: LeanMaxwellDerivation
-  id: https://github.com/gpartin/LeanMaxwellDerivation/tree/8ba1c40fa36fa88d01a8c658680f2f33d920c64f
+  id: https://github.com/gpartin/LeanMaxwellDerivation/tree/d955239735a9494d67046ad61108f6151825b402
   relationship: other
   note: Primary upstream project. The reviewed Lean Pool port has its own history.
 related_formalizations:
@@ -49,6 +49,10 @@ status:
   - declaration: LeanEinstein.Wave.energy_limit
   - declaration: MaxwellPackets.Series.compatible
   - declaration: MaxwellPackets.Balance.gap
+  - declaration: LeanEinstein.Wave.prepared_balance_polarization
+    informal: >-
+      A compatibility interface bundles the existing radiation, energy-momentum, stress-traction,
+      and polarization-handedness results for the same prepared transverse carrier.
 automation:
   methods:
   - method: other

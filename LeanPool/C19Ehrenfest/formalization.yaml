@@ -1,0 +1,35 @@
+version: v0.4
+project:
+  name: Free-packet Ehrenfest dynamics on the C19 lattice
+  description: For continuous transverse packet spectra on the infinite C19 lattice,
+    the native centered update gives exact affine centroid motion and conserved bond
+    momentum under strict full-torus step stability. The position law requires a
+    continuous derivative along the selected coordinate. An explicit band-and-step
+    error bound quantifies the long-wave Ehrenfest limit.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81Q05
+  - 39A14
+sources:
+- title: LeanEhrenfestDerivation
+  id: https://github.com/gpartin/LeanEhrenfestDerivation/tree/8b64ef6d1ae76ebd04482969c3f6ae8ee760d26b
+  relationship: other
+  note: Upstream Lean formalization.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: EhrenfestChallenge.lattice_motion
+  - declaration: EhrenfestChallenge.lattice_momentum_conserved
+  - declaration: EhrenfestChallenge.continuum_displacement_bound
+automation:
+  methods:
+  - method: other
+    notes: G. D. Partin directed the project. AI assistants wrote the Lean proofs
+      and local port.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

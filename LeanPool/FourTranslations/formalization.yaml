@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Four translations between regular polygons
+  description: Among pairs of regular polygons with different side counts and the same positive area,
+    only the square and the regular hexagon admit a dissection using at most four distinct translation
+    vectors. Four is the minimum for that pair. Polygons may be positioned independently, and pieces
+    may be disconnected finite unions of closed triangles with disjoint interiors between pieces. The
+    lower bound uses directional boundary invariants and cyclotomic embeddings. The construction uses
+    exact coordinates verified in the Lean kernel.
+  authors:
+  - k.a.256
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52B45
+  - 52C20
+sources:
+- title: Four translations between regular polygons
+  id: https://github.com/kanicoro0/regular-polygon-four-translations/blob/78c2bb806cd3a7f0906d1ee198c0c29d89ad4eb8/paper/four-translations.pdf
+  relationship: formalizes
+  note: Version 1.0.0, December 2026.
+  type: paper
+related_formalizations:
+- name: kanicoro0/regular-polygon-four-translations
+  id: https://github.com/kanicoro0/regular-polygon-four-translations/tree/78c2bb806cd3a7f0906d1ee198c0c29d89ad4eb8
+  relationship: adapts
+  note: 'Source revision recorded on import: 78c2bb806cd3a7f0906d1ee198c0c29d89ad4eb8.'
+- name: A four-piece lower bound for dissections between noncongruent regular polygons
+  id: https://github.com/kanicoro0/regular-polygon-dissection/tree/757b4a18eea87584707afe09edc34cd3d36325cd
+  relationship: adapts
+  note: Source for the cyclotomic sign argument adapted in six modules, as listed in the upstream NOTICE.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FourTranslations.Article.classification
+  - declaration: FourTranslations.Article.minimum
+automation:
+  methods:
+  - method: agent
+    tool_setup: AI systems wrote most of the formalization under the direction of k.a.256.
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: machine-checked
+  notes: The upstream verification is recorded in the source repository.
+prover:
+  name: Lean
+  version: v4.36.0
+dependencies:
+- name: mathlib
+  version: v4.36.0

@@ -11,7 +11,7 @@ public import LeanPool.C19Heisenberg.Spin
 /-!
 # Sharp long-wave uncertainty on the C19 lattice
 
-Source: url:https://github.com/gpartin/leanheisenbergderivation/tree/2a47943df4a08d96b7f576be3936fb00bf2bd116
+Source: url:https://github.com/gpartin/leanheisenbergderivation/tree/9bdcee18bf3d11e533caaf3e474da397fd340e1f
 Authors: G. D. Partin
 Status: verified
 Main declarations: `C19Heisenberg.unique_gain`, `C19Heisenberg.four_component`,

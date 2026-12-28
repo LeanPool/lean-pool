@@ -5,8 +5,12 @@ Authors: Lean Pool contributors
 -/
 module
 
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.BesselGeneratingFunction
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.ContDiffIsMeagreImage
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.DetPascalMatrix
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.EulerCosineProduct
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.EulerPartitionCounts
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.EulerSoundEquation
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.FugledeKadisonDetCommutative
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.GramCorrection
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MonoidRightZero
@@ -129,3 +133,67 @@ public theorem problem_forall_supPrime_iff_inf_sup_le.{u_1} :
     ∀ {α : Type u_1} [Lattice α] [OrderBot α] [WellFoundedLT α],
       (∀ x : α, SupIrred x → SupPrime x) ↔ ∀ x y z : α, x ⊓ (y ⊔ z) ≤ x ⊓ y ⊔ x ⊓ z :=
   _root_.forall_supPrime_iff_inf_sup_le
+
+public theorem problem_tendsto_euler_cos_prod :
+    ∀ z : ℂ, Filter.Tendsto
+      (fun n : ℕ ↦ ∏ j ∈ Finset.range n, (1 - z ^ 2 / (2 * (j : ℂ) + 1) ^ 2)) Filter.atTop
+      (nhds (Complex.cos (Real.pi * z / 2))) :=
+  _root_.Complex.tendsto_euler_cos_prod
+
+public theorem problem_integral_cosh_sub_one_div_mul_sinh :
+    ∀ {a b : ℝ}, |a| < b →
+      MeasureTheory.IntegrableOn
+          (fun t ↦ (Real.cosh (a * t) - 1) / (t * Real.sinh (b * t))) (Set.Ioi 0) ∧
+        ∫ t in Set.Ioi (0 : ℝ), (Real.cosh (a * t) - 1) / (t * Real.sinh (b * t)) =
+          -Real.log (Real.cos (Real.pi * a / (2 * b))) :=
+  _root_.Real.integral_cosh_sub_one_div_mul_sinh
+
+public theorem problem_integral_cosh_sub_one_div_mul_exp_sub_one :
+    ∀ {a b : ℝ}, |a| < b →
+      MeasureTheory.IntegrableOn
+          (fun t ↦ (Real.cosh (a * t) - 1) / (t * (Real.exp (b * t) - 1))) (Set.Ioi 0) ∧
+        ∫ t in Set.Ioi (0 : ℝ), (Real.cosh (a * t) - 1) / (t * (Real.exp (b * t) - 1)) =
+          -Real.log (Real.sinc (Real.pi * a / b)) / 2 :=
+  _root_.Real.integral_cosh_sub_one_div_mul_exp_sub_one
+
+public theorem problem_hasSum_besselJ_mul_zpow :
+    ∀ (x : ℂ) {z : ℂ}, z ≠ 0 →
+      HasSum (fun n : ℤ => Complex.besselJ n x * z ^ n) (Complex.exp (x / 2 * (z - z⁻¹))) :=
+  _root_.Complex.hasSum_besselJ_mul_zpow
+
+public theorem problem_besselJ_succ_pos_lt :
+    ∀ {x : ℝ}, 0 < x → ∀ {n : ℕ}, x ≤ n + 1 →
+      0 < (Complex.besselJ (n + 1 : ℕ) x).re ∧
+        (Complex.besselJ (n + 1 : ℕ) x).re < (Complex.besselJ n x).re :=
+  _root_.Complex.besselJ_succ_pos_lt
+
+public theorem problem_firstRoot_mem_Ioo :
+    ∀ {L : ℕ}, 10 ≤ L →
+      IsLeast (EulerSound.soundRoots L) (EulerSound.firstRoot L) ∧
+        1 - 3 / (2 * L) < EulerSound.firstRoot L ∧ EulerSound.firstRoot L < 1 :=
+  _root_.EulerSound.firstRoot_mem_Ioo
+
+public theorem problem_tendsto_firstRoot :
+    Filter.Tendsto EulerSound.firstRoot Filter.atTop (nhds 1) :=
+  _root_.EulerSound.tendsto_firstRoot
+
+public theorem problem_card_filter_card_parts_eq_and_nodup :
+    ∀ (n m : ℕ),
+      Finset.card {p : n.Partition | Multiset.card p.parts = m ∧ p.parts.Nodup} =
+        if m * (m + 1) / 2 ≤ n then
+          Finset.card (Nat.Partition.restricted (n - m * (m + 1) / 2) (· ≤ m))
+        else 0 :=
+  _root_.Nat.Partition.card_filter_card_parts_eq_and_nodup
+
+public theorem problem_card_binaryPartitions_two_mul_add_two :
+    ∀ (n : ℕ),
+      Finset.card (Nat.Partition.binaryPartitions (2 * n + 2)) =
+        Finset.card (Nat.Partition.binaryPartitions (2 * n + 1)) +
+          Finset.card (Nat.Partition.binaryPartitions (n + 1)) :=
+  _root_.Nat.Partition.card_binaryPartitions_two_mul_add_two
+
+public theorem problem_prod_range_one_sub_pow_two_pow.{u_1} :
+    ∀ {R : Type u_1} [CommRing R] (K : ℕ) (x : R),
+      ∏ k ∈ Finset.range K, (1 - x ^ 2 ^ k) =
+        ∑ m ∈ Finset.range (2 ^ K), (-1) ^ (Nat.digits 2 m).sum * x ^ m :=
+  _root_.Finset.prod_range_one_sub_pow_two_pow

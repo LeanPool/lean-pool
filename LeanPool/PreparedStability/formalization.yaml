@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Prepared-background stability of the C19 compensated sector"
+  description: >-
+    Exact rational formalization of compensated C19 density stability: splitting identity and boundary, finite-chain minimizers, interface ramps, transfer dynamics, Hessian thresholds, phase-separation critical coupling, and common-frequency obstruction.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests: Support Record 2026-12-26"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.25661461"
+    type: "paper"
+    relationship: "background"
+    license: "CC-BY-4.0"
+    note: >-
+      Context for the reduced model and prepared-background assumption.
+
+  - title: "C19Core on-site substrate potential"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/gpartin/C19Core/blob/08d4e14fc0b26857a08f631224cb58794a5abeae/C19Core/Action.lean#L35-L45"
+    type: "repository"
+    relationship: "background"
+    note: >-
+      The on-site rational potential specializes the published C19 potential
+      to chi0 = 19 and fixes the total density at S0.
+
+  - title: "DensityGradient compensated potential and splitting"
+    id: "https://github.com/LeanPool/lean-pool/blob/f717ebbe69276d699750e652fbe1a0227409b696/LeanPool/DensityGradient/Stability.lean"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      The landed project studies the same potential and splitting boundary.
+      PreparedStability studies finite-chain minimizers, interface ramps,
+      transfer dissipation, and Hessian bounds. DensityGradient's
+      coupled split energy has the same bond cost at coupling = kappa / 2.
+
+classification:
+  msc2020: ["81Q05", "35P25"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Reduced compensated model only; full C19 dynamical stability, prepared-background existence, and measured tie are not claimed. Approximate roots are gate numerics, not Lean claims.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.PreparedStability.splitting_identity"
+      file: "LeanPool/PreparedStability/Potential.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.compFpp_pos_low"
+      file: "LeanPool/PreparedStability/Potential.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.splitting_stable"
+      file: "LeanPool/PreparedStability/Potential.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.two_boundaries"
+      file: "LeanPool/PreparedStability/Potential.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.stabConstant_minimizer"
+      file: "LeanPool/PreparedStability/Chain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.stabRamp_coupling"
+      file: "LeanPool/PreparedStability/Interface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.stabSmoothing_threshold_iff"
+      file: "LeanPool/PreparedStability/Interface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.transfer_dissipates_t_mem"
+      file: "LeanPool/PreparedStability/Dynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.relaxIter_energy_sandwich"
+      file: "LeanPool/PreparedStability/Dynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.twoSiteQ_psd_iff"
+      file: "LeanPool/PreparedStability/Hessian.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.chainQ_le_gershgorin"
+      file: "LeanPool/PreparedStability/Hessian.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.coupledDelta_neg_iff"
+      file: "LeanPool/PreparedStability/PhaseSeparation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.two_phase_184_beats_uniform"
+      file: "LeanPool/PreparedStability/PhaseSeparation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.freqMismatch_690_bounds"
+      file: "LeanPool/PreparedStability/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.freqMismatch_691_bounds"
+      file: "LeanPool/PreparedStability/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) assisted with the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    The sufficient rational splitting-stability ranges are y ≤ 177 or y ≥ 545.
+    The curvature is negative on [178, 544]. Compensation y ≤ S0 is a separate
+    condition. Finite-chain minimization assumes a supporting line, zero
+    total deviation, and nonnegative coupling. Each bond
+    costs (kappa/2) times the squared adjacent difference, so a split pair pays
+    2 kappa d² and the 177/545 split beats uniform for kappa ≤ 1/5.
+    The rational root bracket (690, 691) and uniqueness concern the aligned ansatz.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge restates all fifteen card theorems. Submission differs only
+    in proof terms and each proof refers to the corresponding theorem.

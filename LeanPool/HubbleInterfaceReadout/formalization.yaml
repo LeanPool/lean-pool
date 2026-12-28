@@ -1,0 +1,246 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Hubble interface readout: inverse-distance discrepancy and recovery of rate and offset"
+  description: >-
+    Exact rational candidate formalization. Declared expansion
+    rate, distances, interface offset speed, gain, tolerance,
+    coupling, and sigma; no added numbers. Known Hubble relation
+    recession speed equals rate times distance; candidate offset
+    makes apparent rate rate plus offset over distance, so
+    discrepancy falls in exact inverse proportion to distance,
+    two distinct distances identify rate and offset uniquely, a
+    third readout must satisfy an exact consistency condition.
+    Relaxation evolution closed forms, tolerance attainment,
+    finite-arrival obstruction, gain regimes, channel
+    discrimination, sigma recovery, obstructions, kill criteria.
+    Interval-valued readouts: sharp attained rate and offset
+    bounds with exact widths, strict positive or negative offset from disjoint bands, third-distance prediction intervals with
+    overlap exactly feasibility, separation-governed
+    uncertainty unbounded for close readouts of positive total width. The timed
+    interval analysis gives exact feasibility and a singleton test for the initial
+    offset using measurements at potentially different times, with known gain and
+    bounds on the common rate and initial offset.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: HubbleInterfaceReadout original Lean development
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/ad780d50e6772c11162d8048c9e1354bbecccf8f/LeanPool/HubbleInterfaceReadout"
+    type: original-proof
+    relationship: other
+    license: Apache-2.0
+    note: >-
+      Joe Bolle led, designed, and reviewed the original model. Kai wrote most of the
+      Lean proofs and ported the project. The timed interval analysis is a Lean Pool follow-up.
+  - title: ScaleBridge two-front and three-front affine recovery
+    authors: ["Lean Pool contributors"]
+    id: https://github.com/LeanPool/lean-pool/blob/ede55b0455a05c132cc423ba48e64d36c0958b00/LeanPool/ScaleBridge/ThreeFront.lean
+    type: formalization
+    relationship: background
+    note: The apparent-rate reconstruction specializes the affine model to inverse distance.
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "A relation between distance and radial velocity among extra-galactic nebulae"
+    authors: ["Edwin Hubble"]
+    id: "https://doi.org/10.1073/pnas.15.3.168"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Proceedings of the National Academy of Sciences 15, 168
+      (1929). Cited for the known Hubble relation only; no
+      measured value from it is used anywhere in the
+      formalization.
+  - title: "Planck 2018 results. VI. Cosmological parameters"
+    authors: ["Planck Collaboration"]
+    id: "https://doi.org/10.1051/0004-6361/201833910"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Astronomy and Astrophysics 641, A6 (2020). Cited for the
+      qualitative early-universe expansion-rate readout record
+      only; no measured value from it is used anywhere in the
+      formalization.
+  - title: "A Comprehensive Measurement of the Local Value of the Hubble Constant with 1 km/s/Mpc Uncertainty from the Hubble Space Telescope and the SH0ES Team"
+    authors: ["Adam G. Riess", "Wenlong Yuan", "Lucas M. Macri"]
+    id: "https://doi.org/10.3847/2041-8213/ac5c5b"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Astrophysical Journal Letters 934, L7 (2022). Cited for
+      the qualitative local expansion-rate readout record only;
+      no measured value from it is used anywhere in the
+      formalization.
+
+classification:
+  msc2020: ["85A05", "85A15"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Rate, distances, offset, gain, tolerance, target,
+    coupling, and sigma are declared inputs; no values are
+    assigned and no data is invented. The only known relation
+    used is recession speed equals expansion rate times distance
+    in declared units. Whether a physical interface realizes the
+    offset and its relaxation evolution remains open; a single
+    distance cannot fix the decomposition and only the
+    coupling-sigma product is seen, both proved as obstructions.
+    Interval endpoints are declared readout bounds, not measured
+    values. The static analysis concerns two fixed positive distances and a single
+    offset. The timed analysis accounts for gain and observation time in each
+    sensitivity.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.HubbleInterfaceReadout.discrepancy_inverse_distance"
+      file: "LeanPool/HubbleInterfaceReadout/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.two_distance_identification"
+      file: "LeanPool/HubbleInterfaceReadout/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.three_distance_consistency"
+      file: "LeanPool/HubbleInterfaceReadout/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.distance_tolerance_threshold"
+      file: "LeanPool/HubbleInterfaceReadout/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.evolution_closed_form"
+      file: "LeanPool/HubbleInterfaceReadout/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.evolution_distance_ratio_invariant"
+      file: "LeanPool/HubbleInterfaceReadout/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.tolerance_attainment_evolution"
+      file: "LeanPool/HubbleInterfaceReadout/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.finite_arrival_obstruction"
+      file: "LeanPool/HubbleInterfaceReadout/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.driven_offset_attainment"
+      file: "LeanPool/HubbleInterfaceReadout/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.gain_regimes"
+      file: "LeanPool/HubbleInterfaceReadout/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.channel_discrimination"
+      file: "LeanPool/HubbleInterfaceReadout/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.sigma_identification"
+      file: "LeanPool/HubbleInterfaceReadout/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.single_distance_obstruction"
+      file: "LeanPool/HubbleInterfaceReadout/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.falsification_kill_criteria"
+      file: "LeanPool/HubbleInterfaceReadout/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.capstone_hubble_interface_readout"
+      file: "LeanPool/HubbleInterfaceReadout/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+    - declaration: "LeanPool.HubbleInterfaceReadout.interval_bounds_sharp"
+      file: "LeanPool/HubbleInterfaceReadout/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.interval_sign_determination"
+      file: "LeanPool/HubbleInterfaceReadout/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.interval_third_distance_between"
+      file: "LeanPool/HubbleInterfaceReadout/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.interval_third_distance_beyond"
+      file: "LeanPool/HubbleInterfaceReadout/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.interval_separation_uncertainty"
+      file: "LeanPool/HubbleInterfaceReadout/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+    - declaration: "LeanPool.HubbleInterfaceReadout.readout_offset_interval_iff"
+      file: "LeanPool/HubbleInterfaceReadout/Observations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.readout_joint_feasibility_iff"
+      file: "LeanPool/HubbleInterfaceReadout/Observations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.HubbleInterfaceReadout.readout_offset_identifiable_iff"
+      file: "LeanPool/HubbleInterfaceReadout/Observations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT,
+    expansion-rate records cited qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Exact rational arithmetic
+    throughout with no square root or floating point. The
+    interface offset, its relaxation evolution, channel
+    coupling, and sigma factorization are the candidate model
+    being tested, not established physics.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.HubbleInterfaceReadout rather than a namespace.
+    Submission differs from Challenge only in proof terms.
+    Imports lists entry, core, and Submission, excluding
+    Challenge. Branch malahydeal/hubble-interface-readout.

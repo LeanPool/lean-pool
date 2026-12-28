@@ -1,0 +1,47 @@
+slug: log-concave-moments
+title: Sharp forward moment comparison for centered log-concave laws
+summary: >-
+  The normalized absolute moments of a centered log-concave density on the real
+  line are log-convex on the nonnegative exponents. The resulting sharp
+  comparison of positive moments has equality exactly for uniform laws on
+  centered intervals. The development proves exponential tail bounds and uses
+  localization to reduce the comparison to truncated exponential densities.
+branch: probability theory
+entry_module: LeanPool.LogConcaveMoments
+authors:
+- Yoshitsugu Kojima
+source:
+  title: Sharp forward comparison of moments for centered log-concave laws
+  authors:
+  - Yoshitsugu Kojima
+  url: https://github.com/YK-math/log-concave-moments/tree/bc9436889b1ed426db43155a9f9b91dbd92532ab
+  github_repo: YK-math/log-concave-moments
+  commit: bc9436889b1ed426db43155a9f9b91dbd92532ab
+  announcement_url: https://github.com/YK-math/log-concave-moments/commit/cb8cfbadde720c787fdec8a8a8eb51dc59104d6c
+  announcement_date: '2026-12-26'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream README and formalization metadata credit Astra 6.3 for mathematical development and Claude Opus 5.6 for Lean implementation.
+main_declarations:
+- LogConcaveMoments.logConvex_moments
+- LogConcaveMoments.forward_holder
+- LogConcaveMoments.forward_holder_rv
+main_results:
+- declaration: LogConcaveMoments.logConvex_moments
+  informal: The function s ↦ log((1 + s) E|X|^s) is convex for s ≥ 0 when X has mean zero and a log-concave density.
+  source_ref: Upstream README, Theorem 1.
+- declaration: LogConcaveMoments.forward_holder
+  informal: The ratio of the p-norm to the q-norm is at most (q+1)^(1/q)/(p+1)^(1/p) for 0 < p < q, with equality exactly for uniform densities on symmetric intervals up to null sets.
+  source_ref: Upstream README, Theorem 2.
+- declaration: LogConcaveMoments.forward_holder_rv
+  informal: The same sharp moment comparison expressed using the law of a random variable on an arbitrary probability space.
+  source_ref: Upstream README, Theorem 2, random-variable formulation.
+tags:
+- log-concavity
+- moment-inequalities
+- localization
+msc:
+- 60E15
+- 26D15
+- 52A40

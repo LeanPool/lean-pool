@@ -11,7 +11,7 @@ public import LeanPool.C19Pauli.Measured
 /-!
 # Sharp spin uncertainty for cubical Dirac packets
 
-Source: url:https://github.com/gpartin/LeanPauliDerivation/tree/4c0db710ca5829745667ab531051e2e2903c5713
+Source: url:https://github.com/gpartin/LeanPauliDerivation/tree/3ccb929513f32d5f95e7b36a1084a7e864e8f8f4
 Authors: G. D. Partin
 Status: verified
 Main declarations: `C19Pauli.optimal_factor`, `C19Pauli.corner_action`, `C19Pauli.action_gap`,

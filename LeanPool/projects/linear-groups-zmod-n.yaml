@@ -1,0 +1,89 @@
+slug: linear-groups-zmod-n
+title: The orders of GL(n, Z/N) and SL(n, Z/N) and strong approximation for SL(n, Z)
+summary: For each positive modulus N, this project computes the orders of GL(n, Z/N) and,
+  for positive n, SL(n, Z/N). The formulas are N^(n^2) prod_{p | N} prod_{i=1}^n
+  (1 - p^-i) and N^(n^2 - 1) prod_{p | N} prod_{i=2}^n (1 - p^-i), respectively.
+  The proof uses finite-ring counts along surjections that reflect units, prime-power reduction,
+  and the Chinese remainder theorem. Reduction of SL from Z to Z/N is surjective for every
+  finite index type and every natural modulus. For positive rank and modulus the kernel's
+  index equals the order of SL(n, Z/N), giving the classical N^3 prod_{p | N} (1 - p^-2)
+  formula for Mathlib's Gamma(N). For positive N, Jordan's totient counts the unimodular
+  vectors. With at least two coordinates, each such vector lifts to a column of an integral
+  special linear matrix. These results are classical.
+branch: group theory
+entry_module: LeanPool.LinearGroupsZModN
+authors:
+- Michel Hua
+source:
+  title: F. Diamond and J. Shurman, A first course in modular forms, Graduate Texts in
+    Mathematics 228, Section 1.2
+  authors:
+  - Fred Diamond
+  - Jerry Shurman
+  doi: 10.1007/978-0-387-27226-9
+  github_repo: mycaule/lean-pool
+  commit: 39ac58f9de89bcc16444abb395224049c80934bb
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.LinearGroupsZModN.card_GL_of_isLocalHom
+- LeanPool.LinearGroupsZModN.card_SL_mul_of_isLocalHom
+- LeanPool.LinearGroupsZModN.card_GL_zmod_prime_pow
+- LeanPool.LinearGroupsZModN.card_SL_zmod_prime_pow
+- LeanPool.LinearGroupsZModN.card_GL_zmod
+- LeanPool.LinearGroupsZModN.card_SL_zmod
+- LeanPool.LinearGroupsZModN.card_SL_two_zmod
+- LeanPool.LinearGroupsZModN.map_intCast_surjective
+- LeanPool.LinearGroupsZModN.index_principalCongruenceSubgroup_eq
+- LeanPool.LinearGroupsZModN.index_Gamma_eq
+- LeanPool.LinearGroupsZModN.card_isUnimodular_zmod
+- LeanPool.LinearGroupsZModN.exists_col_eq_of_isUnimodular
+main_results:
+- declaration: LeanPool.LinearGroupsZModN.card_GL_of_isLocalHom
+  informal: If R is a finite commutative ring and R -> S is a surjective ring homomorphism that
+    reflects units, with kernel K, then |GL_n(R)| = |K|^(n^2) |GL_n(S)|.
+- declaration: LeanPool.LinearGroupsZModN.card_SL_mul_of_isLocalHom
+  informal: Under the same hypotheses, for n >= 1, |SL_n(R)| |K| = |K|^(n^2) |SL_n(S)|.
+- declaration: LeanPool.LinearGroupsZModN.card_GL_zmod_prime_pow
+  informal: For a prime p and e >= 1, |GL_n(Z/p^e)| = p^((e - 1) n^2) |GL_n(F_p)|.
+- declaration: LeanPool.LinearGroupsZModN.card_SL_zmod_prime_pow
+  informal: For a prime p, e >= 1 and n >= 1, |SL_n(Z/p^e)| = p^((e - 1)(n^2 - 1)) |SL_n(F_p)|.
+- declaration: LeanPool.LinearGroupsZModN.card_GL_zmod_mul
+  informal: For coprime a and b, |GL_n(Z/ab)| = |GL_n(Z/a)| |GL_n(Z/b)|.
+- declaration: LeanPool.LinearGroupsZModN.card_SL_zmod_mul
+  informal: For coprime a and b, |SL_n(Z/ab)| = |SL_n(Z/a)| |SL_n(Z/b)|.
+- declaration: LeanPool.LinearGroupsZModN.card_GL_zmod
+  informal: For every n and every N >= 1, |GL_n(Z/N)| = N^(n^2) prod over primes p dividing N of
+    prod_{i=1}^n (1 - p^-i).
+- declaration: LeanPool.LinearGroupsZModN.card_SL_zmod
+  informal: For every n >= 1 and every N >= 1, |SL_n(Z/N)| = N^(n^2 - 1) prod over primes p
+    dividing N of prod_{i=2}^n (1 - p^-i).
+- declaration: LeanPool.LinearGroupsZModN.card_SL_two_zmod
+  informal: For every N >= 1, |SL_2(Z/N)| = N^3 prod over primes p dividing N of (1 - p^-2).
+- declaration: LeanPool.LinearGroupsZModN.map_intCast_surjective
+  informal: For every finite index type and every N, reduction modulo N from SL_n(Z) to
+    SL_n(Z/N) is surjective.
+- declaration: LeanPool.LinearGroupsZModN.index_principalCongruenceSubgroup_eq
+  informal: For n >= 1 and N >= 1, the kernel of reduction modulo N in SL_n(Z) has index
+    N^(n^2 - 1) prod over primes p dividing N of prod_{i=2}^n (1 - p^-i).
+- declaration: LeanPool.LinearGroupsZModN.index_Gamma_eq
+  informal: For N >= 1, the principal congruence subgroup Gamma(N) of SL_2(Z) has index N^3 prod
+    over primes p dividing N of (1 - p^-2).
+- declaration: LeanPool.LinearGroupsZModN.card_isUnimodular_zmod
+  informal: For N >= 1, the number of vectors of (Z/N)^n whose coordinates generate the unit
+    ideal is Jordan's totient N^n prod over primes p dividing N of (1 - p^-n).
+- declaration: LeanPool.LinearGroupsZModN.exists_col_eq_of_isUnimodular
+  informal: For N >= 1 and at least two coordinates, every unimodular vector of (Z/N)^n is the
+    reduction modulo N of a column of a matrix of SL_n(Z).
+tags:
+- linear-groups
+- congruence-subgroups
+- strong-approximation
+- finite-rings
+- jordan-totient
+msc:
+- 20G40
+- 11F06
+- 20H05
+- 11A25

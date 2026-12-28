@@ -1,0 +1,157 @@
+slug: cluster-collision-offset
+
+title: Separation and drag from samples of a cluster collision model
+
+summary: >-
+  The model assumes a mass-weighted barycenter, constant sector speed, and geometric
+  per-step gas retention. Both positions start at zero, including for unequal initial
+  speeds. For equal nonnegative initial speeds and retention in [0, 1], separation and
+  the positive-mass gas offset are nondecreasing. For positive sector speed, nonnegative
+  gas speed and retention in [0, 1), separation eventually strictly exceeds every
+  threshold. The gas position is at or below its stopping distance.
+  Three successive signed displacements at ticks one, two and three determine retention
+  and both initial speeds when the stated feasibility inequalities hold. On fits
+  separated from zero first second difference and unit retention, the stability
+  theorem bounds recovered parameter errors linearly in the sample errors.
+
+branch: mathematical physics
+
+entry_module: LeanPool.ClusterCollisionOffset
+
+authors:
+  - Joseph Bolle
+  - Kai
+
+source:
+  title: Original ClusterCollisionOffset Lean formalization
+  authors:
+    - Joseph Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool/tree/5e7c8f8fb3def2a354ae9b0c6911cea089ecfe56/LeanPool/ClusterCollisionOffset
+  github_repo: malahydeal/lean-pool
+  commit: 5e7c8f8fb3def2a354ae9b0c6911cea089ecfe56
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  Joe Bolle directed the research, designed the model, and reviewed the result. Kai wrote
+  most of the original Lean proofs and carried out the formalization and port. Codex added
+  the observation inverse, feasibility, and quantitative stability results.
+
+main_declarations:
+  - LeanPool.ClusterCollisionOffset.known_centroid_relations
+  - LeanPool.ClusterCollisionOffset.offset_sign_regimes
+  - LeanPool.ClusterCollisionOffset.evolution_closed_forms
+  - LeanPool.ClusterCollisionOffset.offset_evolution
+  - LeanPool.ClusterCollisionOffset.separation_attainment
+  - LeanPool.ClusterCollisionOffset.stopping_distance_attainment
+  - LeanPool.ClusterCollisionOffset.driven_attainment
+  - LeanPool.ClusterCollisionOffset.mass_dominance_regimes
+  - LeanPool.ClusterCollisionOffset.drag_regimes
+  - LeanPool.ClusterCollisionOffset.speed_regimes
+  - LeanPool.ClusterCollisionOffset.eventual_separation_growth
+  - LeanPool.ClusterCollisionOffset.identification_from_two_offsets
+  - LeanPool.ClusterCollisionOffset.identification_obstructions
+  - LeanPool.ClusterCollisionOffset.falsification_kill_criteria
+  - LeanPool.ClusterCollisionOffset.capstone_cluster_collision_offset
+  - LeanPool.ClusterCollisionOffset.separation_samples_inverse
+  - LeanPool.ClusterCollisionOffset.separation_samples_feasible_iff
+  - LeanPool.ClusterCollisionOffset.separation_samples_stability
+
+main_results:
+  - declaration: LeanPool.ClusterCollisionOffset.known_centroid_relations
+    informal: >-
+      For positive masses with the gas strictly behind the sector, the barycenter lies strictly
+      between the components. The offsets sum to signed separation, the gas offset is the
+      sector mass fraction times separation, and their ratio equals the mass ratio.
+  - declaration: LeanPool.ClusterCollisionOffset.offset_sign_regimes
+    informal: >-
+      For positive masses, the signs follow the sector-minus-gas separation. The ordering
+      compares signed offsets and depends on both separation direction and mass comparison.
+  - declaration: LeanPool.ClusterCollisionOffset.evolution_closed_forms
+    informal: >-
+      At equal positive initial speeds and retention in [0, 1), the sector follows linear motion, gas follows a geometric sum bounded above by the stopping distance, and separation is nonnegative and nondecreasing.
+  - declaration: LeanPool.ClusterCollisionOffset.offset_evolution
+    informal: >-
+      At equal nonnegative initial speeds, positive masses and retention in [0, 1], the gas offset is nonnegative and nondecreasing. A nonzero separation gives the mass ratio from the two offsets.
+  - declaration: LeanPool.ClusterCollisionOffset.separation_attainment
+    informal: >-
+      For positive masses and sector speed, nonnegative gas speed and retention in [0, 1), separation, both offsets and the barycenter each strictly exceed any given target at some finite step.
+  - declaration: LeanPool.ClusterCollisionOffset.stopping_distance_attainment
+    informal: >-
+      For nonnegative initial gas speed and retention strictly between zero and one, gas stays at or below its stopping distance and approaches it within each positive tolerance. Gas speed falls below each positive tolerance. These bounds use Mathlib
+      arithmetic-geometric and power convergence.
+  - declaration: LeanPool.ClusterCollisionOffset.driven_attainment
+    informal: >-
+      At a fixed positive tick and fixed gas parameters, a unique rational sector speed
+      attains a prescribed separation. Positive masses give the corresponding unique
+      gas-offset target speed. With fixed positive gas mass, a target fraction strictly
+      between zero and one determines a unique positive sector mass.
+  - declaration: LeanPool.ClusterCollisionOffset.mass_dominance_regimes
+    informal: >-
+      With positive masses and gas strictly behind the sector, the centroid is nearer the
+      more massive component and equidistant at equal masses. The sector mass fraction
+      crosses one half at the same mass boundary.
+  - declaration: LeanPool.ClusterCollisionOffset.drag_regimes
+    informal: >-
+      No drag gives linear separation and no offset for equal speeds. Full drag stops the gas
+      after the initial step. For positive initial gas speed, stopping distance grows
+      strictly with retention below one. The bundled signed separation comparison is
+      against full drag. The standalone sepAt_anti_retention compares two retentions.
+  - declaration: LeanPool.ClusterCollisionOffset.speed_regimes
+    informal: >-
+      Separation at tick one is positive exactly when sector speed exceeds gas speed.
+      The standalone early_sepAt_sign also characterizes equality and negativity. Under
+      positive sector speed, nonnegative gas speed, and retention in [0, 1), a positive
+      separation occurs at some tick. The stationary-sector and stationary-gas cases
+      give their separate signed bound and linear law.
+  - declaration: LeanPool.ClusterCollisionOffset.eventual_separation_growth
+    informal: >-
+      For positive sector speed, nonnegative initial gas speed, and retention in [0, 1),
+      separation strictly increases at every sufficiently late step. This uses
+      Mathlib convergence of powers.
+  - declaration: LeanPool.ClusterCollisionOffset.identification_from_two_offsets
+    informal: >-
+      At positive masses and nonzero separation, the pair of offsets gives the mass ratio
+      and sector mass fraction. The gas offset determines sector mass when gas mass
+      and the positions are fixed.
+  - declaration: LeanPool.ClusterCollisionOffset.identification_obstructions
+    informal: >-
+      Both simultaneous offsets leave sector mass undetermined. A single gas offset cannot recover the mass ratio or fraction, and a single separation at tick two cannot recover retention.
+  - declaration: LeanPool.ClusterCollisionOffset.falsification_kill_criteria
+    informal: >-
+      For positive masses and gas strictly behind the sector, the centroid lies inside
+      the component interval, and signed offset and mass-ratio checks hold. With
+      nonnegative gas speed and retention in [0, 1), gas remains below or at the
+      stopping bound.
+  - declaration: LeanPool.ClusterCollisionOffset.capstone_cluster_collision_offset
+    informal: >-
+      Capstone: centroid relations, closed forms, attainment, stopping tolerance, mass boundary, one-readout obstruction. Candidate only.
+  - declaration: LeanPool.ClusterCollisionOffset.separation_samples_inverse
+    informal: >-
+      With positive gas speed and retention below one, the ratio of the first two discrete second differences gives retention. The first second difference gives the initial gas speed, and the first displacement then gives the sector speed.
+  - declaration: LeanPool.ClusterCollisionOffset.separation_samples_feasible_iff
+    informal: >-
+      Three signed displacements have a unique fit with positive initial speeds and 0 ≤ q < 1 exactly when the first second difference is positive, the next is nonnegative and smaller, and the reconstructed sector speed is positive.
+
+  - declaration: LeanPool.ClusterCollisionOffset.separation_samples_stability
+    informal: >-
+      If two feasible triples have corresponding sample errors at most ε, the reference
+      first second difference is at least δ, the reference gap 1 − q is at least η, and
+      the comparison gas speed is at most U, then retention error is at most 7ε/δ,
+      gas speed error is at most (3ε + 7Uε/δ)/η, and sector speed error is at most ε
+      plus the gas speed bound. The margins δ and η are positive.
+
+tags:
+  - mathematical-physics
+  - gravitation
+  - interface
+  - falsification
+
+msc:
+  - 85A05
+  - 35L05

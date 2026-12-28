@@ -1,0 +1,222 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Bubble nucleation barrier and nonnegative collapse"
+  description: >-
+    An exact rational candidate evolution for a bubble radius uses the classical
+    surface–volume free energy b R² − a R³ with declared coefficients. For
+    positive coefficients its maximum over nonnegative radii occurs at 2b/(3a).
+    The submitted affine step scales deviations from that radius by 1 + 3ah.
+    The admissible update clips the raw radius at zero and keeps it there after
+    collapse. For positive coefficients and step size, free energy is
+    nonincreasing along every admissible orbit. Each step strictly lowers it at a
+    positive radius different from the critical radius. Subcritical starts reach
+    zero permanently after finitely many steps, with an exact collapse-time
+    test. For varying positive steps the exact extinction criterion uses the
+    cumulative product, and the energy descent law still holds. Supercritical starts follow the raw orbit and strictly exceed every
+    target at a finite step. The project also studies the Laplace pressure
+    threshold and recovers both coefficients from critical radius and energy
+    barrier together. Physical realization of the candidate update remains open.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: BubbleNucleationBarrier original Lean formalization
+    authors: ["Joe Bolle", "Kai"]
+    id: https://github.com/malahydeal/lean-pool/tree/11c3febb3001498cd43c761eeb028d4bc04cb881/LeanPool/BubbleNucleationBarrier
+    type: software
+    relationship: adapts
+    license: Apache-2.0
+    note: Source of the stipulated discrete affine radius update.
+  - title: Tau Ceti affine-iteration formula
+    authors: ["Tau Ceti contributors"]
+    id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/RepresentationTheory/Cyclic/Affine.lean#L366
+    type: formalization
+    relationship: background
+    note: AddEquiv.affineEquiv_iterate_apply gives raw affine iteration, with a translation that cancels in orbit differences.
+  - title: Heterogeneous bubble nucleation dynamics
+    authors: ["Mirko Gallo", "Francesco Magaletti", "Carlo Massimo Casciola"]
+    id: https://doi.org/10.1017/jfm.2020.761
+    type: article
+    relationship: background
+    location: Section 2, homogeneous limit and equation (2.3).
+    note: Classical surface and volume contributions and the critical radius.
+  - title: "Interfacial Phenomena, lecture 5: normal stress balance"
+    authors: ["John W. M. Bush"]
+    id: https://ocw.mit.edu/courses/18-357-interfacial-phenomena-fall-2010/04759cfc15c79928ca9f72a18b3864dd_MIT18_357F10_lec_all.pdf#page=18
+    type: book
+    relationship: background
+    location: Stationary bubble discussion after equation (5.17).
+    note: Young–Laplace pressure jump across a single spherical interface.
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+
+classification:
+  msc2020: ["82B26", "35L05"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Candidate model only. Surface coefficient, volume
+    coefficient, step size, radius, targets, and Laplace
+    surface coefficient are declared inputs; no values are
+    assigned and no data is invented. Geometric factors are
+    absorbed into declared coefficients. The affine update and the
+    zero-radius clipping are part of the discrete candidate model. The
+    raw subcritical energy law assumes both radii are nonnegative.
+    Physical realization remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.BubbleNucleationBarrier.known_nucleation_relations"
+      file: "LeanPool/BubbleNucleationBarrier/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.barrier_is_maximum_on_nonneg_radius"
+      file: "LeanPool/BubbleNucleationBarrier/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.radius_sign_regimes"
+      file: "LeanPool/BubbleNucleationBarrier/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.deviation_evolution_closed_form"
+      file: "LeanPool/BubbleNucleationBarrier/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.energy_falls_along_evolution"
+      file: "LeanPool/BubbleNucleationBarrier/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.supercritical_growth_attainment"
+      file: "LeanPool/BubbleNucleationBarrier/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.subcritical_collapse_attainment"
+      file: "LeanPool/BubbleNucleationBarrier/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.critical_frozen_and_driven_attainment"
+      file: "LeanPool/BubbleNucleationBarrier/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.barrier_scaling_laws"
+      file: "LeanPool/BubbleNucleationBarrier/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.no_barrier_regimes"
+      file: "LeanPool/BubbleNucleationBarrier/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.laplace_pressure_threshold"
+      file: "LeanPool/BubbleNucleationBarrier/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.identification_from_critical_and_barrier"
+      file: "LeanPool/BubbleNucleationBarrier/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.identification_obstructions"
+      file: "LeanPool/BubbleNucleationBarrier/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.falsification_kill_criteria"
+      file: "LeanPool/BubbleNucleationBarrier/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.capstone_bubble_nucleation_barrier"
+      file: "LeanPool/BubbleNucleationBarrier/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.admissibleIter_eq_max"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.admissible_energy_descent"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.admissibleIter_zero_iff"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.admissible_finite_extinction_iff"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.admissible_supercritical_growth"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.scheduled_radius_formula"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.scheduled_extinction_iff"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.BubbleNucleationBarrier.scheduled_energy_descent"
+      file: "LeanPool/BubbleNucleationBarrier/Collapse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and original LeanPool port. Codex proved
+        the admissible collapse and energy results.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Known relations are the
+    classical nucleation surface-volume free-energy split
+    and Laplace pressure 2 gamma over R, with geometric
+    factors absorbed into declared coefficients. The
+    specified radius evolution by step size times growth
+    driver is the candidate dynamics being tested, not
+    established physics. Exact rational arithmetic; no
+    square root.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.BubbleNucleationBarrier rather than a
+    namespace. Submission differs from Challenge only in
+    proof terms. Imports lists entry, core, and Submission,
+    excluding Challenge. Branch
+    malahydeal/bubble-nucleation-barrier.

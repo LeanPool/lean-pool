@@ -1,0 +1,214 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Casimir interface gap: spring equilibrium and physical width readouts"
+  description: >-
+    The spring load profile (D−d)(d+σ)^4 gives an exact real equilibrium threshold
+    for the candidate effective-gap pressure law. A positive turning gap gives
+    an attained maximum with a unique equilibrium there. Otherwise the ratio
+    must remain strictly below the zero-gap boundary value. The original rational
+    developments describe root readouts at positive gaps and independent gap and
+    width relaxation. Casimir's ideal parallel-plate calculation supplies the power
+    law, and Lamoreaux's sphere–plate experiment provides qualitative background.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "ColdFrontMeasured attenuation inverse"
+    id: "https://github.com/LeanPool/lean-pool/blob/133995f95f0997e8541e84d23fe17d6f5014495f/LeanPool/ColdFrontMeasured/Attenuation.lean#L245-L250"
+    type: "formalization"
+    relationship: "adapts"
+    note: "The nonunit root-readout inverse specializes the pooled load-recovery theorem after normalization."
+  - title: "Tau Ceti Cobb–Douglas maximization"
+    id: "https://github.com/TauCetiProject/TauCeti/blob/eca7166d9a5b33807a4c0a7c9560422a293ac3f9/TauCeti/Examples/ConsumerTheoryDuality/CobbDouglas.lean#L250"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      Fifth powers of two-good Cobb–Douglas utility with weights 1/5 and 4/5
+      recover the interior load polynomial. The cited declaration postdates this
+      project's Tau Ceti pin. The spring proof uses monotonicity to also handle
+      the positive-gap domain whose boundary can hide the unrestricted optimum.
+  - title: Original CasimirInterfaceGap Lean formalization
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/eae239765c26ddcb4341bdae77f12eb4d7859e4a/LeanPool/CasimirInterfaceGap"
+    type: "original-proof"
+    relationship: "other"
+    license: "Apache-2.0"
+  - title: "Superfluid Bubble Universe main paper"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background record, CC BY 4.0, distinct from this
+      Apache-2.0 Lean source by Joe Bolle with Kai. Context
+      only; no main-paper claim is formalized.
+  - title: "c19-core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-core.yaml"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      C19 lattice foundation credited to Greg D. Partin, MIT,
+      distinct from this project; Partin is not a coauthor,
+      no C19 result is used.
+  - title: "On the attraction between two perfectly conducting plates"
+    authors: ["Hendrik B. G. Casimir"]
+    id: "https://web.mit.edu/kardar/www/research/seminars/Casimir/Casimir1948.pdf"
+    type: "paper"
+    relationship: "background"
+    location: "Proceedings of the Royal Netherlands Academy of Arts and Sciences 51, pp. 793–795 (1948)."
+    note: >-
+      Casimir's calculation for ideal perfectly conducting parallel plates
+      supplies the inverse-fourth-power pressure law. The link is the
+      Academy reprint hosted by MIT.
+  - title: "Demonstration of the Casimir Force in the 0.6 to 6 μm Range"
+    authors: ["Steve K. Lamoreaux"]
+    id: "https://doi.org/10.1103/PhysRevLett.78.5"
+    type: "paper"
+    relationship: "background"
+    location: "Physical Review Letters 78, pp. 5–8 (1997)."
+    note: >-
+      The experiment measured attraction with a sphere and a flat plate.
+      It provides qualitative background for the ideal parallel-plate model.
+
+classification:
+  msc2020: ["81V10", "82D10"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Candidate
+    model only. Coefficient, gaps, width, gains, targets, spring,
+    rest gap, scaling, and tolerance are declared inputs; no
+    values are assigned and no data is invented. The only known
+    relation used is attractive pressure as a declared
+    coefficient over the fourth power of separation in declared
+    units. The effective-gap and spring models are candidate assumptions. The
+    spring-equilibrium existence result uses real gaps. Whether a physical
+    interface realizes the width and its relaxation evolution remains open; a single gap cannot
+    return the width and the readout carries no coefficient, both
+    proved as obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.CasimirInterfaceGap.spring_equilibrium_exists_iff"
+      file: "LeanPool/CasimirInterfaceGap/Spring.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.spring_maximum_equilibrium_unique"
+      file: "LeanPool/CasimirInterfaceGap/Spring.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.three_gap_physical_affine_iff"
+      file: "LeanPool/CasimirInterfaceGap/Consistency.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.pressure_falloff_suppression"
+      file: "LeanPool/CasimirInterfaceGap/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.gap_ratio_softening"
+      file: "LeanPool/CasimirInterfaceGap/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.two_gap_identification"
+      file: "LeanPool/CasimirInterfaceGap/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.three_gap_consistency"
+      file: "LeanPool/CasimirInterfaceGap/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.pressure_tolerance_threshold"
+      file: "LeanPool/CasimirInterfaceGap/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.energy_work_bounds"
+      file: "LeanPool/CasimirInterfaceGap/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.evolution_closed_form"
+      file: "LeanPool/CasimirInterfaceGap/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.evolution_total_deviation"
+      file: "LeanPool/CasimirInterfaceGap/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.tolerance_attainment"
+      file: "LeanPool/CasimirInterfaceGap/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.finite_arrival_obstruction"
+      file: "LeanPool/CasimirInterfaceGap/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.driven_attainment"
+      file: "LeanPool/CasimirInterfaceGap/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.gain_regimes"
+      file: "LeanPool/CasimirInterfaceGap/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.spring_balance_pullin"
+      file: "LeanPool/CasimirInterfaceGap/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.width_scaling_regimes"
+      file: "LeanPool/CasimirInterfaceGap/Regimes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.single_gap_obstruction"
+      file: "LeanPool/CasimirInterfaceGap/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.falsification_kill_criteria"
+      file: "LeanPool/CasimirInterfaceGap/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CasimirInterfaceGap.capstone_casimir_interface_gap"
+      file: "LeanPool/CasimirInterfaceGap/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research, designed and selected
+        the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) wrote most of the Lean proofs and carried out
+        the formalization, audit, and LeanPool port.
+  notes: >-
+    AI provenance: Joe direction/design/review plus Kai
+    formalization. Joe Bolle is responsible for the
+    submission. Licenses distinct: this source Apache-2.0,
+    Zenodo background CC BY 4.0, C19 foundation MIT,
+    Casimir record cited qualitatively only.
+
+fidelity:
+  divergences: >-
+    All physical inputs are declared variables; no added
+    numbers and no invented data. Readouts, relaxation, and finite-force
+    bounds use exact rational arithmetic. The root readout is a ratio of
+    effective gaps. The spring existence threshold and uniqueness result
+    use real parameters and real gaps. Physical pressure requires positive
+    separation and nonnegative width. Effective separation, relaxation,
+    and spring balance are assumptions of the candidate model.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi
+    types with exact binders, under open
+    LeanPool.CasimirInterfaceGap rather than a namespace.
+    Submission differs from Challenge only in proof terms.
+    Imports lists entry, core, and Submission, excluding
+    Challenge. Branch malahydeal/casimir-interface-gap.

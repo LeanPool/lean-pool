@@ -1,0 +1,65 @@
+/-
+Copyright (c) 2026 Ranbaixin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ranbaixin
+-/
+
+/-
+Original source notice
+
+MIT License
+
+Copyright (c) 2026 Ranbaixin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+and associated documentation files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-/
+module
+
+public import LeanPool.BinaryThreeWeight.CubicClasses.CubicSigns
+public import LeanPool.BinaryThreeWeight.CubicClasses.Count4
+
+/-! A polynomial witness of degree at most three. -/
+
+@[expose] public section
+namespace LeanPool.BinaryThreeWeight.Unrestricted.Four
+open Twist Bias
+
+/-- Monomials giving the binary exponent of representative 4. -/
+def terms4 : List Mon := [
+  .unit,
+  .triple 0 1 2,
+  .lin 5,
+  .pair 0 5,
+  .pair 1 5,
+  .triple 0 4 6,
+  .triple 0 3 7,
+  .pair 5 7,
+  .triple 1 5 7,
+  .lin 8,
+  .pair 0 8,
+  .pair 2 8,
+  .pair 3 8,
+  .triple 2 3 8,
+  .triple 0 5 8]
+
+theorem good4 : admissible (representative 4) := by
+  apply good input4 total4 terms4
+  decide +kernel
+
+theorem score4 : score (representative 4)=301 :=
+  (match_score input4).trans count4
+
+end LeanPool.BinaryThreeWeight.Unrestricted.Four
