@@ -53,7 +53,7 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 /-- Form reconstruction varying coefficients linearly. -/
 def formComp (a : Fin 3 → W →L[ℝ] V) :
     W →L[ℝ] (Fin 3 → ℝ) →L[ℝ] V :=
-  ∑ i, (ContinuousLinearMap.smulRightL ℝ _ _
+  ∑ i, (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Fin 3 → ℝ) V
     ((ContinuousLinearMap.proj i).comp hex.toContinuousLinearMap)).comp (a i)
 
 lemma formComp_apply (a : Fin 3 → W →L[ℝ] V) (w : W) :

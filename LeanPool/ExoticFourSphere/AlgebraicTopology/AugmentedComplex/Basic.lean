@@ -148,7 +148,8 @@ theorem boundary (hx : A.IsBoundary x) : B.IsBoundary (L.f x) := by
 
 /-- The map induced on homology by a chain map. -/
 def homologyMap (n) : A.H n →ₗ[k] B.H n :=
-  (A.boundary n).mapQ (B.boundary n) ((L.f.comp (A.Z n).subtype).codRestrict _ fun x => L.cycle x.property)
+  (A.boundary n).mapQ (B.boundary n)
+    ((L.f.comp (A.Z n).subtype).codRestrict _ fun x => L.cycle x.property)
     fun x h => L.boundary (show A.IsBoundary x.val from h)
 
 theorem homologyMap_class (hx : A.Cycle x) : L.homologyMap n

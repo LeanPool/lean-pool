@@ -76,7 +76,7 @@ theorem patch [MetrizableSpace X] {ι : Type*} (U : ι → Set X) (ho : ∀ i, I
     ∃ b : cochainComplex X, ∀ i x, x ∈ U i → GermEq x b (a i) := by
   let Y := ⋃ i, U i
   let f : C(Y,X) := ⟨_,continuous_subtypeVal⟩
-  have hf : IsOpenMap f := (isOpen_iUnion ho).isOpenMap_subtype_val
+  have hf : IsOpenMap f := (isOpen_iUnion ho).isOpenMap_subtypeVal
   obtain ⟨c,hc⟩ := patch_global (fun i => f ⁻¹' U i) (fun i => (ho i).preimage f.continuous)
     (fun x => show ∃ i, x.val ∈ U i from mem_iUnion.mp x.property) (fun i => pull f (a i))
     (fun i j x h1 h2 => GermEq.pull (h i j _ h1 h2))
@@ -120,7 +120,7 @@ theorem res_self_surjective (U : Opens X) : Function.Surjective (res U) :=
 theorem res_self_eq {U : Opens X} {a b : cochainComplex X} :
     res U a = res U b ↔ ∀ x ∈ U, GermEq x a b := by
   change pull (inc U) a = pull (inc U) b ↔ _
-  rw [pull_eq U.isOpen.isOpenMap_subtype_val]
+  rw [pull_eq U.isOpen.isOpenMap_subtypeVal]
   exact ⟨fun h x hx => h ⟨x,hx⟩, fun h x => h x x.property⟩
 
 theorem res_nested {U V : Opens X} (e : V ≤ U) (a : cochainComplex X) :

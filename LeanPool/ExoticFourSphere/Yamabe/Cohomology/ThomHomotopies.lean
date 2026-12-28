@@ -69,7 +69,8 @@ public lemma near_homotopy (f g : C(X, E))
     rw [← norm_smul, eq_neg_of_add_eq_zero_right h0, norm_neg]
   rw [Real.norm_eq_abs, abs_of_nonneg (div_nonneg t.property.1 (wpos _).le),
     div_mul_eq_mul_div, eq_div_iff (wpos _).ne'] at hz
-  linarith only [hz, hd, mul_pos p (wpos x), mul_le_mul_of_nonneg_right t.property.2 (norm_nonneg (d x))]
+  linarith only [hz, hd, mul_pos p (wpos x),
+    mul_le_mul_of_nonneg_right t.property.2 (norm_nonneg (d x))]
 
 /-- Given open convex U containing x, and K compact, expand centered at
 x until the image of U covers K; compact sets in U pull back through

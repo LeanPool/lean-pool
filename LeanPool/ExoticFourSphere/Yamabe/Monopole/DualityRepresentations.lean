@@ -78,9 +78,15 @@ lemma spinL_mul (g h : Sp1) (x : DualityComponents E) :
 
 /-- The representation of unit quaternions on duality components by quaternionic conjugation. -/
 def spin : Sp1 →G (GL) where
-  toFun g := .equivOfInverse (spinL g) (spinL g⁻¹)
-    (by intro; rw [← spinL_mul, inv_mul_cancel, map_one]; rfl)
-    (by intro; rw [← spinL_mul, mul_inv_cancel, map_one]; rfl)
+  toFun g := .ofContinuousLinearMap (spinL g) (spinL g⁻¹)
+    (ContinuousLinearMap.ext fun x => by
+      change (spinL g) ((spinL g⁻¹) x) = x
+      rw [← spinL_mul, mul_inv_cancel, map_one]
+      rfl)
+    (ContinuousLinearMap.ext fun x => by
+      change (spinL g⁻¹) ((spinL g) x) = x
+      rw [← spinL_mul, inv_mul_cancel, map_one]
+      rfl)
   map_one' := by ext x : 2; change spinL 1 x = _; rw [map_one]; rfl
   map_mul' := by intros; ext x : 2; exact spinL_mul ..
   smooth' := by
@@ -122,9 +128,9 @@ local notation "SupportedHomeomorphisms" => E ≃L[ℝ] E
 
 /-- The representation induced on the coefficients by supported homeomorphisms. -/
 def mapG : (SupportedHomeomorphisms) →G (GL) where
-  toFun g := .equivOfInverse (mapL g) (mapL g.symm)
-    (by intro; ext; simp)
-    (by intro; ext; simp)
+  toFun g := .ofContinuousLinearMap (mapL g) (mapL g.symm)
+    (ContinuousLinearMap.ext fun _ => by ext; simp)
+    (ContinuousLinearMap.ext fun _ => by ext; simp)
   map_one' := by ext; rfl
   map_mul' := by intros; ext; rfl
   smooth' := by

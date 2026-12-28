@@ -114,7 +114,7 @@ theorem quotient (hp : HasLocalSections p) (hc : Continuous p) : IsQuotientMap p
   intro hw
   refine isOpen_iff_forall_mem_open.mpr fun b hb => ?_
   obtain ⟨U,ho,hb',s,hs⟩ := hp b
-  refine ⟨_, ?_, ho.isOpenMap_subtype_val _ (hw.preimage s.continuous), ?_⟩
+  refine ⟨_, ?_, ho.isOpenMap_subtypeVal _ (hw.preimage s.continuous), ?_⟩
   · rintro _ ⟨u,hu,rfl⟩
     exact hs u ▸ (show p (s u) ∈ W from hu)
   · exact ⟨⟨b,hb'⟩, show p (s _) ∈ W by rw [hs]; exact hb, rfl⟩

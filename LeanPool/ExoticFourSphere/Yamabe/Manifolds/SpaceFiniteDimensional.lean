@@ -48,7 +48,7 @@ theorem smoothWithin_clm_basis {ι : Type*} [Finite ι] (b : Module.Basis ι ℝ
   let := Fintype.ofFinite ι
   refine ⟨fun h _ => h.clm_apply smoothWithin_const, fun h => ?_⟩
   let T (i : ι) : F →L[ℝ] E →L[ℝ] F :=
-    ContinuousLinearMap.smulRightL ℝ E F (b.coord i).toContinuousLinearMap
+    ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F (b.coord i).toContinuousLinearMap
   have e : a = fun y => ∑ i, T i (a y (b i)) := by
     ext y v
     rw [sum_apply]

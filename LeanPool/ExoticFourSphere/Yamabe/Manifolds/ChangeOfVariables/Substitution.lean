@@ -39,11 +39,11 @@ lemma embedding_cancel (hg : MeasurableEmbedding g) (hgf : MeasurableEmbedding (
 
 lemma embedding_inclusion (ht : MeasurableSet t) (hs : MeasurableSet s) (hts : t ⊆ s) :
     MeasurableEmbedding (inclusion hts) :=
-  embedding_cancel (.subtype_coe hs) (.subtype_coe ht)
+  embedding_cancel (.subtypeVal hs) (.subtypeVal ht)
 
 include h
 
-lemma subtype : MeasurableEmbedding (Subtype.val : s → X) := .subtype_coe h.measurableSet
+lemma subtype : MeasurableEmbedding (Subtype.val : s → X) := .subtypeVal h.measurableSet
 lemma injOn : InjOn f s := injOn_iff_injective.mpr h.embedding.injective
 lemma measurableSet_image : MeasurableSet (f '' s) := by
   rw [←range_domRestrict]; exact h.embedding.measurableSet_range
@@ -192,11 +192,11 @@ omit h
 lemma id_withDensity (μ : Measure X) (hs : MeasurableSet s)
     (hm : Measurable (s.domRestrict w)) (hw : ∀ x ∈ s, 0 ≤ w x) :
     ChangeOfVariables μ (μ.withDensity fun x => ENNReal.ofReal (w x)) id s w :=
-  ⟨hs, .subtype_coe hs, hm, hw, fun t _ mt => by rw [image_id, withDensity_apply _ mt]⟩
+  ⟨hs, .subtypeVal hs, hm, hw, fun t _ mt => by rw [image_id, withDensity_apply _ mt]⟩
 
 lemma of_preserving (hf : MeasurePreserving f μ ν) (he : MeasurableEmbedding f)
     (hs : MeasurableSet s) : ChangeOfVariables μ ν f s (fun _ => 1) :=
-  ⟨hs, he.comp (.subtype_coe hs), measurable_const, fun _ _ => zero_le_one, fun t _ _ => by
+  ⟨hs, he.comp (.subtypeVal hs), measurable_const, fun _ _ => zero_le_one, fun t _ _ => by
     rw [←hf.map_eq, he.map_apply, he.injective.preimage_image]
     simp⟩
 

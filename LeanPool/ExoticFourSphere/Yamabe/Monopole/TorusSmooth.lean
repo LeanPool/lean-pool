@@ -66,7 +66,7 @@ end
 variable {s s' : Finset (Fin 3)} (x y : CentralizerGroup s)
 
 /-- Val defined by `x.1`. -/
-@[coe] def val : GaugeGroup := x.val
+@[coe] def val : GaugeGroup := Subtype.val (show Centralizer s from x)
 
 instance : CoeOut (CentralizerGroup s) GaugeGroup := ⟨val⟩
 

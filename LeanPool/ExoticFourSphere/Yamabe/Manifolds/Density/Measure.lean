@@ -65,7 +65,7 @@ lemma RegularPositiveOn.cov_ref (hd : d.RegularPositiveOn s) (hm : MeasurableSet
 lemma cov_ratio (hd : d.RegularPositiveOn s) (hd' : d'.RegularOn s)
     (hm : MeasurableSet s) (hp : ∀ x ∈ s, ∀ e, 0 ≤ d' x e) :
     ChangeOfVariables d.volume d'.volume id s (d'.ratio d) :=
-  (hd.cov_ref hx hm).of_comp (by rw [image_id]) (.subtype_coe hm)
+  (hd.cov_ref hx hm).of_comp (by rw [image_id]) (.subtypeVal hm)
     (hd'.continuousOn_ratio hx hd).domRestrict.measurable
     (fun _ hx' => mul_nonneg (inv_nonneg.mpr (hd.nonneg hx hx' _)) (hp _ hx' _))
     ((hd'.cov_ref hx hm hp).congr_weight fun _ hx' => (hd.positiveOn.ratio_smul hx hx' _ _).symm)
@@ -266,7 +266,7 @@ lemma UnitFrame.cov_ref (hm : MeasurableSet s) :
     (e.continuous.measurableEmbedding he.bijective.injective) MeasurableSet.univ
   have h := ref_goodPosOn E n
   refine c.of_comp (by rw [image_univ, he.bijective.surjective.range_eq])
-    (.subtype_coe MeasurableSet.univ)
+    (.subtypeVal MeasurableSet.univ)
     (h.toRegularOn.continuousOn_normed e).domRestrict.measurable
     (fun _ hx => (h.positiveOn _ hx _ he.bijective).le) ?_
   refine (refVolume E he.finrank e univ .univ uniqueDiffOnLeaves_univ (Smooth.of_contDiff

@@ -5,6 +5,7 @@ Authors: OpenAI
 -/
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.HartleyKernel
+import Mathlib.MeasureTheory.Group.Integral
 
 /-!
 # Sobolev: Hartley

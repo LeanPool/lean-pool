@@ -42,7 +42,7 @@ structure AccessibleFibers (f : Y → Z) (K U : Set Y) : Prop where
       (A ∩ (Subtype.val ⁻¹' K)).Nonempty
 
 lemma mem_front_of_open {x : U} (h : IsOpen U) (v : x ∈ frontier cK) : x.val ∈ frontier K := by
-  rw [← h.isOpenMap_subtype_val.preimage_frontier_eq_frontier_preimage continuous_subtypeVal] at v
+  rw [← h.isOpenMap_subtypeVal.preimage_frontier_eq_frontier_preimage continuous_subtypeVal] at v
   exact v
 
 namespace AccessibleFibers
@@ -90,7 +90,7 @@ theorem image_frontier {x : U} (t : x.val ∉ K) : p.proj x.val ∈ f '' (fronti
 
 lemma locallyConstant_off {y : Y} (h : y ∉ K) : ∀ᶠ z in 𝓝 y, p.proj y = p.proj z := by
   let x : U := ⟨_, p.compl_subset h⟩
-  have k := (p.openU.isOpenMap_subtype_val _
+  have k := (p.openU.isOpenMap_subtypeVal _
     ((p.closed.preimage continuous_subtypeVal).isOpen_compl.connectedComponentIn)).mem_nhds
     (mem_image_of_mem Subtype.val (show x ∈ ConfigurationFiber x from mem_connectedComponentIn h))
   refine mem_of_superset k ?_; rintro _ ⟨v, t, rfl⟩; exact p.projection_eq t

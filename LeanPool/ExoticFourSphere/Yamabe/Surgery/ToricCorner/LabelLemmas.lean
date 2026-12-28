@@ -46,7 +46,9 @@ instance : Finite Ray :=
 instance : Finite {s : Sector // s.Valid} := by
   let code : {s : Sector // s.Valid} →
       Ray × Ray × (Fin 2 → Fin 2 → Set.Icc (-3 : ℤ) 3) × Bool :=
-    fun s => (s.val.x, s.val.y, fun i j => ⟨s.val.frame i j, abs_le.mp (s.property.small i j)⟩, s.val.exceptional)
+    fun s =>
+      (s.val.x, s.val.y, fun i j => ⟨s.val.frame i j, abs_le.mp (s.property.small i j)⟩,
+        s.val.exceptional)
   refine Finite.of_injective code ?_
   rintro s t h
   simp only [code, Prod.mk.injEq] at h

@@ -108,7 +108,7 @@ variable {a : X → Alternating E V p}
 private lemma smoothWithin_clm_of_apply [FiniteDimensional ℝ E] {f : X → E →L[ℝ] V}
     (h : ∀ v, SmoothWithin n (fun y => f y v) s x) : SmoothWithin n f s x := by
   let b := Module.finBasis ℝ E
-  let L i := ContinuousLinearMap.smulRightL ℝ E V (b.coord i).toContinuousLinearMap
+  let L i := StrongDual.smulRightL ℝ E V (b.coord i).toContinuousLinearMap
   have hs : SmoothWithin n (fun y => ∑ i, L i (f y (b i))) s x :=
     SmoothWithin.sum (f := fun i y => L i (f y (b i))) fun i _ => (h _).clm _
   refine hs.congr_of_insert (fun y _ => ?_)

@@ -58,7 +58,7 @@ private theorem parametric_prim {p : P} {x : ℝ} {g : P → ℝ → E} (hg : Pa
       ((continuous_fst.comp (continuous_subtypeVal.comp continuous_fst)).prodMk continuous_snd)
       (fun z => ⟨z.1.property.1, trivial⟩)
   have hpc : Parametric (n + 1) H p x := by
-    let L := ContinuousLinearMap.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ)
+    let L := ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ)
     refine (hg.post L.contDiff).of_succ ?_
     filter_upwards [continuousAt_fst (huo.mem_nhds hpu), continuousAt_snd hab] with z hu ht
     have hG : Continuous (G z.1) :=

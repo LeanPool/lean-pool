@@ -68,9 +68,13 @@ private theorem rep_mk (f : G → E →L[ℝ] E) (hf : Smooth ⊤ f)
     (hmul : ∀ g g' x, f (g * g') x = f g (f g' x)) :
     ∃ ρ : SmoothRepresentation G E, ∀ g x, ρ.lin g x = f g x := by
   let e : G → E ≃L[ℝ] E := fun g =>
-    .equivOfInverse (f g) (f g⁻¹)
-      (fun x => by rw [← hmul, inv_mul_cancel, hone])
-      (fun x => by rw [← hmul, mul_inv_cancel, hone])
+    .ofContinuousLinearMap (f g) (f g⁻¹)
+      (ContinuousLinearMap.ext fun x => by
+        change (f g) ((f g⁻¹) x) = x
+        rw [← hmul, mul_inv_cancel, hone])
+      (ContinuousLinearMap.ext fun x => by
+        change (f g⁻¹) ((f g) x) = x
+        rw [← hmul, inv_mul_cancel, hone])
   have smooth : Smooth ⊤ e :=
     (smooth_induced_iff isEmbedding_clePair.isInducing).mpr (hf.prodMk (hf.comp smooth_id.ginv))
   exact ⟨⟨{

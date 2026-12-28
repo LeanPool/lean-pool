@@ -53,7 +53,8 @@ def act {S : Set X} (p : SupportedHomeomorphisms S) : X ≃ₜ X := {
   right_inv := fun x => (p.prop.1 x).1 }
 /-- Package a homeomorphism and its inverse with the given support condition. -/
 def ofAct {S : Set X} (p : X ≃ₜ X) (h : ∀ x, x ∉ S → p x = x) : ↥(SupportedHomeomorphisms S) :=
-  ⟨(p, p.symm), fun x => ⟨p.apply_symm_apply x, p.symm_apply_apply x⟩,
+  ⟨(p.toContinuousMap, p.symm.toContinuousMap),
+    fun x => ⟨p.apply_symm_apply x, p.symm_apply_apply x⟩,
     fun x k => ⟨h x k, p.symm_apply_eq.mpr (h x k).symm⟩⟩
 /-- Swap the forward and inverse maps of a supported homeomorphism. -/
 def rev {S : Set X} (p : SupportedHomeomorphisms S) : ↥(SupportedHomeomorphisms S) :=

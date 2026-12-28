@@ -34,13 +34,11 @@ variable {E F G U V W : Type*}
   ContinuousLinearEquiv.ofContinuousLinearMap
     (mapL h ∘L pullL g.symm)
     (mapL h.symm ∘L pullL g)
-    (by
-      intro a; ext v
-      change h.symm (h (a (fun i => g.symm (g (v i))))) = _
+    (ContinuousLinearMap.ext fun a => ContinuousAlternatingMap.ext fun v => by
+      change h (h.symm (a (fun i => g (g.symm (v i))))) = a v
       simp)
-    (by
-      intro a; ext v
-      change h (h.symm (a (fun i => g (g.symm (v i))))) = _
+    (ContinuousLinearMap.ext fun a => ContinuousAlternatingMap.ext fun v => by
+      change h.symm (h (a (fun i => g.symm (g (v i))))) = a v
       simp)
 
 lemma frame_def (g : E ≃L[ℝ] F) (h : U ≃L[ℝ] V) (a : Alternating E U n) :

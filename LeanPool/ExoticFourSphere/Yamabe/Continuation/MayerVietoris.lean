@@ -60,7 +60,7 @@ variable {u v : Set X}
 
 private theorem res_eq (hu : IsOpen u) (a b : cochainComplex X) :
     cochainComplex.pull (incl u) a = cochainComplex.pull (incl u) b ↔ ∀ x ∈ u, GermEq x a b := by
-  rw [cochainComplex.pull_eq (show IsOpenMap (incl u) from hu.isOpenMap_subtype_val)]
+  rw [cochainComplex.pull_eq (show IsOpenMap (incl u) from hu.isOpenMap_subtypeVal)]
   exact Subtype.forall
 
 private theorem separated (c : Cover u v) {a b : cochainComplex X}

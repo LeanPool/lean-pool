@@ -178,7 +178,7 @@ theorem of_map_nhds (hf : ∀ᶠ z in 𝓝 x, map f (𝓝 z) = 𝓝 (f z))
     change _ ∈ 𝓝 (f z)
     rw [← (huf z z.property).1]
     exact mem_map_iff_exists_image.mpr ⟨Subtype.val '' t,
-      (hu.isOpenMap_subtype_val t ht).mem_nhds ⟨z, hz, rfl⟩,
+      (hu.isOpenMap_subtypeVal t ht).mem_nhds ⟨z, hz, rfl⟩,
       by rw [image_image]; exact Subset.rfl⟩
 
 /-- A left inverse germ is automatically an inverse germ. -/

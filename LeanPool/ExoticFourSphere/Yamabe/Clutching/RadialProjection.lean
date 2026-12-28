@@ -124,7 +124,8 @@ theorem of_close (hf : RadiallyHomotopic f g) (c : Continuous f) (h : C(X, S))
   · rintro ⟨t, x⟩
     apply close (x := h x)
     change dist (a x + (t : ℝ) • (f x - a x)) (a x) < 1
-    rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg t.property.1, ← dist_eq_norm]
+    rw [dist_eq_norm, add_sub_cancel_left, norm_smul,
+      Real.norm_of_nonneg t.property.1, ← dist_eq_norm]
     exact lt_of_le_of_lt (mul_le_of_le_one_left dist_nonneg t.property.2) (hd x)
 
 end RadiallyHomotopic

@@ -96,7 +96,7 @@ public theorem met_of_base {p : X → B} (hp : Continuous p)
     (fun b _ => mem_iUnion.mpr ⟨b,hu b⟩)
   let P i := p ⁻¹' U i
   choose e he using fun i => @kur ↥(P i) _ (hm i)
-  let E i := ↥(lp (fun _ : P i => ℝ) ∞)
+  let E i := lp (fun _ : P i => ℝ) ∞
   let v (i : B) (x : X) : E i := if h : x ∈ P i then e i ⟨x,h⟩ else 0
   let f (i : B) (x : X) : E i := φ i (p x) • v i x
   refine met_of_many hp f (fun i => ?_) ?_ ?_
