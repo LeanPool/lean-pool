@@ -100,8 +100,9 @@ lemma case1a (dim3 : Module.finrank K L = 3) (h₁ : Module.finrank K (commutato
       simp [reind]
   rw [Function.surjective_iff_hasRightInverse] at this
   obtain ⟨rinv, hrinv⟩ := this
-  have : Fintype.card (Fin 3) ≤ Fintype.card ↑ι := by
-    rw [Fintype.card_fin, card3, Set.ncard_eq_toFinset_card', Set.toFinset_card]
+  let _ : Fintype ι := Fintype.ofFinite ι
+  have : Fintype.card (Fin 3) ≤ Fintype.card ι := by
+    rw [Fintype.card_fin, Set.fintypeCard_eq_ncard, ← card3]
   let reind' : Fin 3 ≃ ι := Equiv.ofRightInverseOfCardLE this reind rinv hrinv
   let B₂' := Basis.reindex B₂ reind'.symm
   --since the Lie bracket is nontrivial we must have e' = ⁅f, g⁆ ≠ 0.
