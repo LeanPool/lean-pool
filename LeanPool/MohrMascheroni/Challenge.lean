@@ -5,7 +5,7 @@ Authors: Lean Pool contributors
 -/
 module
 
-public import LeanPool.MohrMascheroni.Napoleon
+public import LeanPool.MohrMascheroni.Minimal
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -38,4 +38,24 @@ public theorem problem_napoleon_square :
       dist D C = dist O C → D ≠ B → dist E A = dist C A → dist E D = dist B D →
       dist F O = dist A O → dist F A = dist E O →
       D - O = -(A - O) ∧ (F - O = I * (A - O) ∨ F - O = -(I * (A - O))) :=
+  sorry
+
+public theorem problem_isLeast_double :
+    ∀ {a b : ℂ}, a ≠ b →
+      IsLeast {n | ConstructibleIn {a, b} [] n (a + (b - a) * 2)} 3 :=
+  sorry
+
+public theorem problem_isLeast_midpoint :
+    ∀ {a b : ℂ}, a ≠ b →
+      IsLeast {n | ConstructibleIn {a, b} [] n (midpoint ℝ a b)} 6 :=
+  sorry
+
+public theorem problem_isLeast_center :
+    IsLeast {n | ∀ O A B : ℂ, dist B O = dist A O →
+      dist O A < 2 * dist B A → dist B A < 2 * dist O A →
+        ConstructibleIn {A, B} [⟨O, dist A O⟩] n O} 6 :=
+  sorry
+
+public theorem problem_isLeast_square :
+    ∀ {O A : ℂ}, A ≠ O → IsLeast {n | SquareIn O A n} 5 :=
   sorry

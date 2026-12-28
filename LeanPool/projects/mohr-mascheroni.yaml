@@ -6,7 +6,9 @@ summary: >-
   from 0 and 1 are shown to form a field with square roots, which contains the intersections of its
   lines and circles. Two constructions are then proved step by step: the centre of a given circle
   in six circles, with the condition on the first radius for the circles to meet, and the inscribed
-  square.
+  square. The least number of circles is proved for four problems, by a search that the kernel
+  checks: 3 to double a segment, 6 for a midpoint, 6 for the centre of a circle and 5 for the
+  inscribed square.
 branch: geometry
 entry_module: LeanPool.MohrMascheroni
 authors:
@@ -30,6 +32,10 @@ main_declarations:
 - MohrMascheroni.NapoleonConstruction.eq_center
 - MohrMascheroni.exists_napoleon
 - MohrMascheroni.napoleon_square
+- MohrMascheroni.isLeast_double
+- MohrMascheroni.isLeast_midpoint
+- MohrMascheroni.isLeast_center
+- MohrMascheroni.isLeast_square
 main_results:
 - declaration: MohrMascheroni.compassConstructible_iff
   informal: >-
@@ -65,6 +71,30 @@ main_results:
   source_ref: >-
     https://en.wikipedia.org/wiki/Napoleon%27s_problem, « Dividing a given circle into four equal
     arcs given its centre »; Mohr inscribes a square in Proposition 11 of the First Part.
+- declaration: MohrMascheroni.isLeast_double
+  informal: >-
+    Three circles double a segment, and two do not.
+  source_ref: >-
+    No source: the bound is found and proved here by an exhaustive search.
+- declaration: MohrMascheroni.isLeast_midpoint
+  informal: >-
+    Six circles give the midpoint of two points, and five do not. The compass may keep its
+    opening; the six circles do not need it.
+  source_ref: >-
+    No source: the bound is found and proved here by an exhaustive search.
+- declaration: MohrMascheroni.isLeast_center
+  informal: >-
+    Six circles give the centre of a circle from two of its points, when their distance is between
+    a half and twice the radius. Five circles are not enough for all these positions. The
+    constructions use no point chosen at will.
+  source_ref: >-
+    No source: the bound is found and proved here by an exhaustive search.
+- declaration: MohrMascheroni.isLeast_square
+  informal: >-
+    Five circles give the vertices of a square inscribed in a circle, from its centre and one of its
+    points, and four do not. The given circle is not counted.
+  source_ref: >-
+    No source: the bound is found and proved here by an exhaustive search.
 tags:
 - compass-constructions
 - mohr-mascheroni

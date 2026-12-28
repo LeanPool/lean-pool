@@ -7,7 +7,9 @@ project:
     constructed with it from 0 and 1 are shown to form a field with square roots, which contains
     the intersections of its lines and circles. Two constructions are then proved step by step,
     the centre of a given circle in six circles, with the condition on the first radius for the
-    circles to meet, and the inscribed square.
+    circles to meet, and the inscribed square. The least number of circles is proved for four
+    problems, by a search that the kernel checks. It is 3 to double a segment, 6 for a midpoint,
+    6 for the centre of a circle and 5 for the inscribed square.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -34,6 +36,10 @@ status:
   - declaration: MohrMascheroni.NapoleonConstruction.eq_center
   - declaration: MohrMascheroni.exists_napoleon
   - declaration: MohrMascheroni.napoleon_square
+  - declaration: MohrMascheroni.isLeast_double
+  - declaration: MohrMascheroni.isLeast_midpoint
+  - declaration: MohrMascheroni.isLeast_center
+  - declaration: MohrMascheroni.isLeast_square
 automation:
   methods:
   - method: other
