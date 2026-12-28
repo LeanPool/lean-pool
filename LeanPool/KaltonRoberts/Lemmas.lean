@@ -176,9 +176,9 @@ theorem compact_reduction_from_local {α : Type*} [BooleanAlgebra α]
     intro i
     unfold addCondition
     exact isClosed_eq
-      ((continuous_apply (i.val.1 ⊔ i.val.2)).subtype_val)
-      (((continuous_apply i.val.1).subtype_val).add
-        ((continuous_apply i.val.2).subtype_val))
+      ((continuous_apply (i.val.1 ⊔ i.val.2)).subtypeVal)
+      (((continuous_apply i.val.1).subtypeVal).add
+        ((continuous_apply i.val.2).subtypeVal))
   have hfip : ∀ s : Finset (AddIdx α), (⋂ i ∈ s, addCondition f C i).Nonempty := by
     intro s
     let T : Finset α :=
