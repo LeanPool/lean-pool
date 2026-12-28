@@ -4,9 +4,10 @@ summary: >-
   The Coxeter group with m01 = p, m12 = q, m02 = 2, for p and q other than 1 and infinite orders
   included, acts on the sphere, the Euclidean plane or the upper half-plane according to the
   sign of 1/p + 1/q - 1/2, with reciprocal zero for an infinite order. The generator reflections
-  define a strict fundamental chamber with locally finite translates. The faces and the edges of
-  the tiling are cells, with p edges in a face and q at a vertex, and the group is the full group
-  of isometries of the tiling except for p = 2 and q infinite. The group is finite, infinite
+  define a strict fundamental chamber with locally finite translates. The open faces and edges
+  are cells. A face has p edges, infinitely many when p = 0. A vertex has q incident edges, and
+  there are no vertices when q = 0. The group is the full isometry group of the tiling except for
+  p = 2 and q = 0. The group is finite, infinite
   and solvable, or contains a free group on two generators, exactly in the three cases. The
   theorem on fundamental domains holds for Coxeter matrices with finitely many generators
   and for systems of reflections
@@ -61,16 +62,16 @@ main_results:
     chamber is a strict fundamental domain with locally finite translates.
 - declaration: LeanPool.RegularTilings.exists_cellular_tiling
   informal: >-
-    In the three cases the translates of a side of the chamber form a cell decomposition of the
-    space: the faces are homeomorphic to the plane and the edges to the line, every face has p
-    edges and every vertex is on q edges, infinitely many for an order 0. The
-    isometries of the space which preserve the union of the edges and the set of the vertices
-    are those of the Coxeter group, except for the symbol {2, 0}, where 0 is an infinite order.
+    In the three cases the chamber-side translates cover the edge set. Each open face is
+    homeomorphic to the plane and each open edge to the line. A face has p edges, infinitely many
+    when p = 0. Every vertex is on q edges, and the vertex set is empty when q = 0. The isometries
+    preserving the edge set and vertex set are those of the Coxeter group, except for {2, 0},
+    where 0 denotes infinite order.
 - declaration: LeanPool.RegularTilings.exists_isometry_not_act
   informal: >-
-    For the symbol {2, 0} the tiling is a family of parallel lines in the plane, without
-    vertices, and there is an isometry of the plane which preserves it and is not in the Coxeter
-    group.
+    For the symbol {2, 0}, there is a plane isometry that preserves the edge set and the
+    vertex set and lies outside the image of the Coxeter group. The proof uses a translation
+    along the parallel lines of this tiling.
 - declaration: LeanPool.RegularTilings.MirrorSystem.IsTame.isChamberAction
   informal: >-
     For an arbitrary Coxeter matrix with finitely many generators, if reflections of a proper

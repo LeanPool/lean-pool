@@ -9,10 +9,10 @@ project:
     of 1/p + 1/q - 1/2, using reciprocal zero for an infinite order. The generator reflections
     satisfy the prescribed cosine relations and the closed chamber is a strict fundamental domain
     with locally finite translates. Point stabilisers and freely acting subgroups are classified.
-    The faces and the edges of the tiling are cells, every face has p edges and every vertex is
-    on q edges, infinitely many for an infinite order, and W is the group of all the isometries
-    which preserve the union of the edges and the set of the vertices, except for p = 2 and q
-    infinite. In the three cases W is finite, infinite and solvable, or contains a free group on two
+    The open faces and edges are cells. A face has p edges for p nonzero and infinitely many for
+    p = 0. Each vertex lies on q edges, and there are no vertices when q = 0. The Coxeter group W
+    is the full group of isometries preserving the edge set and vertex set, except for p = 2 and
+    q = 0. In the three cases W is finite, infinite and solvable, or contains a free group on two
     generators, respectively. The chamber theorem applies to Coxeter matrices with finitely many
     generators and tame reflection systems on proper metric spaces. These results are classical.
   authors:

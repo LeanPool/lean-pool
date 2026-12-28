@@ -723,10 +723,10 @@ structure HasCells : Prop where
   edge : Nonempty (baseEdge cs S ≃ₜ ℝ)
 
 variable (S) in
-/-- The vertices, the edges and the faces of the tiling form a cell decomposition of the space, of
-type `{p, q}`: every face has `p` edges, every vertex is on `q` edges, an infinite number being
-written `0`. The faces are the components of the complement of the edges, and the open edges are the
-components of the complement of the vertices in `edgeSet`. -/
+/-- The vertices, edges and faces form a cell decomposition of type `{p, q}`. A face has `p`
+edges for `p ≠ 0` and infinitely many for `p = 0`. Every vertex is on `q` edges, and there are no
+vertices when `q = 0`. Faces are the components of the complement of the edge set. Open edges
+are the components after removing the vertices from `edgeSet`. -/
 structure IsCellular : Prop where
   /-- The union of the edges is closed. -/
   isClosed : IsClosed (edgeSet cs S)

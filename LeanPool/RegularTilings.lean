@@ -47,11 +47,11 @@ The three parts of the project are the following.
   `1 / p + 1 / q > 1 / 2`, in the Euclidean plane if `1 / p + 1 / q = 1 / 2`, or in the
   upper half-plane if `1 / p + 1 / q < 1 / 2`. The action is faithful and proper, and the closed
   chamber is a strict fundamental domain.
-* **The cells and the symmetries** (`exists_cellular_tiling`). The translates of a side of the
-  chamber form a cell decomposition: the faces are open discs and the edges open intervals, every
-  face has `p` edges and every vertex is on `q` edges, infinitely many for an infinite order. The
-  group is the group of all the isometries of the space which preserve the union of the edges and
-  the set of the vertices, except for `p = 2` and `q` infinite (`exists_isometry_not_act`).
+* **The cells and the symmetries** (`exists_cellular_tiling`). The translates of a chamber side
+  cover the edge set. Open faces are discs and open edges are intervals. A face has `p` edges
+  when `p ≠ 0` and infinitely many when `p = 0`. Each vertex is on `q` edges, and the vertex set
+  is empty when `q = 0`. The isometries preserving both the edge set and vertex set are those of
+  the Coxeter group, except for `p = 2` and `q = 0` (`exists_isometry_not_act`).
 * **The groups.** The group is finite in the first case, infinite and solvable in the second, and it
   contains a free group on two generators in the third; these are equivalences (`finite_iff`,
   `infinite_and_isSolvable_iff`, `exists_freeGroup_two_iff`).
