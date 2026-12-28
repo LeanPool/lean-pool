@@ -14,7 +14,7 @@ public import LeanPool.MandelbrotLocalConnectivity.Dependencies.Carleson.ToMathl
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 
-/-! # Weak norms and weak-type bounds -/
+/-! # Further weak norm and weak-type bounds -/
 
 @[expose] public section
 
@@ -42,10 +42,6 @@ variable [ENorm ε] {f g g₁ g₂ : α → ε}
 /- Proofs for this file can be found in
 Folland, Real Analysis. Modern Techniques and Their Applications, section 6.3. -/
 
-/-- The weak L^p norm of a function, for `p < ∞` -/
-def wnorm' (f : α → ε) (p : ℝ) (μ : Measure α) : ℝ≥0∞ :=
-  ⨆ t : ℝ≥0, t * distribution f t μ ^ (p : ℝ)⁻¹
-
 lemma wnorm'_zero (f : α → ε) (μ : Measure α) : wnorm' f 0 μ = ∞ := by
   simp only [wnorm', GroupWithZero.inv_zero, ENNReal.rpow_zero, mul_one, iSup_eq_top]
   refine fun b hb ↦ ⟨b.toNNReal + 1, ?_⟩
@@ -69,7 +65,7 @@ theorem wnorm'_eq_iSup_rpow_mul_rearrangement {p : ℝ} (hp : 0 < p) {f : α →
   calc _
     _ = ⨆ t, t * distribution f t μ ^ p⁻¹ := by
       rw [ENNReal.iSup_ennreal]
-      simp only [distibution_top, left_eq_sup]
+      simp only [distribution_top, left_eq_sup]
       rw [ENNReal.zero_rpow_of_pos hp', mul_zero]
       exact zero_le
   symm
@@ -147,18 +143,12 @@ theorem wnorm'_eq_iSup_rpow_mul_rearrangement {p : ℝ} (hp : 0 < p) {f : α →
     rw [← lt_rearrangement_iff_lt_distribution]
     rwa [ENNReal.div_lt_iff (by right; assumption) (by right; assumption), mul_comm]
 
-/-- The weak L^p norm of a function. -/
-def wnorm (f : α → ε) (p : ℝ≥0∞) (μ : Measure α) : ℝ≥0∞ :=
-  if p = ∞ then eLpNormEssSup f μ else wnorm' f (p.toReal) μ
-
 @[simp]
 lemma wnorm_zero : wnorm f 0 μ = ∞ := by
   simp [wnorm, wnorm'_zero]
 
 @[simp]
 lemma wnorm_top : wnorm f ⊤ μ = eLpNormEssSup f μ := by simp [wnorm]
-
-lemma wnorm_ne_top (h : p ≠ ⊤) : wnorm f p μ = wnorm' f p.toReal μ := by simp [wnorm, h]
 
 lemma wnorm_coe {p : ℝ≥0} : wnorm f p μ = wnorm' f p μ := by simp [wnorm]
 
@@ -293,10 +283,6 @@ lemma wnorm_iSup_of_monotone {α : Type*} [MeasurableSpace α] {p : ℝ≥0∞} 
       exact monotone_lt.comp (hf.apply₂ x)
 
 
-/-- A function is in weak-L^p if it is (strongly a.e.)-measurable and has finite weak L^p norm. -/
-def MemWLp [TopologicalSpace ε] (f : α → ε) (p : ℝ≥0∞) (μ : Measure α) : Prop :=
-  AEStronglyMeasurable f μ ∧ wnorm f p μ < ∞
-
 lemma MemWLp_zero [TopologicalSpace ε] : ¬ MemWLp f 0 μ := by
   simp [MemWLp, wnorm_zero]
 
@@ -373,20 +359,6 @@ lemma distribution_le [MeasurableSpace ε] [OpensMeasurableSpace ε]
   · grind
   · exact hf.eNorm.nullMeasurableSet_preimage measurableSet_Ioi
 
-lemma wnorm'_le_eLpNorm' (hf : AEStronglyMeasurable f μ) {p : ℝ} (p0 : 0 < p) :
-    wnorm' f p μ ≤ eLpNorm' f p μ := by
-  refine iSup_le (fun t ↦ ?_)
-  simp_rw [distribution, eLpNorm']
-  have p0' : 0 ≤ 1 / p := (div_pos one_pos p0).le
-  have set_eq : {x | ofNNReal t < ‖f x‖ₑ} = {x | ofNNReal t ^ p < ‖f x‖ₑ ^ p} := by
-    simp [ENNReal.rpow_lt_rpow_iff p0]
-  have : ofNNReal t = (ofNNReal t ^ p) ^ (1 / p) := by simp [p0.ne']
-  nth_rewrite 1 [inv_eq_one_div p, this, ← mul_rpow_of_nonneg _ _ p0', set_eq]
-  refine rpow_le_rpow ?_ p0'
-  refine le_trans ?_ <| mul_meas_ge_le_lintegral₀ (hf.eNorm.pow_const p) (ofNNReal t ^ p)
-  gcongr
-  exact fun x ↦ le_of_lt x
-
 lemma distribution_lt_top (hf : MemLp f p μ) (p_pos : 0 < p) (p_ne_top : p ≠ ∞) {t : ℝ≥0}
     (ht : 0 < t) : distribution f t μ < ∞ :=
   by
@@ -409,46 +381,17 @@ lemma distribution_lt_top (hf : MemLp f p μ) (p_pos : 0 < p) (p_ne_top : p ≠ 
     rw [h]
     simp only [zero_lt_top]
 
-lemma wnorm_le_eLpNorm (hf : AEStronglyMeasurable f μ) {p : ℝ≥0∞} (hp : 0 < p) :
-    wnorm f p μ ≤ eLpNorm f p μ := by
-  by_cases h : p = ⊤
-  · simp [h, wnorm, eLpNorm, hf]
-  · simpa [h, wnorm, eLpNorm, hp.ne', hf] using wnorm'_le_eLpNorm' hf (toReal_pos hp.ne' h)
-
-lemma MemLp.memWLp (hp : 0 < p) (hf : MemLp f p μ) : MemWLp f p μ :=
-  ⟨hf.aestronglyMeasurable, wnorm_le_eLpNorm hf.aestronglyMeasurable hp |>.trans_lt
-      hf.eLpNorm_lt_top⟩
-
 end ContinuousENorm
 
 section Defs
 
 variable [ENorm ε₁] [ENorm ε₂] [TopologicalSpace ε₁] [TopologicalSpace ε₂]
-/- Todo: define `MeasureTheory.WLp` as a subgroup, similar to `MeasureTheory.Lp` -/
-
-/-- An operator has weak type `(p, q)` if it is bounded as a map from `L^p` to weak `L^q`.
-`HasWeakType T p p' μ ν c` means that `T` has weak type `(p, p')` w.r.t. measures `μ`, `ν`
-and constant `c`. -/
-def HasWeakType (T : (α → ε₁) → (α' → ε₂)) (p p' : ℝ≥0∞) (μ : Measure α) (ν : Measure α')
-    (c : ℝ≥0∞) : Prop :=
-  ∀ f : α → ε₁, MemLp f p μ → AEStronglyMeasurable (T f) ν ∧ wnorm (T f) p' ν ≤ c * eLpNorm f p μ
-
 /-- A weaker version of `HasWeakType`. -/
 def HasBoundedWeakType {α α' : Type*} [Zero ε₁]
     {_x : MeasurableSpace α} {_x' : MeasurableSpace α'} (T : (α → ε₁) → (α' → ε₂))
     (p p' : ℝ≥0∞) (μ : Measure α) (ν : Measure α') (c : ℝ≥0∞) : Prop :=
   ∀ f : α → ε₁, BoundedFiniteSupport f μ →
   AEStronglyMeasurable (T f) ν ∧ wnorm (T f) p' ν ≤ c * eLpNorm f p μ
-
-/-- An operator has strong type `(p, q)` if it is bounded as an operator on `L^p → L^q`.
-`HasStrongType T p p' μ ν c` means that `T` has strong type (p, p') w.r.t. measures `μ`, `ν`
-and constant `c`. -/
-def HasStrongType {α α' : Type*}
-    {_x : MeasurableSpace α} {_x' : MeasurableSpace α'} (T : (α → ε₁) → (α' → ε₂))
-    (p p' : ℝ≥0∞) (μ : Measure α) (ν : Measure α') (c : ℝ≥0∞) : Prop :=
-  ∀ f : α → ε₁, MemLp f p μ → AEStronglyMeasurable (T f) ν ∧ eLpNorm (T f) p' ν ≤ c * eLpNorm f p μ
-
--- `HasBoundedStrongType` has moved to `Defs.lean`
 
 end Defs
 
@@ -458,10 +401,6 @@ section HasWeakType
 
 variable [TopologicalSpace ε₁] [ContinuousENorm ε₁] [TopologicalSpace ε₂] [ContinuousENorm ε₂]
     {f₁ : α → ε₁}
-
-lemma HasWeakType.memWLp (h : HasWeakType T p p' μ ν c) (hf₁ : MemLp f₁ p μ)
-    (hc : c < ⊤ := by finiteness) : MemWLp (T f₁) p' ν :=
-  ⟨(h f₁ hf₁).1, h f₁ hf₁ |>.2.trans_lt <| mul_lt_top hc hf₁.eLpNorm_lt_top⟩
 
 lemma HasWeakType.toReal {T : (α → ε₁) → (α' → ℝ≥0∞)} (h : HasWeakType T p p' μ ν c) :
     HasWeakType (T · · |>.toReal) p p' μ ν c :=
@@ -545,14 +484,6 @@ section HasStrongType
 
 variable [TopologicalSpace ε₁] [ContinuousENorm ε₁] [TopologicalSpace ε₂] [ContinuousENorm ε₂]
     {f₁ : α → ε₁}
-
-lemma HasStrongType.memLp (h : HasStrongType T p p' μ ν c) (hf₁ : MemLp f₁ p μ)
-    (hc : c < ⊤ := by finiteness) : MemLp (T f₁) p' ν :=
-  (h f₁ hf₁ |>.2.trans_lt <| mul_lt_top hc hf₁.eLpNorm_lt_top)
-
-lemma HasStrongType.hasWeakType (hp' : 0 < p')
-    (h : HasStrongType T p p' μ ν c) : HasWeakType T p p' μ ν c :=
-  fun f hf ↦ ⟨(h f hf).1, wnorm_le_eLpNorm (h f hf).1 hp' |>.trans (h f hf).2⟩
 
 lemma HasStrongType.toReal {T : (α → ε₁) → (α' → ℝ≥0∞)} (h : HasStrongType T p p' μ ν c) :
     HasStrongType (T · · |>.toReal) p p' μ ν c :=

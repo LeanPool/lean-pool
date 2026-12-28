@@ -56,6 +56,10 @@ related_formalizations:
   id: https://github.com/fpvandoorn/carleson/tree/7ffacc834e6cbd6bd75bd78b890a275eae7a2d29
   relationship: builds-on
   note: The imported proof uses a port of the required singular integral estimates.
+- name: FunctionSpaces in Lean Pool
+  id: https://github.com/LeanPool/lean-pool/blob/0d3d1a128ac9062359129a4ccbaed19c9a00d696/LeanPool/FunctionSpaces/Analysis/Lp/WeakType.lean
+  relationship: builds-on
+  note: The import uses the shared distribution, weak norm, and operator type declarations.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

@@ -7,6 +7,7 @@ Authors: Carleson project contributors
 -- Lean Pool changes include module paths and compatibility repairs.
 module
 
+public import LeanPool.FunctionSpaces.Analysis.Lp.WeakType
 public import LeanPool.MandelbrotLocalConnectivity.Dependencies.Carleson.ToMathlib.Misc
 
 /-! # Distributions and superlevel sets -/
@@ -70,21 +71,11 @@ lemma superlevelSet_const {a : ε} :
   unfold superlevelSet
   split_ifs with ht <;> simp [ht]
 
-/-! # The distribution function `d_f` -/
-
-/-- The distribution function of a function `f`.
-Todo: rename to something more Mathlib-appropriate. -/
-def distribution (f : α → ε) (t : ℝ≥0∞) (μ : Measure α) : ℝ≥0∞ :=
-  μ { x | t < ‖f x‖ₑ }
+/-! # Further properties of the distribution function -/
 
 lemma distribution_eq_measure_superlevelSet : distribution f t μ = μ (superlevelSet f t) := by rfl
 
-@[simp]
-lemma distibution_top (f : α → ε) (μ : Measure α) : distribution f ∞ μ = 0 := by simp [distribution]
-
-@[gcongr]
-lemma distribution_mono_right (h : t ≤ s) : distribution f s μ ≤ distribution f t μ :=
-  measure_mono fun _ a ↦ lt_of_le_of_lt h a
+attribute [gcongr] distribution_mono_right
 
 lemma distribution_mono_right' : Antitone (fun t ↦ distribution f t μ) :=
   fun _ _ h ↦ distribution_mono_right h
@@ -116,20 +107,6 @@ lemma distribution_toReal_eq {f : α → ℝ≥0∞} (hf : ∀ᵐ x ∂μ, f x �
   refine measure_congr (.set_eq ?_)
   filter_upwards [hf] with x hx
   simp [hx]
-
-lemma distribution_add_le_of_enorm {A : ℝ≥0∞}
-    (h : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ A * (‖g₁ x‖ₑ + ‖g₂ x‖ₑ)) :
-    distribution f (A * (t + s)) μ ≤ distribution g₁ t μ + distribution g₂ s μ := by
-  unfold distribution
-  have h₁ : μ ({x | A * (t + s) < ‖f x‖ₑ} \
-      ({x | t < ‖g₁ x‖ₑ} ∪ {x | s < ‖g₂ x‖ₑ})) = 0 := by
-    apply measure_mono_null ?_ h
-    intro x
-    simpa using fun h₁ h₂ h₃ ↦ lt_of_le_of_lt (by gcongr) h₁
-  calc
-    μ {x | A * (t + s) < ‖f x‖ₑ}
-      ≤ μ ({x | t < ‖g₁ x‖ₑ} ∪ {x | s < ‖g₂ x‖ₑ}) := measure_mono_ae' h₁
-    _ ≤ μ {x | t < ‖g₁ x‖ₑ} + μ {x | s < ‖g₂ x‖ₑ} := measure_union_le _ _
 
 lemma approx_above_superset (t₀ : ℝ≥0∞) :
     ⋃ n, (fun n : ℕ ↦ {x | t₀ + (↑n)⁻¹ < ‖f x‖ₑ}) n = {x | t₀ < ‖f x‖ₑ} := by
@@ -230,17 +207,7 @@ section distribution
 
 variable {ε' : Type*} [ENorm ε'] {f : α → ε} {g : α → ε'}
 
-@[gcongr only]
-lemma distribution_mono_left (h : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ ‖g x‖ₑ) :
-    distribution f t μ ≤ distribution g t μ := by
-  have h₀ : {x | t < ‖f x‖ₑ} \ {x | t < ‖g x‖ₑ} ⊆ {x | ¬‖f x‖ₑ ≤ ‖g x‖ₑ} := fun x ↦ by
-    simp_rw [Set.mem_sdiff, mem_ofPred_eq, not_lt, not_le, and_imp]
-    intro i₁ i₂; simpa using i₂.trans_lt i₁
-  calc
-    _ ≤ μ ({x | t < ‖f x‖ₑ} ∩ {x | t < ‖g x‖ₑ})
-      + μ ({x | t < ‖f x‖ₑ} \ {x | t < ‖g x‖ₑ}) := measure_le_inter_add_sdiff μ _ _
-    _ = μ ({x | t < ‖f x‖ₑ} ∩ {x | t < ‖g x‖ₑ}) := by rw [measure_mono_null h₀ h, add_zero]
-    _ ≤ _ := by apply measure_mono; simp
+attribute [gcongr only] distribution_mono_left
 
 @[gcongr only]
 lemma distribution_mono (h₁ : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ ‖g x‖ₑ) (h₂ : t ≤ s) :

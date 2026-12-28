@@ -72,12 +72,6 @@ def SubadditiveTrunc [ENorm ε] (T : (α → ε₁) → α' → ε) (A : ℝ≥0
   ∀ a : ℝ≥0∞, 0 < a → ∀ᵐ y ∂ν,
   ‖T (trunc f a + truncCompl f a) y‖ₑ ≤ A * (‖T (trunc f a) y‖ₑ + ‖T (truncCompl f a) y‖ₑ)
 
-/-- The operator is subadditive on functions satisfying `P` with constant `A`
-(this is almost vacuous if `A = ⊤`). -/
-def AESubadditiveOn [ENorm ε] (T : (α → ε₁) → α' → ε) (P : (α → ε₁) → Prop) (A : ℝ≥0∞)
-    (ν : Measure α') : Prop :=
-  ∀ (f g : α → ε₁), P f → P g → ∀ᵐ x ∂ν, ‖T (f + g) x‖ₑ ≤ A * (‖T f x‖ₑ + ‖T g x‖ₑ)
-
 namespace SubadditiveOn
 
 variable {P : (α → ε₁) → Prop} {A : ℝ≥0∞} {T : (α → ε₁) → α' → ε}
