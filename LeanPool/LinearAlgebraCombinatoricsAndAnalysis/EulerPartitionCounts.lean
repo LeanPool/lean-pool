@@ -16,40 +16,30 @@ import Mathlib.Tactic
 # Euler's counts of partitions: into `m` parts, into `m` distinct parts, into powers of two
 
 In *De partitione numerorum* (E191) Euler counts the partitions of `n` by the number of
-partitions into parts at most `m`, which he writes `n^(m)`. This file proves, for partitions
-in Mathlib's sense:
+partitions into parts at most `m`, which he writes `n^(m)`. This file proves the following
+counts, for partitions in Mathlib's sense.
 
-* the number of partitions of `n` into exactly `m` parts is the number of partitions of `n - m`
-  into parts at most `m` (`Nat.Partition.card_filter_card_parts_eq`, E191 § 27);
-* the number of partitions of `n` into `m` distinct parts is the number of partitions of
-  `n - m (m + 1) / 2` into parts at most `m` (`Nat.Partition.card_filter_card_parts_eq_and_nodup`,
-  E191 §§ 18–19);
-* the binary partitions, partitions into powers of two, satisfy `b(2n + 1) = b(2n)` and
-  `b(2n + 2) = b(2n + 1) + b(n + 1)` (`Nat.Partition.card_binaryPartitions_two_mul_add_one`,
-  `Nat.Partition.card_binaryPartitions_two_mul_add_two`, E191 § 50);
-* `(1 - x)(1 - x²)(1 - x⁴)⋯(1 - x^(2^(K-1)))` is `∑ (-1)^s(m) xᵐ` over `m < 2^K`, where `s(m)` is
-  the number of ones in the binary expansion of `m` (`Finset.prod_range_one_sub_pow_two_pow`,
-  E191 § 52), in any commutative ring.
+* When `n ≥ m`, the number of partitions of `n` into exactly `m` parts is the number of
+  partitions of `n - m` into parts at most `m`. The first count is zero when `n < m`
+  (`Nat.Partition.card_filter_card_parts_eq`, E191 § 27).
+* When `n ≥ m (m + 1) / 2`, the number of partitions of `n` into `m` distinct parts is the
+  number of partitions of `n - m (m + 1) / 2` into parts at most `m`. The first count is zero
+  below that threshold (`Nat.Partition.card_filter_card_parts_eq_and_nodup`, E191 §§ 18–19).
+* The binary partition counts satisfy `b(2n + 1) = b(2n)` and
+  `b(2n + 2) = b(2n + 1) + b(n + 1)` (`Nat.Partition.card_binaryPartitions_two_mul_add_one`
+  and `Nat.Partition.card_binaryPartitions_two_mul_add_two`, E191 § 50).
+* In any commutative ring, the product of `1 - x^(2^k)` for `k < K` is
+  `∑ (-1)^s(m) xᵐ` for `m < 2^K`, where `s(m)` is the binary digit sum
+  (`Finset.prod_range_one_sub_pow_two_pow`, the finite version of the sign series in E191 § 52).
 
-The two counts by parts are proved together, by induction, from Euler's recurrence
-`p(n, ≤ m + 1) = p(n, ≤ m) + p(n - m - 1, ≤ m + 1)` (`Nat.Partition.card_restricted_le_add_one`,
-E191 §§ 30–33): a partition has a part `1` or not; the part is taken away, or one is taken from
-every part. No conjugation of partitions is used.
+The two counts by parts are proved together by induction. Euler's recurrence
+`p(n, ≤ m + 1) = p(n, ≤ m) + p(n - m - 1, ≤ m + 1)` takes the second summand to be zero
+when `n < m + 1` (`Nat.Partition.card_restricted_le_add_one`, E191 §§ 30–33).
+The proof distinguishes partitions with a part `1` from those in which one can subtract
+one from every part. It uses no partition conjugation. The recurrence and the count by exactly
+`m` parts are supporting results. The Thue–Morse parity bit `b` gives the sign `(-1)^b`.
 
-The recurrence and the count by exactly `m` parts are supporting results. Both also follow from
-Tau Ceti: the recurrence from `Nat.Partition.card_filter_sup_eq_add_card_restricted` and
-`Nat.Partition.card_restricted_le_count`, the count by exactly `m` parts from these and the
-conjugation of partitions, `Nat.Partition.card_filter_card_parts_eq_card_filter_sup_eq`. The
-count by distinct parts, the binary partitions and the product are not found in Mathlib, Tau
-Ceti or the pool. The sequence `(-1)^s(m)` is the Thue–Morse sequence, Tau Ceti's
-`TauCeti.thueMorse` read in `ℤ`.
-
-Adapted from EulerArchivesProofs, module `E191`.
-
-## References
-
-* L. Euler, *De partitione numerorum* (E191), Novi Commentarii academiae scientiarum
-  Petropolitanae 3 (1750/51, printed 1753), 125–169, §§ 18–19, 27, 30–33, 50, 52.
+Adapted from Michel Hua's EulerArchivesProofs, module `E191`.
 -/
 
 @[expose] public section

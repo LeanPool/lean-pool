@@ -48,12 +48,12 @@ project:
     the decrease and convexity in the order from the order x − 1 on at a real argument x > 0.
     They show that the first root of Euler's equation for a pulse of sound along a row of
     particles (E136, § 47) lies between 1 − 3/(2L) and 1 for L ≥ 10 and tends to 1.
-    From Euler's De partitione numerorum (E191), the partitions of n into m distinct parts
-    are as many as the partitions of n − m(m + 1)/2 into parts at most m, the binary
-    partitions satisfy b(2n + 1) = b(2n) and b(2n + 2) = b(2n + 1) + b(n + 1), and
-    (1 − x)(1 − x²)(1 − x⁴)⋯(1 − x^(2^(K−1))) is the sum of (−1)^s(m) xᵐ over m < 2^K, s(m)
-    the binary digit sum. Euler's recurrence for partitions into parts at most m and the count
-    into exactly m parts are supporting results, also derivable from Tau Ceti.
+    From Euler's De partitione numerorum (E191), when n ≥ m(m + 1)/2 the partitions of n into
+    m distinct parts are as many as the partitions of n − m(m + 1)/2 into parts at most m.
+    Below that threshold there are none. The binary partition counts satisfy b(2n + 1) = b(2n)
+    and b(2n + 2) = b(2n + 1) + b(n + 1). In a commutative ring, the finite product of
+    1 − x^(2^k) over k < K is the sum of (−1)^s(m) xᵐ over m < 2^K, where s(m) is the binary
+    digit sum.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -113,6 +113,11 @@ sources:
   id: https://dlmf.nist.gov/10.12
   relationship: other
   note: Formula 10.12.1, for the generating function.
+- title: De partitione numerorum
+  id: https://scholarlycommons.pacific.edu/euler-works/191/
+  relationship: adapts
+  note: L. Euler (E191), Novi Commentarii academiae Petropolitanae 3 (1750/51, printed 1753),
+    125–169, §§ 18–19 and 50–52. The sign series has a finite commutative-ring formulation here.
 related_formalizations:
 - name: mycaule/lean-pool
   id: https://github.com/mycaule/lean-pool
@@ -150,6 +155,10 @@ related_formalizations:
   note: Source for both files on Bessel functions and Euler's equation. The series defined there
     is replaced by Mathlib's Bessel function, and the generating function holds here for complex
     arguments.
+- name: EulerArchivesProofs E191
+  id: https://github.com/Commutator-IO/EulerArchivesProofs/blob/6de5702bf49411d82b5d1a04e2098d961c2ae1c0/Euler/Combinatorics/E191.lean
+  relationship: adapts
+  note: Michel Hua's Lean source for the partition counts and the binary digit-sum product.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -192,10 +201,7 @@ status:
   - declaration: EulerSound.tendsto_firstRoot
   - declaration: EulerSound.isLeast_soundRoots_two
   - declaration: EulerSound.isLeast_soundRoots_three
-  - declaration: Nat.Partition.card_restricted_le_add_one
-  - declaration: Nat.Partition.card_filter_card_parts_eq
   - declaration: Nat.Partition.card_filter_card_parts_eq_and_nodup
-  - declaration: Nat.Partition.card_binaryPartitions_two_mul_add_one
   - declaration: Nat.Partition.card_binaryPartitions_two_mul_add_two
   - declaration: Finset.prod_range_one_sub_pow_two_pow
 automation:

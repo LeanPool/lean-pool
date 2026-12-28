@@ -47,9 +47,8 @@ Main declarations: `LinearMap.sum_powersetCard_two_prod_singularValues_add_le`, 
   `Complex.besselJ_succ_pos_lt`, `EulerSound.firstRoot_mem_Ioo`, `EulerSound.tendsto_firstRoot`,
   `Nat.Partition.card_filter_card_parts_eq_and_nodup`,
   `Nat.Partition.card_binaryPartitions_two_mul_add_two`, `Finset.prod_range_one_sub_pow_two_pow`
-Tags: singular-values, ky-fan-inequality, cauchy-binet, elementary-matrices, whitehead-lemma, euler
-MSC: 15A18, 15A15, 15A42, 19B10, 05A30, 11B65, 20F12, 20M10, 54C35, 54E52, 46L10, 28A25, 06D05,
-  05A17, 11P81
+Tags: singular-values, ky-fan-inequality, cauchy-binet, elementary-matrices, whitehead-lemma, euler, partitions
+MSC: 15A18, 15A15, 15A42, 19B10, 05A30, 11B65, 20F12, 20M10, 54C35, 54E52, 46L10, 28A25, 06D05, 05A17, 11P81
 -/
 
 /-! ## Supporting maximum-principle bound
