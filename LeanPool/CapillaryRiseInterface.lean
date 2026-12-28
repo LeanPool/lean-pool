@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.CapillaryRiseInterface.Regimes
 # Capillary column dynamics under a widening pore
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/267daafedb15b483ccee5f63e851a0cf9281648d/LeanPool/CapillaryRiseInterface
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.CapillaryRiseInterface.capillary_profile_exact`,
   `LeanPool.CapillaryRiseInterface.derived_height_law`,
