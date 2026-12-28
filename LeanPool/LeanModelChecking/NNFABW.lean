@@ -1329,7 +1329,9 @@ lemma until_mp {S} {φ₁ φ₂ : NNF S} {w} (H : (φ₁.until φ₂).toABW.lang
     · rw [Set.subset_def] at p_sub
       constructor
       · exact p_sub ((⟨φ₁.until φ₂, sub.refl⟩, 0), ⟨φ₁.until φ₂, sub.refl⟩) (by grind)
-      · intros k hk; simp only [nonpos_iff_eq_zero] at hk; subst hk
+      · intros k hk
+        have hk0 : k = 0 := Nat.eq_zero_of_le_zero hk
+        subst k
         simp only [zero_add]
         apply subformula_toABW_lang (sub.until_left sub.refl) G_acc p_sat p_sub
   next i ih =>
@@ -1607,8 +1609,7 @@ theorem NNF.toABW_lang {AP} (ψ : NNF AP) : ψ.toABW.language = ψ.language := b
       exists n
       revert w
       induction n
-      · simp only [add_zero, not_lt_zero, IsEmpty.forall_iff, implies_true, repeatAndNext,
-        forall_const]; rw [←g_ih]; grind
+      · simp only [add_zero, repeatAndNext]; rw [←g_ih]; grind
       next n ih =>
         intros w h1 h2
         simp only [repeatAndNext, language]
@@ -1655,7 +1656,11 @@ theorem NNF.toABW_lang {AP} (ψ : NNF AP) : ψ.toABW.language = ψ.language := b
             intros l; specialize this l; grind
           intros l
           induction l
-          next => intros _ h; simp only [nonpos_iff_eq_zero] at h; subst h; exact G.p_root
+          next =>
+            intros l' h
+            have h0 : l' = 0 := Nat.eq_zero_of_le_zero h
+            subst l'
+            exact G.p_root
           next l ih =>
             specialize ha _ ih
             grind
