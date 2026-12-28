@@ -179,7 +179,7 @@ def orderElimLHom (L : Language.{0, 0}) (B : SOBlock) :
     match n, r with
     | _, Sum.inl (Sum.inl s) => Sum.inl s
     | _, Sum.inl (Sum.inr .le) => ordVarSym L B
-    | _, Sum.inr s => Sum.inr ⟨Sum.inr s.1, s.2⟩
+    | _, Sum.inr s => Sum.inr ⟨Sum.inr s.val, s.property⟩
 
 /-- When the order variable is assigned (a relation equivalent to) the linear
 order of the structure, the extended structure is an expansion along

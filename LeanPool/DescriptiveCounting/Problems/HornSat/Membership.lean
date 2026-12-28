@@ -64,8 +64,8 @@ private theorem realize_hornSatKernel {A : Type} [Language.sat.Structure A]
         (@sumStructure _ _ A _ (satAssignBlock.structure ρ)) (hornCondKernel ⊓ satKernel)) ↔
       AtMostOnePositive A ∧
         ∀ c : A, RelMap satIsClause ![c] → ∃ x : A,
-          (RelMap satPosIn ![c, x] ∧ ρ satNuSym.1 fun _ => x) ∨
-            (RelMap satNegIn ![c, x] ∧ ¬ρ satNuSym.1 fun _ => x) := by
+          (RelMap satPosIn ![c, x] ∧ ρ satNuSym.val fun _ => x) ∨
+            (RelMap satNegIn ![c, x] ∧ ¬ρ satNuSym.val fun _ => x) := by
   let := satAssignBlock.structure ρ
   exact Formula.realize_inf.trans
     (and_congr (realize_hornCondKernel ρ) (realize_satKernel ρ))
@@ -83,7 +83,7 @@ theorem hornSat_sigmaSODefinable : SigmaSODefinable 1 HORNSAT := by
       (realize_hornSatKernel _).mpr ⟨hhorn, fun c hc => hν c hc⟩⟩
   · rintro ⟨ρ, hρ⟩
     obtain ⟨hhorn, hsat⟩ := (realize_hornSatKernel ρ).mp hρ
-    exact ⟨hhorn, fun a => ρ satNuSym.1 fun _ => a, hsat⟩
+    exact ⟨hhorn, fun a => ρ satNuSym.val fun _ => a, hsat⟩
 
 /-- HORN-SAT is in NP. -/
 theorem hornSat_mem_NP : HORNSAT ∈ NP :=

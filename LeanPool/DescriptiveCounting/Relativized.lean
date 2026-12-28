@@ -105,7 +105,8 @@ def mapRelLEquiv (e : M ≃[L] N) : I.MapRel M ≃[L'] I.MapRel N where
   invFun x := ⟨(x.val.1, fun j => e.symm (x.val.2 j)),
     (StrongHomClass.realize_formula e.symm (I.domFormula x.val.1)).mpr x.property⟩
   left_inv x := Subtype.ext (Prod.ext_iff.mpr ⟨rfl, funext fun j => e.symm_apply_apply (x.val.2 j)⟩)
-  right_inv x := Subtype.ext (Prod.ext_iff.mpr ⟨rfl, funext fun j => e.apply_symm_apply (x.val.2 j)⟩)
+  right_inv x :=
+    Subtype.ext (Prod.ext_iff.mpr ⟨rfl, funext fun j => e.apply_symm_apply (x.val.2 j)⟩)
   map_fun' f := isEmptyElim f
   map_rel' _ _ := by
     rw [RelFOInterpretation.relMap_mapRel, RelFOInterpretation.relMap_mapRel]

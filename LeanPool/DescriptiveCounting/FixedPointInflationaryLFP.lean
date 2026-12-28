@@ -139,8 +139,8 @@ instance : Finite (SubIx d) :=
       x ∈ subs (stepB d i)}))
 
 /-- The binder depth of a subformula index is within the evaluation block. -/
-theorem subIx_le_hX (x : SubIx d) : x.2.1.1 ≤ hX d :=
-  le_trans (fst_le_contextBound x.2.2) (contextBound_le_hX d x.1)
+theorem subIx_le_hX (x : SubIx d) : x.2.val.1 ≤ hX d :=
+  le_trans (fst_le_contextBound x.2.property) (contextBound_le_hX d x.1)
 
 /-- The relation variables of the translated program: the answer variables
 `R`, the stages `S`, their complements `N`, the truth/falsity relations
@@ -171,8 +171,8 @@ their binder depth, accumulators one more. -/
 noncomputable def trArity : TrIx d → ℕ
   | Sum.inl i => d.B.arity i
   | Sum.inr (Sum.inl (_, _, i)) => hm d + d.B.arity i
-  | Sum.inr (Sum.inr (Sum.inl (_, x, _))) => hm d + x.2.1.1
-  | Sum.inr (Sum.inr (Sum.inr (_, x))) => hm d + x.2.1.1 + 1
+  | Sum.inr (Sum.inr (Sum.inl (_, x, _))) => hm d + x.2.val.1
+  | Sum.inr (Sum.inr (Sum.inr (_, x))) => hm d + x.2.val.1 + 1
 
 /-- The block of the translated program. -/
 noncomputable def trBlock : SOBlock := ⟨TrIx d, trArity d⟩
@@ -234,15 +234,15 @@ noncomputable def nAt (j : Fin (hs d)) (i : d.B.ι) (ts : Fin (hm d) → Fin (kk
 
 /-- A truth or falsity atom of a subformula at a stage. -/
 noncomputable def tfAt (j : Fin (hs d)) (x : SubIx d) (b : Bool)
-    (ts : Fin (hm d) → Fin (kk d)) (es : Fin x.2.1.1 → Fin (kk d)) :
+    (ts : Fin (hm d) → Fin (kk d)) (es : Fin x.2.val.1 → Fin (kk d)) :
     SOAtom (trBlock d) (kk d) :=
   ⟨tfIx d j x b, Fin.addCases ts es⟩
 
 /-- An accumulator atom of a subformula at a stage. -/
 noncomputable def acAt (j : Fin (hs d)) (x : SubIx d)
-    (ts : Fin (hm d) → Fin (kk d)) (es : Fin (x.2.1.1 + 1) → Fin (kk d)) :
+    (ts : Fin (hm d) → Fin (kk d)) (es : Fin (x.2.val.1 + 1) → Fin (kk d)) :
     SOAtom (trBlock d) (kk d) :=
-  ⟨acIx d j x, Fin.addCases (m := hm d) (n := x.2.1.1 + 1) ts es⟩
+  ⟨acIx d j x, Fin.addCases (m := hm d) (n := x.2.val.1 + 1) ts es⟩
 
 /-! ### The rules of the translated program -/
 
@@ -262,7 +262,7 @@ def rootSub (i : d.B.ι) : SubIx d :=
   ⟨i, ⟨⟨d.B.arity i + 0, stepB d i⟩, self_mem_subs (stepB d i)⟩⟩
 
 /-- The evaluation selector of the root subformula is the atom tuple. -/
-noncomputable def rootSel (i : d.B.ι) : Fin ((rootSub d i).2.1.1) → Fin (kk d) :=
+noncomputable def rootSel (i : d.B.ι) : Fin ((rootSub d i).2.val.1) → Fin (kk d) :=
   eSel d (subIx_le_hX d (rootSub d i))
 
 /-! #### The stage rules -/
@@ -354,18 +354,18 @@ noncomputable def evalClauses (j : Fin (hs d)) (x : SubIx d) :
        head := some (tfAt d j ⟨i, ⟨⟨n, .rel (Sum.inl r) ts⟩, hmem⟩⟩ false (vT1 d)
          (eSel d (subIx_le_hX d ⟨i, ⟨⟨n, .rel (Sum.inl r) ts⟩, hmem⟩⟩))) }]
   | ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩⟩ =>
-    [{ guard := listInf ((List.finRange (d.B.arity r.1)).map fun q =>
-         Term.equal (Term.var (xa d r.1 q))
+    [{ guard := listInf ((List.finRange (d.B.arity r.val)).map fun q =>
+         Term.equal (Term.var (xa d r.val q))
            (evTerm d (subIx_le_hX d ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩⟩)
-             (ts (Fin.cast r.2 q))))
-       body := [sAt d j r.1 (vT1 d) (xa d r.1)]
+             (ts (Fin.cast r.property q))))
+       body := [sAt d j r.val (vT1 d) (xa d r.val)]
        head := some (tfAt d j ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩⟩ true (vT1 d)
          (eSel d (subIx_le_hX d ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩⟩))) },
-     { guard := listInf ((List.finRange (d.B.arity r.1)).map fun q =>
-         Term.equal (Term.var (xa d r.1 q))
+     { guard := listInf ((List.finRange (d.B.arity r.val)).map fun q =>
+         Term.equal (Term.var (xa d r.val q))
            (evTerm d (subIx_le_hX d ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩⟩)
-             (ts (Fin.cast r.2 q))))
-       body := [nAt d j r.1 (vT1 d) (xa d r.1)]
+             (ts (Fin.cast r.property q))))
+       body := [nAt d j r.val (vT1 d) (xa d r.val)]
        head := some (tfAt d j ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩⟩ false (vT1 d)
          (eSel d (subIx_le_hX d ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩⟩))) }]
   | ⟨i, ⟨⟨n, .imp a b⟩, hmem⟩⟩ =>
@@ -421,7 +421,7 @@ of its step formula. -/
 noncomputable def evalRules : HornProgram (L.sum Language.order) (trBlock d) (kk d) :=
   (List.finRange (hs d)).flatMap fun j =>
     (d.B.idxList).flatMap fun i =>
-      (subs (stepB d i)).attach.flatMap fun x => evalClauses d j ⟨i, ⟨x.1, x.2⟩⟩
+      (subs (stepB d i)).attach.flatMap fun x => evalClauses d j ⟨i, ⟨x.val, x.property⟩⟩
 
 /-- The rules of the translated program. -/
 noncomputable def trRules : HornProgram (L.sum Language.order) (trBlock d) (kk d) :=
@@ -488,7 +488,7 @@ noncomputable def evalT (r : ℕ) {n : ℕ}
 /-- The intended accumulator of a universally quantified subformula at a
 stage: the quantified subformula holds up to the last argument. Other
 subformulas have no accumulator; theirs is empty. -/
-noncomputable def canonAc (r : ℕ) : (x : SubIx d) → (Fin (x.2.1.1 + 1) → A) → Prop :=
+noncomputable def canonAc (r : ℕ) : (x : SubIx d) → (Fin (x.2.val.1 + 1) → A) → Prop :=
   fun x =>
     match x with
     | ⟨_, ⟨⟨n, .all χ⟩, _⟩⟩ => fun w =>
@@ -505,13 +505,13 @@ noncomputable def canonAssign : (trBlock d).Assignment A := fun ix =>
   | Sum.inr (Sum.inl (true, j, i)) => canonS d A j i
   | Sum.inr (Sum.inl (false, j, i)) => canonN d A j i
   | Sum.inr (Sum.inr (Sum.inl (j, x, true))) => fun w =>
-      evalT d A (srank d A j fun q => w (Fin.castAdd x.2.1.1 q)) x.2.1.2
+      evalT d A (srank d A j fun q => w (Fin.castAdd x.2.val.1 q)) x.2.val.2
         fun q => w (Fin.natAdd (hm d) q)
   | Sum.inr (Sum.inr (Sum.inl (j, x, false))) => fun w =>
-      ¬evalT d A (srank d A j fun q => w (Fin.castAdd x.2.1.1 q)) x.2.1.2
+      ¬evalT d A (srank d A j fun q => w (Fin.castAdd x.2.val.1 q)) x.2.val.2
         fun q => w (Fin.natAdd (hm d) q)
   | Sum.inr (Sum.inr (Sum.inr (j, x))) => fun w =>
-      canonAc d A (srank d A j fun q => w (Fin.castAdd (x.2.1.1 + 1) q)) x
+      canonAc d A (srank d A j fun q => w (Fin.castAdd (x.2.val.1 + 1) q)) x
         fun q => w (Fin.natAdd (hm d) q)
 
 /-! #### Atom characterizations under the canonical assignment -/
@@ -554,50 +554,50 @@ private theorem nAt_holds {j : Fin (hs d)} {i : d.B.ι} {ts : Fin (hm d) → Fin
   rw [ha, hb]
 
 private theorem tAt_holds {j : Fin (hs d)} {x : SubIx d} {ts : Fin (hm d) → Fin (kk d)}
-    {es : Fin x.2.1.1 → Fin (kk d)} {V : Fin (kk d) → A} :
+    {es : Fin x.2.val.1 → Fin (kk d)} {V : Fin (kk d) → A} :
     (tfAt d j x true ts es).Holds (canonAssign d A) V ↔
-      evalT d A (srank d A j fun q => V (ts q)) x.2.1.2 fun q => V (es q) := by
+      evalT d A (srank d A j fun q => V (ts q)) x.2.val.2 fun q => V (es q) := by
   have h0 : (tfAt d j x true ts es).Holds (canonAssign d A) V ↔
       evalT d A (srank d A j fun q =>
-          (fun p => V (Fin.addCases ts es p)) (Fin.castAdd x.2.1.1 q)) x.2.1.2
+          (fun p => V (Fin.addCases ts es p)) (Fin.castAdd x.2.val.1 q)) x.2.val.2
         (fun q => (fun p => V (Fin.addCases ts es p)) (Fin.natAdd (hm d) q)) := Iff.rfl
   rw [h0]
-  have ha : (fun q => (fun p => V (Fin.addCases ts es p)) (Fin.castAdd x.2.1.1 q)) =
+  have ha : (fun q => (fun p => V (Fin.addCases ts es p)) (Fin.castAdd x.2.val.1 q)) =
       fun q => V (ts q) := funext fun q => congrArg V (Fin.addCases_left q)
   have hb : (fun q => (fun p => V (Fin.addCases ts es p)) (Fin.natAdd (hm d) q)) =
       fun q => V (es q) := funext fun q => congrArg V (Fin.addCases_right q)
   rw [ha, hb]
 
 private theorem fAt_holds {j : Fin (hs d)} {x : SubIx d} {ts : Fin (hm d) → Fin (kk d)}
-    {es : Fin x.2.1.1 → Fin (kk d)} {V : Fin (kk d) → A} :
+    {es : Fin x.2.val.1 → Fin (kk d)} {V : Fin (kk d) → A} :
     (tfAt d j x false ts es).Holds (canonAssign d A) V ↔
-      ¬evalT d A (srank d A j fun q => V (ts q)) x.2.1.2 fun q => V (es q) := by
+      ¬evalT d A (srank d A j fun q => V (ts q)) x.2.val.2 fun q => V (es q) := by
   have h0 : (tfAt d j x false ts es).Holds (canonAssign d A) V ↔
       ¬evalT d A (srank d A j fun q =>
-          (fun p => V (Fin.addCases ts es p)) (Fin.castAdd x.2.1.1 q)) x.2.1.2
+          (fun p => V (Fin.addCases ts es p)) (Fin.castAdd x.2.val.1 q)) x.2.val.2
         (fun q => (fun p => V (Fin.addCases ts es p)) (Fin.natAdd (hm d) q)) := Iff.rfl
   rw [h0]
-  have ha : (fun q => (fun p => V (Fin.addCases ts es p)) (Fin.castAdd x.2.1.1 q)) =
+  have ha : (fun q => (fun p => V (Fin.addCases ts es p)) (Fin.castAdd x.2.val.1 q)) =
       fun q => V (ts q) := funext fun q => congrArg V (Fin.addCases_left q)
   have hb : (fun q => (fun p => V (Fin.addCases ts es p)) (Fin.natAdd (hm d) q)) =
       fun q => V (es q) := funext fun q => congrArg V (Fin.addCases_right q)
   rw [ha, hb]
 
 private theorem acAt_holds {j : Fin (hs d)} {x : SubIx d} {ts : Fin (hm d) → Fin (kk d)}
-    {es : Fin (x.2.1.1 + 1) → Fin (kk d)} {V : Fin (kk d) → A} :
+    {es : Fin (x.2.val.1 + 1) → Fin (kk d)} {V : Fin (kk d) → A} :
     (acAt d j x ts es).Holds (canonAssign d A) V ↔
       canonAc d A (srank d A j fun q => V (ts q)) x fun q => V (es q) := by
   have h0 : (acAt d j x ts es).Holds (canonAssign d A) V ↔
       canonAc d A (srank d A j fun q =>
-          (fun p => V (Fin.addCases (m := hm d) (n := x.2.1.1 + 1) ts es p))
-            (Fin.castAdd (x.2.1.1 + 1) q)) x
-        (fun q => (fun p => V (Fin.addCases (m := hm d) (n := x.2.1.1 + 1) ts es p))
+          (fun p => V (Fin.addCases (m := hm d) (n := x.2.val.1 + 1) ts es p))
+            (Fin.castAdd (x.2.val.1 + 1) q)) x
+        (fun q => (fun p => V (Fin.addCases (m := hm d) (n := x.2.val.1 + 1) ts es p))
           (Fin.natAdd (hm d) q)) := Iff.rfl
   rw [h0]
-  have ha : (fun q => (fun p => V (Fin.addCases (m := hm d) (n := x.2.1.1 + 1) ts es p))
-      (Fin.castAdd (x.2.1.1 + 1) q)) = fun q => V (ts q) :=
+  have ha : (fun q => (fun p => V (Fin.addCases (m := hm d) (n := x.2.val.1 + 1) ts es p))
+      (Fin.castAdd (x.2.val.1 + 1) q)) = fun q => V (ts q) :=
     funext fun q => congrArg V (Fin.addCases_left q)
-  have hb : (fun q => (fun p => V (Fin.addCases (m := hm d) (n := x.2.1.1 + 1) ts es p))
+  have hb : (fun q => (fun p => V (Fin.addCases (m := hm d) (n := x.2.val.1 + 1) ts es p))
       (Fin.natAdd (hm d) q)) = fun q => V (es q) :=
     funext fun q => congrArg V (Fin.addCases_right q)
   rw [ha, hb]
@@ -750,7 +750,8 @@ private theorem evalT_rel_inr {r n l : ℕ} {rl : d.B.lang.Relations l}
     {ts : Fin l → ((L.sum Language.order).sum d.B.lang).Term (Empty ⊕ Fin n)}
     {v : Fin n → A} :
     evalT d A r (.rel (Sum.inr rl) ts) v ↔
-      d.inflStage A r rl.1 fun q => evTermVal (d := d) (A := A) r v (ts (Fin.cast rl.2 q)) :=
+      d.inflStage A r rl.val fun q =>
+        evTermVal (d := d) (A := A) r v (ts (Fin.cast rl.property q)) :=
   Iff.rfl
 
 /-- Truth of a step formula at a stage is one application of the step. -/
@@ -907,10 +908,10 @@ theorem evalClauses_sound {j : Fin (hs d)} {x : SubIx d}
       · rintro ⟨hg, hb⟩
         have hS := sAt_holds.mp (hb _ (List.mem_cons_self ..))
         refine tAt_holds.mpr (evalT_rel_inr.mpr ?_)
-        have htup : (fun q => V (xa d r.1 q)) =
+        have htup : (fun q => V (xa d r.val q)) =
             fun q => evTermVal (d := d) (A := A) (srank d A j fun p => V (vT1 d p))
               (fun p => V (eSel d (subIx_le_hX d ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩,
-                hmem⟩⟩) p)) (ts (Fin.cast r.2 q)) := by
+                hmem⟩⟩) p)) (ts (Fin.cast r.property q)) := by
           funext q
           have h := (realize_listInf _).mp hg _
             (List.mem_map.mpr ⟨q, List.mem_finRange q, rfl⟩)
@@ -923,10 +924,10 @@ theorem evalClauses_sound {j : Fin (hs d)} {x : SubIx d}
         have hN := nAt_holds.mp (hb _ (List.mem_cons_self ..))
         refine fAt_holds.mpr fun h => ?_
         have h2 := evalT_rel_inr.mp h
-        have htup : (fun q => V (xa d r.1 q)) =
+        have htup : (fun q => V (xa d r.val q)) =
             fun q => evTermVal (d := d) (A := A) (srank d A j fun p => V (vT1 d p))
               (fun p => V (eSel d (subIx_le_hX d ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩,
-                hmem⟩⟩) p)) (ts (Fin.cast r.2 q)) := by
+                hmem⟩⟩) p)) (ts (Fin.cast r.property q)) := by
           funext q
           have h' := (realize_listInf _).mp hg _
             (List.mem_map.mpr ⟨q, List.mem_finRange q, rfl⟩)
@@ -1158,7 +1159,7 @@ private theorem mem_trRules_evalClauses {j : Fin (hs d)} {x : SubIx d} {c}
   rw [trRules]
   refine List.mem_append_right _ (List.mem_flatMap.mpr ⟨j, List.mem_finRange j, ?_⟩)
   refine List.mem_flatMap.mpr ⟨x.1, d.B.mem_idxList x.1, ?_⟩
-  refine List.mem_flatMap.mpr ⟨⟨x.2.1, x.2.2⟩, List.mem_attach _ _, ?_⟩
+  refine List.mem_flatMap.mpr ⟨⟨x.2.val, x.2.property⟩, List.mem_attach _ _, ?_⟩
   exact h
 
 /-! #### The subformula relations are derivable -/
@@ -1335,14 +1336,14 @@ private theorem derives_tf_rel {j : Fin (hs d)} {t : Fin (hm d) → A} {n l : �
       rw [LFPHorn.comp_addCases, hV, packV_comp_vT1, packV_comp_eSel_pad]
   · -- a block atom: read the stage or its complement
     have hle := subIx_le_hX d ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩⟩
-    set xt : Fin (d.B.arity r.1) → A :=
-      fun q => evTermVal (d := d) (A := A) (srank d A j t) v (ts (Fin.cast r.2 q))
+    set xt : Fin (d.B.arity r.val) → A :=
+      fun q => evTermVal (d := d) (A := A) (srank d A j t) v (ts (Fin.cast r.property q))
       with hxt
     have hguard : ∀ (V : Fin (kk d) → A), (fun q => V (eSel d hle q)) = v →
-        (fun q => V (xa d r.1 q)) = xt →
-        (listInf ((List.finRange (d.B.arity r.1)).map fun q =>
-          Term.equal (Term.var (xa d r.1 q))
-            (evTerm d hle (ts (Fin.cast r.2 q))))).Realize V := by
+        (fun q => V (xa d r.val q)) = xt →
+        (listInf ((List.finRange (d.B.arity r.val)).map fun q =>
+          Term.equal (Term.var (xa d r.val q))
+            (evTerm d hle (ts (Fin.cast r.property q))))).Realize V := by
       intro V hE hXa
       rw [realize_listInf]
       intro φ hφ
@@ -1353,10 +1354,10 @@ private theorem derives_tf_rel {j : Fin (hs d)} {t : Fin (hm d) → A} {n l : �
     constructor
     · intro h
       have hcmem : (HornClause.mk
-          (listInf ((List.finRange (d.B.arity r.1)).map fun q =>
-            Term.equal (Term.var (xa d r.1 q))
-              (evTerm d hle (ts (Fin.cast r.2 q)))))
-          [sAt d j r.1 (vT1 d) (xa d r.1)]
+          (listInf ((List.finRange (d.B.arity r.val)).map fun q =>
+            Term.equal (Term.var (xa d r.val q))
+              (evTerm d hle (ts (Fin.cast r.property q)))))
+          [sAt d j r.val (vT1 d) (xa d r.val)]
           (some (tfAt d j ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩⟩ true (vT1 d)
             (eSel d hle)))) ∈ trRules d :=
         mem_trRules_evalClauses (x := ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩⟩)
@@ -1365,17 +1366,17 @@ private theorem derives_tf_rel {j : Fin (hs d)} {t : Fin (hm d) → A} {n l : �
         (Classical.arbitrary A) with hV
       have hE : (fun q => V (eSel d hle q)) = v := by
         rw [hV, packV_comp_eSel_pad]
-      have hXa : (fun q => V (xa d r.1 q)) = xt := by
+      have hXa : (fun q => V (xa d r.val q)) = xt := by
         rw [hV, packV_comp_xa_pad]
       have hT1 : (fun q => V (vT1 d q)) = t := by rw [hV, packV_comp_vT1]
-      have hb : ∀ b ∈ [sAt d j r.1 (vT1 d) (xa d r.1)],
+      have hb : ∀ b ∈ [sAt d j r.val (vT1 d) (xa d r.val)],
           Derives (trRules d) ⟨b.idx, fun q => V (b.args q)⟩ := by
         intro b hb
         rw [List.mem_singleton] at hb
         subst hb
-        have hkey := hS r.1 xt (evalT_rel_inr.mp h)
+        have hkey := hS r.val xt (evalT_rel_inr.mp h)
         refine LFPHorn.derives_congr_tuple ?_ hkey
-        change _ = fun q => V (Fin.addCases (vT1 d) (xa d r.1) q)
+        change _ = fun q => V (Fin.addCases (vT1 d) (xa d r.val) q)
         rw [LFPHorn.comp_addCases, hT1, hXa]
       have key := Derives.rule (rules := trRules d) hcmem
         (a := tfAt d j ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩⟩ true (vT1 d)
@@ -1385,10 +1386,10 @@ private theorem derives_tf_rel {j : Fin (hs d)} {t : Fin (hm d) → A} {n l : �
       rw [LFPHorn.comp_addCases, hT1, hE]
     · intro h
       have hcmem : (HornClause.mk
-          (listInf ((List.finRange (d.B.arity r.1)).map fun q =>
-            Term.equal (Term.var (xa d r.1 q))
-              (evTerm d hle (ts (Fin.cast r.2 q)))))
-          [nAt d j r.1 (vT1 d) (xa d r.1)]
+          (listInf ((List.finRange (d.B.arity r.val)).map fun q =>
+            Term.equal (Term.var (xa d r.val q))
+              (evTerm d hle (ts (Fin.cast r.property q)))))
+          [nAt d j r.val (vT1 d) (xa d r.val)]
           (some (tfAt d j ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩⟩ false (vT1 d)
             (eSel d hle)))) ∈ trRules d :=
         mem_trRules_evalClauses (x := ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩⟩)
@@ -1397,17 +1398,17 @@ private theorem derives_tf_rel {j : Fin (hs d)} {t : Fin (hm d) → A} {n l : �
         (Classical.arbitrary A) with hV
       have hE : (fun q => V (eSel d hle q)) = v := by
         rw [hV, packV_comp_eSel_pad]
-      have hXa : (fun q => V (xa d r.1 q)) = xt := by
+      have hXa : (fun q => V (xa d r.val q)) = xt := by
         rw [hV, packV_comp_xa_pad]
       have hT1 : (fun q => V (vT1 d q)) = t := by rw [hV, packV_comp_vT1]
-      have hb : ∀ b ∈ [nAt d j r.1 (vT1 d) (xa d r.1)],
+      have hb : ∀ b ∈ [nAt d j r.val (vT1 d) (xa d r.val)],
           Derives (trRules d) ⟨b.idx, fun q => V (b.args q)⟩ := by
         intro b hb
         rw [List.mem_singleton] at hb
         subst hb
-        have hkey := hN r.1 xt fun h2 => h (evalT_rel_inr.mpr h2)
+        have hkey := hN r.val xt fun h2 => h (evalT_rel_inr.mpr h2)
         refine LFPHorn.derives_congr_tuple ?_ hkey
-        change _ = fun q => V (Fin.addCases (vT1 d) (xa d r.1) q)
+        change _ = fun q => V (Fin.addCases (vT1 d) (xa d r.val) q)
         rw [LFPHorn.comp_addCases, hT1, hXa]
       have key := Derives.rule (rules := trRules d) hcmem
         (a := tfAt d j ⟨i, ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩⟩ false (vT1 d)
