@@ -13,12 +13,10 @@ entry_module: LeanPool.AgcDarkGalaxy
 license: Apache-2.0
 authors:
 - Joseph Bolle
-- Kai
 source:
   title: Original AgcDarkGalaxy Lean development
   authors:
   - Joseph Bolle
-  - Kai
   github_repo: malahydeal/lean-pool
   url: https://github.com/malahydeal/lean-pool/tree/ca226f8e02dce51b76197bd74c0cf7b129d83eee/LeanPool/AgcDarkGalaxy
   license: Apache-2.0
