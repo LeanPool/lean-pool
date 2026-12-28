@@ -52,7 +52,7 @@ private theorem card_filter_mem_parts {P : ℕ → Prop} [DecidablePred P] {n a 
     (h1 : 1 ≤ a) (ha : a ≤ n) :
     #((restricted n P).filter (a ∈ ·.parts)) = #(restricted (n - a) P) := by
   refine card_bij' (fun p hp => partitionWithPartEquiv h1 ha ⟨p, (mem_filter.1 hp).2⟩)
-    (fun q _ => ((partitionWithPartEquiv h1 ha).symm q).1) ?_ ?_ ?_ ?_
+    (fun q _ => ((partitionWithPartEquiv h1 ha).symm q).val) ?_ ?_ ?_ ?_
   · intro p hp
     simp only [restricted, mem_filter, mem_univ, true_and] at hp ⊢
     intro i hi
@@ -216,7 +216,7 @@ private theorem card_remove_one (b : Bool) {n m : ℕ} (hn : 1 ≤ n) (hm : 1 �
     #((cuts b n m).filter (1 ∈ ·.parts)) =
       #((cuts b (n - 1) (m - 1)).filter fun q => b = true → 1 ∉ q.parts) := by
   refine card_bij' (fun p hp => partitionWithPartEquiv le_rfl hn ⟨p, (mem_filter.1 hp).2⟩)
-    (fun q _ => ((partitionWithPartEquiv le_rfl hn).symm q).1) ?_ ?_ ?_ ?_
+    (fun q _ => ((partitionWithPartEquiv le_rfl hn).symm q).val) ?_ ?_ ?_ ?_
   · intro p hp
     have h1 := (mem_filter.1 hp).2
     have hp' := mem_filter.1 (mem_filter.1 hp).1
