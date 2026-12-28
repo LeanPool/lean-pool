@@ -25,13 +25,11 @@ entry_module: LeanPool.PreparedMeanField
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: PreparedMeanField original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/ed9a18b7cbaefd9d8ae07074ed999a09b79ac0bc/LeanPool/PreparedMeanField
   github_repo: malahydeal/lean-pool
   commit: ed9a18b7cbaefd9d8ae07074ed999a09b79ac0bc
