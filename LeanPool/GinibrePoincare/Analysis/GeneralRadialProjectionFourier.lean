@@ -97,7 +97,7 @@ theorem continuous_circle_mem_closed_span_fourierCoeff
     have he := (innerSL ℂ w).integral_comp_comm hi
     have hz : inner ℂ w (AddCircle.fourierCoeff f k) = 0 :=
       K.inner_left_of_mem_orthogonal (Submodule.subset_span (mem_range_self k)) hw
-    rw [fourierCoeff] at hz ⊢
+    unfold AddCircle.fourierCoeff at hz ⊢
     simpa only [g, ContinuousMap.coe_mk, innerSL_apply_apply, inner_smul_right, smul_eq_mul] using
         he.trans hz
   have he := continuous_circle_eq_zero_of_fourierCoeff_zero g hg

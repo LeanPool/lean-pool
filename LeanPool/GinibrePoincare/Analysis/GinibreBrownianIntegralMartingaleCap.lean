@@ -60,7 +60,7 @@ theorem realMartingaleHorizonCap_martingale
     exact (hM.stronglyAdapted (min t T)).mono (F.mono (min_le_left _ _))
   · intro s t hst
     by_cases hs : s ≤ T
-    · have hh := hM.condExp_ae_eq s (min t T) (le_min hst hs)
+    · have hh := hM.condExp_ae_eq (le_min hst hs)
       simpa only [realMartingaleHorizonCap, min_eq_left hs] using hh
     · have hTs : T ≤ s := (not_le.mp hs).le
       have hTt : T ≤ t := hTs.trans hst

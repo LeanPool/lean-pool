@@ -64,13 +64,14 @@ theorem realMartingale_square_submartingale (P : Measure Ω)
     Submartingale (fun i ω => (M i ω)^2) ℱ P := by
   refine ⟨?_,?_, fun i => (hL2 i).integrable_sq⟩
   · intro i
-    exact (show Continuous (fun r : ℝ => r^2) by fun_prop).comp_stronglyMeasurable (hM.stronglyAdapted i)
+    exact (show Continuous (fun r : ℝ => r^2) by fun_prop).comp_stronglyMeasurable
+      (hM.stronglyAdapted i)
   · intro i j hij
     have hj := _root_.Integrable.norm_condExp_rpow_le
       (f := M j) (μ := P) (m := ℱ i) (p := 2) (by norm_num)
       (show Integrable (fun ω => ‖M j ω‖^(2 : ℝ)) P by
         simpa [Real.rpow_two, Real.norm_eq_abs, sq_abs] using (hL2 j).integrable_sq)
-    have he := hM.condExp_ae_eq i j hij
+    have he := hM.condExp_ae_eq hij
     filter_upwards [hj, he] with ω hω he
     simpa [he, Real.rpow_two, Real.norm_eq_abs, sq_abs] using hω
 
@@ -125,7 +126,7 @@ theorem realMartingale_monotone_sampling {J : Type*} [Preorder J]
     (P : Measure Ω) (ℱ : Filtration ι ‹MeasurableSpace Ω›) (M : ι → Ω → ℝ)
     (hM : Martingale M ℱ P) (τ : J → ι) (hτ : Monotone τ) :
     Martingale (fun i => M (τ i)) (sampledMartingaleFiltration ℱ τ hτ) P :=
-  ⟨fun i => hM.stronglyAdapted (τ i), fun _i _j hij => hM.condExp_ae_eq _ _ (hτ hij)⟩
+  ⟨fun i => hM.stronglyAdapted (τ i), fun {_i _j} hij => hM.condExp_ae_eq (hτ hij)⟩
 
 /-- The genuine terminal L² hypothesis supplies every earlier L² marginal. -/
 theorem realMartingale_memLp_two_of_le (P : Measure Ω)
@@ -133,7 +134,7 @@ theorem realMartingale_memLp_two_of_le (P : Measure Ω)
     (hM : Martingale M ℱ P) (T t : ι) (ht : t ≤ T) (hT : MemLp (M T) 2 P) :
     MemLp (M t) 2 P := by
   have hc : MemLp (P[M T | ℱ t]) 2 P := hT.condExp (by norm_num)
-  exact (memLp_congr_ae (hM.condExp_ae_eq t T ht)).mp hc
+  exact (memLp_congr_ae (hM.condExp_ae_eq ht)).mp hc
 
 end
 end GinibrePoincare

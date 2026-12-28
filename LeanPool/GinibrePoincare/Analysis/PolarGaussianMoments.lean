@@ -170,7 +170,7 @@ theorem integral_gaussianMixedIntegrand_polar_eq (n a b : ℕ) (hn : 0 < n) :
     field_simp [show (n : ℂ) ≠ 0 by exact_mod_cast hn.ne']
     rw [pow_succ]
     push_cast
-    simp only [mul_comm, mul_left_comm, mul_assoc]
+    simp only [mul_comm]
   · simp only [ite_eq_right hab, mul_zero]
 
 end
