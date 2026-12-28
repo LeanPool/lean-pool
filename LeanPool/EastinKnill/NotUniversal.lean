@@ -96,7 +96,10 @@ lemma exists_code_vectors {n : Type*} [Fintype n] {P : Matrix n n ℂ}
   have hR : ∀ r ∈ R, P *ᵥ r = r := by
     rintro _ ⟨u, rfl⟩
     rw [mulVecLin_apply, mulVec_mulVec, hP.eq]
-  have hfin : 1 < Module.finrank ℂ R := hdim
+  have hfin : 1 < Module.finrank ℂ R := by
+    change 1 < Module.finrank ℂ P.mulVecLin.range
+    rw [Matrix.finrank_range_mulVecLin]
+    exact hdim
   obtain ⟨x, hx⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (by omega : 0 < Module.finrank ℂ R)
   obtain ⟨y, hxy⟩ := exists_linearIndependent_pair_of_one_lt_finrank hfin hx
   set a : n → ℂ := x.val
