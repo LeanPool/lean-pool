@@ -188,7 +188,7 @@ theorem mapDomain_apply_of_support_subset [DecidableEq β] (f : α → β) {y : 
     {T : Finset α} (hy : y.support ⊆ T) (b : β) :
     Finsupp.mapDomain f y b = ∑ a ∈ T, if f a = b then y a else 0 := by
   rw [Finsupp.mapDomain_apply, Finsupp.sum_of_support_subset y hy]
-  · simp [Finsupp.single_apply]
+  · simp [Finsupp.single_apply, eq_comm]
   · intro a _; simp
 
 end Finsupp
@@ -237,7 +237,7 @@ theorem prismCoord_mem [Preorder Q] {f g : P →o Q} (hfg : f ≤ g) (s : ℝ)
       (mapDomain_nonneg g (fun v => by simpa using sub_nonneg.2 (hlowle v)) w)
   · have hchain := (mem_orderComplex_iff'.mp hsupp).2
     refine mem_orderComplex_iff'.mpr ⟨?_, fun q₁ hq₁ q₂ hq₂ => ?_⟩
-    · rw [Finset.ne_empty_iff_nonempty]
+    · rw [← Finset.ne_empty_iff_nonempty]
       intro h
       rw [Finsupp.support_eq_empty.1 h, Finsupp.sum_zero_index] at hsum'
       exact zero_ne_one hsum'
