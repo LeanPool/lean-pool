@@ -145,7 +145,7 @@ theorem le_runLargestPrime {p x h i : ℕ} (hx : 1 ≤ x) (hp : p.Prime) (hi : i
 theorem largestPrimeFactor_prime_dvd {n : ℕ} (hn : 0 < largestPrimeFactor n) :
     (largestPrimeFactor n).Prime ∧ largestPrimeFactor n ∣ n := by
   have hne : n.primeFactors.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro he
     simp [largestPrimeFactor, he] at hn
   obtain ⟨p, hp, hpeq⟩ := exists_mem_eq_sup _ hne id
