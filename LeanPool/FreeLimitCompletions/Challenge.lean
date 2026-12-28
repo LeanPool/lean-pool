@@ -6,6 +6,7 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.FreeLimitCompletions.Existence
+public import LeanPool.FreeLimitCompletions.SetsNotAlgebraic
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -50,4 +51,27 @@ public theorem problem_exists_isUniversalFor_of_isSmall.{ℓ, t, v, v₀, w, u, 
       ∃ (E : Type w) (_ : SmallCategory E) (j : A ⥤ E), HasDLimits D E ∧ S.IsModel j ∧
         DGenerates D j.obj ∧
           ∀ (C : Type u) [Category.{v} C] [HasDLimits D C], IsUniversalFor S j C :=
+  sorry
+
+public theorem problem_IsDBasic_dGenerates.{t, v, w, u} :
+    ∀ (D : ShapeClass.{w, t}) {R : Type u} [Category.{v} R] {I : Type w} {i : I → R},
+      IsDBasic D i → DGenerates D i :=
+  sorry
+
+public theorem problem_isDAlgebraic_iff_hasSmallPresentation.{w} :
+    ∀ {D : ShapeClass.{w, w + 1}} {R : Type (w + 1)} [Category.{w} R],
+      IsDAlgebraic D R ↔ HasSmallPresentation D R :=
+  sorry
+
+public theorem problem_isDAlgebraic_iff_essentiallySmall.{w} :
+    ∀ {D : ShapeClass.{w, w + 1}}, D.IsSmall → ∀ (R : Type (w + 1)) [Category.{w} R]
+      [HasDLimits D R], IsDAlgebraic D R ↔ EssentiallySmall.{w} R :=
+  sorry
+
+public theorem problem_dGenerates_two.{w} :
+    DGenerates ShapeClass.limits.{w} (fun _ : PUnit.{w + 1} => ULift.{w} Bool) :=
+  sorry
+
+public theorem problem_not_isDAlgebraic_type.{w} :
+    ¬ IsDAlgebraic ShapeClass.limits.{w} (Type w) :=
   sorry
