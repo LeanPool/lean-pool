@@ -1,0 +1,93 @@
+slug: periodic-plane-homeomorphisms
+title: Homeomorphisms of finite order of the plane
+summary: Fixed points of periodic homeomorphisms of the plane, and the finite groups which they
+  form, for homeomorphisms without any differentiability. The degree of a homeomorphism of the
+  plane, 1 or -1, is its winding number at infinity. A homeomorphism of finite order which
+  preserves the orientation and is not the identity has exactly one fixed point; one which
+  reverses the orientation is an involution; one which fixes every point of a nonempty open set
+  is the identity (Newman's theorem of 1931, for the plane). If a finite group acts faithfully
+  by homeomorphisms on a space homeomorphic to the plane, the operations which preserve the
+  orientation form a cyclic group, the whole group is cyclic or dihedral, and it has exactly one
+  common fixed point as soon as one operation other than the identity preserves the orientation.
+  The proofs use continuous logarithms, winding numbers and Newman's averaging argument. The
+  theorem of Kerekjarto, that such an action is conjugate to a linear one, is not proved. These
+  results are classical.
+branch: geometric topology
+entry_module: LeanPool.PeriodicPlaneHomeomorphisms
+authors:
+- Michel Hua
+source:
+  title: 'GrothendieckArchivesProofs, formalisation of notes by A. Grothendieck, folder 140-2
+    (finite groups of homeomorphisms of a disc)'
+  url: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/47945af2091539cfc0a6f72560b2978820056eea/Grothendieck/Topology/Folder140_2FiniteTopological.lean
+  github_repo: Commutator-IO/GrothendieckArchivesProofs
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.PeriodicPlaneHomeomorphisms.degree_eq_iff
+- LeanPool.PeriodicPlaneHomeomorphisms.hasWindingNumber_nhdsNE_degree
+- LeanPool.PeriodicPlaneHomeomorphisms.degree_conj
+- LeanPool.PeriodicPlaneHomeomorphisms.eq_one_of_two_fixed
+- LeanPool.PeriodicPlaneHomeomorphisms.eq_one_of_forall_mem_open
+- LeanPool.PeriodicPlaneHomeomorphisms.existsUnique_fixed
+- LeanPool.PeriodicPlaneHomeomorphisms.mul_self_of_degree_eq_neg_one
+- LeanPool.PeriodicPlaneHomeomorphisms.existsUnique_smul_eq
+- LeanPool.PeriodicPlaneHomeomorphisms.isCyclic_orientationPreserving
+- LeanPool.PeriodicPlaneHomeomorphisms.nonempty_mulEquiv_dihedralGroup
+- LeanPool.PeriodicPlaneHomeomorphisms.isCyclic_or_dihedral
+main_results:
+- declaration: LeanPool.PeriodicPlaneHomeomorphisms.degree_eq_iff
+  informal: The degree of a homeomorphism g of the complex plane, 1 or -1, is the number n for
+    which g(w) = w^n exp(l(w)) near infinity, with l continuous.
+- declaration: LeanPool.PeriodicPlaneHomeomorphisms.hasWindingNumber_nhdsNE_degree
+  informal: The degree of a homeomorphism g of the plane is also the winding number of g(w) -
+    g(a) on small circles around any point a.
+- declaration: LeanPool.PeriodicPlaneHomeomorphisms.degree_conj
+  informal: Complex conjugation has degree -1.
+- declaration: LeanPool.PeriodicPlaneHomeomorphisms.eq_one_of_two_fixed
+  informal: A homeomorphism of finite order of the plane which preserves the orientation and has
+    two fixed points is the identity.
+- declaration: LeanPool.PeriodicPlaneHomeomorphisms.eq_one_of_forall_mem_open
+  informal: Newman's theorem (1931) for the plane. A homeomorphism of finite order of the plane
+    which fixes every point of a nonempty open set is the identity.
+- declaration: LeanPool.PeriodicPlaneHomeomorphisms.existsUnique_fixed
+  informal: A homeomorphism of finite order of the plane which preserves the orientation and is
+    not the identity has exactly one fixed point.
+- declaration: LeanPool.PeriodicPlaneHomeomorphisms.mul_self_of_degree_eq_neg_one
+  informal: A homeomorphism of finite order of the plane which reverses the orientation is an
+    involution.
+- declaration: LeanPool.PeriodicPlaneHomeomorphisms.existsUnique_smul_eq
+  informal: If a finite group acts faithfully by homeomorphisms on a space homeomorphic to the
+    plane, and an element other than 1 preserves the orientation, the group has exactly one
+    common fixed point.
+- declaration: LeanPool.PeriodicPlaneHomeomorphisms.isCyclic_orientationPreserving
+  informal: If a finite group acts faithfully by homeomorphisms on a space homeomorphic to the
+    plane, the elements which preserve the orientation form a cyclic group.
+- declaration: LeanPool.PeriodicPlaneHomeomorphisms.nonempty_mulEquiv_dihedralGroup
+  informal: If moreover an element reverses the orientation, the group is the dihedral group of
+    order 2n, where n is the number of the elements which preserve the orientation.
+- declaration: LeanPool.PeriodicPlaneHomeomorphisms.isCyclic_or_dihedral
+  informal: A finite group which acts faithfully by homeomorphisms on a space homeomorphic to
+    the plane is cyclic or dihedral.
+- declaration: LeanPool.PeriodicPlaneHomeomorphisms.exists_prod_zpow_mul_exp
+  informal: Let Z be a finite subset of a convex open set U. On U outside Z, a continuous
+    nonvanishing function with prescribed local winding numbers at Z factors as powers of w - z
+    with those exponents times the exponential of a continuous function on U outside Z.
+- declaration: LeanPool.PeriodicPlaneHomeomorphisms.HasWindingNumber.exists_mem_forall_degree_eq
+  informal: On circles contained in a suitable set from the winding-number filter, the Tau Ceti
+    degree of the normalized image loop equals the prescribed winding number.
+- declaration: LeanPool.PeriodicPlaneHomeomorphisms.orientationPreserving_eq
+  informal: The subgroup of the elements which preserve the orientation does not depend on the
+    homeomorphism onto the plane.
+tags:
+- periodic-homeomorphisms
+- fixed-points
+- winding-number
+- finite-group-actions
+- plane-topology
+msc:
+- 57S17
+- 55M20
+- 55M25
+- 37E30

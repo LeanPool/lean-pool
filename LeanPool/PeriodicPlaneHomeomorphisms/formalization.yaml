@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Homeomorphisms of finite order of the plane
+  description: Fixed points of periodic homeomorphisms of the plane, and the finite groups which
+    they form, for homeomorphisms without any differentiability. The degree of a homeomorphism
+    of the plane, 1 or -1, is its winding number at infinity. A homeomorphism of finite order
+    which preserves the orientation and is not the identity has exactly one fixed point; one
+    which reverses the orientation is an involution; one which fixes every point of a nonempty
+    open set is the identity (Newman's theorem of 1931, for the plane). If a finite group acts
+    faithfully by homeomorphisms on a space homeomorphic to the plane, the operations which
+    preserve the orientation form a cyclic group, the whole group is cyclic or dihedral, and it
+    has exactly one common fixed point as soon as one operation other than the identity
+    preserves the orientation. The proofs use continuous logarithms, winding numbers and
+    Newman's averaging argument. The theorem of Kerekjarto, that such an action is conjugate to
+    a linear one, is not proved. These results are classical. The results were developed while
+    formalising A. Grothendieck's notes on finite groups of homeomorphisms of a disc; this
+    project keeps only the general mathematics, under standard names.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 57S17
+  - 55M20
+  - 55M25
+  - 37E30
+sources:
+- title: M. H. A. Newman, A theorem on periodic transformations of spaces, Quart. J. Math.
+    Oxford 2 (1931), 1-8
+  id: https://doi.org/10.1093/qmath/os-2.1.1-a
+  relationship: formalizes
+  note: The theorem is formalized for the plane only, with Newman's averaging argument; the
+    original is on manifolds.
+- title: B. de Kerekjarto, Uber die periodischen Transformationen der Kreisscheibe und der
+    Kugelflache, Math. Ann. 80 (1919), 36-38
+  id: https://doi.org/10.1007/BF01463232
+  relationship: background
+  note: The conjugacy of the periodic homeomorphisms of the disc to linear isometries. This
+    theorem is not proved in the project.
+- title: A. Constantin and B. Kolev, The theorem of Kerekjarto on periodic homeomorphisms of the
+    disc and the sphere
+  id: https://arxiv.org/abs/math/0303256
+  relationship: background
+  note: A modern exposition of the theorem of Kerekjarto, which is not proved in the project.
+related_formalizations:
+- name: GrothendieckArchivesProofs, folder 140-2 (finite groups of homeomorphisms of a disc)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/47945af2091539cfc0a6f72560b2978820056eea/Grothendieck/Topology/Folder140_2FiniteTopological.lean
+  relationship: adapts
+  note: Source of the statements on finite groups; the other files of the project come from the
+    files Logarithm, EquivariantZeros, Newman and FixedPoint of the same folder.
+- name: Tau Ceti, degree of loops in the circle
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Topology/Circle/Degree.lean
+  relationship: builds-on
+  note: The winding numbers are compared with this degree; the recognition of dihedral groups
+    comes from another file of the library.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.PeriodicPlaneHomeomorphisms.degree_eq_iff
+  - declaration: LeanPool.PeriodicPlaneHomeomorphisms.hasWindingNumber_nhdsNE_degree
+  - declaration: LeanPool.PeriodicPlaneHomeomorphisms.degree_conj
+  - declaration: LeanPool.PeriodicPlaneHomeomorphisms.eq_one_of_two_fixed
+  - declaration: LeanPool.PeriodicPlaneHomeomorphisms.eq_one_of_forall_mem_open
+  - declaration: LeanPool.PeriodicPlaneHomeomorphisms.existsUnique_fixed
+  - declaration: LeanPool.PeriodicPlaneHomeomorphisms.mul_self_of_degree_eq_neg_one
+  - declaration: LeanPool.PeriodicPlaneHomeomorphisms.existsUnique_smul_eq
+  - declaration: LeanPool.PeriodicPlaneHomeomorphisms.isCyclic_orientationPreserving
+  - declaration: LeanPool.PeriodicPlaneHomeomorphisms.nonempty_mulEquiv_dihedralGroup
+  - declaration: LeanPool.PeriodicPlaneHomeomorphisms.isCyclic_or_dihedral
+  - declaration: LeanPool.PeriodicPlaneHomeomorphisms.exists_prod_zpow_mul_exp
+  - declaration: LeanPool.PeriodicPlaneHomeomorphisms.HasWindingNumber.exists_mem_forall_degree_eq
+  - declaration: LeanPool.PeriodicPlaneHomeomorphisms.orientationPreserving_eq
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were predominantly produced by an AI system and checked by Lean.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
