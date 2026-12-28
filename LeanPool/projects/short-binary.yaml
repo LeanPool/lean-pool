@@ -52,6 +52,110 @@ main_declarations:
 - LeanPool.ShortBinaryCodes.General.BinaryDual.packing32
 - LeanPool.ShortBinaryCodes.General.BinaryDual.radius31
 - LeanPool.ShortBinaryCodes.General.BinaryDual.radius32
+- LeanPool.ShortBinaryCodes.Layers.Design32.point_design
+- LeanPool.ShortBinaryCodes.Layers.Design32.pair_design
+- LeanPool.ShortBinaryCodes.Layers.Design32.triple_design
+- LeanPool.ShortBinaryCodes.Layers.Design32.intersection_numbers
+- LeanPool.ShortBinaryCodes.Layers.Design32.split12_count
+- LeanPool.ShortBinaryCodes.Layers.Design32.split16_count
+- LeanPool.ShortBinaryCodes.Layers.Design32.split20_count
+- LeanPool.ShortBinaryCodes.Layers.Design32.span_minimum
+- LeanPool.ShortBinaryCodes.Layers.Mass32.nearest_counts
+- LeanPool.ShortBinaryCodes.Layers.Odd32.all_odd
+- LeanPool.ShortBinaryCodes.Layers.Deep32.distribution
+- LeanPool.ShortBinaryCodes.Layers.Deep32.quotient_counts
+- LeanPool.ShortBinaryCodes.Layers.Deep32.deepest
+- LeanPool.ShortBinaryCodes.Layers.Deep32.deepest_count
+- LeanPool.ShortBinaryCodes.Layers.Hit32.joint_count
+- LeanPool.ShortBinaryCodes.Layers.Hit32.complete
+- LeanPool.ShortBinaryCodes.Layers.Hit32.spectrum
+- LeanPool.ShortBinaryCodes.Layers.Hit32.zero_criterion
+- LeanPool.ShortBinaryCodes.Layers.Hyper32.all_hyperplanes
+- LeanPool.ShortBinaryCodes.Layers.Hyper32.cover_bound
+- LeanPool.ShortBinaryCodes.Layers.Hyper32.extendible
+- LeanPool.ShortBinaryCodes.Layers.Hyper32.no_constant
+- LeanPool.ShortBinaryCodes.Layers.Hyper32.one_or_two
+- LeanPool.ShortBinaryCodes.Layers.Hyper32.five_classes
+- LeanPool.ShortBinaryCodes.Layers.Hyper32.nine_classes
+- LeanPool.ShortBinaryCodes.Layers.Hyper32.classification
+- LeanPool.ShortBinaryCodes.Layers.Hyper32.catalogue
+- LeanPool.ShortBinaryCodes.Layers.Hyper32.labelled
+- LeanPool.ShortBinaryCodes.Layers.Hyper32.boundary
+- LeanPool.ShortBinaryCodes.Layers.Peer32.degrees
+- LeanPool.ShortBinaryCodes.Missed.classification
+- LeanPool.ShortBinaryCodes.Missed.gap_iff
+- LeanPool.ShortBinaryCodes.Missed.positions
+- LeanPool.ShortBinaryCodes.Missed.triple_test
+- LeanPool.ShortBinaryCodes.Missed.mass
+- LeanPool.ShortBinaryCodes.Missed.mass_by_type
+- LeanPool.ShortBinaryCodes.Missed.mass_by_triple
+- LeanPool.ShortBinaryCodes.Missed.weights
+- LeanPool.ShortBinaryCodes.Missed.enumerator
+- LeanPool.ShortBinaryCodes.Missed.radius
+- LeanPool.ShortBinaryCodes.Missed.farthest
+- LeanPool.ShortBinaryCodes.Missed.farthest_count
+- LeanPool.ShortBinaryCodes.Missed.last_pair
+- LeanPool.ShortBinaryCodes.Missed.penultimate
+- LeanPool.ShortBinaryCodes.Missed.layer_count
+- LeanPool.ShortBinaryCodes.Geometry.inhabited_graph
+- LeanPool.ShortBinaryCodes.Geometry.swap_criterion
+- LeanPool.ShortBinaryCodes.Geometry.within_components
+- LeanPool.ShortBinaryCodes.Geometry.connected
+- LeanPool.ShortBinaryCodes.Geometry.bipartite
+- LeanPool.ShortBinaryCodes.Geometry.core_chart
+- LeanPool.ShortBinaryCodes.Geometry.core_size
+- LeanPool.ShortBinaryCodes.Geometry.core_weight
+- LeanPool.ShortBinaryCodes.Geometry.component_core
+- LeanPool.ShortBinaryCodes.Geometry.core_within
+- LeanPool.ShortBinaryCodes.Geometry.part_count
+- LeanPool.ShortBinaryCodes.Geometry.arcs
+- LeanPool.ShortBinaryCodes.Geometry.diameter_bound
+- LeanPool.ShortBinaryCodes.Geometry.opposite_vertex
+- LeanPool.ShortBinaryCodes.Geometry.opposite_iff
+- LeanPool.ShortBinaryCodes.Geometry.opposite_across
+- LeanPool.ShortBinaryCodes.Geometry.meet_far
+- LeanPool.ShortBinaryCodes.Geometry.reverse_edge
+- LeanPool.ShortBinaryCodes.Geometry.symmetry_count
+- LeanPool.ShortBinaryCodes.Geometry.coordinate_iff
+- LeanPool.ShortBinaryCodes.Geometry.distance_profile
+- LeanPool.ShortBinaryCodes.Geometry.second_split
+- LeanPool.ShortBinaryCodes.Geometry.unequal_intersections
+- LeanPool.ShortBinaryCodes.Recovery.character_test
+- LeanPool.ShortBinaryCodes.Recovery.odd_failure
+- LeanPool.ShortBinaryCodes.Recovery.criterion
+- LeanPool.ShortBinaryCodes.Recovery.recognition
+- LeanPool.ShortBinaryCodes.Recovery.strict_cutoff
+- LeanPool.ShortBinaryCodes.Recovery.strict_distance
+- LeanPool.ShortBinaryCodes.Recovery.span
+- LeanPool.ShortBinaryCodes.Recovery.dimension
+- LeanPool.ShortBinaryCodes.Recovery.classification
+- LeanPool.ShortBinaryCodes.Recovery.scalar_test
+- LeanPool.ShortBinaryCodes.Recovery.spectrum
+- LeanPool.ShortBinaryCodes.Recovery.realization
+- LeanPool.ShortBinaryCodes.Recovery.inequivalent
+- LeanPool.ShortBinaryCodes.Recovery.multiplicity
+- LeanPool.ShortBinaryCodes.Recovery.parent_count
+- LeanPool.ShortBinaryCodes.Recovery.unique_mass
+- LeanPool.ShortBinaryCodes.Recovery.ambiguous_mass
+- LeanPool.ShortBinaryCodes.Recovery.span_cover
+- LeanPool.ShortBinaryCodes.Recovery.deep_iff
+- LeanPool.ShortBinaryCodes.Recovery.deep_counts
+- LeanPool.ShortBinaryCodes.Recovery.leaders
+- LeanPool.ShortBinaryCodes.Recovery.all_leaders
+- LeanPool.ShortBinaryCodes.Recovery.zero_case
+- LeanPool.ShortBinaryCodes.Ranks.projection
+- LeanPool.ShortBinaryCodes.Ranks.light_multiplicity
+- LeanPool.ShortBinaryCodes.Ranks.two_moments
+- LeanPool.ShortBinaryCodes.Ranks.quotient
+- LeanPool.ShortBinaryCodes.Ranks.generate
+- LeanPool.ShortBinaryCodes.Ranks.drop_two
+- LeanPool.ShortBinaryCodes.Ranks.interval31
+- LeanPool.ShortBinaryCodes.Ranks.gap_at_five
+- LeanPool.ShortBinaryCodes.Ranks.restrict_rank
+- LeanPool.ShortBinaryCodes.Ranks.spectrum32
+- LeanPool.ShortBinaryCodes.Ranks.threshold32
+- LeanPool.ShortBinaryCodes.Ranks.spectrum31
+- LeanPool.ShortBinaryCodes.Ranks.extremal31
 - LeanPool.ShortBinaryCodes.General.dimension_obstruction
 - LeanPool.ShortBinaryCodes.General.cubic_divisibility
 - LeanPool.ShortBinaryCodes.General.length32
@@ -62,94 +166,84 @@ main_declarations:
 - LeanPool.ShortBinaryCodes.General.Pairs.spectrum
 main_results:
 - declaration: LeanPool.ShortBinaryCodes.General.square_bound
-  informal: For n > 2, suppose that for each nonzero word x, n − 2 wt(x) is zero or has
-    square 2n. The code has size at most n². Equality holds exactly when the sums of the
-    coordinate functionals are distinct for all unordered pairs of distinct positions.
+  informal: For n > 2, suppose that for each nonzero word x, n − 2 wt(x) is zero or has square 2n.
+    The code has size at most n². Equality holds exactly when the sums of the coordinate functionals
+    are distinct for all unordered pairs of distinct positions.
   source_ref: results/all32/PairRigidity.lean, line 24 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
     ThreeWeight.General.square_bound
 - declaration: LeanPool.ShortBinaryCodes.General.length32_pair_criterion
-  informal: With nonzero weights restricted to 12, 16 and 20 at length 32, dimension ten
-    is equivalent to the sums of coordinate functionals being distinct across all unordered
-    pairs of distinct positions.
+  informal: With nonzero weights restricted to 12, 16 and 20 at length 32, dimension ten is equivalent
+    to the sums of coordinate functionals being distinct across all unordered pairs of distinct positions.
   source_ref: results/all32/PairRigidity.lean, line 147 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
     ThreeWeight.General.length32_pair_criterion
 - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.optimal
-  informal: At length 32 with nonzero weights restricted to 12, 16 and 20 the dimension is at
-    most ten. A projective code of dimension ten realizes all three weights.
-  source_ref: results/all32/Sharp32.lean, line 185 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
-    ThreeWeight.General.Sharp32.optimal
+  informal: At length 32 with nonzero weights restricted to 12, 16 and 20 the dimension is at most
+    ten. A projective code of dimension ten realizes all three weights.
+  source_ref: results/all32/Sharp32.lean, line 185 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24, ThreeWeight.General.Sharp32.optimal
 - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.spectrum
-  informal: For these ten-dimensional codes, the zero-coordinate count and the multiplicities
-    at 12, 16 and 20 form either (0,246,527,250) or (1,310,527,186).
+  informal: For these ten-dimensional codes, the zero-coordinate count and the multiplicities at 12,
+    16 and 20 form either (0,246,527,250) or (1,310,527,186).
   source_ref: results/all32/Distribution32.lean, line 43 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
     ThreeWeight.General.Sharp32.spectrum
 - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.extension_spec
-  informal: Adjoining the all-ones word to any such optimum gives an eleven-dimensional parent
-    with nonzero weights in {12,16,20,32}.
+  informal: Adjoining the all-ones word to any such optimum gives an eleven-dimensional parent with
+    nonzero weights in {12,16,20,32}.
   source_ref: results/all32/Complement32Basic.lean, line 83 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
     ThreeWeight.General.Sharp32.extension_spec
 - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.selfComplementary
-  informal: Each such parent has 1024 ten-dimensional complements to the all-ones line. Exactly
-    992 have no zero position and 32 have one. All have the three-weight restriction.
+  informal: Each such parent has 1024 ten-dimensional complements to the all-ones line. Exactly 992
+    have no zero position and 32 have one. All have the three-weight restriction.
   source_ref: results/all32/Complement32Count.lean, line 115 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
     ThreeWeight.General.Sharp32.selfComplementary
 - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.extended_spectrum
-  informal: The parent multiplicities at weights 0, 12, 16, 20 and 32 are 1, 496, 1054, 496
-    and 1.
+  informal: The parent multiplicities at weights 0, 12, 16, 20 and 32 are 1, 496, 1054, 496 and 1.
   source_ref: results/all32/Complement32.lean, line 86 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
     ThreeWeight.General.Sharp32.extended_spectrum
 - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.complement_iff
-  informal: Inside a parent, complements to the all-ones line are exactly the ten-dimensional
-    subcodes with nonzero weights in {12,16,20}.
+  informal: Inside a parent, complements to the all-ones line are exactly the ten-dimensional subcodes
+    with nonzero weights in {12,16,20}.
   source_ref: results/all32/Complement32.lean, line 95 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
     ThreeWeight.General.Sharp32.complement_iff
 - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.two_parents
-  informal: The eleven-dimensional length-32 codes containing the all-ones word and restricted
-    to nonzero weights 12, 16, 20 and 32 form exactly two permutation classes.
-  source_ref: results/all32/Four32.lean, line 34 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
-    ThreeWeight.General.Sharp32.two_parents
+  informal: The eleven-dimensional length-32 codes containing the all-ones word and restricted to
+    nonzero weights 12, 16, 20 and 32 form exactly two permutation classes.
+  source_ref: results/all32/Four32.lean, line 34 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24, ThreeWeight.General.Sharp32.two_parents
 - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.equivalence_criterion
   informal: For the ten-dimensional optima, equivalence holds exactly when the all-ones extensions
     are equivalent and the numbers of zero coordinates agree.
-  source_ref: results/all32/Four32.lean, line 55 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
-    ThreeWeight.General.Sharp32.equivalence_criterion
+  source_ref: results/all32/Four32.lean, line 55 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24, ThreeWeight.General.Sharp32.equivalence_criterion
 - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.four_classes
-  informal: Exactly four permutation classes attain the dimension bound ten in the length-32
-    three-weight family. Two classes have one zero position and two have none.
-  source_ref: results/all32/Four32.lean, line 114 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
-    ThreeWeight.General.Sharp32.four_classes
+  informal: Exactly four permutation classes attain the dimension bound ten in the length-32 three-weight
+    family. Two classes have one zero position and two have none.
+  source_ref: results/all32/Four32.lean, line 114 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24, ThreeWeight.General.Sharp32.four_classes
 - declaration: LeanPool.ShortBinaryCodes.General.Sharp32.class_size
-  informal: In a fixed parent, the number of complements equivalent to a given complement is
-    992 with no zero position and 32 otherwise.
+  informal: In a fixed parent, the number of complements equivalent to a given complement is 992 with
+    no zero position and 32 otherwise.
   source_ref: results/all32/ClassSize32.lean, line 12 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
     ThreeWeight.General.Sharp32.class_size
 - declaration: LeanPool.ShortBinaryCodes.General.Parent32.short_optimal
-  informal: At length 19 and minimum distance at least six, the maximum dimension is nine and
-    an example has minimum distance exactly six.
-  source_ref: results/all32/All32.lean, line 16 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
-    ThreeWeight.General.Parent32.short_optimal
+  informal: At length 19 and minimum distance at least six, the maximum dimension is nine and an example
+    has minimum distance exactly six.
+  source_ref: results/all32/All32.lean, line 16 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24, ThreeWeight.General.Parent32.short_optimal
 - declaration: LeanPool.ShortBinaryCodes.General.Parent32.forced
   informal: At length 32 and dimension eleven, minimum distance at least twelve forces the all-ones
     word and restricts the remaining nonzero weights to 12, 16 and 20.
-  source_ref: results/all32/All32.lean, line 31 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
-    ThreeWeight.General.Parent32.forced
+  source_ref: results/all32/All32.lean, line 31 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24, ThreeWeight.General.Parent32.forced
 - declaration: LeanPool.ShortBinaryCodes.General.Parent32.optimal_parents
-  informal: At length 32 and minimum distance at least twelve, dimension is at most eleven.
-    Exactly two permutation classes attain eleven, each with minimum distance twelve.
-  source_ref: results/all32/All32.lean, line 37 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
-    ThreeWeight.General.Parent32.optimal_parents
+  informal: At length 32 and minimum distance at least twelve, dimension is at most eleven. Exactly
+    two permutation classes attain eleven, each with minimum distance twelve.
+  source_ref: results/all32/All32.lean, line 37 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24, ThreeWeight.General.Parent32.optimal_parents
 - declaration: LeanPool.ShortBinaryCodes.General.Group32.parent_automorphisms
   informal: Every optimal length-32 parent has 4960 coordinate automorphisms.
   source_ref: results/all32/Complete32.lean, line 20 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
     ThreeWeight.General.Group32.parent_automorphisms
 - declaration: LeanPool.ShortBinaryCodes.General.Group32.complement_automorphisms
-  informal: A ten-dimensional optimum with nonzero weights in {12,16,20} has five coordinate
-    automorphisms with no zero position and 155 otherwise.
+  informal: A ten-dimensional optimum with nonzero weights in {12,16,20} has five coordinate automorphisms
+    with no zero position and 155 otherwise.
   source_ref: results/all32/Complete32.lean, line 25 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
     ThreeWeight.General.Group32.complement_automorphisms
 - declaration: LeanPool.ShortBinaryCodes.General.Group32.parent_count
-  informal: The number of labelled optimal length-32 parents multiplied by 4960 equals twice
-    32 factorial.
+  informal: The number of labelled optimal length-32 parents multiplied by 4960 equals twice 32 factorial.
   source_ref: results/all32/Complete32.lean, line 30 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
     ThreeWeight.General.Group32.parent_count
 - declaration: LeanPool.ShortBinaryCodes.General.Group32.complement_count
@@ -158,15 +252,14 @@ main_results:
   source_ref: results/all32/Complete32.lean, line 35 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
     ThreeWeight.General.Group32.complement_count
 - declaration: LeanPool.ShortBinaryCodes.General.Group32.same_group
-  informal: There are two inequivalent optimal length-32 parents with exactly the same group
-    of coordinate permutations.
+  informal: There are two inequivalent optimal length-32 parents with exactly the same group of coordinate
+    permutations.
   source_ref: results/all32/Complete32.lean, line 42 at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24,
     ThreeWeight.General.Group32.same_group
 - declaration: LeanPool.ShortBinaryCodes.General.Base31.forced
   informal: At length 31 and dimension ten, minimum distance at least twelve forces every nonzero
     weight to be 12, 16 or 20.
-  source_ref: results/short31/Force31.lean, line 13 at 70b018a91c5991613918af09e6b358010a866490,
-    ThreeWeight.General.Base31.forced
+  source_ref: results/short31/Force31.lean, line 13 at 70b018a91c5991613918af09e6b358010a866490, ThreeWeight.General.Base31.forced
 - declaration: LeanPool.ShortBinaryCodes.General.Distance31.optimal
   informal: At length 31 with minimum distance at least twelve, dimension is at most ten. Exactly
     two classes attain ten and both have multiplicities 310, 527 and 186 at 12, 16 and 20.
@@ -178,23 +271,23 @@ main_results:
   source_ref: results/short31/Structure31.lean, line 14 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.Distance31.profile
 - declaration: LeanPool.ShortBinaryCodes.General.Distance31.parent_iff
-  informal: Two optimal length-31 codes are equivalent exactly when their zero-padded extensions
-    by the all-ones word are equivalent.
+  informal: Two optimal length-31 codes are equivalent exactly when their zero-padded extensions by
+    the all-ones word are equivalent.
   source_ref: results/short31/Structure31.lean, line 22 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.Distance31.parent_iff
 - declaration: LeanPool.ShortBinaryCodes.General.Distance31.unique_extension
-  informal: Appending a specified zero position to an optimal length-31 code gives a subspace
-    contained in exactly one optimal length-32 parent on those coordinates.
+  informal: Appending a specified zero position to an optimal length-31 code gives a subspace contained
+    in exactly one optimal length-32 parent on those coordinates.
   source_ref: results/short31/Distance31.lean, line 115 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.Distance31.unique_extension
 - declaration: LeanPool.ShortBinaryCodes.General.Distance31.labelled_bijection
-  informal: Padding and adjoining the all-ones word biject labelled length-31 and length-32
-    optima. Shortening at the last position is the inverse.
+  informal: Padding and adjoining the all-ones word biject labelled length-31 and length-32 optima.
+    Shortening at the last position is the inverse.
   source_ref: results/short31/Distance31.lean, line 134 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.Distance31.labelled_bijection
 - declaration: LeanPool.ShortBinaryCodes.General.Distance31.symmetry
-  informal: Every length-31 optimum has 155 coordinate automorphisms, including a transitive
-    cycle of order 31.
+  informal: Every length-31 optimum has 155 coordinate automorphisms, including a transitive cycle
+    of order 31.
   source_ref: results/short31/Structure31.lean, line 28 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.Distance31.symmetry
 - declaration: LeanPool.ShortBinaryCodes.General.Distance31.cyclic_classes
@@ -202,8 +295,7 @@ main_results:
   source_ref: results/short31/Structure31.lean, line 37 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.Distance31.cyclic_classes
 - declaration: LeanPool.ShortBinaryCodes.General.Distance31.labelled_per_class
-  informal: For each class of length-31 optima, the labelled count multiplied by 155 equals
-    31 factorial.
+  informal: For each class of length-31 optima, the labelled count multiplied by 155 equals 31 factorial.
   source_ref: results/short31/Structure31.lean, line 47 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.Distance31.labelled_per_class
 - declaration: LeanPool.ShortBinaryCodes.General.Distance31.labelled_count
@@ -211,8 +303,8 @@ main_results:
   source_ref: results/short31/Structure31.lean, line 52 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.Distance31.labelled_count
 - declaration: LeanPool.ShortBinaryCodes.General.CyclicMass.per_class
-  informal: Each length-31 optimal class contains exactly six labelled codes invariant under
-    the standard cyclic shift.
+  informal: Each length-31 optimal class contains exactly six labelled codes invariant under the standard
+    cyclic shift.
   source_ref: results/short31/CyclicCount.lean, line 28 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.CyclicMass.per_class
 - declaration: LeanPool.ShortBinaryCodes.General.CyclicMass.all_cyclic
@@ -224,13 +316,13 @@ main_results:
   source_ref: results/short31/Radius31.lean, line 150 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.Distance31.radius
 - declaration: LeanPool.ShortBinaryCodes.General.Distance31.deepest_iff
-  informal: A length-31 word has distance at least eleven from every word of the optimum exactly
-    when its bitwise complement belongs to the code.
+  informal: A length-31 word has distance at least eleven from every word of the optimum exactly when
+    its bitwise complement belongs to the code.
   source_ref: results/short31/Radius31.lean, line 84 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.Distance31.deepest_iff
 - declaration: LeanPool.ShortBinaryCodes.General.Distance31.outer_distances
-  informal: From any deepest word of a length-31 optimum, the codeword counts at distances 11,
-    15, 19 and 31 are 186, 527, 310 and 1.
+  informal: From any deepest word of a length-31 optimum, the codeword counts at distances 11, 15,
+    19 and 31 are 186, 527, 310 and 1.
   source_ref: results/short31/Structure31.lean, line 63 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.Distance31.outer_distances
 - declaration: LeanPool.ShortBinaryCodes.General.Distance31.farthest_count
@@ -238,8 +330,8 @@ main_results:
   source_ref: results/short31/Radius31.lean, line 172 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.Distance31.farthest_count
 - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.macWilliams
-  informal: For a binary linear code, the sum of the degree-k Krawtchouk coefficients over the
-    code equals two to the dimension times the dual weight-k multiplicity.
+  informal: For a binary linear code, the sum of the degree-k Krawtchouk coefficients over the code
+    equals two to the dimension times the dual weight-k multiplicity.
   source_ref: results/short31/DualMacWilliams.lean, line 171 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.BinaryDual.macWilliams
 - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.spectrum31
@@ -248,18 +340,17 @@ main_results:
   source_ref: results/short31/DualDistance.lean, line 57 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.BinaryDual.spectrum31
 - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.spectrum32
-  informal: The full weight distribution of the dual of every length-32 optimal parent equals
-    the explicit profile32 list, with zero outside its range.
+  informal: The full weight distribution of the dual of every length-32 optimal parent equals the
+    explicit profile32 list, with zero outside its range.
   source_ref: results/short31/DualDistance.lean, line 80 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.BinaryDual.spectrum32
 - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.dual31
-  informal: The dual of a length-31 optimum has minimum distance five and 186 words of weight
-    five.
+  informal: The dual of a length-31 optimum has minimum distance five and 186 words of weight five.
   source_ref: results/short31/DualDistance.lean, line 121 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.BinaryDual.dual31
 - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.dual32
-  informal: The dual of an optimal length-32 parent has minimum distance six and 992 words of
-    weight six.
+  informal: The dual of an optimal length-32 parent has minimum distance six and 992 words of weight
+    six.
   source_ref: results/short31/DualDistance.lean, line 127 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.BinaryDual.dual32
 - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.design31
@@ -268,23 +359,23 @@ main_results:
   source_ref: results/short31/DualDesign.lean, line 57 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.BinaryDual.design31
 - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.design32
-  informal: For the dual of any optimal length-32 parent, each triple of coordinates lies in
-    four supports of weight six.
+  informal: For the dual of any optimal length-32 parent, each triple of coordinates lies in four
+    supports of weight six.
   source_ref: results/short31/DualDesign.lean, line 76 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.BinaryDual.design32
 - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.hamming
-  informal: For two binary words of equal length, the weight of their sum counts the positions
-    where they differ.
+  informal: For two binary words of equal length, the weight of their sum counts the positions where
+    they differ.
   source_ref: results/short31/DualRadius.lean, line 22 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.BinaryDual.hamming
 - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.packing31
-  informal: For the dual of a length-31 optimum, the distance counts N from any centre satisfy
-    N(3) + N(2) + 5N(1) + 5N(0) = 5.
+  informal: For the dual of a length-31 optimum, the distance counts N from any centre satisfy N(3)
+    + N(2) + 5N(1) + 5N(0) = 5.
   source_ref: results/short31/DualRadius.lean, line 85 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.BinaryDual.packing31
 - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.packing32
-  informal: For the dual of an optimal length-32 parent, the distance counts N from any centre
-    satisfy N(4) + 8N(3) + 10N(2) + 40N(1) + 40N(0) = 40.
+  informal: For the dual of an optimal length-32 parent, the distance counts N from any centre satisfy
+    N(4) + 8N(3) + 10N(2) + 40N(1) + 40N(0) = 40.
   source_ref: results/short31/DualRadius.lean, line 121 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.BinaryDual.packing32
 - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.radius31
@@ -293,10 +384,446 @@ main_results:
   source_ref: results/short31/DualRadius.lean, line 167 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.BinaryDual.radius31
 - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.radius32
-  informal: The dual of every optimal length-32 parent has covering radius four and exactly
-    forty nearest codewords at each deepest word.
+  informal: The dual of every optimal length-32 parent has covering radius four and exactly forty
+    nearest codewords at each deepest word.
   source_ref: results/short31/DualRadius.lean, line 196 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.BinaryDual.radius32
+- declaration: LeanPool.ShortBinaryCodes.Layers.Design32.point_design
+  informal: In any binary [32,11] code of minimum distance at least twelve, each position belongs
+    to 186 weight-12 supports.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L71
+- declaration: LeanPool.ShortBinaryCodes.Layers.Design32.pair_design
+  informal: Each pair of distinct positions in such a parent belongs to 66 weight-12 supports.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L76
+- declaration: LeanPool.ShortBinaryCodes.Layers.Design32.triple_design
+  informal: Each triple of distinct positions in such a parent belongs to 22 weight-12 supports, giving
+    a 3-(32,12,22) design.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L81
+- declaration: LeanPool.ShortBinaryCodes.Layers.Design32.intersection_numbers
+  informal: In any binary [32,11] code of minimum distance at least 12, each weight-12 support meets
+    60, 255 and 180 others in two, four and six positions respectively.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L88
+- declaration: LeanPool.ShortBinaryCodes.Layers.Design32.split12_count
+  informal: Each weight-12 word in a parent has 180 ordered decompositions as a sum of two weight-12
+    codewords.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L96
+- declaration: LeanPool.ShortBinaryCodes.Layers.Design32.split16_count
+  informal: Each weight-16 word in a parent has 120 ordered decompositions as a sum of two weight-12
+    codewords.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L102
+- declaration: LeanPool.ShortBinaryCodes.Layers.Design32.split20_count
+  informal: Each weight-20 word in a parent has 60 ordered decompositions as a sum of two weight-12
+    codewords.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L108
+- declaration: LeanPool.ShortBinaryCodes.Layers.Design32.span_minimum
+  informal: The weight-12 words span every binary length-32 parent of dimension eleven and minimum
+    distance at least twelve.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L114
+- declaration: LeanPool.ShortBinaryCodes.Layers.Mass32.nearest_counts
+  informal: For every binary [32,11] code of minimum distance at least 12, the counts of ambient words
+    with exactly one, two and three codewords at distance six are 2048·492528, 2048·184512 and 2048·14880
+    respectively.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L137
+- declaration: LeanPool.ShortBinaryCodes.Layers.Odd32.all_odd
+  informal: Every odd-weight word of length 32 lies within distance seven of every binary [32,11]
+    code of minimum distance at least 12.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L150
+- declaration: LeanPool.ShortBinaryCodes.Layers.Deep32.distribution
+  informal: Every such parent has covering radius eight. The sizes of its ambient distance layers
+    from zero to eight are 2048 times (1,32,496,4960,35960,201376,691920,842208,320199). Later layers
+    are empty.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L160
+- declaration: LeanPool.ShortBinaryCodes.Layers.Deep32.quotient_counts
+  informal: The parent has (1,32,496,4960,35960,201376,691920,842208,320199) cosets at distances zero
+    through eight, and none at greater distances.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L166
+- declaration: LeanPool.ShortBinaryCodes.Layers.Deep32.deepest
+  informal: Every binary [32,10] code with nonzero weights in {12, 16, 20} has covering radius 12.
+    The words at distance 12 form the all-ones coset.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L172
+- declaration: LeanPool.ShortBinaryCodes.Layers.Deep32.deepest_count
+  informal: Such a ten-dimensional three-weight code has 1024 words at distance twelve, comprising
+    one coset.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L178
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hit32.joint_count
+  informal: For these codes the number of cosets at distance four that move to distance ten on adding
+    the all-ones word equals the number of four-sets meeting every weight-20 support.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L195
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hit32.complete
+  informal: Two such ten-dimensional three-weight codes are permutation equivalent exactly when their
+    four-set transversal counts agree.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L200
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hit32.spectrum
+  informal: The possible four-set transversal counts for this restricted three-weight family are precisely
+    230, 305, 930 and 1085.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L205
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hit32.zero_criterion
+  informal: A code in this restricted family has exactly one zero coordinate if and only if its transversal
+    count is at least 930.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L210
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.all_hyperplanes
+  informal: Every parent has 2047 ten-dimensional subcodes. Of these, 1023 contain the all-ones word
+    and 1024 are complements to its span.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L232
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.cover_bound
+  informal: Every binary length-32 code of dimension ten and minimum distance at least twelve has
+    covering radius at most twelve.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L239
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.extendible
+  informal: In a binary [32,10] code of minimum distance at least 12, covering radius 12 is equivalent
+    to containment in a binary [32,11] code of minimum distance at least 12 on the same coordinates.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L243
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.no_constant
+  informal: For these ten-dimensional codes without the all-ones word, attaining radius twelve is
+    equivalent to having all nonzero weights in {12,16,20}.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L247
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.one_or_two
+  informal: Every such extendible [32,10] code has one or two labelled [32,11] parents.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L251
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.five_classes
+  informal: The extendible ten-dimensional codes containing the all-ones word form five permutation
+    classes.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L255
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.nine_classes
+  informal: All extendible ten-dimensional codes in this distance range form nine permutation classes,
+    with representatives having transversal counts 230, 930, 305, 1085, 270, 240, 390, 280 and 160.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L269
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.classification
+  informal: Two extendible ten-dimensional codes of minimum distance at least twelve are permutation
+    equivalent exactly when their four-set transversal counts agree.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L276
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.catalogue
+  informal: The transversal count determines a unique row of the nine-class table. This row gives
+    the weight-12, 16 and 20 counts, automorphism order and labelled parent count. The latter equals
+    the number of deepest cosets, each containing 1024 words.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L280
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.labelled
+  informal: For extendible binary [32,10] codes of minimum distance at least 12 the labelled counts
+    in total, with one parent and with two parents are 3567, 3040 and 527 in units of 32! / 4960.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L288
+- declaration: LeanPool.ShortBinaryCodes.Layers.Hyper32.boundary
+  informal: There exist two binary [32,10] codes with the same enumerator, with respective multiplicities
+    240, 542, 240 and 1 at weights 12, 16, 20 and 32 in each. One has 160 four-set transversals and
+    extends. The other has 272 and does not.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L298
+- declaration: LeanPool.ShortBinaryCodes.Layers.Peer32.degrees
+  informal: Each labelled parent meets 527 other labelled parents in dimension ten. Of these, 496
+    have its permutation type and 31 have the other type.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32/LayersSolution.lean#L314
+- declaration: LeanPool.ShortBinaryCodes.Missed.classification
+  informal: Binary [32,10] codes of minimum distance at least 12 with a position missed by all weight-12
+    words have twenty classes under unrestricted permutations. The representatives are indexed by
+    two lists of ten. Each list has group orders 155, 5, 5, 10 and six copies of 1, with prescribed
+    column types and three-column dependencies.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L86
+- declaration: LeanPool.ShortBinaryCodes.Missed.gap_iff
+  informal: For a binary linear code of length 32, dimension ten and minimum distance at least twelve,
+    a position is missed by all weight-twelve words exactly when its value on every word is the parity
+    of that word.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L96
+- declaration: LeanPool.ShortBinaryCodes.Missed.positions
+  informal: In the missed-position family there are two missed coordinates if a column repeats, and
+    one otherwise.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L100
+- declaration: LeanPool.ShortBinaryCodes.Missed.triple_test
+  informal: Fix any missed position. A dependence on three distinct columns exists exactly when a
+    unique unordered pair of other positions sums to that column.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L104
+- declaration: LeanPool.ShortBinaryCodes.Missed.mass
+  informal: The number of labelled codes in the missed-position family is 2017 times 32! divided by
+    155.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L108
+- declaration: LeanPool.ShortBinaryCodes.Missed.mass_by_type
+  informal: In units of 32! divided by 155, the labelled counts for zero-column, repeated-column and
+    projective codes in the family are 2, 31 and 1984.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L112
+- declaration: LeanPool.ShortBinaryCodes.Missed.mass_by_triple
+  informal: Among labelled codes in the missed-position family, 930 have a dependent triple and 1054
+    are projective with no dependent triple, in units of 32! / 155.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L118
+- declaration: LeanPool.ShortBinaryCodes.Missed.weights
+  informal: In the missed-position family of binary [32,10] codes of minimum distance at least 12
+    the only possible nonzero weights are 12, 13, 16, 17, 20 and 21.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L124
+- declaration: LeanPool.ShortBinaryCodes.Missed.enumerator
+  informal: The frequencies at weights 12, 13, 16, 17, 20 and 21 are (310,0,527,0,186,0), (190,120,255,272,66,120),
+    (158,152,255,272,98,88) or (150,160,271,256,90,96), according as the code has a zero column, has
+    a repeated column, is projective with a dependent triple, or is projective without one.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L129
+- declaration: LeanPool.ShortBinaryCodes.Missed.radius
+  informal: The covering radius of a code in the family is twelve if it has a zero column and eleven
+    otherwise. The all-ones vector attains the radius.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L136
+- declaration: LeanPool.ShortBinaryCodes.Missed.farthest
+  informal: The farthest vectors form the all-ones coset together, in the absence of a zero column,
+    with its translates by a unit at a missed position.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L148
+- declaration: LeanPool.ShortBinaryCodes.Missed.farthest_count
+  informal: In the missed-position family the number of farthest vectors is 1024 times one, three
+    or two for zero-column, repeated-column or projective codes respectively.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L153
+- declaration: LeanPool.ShortBinaryCodes.Missed.last_pair
+  informal: For binary linear codes of length 31, dimension ten and minimum distance at least twelve,
+    a vector has distance at least ten precisely when its complement is within distance one of the
+    code.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L159
+- declaration: LeanPool.ShortBinaryCodes.Missed.penultimate
+  informal: Under the length-31 hypotheses, distance exactly ten is equivalent to the existence of
+    a codeword differing from the complement in one position.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L163
+- declaration: LeanPool.ShortBinaryCodes.Missed.layer_count
+  informal: For each such length-31 code exactly 31 times 1024 vectors are at distance ten.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32/MissedSolution.lean#L167
+- declaration: LeanPool.ShortBinaryCodes.Geometry.inhabited_graph
+  informal: There exist inequivalent binary [32,11] codes of minimum distance at least 12 whose intersection
+    has dimension 10.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L62
+- declaration: LeanPool.ShortBinaryCodes.Geometry.swap_criterion
+  informal: For an optimal first vertex, adjacency to a code of the same type is equivalent to transport
+    by a single transposition of two different positions.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L66
+- declaration: LeanPool.ShortBinaryCodes.Geometry.within_components
+  informal: Starting at an optimal code, the vertices reachable along edges within a type are precisely
+    its coordinate equivalents.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L71
+- declaration: LeanPool.ShortBinaryCodes.Geometry.connected
+  informal: Any two optimal codes can be joined by steps with ten-dimensional intersections.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L75
+- declaration: LeanPool.ShortBinaryCodes.Geometry.bipartite
+  informal: The graph joining distinct optimal codes meeting in dimension ten admits a two-colouring.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L79
+- declaration: LeanPool.ShortBinaryCodes.Geometry.core_chart
+  informal: After a permutation of positions the intrinsic core of each optimal code is the space
+    of affine functions on five binary digits.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L83
+- declaration: LeanPool.ShortBinaryCodes.Geometry.core_size
+  informal: The core of each optimal code has 64 words.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L87
+- declaration: LeanPool.ShortBinaryCodes.Geometry.core_weight
+  informal: Every core word other than the zero and all-ones words has weight 16.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L91
+- declaration: LeanPool.ShortBinaryCodes.Geometry.component_core
+  informal: Two optimal codes belong to the same component using only edges between different types
+    if and only if their cores agree.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L96
+- declaration: LeanPool.ShortBinaryCodes.Geometry.core_within
+  informal: For adjacent codes of the same type the two cores meet in exactly 32 words.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L100
+- declaration: LeanPool.ShortBinaryCodes.Geometry.part_count
+  informal: The component of any optimal vertex in the graph of edges between types contains 129024
+    labelled codes.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L104
+- declaration: LeanPool.ShortBinaryCodes.Geometry.arcs
+  informal: The automorphisms preserving adjacency between different types act transitively on the
+    ordered edges of that graph.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L108
+- declaration: LeanPool.ShortBinaryCodes.Geometry.diameter_bound
+  informal: Any vertex reachable from an optimal code by steps between types can be reached in at
+    most seven such steps.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L112
+- declaration: LeanPool.ShortBinaryCodes.Geometry.opposite_vertex
+  informal: Each optimal vertex has exactly one vertex at distance seven in the graph of edges between
+    types.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L116
+- declaration: LeanPool.ShortBinaryCodes.Geometry.opposite_iff
+  informal: For optimal codes, distance seven using edges between types means exactly that the codes
+    are distinct and have equal groups of coordinate permutations on the same labels.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L120
+- declaration: LeanPool.ShortBinaryCodes.Geometry.opposite_across
+  informal: The vertex at distance seven from an optimal code is optimal and of the other permutation
+    type.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L130
+- declaration: LeanPool.ShortBinaryCodes.Geometry.meet_far
+  informal: The intersection of an optimal code and its vertex at distance seven is the core of the
+    first code.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L134
+- declaration: LeanPool.ShortBinaryCodes.Geometry.reverse_edge
+  informal: For adjacent vertices of different types their opposite vertices meet in dimension seven
+    and are at distance five using edges between types.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L138
+- declaration: LeanPool.ShortBinaryCodes.Geometry.symmetry_count
+  informal: There are exactly 19998720 symmetries of a component of the graph of edges between types,
+    extended by the identity off that component.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L143
+- declaration: LeanPool.ShortBinaryCodes.Geometry.coordinate_iff
+  informal: A symmetry of the graph of edges between types takes an optimal vertex to an equivalent
+    code exactly when one coordinate permutation realizes its action on the entire component of that
+    vertex.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L147
+- declaration: LeanPool.ShortBinaryCodes.Geometry.distance_profile
+  informal: From each optimal code the numbers of vertices at distances zero through seven along edges
+    between types are 1, 31, 620, 8215, 46221, 56265, 17670 and 1, respectively.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L160
+- declaration: LeanPool.ShortBinaryCodes.Geometry.second_split
+  informal: Of the vertices at distance two from an optimal vertex in the graph of edges between types,
+    exactly 310 have one common neighbour with it and 310 have two. There are no other cases.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L167
+- declaration: LeanPool.ShortBinaryCodes.Geometry.unequal_intersections
+  informal: At each optimal vertex the number of common neighbours with a vertex at distance two is
+    nonconstant in the graph of edges between types.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32/GeometrySolution.lean#L173
+- declaration: LeanPool.ShortBinaryCodes.Recovery.character_test
+  informal: Set E(C) = ∑_{x∈C} (n − 2 wt(x) − (−1)^wt(x))². For every binary linear code C of even
+    length n and every natural k, E(C) = (n − 1)·2^k iff C has dimension k and a coordinate equal
+    to word parity whose deletion leaves pairwise distinct columns.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L142
+- declaration: LeanPool.ShortBinaryCodes.Recovery.odd_failure
+  informal: Two full-support codes of length five have energy 32 and different dimensions, one and
+    two.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L147
+- declaration: LeanPool.ShortBinaryCodes.Recovery.criterion
+  informal: A binary linear code of length 32 has minimum distance at least 12 and energy 31744 iff
+    it has minimum distance at least 12, dimension 10 and some position missed by all weight-12 words.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L154
+- declaration: LeanPool.ShortBinaryCodes.Recovery.recognition
+  informal: For binary [32,10] codes of minimum distance at least 12 the following are equivalent.
+    Some position is missed by all weight-12 words. The frequencies summed over (12,13), (16,17),
+    (20,21) are 310, 527, 186 respectively. The energy is 31744. The energy is strictly below 33792.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L158
+- declaration: LeanPool.ShortBinaryCodes.Recovery.strict_cutoff
+  informal: Some projective binary [32,10] code of minimum distance 12 has energy 33792 with no position
+    missed by all weight-12 words.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L163
+- declaration: LeanPool.ShortBinaryCodes.Recovery.strict_distance
+  informal: Some projective binary [32,10] code of minimum distance 11 has energy 31744 and fails
+    the folded frequency test.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L168
+- declaration: LeanPool.ShortBinaryCodes.Recovery.span
+  informal: For binary [32,10] codes of minimum distance at least 12 with a position missed by every
+    weight-12 word, these words span the even subcode.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L173
+- declaration: LeanPool.ShortBinaryCodes.Recovery.dimension
+  informal: This span has dimension ten if a zero column occurs and nine otherwise.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L177
+- declaration: LeanPool.ShortBinaryCodes.Recovery.classification
+  informal: For the missed-position family of binary [32,10] codes of minimum distance at least 12
+    there are nineteen weight-12 support systems up to permutations of all 32 positions.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L181
+- declaration: LeanPool.ShortBinaryCodes.Recovery.scalar_test
+  informal: Two such systems are isomorphic exactly when their counts of four-sets lying in exactly
+    two blocks agree.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L186
+- declaration: LeanPool.ShortBinaryCodes.Recovery.spectrum
+  informal: The four-set count, number of labelled reconstructions and order of the support-system
+    stabilizer form one of nineteen specified rows.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L190
+- declaration: LeanPool.ShortBinaryCodes.Recovery.realization
+  informal: Every row of the support-system table is realized by a member of the family.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L197
+- declaration: LeanPool.ShortBinaryCodes.Recovery.inequivalent
+  informal: A code in this family has an inequivalent reconstruction with the identical labelled set
+    of weight-12 words exactly when 10050 four-sets lie in exactly two such supports.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L204
+- declaration: LeanPool.ShortBinaryCodes.Recovery.multiplicity
+  informal: A code in the missed-position family has two labelled reconstructions iff a column repeats,
+    three distinct columns sum to zero, or the number of four-sets lying in exactly two minimum supports
+    is 10050. Otherwise it has one.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L208
+- declaration: LeanPool.ShortBinaryCodes.Recovery.parent_count
+  informal: For each code in the missed-position family, the labelled reconstruction count equals
+    the number of binary [32,11] codes of minimum distance at least 12 containing both the weight-12
+    span and the all-ones word.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L221
+- declaration: LeanPool.ShortBinaryCodes.Recovery.unique_mass
+  informal: The number of labelled systems with one reconstruction, multiplied by 155, equals 994
+    times 32 factorial.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L225
+- declaration: LeanPool.ShortBinaryCodes.Recovery.ambiguous_mass
+  informal: The number of labelled systems with two reconstructions, multiplied by 310, equals 1023
+    times 32 factorial.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L229
+- declaration: LeanPool.ShortBinaryCodes.Recovery.span_cover
+  informal: For a full-support code in the missed-position family, the span of its weight-twelve words
+    has covering radius thirteen.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L233
+- declaration: LeanPool.ShortBinaryCodes.Recovery.deep_iff
+  informal: For a full-support code in the missed-position family, a word has distance thirteen from
+    that span exactly when it lies outside it and adjoining the word gives a reconstruction in the
+    family.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L239
+- declaration: LeanPool.ShortBinaryCodes.Recovery.deep_counts
+  informal: For a full-support code in the missed-position family, deepest cosets of the span count
+    reconstructions. There are 512 times as many deepest vectors.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L244
+- declaration: LeanPool.ShortBinaryCodes.Recovery.leaders
+  informal: For a full-support code in the missed-position family, each deepest coset of the span
+    has 120 leaders for a repeated column, otherwise 152 for a column triple and 160 in the remaining
+    cases.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L251
+- declaration: LeanPool.ShortBinaryCodes.Recovery.all_leaders
+  informal: For a full-support code in the missed-position family, the total leader count at distance
+    thirteen equals the reconstruction number times the weight-thirteen frequency.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L255
+- declaration: LeanPool.ShortBinaryCodes.Recovery.zero_case
+  informal: For a code in the missed-position family with a zero column, the span is the entire code,
+    has covering radius twelve and has a unique deepest coset of size 1024 represented by the all-ones
+    word.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32/RecoverySolution.lean#L261
+- declaration: LeanPool.ShortBinaryCodes.Ranks.projection
+  informal: For binary codes D ≤ C of length n, every linear form f on D and integer j, 2j m_D(f)
+    + n ≤ L_C + j(j + 1)|C|/|D|. Here m counts coordinates realizing a form and L counts ordered pairs
+    of equal columns, including diagonal pairs.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32/RanksSolution.lean#L59
+- declaration: LeanPool.ShortBinaryCodes.Ranks.light_multiplicity
+  informal: Let D ≤ C be binary codes of length n, with D containing every word of C of weight below
+    n/2. If F = n − 2 wt ≤ b on nonzero words of D for an integer b ≥ 0, then |C|(m_C(f) + m_C(0))
+    ≤ 2(|D| b + n − b) for every linear form f on C, where m counts coordinate multiplicities.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32/RanksSolution.lean#L63
+- declaration: LeanPool.ShortBinaryCodes.Ranks.two_moments
+  informal: Let binary codes D ≤ C of length n satisfy D ⊇ {x∈C | 2 wt(x) < n}. Put F = n − 2 wt.
+    If F ≥ −b on C and F² ≤ a on nonzero words of D for integers a,b, then |C|(L_C + b z_C) ≤ |D|(a
+    + b z_D) + n² − a. Here z counts zero columns and L counts ordered equal-column pairs including
+    the diagonal.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32/RanksSolution.lean#L70
+- declaration: LeanPool.ShortBinaryCodes.Ranks.quotient
+  informal: For binary codes D ≤ C of length n put F = n − 2 wt and require F ≤ 0 off D in C. Suppose
+    F ≥ −b on C and F² ≤ a on nonzero words of D. For integers a,b,j with j > 0 and 0 ≤ b ≤ 2j |C|/|D|,
+    we have |C|(2(n + b z_C) − b(j + 1)) ≤ 2(|D| a + n² − a), where z_C counts zero columns.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32/RanksSolution.lean#L77
+- declaration: LeanPool.ShortBinaryCodes.Ranks.generate
+  informal: Let D ≤ C be binary codes of length n with dim C − dim D ≤ r. Suppose all unordered pairs
+    of distinct positions have different column sums on C. If 2 wt ≤ n + b on D and (b + 1)² < 4(n
+    − 2·2^r + b z_D) for an integer b, the words of weight below n/2 generate D. Here z_D counts its
+    zero columns.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32/RanksSolution.lean#L85
+- declaration: LeanPool.ShortBinaryCodes.Ranks.drop_two
+  informal: For binary codes D ≤ C of length 32 with dim C ≥ 6 and all nonzero weights of C in [12,20],
+    suppose D contains every word of C of weight below 16. If dim C − dim D ≥ 2, then dim C = 6, dim
+    D = 4 and C has no zero column.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32/RanksSolution.lean#L92
+- declaration: LeanPool.ShortBinaryCodes.Ranks.interval31
+  informal: For a binary code of length 31 and dimension at least six with nonzero weights from 12
+    through 20, all words of weight less than 16 span a subspace of codimension at most one.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32/RanksSolution.lean#L98
+- declaration: LeanPool.ShortBinaryCodes.Ranks.gap_at_five
+  informal: In a five-dimensional binary code of length 32 with a zero coordinate and nonzero weights
+    in {12, 16, 20}, the weight-twelve words cannot span a line.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32/RanksSolution.lean#L102
+- declaration: LeanPool.ShortBinaryCodes.Ranks.restrict_rank
+  informal: Over a field let S ⊆ D in a finite-dimensional vector space, with D a subspace and r =
+    dim span(S). For 0 ≤ u ≤ r and 0 ≤ v ≤ dim D − r there exists E ≤ D of dimension u + v with dim
+    span(S ∩ E) = u.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32/RanksSolution.lean#L106
+- declaration: LeanPool.ShortBinaryCodes.Ranks.spectrum32
+  informal: Fix a binary [32,10] code with nonzero weights in {12, 16, 20} and z zero coordinates.
+    A k-dimensional subcode whose weight-12 span has rank r exists iff 0 ≤ r ≤ k ≤ 10 and all the
+    following restrictions hold. At k = 5 with z = 1 require r ≠ 1. At k = 6 require r ≥ 4 + z. At
+    k = 7 require r ≥ 6 + z. For k ≥ 8 require r = k.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32/RanksSolution.lean#L114
+- declaration: LeanPool.ShortBinaryCodes.Ranks.threshold32
+  informal: In each such length-32 parent, every subcode whose dimension plus the parent zero count
+    is at least eight is generated by its weight-twelve words. A subcode at sum seven fails generation.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32/RanksSolution.lean#L121
+- declaration: LeanPool.ShortBinaryCodes.Ranks.spectrum31
+  informal: In each binary [31,10] code of minimum distance at least 12 a k-dimensional subcode whose
+    weight-12 span has rank r exists iff 0 ≤ r ≤ k ≤ 10 with r ≠ 1 at k = 5, r ≥ 5 at k = 6 and r
+    = k for k ≥ 7.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32/RanksSolution.lean#L126
+- declaration: LeanPool.ShortBinaryCodes.Ranks.extremal31
+  informal: Each length-31 parent of dimension ten and minimum distance at least twelve has a six-dimensional
+    subcode with weight counts 21, 25 and 17 at 12, 16 and 20 respectively. The weight-twelve words
+    span a proper subspace of dimension five.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32/RanksSolution.lean#L133
 - declaration: LeanPool.ShortBinaryCodes.General.dimension_obstruction
   informal: For a binary linear code of length n and dimension k write F = n − 2 wt. If an integer
     b satisfies F = 0 or F² = 2b on every nonzero word, then 2^k (2n² − (b + 1)²) ≤ n⁴ − 2bn².
@@ -306,42 +833,41 @@ main_results:
     nonzero word has F = n − 2 wt satisfying F = 0 or F² = 2b, then 2^(k + 1) divides n³ − 2bn.
   source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments/Cubic.lean#L32
 - declaration: LeanPool.ShortBinaryCodes.General.length32
-  informal: At length 32 a binary linear code with nonzero weights in {12, 16, 20} has dimension
-    at most 10.
+  informal: At length 32 a binary linear code with nonzero weights in {12, 16, 20} has dimension at
+    most 10.
   source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments/Universal.lean#L126
 - declaration: LeanPool.ShortBinaryCodes.General.length40
-  informal: At length 40 a binary linear code with nonzero weights in {16, 20, 24} has dimension
-    at most 10.
+  informal: At length 40 a binary linear code with nonzero weights in {16, 20, 24} has dimension at
+    most 10.
   source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments/Universal.lean#L138
 - declaration: LeanPool.ShortBinaryCodes.General.length96
-  informal: At length 96 a binary linear code with nonzero weights in {40, 48, 56} has dimension
-    at most 12.
+  informal: At length 96 a binary linear code with nonzero weights in {40, 48, 56} has dimension at
+    most 12.
   source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments/Cubic.lean#L90
 - declaration: LeanPool.ShortBinaryCodes.General.ruledOut
-  informal: For each (n, k, t) in the finite set {(120, 12, 24), (160, 13, 16), (168, 13, 24),
-    (192, 12, 24), (192, 14, 16), (216, 13, 24), (24, 12, 8), (32, 11, 8), (64, 14, 16), (72, 12,
-    24), (96, 13, 16)}, a binary linear code of length n with all nonzero weights in {(n − t)/2,
-    n/2, (n + t)/2} has dimension strictly below k.
+  informal: For each (n, k, t) in the finite set {(120, 12, 24), (160, 13, 16), (168, 13, 24), (192,
+    12, 24), (192, 14, 16), (216, 13, 24), (24, 12, 8), (32, 11, 8), (64, 14, 16), (72, 12, 24), (96,
+    13, 16)}, a binary linear code of length n with all nonzero weights in {(n − t)/2, n/2, (n + t)/2}
+    has dimension strictly below k.
   source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments/Vacuity.lean#L7
 - declaration: LeanPool.ShortBinaryCodes.General.Pairs.maximum
-  informal: For t = 2^u, u ≥ 3 and n = t(t − 1), the greatest dimension of a binary linear code
-    of length n with nonzero weights in {(n − t)/2, n/2, (n + t)/2} is 3u. The maximum is attained.
-    Zero and repeated columns and missing weights are allowed.
+  informal: For t = 2^u, u ≥ 3 and n = t(t − 1), the greatest dimension of a binary linear code of
+    length n with nonzero weights in {(n − t)/2, n/2, (n + t)/2} is 3u. The maximum is attained. Zero
+    and repeated columns and missing weights are allowed.
   source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/5b32b9dbdf925235100af43c76c2f71bd57337f9/results/pair-spectrum/ExactRange.lean#L9
 - declaration: LeanPool.ShortBinaryCodes.General.Pairs.spectrum
-  informal: For t = 2^u, u ≥ 3 and n = t(t − 1), a projective binary linear code of length n and
-    dimension k whose nonzero weights are exactly {(n − t)/2, n/2, (n + t)/2} exists if and only
-    if 2u < k ≤ 3u. Projective means every coordinate functional is nonzero and no two agree on
-    the code.
+  informal: For t = 2^u, u ≥ 3 and n = t(t − 1), a projective binary linear code of length n and dimension
+    k whose nonzero weights are exactly {(n − t)/2, n/2, (n + t)/2} exists if and only if 2u < k ≤
+    3u. Projective means every coordinate functional is nonzero and no two agree on the code.
   source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/5b32b9dbdf925235100af43c76c2f71bd57337f9/results/pair-spectrum/ExactRange.lean#L16
 msc:
 - 94B05
 - 05B25
 - 05B05
 provenance: AI
-provenance_evidence: OpenAI Codex contributed the mathematical arguments, Lean proofs, checks,
-  documentation and port. DeepSeek Flash suggested an index-swap parity argument in the shared
-  library. MiMo V2.6 Flash and Pro assisted earlier checks. No human peer review is claimed.
+provenance_evidence: OpenAI Codex developed the arguments, Lean proofs, checks, documentation and
+  port. DeepSeek Flash suggested an index swap for a parity argument in the shared library. MiMo V2.6
+  Flash and Pro assisted earlier checks. No human peer review is claimed.
 slug: short-binary
 source:
   commit: 70b018a91c5991613918af09e6b358010a866490
@@ -351,19 +877,21 @@ source:
   authors:
   - Ranbaixin
 status: verified
-summary: At minimum distance at least twelve, binary linear codes of lengths 31 and 32 have maximum
-  dimensions ten and eleven, respectively, with two permutation classes at each length. Padding
-  a length-31 optimum by zero and adjoining the all-ones word gives its unique optimal length-32
-  parent. At length 32 with nonzero weights restricted to {12,16,20}, the maximum dimension is
-  ten and there are four optimal classes. We determine labelled counts, group orders, dual weight
-  distributions and covering radii. The same coordinate characters give moment bounds for arbitrary
-  lengths. For t = 2^u, u ≥ 3, and n = t(t − 1), allowing only nonzero weights in {(n − t)/2, n/2,
-  (n + t)/2} gives maximum dimension 3u, even allowing zero and repeated columns and missing weights.
-  For projective codes attaining all three weights, exactly the dimensions 2u < k ≤ 3u occur.
+summary: We classify optimal binary linear codes of lengths 31 and 32 at minimum distance at least
+  12. The maximum dimensions are 10 and 11, with two permutation classes at each length. At length
+  32 in dimension 10 we distinguish three classification problems. Restricting the nonzero weights
+  to {12, 16, 20} gives four classes. Requiring minimum distance at least 12 and covering radius 12
+  gives nine. Requiring minimum distance at least 12 and a coordinate missed by every weight-12 word
+  gives twenty classes and nineteen minimum-support systems. We determine how optimal codes intersect
+  and the possible ranks of weight-12 spans in subcodes. Character sums also give dimension bounds
+  at other lengths. For u ≥ 3, t = 2^u and n = t(t − 1), the maximum dimension with nonzero weights
+  in {(n − t)/2, n/2, (n + t)/2} is 3u. For projective codes realizing all three weights, exactly
+  the dimensions 2u < k ≤ 3u occur.
 tags:
 - coding-theory
 - binary-codes
 - weight-distributions
 - block-designs
+- symmetry
 - character-sums
-title: Optimal binary codes of lengths 31 and 32 and sharp dimensions from weight restrictions
+title: Binary codes of lengths 31 and 32 and sharp bounds for three allowed weights
