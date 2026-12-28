@@ -69,7 +69,7 @@ public theorem k4pair_count_eq (G : SimpleGraph V) [DecidableRel G.Adj]
   intro e' he'
   rw [SimpleGraph.mem_edgeFinset] at he'
   induction e' using Sym2.inductionOn with
-  | hf c d =>
+  | mk c d =>
     rw [SimpleGraph.mem_edgeSet] at he'
     rw [k4pair_edge_iff G huv he']
     simp only [Sym2.mem_iff, forall_eq_or_imp, forall_eq]

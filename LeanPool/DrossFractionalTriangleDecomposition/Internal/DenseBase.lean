@@ -44,7 +44,7 @@ public theorem exists_triangle_of_edge (G : SimpleGraph V) [DecidableRel G.Adj]
   obtain ⟨e, he⟩ := hm
   rw [SimpleGraph.mem_edgeFinset] at he
   induction e using Sym2.inductionOn with
-  | hf u v =>
+  | mk u v =>
     have huv : G.Adj u v := he
     have hcardV : 0 < Fintype.card V := Fintype.card_pos_iff.mpr ⟨u⟩
     have hdu : 9 * Fintype.card V ≤ 10 * G.degree u :=
