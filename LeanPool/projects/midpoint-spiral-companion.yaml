@@ -16,13 +16,11 @@ entry_module: LeanPool.MidpointSpiralCompanion
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: Original MidpointSpiralCompanion Lean formalization
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/3dca1643ba074ada4759f4f731e3d01339ad31e6/LeanPool/MidpointSpiralCompanion
   github_repo: malahydeal/lean-pool
   commit: 3dca1643ba074ada4759f4f731e3d01339ad31e6
