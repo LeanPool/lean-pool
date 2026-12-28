@@ -321,7 +321,7 @@ def scalarL2NestedFlat :
       ∑' i : I, ‖a i‖ ^ (2 : ℝ≥0∞).toReal
     have hflat : Summable
         (fun ij : I × J => ‖a ij.1 ij.2‖ ^ (2 : ℝ≥0∞).toReal) := by
-      simpa only [scalarL2NestedToFlat] using
+      simpa only [scalarL2NestedToFlat, lp.coe_mk] using
         (lp.memℓp (scalarL2NestedToFlat a)).summable (by norm_num)
     rw [hflat.tsum_prod]
     apply tsum_congr
