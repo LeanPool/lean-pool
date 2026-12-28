@@ -33,13 +33,13 @@ open scoped unitInterval
 lemma first_part_is_dipath {γ : Path x₀ x₁} (γ_dipath : IsDipath γ) (T : I) :
   IsDipath (FirstPart γ T) := by
   let φ : Path 0 T := {
-    toFun := fun t => ⟨(T : ℝ) * (t : ℝ), unitInterval.mul_mem T.2 t.2⟩
+    toFun := fun t => ⟨(T : ℝ) * (t : ℝ), unitInterval.mul_mem T.property t.property⟩
     source' := by simp
     target' := by simp
   }
   have φ_mono : Monotone φ := fun x y hxy => by
     change (T : ℝ) * x ≤ T * y
-    apply mul_le_mul_of_nonneg_left (Subtype.coe_le_coe.mpr hxy) T.2.1
+    apply mul_le_mul_of_nonneg_left (Subtype.coe_le_coe.mpr hxy) T.property.1
   have : FirstPart γ T = (φ.map γ.continuous_toFun).cast γ.source.symm rfl := by { ext; rfl }
   rw [this]
   apply isDipath_cast _ γ.source.symm rfl
@@ -55,7 +55,7 @@ lemma second_part_is_dipath {γ : Path x₀ x₁} (γ_dipath : IsDipath γ) (T :
   have φ_mono : Monotone φ := fun x y hxy => by
     change (σ T : ℝ) * x + T ≤ (σ T : ℝ) * y + T
     have hmul : (σ T : ℝ) * x ≤ (σ T : ℝ) * y :=
-      mul_le_mul_of_nonneg_left (Subtype.coe_le_coe.mpr hxy) (σ T).2.1
+      mul_le_mul_of_nonneg_left (Subtype.coe_le_coe.mpr hxy) (σ T).property.1
     linarith
   have : SecondPart γ T = ((φ.map γ.continuous_toFun).cast rfl γ.target.symm) := by { ext; rfl }
   rw [this]
@@ -76,7 +76,7 @@ def SecondPart (γ : Dipath x₀ x₁) (T : I) : Dipath (γ T) x₁ := {
 
 @[simp]
 lemma first_part_apply (γ : Dipath x₀ x₁) (T t : I) :
-  (FirstPart γ T) t = γ ⟨ T* t, unitInterval.mul_mem T.2 t.2⟩ := rfl
+  (FirstPart γ T) t = γ ⟨ T* t, unitInterval.mul_mem T.property t.property⟩ := rfl
 
 @[simp]
 lemma second_part_apply (γ : Dipath x₀ x₁) (T t : I) :

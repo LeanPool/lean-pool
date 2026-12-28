@@ -33,7 +33,7 @@ namespace SplitPath
 
 /-- The part of a path on the interval [0, T] -/
 def FirstPart (γ : Path x₀ x₁) (T : I) : Path x₀ (γ T) where
-  toFun := fun t => γ ⟨(T : ℝ) * ↑t, unitInterval.mul_mem T.2 t.2⟩
+  toFun := fun t => γ ⟨(T : ℝ) * ↑t, unitInterval.mul_mem T.property t.property⟩
   source' := by simp
   target' := by simp
 
@@ -71,7 +71,7 @@ lemma trans_reparam_mem_I (t : I) {T : I} (hT₀ : 0 < T) (hT₁ : T < 1) :
   unfold transReparam
   split_ifs with h₀
   · refine ⟨?_, ?_⟩
-    · exact div_nonneg t.2.1 (le_of_lt (unitIAux.double_pos_of_pos hT₀))
+    · exact div_nonneg t.property.1 (le_of_lt (unitIAux.double_pos_of_pos hT₀))
     · apply (div_le_one (unitIAux.double_pos_of_pos hT₀)).mpr
       have hpos : 0 < (T : ℝ) := hT₀
       have hle : (T : ℝ) ≤ (2 * T : ℝ) := by linarith
