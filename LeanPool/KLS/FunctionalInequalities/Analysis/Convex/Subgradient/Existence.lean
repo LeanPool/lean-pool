@@ -8,6 +8,7 @@ module
 public import LeanPool.KLS.FunctionalInequalities.Analysis.Convex.Subgradient.Basic
 public import LeanPool.KLS.FunctionalInequalities.Analysis.Convex.Legendre.Variation.Attainment
 public import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Analysis.Convex.Cone.Extension
 
 /-!
 # Existence and compact-local bounds of supporting slopes

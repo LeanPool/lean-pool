@@ -268,13 +268,13 @@ instance instAdd : Add (SimpleProcess E 𝓕) where
     le_of_mem_support_value := fun p hp ↦ (mem_union.1 (Finsupp.support_add hp)).elim
       (V.le_of_mem_support_value p) (W.le_of_mem_support_value p),
     measurable_value' p hp := by
-      simp only [Finsupp.coe_add, Pi.add_apply]
+      simp only [FunLike.coe_add, Pi.add_apply]
       exact Measurable.add (by fun_prop) (by fun_prop)
     bounded_valueBot := ⟨V.valueBotBound + W.valueBotBound, fun ω ↦ by
       dsimp
       grw [norm_add_le, V.valueBot_le_valueBotBound, W.valueBot_le_valueBotBound]⟩,
     bounded_value := ⟨V.valueBound + W.valueBound, fun p _ ω ↦ by
-      dsimp
+      change ‖V.value p ω + W.value p ω‖ ≤ _
       grw [norm_add_le, V.value_le_valueBound, W.value_le_valueBound]⟩ }
 
 @[simps]
@@ -285,13 +285,13 @@ instance instSub : Sub (SimpleProcess E 𝓕) where
     le_of_mem_support_value := fun p hp ↦ (mem_union.1 (Finsupp.support_sub hp)).elim
       (V.le_of_mem_support_value p) (W.le_of_mem_support_value p),
     measurable_value' p hp := by
-      simp only [Finsupp.coe_sub, Pi.sub_apply]
+      simp only [FunLike.coe_sub, Pi.sub_apply]
       exact Measurable.sub (by fun_prop) (by fun_prop)
     bounded_valueBot := ⟨V.valueBotBound + W.valueBotBound, fun ω ↦ by
       dsimp
       grw [norm_sub_le, V.valueBot_le_valueBotBound, W.valueBot_le_valueBotBound]⟩,
     bounded_value := ⟨V.valueBound + W.valueBound, fun p _ ω ↦ by
-      dsimp
+      change ‖V.value p ω - W.value p ω‖ ≤ _
       grw [norm_sub_le, V.value_le_valueBound, W.value_le_valueBound]⟩ }
 
 @[simps]
@@ -304,7 +304,7 @@ instance instSMul : SMul ℝ (SimpleProcess E 𝓕) where
       dsimp
       grw [norm_smul, V.valueBot_le_valueBotBound, Real.norm_eq_abs]⟩,
     bounded_value := ⟨|c| * V.valueBound, fun p _ ω ↦ by
-      dsimp
+      change ‖c • V.value p ω‖ ≤ _
       grw [norm_smul, V.value_le_valueBound, Real.norm_eq_abs]⟩ }
 
 instance instAddCommGroup : AddCommGroup (SimpleProcess E 𝓕) where
@@ -552,7 +552,7 @@ variable [MeasurableSpace G] [BorelSpace G] [SecondCountableTopology G]
   bounded_value := by
     refine ⟨#V.value.support • #W.value.support • (‖B‖ * V.valueBound * W.valueBound),
       fun p _ ω ↦ ?_⟩
-    simp only [Finsupp.sum, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply]
+    simp only [Finsupp.sum, FunLike.coe_sum, Finset.sum_apply, Finsupp.single_apply]
     grw [norm_sum_le, Finset.sum_le_card_nsmul]
     intro p hp
     grw [norm_sum_le, Finset.sum_le_card_nsmul]
@@ -571,10 +571,11 @@ variable [MeasurableSpace G] [BorelSpace G] [SecondCountableTopology G]
     refine fun p' hp' ↦ Finset.measurable_sum' _ fun p hp ↦ Finset.measurable_sum' _ fun q hq ↦ ?_
     simp_rw [Finsupp.single_apply]
     split_ifs with h h_le
-    · have hV : Measurable[𝓕 p'.1] (V.value p) :=
-        (V.measurable_value p).mono (𝓕.mono (by simp [← h])) le_rfl
+    · have hfirst : p'.1 = p.1 ⊔ q.1 := congrArg Prod.fst h
+      have hV : Measurable[𝓕 p'.1] (V.value p) :=
+        (V.measurable_value p).mono (𝓕.mono (le_sup_left.trans_eq hfirst.symm)) le_rfl
       have hW : Measurable[𝓕 p'.1] (W.value q) :=
-        (W.measurable_value q).mono (𝓕.mono (by simp [← h])) le_rfl
+        (W.measurable_value q).mono (𝓕.mono (le_sup_right.trans_eq hfirst.symm)) le_rfl
       exact (show Continuous fun (v, w) ↦ B v w by fun_prop).measurable.comp (hV.prodMk hW)
     · exact measurable_const
     · exact measurable_const

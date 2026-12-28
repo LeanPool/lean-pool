@@ -199,6 +199,55 @@ lemma lintegral_nnnorm_sum_sq_le_card_mul_sum_lintegral_nnnorm_sq
         rw [ENNReal.ofReal_natCast]
 
 omit [MeasurableSpace E] in
+private lemma lintegral_finsetSum_diffusion_differences
+    {n d : ℕ} {P : Measure Ω}
+    (coeffs : LevyStochCalc.Ito.Setting.JumpDiffusionCoeffs n d E)
+    (X Y : ℝ → Ω → (Fin n → ℝ)) (i : Fin n)
+    (h_σ_meas_X : ∀ i' : Fin n, ∀ j : Fin d,
+      Measurable (Function.uncurry (fun ω s => coeffs.σ s (X s ω) i' j)))
+    (h_σ_meas_Y : ∀ i' : Fin n, ∀ j : Fin d,
+      Measurable (Function.uncurry (fun ω s => coeffs.σ s (Y s ω) i' j)))
+    (T : ℝ) :
+    (∑ j : Fin d, ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T,
+      (‖coeffs.σ s (X s ω) i j - coeffs.σ s (Y s ω) i j‖₊ : ℝ≥0∞) ^ 2
+      ∂volume ∂P)
+      = ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T,
+        ∑ j : Fin d,
+          (‖coeffs.σ s (X s ω) i j - coeffs.σ s (Y s ω) i j‖₊ : ℝ≥0∞) ^ 2
+        ∂volume ∂P := by
+  rw [← MeasureTheory.lintegral_finsetSum]
+  · refine MeasureTheory.lintegral_congr (fun ω => ?_)
+    rw [← MeasureTheory.lintegral_finsetSum]
+    intro j _
+    have h_X := h_σ_meas_X i j
+    have h_Y := h_σ_meas_Y i j
+    have h_X_at_ω : Measurable (fun s : ℝ => coeffs.σ s (X s ω) i j) := by
+      have h_pair_meas : Measurable (fun s : ℝ => (ω, s)) :=
+        (measurable_const).prodMk measurable_id
+      exact h_X.comp h_pair_meas
+    have h_Y_at_ω : Measurable (fun s : ℝ => coeffs.σ s (Y s ω) i j) := by
+      have h_pair_meas : Measurable (fun s : ℝ => (ω, s)) :=
+        (measurable_const).prodMk measurable_id
+      exact h_Y.comp h_pair_meas
+    have h_sub_at_ω : Measurable
+        (fun s : ℝ => coeffs.σ s (X s ω) i j - coeffs.σ s (Y s ω) i j) :=
+      h_X_at_ω.sub h_Y_at_ω
+    exact (h_sub_at_ω.eNorm).pow_const 2
+  · intro j _
+    have h_X := h_σ_meas_X i j
+    have h_Y := h_σ_meas_Y i j
+    have h_sub : Measurable
+        (fun p : Ω × ℝ =>
+          coeffs.σ p.2 (X p.2 p.1) i j - coeffs.σ p.2 (Y p.2 p.1) i j) :=
+      h_X.sub h_Y
+    have h_meas_pow : Measurable
+        (fun p : Ω × ℝ =>
+          (‖coeffs.σ p.2 (X p.2 p.1) i j - coeffs.σ p.2 (Y p.2 p.1) i j‖₊
+            : ℝ≥0∞) ^ 2) :=
+      (h_sub.eNorm).pow_const 2
+    exact h_meas_pow.lintegral_prod_right
+
+omit [MeasurableSpace E] in
 /-- **Per-row L²-Lipschitz bound on the Picard diffusion step (ENNReal form).**
 
 For row `i : Fin n`, the squared expected difference of the diffusion
@@ -332,46 +381,9 @@ lemma picardStep_diffusion_diff_lipschitz_sq_componentwise
       (h_σ_meas_X i j) (h_σ_meas_Y i j)
       (h_σ_progMeas_X i j) (h_σ_progMeas_Y i j)
       (h_σ_sq_X i j) (h_σ_sq_Y i j) T hT
-  -- Step 5: swap ∑_j and ∫⁻ ∫⁻ on the bound.
-  --   ∑_j ∫⁻ ω ∫⁻ s f_j = ∫⁻ ω ∫⁻ s ∑_j f_j.
-  have h_swap : (∑ j : Fin d, ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T,
-        (‖coeffs.σ s (X s ω) i j - coeffs.σ s (Y s ω) i j‖₊ : ℝ≥0∞) ^ 2
-        ∂volume ∂P)
-      = ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T,
-        ∑ j : Fin d,
-          (‖coeffs.σ s (X s ω) i j - coeffs.σ s (Y s ω) i j‖₊ : ℝ≥0∞) ^ 2
-        ∂volume ∂P := by
-    rw [← MeasureTheory.lintegral_finsetSum]
-    · refine MeasureTheory.lintegral_congr (fun ω => ?_)
-      rw [← MeasureTheory.lintegral_finsetSum]
-      intro j _
-      have h_X := h_σ_meas_X i j
-      have h_Y := h_σ_meas_Y i j
-      have h_X_at_ω : Measurable (fun s : ℝ => coeffs.σ s (X s ω) i j) := by
-        have h_pair_meas : Measurable (fun s : ℝ => (ω, s)) :=
-          (measurable_const).prodMk measurable_id
-        exact h_X.comp h_pair_meas
-      have h_Y_at_ω : Measurable (fun s : ℝ => coeffs.σ s (Y s ω) i j) := by
-        have h_pair_meas : Measurable (fun s : ℝ => (ω, s)) :=
-          (measurable_const).prodMk measurable_id
-        exact h_Y.comp h_pair_meas
-      have h_sub_at_ω : Measurable
-          (fun s : ℝ => coeffs.σ s (X s ω) i j - coeffs.σ s (Y s ω) i j) :=
-        h_X_at_ω.sub h_Y_at_ω
-      exact (h_sub_at_ω.eNorm).pow_const 2
-    · intro j _
-      have h_X := h_σ_meas_X i j
-      have h_Y := h_σ_meas_Y i j
-      have h_sub : Measurable
-          (fun p : Ω × ℝ =>
-            coeffs.σ p.2 (X p.2 p.1) i j - coeffs.σ p.2 (Y p.2 p.1) i j) :=
-        h_X.sub h_Y
-      have h_meas_pow : Measurable
-          (fun p : Ω × ℝ =>
-            (‖coeffs.σ p.2 (X p.2 p.1) i j - coeffs.σ p.2 (Y p.2 p.1) i j‖₊
-              : ℝ≥0∞) ^ 2) :=
-        (h_sub.eNorm).pow_const 2
-      exact h_meas_pow.lintegral_prod_right
+  -- Step 5: move the finite sum inside both integrals.
+  have h_swap :=
+    lintegral_finsetSum_diffusion_differences (P := P) coeffs X Y i h_σ_meas_X h_σ_meas_Y T
   -- Step 6: pointwise Lipschitz bound after the swap.
   --   ∑_j (σ(X) i j - σ(Y) i j)² ≤ ∑_{i' j'} (σ(X) i' j' - σ(Y) i' j')²
   --                              ≤ L_σ² ‖X-Y‖²

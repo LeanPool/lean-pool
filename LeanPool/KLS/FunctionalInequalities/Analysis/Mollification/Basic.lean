@@ -154,8 +154,9 @@ theorem continuous_convolution {f : V → E} (hf : LocallyIntegrable f m) :
 
 /-- The mollification of an `L²` function is again `L²`. -/
 theorem memLp_convolution {f : V → E} (hf : MemLp f 2 m) :
-    MemLp (φ.normed m ⋆[ContinuousLinearMap.lsmul ℝ ℝ, m] f) 2 m :=
-  (eLpNorm_convolution_le φ hf.aestronglyMeasurable).trans_lt hf.eLpNorm_lt_top
+    MemLp (φ.normed m ⋆[ContinuousLinearMap.lsmul ℝ ℝ, m] f) 2 m := by
+  rw [memLp_iff, inhmgELpNorm_eq_eLpNorm one_le_two]
+  exact (eLpNorm_convolution_le φ hf.aestronglyMeasurable).trans_lt hf.eLpNorm_lt_top
 
 /-- The mollifier is linear on locally integrable functions. -/
 theorem convolution_sub {f g : V → E} (hf : LocallyIntegrable f m) (hg : LocallyIntegrable g m) :

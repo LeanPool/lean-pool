@@ -45,7 +45,8 @@ lemma Dense.holderWith_extend (hs : Dense s) (hf : HolderWith C r f) (hr : 0 < r
     refine (Continuous.tendsto (by fun_prop) (hs.extend f x, hs.extend f y)).comp ?_
     exact Tendsto.prodMk_nhds (hx.comp tendsto_fst) (hy.comp tendsto_snd)
   · simp_rw [Subtype.edist_eq]
-    change Tendsto ((fun z ↦ C * edist z.1 z.2 ^ r.toReal) ∘ (fun z : s × s ↦ (z.1.val, z.2.val))) _ _
+    change Tendsto
+      ((fun z ↦ C * edist z.1 z.2 ^ r.toReal) ∘ (fun z : s × s ↦ (z.1.val, z.2.val))) _ _
     refine (Continuous.tendsto ?_ (x, y)).comp ?_
     · fun_prop (disch := exact ENNReal.coe_ne_top)
     exact Tendsto.prodMk_nhds (tendsto_comap.comp tendsto_fst) (tendsto_comap.comp tendsto_snd)

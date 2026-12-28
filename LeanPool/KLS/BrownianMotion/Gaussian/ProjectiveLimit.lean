@@ -44,19 +44,20 @@ namespace ProbabilityTheory
 variable {ι : Type*} {d : ℕ}
 
 /-- The Brownian covariance matrix on a finite set of times. -/
-def brownianCovMatrix (I : Finset ℝ≥0) : Matrix I I ℝ := Matrix.of fun s t ↦ min s.1 t.1
+def brownianCovMatrix (I : Finset ℝ≥0) : Matrix I I ℝ := Matrix.of fun s t ↦ min s.val t.val
 
 lemma brownianCovMatrix_apply {I : Finset ℝ≥0} (s t : I) :
-    brownianCovMatrix I s t = min s.1 t.1 := rfl
+    brownianCovMatrix I s t = min s.val t.val := rfl
 
 lemma brownianCovMatrix_submatrix {I J : Finset ℝ≥0} (hJI : J ⊆ I) :
-    (brownianCovMatrix I).submatrix (fun i : J ↦ ⟨i.1, hJI i.2⟩) (fun i : J ↦ ⟨i.1, hJI i.2⟩) =
+    (brownianCovMatrix I).submatrix
+      (fun i : J ↦ ⟨i.val, hJI i.property⟩) (fun i : J ↦ ⟨i.val, hJI i.property⟩) =
     brownianCovMatrix J := rfl
 
 lemma posSemidef_brownianCovMatrix (I : Finset ℝ≥0) :
     (brownianCovMatrix I).PosSemidef := by
   have h : brownianCovMatrix I =
-      fun s t ↦ volume.real ((Icc 0 s.1.toReal) ∩ (Icc 0 t.1.toReal)) := by
+      fun s t ↦ volume.real ((Icc 0 s.val.toReal) ∩ (Icc 0 t.val.toReal)) := by
     simp [Icc_inter_Icc, max_self, Real.volume_real_Icc, sub_zero, le_inf_iff,
       NNReal.zero_le_coe, and_self, sup_of_le_left]
     rfl
@@ -111,7 +112,7 @@ lemma integral_id_gaussianProjectiveFamily' (I : Finset ℝ≥0) :
 
 open scoped RealInnerProductSpace in
 lemma covariance_eval_gaussianProjectiveFamily (I : Finset ℝ≥0) (s t : I) :
-    cov[fun x ↦ x s, fun x ↦ x t; gaussianProjectiveFamily I] = min s.1 t.1 := by
+    cov[fun x ↦ x s, fun x ↦ x t; gaussianProjectiveFamily I] = min s.val t.val := by
   rw [gaussianProjectiveFamily, covariance_map_equiv]
   change cov[fun x : EuclideanSpace ℝ I ↦ x s, fun x ↦ x t; _] = _
   have (u : I) : (fun x : EuclideanSpace ℝ I ↦ x u) =

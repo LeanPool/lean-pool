@@ -179,7 +179,8 @@ lemma isLocallyBounded_of_isCadlag {E : Type*} [LinearOrder ι] [PseudoMetricSpa
     {f : ι → E} (hf : IsCadlag f) (x : ι) : ∃ t ∈ 𝓝 x, IsBounded (f '' t) := by
   obtain ⟨l, hl⟩ := hf.tendsto_nhdsLT x
   obtain ⟨U, ⟨⟨A, ⟨hp, ⟨W, hW⟩⟩⟩, hU⟩⟩ := Metric.exists_isBounded_image_of_tendsto hl
-  obtain ⟨V, ⟨⟨B, ⟨hq, ⟨R, hR⟩⟩⟩, hV⟩⟩ := Metric.exists_isBounded_image_of_tendsto (hf.isRightContinuous x).tendsto
+  obtain ⟨V, ⟨⟨B, ⟨hq, ⟨R, hR⟩⟩⟩, hV⟩⟩ :=
+    Metric.exists_isBounded_image_of_tendsto (hf.isRightContinuous x).tendsto
   refine ⟨A ∩ B, inter_mem hp hq, ?_⟩
   apply IsBounded.subset ((hU.union hV).union (isBounded_singleton : Bornology.IsBounded ({f x})))
   rintro _ ⟨y, ⟨hyL, hyR⟩ , rfl⟩

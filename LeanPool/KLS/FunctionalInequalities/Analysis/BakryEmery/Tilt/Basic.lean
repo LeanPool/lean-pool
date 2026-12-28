@@ -248,7 +248,7 @@ private theorem expD_meas
     {μ : Measure E} {g : E → F} (hg : AEStronglyMeasurable g μ) :
     AEStronglyMeasurable (expD g) μ := by
   exact
-    (ContinuousLinearMap.smulRightL ℝ E F).continuous₂.comp_aestronglyMeasurable
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F).continuous₂.comp_aestronglyMeasurable
       ((innerSL ℝ : E →L[ℝ] E →L[ℝ] ℝ).continuous.aestronglyMeasurable.prodMk hg)
 
 section ExponentialBounds

@@ -498,7 +498,7 @@ theorem exists_continuous_supports {E : Type*} [NormedAddCommGroup E] [InnerProd
   have hGraph0 : IsClosed {q : T × E | ∀ y ∈ T, u q.1.val + ⟪q.2, y - q.1.val⟫ ≤ u y} :=
     isClosed_subgradient_graphOn (hC.mono hTΩ)
   have hGraph : IsClosed Rel :=
-    hGraph0.preimage (continuous_snd.prodMk (continuous_subtype_val.comp continuous_fst))
+    hGraph0.preimage (continuous_snd.prodMk (continuous_subtypeVal.comp continuous_fst))
   have hf (y : T) : (f y, y) ∈ Rel := by
     intro z hz
     exact (hspec y.val (hTΩ y.property)).1 z (hTΩ hz)
@@ -509,7 +509,7 @@ theorem exists_continuous_supports {E : Type*} [NormedAddCommGroup E] [InnerProd
     exact (hspec y.val (hTΩ y.property)).2 p.val hpΩ
   have hfC : Continuous f := continuous_of_compact_closed_relation Rel hGraph f hf huniq
   have hgT : ContinuousOn g T :=
-    continuousOn_iff_continuous_domRestrict.mpr (continuous_subtype_val.comp hfC)
+    continuousOn_iff_continuous_domRestrict.mpr (continuous_subtypeVal.comp hfC)
   exact hgT.continuousAt (isOpen_ball.mem_nhds (mem_ball_self hr))
 
 /-- Actual local convex C0/unique domain supports produce genuine local C1,

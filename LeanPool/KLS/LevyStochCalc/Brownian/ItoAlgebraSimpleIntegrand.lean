@@ -58,7 +58,7 @@ theorem SimplePredictable.lintegral_eval_sq_lt_top {T : ℝ} (G : SimplePredicta
   obtain ⟨B, hB0, hB⟩ := G.exists_eval_bound
   have hpt : ∀ s ω, ((‖G.eval s ω‖₊ : ℝ≥0∞)) ^ 2 ≤ (ENNReal.ofReal B) ^ 2 := by
     intro s ω
-    refine pow_le_pow_left' ?_ 2
+    refine pow_le_pow_left ?_ 2
     have hx : ‖G.eval s ω‖ ≤ B := (Real.norm_eq_abs _).le.trans (hB s ω)
     calc (‖G.eval s ω‖₊ : ℝ≥0∞)
         = ENNReal.ofReal ‖G.eval s ω‖ := by

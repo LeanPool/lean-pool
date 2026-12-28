@@ -59,7 +59,8 @@ theorem martingale_compMono {ι ι' : Type*} [Preorder ι] [Preorder ι']
     {μ : Measure Ω} {ℱ : Filtration ι' mΩ} {f : ι' → Ω → E}
     (hf : MeasureTheory.Martingale f ℱ μ) (τ : ι → ι') (hτ : Monotone τ) :
     MeasureTheory.Martingale (fun i => f (τ i)) (Filtration.compMono mΩ ℱ τ hτ) μ :=
-  ⟨fun i => hf.stronglyAdapted (τ i), fun i j hij => hf.condExp_ae_eq (τ i) (τ j) (hτ hij)⟩
+  ⟨fun i => hf.stronglyAdapted (τ i),
+    fun {i j} hij => hf.condExp_ae_eq (i := τ i) (j := τ j) (hτ hij)⟩
 
 /-! ### The dyadic partition of `[0, T]` -/
 

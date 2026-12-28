@@ -58,17 +58,17 @@ theorem indep_iSup_comap_of_disjoint_regions (N : PoissonRandomMeasure.{u, v, w}
     le_antisymm
       (iSup₂_le fun D hD => le_iSup (fun D : 𝒟 =>
         MeasurableSpace.comap (fun ω => N.N ω (D : Set (ℝ × E))) inferInstance) ⟨D, hD⟩)
-      (iSup_le fun D => le_iSup₂_of_le (D : Set (ℝ × E)) D.2 le_rfl)
+      (iSup_le fun D => le_iSup₂_of_le (D : Set (ℝ × E)) D.property le_rfl)
   rw [hright]
   refine Indep.symm (Probability.indep_iSup_of_finset
-    (fun D => (N.measurable_eval D.2.2).comap_le)
+    (fun D => (N.measurable_eval D.property.2).comap_le)
     (iSup₂_le fun C hC => (N.measurable_eval hC.2).comap_le) fun S => ?_)
   refine indep_of_indep_of_le_left (indep_of_indep_of_le_right
     (N.indep_of_disjoint_region_pair
       (fun i : Fin S.card => ((S.equivFin.symm i : 𝒟) : Set (ℝ × E)))
-      (fun i => (S.equivFin.symm i).1.2.2)).symm ?_) ?_
+      (fun i => (S.equivFin.symm i).val.property.2)).symm ?_) ?_
   · exact iSup₂_le fun C hC =>
-      le_iSup₂_of_le C ⟨fun j => h.mono hC.1 (S.equivFin.symm j).1.2.1, hC.2⟩ le_rfl
+      le_iSup₂_of_le C ⟨fun j => h.mono hC.1 (S.equivFin.symm j).val.property.1, hC.2⟩ le_rfl
   · exact iSup₂_le fun D hD => le_iSup_of_le (S.equivFin ⟨D, hD⟩) (by simp)
 
 /-- The σ-algebra of the natural filtration at time `s` is independent of the σ-algebra

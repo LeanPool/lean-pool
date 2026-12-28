@@ -134,7 +134,8 @@ theorem le_volume_combination {S T : Set ℝ} (hS : MeasurableSet S) (hSne : S.N
     ⟨⟨{t₀}, by simpa using ht₀, isCompact_singleton, ⟨t₀, rfl⟩⟩⟩
   rw [hsup S hS ⟨s₀, hs₀⟩, hsup T hT ⟨t₀, ht₀⟩, ENNReal.mul_iSup, ENNReal.mul_iSup]
   exact ENNReal.iSup_add_iSup_le fun K L ↦
-    key (K : Set ℝ) K.property.1 K.property.2.1 K.property.2.2 (L : Set ℝ) L.property.1 L.property.2.1 L.property.2.2
+    key (K : Set ℝ) K.property.1 K.property.2.1 K.property.2.2
+      (L : Set ℝ) L.property.1 L.property.2.1 L.property.2.2
 
 end BrunnMinkowski
 

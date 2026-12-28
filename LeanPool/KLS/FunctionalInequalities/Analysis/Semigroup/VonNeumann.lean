@@ -113,7 +113,8 @@ semigroup contracts; `FunctionalInequalities.KLS.LogConcave.inner_adjointComp_se
 specialization to the closed weighted gradient.  Neither `T.IsClosed` nor completeness of `H₁`
 is used. -/
 theorem inner_adjointComp_self {T : H₀ →ₗ.[ℝ] H₁} (hd : Dense (T.domain : Set H₀))
-    (x : (adjointComp T).domain) : ⟪adjointComp T x, (x : H₀)⟫ = ‖T ⟨(x : H₀), x.property.2⟩‖ ^ 2 := by
+    (x : (adjointComp T).domain) :
+    ⟪adjointComp T x, (x : H₀)⟫ = ‖T ⟨(x : H₀), x.property.2⟩‖ ^ 2 := by
   rw [inner_adjointComp hd x x.property.2, real_inner_self_eq_norm_sq]
 
 /-- `T†T` is symmetric: it is a formal adjoint of itself.
@@ -183,7 +184,8 @@ theorem tendsto_of_tendsto_add_adjointComp {T : H₀ →ₗ.[ℝ] H₁} (hd : De
         ((x n : H₀) + adjointComp T (x n)) - ((F : H₀) + adjointComp T F) := by
       rw [hAe, Submodule.coe_sub]; abel
     have hb (n : ℕ) : T ⟨_, (x n - F).property.2⟩ + T ⟨_, he n⟩ =
-        (T ⟨(x n : H₀), (x n).property.2⟩ + T ⟨_, hx n⟩) - (T ⟨(F : H₀), F.property.2⟩ + T ⟨_, hF⟩) := by
+        (T ⟨(x n : H₀), (x n).property.2⟩ + T ⟨_, hx n⟩) -
+          (T ⟨(F : H₀), F.property.2⟩ + T ⟨_, hF⟩) := by
       rw [hTe, hTAe]; abel
     have h₁' := (tendsto_iff_norm_sub_tendsto_zero.mp h₁).pow 2
     have h₂' := (tendsto_iff_norm_sub_tendsto_zero.mp h₂).pow 2

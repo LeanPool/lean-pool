@@ -235,7 +235,8 @@ theorem PoissonRandomMeasure.exists_of_sigmaFinite
   have hcell : ∀ p : ι, (r p : ℝ≥0∞) • ρ p = Λ.restrict (A p.val) := by
     intro p
     change ((Λ (A p.val)).toNNReal : ℝ≥0∞) • ((Λ (A p.val))⁻¹ • Λ.restrict (A p.val)) = _
-    rw [ENNReal.coe_toNNReal (hA_fin p.val), smul_smul, ENNReal.mul_inv_cancel p.property (hA_fin p.val),
+    rw [ENNReal.coe_toNNReal (hA_fin p.val), smul_smul,
+      ENNReal.mul_inv_cancel p.property (hA_fin p.val),
       one_smul]
   have hnull : Λ (⋃ p : ι, A p.val)ᶜ = 0 := by
     have hsub : (⋃ p : ι, A p.val)ᶜ
