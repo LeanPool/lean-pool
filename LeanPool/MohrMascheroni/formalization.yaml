@@ -33,14 +33,25 @@ sources:
     construction.
 - title: A Survey of Geometry (H. Eves, revised edition, 1972)
   relationship: background
-  note: Theorem 4.1.2, that a compass which closes when lifted can carry a distance. Reference
-    given in the review of the pull request.
+  id: https://www.math.mcgill.ca/alapierre/math228/books/%5BEve72%5D.pdf#page=177
+  note: Theorem 4.1.2 shows how a compass that closes when lifted can carry a distance.
 - title: Una formalització de les construccions geomètriques (E. Tramuns, thesis, Universitat
     Politècnica de Catalunya, 2012)
   relationship: background
   id: https://hdl.handle.net/10803/101399
   note: Corollary 4.7(b) and Appendix C.1.4, for the field of the points constructed with the
     compass. Reference given in the review of the pull request.
+- title: Can We Outdo Mascheroni? (W. Fitch Cheney Jr., 1953)
+  relationship: background
+  id: https://files.eric.ed.gov/fulltext/ED175691.pdf#page=31
+  note: Cheney describes three-circle doubling and a five-arc solution of Napoleon's square
+    problem. Lean verifies the upper constructions and proves the lower bounds under its
+    stated drawing model.
+- title: Theorie der geometrischen Konstruktionen (August Adler, 1906)
+  relationship: background
+  id: https://archive.org/details/theoriedergeome01adlegoog
+  note: Section 20, p. 119, Fig. 96 gives the six-circle centre construction. Lean proves a
+    sharp uniform bound for the stated range of input chord lengths.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -56,8 +67,10 @@ status:
   - declaration: MohrMascheroni.isLeast_square
 automation:
   methods:
-  - method: other
-  notes: The Lean proofs were written with an AI system.
+  - method: agent
+    models:
+    - Claude Opus 5.6
+  notes: Claude Code generated the Lean proofs. Michel Hua submitted the formalization.
 review:
   status: 'Lean Pool: verified'
   notes: Status recorded in the Lean Pool project card.
