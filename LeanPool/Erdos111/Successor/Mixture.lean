@@ -66,7 +66,7 @@ theorem exists_mixture {r : ℕ} (Λ : Measure (V → Bool)) [IsProbabilityMeasu
     by_cases hw : v ∈ W
     · simp only [Ψ, Finset.piecewise_eq_of_mem _ _ _ hw, ext, dite_eq_left hw]
       refine measurable_of_dependsOn (J := U) fun τ τ' h => ?_
-      rw [show U.restrict τ = U.restrict τ' from funext fun u => h u u.2]
+      rw [show U.restrict τ = U.restrict τ' from funext fun u => h u u.property]
     · simp only [Ψ, Finset.piecewise_eq_of_notMem _ _ _ hw]
       exact measurable_pi_apply v
   -- the expected cost of a pure coupling is finite
@@ -146,7 +146,7 @@ theorem exists_mixture {r : ℕ} (Λ : Measure (V → Bool)) [IsProbabilityMeasu
       ext τ
       have : J.restrict (Ψ ψ τ) = J.restrict τ := by
         funext j
-        exact Finset.piecewise_eq_of_notMem _ _ _ fun hw => hW _ hw (hJ j.2)
+        exact Finset.piecewise_eq_of_notMem _ _ _ fun hw => hW _ hw (hJ j.property)
       simp only [Set.mem_preimage, this]
     simp only [this, ← Finset.sum_mul, hp, one_mul]
   · calc ∫⁻ τ, (f i τ : ℝ≥0∞) ∂μ = ∑ ψ, ENNReal.ofReal (p ψ) * pay i ψ := by

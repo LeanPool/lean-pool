@@ -112,7 +112,7 @@ theorem mk_step_le (G : SimpleGraph V) (M : Set V) {S : Set V} {κ : Cardinal} (
     exact hmul hfin (hmul hfin hκ)
   have hU : #(⋃ (p : Request S) (d : Diagram p), witness G M p d) ≤ κ := by
     refine (mk_iUnion_le _).trans (hmul hreq (ciSup_le' fun p => ?_))
-    exact (Set.finite_iUnion fun d => witness_finite G M p d).lt_aleph0.le.trans hκ
+    exact (Set.finite_iUnion fun d => witness_finite G M p d).mk_lt_aleph0.le.trans hκ
   exact (mk_union_le _ _).trans ((add_le_add hS hU).trans (add_eq_self hκ).le)
 
 end Closure
