@@ -30,6 +30,7 @@ source:
   title: PreparedMeanField original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
+    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/ed9a18b7cbaefd9d8ae07074ed999a09b79ac0bc/LeanPool/PreparedMeanField
   github_repo: malahydeal/lean-pool
   commit: ed9a18b7cbaefd9d8ae07074ed999a09b79ac0bc
@@ -98,17 +99,26 @@ main_results:
       the second deviation moment plus half the coupling times the squared-jump sum.
   - declaration: LeanPool.PreparedMeanField.coupling_scaling
     informal: >-
-      bond energy squared scale contraction nonincrease.
+      Bond-energy scaling identity holds at either coupling sign. Its
+      nonincrease clause assumes nonnegative coupling, rate greater than
+      zero and at most one, and at least one step.
   - declaration: LeanPool.PreparedMeanField.symmetric_threshold
     informal: >-
       For symmetric profiles with squared deviation scale below one, the bracket sign
       determines the local energy comparison with the initial profile.
   - declaration: LeanPool.PreparedMeanField.convex_dissipation
     informal: >-
-      convex mean symmetric averaging dissipates strict conditions.
+      For symmetric profiles with vanishing third and fifth deviation moments
+      and squared deviation scale below one, local energy relative to the
+      initial profile is nonincreasing at nonnegative curvature at the mean,
+      and strictly decreases under positive curvature and nonuniformity.
   - declaration: LeanPool.PreparedMeanField.spinodal_antidissipation
     informal: >-
-      small symmetric band profile averaging raises energy.
+      For symmetric profiles with vanishing third and fifth deviation moments
+      and squared deviation scale below one, the displayed fourth- and
+      sixth-moment bound is sufficient for local energy, relative to the
+      initial profile, to increase. This is a local-energy claim, not a
+      total chain-energy claim.
   - declaration: LeanPool.PreparedMeanField.witness_361_antidissipates
     informal: >-
       At 0 < t ≤ 1 and n ≥ 1 the mean-361 iterate has higher local energy than its initial pair.
@@ -120,19 +130,25 @@ main_results:
       fixed exactly zero rate or uniform profile.
   - declaration: LeanPool.PreparedMeanField.contraction_tolerance
     informal: >-
-      second moment below every tolerance finite steps exact formula.
+      For rates greater than zero and at most one, the second moment falls
+      below every positive rational tolerance in finitely many steps.
   - declaration: LeanPool.PreparedMeanField.finite_arrival_t_one
     informal: >-
-      unit rate uniform arrival energy coupling moment vanish.
+      At unit rate, from step one onward the profile is uniform, local and
+      chain energies equal the uniform baseline, and the coupling and second
+      moment vanish.
   - declaration: LeanPool.PreparedMeanField.reflection_t_two
     informal: >-
       rate two reflection period two moment coupling invariant.
   - declaration: LeanPool.PreparedMeanField.expansion_obstruction
     informal: >-
-      outside rate interval second moment grows never approaches uniform.
+      For nonuniform initial profiles, rates outside the closed interval
+      from zero to two make the second moment grow and never approach
+      uniform. Uniform profiles are fixed.
   - declaration: LeanPool.PreparedMeanField.admissible_regimes
     informal: >-
-      squared scale trichotomy one step moment verdicts.
+      Squared-scale trichotomy, with the strict one-step second-moment
+      comparisons restricted to nonuniform initial profiles.
   - declaration: LeanPool.PreparedMeanField.falsification_criteria
     informal: >-
       kill criteria exact contrapositives.

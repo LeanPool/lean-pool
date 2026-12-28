@@ -109,7 +109,10 @@ status:
         the second deviation moment plus half the coupling times the squared-jump sum
     - declaration: "LeanPool.PreparedMeanField.coupling_scaling"
       file: "LeanPool/PreparedMeanField/Energy.lean"
-      informal: "bond energy squared scale contraction nonincrease"
+      informal: >-
+        Bond-energy scaling identity holds at either coupling sign. Its
+        nonincrease clause assumes nonnegative coupling, rate greater than
+        zero and at most one, and at least one step.
     - declaration: "LeanPool.PreparedMeanField.symmetric_threshold"
       file: "LeanPool/PreparedMeanField/Energy.lean"
       informal: >-
@@ -117,10 +120,19 @@ status:
         determines the local energy comparison with the initial profile
     - declaration: "LeanPool.PreparedMeanField.convex_dissipation"
       file: "LeanPool/PreparedMeanField/Energy.lean"
-      informal: "convex mean symmetric averaging dissipates strict conditions"
+      informal: >-
+        For symmetric profiles with vanishing third and fifth deviation moments
+        and squared deviation scale below one, local energy relative to the
+        initial profile is nonincreasing at nonnegative curvature at the mean,
+        and strictly decreases under positive curvature and nonuniformity.
     - declaration: "LeanPool.PreparedMeanField.spinodal_antidissipation"
       file: "LeanPool/PreparedMeanField/Energy.lean"
-      informal: "small symmetric band profile averaging raises energy"
+      informal: >-
+        For symmetric profiles with vanishing third and fifth deviation moments
+        and squared deviation scale below one, the displayed fourth- and
+        sixth-moment bound is sufficient for local energy, relative to the
+        initial profile, to increase. This is a local-energy claim, not a
+        total chain-energy claim.
     - declaration: "LeanPool.PreparedMeanField.witness_361_antidissipates"
       file: "LeanPool/PreparedMeanField/Energy.lean"
       informal: >-
@@ -134,19 +146,29 @@ status:
       informal: "fixed exactly zero rate or uniform profile"
     - declaration: "LeanPool.PreparedMeanField.contraction_tolerance"
       file: "LeanPool/PreparedMeanField/Regimes.lean"
-      informal: "second moment below every tolerance finite steps exact formula"
+      informal: >-
+        For rates greater than zero and at most one, the second moment falls
+        below every positive rational tolerance in finitely many steps.
     - declaration: "LeanPool.PreparedMeanField.finite_arrival_t_one"
       file: "LeanPool/PreparedMeanField/Regimes.lean"
-      informal: "unit rate uniform arrival energy coupling moment vanish"
+      informal: >-
+        At unit rate, from step one onward the profile is uniform, local and
+        chain energies equal the uniform baseline, and the coupling and second
+        moment vanish.
     - declaration: "LeanPool.PreparedMeanField.reflection_t_two"
       file: "LeanPool/PreparedMeanField/Regimes.lean"
       informal: "rate two reflection period two moment coupling invariant"
     - declaration: "LeanPool.PreparedMeanField.expansion_obstruction"
       file: "LeanPool/PreparedMeanField/Regimes.lean"
-      informal: "outside rate interval second moment grows never approaches uniform"
+      informal: >-
+        For nonuniform initial profiles, rates outside the closed interval
+        from zero to two make the second moment grow and never approach
+        uniform. Uniform profiles are fixed.
     - declaration: "LeanPool.PreparedMeanField.admissible_regimes"
       file: "LeanPool/PreparedMeanField/Regimes.lean"
-      informal: "squared scale trichotomy one step moment verdicts"
+      informal: >-
+        Squared-scale trichotomy, with the strict one-step second-moment
+        comparisons restricted to nonuniform initial profiles.
     - declaration: "LeanPool.PreparedMeanField.falsification_criteria"
       file: "LeanPool/PreparedMeanField/Falsification.lean"
       informal: "kill criteria exact contrapositives"
