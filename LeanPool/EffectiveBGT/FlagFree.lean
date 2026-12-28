@@ -9,6 +9,7 @@ module
 public import LeanPool.EffectiveBGT.LayerClass
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import Mathlib.Data.Fintype.Pigeonhole
 
 /-! Isolating central directions. In a torsion-free nilpotent group,
 any element whose positive power centralizes a set does so itself. -/
