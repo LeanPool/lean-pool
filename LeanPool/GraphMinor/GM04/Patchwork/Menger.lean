@@ -74,7 +74,8 @@ theorem emptySubgraph_pairs_empty (V : Set α) : Pairs V (emptySubgraph V) ∅ �
     rcases hD with ⟨x, rfl⟩
     have hsub : (component (emptySubgraph V) x).verts ⊆ {x.val} := by
       rintro w ⟨hw, hr⟩
-      suffices ∀ y : (emptySubgraph V).verts, (emptySubgraph V).coe.Reachable x y → y.val = x.val from
+      suffices ∀ y : (emptySubgraph V).verts,
+          (emptySubgraph V).coe.Reachable x y → y.val = x.val from
         this ⟨w, hw⟩ hr
       intro y hy
       rw [reachable_iff_reflTransGen] at hy

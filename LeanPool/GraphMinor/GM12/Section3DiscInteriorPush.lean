@@ -41,7 +41,7 @@ private theorem exists_continuous_safe_radius
     refine ⟨by norm_num, fun w _ => ?_⟩
     by_contra hw
     exact Set.notMem_empty w (hempty ▸ hw)
-  · have hne : Oᶜ.Nonempty := Set.ne_empty_iff_nonempty.mpr hempty
+  · have hne : Oᶜ.Nonempty := Set.ne_empty_iff_nonempty.mp hempty
     let ε : EuclideanPlane → ℝ := fun z => min (1 / 2) (infDist z Oᶜ / 2)
     have hc : Continuous ε := continuous_const.min ((continuous_infDist_pt Oᶜ).div_const 2)
     refine ⟨ε, hc, fun z => ⟨le_min (by norm_num) (div_nonneg infDist_nonneg (by norm_num)),

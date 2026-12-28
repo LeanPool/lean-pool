@@ -743,7 +743,7 @@ theorem IsIsoMinor.trans {H : Graph α'' β''} {K : Graph α' β'} {G : Graph α
     (hHK : IsIsoMinor H K) (hKG : IsIsoMinor K G) : IsIsoMinor H G := by
   by_cases hEK : E(K) = ∅
   · exact isIsoMinor_of_edgeSet_eq_empty hEK hHK hKG
-  · obtain ⟨eK, heK⟩ := nonempty_iff_ne_empty.2 hEK
+  · obtain ⟨eK, heK⟩ := ne_empty_iff_nonempty.mp hEK
     have hβ' : Nonempty β' := ⟨eK⟩
     have hβ : Nonempty β := by
       obtain ⟨G₂, _, C₂, _, ⟨φ₂⟩⟩ := hKG

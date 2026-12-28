@@ -856,7 +856,7 @@ noncomputable def homeomorphIooArcOfLength (v : Circle) {L : ℝ} (hL0 : 0 < L)
           rw [mul_div_cancel₀ _ hL0.ne', Circle.exp_angleDiff_mul] }
     change IsOpen (e.symm ⁻¹' U)
     rw [← Equiv.image_eq_preimage_symm]
-    have hU_real : IsOpen (Subtype.val '' U) := isOpen_Ioo.isOpenMap_subtype_val U hU
+    have hU_real : IsOpen (Subtype.val '' U) := isOpen_Ioo.isOpenMap_subtypeVal U hU
     have hU_mul : IsOpen ((fun t : ℝ => L * t) '' (Subtype.val '' U)) :=
       (Homeomorph.mulLeft₀ L hL0.ne').isOpenMap _ hU_real
     have hU_exp : IsOpen (Circle.exp '' ((fun t : ℝ => L * t) '' (Subtype.val '' U))) :=

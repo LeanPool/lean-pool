@@ -951,7 +951,8 @@ private theorem splicedTree_isTernaryTree {ι₂ ι₁ : Type*} [Fintype ι₂] 
       rw [← T₂.sum_degrees_eq_twice_card_edges,
         ← Finset.sum_erase_add _ _ (Finset.mem_univ t₁)]
       congr 1
-      refine Finset.sum_bij (fun v _ ↦ v.val) (fun v _ ↦ Finset.mem_erase.2 ⟨v.property, Finset.mem_univ _⟩)
+      refine Finset.sum_bij (fun v _ ↦ v.val)
+        (fun v _ ↦ Finset.mem_erase.2 ⟨v.property, Finset.mem_univ _⟩)
         (fun _ _ _ _ h ↦ Subtype.ext h)
         (fun v hv ↦ ⟨⟨v, (Finset.mem_erase.1 hv).1⟩, Finset.mem_univ _, rfl⟩)
         (fun _ _ ↦ rfl)
@@ -960,7 +961,8 @@ private theorem splicedTree_isTernaryTree {ι₂ ι₁ : Type*} [Fintype ι₂] 
       rw [← T₁.sum_degrees_eq_twice_card_edges,
         ← Finset.sum_erase_add _ _ (Finset.mem_univ t₀)]
       congr 1
-      refine Finset.sum_bij (fun u _ ↦ u.val) (fun u _ ↦ Finset.mem_erase.2 ⟨u.property, Finset.mem_univ _⟩)
+      refine Finset.sum_bij (fun u _ ↦ u.val)
+        (fun u _ ↦ Finset.mem_erase.2 ⟨u.property, Finset.mem_univ _⟩)
         (fun _ _ _ _ h ↦ Subtype.ext h)
         (fun u hu ↦ ⟨⟨u, (Finset.mem_erase.1 hu).1⟩, Finset.mem_univ _, rfl⟩)
         (fun _ _ ↦ rfl)
@@ -1121,8 +1123,8 @@ theorem exists_spliced_treeLabelling {ι₁ ι₂ : Type} [Fintype ι₁] [Finty
         · rcases z with v | w
           · exact hG₀.elim
           · rw [hα'_inr_ne u w]
-            rcases ht₀_only_bad u.val s(u.val, w.val) (isTreeIncidence_iff_adj.2 hG₀) hleaf_u u.property with
-              heq | ⟨A, hA𝒜, hunion⟩
+            rcases ht₀_only_bad u.val s(u.val, w.val) (isTreeIncidence_iff_adj.2 hG₀)
+              hleaf_u u.property with heq | ⟨A, hA𝒜, hunion⟩
             · exact Or.inl heq
             · exact Or.inr ⟨A, h𝒜_sub hA𝒜, hunion⟩
         · cases h1
@@ -1168,7 +1170,8 @@ theorem exists_spliced_treeLabelling {ι₁ ι₂ : Type} [Fintype ι₁] [Finty
       · rcases z with v | w
         · exact hG₀.elim
         · rw [hα'_inr_ne u w] at hbad'
-          exact hbad' (ht₀_only_bad u.val s(u.val, w.val) (isTreeIncidence_iff_adj.2 hG₀) hleaf_u u.property)
+          exact hbad'
+            (ht₀_only_bad u.val s(u.val, w.val) (isTreeIncidence_iff_adj.2 hG₀) hleaf_u u.property)
       · cases h1
       · injection h1 with hu_eq
         exact hu_ne_s (congrArg Subtype.val hu_eq)

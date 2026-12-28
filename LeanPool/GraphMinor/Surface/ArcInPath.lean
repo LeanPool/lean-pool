@@ -78,7 +78,8 @@ private theorem isAdmissible_sInter [T2Space X] {γ : 𝕀 → X} (hγ : Continu
     by_contra hall
     push Not at hall
     have hcomp : IsCompact (Icc p q) := isCompact_Icc
-    have hnon := hcomp.inter_iInter_nonempty (fun T : c => T.val) (fun T => (hc T.val T.property).1) ?_
+    have hnon :=
+      hcomp.inter_iInter_nonempty (fun T : c => T.val) (fun T => (hc T.val T.property).1) ?_
     · obtain ⟨z, hz1, hz2⟩ := hnon
       have hz : z ∈ ⋂₀ c := mem_sInter.mpr fun T hT => mem_iInter.mp hz2 ⟨T, hT⟩
       have hzgap : z ∈ Ioo a b := ⟨lt_of_lt_of_le hp.1 hz1.1, lt_of_le_of_lt hz1.2 hq.2⟩
@@ -336,7 +337,7 @@ private theorem Ioo_inter_eq_empty (hT : Minimal (IsAdmissible γ) T) {s t : �
     rintro a ⟨haT, ha⟩ b ⟨hbT, hb⟩ hab hgap
     by_cases hempty : Ioo a b ∩ T = ∅
     · exact hT.1.2.2.2 a haT b hbT hab hempty
-    obtain ⟨z, hz, hzT⟩ := nonempty_iff_ne_empty.mpr hempty
+    obtain ⟨z, hz, hzT⟩ := ne_empty_iff_nonempty.mp hempty
     have hzin : z ∈ Ioo s t := by
       by_contra hn
       have : z ∈ Ioo a b ∩ (T \ Ioo s t) := ⟨hz, hzT, hn⟩
@@ -390,7 +391,7 @@ private theorem exists_between_of_ne (hγ : Continuous γ) (hT : Minimal (IsAdmi
     apply hne
     rw [← hγa, ← hγb]
     exact hT.1.2.2.2 a ha.1.1 b hb.1.1 hab hempty
-  obtain ⟨p, hp, hpT⟩ := nonempty_iff_ne_empty.mpr hgapne
+  obtain ⟨p, hp, hpT⟩ := ne_empty_iff_nonempty.mp hgapne
   have hsa : s ≤ a := ha.1.2.1
   have hbt : b ≤ t := hb.1.2.2
   have hps : γ p ≠ γ s := fun h =>
@@ -577,7 +578,8 @@ theorem exists_arc_of_path [T2Space X] {γ : 𝕀 → X} (hγ : Continuous γ) (
   have hq : IsQuotientMap cT := hcTc.isClosedMap.isQuotientMap hcTc hcTs
   let e : 𝕀 → X := fun r => γ (Classical.choose (hcTs r)).val
   have hee : ∀ t : T, e (cT t) = γ t := fun t =>
-    hfib _ (Classical.choose (hcTs (cT t))).property _ t.property (Classical.choose_spec (hcTs (cT t)))
+    hfib _ (Classical.choose (hcTs (cT t))).property _ t.property
+      (Classical.choose_spec (hcTs (cT t)))
   have hecont : Continuous e := by
     rw [hq.continuous_iff]
     have : e ∘ cT = fun t : T => γ t := funext hee

@@ -307,18 +307,20 @@ theorem finrank_range_N [Finite E] [Finite F] [Nonempty V] : Module.finrank K
   obtain ⟨c, d, hcd, he⟩ := T.exists_ends e
   exact (T.sum_ends e hcd he _).trans (zmod_add_self _)
 
-omit [Fintype V] in
-theorem rank_M_add_one [Finite V] [Nonempty F] : T.M.rank + 1 = Fintype.card F := by
+omit [Fintype V] [Fintype E] in
+theorem rank_M_add_one [Finite V] [Finite E] [Nonempty F] : T.M.rank + 1 = Fintype.card F := by
   let := Fintype.ofFinite V
+  let := Fintype.ofFinite E
   have h1 := LinearMap.finrank_range_add_finrank_ker T.Mᵀ.mulVecLin
-  rw [Module.finrank_fintype_fun_eq_card] at h1
-  rw [← Matrix.rank_transpose, ← h1, Matrix.rank]
-  congr 1
-  refine (finrank_span_one ?_ fun w hw a b => T.ker_M_const hw a b).symm
-  rw [LinearMap.mem_ker]
-  funext e
-  obtain ⟨c, d, hcd, he⟩ := T.exists_faces e
-  exact (T.sum_faces e hcd he _).trans (zmod_add_self _)
+  rw [Module.finrank_fintype_fun_eq_card, Matrix.finrank_range_mulVecLin,
+    Matrix.rank_transpose] at h1
+  have hker : Module.finrank K (LinearMap.ker T.Mᵀ.mulVecLin) = 1 := by
+    refine finrank_span_one ?_ fun w hw a b => T.ker_M_const (LinearMap.mem_ker.mp hw) a b
+    rw [LinearMap.mem_ker]
+    funext e
+    obtain ⟨c, d, hcd, he⟩ := T.exists_faces e
+    exact (T.sum_faces e hcd he _).trans (zmod_add_self _)
+  simpa only [hker] using h1
 
 omit [Fintype V] in
 /-- The size of the kernel of `M`. -/
@@ -326,9 +328,8 @@ theorem finrank_ker_M [Finite V] [Nonempty F] : Module.finrank K (LinearMap.ker 
   Fintype.card F = Fintype.card E + 1 := by
   let := Fintype.ofFinite V
   have h1 := LinearMap.finrank_range_add_finrank_ker T.M.mulVecLin
-  rw [Module.finrank_fintype_fun_eq_card] at h1
+  rw [Module.finrank_fintype_fun_eq_card, Matrix.finrank_range_mulVecLin] at h1
   have h2 := T.rank_M_add_one
-  rw [Matrix.rank] at h2
   omega
 
 /-- Faces related by an edge of `C`. -/
@@ -354,14 +355,16 @@ theorem rel_eq [Finite V] [Finite E] {C : Set E} [Finite C] {f : F → K} (hf : 
   rcases hp' with rfl | rfl <;> rcases hq' with rfl | rfl <;> simp [h2]
 
 omit [Fintype V] [Fintype E] in
-theorem card_le_rank_add [Finite V] [Finite E] (C : Set E) [Fintype C] [Finite (Quot (T.rel C))] :
+theorem card_le_rank_add [Finite V] [Finite E] (C : Set E) [Finite C] [Finite (Quot (T.rel C))] :
     Fintype.card F ≤ (T.Msub C).rank + Nat.card (Quot (T.rel C)) := by
   classical
   let := Fintype.ofFinite V
   let := Fintype.ofFinite E
+  let := Fintype.ofFinite C
   have : Fintype (Quot (T.rel C)) := Fintype.ofFinite _
   have h1 := LinearMap.finrank_range_add_finrank_ker (T.Msub C)ᵀ.mulVecLin
-  rw [Module.finrank_fintype_fun_eq_card] at h1
+  rw [Module.finrank_fintype_fun_eq_card, Matrix.finrank_range_mulVecLin,
+    Matrix.rank_transpose] at h1
   have hker : ∀ f : LinearMap.ker (T.Msub C)ᵀ.mulVecLin, ∀ a b, T.rel C a b → f.val a = f.val b
     := fun f a b h =>
     T.rel_eq (LinearMap.mem_ker.mp f.property) h
@@ -382,7 +385,7 @@ theorem card_le_rank_add [Finite V] [Finite E] (C : Set E) [Fintype C] [Finite (
     exact congrFun hfg (Quot.mk _ a)
   have h2 := LinearMap.finrank_le_finrank_of_injective hL
   rw [Module.finrank_fintype_fun_eq_card] at h2
-  rw [← Matrix.rank_transpose, Matrix.rank, Nat.card_eq_fintype_card]
+  rw [Nat.card_eq_fintype_card]
   omega
 
 /-- **Euler's inequality for a subgraph.** -/
@@ -451,9 +454,8 @@ theorem euler_le (Y : Set E) (VY : Set V) (hY : ∀ e ∈ Y, T.ends e ⊆ VY)
   have h3 := LinearMap.finrank_le_finrank_of_injective hL
   rw [Module.finrank_fintype_fun_eq_card] at h3
   have h4 := LinearMap.finrank_range_add_finrank_ker (T.Msub C).mulVecLin
-  rw [Module.finrank_fintype_fun_eq_card] at h4
+  rw [Module.finrank_fintype_fun_eq_card, Matrix.finrank_range_mulVecLin] at h4
   have h5 := T.card_le_rank_add C
-  rw [Matrix.rank] at h5
   have hc1 : Fintype.card S + VY.ncard = Fintype.card V := by
     rw [← Nat.card_eq_fintype_card, ← Nat.card_coe_set_eq, add_comm]
     have := ncard_add_ncard_compl VY
@@ -710,7 +712,7 @@ theorem three_le_touch [Finite V] [Finite E] [Finite F] (hS : T.Subdiv Y Int D) 
         · exact hS.end_zero i j u hu huj e hj hue
   have hJe : J = ∅ := by
     by_contra hc
-    obtain ⟨i, hi⟩ := nonempty_iff_ne_empty.mpr hc
+    obtain ⟨i, hi⟩ := ne_empty_iff_nonempty.mp hc
     obtain ⟨u, v, huv, hE⟩ := ncard_eq_two.mp (hS.two i)
     obtain ⟨j, hj, hji, hju⟩ := hother i hi u (hE ▸ Or.inl rfl)
     obtain ⟨j', hj', hji', hjv⟩ := hother i hi v (hE ▸ Or.inr rfl)

@@ -73,7 +73,7 @@ theorem HasLogOn.div (h₁ : HasLogOn X f₁) (h₂ : HasLogOn X f₂) :
 theorem HasLogOn.zpow (h : HasLogOn X f) (m : ℤ) : HasLogOn X fun x => f x ^ m := by
   obtain ⟨g, hg, hf⟩ := h
   refine ⟨fun x => (m : ℂ) * g x, continuousOn_const.mul hg, fun x hx => ?_⟩
-  simp only [hf x hx, exp_int_mul]
+  simp only [hf x hx, exp_intCast_mul]
 
 theorem hasLogOn_const {c : ℂ} (hc : c ≠ 0) : HasLogOn X fun _ => c :=
   ⟨fun _ => log c, continuousOn_const, fun _ _ => (exp_log hc).symm⟩
@@ -117,7 +117,8 @@ theorem hasLogOn_iff_subtype {K : Set T} {f : T → ℂ} :
   classical
   constructor
   · rintro ⟨g, hg, hf⟩
-    exact ⟨⟨K.domRestrict g, continuousOn_iff_continuous_domRestrict.mp hg⟩, fun x => hf x x.property⟩
+    exact ⟨⟨K.domRestrict g, continuousOn_iff_continuous_domRestrict.mp hg⟩,
+      fun x => hf x x.property⟩
   · rintro ⟨g, hf⟩
     refine ⟨fun x => if h : x ∈ K then g ⟨x, h⟩ else 0, ?_, fun x hx => ?_⟩
     · rw [continuousOn_iff_continuous_domRestrict]
@@ -246,8 +247,8 @@ theorem eq_zero_of_hasLogOn_sphere {a : ℂ} {R : ℝ} (hR : 0 < R) {m : ℤ}
     have h1 : (c t - a) ^ m = _ := hf (c t) (hmem t)
     have h2 : c t - a = R * exp (t * I) := by simp [c]
     rw [h2, mul_zpow] at h1
-    have h3 : exp (m * (t * I)) = exp (t * I) ^ m := exp_int_mul _ _
-    have h4 : exp (m * log R) = (R : ℂ) ^ m := by rw [exp_int_mul, exp_log hR']
+    have h3 : exp (m * (t * I)) = exp (t * I) ^ m := exp_intCast_mul _ _
+    have h4 : exp (m * log R) = (R : ℂ) ^ m := by rw [exp_intCast_mul, exp_log hR']
     simp only [k]
     rw [exp_sub, exp_sub, ← h1, h3, h4]
     have h5 : exp (t * I) ≠ 0 := exp_ne_zero _
