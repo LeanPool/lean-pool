@@ -61,7 +61,7 @@ theorem exists_smooth_partition_of_finite_cover {V : Set ℂ} (hV : IsOpen V) {n
     (subset_closure).trans (hucl i)
   -- Step 2: push the shrunk pieces back to `ℂ`.
   set W' : Fin n → Set ℂ := fun i => Subtype.val '' (u i) with hW'_def
-  have hW'o : ∀ i, IsOpen (W' i) := fun i => hV.isOpenMap_subtype_val _ (huo i)
+  have hW'o : ∀ i, IsOpen (W' i) := fun i => hV.isOpenMap_subtypeVal _ (huo i)
   have hW'sub : ∀ i, W' i ⊆ W i := by
     rintro i y ⟨q, hq, rfl⟩
     exact husub i hq
