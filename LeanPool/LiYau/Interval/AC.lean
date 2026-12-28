@@ -90,7 +90,8 @@ theorem primitive (w : H) : ∃ p : ℝ → ℝ, AbsolutelyContinuousOnInterval 
       rw [ae_restrict_iff' measurableSet_Icc]
       filter_upwards [hi.ae_hasDerivAt_integral] with x hx hx'
       exact hx (by rwa [uIcc_of_le zero_le_one]) 0 (by simp)
-    filter_upwards [unitInterval.measurePreserving_subtypeVal.quasiMeasurePreserving.ae hd] with x hx
+    filter_upwards
+      [unitInterval.measurePreserving_subtypeVal.quasiMeasurePreserving.ae hd] with x hx
     exact hx.congr_deriv (eg x)
   · unfold p
     rw [← integral_interval g]

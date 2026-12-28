@@ -9,6 +9,7 @@ Authors: Fabrice Baudoin
 module
 
 public import LeanPool.LiYau.Form.Weak
+import Mathlib.Topology.Baire.CompleteMetrizable
 
 /-! # Local iterates of the weak Laplacian
 

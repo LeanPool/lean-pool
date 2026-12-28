@@ -229,7 +229,8 @@ theorem rev_vol3 {R0 c : ℝ} (hc : 1 ≤ c)
     calc s = ε * s * (1 / ε) := by field_simp
       _ ≤ ε * s * 2 ^ k := this
   have hpow : c ^ k ≤ c * ε ^ (-Real.logb 2 c) := by
-    have e1 : c ^ k = Real.exp ((k : ℝ) * Real.log c) := by rw [Real.exp_natCast_mul, Real.exp_log hc0]
+    have e1 : c ^ k = Real.exp ((k : ℝ) * Real.log c) := by
+      rw [Real.exp_natCast_mul, Real.exp_log hc0]
     have e2 : c * ε ^ (-Real.logb 2 c) = Real.exp ((L + 1) * Real.log c) := by
       rw [Real.rpow_def_of_pos hε, hL, Real.logb, Real.logb, add_mul, one_mul, Real.exp_add,
         Real.exp_log hc0, mul_comm c]

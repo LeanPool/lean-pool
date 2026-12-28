@@ -138,8 +138,9 @@ theorem sigmaFinite_of_lccb [IsFiniteMeasureOnCompacts μ] : SigmaFinite μ :=
 
 variable [T2Space X] [BorelSpace X] [μ.Regular]
 
+omit [SecondCountableTopology X] in
 /-- Compactly supported continuous functions are dense in real L² for a
-regular Borel measure on a locally compact second-countable Hausdorff space.
+regular Borel measure on a locally compact Hausdorff space.
 Full support is not needed for density. -/
 theorem denseRange_ccToL2 : DenseRange (ccToL2 μ) := by
   intro u
@@ -161,6 +162,7 @@ theorem denseRange_ccToL2 : DenseRange (ccToL2 μ) := by
     _ ≤ δ := hgDist
     _ < ε := hδε
 
+omit [SecondCountableTopology X] in
 /-- The canonical linear map has dense range. -/
 theorem denseRange_ccToL2Linear : DenseRange (ccToL2Linear μ) := by
   change DenseRange (ccToL2 μ)
