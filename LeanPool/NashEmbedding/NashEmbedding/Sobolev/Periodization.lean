@@ -20,6 +20,7 @@ public import LeanPool.NashEmbedding.Tactics
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import LeanPool.NashEmbedding.NashEmbedding.Sobolev.Distribution
 public import LeanPool.NashEmbedding.NashEmbedding.Sobolev.Periodicity
+import Mathlib.MeasureTheory.Group.Integral
 
 /-!
 # Periodization and smooth-periodic Sobolev embeddings

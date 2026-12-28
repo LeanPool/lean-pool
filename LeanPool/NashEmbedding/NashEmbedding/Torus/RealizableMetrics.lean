@@ -137,7 +137,8 @@ theorem realizable_translate {n : ℕ}
       refine ⟨ N, fun x => u ( x - y ), ?_, ?_ ⟩;
       · constructor;
         · exact hu.smooth.comp ( contDiff_id.sub contDiff_const );
-        · intro x k; have := hu.periodic ( x - y ) k; simp_all +decide [ sub_eq_add_neg, add_assoc ] ;
+        · intro x k; have := hu.periodic ( x - y ) k;
+          simp_all +decide [ sub_eq_add_neg, add_assoc ] ;
           simpa only [ add_comm, add_left_comm, add_assoc ] using this;
       · intro x i j;
         change _ = g (x - y) i j

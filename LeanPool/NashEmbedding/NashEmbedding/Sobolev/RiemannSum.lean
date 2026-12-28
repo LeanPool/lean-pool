@@ -143,7 +143,8 @@ lemma geom_sum_exp (M : ℕ) (hM : 0 < M) (q : ℤ) :
     -- $\frac{\omega^M - 1}{\omega - 1}$.
     have h_geo_series : ∑ j ∈ Finset.range M, ω ^ j = (ω ^ M - 1) / (ω - 1) := by
       rw [ geom_sum_eq hω_ne_one ];
-    convert h_geo_series using 1 <;> norm_num [ ← Complex.exp_natCast_mul, mul_div_assoc, mul_comm ];
+    convert h_geo_series using 1 <;>
+      norm_num [ ← Complex.exp_natCast_mul, mul_div_assoc, mul_comm ];
     · rw [ Finset.sum_range ]; congr; ext; rw [ ← Complex.exp_natCast_mul ]; ring_nf;
     · rw [ hω_pow_M, sub_self, zero_div ]
 
