@@ -31,18 +31,18 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSp
 theorem IsPoly.of_Hpolytope {H : Set (Halfspace E)} (hH : H.Finite)
     (hb : Bornology.IsBounded (Hpolytope hH)) : IsPoly (Hpolytope hH) := by
   classical
-  let normal (part : Halfspace E) : E := (InnerProductSpace.toDual ℝ E).symm part.f.1
-  refine ⟨hb, H, hH.fintype, fun part => normal part.1, fun part => part.1.α, ?_⟩
+  let normal (part : Halfspace E) : E := (InnerProductSpace.toDual ℝ E).symm part.f.val
+  refine ⟨hb, H, hH.fintype, fun part => normal part.val, fun part => part.val.α, ?_⟩
   ext x
   rw [mem_Hpolytope]
-  have evaluation (part : Halfspace E) : ⟪normal part, x⟫ = part.f.1 x := by
+  have evaluation (part : Halfspace E) : ⟪normal part, x⟫ = part.f.val x := by
     simpa only [normal, InnerProductSpace.toDual_apply_apply] using
       congrArg (fun functional : StrongDual ℝ E => functional x)
-        (LinearIsometryEquiv.apply_symm_apply (InnerProductSpace.toDual ℝ E) part.f.1)
+        (LinearIsometryEquiv.apply_symm_apply (InnerProductSpace.toDual ℝ E) part.f.val)
   constructor
   · intro hx part
-    change ⟪normal part.1, x⟫ ≤ part.1.α
-    exact (evaluation part.1).le.trans (hx part.1 part.2)
+    change ⟪normal part.val, x⟫ ≤ part.val.α
+    exact (evaluation part.val).le.trans (hx part.val part.property)
   · intro hx part hpart
     exact (evaluation part).ge.trans (hx ⟨part, hpart⟩)
 
@@ -63,18 +63,21 @@ theorem IsPoly.exists_Hpolytope [Nontrivial E] {P : Set E} (hP : IsPoly P) :
     exact empty_Hpolytope
   let Nonzero := {index : indices // normals index ≠ 0}
   let halfspace (index : Nonzero) : Halfspace E :=
-    ⟨⟨innerSL ℝ (‖normals index.1‖⁻¹ • normals index.1), by
-          have positive := norm_pos_iff.mpr index.2
+    ⟨⟨innerSL ℝ (‖normals index.val‖⁻¹ • normals index.val), by
+          have positive := norm_pos_iff.mpr index.property
           rw [innerSL_apply_norm, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr positive),
             inv_mul_cancel₀ positive.ne']⟩,
-      ‖normals index.1‖⁻¹ * offsets index.1⟩
+      ‖normals index.val‖⁻¹ * offsets index.val⟩
   refine ⟨Set.range halfspace, Set.finite_range halfspace, ?_⟩
   ext x
   rw [mem_Hpolytope]
   have equivalent (index : Nonzero) :
-      (halfspace index).f.1 x ≤ (halfspace index).α ↔ ⟪normals index.1, x⟫ ≤ offsets index.1 := by
-    change ⟪‖normals index.1‖⁻¹ • normals index.1, x⟫ ≤ ‖normals index.1‖⁻¹ * offsets index.1 ↔ _
-    rw [real_inner_smul_left, mul_le_mul_iff_right₀ (inv_pos.mpr (norm_pos_iff.mpr index.2))]
+      (halfspace index).f.val x ≤ (halfspace index).α ↔
+        ⟪normals index.val, x⟫ ≤ offsets index.val := by
+    change ⟪‖normals index.val‖⁻¹ • normals index.val, x⟫ ≤
+      ‖normals index.val‖⁻¹ * offsets index.val ↔ _
+    rw [real_inner_smul_left,
+      mul_le_mul_iff_right₀ (inv_pos.mpr (norm_pos_iff.mpr index.property))]
   constructor
   · intro hx index
     by_cases hzero : normals index = 0
@@ -82,7 +85,7 @@ theorem IsPoly.exists_Hpolytope [Nontrivial E] {P : Set E} (hP : IsPoly P) :
       exact le_of_not_gt fun hnegative => impossible ⟨index, hzero, hnegative⟩
     · exact (equivalent ⟨index, hzero⟩).mp (hx _ ⟨⟨index, hzero⟩, rfl⟩)
   · rintro hx _ ⟨index, rfl⟩
-    exact (equivalent index).mpr (hx index.1)
+    exact (equivalent index).mpr (hx index.val)
 
 omit [CompleteSpace E] in
 /-- In finite dimension, the Dehn invariant's polytopes are exactly the finite convex hulls. -/
