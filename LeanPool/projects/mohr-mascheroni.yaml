@@ -1,0 +1,137 @@
+slug: mohr-mascheroni
+title: "The Mohr–Mascheroni theorem and Napoleon's problem"
+summary: >-
+  Every point constructible with ruler and compass from a set of given points is constructible with
+  the compass alone, even a compass that closes when it is lifted. The points constructed with it
+  from 0 and 1 are shown to form a field with square roots, which contains the intersections of its
+  lines and circles. The six-circle construction of a circle's centre is proved to exist when the
+  first radius is strictly between half and twice the given radius. The inscribed-square recipe
+  is verified for points satisfying its intersection conditions. The least number of circles is
+  proved for four problems, by a search that the kernel checks: 3 to double a segment, 6 for a
+  midpoint, 6 for the centre of a circle and 5 for the inscribed square. For distinct
+  endpoints and every natural number n ≥ 2, a triangular-lattice argument proves a
+  six-circle lower bound for the point at the fraction 1/n of the segment.
+branch: geometry
+entry_module: LeanPool.MohrMascheroni
+authors:
+- Michel Hua
+source:
+  title: Euclides Danicus (G. Mohr, 1672), translated by R. Bianconi
+  url: https://arxiv.org/abs/2003.11992
+  github_repo: mycaule/lean-pool
+  commit: 0aa43b175c8a1cbdbdd0b80b6c0492f93965b881
+  notes: >-
+    Mohr's book is the first proof of the theorem. The proof formalized here is another one, by the
+    field of the constructed points. The construction of the centre is the one given in
+    https://en.wikipedia.org/wiki/Napoleon%27s_problem, which refers to A. Adler, Theorie der
+    geometrischen Konstruktionen (1906). The unit-fraction lower bound uses the lattice
+    argument in the submitted formalization.
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Claude Code generated the Lean proofs. The pinned proof commit names Claude Opus 5.6,
+  and Michel Hua submitted the formalization.
+main_declarations:
+- MohrMascheroni.compassConstructible_iff
+- MohrMascheroni.compassConstructible_zero_one_iff
+- MohrMascheroni.NapoleonConstruction.eq_center
+- MohrMascheroni.exists_napoleon
+- MohrMascheroni.napoleon_square
+- MohrMascheroni.isLeast_double
+- MohrMascheroni.isLeast_midpoint
+- MohrMascheroni.isLeast_center
+- MohrMascheroni.isLeast_square
+- MohrMascheroni.six_le_of_constructibleIn_part
+main_results:
+- declaration: MohrMascheroni.compassConstructible_iff
+  informal: >-
+    From any set of given points, the compass alone constructs the same points as ruler and
+    compass. The compass alone draws circles from a constructed centre through a constructed point;
+    the one used with the ruler may carry the distance of two constructed points.
+  source_ref: >-
+    G. Mohr, Euclides Danicus (1672), First Part; see section 2 of the introduction of the
+    translation, arXiv:2003.11992, for the propositions that make up the proof. That the compass
+    which closes can carry a distance is Theorem 4.1.2 of H. Eves, A Survey of Geometry (revised
+    edition, 1972).
+- declaration: MohrMascheroni.compassConstructible_zero_one_iff
+  informal: >-
+    The points constructed with the compass alone from 0 and 1 are the complex numbers that belong
+    to every subfield of ℂ containing i, the conjugates of its elements and the square roots of its
+    nonnegative real elements.
+  source_ref: >-
+    E. Tramuns, Una formalització de les construccions geomètriques (thesis, Universitat Politècnica
+    de Catalunya, 2012), https://hdl.handle.net/10803/101399, Corollary 4.7(b) and Appendix C.1.4.
+- declaration: MohrMascheroni.NapoleonConstruction.eq_center
+  informal: >-
+    The six circles of the construction, drawn from points of a circle, end at its centre.
+  source_ref: >-
+    https://en.wikipedia.org/wiki/Napoleon%27s_problem, « Finding the centre of a given circle ».
+- declaration: MohrMascheroni.exists_napoleon
+  informal: >-
+    The circles of the construction meet when the radius of the first is strictly between half
+    and twice the radius of the given circle.
+  source_ref: >-
+    https://en.wikipedia.org/wiki/Napoleon%27s_problem, note on the radius of the first circle.
+- declaration: MohrMascheroni.napoleon_square
+  informal: >-
+    If the intermediate points satisfy the recipe's intersection conditions, the third radius
+    step gives the vertex opposite the starting point. A final intersection gives one of the two
+    adjacent vertices.
+  source_ref: >-
+    https://en.wikipedia.org/w/index.php?title=Napoleon%27s_problem&oldid=1314588480, « Dividing a
+    given circle into four equal arcs given its centre ». The points A, B, C, D, E of the theorem
+    are Z, Y, X, V, T there, and F is U or W. The theorem verifies this recipe for points given with
+    the listed intersections. Proposition 11 of Mohr's First Part, arXiv:2003.11992, is a historical
+    parallel, with another construction.
+- declaration: MohrMascheroni.isLeast_double
+  informal: >-
+    Three circles double a segment, and two do not.
+  source_ref: >-
+    W. Fitch Cheney Jr., Can We Outdo Mascheroni? (1953), describes the three-circle upper
+    bound. https://files.eric.ed.gov/fulltext/ED175691.pdf#page=31
+    Lean verifies the upper construction and proves the lower bound by exhaustive search.
+- declaration: MohrMascheroni.isLeast_midpoint
+  informal: >-
+    Six circles give the midpoint of two points, and five do not. The compass may keep its
+    opening; the six circles do not need it.
+  source_ref: >-
+    The compass-only midpoint recipe uses six circles.
+    https://en.wikipedia.org/w/index.php?title=Napoleon%27s_problem&oldid=1314588480#Finding_the_middle_of_a_given_distance_or_of_a_line_segment
+    Lean verifies a six-circle construction and proves the lower bound by exhaustive search
+    in the model that permits carrying a radius.
+- declaration: MohrMascheroni.isLeast_center
+  informal: >-
+    Six circles give the centre of a circle from two of its points, when their distance is between
+    a half and twice the radius. Five circles are not enough for all these positions. The
+    constructions use no point chosen at will.
+  source_ref: >-
+    August Adler, Theorie der geometrischen Konstruktionen (1906), §20, p. 119, Fig. 96,
+    gives the six-circle centre construction. The Lean lower bound uses a specific admissible
+    instance and an exhaustive search, establishing sharpness for the uniform bound.
+- declaration: MohrMascheroni.isLeast_square
+  informal: >-
+    Five circles give the vertices of a square inscribed in a circle, from its centre and one of its
+    points, and four do not. The given circle is not counted.
+  source_ref: >-
+    W. Fitch Cheney Jr., Can We Outdo Mascheroni? (1953), Fig. 3, gives a five-arc construction.
+    https://files.eric.ed.gov/fulltext/ED175691.pdf#page=32
+    Lean verifies the five-circle recipe from the pinned Napoleon article and uses a
+    separate exhaustive search to establish the four-circle obstruction.
+- declaration: MohrMascheroni.six_le_of_constructibleIn_part
+  informal: >-
+    Starting with two distinct endpoints and no drawn circles, constructing the point at
+    fraction 1/n of their segment requires at least six circles for every natural n ≥ 2.
+    A circle may carry a radius between distinct previously available points.
+  source_ref: >-
+    Independent lattice argument in Lattice.lean at the pinned source commit. The exact
+    three-circle enumeration gives a finite lattice cover and the fourth-circle radius
+    obstruction. At n = 2 it gives another proof of the midpoint lower bound.
+tags:
+- compass-constructions
+- mohr-mascheroni
+- napoleon-problem
+- euclidean-geometry
+msc:
+- 51M15
+- 12F05
