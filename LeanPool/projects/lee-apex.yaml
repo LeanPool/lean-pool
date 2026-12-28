@@ -1,0 +1,78 @@
+slug: lee-apex
+title: A counterexample to Lee's conjecture on apex hypergraphs
+summary: >-
+  Shows that the extremal number for the t-fold cone over the 4-uniform loose
+  triangle has order t^(1/3)n^(14/3) when 3376 ≤ t ≤ n. The project computes the
+  base triangle's Sidorenko exponent to refute the predicted exponent 33/7.
+  It also proves a Sidorenko inequality, an explicit supersaturation bound
+  and affine Bézout bounds for the algebraic construction.
+branch: extremal combinatorics
+entry_module: LeanPool.LeeApex
+authors:
+  - Bernardo Quintero
+source:
+  title: A counterexample to Lee's conjecture on apex hypergraphs
+  authors:
+    - Bernardo Quintero
+  doi: 10.5281/zenodo.25505126
+  url: https://hexagonmath.org/2612.05742v1
+  github_repo: king-tero/lee-apex-counterexample
+  commit: 0835e7ee4d57a80a2fed60a350712e9dda9475bb
+  announcement_url: https://hexagonmath.org/2612.05742v1
+  announcement_date: '2026-12-22'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_note: >-
+  Bernardo Quintero directed the research and reviewed the work. The upstream
+  disclosure credits AI assistance for the Lean formalization and verification.
+main_declarations:
+  - Apex.finite_bound
+  - Apex.lower
+  - Apex.counterexample
+  - Apex.fractional
+  - Apex.sidorenko_cone
+  - Apex.supersaturation
+  - Apex.sidorenko_exact
+  - Thresholds.Bezout.affine_bezout
+main_results:
+  - declaration: Apex.finite_bound
+    informal: >-
+      The extremal number is at most ((t−1)^(1/3)n^(14/3) + 84n^4)/120
+      for positive t.
+  - declaration: Apex.lower
+    informal: >-
+      For 3376 ≤ t ≤ n the extremal number is at least
+      t^(1/3)n^(14/3)/48000.
+  - declaration: Apex.counterexample
+    informal: >-
+      The 4-uniform loose triangle is partite, has Sidorenko exponent 7/2,
+      and refutes the predicted extremal order.
+  - declaration: Apex.fractional
+    informal: >-
+      For a 5-uniform host, the sum of the pth powers of common-apex counts
+      is at least n^9 times the pth power of the density cutoff for real p ≥ 3/2.
+      A positive injectivity index requires the base labels to be distinct.
+  - declaration: Apex.sidorenko_cone
+    informal: The t-fold cone satisfies the Sidorenko inequality when t ≥ 2.
+  - declaration: Apex.supersaturation
+    informal: >-
+      Gives a lower bound on labelled injective copies of the t-fold cone
+      in a 5-uniform host when t ≥ 2.
+  - declaration: Apex.sidorenko_exact
+    informal: The 4-uniform loose triangle has Sidorenko exponent 7/2.
+  - declaration: Thresholds.Bezout.affine_bezout
+    informal: >-
+      Over an algebraically closed field, a finite polynomial system in finitely
+      many variables has at most the product of the positive total-degree bounds
+      many irreducible components. The finite-field construction applies the bound
+      over the algebraic closure.
+tags:
+  - extremal-hypergraphs
+  - sidorenko-exponents
+  - supersaturation
+  - affine-bezout
+msc:
+  - '05C65'
+  - '05C35'
+  - '14G15'
