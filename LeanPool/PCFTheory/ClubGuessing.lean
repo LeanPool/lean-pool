@@ -105,7 +105,8 @@ def restrict (E : Club Ϟ) : (α : S) → Club α := fun α ↦
   open Classical in
   if h : IsAccPt α.val E then
     ⟨(f α).carrier ∩ E,
-      IsClub.inter (hS α α.property ▸ hκ) (f α).isClub <| IsClub.isClub_of_isAcc (hSub α.property) E.isClub h⟩
+      IsClub.inter (hS α α.property ▸ hκ) (f α).isClub <|
+        IsClub.isClub_of_isAcc (hSub α.property) E.isClub h⟩
   else univClub isSuccLimit_of_mem_S
 
 /-- The sequence of clubs `E_α` obtained by repeatedly choosing a club not guessed by the
@@ -203,8 +204,9 @@ theorem exists_isClubGuessing_of_cof_uncountable {Ϟ : Ordinal} {κ : Cardinal} 
     inter_subset_right, (fun _ ⟨h, _⟩ ↦ hS _ h), ?_⟩
   · exact ClubGuessing.Assumptions.contradiction
   · intro f hf
-    let g : (α : S) → (Club α) := fun α ↦ if hα : α.val ∈ (Iio Ϟ) then (f ⟨α.val, ⟨α.property, hα⟩⟩) else
-      univClub (one_lt_cof_iff.mp (one_lt_aleph0.trans_le (hS α α.property ▸ hκ).le))
+    let g : (α : S) → (Club α) := fun α ↦
+      if hα : α.val ∈ (Iio Ϟ) then (f ⟨α.val, ⟨α.property, hα⟩⟩)
+      else univClub (one_lt_cof_iff.mp (one_lt_aleph0.trans_le (hS α α.property ▸ hκ).le))
     refine h g fun C ↦ ?_
     obtain ⟨δ, hδ⟩ := hf ⟨C.carrier ∩ Iio Ϟ, C.isClub.inter_Iio⟩
     use ⟨δ.val, δ.property.1⟩
