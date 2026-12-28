@@ -10,7 +10,7 @@ public import LeanPool.RegularTilings.Symmetries
 public import LeanPool.RegularTilings.Trichotomy
 
 /-!
-# Regular tilings `{p, q}` and their Coxeter groups
+# Regular tilings and their Coxeter groups
 
 Source: doi:10.1007/978-3-662-21943-0
 Authors: Michel Hua
@@ -23,14 +23,10 @@ Main declarations: `LeanPool.RegularTilings.exists_tiling`,
   `LeanPool.RegularTilings.MirrorSystem.IsTame.stabiliser_cases`,
   `LeanPool.RegularTilings.MirrorSystem.IsTame.free_iff`,
   `LeanPool.RegularTilings.isSpherical_of_normals`,
-  `LeanPool.RegularTilings.isEuclidean_of_normals`,
-  `LeanPool.RegularTilings.finite_iff`,
-  `LeanPool.RegularTilings.natCard_mul_eq`,
-  `LeanPool.RegularTilings.infinite_and_isSolvable_iff`,
-  `LeanPool.RegularTilings.exists_freeGroup_two_iff`,
-  `LeanPool.RegularTilings.isSpherical_iff`,
-  `LeanPool.RegularTilings.isEuclidean_iff`,
-  `LeanPool.RegularTilings.evenHom_injective_and_range`
+  `LeanPool.RegularTilings.isEuclidean_of_normals`, `LeanPool.RegularTilings.finite_iff`,
+  `LeanPool.RegularTilings.natCard_mul_eq`, `LeanPool.RegularTilings.infinite_and_isSolvable_iff`,
+  `LeanPool.RegularTilings.exists_freeGroup_two_iff`, `LeanPool.RegularTilings.isSpherical_iff`,
+  `LeanPool.RegularTilings.isEuclidean_iff`, `LeanPool.RegularTilings.evenHom_injective_and_range`
 Tags: coxeter-groups, tilings, reflection-groups, hyperbolic-geometry
 MSC: 20F55, 51F15, 52C20
 -/
@@ -46,25 +42,26 @@ with this matrix (`schlafliMatrix`).
 
 The three parts of the project are the following.
 
-* **The tilings** (`exists_tiling`). The generators act as the reflections in the sides of a
-  triangle with the angles `π / p` at the centre of a face, `π / q` at a vertex and `π / 2` at the
-  middle of an edge. The triangle is on the sphere if `1 / p + 1 / q > 1 / 2`, in the Euclidean
-  plane if `1 / p + 1 / q = 1 / 2`, in the upper half-plane if `1 / p + 1 / q < 1 / 2`. The action
-  is faithful and proper, and the triangle is a strict fundamental domain.
+* **The tilings** (`exists_tiling`). The generators act by reflections with the prescribed cosine
+  relations for the orders `p`, `2` and `q`. The mirrors lie on the sphere if
+  `1 / p + 1 / q > 1 / 2`, in the Euclidean plane if `1 / p + 1 / q = 1 / 2`, or in the
+  upper half-plane if `1 / p + 1 / q < 1 / 2`. The action is faithful and proper, and the closed
+  chamber is a strict fundamental domain.
 * **The cells and the symmetries** (`exists_cellular_tiling`). The translates of a side of the
-  triangle form a cell decomposition: the faces are open discs and the edges open intervals, every
-  face has `p` edges and every vertex is on `q` edges. The group is the group of all the isometries
-  of the space which preserve the edges and the vertices, except for `{2, ∞}`, a family of parallel
-  lines without vertices (`exists_isometry_not_act`).
+  chamber form a cell decomposition: the faces are open discs and the edges open intervals, every
+  face has `p` edges and every vertex is on `q` edges, infinitely many for an infinite order. The
+  group is the group of all the isometries of the space which preserve the union of the edges and
+  the set of the vertices, except for `p = 2` and `q` infinite (`exists_isometry_not_act`).
 * **The groups.** The group is finite in the first case, infinite and solvable in the second, and it
   contains a free group on two generators in the third; these are equivalences (`finite_iff`,
   `infinite_and_isSolvable_iff`, `exists_freeGroup_two_iff`).
 
 **What is left out.** The symbols `{1, q}` and `{p, 1}`, which do not define a Coxeter matrix. The
 triangles without a right angle: the theorem on mirrors is proved for every Coxeter matrix, but the
-three geometries are treated for `m₀₂ = 2` only. The converse in the upper half-plane: it is proved
-that the angles determine the case for great circles and for lines, not for geodesics of the upper
-half-plane. The uniqueness of a tiling of type `{p, q}` up to isometry or similarity.
+three geometries are treated for `m₀₂ = 2` only. The spherical and planar converses use the
+prescribed Gram matrix of the mirror normals, with a nonconcurrence hypothesis on the great
+circles. A hyperbolic converse and the uniqueness of the tiling of type `{p, q}` up to isometry or
+similarity are outside the scope.
 
 The files:
 
