@@ -6,7 +6,6 @@ Authors: Ivan Kobe
 module
 
 public import LeanPool.FactorizationSystems.Basic
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.SetLike
 
 /-!
