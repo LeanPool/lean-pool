@@ -312,6 +312,74 @@ theorem joint_width_observations {L s0 lowerFirst upperFirst lowerSecond upperSe
     exact ⟨first, pulse, firstNonnegative, pulseLower, pulseUpper, firstLower, firstUpper,
       by grind, by grind⟩
 
+/-- The first width band must meet the nonnegative-heat range. The largest possible width
+increase must fit the least pulse, and the smallest possible increase must fit the largest
+pulse. These three conditions characterize each feasible positive latent-heat coefficient. -/
+theorem latentHeat_feasible_iff {L s0 lowerFirst upperFirst lowerSecond upperSecond
+    lowerPulse upperPulse : Rat} (hL : 0 < L) (observeOrder : lowerSecond ≤ upperSecond)
+    (pulseRange : 0 ≤ lowerPulse ∧ lowerPulse ≤ upperPulse) :
+    (∃ first pulse : Rat, 0 ≤ first ∧ lowerPulse ≤ pulse ∧ pulse ≤ upperPulse ∧
+      lowerFirst ≤ widthOfHeat L s0 first ∧ widthOfHeat L s0 first ≤ upperFirst ∧
+      lowerSecond ≤ widthOfHeat L s0 (first + pulse) ∧
+      widthOfHeat L s0 (first + pulse) ≤ upperSecond) ↔
+    max s0 lowerFirst ≤ upperFirst ∧
+      lowerPulse ≤ L * (upperSecond - max s0 lowerFirst) ∧
+      L * (lowerSecond - upperFirst) ≤ upperPulse := by
+  have heatOrder {a b : Rat} : recoveredHeat L s0 a ≤ recoveredHeat L s0 b ↔ a ≤ b := by
+    constructor
+    · intro bound
+      simpa only [widthOfHeat_recoveredHeat hL.ne'] using widthOfHeat_mono (s0 := s0) hL bound
+    · intro bound
+      exact (width_interval_heat (s0 := s0) hL bound le_rfl).1
+  have initialHeat : recoveredHeat L s0 s0 = 0 := by simp [recoveredHeat]
+  have heatMax : recoveredHeat L s0 (max s0 lowerFirst) =
+      max 0 (recoveredHeat L s0 lowerFirst) := by
+    obtain bound | bound := le_total s0 lowerFirst
+    · have nonnegative : 0 ≤ recoveredHeat L s0 lowerFirst := by
+        simpa only [initialHeat] using heatOrder.mpr bound
+      rw [max_eq_right bound, max_eq_right nonnegative]
+    · have nonpositive : recoveredHeat L s0 lowerFirst ≤ 0 := by
+        simpa only [initialHeat] using heatOrder.mpr bound
+      rw [max_eq_left bound, max_eq_left nonpositive, initialHeat]
+  have heatGap (upper lower : Rat) :
+      recoveredHeat L s0 upper - recoveredHeat L s0 lower = L * (upper - lower) := by
+    simp only [recoveredHeat, ← mul_sub]
+    congr 1
+    grind
+  have heatSecond : recoveredHeat L s0 lowerSecond ≤ recoveredHeat L s0 upperSecond :=
+    heatOrder.mpr observeOrder
+  rw [joint_width_observations hL observeOrder pulseRange, ← max_assoc, ← heatMax, max_le_iff]
+  simp only [le_min_iff, heatOrder]
+  constructor
+  · rintro ⟨⟨firstBound, pulseLower⟩, pulseUpper, _⟩
+    refine ⟨firstBound, ?_, ?_⟩
+    · rw [← heatGap]
+      grind
+    · rw [← heatGap]
+      grind
+  · rintro ⟨firstBound, pulseLower, pulseUpper⟩
+    rw [← heatGap] at pulseLower pulseUpper
+    exact ⟨⟨firstBound, by grind⟩, by grind, by grind⟩
+
+/-- Separated width bands give sharp bounds on the unknown latent-heat coefficient. Every
+positive rational coefficient in the interval realizes both bands with an allowed pulse. -/
+theorem latentHeat_separated_observations {L s0 lowerFirst upperFirst lowerSecond upperSecond
+    lowerPulse upperPulse : Rat} (hL : 0 < L) (firstOrder : max s0 lowerFirst ≤ upperFirst)
+    (separated : upperFirst < lowerSecond) (observeOrder : lowerSecond ≤ upperSecond)
+    (pulseRange : 0 ≤ lowerPulse ∧ lowerPulse ≤ upperPulse) :
+    (∃ first pulse : Rat, 0 ≤ first ∧ lowerPulse ≤ pulse ∧ pulse ≤ upperPulse ∧
+      lowerFirst ≤ widthOfHeat L s0 first ∧ widthOfHeat L s0 first ≤ upperFirst ∧
+      lowerSecond ≤ widthOfHeat L s0 (first + pulse) ∧
+      widthOfHeat L s0 (first + pulse) ≤ upperSecond) ↔
+    lowerPulse / (upperSecond - max s0 lowerFirst) ≤ L ∧
+      L ≤ upperPulse / (lowerSecond - upperFirst) := by
+  have widest : 0 < upperSecond - max s0 lowerFirst :=
+    sub_pos.mpr ((firstOrder.trans_lt separated).trans_le observeOrder)
+  have narrowest : 0 < lowerSecond - upperFirst := sub_pos.mpr separated
+  rw [latentHeat_feasible_iff hL observeOrder pulseRange, div_le_iff_of_pos widest,
+    le_div_iff_of_pos narrowest]
+  exact ⟨fun bound => bound.2, fun bound => ⟨firstOrder, bound⟩⟩
+
 end
 
 end LeanPool.StefanFrontInterface

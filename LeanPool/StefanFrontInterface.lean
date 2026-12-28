@@ -41,6 +41,7 @@ Main declarations: `LeanPool.StefanFrontInterface.front_profile_exact`,
   `LeanPool.StefanFrontInterface.capstone_stefan_front`,
   `LeanPool.StefanFrontInterface.scheduled_first_passage`,
   `LeanPool.StefanFrontInterface.joint_width_observations`,
+  `LeanPool.StefanFrontInterface.latentHeat_separated_observations`,
   `LeanPool.StefanFrontInterface.positive_advance_feasible`
 Tags: mathematical-physics, interface, falsification
 MSC: 80A22, 35R35
@@ -57,9 +58,13 @@ latent coefficient per unit width. Each advance solves `L * advance = q`.
 
 For a varying nonnegative heat schedule, first passage is equivalent to
 crossing the cumulative critical heat threshold at the same step.
-The two width bands and the bounds on the intervening pulse admit
-compatible heat inputs exactly when the inferred interval for the first
-cumulative heat is nonempty.
+With known positive latent heat, the two width bands and pulse bounds
+give a first-heat interval that is nonempty exactly when the observations
+are feasible under the stated band and pulse hypotheses. When the bands
+are separated and the first admits a width at or above the initial width,
+two explicit bounds characterize the feasible positive coefficients.
+Their denominators are the extreme width advances after clipping the
+first band at the initial width.
 
 With constant positive heat and each advance smaller than ε, a front
 starting at or below the target has a sample where the front minus the

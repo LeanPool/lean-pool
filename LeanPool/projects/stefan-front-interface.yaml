@@ -8,10 +8,15 @@ summary: >-
   advance from the delivered heat. For a varying nonnegative heat schedule,
   the front first reaches or crosses the specimen boundary at step n + 1
   exactly when the cumulative heat crosses the critical threshold at that
-  step. The two observed width bands and the bounds on the intervening
-  pulse admit compatible heat inputs exactly when the inferred interval
-  for the first cumulative heat is nonempty. With constant positive heat
-  and each advance smaller than ε, a front starting at or below the target
+  step. For a known latent coefficient, the two observed width bands
+  and the bounds on the intervening pulse admit compatible heat inputs
+  exactly when the inferred first-heat interval is nonempty under the
+  stated band and pulse hypotheses. When the first band admits a width
+  at least the initial width and the second band lies strictly above the
+  first, every compatible positive latent coefficient lies between two
+  explicit ratios of pulse bounds to width differences, and each positive
+  coefficient between those endpoints is feasible. With constant positive
+  heat and each advance smaller than ε, a front starting at or below the target
   has a sample where the front minus the target is in [0, ε) and no earlier
   sample is above the target. Exact arrival requires equality to the critical heat.
   A positive prescribed heat admits a positive latent coefficient for a
@@ -75,6 +80,7 @@ main_declarations:
   - LeanPool.StefanFrontInterface.capstone_stefan_front
   - LeanPool.StefanFrontInterface.scheduled_first_passage
   - LeanPool.StefanFrontInterface.joint_width_observations
+  - LeanPool.StefanFrontInterface.latentHeat_separated_observations
   - LeanPool.StefanFrontInterface.positive_advance_feasible
 
 main_results:
@@ -194,10 +200,20 @@ main_results:
       the step where the cumulative heat first reaches the threshold.
   - declaration: LeanPool.StefanFrontInterface.joint_width_observations
     informal: >-
-      With the second band's endpoints ordered and the intervening pulse
-      bounds ordered with a nonnegative lower endpoint, the two width bands
-      admit a nonnegative first heat and a pulse within those bounds exactly
-      when the inferred first-heat interval is nonempty.
+      With positive latent heat, ordered endpoints of the second width band,
+      and ordered pulse bounds with a nonnegative lower endpoint, the two width
+      bands admit a nonnegative first heat and a pulse within those bounds
+      exactly when the inferred first-heat interval is nonempty.
+  - declaration: LeanPool.StefanFrontInterface.latentHeat_separated_observations
+    informal: >-
+      Suppose the first band contains a width at or above the initial width
+      s0, its upper endpoint is below the second band's lower endpoint, the
+      second band's endpoints are ordered, and the pulse bounds are ordered
+      with a nonnegative lower bound. A positive rational latent coefficient
+      L is feasible exactly when lowerPulse / (upperSecond - max s0 lowerFirst)
+      is at most L and L is at most upperPulse / (lowerSecond - upperFirst).
+      Feasibility means both bands can be attained with a nonnegative first
+      heat and an intervening pulse within its bounds.
   - declaration: LeanPool.StefanFrontInterface.positive_advance_feasible
     informal: >-
       Positive delivered heat realizes a target with positive latent heat

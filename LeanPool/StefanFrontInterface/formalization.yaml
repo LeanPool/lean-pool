@@ -10,10 +10,15 @@ project:
     advance from the delivered heat. For a varying nonnegative heat schedule,
     the front first reaches or crosses the specimen boundary at step n + 1
     exactly when the cumulative heat crosses the critical threshold at that
-    step. The two observed width bands and the bounds on the intervening
-    pulse admit compatible heat inputs exactly when the inferred interval
-    for the first cumulative heat is nonempty. With constant positive heat
-    and each advance smaller than ε, a front starting at or below the target
+    step. For a known latent coefficient, the two observed width bands
+    and the bounds on the intervening pulse admit compatible heat inputs
+    exactly when the inferred first-heat interval is nonempty under the
+    stated band and pulse hypotheses. When the first band admits a width
+    at least the initial width and the second band lies strictly above the
+    first, every compatible positive latent coefficient lies between two
+    explicit ratios of pulse bounds to width differences, and each positive
+    coefficient between those endpoints is feasible. With constant positive
+    heat and each advance smaller than ε, a front starting at or below the target
     has a sample where the front minus the target is in [0, ε) and no earlier
     sample is above the target. Exact arrival requires equality to the critical heat.
     A positive prescribed heat admits a positive latent coefficient for a
@@ -70,10 +75,15 @@ status:
     advance from the delivered heat. For a varying nonnegative heat schedule,
     the front first reaches or crosses the specimen boundary at step n + 1
     exactly when the cumulative heat crosses the critical threshold at that
-    step. The two observed width bands and the bounds on the intervening
-    pulse admit compatible heat inputs exactly when the inferred interval
-    for the first cumulative heat is nonempty. With constant positive heat
-    and each advance smaller than ε, a front starting at or below the target
+    step. For a known latent coefficient, the two observed width bands
+    and the bounds on the intervening pulse admit compatible heat inputs
+    exactly when the inferred first-heat interval is nonempty under the
+    stated band and pulse hypotheses. When the first band admits a width
+    at least the initial width and the second band lies strictly above the
+    first, every compatible positive latent coefficient lies between two
+    explicit ratios of pulse bounds to width differences, and each positive
+    coefficient between those endpoints is feasible. With constant positive
+    heat and each advance smaller than ε, a front starting at or below the target
     has a sample where the front minus the target is in [0, ε) and no earlier
     sample is above the target. Exact arrival requires equality to the critical heat.
     A positive prescribed heat admits a positive latent coefficient for a
@@ -173,6 +183,10 @@ status:
       file: "LeanPool/StefanFrontInterface/Interval.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.StefanFrontInterface.latentHeat_separated_observations"
+      file: "LeanPool/StefanFrontInterface/Interval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.StefanFrontInterface.positive_advance_feasible"
       file: "LeanPool/StefanFrontInterface/Attainment.lean"
       sorry_count: 0
@@ -207,5 +221,5 @@ review:
   notes: >-
     Lean 4.36.0 compiled the project with warnings as errors and the
     repository compiler plugin. The repository pair checker validated
-    all twenty-three exercises. Scoped declaration lint and the axiom
-    audit passed.
+    twenty-four exercises. Both latent-heat theorems use only propext,
+    Classical.choice, and Quot.sound.

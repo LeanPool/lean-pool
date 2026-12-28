@@ -228,6 +228,19 @@ public theorem exercise_joint_width_observations :
       min (recoveredHeat L s0 upperFirst) (recoveredHeat L s0 upperSecond - lowerPulse) :=
   sorry
 
+public theorem exercise_latentHeat_separated_observations :
+    ∀ {L s0 lowerFirst upperFirst lowerSecond upperSecond lowerPulse upperPulse : Rat}
+    (_hL : 0 < L) (_firstOrder : max s0 lowerFirst ≤ upperFirst)
+    (_separated : upperFirst < lowerSecond) (_observeOrder : lowerSecond ≤ upperSecond)
+    (_pulseRange : 0 ≤ lowerPulse ∧ lowerPulse ≤ upperPulse),
+    (∃ first pulse : Rat, 0 ≤ first ∧ lowerPulse ≤ pulse ∧ pulse ≤ upperPulse ∧
+      lowerFirst ≤ widthOfHeat L s0 first ∧ widthOfHeat L s0 first ≤ upperFirst ∧
+      lowerSecond ≤ widthOfHeat L s0 (first + pulse) ∧
+      widthOfHeat L s0 (first + pulse) ≤ upperSecond) ↔
+    lowerPulse / (upperSecond - max s0 lowerFirst) ≤ L ∧
+      L ≤ upperPulse / (lowerSecond - upperFirst) :=
+  sorry
+
 public theorem exercise_positive_advance_feasible :
     ∀ {q target : Rat} (_hq : 0 < q),
     (∃ L : Rat, 0 < L ∧ stepWidth L q = target) ↔ 0 < target :=
