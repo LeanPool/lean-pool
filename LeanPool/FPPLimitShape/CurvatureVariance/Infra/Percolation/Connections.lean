@@ -86,7 +86,7 @@ theorem IsOpenIn.mono_config {p : G.Walk u v} (hp : IsOpenIn ω A p) (hω : ω �
 
 /-- Openness of a walk depends only on the configuration on the edges it crosses inside `A`. -/
 theorem IsOpenIn.congr {p : G.Walk u v} (hp : IsOpenIn ω A p)
-    (h : ∀ e : G.edgeSet, e.1 ∈ A → ω e = ω' e) : IsOpenIn ω' A p := fun d hd =>
+    (h : ∀ e : G.edgeSet, e.val ∈ A → ω e = ω' e) : IsOpenIn ω' A p := fun d hd =>
   ⟨(hp d hd).1, (h ⟨d.edge, d.edge_mem⟩ (hp d hd).1).symm.trans (hp d hd).2⟩
 
 end Walks
@@ -117,19 +117,19 @@ theorem OpenConnected.mono_config (h : OpenConnected G ω A u v) (hω : ω ≤ �
   let ⟨p, hp⟩ := h; ⟨p, hp.mono_config hω⟩
 
 theorem OpenConnected.congr (h : OpenConnected G ω A u v)
-    (hω : ∀ e : G.edgeSet, e.1 ∈ A → ω e = ω' e) : OpenConnected G ω' A u v :=
+    (hω : ∀ e : G.edgeSet, e.val ∈ A → ω e = ω' e) : OpenConnected G ω' A u v :=
   let ⟨p, hp⟩ := h; ⟨p, hp.congr hω⟩
 
 /-- **Locality**: a connection inside `A` depends only on the edges of `A`. -/
 theorem dependsOn_openConnected (A : Set (Sym2 V)) (u v : V) :
-    DependsOn (fun ω : G.edgeSet → Bool => OpenConnected G ω A u v) {e | e.1 ∈ A} := by
+    DependsOn (fun ω : G.edgeSet → Bool => OpenConnected G ω A u v) {e | e.val ∈ A} := by
   intro ω ω' h
   exact propext ⟨fun hc => hc.congr fun e he => h e he,
     fun hc => hc.congr fun e he => (h e he).symm⟩
 
 /-- Locality for the event that `u` is connected inside `A` to some vertex of `W`. -/
 theorem dependsOn_exists_openConnected (A : Set (Sym2 V)) (u : V) (W : Set V) :
-    DependsOn (fun ω : G.edgeSet → Bool => ∃ w ∈ W, OpenConnected G ω A u w) {e | e.1 ∈ A} := by
+    DependsOn (fun ω : G.edgeSet → Bool => ∃ w ∈ W, OpenConnected G ω A u w) {e | e.val ∈ A} := by
   intro ω ω' h
   refine propext ⟨fun ⟨w, hw, hc⟩ => ⟨w, hw, hc.congr fun e he => h e he⟩,
     fun ⟨w, hw, hc⟩ => ⟨w, hw, hc.congr fun e he => (h e he).symm⟩⟩
@@ -206,7 +206,7 @@ theorem reachable_openGraph_openSet_iff (ω : G.edgeSet → Bool) (u v : V) :
       rw [openGraph, SimpleGraph.fromEdgeSet_adj] at h
       obtain ⟨⟨e, he, hee⟩, -⟩ := h
       have hG : G.Adj a b := by
-        have := e.2; rw [hee] at this; exact this
+        have := e.property; rw [hee] at this; exact this
       have hω : ω ⟨s(a, b), hG⟩ = true := by
         have : e = ⟨s(a, b), hG⟩ := Subtype.ext hee
         subst this; exact he
