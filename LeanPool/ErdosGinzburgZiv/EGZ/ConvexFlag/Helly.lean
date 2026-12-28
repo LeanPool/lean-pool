@@ -941,8 +941,9 @@ private theorem flaggedDoignon {F : ConvexFlag} (Ω : F.ProperPointSet)
     have hsDeleteJ : s ∈ F.weakConvexHull (deletion p j) := by
       rw [← hdeleteJ]
       exact hs j
-    have htransfer (k : I) (hrk : r.val ∈ F.weakConvexHull (deletion p k))
-        (hkj : k ≠ j) : deletion p' k ⊆ F.weakConvexHull (deletion p k) := by
+    have hsTransfer (k : I) (hrk : r.val ∈ F.weakConvexHull (deletion p k)) :
+        s ∈ F.weakConvexHull (deletion p k) := by
+      refine weakConvexHull_absorb ?_ (hs k)
       intro x hx
       obtain ⟨m, hmk, rfl⟩ := hx
       by_cases hmj : m = j
@@ -951,13 +952,6 @@ private theorem flaggedDoignon {F : ConvexFlag} (Ω : F.ProperPointSet)
         exact hrk
       · rw [hp'ne m hmj]
         exact subset_weakConvexHull F _ ⟨m, hmk, rfl⟩
-    have hsTransfer (k : I) (hrk : r.val ∈ F.weakConvexHull (deletion p k)) :
-        s ∈ F.weakConvexHull (deletion p k) := by
-      have hkj : k ≠ j := by
-        intro h
-        subst k
-        exact hrNotDelete hrk
-      exact weakConvexHull_absorb (htransfer k hrk hkj) (hs k)
     have hsNotRange : s ∉ Set.range p := by
       rintro ⟨k, rfl⟩
       by_cases hkj : k = j
@@ -1017,7 +1011,7 @@ private theorem flagHelly_finset {F : ConvexFlag} (Ω : F.ProperPointSet)
     obtain ⟨q, hqΩ, hqint⟩ := hnonempty
     exact ⟨q, hqΩ, hqint, by simp⟩
   by_cases hsmall : G.card ≤ hellyConstant Ω
-  · exact hlocal G hG (Finset.ne_empty_iff_nonempty.mpr hGempty) hsmall
+  · exact hlocal G hG (Finset.ne_empty_iff_nonempty.mp hGempty) hsmall
   have hlarge : hellyConstant Ω < Fintype.card {S // S ∈ G} := by
     simpa using Nat.lt_of_not_ge hsmall
   have hsmaller (S : {S // S ∈ G}) : G.erase S.val ⊂ G :=

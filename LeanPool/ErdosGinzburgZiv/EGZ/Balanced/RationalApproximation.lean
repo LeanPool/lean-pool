@@ -29,7 +29,7 @@ and rank-deficient matrices. -/
 theorem exists_matrix_generalized_inverse {I J : Type*} [Fintype I] [Fintype J]
     (A : Matrix I J ℚ) : ∃ B : Matrix J I ℚ, A * B * A = A := by
   classical
-  let f := Matrix.toLin' A
+  let f := A.mulVecLin
   obtain ⟨s, hs⟩ := f.rangeRestrict.exists_rightInverse_of_surjective f.range_rangeRestrict
   obtain ⟨g, hg⟩ := s.exists_extend
   have hfgf : (f.comp g).comp f = f := by

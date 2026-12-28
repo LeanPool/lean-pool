@@ -91,8 +91,8 @@ theorem mem_of_smul_mem_of_isCoprime
     rw [Finset.sum_eq_single i]
     · simp [mul_comm]
     · intro l _ hli
-      have hne : snf.f l ≠ snf.f i := fun h ↦ hli (snf.f.injective h)
-      simp [hne]
+      have hne : snf.f i ≠ snf.f l := fun h ↦ hli (snf.f.injective h.symm)
+      rw [ite_eq_right hne, mul_zero]
     · simp
   · have hzero : snf.bM.repr x j = 0 := by
       have hz := snf.repr_eq_zero_of_notMem_range m hj
@@ -106,8 +106,8 @@ theorem mem_of_smul_mem_of_isCoprime
     symm
     apply Finset.sum_eq_zero
     intro i _
-    have hne : snf.f i ≠ j := fun h ↦ hj ⟨i, h⟩
-    simp [hne]
+    have hne : j ≠ snf.f i := fun h ↦ hj ⟨i, h.symm⟩
+    rw [ite_eq_right hne, mul_zero]
 
 /-- Every diagonal coefficient in a Smith normal form is nonzero. -/
 theorem coeff_ne_zero
