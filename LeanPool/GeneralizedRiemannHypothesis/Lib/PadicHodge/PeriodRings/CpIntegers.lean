@@ -132,17 +132,17 @@ noncomputable instance completionAction : MulSemiringAction (Gp p) ℂ_[p] :=
 
 @[simp] lemma norm_smul_Cp (g : Gp p) (x : ℂ_[p]) : ‖g • x‖ = ‖x‖ := by simpa using dist_smul g x 0
 
-instance : UniformContinuousConstSMul ℤ_[p] (PadicAlgCl p) := ⟨(uniformContinuous_const_smul ·.1)⟩
+instance : UniformContinuousConstSMul ℤ_[p] (PadicAlgCl p) := ⟨(uniformContinuous_const_smul ·.val)⟩
 
 variable {p : ℕ} [ThePrime p] (x y : OC)
 
-@[local simp] lemma OC.dvd_iff_norm_le : x ∣ y ↔ ‖y.1‖ ≤ ‖x.1‖ := by
+@[local simp] lemma OC.dvd_iff_norm_le : x ∣ y ↔ ‖y.val‖ ≤ ‖x.val‖ := by
   simp [norm_eq_norm, Valuation.norm_def, (PadicComplexInt.integers p).dvd_iff_le]
 
 noncomputable instance :
     MulSemiringAction (Gp p) OC := (IsInvariantSubring.mk (by simp)).toMulSemiringAction
 
-@[simp] lemma OC.coe_smul (g : Gp p) (x : OC) : (g • x).1 = g • x := rfl
+@[simp] lemma OC.coe_smul (g : Gp p) (x : OC) : (g • x).val = g • x := rfl
 
 /-- The p-adic cyclotomic character of the absolute Galois group of Q_p, obtained from its
 action on the algebraic closure of Q_p. -/

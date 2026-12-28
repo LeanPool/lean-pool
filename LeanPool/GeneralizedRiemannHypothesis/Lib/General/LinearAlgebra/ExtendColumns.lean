@@ -124,14 +124,15 @@ def Shape.Form.splitGram {𝔰 : Shape} (T : 𝔰.Form R) : Matrix 𝔰.BesselIn
 
 /-- The subgroup of GL_n(R) of matrices that are block upper triangular for the level function
 lev. -/
-def parabolic : Subgroup (GL n R) := ⟨⟨⟨{g | g.1.BlockTriangular lev}, .mul⟩,
+def parabolic : Subgroup (GL n R) := ⟨⟨⟨{g | g.val.BlockTriangular lev}, .mul⟩,
   blockTriangular_one⟩, by simp_all [blockTriangular_inv_of_blockTriangular]⟩
 
 /-- The homomorphism sending a block upper triangular invertible matrix to its diagonal block of
 level a. -/
 def blockHom a : parabolic (R := R) lev →* GL {i // lev i = a} R := .toHomUnits
-    ⟨⟨(·.1.1.toSquareBlock _ a), (toBlock_one_self _).trans one_classical⟩, fun g h ↦ Matrix.ext
-    fun i j ↦ sum_congr_set {x | _} _ _ (by tauto) (by grind [@g.2 i, @h.2 ·, not_lt])⟩
+    ⟨⟨(·.val.val.toSquareBlock _ a), (toBlock_one_self _).trans one_classical⟩, fun g h ↦ Matrix.ext
+    fun i j ↦ sum_congr_set {x | _} _ _ (by tauto)
+      (by grind [@g.property i, @h.property ·, not_lt])⟩
 
 variable {lev : n → α} {𝔰 : Shape} {Z : Matrix n n R} (T : 𝔰.Form R) {T' : 𝔰.Form R'} [StarRing R']
   {k} (W : Type) [CommRing W] [IsLocalRing W] (τ : Fin k → ℕ) (ι : S ↪ n)
@@ -140,8 +141,9 @@ variable {lev : n → α} {𝔰 : Shape} {Z : Matrix n n R} (T : 𝔰.Form R) {T
 with u_ij = δ_ij whenever r i j. -/
 def agreeWithOneOn (r : n → n → Prop) R [CommRing R] (h : ∀ i k j, r i j → r i k ∨ r k j := by
   grind) := Subgroup.ofDiv {u : GL n R | ∀ i j, r i j → u i j = (1 : Matrix ..) i j} ⟨1, by simp⟩
-  fun x a y b i j e ↦ have := (parabolic (if r i · then 0 else 1)).2 (x := y) fun _ ↦ (by grind
-    [one_apply_ne]); (sum_congr rfl fun k _ ↦ by grind [@this k j]).trans congr($y.mul_inv i j)
+  fun x a y b i j e ↦ by
+    have := (parabolic (if r i · then 0 else 1)).inv_mem' (x := y) (fun _ ↦ by grind [one_apply_ne])
+    exact (sum_congr rfl fun k _ ↦ by grind [@this k j]).trans congr($y.mul_inv i j)
 
 /-- The group of block upper triangular matrices all of whose diagonal blocks are the identity. -/
 abbrev unitriangular (lev : n → α) R [CommRing R] := agreeWithOneOn (lev · ≥ lev ·) R
@@ -154,10 +156,11 @@ attribute [scoped simp] Subgroup.copy mem_agreeWithOneOn
 /-- If d in GL_n(R), R a commutative ring, is block upper triangular for the levels lev and u is
 block upper triangular with identity diagonal blocks, then d⁻¹ud also has identity diagonal
 blocks and is block upper triangular. -/
-lemma conj_mem_unitriangular {u d} (t : d.1.BlockTriangular lev) (a : u ∈ unitriangular lev R) :
+lemma conj_mem_unitriangular {u d} (t : d.val.BlockTriangular lev) (a : u ∈ unitriangular lev R) :
     d⁻¹ * u * d ∈ unitriangular lev R := fun i j e ↦ by
-  simp_rw [← d.inv_mul, ← congr($(d⁻¹.1.mul_one) * d.1), Units.val_mul, Matrix.mul_apply, sum_mul]
-  congr! 2 with l _ k; grind [(parabolic _).2 t (j := k), @t l, a k, not_le]
+  simp_rw [← d.inv_mul, ← congr($(d⁻¹.val.mul_one) * d.val), Units.val_mul,
+    Matrix.mul_apply, sum_mul]
+  congr! 2 with l _ k; grind [(parabolic _).inv_mem' t (j := k), @t l, a k, not_le]
 
 lemma det_eq_one_of_unitriangular (h : ∀ a b, lev b ≤ lev a → Z a b = (1 : Matrix ..) a b) :
   Z.det = 1 := by simp [show Z.BlockTriangular lev by grind [BlockTriangular, one_apply_ne].det,
@@ -181,7 +184,7 @@ def Shape.Form.frameGram (γ : Matrix 𝔰.BesselIndex _ R) :=
 abbrev Shape.Form.G [StarRing R] := U T.splitGram
 
 /-- The square submatrix of γ on the rows and columns of the frame (e₁, …, e_ϱ, z). -/
-def frameMatrix (γ : T'.G) := γ.1.1.submatrix 𝔰.besselFrame 𝔰.besselFrame
+def frameMatrix (γ : T'.G) := γ.val.val.submatrix 𝔰.besselFrame 𝔰.besselFrame
 
 /-- The unipotent group 𝐔: the elements of the unitary group of the whole space that are block
 upper triangular for the levels `FI.level`, with identity diagonal blocks. -/
@@ -215,7 +218,7 @@ lemma inclMatrix_mulVecLin_injective k [Field k] : (⇑(inclMatrix k ι).mulVecL
 /-- A matrix b over a field with linearly independent columns extends to an invertible matrix u:
 column ι(j) of u is column j of b. -/
 lemma exists_GL_mul_inclMatrix {k} [Field k] {b} (h : (⇑b.mulVecLin).Injective) : ∃ u : GL n k,
-  u.1 * inclMatrix k ι = b := (Submodule.exists_linearEquiv_restrict_eq
+  u.val * inclMatrix k ι = b := (Submodule.exists_linearEquiv_restrict_eq
   ((ofInjective _ (inclMatrix_mulVecLin_injective ι k)).symm ≪≫ₗ
   ofInjective _ h)).imp' (.mk'' ·.toMatrix' (by simp [← coe_det])) (by simp_all [ext_iff_mulVec,
   ← mulVec_mulVec, ↓reindex_equiv (ofInjective ..), inclMatrix_mulVecLin_injective])

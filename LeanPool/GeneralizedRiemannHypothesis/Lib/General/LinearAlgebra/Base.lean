@@ -23,6 +23,7 @@ public import Mathlib.Data.FunLike.Fintype
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 public import Mathlib.LinearAlgebra.Vandermonde
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.RingTheory.Bialgebra.Hom
@@ -204,7 +205,7 @@ lemma inv_fromBlocks_zero₂₁_of_isUnit_iff' B (h : IsUnit A ↔ IsUnit D) : (
 lemma det_kronecker' : (A ⊗ₖ D).det = A.det ^ Fintype.card n * D.det ^ Fintype.card m := by
   convert A.det_kronecker D
 lemma twoBlockTriangular_det₀ p [DecidablePred p] (h : ∀ i, ¬p i → ∀ j, p j → A i j = 0) :
-    A.det = (A.toSquareBlockProp p).det * (A.toSquareBlockProp (¬p ·)).det := by
+    A.det = (A.toBlock p p).det * (A.toBlock (¬p ·) (¬p ·)).det := by
   convert A.twoBlockTriangular_det p h
 variable {A D}
 @[simp] lemma isUnit_fromBlocks_zero₂₁' {B} : IsUnit (fromBlocks A B 0 D) ↔ IsUnit A ∧ IsUnit D :=

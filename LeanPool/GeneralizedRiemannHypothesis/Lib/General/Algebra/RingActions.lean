@@ -34,8 +34,8 @@ from the I-adic completion of R to the J-adic completion of S. -/
   liftRingHom J (fun n ↦
     (quotientMap _ f (by grw [← le_comap_pow, ← h])).comp (evalₐ I n).toRingHom) fun e ↦ by
     ext x
-    simp [evalₐ, ← x.2 e, eval]
-    rcases x.1 _
+    simp [evalₐ, ← x.property e, eval]
+    rcases x.val _
     rfl
 
 @[simp] lemma evalₐ_adicMap n x : evalₐ J n (adicMap f h x) = quotientMap _ f (by grw [h,

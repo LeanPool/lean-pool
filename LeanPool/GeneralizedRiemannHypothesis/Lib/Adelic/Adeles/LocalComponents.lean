@@ -59,16 +59,17 @@ noncomputable abbrev _root_.Set.IsConjDisjoint := Disjoint S (star ⁻¹' S)
 
 @[fun_prop] lemma Gf.continuous_atPlace :
   Continuous (atPlace (n := n) w) := by
-  change Continuous fun x : Gf E n ↦ x.1.map (evalAt w)
+  change Continuous fun x : Gf E n ↦ x.val.map (evalAt w)
   fun_prop
 
 @[ext] lemma Gf.ext : (∀ w, g.atPlace w = k.atPlace w) → g = k := Subtype.ext ∘ GL_ext_evalAt
 
-lemma Gf.atPlace_star {u} {w : FinPlace E} (h : star u = w) : g.atPlace w = ((g.atPlace u)⁻¹.1.map
+lemma Gf.atPlace_star {u} {w : FinPlace E} (h : star u = w) : g.atPlace w = ((g.atPlace u)⁻¹.val.map
   (conjLoc h))ᵀ := congr($(U.inv_val_eq_conjTranspose g⁻¹).map _).trans (evalAt_star_GL ..)
 
 lemma Gf.eventually_atPlace_mem_Kw : ∀ᶠ w in cofinite, g.atPlace w ∈ Kw .. := by
-  simpa [-eventually_cofinite, -coe_units_inv] using ⟨(g.1 · · |>.2), (g.1⁻¹ · · |>.2)⟩
+  simpa [-eventually_cofinite, -coe_units_inv] using
+    ⟨(g.val · · |>.property), (g.val⁻¹ · · |>.property)⟩
 
 lemma mem_Kf_iff : g ∈ Kf .. ↔ ∀ w, g.atPlace w ∈ Kw .. := mem_intGL_Ô
 
@@ -86,7 +87,7 @@ lemma Gf.atPlace_star_eq_one_iff : g.atPlace (star w') = 1 ↔ g.atPlace w' = 1 
   aesop (add safe Units.ext, simp [(atPlace_star (star_star w')), atPlace_star])
 
 attribute [local grind .] atPlace_star_eq_one_iff mem_trivialOn mem_supportedOn one_mem
-  IsConcreteLE.le_iff mem_Kf_iff star_star
+  le_iff_mem_imp_mem mem_Kf_iff star_star
 
 lemma Gf.supportedOn_mono {T} : S ⊆ T → supportedOn n S ≤ supportedOn n T := by grind
 
@@ -175,7 +176,7 @@ lemma range_atSplit : (atSplit hw).range = supportedOn n {w} := le_antisymm (by 
 
 /-- For a finite set S of finite places disjoint from SBar, the homomorphism sending (g_w) in
 ∏_{w∈S} GL_n(E_w) to the unitary element with component g_w at w and 1 off S ∪ SBar. -/
-noncomputable def atSplits := noncommPiCoprod (fun w : S ↦ atSplit (n := n) (w := w.1) (by grind))
+noncomputable def atSplits := noncommPiCoprod (fun w : S ↦ atSplit (n := n) (w := w.val) (by grind))
     fun _ _ _ _ _ ↦
   commute_supportedOn_trivialOn (atSplit_mem_supportedOn _ _) (by simp (disch := grind))
 
