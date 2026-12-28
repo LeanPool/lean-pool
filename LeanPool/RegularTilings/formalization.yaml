@@ -3,17 +3,15 @@ version: v0.4
 project:
   name: Regular tilings and their Coxeter groups
   description: >-
-    Let p and q be integers other than 1, an infinite order being written 0, and let W be the
-    Coxeter group with three generators and m01 = p, m12 = q, m02 = 2, the group of the regular
-    tiling with the Schläfli symbol {p, q} (faces with p sides, q at every vertex). It is proved
-    that W acts faithfully and properly on the sphere, the Euclidean plane or the upper
-    half-plane, according to the sign of 1/p + 1/q - 1/2, its generators being the reflections
-    in the sides of a triangle with angles pi/p, pi/2, pi/q, and that this triangle is a strict
-    fundamental domain; the stabilisers and the subgroups acting freely are determined. In the
-    three cases W is finite, infinite and solvable, or contains a free group on two generators,
-    and these are equivalences. The theorem on fundamental domains is proved for every Coxeter
-    matrix and every system of reflections of a metric space with the relations of the geometric
-    representation. These results are classical.
+    Let p and q be natural numbers other than 1, with 0 denoting infinite order, and let W be the
+    Coxeter group with three generators and m01 = p, m12 = q, m02 = 2. The group acts faithfully
+    and properly on the sphere, the Euclidean plane or the upper half-plane according to the sign
+    of 1/p + 1/q - 1/2, using reciprocal zero for an infinite order. The generator reflections
+    satisfy the prescribed cosine relations and the closed chamber is a strict fundamental domain
+    with locally finite translates. Point stabilisers and freely acting subgroups are classified.
+    In the three cases W is finite, infinite and solvable, or contains a free group on two
+    generators, respectively. The chamber theorem applies to Coxeter matrices with finitely many
+    generators and tame reflection systems on proper metric spaces. These results are classical.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -44,8 +42,10 @@ related_formalizations:
 - name: GrothendieckArchivesProofs
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/tree/73a7d440013a82130595f48e7dcef2fef71ee6f0
   relationship: adapts
-  note: Source of the proofs, stated there for a group given by generators and relations. The
-    statements for Mathlib's Coxeter systems and the classification by 1/p + 1/q are added here.
+  note: Adapted from the Folder88Mirrors, Folder88Geometries, Folder88Geodesic, Folder88PingPong
+    and Folder88Trichotomy modules under Grothendieck/Combinatorics. The port states the
+    reciprocal-sum equivalences directly for arbitrary Mathlib Coxeter systems of the specified
+    rank-three matrix.
 - name: Tau Ceti, Coxeter groups and triangle groups
   id: https://github.com/TauCetiProject/TauCeti/tree/main/TauCeti/GroupTheory
   relationship: builds-on
