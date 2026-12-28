@@ -519,7 +519,8 @@ theorem inflLaw_ai (hM : M.Valid) : GAncestralProducts t (inflLaw M t) M.law := 
     intro m x y hxy
     refine Finset.prod_congr rfl fun o _ => ?_
     congr 1
-    exact congrArg (M.resp o.val.1) (funext fun e => hxy (e.val, o.val.2 e) (mem_gAncestorsOf o.property e))
+    exact congrArg (M.resp o.val.1) (funext fun e =>
+      hxy (e.val, o.val.2 e) (mem_gAncestorsOf o.property e))
   have h3 : ∑ x : GCfg M t,
         cfgW M t x * ∏ m : Fin n, ∏ o : ↥(S m), respMass (obsResp M o.val x) (φ m o)
       = ∏ m : Fin n, ∑ x : GCfg M t,
