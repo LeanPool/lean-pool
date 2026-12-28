@@ -100,7 +100,7 @@ lemma edgeOption_ne_none (c : PEC G C)
     c.edgeOption e.val ≠ none := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.inductionOn with
-  | hf u v =>
+  | mk u v =>
     rw [SimpleGraph.mem_edgeSet] at he
     exact htot u v he
 
