@@ -228,8 +228,9 @@ theorem Sketch.isModel_none {A : Type u₀} [Category.{v₀} A] {C : Type u} [Ca
 
 /-! ## The universal property -/
 
-/-- The universal property of a model `j : A ⥤ E` of `S`, for the category `C`: the restriction
-along `j` is an equivalence from the `D`-functors `E ⥤ C` to the models of `S` in `C`. -/
+/-- Every model of `S` in `C` lifts along `j : A ⥤ E` to a `D`-functor, and restriction is
+bijective on the natural transformations between `D`-functors. If `j` is a model of `S`,
+restriction gives an equivalence from the `D`-functors `E ⥤ C` to the models of `S` in `C`. -/
 structure IsUniversalFor {A : Type u₀} [Category.{v₀} A] (S : Sketch.{w, t, v₀, u₀, ℓ} D A)
     {E : Type u₁} [Category.{v₁} E] (j : A ⥤ E) (C : Type u) [Category.{v} C] : Prop where
   exists_lift (G : A ⥤ C) : S.IsModel G → ∃ r : E ⥤ C, IsDFunctor D r ∧ Nonempty (j ⋙ r ≅ G)

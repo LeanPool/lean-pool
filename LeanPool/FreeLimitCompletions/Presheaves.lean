@@ -27,9 +27,10 @@ values in it.
 ## Main results
 
 * `isRightAdjoint_ι_isLocal_of_isSmall`: in a locally presentable category, the objects orthogonal
-  to a small set of arrows form a reflective subcategory. This lemma and the one before it are the
-  same as in the project `LeanPool.LocallyPresentableCategories`; they are repeated here because the
-  projects do not import one another;
+  to a small set of arrows form a reflective subcategory. This argument and its presentability lemma
+  adapt Michel Hua's `Buffalo/CategoryTheory/ContinuousModels.lean` in GrothendieckArchivesProofs.
+  The project `LeanPool.LocallyPresentableCategories` applies the same Mathlib reflection API
+  to a specialized family of comparison maps;
 * `toModels`: the Yoneda embedding in the category of the continuous presheaves;
 * `preservesColimitsOfShape_iff_restrictedYoneda`: a functor `F` preserves the colimits of a shape
   if and only if all the presheaves `Hom(F -, X)` send them to limits.

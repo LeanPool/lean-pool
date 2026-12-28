@@ -221,8 +221,8 @@ theorem IsFreeCompletion.exists_equivalence {R : Type u} [Category.{v} R] {j : A
   ((isUniversalModel_none_iff.{w, t, v, u, v₀, u₀, 0} D).2 h).exists_equivalence
     ((isUniversalModel_none_iff D).2 h')
 
-/-- **The functor from an essentially small category to its free `D`-completion is fully
-faithful.** -/
+/-- The functor from an essentially `w`-small category to its free `D`-completion is fully
+faithful when the completion has objects in `Type (w + 1)` and homs in universe `w`. -/
 theorem IsFreeCompletion.full_faithful [EssentiallySmall.{w} A] {R : Type (w + 1)}
     [Category.{w} R] {j : A ⥤ R} (h : IsFreeCompletion D j) : j.Full ∧ j.Faithful := by
   obtain ⟨E, _, j', h', _, _, -⟩ := exists_isFreeCompletion D A
@@ -233,9 +233,9 @@ theorem IsFreeCompletion.full_faithful [EssentiallySmall.{w} A] {R : Type (w + 1
 
 /-- **The free completion under all the small limits and all the small colimits.** Every essentially
 small category `A` has a fully faithful functor `j : A ⥤ E` to a complete and cocomplete category
-with small sets of arrows, such that, for every complete and cocomplete category `C`, the
-restriction along `j` is an equivalence from the category of the functors `E ⥤ C` which preserve the
-small limits and the small colimits to the category of the functors `A ⥤ C`. -/
+with objects in `Type (w + 1)` and homs in universe `w`. For any `C` with those object and hom
+universes and all `w`-small limits and colimits, restriction along `j` is an equivalence from
+the functors `E ⥤ C` preserving those limits and colimits to the functors `A ⥤ C`. -/
 theorem exists_free_bicompletion (A : Type u₀) [Category.{v₀} A] [EssentiallySmall.{w} A] :
     ∃ (E : Type (w + 1)) (_ : Category.{w} E) (j : A ⥤ E), HasLimitsOfSize.{w, w} E ∧
       HasColimitsOfSize.{w, w} E ∧ j.Full ∧ j.Faithful ∧
