@@ -2814,8 +2814,9 @@ private theorem fourier_character_coordinate_projection (n : ℕ) (k : Fin n →
       Complex.exp
         (2 * π * Complex.I *
           (∑ i : Fin n, (k i : ℝ) * x i)) := by
-  simpa only [UnitAddTorus.mFourier, AddCircle.fourier_apply, ContinuousMap.coe_mk, coordinateTorusProjection,
-    AddCircle.fourier_coe_apply', mul_comm, mul_left_comm, Complex.ofReal_one, div_one,
+  simpa only [UnitAddTorus.mFourier, AddCircle.fourier_apply, ContinuousMap.coe_mk,
+    coordinateTorusProjection, AddCircle.fourier_coe_apply',
+    mul_comm, mul_left_comm, Complex.ofReal_one, div_one,
       Complex.ofReal_sum, Complex.ofReal_mul,
     Complex.ofReal_intCast, Finset.mul_sum, mul_assoc] using!
     (Complex.exp_sum (s := (Finset.univ : Finset (Fin n)))
@@ -3309,7 +3310,8 @@ private lemma lattice_periodized_map_apply (x : (EuclideanSpace ℝ (Fin d))) :
       f (x + (ℓ : (EuclideanSpace ℝ (Fin d)))) := by
   have hsum := ContinuousMap.summable_of_locally_summable_norm
     (summable_restricted_lattice_translate_norms (d := d) f)
-  simpa only [latticePeriodizedMap] using! (tsum_apply hsum x).symm
+  simpa only [latticePeriodizedMap, latticeTranslatedMap, ContinuousMap.comp_apply,
+    ContinuousMap.coe_mk, ContinuousMap.coe_addRight] using! (tsum_apply hsum x)
 
 @[simp] private lemma lattice_periodization_translation_invariant (x : (EuclideanSpace ℝ (Fin
   d))) (ℓ₀ : (SchwartzMap.referenceIntegerLattice d)) :
@@ -4012,8 +4014,8 @@ private lemma dual_coordinate_transport_maps_reference_lattice :
         (LinearMap.adjoint_inner_left ((latticeCoordinateTransport (d := d) (L :=
           L)).symm.toLinearMap)
           ((latticeCoordinateTransport (d := d) (L := L)) w) y)
-    simpa only [LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, innerₗ_apply_apply, hinter,
-      Submodule.mem_one,
+    simpa only [LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, innerₗ_apply_apply,
+      hinter, Submodule.mem_one,
       algebraMap_int_eq, eq_intCast] using! hydual w hw
   · intro hx
     refine ⟨(latticeCoordinateAdjoint (d := d) L) x, ?_, ?_⟩

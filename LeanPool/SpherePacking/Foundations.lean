@@ -778,7 +778,8 @@ private noncomputable def nonnegativeSchwartzDensity {d : ℕ} (g : TestFunction
 private theorem nonnegativeSchwartzDensity_continuous {d : ℕ}
     (g : TestFunction d) (hg : ∀ x : Euclidean d, 0 ≤ (g x).re) :
     Continuous (nonnegativeSchwartzDensity g hg) := by
-  exact (Complex.continuous_re.comp g.continuous).subtype_mk hg
+  simpa only [nonnegativeSchwartzDensity, Function.comp_apply] using!
+    (Complex.continuous_re.comp g.continuous).subtype_mk hg
 
 private noncomputable def nonnegativeSchwartzMeasure {d : ℕ} (g : TestFunction d)
     (hg : ∀ x : Euclidean d, 0 ≤ (g x).re) :
@@ -1408,8 +1409,7 @@ private theorem gaussianMellin_div_cpow
       rw [Complex.ofReal_inv]
       rfl
     _ = (p : ℂ) ^ b * (((a⁻¹ : ℝ) : ℂ)) ^ b :=
-      Complex.ofReal_mul_cpow hp.le
-        (inv_nonneg.mpr ha.le) b
+      Complex.ofReal_mul_cpow hp.le ((a⁻¹ : ℝ) : ℂ) b
     _ = (p : ℂ) ^ b * (a : ℂ) ^ (-b) := by
       rw [hinv]
 
