@@ -109,9 +109,13 @@ theorem exists_eLpNorm_sobolevConj_le_domain (hd : 0 < d)
   obtain ⟨U, G, hwgU, hUint, hGint, hag, hUb, hGb⟩ :=
     hK₀ u g (hmu.integrable hp1) (fun k => (hmg k).integrable hp1) hwg
   have hbnd : (K₀ : ℝ≥0∞) * N < ⊤ := ENNReal.mul_lt_top ENNReal.coe_lt_top hNfin
-  have hMU : MemLp U (p : ℝ≥0∞) volume := lt_of_le_of_lt hUb hbnd
-  have hMG : ∀ k, MemLp (G k) (p : ℝ≥0∞) volume :=
-    fun k => lt_of_le_of_lt (hGb k) hbnd
+  have hMU : MemLp U (p : ℝ≥0∞) volume := by
+    rw [memLp_iff, inhmgELpNorm_eq_eLpNorm hp1]
+    exact hUb.trans_lt hbnd
+  have hMG : ∀ k, MemLp (G k) (p : ℝ≥0∞) volume := by
+    intro k
+    rw [memLp_iff, inhmgELpNorm_eq_eLpNorm hp1]
+    exact (hGb k).trans_lt hbnd
   obtain ⟨-, hbdU⟩ := hK₁ U G (hMU.restrict _) (fun k => (hMG k).restrict _)
     (hwgU.mono (Set.subset_univ _))
   have hMemU : MemLp U (p' : ℝ≥0∞) (volume.restrict (ball (0 : EuclideanSpace ℝ (Fin d)) r)) :=

@@ -265,7 +265,7 @@ theorem isLocalWeakSolution_of_H01 (Op : FullEllipticOp d) (u : H01 Ω) (f : L2D
     (hweak : ∀ w : H01 Ω, Op.fullBilin Ω u w
       = ∫ x in Ω, (f x : ℝ) * ((w : H1amb Ω) 0 x : ℝ)) :
     IsLocalWeakSolution Op Ω (u : H1amb Ω) f := by
-  refine ⟨H01_le_W12 Ω u.2, fun φ hφ => ?_⟩
+  refine ⟨H01_le_W12 Ω u.property, fun φ hφ => ?_⟩
   have h := hweak ⟨hφ.testGraph, testGraph_mem_H01 hφ⟩
   rw [fullBilin_eq_pairL] at h
   rw [h]

@@ -190,6 +190,14 @@ def extFunGrad {Ω : Set (EuclideanSpace ℝ (Fin d))} (P : BoundaryPartition d 
     (k : Fin d) : EuclideanSpace ℝ (Fin d) → ℝ :=
   fun y => ∑ i, extPieceGrad P i u g k y
 
+private theorem eLpNorm_sum_le_of_piece_bounds {ι : Type*} [Fintype ι] {p : ℝ≥0∞}
+    (hp : 1 ≤ p) {w : ι → EuclideanSpace ℝ (Fin d) → ℝ} {K : ι → ℝ≥0} {N : ℝ≥0∞}
+    (hbound : ∀ i, eLpNorm (w i) p volume ≤ (K i : ℝ≥0∞) * N) :
+    eLpNorm (fun y => ∑ i, w i y) p volume ≤ ((∑ i, K i : ℝ≥0) : ℝ≥0∞) * N := by
+  rw [show (fun y => ∑ i, w i y) = ∑ i, w i from by funext y; rw [Finset.sum_apply]]
+  refine (eLpNorm_sum_le hp).trans ((Finset.sum_le_sum fun i _ => hbound i).trans_eq ?_)
+  rw [← Finset.sum_mul, ENNReal.ofNNReal_finsetSum]
+
 /-- **Guo's third step with its constant** (Theorem III.2.2, proof step 3, p. 22): the local
 extensions glued with the partition of unity extend the class across the whole boundary, and one
 constant, taken before the class, bounds the extension and its gradient by the class and its
@@ -299,7 +307,7 @@ theorem extension_bound {Ω : Set (EuclideanSpace ℝ (Fin d))}
       have hrsub : tsupport (P.part (some x)) ⊆ ball (x : EuclideanSpace ℝ (Fin d)) r :=
         tsupport_part_subset_pieceRadius P x
       obtain ⟨Kx, hKx⟩ := localExtension_bound (P.chart x) hΩopen.measurableSet
-        (P.chart_fits x x.2) hrlt hp
+        (P.chart_fits x x.property) hrlt hp
       have hpc : Continuous (P.part (some x)) := (P.part_contDiff (some x)).continuous
       have hpd : ∀ k : Fin d, Continuous (partialD k (P.part (some x))) := fun k =>
         ((P.part_contDiff (some x)).continuous_fderiv (by simp)).clm_apply continuous_const
@@ -378,23 +386,6 @@ theorem extension_bound {Ω : Set (EuclideanSpace ℝ (Fin d))}
   have hGb : ∀ i k, eLpNorm (extPieceGrad P i u g k) p volume ≤ (Ki i : ℝ≥0∞)
       * (eLpNorm u p (volume.restrict Ω) + ∑ j, eLpNorm (g j) p (volume.restrict Ω)) :=
     fun i => (hKi i u g hu hgi hwg).2.2.2.2.2
-  have hsumfun : ∀ w : Option {x // x ∈ P.centres} → EuclideanSpace ℝ (Fin d) → ℝ,
-      (fun y => ∑ i, w i y) = ∑ i, w i := by
-    intro w
-    funext y
-    rw [Finset.sum_apply]
-  have hbound : ∀ w : Option {x // x ∈ P.centres} → EuclideanSpace ℝ (Fin d) → ℝ,
-      (∀ i, AEStronglyMeasurable (w i) volume) →
-      (∀ i, eLpNorm (w i) p volume ≤ (Ki i : ℝ≥0∞) * (eLpNorm u p (volume.restrict Ω)
-        + ∑ j, eLpNorm (g j) p (volume.restrict Ω))) →
-      eLpNorm (fun y => ∑ i, w i y) p volume
-        ≤ ((∑ i, Ki i : ℝ≥0) : ℝ≥0∞) * (eLpNorm u p (volume.restrict Ω)
-          + ∑ j, eLpNorm (g j) p (volume.restrict Ω)) := by
-    intro w hwm hwb
-    rw [hsumfun w]
-    refine le_trans (eLpNorm_sum_le hp) ?_
-    refine le_trans (Finset.sum_le_sum fun i _ => hwb i) ?_
-    rw [← Finset.sum_mul, ENNReal.ofNNReal_finsetSum]
   simp only [extFun]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact hasWeakGradOn_finsetSum Finset.univ (fun i _ => (hint i).integrableOn)
@@ -406,9 +397,8 @@ theorem extension_bound {Ω : Set (EuclideanSpace ℝ (Fin d))}
           Finset.sum_congr rfl fun i _ => hag i y hy
       _ = (∑ i, P.part i y) * u y := (Finset.sum_mul _ _ _).symm
       _ = u y := by rw [P.part_sum y (subset_closure hy), one_mul]
-  · exact hbound (fun i => extPiece P i u) (fun i => (hint i).1) hUb
-  · exact fun k => hbound (fun i => extPieceGrad P i u g k)
-      (fun i => (hgint i k).1) (fun i => hGb i k)
+  · exact eLpNorm_sum_le_of_piece_bounds hp hUb
+  · exact fun k => eLpNorm_sum_le_of_piece_bounds hp (fun i => hGb i k)
 
 /-- **Guo's third step with its constant**, with the partition and the extension quantified
 away. This is the form the support clause and the embedding consume. -/

@@ -532,10 +532,8 @@ theorem localExtension_bound (c : C1Chart d) {Ω : Set (EuclideanSpace ℝ (Fin 
       (ξ (c.motion.symm y) * g i (c.motion.symm y)
         + partialD i ξ (c.motion.symm y) * u (c.motion.symm y)) with hHdef
   have htrans : ∀ w : EuclideanSpace ℝ (Fin d) → ℝ, IntegrableOn w A' volume →
-      IntegrableOn (fun y => w (c.motion.symm y)) A volume := by
-    intro w hw
-    have h := (hmpS.integrableOn_comp_preimage hmeS (f := w) (s := A')).mpr hw
-    rwa [hAeq] at h
+      IntegrableOn (fun y => w (c.motion.symm y)) A volume :=
+    fun _ hw => (hresS.integrable_comp hw.aestronglyMeasurable).mpr hw
   have hVint : IntegrableOn V A volume := htrans _ hIu
   have hGint : ∀ k : Fin d, IntegrableOn (H k) A volume := by
     intro k
@@ -582,14 +580,9 @@ theorem localExtension_bound (c : C1Chart d) {Ω : Set (EuclideanSpace ℝ (Fin 
   -- the cut-off class over the region, against the domain
   have hVA : eLpNorm V p (volume.restrict A)
       ≤ ENNReal.ofReal B * eLpNorm u p (volume.restrict Ω) := by
-    have hmeas : AEStronglyMeasurable (fun y => ξ y * u y) (volume.restrict A') := hIu.1
-    have htr : eLpNorm ((fun y => ξ y * u y) ∘
-          (c.motion.symm : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)))
-          p (volume.restrict A)
-        = eLpNorm (fun y => ξ y * u y) p (volume.restrict A') :=
-      eLpNorm_comp_measurePreserving hmeas hresS
     calc eLpNorm V p (volume.restrict A)
-        = eLpNorm (fun y => ξ y * u y) p (volume.restrict A') := htr
+        = eLpNorm (fun y => ξ y * u y) p (volume.restrict A') :=
+          eLpNorm_comp_measurePreserving hIu.1 hresS
       _ ≤ ENNReal.ofReal B * eLpNorm u p (volume.restrict Ω) :=
           eLpNorm_mul_cutoff_le hA'open.measurableSet hΩm hB0 hξB hξ0 hsub hIu.1
   -- the cut-off gradient over the region, against the class and its gradient
