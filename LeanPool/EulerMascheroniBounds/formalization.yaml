@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Second-order Euler–Maclaurin bounds for Euler's constant
+  description: Proves that for every n ≥ 4 the Euler–Mascheroni constant lies between two
+    monotone sequences from the Euler–Maclaurin expansion of the harmonic numbers, with an
+    error of 1/(120n⁴).
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11Y60
+  - 40A25
+  - 65B15
+sources:
+- title: De numero memorabili in summatione progressionis harmonicae naturalis occurrente
+  id: https://scholarlycommons.pacific.edu/euler-works/583/
+  location: E583, pp. 46–47
+  relationship: adapts
+  note: Euler computes γ from the Euler–Maclaurin expansion and gives e^γ = 1.78106, whose
+    last figure is wrong. The monotone sequences and the evaluation at n = 64 are not in his
+    paper.
+  authors:
+  - Leonhard Euler
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.EulerMascheroniBounds.eulerMascheroniConstant_le_upper
+  - declaration: LeanPool.EulerMascheroniBounds.lower_le_eulerMascheroniConstant
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

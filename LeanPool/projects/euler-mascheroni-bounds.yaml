@@ -1,0 +1,45 @@
+slug: euler-mascheroni-bounds
+title: Second-order Euler–Maclaurin bounds for Euler's constant
+summary: >-
+  Proves that for every n ≥ 4 the Euler–Mascheroni constant γ lies between
+  Hₙ − log n − 1/(2n) + 1/(12n²) − 1/(120n⁴) and Hₙ − log n − 1/(2n) + 1/(12n²), the
+  first sequence increasing and the second decreasing. This sharpens the first-order
+  bounds 1/(2(n+1)) ≤ Hₙ − log n − γ ≤ 1/(2n) of the pool's TernaryGoldbach project from
+  an error O(1/n) to O(1/n⁴). As an example, at n = 64 with Mathlib's bound on log 2 it
+  gives 0.5772156643 < γ < 0.5772156661 and 1.7810724 < e^γ < 1.7810725, which are weaker
+  than the numerical bounds already in TernaryGoldbach.
+branch: number theory
+entry_module: LeanPool.EulerMascheroniBounds
+authors:
+- Michel Hua
+source:
+  title: De numero memorabili in summatione progressionis harmonicae naturalis occurrente
+  authors:
+  - Leonhard Euler
+  url: https://scholarlycommons.pacific.edu/euler-works/583/
+  mathematical_source: >-
+    Euler, E583, Acta Academiae Scientiarum Imperialis Petropolitanae 1781, part II
+    (written 1776, published 1785), pp. 45–75, pp. 46–47. Euler computes γ from the Euler–Maclaurin expansion of the
+    harmonic numbers and gives e^γ = 1.78106, whose last figure is wrong. The monotone
+    sequences, the choice n = 64 and the Lean proofs are not in Euler's paper.
+  github_repo: mycaule/lean-pool
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.EulerMascheroniBounds.eulerMascheroniConstant_le_upper
+- LeanPool.EulerMascheroniBounds.lower_le_eulerMascheroniConstant
+main_results:
+- declaration: LeanPool.EulerMascheroniBounds.eulerMascheroniConstant_le_upper
+  informal: For every n ≥ 4, γ ≤ Hₙ − log n − 1/(2n) + 1/(12n²).
+- declaration: LeanPool.EulerMascheroniBounds.lower_le_eulerMascheroniConstant
+  informal: For every n ≥ 4, Hₙ − log n − 1/(2n) + 1/(12n²) − 1/(120n⁴) ≤ γ.
+tags:
+- euler-mascheroni-constant
+- euler-maclaurin
+- numerical-bounds
+- harmonic-numbers
+msc:
+- 11Y60
+- 40A25
+- 65B15
