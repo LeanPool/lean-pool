@@ -20,13 +20,11 @@ entry_module: LeanPool.CapillaryRiseInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: CapillaryRiseInterface original Lean formalization by Joseph Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/267daafedb15b483ccee5f63e851a0cf9281648d/LeanPool/CapillaryRiseInterface
   github_repo: malahydeal/lean-pool
   commit: 267daafedb15b483ccee5f63e851a0cf9281648d
