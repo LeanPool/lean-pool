@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Restriction of stacks to a dense subsite
+  description: Let C be a dense subsite of a site S, with a fully faithful functor from C to S. It
+    is proved that the restriction to C of a stack over S is a stack, and that the restriction is
+    an equivalence from the category of the cartesian functors over S from a fibred category to a
+    stack, to the category of the cartesian functors over C between the restrictions. This is the
+    analogue, for the morphisms of stacks, of the comparison lemma for sheaves. A stack is here a
+    fibred category in which the cartesian sections over the covering sieves, and the arrows
+    between them, can be glued; it is proved that a pseudofunctor is a stack in the sense of
+    Mathlib if and only if its Grothendieck construction is a stack in this sense. The steps of the
+    proof include the gluing along every full diagram of objects over a base which covers, instead
+    of a covering sieve. These results are classical. The work started from the formalisation of a
+    course by A. Grothendieck; the project keeps the general mathematics, under standard names.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 18F20
+  - 18N10
+  - 18D30
+sources:
+- title: J. Giraud, Cohomologie non abélienne, Grundlehren der mathematischen Wissenschaften 179,
+    Springer (1971)
+  id: https://doi.org/10.1007/978-3-662-62103-5
+  relationship: background
+  note: The definition of the stacks over a site by the cartesian sections over the covering
+    sieves.
+- title: The Stacks project
+  id: https://stacks.math.columbia.edu/tag/026F
+  relationship: background
+  note: Tags 02ZC and 026F for the descent data and the stacks, tag 03A0 for the comparison
+    lemma for sheaves.
+- title: M. Artin, A. Grothendieck, J.-L. Verdier, Théorie des topos et cohomologie étale des
+    schémas (SGA 4), tome 1, Lecture Notes in Mathematics 269, Springer (1972)
+  id: https://doi.org/10.1007/BFb0081551
+  relationship: background
+  note: Exposé III, Théorème 4.1, for the comparison lemma for sheaves.
+related_formalizations:
+- name: GrothendieckArchivesProofs
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/tree/6bd27fcf7995a9d286d12e47f4ac0b74448db75b
+  relationship: adapts
+  note: Source of the proofs. The comparison with the stacks of Mathlib is added here.
+- name: Tau Ceti, stacks as fibred categories
+  id: https://github.com/TauCetiProject/TauCeti/tree/main/TauCeti/CategoryTheory/FiberedCategory
+  relationship: independent
+  note: Tau Ceti defines the stacks over a site as fibred categories, and restricts a stack along
+    a functor which is flat on the slices. It is not used here.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.StacksDenseSubsite.isStack_iff_isDescentStack
+  - declaration: LeanPool.StacksDenseSubsite.IsDescentStack.restr
+  - declaration: LeanPool.StacksDenseSubsite.restrHom_isEquivalence
+  - declaration: LeanPool.StacksDenseSubsite.restrHom_isEquivalence_of_isStack
+  - declaration: LeanPool.StacksDenseSubsite.IsDescentStack.gluesHom_of_covers
+  - declaration: LeanPool.StacksDenseSubsite.IsDescentStack.gluesObj_of_covers
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were predominantly produced by an AI system and checked by Lean.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
