@@ -2231,6 +2231,24 @@ private lemma exists_tuple_outside_previous_closures (F : CompleteOrderedFieldM 
         rw [ht₁_old i him, himg_eq]
         exact ht₀_prop i him) k hk (subM_refl k)
 
+private lemma sumM_mem_euclidSubfield {F : CompleteOrderedFieldM N} {K k i f : N}
+    (hK : IsEuclidSubfieldM F K) (hk : k ∈ₘ omegaM N) (hik : i ∈ₘ k)
+    (hf : IsFuncM f k F.R) (hfin : ∀ j : N, j ∈ₘ i → (f ⬝ₘ j) ∈ₘ K) :
+    sumM F i f ∈ₘ K := by
+  have hi := omegaM_isOrdinal.1 k hk i hik
+  have hQ : Def1 N (fun j => j ⊆ₘ i → sumM F j f ∈ₘ K) :=
+    (Def1.of_def2_right i def2_subM).imp
+      ((Def1.mem_const K).comp_fn ((DefFn2.fix_left defFn2_appM (sumSeqM F f)).comp
+        defFn1_sndM))
+  refine omegaM_ind hQ (fun _ => by rw [sumM_zero]; exact hK.2.1) (fun j hj ih hsj => ?_)
+    i hi (subM_refl i)
+  have hji : j ∈ₘ i := hsj j (mem_succOrdM.mpr (Or.inl rfl))
+  have hjsub : j ⊆ₘ i := fun z hz => hsj z (mem_succOrdM.mpr (Or.inr hz))
+  have hjk : j ∈ₘ k := (isOrdinalM_mem omegaM_isOrdinal hk).1 i hik j hji
+  have hdom : j ∈ₘ domM f := by rw [domM_eq_of_isFuncM hf]; exact hjk
+  rw [sumM_succ_of_mem F hj hdom]
+  exact hK.2.2.2.1 _ _ (ih hjsub) (hfin j hji)
+
 /-- **Diagonal-Quadratic Independent Tuple in an Open Box**:
 Given a countable Euclidean subfield `K`, `k ∈ ω`, and `lo, hi : k → F.R` with `lo(i) < hi(i)`,
 there exists `t : k → F.R` with `lo(i) < t(i) < hi(i)` such that for any `a, c₀ ∈ K` and `b : k →
@@ -2288,23 +2306,6 @@ theorem exists_quad_indep_tupleM (F : CompleteOrderedFieldM N) {K k lo hi : N}
         (Or.inl hz))
       have ht_in_Ki₀ : ∀ j : N, j ∈ₘ i₀ → (t ⬝ₘ j) ∈ₘ Ki₀ := fun j hj =>
         sub_euclidClosureM F _ _ (mem_unionM.mpr (Or.inr (mem_funcImgM.mpr ⟨j, hj, rfl⟩)))
-      -- Show `sumM F j (vProdFnM F k t t) ∈ Ki₀` and `sumM F j (vProdFnM F k b t) ∈ Ki₀` for `j ⊆
-      -- i₀`!
-      have hsum_in_Ki₀ : ∀ {f : N}, IsFuncM f k F.R → (∀ j : N, j ∈ₘ i₀ → (f ⬝ₘ j) ∈ₘ Ki₀) →
-          sumM F i₀ f ∈ₘ Ki₀ := by
-        intro f hf hfin
-        have hQ : Def1 N (fun j => j ⊆ₘ i₀ → sumM F j f ∈ₘ Ki₀) :=
-          (Def1.of_def2_right i₀ def2_subM).imp
-            ((Def1.mem_const Ki₀).comp_fn ((DefFn2.fix_left defFn2_appM (sumSeqM F f)).comp
-              defFn1_sndM))
-        refine omegaM_ind hQ (fun _ => by rw [sumM_zero]; exact hKi₀.2.1) (fun j hj ih hsj => ?_)
-          i₀ hi₀ω (subM_refl i₀)
-        have hji₀ : j ∈ₘ i₀ := hsj j (mem_succOrdM.mpr (Or.inl rfl))
-        have hjsub : j ⊆ₘ i₀ := fun z hz => hsj z (mem_succOrdM.mpr (Or.inr hz))
-        have hjk : j ∈ₘ k := (isOrdinalM_mem omegaM_isOrdinal hk).1 i₀ hi₀k j hji₀
-        have hdom : j ∈ₘ domM f := by rw [domM_eq_of_isFuncM hf]; exact hjk
-        rw [sumM_succ_of_mem F hj hdom]
-        exact hKi₀.2.2.2.1 _ _ (ih hjsub) (hfin j hji₀)
       -- Moreover, for every `j ∈ k` with `i₀ ∈ j`, `a = 0` AND `b(j) = 0`!
       have htail0 : ∀ j : N, j ∈ₘ k → i₀ ∈ₘ j → a.val = F.zero ∧ (b ⬝ₘ j) = F.zero := by
         intro j hjk hi₀j
@@ -2406,10 +2407,10 @@ theorem exists_quad_indep_tupleM (F : CompleteOrderedFieldM N) {K k lo hi : N}
           rw [← vProdFnM_app F ht ht hi₀k, ← vProdFnM_app F hbR ht hi₀k]
           exact hcut.symm
         linear_combination hEq + hcut'
-      have hs_t_mem : s_t.val ∈ₘ Ki₀ := hsum_in_Ki₀ hft fun j hj => by
+      have hs_t_mem : s_t.val ∈ₘ Ki₀ := sumM_mem_euclidSubfield hKi₀ hk hi₀k hft fun j hj => by
         rw [vProdFnM_app F ht ht (hi₀_sub j hj)]
         exact hKi₀.2.2.2.2.1 _ _ (ht_in_Ki₀ j hj) (ht_in_Ki₀ j hj)
-      have hs_b_mem : s_b.val ∈ₘ Ki₀ := hsum_in_Ki₀ hfb fun j hj => by
+      have hs_b_mem : s_b.val ∈ₘ Ki₀ := sumM_mem_euclidSubfield hKi₀ hk hi₀k hfb fun j hj => by
         rw [vProdFnM_app F hbR ht (hi₀_sub j hj)]
         exact hKi₀.2.2.2.2.1 _ _ (hK_sub_Ki₀ _ (appM_mem hbK (hi₀_sub j hj))) (ht_in_Ki₀ j hj)
       have hc'_mem : (a * s_t + s_b + c₀).val ∈ₘ Ki₀ :=

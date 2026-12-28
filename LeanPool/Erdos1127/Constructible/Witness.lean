@@ -1482,12 +1482,7 @@ lemma realize_evalStepArgsD {X tag p q y : M}
   simp only [evalStepArgsD, realize_bexPairF, realize_bexF, BoundedFormula.realize_inf,
     BoundedFormula.realize_sup, BoundedFormula.realize_not, realize_eqF, realize_relabelVars]
   have hfn_iff := realize_function_space X
-  have hsucc_ex : (∃ k : M, k ∈ₘ omegaM M ∧ succOrdD.Realize Empty.elim ![n, k]) ↔
-      (∃ k : M, k ∈ₘ omegaM M ∧ n = succOrdM k) :=
-    ⟨fun ⟨k, hk, hs⟩ => ⟨k, hk, (realize_succOrdD n k).mp hs⟩,
-     fun ⟨k, hk, hs⟩ => ⟨k, hk, (realize_succOrdD n k).mpr hs⟩⟩
-  have hev := evalStepCode_pair X tag n R1 m R2
-  rw [hev]
+  rw [evalStepCode_pair]
   constructor
   · rintro ⟨n', R1', hp', m', R2', hq', hcases⟩
     rcases opairM_inj hp' with ⟨rfl, rfl⟩

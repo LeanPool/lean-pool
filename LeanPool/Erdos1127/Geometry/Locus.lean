@@ -1726,6 +1726,35 @@ private lemma stereoVec_sqDist {d : ℕ} (hd : 2 ≤ d) (t t' : Fin (d - 1) → 
   field_simp [hne]
   ring
 
+private lemma finite_eq_sqDist_stereo {n : ℕ} {ψ : ℚ → Fin n → ℝ} {R0 c : ℝ}
+    (hR0_pos : 0 < R0) (hden_pos : ∀ q : ℚ, 0 < c + (q : ℝ) ^ 2)
+    (hψ_dist : ∀ q1 q2 : ℚ, sqDist (ψ q1) (ψ q2) =
+      4 * R0 * ((q1 : ℝ) - (q2 : ℝ)) ^ 2 / ((c + (q1 : ℝ) ^ 2) * (c + (q2 : ℝ) ^ 2)))
+    {q1 q2 : ℚ} (hq12_real : (q1 : ℝ) ≠ (q2 : ℝ)) :
+    {q3 : ℚ | sqDist (ψ q1) (ψ q2) = sqDist (ψ q1) (ψ q3)}.Finite := by
+  set K := ((q1 : ℝ) - (q2 : ℝ)) ^ 2 / (c + (q2 : ℝ) ^ 2)
+  have hK_pos : 0 < K := div_pos (sq_pos_of_ne_zero (sub_ne_zero.mpr hq12_real)) (hden_pos q2)
+  have hsub : {q3 : ℚ | sqDist (ψ q1) (ψ q2) = sqDist (ψ q1) (ψ q3)} ⊆
+      {q3 : ℚ | (1 - K) * (q3 : ℝ) ^ 2 + (-2 * (q1 : ℝ)) * (q3 : ℝ) + ((q1 : ℝ) ^ 2 - K * c) =
+        0} := by
+    intro q3 hEq0
+    have hEq : sqDist (ψ q1) (ψ q2) = sqDist (ψ q1) (ψ q3) := hEq0
+    rw [hψ_dist q1 q2, hψ_dist q1 q3] at hEq
+    have hd1 : c + (q1 : ℝ) ^ 2 ≠ 0 := ne_of_gt (hden_pos q1)
+    have hd2 : c + (q2 : ℝ) ^ 2 ≠ 0 := ne_of_gt (hden_pos q2)
+    have hd3 : c + (q3 : ℝ) ^ 2 ≠ 0 := ne_of_gt (hden_pos q3)
+    have hR0ne : R0 ≠ 0 := ne_of_gt hR0_pos
+    field_simp [hd1, hd2, hd3, hR0ne] at hEq
+    have hcross : ((q1 : ℝ) - (q3 : ℝ)) ^ 2 = K * (c + (q3 : ℝ) ^ 2) := by
+      simp only [K]; field_simp [hd2]; linarith
+    change (1 - K) * (q3 : ℝ) ^ 2 + (-2 * (q1 : ℝ)) * (q3 : ℝ) + ((q1 : ℝ) ^ 2 - K * c) = 0
+    linarith
+  refine Set.Finite.subset (finite_quad_solutions (q0 := q1) ?_) hsub
+  have heval : (1 - K) * (q1 : ℝ) ^ 2 + (-2 * (q1 : ℝ)) * (q1 : ℝ) + ((q1 : ℝ) ^ 2 - K * c) =
+      -K * (c + (q1 : ℝ) ^ 2) := by ring
+  rw [heval]
+  exact mul_ne_zero (neg_ne_zero.mpr (ne_of_gt hK_pos)) (ne_of_gt (hden_pos q1))
+
 private lemma exists_non_isosceles_triple_sphere {n : ℕ} {F : EuclidSubfield}
     (L : Locus n F) {R0 : ℝ} (hR : L.radSq = some R0)
     {B : RatBall n} (hBL : (B.carrier ∩ L.carrier).Nonempty)
@@ -1852,52 +1881,10 @@ private lemma exists_non_isosceles_triple_sphere {n : ℕ} {F : EuclidSubfield}
   have hq12 : q1 ≠ q2 := fun h => hq2bad (Or.inr h.symm)
   have hq12_real : (q1 : ℝ) ≠ (q2 : ℝ) := by exact_mod_cast hq12
   have hden_pos : ∀ q : ℚ, 0 < c + (q : ℝ) ^ 2 := fun q => by nlinarith [sq_nonneg (q : ℝ)]
-  have hfin1 : {q3 : ℚ | sqDist (ψ q1) (ψ q2) = sqDist (ψ q1) (ψ q3)}.Finite := by
-    set K := ((q1 : ℝ) - (q2 : ℝ)) ^ 2 / (c + (q2 : ℝ) ^ 2)
-    have hK_pos : 0 < K := div_pos (sq_pos_of_ne_zero (sub_ne_zero.mpr hq12_real)) (hden_pos q2)
-    have hsub : {q3 : ℚ | sqDist (ψ q1) (ψ q2) = sqDist (ψ q1) (ψ q3)} ⊆
-        {q3 : ℚ | (1 - K) * (q3 : ℝ) ^ 2 + (-2 * (q1 : ℝ)) * (q3 : ℝ) + ((q1 : ℝ) ^ 2 - K * c) =
-          0} := by
-      intro q3 hEq0
-      have hEq : sqDist (ψ q1) (ψ q2) = sqDist (ψ q1) (ψ q3) := hEq0
-      rw [hψ_dist q1 q2, hψ_dist q1 q3] at hEq
-      have hd1 : c + (q1 : ℝ) ^ 2 ≠ 0 := ne_of_gt (hden_pos q1)
-      have hd2 : c + (q2 : ℝ) ^ 2 ≠ 0 := ne_of_gt (hden_pos q2)
-      have hd3 : c + (q3 : ℝ) ^ 2 ≠ 0 := ne_of_gt (hden_pos q3)
-      have hR0ne : R0 ≠ 0 := ne_of_gt hR0_pos
-      field_simp [hd1, hd2, hd3, hR0ne] at hEq
-      have hcross : ((q1 : ℝ) - (q3 : ℝ)) ^ 2 = K * (c + (q3 : ℝ) ^ 2) := by
-        simp only [K]; field_simp [hd2]; linarith
-      change (1 - K) * (q3 : ℝ) ^ 2 + (-2 * (q1 : ℝ)) * (q3 : ℝ) + ((q1 : ℝ) ^ 2 - K * c) = 0
-      linarith
-    refine Set.Finite.subset (finite_quad_solutions (q0 := q1) ?_) hsub
-    have heval : (1 - K) * (q1 : ℝ) ^ 2 + (-2 * (q1 : ℝ)) * (q1 : ℝ) + ((q1 : ℝ) ^ 2 - K * c) =
-        -K * (c + (q1 : ℝ) ^ 2) := by ring
-    rw [heval]
-    exact mul_ne_zero (neg_ne_zero.mpr (ne_of_gt hK_pos)) (ne_of_gt (hden_pos q1))
+  have hfin1 := finite_eq_sqDist_stereo hR0_pos hden_pos hψ_dist hq12_real
   have hfin2 : {q3 : ℚ | sqDist (ψ q1) (ψ q2) = sqDist (ψ q2) (ψ q3)}.Finite := by
-    set K := ((q1 : ℝ) - (q2 : ℝ)) ^ 2 / (c + (q1 : ℝ) ^ 2)
-    have hK_pos : 0 < K := div_pos (sq_pos_of_ne_zero (sub_ne_zero.mpr hq12_real)) (hden_pos q1)
-    have hsub : {q3 : ℚ | sqDist (ψ q1) (ψ q2) = sqDist (ψ q2) (ψ q3)} ⊆
-        {q3 : ℚ | (1 - K) * (q3 : ℝ) ^ 2 + (-2 * (q2 : ℝ)) * (q3 : ℝ) + ((q2 : ℝ) ^ 2 - K * c) =
-          0} := by
-      intro q3 hEq0
-      have hEq : sqDist (ψ q1) (ψ q2) = sqDist (ψ q2) (ψ q3) := hEq0
-      rw [hψ_dist q1 q2, hψ_dist q2 q3] at hEq
-      have hd1 : c + (q1 : ℝ) ^ 2 ≠ 0 := ne_of_gt (hden_pos q1)
-      have hd2 : c + (q2 : ℝ) ^ 2 ≠ 0 := ne_of_gt (hden_pos q2)
-      have hd3 : c + (q3 : ℝ) ^ 2 ≠ 0 := ne_of_gt (hden_pos q3)
-      have hR0ne : R0 ≠ 0 := ne_of_gt hR0_pos
-      field_simp [hd1, hd2, hd3, hR0ne] at hEq
-      have hcross : ((q2 : ℝ) - (q3 : ℝ)) ^ 2 = K * (c + (q3 : ℝ) ^ 2) := by
-        simp only [K]; field_simp [hd1]; linarith
-      change (1 - K) * (q3 : ℝ) ^ 2 + (-2 * (q2 : ℝ)) * (q3 : ℝ) + ((q2 : ℝ) ^ 2 - K * c) = 0
-      linarith
-    refine Set.Finite.subset (finite_quad_solutions (q0 := q2) ?_) hsub
-    have heval : (1 - K) * (q2 : ℝ) ^ 2 + (-2 * (q2 : ℝ)) * (q2 : ℝ) + ((q2 : ℝ) ^ 2 - K * c) =
-        -K * (c + (q2 : ℝ) ^ 2) := by ring
-    rw [heval]
-    exact mul_ne_zero (neg_ne_zero.mpr (ne_of_gt hK_pos)) (ne_of_gt (hden_pos q2))
+    simpa only [sqDist_comm (ψ q2) (ψ q1)] using
+      finite_eq_sqDist_stereo hR0_pos hden_pos hψ_dist hq12_real.symm
   have hfin3 : {q3 : ℚ | sqDist (ψ q1) (ψ q3) = sqDist (ψ q2) (ψ q3)}.Finite := by
     set d1 := c + (q1 : ℝ) ^ 2
     set d2 := c + (q2 : ℝ) ^ 2

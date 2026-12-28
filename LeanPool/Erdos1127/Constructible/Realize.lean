@@ -61,7 +61,7 @@ def subStructure (P : M → Prop) : ZFCLanguage.Structure {x : M // P x} where
   funMap := fun f => PEmpty.elim f
   RelMap := fun {n} r xs =>
     match n, r with
-    | 2, _ => (xs 0).1 ∈ₘ (xs 1).1
+    | 2, _ => (xs 0).val ∈ₘ (xs 1).val
     | 0, r => PEmpty.elim r
     | 1, r => PEmpty.elim r
     | _ + 3, r => PEmpty.elim r
@@ -82,7 +82,7 @@ omit hM in
 lemma realize_subStructure (P : M → Prop) :
     ∀ {n : ℕ} (φ : ZFCLanguage.BoundedFormula Empty n) (xs : Fin n → {x : M // P x}),
       @BoundedFormula.Realize ZFCLanguage {x : M // P x} (subStructure P) Empty n φ Empty.elim xs ↔
-        realizeInP P φ (fun i => (xs i).1)
+        realizeInP P φ (fun i => (xs i).val)
   | _, .falsum, _ => Iff.rfl
   | _, .equal t₁ t₂, xs => by
       change @Term.realize ZFCLanguage {x :
@@ -106,21 +106,21 @@ lemma realize_subStructure (P : M → Prop) :
       change (∀ a : {x : M // P x},
         @BoundedFormula.Realize ZFCLanguage {x : M // P x} (subStructure P) Empty _ φ Empty.elim
           (Fin.snoc xs a)) ↔
-        ∀ y : M, P y → realizeInP P φ (Fin.snoc (fun i => (xs i).1) y)
+        ∀ y : M, P y → realizeInP P φ (Fin.snoc (fun i => (xs i).val) y)
       constructor
       · intro h y hy
         have h' := (realize_subStructure P φ (Fin.snoc (α := fun _ => {x : M // P x}) xs ⟨y,
           hy⟩)).mp (h ⟨y, hy⟩)
-        have heq : (fun i => (Fin.snoc (α := fun _ => {x : M // P x}) xs ⟨y, hy⟩ i).1) =
-            Fin.snoc (α := fun _ => M) (fun i => (xs i).1) y := by
+        have heq : (fun i => (Fin.snoc (α := fun _ => {x : M // P x}) xs ⟨y, hy⟩ i).val) =
+            Fin.snoc (α := fun _ => M) (fun i => (xs i).val) y := by
           funext i; cases i using Fin.lastCases <;> simp
         rwa [heq] at h'
       · intro h a
-        have heq : (fun i => (Fin.snoc (α := fun _ => {x : M // P x}) xs a i).1) =
-            Fin.snoc (α := fun _ => M) (fun i => (xs i).1) a.1 := by
+        have heq : (fun i => (Fin.snoc (α := fun _ => {x : M // P x}) xs a i).val) =
+            Fin.snoc (α := fun _ => M) (fun i => (xs i).val) a.val := by
           funext i; cases i using Fin.lastCases <;> simp
         exact (realize_subStructure P φ (Fin.snoc (α := fun _ => {x : M // P x}) xs a)).mpr
-          (heq.symm ▸ h a.1 a.2)
+          (heq.symm ▸ h a.val a.property)
 
 omit hM in
 lemma def_realizeInP {P : M → Prop} (hP : Def1 M P) :
@@ -223,7 +223,7 @@ lemma wellOrder_least {U R : M} (hWO : IsWellOrderM U R) {P : M → Prop} (hP : 
 
 /-- Convert an internal tuple `t : funsM (natToM M n) U` into a metalevel `Fin n → M`. -/
 noncomputable def tupleToFin {n : ℕ} (t : M) : Fin n → M :=
-  fun i => t ⬝ₘ natToM M i.1
+  fun i => t ⬝ₘ natToM M i.val
 
 /-- Convert a metalevel `Fin n → M` into an internal function `finToTuple xs ∈ₘ funsM (natToM M n)
   U`. -/
@@ -252,7 +252,7 @@ lemma natToM_inj {i j : ℕ} (h : natToM M i = natToM M j) : i = j := by
   · exact mem_irreflM _ (h.symm ▸ natToM_lt_of_lt (M := M) hgt)
 
 lemma mem_natToM_iff_exists {n : ℕ} {a : M} :
-    a ∈ₘ natToM M n ↔ ∃ i : Fin n, a = natToM M i.1 := by
+    a ∈ₘ natToM M n ↔ ∃ i : Fin n, a = natToM M i.val := by
   induction n with
   | zero =>
     simp only [natToM, IsEmpty.exists_iff, iff_false]
@@ -301,11 +301,11 @@ lemma tupleToFin_finToTuple {U : M} : ∀ {n : ℕ} {xs : Fin n → M},
         exact appM_eq_of_mem hfn (mem_insertM.mpr (Or.inl rfl))
       | cast j =>
         have hih := isFuncM_finToTuple (xs := Fin.init xs) fun k => hxs k.castSucc
-        have hpair : opairM (natToM M j.1) (finToTuple (Fin.init xs) ⬝ₘ natToM M j.1) ∈ₘ
+        have hpair : opairM (natToM M j.val) (finToTuple (Fin.init xs) ⬝ₘ natToM M j.val) ∈ₘ
             finToTuple xs :=
-          mem_insertM.mpr (Or.inr (opairM_appM_mem hih (natToM_lt_of_lt j.2)))
-        have happ : (finToTuple xs ⬝ₘ natToM M j.1) = (finToTuple (Fin.init xs) ⬝ₘ natToM M j.1) :=
-          appM_eq_of_mem hfn hpair
+          mem_insertM.mpr (Or.inr (opairM_appM_mem hih (natToM_lt_of_lt j.isLt)))
+        have happ : (finToTuple xs ⬝ₘ natToM M j.val) =
+            (finToTuple (Fin.init xs) ⬝ₘ natToM M j.val) := appM_eq_of_mem hfn hpair
         have hrec := congrFun (tupleToFin_finToTuple (xs := Fin.init xs) fun k => hxs k.castSucc) j
         simpa only [tupleToFin, Fin.val_castSucc, Fin.init] using happ.trans hrec
 
@@ -331,24 +331,25 @@ lemma Definable.subst_last_app {k : ℕ} (c : M) {P : (Fin (k + 2) → M) → Pr
 lemma def2_realizeInM_tuple (U : M) {n : ℕ} (φ : ZFCLanguage.BoundedFormula Empty (n + 1)) :
     Def2 M (fun t y => realizeInM U φ (Fin.snoc (tupleToFin t) y)) := by
   let vec : ∀ k : ℕ, M → M → Fin (k + 2) → M := fun _ t y i =>
-    match i.1 with
+    match i.val with
     | 0 => t
     | 1 => y
     | j + 2 => t ⬝ₘ natToM M j
   suffices ∀ (k : ℕ) (Q : (Fin (k + 2) → M) → Prop),
       Definable M Q → Def2 M (fun t y => Q (vec k t y)) by
     let g : Fin (n + 1) → Fin (n + 2) :=
-      Fin.snoc (α := fun _ => Fin (n + 2)) (fun i : Fin n => (⟨i.1 + 2, by omega⟩ : Fin (n + 2))) 1
+      Fin.snoc (α := fun _ => Fin (n + 2))
+        (fun i : Fin n => (⟨i.val + 2, by omega⟩ : Fin (n + 2))) 1
     have hQ : Definable M (fun ws : Fin (n + 2) → M =>
-        realizeInM U φ (Fin.snoc (α := fun _ => M) (fun i : Fin n => ws ⟨i.1 + 2, by omega⟩)
+        realizeInM U φ (Fin.snoc (α := fun _ => M) (fun i : Fin n => ws ⟨i.val + 2, by omega⟩)
           (ws 1))) :=
       (Definable.reindex (g := g) (def_realizeInM U φ)).iff_of_equiv fun ws => by
-          have heq : ws ∘ g = Fin.snoc (α := fun _ => M) (fun i : Fin n => ws ⟨i.1 + 2, by omega⟩)
+          have heq : ws ∘ g = Fin.snoc (α := fun _ => M) (fun i : Fin n => ws ⟨i.val + 2, by omega⟩)
             (ws 1) := by
             funext i; cases i using Fin.lastCases <;> simp [g]
           rw [heq]
     exact (this n _ hQ).iff_of_equiv fun t y => by
-      have heq : Fin.snoc (α := fun _ => M) (fun i : Fin n => vec n t y ⟨i.1 + 2, by omega⟩)
+      have heq : Fin.snoc (α := fun _ => M) (fun i : Fin n => vec n t y ⟨i.val + 2, by omega⟩)
         (vec n t y 1) =
           Fin.snoc (α := fun _ => M) (tupleToFin t) y := by
         funext i; cases i using Fin.lastCases <;> simp [vec, tupleToFin]

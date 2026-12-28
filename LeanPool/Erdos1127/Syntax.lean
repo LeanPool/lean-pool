@@ -613,7 +613,8 @@ lemma infinite_of_models_ZFC (M : Type*) [ZFCLanguage.Structure M] [hM : M ⊨ Z
   have hstep : ∀ x : M, x ∈ₘ I → ∃ s : M, (∀ z : M, z ∈ₘ s ↔ z ∈ₘ x ∨ z = x) ∧ s ∈ₘ I :=
     fun x hx => hI_succ x hx
   let seq : ℕ → {x : M // x ∈ₘ I} := Nat.rec ⟨e, heI⟩ fun _ prev =>
-    ⟨Classical.choose (hstep prev.val prev.property), (Classical.choose_spec (hstep prev.val prev.property)).2⟩
+    ⟨Classical.choose (hstep prev.val prev.property),
+      (Classical.choose_spec (hstep prev.val prev.property)).2⟩
   have hseq_succ : ∀ n (z : M), z ∈ₘ (seq (n + 1)).val ↔ z ∈ₘ (seq n).val ∨ z = (seq n).val :=
     fun n z => (Classical.choose_spec (hstep (seq n).val (seq n).property)).1 z
   have hmem_lt : ∀ {m n : ℕ}, m < n → (seq m).val ∈ₘ (seq n).val := by
