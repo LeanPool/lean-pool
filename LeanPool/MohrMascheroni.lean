@@ -5,7 +5,7 @@ Authors: Michel Hua
 -/
 module
 
-public import LeanPool.MohrMascheroni.Napoleon
+public import LeanPool.MohrMascheroni.Minimal
 
 /-!
 # The Mohr–Mascheroni theorem and Napoleon's problem
@@ -16,7 +16,9 @@ Status: verified
 Main declarations: `MohrMascheroni.compassConstructible_iff`,
   `MohrMascheroni.compassConstructible_zero_one_iff`,
   `MohrMascheroni.NapoleonConstruction.eq_center`, `MohrMascheroni.exists_napoleon`,
-  `MohrMascheroni.napoleon_square`
+  `MohrMascheroni.napoleon_square`, `MohrMascheroni.isLeast_double`,
+  `MohrMascheroni.isLeast_midpoint`, `MohrMascheroni.isLeast_center`,
+  `MohrMascheroni.isLeast_square`
 Tags: compass-constructions, mohr-mascheroni, napoleon-problem, euclidean-geometry
 MSC: 51M15, 12F05
 -/
@@ -39,6 +41,16 @@ the unit circle, and the products come from inverses. `EuclideanField.lean` show
 contains the intersections of its lines and circles, and `Theorem.lean` transports this to any set
 of given points. `Napoleon.lean` proves existence and correctness of the
 six-circle centre construction and verifies the square recipe when all intersections are given.
+
+# The least number of circles
+
+`Minimal.lean` proves that a segment is doubled in 3 circles, a midpoint found in 6, the centre of a
+circle in 6 and an inscribed square in 5, and that fewer circles are not enough. `Count.lean`
+defines the constructions with `n` circles. Up to two circles, there are finitely many of them, with
+coordinates of the form `a + b √3`, listed in `States.lean`. `Search.lean` and `SquareSearch.lean`
+check the next circle with intervals of rational numbers, defined in `Interval.lean`, and conclude
+for the last ones by an argument on the circles through a point. The files whose
+names contain `Checks` have the kernel evaluate the checks.
 
 # Sources
 

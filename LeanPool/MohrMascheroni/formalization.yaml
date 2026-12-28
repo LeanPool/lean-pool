@@ -7,7 +7,9 @@ project:
     0 and 1 form a field closed under square roots of its nonnegative real elements and under
     the construction steps. The six-circle centre construction exists when its first radius is
     strictly between half and twice the given radius. The square recipe is verified for points
-    satisfying its intersection conditions.
+    satisfying its intersection conditions. The least number of circles is proved for four
+    problems, by a search that the kernel checks. It is 3 to double a segment, 6 for a midpoint,
+    6 for the centre of a circle and 5 for the inscribed square.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -24,7 +26,21 @@ sources:
 - title: Napoleon's problem (Wikipedia)
   relationship: formalizes
   id: https://en.wikipedia.org/wiki/Napoleon%27s_problem
-  note: The two constructions, of the centre of a given circle and of the inscribed square.
+  note: The centre of a given circle, and the division of a circle with a given centre into four
+    equal arcs. The points A, B, C, D, E of napoleon_square are the article's Z, Y, X, V, T, and F
+    is its U or W. The theorem verifies this recipe for points given with the listed intersections.
+    The square in Proposition 11 of Mohr's First Part is a historical parallel, with another
+    construction.
+- title: A Survey of Geometry (H. Eves, revised edition, 1972)
+  relationship: background
+  note: Theorem 4.1.2, that a compass which closes when lifted can carry a distance. Reference
+    given in the review of the pull request.
+- title: Una formalització de les construccions geomètriques (E. Tramuns, thesis, Universitat
+    Politècnica de Catalunya, 2012)
+  relationship: background
+  id: https://hdl.handle.net/10803/101399
+  note: Corollary 4.7(b) and Appendix C.1.4, for the field of the points constructed with the
+    compass. Reference given in the review of the pull request.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -34,6 +50,10 @@ status:
   - declaration: MohrMascheroni.NapoleonConstruction.eq_center
   - declaration: MohrMascheroni.exists_napoleon
   - declaration: MohrMascheroni.napoleon_square
+  - declaration: MohrMascheroni.isLeast_double
+  - declaration: MohrMascheroni.isLeast_midpoint
+  - declaration: MohrMascheroni.isLeast_center
+  - declaration: MohrMascheroni.isLeast_square
 automation:
   methods:
   - method: other

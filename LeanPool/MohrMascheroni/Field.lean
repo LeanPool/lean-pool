@@ -209,7 +209,6 @@ theorem mul_mem (hz : z ∈ K) (hw : w ∈ K) : z * w ∈ K := by
 
 /-- The auxiliary point over the segment, of height `√x`. -/
 theorem sqrt_mul_I_mem {x : ℝ} (hx : 0 ≤ x) (hxK : (x : ℂ) ∈ K) : (√x : ℂ) * I ∈ K := by
-  have h2 : (√x) ^ 2 = x := Real.sq_sqrt hx
   have main (x : ℝ) (hx : 0 ≤ x) (hxK : (x : ℂ) ∈ K) (h1 : x ≠ 1) : (√x : ℂ) * I ∈ K := by
     have h2 : (√x) ^ 2 = x := Real.sq_sqrt hx
     have hr : (((x + 1) / 2 : ℝ) : ℂ) ∈ K := by

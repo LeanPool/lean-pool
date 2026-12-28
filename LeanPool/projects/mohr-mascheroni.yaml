@@ -6,7 +6,9 @@ summary: >-
   from 0 and 1 are shown to form a field with square roots, which contains the intersections of its
   lines and circles. The six-circle construction of a circle's centre is proved to exist when the
   first radius is strictly between half and twice the given radius. The inscribed-square recipe
-  is verified for points satisfying its intersection conditions.
+  is verified for points satisfying its intersection conditions. The least number of circles is
+  proved for four problems, by a search that the kernel checks: 3 to double a segment, 6 for a
+  midpoint, 6 for the centre of a circle and 5 for the inscribed square.
 branch: geometry
 entry_module: LeanPool.MohrMascheroni
 authors:
@@ -32,6 +34,10 @@ main_declarations:
 - MohrMascheroni.NapoleonConstruction.eq_center
 - MohrMascheroni.exists_napoleon
 - MohrMascheroni.napoleon_square
+- MohrMascheroni.isLeast_double
+- MohrMascheroni.isLeast_midpoint
+- MohrMascheroni.isLeast_center
+- MohrMascheroni.isLeast_square
 main_results:
 - declaration: MohrMascheroni.compassConstructible_iff
   informal: >-
@@ -40,14 +46,17 @@ main_results:
     the one used with the ruler may carry the distance of two constructed points.
   source_ref: >-
     G. Mohr, Euclides Danicus (1672), First Part; see section 2 of the introduction of the
-    translation, arXiv:2003.11992, for the propositions that make up the proof.
+    translation, arXiv:2003.11992, for the propositions that make up the proof. That the compass
+    which closes can carry a distance is Theorem 4.1.2 of H. Eves, A Survey of Geometry (revised
+    edition, 1972).
 - declaration: MohrMascheroni.compassConstructible_zero_one_iff
   informal: >-
     The points constructed with the compass alone from 0 and 1 are the complex numbers that belong
     to every subfield of ℂ containing i, the conjugates of its elements and the square roots of its
     nonnegative real elements.
   source_ref: >-
-    The usual description of the points constructible with ruler and compass, here for the compass.
+    E. Tramuns, Una formalització de les construccions geomètriques (thesis, Universitat Politècnica
+    de Catalunya, 2012), https://hdl.handle.net/10803/101399, Corollary 4.7(b) and Appendix C.1.4.
 - declaration: MohrMascheroni.NapoleonConstruction.eq_center
   informal: >-
     The six circles of the construction, drawn from points of a circle, end at its centre.
@@ -65,8 +74,35 @@ main_results:
     step gives the vertex opposite the starting point. A final intersection gives one of the two
     adjacent vertices.
   source_ref: >-
-    https://en.wikipedia.org/wiki/Napoleon%27s_problem, « Dividing a given circle into four equal
-    arcs given its centre »; Mohr inscribes a square in Proposition 11 of the First Part.
+    https://en.wikipedia.org/w/index.php?title=Napoleon%27s_problem&oldid=1314588480, « Dividing a
+    given circle into four equal arcs given its centre ». The points A, B, C, D, E of the theorem
+    are Z, Y, X, V, T there, and F is U or W. The theorem verifies this recipe for points given with
+    the listed intersections. Proposition 11 of Mohr's First Part, arXiv:2003.11992, is a historical
+    parallel, with another construction.
+- declaration: MohrMascheroni.isLeast_double
+  informal: >-
+    Three circles double a segment, and two do not.
+  source_ref: >-
+    No source: the bound is found and proved here by an exhaustive search.
+- declaration: MohrMascheroni.isLeast_midpoint
+  informal: >-
+    Six circles give the midpoint of two points, and five do not. The compass may keep its
+    opening; the six circles do not need it.
+  source_ref: >-
+    No source: the bound is found and proved here by an exhaustive search.
+- declaration: MohrMascheroni.isLeast_center
+  informal: >-
+    Six circles give the centre of a circle from two of its points, when their distance is between
+    a half and twice the radius. Five circles are not enough for all these positions. The
+    constructions use no point chosen at will.
+  source_ref: >-
+    No source: the bound is found and proved here by an exhaustive search.
+- declaration: MohrMascheroni.isLeast_square
+  informal: >-
+    Five circles give the vertices of a square inscribed in a circle, from its centre and one of its
+    points, and four do not. The given circle is not counted.
+  source_ref: >-
+    No source: the bound is found and proved here by an exhaustive search.
 tags:
 - compass-constructions
 - mohr-mascheroni

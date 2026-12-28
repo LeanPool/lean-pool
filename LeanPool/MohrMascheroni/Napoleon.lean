@@ -237,7 +237,6 @@ of the construction exist. -/
 theorem exists_napoleon {O A : ℂ} {R : ℝ} (h1 : dist O A < 2 * R) (h2 : R < 2 * dist O A) :
     ∃ B B' C D D' P : ℂ, dist B A = R ∧ NapoleonConstruction O A B B' C D D' P := by
   have hr : 0 < dist O A := by linarith [dist_nonneg (x := O) (y := A)]
-  have hR : 0 < R := by linarith
   have hO : O - A ≠ 0 := sub_ne_zero.2 (dist_pos.1 hr)
   obtain ⟨q, hq⟩ : ∃ q, q = R / dist O A := ⟨_, rfl⟩
   have hq1 : 1 / 2 < q := by rw [hq, lt_div_iff₀ hr]; linarith
