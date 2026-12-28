@@ -20,9 +20,20 @@ source:
   authors:
   - Jean Giraud
   doi: 10.1007/978-3-662-62103-5
+  github_repo: Commutator-IO/GrothendieckArchivesProofs
+  commit: 6bd27fcf7995a9d286d12e47f4ac0b74448db75b
+  notes: Giraud, chapter II, Theorem 3.3.1 and Remark 3.3.4 give the stack comparison.
+    The adapted proofs cite Grothendieck's 1973 Buffalo topos lectures, part 1, at 7:44:33
+    for cartesian gluing and 7:45:38 for stack comparison.
+    https://www.youtube.com/watch?v=URU5jgTvjhU&t=27938s
+    The port proves the restriction, hom-equivalence and extension results in the stated
+    universes and relates its descent definition to Mathlib's stacks.
 license: Apache-2.0
 status: verified
 provenance: AI
+provenance_evidence: >-
+  The author reports that an AI system predominantly produced the Lean proofs. The adapted
+  Lean source credits Michel Hua.
 main_declarations:
 - LeanPool.StacksDenseSubsite.stack_restriction_dense
 - LeanPool.StacksDenseSubsite.exists_restr_isEquivOver
