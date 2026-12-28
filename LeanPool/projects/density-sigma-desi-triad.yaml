@@ -18,7 +18,6 @@ entry_module: LeanPool.DensitySigmaDesiTriad
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: DensitySigmaDesiTriad original Lean formalization by Joe Bolle with Kai

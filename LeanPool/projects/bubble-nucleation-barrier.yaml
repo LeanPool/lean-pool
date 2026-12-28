@@ -24,7 +24,6 @@ entry_module: LeanPool.BubbleNucleationBarrier
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: BubbleNucleationBarrier original Lean formalization by Joe Bolle with Kai

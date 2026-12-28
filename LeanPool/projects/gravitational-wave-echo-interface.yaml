@@ -18,7 +18,6 @@ entry_module: LeanPool.GravitationalWaveEchoInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: Original GravitationalWaveEchoInterface Lean formalization

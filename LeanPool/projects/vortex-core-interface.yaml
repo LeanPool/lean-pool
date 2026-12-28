@@ -28,7 +28,6 @@ license: Apache-2.0
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: VortexCoreInterface original Lean formalization by Joe Bolle with Kai

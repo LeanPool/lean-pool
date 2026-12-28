@@ -29,7 +29,6 @@ entry_module: LeanPool.LangmuirAdsorptionInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: LangmuirAdsorptionInterface original positive-width formalization by Joseph Bolle with Kai

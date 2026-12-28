@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.BubbleNucleationBarrier.Regimes
 # Bubble nucleation barrier and nonnegative collapse
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/11c3febb3001498cd43c761eeb028d4bc04cb881/LeanPool/BubbleNucleationBarrier
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.BubbleNucleationBarrier.known_nucleation_relations`,
   `LeanPool.BubbleNucleationBarrier.barrier_is_maximum_on_nonneg_radius`,

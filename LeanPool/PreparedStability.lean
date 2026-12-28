@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -18,7 +18,7 @@ public import LeanPool.PreparedStability.Potential
 # Prepared-background stability of the C19 compensated sector: splitting boundary, finite chains, interface ramps, transfer dynamics, and phase separation
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/37e7bc56137a8fdb315840a22dc1837cf017bea9/LeanPool/PreparedStability
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.PreparedStability.splitting_identity`,
   `LeanPool.PreparedStability.compFpp_pos_low`, `LeanPool.PreparedStability.splitting_stable`,

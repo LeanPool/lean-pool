@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.GravitationalWaveEchoInterface.Regimes
 # Echo timing and reflectivity in a rational cavity model
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/8eb421f45c743e59e993c60cac8b5e99f6eab6a5/LeanPool/GravitationalWaveEchoInterface
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.GravitationalWaveEchoInterface.reflection_bounds_sign`,
   `LeanPool.GravitationalWaveEchoInterface.energy_partition_transmission`,

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.GalaxyRotationMirage.Regimes
 # Galaxy rotation mirage: two-shell relaxation and nonnegative excess
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/0063a33445eac8635179539699c4eb82c61f2c1a/LeanPool/GalaxyRotationMirage
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.GalaxyRotationMirage.baryonic_falloff_flatness_condition`,
   `LeanPool.GalaxyRotationMirage.apparent_mass_mirage_growth`,

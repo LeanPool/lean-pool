@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -16,7 +16,7 @@ public import LeanPool.InterfaceWidthEvolution.Regimes
 # Scalar interface filter: energy, spike and periodic responses, and width identification
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/d1b3f33f587202cc044913599e61b1f7fde03761/LeanPool/InterfaceWidthEvolution
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.InterfaceWidthEvolution.evolution_linear_contraction`,
   `LeanPool.InterfaceWidthEvolution.causality_and_bounds`,

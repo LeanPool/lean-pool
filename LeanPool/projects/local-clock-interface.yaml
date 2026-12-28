@@ -9,7 +9,6 @@ branch: mathematical physics
 entry_module: LeanPool.LocalClockInterface
 authors:
 - Joseph Bolle
-- Kai
 source:
   title: LocalClockInterface original Lean formalization by Joe Bolle with Kai
   authors:

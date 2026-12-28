@@ -15,7 +15,6 @@ entry_module: LeanPool.SeriesParallelCompanion
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: Original SeriesParallelCompanion Lean formalization

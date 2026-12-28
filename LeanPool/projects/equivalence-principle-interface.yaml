@@ -30,7 +30,6 @@ entry_module: LeanPool.EquivalencePrincipleInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: EquivalencePrincipleInterface original Lean formalization by Joe Bolle with Kai

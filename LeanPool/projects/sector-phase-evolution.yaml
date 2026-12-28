@@ -27,7 +27,6 @@ entry_module: LeanPool.SectorPhaseEvolution
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: SectorPhaseEvolution original Lean formalization

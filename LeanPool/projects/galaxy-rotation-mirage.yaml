@@ -19,7 +19,6 @@ entry_module: LeanPool.GalaxyRotationMirage
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: GalaxyRotationMirage original Lean formalization by Joe Bolle with Kai

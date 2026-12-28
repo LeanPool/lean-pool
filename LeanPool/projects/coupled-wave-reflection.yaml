@@ -41,7 +41,6 @@ entry_module: LeanPool.CoupledWaveReflection
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: CoupledWaveReflection original Lean formalization by Joe Bolle with Kai
