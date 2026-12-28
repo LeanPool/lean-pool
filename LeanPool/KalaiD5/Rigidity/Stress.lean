@@ -78,7 +78,7 @@ theorem rowspace_le_eqLoads {B : Set (Sym2 E)} {X : Set E} (h : ∀ e ∈ B, ∀
   refine Submodule.span_le.2 ?_
   rintro _ ⟨e, he, rfl⟩
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     exact barRow_mem_eqLoads (h _ he x (Sym2.mem_mk_left x y)) (h _ he y (Sym2.mem_mk_right x y))
 
 /-! ### Stress rank-nullity -/
