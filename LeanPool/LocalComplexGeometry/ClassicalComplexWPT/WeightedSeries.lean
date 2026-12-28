@@ -230,14 +230,14 @@ lemma lowCut_add (d : ℕ) (f g : L1Coeff (A × ℕ)) :
     lowCut d (f + g) = lowCut d f + lowCut d g := by
   apply lp.ext
   funext x
-  simp only [lowCut, FunLike.coe_add, Pi.add_apply]
+  simp only [lowCut, FunLike.coe_add, Pi.add_apply, lp.coe_mk]
   split_ifs <;> simp
 
 lemma lowCut_smul (d : ℕ) (c : ℂ) (f : L1Coeff (A × ℕ)) :
     lowCut d (c • f) = c • lowCut d f := by
   apply lp.ext
   funext x
-  simp only [lowCut, FunLike.coe_smul, Pi.smul_apply]
+  simp only [lowCut, FunLike.coe_smul, Pi.smul_apply, lp.coe_mk]
   split_ifs <;> simp
 
 /-- Low-degree cutoff as a complex-linear map. -/
