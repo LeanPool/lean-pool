@@ -192,7 +192,7 @@ lemma sumZeroTriples_disjoint (hinj : ∀ x ∈ U, ∀ y ∈ U, psi x = psi y �
   intro e het het'
   apply hne
   induction e with
-  | h a b =>
+  | mk a b =>
     rw [Finset.mem_innerEdges] at het het'
     have hab : a ≠ b := by
       intro h
@@ -332,7 +332,7 @@ lemma sumZeroTriples_edgeDegree_sdiff_le [NeZero n] (rho : ZMod n → V) (hrhoU 
       rw [Finset.mem_filter, Finset.mem_sdiff] at he
       obtain ⟨⟨hein, henot⟩, hve⟩ := he
       induction e with
-      | h a b =>
+      | mk a b =>
         rw [Finset.mem_innerEdges] at hein
         have hab : a ≠ b := by
           intro h; exact hein.2 (by simp [h])
