@@ -58,7 +58,7 @@ theorem mem_edgeMatching_edgeSet (K : G.lineGraph.Coloring C) (c : C)
     (e : G.edgeSet) : e.val ∈ (K.edgeMatching c).edgeSet ↔ K e = c := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.inductionOn with
-  | hf v w =>
+  | mk v w =>
     change (∃ h : G.Adj v w, K ⟨s(v, w), h⟩ = c) ↔ _
     exact ⟨fun ⟨_, hc⟩ => hc, fun hc => ⟨he, hc⟩⟩
 
