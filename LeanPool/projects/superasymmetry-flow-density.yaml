@@ -25,6 +25,7 @@ source:
   title: SuperasymmetryFlowDensity original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
+    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/b6fc39054719588b08b5c8b3a46c95f9741deb83/LeanPool/SuperasymmetryFlowDensity
   commit: b6fc39054719588b08b5c8b3a46c95f9741deb83
   github_repo: malahydeal/lean-pool

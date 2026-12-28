@@ -39,6 +39,7 @@ source:
   title: 'Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests: Support Record 2026-12-26'
   authors:
     - Joseph Bolle
+    - Kai
   doi: 10.5281/zenodo.25661461
   url: https://github.com/malahydeal/lean-pool/tree/8125ad7c3a6c54b75df1f287990298f81613b1e7
   github_repo: malahydeal/lean-pool

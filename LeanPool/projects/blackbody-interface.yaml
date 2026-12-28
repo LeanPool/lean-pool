@@ -28,6 +28,7 @@ source:
   title: BlackbodyInterface original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
+    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/effcaf8a2f26e06e508bf38d6f42c1a742892570/LeanPool/BlackbodyInterface
   github_repo: malahydeal/lean-pool
   branch: malahydeal/blackbody-interface

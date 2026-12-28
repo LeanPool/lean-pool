@@ -17,7 +17,7 @@ public import LeanPool.AgcBeamEvolution.RecoveryWindow
 # Beam dilution and robust squared-SNR windows in an affine model
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/a9ac7d673e0f61744eb3b29e1546861c274bf61f/LeanPool/AgcBeamEvolution
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.AgcBeamEvolution.robust_snr_window_iff`,
   `LeanPool.AgcBeamEvolution.snr_failure_between`,

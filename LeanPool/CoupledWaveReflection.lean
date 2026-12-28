@@ -16,7 +16,7 @@ public import LeanPool.CoupledWaveReflection.Interface
 # Coupled two-medium characteristic evolution and attained scattering packets
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/16535624e5a367b17ad7c9af7dd459028123bde0/LeanPool/CoupledWaveReflection
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.CoupledWaveReflection.evolution_linear_reversible`,
   `LeanPool.CoupledWaveReflection.finite_propagation_arrival`,

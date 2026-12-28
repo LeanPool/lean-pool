@@ -16,7 +16,7 @@ public import LeanPool.C19ObliqueBounce.Prepared
 # C19 oblique bounce: reflection sign flips against density step
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/b66974ffc89c9ab8084b46de212cb8b273e0bfe0
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.C19ObliqueBounce.edge_plane_pair`,
   `LeanPool.C19ObliqueBounce.symbol_bounds`, `LeanPool.C19ObliqueBounce.symbol_eq_zero_iff`,

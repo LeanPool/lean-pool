@@ -22,6 +22,7 @@ source:
   title: AgcBeamEvolution original contributor development
   authors:
   - Joseph Bolle
+  - Kai
   url: https://github.com/malahydeal/lean-pool/tree/a9ac7d673e0f61744eb3b29e1546861c274bf61f/LeanPool/AgcBeamEvolution
   github_repo: malahydeal/lean-pool
   commit: a9ac7d673e0f61744eb3b29e1546861c274bf61f

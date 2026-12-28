@@ -18,7 +18,7 @@ public import LeanPool.HubbleInterfaceReadout.Regimes
 # Hubble interface readout: inverse-distance discrepancy and recovery of rate and offset
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/ad780d50e6772c11162d8048c9e1354bbecccf8f/LeanPool/HubbleInterfaceReadout
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.HubbleInterfaceReadout.discrepancy_inverse_distance`,
   `LeanPool.HubbleInterfaceReadout.two_distance_identification`,

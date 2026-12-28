@@ -13,6 +13,7 @@ source:
   title: LocalClockInterface original Lean formalization by Joe Bolle with Kai
   authors:
   - Joseph Bolle
+  - Kai
   url: https://github.com/malahydeal/lean-pool/tree/8c672b8da6559d08bce4f93b119d99aff593b687/LeanPool/LocalClockInterface
   github_repo: malahydeal/lean-pool
   branch: malahydeal/local-clock-interface

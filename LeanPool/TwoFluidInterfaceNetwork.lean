@@ -17,7 +17,7 @@ public import LeanPool.TwoFluidInterfaceNetwork.Regimes
 # Two-fluid interface network: opposing fluxes, equilibrium sigma
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/41785ba433602b27fe04d8a2695ab233e7242b19/LeanPool/TwoFluidInterfaceNetwork
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.TwoFluidInterfaceNetwork.interface_velocity_law`,
   `LeanPool.TwoFluidInterfaceNetwork.reflection_readout_and_inversion`,

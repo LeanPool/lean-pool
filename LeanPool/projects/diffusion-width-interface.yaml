@@ -25,6 +25,7 @@ source:
   title: DiffusionWidthInterface original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
+    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/28c83e4d4d8b9291884e95dc4c6f38e33cbff01c/LeanPool/DiffusionWidthInterface
   commit: 28c83e4d4d8b9291884e95dc4c6f38e33cbff01c
   github_repo: malahydeal/lean-pool

@@ -17,7 +17,7 @@ public import LeanPool.LangmuirAdsorptionInterface.Regimes
 # Langmuir adsorption interface: width-softened competitive coverage
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/868882862f5f16b862a3fe22f91b521090a2f1f9/LeanPool/LangmuirAdsorptionInterface
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.LangmuirAdsorptionInterface.coverage_profile_exact`,
   `LeanPool.LangmuirAdsorptionInterface.half_coverage_threshold`,

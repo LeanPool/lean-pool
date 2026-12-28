@@ -18,7 +18,7 @@ public import LeanPool.BlackbodyInterface.Regimes
 # Blackbody interface: joint flux and peak feasibility
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/effcaf8a2f26e06e508bf38d6f42c1a742892570/LeanPool/BlackbodyInterface
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.BlackbodyInterface.softening_exact`,
   `LeanPool.BlackbodyInterface.flux_exact`, `LeanPool.BlackbodyInterface.peak_exact`,

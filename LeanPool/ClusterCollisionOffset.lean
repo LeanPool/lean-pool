@@ -17,7 +17,7 @@ public import LeanPool.ClusterCollisionOffset.Regimes
 # Separation and drag from samples of a cluster collision model
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/5e7c8f8fb3def2a354ae9b0c6911cea089ecfe56/LeanPool/ClusterCollisionOffset
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.ClusterCollisionOffset.known_centroid_relations`,
   `LeanPool.ClusterCollisionOffset.offset_sign_regimes`,

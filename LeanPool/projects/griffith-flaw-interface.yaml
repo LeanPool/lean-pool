@@ -28,6 +28,7 @@ source:
   title: GriffithFlawInterface original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
+    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/7799e7d0ac7b5f2953d76ff168738583de280e30/LeanPool/GriffithFlawInterface
   revision: 7799e7d0ac7b5f2953d76ff168738583de280e30
   github_repo: malahydeal/lean-pool

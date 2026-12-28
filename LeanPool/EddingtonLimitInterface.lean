@@ -18,7 +18,7 @@ public import LeanPool.EddingtonLimitInterface.Regimes
 # Eddington limit interface: width softening and physical opacity readouts
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/2457d248c85f31d4e6cb6c2b6d4e6065c3420772/LeanPool/EddingtonLimitInterface
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.EddingtonLimitInterface.softening_exact`,
   `LeanPool.EddingtonLimitInterface.margin_ordering`,

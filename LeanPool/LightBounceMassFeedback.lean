@@ -16,7 +16,7 @@ public import LeanPool.LightBounceMassFeedback.Regimes
 # Light bounce and mass difference feedback: coupled channels evolve sigma to consensus
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/0546e6ed96666fada1dcd29412b5871f88ffb95d/LeanPool/LightBounceMassFeedback
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.LightBounceMassFeedback.channel_maps_and_inversion`,
   `LeanPool.LightBounceMassFeedback.mass_channel_readout`,

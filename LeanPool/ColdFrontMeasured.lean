@@ -17,7 +17,7 @@ public import LeanPool.ColdFrontMeasured.SignDecisiveness
 # Measured cold-front bounce: exact interval propagation, sign decisiveness, precision thresholds, attenuation identifiability, and joint falsification
 
 Source: doi:10.5281/zenodo.25661461, url:https://github.com/malahydeal/lean-pool/tree/8125ad7c3a6c54b75df1f287990298f81613b1e7
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.ColdFrontMeasured.zOf_image_exact`,
   `LeanPool.ColdFrontMeasured.bounce_image_exact`,

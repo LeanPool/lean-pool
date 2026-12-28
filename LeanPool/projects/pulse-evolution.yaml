@@ -25,6 +25,7 @@ source:
   title: PulseEvolution original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
+    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/95d173159c503720ff16eb9af0131a8153ac23d4/LeanPool/PulseEvolution
   github_repo: malahydeal/lean-pool
   commit: 95d173159c503720ff16eb9af0131a8153ac23d4

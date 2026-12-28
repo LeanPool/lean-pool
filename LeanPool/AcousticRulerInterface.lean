@@ -18,7 +18,7 @@ public import LeanPool.AcousticRulerInterface.Regimes
 # Acoustic ruler interface: physical angle bands and timed calibration
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/8d9171872083eb8d387c30809d501688cc1f3f8d/LeanPool/AcousticRulerInterface
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.AcousticRulerInterface.ruler_shift`,
   `LeanPool.AcousticRulerInterface.angle_ordering`,

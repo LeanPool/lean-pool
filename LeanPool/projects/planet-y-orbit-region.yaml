@@ -26,6 +26,7 @@ source:
   title: Original PlanetYOrbitRegion Lean formalization
   authors:
     - Joseph Bolle
+    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/3ca0bc71197db3ea28c19cc2b8948c62198d0025/LeanPool/PlanetYOrbitRegion
   github_repo: malahydeal/lean-pool
   commit: 3ca0bc71197db3ea28c19cc2b8948c62198d0025

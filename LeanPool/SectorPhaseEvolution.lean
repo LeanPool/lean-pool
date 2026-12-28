@@ -18,7 +18,7 @@ public import LeanPool.SectorPhaseEvolution.Stability
 # Finite-sector mean coupling, critical attainment, and the sharp variance band
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/e6c369ec20a1735ee9fb2e2dc121eda9293fa312/LeanPool/SectorPhaseEvolution
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.SectorPhaseEvolution.mean_evolve_preserved`,
   `LeanPool.SectorPhaseEvolution.explicit_sector_evolution`,

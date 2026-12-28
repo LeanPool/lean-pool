@@ -13,7 +13,7 @@ public import LeanPool.PreparedCoexistence.Submission
 # Prepared coexistence obstruction: no rational common tangent, strict minorant
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/08ac0ec874902b43e10cb289267a17eec32234e2/LeanPool/PreparedCoexistence
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.PreparedCoexistence.slope_difference_factorization`,
   `LeanPool.PreparedCoexistence.secant_slope_exact`,

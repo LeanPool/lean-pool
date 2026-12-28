@@ -17,7 +17,7 @@ public import LeanPool.BuoyancyDraftInterface.Regimes
 # Buoyancy draft for layered and linearly widening specimens
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/ba8c222dfc8c38cd323565927279d381cbc0761c
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.BuoyancyDraftInterface.buoyancy_profile_exact`,
   `LeanPool.BuoyancyDraftInterface.derived_draft_law`,

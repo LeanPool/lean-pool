@@ -16,7 +16,7 @@ public import LeanPool.DensitySigmaDesiTriad.Regimes
 # Density sigma DESI triad: three channels evolve to one width
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/2ba5f8043c468186f2a510a0bbbaa133176c528c/LeanPool/DensitySigmaDesiTriad
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.DensitySigmaDesiTriad.channel_readouts_and_inversion`,
   `LeanPool.DensitySigmaDesiTriad.beat_timing_readout`,

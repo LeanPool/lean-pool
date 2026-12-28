@@ -16,7 +16,7 @@ public import LeanPool.PulseEvolution.Falsification
 # Pulse evolution on a discrete harmonic chain: kick-drift iteration, recoil attainment, finite propagation, and modified-energy invariance
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/95d173159c503720ff16eb9af0131a8153ac23d4/LeanPool/PulseEvolution
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.PulseEvolution.momentum_evolve_preserved`,
   `LeanPool.PulseEvolution.rigid_exact_evolution`,

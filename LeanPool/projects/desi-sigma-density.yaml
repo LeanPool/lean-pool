@@ -22,6 +22,7 @@ source:
   title: Original DesiSigmaDensity Lean formalization
   authors:
   - Joseph Bolle
+  - Kai
   url: https://github.com/malahydeal/lean-pool/tree/d35062bedd16289789d765118d54aa8d2ed9de3b/LeanPool/DesiSigmaDensity
   github_repo: malahydeal/lean-pool
   commit: d35062bedd16289789d765118d54aa8d2ed9de3b
