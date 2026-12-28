@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A flexible polyhedron without self-intersections, all of whose dihedral angles change
+  description: A triangulated sphere in three-space with 26 vertices, 72 edges and 48 triangles,
+    embedded and homeomorphic to the sphere, flexes through embedded polyhedra while every one of
+    its dihedral angles changes; this answers a question of Sabitov.
+  authors:
+  - Google DeepMind
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52B10
+  - 52C25
+  - 51M20
+  arxiv:
+  - math.MG
+sources:
+- title: A flexible polyhedron without self-intersections in Euclidean 3-space, all of whose
+    dihedral angles change during a flex (V. Alexandrov, E. Volokitin)
+  relationship: formalizes
+  id: https://arxiv.org/abs/2406.14147
+  note: Version v2; Sib. Math. J. 65 (2024); CC BY 4.0.
+related_formalizations:
+- name: google-deepmind/formal-papers-2024
+  id: https://github.com/google-deepmind/formal-papers-2024
+  relationship: adapts
+  note: arxiv/2406.14147 at commit 386f845dce130a8604f86e8df99303918c544a9f, by Google DeepMind.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FlexibleDihedralAngles.thrm1_flexible_polyhedron_all_dihedrals_change
+  - declaration: FlexibleDihedralAngles.probl1_affirmative
+  - declaration: FlexibleDihedralAngles.thrm1_polyP
+  - declaration: FlexibleDihedralAngles.isSpatialFlex_steffenFlex
+  - declaration: FlexibleDihedralAngles.hasNoSelfIntersections_steffenFlex
+automation:
+  methods:
+  - method: other
+  notes: The formalization was generated autonomously by AI systems of Google DeepMind. The port to
+    Lean Pool was written with an AI system.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

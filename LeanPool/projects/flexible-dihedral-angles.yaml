@@ -1,0 +1,67 @@
+slug: flexible-dihedral-angles
+title: "A flexible polyhedron without self-intersections, all of whose dihedral angles change"
+summary: >-
+  A flexible polyhedron moves continuously while every face stays rigid. Answering a question of
+  Sabitov, Alexandrov and Volokitin construct a polyhedron in three-space with 26 vertices, 72
+  edges and 48 triangles, homeomorphic to the sphere, which flexes without self-intersections and
+  along whose flex none of the 72 dihedral angles stays constant. The project builds it from a
+  modified Steffen polyhedron, whose own flex is proved continuous, length-preserving and free of
+  self-intersections for small parameters.
+branch: geometry
+entry_module: LeanPool.FlexibleDihedralAngles
+authors:
+- Google DeepMind
+source:
+  title: "A flexible polyhedron without self-intersections in Euclidean 3-space, all of whose
+    dihedral angles change during a flex (V. Alexandrov, E. Volokitin)"
+  url: https://arxiv.org/abs/2406.14147
+  github_repo: google-deepmind/formal-papers-2024
+  commit: 386f845dce130a8604f86e8df99303918c544a9f
+  project_path: arxiv/2406.14147
+  notes: >-
+    The ten files of arxiv/2406.14147 are Google DeepMind's, copied with new module paths and the
+    namespace FlexibleDihedralAngles. They use Mathlib and Tau Ceti only. The paper is CC BY 4.0,
+    Sib. Math. J. 65 (2024).
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The README of google-deepmind/formal-papers says that its formalizations were generated
+  autonomously by AI systems.
+main_declarations:
+- FlexibleDihedralAngles.thrm1_flexible_polyhedron_all_dihedrals_change
+- FlexibleDihedralAngles.probl1_affirmative
+- FlexibleDihedralAngles.thrm1_polyP
+- FlexibleDihedralAngles.isSpatialFlex_steffenFlex
+- FlexibleDihedralAngles.hasNoSelfIntersections_steffenFlex
+main_results:
+- declaration: FlexibleDihedralAngles.thrm1_flexible_polyhedron_all_dihedrals_change
+  informal: >-
+    There is a triangulated sphere in three-space, embedded and homeomorphic to the round sphere,
+    with a flex through embedded polyhedra along which no dihedral angle stays constant.
+  source_ref: Alexandrov and Volokitin, arXiv:2406.14147, Theorem 1.
+- declaration: FlexibleDihedralAngles.probl1_affirmative
+  informal: >-
+    Sabitov's question has a positive answer: a closed flexible polyhedron without
+    self-intersections exists all of whose dihedral angles change during a flex.
+  source_ref: Alexandrov and Volokitin, arXiv:2406.14147, Problem 1.
+- declaration: FlexibleDihedralAngles.thrm1_polyP
+  informal: >-
+    The explicit polyhedron P has 26 vertices, 72 edges and 48 triangles, is embedded and
+    homeomorphic to the sphere, and flexes as in Theorem 1.
+  source_ref: Alexandrov and Volokitin, arXiv:2406.14147, Theorem 1 and its proof.
+- declaration: FlexibleDihedralAngles.isSpatialFlex_steffenFlex
+  informal: The modified Steffen polyhedron has a continuous flex that keeps every edge length.
+  source_ref: Alexandrov and Volokitin, arXiv:2406.14147, Section 2.
+- declaration: FlexibleDihedralAngles.hasNoSelfIntersections_steffenFlex
+  informal: For small parameters the flexed Steffen polyhedron has no self-intersections.
+  source_ref: Alexandrov and Volokitin, arXiv:2406.14147, Section 2.
+tags:
+- flexible-polyhedra
+- steffen-polyhedron
+- dihedral-angles
+- polyhedral-surfaces
+msc:
+- 52B10
+- 52C25
+- 51M20
