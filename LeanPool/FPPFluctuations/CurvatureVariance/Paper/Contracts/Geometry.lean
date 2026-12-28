@@ -70,7 +70,8 @@ def ChartStatement (m : ℕ) : Prop :=
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∃ r₀ : ℝ, 0 < r₀ ∧ ∃ C : ℝ, 0 ≤ C ∧
     ∃ (p₀ : EuclideanSpace ℝ (Fin m)) (q₀ : QuadraticForm ℝ (EuclideanSpace ℝ (Fin m))),
       q₀.PosDef ∧ ∀ h : EuclideanSpace ℝ (Fin m), ‖h‖ ≤ r₀ →
-        |μ.val (slopeVec ((ξ.ofLp.1)⁻¹ • ξ.ofLp.2 + h)) - μ.val (slopeVec ((ξ.ofLp.1)⁻¹ • ξ.ofLp.2)) -
+        |μ.val (slopeVec ((ξ.ofLp.1)⁻¹ • ξ.ofLp.2 + h)) -
+          μ.val (slopeVec ((ξ.ofLp.1)⁻¹ • ξ.ofLp.2)) -
           inner ℝ p₀ h - q₀ h| ≤ C * ‖h‖ ^ (2 + δ)
 
 /-- **Lemma `lem:chart` with explicit constants** (equation `eq:curvature`), at a unit direction
@@ -93,7 +94,8 @@ def ChartUniformStatement (m : ℕ) : Prop :=
     ∃ (p₀ : EuclideanSpace ℝ (Fin m)) (q₀ : QuadraticForm ℝ (EuclideanSpace ℝ (Fin m))),
       (∀ h, c * ζ.ofLp.1 ^ 3 * ‖h‖ ^ 2 ≤ q₀ h) ∧ (∀ h, q₀ h ≤ chartLam hi r M δ * ‖h‖ ^ 2) ∧
       ∀ h : EuclideanSpace ℝ (Fin m), ‖h‖ ≤ min 1 r / 4 →
-        |μ.val (slopeVec ((ζ.ofLp.1)⁻¹ • ζ.ofLp.2 + h)) - μ.val (slopeVec ((ζ.ofLp.1)⁻¹ • ζ.ofLp.2)) -
+        |μ.val (slopeVec ((ζ.ofLp.1)⁻¹ • ζ.ofLp.2 + h)) -
+          μ.val (slopeVec ((ζ.ofLp.1)⁻¹ • ζ.ofLp.2)) -
           inner ℝ p₀ h - q₀ h| ≤ (12 * M + 2 * chartLam hi r M δ) * ‖h‖ ^ (2 + δ)
 
 /-- **Equation `eq:rounding`**: for `x, x' ∈ ℝ^{d-1}` and `R ≥ 2√(d−1)` with `|x − x'| ≤ R`, there

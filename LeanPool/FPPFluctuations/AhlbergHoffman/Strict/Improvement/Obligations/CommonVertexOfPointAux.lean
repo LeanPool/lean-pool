@@ -144,8 +144,8 @@ theorem vertex_abCoord_le (g : RoadGeometry f) (n : ℕ+) (hn : latticeConstant 
     (hclose : ∀ i : Fin 2, |abCoord g ((1 / (n : ℝ)) • walkPoint p u - o) i| ≤ 2 * ((g.s : ℝ) /
     1000))
     (k : ℤ) (hk : k = ⌊u⌋ ∨ k = ⌊u⌋ + 1) (i : Fin 2) :
-    |abCoord g ((1 / (n : ℝ)) • toPlane (p.val.1 k) - o) i| ≤ 2 * ((g.s : ℝ) / 1000) + 4 / 3 * ((g.s :
-    ℝ) / 1000) := by
+    |abCoord g ((1 / (n : ℝ)) • toPlane (p.val.1 k) - o) i| ≤
+      2 * ((g.s : ℝ) / 1000) + 4 / 3 * ((g.s : ℝ) / 1000) := by
   have hr : 0 < (g.s : ℝ) / 1000 := by have := s_pos' g; positivity
   have hnpos : (0 : ℝ) < n := by exact_mod_cast n.pos
   have hK : latticeConstant g ≤ (n : ℝ) * ((g.s : ℝ) / 1000) := by
@@ -153,7 +153,8 @@ theorem vertex_abCoord_le (g : RoadGeometry f) (n : ℕ+) (hn : latticeConstant 
   have hv : p.val.1 k = p.val.1 ⌊u⌋ ∨ p.val.1 k = p.val.1 (⌊u⌋ + 1) := by
     rcases hk with rfl | rfl <;> simp
   have hnorm := vertex_norm_le g (p.property.1 ⌊u⌋) (walkPoint_mem_segment p u) hv
-  have hw : ‖g.frame ((1 / (n : ℝ)) • (toPlane (p.val.1 k) - walkPoint p u))‖ ≤ (g.s : ℝ) / 1000 := by
+  have hw :
+      ‖g.frame ((1 / (n : ℝ)) • (toPlane (p.val.1 k) - walkPoint p u))‖ ≤ (g.s : ℝ) / 1000 := by
     rw [map_smul, norm_smul, Real.norm_of_nonneg (by positivity)]
     calc 1 / (n : ℝ) * ‖g.frame (toPlane (p.val.1 k) - walkPoint p u)‖
         ≤ 1 / (n : ℝ) * ((n : ℝ) * ((g.s : ℝ) / 1000)) :=
@@ -239,7 +240,8 @@ theorem commonVertex_aux (g : RoadGeometry f) (n : ℕ+)
     1000)) :
     ∃ kA kB : ℤ, p'.val.1 kB = p.val.1 kA ∧ |p.val.2 kA - tA| ≤ 6 * ((g.s : ℝ) / 1000) ∧
       |p'.val.2 kB - tB| ≤ 6 * ((g.s : ℝ) / 1000) := by
-  have hseg' : walkPoint p u ∈ segment ℝ (toPlane (p'.val.1 ⌊u'⌋)) (toPlane (p'.val.1 (⌊u'⌋ + 1))) := by
+  have hseg' :
+      walkPoint p u ∈ segment ℝ (toPlane (p'.val.1 ⌊u'⌋)) (toPlane (p'.val.1 (⌊u'⌋ + 1))) := by
     rw [hu]
     exact walkPoint_mem_segment p' u'
   have hclose' : ∀ i : Fin 2, |abCoord g ((1 / (n : ℝ)) • walkPoint p' u' - o) i| ≤
@@ -248,8 +250,8 @@ theorem commonVertex_aux (g : RoadGeometry f) (n : ℕ+)
     exact hclose
   have hA := fun k hk => clock_bound_A g n hn p zA tA o hoA hp u hclose k hk
   have hB := fun k hk => clock_bound_B g n hn p' zB tB o hoB hp' u' hclose' k hk
-  rcases exists_common_vertex (p.property.1 ⌊u⌋) (p'.property.1 ⌊u'⌋) (walkPoint_mem_segment p u) hseg' with h | h
-  | h | h
+  rcases exists_common_vertex (p.property.1 ⌊u⌋) (p'.property.1 ⌊u'⌋)
+    (walkPoint_mem_segment p u) hseg' with h | h | h | h
   · exact ⟨⌊u⌋, ⌊u'⌋, h.symm, hA _ (Or.inl rfl), hB _ (Or.inl rfl)⟩
   · exact ⟨⌊u⌋, ⌊u'⌋ + 1, h.symm, hA _ (Or.inl rfl), hB _ (Or.inr rfl)⟩
   · exact ⟨⌊u⌋ + 1, ⌊u'⌋, h.symm, hA _ (Or.inr rfl), hB _ (Or.inl rfl)⟩

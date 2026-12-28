@@ -396,6 +396,106 @@ private theorem properties_of_regular_pieces {μ : PlaneNorm} {f : FlatFace μ}
     have h4 := firstIdx_min (hex (i + 1) hi.le) (by omega : a'' ≤ rf) h3
     omega
 
+private theorem coordinate_variation_le {μ : PlaneNorm} {f : FlatFace μ}
+    {g : RoadGeometry f} {n : ℕ+} {z : ℤ × ℤ} (γ : grid.Walk 0 z) {rf : ℕ}
+    {ι : ℕ → ℕ} {Bf : Finset ℕ} {incr : ℕ → Plane} {y : ℕ → ℝ} {C ε η Nn : ℝ}
+    (hy : ∀ t, y t = xi g n γ (ι t) 1 + (g.s : ℝ) * xi g n γ (ι t) 0)
+    (I_incr : ∀ a, a ≤ rf → ∀ j : Fin 2, abCoord g (incr a) j =
+      xi g n γ (ι (a + 1)) j - xi g n γ (ι a) j)
+    (hC0 : 0 ≤ C) (hCb : ∀ x : Plane, |uyCoord g x 1| ≤ C * μ.val x)
+    (hη : 0 < η) (hσpos : 0 < rowSpacing g) (hNn0 : 0 ≤ Nn)
+    (hBsub : Bf ⊆ Finset.range (rf + 1)) (hBsum : ∑ a ∈ Bf, μ.val (incr a) ≤ ε * Nn)
+    (htot : ∑ a ∈ Finset.range (rf + 1), μ.val (incr a) ≤ 2 * Nn)
+    (hgood : ∀ a, a ≤ rf → a ∉ Bf →
+      |uyCoord g (incr a) 1| ≤ (1 / 2) * η * rowSpacing g * μ.val (incr a)) :
+    ∑ a ∈ Finset.range (rf + 1), |y (a + 1) - y a| ≤
+      C * |ε| * Nn + η * rowSpacing g * Nn := by
+  have huy : ∀ a, a ≤ rf → y (a + 1) - y a = uyCoord g (incr a) 1 := by
+    intro a ha
+    have e : uyCoord g (incr a) 1 = abCoord g (incr a) 1 + (g.s : ℝ) * abCoord g (incr a) 0 := by
+      simp [uyCoord]
+    rw [e, I_incr a ha 0, I_incr a ha 1, hy, hy]
+    ring
+  have hBsub' : ∀ a ∈ Bf, a ≤ rf :=
+    fun a ha => Nat.le_of_lt_succ (Finset.mem_range.mp (hBsub ha))
+  refine fine_row_variation (fun a => |y (a + 1) - y a|) (fun a => μ.val (incr a))
+    hC0 hη hσpos (fun _ => apply_nonneg _ _) hBsub
+    (hBsum.trans (mul_le_mul_of_nonneg_right (le_abs_self _) hNn0)) htot ?_ ?_
+  · intro a ha
+    rw [huy a (hBsub' a ha)]
+    exact hCb _
+  · intro a ha haB
+    have har : a ≤ rf := Nat.le_of_lt_succ (Finset.mem_range.mp ha)
+    rw [huy a har]
+    exact hgood a har haB
+
+private theorem card_meeting_short_intervals {μ : PlaneNorm} {f : FlatFace μ}
+    {g : RoadGeometry f} {n : ℕ+} {z : ℤ × ℤ} (γ : grid.Walk 0 z) {m : ℕ}
+    (lower upper fine : ℕ → ℕ) (intervals : Finset ℕ) {diameter gap : ℝ}
+    (horder : ∀ j, j < m → lower j ≤ upper j)
+    (hnext : ∀ j, j + 1 < m → upper j ≤ lower (j + 1))
+    (hfine : ∀ a, fine a ≤ fine (a + 1))
+    (hdiam : ∀ a ∈ intervals, ∀ k k', fine a ≤ k → k ≤ fine (a + 1) →
+      fine a ≤ k' → k' ≤ fine (a + 1) → ‖xi g n γ k - xi g n γ k'‖ ≤ diameter)
+    (hgap : ∀ j, j < m → gap ≤ ‖xi g n γ (upper j) - xi g n γ (lower j)‖)
+    (hsmall : diameter < gap) :
+    ((Finset.range m).filter fun j => ∃ a ∈ intervals, fine a ≤ upper j ∧
+      lower j ≤ fine (a + 1)).card ≤ 2 * intervals.card := by
+  refine intervalsMeetFew m lower upper horder hnext intervals fine (fun a => fine (a + 1))
+    (fun a _ => hfine a) ?_
+  intro a ha j hj hjn
+  have hj' := horder j hj
+  have hd := hdiam a ha (upper j) (lower j) (hjn.1.trans hj') hjn.2 hjn.1 (hj'.trans hjn.2)
+  exact (hgap j hj).not_gt (hd.trans_lt hsmall)
+
+private theorem card_failed_terminal_faces {μ : PlaneNorm} {f : FlatFace μ}
+    {g : RoadGeometry f} {n : ℕ+} {z : ℤ × ℤ} (γ : grid.Walk 0 z)
+    {m' rf Hw : ℕ} {t ea ι : ℕ → ℕ} {Bf Fl : Finset ℕ} {diameter κ : ℝ}
+    (hFl : Fl = (Finset.range (m' + 1)).filter
+      (fun j => markFace g n (Hw : ℝ) γ (t j) ≠ some Face.plusXi₁))
+    (heat : ∀ j, j ≤ m' → ea j ≤ t j) (hord : ∀ j, j < m' → t j < ea (j + 1))
+    (I_mono : ∀ a, ι a ≤ ι (a + 1))
+    (I_diam : ∀ a ∈ Bf, ∀ k k', ι a ≤ k → k ≤ ι (a + 1) →
+      ι a ≤ k' → k' ≤ ι (a + 1) → ‖xi g n γ k - xi g n γ k'‖ ≤ diameter)
+    (hsmall : diameter < (Hw : ℝ))
+    (hFaceDist : ∀ j, j ≤ m' → (Hw : ℝ) ≤ ‖xi g n γ (t j) - xi g n γ (ea j)‖)
+    (hgood_xi : ∀ a, a ≤ rf → a ∉ Bf →
+      0 ≤ xi g n γ (ι (a + 1)) 0 - xi g n γ (ι a) 0 ∧
+      |xi g n γ (ι (a + 1)) 1 - xi g n γ (ι a) 1| ≤
+        κ * (xi g n γ (ι (a + 1)) 0 - xi g n γ (ι a) 0))
+    (htL : ∀ j, j ≤ m' → t j ≤ γ.length)
+    (I_HA : ∀ e m, e ≤ m → m ≤ γ.length →
+      (∀ a, a ≤ rf → e ≤ ι (a + 1) → ι a ≤ m →
+        0 ≤ xi g n γ (ι (a + 1)) 0 - xi g n γ (ι a) 0 ∧
+        |xi g n γ (ι (a + 1)) 1 - xi g n γ (ι a) 1| ≤
+          κ * (xi g n γ (ι (a + 1)) 0 - xi g n γ (ι a) 0)) →
+      (Hw : ℝ) ≤ ‖xi g n γ m - xi g n γ e‖ →
+      xi g n γ m 0 - xi g n γ e 0 = ‖xi g n γ m - xi g n γ e‖)
+    (hea : ∀ j, j ≤ m' → terminalArcStart g n (Hw : ℝ) γ (t j) = some (ea j)) :
+    Fl.card ≤ 2 * Bf.card := by
+  have hmeet := card_meeting_short_intervals (g := g) (n := n) (m := m' + 1) γ ea t ι Bf
+    (fun j hj => heat j (by omega)) (fun j hj => (hord j (by omega)).le)
+    I_mono I_diam (fun j hj => hFaceDist j (by omega)) hsmall
+  refine le_trans (Finset.card_le_card ?_) hmeet
+  intro j hj
+  rw [hFl, Finset.mem_filter] at hj
+  obtain ⟨hjr, hjne⟩ := hj
+  have hjm : j ≤ m' := by
+    have := Finset.mem_range.1 hjr
+    omega
+  refine Finset.mem_filter.2 ⟨hjr, ?_⟩
+  by_contra hcon
+  apply hjne
+  have hgood : ∀ a, a ≤ rf → ea j ≤ ι (a + 1) → ι a ≤ t j →
+      0 ≤ xi g n γ (ι (a + 1)) 0 - xi g n γ (ι a) 0 ∧
+      |xi g n γ (ι (a + 1)) 1 - xi g n γ (ι a) 1| ≤
+        κ * (xi g n γ (ι (a + 1)) 0 - xi g n γ (ι a) 0) := by
+    intro a ha h1 h2
+    exact hgood_xi a ha fun hB => hcon ⟨a, hB, h2, h1⟩
+  have hmax : (Hw : ℝ) ≤ ‖xi g n γ (t j) - xi g n γ (ea j)‖ := hFaceDist j hjm
+  have hlt := I_HA (ea j) (t j) (heat j hjm) (htL j hjm) hgood hmax
+  exact markFace_eq_plus γ (hea j hjm) (by rw [hlt]; exact hmax)
+
 theorem extraction_irregular_core (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGeometry f) (K Hw : ℕ)
 (ϱ η : ℝ)
     (hϱ : 0 < ϱ) (hη : 0 < η) (hH : 12 * ϱ < (Hw : ℝ)) (hK : 20 * Hw < K)
@@ -426,7 +526,8 @@ theorem extraction_irregular_core (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGe
           (∀ i, incr i = (1 / (n : ℝ)) • (toPlane (if i < rf then γ.support.getD (mf (i + 1)) 0 else
           z) -
         toPlane (γ.support.getD (mf i) 0))) →
-          (Bf ⊆ Finset.range (rf + 1) ∧ (Bf.card : ℝ) ≤ ε₁ n * Nn ∧ ∑ i ∈ Bf, μ.val (incr i) ≤ ε₁ n *
+          (Bf ⊆ Finset.range (rf + 1) ∧ (Bf.card : ℝ) ≤ ε₁ n * Nn ∧
+          ∑ i ∈ Bf, μ.val (incr i) ≤ ε₁ n *
           Nn ∧
         ∑ i ∈ Finset.range (rf + 1), μ.val (incr i) ≤ 2 * Nn ∧ 0 ≤ κ ∧ κ ≤ 1 / 2 ∧
         ∀ i, i ≤ rf → i ∉ Bf → 0 ≤ abCoord g (incr i) 0 ∧ |abCoord g (incr i) 1| ≤ κ * abCoord g
@@ -532,26 +633,10 @@ theorem extraction_irregular_core (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGe
     simp
   obtain ⟨kf, hk0, hkb, -, -, hkcard, hkvar⟩ :=
     row_tracking (rowSpacing g) (bandWidth g) hσpos h10 (rf + 1) y hy0
-  have huy : ∀ a, a ≤ rf → y (a + 1) - y a = uyCoord g (incr a) 1 := by
-    intro a ha
-    have e : uyCoord g (incr a) 1 = abCoord g (incr a) 1 + (g.s : ℝ) * abCoord g (incr a) 0 := by
-      simp [uyCoord]
-    rw [e, I_incr a ha 0, I_incr a ha 1, hy, hy]
-    ring
   have hBsub' : ∀ a ∈ Bf, a ≤ rf :=
     fun a ha => Nat.le_of_lt_succ (Finset.mem_range.mp (hBsub ha))
-  have hV : ∑ a ∈ Finset.range (rf + 1), |y (a + 1) - y a| ≤
-      C * |ε₁ n| * Nn + η * rowSpacing g * Nn := by
-    refine fine_row_variation (fun a => |y (a + 1) - y a|) (fun a => μ.val (incr a))
-      hC0 hη hσpos (fun _ => apply_nonneg _ _) hBsub
-      (hBsum.trans (mul_le_mul_of_nonneg_right (le_abs_self _) hNn0)) htot ?_ ?_
-    · intro a ha
-      rw [huy a (hBsub' a ha)]
-      exact hCb _
-    · intro a ha haB
-      have har : a ≤ rf := Nat.le_of_lt_succ (Finset.mem_range.mp ha)
-      rw [huy a har]
-      exact (hgoodf a har haB).2.2
+  have hV := coordinate_variation_le γ hy I_incr hC0 hCb hη hσpos hNn0 hBsub hBsum htot
+    (fun a ha haB => (hgoodf a ha haB).2.2)
   -- the sets of bad intervals and row changes
   obtain ⟨Chg, hChg⟩ : ∃ Chg : Finset ℕ,
       Chg = (Finset.range (rf + 1)).filter (fun a => kf (a + 1) ≠ kf a) := ⟨_, rfl⟩
@@ -579,56 +664,16 @@ theorem extraction_irregular_core (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGe
     rw [I_incr a ha 0] at g0 g1
     rw [I_incr a ha 1] at g1
     exact ⟨g0, g1⟩
-  -- the pieces meeting a row change or a bad fine interval
-  have hmeet1 : ((Finset.range m').filter fun i => ∃ a ∈ T, ι a ≤ c (i + 1) ∧ c i ≤ ι (a + 1)).card
-  ≤
-      2 * T.card := by
-    refine intervalsMeetFew m' c (fun i => c (i + 1)) (fun j hj => hc_mono j hj)
-      (fun j _ => le_rfl) T ι (fun a => ι (a + 1)) (fun a _ => I_mono a) ?_
-    intro a ha j hj hjn
-    have hdiam := I_diam a (hTsub a ha) (c (j + 1)) (c j) (hjn.1.trans (hc_mono j hj)) hjn.2 hjn.1
-      ((hc_mono j hj).trans hjn.2)
-    have hKr : 20 * (Hw : ℝ) < K := by exact_mod_cast hK
-    have h3 : (K : ℝ) / 2 ≤ ‖xi g n γ (c (j + 1)) - xi g n γ (c j)‖ := (hdist j hj).1
-    linarith
-  -- the failed terminal tests
-  have hmeet2 : ((Finset.range (m' + 1)).filter fun j => ∃ a ∈ Bf, ι a ≤ t j ∧ ea j ≤ ι (a +
-  1)).card ≤
-      2 * Bf.card := by
-    refine intervalsMeetFew (m' + 1) ea t
-      (fun j hj => (hcut j (by omega)).1.trans (hct j (by omega)))
-      (fun j hj => (hord j (by omega)).le) Bf ι (fun a => ι (a + 1)) (fun a _ => I_mono a) ?_
-    intro a ha j hj hjn
-    have hjm : j ≤ m' := by omega
-    have heat : ea j ≤ t j := (hcut j hjm).1.trans (hct j hjm)
-    have hdiam := I_diam a (hBsub' a ha) (t j) (ea j) (hjn.1.trans heat) hjn.2 hjn.1 (heat.trans
-    hjn.2)
-    have h3 : (Hw : ℝ) ≤ ‖xi g n γ (t j) - xi g n γ (ea j)‖ := hFaceDist j hjm
-    linarith
-  have hFlsub : Fl ⊆ Finset.range (m' + 1) := by
-    rw [hFl]
-    exact Finset.filter_subset _ _
-  have hFlcard : Fl.card ≤ 2 * Bf.card := by
-    refine le_trans (Finset.card_le_card ?_) hmeet2
-    intro j hj
-    rw [hFl, Finset.mem_filter] at hj
-    obtain ⟨hjr, hjne⟩ := hj
-    have hjm : j ≤ m' := by
-      have := Finset.mem_range.1 hjr
-      omega
-    refine Finset.mem_filter.2 ⟨hjr, ?_⟩
-    by_contra hcon
-    apply hjne
-    have heat : ea j ≤ t j := (hcut j hjm).1.trans (hct j hjm)
-    have hgood : ∀ a, a ≤ rf → ea j ≤ ι (a + 1) → ι a ≤ t j →
-        0 ≤ xi g n γ (ι (a + 1)) 0 - xi g n γ (ι a) 0 ∧
-        |xi g n γ (ι (a + 1)) 1 - xi g n γ (ι a) 1| ≤
-          κ * (xi g n γ (ι (a + 1)) 0 - xi g n γ (ι a) 0) := by
-      intro a ha h1 h2
-      exact hgood_xi a ha fun hB => hcon ⟨a, hB, h2, h1⟩
-    have hmax : (Hw : ℝ) ≤ ‖xi g n γ (t j) - xi g n γ (ea j)‖ := hFaceDist j hjm
-    have hlt := I_HA (ea j) (t j) heat (htL j hjm) hgood hmax
-    exact markFace_eq_plus γ (hea j hjm) (by rw [hlt]; exact hmax)
+  have hdiam_lt : 2 * (ϱ + δ) < (Hw : ℝ) := by linarith only [hδ1, hHpos]
+  have hKr : 20 * (Hw : ℝ) < K := by exact_mod_cast hK
+  have hcoarse_gap : 2 * (ϱ + δ) < (K : ℝ) / 2 := by
+    linarith only [hdiam_lt, hKr, hHpos]
+  have hmeet1 := card_meeting_short_intervals (g := g) (n := n) γ c (fun j => c (j + 1)) ι T
+    hc_mono (fun _ _ => le_rfl) I_mono (fun a ha => I_diam a (hTsub a ha))
+    (fun j hj => (hdist j hj).1) hcoarse_gap
+  have hFlcard := card_failed_terminal_faces γ hFl (fun j hj => (hcut j hj).1.trans (hct j hj))
+    hord I_mono (fun a ha => I_diam a (hBsub' a ha)) hdiam_lt
+    (fun j hj => hFaceDist j hj) hgood_xi htL I_HA hea
   -- the count of the irregular pieces
   have hIrr := irrSet_card_le m' c ι T Fl hmeet1
   have hTcard : T.card ≤ Chg.card + Bf.card := by

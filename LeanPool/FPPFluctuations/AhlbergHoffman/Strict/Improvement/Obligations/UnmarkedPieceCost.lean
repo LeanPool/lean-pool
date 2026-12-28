@@ -55,8 +55,9 @@ theorem unmarkedPieceCost (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGeometry f
     ω) γ' (UnmarkedPieceCostAux.darts_mem_of_support g n CK z₀ γ' hw)
   have hxy : ¬ restrictedPassage ω (windowEdges g n CK z₀) (γ.support.getD i s₀) (γ.support.getD j
     s₀) <
-      ENNReal.ofReal (μ.val (toPlane (γ.support.getD j s₀) - toPlane (γ.support.getD i s₀)) - (n : ℝ)
-        ^ (9 / 10 : ℝ)) :=
+      ENNReal.ofReal
+        (μ.val (toPlane (γ.support.getD j s₀) - toPlane (γ.support.getD i s₀)) -
+          (n : ℝ) ^ (9 / 10 : ℝ)) :=
     fun h => hun ⟨_, _, hwin i le_rfl hij, hwin j hij le_rfl, h⟩
   have h1 := le_trans (not_lt.1 hxy) hrest
   rw [ENNReal.ofReal_le_iff_le_toReal ENNReal.coe_ne_top, ENNReal.coe_toReal,

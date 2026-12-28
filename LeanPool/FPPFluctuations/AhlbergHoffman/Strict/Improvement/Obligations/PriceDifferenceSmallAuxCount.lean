@@ -83,7 +83,8 @@ the path uses.
 theorem card_high_le {V : Finset (ℤ × ℤ)} {x y : ℤ × ℤ} (γ : grid.Walk x y) (hγ : γ.IsPath)
     (hV : ∀ v ∈ γ.support, v ∈ V) (ω : Config) (bHi : ℝ≥0) :
     (γ.darts.filter fun d => bHi < ω ⟨d.edge, d.edge_mem⟩).length ≤
-      (Finset.univ.filter (fun i : {e // e ∈ edgeFinset V} => bHi < ω i.val ∧ i.val.val ∈ γ.edges)).card
+      (Finset.univ.filter
+        (fun i : {e // e ∈ edgeFinset V} => bHi < ω i.val ∧ i.val.val ∈ γ.edges)).card
         := by
   classical
   set Lh := γ.darts.filter (fun d => bHi < ω ⟨d.edge, d.edge_mem⟩) with hLh
@@ -97,7 +98,8 @@ theorem card_high_le {V : Finset (ℤ × ℤ)} {x y : ℤ × ℤ} (γ : grid.Wal
     rw [List.toFinset_card_of_nodup hnd, List.length_map]
   rw [hlen]
   refine (Finset.card_le_card ?_).trans (Finset.card_image_le
-    (s := Finset.univ.filter (fun i : {e // e ∈ edgeFinset V} => bHi < ω i.val ∧ i.val.val ∈ γ.edges))
+    (s := Finset.univ.filter
+      (fun i : {e // e ∈ edgeFinset V} => bHi < ω i.val ∧ i.val.val ∈ γ.edges))
     (f := fun i : {e // e ∈ edgeFinset V} => i.val.val))
   intro q hq
   obtain ⟨d, hd, rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp hq)

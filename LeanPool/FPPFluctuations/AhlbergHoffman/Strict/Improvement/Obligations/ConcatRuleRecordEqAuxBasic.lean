@@ -163,7 +163,7 @@ theorem roadRecord_eq_of_shift (p q : ParametrizedWalk) (a b : ℝ) (hab : a ≤
     rw [hfl, hce]; ring
   rw [hW1, hW2, hlen]
   congr 1
-  apply List.filterMap_congr
+  apply List.filterMap_congr rfl
   intro k hk
   have hk0 : 0 ≤ k := by
     simp only [List.bind_eq_flatMap, List.mem_flatMap] at hk

@@ -93,7 +93,8 @@ private theorem corScalarError_split {f : ℝ → ℝ} {a s L : ℝ} (hs : 0 < s
       mul_le_of_le_one_left (abs_nonneg d) hq.2]
   rcases le_total t.val (1 / 2) with h | h
   · let u : Icc (0 : ℝ) 1 := ⟨2 * t.val, by constructor <;> linarith only [ht.1, h]⟩
-    refine combine _ _ u.val u.property ((corScalarDev_le_error hs' hL hf u).trans (le_max_left _ _)) ?_
+    refine combine _ _ u.val u.property
+      ((corScalarDev_le_error hs' hL hf u).trans (le_max_left _ _)) ?_
     change (f (a + t.val * s) - corScalarChord f a s t.val) / s =
       (f (a + (2 * t.val) * (s / 2)) - corScalarChord f a (s / 2) (2 * t.val)) /
         (s / 2) / 2 + (2 * t.val) * d

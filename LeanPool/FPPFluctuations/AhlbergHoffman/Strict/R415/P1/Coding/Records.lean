@@ -182,7 +182,7 @@ theorem measurable_roadRecord (a b : ℝ) (hab : a ≤ b) :
   dsimp only [roadRecord, lastParameter, Function.comp_apply, id_eq]
   congr 1
   simp only [List.bind_eq_flatMap, List.pure_def, ← List.map_eq_flatMap, List.filterMap_map]
-  apply List.filterMap_congr
+  apply List.filterMap_congr rfl
   intro k hk
   dsimp only [Function.comp_apply, occurrenceOption, occurrenceEntry, occurrenceLeft,
     occurrenceRight, occurrenceIndex, segmentClock]

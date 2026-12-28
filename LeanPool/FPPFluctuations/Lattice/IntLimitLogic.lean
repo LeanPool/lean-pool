@@ -109,7 +109,8 @@ theorem int_zero_projection_locally_finite {Ω : Type*} [MeasurableSpace Ω]
     exact mem_iUnion.mpr ⟨⟨(a, b), ha.trans hb, hmiss⟩, ha, hb⟩
   have hfinite (j : J) : ∀ᵐ ω ∂P, (Z ω ∩ K j).Finite :=
     int_ae_finite_of_positive_interval_miss P Z hmeas
-      (fun _ _ _ _ => int_interval_hit_inter_eq_mul_of_le P Z hnoatom hind) j.property.1 j.property.2
+      (fun _ _ _ _ => int_interval_hit_inter_eq_mul_of_le P Z hnoatom hind)
+      j.property.1 j.property.2
   filter_upwards [ae_all_iff.2 hfinite] with ω hω
   intro I hI
   obtain ⟨s, hs⟩ := hI.elim_finite_subcover U (fun _ => isOpen_Ioo) (fun x _ => hcover x)

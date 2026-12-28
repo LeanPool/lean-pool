@@ -61,7 +61,8 @@ theorem isOs_sum_of_one_le {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   have hθm : Measurable (fun i : T => θ i.val) := measurable_of_countable _
   have hθi : Integrable (fun i : T => θ i.val) (Measure.count : Measure T) :=
     Integrable.of_finite
-  have key := h P (Measure.count : Measure T) (fun i : T => θ i.val) (fun i => hθ i.val i.property) hθm hθi Y
+  have key := h P (Measure.count : Measure T) (fun i : T => θ i.val)
+    (fun i => hθ i.val i.property) hθm hθi Y
     hun (fun i ω => le_max_right _ _) hYos
   have e1 : ∫ i : T, θ i.val ∂(Measure.count : Measure T) = ∑ i ∈ T, θ i := by
     rw [integral_fintype hθi]

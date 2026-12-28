@@ -71,7 +71,8 @@ theorem measurePreserving_shiftInput {P : Measure Config} [IsProbabilityMeasure 
 
 /-- The walk point at occurrence coordinate `i + 1/2` is the midpoint of the `i`-th edge. -/
 theorem walkPoint_intCast_add_half (p : ParametrizedWalk) (i : ℤ) :
-    walkPoint p ((i : ℝ) + 1 / 2) = midpoint ℝ (toPlane (p.val.1 i)) (toPlane (p.val.1 (i + 1))) := by
+    walkPoint p ((i : ℝ) + 1 / 2) =
+      midpoint ℝ (toPlane (p.val.1 i)) (toPlane (p.val.1 (i + 1))) := by
   have hfl : ⌊(i : ℝ) + 1 / 2⌋ = i := by
     rw [Int.floor_eq_iff]
     constructor <;> norm_num

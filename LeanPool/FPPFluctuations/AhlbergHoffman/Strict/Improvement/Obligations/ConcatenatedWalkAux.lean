@@ -100,7 +100,9 @@ theorem clock_on_interval
     (m : ℤ) (x : ℝ) (hx : (blockStart l m : ℝ) ≤ x ∧ x ≤ (blockStart l (m + 1) : ℝ)) :
     clock l θ x = θ m (x - (blockStart l m : ℝ)) := by
   by_cases he : x = (blockStart l (m + 1) : ℝ)
-  · rw [he, clock, Int.floor_intCast, blockIndex_start, sub_self, ← hj, blockStart_add_one]
+  · rw [he, clock, Int.floor_intCast, blockIndex_start]
+    change θ (m + 1) ((blockStart l (m + 1) : ℝ) - (blockStart l (m + 1) : ℝ)) = _
+    rw [sub_self, ← hj, blockStart_add_one]
     congr 1
     push_cast
     ring

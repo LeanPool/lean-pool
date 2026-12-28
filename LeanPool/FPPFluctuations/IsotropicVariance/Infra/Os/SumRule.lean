@@ -41,13 +41,15 @@ theorem isOs_sum_of_one_le {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   have : MeasurableSingletonClass T := ⟨fun _ => MeasurableSpace.measurableSet_top⟩
   -- measurable versions, nonnegative at every point
   let Y : T → Ω → ℝ := fun i ω => max ((hX i i.property).1.mk (X i) ω) 0
-  have hYm : ∀ i, Measurable (Y i) := fun i => (hX i i.property).1.measurable_mk.max measurable_const
+  have hYm : ∀ i, Measurable (Y i) :=
+    fun i => (hX i i.property).1.measurable_mk.max measurable_const
   have hXY : ∀ i : T, X i =ᵐ[P] Y i := fun i => by
     filter_upwards [(hX i i.property).1.ae_eq_mk, hX0 i i.property] with ω h1 h2
     change X i ω = max ((hX i i.property).1.mk (X i) ω) 0
     rw [← h1]
     exact (max_eq_left h2).symm
-  have hsum := (isOs_integral_of_one_le P Measure.count hs (fun i : T => θ i) (fun i => hθ i i.property)
+  have hsum := (isOs_integral_of_one_le P Measure.count hs
+    (fun i : T => θ i) (fun i => hθ i i.property)
     .of_discrete Integrable.of_finite Y (measurable_from_prod_countable_right hYm)
     (fun _ _ => le_max_right _ _) fun i => (hX i i.property).congr (hXY i)).2
   simp only [integral_count] at hsum

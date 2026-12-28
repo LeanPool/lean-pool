@@ -183,7 +183,8 @@ theorem cor_main_le_two_of_contract (J W : ℝ → ℝ≥0∞) (h₀ : ℝ)
   have hbound (h : ℝ) (hh : h₀ ≤ h) : J h ≤ Q * W h :=
     (hratio h hh Q).mp ((le_iSup (fun u : Ici h₀ => J u / W u) ⟨h, hh⟩).trans le_sup_right)
   have hself : Q ≤ 1 + Q / 2 :=
-    sup_le le_self_add (iSup_le fun h => (hratio h h.property _).mpr (hstep Q hQone hbound h h.property))
+    sup_le le_self_add
+      (iSup_le fun h => (hratio h h.property _).mpr (hstep Q hQone hbound h h.property))
   have hr := (ENNReal.toReal_le_toReal hQfin
     (ENNReal.add_ne_top.mpr ⟨by norm_num, ENNReal.div_ne_top hQfin (by norm_num)⟩)).mpr hself
   rw [ENNReal.toReal_add (by norm_num) (ENNReal.div_ne_top hQfin (by norm_num)),

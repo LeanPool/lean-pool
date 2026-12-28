@@ -73,7 +73,8 @@ private lemma lintegral_mul_eq_of_setLIntegral_eq (hold : MeasurePreserving old 
     have e' : ∀ ω, (⨆ n, f n (old ω)) * G ω = ⨆ n, f n (old ω) * G ω := fun ω => by
       rw [ENNReal.iSup_mul]
     simp only [e, e']
-    rw [lintegral_iSup (f := fun n x => f n x * ψ x) (fun n => ((hf n).mono A.property le_rfl).mul hψm)
+    rw [lintegral_iSup (f := fun n x => f n x * ψ x)
+        (fun n => ((hf n).mono A.property le_rfl).mul hψm)
         (fun m n hmn x => mul_le_mul' (hmono hmn x) le_rfl),
       lintegral_iSup' (f := fun n ω => f n (old ω) * G ω) (fun n => hcomp (hf n))
         (Eventually.of_forall fun ω m n hmn => mul_le_mul' (hmono hmn _) le_rfl)]

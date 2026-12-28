@@ -41,12 +41,16 @@ theorem fractionalOccurrenceCost_eq_sub (ω : Config) (p : ParametrizedWalk) {a 
 :
     fractionalOccurrenceCost ω p a b =
       Roads.interpolateSequence
-          (Roads.integerPrimitive fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) b -
+          (Roads.integerPrimitive fun k =>
+            (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) b -
         Roads.interpolateSequence
-          (Roads.integerPrimitive fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) a := by
+          (Roads.integerPrimitive fun k =>
+            (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) a := by
   have he (k : ℤ) :
-      Roads.integerPrimitive (fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) (k + 1) -
-        Roads.integerPrimitive (fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) k =
+      Roads.integerPrimitive
+          (fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) (k + 1) -
+        Roads.integerPrimitive
+          (fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) k =
         (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ) := by
     rw [Roads.integerPrimitive_add_one]
     ring

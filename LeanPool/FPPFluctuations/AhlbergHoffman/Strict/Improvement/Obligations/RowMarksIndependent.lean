@@ -58,7 +58,8 @@ theorem row_marks_independent.{v} (l σ d₀ d : ℝ) (hl : 0 ≤ l) (hσ : 0 < 
     ∃ col : ℤ × ℤ → Fin (2 * M),
       ∀ r : Fin (2 * M),
         iIndepSet (fun p : {p : ℤ × ℤ // col p = r} =>
-          {ω | t < |(∑ i ∈ Finset.Ico (p.val.1 * (b : ℤ)) (p.val.1 * (b : ℤ) + (b : ℤ)), W i p.val.2 ω) /
+          {ω | t < |(∑ i ∈ Finset.Ico (p.val.1 * (b : ℤ)) (p.val.1 * (b : ℤ) + (b : ℤ)),
+              W i p.val.2 ω) /
             (b : ℝ) - mbar|}) P := by
   classical
   have hMpos : 0 < M := by
@@ -77,7 +78,8 @@ theorem row_marks_independent.{v} (l σ d₀ d : ℝ) (hl : 0 ≤ l) (hσ : 0 < 
   rw [iIndepSet_iff_iIndep]
   refine iIndep_of_iIndep_of_le hgroup fun p => MeasurableSpace.generateFrom_le ?_
   rintro _ rfl
-  refine RowMarksIndependentAux.measurableSet_mark (m := ⨆ j ∈ S p, m j) (W · p.val.2) _ _ _ mbar t ?_
+  refine RowMarksIndependentAux.measurableSet_mark (m := ⨆ j ∈ S p, m j) (W · p.val.2) _ _ _ mbar t
+    ?_
   intro i hi
   refine (hW i p.val.2).mono (iSup₂_mono' fun j hj => ⟨j, ?_, le_rfl⟩) le_rfl
   exact mem_iUnion₂.2 ⟨i, hi, hj⟩

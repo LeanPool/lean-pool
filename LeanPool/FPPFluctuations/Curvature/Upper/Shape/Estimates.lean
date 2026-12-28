@@ -189,7 +189,8 @@ private theorem upper_slope_mono_abs (μ : PtNorm 1)
   linarith only [h, hmin]
 
 /-- The symmetric secant has the sign of `t` (u:strict, pl:1001). -/
-theorem symmSecant_mul_nonneg (μ : PtNorm 1) (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
+theorem symmSecant_mul_nonneg (μ : PtNorm 1)
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     (t u : ℝ) (hu : 0 < u) : 0 ≤ t * symmSecant μ t u ∧ (t = 0 → symmSecant μ t u = 0) := by
   have hden : 0 ≤ 2 * u := mul_nonneg (by norm_num) hu.le
   constructor

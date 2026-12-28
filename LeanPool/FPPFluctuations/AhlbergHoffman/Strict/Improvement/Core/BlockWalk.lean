@@ -98,8 +98,8 @@ def edges (w : AnyWalk) : List (Sym2 (ℤ × ℤ)) := w.2.2.edges
 end AnyWalk
 
 /-- The walk of `p` from the occurrence index `a` along `k` steps. -/
-noncomputable def occWalk (p : ParametrizedWalk) (a : ℤ) : (k : ℕ) → grid.Walk (p.val.1 a) (p.val.1 (a
-  + (k : ℤ)))
+noncomputable def occWalk (p : ParametrizedWalk) (a : ℤ) :
+    (k : ℕ) → grid.Walk (p.val.1 a) (p.val.1 (a + (k : ℤ)))
   | 0 => (SimpleGraph.Walk.nil : grid.Walk (p.val.1 a) (p.val.1 a)).copy rfl (by simp)
   | k + 1 => ((occWalk p a k).concat (p.property.1 (a + (k : ℤ)))).copy rfl
       (congrArg p.val.1 (by push_cast; ring))
@@ -309,7 +309,8 @@ none := by
 /-- A segment in order is a walk between the corresponding vertices. -/
 theorem occSegment_eq_some (p : ParametrizedWalk) {a b : ℤ} (h : a ≤ b) :
     ∃ w : grid.Walk (p.val.1 a) (p.val.1 b), occSegment p a b = some ⟨p.val.1 a, p.val.1 b, w⟩ := by
-  exact ⟨(occWalk p a (b - a).toNat).copy rfl (congrArg p.val.1 (by omega)), by simp [occSegment, h]⟩
+  exact ⟨(occWalk p a (b - a).toNat).copy rfl (congrArg p.val.1 (by omega)),
+    by simp [occSegment, h]⟩
 
 /-- The walk of `occWalk` has `k` edges. -/
 theorem occWalk_length (p : ParametrizedWalk) (a : ℤ) (k : ℕ) : (occWalk p a k).length = k := by

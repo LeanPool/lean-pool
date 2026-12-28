@@ -130,7 +130,8 @@ least `e`
 cannot have its barycenter. -/
 theorem exists_radius (μ : PlaneNorm) (a : Plane)
     (ha : a ∈ Set.extremePoints ℝ {z : Plane | μ.val z ≤ 1})
-    (U : Set Plane) (hU : ∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.val z = 1}) (haU : a ∈ U)
+    (U : Set Plane) (hU : ∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.val z = 1})
+    (haU : a ∈ U)
     {e : ℝ} (he0 : 0 < e) (he1 : e < 1) :
     letI : MeasurableSpace Plane := planeMeasurable
     ∃ δ > 0, ∀ ν : Measure Plane, IsProbabilityMeasure ν → ν {z : Plane | μ.val z = 1}ᶜ = 0 →
@@ -194,8 +195,8 @@ theorem exists_real_between {ε : ℝ≥0∞} (hε : 0 < ε) :
 /-- The first assertion of Lemma 8.1: the modulus tends to `0`. -/
 theorem tendsto_modulus (μ : PlaneNorm) (a : Plane)
     (ha : a ∈ Set.extremePoints ℝ {z : Plane | μ.val z ≤ 1})
-    (U : Set Plane) (hU : ∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.val z = 1}) (haU : a ∈ U)
-    :
+    (U : Set Plane) (hU : ∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.val z = 1})
+    (haU : a ∈ U) :
     Tendsto (modulus planeMeasurable μ a U) (𝓝[≥] 0) (𝓝 0) := by
   let _ : MeasurableSpace Plane := planeMeasurable
   rw [ENNReal.tendsto_nhds_zero]

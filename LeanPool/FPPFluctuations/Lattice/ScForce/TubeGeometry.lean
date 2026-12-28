@@ -105,7 +105,8 @@ theorem scForce_exists_internal_edges (V : Finset (Vertex 1)) :
       exact ⟨p.1, hp ▸ Sym2.mem_mk_left p.1 p.2⟩
     refine Finset.mem_filter.mpr ⟨Finset.mem_biUnion.mpr ⟨x, he x hx, ?_⟩, he⟩
     rw [scForce_incident, Finset.mem_map]
-    exact ⟨⟨e.val, mem_incidenceFinset.mpr ⟨e.property, hx⟩⟩, Finset.mem_attach _ _, Subtype.ext rfl⟩
+    exact ⟨⟨e.val, mem_incidenceFinset.mpr ⟨e.property, hx⟩⟩,
+      Finset.mem_attach _ _, Subtype.ext rfl⟩
 
 end FPPLattice
 

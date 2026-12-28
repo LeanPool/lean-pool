@@ -235,7 +235,8 @@ lemma abs_limit_sub_le (hsub : ∀ z w, G (z + w) ≤ G z + G w)
         simpa [hu, hzN, latticeFloor, toPlane] using this
     calc C * ‖u - x‖ ≤ C * (2 * (N : ℝ)⁻¹) := mul_le_mul_of_nonneg_left hnorm hC0
       _ = 2 * C / N := by ring
-  calc |ℓ - μ.val x| = |(ℓ - μ.val (toPlane zN) / N) + (μ.val (toPlane zN) / N - μ.val x)| := by ring_nf
+  calc |ℓ - μ.val x| =
+      |(ℓ - μ.val (toPlane zN) / N) + (μ.val (toPlane zN) / N - μ.val x)| := by ring_nf
     _ ≤ |ℓ - μ.val (toPlane zN) / N| + |μ.val (toPlane zN) / N - μ.val x| := abs_add_le _ _
     _ ≤ 2 * m / N + 2 * C / N := add_le_add h4 h5
     _ = (2 * m + 2 * C) / N := by ring
