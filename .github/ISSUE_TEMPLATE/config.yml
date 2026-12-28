@@ -1,5 +1,0 @@
-blank_issues_enabled: false
-contact_links:
-  - name: Propose a project
-    url: https://github.com/LeanPool/lean-pool/issues/1209
-    about: Please open a pull request yourself. If you are unable to, propose the project in a comment on issue 1209. Do not open a new issue.
