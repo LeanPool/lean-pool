@@ -502,19 +502,48 @@ def surgeryEdits (stx : Syntax) (cmdEnd : String.Pos.Raw) : Array (Nat × Nat ×
               sorried := sorried.push (s.byteIdx, e.byteIdx, "sorry")
     return sorried
 
-/-- Reference candidates and their start bytes, excluding declaration binders. -/
+private def declarationBindings (stx : Syntax) :
+    Array (Name × (String.Pos.Raw × String.Pos.Raw)) := Id.run do
+  let command := if stx.getKind == ``Parser.Command.declaration then stx[1] else stx
+  let some signature := command.getArgs.find? (fun arg =>
+    arg.getKind == ``Parser.Command.declSig || arg.getKind == ``Parser.Command.optDeclSig)
+    | return #[]
+  let mut bindings := #[]
+  for binder in signature[0].getArgs do
+    let some scopeStart := binder.getTailPos? | continue
+    let names := if binder.isIdent then #[binder] else
+      match binder.getKind with
+      | ``Parser.Term.explicitBinder | ``Parser.Term.implicitBinder
+      | ``Parser.Term.strictImplicitBinder | ``Parser.Term.instBinder => binder[1].getArgs
+      | _ => #[]
+    for name in names do
+      if name.isIdent then
+        if let some start := name.getPos? then
+          bindings := bindings.push (name.getId, start, scopeStart)
+  return bindings
+
+/-- Reference candidates and their start bytes, excluding names bound by the
+declaration's parameters. A binder's type and default are outside its own scope. -/
 partial def collectIdentsWithPos (stx : Syntax) : Array (Name × Nat) := Id.run do
   let mut acc : Array (Name × Nat) := #[]
-  let mut worklist : Array Syntax := #[stx]
+  let mut worklist : Array (Syntax × Std.HashMap Name (String.Pos.Raw × String.Pos.Raw)) :=
+    #[(stx, {})]
   while !worklist.isEmpty do
-    let s := worklist.back!
+    let (s, outerBindings) := worklist.back!
     worklist := worklist.pop
     if s.getKind == ``Parser.Command.declId then continue
+    let bindings :=
+      if s.getKind == ``Parser.Command.declaration || s.getKind == `lemma then
+        (declarationBindings s).foldl (init := outerBindings) fun bindings (name, start, scopeStart) =>
+          bindings.insertIfNew name (start, scopeStart)
+      else outerBindings
     if s.isIdent then
       if let some pos := s.getPos? then
-        acc := acc.push (s.getId, pos.byteIdx)
+        let name := s.getId
+        unless (bindings[name]?).any (fun (start, scopeStart) => pos == start || scopeStart ≤ pos) do
+          acc := acc.push (name, pos.byteIdx)
     for a in s.getArgs do
-      worklist := worklist.push a
+      worklist := worklist.push (a, bindings)
   return acc
 
 /-- Pool modules transitively imported by `module` (inclusive), from the
@@ -558,21 +587,28 @@ def syntacticDeps (env : Environment) (stx : Syntax) (self : Array Name)
       idents := idents
         ++ (pairs.filter (fun (_, pos) => pos < valStart.byteIdx)).map (·.1)
   let mut acc : NameSet := {}
+  let inParserNamespace := self.all fun name =>
+    (privateToUserName name).getPrefix == scope.currNamespace
+  let privateNamespace := mkPrivateNameCore env.mainModule scope.currNamespace
   for identifier in idents do
-    -- A preceding declaration in this namespace has Lean's lexical priority.
-    -- Retain the suffix search for wrapped commands and other unresolved references.
-    if stx.getKind == ``Parser.Command.declaration && identifier.isAtomic then
+    -- Qualified declarations may elaborate in a different namespace.
+    if stx.getKind == ``Parser.Command.declaration && inParserNamespace && identifier.isAtomic then
       let localName := scope.currNamespace ++ identifier
-      if (localPositions[localName]?).any (· < commandStart) &&
-          Lean.ResolveName.resolveGlobalName env scope.opts scope.currNamespace scope.openDecls identifier ==
-            [(localName, [])] then
-        unless self.contains localName do
-          acc := acc.insert localName
-        continue
+      let privateName := privateNamespace ++ identifier
+      if (localPositions[localName]?).any (· < commandStart) ||
+          (localPositions[privateName]?).any (· < commandStart) then
+        if let [(resolved, [])] :=
+            ResolveName.resolveGlobalName env scope.opts scope.currNamespace scope.openDecls identifier then
+          if (resolved == localName || resolved == privateName) &&
+              (localPositions[resolved]?).any (· < commandStart) then
+            acc := acc.insert resolved
+            continue
     let ident := identifier.toString
     let lastComponent := (ident.splitOn ".").getLastD ident
     for candidate in exposedByLast.getD lastComponent [] do
       if self.contains candidate then continue
+      -- The imported environment also contains declarations defined later in the file.
+      if (localPositions[candidate]?).any (· ≥ commandStart) then continue
       let visible := match env.getModuleIdxFor? candidate with
         | some idx => visibleModules.contains env.header.moduleNames[idx.toNat]!
         | none => false
@@ -631,7 +667,7 @@ names (several may share one range start); `notationKindsAt` maps range-start by
 names (so a notation command learns which kinds it defines);
 `notationDeps` maps parser kinds to their expansion's exposed constants;
 `allNotationKinds` is the pool-wide kind set for `usedNotations`. -/
-def processFile (env : Environment) (source : String) (filePath : String)
+def processFile (env : Environment) (module : Name) (source : String) (filePath : String)
     (declarationPositions : Array Nat) (declPos : Std.HashMap Nat (Array Name))
     (notationKindsAt : Std.HashMap Nat Name)
     (notationDeps : Std.HashMap Name (Array Name)) (allNotationKinds : NameSet)
@@ -646,6 +682,7 @@ def processFile (env : Environment) (source : String) (filePath : String)
     cmdPos := parserState.pos
   }
   let (commands, _) ← (parseCommands declarationPositions).run { inputCtx } |>.run initialState
+  let resolutionEnv := env.setMainModule module
   let localPositions := declPos.fold (init := ({} : Std.HashMap Name Nat)) fun positions pos names =>
     names.foldl (fun positions name => positions.insert name pos) positions
   let mut entries : Array Json := #[]
@@ -668,7 +705,7 @@ def processFile (env : Environment) (source : String) (filePath : String)
     if !declNames.isEmpty && !isNotationCmdKind stx.getKind then
       let used := (collectSyntaxKinds stx).toArray.map normalizeKind
         |>.filter allNotationKinds.contains
-      let sd := syntacticDeps env stx declNames exposedByLast visibleModules
+      let sd := syntacticDeps resolutionEnv stx declNames exposedByLast visibleModules
         scope localPositions cmdStart.byteIdx
       entries := entries.push <| Json.mkObj <| [
         ("t", Json.str "d"),
@@ -791,7 +828,7 @@ def emitCommands (outPath : System.FilePath) (exposed : NameSet) (names : Array 
     for (kindName, pos) in moduleKinds do
       notationKindsAt := notationKindsAt.insert (fileMap.ofPosition pos).byteIdx kindName
     let visibleModules := moduleImportClosure env module
-    let entries ← processFile env source path.toString declarationPositions declPos
+    let entries ← processFile env module source path.toString declarationPositions declPos
       notationKindsAt notationDeps allNotationKinds exposedByLast visibleModules
     handle.putStrLn (Json.mkObj [
       ("m", Json.str module.toString),

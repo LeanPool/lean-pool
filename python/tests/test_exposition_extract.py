@@ -455,9 +455,7 @@ def test_missing_public_artifact_keeps_extraction_configuration_fallback(
     assert [item.cached for item in _run(repository)] == [True, False]
 
 
-@pytest.mark.skipif(shutil.which("lean") is None, reason="Lean is required")
-def test_command_references_prioritize_the_current_namespace(tmp_path: Path) -> None:
-    """Repeated certificate names should contribute only the local target."""
+def _command_references(tmp_path: Path, source_text: str) -> dict[str, set[str]]:
     root = Path(__file__).resolve().parents[2]
     prefix = Path(
         subprocess.check_output(["lean", "--print-prefix"], cwd=root, text=True).strip()
@@ -470,18 +468,7 @@ def test_command_references_prioritize_the_current_namespace(tmp_path: Path) -> 
     }
     source = tmp_path / "LeanPool/Certificate.lean"
     source.parent.mkdir()
-    source.write_text(
-        "namespace Certificate.One\n"
-        "def rows : Nat := 1\n"
-        "theorem checked : rows = 1 := rfl\n"
-        "end Certificate.One\n"
-        "namespace Certificate.Two\n"
-        "def rows : Nat := 2\n"
-        "theorem checked : rows = 2 := rfl\n"
-        "end Certificate.Two\n"
-        "open Certificate.One in\n"
-        "theorem wrapped : rows = 1 := rfl\n"
-    )
+    source.write_text(source_text)
     subprocess.run(
         [lean, "-o", source.with_suffix(".olean"), source.relative_to(tmp_path)],
         cwd=tmp_path,
@@ -502,13 +489,105 @@ def test_command_references_prioritize_the_current_namespace(tmp_path: Path) -> 
         check=True,
     )
     commands = json.loads((tmp_path / "commands.jsonl").read_text())["c"]
-    references = {
+    return {
         name: set(command.get("sd", []))
         for command in commands
         if command["t"] == "d"
         for name in command["n"]
     }
+
+
+@pytest.mark.skipif(shutil.which("lean") is None, reason="Lean is required")
+def test_command_references_prioritize_the_current_namespace(tmp_path: Path) -> None:
+    """Repeated certificate names should contribute only the local target."""
+    references = _command_references(
+        tmp_path,
+        "namespace Certificate.One\n"
+        "def rows : Nat := 1\n"
+        "theorem checked : rows = 1 := rfl\n"
+        "end Certificate.One\n"
+        "namespace Certificate.Two\n"
+        "def rows : Nat := 2\n"
+        "theorem checked : rows = 2 := rfl\n"
+        "end Certificate.Two\n"
+        "open Certificate.One in\n"
+        "theorem wrapped : rows = 1 := rfl\n",
+    )
     assert references["Certificate.One.checked"] == {"Certificate.One.rows"}
     assert references["Certificate.Two.checked"] == {"Certificate.Two.rows"}
     assert not references["Certificate.One.rows"]
     assert "Certificate.One.rows" in references["wrapped"]
+
+
+@pytest.fixture(scope="module")
+def scoped_command_references(
+    tmp_path_factory: pytest.TempPathFactory,
+) -> dict[str, set[str]]:
+    """Extract commands with competing global names and local binders."""
+    if shutil.which("lean") is None:
+        pytest.skip("Lean is required")
+    return _command_references(
+        tmp_path_factory.mktemp("scoped-command-references"),
+        "import Lean.Elab.Tactic.Guard\n"
+        "namespace Binders\n"
+        "abbrev RowCount := Nat\n"
+        "def rows : Nat := 1\n"
+        "theorem checked (rows : RowCount) : rows = rows := rfl\n"
+        "end Binders\n"
+        "namespace Outer\n"
+        "def rows : Nat := 1\n"
+        "namespace Inner\n"
+        "def rows : Nat := 2\n"
+        "end Inner\n"
+        "def Inner.guarded : Nat := by\n"
+        "  guard_expr rows =~ 2\n"
+        "  exact 0\n"
+        "end Outer\n"
+        "namespace Available\n"
+        "def rows : Nat := 3\n"
+        "end Available\n"
+        "namespace Later\n"
+        "open Available\n"
+        "theorem beforeShadow : rows = 3 := rfl\n"
+        "def rows : Nat := 4\n"
+        "end Later\n"
+        "namespace Secret\n"
+        "private def rows : Nat := 5\n"
+        "theorem checked : rows = 5 := rfl\n"
+        "end Secret\n",
+    )
+
+
+def test_command_references_ignore_bound_parameter_names(
+    scoped_command_references: dict[str, set[str]],
+) -> None:
+    """A global binder type is a dependency, but the shadowing parameter is local."""
+    assert scoped_command_references["Binders.checked"] == {"Binders.RowCount"}
+
+
+def test_command_references_retain_qualified_namespace_target(
+    scoped_command_references: dict[str, set[str]],
+) -> None:
+    """A qualified declaration's tactic resolves names inside its own namespace."""
+    assert "Outer.Inner.rows" in scoped_command_references["Outer.Inner.guarded"]
+
+
+def test_command_references_exclude_later_declarations(
+    scoped_command_references: dict[str, set[str]],
+) -> None:
+    """A name declared later cannot shadow the open declaration at this command."""
+    dependencies = scoped_command_references["Later.beforeShadow"]
+    assert "Available.rows" in dependencies
+    assert "Later.rows" not in dependencies
+
+
+def test_command_references_use_private_declaration_name(
+    scoped_command_references: dict[str, set[str]],
+) -> None:
+    """A preceding private constant is resolved to its unique internal name."""
+    private = next(
+        name
+        for name in scoped_command_references
+        if name.startswith("_private.") and name.endswith(".Secret.rows")
+    )
+    assert scoped_command_references["Secret.checked"] == {private}
