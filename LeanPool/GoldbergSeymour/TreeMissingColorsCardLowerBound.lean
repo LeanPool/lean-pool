@@ -155,7 +155,8 @@ private theorem helper_hinj_211.{u_1, u_2} :
   · have hu : p.val = q.val := by
       by_contra hn
       have hd := hdisj p.property q.property hn
-      have hpq' : firstColor p.val p.property = firstColor q.val q.property := by simpa [color] using hpq
+      have hpq' : firstColor p.val p.property = firstColor q.val q.property := by
+        simpa [color] using hpq
       exact (Finset.disjoint_left.mp hd) (firstMem p.val p.property)
         (by simpa only [hpq'] using firstMem q.val q.property)
     cases Subtype.ext hu
@@ -163,7 +164,8 @@ private theorem helper_hinj_211.{u_1, u_2} :
   · have hu : p.val = q.val := by
       by_contra hn
       have hd := hdisj p.property (hDsub q.property) hn
-      have hpq' : firstColor p.val p.property = extraColor q.val q.property := by simpa [color] using hpq
+      have hpq' : firstColor p.val p.property = extraColor q.val q.property := by
+        simpa [color] using hpq
       exact (Finset.disjoint_left.mp hd) (firstMem p.val p.property)
         (by simpa only [hpq'] using (Finset.mem_erase.mp (extraMem q.val q.property)).2)
     have he := Finset.mem_erase.mp (extraMem q.val q.property)
@@ -171,7 +173,8 @@ private theorem helper_hinj_211.{u_1, u_2} :
   · have hu : p.val = q.val := by
       by_contra hn
       have hd := hdisj (hDsub p.property) q.property hn
-      have hpq' : extraColor p.val p.property = firstColor q.val q.property := by simpa [color] using hpq
+      have hpq' : extraColor p.val p.property = firstColor q.val q.property := by
+        simpa [color] using hpq
       exact (Finset.disjoint_left.mp hd) (Finset.mem_erase.mp (extraMem p.val p.property)).2
         (by simpa only [hpq'] using firstMem q.val q.property)
     have he := Finset.mem_erase.mp (extraMem p.val p.property)
@@ -179,7 +182,8 @@ private theorem helper_hinj_211.{u_1, u_2} :
   · have hu : p.val = q.val := by
       by_contra hn
       have hd := hdisj (hDsub p.property) (hDsub q.property) hn
-      have hpq' : extraColor p.val p.property = extraColor q.val q.property := by simpa [color] using hpq
+      have hpq' : extraColor p.val p.property = extraColor q.val q.property := by
+        simpa [color] using hpq
       exact (Finset.disjoint_left.mp hd) (Finset.mem_erase.mp (extraMem p.val p.property)).2
         (by simpa only [hpq'] using (Finset.mem_erase.mp (extraMem q.val q.property)).2)
     cases Subtype.ext hu

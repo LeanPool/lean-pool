@@ -334,6 +334,28 @@ private theorem helper_branch_626.{u_1, u_2} :
     change c.val < a.val + 1 at hc
     omega) hsupport hgammaS hdeltaS
 
+private theorem componentSwap_preserves_one_uncolored {V E : Type*}
+    {G : LooplessMultigraph V E} {k : ℕ} {e0 : E} {phi : PartialEdgeColoring E k}
+    {alpha beta : Fin k} {z : Sum V E} (h : IsOneEdgeUncolored phi e0) :
+    IsOneEdgeUncolored (TwoColorComponentSwap G phi alpha beta z) e0 := by
+  classical
+  constructor
+  · simp [TwoColorComponentSwap, h.1]
+  · intro e he0
+    obtain ⟨c, hc⟩ := h.2 e he0
+    by_cases heK :
+        Sum.inr e ∈ TwoColorComponent G phi alpha beta z
+    · by_cases heAlpha : phi e = some alpha
+      · exact ⟨beta, by
+          simp [TwoColorComponentSwap, heK, heAlpha]⟩
+      · by_cases heBeta : phi e = some beta
+        · exact ⟨alpha, by
+            simp [TwoColorComponentSwap, heK, heBeta]⟩
+        · exact ⟨c, by
+            simpa [TwoColorComponentSwap, heK, heAlpha, heBeta] using hc⟩
+    · exact ⟨c, by
+        simpa [TwoColorComponentSwap, heK] using hc⟩
+
 theorem ExtensionBaseAlgorithmBInduction {V E : Type*}
     [Fintype V] [Fintype E] [DecidableEq E]
     {G : LooplessMultigraph V E} {k : ℕ} {e0 : E}
@@ -502,32 +524,6 @@ theorem ExtensionBaseAlgorithmBInduction {V E : Type*}
     rw [← trace.slotIdentity a, ← htraceGamma a, ← htraceDelta a] at hsi
     rw [ha] at hsi
     simpa [hgammaS, hdeltaS] using hsi
-  have swap_preserves_one {phi : PartialEdgeColoring E k}
-      {alpha beta : Fin k} {z : Sum V E}
-      (h : IsOneEdgeUncolored phi e0) :
-      IsOneEdgeUncolored (TwoColorComponentSwap G phi alpha beta z) e0 := by
-    constructor
-    · simp [TwoColorComponentSwap, h.1]
-    · intro e he0
-      obtain ⟨c, hc⟩ := h.2 e he0
-      by_cases heK :
-          Sum.inr e ∈ TwoColorComponent G phi alpha beta z
-      · by_cases heAlpha : phi e = some alpha
-        · exact ⟨beta, by
-            simp [TwoColorComponentSwap, heK, heAlpha]⟩
-        · by_cases heBeta : phi e = some beta
-          · exact ⟨alpha, by
-              simp [TwoColorComponentSwap, heK, heBeta]⟩
-          · exact ⟨c, by
-              simpa [TwoColorComponentSwap, heK, heAlpha, heBeta] using hc⟩
-      · exact ⟨c, by
-          simpa [TwoColorComponentSwap, heK] using hc⟩
-  have swap_present_other {phi : PartialEdgeColoring E k} {v : V}
-      {alpha beta c : Fin k} {z : Sum V E}
-      (hc : c ∈ PresentColors G phi v) (hca : c ≠ alpha)
-      (hcb : c ≠ beta) :
-      c ∈ PresentColors G (TwoColorComponentSwap G phi alpha beta z) v := by
-    exact TwoColorComponentSwapPreservesOther hc hca hcb
   have root_swap_exchange := @TwoColorComponentSwapExchangesRootColors V E inferInstance G k
   have swap_preserves_present {phi : PartialEdgeColoring E k} {v : V}
       {alpha beta : Fin k} {z : Sum V E}
@@ -542,7 +538,8 @@ theorem ExtensionBaseAlgorithmBInduction {V E : Type*}
       T generating ett terminalSupport rho1 u p indices gamma delta b trace hposition htraceDelta
       hproper hone hchain hselected trace_colors_ne future_gamma_ne next_delta_eq_gamma slot_mem
       gamma_mem_U delta_mem_U initial_terminal_present initial_gamma_present initial_survivor
-      swap_preserves_one swap_present_other root_swap_exchange swap_preserves_present
+      (componentSwap_preserves_one_uncolored (G := G))
+      (TwoColorComponentSwapPreservesOther (G := G)) root_swap_exchange swap_preserves_present
   refine ⟨?_, ?_, ?_⟩
   · intro a
     exact (invariant a).1

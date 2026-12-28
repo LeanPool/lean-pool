@@ -48,16 +48,20 @@ abbrev helperParallelBase4040Conditions.{u_1, u_2} : Prop :=
       (Nat.le_of_lt_succ ib.isLt);
     ∀ (rpB : (1 : ℕ) ≤ ett.rounds)
      (aboveB :
-      TreeSequenceInitialSegment (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ))))
+      TreeSequenceInitialSegment
+       (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ))))
        B)
      (strictB :
-      (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))).length < B.length)
-     (belowB : TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.rounds + (1 : ℕ)))))
+      (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))).length <
+       B.length)
+     (belowB : TreeSequenceInitialSegment B
+       (ett.series.data.tree (Fin.last (ett.rounds + (1 : ℕ)))))
      (genB : phi = ett.series.data.coloring (Fin.last ett.rounds))
      (baseB :
       HierarchyBase
        {
-        rounds := ett.rounds, roundsPositive := rpB, series := ett.series, abovePenultimate := aboveB,
+        rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
+        abovePenultimate := aboveB,
         strictAbovePenultimate := strictB, belowFinal := belowB, generatingColoring := genB :
         ExtendedTashkinovTree G k e0 input B phi }
        phi)
@@ -85,7 +89,8 @@ abbrev helperParallelBase4040Conditions.{u_1, u_2} : Prop :=
       (hbbase :
        stages (0 : Fin (count + (2 : ℕ))) =
         {
-         rounds := ett.rounds, roundsPositive := rpB, series := ett.series, abovePenultimate := aboveB,
+         rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
+           abovePenultimate := aboveB,
            strictAbovePenultimate := strictB, belowFinal := belowB, generatingColoring := genB :
            ExtendedTashkinovTree G k e0 input B phi }.series.data.tree
          (Fin.last
@@ -139,40 +144,11 @@ abbrev helperParallelBase4040Conditions.{u_1, u_2} : Prop :=
               abovePenultimate := aboveB, strictAbovePenultimate := strictB, belowFinal := belowB,
               generatingColoring := genB : ExtendedTashkinovTree G k e0 input B phi }
              baseB }
-           (0 :
-            Fin
-             ({ dividerCount := count, stage := stages, baseStage := hbbase,
-                terminalStage := hbterminal, nested := hbnested, strict := hbstrict,
-                dividerPosition := positions, dividerPositive := hbpositive,
-                dividerIncreasing := hbincreasing, dividerStage := hbdivider,
-                coreInsideFirst := hbcore :
-                TashkinovHierarchy
-                 {
-                  rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
-                  abovePenultimate := aboveB, strictAbovePenultimate := strictB,
-                  belowFinal := belowB, generatingColoring := genB :
-                  ExtendedTashkinovTree G k e0 input B phi }
-                 baseB }.dividerCount +
-              (1 : ℕ)))).biUnion
-         (goodB.gamma
-          (0 :
-           Fin
-            ({ dividerCount := count, stage := stages, baseStage := hbbase,
-               terminalStage := hbterminal, nested := hbnested, strict := hbstrict,
-               dividerPosition := positions, dividerPositive := hbpositive,
-               dividerIncreasing := hbincreasing, dividerStage := hbdivider,
-               coreInsideFirst := hbcore :
-               TashkinovHierarchy
-                {
-                 rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
-                 abovePenultimate := aboveB, strictAbovePenultimate := strictB,
-                 belowFinal := belowB, generatingColoring := genB :
-                 ExtendedTashkinovTree G k e0 input B phi }
-                baseB }.dividerCount +
-             (1 : ℕ)))))
+           (0 : Fin (count + 1))).biUnion (goodB.gamma (0 : Fin (count + 1))))
       (hcore : baseB.core = baseS.core)
       (hpe :
-       { rounds := ett.rounds, roundsPositive := rpB, series := ett.series, abovePenultimate := aboveB,
+       { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
+            abovePenultimate := aboveB,
             strictAbovePenultimate := strictB, belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }.series.data.kind
           (Fin.last
@@ -185,7 +161,8 @@ abbrev helperParallelBase4040Conditions.{u_1, u_2} : Prop :=
          some TashkinovExtensionKind.PE)
       (hclosure :
        {
-        rounds := ett.rounds, roundsPositive := rpB, series := ett.series, abovePenultimate := aboveB,
+        rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
+            abovePenultimate := aboveB,
             strictAbovePenultimate := strictB, belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }.series.data.kind
           (Fin.last

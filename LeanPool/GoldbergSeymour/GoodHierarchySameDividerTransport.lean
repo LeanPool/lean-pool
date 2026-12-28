@@ -185,6 +185,9 @@ private theorem helper_continuation_174.{u_1, u_2} :
   let gammaU : Fin (KU.dividerCount + (1 : ℕ)) → Fin k → Finset (Fin k) :=
     fun (j : Fin (KU.dividerCount + (1 : ℕ))) (eta : Fin k) ↦ goodJ.gamma (index j) eta
   intro stageEq starredEq storedEq missingEq segmentEqInternal
+  have hlastIndex : index (Fin.last KU.dividerCount) = Fin.last KJ.dividerCount := by
+    apply Fin.ext
+    simp [index]
   have terminalSegmentEq (eta : Fin k) :
       HierarchySegmentColors KU (Fin.last KU.dividerCount) eta =
         Finset.univ.filter (fun c => ∃ r : Fin U.length,
@@ -194,10 +197,6 @@ private theorem helper_continuation_174.{u_1, u_2} :
     unfold HierarchySegmentColors
     dsimp
     rw [KU.terminalStage]
-    have hlastIndex : index (Fin.last KU.dividerCount) =
-        Fin.last KJ.dividerCount := by
-      apply Fin.ext
-      simp [index]
     rw [← hlastIndex]
     rw [starredEq (Fin.last KU.dividerCount)]
   have terminalData (W : TreeSequence G e0)
@@ -249,10 +248,6 @@ private theorem helper_continuation_174.{u_1, u_2} :
               sigma (U.edge r) = some c) := by
             rw [← terminalSegmentEq eta]
             exact hseg
-          have hlastIndex : index (Fin.last KU.dividerCount) =
-              Fin.last KJ.dividerCount := by
-            apply Fin.ext
-            simp [index]
           rw [hlastIndex] at hmemOld
           have hcOld : c ∈ goodJ.gamma (Fin.last KJ.dividerCount) eta := by
             simpa [gammaU, hlastIndex] using hc
@@ -269,12 +264,8 @@ private theorem helper_continuation_174.{u_1, u_2} :
           simpa [hcount] using i.isLt⟩
         have hold := goodJ.uniqueRefresh oldInternal
         rcases hold with ⟨chosen, hchosen, hunique⟩
-        have hnext : oldInternal.succ = index i.succ := by
-          apply Fin.ext
-          rfl
-        have hprev : oldInternal.castSucc = index i.castSucc := by
-          apply Fin.ext
-          rfl
+        have hnext : oldInternal.succ = index i.succ := Fin.ext rfl
+        have hprev : oldInternal.castSucc = index i.castSucc := Fin.ext rfl
         refine ⟨chosen, ?_, ?_⟩
         · rcases hchosen with ⟨hchosen, hlocal, hrest⟩
           refine ⟨?_, ?_, ?_⟩
@@ -335,12 +326,8 @@ private theorem helper_continuation_174.{u_1, u_2} :
         let oldInternal : Fin KJ.dividerCount := ⟨i.val, by
           simpa [hcount] using i.isLt⟩
         have hold := goodJ.minusClosed oldInternal
-        have hnext : oldInternal.succ = index i.succ := by
-          apply Fin.ext
-          rfl
-        have hprev : oldInternal.castSucc = index i.castSucc := by
-          apply Fin.ext
-          rfl
+        have hnext : oldInternal.succ = index i.succ := Fin.ext rfl
+        have hprev : oldInternal.castSucc = index i.castSucc := Fin.ext rfl
         rw [hnext, hprev] at hold
         rw [stageEq i.succ, storedEq i.succ]
         simpa [gammaU] using hold }

@@ -48,6 +48,8 @@ theorem RevisitingExtensionCertificateAppend {V E : Type*} [Fintype V] [Fintype 
   let appended := TashkinovSeriesDataAppend data newTree newColoring
     newStored newConnectingEdges newKind newChosenVertex newOutsideVertex
     newDelta newGamma
+  have currentTreeEq : appended.tree i.castSucc.succ = data.tree i.succ := by
+    simp only [Fin.succ_castSucc, appended, TashkinovSeriesDataAppend, Fin.lastCases_castSucc]
   constructor
   · intro cert
     let oldEarlier : Fin (rounds + 1) :=
@@ -83,14 +85,6 @@ theorem RevisitingExtensionCertificateAppend {V E : Type*} [Fintype V] [Fintype 
     have earlierTreeEq : appended.tree cert.earlier.castSucc =
         data.tree oldEarlier.castSucc := by
       simp [appended, TashkinovSeriesDataAppend, earlierEq]
-    have currentIndexEq : i.castSucc.succ = i.succ.castSucc := by ext; rfl
-    have currentTreeEq : appended.tree i.castSucc.succ = data.tree i.succ := by
-      calc
-        appended.tree i.castSucc.succ = appended.tree i.succ.castSucc :=
-          congrArg appended.tree currentIndexEq
-        _ = data.tree i.succ := by
-          simp only [appended, TashkinovSeriesDataAppend,
-            Fin.lastCases_castSucc]
     have oldPackage : Package (data.coloring i)
         (data.tree oldEarlier.castSucc) (data.tree i.succ) := by
       rw [← colorEq, ← earlierTreeEq, ← currentTreeEq]
@@ -167,14 +161,6 @@ theorem RevisitingExtensionCertificateAppend {V E : Type*} [Fintype V] [Fintype 
     have earlierTreeEq : appended.tree cert.earlier.castSucc.castSucc =
         data.tree cert.earlier.castSucc := by
       simp [appended, TashkinovSeriesDataAppend]
-    have currentIndexEq : i.castSucc.succ = i.succ.castSucc := by ext; rfl
-    have currentTreeEq : appended.tree i.castSucc.succ = data.tree i.succ := by
-      calc
-        appended.tree i.castSucc.succ = appended.tree i.succ.castSucc :=
-          congrArg appended.tree currentIndexEq
-        _ = data.tree i.succ := by
-          simp only [appended, TashkinovSeriesDataAppend,
-            Fin.lastCases_castSucc]
     have newPackage : Package (appended.coloring i.castSucc)
         (appended.tree cert.earlier.castSucc.castSucc)
         (appended.tree i.castSucc.succ) := by

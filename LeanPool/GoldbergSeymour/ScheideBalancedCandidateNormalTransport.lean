@@ -19,6 +19,13 @@ Adapted from Wesley Pegden’s Trellis formalization at
 
 namespace GoldbergSeymour
 
+private theorem transport_walk_endpoints {X : Type*} {graph : SimpleGraph X}
+    {u v u' v' : X} (p : graph.Walk u v) (hp : p.IsPath) (hu : u = u') (hv : v = v') :
+    ∃ q : graph.Walk u' v', q.IsPath ∧ q.length = p.length ∧ q.support = p.support := by
+  cases hu
+  cases hv
+  exact ⟨p, hp, rfl, rfl⟩
+
 theorem ScheideBalancedCandidateNormalTransport {V E : Type*}
     [Fintype V] [Fintype E] [DecidableEq E]
     (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
@@ -91,17 +98,8 @@ theorem ScheideBalancedCandidateNormalTransport {V E : Type*}
   have cardEq : (TreeSequenceVertexSet S).card = TashkinovOrder G := by
     rw [hvertices]
     exact N.global.2.2
-  have pathTransport :
-    ∀ {u v u' v' : Sum V E} (p : (TwoColorIncidenceGraph G phi N.alpha N.beta).Walk u v), p.IsPath
-        → u = u' → v = v' →
-    ∃ q : (TwoColorIncidenceGraph G phi N.alpha N.beta).Walk u' v', q.IsPath ∧ q.length = p.length
-        ∧ q.support = p.support := by
-    intro u v u' v' p hp hu hv
-    cases hu
-    cases hv
-    exact ⟨p, hp, rfl, rfl⟩
   obtain ⟨transportedPath, transportedIsPath, transportedLength,
-    transportedSupport⟩ := pathTransport N.closingPath N.closingPath_isPath
+    transportedSupport⟩ := transport_walk_endpoints N.closingPath N.closingPath_isPath
       (congrArg Sum.inl oneEq.symm) (congrArg Sum.inl zeroEq.symm)
   have pathIs :
       ((transportedPath :

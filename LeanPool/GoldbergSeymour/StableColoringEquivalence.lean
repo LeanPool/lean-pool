@@ -54,7 +54,8 @@ theorem sc2 {V E : Type*} [Finite V] [Fintype E]
         exact ⟨v, hv, by rw [hmiss v hv]; exact hc⟩
     apply (sc1 G e0 T C b.val a.val b.property.1 b.property.2 a.property.1 a.property.2).2
     intro f hf h
-    have hcrit := (sc1 G e0 T C a.val b.val a.property.1 a.property.2 b.property.1 b.property.2).mp hab
+    have hcrit :=
+      (sc1 G e0 T C a.val b.val a.property.1 a.property.2 b.property.1 b.property.2).mp hab
     rw [htree] at h
     rcases h with hb | ha
     · exact (hcrit f hf (Or.inr hb)).symm
@@ -74,8 +75,10 @@ theorem sc2 {V E : Type*} [Finite V] [Fintype E]
       · rintro ⟨v, hv, hx⟩
         exact ⟨v, hv, by rw [hmissAB v hv]; exact hx⟩
     apply (sc1 G e0 T C a.val c.val a.property.1 a.property.2 c.property.1 c.property.2).2
-    have hcritAB := (sc1 G e0 T C a.val b.val a.property.1 a.property.2 b.property.1 b.property.2).mp hab
-    have hcritBC := (sc1 G e0 T C b.val c.val b.property.1 b.property.2 c.property.1 c.property.2).mp hbc
+    have hcritAB :=
+      (sc1 G e0 T C a.val b.val a.property.1 a.property.2 b.property.1 b.property.2).mp hab
+    have hcritBC :=
+      (sc1 G e0 T C b.val c.val b.property.1 b.property.2 c.property.1 c.property.2).mp hbc
     intro f hf h
     rcases h with ha | hc
     · have habf : b.val f = a.val f := by
