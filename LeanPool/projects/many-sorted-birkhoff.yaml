@@ -23,9 +23,14 @@ source:
   - Jiří Rosický
   - Enrico M. Vitale
   doi: 10.1007/s00012-012-0185-0
+  github_repo: Commutator-IO/GrothendieckArchivesProofs
+  commit: 6bd27fcf7995a9d286d12e47f4ac0b74448db75b
 license: Apache-2.0
 status: verified
 provenance: AI
+provenance_evidence: >-
+  The author reports that an AI system predominantly produced the Lean proofs. The adapted
+  upstream Lean sources credit Michel Hua.
 main_declarations:
 - LeanPool.ManySortedBirkhoff.birkhoff_iff_isUnionStable
 - LeanPool.ManySortedBirkhoff.birkhoff_finite
