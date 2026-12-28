@@ -15,8 +15,7 @@ public import LeanPool.DehnInvariant.Similarity
 The edge sum for solids that are not convex (DICTO, 23 Dec 2026; paper #113, "Edge sums for
 solids that are not
 convex"): the Dehn invariant read from a polyhedron as a set, for every finite union of
-convex polytopes with
-pairwise disjoint interiors.
+convex polytopes whose interiors are nonempty and pairwise disjoint.
 
 Why `dehnSet` is not used for these solids. `dehnSet` (study 2) reads the cone at `x` as the
 directions `v`
