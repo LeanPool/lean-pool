@@ -30,6 +30,7 @@ source:
   title: StefanFrontInterface original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
+    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/ee592190a9ad71b2b6b1e36677ed3ebb6873de52/LeanPool/StefanFrontInterface
   github_repo: malahydeal/lean-pool
   commit: ee592190a9ad71b2b6b1e36677ed3ebb6873de52
@@ -79,7 +80,8 @@ main_declarations:
 main_results:
   - declaration: LeanPool.StefanFrontInterface.front_profile_exact
     informal: >-
-      subcritical profile exact: advance and critical heat positive,
+      With positive delivered heat and nonnegative initial width, the
+      subcritical profile is exact: advance and critical heat positive,
       remaining positive, melted fraction below one, pinned balance and
       fraction relations, first step exact.
   - declaration: LeanPool.StefanFrontInterface.derived_front_law
@@ -99,31 +101,36 @@ main_results:
       fraction one and zero remaining.
   - declaration: LeanPool.StefanFrontInterface.cross_readout_consistency
     informal: >-
-      two latent heats sharing delivered heat: both balances pinned to same
-      heat, latent heat recovered from each advance, larger latent heat
-      advances less, critical heat per latent heat agrees.
+      For positive delivered heat shared by two latent heats, both balances
+      are pinned to the same heat, latent heat is recovered from each advance,
+      the larger latent heat advances less, and critical heat per latent
+      heat agrees.
   - declaration: LeanPool.StefanFrontInterface.width_identification
     informal: >-
       recovered heat, melted fraction, and advance readouts identify width
       and latent heat uniquely inside their domains.
   - declaration: LeanPool.StefanFrontInterface.interval_readout_bounds
     informal: >-
-      interval heat readout intersected with feasible range forces sharp
-      attainable width bounds cut at initial width and specimen size,
-      endpoints and every width between attained.
+      When the observed heat interval has nonempty intersection with the
+      feasible heat interval, that intersection forces sharp attainable width
+      bounds cut at initial width and specimen size, with endpoints and every
+      width between attained by feasible inputs.
   - declaration: LeanPool.StefanFrontInterface.interval_width_bounds
     informal: >-
       width interval traps remaining, melted fraction, and recovered heat on
       monotone sides, with sign verdicts outside specimen size.
   - declaration: LeanPool.StefanFrontInterface.interval_common_width
     informal: >-
-      two systems sharing one width have overlapping recovered intervals,
-      disjointness excluded, and recovered heat per latent heat agrees.
+      A width assumed to lie in both inferred width intervals witnesses their
+      overlap, and recovered heat per latent heat agrees. The input heat
+      intervals themselves may be disjoint.
   - declaration: LeanPool.StefanFrontInterface.front_evolution
     informal: >-
-      front evolution exact: closed form from iterated balance, pinned heat
-      at every step, strict advance, finite-step melt-through staying
-      melted, heat below critical before crossing.
+      For positive delivered heat, front evolution is exact: closed form from
+      iterated balance, pinned heat at every step, strict advance, and
+      finite-step melt-through staying melted. Heat is below critical
+      whenever the sampled width is strictly below the specimen size; an
+      exact hit can precede the first strict crossing.
   - declaration: LeanPool.StefanFrontInterface.direction_evolution
     informal: >-
       direction regimes exact: zero heat pins forever, negative heat
@@ -148,8 +155,10 @@ main_results:
   - declaration: LeanPool.StefanFrontInterface.driven_attainment
     informal: >-
       Algebraic width, fraction, remaining, and advance targets have unique
-      inverses under the stated nonzero assumptions. Critical heat yields
-      exact arrival.
+      inverses under the stated nonzero assumptions. Prescribing total heat
+      equal to the critical heat gives specimen width in the algebraic
+      readout; sampled arrival at a step requires the accumulated heat at
+      that same step to equal the critical heat.
   - declaration: LeanPool.StefanFrontInterface.admissible_regimes
     informal: >-
       With positive latent heat the advance sign follows the heat sign.
@@ -157,9 +166,10 @@ main_results:
       target the remaining width is nonpositive and the fraction is at least one.
   - declaration: LeanPool.StefanFrontInterface.scaling_regimes
     informal: >-
-      scaling exact: joint latent and heat scaling leaves advance and front
-      invariant, heat and latent scaling laws, joint length scaling leaves
-      fraction invariant, half and double latent heat.
+      For a nonzero scale and nonzero latent coefficient, joint latent and
+      heat scaling leaves advance and front invariant, with heat and latent
+      scaling laws, joint length scaling leaving fraction invariant, and
+      half and double latent heat formulas.
   - declaration: LeanPool.StefanFrontInterface.degeneracy_obstruction
     informal: >-
       no single advance, fraction, recovered heat, or critical heat readout
@@ -173,17 +183,21 @@ main_results:
   - declaration: LeanPool.StefanFrontInterface.capstone_stefan_front
     informal: >-
       capstone conjunction: derived advance as unique balance solution,
-      pinned heat at every step, subcritical start, finite melt-through,
-      critical heat arrival, scaling invariance, degeneracy witness.
-      Candidate only.
+      pinned heat at every step, subcritical start, eventual strict sampled
+      crossing, and algebraic width equal to specimen size when total heat
+      is prescribed at the critical heat. Sampled exact arrival requires
+      accumulated heat equality at that step. Scaling invariance and
+      degeneracy witness included. Candidate only.
   - declaration: LeanPool.StefanFrontInterface.scheduled_first_passage
     informal: >-
       For a nonnegative varying heat schedule, the first crossing is exactly
       the step where the cumulative heat first reaches the threshold.
   - declaration: LeanPool.StefanFrontInterface.joint_width_observations
     informal: >-
-      The two width bands admit a nonnegative first heat and a bounded
-      intervening pulse exactly when the inferred first-heat interval is nonempty.
+      With the second band's endpoints ordered and the intervening pulse
+      bounds ordered with a nonnegative lower endpoint, the two width bands
+      admit a nonnegative first heat and a pulse within those bounds exactly
+      when the inferred first-heat interval is nonempty.
   - declaration: LeanPool.StefanFrontInterface.positive_advance_feasible
     informal: >-
       Positive delivered heat realizes a target with positive latent heat
