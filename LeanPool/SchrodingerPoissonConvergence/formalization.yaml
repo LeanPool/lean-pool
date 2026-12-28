@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Standing Schrödinger–Poisson convergence on a cubic lattice
+  description: >-
+    Two prepared layers of the live coupled centered lattice evolution converge
+    to one positive localized standing Schrödinger–Poisson solution over each
+    fixed slow-time interval, including the demodulated matter phase.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 35Q55
+  - 35Q40
+sources:
+- title: LeanSchrodingerPoissonDerivation
+  id: https://github.com/gpartin/LeanSchrodingerPoissonDerivation/tree/c3f32afee05230e9efe7eefd585f81a0fec39e6e
+  relationship: other
+  note: Exact owner source of the downstream formalization.
+- title: Stationary solutions of the Schrödinger–Newton model — an ODE approach
+  id: https://arxiv.org/abs/0712.3103
+  relationship: other
+  note: Radial shooting approach of Choquard, Stubbe, and Vuffray.
+related_formalizations:
+- name: gpartin/LeanSchrodingerPoissonDerivation
+  id: https://github.com/gpartin/LeanSchrodingerPoissonDerivation/tree/c3f32afee05230e9efe7eefd585f81a0fec39e6e
+  relationship: adapts
+  note: Exact owner source revision.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19SchrodingerPoisson.choquard_live_slow_time_convergence
+  - declaration: C19SchrodingerPoisson.standing_uniform_error_tends_to_zero
+automation:
+  methods:
+  - method: other
+  notes: Predominantly AI-generated Lean proofs under research direction by G. D. Partin.
+review:
+  status: agent-reviewed
+  notes: The owner proof was audited. The scope is standing convergence for one nonzero profile.
