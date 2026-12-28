@@ -214,7 +214,7 @@ lemma fg_cone_isClosed [Fintype κ] (v : κ → E) :
 /-! ### Integration with the Mathlib `PointedCone` API
 
 We restate closedness in Mathlib's cone vocabulary. `PointedCone ℝ E` is
-`Submodule {c : ℝ // 0 ≤ c} E`; `PointedCone.hull ℝ s` is its conic hull. The bridge below
+`Submodule (Nonneg ℝ) E`; `PointedCone.hull ℝ s` is its conic hull. The bridge below
 identifies the span (as a set) with the engine's explicit conic-combination set, handling
 the `ℝ≥0`-vs-`ℝ` scalar action. -/
 
@@ -250,9 +250,7 @@ private lemma hull_eq_engine {s : Set E} [Fintype s] :
     rintro x ⟨c, hc, rfl⟩
     refine sum_mem (fun k _ => ?_)
     have hk : (k : E) ∈ PointedCone.hull ℝ s := PointedCone.subset_hull k.property
-    have hsm : c k • (k : E) = (⟨c k, hc k⟩ : {c : ℝ // 0 ≤ c}) • (k : E) := rfl
-    rw [hsm]
-    exact Submodule.smul_mem _ _ hk
+    exact PointedCone.smul_mem _ (hc k) hk
 
 /-- **A finitely generated pointed cone is closed** (Mathlib-API form). -/
 theorem hull_isClosed_of_finite {s : Set E} (hs : s.Finite) :
