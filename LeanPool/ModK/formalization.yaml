@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd4e5c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The 1 mod k chromatic index of d-degenerate graphs
+  description: A formalization of the 1 mod k edge-colouring theorem for finite simple d-degenerate graphs, including the sharpness construction for the paper's explicit 2-degenerate graph, the star bound, and the weighted-list sharpness lemma.
+  authors:
+  - Alegonca
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+  - 05C20
+  - 05C35
+sources:
+- title: The 1 mod k chromatic index of d-degenerate graphs
+  id: https://arxiv.org/abs/2612.35798
+  relationship: formalizes
+- title: Upstream Lean formalization
+  id: https://github.com/Alegonca/modk-degenerate-lean/tree/f8dfe6f00f4bea6a474a8cf917dc8be72630344206314a948efc02a0a38bd2d9
+  relationship: formalizes
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ModK.modk_chromatic_index_degenerate
+  - declaration: ModK.modk_sharp
+  - declaration: ModK.Gk_index_eq
+  - declaration: ModK.star_sharp
+  - declaration: ModK.weighted_sharp
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were predominantly produced by an AI system and checked by Lean.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
