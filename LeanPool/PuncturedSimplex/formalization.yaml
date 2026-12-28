@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: Farthest cosets of punctured binary simplex codes
+  description: A binary linear code of dimension r ≥ 15 and length 2^r − k with distinct nonzero coordinate
+    functionals has covering radius 2^(r−1) − k for 1 ≤ k ≤ r. For k < r exactly one coset attains
+    the radius. At k = r the missing nonzero functionals determine which of three counts occurs. All
+    three are attained in every such dimension as the deleted set varies.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - cs.IT
+  - math.CO
+  msc2020:
+  - 94B05
+sources:
+- title: Farthest cosets of punctured binary simplex codes
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/70fca29421f52ee555c1182f27f834a3fc81eaaf
+  type: other
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: Both main results and their proof modules come from this MIT development. The independent
+    comparison uses its Challenge.lean and DualIndex.lean. The Lean Pool exercises import the implementation
+    through the regular project modules.
+- title: Covering Radius—Survey and Recent Results
+  type: article
+  authors:
+  - G. D. Cohen
+  - M. G. Karpovsky
+  - H. F. Mattson, Jr.
+  - J. R. Schatz
+  relationship: background
+  id: https://sites.bu.edu/mark/files/2018/02/78-covering-radius.pdf#page=3
+  note: IEEE Transactions on Information Theory 31 (1985), p. 330, after Lemma 1. The source cites
+    the unpunctured case and the change in radius on deleting one column.
+- title: On the cosets of the simplex code
+  type: article
+  authors:
+  - T. Helleseth
+  - H. F. Mattson, Jr.
+  relationship: background
+  id: https://www.sciencedirect.com/science/article/pii/0012365X85900251
+  note: Discrete Mathematics 56 (1985). The source cites the abstract for uniqueness of the farthest
+    coset of the full simplex code.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    prompting_notes: Codex developed the proof and verification material under the maintainer’s direction
+      and adapted the existing Lean source for the project layout.
+  - method: agent
+    models:
+    - DeepSeek
+    - MiMo
+    prompting_notes: Earlier exploration and checks in the wider project. The source does not assign
+      individual Lean declarations to these models.
+  notes: Ranbaixin maintains the project. OpenAI Codex developed the Lean proofs and verification
+    material, prepared the source edition and separately reviewed the mathematics and the source mapping.
+    OpenAI Codex also prepared this adaptation. The wider project used DeepSeek and MiMo for earlier
+    exploration and checks. No model output serves as an axiom.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Separate Codex sessions reviewed the source mathematics and the correspondence with the original
+    statements. This describes the source review. No human peer review is claimed.
+fidelity:
+  divergences: The two main theorem names, statements and proof arguments are retained. The port qualifies
+    local imports and removes local heartbeat settings. The count uses fixed coordinates. The rank
+    threshold is sufficient and no claim of optimality or priority is made.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PuncturedSimplex.exact_counts
+    sorry_count: 0
+  - declaration: PuncturedSimplex.check_spectrum
+    sorry_count: 0
+  notes: The source counts exclude the two intentional holes in the separate exercises. The MIT notice
+    is preserved in the entry module. The contribution headers use Apache-2.0.
+related_formalizations:
+- name: Farthest cosets of punctured binary simplex codes
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/70fca29421f52ee555c1182f27f834a3fc81eaaf
+  relationship: adapts
+  note: Both main results and their proof modules come from this MIT development. The independent
+    comparison uses its Challenge.lean and DualIndex.lean. The Lean Pool exercises import the implementation
+    through the regular project modules.
