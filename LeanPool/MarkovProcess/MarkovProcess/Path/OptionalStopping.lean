@@ -131,7 +131,7 @@ theorem integral_apply_eq_of_finite_range (hM : Martingale M ℱ mu)
     obtain ⟨omega, rfl⟩ := hfin.mem_toFinset.mp hv
     exact hu omega
   rw [← setIntegral_condExp (ℱ.le v) (hMint u) (hmeas v)]
-  exact (setIntegral_congr_ae (hmeas' v) ((hM.condExp_ae_eq v u hle).mono fun _ hx _ ↦ hx)).symm
+  exact (setIntegral_congr_ae (hmeas' v) ((hM.condExp_ae_eq hle).mono fun _ hx _ ↦ hx)).symm
 
 end FiniteRange
 
@@ -162,9 +162,9 @@ private theorem isStoppingTime_dyadicCeilingIndex {T : Omega → NNReal}
 /-- Sampling a supermartingale at dyadic grid points gives a discrete supermartingale. -/
 private theorem dyadicSample_supermartingale (hM : Supermartingale M ℱ mu) (n : ℕ) :
     Supermartingale (fun k ↦ M (dyadicGrid n k)) (dyadicFiltration n ℱ) mu := by
-  refine ⟨fun k ↦ hM.stronglyAdapted (dyadicGrid n k), ?_, fun k ↦ hM.condExp_ae_le.2 (dyadicGrid n k)⟩
-  intro k l hkl
-  exact hM.condExp_ae_le.1 _ _ (monotone_dyadicGrid n hkl)
+  exact ⟨fun k ↦ hM.stronglyAdapted (dyadicGrid n k),
+    fun {_ _} hkl ↦ hM.condExp_ae_le (monotone_dyadicGrid n hkl),
+    fun k ↦ hM.integrable (dyadicGrid n k)⟩
 
 /-- One dyadic grid step is at most one. -/
 private theorem inv_two_pow_le_one (n : ℕ) : ((2 : NNReal) ^ n)⁻¹ ≤ 1 := by
