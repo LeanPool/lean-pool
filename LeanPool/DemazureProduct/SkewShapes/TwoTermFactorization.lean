@@ -409,7 +409,9 @@ noncomputable def ShapeFactorization.ofDprod (p : DemazureFactorization S) :
   have hdprod : A.val.σ ⋆ B.val.σ = S.σ := by
     rw [← lerEquiv_apply A, ← lelEquiv_apply B, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
     exact p.property.2.2
-  ⟨A.val, B.val, A.property, B.property, ((dprod_iff A.property B.property).mp hdprod).1, ((dprod_iff A.property B.property).mp hdprod).2⟩
+  ⟨A.val, B.val, A.property, B.property,
+    ((dprod_iff A.property B.property).mp hdprod).1,
+    ((dprod_iff A.property B.property).mp hdprod).2⟩
 
 lemma ShapeFactorization.ofDprod_A_σ (p : DemazureFactorization S) :
     (ofDprod p).A.σ = p.val.1 := by
