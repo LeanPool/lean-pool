@@ -17,13 +17,11 @@ Source: doi:10.1007/s00012-012-0185-0
 Authors: Michel Hua
 Status: verified
 Main declarations: `LeanPool.ManySortedBirkhoff.birkhoff_iff_isUnionStable`,
-  `LeanPool.ManySortedBirkhoff.birkhoff_finite`,
-  `LeanPool.ManySortedBirkhoff.birkhoff_one_sort`,
+  `LeanPool.ManySortedBirkhoff.birkhoff_finite`, `LeanPool.ManySortedBirkhoff.birkhoff_one_sort`,
   `LeanPool.ManySortedBirkhoff.SortTheory.birkhoff_fails_infinitely_many_sorts`,
   `LeanPool.ManySortedBirkhoff.birkhoff_quotient_models_isEquivalence`,
   `LeanPool.ManySortedBirkhoff.reflection_of_isStableClass`,
-  `LeanPool.ManySortedBirkhoff.baseValues_monadic`,
-  `LeanPool.ManySortedBirkhoff.birkhoff_monadic`
+  `LeanPool.ManySortedBirkhoff.baseValues_monadic`, `LeanPool.ManySortedBirkhoff.birkhoff_monadic`
 Tags: birkhoff-variety-theorem, many-sorted-algebras, algebraic-theories, monadicity
 MSC: 08B05, 08A68, 18C10
 -/
