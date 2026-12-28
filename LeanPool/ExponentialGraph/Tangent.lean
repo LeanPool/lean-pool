@@ -53,11 +53,11 @@ private theorem coeff_X_mul_pderiv {R : Type*} [CommRing R] {σ : Type*}
   | add p q hp hq =>
     simp only [map_add, mul_add, AddMonoidAlgebra.coeff_add, add_apply, hp, hq]
   | monomial d r =>
-    rw [X_mul_pderiv_monomial, AddMonoidAlgebra.coeff_smul, nsmul_eq_mul]
+    rw [X_mul_pderiv_monomial, AddMonoidAlgebra.coeff_smul_apply, nsmul_eq_mul]
     by_cases h : d = e
     · subst d
       rfl
-    · simp [coeff_monomial, h]
+    · simp [coeff_monomial, Ne.symm h]
 
 /-- The coefficient identity used in the invariant-subspace argument. -/
 theorem coeff_tangent {R : Type*} [CommRing R] {n : ℕ} (i : Fin n)
