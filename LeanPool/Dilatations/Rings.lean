@@ -48,7 +48,8 @@ lemma prod_span' (f : ι → A') (s : Finset ι) :
       Finset.prod_insert hi]
 
 lemma prod_map (f : ι → Ideal A') (s : Finset ι) (χ : F') :
-    Ideal.map χ (∏ i ∈ s, f i) = ∏ i ∈ s, Ideal.map χ (f i) := by
+    Ideal.map (RingHomClass.toRingHom χ) (∏ i ∈ s, f i) =
+      ∏ i ∈ s, Ideal.map (RingHomClass.toRingHom χ) (f i) := by
   classical
   induction s using Finset.induction_on with
   | empty => simp [Ideal.map_top]
@@ -544,7 +545,8 @@ scoped notation : max m"/."ν => frac ν m
 lemma frac_add_frac (v w : M^ℕ) (m : M.LargeIdeal ^ v) (n : M.LargeIdeal ^ w) :
     (m/.v) + (n/.w) =
     (⟨(m : A') * M.elem ^ w + (n : A') * M.elem ^ v, Ideal.add_mem _
-      (Ideal.mem_familyPow_add m.property (Ideal.mem_familyPow_of_mem fun i _ ↦ elem_mem_LargeIdeal M i))
+      (Ideal.mem_familyPow_add m.property
+        (Ideal.mem_familyPow_of_mem fun i _ ↦ elem_mem_LargeIdeal M i))
       (add_comm v w ▸
         Ideal.mem_familyPow_add n.property (Ideal.mem_familyPow_of_mem fun i _ ↦ elem_mem_LargeIdeal
           M i))⟩) /. (v + w) := by
@@ -739,7 +741,7 @@ lemma toDilatation_algebraMap (a : A') :
 
 /-- Reindexing is an isomorphism of algebras over the original commutative semiring. -/
 noncomputable def reindexAlgEquiv : A'[M.reindex] ≃ₐ[A'] A'[M] :=
-  { reindexRingEquiv with commutes' := toDilatation_algebraMap }
+  AlgEquiv.ofCommutes reindexRingEquiv toDilatation_algebraMap
 
 lemma algebraMap_mul_fraction (ν : M^ℕ) (num : A') (hnum : num ∈ M.LargeIdeal ^ ν) :
     algebraMap A' A'[M] (M.elem ^ ν) * frac ν ⟨num, hnum⟩ = algebraMap A' A'[M] num := by
@@ -804,8 +806,9 @@ lemma cond_univ_implies_large_cond [Algebra A' B']
      intro v
      simp only [familyPow_def, Finsupp.prod, map_prod, map_pow]
      rw [Ideal.prod_span']
-     simp [← Ideal.span_singleton_pow, gen]
-     simp [Ideal.prod_map, Ideal.map_pow]
+     simp only [← Ideal.span_singleton_pow, gen]
+     rw [← Ideal.mapHom_apply, map_prod]
+     simp only [Ideal.mapHom_apply, Ideal.map_pow]
 
 lemma equ_trivial_image_divisor_ring [Algebra A' B'] :
     ∀ i, Ideal.map (algebraMap A' B') (Ideal.span {M.elem i})=
