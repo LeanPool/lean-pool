@@ -18,14 +18,15 @@ namespace PhaseRetrieval
 public theorem integral_norm_sq_fourier_sum {ι : Type*} [Fintype ι]
     {period : ℝ} [Fact (0 < period)] (frequencies : ι ↪ ℤ) (coefficients : ι → ℂ) :
     (∫ t : AddCircle period,
-      ‖∑ i : ι, coefficients i * AddCircle.fourier (frequencies i) t‖ ^ 2 ∂AddCircle.haarAddCircle) =
+      ‖∑ i : ι, coefficients i * AddCircle.fourier (frequencies i) t‖ ^ 2
+        ∂AddCircle.haarAddCircle) =
       ∑ i : ι, ‖coefficients i‖ ^ 2 := by
   let polynomial : C(AddCircle period, ℂ) :=
     ∑ i : ι, coefficients i • AddCircle.fourier (frequencies i)
   let vector := (ContinuousMap.toLp (α := AddCircle period) 2 AddCircle.haarAddCircle ℂ)
     polynomial
   have hvector : vector = ∑ i : ι, coefficients i • AddCircle.fourierLp 2 (frequencies i) := by
-    simp only [vector, polynomial, fourierLp, map_sum, map_smul]
+    simp only [vector, polynomial, map_sum, map_smul]
   have horth : Orthonormal ℂ (fun i : ι => AddCircle.fourierLp (T := period) 2 (frequencies i)) :=
     (AddCircle.orthonormal_fourier (T := period)).comp frequencies frequencies.injective
   have hinner : inner ℂ vector vector = (∑ i : ι, ‖coefficients i‖ ^ 2 : ℝ) := by
@@ -38,7 +39,8 @@ public theorem integral_norm_sq_fourier_sum {ι : Type*} [Fintype ι]
   have hint := L2.integrable_inner (𝕜 := ℂ) vector vector
   calc
     (∫ t : AddCircle period,
-        ‖∑ i : ι, coefficients i * AddCircle.fourier (frequencies i) t‖ ^ 2 ∂AddCircle.haarAddCircle) =
+        ‖∑ i : ι, coefficients i * AddCircle.fourier (frequencies i) t‖ ^ 2
+          ∂AddCircle.haarAddCircle) =
         (inner ℂ vector vector).re := by
       rw [L2.inner_def]
       change _ = Complex.reCLM _
