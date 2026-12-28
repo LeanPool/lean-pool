@@ -136,7 +136,7 @@ theorem exists_positiveLinearMap_of_nonneg_testFunctional (T : 𝓓(Ω, ℝ) →
     { carrier := {f | ∀ x, 0 ≤ f x}
       zero_mem' := fun _ => le_rfl
       add_mem' := fun hf hg x => add_nonneg (hf x) (hg x)
-      smul_mem' := fun c _ hf x => mul_nonneg c.property (hf x) }
+      smul_mem' := fun c _ hf x => mul_nonneg c.val_nonneg (hf x) }
   have hp : ∀ x : p.domain, (x : C_c(Ω, ℝ)) ∈ s → 0 ≤ p x := by
     intro x hx
     change 0 ≤ T (e.symm x)
