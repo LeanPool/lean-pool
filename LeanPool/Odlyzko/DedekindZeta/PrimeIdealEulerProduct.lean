@@ -85,9 +85,8 @@ theorem inverseNormPower_idealOfPrimeFactors
             ((m.map (primeIdealNorm K)).prod : ℂ)) ^ (-s) =
           (primeIdealNorm K P : ℂ) ^ (-s) *
             ((m.map (primeIdealNorm K)).prod : ℂ) ^ (-s) by
-        simpa only [ofReal_natCast] using mul_cpow_ofReal_nonneg
-          (Nat.cast_nonneg (primeIdealNorm K P))
-          (Nat.cast_nonneg (m.map (primeIdealNorm K)).prod) (-s)]
+        exact Complex.natCast_mul_cpow (primeIdealNorm K P)
+          ((m.map (primeIdealNorm K)).prod : ℂ) (-s)]
       rw [ih]
       rfl
 
