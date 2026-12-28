@@ -171,7 +171,23 @@ theorem frontSegmentEnergy_step {c q : Rat}
   unfold frontStep segEnergy densityL densityR
   have rightDensity : ∀ (u : WaveState) i, (u.rr i * u.rr i + u.rl i * u.rl i) =
       (u.rl i * u.rl i + u.rr i * u.rr i) := fun _ _ => add_comm _ _
-  simp only [rightDensity, step_lr, step_rl, steppedLl, steppedRr]
+  have swapRight : ∀ i,
+      ((match i with
+        | 0 => outR 1 (c * q) (s.lr 0) (s.rl 0)
+        | j + 1 => s.rr j) *
+        (match i with
+        | 0 => outR 1 (c * q) (s.lr 0) (s.rl 0)
+        | j + 1 => s.rr j) +
+        s.rl (i + 1) * s.rl (i + 1)) / (c * q) =
+      (s.rl (i + 1) * s.rl (i + 1) +
+        (match i with
+        | 0 => outR 1 (c * q) (s.lr 0) (s.rl 0)
+        | j + 1 => s.rr j) *
+        (match i with
+        | 0 => outR 1 (c * q) (s.lr 0) (s.rl 0)
+        | j + 1 => s.rr j)) / (c * q) :=
+    fun _ => congrArg (· / (c * q)) (add_comm _ _)
+  simp only [rightDensity, step_lr, step_rl, steppedLl, steppedRr, swapRight]
   simp only [pow_two] at left right scatter ⊢
   linear_combination left + right - scatter
 
