@@ -135,7 +135,7 @@ private noncomputable def tdFun {r k t m : ℕ}
       rw [tdBlockEquiv_symm_snd hM h]
       exact q.2.isLt
     let c' := K b.1 b.2 l ⟨p.1, hfst⟩ ⟨q.1, hsnd⟩
-    ⟨c'.1, ⟨(tdCoord M c'.1 b.1 b.2).val, c'.2⟩⟩
+    ⟨c'.val, ⟨(tdCoord M c'.val b.1 b.2).val, c'.property⟩⟩
 
 private lemma tdFun_of_eq {r k t m : ℕ}
     {M : Fin (k + t - 2) → LatinSquare (Fin m)} (hM : AreMutuallyOrthogonal M)
@@ -160,7 +160,7 @@ private lemma tdFun_of_ne {r k t m : ℕ}
     let hq : (tdCoord M q.1 b.1 b.2).val < allSize q.1 := by
       rw [tdBlockEquiv_symm_snd hM h]; exact q.2.isLt
     let c' := K b.1 b.2 l ⟨p.1, hp⟩ ⟨q.1, hq⟩
-    tdFun hM hall G K l p q = ⟨c'.1, ⟨(tdCoord M c'.1 b.1 b.2).val, c'.2⟩⟩ := by
+    tdFun hM hall G K l p q = ⟨c'.val, ⟨(tdCoord M c'.val b.1 b.2).val, c'.property⟩⟩ := by
   dsimp only [tdFun]
   rw [dite_eq_right_of_eq_false (eq_false h)]
 
@@ -209,7 +209,7 @@ private lemma td_active_congr {r k t m : ℕ}
     (h2 : (tdCoord M c₂ b₁.1 b₁.2).val < allSize c₂)
     {c₁' c₂' : Fin (k + t)} (h1' : (tdCoord M c₁' b₂.1 b₂.2).val < allSize c₁')
     (h2' : (tdCoord M c₂' b₂.1 b₂.2).val < allSize c₂')
-    (heq : (K b₁.1 b₁.2 l ⟨c₁, h1⟩ ⟨c₂, h2⟩).1 = (K b₂.1 b₂.2 l ⟨c₁', h1'⟩ ⟨c₂', h2'⟩).1)
+    (heq : (K b₁.1 b₁.2 l ⟨c₁, h1⟩ ⟨c₂, h2⟩).val = (K b₂.1 b₂.2 l ⟨c₁', h1'⟩ ⟨c₂', h2'⟩).val)
     (h1'' : (tdCoord M c₁' b₁.1 b₁.2).val < allSize c₁')
     (h2'' : (tdCoord M c₂' b₁.1 b₁.2).val < allSize c₂') :
     K b₁.1 b₁.2 l ⟨c₁, h1⟩ ⟨c₂, h2⟩ = K b₁.1 b₁.2 l ⟨c₁', h1''⟩ ⟨c₂', h2''⟩ := by
@@ -541,7 +541,7 @@ theorem existsMols_of_truncated_td {r k t m : ℕ} (hk : 2 ≤ k)
           rw [hi]
           exact (tdCoord M (Fin.castAdd t i) x y).isLt⟩
       have hf : Function.Injective f := fun _ _ heq ↦
-        Fin.ext (congrArg (fun x ↦ x.1.val) heq)
+        Fin.ext (congrArg (fun x ↦ x.val.val) heq)
       simpa using Fintype.card_le_of_injective f hf
     have hhi : Fintype.card (Active x y) ≤ k + t := by
       simpa using Fintype.card_subtype_le
