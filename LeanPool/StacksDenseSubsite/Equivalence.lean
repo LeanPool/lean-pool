@@ -209,7 +209,7 @@ variable [q.IsFibered]
 
 omit [q.IsFibered] in
 /-- The arrows are glued in the extension along the arrows from the objects of `C`. -/
-theorem gluesHom [i.Full] [i.Faithful] (E : S) :
+theorem gluesHom [i.Full] (E : S) :
     GluesHom (proj q i) (CostructuredArrow.toOver i E) := GluesHom.of_id fun D c w hw β hβ hβw => by
   obtain ⟨pt, isOver, leg, cart, lw⟩ := c
   subst isOver
@@ -402,7 +402,7 @@ theorem map_gluedLeg {s s' : CostructuredArrow i E} (h : s ⟶ s') :
       (app_congr ((D.F.map_comp _ _).symm.trans (congrArg D.F.map h6)) _ _ _ _)
 
 /-- The objects are glued in the extension along the arrows from the objects of `C`. -/
-theorem gluesObj [q.IsFibered] (E : S) : GluesObj (proj q i) (CostructuredArrow.toOver i E) :=
+theorem gluesObj (E : S) : GluesObj (proj q i) (CostructuredArrow.toOver i E) :=
   fun D => ⟨{
     pt := glued D
     isOver := rfl

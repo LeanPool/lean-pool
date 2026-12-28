@@ -120,7 +120,7 @@ variable (hr : IsDescentStack (Restr.proj p i) J)
 include hr in
 /-- Gluing of arrows along a full covering diagram of objects of `C`. -/
 theorem gluesHom_of_restr {E : S} (h : GluesHom p (CostructuredArrow.toOver i E))
-    {P : I ⥤ CostructuredArrow i E} [P.Full] [P.Faithful]
+    {P : I ⥤ CostructuredArrow i E} [P.Full]
     (hP : Covers K (P ⋙ CostructuredArrow.toOver i E)) :
     GluesHom p (P ⋙ CostructuredArrow.toOver i E) :=
   h.trans (fun b => sliceBase_post P b ▸
