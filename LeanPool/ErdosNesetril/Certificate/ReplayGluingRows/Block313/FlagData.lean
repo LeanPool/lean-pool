@@ -18,8 +18,8 @@ public import LeanPool.ErdosNesetril.Certificate.ReplayFinSlices
 namespace EN.Certificate.ReplayGluingRows.Block313
 
 
-/-- The root size and ordered flag specifications of this certificate block. -/
-def block : CertificateBlock := ⟨5, #[
+/-- Consecutive flag keys, part 0. -/
+def blockChunk0 : Array FlagKey := #[
   ⟨0, 29, 31, 0⟩,
   ⟨0, 29, 31, 2⟩,
   ⟨0, 29, 31, 3⟩,
@@ -210,7 +210,11 @@ def block : CertificateBlock := ⟨5, #[
   ⟨1, 24877, 63, 14⟩,
   ⟨1, 24893, 63, 0⟩,
   ⟨1, 24893, 63, 2⟩,
-  ⟨1, 24893, 63, 3⟩,
+  ⟨1, 24893, 63, 3⟩
+]
+
+/-- Consecutive flag keys, part 1. -/
+def blockChunk1 : Array FlagKey := #[
   ⟨1, 24893, 63, 4⟩,
   ⟨1, 24893, 63, 5⟩,
   ⟨1, 24893, 63, 8⟩,
@@ -248,7 +252,11 @@ def block : CertificateBlock := ⟨5, #[
   ⟨1, 26941, 63, 11⟩,
   ⟨1, 26941, 63, 13⟩,
   ⟨1, 26941, 63, 14⟩
-], #[]⟩
+]
+
+/-- The root size and ordered flag specifications of this certificate block. -/
+def block : CertificateBlock :=
+  ⟨5, blockChunk0 ++ blockChunk1, #[]⟩
 
 /-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩

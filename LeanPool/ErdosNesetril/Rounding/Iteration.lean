@@ -916,17 +916,9 @@ theorem rounding_round (C₁ κ δ h : ℝ) (hC₁ : 1 ≤ C₁) (hκ : 1 ≤ κ
   let U (b : J → V → Option M) := uncoloured Y (fun c => (rules c).output Y (b c))
   let S := U a
   have hS : S ⊆ Y := Finset.sdiff_subset
-  have hCol : ∃ colour : ↥(Y \ S) → J, ∀ v w, X.Adj v.val w.val → colour v ≠ colour w := by
-    have hAvail (v : ↥(Y \ S)) : ∃ c : J, v.val ∈ (rules c).output Y (a c) := by
-      obtain ⟨hY, hNot⟩ := Finset.mem_sdiff.mp v.property
-      have h : v.val ∈ Finset.univ.biUnion (fun c => (rules c).output Y (a c)) := by
-        by_contra hh
-        exact hNot (Finset.mem_sdiff.mpr ⟨hY, hh⟩)
-      obtain ⟨c, _, hc⟩ := Finset.mem_biUnion.mp h
-      exact ⟨c, hc⟩
-    choose colour hColour using hAvail
-    exact ⟨colour, fun v w h he => (rules (colour v)).independent_output Y (a (colour v))
-      (hColour v) (he.symm ▸ hColour w) h⟩
+  let : LinearOrder J := LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective
+  have hCol := colour_of_outputs (X := X) Y (fun c => (rules c).output Y (a c))
+    (fun c _ _ hv hw => (rules c).independent_output Y (a c) hv hw)
   have hm : (m : ℝ) ≤ κ * N := by
     have h' : (m : ℝ) ≤ (k : ℝ) * m :=
       le_mul_of_one_le_left (Nat.cast_nonneg _) (by exact_mod_cast hk)

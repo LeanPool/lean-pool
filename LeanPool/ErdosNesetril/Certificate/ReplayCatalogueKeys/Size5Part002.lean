@@ -206,8 +206,8 @@ theorem keys62_valid (k : PatternKey) (hk : k ∈ keys62) : ∃ K, serialize K =
   obtain ⟨K, _, he⟩ := List.mem_map.mp hk
   exact ⟨K, he⟩
 
-/-- The serialized canonical patterns for active graph mask 63. -/
-def keys63 : List PatternKey := [
+/-- Consecutive entries of keys63, part 0. -/
+def keys63Chunk0 : List PatternKey := [
   ⟨5, 63, 0, 0, #[0, 0, 0, 0, 0]⟩,
   ⟨5, 63, 0, 0, #[0, 0, 0, 0, 1]⟩,
   ⟨5, 63, 0, 0, #[0, 0, 0, 0, 2]⟩,
@@ -398,7 +398,11 @@ def keys63 : List PatternKey := [
   ⟨5, 63, 3, 3, #[1, 0, 0, 1, 0]⟩,
   ⟨5, 63, 3, 3, #[1, 1, 0, 0, 0]⟩,
   ⟨5, 63, 3, 3, #[2, 0, 0, 0, 0]⟩,
-  ⟨5, 63, 3, 4, #[0, 0, 0, 0, 0]⟩,
+  ⟨5, 63, 3, 4, #[0, 0, 0, 0, 0]⟩
+]
+
+/-- Consecutive entries of keys63, part 1. -/
+def keys63Chunk1 : List PatternKey := [
   ⟨5, 63, 3, 4, #[0, 0, 0, 0, 1]⟩,
   ⟨5, 63, 3, 4, #[0, 0, 0, 0, 2]⟩,
   ⟨5, 63, 3, 4, #[0, 0, 0, 1, 0]⟩,
@@ -457,6 +461,10 @@ def keys63 : List PatternKey := [
   ⟨5, 63, 4, 5, #[1, 1, 0, 0, 0]⟩,
   ⟨5, 63, 4, 5, #[2, 0, 0, 0, 0]⟩
 ]
+
+/-- The serialized canonical patterns for active graph mask 63. -/
+def keys63 : List PatternKey :=
+  keys63Chunk0 ++ keys63Chunk1
 
 theorem keys63_eq : compactKeysOfMask (63 : ActiveMask 3)
     (compactStabilizer (63 : ActiveMask 3)) = keys63 := by
@@ -876,8 +884,8 @@ theorem keys185_valid (k : PatternKey) (hk : k ∈ keys185) : ∃ K, serialize K
   obtain ⟨K, _, he⟩ := List.mem_map.mp hk
   exact ⟨K, he⟩
 
-/-- The serialized canonical patterns for active graph mask 187. -/
-def keys187 : List PatternKey := [
+/-- Consecutive entries of keys187, part 0. -/
+def keys187Chunk0 : List PatternKey := [
   ⟨5, 187, 0, 0, #[0, 0, 0, 0, 0]⟩,
   ⟨5, 187, 0, 0, #[0, 0, 0, 0, 1]⟩,
   ⟨5, 187, 0, 0, #[0, 0, 0, 0, 2]⟩,
@@ -1068,7 +1076,11 @@ def keys187 : List PatternKey := [
   ⟨5, 187, 4, 4, #[1, 0, 0, 1, 0]⟩,
   ⟨5, 187, 4, 4, #[1, 0, 1, 0, 0]⟩,
   ⟨5, 187, 4, 4, #[2, 0, 0, 0, 0]⟩,
-  ⟨5, 187, 4, 5, #[0, 0, 0, 0, 0]⟩,
+  ⟨5, 187, 4, 5, #[0, 0, 0, 0, 0]⟩
+]
+
+/-- Consecutive entries of keys187, part 1. -/
+def keys187Chunk1 : List PatternKey := [
   ⟨5, 187, 4, 5, #[0, 0, 0, 0, 1]⟩,
   ⟨5, 187, 4, 5, #[0, 0, 0, 0, 2]⟩,
   ⟨5, 187, 4, 5, #[0, 0, 0, 1, 0]⟩,
@@ -1127,6 +1139,10 @@ def keys187 : List PatternKey := [
   ⟨5, 187, 5, 7, #[1, 0, 1, 0, 0]⟩,
   ⟨5, 187, 5, 7, #[2, 0, 0, 0, 0]⟩
 ]
+
+/-- The serialized canonical patterns for active graph mask 187. -/
+def keys187 : List PatternKey :=
+  keys187Chunk0 ++ keys187Chunk1
 
 theorem keys187_eq : compactKeysOfMask (187 : ActiveMask 3)
     (compactStabilizer (187 : ActiveMask 3)) = keys187 := by

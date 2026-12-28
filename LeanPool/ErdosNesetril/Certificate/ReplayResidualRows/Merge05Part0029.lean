@@ -7167,8 +7167,9 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0029
 noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.Merge04Part0058.source ++
     EN.Certificate.ReplayResidualRows.Merge04Part0059.source
-/-- The successive input slice sizes used by this coefficient collection stage. -/
-noncomputable def schedule : List (ℕ × ℕ × ℕ) := [(0, 512, 0), (0, 512, 0), (0, 512, 0), (0,
+/-- Consecutive entries of schedule, part 0. -/
+noncomputable def scheduleChunk0 : List (ℕ × ℕ × ℕ) := [
+  (0, 512, 0), (0, 512, 0), (0, 512, 0), (0,
     512, 0), (0, 512, 0), (367, 145,
     (certificateNumeral% "663097648546382189540509664195761120133941534396463623253951969190879\
     329350044500710741")
@@ -7354,7 +7355,12 @@ noncomputable def schedule : List (ℕ × ℕ × ℕ) := [(0, 512, 0), (0, 512, 
     7955895186519502445843079428371512772071978567486751953246070700335256067363474902189230\
     2420458201472603159889689677223997236047658083163022692067366629335695597321098662120756\
     927717190618989057698219022785054553932404246353272847210255429")
-    ), (374, 355,
+    )
+]
+
+/-- Consecutive entries of schedule, part 1. -/
+noncomputable def scheduleChunk1 : List (ℕ × ℕ × ℕ) := [
+  (374, 355,
     (certificateNumeral% "243218104671620995711134353868089233279137981692011753245862457832581\
     0246407285952660011036144289833243227135584908194028657454181825514350835826330381653758\
     8936996431156756647813999356061557847856514105574957659157823843981961432700514002534118\
@@ -7451,7 +7457,12 @@ noncomputable def schedule : List (ℕ × ℕ × ℕ) := [(0, 512, 0), (0, 512, 
     4779829439251375437864498743974644508568472913610687551098751616")
     ), (188, 170,
     (certificateNumeral% "508000035617499920605806162054370453940407748112302677849238985928723\
-    267787710286179222163915959827566139195020385386289849598367780705816390280"))]
+    267787710286179222163915959827566139195020385386289849598367780705816390280"))
+]
+
+/-- The successive input slice sizes used by this coefficient collection stage. -/
+noncomputable def schedule : List (ℕ × ℕ × ℕ) :=
+  scheduleChunk0 ++ scheduleChunk1
 /-- The ordered weighted pattern rows for this part of the replay. -/
 noncomputable def rows : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.Merge05Part0029Slice000.rows ++
