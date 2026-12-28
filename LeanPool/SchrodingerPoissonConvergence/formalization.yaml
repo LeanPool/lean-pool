@@ -4,8 +4,8 @@ project:
   name: Standing Schrödinger–Poisson convergence on a cubic lattice
   description: >-
     Two prepared layers of the live coupled centered lattice evolution converge
-    to one positive localized standing Schrödinger–Poisson solution over each
-    fixed slow-time interval, including the demodulated matter phase.
+    to one nonzero weighted localized standing Schrödinger–Poisson profile over
+    each fixed slow-time interval, including the demodulated matter phase.
   authors:
   - G. D. Partin
   license: MIT
