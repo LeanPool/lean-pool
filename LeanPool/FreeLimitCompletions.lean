@@ -11,7 +11,7 @@ public import LeanPool.FreeLimitCompletions.Existence
 /-!
 # Free completions of categories under a class of limits and colimits
 
-Source: http://www.tac.mta.ca/tac/reprints/articles/10/tr10.pdf
+Source: url:http://www.tac.mta.ca/tac/reprints/articles/10/tr10.pdf
 Authors: Michel Hua
 Status: verified
 Main declarations: `LeanPool.FreeLimitCompletions.exists_isFreeCompletion`,
