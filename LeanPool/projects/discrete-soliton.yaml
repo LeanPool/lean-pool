@@ -29,13 +29,11 @@ license: Apache-2.0
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: DiscreteSoliton original Lean development
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/b2f96cde2973af6633306dde2b18293c4151b3e2/LeanPool/DiscreteSoliton
   github_repo: malahydeal/lean-pool
   license: Apache-2.0
