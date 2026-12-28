@@ -34,8 +34,8 @@ by the projection of the preceding file. Conversely, if it holds, the quotient o
 in the closed subgroup of `(σ₃σ₂σ₁)⁴`; it is also in the kernel of the map `B̂₄ → Ẑ` with
 `σ_i ↦ 1`, since `f` is in the derived subgroup, so it is `1`.
 
-The equivalence is known: it is attributed to Ihara and Matsumoto in section 3 of the article of
-Furusho, under the relation (I), with the remark that (I) need not be assumed.
+The equivalence is attributed to Ihara and Matsumoto in §2 of Furusho's article, immediately
+after Lemma 6 on p. 551, under the relation (I), with the remark that (I) need not be assumed.
 
 ## References
 
@@ -474,7 +474,8 @@ lemma eq_one_of_exponent {χ : B4Hat →ₜ* TauCeti.zHat.{0}}
   exact map_one (TauCeti.zHat.lift.{0} B4Hat.omega)
 
 /-- **The relation (III) in `K̂₄` and the pentagon in `K̂(0, 5)` are equivalent**, for `f` in the
-closed derived subgroup of `F̂₂`. The relation (I) is not assumed. -/
+closed derived subgroup of `F̂₂`. Furusho attributes this equivalence to Ihara and Matsumoto in
+§2, immediately after Lemma 6 on p. 551. The relation (I) is not assumed. -/
 theorem relIIIBraid_iff {f : π} (hf : f ∈ (commutator π).topologicalClosure) :
     RelIIIBraid hb f ↔ RelIIIPure hb f := by
   rw [relIIIPure_iff, ← four_term_iff hf]
