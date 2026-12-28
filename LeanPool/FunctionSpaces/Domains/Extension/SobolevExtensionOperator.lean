@@ -83,6 +83,7 @@ variable {O : Opens V} {U : Set V} {C : ℝ≥0∞}
 the jet of the classes of `f` and `g_i`. -/
 theorem extendsSobolev (E : SobolevExtensionOp p O U C) (hUO : U ⊆ O) :
     ExtendsSobolev p O U C := by
+  rw [extendsSobolev_iff_lp (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne']
   intro f g hf hg hfg
   let u : weakSobolevJet p O := ⟨(hf.toLp f, fun i => (hg i).toLp (g i)), fun i =>
     (hfg i).congr_ae hf.coeFn_toLp.symm (hg i).coeFn_toLp.symm⟩

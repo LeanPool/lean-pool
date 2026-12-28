@@ -366,7 +366,7 @@ theorem exists_memLp_ae_eq_of_memSobolev_one {p r : ℝ≥0∞} [Fact (1 ≤ p)]
         ‖u‖ₑ ≤ eLpNormLESNormFDerivOfEqInnerConst (volume : Measure V) p.toReal *
           ∑ k, ‖G k‖ₑ := by
   choose G hG using fun k : Fin (finrank ℝ V) =>
-    (memSobolev_iff_exists_hasWeakLineDeriv f).1 hf 1 le_rfl (fun _ => gridBasis V k)
+    (memSobolev_iff_exists_hasWeakLineDeriv_of_pos f).1 hf 1 le_rfl (fun _ => gridBasis V k)
   exact ⟨G, hG, exists_memLp_ae_eq_of_hasWeakLineDeriv_one hr hs hG⟩
 
 /-- **`W^1_p ↪ L_r` with the exponents `1/r + 1/n = 1/p`**, the form of TauCeti's
@@ -396,7 +396,7 @@ theorem exists_hasWeakLineDeriv_memLp_of_memSobolev_of_lt {m : ℕ}
     {f : Lp ℂ 1 (volume : Measure V)} (hf : MemSobolev m f) {q : ℝ≥0∞}
     (hq : q ≠ ∞) (hs : nikolskiiExponent (finrank ℝ V) 1 q = 1) {k : ℕ} (hk : k < m)
     (v : Fin k → V) : ∃ u : Lp ℂ q (volume : Measure V), HasWeakLineDeriv ⊤ v f u := by
-  have hder := (memSobolev_iff_exists_hasWeakLineDeriv f).1 hf
+  have hder := (memSobolev_iff_exists_hasWeakLineDeriv_of_pos f).1 hf
   obtain ⟨G, hG⟩ := hder k hk.le v
   choose H hH using fun j : Fin (finrank ℝ V) => hder (k + 1) hk (Fin.cons (gridBasis V j) v)
   obtain ⟨u, hu, -⟩ := exists_memLp_ae_eq_of_hasWeakLineDeriv_one hq hs
@@ -430,7 +430,8 @@ theorem exists_memLp_ae_eq_of_memSobolev_one_of_eq {m : ℕ} (hm : 1 ≤ m) {r :
   have hff' : (f' : V → ℂ) =ᵐ[volume] f := by
     have h := hf'.unique (hasWeakLineDeriv_fin_zero _ hf'.1)
     rwa [volume_restrict_top] at h
-  have hS : MemSobolev (m - 1) f' := (memSobolev_iff_exists_hasWeakLineDeriv f').2 fun k hk v => by
+  have hS : MemSobolev (m - 1) f' := by
+    refine (memSobolev_iff_exists_hasWeakLineDeriv_of_pos f').2 fun k hk v => ?_
     obtain ⟨u, hu⟩ := exists_hasWeakLineDeriv_memLp_of_memSobolev_of_lt hf hq hq1s
       (by omega : k < m) v
     refine ⟨u, hu.congr_ae ?_ EventuallyEq.rfl⟩

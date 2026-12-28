@@ -40,7 +40,8 @@ the distribution `φ ↦ ∫ φ f` on `Ω` (Mathlib's `Distribution.ofFun`, test
   (`Rd.HasWeakLineDeriv.of_tendsto`).
 * **Sobolev spaces**: `Rd.MemWeakSobolev Ω m p f` says that `f` and all its weak derivatives of
   order at most `m` lie in `L_p(Ω)`; `Rd.MemSobolev m f` is the case `Ω = V` for `f ∈ L_p(V)`,
-  with the weak derivatives as classes in `L_p(V)` (`Rd.memSobolev_iff_exists_hasWeakLineDeriv`;
+  with the weak derivatives as classes in `L_p(V)`
+  (`Rd.memSobolev_iff_exists_hasWeakLineDeriv_of_pos`;
   for `m = 1`, weak derivatives in every direction suffice,
   `Rd.memSobolev_one_of_forall_hasWeakLineDeriv`), closed under finite sums
   (`Rd.MemSobolev.sum`).
@@ -56,6 +57,51 @@ open MeasureTheory Filter Topology TopologicalSpace
 open scoped ENNReal SchwartzMap LineDeriv Distributions
 
 namespace Rd
+
+/-- The a.e. equivalence classes with finite `eLpNorm`, including all a.e. strongly measurable
+functions at exponent zero. For nonzero exponents this is the carrier of Mathlib's `Lp`. -/
+def SeminormLp {α : Type*} (E : Type*) [MeasurableSpace α] [NormedAddCommGroup E]
+    (p : ℝ≥0∞) (μ : Measure α) :=
+  {f : α →ₘ[μ] E // eLpNorm f p μ < ∞}
+
+namespace SeminormLp
+
+variable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E]
+  {p : ℝ≥0∞} {μ : Measure α}
+
+noncomputable instance : CoeFun (SeminormLp E p μ) (fun _ => α → E) :=
+  ⟨fun f => f.1⟩
+
+/-- The defining finiteness property of an element of `SeminormLp`. -/
+theorem eLpNorm_lt_top (f : SeminormLp E p μ) : MeasureTheory.eLpNorm f p μ < ∞ :=
+  f.2
+
+/-- Every `Lp` class has finite `eLpNorm`. -/
+def ofLp (f : Lp E p μ) : SeminormLp E p μ :=
+  ⟨f.val, (Lp.memLp f).eLpNorm_lt_top⟩
+
+/-- At nonzero exponents a finite-seminorm class belongs to Mathlib's `Lp`. -/
+def toLp (hp : p ≠ 0) (f : SeminormLp E p μ) : Lp E p μ :=
+  ⟨f.1, (Lp.mem_Lp_iff_eLpNorm_lt_top_of_ne_zero hp).2 f.2⟩
+
+/-- Passing from the `Lp` class to its finite-seminorm class preserves its representative. -/
+theorem coeFn_ofLp (f : Lp E p μ) : ((ofLp f : SeminormLp E p μ) : α → E) = f :=
+  rfl
+
+/-- Passing from a finite-seminorm class to `Lp` preserves its representative. -/
+theorem coeFn_toLp (hp : p ≠ 0) (f : SeminormLp E p μ) : (toLp hp f : α → E) = f :=
+  rfl
+
+/-- A function having finite `eLpNorm` determines a finite-seminorm class. -/
+def mkOfNorm (f : α → E) (hf : MeasureTheory.eLpNorm f p μ < ∞) : SeminormLp E p μ :=
+  ⟨AEEqFun.mk f (aestronglyMeasurable_of_eLpNorm_lt_top hf), by simpa using hf⟩
+
+/-- The class constructed from a function agrees with it almost everywhere. -/
+theorem coeFn_mkOfNorm (f : α → E) (hf : MeasureTheory.eLpNorm f p μ < ∞) :
+    mkOfNorm f hf =ᵐ[μ] f :=
+  AEEqFun.coeFn_mk _ _
+
+end SeminormLp
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V]
@@ -76,10 +122,16 @@ structure HasWeakLineDeriv (Ω : Opens V) {k : ℕ} (v : Fin k → V) (f g : V �
 
 /-- The **Sobolev space** `W^m_p(Ω)` as a predicate: `f ∈ L_p(Ω)`, and for every order `k ≤ m`
 and all directions `v = (v_0, …, v_{k-1})` the weak derivative `∂^v f` exists on `Ω` and lies in
-`L_p(Ω)`. -/
+`L_p(Ω)`, where membership means finite `eLpNorm` at every exponent. -/
 def MemWeakSobolev (Ω : Opens V) (m : ℕ) (p : ℝ≥0∞) (f : V → ℂ) : Prop :=
-  MemLp f p (volume.restrict Ω) ∧ ∀ k ≤ m, ∀ v : Fin k → V,
-    ∃ g : V → ℂ, MemLp g p (volume.restrict Ω) ∧ HasWeakLineDeriv Ω v f g
+  eLpNorm f p (volume.restrict Ω) < ∞ ∧ ∀ k ≤ m, ∀ v : Fin k → V,
+    ∃ g : V → ℂ, eLpNorm g p (volume.restrict Ω) < ∞ ∧ HasWeakLineDeriv Ω v f g
+
+/-- At nonzero exponents a Sobolev function belongs to `Lp`. -/
+theorem MemWeakSobolev.memLp {Ω : Opens V} {m : ℕ} {p : ℝ≥0∞} {f : V → ℂ}
+    (hf : MemWeakSobolev Ω m p f) (hp : p ≠ 0) :
+    MemLp f p (volume.restrict Ω) :=
+  (memLp_iff_eLpNorm_of_ne_zero hp).2 hf.1
 
 /-- The **Sobolev space** `W^m_p(V)` as a predicate on `f ∈ L_p(V)`: the case `Ω = V` of
 `Rd.MemWeakSobolev`. -/
@@ -403,9 +455,10 @@ theorem HasWeakLineDeriv.mul_contDiff {w : V} (h : HasWeakLineDeriv Ω (fun _ : 
 /-- `W^0_p(Ω) = L_p(Ω)` for `1 ≤ p`. -/
 theorem memWeakSobolev_zero_iff {p : ℝ≥0∞} (hp : 1 ≤ p) :
     MemWeakSobolev Ω 0 p f ↔ MemLp f p (volume.restrict Ω) := by
-  refine ⟨fun h => h.1, fun h => ⟨h, fun k hk v => ?_⟩⟩
+  refine ⟨fun h => h.memLp (zero_lt_one.trans_le hp).ne', fun h => ⟨h.eLpNorm_lt_top, ?_⟩⟩
+  intro k hk v
   obtain rfl : k = 0 := Nat.le_zero.1 hk
-  exact ⟨f, h, hasWeakLineDeriv_fin_zero v (locallyIntegrableOn_of_memLp hp h)⟩
+  exact ⟨f, h.eLpNorm_lt_top, hasWeakLineDeriv_fin_zero v (locallyIntegrableOn_of_memLp hp h)⟩
 
 /-- `W^m_p(Ω) ⊆ W^n_p(Ω)` for `n ≤ m`. -/
 theorem MemWeakSobolev.mono_order {p : ℝ≥0∞} {m n : ℕ} (hf : MemWeakSobolev Ω m p f)
@@ -417,35 +470,39 @@ theorem MemWeakSobolev.mono_set {p : ℝ≥0∞} {m : ℕ} (hf : MemWeakSobolev 
     (hΩ : Ω' ≤ Ω) : MemWeakSobolev Ω' m p f := by
   have hμ : volume.restrict (Ω' : Set V) ≤ volume.restrict Ω :=
     Measure.restrict_mono (show (Ω' : Set V) ⊆ Ω from hΩ) le_rfl
-  refine ⟨hf.1.mono_measure hμ, fun k hk v => ?_⟩
+  refine ⟨(eLpNorm_mono_measure f hμ).trans_lt hf.1, fun k hk v => ?_⟩
   obtain ⟨g, hg, hfg⟩ := hf.2 k hk v
-  exact ⟨g, hg.mono_measure hμ, hfg.mono hΩ⟩
+  exact ⟨g, (eLpNorm_mono_measure g hμ).trans_lt hg, hfg.mono hΩ⟩
 
 /-- The zero function lies in `W^m_p(Ω)`. -/
 theorem zero_memWeakSobolev {p : ℝ≥0∞} {m : ℕ} : MemWeakSobolev Ω m p 0 :=
-  ⟨MemLp.zero, fun _ _ _ => ⟨0, MemLp.zero, hasWeakLineDeriv_zero⟩⟩
+  ⟨by simp, fun _ _ _ => ⟨0, by simp, hasWeakLineDeriv_zero⟩⟩
 
 /-- `W^m_p(Ω)` is closed under addition. -/
 theorem MemWeakSobolev.add {p : ℝ≥0∞} {m : ℕ} (hf : MemWeakSobolev Ω m p f)
     (hf' : MemWeakSobolev Ω m p f') : MemWeakSobolev Ω m p (f + f') := by
-  refine ⟨hf.1.add hf'.1, fun k hk v => ?_⟩
+  refine ⟨eLpNorm_add_lt_top hf.1 hf'.1, fun k hk v => ?_⟩
   obtain ⟨g, hg, hfg⟩ := hf.2 k hk v
   obtain ⟨g', hg', hfg'⟩ := hf'.2 k hk v
-  exact ⟨g + g', hg.add hg', hfg.add hfg'⟩
+  exact ⟨g + g', eLpNorm_add_lt_top hg hg', hfg.add hfg'⟩
 
 /-- `W^m_p(Ω)` is closed under multiplication by complex scalars. -/
 theorem MemWeakSobolev.smul {p : ℝ≥0∞} {m : ℕ} (hf : MemWeakSobolev Ω m p f) (c : ℂ) :
     MemWeakSobolev Ω m p (c • f) := by
-  refine ⟨hf.1.const_smul c, fun k hk v => ?_⟩
+  have hsmul {h : V → ℂ} (hh : eLpNorm h p (volume.restrict Ω) < ∞) :
+      eLpNorm (c • h) p (volume.restrict Ω) < ∞ := by
+    rw [eLpNorm_const_smul]
+    exact ENNReal.mul_lt_top eNorm_lt_top hh
+  refine ⟨hsmul hf.1, fun k hk v => ?_⟩
   obtain ⟨g, hg, hfg⟩ := hf.2 k hk v
-  exact ⟨c • g, hg.const_smul c, hfg.smul c⟩
+  exact ⟨c • g, hsmul hg, hfg.smul c⟩
 
 /-- `W^m_p(Ω)` only sees `f` almost everywhere on `Ω`: if `f ∈ W^m_p(Ω)` and `f = f'` almost
 everywhere on `Ω`, then `f' ∈ W^m_p(Ω)`; the weak derivatives of `f` serve for `f'`
 (`Rd.HasWeakLineDeriv.congr_ae`). -/
 theorem MemWeakSobolev.congr_ae {p : ℝ≥0∞} {m : ℕ} (hf : MemWeakSobolev Ω m p f)
     (hff' : f =ᵐ[volume.restrict Ω] f') : MemWeakSobolev Ω m p f' := by
-  refine ⟨MemLp.ae_eq hff' hf.1, fun k hk v => ?_⟩
+  refine ⟨by rw [← eLpNorm_congr_ae hff']; exact hf.1, fun k hk v => ?_⟩
   obtain ⟨g, hg, hfg⟩ := hf.2 k hk v
   exact ⟨g, hg, hfg.congr_ae hff' Filter.EventuallyEq.rfl⟩
 
@@ -475,24 +532,40 @@ theorem MemSobolev.sum {p : ℝ≥0∞} {m : ℕ} {ι : Type*} (s : Finset ι)
     exact (hF i (Finset.mem_insert_self i s)).add
       (ih fun j hj => hF j (Finset.mem_insert_of_mem hj))
 
-/-- **`W^m_p(V)` with derivatives in `L_p(V)`**: `f ∈ L_p(V)` lies in `W^m_p(V)` iff for every
-order `k ≤ m` and all directions `v ∈ V^k` some class `g ∈ L_p(V)` is the weak derivative
-`∂^v f` on `V`. -/
+/-- An a.e. class in the finite-seminorm carrier is Sobolev iff every directional weak
+derivative up to the specified order is also in that carrier. This includes exponent zero. -/
 theorem memSobolev_iff_exists_hasWeakLineDeriv {p : ℝ≥0∞} {m : ℕ}
-    (f : Lp ℂ p (volume : Measure V)) :
-    MemSobolev m f ↔ ∀ k ≤ m, ∀ v : Fin k → V,
-      ∃ g : Lp ℂ p (volume : Measure V), HasWeakLineDeriv ⊤ v f g := by
+    (f : SeminormLp ℂ p (volume : Measure V)) :
+    MemWeakSobolev ⊤ m p f ↔ ∀ k ≤ m, ∀ v : Fin k → V,
+      ∃ g : SeminormLp ℂ p (volume : Measure V), HasWeakLineDeriv ⊤ v f g := by
   constructor
   · rintro ⟨-, h⟩ k hk v
     obtain ⟨g, hg, hfg⟩ := h k hk v
     rw [volume_restrict_top] at hg
-    refine ⟨hg.toLp g, hfg.congr_ae EventuallyEq.rfl ?_⟩
+    refine ⟨SeminormLp.mkOfNorm g hg, hfg.congr_ae EventuallyEq.rfl ?_⟩
     rw [volume_restrict_top]
-    exact hg.coeFn_toLp.symm
+    exact (SeminormLp.coeFn_mkOfNorm g hg).symm
   · intro h
-    refine ⟨by simpa using Lp.memLp f, fun k hk v => ?_⟩
+    refine ⟨by simpa only [volume_restrict_top] using f.eLpNorm_lt_top, fun k hk v => ?_⟩
     obtain ⟨g, hg⟩ := h k hk v
-    exact ⟨g, by simpa using Lp.memLp g, hg⟩
+    exact ⟨g, by simpa only [volume_restrict_top] using g.eLpNorm_lt_top, hg⟩
+
+/-- **`W^m_p(V)` with derivatives in `L_p(V)`**: for `1 ≤ p`, an `Lp` class is
+Sobolev iff every directional weak derivative up to the specified order is also an `Lp` class. -/
+theorem memSobolev_iff_exists_hasWeakLineDeriv_of_pos {p : ℝ≥0∞} [Fact (1 ≤ p)] {m : ℕ}
+    (f : Lp ℂ p (volume : Measure V)) :
+    MemSobolev m f ↔ ∀ k ≤ m, ∀ v : Fin k → V,
+      ∃ g : Lp ℂ p (volume : Measure V), HasWeakLineDeriv ⊤ v f g := by
+  have hp : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
+  constructor
+  · intro hf k hk v
+    obtain ⟨g, hg⟩ := (memSobolev_iff_exists_hasWeakLineDeriv
+      (SeminormLp.ofLp f)).1 hf k hk v
+    exact ⟨SeminormLp.toLp hp g, hg⟩
+  · intro h
+    refine (memSobolev_iff_exists_hasWeakLineDeriv (SeminormLp.ofLp f)).2 fun k hk v => ?_
+    obtain ⟨g, hg⟩ := h k hk v
+    exact ⟨SeminormLp.ofLp g, hg⟩
 
 /-! ### Limits -/
 
@@ -600,11 +673,11 @@ theorem locallyIntegrableOn_top_Lp (f : Lp ℂ p (volume : Measure V)) :
 
 /-- **`W^1_p(V)` from first-order weak derivatives**: a function `f ∈ L_p(V)`, `1 ≤ p`, with a
 weak derivative `∂_v f ∈ L_p(V)` in every direction `v` lies in `W^1_p(V)`
-(`Rd.memSobolev_iff_exists_hasWeakLineDeriv`; the derivative of order zero is `f` itself). -/
+(`Rd.memSobolev_iff_exists_hasWeakLineDeriv_of_pos`; the derivative of order zero is `f` itself). -/
 theorem memSobolev_one_of_forall_hasWeakLineDeriv {f : Lp ℂ p (volume : Measure V)}
     (h : ∀ v : V, ∃ g : Lp ℂ p (volume : Measure V), HasWeakLineDeriv ⊤ (fun _ : Fin 1 => v) f g) :
     MemSobolev 1 f := by
-  refine (memSobolev_iff_exists_hasWeakLineDeriv _).2 fun k hk v => ?_
+  refine (memSobolev_iff_exists_hasWeakLineDeriv_of_pos _).2 fun k hk v => ?_
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hk with rfl | rfl
   · exact ⟨_, hasWeakLineDeriv_fin_zero v (locallyIntegrableOn_top_Lp _)⟩
   have hv : v = fun _ => v 0 := funext fun i => congrArg v (Subsingleton.elim i 0)
@@ -673,11 +746,11 @@ theorem hasWeakLineDeriv_schwartz (Ω : Opens V) (η : 𝓢(V, ℂ)) (v : Fin k 
 
 /-- **Sobolev spaces by tempered distributions**: `f ∈ L_p(V)` lies in `W^m_p(V)` iff for every
 order `k ≤ m` and all directions `v`, the tempered derivative `∂^v f` is an `L_p(V)` function
-(`Rd.memSobolev_iff_exists_hasWeakLineDeriv` and `Rd.hasWeakLineDeriv_top_iff`). -/
+(`Rd.memSobolev_iff_exists_hasWeakLineDeriv_of_pos` and `Rd.hasWeakLineDeriv_top_iff`). -/
 theorem memSobolev_iff_tempered {m : ℕ} (f : Lp ℂ p (volume : Measure V)) :
     MemSobolev m f ↔ ∀ k ≤ m, ∀ v : Fin k → V,
       ∃ g : Lp ℂ p (volume : Measure V), ∂^{v} (f : 𝓢'(V, ℂ)) = (g : 𝓢'(V, ℂ)) :=
-  (memSobolev_iff_exists_hasWeakLineDeriv f).trans <| forall₂_congr fun _ _ =>
+  (memSobolev_iff_exists_hasWeakLineDeriv_of_pos f).trans <| forall₂_congr fun _ _ =>
     forall_congr' fun _ => exists_congr fun _ => hasWeakLineDeriv_top_iff
 
 /-- Schwartz functions lie in every Sobolev space `W^m_p(V)`. -/

@@ -271,14 +271,15 @@ theorem isRegularAtom_extendAtom {p : ℝ≥0∞} (j : ℕ) {a : Ω.hyperplane �
 
 /-! ### Packages of extended atoms -/
 
-/-- **A package of extended atoms of order `r`**: for every level `j` and `h ∈ L_p(H)`, the
-extensions `A_{j,m}` of the cell atoms of `η_j ⋆ h` (dual kernels of moment order `Lh`) are
+/-- **A package of extended atoms of order `r`**: for every level `j` and `h` with finite
+`eLpNorm h p volume` on `H` (including at `p = 0`), the extensions `A_{j,m}` of the cell atoms
+of `η_j ⋆ h` (dual kernels of moment order `Lh`) are
 regular atoms on `V` of order and exponent `r` with radius factor `d` and constant `C`, centred at
 `c_{j,m} + φ_j(c_{j,m}) e`, and for every `x ∈ V` at most `N` of these centres with nonzero
 coefficient lie within `(d + r) 2^(-j)` of `x`. The order-dependent bounds of the extension are
 stated once for such a package. -/
 def HasExtensionAtoms (p : ℝ≥0∞) (Lh r : ℕ) (d : ℝ) (C : ℝ≥0∞) (N : ℕ) : Prop :=
-  ∀ (j : ℕ) {h : Ω.hyperplane → ℂ}, MemLp h p volume →
+  ∀ (j : ℕ) {h : Ω.hyperplane → ℂ}, eLpNorm h p volume < ∞ →
     (∀ m, IsRegularAtom p r r d C j (Ω.extendCenter j (cellCenter j m))
       (Ω.extendAtom j (cellAtom p (Ω.graphBump.dual Lh j) j h m))) ∧
     ∀ x (S : Finset (Fin (finrank ℝ Ω.hyperplane) → ℤ)),
@@ -334,11 +335,12 @@ theorem exists_extension_atoms (Lh : ℕ) :
         (div_nonneg zero_le_one ENNReal.toReal_nonneg) (ENNReal.mul_ne_top
           (ENNReal.natCast_ne_top _) (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
             measure_ball_lt_top.ne)))
-  · simpa only [Nat.cast_ofNat] using Ω.isRegularAtom_extendAtom j (continuous_cellAtom hp1
-      (Ω.graphBump.continuous_dual Lh j) (Ω.graphBump.hasCompactSupport_dual Lh j) hh j m)
+  · have hhLp := (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).2 hh
+    simpa only [Nat.cast_ofNat] using Ω.isRegularAtom_extendAtom j (continuous_cellAtom hp1
+      (Ω.graphBump.continuous_dual Lh j) (Ω.graphBump.hasCompactSupport_dual Lh j) hhLp j m)
       (Ω.extRadiusH_nonneg Lh)
       (fun y hy => cellAtom_eq_zero (fun z hz => Ω.graphBump.dual_eq_zero_of_lt Lh j hz) m hy)
-      (fun l hl h' y => hb j hh m l hl h' y)
+      (fun l hl h' y => hb j hhLp m l hl h' y)
   · refine card_le_of_norm_sub_cellCenter_le j (by linarith) (Ω.proj x) S fun m hm => ?_
     calc ‖Ω.proj x - cellCenter j m‖ = ‖Ω.proj (x - Ω.extendCenter j (cellCenter j m))‖ := by
           rw [map_sub, Ω.proj_extendCenter]
@@ -383,7 +385,8 @@ theorem eLpNorm_extLevel_le (hp : p ≠ ∞) (Lh : ℕ) :
   have hexp : 0 ≤ 1 - 1 / p.toReal := one_sub_one_div_toReal_nonneg hp1
   refine ⟨(N : ℝ≥0∞) ^ (1 - 1 / p.toReal) * C, ENNReal.mul_ne_top
     (ENNReal.rpow_ne_top_of_nonneg hexp (ENNReal.natCast_ne_top N)) hC, fun j g => ?_⟩
-  obtain ⟨hat, hN⟩ := hatoms j (Lp.memLp (Ω.graphBump.localMean hp Lh j g))
+  obtain ⟨hat, hN⟩ :=
+    hatoms j (Lp.memLp (Ω.graphBump.localMean hp Lh j g)).eLpNorm_lt_top
   have hlev := eLpNorm_levelSum_le hp1 hp (fun m => Ω.extendCenter j (cellCenter j m))
     (fun m => Ω.extendAtom j (cellAtom p (Ω.graphBump.dual Lh j) j
       (Ω.graphBump.localMean hp Lh j g) m))
@@ -499,8 +502,8 @@ theorem modNorm_graphExtension_le_localMeansNorm (hp : p ≠ ∞) (Lh : ℕ) {r 
     (fun j m => Ω.extendAtom j (cellAtom p (Ω.graphBump.dual Lh j) j
       (Ω.graphBump.localMean hp Lh j g) m))
     (fun j => cellCoef p j (Ω.graphBump.localMean hp Lh j g))
-    (fun j x S hS => (hat j (Lp.memLp _)).2 x S hS)
-    (fun j m => (hat j (Lp.memLp _)).1 m)
+    (fun j x S hS => (hat j (Lp.memLp _).eLpNorm_lt_top).2 x S hS)
+    (fun j m => (hat j (Lp.memLp _).eLpNorm_lt_top).1 m)
     (fun j => (Ω.traceExtTerm_ae hp Lh j g).mono fun x hx =>
       hx.trans (Ω.extLevel_eq_tsum hp Lh j g x))
     (((Ω.summable_traceExtTerm hp Lh hs hq hX).hasSum.tendsto_sum_nat).comp
@@ -591,7 +594,7 @@ theorem modNorm_traceExtTerm_le (hp : p ≠ ∞) (Lh : ℕ) {r : ℕ} {d : ℝ} 
       atomSynthConst p N C r σ r *
         (dyadicWeight (σ - 1 / p.toReal) j * ‖Ω.graphBump.localMean hp Lh j g‖ₑ) := by
   have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
-  obtain ⟨hat, hN⟩ := hat j (Lp.memLp (Ω.graphBump.localMean hp Lh j g))
+  obtain ⟨hat, hN⟩ := hat j (Lp.memLp (Ω.graphBump.localMean hp Lh j g)).eLpNorm_lt_top
   refine (modNorm_level_le hp j (fun m => Ω.extendCenter j (cellCenter j m))
     (fun m => Ω.extendAtom j (cellAtom p (Ω.graphBump.dual Lh j) j
       (Ω.graphBump.localMean hp Lh j g) m)) (cellCoef p j (Ω.graphBump.localMean hp Lh j g))

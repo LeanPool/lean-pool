@@ -243,6 +243,20 @@ are `F ∈ W^m_p(V)` with `F = f` almost everywhere on `U` and weak derivatives
 the content of `Rd.ExtendsSobolev`. -/
 def ExtendsSobolevOrder (m : ℕ) (O : Opens V) (U : Set V) (C : ℝ≥0∞) : Prop :=
   ∀ (f : V → ℂ) (g : (k : ℕ) → (Fin k → Fin (finrank ℝ V)) → V → ℂ),
+    (∀ k ≤ m, ∀ w, eLpNorm (g k w) p (volume.restrict O) < ∞) →
+    (∀ k ≤ m, ∀ w, HasWeakLineDeriv O (fun l => gridBasis V (w l)) f (g k w)) →
+    ∃ F : SeminormLp ℂ p (volume : Measure V), MemWeakSobolev ⊤ m p F ∧
+      (∀ᵐ x ∂volume, x ∈ U → F x = f x) ∧
+      ∃ G : (k : ℕ) → (Fin k → Fin (finrank ℝ V)) → SeminormLp ℂ p (volume : Measure V),
+        (∀ k ≤ m, ∀ w, HasWeakLineDeriv ⊤ (fun l => gridBasis V (w l)) F (G k w)) ∧
+        ∑ k ∈ Finset.range (m + 1), ∑ w : Fin k → Fin (finrank ℝ V), eLpNorm (G k w) p volume ≤
+          C * ∑ k ∈ Finset.range (m + 1), ∑ w : Fin k → Fin (finrank ℝ V),
+            eLpNorm (g k w) p (volume.restrict O)
+
+variable (p) in
+/-- The higher-order extension formulation with Mathlib Lp at nonzero exponents. -/
+def ExtendsSobolevOrderLp (m : ℕ) (O : Opens V) (U : Set V) (C : ℝ≥0∞) : Prop :=
+  ∀ (f : V → ℂ) (g : (k : ℕ) → (Fin k → Fin (finrank ℝ V)) → V → ℂ),
     (∀ k ≤ m, ∀ w, MemLp (g k w) p (volume.restrict O)) →
     (∀ k ≤ m, ∀ w, HasWeakLineDeriv O (fun l => gridBasis V (w l)) f (g k w)) →
     ∃ F : Lp ℂ p (volume : Measure V), MemSobolev m F ∧ (∀ᵐ x ∂volume, x ∈ U → F x = f x) ∧
@@ -252,6 +266,19 @@ def ExtendsSobolevOrder (m : ℕ) (O : Opens V) (U : Set V) (C : ℝ≥0∞) : P
           C * ∑ k ∈ Finset.range (m + 1), ∑ w : Fin k → Fin (finrank ℝ V),
             eLpNorm (g k w) p (volume.restrict O)
 
+/-- For nonzero exponents the seminorm and Mathlib Lp formulations of higher extension coincide. -/
+theorem extendsSobolevOrder_iff_lp (hp : p ≠ 0) {m : ℕ} {O : Opens V} {U : Set V} {C : ℝ≥0∞} :
+    ExtendsSobolevOrder p m O U C ↔ ExtendsSobolevOrderLp p m O U C := by
+  unfold ExtendsSobolevOrder ExtendsSobolevOrderLp
+  simp only [memLp_iff_eLpNorm_of_ne_zero hp, Lp.eNorm_def]
+  constructor
+  · intro h f g hg hfg
+    obtain ⟨F, hF, hFf, G, hG, hb⟩ := h f g hg hfg
+    exact ⟨F.toLp hp, hF, hFf, fun k w => (G k w).toLp hp, hG, hb⟩
+  · intro h f g hg hfg
+    obtain ⟨F, hF, hFf, G, hG, hb⟩ := h f g hg hfg
+    exact ⟨SeminormLp.ofLp F, hF, hFf, fun k w => SeminormLp.ofLp (G k w), hG, hb⟩
+
 /-- **Larger domains**: an extension of order `m` from `U` for Sobolev functions on `T` serves for
 Sobolev functions on every open `O ⊇ T`, with the same constant, since
 `‖h‖_{L_p(T)} ≤ ‖h‖_{L_p(O)}` and weak derivatives restrict to `T` (`Rd.HasWeakLineDeriv.mono`). -/
@@ -260,7 +287,8 @@ theorem ExtendsSobolevOrder.of_le {m : ℕ} {T O : Opens V} {U : Set V} {C : ℝ
   intro f g hg hfg
   have hμ : volume.restrict (T : Set V) ≤ volume.restrict O :=
     Measure.restrict_mono (show (T : Set V) ⊆ O from hTO) le_rfl
-  obtain ⟨F, hF, hFf, G, hG, hb⟩ := h f g (fun k hk w => (hg k hk w).mono_measure hμ)
+  obtain ⟨F, hF, hFf, G, hG, hb⟩ := h f g
+    (fun k hk w => (eLpNorm_mono_measure _ hμ).trans_lt (hg k hk w))
     fun k hk w => (hfg k hk w).mono hTO
   refine ⟨F, hF, hFf, G, hG, hb.trans ?_⟩
   gcongr
@@ -283,13 +311,15 @@ theorem extendsSobolevOrder_of_eLpNorm_le [Fact (1 ≤ p)] {m : ℕ} {O : Opens 
           C * ∑ k ∈ Finset.range (m + 1), ∑ w : Fin k → Fin (finrank ℝ V),
             eLpNorm (g k w) p (volume.restrict O)) :
     ExtendsSobolevOrder p m O U C := by
+  rw [extendsSobolevOrder_iff_lp (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne']
   intro f g hg hfg
   obtain ⟨F, G, hG, hFf, hb⟩ := h f g hg hfg
   have hfin : C * ∑ k ∈ Finset.range (m + 1), ∑ w : Fin k → Fin (finrank ℝ V),
       eLpNorm (g k w) p (volume.restrict O) < ∞ :=
     ENNReal.mul_lt_top hC.lt_top (ENNReal.sum_lt_top.2 fun k hk => ENNReal.sum_lt_top.2 fun w _ =>
       (hg k (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)) w).eLpNorm_lt_top)
-  have hGm : ∀ k ≤ m, ∀ w, MemLp (G k w) p volume := fun k hk w => memLp_iff.2
+  have hGm : ∀ k ≤ m, ∀ w, MemLp (G k w) p volume := fun k hk w =>
+    (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le (Fact.out : 1 ≤ p))).2
     (((le_sum_range_sum_words (fun k w => eLpNorm (G k w) p volume) hk w).trans hb).trans_lt hfin)
   have hG0 := hG 0 (Nat.zero_le m) Fin.elim0
   have hF0 : F =ᵐ[volume] G 0 Fin.elim0 := by
@@ -491,7 +521,9 @@ theorem extendsSobolevOrder_of_cover [Fact (1 ≤ p)] {m : ℕ} {ι : Type*} [Fi
     ENNReal.sum_ne_top.2 fun i _ => ENNReal.mul_ne_top (ENNReal.sum_ne_top.2 fun k _ =>
       ENNReal.sum_ne_top.2 fun _ _ => leibnizConst_ne_top (hψ i) (hcs i) k) (hC i)
   refine ⟨_, hC', extendsSobolevOrder_of_eLpNorm_le hC' fun f g hg hfg => ?_⟩
-  choose F hF hFf G hG hb using fun i => hext i f g hg hfg
+  choose F hF hFf G hG hb using fun i =>
+    (extendsSobolevOrder_iff_lp (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne').1
+      (hext i) f g hg hfg
   choose H hH using fun i => exists_forall_words_of_forall_le (m := m)
     (P := fun k w (H : V → ℂ) => HasWeakLineDeriv ⊤ (fun l => gridBasis V (w l))
       (fun x => (ψ i x : ℂ) * F i x) H ∧
@@ -649,8 +681,12 @@ theorem exists_memSobolev_of_memWeakSobolev_order (hp1 : 1 < p) (hp : p ≠ ∞)
   obtain ⟨g, hg⟩ := exists_forall_words_of_forall_le (m := m)
     (P := fun k w (g : V → ℂ) => MemLp g p (volume.restrict Ω.toOpens) ∧
       HasWeakLineDeriv Ω.toOpens (fun l => gridBasis V (w l)) f g)
-    fun k hk w => hf.2 k hk fun l => gridBasis V (w l)
-  obtain ⟨F, hF, hFf, -⟩ := hC f g (fun k hk w => (hg k hk w).1) fun k hk w => (hg k hk w).2
+    fun k hk w => by
+      obtain ⟨g, hg, hfg⟩ := hf.2 k hk fun l => gridBasis V (w l)
+      exact ⟨g, (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans hp1)).2 hg, hfg⟩
+  obtain ⟨F, hF, hFf, -⟩ :=
+    (extendsSobolevOrder_iff_lp (zero_lt_one.trans hp1).ne').1 hC
+      f g (fun k hk w => (hg k hk w).1) fun k hk w => (hg k hk w).2
   exact ⟨F, hF, (ae_restrict_iff' Ω.measurableSet).2 hFf⟩
 
 /-- **`W^m_p(Ω)` is the space of restrictions of `W^m_p(V)`**: for a bounded Lipschitz domain `Ω`,

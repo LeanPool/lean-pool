@@ -125,14 +125,25 @@ theorem weakSobolevJet.ext_of_fst_eq {O : Opens V} {u v : weakSobolevJet p O}
     (h : u.1.1 = v.1.1) : u = v :=
   Subtype.ext (Prod.ext h (weakSobolevJet.snd_eq_of_fst_eq u.2 v.2 h))
 
-/-- **Every `f ∈ W^1_p(O)` is the value of a jet**: some jet of `W^1_p(O)` has a value equal to `f`
-almost everywhere on `O`. -/
+/-- Every Sobolev function is the value of a jet of finite-seminorm classes, at every exponent. -/
 theorem exists_mem_weakSobolevJet_of_memWeakSobolev {O : Opens V} {f : V → ℂ}
     (hf : MemWeakSobolev O 1 p f) :
-    ∃ u ∈ weakSobolevJet p O, (u.1 : V → ℂ) =ᵐ[volume.restrict (O : Set V)] f := by
+    ∃ F : SeminormLp ℂ p (volume.restrict (O : Set V)),
+      (F : V → ℂ) =ᵐ[volume.restrict (O : Set V)] f ∧
+      ∃ G : Fin (finrank ℝ V) → SeminormLp ℂ p (volume.restrict (O : Set V)),
+        ∀ i, HasWeakLineDeriv O (fun _ : Fin 1 => gridBasis V i) F (G i) := by
   choose g hg hfg using fun i => hf.2 1 le_rfl fun _ : Fin 1 => gridBasis V i
-  refine ⟨(hf.1.toLp f, fun i => (hg i).toLp (g i)), fun i => ?_, hf.1.coeFn_toLp⟩
-  exact (hfg i).congr_ae hf.1.coeFn_toLp.symm (hg i).coeFn_toLp.symm
+  refine ⟨SeminormLp.mkOfNorm f hf.1, SeminormLp.coeFn_mkOfNorm f hf.1,
+    fun i => SeminormLp.mkOfNorm (g i) (hg i), fun i => ?_⟩
+  exact (hfg i).congr_ae (SeminormLp.coeFn_mkOfNorm f hf.1).symm
+    (SeminormLp.coeFn_mkOfNorm (g i) (hg i)).symm
+
+/-- At nonzero exponents, every Sobolev function is the a.e. value of a jet in Mathlib's `Lp`. -/
+theorem exists_mem_weakSobolevJet_of_memWeakSobolev_of_ne_zero {O : Opens V} {f : V → ℂ}
+    (hp : p ≠ 0) (hf : MemWeakSobolev O 1 p f) :
+    ∃ u ∈ weakSobolevJet p O, (u.1 : V → ℂ) =ᵐ[volume.restrict (O : Set V)] f := by
+  obtain ⟨F, hF, G, hG⟩ := exists_mem_weakSobolevJet_of_memWeakSobolev hf
+  exact ⟨(SeminormLp.toLp hp F, fun i => SeminormLp.toLp hp (G i)), hG, hF⟩
 
 /-! ### Jets on the whole space -/
 

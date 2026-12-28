@@ -5,6 +5,7 @@ Authors: Mario Ullrich
 -/
 module
 
+public import Mathlib.Analysis.MeanInequalitiesPow
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Count
 public import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
@@ -108,45 +109,6 @@ namespace ENNReal
 section PowerSums
 
 variable {ι : Type*}
-
-/-- **Superadditivity of `x ↦ x^p` for `p ≥ 1`**: `∑_{i ∈ s} f_i^p ≤ (∑_{i ∈ s} f_i)^p` for every
-finite set `s` and every family `f` in `[0, ∞]`, by induction over `s` from the case of two terms
-(Mathlib's `ENNReal.add_rpow_le_rpow_add`). -/
-theorem sum_rpow_le_rpow_sum (s : Finset ι) (f : ι → ℝ≥0∞) {p : ℝ} (hp1 : 1 ≤ p) :
-    ∑ i ∈ s, f i ^ p ≤ (∑ i ∈ s, f i) ^ p := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [zero_rpow_of_pos (zero_lt_one.trans_le hp1)]
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi, Finset.sum_insert hi]
-    exact (add_le_add le_rfl ih).trans (add_rpow_le_rpow_add _ _ hp1)
-
-/-- **The finite `ℓ_p` sums decrease in `p`**:
-`(∑_{i ∈ s} f_i^q)^(1/q) ≤ (∑_{i ∈ s} f_i^p)^(1/p)` for `0 < p ≤ q`, every finite set `s` and every
-family `f` in `[0, ∞]`. Write `f_i^q = (f_i^p)^(q/p)` with `q/p ≥ 1` and apply
-`ENNReal.sum_rpow_le_rpow_sum`; this is the finite form of Mathlib's `ENNReal.rpow_add_rpow_le`. -/
-theorem rpow_sum_rpow_le (s : Finset ι) (f : ι → ℝ≥0∞) {p q : ℝ} (hp_pos : 0 < p) (hpq : p ≤ q) :
-    (∑ i ∈ s, f i ^ q) ^ (1 / q) ≤ (∑ i ∈ s, f i ^ p) ^ (1 / p) := by
-  have hq_pos : 0 < q := hp_pos.trans_le hpq
-  have h_rpow : ∀ i ∈ s, f i ^ q = (f i ^ p) ^ (q / p) := fun i _ => by
-    rw [← ENNReal.rpow_mul, mul_div_cancel₀ _ hp_pos.ne']
-  have h_sum : ∑ i ∈ s, (f i ^ p) ^ (q / p) ≤ (∑ i ∈ s, f i ^ p) ^ (q / p) :=
-    sum_rpow_le_rpow_sum s (fun i => f i ^ p) ((one_le_div hp_pos).2 hpq)
-  rw [Finset.sum_congr rfl h_rpow]
-  calc (∑ i ∈ s, (f i ^ p) ^ (q / p)) ^ (1 / q)
-      ≤ ((∑ i ∈ s, f i ^ p) ^ (q / p)) ^ (1 / q) := rpow_le_rpow h_sum (by positivity)
-    _ = (∑ i ∈ s, f i ^ p) ^ (1 / p) := by
-        rw [← ENNReal.rpow_mul]
-        congr 1
-        field_simp
-
-/-- **Subadditivity of `x ↦ x^p` for `0 < p ≤ 1`**: `(∑_{i ∈ s} f_i)^p ≤ ∑_{i ∈ s} f_i^p` for every
-finite set `s` and every family `f` in `[0, ∞]` (Mathlib's `Finset.le_sum_of_subadditive` for the
-case of two terms, `ENNReal.rpow_add_le_add_rpow`). -/
-theorem rpow_sum_le_sum_rpow (s : Finset ι) (f : ι → ℝ≥0∞) {p : ℝ} (hp_pos : 0 < p)
-    (hp1 : p ≤ 1) : (∑ i ∈ s, f i) ^ p ≤ ∑ i ∈ s, f i ^ p :=
-  Finset.le_sum_of_subadditive (fun x : ℝ≥0∞ => x ^ p) (zero_rpow_of_pos hp_pos).le
-    (fun x y => rpow_add_le_add_rpow x y hp_pos.le hp1) s f
 
 /-- **Subadditivity of `x ↦ x^p` for series**, `0 < p ≤ 1`: `(∑_i f_i)^p ≤ ∑_i f_i^p` for every
 family `f` in `[0, ∞]`. A series is the supremum of its finite partial sums

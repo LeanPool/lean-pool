@@ -197,7 +197,7 @@ theorem memTriebelLizorkin_of_memSobolev [Nontrivial V] (hp1 : 1 < p) (hp : p �
     {f : Lp ℂ p (volume : Measure V)} (hf : MemSobolev m f) : MemTriebelLizorkin (m : ℝ) 2 f := by
   have hd : ∀ i : Fin m → Fin (finrank ℝ V), ∃ g : Lp ℂ p (volume : Measure V),
       HasWeakLineDeriv ⊤ (fun k => gridBasis V (i k)) f g := fun i =>
-    (memSobolev_iff_exists_hasWeakLineDeriv f).1 hf m le_rfl _
+    (memSobolev_iff_exists_hasWeakLineDeriv_of_pos f).1 hf m le_rfl _
   choose g hg using hd
   exact memTriebelLizorkin_of_hasWeakLineDeriv hp1 hp hg
 
@@ -456,7 +456,7 @@ theorem exists_hasWeakLineDeriv_of_memTriebelLizorkin_of_le [Nontrivial V] (hp1 
 in `W^m_p(V)` (`Rd.exists_hasWeakLineDeriv_of_memTriebelLizorkin_of_le`). -/
 theorem memSobolev_of_memTriebelLizorkin [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞) {m : ℕ}
     {f : Lp ℂ p (volume : Measure V)} (hf : MemTriebelLizorkin (m : ℝ) 2 f) : MemSobolev m f :=
-  (memSobolev_iff_exists_hasWeakLineDeriv f).2 fun _ hk w =>
+  (memSobolev_iff_exists_hasWeakLineDeriv_of_pos f).2 fun _ hk w =>
     (exists_hasWeakLineDeriv_of_memTriebelLizorkin_of_le hp1 hp hk w hf).imp fun _ hg => hg.1
 
 /-- **`W^m_p = F^m_{p,2}`**: in dimension `n ≥ 1`, for `1 < p < ∞`, `m ∈ ℕ` and `f ∈ L_p(V)`,

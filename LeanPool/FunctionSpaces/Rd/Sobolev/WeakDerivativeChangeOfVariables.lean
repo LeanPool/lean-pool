@@ -371,14 +371,14 @@ theorem memWeakSobolev_one_of_forall_gridBasis {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hg : ∀ i, MemLp (g i) p (volume.restrict Ω))
     (h : ∀ i, HasWeakLineDeriv Ω (fun _ : Fin 1 => gridBasis V i) f (g i)) :
     MemWeakSobolev Ω 1 p f := by
-  refine ⟨hf, fun k hk v => ?_⟩
+  refine ⟨hf.eLpNorm_lt_top, fun k hk v => ?_⟩
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hk with rfl | rfl
-  · exact ⟨f, hf, hasWeakLineDeriv_fin_zero v (locallyIntegrableOn_of_memLp hp hf)⟩
+  · exact ⟨f, hf.eLpNorm_lt_top, hasWeakLineDeriv_fin_zero v (locallyIntegrableOn_of_memLp hp hf)⟩
   have hv : v = fun _ => v 0 := funext fun i => congrArg v (Subsingleton.elim i 0)
   rw [hv]
   refine ⟨fun x => ∑ i, (inner ℝ (v 0) (gridBasis V i) : ℂ) * g i x, ?_,
     hasWeakLineDeriv_of_forall_gridBasis h (v 0)⟩
-  exact memLp_finsetSum Finset.univ fun i _ => (hg i).const_mul _
+  exact (memLp_finsetSum Finset.univ fun i _ => (hg i).const_mul _).eLpNorm_lt_top
 
 end Directions
 

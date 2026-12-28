@@ -434,8 +434,9 @@ theorem MemSobolev.exists_hasWeakLineDeriv_mul {m : ℕ} {F : Lp ℂ p (volume :
   have htop : (⊤ ⊓ ⊤ : Opens V) = ⊤ := inf_idem _
   obtain ⟨g, hg⟩ := exists_forall_words_of_forall_le (m := m)
     (P := fun k w g => MemLp g p volume ∧ HasWeakLineDeriv ⊤ (fun l => gridBasis V (w l)) F g)
-    fun k hk w => (hF.2 k hk fun l => gridBasis V (w l)).imp fun g hg =>
-      ⟨volume_restrict_top (V := V) ▸ hg.1, hg.2⟩
+    fun k hk w => (hF.2 k hk fun l => gridBasis V (w l)).imp fun _ hg =>
+      ⟨(memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le (Fact.out : 1 ≤ p))).2
+        (volume_restrict_top (V := V) ▸ hg.1), hg.2⟩
   obtain ⟨G, hG, hGb⟩ := exists_hasWeakLineDeriv_mul_of_tsupport_subset (p := p) (O := ⊤) (B := ⊤)
     g (fun k hk w => htop ▸ (hg k hk w).2) hχ hcs (subset_univ _) hk w
   have hfin : eLpNorm G p (volume.restrict (⊤ : Opens V)) < ∞ := by
@@ -444,7 +445,7 @@ theorem MemSobolev.exists_hasWeakLineDeriv_mul {m : ℕ} {F : Lp ℂ p (volume :
     rw [htop, volume_restrict_top]
     exact (hg k' (by have := Finset.mem_range.1 hk'; omega) w').1.eLpNorm_lt_top
   rw [volume_restrict_top] at hfin
-  exact ⟨G, memLp_iff.2 hfin, hG⟩
+  exact ⟨G, (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le (Fact.out : 1 ≤ p))).2 hfin, hG⟩
 
 /-- **`W^m_p(V)` from the derivatives along words**: a function `F ∈ L_p(V)`, `1 ≤ p`, with a weak
 derivative `G_w ∈ L_p(V)` on `V` along every word `w` of length `k ≤ m` lies in `W^m_p(V)`; the
@@ -454,7 +455,7 @@ derivative along `v ∈ V^k` is `∑_w ∏_l ⟪v_l, e_{w_l}⟫ G_w`
 theorem memSobolev_of_forall_gridBasis_words {m : ℕ} {F : Lp ℂ p (volume : Measure V)}
     (h : ∀ k ≤ m, ∀ w : Fin k → Fin (finrank ℝ V), ∃ G : V → ℂ, MemLp G p volume ∧
       HasWeakLineDeriv ⊤ (fun l => gridBasis V (w l)) F G) : MemSobolev m F := by
-  refine ⟨by simpa using Lp.memLp F, fun k hk v => ?_⟩
+  refine ⟨by simpa only [volume_restrict_top] using (Lp.memLp F).eLpNorm_lt_top, fun k hk v => ?_⟩
   choose G hG hGd using h k hk
   have hD : MemLp (fun x => ∑ w, (∏ l, (inner ℝ (v l) (gridBasis V (w l)) : ℂ)) * G w x) p
       (volume.restrict ((⊤ : Opens V) : Set V)) := by
@@ -464,7 +465,8 @@ theorem memSobolev_of_forall_gridBasis_words {m : ℕ} {F : Lp ℂ p (volume : M
     convert h' using 1
     funext x
     simp [Finset.sum_apply]
-  exact ⟨_, hD, hasWeakLineDeriv_of_gridBasis_words (locallyIntegrableOn_top_Lp _) hGd v⟩
+  exact ⟨_, hD.eLpNorm_lt_top, hasWeakLineDeriv_of_gridBasis_words
+    (locallyIntegrableOn_top_Lp _) hGd v⟩
 
 /-- **Smooth compactly supported multipliers keep `W^m_p(V)`**: if `F ∈ W^m_p(V)` and `χ` is a
 smooth real function with compact support, then `χ F ∈ W^m_p(V)`. Here `hc` and `hC` are the

@@ -67,7 +67,8 @@ bound `Rd.IsCZFamily.lintegral_lqNorm_conv_sq_le`. -/
 theorem IsCZFamily.hasStrongType_lqNorm_conv_two (h : IsCZFamily θ B H) :
     HasStrongType (fun f x => lqNorm 2 fun j => ‖conv (θ j) f volume x‖ₑ) 2 2 volume volume
       (B ^ (1 / 2 : ℝ)) := by
-  intro f hf
+  intro f hfNorm
+  have hf : MemLp f 2 volume := (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 hfNorm
   have hm : AEMeasurable (fun x => lqNorm 2 fun j => ‖conv (θ j) f volume x‖ₑ) volume :=
     aemeasurable_lqNorm_comp (fun j =>
       (aestronglyMeasurable_conv (h.integrable j).1 hf.aestronglyMeasurable).eNorm) 2
@@ -84,7 +85,7 @@ theorem IsCZFamily.eLpNorm_lqNorm_conv_two_le (h : IsCZFamily θ B H) {f : V →
     (hf : MemLp f 2 volume) :
     eLpNorm (fun x => lqNorm 2 fun j => ‖conv (θ j) f volume x‖ₑ) 2 volume ≤
       B ^ (1 / 2 : ℝ) * eLpNorm f 2 volume :=
-  (h.hasStrongType_lqNorm_conv_two f hf).2
+  (h.hasStrongType_lqNorm_conv_two f hf.eLpNorm_lt_top).2
 
 /-- **The synthesis bound in `L_2`**: for every finite set `s` and all `g_j ∈ L_2(V)`,
 `‖∑_{j ∈ s} θ_j ⋆ g_j‖_2 ≤ B^{1/2} ‖ ‖(g_j(x))_j‖_{ℓ_2} ‖_2`, by the Plancherel bound
@@ -132,7 +133,8 @@ the terms of the Carleson project, in dimension `n ≥ 1`: the level-set bound
 theorem IsCZFamily.hasWeakType_lqNorm_conv [Nontrivial V] (h : IsCZFamily θ B H) :
     HasWeakType (fun f x => lqNorm 2 fun j => ‖conv (θ j) f volume x‖ₑ) 1 1 volume volume
       (vectorWeakConst V B H) := by
-  intro f hf
+  intro f hfNorm
+  have hf : MemLp f 1 volume := (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 hfNorm
   have hfi : Integrable f := memLp_one_iff_integrable.1 hf
   refine ⟨(aemeasurable_lqNorm_comp (fun j =>
     (aestronglyMeasurable_conv (h.integrable j).1 hf.aestronglyMeasurable).eNorm)
@@ -198,7 +200,7 @@ theorem IsCZFamily.eLpNorm_lqNorm_conv_le_of_lt [Nontrivial V] (h : IsCZFamily �
     {p : ℝ≥0∞} (hp1 : 1 < p) (hp2 : p < 2) {f : V → ℂ} (hf : MemLp f p volume) :
     eLpNorm (fun x => lqNorm 2 fun j => ‖conv (θ j) f volume x‖ₑ) p volume ≤
       czConstBelow V p B H * eLpNorm f p volume :=
-  (h.hasStrongType_lqNorm_conv_of_lt hp1 hp2 f hf).2
+  (h.hasStrongType_lqNorm_conv_of_lt hp1 hp2 f hf.eLpNorm_lt_top).2
 
 /-! ### The synthesis operators for `1 < p < 2` -/
 

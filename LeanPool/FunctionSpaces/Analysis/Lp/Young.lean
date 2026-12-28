@@ -182,8 +182,9 @@ theorem eLpNorm_complexConvolution_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K f : G 
 /-- The convolution of an integrable kernel with an `L_p` function is in `L_p`. -/
 theorem memLp_convolution {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K f : G → ℂ}
     (hK : Integrable K μ) (hf : MemLp f p μ) :
-    MemLp (K ⋆[ContinuousLinearMap.mul ℂ ℂ, μ] f) p μ :=
-  lt_top_iff_ne_top.2 (ne_top_of_le_ne_top (ENNReal.mul_ne_top
+    MemLp (K ⋆[ContinuousLinearMap.mul ℂ ℂ, μ] f) p μ := by
+  rw [MemLp, inhmgELpNorm_eq_eLpNorm hp1]
+  exact lt_top_iff_ne_top.2 (ne_top_of_le_ne_top (ENNReal.mul_ne_top
     (memLp_one_iff_integrable.2 hK).eLpNorm_ne_top hf.eLpNorm_ne_top)
     (eLpNorm_complexConvolution_le hp1 hK.aestronglyMeasurable hf.aestronglyMeasurable))
 

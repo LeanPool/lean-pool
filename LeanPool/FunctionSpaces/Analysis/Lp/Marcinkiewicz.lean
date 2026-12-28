@@ -172,11 +172,11 @@ theorem measure_half_lt_le_add_setLIntegral_compl {b : α → ℝ≥0∞} (hb : 
           ENNReal.mul_inv (Or.inr ht) (Or.inl (by norm_num)), inv_inv]
 
 /-- A function with `∫ ‖f‖² < ∞` that is almost everywhere strongly measurable lies in `L_2`
-(Mathlib's `eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top`). -/
+(Mathlib's `memLp_iff_lintegral_rpow_eNorm_lt_top`). -/
 theorem memLp_two_of_lintegral_enorm_sq_ne_top {E : Type*} [NormedAddCommGroup E] {f : α → E}
     (hf : AEStronglyMeasurable f μ) (h : ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ ≠ ∞) : MemLp f 2 μ :=
-  memLp_iff.2 ((eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top
-    hf).2 (by simpa [ENNReal.rpow_two] using h.lt_top))
+  (memLp_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hf).2
+    (by simpa [ENNReal.rpow_two] using h.lt_top)
 
 /-- **The level sets of a split function**: let `u ≤ a + b` almost everywhere, with almost
 everywhere measurable `a, b : α → [0, ∞]`, let `S` be measurable and `0 < t < ∞`. If
@@ -577,7 +577,7 @@ theorem lintegral_mul_enorm_sq_le_of_hasStrongType {ε₁ ε₂ : Type*} [Topolo
     [ContinuousENorm ε₁] [TopologicalSpace ε₂] [ContinuousENorm ε₂] {T : (α → ε₁) → (α' → ε₂)}
     {C₂ : ℝ≥0∞} (h₂ : HasStrongType T 2 2 μ ν C₂) (A : ℝ≥0) {g : α → ε₁} (hg : MemLp g 2 μ) :
     ∫⁻ x, ((A : ℝ≥0∞) * ‖T g x‖ₑ) ^ 2 ∂ν ≤ A ^ 2 * C₂ ^ 2 * ∫⁻ x, ‖g x‖ₑ ^ 2 ∂μ := by
-  obtain ⟨hm, hle⟩ := h₂ g hg
+  obtain ⟨hm, hle⟩ := h₂ g hg.eLpNorm_lt_top
   simp_rw [mul_pow]
   rw [lintegral_const_mul' _ _ (ENNReal.pow_ne_top ENNReal.coe_ne_top),
     lintegral_enorm_sq_eq_eLpNorm_sq hm, lintegral_enorm_sq_eq_eLpNorm_sq hg.aestronglyMeasurable]
@@ -612,7 +612,8 @@ theorem memLp_one_indicator_lt {ε₁ : Type*} [TopologicalSpace ε₁] [ESemino
     (hGp : ∫⁻ x, G x ^ p ∂μ ≠ ∞) {τ : ℝ} (hτ : 0 < τ) :
     MemLp ({y | ENNReal.ofReal τ < G y}.indicator f) 1 μ := by
   have hm := hf.indicator (measurableSet_lt (measurable_const (a := ENNReal.ofReal τ)) hG)
-  rw [MemLp, eLpNorm_one_eq_lintegral_eNorm hm, lintegral_congr_ae (ae_enorm_indicator_eq hfG _)]
+  rw [memLp_iff_eLpNorm_of_ne_zero one_ne_zero, eLpNorm_one_eq_lintegral_eNorm hm,
+    lintegral_congr_ae (ae_enorm_indicator_eq hfG _)]
   exact (lintegral_indicator_lt_ne_top hp (ENNReal.ofReal_pos.2 hτ).ne' ENNReal.ofReal_ne_top
     hGp).lt_top
 
@@ -625,7 +626,7 @@ theorem memLp_two_indicator_compl {ε₁ : Type*} [TopologicalSpace ε₁] [ESem
     (hGp : ∫⁻ x, G x ^ p ∂μ ≠ ∞) (τ : ℝ) :
     MemLp ({y | ENNReal.ofReal τ < G y}ᶜ.indicator f) 2 μ := by
   have hm := hf.indicator (measurableSet_lt (measurable_const (a := ENNReal.ofReal τ)) hG).compl
-  refine (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hm).2 ?_
+  refine (memLp_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hm).2 ?_
   rw [ENNReal.toReal_ofNat,
     lintegral_enorm_indicator_rpow_eq hfG {y | ENNReal.ofReal τ < G y}ᶜ 2]
   exact (lintegral_indicator_compl_rpow_ne_top hp0 hp2 two_pos ENNReal.ofReal_ne_top hGp).lt_top
@@ -672,7 +673,8 @@ theorem lintegral_enorm_rpow_le_of_hasWeakType_of_hasStrongType [SFinite μ]
   refine lintegral_rpow_le_of_forall_le_add
     (fun τ x => A * ‖T ({y | ENNReal.ofReal τ < G y}.indicator f) x‖ₑ)
     (fun τ x => A * ‖T ({y | ENNReal.ofReal τ < G y}ᶜ.indicator f) x‖ₑ) hTf.eNorm hG
-    (fun τ _ => ((h₂ _ (h2 τ)).1.eNorm.const_mul _)) (fun τ hτ => ?_) (fun τ hτ => ?_)
+    (fun τ _ => ((h₂ _ (h2 τ).eLpNorm_lt_top).1.eNorm.const_mul _))
+    (fun τ hτ => ?_) (fun τ hτ => ?_)
     (fun τ _ => ?_) hp1 hp2
   · filter_upwards [hT _ _ (Or.inl (h1 τ hτ)) (Or.inr (h2 τ))] with x hx
     rw [Set.indicator_self_add_compl, mul_add] at hx
@@ -687,7 +689,7 @@ theorem lintegral_enorm_rpow_le_of_hasWeakType_of_hasStrongType [SFinite μ]
         ≤ A * (ENNReal.ofReal τ / 2)⁻¹ *
           (C₁ * eLpNorm ({y | ENNReal.ofReal τ < G y}.indicator f) 1 μ) := by
           gcongr
-          exact (h₁ _ (h1 τ hτ)).2
+          exact (h₁ _ (h1 τ hτ).eLpNorm_lt_top).2
       _ = _ := by ring
   · refine (lintegral_mul_enorm_sq_le_of_hasStrongType h₂ A (h2 τ)).trans (le_of_eq ?_)
     have he := lintegral_enorm_indicator_rpow_eq hfG {y | ENNReal.ofReal τ < G y}ᶜ 2
@@ -712,15 +714,17 @@ theorem hasStrongType_of_hasWeakType_one_of_hasStrongType_two [SFinite μ] {ε�
     (hT : AESubadditiveOn T (fun f => MemLp f 1 μ ∨ MemLp f 2 μ) A ν)
     (h₁ : HasWeakType T 1 1 μ ν C₁) (h₂ : HasStrongType T 2 2 μ ν C₂) :
     HasStrongType T p p μ ν (marcinkiewiczNormConst p A C₁ C₂) := by
-  intro f hf
+  intro f hfNorm
   have hp : p ≠ ∞ := ne_top_of_lt hp2
   have hp0 : p ≠ 0 := (zero_lt_one.trans hp1).ne'
+  have hf : MemLp f p μ := (memLp_iff_eLpNorm_of_ne_zero hp0).2 hfNorm
   have hTf := hmT f hf
   refine ⟨hTf, ?_⟩
   refine eLpNorm_le_rpow_mul_of_lintegral_enorm_le hp0 hp hTf hf.aestronglyMeasurable ?_
   exact lintegral_enorm_rpow_le_of_hasWeakType_of_hasStrongType
     (ENNReal.one_lt_toReal hp1 hp) (ENNReal.toReal_lt_of_lt_ofReal (by rwa [ENNReal.ofReal_ofNat]))
     hT h₁ h₂ hf.aestronglyMeasurable
-    ((eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hp hf.aestronglyMeasurable).1 hf).ne hTf
+    ((eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hp hf.aestronglyMeasurable).1
+      hfNorm).ne hTf
 
 end MeasureTheory
