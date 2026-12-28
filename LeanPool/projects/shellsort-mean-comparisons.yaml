@@ -5,8 +5,10 @@ summary: An input-independent gap table attains the minimum mean key comparison
   minimum has order n log n, and a witnessing upper-bound table uses at most
   the base-two logarithm of n passes rounded down.
   A single gap pass drops the total inversion count by at least the number of
-  within-chain inversions. A finite averaging argument selects a short legal
-  table for a prescribed input law under a pointwise expected-cost bound.
+  within-chain inversions. A finite averaging argument selects a table from a supplied fixed,
+  input-independent distribution supported on legal gap tables with at most
+  `Nat.log 2 n` passes, under a pointwise expected-cost bound for the
+  prescribed input law.
 branch: computer science
 entry_module: LeanPool.ShellsortMean
 authors:
