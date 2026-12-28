@@ -5,6 +5,7 @@ Authors: Michel Hua
 -/
 module
 
+public import LeanPool.MohrMascheroni.Lattice
 public import LeanPool.MohrMascheroni.Minimal
 
 /-!
@@ -51,6 +52,11 @@ coordinates of the form `a + b √3`, listed in `States.lean`. `Search.lean` and
 check the next circle with intervals of rational numbers, defined in `Interval.lean`, and conclude
 for the last ones by an argument on the circles through a point. The files whose
 names contain `Checks` have the kernel evaluate the checks.
+
+`Lattice.lean` gives another proof for the midpoint, without intervals: the points constructed with
+three circles are in a triangular lattice, and the squares of their distances are integers when the
+segment is `1`, unlike those from the midpoint to them. The same holds for the point at `1 / n` of
+a segment, which needs at least six circles too.
 
 # Sources
 

@@ -16,6 +16,7 @@ public import LeanPool.MohrMascheroni.Count
 public import LeanPool.MohrMascheroni.EuclideanField
 public import LeanPool.MohrMascheroni.Field
 public import LeanPool.MohrMascheroni.Interval
+public import LeanPool.MohrMascheroni.Lattice
 public import LeanPool.MohrMascheroni.Minimal
 public import LeanPool.MohrMascheroni.Napoleon
 public import LeanPool.MohrMascheroni.Search
