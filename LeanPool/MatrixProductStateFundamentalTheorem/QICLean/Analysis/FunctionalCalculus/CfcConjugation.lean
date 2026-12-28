@@ -245,7 +245,7 @@ theorem cfc_diagonal (g : n → ℝ) (f : ℝ → ℝ)
     rw [hD, spectrum_real_ofReal_diagonal]; exact hf
   -- The hand-built map agrees with `cfcHom` by uniqueness.
   have hfindim : FiniteDimensional ℝ C(spectrum ℝ D, ℝ) :=
-    FiniteDimensional.of_injective (FunLike.coeLinearMap ℝ (M := ℝ))
+    FiniteDimensional.of_injective (FunLike.coeLinearMap ℝ C(spectrum ℝ D, ℝ))
       DFunLike.coe_injective
   have hcont : Continuous (diagonalCfcAux g) := by
     have : Continuous ((diagonalCfcAux g).toLinearMap) :=
