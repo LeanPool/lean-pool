@@ -8,6 +8,9 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.MohrMascheroni
 public import LeanPool.MohrMascheroni.Basic
+public import LeanPool.MohrMascheroni.CenterChecksOne
+public import LeanPool.MohrMascheroni.CenterChecksThree
+public import LeanPool.MohrMascheroni.CenterChecksTwo
 public import LeanPool.MohrMascheroni.Checks
 public import LeanPool.MohrMascheroni.Count
 public import LeanPool.MohrMascheroni.EuclideanField
@@ -16,6 +19,7 @@ public import LeanPool.MohrMascheroni.Interval
 public import LeanPool.MohrMascheroni.Minimal
 public import LeanPool.MohrMascheroni.Napoleon
 public import LeanPool.MohrMascheroni.Search
+public import LeanPool.MohrMascheroni.SquareChecks
 public import LeanPool.MohrMascheroni.SquareSearch
 public import LeanPool.MohrMascheroni.States
 public import LeanPool.MohrMascheroni.Submission

@@ -49,8 +49,8 @@ circle in 6 and an inscribed square in 5, and that fewer circles are not enough.
 defines the constructions with `n` circles. Up to two circles, there are finitely many of them, with
 coordinates of the form `a + b √3`, listed in `States.lean`. `Search.lean` and `SquareSearch.lean`
 check the next circle with intervals of rational numbers, defined in `Interval.lean`, and conclude
-for the last ones by an argument on the circles through a point. `Checks.lean` has the kernel
-evaluate the checks.
+for the last ones by an argument on the circles through a point. The files whose
+names contain `Checks` have the kernel evaluate the checks.
 
 # Sources
 

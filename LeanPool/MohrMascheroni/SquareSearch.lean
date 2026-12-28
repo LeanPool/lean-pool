@@ -53,12 +53,6 @@ theorem ne_of_apart (hz : a.Mem z) (hw : b.Mem w) (h : a.apart b = true) : z ≠
 
 end Box
 
-/-- The point `0`. -/
-def origin : Point := (⟨0, 0⟩, ⟨0, 0⟩)
-
-theorem val_origin : origin.val = 0 := by
-  apply Complex.ext <;> simp [origin, Point.val, Quad.val]
-
 /-- The boxes of the points other than `0`. -/
 def otherBoxes (s : State) (c : Disc) : List Box :=
   (s.fst.filter fun p ↦ decide (p ≠ origin)).map boxOf ++ newBoxes s c

@@ -58,6 +58,12 @@ theorem Point.val_sqDist (p q : Point) :
   rw [dist_mul_self]
   simp only [sqDist, Quad.val_add, Quad.val_mul, Quad.val_sub, val]
 
+/-- The point `0`. -/
+def origin : Point := (⟨0, 0⟩, ⟨0, 0⟩)
+
+theorem val_origin : origin.val = 0 := by
+  apply Complex.ext <;> simp [origin, Point.val, Quad.val]
+
 /-- The circle is the one of the exact data. -/
 def Disc.Is (d : Disc) (c : Circle) : Prop :=
   c.center = Point.val d.fst ∧ c.radius * c.radius = d.snd.val

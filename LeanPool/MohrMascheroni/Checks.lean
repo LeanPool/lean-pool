@@ -5,13 +5,14 @@ Authors: Michel Hua
 -/
 module
 
-public import LeanPool.MohrMascheroni.SquareSearch
+public import LeanPool.MohrMascheroni.CenterChecksOne
+public import LeanPool.MohrMascheroni.CenterChecksThree
+public import LeanPool.MohrMascheroni.CenterChecksTwo
 
 /-!
-# The computations of the lower bounds
+# The computations for the midpoint and the centre
 
-The kernel of Lean evaluates the checks of `Search.lean` and `SquareSearch.lean` on the states of
-`States.lean`.
+The kernel of Lean evaluates the checks of `Search.lean` on the states of `States.lean`.
 -/
 
 public section
@@ -26,19 +27,15 @@ theorem center_steps : (centerStart.all fun s ↦ stepOK s centerOne) = true ∧
     (centerOne.all fun s ↦ stepOK s centerTwo) = true := by
   decide +kernel
 
-theorem square_steps : (squareStart.all fun s ↦ stepOK s squareOne) = true ∧
-    (squareOne.all fun s ↦ stepOK s squareTwo) = true := by
-  decide +kernel
-
 /-- No circle through the midpoint can be drawn after three circles. -/
 theorem midpoint_avoids : midpointTwo.all (avoids (⟨1, 0⟩, ⟨0, 0⟩)) = true := by
   decide +kernel
 
 /-- No circle through the centre can be drawn after three circles. -/
 theorem center_avoids : centerTwo.all (avoids origin) = true := by
-  decide +kernel
-
-theorem square_avoids : squareTwo.all (noSquare ⟨4, 0⟩) = true := by
-  decide +kernel
+  have h : centerTwo = centerTwo.take 3 ++ ((centerTwo.drop 3).take 3 ++ centerTwo.drop 6) := rfl
+  rw [h, List.all_append, List.all_append, center_avoids_one, center_avoids_two,
+    center_avoids_three]
+  rfl
 
 end MohrMascheroni

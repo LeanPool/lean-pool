@@ -6,6 +6,7 @@ Authors: Michel Hua
 module
 
 public import LeanPool.MohrMascheroni.Checks
+public import LeanPool.MohrMascheroni.SquareChecks
 import Mathlib.Tactic.LinearCombination
 
 /-!
