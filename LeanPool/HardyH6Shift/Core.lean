@@ -17,6 +17,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 public import Mathlib.MeasureTheory.Integral.Prod
 public import LeanPool.HardyH6Shift.Defs
+import Mathlib.Analysis.Calculus.FDeriv.Pow
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -321,8 +323,9 @@ theorem circleAverage_norm_sq_mono {R r : ℝ} {h : ℂ → ℂ}
   have h2pi_pos : (0 : ℝ) < 2 * π := by positivity
   have hLHS_int : IntervalIntegrable (fun θ => ‖h (circleMap 0 r θ)‖ ^ 2) volume 0 (2 * π) := by
     have hsub : ContinuousOn h (Metric.sphere 0 r) :=
-      hh.continuousOn.mono ((sphere_subset_closedBall.trans (closedBall_subset_closedBall hrR)).trans_eq
-        (closure_ball 0 hR.ne').symm)
+      hh.continuousOn.mono
+        ((sphere_subset_closedBall.trans (closedBall_subset_closedBall hrR)).trans_eq
+          (closure_ball 0 hR.ne').symm)
     have hc : Continuous (fun θ : ℝ => ‖h (circleMap 0 r θ)‖ ^ 2) :=
       (hsub.comp_continuous (continuous_circleMap 0 r) (fun θ => by
         simp [abs_of_nonneg hr])).norm.pow 2
