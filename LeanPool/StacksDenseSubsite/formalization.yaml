@@ -27,8 +27,9 @@ sources:
     Springer (1971)
   id: https://doi.org/10.1007/978-3-662-62103-5
   relationship: background
-  note: The definition of the stacks over a site by the cartesian sections over the covering
-    sieves.
+  note: Chapter II, Proposition 3.1.1 gives preservation under base change. Theorem 3.3.1
+    compares stacks when the functor of sites induces an equivalence on sheaves. Remark
+    3.3.4 discusses the associated-topos case via the sheaf comparison lemma.
 - title: The Stacks project
   id: https://stacks.math.columbia.edu/tag/026F
   relationship: background
@@ -43,7 +44,9 @@ related_formalizations:
 - name: GrothendieckArchivesProofs
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/tree/6bd27fcf7995a9d286d12e47f4ac0b74448db75b
   relationship: adapts
-  note: Source of the proofs. The comparison with the stacks of Mathlib is added here.
+  note: Source of the dense-subsite application and of the stronger hom-equivalence for
+    a fibred source and a stack target along a fully faithful cover-dense functor. The
+    comparison with Mathlib's stacks is added here.
 - name: Tau Ceti, stacks as fibred categories
   id: https://github.com/TauCetiProject/TauCeti/tree/main/TauCeti/CategoryTheory/FiberedCategory
   relationship: independent

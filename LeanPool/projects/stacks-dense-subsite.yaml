@@ -1,16 +1,11 @@
 slug: stacks-dense-subsite
 title: Stacks over a dense subsite
-summary: Let C be a dense subsite of a site S, with a fully faithful functor from C to S. It is
-  proved that the restriction gives an equivalence between the stacks over S and the stacks over C.
-  The restriction of a stack is a stack; the restriction is an equivalence from the category of the
-  cartesian functors over S from a fibred category to a stack, to the category of the cartesian
-  functors over C between the restrictions; and every stack over C is equivalent to the restriction
-  of a stack over S, whose objects over E are the cartesian functors from the category of the
-  objects of C over E. This is the analogue for stacks of the comparison lemma for sheaves. A stack
-  is here a fibred category in which the cartesian sections over the covering sieves, and the
-  arrows between them, can be glued; it is proved that a pseudofunctor is a stack in the sense of
-  Mathlib if and only if its Grothendieck construction is a stack in this sense. These results are
-  classical.
+summary: For a small dense subsite C of S, restriction sends stacks over S to stacks over C.
+  It induces equivalences on the categories of cartesian functors between stacks. Every stack
+  over C is equivalent to the restriction of a stack over S. The adapted Lean development also
+  proves the hom-equivalence for any fibred source and a stack target along a fully faithful
+  cover-dense functor. It relates the descent definition of a stack to Mathlib's pseudofunctor
+  definition via the Grothendieck construction.
 branch: category theory
 entry_module: LeanPool.StacksDenseSubsite
 authors:
@@ -22,7 +17,12 @@ source:
   doi: 10.1007/978-3-662-62103-5
   github_repo: Commutator-IO/GrothendieckArchivesProofs
   commit: 6bd27fcf7995a9d286d12e47f4ac0b74448db75b
-  notes: Giraud, chapter II, Theorem 3.3.1 and Remark 3.3.4 give the stack comparison.
+  notes: >-
+    Giraud II.3.1.1 gives preservation under base change. Theorem II.3.3.1 compares
+    stacks when the functor of sites induces an equivalence on sheaves. Remark II.3.3.4
+    discusses the associated-topos case and points to the comparison lemma for sheaves.
+    The main theorem is the dense-subsite application. The more general hom-equivalence
+    with a fibred source and a stack target is from the pinned Lean development.
     The adapted proofs cite Grothendieck's 1973 Buffalo topos lectures, part 1, at 7:44:33
     for cartesian gluing and 7:45:38 for stack comparison.
     https://www.youtube.com/watch?v=URU5jgTvjhU&t=27938s
@@ -51,6 +51,8 @@ main_results:
   informal: For a small dense subsite C of S, the restriction sends stacks to stacks, is an
     equivalence on the categories of the cartesian functors between two stacks, and every stack
     over C is equivalent to the restriction of a stack over S.
+  source_ref: Giraud, Cohomologie non abélienne, Chapter II, Proposition 3.1.1,
+    Theorem 3.3.1 and Remark 3.3.4, https://doi.org/10.1007/978-3-662-62103-5_4.
 - declaration: LeanPool.StacksDenseSubsite.exists_restr_isEquivOver
   informal: Every stack over a dense subsite is equivalent to the restriction of a stack over the
     site.
@@ -70,9 +72,11 @@ main_results:
 - declaration: LeanPool.StacksDenseSubsite.IsDescentStack.restr
   informal: The restriction of a stack to a dense subsite, by a fully faithful functor, is a stack.
 - declaration: LeanPool.StacksDenseSubsite.restrHom_isEquivalence
-  informal: If Y is a stack over S and if C is dense in S, the restriction to C is an equivalence
-    from the category of the cartesian functors over S from a fibred category X to Y, to the
-    category of the cartesian functors over C between the restrictions of X and Y.
+  informal: For a fully faithful cover-dense functor from C to S, a fibred category X and a
+    stack Y over S, restriction gives an equivalence between cartesian functors from X to Y
+    and cartesian functors between their restrictions.
+  source_ref: Adapted from the pinned Lean development, GrothendieckArchivesProofs,
+    Buffalo/CategoryTheory/StackSheaves.lean, restrHom_isEquivalence.
 - declaration: LeanPool.StacksDenseSubsite.restrHom_isEquivalence_of_isStack
   informal: The same equivalence when Y is the Grothendieck construction of a stack in the sense of
     Mathlib.
