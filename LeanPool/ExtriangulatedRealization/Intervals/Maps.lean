@@ -153,7 +153,8 @@ lemma bMap_comp_cMap (i : I) : bMap (k := k) i ≫ cMap i = 0 := by
   funext x
   change (if ht : t ∈ (P i).support then
     (if ht' : t ∈ (A i).support then f ⟨(), ht'⟩ else 0) else 0) = 0
-  have : t ∉ (A i).support := fun h => (lt_irrefl _) (lt_of_lt_of_le h.1 (le_of_eq (mem_Y.mp x.property)))
+  have : t ∉ (A i).support :=
+    fun h => (lt_irrefl _) (lt_of_lt_of_le h.1 (le_of_eq (mem_Y.mp x.property)))
   simp [this]
 
 open Classical in
