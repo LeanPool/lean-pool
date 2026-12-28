@@ -27,6 +27,9 @@ project:
     n = t(t − 1), the sharp dimension bound with nonzero weights in {(n − t)/2, n/2, (n + t)/2} is
     3u. A finite-field construction and moment bounds give the exact spectrum 2u < k ≤ 3u for projective
     codes with all three weights.
+    Two known inequivalent projective binary [32,10,12] codes of covering radius 11
+    have the same weight distribution. In each code exactly 10085 four-element
+    coordinate sets meet every weight-20 support.
   authors:
   - Ranbaixin
   responsible_maintainers:
@@ -398,7 +401,8 @@ automation:
     prompting_notes: OpenAI Codex developed the classification, counting, duality, covering, graph,
       symmetry, reconstruction, rank and character-sum arguments. It wrote the Lean proofs, computed
       and checked the finite witnesses and prepared the documentation and the port. This includes
-      the unordered-pair argument in the shared moment library.
+      the unordered-pair argument in the shared moment library. Codex also prepared
+      the mark-2 transversal supplement and its adaptation to the existing word tables.
   - method: agent
     models:
     - DeepSeek Flash
@@ -433,7 +437,12 @@ fidelity:
     1) the maximum allows zero and repeated columns and missing weights. The strict lower endpoint
     applies to the projective spectrum with all three weights present. The port replaces the ThreeWeight
     namespace with LeanPool.ShortBinaryCodes and shares implementations across sources. No external
-    classification or numerical enumeration is a premise.
+    classification or numerical enumeration is a premise. The mark-2 comparison uses
+    the existing representatives and all 32 coordinates. Rebuild32.across_even already
+    matches their even words by a coordinate permutation, so their weight-20 transversal
+    counts agree. The supplement computes the common value 10085 and records it together
+    with the full spectrum, inequivalence, nonextendibility and covering witnesses.
+    The separate count 10050 concerns four-sets contained in exactly two weight-12 supports.
 status:
   scope: We classify optimal binary linear codes of lengths 31 and 32 at minimum distance at least
     12. The maximum dimensions are 10 and 11, with two permutation classes at each length. At length
@@ -445,6 +454,9 @@ status:
     bounds at other lengths. For u ≥ 3, t = 2^u and n = t(t − 1), the maximum dimension with nonzero
     weights in {(n − t)/2, n/2, (n + t)/2} is 3u. For projective codes realizing all three weights,
     exactly the dimensions 2u < k ≤ 3u occur.
+    Two known inequivalent projective binary [32,10,12] codes of covering radius 11
+    have the same weight distribution. In each code exactly 10085 four-element
+    coordinate sets meet every weight-20 support.
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
@@ -904,6 +916,9 @@ status:
   - declaration: LeanPool.ShortBinaryCodes.Ranks.extremal31
     file: LeanPool/ShortBinaryCodes/RanksSolution.lean
     sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Edge32.collision
+    file: LeanPool/ShortBinaryCodes/Edge32.lean
+    sorry_count: 0
   - declaration: LeanPool.ShortBinaryCodes.General.dimension_obstruction
     file: LeanPool/ShortBinaryCodes/Universal.lean
     sorry_count: 0
@@ -929,7 +944,8 @@ status:
     file: LeanPool/ShortBinaryCodes/ExactRange.lean
     sorry_count: 0
   notes: The nine Lean 4.35.0 source challenges contribute 20, 28, 30, 15, 23, 23, 13, 6 and 2 targets
-    in order. The 160 declarations are comparison targets, including supporting results and specializations.
+    in order. The mark-2 supplement adds one target before the final eight. The 161
+    declarations include supporting results and specializations.
     Five central moment statements reuse Universal and Cubic. The inequality at length 32 already
     supplies the upper bound for Sharp32.optimal. The paired moment identity supports the sharp dimension
     bound. Only the exercise file Challenge.lean has intentional holes. The original sources are MIT
@@ -1074,3 +1090,11 @@ related_formalizations:
   id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000154&version=1
   relationship: other
   note: Covers only the source at commit 25b8b64c79877e19a6fe0eb375bc4f3728d39cf3.
+- name: Four-point transversals of binary codes of length 32
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/a340bb7ea56a7423bc1a741a8539c5ee3aa9a7ac
+  relationship: adapts
+  note: We adapt only Edge32.collision from this MIT supplement. The statement is in
+    Challenge.lean at line 60 and the proof in Edge32.lean at line 44. Both mark-2 representatives
+    and their word tables already occur here. We filter the unmarked masks and check the resulting
+    certificates against the marked words. The general radius bound and maximality result stay
+    in the supplement. We make no claim of new codes or priority.

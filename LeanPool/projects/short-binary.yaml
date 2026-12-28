@@ -156,6 +156,7 @@ main_declarations:
 - LeanPool.ShortBinaryCodes.Ranks.threshold32
 - LeanPool.ShortBinaryCodes.Ranks.spectrum31
 - LeanPool.ShortBinaryCodes.Ranks.extremal31
+- LeanPool.ShortBinaryCodes.General.Edge32.collision
 - LeanPool.ShortBinaryCodes.General.dimension_obstruction
 - LeanPool.ShortBinaryCodes.General.cubic_divisibility
 - LeanPool.ShortBinaryCodes.General.length32
@@ -824,6 +825,13 @@ main_results:
     subcode with weight counts 21, 25 and 17 at 12, 16 and 20 respectively. The weight-twelve words
     span a proper subspace of dimension five.
   source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32/RanksSolution.lean#L133
+- declaration: LeanPool.ShortBinaryCodes.General.Edge32.collision
+  informal: Two inequivalent projective binary [32,10,12] codes have the same weight
+    frequencies 1, 150, 160, 271, 256, 90 and 96 at weights 0, 12, 13, 16, 17, 20 and 21,
+    respectively, and zero elsewhere. For each code exactly 10085 four-subsets meet every
+    weight-20 support. Neither code has a same-coordinate dimension-11 extension of minimum
+    distance at least 12. Both have covering radius 11, attained by the all-ones vector.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a340bb7ea56a7423bc1a741a8539c5ee3aa9a7ac/Edge32.lean#L44
 - declaration: LeanPool.ShortBinaryCodes.General.dimension_obstruction
   informal: For a binary linear code of length n and dimension k write F = n − 2 wt. If an integer
     b satisfies F = 0 or F² = 2b on every nonzero word, then 2^k (2n² − (b + 1)²) ≤ n⁴ − 2bn².
@@ -866,8 +874,9 @@ msc:
 - 05B05
 provenance: AI
 provenance_evidence: OpenAI Codex developed the arguments, Lean proofs, checks, documentation and
-  port. DeepSeek Flash suggested an index swap for a parity argument in the shared library. MiMo V2.6
-  Flash and Pro assisted earlier checks. No human peer review is claimed.
+  port, including the mark-2 transversal count. DeepSeek Flash suggested an index swap for a
+  parity argument in the shared library. MiMo V2.6 Flash and Pro assisted earlier checks.
+  No human peer review is claimed.
 slug: short-binary
 source:
   commit: 70b018a91c5991613918af09e6b358010a866490
@@ -887,6 +896,9 @@ summary: We classify optimal binary linear codes of lengths 31 and 32 at minimum
   at other lengths. For u ≥ 3, t = 2^u and n = t(t − 1), the maximum dimension with nonzero weights
   in {(n − t)/2, n/2, (n + t)/2} is 3u. For projective codes realizing all three weights, exactly
   the dimensions 2u < k ≤ 3u occur.
+  Two known inequivalent projective binary [32,10,12] codes of covering radius 11
+  have the same weight distribution. In each code exactly 10085 four-element
+  coordinate sets meet every weight-20 support.
 tags:
 - coding-theory
 - binary-codes
