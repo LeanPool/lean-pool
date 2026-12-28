@@ -121,7 +121,8 @@ private lemma lintegral_enorm_sub_sq_le (a : E) (f : ↥(C1c (E := E))) :
       refine lintegral_rpow_two_le_lintegral_rpow_two (g := fun t : ℝ =>
         ‖grad (E := E) f.val (x + t • a)‖ₑ) ?_
       -- measurability from continuity of `grad`.
-      have hgrad : Continuous (grad (E := E) f.val) := continuous_grad (E := E) (f := f.val) f.property.1
+      have hgrad : Continuous (grad (E := E) f.val) :=
+        continuous_grad (E := E) (f := f.val) f.property.1
       have hline : Continuous fun t : ℝ => x + t • a := by
         fun_prop
       exact (hgrad.comp hline).measurable.eNorm.aemeasurable
@@ -150,7 +151,8 @@ private lemma lintegral_enorm_sub_sq_le (a : E) (f : ↥(C1c (E := E))) :
   have hmeas :
       AEMeasurable
         F (μ.prod (μI : Measure ℝ)) := by
-    have hgrad : Continuous (grad (E := E) f.val) := continuous_grad (E := E) (f := f.val) f.property.1
+    have hgrad : Continuous (grad (E := E) f.val) :=
+      continuous_grad (E := E) (f := f.val) f.property.1
     have hcont : Continuous fun z : E × ℝ => z.1 + z.2 • a := by
       fun_prop
     have hbase : Measurable fun z : E × ℝ => ‖grad (E := E) f.val (z.1 + z.2 • a)‖ₑ := by
@@ -184,7 +186,8 @@ private lemma lintegral_enorm_sub_sq_le (a : E) (f : ↥(C1c (E := E))) :
     refine MeasureTheory.lintegral_congr fun t => ?_
     -- Change of variables `x ↦ x + t•a`.
     have hmeas' : Measurable fun x : E => ‖grad (E := E) f.val x‖ₑ ^ (2 : ℝ) := by
-      have hgrad : Continuous (grad (E := E) f.val) := continuous_grad (E := E) (f := f.val) f.property.1
+      have hgrad : Continuous (grad (E := E) f.val) :=
+        continuous_grad (E := E) (f := f.val) f.property.1
       have hbase : Measurable fun x : E => ‖grad (E := E) f.val x‖ₑ := hgrad.measurable.eNorm
       have hpow : Measurable fun r : ℝ≥0∞ => r ^ (2 : ℝ) :=
         (ENNReal.continuous_rpow_const (y := (2 : ℝ))).measurable

@@ -255,7 +255,8 @@ lemma h1GraphChart_fst (i : d.ι) (f : ↥(C1 (E := E) (H := H) (M := M) (I := I
       RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.toL2
         (μ := chartMeasure (d := d) (I := I) μ i)
         (E := E)
-        ⟨localize (d := d) f.val i, localize_mem_C1c (d := d) (I := I) (f := f.val) f.property i⟩ := by
+        ⟨localize (d := d) f.val i,
+          localize_mem_C1c (d := d) (I := I) (f := f.val) f.property i⟩ := by
   classical
   simp [h1GraphChart, RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.graph,
     RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.toL2Linear, localizeToC1c]
@@ -268,7 +269,8 @@ lemma h1GraphChart_snd (i : d.ι) (f : ↥(C1 (E := E) (H := H) (M := M) (I := I
       RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.toL2Grad
         (μ := chartMeasure (d := d) (I := I) μ i)
         (E := E)
-        ⟨localize (d := d) f.val i, localize_mem_C1c (d := d) (I := I) (f := f.val) f.property i⟩ := by
+        ⟨localize (d := d) f.val i,
+          localize_mem_C1c (d := d) (I := I) (f := f.val) f.property i⟩ := by
   classical
   simp [h1GraphChart, RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.graph,
     RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.toL2GradLinear, localizeToC1c]
