@@ -44,9 +44,6 @@ namespace LeanPool.ColdFrontEvolution
 
 public section
 
-/-- Impedance ratio at unit light-side impedance. -/
-@[expose] def impedanceRatio (c q : Rat) : Rat := c * q
-
 /-- Cold-front step: the coupled step at `zL = 1`,
 `zR = c * q`. Fields are the coupled fields: `lr`
 light incoming, `ll` light outgoing, `rr` dense

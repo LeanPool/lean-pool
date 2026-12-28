@@ -8,6 +8,8 @@ module
 
 public import LeanPool.ColdFrontEvolution.Basic
 
+import Mathlib.Tactic.LinearCombination
+
 /-!
 # Cold-front attainment by specialization
 
@@ -158,22 +160,20 @@ theorem frontSegmentEnergy_step {c q : Rat}
       (s.lr 0) ^ 2 + (s.rl 0) ^ 2 / (c * q) := by
     unfold outL outR
     grind
+  have steppedLl : ∀ i, (step 1 (c * q) s).ll i =
+      match i with
+      | 0 => outL 1 (c * q) (s.lr 0) (s.rl 0)
+      | j + 1 => s.ll j := fun i => by cases i <;> rfl
+  have steppedRr : ∀ j, (step 1 (c * q) s).rr j =
+      match j with
+      | 0 => outR 1 (c * q) (s.lr 0) (s.rl 0)
+      | j + 1 => s.rr j := fun j => by cases j <;> rfl
   unfold frontStep segEnergy densityL densityR
   have rightDensity : ∀ (u : WaveState) i, (u.rr i * u.rr i + u.rl i * u.rl i) =
       (u.rl i * u.rl i + u.rr i * u.rr i) := fun _ _ => add_comm _ _
-  simp only [rightDensity]
+  simp only [rightDensity, step_lr, step_rl, steppedLl, steppedRr]
   simp only [pow_two] at left right scatter ⊢
-  change
-    (segSum (fun i => (s.lr (i + 1) * s.lr (i + 1) +
-      (match i with | 0 => outL 1 (c * q) (s.lr 0) (s.rl 0) | j + 1 => s.ll j) *
-      (match i with | 0 => outL 1 (c * q) (s.lr 0) (s.rl 0) | j + 1 => s.ll j)) / 1) (n + 1) +
-    segSum (fun i => (s.rl (i + 1) * s.rl (i + 1) +
-      (match i with | 0 => outR 1 (c * q) (s.lr 0) (s.rl 0) | j + 1 => s.rr j) *
-      (match i with | 0 => outR 1 (c * q) (s.lr 0) (s.rl 0) | j + 1 => s.rr j)) / (c * q))
-      (n + 1)) -
-    (segSum (fun i => (s.lr i * s.lr i + s.ll i * s.ll i) / 1) (n + 1) +
-      segSum (fun i => (s.rl i * s.rl i + s.rr i * s.rr i) / (c * q)) (n + 1)) = _
-  grind
+  linear_combination left + right - scatter
 
 /-- **Main: segment energy balance**, specialized; the
 interface contributes nothing. -/
