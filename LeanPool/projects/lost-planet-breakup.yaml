@@ -25,7 +25,6 @@ entry_module: LeanPool.LostPlanetBreakup
 
 authors:
   - Joseph Bolle
-  - Kai
 
 license: Apache-2.0
 
@@ -33,7 +32,6 @@ source:
   title: LostPlanetBreakup original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/e8b420d448f5470b8053d97972ee117347fddd53/LeanPool/LostPlanetBreakup
   github_repo: malahydeal/lean-pool
   license: Apache-2.0

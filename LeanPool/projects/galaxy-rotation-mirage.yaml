@@ -19,13 +19,11 @@ entry_module: LeanPool.GalaxyRotationMirage
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: GalaxyRotationMirage original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/0063a33445eac8635179539699c4eb82c61f2c1a/LeanPool/GalaxyRotationMirage
   github_repo: malahydeal/lean-pool
   commit: 0063a33445eac8635179539699c4eb82c61f2c1a

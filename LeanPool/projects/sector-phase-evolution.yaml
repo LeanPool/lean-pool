@@ -27,13 +27,11 @@ entry_module: LeanPool.SectorPhaseEvolution
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: SectorPhaseEvolution original Lean formalization
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/e6c369ec20a1735ee9fb2e2dc121eda9293fa312/LeanPool/SectorPhaseEvolution
   github_repo: malahydeal/lean-pool
   commit: e6c369ec20a1735ee9fb2e2dc121eda9293fa312

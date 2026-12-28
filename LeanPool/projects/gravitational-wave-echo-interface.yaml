@@ -18,13 +18,11 @@ entry_module: LeanPool.GravitationalWaveEchoInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: Original GravitationalWaveEchoInterface Lean formalization
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/8eb421f45c743e59e993c60cac8b5e99f6eab6a5/LeanPool/GravitationalWaveEchoInterface
   github_repo: malahydeal/lean-pool
   commit: 8eb421f45c743e59e993c60cac8b5e99f6eab6a5

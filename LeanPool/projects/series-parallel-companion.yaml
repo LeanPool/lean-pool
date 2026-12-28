@@ -15,13 +15,11 @@ entry_module: LeanPool.SeriesParallelCompanion
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: Original SeriesParallelCompanion Lean formalization
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/6a7b64e2a6b961ce4480461255cfb6fee099226d/LeanPool/SeriesParallelCompanion
   github_repo: malahydeal/lean-pool
   commit: 6a7b64e2a6b961ce4480461255cfb6fee099226d

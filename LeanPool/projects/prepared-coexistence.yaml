@@ -16,13 +16,11 @@ entry_module: LeanPool.PreparedCoexistence
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: PreparedCoexistence original Lean formalization by Joseph Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/08ac0ec874902b43e10cb289267a17eec32234e2/LeanPool/PreparedCoexistence
   github_repo: malahydeal/lean-pool
   branch: malahydeal/prepared-coexistence

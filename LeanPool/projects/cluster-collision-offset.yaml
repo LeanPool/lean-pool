@@ -20,13 +20,11 @@ entry_module: LeanPool.ClusterCollisionOffset
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: Original ClusterCollisionOffset Lean formalization
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/5e7c8f8fb3def2a354ae9b0c6911cea089ecfe56/LeanPool/ClusterCollisionOffset
   github_repo: malahydeal/lean-pool
   commit: 5e7c8f8fb3def2a354ae9b0c6911cea089ecfe56

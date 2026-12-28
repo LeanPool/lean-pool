@@ -22,13 +22,11 @@ entry_module: LeanPool.EddingtonLimitInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: EddingtonLimitInterface original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/2457d248c85f31d4e6cb6c2b6d4e6065c3420772/LeanPool/EddingtonLimitInterface
   github_repo: malahydeal/lean-pool
   branch: malahydeal/eddington-limit-interface

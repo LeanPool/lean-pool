@@ -28,13 +28,11 @@ license: Apache-2.0
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: VortexCoreInterface original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/12f1320558ddefab64c5d0b01817e2f3db0c7e6e/LeanPool/VortexCoreInterface
   commit: 12f1320558ddefab64c5d0b01817e2f3db0c7e6e
   github_repo: malahydeal/lean-pool

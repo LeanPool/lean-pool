@@ -30,13 +30,11 @@ entry_module: LeanPool.EquivalencePrincipleInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: EquivalencePrincipleInterface original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/7af7e17c8878c3037a87f02254e77d53557b6e52/LeanPool/EquivalencePrincipleInterface
   github_repo: malahydeal/lean-pool
   commit: 7af7e17c8878c3037a87f02254e77d53557b6e52

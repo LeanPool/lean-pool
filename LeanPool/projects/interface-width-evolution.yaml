@@ -22,13 +22,11 @@ entry_module: LeanPool.InterfaceWidthEvolution
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: InterfaceWidthEvolution original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/d1b3f33f587202cc044913599e61b1f7fde03761/LeanPool/InterfaceWidthEvolution
   github_repo: malahydeal/lean-pool
   commit: d1b3f33f587202cc044913599e61b1f7fde03761

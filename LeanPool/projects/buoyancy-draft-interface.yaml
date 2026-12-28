@@ -22,13 +22,11 @@ entry_module: LeanPool.BuoyancyDraftInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: BuoyancyDraftInterface original contributor Lean formalization by Joseph Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/ba8c222dfc8c38cd323565927279d381cbc0761c
   github_repo: malahydeal/lean-pool
   branch: malahydeal/buoyancy-draft-interface

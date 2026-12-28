@@ -25,13 +25,11 @@ entry_module: LeanPool.LogisticFixedPointInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: LogisticFixedPointInterface original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/faf4b7f8f475cdb10dc16d7cda4e1b8e0793f53c/LeanPool/LogisticFixedPointInterface
   github_repo: malahydeal/lean-pool
   commit: faf4b7f8f475cdb10dc16d7cda4e1b8e0793f53c

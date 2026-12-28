@@ -13,12 +13,10 @@ branch: mathematical physics
 entry_module: LeanPool.DensitySigmaBeat
 authors:
 - Joseph Bolle
-- Kai
 source:
   title: DensitySigmaBeat original Lean development
   authors:
   - Joseph Bolle
-  - Kai
   url: https://github.com/malahydeal/lean-pool/tree/a44ac0b9d4e4ffffe81237258d4b53d3c9e02707/LeanPool/DensitySigmaBeat
   github_repo: malahydeal/lean-pool
   commit: a44ac0b9d4e4ffffe81237258d4b53d3c9e02707

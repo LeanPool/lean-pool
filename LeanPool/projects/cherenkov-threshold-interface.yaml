@@ -25,13 +25,11 @@ entry_module: LeanPool.CherenkovThresholdInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: CherenkovThresholdInterface original signed-diagnostic Lean formalization by Joseph Bolle and Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/ca4675b6989bc7153ccaf55e56466a9c1d3ef2af/LeanPool/CherenkovThresholdInterface
   github_repo: malahydeal/lean-pool
   commit: ca4675b6989bc7153ccaf55e56466a9c1d3ef2af

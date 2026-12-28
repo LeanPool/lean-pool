@@ -29,13 +29,11 @@ entry_module: LeanPool.C19ObliqueBounce
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: C19ObliqueBounce original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/b66974ffc89c9ab8084b46de212cb8b273e0bfe0
   github_repo: malahydeal/lean-pool
   branch: malahydeal/c19-oblique-bounce

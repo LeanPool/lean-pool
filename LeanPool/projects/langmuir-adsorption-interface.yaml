@@ -29,13 +29,11 @@ entry_module: LeanPool.LangmuirAdsorptionInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: LangmuirAdsorptionInterface original positive-width formalization by Joseph Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/868882862f5f16b862a3fe22f91b521090a2f1f9/LeanPool/LangmuirAdsorptionInterface
   github_repo: malahydeal/lean-pool
   commit: 868882862f5f16b862a3fe22f91b521090a2f1f9

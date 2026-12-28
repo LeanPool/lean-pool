@@ -18,13 +18,11 @@ entry_module: LeanPool.DensitySigmaDesiTriad
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: DensitySigmaDesiTriad original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/2ba5f8043c468186f2a510a0bbbaa133176c528c/LeanPool/DensitySigmaDesiTriad
   commit: 2ba5f8043c468186f2a510a0bbbaa133176c528c
   github_repo: malahydeal/lean-pool
