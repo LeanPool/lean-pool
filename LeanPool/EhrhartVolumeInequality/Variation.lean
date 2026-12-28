@@ -1926,8 +1926,8 @@ private theorem momentHolomorphicRepresentative_latticeMonomialBasis
       normalizedHolomorphicMonomial K hk
         (momentNormalizedPotential F) u := by
   classical
-  simp only [momentHolomorphicRepresentative, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, comp_apply,
-    Basis.repr_self, Finsupp.linearCombination_single, one_smul]
+  simp only [momentHolomorphicRepresentative, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+    comp_apply, Basis.repr_self, Finsupp.linearCombination_single, one_smul]
 
 private theorem differentiable_momentHolomorphicRepresentative
     {n k : ℕ} (K : CenteredBody n) (hk : 0 < k)
@@ -8820,7 +8820,7 @@ private theorem normSq_sourceJointCoverExp
         Real.exp q.2.re ^ 2 := by
       rw [Complex.normSq_eq_norm_sq, Complex.norm_exp]
     _ = Real.exp (2 * q.2.re) := by
-      simpa only [Nat.cast_ofNat] using (Real.exp_natCast_mul q.2.re 2).symm
+      simpa only [Nat.cast_ofNat] using (Real.exp_natCast_mul 2 q.2.re).symm
 
 private def sourceJointExpPositiveLift {n : ℕ}
     (q : SourceJointComplexCover n)
@@ -8987,8 +8987,8 @@ private theorem momentHolomorphicRepresentative_spatial_periodic
       (imaginaryShift m) := by
   classical
   intro z
-  simp only [momentHolomorphicRepresentative, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, comp_apply,
-    Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_apply, Pi.smul_apply,
+  simp only [momentHolomorphicRepresentative, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+    comp_apply, Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_apply, Pi.smul_apply,
     normalizedHolomorphicMonomial, torusCharacter_imaginaryShift, smul_eq_mul]
 
 private theorem momentJointJetSection_spatial_periodic
