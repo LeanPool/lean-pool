@@ -8,6 +8,7 @@ module
 
 public import LeanPool.PreparedBinodal.Threshold
 public import LeanPool.PreparedStability.Chain
+public import LeanPool.PreparedStability.PhaseSeparation
 
 /-!
 # Prepared binodal: constant-profile minimization discharged
@@ -29,7 +30,7 @@ result needed `kappa > 0` and two distinct sites.
 
 Also proved: the reflected pair `y, 722 - y` at mean `361`
 has exact excess energy over the uniform `361` profile,
-negative strictly between `0` and `722`: phase separation
+negative for `0 < y < 722` with `y ≠ 361`: phase separation
 into reflected densities beats uniformity at the reference
 mean, with a different threshold (`361^4 = 19^8`) from the
 binodal supporting threshold. The two thresholds are kept
@@ -233,7 +234,9 @@ theorem reflected_pair_excess (S0 y : Rat) :
     compF S0 y + compF S0 (722 - y) - 2 * compF S0 361
       = (y - 361) ^ 2 * ((y - 361) ^ 4 - 19 ^ 8)
         / (2 * 19 ^ 8) := by
-  unfold compF LeanPool.DensityGradient.compF
+  have h := splitDelta_361 S0 (y - 361)
+  unfold splitDelta at h
+  unfold compF LeanPool.DensityGradient.compF at h ⊢
   grind
 
 /-- Reflected pair beats uniformity at the reference mean
@@ -245,29 +248,9 @@ is itself binodal-stable. -/
 theorem reflected_pair_beats_uniform (S0 y : Rat)
     (h1 : 0 < y) (h2 : y < 722) (hy : y ≠ 361) :
     compF S0 y + compF S0 (722 - y) < 2 * compF S0 361 := by
-  have hex := reflected_pair_excess S0 y
-  have hsq : (0 : Rat) < (y - 361) ^ 2 :=
-    sq_pos_of_ne_bin (by grind)
-  have h4 : (y - 361) ^ 4 < 19 ^ 8 := by
-    have hlt : (y - 361) ^ 2 < 361 ^ 2 := by
-      have hpos : 0 < (361 - (y - 361)) * (361 + (y - 361)) :=
-        Rat.mul_pos (by grind) (by grind)
-      grind
-    have hprod : 0 < (361 ^ 2 - (y - 361) ^ 2)
-        * (361 ^ 2 + (y - 361) ^ 2) :=
-      Rat.mul_pos (by grind)
-        (by have hnn := sq_nonneg_bin (y - 361); grind)
-    have e1 : (y - 361) ^ 4 = ((y - 361) ^ 2) ^ 2 := by grind
-    have e2 : (19 : Rat) ^ 8 = (361 ^ 2) ^ 2 := by grind
-    rw [e1, e2]
-    grind
-  have hnum : (y - 361) ^ 2 * ((y - 361) ^ 4 - 19 ^ 8) < 0 :=
-    mul_neg_bin hsq (by grind)
-  have hden : (0 : Rat) < 2 * 19 ^ 8 := by grind
-  have hneg : (y - 361) ^ 2 * ((y - 361) ^ 4 - 19 ^ 8)
-      / (2 * 19 ^ 8) < 0 := by
-    rw [Rat.div_lt_iff hden]
-    grind
+  have hgain := splitGain_361_pos_of_lt (S0 := S0) (d := y - 361)
+    (by grind) (by grind) (by grind)
+  unfold splitGain splitDelta at hgain
   grind
 
 /-- Reflected pair endpoints: at `y = 0` and `y = 722` the

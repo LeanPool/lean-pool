@@ -19,11 +19,12 @@ Main content: the tangent gap at the reflected density
 exists for every rational site density `x` if and only if
 `19^8 <= 3 * (y - 361)^4`, the gap is strict off the
 tangent point strictly outside the threshold, and equality
-in the gap is characterized exactly. The secant slope of a
-reflected pair is the constant `-361 / 2`, and the tangent
-slope equals it exactly at the threshold (or at the
-reference density): the threshold is where the tangent
-line passes through the reflected point.
+in the gap is characterized exactly. For distinct reflected
+densities (`y ≠ 361`), the geometric secant slope is the
+constant `-361 / 2`. At `y = 361` the reflected densities
+coincide. The tangent slope equals `-361 / 2` exactly at
+threshold equality or at `y = 361`. In both cases the
+tangent line passes through the reflected point.
 
 This discharges, and delimits, the supporting-line
 hypothesis that merged `PreparedStability` stated without
