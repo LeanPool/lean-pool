@@ -237,7 +237,7 @@ theorem not_isDAlgebraic_type : ¬ IsDAlgebraic ShapeClass.limits.{w} (Type w) :
   let X : ULift.{w} (Fin 3) → Type w := fun i => ![PUnit, Two.{w}, Two.{w} × Two.{w}] i.down
   obtain ⟨a, b, P, hP, hX⟩ := (isDAlgebraic_iff_hasSmallPresentation.1 h).exists_isCore X
   have := hP.small.1
-  let c (k : a) : Cardinal.{w} := 
+  let c (k : a) : Cardinal.{w} :=
     #(Σ i j : (ShapeClass.limits.{w}.subset a b).limShape k, i ⟶ j)
   let κ := Order.succ (max ℵ₀ (⨆ k, c k))
   have hκ : κ.IsRegular := isRegular_succ (le_max_left _ _)
