@@ -574,7 +574,8 @@ theorem graphon_of_weighted_matrix
   have hstep_ineq : (graphonEdgeDensity stepW) ^ m ≤ graphonHomDensity H stepW := by
     rw [graphonEdgeDensity_stepGraphon, graphonHomDensity_stepGraphon]
     exact hmat N hN (fun i j => (g (binPt N hN i, binPt N hN j) : ℝ))
-      (fun i j => (g _).property.1) (fun i j => (g _).property.2) (fun i j => congrArg Subtype.val (hg_sym _ _))
+      (fun i j => (g _).property.1) (fun i j => (g _).property.2)
+      (fun i j => congrArg Subtype.val (hg_sym _ _))
   have h1 : |(graphonEdgeDensity W) ^ m - (graphonEdgeDensity stepW) ^ m| ≤ 2 * (m : ℝ) * ε := by
     have hb1 := graphonEdgeDensity_mem_unit W
     have hb2 := graphonEdgeDensity_mem_unit stepW
