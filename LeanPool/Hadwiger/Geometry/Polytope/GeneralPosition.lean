@@ -82,7 +82,8 @@ lemma InGeneralPosition.comp_injective {ι κ : Type*} {v : ι → E}
   have hind : AffineIndependent ℝ (fun i : ((s.image f : Finset ι) : Set ι) => v i) :=
     hv (s.image f) hcard
   let emb : (s : Set κ) ↪ ((s.image f : Finset ι) : Set ι) :=
-    ⟨fun x => ⟨f x.val, Finset.mem_coe.mpr (Finset.mem_image_of_mem f (Finset.mem_coe.mp x.property))⟩,
+    ⟨fun x =>
+      ⟨f x.val, Finset.mem_coe.mpr (Finset.mem_image_of_mem f (Finset.mem_coe.mp x.property))⟩,
       fun a b hab => Subtype.ext (hf (congrArg Subtype.val hab))⟩
   exact hind.comp_embedding emb
 
