@@ -1,0 +1,75 @@
+slug: mohr-mascheroni
+title: "The Mohr–Mascheroni theorem and Napoleon's problem"
+summary: >-
+  Every point constructible with ruler and compass from a set of given points is constructible with
+  the compass alone, even a compass that closes when it is lifted. The points constructed with it
+  from 0 and 1 are shown to form a field with square roots, which contains the intersections of its
+  lines and circles. Two constructions are then proved step by step: the centre of a given circle
+  in six circles, with the condition on the first radius for the circles to meet, and the inscribed
+  square.
+branch: geometry
+entry_module: LeanPool.MohrMascheroni
+authors:
+- Michel Hua
+source:
+  title: Euclides Danicus (G. Mohr, 1672), translated by R. Bianconi
+  url: https://arxiv.org/abs/2003.11992
+  notes: >-
+    Mohr's book is the first proof of the theorem. The proof formalized here is another one, by the
+    field of the constructed points. The construction of the centre is the one given in
+    https://en.wikipedia.org/wiki/Napoleon%27s_problem, which refers to A. Adler, Theorie der
+    geometrischen Konstruktionen (1906).
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The Lean proofs were written with an AI system.
+main_declarations:
+- MohrMascheroni.compassConstructible_iff
+- MohrMascheroni.compassConstructible_zero_one_iff
+- MohrMascheroni.NapoleonConstruction.eq_center
+- MohrMascheroni.exists_napoleon
+- MohrMascheroni.napoleon_square
+main_results:
+- declaration: MohrMascheroni.compassConstructible_iff
+  informal: >-
+    From any set of given points, the compass alone constructs the same points as ruler and
+    compass. The compass alone draws circles from a constructed centre through a constructed point;
+    the one used with the ruler may carry the distance of two constructed points.
+  source_ref: >-
+    G. Mohr, Euclides Danicus (1672), First Part; see section 2 of the introduction of the
+    translation, arXiv:2003.11992, for the propositions that make up the proof.
+- declaration: MohrMascheroni.compassConstructible_zero_one_iff
+  informal: >-
+    The points constructed with the compass alone from 0 and 1 are the complex numbers that belong
+    to every subfield of ℂ containing i, the conjugates of its elements and the square roots of its
+    nonnegative real elements.
+  source_ref: >-
+    The usual description of the points constructible with ruler and compass, here for the compass.
+- declaration: MohrMascheroni.NapoleonConstruction.eq_center
+  informal: >-
+    The six circles of the construction, drawn from points of a circle, end at its centre.
+  source_ref: >-
+    https://en.wikipedia.org/wiki/Napoleon%27s_problem, « Finding the centre of a given circle ».
+- declaration: MohrMascheroni.exists_napoleon
+  informal: >-
+    The circles of the construction meet when the radius of the first is between a half and twice
+    the radius of the given circle.
+  source_ref: >-
+    https://en.wikipedia.org/wiki/Napoleon%27s_problem, note on the radius of the first circle.
+- declaration: MohrMascheroni.napoleon_square
+  informal: >-
+    With the centre given, the construction by the radius carried three times on the circle, and
+    the distance from the centre to the meeting point of two circles, gives the vertices of an
+    inscribed square.
+  source_ref: >-
+    https://en.wikipedia.org/wiki/Napoleon%27s_problem, « Dividing a given circle into four equal
+    arcs given its centre »; Mohr inscribes a square in Proposition 11 of the First Part.
+tags:
+- compass-constructions
+- mohr-mascheroni
+- napoleon-problem
+- euclidean-geometry
+msc:
+- 51M15
+- 12F05

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Mohr–Mascheroni theorem and Napoleon's problem
+  description: Every point constructible with ruler and compass from a set of given points is
+    constructible with the compass alone, even a compass that closes when it is lifted. The points
+    constructed with it from 0 and 1 are shown to form a field with square roots, which contains
+    the intersections of its lines and circles. Two constructions are then proved step by step,
+    the centre of a given circle in six circles, with the condition on the first radius for the
+    circles to meet, and the inscribed square.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 51M15
+  - 12F05
+sources:
+- title: Euclides Danicus (G. Mohr, 1672), translated by R. Bianconi
+  relationship: formalizes
+  id: https://arxiv.org/abs/2003.11992
+  note: The theorem. Mohr constructs the intersections one by one; the proof formalized here is
+    another one, by the field of the constructed points.
+- title: Napoleon's problem (Wikipedia)
+  relationship: formalizes
+  id: https://en.wikipedia.org/wiki/Napoleon%27s_problem
+  note: The two constructions, of the centre of a given circle and of the inscribed square.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MohrMascheroni.compassConstructible_iff
+  - declaration: MohrMascheroni.compassConstructible_zero_one_iff
+  - declaration: MohrMascheroni.NapoleonConstruction.eq_center
+  - declaration: MohrMascheroni.exists_napoleon
+  - declaration: MohrMascheroni.napoleon_square
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were written with an AI system.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
