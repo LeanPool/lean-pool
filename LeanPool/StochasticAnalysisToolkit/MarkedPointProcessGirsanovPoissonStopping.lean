@@ -92,7 +92,7 @@ theorem mppLaw_girsanovKernel_poissonMPPKernel_eq_setLIntegral_of_countable_rang
         ∫⁻ ω in F ∩ {ω | τ ω = v}, poissonPredGirsanovDensityAt ν y (τ ω) ω
           ∂(mppLaw (poissonMPPKernel ν z₀) μ₀) := by
     intro v
-    obtain ⟨ω₀, hω₀⟩ := v.2
+    obtain ⟨ω₀, hω₀⟩ := v.property
     obtain ⟨i, hi⟩ := WithTop.ne_top_iff_exists.1 (hτt ω₀)
     have hv : (v : WithTop ℝ≥0) = i := hω₀.symm.trans hi.symm
     rw [hv]
@@ -379,7 +379,7 @@ theorem mppLaw_girsanovKernel_poissonMPPKernel_eq_setLIntegral_of_le
           (fun (h : σ n ω = (v : WithTop ℝ≥0)) => hv (Subtype.ext h.symm)) _
     rw [heq]
     refine Measurable.tsum fun v => ?_
-    obtain ⟨ω₀, hω₀⟩ := v.2
+    obtain ⟨ω₀, hω₀⟩ := v.property
     obtain ⟨i, hi⟩ := WithTop.ne_top_iff_exists.1 (hσt n ω₀)
     have hv : (v : WithTop ℝ≥0) = i := hω₀.symm.trans hi.symm
     rw [hv]

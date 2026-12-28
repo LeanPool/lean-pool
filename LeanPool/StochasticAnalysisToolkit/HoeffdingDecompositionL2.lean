@@ -83,14 +83,14 @@ theorem measurePreserving_piecewise_infinitePi (A : Finset ι) :
       by_cases hA : i ∈ A
       · simpa [hA, piecewise_eq_of_mem] using h1 i hi
       · simpa [hA, piecewise_eq_of_notMem] using h2 i hi
-  have hm1 : ∀ i ∈ s, MeasurableSet (if i ∈ A then t i else Set.univ) := fun i _ => by
+  have hm1 : ∀ i ∈ s, MeasurableSet (if i ∈ A then t i else Set.univ) := fun i hi => by
     split_ifs
-    exacts [ht i, MeasurableSet.univ]
-  have hm2 : ∀ i ∈ s, MeasurableSet (if i ∈ A then Set.univ else t i) := fun i _ => by
+    exacts [ht i hi, MeasurableSet.univ]
+  have hm2 : ∀ i ∈ s, MeasurableSet (if i ∈ A then Set.univ else t i) := fun i hi => by
     split_ifs
-    exacts [MeasurableSet.univ, ht i]
+    exacts [MeasurableSet.univ, ht i hi]
   rw [Measure.map_apply (measurable_piecewise_pair A)
-      (MeasurableSet.pi s.countable_toSet fun i _ => ht i), hpre,
+      (MeasurableSet.pi s.countable_toSet fun i hi => ht i hi), hpre,
     Measure.prod_prod, Measure.infinitePi_pi μ hm1, Measure.infinitePi_pi μ hm2,
     ← prod_mul_distrib]
   refine prod_congr rfl fun i _ => ?_

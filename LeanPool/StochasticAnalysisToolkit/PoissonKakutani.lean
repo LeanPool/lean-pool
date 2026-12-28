@@ -203,7 +203,7 @@ theorem poissonLaw_eq_map_sum (Λ : Measure X) [SigmaFinite Λ] {B : ℕ → Set
     Λ.poissonLaw = (Measure.infinitePi fun i => (Λ.restrict (B i)).poissonLaw).map
       (fun η => Measure.sum η) := by
   rw [← map_restrict_poissonLaw Λ hB hd,
-    Measure.map_map TauCeti.MeasureTheory.measurable_measure_sum
+    Measure.map_map Measure.measurable_sum
     (Measurable.of_eval fun i => Measure.measurable_restrict (hB i))]
   have : ((fun η : ℕ → Measure X => Measure.sum η) ∘ fun ξ i => ξ.restrict (B i)) = id := by
     funext ξ
@@ -328,8 +328,8 @@ theorem poissonLaw_kakutani_aux (hφ : Measurable φ) (hφ0 : ∀ x, φ x ≠ 0)
   refine ⟨fun h => ?_, fun h => ?_⟩
   · obtain ⟨h1, h2⟩ := (infinitePi_equivalent_iff hac hac').2 (hiff.2 h)
     rw [hπ, hπφ]
-    exact ⟨h1.map TauCeti.MeasureTheory.measurable_measure_sum,
-      h2.map TauCeti.MeasureTheory.measurable_measure_sum⟩
+    exact ⟨h1.map Measure.measurable_sum,
+      h2.map Measure.measurable_sum⟩
   · have h0 : ⨅ n, ∏ i ∈ Finset.range n, TauCeti.hellingerAffinity
         (Λ.restrict (B i)).poissonLaw ((Λ.restrict (B i)).withDensity φ).poissonLaw = 0 :=
       (iInf_prod_hellingerAffinity_nonneg.lt_or_eq.resolve_left fun hpos =>

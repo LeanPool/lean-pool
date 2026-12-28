@@ -75,7 +75,7 @@ theorem martingale_of_localDensity (hm : ∀ n, StronglyMeasurable[ℱ n] (Λ n)
     (hnn : ∀ n ω, 0 ≤ Λ n ω)
     (hρ : ∀ n s, MeasurableSet[ℱ n] s → ρ s = ∫⁻ x in s, ENNReal.ofReal (Λ n x) ∂μ) :
     Martingale Λ ℱ μ := by
-  refine ⟨hm, fun i j hij ↦ ?_⟩
+  refine ⟨hm, fun {i j} hij ↦ ?_⟩
   refine (ae_eq_condExp_of_forall_setIntegral_eq (ℱ.le i)
     (integrable_of_localDensity hm hnn hρ j)
     (fun s _ _ ↦ (integrable_of_localDensity hm hnn hρ i).integrableOn)
@@ -95,7 +95,7 @@ theorem eq_withDensity_limitProcess_of_uniformIntegrable
   set g := ℱ.limitProcess Λ μ
   have hgint : Integrable g μ :=
     (Filtration.memLp_limitProcess_of_eLpNorm_bdd hUI.aestronglyMeasurable
-      hUI.iSup_eLpNorm_lt).integrable le_rfl
+      hUI.iSup_eLpNorm_lt (by simp)).integrable le_rfl
   have hg0 : 0 ≤ᵐ[μ] g := by
     filter_upwards [hmart.submartingale.ae_tendsto_limitProcess hUI.iSup_eLpNorm_lt] with x hx
     exact ge_of_tendsto' hx fun n ↦ hnn n x
@@ -158,7 +158,7 @@ theorem uniformIntegrable_of_eventually_eq (hm : ∀ n, StronglyMeasurable[ℱ n
   refine ((integrable_of_localDensity hm hnn hρ K).uniformIntegrable_condExp ℱ.le).ae_eq
     fun n ↦ ?_
   rcases le_total n K with h | h
-  · exact hmart.condExp_ae_eq n K h
+  · exact hmart.condExp_ae_eq h
   · rw [hK n h, condExp_of_stronglyMeasurable (ℱ.le n) ((hm K).mono (ℱ.mono h))
       (integrable_of_localDensity hm hnn hρ K)]
 

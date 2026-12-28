@@ -836,7 +836,7 @@ theorem integral_sq_sub_sq_le_integral_mul_numberOp {H : (∀ i, Ω i) → ℝ}
   simp only [Finset.card_empty, Nat.cast_zero, zero_mul, zero_add, add_sub_cancel_left]
   refine Finset.sum_le_sum fun S hS => ?_
   have hS1 : (1 : ℝ) ≤ #S := by
-    have := Finset.card_pos.2 (Finset.nonempty_iff_ne_empty.2 (Finset.ne_of_mem_erase hS))
+    have := Finset.card_pos.2 (Finset.nonempty_of_ne_empty (Finset.ne_of_mem_erase hS))
     exact_mod_cast this
   have h0 := integral_hoeffding_sq_nonneg (μ := μ) H S
   nlinarith

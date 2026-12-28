@@ -317,7 +317,7 @@ theorem summable_poisson_mul_exp (r : ℝ≥0) (a s : ℝ) :
   refine ((TauCeti.Probability.hasSum_pow_poissonMeasure r (exp s)).summable.mul_left
     (exp (s * a))).congr
     fun k ↦ ?_
-  rw [mul_add, exp_add, ← exp_nat_mul, mul_comm (k : ℝ) s]
+  rw [mul_add, exp_add, ← exp_natCast_mul, mul_comm (k : ℝ) s]
   ring
 
 /-- Under `Po(r)`, every exponential moment of a function with increments at most `1` is

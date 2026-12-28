@@ -56,7 +56,7 @@ form of the Girsanov density for Poisson measures. -/
 lemma poissonLR_eq_exp {l m : ℝ≥0} (hl : 0 < l) (hm : 0 < m) (n : ℕ) :
     poissonLR l m n = exp (n * log ((m : ℝ) / l) - ((m : ℝ) / l - 1) * l) := by
   have hl' : (l : ℝ) ≠ 0 := by positivity
-  rw [show ((m : ℝ) / l - 1) * l = m - l by field_simp, exp_sub, exp_nat_mul,
+  rw [show ((m : ℝ) / l - 1) * l = m - l by field_simp, exp_sub, exp_natCast_mul,
     exp_log (by positivity), poissonLR, ← neg_sub, exp_neg]
   ring
 

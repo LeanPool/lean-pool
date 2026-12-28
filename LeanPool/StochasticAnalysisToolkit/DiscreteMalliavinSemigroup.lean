@@ -299,7 +299,7 @@ theorem continuous_ouSemigroup (hp : IsProbWeights p) (F : (∀ i, Ω i) → ℝ
 /-- `E[π_S F] = 0` for `S ≠ ∅`. -/
 theorem expect_hoeffding_eq_zero (hp : IsProbWeights p) {S : Finset ι} (hS : S ≠ ∅)
     (F : (∀ i, Ω i) → ℝ) : expect p (hoeffding p S F) = 0 := by
-  obtain ⟨a, ha⟩ := nonempty_iff_ne_empty.2 hS
+  obtain ⟨a, ha⟩ := ne_empty_iff_nonempty.mp hS
   rw [← expect_condOut hp {a}, condOut_hoeffding_of_mem hp ha]
   simp [expect]
 
@@ -311,7 +311,7 @@ private theorem ouSemigroup_apply_eq_expect_add (t : ℝ) (F : (∀ i, Ω i) →
 
 private theorem cast_card_pos_of_mem_erase_empty {S : Finset ι} (hS : S ∈ univ.erase ∅) :
     (0 : ℝ) < #S :=
-  Nat.cast_pos.2 (card_pos.2 (nonempty_iff_ne_empty.2 (ne_of_mem_erase hS)))
+  Nat.cast_pos.2 (card_pos.2 (ne_empty_iff_nonempty.mp (ne_of_mem_erase hS)))
 
 /-- `P_t F → E[F]` as `t → ∞`. -/
 theorem tendsto_ouSemigroup (F : (∀ i, Ω i) → ℝ) (x : ∀ i, Ω i) :
