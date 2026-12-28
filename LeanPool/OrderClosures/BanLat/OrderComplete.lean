@@ -82,42 +82,25 @@ noncomputable def conditionallyCompleteLatticeOfHasLUB
     exact ⟨-x, Set.mem_neg.mpr (by rwa [neg_neg])⟩
   let sSup_fn : Set X → X := fun S =>
     if h : S.Nonempty ∧ BddAbove S then Classical.choose (hLUB h.1 h.2) else 0
+  have hsSupOf (s : Set X) (a : X) (h : IsLUB s a) : IsLUB s (sSup_fn s) := by
+    obtain rfl | hne := s.eq_empty_or_nonempty
+    · rw [isLUB_empty_iff] at h ⊢
+      have hzero : IsBot (0 : X) := fun b =>
+        (add_le_add_iff_left a).mp (by simpa only [add_zero] using h (a + b))
+      simpa [sSup_fn] using hzero
+    · have hb := h.bddAbove
+      simpa only [sSup_fn, dif_pos (And.intro hne hb)] using
+        (Classical.choose_spec (hLUB hne hb))
   exact
-  { (inferInstance : Lattice X) with
-    sSup := sSup_fn
-    sInf := fun S => -sSup_fn (-S)
-    isLUB_csSup := fun s hne hb => by
-      refine ⟨?_, ?_⟩
-      · intro a ha
-        change a ≤ sSup_fn s
-        simp only [sSup_fn, dite_eq_left (⟨hne, hb⟩ : s.Nonempty ∧ BddAbove s)]
-        exact (Classical.choose_spec (hLUB hne hb)).1 ha
-      · intro a ha
-        change sSup_fn s ≤ a
-        simp only [sSup_fn, dite_eq_left (⟨hne, ⟨a, ha⟩⟩ : s.Nonempty ∧ BddAbove s)]
-        exact (Classical.choose_spec (hLUB hne ⟨a, ha⟩)).2 ha
-    isGLB_csInf := fun s hne hb => by
-      refine ⟨?_, ?_⟩
-      · intro a ha
-        change -sSup_fn (-s) ≤ a
-        have hne' : (-s).Nonempty := hne_neg s hne
-        have hbdd' : BddAbove (-s) := bddAbove_neg.mpr hb
-        simp only [sSup_fn, dite_eq_left (⟨hne', hbdd'⟩ : (-s).Nonempty ∧ BddAbove (-s))]
-        rw [neg_le]
-        exact (Classical.choose_spec (hLUB hne' hbdd')).1
-          (Set.mem_neg.mpr (by rwa [neg_neg]))
-      · intro a ha
-        change a ≤ -sSup_fn (-s)
-        have hb' : BddBelow s := ⟨a, ha⟩
-        have hne' : (-s).Nonempty := hne_neg s hne
-        have hbdd' : BddAbove (-s) := bddAbove_neg.mpr hb'
-        simp only [sSup_fn, dite_eq_left (⟨hne', hbdd'⟩ : (-s).Nonempty ∧ BddAbove (-s))]
-        rw [le_neg]
-        apply (Classical.choose_spec (hLUB hne' hbdd')).2
-        intro y hy
-        rw [Set.mem_neg] at hy
-        rw [le_neg]
-        exact ha hy }
+    { (inferInstance : Lattice X) with
+      sSup := sSup_fn
+      sInf := fun s => -sSup_fn (-s)
+      isLUB_sSup_of_isLUB := hsSupOf
+      isGLB_sInf_of_isGLB := fun s a h => isLUB_neg.mp (hsSupOf (-s) (-a) h.neg)
+      exists_isLUB_of_nonempty_bddAbove := fun _ hne hb => hLUB hne hb
+      exists_isGLB_of_nonempty_bddBelow := fun s hne hb => by
+        obtain ⟨a, ha⟩ := hLUB (hne_neg s hne) (bddAbove_neg.mpr hb)
+        exact ⟨-a, isLUB_neg.mp ha⟩ }
 
 /-- From the existence of a least upper bound for every increasing bounded
 above net of positive elements, deduce the same conclusion for any non-empty
