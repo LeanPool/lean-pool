@@ -43,6 +43,12 @@ summary: A collection of general results centred on linear algebra. For linear m
   of sound along a row of L − 1 particles from the first root m of a trigonometric equation and
   could not find m for L infinite. The root lies between 1 − 3/(2L) and 1 for L ≥ 10, so it tends
   to 1. The equation is taken from Euler and is not derived from the motion of the particles.
+  From Euler's De partitione numerorum (E191) it proves that the partitions of n into m distinct
+  parts are as many as the partitions of n − m(m + 1)/2 into parts at most m, that the binary
+  partitions satisfy b(2n + 1) = b(2n) and b(2n + 2) = b(2n + 1) + b(n + 1), and that
+  (1 − x)(1 − x²)(1 − x⁴)⋯(1 − x^(2^(K−1))) is the sum of (−1)^s(m) xᵐ over m < 2^K, where s(m)
+  is the binary digit sum. Euler's recurrence for partitions into parts at most m and the count
+  into exactly m parts are supporting results, also derivable from Tau Ceti.
 branch: linear algebra
 entry_module: LeanPool.LinearAlgebraCombinatoricsAndAnalysis
 authors:
@@ -75,6 +81,9 @@ main_declarations:
 - Complex.besselJ_succ_pos_lt
 - EulerSound.firstRoot_mem_Ioo
 - EulerSound.tendsto_firstRoot
+- Nat.Partition.card_filter_card_parts_eq_and_nodup
+- Nat.Partition.card_binaryPartitions_two_mul_add_two
+- Finset.prod_range_one_sub_pow_two_pow
 main_results:
 - declaration: LinearMap.sum_powersetCard_two_prod_singularValues_add_le
   informal: Writing σ₂(T) for the second elementary symmetric function of the n largest
@@ -226,6 +235,26 @@ main_results:
 - declaration: EulerSound.isLeast_soundRoots_three
   informal: For L = 3 the least positive root is 2π/(3(1 + √3)), as Euler finds.
   source_ref: Euler, E136, § 54.
+- declaration: Nat.Partition.card_filter_card_parts_eq_and_nodup
+  informal: For natural numbers n and m, the partitions of n into exactly m distinct parts are
+    as many as the partitions of n − m(m + 1)/2 into parts at most m, and there are none when
+    n < m(m + 1)/2.
+  source_ref: L. Euler, "De partitione numerorum" (E191), Novi Commentarii academiae
+    scientiarum Petropolitanae 3 (1750/51, printed 1753), 125–169, §§ 18–19
+    (https://scholarlycommons.pacific.edu/euler-works/191/).
+- declaration: Nat.Partition.card_binaryPartitions_two_mul_add_two
+  informal: Writing b(n) for the number of partitions of n into powers of two, b(2n + 2) =
+    b(2n + 1) + b(n + 1); with Nat.Partition.card_binaryPartitions_two_mul_add_one, b(2n + 1) =
+    b(2n).
+  source_ref: L. Euler, "De partitione numerorum" (E191), Novi Commentarii academiae
+    scientiarum Petropolitanae 3 (1750/51, printed 1753), 125–169, § 50
+    (https://scholarlycommons.pacific.edu/euler-works/191/).
+- declaration: Finset.prod_range_one_sub_pow_two_pow
+  informal: In a commutative ring, the product of 1 − x^(2^k) over k < K is the sum of
+    (−1)^s(m) xᵐ over m < 2^K, where s(m) is the sum of the binary digits of m.
+  source_ref: L. Euler, "De partitione numerorum" (E191), Novi Commentarii academiae
+    scientiarum Petropolitanae 3 (1750/51, printed 1753), 125–169, §§ 51–52
+    (https://scholarlycommons.pacific.edu/euler-works/191/).
 tags:
 - singular-values
 - ky-fan-inequality
@@ -233,6 +262,7 @@ tags:
 - elementary-matrices
 - whitehead-lemma
 - euler
+- partitions
 msc:
 - 15A18
 - 15A15
@@ -247,3 +277,5 @@ msc:
 - 46L10
 - 28A25
 - 06D05
+- 05A17
+- 11P81

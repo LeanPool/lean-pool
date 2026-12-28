@@ -48,6 +48,12 @@ project:
     the decrease and convexity in the order from the order x − 1 on at a real argument x > 0.
     They show that the first root of Euler's equation for a pulse of sound along a row of
     particles (E136, § 47) lies between 1 − 3/(2L) and 1 for L ≥ 10 and tends to 1.
+    From Euler's De partitione numerorum (E191), the partitions of n into m distinct parts
+    are as many as the partitions of n − m(m + 1)/2 into parts at most m, the binary
+    partitions satisfy b(2n + 1) = b(2n) and b(2n + 2) = b(2n + 1) + b(n + 1), and
+    (1 − x)(1 − x²)(1 − x⁴)⋯(1 − x^(2^(K−1))) is the sum of (−1)^s(m) xᵐ over m < 2^K, s(m)
+    the binary digit sum. Euler's recurrence for partitions into parts at most m and the count
+    into exactly m parts are supporting results, also derivable from Tau Ceti.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -69,6 +75,8 @@ classification:
   - 33B10
   - 26A42
   - 33C10
+  - 05A17
+  - 11P81
 sources:
 - title: Singular values, minors and elementary matrices, with lemmas in combinatorics
     and analysis
@@ -184,6 +192,12 @@ status:
   - declaration: EulerSound.tendsto_firstRoot
   - declaration: EulerSound.isLeast_soundRoots_two
   - declaration: EulerSound.isLeast_soundRoots_three
+  - declaration: Nat.Partition.card_restricted_le_add_one
+  - declaration: Nat.Partition.card_filter_card_parts_eq
+  - declaration: Nat.Partition.card_filter_card_parts_eq_and_nodup
+  - declaration: Nat.Partition.card_binaryPartitions_two_mul_add_one
+  - declaration: Nat.Partition.card_binaryPartitions_two_mul_add_two
+  - declaration: Finset.prod_range_one_sub_pow_two_pow
 automation:
   methods:
   - method: other
