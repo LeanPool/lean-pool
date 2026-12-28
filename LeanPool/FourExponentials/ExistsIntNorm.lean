@@ -115,7 +115,7 @@ lemma sz1_self (p : ℤ[X]) : Sz1 p (∑ i ∈ p.support, (p.coeff i).natAbs) p.
       (natDegree_monomial_le _).trans (le_natDegree_of_mem_supp i hi)⟩
   · rw [finsetSum_coeff]
     simp only [coeff_monomial_apply]
-    rw [Finset.sum_ite_eq']
+    rw [Finset.sum_ite_eq]
     split_ifs with h
     · exact le_rfl
     · rw [notMem_support_iff.1 h, Int.natAbs_zero]

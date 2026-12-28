@@ -95,7 +95,8 @@ theorem extrapolation_numbers (X Y κ : ℝ) (hX : 0 ≤ X) (hY : 1 ≤ Y) (hκ 
     linarith [mul_le_mul_of_nonneg_left this (by linarith : (0 : ℝ) ≤ S)]
   -- (2) the zero factor: `t₁ t₂ S ≥ N⁴ / (8 q)` and `log (N - 1) ≥ q² / 2`
   have e2 : (1 / ((N : ℝ) - 1)) ^ (t₁ * t₂ * S) ≤ Real.exp (-(N * U / 16)) := by
-    rw [one_div, ← Real.exp_log (by linarith : (0 : ℝ) < N - 1), ← Real.exp_neg, ← Real.exp_natCast_mul]
+    rw [one_div, ← Real.exp_log (by linarith : (0 : ℝ) < N - 1),
+      ← Real.exp_neg, ← Real.exp_natCast_mul]
     refine Real.exp_le_exp.2 ?_
     have f1 : (N : ℝ) * (N * q) ≤ (2 * (t₁ * q)) * (2 * t₂) :=
       mul_le_mul h₁ h₂ (by positivity) (by positivity)
