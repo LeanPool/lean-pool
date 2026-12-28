@@ -86,7 +86,7 @@ lemma factorization_roughPartAbove (k m p : ℕ) :
     intro q hq
     have hqprime : q.Prime := Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_filter _ hq)
     have hqp : q ≠ p := by rintro rfl; exact hp hq
-    rw [Nat.Prime.factorization_pow hqprime, Finsupp.single_apply, ite_eq_right hqp]
+    rw [Nat.Prime.factorization_pow hqprime, Finsupp.single_eq_of_ne' hqp]
 
 /-- If a prime divides the rough part, it is a prime factor of `m` and is `≥ k`. -/
 lemma prime_dvd_roughPartAbove_imp {k m p : ℕ} (hp : p.Prime) (hpdvd : p ∣ RoughPartAbove k m) :
