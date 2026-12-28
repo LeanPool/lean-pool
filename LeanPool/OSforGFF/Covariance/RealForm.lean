@@ -116,7 +116,8 @@ lemma sqrtPropagatorMap_sq_integrable (m : ℝ) [Fact (0 < m)] (f : OSforGFF.Tes
   set F := SchwartzMap.fourierTransformCLM ℂ (toComplex f)
   have hF_sq : Integrable (fun k => ‖F k‖ ^ 2) volume :=
     schwartz_L2_integrable F
-  have hF_meas : AEStronglyMeasurable F volume := (F.memLp 2 volume).aestronglyMeasurable
+  have hF_meas : AEStronglyMeasurable F volume :=
+    (F.memLp 2 two_ne_zero volume).aestronglyMeasurable
   have h_weight_meas : AEStronglyMeasurable (momentumWeightSqrtMathlib m) volume :=
     (momentumWeightSqrt_mathlib_measurable (m := m)).aestronglyMeasurable
   have h_map_meas : AEStronglyMeasurable (sqrtPropagatorMap m f) volume := by
@@ -168,7 +169,8 @@ lemma sqrtPropagatorMap_memLp (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunctio
     MemLp (sqrtPropagatorMap m f) 2 volume := by
   classical
   set F := SchwartzMap.fourierTransformCLM ℂ (toComplex f)
-  have hF_meas : AEStronglyMeasurable F volume := (F.memLp 2 volume).aestronglyMeasurable
+  have hF_meas : AEStronglyMeasurable F volume :=
+    (F.memLp 2 two_ne_zero volume).aestronglyMeasurable
   have h_weight_meas : AEStronglyMeasurable (momentumWeightSqrtMathlib m) volume :=
     (momentumWeightSqrt_mathlib_measurable (m := m)).aestronglyMeasurable
   have h_weight_C : AEStronglyMeasurable (fun k => (momentumWeightSqrtMathlib m k : ℂ)) volume :=

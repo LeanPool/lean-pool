@@ -92,11 +92,13 @@ the countably many coordinates that appear in all of them.
 -/
 noncomputable def projCylinder (hs : ∀ n, s n ∈ closedCompactCylinders α) (n : ℕ) :
     Set (Π i : allProj hs, α i) :=
-  (fun (f : Π i : allProj hs, α i) (i : Js (hs n)) ↦ f ⟨i, subset_allProj hs _ i.property⟩) ⁻¹' (As (hs n))
+  (fun (f : Π i : allProj hs, α i) (i : Js (hs n)) ↦ f ⟨i, subset_allProj hs _ i.property⟩) ⁻¹'
+    (As (hs n))
 
 lemma mem_projCylinder (hs : ∀ n, s n ∈ closedCompactCylinders α) (n : ℕ)
     (x : Π i : allProj hs, α i) :
-    x ∈ projCylinder hs n ↔ (fun (i : Js (hs n)) ↦ x ⟨i, subset_allProj hs _ i.property⟩) ∈ As (hs n) := by
+    x ∈ projCylinder hs n ↔ (fun (i : Js (hs n)) ↦ x ⟨i, subset_allProj hs _ i.property⟩) ∈
+      As (hs n) := by
   simp only [projCylinder, mem_preimage]
 
 theorem preimage_projCylinder (hs : ∀ n, s n ∈ closedCompactCylinders α) (n : ℕ) :
@@ -206,7 +208,8 @@ theorem nonempty_iInter_projCylinder_inter_piCylinderSet (hs : ∀ n, s n ∈ cl
   · simp only [mem_iInter, mem_projCylinder]
     intro i hi
     have : (fun j : Js (hs i) ↦
-          ite (indexProj hs ⟨j, subset_allProj hs i j.property⟩ ≤ n) (y ⟨j, subset_allProj hs i j.property⟩)
+          ite (indexProj hs ⟨j, subset_allProj hs i j.property⟩ ≤ n)
+            (y ⟨j, subset_allProj hs i j.property⟩)
             (x ⟨j, subset_allProj hs i j.property⟩)) =
         fun j : Js (hs i) ↦ y ⟨j, subset_allProj hs i j.property⟩ := by
       ext j

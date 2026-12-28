@@ -89,8 +89,8 @@ theorem hermiteCoeff1D_linear (n : ℕ) :
         fun x => f x * hermiteFunction n x + g x * hermiteFunction n x from by
       ext x; simp [add_mul]]
     exact integral_add
-      ((f.memLp 2 volume).integrable_mul (hermiteFunction_memLp n))
-      ((g.memLp 2 volume).integrable_mul (hermiteFunction_memLp n))
+      ((f.memLp 2 two_ne_zero volume).integrable_mul (hermiteFunction_memLp n))
+      ((g.memLp 2 two_ne_zero volume).integrable_mul (hermiteFunction_memLp n))
   map_smul := by
     intro c f
     simp only [hermiteCoeff1D]
@@ -286,14 +286,14 @@ theorem hermiteCoeff_harmonic_oscillator (n : ℕ) (f : SchwartzMap ℝ ℝ) :
       iteratedDeriv_zero]; exact (congrFun hψ''_coe x).symm
   -- Integrability
   have hint_f''ψ : Integrable (fun x => iteratedDeriv 2 (⇑f) x * hermiteFunction n x) :=
-    ((f''.memLp 2 volume).integrable_mul (hermiteFunction_memLp n)).congr
+    ((f''.memLp 2 two_ne_zero volume).integrable_mul (hermiteFunction_memLp n)).congr
       (by filter_upwards with x; change f'' x * hermiteFunction n x = _; rw [← hf''_eq])
   have hint_fψ'' : Integrable (fun x => f x * iteratedDeriv 2 (hermiteFunction n) x) :=
-    ((f.memLp 2 volume).integrable_mul (ψ''.memLp 2 volume)).congr
+    ((f.memLp 2 two_ne_zero volume).integrable_mul (ψ''.memLp 2 two_ne_zero volume)).congr
       (by filter_upwards with x; change f x * ψ'' x = _; rw [← hψ''_iter])
   have hint_fψ : Integrable (fun x => f x * hermiteFunction n x) := by
     rw [show (fun x => f x * hermiteFunction n x) = (⇑f * hermiteFunction n) from rfl]
-    exact (f.memLp 2 volume).integrable_mul (hermiteFunction_memLp n)
+    exact (f.memLp 2 two_ne_zero volume).integrable_mul (hermiteFunction_memLp n)
   have hint_x2fψ : Integrable (fun x => x ^ 2 * f x * hermiteFunction n x) := by
     have heigen : ∀ x, x ^ 2 * f x * hermiteFunction n x =
         (2 * ↑n + 1) * (f x * hermiteFunction n x) +
@@ -446,9 +446,9 @@ private lemma abs_hermiteCoeff1D_le_sqrt_integral_sq (n : ℕ) (f : SchwartzMap 
     |hermiteCoeff1D n f| ≤ Real.sqrt (∫ x, f x ^ 2) := by
   unfold hermiteCoeff1D
   have hint : Integrable (fun x => f x * hermiteFunction n x) :=
-    (f.memLp 2 volume).integrable_mul (hermiteFunction_memLp n)
+    (f.memLp 2 two_ne_zero volume).integrable_mul (hermiteFunction_memLp n)
   have hf2 : Integrable (fun x => f x ^ 2) :=
-    ((f.memLp 2 volume).integrable_mul (f.memLp 2 volume)).congr
+    ((f.memLp 2 two_ne_zero volume).integrable_mul (f.memLp 2 two_ne_zero volume)).congr
       (by filter_upwards with x; change f x * f x = f x ^ 2; ring)
   have hψ2 : Integrable (fun x => hermiteFunction n x ^ 2) := by
     exact ((hermiteFunction_memLp n).integrable_mul (hermiteFunction_memLp n)).congr (by
@@ -523,7 +523,7 @@ private lemma schwartz_l2_le_sup_seminorm :
   have hS_nn : (0 : ℝ) ≤ S := apply_nonneg _ _
   -- Integrability of f²
   have hint_f2 : Integrable (fun x => (f x) ^ 2) volume :=
-    ((f.memLp 2 volume).integrable_mul (f.memLp 2 volume)).congr
+    ((f.memLp 2 two_ne_zero volume).integrable_mul (f.memLp 2 two_ne_zero volume)).congr
       (by filter_upwards with x; change f x * f x = f x ^ 2; ring)
   -- Pointwise bound: (f x)² ≤ 4S² * (1+‖x‖)^(-2)
   have h_pw : ∀ x : ℝ, (f x) ^ 2 ≤ 4 * S ^ 2 * (1 + ‖x‖) ^ ((-2) : ℝ) := by
@@ -783,7 +783,7 @@ and both are continuous, g = f everywhere.
 -- Helper: integrability of f * ψₙ
 private lemma schwartz_mul_hermite_integrable (f : SchwartzMap ℝ ℝ) (n : ℕ) :
     Integrable (fun x => f x * hermiteFunction n x) volume :=
-  (f.memLp 2 volume).integrable_mul (hermiteFunction_memLp n)
+  (f.memLp 2 two_ne_zero volume).integrable_mul (hermiteFunction_memLp n)
 
 -- Helper: integrability of ψₙ * ψₘ
 private lemma hermite_mul_hermite_integrable (n m : ℕ) :
@@ -855,12 +855,12 @@ private lemma bessel_identity (f : SchwartzMap ℝ ℝ) (N : ℕ) :
   set S := fun x => ∑ n ∈ Finset.range N, hermiteCoeff1D n f * hermiteFunction n x
   -- Integrability facts
   have hint_f2 : Integrable (fun x => (f x) ^ 2) volume :=
-    ((f.memLp 2 volume).integrable_mul (f.memLp 2 volume)).congr
+    ((f.memLp 2 two_ne_zero volume).integrable_mul (f.memLp 2 two_ne_zero volume)).congr
       (by filter_upwards with x; change f x * f x = f x ^ 2; ring)
   have hint_S_memLp : MemLp S 2 volume := by
     apply memLp_finsetSum; intro n _; exact (hermiteFunction_memLp n).const_mul _
   have hint_fS : Integrable (fun x => f x * S x) volume :=
-    (f.memLp 2 volume).integrable_mul hint_S_memLp
+    (f.memLp 2 two_ne_zero volume).integrable_mul hint_S_memLp
   have hint_S2 : Integrable (fun x => (S x) ^ 2) volume :=
     (hint_S_memLp.integrable_mul hint_S_memLp).congr
       (by filter_upwards with x; change S x * S x = S x ^ 2; ring)
@@ -987,15 +987,15 @@ private lemma hermite_series_memLp (f : SchwartzMap ℝ ℝ) :
     rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top
           (hS_memLp N).aestronglyMeasurable,
         eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top
-          (f.memLp 2 volume).aestronglyMeasurable]
+          (f.memLp 2 two_ne_zero volume).aestronglyMeasurable]
     apply ENNReal.rpow_le_rpow _ (by positivity)
     rw [h_lintegral_sq (S N) (hS_memLp N).integrable_sq,
-        h_lintegral_sq f (f.memLp 2 volume).integrable_sq]
+        h_lintegral_sq f (f.memLp 2 two_ne_zero volume).integrable_sq]
     exact ENNReal.ofReal_le_ofReal (by rw [partial_sum_l2_norm_sq]; exact bessel_inequality f N)
   apply lt_of_le_of_lt
   · apply Filter.liminf_le_of_frequently_le'
     exact Filter.Frequently.of_forall (fun N => h_eLpNorm_le N)
-  · exact f.memLp 2 volume
+  · exact f.memLp 2 two_ne_zero volume
 
 -- Helper: integral of tsum · ψₘ equals tsum of integrals
 -- Uses integral_tsum with dominated convergence
@@ -1091,7 +1091,7 @@ private lemma hermite_series_eq_f_ae (f : SchwartzMap ℝ ℝ) :
     (fun x => f x - ∑' n, hermiteCoeff1D n f * hermiteFunction n x) =ᵐ[volume] 0 := by
   apply hermiteFunction_complete
   · -- MemLp (f - ∑' cₙψₙ) 2
-    exact (f.memLp 2 volume).sub (hermite_series_memLp f)
+    exact (f.memLp 2 two_ne_zero volume).sub (hermite_series_memLp f)
   · -- ∀ m, ∫ (f - ∑' cₙψₙ) · ψₘ = 0
     intro m
     have hint_fψ := schwartz_mul_hermite_integrable f m

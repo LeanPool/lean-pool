@@ -1108,7 +1108,8 @@ controlled by finitely many (d+2)-variable Schwartz seminorms. Combined with
 private lemma schwartz_mul_hermiteBasisNd_integrable (d : ℕ)
     (f : SchwartzMap (EuclideanSpace ℝ (Fin d)) ℝ) (α : MultiIndex d) :
     Integrable (fun x => f x * hermiteFunctionNd d α x) :=
-  (f.memLp 2 volume).integrable_mul ((schwartzHermiteBasisNd d α).memLp 2 volume)
+  (f.memLp 2 two_ne_zero volume).integrable_mul
+    ((schwartzHermiteBasisNd d α).memLp 2 two_ne_zero volume)
 
 /-! ### Explicit Fubini Slicing Proof for Axiom A3a -/
 
