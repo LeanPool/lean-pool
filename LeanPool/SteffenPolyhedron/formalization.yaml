@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Steffen's flexible polyhedron is embedded
+  description: Steffen's polyhedron, a flexible triangulated sphere with nine vertices and
+    fourteen triangles, is embedded; it has a continuous nontrivial flex, the flexed polyhedron is
+    embedded for small parameters and at arcsin(9/40), and intersects itself at arcsin(19/80).
+  authors:
+  - Google DeepMind
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52B10
+  - 52C25
+  - 57Q15
+  arxiv:
+  - math.MG
+sources:
+- title: Steffen's flexible polyhedron is embedded. A proof via symbolic computations (V.
+    Alexandrov, E. Volokitin)
+  relationship: formalizes
+  id: https://arxiv.org/abs/2508.02392
+  note: Version v1; J. Geom. Graph. 29 (2025), 79-88; CC BY 4.0. Errata.lean proves three
+    corrections to the paper.
+related_formalizations:
+- name: google-deepmind/formal-papers-2025
+  id: https://github.com/google-deepmind/formal-papers-2025
+  relationship: adapts
+  note: arxiv/2508.02392 at commit 2b76adaaed316373e74e4d8467083fc1f8d8b6c7, by Google DeepMind.
+- name: google-deepmind/formal-papers
+  id: https://github.com/google-deepmind/formal-papers
+  relationship: adapts
+  note: The PaperLib files used, release v4.36.0, commit 73c76b4ba5589d4214cc55baeacc7d3984d29c86.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SteffenPolyhedron.steffenPolyhedron_isEmbedded
+  - declaration: SteffenPolyhedron.steffenFlex_isFlexOf
+  - declaration: SteffenPolyhedron.exists_pos_forall_isEmbeddedPolyhedron_steffenFlex
+  - declaration: SteffenPolyhedron.steffenFlex_isEmbedded_at_arcsin_9_40
+  - declaration: SteffenPolyhedron.steffenFlex_not_isEmbedded_at_arcsin_19_80
+automation:
+  methods:
+  - method: other
+  notes: The formalization was generated autonomously by AI systems of Google DeepMind (upstream
+    review status agent-reviewed). The port to Lean Pool was written with an AI system.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
