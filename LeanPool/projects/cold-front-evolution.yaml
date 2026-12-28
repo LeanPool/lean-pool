@@ -34,13 +34,11 @@ entry_module: LeanPool.ColdFrontEvolution
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: ColdFrontEvolution original Lean formalization by Joe Bolle with Kai
   authors:
     - Joseph Bolle
-    - Kai
   url: https://github.com/malahydeal/lean-pool/tree/42681c437098c5e6e80459059515fe42d8863606/LeanPool/ColdFrontEvolution
   github_repo: malahydeal/lean-pool
   commit: 42681c437098c5e6e80459059515fe42d8863606
