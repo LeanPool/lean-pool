@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Giraud's theorem
+  description: Giraud's theorem characterizes the categories of sheaves of sets on small sites. A
+    category E with morphisms in Type v satisfies Giraud's axioms if it has finite limits, if it
+    has small coproducts, which are universal and disjoint, if its equivalence relations are
+    universally effective, and if it has a small separating family of objects. It is proved that
+    E satisfies these axioms if and only if it is equivalent to the category of sheaves of sets
+    on a small site, and if and only if it is a reflective full subcategory, with left exact
+    reflection, of the category of presheaves of sets on a small category. For every small
+    separating full subcategory C, the functor from E to the presheaves on C is fully faithful
+    and has a left exact left adjoint; the topology on C is the one of the epimorphic families.
+    The steps of the proof include the facts that a category satisfying the axioms is balanced,
+    that its morphisms can be glued along a small jointly epimorphic family, that the colimits of
+    presheaves of sets are universal, and that the equivalence relations between presheaves are
+    effective. These results are classical. The work started from the formalisation of a course by
+    A. Grothendieck; the project keeps the general mathematics, under standard names.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 18F10
+  - 18B25
+  - 18F20
+sources:
+- title: M. Artin, A. Grothendieck, J.-L. Verdier, Théorie des topos et cohomologie étale des
+    schémas (SGA 4), tome 1, Lecture Notes in Mathematics 269, Springer (1972)
+  id: https://doi.org/10.1007/BFb0081551
+  relationship: formalizes
+  note: Exposé IV, Théorème 1.2, due to J. Giraud, for the equivalence between the axioms and the
+    categories of sheaves on a small site. Not every equivalent condition listed there is
+    formalized.
+- title: S. Mac Lane and I. Moerdijk, Sheaves in Geometry and Logic, Universitext, Springer (1994)
+  id: https://doi.org/10.1007/978-1-4612-0927-0
+  relationship: background
+  note: The appendix gives a proof of Giraud's theorem.
+related_formalizations:
+- name: GrothendieckArchivesProofs
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/tree/d8dcd506e9a65cf31a58a4abf7acf16c0d43d197
+  relationship: adapts
+  note: Source of the proofs, restated here with the definitions of Mathlib.
+- name: Tau Ceti, internal equivalence relations through their points
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/CategoryTheory/EquivalenceRelation.lean
+  relationship: builds-on
+  note: The characterization of equivalence relations by the morphisms from every object.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.GiraudTheorem.giraudAxioms_iff_exists_sheaf
+  - declaration: LeanPool.GiraudTheorem.giraudAxioms_iff_exists_presheaf
+  - declaration: LeanPool.GiraudTheorem.restrictedYoneda_reflective
+  - declaration: LeanPool.GiraudTheorem.giraudAxioms_of_reflective
+  - declaration: LeanPool.GiraudTheorem.giraudAxioms_sheaf
+  - declaration: LeanPool.GiraudTheorem.GiraudAxioms.of_equivalence
+  - declaration: LeanPool.GiraudTheorem.GiraudAxioms.balanced
+  - declaration: LeanPool.GiraudTheorem.GiraudAxioms.glue
+  - declaration: LeanPool.GiraudTheorem.isUniversalColimit_presheaf
+  - declaration: LeanPool.GiraudTheorem.isPullback_presheaf
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were predominantly produced by an AI system and checked by Lean.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
