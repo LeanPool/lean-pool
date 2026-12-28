@@ -74,9 +74,8 @@ lemma powerfulPart_sq {k : ℕ} (hk : k ≠ 0) : powerfulPart (k ^ 2) = k ^ 2 :=
 
 private lemma eight_factorization_ne_two (p : ℕ) (hp2 : p ≠ 2) :
     (8 : ℕ).factorization p = 0 := by
-  rw [show (8 : ℕ) = 2 ^ 3 from by norm_num, Nat.factorization_pow, FunLike.coe_smul,
-      Pi.smul_apply, smul_eq_mul, Nat.prime_two.factorization, Finsupp.single_apply,
-      ite_eq_right (Ne.symm hp2), mul_zero]
+  rw [show (8 : ℕ) = 2 ^ 3 from by norm_num, Nat.Prime.factorization_pow Nat.prime_two,
+      Finsupp.single_eq_of_ne hp2]
 
 lemma isPowerful_eight_mul_sq {y : ℕ} (hy : y ≠ 0) : IsPowerful (8 * y ^ 2) := by
   intro p hp hd
