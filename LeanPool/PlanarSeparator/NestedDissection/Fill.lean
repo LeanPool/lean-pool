@@ -270,7 +270,7 @@ theorem sum_card_laterNbrs [Fintype V] (hr : Function.Injective r)
     · exact absurd hp.2 (by have := hp'.2; dsimp only at this ⊢; omega)
   · intro e he
     induction e using Sym2.ind with
-    | h v w =>
+    | mk v w =>
       rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] at he
       have hne : r v ≠ r w := fun h => H.ne_of_adj he (hr h)
       rcases Nat.lt_or_gt_of_ne hne with h | h

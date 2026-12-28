@@ -169,7 +169,7 @@ theorem IsPlane.exists_dart {M : RotationSystem G} (hM : M.IsPlane) (v : V) :
     intro e he
     rw [mem_edgeFinset] at he
     induction e using Sym2.ind with
-    | h a b => exact hD.false ⟨(a, b), he⟩
+    | mk a b => exact hD.false ⟨(a, b), he⟩
   have hV : Fintype.card V = 1 := Fintype.card_eq_one_iff.2 ⟨v, hsub⟩
   have := hM.euler
   rw [hV, hE, Fintype.card_eq_zero] at this
