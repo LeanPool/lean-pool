@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.StefanFrontInterface.Regimes
 # Stefan front interface: prescribed heat, first passage, and joint observations
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/ee592190a9ad71b2b6b1e36677ed3ebb6873de52/LeanPool/StefanFrontInterface
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.StefanFrontInterface.front_profile_exact`,
   `LeanPool.StefanFrontInterface.derived_front_law`,
