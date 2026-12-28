@@ -345,9 +345,9 @@ lemma prefix_braidWord_aux [MatsumotoCondition cs] (w : W) (l l' : List B) (i j 
               rw [List.length_append, length_alternatingWord]
             _ = (j :: (alternatingWord i j p ++ t.eraseIdx k)).length := by
               rw [List.length_cons, List.length_append, length_alternatingWord,
-                List.length_eraseIdx_of_lt k.2]
+                List.length_eraseIdx_of_lt k.isLt]
               have h_t_pos : 0 < t.length :=
-                Nat.lt_of_le_of_lt (Nat.zero_le k) k.2
+                Nat.lt_of_le_of_lt (Nat.zero_le k) k.isLt
               omega
       have h_left_inversion_j :
           cs.IsLeftInversion (cs.wordProd (alternatingWord i j p ++ t)) (s j) := by
@@ -374,7 +374,7 @@ lemma prefix_braidWord_aux [MatsumotoCondition cs] (w : W) (l l' : List B) (i j 
         rw[List.eraseIdx_append_of_length_le k_ge_len t] at hk
         rw[hk]
         have : k - (alternatingWord i j p).length < t.length := by
-          have kle := k.2
+          have kle := k.isLt
           simp only [List.length_append, length_alternatingWord] at kle
           simp only [length_alternatingWord]
           omega
@@ -405,9 +405,9 @@ lemma prefix_braidWord_aux [MatsumotoCondition cs] (w : W) (l l' : List B) (i j 
               rw [List.length_append, length_alternatingWord]
             _ = (i :: (alternatingWord i j p ++ t.eraseIdx k)).length := by
               rw [List.length_cons, List.length_append, length_alternatingWord,
-                List.length_eraseIdx_of_lt k.2]
+                List.length_eraseIdx_of_lt k.isLt]
               have h_t_pos : 0 < t.length :=
-                Nat.lt_of_le_of_lt (Nat.zero_le k) k.2
+                Nat.lt_of_le_of_lt (Nat.zero_le k) k.isLt
               omega
       have h_left_inversion_i :
           cs.IsLeftInversion (cs.wordProd (alternatingWord i j p ++ t)) (s i) := by
@@ -434,7 +434,7 @@ lemma prefix_braidWord_aux [MatsumotoCondition cs] (w : W) (l l' : List B) (i j 
         rw[List.eraseIdx_append_of_length_le k_ge_len t] at hk
         rw[hk]
         have : k - (alternatingWord i j p).length < t.length := by
-          have kle := k.2
+          have kle := k.isLt
           simp only [List.length_append, length_alternatingWord] at kle
           simp only [length_alternatingWord]
           omega
@@ -635,26 +635,9 @@ theorem matsumoto_reduced_aux [MatsumotoCondition cs] (p : ℕ) (l l' : List B)
             rw[b_word_cons] at h_length
             simp only [List.length_cons, List.length_append, length_alternatingWord] at h_length ⊢
             omega
-          have i_tail_reduced : cs.IsReduced l_t := by
-            apply cs.isReduced_cons i l_t l_reduced
-          have aword_is_reduced : cs.IsReduced (alternatingWord i j m ++ b_tail) := by
-            apply cs.isReduced_cons i ((alternatingWord i j m) ++ b_tail)
-            rw[← b_word_cons]
-            exact b_reduced
-          have i_tail_eq_aword : π l_t = π (alternatingWord i j m ++ b_tail) := by
-            rw[b_word_cons] at hb
-            rw[wordProd_cons, wordProd_cons] at hb
-            rw[mul_left_cancel_iff] at hb
-            exact hb
-          rcases ih l_t (alternatingWord i j m ++ b_tail) len_l_t_eq_p b_len_p
-            i_tail_reduced aword_is_reduced i_tail_eq_aword with ⟨bms, ih'⟩
-          use (List.map cs.shiftBraidMove bms)
-          rw[← braidMoveSequence_cons]
-          suffices cs.applyBraidMoveSequence bms l_t = (alternatingWord i j m ++ b_tail)
-            from by
-              rw[this]
-              rw[← b_word_cons]
-          exact ih'
+          rw [b_word_cons] at hb b_reduced ⊢
+          exact cs.matsumoto_reduced_inductionStep_of_firstLetterEq p l_t
+            (alternatingWord i j m ++ b_tail) i len_l_t_eq_p b_len_p hb l_reduced b_reduced ih
         · apply cs.concatenate_braidMove_sequences (braidWord M i j ++ b_tail)
             (braidWord M j i ++ b_tail) (j :: l'_t)
           · use [BraidMove.mk i j 0]
@@ -697,26 +680,10 @@ theorem matsumoto_reduced_aux [MatsumotoCondition cs] (p : ℕ) (l l' : List B)
               rw[b_word_cons] at h_length
               simp only [List.length_cons, List.length_append, length_alternatingWord] at h_length ⊢
               omega
-            have j_tail_reduced : cs.IsReduced l'_t := by
-              apply cs.isReduced_cons j l'_t l'_reduced
-            have aword_is_reduced : cs.IsReduced (alternatingWord j i m ++ b_tail) := by
-              apply cs.isReduced_cons j ((alternatingWord j i m) ++ b_tail)
-              rw[← b_word_cons]
-              exact b_reduced'
-            have j_tail_eq_aword : π (alternatingWord j i m ++ b_tail) = π l'_t := by
-              rw[b_word_cons] at hb'
-              rw[wordProd_cons, wordProd_cons] at hb'
-              rw[mul_left_cancel_iff] at hb'
-              exact Eq.symm hb'
-            rcases ih (alternatingWord j i m ++ b_tail) l'_t b_len_p len_l'_t_eq_p
-              aword_is_reduced j_tail_reduced j_tail_eq_aword with ⟨bms, ih'⟩
-            use (List.map cs.shiftBraidMove bms)
-            rw[b_word_cons]
-            rw[← braidMoveSequence_cons]
-            suffices cs.applyBraidMoveSequence bms (alternatingWord j i m ++ b_tail) = l'_t
-              from by
-                rw[this]
-            exact ih'
+            rw [b_word_cons] at hb' b_reduced' ⊢
+            exact cs.matsumoto_reduced_inductionStep_of_firstLetterEq p
+              (alternatingWord j i m ++ b_tail) l'_t j b_len_p len_l'_t_eq_p
+              hb'.symm b_reduced' l'_reduced ih
 
 theorem matsumoto_reduced [MatsumotoCondition cs] (l l' : List B)
 (hr : cs.IsReduced l) (hr' : cs.IsReduced l') (h : π l = π l') :

@@ -417,8 +417,7 @@ lemma isLeftInversion_of_parityReflectionOccurrences_lift_eq_one (w : W) (t : cs
 
 lemma eraseIdx_of_mul_leftInvSeq (l : List B) (t : cs.Reflection) (h : t.val ∈ cs.leftInvSeq l) :
   ∃ (k : Fin l.length), t.val * π l = π (l.eraseIdx k) := by
-    have : ∃ (k : Fin (cs.leftInvSeq l).length), (cs.leftInvSeq l).get k = t.val := List.get_of_mem h
-    rcases this with ⟨k, hk⟩
+    obtain ⟨k, hk⟩ := List.get_of_mem h
     use ⟨k, by rw[← length_leftInvSeq cs l]; exact k.isLt⟩
     rw[← hk]
     rw[← getD_leftInvSeq_mul_wordProd cs l k]
