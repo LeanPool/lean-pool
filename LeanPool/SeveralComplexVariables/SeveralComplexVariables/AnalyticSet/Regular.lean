@@ -9,6 +9,7 @@ public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.AnalyticS
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.Biholomorphic
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.ImplicitGraph
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.ZeroSets.Local
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Regular points of analytic subsets

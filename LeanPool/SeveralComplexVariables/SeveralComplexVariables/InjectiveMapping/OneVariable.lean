@@ -11,6 +11,7 @@ public import Mathlib.Analysis.Complex.OpenMapping
 public import Mathlib.Analysis.Complex.RemovableSingularity
 public import Mathlib.Analysis.Normed.Module.Connected
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.Biholomorphic
+import Mathlib.Analysis.Analytic.IsolatedZeros
 
 /-!
 # Nonsingularity of injective holomorphic functions of one variable

@@ -60,13 +60,13 @@ theorem exists_polynomial_of_mem_span_fourier (ψ : C(AddCircle (2 * π), ℂ))
     obtain ⟨n, rfl⟩ := hψ
     rcases le_or_gt 0 n with hn | hn
     · refine ⟨Polynomial.X ^ n.toNat, 0, fun x => ?_⟩
-      simp only [AddCircle.fourier_apply, AddCircle.toCircle_zsmul, Circle.coe_zpow, Polynomial.eval_pow,
-        Polynomial.eval_X, Polynomial.eval_zero, map_zero, add_zero]
+      simp only [AddCircle.fourier_apply, AddCircle.toCircle_zsmul, Circle.coe_zpow,
+        Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_zero, map_zero, add_zero]
       rw [← zpow_natCast, Int.toNat_of_nonneg hn]
     · set m := (-n).toNat with hmdef
       refine ⟨0, Polynomial.X ^ m, fun x => ?_⟩
-      simp only [AddCircle.fourier_apply, AddCircle.toCircle_zsmul, Polynomial.eval_pow, Polynomial.eval_X,
-        Polynomial.eval_zero, zero_add]
+      simp only [AddCircle.fourier_apply, AddCircle.toCircle_zsmul, Polynomial.eval_pow,
+        Polynomial.eval_X, Polynomial.eval_zero, zero_add]
       have hm : (n : ℤ) = -(m : ℤ) := by
         rw [hmdef, Int.toNat_of_nonneg (neg_nonneg.mpr hn.le), neg_neg]
       rw [hm, zpow_neg, zpow_natCast, Circle.coe_inv_eq_conj, Circle.coe_pow]
@@ -99,7 +99,8 @@ theorem exists_polynomial_re_approx {v : ℂ → ℝ} {a : ℂ} {r : ℝ} (hr : 
     simp [e, abs_of_pos hr]
   let φ : C(AddCircle (2 * π), ℂ) :=
     ⟨fun x => (v (e x) : ℂ), Complex.continuous_ofReal.comp (hv.comp_continuous he_cont he_mem)⟩
-  have hφ : φ ∈ closure ((Submodule.span ℂ (Set.range (AddCircle.fourier (T := 2 * π)))) : Set _) := by
+  have hφ : φ ∈ closure
+      ((Submodule.span ℂ (Set.range (AddCircle.fourier (T := 2 * π)))) : Set _) := by
     rw [← Submodule.topologicalClosure_coe, AddCircle.span_fourier_closure_eq_top]
     trivial
   obtain ⟨ψ, hψ, hdist⟩ := Metric.mem_closure_iff.mp hφ ε hε
