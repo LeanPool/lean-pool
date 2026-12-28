@@ -58,7 +58,6 @@ main_declarations:
   - LeanPool.MidpointSpiralCompanion.segment_collapse
   - LeanPool.MidpointSpiralCompanion.no_escape_centroid_ball
   - LeanPool.MidpointSpiralCompanion.nonidentifiability_order
-  - LeanPool.MidpointSpiralCompanion.capstone_midpoint_spiral_companion
 
 main_results:
   - declaration: LeanPool.MidpointSpiralCompanion.midpointWindow_recurrence
@@ -138,12 +137,6 @@ main_results:
       Slanted parallelogram and shifted square share centroid and signed
       area at every step yet differ; sequential and simultaneous centroids
       differ on the square.
-  - declaration: LeanPool.MidpointSpiralCompanion.capstone_midpoint_spiral_companion
-    informal: >-
-      Capstone collecting centroid and area evolution, slack contraction,
-      diameter bound, sequential drift and sign flip, fixed points,
-      attainment, triangle and segment exactness, no escape, and non-
-      identifiability.
 
 tags:
   - geometry

@@ -117,54 +117,6 @@ public theorem nonidentifiability_order_challenge :
       squareQuad ≠ simStep squareQuad
     := sorry
 
-public theorem capstone_midpoint_spiral_companion_challenge :
-    (∀ (q : Quad) (n : Nat), centroid (iterSim n q) = centroid q) ∧ (∀
-      (q : Quad) (n : Nat), pow2 n * signedArea (iterSim n q) =
-      signedArea q ∧ (0 < signedArea q → 0 < signedArea (iterSim n q)) ∧
-      (signedArea q < 0 → signedArea (iterSim n q) < 0) ∧ (signedArea q
-      = 0 → signedArea (iterSim n q) = 0)) ∧ (∀ (q : Quad), 8 * variance
-      (simStep q) = 4 * variance q - normSq (altPt q) ∧ variance
-      (simStep q) ≤ variance q / 2) ∧ (∀ (q : Quad), 2 * edgeEnergy
-      (simStep q) = diagSq q ∧ edgeEnergy q + diagSq q = 4 * variance q
-      ∧ edgeEnergy (simStep q) ≤ edgeEnergy q / 2 ∧ diagSq q ≤
-      edgeEnergy q) ∧ (∀ (q : Quad) (n : Nat), pow2 n * diamSq (iterSim
-      n q) ≤ 2 * variance q ∧ diamSq (simStep q) ≤ diamSq q) ∧ (∀ (q :
-      Quad), centroid (seqStep q) = addPt (centroid q) (scalePt (1 / 16)
-      (subPt q.b q.a)) ∧ normSq (subPt (centroid (seqStep q)) (centroid
-      q)) = distSq q.b q.a / 256) ∧ (∀ (q : Quad), 64 * variance
-      (seqStep q) = 32 * variance q - (5 * distSq q.a q.b + 6 * distSq
-      q.c q.d + 8 * normSq (addPt (subPt q.a q.b) (scalePt (1 / 2)
-      (subPt q.c q.d)))) ∧ variance (seqStep q) ≤ variance q / 2) ∧ (∀
-      (q : Quad), 16 * signedArea (seqStep q) = 8 * signedArea q - 2 *
-      crossPt q.a q.b + crossPt (subPt q.a q.b) (addPt q.c q.d) ∧
-      signedArea flipQuad = 2 ∧ signedArea (seqStep flipQuad) = -1 ∧
-      signedArea (simStep flipQuad) = 1) ∧ (∀ (q : Quad), (simStep q = q
-      ↔ q.a = q.b ∧ q.b = q.c ∧ q.c = q.d) ∧ (seqStep q = q ↔ q.a = q.b
-      ∧ q.b = q.c ∧ q.c = q.d)) ∧ (∀ (q : Quad) (_h : altPt q = (0, 0)),
-      variance (simStep q) = variance q / 2 ∧ edgeEnergy (simStep q) =
-      edgeEnergy q / 2 ∧ variance (simStep squareQuad) = 4 ∧ edgeEnergy
-      (simStep squareQuad) = 8 ∧ signedArea (simStep squareQuad) = 2 ∧
-      diamSq (simStep squareQuad) = 4) ∧ (∀ (t : Tri), triCentroid
-      (triStep t) = triCentroid t ∧ 4 * triArea (triStep t) = triArea t
-      ∧ 4 * triVariance (triStep t) = triVariance t ∧ subPt (triStep
-      t).a (triCentroid t) = scalePt (-1 / 2) (subPt t.c (triCentroid
-      t))) ∧ (∀ (s : Seg), segStep s = ⟨midPt s.a s.b, midPt s.a s.b⟩ ∧
-      segStep (segStep s) = segStep s ∧ ∀ n : Nat, iterSeg (n + 1) s =
-      segStep s) ∧ (∀ (q : Quad) (n : Nat), pow2 n * normSq (subPt
-      (iterSim n q).a (centroid q)) ≤ variance q ∧ pow2 n * normSq
-      (subPt (iterSim n q).b (centroid q)) ≤ variance q ∧ pow2 n *
-      normSq (subPt (iterSim n q).c (centroid q)) ≤ variance q ∧ pow2 n
-      * normSq (subPt (iterSim n q).d (centroid q)) ≤ variance q ∧ ∀ p :
-      Pt, variance q < pow2 n * normSq (subPt p (centroid q)) → p ≠
-      (iterSim n q).a ∧ p ≠ (iterSim n q).b ∧ p ≠ (iterSim n q).c ∧ p ≠
-      (iterSim n q).d) ∧ (slantQuad ≠ shiftedSquareQuad ∧ centroid
-      slantQuad = centroid shiftedSquareQuad ∧ (∀ n : Nat, centroid
-      (iterSim n slantQuad) = centroid (iterSim n shiftedSquareQuad) ∧
-      signedArea (iterSim n slantQuad) = signedArea (iterSim n
-      shiftedSquareQuad)) ∧ centroid (seqStep squareQuad) ≠ centroid
-      (simStep squareQuad) ∧ seqStep squareQuad ≠ simStep squareQuad)
-    := sorry
-
 public theorem midpointWindow_recurrence :
     ∀ (q : Quad) (n : Nat),
       (midpointWindow q (n + 4)).a =

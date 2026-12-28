@@ -70,11 +70,6 @@ theorem eq_zero_of_sq_eq_zero {x : Rat} (h : x * x = 0) :
 @[expose] def absRat (x : Rat) : Rat :=
   if 0 ≤ x then x else -x
 
-/-- Absolute values are nonnegative. -/
-theorem absRat_nonneg (x : Rat) : 0 ≤ absRat x := by
-  unfold absRat
-  split <;> grind
-
 /-- Absolute value of a nonnegative rational is itself. -/
 theorem absRat_of_nonneg {x : Rat} (h : 0 ≤ x) :
     absRat x = x := by
@@ -99,24 +94,6 @@ theorem absRat_of_nonpos {x : Rat} (h : x ≤ 0) :
 
 /-- `pow2 n` is positive for every `n`, by induction. -/
 theorem pow2_pos : ∀ n : Nat, 0 < pow2 n := by
-  intro n
-  induction n with
-  | zero => decide
-  | succ k ih =>
-    simp only [pow2]
-    grind
-
-/-- `pow4 n` is positive for every `n`, by induction. -/
-theorem pow4_pos : ∀ n : Nat, 0 < pow4 n := by
-  intro n
-  induction n with
-  | zero => decide
-  | succ k ih =>
-    simp only [pow4]
-    grind
-
-/-- `pow2 n` is at least one -/
-theorem one_le_pow2 : ∀ n : Nat, 1 ≤ pow2 n := by
   intro n
   induction n with
   | zero => decide

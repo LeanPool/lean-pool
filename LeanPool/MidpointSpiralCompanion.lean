@@ -37,8 +37,7 @@ Main declarations: `LeanPool.MidpointSpiralCompanion.midpointWindow_recurrence`,
   `LeanPool.MidpointSpiralCompanion.triangle_midpoint_exact`,
   `LeanPool.MidpointSpiralCompanion.segment_collapse`,
   `LeanPool.MidpointSpiralCompanion.no_escape_centroid_ball`,
-  `LeanPool.MidpointSpiralCompanion.nonidentifiability_order`,
-  `LeanPool.MidpointSpiralCompanion.capstone_midpoint_spiral_companion`
+  `LeanPool.MidpointSpiralCompanion.nonidentifiability_order`
 Tags: geometry, dynamical-systems, identifiability
 MSC: 51M04, 37E99
 -/

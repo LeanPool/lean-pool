@@ -95,8 +95,6 @@ status:
       file: LeanPool/MidpointSpiralCompanion/Falsification.lean
     - declaration: LeanPool.MidpointSpiralCompanion.nonidentifiability_order
       file: LeanPool/MidpointSpiralCompanion/Falsification.lean
-    - declaration: LeanPool.MidpointSpiralCompanion.capstone_midpoint_spiral_companion
-      file: LeanPool/MidpointSpiralCompanion/Falsification.lean
 automation:
   methods:
     - method: agent

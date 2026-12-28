@@ -49,21 +49,20 @@ theorem signedArea_simStep (q : Quad) :
   simp only [simStep, signedArea, crossPt, midPt]
   grind
 
-/-- Varignon: simultaneous image is a parallelogram. -/
-theorem simStep_parallelogram (q : Quad) :
-    addPt (simStep q).a (simStep q).c
-      = addPt (simStep q).b (simStep q).d := by
-  obtain ⟨⟨x1, y1⟩, ⟨x2, y2⟩, ⟨x3, y3⟩, ⟨x4, y4⟩⟩ := q
-  apply pt_ext <;>
-    simp only [simStep, addPt, midPt] <;> grind
-
-/-- The alternating sum of a simultaneous image vanishes, the same
+/-- The alternating sum of a simultaneous image vanishes, the
 parallelogram fact in slack form. -/
 theorem altPt_simStep (q : Quad) :
     altPt (simStep q) = (0, 0) := by
   obtain ⟨⟨x1, y1⟩, ⟨x2, y2⟩, ⟨x3, y3⟩, ⟨x4, y4⟩⟩ := q
   apply pt_ext <;>
     simp only [simStep, altPt, midPt] <;> grind
+
+/-- Varignon: simultaneous image is a parallelogram, derived from
+the canonical alternating-sum statement. -/
+theorem simStep_parallelogram (q : Quad) :
+    addPt (simStep q).a (simStep q).c
+      = addPt (simStep q).b (simStep q).d :=
+  (altPt_eq_zero_iff (simStep q)).mp (altPt_simStep q)
 
 /-- First edge of the simultaneous image is half the first diagonal
 displacement -/
