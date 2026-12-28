@@ -189,7 +189,7 @@ theorem frontSegmentEnergy_step {c q : Rat}
     fun _ => congrArg (· / (c * q)) (add_comm _ _)
   simp only [rightDensity, step_lr, step_rl, steppedLl, steppedRr, swapRight]
   simp only [pow_two] at left right scatter ⊢
-  linear_combination left + right - scatter
+  linear_combination left + right + scatter
 
 /-- **Main: segment energy balance**, specialized; the
 interface contributes nothing. -/
