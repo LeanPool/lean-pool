@@ -1,0 +1,89 @@
+slug: poisson-clark-ocone
+title: The Clark-Ocone formula for Poisson random measures
+summary: >-
+  Proves a Clark-Ocone representation for functionals of a Poisson random
+  measure on a product of time and marks, with sigma-finite intensity
+  and no atom in time. An integrable functional that depends only on the points in
+  a finite horizon (0, S] is its mean plus the compensated Poisson integral of
+  the predictable projection of its add-one difference. The add-one difference
+  must be integrable at almost every point of the horizon, and the projection
+  must have a bounded integrable version that vanishes outside the horizon.
+  The project also proves the isometry of the compensated integral for
+  predictable integrands, the uniqueness statement behind the formula, and a
+  counterexample when time has an atom.
+branch: probability theory
+entry_module: LeanPool.PoissonClarkOcone
+authors:
+  - Google DeepMind
+source:
+  title: Martingale representation for Poisson processes with applications to minimal variance hedging
+  authors:
+    - Günter Last
+    - Mathew D. Penrose
+  arxiv: '1001.3972'
+  doi: 10.1016/j.spa.2011.03.014
+  url: https://arxiv.org/abs/1001.3972
+  github_repo: google-deepmind/formal-papers
+  commit: 73c76b4ba5589d4214cc55baeacc7d3984d29c86
+  project_path: PaperLib/Probability/PointProcess/ClarkOcone
+  notes: >-
+    The source proves the formula for every square-integrable functional and a
+    more general order on the space. The formalized statement assumes
+    integrability instead of square integrability, a product intensity,
+    a finite time horizon, and a bounded integrable predictable version of the
+    conditional difference. Its proof does not use the chaos
+    expansion. The modules are ported from PaperLib release v4.36.0
+    (Apache-2.0), reduced to what the main results use.
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  PaperLib is the AI-generated Lean library of Google DeepMind. The proofs over
+  the length limit were split into lemmas with an AI system for this import.
+main_declarations:
+  - TauCeti.Probability.ae_eq_integral_add_poissonKabanovInt
+  - TauCeti.Probability.ae_eq_zero_of_condExp_addOneDiff_eq_zero
+  - TauCeti.Probability.IsPoissonRandomMeasure.integral_sq_poissonKabanovInt_of_predictable
+  - TauCeti.Probability.exists_clarkOcone_atomic_time_counterexample
+main_results:
+  - declaration: TauCeti.Probability.ae_eq_integral_add_poissonKabanovInt
+    informal: >-
+      Let the time intensity have no atom and finite mass on (0, S]. Let F be
+      an integrable functional that depends only on the points in (0, S] x Y,
+      and whose add-one difference is integrable under the Poisson law for
+      almost every point of (0, S] x Y. Let U be a bounded integrable
+      predictable integrand that vanishes outside (0, S] x Y and is, for almost
+      every point of (0, S] x Y, a version of the conditional expectation of
+      the add-one difference given the strict past. Then F equals almost surely
+      its mean plus the compensated integral of U.
+    source_ref: Theorems 1.1 and 3.1, with different hypotheses.
+  - declaration: TauCeti.Probability.ae_eq_zero_of_condExp_addOneDiff_eq_zero
+    informal: >-
+      Let the time intensity have no atom and finite mass on (0, S]. Let F be a
+      centered integrable functional that depends only on the points in
+      (0, S] x Y. Suppose that, for almost every point of (0, S] x Y, its
+      add-one difference is integrable under the Poisson law and has zero
+      conditional expectation given the strict past. Then F is almost surely
+      zero.
+    source_ref: Uniqueness statement used for the representation; not stated in the source.
+  - declaration: TauCeti.Probability.IsPoissonRandomMeasure.integral_sq_poissonKabanovInt_of_predictable
+    informal: >-
+      For a predictable integrand that is integrable and square integrable, the
+      second moment of the compensated integral is the integral of the square
+      of the integrand.
+    source_ref: Equation (1.7) and Proposition 2.4.
+  - declaration: TauCeti.Probability.exists_clarkOcone_atomic_time_counterexample
+    informal: >-
+      The uniqueness statement fails when time has an atom. With intensity a
+      unit mass at time 1 and horizon (0, 1], some centered functional with second
+      moment 2 satisfies all its other hypotheses.
+    source_ref: Shows that assumption (1.11) cannot be dropped; not stated in the source.
+tags:
+  - poisson random measure
+  - clark-ocone formula
+  - malliavin calculus
+  - martingale representation
+msc:
+  - 60G55
+  - 60H07
+  - 60G44
