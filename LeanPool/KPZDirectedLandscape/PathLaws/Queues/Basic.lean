@@ -160,7 +160,8 @@ theorem queue_outputs_continuous_provider (β : PositiveTemperature) (p : QueueI
       d β p 0 = 0 ∧ r β p 0 = 0 := by
   -- The half-line primitive is continuous and positive, so its logarithm is continuous.
   have hI : Continuous (queueWeightIntegral β p) :=
-    continuous_integral_Iic (continuous_queueWeight β p.val.1 p.val.2) (fun y => (p.property.2 y).2.1)
+    continuous_integral_Iic (continuous_queueWeight β p.val.1 p.val.2)
+      (fun y => (p.property.2 y).2.1)
   have hlog : Continuous (fun y => Real.log (queueWeightIntegral β p y)) :=
     hI.log (fun y => (p.property.2 y).2.2.ne')
   have hq : Continuous (q β p) := by
@@ -486,7 +487,8 @@ theorem d_preserves_increment_order_provider (β : PositiveTemperature) (B Y Y' 
   refine ⟨p, p', rfl, rfl, ?_, ?_, ?_⟩
   · intro x y hxy
     rw [d_increment_eq_log_ratio]
-    exact lt_add_of_pos_right _ (mul_pos (inv_pos.mpr β.property) (Real.log_pos (hcompare x y hxy).1))
+    exact lt_add_of_pos_right _
+      (mul_pos (inv_pos.mpr β.property) (Real.log_pos (hcompare x y hxy).1))
   · intro x y hxy
     rw [d_increment_eq_log_ratio, d_increment_eq_log_ratio]
     exact add_le_add_right (mul_le_mul_of_nonneg_left
@@ -503,7 +505,8 @@ theorem d_preserves_increment_order_provider (β : PositiveTemperature) (B Y Y' 
       nlinarith only [h]
     rw [d_increment_eq_log_ratio, d_increment_eq_log_ratio]
     exact add_lt_add_right (mul_lt_mul_of_pos_left
-      (Real.log_lt_log (div_pos (p.property.2 y).2.2 (p.property.2 x).2.2) ((hcompare x y hxy).2.2 hrstrict))
+      (Real.log_lt_log (div_pos (p.property.2 y).2.2 (p.property.2 x).2.2)
+        ((hcompare x y hxy).2.2 hrstrict))
       (inv_pos.mpr β.property)) _
 
 end PathLaws.Queues

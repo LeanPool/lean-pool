@@ -121,7 +121,7 @@ theorem aemeasurable_continuousMap_of_eval_on_dense
     · intro f g h
       apply ContinuousMap.ext
       intro x
-      exact congrFun (hD.denseRange_val.equalizer f.continuous g.continuous
+      exact congrFun (hD.denseRange_subtypeVal.equalizer f.continuous g.continuous
         (by funext u; exact congrFun h u)) x
   -- Countability permits a common event for the coordinate representatives.
   have hm : AEMeasurable (e ∘ U) P := AEMeasurable.of_eval hU

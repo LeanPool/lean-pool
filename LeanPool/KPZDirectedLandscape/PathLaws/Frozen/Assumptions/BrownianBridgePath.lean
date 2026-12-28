@@ -28,7 +28,7 @@ noncomputable def brownianBridgePath :
     let duration : ℝ≥0 := ⟨t - s, sub_nonneg.mpr h.le⟩
     let elapsed : C(↥(Set.Icc s t), ℝ≥0) :=
       ⟨fun u => ⟨u.val - s, sub_nonneg.mpr u.property.1⟩,
-        (continuous_subtypeVal.sub continuous_const).subtype_mk _⟩
+        (continuous_subtypeVal.sub continuous_const).nnRealMk fun u => sub_nonneg.mpr u.property.1⟩
     ⟨fun u => w (elapsed u) - (u.val - s) / (t - s) * w duration +
         y + (u.val - s) / (t - s) * (x - y), by fun_prop⟩
 

@@ -159,7 +159,7 @@ theorem scalar_hasLaw_sub {Ω : Type*} [MeasurableSpace Ω]
     {X : ℝ≥0 → Ω → ℝ} {P : Measure Ω} (h : IsBrownianReal X P)
     {s t : ℝ≥0} (hst : s ≤ t) :
     HasLaw (fun ω => X t ω - X s ω) (gaussianReal 0 (t - s)) P := by
-  have hv : nndist (t : ℝ) (s : ℝ) = t - s := by
+  have hv : nnDist (t : ℝ) (s : ℝ) = t - s := by
     apply NNReal.eq
     rw [coe_nnDist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr (by exact_mod_cast hst)),
       NNReal.coe_sub hst]

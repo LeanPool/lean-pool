@@ -60,10 +60,13 @@ noncomputable def futureWordDInfinite {n : ℕ} (p q : Fin n)
     (f p).continuous.sub (f q).continuous⟩
   let g : {g : C(ℝ, ℝ) // FutureAdmissible g} :=
     ⟨futureGapExtension gap, futureGapExtension_admissible gap hg⟩
+  have hMin : Continuous (fun t : ℝ≥0 => futureMin g (t : ℝ)) :=
+    (continuous_futureMin g).comp NNReal.continuous_coe
+  have hCentered : Continuous (fun t : ℝ≥0 => futureMin g (t : ℝ) - futureMin g 0) :=
+    hMin.sub continuous_const
   ⟨fun t => f ((Equiv.swap p q) j) t + futureWordRoot p q j *
     (futureMin g t - futureMin g 0),
-    (f ((Equiv.swap p q) j)).continuous.add (continuous_const.mul
-      (((continuous_futureMin g).comp continuous_subtypeVal).sub continuous_const))⟩
+    (f ((Equiv.swap p q) j)).continuous.add (hCentered.const_mul _)⟩
 
 /-- BBO (5.5): the continuous infinite root operation has the centered
 future-infimum formula on nonnegative times. -/
@@ -197,7 +200,7 @@ theorem futureWordDInfinite_linear_error {n : ℕ} (f : Fin n → NonnegativePat
     (μ p - μ q + 2 * ε) b t ha hbt
     (fun s hs => (hgap s hs).1) (hgap t hbt).2
   have hstart := futureInf_infinite_zero_bounds gap b L (by simp [gap, hzero]) hL
-    hcompact (fun s hs => le_trans (mul_nonneg ha s.property) (hgap s hs).1)
+    hcompact (fun s hs => le_trans (mul_nonneg ha s.val_nonneg) (hgap s hs).1)
   have hj := abs_le.mp (happrox j t hbt)
   have hp := abs_le.mp (happrox p t hbt)
   have hq := abs_le.mp (happrox q t hbt)
@@ -281,7 +284,7 @@ theorem futureWordDInfinite_preserves_slopes {n : ℕ} (f : Fin n → Nonnegativ
   have hcost := futureWord_center_cost hL hδ ((le_max_right b _).trans ht)
   have hbound := futureWordDInfinite_linear_error f μ ε L p q k b t hpq hzero hL hg
     hbt (by linarith) hb hcompact
-  have ht0 : 0 ≤ (t : ℝ) := t.property
+  have ht0 : 0 ≤ (t : ℝ) := t.val_nonneg
   nlinarith
 
 /-- BBO (5.3), helper for Lemma 5.3: a finite root transform preserves approximate coordinate
@@ -309,7 +312,7 @@ theorem futureWordD_uniform_linear_error {n : ℕ} (f : Fin n → NonnegativePat
     (fun s hs hsT => (hgap s hs hsT).1) (hgap t hbt htT).2
   -- Compact control and the positive late slope bound the centering uniformly.
   have hstart := futureInf_finite_zero_bounds gap b T L (by simp [gap, hzero]) hL
-    hcompact (fun s hs hsT => le_trans (mul_nonneg ha s.property) (hgap s hs hsT).1)
+    hcompact (fun s hs hsT => le_trans (mul_nonneg ha s.val_nonneg) (hgap s hs hsT).1)
   have hj := abs_le.mp (happrox j t hbt htT)
   have hp := abs_le.mp (happrox p t hbt htT)
   have hq := abs_le.mp (happrox q t hbt htT)
@@ -441,7 +444,7 @@ theorem futureWordD_varying_preserves_slopes {n : ℕ}
     (hzero T) hL hbt htT (by linarith) (hb T hT₁) hcompact
   -- Absorb the fixed centering cost at the larger time cutoff.
   have hcost := futureWord_center_cost hL hδ ((le_max_right b _).trans ht)
-  have ht0 : 0 ≤ (t : ℝ) := t.property
+  have ht0 : 0 ≤ (t : ℝ) := t.val_nonneg
   nlinarith
 
 /-- Helper for BBO Lemma 5.3: a positive root word admits an infinite stage

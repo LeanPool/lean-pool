@@ -22,14 +22,14 @@ public import Mathlib.Topology.Order.Compact
 # Providers for capped closed-set hitting times
 
 These general statements supply the exact stopping times used in [BI-4.1]
-and [BI-4.7]. The existing `MeasureTheory.hittingBtwn` is the capped first
-hit, and `MeasureTheory.hittingAfter` is the uncapped first hit.
+and [BI-4.7]. The existing `Function.hittingBtwn` is the capped first
+hit, and `Function.hittingAfter` is the uncapped first hit.
 
 Bounds, minimality, avoidance before the first hit, and ordering under target
-inclusion are already supplied by `MeasureTheory.hittingBtwn_le`,
-`MeasureTheory.hittingBtwn_le_of_mem`,
-`MeasureTheory.notMem_of_lt_hittingBtwn`, and
-`MeasureTheory.hittingBtwn_anti`.
+inclusion are already supplied by `Function.hittingBtwn_le`,
+`Function.hittingBtwn_le_of_mem'`,
+`Function.notMem_of_lt_hittingBtwn`, and
+`Function.hittingBtwn_set_antitone`.
 
 The results below establish first-hit characterizations, closed-target
 attainment, measurability, and stopping-time properties.
@@ -69,7 +69,7 @@ example [TopologicalSpace E] (X : ℝ≥0 → Ω → E) :
 
 open Classical in
 example (X : ℝ≥0 → Ω → E) (S : Set E) (T : ℝ≥0) :
-    hittingBtwn X S 0 T =
+    (fun ω ↦ Function.hittingBtwn (X · ω) S 0 T) =
       fun ω =>
         if ∃ v ∈ Icc 0 T, X v ω ∈ S then
           sInf (Icc 0 T ∩ {v | X v ω ∈ S})
@@ -78,7 +78,7 @@ example (X : ℝ≥0 → Ω → E) (S : Set E) (T : ℝ≥0) :
 
 open Classical in
 example (X : ℝ≥0 → Ω → E) (S : Set E) :
-    hittingAfter X S 0 =
+    (fun ω ↦ Function.hittingAfter (X · ω) S 0) =
       fun ω =>
         if ∃ v, 0 ≤ v ∧ X v ω ∈ S then
           ((sInf {v : ℝ≥0 | 0 ≤ v ∧ X v ω ∈ S} : ℝ≥0) :
@@ -92,11 +92,11 @@ open Classical in
 theorem hittingBtwn_eq_end_of_not_hit_provider
     (X : ℝ≥0 → Ω → E) (S : Set E) (T : ℝ≥0) (ω : Ω)
     (hno : ω ∉ hitBy X S T) :
-    hittingBtwn X S 0 T ω = T := by
+    Function.hittingBtwn (X · ω) S 0 T = T := by
   -- The empty-hit branch is exactly the cap convention.
   have hnone : ¬ ∃ v ∈ Icc 0 T, X v ω ∈ S :=
     fun ⟨v, hv, hmem⟩ => hno ⟨v, hv.2, hmem⟩
-  rw [hittingBtwn, ite_eq_right hnone]
+  rw [Function.hittingBtwn_def, ite_eq_right hnone]
 
 open Classical in
 /-- Starting in the target gives first-hit time zero, including
@@ -104,17 +104,18 @@ identical starts in [BI-4.1] and zero starts in [BI-4.7]. -/
 theorem hittingBtwn_eq_zero_of_mem_provider
     (X : ℝ≥0 → Ω → E) (S : Set E) (T : ℝ≥0) (ω : Ω)
     (hzero : X 0 ω ∈ S) :
-    hittingBtwn X S 0 T ω = 0 := by
+    Function.hittingBtwn (X · ω) S 0 T = 0 := by
   -- Minimality at the initial time and nonnegativity give zero.
-  exact le_antisymm (hittingBtwn_le_of_mem (by rfl) zero_le hzero) zero_le
+  exact le_antisymm
+    (Function.hittingBtwn_le_of_mem' (f := (X · ω)) (A := S) (by rfl) zero_le hzero) zero_le
 
 open Classical in
 /-- The capped hit is the minimum of the cap and the uncapped hit,
 with the latter infinite when there is no hit; used in [BI-4.7]. -/
 theorem hittingBtwn_coe_eq_min_hittingAfter_provider
     (X : ℝ≥0 → Ω → E) (S : Set E) (T : ℝ≥0) (ω : Ω) :
-    ((hittingBtwn X S 0 T ω : ℝ≥0) : WithTop ℝ≥0) =
-      min (T : WithTop ℝ≥0) (hittingAfter X S 0 ω) := by
+    ((Function.hittingBtwn (X · ω) S 0 T : ℝ≥0) : WithTop ℝ≥0) =
+      min (T : WithTop ℝ≥0) (Function.hittingAfter (X · ω) S 0) := by
   -- Compare strict sublevels, separating thresholds above the cap.
   apply eq_of_forall_gt_iff
   intro r
@@ -125,9 +126,11 @@ theorem hittingBtwn_coe_eq_min_hittingAfter_provider
     by_cases hv : v ≤ T
     · simp only [WithTop.coe_lt_coe, min_lt_iff,
         show ¬ (T : WithTop ℝ≥0) < v from not_lt.mpr (WithTop.coe_le_coe.mpr hv),
-        false_or, hittingBtwn_lt_iff v hv, hittingAfter_lt_iff]
+        false_or, Function.hittingBtwn_lt_iff (f := (X · ω)) (A := S) hv,
+        Function.hittingAfter_lt_iff]
     · have hTv : T < v := lt_of_not_ge hv
-      have hcap : hittingBtwn X S 0 T ω < v := (hittingBtwn_le ω).trans_lt hTv
+      have hcap : Function.hittingBtwn (X · ω) S 0 T < v :=
+        (Function.hittingBtwn_le (X · ω) S 0 T).trans_lt hTv
       simp only [WithTop.coe_lt_coe, hcap, min_lt_iff, hTv, true_or]
 
 section Continuous
@@ -142,7 +145,7 @@ theorem hittingBtwn_mem_of_isClosed_provider
     (hS : IsClosed S)
     (hX : Continuous (fun v => X v ω))
     (hhit : ω ∈ hitBy X S T) :
-    X (hittingBtwn X S 0 T ω) ω ∈ S := by
+    X (Function.hittingBtwn (X · ω) S 0 T) ω ∈ S := by
   -- The nonempty closed set of hitting times on the compact interval attains its infimum.
   have hex : ∃ v ∈ Icc 0 T, X v ω ∈ S := by
     obtain ⟨v, hv, hmem⟩ := hhit
@@ -152,7 +155,7 @@ theorem hittingBtwn_mem_of_isClosed_provider
   have hmem := hc.sInf_mem (by
     obtain ⟨v, hv, hm⟩ := hex
     exact ⟨v, hv, hm⟩)
-  rw [hittingBtwn, ite_eq_left hex]
+  rw [Function.hittingBtwn_def, ite_eq_left hex]
   exact hmem.2
 
 open Classical in
@@ -162,8 +165,8 @@ theorem hittingBtwn_mem_of_lt_of_isClosed_provider
     (X : ℝ≥0 → Ω → E) (S : Set E) (T : ℝ≥0) (ω : Ω)
     (hS : IsClosed S)
     (hX : Continuous (fun v => X v ω))
-    (hlt : hittingBtwn X S 0 T ω < T) :
-    X (hittingBtwn X S 0 T ω) ω ∈ S := by
+    (hlt : Function.hittingBtwn (X · ω) S 0 T < T) :
+    X (Function.hittingBtwn (X · ω) S 0 T) ω ∈ S := by
   -- A stop strictly below the cap cannot be the empty-hit branch.
   have hhit : ω ∈ hitBy X S T := by
     by_contra hno
@@ -179,7 +182,7 @@ theorem hittingBtwn_le_iff_of_isClosed_provider
     (hS : IsClosed S)
     (hX : Continuous (fun u => X u ω))
     (hv : v < T) :
-    hittingBtwn X S 0 T ω ≤ v ↔
+    Function.hittingBtwn (X · ω) S 0 T ≤ v ↔
       ω ∈ hitBy X S v := by
   constructor
   · intro hle
@@ -188,7 +191,8 @@ theorem hittingBtwn_le_iff_of_isClosed_provider
       (hle.trans_lt hv)⟩
   · rintro ⟨u, hu, hm⟩
     -- Any observed hit bounds the first-hit infimum.
-    exact (hittingBtwn_le_of_mem zero_le (hu.trans hv.le) hm).trans hu
+    exact (Function.hittingBtwn_le_of_mem' (f := (X · ω)) (A := S)
+      zero_le (hu.trans hv.le) hm).trans hu
 
 open Classical in
 /-- The capped first hit equals the cap exactly when there is no
@@ -198,17 +202,18 @@ theorem hittingBtwn_eq_end_iff_of_isClosed_provider
     (X : ℝ≥0 → Ω → E) (S : Set E) (T : ℝ≥0) (ω : Ω)
     (hS : IsClosed S)
     (hX : Continuous (fun v => X v ω)) :
-    hittingBtwn X S 0 T ω = T ↔
+    Function.hittingBtwn (X · ω) S 0 T = T ↔
       ω ∈ (hitBefore X S T)ᶜ := by
   constructor
   · intro heq ⟨u, hu, hm⟩
     -- An earlier hit would force the stop strictly below the cap.
-    have hle := hittingBtwn_le_of_mem (u := X) (n := 0) zero_le hu.le hm
+    have hle := Function.hittingBtwn_le_of_mem' (f := (X · ω)) (A := S) (t₀ := 0)
+      zero_le hu.le hm
     rw [heq] at hle
     exact hu.not_ge hle
   · intro hno
     -- If the stop were earlier, closedness would supply an earlier hit.
-    apply le_antisymm (hittingBtwn_le ω)
+    apply le_antisymm (Function.hittingBtwn_le (X · ω) S 0 T)
     by_contra hnot
     have hlt := lt_of_not_ge hnot
     exact hno ⟨_, hlt,
@@ -301,17 +306,19 @@ theorem isStoppingTime_hittingBtwn_of_continuous_provider
     (hX : HasContinuousPaths X)
     (hAdapted : Adapted ℱ X) :
     IsStoppingTime ℱ
-      (fun ω => ((hittingBtwn X S 0 T ω : ℝ≥0) : WithTop ℝ≥0)) := by
+      (fun ω => ((Function.hittingBtwn (X · ω) S 0 T : ℝ≥0) : WithTop ℝ≥0)) := by
   intro v
   by_cases hv : T ≤ v
   · -- At and beyond the cap the stopping sublevel is the whole space.
-    have hall : {ω | ((hittingBtwn X S 0 T ω : ℝ≥0) : WithTop ℝ≥0) ≤ v} = univ := by
+    have hall : {ω | ((Function.hittingBtwn (X · ω) S 0 T : ℝ≥0) : WithTop ℝ≥0) ≤ v} = univ := by
       ext ω
-      exact iff_true_intro (WithTop.coe_le_coe.mpr ((hittingBtwn_le ω).trans hv))
+      exact iff_true_intro
+        (WithTop.coe_le_coe.mpr ((Function.hittingBtwn_le (X · ω) S 0 T).trans hv))
     rw [hall]
     exact MeasurableSet.univ
   · -- Below the cap the stopping sublevel is precisely the observed hit event.
-    have hsub : {ω | ((hittingBtwn X S 0 T ω : ℝ≥0) : WithTop ℝ≥0) ≤ v} = hitBy X S v := by
+    have hsub :
+        {ω | ((Function.hittingBtwn (X · ω) S 0 T : ℝ≥0) : WithTop ℝ≥0) ≤ v} = hitBy X S v := by
       ext ω
       exact WithTop.coe_le_coe.trans
         (hittingBtwn_le_iff_of_isClosed_provider X S T v ω hS (hX ω) (lt_of_not_ge hv))
@@ -341,13 +348,15 @@ theorem measurableSet_hit_hittingBtwn_of_continuous_provider
     by_cases hv : T ≤ v
     · -- Beyond the cap intersection with the sublevel changes nothing.
       have hinter : hitBy X S T ∩
-          {ω | ((hittingBtwn X S 0 T ω : ℝ≥0) : WithTop ℝ≥0) ≤ v} = hitBy X S T := by
+          {ω | ((Function.hittingBtwn (X · ω) S 0 T : ℝ≥0) : WithTop ℝ≥0) ≤ v} = hitBy X S T := by
         ext ω
-        exact and_iff_left (WithTop.coe_le_coe.mpr ((hittingBtwn_le ω).trans hv))
+        exact and_iff_left
+          (WithTop.coe_le_coe.mpr ((Function.hittingBtwn_le (X · ω) S 0 T).trans hv))
       rw [hinter]
       exact ℱ.mono hv _ (measurableSet_hit_of_continuous_provider ℱ X S T hS hX hAdapted)
     · -- Below the cap the intersection is the hit event observed by v.
-      have hsub : {ω | ((hittingBtwn X S 0 T ω : ℝ≥0) : WithTop ℝ≥0) ≤ v} = hitBy X S v := by
+      have hsub :
+          {ω | ((Function.hittingBtwn (X · ω) S 0 T : ℝ≥0) : WithTop ℝ≥0) ≤ v} = hitBy X S v := by
         ext ω
         exact WithTop.coe_le_coe.trans
           (hittingBtwn_le_iff_of_isClosed_provider X S T v ω hS (hX ω) (lt_of_not_ge hv))

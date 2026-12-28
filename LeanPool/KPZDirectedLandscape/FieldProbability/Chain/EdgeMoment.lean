@@ -28,7 +28,7 @@ open scoped BigOperators ENNReal NNReal
 /-- The greatest increment over the chosen edges at a given sample. -/
 @[expose] noncomputable def fieldEdgeMax {S Ω : Type*} (E : Finset (S × S))
     (U : S → Ω → ℝ) (ω : Ω) : ℝ≥0 :=
-  E.sup (fun e => nndist (U e.1 ω) (U e.2 ω))
+  E.sup (fun e => nnDist (U e.1 ω) (U e.2 ω))
 
 theorem measurable_fieldEdgeMax {S Ω : Type*} [MeasurableSpace Ω]
     (E : Finset (S × S)) {U : S → Ω → ℝ} (hU : ∀ x, Measurable (U x)) :
@@ -63,21 +63,21 @@ theorem fieldMomentPower_sup_le_sum {ι : Type*} (s : Finset ι) (f : ι → ℝ
 theorem lintegral_fieldEdgeMax_pow_le {S Ω : Type*} [MetricSpace S] [MeasurableSpace Ω]
     (μ : Measure Ω) (E : Finset (S × S)) (U : S → Ω → ℝ) (hU : ∀ x, Measurable (U x))
     {p q : ℝ} (hp : 0 < p) (hq : 0 ≤ q) (A r : ℝ≥0)
-    (hA : ∀ x y, ∫⁻ ω, (↑(nndist (U x ω) (U y ω) ^ p) : ℝ≥0∞) ∂μ ≤
-      (↑(A * nndist x y ^ q) : ℝ≥0∞))
-    (hr : ∀ e ∈ E, nndist e.1 e.2 ≤ r) :
+    (hA : ∀ x y, ∫⁻ ω, (↑(nnDist (U x ω) (U y ω) ^ p) : ℝ≥0∞) ∂μ ≤
+      (↑(A * nnDist x y ^ q) : ℝ≥0∞))
+    (hr : ∀ e ∈ E, nnDist e.1 e.2 ≤ r) :
     ∫⁻ ω, (↑(fieldEdgeMax E U ω ^ p) : ℝ≥0∞) ∂μ ≤
       (↑((E.card : ℝ≥0) * (A * r ^ q)) : ℝ≥0∞) := by
   calc
-    _ ≤ ∫⁻ ω, ∑ e ∈ E, (↑(nndist (U e.1 ω) (U e.2 ω) ^ p) : ℝ≥0∞) ∂μ := by
+    _ ≤ ∫⁻ ω, ∑ e ∈ E, (↑(nnDist (U e.1 ω) (U e.2 ω) ^ p) : ℝ≥0∞) ∂μ := by
       apply lintegral_mono
       intro ω
       dsimp only
       rw [← ENNReal.ofNNReal_finsetSum, ENNReal.coe_le_coe]
       exact fieldMomentPower_sup_le_sum E _ hp
-    _ = ∑ e ∈ E, ∫⁻ ω, (↑(nndist (U e.1 ω) (U e.2 ω) ^ p) : ℝ≥0∞) ∂μ := by
+    _ = ∑ e ∈ E, ∫⁻ ω, (↑(nnDist (U e.1 ω) (U e.2 ω) ^ p) : ℝ≥0∞) ∂μ := by
       exact lintegral_finsetSum E fun e _ =>
-        measurable_fieldMomentPower ((hU e.1).nndist (hU e.2)) hp.le
+        measurable_fieldMomentPower ((hU e.1).nnDist (hU e.2)) hp.le
     _ ≤ ∑ _e ∈ E, (↑(A * r ^ q) : ℝ≥0∞) := by
       refine Finset.sum_le_sum fun e he => (hA e.1 e.2).trans ?_
       exact ENNReal.coe_le_coe.mpr (mul_le_mul_of_nonneg_left (NNReal.rpow_le_rpow (hr e he) hq)

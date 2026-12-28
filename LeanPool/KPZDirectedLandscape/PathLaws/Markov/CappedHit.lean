@@ -60,7 +60,7 @@ private theorem measurableSet_level_hit (t : ℝ≥0) (a : ℝ) :
 
 private theorem hittingBtwn_level_mem (T : ℝ≥0) (a : ℝ) (w : C(ℝ≥0, ℝ))
     (hw : ∃ u ≤ T, a ≤ w u) :
-    a ≤ w (hittingBtwn (fun u (v : C(ℝ≥0, ℝ)) => v u) (Ici a) 0 T w) := by
+    a ≤ w (Function.hittingBtwn w (Ici a) 0 T) := by
   -- The nonempty closed set of hitting times is compact, so its infimum belongs to it.
   have hex : ∃ u ∈ Icc 0 T, w u ∈ Ici a := by
     obtain ⟨u, hu, ha⟩ := hw
@@ -70,12 +70,12 @@ private theorem hittingBtwn_level_mem (T : ℝ≥0) (a : ℝ) (w : C(ℝ≥0, �
   have hmem := hcompact.sInf_mem (by
     obtain ⟨u, hu, ha⟩ := hex
     exact ⟨u, hu, ha⟩)
-  rw [hittingBtwn, ite_eq_left hex]
+  rw [Function.hittingBtwn_def, ite_eq_left hex]
   exact hmem.2
 
 private theorem hittingBtwn_level_le_iff (T t : ℝ≥0) (a : ℝ) (ht : t < T)
     (w : C(ℝ≥0, ℝ)) :
-    hittingBtwn (fun u (v : C(ℝ≥0, ℝ)) => v u) (Ici a) 0 T w ≤ t ↔
+    Function.hittingBtwn w (Ici a) 0 T ≤ t ↔
       ∃ u ≤ t, a ≤ w u := by
   constructor
   · intro hle
@@ -83,11 +83,12 @@ private theorem hittingBtwn_level_le_iff (T t : ℝ≥0) (a : ℝ) (ht : t < T)
       by_contra hno
       have hnone : ¬ ∃ u ∈ Icc 0 T, w u ∈ Ici a :=
         fun ⟨u, hu, ha⟩ => hno ⟨u, hu.2, ha⟩
-      rw [hittingBtwn, ite_eq_right hnone] at hle
+      rw [Function.hittingBtwn_def, ite_eq_right hnone] at hle
       exact ht.not_ge hle
     exact ⟨_, hle, hittingBtwn_level_mem T a w hw⟩
   · rintro ⟨u, hu, ha⟩
-    exact (hittingBtwn_le_of_mem zero_le (hu.trans ht.le) ha).trans hu
+    exact (Function.hittingBtwn_le_of_mem' (f := w) (A := Ici a)
+      zero_le (hu.trans ht.le) ha).trans hu
 
 /-- The reflection input to `lem:BBest` has a bounded level stopping time whose
 hit event is measurable at that time and whose stopped value is the level. -/
@@ -99,8 +100,8 @@ theorem exists_capped_level_stop (T : ℝ≥0) (a : ℝ) (_hT : 0 < T) (ha : 0 <
       MeasurableSet[hτ.measurableSpace] {w : C(ℝ≥0, ℝ) | ∃ u ≤ T, a ≤ w u} ∧
       (∀ w ∈ {w : C(ℝ≥0, ℝ) | ∃ u ≤ T, a ≤ w u}, w 0 = 0 → w (τ w) = a) := by
   classical
-  let τ := hittingBtwn (fun u (w : C(ℝ≥0, ℝ)) => w u) (Ici a) 0 T
-  have hbound (w : C(ℝ≥0, ℝ)) : τ w ≤ T := hittingBtwn_le w
+  let τ (w : C(ℝ≥0, ℝ)) := Function.hittingBtwn w (Ici a) 0 T
+  have hbound (w : C(ℝ≥0, ℝ)) : τ w ≤ T := Function.hittingBtwn_le w (Ici a) 0 T
   -- Before the cap, a stopping sublevel is exactly the hit event at that threshold.
   have hsub (t : ℝ≥0) (ht : t < T) :
       {w | (τ w : WithTop ℝ≥0) ≤ t} = {w : C(ℝ≥0, ℝ) | ∃ u ≤ t, a ≤ w u} := by
@@ -148,7 +149,8 @@ theorem exists_capped_level_stop (T : ℝ≥0) (a : ℝ) (_hT : 0 < T) (ha : 0 <
     obtain ⟨u, hu, hua⟩ := intermediate_value_Icc (show 0 ≤ τ w from zero_le)
       w.continuous.continuousOn (show a ∈ Icc (w 0) (w (τ w)) from ⟨hstart, hlevel⟩)
     have hfirst : τ w ≤ u :=
-      hittingBtwn_le_of_mem hu.1 (hu.2.trans (hbound w)) hua.symm.le
+      Function.hittingBtwn_le_of_mem' (f := w) (A := Ici a)
+        hu.1 (hu.2.trans (hbound w)) hua.symm.le
     exact (le_antisymm hfirst hu.2) ▸ hua
 
 end PathLaws

@@ -79,7 +79,7 @@ theorem exists_glued_window_modification
     have hnext : Continuous fun q : K n =>
         Y (n + 1) ω ⟨q.val, hK (Nat.le_succ n) q.property⟩ :=
       (Y (n + 1) ω).continuous.comp (continuous_subtypeVal.subtype_mk _)
-    have heq := (hDd n).denseRange_val.equalizer (Y n ω).continuous hnext
+    have heq := (hDd n).denseRange_subtypeVal.equalizer (Y n ω).continuous hnext
       (funext fun q => hω n q)
     intro q hq
     exact congrFun heq ⟨q, hq⟩

@@ -97,7 +97,7 @@ private theorem chain_step [IsProbabilityMeasure P] (hB : IsPreBrownianReal B P)
     rw [hU, hW]
     exact h.symm
   -- Law of the increment.
-  have hWlaw : P.map W = gaussianReal 0 (nndist T τ) := (hB.hasLaw_sub T τ).map_eq
+  have hWlaw : P.map W = gaussianReal 0 (nnDist T τ) := (hB.hasLaw_sub T τ).map_eq
   -- Rewrite the integrand through `(U, W)`.
   have hLHS : ∫⁻ ω, (chainInd θ B T ω * ∏ t ∈ S, chainInd θ B t ω) *
       ENNReal.ofReal (1 + γ * exp (B T ω / √(T : ℝ))) ∂P = ∫⁻ ω, H (U ω, W ω) ∂P := by
@@ -120,7 +120,7 @@ private theorem chain_step [IsProbabilityMeasure P] (hB : IsPreBrownianReal B P)
     nlinarith
   set σ2 : ℝ≥0 := ⟨1 - r ^ 2, by nlinarith⟩ with hσ2_def
   have hσ2 : (σ2 : ℝ) = 1 - r ^ 2 := rfl
-  have hgauss : gaussianReal 0 (nndist T τ) =
+  have hgauss : gaussianReal 0 (nnDist T τ) =
       (gaussianReal 0 σ2).map (fun w => √(T : ℝ) * w) := by
     rw [gaussianReal_map_const_mul, mul_zero]
     congr 1
@@ -140,7 +140,7 @@ private theorem chain_step [IsProbabilityMeasure P] (hB : IsPreBrownianReal B P)
       rw [← h0]
       exact hω
     · exact ae_of_all _ fun _ => Or.inl h0
-  calc ∫⁻ u, ∫⁻ x, H (u, x) ∂(gaussianReal 0 (nndist T τ)) ∂P.map U
+  calc ∫⁻ u, ∫⁻ x, H (u, x) ∂(gaussianReal 0 (nnDist T τ)) ∂P.map U
       ≤ ∫⁻ u, u.1 * ENNReal.ofReal (ρ * (1 + γ * exp (u.2 / √(τ : ℝ)))) ∂P.map U := by
         refine lintegral_mono_ae (hae.mono fun u hu => ?_)
         rw [hgauss, lintegral_map (f := fun x => H (u, x)) (hHm.comp measurable_prodMk_left)

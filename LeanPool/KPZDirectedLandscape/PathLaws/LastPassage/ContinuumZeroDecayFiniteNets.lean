@@ -413,8 +413,12 @@ private theorem approximation_at_level {b : ℝ} (hb : 2 ≤ b) (k : ℕ) (v : X
   obtain ⟨ha₁, ha₂⟩ := spatial_rounding_bounds h (v.val 0) hh
   obtain ⟨hc₁, hc₂⟩ := spatial_rounding_bounds h (v.val 1) hh
   obtain ⟨htbox, hsbox⟩ := inward_time_box (hv 2) (hv 3) ht₁ hs₂ horder.le
-  have ht_error : |t - v.val 2| < h := by rw [abs_of_nonneg (sub_nonneg.mpr ht₁)]; linarith only [ht₂]
-  have hs_error : |s - v.val 3| < h := by rw [abs_of_nonpos (sub_nonpos.mpr hs₂)]; linarith only [hs₁]
+  have ht_error : |t - v.val 2| < h := by
+    rw [abs_of_nonneg (sub_nonneg.mpr ht₁)]
+    linarith only [ht₂]
+  have hs_error : |s - v.val 3| < h := by
+    rw [abs_of_nonpos (sub_nonpos.mpr hs₂)]
+    linarith only [hs₁]
   -- The duration numerator is the difference of the two endpoint numerators.
   have hu : u ∈ zeroDecayNet b k := (mem_zeroDecayNet hb k u).mpr (by
     refine ⟨?_, ?_, ?_, a, c, e, f - e, ?_⟩
@@ -498,7 +502,8 @@ theorem zeroDecayNet_approx {b : ℝ} (hb : 2 ≤ b) (v : X) (hv : ∀ i, |v.val
         (v.val 3 - v.val 2) / 2 ≤ u.val 3 - u.val 2 ∧ u.val 3 - u.val 2 ≤ v.val 3 - v.val 2 ∧
         ‖u.val - v.val‖ ≤ mesh[b, k] ∧
         mesh[b, k] ≤ (min (v.val 3 - v.val 2) 1 / (4 * b)) ^ 3 ∧
-        b * ‖u.val - v.val‖ ^ (1 / 3 : ℝ) ≤ min (min (v.val 3 - v.val 2) (u.val 3 - u.val 2)) 1 / 2 ∧
+        b * ‖u.val - v.val‖ ^ (1 / 3 : ℝ) ≤
+          min (min (v.val 3 - v.val 2) (u.val 3 - u.val 2)) 1 / 2 ∧
         (v ∈ zeroDecayNet b k → u = v) := by
   have hbox : v.val 3 - v.val 2 ≤ 2 * b := by
     linarith only [(abs_le.mp (hv 3)).2, (abs_le.mp (hv 2)).1]

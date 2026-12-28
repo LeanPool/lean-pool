@@ -450,7 +450,7 @@ theorem exists_parameterized_l2_image_provider
     hmem.aestronglyMeasurable r hr hsection
   -- Fubini identifies the product norm; the operator norm controls the image.
   refine ⟨r, hr, ?_, hsection, ?_⟩
-  · change eLpNorm r 2 (μ.prod P) < ∞
+  · rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)]
     rw [hn]
     exact hmem.eLpNorm_lt_top
   · rw [hn]

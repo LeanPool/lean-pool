@@ -93,7 +93,7 @@ theorem heatStirling_binomial_eq (d : ℝ) (hd : 0 < d) (a b : ℕ)
     Real.exp (-(a : ℝ) * Real.log (1 - x) - (b : ℝ) * Real.log (1 + x))
   rw [hChoose, heatStirling_factorial m hm, heatStirling_factorial a ha,
     heatStirling_factorial b hb, hexp, Real.exp_sub, Real.exp_sub, Real.exp_sub,
-    Real.exp_natCast_mul (Real.log 2) m, Real.exp_log (by norm_num : (0 : ℝ) < 2),
+    Real.exp_natCast_mul m (Real.log 2), Real.exp_log (by norm_num : (0 : ℝ) < 2),
     zpow_neg, zpow_natCast,
     heatStirling_scaled_sqrt d m hd, heatStirling_scaled_sqrt d a hd,
     heatStirling_scaled_sqrt d b hd]

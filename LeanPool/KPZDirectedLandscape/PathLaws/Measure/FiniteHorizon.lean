@@ -117,8 +117,9 @@ namespace OccupationExponential
 Brownian horizon, as used in [BI-4.2]. -/
 def intervalTime {T : ℝ≥0} (s t : Iic T) (hst : s ≤ t)
     (u : Iic (t.val - s.val)) : Iic T :=
-  ⟨s.val + u.val, ((add_le_add (le_refl s.val) u.property).trans_eq (add_tsub_cancel_of_le (show s.val ≤ t.val from
-    hst))).trans t.property⟩
+  ⟨s.val + u.val,
+    ((add_le_add (le_refl s.val) u.property).trans_eq
+      (add_tsub_cancel_of_le (show s.val ≤ t.val from hst))).trans t.property⟩
 
 /-- Translation identifies the time measure on a block with restricted
 Lebesgue time in the original horizon. This is the time split in [BI-4.2]. -/
@@ -161,7 +162,8 @@ theorem map_time_interval {T : ℝ≥0} (s t : Iic T) (hst : s ≤ t) :
     constructor
     · rintro ⟨u, rfl⟩
       exact ⟨le_add_of_nonneg_right u.val.val_nonneg,
-        (add_le_add (le_refl s.val) u.property).trans_eq (add_tsub_cancel_of_le (show s.val ≤ t.val from hst))⟩
+        (add_le_add (le_refl s.val) u.property).trans_eq
+          (add_tsub_cancel_of_le (show s.val ≤ t.val from hst))⟩
     · intro hx
       refine ⟨⟨x.val - s.val, tsub_le_tsub_right (show x.val ≤ t.val from hx.2) s.val⟩, ?_⟩
       exact Subtype.ext (add_tsub_cancel_of_le (show s.val ≤ x.val from hx.1))

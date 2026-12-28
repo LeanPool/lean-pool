@@ -308,7 +308,8 @@ theorem tendsto_klGamma (hδ : Tendsto δ l (𝓝[>] 0))
   change _ = (δ a)⁻¹ * (y a ^ k a / ((k a).factorial : ℝ) * Real.exp (-y a))
   have e1 : y a ^ k a * Real.exp (-y a) = ((k a : ℝ) / Real.exp 1) ^ k a *
       Real.exp (k a * (Real.log (1 + h a) - h a)) := by
-    rw [mul_sub, Real.exp_sub, Real.exp_natCast_mul, Real.exp_log h1, div_pow, ← Real.exp_natCast_mul,
+    rw [mul_sub, Real.exp_sub, Real.exp_natCast_mul, Real.exp_log h1, div_pow,
+      ← Real.exp_natCast_mul,
       hyk, mul_pow, show -(k a * (1 + h a)) = -((k a : ℝ) * 1) + -(k a * h a) by ring,
       Real.exp_add, Real.exp_neg, Real.exp_neg]
     field_simp

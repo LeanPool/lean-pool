@@ -91,8 +91,10 @@ theorem gaussian_ordered_drift_limit {n : ℕ} (x a : Fin n → ℝ) (ha : Stric
         atTop (𝓝 0) := gaussian_linear_separation (x i) (a i) hε
     have hsum := (herr p.val.1).add (herr p.val.2)
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
-      (show Tendsto (fun (t : ℝ≥0) => gaussianReal (x p.val.1 + a p.val.1 * (t : ℝ)) t (err p.val.1 t) +
-        gaussianReal (x p.val.2 + a p.val.2 * (t : ℝ)) t (err p.val.2 t)) atTop (𝓝 0) by simpa using hsum)
+      (show Tendsto (fun (t : ℝ≥0) =>
+        gaussianReal (x p.val.1 + a p.val.1 * (t : ℝ)) t (err p.val.1 t) +
+        gaussianReal (x p.val.2 + a p.val.2 * (t : ℝ)) t (err p.val.2 t)) atTop (𝓝 0) by
+        simpa using hsum)
     · exact Filter.Eventually.of_forall fun _ => zero_le
     · filter_upwards [eventually_order_of_linear_deviations (x p.val.1) (x p.val.2)
           (a p.val.1) (a p.val.2) (ha p.property)] with t ht

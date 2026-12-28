@@ -42,7 +42,7 @@ private theorem chamberVdm_entry (ε : ℝ) (i : ℕ) (y : ℝ) :
     gaussianPDFReal (ε * (i : ℝ)) 1 y =
       exp (-(ε * (i : ℝ)) ^ 2 / 2) *
         ((Real.sqrt (2 * π))⁻¹ * exp (-y ^ 2 / 2) * exp (ε * y) ^ i) := by
-  rw [gaussianPDFReal_def, ← exp_nat_mul]
+  rw [gaussianPDFReal_def, ← exp_natCast_mul]
   simp only [NNReal.coe_one, mul_one]
   rw [mul_left_comm, mul_assoc, ← exp_add, ← exp_add]
   congr 2
@@ -62,7 +62,7 @@ private theorem chamberVdm_factor (ε ξ y : ℝ) (j : ℕ) :
         (exp (-(ε * (j : ℝ)) ^ 2 / 2) *
           ((Real.sqrt (2 * π))⁻¹ * exp (-y ^ 2 / 2)) * exp (ε * y) ^ j) =
       gaussianPDFReal (ξ + ε * (j : ℝ)) 1 y := by
-  rw [gaussianPDFReal_def, ← exp_nat_mul]
+  rw [gaussianPDFReal_def, ← exp_natCast_mul]
   simp only [NNReal.coe_one, mul_one]
   rw [show ∀ A B c C D : ℝ, exp A * (exp B * (c * exp C) * exp D) = c * exp (A + B + C + D) by
     intro A B c C D

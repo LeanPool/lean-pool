@@ -178,7 +178,8 @@ private theorem measurableSet_futureDecay : MeasurableSet {g : C(ℝ, ℝ) | Fut
 theorem measurable_fsup : Measurable fsup := by
   classical
   have hneg : Measurable (fun g : {g : C(ℝ, ℝ) // FutureDecay g} =>
-      (⟨-g.val, (futureDecay_iff g.val).1 g.property⟩ : {f : C(ℝ, ℝ) // PathLaws.DL.FutureAdmissible f})) :=
+      (⟨-g.val, (futureDecay_iff g.val).1 g.property⟩ :
+        {f : C(ℝ, ℝ) // PathLaws.DL.FutureAdmissible f})) :=
     (continuous_neg.measurable.comp measurable_subtypeVal).subtype_mk
   have hpath : Measurable (fun g : {g : C(ℝ, ℝ) // FutureDecay g} =>
       (⟨fun t => -PathLaws.DL.futureMin ⟨-g.val, (futureDecay_iff g.val).1 g.property⟩ t,

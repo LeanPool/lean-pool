@@ -231,7 +231,8 @@ theorem exists_uniform_ordered_coupling {n m : ℕ} (S : Set (Fin (m + 2)))
       | some q =>
         rcases q with ⟨i, t, s⟩
         exact update_preserves_order S b c l r L R p z.val.1.val z.val.2.val
-          z.val.1.property z.val.2.property z.property hb i t (increment s) (by cases s <;> simp [increment])⟩
+          z.val.1.property z.val.2.property z.property hb i t (increment s)
+          (by cases s <;> simp [increment])⟩
   -- Stationarity and connected symmetric marginals give uniform laws.
   obtain ⟨mass, hm, hsum, _, hfirst, hsecond⟩ :=
     PathLaws.exists_stationary_coupling T (proposalKernel F) (proposalKernel f)
@@ -278,7 +279,8 @@ private theorem cappedProposal_reverse_of_ne {m : ℕ} (b g p : Fin (m + 2) → 
   apply Subtype.ext
   simp only [cappedProposal, a, y, dite_eq_left hc]
   have hc' : ∀ t, (applyProposal Set.univ b l r p
-      (applyProposal Set.univ b l r p ⟨x.val, x.property.1⟩ q) (reverseProposal q)).val 0 t < g t := by
+      (applyProposal Set.univ b l r p ⟨x.val, x.property.1⟩ q)
+      (reverseProposal q)).val 0 t < g t := by
     rw [hr]
     exact x.property.2
   simp only [dite_eq_left hc']
@@ -309,7 +311,8 @@ private theorem capped_min_admissible {m : ℕ} (b g p : Fin (m + 2) → ℤ)
     (l r : Fin 1 → ℤ) (x y : CappedState b g p l r) :
     Admissible Set.univ b l r p (fun i t => min (x.val i t) (y.val i t)) ∧
       ∀ t, min (x.val 0 t) (y.val 0 t) < g t := by
-  exact ⟨admissible_min x.property.1 y.property.1, fun t => lt_of_le_of_lt (min_le_left _ _) (x.property.2 t)⟩
+  exact ⟨admissible_min x.property.1 y.property.1,
+    fun t => lt_of_le_of_lt (min_le_left _ _) (x.property.2 t)⟩
 
 private theorem capped_reaches_lower {m : ℕ} (b g p : Fin (m + 2) → ℤ)
     (l r : Fin 1 → ℤ) (x z : CappedState b g p l r)
