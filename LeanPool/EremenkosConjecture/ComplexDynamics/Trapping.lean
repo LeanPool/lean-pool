@@ -41,7 +41,7 @@ theorem mem_juliaSet_of_escape_of_closure_trappedSet {f : ℂ → ℂ}
     apply hS.mem_of_tendsto (hpoint w)
     exact (hψ.tendsto_atTop.eventually hw).mono fun n hn => ⟨(f^[ψ n]) w, hn, rfl⟩
   have hcl : (⟨z, hzU⟩ : U) ∈ closure (((↑) : U → ℂ) ⁻¹' trappedSet f B) :=
-    hU.isOpenMap_subtype_val.preimage_closure_subset_closure_preimage hacc
+    hU.isOpenMap_subtypeVal.preimage_closure_subset_closure_preimage hacc
   have hmem : g ⟨z, hzU⟩ ∈ S := closure_minimal hsub (hS.preimage hgc) hcl
   have heq : g ⟨z, hzU⟩ = (∞ : RiemannSphere) :=
     tendsto_nhds_unique (hpoint ⟨z, hzU⟩)
