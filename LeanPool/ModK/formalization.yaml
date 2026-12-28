@@ -13,11 +13,18 @@ classification:
   - 05C35
 sources:
 - title: The 1 mod k chromatic index of d-degenerate graphs
+  authors:
+  - L. Abreu
+  - P. G. Almeida
+  - R. C. P. Carvalho
+  - X. Yang
   id: https://arxiv.org/abs/2612.35798
   relationship: formalizes
-- title: Upstream Lean formalization
+related_formalizations:
+- name: Alegonca/modk-degenerate-lean
   id: https://github.com/Alegonca/modk-degenerate-lean/tree/f8dfe6f00f4bea6a474a8cf917dc8be72630344206314a948efc02a0a38bd2d9
-  relationship: formalizes
+  relationship: adapts
+  note: 'Pinned upstream Lean formalization revision: f8dfe6f00f4bea6a474a8cf917dc8be72630344206314a948efc02a0a38bd2d9.'
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -30,7 +37,8 @@ status:
 automation:
   methods:
   - method: other
-  notes: The Lean proofs were predominantly produced by an AI system and checked by Lean.
+  notes: The upstream README credits Claude Fable 5.2 with writing the Lean proofs. Lean Pool
+    ported and checked the pinned revision with its current Lean and Mathlib versions.
 review:
   status: 'Lean Pool: verified'
   notes: Status recorded in the Lean Pool project card.
