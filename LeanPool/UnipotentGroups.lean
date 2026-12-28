@@ -11,7 +11,7 @@ public import LeanPool.UnipotentGroups.Main
 /-!
 # Smooth connected unipotent groups are successive extensions of the additive group
 
-Source: https://www.jmilne.org/math/CourseNotes/iAG200.pdf
+Source: url:https://www.jmilne.org/math/CourseNotes/iAG200.pdf
 Authors: Michel Hua
 Status: verified
 Main declarations: `LeanPool.UnipotentGroups.isIteratedGaExtension_of_unipotent`,
