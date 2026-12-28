@@ -1,0 +1,78 @@
+slug: many-sorted-birkhoff
+title: Birkhoff's variety theorem for many-sorted algebraic theories
+summary: An algebraic theory is given by a small category R with finite products; its models are the
+  functors from R to sets which commute with finite products. It is many-sorted, with set of sorts I,
+  if every object of R is a finite product of objects of a family indexed by I. An equation is a pair
+  of parallel arrows of R, and a model satisfies it if it sends the two arrows to the same map. Let
+  P be a class of models stable under products, submodels and quotients. It is proved that P is defined
+  by equations if I is finite, and, for any I, if and only if P is stable under directed unions. A class
+  of models with infinitely many sorts shows that the last condition cannot be omitted. It is also proved
+  that a class defined by equations is the category of models of a quotient of R, that a class stable
+  under products and submodels is reflective, and that the category of models, and every class stable
+  under products, submodels and quotients, are monadic over the families of sets indexed by I. These
+  results are classical.
+branch: universal algebra
+entry_module: LeanPool.ManySortedBirkhoff
+authors:
+- Michel Hua
+source:
+  title: J. Adámek, J. Rosický, E. M. Vitale, Birkhoff's variety theorem in many sorts, Algebra Universalis
+    68 (2012), 39-42
+  authors:
+  - Jiří Adámek
+  - Jiří Rosický
+  - Enrico M. Vitale
+  doi: 10.1007/s00012-012-0185-0
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.ManySortedBirkhoff.birkhoff_iff_isUnionStable
+- LeanPool.ManySortedBirkhoff.birkhoff_finite
+- LeanPool.ManySortedBirkhoff.birkhoff_one_sort
+- LeanPool.ManySortedBirkhoff.SortTheory.birkhoff_fails_infinitely_many_sorts
+- LeanPool.ManySortedBirkhoff.birkhoff_quotient_models_isEquivalence
+- LeanPool.ManySortedBirkhoff.reflection_of_isStableClass
+- LeanPool.ManySortedBirkhoff.baseValues_monadic
+- LeanPool.ManySortedBirkhoff.birkhoff_monadic
+main_results:
+- declaration: LeanPool.ManySortedBirkhoff.birkhoff_iff_isUnionStable
+  informal: Let R be a small category with finite products, with any set of sorts, and let P be a class
+    of models of R in sets, stable under products, submodels and quotients. Then P is the class of the
+    models which satisfy a set of equations if and only if it is stable under directed unions.
+- declaration: LeanPool.ManySortedBirkhoff.birkhoff_finite
+  informal: 'If the set of sorts is finite, a class of models stable under products, submodels and quotients
+    is defined by equations: a model belongs to it if and only if it satisfies all the equations satisfied
+    by the class.'
+- declaration: LeanPool.ManySortedBirkhoff.birkhoff_one_sort
+  informal: The same statement if every object of R is a finite power of one object, that is, for one
+    sort.
+- declaration: LeanPool.ManySortedBirkhoff.SortTheory.birkhoff_fails_infinitely_many_sorts
+  informal: For the theory without operations on a sequence of sorts, whose models are the sequences
+    of sets, consider the class of the sequences of which one term is empty or all the terms have at
+    most one element. It is stable under products, submodels and quotients and satisfies only the trivial
+    equations, but it does not contain the constant sequence with value a set with two elements.
+- declaration: LeanPool.ManySortedBirkhoff.birkhoff_quotient_models_isEquivalence
+  informal: Let P be stable under products, submodels and quotients, and assume that there are finitely
+    many sorts or that P is stable under directed unions. Let R' be the quotient of R by the equations
+    of P. Then R' has finite products, the functor from R to R' commutes with them, is bijective on
+    objects and surjective on arrows, and the restriction along it is an equivalence from the category
+    of models of R' to the full subcategory P.
+- declaration: LeanPool.ManySortedBirkhoff.reflection_of_isStableClass
+  informal: Let P be a class of models stable under products and submodels. Every model M has a quotient
+    Q in P such that every morphism from M to a model in P factors uniquely through Q.
+- declaration: LeanPool.ManySortedBirkhoff.baseValues_monadic
+  informal: The functor which sends a model to the family of its sets of elements of each sort has a
+    left adjoint and is monadic.
+- declaration: LeanPool.ManySortedBirkhoff.birkhoff_monadic
+  informal: A class of models stable under products, submodels and quotients is a reflective subcategory
+    of the category of models, and its functor to the families of sets indexed by the sorts is monadic.
+tags:
+- birkhoff-variety-theorem
+- many-sorted-algebras
+- algebraic-theories
+- monadicity
+msc:
+- 08B05
+- 08A68
+- 18C10
