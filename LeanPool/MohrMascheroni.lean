@@ -19,7 +19,7 @@ Main declarations: `MohrMascheroni.compassConstructible_iff`,
   `MohrMascheroni.NapoleonConstruction.eq_center`, `MohrMascheroni.exists_napoleon`,
   `MohrMascheroni.napoleon_square`, `MohrMascheroni.isLeast_double`,
   `MohrMascheroni.isLeast_midpoint`, `MohrMascheroni.isLeast_center`,
-  `MohrMascheroni.isLeast_square`
+  `MohrMascheroni.isLeast_square`, `MohrMascheroni.six_le_of_constructibleIn_part`
 Tags: compass-constructions, mohr-mascheroni, napoleon-problem, euclidean-geometry
 MSC: 51M15, 12F05
 -/
@@ -53,10 +53,11 @@ check the next circle with intervals of rational numbers, defined in `Interval.l
 for the last ones by an argument on the circles through a point. The files whose
 names contain `Checks` have the kernel evaluate the checks.
 
-`Lattice.lean` gives another proof for the midpoint, without intervals: the points constructed with
-three circles are in a triangular lattice, and the squares of their distances are integers when the
-segment is `1`, unlike those from the midpoint to them. The same holds for the point at `1 / n` of
-a segment, which needs at least six circles too.
+`Lattice.lean` proves that, for distinct endpoints and every natural `n ≥ 2`, the point at `1 / n`
+of a segment requires at least six circles. The points available after three draws lie in a
+triangular lattice. Their squared distances are integers after normalizing the segment length
+to one, whereas the squared distances from the target to those points are not integers. The
+case `n = 2` gives another proof of the midpoint lower bound.
 
 # Sources
 

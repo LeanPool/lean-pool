@@ -8,7 +8,9 @@ summary: >-
   first radius is strictly between half and twice the given radius. The inscribed-square recipe
   is verified for points satisfying its intersection conditions. The least number of circles is
   proved for four problems, by a search that the kernel checks: 3 to double a segment, 6 for a
-  midpoint, 6 for the centre of a circle and 5 for the inscribed square.
+  midpoint, 6 for the centre of a circle and 5 for the inscribed square. For distinct
+  endpoints and every natural number n ≥ 2, a triangular-lattice argument proves a
+  six-circle lower bound for the point at the fraction 1/n of the segment.
 branch: geometry
 entry_module: LeanPool.MohrMascheroni
 authors:
@@ -17,12 +19,13 @@ source:
   title: Euclides Danicus (G. Mohr, 1672), translated by R. Bianconi
   url: https://arxiv.org/abs/2003.11992
   github_repo: mycaule/lean-pool
-  commit: a15b39af62ecf1cd9ad651d32b6e6327b93f558a
+  commit: 0aa43b175c8a1cbdbdd0b80b6c0492f93965b881
   notes: >-
     Mohr's book is the first proof of the theorem. The proof formalized here is another one, by the
     field of the constructed points. The construction of the centre is the one given in
     https://en.wikipedia.org/wiki/Napoleon%27s_problem, which refers to A. Adler, Theorie der
-    geometrischen Konstruktionen (1906).
+    geometrischen Konstruktionen (1906). The unit-fraction lower bound uses the lattice
+    argument in the submitted formalization.
 license: Apache-2.0
 status: verified
 provenance: AI
@@ -39,6 +42,7 @@ main_declarations:
 - MohrMascheroni.isLeast_midpoint
 - MohrMascheroni.isLeast_center
 - MohrMascheroni.isLeast_square
+- MohrMascheroni.six_le_of_constructibleIn_part
 main_results:
 - declaration: MohrMascheroni.compassConstructible_iff
   informal: >-
@@ -114,6 +118,15 @@ main_results:
     https://files.eric.ed.gov/fulltext/ED175691.pdf#page=32
     Lean verifies the five-circle recipe from the pinned Napoleon article and uses a
     separate exhaustive search to establish the four-circle obstruction.
+- declaration: MohrMascheroni.six_le_of_constructibleIn_part
+  informal: >-
+    Starting with two distinct endpoints and no drawn circles, constructing the point at
+    fraction 1/n of their segment requires at least six circles for every natural n ≥ 2.
+    A circle may carry a radius between distinct previously available points.
+  source_ref: >-
+    Independent lattice argument in Lattice.lean at the pinned source commit. The exact
+    three-circle enumeration gives a finite lattice cover and the fourth-circle radius
+    obstruction. At n = 2 it gives another proof of the midpoint lower bound.
 tags:
 - compass-constructions
 - mohr-mascheroni
