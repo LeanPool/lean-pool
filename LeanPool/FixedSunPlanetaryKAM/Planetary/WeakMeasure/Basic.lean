@@ -416,7 +416,8 @@ private theorem p11sphere_sSup_continuousOn {X : Type*} [TopologicalSpace X] {S 
     ContinuousOn (fun x => sSup (T x '' {a : P11Vec n | p11euclid a = 1})) S := by
   have hcont : Continuous (fun x : S => sSup (T x.val '' {a : P11Vec n | p11euclid a = 1})) :=
     p11sphere_isCompact.continuous_sSup (f := fun (x : S) (a : P11Vec n) => T x.val a)
-      (hT.comp_continuous (continuous_subtypeVal.prodMap continuous_id) fun x => ⟨x.1.property, trivial⟩)
+      (hT.comp_continuous (continuous_subtypeVal.prodMap continuous_id)
+        fun x => ⟨x.1.property, trivial⟩)
   exact continuousOn_iff_continuous_domRestrict.2 hcont
 
 private theorem p11joint_dg_continuousOn {rho mu : ℕ} {w : P11Vec n → P11Vec m}
