@@ -445,7 +445,8 @@ theorem exists_homeomorph (hf : IsLoop f) (hg : IsLoop g) :
     intro t
     have hchoice := Classical.choose_spec (hqs (q t))
     exact Subtype.ext
-      (hf.eq_of_eq hg (Classical.choose (hqs (q t))).property t.property (congrArg Subtype.val hchoice))
+      (hf.eq_of_eq hg (Classical.choose (hqs (q t))).property t.property
+        (congrArg Subtype.val hchoice))
   have hFc : Continuous F := by
     refine hquot.continuous_iff.mpr ?_
     have : F ∘ q = q' := funext hFq
