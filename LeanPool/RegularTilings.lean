@@ -43,9 +43,8 @@ The two parts of the project are the following.
 * **The tilings** (`exists_tiling`). The generators act by reflections with the prescribed cosine
   relations for the orders `p`, `2` and `q`. The mirrors lie on the sphere if
   `1 / p + 1 / q > 1 / 2`, in the Euclidean plane if `1 / p + 1 / q = 1 / 2`, or in the
-  upper half-plane if `1 / p + 1 / q < 1 / 2`. An infinite order corresponds to parallel lines
-  in the plane or geodesics with a shared ideal endpoint in the upper half-plane. The action
-  is faithful and proper, and the closed chamber is a strict fundamental domain.
+  upper half-plane if `1 / p + 1 / q < 1 / 2`. The action is faithful and proper, and the closed
+  chamber is a strict fundamental domain.
 * **The groups.** The group is finite in the first case, infinite and solvable in the second, and it
   contains a free group on two generators in the third; these are equivalences (`finite_iff`,
   `infinite_and_isSolvable_iff`, `exists_freeGroup_two_iff`).

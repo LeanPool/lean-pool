@@ -54,9 +54,7 @@ main_results:
     m02 = 2 acts faithfully and properly by isometries on the sphere, the Euclidean plane or the
     upper half-plane, according to the sign of 1/p + 1/q - 1/2. The generators are the
     reflections of a mirror system satisfying the cosine relations for orders p, 2, q. Its closed
-    chamber is a strict fundamental domain with locally finite translates. In the explicit
-    constructions, an infinite order gives a parallel pair of lines in the plane or a pair
-    of geodesics with a common ideal endpoint in the upper half-plane.
+    chamber is a strict fundamental domain with locally finite translates.
 - declaration: LeanPool.RegularTilings.MirrorSystem.IsTame.isChamberAction
   informal: >-
     For an arbitrary Coxeter matrix with finitely many generators, if reflections of a proper
