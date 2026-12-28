@@ -139,7 +139,7 @@ theorem descendantsAverage_succ_eq_descendantsAverage_descendantsAverage {d : �
     descendantsAverage Q (j + 1) F
         = ((((descendantsAtDepth Q j).card * 3 ^ d : ℕ) : ℝ)⁻¹) *
             ∑ S ∈ descendantsAtDepth Q (j + 1), F S := by
-              rw [descendantsAverage, descendantsAtDepth_card_succ]
+              simp only [descendantsAverage, descendantsAtDepth_card_succ]
     _ = ((((descendantsAtDepth Q j).card * 3 ^ d : ℕ) : ℝ)⁻¹) *
           ∑ R ∈ D, ∑ S ∈ childCubes R, F S := by
             rw [hsum]
