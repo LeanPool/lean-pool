@@ -51,11 +51,11 @@ main_results:
     homeomorphic to the sphere, and flexes as in Theorem 1.
   source_ref: Alexandrov and Volokitin, arXiv:2406.14147, Theorem 1 and its proof.
 - declaration: FlexibleDihedralAngles.isSpatialFlex_steffenFlex
-  informal: The modified Steffen polyhedron has a continuous flex that keeps every edge length.
-  source_ref: Alexandrov and Volokitin, arXiv:2406.14147, Section 2.
+  informal: The original Steffen polyhedron has a continuous flex that preserves every edge length.
+  source_ref: Alexandrov and Volokitin, arXiv:2406.14147v2, Section 3.
 - declaration: FlexibleDihedralAngles.hasNoSelfIntersections_steffenFlex
-  informal: For small parameters the flexed Steffen polyhedron has no self-intersections.
-  source_ref: Alexandrov and Volokitin, arXiv:2406.14147, Section 2.
+  informal: The original Steffen polyhedron stays free of self-intersections for small flex parameters.
+  source_ref: Alexandrov and Volokitin, arXiv:2406.14147v2, Sections 3 and 5.
 tags:
 - flexible-polyhedra
 - steffen-polyhedron
