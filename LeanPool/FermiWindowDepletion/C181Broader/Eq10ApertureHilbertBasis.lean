@@ -57,7 +57,8 @@ theorem eq10_spatial_hilbertBasis_of_band (G : H →L[ℂ] Y)
     intro i j
     change inner ℂ (aa i • G (b i.val)) (aa j • G (b j.val)) = _
     rw [inner_smul_left, inner_smul_right, conj_aa,
-      ← adjoint_inner_right G (b i.val) (G (b j.val)), show G.adjoint (G (b j.val)) = _ from eig j.val,
+      ← adjoint_inner_right G (b i.val) (G (b j.val)),
+      show G.adjoint (G (b j.val)) = _ from eig j.val,
       inner_smul_right, orthonormal_iff_ite.mp b.orthonormal]
     by_cases hij : i = j
     · subst j
