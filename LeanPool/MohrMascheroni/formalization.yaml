@@ -2,12 +2,12 @@
 version: v0.4
 project:
   name: The Mohr–Mascheroni theorem and Napoleon's problem
-  description: Every point constructible with ruler and compass from a set of given points is
-    constructible with the compass alone, even a compass that closes when it is lifted. The points
-    constructed with it from 0 and 1 are shown to form a field with square roots, which contains
-    the intersections of its lines and circles. Two constructions are then proved step by step,
-    the centre of a given circle in six circles, with the condition on the first radius for the
-    circles to meet, and the inscribed square.
+  description: Every ruler-and-compass constructible point is compass-constructible from the
+    same given points, even with a compass that closes when lifted. The points constructed from
+    0 and 1 form a field closed under square roots of its nonnegative real elements and under
+    the construction steps. The six-circle centre construction exists when its first radius is
+    strictly between half and twice the given radius. The square recipe is verified for points
+    satisfying its intersection conditions.
   authors:
   - Michel Hua
   license: Apache-2.0

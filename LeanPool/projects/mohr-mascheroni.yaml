@@ -4,9 +4,9 @@ summary: >-
   Every point constructible with ruler and compass from a set of given points is constructible with
   the compass alone, even a compass that closes when it is lifted. The points constructed with it
   from 0 and 1 are shown to form a field with square roots, which contains the intersections of its
-  lines and circles. Two constructions are then proved step by step: the centre of a given circle
-  in six circles, with the condition on the first radius for the circles to meet, and the inscribed
-  square.
+  lines and circles. The six-circle construction of a circle's centre is proved to exist when the
+  first radius is strictly between half and twice the given radius. The inscribed-square recipe
+  is verified for points satisfying its intersection conditions.
 branch: geometry
 entry_module: LeanPool.MohrMascheroni
 authors:
@@ -14,6 +14,8 @@ authors:
 source:
   title: Euclides Danicus (G. Mohr, 1672), translated by R. Bianconi
   url: https://arxiv.org/abs/2003.11992
+  github_repo: mycaule/lean-pool
+  commit: c60276d4a96a0af4278ca333fb4520e25e158ed1
   notes: >-
     Mohr's book is the first proof of the theorem. The proof formalized here is another one, by the
     field of the constructed points. The construction of the centre is the one given in
@@ -53,15 +55,15 @@ main_results:
     https://en.wikipedia.org/wiki/Napoleon%27s_problem, « Finding the centre of a given circle ».
 - declaration: MohrMascheroni.exists_napoleon
   informal: >-
-    The circles of the construction meet when the radius of the first is between a half and twice
-    the radius of the given circle.
+    The circles of the construction meet when the radius of the first is strictly between half
+    and twice the radius of the given circle.
   source_ref: >-
     https://en.wikipedia.org/wiki/Napoleon%27s_problem, note on the radius of the first circle.
 - declaration: MohrMascheroni.napoleon_square
   informal: >-
-    With the centre given, the construction by the radius carried three times on the circle, and
-    the distance from the centre to the meeting point of two circles, gives the vertices of an
-    inscribed square.
+    If the intermediate points satisfy the recipe's intersection conditions, the third radius
+    step gives the vertex opposite the starting point. A final intersection gives one of the two
+    adjacent vertices.
   source_ref: >-
     https://en.wikipedia.org/wiki/Napoleon%27s_problem, « Dividing a given circle into four equal
     arcs given its centre »; Mohr inscribes a square in Proposition 11 of the First Part.

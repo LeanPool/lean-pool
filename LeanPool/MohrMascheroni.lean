@@ -15,8 +15,8 @@ Authors: Michel Hua
 Status: verified
 Main declarations: `MohrMascheroni.compassConstructible_iff`,
   `MohrMascheroni.compassConstructible_zero_one_iff`,
-  `MohrMascheroni.NapoleonConstruction.eq_center`,
-  `MohrMascheroni.exists_napoleon`, `MohrMascheroni.napoleon_square`
+  `MohrMascheroni.NapoleonConstruction.eq_center`, `MohrMascheroni.exists_napoleon`,
+  `MohrMascheroni.napoleon_square`
 Tags: compass-constructions, mohr-mascheroni, napoleon-problem, euclidean-geometry
 MSC: 51M15, 12F05
 -/
@@ -37,8 +37,8 @@ point, and closes when it is lifted. `Basic.lean` shows that it can carry a dist
 conjugation and under the square roots of nonnegative real numbers: the inverse is an inversion in
 the unit circle, and the products come from inverses. `EuclideanField.lean` shows that such a field
 contains the intersections of its lines and circles, and `Theorem.lean` transports this to any set
-of given points. `Napoleon.lean` proves the construction of the centre by six circles, and that of
-the inscribed square.
+of given points. `Napoleon.lean` proves existence and correctness of the
+six-circle centre construction and verifies the square recipe when all intersections are given.
 
 # Sources
 
