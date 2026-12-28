@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joseph Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
