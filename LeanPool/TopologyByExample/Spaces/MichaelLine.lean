@@ -410,7 +410,7 @@ theorem paracompactSpace_subtype (s : Set MichaelLine) : ParacompactSpace s := b
       obtain ⟨a, ha⟩ := mem_iUnion.1 x.property
       exact mem_iUnion.2 ⟨a, ha⟩)
   set W : α → Set ℝ := fun a ↦ Subtype.val '' v a
-  have hWo : ∀ a, IsOpen (W a) := fun a ↦ hGo.isOpenMap_subtype_val _ (hvo a)
+  have hWo : ∀ a, IsOpen (W a) := fun a ↦ hGo.isOpenMap_subtypeVal _ (hvo a)
   have hWE : ∀ a, W a ⊆ E a := by
     rintro a _ ⟨z, hz, rfl⟩
     exact hvE a hz

@@ -272,7 +272,7 @@ def planeLogStrip : (ℝ × ℝ) ≃ₜ {z : ℂ | z.im ∈ Ioo (-Real.pi) Real.
   continuous_toFun := by
     apply Continuous.subtype_mk
     exact Complex.equivRealProdCLM.symm.continuous.comp
-      (continuous_fst.prodMk (angle.continuous.comp continuous_snd).subtype_val)
+      (continuous_fst.prodMk (angle.continuous.comp continuous_snd).subtypeVal)
   continuous_invFun := by
     exact (Complex.continuous_re.comp continuous_subtypeVal).prodMk
       (angle.symm.continuous.comp

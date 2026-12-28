@@ -107,7 +107,7 @@ theorem isOpenMap_extend (hU : IsOpen U) {g : U → U} (hg : IsOpenMap g)
   by_cases hxU : x ∈ U
   · let W : Set U := Subtype.val ⁻¹' V
     have hW : IsOpen W := hV.preimage continuous_subtypeVal
-    refine ⟨Subtype.val '' (g '' W), ?_, hU.isOpenMap_subtype_val _ (hg _ hW), ?_⟩
+    refine ⟨Subtype.val '' (g '' W), ?_, hU.isOpenMap_subtypeVal _ (hg _ hW), ?_⟩
     · rintro _ ⟨_, ⟨p, hp, rfl⟩, rfl⟩
       exact ⟨p.val, hp, extend_apply_mem g p⟩
     · exact ⟨g ⟨x, hxU⟩, ⟨⟨x, hxU⟩, hxV, rfl⟩,

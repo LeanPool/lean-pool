@@ -179,7 +179,7 @@ theorem isNowhereDense_image_of_continuous_of_surjective {f : X → Y} (hf : Con
     (h : ∀ U : Set X, IsOpen U → U.Nonempty → ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧ f ⁻¹' V ⊆ U)
     {N : Set X} (hN : IsNowhereDense N) : IsNowhereDense (f '' N) := by
   by_contra hW
-  have hWne : (interior (closure (f '' N))).Nonempty := (nonempty_iff_ne_empty.symm).1 hW
+  have hWne : (interior (closure (f '' N))).Nonempty := Set.ne_empty_iff_nonempty.1 hW
   have hU : IsOpen (f ⁻¹' interior (closure (f '' N)) \ closure N) :=
     (isOpen_interior.preimage hf).sdiff isClosed_closure
   have hUne : (f ⁻¹' interior (closure (f '' N)) \ closure N).Nonempty := by
@@ -208,7 +208,7 @@ theorem baireSpace_of_continuous_of_surjective [BaireSpace Y] {f : X → Y} (hf 
   rw [baireSpace_iff_interior_iUnion_eq_empty]
   intro F _ hFnd
   by_contra hne
-  obtain ⟨V, hV, hVne, hVU⟩ := h _ isOpen_interior ((nonempty_iff_ne_empty.symm).1 hne)
+  obtain ⟨V, hV, hVne, hVU⟩ := h _ isOpen_interior (Set.ne_empty_iff_nonempty.1 hne)
   refine not_isMeagre_of_isOpen hV hVne ((isMeagre_iUnion fun n ↦
     (isNowhereDense_image_of_continuous_of_surjective hf hs h (hFnd n)).isMeagre).mono ?_)
   intro y hy
@@ -233,8 +233,8 @@ theorem baireSpace_of_isOpen_of_dense {Y : Type*} [TopologicalSpace Y] {U : Set 
   refine ⟨fun f hfo hfd ↦ ?_⟩
   have hint : Dense (⋂ n, ((↑) : U → Y) ⁻¹' f n) :=
     dense_iInter_of_isOpen (fun n ↦ (hfo n).preimage continuous_subtypeVal)
-      fun n ↦ (hfd n).preimage hU.isOpenMap_subtype_val
-  refine (hd.denseRange_val.dense_image continuous_subtypeVal hint).mono ?_
+      fun n ↦ (hfd n).preimage hU.isOpenMap_subtypeVal
+  refine (hd.denseRange_subtypeVal.dense_image continuous_subtypeVal hint).mono ?_
   rintro _ ⟨y, hy, rfl⟩
   exact mem_iInter.2 fun n ↦ mem_iInter.1 hy n
 
@@ -335,7 +335,7 @@ theorem baireSpace_of_isInducing_of_denseRange {Z X : Type*} [TopologicalSpace Z
 /-- **A space with a dense Baire subspace is a Baire space.** -/
 theorem baireSpace_of_dense {X : Type*} [TopologicalSpace X] {D : Set X} (hD : Dense D)
     [BaireSpace D] : BaireSpace X :=
-  baireSpace_of_isInducing_of_denseRange IsInducing.subtypeVal hD.denseRange_val
+  baireSpace_of_isInducing_of_denseRange IsInducing.subtypeVal hD.denseRange_subtypeVal
 
 namespace EmptySpace
 

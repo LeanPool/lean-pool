@@ -82,7 +82,7 @@ instance instTopologicalSpace : TopologicalSpace CompactUltrafilterTopology wher
   isOpen_sUnion S hS := by
     by_cases hemp : ⋃₀ S = ∅
     · exact Or.inl hemp
-    · obtain ⟨x, U, hUS, hxU⟩ := (nonempty_iff_ne_empty.symm).mp hemp
+    · obtain ⟨x, U, hUS, hxU⟩ := Set.ne_empty_iff_nonempty.mp hemp
       rcases hS U hUS with rfl | ⟨huU, _⟩
       · exact hxU.elim
       · refine Or.inr ⟨Filter.mem_of_superset huU fun n hn ↦ ⟨U, hUS, hn⟩, fun hinf ↦ ?_⟩

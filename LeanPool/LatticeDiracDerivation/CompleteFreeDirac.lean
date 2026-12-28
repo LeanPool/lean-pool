@@ -451,6 +451,388 @@ theorem lfm_canonical_spectral_positive_c19_flux_is_dirac_current
   exact native_plane_wave_flux_is_dirac_current_plus_remainder
     mass energy momentum hpositive hshell axis q
 
+namespace CompleteFreeDiracCertificate
+
+/- Keep the longer field propositions available separately. The abbreviations
+   let projections retain the original proposition types under reduction. -/
+
+abbrev ReciprocalChiSourceIsQuadratic : Prop :=
+  ∀ (Site Edge : Type)
+    [Fintype Site] [Fintype Edge]
+    (eps : ℝ) (f g : Site → ℂ) (chiField : Site → C3)
+    (bond : Edge → Bond Site),
+  potentialFirstVariation chi0
+      (uniformTransverseState chi0 eps f g)
+      (pureChiDirection chiField) bond =
+    eps ^ 2 * potentialFirstVariation chi0
+      (uniformTransverseState chi0 1 f g)
+      (pureChiDirection chiField) bond
+
+abbrev LongitudinalPsiHasNoQuadraticMixing : Prop :=
+  ∀ (Site : Type)
+    (eps eta : ℝ) (f g h : Site → ℂ) (site : Site),
+  sitePotential chi0
+      (uniformTransverseLongitudinalState chi0 eps eta f g h) site =
+    chi0 ^ 2 / 2 *
+        (eps ^ 2 * (Complex.normSq (f site) + Complex.normSq (g site)) +
+          eta ^ 2 * Complex.normSq (h site)) +
+      (eps ^ 2 * (Complex.normSq (f site) + Complex.normSq (g site)) +
+        eta ^ 2 * Complex.normSq (h site)) ^ 2 / 4
+
+abbrev FullNativePeriodicActionForce : Prop :=
+  ∀ (L : ℕ) [NeZero L]
+    (momentum : LatticeMomentum) (r : ℝ), r ≠ 0 →
+    ∀ (mode : PeriodicC19FourierMode L momentum)
+      (position : UniformCell2) component site testAmplitude,
+    AnalyticHasDerivAt
+      (fun eps : ℝ =>
+        potentialFirstVariation r
+          (uniformTransverseState r eps
+            (periodicModeField mode (position 0))
+            (periodicModeField mode (position 1)))
+          (periodicTransverseComponentDirection component
+            (periodicSingleSiteScalarDirection site testAmplitude))
+          (c19Bond (periodicC19Geometry L)))
+      (-uniformScalarRealPair
+        (periodicModeField mode
+          ((uniformVacuumModalAcceleration r momentum position)
+            component) site)
+        testAmplitude) 0
+
+abbrev FullNativeChiLeakageZero : Prop :=
+  ∀ (L : ℕ) [NeZero L]
+    (r : ℝ) (first second : PeriodicCubicSite L → ℂ)
+    (chiDirection : PeriodicCubicSite L → C3),
+  AnalyticHasDerivAt
+    (fun eps : ℝ =>
+      potentialFirstVariation r
+        (uniformTransverseState r eps first second)
+        (pureChiDirection chiDirection)
+        (c19Bond (periodicC19Geometry L))) 0 0
+
+abbrev CanonicalEquation : Prop :=
+  ∀ momentum phase,
+  uniformActionToStandardDirac chi0 momentum
+      (uniformVacuumContinuumGenerator chi0 momentum phase) =
+    fun component =>
+      -I * cubicalStandardHamiltonian (chi0 : ℂ)
+        (uniformContinuumPx momentum)
+        (uniformContinuumPy momentum)
+        (uniformContinuumPz momentum)
+        (uniformActionToStandardDirac chi0 momentum phase) component
+
+abbrev ExactNativeCubicalCompressionMinus : Prop :=
+  ∀ momentum phase,
+  nativeCubicalPhaseEmbedMinus chi0 momentum
+      (uniformVacuumNativeGenerator chi0 momentum phase) =
+    fun corner =>
+      -I * cubicalNativeHamiltonian (chi0 : ℂ)
+        (uniformContinuumPx momentum)
+        (uniformContinuumPy momentum)
+        (uniformContinuumPz momentum)
+        (nativeCubicalPhaseEmbedMinus chi0 momentum phase) corner +
+      nativeCubicalSpatialDefectMinus chi0 momentum phase corner
+
+abbrev ExactNativeCubicalCompressionPlus : Prop :=
+  ∀ momentum phase,
+  nativeCubicalPhaseEmbedPlus chi0 momentum
+      (uniformVacuumNativeGenerator chi0 momentum phase) =
+    fun corner =>
+      -I * cubicalNativeHamiltonian (chi0 : ℂ)
+        (uniformContinuumPx momentum)
+        (uniformContinuumPy momentum)
+        (uniformContinuumPz momentum)
+        (nativeCubicalPhaseEmbedPlus chi0 momentum phase) corner +
+      nativeCubicalSpatialDefectPlus chi0 momentum phase corner
+
+abbrev CanonicalSpectralGenerator : Prop :=
+  ∀ mass energy px py pz,
+  energy ≠ 0 → energy + mass ≠ 0 →
+  energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
+  ∀ phase,
+  canonicalSpectralReadout mass energy px py pz
+      (uniformTwoChannelKleinGordonVector (mass : ℂ)
+        (px : ℂ) (py : ℂ) (pz : ℂ) phase) =
+    fun component =>
+      -I * cubicalStandardHamiltonian (mass : ℂ)
+        (px : ℂ) (py : ℂ) (pz : ℂ)
+        (canonicalSpectralReadout mass energy px py pz phase) component
+
+abbrev CanonicalSpectralActionC19 : Prop :=
+  ∀ (L : ℕ) [NeZero L]
+    (momentum : LatticeMomentum) (mass energy : ℝ),
+  mass ≠ 0 → energy ≠ 0 → energy + mass ≠ 0 →
+  energy ^ 2 = mass ^ 2 +
+    (c19ContinuumSpeed * momentum 0) ^ 2 +
+    (c19ContinuumSpeed * momentum 1) ^ 2 +
+    (c19ContinuumSpeed * momentum 2) ^ 2 →
+  ∀ (mode : PeriodicC19FourierMode L momentum) phase,
+  periodicNativeTransverseTangentGenerator mass
+      (periodicFullNativeTangentEmbed mode phase) =
+    periodicFullNativeTangentEmbed mode
+      (uniformVacuumNativeGenerator mass momentum phase) ∧
+  canonicalSpectralMomentumReadout mass energy momentum
+      (uniformVacuumNativeGenerator mass momentum phase) =
+    fun component =>
+      -I * cubicalStandardHamiltonian (mass : ℂ)
+        (uniformContinuumPx momentum)
+        (uniformContinuumPy momentum)
+        (uniformContinuumPz momentum)
+        (canonicalSpectralMomentumReadout mass energy momentum phase)
+        component +
+      canonicalSpectralMomentumReadout mass energy momentum
+        (uniformNativeSpatialDefectPhase momentum phase) component
+
+abbrev CanonicalSpectralCenteredUpdate : Prop :=
+  ∀ mass energy dt momentum,
+  energy ≠ 0 → energy + mass ≠ 0 → dt ≠ 0 →
+  energy ^ 2 = mass ^ 2 +
+    (c19ContinuumSpeed * momentum 0) ^ 2 +
+    (c19ContinuumSpeed * momentum 1) ^ 2 +
+    (c19ContinuumSpeed * momentum 2) ^ 2 →
+  ∀ phase,
+  canonicalSpectralMomentumReadout mass energy momentum
+      (uniformCenteredDifferenceQuotient mass dt momentum phase) =
+    fun component =>
+      -I * cubicalStandardHamiltonian (mass : ℂ)
+        (uniformContinuumPx momentum)
+        (uniformContinuumPy momentum)
+        (uniformContinuumPz momentum)
+        (canonicalSpectralMomentumReadout mass energy momentum phase)
+        component +
+      canonicalSpectralMomentumReadout mass energy momentum
+        (uniformCenteredDiracDefect mass dt momentum phase) component
+
+abbrev CanonicalSpectralVerletDefectLimit : Prop :=
+  ∀ mass energy momentum phase component,
+  Tendsto
+    (fun dt : ℝ =>
+      if dt = 0 then 0 else
+        canonicalSpectralMomentumReadout mass energy momentum
+            (uniformVerletLocalDefect mass dt momentum phase) component /
+          ((dt ^ 2 : ℝ) : ℂ))
+    (nhds 0) (nhds 0)
+
+abbrev SameReadoutCenteredUpdate : Prop :=
+  ∀ (r dt : ℝ), r ≠ 0 → dt ≠ 0 →
+    ∀ momentum phase,
+  uniformActionToStandardDirac r momentum
+      (uniformCenteredDifferenceQuotient r dt momentum phase) =
+    fun component =>
+      -I * cubicalStandardHamiltonian (r : ℂ)
+        (uniformContinuumPx momentum)
+        (uniformContinuumPy momentum)
+        (uniformContinuumPz momentum)
+        (uniformActionToStandardDirac r momentum phase) component +
+      uniformActionToStandardDirac r momentum
+        (uniformCenteredDiracDefect r dt momentum phase) component
+
+abbrev CenteredPhaseStepSecondOrder : Prop :=
+  ∀ dt momentum phase,
+  uniformVerletPhaseStep chi0 dt momentum phase =
+    (fun component =>
+        (uniformNativeTaylor2 chi0 dt momentum phase).1 component +
+          (uniformVerletLocalDefect chi0 dt momentum phase).1 component,
+      fun component =>
+        (uniformNativeTaylor2 chi0 dt momentum phase).2 component +
+          (uniformVerletLocalDefect chi0 dt momentum phase).2 component)
+
+abbrev CenteredLocalDefectLittleO : Prop :=
+  ∀ momentum phase component,
+  Tendsto
+    (fun dt : ℝ =>
+      if dt = 0 then 0 else
+        uniformActionToStandardDirac chi0 momentum
+            (uniformVerletLocalDefect chi0 dt momentum phase) component /
+          ((dt ^ 2 : ℝ) : ℂ))
+    (nhds 0) (nhds 0)
+
+abbrev SameReadoutNativeContinuity : Prop :=
+  ∀ momentum phase,
+  cubicalCell4DensityDerivative
+      (uniformActionToStandardDirac chi0 momentum phase)
+      (uniformActionToStandardDirac chi0 momentum
+        (uniformVacuumContinuumGenerator chi0 momentum phase)) +
+    cubicalCurrentDivergence
+      (uniformActionToStandardDirac chi0 momentum phase)
+      (uniformPlaneWaveSpatialDerivative momentum
+        (uniformActionToStandardDirac chi0 momentum phase)) = 0
+
+abbrev PositionSpaceEquation : Prop :=
+  ∀ (Mode : Type) [Fintype Mode]
+    (momentum : Mode → LatticeMomentum)
+    (phase : Mode → UniformTwoChannelPhase)
+    (site : InfiniteCubicSite),
+  finiteDiracTimeDerivative chi0 momentum phase site =
+    cubicalDiracTimeDerivative chi0
+      (finiteDiracField chi0 momentum phase site)
+      (fun axis =>
+        finiteDiracSpatialDerivative axis chi0 momentum phase site)
+
+abbrev CovariantPositionSpaceEquation : Prop :=
+  ∀ (Mode : Type) [Fintype Mode]
+    (momentum : Mode → LatticeMomentum)
+    (phase : Mode → UniformTwoChannelPhase)
+    (site : InfiniteCubicSite),
+  cubicalCovariantDiracResidual chi0
+      (finiteDiracField chi0 momentum phase site)
+      (finiteDiracTimeDerivative chi0 momentum phase site)
+      (fun axis =>
+        finiteDiracSpatialDerivative axis chi0 momentum phase site) =
+    fun _ => 0
+
+abbrev ExactC19PositionSpaceEquation : Prop :=
+  ∀ (Mode : Type) [Fintype Mode]
+    (momentum : Mode → LatticeMomentum)
+    (phase : Mode → UniformTwoChannelPhase)
+    (site : InfiniteCubicSite),
+  finiteNativeDiracTimeDerivative chi0 momentum phase site =
+    fun component =>
+      cubicalDiracTimeDerivative chi0
+        (finiteDiracField chi0 momentum phase site)
+        (fun axis =>
+          finiteDiracSpatialDerivative axis chi0 momentum phase site)
+        component +
+      finiteMappedC19Remainder chi0 momentum phase site component
+
+abbrev CanonicalSpectralPositionSpaceEquation : Prop :=
+  ∀ (Mode : Type) [Fintype Mode]
+    (mass : ℝ) (energy : Mode → ℝ)
+    (momentum : Mode → LatticeMomentum)
+    (phase : Mode → UniformTwoChannelPhase),
+  (∀ mode, energy mode ≠ 0) →
+  (∀ mode, energy mode + mass ≠ 0) →
+  (∀ mode, (energy mode) ^ 2 = mass ^ 2 +
+    (c19ContinuumSpeed * momentum mode 0) ^ 2 +
+    (c19ContinuumSpeed * momentum mode 1) ^ 2 +
+    (c19ContinuumSpeed * momentum mode 2) ^ 2) →
+  ∀ site,
+  finiteSpectralNativeTimeDerivative mass energy momentum phase site =
+    fun component =>
+      cubicalDiracTimeDerivative mass
+        (finiteSpectralDiracField mass energy momentum phase site)
+        (fun axis =>
+          finiteSpectralDiracSpatialDerivative axis mass energy
+            momentum phase site) component +
+      finiteSpectralMappedC19Remainder mass energy momentum phase site
+        component
+
+abbrev PositiveFrequencyActionPreimage : Prop :=
+  ∀ (mass energy px py pz : ℝ),
+  mass ≠ 0 → energy + mass ≠ 0 →
+  energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
+  ∀ q,
+  ∃ phase : UniformTwoChannelPhase,
+    cubicalPhaseReadout (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) phase =
+        normalizedPositiveFrequencyEmbedding mass energy px py pz q ∧
+      uniformTwoChannelKleinGordonVector
+          (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) phase =
+        uniformTwoChannelScale (-I * (energy : ℂ)) phase
+
+abbrev PositiveFrequencyNativeCurrentBridge : Prop :=
+  ∀ mass energy px py pz,
+  0 < energy + mass →
+  energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
+  ∀ q axis,
+    cubicalDiracCurrent axis
+        (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
+      c19ContinuumSpeed *
+        (fun axis : Fin 3 =>
+          if axis = 0 then px else if axis = 1 then py else pz) axis *
+        uniformCell2Density q
+
+abbrev CanonicalSpectralPositiveSameState : Prop :=
+  ∀ mass energy px py pz,
+  energy ≠ 0 → 0 < energy + mass →
+  energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
+  ∀ q,
+  let nativePhase :=
+    nativePhaseOfFrequencyAmplitudes energy q (fun _ => 0)
+  canonicalSpectralReadout mass energy px py pz nativePhase =
+      normalizedPositiveFrequencyEmbedding mass energy px py pz q ∧
+    cubicalCell4Density
+        (canonicalSpectralReadout mass energy px py pz nativePhase) =
+      -uniformNativePhaseDensity nativePhase.1 nativePhase.2 ∧
+    ∀ axis,
+      cubicalDiracCurrent axis
+          (canonicalSpectralReadout mass energy px py pz nativePhase) =
+        c19ContinuumSpeed *
+          (fun axis : Fin 3 =>
+            if axis = 0 then px else if axis = 1 then py else pz) axis *
+          uniformCell2Density q
+
+abbrev NativeC19FluxIsDiracCurrent : Prop :=
+  ∀ (mass energy : ℝ)
+    (momentum : LatticeMomentum),
+  0 < energy + mass →
+  energy ^ 2 = mass ^ 2 +
+    (c19ContinuumSpeed * momentum 0) ^ 2 +
+    (c19ContinuumSpeed * momentum 1) ^ 2 +
+    (c19ContinuumSpeed * momentum 2) ^ 2 →
+  ∀ axis q,
+  uniformNativePositiveAxisFlux momentum axis q =
+    cubicalDiracCurrent axis
+      (normalizedPositiveFrequencyEmbedding mass energy
+        (c19ContinuumSpeed * momentum 0)
+        (c19ContinuumSpeed * momentum 1)
+        (c19ContinuumSpeed * momentum 2) q) +
+      finiteC19CurrentRemainder momentum axis q
+
+abbrev CanonicalSpectralC19Flux : Prop :=
+  ∀ (mass energy : ℝ)
+    (momentum : LatticeMomentum),
+  energy ≠ 0 → 0 < energy + mass →
+  energy ^ 2 = mass ^ 2 +
+    (c19ContinuumSpeed * momentum 0) ^ 2 +
+    (c19ContinuumSpeed * momentum 1) ^ 2 +
+    (c19ContinuumSpeed * momentum 2) ^ 2 →
+  ∀ axis q,
+  let nativePhase :=
+    nativePhaseOfFrequencyAmplitudes energy q (fun _ => 0)
+  uniformNativePositiveAxisFlux momentum axis q =
+    cubicalDiracCurrent axis
+      (canonicalSpectralReadout mass energy
+        (c19ContinuumSpeed * momentum 0)
+        (c19ContinuumSpeed * momentum 1)
+        (c19ContinuumSpeed * momentum 2) nativePhase) +
+      finiteC19CurrentRemainder momentum axis q
+
+abbrev PositivePacketIntegratedChargeBridge : Prop :=
+  ∀ (L : ℕ) [NeZero L]
+    (mass : ℝ)
+    (energy : PeriodicCubicMomentum L → ℝ)
+    (amplitude : PeriodicCubicMomentum L → UniformCell2),
+  (∀ mode, energy mode ≠ 0) →
+  (∀ mode, 0 < energy mode + mass) →
+  (∀ mode, (energy mode) ^ 2 = mass ^ 2 +
+    (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0) ^ 2 +
+    (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1) ^ 2 +
+    (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2) ^ 2) →
+  periodicAveragedDiracDensity
+      (periodicPositiveSpectralPacket L mass energy amplitude) =
+    periodicAveragedNativePositiveCharge L energy amplitude
+
+abbrev PositivePacketIntegratedCurrentBridge : Prop :=
+  ∀ (L : ℕ) [NeZero L]
+    (mass : ℝ)
+    (energy : PeriodicCubicMomentum L → ℝ)
+    (amplitude : PeriodicCubicMomentum L → UniformCell2),
+  (∀ mode, energy mode ≠ 0) →
+  (∀ mode, 0 < energy mode + mass) →
+  (∀ mode, (energy mode) ^ 2 = mass ^ 2 +
+    (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0) ^ 2 +
+    (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1) ^ 2 +
+    (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2) ^ 2) →
+  ∀ axis,
+  periodicAveragedNativePositiveAxisFlux L axis amplitude =
+    periodicAveragedDiracCurrent axis
+        (periodicPositiveSpectralPacket L mass energy amplitude) +
+      ∑ mode, finiteC19CurrentRemainder
+        (periodicQuantizedMomentum L mode) axis (amplitude mode)
+
+end CompleteFreeDiracCertificate
+
+open CompleteFreeDiracCertificate in
 /-- The statements connecting the reciprocal action to free Dirac dynamics and its explicit
 defects. -/
 structure CompleteFreeDiracCertificate : Prop where
@@ -481,31 +863,14 @@ structure CompleteFreeDiracCertificate : Prop where
       (chiField psiField : Site → C3) (bond : Edge → Bond Site),
     potentialFirstVariation chi0 (zeroPsiState chiField)
       (purePsiDirection psiField) bond = 0
-  reciprocalChiSourceIsQuadratic : ∀ (Site Edge : Type)
-      [Fintype Site] [Fintype Edge]
-      (eps : ℝ) (f g : Site → ℂ) (chiField : Site → C3)
-      (bond : Edge → Bond Site),
-    potentialFirstVariation chi0
-        (uniformTransverseState chi0 eps f g)
-        (pureChiDirection chiField) bond =
-      eps ^ 2 * potentialFirstVariation chi0
-        (uniformTransverseState chi0 1 f g)
-        (pureChiDirection chiField) bond
+  reciprocalChiSourceIsQuadratic : ReciprocalChiSourceIsQuadratic
   longitudinalPsiBondDecouples : ∀ (Site : Type)
       (eps eta : ℝ) (f g h : Site → ℂ) (edge : Bond Site),
     exteriorAreaBond chi0
         (uniformTransverseLongitudinalState chi0 eps eta f g h) edge =
       exteriorAreaBond chi0
         (uniformTransverseState chi0 eps f g) edge
-  longitudinalPsiHasNoQuadraticMixing : ∀ (Site : Type)
-      (eps eta : ℝ) (f g h : Site → ℂ) (site : Site),
-    sitePotential chi0
-        (uniformTransverseLongitudinalState chi0 eps eta f g h) site =
-      chi0 ^ 2 / 2 *
-          (eps ^ 2 * (Complex.normSq (f site) + Complex.normSq (g site)) +
-            eta ^ 2 * Complex.normSq (h site)) +
-        (eps ^ 2 * (Complex.normSq (f site) + Complex.normSq (g site)) +
-          eta ^ 2 * Complex.normSq (h site)) ^ 2 / 4
+  longitudinalPsiHasNoQuadraticMixing : LongitudinalPsiHasNoQuadraticMixing
   nativeActionToDirac : FirstPrinciplesFreeDiracCertificate
   readoutCharacterizedWithoutExtraChoice :
     CubicalReadoutCharacterizationCertificate
@@ -522,24 +887,7 @@ structure CompleteFreeDiracCertificate : Prop where
         (periodicFullNativeTangentEmbed mode phase) =
       periodicFullNativeTangentEmbed mode
         (uniformVacuumNativeGenerator r momentum phase)
-  fullNativePeriodicActionForce : ∀ (L : ℕ) [NeZero L]
-      (momentum : LatticeMomentum) (r : ℝ), r ≠ 0 →
-      ∀ (mode : PeriodicC19FourierMode L momentum)
-        (position : UniformCell2) component site testAmplitude,
-      AnalyticHasDerivAt
-        (fun eps : ℝ =>
-          potentialFirstVariation r
-            (uniformTransverseState r eps
-              (periodicModeField mode (position 0))
-              (periodicModeField mode (position 1)))
-            (periodicTransverseComponentDirection component
-              (periodicSingleSiteScalarDirection site testAmplitude))
-            (c19Bond (periodicC19Geometry L)))
-        (-uniformScalarRealPair
-          (periodicModeField mode
-            ((uniformVacuumModalAcceleration r momentum position)
-              component) site)
-          testAmplitude) 0
+  fullNativePeriodicActionForce : FullNativePeriodicActionForce
   fullNativeLongitudinalLeakageZero : ∀ (L : ℕ) [NeZero L]
       (r eps : ℝ)
       (longitudinal first second : PeriodicCubicSite L → ℂ),
@@ -547,15 +895,7 @@ structure CompleteFreeDiracCertificate : Prop where
         (uniformTransverseState r eps first second)
         (periodicLongitudinalPsiDirection longitudinal)
         (c19Bond (periodicC19Geometry L)) = 0
-  fullNativeChiLeakageZero : ∀ (L : ℕ) [NeZero L]
-      (r : ℝ) (first second : PeriodicCubicSite L → ℂ)
-      (chiDirection : PeriodicCubicSite L → C3),
-    AnalyticHasDerivAt
-      (fun eps : ℝ =>
-        potentialFirstVariation r
-          (uniformTransverseState r eps first second)
-          (pureChiDirection chiDirection)
-          (c19Bond (periodicC19Geometry L))) 0 0
+  fullNativeChiLeakageZero : FullNativeChiLeakageZero
   fullNativePeriodicModeInvariant : ∀ (L : ℕ) [NeZero L]
       (momentum : LatticeMomentum) (r : ℝ)
       (mode : PeriodicC19FourierMode L momentum) phase,
@@ -563,35 +903,9 @@ structure CompleteFreeDiracCertificate : Prop where
       periodicModePhaseEmbed mode
         (uniformVacuumNativeGenerator r momentum phase)
   covariantCliffordAndEquation : CovariantFreeDiracCertificate
-  canonicalEquation : ∀ momentum phase,
-    uniformActionToStandardDirac chi0 momentum
-        (uniformVacuumContinuumGenerator chi0 momentum phase) =
-      fun component =>
-        -I * cubicalStandardHamiltonian (chi0 : ℂ)
-          (uniformContinuumPx momentum)
-          (uniformContinuumPy momentum)
-          (uniformContinuumPz momentum)
-          (uniformActionToStandardDirac chi0 momentum phase) component
-  exactNativeCubicalCompressionMinus : ∀ momentum phase,
-    nativeCubicalPhaseEmbedMinus chi0 momentum
-        (uniformVacuumNativeGenerator chi0 momentum phase) =
-      fun corner =>
-        -I * cubicalNativeHamiltonian (chi0 : ℂ)
-          (uniformContinuumPx momentum)
-          (uniformContinuumPy momentum)
-          (uniformContinuumPz momentum)
-          (nativeCubicalPhaseEmbedMinus chi0 momentum phase) corner +
-        nativeCubicalSpatialDefectMinus chi0 momentum phase corner
-  exactNativeCubicalCompressionPlus : ∀ momentum phase,
-    nativeCubicalPhaseEmbedPlus chi0 momentum
-        (uniformVacuumNativeGenerator chi0 momentum phase) =
-      fun corner =>
-        -I * cubicalNativeHamiltonian (chi0 : ℂ)
-          (uniformContinuumPx momentum)
-          (uniformContinuumPy momentum)
-          (uniformContinuumPz momentum)
-          (nativeCubicalPhaseEmbedPlus chi0 momentum phase) corner +
-        nativeCubicalSpatialDefectPlus chi0 momentum phase corner
+  canonicalEquation : CanonicalEquation
+  exactNativeCubicalCompressionMinus : ExactNativeCubicalCompressionMinus
+  exactNativeCubicalCompressionPlus : ExactNativeCubicalCompressionPlus
   losslessCoordinates : ∀ momentum,
     Function.Bijective
       (fun phase : UniformTwoChannelPhase =>
@@ -601,66 +915,10 @@ structure CompleteFreeDiracCertificate : Prop where
     energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
     Function.Bijective
       (canonicalSpectralReadout mass energy px py pz)
-  canonicalSpectralGenerator : ∀ mass energy px py pz,
-    energy ≠ 0 → energy + mass ≠ 0 →
-    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
-    ∀ phase,
-    canonicalSpectralReadout mass energy px py pz
-        (uniformTwoChannelKleinGordonVector (mass : ℂ)
-          (px : ℂ) (py : ℂ) (pz : ℂ) phase) =
-      fun component =>
-        -I * cubicalStandardHamiltonian (mass : ℂ)
-          (px : ℂ) (py : ℂ) (pz : ℂ)
-          (canonicalSpectralReadout mass energy px py pz phase) component
-  canonicalSpectralActionC19 : ∀ (L : ℕ) [NeZero L]
-      (momentum : LatticeMomentum) (mass energy : ℝ),
-    mass ≠ 0 → energy ≠ 0 → energy + mass ≠ 0 →
-    energy ^ 2 = mass ^ 2 +
-      (c19ContinuumSpeed * momentum 0) ^ 2 +
-      (c19ContinuumSpeed * momentum 1) ^ 2 +
-      (c19ContinuumSpeed * momentum 2) ^ 2 →
-    ∀ (mode : PeriodicC19FourierMode L momentum) phase,
-    periodicNativeTransverseTangentGenerator mass
-        (periodicFullNativeTangentEmbed mode phase) =
-      periodicFullNativeTangentEmbed mode
-        (uniformVacuumNativeGenerator mass momentum phase) ∧
-    canonicalSpectralMomentumReadout mass energy momentum
-        (uniformVacuumNativeGenerator mass momentum phase) =
-      fun component =>
-        -I * cubicalStandardHamiltonian (mass : ℂ)
-          (uniformContinuumPx momentum)
-          (uniformContinuumPy momentum)
-          (uniformContinuumPz momentum)
-          (canonicalSpectralMomentumReadout mass energy momentum phase)
-          component +
-        canonicalSpectralMomentumReadout mass energy momentum
-          (uniformNativeSpatialDefectPhase momentum phase) component
-  canonicalSpectralCenteredUpdate : ∀ mass energy dt momentum,
-    energy ≠ 0 → energy + mass ≠ 0 → dt ≠ 0 →
-    energy ^ 2 = mass ^ 2 +
-      (c19ContinuumSpeed * momentum 0) ^ 2 +
-      (c19ContinuumSpeed * momentum 1) ^ 2 +
-      (c19ContinuumSpeed * momentum 2) ^ 2 →
-    ∀ phase,
-    canonicalSpectralMomentumReadout mass energy momentum
-        (uniformCenteredDifferenceQuotient mass dt momentum phase) =
-      fun component =>
-        -I * cubicalStandardHamiltonian (mass : ℂ)
-          (uniformContinuumPx momentum)
-          (uniformContinuumPy momentum)
-          (uniformContinuumPz momentum)
-          (canonicalSpectralMomentumReadout mass energy momentum phase)
-          component +
-        canonicalSpectralMomentumReadout mass energy momentum
-          (uniformCenteredDiracDefect mass dt momentum phase) component
-  canonicalSpectralVerletDefectLimit : ∀ mass energy momentum phase component,
-    Tendsto
-      (fun dt : ℝ =>
-        if dt = 0 then 0 else
-          canonicalSpectralMomentumReadout mass energy momentum
-              (uniformVerletLocalDefect mass dt momentum phase) component /
-            ((dt ^ 2 : ℝ) : ℂ))
-      (nhds 0) (nhds 0)
+  canonicalSpectralGenerator : CanonicalSpectralGenerator
+  canonicalSpectralActionC19 : CanonicalSpectralActionC19
+  canonicalSpectralCenteredUpdate : CanonicalSpectralCenteredUpdate
+  canonicalSpectralVerletDefectLimit : CanonicalSpectralVerletDefectLimit
   massFromNativeVacuum :
     ∀ mass : ℝ, 0 ≤ mass → mass ^ 2 = chi0 ^ 2 → mass = chi0
   spatialErrorBound : ∀ momentum radius,
@@ -668,18 +926,7 @@ structure CompleteFreeDiracCertificate : Prop where
     (∀ axis, |momentum axis| ≤ radius) →
     2 * radius ≤ 1 →
     |c19SpatialRemainder momentum| ≤ 40 * radius ^ 4
-  sameReadoutCenteredUpdate : ∀ (r dt : ℝ), r ≠ 0 → dt ≠ 0 →
-      ∀ momentum phase,
-    uniformActionToStandardDirac r momentum
-        (uniformCenteredDifferenceQuotient r dt momentum phase) =
-      fun component =>
-        -I * cubicalStandardHamiltonian (r : ℂ)
-          (uniformContinuumPx momentum)
-          (uniformContinuumPy momentum)
-          (uniformContinuumPz momentum)
-          (uniformActionToStandardDirac r momentum phase) component +
-        uniformActionToStandardDirac r momentum
-          (uniformCenteredDiracDefect r dt momentum phase) component
+  sameReadoutCenteredUpdate : SameReadoutCenteredUpdate
   centeredTemporalDefectLimit : ∀ momentum phase component,
     Tendsto
       (fun dt : ℝ =>
@@ -692,22 +939,8 @@ structure CompleteFreeDiracCertificate : Prop where
         uniformVerletPrevious chi0 dt momentum phase component -
         (dt ^ 2 * uniformVacuumModalSquare chi0 momentum : ℝ) *
           phase.1 component
-  centeredPhaseStepSecondOrder : ∀ dt momentum phase,
-    uniformVerletPhaseStep chi0 dt momentum phase =
-      (fun component =>
-          (uniformNativeTaylor2 chi0 dt momentum phase).1 component +
-            (uniformVerletLocalDefect chi0 dt momentum phase).1 component,
-        fun component =>
-          (uniformNativeTaylor2 chi0 dt momentum phase).2 component +
-            (uniformVerletLocalDefect chi0 dt momentum phase).2 component)
-  centeredLocalDefectLittleO : ∀ momentum phase component,
-    Tendsto
-      (fun dt : ℝ =>
-        if dt = 0 then 0 else
-          uniformActionToStandardDirac chi0 momentum
-              (uniformVerletLocalDefect chi0 dt momentum phase) component /
-            ((dt ^ 2 : ℝ) : ℂ))
-      (nhds 0) (nhds 0)
+  centeredPhaseStepSecondOrder : CenteredPhaseStepSecondOrder
+  centeredLocalDefectLittleO : CenteredLocalDefectLittleO
   centeredUpdateStableEnergy : ∀ r dt momentum phase,
     uniformVerletModifiedEnergy r dt momentum
         (uniformVerletPhaseStep r dt momentum phase) =
@@ -730,66 +963,11 @@ structure CompleteFreeDiracCertificate : Prop where
           (uniformVerletCharacteristicRoot r dt momentum ^ (n + 1) *
             amplitude) -
         uniformVerletCharacteristicRoot r dt momentum ^ n * amplitude
-  sameReadoutNativeContinuity : ∀ momentum phase,
-    cubicalCell4DensityDerivative
-        (uniformActionToStandardDirac chi0 momentum phase)
-        (uniformActionToStandardDirac chi0 momentum
-          (uniformVacuumContinuumGenerator chi0 momentum phase)) +
-      cubicalCurrentDivergence
-        (uniformActionToStandardDirac chi0 momentum phase)
-        (uniformPlaneWaveSpatialDerivative momentum
-          (uniformActionToStandardDirac chi0 momentum phase)) = 0
-  positionSpaceEquation : ∀ (Mode : Type) [Fintype Mode]
-      (momentum : Mode → LatticeMomentum)
-      (phase : Mode → UniformTwoChannelPhase)
-      (site : InfiniteCubicSite),
-    finiteDiracTimeDerivative chi0 momentum phase site =
-      cubicalDiracTimeDerivative chi0
-        (finiteDiracField chi0 momentum phase site)
-        (fun axis =>
-          finiteDiracSpatialDerivative axis chi0 momentum phase site)
-  covariantPositionSpaceEquation : ∀ (Mode : Type) [Fintype Mode]
-      (momentum : Mode → LatticeMomentum)
-      (phase : Mode → UniformTwoChannelPhase)
-      (site : InfiniteCubicSite),
-    cubicalCovariantDiracResidual chi0
-        (finiteDiracField chi0 momentum phase site)
-        (finiteDiracTimeDerivative chi0 momentum phase site)
-        (fun axis =>
-          finiteDiracSpatialDerivative axis chi0 momentum phase site) =
-      fun _ => 0
-  exactC19PositionSpaceEquation : ∀ (Mode : Type) [Fintype Mode]
-      (momentum : Mode → LatticeMomentum)
-      (phase : Mode → UniformTwoChannelPhase)
-      (site : InfiniteCubicSite),
-    finiteNativeDiracTimeDerivative chi0 momentum phase site =
-      fun component =>
-        cubicalDiracTimeDerivative chi0
-          (finiteDiracField chi0 momentum phase site)
-          (fun axis =>
-            finiteDiracSpatialDerivative axis chi0 momentum phase site)
-          component +
-        finiteMappedC19Remainder chi0 momentum phase site component
-  canonicalSpectralPositionSpaceEquation : ∀ (Mode : Type) [Fintype Mode]
-      (mass : ℝ) (energy : Mode → ℝ)
-      (momentum : Mode → LatticeMomentum)
-      (phase : Mode → UniformTwoChannelPhase),
-    (∀ mode, energy mode ≠ 0) →
-    (∀ mode, energy mode + mass ≠ 0) →
-    (∀ mode, (energy mode) ^ 2 = mass ^ 2 +
-      (c19ContinuumSpeed * momentum mode 0) ^ 2 +
-      (c19ContinuumSpeed * momentum mode 1) ^ 2 +
-      (c19ContinuumSpeed * momentum mode 2) ^ 2) →
-    ∀ site,
-    finiteSpectralNativeTimeDerivative mass energy momentum phase site =
-      fun component =>
-        cubicalDiracTimeDerivative mass
-          (finiteSpectralDiracField mass energy momentum phase site)
-          (fun axis =>
-            finiteSpectralDiracSpatialDerivative axis mass energy
-              momentum phase site) component +
-        finiteSpectralMappedC19Remainder mass energy momentum phase site
-          component
+  sameReadoutNativeContinuity : SameReadoutNativeContinuity
+  positionSpaceEquation : PositionSpaceEquation
+  covariantPositionSpaceEquation : CovariantPositionSpaceEquation
+  exactC19PositionSpaceEquation : ExactC19PositionSpaceEquation
+  canonicalSpectralPositionSpaceEquation : CanonicalSpectralPositionSpaceEquation
   nativeU1Continuity : ∀ (Site : Type) [Fintype Site]
       (massSq : ℝ) (geometry : C19Lattice Site)
       (position velocity : Site → ℂ) (site : Site),
@@ -806,16 +984,7 @@ structure CompleteFreeDiracCertificate : Prop where
   positiveRestCurrentZero : ∀ axis r, r ≠ 0 → ∀ position,
     uniformPhaseSpaceCurrent axis r (fun _ => 0)
       (uniformRestPositivePhase r position) = 0
-  positiveFrequencyActionPreimage : ∀ (mass energy px py pz : ℝ),
-    mass ≠ 0 → energy + mass ≠ 0 →
-    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
-    ∀ q,
-    ∃ phase : UniformTwoChannelPhase,
-      cubicalPhaseReadout (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) phase =
-          normalizedPositiveFrequencyEmbedding mass energy px py pz q ∧
-        uniformTwoChannelKleinGordonVector
-            (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) phase =
-          uniformTwoChannelScale (-I * (energy : ℂ)) phase
+  positiveFrequencyActionPreimage : PositiveFrequencyActionPreimage
   positiveFrequencyNativeDensityBridge : ∀ mass energy px py pz,
     0 < energy + mass →
     energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
@@ -824,34 +993,8 @@ structure CompleteFreeDiracCertificate : Prop where
           (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
         -uniformNativePhaseDensity q
           (fun component => -I * (energy : ℂ) * q component)
-  positiveFrequencyNativeCurrentBridge : ∀ mass energy px py pz,
-    0 < energy + mass →
-    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
-    ∀ q axis,
-      cubicalDiracCurrent axis
-          (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
-        c19ContinuumSpeed *
-          (fun axis : Fin 3 =>
-            if axis = 0 then px else if axis = 1 then py else pz) axis *
-          uniformCell2Density q
-  canonicalSpectralPositiveSameState : ∀ mass energy px py pz,
-    energy ≠ 0 → 0 < energy + mass →
-    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
-    ∀ q,
-    let nativePhase :=
-      nativePhaseOfFrequencyAmplitudes energy q (fun _ => 0)
-    canonicalSpectralReadout mass energy px py pz nativePhase =
-        normalizedPositiveFrequencyEmbedding mass energy px py pz q ∧
-      cubicalCell4Density
-          (canonicalSpectralReadout mass energy px py pz nativePhase) =
-        -uniformNativePhaseDensity nativePhase.1 nativePhase.2 ∧
-      ∀ axis,
-        cubicalDiracCurrent axis
-            (canonicalSpectralReadout mass energy px py pz nativePhase) =
-          c19ContinuumSpeed *
-            (fun axis : Fin 3 =>
-              if axis = 0 then px else if axis = 1 then py else pz) axis *
-            uniformCell2Density q
+  positiveFrequencyNativeCurrentBridge : PositiveFrequencyNativeCurrentBridge
+  canonicalSpectralPositiveSameState : CanonicalSpectralPositiveSameState
   finiteC19CurrentHasExplicitRemainder : ∀ momentum axis q,
     finiteC19PositiveAxisFlux momentum axis q =
       12 * momentum axis * uniformCell2Density q +
@@ -868,38 +1011,8 @@ structure CompleteFreeDiracCertificate : Prop where
         finiteC19CurrentRemainder
           (fun coordinate => scale * momentum coordinate) axis q)
       (nhds 0) (nhds 0)
-  nativeC19FluxIsDiracCurrent : ∀ (mass energy : ℝ)
-      (momentum : LatticeMomentum),
-    0 < energy + mass →
-    energy ^ 2 = mass ^ 2 +
-      (c19ContinuumSpeed * momentum 0) ^ 2 +
-      (c19ContinuumSpeed * momentum 1) ^ 2 +
-      (c19ContinuumSpeed * momentum 2) ^ 2 →
-    ∀ axis q,
-    uniformNativePositiveAxisFlux momentum axis q =
-      cubicalDiracCurrent axis
-        (normalizedPositiveFrequencyEmbedding mass energy
-          (c19ContinuumSpeed * momentum 0)
-          (c19ContinuumSpeed * momentum 1)
-          (c19ContinuumSpeed * momentum 2) q) +
-        finiteC19CurrentRemainder momentum axis q
-  canonicalSpectralC19Flux : ∀ (mass energy : ℝ)
-      (momentum : LatticeMomentum),
-    energy ≠ 0 → 0 < energy + mass →
-    energy ^ 2 = mass ^ 2 +
-      (c19ContinuumSpeed * momentum 0) ^ 2 +
-      (c19ContinuumSpeed * momentum 1) ^ 2 +
-      (c19ContinuumSpeed * momentum 2) ^ 2 →
-    ∀ axis q,
-    let nativePhase :=
-      nativePhaseOfFrequencyAmplitudes energy q (fun _ => 0)
-    uniformNativePositiveAxisFlux momentum axis q =
-      cubicalDiracCurrent axis
-        (canonicalSpectralReadout mass energy
-          (c19ContinuumSpeed * momentum 0)
-          (c19ContinuumSpeed * momentum 1)
-          (c19ContinuumSpeed * momentum 2) nativePhase) +
-        finiteC19CurrentRemainder momentum axis q
+  nativeC19FluxIsDiracCurrent : NativeC19FluxIsDiracCurrent
+  canonicalSpectralC19Flux : CanonicalSpectralC19Flux
   arbitraryNoetherIdentificationRejected :
     uniformNativePhaseDensity uniformNoetherMismatchPhase.1
         uniformNoetherMismatchPhase.2 = 0 ∧
@@ -909,35 +1022,8 @@ structure CompleteFreeDiracCertificate : Prop where
     cubicalCell4Density packetScopeDiracAtOrigin ≠
       -uniformNativePhaseDensity packetScopeNativeAtOrigin.1
         packetScopeNativeAtOrigin.2
-  positivePacketIntegratedChargeBridge : ∀ (L : ℕ) [NeZero L]
-      (mass : ℝ)
-      (energy : PeriodicCubicMomentum L → ℝ)
-      (amplitude : PeriodicCubicMomentum L → UniformCell2),
-    (∀ mode, energy mode ≠ 0) →
-    (∀ mode, 0 < energy mode + mass) →
-    (∀ mode, (energy mode) ^ 2 = mass ^ 2 +
-      (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0) ^ 2 +
-      (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1) ^ 2 +
-      (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2) ^ 2) →
-    periodicAveragedDiracDensity
-        (periodicPositiveSpectralPacket L mass energy amplitude) =
-      periodicAveragedNativePositiveCharge L energy amplitude
-  positivePacketIntegratedCurrentBridge : ∀ (L : ℕ) [NeZero L]
-      (mass : ℝ)
-      (energy : PeriodicCubicMomentum L → ℝ)
-      (amplitude : PeriodicCubicMomentum L → UniformCell2),
-    (∀ mode, energy mode ≠ 0) →
-    (∀ mode, 0 < energy mode + mass) →
-    (∀ mode, (energy mode) ^ 2 = mass ^ 2 +
-      (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0) ^ 2 +
-      (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1) ^ 2 +
-      (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2) ^ 2) →
-    ∀ axis,
-    periodicAveragedNativePositiveAxisFlux L axis amplitude =
-      periodicAveragedDiracCurrent axis
-          (periodicPositiveSpectralPacket L mass energy amplitude) +
-        ∑ mode, finiteC19CurrentRemainder
-          (periodicQuantizedMomentum L mode) axis (amplitude mode)
+  positivePacketIntegratedChargeBridge : PositivePacketIntegratedChargeBridge
+  positivePacketIntegratedCurrentBridge : PositivePacketIntegratedCurrentBridge
 
 theorem complete_first_principles_free_dirac :
     CompleteFreeDiracCertificate where

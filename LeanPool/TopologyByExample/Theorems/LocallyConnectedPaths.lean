@@ -73,7 +73,7 @@ theorem smallLink_chain_within {U : Set X} (hU : IsOpen U) (hUc : IsPreconnected
   have h := smallLink_chain hε (⟨x, hx⟩ : U) ⟨y, hy⟩
   refine Relation.ReflTransGen.lift (fun z : U ↦ (z : X)) (fun a b hab ↦ ?_) _ _ h
   obtain ⟨V, hVo, hVc, ha, hb, hV⟩ := hab
-  refine ⟨Subtype.val '' V, ?_, hU.isOpenMap_subtype_val V hVo,
+  refine ⟨Subtype.val '' V, ?_, hU.isOpenMap_subtypeVal V hVo,
     hVc.image _ continuous_subtypeVal.continuousOn, mem_image_of_mem _ ha,
     mem_image_of_mem _ hb, ?_⟩
   · rintro z ⟨w, _, rfl⟩

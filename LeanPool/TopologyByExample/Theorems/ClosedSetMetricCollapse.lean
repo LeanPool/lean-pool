@@ -226,7 +226,7 @@ theorem preconnectedSpace_of_transversal (hSc : IsClosed S) (hS : S.Nonempty)
     apply Set.eq_univ_of_forall
     intro x
     by_contra hx
-    exact hit Uᶜ hU.compl ⟨x, hx⟩ (hit U hU (Set.ne_empty_iff_nonempty.mpr he))
+    exact hit Uᶜ hU.compl ⟨x, hx⟩ (hit U hU (Set.ne_empty_iff_nonempty.mp he))
 
 /-- A clopen transversal in a totally disconnected space becomes a dispersion point. -/
 theorem hasDispersionPoint_of_transversal [TotallyDisconnectedSpace X]

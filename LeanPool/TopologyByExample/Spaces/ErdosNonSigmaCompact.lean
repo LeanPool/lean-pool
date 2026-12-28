@@ -47,7 +47,7 @@ theorem interior_eq_empty_of_isCompact {K : Set CompleteErdos} (hK : IsCompact K
     interior K = ∅ := by
   by_contra hne
   obtain ⟨x, hx, hxK⟩ := dense_finiteStages.exists_mem_open isOpen_interior
-    (Set.ne_empty_iff_nonempty.mpr hne)
+    (Set.ne_empty_iff_nonempty.mp hne)
   obtain ⟨N, hN⟩ := mem_iUnion.mp hx
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp (isOpen_interior.mem_nhds hxK)
   obtain ⟨k, hk⟩ : ∃ k : ℕ, 1 / ((k : ℝ) + 1) < ε :=
