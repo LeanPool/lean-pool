@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Basic.Finite.Defs
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.SetLike
 
 /-!
