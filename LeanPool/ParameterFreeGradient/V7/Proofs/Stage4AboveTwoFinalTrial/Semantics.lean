@@ -146,6 +146,7 @@ theorem eval_dual_shape (p eps M D : ℝ) (x0 : Point d)
         rw [hqNext]
         rfl
       rw [hobs]
+      dsimp only
       by_cases hsmall : lpNorm (conjugateExponent p)
           (phaseTwoObs p eps M D x0 oracle (k + 1)).gradient ≤ eps
       · rw [ite_eq_left hsmall]
@@ -175,7 +176,7 @@ theorem eval_dual_shape (p eps M D : ℝ) (x0 : Point d)
                 (fun i => coeffB p eta nd (nd - i) (nd - 1 - k)) GNext =
               dualR p eta nd oracle₂ (k + 1) := by
             rw [dualR_succ]
-            congr 1
+            apply congrArg (fun z => dualR p eta nd oracle₂ k - z)
             ext j
             simp only [weightedSum]
             apply Finset.sum_congr rfl
@@ -256,6 +257,7 @@ theorem eval_phaseOne_shape (p eps M D : ℝ) (x0 : Point d)
           (x0 + D • (phaseOneState p eps M D x0 oracle (k + 1)).x)
         rw [phaseOneState_succ]
       rw [hobs]
+      dsimp only
       by_cases hsmall : lpNorm (conjugateExponent p)
           (phaseOneObs p eps M D x0 oracle (k + 1)).gradient ≤ eps
       · rw [ite_eq_left hsmall]
