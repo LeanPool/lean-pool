@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The four-tick Mandelstam–Tamm limit on a periodic lattice
+  description: The centered linearization of a reciprocal two-field cubic-lattice
+    update induces a finite Fourier phase generator. Parseval identifies its overlap
+    with the native spatial matter overlap. Under strict stability of the whole free
+    transverse band, no normalized packet reaches zero overlap in fewer than four
+    ticks. An explicit spectral-edge pair reaches the limit at four ticks for an analytically
+    selected stable step. The formalization also proves the full angle inequality
+    and a fixed-step two-mode resonance law.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81Q05
+  - 39A14
+sources:
+- title: LeanQuantumSpeedLimitDerivation
+  id: https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/b1d48f215dc5f649bb2c41dc993bbb6c33948c09
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: gpartin/LeanQuantumSpeedLimitDerivation
+  id: https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/b1d48f215dc5f649bb2c41dc993bbb6c33948c09
+  relationship: adapts
+  note: 'Source revision recorded on import: b1d48f215dc5f649bb2c41dc993bbb6c33948c09.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19SpeedLimit.no_native_orthogonality_before_four
+  - declaration: C19SpeedLimit.four_tick_native_witness
+  - declaration: C19SpeedLimit.native_packet_angle
+  - declaration: C19SpeedLimit.fixed_tick_pair_zero_iff
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
