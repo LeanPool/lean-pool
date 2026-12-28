@@ -20,6 +20,9 @@ summary: >-
   end slopes and the same strict curvature sign throughout the interval. On the branch 0 < y < c,
   the rectangular elastica dx = y² dy/√(c⁴ − y⁴) gives E_(−2) = 4(b − a)/c², the least value for
   its end slopes. The extremum comparisons prescribe end slopes and leave the end heights free.
+  For a positive-curvature cycloid graph on [0, 1], there are uniformly nearby
+  graphs agreeing at abscissae 0, 1/3, 2/3 and 1 with strictly lower
+  radius-power energy at exponent one.
 branch: calculus of variations
 entry_module: LeanPool.CurvaturePower
 authors:

@@ -11,6 +11,7 @@ public import LeanPool.CurvaturePower.Curve
 public import LeanPool.CurvaturePower.Elastica
 public import LeanPool.CurvaturePower.Existence
 public import LeanPool.CurvaturePower.Extremals
+public import LeanPool.CurvaturePower.FourPointCycloid
 public import LeanPool.CurvaturePower.LocalMaximum
 public import LeanPool.CurvaturePower.Submission
 public import LeanPool.CurvaturePower.Unbounded

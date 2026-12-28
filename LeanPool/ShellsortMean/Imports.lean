@@ -15,6 +15,7 @@ public import LeanPool.ShellsortMean.Actual214Window
 public import LeanPool.ShellsortMean.ActualCostComposition
 public import LeanPool.ShellsortMean.BernoulliCounts
 public import LeanPool.ShellsortMean.BernoulliMixture
+public import LeanPool.ShellsortMean.CatalogueSchedules
 public import LeanPool.ShellsortMean.ChainBitCounts
 public import LeanPool.ShellsortMean.ChainCoordinates
 public import LeanPool.ShellsortMean.ChainInversionBound
@@ -82,12 +83,14 @@ public import LeanPool.ShellsortMean.PhysicalKeyOptimum
 public import LeanPool.ShellsortMean.PhysicalKeyRelabel
 public import LeanPool.ShellsortMean.PredeterminedOptimum
 public import LeanPool.ShellsortMean.PrefixMean
+public import LeanPool.ShellsortMean.PrescribedInputLaw
 public import LeanPool.ShellsortMean.ProductTransport
 public import LeanPool.ShellsortMean.ProductVariance
 public import LeanPool.ShellsortMean.ProductWeights
 public import LeanPool.ShellsortMean.RankBandCost
 public import LeanPool.ShellsortMean.Residual
 public import LeanPool.ShellsortMean.ResidueCount
+public import LeanPool.ShellsortMean.ResidueQuotientLower
 public import LeanPool.ShellsortMean.RoughGapDenominatorAverage
 public import LeanPool.ShellsortMean.RoughGapEndpoint
 public import LeanPool.ShellsortMean.RoughGapEndpointFrequency
