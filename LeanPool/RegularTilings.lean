@@ -10,7 +10,7 @@ public import LeanPool.RegularTilings.Tiling
 public import LeanPool.RegularTilings.Trichotomy
 
 /-!
-# Regular tilings `{p, q}` and their Coxeter groups
+# Regular tilings and their Coxeter groups
 
 Source: doi:10.1007/978-3-662-21943-0
 Authors: Michel Hua
@@ -21,14 +21,10 @@ Main declarations: `LeanPool.RegularTilings.exists_tiling`,
   `LeanPool.RegularTilings.MirrorSystem.IsTame.stabiliser_cases`,
   `LeanPool.RegularTilings.MirrorSystem.IsTame.free_iff`,
   `LeanPool.RegularTilings.isSpherical_of_normals`,
-  `LeanPool.RegularTilings.isEuclidean_of_normals`,
-  `LeanPool.RegularTilings.finite_iff`,
-  `LeanPool.RegularTilings.natCard_mul_eq`,
-  `LeanPool.RegularTilings.infinite_and_isSolvable_iff`,
-  `LeanPool.RegularTilings.exists_freeGroup_two_iff`,
-  `LeanPool.RegularTilings.isSpherical_iff`,
-  `LeanPool.RegularTilings.isEuclidean_iff`,
-  `LeanPool.RegularTilings.evenHom_injective_and_range`
+  `LeanPool.RegularTilings.isEuclidean_of_normals`, `LeanPool.RegularTilings.finite_iff`,
+  `LeanPool.RegularTilings.natCard_mul_eq`, `LeanPool.RegularTilings.infinite_and_isSolvable_iff`,
+  `LeanPool.RegularTilings.exists_freeGroup_two_iff`, `LeanPool.RegularTilings.isSpherical_iff`,
+  `LeanPool.RegularTilings.isEuclidean_iff`, `LeanPool.RegularTilings.evenHom_injective_and_range`
 Tags: coxeter-groups, tilings, reflection-groups, hyperbolic-geometry
 MSC: 20F55, 51F15, 52C20
 -/
