@@ -9,6 +9,7 @@ public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.BesselGeneratingFun
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.ContDiffIsMeagreImage
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.DetPascalMatrix
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.EulerCosineProduct
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.EulerPartitionCounts
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.EulerSoundEquation
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.FugledeKadisonDetCommutative
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.GramCorrection
@@ -174,4 +175,25 @@ public theorem problem_firstRoot_mem_Ioo :
 
 public theorem problem_tendsto_firstRoot :
     Filter.Tendsto EulerSound.firstRoot Filter.atTop (nhds 1) :=
+  sorry
+
+public theorem problem_card_filter_card_parts_eq_and_nodup :
+    ∀ (n m : ℕ),
+      Finset.card {p : n.Partition | Multiset.card p.parts = m ∧ p.parts.Nodup} =
+        if m * (m + 1) / 2 ≤ n then
+          Finset.card (Nat.Partition.restricted (n - m * (m + 1) / 2) (· ≤ m))
+        else 0 :=
+  sorry
+
+public theorem problem_card_binaryPartitions_two_mul_add_two :
+    ∀ (n : ℕ),
+      Finset.card (Nat.Partition.binaryPartitions (2 * n + 2)) =
+        Finset.card (Nat.Partition.binaryPartitions (2 * n + 1)) +
+          Finset.card (Nat.Partition.binaryPartitions (n + 1)) :=
+  sorry
+
+public theorem problem_prod_range_one_sub_pow_two_pow.{u_1} :
+    ∀ {R : Type u_1} [CommRing R] (K : ℕ) (x : R),
+      ∏ k ∈ Finset.range K, (1 - x ^ 2 ^ k) =
+        ∑ m ∈ Finset.range (2 ^ K), (-1) ^ (Nat.digits 2 m).sum * x ^ m :=
   sorry
