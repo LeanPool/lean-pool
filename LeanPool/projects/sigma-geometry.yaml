@@ -25,7 +25,6 @@ entry_module: LeanPool.SigmaGeometry
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: Original SigmaGeometry Lean development
