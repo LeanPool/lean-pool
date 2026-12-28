@@ -1,0 +1,13 @@
+/-
+Copyright (c) 2026 Lean Pool contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Lean Pool contributors
+-/
+module
+
+-- Generated project imports; run `lake exe mk_all`.
+public import LeanPool.ModK
+public import LeanPool.ModK.Extras
+public import LeanPool.ModK.Lists
+public import LeanPool.ModK.Main
+public import LeanPool.ModK.Sharp
