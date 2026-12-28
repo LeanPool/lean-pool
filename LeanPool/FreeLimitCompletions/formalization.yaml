@@ -31,8 +31,7 @@ sources:
     given by sketches.
 - title: A. Joyal, Free bicomplete categories, C. R. Math. Rep. Acad. Sci. Canada 17 (1995), 219-224
   relationship: background
-  note: The free completion under all small limits and colimits. The proof given here is a different
-    one.
+  note: The free completion under all small limits and colimits.
 - title: P. Gabriel, F. Ulmer, Lokal präsentierbare Kategorien, Lecture Notes in Mathematics 221, Springer
     (1971)
   id: https://doi.org/10.1007/BFb0059396
