@@ -238,8 +238,9 @@ theorem gap_eq_zero_iff_of_far (S0 x y : Rat)
 
 /-! ## Reflected secant slope -/
 
-/-- Secant slope of a reflected pair is the constant
-`-361 / 2`, independent of `y` and `S0`: the sextic well
+/-- Secant slope of a reflected pair of distinct densities
+is the constant `-361 / 2`, independent of `y` and `S0`
+(at `y = 361` the reflected points coincide): the sextic well
 is even about `361`, so only the compensating quadratic
 contributes. Stated multiplied out to avoid division. -/
 theorem reflected_secant_slope (S0 y : Rat) :
@@ -248,8 +249,10 @@ theorem reflected_secant_slope (S0 y : Rat) :
   unfold compF LeanPool.DensityGradient.compF
   grind
 
-/-- The tangent slope equals the reflected secant slope
-exactly at the threshold, or at the reference density:
+/-- The tangent slope equals the constant `-361 / 2`, the
+reflected secant slope for distinct densities, exactly
+at threshold equality, or at `y = 361` where the
+reflected points coincide:
 `compFp y = -361 / 2` iff `y = 361` or
 `3 * (y - 361)^4 = 19^8`. Equivalently the tangent line at
 `y` passes through the reflected point exactly then. This

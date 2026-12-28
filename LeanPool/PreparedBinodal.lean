@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -16,7 +16,7 @@ public import LeanPool.PreparedBinodal.Threshold
 # Prepared binodal: supporting line exactly outside threshold, metastable bands
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/665f99c6bdd97c1723ae8caac9dca30e88fa3fab/LeanPool/PreparedBinodal
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.PreparedBinodal.sextic_quotient_factorization`,
   `LeanPool.PreparedBinodal.tangent_gap_profile_exact`,
