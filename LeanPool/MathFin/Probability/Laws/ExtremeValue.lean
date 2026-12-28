@@ -203,7 +203,7 @@ theorem gevCDF_max_stable (ξ x : ℝ) {n : ℕ} (hn : n ≠ 0) :
   by_cases hξ : ξ = 0
   · subst hξ
     rw [gevNormLoc, ite_eq_left rfl, gevNormScale, rpow_zero, one_mul, gevCDF_zero, gevCDF_zero,
-      ← exp_nat_mul, neg_add, exp_add, exp_neg (log n), exp_log hnpos]
+      ← exp_natCast_mul, neg_add, exp_add, exp_neg (log n), exp_log hnpos]
     congr 1
     field_simp
   · have hc : 0 < gevNormScale ξ n := gevNormScale_pos ξ n
@@ -211,7 +211,7 @@ theorem gevCDF_max_stable (ξ x : ℝ) {n : ℕ} (hn : n ≠ 0) :
     have hkey := one_add_mul_gevNorm hξ n x
     by_cases hx : 0 < 1 + ξ * x
     · have hpos : 0 < 1 + ξ * (gevNormScale ξ n * x + gevNormLoc ξ n) := hkey ▸ mul_pos hc hx
-      rw [gevCDF_of_pos hξ hpos, gevCDF_of_pos hξ hx, hkey, ← exp_nat_mul,
+      rw [gevCDF_of_pos hξ hpos, gevCDF_of_pos hξ hx, hkey, ← exp_natCast_mul,
         mul_rpow hc.le hx.le, hcn, ← rpow_mul hnpos.le, show ξ * (-1 / ξ) = -1 by field_simp,
         rpow_neg_one]
       congr 1

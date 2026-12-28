@@ -62,7 +62,8 @@ conditional expectations see the process only up to null sets. -/
 theorem _root_.MeasureTheory.Martingale.congr_ae {ι : Type*} [Preorder ι] {𝓕 : Filtration ι m0}
     {f g : ι → Ω → E} (hf : Martingale f 𝓕 μ) (hg : StronglyAdapted 𝓕 g)
     (hfg : ∀ i, f i =ᵐ[μ] g i) : Martingale g 𝓕 μ :=
-  ⟨hg, fun i j hij ↦ (condExp_congr_ae (hfg j)).symm.trans ((hf.condExp_ae_eq i j hij).trans (hfg i))⟩
+  ⟨hg, fun {i j} hij ↦
+    (condExp_congr_ae (hfg j)).symm.trans ((hf.condExp_ae_eq hij).trans (hfg i))⟩
 
 section LinearOrder
 
@@ -81,8 +82,7 @@ theorem martingale_min_iff [IsFiniteMeasure μ] :
       simpa only [min_eq_left ht, min_eq_left (hst.trans ht)] using
         (h.condExp_ae_eq hst).symm⟩, fun ⟨hadapt, hint, hmart⟩ ↦
     ⟨fun s ↦ (hadapt _ (min_le_right _ _)).mono (𝓕.mono (min_le_left _ _)),
-      fun i j hij ↦ ?_⟩⟩
-  change μ[S (min j T) | 𝓕 i] =ᵐ[μ] S (min i T)
+      fun {i j} hij ↦ ?_⟩⟩
   rcases le_or_gt j T with hj | hj
   · simpa only [min_eq_left hj, min_eq_left (hij.trans hj)] using (hmart hij hj).symm
   rw [min_eq_right hj.le]
@@ -96,7 +96,8 @@ theorem martingale_min_iff [IsFiniteMeasure μ] :
 theorem martingale_min_of_martingale [IsFiniteMeasure μ] (hS : Martingale S 𝓕 μ) (T : ι) :
     Martingale (fun t ↦ S (min t T)) 𝓕 μ :=
   martingale_min_iff.mpr
-    ⟨fun t _ ↦ hS.stronglyAdapted t, fun t _ ↦ hS.integrable t, fun _ _ hst _ ↦ (hS.condExp_ae_eq hst).symm⟩
+    ⟨fun t _ ↦ hS.stronglyAdapted t, fun t _ ↦ hS.integrable t,
+      fun _ _ hst _ ↦ (hS.condExp_ae_eq hst).symm⟩
 
 /-- **A frozen martingale depends on the measure only up to the horizon.** If `t ↦ S (min t T)` is
 a `μ`-martingale and `ν` agrees with `μ` on `𝓕 T`, it is a `ν`-martingale: before the horizon

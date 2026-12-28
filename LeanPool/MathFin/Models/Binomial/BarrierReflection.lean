@@ -111,7 +111,8 @@ noncomputable def hitAtEquiv (a : ℤ) (ha : 0 < a) :
     {ω : Fin n → Bool // HitsLevel a ω ∧ walkPos ω n = a} ≃
     {ω : Fin n → Bool // walkPos ω n = a} where
   toFun ω := ⟨ω.val, ω.property.2⟩
-  invFun ω := ⟨ω.val, HitsLevel_of_walkPos_endpoint_ge ω.val a (le_of_lt ha) ω.property.ge, ω.property⟩
+  invFun ω :=
+    ⟨ω.val, HitsLevel_of_walkPos_endpoint_ge ω.val a (le_of_lt ha) ω.property.ge, ω.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 

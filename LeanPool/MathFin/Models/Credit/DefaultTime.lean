@@ -209,8 +209,7 @@ theorem hitTime_defaultIndicator (τ : Ω → ℝ) (ω : Ω) :
     exact ⟨fun h ↦ h.2, fun h ↦ ⟨zero_le, h⟩⟩
   have hex : ∃ j : ℝ≥0, 0 ≤ j ∧ scenarioAt (defaultIndicator τ) ω () j ∈ Set.Ici (1 : ℝ) :=
     ⟨(τ ω).toNNReal, zero_le, (defaultIndicator_mem_Ici τ ω _).2 (Real.le_coe_toNNReal _)⟩
-  rw [Scenario.hitTime, MeasureTheory.hittingAfter_def]
-  beta_reduce
+  rw [Scenario.hitTime, Function.hittingAfter_def]
   simp only [hex, ↓reduceIte]
   rw [hset, csInf_Ici]
 

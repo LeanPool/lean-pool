@@ -418,7 +418,8 @@ theorem hasIndepIncrements_of_expMartingale (h : IsExpQMartingale Q 𝓕 Y T) :
   refine HasIndepIncrements.of_nat fun τ hτ _ ↦ iIndepFun_iff_finset.2 fun S ↦ ?_
   obtain ⟨N, hN⟩ := S.exists_nat_subset_range
   exact (increments_iIndepFun_of_expMartingale h (t := fun k ↦ (τ k : ℝ≥0))
-      (fun i j hij ↦ Subtype.coe_le_coe.mpr (hτ hij)) (fun k ↦ Set.mem_Iic.mp (τ k).property) N).precomp
+      (fun i j hij ↦ Subtype.coe_le_coe.mpr (hτ hij))
+      (fun k ↦ Set.mem_Iic.mp (τ k).property) N).precomp
     (g := fun k : S ↦ (⟨k, Finset.mem_range.mp (hN k.property)⟩ : Fin N))
     fun a b hab ↦ Subtype.ext (congrArg Fin.val hab)
 
