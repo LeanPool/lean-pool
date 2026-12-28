@@ -3,11 +3,12 @@ title: The main theorem of polytopes and Euler's relation
 summary: Formalizes the Minkowski–Weyl theorem — the equivalence between V-polytopes
   (convex hulls of finite point sets) and bounded H-polytopes (finite intersections
   of half-spaces) in a finite-dimensional real vector space.
-  From it derives Euler's relation for the convex hull of a nonempty finite set of points, that
-  the alternating sum of the numbers of faces of each dimension, the polytope itself included,
-  is 1. In dimension three this is Euler's formula V + F = E + 2. The relation is proved for
-  bounded intersections of half-spaces by parallel hyperplane sections and induction on the
-  dimension. Faces are the nonempty convex extreme subsets.
+  The Euler development proves an alternating-dimension identity for finite relatively open
+  convex partitions of nonempty compact convex sets by parallel sections and induction on
+  dimension. It identifies the faces of a bounded intersection of half-spaces with the cells
+  determined by the active constraints. The resulting face count transfers to finite convex
+  hulls and gives V + F = E + 2 for full-dimensional three-polytopes. The pooled KalaiD5
+  development already proves equivalent Euler identities by counting faces by rank.
 branch: convex geometry
 entry_module: LeanPool.Polytopes
 authors:

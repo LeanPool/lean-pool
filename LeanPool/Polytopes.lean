@@ -40,12 +40,15 @@ theorem): in a finite-dimensional real vector space, a set is a `Vpolytope`
 - `EulerRelation.sum_neg_one_pow_mul_faceCount_convexHull`: Euler's relation. For the convex hull
   of a nonempty finite set, the alternating sum of the numbers of faces of each dimension, the
   polytope itself included, is `1`.
-- `EulerRelation.ncard_extremePoints_add_faceCount_two`: Euler's formula `V + F = E + 2` in
-  dimension three.
+- `EulerRelation.ncard_extremePoints_add_faceCount_two`: Euler's formula `V + F = E + 2` for a
+  hull with nonempty interior in dimension three.
 
-Euler's relation is proved for bounded intersections of half-spaces, by parallel hyperplane
-sections and induction on the dimension, and the main theorem transfers it to convex hulls. It is
-adapted from Michel Hua's EulerArchivesProofs, module `E230Convex`.
+The proof uses the alternating-dimension identity for finite relatively open convex partitions
+of nonempty compact convex sets. Faces of a bounded half-space intersection correspond to cells
+determined by the active constraints, and Minkowski–Weyl transfers the resulting count to convex
+hulls. The proof is adapted from Michel Hua's EulerArchivesProofs, module `E230Convex`.
+The pooled KalaiD5 development independently proves the convex-hull and three-dimensional
+identities by counting faces by rank.
 
 ## References
 
