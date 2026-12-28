@@ -1,15 +1,16 @@
 slug: stacks-dense-subsite
-title: Restriction of stacks to a dense subsite
+title: Stacks over a dense subsite
 summary: Let C be a dense subsite of a site S, with a fully faithful functor from C to S. It is
-  proved that the restriction to C of a stack over S is a stack, and that the restriction is an
-  equivalence from the category of the cartesian functors over S from a fibred category to a stack,
-  to the category of the cartesian functors over C between the restrictions. This is the analogue,
-  for the morphisms of stacks, of the comparison lemma for sheaves. A stack is here a fibred
-  category in which the cartesian sections over the covering sieves, and the arrows between them,
-  can be glued; it is proved that a pseudofunctor is a stack in the sense of Mathlib if and only if
-  its Grothendieck construction is a stack in this sense. The steps of the proof include the gluing
-  along every full diagram of objects over a base which covers, instead of a covering sieve. These
-  results are classical.
+  proved that the restriction gives an equivalence between the stacks over S and the stacks over C.
+  The restriction of a stack is a stack; the restriction is an equivalence from the category of the
+  cartesian functors over S from a fibred category to a stack, to the category of the cartesian
+  functors over C between the restrictions; and every stack over C is equivalent to the restriction
+  of a stack over S, whose objects over E are the cartesian functors from the category of the
+  objects of C over E. This is the analogue for stacks of the comparison lemma for sheaves. A stack
+  is here a fibred category in which the cartesian sections over the covering sieves, and the
+  arrows between them, can be glued; it is proved that a pseudofunctor is a stack in the sense of
+  Mathlib if and only if its Grothendieck construction is a stack in this sense. These results are
+  classical.
 branch: category theory
 entry_module: LeanPool.StacksDenseSubsite
 authors:
@@ -23,6 +24,11 @@ license: Apache-2.0
 status: verified
 provenance: AI
 main_declarations:
+- LeanPool.StacksDenseSubsite.stack_restriction_dense
+- LeanPool.StacksDenseSubsite.exists_restr_isEquivOver
+- LeanPool.StacksDenseSubsite.exists_restr_isEquivOver_of_isStack
+- LeanPool.StacksDenseSubsite.Extension.isDescentStack
+- LeanPool.StacksDenseSubsite.isDescentStack_of_restr
 - LeanPool.StacksDenseSubsite.isStack_iff_isDescentStack
 - LeanPool.StacksDenseSubsite.IsDescentStack.restr
 - LeanPool.StacksDenseSubsite.restrHom_isEquivalence
@@ -30,6 +36,22 @@ main_declarations:
 - LeanPool.StacksDenseSubsite.IsDescentStack.gluesHom_of_covers
 - LeanPool.StacksDenseSubsite.IsDescentStack.gluesObj_of_covers
 main_results:
+- declaration: LeanPool.StacksDenseSubsite.stack_restriction_dense
+  informal: For a small dense subsite C of S, the restriction sends stacks to stacks, is an
+    equivalence on the categories of the cartesian functors between two stacks, and every stack
+    over C is equivalent to the restriction of a stack over S.
+- declaration: LeanPool.StacksDenseSubsite.exists_restr_isEquivOver
+  informal: Every stack over a dense subsite is equivalent to the restriction of a stack over the
+    site.
+- declaration: LeanPool.StacksDenseSubsite.exists_restr_isEquivOver_of_isStack
+  informal: The Grothendieck construction of a stack in the sense of Mathlib over a dense subsite
+    is equivalent to the restriction of a stack over the site.
+- declaration: LeanPool.StacksDenseSubsite.Extension.isDescentStack
+  informal: The extension to S of a stack over a dense subsite C, whose objects over E are the
+    cartesian functors from the category of the objects of C over E, is a stack.
+- declaration: LeanPool.StacksDenseSubsite.isDescentStack_of_restr
+  informal: A fibred category over S is a stack if its restriction to a dense subsite C is a stack
+    and if the arrows and the objects are glued along the objects of C over every object of S.
 - declaration: LeanPool.StacksDenseSubsite.isStack_iff_isDescentStack
   informal: A pseudofunctor with values in categories is a stack in the sense of Mathlib if and
     only if its Grothendieck construction is a fibred category in which the cartesian sections over

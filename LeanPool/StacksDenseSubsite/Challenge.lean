@@ -5,7 +5,7 @@ Authors: Lean Pool contributors
 -/
 module
 
-public import LeanPool.StacksDenseSubsite.Comparison
+public import LeanPool.StacksDenseSubsite.Main
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -13,6 +13,51 @@ meta import LeanPoolLinters.Challenge
 challenge_pair
 
 open CategoryTheory Opposite LeanPool.StacksDenseSubsite
+
+public theorem problem_stack_restriction_dense.{w} :
+    ∀ {C : Type w} [SmallCategory C] {S : Type (w + 1)} [LargeCategory S] (i : C ⥤ S) [i.Full]
+      [i.Faithful] (J : GrothendieckTopology C) (K : GrothendieckTopology S) [i.IsDenseSubsite J K],
+      (∀ X : BasedCategory.{w, w + 1} S, IsDescentStack X.p K →
+        IsDescentStack (restrBased i X).p J) ∧
+      (∀ (X Y : BasedCategory.{w, w + 1} S) [X.p.IsFibered] [Y.p.IsFibered],
+        IsDescentStack X.p K → IsDescentStack Y.p K →
+        (restrHom i : CartHom X Y ⥤ CartHom (restrBased i X) (restrBased i Y)).IsEquivalence) ∧
+      (∀ Z : BasedCategory.{w, w + 1} C, IsDescentStack Z.p J →
+        ∃ X : BasedCategory.{w, w + 1} S, IsDescentStack X.p K ∧
+          ∃ Θ : CartHom (restrBased i X) Z, IsEquivOver Θ.obj) :=
+  sorry
+
+public theorem problem_exists_restr_isEquivOver.{v, v₁, v₂, u, u₁, u₂} :
+    ∀ {C : Type u} [Category.{v} C] {S : Type u₁} [Category.{v₁} S] (i : C ⥤ S) [i.Full]
+      [i.Faithful] (J : GrothendieckTopology C) (K : GrothendieckTopology S) [i.IsDenseSubsite J K]
+      (Z : BasedCategory.{v₂, u₂} C), IsDescentStack Z.p J →
+      ∃ X : BasedCategory.{max u v₁ v₂, max u u₁ v v₁ v₂ u₂} S, IsDescentStack X.p K ∧
+        ∃ Θ : CartHom (restrBased i X) Z, IsEquivOver Θ.obj :=
+  sorry
+
+public theorem problem_exists_restr_isEquivOver_of_isStack.{v, v', v₁, u, u', u₁} :
+    ∀ {C : Type u} [Category.{v} C] {S : Type u₁} [Category.{v₁} S] (i : C ⥤ S) [i.Full]
+      [i.Faithful] (J : GrothendieckTopology C) (K : GrothendieckTopology S) [i.IsDenseSubsite J K]
+      (G : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'}) [G.IsStack J],
+      ∃ X : BasedCategory.{max u v v₁ v', max u u₁ v v₁ v' u'} S, IsDescentStack X.p K ∧
+        ∃ Θ : CartHom (restrBased i X)
+          (BasedCategory.ofFunctor (Pseudofunctor.CoGrothendieck.forget G)), IsEquivOver Θ.obj :=
+  sorry
+
+public theorem problem_Extension_isDescentStack.{v, v₁, v₂, u, u₁, u₂} :
+    ∀ {C : Type u} [Category.{v} C] {S : Type u₁} [Category.{v₁} S] {Z : Type u₂} [Category.{v₂} Z]
+      {q : Z ⥤ C} {i : C ⥤ S} [i.Full] [i.Faithful] {J : GrothendieckTopology C}
+      {K : GrothendieckTopology S} [i.IsDenseSubsite J K],
+      IsDescentStack q J → IsDescentStack (Extension.proj q i) K :=
+  sorry
+
+public theorem problem_isDescentStack_of_restr.{v, v₁, v₂, u, u₁, u₂} :
+    ∀ {C : Type u} [Category.{v} C] {S : Type u₁} [Category.{v₁} S] {X : Type u₂} [Category.{v₂} X]
+      {p : X ⥤ S} {i : C ⥤ S} {J : GrothendieckTopology C} {K : GrothendieckTopology S} [i.Full]
+      [i.Faithful] [i.IsDenseSubsite J K] [p.IsFibered], IsDescentStack (Restr.proj p i) J →
+      (∀ E : S, GluesHom p (CostructuredArrow.toOver i E)) →
+      (∀ E : S, GluesObj p (CostructuredArrow.toOver i E)) → IsDescentStack p K :=
+  sorry
 
 public theorem problem_isStack_iff_isDescentStack.{v, v', u, u'} :
     ∀ {C : Type u} [Category.{v} C] {F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'}}

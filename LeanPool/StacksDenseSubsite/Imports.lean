@@ -8,7 +8,11 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.StacksDenseSubsite
 public import LeanPool.StacksDenseSubsite.Comparison
+public import LeanPool.StacksDenseSubsite.Converse
+public import LeanPool.StacksDenseSubsite.Equivalence
+public import LeanPool.StacksDenseSubsite.Extension
 public import LeanPool.StacksDenseSubsite.Gluing
+public import LeanPool.StacksDenseSubsite.Main
 public import LeanPool.StacksDenseSubsite.Morphisms
 public import LeanPool.StacksDenseSubsite.Restriction
 public import LeanPool.StacksDenseSubsite.Submission

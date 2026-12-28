@@ -1,18 +1,19 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Restriction of stacks to a dense subsite
+  name: Stacks over a dense subsite
   description: Let C be a dense subsite of a site S, with a fully faithful functor from C to S. It
-    is proved that the restriction to C of a stack over S is a stack, and that the restriction is
-    an equivalence from the category of the cartesian functors over S from a fibred category to a
-    stack, to the category of the cartesian functors over C between the restrictions. This is the
-    analogue, for the morphisms of stacks, of the comparison lemma for sheaves. A stack is here a
-    fibred category in which the cartesian sections over the covering sieves, and the arrows
-    between them, can be glued; it is proved that a pseudofunctor is a stack in the sense of
-    Mathlib if and only if its Grothendieck construction is a stack in this sense. The steps of the
-    proof include the gluing along every full diagram of objects over a base which covers, instead
-    of a covering sieve. These results are classical. The work started from the formalisation of a
-    course by A. Grothendieck; the project keeps the general mathematics, under standard names.
+    is proved that the restriction gives an equivalence between the stacks over S and the stacks
+    over C. The restriction of a stack is a stack; the restriction is an equivalence from the
+    category of the cartesian functors over S from a fibred category to a stack, to the category of
+    the cartesian functors over C between the restrictions; and every stack over C is equivalent to
+    the restriction of a stack over S, whose objects over E are the cartesian functors from the
+    category of the objects of C over E. This is the analogue for stacks of the comparison lemma
+    for sheaves. A stack is here a fibred category in which the cartesian sections over the
+    covering sieves, and the arrows between them, can be glued; it is proved that a pseudofunctor
+    is a stack in the sense of Mathlib if and only if its Grothendieck construction is a stack in
+    this sense. These results are classical. The work started from the formalisation of a course by
+    A. Grothendieck; the project keeps the general mathematics, under standard names.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -52,6 +53,11 @@ status:
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
+  - declaration: LeanPool.StacksDenseSubsite.stack_restriction_dense
+  - declaration: LeanPool.StacksDenseSubsite.exists_restr_isEquivOver
+  - declaration: LeanPool.StacksDenseSubsite.exists_restr_isEquivOver_of_isStack
+  - declaration: LeanPool.StacksDenseSubsite.Extension.isDescentStack
+  - declaration: LeanPool.StacksDenseSubsite.isDescentStack_of_restr
   - declaration: LeanPool.StacksDenseSubsite.isStack_iff_isDescentStack
   - declaration: LeanPool.StacksDenseSubsite.IsDescentStack.restr
   - declaration: LeanPool.StacksDenseSubsite.restrHom_isEquivalence
