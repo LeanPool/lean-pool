@@ -265,7 +265,8 @@ theorem IsCoh2On.subset {S T : Finset R} {c : R → R → ℕ} (hc : IsCoh2On S 
     (hT : ∀ x ∈ T, ∀ y ∈ S, c x x = c y y → y ∈ T) : IsCoh2On T c := by
   classical
   refine ⟨fun a b a' b' h => ?_, fun a b a' b' h r s => ?_⟩
-  · obtain ⟨h1, h2, h3, h4⟩ := hc.config (hTS a.property) (hTS b.property) (hTS a'.property) (hTS b'.property) h
+  · obtain ⟨h1, h2, h3, h4⟩ :=
+      hc.config (hTS a.property) (hTS b.property) (hTS a'.property) (hTS b'.property) h
     refine ⟨?_, h2, h3, h4⟩
     rw [Subtype.ext_iff, Subtype.ext_iff]
     exact h1
@@ -282,7 +283,8 @@ theorem IsCoh2On.subset {S T : Finset R} {c : R → R → ℕ} (hc : IsCoh2On S 
       · rintro ⟨hz, h', u, hu, w, hw, e⟩
         refine ⟨hT w hw z hz ?_, h'⟩
         exact (hc.config hu (hTS hw) (hTS p.property) hz e).2.2.2
-    exact (key a b).trans ((hc.card_filter_pred (hTS a.property) (hTS b.property) (hTS a'.property) (hTS b'.property) h
+    exact (key a b).trans ((hc.card_filter_pred (hTS a.property) (hTS b.property)
+      (hTS a'.property) (hTS b'.property) h
       (fun α β => (α = r ∧ β = s) ∧ ∃ u ∈ S, ∃ w ∈ T, c u w = α)).trans (key a' b').symm)
 
 omit [DecidableEq R] in

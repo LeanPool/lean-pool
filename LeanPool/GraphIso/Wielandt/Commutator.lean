@@ -30,12 +30,13 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 
 /-- **The support of a commutator:** `supp ⁅x, y⁆ ⊆ I ∪ x(I) ∪ y(I)`, `I = supp x ∩ supp y`. -/
 theorem support_commutatorElement_subset (x y : Perm α) :
-    ⁅x, y⁆.support ⊆ (x.support ∩ y.support) ∪ (x.support ∩ y.support).image x ∪
-      (x.support ∩ y.support).image y := by
+    ⁅x, y⁆.supportFinset ⊆ (x.supportFinset ∩ y.supportFinset) ∪
+      (x.supportFinset ∩ y.supportFinset).image x ∪
+      (x.supportFinset ∩ y.supportFinset).image y := by
   intro w hw
-  rw [mem_support, commutatorElement_def] at hw
+  rw [mem_supportFinset_iff, commutatorElement_def] at hw
   simp only [Perm.coe_mul, Perm.coe_inv, Function.comp_apply] at hw
-  simp only [mem_union, mem_image, mem_inter, mem_support]
+  simp only [mem_union, mem_image, mem_inter, mem_supportFinset_iff]
   by_cases hxw : x w = w <;> by_cases hyw : y w = w
   · exfalso
     apply hw
@@ -70,12 +71,13 @@ theorem support_commutatorElement_subset (x y : Perm α) :
 
 /-- `|supp ⁅x, y⁆| ≤ 3 |supp x ∩ supp y|`. -/
 theorem card_support_commutatorElement_le (x y : Perm α) :
-    #⁅x, y⁆.support ≤ 3 * #(x.support ∩ y.support) := by
+    #⁅x, y⁆.supportFinset ≤ 3 * #(x.supportFinset ∩ y.supportFinset) := by
   refine (card_le_card (support_commutatorElement_subset x y)).trans ?_
   refine (card_union_le _ _).trans ?_
-  have h1 := card_union_le (x.support ∩ y.support) ((x.support ∩ y.support).image x)
-  have h2 := card_image_le (s := x.support ∩ y.support) (f := x)
-  have h3 := card_image_le (s := x.support ∩ y.support) (f := y)
+  have h1 := card_union_le (x.supportFinset ∩ y.supportFinset)
+    ((x.supportFinset ∩ y.supportFinset).image x)
+  have h2 := card_image_le (s := x.supportFinset ∩ y.supportFinset) (f := x)
+  have h3 := card_image_le (s := x.supportFinset ∩ y.supportFinset) (f := y)
   omega
 
 /-- A commutator of permutations is even. -/
@@ -85,14 +87,15 @@ theorem sign_commutatorElement (x y : Perm α) : sign ⁅x, y⁆ = 1 := by
 
 /-- **A `3`-cycle from a single overlap:** if `supp x ∩ supp y` has one point and `⁅x, y⁆ ≠ 1`,
 then `⁅x, y⁆` is a `3`-cycle. -/
-theorem isThreeCycle_commutatorElement {x y : Perm α} (h1 : #(x.support ∩ y.support) = 1)
+theorem isThreeCycle_commutatorElement {x y : Perm α}
+    (h1 : #(x.supportFinset ∩ y.supportFinset) = 1)
     (hne : ⁅x, y⁆ ≠ 1) : ⁅x, y⁆.IsThreeCycle := by
   have hle := card_support_commutatorElement_le x y
   rw [h1] at hle
-  have h2 := two_le_card_support_of_ne_one hne
+  have h2 := two_le_card_supportFinset_of_ne_one hne
   rw [← card_supportFinset_eq_three_iff]
-  rcases (show #⁅x, y⁆.support = 2 ∨ #⁅x, y⁆.support = 3 by omega) with h | h
-  · have hs := (card_support_eq_two.mp h).sign_eq
+  rcases (show #⁅x, y⁆.supportFinset = 2 ∨ #⁅x, y⁆.supportFinset = 3 by omega) with h | h
+  · have hs := (card_supportFinset_eq_two.mp h).sign_eq
     rw [sign_commutatorElement] at hs
     exact absurd hs (by decide)
   · exact h

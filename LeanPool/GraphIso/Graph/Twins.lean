@@ -7,7 +7,11 @@ Authors: Troy Lee
 module
 
 public import LeanPool.GraphIso.Graph.Lift
-public import Mathlib.GroupTheory.Perm.Support
+public import Mathlib.GroupTheory.Perm.Support.Basic
+public import Mathlib.GroupTheory.Perm.Support.Disjoint
+public import Mathlib.GroupTheory.Perm.Support.Finset.Basic
+public import Mathlib.GroupTheory.Perm.Support.Finset.Card
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
 
 /- Relocated from the upstream GraphIso module tree for Lean Pool. -/
 
@@ -333,11 +337,11 @@ theorem kernel_apply_apply (hΔ : Δ ≤ 3) {r : ℕ} {k : Perm (Fin N)}
 
 include hZ in
 /-- **Elements of `A_{r+1}` fixing level `≤ r` are products of twin swaps.** -/
-theorem mem_closure_twinSwaps {r : ℕ} : ∀ (m : ℕ) (k : Perm (Fin N)), k.support.card ≤ m →
+theorem mem_closure_twinSwaps {r : ℕ} : ∀ (m : ℕ) (k : Perm (Fin N)), k.supportFinset.card ≤ m →
     k ∈ AutR N G lev (r + 1) → (∀ v < N, get lev v ≤ r → act k v = v) →
     k ∈ Subgroup.closure (twinSwaps N G lev r)
   | 0, k, hm, _, _ => by
-    have : k = 1 := Perm.support_eq_empty_iff.1 (Finset.card_eq_zero.1 (by omega))
+    have : k = 1 := Perm.supportFinset_eq_empty_iff.1 (Finset.card_eq_zero.1 (by omega))
     rw [this]
     exact one_mem _
   | m + 1, k, hm, hk, hlow => by
@@ -372,17 +376,17 @@ theorem mem_closure_twinSwaps {r : ℕ} : ∀ (m : ℕ) (k : Perm (Fin N)), k.su
       intro v hv hl
       rw [hk', act_mul, hlow v hv hl]
       exact act_swap_fin (by intro e; rw [e] at hl; omega) (by intro e; rw [e] at hl; omega)
-    have hsupp : k'.support ⊂ k.support := by
+    have hsupp : k'.supportFinset ⊂ k.supportFinset := by
       refine Finset.ssubset_iff_of_subset (fun z hz => ?_) |>.2 ⟨x, ?_, ?_⟩
-      · rw [Perm.mem_support] at hz ⊢
+      · rw [Perm.mem_supportFinset_iff] at hz ⊢
         intro hkz
         apply hz
         have hzx : z ≠ x := fun e => hx (by rw [hy, ← e]; exact hkz)
         have hzy : z ≠ y := fun e => hky (by rw [← e]; exact hkz)
         rw [hk', Perm.mul_apply, hkz, swap_apply_of_ne_of_ne hzx hzy]
-      · exact Perm.mem_support.2 hx
-      · rw [Perm.mem_support, not_not, hk', Perm.mul_apply, ← hy, swap_apply_right]
-    have hk'c : k'.support.card ≤ m := by
+      · exact Perm.mem_supportFinset_iff.2 hx
+      · rw [Perm.mem_supportFinset_iff, not_not, hk', Perm.mul_apply, ← hy, swap_apply_right]
+    have hk'c : k'.supportFinset.card ≤ m := by
       have := Finset.card_lt_card hsupp
       omega
     have ih := mem_closure_twinSwaps m k' hk'c hk'A hk'low
@@ -449,7 +453,7 @@ theorem autR_succ_eq {r : ℕ} {gens : Set (Perm (Fin N))}
     have hklow : ∀ v < N, get lev v ≤ r → act k v = v := by
       intro v _ hv
       rw [hk, act_mul, ← hagree v hv, act_inv_act]
-    have hkc := mem_closure_twinSwaps hZ k.support.card k le_rfl hkA hklow
+    have hkc := mem_closure_twinSwaps hZ k.supportFinset.card k le_rfl hkA hklow
     have hℓc := liftPerm_mem_closure hZ hgens hres
     have : g = ℓ * k := by rw [hk, ← mul_assoc, mul_inv_cancel, one_mul]
     rw [this]

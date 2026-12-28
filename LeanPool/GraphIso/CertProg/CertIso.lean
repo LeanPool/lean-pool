@@ -123,7 +123,7 @@ theorem stabSet_gens_le (hO : MeetsContractOn DV giantOps X.O)
       hG hgiant hal halm hb hb₁ hb₂ hbA₁ hbA₂ B hs hG₀ hBl (le_refl _)
     rw [hden']
     rintro _ ⟨g', -, rfl⟩
-    exact g'.2
+    exact g'.property
   exact hG₀ (this hg)
 
 /-- The iterated stabilizer has at most `s` generators and lies in `G₀`. -/
@@ -177,14 +177,14 @@ theorem toStab_pointwiseStab_compl {A : Finset (Fin (N - n))} {K : Subgroup (Per
     toStab φ A (pointwiseStab K {v : Fin N | v.val ∈ comp}) =
       toStab φ A K ⊓ fixingSubgroup (stabA φ A) Wᶜ := by
   ext s
-  obtain ⟨g, hg⟩ := strR_surjective hC s.1
-  have hs : s = ⟨strR hC g, hg ▸ s.2⟩ := Subtype.ext hg.symm
+  obtain ⟨g, hg⟩ := strR_surjective hC s.val
+  have hs : s = ⟨strR hC g, hg ▸ s.property⟩ := Subtype.ext hg.symm
   rw [Subgroup.mem_inf, hs, mem_toStab_strR, mem_toStab_strR, mem_fixingSubgroup_iff]
   simp only [pointwiseStab, Subgroup.mem_mk, Set.mem_ofPred_eq]
   refine and_congr Iff.rfl ⟨fun h u hu => ?_, fun h v hv => ?_⟩
   · apply Fin.ext
     change ((strR hC g • u : Fin n) : ℕ) = u.val
-    rw [strR_smul_val, h _ ((hcomp u.val).2 ⟨u.2, hu⟩)]
+    rw [strR_smul_val, h _ ((hcomp u.val).2 ⟨u.isLt, hu⟩)]
   · obtain ⟨hvn, hvW⟩ := (hcomp v.val).1 hv
     have := congrArg Fin.val (h ⟨v.val, hvn⟩ hvW)
     change ((strR hC g • (⟨v.val, hvn⟩ : Fin n) : Fin n) : ℕ) = v.val at this
@@ -209,10 +209,10 @@ theorem denotes_pairCoset_zero (hφ : IsPhi hC φ) {A A' : Finset (Fin (N - n))}
   constructor
   · rintro ⟨h, hh, he⟩
     have he' : (h : Perm (Fin N)) = τ⁻¹ * g := he
-    have hgG : g = τ * h.1 := by rw [he', mul_inv_cancel_left]
-    refine ⟨hgG ▸ G.mul_mem hτ h.2, ?_⟩
+    have hgG : g = τ * h.val := by rw [he', mul_inv_cancel_left]
+    refine ⟨hgG ▸ G.mul_mem hτ h.property, ?_⟩
     rw [h0, hφ]
-    have e : (⟨g, hgG ▸ G.mul_mem hτ h.2⟩ : G) = ⟨τ, hτ⟩ * h := Subtype.ext hgG
+    have e : (⟨g, hgG ▸ G.mul_mem hτ h.property⟩ : G) = ⟨τ, hτ⟩ * h := Subtype.ext hgG
     rw [e, map_mul, mul_smul]
     have hh' : baseHom G n hC.base h • A = A := hh
     rw [hh', hτA]
@@ -418,7 +418,7 @@ theorem RunsWithin.certProg (hO : MeetsContractOn DV certOps X.O)
   rw [hxy] at hnone
   have hne : pairCoset φ A A x x n ≠ ∅ := by
     rw [pairCoset_self]
-    exact Set.nonempty_iff_ne_empty.1 ⟨1, (beardG φ A x n).one_mem⟩
+    exact Set.ne_empty_iff_nonempty.symm.1 ⟨1, (beardG φ A x n).one_mem⟩
   obtain ⟨Wl, ans⟩ := res
   rcases hans : ans with _ | c
   · exact absurd (hnone.1 hans) hne
@@ -466,11 +466,14 @@ theorem RunsWithin.certProg (hO : MeetsContractOn DV certOps X.O)
     rw [hiden] at hg
     obtain ⟨t, -, ht⟩ := (hKb g).1 hg.1
     rw [← mem_stabA_strR hφ, ← ht]
-    exact t.2
+    exact t.property
   -- exact preimages
   have hKden' : Denotes hC (GensData.denote N₃ ks : Set (Perm (Fin N₃)))
       ((beardH φ A x).map (stabA φ A).subtype) :=
-    denotes_toStab hKG (fun g hg => by obtain ⟨t, -, ht⟩ := (hKb g).1 hg; rw [← ht]; exact t.2)
+    denotes_toStab hKG (fun g hg => by
+      obtain ⟨t, -, ht⟩ := (hKb g).1 hg
+      rw [← ht]
+      exact t.property)
       (by rw [hKtoStab, hbeardH])
   have hKAden : Denotes hC (GensData.denote N₃ kas : Set (Perm (Fin N₃)))
       ((certK φ A x).map (stabA φ A).subtype) :=
@@ -521,7 +524,7 @@ end CertSpec
 
 /-- A tuple of base points from a list. -/
 def tupleD (m k : ℕ) (l : List ℕ) (h : ∀ i < k, l.getD i 0 < m) : Fin k → Fin m :=
-  fun i => ⟨l.getD i 0, h i i.2⟩
+  fun i => ⟨l.getD i 0, h i i.isLt⟩
 
 theorem image_tupleD {m : ℕ} {l : List ℕ} (h : ∀ i < l.length, l.getD i 0 < m) :
     Finset.univ.image (tupleD m l.length l h) = finsetOf m l := by
@@ -530,7 +533,7 @@ theorem image_tupleD {m : ℕ} {l : List ℕ} (h : ∀ i < l.length, l.getD i 0 
   constructor
   · rintro ⟨i, -, rfl⟩
     simp only [tupleD]
-    rw [List.getD_eq_getElem _ _ i.2]
+    rw [List.getD_eq_getElem _ _ i.isLt]
     exact List.getElem_mem _
   · intro hb
     obtain ⟨i, hi, hbi⟩ := List.getElem_of_mem hb
@@ -577,7 +580,7 @@ theorem certIso_iff_transporter (hφ : IsPhi hC φ) {al al' : List ℕ}
   have key : ∀ (g₀ : G) (i : ℕ) (hi : i < al.length),
       (φ (strR hC g₀) (tupleD (N - n) al.length al halm ⟨i, hi⟩) =
         tupleD (N - n) al.length al' halm' ⟨i, hi⟩) ↔
-      g₀.1 ⟨n + al.getD i 0, by have := halm i hi; omega⟩ =
+      g₀.val ⟨n + al.getD i 0, by have := halm i hi; omega⟩ =
         ⟨n + al'.getD i 0, by have := halm' i hi; omega⟩ := by
     intro g₀ i hi
     rw [hφ]
@@ -590,7 +593,7 @@ theorem certIso_iff_transporter (hφ : IsPhi hC φ) {al al' : List ℕ}
       apply Fin.ext
       have := congrArg Fin.val hb
       simp only [basePos, tupleD] at this ⊢
-      have h' : (g₀.1 ⟨n + al.getD i 0, by have := halm i hi; omega⟩ : ℕ) = n + al'.getD i 0 :=
+      have h' : (g₀.val ⟨n + al.getD i 0, by have := halm i hi; omega⟩ : ℕ) = n + al'.getD i 0 :=
         congrArg Fin.val h
       omega
   have hσinv : ∀ i (hi : i < al.length), ((PermData.denote N σd)⁻¹ ⟨n + al'.getD i 0,
@@ -608,11 +611,11 @@ theorem certIso_iff_transporter (hφ : IsPhi hC φ) {al al' : List ℕ}
   constructor
   · rintro ⟨g, hgC, hgT⟩
     obtain ⟨g₀, rfl⟩ := strR_surjective hC g
-    obtain ⟨h, hh, hgh⟩ := Set.mem_smul_set.1 ((hden g₀.1).2 ⟨g₀.2, hgC⟩)
+    obtain ⟨h, hh, hgh⟩ := Set.mem_smul_set.1 ((hden g₀.val).2 ⟨g₀.property, hgC⟩)
     refine ⟨h, hh, fun j hj hp => ?_⟩
     rw [length_posA] at hj
     have e := (key g₀ j hj).1 (hgT ⟨j, hj⟩)
-    have hh' : h = (PermData.denote N σd)⁻¹ * g₀.1 := by
+    have hh' : h = (PermData.denote N σd)⁻¹ * g₀.val := by
       rw [← hgh, smul_eq_mul, inv_mul_cancel_left]
     rw [hqs j hj, ← hσinv j hj, hh', Perm.mul_apply]
     congr 2
@@ -624,16 +627,16 @@ theorem certIso_iff_transporter (hφ : IsPhi hC φ) {al al' : List ℕ}
       Set.smul_mem_smul_set hh
     obtain ⟨hgG, hgC⟩ := (hden _).1 hg₀
     refine ⟨strR hC ⟨_, hgG⟩, hgC, fun i => ?_⟩
-    rw [key ⟨_, hgG⟩ i i.2]
-    have hil : (i : ℕ) < (posA n al).length := by rw [length_posA]; exact i.2
+    rw [key ⟨_, hgG⟩ i i.isLt]
+    have hil : (i : ℕ) < (posA n al).length := by rw [length_posA]; exact i.isLt
     have hpi := hps i hil
-    have hlt : (posA n al).getD i 0 < N := by rw [hpi]; have := halm i i.2; omega
+    have hlt : (posA n al).getD i 0 < N := by rw [hpi]; have := halm i i.isLt; omega
     have hm := hmap i hil hlt
-    rw [hqs i i.2, ← hσinv i i.2] at hm
-    have e : (⟨n + al.getD i 0, by have := halm i i.2; omega⟩ : Fin N) =
+    rw [hqs i i.isLt, ← hσinv i i.isLt] at hm
+    have e : (⟨n + al.getD i 0, by have := halm i i.isLt; omega⟩ : Fin N) =
         ⟨(posA n al).getD i 0, hlt⟩ := Fin.ext hpi.symm
     have e2 : h ⟨(posA n al).getD i 0, hlt⟩ = (PermData.denote N σd)⁻¹ ⟨n + al'.getD i 0,
-        by have := halm' i i.2; omega⟩ := Fin.ext hm
+        by have := halm' i i.isLt; omega⟩ := Fin.ext hm
     change PermData.denote N σd (h _) = _
     rw [e, e2]
     exact Equiv.apply_symm_apply _ _

@@ -80,7 +80,8 @@ theorem eq_of_large_clique {c : V → V → ℕ} (hc : IsCoherent2 c) {κ : ℕ}
       simp only [mem_filter, mem_univ, true_and]
       exact ⟨fun h => h.2, fun h => ⟨hdiag _ _ h, h⟩⟩
     rw [e1]
-    have := hc.card_filter_pred (x := y.val) (y := y.val) (x' := u) (y' := u) (by rw [y.property, hu])
+    have := hc.card_filter_pred (x := y.val) (y := y.val) (x' := u) (y' := u)
+      (by rw [y.property, hu])
       (fun _ b => b = az)
     simpa using this
   have hl : ∀ y y' : {w // c w w = κ}, y ≠ y' →

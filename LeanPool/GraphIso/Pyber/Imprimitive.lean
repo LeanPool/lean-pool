@@ -119,7 +119,8 @@ theorem exists_ncard_compA_le (F : ℕ → ℕ) {n : ℕ}
     have hKH : K ⊔ H = M := sup_eq_of_covBy hcov M.normalCore_le hc hK
     -- `H` maps onto the image of `M` in `G ⧸ K`
     set f : H →* M.map (QuotientGroup.mk' K) :=
-      ((QuotientGroup.mk' K).comp H.subtype).codRestrict _ fun h => mem_map_of_mem _ (hcov.le h.property)
+      ((QuotientGroup.mk' K).comp H.subtype).codRestrict _
+        fun h => mem_map_of_mem _ (hcov.le h.property)
     have hsurj : Function.Surjective f := by
       rintro ⟨q, hq⟩
       obtain ⟨m, hm, rfl⟩ := mem_map.mp hq

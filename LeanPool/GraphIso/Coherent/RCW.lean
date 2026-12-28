@@ -90,7 +90,7 @@ theorem rcwCnt_eq_of_card {V : Finset P} {u t l : ℕ} (hA : ∀ b, A b ⊆ V)
   | succ d ih =>
     intro T T' hT hT' h h'
     have hne : (V \ T).Nonempty := by
-      rw [nonempty_iff_ne_empty, ne_eq, sdiff_eq_empty_iff_subset]
+      rw [← ne_empty_iff_nonempty, ne_eq, sdiff_eq_empty_iff_subset]
       intro hV
       have := card_le_card hV
       omega

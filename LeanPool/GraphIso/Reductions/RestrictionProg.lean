@@ -53,7 +53,7 @@ theorem StrData.denote_restrictComp (hw : w.Valid n) {σd : PermData} (hσ : σd
       fun j => StrData.denote n y (PermData.denote n σd (WinData.reindex hw j)) := by
   funext j
   simp only [StrData.denote, StrData.restrictComp]
-  rw [get_list_toArray _ _ _ j.2, PermData.val_denote_apply hσ, WinData.reindex_val]
+  rw [get_list_toArray _ _ _ j.isLt, PermData.val_denote_apply hσ, WinData.reindex_val]
 
 /-- The restricted instance's answer `none` gives `none`. -/
 theorem AnsOK.restrict_none (hw : w.Valid n) {σd : PermData}
@@ -286,7 +286,7 @@ theorem exists_lift {n : ℕ} {w : WinData} {G : Subgroup (Perm (Fin n))}
   obtain ⟨g, hg⟩ := hmem
   have hgG : PermData.denote n (PermData.ofPerm (g : Perm (Fin n))) ∈ G := by
     rw [PermData.denote_ofPerm]
-    exact g.2
+    exact g.property
   refine ⟨PermData.ofPerm (g : Perm (Fin n)), PermData.valid_ofPerm _, hgG,
     (mapsWindowBy_iff hW hw (PermData.valid_ofPerm _) hgG hπ).2 ?_⟩
   rw [← hg]
