@@ -122,7 +122,7 @@ theorem map_mergeOn_infinitePi (F : Finset ι) :
   -- Step a: the box `Set.pi s t` is measurable, so the image measure is the measure of its
   -- preimage.
   have hbox : MeasurableSet ((s : Set ι).pi t) :=
-    MeasurableSet.pi s.countable_toSet fun i _ => ht i
+    MeasurableSet.pi s.countable_toSet fun i hi => ht i hi
   rw [Measure.map_apply (measurable_mergeOn F) hbox]
   -- Step b: the preimage is a rectangle. Its first side constrains the coordinates in `F ∩ s`,
   -- its second side the coordinates in `s \ F`.
@@ -158,7 +158,8 @@ theorem map_mergeOn_infinitePi (F : Finset ι) :
         rw [mergeOn_of_notMem hF]
         exact h2 i (Finset.mem_sdiff.2 ⟨hi, hF⟩)
   -- Step c: product of the two sides by `Measure.prod_prod`, `Measure.pi_pi`, `infinitePi_pi`.
-  rw [hpre, Measure.prod_prod, Measure.pi_pi, Measure.infinitePi_pi μ fun i _ => ht i]
+  rw [hpre, Measure.prod_prod, Measure.pi_pi,
+    Measure.infinitePi_pi μ (s := s \ F) (fun i hi => ht i (Finset.mem_sdiff.mp hi).1)]
   -- Step d: finite-product bookkeeping.
   have hfirst : (∏ i : F, μ i (if (i : ι) ∈ s then t i else Set.univ)) =
       ∏ i ∈ s ∩ F, μ i (t i) := by

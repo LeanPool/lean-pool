@@ -115,6 +115,82 @@ private theorem measurable_raw_site (j : ℕ) :
   exact (measurable_pi_apply i).comp
     ((measurable_pi_apply x).comp ((measurable_pi_apply j).comp measurable_snd))
 
+private theorem unit_envelopes_measurable_and_order_event_shift_invariant
+    (g : Quadrant → ℝ) (D : ℕ → SupportTilt g) :
+    let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ := fun j x i s => s.2 j x i
+    let Q : Set ProcessSample := {s | ∀ j k x,
+      (D j).val.1 ≤ (D k).val.1 → X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
+    let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
+      fun h x i s => if i = 0 then
+        ⨅ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊤
+      else ⨆ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊥
+    let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
+      fun h x i s => if i = 0 then
+        ⨆ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊥
+      else ⨅ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊤
+    MeasurableSet Q ∧
+    (∀ z s, processShift z s ∈ Q ↔ s ∈ Q) ∧
+    Measurable (fun q : SupportTilt g × Lattice × Fin 2 × ProcessSample =>
+      Eminus q.1 q.2.1 q.2.2.1 q.2.2.2) ∧
+    Measurable (fun q : SupportTilt g × Lattice × Fin 2 × ProcessSample =>
+      Eplus q.1 q.2.1 q.2.2.1 q.2.2.2) := by
+  classical
+  intro X Q Eminus Eplus
+  have hraw (j : ℕ) (x : Lattice) (i : Fin 2) : Measurable (X j x i) :=
+    (measurable_pi_apply i).comp
+      ((measurable_pi_apply x).comp ((measurable_pi_apply j).comp measurable_snd))
+  -- The raw event is countable, and shifts only reindex its sites.
+  have hQ : MeasurableSet Q := by
+    change MeasurableSet {s | ∀ j k x, (D j).val.1 ≤ (D k).val.1 →
+      X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
+    simp only [Set.ofPred_forall]
+    apply MeasurableSet.iInter
+    intro j
+    apply MeasurableSet.iInter
+    intro k
+    apply MeasurableSet.iInter
+    intro x
+    apply MeasurableSet.iInter
+    intro _hjk
+    exact (measurableSet_le (hraw k x 0) (hraw j x 0)).inter
+      (measurableSet_le (hraw j x 1) (hraw k x 1))
+  have hforward (z : Lattice) (s : ProcessSample) (hs : s ∈ Q) :
+      processShift z s ∈ Q := by
+    intro j k x hjk
+    exact hs j k (z + x) hjk
+  have hshift (z : Lattice) (s : ProcessSample) : processShift z s ∈ Q ↔ s ∈ Q := by
+    constructor
+    · intro hs
+      have hb := hforward (-z) (processShift z s) hs
+      rwa [processShift_neg_processShift] at hb
+    · exact hforward z s
+  -- All four extrema have a fixed countable index, with measurable moving guards.
+  have hrawJoint (j : ℕ) : Measurable
+      (fun q : SupportTilt g × Lattice × Fin 2 × ProcessSample =>
+        (X j q.2.1 q.2.2.1 q.2.2.2 : EReal)) :=
+    ((measurable_raw_site j).comp measurable_snd).coe_real_ereal
+  have hh : Measurable
+      (fun q : SupportTilt g × Lattice × Fin 2 × ProcessSample => q.1.val.1) := by
+    fun_prop
+  have hi : MeasurableSet
+      {q : SupportTilt g × Lattice × Fin 2 × ProcessSample | q.2.2.1 = 0} :=
+    measurableSet_eq_fun (by fun_prop) measurable_const
+  have hEm : Measurable (fun q : SupportTilt g × Lattice × Fin 2 × ProcessSample =>
+      Eminus q.1 q.2.1 q.2.2.1 q.2.2.2) := by
+    apply Measurable.ite hi
+    · exact Measurable.iInf fun j => Measurable.ite
+        (measurableSet_lt measurable_const hh) (hrawJoint j) measurable_const
+    · exact Measurable.iSup fun j => Measurable.ite
+        (measurableSet_lt measurable_const hh) (hrawJoint j) measurable_const
+  have hEp : Measurable (fun q : SupportTilt g × Lattice × Fin 2 × ProcessSample =>
+      Eplus q.1 q.2.1 q.2.2.1 q.2.2.2) := by
+    apply Measurable.ite hi
+    · exact Measurable.iSup fun j => Measurable.ite
+        (measurableSet_lt hh measurable_const) (hrawJoint j) measurable_const
+    · exact Measurable.iInf fun j => Measurable.ite
+        (measurableSet_lt hh measurable_const) (hrawJoint j) measurable_const
+  exact ⟨hQ, hshift, hEm, hEp⟩
+
 /-- The literal left/right unit envelopes are measurable, finite on one raw
 order event, and are the limits along every cofinal dense-index sequence.
 This is the deterministic one-sided construction after (4.18) in JR1810.03580v3. -/
@@ -208,59 +284,8 @@ theorem countable_unit_envelopes_measurable_finite_and_cofinal
       Tendsto (fun n => (D (b n)).val) atTop (𝓝 h.val) →
       ∀ x i, Tendsto (fun n => X (b n) x i s) atTop (𝓝 (ePlus h x i s)))
   let t : ℕ → ℝ := fun j => (D j).val.1
-  have hraw (j : ℕ) (x : Lattice) (i : Fin 2) : Measurable (X j x i) :=
-    (measurable_pi_apply i).comp
-      ((measurable_pi_apply x).comp ((measurable_pi_apply j).comp measurable_snd))
-  -- The raw event is countable, and shifts only reindex its sites.
-  have hQ : MeasurableSet Q := by
-    change MeasurableSet {s | ∀ j k x, (D j).val.1 ≤ (D k).val.1 →
-      X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
-    simp only [Set.ofPred_forall]
-    apply MeasurableSet.iInter
-    intro j
-    apply MeasurableSet.iInter
-    intro k
-    apply MeasurableSet.iInter
-    intro x
-    apply MeasurableSet.iInter
-    intro _hjk
-    exact (measurableSet_le (hraw k x 0) (hraw j x 0)).inter
-      (measurableSet_le (hraw j x 1) (hraw k x 1))
-  have hforward (z : Lattice) (s : ProcessSample) (hs : s ∈ Q) :
-      processShift z s ∈ Q := by
-    intro j k x hjk
-    exact hs j k (z + x) hjk
-  have hshift (z : Lattice) (s : ProcessSample) : processShift z s ∈ Q ↔ s ∈ Q := by
-    constructor
-    · intro hs
-      have hb := hforward (-z) (processShift z s) hs
-      rwa [processShift_neg_processShift] at hb
-    · exact hforward z s
-  -- All four extrema have a fixed countable index, with measurable moving guards.
-  have hrawJoint (j : ℕ) : Measurable
-      (fun q : SupportTilt g × Lattice × Fin 2 × ProcessSample =>
-        (X j q.2.1 q.2.2.1 q.2.2.2 : EReal)) :=
-    ((measurable_raw_site j).comp measurable_snd).coe_real_ereal
-  have hh : Measurable
-      (fun q : SupportTilt g × Lattice × Fin 2 × ProcessSample => q.1.val.1) := by
-    fun_prop
-  have hi : MeasurableSet
-      {q : SupportTilt g × Lattice × Fin 2 × ProcessSample | q.2.2.1 = 0} :=
-    measurableSet_eq_fun (by fun_prop) measurable_const
-  have hEm : Measurable (fun q : SupportTilt g × Lattice × Fin 2 × ProcessSample =>
-      Eminus q.1 q.2.1 q.2.2.1 q.2.2.2) := by
-    apply Measurable.ite hi
-    · exact Measurable.iInf fun j => Measurable.ite
-        (measurableSet_lt measurable_const hh) (hrawJoint j) measurable_const
-    · exact Measurable.iSup fun j => Measurable.ite
-        (measurableSet_lt measurable_const hh) (hrawJoint j) measurable_const
-  have hEp : Measurable (fun q : SupportTilt g × Lattice × Fin 2 × ProcessSample =>
-      Eplus q.1 q.2.1 q.2.2.1 q.2.2.2) := by
-    apply Measurable.ite hi
-    · exact Measurable.iSup fun j => Measurable.ite
-        (measurableSet_lt hh measurable_const) (hrawJoint j) measurable_const
-    · exact Measurable.iInf fun j => Measurable.ite
-        (measurableSet_lt hh measurable_const) (hrawJoint j) measurable_const
+  obtain ⟨hQ, hshift, hEm, hEp⟩ :=
+    unit_envelopes_measurable_and_order_event_shift_invariant g D
   have horder0 (s : ProcessSample) (hs : s ∈ Q) (x : Lattice) :
       ∀ j k, t j ≤ t k → (X k x 0 s : EReal) ≤ (X j x 0 s : EReal) := by
     intro j k hjk

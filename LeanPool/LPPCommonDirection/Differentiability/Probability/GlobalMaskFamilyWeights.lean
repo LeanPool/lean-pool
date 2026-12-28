@@ -217,7 +217,8 @@ theorem global_mask_family_weight_failure_le
         (Subtype.ext (congrArg (fun z : Q => z.val) hkk)))
     (fun a j h k => by
       have hz := hgood (glue Q a bb) j h _ ((sites (glue Q a bb) j).equivFin.symm k).property
-      rwa [glue_of_mem Q a bb (hmem _ _ h ((sites (glue Q a bb) j).equivFin.symm k).property)] at hz)
+      rwa [glue_of_mem Q a bb
+        (hmem _ _ h ((sites (glue Q a bb) j).equivFin.symm k).property)] at hz)
   have hfin : (Measure.pi fun _ : Q => μ).real {x : Q → ℝ | ∃ j : J,
       if h : active (A x) j = true then
         ∑ k, x ⟨((sites (A x) j).equivFin.symm k).val,

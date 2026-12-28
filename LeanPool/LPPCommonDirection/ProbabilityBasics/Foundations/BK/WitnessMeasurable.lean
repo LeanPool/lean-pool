@@ -206,7 +206,8 @@ theorem measurableSet_disjointOccurrenceOn [Finite ι] {J : Type*} (s : Finset J
     constructor
     · -- Restrict the family to `s`.
       rintro ⟨K, hK, hW⟩
-      exact ⟨fun j => K j, fun j l hjl => hK (j : J) j.property (l : J) l.property (fun h => hjl (Subtype.ext h)),
+      exact ⟨fun j => K j,
+        fun j l hjl => hK (j : J) j.property (l : J) l.property (fun h => hjl (Subtype.ext h)),
         fun j => hW (j : J) j.property⟩
     · -- Extend the family by the empty set off `s`.
       rintro ⟨K, hK, hW⟩

@@ -38,6 +38,12 @@ namespace LPPDifferentiability
 abbrev PathInRegion (u : Lattice) (d : ℕ × ℕ) (R : Finset Lattice) :=
   {p : Path u d // ∀ j, p.vertex j ∈ R}
 
+private theorem PathInRegion.mem_of_mem_collectedSites
+    {u : Lattice} {d : ℕ × ℕ} {R : Finset Lattice}
+    (p : PathInRegion u d R) {z : Lattice} (hz : z ∈ p.val.collectedSites) : z ∈ R := by
+  obtain ⟨j, rfl⟩ := (p.val.mem_collectedSites_iff z).mp hz
+  exact p.property j.castSucc
+
 open Classical in
 /-- The number of marked sites collected by the path. The terminal vertex is excluded. -/
 noncomputable abbrev PathInRegion.countMarkedSites {u : Lattice} {d : ℕ × ℕ} {R : Finset Lattice}
@@ -79,10 +85,6 @@ private theorem restrictedPathCountMaximum_core (u : Lattice) (d : ℕ × ℕ)
       (∀ x b, 0 ≤ b →
         (F x > b ↔ ∃ p : Eligible, b < (count p x : ℝ))) ∧
       (∀ x, F x ≤ lastPassage (extended x) u d)
-  have hcollected_mem (p : Eligible) {z : Lattice}
-      (hz : z ∈ p.val.collectedSites) : z ∈ R := by
-    obtain ⟨j, rfl⟩ := (p.val.mem_collectedSites_iff z).mp hz
-    exact p.property j.castSucc
   have hcount_le (p : Eligible) (x : I → Bool) :
       count p x ≤ d.1 + d.2 := by
     calc
@@ -98,7 +100,7 @@ private theorem restrictedPathCountMaximum_core (u : Lattice) (d : ℕ × ℕ)
     have hsubset : B ⊆ A ∪ ({i.val} : Finset Lattice) := by
       intro z hz
       obtain ⟨hzcol, hyfilter⟩ := Finset.mem_filter.mp hz
-      have hzR := hcollected_mem p hzcol
+      have hzR := PathInRegion.mem_of_mem_collectedSites p hzcol
       by_cases heq : (⟨z, hzR⟩ : I) = i
       · apply Finset.mem_union_right
         simp only [Finset.mem_singleton]
@@ -214,7 +216,7 @@ private theorem restrictedPathCountMaximum_core (u : Lattice) (d : ℕ × ℕ)
               then (1 : ℝ) else 0 := by
         apply Finset.sum_congr rfl
         intro z hz
-        have hzR := hcollected_mem p hz
+        have hzR := PathInRegion.mem_of_mem_collectedSites p hz
         cases hx : x ⟨z, hzR⟩ <;> simp [extended, hzR, hx]
       have hcard_sum :
           (count p x : ℝ) =

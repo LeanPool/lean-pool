@@ -137,7 +137,7 @@ theorem calibrated_endpoints_confined_to_contact_interval
       intro hext
       exact hrhoNotBad ⟨hrho, hext⟩
     simpa only [Set.mem_union, Set.mem_Iic, Set.mem_Ici, not_or, not_le] using hrhoNotExterior
-  · have hbadNonempty : bad.Nonempty := Set.ne_empty_iff_nonempty.mpr hbadEmpty
+  · have hbadNonempty : bad.Nonempty := Set.ne_empty_iff_nonempty.mp hbadEmpty
     obtain ⟨t, htbad, hminimum⟩ := hbadCompact.exists_isMinOn hbadNonempty hbadAbsContinuous
     have hgapNe : gap t ≠ 0 := by
       intro hzero

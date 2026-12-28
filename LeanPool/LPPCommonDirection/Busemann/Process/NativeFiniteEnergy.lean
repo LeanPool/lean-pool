@@ -122,6 +122,10 @@ private theorem indepFun_site_other_southwest
     _ = ((environmentLaw μ).map XEnv).prod ((environmentLaw μ).map SEnv) := hEnvJoint
     _ = (P.map X).prod (P.map S) := by rw [← hXMap, ← hSMap]
 
+private theorem measurable_point_and_subfamily {ι κ : Type*} (site : ι) (other : κ → ι) :
+    Measurable (fun a : ι → ℝ => (a site, fun i => a (other i))) :=
+  (measurable_pi_apply site).prodMk (measurable_pi_iff.mpr fun i => measurable_pi_apply (other i))
+
 /-- For each site, the full native backward-independence clause gives
 positive singleton conditional probabilities given the complete outside array,
 for either cocycle sign. This is the site version of the probability argument
@@ -173,17 +177,8 @@ theorem ae_singleton_outside_condExp_pos_native_family_of_backward_independence
   let XS : ProcessSample → ℝ × (pastOther → ℝ) :=
     fun s => (X s, S s)
   -- The past index is exactly the southwest quadrant.
-  have hPastToPairMeas : Measurable pastToPair := by
-    change Measurable (fun a : pastIndex → ℝ =>
-      (a pastSite, fun x => a ⟨x.val, hPastOtherIndex x⟩))
-    have hFirst : Measurable (fun a : pastIndex → ℝ => a pastSite) :=
-      measurable_pi_apply pastSite
-    have hSecond : Measurable
-        (fun a : pastIndex → ℝ => fun x => a ⟨x.val, hPastOtherIndex x⟩) := by
-      apply measurable_pi_iff.mpr
-      intro x
-      exact measurable_pi_apply (⟨x.val, hPastOtherIndex x⟩ : pastIndex)
-    exact hFirst.prodMk hSecond
+  have hPastToPairMeas : Measurable pastToPair :=
+    measurable_point_and_subfamily pastSite (fun x : pastOther => ⟨x.val, hPastOtherIndex x⟩)
   have hPastPair : XS = pastToPair ∘ pastVariables I := by
     funext s
     apply Prod.ext
