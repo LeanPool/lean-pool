@@ -44,7 +44,7 @@ private theorem basis_det_continuous {n : ℕ} (b₀ : Basis (Fin n) ℝ V) :
     funext b₀.det_apply
   rw [this]
   exact (continuous_matrix fun i j =>
-    ((FunLike.evalLinearMap i |>.comp b₀.repr.toLinearMap).continuous_of_finiteDimensional).comp
+    (b₀.coord i).continuous_of_finiteDimensional.comp
       (continuous_apply j)).matrix_det
 
 -- ============================================================================
@@ -248,7 +248,6 @@ private theorem basisOfMaximizer_coord_eq {n : ℕ} (b₀ : Basis (Fin n) ℝ V)
   have lhs : (b.coord i).toContinuousLinearMap (b j) = if i = j then 1 else 0 := by
     change b.coord i (b j) = _
     rw [Basis.coord_apply, Basis.repr_self, Finsupp.single_apply]
-    exact if_congr eq_comm rfl rfl
   rw [lhs, basisOfMaximizer_apply, coordFunOfDet_apply]
 
 -- ============================================================================
