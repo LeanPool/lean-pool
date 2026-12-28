@@ -558,7 +558,8 @@ theorem stoppingCell_pairwiseDisjoint {f : ℝ → ℂ} :
   · rcases lt_trichotomy c.val.depth d.val.depth with hlt | heq | hgt
     · rcases dyadicInterval_subset_or_disjoint_of_le rootLength_pos hlt.le
           c.val.index d.val.index with hrev | hdis'
-      · exact False.elim ((not_lt_of_ge (d.property.1 c.val.depth c.val.index hlt hrev)) c.property.2)
+      · exact False.elim
+          ((not_lt_of_ge (d.property.1 c.val.depth c.val.index hlt hrev)) c.property.2)
       · obtain ⟨x, hx⟩ := dyadicInterval_nonempty rootLength_pos c.val.depth c.val.index
         exact False.elim (Set.disjoint_left.1 hdis' (hsub hx) hx)
     · by_cases hi : c.val.index = d.val.index
@@ -579,7 +580,8 @@ theorem stoppingCell_pairwiseDisjoint {f : ℝ → ℂ} :
   · rcases lt_trichotomy d.val.depth c.val.depth with hlt | heq | hgt
     · rcases dyadicInterval_subset_or_disjoint_of_le rootLength_pos hlt.le
           d.val.index c.val.index with hrev | hdis'
-      · exact False.elim ((not_lt_of_ge (c.property.1 d.val.depth d.val.index hlt hrev)) d.property.2)
+      · exact False.elim
+          ((not_lt_of_ge (c.property.1 d.val.depth d.val.index hlt hrev)) d.property.2)
       · obtain ⟨x, hx⟩ := dyadicInterval_nonempty rootLength_pos d.val.depth d.val.index
         exact False.elim (Set.disjoint_left.1 hdis' (hsub hx) hx)
     · by_cases hi : c.val.index = d.val.index

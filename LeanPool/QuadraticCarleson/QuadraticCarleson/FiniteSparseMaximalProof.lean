@@ -1416,7 +1416,8 @@ theorem sparseForm_eq_zero_of_ae_eq_zero
   unfold sparseForm
   rw [tsum_eq_zero_iff]
   intro I
-  simp only [localAverage_one_eq_zero_of_ae_eq_zero hf I.val, mul_zero, zero_mul, ENNReal.ofReal_zero]
+  simp only [localAverage_one_eq_zero_of_ae_eq_zero hf I.val, mul_zero, zero_mul,
+    ENNReal.ofReal_zero]
 
 /-- Zero input mass forces every member of a finite sparse-bounded family to
 vanish almost everywhere. This treats the normalization-degenerate case

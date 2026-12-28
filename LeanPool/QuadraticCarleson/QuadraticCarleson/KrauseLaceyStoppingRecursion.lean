@@ -122,7 +122,8 @@ theorem localizedTailMaximal_eq_zero_of_notMem
     have hz := krauseLaceyLocalizedPiece_eq_zero_of_notMem 1 (scale I) I f
       (hscale I hI) (fun hxI ↦ hx (hsub I hI hxI))
     simp only [hz, ite_self]
-  simp only [localizedTailMaximal, htail, eNorm_zero, iSup_const]
+  simp only [localizedTailMaximal, htail, eNorm_zero]
+  exact bot_unique (iSup_le fun _ => le_rfl)
 
 /-- The exact complex-valued decomposition at each truncation threshold. -/
 theorem localizedTailAction_eq_good_add_children
