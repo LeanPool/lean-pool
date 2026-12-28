@@ -4,10 +4,12 @@ summary: >-
   The Coxeter group with m01 = p, m12 = q, m02 = 2, for p and q other than 1 and infinite orders
   included, acts on the sphere, the Euclidean plane or the upper half-plane according to the
   sign of 1/p + 1/q - 1/2. Its generators are the reflections in the sides of a triangle with
-  angles pi/p, pi/2, pi/q, which is a strict fundamental domain. The group is finite, infinite
-  and solvable, or contains a free group on two generators, exactly in the three cases. The
-  theorem on fundamental domains holds for every Coxeter matrix and every system of reflections
-  of a proper metric space satisfying explicit conditions.
+  angles pi/p, pi/2, pi/q, which is a strict fundamental domain. The faces and the edges of the
+  tiling are cells, with p edges in a face and q at a vertex, and the group is the full group of
+  isometries of the tiling except for p = 2 and q infinite. The group is finite, infinite and
+  solvable, or contains a free group on two generators, exactly in the three cases. The theorem
+  on fundamental domains holds for every Coxeter matrix and every system of reflections of a
+  proper metric space satisfying explicit conditions.
 branch: group theory
 entry_module: LeanPool.RegularTilings
 authors:
@@ -33,6 +35,8 @@ provenance_evidence: >-
   The author reports that an AI system predominantly produced the Lean proofs.
 main_declarations:
 - LeanPool.RegularTilings.exists_tiling
+- LeanPool.RegularTilings.exists_cellular_tiling
+- LeanPool.RegularTilings.exists_isometry_not_act
 - LeanPool.RegularTilings.MirrorSystem.IsTame.isChamberAction
 - LeanPool.RegularTilings.MirrorSystem.act_eq_self_iff
 - LeanPool.RegularTilings.MirrorSystem.IsTame.stabiliser_cases
@@ -54,6 +58,18 @@ main_results:
     upper half-plane, according to the sign of 1/p + 1/q - 1/2. The generators are the
     reflections in the sides of a triangle with angles pi/p, pi/2, pi/q, which is a strict
     fundamental domain with locally finite translates.
+- declaration: LeanPool.RegularTilings.exists_cellular_tiling
+  informal: >-
+    In the three cases the translates of a side of the triangle form a cell decomposition of the
+    space: the faces are homeomorphic to the plane and the edges to the line, every face has p
+    edges and every vertex is on q edges, a face having infinitely many edges if p = 0. The
+    isometries of the space which preserve the union of the edges and the set of the vertices
+    are those of the Coxeter group, except for the symbol {2, 0}, where 0 is an infinite order.
+- declaration: LeanPool.RegularTilings.exists_isometry_not_act
+  informal: >-
+    For the symbol {2, 0} the tiling is a family of parallel lines in the plane, without
+    vertices, and there is an isometry of the plane which preserves it and is not in the Coxeter
+    group.
 - declaration: LeanPool.RegularTilings.MirrorSystem.IsTame.isChamberAction
   informal: >-
     For an arbitrary Coxeter matrix with finitely many generators, if reflections of a proper

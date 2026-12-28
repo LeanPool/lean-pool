@@ -9,11 +9,14 @@ project:
     that W acts faithfully and properly on the sphere, the Euclidean plane or the upper
     half-plane, according to the sign of 1/p + 1/q - 1/2, its generators being the reflections
     in the sides of a triangle with angles pi/p, pi/2, pi/q, and that this triangle is a strict
-    fundamental domain; the stabilisers and the subgroups acting freely are determined. In the
-    three cases W is finite, infinite and solvable, or contains a free group on two generators,
-    and these are equivalences. The theorem on fundamental domains is proved for every Coxeter
-    matrix and every system of reflections of a metric space with the relations of the geometric
-    representation. These results are classical.
+    fundamental domain; the stabilisers and the subgroups acting freely are determined. The
+    faces and the edges of the tiling are cells, every face has p edges and every vertex is on q
+    edges, and W is the group of all the isometries which preserve the edges and the vertices,
+    except for the symbol with p = 2 and q infinite. In the three cases W is finite, infinite
+    and solvable, or contains a free group on two generators, and these are equivalences. The
+    theorem on fundamental domains is proved for every Coxeter matrix and every system of
+    reflections of a metric space with the relations of the geometric representation. These
+    results are classical.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -45,7 +48,8 @@ related_formalizations:
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/tree/73a7d440013a82130595f48e7dcef2fef71ee6f0
   relationship: adapts
   note: Source of the proofs, stated there for a group given by generators and relations. The
-    statements for Mathlib's Coxeter systems and the classification by 1/p + 1/q are added here.
+    statements for Mathlib's Coxeter systems, the classification by 1/p + 1/q and the numbers of
+    edges of a face and of a vertex are added here.
 - name: Tau Ceti, Coxeter groups and triangle groups
   id: https://github.com/TauCetiProject/TauCeti/tree/main/TauCeti/GroupTheory
   relationship: builds-on
@@ -56,6 +60,8 @@ status:
   sorry_in_definitions: 0
   main_results:
   - declaration: LeanPool.RegularTilings.exists_tiling
+  - declaration: LeanPool.RegularTilings.exists_cellular_tiling
+  - declaration: LeanPool.RegularTilings.exists_isometry_not_act
   - declaration: LeanPool.RegularTilings.MirrorSystem.IsTame.isChamberAction
   - declaration: LeanPool.RegularTilings.MirrorSystem.act_eq_self_iff
   - declaration: LeanPool.RegularTilings.MirrorSystem.IsTame.stabiliser_cases
