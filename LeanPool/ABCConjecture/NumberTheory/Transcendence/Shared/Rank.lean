@@ -9,17 +9,21 @@ module
 
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.LinearAlgebra.Matrix.Rank
+import TauCeti.LinearAlgebra.Dimension.RankNullity
+import TauCeti.LinearAlgebra.Matrix.Rank
 
 /-!
 # Shared matrix rank lemmas
 
 * Detection of rank by minors
-* Invariance by field extension
+* Invariance of ranges, injectivity and surjectivity by field extension, from `Matrix.rank_map`
+  in `TauCeti.LinearAlgebra.Matrix.Rank`
 * Sylvester's rank inequality
 
 `det_submatrix_ne_zero_iff` adapts and generalizes code from
 OAI/Computability/VPVNP/RankMinors.lean (OpenAI; Apache-2.0; see LICENSE).
-`finrank_map_add_finrank_inf_ker` adapts code from
+Rank-nullity on a submodule, `LinearMap.finrank_map_add_finrank_inf_ker`, comes from
+`TauCeti.LinearAlgebra.Dimension.RankNullity`; it replaces a copy adapted from
 OAI/Computability/RationalHitting/LaurentReduction.lean (same license).
 -/
 
@@ -114,19 +118,6 @@ theorem le_rank_iff_minor [Finite m] (M : Matrix m n K) (r : ℕ) :
   · rintro ⟨f, g, h⟩
     simpa only [Fintype.card_fin] using le_rank_of_submatrix_det_ne_zero h
 
-/-- Rank is invariant by field extension. -/
-theorem rank_map [Finite m] (M : Matrix m n K) (j : K →+* L) :
-    (M.map j).rank = M.rank := by
-  have eqv (r : ℕ) : r ≤ (M.map j).rank ↔ r ≤ M.rank := by
-    rw [le_rank_iff_minor, le_rank_iff_minor]
-    apply exists_congr
-    intro f
-    apply exists_congr
-    intro g
-    rw [← j.injective.ne_iff, map_zero, j.map_det]
-    rfl
-  exact le_antisymm ((eqv _).mp le_rfl) ((eqv _).mpr le_rfl)
-
 end Minors
 
 variable [Fintype n] [Fintype p]
@@ -184,29 +175,6 @@ lemma surjective_mulVec_map_iff [Finite m] (M : Matrix m n K) (j : K →+* L) :
     Function.Surjective (M.map j).mulVec ↔ Function.Surjective M.mulVec := by
   let := Fintype.ofFinite m
   rw [surjective_mulVec_iff_rank, surjective_mulVec_iff_rank, rank_map]
-
-end Matrix
-
-open Module in
-lemma LinearMap.finrank_map_add_finrank_inf_ker {L : Type*} [Field L] {V W : Type*}
-    [AddCommGroup V] [Module L V] [AddCommGroup W] [Module L W]
-    (f : V →ₗ[L] W) (U : Submodule L V) [FiniteDimensional L U] :
-    finrank L (U.map f) + finrank L ↥(U ⊓ f.ker) = finrank L U := by
-  have hr : (f.domRestrict U).range = U.map f := by
-    ext y
-    constructor
-    · rintro ⟨x, rfl⟩; exact ⟨x, x.property, rfl⟩
-    · rintro ⟨x, hx, rfl⟩; exact ⟨⟨x, hx⟩, rfl⟩
-  have hk : ((f.domRestrict U).ker).map U.subtype = U ⊓ f.ker := by
-    ext x
-    constructor
-    · rintro ⟨y, hy, rfl⟩; exact ⟨y.property, hy⟩
-    · rintro ⟨hx, hf⟩; exact ⟨⟨x, hx⟩, hf, rfl⟩
-  have hd := (f.domRestrict U).finrank_range_add_finrank_ker
-  rw [hr, ← Submodule.finrank_map_subtype_eq U, hk] at hd
-  exact hd
-
-namespace Matrix
 
 /-- Sylvester's rank inequality. -/
 lemma rank_add_rank_le_rank_mul_add_card {m n p K : Type*} [Field K] [Fintype n] [Finite p]
