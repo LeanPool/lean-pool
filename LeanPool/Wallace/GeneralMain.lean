@@ -40,13 +40,11 @@ def fullCharacterPackage (K : RationalCoordinatization G) : FullCharacterPackage
       (RationalTriangularPreprocess.codeIndex
         (RationalAssembly.fullCharacterPackage.embeddedCode
           K.embedding K.embedding_injective s)))
-    (fun s ↦ by
-      simpa [RationalAssembly.fullCharacterPackage,
-        RationalTriangularPreprocess.codeBasisVector] using
-        K.embedding_basisPreimage
-          (RationalTriangularPreprocess.codeIndex
-            (RationalAssembly.fullCharacterPackage.embeddedCode
-              K.embedding K.embedding_injective s)))
+    (fun s ↦
+      K.embedding_basisPreimage
+        (RationalTriangularPreprocess.codeIndex
+          (RationalAssembly.fullCharacterPackage.embeddedCode
+            K.embedding K.embedding_injective s)))
 
 /-- Every group with the paper's rational coordinatization inherits the complete topology
 conclusion from the unconditional rational construction. -/
