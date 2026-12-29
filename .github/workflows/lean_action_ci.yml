@@ -1489,7 +1489,6 @@ jobs:
           --repository "$REPOSITORY" --head "$PREVIOUS_HEAD" --base "$BASE_SHA"
 
       - name: Restore previously validated PR modules
-        id: project-build
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -1557,10 +1556,6 @@ jobs:
       - name: Install validation dependencies
         run: cd python && uv sync --locked
 
-      - name: Validate combined repository metadata
-        if: steps.project-build.outcome == 'success'
-        run: cd python && uv run python -m lean_pool.quality --repo .. --static-only
-
       - name: Validate combined challenge and submission pairs
         run: cd python && uv run python -m lean_pool.challenges --repo ..
 
@@ -1582,8 +1577,9 @@ jobs:
           PYTHONPATH=python python3 -m lean_pool.ci_validation_artifacts
           --event pull_request --head "$BUILD_HEAD" --previous-run "$PREVIOUS_RUN"
 
-      - name: Full validation when the prior artifact is unavailable
-        if: steps.project-build.outcome != 'success'
+      # The old build can come from project mode on a different main revision.
+      # Reuse pass receipts only after checking the current combined inputs.
+      - name: Validate combined Lean declarations and quality
         run: |
           set -euo pipefail
           (cd python && uv run python -m lean_pool.validation_cache lint --repo ..)

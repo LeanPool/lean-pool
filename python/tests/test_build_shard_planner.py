@@ -10,6 +10,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import yaml
 
 from lean_pool.validation_cache import GLOBAL_INPUTS
 
@@ -152,10 +153,12 @@ def _plan(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
     changed: list[str] | None = None,
+    *,
+    root: Path = ROOT,
     **environment: str,
 ) -> dict:
     """Run the planner's entry point against the repository tree."""
-    monkeypatch.chdir(ROOT)
+    monkeypatch.chdir(root)
     for name in (
         "COLD",
         "FORCE_FULL",
@@ -364,6 +367,51 @@ def test_only_pull_requests_leave_the_pool_build_aside(
     plan = _plan(monkeypatch, capsys, changed, **environment)
     assert plan["mode"] == mode
     assert plan.get("projects", "") == ("RowlandPrimes" if mode == "projects" else "")
+
+
+def test_rebase_validates_new_importer_outside_project_budget(
+    small_pool: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """A scoped build artifact cannot substitute for checking a new importer."""
+    changed = ["LeanPool/Other/Main.lean"]
+    env = {
+        "EVENT_NAME": "pull_request",
+        "CHANGED_FILES_PATH": str(small_pool / "changed"),
+    }
+    prior = _plan(monkeypatch, capsys, changed, root=small_pool, **env)
+    assert prior["mode"] == "projects"
+    assert prior["projects"] == "Other"
+
+    importer = small_pool / "LeanPool/NewImporter"
+    importer.mkdir()
+    (importer / "Main.lean").write_text(
+        "module\npublic import LeanPool.Other.Main\n"
+        + "-" * PLANNER["RECOMPILE_SECONDS"]
+    )
+    (importer / "Imports.lean").write_text("import LeanPool.NewImporter.Main\n")
+    subprocess.run(["git", "add", "LeanPool/NewImporter"], check=True)
+    after = _plan(monkeypatch, capsys, changed, root=small_pool, **env)
+    assert after["mode"] == "single"
+
+    workflow = yaml.safe_load((ROOT / PLANNER["LEAN_WORKFLOW"]).read_text())
+    steps = workflow["jobs"]["rebase"]["steps"]
+    commands = [step.get("run", "") for step in steps]
+    restore = next(
+        i for i, run in enumerate(commands) if "rebase_fastpath restore " in run
+    )
+    receipts = next(
+        i for i, run in enumerate(commands) if "ci_validation_artifacts" in run
+    )
+    validation = next(
+        i for i, run in enumerate(commands) if "validation_cache lint" in run
+    )
+    assert restore < receipts < validation
+    assert "if" not in steps[validation]
+    assert "lint-style LeanPool" in commands[validation]
+    assert "validation_cache quality" in commands[validation]
+    assert "--units" not in commands[validation]
 
 
 def test_formalization_metadata_does_not_add_dirty_projects(
