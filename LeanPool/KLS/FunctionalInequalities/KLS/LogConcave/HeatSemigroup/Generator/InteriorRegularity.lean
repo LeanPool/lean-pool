@@ -962,8 +962,8 @@ theorem toLp_mul_mem_closedWeightedOperator_domain_of_orthogonal (hνU : (ν : M
   obtain ⟨C₁, hC₁⟩ := (η.continuous.mul (η.continuous.mul
     hρc.continuous)).bounded_above_of_compact_support η.hasCompactSupport.mul_right
   have hwL : MemLp w 2 m := by
-    refine lt_of_le_of_lt (eLpNorm_le_tilted_of_sq_le m hνU (C := max C₁ 0)
-      (le_max_right _ _) u hwm fun x => ?_) ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt
+      (eLpNorm_le_tilted_of_sq_le m hνU (C := max C₁ 0) (le_max_right _ _) u hwm fun x => ?_) ?_)
     · have h1 : η x * (η x * tiltedDensity m U x) ≤ max C₁ 0 :=
         (le_abs_self _).trans ((hC₁ x).trans (le_max_left _ _))
       have h2 : 0 ≤ tiltedDensity m U x * ‖(u : V → ℝ) x‖ ^ 2 :=
@@ -979,8 +979,8 @@ theorem toLp_mul_mem_closedWeightedOperator_domain_of_orthogonal (hνU : (ν : M
   obtain ⟨C₂, hC₂⟩ := ((η.continuous.mul (η.continuous.mul hρc.continuous)).mul
     (hUc.norm.pow 2)).bounded_above_of_compact_support (η.hasCompactSupport.mul_right.mul_right)
   have hGL : MemLp G 2 m := by
-    refine lt_of_le_of_lt (eLpNorm_le_tilted_of_sq_le m hνU (C := max C₂ 0)
-      (le_max_right _ _) u hGm fun x => ?_) ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt
+      (eLpNorm_le_tilted_of_sq_le m hνU (C := max C₂ 0) (le_max_right _ _) u hGm fun x => ?_) ?_)
     · have h1 : η x * (η x * tiltedDensity m U x) * ‖gradient U x‖ ^ 2 ≤ max C₂ 0 :=
         (le_abs_self _).trans ((hC₂ x).trans (le_max_left _ _))
       have h2 : 0 ≤ tiltedDensity m U x * ‖(u : V → ℝ) x‖ ^ 2 :=

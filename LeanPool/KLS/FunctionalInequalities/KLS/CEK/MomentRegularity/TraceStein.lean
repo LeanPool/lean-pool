@@ -907,10 +907,10 @@ theorem exists_regular_moment_weak_stein_coupling :
     (EuclideanSpace ℝ (Fin n)), IsCompact S → MemLp (fun x => -hessianMatrix u x j i + ∑ a : Fin
     n, (T x j i a * fderiv ℝ W (gradient u x) (EuclideanSpace.basisFun (Fin n) ℝ a) +
     hessianMatrix u x i a * ∑ b : Fin n, hessianMatrix u x j b * hessianMatrix W (gradient u x) b
-    a)) 2 ((volume : Measure (EuclideanSpace ℝ (Fin n))).restrict S)) ∧ (let Q := fun x i j =>
-    -hessianMatrix u x j i + ∑ a : Fin n, (T x j i a * fderiv ℝ W (gradient u x)
-    (EuclideanSpace.basisFun (Fin n) ℝ a) + hessianMatrix u x i a * ∑ b : Fin n, hessianMatrix u x
-    j b * hessianMatrix W (gradient u x) b a)
+    a)) 2 ((volume : Measure (EuclideanSpace ℝ (Fin n))).restrict S)) ∧ (
+    let Q := fun x i j => -hessianMatrix u x j i + ∑ a : Fin n, (T x j i a * fderiv ℝ W
+      (gradient u x) (EuclideanSpace.basisFun (Fin n) ℝ a) + hessianMatrix u x i a *
+      ∑ b : Fin n, hessianMatrix u x j b * hessianMatrix W (gradient u x) b a)
     let R := fun x => (hessianMatrix u x)⁻¹
     let D := fun x k b a => -((R x * (Matrix.of fun c d => T x k c d) * R x) b a)
     let J := fun x i j a => ∑ b : Fin n, R x b a * T x b i j

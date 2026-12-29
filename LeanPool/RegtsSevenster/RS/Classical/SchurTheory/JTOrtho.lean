@@ -108,8 +108,8 @@ theorem jtChar_orthonormal (μ : YoungDiagram) :
         colourChar (jtComp μ σ) π * colourChar (jtComp μ τ) π : ℕ) =
       n.factorial * Fintype.card {s : Sym (Fin μ.rowLens.length × Fin
         μ.rowLens.length) n //
-        (∀ a, (∑ b : Fin μ.rowLens.length, s.1.count (a, b)) = jtComp μ σ a) ∧
-        (∀ b, (∑ a : Fin μ.rowLens.length, s.1.count (a, b)) = jtComp μ τ b)}
+        (∀ a, (∑ b : Fin μ.rowLens.length, s.val.count (a, b)) = jtComp μ σ a) ∧
+        (∀ b, (∑ a : Fin μ.rowLens.length, s.val.count (a, b)) = jtComp μ τ b)}
           := by
     intro σ τ _ _
     rw [Finset.sum_congr rfl (fun (π : Equiv.Perm (Fin n)) (_ : π ∈ Finset.univ)
@@ -120,8 +120,8 @@ theorem jtChar_orthonormal (μ : YoungDiagram) :
   have hstep4 : ∀ (σ τ : Equiv.Perm (Fin μ.rowLens.length)),
       (hσ : ∀ i, 0 ≤ jtSigned μ σ i) → (hτ : ∀ i, 0 ≤ jtSigned μ τ i) →
       Fintype.card {s : Sym (Fin μ.rowLens.length × Fin μ.rowLens.length) n //
-        (∀ a, (∑ b : Fin μ.rowLens.length, s.1.count (a, b)) = jtComp μ σ a) ∧
-        (∀ b, (∑ a : Fin μ.rowLens.length, s.1.count (a, b)) = jtComp μ τ b)} =
+        (∀ a, (∑ b : Fin μ.rowLens.length, s.val.count (a, b)) = jtComp μ σ a) ∧
+        (∀ b, (∑ a : Fin μ.rowLens.length, s.val.count (a, b)) = jtComp μ τ b)} =
       Fintype.card {W : ∀ a : Fin μ.rowLens.length, Sym (Fin μ.rowLens.length)
         (jtComp μ σ a) //
         ∀ b : Fin μ.rowLens.length, (∑ a : Fin μ.rowLens.length, (W a).1.count

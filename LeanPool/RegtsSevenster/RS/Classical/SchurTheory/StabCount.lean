@@ -86,7 +86,7 @@ theorem ofFibrePerms_def (f : Fin n → Fin N)
 /-- The inverse of the fixing equivalence is `ofFibrePerms`. -/
 theorem fixingEquiv_symm_apply (f : Fin n → Fin N)
     (σ : ∀ j : Fin N, Perm {i : Fin n // f i = j}) :
-    ((fixingEquiv f).symm σ : {π : Perm (Fin n) // f ∘ π = f}).1 =
+    ((fixingEquiv f).symm σ : {π : Perm (Fin n) // f ∘ π = f}).val =
       ofFibrePerms f σ :=
   rfl
 

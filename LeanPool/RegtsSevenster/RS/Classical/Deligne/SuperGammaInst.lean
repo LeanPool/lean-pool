@@ -461,7 +461,7 @@ private theorem superOddSquare_inv_evenMap_one :
         lineTensorEquiv).symm.toLinearMap (1 : ℂ) = _
   have hg : (LinearEquiv.funUnique (Fin 1) ℂ ℂ).symm 1 = oddGen :=
     rfl
-  simp only [LinearEquiv.coe_coe, LinearEquiv.trans_symm,
+  simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.trans_symm,
     LinearEquiv.trans_apply, lineTensorEquiv,
     TensorProduct.lid_symm_apply, TensorProduct.congr_symm_tmul,
     hg]
@@ -515,7 +515,7 @@ private theorem raw_coherence (E : ℂ →ₗ[ℂ] ((Fin 0 → ℂ) ⊗[ℂ] (Fi
         (TensorProduct.rid ℂ (Fin 1 → ℂ)).symm.toLinearMap)
         x) := by
   simp only [LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, TensorProduct.lid_symm_apply,
+    LinearEquiv.coe_toLinearMap, TensorProduct.lid_symm_apply,
     TensorProduct.rid_symm_apply, LinearMap.inl_apply,
     LinearMap.inr_apply, LinearMap.prodMap_apply,
     TensorProduct.map_tmul, LinearMap.id_apply, map_zero, hE]

@@ -40,7 +40,7 @@ theorem t_count (v : Fin k → ℕ)
               Sym (Fin k)
                 (((v i : ℤ) + ((σ i : Fin k) : ℕ) -
                   (i : ℕ)).toNat) //
-              ∀ j : Fin k, (∑ i, (W i).1.count j) =
+              ∀ j : Fin k, (∑ i, (W i).val.count j) =
                 ((v j : ℤ) + ((τ j : Fin k) : ℕ) -
                   (j : ℕ)).toNat} : ℂ)
           else 0)) = 1 := by
@@ -57,13 +57,13 @@ theorem t_count (v : Fin k → ℕ)
           Sym (Fin k)
             (((v i : ℤ) + ((σ i : Fin k) : ℕ) -
               (i : ℕ)).toNat) //
-          ∀ j : Fin k, (∑ i, (W i).1.count j) =
+          ∀ j : Fin k, (∑ i, (W i).val.count j) =
             (diagExp v - stairShift τ) j}) =
         Fintype.card {W : ∀ i : Fin k,
           Sym (Fin k)
             (((v i : ℤ) + ((σ i : Fin k) : ℕ) -
               (i : ℕ)).toNat) //
-          ∀ j : Fin k, (∑ i, (W i).1.count j) =
+          ∀ j : Fin k, (∑ i, (W i).val.count j) =
             ((v j : ℤ) + ((τ j : Fin k) : ℕ) -
               (j : ℕ)).toNat} from
         Fintype.card_congr (Equiv.subtypeEquivRight fun W =>

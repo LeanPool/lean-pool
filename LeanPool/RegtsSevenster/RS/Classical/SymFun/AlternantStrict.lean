@@ -104,7 +104,7 @@ theorem alternant_coeff_strict (e w : Fin k → ℕ)
     rw [ite_eq_right (fun hc => ?_), mul_zero]
     have hpt : ∀ i : Fin k, e (τ i) = w i := by
       intro i
-      have h1 := congrArg (fun f : Fin k →₀ ℕ => f i) hc
+      have h1 := congrArg (fun f : Fin k →₀ ℕ => f i) hc.symm
       rw [sum_single_apply, sum_single_apply] at h1
       exact h1
     exact heq (perm_eq_one_of_strict e w hw he τ hpt)

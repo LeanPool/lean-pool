@@ -81,7 +81,7 @@ theorem exists_approx_eigenvector_of_gap (T : H₀ →ₗ.[ℝ] H₁) (hT : T.Is
   have hAz : adjointComp T z = lam • (f - (u : H₀)) := by
     have h := adjointComp_resolventDomain T hT hd hs f hmem
     rwa [inv_inv] at h
-  have hzu : (⟨(z : H₀), z.2.2⟩ : T.domain) = u := rfl
+  have hzu : (⟨(z : H₀), z.property.2⟩ : T.domain) = u := rfl
   -- orthogonality to `ker T`
   have horth : ∀ k : T.domain, T k = 0 → ⟪(u : H₀), (k : H₀)⟫ = 0 := by
     intro k hk
@@ -98,7 +98,7 @@ theorem exists_approx_eigenvector_of_gap (T : H₀ →ₗ.[ℝ] H₁) (hT : T.Is
   have heq : 2 * lam * ‖(y : H₀) - (u : H₀)‖ ^ 2 =
       ⟪T u, T y - T u⟫ - lam * ⟪(u : H₀), (y : H₀) - (u : H₀)⟫ := by
     have hpair : ⟪adjointComp T z, (y : H₀) - (u : H₀)⟫ = ⟪T u, T (y - u)⟫ :=
-      inner_adjointComp hd z (y - u).2
+      inner_adjointComp hd z (y - u).property
     rw [LinearPMap.map_sub] at hpair
     have hcalc : ⟪adjointComp T z - lam • (z : H₀), (y : H₀) - (u : H₀)⟫ =
         2 * lam * ‖(y : H₀) - (u : H₀)‖ ^ 2 := by

@@ -305,7 +305,7 @@ theorem exists_symm_normSq_grad0_step_sub_le (hCpos : 0 < C) {k : ℕ} (h : Fiel
         energy_smul,
       ← h0]
     simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul]
-    exact mul_nonneg C.2 hdef
+    exact mul_nonneg C.coe_nonneg hdef
   · have e : gradField Tbar (step Tbar h) - (scale Tbar h)⁻¹ • gradField Tbar (gradField Tbar h) =
         (-(scale Tbar h)⁻¹) •
           (gradField Tbar (gradField Tbar h) - scale Tbar h • gradField Tbar (step Tbar h)) := by

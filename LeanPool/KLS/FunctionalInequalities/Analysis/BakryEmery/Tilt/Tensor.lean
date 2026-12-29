@@ -424,12 +424,12 @@ theorem taylorTensor_const_smul (μ : Measure E) (a : ℝ) (f : E → H) (d : �
     · let L : H →L[ℝ] H := a • ContinuousLinearMap.id ℝ H
       let L' : H →L[ℝ] H := a⁻¹ • ContinuousLinearMap.id ℝ H
       let e : H ≃L[ℝ] H :=
-        ContinuousLinearEquiv.equivOfInverse L L'
+        ContinuousLinearEquiv.ofContinuousLinearMap L L'
           (by
-            intro x
+            ext x
             simp [L, L', ha])
           (by
-            intro x
+            ext x
             simp [L, L', ha])
       have he : ∀ x : H, e x = a • x := by
         intro x

@@ -39,13 +39,13 @@ theorem norm_le_of_gap {C : ℝ}
     (u : (adjointComp T).domain)
     (hu : ∀ k : T.domain, T k = 0 → ⟪(u : H₀), (k : H₀)⟫ = 0) :
     ‖(u : H₀)‖ ≤ C * ‖adjointComp T u‖ ∧
-      ‖T ⟨(u : H₀), u.2.2⟩‖ ^ 2 = ⟪adjointComp T u, (u : H₀)⟫ ∧
+      ‖T ⟨(u : H₀), u.property.2⟩‖ ^ 2 = ⟪adjointComp T u, (u : H₀)⟫ ∧
       ⟪adjointComp T u, (u : H₀)⟫ ≤ C * ‖adjointComp T u‖ ^ 2 := by
     have hgap' :
-        ‖(u : H₀)‖ ^ 2 ≤ C * ‖T ⟨(u : H₀), u.2.2⟩‖ ^ 2 :=
-      hgap ⟨(u : H₀), u.2.2⟩ hu
+        ‖(u : H₀)‖ ^ 2 ≤ C * ‖T ⟨(u : H₀), u.property.2⟩‖ ^ 2 :=
+      hgap ⟨(u : H₀), u.property.2⟩ hu
     have henergy :
-        ‖T ⟨(u : H₀), u.2.2⟩‖ ^ 2 =
+        ‖T ⟨(u : H₀), u.property.2⟩‖ ^ 2 =
           ⟪adjointComp T u, (u : H₀)⟫ :=
       (inner_adjointComp_self (T := T) hd u).symm
     have hcs :
@@ -54,10 +54,10 @@ theorem norm_le_of_gap {C : ℝ}
       real_inner_le_norm _ _
     rcases le_total 0 C with hC | hC
     · by_cases hu0 : (u : H₀) = 0
-      · have hz : (⟨(u : H₀), u.2.2⟩ : T.domain) = 0 := by
+      · have hz : (⟨(u : H₀), u.property.2⟩ : T.domain) = 0 := by
           apply Subtype.ext
           exact hu0
-        have hTzero : T ⟨(u : H₀), u.2.2⟩ = 0 := by
+        have hTzero : T ⟨(u : H₀), u.property.2⟩ = 0 := by
           rw [hz]
           simp
         have hAu : adjointComp T u = 0 :=
@@ -88,20 +88,20 @@ theorem norm_le_of_gap {C : ℝ}
         refine ⟨hnorm, henergy, ?_⟩
         nlinarith [hcs, hmul]
     · have hTnonneg :
-          0 ≤ ‖T ⟨(u : H₀), u.2.2⟩‖ ^ 2 :=
+          0 ≤ ‖T ⟨(u : H₀), u.property.2⟩‖ ^ 2 :=
         sq_nonneg _
       have hCnonpos :
-          C * ‖T ⟨(u : H₀), u.2.2⟩‖ ^ 2 ≤ 0 :=
+          C * ‖T ⟨(u : H₀), u.property.2⟩‖ ^ 2 ≤ 0 :=
         mul_nonpos_of_nonpos_of_nonneg hC hTnonneg
       have hu_norm : ‖(u : H₀)‖ ^ 2 = 0 := by
         nlinarith [hgap', hCnonpos]
       have hu0 : (u : H₀) = 0 := by
         apply norm_eq_zero.mp
         nlinarith [hu_norm]
-      have hz : (⟨(u : H₀), u.2.2⟩ : T.domain) = 0 := by
+      have hz : (⟨(u : H₀), u.property.2⟩ : T.domain) = 0 := by
         apply Subtype.ext
         exact hu0
-      have hTzero : T ⟨(u : H₀), u.2.2⟩ = 0 := by
+      have hTzero : T ⟨(u : H₀), u.property.2⟩ = 0 := by
         rw [hz]
         simp
       have hAu : adjointComp T u = 0 :=
@@ -133,7 +133,7 @@ private theorem exists_orthogonal_ker_adjointComp_eq (y : (adjointComp T).domain
       change (a : H₀) = x at ha
       change T a = 0 at hTa
       subst x
-      exact ⟨a.2, hTa⟩
+      exact ⟨a.property, hTa⟩
     · rintro ⟨hx, hTx⟩
       exact ⟨⟨x, hx⟩, rfl, hTx⟩
   have hKclosed : IsClosed (K : Set H₀) := by
@@ -152,7 +152,7 @@ private theorem exists_orthogonal_ker_adjointComp_eq (y : (adjointComp T).domain
   · intro k hk
     exact
       K.starProjection_inner_eq_zero (y : H₀) (k : H₀)
-        ((hK k).2 ⟨k.2, hk⟩)
+        ((hK k).2 ⟨k.property, hk⟩)
   · change adjointComp T (y - ⟨p, hpA⟩) = adjointComp T y
     rw [LinearPMap.map_sub, hAp, sub_zero]
 
@@ -172,7 +172,7 @@ theorem exists_adjointComp_eq_of_gap {C : ℝ}
     apply mem_closure_range_of_inner_eq_zero T hT hd g
     intro k hk
     exact
-      hg ⟨(k : H₀), k.2.2⟩
+      hg ⟨(k : H₀), k.property.2⟩
         ((adjointComp_eq_zero_iff T hd k).1 hk)
   obtain ⟨a, ha, halim⟩ := mem_closure_iff_seq_limit.1 hgcl
   have hrep (n : ℕ) :
@@ -254,12 +254,12 @@ theorem eq_of_adjointComp_eq (u v : (adjointComp T).domain)
     have hAw : adjointComp T w = 0 := by
       change adjointComp T (u - v) = 0
       rw [LinearPMap.map_sub, huv, sub_self]
-    have hTw : T ⟨(w : H₀), w.2.2⟩ = 0 :=
+    have hTw : T ⟨(w : H₀), w.property.2⟩ = 0 :=
       (adjointComp_eq_zero_iff T hd w).mp hAw
     have hinneru : ⟪(u : H₀), (w : H₀)⟫_ℝ = 0 := by
-      exact hu ⟨(w : H₀), w.2.2⟩ hTw
+      exact hu ⟨(w : H₀), w.property.2⟩ hTw
     have hinnerv : ⟪(v : H₀), (w : H₀)⟫_ℝ = 0 := by
-      exact hv ⟨(w : H₀), w.2.2⟩ hTw
+      exact hv ⟨(w : H₀), w.property.2⟩ hTw
     have hww : ⟪(w : H₀), (w : H₀)⟫_ℝ = 0 := by
       change ⟪(u : H₀) - (v : H₀), (w : H₀)⟫_ℝ = 0
       rw [inner_sub_left, hinneru, hinnerv, sub_zero]

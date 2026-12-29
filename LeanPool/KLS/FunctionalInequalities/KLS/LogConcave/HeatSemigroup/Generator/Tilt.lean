@@ -96,7 +96,7 @@ theorem tiltAverage_adjointComp_eq (hνU : (ν : Measure V) = m.tilted (-U))
         (⇑(adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) F)) z =
       ⟪z, tiltAverage (ν : Measure V)
         (⇑(hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-          ⟨(F : Lp ℝ 2 (ν : Measure V)), F.2.2⟩)) z⟫ := by
+          ⟨(F : Lp ℝ 2 (ν : Measure V)), F.property.2⟩)) z⟫ := by
   obtain ⟨fn, hfn, hfnc, h0, h1⟩ := hν.exists_seq_smooth_tendsto_adjointComp m hi hνU hU F
   let x : ℕ → (adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi)).domain :=
     fun n => ⟨_, hν.toLp_mem_adjointComp_domain m hi hνU hU (hfn n) (hfnc n)⟩
@@ -130,7 +130,7 @@ theorem taylorTensor_adjointComp_eq (hνU : (ν : Measure V) = m.tilted (-U))
         (d + 1) =
       symmetrizeML (appendInner (taylorTensor (ν : Measure V)
         (⇑(hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-          ⟨(F : Lp ℝ 2 (ν : Measure V)), F.2.2⟩)) d)) :=
+          ⟨(F : Lp ℝ 2 (ν : Measure V)), F.property.2⟩)) d)) :=
   taylorTensor_succ_of_eq_inner (ν : Measure V) (contDiff_tiltAverage_Lp _ hexp _)
     (funext fun z => tiltAverage_adjointComp_eq m hν hi hνU hU hexp F z) d
 

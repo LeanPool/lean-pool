@@ -48,7 +48,7 @@ theorem pow_inv_two_antitone {i j : ℕ} (h : i ≤ j) :
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [pow_add]
   have hk : ((2 : ℝ≥0∞)⁻¹) ^ k ≤ (1 : ℝ≥0∞) ^ k :=
-    pow_le_pow_left' (ENNReal.inv_lt_one.mpr (by norm_num)).le k
+    pow_le_pow_left (ENNReal.inv_lt_one.mpr (by norm_num)).le k
   rw [one_pow] at hk
   calc ((2 : ℝ≥0∞)⁻¹) ^ i * ((2 : ℝ≥0∞)⁻¹) ^ k
       ≤ ((2 : ℝ≥0∞)⁻¹) ^ i * 1 := mul_le_mul' le_rfl hk
