@@ -140,7 +140,7 @@ noncomputable def onePointAssemble (f : C₀(X, ℝ)) (c : ℝ) : C₀(OnePoint 
   ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty
     (OnePoint.continuousMapMk (f.toContinuousMap + ContinuousMap.const X c) c (by
       rw [Filter.coclosedCompact_eq_cocompact]
-      simpa only [ContinuousMap.coe_add, ContinuousMap.coe_const, Pi.add_apply, zero_add]
+      simpa only [FunLike.coe_add, ContinuousMap.coe_const, Pi.add_apply, zero_add]
         using! (zero_at_infty f).add_const c))
 
 omit [LocallyCompactSpace X] [SecondCountableTopology X] in

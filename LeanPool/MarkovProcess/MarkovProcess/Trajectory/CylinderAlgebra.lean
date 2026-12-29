@@ -57,8 +57,8 @@ def IsBoundedCylinder (G : ContinuousPath alpha → ℝ) : Prop :=
 
 /-- Restriction of a family of states indexed by a finite set of times to a smaller set. -/
 def finsetRestrict {I J : Finset ℝ≥0} (hIJ : I ⊆ J) : C(J → alpha, I → alpha) :=
-  ⟨fun path i ↦ path ⟨(i : ℝ≥0), hIJ i.2⟩,
-    continuous_pi fun i ↦ continuous_apply (⟨(i : ℝ≥0), hIJ i.2⟩ : J)⟩
+  ⟨fun path i ↦ path ⟨(i : ℝ≥0), hIJ i.property⟩,
+    continuous_pi fun i ↦ continuous_apply (⟨(i : ℝ≥0), hIJ i.property⟩ : J)⟩
 
 @[simp]
 theorem finsetRestrict_finsetEvaluation {I J : Finset ℝ≥0} (hIJ : I ⊆ J)
@@ -104,7 +104,7 @@ variable (alpha) in
 functions vanishing at infinity on the state space. -/
 def coordinateSubalgebra : Subalgebra ℝ C(ContinuousPath alpha, ℝ) :=
   Algebra.adjoin ℝ {G | ∃ (t : ℝ≥0) (f : C₀(alpha, ℝ)),
-    G = (f : C(alpha, ℝ)).comp ⟨fun omega ↦ omega t, continuous_eval t⟩}
+    G = f.toContinuousMap.comp ⟨fun omega ↦ omega t, continuous_eval t⟩}
 
 /-- Every element of the coordinate algebra is a bounded cylinder functional. -/
 theorem isBoundedCylinder_of_mem_coordinateSubalgebra {G : C(ContinuousPath alpha, ℝ)}
@@ -139,7 +139,7 @@ theorem coordinateSubalgebra_separatesPoints [T3Space alpha] [LocallyCompactSpac
       (isClosed_singleton : IsClosed ({eta t} : Set alpha)) (Set.disjoint_singleton.mpr ht)
   let f0 : C₀(alpha, ℝ) := ⟨f, HasCompactSupport.is_zero_at_infty hfcompact⟩
   let G : C(ContinuousPath alpha, ℝ) :=
-    (f0 : C(alpha, ℝ)).comp ⟨fun path ↦ path t, continuous_eval t⟩
+    f0.toContinuousMap.comp ⟨fun path ↦ path t, continuous_eval t⟩
   refine ⟨G, ⟨G, ⟨Algebra.subset_adjoin ⟨t, f0, rfl⟩, rfl⟩⟩, ?_⟩
   change f (omega t) ≠ f (eta t)
   rw [hfone (Set.mem_singleton _), hfzero (Set.mem_singleton _)]

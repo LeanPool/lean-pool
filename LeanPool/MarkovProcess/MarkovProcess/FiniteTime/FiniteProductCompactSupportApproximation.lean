@@ -32,9 +32,9 @@ theorem exists_coordinate_cutoffs_of_hasCompactSupport
     ∃ (φ : I → C₀(α, ℝ)) (B : Set (I → α)),
       IsCompact B ∧
       (∀ i x, 0 ≤ φ i x ∧ φ i x ≤ 1) ∧
-      Set.EqOn (∏ i, coordinate i ((φ i : C₀(α, ℝ)) : C(α, ℝ))) 1 (tsupport f) ∧
+      Set.EqOn (∏ i, coordinate i (φ i).toContinuousMap) 1 (tsupport f) ∧
       tsupport f ⊆ B ∧
-      Set.EqOn (∏ i, coordinate i ((φ i : C₀(α, ℝ)) : C(α, ℝ))) 0 Bᶜ := by
+      Set.EqOn (∏ i, coordinate i (φ i).toContinuousMap) 0 Bᶜ := by
   classical
   have hprojection (i : I) : IsCompact ((fun x : I → α ↦ x i) '' tsupport f) :=
     f.hasCompactSupport.image (continuous_apply i)
@@ -79,14 +79,14 @@ theorem exists_coordinateC0Subalgebra_near_compactlySupported [Finite I]
   classical
   obtain ⟨φ, B, hBcompact, hφrange, hcutoff_one, hsupport_subset, hcutoff_zero⟩ :=
     exists_coordinate_cutoffs_of_hasCompactSupport f
-  let q : C(I → α, ℝ) := ∏ i, coordinate i (((φ i : C₀(α, ℝ)) : C(α, ℝ)))
+  let q : C(I → α, ℝ) := ∏ i, coordinate i (φ i).toContinuousMap
   obtain ⟨g, hgmem, hgnear⟩ :=
     exists_coordinateC0Subalgebra_near_on_isCompact (f := f.toContinuousMap) hBcompact hepsilon
   refine ⟨q * g, ?_, fun x ↦ ?_⟩
   · have hqmem : q ∈ coordinateC0Subalgebra (I := I) (α := α) := by
       dsimp only [q]
       have hprod (s : Finset I) :
-          (∏ i ∈ s, coordinate i (((φ i : C₀(α, ℝ)) : C(α, ℝ)))) ∈
+          (∏ i ∈ s, coordinate i (φ i).toContinuousMap) ∈
             coordinateC0Subalgebra (I := I) (α := α) := by
         induction s using Finset.induction_on with
         | empty => exact (coordinateC0Subalgebra (I := I) (α := α)).one_mem
