@@ -79,11 +79,11 @@ theorem chainEulerChar_fixed_eq_one [Finite G] {P : Subgroup G} (hP : IsPGroup p
       exact Subtype.ext ((toConjAct_smul_eq_iff _ _).2 (h ⟨g, hg, rfl⟩))
   let φ : PSubgroupPoset G p → PSubgroupPoset G p := fun R =>
     if h : Q' ≤ Subgroup.normalizer ((R : Subgroup G) : Set G) then
-      ⟨R.1 ⊔ Q', fun h' => R.2.1 (eq_bot_iff.2 (le_sup_left.trans h'.le)),
-        sup_comm Q' R.1 ▸ hQ'p.to_sup_of_normal_right' R.2.2 h⟩
+      ⟨R.val ⊔ Q', fun h' => R.property.1 (eq_bot_iff.2 (le_sup_left.trans h'.le)),
+        sup_comm Q' R.val ▸ hQ'p.to_sup_of_normal_right' R.property.2 h⟩
     else R
   have hφ : ∀ R : PSubgroupPoset G p, Q' ≤ Subgroup.normalizer ((R : Subgroup G) : Set G) →
-      (φ R : Subgroup G) = R.1 ⊔ Q' := fun R h => by simp only [φ, h, ↓reduceDIte]
+      (φ R : Subgroup G) = R.val ⊔ Q' := fun R h => by simp only [φ, h, ↓reduceDIte]
   have hQ'norm : Q' ≤ Subgroup.normalizer (Q' : Set G) := Subgroup.le_normalizer
   rw [chainEulerChar_subtype]
   set S := univ.filter fun x : PSubgroupPoset G p => ∀ g ∈ Q, g • x = x
@@ -93,7 +93,7 @@ theorem chainEulerChar_fixed_eq_one [Finite G] {P : Subgroup G} (hP : IsPGroup p
   -- `R ⊔ Q'` is normalized by `Q'`
   have hsupnorm : ∀ R : PSubgroupPoset G p,
       Q' ≤ Subgroup.normalizer ((R : Subgroup G) : Set G) →
-      Q' ≤ Subgroup.normalizer ((R.1 ⊔ Q' : Subgroup G) : Set G) := by
+      Q' ≤ Subgroup.normalizer ((R.val ⊔ Q' : Subgroup G) : Set G) := by
     intro R h g hg
     rw [← toConjAct_smul_eq_iff, Subgroup.smul_sup, (toConjAct_smul_eq_iff _ _).2 (h hg),
       (toConjAct_smul_eq_iff _ _).2 (hQ'norm hg)]
