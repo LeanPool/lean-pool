@@ -58,7 +58,7 @@ private theorem compress_products (a : Fin r → Pos i k → F) (b : Fin r → P
       ∑ l, a (e l) x * b (e l) y * c' l z = ∑ l, a l x * b l y * c l z := by
   classical
   let M := products a b
-  rw [Matrix.rank_eq_finrank_span_cols]
+  rw [← Matrix.finrank_span_range_col]
   obtain ⟨v, hv, heq, _⟩ := Submodule.exists_fun_fin_finrank_span_eq F (Set.range M.col)
   choose e he using hv
   have hmem (z : Pos i j) : ∑ l, c l z • M.col l ∈ Submodule.span F (Set.range v) := by
@@ -270,7 +270,7 @@ private theorem pad_fixed {n p q i : ℕ} (hn : 2 ≤ n) (hi : 0 < i)
   have hn' : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
   have hi' : 1 ≤ (i : ℝ) := by exact_mod_cast hi
   have h := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hp (Real.log_nonneg hi'))
-  rw [mul_assoc, Real.exp_nat_mul, Real.exp_nat_mul, Real.exp_log (by positivity),
+  rw [mul_assoc, Real.exp_natCast_mul, Real.exp_natCast_mul, Real.exp_log (by positivity),
     ← Real.rpow_def_of_pos hn'] at h
   have h' := pow_le_pow_left₀ (Real.rpow_nonneg hn'.le (Real.log i))
     (Nat.le_ceil ((n : ℝ) ^ Real.log i)) q
@@ -493,7 +493,7 @@ theorem density_power_lower (w : Fin i → Fin j → Fin k → F)
     Real.log_nonneg (by exact_mod_cast hi)
   rw [supportSize_power] at hd
   simp only [Nat.cast_pow, Real.log_pow] at hd
-  rw [homogeneous F (hlog hi) (hlog hj) (hlog hk) (Nat.cast_nonneg _), Real.exp_nat_mul] at hd
+  rw [homogeneous F (hlog hi) (hlog hj) (hlog hk) (Nat.cast_nonneg _), Real.exp_natCast_mul] at hd
   rw [density, mul_pow, div_pow, div_mul_eq_mul_div, div_le_iff₀ (by positivity),
     mul_pow, mul_pow, mul_comm (rankW _ : ℝ)]
   exact hd

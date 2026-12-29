@@ -662,7 +662,7 @@ private theorem byEnergy (m : ℕ) (a : Wedge r →₀ F) (ha : ∀ i ∈ a.supp
   have hi : Function.Injective g := by
     rintro ⟨n, v⟩ ⟨n', v'⟩ h
     change v.val = v'.val at h
-    have e : n = n' := Fin.ext (v.2.symm.trans (h ▸ v'.2))
+    have e : n = n' := Fin.ext (v.property.symm.trans (h ▸ v'.property))
     subst n'
     rw [Subtype.ext h]
   have sub : a.support ⊆ univ.image g := by

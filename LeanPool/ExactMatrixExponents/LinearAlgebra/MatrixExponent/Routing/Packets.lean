@@ -34,7 +34,7 @@ theorem half_independent (k V I : Type) [Field k] [Finite k]
       2 * (Finset.univ.filter (fun x : I → V => LinearIndependent k x)).card := by
   let : Fintype k := Fintype.ofFinite k
   let D := {x : I → V // ¬ LinearIndependent k x}
-  choose c hc hn using fun x : D => Fintype.not_linearIndependent_iff.mp x.2
+  choose c hc hn using fun x : D => Fintype.not_linearIndependent_iff.mp x.property
   have correction (a : I → k) (ha : ∃ i, a i ≠ 0) (v : V) :
       ∃ y : I → V, ∑ i, a i • y i = v := by
     obtain ⟨j, hj⟩ := ha

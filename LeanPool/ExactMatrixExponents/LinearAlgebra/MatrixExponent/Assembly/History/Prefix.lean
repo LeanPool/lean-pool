@@ -38,7 +38,7 @@ theorem series_eval {a b c : E → S} {W : X → S × S} {U : Y → S × S}
       hf.entry () v x k (u ∘ Sum.inl) * hg.entry () v k y (u ∘ Sum.inr) := by
   let T := {e // b e = v}
   let fill (t : T → Bool) (e : E) := if h : b e = v then t ⟨e, h⟩ else false
-  let z (e : T) := k e.1
+  let z (e : T) := k e.val
   change (∑ t, hf.entry () v x (fill t) (u ∘ Sum.inl) * hg.entry () v (fill t) y (u ∘ Sum.inr)) = _
   rw [Fintype.sum_eq_single z]
   · have he (e) (h : b e = v) : fill z e = k e := by simp [fill, h, z]

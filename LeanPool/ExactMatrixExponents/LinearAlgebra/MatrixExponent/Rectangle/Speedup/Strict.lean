@@ -292,7 +292,7 @@ theorem value_pow (F : Type*) [Field F] {i j k : ℕ} (hi : 0 < i) (hj : 0 < j) 
     (n : ℕ) : value F (i ^ n) (j ^ n) (k ^ n) = (value F i j k) ^ n := by
   have hlog {m : ℕ} (hm : 0 < m) := Real.log_nonneg (by exact_mod_cast hm : 1 ≤ (m : ℝ))
   simp only [value, Nat.cast_pow, Real.log_pow]
-  rw [homogeneous F (hlog hi) (hlog hj) (hlog hk) (Nat.cast_nonneg _), Real.exp_nat_mul]
+  rw [homogeneous F (hlog hi) (hlog hj) (hlog hk) (Nat.cast_nonneg _), Real.exp_natCast_mul]
 
 variable {F : Type} [Field F] {i j k : ℕ}
 

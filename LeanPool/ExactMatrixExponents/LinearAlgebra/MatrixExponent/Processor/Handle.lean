@@ -28,7 +28,7 @@ variable {F : Type} [Field F] [Fintype F] {N l n d r h B : ℕ}
 
 open Classical in
 private def localCoeff (v : Local s) :=
-  Encoded.localize (source s) (target s) (A.ExtraSymbol hn N s.report.1)
+  Encoded.localize (source s) (target s) (A.ExtraSymbol hn N s.report.val)
     (fun j x => C.joint s.report s.script (C.code (some (s.site,
       s.script))) ((Worker.index r).symm j)
       (fun e => x (.inl e)) (fun e => x (.inr e))) s.site v
@@ -154,14 +154,14 @@ def encode : P.LocalTape i g ↪ Domain P :=
 
 open Classical in
 theorem read_hit (q : Domain P) {t} (ht : read P hn i g q = some t) :
-    ∃ v, (encode P hn i g he hf v = q) ∧ v.1 = t := by
+    ∃ v, (encode P hn i g he hf v = q) ∧ v.val = t := by
   rcases q with s | k | ⟨j, k⟩
   · obtain rfl := Option.some.inj ht
-    refine ⟨⟨_, by rw [he]; exact (labels i g s).2⟩, ?_, rfl⟩
+    refine ⟨⟨_, by rw [he]; exact (labels i g s).property⟩, ?_, rfl⟩
     change Sum.inl ((labels i g).symm (labels i g s)) = _
     rw [Equiv.symm_apply_apply]
   · obtain rfl := Option.some.inj ht
-    refine ⟨⟨_, by rw [he]; exact (SlotKey.enumerate hn i (.home g) k.1).2⟩, ?_, rfl⟩
+    refine ⟨⟨_, by rw [he]; exact (SlotKey.enumerate hn i (.home g) k.1).property⟩, ?_, rfl⟩
     change Sum.inr (Sum.inl (((SlotKey.enumerate hn i (.home g)).symm
       (SlotKey.enumerate hn i (.home g) k.1)), k.2)) = _
     rw [Equiv.symm_apply_apply]
@@ -171,7 +171,7 @@ theorem read_hit (q : Domain P) {t} (ht : read P hn i g q = some t) :
       split at hp
       · rw [← Option.some.inj hp]
         rename_i hj
-        exact ((Fintype.equivFin (PinIndex.Selected P.colors i g)).symm ⟨j.val, hj⟩).2
+        exact ((Fintype.equivFin (PinIndex.Selected P.colors i g)).symm ⟨j.val, hj⟩).property
       · contradiction
     have hi := PinIndex.index_readPort P.colors hf i g ⟨p, hh⟩ j hp
     let v : P.LocalTape i g := ⟨.inr (.inr (.inl
@@ -292,7 +292,7 @@ local notation "Y" => WithGuess P A hn M B i
 
 open Classical in
 /-- Tests whether `A.owner hn N s.report.1 z = workerAt s` holds. -/
-def owns (s : X) (z : Label n r) := decide (A.owner hn N s.report.1 z = workerAt s)
+def owns (s : X) (z : Label n r) := decide (A.owner hn N s.report.val z = workerAt s)
 
 open Classical in
 /-- The slot of type `Position n r (B * P.count) h × Bool` for the given inputs. -/
@@ -388,7 +388,7 @@ open Classical in
 b.2.2), b.2.1)`. -/
 def frameSlot (s : X) (j : PacketKernel.Spot r) (b : RowSlot P B) : Position n r (B * P.count) h ×
     Bool :=
-  (((PacketKernel.memberIndex A hn s.report.1 (chosen s j) b.1).val, b.2.2), b.2.1)
+  (((PacketKernel.memberIndex A hn s.report.val (chosen s j) b.1).val, b.2.2), b.2.1)
 
 open Classical in
 theorem packed_frame_slot [LinearOrder (Name n r)] (hw : Limits A N r (B * P.count) w)
