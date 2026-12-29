@@ -403,6 +403,15 @@ private theorem shifted_derivative {X : Type*} [NormedAddCommGroup X] [NormedSpa
   simpa only [ContinuousLinearMap.comp_id, Function.comp_apply] using
     (h'.comp 0 hshift hC).sub_const value
 
+omit [NormedSpace ℝ Q] in
+private theorem mem_interior_of_translate {S : Set Q} {z₀ : Q}
+    (h : (fun z ↦ z + z₀) ⁻¹' S ∈ 𝓝 0) : z₀ ∈ interior S := by
+  rw [mem_interior_iff_mem_nhds]
+  have hc : ContinuousAt (fun z : Q ↦ z - z₀) z₀ := (continuous_sub_right _).continuousAt
+  have := hc.preimage_mem_nhds (by rw [sub_self]; exact h)
+  rw [preimage_preimage] at this
+  simpa only [sub_add_cancel, preimage_id'] using this
+
 /-- **Lemma 12.2 in the generalized form of the proof of Theorem 12.4** (Agrachev–Sachkov,
 pp. 179–182): initial points `ψ(a)` (a `C¹` parametrization of `N₀` near `q(0)`), the end point
 composed with a `C¹` map `Φ` (the submersion defining `N₁`), and competitors near the reference.
@@ -453,9 +462,7 @@ theorem lemma12_2_local (hΩ : IsOpen Ω) (hU : IsCompact U) (hf : IsC1On f Ω U
   /- Step 3: cut-off near the reference trajectory (D11), so that the needle variations are
   defined by the flows of a globally bounded `C¹` system. -/
   have hK₀ : IsCompact (q '' Icc 0 t₁) := isCompact_Icc.image_of_continuousOn hqc
-  have hK₀Ω : q '' Icc 0 t₁ ⊆ Ω := by
-    rintro _ ⟨t, ht, rfl⟩
-    exact href.2 t ht
+  have hK₀Ω : q '' Icc 0 t₁ ⊆ Ω := image_subset_iff.2 fun t ht ↦ href.2 t ht
   obtain ⟨δ, hδ, hδΩ, g, M, Lg, hg, hgf⟩ := hf.exists_cutoff hΩ hU hK₀ hK₀Ω
   have hgL := hg.isLipschitzSystem
   have hball : ∀ t ∈ Icc 0 t₁, ball (q t) δ ⊆ cthickening δ (q '' Icc 0 t₁) := fun t ht ↦
@@ -638,12 +645,7 @@ theorem lemma12_2_local (hΩ : IsOpen Ω) (hU : IsCompact U) (hf : IsC1On f Ω U
       rw [hcp]
   have h2 : (fun z ↦ z + Φ (q t₁)) ⁻¹' (Φ '' localAttainableSet f Ω U ψ a₀ q t₁ ε) ∈ 𝓝 0 :=
     mem_interior_iff_mem_nhds.1 (interior_mono hsub h1)
-  rw [mem_interior_iff_mem_nhds]
-  have hc : ContinuousAt (fun z : Q ↦ z - Φ (q t₁)) (Φ (q t₁)) :=
-    (continuous_sub_right _).continuousAt
-  have := hc.preimage_mem_nhds (by rw [sub_self]; exact h2)
-  rw [preimage_preimage] at this
-  simpa only [sub_add_cancel, preimage_id'] using this
+  exact mem_interior_of_translate h2
 
 /-- **Agrachev–Sachkov, Lemma 12.2** (authors' draft, p. 170): let `T ⊆ [0, t₁]` be the set of
 Lebesgue points of the reference control `uTilde`; if

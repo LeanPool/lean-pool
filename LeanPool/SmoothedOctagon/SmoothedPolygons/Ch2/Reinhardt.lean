@@ -441,7 +441,8 @@ lemma rein_volume_tri {p q : Fin 2 → ℝ} (hpq : 0 < det2 p q) :
       refine ⟨mul_nonneg h1 hpq.le, mul_nonneg h2 hpq.le, ?_⟩
       rw [← add_mul]
       exact mul_le_of_le_one_left hpq.le h3
-  rw [himage, Measure.addHaar_image_linearMap, LinearMap.det_toLin', rein_volume_stdTri]
+  rw [himage, Measure.addHaar_image_linearMap, Matrix.toLin'_apply', Matrix.det_mulVecLin,
+    rein_volume_stdTri]
   simp only [M, Matrix.det_fin_two_of]
   rw [← ENNReal.ofReal_mul (abs_nonneg _)]
   congr 1
@@ -1646,7 +1647,7 @@ lemma rein_volume_parallelogram {u v : Fin 2 → ℝ} (huv : 0 < det2 u v) :
     volume.real {x : Fin 2 → ℝ | ∃ s t : ℝ, |s| ≤ 1 ∧ |t| ≤ 1 ∧ x = s • u + t • v} =
       4 * det2 u v := by
   rw [rein_parallelogram_eq_image, measureReal_def, Measure.addHaar_image_linearMap,
-    LinearMap.det_toLin', Real.volume_Icc_pi, Matrix.det_fin_two_of]
+    Matrix.toLin'_apply', Matrix.det_mulVecLin, Real.volume_Icc_pi, Matrix.det_fin_two_of]
   have : u 0 * v 1 - v 0 * u 1 = det2 u v := by simp only [det2]; ring
   rw [this, abs_of_pos huv]
   simp only [Pi.one_apply, Pi.neg_apply, sub_neg_eq_add, Fin.prod_univ_two]

@@ -136,6 +136,20 @@ private theorem transported_flow_lipschitz (hL : IsLipschitzSystem f U L)
         mul_le_mul hexp h2 (norm_nonneg _) (Real.exp_pos _).le
     _ = Real.exp (L * (b - a)) * (2 * M) * |t - t'| := by ring
 
+private theorem mul_lt_of_lt_div_add_one {K ε d : ℝ} (hK : 0 ≤ K) (hε : 0 < ε)
+    (hd : d < ε / (K + 1)) : K * d < ε := by
+  calc K * d ≤ K * (ε / (K + 1)) := by gcongr
+    _ < (K + 1) * (ε / (K + 1)) := by gcongr; linarith
+    _ = ε := by field_simp
+
+private theorem div_add_one_mul_le {K ε d : ℝ} (hK : 0 ≤ K) (hε : 0 ≤ ε) (hd : 0 ≤ d) :
+    ε / (K + 1) * (K * d) ≤ ε * d := by
+  have : ε / (K + 1) * K ≤ ε := by
+    rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
+    nlinarith
+  calc ε / (K + 1) * (K * d) = ε / (K + 1) * K * d := by ring
+    _ ≤ ε * d := by gcongr
+
 /-- **The variations formula** (Agrachev–Sachkov (12.13), read pointwise): for every control `u`
 on `[a, b]`, the trajectory `x(t) = P^u_{s → t}(x₀)` transported by the reference flow,
 `y(t) = P^uTilde_{t → c}(x(t))`, solves `y(t) = P^uTilde_{s → c}(x₀) + ∫ₛᵗ g_{r,u(r)}(y(r)) dr` on
@@ -234,10 +248,7 @@ theorem flow_flow_eq_add_integral_variationField (hf : IsBoundedC1System f U M L
               intervalIntegral.norm_integral_le_of_norm_le_const hbound
           _ ≤ ε * ‖t' - t‖ := by
               rw [Real.norm_eq_abs]
-              have : 2 * L * M * |t' - t| ≤ ε := by
-                calc 2 * L * M * |t' - t| ≤ (2 * L * M + 1) * (ε / (2 * L * M + 1)) := by
-                      gcongr; linarith
-                  _ = ε := by field_simp
+              have := (mul_lt_of_lt_div_add_one (by positivity) hε ht'b).le
               gcongr
       have hsum := (h₂ htu t htu).add he
       rw [add_zero] at hsum
@@ -272,10 +283,7 @@ theorem flow_flow_eq_add_integral_variationField (hf : IsBoundedC1System f U M L
       filter_upwards [hnhds, Metric.ball_mem_nhds t hδ, Metric.ball_mem_nhds t hδ'] with
         t' ht' ht'δ ht'δ'
       rw [mem_ball, Real.dist_eq] at ht'δ ht'δ'
-      have hMδ : (M : ℝ) * |t' - t| < δ := by
-        calc (M : ℝ) * |t' - t| ≤ M * (δ / (M + 1)) := by gcongr
-          _ < (M + 1) * (δ / (M + 1)) := by gcongr; linarith
-          _ = δ := by field_simp
+      have hMδ : (M : ℝ) * |t' - t| < δ := mul_lt_of_lt_div_add_one hM0 hδ ht'δ'
       have hxB : x t' ∈ ball (x t) δ := by
         rw [mem_ball, dist_eq_norm]
         exact (hxt t' ht' t htI).trans_lt hMδ
@@ -306,12 +314,7 @@ theorem flow_flow_eq_add_integral_variationField (hf : IsBoundedC1System f U M L
         _ ≤ ε / (2 * M + 1) * (2 * M * |t' - t|) := by gcongr
         _ ≤ ε * ‖t' - t‖ := by
             rw [Real.norm_eq_abs]
-            have : ε / (2 * M + 1) * (2 * M) ≤ ε := by
-              rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
-              nlinarith
-            calc ε / (2 * M + 1) * (2 * M * |t' - t|) = ε / (2 * M + 1) * (2 * M) * |t' - t| := by
-                  ring
-              _ ≤ ε * |t' - t| := by gcongr
+            exact div_add_one_mul_le (by positivity) hε.le (abs_nonneg _)
     have hAD : HasDerivAt (fun t' ↦ A (x t' - z t')) (A (f (x t) (u t) - f (x t) (uTilde t))) t :=
       A.hasFDerivAt.comp_hasDerivAt t (hxd.sub hzd)
     have hsum := ((hasDerivAt_const t (y t)).add hAD).add hR

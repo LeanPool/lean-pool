@@ -208,8 +208,9 @@ theorem IsC1On.exists_cutoff {f : E → V → F} {Ω : Set E} {U : Set V} (hf : 
       simp [D, hχ0 x hxT, hχ'0 x hxT]
   have hDc : ContinuousOn D (Ω ×ˢ U) := by
     refine ((hχc.comp continuous_fst).continuousOn.smul hf.continuousOn_fderiv).add ?_
-    have h1 : Continuous fun p : E × V ↦ ContinuousLinearMap.smulRightL ℝ E F (fderiv ℝ χ p.1) :=
-      (ContinuousLinearMap.smulRightL ℝ E F).continuous.comp (hχ'c.comp continuous_fst)
+    have h1 : Continuous fun p : E × V ↦
+        ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F (fderiv ℝ χ p.1) :=
+      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F).continuous.comp (hχ'c.comp continuous_fst)
     simpa using h1.continuousOn.clm_apply hf.continuousOn
   have hgc : ContinuousOn (fun p : E × V ↦ g p.1 p.2) (Ω ×ˢ U) :=
     (hχc.comp continuous_fst).continuousOn.smul hf.continuousOn
