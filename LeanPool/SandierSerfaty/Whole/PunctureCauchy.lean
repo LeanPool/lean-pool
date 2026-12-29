@@ -90,6 +90,29 @@ theorem integrableOn_of_le {f : ℂ → ℝ} {s : Set ℂ} (hs : MeasurableSet s
 @[expose] noncomputable def punctureReal (Λ : Set ℂ) (E : ℂ → ℂ) (χ : ℂ → ℝ) (η : ℝ) : ℝ :=
   (1 / 2 : ℝ) * (∫ x in punctured Λ η, χ x * ‖E x‖ ^ 2) + Real.pi * Real.log η * ∑ᶠ p ∈ Λ, χ p
 
+/-- The pointwise annulus estimate: a weight `c ∈ [0, 1]` with `|c - d| ≤ L ‖w‖` and a field value
+`e` within `M` of `kernel w` give `|c ‖e‖² - d ‖w‖⁻²| ≤ (L + 2 M) ‖w‖⁻¹ + M²`. -/
+private theorem norm_weighted_sq_sub_le {c d L M : ℝ} {e w : ℂ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1)
+    (hcd : |c - d| ≤ L * ‖w‖) (hw : 0 < ‖w‖) (he : ‖e - kernel w‖ ≤ M) :
+    ‖c * ‖e‖ ^ 2 - d * (‖w‖ ^ 2)⁻¹‖ ≤ (L + 2 * M) * ‖w‖⁻¹ + M ^ 2 := by
+  have hsq := abs_norm_add_sq_sub_le (k := kernel w) he
+  rw [add_sub_cancel, norm_kernel, inv_pow] at hsq
+  have h1 : |(c - d) * (‖w‖ ^ 2)⁻¹| ≤ L * ‖w‖⁻¹ := by
+    rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < (‖w‖ ^ 2)⁻¹)]
+    calc |c - d| * (‖w‖ ^ 2)⁻¹ ≤ L * ‖w‖ * (‖w‖ ^ 2)⁻¹ :=
+          mul_le_mul_of_nonneg_right hcd (by positivity)
+      _ = L * ‖w‖⁻¹ := by field_simp
+  have h2 : |c * (‖e‖ ^ 2 - (‖w‖ ^ 2)⁻¹)| ≤ 2 * M * ‖w‖⁻¹ + M ^ 2 := by
+    rw [abs_mul, abs_of_nonneg hc0]
+    calc c * |‖e‖ ^ 2 - (‖w‖ ^ 2)⁻¹| ≤ 1 * |‖e‖ ^ 2 - (‖w‖ ^ 2)⁻¹| :=
+          mul_le_mul_of_nonneg_right hc1 (abs_nonneg _)
+      _ ≤ 2 * M * ‖w‖⁻¹ + M ^ 2 := by rw [one_mul]; exact hsq
+  have h : c * ‖e‖ ^ 2 - d * (‖w‖ ^ 2)⁻¹ =
+      (c - d) * (‖w‖ ^ 2)⁻¹ + c * (‖e‖ ^ 2 - (‖w‖ ^ 2)⁻¹) := by ring
+  rw [Real.norm_eq_abs, h]
+  calc _ ≤ |(c - d) * (‖w‖ ^ 2)⁻¹| + |c * (‖e‖ ^ 2 - (‖w‖ ^ 2)⁻¹)| := abs_add_le _ _
+    _ ≤ (L + 2 * M) * ‖w‖⁻¹ + M ^ 2 := by linarith
+
 /-- **The uniform Cauchy estimate** for `P_η(χ)` on a `1`-separated set of charges. -/
 theorem abs_punctureReal_sub_le {Λ : Set ℂ} (hC : ∀ R : ℝ, (Λ ∩ closedBall 0 R).Finite)
     (hsep : ∀ p ∈ Λ, ∀ q ∈ Λ, p ≠ q → 1 ≤ ‖p - q‖) {E : ℂ → ℂ}
@@ -256,25 +279,7 @@ theorem abs_punctureReal_sub_le {Λ : Set ℂ} (hC : ∀ R : ℝ, (Λ ∩ closed
       intro x hx
       obtain ⟨_, hpos, hlt, _⟩ := hAbd p hp x hx
       have hEκ := hnear p ((hSmem p).1 hp).1 x hpos hlt
-      have hsq := abs_norm_add_sq_sub_le (k := kernel (x - p)) hEκ
-      rw [add_sub_cancel, norm_kernel, inv_pow] at hsq
-      have h1 : |(χ x - χ p) * (‖x - p‖ ^ 2)⁻¹| ≤ L * ‖x - p‖⁻¹ := by
-        rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < (‖x - p‖ ^ 2)⁻¹)]
-        calc |χ x - χ p| * (‖x - p‖ ^ 2)⁻¹ ≤ L * ‖x - p‖ * (‖x - p‖ ^ 2)⁻¹ :=
-              mul_le_mul_of_nonneg_right (hχL x p) (by positivity)
-          _ = L * ‖x - p‖⁻¹ := by field_simp
-      have h2 : |χ x * (‖E x‖ ^ 2 - (‖x - p‖ ^ 2)⁻¹)| ≤ 2 * M * ‖x - p‖⁻¹ + M ^ 2 := by
-        rw [abs_mul, abs_of_nonneg (hχ0 x)]
-        calc χ x * |‖E x‖ ^ 2 - (‖x - p‖ ^ 2)⁻¹| ≤ 1 * |‖E x‖ ^ 2 - (‖x - p‖ ^ 2)⁻¹| :=
-              mul_le_mul_of_nonneg_right (hχ1 x) (abs_nonneg _)
-          _ ≤ 2 * M * ‖x - p‖⁻¹ + M ^ 2 := by rw [one_mul]; exact hsq
-      have e : f x - χ p * (‖x - p‖ ^ 2)⁻¹ =
-          (χ x - χ p) * (‖x - p‖ ^ 2)⁻¹ + χ x * (‖E x‖ ^ 2 - (‖x - p‖ ^ 2)⁻¹) := by
-        simp only [hfdef]; ring
-      rw [Real.norm_eq_abs, e]
-      calc _ ≤ |(χ x - χ p) * (‖x - p‖ ^ 2)⁻¹| + |χ x * (‖E x‖ ^ 2 - (‖x - p‖ ^ 2)⁻¹)| :=
-            abs_add_le _ _
-        _ ≤ (L + 2 * M) * ‖x - p‖⁻¹ + M ^ 2 := by linarith
+      exact norm_weighted_sq_sub_le (hχ0 x) (hχ1 x) (hχL x p) hpos hEκ
     have hbd := norm_integral_le_of_norm_le (μ := volume.restrict (A p))
       (((hinvA p).const_mul (L + 2 * M)).add (integrableOn_const (hAfin p)))
       ((ae_restrict_iff' (hAm p)).2 (Eventually.of_forall hpt))

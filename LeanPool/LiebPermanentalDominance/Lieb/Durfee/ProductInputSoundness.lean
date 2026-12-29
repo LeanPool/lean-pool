@@ -433,6 +433,38 @@ private theorem marked_rank_total_expansion :
     have hmm : markedMoment q q S = 0 := by simp [markedMoment, hpc]
     rw [hmm, Rat.cast_zero]; ring
 
+open scoped Classical in
+/-- Sums over the legal removals `J ⊆ Z` of size `j` that are contained in the legal removal
+`S ⊆ Z`, weighted by `sliceWeight J S`, are sums over all subsets of `S` of size `j`: the weight
+of an illegal removal vanishes. -/
+private theorem sum_attach_ite_subset_eq {γd : YoungDiagram} {Z S : Finset (ℕ × ℕ)} (hSZ : S ⊆ Z)
+    (hSleg : IsLegalRemoval γd S) (j : ℕ) (F : Finset (ℕ × ℕ) → ℂ) :
+    ∑ J ∈ ((Z.powersetCard j).filter (fun J => IsLegalRemoval γd J)).attach,
+      (if J.1 ⊆ S then ((sliceWeight J.1 S : ℚ) : ℂ) * F J.1 else 0) =
+      ∑ J ∈ S.powersetCard j, ((sliceWeight J S : ℚ) : ℂ) * F J := by
+  rw [Finset.sum_attach ((Z.powersetCard j).filter (fun J => IsLegalRemoval γd J))
+    (fun J => if J ⊆ S then ((sliceWeight J S : ℚ) : ℂ) * F J else 0)]
+  rw [← Finset.sum_filter_add_sum_filter_not _ (fun J => J ⊆ S)]
+  have h0 : ∑ J ∈ ((Z.powersetCard j).filter (fun J => IsLegalRemoval γd J)).filter
+      (fun J => ¬ J ⊆ S), (if J ⊆ S then ((sliceWeight J S : ℚ) : ℂ) * F J else 0) = 0 :=
+    Finset.sum_eq_zero fun J hJ => by simp [(Finset.mem_filter.1 hJ).2]
+  rw [h0, add_zero]
+  have hfilt_eq : ((Z.powersetCard j).filter (fun J => IsLegalRemoval γd J)).filter
+      (fun J => J ⊆ S) = (S.powersetCard j).filter (fun J => IsLegalRemoval γd J) := by
+    ext J; simp only [Finset.mem_filter, Finset.mem_powersetCard]
+    exact ⟨fun ⟨⟨⟨_, hJc⟩, hJl⟩, hJS⟩ => ⟨⟨hJS, hJc⟩, hJl⟩,
+      fun ⟨⟨hJS, hJc⟩, hJl⟩ => ⟨⟨⟨hJS.trans hSZ, hJc⟩, hJl⟩, hJS⟩⟩
+  rw [hfilt_eq]
+  have hite : ∀ J ∈ (S.powersetCard j).filter (fun J => IsLegalRemoval γd J),
+      (if J ⊆ S then ((sliceWeight J S : ℚ) : ℂ) * F J else 0) =
+        ((sliceWeight J S : ℚ) : ℂ) * F J :=
+    fun J hJ => ite_eq_left (Finset.mem_powersetCard.1 (Finset.mem_filter.1 hJ).1).1
+  rw [Finset.sum_congr rfl hite]
+  refine Finset.sum_subset (Finset.filter_subset _ _) fun J hJ hJnot => ?_
+  have hnot : ¬ IsLegalRemoval γd J := fun h => hJnot (Finset.mem_filter.2 ⟨hJ, h⟩)
+  rw [sliceWeight_eq_zero_of_not_isLegalRemoval_subset
+    (Finset.mem_powersetCard.1 hJ).1 hSleg hnot, Rat.cast_zero, zero_mul]
+
 open scoped Classical ComplexOrder in
 private theorem marked_rank_weighted_expansion : ∀ {n : ℕ}, ∀ {s : ℕ}, ∀ (γ : Nat.Partition s),
     ∀ (a : (Fin s → Fin (n + 2)) → ℂ), ∀ (_ha : centralProj (d := n + 2) γ *ᵥ a = a),
@@ -613,36 +645,9 @@ private theorem marked_rank_weighted_expansion : ∀ {n : ℕ}, ∀ {s : ℕ}, �
               boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
         else 0) =
       ∑ J ∈ S.powersetCard j, ((sliceWeight J S : ℚ) : ℂ) * ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ)
-          + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ)) := by
-    rw [Finset.sum_attach L (fun J => if J ⊆ S then
-      ((sliceWeight J S : ℚ) : ℂ) * ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) :
-        ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
-      else 0)]
-    rw [← Finset.sum_filter_add_sum_filter_not L (fun J => J ⊆ S)]
-    have h0 : ∑ J ∈ L.filter (fun J => ¬ J ⊆ S), (if J ⊆ S then
-          ((sliceWeight J S : ℚ) : ℂ) * ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ)
-            : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
-          else 0) = 0 :=
-      Finset.sum_eq_zero fun J hJ => by simp [(Finset.mem_filter.1 hJ).2]
-    rw [h0, add_zero]
-    have hfilt_eq : L.filter (fun J => J ⊆ S) = (S.powersetCard j).filter
-      (fun J => IsLegalRemoval γd J) := by
-      ext J; simp only [L, Finset.mem_filter, Finset.mem_powersetCard]
-      exact ⟨fun ⟨⟨⟨_, hJc⟩, hJl⟩, hJS⟩ => ⟨⟨hJS, hJc⟩, hJl⟩,
-        fun ⟨⟨hJS, hJc⟩, hJl⟩ => ⟨⟨⟨hJS.trans hSZ, hJc⟩, hJl⟩, hJS⟩⟩
-    rw [hfilt_eq]
-    have hite : ∀ J ∈ (S.powersetCard j).filter (fun J => IsLegalRemoval γd J), (if J ⊆ S then
-          ((sliceWeight J S : ℚ) : ℂ) * ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ)
-            : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
-        else 0) =
-        ((sliceWeight J S : ℚ) : ℂ) * ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) :
-          ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ)) :=
-      fun J hJ => ite_eq_left (Finset.mem_powersetCard.1 (Finset.mem_filter.1 hJ).1).1
-    rw [Finset.sum_congr rfl hite]
-    refine Finset.sum_subset (Finset.filter_subset _ _) fun J hJ hJnot => ?_
-    have hnot : ¬ IsLegalRemoval γd J := fun h => hJnot (Finset.mem_filter.2 ⟨hJ, h⟩)
-    rw [sliceWeight_eq_zero_of_not_isLegalRemoval_subset
-      (Finset.mem_powersetCard.1 hJ).1 hSleg hnot, Rat.cast_zero, zero_mul]
+          + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ)) :=
+    sum_attach_ite_subset_eq hSZ hSleg j fun J => ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) +
+      boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
   rw [hsum_mm]
   have hcj_ne : ((q.choose j : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.choose_pos hjle).ne'
   rw [Complex.ofReal_ratCast]

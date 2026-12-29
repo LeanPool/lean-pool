@@ -452,10 +452,9 @@ theorem tendsto_mulBorel_collarMax {q m : ℕ} (hR : 0 < R) (hA : 0 < A) (hBU : 
     intro k
     have hcmp := collar_comparison hR hA hBU T hT hTc a₀ (a k) ha₀ (ha k)
       (fun i z hz => hle k i z (hKU hz)) (ha1 k)
-    have e1 := traceIntegral_eq_add hB hS₀.1 (hv 0) hχ.continuous hχ0 (fun x hx => hχ1 x (Or.inl
-      hx))
-    have e2 := traceIntegral_eq_add hB (hS k).1 (hw k 0) hχ.continuous hχ0
-      (fun x hx => hχ1 x (Or.inl hx))
+    have hχc1 : ∀ x ∈ collarCore A z₀ R, χ x = 1 := fun x hx => hχ1 x (Or.inl hx)
+    have e1 := traceIntegral_eq_add hB hS₀.1 (hv 0) hχ.continuous hχ0 hχc1
+    have e2 := traceIntegral_eq_add hB (hS k).1 (hw k 0) hχ.continuous hχ0 hχc1
     have c1 := hcollar a₀ ha₀ ha₀1 hS₀.1
     have c2 := hcollar (a k) (ha k) (ha1 k) (hS k).1
     have t1 := htrace a₀ ha₀ hS₀.1
