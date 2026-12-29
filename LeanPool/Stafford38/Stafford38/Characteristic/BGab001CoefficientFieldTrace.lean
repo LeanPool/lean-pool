@@ -296,10 +296,8 @@ theorem finite_over_coefficientField [IsArtinianRing R]
     Module.Finite.of_surjective (Algebra.linearMap K (R ⧸ m)) hcoeff
   apply Module.finite_of_surjective_of_ker_le_nilradical
     (Ideal.Quotient.mkₐ K m) Ideal.Quotient.mk_surjective
-  · have hker : RingHom.ker (Ideal.Quotient.mkₐ K m) = m := by
-      ext z
-      exact Ideal.Quotient.eq_zero_iff_mem
-    rw [hker]
+  · change RingHom.ker (Ideal.Quotient.mkₐ K m : R →+* R ⧸ m) ≤ nilradical R
+    rw [Ideal.Quotient.mkₐ_ker]
     exact (Ideal.FG.isNilpotent_iff_le_nilradical
       (IsNoetherian.noetherian m)).mp
       (Stafford38.Characteristic.ArtinianCoefficientField.maximalIdeal_isNilpotent (R := R))

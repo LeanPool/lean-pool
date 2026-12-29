@@ -117,7 +117,7 @@ theorem localized_cofactor_mem
   let : IsScalarTower R Rq G := by
     constructor
     intro a b v
-    induction b using Quotient.inductionOn' with
+    induction b using Quotient.inductionOn with
     | _ b => exact mul_smul a b v
   let : Module.Finite Rq G := Module.Finite.of_restrictScalars_finite R Rq G
   let : Module (C q) Wₗ := localizedTwoBlockModule D S q hpow

@@ -281,7 +281,10 @@ theorem nested_coeff_eq_one_at_bound (n N : ℕ)
     · subst m
       simpa [pairExponent, extendPhaseExponent] using hd.2
     · have hmap : Finsupp.mapDomain oldIndex m ≠ 0 := by
-        exact (Finsupp.mapDomain_injective oldIndex_injective).ne hm
+        intro hzero
+        apply hm
+        apply Finsupp.mapDomain_injective oldIndex_injective
+        simpa using hzero
       have hdegree : N < (pairExponent n 0 N m).degree := by
         rw [degree_pairExponent]
         have hpos : 0 < (Finsupp.mapDomain oldIndex m).degree := by
@@ -297,7 +300,7 @@ theorem nested_coeff_eq_one_at_bound (n N : ℕ)
           simpa [monomialWeight, bernsteinWeight] using hle
         omega
       rw [hz]
-      simp [MvPolynomial.coeff_one, Ne.symm hm]
+      simp [MvPolynomial.coeff_one, hm]
   · have hdegree : N < (pairExponent n a N m).degree := by
       rw [degree_pairExponent]
       omega

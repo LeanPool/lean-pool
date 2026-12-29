@@ -61,13 +61,14 @@ theorem eval_projectiveDehomogenizeAt {m : ℕ} (chart : Fin (m + 1))
     MvPolynomial.eval y (projectiveDehomogenizeAt chart p) =
       MvPolynomial.eval (projectiveChartPoint chart y) p := by
   rw [show projectiveDehomogenizeAt chart p =
-      MvPolynomial.bind₁
+      MvPolynomial.aeval
         (fun a ↦ if h : a = chart then 1
           else MvPolynomial.X
             ((chartAffineCoordinateEquiv chart).symm ⟨a, h⟩)) p by rfl]
-  rw [MvPolynomial.hom_bind₁]
+  rw [MvPolynomial.map_aeval]
   change MvPolynomial.eval₂ _ _ p = MvPolynomial.eval₂ _ _ p
-  have hcoeff : (MvPolynomial.eval y).comp MvPolynomial.C = RingHom.id K := by
+  have hcoeff : (MvPolynomial.eval y).comp
+      (algebraMap K (MvPolynomial (Fin m) K)) = RingHom.id K := by
     ext a
     simp
   rw [hcoeff]

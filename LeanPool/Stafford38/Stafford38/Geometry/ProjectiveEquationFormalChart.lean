@@ -57,11 +57,12 @@ theorem eval_projectiveDehomogenize
     MvPolynomial.eval y (projectiveDehomogenize p) =
       MvPolynomial.eval (Fin.cases 1 y) p := by
   rw [show projectiveDehomogenize p =
-      MvPolynomial.bind₁ (Fin.cases 1 fun i ↦ MvPolynomial.X i) p by
+      MvPolynomial.aeval (Fin.cases 1 fun i ↦ MvPolynomial.X i) p by
         rfl]
-  rw [MvPolynomial.hom_bind₁]
+  rw [MvPolynomial.map_aeval]
   change MvPolynomial.eval₂ _ _ p = MvPolynomial.eval₂ _ _ p
-  have hf : (MvPolynomial.eval y).comp MvPolynomial.C = RingHom.id K := by
+  have hf : (MvPolynomial.eval y).comp
+      (algebraMap K (MvPolynomial (Fin n) K)) = RingHom.id K := by
     ext a
     simp
   rw [hf]

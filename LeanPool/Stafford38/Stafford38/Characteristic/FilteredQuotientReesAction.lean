@@ -489,7 +489,7 @@ theorem orderReesParameter_op_decomposition :
     simp [orderReesParameter_coe]
   · rw [DirectSum.of_eq_of_ne 1 L _ hL]
     rw [orderReesOpToDirectSum_apply]
-    simp [orderReesParameter_coe, Polynomial.coeff_X,  Ne.symm hL]
+    simp [orderReesParameter_coe, Polynomial.coeff_X, hL]
 
 /-- The central Rees parameter acts exactly as the previously constructed
 successor shift. -/

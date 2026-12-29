@@ -107,7 +107,8 @@ theorem zeroSection_commonZero_of_isHomogeneous
     (J : Ideal (SymbolRing k n))
     (hhom : J.IsHomogeneous (orderDecomposition (k := k) (n := n)))
     (y : Fin n → k)
-    (hy : ∀ f ∈ J.comap baseLift, MvPolynomial.eval y f = 0) :
+    (hy : ∀ f ∈ J.comap (baseLift (k := k) (n := n)).toRingHom,
+      MvPolynomial.eval y f = 0) :
     ∀ g ∈ J, MvPolynomial.eval (zeroSectionPoint y) g = 0 := by
   intro g hg
   let f := basePart g
@@ -127,19 +128,21 @@ theorem equationConormalLocus_subset_zeroLocus
     (J : Ideal (SymbolRing k n))
     (hJ : IsBaseRelativePoisson J)
     (hzero : ∀ y : Fin n → k,
-      (∀ f ∈ J.comap baseLift, MvPolynomial.eval y f = 0) →
+      (∀ f ∈ J.comap (baseLift (k := k) (n := n)).toRingHom,
+        MvPolynomial.eval y f = 0) →
         ∀ g ∈ J, MvPolynomial.eval (zeroSectionPoint y) g = 0) :
-    equationConormalLocus (J.comap baseLift) ⊆
+    equationConormalLocus (J.comap (baseLift (k := k) (n := n)).toRingHom) ⊆
       MvPolynomial.zeroLocus k J := by
   intro q hq
   let y : Fin n → k := fun i => q (Sum.inl i)
   let ξ : Fin n → k := fun i => q (Sum.inr i)
-  have hy : ∀ f ∈ J.comap baseLift, MvPolynomial.eval y f = 0 := by
+  have hy : ∀ f ∈ J.comap (baseLift (k := k) (n := n)).toRingHom,
+      MvPolynomial.eval y f = 0 := by
     intro f hf
     exact hq.1 f hf
   have hs := affineConormal_coordinatePoint_isCommonZero J hJ y
-    (hzero y hy) (J.comap baseLift)
-    (fun f => f.2) ξ hq.2
+    (hzero y hy) (J.comap (baseLift (k := k) (n := n)).toRingHom)
+    (fun f => f.property) ξ hq.2
   have hsplit : Sum.elim y ξ = q := by
     funext i
     rcases i with i | i <;> rfl
@@ -151,12 +154,13 @@ theorem equationConormalClosure_subset_zeroLocus
     (J : Ideal (SymbolRing k n))
     (hJ : IsBaseRelativePoisson J)
     (hzero : ∀ y : Fin n → k,
-      (∀ f ∈ J.comap baseLift, MvPolynomial.eval y f = 0) →
+      (∀ f ∈ J.comap (baseLift (k := k) (n := n)).toRingHom,
+        MvPolynomial.eval y f = 0) →
         ∀ g ∈ J, MvPolynomial.eval (zeroSectionPoint y) g = 0) :
-    equationConormalClosure (J.comap baseLift) ⊆
+    equationConormalClosure (J.comap (baseLift (k := k) (n := n)).toRingHom) ⊆
       MvPolynomial.zeroLocus k J := by
   exact zeroLocus_vanishingIdeal_mono_of_subset_zeroLocus
-    (equationConormalLocus (J.comap baseLift)) J
+    (equationConormalLocus (J.comap (baseLift (k := k) (n := n)).toRingHom)) J
     (equationConormalLocus_subset_zeroLocus J hJ hzero)
 
 /-- Fibre-homogeneity supplies the zero-section input required by the generic
@@ -166,7 +170,7 @@ theorem equationConormalClosure_subset_zeroLocus_of_isHomogeneous
     (J : Ideal (SymbolRing k n))
     (hhom : J.IsHomogeneous (orderDecomposition (k := k) (n := n)))
     (hJ : IsBaseRelativePoisson J) :
-    equationConormalClosure (J.comap baseLift) ⊆
+    equationConormalClosure (J.comap (baseLift (k := k) (n := n)).toRingHom) ⊆
       MvPolynomial.zeroLocus k J := by
   apply equationConormalClosure_subset_zeroLocus J hJ
   intro y hy
