@@ -6,6 +6,7 @@ Authors: Michel Hua
 module
 
 public import LeanPool.LinearGroupsZModN.LocalLift
+public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.RingTheory.ZMod.LocalRing
 public import Mathlib.Data.Nat.Factorization.Induction
 public import Mathlib.Data.Nat.Totient
