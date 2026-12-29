@@ -57,7 +57,7 @@ theorem ginibreBrownian_center_small_stopping_exists
           ∧
       let X := ginibreBrownianHamiltonianStoppedProcess n α z B R T
       let u := fun t ω => C-ginibreCenterSquared n (X t ω)
-      let θ := hittingBtwn u {x : ℝ | C-δ ≤ ‖x‖} 0 T
+      let θ := fun ω => Function.hittingBtwn (u · ω) {x : ℝ | C-δ ≤ ‖x‖} 0 T
       IsStoppingTime (ginibreBrownianAugmentedFiltration B P (fun i => (hB i).toIsPreBrownianReal))
         (fun ω => (θ ω : WithTop ℝ≥0)) ∧
       (∀ ω, θ ω ≤ T) ∧
@@ -84,15 +84,16 @@ theorem ginibreBrownian_center_small_stopping_exists
     (Real.norm_eq_abs _).trans (abs_of_nonneg (sub_nonneg.mpr (hCX t ω)))
   let S := {x : ℝ | C-δ ≤ ‖x‖}
   have hS : IsClosed S := isClosed_le continuous_const continuous_norm
-  let θ := hittingBtwn u S 0 T
+  let θ := fun ω => Function.hittingBtwn (u · ω) S 0 T
   refine ⟨C, hC, hCX, ginibreContinuous_norm_exit_isStoppingTime _ u huA huC (C-δ) T,
-    fun ω => hittingBtwn_le ω,?_⟩
+    fun ω => Function.hittingBtwn_le _ _ _ _,?_⟩
   intro ω hh
   obtain ⟨t, ht, hr⟩ := hh
   have htT : t ≤ T := ht.trans (ginibreDrivenHamiltonianBoundedStop_le n α _ z R T)
   have hit : u t ω ∈ S := by change C-δ ≤ ‖u t ω‖; rw [huNorm]; linarith
   have hHit : ∃ t ∈ Icc 0 T, u t ω ∈ S := ⟨t, ⟨bot_le, htT⟩, hit⟩
-  refine ⟨(hittingBtwn_le_of_mem (u := u) (s := S) (bot_le : 0 ≤ t) htT hit).trans ht,?_⟩
+  refine ⟨(Function.hittingBtwn_le_of_mem' (f := (u · ω)) (A := S)
+    (bot_le : 0 ≤ t) htT hit).trans ht,?_⟩
   have hm := drivenContinuous_closed_hitting_mem u S hS T ω (huC ω) hHit
   change C-δ ≤ ‖u (θ ω) ω‖ at hm
   rw [huNorm] at hm

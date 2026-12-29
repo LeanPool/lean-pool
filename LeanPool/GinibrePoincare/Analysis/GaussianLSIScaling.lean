@@ -97,7 +97,7 @@ theorem gaussianReal_lsi_variance (v : ℝ≥0) (f : ℝ → ℝ)
   · let c := Real.sqrt (v : ℝ)
     have hcp : 0 < c := Real.sqrt_pos.mpr (by exact_mod_cast (pos_iff_ne_zero.mpr hv))
     have he : (⟨c ^ 2, sq_nonneg c⟩ : ℝ≥0) = v := by
-      apply Subtype.ext
+      apply NNReal.eq
       exact Real.sq_sqrt v.coe_nonneg
     have h := gaussianReal_lsi_dilation c hcp.ne' f hf hc
     rw [he] at h

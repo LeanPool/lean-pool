@@ -148,7 +148,7 @@ theorem card_le (d e : ℕ) : Fintype.card (Level d e) ≤ 2 ^ width d e := by
     unfold width
     linarith
   have h := (card_level d e).trans (exp_le_exp.mpr hcost)
-  rw [exp_nat_mul, exp_log (by norm_num)] at h
+  rw [exp_natCast_mul, exp_log (by norm_num)] at h
   exact_mod_cast h
 
 theorem total_width {M e : ℕ} (d : ℕ) (b : Shape M e) :
@@ -692,7 +692,7 @@ theorem selector_small {ε : ℝ} (hε : 0 < ε) :
   calc
     _ ≤ Real.exp (v * d) * (Real.exp v) ^ d :=
       mul_le_mul hd (pow_le_pow_left₀ (by positivity) h _) (by positivity) (by positivity)
-    _ = _ := by rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; unfold v; ring
+    _ = _ := by rw [← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; unfold v; ring
 
 end MatrixMultiplicationAllFields.MatrixExponent.Routing.Private
 end

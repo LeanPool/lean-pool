@@ -133,7 +133,7 @@ theorem ginibreBrownian_compact_test_expectation_with_integrability
     rw [hm]
     apply intervalIntegral.integral_congr
     intro s hs
-    rw [uIcc_of_le (show (0 : ℝ) ≤ T from T.property)] at hs
+    rw [uIcc_of_le (show (0 : ℝ) ≤ T from T.val_nonneg)] at hs
     have hsT : s.toNNReal ≤ T := (Real.toNNReal_le_iff_le_coe).mpr hs.2
     dsimp only [σ] at hm
     simp only [X, ginibreBrownianHamiltonianStoppedProcess, hm, min_eq_left hsT]
@@ -142,7 +142,7 @@ theorem ginibreBrownian_compact_test_expectation_with_integrability
       intervalIntegral.norm_integral_le_of_norm_le_const (fun s hs => hD (X m s.toNNReal ω))
     have hσT : σ m ω ≤ T := ginibreDrivenHamiltonianBoundedStop_le n α _ z (R m) T
     exact hb.trans (by simpa only [sub_zero, abs_of_nonneg (show (0 : ℝ) ≤ (σ m ω : ℝ) from (σ m
-                         ω).property)] using
+                         ω).val_nonneg)] using
       mul_le_mul_of_nonneg_left (show (σ m ω : ℝ) ≤ T from hσT) hD0))
   have hYT := tendsto_integral_of_dominated_convergence (fun _ : Ω => C)
     (fun m => (hYm m).aestronglyMeasurable) (integrable_const C)

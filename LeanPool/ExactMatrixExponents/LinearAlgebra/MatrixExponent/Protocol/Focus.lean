@@ -631,7 +631,7 @@ theorem flex_scalable
   classical
   let : MulLeftMono (Tensor K S) := ⟨fun c a b h => Tensor.mul_le_mul_left _ _ _ h⟩
   have lo (s : Finset I) (n : ℕ) : 1 ≤ (∏ i ∈ s, T i) ^ n := by
-    exact one_le_pow_of_one_le' (one_le_prod fun i _ => hT i) _
+    exact one_le_pow_of_one_le (one_le_prod fun i _ => hT i) _
   have hn : Nonempty q.move.letter := by
     by_contra! h
     have h₁ := (lo q.demand q.move.block).trans q.move.covers
@@ -644,11 +644,11 @@ theorem flex_scalable
     exact q.move.covers
   have goods (j) : 1 ≤ (Binary.of (G j)).tensor := by
     rw [hG]
-    exact one_le_prod fun i _ => one_le_pow_of_one_le' (hT i) _
+    exact one_le_prod fun i _ => one_le_pow_of_one_le (hT i) _
   have cost : (Fintype.card q.move.letter : Tensor K S) ≤ (∏ i ∈ u, T i) ^ q.move.bits := by
     refine (Tensor.natCast_le q.move.fits).trans ?_
     rw [Nat.cast_pow, Nat.cast_ofNat]
-    exact pow_le_pow_left' hu _
+    exact pow_le_pow_left hu _
   have h := word_scalable (F ()) G hn.some cover goods b hb
   refine (h.left ?_).right fun t => (offer_bound G _ _).trans (le_trans ?_ (hv t))
   · rw [Binary.tensor_of_batch, hF, ← pow_mul, ← bundle_copies]
@@ -657,8 +657,8 @@ theorem flex_scalable
     unfold Proposal.output
     rw [bundle_add, bundle_copies, bundle_sum, pow_mul]
     apply mul_le_mul_left
-    exact (pow_le_pow_left' cost _).trans
-      (pow_le_pow_right' (lo u q.move.bits) (Nat.le_add_right _ _))
+    exact (pow_le_pow_left cost _).trans
+      (pow_le_pow_right (lo u q.move.bits) (Nat.le_add_right _ _))
 
 end MatrixMultiplicationAllFields.MatrixExponent.Protocol
 end

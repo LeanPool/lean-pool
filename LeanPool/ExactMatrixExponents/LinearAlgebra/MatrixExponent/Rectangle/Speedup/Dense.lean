@@ -230,7 +230,7 @@ theorem Narrow.of_low [Finite X] (h : Low M r) (hr : Rows M p) : Narrow M r p :=
   have hdim : (M.rank : ℝ) ≤ r := by
     rw [he]
     exact (Nat.cast_le.mpr ((Matrix.rank_mul_le_left _ _).trans A.rank_le_card_width)).trans hT
-  rw [Matrix.rank_eq_finrank_span_row] at hdim
+  rw [← Matrix.finrank_span_range_row] at hdim
   obtain ⟨v, hv, heq, _⟩ := Submodule.exists_fun_fin_finrank_span_eq F (Set.range M.row)
   choose e he using hv
   have hx (x) : M.row x ∈ Submodule.span F (Set.range v) := by

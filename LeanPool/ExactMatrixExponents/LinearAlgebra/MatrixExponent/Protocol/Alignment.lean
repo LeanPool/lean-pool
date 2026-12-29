@@ -117,14 +117,14 @@ variable [Field K] [Fintype I] [Fintype I'] {z : I → ℕ} {z' : I' → ℕ}
 
 /-- Uses `⟨⟨⟨i.1, j⟩, i.2.1⟩, i.2.2⟩` as the representation. -/
 def atCopy (i : Pin T s) (j : Fin (z i.1)) : (Board.orders T z).localPort s :=
-  ⟨⟨⟨i.1, j⟩, i.2.1⟩, i.2.2⟩
+  ⟨⟨⟨i.1, j⟩, i.2.val⟩, i.2.property⟩
 
 /-- Reindexes `(Σ i : Pin T s, Fin (z i.1))` and `(Board.orders T z).localPort s where toFun x`
 by an equivalence. -/
 def slots (T : I → Board K S) (s : S) (z : I → ℕ) :
     (Σ i : Pin T s, Fin (z i.1)) ≃ (Board.orders T z).localPort s where
   toFun x := atCopy x.1 x.2
-  invFun p := ⟨⟨p.1.1.1, ⟨p.1.2, p.2⟩⟩, p.1.1.2⟩
+  invFun p := ⟨⟨p.val.1.1, ⟨p.val.2, p.property⟩⟩, p.val.1.2⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -404,7 +404,7 @@ variable {A : I → Type} [∀ i, Fintype (A i)]
 open Classical in
 /-- Uses `⟨⟨i, j.1⟩, j.2⟩` as the representation. -/
 def component (s : S) (i : I) (j : (D i).localPort s) : (union D).localPort s :=
-  ⟨⟨i, j.1⟩, j.2⟩
+  ⟨⟨i, j.val⟩, j.property⟩
 
 open Classical in
 /-- Reindexes `Lines h (union D).slot` and `(∀ i, Lines h (D i).slot) where toFun x i j` by an

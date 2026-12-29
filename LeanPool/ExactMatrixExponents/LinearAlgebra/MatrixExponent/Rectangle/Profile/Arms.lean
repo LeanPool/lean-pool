@@ -234,10 +234,10 @@ theorem prices_of_ordinary {P : Tensor F (Fin 3) → ℝ} {D x y z : ℝ}
   have h₀ (A : Tensor F (Fin 3)) : 0 ≤ f A := by simpa using hf (Tensor.zero_le A)
   let v : Point F :=
     { toFun := fun A => ⟨f A, h₀ A⟩
-      map_zero' := Subtype.ext f.map_zero
-      map_one' := Subtype.ext f.map_one
-      map_add' := fun A B => Subtype.ext (f.map_add A B)
-      map_mul' := fun A B => Subtype.ext (f.map_mul A B) }
+      map_zero' := NNReal.eq f.map_zero
+      map_one' := NNReal.eq f.map_one
+      map_add' := fun A B => NNReal.eq (f.map_add A B)
+      map_mul' := fun A B => NNReal.eq (f.map_mul A B) }
   have hdist (i j : Fin 3) (a b : ℝ) (h : Tensor.values d f (Tensor.wire F i j 2) = a + b) :
       dist v i j = a / d + b / d := by
     rw [← add_div, eq_div_iff hp.ne', mul_comm]

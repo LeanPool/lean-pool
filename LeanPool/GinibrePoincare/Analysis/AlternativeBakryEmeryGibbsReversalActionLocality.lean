@@ -77,7 +77,7 @@ theorem bakryEmeryGibbsOUReference_action_of_prefix {Ω : Type*} {n : ℕ}
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (T : ℝ≥0) (sample : Ω)
     (Y : ℝ≥0 → Ω → Configuration n)
     (hY : ∀ t ≤ T, Y t sample = ginibreHamiltonianOUReferenceProcess n ((n : ℝ) ^ 2) z B t sample) :
-    bakryEmeryGibbsOUAction W T T.property
+    bakryEmeryGibbsOUAction W T T.val_nonneg
       (ginibreHamiltonianOUReferenceHorizon n ((n : ℝ)^2) z B T sample) =
       gradientPathReversalWeight T (bakryEmeryGibbsRelativePotential W)
         (bakryEmeryGibbsOUActionIntegrand W) (fun s => Y s.toNNReal sample) := by

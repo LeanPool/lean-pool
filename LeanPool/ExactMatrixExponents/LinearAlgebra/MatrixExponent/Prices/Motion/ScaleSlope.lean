@@ -220,7 +220,7 @@ private theorem append (M : TermModel f) (t : Fraction) (a b : Term S)
   by_cases h : M.Valid d
   · exact ⟨M, h, fun _ h => h⟩
   obtain ⟨g, hg, he, hd, _⟩ := geodesic M.g M.mono
-    (fun _ : Unit => M.point a) (fun _ => M.point b) t.2.1 t.2.2
+    (fun _ : Unit => M.point a) (fun _ => M.point b) t.property.1 t.property.2
   let p (c : Term S) : M.Site ⊕ Unit := if c = d then .inr () else .inl (M.point c)
   have pm : p ∘ Term.mark = Sum.inl ∘ (M.point ∘ Term.mark) := by
     funext i
@@ -467,8 +467,8 @@ theorem zoom {K X Y : Type} [Field K] [PseudoMetricSpace Y] (h : WireModels K Y)
   have hm' (n : ℕ) : ((n : ℝ) + 1) * dist (m n) o ≤ (1 - t.val) * A + t.val * B := by
     have e := h.busemann t _ _ _ _ _ _ (hm n) (Divides.same t o)
     linarith only [mul_le_mul_of_nonneg_left e (pos n),
-      mul_le_mul_of_nonneg_left (hA n) (sub_nonneg.mpr t.2.2),
-        mul_le_mul_of_nonneg_left (hB n) t.2.1]
+      mul_le_mul_of_nonneg_left (hA n) (sub_nonneg.mpr t.property.2),
+        mul_le_mul_of_nonneg_left (hB n) t.property.1]
   let z : Z := ⟨m, _, hm'⟩
   have aux (a b : Z) (u : ℝ) (hh : ∀ n, dist (a.val n) (b.val n) = u * dist (x.val n) (y.val n)) :
       dist a b = u * dist x y := by

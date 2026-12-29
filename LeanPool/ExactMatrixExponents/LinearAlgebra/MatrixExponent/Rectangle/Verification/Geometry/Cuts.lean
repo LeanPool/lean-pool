@@ -49,7 +49,7 @@ theorem local_branch (fg : B.FG) (h : B ≤ D) (δ : D →ₐ[K] K)
     ∃ b : Branch K E (t : E), ∃ l : D ≤ b.ring, ∀ x : D, b.res ⟨x.val, l x.property⟩ = δ x := by
   let f := Subalgebra.inclusion h
   let ψ := δ.comp f
-  let P := RingHom.ker ψ
+  let P := RingHom.ker (ψ : B →+* K)
   have : P.IsPrime := RingHom.ker_isPrime _
   have hP : P ≠ ⊥ := by
     intro hh
@@ -120,9 +120,10 @@ private theorem extend_integral {K R S : Type*} [Field K] [IsAlgClosed K]
     [CommRing R] [CommRing S] [Algebra K R] [Algebra K S] [Algebra R S]
     [IsScalarTower K R S] [FaithfulSMul R S] [Algebra.IsIntegral R S]
     (δ : R →ₐ[K] K) : ∃ φ : S →ₐ[K] K, ∀ x, φ (algebraMap R S x) = δ x := by
-  have : (RingHom.ker δ).IsMaximal := RingHom.ker_isMaximal_of_surjective δ
+  have : (RingHom.ker (δ : R →+* K)).IsMaximal := RingHom.ker_isMaximal_of_surjective (δ : R →+* K)
     (fun a => ⟨algebraMap K R a, δ.commutes a⟩)
-  obtain ⟨I, hI, ho⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := S) (RingHom.ker δ)
+  obtain ⟨I, hI, ho⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := S)
+    (RingHom.ker (δ : R →+* K))
   let q := Ideal.Quotient.mkₐ K I
   have h (x : R) : algebraMap K (S ⧸ I) (δ x) = q (algebraMap R S x) := by
     rw [← q.commutes, IsScalarTower.algebraMap_apply K R S]
@@ -200,7 +201,7 @@ def offset {Z W : Type} (β : Z → K) (i : Z) : MvPolynomial (Z ⊕ W) K := X (
 /-- Transforms the indexed data by `⨆ j, (I j).map (rename (Sum.map id (Sigma.mk j)))`. -/
 def diagonalIdeal {J Z : Type} {W : J → Type} (I : ∀ j, Ideal (MvPolynomial (Z ⊕ W j) K)) :
     Ideal (MvPolynomial (Z ⊕ (Σ j, W j)) K) :=
-  ⨆ j, (I j).map (rename (Sum.map id (Sigma.mk j)))
+  ⨆ j, (I j).map (rename (Sum.map id (Sigma.mk j))).toRingHom
 
 end MatrixMultiplicationAllFields.MatrixExponent.Rectangle.Verification
 end
@@ -259,7 +260,7 @@ theorem avoid [Finite σ] {I m : Ideal (MvPolynomial σ K)}
       rw [← coeff_one y i]
       change (fun j => if j = i then 1 else 0) ∈ bad y P.val
       rw [e]; exact Submodule.mem_top
-    exact P.2.2.not_ge (h.2 ⟨P.2.1.1.1, sup_le P.2.1.1.2 hs⟩ P.2.2.le)
+    exact P.property.2.not_ge (h.2 ⟨P.property.1.1.1, sup_le P.property.1.1.2 hs⟩ P.property.2.le)
   have : Infinite ℚ := Infinite.of_injective (fun n : ℕ => (n : ℚ)) Nat.cast_injective
   obtain ⟨a, ha⟩ := Submodule.exists_forall_notMem_of_forall_ne_top (fun P : t => bad y P.val) hb
   exact ⟨a, fun P hp hm => ha ⟨P, hp, hm⟩⟩
@@ -405,14 +406,14 @@ variable {J Z : Type} {W : J → Type}
 
 /-- Equality of a repeated coordinate with its value in the reference block. -/
 def difference (j₀ : J) (p : {j // j ≠ j₀} × Z) : MvPolynomial (Σ j, Z ⊕ W j) K :=
-  X ⟨p.1.1, Sum.inl p.2⟩ - X ⟨j₀, Sum.inl p.2⟩
+  X ⟨p.1.val, Sum.inl p.2⟩ - X ⟨j₀, Sum.inl p.2⟩
 
 /-- Replace a shared block of coordinates by separate copies, imposing equality to one copy. -/
 theorem Isolated.separate {β : Z → K} {w : ∀ j, W j → K}
     {I : ∀ j, Ideal (MvPolynomial (Z ⊕ W j) K)}
     (h : Isolated (Sum.elim β (fun x => w x.1 x.2)) (diagonalIdeal I)) (j₀ : J) :
     Isolated (fun x : (Σ j, Z ⊕ W j) => Sum.elim β (w x.1) x.2)
-      ((⨆ j, (I j).map (rename (@Sigma.mk J (fun k => Z ⊕ W k) j))) ⊔
+      ((⨆ j, (I j).map (rename (@Sigma.mk J (fun k => Z ⊕ W k) j)).toRingHom) ⊔
         Ideal.span (Set.range (difference j₀))) := by
   let x : Z ⊕ (Σ j, W j) → K := Sum.elim β (fun a => w a.1 a.2)
   let y : (Σ j, Z ⊕ W j) → K := fun a => Sum.elim β (w a.1) a.2
@@ -422,8 +423,8 @@ theorem Isolated.separate {β : Z → K} {w : ∀ j, W j → K}
   refine ⟨⟨RingHom.ker_isPrime _, sup_le (iSup_le fun j => ?_) (Ideal.span_le.mpr ?_)⟩, ?_⟩
   · apply Ideal.map_le_iff_le_comap.mpr
     intro p hp
-    have hblock : (I j).map (rename (Sum.map id (Sigma.mk j))) ≤ diagonalIdeal I :=
-      le_iSup (fun k => (I k).map (rename (Sum.map id (Sigma.mk k)))) j
+    have hblock : (I j).map (rename (Sum.map id (Sigma.mk j))).toRingHom ≤ diagonalIdeal I :=
+      le_iSup (fun k => (I k).map (rename (Sum.map id (Sigma.mk k))).toRingHom) j
     have hz : eval x (rename (Sum.map id (Sigma.mk j)) p) = 0 :=
       h.1.2 (hblock (Ideal.mem_map_of_mem _ hp))
     have hem : y ∘ Sigma.mk j = x ∘ Sum.map id (Sigma.mk j) := by
@@ -440,7 +441,7 @@ theorem Isolated.separate {β : Z → K} {w : ∀ j, W j → K}
       by_cases hj : j = j₀
       · subst j; simp
       · exact (le_sup_right.trans hP.2) (Ideal.subset_span ⟨(⟨j, hj⟩, z), rfl⟩)
-    have hs : diagonalIdeal I ≤ P.comap (rename s) := by
+    have hs : diagonalIdeal I ≤ P.comap (rename s).toRingHom := by
       refine iSup_le fun j => Ideal.map_le_iff_le_comap.mpr ?_
       intro p hp
       let q := Ideal.Quotient.mk P
@@ -452,13 +453,13 @@ theorem Isolated.separate {β : Z → K} {w : ∀ j, W j → K}
         · rintro (z | v)
           · simpa [s] using (Ideal.Quotient.eq.mpr (hd j z)).symm
           · simp [s]
-      have hj : (I j).map (rename (@Sigma.mk J (fun k => Z ⊕ W k) j)) ≤ P :=
+      have hj : (I j).map (rename (@Sigma.mk J (fun k => Z ⊕ W k) j)).toRingHom ≤ P :=
         (iSup_le_iff.mp (le_sup_left.trans hP.2)) j
       change rename s (rename (Sum.map id (Sigma.mk j)) p) ∈ P
       apply Ideal.Quotient.eq_zero_iff_mem.mp
       exact (RingHom.congr_fun heq p).trans
         (Ideal.Quotient.eq_zero_iff_mem.mpr (hj (Ideal.mem_map_of_mem _ hp)))
-    have hm : maxPoint x ≤ P.comap (rename s) := by
+    have hm : maxPoint x ≤ P.comap (rename s).toRingHom := by
       apply h.2 ⟨Ideal.comap_isPrime _ _, hs⟩
       intro p hp
       have hz : eval y (rename s p) = 0 := hle hp
@@ -488,7 +489,7 @@ private def fixAt (s : Finset σ) : MvPolynomial σ K →ₐ[K] MvPolynomial σ 
 
 open scoped Classical in
 private theorem fix_insert (s : Finset σ) (i : σ) (hi : i ∉ s) :
-    RingHom.ker (fixAt x s) < RingHom.ker (fixAt x (insert i s)) := by
+    RingHom.ker (fixAt x s).toRingHom < RingHom.ker (fixAt x (insert i s)).toRingHom := by
   let a := fixAt x s
   let b := fixAt x (insert i s)
   have he : b.comp a = b := by
@@ -501,21 +502,21 @@ private theorem fix_insert (s : Finset σ) (i : σ) (hi : i ∉ s) :
     change b z = 0
     rw [← he, AlgHom.comp_apply, hz, map_zero]
   · intro h
-    have hz : X i - C (x i) ∈ RingHom.ker b := by simp [b, fixAt]
-    rw [show RingHom.ker b = RingHom.ker a from h.symm] at hz
+    have hz : X i - C (x i) ∈ RingHom.ker b.toRingHom := by simp [b, fixAt]
+    rw [show RingHom.ker b.toRingHom = RingHom.ker a.toRingHom from h.symm] at hz
     have ha : X i - C (x i) = (0 : MvPolynomial σ K) := by simpa [a, fixAt, hi] using hz
     have := congrArg (eval (fun _ => x i + 1)) ha
     simp at this
 
 open scoped Classical in
 theorem height_maxPoint [Fintype σ] : (Fintype.card σ : ℕ∞) ≤ (maxPoint x).height := by
-  have bound (s : Finset σ) : (s.card : ℕ∞) ≤ (RingHom.ker (fixAt x s)).height := by
+  have bound (s : Finset σ) : (s.card : ℕ∞) ≤ (RingHom.ker (fixAt x s).toRingHom).height := by
     induction s using Finset.induction_on with
     | empty => simp
     | @insert i s hi ih =>
       have lt := fix_insert x s i hi
-      let _ := RingHom.ker_isPrime (fixAt x s)
-      let _ := RingHom.ker_isPrime (fixAt x (insert i s))
+      let _ := RingHom.ker_isPrime (fixAt x s).toRingHom
+      let _ := RingHom.ker_isPrime (fixAt x (insert i s)).toRingHom
       rw [card_insert_of_notMem hi, Nat.cast_add, Nat.cast_one]
       exact (add_le_add_left ih _).trans (Ideal.height_add_one_le_of_lt_of_isPrime lt)
   have eq : (aeval x).comp (fixAt x univ) = aeval x := by
@@ -573,7 +574,7 @@ theorem perturb_prime [Finite σ] {x : σ → K} (hx : Isolated x (Ideal.span (S
   have : P.IsPrime := hP.1.1
   have hs i : perturb G c i ∈ P := hP.1.2 (Ideal.subset_span ⟨i, rfl⟩)
   refine ⟨P, hP.1.1, hm, hs, fun ht => ?_⟩
-  let Q := P.comap (rename some)
+  let Q := P.comap (rename some).toRingHom
   have he : Ideal.span (Set.range G) ≤ Q := by
     refine Ideal.span_le.mpr ?_
     rintro _ ⟨i, rfl⟩
@@ -770,7 +771,7 @@ open scoped Classical in
 private theorem diagonal_eval (y : Z ⊕ (Σ j, W j) → K) :
     diagonalIdeal I ≤ maxPoint y ↔ ∀ j, I j ≤
       maxPoint (Sum.elim (y ∘ Sum.inl) (fun a => y (.inr ⟨j, a⟩))) := by
-  have he (j : J) : (maxPoint y).comap (rename (Sum.map id (Sigma.mk j))) =
+  have he (j : J) : (maxPoint y).comap (rename (Sum.map id (Sigma.mk j))).toRingHom =
       maxPoint (Sum.elim (y ∘ Sum.inl) (fun a => y (.inr ⟨j, a⟩))) := by
     have e : y ∘ Sum.map id (Sigma.mk j) = Sum.elim (y ∘ Sum.inl) (fun a => y (.inr ⟨j, a⟩)) := by
       funext i; cases i <;> rfl

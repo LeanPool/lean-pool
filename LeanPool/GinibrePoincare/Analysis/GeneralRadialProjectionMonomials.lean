@@ -65,7 +65,7 @@ theorem planarRotationCoefficient_unit_phase {T : ℝ} [Fact (0 < T)]
     rw [← AddCircle.homeomorphCircle_apply hT]
     exact hs
   have he := planarRotationCoefficient_eigen u k s
-  simpa only [fourier_apply, AddCircle.toCircle_zsmul, hs', Circle.coe_zpow] using he
+  simpa only [AddCircle.fourier_apply, AddCircle.toCircle_zsmul, hs', Circle.coe_zpow] using he
 
 /-- The `L²` classes of the weighted monomials `z ↦ c * z ^ d * exp (-n V z / 2)` that are
 square-integrable. -/

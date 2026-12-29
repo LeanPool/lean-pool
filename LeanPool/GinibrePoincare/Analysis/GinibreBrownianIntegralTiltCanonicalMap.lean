@@ -67,15 +67,15 @@ local instance fullNoiseBorel (n : ℕ) : BorelSpace C(ℝ, Configuration n) := 
 /-- Continuous zero-initial extension of a literal finite driving path. -/
 def ginibreFiniteNoiseExtension (n : ℕ) (T : ℝ≥0)
     (f : C(Icc (0 : ℝ) (T : ℝ), Configuration n)) : GinibreContinuousNoise n :=
-  ⟨⟨fun s => f (projIcc (0 : ℝ) (T : ℝ) T.property s) - f ⟨0, ⟨le_rfl, T.property⟩⟩,
+  ⟨⟨fun s => f (projIcc (0 : ℝ) (T : ℝ) T.val_nonneg s) - f ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩,
       (f.continuous.comp (continuous_projIcc :
-        Continuous (projIcc (0 : ℝ) (T : ℝ) T.property))).sub continuous_const⟩,
+        Continuous (projIcc (0 : ℝ) (T : ℝ) T.val_nonneg))).sub continuous_const⟩,
     sub_eq_zero.mpr (congrArg f (projIcc_left _))⟩
 
 theorem ginibreFiniteNoiseExtension_measurable (n : ℕ) (T : ℝ≥0) :
     @Measurable _ _ (borel C(Icc (0 : ℝ) (T : ℝ), Configuration n)) _ (ginibreFiniteNoiseExtension n
         T) := by
-  let : Nonempty (Icc (0 : ℝ) (T : ℝ)) := ⟨⟨0, ⟨le_rfl, T.property⟩⟩⟩
+  let : Nonempty (Icc (0 : ℝ) (T : ℝ)) := ⟨⟨0, ⟨le_rfl, T.val_nonneg⟩⟩⟩
   let : MeasurableSpace C(Icc (0 : ℝ) (T : ℝ), Configuration n) := borel _
   let : BorelSpace C(Icc (0 : ℝ) (T : ℝ), Configuration n) := ⟨rfl⟩
   have hclosed : IsClosed {f : C(ℝ, Configuration n) | f 0=0} :=
@@ -89,9 +89,9 @@ theorem ginibreFiniteNoiseExtension_measurable (n : ℕ) (T : ℝ≥0) :
 
 @[simp] theorem ginibreFiniteNoiseExtension_apply (n : ℕ) (T : ℝ≥0)
     (f : C(Icc (0 : ℝ) (T : ℝ), Configuration n)) (s : ℝ) (hs : s ∈ Icc 0 (T : ℝ)) :
-    (ginibreFiniteNoiseExtension n T f).val s=f ⟨s, hs⟩-f ⟨0, ⟨le_rfl, T.property⟩⟩ := by
-  change f (projIcc (0 : ℝ) (T : ℝ) T.property s)-f ⟨0, ⟨le_rfl, T.property⟩⟩ = _
-  have he : projIcc (0 : ℝ) (T : ℝ) T.property s=⟨s, hs⟩ := projIcc_of_mem T.property hs
+    (ginibreFiniteNoiseExtension n T f).val s=f ⟨s, hs⟩-f ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩ := by
+  change f (projIcc (0 : ℝ) (T : ℝ) T.val_nonneg s)-f ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩ = _
+  have he : projIcc (0 : ℝ) (T : ℝ) T.val_nonneg s=⟨s, hs⟩ := projIcc_of_mem T.val_nonneg hs
   rw [he]
 
 /-- Restricting and continuously extending an actual driver preserves its
@@ -106,7 +106,8 @@ theorem ginibreFiniteNoise_extension_canonical_prefix {n : ℕ} (α : ℝ)
   let E := (ginibreFiniteNoiseExtension n T f).val
   have heq : EqOn E N (Icc 0 (T : ℝ)) := by
     intro s hs
-    simp only [E, ginibreFiniteNoiseExtension_apply n T f s hs, hf s hs, hf 0 ⟨le_rfl, T.property⟩,
+    simp only [E, ginibreFiniteNoiseExtension_apply n T f s hs, hf s hs,
+      hf 0 ⟨le_rfl, T.val_nonneg⟩,
         hN0, sub_zero]
   have hSeg := ginibreDrivenMaximalPath_segment S hAlive
   have hSegE : GinibreDrivenSegment n α E z S (ginibreDrivenMaximalPath n α N z) := by

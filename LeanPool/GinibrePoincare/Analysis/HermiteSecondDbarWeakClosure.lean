@@ -78,7 +78,7 @@ theorem hasSum_gaussianHermiteFirstLoweringTerm {n : ℕ} (hn : 0 < n)
   let e := raiseHermiteIndexEquivPositive j
   let f : {r : HermiteMultiIndex n // 0 < r.2 j} →
       Lp ℂ 2 (complexGaussianMeasure n) :=
-    fun r => gaussianHermiteFirstLoweringTerm hn g j r.1
+    fun r => gaussianHermiteFirstLoweringTerm hn g j r.val
   have hsSub : HasSum f D := by
     apply (e.hasSum_iff).1
     have hs := (gaussianHermiteHilbertBasis n hn).hasSum_repr D

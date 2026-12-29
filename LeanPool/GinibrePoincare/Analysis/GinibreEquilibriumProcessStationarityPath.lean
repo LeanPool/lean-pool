@@ -68,7 +68,7 @@ def ginibreCanonicalPositivePath {n : ℕ} (α : ℝ)
         Configuration
         n)
         :=
-  (ginibreDrivenGlobalPathElement α p).comp ⟨fun t=>(t : ℝ), continuous_subtype_val⟩
+  (ginibreDrivenGlobalPathElement α p).comp ⟨fun t=>(t : ℝ), NNReal.continuous_coe⟩
 
 /-- The nonnegative-time canonical path started from the collision-free version of `p.1` and
 driven by the Brownian noise of `B` at the sample `p.2`. -/

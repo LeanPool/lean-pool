@@ -222,7 +222,7 @@ def bakryEmeryPolygonalSamplePath (T : ℝ) (N : ℝ → EuclideanSpace ℝ ι) 
   let x : (Fin (n+1) × ι) → ℝ := fun p =>
     (N (((p.1.val+1 : ℕ) : ℝ)*h) p.2-N ((p.1.val : ℝ)*h) p.2)/Real.sqrt h
   ⟨fun t => bakryEmeryPolygonalNoise (n+1) h x t.val+N 0,
-    ((bakryEmeryPolygonalNoise_continuous (n+1) h x).comp continuous_subtype_val).add
+    ((bakryEmeryPolygonalNoise_continuous (n+1) h x).comp continuous_subtypeVal).add
         continuous_const⟩
 
 omit [DecidableEq ι] in
