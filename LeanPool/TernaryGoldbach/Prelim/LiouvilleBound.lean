@@ -226,7 +226,7 @@ theorem sum_inv_sq_le_pi (N : ℕ) : ∑ u ∈ Icc 1 N, (1 : ℝ) / (u * u : ℕ
 theorem log_11815_ge_nine : (9 : ℝ) ≤ Real.log 11815 := by
   rw [Real.le_log_iff_exp_le (by norm_num)]
   have h1 := Real.exp_one_lt_d9
-  have : Real.exp 9 = Real.exp 1 ^ 9 := by rw [← Real.exp_nat_mul]; norm_num
+  have : Real.exp 9 = Real.exp 1 ^ 9 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [this]
   calc Real.exp 1 ^ 9 ≤ (2.7182818286 : ℝ) ^ 9 := pow_le_pow_left₀ (Real.exp_pos 1).le h1.le 9
     _ ≤ 11815 := by norm_num
@@ -610,7 +610,7 @@ theorem yS_large {y : ℝ} (hy : 80 ≤ y) (N : ℕ) :
   -- the tail
   have he10 : (22026 : ℝ) ≤ Real.exp 10 := by
     have h := Real.exp_one_gt_d9
-    have : Real.exp 10 = Real.exp 1 ^ 10 := by rw [← Real.exp_nat_mul]; norm_num
+    have : Real.exp 10 = Real.exp 1 ^ 10 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [this]
     calc (22026 : ℝ) ≤ 2.7182818283 ^ 10 := by norm_num
       _ ≤ Real.exp 1 ^ 10 := pow_le_pow_left₀ (by norm_num) h.le 10

@@ -37,7 +37,7 @@ theorem loglog_T6_ge {T : ℝ} (hT : 6e6 ≤ T) : 2.50637 ≤ Real.log (Real.log
   have he := Real.exp_one_lt_d9
   have h1 : rexp 12.3 ≤ 1e6 := by
     have e : rexp 12.3 = rexp 1 ^ 12 * rexp 0.3 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
     have h3 : rexp 0.3 ≤ 1.36 := by
       have h := Real.exp_bound' (x := 0.3) (by norm_num) (by norm_num) (n := 3) (by norm_num)
       norm_num [Finset.sum_range_succ, Nat.factorial] at h; linarith
@@ -48,7 +48,7 @@ theorem loglog_T6_ge {T : ℝ} (hT : 6e6 ≤ T) : 2.50637 ≤ Real.log (Real.log
       _ ≤ 1e6 := by norm_num
   have h2 : rexp 2.50637 ≤ 12.3 := by
     have e : rexp 2.50637 = rexp 1 ^ 2 * rexp 0.50637 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
     have h3 : rexp 0.50637 ≤ 1.6594 := by
       have h := Real.exp_bound' (x := 0.50637) (by norm_num) (by norm_num) (n := 5) (by norm_num)
       norm_num [Finset.sum_range_succ, Nat.factorial] at h; linarith
@@ -128,7 +128,7 @@ theorem bridge_numeric_main {L : ℝ} (hL : 15.6 ≤ L) :
     have : Real.log 15.6 ≥ 2.7 := by
       rw [ge_iff_le, Real.le_log_iff_exp_le (by norm_num)]
       have e : rexp 2.7 = rexp 1 ^ 2 * rexp 0.7 := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
       have h := Real.exp_bound' (x := 0.7) (by norm_num) (by norm_num) (n := 5) (by norm_num)
       norm_num [Finset.sum_range_succ, Nat.factorial] at h
       have he := Real.exp_one_lt_d9
@@ -193,7 +193,7 @@ theorem bridge_numeric_third {T : ℝ} (hT : 6e6 ≤ T) :
   -- `√T = exp(L/2) ≥ exp(7.8)(1 + d/2 + d²/8)`, `d = L - 15.6`.
   have h78 : (2400 : ℝ) ≤ rexp 7.8 := by
     have e : rexp 7.8 = rexp 1 ^ 7 * rexp 0.8 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
     have h := Real.sum_le_exp_of_nonneg (x := 0.8) (by norm_num) 4
     norm_num [Finset.sum_range_succ, Nat.factorial] at h
     have he := Real.exp_one_gt_d9
@@ -256,7 +256,7 @@ theorem bridge_le (hPlatt : PlattGRH) {α T δ' : ℝ} {a' : ℤ} {q' : ℕ} (hT
     have : (2.7 : ℝ) ≤ Real.log 15.6 := by
       rw [Real.le_log_iff_exp_le (by norm_num)]
       have e : rexp 2.7 = rexp 1 ^ 2 * rexp 0.7 := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
       have h := Real.exp_bound' (x := 0.7) (by norm_num) (by norm_num) (n := 5) (by norm_num)
       norm_num [Finset.sum_range_succ, Nat.factorial] at h
       have he := Real.exp_one_lt_d9

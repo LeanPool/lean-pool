@@ -335,7 +335,7 @@ theorem WHt_one_re_le (hℓ0 : 0 < ℓ) (m : ℕ) (t : ℝ) : (WHt ℓ m t 1).re
     intro s hs0 hs1
     have hE : ((2 * ℓ * Real.exp (ℓ * (1 / 2))) ^ m) ^ 2 = (2 * ℓ) ^ (2 * m) * Real.exp (m * ℓ) :=
       by
-      rw [← pow_mul, mul_pow, ← Real.exp_nat_mul, mul_comm m 2]
+      rw [← pow_mul, mul_pow, ← Real.exp_natCast_mul, mul_comm m 2]
       congr 2; push_cast; ring
     rcases le_or_gt (ℓ * |t|) 1 with ht | ht
     · rw [max_eq_left ht, one_pow, div_one, ← hE]
@@ -352,7 +352,7 @@ theorem WHt_one_re_le (hℓ0 : 0 < ℓ) (m : ℕ) (t : ℝ) : (WHt ℓ m t 1).re
         · exact abs_pos.2 h0
       refine h.trans (le_of_eq ?_)
       have he : Real.exp (ℓ * (1 / 2)) ^ (2 * m) = Real.exp (m * ℓ) := by
-        rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+        rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
       have hl : 0 < ℓ * |t| := by positivity
       rw [← pow_mul, mul_comm m 2, div_pow, mul_pow, he, mul_pow (2 : ℝ) ℓ, mul_pow ℓ |t|]
       field_simp

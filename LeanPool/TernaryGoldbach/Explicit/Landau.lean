@@ -44,7 +44,7 @@ noncomputable def zerosIn (f : ℂ → ℂ) (c : ℂ) (R r : ℝ) : Finset ℂ :
 
 theorem preperfect_closedBall (hR : 0 < R) : Preperfect (closedBall c R) := by
   rw [← closure_ball c hR.ne']
-  exact (isOpen_ball.preperfect).perfect_closure.acc
+  exact (isOpen_ball.preperfect).perfect_closure.preperfect
 
 /-- **Factorization**: `f = (Π_{|u − c| < R/2} (z − u)^{m_u}) · g` on `closedBall c R`, `g` analytic
 there and zero-free on `ball c (R/2)`. -/
@@ -68,7 +68,7 @@ theorem factor_ball (hf : Differentiable ℂ f) (hfc : f c ≠ 0) (hR : 0 < R) :
   set S := (divB_finite f c R).toFinset with hS
   have hDnn : ∀ u, 0 ≤ D u := fun u => (MeromorphicOn.AnalyticOnNhd.divisor_nonneg hfa) u
   -- the factorized rational function as a finite product
-  have hP : ∀ z, (∏ᶠ u, (· - u) ^ D u) z = ∏ u ∈ S, (z - u) ^ (D u).toNat := by
+  have hP : ∀ z, Function.factorizedRational D z = ∏ u ∈ S, (z - u) ^ (D u).toNat := by
     intro z
     rw [Function.FactorizedRational.finprod_eq_fun (divB_finite f c R)]
     simp only
@@ -89,7 +89,7 @@ theorem factor_ball (hf : Differentiable ℂ f) (hfc : f c ≠ 0) (hR : 0 < R) :
         (fun z => (∏ u ∈ S, (z - u) ^ (D u).toNat) * g z) := by
       refine hfg.trans (Filter.Eventually.of_forall fun w => ?_)
       simp only [Pi.smul_apply', smul_eq_mul]
-      rw [hP w]
+      exact congrArg (· * g w) (hP w)
     have h := (hf.analyticAt
       z).meromorphicAt.eventuallyEq_nhdsNE_of_eventuallyEq_codiscreteWithin_preperfect
       hPa.meromorphicAt hz (preperfect_closedBall hR) hfg'

@@ -6,6 +6,7 @@ Authors: Charlie Reams
 -- Modified for the Lean Pool port of calr3/ternary-goldbach.
 module
 
+public import Mathlib.Analysis.Calculus.FDeriv.Pow
 public import Mathlib.Analysis.Complex.RemovableSingularity
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus

@@ -61,7 +61,7 @@ theorem tsum_exp_neg_quarter_le : ∑' n : ℕ, Real.exp (-(n : ℝ) / 4) ≤ 5 
   have h := tsum_geometric_of_lt_one (r := Real.exp (-1 / 4)) (Real.exp_pos _).le
     (Real.exp_lt_one_iff.2 (by norm_num))
   have e : ∀ n : ℕ, Real.exp (-(n : ℝ) / 4) = Real.exp (-1 / 4) ^ n := fun n => by
-    rw [← Real.exp_nat_mul]; ring_nf
+    rw [← Real.exp_natCast_mul]; ring_nf
   simp_rw [e, h]
   have : Real.exp (-1 / 4) ≤ 0.8 := by
     have := Real.add_one_le_exp (1 / 4)

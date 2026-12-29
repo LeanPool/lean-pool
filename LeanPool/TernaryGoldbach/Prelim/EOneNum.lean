@@ -142,7 +142,7 @@ theorem TailBH_le {a : ℝ} (ha : 0 ≤ a) (ha3 : a ≤ 3) : TailBH a 1e-4 1e8 �
       rw [Real.exp_neg, inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
       have := Real.add_one_le_exp 4
       have h1 := Real.exp_one_gt_d9
-      have e : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+      have e : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_natCast_mul]; norm_num
       rw [e]; nlinarith [pow_le_pow_left₀ (by norm_num) h1.le 4]
     linarith
   have hr0 : 0 < 1 - Real.exp (-(4.4 * (1e-4 : ℝ) ^ 2 * 1e8)) := by linarith
@@ -156,7 +156,7 @@ theorem TailBH_le {a : ℝ} (ha : 0 ≤ a) (ha3 : a ≤ 3) : TailBH a 1e-4 1e8 �
     have h1 := Real.exp_one_lt_d9
     have h2 := exp_small_le (t := 0.01) (by norm_num) (by norm_num)
     have e : Real.exp 3.01 = Real.exp 1 ^ 3 * Real.exp 0.01 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
     rw [e]
     have : Real.exp 1 ^ 3 ≤ 2.7182818286 ^ 3 := pow_le_pow_left₀ (Real.exp_pos 1).le h1.le 3
     nlinarith [Real.exp_pos 0.01, pow_pos (Real.exp_pos 1) 3]
@@ -239,11 +239,11 @@ theorem Zsm_div_le {Y : ℝ} (hY : 1 ≤ Y) :
   have h3 : 20.0855 ≤ Real.exp 3 ∧ Real.exp 3 ≤ 20.0856 := by
     constructor
     · have h1 := Real.exp_one_gt_d9
-      have e : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
+      have e : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_natCast_mul]; norm_num
       rw [e]; nlinarith [pow_le_pow_left₀ (by norm_num) h1.le 3]
     · exact exp_three_le
   have h15 : Real.exp (3 / 2) ≤ 4.4818 := by
-    have e : Real.exp (3 / 2) ^ 2 = Real.exp 3 := by rw [← Real.exp_nat_mul]; norm_num
+    have e : Real.exp (3 / 2) ^ 2 = Real.exp 3 := by rw [← Real.exp_natCast_mul]; norm_num
     nlinarith [Real.exp_pos (3 / 2)]
   have hM1 : 19.08 ≤ Real.exp ((1e-4 : ℝ) ^ 2 / 2) * (Real.exp 3 - 1) := by nlinarith
   have hLQ' : LQW 3 0 1e-4 1e8 ≤ 105.5 := by
