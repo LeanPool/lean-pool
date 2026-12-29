@@ -447,7 +447,6 @@ private def restoreTree (kind : Char) (name : String) (expected : Array String) 
 private inductive PanelTree where
   | leaf (entries : Array String)
   | split (first second third fourth : PanelTree)
-  deriving Inhabited
 
 private def parsePanel (tokens : Array String) (start : Nat) :
     Nat → Except String (PanelTree × Nat)
