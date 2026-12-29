@@ -122,9 +122,9 @@ theorem pvSlabTensor_memLp {σ : ℝ} {U V : ParabolicPoint → Vec3} {p r : ℝ
     (hV : MemLp V p (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 σ))))
     (i j : Fin 3) :
     MemLp (pvSlabTensor σ U V i j) r volume := by
-  rw [memLp_iff]
-  exact (pvSlabTensor_eLpNorm_le hU.aestronglyMeasurable hV.aestronglyMeasurable i j).trans_lt
-    (ENNReal.mul_lt_top hU.eLpNorm_lt_top hV.eLpNorm_lt_top)
+  unfold pvSlabTensor
+  rw [memLp_indicator_iff_restrict (pvSlab_measurableSet σ).nullMeasurableSet]
+  exact (hU.eval i).fun_mul (hV.eval j)
 
 /-- The difference of two quadratic tensors splits into two bilinear terms. -/
 theorem pvSlabTensor_sub (σ : ℝ) (U V : ParabolicPoint → Vec3) (i j : Fin 3) :

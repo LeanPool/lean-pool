@@ -262,8 +262,8 @@ theorem forcedHeat_slice_weakGradient_of_approx {τ : ℝ} (hτ : 0 < τ) {G : F
       (fun n => bot_le) hbound
   -- the right-hand side converges
   have hDZslice : MemLp (fun x : Vec3 => DZ i j (x, s)) 2 volume := by
-    rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num)
-      (hmeas (i, j))]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
+      eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) (hmeas (i, j))]
     exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) (by simpa using (hfin (i, j)).ne)
   have hRHS : Tendsto (fun n => -∫ x, DZs (m n) i j (x, s) * χ x) atTop
       (𝓝 (-∫ x, DZ i j (x, s) * χ x)) := by

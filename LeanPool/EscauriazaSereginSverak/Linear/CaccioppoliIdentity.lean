@@ -49,7 +49,7 @@ private theorem tendsto_integral_mul_spaceTimeMollify
   let fn : ℕ → Vec3 × ℝ → ℝ := fun n => spaceTimeMollify f (δ n) (hδpos n)
   have hfn : ∀ n, MemLp (fn n) 2 (volume : Measure (Vec3 × ℝ)) := by
     intro n
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact (spaceTimeMollify_eLpNorm_le (hδpos n) hf).trans_lt hf.eLpNorm_lt_top
   have hconv : Tendsto
       (fun n => eLpNorm (fn n - f) 2 (volume : Measure (Vec3 × ℝ))) atTop (𝓝 0) := by
@@ -387,9 +387,11 @@ private theorem localized_spatial_energy_component
     apply spaceTimeMollify_contDiff (hδpos n)
     exact hg.locallyIntegrable (by norm_num)
   have hunMem (n : ℕ) : MemLp (un n) 2 (volume : Measure (Vec3 × ℝ)) := by
-    exact (spaceTimeMollify_eLpNorm_le (hδpos n) hu).trans_lt hu.eLpNorm_lt_top
+    exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr
+      ((spaceTimeMollify_eLpNorm_le (hδpos n) hu).trans_lt hu.eLpNorm_lt_top)
   have hgnMem (n : ℕ) : MemLp (gn n) 2 (volume : Measure (Vec3 × ℝ)) := by
-    exact (spaceTimeMollify_eLpNorm_le (hδpos n) hg).trans_lt hg.eLpNorm_lt_top
+    exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr
+      ((spaceTimeMollify_eLpNorm_le (hδpos n) hg).trans_lt hg.eLpNorm_lt_top)
   have hφbound : ∃ C : NNReal, ∀ q, ‖φ q‖₊ ≤ C :=
     continuous_hasCompactSupport_nnnorm_bound hφ.continuous hφc
   let b : Vec3 × ℝ → ℝ := fun q => (fderiv ℝ φ q) (basisVec j, 0)

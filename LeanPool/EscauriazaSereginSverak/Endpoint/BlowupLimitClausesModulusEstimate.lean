@@ -132,8 +132,8 @@ private theorem blowupLimitClauses_transportIntegral_bound
     exact (ENNReal.rpow_two _).symm
   let μ := volume.restrict (spaceTimeSet C (Ioc s t))
   have heucL2 : MemLp (fun z => vec3EuclideanNorm (f z)) 2 μ := by
-    rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num)
-      heuc_m.aestronglyMeasurable]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_eq_lintegral_rpow_eNorm_toReal
+      (by norm_num) (by norm_num) heuc_m.aestronglyMeasurable]
     apply ENNReal.rpow_lt_top_of_nonneg (by norm_num)
     apply ne_of_lt
     calc
@@ -409,8 +409,8 @@ theorem blowupLimitClauses_modulus_of_formula {C : Set Vec3} (hC : IsCompact C) 
     -- the square integrability of the slices on the slab
     have hfE := blowupLimitClauses_slice_energy_le (C := C) (s := s) (t := t) hf hslice
     have hfL2 : MemLp f 2 μ := by
-      rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num)
-        hf.aestronglyMeasurable]
+      rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
+        eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hf.aestronglyMeasurable]
       apply ENNReal.rpow_lt_top_of_nonneg (by norm_num)
       apply ne_of_lt
       calc
@@ -488,8 +488,8 @@ theorem blowupLimitClauses_modulus_of_formula {C : Set Vec3} (hC : IsCompact C) 
       have hfs : Measurable (fun x : Vec3 => f (x, τ)) := hf.comp measurable_prodMk_right
       have hDfs : Measurable (fun x : Vec3 => Df (x, τ)) := hDf.comp measurable_prodMk_right
       have hg2 : MemLp (fun x => f (x, τ)) 2 (volume.restrict C) := by
-        rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num)
-          hfs.aestronglyMeasurable]
+        rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_eq_lintegral_rpow_eNorm_toReal
+          (by norm_num) (by norm_num) hfs.aestronglyMeasurable]
         apply ENNReal.rpow_lt_top_of_nonneg (by norm_num)
         apply ne_of_lt
         calc
@@ -502,8 +502,8 @@ theorem blowupLimitClauses_modulus_of_formula {C : Set Vec3} (hC : IsCompact C) 
           _ ≤ ENNReal.ofReal S := hslice τ
           _ < ⊤ := ENNReal.ofReal_lt_top
       have hDg2 : MemLp (fun x => Df (x, τ)) 2 (volume.restrict C) := by
-        rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num)
-          hDfs.aestronglyMeasurable]
+        rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_eq_lintegral_rpow_eNorm_toReal
+          (by norm_num) (by norm_num) hDfs.aestronglyMeasurable]
         apply ENNReal.rpow_lt_top_of_nonneg (by norm_num)
         simp only [ENNReal.toReal_ofNat]
         exact hτD.ne

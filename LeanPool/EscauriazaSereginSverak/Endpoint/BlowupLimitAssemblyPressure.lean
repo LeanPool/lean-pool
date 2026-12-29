@@ -91,7 +91,7 @@ private theorem blowupLimitAssemblyPressure_global_Lthree_of_slices
       (ENNReal.mul_lt_top hJfin (ENNReal.rpow_lt_top_of_nonneg (by norm_num)
         hM.ne)).ne
   have hres : MemLp vm 3 (volume.restrict ((Set.univ : Set Vec3) ×ˢ J)) :=
-    memLp_iff.2 (hbound.trans_lt hfin)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (hbound.trans_lt hfin)
   exact ((memLp_indicator_iff_restrict hSm.nullMeasurableSet).2 hres).ae_eq hind.symm
 
 private theorem blowupLimitAssemblyPressure_rescaled_slice_bound
@@ -186,8 +186,9 @@ theorem blowupLimitAssembly_pressure_limit {u : ParabolicPoint → Vec3} {Du : P
   have hwindowFin := blowupLimitAssemblyPressure_finite_window_bound MU hMU
   have hUwin : ∀ n : ℕ, MemLp U 3 ((volume : Measure (Vec3 × ℝ)).restrict
       ((Set.univ : Set Vec3) ×ˢ Ioo (-((n : ℝ) + 1)) 0)) := fun n =>
-    memLp_iff.2 ((blowupLimitAssemblyPressure_memLp_three_of_slices hU
-      (hUsliceVec _) _).trans_lt (hwindowFin n))
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr
+      ((blowupLimitAssemblyPressure_memLp_three_of_slices hU (hUsliceVec _) _).trans_lt
+        (hwindowFin n))
   have hG : ∀ n i j, MemLp (blowupLimitAssemblyPressureWindowTensor U n i j)
       (ENNReal.ofReal (3 / 2 : ℝ)) volume := fun n i j =>
     blowupLimitAssemblyPressure_tensor_memLp_of_restrict

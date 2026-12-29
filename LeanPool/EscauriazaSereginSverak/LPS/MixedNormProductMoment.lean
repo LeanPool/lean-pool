@@ -175,7 +175,7 @@ theorem lps_vector_mixed_slice_memLp_of_raw
     rw [serrin_slab_measure_eq T] at hF
     exact hF.prodMk_right
   filter_upwards [hRAE, hFsliceMeas] with t ht hFm
-  rw [memLp_iff,
+  rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr hq).ne',
     eLpNorm_eq_lintegral_rpow_eNorm_toReal
       (ENNReal.ofReal_pos.mpr hq).ne' ENNReal.ofReal_ne_top hFm,
     show (ENNReal.ofReal q).toReal = q from ENNReal.toReal_ofReal hq.le]

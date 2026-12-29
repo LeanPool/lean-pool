@@ -298,7 +298,7 @@ theorem lps_h1_finite_nonlinear_pairing_bound {s : ℝ} (hs : 3 < s)
         (2 : ℝ≥0∞) ^ (3 / s) * (eLpNorm Du 2 volume) ^ θ₀ * (eLpNorm D2u 2 volume) ^ θ₁ := by
     simpa only [H, q, θ₀, θ₁] using hInterp
   have hH : MemLp H (ENNReal.ofReal q) volume := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr hqpos).ne']
     exact lt_of_le_of_lt hHbound hRTop
   have hF : MemLp F (ENNReal.ofReal 2) volume := by
     change MemLp (fun x => U x * H x) (ENNReal.ofReal 2) volume

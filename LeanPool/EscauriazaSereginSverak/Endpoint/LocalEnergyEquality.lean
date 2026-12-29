@@ -158,9 +158,9 @@ theorem localEnergy_mollify_memLp
     (hp : 1 ≤ p) (hpTop : p ≠ ⊤) (hδ : 0 < δr)
     (hg : MemLp g p (volume : Measure (Vec3 × ℝ))) :
     MemLp (spaceTimeMollify g δr hδ) p (volume : Measure (Vec3 × ℝ)) := by
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans_le hp).ne']
   exact lt_of_le_of_lt
-    (localEnergy_spaceTimeMollify_eLpNorm_le hp hpTop hδ hg) hg
+    (localEnergy_spaceTimeMollify_eLpNorm_le hp hpTop hδ hg) hg.eLpNorm_lt_top
 
 /-- Smooth compactly supported energy-test coefficients have the exponents needed for the
 space-time Hölder pairings in the energy identity. -/

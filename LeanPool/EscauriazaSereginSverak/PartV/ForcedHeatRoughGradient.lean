@@ -122,7 +122,7 @@ theorem forcedHeat_rough_gradient : ∃ C : ℝ, 0 ≤ C ∧ ∀ τ : ℝ, 0 < �
       (norm_le_pi_norm (T z i) j).trans (norm_le_pi_norm (T z) i))
   -- membership in `L²(Q)` of each gradient
   have hDZmem (k : ℕ) (i j : Fin 3) : MemLp (DZs k i j) 2 μQ := by
-    refine memLp_iff.2 ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr ?_
     have hbound := (hsmooth (Gs k) (hGs k) (hGsc k) (hGspos k) τ hτ).2.1
     refine lt_of_le_of_lt ((hcomp (fun z => fun i j => DZs k i j z) i j
       (hDZc k i j).aestronglyMeasurable.restrict).trans hbound) ?_

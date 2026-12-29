@@ -42,7 +42,7 @@ private theorem memLp_two_of_sq_lintegral_lt_top
     {μ : Measure α} {f : α → E}
     (hf : AEStronglyMeasurable f μ)
     (hfin : (∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ) ∂μ) < ⊤) : MemLp f 2 μ := by
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_eq_lintegral_rpow_eNorm_toReal
     (by norm_num) (by norm_num) hf]
   simp only [ENNReal.toReal_ofNat]
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hfin.ne
@@ -220,7 +220,7 @@ private theorem pressure_memLp_three_halves_of_mixed_bound
   have hPq : AEStronglyMeasurable p (volume.restrict Q) := hP
   have hFlin : (∫⁻ z in Q, ‖p z‖ₑ ^ (3 / 2 : ℝ)) < ⊤ := by
     simpa only [F] using hQfinite
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_eq_lintegral_rpow_eNorm_toReal
     (by norm_num) (by norm_num) hPq]
   rw [ENNReal.toReal_ofReal (by norm_num : 0 ≤ (3 / 2 : ℝ))]
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hFlin.ne

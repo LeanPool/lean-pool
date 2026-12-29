@@ -192,6 +192,7 @@ theorem lps_gradNorm_memLp_and_integral {g : Vec3 → ℝ} (hg : ContDiff ℝ (�
 theorem lps_smooth_memLp_six {g : Vec3 → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g)
     (hg2 : MemLp g 2 volume) (hgd : ∀ k, MemLp (spatialDeriv g k) 2 volume) :
     MemLp g 6 volume := by
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   exact (lps_smooth_eLpNorm_six_le hg hg2 hgd).trans_lt
     (ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr CKN.Leray.gagliardoNirenbergSobolevConstant_ne_top)
       (lps_gradNorm_memLp_and_integral hg hgd).1.eLpNorm_lt_top)

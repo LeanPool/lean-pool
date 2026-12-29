@@ -244,7 +244,7 @@ theorem blowupLimitAssemblyPressure_riesz_rescale
       (3 / 2 : ℝ) (by norm_num) F hF
     filter_upwards [h1, h2] with τ hτ1 hτ2
     refine ⟨fun hmem => ?_, hτ2⟩
-    rw [memLp_iff, CKN.ofReal_threeHalves]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), CKN.ofReal_threeHalves]
     exact lt_of_le_of_lt (hτ1 hmem).2 hMₚ
   have hQt : ∀ᵐ t ∂(volume : Measure ℝ), Q (t₀ + r ^ 2 * t) := by
     have hQ' : ∀ᵐ τ ∂(volume.restrict (Set.univ : Set ℝ)), Q τ := by

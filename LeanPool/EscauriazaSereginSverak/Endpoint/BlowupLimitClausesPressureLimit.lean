@@ -104,7 +104,7 @@ private theorem blowupLimitClausesPressure_velocity_Lthree_of_slice_bounds
       (ENNReal.mul_lt_top hJfin (ENNReal.rpow_lt_top_of_nonneg (by norm_num)
         hMᵤ.ne)).ne
   have hres : MemLp vm 3 (volume.restrict ((Set.univ : Set Vec3) ×ˢ J)) :=
-    memLp_iff.2 (hbound.trans_lt hfin)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (hbound.trans_lt hfin)
   exact ⟨hvmSlice, ((memLp_indicator_iff_restrict hSm.nullMeasurableSet).2 hres).ae_eq hind.symm⟩
 
 /-- The pressure-limit step of `prop:blowup-limit`, clause (c), for the

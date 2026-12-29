@@ -298,7 +298,7 @@ private theorem blowupLimit_source_pairing_stages
     have hnormMemOpen : MemLp
         (fun z => vec3EuclideanNorm (blowupVelocity x₀ t₀ (r (n + N)) u z))
         3 μOpen := by
-      rw [memLp_iff]
+      rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
       exact lt_of_le_of_lt hn.1 hBvel
     have hnormMem : MemLp
         (fun z => vec3EuclideanNorm (blowupVelocity x₀ t₀ (r (n + N)) u z))
@@ -317,7 +317,7 @@ private theorem blowupLimit_source_pairing_stages
     have hn := hterm (n + N) (Nat.le_add_left N n)
     have hmemOpen : MemLp (blowupPressure x₀ t₀ (r (n + N)) p)
         (3 / 2 : ℝ≥0∞) μOpen := by
-      rw [memLp_iff]
+      rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
       exact lt_of_le_of_lt hn.2.1 hBpress
     exact ⟨hmemOpen.mono_measure hμbound,
       (eLpNorm_mono_measure _ hμbound).trans hn.2.1⟩
@@ -353,7 +353,7 @@ private theorem blowupLimit_source_pairing_stages
       hDuRescale hInt henergyBound
     have hrowMem : MemLp (fun z => vec3EuclideanNorm
         (parabolicRescaleGradient x₀ t₀ (r (n + N)) Du z i)) 2 μOpen := by
-      rw [memLp_iff]
+      rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
       have hfin := ENNReal.rpow_lt_top_of_nonneg
         (by norm_num : (0 : ℝ) ≤ (1 / 2 : ℝ))
         (ENNReal.ofReal_lt_top.ne : ENNReal.ofReal (Cg / 2) ≠ ⊤)
